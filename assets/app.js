@@ -204,8 +204,32 @@
   const VIP_API = "https://lop-hocthayminh-vip.lienminh102.workers.dev", VIP_SESSION = "lhm-vip-pin-session-v1", VIP_DEVICE = "lhm-vip-device-v1";
   const vipState = { name: "", expires: 0, token: "" };
   const ADMIN_SES = "lhm-admin-session";
-  const isAdmin = () => { try { return !!(sessionStorage.getItem(ADMIN_SES) || localStorage.getItem(ADMIN_SES)); } catch { return false; } };
-  const vip = () => isAdmin() || (!!vipState.name && vipState.expires > Date.now());
+  const ADMIN_PREVIEW = "lhm-admin-preview";
+  const adminSession = () => { try { return !!(sessionStorage.getItem(ADMIN_SES) || localStorage.getItem(ADMIN_SES)); } catch { return false; } };
+  // ADMIN có thể "xem như học sinh VIP" để làm bài thử: lời giải như VIP, phải chọn đáp án và Kiểm tra như học sinh, không có nút Sửa.
+  const previewVip = () => { try { return adminSession() && sessionStorage.getItem(ADMIN_PREVIEW) === "1"; } catch { return false; } };
+  const isAdmin = () => adminSession() && !previewVip();
+  const vip = () => adminSession() || (!!vipState.name && vipState.expires > Date.now());
+  function setPreview(on) {
+    try { on ? sessionStorage.setItem(ADMIN_PREVIEW, "1") : sessionStorage.removeItem(ADMIN_PREVIEW); } catch {}
+    syncUnlock(); route(); toast(on ? "Đang xem như học sinh VIP. Bấm « Quay lại ADMIN » để trở về." : "Đã quay lại chế độ ADMIN.");
+  }
+  function adminMenu() {
+    const d = document.createElement("dialog"), pv = previewVip();
+    d.innerHTML = `<form method="dialog"><h3>${pv ? "👀 Đang xem như học sinh VIP" : "👑 Đang là ADMIN"}</h3>
+      <p class="muted">${pv ? "Thầy đang làm bài như một học viên VIP: phải chọn đáp án và bấm Kiểm tra mới xem được lời giải." : "Chuyển sang chế độ học sinh VIP để làm bài thử như học sinh, sau đó quay lại ADMIN bất cứ lúc nào."}</p>
+      <div class="col">${pv ? '<button class="btn primary" value="admin">👑 Quay lại chế độ ADMIN</button>' : '<button class="btn primary" value="preview">👀 Vào chế độ VIP (làm bài thử)</button>'}
+        <a class="btn" href="#/admin">⚙ Trang Giáo viên</a>
+        <button class="btn" value="logout">Đăng xuất ADMIN</button><button class="btn ghost" value="cancel">Đóng</button></div></form>`;
+    document.body.append(d); d.showModal();
+    d.querySelector("a").onclick = () => d.close();
+    d.addEventListener("close", () => {
+      const v = d.returnValue; d.remove();
+      if (v === "preview") setPreview(true);
+      if (v === "admin") setPreview(false);
+      if (v === "logout" && confirm("Đăng xuất ADMIN trên máy này?")) { try { sessionStorage.removeItem(ADMIN_SES); localStorage.removeItem(ADMIN_SES); sessionStorage.removeItem(ADMIN_PREVIEW); } catch {} syncUnlock(); route(); }
+    });
+  }
   let loginMode = "hs";
   function setLoginMode(m) {
     loginMode = m; $("#tabHs").classList.toggle("on", m === "hs"); $("#tabAd").classList.toggle("on", m === "ad");
@@ -242,13 +266,7 @@
     if (vip()) route(); // vẽ lại trang để mở lời giải (trước đó trang đã vẽ khi chưa kịp kiểm tra phiên)
   }
   function openVip() {
-    if (isAdmin()) {
-      if (confirm("Đang đăng nhập ADMIN. Bấm OK để đăng xuất trên máy này.")) {
-        try { sessionStorage.removeItem(ADMIN_SES); localStorage.removeItem(ADMIN_SES); } catch {}
-        syncUnlock(); route();
-      }
-      return;
-    }
+    if (adminSession()) return adminMenu();
     if (vip()) {
       if (confirm(`Đang đăng nhập VIP: ${vipState.name}. Bấm OK để đăng xuất trên máy này.`)) {
         vipApi("/api/vip/logout", {}, vipState.token).catch(() => {});
@@ -269,7 +287,10 @@
   const seeKey = () => unlocked() || vip() || !!S.forceKey;
   function syncUnlock() {
     const b = $("#unlockBtn"); b.textContent = unlocked() ? "✓ Đáp án" : "🔑 Mã đáp án"; b.classList.toggle("on", unlocked());
-    const v = $("#vipBtn"); v.textContent = isAdmin() ? "👑 ADMIN" : vip() ? "⭐ " + vipState.name : "⭐ Đăng nhập"; v.classList.toggle("on", vip());
+    const v = $("#vipBtn"); v.textContent = isAdmin() ? "👑 ADMIN" : previewVip() ? "👀 VIP (thầy)" : vip() ? "⭐ " + vipState.name : "⭐ Đăng nhập"; v.classList.toggle("on", vip());
+    let bar = $("#pvBar");
+    if (previewVip() && !bar) { bar = document.createElement("div"); bar.id = "pvBar"; bar.innerHTML = '👀 Đang xem như học sinh VIP <button type="button" class="btn sm">👑 Quay lại ADMIN</button>'; bar.querySelector("button").onclick = () => setPreview(false); document.body.append(bar); }
+    if (!previewVip() && bar) bar.remove();
     document.body.classList.toggle("unlocked", seeKey());
   }
   function openUnlock() {
@@ -357,7 +378,7 @@
         <a class="bigcard amber" href="#/de"><span class="ic">📝</span><b>Đề ôn thi – kiểm tra</b><span>Đề giữa kì, cuối kì I và II. Làm có tính giờ.</span></a>
         ${files().some(f => f.term === "THPT") ? `<a class="bigcard red" href="#/de"><span class="ic">🎯</span><b>Ôn thi THPT QG</b><span>${files().filter(f => f.term === "THPT").length} đề theo cấu trúc mới (Toán, Vật lí), làm có tính giờ.</span></a>` : ""}
         <div class="bigcard green"><span class="ic">🔑</span><b>Đáp án &amp; lời giải</b><span><b>Đáp án:</b> nhập mã thầy gửi qua Zalo.<br><b>Lời giải:</b> dành cho học viên VIP.</span>
-          <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${isAdmin() ? "👑 ADMIN" : vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập HS / ADMIN"}</button></span></div>
+          <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${isAdmin() ? "👑 ADMIN" : previewVip() ? "👀 VIP (thầy)" : vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập HS / ADMIN"}</button></span></div>
       </section>
       ${last.length ? `<section><h2 class="h2">Mở gần đây</h2><div class="recent">${last.map(f => `<a href="#/f/${f.id}"><b>${esc(f.title)}</b><span>${esc([f.subject, f.grade, f.kind === "exam" ? TERM_NAME[f.term] : lessonName(f.lesson || f.chapter)].join(" · "))}</span></a>`).join("")}</div></section>` : ""}`;
     $("#homeKey").onclick = openUnlock; $("#homeVip").onclick = openVip;
