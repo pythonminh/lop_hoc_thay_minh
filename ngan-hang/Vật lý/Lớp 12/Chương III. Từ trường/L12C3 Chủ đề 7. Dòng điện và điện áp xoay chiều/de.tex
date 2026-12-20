@@ -834,7 +834,37 @@ Trong một chu kì có 2 lần đèn tắt khi $\left| u\right| \le\dfrac{U_{0}
 %%----------Câu 7----------%%
 \begin{bt}
 	Đặt điện áp $u=U\sqrt{2}\text{cos}\left(\omega t-\dfrac{\pi}{3}\right) \ \left(V\right)$ vào hai đầu một linh kiện điện thì dòng điện qua linh kiện có cường độ tức thời thay đổi như đồ thị. Độ lệch pha của u và i qua linh kiện này là bao nhiêu độ?
-\begin{center}\includegraphics[width=7.8cm]{images/cd7-12.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth, thick, color=orange!80!black]
+	    % Định nghĩa các màu phụ trợ
+	    \colorlet{dcur}{orange!90!black}
+	    \colorlet{axiscolor}{orange!85!black}
+	    \colorlet{dashcolor}{teal!60!black}
+	
+	    % Trục tọa độ
+	    \draw[->, axiscolor] (-0.5,0) -- (7.5,0) node[below left, black] {$t(10^{-2}\mathrm{s}$};
+	    \node at (7.3,-0.3) {}; % căn chỉnh lề trục t
+	    \draw[->, axiscolor] (0,-2) -- (0,2.5);
+	    \node at (-0.3,-0.3) [black] {\small\textbf{O}};
+	    \node at (-0.5, 1.5) [black] {\small\textbf{$I_0$}};
+	
+	    % Các đường gióng ngang nét đứt
+	    \draw[dashcolor, dashed, thin] (0, 1.5) -- (7, 1.5);
+	    \draw[dashcolor, dashed, thin] (0,-1.5) -- (7,-1.5);
+	
+	    % Đồ thị hình sin: bắt đầu từ O(0,0), đi lên cực đại ở x = 1.5, cắt trục ngang ở x = 3, đạt cực tiểu ở x = 4.5, cắt trục ngang ở x = 6
+	    \draw[dcur, smooth, samples=150, domain=0:6] plot(\x, {1.5*sin(\x*pi/3 r)});
+	
+	    % Các đường gióng dọc nét đứt tương ứng với đỉnh và đáy
+	    \draw[dashcolor, dashed, thin] (1.5, 1.5) -- (1.5, 0);
+	    \draw[dashcolor, dashed, thin] (3, 0) -- (3, -1.5);
+	    \draw[dashcolor, dashed, thin] (4.5, -1.5) -- (4.5, 0);
+	
+	    % Điểm gốc O màu cam
+	    \fill[axiscolor] (0,0) circle (1.5pt);
+	
+	\end{tikzpicture}
+	\end{center}
 
 	\shortans{30}
 	\loigiai{
