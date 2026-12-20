@@ -877,7 +877,37 @@ Trong một chu kì có 2 lần đèn tắt khi $\left| u\right| \le\dfrac{U_{0}
 %%----------Câu 8----------%%
 \begin{bt}
 	Đặt điện áp $u=U_{0}\sqrt{2}\cos\left(\omega t-\dfrac{\pi}{3}\right) \,\left(V\right)$ vào hai đầu một linh kiện điện thì dòng điện qua linh kiện có cường độ tức thời thay đổi như đồ thị. Độ lệch pha của u và i qua linh kiện này là bao nhiêu độ?
-\begin{center}\includegraphics[width=7.9cm]{images/cd7-13.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1, >=Stealth, font=\small]
+	    % Định nghĩa màu sắc giống hình gốc (cam và xanh lục mờ)
+	    \definecolor{myorange}{RGB}{235,104,26};
+	    \definecolor{mygreen}{RGB}{43,115,107};
+	
+	    % Lưới tọa độ nét đứt
+	    \draw[mygreen, dashed, thin] (-0.8, -1.8) grid[xstep=1.5, ystep=1] (5.5, 1.2);
+	
+	    % Trục tọa độ
+	    \draw[->, thick, myorange] (-0.8, 0) -- (6.5, 0) node[below left] {$t(\mathrm{s})$};
+	    \draw[->, thick, myorange] (0, -2.2) -- (0, 2) node[above right] {$i(\mathrm{A})$};
+	
+	    % Gốc tọa độ
+	    \node[above left, myorange] at (0, 0) {$O$};
+	
+	    % Các giá trị trên trục tung và hoành
+	    \node[left, myorange] at (0, 1) {$0,6$};
+	    \node[left, myorange] at (0, -1.8) {$-1,2$};
+	    \node[above right, myorange] at (1.5, 0) {$0,01$};
+	
+	    % Đồ thị dòng điện i(t)
+	    % Dựa vào hình: tại t=0, i=0.6, đi xuống cắt trục hoành tại t=0.01 (tương ứng x=1.5), 
+	    % đạt cực tiểu -1.2 tại t=0.02 (x=3), rồi đi lên cắt trục hoành tại t=0.03 (x=4.5), kết thúc ở t=0.035 (x=5.25).
+	    \draw[thick, myorange, domain=0:5.25, smooth, samples=150] plot (\x, {1.2*cos(deg(pi*\x/1.5 - pi/3))});
+	
+	    % Các điểm nhấn trên đồ thị (hình tròn cam)
+	    \fill[myorange] (0,0) circle (2.5pt);
+	    \fill[myorange] (1.5,0) circle (2.5pt);
+	\end{tikzpicture}
+	\end{center}
 
 	\shortans{30}
 	\loigiai{
