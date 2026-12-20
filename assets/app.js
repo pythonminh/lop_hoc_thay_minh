@@ -297,6 +297,63 @@
     if (unlocked()) { if (confirm("Máy này đã mở đáp án. Bấm OK để khóa lại.")) { store.del(UNLOCK_KEY); syncUnlock(); route(); } return; }
     const d = $("#unlockDlg"); $("#unlockCode").value = ""; $("#unlockMsg").textContent = ""; d.showModal(); $("#unlockCode").focus();
   }
+  /* ================= nháp: bảng vẽ + ghi chú cho từng câu (lưu trên máy) ================= */
+  const draftKey = card => "lhm-draft-" + fnv(location.hash.split("?")[0].split("/").slice(0, 3).join("/")) + "-" + (card.dataset.key || card.dataset.no);
+  function toggleDraft(card) {
+    const open = card.querySelector(".draft");
+    if (open) { open.remove(); card.querySelector(".draftBtn")?.classList.remove("on"); return; }
+    card.querySelector(".draftBtn")?.classList.add("on");
+    const K = draftKey(card); let data = {}; try { data = JSON.parse(localStorage.getItem(K) || "{}"); } catch {}
+    const box = document.createElement("div"); box.className = "draft";
+    box.innerHTML = `<div class="dTabs"><button type="button" class="on" data-t="ve">🖊 Bảng vẽ</button><button type="button" data-t="note">📝 Ghi chú</button>
+        <span class="dTools"><i data-c="#1b2a3a" class="on" style="--c:#1b2a3a"></i><i data-c="#1f63b0" style="--c:#1f63b0"></i><i data-c="#c0392b" style="--c:#c0392b"></i><i data-c="#1f9a63" style="--c:#1f9a63"></i>
+        <select data-a="w" title="Nét"><option value="2">Mảnh</option><option value="3.5" selected>Vừa</option><option value="7">Đậm</option></select>
+        <button type="button" data-a="erase" title="Tẩy">🧽</button><button type="button" data-a="grid" title="Lưới ô li">▦</button><button type="button" data-a="undo" title="Hoàn tác">↶</button><button type="button" data-a="clear" title="Xóa hết">🗑</button></span><span class="dWin"><button type="button" data-a="big" title="Phóng to / thu nhỏ">⛶</button><button type="button" data-a="close" title="Đóng">✕</button></span></div>
+      <div class="dPane" data-p="ve"><canvas></canvas></div>
+      <div class="dPane" data-p="note" hidden><textarea placeholder="Ghi chú, tóm tắt, công thức… cho câu này (tự lưu trên máy)"></textarea></div>
+      <p class="muted sm dHint">Nháp tự lưu trên máy này, không ảnh hưởng bài làm.</p>`;
+    const ref = card.querySelector(".solution") || null; card.insertBefore(box, ref);
+    const cv = box.querySelector("canvas"), ctx2 = cv.getContext("2d"), ta = box.querySelector("textarea");
+    ta.value = data.note || "";
+    let inited = false, color = "#1b2a3a", width = 3.5, erase = false, drawing = false, last = null, undo = [], saveT = null;
+    const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { data.img = inited ? cv.toDataURL("image/png") : (data.img || ""); data.note = ta.value; data.w = cv.width; if (!data.img && !data.note) localStorage.removeItem(K); else localStorage.setItem(K, JSON.stringify(data)); } catch { toast("Bộ nhớ máy đầy, không lưu được nháp."); } }, 400); };
+    const fit = () => {
+      const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+      const old = inited ? cv.toDataURL() : data.img; inited = true;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); ctx2.setTransform(dpr, 0, 0, dpr, 0, 0); ctx2.lineCap = ctx2.lineJoin = "round";
+      if (old) { const im = new Image(); im.onload = () => { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.drawImage(im, 0, 0); ctx2.restore(); }; im.src = old; }
+    };
+    requestAnimationFrame(fit);
+    const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, p: e.pressure > 0 && e.pointerType === "pen" ? e.pressure : .5 }; };
+    cv.onpointerdown = e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); drawing = true; last = pos(e); if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); };
+    cv.onpointermove = e => {
+      if (!drawing) return; const pts = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+      for (const ev of pts) { const p = pos(ev);
+        ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.strokeStyle = color; ctx2.lineWidth = erase ? width * 5 : width * (.6 + p.p * .8);
+        ctx2.beginPath(); ctx2.moveTo(last.x, last.y); const mx = (last.x + p.x) / 2, my = (last.y + p.y) / 2; ctx2.quadraticCurveTo(last.x, last.y, mx, my); ctx2.lineTo(p.x, p.y); ctx2.stroke(); last = p; }
+    };
+    cv.onpointerup = cv.onpointercancel = () => { if (drawing) { drawing = false; save(); } };
+    ta.oninput = save;
+    box.querySelector(".dTabs").onclick = e => {
+      const t = e.target.closest("[data-t]"), c = e.target.closest("[data-c]"), a = e.target.closest("[data-a]");
+      if (t) { box.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("on", x === t)); box.querySelectorAll(".dPane").forEach(p => p.hidden = p.dataset.p !== t.dataset.t); box.querySelector(".dTools").style.visibility = t.dataset.t === "ve" ? "" : "hidden"; if (t.dataset.t === "note") ta.focus(); else requestAnimationFrame(fit); }
+      if (c) { color = c.dataset.c; erase = false; box.querySelectorAll("[data-c]").forEach(x => x.classList.toggle("on", x === c)); box.querySelector('[data-a="erase"]').classList.remove("on"); }
+      if (!a) return;
+      if (a.dataset.a === "erase") { erase = !erase; a.classList.toggle("on", erase); }
+      if (a.dataset.a === "grid") cv.classList.toggle("grid");
+      if (a.dataset.a === "undo" && undo.length) { ctx2.putImageData(undo.pop(), 0, 0); save(); }
+      if (a.dataset.a === "clear" && confirm("Xóa hết nét vẽ của câu này?")) { undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); ctx2.clearRect(0, 0, cv.width, cv.height); save(); }
+      if (a.dataset.a === "big") { box.classList.toggle("big"); document.body.classList.toggle("draftBig", box.classList.contains("big")); requestAnimationFrame(fit); }
+      if (a.dataset.a === "close") { if (box.classList.contains("big")) document.body.classList.remove("draftBig"); save(); toggleDraft(card); }
+    };
+    box.querySelector('[data-a="w"]').onchange = e => { width = +e.target.value; };
+  }
+  // đánh dấu những câu đã có nháp
+  function markDrafts(root = document) {
+    for (const c of root.querySelectorAll(".q")) { let has = false; try { has = !!localStorage.getItem(draftKey(c)); } catch {} c.querySelector(".draftBtn")?.classList.toggle("has", has); }
+  }
+  document.addEventListener("click", e => { const b = e.target.closest(".draftBtn"); if (b) { e.preventDefault(); toggleDraft(b.closest(".q")); } });
+
   function initUnlock() {
     $("#unlockBtn").onclick = openUnlock; $("#vipBtn").onclick = openVip;
     $("#vipMoveBtn").onclick = async () => {
@@ -593,7 +650,7 @@
   /* ---------- câu hỏi ---------- */
   const LETTERS = "ABCD", SUBS = "abcd";
   function questionHTML(q, f, ctx, mode, key = "") {
-    const head = `<div class="qh"><span class="qno">Câu ${q.dno || q.no}</span>${q.cl ? '<span class="qcl" title="Dùng thông tin chung ở trên">📎 Đề chùm</span>' : ""}<span class="qtype t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="qlv lv-${q.level}"><i>${"●".repeat(LEVEL_DOTS[q.level] || 1)}${"○".repeat(4 - (LEVEL_DOTS[q.level] || 1))}</i>${LEVEL_NAME[q.level] || q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}${mode === "practice" && isAdmin() && q.span ? '<button type="button" class="btn sm qedit" title="Sửa câu này (ADMIN)">✏️ Sửa</button>' : ""}</div>`;
+    const head = `<div class="qh"><span class="qno">Câu ${q.dno || q.no}</span>${q.cl ? '<span class="qcl" title="Dùng thông tin chung ở trên">📎 Đề chùm</span>' : ""}<span class="qtype t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="qlv lv-${q.level}"><i>${"●".repeat(LEVEL_DOTS[q.level] || 1)}${"○".repeat(4 - (LEVEL_DOTS[q.level] || 1))}</i>${LEVEL_NAME[q.level] || q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}<button type="button" class="btn sm draftBtn" title="Bảng vẽ nháp và ghi chú cho câu này">🖊 Nháp</button>${mode === "practice" && isAdmin() && q.span ? '<button type="button" class="btn sm qedit" title="Sửa câu này (ADMIN)">✏️ Sửa</button>' : ""}</div>`;
     let ans = "";
     if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
@@ -678,7 +735,7 @@
       if (qs.length !== 1) { prev.innerHTML = `<p class="err sm">Cần đúng một câu \\begin{ex}…\\end{ex} hoặc \\begin{bt}…\\end{bt} (đang có ${qs.length}).</p>`; return; }
       const pq = { ...qs[0], no: q.no }, ctx = { tikz: [] };
       prev.innerHTML = questionHTML(pq, f, ctx, "review");
-      const c = prev.querySelector(".q"); c.querySelectorAll("button").forEach(b => b.disabled = true);
+      const c = prev.querySelector(".q"); c.querySelectorAll("button:not(.draftBtn)").forEach(b => b.disabled = true);
       showSolution(c, pq, f); typeset(prev); drawFigures(prev, ctx);
     };
     let pt = null; ta.oninput = () => { clearTimeout(pt); pt = setTimeout(preview, 600); };
@@ -970,16 +1027,16 @@
           if (r.t === "TN") mine = r.v != null ? `Bạn chọn <b>${LETTERS[r.v]}</b>` : "Chưa chọn";
           if (r.t === "DS") mine = "Bạn chọn: " + (r.v || []).map((x, i) => `${SUBS[i]}) ${x == null ? "—" : x === "1" ? "Đ" : "S"}`).join(" · ");
           if (r.t === "TLN") mine = `Bạn trả lời: <b>${esc(r.v || "—")}</b>`;
-          return pre + `<div id="r${r.no}" class="revWrap ${r.ok === null ? "" : r.ok ? "isOk" : "isBad"}"><p class="mine">${r.ok === null ? "📝" : r.ok ? "✅" : "❌"} <b>Câu ${r.dno}</b> <small>(${SEC_NAME[r.t].split(".")[0]})</small> — ${r.ok === null ? "Không chấm tự động" : r.ok ? "Đúng" : "<b>Sai</b>"} · ${mine}${r.mx ? ` · ${fmt(r.pts)}/${fmt(r.mx)} đ` : ""}</p>${questionHTML(q, f, ctx, "review")}</div>`;
+          return pre + `<div id="r${r.no}" class="revWrap ${r.ok === null ? "" : r.ok ? "isOk" : "isBad"}"><p class="mine">${r.ok === null ? "📝" : r.ok ? "✅" : "❌"} <b>Câu ${r.dno}</b> <small>(${SEC_NAME[r.t].split(".")[0]})</small> — ${r.ok === null ? "Không chấm tự động" : r.ok ? "Đúng" : "<b>Sai</b>"} · ${mine}${r.mx ? ` · ${fmt(r.pts)}/${fmt(r.mx)} đ` : ""}</p>${questionHTML(q, f, ctx, "review", String(r.q.no))}</div>`;
         }).join("")}</div>`;
-      for (const el of view().querySelectorAll(".q,.prose,.secH")) lazyTypeset(el); window.scrollTo(0, 0);
+      for (const el of view().querySelectorAll(".q,.prose,.secH")) lazyTypeset(el); window.scrollTo(0, 0); markDrafts(view());
       drawFigures(view(), ctx);
       const cards = view().querySelectorAll(".q");
       rows.forEach((r, i) => {
         const c = cards[i];
         if (r.t === "TN" && r.v != null) c.querySelectorAll(".opt")[r.v]?.classList.add("picked", r.ok ? "right" : "wrong");
         if (r.t === "DS") c.querySelectorAll(".tfrow").forEach((row, j) => { const x = (r.v || [])[j]; if (x != null) row.querySelector(`[data-v="${x}"]`)?.classList.add("on"); });
-        c.querySelectorAll("button").forEach(b => b.disabled = true);
+        c.querySelectorAll("button:not(.draftBtn)").forEach(b => b.disabled = true);
         if (show) { if (cfg.r === "p" && !seeKey()) S.forceKey = true; showSolution(c, r.q, f); S.forceKey = false; }
       });
       // bấm số câu trong bảng: cuộn tới câu đó (không đổi địa chỉ trang)
@@ -1017,6 +1074,7 @@
       else if (h.startsWith("#/thi/")) await pageExam(h.slice(6));
       else if (h === "#/admin") await pageAdmin();
       else pageHome();
+      setTimeout(() => markDrafts(view()), 300);
     } catch (e) { console.error(e); view().innerHTML = `<p class="err">Có lỗi: ${esc(e.message)}</p>`; }
   }
 
