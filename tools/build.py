@@ -13,8 +13,8 @@ BANK = "ngan-hang"
 FIG = "fig"
 MAX_SVG = 300_000
 IMG_RE = re.compile(r"\.(png|jpe?g|svg|webp|gif)$", re.I)
-TERM_RE = re.compile(r"^(GK|HK)\s*([12])$", re.I)
-TERMS = {"GK1": "Giữa học kì I", "HK1": "Cuối học kì I", "GK2": "Giữa học kì II", "HK2": "Cuối học kì II"}
+TERM_RE = re.compile(r"^(?:(GK|HK)\s*([12])|(THPT)(?:\s*QG)?)$", re.I)
+TERMS = {"GK1": "Giữa học kì I", "HK1": "Cuối học kì I", "GK2": "Giữa học kì II", "HK2": "Cuối học kì II", "THPT": "Ôn thi THPT QG"}
 TIKZ_RE = re.compile(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", re.S)
 
 PREAMBLE = r"""\documentclass[border=2pt]{standalone}
@@ -23,7 +23,7 @@ PREAMBLE = r"""\documentclass[border=2pt]{standalone}
 \usepackage{tikz,pgfplots}\pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows,arrows.meta,calc,positioning,angles,quotes,patterns,intersections,
  decorations.pathmorphing,decorations.markings,decorations.pathreplacing,shapes.geometric,
- shapes.misc,backgrounds,through,fit,matrix,shadows,3d}
+ shapes.misc,shapes.symbols,shapes.arrows,backgrounds,through,fit,matrix,shadows,3d}
 \providecommand{\heva}[1]{\left\{\begin{aligned}#1\end{aligned}\right.}
 \providecommand{\hoac}[1]{\left[\begin{aligned}#1\end{aligned}\right.}
 \begin{document}
@@ -72,7 +72,7 @@ def describe(path, text):
     t = TERM_RE.match(parts[3].strip()) if len(parts) > 4 else None
     entry = {"id": fnv(path), "path": path, "subject": subject, "grade": grade}
     if t:
-        term = (t.group(1) + t.group(2)).upper()
+        term = "THPT" if t.group(3) else (t.group(1) + t.group(2)).upper()
         rest = parts[4:-1] + ([] if re.fullmatch(r"de\d*", name, re.I) and len(parts) > 5 else [name])
         label = " · ".join(rest)
         label = re.sub(r"^de\s*(\d+)$", r"Đề \1", label, flags=re.I)
