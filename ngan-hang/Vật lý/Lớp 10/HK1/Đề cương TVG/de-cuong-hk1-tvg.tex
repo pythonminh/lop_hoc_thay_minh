@@ -1,0 +1,1548 @@
+\section{Đề cương ôn tập cuối học kì I – Vật lí 10 (TVG)}
+\label{sec:hk1TVG}
+%
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+\setcounter{dang}{0}
+\setcounter{dn}{0}
+\setcounter{vd}{0}
+%\tableofcontents
+\hienthiloigiai
+%\anloigiai
+
+
+%=====================================================%
+% BÀI TẬP CƠ BẢN (btmau đặt trước)
+%=====================================================%
+
+% (Không có btmau)
+
+
+%=====================================================%
+\subsection{Trắc nghiệm. Mỗi câu hỏi thí sinh chỉ chọn một phương án.}
+\setcounter{ex}{0}
+%------------------------------------------------------%
+\Opensolutionfile{ans}[Ans/hk1TVGTN]
+\Opensolutionfile{ansex}[Ans/LGhk1TVGTN]
+
+%%----------Câu 1----------%%
+\begin{ex}
+	Quỹ đạo của chuyển động ném ngang là
+	\choice
+	{Một đường elip}
+	{Một đường thẳng}
+	{Một đường hypebol}
+	{\True Một đường parabol}
+	\loigiai{
+		Chọn gốc tọa độ tại vị trí ném, trục $Ox$ nằm ngang
+		cùng chiều vận tốc ban đầu, trục $Oy$ hướng thẳng
+		đứng xuống dưới.
+		
+		Phương trình chuyển động của vật theo hai phương:
+		\[
+		\begin{cases}
+			x=v_0t,\\
+			y=\dfrac{1}{2}gt^2.
+		\end{cases}
+		\]
+		Khử $t$ từ hai phương trình trên, ta được
+		\[
+		y=\dfrac{g}{2v_0^2}x^2.
+		\]
+		Vậy quỹ đạo của chuyển động ném ngang là một 
+		nhánh của đường parabol.
+		
+		\begin{center}
+			\begin{tikzpicture}[>=stealth,line cap=round,
+				line join=round,scale=0.85]
+				\draw[->] (-0.3,0)--(5.5,0) node[right] {$x$};
+				\draw[->] (0,0.4)--(0,-3.6) node[below] {$y$};
+				\draw[blue,very thick,domain=0:4.5,samples=100]
+				plot (\x,{-0.15*\x*\x});
+				\draw[->,red,thick] (0,0)--(1.4,0)
+				node[midway,above] {$\vec{v}_0$};
+				\draw[->,purple,thick] (2,-0.6)--(2,-1.6)
+				node[right] {$\vec{g}$};
+				\draw[dashed] (4.5,0)--(4.5,-3.0375);
+				\draw[dashed] (0,-3.0375)--(4.5,-3.0375);
+				\draw[thick] (-0.3,-3.0375)--(5,-3.0375);
+				\fill (0,0) circle (1.5pt) node[above left] {$O$};
+				\fill (4.5,-3.0375) circle (1.5pt)
+				node[above right] {$M$};
+				\node[left] at (0,-3.0375) {$h$};
+				\node[above] at (4.5,0) {$L$};
+				\node[blue] at (3.8,-0.8) {Quỹ đạo};
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+	Khi vật được ném theo phương ngang thì trên phương $Ox$
+	\choice
+	{\True vật chuyển động thẳng đều}
+	{vật chuyển động nhanh dần đều}
+	{vật có gia tốc $a=g$}
+	{phương trình chuyển động là
+		$x=v_0t+\dfrac{gt^2}{2}$}
+	\loigiai{
+		Bỏ qua sức cản của không khí, theo phương ngang,
+		vật không chịu tác dụng của lực nên
+		\[
+		a_x=0.
+		\]
+		Vận tốc theo phương ngang không đổi:
+		\[
+		v_x=v_0.
+		\]
+		Phương trình chuyển động theo phương ngang:
+		\[
+		x=v_0t.
+		\]
+		Vậy vật chuyển động thẳng đều theo phương $Ox$.
+	}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}
+	Phương trình nào sau đây là phương trình quỹ đạo
+	của vật chuyển động ném ngang?
+	\choice
+	{$y=\dfrac{g}{2v_0}x^2$}
+	{\True $y=\dfrac{g}{2v_0^2}x^2$}
+	{$y=\dfrac{g}{v_0^2}x^2$}
+	{$y=\dfrac{g}{2v_0^2}x$}
+	\loigiai{
+		Chọn gốc tọa độ tại vị trí ném, trục $Ox$ cùng chiều
+		vận tốc ban đầu và trục $Oy$ hướng xuống dưới.
+		
+		Phương trình chuyển động theo hai phương:
+		\[
+		\begin{cases}
+			x=v_0t,\\
+			y=\dfrac{1}{2}gt^2.
+		\end{cases}
+		\]
+		Từ phương trình thứ nhất:
+		\[
+		t=\dfrac{x}{v_0}.
+		\]
+		Thay vào phương trình thứ hai:
+		\[
+		y=\dfrac{1}{2}g
+		\left(\dfrac{x}{v_0}\right)^2
+		=\dfrac{g}{2v_0^2}x^2.
+		\]
+		Vậy phương trình quỹ đạo của vật là
+		\[
+		\boxed{y=\dfrac{g}{2v_0^2}x^2}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}
+	Tầm xa $L$ của vật chuyển động ném ngang được xác định
+	bằng biểu thức nào sau đây?
+	\choice
+	{$L=x_{\max}=v_0\sqrt{2gh}$}
+	{$L=x_{\max}=v_0\sqrt{\dfrac{h}{g}}$}
+	{\True $L=x_{\max}=v_0\sqrt{\dfrac{2h}{g}}$}
+	{$L=x_{\max}=v_0\dfrac{h}{2g}$}
+	\loigiai{
+		Thời gian chuyển động của vật ném ngang bằng thời gian
+		rơi tự do từ cùng độ cao:
+		\[
+		t=\sqrt{\dfrac{2h}{g}}.
+		\]
+		Theo phương ngang, vật chuyển động thẳng đều
+		với vận tốc $v_0$.
+		
+		Tầm xa của vật là
+		\[
+		L=x_{\max}=v_0t
+		=\boxed{v_0\sqrt{\dfrac{2h}{g}}}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 5----------%%
+\begin{ex}
+	Công thức nào sau đây cho biết thời gian chuyển động
+	ném ngang của vật?
+	\choice
+	{\True $t=\sqrt{\dfrac{2h}{g}}$}
+	{$t=\sqrt{\dfrac{h}{2g}}$}
+	{$t=\sqrt{\dfrac{h}{g}}$}
+	{$t=\sqrt{2hg}$}
+	\loigiai{
+		Theo phương thẳng đứng, vật chuyển động rơi tự do
+		với vận tốc ban đầu bằng không.
+		
+		Khi vật chạm đất:
+		\[
+		h=\dfrac{1}{2}gt^2.
+		\]
+		Suy ra thời gian chuyển động của vật:
+		\[
+		\boxed{t=\sqrt{\dfrac{2h}{g}}}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 6----------%%
+\begin{ex}
+	Để tăng tầm xa của vật ném theo phương ngang
+	khi bỏ qua sức cản của không khí thì
+	\choice
+	{giảm vận tốc ném}
+	{giảm khối lượng vật ném}
+	{\True tăng vận tốc ném}
+	{giảm độ cao điểm ném}
+	\loigiai{
+		Tầm xa của vật ném ngang được xác định bởi
+		\[
+		L=v_0\sqrt{\dfrac{2h}{g}}.
+		\]
+		Với độ cao $h$ và gia tốc trọng trường $g$ không đổi,
+		tầm xa $L$ tỉ lệ thuận với vận tốc ném $v_0$.
+		
+		Do đó, muốn tăng tầm xa của vật thì có thể
+		tăng vận tốc ném.
+	}
+\end{ex}
+
+%%----------Câu 7----------%%
+\begin{ex}
+	Quả cầu I có khối lượng gấp đôi quả cầu II.
+	Cùng một lúc tại độ cao $h$, quả cầu I được thả rơi
+	còn quả cầu II được ném theo phương ngang.
+	Bỏ qua sức cản của không khí. Chọn phát biểu đúng.
+	\choice
+	{Quả cầu I chạm đất trước}
+	{Quả cầu II chạm đất trước}
+	{\True Cả hai quả cầu I và II chạm đất cùng một lúc}
+	{Quả cầu II chạm đất trước khi nó được ném
+		với vận tốc đủ lớn}
+	\loigiai{
+		Theo phương thẳng đứng, cả hai quả cầu đều
+		chuyển động rơi tự do với vận tốc ban đầu bằng không.
+		
+		Thời gian chuyển động của quả cầu I:
+		\[
+		t_1=\sqrt{\dfrac{2h}{g}}.
+		\]
+		Thời gian chuyển động của quả cầu II:
+		\[
+		t_2=\sqrt{\dfrac{2h}{g}}.
+		\]
+		Do đó
+		\[
+		t_1=t_2.
+		\]
+		Vậy cả hai quả cầu chạm đất cùng một lúc.
+		
+		\begin{center}
+			\begin{tikzpicture}[>=stealth,line cap=round,
+				line join=round,scale=0.85]
+				% Mặt đất
+				\fill[gray!15] (-1,-3.3) rectangle (6,-3);
+				\draw[thick] (-1,-3)--(6,-3);
+				\foreach \x in {-0.8,-0.5,...,5.8}{
+					\draw[gray] (\x,-3)--++(-0.15,-0.2);
+				}
+				
+				% Quỹ đạo quả cầu I
+				\draw[blue,thick,dashed] (0,0)--(0,-3);
+				
+				% Quỹ đạo quả cầu II
+				\draw[red,very thick,domain=0:5,samples=100]
+				plot (\x,{-0.12*\x*\x});
+				
+				% Các vị trí ở những thời điểm bằng nhau
+				\foreach \t in {0,0.25,0.5,0.75,1}{
+					\pgfmathsetmacro{\xx}{5*\t}
+					\pgfmathsetmacro{\yy}{-3*\t*\t}
+					\fill[blue] (0,\yy) circle (2.5pt);
+					\fill[red] (\xx,\yy) circle (1.8pt);
+					\draw[gray,dashed] (0,\yy)--(\xx,\yy);
+				}
+				
+				\draw[->,red,thick] (0,0)--(1.4,0)
+				node[midway,above] {$\vec{v}_0$};
+				\draw[<->] (-0.6,0)--(-0.6,-3)
+				node[midway,left] {$h$};
+				
+				\node[blue,left] at (0,-1.5) {I};
+				\node[red,right] at (3,-1) {II};
+				\node[blue,below] at (0,-3.3) {$t_1$};
+				\node[red,below] at (5,-3.3) {$t_2$};
+				\node at (2.5,-3.8) {$t_1=t_2$};
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{ex}
+
+%%----------Câu 8----------%%
+\begin{ex}
+	Một vật có khối lượng $M$, được ném ngang với vận tốc
+	ban đầu $v_0$ ở độ cao $h$.
+	Bỏ qua sức cản của không khí. Thời gian rơi
+	\choice
+	{chỉ phụ thuộc vào $M$}
+	{\True chỉ phụ thuộc vào $h$}
+	{phụ thuộc vào $v_0$ và $h$}
+	{phụ thuộc vào $M$, $v_0$ và $h$}
+	\loigiai{
+		Thời gian chuyển động của vật ném ngang là
+		\[
+		t=\sqrt{\dfrac{2h}{g}}.
+		\]
+		Tại cùng một nơi có gia tốc trọng trường $g$ không đổi,
+		thời gian rơi chỉ phụ thuộc vào độ cao $h$,
+		không phụ thuộc vào khối lượng $M$ và vận tốc
+		ban đầu $v_0$.
+	}
+\end{ex}
+
+%%----------Câu 9----------%%
+\begin{ex}
+	Một vật có khối lượng $M$, được ném ngang với vận tốc
+	ban đầu $v_0$ ở độ cao $h$.
+	Bỏ qua sức cản của không khí.
+	Nếu tăng vận tốc ném ban đầu thành $2v_0$
+	thì tầm xa của vật
+	\choice
+	{\True tăng gấp đôi}
+	{không đổi}
+	{giảm một nửa}
+	{tăng $4$ lần}
+	\loigiai{
+		Tầm xa ban đầu của vật:
+		\[
+		L_1=v_0\sqrt{\dfrac{2h}{g}}.
+		\]
+		Khi tăng vận tốc ném lên $2v_0$, tầm xa của vật là
+		\[
+		L_2=2v_0\sqrt{\dfrac{2h}{g}}.
+		\]
+		Lập tỉ số:
+		\[
+		\dfrac{L_2}{L_1}
+		=\dfrac{2v_0}{v_0}=2.
+		\]
+		Vậy tầm xa của vật tăng gấp đôi.
+	}
+\end{ex}
+
+%%----------Câu 10----------%%
+\begin{ex}
+	Một vật có khối lượng $M$, được ném ngang với vận tốc
+	ban đầu $v_0$ ở độ cao $h$.
+	Bỏ qua sức cản của không khí.
+	Tầm bay xa của vật phụ thuộc vào
+	\choice
+	{$M$ và $v_0$}
+	{$M$ và $h$}
+	{\True $v_0$ và $h$}
+	{$M$, $v_0$ và $h$}
+	\loigiai{
+		Tầm bay xa của vật ném ngang:
+		\[
+		L=v_0\sqrt{\dfrac{2h}{g}}.
+		\]
+		Tại cùng một nơi có gia tốc trọng trường $g$ không đổi,
+		tầm bay xa của vật phụ thuộc vào vận tốc ném $v_0$
+		và độ cao điểm ném $h$, không phụ thuộc vào
+		khối lượng của vật.
+	}
+\end{ex}
+
+%%----------Câu 11----------%%
+\begin{ex}
+	Một vật khối lượng $m$, được ném ngang từ độ cao $h$
+	với vận tốc ban đầu $v_0$.
+	Tầm bay xa của nó phụ thuộc vào những yếu tố nào?
+	\choice
+	{$m$ và $v_0$}
+	{$m$ và $h$}
+	{\True $v_0$ và $h$}
+	{$m$, $v_0$ và $h$}
+	\loigiai{
+		Bỏ qua sức cản của không khí, thời gian chuyển động
+		của vật là
+		\[
+		t=\sqrt{\dfrac{2h}{g}}.
+		\]
+		Tầm bay xa của vật:
+		\[
+		L=v_0t=v_0\sqrt{\dfrac{2h}{g}}.
+		\]
+		Với $g$ không đổi, tầm bay xa chỉ phụ thuộc
+		vào vận tốc ban đầu $v_0$ và độ cao $h$,
+		không phụ thuộc vào khối lượng $m$ của vật.
+	}
+\end{ex}
+
+%%----------Câu 12----------%%
+\begin{ex}
+	Trong chuyển động ném ngang, gia tốc của vật
+	tại một vị trí bất kì luôn có đặc điểm là hướng theo
+	\choice
+	{phương ngang, cùng chiều chuyển động}
+	{phương ngang, ngược chiều chuyển động}
+	{phương thẳng đứng, chiều từ dưới lên trên}
+	{\True phương thẳng đứng, chiều từ trên xuống dưới}
+	\loigiai{
+		Bỏ qua sức cản của không khí, trong quá trình chuyển động,
+		vật chỉ chịu tác dụng của trọng lực:
+		\[
+		\vec{P}=m\vec{g}.
+		\]
+		Theo định luật II Newton:
+		\[
+		\vec{a}=\dfrac{\vec{P}}{m}=\vec{g}.
+		\]
+		Vậy gia tốc của vật luôn có phương thẳng đứng,
+		chiều từ trên xuống dưới.
+		
+		\begin{center}
+			\begin{tikzpicture}[>=stealth,line cap=round,
+				line join=round,scale=0.85]
+				\draw[->] (-0.3,0)--(5.5,0) node[right] {$x$};
+				\draw[->] (0,0.4)--(0,-4) node[below] {$y$};
+				\draw[blue,very thick,domain=0:4.5,samples=100]
+				plot (\x,{-0.15*\x*\x});
+				
+				\foreach \x in {0,1,2,3,4}{
+					\pgfmathsetmacro{\y}{-0.15*\x*\x}
+					\fill[black] (\x,\y) circle (1.5pt);
+					\draw[->,purple,thick] (\x,\y)--++(0,-0.85)
+					node[below right] {$\vec{g}$};
+				}
+				
+				\draw[->,red,thick] (0,0)--(1.5,0)
+				node[midway,above] {$\vec{v}_0$};
+				\draw[->,red,thick] (2,-0.6)--++(1,-0.6)
+				node[right] {$\vec{v}$};
+				\node[above left] at (0,0) {$O$};
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{ex}
+
+%%----------Câu 13----------%%
+\begin{ex}
+	Một vật được ném ngang từ độ cao $h=20\ \mathrm{m}$
+	với vận tốc ban đầu $15\ \mathrm{m/s}$ theo phương ngang.
+	Bỏ qua sức cản của không khí.
+	Lấy $g=10\ \mathrm{m/s^2}$.
+	Thời gian chuyển động và tầm ném xa của vật là
+	\choice
+	{$2{,}5\ \mathrm{s}$; $50\ \mathrm{m}$}
+	{$3\ \mathrm{s}$; $60\ \mathrm{m}$}
+	{$2\ \mathrm{s}$; $40\ \mathrm{m}$}
+	{\True $2\ \mathrm{s}$; $30\ \mathrm{m}$}
+	\loigiai{
+		Thời gian từ lúc ném đến khi vật chạm đất:
+		\[
+		t=\sqrt{\dfrac{2h}{g}}
+		=\sqrt{\dfrac{2\cdot20}{10}}
+		=2\ \mathrm{s}.
+		\]
+		Tầm ném xa của vật:
+		\[
+		L=v_0t=15\cdot2=30\ \mathrm{m}.
+		\]
+		Vậy thời gian chuyển động và tầm ném xa của vật
+		lần lượt là $2\ \mathrm{s}$ và $30\ \mathrm{m}$.
+		
+		\begin{center}
+			\begin{tikzpicture}[>=stealth,line cap=round,
+				line join=round,x=0.16cm,y=0.16cm]
+				% Hệ trục tọa độ
+				\draw[->] (-2,0)--(36,0)
+				node[right] {$x\ (\mathrm{m})$};
+				\draw[->] (0,2)--(0,-25)
+				node[below] {$y\ (\mathrm{m})$};
+				
+				% Mặt đất
+				\fill[gray!15] (-3,-22) rectangle (34,-20);
+				\draw[thick] (-3,-20)--(34,-20);
+				\foreach \x in {-2,0,...,34}{
+					\draw[gray] (\x,-20)--++(-1,-1.5);
+				}
+				
+				% Quỹ đạo ném ngang
+				\draw[blue,very thick,domain=0:30,samples=100]
+				plot (\x,{-\x*\x/45});
+				
+				% Các vectơ vận tốc
+				\draw[->,red,thick] (0,0)--(12,0)
+				node[midway,above] {$v_0=15\ \mathrm{m/s}$};
+				
+				% Đường chiếu
+				\draw[dashed] (30,0)--(30,-20);
+				\fill (0,0) circle (1.5pt)
+				node[above left] {$O$};
+				\fill (30,-20) circle (1.5pt)
+				node[above right] {$M$};
+				
+				\draw[<->] (-4,0)--(-4,-20)
+				node[midway,left] {$h=20\ \mathrm{m}$};
+				\draw[<->] (0,-24)--(30,-24)
+				node[midway,below] {$L=30\ \mathrm{m}$};
+				\node[above] at (30,0) {$30$};
+				\node[left] at (0,-20) {$20$};
+				\node[blue,right] at (15,-5) {$t=1\ \mathrm{s}$};
+				\fill[blue] (15,-5) circle (1.5pt);
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{ex}
+
+%%----------Câu 14----------%%
+\begin{ex}
+	% Các phương án được bổ sung do ảnh gốc thiếu phần đáp án.
+	Một vật được ném theo phương ngang với vận tốc ban đầu
+	$v_0=30\ \mathrm{m/s}$ ở độ cao $h=80\ \mathrm{m}$
+	so với mặt đất.
+	Bỏ qua sức cản của không khí, lấy $g=10\ \mathrm{m/s^2}$.
+	Chọn gốc tọa độ tại vị trí ném, trục $Ox$ cùng chiều
+	vận tốc ban đầu và trục $Oy$ hướng thẳng đứng xuống dưới.
+	Phương trình quỹ đạo của vật có dạng
+	\choice
+	{$y=\dfrac{x^2}{90}$}
+	{\True $y=\dfrac{x^2}{180}$}
+	{$y=\dfrac{x^2}{60}$}
+	{$y=\dfrac{x^2}{360}$}
+	\loigiai{
+		Phương trình chuyển động của vật theo hai phương:
+		\[
+		\begin{cases}
+			x=v_0t=30t,\\
+			y=\dfrac{1}{2}gt^2=5t^2.
+		\end{cases}
+		\]
+		Từ phương trình chuyển động theo phương ngang:
+		\[
+		t=\dfrac{x}{30}.
+		\]
+		Thay vào phương trình chuyển động theo phương
+		thẳng đứng:
+		\[
+		y=5\left(\dfrac{x}{30}\right)^2
+		=\dfrac{5x^2}{900}
+		=\dfrac{x^2}{180}.
+		\]
+		Vậy phương trình quỹ đạo của vật là
+		\[
+		\boxed{y=\dfrac{x^2}{180}}.
+		\]
+		
+		Thời gian vật chuyển động trong không khí:
+		\[
+		t=\sqrt{\dfrac{2h}{g}}
+		=\sqrt{\dfrac{2\cdot80}{10}}
+		=4\ \mathrm{s}.
+		\]
+		Tầm xa của vật:
+		\[
+		L=v_0t=30\cdot4=120\ \mathrm{m}.
+		\]
+		
+		\begin{center}
+			\begin{tikzpicture}[>=stealth,line cap=round,
+				line join=round,x=0.05cm,y=0.05cm]
+				% Hệ trục tọa độ
+				\draw[->] (-5,0)--(140,0)
+				node[right] {$x\ (\mathrm{m})$};
+				\draw[->] (0,8)--(0,-96)
+				node[below] {$y\ (\mathrm{m})$};
+				
+				% Mặt đất
+				\fill[gray!15] (-5,-85) rectangle (135,-80);
+				\draw[thick] (-5,-80)--(135,-80);
+				\foreach \x in {0,5,...,130}{
+					\draw[gray] (\x,-80)--++(-3,-4);
+				}
+				
+				% Quỹ đạo
+				\draw[blue,very thick,domain=0:120,samples=100]
+				plot (\x,{-\x*\x/180});
+				
+				% Các vị trí theo thời gian
+				\foreach \t in {1,2,3,4}{
+					\pgfmathsetmacro{\xx}{30*\t}
+					\pgfmathsetmacro{\yy}{-5*\t*\t}
+					\fill[blue] (\xx,\yy) circle (1.5pt)
+					node[above right] {$t=\t\ \mathrm{s}$};
+				}
+				
+				\draw[->,red,thick] (0,0)--(40,0)
+				node[midway,above] {$v_0=30\ \mathrm{m/s}$};
+				\draw[dashed] (120,0)--(120,-80);
+				
+				\draw[<->] (-12,0)--(-12,-80)
+				node[midway,left] {$80\ \mathrm{m}$};
+				\draw[<->] (0,-92)--(120,-92)
+				node[midway,below] {$L=120\ \mathrm{m}$};
+				
+				\fill (0,0) circle (1.5pt)
+				node[above left] {$O$};
+				\node[above] at (120,0) {$120$};
+				\node[left] at (0,-80) {$80$};
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{ex}
+
+%%----------Câu 15----------%%
+\begin{ex}
+	Hai lực cân bằng không thể có
+	\choice
+	{\True cùng hướng}
+	{cùng phương}
+	{cùng giá}
+	{cùng độ lớn}
+	\loigiai{
+		Hai lực cân bằng là hai lực cùng tác dụng lên một vật,
+		có cùng giá, cùng độ lớn nhưng ngược chiều.
+		
+		Do đó, hai lực cân bằng không thể cùng hướng.
+	}
+\end{ex}
+
+%%----------Câu 16----------%%
+\begin{ex}
+	Điều nào sau đây sai khi nói về đặc điểm của hai lực cân bằng?
+	\choice
+	{\True Cùng chiều}
+	{Cùng giá}
+	{Ngược chiều}
+	{Cùng độ lớn}
+	\loigiai{
+		Hai lực cân bằng có cùng giá, cùng độ lớn và ngược chiều.
+		Do đó, phát biểu hai lực cân bằng cùng chiều là sai.
+	}
+\end{ex}
+
+%%----------Câu 17----------%%
+\begin{ex}
+	Các lực tác dụng lên một vật gọi là cân bằng khi
+	\choice
+	{\True hợp lực của tất cả các lực tác dụng lên vật bằng không}
+	{hợp lực của tất cả các lực tác dụng lên vật là hằng số}
+	{vật chuyển động với gia tốc không đổi}
+	{vật đứng yên}
+	\loigiai{
+		Các lực tác dụng lên một vật được gọi là cân bằng khi
+		hợp lực của tất cả các lực tác dụng lên vật bằng không:
+		\[
+		\vec{F}_{\mathrm{hl}}
+		=\vec{F}_1+\vec{F}_2+\cdots+\vec{F}_n
+		=\vec{0}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 18----------%%
+\begin{ex}
+	Có hai lực đồng quy có độ lớn bằng $9\ \mathrm{N}$ và
+	$12\ \mathrm{N}$. Trong số các giá trị sau đây,
+	giá trị nào có thể là độ lớn của hợp lực?
+	\choice
+	{$25\ \mathrm{N}$}
+	{\True $15\ \mathrm{N}$}
+	{$2\ \mathrm{N}$}
+	{$1\ \mathrm{N}$}
+	\loigiai{
+		Độ lớn hợp lực của hai lực đồng quy thỏa mãn
+		\[
+		|F_1-F_2|\leq F\leq F_1+F_2.
+		\]
+		Thay số:
+		\[
+		|9-12|\leq F\leq 9+12
+		\Rightarrow 3\leq F\leq21.
+		\]
+		Vậy giá trị có thể là $15\ \mathrm{N}$.
+	}
+\end{ex}
+
+%%----------Câu 19----------%%
+\begin{ex}
+	Có hai lực đồng quy $\vec{F}_1$ và $\vec{F}_2$.
+	Gọi $\alpha$ là góc hợp bởi $\vec{F}_1$ và $\vec{F}_2$,
+	với $\vec{F}=\vec{F}_1+\vec{F}_2$.
+	Nếu $F=F_1+F_2$ thì
+	\choice
+	{\True $\alpha=0^\circ$}
+	{$\alpha=90^\circ$}
+	{$\alpha=180^\circ$}
+	{$0^\circ<\alpha<90^\circ$}
+	\loigiai{
+		Độ lớn hợp lực của hai lực đồng quy được xác định bởi
+		\[
+		F=\sqrt{F_1^2+F_2^2+2F_1F_2\cos\alpha}.
+		\]
+		Khi $F=F_1+F_2$, ta có
+		\[
+		\cos\alpha=1
+		\Rightarrow\alpha=0^\circ.
+		\]
+		Vậy hai lực cùng phương, cùng chiều.
+	}
+\end{ex}
+
+%%----------Câu 20----------%%
+\begin{ex}
+	Có hai lực đồng quy $\vec{F}_1$ và $\vec{F}_2$.
+	Gọi $\alpha$ là góc hợp bởi $\vec{F}_1$ và $\vec{F}_2$,
+	với $\vec{F}=\vec{F}_1+\vec{F}_2$.
+	Nếu $F=|F_1-F_2|$ thì
+	\choice
+	{$\alpha=0^\circ$}
+	{$\alpha=90^\circ$}
+	{\True $\alpha=180^\circ$}
+	{$0^\circ<\alpha<90^\circ$}
+	\loigiai{
+		Khi hai lực cùng phương, ngược chiều, độ lớn hợp lực
+		đạt giá trị nhỏ nhất:
+		\[
+		F_{\min}=|F_1-F_2|.
+		\]
+		Khi đó, góc hợp bởi hai lực là $\alpha=180^\circ$.
+	}
+\end{ex}
+
+%%----------Câu 21----------%%
+\begin{ex}
+	Cho hai lực đồng quy có cùng độ lớn $600\ \mathrm{N}$.
+	Hỏi góc giữa hai lực bằng bao nhiêu thì hợp lực
+	cũng có độ lớn bằng $600\ \mathrm{N}$?
+	\choice
+	{$\alpha=0^\circ$}
+	{$\alpha=90^\circ$}
+	{$\alpha=180^\circ$}
+	{\True $\alpha=120^\circ$}
+	\loigiai{
+		Áp dụng công thức tổng hợp hai lực đồng quy:
+		\[
+		F^2=F_1^2+F_2^2+2F_1F_2\cos\alpha.
+		\]
+		Thay số:
+		\[
+		600^2=600^2+600^2
+		+2\cdot600^2\cos\alpha.
+		\]
+		Suy ra
+		\[
+		\cos\alpha=-\dfrac{1}{2}
+		\Rightarrow\alpha=120^\circ.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 22----------%%
+\begin{ex}
+	Có hai lực đồng quy $\vec{F}_1$ và $\vec{F}_2$.
+	Gọi $\alpha$ là góc hợp bởi $\vec{F}_1$ và $\vec{F}_2$,
+	với $\vec{F}=\vec{F}_1+\vec{F}_2$.
+	Nếu $F=\sqrt{F_1^2+F_2^2}$ thì
+	\choice
+	{$\alpha=0^\circ$}
+	{\True $\alpha=90^\circ$}
+	{$\alpha=180^\circ$}
+	{$0^\circ<\alpha<90^\circ$}
+	\loigiai{
+		Ta có
+		\[
+		F^2=F_1^2+F_2^2+2F_1F_2\cos\alpha.
+		\]
+		Theo đề bài:
+		\[
+		F^2=F_1^2+F_2^2.
+		\]
+		Suy ra
+		\[
+		\cos\alpha=0
+		\Rightarrow\alpha=90^\circ.
+		\]
+		Vậy hai lực vuông góc với nhau.
+	}
+\end{ex}
+
+%%----------Câu 23----------%%
+\begin{ex}
+	Cho hai lực $\vec{F}_1$ và $\vec{F}_2$ đồng quy.
+	Điều kiện nào sau đây để độ lớn hợp lực của hai lực
+	bằng tổng độ lớn của $F_1$ và $F_2$?
+	\choice
+	{Hai lực song song ngược chiều}
+	{Hai lực vuông góc nhau}
+	{Hai lực hợp với nhau góc $60^\circ$}
+	{\True Hai lực cùng phương, cùng chiều}
+	\loigiai{
+		Khi hai lực cùng phương, cùng chiều thì
+		$\alpha=0^\circ$.
+		Độ lớn hợp lực là
+		\[
+		F=F_1+F_2.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 24----------%%
+\begin{ex}
+	Cho hai lực đồng quy có độ lớn
+	$F_1=F_2=30\ \mathrm{N}$.
+	Góc tạo bởi hai lực là $120^\circ$.
+	Độ lớn của hợp lực là
+	\choice
+	{$60\ \mathrm{N}$}
+	{$30\sqrt{2}\ \mathrm{N}$}
+	{\True $30\ \mathrm{N}$}
+	{$15\sqrt{3}\ \mathrm{N}$}
+	\loigiai{
+		Độ lớn hợp lực được xác định bởi
+		\[
+		F=\sqrt{F_1^2+F_2^2+2F_1F_2\cos\alpha}.
+		\]
+		Thay số:
+		\[
+		\begin{aligned}
+			F&=\sqrt{30^2+30^2
+				+2\cdot30\cdot30\cos120^\circ}\\
+			&=30\ \mathrm{N}.
+		\end{aligned}
+		\]
+	}
+\end{ex}
+
+%%----------Câu 25----------%%
+\begin{ex}
+	Hợp lực của hai lực có độ lớn $3\ \mathrm{N}$ và
+	$4\ \mathrm{N}$ có độ lớn $5\ \mathrm{N}$.
+	Góc giữa hai lực đó bằng bao nhiêu?
+	\choice
+	{\True $90^\circ$}
+	{$60^\circ$}
+	{$30^\circ$}
+	{$45^\circ$}
+	\loigiai{
+		Áp dụng công thức tổng hợp lực:
+		\[
+		F^2=F_1^2+F_2^2+2F_1F_2\cos\alpha.
+		\]
+		Suy ra
+		\[
+		\cos\alpha
+		=\dfrac{F^2-F_1^2-F_2^2}{2F_1F_2}
+		=\dfrac{5^2-3^2-4^2}{2\cdot3\cdot4}
+		=0.
+		\]
+		Vậy $\alpha=90^\circ$.
+	}
+\end{ex}
+
+%%----------Câu 26----------%%
+\begin{ex}
+	Cho hai lực đồng quy có độ lớn bằng $7\ \mathrm{N}$
+	và $11\ \mathrm{N}$. Giá trị của hợp lực có thể là
+	giá trị nào trong các giá trị sau đây?
+	\choice
+	{$19\ \mathrm{N}$}
+	{\True $15\ \mathrm{N}$}
+	{$3\ \mathrm{N}$}
+	{$2\ \mathrm{N}$}
+	\loigiai{
+		Độ lớn hợp lực của hai lực đồng quy thỏa mãn
+		\[
+		|F_1-F_2|\leq F\leq F_1+F_2.
+		\]
+		Thay số:
+		\[
+		|7-11|\leq F\leq7+11
+		\Rightarrow4\leq F\leq18.
+		\]
+		Vậy giá trị có thể là $15\ \mathrm{N}$.
+	}
+\end{ex}
+
+%%----------Câu 27----------%%
+\begin{ex}
+	Cho hai lực đồng quy có độ lớn bằng $8\ \mathrm{N}$
+	và $12\ \mathrm{N}$. Giá trị của hợp lực không thể
+	là giá trị nào trong các giá trị sau đây?
+	\choice
+	{$19\ \mathrm{N}$}
+	{$4\ \mathrm{N}$}
+	{\True $21\ \mathrm{N}$}
+	{$7\ \mathrm{N}$}
+	\loigiai{
+		Độ lớn hợp lực của hai lực đồng quy thỏa mãn
+		\[
+		|F_1-F_2|\leq F\leq F_1+F_2.
+		\]
+		Thay số:
+		\[
+		|8-12|\leq F\leq8+12
+		\Rightarrow4\leq F\leq20.
+		\]
+		Vì $21>20$ nên hợp lực không thể có độ lớn
+		bằng $21\ \mathrm{N}$.
+	}
+\end{ex}
+
+%%----------Câu 28----------%%
+\begin{ex}
+	Chất điểm chịu tác dụng đồng thời của hai lực có độ lớn
+	$F_1=F_2=10\ \mathrm{N}$.
+	Góc giữa hai vectơ lực bằng $30^\circ$.
+	Hợp lực của hai lực trên có độ lớn là
+	\choice
+	{\True $19{,}3\ \mathrm{N}$}
+	{$9{,}7\ \mathrm{N}$}
+	{$17{,}3\ \mathrm{N}$}
+	{$8{,}7\ \mathrm{N}$}
+	\loigiai{
+		Độ lớn hợp lực được xác định bởi
+		\[
+		F=\sqrt{F_1^2+F_2^2+2F_1F_2\cos\alpha}.
+		\]
+		Thay số:
+		\[
+		\begin{aligned}
+			F&=\sqrt{10^2+10^2
+				+2\cdot10\cdot10\cos30^\circ}\\
+			&\approx19{,}3\ \mathrm{N}.
+		\end{aligned}
+		\]
+	}
+\end{ex}
+
+%%----------Câu 29----------%%
+\begin{ex}
+	Gọi $F_1$, $F_2$ là độ lớn của hai lực thành phần,
+	$F$ là độ lớn hợp lực của chúng.
+	Câu nào sau đây là đúng?
+	\choice
+	{$F$ không bao giờ nhỏ hơn cả $F_1$ và $F_2$}
+	{$F$ không bao giờ bằng $F_1$ hoặc $F_2$}
+	{$F$ luôn luôn lớn hơn cả $F_1$ và $F_2$}
+	{\True Trong mọi trường hợp:
+		$|F_1-F_2|\leq F\leq F_1+F_2$}
+	\loigiai{
+		Độ lớn hợp lực đạt giá trị lớn nhất khi hai lực
+		cùng phương, cùng chiều:
+		\[
+		F_{\max}=F_1+F_2.
+		\]
+		Độ lớn hợp lực đạt giá trị nhỏ nhất khi hai lực
+		cùng phương, ngược chiều:
+		\[
+		F_{\min}=|F_1-F_2|.
+		\]
+		Do đó, trong mọi trường hợp:
+		\[
+		|F_1-F_2|\leq F\leq F_1+F_2.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 30----------%%
+\begin{ex}
+	Đại lượng đặc trưng cho mức quán tính của một vật là
+	\choice
+	{trọng lượng}
+	{\True khối lượng}
+	{vận tốc}
+	{lực}
+	\loigiai{
+		Khối lượng là đại lượng đặc trưng cho mức quán tính
+		của vật. Vật có khối lượng càng lớn thì mức quán tính
+		càng lớn và càng khó thay đổi vận tốc.
+	}
+\end{ex}
+
+%%----------Câu 31----------%%
+\begin{ex}
+	Chọn phát biểu đúng.
+	\choice
+	{\True Khi vật bị biến dạng hoặc vận tốc của vật thay đổi
+		thì chắc chắn đã có lực tác dụng lên vật}
+	{Khi một vật đang chuyển động mà đột nhiên không còn lực nào
+		tác dụng lên vật nữa thì vật sẽ dừng lại ngay lập tức}
+	{Lực là nguyên nhân gây ra chuyển động vì khi tác dụng lực
+		lên một vật đứng yên thì vật đó bắt đầu chuyển động}
+	{Theo định luật I Newton, nếu một vật không chịu tác dụng
+		của lực nào thì vật phải đứng yên}
+	\loigiai{
+		Lực là nguyên nhân làm thay đổi vận tốc của vật
+		hoặc làm vật bị biến dạng.
+		
+		Theo định luật I Newton, nếu một vật không chịu
+		tác dụng của lực nào hoặc hợp lực tác dụng lên vật
+		bằng không thì vật đang đứng yên sẽ tiếp tục đứng yên,
+		đang chuyển động sẽ tiếp tục chuyển động thẳng đều.
+	}
+\end{ex}
+
+%%----------Câu 32----------%%
+\begin{ex}
+	Quán tính là gì?
+	\choice
+	{\True Là khả năng bảo toàn vận tốc cả về hướng
+		và độ lớn của vật}
+	{Khả năng di chuyển nhanh hay chậm của vật}
+	{Khả năng thay đổi vận tốc của vật theo tình huống
+		chuyển động}
+	{Lực cản vật di chuyển hoặc đứng yên}
+	\loigiai{
+		Quán tính là tính chất của mọi vật có xu hướng
+		bảo toàn vận tốc cả về hướng và độ lớn.
+		
+		Đại lượng đặc trưng cho mức quán tính của vật
+		là khối lượng.
+	}
+\end{ex}
+
+%%----------Câu 33----------%%
+\begin{ex}
+	Tại sao khi cán búa bị lỏng, ta có thể làm chặt lại
+	bằng cách gõ mạnh đuôi cán xuống đất?
+	\begin{center}
+		\begin{tikzpicture}[line cap=round,line join=round,>=stealth,
+			scale=0.9]
+			% Mặt đất
+			\fill[gray!15] (-1.5,-0.3) rectangle (1.5,0);
+			\draw[thick] (-1.5,0)--(1.5,0);
+			\foreach \x in {-1.4,-1.2,...,1.4}{
+				\draw[gray] (\x,0)--++(-0.15,-0.2);
+			}
+			
+			% Cán búa
+			\filldraw[brown!45,draw=brown!80!black,
+			rounded corners=2pt]
+			(-0.13,0) rectangle (0.13,2.8);
+			
+			% Đầu búa
+			\filldraw[gray!65,draw=black,thick,
+			rounded corners=2pt]
+			(-0.8,2.3) rectangle (0.65,2.7);
+			\filldraw[gray!85,draw=black]
+			(-0.9,2.2) rectangle (-0.65,2.8);
+			
+			% Hướng chuyển động
+			\draw[->,red,very thick]
+			(1,2.2)--(1,0.9)
+			node[midway,right] {$\vec{v}$};
+			
+			% Chú thích
+			\draw[<-] (-0.5,2.7)--(-1.2,3.1)
+			node[left] {Đầu búa};
+			\draw[<-] (-0.13,1.4)--(-0.8,1.4)
+			node[left] {Cán búa};
+		\end{tikzpicture}
+	\end{center}
+	\choice
+	{\True Vì quán tính của đầu búa làm nó lún sâu vào cán}
+	{Vì lực tác dụng lên đầu búa tăng lên}
+	{Vì lực hút của Trái Đất lên đầu búa giảm đi}
+	{Vì lực ma sát giữa cán búa và đầu búa tăng lên}
+	\loigiai{
+		Khi gõ mạnh đuôi cán búa xuống đất, cán búa
+		đột ngột dừng lại.
+		
+		Do có quán tính, đầu búa vẫn có xu hướng tiếp tục
+		chuyển động xuống dưới, làm đầu búa được tra chặt
+		hơn vào cán.
+	}
+\end{ex}
+
+%%----------Câu 34----------%%
+\begin{ex}
+	Hành khách ngồi trên xe ô tô đang chuyển động,
+	xe bất ngờ rẽ trái. Theo quán tính, hành khách sẽ
+	\choice
+	{\True nghiêng sang phải}
+	{nghiêng sang trái}
+	{ngả người về phía sau}
+	{chúi người về phía trước}
+	\loigiai{
+		Khi xe đột ngột rẽ trái, do quán tính, hành khách
+		có xu hướng tiếp tục chuyển động theo hướng cũ.
+		
+		Vì vậy, so với xe, hành khách sẽ nghiêng sang phải.
+	}
+\end{ex}
+
+%%----------Câu 35----------%%
+\begin{ex}
+	Hai lực bằng nhau khi lần lượt tác dụng vào cùng một vật
+	làm cho vật chuyển động sẽ gây ra hai vectơ gia tốc
+	\choice
+	{\True giống nhau về hướng và bằng nhau về độ lớn}
+	{cùng phương, cùng chiều nhưng độ lớn khác nhau}
+	{giống nhau về hướng hoặc bằng nhau về độ lớn}
+	{cùng phương, ngược chiều và độ lớn bằng nhau}
+	\loigiai{
+		Theo định luật II Newton:
+		\[
+		\vec{a}=\dfrac{\vec{F}}{m}.
+		\]
+		Vì hai lực bằng nhau về vectơ nên
+		\[
+		\vec{F}_1=\vec{F}_2.
+		\]
+		Khi lần lượt đóng vai trò hợp lực tác dụng lên cùng
+		một vật, chúng gây ra hai vectơ gia tốc:
+		\[
+		\vec{a}_1=\dfrac{\vec{F}_1}{m}
+		=\dfrac{\vec{F}_2}{m}=\vec{a}_2.
+		\]
+		Vậy hai vectơ gia tốc giống nhau về hướng
+		và bằng nhau về độ lớn.
+	}
+\end{ex}
+
+%%----------Câu 36----------%%
+\begin{ex}
+	Đơn vị nào sau đây không phải là đơn vị của lực?
+	\choice
+	{$\mathrm{N}$}
+	{$\mathrm{kg\cdot m/s^2}$}
+	{\True $\mathrm{kg\cdot m/s}$}
+	{$\mathrm{mN}$}
+	\loigiai{
+		Theo định luật II Newton:
+		\[
+		F=ma.
+		\]
+		Đơn vị của lực trong hệ SI là
+		\[
+		1\ \mathrm{N}
+		=1\ \mathrm{kg\cdot m/s^2}.
+		\]
+		Ngoài ra, $\mathrm{mN}$ cũng là đơn vị của lực,
+		với $1\ \mathrm{mN}=10^{-3}\ \mathrm{N}$.
+		
+		Đơn vị $\mathrm{kg\cdot m/s}$ là đơn vị của
+		động lượng, không phải đơn vị của lực.
+	}
+\end{ex}
+
+%%----------Câu 37----------%%
+\begin{ex}
+	Đơn vị đo lực niutơn ($\mathrm{N}$) được viết theo
+	các đơn vị cơ bản trong hệ SI là
+	\choice
+	{$\mathrm{kg/m^2}$}
+	{\True $\mathrm{kg\cdot m/s^2}$}
+	{$\mathrm{kg/s^2}$}
+	{$\mathrm{kg\cdot m^2/s}$}
+	\loigiai{
+		Theo định luật II Newton, ta có $F=ma$.
+		
+		Khối lượng có đơn vị là $\mathrm{kg}$,
+		gia tốc có đơn vị là $\mathrm{m/s^2}$.
+		Do đó:
+		\[
+		1\ \mathrm{N}
+		=1\ \mathrm{kg\cdot m/s^2}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 38----------%%
+\begin{ex}
+	Trong các hiện tượng sau, hiện tượng nào xảy ra
+	không do quán tính?
+	\choice
+	{Lưỡi búa được tra vào cán khi gõ cán búa xuống nền}
+	{Khi xe chạy, hành khách ngồi trên xe nghiêng sang trái
+		khi xe rẽ sang phải}
+	{Bụi rơi khỏi áo khi ta rũ mạnh áo}
+	{\True Máy bay chạy trên đường băng trước khi cất cánh}
+	\loigiai{
+		Các hiện tượng tra lưỡi búa vào cán, hành khách
+		nghiêng người khi xe rẽ và bụi rơi khỏi áo khi rũ
+		mạnh đều là những biểu hiện của quán tính.
+		
+		Máy bay chạy trên đường băng trước khi cất cánh
+		để tăng tốc dưới tác dụng của lực đẩy động cơ,
+		nhằm đạt vận tốc cần thiết để cất cánh.
+		
+		Đây không phải là hiện tượng được giải thích
+		trực tiếp bằng quán tính.
+	}
+\end{ex}
+
+%%----------Câu 39----------%%
+\begin{ex}
+	Chọn câu phát biểu đúng.
+	\choice
+	{Nếu không có lực tác dụng vào vật thì vật
+		không chuyển động được}
+	{Vật chuyển động được là nhờ có lực tác dụng lên nó}
+	{Vật luôn chuyển động theo hướng của lực tác dụng}
+	{\True Nếu có hợp lực khác không tác dụng lên vật
+		thì vận tốc của vật bị thay đổi}
+	\loigiai{
+		Theo định luật II Newton:
+		\[
+		\vec{a}=\dfrac{\vec{F}_{\mathrm{hl}}}{m}.
+		\]
+		Khi hợp lực tác dụng lên vật khác không thì
+		gia tốc của vật khác không.
+		
+		Do đó, vectơ vận tốc của vật thay đổi về độ lớn
+		hoặc hướng, hoặc cả độ lớn và hướng.
+	}
+\end{ex}
+
+%%----------Câu 40----------%%
+\begin{ex}
+	Vật nào sau đây chuyển động theo quán tính?
+	\choice
+	{Vật chuyển động tròn đều}
+	{Vật chuyển động trên một đường thẳng}
+	{Vật rơi tự do từ trên cao xuống, không ma sát}
+	{\True Vật đang chuyển động khi tất cả các lực
+		tác dụng lên vật đột ngột mất đi}
+	\loigiai{
+		Theo định luật I Newton, khi một vật đang chuyển động
+		mà không còn chịu tác dụng của lực nào thì vật
+		tiếp tục chuyển động thẳng đều.
+		
+		Đó là chuyển động theo quán tính.
+	}
+\end{ex}
+
+%%----------Câu 41----------%%
+
+
+%%----------Câu 42----------%%
+\begin{ex}
+	Khi đang đi xe đạp trên đường nằm ngang,
+	nếu ta ngừng đạp, xe vẫn tự di chuyển.
+	Đó là nhờ
+	\choice
+	{trọng lượng của xe}
+	{lực ma sát nhỏ}
+	{\True quán tính của xe}
+	{phản lực của mặt đường}
+	\loigiai{
+		Khi ngừng đạp, do quán tính, xe đạp vẫn có xu hướng
+		bảo toàn vận tốc nên tiếp tục chuyển động.
+		
+		Tuy nhiên, do chịu tác dụng của lực ma sát và
+		lực cản không khí, vận tốc của xe giảm dần,
+		sau đó xe dừng lại.
+	}
+\end{ex}
+
+%%----------Câu 43----------%%
+\begin{ex}
+	Hiện tượng nào sau đây không thể hiện tính quán tính?
+	\choice
+	{Khi bút máy bị tắc mực, ta vẩy mạnh để mực văng ra}
+	{\True Viên bi có khối lượng lớn lăn xuống máng nghiêng
+		nhanh hơn viên bi có khối lượng nhỏ}
+	{Ô tô đang chạy, động cơ tắt máy nhưng xe vẫn chạy thêm
+		một đoạn nữa rồi mới dừng lại}
+	{Một người đang đứng trên xe buýt, xe hãm phanh đột ngột,
+		người có xu hướng bị ngã về phía trước}
+	\loigiai{
+		Quán tính là tính chất của vật có xu hướng bảo toàn
+		vận tốc cả về hướng và độ lớn.
+		
+		Các hiện tượng vẩy bút, ô tô tiếp tục chuyển động
+		khi tắt máy và hành khách ngã về phía trước khi
+		xe phanh đột ngột đều thể hiện tính quán tính.
+		
+		Khối lượng lớn không phải là nguyên nhân khiến viên bi
+		lăn xuống máng nghiêng nhanh hơn viên bi có khối lượng nhỏ.
+		Do đó, hiện tượng ở phương án B không thể hiện
+		tính quán tính.
+	}
+\end{ex}
+
+%%----------Câu 44----------%%
+\begin{ex}
+	Hãy chỉ ra kết luận sai. Lực là nguyên nhân làm cho
+	\choice
+	{\True vật chuyển động}
+	{hình dạng của vật thay đổi}
+	{độ lớn vận tốc của vật thay đổi}
+	{hướng chuyển động của vật thay đổi}
+	\loigiai{
+		Lực là nguyên nhân làm vật bị biến dạng
+		hoặc làm thay đổi vận tốc của vật.
+		
+		Theo định luật I Newton, một vật đang chuyển động
+		vẫn có thể tiếp tục chuyển động thẳng đều khi
+		không chịu tác dụng của lực nào.
+		
+		Do đó, lực không phải là nguyên nhân duy trì
+		chuyển động của vật.
+	}
+\end{ex}
+
+%%----------Câu 45----------%%
+\begin{ex}
+	Khi một xe buýt đang chạy thì bất ngờ hãm phanh đột ngột,
+	các hành khách sẽ
+	\choice
+	{ngả người về phía sau}
+	{ngả người sang bên cạnh}
+	{đứng lại ngay}
+	{\True chúi người về phía trước}
+	\loigiai{
+		Khi xe buýt hãm phanh đột ngột, vận tốc của xe
+		giảm nhanh.
+		
+		Do quán tính, cơ thể hành khách có xu hướng
+		tiếp tục chuyển động theo hướng và vận tốc cũ.
+		
+		Vì vậy, hành khách sẽ chúi người về phía trước.
+	}
+\end{ex}
+
+%%----------Câu 46----------%%
+\begin{ex}
+	Một vật đang chuyển động thẳng đều bỗng chịu tác dụng
+	đồng thời của ba lực có độ lớn khác nhau, nhưng có hợp lực
+	bằng không. Vật sẽ chuyển động tiếp như thế nào?
+	\choice
+	{Dừng lại và đứng yên}
+	{Chuyển động theo phương của lực lớn nhất}
+	{\True Chuyển động thẳng đều như cũ}
+	{Chuyển động thẳng với tốc độ lớn hơn}
+	\loigiai{
+		Theo đề bài, hợp lực của ba lực tác dụng lên vật là
+		\[
+		\vec{F}_{\mathrm{hl}}
+		=\vec{F}_1+\vec{F}_2+\vec{F}_3
+		=\vec{0}.
+		\]
+		Theo định luật II Newton:
+		\[
+		\vec{a}
+		=\dfrac{\vec{F}_{\mathrm{hl}}}{m}
+		=\vec{0}.
+		\]
+		Do đó, vận tốc của vật không thay đổi.
+		Vật tiếp tục chuyển động thẳng đều như cũ.
+	}
+\end{ex}
+
+%%----------Câu 47----------%%
+\begin{ex}
+	Một lực $40\ \mathrm{kN}$ tác dụng lên một vật
+	có khối lượng $8$ tấn.
+	Coi lực này là hợp lực tác dụng lên vật.
+	Vật chuyển động với gia tốc bằng
+	\choice
+	{$0{,}005\ \mathrm{m/s^2}$}
+	{\True $5\ \mathrm{m/s^2}$}
+	{$3{,}2\ \mathrm{m/s^2}$}
+	{$32\ \mathrm{m/s^2}$}
+	\loigiai{
+		Đổi đơn vị:
+		\[
+		F=40\ \mathrm{kN}=40\,000\ \mathrm{N}.
+		\]
+		\[
+		m=8\ \text{tấn}=8\,000\ \mathrm{kg}.
+		\]
+		Theo định luật II Newton, gia tốc của vật là
+		\[
+		a=\dfrac{F}{m}
+		=\dfrac{40\,000}{8\,000}
+		=5\ \mathrm{m/s^2}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 48----------%%
+\begin{ex}
+	Một vật có khối lượng $m=500\ \mathrm{g}$
+	đang chuyển động với gia tốc $a=60\ \mathrm{cm/s^2}$.
+	Hợp lực tác dụng lên vật có độ lớn là
+	\choice
+	{$F=30\ \mathrm{N}$}
+	{$F=3\ \mathrm{N}$}
+	{\True $F=0{,}3\ \mathrm{N}$}
+	{$F=0{,}03\ \mathrm{N}$}
+	\loigiai{
+		Đổi đơn vị:
+		\[
+		\begin{aligned}
+			m&=500\ \mathrm{g}=0{,}5\ \mathrm{kg},\\
+			a&=60\ \mathrm{cm/s^2}
+			=0{,}6\ \mathrm{m/s^2}.
+		\end{aligned}
+		\]
+		Theo định luật II Newton:
+		\[
+		F=ma=0{,}5\cdot0{,}6
+		=0{,}3\ \mathrm{N}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 49----------%%
+\begin{ex}
+	Một vật đang chuyển động dưới tác dụng của hợp lực
+	$F_1$ với gia tốc $a_1$.
+	Nếu tăng độ lớn hợp lực lên $F_2=2F_1$
+	thì gia tốc của vật là $a_2$ bằng
+	\choice
+	{$a_2=\dfrac{a_1}{2}$}
+	{$a_2=a_1$}
+	{\True $a_2=2a_1$}
+	{$a_2=4a_1$}
+	\loigiai{
+		Theo định luật II Newton:
+		\[
+		a_1=\dfrac{F_1}{m};
+		\qquad
+		a_2=\dfrac{F_2}{m}.
+		\]
+		Vì khối lượng của vật không đổi nên
+		\[
+		\dfrac{a_2}{a_1}
+		=\dfrac{F_2}{F_1}=2.
+		\]
+		Suy ra
+		\[
+		a_2=2a_1.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 50----------%%
+\begin{ex}
+	Người ta tác dụng lên một vật ở trạng thái nghỉ
+	một hợp lực không đổi $\vec{F}$ thì sau
+	$0{,}5\ \mathrm{s}$, vật này đạt tốc độ
+	$1\ \mathrm{m/s}$.
+	Nếu giữ nguyên hướng của lực mà tăng gấp đôi
+	độ lớn hợp lực tác dụng vào vật thì gia tốc
+	của vật bằng
+	\choice
+	{$1\ \mathrm{m/s^2}$}
+	{$2\ \mathrm{m/s^2}$}
+	{\True $4\ \mathrm{m/s^2}$}
+	{$3\ \mathrm{m/s^2}$}
+	\loigiai{
+		Vật xuất phát từ trạng thái nghỉ nên $v_0=0$.
+		
+		Gia tốc ban đầu của vật là
+		\[
+		a_1=\dfrac{v-v_0}{t}
+		=\dfrac{1-0}{0{,}5}
+		=2\ \mathrm{m/s^2}.
+		\]
+		Theo định luật II Newton, khi khối lượng không đổi,
+		gia tốc tỉ lệ thuận với độ lớn hợp lực tác dụng lên vật:
+		\[
+		\dfrac{a_2}{a_1}
+		=\dfrac{F_2}{F_1}=2.
+		\]
+		Vậy gia tốc của vật sau khi tăng lực là
+		\[
+		a_2=2a_1=2\cdot2=4\ \mathrm{m/s^2}.
+		\]
+	}
+\end{ex}
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ans}
+
+%=====================================================%
+\subsection{Trong mỗi ý a), b), c), d) ở mỗi câu, chọn Đúng hoặc Sai.}
+\setcounter{ex}{0}
+%------------------------------------------------------%
+\Opensolutionfile{ansbook}[Ansbook/hk1TVGTF]
+\Opensolutionfile{ansex}[Ans/LGTFhk1TVGTF]
+
+% (Không có ĐS)
+
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ansbook}
+
+%=====================================================%
+\subsection{Trả lời ngắn. Ghi đáp án}
+\setcounter{ex}{0}
+%------------------------------------------------------%
+\Opensolutionfile{ansbt}[Ansbook/hk1TVGSA]
+\Opensolutionfile{ansex}[Ans/LGTLNhk1TVGSA]
+
+% (Không có TL ngắn)
+
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ansbt}
+
+%----------------------------------------------%
+\subsection{Trả lời tự luận. Mỗi câu trả lời ghi rõ cách làm.}
+\Opensolutionfile{ansbt}[Ansbook/hk1TVGBT]
+\Opensolutionfile{ansex}[Ans/LGTLhk1TVGBT]
+\setcounter{bt}{0}
+
+% (Không có BT tự luận)
+
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ansbt}
+\BangDapAnBai
+\newpage
+
+%=====================================================%
+
+%\begin{center}
+%   \Large\bfseries\sffamily PHẦN ĐÁP ÁN  \\ Chương~\ref{sec:\thesection}:~\nameref{sec:\thesection}
+%\end{center}
+%\setcounterref{subsection}{0}
+%\begin{enumerate}
+% \item {\Large\textcolor{red}{\textbf{Trắc nghiệm}}}
+%\begin{flushleft}
+%
+%\end{flushleft}
+% \item {\Large\textcolor{red}{\textbf{Đúng Sai }}}
+%\begin{flushleft}
+%
+%\end{flushleft}
+%\item {\Large\textcolor{red}{\textbf{Trả lời ngắn}}}
+%\begin{flushleft}
+%
+%\end{flushleft}
+%\item {\Large\textcolor{red}{\textbf{Bài tập tự luận}}}
+%\begin{flushleft}
+%
+%\end{flushleft}
+%\end{enumerate}
+%\newpage
+
+%=====================================================%
+%\begin{center}
+%\Large\bfseries\sffamily PHẦN ĐÁP ÁN CHI TIẾT \\  Chương~\ref{sec:\thesection}:~\nameref{sec:\thesection}
+%\end{center}
+
+%\setcounterref{subsection}{0}
+%\begin{enumerate}
+%\item {\Large\textcolor{red}{\textbf{Trắc nghiệm}}}
+%
+%\item {\Large\textcolor{red}{\textbf{Đúng Sai }}}
+%
+% \item {\Large\textcolor{red}{\textbf{Trả lời ngắn}}}
+%
+% \item {\Large\textcolor{red}{\textbf{Bài tập tự luận}}}
+%
+%\end{enumerate}
+%\newpage
