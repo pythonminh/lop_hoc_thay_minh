@@ -1,0 +1,684 @@
+\section{Đề cương ôn tập cuối học kì I – Vật lí 10 (NCT)}
+\label{sec:hk1NCT}
+%
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+\setcounter{dang}{0}
+\setcounter{dn}{0}
+\setcounter{vd}{0}
+%\tableofcontents
+\hienthiloigiai
+%\anloigiai
+
+
+%=====================================================%
+% BÀI TẬP CƠ BẢN (btmau đặt trước)
+%=====================================================%
+
+% (Không có btmau)
+
+
+%=====================================================%
+\subsection{Trắc nghiệm. Mỗi câu hỏi thí sinh chỉ chọn một phương án.}
+\setcounter{ex}{0}
+%------------------------------------------------------%
+\Opensolutionfile{ans}[Ans/hk1NCTTN]
+\Opensolutionfile{ansex}[Ans/LGhk1NCTTN]
+
+%%----------Câu 1----------%%
+\begin{ex}
+	Một vật có khối lượng $M$, được ném ngang với vận tốc 
+	ban đầu $v$ ở độ cao $h$. Bỏ qua sức cản của không khí.
+	Tầm bay xa của vật phụ thuộc vào
+	\choice
+	{$M$ và $v$}
+	{$M$ và $h$}
+	{\True $v$ và $h$}
+	{$M$, $v$ và $h$}
+	\loigiai{
+		Thời gian chuyển động của vật là
+		\[
+		t=\sqrt{\dfrac{2h}{g}}.
+		\]
+		Tầm bay xa của vật:
+		\[
+		L=vt=v\sqrt{\dfrac{2h}{g}}.
+		\]
+		Với $g$ không đổi, tầm bay xa phụ thuộc vào 
+		vận tốc ban đầu $v$ và độ cao $h$.
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+	Trong hình vẽ, gia tốc của vật tại đỉnh $I$ có
+	\begin{center}
+		\begin{tikzpicture}[>=stealth,line cap=round,
+			line join=round,scale=1]
+			\coordinate (O) at (0,0);
+			\coordinate (I) at (2.5,1.875);
+			\coordinate (H) at (0,1.875);
+			\coordinate (K) at (2.5,0);
+			
+			\draw[->] (-0.3,0)--(5.8,0) node[right] {$x$};
+			\draw[->] (0,-0.3)--(0,2.9) node[above] {$y$};
+			
+			\draw[blue,very thick,domain=0:5,samples=100]
+			plot (\x,{1.5*\x-0.3*\x*\x});
+			
+			\draw[dashed] (H)--(I)--(K);
+			
+			\draw[->,red,thick] (O)--(0.8,1.2)
+			node[above right] {$\vec{v}_0$};
+			\draw[->,red,thick] (O)--(0.8,0)
+			node[midway,below] {$v_{0x}$};
+			\draw[->,red,thick] (O)--(0,1.2)
+			node[midway,left] {$v_{0y}$};
+			
+			\draw[->,red,thick] (I)--++(1,0)
+			node[above] {$\vec{v}$};
+			
+			\draw (0.45,0) arc (0:56.31:0.45);
+			\node at (0.65,0.27) {$\alpha$};
+			
+			\fill (I) circle (1pt) node[above] {$I$};
+			\fill (O) circle (1pt) node[below left] {$O$};
+			\node[left] at (H) {$H$};
+			\node[below] at (K) {$K$};
+		\end{tikzpicture}
+	\end{center}
+	\choice
+	{hướng ngang theo chiều từ $H$ đến $I$}
+	{hướng ngang theo chiều từ $I$ đến $H$}
+	{\True hướng thẳng đứng xuống dưới}
+	{hướng thẳng đứng lên trên}
+	\loigiai{
+		Bỏ qua sức cản của không khí, trong quá trình 
+		chuyển động vật chỉ chịu tác dụng của trọng lực.
+		Theo định luật II Newton:
+		\[
+		\vec{a}=\dfrac{\vec{P}}{m}=\vec{g}.
+		\]
+		Do đó, tại mọi vị trí trên quỹ đạo, kể cả tại đỉnh 
+		$I$, gia tốc luôn hướng thẳng đứng xuống dưới.
+	}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}
+	Quỹ đạo chuyển động của vật ném ngang là một
+	\choice
+	{đường tròn}
+	{đường thẳng}
+	{đường xoáy ốc}
+	{\True nhánh parabol}
+	\loigiai{
+		Chọn gốc tọa độ tại vị trí ném, trục $Ox$ cùng 
+		chiều vận tốc ban đầu, trục $Oy$ hướng xuống dưới.
+		
+		Phương trình chuyển động:
+		\[
+		\begin{cases}
+			x=v_0t,\\
+			y=\dfrac{1}{2}gt^2.
+		\end{cases}
+		\]
+		Khử $t$, ta được phương trình quỹ đạo:
+		\[
+		y=\dfrac{g}{2v_0^2}x^2.
+		\]
+		Vậy quỹ đạo chuyển động là một nhánh parabol.
+	}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}
+	Từ trên một máy bay đang chuyển động đều theo phương 
+	nằm ngang, người ta thả một vật rơi xuống đất.
+	Bỏ qua sức cản của không khí. Nhận xét nào sau đây là sai?
+	\choice
+	{Người quan sát đứng trên mặt đất nhìn thấy quỹ đạo 
+		của vật là một phần của parabol}
+	{\True Người quan sát đứng trên máy bay nhìn thấy quỹ 
+		đạo của vật là một phần của parabol}
+	{Người quan sát đứng trên máy bay nhìn thấy quỹ đạo 
+		của vật là một đường thẳng đứng}
+	{Vị trí chạm đất ở ngay phía dưới máy bay theo 
+		phương thẳng đứng}
+	\loigiai{
+		Đối với người quan sát trên mặt đất, vật có vận tốc 
+		ban đầu theo phương ngang bằng vận tốc của máy bay.
+		Vì vậy, vật chuyển động theo quỹ đạo parabol.
+		
+		Đối với người quan sát trên máy bay, vận tốc tương đối 
+		của vật theo phương ngang bằng không nên vật có 
+		quỹ đạo là một đường thẳng đứng.
+		
+		Do đó, phát biểu ở phương án B là sai.
+	}
+\end{ex}
+
+%%----------Câu 5----------%%
+\begin{ex}
+	Trong chuyển động ném ngang, gia tốc của vật tại 
+	một vị trí bất kì luôn có đặc điểm là hướng theo
+	\choice
+	{phương ngang, cùng chiều chuyển động}
+	{phương ngang, ngược chiều chuyển động}
+	{phương thẳng đứng, chiều từ dưới lên trên}
+	{\True phương thẳng đứng, chiều từ trên xuống dưới}
+	\loigiai{
+		Bỏ qua sức cản của không khí, vật chỉ chịu tác dụng 
+		của trọng lực nên
+		\[
+		\vec{a}=\vec{g}.
+		\]
+		Gia tốc trọng trường có phương thẳng đứng, 
+		chiều từ trên xuống dưới.
+	}
+\end{ex}
+
+%%----------Câu 6----------%%
+\begin{ex}
+	Một vật được ném theo phương ngang từ độ cao $h$ 
+	so với mặt đất. Chọn hệ tọa độ $Oxy$ có gốc $O$ 
+	tại mặt đất, trục $Oy$ hướng thẳng đứng lên trên.
+	Phương trình tọa độ theo phương $Oy$ nào sau đây là đúng?
+	\choice
+	{$y=\dfrac{1}{2}gt^2$}
+	{$y=h+\dfrac{1}{2}gt^2$}
+	{\True $y=h-\dfrac{1}{2}gt^2$}
+	{$y=h-gt^2$}
+	\loigiai{
+		Theo phương thẳng đứng, vật có
+		\[
+		y_0=h;\quad v_{0y}=0;\quad a_y=-g.
+		\]
+		Áp dụng phương trình chuyển động thẳng biến đổi đều:
+		\[
+		y=y_0+v_{0y}t+\dfrac{1}{2}a_yt^2.
+		\]
+		Suy ra
+		\[
+		\boxed{y=h-\dfrac{1}{2}gt^2}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 7----------%%
+\begin{ex}
+	Một vật được ném ngang từ độ cao $h$ với vận tốc 
+	ban đầu $v_0$. Bỏ qua sức cản của không khí.
+	Thời gian vật rơi đến mặt đất là
+	\choice
+	{\True $t=\sqrt{\dfrac{2h}{g}}$}
+	{$t=\sqrt{\dfrac{h}{g}}$}
+	{$t=\sqrt{\dfrac{h}{2g}}$}
+	{$t=\sqrt{\dfrac{g}{2h}}$}
+	\loigiai{
+		Theo phương thẳng đứng, vật chuyển động rơi tự do 
+		với vận tốc ban đầu bằng không.
+		
+		Khi vật chạm đất:
+		\[
+		h=\dfrac{1}{2}gt^2.
+		\]
+		Suy ra
+		\[
+		t=\sqrt{\dfrac{2h}{g}}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 8----------%%
+\begin{ex}
+	Tầm xa của vật ném ngang từ độ cao $h$ với vận tốc 
+	ban đầu $v_0$ là
+	\choice
+	{$L=v_0\sqrt{\dfrac{h}{g}}$}
+	{\True $L=v_0\sqrt{\dfrac{2h}{g}}$}
+	{$L=\dfrac{v_0^2}{g}$}
+	{$L=\dfrac{v_0^2}{2g}$}
+	\loigiai{
+		Thời gian chuyển động của vật:
+		\[
+		t=\sqrt{\dfrac{2h}{g}}.
+		\]
+		Tầm bay xa của vật:
+		\[
+		L=v_0t=v_0\sqrt{\dfrac{2h}{g}}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 9----------%%
+\begin{ex}
+	Một vật được ném từ mặt đất với vận tốc $v_0$ nghiêng 
+	một góc $\alpha$ với phương ngang.
+	Xác định góc $\alpha$ để tầm xa lớn nhất.
+	Bỏ qua sức cản của không khí.
+	\choice
+	{\True $\alpha=\dfrac{\pi}{4}$}
+	{$\alpha=\dfrac{\pi}{3}$}
+	{$\alpha=\dfrac{\pi}{2}$}
+	{$\alpha=\dfrac{\pi}{6}$}
+	\loigiai{
+		Tầm bay xa của vật ném xiên từ mặt đất là
+		\[
+		L=\dfrac{v_0^2\sin2\alpha}{g}.
+		\]
+		Với $v_0$ và $g$ không đổi, tầm bay xa đạt giá trị 
+		lớn nhất khi
+		\[
+		\sin2\alpha=1
+		\Rightarrow 2\alpha=90^\circ.
+		\]
+		Suy ra
+		\[
+		\alpha=45^\circ=\dfrac{\pi}{4}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 10----------%%
+\begin{ex}
+	Vật A có khối lượng gấp hai lần vật B.
+	Ném hai vật theo phương ngang với cùng tốc độ đầu 
+	ở cùng một vị trí. Nếu bỏ qua mọi lực cản thì
+	\choice
+	{vị trí chạm đất của vật A xa hơn vị trí chạm đất 
+		của vật B}
+	{vị trí chạm đất của vật B xa hơn vị trí chạm đất 
+		của vật A}
+	{\True vật A và B rơi cùng vị trí}
+	{chưa đủ dữ kiện để kết luận}
+	\loigiai{
+		Tầm bay xa của vật ném ngang được xác định bởi
+		\[
+		L=v_0\sqrt{\dfrac{2h}{g}}.
+		\]
+		Hai vật được ném từ cùng độ cao và cùng vận tốc đầu 
+		nên có tầm bay xa bằng nhau.
+		
+		Tầm bay xa không phụ thuộc vào khối lượng của vật.
+	}
+\end{ex}
+
+%%----------Câu 11----------%%
+\begin{ex}
+	Từ sân thượng cao $60\ \mathrm{m}$, một người ném 
+	một hòn đá theo phương ngang với $v_0=20\ \mathrm{m/s}$.
+	Lấy $g=10\ \mathrm{m/s^2}$.
+	Coi sức cản không khí không đáng kể.
+	Chọn gốc $O$ tại mặt đất, trục $Oy$ hướng lên đi qua 
+	điểm ném. Phương trình quỹ đạo của hòn sỏi là
+	\choice
+	{$y=60-\dfrac{x}{80}$}
+	{$y=60-\dfrac{x^2}{400}$}
+	{\True $y=60-\dfrac{x^2}{80}$}
+	{$y=60-\dfrac{x^2}{20}$}
+	\loigiai{
+		Phương trình chuyển động theo hai phương:
+		\[
+		\begin{cases}
+			x=v_0t=20t,\\
+			y=h-\dfrac{1}{2}gt^2=60-5t^2.
+		\end{cases}
+		\]
+		Từ phương trình thứ nhất:
+		\[
+		t=\dfrac{x}{20}.
+		\]
+		Thay vào phương trình thứ hai:
+		\[
+		y=60-5\left(\dfrac{x}{20}\right)^2
+		=60-\dfrac{x^2}{80}.
+		\]
+		Vậy phương trình quỹ đạo là
+		\[
+		\boxed{y=60-\dfrac{x^2}{80}}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 12----------%%
+\begin{ex}
+	Ném một vật nhỏ theo phương ngang với vận tốc ban đầu 
+	là $5\ \mathrm{m/s}$, tầm xa của vật là $15\ \mathrm{m}$.
+	Coi sức cản không khí không đáng kể.
+	Thời gian rơi của vật là
+	\choice
+	{$2\ \mathrm{s}$}
+	{$4\ \mathrm{s}$}
+	{$1\ \mathrm{s}$}
+	{\True $3\ \mathrm{s}$}
+	\loigiai{
+		Tầm xa của vật ném ngang là
+		\[
+		L=v_0t.
+		\]
+		Suy ra thời gian rơi của vật:
+		\[
+		t=\dfrac{L}{v_0}=\dfrac{15}{5}
+		=3\ \mathrm{s}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 13----------%%
+\begin{ex}
+	Phương trình quỹ đạo của một vật được ném theo 
+	phương nằm ngang có dạng
+	$y=\dfrac{x^2}{10}$.
+	Biết $g=9{,}8\ \mathrm{m/s^2}$.
+	Vận tốc ban đầu của vật là
+	\choice
+	{\True $7\ \mathrm{m/s}$}
+	{$5\ \mathrm{m/s}$}
+	{$2{,}5\ \mathrm{m/s}$}
+	{$4{,}9\ \mathrm{m/s}$}
+	\loigiai{
+		Phương trình quỹ đạo của vật ném ngang có dạng
+		\[
+		y=\dfrac{g}{2v_0^2}x^2.
+		\]
+		Đồng nhất hệ số của $x^2$:
+		\[
+		\dfrac{g}{2v_0^2}=\dfrac{1}{10}.
+		\]
+		Suy ra
+		\[
+		v_0=\sqrt{5g}
+		=\sqrt{5\cdot9{,}8}
+		=7\ \mathrm{m/s}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 14----------%%
+\begin{ex}
+	Ném một vật nhỏ theo phương ngang với vận tốc ban đầu 
+	là $5\ \mathrm{m/s}$, tầm xa của vật là $15\ \mathrm{m}$.
+	Lấy $g=10\ \mathrm{m/s^2}$.
+	Coi sức cản không khí không đáng kể.
+	Độ cao của vật so với mặt đất lúc ném là
+	\choice
+	{$50\ \mathrm{m}$}
+	{\True $45\ \mathrm{m}$}
+	{$75\ \mathrm{m}$}
+	{$30\ \mathrm{m}$}
+	\loigiai{
+		Thời gian chuyển động của vật:
+		\[
+		t=\dfrac{L}{v_0}=\dfrac{15}{5}=3\ \mathrm{s}.
+		\]
+		Độ cao điểm ném:
+		\[
+		h=\dfrac{1}{2}gt^2
+		=\dfrac{1}{2}\cdot10\cdot3^2
+		=45\ \mathrm{m}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 15----------%%
+
+
+%%----------Câu 16----------%%
+\begin{ex}
+	Một vật được ném với vận tốc $12\ \mathrm{m/s}$ 
+	từ mặt đất với góc ném $\alpha=30^\circ$ so với 
+	mặt phẳng ngang. Lấy $g=10\ \mathrm{m/s^2}$.
+	Coi sức cản không khí không đáng kể.
+	Vật đạt đến độ cao cực đại là
+	\choice
+	{$3{,}6\ \mathrm{m}$}
+	{\True $1{,}8\ \mathrm{m}$}
+	{$9{,}8\ \mathrm{m}$}
+	{$7{,}2\ \mathrm{m}$}
+	\loigiai{
+		Thành phần vận tốc ban đầu theo phương thẳng đứng:
+		\[
+		v_{0y}=v_0\sin\alpha
+		=12\sin30^\circ=6\ \mathrm{m/s}.
+		\]
+		Tại vị trí cao nhất, $v_y=0$.
+		Độ cao cực đại của vật:
+		\[
+		H=\dfrac{v_{0y}^2}{2g}
+		=\dfrac{6^2}{2\cdot10}
+		=1{,}8\ \mathrm{m}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 17----------%%
+\begin{ex}
+	Một vật được ném theo phương ngang từ độ cao 
+	$125\ \mathrm{m}$, có tầm ném xa là $120\ \mathrm{m}$.
+	Bỏ qua sức cản của không khí.
+	Lấy $g=10\ \mathrm{m/s^2}$.
+	Vận tốc ban đầu và tốc độ của vật lúc chạm đất là
+	\choice
+	{$v_0=44\ \mathrm{m/s}$; $v=40\ \mathrm{m/s}$}
+	{$v_0=34\ \mathrm{m/s}$; $v=46{,}5520\ \mathrm{m/s}$}
+	{\True $v_0=24\ \mathrm{m/s}$; $v=55{,}462\ \mathrm{m/s}$}
+	{$v_0=24\ \mathrm{m/s}$; $v=50{,}25\ \mathrm{m/s}$}
+	\loigiai{
+		Thời gian chuyển động của vật:
+		\[
+		t=\sqrt{\dfrac{2h}{g}}
+		=\sqrt{\dfrac{2\cdot125}{10}}
+		=5\ \mathrm{s}.
+		\]
+		Vận tốc ban đầu:
+		\[
+		v_0=\dfrac{L}{t}=\dfrac{120}{5}
+		=24\ \mathrm{m/s}.
+		\]
+		Thành phần vận tốc theo phương thẳng đứng 
+		khi chạm đất:
+		\[
+		v_y=gt=10\cdot5=50\ \mathrm{m/s}.
+		\]
+		Tốc độ của vật khi chạm đất:
+		\[
+		v=\sqrt{v_0^2+v_y^2}
+		=\sqrt{24^2+50^2}
+		\approx55{,}462\ \mathrm{m/s}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 18----------%%
+\begin{ex}
+	Một máy bay ném bom đang bay theo phương ngang 
+	ở độ cao $2\ \mathrm{km}$ với vận tốc 
+	$v_0=504\ \mathrm{km/h}$.
+	Hỏi viên phi công phải thả bom từ xa cách mục tiêu 
+	bao nhiêu (theo phương ngang) để bom rơi trúng mục tiêu?
+	Biết quả bom được thả theo phương ngang.
+	Lấy $g=10\ \mathrm{m/s^2}$.
+	Coi sức cản không khí không đáng kể.
+	\choice
+	{$2\ \mathrm{km}$}
+	{$3{,}44\ \mathrm{km}$}
+	{\True $2{,}8\ \mathrm{km}$}
+	{$3{,}8\ \mathrm{km}$}
+	\loigiai{
+
+		Đổi đơn vị:
+		\[
+		h=2\,000\ \mathrm{m};
+		\quad v_0=\dfrac{504}{3{,}6}=140\ \mathrm{m/s}.
+		\]
+		Thời gian chuyển động:
+		\[
+		t=\sqrt{\dfrac{2h}{g}}
+		=\sqrt{\dfrac{2\cdot2\,000}{10}}
+		=20\ \mathrm{s}.
+		\]
+		Khoảng cách theo phương ngang:
+		\[
+		L=v_0t=140\cdot20
+		=2\,800\ \mathrm{m}=2{,}8\ \mathrm{km}.
+		\]
+		Kết quả đúng là $2{,}8\ \mathrm{km}$.
+		Không có phương án nào khớp với kết quả tính được.
+	}
+\end{ex}
+
+%%----------Câu 19----------%%
+\begin{ex}
+	Một vật được ném ngang với vận tốc 
+	$v_0=30\ \mathrm{m/s}$, ở độ cao $h=80\ \mathrm{m}$.
+	Lấy $g=10\ \mathrm{m/s^2}$.
+	Coi sức cản không khí không đáng kể.
+	Tầm bay xa và tốc độ của vật khi chạm đất là
+	\choice
+	{\True $120\ \mathrm{m}$; $50\ \mathrm{m/s}$}
+	{$50\ \mathrm{m}$; $120\ \mathrm{m/s}$}
+	{$120\ \mathrm{m}$; $70\ \mathrm{m/s}$}
+	{$120\ \mathrm{m}$; $10\ \mathrm{m/s}$}
+	\loigiai{
+		Thời gian chuyển động của vật:
+		\[
+		t=\sqrt{\dfrac{2h}{g}}
+		=\sqrt{\dfrac{2\cdot80}{10}}
+		=4\ \mathrm{s}.
+		\]
+		Tầm bay xa:
+		\[
+		L=v_0t=30\cdot4=120\ \mathrm{m}.
+		\]
+		Thành phần vận tốc theo phương thẳng đứng 
+		khi chạm đất:
+		\[
+		v_y=gt=10\cdot4=40\ \mathrm{m/s}.
+		\]
+		Tốc độ chạm đất:
+		\[
+		v=\sqrt{v_0^2+v_y^2}
+		=\sqrt{30^2+40^2}=50\ \mathrm{m/s}.
+		\]
+		
+		\begin{center}
+			\begin{tikzpicture}[>=stealth,line cap=round,
+				line join=round,x=0.045cm,y=0.045cm]
+				\draw[->] (-5,0)--(140,0) node[right] {$x$};
+				\draw[->] (0,5)--(0,-100) node[below] {$y$};
+				\draw[blue,very thick,domain=0:120,samples=100]
+				plot (\x,{-\x*\x/180});
+				
+				\draw[thick] (-10,-80)--(150,-80);
+				\fill[gray!20] (-10,-85) rectangle (150,-80);
+				
+				\draw[dashed] (120,0)--(120,-80);
+				\draw[<->] (-12,0)--(-12,-80)
+				node[midway,left] {$80\ \mathrm{m}$};
+				\draw[<->] (0,-95)--(120,-95)
+				node[midway,below] {$120\ \mathrm{m}$};
+				
+				\draw[->,red,thick] (0,0)--(35,0)
+				node[above] {$\vec{v}_0$};
+				
+				\draw[->,red,thick] (120,-80)--++(18,-24)
+				node[right] {$\vec{v}$};
+				\draw[->,red,thick] (120,-80)--++(18,0)
+				node[above] {$\vec{v}_x$};
+				\draw[->,purple,thick] (120,-80)--++(0,-24)
+				node[below] {$\vec{v}_y$};
+				
+				\fill (0,0) circle (1pt) node[above left] {$O$};
+				\fill (120,-80) circle (1pt) node[above left] {$M$};
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{ex}
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ans}
+
+%=====================================================%
+\subsection{Trong mỗi ý a), b), c), d) ở mỗi câu, chọn Đúng hoặc Sai.}
+\setcounter{ex}{0}
+%------------------------------------------------------%
+\Opensolutionfile{ansbook}[Ansbook/hk1NCTTF]
+\Opensolutionfile{ansex}[Ans/LGTFhk1NCTTF]
+
+% (Không có ĐS)
+
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ansbook}
+
+%=====================================================%
+\subsection{Trả lời ngắn. Ghi đáp án}
+\setcounter{ex}{0}
+%------------------------------------------------------%
+\Opensolutionfile{ansbt}[Ansbook/hk1NCTSA]
+\Opensolutionfile{ansex}[Ans/LGTLNhk1NCTSA]
+
+% (Không có TL ngắn)
+
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ansbt}
+
+%----------------------------------------------%
+\subsection{Trả lời tự luận. Mỗi câu trả lời ghi rõ cách làm.}
+\Opensolutionfile{ansbt}[Ansbook/hk1NCTBT]
+\Opensolutionfile{ansex}[Ans/LGTLhk1NCTBT]
+\setcounter{bt}{0}
+
+% (Không có BT tự luận)
+
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ansbt}
+\BangDapAnBai
+\newpage
+
+%=====================================================%
+
+%\begin{center}
+%   \Large\bfseries\sffamily PHẦN ĐÁP ÁN  \\ Chương~\ref{sec:\thesection}:~\nameref{sec:\thesection}
+%\end{center}
+%\setcounterref{subsection}{0}
+%\begin{enumerate}
+% \item {\Large\textcolor{red}{\textbf{Trắc nghiệm}}}
+%\begin{flushleft}
+%
+%\end{flushleft}
+% \item {\Large\textcolor{red}{\textbf{Đúng Sai }}}
+%\begin{flushleft}
+%
+%\end{flushleft}
+%\item {\Large\textcolor{red}{\textbf{Trả lời ngắn}}}
+%\begin{flushleft}
+%
+%\end{flushleft}
+%\item {\Large\textcolor{red}{\textbf{Bài tập tự luận}}}
+%\begin{flushleft}
+%
+%\end{flushleft}
+%\end{enumerate}
+%\newpage
+
+%=====================================================%
+%\begin{center}
+%\Large\bfseries\sffamily PHẦN ĐÁP ÁN CHI TIẾT \\  Chương~\ref{sec:\thesection}:~\nameref{sec:\thesection}
+%\end{center}
+
+%\setcounterref{subsection}{0}
+%\begin{enumerate}
+%\item {\Large\textcolor{red}{\textbf{Trắc nghiệm}}}
+%
+%\item {\Large\textcolor{red}{\textbf{Đúng Sai }}}
+%
+% \item {\Large\textcolor{red}{\textbf{Trả lời ngắn}}}
+%
+% \item {\Large\textcolor{red}{\textbf{Bài tập tự luận}}}
+%
+%\end{enumerate}
+%\newpage
