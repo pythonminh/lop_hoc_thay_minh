@@ -237,7 +237,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=11"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=12"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -332,15 +332,18 @@
     requestAnimationFrame(fit);
     if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
     const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.clientWidth / r.width, y: (e.clientY - r.top) * cv.clientHeight / r.height, p: e.pressure > 0 && e.pointerType === "pen" ? e.pressure : .5 }; };
-    let mid = null;
+    let mid = null, tool = null;
     cv.onpointerdown = e => {
-      e.preventDefault(); fit(); cv.setPointerCapture(e.pointerId); drawing = true; last = pos(e); mid = last;
+      e.preventDefault(); fit(); cv.setPointerCapture(e.pointerId);
+      if (tool) { drawing = tool.down(pos(e)) ? "tool" : false; return; }
+      drawing = true; last = pos(e); mid = last;
       if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height));
       // chấm một điểm ngay chỗ bấm
       ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.fillStyle = color;
       ctx2.beginPath(); ctx2.arc(last.x, last.y, (erase ? width * 5 : width) / 2, 0, Math.PI * 2); ctx2.fill();
     };
     cv.onpointermove = e => {
+      if (drawing === "tool") return tool.move(pos(e), e);
       if (!drawing) return; const pts = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
       ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.strokeStyle = color;
       for (const ev of pts) {
@@ -350,7 +353,7 @@
         last = p; mid = m;
       }
     };
-    cv.onpointerup = cv.onpointercancel = () => { if (drawing) { drawing = false; ctx2.beginPath(); ctx2.moveTo(mid.x, mid.y); ctx2.lineTo(last.x, last.y); ctx2.stroke(); save(); } };
+    cv.onpointerup = cv.onpointercancel = () => { if (drawing === "tool") { drawing = false; return tool.up(); } if (drawing) { drawing = false; ctx2.beginPath(); ctx2.moveTo(mid.x, mid.y); ctx2.lineTo(last.x, last.y); ctx2.stroke(); save(); } };
     ta.oninput = save;
     box.querySelector(".dTabs").onclick = e => {
       const t = e.target.closest("[data-t]"), c = e.target.closest("[data-c]"), a = e.target.closest("[data-a]");
@@ -365,7 +368,16 @@
       if (a.dataset.a === "close") { if (box.classList.contains("big")) document.body.classList.remove("draftBig"); save(); toggleDraft(card); }
     };
     box.querySelector('[data-a="w"]').onchange = e => { width = +e.target.value; };
+    // công cụ thêm: hình phẳng 2D, hình 3D, máy tính
+    const pushUndo = () => { if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); };
+    const api = { box, cv, ctx: ctx2, color: () => color, width: () => width, save, pushUndo, isAdmin, setTool: t => { tool = t; erase = false; box.querySelector('[data-a="erase"]')?.classList.remove("on"); },
+      appendNote: t => { ta.value = (ta.value ? ta.value.replace(/\s*$/, "\n") : "") + t; save(); },
+      stemText: () => (card.querySelector(".stem")?.innerText || "").trim(),
+      ai: async parts => { await loadAdminJs(); return window.LHMAdmin.aiRaw(parts); },
+      stamp: img => { fit(); pushUndo(); const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(1, (w - 20) / img.width, (h - 20) / img.height); ctx2.save(); ctx2.globalCompositeOperation = "source-over"; ctx2.drawImage(img, (w - img.width * k) / 2, (h - img.height * k) / 2, img.width * k, img.height * k); ctx2.restore(); save(); } };
+    loadTools().then(() => window.LHMTools.attach(api)).catch(() => {});
   }
+  const loadTools = () => window.LHMTools ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/tools.js?v=1"; s.onload = res; s.onerror = rej; document.head.append(s); });
   // đánh dấu những câu đã có nháp
   function markDrafts(root = document) {
     for (const c of root.querySelectorAll(".q")) { let has = false; try { has = !!localStorage.getItem(draftKey(c)); } catch {} c.querySelector(".draftBtn")?.classList.toggle("has", has); }

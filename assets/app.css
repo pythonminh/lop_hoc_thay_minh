@@ -368,3 +368,41 @@ dialog .col{display:flex;flex-direction:column;gap:8px}dialog .col .btn{text-ali
 .draft.big .dPane{flex:1;display:flex}.draft.big .dPane[hidden]{display:none}.draft.big canvas{height:auto;flex:1}.draft.big textarea{flex:1}
 body.draftBig{overflow:hidden}
 .dWin{display:flex;gap:5px}.dWin button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}
+
+/* công cụ nháp */
+.dPane[data-p="ve"]{position:relative}
+.dRail{position:absolute;left:6px;top:6px;z-index:3;display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #d6e4f7;border-radius:12px;padding:4px;box-shadow:0 2px 8px #12355b14}
+.dRail>button,.dGroup>button{width:36px;height:36px;border:0;border-radius:9px;background:transparent;font-size:18px;cursor:pointer}
+.dRail button.on{background:#eaf3ff;box-shadow:inset 0 0 0 1.5px #7fb0e8}
+.dGroup{position:relative}
+.dMenu{position:absolute;left:44px;top:0;width:230px;background:#fff;border:1px solid #d6e4f7;border-radius:12px;box-shadow:0 8px 24px #12355b26;padding:8px;display:flex;flex-direction:column;gap:2px;z-index:5}
+.dMenu b{padding:4px 6px 6px;font-size:14px}
+.dMenu button{display:flex;gap:10px;align-items:center;border:0;background:transparent;text-align:left;padding:7px 8px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+.dMenu button:hover{background:#f0f6ff}.dMenu button span{width:24px;text-align:center;font-size:17px;color:#1f63b0}
+.dMenu label{padding:6px 8px;display:flex;gap:6px;align-items:center}
+.draft canvas{padding-left:0}
+/* máy tính */
+.dCalc{position:fixed;right:16px;bottom:16px;z-index:1300;width:300px;background:linear-gradient(#3b3f46,#2a2d33);border-radius:22px;padding:10px 12px 14px;box-shadow:0 14px 40px #0007,inset 0 1px 0 #ffffff22;color:#eee;user-select:none;outline:none}
+.cTop{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:#cfd6df;cursor:move;padding:0 4px 8px}
+.cTop button{background:#ffffff1a;border:0;color:#eee;border-radius:7px;padding:2px 8px;cursor:pointer}
+.cLcd{background:linear-gradient(#cfd9c2,#bcc8ad);color:#1d2418;border-radius:10px;padding:6px 10px;min-height:110px;box-shadow:inset 0 2px 6px #0005;display:flex;flex-direction:column}
+.cInd{display:flex;gap:8px;font-size:10px;font-weight:800;opacity:.75;height:12px}.cInd .cSh{opacity:0}.cInd .cSh.on{opacity:1}
+.cExpr{flex:1;font-size:16px;overflow-x:auto;overflow-y:hidden;min-height:44px}
+.cLin{font:15px/1.4 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}.cPre{opacity:.9;margin-top:2px}
+.cCur{display:inline-block;width:2px;height:1.1em;background:#1d2418;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.cRes{text-align:right;font:600 26px/1.2 ui-monospace,Consolas,monospace}.cRes svg{font-size:20px}
+.cKeys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
+.cKeys button{position:relative;height:38px;border-radius:9px;border:0;background:linear-gradient(#24272c,#15171a);color:#f2f2f2;font:600 13px/1 system-ui;cursor:pointer;box-shadow:0 2px 0 #000,inset 0 1px 0 #ffffff1c;padding-top:6px}
+.cKeys button small{position:absolute;top:-1px;left:0;right:0;font-size:9px;color:#e9b94a;font-weight:700}
+.dCalc.shift .cKeys button small{color:#ffd36b;text-shadow:0 0 6px #ffcc4d}
+.cKeys button.num{background:linear-gradient(#f4f5f7,#d9dce1);color:#1a1d21;font-size:17px}
+.cKeys button.red{background:linear-gradient(#3e86e6,#2665c4)}.cKeys button.eq{background:linear-gradient(#f4f5f7,#d9dce1);color:#1a1d21;font-size:18px}
+.cKeys button.sh{background:linear-gradient(#55595f,#3d4045);color:#ffd36b}
+.cKeys button:active{transform:translateY(1px);box-shadow:0 1px 0 #000}
+.cToast{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#000c;color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
+/* 3D */
+dialog.d3{max-width:min(96vw,780px)}.d3Head{align-items:center;gap:8px;flex-wrap:wrap}.d3Head select{flex:1;min-width:180px}
+.d3Cv{width:100%;aspect-ratio:720/460;height:auto;background:#fffef8;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:grab}
+.d3AI{border:1px dashed #c7b3f0;background:#faf7ff;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.d3AI .btn.dis{opacity:.5;pointer-events:none}
+.dMenu[hidden]{display:none}
