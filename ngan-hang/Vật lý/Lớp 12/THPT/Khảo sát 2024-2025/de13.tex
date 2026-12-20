@@ -1,0 +1,664 @@
+\section{Đề khảo sát Vật lí 12 (2024–2025) – Đề số 13}
+% Ôn thi THPT QG · 50 phút
+\begin{flushleft}
+	\textbf{Cho biết:} $\pi=3,14$; $T(K)=t\left(^\circ C\right)+273$;  $R=8,31\ J.mol^{-1}.K^{-1}$; $N_A=6,02.10^{23}$ hạt/mol. 
+\end{flushleft}
+\subsubsection*{PHẦN 1. Thí sinh trả lời từ câu 1 đến câu 18. Mỗi câu hỏi thí sinh chỉ chọn một phương án.}
+\setcounter{ex}{0}
+\begin{ex}
+Một bình kín chứa khí hydrogen ở áp suất $249\ kPa$ ở nhiệt độ $27^\circ C$. Khối lượng mol của khí hydrogen là $2\ g/mol$. Khối lượng riêng của khí theo đơn vị $kg/m^3$ là
+	\choice
+	{$0,5$}
+	{$0,02$}
+	{\True $0,2$}
+	{$0,1$}
+	\loigiai{
+	\begin{itemize}
+		\item 
+		\item 
+	\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+	Gọi k là hằng số Boltzmann, $N_A$ là số Avogadro. Ở nhiệt độ tuyệt đối $T$, động năng tịnh tiến trung bình của một mol khí lí tưởng được xác định bằng công thức nào sau đây? 
+	\choice
+	{$\overline{E}_{\text{đ}}=\dfrac{3}{2}kN_AT$}
+	{$\overline{E}_{\text{đ}}=\dfrac{3}{2}\dfrac{k}{N_A}T$}
+	{$\overline{E}_{\text{đ}}=\dfrac{1}{2}kN_AT$}
+	{\True $\overline{E}_{\text{đ}}=\dfrac{3}{2}kT$}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{Đồ thị như hình bên biểu diễn sự thay đổi nhiệt độ theo thời gian của các chất được làm nóng chảy. Đồ thị tương ứng với chất rắn vô định hình và chất rắn kết tinh lần lượt là
+	\choice
+	{đường $(3)$ và đường $(2)$}
+	{\True đường $(2)$ và đường $(3)$}
+	{đường $(3)$ và đường $(1)$}
+	{đường $(1)$ và đường $(2)$}}{\begin{tikzpicture}[scale=.8,thick,>=stealth']
+		\tkzDefPoints{0/-0.5/o, 5/-0.5/x, 0/5/y}
+		\tkzDrawSegments[thick,->](o,x o,y)
+		\tkzLabelPoint[below left](o){$O$}
+		\tkzLabelPoint[below](x){Thời gian}
+		\tkzLabelPoint[right](y){Nhiệt độ}
+		\draw[thin,dashed] (0,2.5) -- (4,2.5);
+		\draw[dotted,blue] (0.9,0.6) .. controls (3,1.5) and (2.5,3.5) .. (4.6,4.5);
+		\draw[dashed,green] (0.9,0.6)node[below,black]{Rắn} --(3.5,0.6) --(3.5,3) --(4.6,4.5)node[above,black]{Lỏng};
+		\draw[red, very thick] (1.5,2.5) -- (3.9,2.5);
+		\draw [red,very thick] plot[smooth, tension=.7] coordinates {(0.9,0.6) (1,1.6) (1.1,2.1) (1.3121,2.4202) (1.5,2.5)};
+		\draw[red, very thick]  plot[smooth, tension=.7] coordinates {(4.6,4.5) (4.5,3.6) (4.35,2.85) (4.15,2.55) (3.9,2.5)};
+		\node[left] at (0,2.5) {$t_C$};
+		\node[right] at (3.5,1.5) {$(1)$};
+		\node[left] at (3.5,4) {$(2)$};
+		\node[right] at (4.5,3) {$(3)$};
+		\end{tikzpicture}}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+	Một khối nước đá ở nhiệt độ $-8^\circ C$ được cung cấp chậm nhiệt lượng để truyền trạng thái và sôi ở nhiệt độ $100^\circ C$. Đồ thị mô tả đúng sự thay đổi nhiệt độ khối chất theo nhiệt lượng cung cấp là
+\begin{center}
+	\begin{tikzpicture}[scale=.8,thick,>=stealth']
+		\tkzDefPoints{0/0/o, 3/0/x, 0/3/y}
+		\tkzDrawSegments[thick,->](o,x o,y)
+		\draw (0,0) .. controls (0.4,0.2) and (0.7,0.5) .. (0.8,0.9) .. controls (2,0.9) and (2.4,1.5) .. (2.4,2.4);
+		\node[below] at (1.5,0){Hình 1};
+		\begin{scope}[shift={(4,0)},rotate=0]
+			\tkzDefPoints{0/0/o, 3/0/x, 0/3/y}
+			\tkzDrawSegments[thick,->](o,x o,y)
+			\draw (0,0.1) -- (0.5,0.1) -- (1,0.7) -- (1.6,0.7) -- (2.5,2.2);
+			\node[below] at (1.5,0){Hình 2};
+		\end{scope}
+		\begin{scope}[shift={(8,0)},rotate=0]
+			\tkzDefPoints{0/0/o, 3/0/x, 0/3/y}
+			\tkzDrawSegments[thick,->](o,x o,y)
+			\draw (0,0) -- (0.4,0.7) -- (1,0.7) -- (2,2.2) -- (2.5,2.2);
+			\node[below] at (1.5,0){Hình 3};
+		\end{scope}
+		\begin{scope}[shift={(12,0)},rotate=0]
+			\tkzDefPoints{0/0/o, 3/0/x, 0/3/y}
+			\tkzDrawSegments[thick,->](o,x o,y)
+			\draw (0,2.2) -- (0.4,2.2) -- (0.9,1.5) -- (1.5,1.5) -- (2.4,0.6);
+			\node[below] at (1.5,0){Hình 4};
+		\end{scope}
+	\end{tikzpicture}
+\end{center}
+	\choice
+	{Hình 1}
+	{Hình 2}
+	{\True Hình 3}
+	{Hình 4}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+ 
+\begin{ex}
+	Một kim nam châm đặt gần nam châm thẳng có từ trường mạnh ở vị trí hình tròn như hình vẽ. Hình mô tả đúng sự định hướng cua kim nam châm là hình 
+\begin{center}
+	\begin{tikzpicture}[scale=.8,thick,>=stealth']
+		\draw(0,0)circle(0.3cm);
+		\draw(0,0)circle(0.01cm);
+		\fill[red] (0.6,0.3) -- (2,0.3) -- (2,-0.3) -- (0.6,-0.3)--cycle;
+		\fill[blue] (2,0.3) -- (3.4,0.3) -- (3.4,-0.3) -- (2,-0.3)--cycle;
+		\node[white] at (0.9,0){\bf N};
+		\node[white] at (3.1,0) {\bf S};
+		\fill[red] (4.5,0) -- (4.7,0.4)node[above,black]{N} -- (4.9,0)--cycle;
+		\fill[blue] (4.5,0) -- (4.7,-0.4)node[below,black]{S} -- (4.9,0)--cycle;
+		\node at (4.7,-1.5) {(1)};
+		\fill[blue] (6.2,0) -- (6.4,0.4)node[above,black]{S} -- (6.6,0)--cycle;
+		\fill[red] (6.2,0) -- (6.4,-0.4)node[below,black]{N} -- (6.6,0)--cycle;
+		\node at (6.4,-1.5) {(2)};
+		\fill[red] (8.2,-0.2) -- (7.8,0)node[left,black]{N} -- (8.2,0.2)--cycle;
+		\fill[blue] (8.2,-0.2) -- (8.6,0)node[right,black]{S} -- (8.2,0.2)--cycle;
+		\node at (8.2,-1.5) {(3)};
+		\fill[blue] (10.2,-0.2) -- (9.8,0)node[left,black]{S} -- (10.2,0.2)--cycle;
+		\fill[red] (10.2,-0.2) -- (10.6,0)node[right,black]{N} -- (10.2,0.2)--cycle;
+		\node at (10.2,-1.5) {(4)};
+	\end{tikzpicture}
+\end{center}
+	\choice
+	{$(1)$}
+	{$(2)$}
+	{$(4)$}
+	{\True $(3)$}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+	%câu này đề bài cần xem lại
+	Theo mô hình động học phân tử về cấu tạo chất thì các chất được cấu tạo từ các hạt riêng biệt là
+	\choice
+	{ion}
+	{plasma}
+	{nguyên tử}
+	{\True phân tử}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+	Hai quả cầu đặc đồng chất $(1)$ và $(2)$ bằng đồng có bán kính $r_2=1,5r_1$. Tỉ số nhiệt lượng cần cung cấp cho quả cầu $(2)$ so với quả cầu $(1)$ để cùng tăng nhiệt độ thêm $1\ K$ là
+	\choice
+	{$\dfrac{9}{4}$}
+	{$\dfrac{8}{27}$}
+	{$\dfrac{4}{9}$}
+	{\True $\dfrac{27}{8}$}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+Trộn $200\ g$ chất lỏng $X$ ở nhiệt độ $100^\circ C$ vào $50\ g$ chất lỏng $Y$ ở nhiệt độ $75^\circ C$ thì nhiệt độ của hỗn hợp là $90^\circ C$. Nếu trộn $200\ g$ chất lỏng $X$ ở nhiệt độ $100^\circ C$ vào $50\ g$ chất lỏng $Y$ ở nhiệt độ $50^\circ C$ thì nhiệt độ của hỗn hợp là
+	\choice
+	{$70^\circ C$}
+	{$85^\circ C$}
+	{$60^\circ C$}
+	{\True $80^\circ C$}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+Chuyển động Brown là chuyển động xảy ra
+	\choice
+	{chỉ trong chất lỏng}
+	{\True trong chất lỏng và chất khí}
+	{chỉ trong chất khí}
+	{trong mọi thể của chất}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+	Một khối khí lí tưởng có khối lượng xác định biến đổi trạng thái với áp suất $p$ và thể tích $V$ có hệ thức $pV^{\tfrac{1}{2}}=$ hằng số. Ở hai trạng thái $(1)$ và $(2)$, mối quan hệ hai thể tích $V_2=2V_1$. Tỉ số nhiệt độ tuyệt đối $\dfrac{T_2}{T_1}$ ở hai trạng thái là
+	\choice
+	{$\dfrac{1}{2}$}
+	{$2$}
+	{$\dfrac{1}{\sqrt{2}}$}
+	{\True $\sqrt{2}$}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+	\immini{Hai bình cách nhiệt $A$ và $B$ chứa hỗn hợp nước và nước đá như hình vẽ. Mối quan hệ về nhiệt độ của hỗn hợp chứa trong hai bình chứa là 
+	\choice
+	{$t_A<t_B$}
+	{$t_A=5t_B$}
+	{\True $t_A=t_B$}
+	{$t_A>t_B$}}{\begin{tikzpicture}[scale = 1, line join=round, line cap=round, >=stealth,line width=1]
+\tikzset{vienda/.pic={\draw[xshift=-5cm,yshift=-1cm,fill=blue!80,line width=0.5] (5,1.2) -- (4.8,1.1)--(4.8,0.9)--(5,1) -- (4.8,0.9)--(5,0.8)--(5.2,0.9)--(5,1)--(5,1.2)--(5.2,1.1)--(5.2,0.9)--(5,1);}}
+%Vẽ
+\draw[rounded corners=2,fill=cyan!60] (0.1,1.4)--(0.1,0)..controls +(-30:0.4)and+(-150:0.4)..(1.9,0)--(1.9,1.4);
+\draw[fill=cyan!10,line width=0.1] (1,1.4) ellipse (0.87cm and 0.2cm);
+\pic at (0.9,1.2) {vienda};
+\pic at (1.2,1.3) {vienda};
+\fill[white,opacity=0.5] (0,2) --(0.1,1.8)--(0.1,0)..controls +(-30:0.4)and+(-150:0.4)..(1.9,0)--(1.9,1.8)--(2,2);
+\draw (1,2) ellipse (1cm and 0.2cm);
+\draw[rounded corners=2] (0,2) --(0.1,1.8)--(0.1,0)..controls +(-30:0.4)and+(-150:0.4)..(1.9,0)--(1.9,1.8)--(2,2);
+\node at (1,-0.6) {A};
+\end{tikzpicture}
+\begin{tikzpicture}[scale = 1, line join=round, line cap=round, >=stealth,line width=1]
+\tikzset{vienda/.pic={\draw[xshift=-5cm,yshift=-1cm,fill=blue!80,line width=0.5] (5,1.2) -- (4.8,1.1)--(4.8,0.9)--(5,1) -- (4.8,0.9)--(5,0.8)--(5.2,0.9)--(5,1)--(5,1.2)--(5.2,1.1)--(5.2,0.9)--(5,1);}}
+%Vẽ
+\draw[rounded corners=2,fill=cyan!60] (0.1,1.4)--(0.1,0)..controls +(-30:0.4)and+(-150:0.4)..(1.9,0)--(1.9,1.4);
+\draw[fill=cyan!10,line width=0.1] (1,1.4) ellipse (0.87cm and 0.2cm);
+\foreach \x/\y/\t in {0.4/0.2/0,0.8/0.2/30,1.2/0.2/60,1.6/0.2/90}{
+\pic[rotate=\t] at (\x,\y) {vienda=\t};
+\pic[rotate=\t+30] at (\x,{\y+0.3}) {vienda=\t};
+\pic[rotate=\t-30] at (\x,{\y+0.6}) {vienda=\t};
+\pic[rotate=\t+60] at (\x,{\y+0.9}) {vienda=\t};}
+\fill[white,opacity=0.5] (0,2) --(0.1,1.8)--(0.1,0)..controls +(-30:0.4)and+(-150:0.4)..(1.9,0)--(1.9,1.8)--(2,2);
+\draw (1,2) ellipse (1cm and 0.2cm);
+\draw[rounded corners=2] (0,2) --(0.1,1.8)--(0.1,0)..controls +(-30:0.4)and+(-150:0.4)..(1.9,0)--(1.9,1.8)--(2,2);
+\node at (1,-0.6) {B};
+\end{tikzpicture}}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{Một khối khí lí tưởng biến đổi trạng thái được biểu diễn trong đồ thị thể tích $V$ và nhiệt độ $T$ như hình bên. Phát biểu nào sau đây là đúng về quá trình biến đổi trạng thái?
+	\choice
+	{Quá trình $A\rightarrow B$ là quá trình nén đẳng áp}
+	{Quá trình $C\rightarrow D$ là quá trình giãn đẳng áp}
+	{\True Quá trình $B\rightarrow C$ là quá trình làm lạnh đẳng tích}
+	{Quá trình $D\rightarrow A$ là quá trình nung nóng đẳng áp}}{\begin{tikzpicture}[scale=1,thick,>=stealth']
+		\draw[->] (0,0)node[below left]{$O$}--(4,0)node[below]{$T$};
+		\draw[->] (0,0)--(0,3.5)node[right]{V};
+		\draw[dashed] (0,0) -- (3,2.5);
+		\draw [dashed](0,0) -- (1,2.5);
+		\draw[very thick,blue] (0.4,1) -- (1.2,1) -- (3,2.5) -- (1,2.5) -- (0.4,1);
+		\draw[-<, very thick,blue] (0.4,1) -- (0.8,2);
+		\draw [-<, very thick,blue](1,2.5) -- (1.9,2.5);
+		\draw[-<, very thick,blue] (3,2.5) -- (1.8,1.5);
+		\draw[-<, very thick,blue] (1.2,1) -- (0.8,1);
+		\node at (1.5,0.9) {$A$};
+		\node at (3,2.7) {$B$};
+		\node at (1,2.7) {$C$};
+		\node at (0.3,1.2) {$D$};
+		\end{tikzpicture}}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+ 
+\begin{ex}
+	Một khối khí nhận nhiệt lượng $Q$ và thực hiện một công $A$ tác dụng lên vật khác. Theo định luật $I$ nhiệt động lực học $\Delta U=A+Q$ thì giá trị các đại lượng có dấu là
+	\choice
+	{$Q>0$ và $A>0$}
+	{$Q<0$ và $A>0$}
+	{\True $Q>0$ và $A<0$}
+	{$Q<0$ và $A<0$}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+	Bình chứa khí nén áp suất cao là bình chứa khí nén áp suất từ $25\ bar$ đến $40\ bar$ nhằm đáp ứng nhu cầu của các ngành nghề chuyên biệt. Kí hiệu bình chứa khí nén áp suất cao là
+	\choice
+	{\True \begin{tikzpicture}[scale = 0.8, line join=round, line cap=round, >=stealth,line width=1]
+\draw (2,0) -- (0,2) -- (2,4) -- (4,2)--cycle;
+\draw[line width=8,line cap=butt] (1,1.5) -- (2.5,2.2);
+\draw[line width=2,line cap=butt] (2.4,2.15) -- (2.8,2.35);
+\end{tikzpicture}}
+	{\begin{tikzpicture}[scale = 0.8, line join=round, line cap=round, >=stealth,line width=1]
+\draw (2,0) -- (0,2) -- (2,4) -- (4,2)--cycle;
+\draw[line cap=butt,line width=2.5] (1.4,1.1) -- (2.6,1.1);
+\draw[fill=black] (1.55,1.25) ..controls +(180:0.4)and+(-120:0.1)..(1.5,2)..controls +(-96:0.5)and+(-80:0.5)..(1.6,2)..controls +(120:0.2)and+(-120:0.2)..(1.62,2.45)..controls +(-90:0.1)and+(90:0.1)..(1.8,2)..controls +(66:0.2)and+(-150:0.4)..(1.95,2.85)..controls +(-100:0.5)and+(85:0.4)..(2.15,2)..controls +(90:0.16)and+(-70:0.5)..(2.25,2.55)..controls +(-40:0.4)and+(90:0.25)..(2.4,1.7)..controls +(30:0.1)and+(-120:0.1)..(2.6,2)..controls +(-80:0.4)and+(20:0.4)..(2.4,1.25)..controls +(90:0.2)and+(0:0.2)..(2.2,1.6)..controls +(-85:0.2)and+(60:0.1)..(2.1,1.3)..controls +(85:0.18)and+(-90:0.16)..(1.87,1.75)..controls +(-90:0.2)and+(0:0.1)..(1.7,1.35)..controls +(60:0.1)and+(-30:0.1)..(1.65,1.5)..controls +(-120:0.1)and+(90:0.1)..(1.55,1.25);
+\draw[fill=black] (2.1,3)..controls +(-85:0.2)and+(90:0.2)..(2,2.7)..controls +(-90:0.2)and+(140:0.1)..(2.15,2.45)..controls +(120:0.2)and+(-30:0.2)..(2.1,3);
+\end{tikzpicture}}
+	{\begin{tikzpicture}[scale = 0.8, line join=round, line cap=round, >=stealth,line width=1]
+\draw[rounded corners=6] (0,0) -- (2,4) -- (4,0)--cycle;
+\draw[fill=black] (2,0.5) circle (6pt);
+\draw[line width=8,line cap=butt] (2,1) -- (2,3);
+\end{tikzpicture}}
+	{\begin{tikzpicture}[scale = 0.8, line join=round, line cap=round, >=stealth,line width=1]
+\draw[rounded corners=6] (0,0) -- (2,4) -- (4,0)--cycle;
+\draw[line width=2,line cap=butt] (1,0.5) -- (3,0.5);
+\draw[line width=2,xshift=-0.2cm] (1.7,0.6)..controls +(60:0.5)and+(-60:0.5)..(1.7,1.5)..controls +(120:0.5)and+(-120:0.5)..(1.7,2.4);
+\draw[line width=2,xshift=0.3cm] (1.7,0.6)..controls +(60:0.5)and+(-60:0.5)..(1.7,1.5)..controls +(120:0.5)and+(-120:0.5)..(1.7,2.4);
+\draw[line width=2,xshift=0.8cm] (1.7,0.6)..controls +(60:0.5)and+(-60:0.5)..(1.7,1.5)..controls +(120:0.5)and+(-120:0.5)..(1.7,2.4);
+\end{tikzpicture}}
+	\begin{center}
+
+
+
+
+\end{center}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\immini{\textit{Sử dụng các thông tin sau cho Câu 15 và Câu 16:} Khi hạt có khối lượng m mang điện tích $q$ chuyển động vào vùng từ trường đều với vận tốc $\vec v_0$ theo phương vuông góc với cảm ứng từ $\vec B$ thì lực từ tác dụng lên hạt có độ lớn $F=\left|q\right|v_0B$. Bỏ qua tác dụng của trọng lực và lực cản, quỹ đạo của hạt có dạng là đường tròn. Ứng dụng được sử dụng trong khối phổ kế Brainbridge như hình vẽ để xác định khối lượng của chất trong mẫu.}{\begin{tikzpicture}[scale=0.7,transform shape]
+		\foreach  \x  in  {0,0.6,...,2.4}
+		\foreach  \y  in  {0,0.6,...,4.8}
+		{\draw (\x,\y) circle (2pt);
+			\draw (\x,\y) circle (0.5pt);}
+		\draw (-0.3,4) -- (-0.3,4.4) -- (2,4.4) -- (2,-0.2) -- (-0.3,-0.2) -- (-0.3,0.2);
+		\draw (-0.3,3.8) -- (-0.3,2.2);
+		\draw (-0.3,2) -- (-0.3,0.4);
+		\shade[ball color=red](-1.8,3.9) circle (1ex);
+		\shade[ball color=blue](-2.6,3.9) circle (1ex);
+		\shade[ball color=blue](-1.4,3.9)circle (1ex);
+		\shade[ball color=red](-1,3.9)circle (1ex);
+		\shade[ball color=red](-1.4,0.3) circle (1ex);
+		\shade[ball color=blue](-1.9,2.1) circle (1ex);
+		\shade[ball color=blue](-1.3,2.1)circle (1ex);
+		\shade[ball color=red](-1,0.3)circle (1ex);
+		\draw[thick,->] (-1.8,3.6) --++ (0:0.7)node[below,scale=0.8]{$\vec{v}_0$};
+		\draw[thick,->] (-1.3,1.8) node (v1) {} --++ (180:0.7)node[below,scale=0.8]{$\vec{v}_0$};
+		\draw[thick,->] (-1,0) node (v1) {} --++ (180:0.7)node[below,scale=0.8]{$\vec{v}_0$};
+		\node[scale=0.8] at (-0.5,3){$d_1$};
+		\draw[->] (-0.5,3.2) -- (-0.5,3.9);
+		\draw[->]  (-0.5,2.7) -- (-0.5,2.1);
+		\node[scale=0.8] at (-0.7,1.5) {$d_2$};
+		\draw[->] (-0.7,1.7) -- (-0.7,3.9);
+		\draw[->]  (-0.7,1.3) -- (-0.7,0.3);
+		\draw [blue] (-0.3,3.9)arc (90:-90:0.9cm and 0.9cm);
+		\draw [red] (-0.3,3.9)arc (90:-90:1.8cm and 1.8cm);
+\end{tikzpicture}}
+\begin{ex}
+	Bán kính quỹ đạo tròn của hạt mang điện được tính theo công thức nào sau đây?
+	\choice
+	{$r=\dfrac{mv_0^3}{\left|q\right|B}$}
+	{\True $r=\dfrac{mv_0}{\left|q\right|B}$}
+	{$r=\dfrac{\left|q\right|mv_0}{B}$}
+	{$r=\dfrac{mv_0^2}{\left|q\right|B}$}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+	Các ion $^{96}X^+$ và $^{197}Au^+$ của mẫu chất được bắn vào vùng từ trường đều của khối phổ kế cùng vận tốc $\vec v_0$. Các ion $^{96}X^+$ và $^{197}Au^+$ đập vào bộ phận nhận cách vị trí bay vào lần lượt là $d_1=19,81\ cm$ và $d_2=40,00\ cm$. Biết khối lượng của ion $^{197}Au^+$ là $3,27.10^{-25}\ kg$. Khối lượng ion $^{96}X^+$ xác định từ thực nghiệm là
+	\choice
+	{$1,59.10^{-25}\ kg$}
+	{\True $1,62.10^{-25}\ kg$}
+	{$1,74.10^{-25}\ kg$}
+	{$0,86.10^{-25}\ kg$}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+	Nhiệt nóng chảy riêng của chì là $25\ kJ/kg$. Nhiệt lượng cần cung cấp để làm nóng chảy hoàn toàn $10\ kg$ chì ở nhiệt độ nóng chảy là
+	\choice
+	{$2,5\ kJ$}
+	{$2,5\ MJ$}
+	{$25\ kJ$}
+	{\True $0,25\ MJ$}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+\immini{Nam châm điện có cấu tạo như hình vẽ bên. Cực Bắc $(N)$ và cực Nam $(S)$ của nam châm lần lượt ở các vị trí nào sau đây?
+	\choice
+	{B là cực Bắc, D là cực Nam}
+	{C là cực Bắc, A là cực Nam}
+	{D là cực Bắc, B là cực Nam}
+	{\True A là cực Bắc, C là cực Nam}}{\begin{tikzpicture}[line join = round, line cap=round,>=stealth,font=\footnotesize,scale=2]
+		\draw (3,3.09) -- (4.6,3.09) -- (4.6,3.49) -- (3,3.49) -- cycle;
+		\draw
+		(3.25-0.1,3.08) .. controls +(85:0.1) and +(105:0.35)..  (3.51-0.23,3.49)  
+		(3.25,3.08) .. controls +(-70:0.5) and +(110:0.5)..  (3.51,3.49)  
+		(3.25+0.23,3.08) .. controls +(-70:0.5) and +(110:0.5)..  (3.51+0.23,3.49)  
+		(3.25+0.23*2,3.08) .. controls +(-70:0.5) and +(110:0.5)..  (3.51+0.23*2,3.49)  
+		(3.25+0.23*3,3.08) .. controls +(-70:0.5) and +(110:0.5)..  (3.51+0.23*3,3.49)  
+		(3.25+0.23*4,3.08) .. controls +(-70:0.5) and +(110:0.5)..  (3.51+0.23*4,3.49)  
+		; 
+		\path
+		(3.1425,2.7)coordinate(O)
+		(4.42,2.705)coordinate(A)
+		;
+		\draw (3.1425,2.7) -- (3.15,3.0925);
+		\draw[->] (3.1435,2.75) -- (3.1475,2.95);
+		\foreach \x/\g in {O/90,A/180}
+		\draw[fill=black](\x) circle(0.015)+(\g:0.3);
+		\draw (4.42,3.085) -- (4.42,2.705);
+		\draw[->] (4.42,3.05) -- (4.42,2.9);
+		\node at (2.75,3.25) {$A$};
+		\node at (3.75,2.75) {$B$};
+		\node at (4.75,3.25) {$C$};
+		\node at (3.75,3.75) {$D$};
+		\end{tikzpicture}}
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+ 
+\subsubsection*{PHẦN 2. Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.}
+\setcounter{ex}{0}
+\begin{ex}
+	\immini{Một nhóm học sinh thực hiện thí nghiệm khảo sát sự nóng chảy của nước đá bằng các dụng cụ thí nghiệm sau đây:
+	\begin{itemize}
+		\item Bộ nguồn điện có công suất không đổi và có tích hợp đo thời gian. 
+		\item Nhiệt lượng kế bằng nhựa có vỏ xốp kèm dây điện trở ở bên trong bình.
+		\item Nhiệt kế.
+	\end{itemize}}{\begin{tikzpicture}[scale=1,thick,>=stealth']
+	\tkzDefPoints{0/0/o, 5/0/x, 0/1.5/y, 0/-2/y', 0/-1.5/a, 1/0/b, 3.5/0/c, 4.5/0.75/d}
+	\tkzDrawSegments[thick,->](o,x y',y)
+	\tkzLabelPoint[left](o){$O$}
+	\tkzLabelPoint[below right](x){T (phút)}
+	\tkzLabelPoint[above](y){t ($^\circ C$)}
+	\tkzDrawSegments[very thick, blue](a,b b,c c,d)
+	\tkzDrawPoints[size=3,fill=white](a,b,c,d,o)
+	\tkzLabelPoint[left](a){$-20$}
+	\tkzLabelPoint[below right](b){$T_1$}
+	\node[below] at (3.5,0) {$9T_1$};
+	\draw pic[draw,angle radius=0.4cm]{angle=o--b--a};
+	\draw pic["$\alpha$",angle radius=1.15cm]{angle=o--b--a};
+	\draw pic[draw,angle radius=0.45cm]{angle=x--c--d};		
+	\draw pic[draw,angle radius=0.4cm]{angle=x--c--d};
+	\draw pic["$\beta$",angle radius=1.15cm]{angle=x--c--d};
+\end{tikzpicture}} 
+	Trong quá trình tiến hành thí nghiệm, nhóm học sinh thu thập số liệu. Học sinh vẽ được đồ thị phụ thuộc của nhiệt độ theo thời gian. Khi vẽ đồ thị theo một tỉ lệ xích quy định thì xác định được các góc $\alpha\approx 60,0^\circ$, $\beta\approx 40,8^\circ$. Biết nhiệt dung riêng của nước là $c_n=4200\ J/kg.K$.
+	\choiceTF[t]
+	{Nước đá (ở trạng thái rắn) là chất rắn vô định hình}
+	{\True Trong quá trình nước đá nóng chảy thì nội năng của nước đá tăng lên}
+	{Nhiệt dung riêng của nước đá (ở trạng thái rắn) đo được xấp xỉ bằng $2039\ J/kg.K$}
+	{\True Nhiệt nóng chảy riêng của nước đá xấp xỉ bằng $3,35.10^5\ J/kg$}
+	\loigiai{
+	\begin{itemchoice}
+		\itemchch  SAI 
+		\itemchch ĐÚNG
+		\itemchch  SAI
+		\itemchch ĐÚNG
+	\end{itemchoice}
+	}
+\end{ex}
+\begin{ex}
+	Một bình kín có thể tích không đổi $8,31$ lít chứa khí lí tưởng helium ở áp suất $9,9.10^4\ Pa$ và nhiệt độ $27^\circ C$. Truyền cho khí trong bình một nhiệt lượng để nhiệt độ của nó tăng lên đến $67^\circ C$. Khối lượng mol của helium là $4\ g/mol$.
+	\choiceTF[t]
+	{\True Trong bình có xấp xỉ $1,99.10^{23}$ nguyên tử khí}
+	{Động năng tịnh tiến trung bình của phân tử khí sau khi truyền nhiệt lượng tăng gấp $2,48$ lần so với lúc ban đầu}
+	{Áp suất khí trong bình sau khi truyền nhiệt lượng xấp xỉ bằng $2,4.10^5\ Pa$}
+	{\True Biết độ biến thiên nội năng của khí helium xác định theo công thức $\Delta U=\dfrac{3}{2}nR\Delta T$, trong đó $n$ là số mol khí, $\Delta T$ là độ biến thiên nhiệt độ của khí. Nhiệt dung riêng của khí trong bình trong quá trình bằng $3116,25\ J/kg.K$}
+	\loigiai{
+	\begin{itemchoice}
+		\itemchch  ĐÚNG
+		\itemchch  SAI
+		\itemchch  SAI
+		\itemchch  ĐÚNG
+	\end{itemchoice}
+	}
+\end{ex}
+\begin{ex}
+	Ba xilanh hình trụ giống hệt nhau chứa khí lí tưởng được bịt kín bằng các pit-tông giống hệt nhau có khối lượng $M$. Pit-tông có thể chuyển động không ma sát dọc theo thành xilanh. Xilanh A chứa khí nitrogen (có khối lượng mol là $28\ g/mol$); xilanh B và C chứa khí hydrogen (có khối lượng mol là $2\ g/mol$). Xilanh A và B ở trạng thái cân bằng nhiệt với nhiệt độ phòng là $20^\circ C$. Xilanh C được giữ ở $80^\circ C$. Ở trạng thái cân bằng, các pit-tông ở xilanh B và C có cùng độ cao và đang thấp hơn pit-tông ở xilanh A (như hình vẽ).
+	\begin{center}		
+	\begin{tikzpicture}[scale=1,thick,>=stealth']
+		\path
+		(2.5,0.5)coordinate(O)
+		(0,0.5)coordinate(A)
+		(0,4)coordinate(B)
+		(2.5,4)coordinate(C)
+		;
+		\draw (B)--(A)--(O)--(C);
+		\draw[fill=blue!20] (0,3) -- (0,0.5) -- (2.5,0.5) -- (2.5,3) -- (0,3);
+		\node at (1.25,1.75) {nitrogen};
+		\draw[line width=3pt] (0,3) -- (2.5,3);
+		
+		\begin{scope}[shift={(4,0)},rotate=0]
+			\path
+			(2.5,0.5)coordinate(O)
+			(0,0.5)coordinate(A)
+			(0,4)coordinate(B)
+			(2.5,4)coordinate(C)
+			;
+			\draw (B)--(A)--(O)--(C);
+			\draw[fill=blue!40] (0,3) -- (0,0.5) -- (2.5,0.5) -- (2.5,2) -- (0,2);
+			\node at (1.25,1.25) {hydrogen};
+			\draw[line width=3pt] (0,2) -- (2.5,2);
+		\end{scope}
+		
+		\begin{scope}[shift={(8,0)},rotate=0]
+			\path
+			(2.5,0.5)coordinate(O)
+			(0,0.5)coordinate(A)
+			(0,4)coordinate(B)
+			(2.5,4)coordinate(C)
+			(2.5,0)coordinate(D)
+			;
+			\draw (B)--(A)--(O)--(C);
+			\draw[fill=blue!50] (0,3) -- (0,0.5) -- (2.5,0.5) -- (2.5,2) -- (0,2);
+			\node at (1.25,1.25) {hydrogen};
+			\draw[line width=3pt] (0,2) -- (2.5,2);
+		\end{scope}
+		\draw (7.5,0.5) -- (7.5,-0.5) -- (11,-0.5) -- (11,0.5);
+		\draw [line width=3pt](7.5,0.5) -- (11,0.5);
+		\foreach \x/\g in {D/90}
+		\draw[fill=gray](\x) circle(0.25)+(\g:0.3);
+		\node[scale=0.75] at (9,0) {Bếp nóng $80^\circ C$};
+		\node at (1.25,4) {xilanh A};
+		\node at (5.25,4) {xilanh B};
+		\node at (9.25,4) {xilanh C};
+	\end{tikzpicture}
+\end{center}
+	\choiceTF[t]
+	{\True Áp suất của khí trong ba xilanh là như nhau}
+	{Khối lượng của khí trong xilanh B nhỏ hơn khối lượng khí trong xilanh C}
+	{\True Số phân tử khí trong xilanh A lớn hơn số phân tử khí trong xilanh B}
+	{\True Đặt $v_{ms}=\sqrt{\overline{v^2}}$ với $\overline{v^2}$ là trung bình của bình phương tốc độ phân tử. Mối quan hệ về giá trị $v_{ms}$ của phân tử trong ba xilanh là$v_{ms(C)}>v_{ms(B)}>v_{ms(A)}$}
+	\loigiai{
+	\begin{itemchoice}
+		\itemchch  ĐÚNG 
+		\itemchch SAI
+		\itemchch  ĐÚNG
+		\itemchch ĐÚNG
+	\end{itemchoice}
+	}
+\end{ex}
+\subsubsection*{PHẦN 3. Thí sinh trả lời từ câu 1 đến câu 6.}
+\setcounter{ex}{0}
+%Câu hỏi chùm; đánh câu hỏi theo cấu trúc sau
+\immini{\textit{Sử dụng các thông tin sau cho Câu 1 và Câu 2:}  Một khối khí lí tưởng thực hiện các quá trình biến đổi trạng thái như hình bên. Biết ở trạng thái $(1)$ khối khí chiếm thể tích $1,2$ lít. Lấy $1\ atm =1,013.10^5\ Pa$.}{\begin{tikzpicture}[scale=1,thick,>=stealth']
+		\path
+		(0,0)coordinate(O)
+		(5,0)coordinate(x)
+		(0,3)coordinate(y)
+		
+		(1.5,2.5)coordinate(1)
+		(1.5,1)coordinate(2)
+		(4,1)coordinate(3)
+		;
+		\draw [->](O)--(x);
+		\draw [->](O)--(y);
+		
+		\draw[dashed] (0,2.5) -- (1.5,2.5);
+		\draw [dashed](0,1) -- (1.5,1);
+		\draw [dashed](1.5,0) -- (1.5,1);
+		\draw [dashed](4,0) -- (4,1);
+		\draw [very thick,blue](1)--(2)--(3);
+		\foreach \x/\g in {1/90,2/210,3/0}
+		\draw[fill=white](\x) circle(0.05)+(\g:0.3)node{$\x$};
+		\draw  [very thick,blue,->](1.5,2.5) -- (1.5,1.75);
+		\draw [very thick,blue,->] (1.75,1) -- (2.75,1);
+		\node[left] at (0,1) {$1,0$};
+		\node[left] at (0,2.5) {$2,4$};
+		\node[below] at (1.5,0) {$300$};
+		\node[below] at (4,0) {$900$};
+		\node at (0,3.5) {$p\ (atm)$};
+		\node at (5,0.5) {$T\ (K)$};
+\end{tikzpicture}}
+\begin{ex}
+Thể tích của khối khí ở trạng thái $(3)$ là bao nhiêu lít?\par 
+	\shortans[oly]{$8,64$}%Thay đáp án chuẩn 
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+Công của chất khí thực hiện ở quá trình $(2)\rightarrow (3)$ có độ lớn bằng bao nhiêu jun (làm tròn kết quả đến chữ số hàng đơn vị)?
+	\shortans[oly]{$583$}%Thay đáp án chuẩn 
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+ 
+\textit{Sử dụng các thông tin sau cho Câu 3 và Câu 4:}  Khi cho hai dòng điện thẳng đặt gần nhau thì chúng tương tác từ. Một dòng điện thẳng có cường độ dòng điện $I_1=10\ A$ đặt trong không khí. Dòng điện thẳng thứ hai có cường độ dòng điện $I_2$ đặt song song và cách dòng điện thứ nhất một khoảng $r=4\ cm$. Biết độ lớn cảm ứng từ $B$ do dòng điện thẳng dài có cường độ $I\ (A)$ gây ra cách nó một đoạn $r\ (m)$ được tính theo công thức $B=2.10^{-7}.\dfrac{I}{r}$.
+\begin{ex}
+Cảm ứng từ do dòng điện thứ nhất gây ra tại dòng điện thứ hai là $x.10^{-6}\ T$. Tìm x.\par
+	\shortans[oly]{$50$}%Thay đáp án chuẩn 
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+	Độ lớn của lực từ do dòng điện thứ hai $(I_2)$ tác dụng lên mỗi mét chiều dài của dòng điện thứ nhất $(I_1)$ là $0,25.10^{-3}\ N$. Cường độ dòng điện $I_2$ bằng bao nhiêu ampe?\par
+	\shortans[oly]{$5$}%Thay đáp án chuẩn 
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+
+\textit{Sử dụng các thông tin sau cho Câu 5 và Câu 6:} Chu trình Otto đặt theo tên của Nikolaus Otto $(1832-1891,\ \text{người Đức})$, được coi là người đầu tiên tạo ra động cơ đốt trong chạy bằng nhiên liệu dầu mỏ hoạt động theo chu trình bốn kì. Một xe ô tô sử dụng xăng hoạt động theo chu trình Otto với hiệu suất động cơ là $33\%$. Trong một giờ, động cơ thực hiện công là $2,11.10^8\ J$. Biết mỗi $kg$ xăng khi cháy tỏa nhiệt lượng là $4,3.10^7\ J$. Khối lượng riêng của xăng là $700\ kg/m^3$.
+\begin{ex}
+Nhiệt lượng cung cấp cho động cơ trong một giờ là $x.10^8\ J$. Tìm x (làm tròn kết quả đến chữ số hàng phần trăm).\par
+	\shortans[oly]{$6,39$}%Thay đáp án chuẩn 
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}
+Số lít xăng sử dụng trong một giờ động cơ hoạt động là bao nhiêu (làm tròn kết quả đến chữ số hàng đơn vị)?\par
+	\shortans[oly]{$21$}%Thay đáp án chuẩn 
+	\loigiai{
+		\begin{itemize}
+			\item 
+			\item 
+		\end{itemize}
+	}
+\end{ex}
