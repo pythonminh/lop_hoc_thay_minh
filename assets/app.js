@@ -704,7 +704,7 @@
   /* ================= admin ================= */
   async function pageAdmin() {
     setNav("");
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=3"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=4"; s.onload = res; s.onerror = rej; document.head.append(s); });
     window.LHMAdmin.open({ S, view, outline, esc, rich, typeset, drawFigures, loadDoc, describe, toast, REPO, BRANCH, fnv, urlOf, crumbs });
   }
 
