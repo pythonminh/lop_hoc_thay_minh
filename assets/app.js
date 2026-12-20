@@ -204,8 +204,32 @@
   const VIP_API = "https://lop-hocthayminh-vip.lienminh102.workers.dev", VIP_SESSION = "lhm-vip-pin-session-v1", VIP_DEVICE = "lhm-vip-device-v1";
   const vipState = { name: "", expires: 0, token: "" };
   const ADMIN_SES = "lhm-admin-session";
-  const isAdmin = () => { try { return !!(sessionStorage.getItem(ADMIN_SES) || localStorage.getItem(ADMIN_SES)); } catch { return false; } };
-  const vip = () => isAdmin() || (!!vipState.name && vipState.expires > Date.now());
+  const ADMIN_PREVIEW = "lhm-admin-preview";
+  const adminSession = () => { try { return !!(sessionStorage.getItem(ADMIN_SES) || localStorage.getItem(ADMIN_SES)); } catch { return false; } };
+  // ADMIN có thể "xem như học sinh VIP" để làm bài thử: lời giải như VIP, phải chọn đáp án và Kiểm tra như học sinh, không có nút Sửa.
+  const previewVip = () => { try { return adminSession() && sessionStorage.getItem(ADMIN_PREVIEW) === "1"; } catch { return false; } };
+  const isAdmin = () => adminSession() && !previewVip();
+  const vip = () => adminSession() || (!!vipState.name && vipState.expires > Date.now());
+  function setPreview(on) {
+    try { on ? sessionStorage.setItem(ADMIN_PREVIEW, "1") : sessionStorage.removeItem(ADMIN_PREVIEW); } catch {}
+    syncUnlock(); route(); toast(on ? "Đang xem như học sinh VIP. Bấm « Quay lại ADMIN » để trở về." : "Đã quay lại chế độ ADMIN.");
+  }
+  function adminMenu() {
+    const d = document.createElement("dialog"), pv = previewVip();
+    d.innerHTML = `<form method="dialog"><h3>${pv ? "👀 Đang xem như học sinh VIP" : "👑 Đang là ADMIN"}</h3>
+      <p class="muted">${pv ? "Thầy đang làm bài như một học viên VIP: phải chọn đáp án và bấm Kiểm tra mới xem được lời giải." : "Chuyển sang chế độ học sinh VIP để làm bài thử như học sinh, sau đó quay lại ADMIN bất cứ lúc nào."}</p>
+      <div class="col">${pv ? '<button class="btn primary" value="admin">👑 Quay lại chế độ ADMIN</button>' : '<button class="btn primary" value="preview">👀 Vào chế độ VIP (làm bài thử)</button>'}
+        <a class="btn" href="#/admin">⚙ Trang Giáo viên</a>
+        <button class="btn" value="logout">Đăng xuất ADMIN</button><button class="btn ghost" value="cancel">Đóng</button></div></form>`;
+    document.body.append(d); d.showModal();
+    d.querySelector("a").onclick = () => d.close();
+    d.addEventListener("close", () => {
+      const v = d.returnValue; d.remove();
+      if (v === "preview") setPreview(true);
+      if (v === "admin") setPreview(false);
+      if (v === "logout" && confirm("Đăng xuất ADMIN trên máy này?")) { try { sessionStorage.removeItem(ADMIN_SES); localStorage.removeItem(ADMIN_SES); sessionStorage.removeItem(ADMIN_PREVIEW); } catch {} syncUnlock(); route(); }
+    });
+  }
   let loginMode = "hs";
   function setLoginMode(m) {
     loginMode = m; $("#tabHs").classList.toggle("on", m === "hs"); $("#tabAd").classList.toggle("on", m === "ad");
@@ -213,7 +237,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=10"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=11"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -242,13 +266,7 @@
     if (vip()) route(); // vẽ lại trang để mở lời giải (trước đó trang đã vẽ khi chưa kịp kiểm tra phiên)
   }
   function openVip() {
-    if (isAdmin()) {
-      if (confirm("Đang đăng nhập ADMIN. Bấm OK để đăng xuất trên máy này.")) {
-        try { sessionStorage.removeItem(ADMIN_SES); localStorage.removeItem(ADMIN_SES); } catch {}
-        syncUnlock(); route();
-      }
-      return;
-    }
+    if (adminSession()) return adminMenu();
     if (vip()) {
       if (confirm(`Đang đăng nhập VIP: ${vipState.name}. Bấm OK để đăng xuất trên máy này.`)) {
         vipApi("/api/vip/logout", {}, vipState.token).catch(() => {});
@@ -257,7 +275,7 @@
       }
       return;
     }
-    const d = $("#vipDlg"); $("#vipMsg").textContent = ""; $("#vipMove").hidden = true; $("#vipMoveOut").textContent = ""; $("#vipPin").value = ""; $("#admPw").value = ""; d.showModal(); setLoginMode(loginMode);
+    const d = $("#vipDlg"); $("#vipMsg").textContent = ""; $("#vipMove").hidden = true; $("#vipMoveOut").textContent = ""; $("#vipPin").value = ""; $("#admPw").value = ""; try { if (!$("#vipPhone").value) $("#vipPhone").value = localStorage.getItem("lhm-vip-phone") || ""; } catch {} d.showModal(); setLoginMode(loginMode); if (loginMode === "hs" && $("#vipPhone").value) $("#vipPin").focus();
   }
 
   /* ================= mở khóa ================= */
@@ -269,13 +287,73 @@
   const seeKey = () => unlocked() || vip() || !!S.forceKey;
   function syncUnlock() {
     const b = $("#unlockBtn"); b.textContent = unlocked() ? "✓ Đáp án" : "🔑 Mã đáp án"; b.classList.toggle("on", unlocked());
-    const v = $("#vipBtn"); v.textContent = isAdmin() ? "👑 ADMIN" : vip() ? "⭐ " + vipState.name : "⭐ Đăng nhập"; v.classList.toggle("on", vip());
+    const v = $("#vipBtn"); v.textContent = isAdmin() ? "👑 ADMIN" : previewVip() ? "👀 VIP (thầy)" : vip() ? "⭐ " + vipState.name : "⭐ Đăng nhập"; v.classList.toggle("on", vip());
+    let bar = $("#pvBar");
+    if (previewVip() && !bar) { bar = document.createElement("div"); bar.id = "pvBar"; bar.innerHTML = '👀 Đang xem như học sinh VIP <button type="button" class="btn sm">👑 Quay lại ADMIN</button>'; bar.querySelector("button").onclick = () => setPreview(false); document.body.append(bar); }
+    if (!previewVip() && bar) bar.remove();
     document.body.classList.toggle("unlocked", seeKey());
   }
   function openUnlock() {
     if (unlocked()) { if (confirm("Máy này đã mở đáp án. Bấm OK để khóa lại.")) { store.del(UNLOCK_KEY); syncUnlock(); route(); } return; }
     const d = $("#unlockDlg"); $("#unlockCode").value = ""; $("#unlockMsg").textContent = ""; d.showModal(); $("#unlockCode").focus();
   }
+  /* ================= nháp: bảng vẽ + ghi chú cho từng câu (lưu trên máy) ================= */
+  const draftKey = card => "lhm-draft-" + fnv(location.hash.split("?")[0].split("/").slice(0, 3).join("/")) + "-" + (card.dataset.key || card.dataset.no);
+  function toggleDraft(card) {
+    const open = card.querySelector(".draft");
+    if (open) { open.remove(); card.querySelector(".draftBtn")?.classList.remove("on"); return; }
+    card.querySelector(".draftBtn")?.classList.add("on");
+    const K = draftKey(card); let data = {}; try { data = JSON.parse(localStorage.getItem(K) || "{}"); } catch {}
+    const box = document.createElement("div"); box.className = "draft";
+    box.innerHTML = `<div class="dTabs"><button type="button" class="on" data-t="ve">🖊 Bảng vẽ</button><button type="button" data-t="note">📝 Ghi chú</button>
+        <span class="dTools"><i data-c="#1b2a3a" class="on" style="--c:#1b2a3a"></i><i data-c="#1f63b0" style="--c:#1f63b0"></i><i data-c="#c0392b" style="--c:#c0392b"></i><i data-c="#1f9a63" style="--c:#1f9a63"></i>
+        <select data-a="w" title="Nét"><option value="2">Mảnh</option><option value="3.5" selected>Vừa</option><option value="7">Đậm</option></select>
+        <button type="button" data-a="erase" title="Tẩy">🧽</button><button type="button" data-a="grid" title="Lưới ô li">▦</button><button type="button" data-a="undo" title="Hoàn tác">↶</button><button type="button" data-a="clear" title="Xóa hết">🗑</button></span><span class="dWin"><button type="button" data-a="big" title="Phóng to / thu nhỏ">⛶</button><button type="button" data-a="close" title="Đóng">✕</button></span></div>
+      <div class="dPane" data-p="ve"><canvas></canvas></div>
+      <div class="dPane" data-p="note" hidden><textarea placeholder="Ghi chú, tóm tắt, công thức… cho câu này (tự lưu trên máy)"></textarea></div>
+      <p class="muted sm dHint">Nháp tự lưu trên máy này, không ảnh hưởng bài làm.</p>`;
+    const ref = card.querySelector(".solution") || null; card.insertBefore(box, ref);
+    const cv = box.querySelector("canvas"), ctx2 = cv.getContext("2d"), ta = box.querySelector("textarea");
+    ta.value = data.note || "";
+    let inited = false, color = "#1b2a3a", width = 3.5, erase = false, drawing = false, last = null, undo = [], saveT = null;
+    const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { data.img = inited ? cv.toDataURL("image/png") : (data.img || ""); data.note = ta.value; data.w = cv.width; if (!data.img && !data.note) localStorage.removeItem(K); else localStorage.setItem(K, JSON.stringify(data)); } catch { toast("Bộ nhớ máy đầy, không lưu được nháp."); } }, 400); };
+    const fit = () => {
+      const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+      const old = inited ? cv.toDataURL() : data.img; inited = true;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); ctx2.setTransform(dpr, 0, 0, dpr, 0, 0); ctx2.lineCap = ctx2.lineJoin = "round";
+      if (old) { const im = new Image(); im.onload = () => { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.drawImage(im, 0, 0); ctx2.restore(); }; im.src = old; }
+    };
+    requestAnimationFrame(fit);
+    const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, p: e.pressure > 0 && e.pointerType === "pen" ? e.pressure : .5 }; };
+    cv.onpointerdown = e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); drawing = true; last = pos(e); if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); };
+    cv.onpointermove = e => {
+      if (!drawing) return; const pts = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+      for (const ev of pts) { const p = pos(ev);
+        ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.strokeStyle = color; ctx2.lineWidth = erase ? width * 5 : width * (.6 + p.p * .8);
+        ctx2.beginPath(); ctx2.moveTo(last.x, last.y); const mx = (last.x + p.x) / 2, my = (last.y + p.y) / 2; ctx2.quadraticCurveTo(last.x, last.y, mx, my); ctx2.lineTo(p.x, p.y); ctx2.stroke(); last = p; }
+    };
+    cv.onpointerup = cv.onpointercancel = () => { if (drawing) { drawing = false; save(); } };
+    ta.oninput = save;
+    box.querySelector(".dTabs").onclick = e => {
+      const t = e.target.closest("[data-t]"), c = e.target.closest("[data-c]"), a = e.target.closest("[data-a]");
+      if (t) { box.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("on", x === t)); box.querySelectorAll(".dPane").forEach(p => p.hidden = p.dataset.p !== t.dataset.t); box.querySelector(".dTools").style.visibility = t.dataset.t === "ve" ? "" : "hidden"; if (t.dataset.t === "note") ta.focus(); else requestAnimationFrame(fit); }
+      if (c) { color = c.dataset.c; erase = false; box.querySelectorAll("[data-c]").forEach(x => x.classList.toggle("on", x === c)); box.querySelector('[data-a="erase"]').classList.remove("on"); }
+      if (!a) return;
+      if (a.dataset.a === "erase") { erase = !erase; a.classList.toggle("on", erase); }
+      if (a.dataset.a === "grid") cv.classList.toggle("grid");
+      if (a.dataset.a === "undo" && undo.length) { ctx2.putImageData(undo.pop(), 0, 0); save(); }
+      if (a.dataset.a === "clear" && confirm("Xóa hết nét vẽ của câu này?")) { undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); ctx2.clearRect(0, 0, cv.width, cv.height); save(); }
+      if (a.dataset.a === "big") { box.classList.toggle("big"); document.body.classList.toggle("draftBig", box.classList.contains("big")); requestAnimationFrame(fit); }
+      if (a.dataset.a === "close") { if (box.classList.contains("big")) document.body.classList.remove("draftBig"); save(); toggleDraft(card); }
+    };
+    box.querySelector('[data-a="w"]').onchange = e => { width = +e.target.value; };
+  }
+  // đánh dấu những câu đã có nháp
+  function markDrafts(root = document) {
+    for (const c of root.querySelectorAll(".q")) { let has = false; try { has = !!localStorage.getItem(draftKey(c)); } catch {} c.querySelector(".draftBtn")?.classList.toggle("has", has); }
+  }
+  document.addEventListener("click", e => { const b = e.target.closest(".draftBtn"); if (b) { e.preventDefault(); toggleDraft(b.closest(".q")); } });
+
   function initUnlock() {
     $("#unlockBtn").onclick = openUnlock; $("#vipBtn").onclick = openVip;
     $("#vipMoveBtn").onclick = async () => {
@@ -314,7 +392,7 @@
         const r = await vipApi("/api/vip/pin-login", { phone, pin, remember: $("#vipRemember").checked });
         if (r.deviceBound !== true || !/^[a-f0-9]{48}$/.test(r.token || "")) throw Error("Phiên VIP không hợp lệ.");
         await vipCheck(r.token);
-        try { sessionStorage.setItem("lhm-online-vip-token", r.token); if ($("#vipRemember").checked) localStorage.setItem(VIP_SESSION, JSON.stringify({ token: r.token, expires: vipState.expires })); } catch {}
+        try { sessionStorage.setItem("lhm-online-vip-token", r.token); localStorage.setItem("lhm-vip-phone", phone); if ($("#vipRemember").checked) localStorage.setItem(VIP_SESSION, JSON.stringify({ token: r.token, expires: vipState.expires })); } catch {}
         $("#vipDlg").close(); syncUnlock(); toast("Đã đăng nhập VIP: xem được lời giải."); route();
       } catch (err) { msg.textContent = err.status === 404 ? "Máy chủ chưa hỗ trợ PIN. Liên hệ thầy." : err.message; $("#vipMove").hidden = err.status !== 403; }
       finally { btn.disabled = false; }
@@ -357,7 +435,7 @@
         <a class="bigcard amber" href="#/de"><span class="ic">📝</span><b>Đề ôn thi – kiểm tra</b><span>Đề giữa kì, cuối kì I và II. Làm có tính giờ.</span></a>
         ${files().some(f => f.term === "THPT") ? `<a class="bigcard red" href="#/de"><span class="ic">🎯</span><b>Ôn thi THPT QG</b><span>${files().filter(f => f.term === "THPT").length} đề theo cấu trúc mới (Toán, Vật lí), làm có tính giờ.</span></a>` : ""}
         <div class="bigcard green"><span class="ic">🔑</span><b>Đáp án &amp; lời giải</b><span><b>Đáp án:</b> nhập mã thầy gửi qua Zalo.<br><b>Lời giải:</b> dành cho học viên VIP.</span>
-          <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${isAdmin() ? "👑 ADMIN" : vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập HS / ADMIN"}</button></span></div>
+          <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${isAdmin() ? "👑 ADMIN" : previewVip() ? "👀 VIP (thầy)" : vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập HS / ADMIN"}</button></span></div>
       </section>
       ${last.length ? `<section><h2 class="h2">Mở gần đây</h2><div class="recent">${last.map(f => `<a href="#/f/${f.id}"><b>${esc(f.title)}</b><span>${esc([f.subject, f.grade, f.kind === "exam" ? TERM_NAME[f.term] : lessonName(f.lesson || f.chapter)].join(" · "))}</span></a>`).join("")}</div></section>` : ""}`;
     $("#homeKey").onclick = openUnlock; $("#homeVip").onclick = openVip;
@@ -572,7 +650,7 @@
   /* ---------- câu hỏi ---------- */
   const LETTERS = "ABCD", SUBS = "abcd";
   function questionHTML(q, f, ctx, mode, key = "") {
-    const head = `<div class="qh"><span class="qno">Câu ${q.dno || q.no}</span>${q.cl ? '<span class="qcl" title="Dùng thông tin chung ở trên">📎 Đề chùm</span>' : ""}<span class="qtype t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="qlv lv-${q.level}"><i>${"●".repeat(LEVEL_DOTS[q.level] || 1)}${"○".repeat(4 - (LEVEL_DOTS[q.level] || 1))}</i>${LEVEL_NAME[q.level] || q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}${mode === "practice" && isAdmin() && q.span ? '<button type="button" class="btn sm qedit" title="Sửa câu này (ADMIN)">✏️ Sửa</button>' : ""}</div>`;
+    const head = `<div class="qh"><span class="qno">Câu ${q.dno || q.no}</span>${q.cl ? '<span class="qcl" title="Dùng thông tin chung ở trên">📎 Đề chùm</span>' : ""}<span class="qtype t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="qlv lv-${q.level}"><i>${"●".repeat(LEVEL_DOTS[q.level] || 1)}${"○".repeat(4 - (LEVEL_DOTS[q.level] || 1))}</i>${LEVEL_NAME[q.level] || q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}<button type="button" class="btn sm draftBtn" title="Bảng vẽ nháp và ghi chú cho câu này">🖊 Nháp</button>${mode === "practice" && isAdmin() && q.span ? '<button type="button" class="btn sm qedit" title="Sửa câu này (ADMIN)">✏️ Sửa</button>' : ""}</div>`;
     let ans = "";
     if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
@@ -657,7 +735,7 @@
       if (qs.length !== 1) { prev.innerHTML = `<p class="err sm">Cần đúng một câu \\begin{ex}…\\end{ex} hoặc \\begin{bt}…\\end{bt} (đang có ${qs.length}).</p>`; return; }
       const pq = { ...qs[0], no: q.no }, ctx = { tikz: [] };
       prev.innerHTML = questionHTML(pq, f, ctx, "review");
-      const c = prev.querySelector(".q"); c.querySelectorAll("button").forEach(b => b.disabled = true);
+      const c = prev.querySelector(".q"); c.querySelectorAll("button:not(.draftBtn)").forEach(b => b.disabled = true);
       showSolution(c, pq, f); typeset(prev); drawFigures(prev, ctx);
     };
     let pt = null; ta.oninput = () => { clearTimeout(pt); pt = setTimeout(preview, 600); };
@@ -939,6 +1017,7 @@
       const fmt = x => String(Math.round(x * 100) / 100).replace(".", ",");
       view().innerHTML = `<section class="scoreBox"><p class="eyebrow">${esc(cfg.t)}</p><div class="score">${fmt(score10)}<small>/10</small></div>
         <p>Đúng ${rows.filter(r => r.ok).length}/${rows.filter(r => r.ok !== null).length} câu chấm tự động · ${fmt(got)}/${fmt(max)} điểm thô</p>
+        ${rows.some(r => r.ok === false) ? `<div class="wrongSum"><b>❌ Các câu sai:</b> ${[...new Set(rows.map(r => r.t))].filter(t => rows.some(r => r.t === t && r.ok === false)).map(t => `<span class="wsPart">${SEC_NAME[t].split(".")[0]}: ${rows.filter(r => r.t === t && r.ok === false).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="wsNo">Câu ${r.dno}</a>`).join("")}</span>`).join("")}</div>` : '<p class="allOk">🎉 Không sai câu nào được chấm tự động!</p>'}
         <div class="row center"><a class="btn" href="#/f/${f.id}">Xem lại đề</a><button class="btn" id="again">Làm lại</button>${show ? "" : '<button class="btn primary" id="k">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn" id="kv">⭐ VIP: lời giải</button>'}</div></section>
         <div id="resGrid">${[...new Set(rows.map(r => r.t))].map(t => `<p class="gridH">${SEC_NAME[t]}</p><div class="grid10">${rows.filter(r => r.t === t).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="cell ${r.ok === null ? "na" : r.ok ? "ok" : "bad"}">${r.dno}</a>`).join("")}</div>`).join("")}</div>
         <div class="doc review">${rows.map(r => {
@@ -948,20 +1027,20 @@
           if (r.t === "TN") mine = r.v != null ? `Bạn chọn <b>${LETTERS[r.v]}</b>` : "Chưa chọn";
           if (r.t === "DS") mine = "Bạn chọn: " + (r.v || []).map((x, i) => `${SUBS[i]}) ${x == null ? "—" : x === "1" ? "Đ" : "S"}`).join(" · ");
           if (r.t === "TLN") mine = `Bạn trả lời: <b>${esc(r.v || "—")}</b>`;
-          return pre + `<div id="r${r.no}" class="revWrap ${r.ok === null ? "" : r.ok ? "isOk" : "isBad"}"><p class="mine">${mine} ${r.ok === null ? "" : r.ok ? "· ✓ Đúng" : "· ✗ Sai"}${r.mx ? ` · ${fmt(r.pts)}/${fmt(r.mx)} đ` : ""}</p>${questionHTML(q, f, ctx, "review")}</div>`;
+          return pre + `<div id="r${r.no}" class="revWrap ${r.ok === null ? "" : r.ok ? "isOk" : "isBad"}"><p class="mine">${r.ok === null ? "📝" : r.ok ? "✅" : "❌"} <b>Câu ${r.dno}</b> <small>(${SEC_NAME[r.t].split(".")[0]})</small> — ${r.ok === null ? "Không chấm tự động" : r.ok ? "Đúng" : "<b>Sai</b>"} · ${mine}${r.mx ? ` · ${fmt(r.pts)}/${fmt(r.mx)} đ` : ""}</p>${questionHTML(q, f, ctx, "review", String(r.q.no))}</div>`;
         }).join("")}</div>`;
-      for (const el of view().querySelectorAll(".q,.prose,.secH")) lazyTypeset(el); window.scrollTo(0, 0);
+      for (const el of view().querySelectorAll(".q,.prose,.secH")) lazyTypeset(el); window.scrollTo(0, 0); markDrafts(view());
       drawFigures(view(), ctx);
       const cards = view().querySelectorAll(".q");
       rows.forEach((r, i) => {
         const c = cards[i];
         if (r.t === "TN" && r.v != null) c.querySelectorAll(".opt")[r.v]?.classList.add("picked", r.ok ? "right" : "wrong");
         if (r.t === "DS") c.querySelectorAll(".tfrow").forEach((row, j) => { const x = (r.v || [])[j]; if (x != null) row.querySelector(`[data-v="${x}"]`)?.classList.add("on"); });
-        c.querySelectorAll("button").forEach(b => b.disabled = true);
+        c.querySelectorAll("button:not(.draftBtn)").forEach(b => b.disabled = true);
         if (show) { if (cfg.r === "p" && !seeKey()) S.forceKey = true; showSolution(c, r.q, f); S.forceKey = false; }
       });
       // bấm số câu trong bảng: cuộn tới câu đó (không đổi địa chỉ trang)
-      for (const a of view().querySelectorAll(".grid10 .cell")) a.onclick = e => {
+      for (const a of view().querySelectorAll(".grid10 .cell, .wsNo")) a.onclick = e => {
         e.preventDefault(); const el = document.getElementById("r" + a.dataset.r); if (!el) return;
         el.scrollIntoView({ behavior: "smooth", block: "start" });
         setTimeout(() => el.scrollIntoView({ block: "start" }), 700); // chỉnh lại sau khi công thức phía trên vẽ xong
@@ -995,10 +1074,35 @@
       else if (h.startsWith("#/thi/")) await pageExam(h.slice(6));
       else if (h === "#/admin") await pageAdmin();
       else pageHome();
+      setTimeout(() => markDrafts(view()), 300);
     } catch (e) { console.error(e); view().innerHTML = `<p class="err">Có lỗi: ${esc(e.message)}</p>`; }
   }
 
+  /* ================= cài thành app (PWA) ================= */
+  function initInstall() {
+    const b = $("#installBtn"); if (!b) return;
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    if (standalone) return;
+    let ev = null;
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; b.hidden = false; });
+    addEventListener("appinstalled", () => { b.hidden = true; toast("Đã cài app Lớp Học Thầy Minh."); });
+    if (ios) b.hidden = false;
+    b.onclick = async () => {
+      if (ev) { ev.prompt(); const r = await ev.userChoice; if (r.outcome === "accepted") b.hidden = true; ev = null; return; }
+      const d = document.createElement("dialog");
+      d.innerHTML = `<form method="dialog"><h3>📲 Cài app lên màn hình</h3>${ios
+        ? `<ol class="steps"><li>Mở trang này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> <span class="kbd">⎋↑</span> ở thanh dưới.</li><li>Chọn <b>Thêm vào MH chính</b> (Add to Home Screen) › <b>Thêm</b>.</li></ol>
+           <p class="muted sm">Trên iPhone/iPad, app cài xong là một "máy" riêng: học viên VIP cần đăng nhập lại một lần trong app và nếu báo "thiết bị chưa được duyệt" thì bấm xin đổi máy để thầy duyệt.</p>`
+        : `<ol class="steps"><li>Mở trang bằng <b>Chrome</b> hoặc <b>Edge</b>.</li><li>Bấm menu <b>⋮</b> › <b>Cài đặt ứng dụng</b> / <b>Thêm vào màn hình chính</b>.</li></ol>`}
+        <div class="row end"><button class="btn primary" value="ok">Đã hiểu</button></div></form>`;
+      document.body.append(d); d.addEventListener("close", () => d.remove()); d.showModal();
+    };
+  }
+
   async function boot() {
+    initInstall();
     initUnlock();
     // link cũ dạng ?view=bank, ?tab=de
     const p = new URLSearchParams(location.search);
