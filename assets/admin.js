@@ -593,6 +593,8 @@ Quy tắc:
 - Hình phải đúng với số liệu, chiều và kí hiệu trong đề. Không vẽ đáp án hay lời giải lên hình.
 - Nhãn chữ dùng font-family="Times New Roman, serif", cỡ 18–22, chữ nghiêng cho đại lượng (B, I, F, α). Vectơ: vẽ mũi tên nhỏ phía trên chữ. Chỉ số dưới dùng <tspan baseline-shift="sub" font-size="70%">.
 - Kí hiệu dòng điện/từ trường đi vào trang: vòng tròn có dấu ×; đi ra: vòng tròn có chấm.
+- KHÔNG ghi tiêu đề hình, không chú thích dài; chỉ nhãn ngắn cần thiết (tên vật, kí hiệu đại lượng).
+- Chỉ số dưới chỉ là kí hiệu ngắn (1, 2, 0, c, max), không viết chữ tiếng Việt trong chỉ số.
 - Mũi tên dùng <marker>. Không dùng <image>, <script>, <foreignObject>.`;
     const parts = await gemini(encodeURIComponent(get(K.model) || "gemini-2.5-flash"), { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3 } });
     return cleanSvg(parts.map(p => p.text || "").join(""));
@@ -610,7 +612,10 @@ ${desc ? "Mô tả ảnh giáo viên muốn: " + desc + "\n" : ""}Câu hỏi: ${
         last = Error("AI không trả về ảnh. Thử mô tả cụ thể hơn rồi tạo lại.");
       } catch (e) { last = e; if (!/not found|not supported|404/i.test(e.message)) break; }
     }
-    throw Error("Không tạo được ảnh: " + (last?.message || "") + (/quota|billing|limit|exceeded/i.test(last?.message || "") ? " (khóa Gemini hiện tại có thể chưa được phép tạo ảnh hoặc đã hết lượt)" : ""));
+    const msg = last?.message || "";
+    if (/limit: 0|free_tier/i.test(msg)) throw Error("Khóa Gemini miễn phí không được phép tạo ảnh (Google để giới hạn 0). Muốn dùng phải bật thanh toán cho khóa ở aistudio.google.com. Hiện thầy dùng “Vẽ sơ đồ (AI)” hoặc “Tải ảnh lên” nhé.");
+    if (/quota|exceeded|rate/i.test(msg)) throw Error("Đã hết lượt tạo ảnh của khóa Gemini, thử lại sau.");
+    throw Error("Không tạo được ảnh: " + msg.slice(0, 200));
   }
   window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, uploadImage, aiDiagram, aiPicture, aiQuestion, aiRaw, setGeminiKey, hasAI: () => !!get(K.gm) };
 })();
