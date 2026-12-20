@@ -212,6 +212,14 @@
         const g = group(s, p); if (!g) { i = p; continue; }
         const env = g[0].trim(); p = g[1];
         if (BOXES[env] !== undefined && !(env in MATH_ENVS)) {
+          if (env === "dang") { // tiêu đề dạng: {..} ngay sau, hoặc dòng đầu tiên
+            let t = ""; const j = skipWs(s, p);
+            if (s[j] === "{") { const g = group(s, j); if (g) { t = g[0]; p = g[1]; } }
+            else { const m2 = /^[ \t]*([^\n\\$%{}]{2,90}?)[ \t]*(?:\n|$)/.exec(s.slice(p).replace(/^\s*\n/, "")); if (m2 && !/[:;]$/.test(m2[1])) { t = m2[1]; p = s.indexOf(m2[1], p) + m2[1].length; } }
+            t = t.trim().replace(/^Dạng\s*\d*\s*[:.\-–]?\s*/i, "");
+            out += t ? `<div class="dangT"><span class="dn">Dạng</span><span class="dt">${inline(t, ctx)}</span></div>` : `<div class="box-h">Phương pháp giải</div>`;
+            i = p; continue;
+          }
           let title = BOXES[env]; const a = env === "hoatdong" ? group(s, p) : null; if (a) p = a[1];
           out += `<div class="box-h">${esc(title)}${a && a[0].trim() ? ": " + inline(a[0], ctx) : ""}</div>`; i = p; continue;
         }
