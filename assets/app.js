@@ -403,7 +403,9 @@
     let fType = "", fDang = "";
     const applyFilter = () => {
       for (const q of view().querySelectorAll(".doc .q")) q.hidden = (fType && q.dataset.type !== fType) || (fDang && q.dataset.d !== fDang);
-      for (const p of view().querySelectorAll(".doc .prose,.doc .dh")) p.hidden = !!fType || (fDang && p.dataset.d !== fDang);
+      const vis = d => [...view().querySelectorAll(`.doc .q[data-d="${d}"]`)].some(q => !q.hidden);
+      for (const p of view().querySelectorAll(".doc .prose,.doc .dh"))
+        p.hidden = fDang ? p.dataset.d !== fDang : (fType ? !(p.classList.contains("prose") && p.dataset.d && vis(p.dataset.d)) : false);
       for (const h of view().querySelectorAll(".doc .dangH")) h.hidden = ![...view().querySelectorAll(`.doc .q[data-d="${h.dataset.d}"]`)].some(q => !q.hidden);
       for (const d of view().querySelectorAll(".dangNav .dchip")) d.classList.toggle("on", d.dataset.d === fDang);
     };
