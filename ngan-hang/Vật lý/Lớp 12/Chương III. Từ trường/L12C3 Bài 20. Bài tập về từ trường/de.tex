@@ -2201,7 +2201,23 @@ Xét bài toán thuộc dạng tổng hợp đường sức từ và xác địn
 % Mức: VD
 Đề xuất quy trình kiểm tra kết quả của một bài toán tổng hợp từ thông, định luật lenz và suất điện động cảm ứng.
 \loigiai{
-Phi = BS cos(alpha). Suất điện động cảm ứng có độ lớn |e| = |Delta Phi/Delta t|; chiều dòng điện cảm ứng tuân theo định luật Lenz. Kiểm tra thứ nguyên, dấu, giới hạn đặc biệt và sự phù hợp với ý nghĩa vật lí.
+Để kiểm tra kết quả của một bài toán tổng hợp về từ thông, định luật Lenz và suất điện động cảm ứng, ta có thể thực hiện theo quy trình các bước sau:
+\begin{enumerate}
+    \item \textbf{Kiểm tra công thức tính từ thông:} 
+    \[\Phi = B S \cos\alpha\]
+    trong đó $\alpha$ là góc giữa véctơ cảm ứng từ $\vec{B}$ và pháp tuyến $\vec{n}$ của mặt phẳng khung dây. Kiểm tra xem các đại lượng đã đúng đơn vị chuẩn (SI) chưa (tesla, $\mathrm{m^2}$, độ hoặc radian).
+    \item \textbf{Kiểm tra độ lớn suất điện động cảm ứng:} 
+    Áp dụng định luật Faraday về hiện tượng cảm ứng điện từ:
+    \[|e_c| = \left|\frac{\Delta \Phi}{\Delta t}\right|\]
+    hoặc trong trường hợp thanh chuyển động cắt các đường sức từ: $|e_c| = Blv\sin\theta$.
+    \item \textbf{Kiểm tra chiều dòng điện cảm ứng (Định luật Lenz):} 
+    Xác định sự biến thiên của từ thông qua khung ($\Phi$ tăng hay giảm). Dùng quy tắc bàn tay phải hoặc định luật Lenz để suy ra chiều dòng điện cảm ứng chống lại sự biến thiên đó (từ trường cảm ứng $\vec{B}_c$ ngược chiều hay cùng chiều với $\vec{B}$ tùy thuộc vào $\Delta\Phi$).
+    \item \textbf{Kiểm tra tính hợp lý của kết quả (Thứ nguyên, dấu và giới hạn đặc biệt):}
+    \begin{itemize}
+        \item Kiểm tra thứ nguyên của đại lượng cần tìm xem đã chính xác chưa.
+        \item Xét các trường hợp giới hạn (ví dụ: khi vận tốc $v = 0$ thì $e_c = 0$, khi góc $\alpha = 0^\circ$ thì $\Phi = BS$,...) để xem biểu thức có thỏa mãn hay không.
+    \end{itemize}
+\end{enumerate}
 }
 \end{bt}
 
