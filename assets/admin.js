@@ -599,6 +599,24 @@ Quy tắc:
     const parts = await gemini(encodeURIComponent(get(K.model) || "gemini-2.5-flash"), { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3 } });
     return cleanSvg(parts.map(p => p.text || "").join(""));
   }
+  // vẽ hình bằng mã TikZ (có thể vẽ lại từ ảnh có sẵn)
+  async function aiTikz(src, desc, img) {
+    const prompt = `Bạn là giáo viên Vật lí/Toán THPT Việt Nam, giỏi TikZ. ${img ? "Hãy VẼ LẠI CHÍNH XÁC hình trong ảnh đính kèm bằng TikZ (giữ đúng số liệu, nhãn, nét đứt, lưới, mũi tên, hình dạng đường cong)." : "Hãy vẽ hình minh hoạ phù hợp cho câu hỏi."}
+Câu hỏi (LaTeX):
+${src.replace(/\\loigiai\{[\s\S]*$/, "")}
+${desc ? "Yêu cầu riêng của giáo viên: " + desc : ""}
+Quy tắc bắt buộc:
+- Chỉ trả về MỘT khối \\begin{tikzpicture}[...] ... \\end{tikzpicture}, không giải thích, không markdown, không \\documentclass, không \\usepackage.
+- Chỉ dùng TikZ lõi và các thư viện: arrows.meta, calc, positioning, angles, quotes, patterns, intersections, decorations.markings, shapes.geometric, backgrounds. KHÔNG dùng pgfplots, tkz-euclide, circuitikz, \\usetikzlibrary.
+- Đồ thị hàm số: \\draw[domain=a:b, smooth, samples=100] plot (\\x, {biểu thức}); hàm lượng giác dùng radian với "r", ví dụ sin(\\x r). Trục có mũi tên -Stealth, nhãn trục, vạch chia và số ghi trên trục; đường gióng nét đứt (dashed).
+- Kích thước khoảng 7–9 cm chiều ngang, nét rõ (thick), chữ cỡ \\small, kí hiệu toán đặt trong $...$. Không vẽ đáp án lên hình.`;
+    const parts = [{ text: prompt }];
+    if (img) parts.push({ inline_data: { mime_type: img.mime, data: img.b64 } });
+    const out = (await gemini(encodeURIComponent(get(K.model) || "gemini-2.5-flash"), { contents: [{ role: "user", parts }], generationConfig: { temperature: 0.2 } })).map(p => p.text || "").join("");
+    const m = /\\begin\{tikzpicture\}[\s\S]*\\end\{tikzpicture\}/.exec(out);
+    if (!m) throw Error("AI không trả về mã TikZ. Bấm tạo lại.");
+    return m[0].replace(/^\s*\\usetikzlibrary.*$/gm, "");
+  }
   // ảnh minh hoạ (Gemini tạo ảnh)
   async function aiPicture(src, desc) {
     const prompt = `Tạo MỘT ảnh minh hoạ rõ ràng, phong cách sách giáo khoa Vật lí (tranh vẽ sạch, nền sáng, không chữ hoặc rất ít chữ, không logo, không người thật nổi tiếng) cho câu hỏi sau. Không thể hiện đáp án.
@@ -617,5 +635,5 @@ ${desc ? "Mô tả ảnh giáo viên muốn: " + desc + "\n" : ""}Câu hỏi: ${
     if (/quota|exceeded|rate/i.test(msg)) throw Error("Đã hết lượt tạo ảnh của khóa Gemini, thử lại sau.");
     throw Error("Không tạo được ảnh: " + msg.slice(0, 200));
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, uploadImage, aiDiagram, aiPicture, aiQuestion, aiRaw, setGeminiKey, hasAI: () => !!get(K.gm) };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, uploadImage, aiDiagram, aiPicture, aiTikz, aiQuestion, aiRaw, setGeminiKey, hasAI: () => !!get(K.gm) };
 })();

@@ -238,7 +238,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=15"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=16"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -776,9 +776,10 @@
     const box = document.createElement("div"); box.className = "qeditor";
     box.innerHTML = `<div class="row wrap aiBar"><b class="sm">AI:</b><button type="button" class="btn sm" data-ai="dapan">✅ Tạo đáp án</button><button type="button" class="btn sm" data-ai="loigiai">📝 Tạo lời giải</button><button type="button" class="btn sm" data-ai="tuongtu">🔁 Câu tương tự</button><button type="button" class="btn sm" data-ai="doiso">🔢 Đổi số &amp; giải lại</button><button type="button" class="btn sm" data-a="img">🖼 Hình</button><button type="button" class="btn sm ghost" data-a="undo" hidden>↶ Hoàn tác</button><span class="sm aiSt"></span></div>
       <div class="imgPanel" hidden>
-        <div class="row wrap"><button type="button" class="btn sm" data-g="diagram">📐 Vẽ sơ đồ (AI)</button><button type="button" class="btn sm" data-g="picture">🎨 Ảnh minh hoạ (AI)</button><button type="button" class="btn sm" data-g="wiki">🔎 Tìm ảnh (Wikimedia)</button><label class="btn sm">📁 Tải ảnh lên<input type="file" accept="image/*" hidden></label><span class="muted sm">hoặc bấm Ctrl+V để dán ảnh</span></div>
+        <div class="row wrap"><button type="button" class="btn sm" data-g="tikz">✏️ Vẽ TikZ (AI)</button><button type="button" class="btn sm" data-g="diagram">📐 Vẽ sơ đồ (AI)</button><button type="button" class="btn sm" data-g="picture">🎨 Ảnh minh hoạ (AI)</button><button type="button" class="btn sm" data-g="wiki">🔎 Tìm ảnh (Wikimedia)</button><label class="btn sm">📁 Tải ảnh lên<input type="file" accept="image/*" hidden></label><span class="muted sm">hoặc bấm Ctrl+V để dán ảnh</span></div>
         <input class="imgDesc" type="text" placeholder="Mô tả hình muốn có (để trống: AI tự đọc đề)">
         <div class="wikiBox" hidden><div class="row"><input class="wikiQ" type="search" placeholder="Từ khoá (tiếng Anh cho nhiều kết quả hơn), ví dụ: loudspeaker diagram"><button type="button" class="btn sm primary" data-g="wikigo">Tìm</button></div><div class="wikiRes"></div></div>
+        <label class="sm tikzRe" hidden><input type="checkbox" checked> Vẽ lại hình đang có trong đề bằng TikZ (thay ảnh cũ)</label>
         <div class="imgOut"></div>
         <div class="row wrap imgAct" hidden><label class="sm">Rộng <input class="imgW" type="number" min="2" max="16" step="0.5" value="7"> cm</label><button type="button" class="btn sm primary" data-g="insert">➕ Chèn vào đề</button><button type="button" class="btn sm" data-g="again">🔄 Tạo lại</button></div>
         <span class="sm imgSt"></span>
@@ -823,7 +824,9 @@
     const pending = new Map(); // đường dẫn trong repo -> base64
     const ip = box.querySelector(".imgPanel"), iout = ip.querySelector(".imgOut"), iact = ip.querySelector(".imgAct"), ist = ip.querySelector(".imgSt");
     let cand = null, lastG = null;
-    box.querySelector('[data-a="img"]').onclick = () => { ip.hidden = !ip.hidden; };
+    const IMG_IN = /(?:\\begin\{center\}\s*)?\\includegraphics\s*(?:\[[^\]]*\])?\s*\{([^}]+)\}(?:\s*\\end\{center\})?/;
+    const tre = ip.querySelector(".tikzRe");
+    box.querySelector('[data-a="img"]').onclick = () => { ip.hidden = !ip.hidden; tre.hidden = !IMG_IN.test(ta.value); };
     const toPng = (url, maxW, jpeg) => new Promise((res, rej) => {
       const im = new Image(); im.onload = () => {
         const k = Math.min(1, maxW / (im.naturalWidth || maxW)), w = Math.round((im.naturalWidth || maxW) * k), h = Math.round((im.naturalHeight || maxW * .6) * k);
@@ -833,7 +836,7 @@
         res({ url: d, b64: d.split(",")[1], ext: jpeg ? "jpg" : "png", w, h });
       }; im.onerror = () => rej(Error("Không đọc được ảnh.")); im.src = url;
     });
-    const showCand = c => { cand = c; iout.innerHTML = `<img src="${c.url}" alt="">`; iact.hidden = false; ip.querySelector('[data-g="again"]').hidden = !lastG; };
+    const showCand = c => { ip.querySelector(".imgW").parentElement.hidden = false; cand = c; iout.innerHTML = `<img src="${c.url}" alt="">`; iact.hidden = false; ip.querySelector('[data-g="again"]').hidden = !lastG; };
     const gen = async kind => {
       if (!window.LHMAdmin.hasAI()) { ist.textContent = "⚠️ Chưa có khóa Gemini: bấm một nút AI ở trên để nhập khóa."; return; }
       lastG = kind; const bs = ip.querySelectorAll("button"); bs.forEach(b => b.disabled = true);
@@ -903,9 +906,35 @@
     };
     ip.querySelector('[data-g="wikigo"]').onclick = wsearch;
     wq.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); wsearch(); } };
+    // TikZ: AI viết mã, xem trước bằng TikZJax ngay trên trình duyệt
+    const genTikz = async () => {
+      if (!window.LHMAdmin.hasAI()) { ist.textContent = "⚠️ Chưa có khóa Gemini: bấm một nút AI ở trên để nhập khóa."; return; }
+      lastG = "tikz"; const bs = ip.querySelectorAll("button"); bs.forEach(b => b.disabled = true);
+      tre.hidden = !IMG_IN.test(ta.value);
+      const redo = !tre.hidden && tre.querySelector("input").checked, mm = redo && IMG_IN.exec(ta.value);
+      ist.textContent = redo ? "⏳ AI đang vẽ lại hình bằng TikZ… (10–40 giây)" : "⏳ AI đang viết mã TikZ… (10–40 giây)";
+      try {
+        let img = null;
+        if (mm) {
+          const url = resolveImg(f, mm[1].trim());
+          if (url) { const bl = await (await fetch(url)).blob(); const du = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(bl); });
+            img = { mime: bl.type || "image/png", b64: du.split(",")[1] }; }
+        }
+        const code = await window.LHMAdmin.aiTikz(ta.value, ip.querySelector(".imgDesc").value.trim(), img);
+        cand = { tikz: code, replace: mm ? mm[0] : null };
+        iout.innerHTML = `<div class="tikzPrev"></div><details><summary class="sm">Xem/sửa mã TikZ</summary><textarea class="tikzCode" spellcheck="false" rows="10"></textarea></details>`;
+        const tc = iout.querySelector(".tikzCode"); tc.value = code;
+        const draw = () => { const ctx = { tikz: [] }; const el = iout.querySelector(".tikzPrev"); el.innerHTML = LX.render(`\\begin{center}${tc.value}\\end{center}`, ctx); drawFigures(el, ctx); cand.tikz = tc.value; };
+        let tt = null; tc.oninput = () => { clearTimeout(tt); tt = setTimeout(draw, 900); };
+        draw(); iact.hidden = false; ip.querySelector(".imgW").parentElement.hidden = true; ip.querySelector('[data-g="again"]').hidden = false;
+        ist.textContent = "Xem hình (lần đầu vẽ TikZ có thể mất vài giây). Vừa ý thì “Chèn vào đề”" + (mm ? " — ảnh cũ sẽ được thay bằng TikZ." : ".");
+      } catch (e) { ist.textContent = "⚠️ " + e.message; }
+      finally { bs.forEach(b => b.disabled = false); }
+    };
+    ip.querySelector('[data-g="tikz"]').onclick = genTikz;
     ip.querySelector('[data-g="diagram"]').onclick = () => gen("diagram");
     ip.querySelector('[data-g="picture"]').onclick = () => gen("picture");
-    ip.querySelector('[data-g="again"]').onclick = () => lastG && gen(lastG);
+    ip.querySelector('[data-g="again"]').onclick = () => lastG === "tikz" ? genTikz() : lastG && gen(lastG);
     const fromFile = async file => {
       if (!file || !/^image\//.test(file.type)) return;
       ip.hidden = false; lastG = null; ist.textContent = "⏳ Đang đọc ảnh…";
@@ -918,6 +947,15 @@
     box.addEventListener("paste", e => { const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/")); if (it) { e.preventDefault(); fromFile(it.getAsFile()); } });
     ip.querySelector('[data-g="insert"]').onclick = () => {
       if (!cand) return;
+      if (cand.tikz) {
+        history.push(ta.value); undoB.hidden = false;
+        const blk = `\\begin{center}\n\t${cand.tikz.trim().replace(/\n/g, "\n\t")}\n\t\\end{center}`;
+        const v = ta.value;
+        if (cand.replace && v.includes(cand.replace)) ta.value = v.replace(cand.replace, blk);
+        else { const m = /^[ \t]*\\(choiceTF|choice|shortans|loigiai)\b/m.exec(v); const at = m ? m.index : v.lastIndexOf("\\end{"); ta.value = v.slice(0, at) + "\t" + blk + "\n" + v.slice(at); }
+        preview(); cand = null; iout.innerHTML = ""; iact.hidden = true;
+        ist.textContent = "✅ Đã chèn hình TikZ. Kiểm tra phần xem trước rồi bấm Lưu lên web."; return;
+      }
       const dir = f.path.split("/").slice(0, -1).join("/"), name = "hinh-" + Date.now().toString(36) + "." + cand.ext;
       const full = dir + "/images/" + name;
       pending.set(full, cand.b64); S.imgData.set(full, cand.url); S.images.add(full);
