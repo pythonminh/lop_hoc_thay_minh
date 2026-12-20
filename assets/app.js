@@ -370,10 +370,17 @@
         <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const DB = /\\dangbt\s*\{([^{}]*)\}/g;
+    const DENV = /\\begin\{dang\}[ \t]*\n?[ \t]*(?:\{([^{}]*)\}|([^\n\\$%{}]{2,90}?)[ \t]*\n)/g;
+    const dangTitle = t => t.trim().replace(/[:;]$/, "").replace(/^Dạng\s*\d*\s*[:.\-–]?\s*/i, "");
     const groups = []; let cur = null;
     const openDang = name => { name = name.trim(); if (!name || (cur && cur.name === name)) return; cur = groups.find(g => g.name === name) || (groups.push({ name, n: 0, no: groups.length + 1 }), groups[groups.length - 1]); };
     const plan = doc.nodes.map(n => {
-      if (n.t === "text") { const ms = [...n.src.matchAll(DB)]; ms.forEach(m => openDang(m[1])); return { n, src: n.src.replace(DB, ""), g: ms.length ? cur : null }; }
+      if (n.t === "text") {
+        const ms = [...n.src.matchAll(DB)].map(m => [m.index, m[1]]);
+        for (const m of n.src.matchAll(DENV)) { const pre = n.src.slice(n.src.lastIndexOf("\n", m.index) + 1, m.index); if (!pre.includes("%") && !(m[2] && /[:;]\s*$/.test(m[2]))) ms.push([m.index, dangTitle(m[1] || m[2] || "")]); }
+        ms.sort((a, b) => a[0] - b[0]).forEach(m => openDang(m[1]));
+        return { n, src: n.src.replace(DB, "").replace(DENV, (x, a, b) => a === undefined && /[:;]\s*$/.test(b) ? x : "\\begin{dang}{}" + (a === undefined ? "\n" : "")), g: ms.length ? cur : null };
+      }
       if (n.t === "q") { if (n.q.dang) openDang(n.q.dang); if (cur) cur.n++; return { n, g: cur }; }
       return { n };
     });
