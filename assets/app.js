@@ -254,7 +254,7 @@
       <section class="big3">
         <a class="bigcard blue" href="#/bai"><span class="ic">📘</span><b>Bài tập theo chương</b><span>Chọn môn, lớp, chương rồi luyện từng bài, từng dạng.</span></a>
         <a class="bigcard amber" href="#/de"><span class="ic">📝</span><b>Đề ôn thi – kiểm tra</b><span>Đề giữa kì, cuối kì I và II. Làm có tính giờ.</span></a>
-        ${files().some(f => f.term === "THPT") ? `<a class="bigcard red" href="#/de"><span class="ic">🎯</span><b>Ôn thi THPT QG</b><span>${files().filter(f => f.term === "THPT").length} đề theo cấu trúc mới, làm có tính giờ 50 phút.</span></a>` : ""}
+        ${files().some(f => f.term === "THPT") ? `<a class="bigcard red" href="#/de"><span class="ic">🎯</span><b>Ôn thi THPT QG</b><span>${files().filter(f => f.term === "THPT").length} đề theo cấu trúc mới (Toán, Vật lí), làm có tính giờ.</span></a>` : ""}
         <div class="bigcard green"><span class="ic">🔑</span><b>Đáp án &amp; lời giải</b><span><b>Đáp án:</b> nhập mã thầy gửi qua Zalo.<br><b>Lời giải:</b> dành cho học viên VIP.</span>
           <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập VIP"}</button></span></div>
       </section>
@@ -495,7 +495,7 @@
     dec: s => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))) };
   function examDialog(f, doc, assign) {
     const d = document.createElement("dialog"); d.className = "examDlg";
-    const n = doc.qs.length, def = f.kind === "exam" ? (f.term === "THPT" ? 50 : 45) : Math.min(90, Math.max(10, Math.round(n * 1.5 / 5) * 5));
+    const n = doc.qs.length, def = f.kind === "exam" ? (f.term === "THPT" ? (f.subject === "Toán" ? 90 : 50) : 45) : Math.min(90, Math.max(10, Math.round(n * 1.5 / 5) * 5));
     d.innerHTML = `<form method="dialog"><h3>${assign ? "Giao đề cho học sinh" : "Làm bài có tính giờ"}</h3>
       <label>Tên bài<input name="t" value="${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter) + " – " + f.title)}"></label>
       <div class="row"><label>Thời gian (phút)<input name="m" type="number" min="1" max="180" value="${def}"></label>
@@ -579,7 +579,7 @@
         no++; const v = st.a[String(q.no)]; let pts = 0, mx = 0, ok = null;
         if (t === "TN" && q.answer != null) { mx = .25; ok = v === q.answer; pts = ok ? .25 : 0; }
         if (t === "DS" && q.answer) { mx = 1; const k = (v || []).filter((x, i) => x != null && (x === "1") === q.answer[i]).length; pts = dsScore(k); ok = k === 4; }
-        if (t === "TLN" && q.answer != null) { mx = .25; ok = !!tlnOk(v ?? "", q.answer); pts = ok ? .25 : 0; }
+        if (t === "TLN" && q.answer != null) { const w = f.subject === "Toán" ? .5 : .25; mx = w; ok = !!tlnOk(v ?? "", q.answer); pts = ok ? w : 0; }
         got += pts; max += mx; rows.push({ q, no, t, v, ok, pts, mx });
       }
       const score10 = max ? Math.round(got / max * 100) / 10 : 0;
