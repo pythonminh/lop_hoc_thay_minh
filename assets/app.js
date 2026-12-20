@@ -195,6 +195,11 @@
       fig.innerHTML = '<span class="spin">Đang vẽ hình…</span>';
       loadTikzJax().then(() => {
         const sc = document.createElement("script"); sc.type = "text/tikz"; sc.textContent = src;
+        // nạp thêm gói TeX cho TikZJax: amsmath (\\dfrac, \\text…), amssymb; pgfplots/circuitikz khi hình cần
+        const pk = { amsmath: "", amssymb: "" };
+        if (/\\begin\{axis\}|\\addplot/.test(src)) pk.pgfplots = "";
+        if (/circuitikz|to\s*\[\s*(R|C|L|battery|lamp)/.test(src)) pk.circuitikz = "";
+        sc.dataset.texPackages = JSON.stringify(pk);
         fig.replaceChildren(sc);
       }).catch(() => { fig.innerHTML = '<span class="missing">[Không vẽ được hình]</span>'; });
     }
