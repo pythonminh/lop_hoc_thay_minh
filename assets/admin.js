@@ -507,17 +507,6 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     return m[0];
   }
 
-  // gọi Gemini với nhiều phần (chữ, ảnh); dùng cho công cụ dựng hình
-  async function aiRaw(parts) {
-    const key = get(K.gm); if (!key) throw Error("Chưa có khóa Gemini. Thầy nhập ở Giáo viên › ⚙ Cài đặt hoặc bấm một nút AI trong khung Sửa câu.");
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent?key=${encodeURIComponent(key)}`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { temperature: 0.2, responseMimeType: "application/json" } })
-    });
-    const d = await r.json(); if (!r.ok) throw Error(d.error?.message || r.status);
-    return (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
-  }
-
   async function login(pw, keep) {
     const auth = await loadAuth(); if (!auth) return "nopw";
     if (await pbkdf2(pw, auth.salt, auth.iter) !== auth.hash) return false;
@@ -548,5 +537,5 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     try { sessionStorage.setItem(AUTH_SES, n.hash); if (localStorage.getItem(AUTH_SES)) localStorage.setItem(AUTH_SES, n.hash); } catch {}
     return true;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiQuestion, aiRaw, setGeminiKey, hasAI: () => !!get(K.gm) };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiQuestion, setGeminiKey, hasAI: () => !!get(K.gm) };
 })();
