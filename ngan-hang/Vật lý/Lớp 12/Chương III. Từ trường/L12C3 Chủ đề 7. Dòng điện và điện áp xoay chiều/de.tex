@@ -265,18 +265,33 @@
 
 %%----------Câu 21----------%%
 \begin{ex}
-	Hình bên là đồ thị biểu diễn sự phụ thuộc của điện áp xoay chiều u ở hai đầu một đoạn mạch theo thời gian t. Điện áp hiệu dụng ở hai đầu đoạn mạch này bằng
-\begin{center}\includegraphics[width=9.2cm]{images/cd7-02.png}\end{center}
-
+	\immini{Hình bên là đồ thị biểu diễn sự phụ thuộc của điện áp xoay chiều $u$ ở hai đầu một đoạn mạch theo thời gian $t$. Điện áp hiệu dụng ở hai đầu đoạn mạch này bằng}
+	{
+		\begin{tikzpicture}[scale=0.85, >=Stealth, font=\small]
+		    \definecolor{orangeMain}{RGB}{245,130,32}
+		    \definecolor{tealGrid}{RGB}{0,100,100}
+		
+		    \draw[tealGrid, dashed, thin] (0,-1.8) grid[xstep=1cm, ystep=0.6cm] (6.5,1.8);
+		
+		    \draw[->, orangeMain, thick] (-0.5,0) -- (7,0) node[below left, black] {$t$};
+		    \draw[->, orangeMain, thick] (0,-2.2) -- (0,2.5) node[right, black] {$u$ (\mathrm{V})};
+		
+		    \node[below left, black] at (0,0) {$O$};
+		    \node[left, black] at (0,1.8) {$100\sqrt{2}$};
+		
+		    \draw[orangeMain, thick, domain=0:5.8, smooth, samples=150] plot (\x, {1.8 * sin(deg(pi/2 * \x))});
+		\end{tikzpicture}
+	}
+	\vspace{-0.5cm}
 	\choice
-	{220 V.}
-	{\True \includegraphics[width=2cm]{images/cd7-03.png}.}
-	{110 V.}
-	{\includegraphics[width=2cm]{images/cd7-04.png}.}
+	{$200\sqrt{2} \ \mathrm{V}$.}
+	{$200 \ \mathrm{V}$.}
+	{\True $100 \ \mathrm{V}$.}
+	{$100\sqrt{2} \ \mathrm{V}$.}
 	\loigiai{
-		Từ đồ thị ta thấy rằng 
-\begin{center}\includegraphics[width=4.4cm]{images/cd7-05.png}\end{center}
-
+		Từ đồ thị, ta xác định được biên độ (điện áp cực đại) của dòng điện xoay chiều là $U_0 = 100\sqrt{2} \ \mathrm{V}$.\\
+		Điện áp hiệu dụng ở hai đầu đoạn mạch là:
+		\[U = \frac{U_0}{\sqrt{2}} = \frac{100\sqrt{2}}{\sqrt{2}} = 100 \ \mathrm{V}.\]
 	}
 \end{ex}
 
