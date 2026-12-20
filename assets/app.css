@@ -233,3 +233,13 @@ dialog label.chk{flex-direction:row;align-items:center;font-weight:500}dialog la
 .dangT{display:flex;align-items:center;gap:10px;margin:14px 0 8px;padding:9px 14px;border-radius:10px;background:linear-gradient(90deg,#ea580c,#f97316);color:#fff;font-size:16.5px;line-height:1.35;box-shadow:0 2px 6px rgba(234,88,12,.22)}
 .dangT .dn{background:#fff;color:#ea580c;border-radius:7px;padding:1px 9px;font-size:13px;font-weight:800;text-transform:uppercase;white-space:nowrap}
 .dangT .dt{font-weight:700}
+
+/* nhãn khung nổi bật */
+.box-h{display:flex;width:fit-content;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:#e0e7ff;color:#3730a3;letter-spacing:.03em;font-size:13.5px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.box-h.b-pp{background:linear-gradient(90deg,#059669,#10b981);color:#fff;font-size:14.5px;padding:6px 16px;box-shadow:0 2px 6px rgba(5,150,105,.3)}
+.box-h.b-vidumau,.box-h.b-vd{background:linear-gradient(90deg,#2563eb,#3b82f6);color:#fff;font-size:14.5px;padding:6px 16px;box-shadow:0 2px 6px rgba(37,99,235,.3)}
+.box-h.b-kienthuc{background:linear-gradient(90deg,#7c3aed,#8b5cf6);color:#fff}
+.box-h.b-chuy{background:#fee2e2;color:#b91c1c}
+.box-h.b-emcobiet{background:#fef3c7;color:#92400e}
+.prose:has(.box-h.b-vidumau){border-left:5px solid #3b82f6}
+.prose:has(.box-h.b-pp){border-left:5px solid #10b981;background:linear-gradient(90deg,#ecfdf5,#fff 40%)}
