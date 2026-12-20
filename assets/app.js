@@ -237,7 +237,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=11"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=12"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -317,22 +317,43 @@
     ta.value = data.note || "";
     let inited = false, color = "#1b2a3a", width = 3.5, erase = false, drawing = false, last = null, undo = [], saveT = null;
     const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { data.img = inited ? cv.toDataURL("image/png") : (data.img || ""); data.note = ta.value; data.w = cv.width; if (!data.img && !data.note) localStorage.removeItem(K); else localStorage.setItem(K, JSON.stringify(data)); } catch { toast("Bộ nhớ máy đầy, không lưu được nháp."); } }, 400); };
+    // khớp kích thước điểm ảnh của canvas với kích thước hiển thị (nếu lệch thì nét vẽ không theo con trỏ)
     const fit = () => {
       const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
-      const old = inited ? cv.toDataURL() : data.img; inited = true;
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); ctx2.setTransform(dpr, 0, 0, dpr, 0, 0); ctx2.lineCap = ctx2.lineJoin = "round";
-      if (old) { const im = new Image(); im.onload = () => { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.drawImage(im, 0, 0); ctx2.restore(); }; im.src = old; }
+      const W = Math.round(w * dpr), H = Math.round(h * dpr);
+      if (inited && cv.width === W && cv.height === H) return;
+      let keep = null;
+      if (inited && cv.width && cv.height) { keep = document.createElement("canvas"); keep.width = cv.width; keep.height = cv.height; keep.getContext("2d").drawImage(cv, 0, 0); }
+      cv.width = W; cv.height = H; ctx2.setTransform(dpr, 0, 0, dpr, 0, 0); ctx2.lineCap = ctx2.lineJoin = "round";
+      if (keep) { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.drawImage(keep, 0, 0); ctx2.restore(); }
+      else if (!inited && data.img) { const im = new Image(); im.onload = () => { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.globalCompositeOperation = "destination-over"; ctx2.drawImage(im, 0, 0); ctx2.restore(); }; im.src = data.img; }
+      inited = true;
     };
     requestAnimationFrame(fit);
-    const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, p: e.pressure > 0 && e.pointerType === "pen" ? e.pressure : .5 }; };
-    cv.onpointerdown = e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); drawing = true; last = pos(e); if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); };
-    cv.onpointermove = e => {
-      if (!drawing) return; const pts = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-      for (const ev of pts) { const p = pos(ev);
-        ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.strokeStyle = color; ctx2.lineWidth = erase ? width * 5 : width * (.6 + p.p * .8);
-        ctx2.beginPath(); ctx2.moveTo(last.x, last.y); const mx = (last.x + p.x) / 2, my = (last.y + p.y) / 2; ctx2.quadraticCurveTo(last.x, last.y, mx, my); ctx2.lineTo(p.x, p.y); ctx2.stroke(); last = p; }
+    if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
+    const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.clientWidth / r.width, y: (e.clientY - r.top) * cv.clientHeight / r.height, p: e.pressure > 0 && e.pointerType === "pen" ? e.pressure : .5 }; };
+    let mid = null, tool = null;
+    cv.onpointerdown = e => {
+      e.preventDefault(); fit(); cv.setPointerCapture(e.pointerId);
+      if (tool) { drawing = tool.down(pos(e)) ? "tool" : false; return; }
+      drawing = true; last = pos(e); mid = last;
+      if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height));
+      // chấm một điểm ngay chỗ bấm
+      ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.fillStyle = color;
+      ctx2.beginPath(); ctx2.arc(last.x, last.y, (erase ? width * 5 : width) / 2, 0, Math.PI * 2); ctx2.fill();
     };
-    cv.onpointerup = cv.onpointercancel = () => { if (drawing) { drawing = false; save(); } };
+    cv.onpointermove = e => {
+      if (drawing === "tool") return tool.move(pos(e), e);
+      if (!drawing) return; const pts = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+      ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.strokeStyle = color;
+      for (const ev of pts) {
+        const p = pos(ev), m = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 };
+        ctx2.lineWidth = erase ? width * 5 : width * (.6 + p.p * .8);
+        ctx2.beginPath(); ctx2.moveTo(mid.x, mid.y); ctx2.quadraticCurveTo(last.x, last.y, m.x, m.y); ctx2.stroke();
+        last = p; mid = m;
+      }
+    };
+    cv.onpointerup = cv.onpointercancel = () => { if (drawing === "tool") { drawing = false; return tool.up(); } if (drawing) { drawing = false; ctx2.beginPath(); ctx2.moveTo(mid.x, mid.y); ctx2.lineTo(last.x, last.y); ctx2.stroke(); save(); } };
     ta.oninput = save;
     box.querySelector(".dTabs").onclick = e => {
       const t = e.target.closest("[data-t]"), c = e.target.closest("[data-c]"), a = e.target.closest("[data-a]");
@@ -347,7 +368,16 @@
       if (a.dataset.a === "close") { if (box.classList.contains("big")) document.body.classList.remove("draftBig"); save(); toggleDraft(card); }
     };
     box.querySelector('[data-a="w"]').onchange = e => { width = +e.target.value; };
+    // công cụ thêm: hình phẳng 2D, hình 3D, máy tính
+    const pushUndo = () => { if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); };
+    const api = { box, cv, ctx: ctx2, color: () => color, width: () => width, save, pushUndo, isAdmin, setTool: t => { tool = t; erase = false; box.querySelector('[data-a="erase"]')?.classList.remove("on"); },
+      appendNote: t => { ta.value = (ta.value ? ta.value.replace(/\s*$/, "\n") : "") + t; save(); },
+      stemText: () => (card.querySelector(".stem")?.innerText || "").trim(),
+      ai: async parts => { await loadAdminJs(); return window.LHMAdmin.aiRaw(parts); },
+      stamp: img => { fit(); pushUndo(); const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(1, (w - 20) / img.width, (h - 20) / img.height); ctx2.save(); ctx2.globalCompositeOperation = "source-over"; ctx2.drawImage(img, (w - img.width * k) / 2, (h - img.height * k) / 2, img.width * k, img.height * k); ctx2.restore(); save(); } };
+    loadTools().then(() => window.LHMTools.attach(api)).catch(() => {});
   }
+  const loadTools = () => window.LHMTools ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/tools.js?v=1"; s.onload = res; s.onerror = rej; document.head.append(s); });
   // đánh dấu những câu đã có nháp
   function markDrafts(root = document) {
     for (const c of root.querySelectorAll(".q")) { let has = false; try { has = !!localStorage.getItem(draftKey(c)); } catch {} c.querySelector(".draftBtn")?.classList.toggle("has", has); }
