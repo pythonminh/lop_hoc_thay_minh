@@ -213,7 +213,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=7"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=8"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -644,10 +644,35 @@
     await loadAdminJs();
     const src = doc.text.slice(q.span[0], q.span[1]);
     const box = document.createElement("div"); box.className = "qeditor";
-    box.innerHTML = `<textarea spellcheck="false"></textarea><div class="row"><button type="button" class="btn sm primary" data-a="save">💾 Lưu lên web</button><button type="button" class="btn sm" data-a="cancel">Hủy</button><span class="muted sm" data-a="st"></span></div>`;
-    const ta = box.querySelector("textarea"); ta.value = src; ta.rows = Math.min(30, src.split("\n").length + 2);
+    box.innerHTML = `<div class="row wrap aiBar"><b class="sm">AI:</b><button type="button" class="btn sm" data-ai="dapan">✅ Tạo đáp án</button><button type="button" class="btn sm" data-ai="loigiai">📝 Tạo lời giải</button><button type="button" class="btn sm" data-ai="tuongtu">🔁 Câu tương tự</button><button type="button" class="btn sm" data-ai="doiso">🔢 Đổi số &amp; giải lại</button><button type="button" class="btn sm ghost" data-a="undo" hidden>↶ Hoàn tác</button></div>
+      <textarea spellcheck="false"></textarea>
+      <div class="qprev"><p class="muted sm">Xem trước:</p><div class="qprevBody"></div></div>
+      <div class="row"><button type="button" class="btn sm primary" data-a="save">💾 Lưu lên web</button><button type="button" class="btn sm" data-a="cancel">Hủy</button><span class="muted sm" data-a="st"></span></div>`;
+    const ta = box.querySelector("textarea"); ta.value = src; ta.rows = Math.min(18, src.split("\n").length + 2);
     card.append(box); ta.focus();
-    const st = box.querySelector('[data-a="st"]');
+    const st = box.querySelector('[data-a="st"]'), prev = box.querySelector(".qprevBody"), undoB = box.querySelector('[data-a="undo"]');
+    const history = [];
+    const preview = () => {
+      const qs = LX.parseDoc(ta.value).filter(n => n.t === "q").map(n => n.q);
+      if (qs.length !== 1) { prev.innerHTML = `<p class="err sm">Cần đúng một câu \\begin{ex}…\\end{ex} hoặc \\begin{bt}…\\end{bt} (đang có ${qs.length}).</p>`; return; }
+      const pq = { ...qs[0], no: q.no }, ctx = { tikz: [] };
+      prev.innerHTML = questionHTML(pq, f, ctx, "review");
+      const c = prev.querySelector(".q"); c.querySelectorAll("button").forEach(b => b.disabled = true);
+      showSolution(c, pq, f); typeset(prev); drawFigures(prev, ctx);
+    };
+    let pt = null; ta.oninput = () => { clearTimeout(pt); pt = setTimeout(preview, 600); };
+    preview();
+    undoB.onclick = () => { if (!history.length) return; ta.value = history.pop(); undoB.hidden = !history.length; preview(); };
+    for (const b of box.querySelectorAll("[data-ai]")) b.onclick = async () => {
+      const btns = box.querySelectorAll("[data-ai]"); btns.forEach(x => x.disabled = true);
+      st.textContent = "AI đang xử lí… (10–30 giây)";
+      try {
+        const out = await window.LHMAdmin.aiQuestion(b.dataset.ai, ta.value);
+        history.push(ta.value); undoB.hidden = false; ta.value = out; preview();
+        st.textContent = "AI đã sửa xong. Kiểm tra phần xem trước rồi bấm Lưu.";
+      } catch (e) { st.textContent = e.message; }
+      finally { btns.forEach(x => x.disabled = false); }
+    };
     box.querySelector('[data-a="cancel"]').onclick = () => box.remove();
     box.querySelector('[data-a="save"]').onclick = async () => {
       const nsrc = ta.value; if (nsrc === src) { box.remove(); return; }
