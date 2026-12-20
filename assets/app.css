@@ -124,7 +124,10 @@ main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:18px 16px 40px;out
 .tfb button.on[data-v="1"]{background:var(--green);border-color:var(--green);color:#fff}
 .tfb button.on[data-v="0"]{background:var(--red);border-color:var(--red);color:#fff}
 .tfrow.good{border-color:var(--green);background:var(--greenBg)}.tfrow.badr{border-color:var(--red);background:var(--redBg)}
-.tfrow.isT .tft b::after{content:" (Đ)";color:var(--green)}.tfrow.isF .tft b::after{content:" (S)";color:var(--red)}
+.tfrow.isT button[data-v="1"]:not(.on){background:var(--greenBg);border:2px solid var(--green);color:var(--green)}
+.tfrow.isF button[data-v="0"]:not(.on){background:var(--redBg);border:2px solid var(--red);color:var(--red)}
+.tfrow.isT button[data-v="1"]::before,.tfrow.isF button[data-v="0"]::before{content:"✓ "}
+.tfrow.isT{border-left:4px solid var(--green)}.tfrow.isF{border-left:4px solid var(--red)}
 .short input{padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;width:min(240px,100%);font-size:16px}
 .short input.good{border-color:var(--green);background:var(--greenBg)}.short input.badi{border-color:var(--red);background:var(--redBg)}
 .qa{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
