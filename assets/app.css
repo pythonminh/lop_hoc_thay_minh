@@ -30,7 +30,7 @@ main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:18px 16px 40px;out
 .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 12px}
 .lead{font-size:17px;opacity:.92;max-width:620px;margin:0 0 12px}
 .stats{opacity:.85;margin:0}
-.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:24px}
 .bigcard{display:flex;flex-direction:column;gap:6px;text-align:left;padding:20px;border-radius:var(--r);background:var(--card);border:2px solid var(--line);text-decoration:none;color:var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
 .bigcard:hover{transform:translateY(-2px);box-shadow:0 8px 22px #12355b1c}
 .bigcard .ic{font-size:30px}.bigcard b{font-size:19px}.bigcard span:last-child{color:var(--mute);font-size:14.5px}
@@ -208,3 +208,11 @@ dialog label.chk{flex-direction:row;align-items:center;font-weight:500}dialog la
 .bigcard span b{font-size:inherit}
 .opt:disabled,.tfb button:disabled{cursor:default}.q.checked .opt:not(.picked):not(.right){opacity:.75}
 .short input:disabled{color:var(--ink)}.check:disabled{opacity:.5}
+/* Ôn thi THPT QG */
+.bigcard.red{border-color:#f3b6b0;background:#fff6f5}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}.btn.sm{padding:7px 12px;font-size:14px}
+.thptBox{background:linear-gradient(135deg,#fff6f5,#fffbf3);border:2px solid #f3b6b0;border-radius:var(--r);padding:14px 16px;margin-bottom:22px}
+.thptBox h2{margin:0 0 10px;font-size:20px}.thptBox h2 small{font-size:13px;color:var(--mute);font-weight:500}
+.thptGrp h3{margin:10px 0 6px;font-size:15px;color:#a3362b}
+.thptList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.thptList .examLink{margin:0}
