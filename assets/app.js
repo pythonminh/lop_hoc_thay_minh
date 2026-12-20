@@ -355,7 +355,7 @@
     const types = [...new Set(doc.qs.map(q => q.type))].sort((a, b) => Object.keys(TYPE_NAME).indexOf(a) - Object.keys(TYPE_NAME).indexOf(b));
     const tools = doc.qs.length ? `<div class="tools">
         <div class="filters"><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}</div>
-        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
+        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
     let body = "";
     for (const [k, n] of doc.nodes.entries()) {
       if (n.t === "h" && k === 0 && f.kind === "exam") continue; // tiêu đề trùng tên đề
@@ -386,7 +386,7 @@
     if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
     else if (q.type === "TLN") ans = `<div class="short"><input inputmode="decimal" autocomplete="off" placeholder="Nhập đáp số"></div>`;
-    const actions = mode === "practice" ? `<div class="qa">${q.type === "DS" || q.type === "TLN" ? '<button type="button" class="btn sm check">Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? '<button type="button" class="btn sm ghost sol">Đáp án &amp; lời giải</button>' : ""}<span class="res"></span></div>` : "";
+    const actions = mode === "practice" ? `<div class="qa">${q.type !== "TL" ? '<button type="button" class="btn sm primary check" disabled>Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? '<button type="button" class="btn sm ghost sol">Đáp án &amp; lời giải</button>' : ""}<span class="res"></span></div>` : "";
     return `<article class="q" data-type="${q.type}" data-no="${q.no}" data-key="${esc(key)}">${head}<div class="stem">${rich(q.stem, f, ctx)}</div>${ans}${actions}<div class="solution" hidden></div></article>`;
   }
   const num = s => { const t = String(s).replace(/\s/g, "").replace(/,/g, ".").replace(/[^\d.\-+eE]/g, ""); const v = parseFloat(t); return isFinite(v) ? v : null; };
@@ -418,36 +418,64 @@
   }
   function bindLocks(box) { for (const b of box.querySelectorAll("[data-a]")) b.onclick = b.dataset.a === "vip" ? openVip : openUnlock; }
 
+  // Luyện tập: chọn xong mới được kiểm tra; đã kiểm tra thì khóa câu (lưu trên máy) cho tới khi "Làm lại bài".
   function bindPractice(root, doc, f) {
+    const KEY = "lhm-practice-" + f.id, saved = store.get(KEY, {});
+    const record = (no, v) => { const d = store.get(KEY, {}); d[no] = v; store.set(KEY, d); };
+    let done = 0;
     for (const card of root.querySelectorAll(".q")) {
       const q = doc.qs[+card.dataset.no - 1]; if (!q) continue;
-      const res = card.querySelector(".res");
+      const res = card.querySelector(".res"), chk = card.querySelector(".check");
       const say = (ok, txt) => { res.className = "res " + (ok ? "ok" : "bad"); res.textContent = txt; };
-      if (q.type === "TN") card.querySelectorAll(".opt").forEach(b => b.onclick = () => {
-        card.querySelectorAll(".opt").forEach(x => x.classList.remove("picked", "right", "wrong"));
-        b.classList.add("picked");
-        if (q.answer == null) return say(false, "Câu này chưa có đáp án.");
-        const ok = +b.dataset.i === q.answer; b.classList.add(ok ? "right" : "wrong");
-        say(ok, ok ? "Chính xác!" : "Chưa đúng, thử lại nhé.");
-        if (seeKey() && !ok) showSolution(card, q, f);
-      });
+      const lock = () => { card.classList.add("checked"); card.querySelectorAll(".opt,.tfb button,.short input").forEach(x => x.disabled = true); if (chk) { chk.disabled = true; chk.textContent = "Đã kiểm tra"; } };
+      const ready = v => { if (chk && !card.classList.contains("checked")) chk.disabled = !v; };
+      let check = null;
+      if (q.type === "TN") {
+        card.querySelectorAll(".opt").forEach(b => b.onclick = () => { card.querySelectorAll(".opt").forEach(x => x.classList.toggle("picked", x === b)); ready(true); });
+        check = (v = card.querySelector(".opt.picked")?.dataset.i) => {
+          if (v == null) return;
+          const b = card.querySelectorAll(".opt")[+v]; card.querySelectorAll(".opt").forEach(x => x.classList.toggle("picked", x === b));
+          if (q.answer == null) say(false, "Câu này chưa có đáp án.");
+          else { const ok = +v === q.answer; b.classList.add(ok ? "right" : "wrong"); say(ok, ok ? "Chính xác!" : "Chưa đúng."); if (seeKey() && !ok) showSolution(card, q, f); }
+          lock(); return +v;
+        };
+      }
       if (q.type === "DS") {
-        card.querySelectorAll(".tfrow").forEach(r => r.querySelectorAll("button").forEach(b => b.onclick = () => { r.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); r.dataset.v = b.dataset.v; r.classList.remove("good", "badr"); }));
-        card.querySelector(".check").onclick = () => {
-          const rows = [...card.querySelectorAll(".tfrow")];
-          if (rows.some(r => r.dataset.v == null)) return say(false, "Chọn Đúng/Sai cho cả 4 ý.");
-          const k = rows.filter((r, i) => (r.dataset.v === "1") === q.answer[i]).length;
-          if (seeKey()) rows.forEach((r, i) => r.classList.add((r.dataset.v === "1") === q.answer[i] ? "good" : "badr"));
-          say(k === 4, `Đúng ${k}/4 ý · ${String(dsScore(k)).replace(".", ",")} điểm`);
+        const rows = [...card.querySelectorAll(".tfrow")];
+        rows.forEach(r => r.querySelectorAll("button").forEach(b => b.onclick = () => { r.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); r.dataset.v = b.dataset.v; ready(rows.every(x => x.dataset.v != null)); }));
+        check = (v = rows.map(r => r.dataset.v)) => {
+          if (v.some(x => x == null)) return;
+          rows.forEach((r, i) => { r.dataset.v = v[i]; r.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.v === v[i])); });
+          if (!q.answer || q.answer.length !== 4) say(false, "Câu này chưa có đáp án.");
+          else { const k = rows.filter((r, i) => (v[i] === "1") === q.answer[i]).length;
+            if (seeKey()) rows.forEach((r, i) => r.classList.add((v[i] === "1") === q.answer[i] ? "good" : "badr"));
+            say(k === 4, `Đúng ${k}/4 ý · ${String(dsScore(k)).replace(".", ",")} điểm`); }
+          lock(); return v;
         };
       }
       if (q.type === "TLN") {
         const inp = card.querySelector("input");
-        const check = () => { const ok = tlnOk(inp.value, q.answer); if (ok == null) return say(false, "Câu này chưa có đáp số."); inp.classList.toggle("good", ok); inp.classList.toggle("badi", !ok); say(ok, ok ? "Chính xác!" : "Chưa đúng."); };
-        card.querySelector(".check").onclick = check; inp.onkeydown = e => { if (e.key === "Enter") check(); };
+        inp.oninput = () => ready(inp.value.trim() !== "");
+        check = (v = inp.value.trim()) => {
+          if (!v) return; inp.value = v;
+          const ok = tlnOk(v, q.answer);
+          if (ok == null) say(false, "Câu này chưa có đáp số."); else { inp.classList.add(ok ? "good" : "badi"); say(ok, ok ? "Chính xác!" : "Chưa đúng."); }
+          lock(); return v;
+        };
+        inp.onkeydown = e => { if (e.key === "Enter" && !chk.disabled) chk.click(); };
       }
+      if (check && chk) chk.onclick = () => { const v = check(); if (v !== undefined) { record(q.no, v); updateProgress(); } };
+      if (check && saved[q.no] !== undefined) { check(saved[q.no]); done++; }
       const sol = card.querySelector(".sol"); if (sol) sol.onclick = () => { const box = card.querySelector(".solution"); if (!box.hidden && seeKey()) { box.hidden = true; return; } showSolution(card, q, f); };
     }
+    function updateProgress() {
+      const n = doc.qs.filter(q => q.type !== "TL").length, d = Object.keys(store.get(KEY, {})).length, el = $("#progress");
+      if (el) el.innerHTML = n ? `Đã kiểm tra <b>${d}/${n}</b> câu` : "";
+      const r = $("#resetPractice"); if (r) r.hidden = !d;
+    }
+    const reset = $("#resetPractice");
+    if (reset) reset.onclick = () => { if (confirm("Làm lại bài: xóa các câu đã kiểm tra để làm lại từ đầu?")) { store.del(KEY); route(); } };
+    updateProgress();
   }
 
   /* ================= thi có giờ ================= */
