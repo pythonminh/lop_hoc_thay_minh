@@ -21,7 +21,7 @@ PREAMBLE = r"""\documentclass[border=2pt]{standalone}
 \usepackage{fontspec}\setmainfont{DejaVu Serif}
 \usepackage{amsmath,amssymb,siunitx}
 \usepackage{tikz,pgfplots}\pgfplotsset{compat=1.18}
-\usepackage{tkz-euclide}
+\usepackage{tkz-euclide,tkz-tab}
 \usetikzlibrary{arrows,arrows.meta,calc,positioning,angles,quotes,patterns,intersections,
  decorations.pathmorphing,decorations.markings,decorations.pathreplacing,shapes.geometric,
  shapes.misc,shapes.symbols,shapes.arrows,backgrounds,through,fit,matrix,shadows,3d}

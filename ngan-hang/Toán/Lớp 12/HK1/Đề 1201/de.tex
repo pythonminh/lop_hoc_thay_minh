@@ -1,0 +1,1768 @@
+% Đã soát lại đáp án: sửa TLN câu 2 (5,38), câu 3 (22), câu 5 (3284); làm gọn lời giải TLN câu 1, 2; bổ sung TLN câu 4 cho đủ 12 TN – 4 Đ/S – 6 TLN.
+\section{Đề ôn tập cuối học kì I – Toán 12 (Đề 1201)}
+\label{sec:Chuong1}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+\setcounter{dang}{0}
+\setcounter{dn}{0}
+\setcounter{vd}{0}
+
+%=====================================================%
+\subsection{Trắc nghiệm. Mỗi câu hỏi thí sinh chỉ chọn một phương án.}
+\setcounter{ex}{0}
+%------------------------------------------------------%
+\Opensolutionfile{ans}[Ans/Chuong1TN]
+\Opensolutionfile{ansex}[Ans/LGChuong1TN]
+% Tổng: 10 câu thực có trong file nguồn (tiêu đề cũ ghi 13).
+% Câu 8 thiếu bảng biến thiên; chưa xác định đáp án từ nguồn hiện có.
+\dangbt{Chưa phân loại dạng}
+
+%%----------Câu 1----------%%
+\begin{ex}
+	Tiệm cận đứng của đồ thị hàm số $y=\dfrac{2x-2}{x+1}$ là
+	\choice
+	{$y=2$.}
+	{$x=1$.}
+	{\True $x=-1$.}
+	{$y=-1$.}
+	\loigiai{
+		Tập xác định của hàm số là $\mathcal{D}=\mathbb{R}\setminus\{-1\}$.
+		Ta có $y=2-\dfrac{4}{x+1}$. Do đó
+		\[
+		\lim_{x\to-1^-}y=+\infty,\qquad
+		\lim_{x\to-1^+}y=-\infty.
+		\]
+		Vậy đường thẳng $x=-1$ là tiệm cận đứng của đồ thị hàm số.
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+	% Đồ thị được dựng lại theo hàm số trong mã TikZ nguồn.
+	\immini[thm]{Cho hàm số bậc ba $y=f(x)$ có đồ thị như hình vẽ.
+		Hàm số đã cho nghịch biến trên khoảng nào sau đây?
+		\choice[2]
+		{\True $(-\infty;-1)$.}
+		{$(-1;1)$.}
+		{$(-\infty;1)$.}
+		{$(-1;+\infty)$.}
+	}{
+		\begin{tikzpicture}[>=stealth,line join=round,line cap=round,x=0.9cm,y=0.65cm,font=\small]
+			\draw[->] (-2.5,0)--(2.5,0) node[below]{$x$};
+			\draw[->] (0,-2.8)--(0,2.8) node[left]{$y$};
+			\node[below left] at (0,0){$O$};
+			\draw[dashed,gray] (-1,0)--(-1,-2)--(0,-2) (1,0)--(1,2)--(0,2);
+			\begin{scope}
+				\clip (-2.3,-2.6) rectangle (2.3,2.6);
+				\draw[blue!75!black,thick,smooth,samples=150,domain=-2.3:2.3,variable=\x] plot (\x,{-(\x)^3+3*(\x)});
+			\end{scope}
+			\foreach \p in {(-1,0),(1,0),(0,-2),(0,2),(-1,-2),(1,2)} \fill \p circle (1pt);
+			\node[above] at (-1,0){$-1$};
+			\node[below] at (1,0){$1$};
+			\node[left] at (0,2){$2$};
+			\node[right] at (0,-2){$-2$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Quan sát đồ thị, khi $x$ tăng trên khoảng $(-\infty;-1)$ thì $f(x)$ giảm;
+		khi $x$ tăng trên khoảng $(-1;1)$ thì $f(x)$ tăng;
+		khi $x$ tăng trên khoảng $(1;+\infty)$ thì $f(x)$ giảm.
+		Vậy hàm số nghịch biến trên các khoảng $(-\infty;-1)$ và $(1;+\infty)$.
+		Trong các phương án đã cho, chọn $(-\infty;-1)$.
+	}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}
+	Giá trị nhỏ nhất của hàm số $y=x^3-3x+5$ trên đoạn $[2;4]$ là:
+	\choice
+	{$\min_{[2;4]}y=5$.}
+	{$\min_{[2;4]}y=0$.}
+	{$\min_{[2;4]}y=3$.}
+	{\True $\min_{[2;4]}y=7$.}
+	\loigiai{
+		Hàm số liên tục trên đoạn $[2;4]$.
+		Ta có $y'=3x^2-3>0$ với mọi $x\in[2;4]$.
+		Do đó hàm số đồng biến trên đoạn $[2;4]$.
+		Vậy
+		\[
+		\min_{[2;4]}y=y(2)=2^3-3\cdot2+5=7.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}
+	Khoảng cách giữa hai điểm cực trị của đồ thị hàm số $y=x^3-3x+2$ bằng:
+	\choice
+	{$2$.}
+	{$1$.}
+	{$4\sqrt{5}$.}
+	{\True $2\sqrt{5}$.}
+	\loigiai{
+		Ta có $y'=3x^2-3$.
+		\[
+		y'=0\Leftrightarrow x^2=1\Leftrightarrow
+		\left[\begin{aligned}x&=-1,\\x&=1.\end{aligned}\right.
+		\]
+		Đạo hàm đổi dấu từ dương sang âm tại $x=-1$ và từ âm sang dương tại $x=1$.
+		Vì $y(-1)=4$, $y(1)=0$ nên điểm cực đại là $A(-1;4)$, điểm cực tiểu là $B(1;0)$.
+		Khoảng cách cần tìm là
+		\[
+		AB=\sqrt{(1+1)^2+(0-4)^2}=\sqrt{20}=2\sqrt{5}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 5----------%%
+\begin{ex}
+	\immini[thm]{Cho đồ thị như hình vẽ bên dưới. Hỏi đồ thị là của hàm số nào dưới đây?
+		\choice
+		{\True $y=-x^3+3x^2-4$.}
+		{$y=-x^3+3x^2-2$.}
+		{$y=-x^3-4$.}
+		{$y=x^3-3x^2-4$.}
+	}{
+		\begin{tikzpicture}[>=stealth,line join=round,line cap=round,x=0.78cm,y=0.48cm,font=\small]
+			\draw[->] (-1.7,0)--(3.7,0) node[below]{$x$};
+			\draw[->] (0,-5.4)--(0,2.3) node[left]{$y$};
+			\node[above right] at (0,0){$O$};
+			\begin{scope}
+				\clip (-1.55,-5.2) rectangle (3.5,2.1);
+				\draw[blue!75!black,thick,smooth,samples=150,domain=-1.55:3.5,variable=\x] plot (\x,{-(\x)^3+3*(\x)^2-4});
+			\end{scope}
+			\foreach \p in {(-1,0),(2,0),(0,-4)} \fill \p circle (1pt);
+			\node[below left] at (-1,0){$-1$};
+			\node[above] at (2,0){$2$};
+			\node[left] at (0,-4){$-4$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Đồ thị có nhánh bên phải đi xuống nên hệ số của $x^3$ âm; loại phương án D.
+		Đồ thị đi qua điểm $(0;-4)$ nên $f(0)=-4$; loại phương án B.
+		Đồ thị đi qua điểm $(2;0)$ nên $f(2)=0$.
+		Đối với phương án A, ta có
+		\[
+		f(2)=-2^3+3\cdot2^2-4=0.
+		\]
+		Đối với phương án C, ta có $f(2)=-2^3-4=-12\ne0$.
+		Vậy hàm số cần tìm là $y=-x^3+3x^2-4$.
+	}
+\end{ex}
+
+%%----------Câu 6----------%%
+\begin{ex}
+	Trong không gian $Oxyz$, cho điểm $A(1;2;-1)$. Điểm đối xứng với $A$ qua mặt phẳng $(Oyz)$ có tọa độ là
+	\choice
+	{\True $(-1;2;-1)$.}
+	{$(1;-2;1)$.}
+	{$(1;-2;-1)$.}
+	{$(0;2;-1)$.}
+	\loigiai{
+		Gọi $A'$ là điểm đối xứng với $A$ qua mặt phẳng $(Oyz)$.
+		Hình chiếu vuông góc của $A$ trên $(Oyz)$ là $H(0;2;-1)$.
+		Vì $H$ là trung điểm của $AA'$ nên
+		\[
+		x_{A'}=2\cdot0-1=-1,\quad y_{A'}=2,\quad z_{A'}=-1.
+		\]
+		Vậy $A'(-1;2;-1)$.
+	}
+\end{ex}
+
+%%----------Câu 7----------%%
+\begin{ex}
+	% Dựng lại hệ số của đồ thị theo phương án B và hai tiệm cận trong nguồn.
+	\immini[thm]{Hàm số nào dưới đây có hình dạng đồ thị như hình vẽ bên dưới?
+		\choice[2]
+		{$y=\dfrac{x^2+x-3}{x-1}$.}
+		{\True $y=\dfrac{x+1}{x-1}$.}
+		{$y=x^3-3x$.}
+		{$y=\dfrac{x-1}{x+1}$.}
+	}{
+		\begin{tikzpicture}[>=stealth,line join=round,line cap=round,x=0.65cm,y=0.65cm,font=\small]
+			\draw[dashed,gray] (-3.5,1)--(4,1) (1,-2.5)--(1,3.4);
+			\draw[->] (-3.6,0)--(4.2,0) node[below]{$x$};
+			\draw[->] (0,-2.7)--(0,3.6) node[left]{$y$};
+			\node[below right] at (0,0){$O$};
+			\begin{scope}
+				\clip (-3.5,-2.5) rectangle (4,3.4);
+				\draw[blue!75!black,thick,smooth,samples=180,domain=-3.5:0.95,variable=\x] plot (\x,{1+2/(\x-1)});
+				\draw[blue!75!black,thick,smooth,samples=180,domain=1.05:4,variable=\x] plot (\x,{1+2/(\x-1)});
+			\end{scope}
+			\foreach \p in {(-1,0),(1,0),(0,-1),(0,1)} \fill \p circle (1pt);
+			\node[below] at (-1,0){$-1$};
+			\node[below right] at (1,0){$1$};
+			\node[above left] at (0,1){$1$};
+			\node[right] at (0,-1){$-1$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Quan sát đồ thị, ta thấy tiệm cận đứng là $x=1$ và tiệm cận ngang là $y=1$.
+		Phương án A có tiệm cận xiên $y=x+2$ vì
+		\[
+		\dfrac{x^2+x-3}{x-1}=x+2-\dfrac{1}{x-1}.
+		\]
+		Phương án C là hàm đa thức bậc ba, không có tiệm cận đứng hoặc ngang.
+		Phương án D có tiệm cận đứng $x=-1$.
+		Đối với phương án B,
+		\[
+		y=\dfrac{x+1}{x-1}=1+\dfrac{2}{x-1}.
+		\]
+		Đồ thị có tiệm cận đứng $x=1$, tiệm cận ngang $y=1$ và đi qua $(-1;0)$, $(0;-1)$, phù hợp với hình vẽ.
+		Vậy chọn phương án B.
+	}
+\end{ex}
+
+
+
+%%----------Câu 9----------%%
+\begin{ex}
+	Trong không gian với hệ tọa độ $Oxyz$, cho ba điểm $A(3;2;1)$, $B(1;-1;2)$ và $C(1;2;-1)$. Nếu tọa độ điểm $M(a;b;c)$ thỏa mãn $\overrightarrow{OM}=2\overrightarrow{AB}-\overrightarrow{AC}$ thì $a+b+c$ bằng
+	\choice
+	{\True $-4$.}
+	{$8$.}
+	{$0$.}
+	{$-12$.}
+	\loigiai{
+		Ta có
+		\[
+		\begin{aligned}
+			\overrightarrow{AB}&=(1-3;-1-2;2-1)=(-2;-3;1),\\
+			\overrightarrow{AC}&=(1-3;2-2;-1-1)=(-2;0;-2).
+		\end{aligned}
+		\]
+		Theo giả thiết,
+		\[
+		\begin{aligned}
+			\overrightarrow{OM}&=2\overrightarrow{AB}-\overrightarrow{AC}\\
+			&=(-4;-6;2)-(-2;0;-2)\\
+			&=(-2;-6;4).
+		\end{aligned}
+		\]
+		Suy ra $M(-2;-6;4)$. Vậy $a+b+c=-2-6+4=-4$.
+	}
+\end{ex}
+
+%%----------Câu 10----------%%
+\begin{ex}
+	Trong không gian $Oxyz$, cho tam giác $ABC$ có $\overrightarrow{AB}=(-3;0;4)$ và gọi $M$ là trung điểm $BC$. Biết rằng $\overrightarrow{AM}=(1;-1;4)$, tính độ dài đoạn $AC$.
+	\choice
+	{$5$.}
+	{$3\sqrt{2}$.}
+	{\True $3\sqrt{5}$.}
+	{$\dfrac{5\sqrt{3}}{2}$.}
+	\loigiai{
+		Vì $M$ là trung điểm của $BC$ nên
+		\[
+		\overrightarrow{AB}+\overrightarrow{AC}=2\overrightarrow{AM}.
+		\]
+		Suy ra
+		\[
+		\begin{aligned}
+			\overrightarrow{AC}&=2\overrightarrow{AM}-\overrightarrow{AB}\\
+			&=(2;-2;8)-(-3;0;4)\\
+			&=(5;-2;4).
+		\end{aligned}
+		\]
+		Vậy
+		\[
+		AC=\sqrt{5^2+(-2)^2+4^2}=\sqrt{45}=3\sqrt{5}.
+		\]
+	}
+\end{ex}
+
+
+%--------------Câu 11-------------%
+\begin{ex}
+	% V16_STATUS: KEEP
+	
+	
+	Hàm số nào dưới đây có bảng biến thiên như sau?
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[nocadre=false,lgt=1.2,espcl=2]
+			{$x$/0.7,$f'(x)$/0.7,$f(x)$/2}
+			{$-\infty$,$-1$,$1$,$3$,$+\infty$}
+			\tkzTabLine{,+,0,-,d,-,0,+,}
+			\tkzTabVar
+			{-/$-\infty$,+/$-5$,-D+/$-\infty$/$+\infty$,-/$3$,+/$+\infty$}
+		\end{tikzpicture}
+	\end{center}
+	\choice
+	{$y=\dfrac{x^2+3x-6}{1-x}$}
+	{$y=\dfrac{x^2-3x+6}{x+1}$}
+	{$y=\dfrac{x^2+3x+6}{x-1}$}
+	{\True $y=\dfrac{x^2-3x+6}{x-1}$}
+	\loigiai{
+		Từ bảng biến thiên, ta thấy:
+		\begin{itemize}
+			\item Hàm số có tiệm cận đứng $x=1$.
+			\item Hàm số đạt cực đại tại $x=-1$ với $f(-1)=-5$.
+			\item Hàm số đạt cực tiểu tại $x=3$ với $f(3)=3$.
+		\end{itemize}
+		Xét hàm số
+		\[
+		y=\dfrac{x^2-3x+6}{x-1}=x-2+\dfrac{4}{x-1}.
+		\]
+		Tập xác định:
+		\[
+		\mathcal{D}=\mathbb{R}\setminus\{1\}.
+		\]
+		Ta có
+		\[
+		y'=1-\dfrac{4}{(x-1)^2}
+		=\dfrac{(x+1)(x-3)}{(x-1)^2}.
+		\]
+		Cho $y'=0$, ta được
+		\[
+		\hoac{
+			&x=-1\\
+			&x=3.
+		}
+		\]
+		Giá trị tại các điểm cực trị:
+		\[
+		\begin{aligned}
+			f(-1)&=\dfrac{1+3+6}{-2}=-5,\\
+			f(3)&=\dfrac{9-9+6}{2}=3.
+		\end{aligned}
+		\]
+		Vậy hàm số cần tìm là
+		\[
+		\boxed{y=\dfrac{x^2-3x+6}{x-1}}.
+		\]
+	}
+\end{ex}
+
+%--------------Câu 12-------------%
+\begin{ex}
+	% V16_STATUS: SOLUTION
+	
+	% AI_SOLVED: Gemini tạo đáp án/lời giải; cần giáo viên duyệt
+	% WORD_PENDING: chờ duyệt lời giải AI
+	
+	
+	Xét hình hộp tùy ý $ABCD.A'B'C'D'$ 
+	(tham khảo hình vẽ bên).
+	Khẳng định nào sau đây đúng?
+	
+	\begin{center}
+		\begin{tikzpicture}[
+			line join=round,
+			line cap=round,
+			scale=0.8
+			]
+			% Khai báo các đỉnh
+			\path
+			(0,0) coordinate (Bp)
+			(3,0) coordinate (Cp)
+			(1.8,1.2) coordinate (Ap)
+			(4.8,1.2) coordinate (Dp)
+			(0,3) coordinate (B)
+			(3,3) coordinate (C)
+			(1.8,4.2) coordinate (A)
+			(4.8,4.2) coordinate (D);
+			
+			% Các cạnh nhìn thấy
+			\draw[thick]
+			(A)--(B)--(C)--(D)--cycle
+			(B)--(Bp)--(Cp)--(C)
+			(Cp)--(Dp)--(D);
+			
+			% Các cạnh khuất
+			\draw[thick,dashed]
+			(A)--(Ap)
+			(Bp)--(Ap)--(Dp);
+			
+			% Các điểm và nhãn
+			\foreach \p/\g/\nhan in {
+				A/90/A,
+				B/180/B,
+				C/90/C,
+				D/30/D,
+				Ap/-90/A',
+				Bp/-90/B',
+				Cp/-90/C',
+				Dp/0/D'
+			}{
+				\fill (\p) circle (1pt)
+				node[shift={(\g:7pt)}] {$\nhan$};
+			}
+		\end{tikzpicture}
+	\end{center}
+	
+	\choice
+	{$\vec{AB}+\vec{AD}+\vec{AA'}=\vec{AB'}$}
+	{\True $\vec{AB}+\vec{AD}+\vec{AA'}=\vec{AC'}$}
+	{$\vec{AB}+\vec{AD}+\vec{AA'}=\vec{AD'}$}
+	{$\vec{AB}+\vec{AD}+\vec{AA'}=\vec{BD'}$}
+	\loigiai{
+		Theo quy tắc hình hộp cho hình hộp $ABCD.A'B'C'D'$, tổng của ba vectơ có chung điểm gốc $A$ và có các cạnh là $\vec{AB}$, $\vec{AD}$, $\vec{AA'}$ chính là vectơ đường chéo xuất phát từ đỉnh $A$, tức là $\vec{AC'}$.
+		
+		Cụ thể ta có $\vec{AB} + \vec{AD} = \vec{AC}$ theo quy tắc hình bình hành.
+		
+		Tiếp theo, áp dụng quy tắc cộng vectơ ta có $\vec{AC} + \vec{AA'} = \vec{AC'}$.
+		
+		Do đó khẳng định $\vec{AB}+\vec{AD}+\vec{AA'}=\vec{AC'}$ là khẳng định đúng.
+	}
+\end{ex}
+
+%--------------Câu 13-------------%
+\begin{ex}
+	% V16_STATUS: REVIEW
+	
+	
+	Dữ liệu về tốc độ của $100$ xe ô tô lưu thông 
+	trên một đoạn đường cao tốc vào giờ cao điểm, 
+	được trích xuất từ camera của cơ quan cảnh sát 
+	giao thông. Hãy tìm khoảng biến thiên của mẫu 
+	số liệu (bảng số liệu hình bên dưới).
+	\begin{center}
+		\renewcommand{\arraystretch}{1.4}
+		\resizebox{\linewidth}{!}{
+			\begin{tabular}{|c|c|c|c|c|c|}
+				\hline
+				Tốc độ ($\mathrm{km/h}$)
+				& $[60;70)$
+				& $[70;80)$
+				& $[80;90)$
+				& $[90;100)$
+				& $[100;110)$\\
+				\hline
+				Số xe
+				& $10$
+				& $20$
+				& $20$
+				& $35$
+				& $15$\\
+				\hline
+			\end{tabular}
+		}
+	\end{center}
+	Khoảng biến thiên của mẫu số liệu trên là bao nhiêu?
+	\choice
+	{$40$}
+	{\True $50$}
+	{$60$}
+	{$70$}
+	\loigiai{
+		Khoảng biến thiên của mẫu số liệu ghép nhóm 
+		được xác định bằng hiệu giữa đầu mút phải 
+		của nhóm cuối cùng và đầu mút trái của 
+		nhóm đầu tiên.
+		Từ bảng số liệu, ta có:
+		\begin{itemize}
+			\item Đầu mút trái của nhóm đầu tiên 
+			là $60$.
+			\item Đầu mút phải của nhóm cuối cùng 
+			là $110$.
+		\end{itemize}
+		Vậy khoảng biến thiên của mẫu số liệu 
+		ghép nhóm là
+		\[
+		R=110-60=50\ \mathrm{km/h}.
+		\]
+	}
+\end{ex}
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ans}
+
+%=====================================================%
+\subsection{Trong mỗi ý a), b), c), d) ở mỗi câu, chọn Đúng hoặc Sai.}
+\setcounter{ex}{0}
+%------------------------------------------------------%
+\Opensolutionfile{ansbook}[Ansbook/Chuong1TF]
+\Opensolutionfile{ansex}[Ans/LGTFChuong1TF]
+
+% Tổng: 4 câu
+
+\dangbt{Chưa phân loại dạng}
+
+% Số câu trong dạng: 4%--------------Câu 1-------------%
+\begin{ex}
+	% PDF: MÃ ĐỀ 1201 TF Câu 1
+	Cho hàm số $y=\dfrac{x+2}{x-2}$ có đồ thị $(C)$.
+	\choiceTF[t]
+	{\True Đồ thị $(C)$ có đường tiệm cận đứng $x=2$.}
+	{Đồ thị $(C)$ có đường tiệm cận ngang $x=1$.}
+	{Đường thẳng $d:y=x-1$ cắt đồ thị $(C)$ tại hai 
+		điểm phân biệt có khoảng cách bằng $4\sqrt{5}$.}
+	{\True Gọi $M$ là điểm bất kì thuộc đồ thị $(C)$. 
+		Khi đó, tổng khoảng cách từ điểm $M$ đến hai 
+		đường tiệm cận của đồ thị $(C)$ đạt giá trị 
+		nhỏ nhất bằng $4$.}
+	\loigiai{
+		Xét hàm số
+		\[
+		y=\dfrac{x+2}{x-2}
+		=1+\dfrac{4}{x-2}.
+		\]
+		Tập xác định của hàm số là
+		$\mathcal{D}=\mathbb{R}\setminus\{2\}$.
+		
+		\begin{itemchoice}
+			\item \textbf{Đúng.}
+			
+			Ta có
+			\[
+			\begin{aligned}
+				\lim_{x\to 2^+}\dfrac{x+2}{x-2}
+				&=+\infty,\\
+				\lim_{x\to 2^-}\dfrac{x+2}{x-2}
+				&=-\infty.
+			\end{aligned}
+			\]
+			Vậy đường thẳng $x=2$ là đường tiệm cận đứng 
+			của đồ thị $(C)$.
+			
+			\item \textbf{Sai.}
+			
+			Ta có
+			\[
+			\begin{aligned}
+				\lim_{x\to+\infty}
+				\dfrac{x+2}{x-2}
+				&=\lim_{x\to+\infty}
+				\left(1+\dfrac{4}{x-2}\right)=1,\\
+				\lim_{x\to-\infty}
+				\dfrac{x+2}{x-2}
+				&=\lim_{x\to-\infty}
+				\left(1+\dfrac{4}{x-2}\right)=1.
+			\end{aligned}
+			\]
+			Vậy đường tiệm cận ngang của đồ thị $(C)$
+			là $y=1$, không phải $x=1$.
+			
+			\item \textbf{Sai.}
+			
+			Phương trình hoành độ giao điểm của 
+			đường thẳng $d$ và đồ thị $(C)$ là
+			\[
+			\dfrac{x+2}{x-2}=x-1.
+			\]
+			Điều kiện: $x\ne 2$.
+			
+			Ta có
+			\[
+			\begin{aligned}
+				\dfrac{x+2}{x-2}=x-1
+				&\Leftrightarrow x+2=(x-1)(x-2)\\
+				&\Leftrightarrow x+2=x^2-3x+2\\
+				&\Leftrightarrow x^2-4x=0\\
+				&\Leftrightarrow x(x-4)=0\\
+				&\Leftrightarrow
+				\left[
+				\begin{aligned}
+					x&=0\\
+					x&=4.
+				\end{aligned}
+				\right.
+			\end{aligned}
+			\]
+			Cả hai nghiệm đều thỏa mãn điều kiện.
+			
+			Với $x=0$ thì $y=-1$.
+			
+			Với $x=4$ thì $y=3$.
+			
+			Vậy đường thẳng $d$ cắt đồ thị $(C)$
+			tại hai điểm phân biệt $A(0;-1)$ và $B(4;3)$.
+			
+			Khoảng cách giữa hai giao điểm là
+			\[
+			\begin{aligned}
+				AB
+				&=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\\
+				&=\sqrt{(4-0)^2+[3-(-1)]^2}\\
+				&=\sqrt{16+16}\\
+				&=4\sqrt{2}.
+			\end{aligned}
+			\]
+			Do $AB=4\sqrt{2}\ne 4\sqrt{5}$ nên
+			mệnh đề đã cho là sai.
+			
+			\item \textbf{Đúng.}
+			
+			Gọi $M$ là điểm bất kì thuộc đồ thị $(C)$.
+			Khi đó
+			\[
+			M\left(x_0;1+\dfrac{4}{x_0-2}\right),
+			\quad x_0\ne 2.
+			\]
+			Hai đường tiệm cận của đồ thị $(C)$ là
+			\[
+			\Delta_1:x-2=0,\qquad
+			\Delta_2:y-1=0.
+			\]
+			
+			\begin{center}
+				\begin{tikzpicture}[
+					line join=round,
+					line cap=round,
+					>=stealth,
+					scale=0.75,
+					font=\small
+					]
+					
+					% He truc toa do
+					\draw[->] (-2.5,0)--(6.5,0)
+					node[below]{$x$};
+					\draw[->] (0,-3.5)--(0,5.5)
+					node[left]{$y$};
+					\node[below left] at (0,0) {$O$};
+					
+					% Hai duong tiem can
+					\draw[gray,dashed,thick]
+					(2,-3.3)--(2,5.3)
+					node[above]{$\Delta_1$};
+					\draw[gray,dashed,thick]
+					(-2.3,1)--(6.3,1)
+					node[right]{$\Delta_2$};
+					
+					% Do thi ham so
+					\begin{scope}
+						\clip (-2.3,-3.3) 
+						rectangle (6.3,5.3);
+						\draw[blue,thick,smooth,
+						samples=150,domain=-2.3:1.1]
+						plot (\x,{1+4/(\x-2)});
+						\draw[blue,thick,smooth,
+						samples=150,domain=2.9:6.3]
+						plot (\x,{1+4/(\x-2)});
+					\end{scope}
+					
+					% Duong thang giao do thi
+					\draw[orange!90!black,thick]
+					(-2,-3)--(6,5)
+					node[right]{$d$};
+					
+					% Cac diem dac biet
+					\coordinate (A) at (0,-1);
+					\coordinate (B) at (4,3);
+					\coordinate (I) at (2,1);
+					\coordinate (M) at (5,{7/3});
+					\coordinate (H) at (2,{7/3});
+					\coordinate (K) at (5,1);
+					
+					% Khoang cach den hai tiem can
+					\draw[red,thick] (M)--(H)
+					node[midway,above]{$d_1$};
+					\draw[red,thick] (M)--(K)
+					node[midway,right]{$d_2$};
+					
+					% Ky hieu vuong goc
+					\draw (2.18,{7/3})--(2.18,{7/3-0.18})
+					--(2,{7/3-0.18});
+					\draw (4.82,1)--(4.82,1.18)--(5,1.18);
+					
+					% Duong chieu
+					\draw[dashed] (4,0)--(B)--(0,3);
+					
+					% Danh dau diem
+					\foreach \p in {A,B,I,M,H,K}
+					\fill (\p) circle (1pt);
+					
+					% Nhan diem
+					\node[shift={(-135:7pt)}] at (A) {$A$};
+					\node[shift={(135:7pt)}] at (B) {$B$};
+					\node[shift={(-135:7pt)}] at (I) {$I$};
+					\node[shift={(45:7pt)}] at (M) {$M$};
+					\node[shift={(135:7pt)}] at (H) {$H$};
+					\node[shift={(-90:7pt)}] at (K) {$K$};
+					
+					\node[below] at (2,0) {$2$};
+					\node[below] at (4,0) {$4$};
+					\node[left] at (0,1) {$1$};
+					\node[left] at (0,3) {$3$};
+					\node[right] at (0,-1) {$-1$};
+					\node[blue] at (5.8,2.5) {$(C)$};
+				\end{tikzpicture}
+			\end{center}
+			
+			Khoảng cách từ điểm $M$ đến đường tiệm cận
+			đứng $\Delta_1$ là
+			\[
+			d_1=d(M,\Delta_1)=|x_0-2|.
+			\]
+			
+			Khoảng cách từ điểm $M$ đến đường tiệm cận
+			ngang $\Delta_2$ là
+			\[
+			\begin{aligned}
+				d_2
+				&=d(M,\Delta_2)\\
+				&=\left|1+\dfrac{4}{x_0-2}-1\right|\\
+				&=\dfrac{4}{|x_0-2|}.
+			\end{aligned}
+			\]
+			
+			Tổng khoảng cách từ $M$ đến hai đường
+			tiệm cận là
+			\[
+			S=d_1+d_2
+			=|x_0-2|+\dfrac{4}{|x_0-2|}.
+			\]
+			
+			Áp dụng bất đẳng thức AM--GM cho hai
+			số thực dương, ta có
+			\[
+			\begin{aligned}
+				S
+				&=|x_0-2|+\dfrac{4}{|x_0-2|}\\
+				&\ge 2\sqrt{
+					|x_0-2|\cdot\dfrac{4}{|x_0-2|}
+				}\\
+				&=4.
+			\end{aligned}
+			\]
+			
+			Dấu bằng xảy ra khi và chỉ khi
+			\[
+			\begin{aligned}
+				|x_0-2|
+				&=\dfrac{4}{|x_0-2|}\\
+				&\Leftrightarrow (x_0-2)^2=4\\
+				&\Leftrightarrow |x_0-2|=2\\
+				&\Leftrightarrow
+				\left[
+				\begin{aligned}
+					x_0&=0\\
+					x_0&=4.
+				\end{aligned}
+				\right.
+			\end{aligned}
+			\]
+			
+			Khi $x_0=0$ thì $M(0;-1)$.
+			
+			Khi $x_0=4$ thì $M(4;3)$.
+			
+			Vậy tổng khoảng cách nhỏ nhất từ điểm $M$
+			đến hai đường tiệm cận là
+			\[
+			\boxed{S_{\min}=4}.
+			\]
+		\end{itemchoice}
+	}
+\end{ex}
+
+%--------------Câu 2-------------%
+\begin{ex}
+	% PDF: MÃ ĐỀ 1201 TF Câu 2
+	Nhà máy $A$ chuyên sản xuất một loại sản phẩm cho
+	nhà máy $B$. Hai nhà máy thỏa thuận rằng, hằng tháng
+	$A$ cung cấp cho $B$ số lượng sản phẩm theo đơn đặt
+	hàng của $B$ (tối đa $100$ tấn sản phẩm).
+	
+	Biết rằng, nếu số lượng đặt hàng là $x$ tấn sản phẩm
+	thì giá bán cho mỗi tấn sản phẩm là
+	$P(x)=45-0{,}001x^2$ (triệu đồng) và chi phí để
+	nhà máy $A$ sản xuất $x$ tấn sản phẩm trong một tháng
+	là $C(x)=100+30x$ (triệu đồng), gồm $100$ triệu đồng
+	chi phí cố định và $30$ triệu đồng cho mỗi tấn sản phẩm.
+	
+	\choiceTF[t]
+	{\True Chi phí để $A$ sản xuất $10$ tấn sản phẩm
+		trong một tháng là $400$ triệu đồng.}
+	{Số tiền nhà máy $A$ thu được khi bán $10$ tấn
+		sản phẩm cho nhà máy $B$ là $600$ triệu đồng.}
+	{Lợi nhuận mà $A$ thu được khi bán $x$ tấn sản phẩm
+		($0\le x\le 100$) cho $B$ là
+		$H(x)=-0{,}001x^3-15x+100$.}
+	{\True Nhà máy $A$ bán cho nhà máy $B$ khoảng
+		$70{,}7$ tấn sản phẩm mỗi tháng thì thu được
+		lợi nhuận lớn nhất (làm tròn kết quả đến
+		hàng phần mười).}
+	\loigiai{
+		Gọi $x$ là số tấn sản phẩm mà nhà máy $A$
+		sản xuất và bán cho nhà máy $B$ trong một tháng.
+		
+		Điều kiện: $0\le x\le 100$.
+		
+		Theo đề bài, ta có
+		\[
+		\begin{aligned}
+			P(x)&=45-0{,}001x^2,\\
+			C(x)&=100+30x.
+		\end{aligned}
+		\]
+		
+		\begin{itemchoice}
+			\item \textbf{Đúng.}
+			
+			Chi phí sản xuất $x$ tấn sản phẩm trong
+			một tháng được tính theo công thức
+			\[
+			C(x)=100+30x.
+			\]
+			
+			Khi nhà máy sản xuất $10$ tấn sản phẩm,
+			ta thay $x=10$ vào công thức, được
+			\[
+			\begin{aligned}
+				C(10)
+				&=100+30\cdot 10\\
+				&=100+300\\
+				&=400\ \text{(triệu đồng)}.
+			\end{aligned}
+			\]
+			
+			Vậy chi phí sản xuất $10$ tấn sản phẩm
+			là $400$ triệu đồng.
+			
+			\item \textbf{Sai.}
+			
+			Giá bán mỗi tấn sản phẩm khi nhà máy $B$
+			đặt mua $10$ tấn sản phẩm là
+			\[
+			\begin{aligned}
+				P(10)
+				&=45-0{,}001\cdot 10^2\\
+				&=45-0{,}1\\
+				&=44{,}9\ \text{(triệu đồng/tấn)}.
+			\end{aligned}
+			\]
+			
+			Gọi $R(x)$ là doanh thu khi nhà máy $A$
+			bán $x$ tấn sản phẩm.
+			
+			Ta có công thức tính doanh thu
+			\[
+			R(x)=x\cdot P(x).
+			\]
+			
+			Doanh thu khi bán $10$ tấn sản phẩm là
+			\[
+			\begin{aligned}
+				R(10)
+				&=10\cdot P(10)\\
+				&=10\cdot44{,}9\\
+				&=449\ \text{(triệu đồng)}.
+			\end{aligned}
+			\]
+			
+			Vậy số tiền nhà máy $A$ thu được là
+			$449$ triệu đồng, không phải $600$
+			triệu đồng.
+			
+			\item \textbf{Sai.}
+			
+			Doanh thu của nhà máy $A$ khi bán $x$
+			tấn sản phẩm là
+			\[
+			\begin{aligned}
+				R(x)
+				&=x\cdot P(x)\\
+				&=x(45-0{,}001x^2)\\
+				&=45x-0{,}001x^3.
+			\end{aligned}
+			\]
+			
+			Lợi nhuận bằng doanh thu trừ đi chi phí
+			sản xuất, do đó
+			\[
+			H(x)=R(x)-C(x).
+			\]
+			
+			Thay các biểu thức vào, ta được
+			\[
+			\begin{aligned}
+				H(x)
+				&=45x-0{,}001x^3-(100+30x)\\
+				&=45x-0{,}001x^3-100-30x\\
+				&=-0{,}001x^3+15x-100.
+			\end{aligned}
+			\]
+			
+			Vậy hàm số lợi nhuận chính xác là
+			\[
+			\boxed{
+				H(x)=-0{,}001x^3+15x-100
+			}
+			\]
+			với $0\le x\le100$.
+			
+			Do đó, biểu thức lợi nhuận trong mệnh đề
+			đã cho là sai.
+			
+			\item \textbf{Đúng.}
+			
+			Để nhà máy $A$ thu được lợi nhuận lớn nhất,
+			ta cần tìm giá trị lớn nhất của hàm số
+			\[
+			H(x)=-0{,}001x^3+15x-100
+			\]
+			trên đoạn $[0;100]$.
+			
+			Ta có đạo hàm
+			\[
+			H'(x)=-0{,}003x^2+15.
+			\]
+			
+			Giải phương trình $H'(x)=0$:
+			\[
+			\begin{aligned}
+				H'(x)=0
+				&\Leftrightarrow -0{,}003x^2+15=0\\
+				&\Leftrightarrow 0{,}003x^2=15\\
+				&\Leftrightarrow x^2
+				=\dfrac{15}{0{,}003}\\
+				&\Leftrightarrow x^2=5\,000\\
+				&\Leftrightarrow
+				\left[
+				\begin{aligned}
+					x&=50\sqrt{2}\\
+					x&=-50\sqrt{2}.
+				\end{aligned}
+				\right.
+			\end{aligned}
+			\]
+			
+			Do $0\le x\le 100$ nên chỉ nhận
+			$x=50\sqrt{2}$.
+			
+			Xét dấu đạo hàm trên đoạn $[0;100]$:
+			\[
+			\begin{aligned}
+				H'(x)&>0
+				&&\text{khi }0<x<50\sqrt{2},\\
+				H'(x)&<0
+				&&\text{khi }50\sqrt{2}<x<100.
+			\end{aligned}
+			\]
+			
+			Tính các giá trị của hàm số:
+			\[
+			\begin{aligned}
+				H(0)&=-100,\\
+				H(100)
+				&=-0{,}001\cdot100^3+15\cdot100-100\\
+				&=400,\\
+				H(50\sqrt{2})
+				&=-0{,}001(50\sqrt{2})^3
+				+15\cdot50\sqrt{2}-100\\
+				&=500\sqrt{2}-100.
+			\end{aligned}
+			\]
+			
+			Bảng biến thiên của hàm số $H(x)$:
+			
+			\begin{center}
+				\begin{tikzpicture}[scale=0.9]
+					\tkzTabInit[
+					lgt=1.3,
+					espcl=3
+					]
+					{$x$/0.7,$H'(x)$/0.7,$H(x)$/2}
+					{$0$,$50\sqrt{2}$,$100$}
+					\tkzTabLine{,+,0,-,}
+					\tkzTabVar{
+						-/$-100$,
+						+/$500\sqrt{2}-100$,
+						-/$400$
+					}
+				\end{tikzpicture}
+			\end{center}
+			
+			Từ bảng biến thiên, ta thấy hàm số $H(x)$
+			đạt giá trị lớn nhất trên đoạn $[0;100]$
+			tại $x=50\sqrt{2}$.
+			
+			Khi đó, số lượng sản phẩm cần sản xuất
+			và bán mỗi tháng là
+			\[
+			x=50\sqrt{2}
+			\approx70{,}7107
+			\approx70{,}7\ \mathrm{tấn}.
+			\]
+			
+			Lợi nhuận lớn nhất mà nhà máy $A$ thu
+			được trong một tháng là
+			\[
+			\begin{aligned}
+				H_{\max}
+				&=500\sqrt{2}-100\\
+				&\approx607{,}1\ \text{(triệu đồng)}.
+			\end{aligned}
+			\]
+			
+			Vậy nhà máy $A$ cần bán khoảng $70{,}7$ tấn
+			sản phẩm mỗi tháng để thu được lợi nhuận
+			lớn nhất.
+		\end{itemchoice}
+	}
+\end{ex}
+%--------------Câu 3-------------%
+\begin{ex}
+	% PDF: MÃ ĐỀ 1201 TF Câu 3
+	Trong không gian $Oxyz$, cho ba điểm 
+	$A(1;3;-2)$, $B(3;4;-5)$, $C(2;0;0)$. 
+	Xét tính đúng, sai của các mệnh đề dưới đây:
+	\choiceTF[t]
+	{\True Ta có $\overrightarrow{AB}=(2;1;-3)$, 
+		$\overrightarrow{AC}=(1;-3;2)$.}
+	{\True Góc $\widehat{BAC}=120^\circ$.}
+	{\True Tọa độ trọng tâm $G$ của tam giác $ABC$ 
+		là $G\left(2;\dfrac{7}{3};-\dfrac{7}{3}\right)$.}
+	{Tam giác $ABC$ là tam giác đều.}
+	\loigiai{
+		\begin{itemchoice}
+			\item \textbf{Đúng.}
+			
+			Tọa độ của vectơ $\overrightarrow{AB}$ là
+			\[
+			\begin{aligned}
+				\overrightarrow{AB}
+				&=(x_B-x_A;y_B-y_A;z_B-z_A)\\
+				&=(3-1;4-3;-5-(-2))\\
+				&=(2;1;-3).
+			\end{aligned}
+			\]
+			
+			Tọa độ của vectơ $\overrightarrow{AC}$ là
+			\[
+			\begin{aligned}
+				\overrightarrow{AC}
+				&=(x_C-x_A;y_C-y_A;z_C-z_A)\\
+				&=(2-1;0-3;0-(-2))\\
+				&=(1;-3;2).
+			\end{aligned}
+			\]
+			
+			Vậy $\overrightarrow{AB}=(2;1;-3)$ và
+			$\overrightarrow{AC}=(1;-3;2)$.
+			
+			\item \textbf{Đúng.}
+			
+			Ta có tích vô hướng của hai vectơ
+			$\overrightarrow{AB}$ và $\overrightarrow{AC}$ là
+			\[
+			\begin{aligned}
+				\overrightarrow{AB}\cdot\overrightarrow{AC}
+				&=2\cdot1+1\cdot(-3)+(-3)\cdot2\\
+				&=2-3-6\\
+				&=-7.
+			\end{aligned}
+			\]
+			
+			Độ dài của các vectơ lần lượt là
+			\[
+			\begin{aligned}
+				AB
+				&=\left|\overrightarrow{AB}\right|\\
+				&=\sqrt{2^2+1^2+(-3)^2}\\
+				&=\sqrt{14},\\
+				AC
+				&=\left|\overrightarrow{AC}\right|\\
+				&=\sqrt{1^2+(-3)^2+2^2}\\
+				&=\sqrt{14}.
+			\end{aligned}
+			\]
+			
+			Vì góc $\widehat{BAC}$ là góc giữa hai vectơ 
+			$\overrightarrow{AB}$ và $\overrightarrow{AC}$ 
+			nên ta có
+			\[
+			\begin{aligned}
+				\cos\widehat{BAC}
+				&=\dfrac{
+					\overrightarrow{AB}\cdot\overrightarrow{AC}
+				}{
+					\left|\overrightarrow{AB}\right|
+					\cdot
+					\left|\overrightarrow{AC}\right|
+				}\\
+				&=\dfrac{-7}{\sqrt{14}\cdot\sqrt{14}}\\
+				&=-\dfrac{7}{14}\\
+				&=-\dfrac12.
+			\end{aligned}
+			\]
+			
+			Do $0^\circ\le\widehat{BAC}\le180^\circ$ nên
+			\[
+			\boxed{\widehat{BAC}=120^\circ}.
+			\]
+			
+			\item \textbf{Đúng.}
+			
+			Gọi $G(x_G;y_G;z_G)$ là trọng tâm của 
+			tam giác $ABC$.
+			
+			Theo công thức tọa độ trọng tâm, ta có
+			\[
+			\begin{aligned}
+				x_G
+				&=\dfrac{x_A+x_B+x_C}{3}\\
+				&=\dfrac{1+3+2}{3}=2,\\
+				y_G
+				&=\dfrac{y_A+y_B+y_C}{3}\\
+				&=\dfrac{3+4+0}{3}=\dfrac73,\\
+				z_G
+				&=\dfrac{z_A+z_B+z_C}{3}\\
+				&=\dfrac{-2-5+0}{3}=-\dfrac73.
+			\end{aligned}
+			\]
+			
+			Vậy tọa độ trọng tâm của tam giác $ABC$ là
+			\[
+			\boxed{
+				G\left(2;\dfrac73;-\dfrac73\right)
+			}.
+			\]
+			
+			\item \textbf{Sai.}
+			
+			Ta có tọa độ vectơ $\overrightarrow{BC}$ là
+			\[
+			\begin{aligned}
+				\overrightarrow{BC}
+				&=(x_C-x_B;y_C-y_B;z_C-z_B)\\
+				&=(2-3;0-4;0-(-5))\\
+				&=(-1;-4;5).
+			\end{aligned}
+			\]
+			
+			Độ dài đoạn thẳng $BC$ là
+			\[
+			\begin{aligned}
+				BC
+				&=\left|\overrightarrow{BC}\right|\\
+				&=\sqrt{(-1)^2+(-4)^2+5^2}\\
+				&=\sqrt{1+16+25}\\
+				&=\sqrt{42}.
+			\end{aligned}
+			\]
+			
+			Theo kết quả ở ý b), ta có
+			\[
+			AB=AC=\sqrt{14}.
+			\]
+			Do đó
+			\[
+			AB=AC=\sqrt{14}\ne BC=\sqrt{42}.
+			\]
+			
+			Suy ra tam giác $ABC$ cân tại $A$ 
+			nhưng không phải là tam giác đều.
+			
+			\begin{center}
+				\begin{tikzpicture}[
+					line join=round,
+					line cap=round,
+					>=stealth,
+					scale=1.1,
+					font=\small
+					]
+					
+					% Tam giac can tai A, goc A bang 120 do
+					\coordinate (A) at (0,1.5);
+					\coordinate (B) at (-2.598,0);
+					\coordinate (C) at (2.598,0);
+					\coordinate (M) at (0,0);
+					\coordinate (G) at (0,0.5);
+					
+					% To mau tam giac
+					\fill[blue!5] (A)--(B)--(C)--cycle;
+					
+					% Ve tam giac
+					\draw[blue!70!black,thick]
+					(A)--(B)--(C)--cycle;
+					
+					% Duong trung tuyen
+					\draw[gray,dashed,thick] (A)--(M);
+					
+					% Danh dau hai canh bang nhau
+					\draw[blue!70!black,thick]
+					(-1.399,0.923)--(-1.199,0.577);
+					\draw[blue!70!black,thick]
+					(1.399,0.923)--(1.199,0.577);
+					
+					% Danh dau goc BAC = 120 do
+					\draw[red,thick]
+					(-0.39,1.275)
+					arc[start angle=210,
+					end angle=330,radius=0.45];
+					\node[red] at (0,0.92) {$120^\circ$};
+					
+					% Danh dau goc vuong
+					\draw (0,0.15)--(0.15,0.15)--(0.15,0);
+					
+					% Ghi do dai cac canh
+					\path (A)--(B)
+					node[midway,above left] {$\sqrt{14}$};
+					\path (A)--(C)
+					node[midway,above right] {$\sqrt{14}$};
+					\path (B)--(C)
+					node[midway,below=15pt] {$\sqrt{42}$};
+					
+					% Danh dau cac diem
+					\foreach \p in {A,B,C,M,G}
+					\fill[red!80!black] (\p) circle (1pt);
+					
+					% Nhan cac diem
+					\node[shift={(90:7pt)}] at (A) {$A$};
+					\node[shift={(180:7pt)}] at (B) {$B$};
+					\node[shift={(0:7pt)}] at (C) {$C$};
+					\node[shift={(-90:7pt)}] at (M) {$M$};
+					\node[shift={(0:7pt)}] at (G) {$G$};
+					
+				\end{tikzpicture}
+			\end{center}
+			
+			Ngoài ra, vì tam giác $ABC$ cân tại $A$
+			và có $\widehat{BAC}=120^\circ$ nên
+			\[
+			\begin{aligned}
+				\widehat{ABC}
+				=\widehat{ACB}
+				&=\dfrac{180^\circ-120^\circ}{2}\\
+				&=30^\circ.
+			\end{aligned}
+			\]
+			
+			Vậy tam giác $ABC$ là tam giác tù cân tại $A$.
+		\end{itemchoice}
+	}
+\end{ex}
+%--------------Câu 4-------------%
+\begin{ex}
+	% V16_STATUS: REVIEW
+	
+	
+	Số giờ sử dụng smartphone trong $1$ ngày nghỉ 
+	của học sinh lớp 12A7 được thống kê trong bảng sau:
+	\begin{center}
+		\renewcommand{\arraystretch}{1.4}
+		\resizebox{\linewidth}{!}{
+			\begin{tabular}{|c|c|c|c|c|c|c|}
+				\hline
+				Số giờ sử dụng (giờ)
+				& $[0;1)$
+				& $[1;2)$
+				& $[2;3)$
+				& $[3;4)$
+				& $[4;5)$
+				& $[5;6)$\\
+				\hline
+				Số học sinh
+				& $3$ & $15$ & $12$ 
+				& $9$ & $5$ & $1$\\
+				\hline
+			\end{tabular}
+		}
+	\end{center}
+	\choiceTF[t]
+	{\True Khoảng biến thiên của mẫu số liệu trên 
+		bằng $6$}
+	{Giá trị trung bình của mẫu số liệu trên 
+		bằng $\dfrac{226}{45}$}
+	{\True Số trung vị của mẫu số liệu trên 
+		bằng $\dfrac{19}{8}$}
+	{Độ lệch chuẩn của mẫu số liệu 
+		bằng $\dfrac{2\sqrt{730}}{45}$}
+	\loigiai{
+		Cỡ mẫu là
+		\[
+		n=3+15+12+9+5+1=45.
+		\]
+		Ta lập bảng giá trị đại diện của các nhóm:
+		\begin{center}
+			\renewcommand{\arraystretch}{1.4}
+			\resizebox{\linewidth}{!}{
+				\begin{tabular}{|c|c|c|c|c|c|c|}
+					\hline
+					Nhóm
+					& $[0;1)$ & $[1;2)$ & $[2;3)$
+					& $[3;4)$ & $[4;5)$ & $[5;6)$\\
+					\hline
+					Giá trị đại diện
+					& $0{,}5$ & $1{,}5$ & $2{,}5$
+					& $3{,}5$ & $4{,}5$ & $5{,}5$\\
+					\hline
+					Tần số
+					& $3$ & $15$ & $12$ 
+					& $9$ & $5$ & $1$\\
+					\hline
+					Tần số tích lũy
+					& $3$ & $18$ & $30$ 
+					& $39$ & $44$ & $45$\\
+					\hline
+				\end{tabular}
+			}
+		\end{center}
+		\begin{itemchoice}
+			\item
+			Khoảng biến thiên của mẫu số liệu ghép nhóm là
+			\[
+			R=6-0=6\ \mathrm{giờ}.
+			\]
+			Vậy khẳng định a) đúng.
+			\item
+			Giá trị trung bình của mẫu số liệu ghép nhóm là
+			\[
+			\overline{x}=
+			\dfrac{
+				3\cdot0{,}5
+				+15\cdot1{,}5
+				+12\cdot2{,}5
+				+9\cdot3{,}5
+				+5\cdot4{,}5
+				+1\cdot5{,}5
+			}{45}.
+			\]
+			Suy ra
+			\[
+			\overline{x}
+			=\dfrac{113{,}5}{45}
+			=\dfrac{227}{90}
+			\approx2{,}52\ \mathrm{giờ}.
+			\]
+			Vì $\dfrac{227}{90}\ne\dfrac{226}{45}$
+			nên khẳng định b) sai.
+			\item
+			Ta có
+			\[
+			\dfrac{n}{2}=\dfrac{45}{2}=22{,}5.
+			\]
+			Vì $18<22{,}5\leq30$ nên nhóm chứa 
+			trung vị là $[2;3)$.
+			Áp dụng công thức tính trung vị:
+			\[
+			M_e=L+
+			\dfrac{\dfrac{n}{2}-F}{f}\cdot h.
+			\]
+			Trong đó
+			\[
+			L=2,\quad F=18,\quad f=12,\quad h=1.
+			\]
+			Suy ra
+			\[
+			\begin{aligned}
+				M_e
+				&=2+\dfrac{22{,}5-18}{12}\cdot1\\
+				&=2+\dfrac{3}{8}\\
+				&=\dfrac{19}{8}\ \mathrm{giờ}.
+			\end{aligned}
+			\]
+			Vậy khẳng định c) đúng.
+			\item
+			Phương sai của mẫu số liệu ghép nhóm là
+			\[
+			s^2=\dfrac{1}{n}
+			\sum_{i=1}^{k}n_ix_i^2-\overline{x}^{\,2}.
+			\]
+			Ta có
+			\[
+			\begin{aligned}
+				\sum_{i=1}^{6}n_ix_i^2
+				&=3\cdot0{,}5^2
+				+15\cdot1{,}5^2
+				+12\cdot2{,}5^2\\
+				&\quad+9\cdot3{,}5^2
+				+5\cdot4{,}5^2
+				+1\cdot5{,}5^2\\
+				&=351{,}25.
+			\end{aligned}
+			\]
+			Do đó
+			\[
+			\begin{aligned}
+				s^2
+				&=\dfrac{351{,}25}{45}
+				-\left(\dfrac{227}{90}\right)^2\\
+				&=\dfrac{2924}{2025}.
+			\end{aligned}
+			\]
+			Độ lệch chuẩn là
+			\[
+			\begin{aligned}
+				s&=\sqrt{\dfrac{2924}{2025}}\\
+				&=\dfrac{2\sqrt{731}}{45}\\
+				&\approx1{,}20\ \mathrm{giờ}.
+			\end{aligned}
+			\]
+			Vì $\dfrac{2\sqrt{731}}{45}
+			\ne\dfrac{2\sqrt{730}}{45}$
+			nên khẳng định d) sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ansbook}
+
+%=====================================================%
+\subsection{Trả lời ngắn. Ghi đáp án}
+\setcounter{ex}{0}
+%------------------------------------------------------%
+\Opensolutionfile{ansbt}[Ansbook/Chuong1SA]
+\Opensolutionfile{ansex}[Ans/LGTLNChuong1SA]
+
+% Tổng: 6 câu
+
+\dangbt{Chưa phân loại dạng}
+
+% Số câu trong dạng: 6
+
+%--------------Câu 1-------------%
+\begin{bt}
+	
+	% AI_SOLVED: Gemini tạo đáp án/lời giải; cần giáo viên duyệt
+	% WORD_PENDING: chờ duyệt lời giải AI
+	
+	% PDF: MÃ ĐỀ1201 SA Câu 1
+	Trong không gian $Oxyz$, cho hai vectơ $\vec{a}=(3;-2;1)$, $\vec{b}=(1;2;1)$. Vecto $\vec{c}=(12;m;n)$ là vectơ vuông góc đồng thời với hai vectơ $\vec{a}$ và $\vec{b}$. Giá trị của $4n-5m$ bằng bao nhiêu?
+	\shortans{-126}
+	\loigiai{
+		Vì $\vec{c}\perp\vec{a}$ và $\vec{c}\perp\vec{b}$ nên
+		\[
+		\heva{&\vec{c}\cdot\vec{a}=0\\&\vec{c}\cdot\vec{b}=0}
+		\Leftrightarrow
+		\heva{&36-2m+n=0\\&12+2m+n=0}
+		\Leftrightarrow
+		\heva{&m=6\\&n=-24.}
+		\]
+		Vậy $4n - 5m = 4(-24) - 5(6) = -96 - 30 = -126$.
+	}
+\end{bt}
+
+%--------------Câu 2-------------%
+\begin{bt}
+	% V16_STATUS: ANSWER
+	
+	% AI_SOLVED: Gemini tạo đáp án/lời giải; cần giáo viên duyệt
+	% WORD_PENDING: chờ duyệt lời giải AI
+	
+	
+	Tìm hiểu về thu nhập trung bình mỗi tháng của 
+	mỗi nhân viên trong số $35$ nhân viên ở một công ty, 
+	người ta thu được bảng số liệu sau:
+	\begin{center}
+		\renewcommand{\arraystretch}{1.5}
+		\resizebox{\linewidth}{!}{
+			\begin{tabular}{|c|c|c|c|c|c|}
+				\hline
+				\shortstack{Thu nhập trung bình\\
+					(triệu đồng/tháng)}
+				& $[15;18)$
+				& $[18;21)$
+				& $[21;24)$
+				& $[24;27)$
+				& $[27;30)$\\
+				\hline
+				Số nhân viên
+				& $5$ & $9$ & $11$ & $6$ & $4$\\
+				\hline
+			\end{tabular}
+		}
+	\end{center}
+	Khoảng tứ phân vị của mẫu số liệu trên bằng 
+	bao nhiêu? (Làm tròn kết quả đến hàng phần trăm).
+	\shortans{5,38}
+	\loigiai{
+		Cỡ mẫu $n=5+9+11+6+4=35$. Tần số tích lũy lần lượt là $5;\ 14;\ 25;\ 31;\ 35$.
+		\begin{itemize}
+			\item $\dfrac{n}{4}=8{,}75$ nên nhóm chứa $Q_1$ là $[18;21)$:
+			\[
+			Q_1=18+\dfrac{8{,}75-5}{9}\cdot3=19{,}25.
+			\]
+			\item $\dfrac{3n}{4}=26{,}25$ nên nhóm chứa $Q_3$ là $[24;27)$:
+			\[
+			Q_3=24+\dfrac{26{,}25-25}{6}\cdot3=24{,}625.
+			\]
+		\end{itemize}
+		Khoảng tứ phân vị là
+		\[
+		\Delta_Q=Q_3-Q_1=24{,}625-19{,}25=5{,}375\approx5{,}38.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 3-------------%
+\begin{bt}
+	% V16_STATUS: REVIEW
+	
+	% AI_SOLVED: Gemini tạo đáp án/lời giải; cần giáo viên duyệt
+	% WORD_PENDING: chờ duyệt lời giải AI
+	
+	% PDF: MÃ ĐỀ1201 SA Câu 4
+	Giả sử chi phí cho xuất bản $x$ cuốn tạp chí (gồm: lương cán bộ, công nhân viên, giấy in, $\dots$) được cho bởi công thức $C(x)=0{,}001x^2-2x+100\,000$, trong đó $C(x)$ được tính theo đơn vị nghìn đồng. Chi phí phát hành cho mỗi cuốn là $4$ nghìn đồng. Tỉ số $M(x)=\dfrac{T(x)}{x}$ được gọi là chi phí trung bình cho mỗi cuốn tạp chí với $T(x)$ là tổng chi phí (xuất bản và phát hành) cho $x$ cuốn tạp chí. Chi phí trung bình thấp nhất cho $1$ cuốn tạp chí là bao nhiêu nghìn đồng, biết rằng nhu cầu hiện tại xuất bản không quá $30\,000$ cuốn?
+	\shortans{22}
+	\loigiai{
+		Tổng chi phí (xuất bản và phát hành) cho $x$ cuốn tạp chí là:
+		
+		\[
+		T(x) = C(x) + 4x = 0{,}001x^2 - 2x + 100\,000 + 4x = 0{,}001x^2 + 2x + 100\,000.
+		\]
+		
+		Chi phí trung bình cho mỗi cuốn tạp chí là:
+		
+		\[
+		M(x) = \dfrac{T(x)}{x} = \dfrac{0{,}001x^2 + 2x + 100\,000}{x} = 0{,}001x + \dfrac{100\,000}{x} + 2.
+		\]
+		
+		Vì nhu cầu hiện tại xuất bản không quá $30\,000$ cuốn nên $0 < x \le 30\,000$.
+		
+		Áp dụng bất đẳng thức Cô-si cho hai số dương $0{,}001x$ và $\dfrac{100\,000}{x}$, ta có:
+		
+		\[
+		M(x) = 0{,}001x + \dfrac{100\,000}{x} + 2 \ge 2\sqrt{0{,}001x \cdot \dfrac{100\,000}{x}} + 2 = 2\sqrt{100} + 2 = 2 \cdot 10 + 2 = 22.
+		\]
+		
+		Dấu bằng xảy ra khi và chỉ khi:
+		
+		$0{,}001x = \dfrac{100\,000}{x} \iff 0{,}001x^2 = 100\,000 \iff x^2 = 100\,000\,000 \iff x = 10\,000$ (nhận vì $10\,000 \le 30\,000$).
+		
+		Vậy chi phí trung bình thấp nhất cho $1$ cuốn tạp chí là $22$ nghìn đồng.
+	}
+\end{bt}
+
+%--------------Câu 4-------------%
+\begin{bt}
+	% Mức: TH
+	% Bổ sung cho đủ cấu trúc 6 câu trả lời ngắn.
+	Một vật chuyển động theo quy luật $s(t)=-\dfrac{1}{3}t^3+6t^2$, với $t$ (giây) là khoảng thời gian tính từ lúc vật bắt đầu chuyển động và $s$ (mét) là quãng đường vật đi được trong khoảng thời gian đó. Trong $9$ giây đầu tiên kể từ lúc bắt đầu chuyển động, vận tốc lớn nhất của vật bằng bao nhiêu mét/giây?
+	\shortans{36}
+	\loigiai{
+		Vận tốc của vật tại thời điểm $t$ là
+		\[
+		v(t)=s'(t)=-t^2+12t,\quad t\in[0;9].
+		\]
+		Ta có $v'(t)=-2t+12=0\Leftrightarrow t=6\in[0;9]$.
+		\[
+		v(0)=0,\qquad v(6)=-36+72=36,\qquad v(9)=-81+108=27.
+		\]
+		Vậy vận tốc lớn nhất của vật trong $9$ giây đầu là $v(6)=36\ \mathrm{m/s}$.
+	}
+\end{bt}
+
+%--------------Câu 5-------------%
+\begin{bt}
+	% V16_STATUS: REVIEW
+	
+	% AI_SOLVED: Gemini tạo đáp án/lời giải; cần giáo viên duyệt
+	% WORD_PENDING: chờ duyệt lời giải AI
+	
+	% TIKZ_AI: hình đã thử biên dịch; cần duyệt nội dung
+	% PDF: MÃ ĐỀ1201 SA Câu 5
+	Một đường cáp điện được kéo từ một trạm điện $A$ ở một bên sông rộng $800\ \mathrm{m}$ đến một nhà máy $B$ ở bờ bên kia của sông, nhà máy cách trạm điện $4\,000\ \mathrm{m}$ tính xuôi theo bờ sông. Đường cáp này được mô hình hoá thành đường gấp khúc $APB$ như hình vẽ, trong đó đoạn $PB$ đặt trên bờ sông. Giả định rằng tỉ lệ giữa chi phí để kéo $1\ \mathrm{m}$ cáp dưới nước và chi phí kéo $1\ \mathrm{m}$ cáp trên bờ bằng $1{,}5$. Hỏi để tiết kiệm chi phí nhất thì vị trí $P$ cách nhà máy $B$ bao nhiêu mét (làm tròn kết quả đến hàng đơn vị)?
+	\begin{tikzpicture}[scale=1]
+		\fill[gray!20] (0,0) rectangle (8,1.5);
+		\fill[blue!20] (0,1.5) rectangle (8,3.5);
+		\fill[gray!20] (0,3.5) rectangle (8,5);
+		
+		\draw[thick] (0,1.5) -- (8,1.5);
+		\draw[thick] (0,3.5) -- (8,3.5);
+		
+		\draw[dashed] (6.5,1.5) -- (6.5,3.5);
+		\node at (7,2.5) {$800\ \mathrm{m}$};
+		
+		\draw[purple, line width=1.5pt] (1.5,3.5) -- (5,3.5) -- (6.5,1.5);
+		
+		\fill[blue] (1.5,3.5) circle (2.5pt);
+		\fill[blue] (5,3.5) circle (2.5pt);
+		\fill[blue] (6.5,1.5) circle (2.5pt);
+		
+		\node[below left] at (1.5,3.5) {$B$};
+		\node[above right] at (5,3.5) {$P$};
+		\node[below right] at (6.5,1.5) {$A$};
+		
+		\draw (0.5,4.2) rectangle (2.2,4.8);
+		\draw (0.7,4.8) -- (0.7,5.1); \draw (0.9,4.8) -- (0.9,5.2); \draw (1.1,4.8) -- (1.1,5.1);
+		\draw (5.8,0.2) rectangle (7.5,0.8);
+		\draw (6.1,0.8) -- (6.1,1.3);
+		
+	\end{tikzpicture}
+	
+	\shortans{3284}
+	\loigiai{
+		Gọi khoảng cách từ $P$ đến $B$ là $x$ (mét), với $0 \le x \le 4000$.
+		
+		Theo đề bài, khoảng cách giữa hai bờ sông là $800\ \mathrm{m}$ và tổng khoảng cách từ $A$ đến $B$ dọc theo bờ sông là $4000\ \mathrm{m}$.
+		
+		Vị trí $P$ cách $B$ một đoạn $x$, do đó đoạn $PB = x$.
+		
+		Khoảng cách từ chân đường vuông góc hạ từ $A$ xuống bờ sông đến $B$ là $4000\ \mathrm{m}$, suy ra khoảng cách từ chân đường vuông góc đó đến $P$ là $4000 - x$.
+		
+		Chiều dài đoạn cáp dưới nước $AP$ được tính theo định lý Pythagore:
+		
+		\[
+		AP = \sqrt{800^2 + (4000 - x)^2}.
+		\]
+		
+		Chiều dài đoạn cáp trên bờ $PB = x$.
+		
+		Biết rằng tỉ lệ chi phí để kéo $1\ \mathrm{m}$ cáp dưới nước và chi phí kéo $1\ \mathrm{m}$ cáp trên bờ là $1{,}5$, ta có hàm số biểu diễn tổng chi phí (hoặc quy đổi về chi phí tương đương) là:
+		
+		\[
+		T(x) = 1{,}5 \cdot \sqrt{800^2 + (4000 - x)^2} + x.
+		\]
+		
+		Ta cần tìm giá trị của $x$ để hàm số $T(x)$ đạt giá trị nhỏ nhất.
+		
+		Đạo hàm của hàm số $T(x)$ theo $x$ là:
+		
+		\[
+		T'(x) = 1{,}5 \cdot \dfrac{-(4000 - x)}{\sqrt{800^2 + (4000 - x)^2}} + 1.
+		\]
+		
+		Để $T'(x) = 0$, ta có:
+		
+		\[
+		\begin{aligned}
+			1{,}5 \cdot \dfrac{4000 - x}{\sqrt{800^2 + (4000 - x)^2}} &= 1 \\
+			&\Leftrightarrow 1{,}5(4000 - x) = \sqrt{800^2 + (4000 - x)^2}.
+		\end{aligned}
+		\]
+		
+		Bình phương hai vế lên:
+		
+		\[
+		\begin{aligned}
+			2{,}25(4000 - x)^2 &= 800^2 + (4000 - x)^2 \\
+			&\Leftrightarrow 1{,}25(4000 - x)^2 = 800^2 \\
+			&\Leftrightarrow (4000 - x)^2 = \dfrac{640000}{1{,}25} = 512000 \\
+			&\Leftrightarrow 4000 - x = \sqrt{512000} \approx 715{,}54 \\
+			&\Leftrightarrow x = 4000 - 715{,}54 = 3284{,}46.
+		\end{aligned}
+		\]
+		
+		Xét dấu $T'(x)$ ta thấy $T(x)$ đạt giá trị nhỏ nhất tại $x\approx3284{,}46$. Làm tròn đến hàng đơn vị, ta được $x\approx3284\ \mathrm{m}$.
+	}
+\end{bt}
+
+
+%--------------Câu 6-------------%
+\begin{bt}
+	% V16_STATUS: KEEP
+	
+	
+	% PDF: MÃ ĐỀ 1201 - PHẦN III - Câu 6
+	Trong không gian với hệ trục tọa độ $Oxyz$, 
+	cho tứ diện $ABCD$ có $A(1;3;-2)$, 
+	$B(-1;-1;0)$, $C(3;1;-1)$, $D(0;2;-2)$.
+	Xét điểm $M$ thay đổi trên mặt phẳng $(Oxy)$.
+	Khi
+	\[
+	f=\left|\overrightarrow{MA}
+	+\overrightarrow{MB}
+	+\overrightarrow{MC}
+	+3\overrightarrow{MD}\right|
+	\]
+	đạt giá trị nhỏ nhất thì điểm $M$ có tọa độ 
+	là $(a;b;c)$. Giá trị của biểu thức 
+	$T=a+b-c$ bằng bao nhiêu?
+	\shortans{2}
+	\loigiai{
+		Gọi $G$ là trọng tâm của tam giác $ABC$.
+		
+		Ta có
+		\[
+		\begin{aligned}
+			x_G&=\dfrac{1-1+3}{3}=1,\\
+			y_G&=\dfrac{3-1+1}{3}=1,\\
+			z_G&=\dfrac{-2+0-1}{3}=-1.
+		\end{aligned}
+		\]
+		Suy ra $G(1;1;-1)$.
+		
+		Theo tính chất trọng tâm tam giác,
+		\[
+		\overrightarrow{MA}
+		+\overrightarrow{MB}
+		+\overrightarrow{MC}
+		=3\overrightarrow{MG}.
+		\]
+		
+		Gọi $I$ là trung điểm của đoạn thẳng $GD$.
+		
+		Ta có
+		\[
+		I\left(\dfrac12;\dfrac32;
+		-\dfrac32\right).
+		\]
+		
+		Khi đó
+		\[
+		\begin{aligned}
+			f&=\left|3\overrightarrow{MG}
+			+3\overrightarrow{MD}\right|\\
+			&=3\left|\overrightarrow{MG}
+			+\overrightarrow{MD}\right|\\
+			&=6\left|\overrightarrow{MI}\right|\\
+			&=6MI.
+		\end{aligned}
+		\]
+		
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=1.15,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				% Khai báo các điểm
+				\coordinate (P) at (-2,-0.5);
+				\coordinate (Q) at (2.8,-0.5);
+				\coordinate (R) at (4,1.2);
+				\coordinate (S) at (-0.8,1.2);
+				\coordinate (M) at (0.8,0.4);
+				\coordinate (I) at (0.8,-1.8);
+				\coordinate (G) at (2,-1.1);
+				\coordinate (D) at (-0.4,-2.5);
+				\coordinate (N) at (2.6,0.4);
+				
+				% Mặt phẳng Oxy
+				\fill[cyan!10,opacity=0.65]
+				(P)--(Q)--(R)--(S)--cycle;
+				\draw[blue!60!black]
+				(P)--(Q)--(R)--(S)--cycle;
+				\node[blue!60!black] 
+				at (3,0.85) {$(Oxy)$};
+				
+				% Đoạn GD và trung điểm I
+				\draw[thick,blue] (G)--(D);
+				
+				% Hình chiếu vuông góc
+				\draw[thick,red,dashed] (M)--(I);
+				\draw[gray] (M)--(N);
+				\draw[gray,dashed] (N)--(I);
+				
+				% Kí hiệu vuông góc
+				\draw (0.8,0.15)--(1.05,0.15)
+				--(1.05,0.4);
+				
+				% Các điểm và nhãn
+				\foreach \p/\g in {
+					G/0,D/220,I/300,M/135,N/45
+				}{
+					\fill (\p) circle (1pt)
+					node[shift={(\g:7pt)}] {$\p$};
+				}
+			\end{tikzpicture}
+		\end{center}
+		
+		Vì $M\in(Oxy)$ nên $MI$ đạt giá trị nhỏ nhất
+		khi $M$ là hình chiếu vuông góc của $I$
+		trên mặt phẳng $(Oxy)$.
+		
+		Suy ra
+		\[
+		M\left(\dfrac12;\dfrac32;0\right).
+		\]
+		
+		Vậy
+		\[
+		T=a+b-c
+		=\dfrac12+\dfrac32-0
+		=\boxed{2}.
+		\]
+	}
+\end{bt}
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ansbt}
+\BangDapAnBai
+
+\newpage
