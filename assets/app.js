@@ -493,11 +493,18 @@
   /* ================= thi có giờ ================= */
   const b64 = { enc: s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
     dec: s => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))) };
+  const defTitle = f => f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter) + " – " + f.title;
+  // Link ngắn: <mã đề>-<phút>-<e|p>[-<câu base36, cách nhau dấu chấm>][~<tên đề base64>]; vẫn đọc được link cũ (base64 JSON)
+  function parseToken(tok) {
+    const m = /^([0-9a-f]{6,12})-(\d{1,3})-([ep])(?:-([0-9a-z.]+))?(?:~(.+))?$/.exec(tok);
+    if (!m) return JSON.parse(b64.dec(tok));
+    return { f: m[1], m: Math.max(1, Math.min(180, +m[2])), r: m[3], q: m[4] ? m[4].split(".").map(x => parseInt(x, 36)) : 0, t: m[5] ? b64.dec(m[5]) : "" };
+  }
   function examDialog(f, doc, assign) {
     const d = document.createElement("dialog"); d.className = "examDlg";
     const n = doc.qs.length, def = f.kind === "exam" ? (f.term === "THPT" ? (f.subject === "Toán" ? 90 : 50) : 45) : Math.min(90, Math.max(10, Math.round(n * 1.5 / 5) * 5));
     d.innerHTML = `<form method="dialog"><h3>${assign ? "Giao đề cho học sinh" : "Làm bài có tính giờ"}</h3>
-      <label>Tên bài<input name="t" value="${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter) + " – " + f.title)}"></label>
+      <label>Tên bài<input name="t" value="${esc(defTitle(f))}"></label>
       <div class="row"><label>Thời gian (phút)<input name="m" type="number" min="1" max="180" value="${def}"></label>
       <label>Số câu<select name="pick"><option value="all">Tất cả ${n} câu</option>${n > 10 ? `<option value="10">Ngẫu nhiên 10 câu</option>` : ""}${n > 20 ? `<option value="20">Ngẫu nhiên 20 câu</option>` : ""}${n > 28 ? `<option value="28">Ngẫu nhiên 28 câu</option>` : ""}</select></label></div>
       <label>Sau khi nộp<select name="r"><option value="e">Chỉ xem điểm và câu đúng/sai</option><option value="p">Xem cả đáp án (lời giải vẫn cần VIP)</option></select></label>
@@ -509,7 +516,9 @@
       const fd = new FormData(d.querySelector("form")), m = Math.max(1, Math.min(180, +fd.get("m") || def));
       let qs = doc.qs.map(q => q.no);
       if (fd.get("pick") !== "all") { qs = qs.sort(() => Math.random() - .5).slice(0, +fd.get("pick")).sort((a, b) => a - b); }
-      const token = b64.enc(JSON.stringify({ v: 1, f: f.id, p: f.path, t: String(fd.get("t")).slice(0, 120), m, r: fd.get("r"), q: qs.length === n ? 0 : qs }));
+      const t = String(fd.get("t")).slice(0, 120).trim();
+      const token = [f.id, m, fd.get("r"), qs.length === n ? "" : qs.map(x => x.toString(36)).join(".")].join("-").replace(/-$/, "")
+        + (t && t !== defTitle(f) ? "~" + b64.enc(t) : "");
       const url = location.origin + location.pathname + "#/thi/" + token;
       if (!assign) { d.close(); location.hash = "#/thi/" + token; return; }
       d.querySelector("form").innerHTML = `<h3>Link giao đề</h3><p class="muted">${qs.length} câu · ${m} phút. Gửi link này cho học sinh qua Zalo.</p>
@@ -520,9 +529,10 @@
 
   async function pageExam(token) {
     setNav("de");
-    let cfg; try { cfg = JSON.parse(b64.dec(token)); } catch { view().innerHTML = '<p class="muted">Link đề không hợp lệ.</p>'; return; }
+    let cfg; try { cfg = parseToken(token); } catch { view().innerHTML = '<p class="muted">Link đề không hợp lệ.</p>'; return; }
     const f = S.byId.get(cfg.f) || files().find(x => x.path === cfg.p);
     if (!f) { view().innerHTML = '<p class="muted">Đề này không còn trên hệ thống.</p>'; return; }
+    if (!cfg.t) cfg.t = defTitle(f);
     view().innerHTML = '<p class="loading">Đang tải đề…</p>';
     const doc = await loadDoc(f);
     const qs = (cfg.q ? cfg.q.map(no => doc.qs[no - 1]) : doc.qs).filter(Boolean);
