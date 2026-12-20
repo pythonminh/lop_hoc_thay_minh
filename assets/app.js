@@ -833,7 +833,7 @@
       view().innerHTML = `<section class="scoreBox"><p class="eyebrow">${esc(cfg.t)}</p><div class="score">${fmt(score10)}<small>/10</small></div>
         <p>Đúng ${rows.filter(r => r.ok).length}/${rows.filter(r => r.ok !== null).length} câu chấm tự động · ${fmt(got)}/${fmt(max)} điểm thô</p>
         <div class="row center"><a class="btn" href="#/f/${f.id}">Xem lại đề</a><button class="btn" id="again">Làm lại</button>${show ? "" : '<button class="btn primary" id="k">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn" id="kv">⭐ VIP: lời giải</button>'}</div></section>
-        <div class="grid10">${rows.map(r => `<a href="#r${r.no}" class="cell ${r.ok === null ? "na" : r.ok ? "ok" : "bad"}">${r.no}</a>`).join("")}</div>
+        <div class="grid10" id="resGrid">${rows.map(r => `<a href="#r${r.no}" data-r="${r.no}" class="cell ${r.ok === null ? "na" : r.ok ? "ok" : "bad"}">${r.no}</a>`).join("")}</div>
         <div class="doc review">${rows.map(r => {
           const q = { ...r.q, no: r.no }; let mine = "";
           if (r.t === "TN") mine = r.v != null ? `Bạn chọn <b>${LETTERS[r.v]}</b>` : "Chưa chọn";
@@ -851,6 +851,15 @@
         c.querySelectorAll("button").forEach(b => b.disabled = true);
         if (show) { if (cfg.r === "p" && !seeKey()) S.forceKey = true; showSolution(c, r.q, f); S.forceKey = false; }
       });
+      // bấm số câu trong bảng: cuộn tới câu đó (không đổi địa chỉ trang)
+      for (const a of view().querySelectorAll(".grid10 .cell")) a.onclick = e => {
+        e.preventDefault(); const el = document.getElementById("r" + a.dataset.r); if (!el) return;
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => el.scrollIntoView({ block: "start" }), 700); // chỉnh lại sau khi công thức phía trên vẽ xong
+        el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+      };
+      view().insertAdjacentHTML("beforeend", '<button type="button" class="btn toGrid" id="toGrid">↑ Bảng kết quả</button>');
+      $("#toGrid").onclick = () => $("#resGrid").scrollIntoView({ behavior: "smooth", block: "center" });
       $("#again").onclick = () => { store.del(KEY); intro(); };
       if ($("#k")) $("#k").onclick = openUnlock;
       if ($("#kv")) $("#kv").onclick = openVip;
