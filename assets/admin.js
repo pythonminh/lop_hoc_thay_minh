@@ -341,7 +341,19 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     return x;
   }
   const vDate = ms => new Date(ms).toLocaleDateString("vi-VN");
-  let vipRows = [];
+  let vipRows = [], vipHist = null;
+  // "Mozilla/5.0 (Windows NT 10.0…) Chrome/131…" -> "Chrome · Windows"
+  function devName(ua) {
+    if (!ua) return "";
+    const os = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac OS X|Macintosh/.test(ua) ? "Mac" : /CrOS/.test(ua) ? "Chromebook" : /Linux/.test(ua) ? "Linux" : "Khác";
+    const br = /Zalo/i.test(ua) ? "Zalo" : /FBAN|FBAV/.test(ua) ? "Facebook" : /Edg\//.test(ua) ? "Edge" : /OPR\/|Opera/.test(ua) ? "Opera" : /CocCoc|coc_coc/i.test(ua) ? "Cốc Cốc" : /SamsungBrowser/.test(ua) ? "Samsung" : /CriOS|Chrome\//.test(ua) ? "Chrome" : /FxiOS|Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "Trình duyệt";
+    return br + " · " + os;
+  }
+  async function loadHist() {
+    const [a, b] = await Promise.all([vapi("/api/admin/reset-history").catch(() => ({ history: [] })), vapi("/api/admin/recovery-history").catch(() => ({ history: [] }))]);
+    vipHist = [...(a.history || []), ...(b.history || [])].sort((x, y) => y.approved_at - x.approved_at);
+    return vipHist;
+  }
   function vipSecretForm(box, msg = "") {
     box.innerHTML = `<p class="muted sm">Nhập <b>khóa ADMIN của máy chủ VIP</b> (biến <code>ADMIN_SECRET</code> trong Cloudflare › Workers › lop-hocthayminh-vip › Settings › Variables). Chỉ nhập một lần: khóa được mã hóa bằng mật khẩu ADMIN, máy khác đăng nhập ADMIN tự có.</p>
       <label>Khóa ADMIN máy chủ VIP<input id="vKey" type="password" autocomplete="off"></label>
@@ -376,10 +388,17 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
       <div class="card"><b>🔄 Duyệt học sinh đổi máy</b><p class="muted sm">Dán link học sinh gửi qua Zalo (dạng …/admin#reset=…). Chỉ duyệt khi đã xác minh đúng học sinh.</p>
         <div class="row"><input id="vReset" class="grow" placeholder="https://lop-hocthayminh-vip…/admin#reset=…"><button class="btn" id="vResetChk">Kiểm tra</button></div><pre id="vResetInfo" class="sm"></pre>
         <button class="btn primary" id="vResetOk" hidden>Đã xác minh · Duyệt đổi sang máy mới</button></div>
-      <div class="row"><input id="vFind" class="grow" placeholder="Tìm tên, số điện thoại…"><select id="vFilter"><option value="">Tất cả</option><option value="on">Đang hoạt động</option><option value="soon">Sắp hết hạn (≤ 7 ngày)</option><option value="off">Hết hạn / đã khóa</option></select><button class="btn sm" id="vReload">↻</button><button class="btn sm ghost" id="vForget" title="Xóa khóa VIP khỏi máy này">Đổi khóa</button></div>
+      <div class="row"><input id="vFind" class="grow" placeholder="Tìm tên, số điện thoại…"><select id="vFilter"><option value="">Tất cả</option><option value="on">Đang hoạt động</option><option value="soon">Sắp hết hạn (≤ 7 ngày)</option><option value="off">Hết hạn / đã khóa</option></select><button class="btn sm" id="vReload">↻</button><button class="btn sm" id="vHist">📜 Lịch sử đổi máy</button><button class="btn sm ghost" id="vForget" title="Xóa khóa VIP khỏi máy này">Đổi khóa</button></div>
+      <div id="vHistBox" class="card" hidden></div>
       <p class="muted sm" id="vCount"></p><div id="vList" class="vList"></div>`;
     const $v = id => document.getElementById(id);
     $v("vReload").onclick = vipPanel;
+    $v("vHist").onclick = async () => {
+      const box = $v("vHistBox"); if (!box.hidden) { box.hidden = true; return; }
+      box.hidden = false; box.innerHTML = '<p class="muted sm">Đang tải…</p>';
+      const h = await loadHist(); renderList();
+      box.innerHTML = `<b>📜 Lịch sử đổi máy (${h.length} lượt)</b>` + (h.length ? `<table class="vHist"><tr><th>Ngày duyệt</th><th>Học viên</th><th>SĐT</th><th>Máy cũ → máy mới</th></tr>${h.map(r => `<tr><td>${new Date(r.approved_at).toLocaleString("vi-VN")}</td><td>${A.esc(r.name || "")}</td><td>${A.esc(r.phone || "")}</td><td><code>${(r.old_ref || "chưa gắn").toUpperCase()}</code> → <code>${(r.new_ref || "").toUpperCase()}</code></td></tr>`).join("")}</table>` : '<p class="muted sm">Chưa có lượt đổi máy nào.</p>');
+    };
     $v("vForget").onclick = () => { if (confirm("Xóa khóa VIP trên máy này để nhập khóa khác?")) { set(K.vk, ""); vipPanel(); } };
     $v("vCreate").onclick = async () => {
       const name = vName.value.trim(), phone = vPhone.value.trim(), days = Math.round(+vDays.value);
@@ -415,7 +434,7 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
   }
   async function loadList() {
     const L = document.getElementById("vList"); if (!L) return;
-    try { vipRows = (await vapi("/api/admin/list")).codes || []; }
+    try { vipRows = (await vapi("/api/admin/list")).codes || []; if (!vipHist) await loadHist().catch(() => {}); }
     catch (e) { if (/quyền/i.test(e.message)) { set(K.vk, ""); return vipSecretForm(document.getElementById("aVipBody"), e.message); } L.innerHTML = `<p class="err">${A.esc(e.message)}</p>`; return; }
     renderList();
   }
@@ -429,7 +448,7 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     L.innerHTML = rows.map(x => { const s = state(x), left = Math.ceil((x.expires - now) / 864e5);
       return `<div class="vRow s-${s}" data-id="${x.id}"><div class="vInfo"><b>${A.esc(x.name)}</b> <span class="muted">${A.esc(x.phone || "chưa có SĐT")}</span>
         <span class="vTag">${x.revoked ? "🔒 Đã khóa" : s === "off" ? "Hết hạn" : s === "soon" ? `⚠️ Còn ${left} ngày` : `Còn ${left} ngày`}</span>
-        <div class="muted sm">Hạn: ${vDate(x.expires)} · ${x.device_ref ? `Máy ${x.device_ref.toUpperCase()} · dùng gần nhất ${vDate(x.last_seen)}` : "Chưa đăng nhập máy nào"}${x.session_active ? " · đang đăng nhập" : ""}</div></div>
+        <div class="muted sm">Hạn: ${vDate(x.expires)} · ${x.device_ref ? `📱 <b>${A.esc(devName(x.device_label))}</b> <code>${x.device_ref.toUpperCase()}</code> · gắn từ ${vDate(x.bound_at)} · dùng gần nhất ${vDate(x.last_seen)}` : "Chưa đăng nhập máy nào"}${x.session_active ? " · 🟢 đang đăng nhập" : ""}${(() => { const n = (vipHist || []).filter(h => h.phone && h.phone === x.phone).length; return n ? ` · <span class="vChg">🔄 đã đổi máy ${n} lần</span>` : ""; })()}</div></div>
         <div class="row wrap vAct"><button class="btn sm" data-a="pin">🔑 Cấp PIN</button><button class="btn sm" data-a="d30">+30 ngày</button><button class="btn sm" data-a="d90">+90 ngày</button><button class="btn sm" data-a="date">📅 Đặt hạn</button><button class="btn sm" data-a="edit">✏️ Tên/SĐT</button><button class="btn sm ${x.revoked ? "" : "ghost"}" data-a="lock">${x.revoked ? "🔓 Mở khóa" : "🔒 Khóa"}</button></div></div>`; }).join("") || '<p class="muted">Không có hồ sơ phù hợp.</p>';
     for (const b of L.querySelectorAll("[data-a]")) b.onclick = async () => {
       const x = vipRows.find(v => v.id === b.closest(".vRow").dataset.id); if (!x) return;
