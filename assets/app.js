@@ -386,7 +386,7 @@
     if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
     else if (q.type === "TLN") ans = `<div class="short"><input inputmode="decimal" autocomplete="off" placeholder="Nhập đáp số"></div>`;
-    const actions = mode === "practice" ? `<div class="qa">${q.type !== "TL" ? '<button type="button" class="btn sm primary check" disabled>Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? '<button type="button" class="btn sm ghost sol">Đáp án &amp; lời giải</button>' : ""}<span class="res"></span></div>` : "";
+    const actions = mode === "practice" ? `<div class="qa">${q.type !== "TL" ? '<button type="button" class="btn sm primary check" disabled>Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? `<button type="button" class="btn sm ghost sol"${q.type !== "TL" ? ' disabled title="Chọn đáp án và bấm Kiểm tra trước"' : ""}>Đáp án &amp; lời giải</button>` : ""}<span class="res"></span></div>` : "";
     return `<article class="q" data-type="${q.type}" data-no="${q.no}" data-key="${esc(key)}">${head}<div class="stem">${rich(q.stem, f, ctx)}</div>${ans}${actions}<div class="solution" hidden></div></article>`;
   }
   const num = s => { const t = String(s).replace(/\s/g, "").replace(/,/g, ".").replace(/[^\d.\-+eE]/g, ""); const v = parseFloat(t); return isFinite(v) ? v : null; };
@@ -427,7 +427,7 @@
       const q = doc.qs[+card.dataset.no - 1]; if (!q) continue;
       const res = card.querySelector(".res"), chk = card.querySelector(".check");
       const say = (ok, txt) => { res.className = "res " + (ok ? "ok" : "bad"); res.textContent = txt; };
-      const lock = () => { card.classList.add("checked"); card.querySelectorAll(".opt,.tfb button,.short input").forEach(x => x.disabled = true); if (chk) { chk.disabled = true; chk.textContent = "Đã kiểm tra"; } };
+      const lock = () => { card.classList.add("checked"); card.querySelectorAll(".opt,.tfb button,.short input").forEach(x => x.disabled = true); if (chk) { chk.disabled = true; chk.textContent = "Đã kiểm tra"; } const sb = card.querySelector(".sol"); if (sb) { sb.disabled = false; sb.removeAttribute("title"); } };
       const ready = v => { if (chk && !card.classList.contains("checked")) chk.disabled = !v; };
       let check = null;
       if (q.type === "TN") {
