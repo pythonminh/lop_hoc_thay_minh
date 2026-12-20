@@ -184,7 +184,7 @@
       }
       return;
     }
-    const d = $("#vipDlg"); $("#vipMsg").textContent = ""; $("#vipPin").value = ""; d.showModal(); $("#vipPhone").focus();
+    const d = $("#vipDlg"); $("#vipMsg").textContent = ""; $("#vipMove").hidden = true; $("#vipMoveOut").textContent = ""; $("#vipPin").value = ""; d.showModal(); $("#vipPhone").focus();
   }
 
   /* ================= mở khóa ================= */
@@ -205,6 +205,18 @@
   }
   function initUnlock() {
     $("#unlockBtn").onclick = openUnlock; $("#vipBtn").onclick = openVip;
+    $("#vipMoveBtn").onclick = async () => {
+      const name = $("#vipMoveName").value.trim(), phone = $("#vipPhone").value.trim(), out = $("#vipMoveOut"), b = $("#vipMoveBtn");
+      if (!name || !phone) { out.textContent = "Nhập số điện thoại (ô trên) và họ tên."; return; }
+      b.disabled = true; out.textContent = "Đang tạo yêu cầu…";
+      try {
+        const r = await vipApi("/api/vip/reset-request", { name, phone });
+        const text = `Thầy ơi, em xin đổi máy VIP.\nHọ tên: ${name}\nSĐT: ${phone}\nMã máy mới: ${r.deviceRef}\nLink: ${r.link}`;
+        out.innerHTML = `Đã tạo yêu cầu (mã máy <b>${esc(r.deviceRef)}</b>, link dùng trong 24 giờ).<br><button type="button" class="btn sm" id="vipMoveCopy">📋 Sao chép tin nhắn</button> <a class="btn sm vipb" href="https://zalo.me/0946111107" target="_blank" rel="noopener">💬 Mở Zalo thầy</a>`;
+        $("#vipMoveCopy").onclick = async () => { try { await navigator.clipboard.writeText(text); toast("Đã sao chép. Dán vào Zalo gửi thầy."); } catch { prompt("Sao chép tin nhắn này gửi thầy:", text); } };
+      } catch (e) { out.textContent = e.message; } finally { b.disabled = false; }
+    };
+    $("#vipPhone").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#vipPin").focus(); } });
     $("#vipDlg").addEventListener("submit", async e => {
       if (e.submitter?.value !== "ok") return; e.preventDefault();
       const phone = $("#vipPhone").value.trim(), pin = $("#vipPin").value.trim(), msg = $("#vipMsg"), btn = $("#vipOk");
@@ -217,7 +229,7 @@
         await vipCheck(r.token);
         try { sessionStorage.setItem("lhm-online-vip-token", r.token); if ($("#vipRemember").checked) localStorage.setItem(VIP_SESSION, JSON.stringify({ token: r.token, expires: vipState.expires })); } catch {}
         $("#vipDlg").close(); syncUnlock(); toast("Đã đăng nhập VIP: xem được lời giải."); route();
-      } catch (err) { msg.textContent = err.status === 404 ? "Máy chủ chưa hỗ trợ PIN. Liên hệ thầy." : err.message; }
+      } catch (err) { msg.textContent = err.status === 404 ? "Máy chủ chưa hỗ trợ PIN. Liên hệ thầy." : err.message; $("#vipMove").hidden = err.status !== 403; }
       finally { btn.disabled = false; }
     });
     $("#unlockDlg").addEventListener("submit", async e => {
