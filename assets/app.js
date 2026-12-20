@@ -495,7 +495,10 @@
     dec: s => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))) };
   const defTitle = f => f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter) + " – " + f.title;
   // Link ngắn: <mã đề>-<phút>-<e|p>[-<câu base36, cách nhau dấu chấm>][~<tên đề base64>]; vẫn đọc được link cũ (base64 JSON)
+  const slugify = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
   function parseToken(tok) {
+    tok = tok.split("/")[0]; // phần sau dấu / chỉ là tên đề cho dễ đọc
     const m = /^([0-9a-f]{6,12})-(\d{1,3})-([ep])(?:-([0-9a-z.]+))?(?:~(.+))?$/.exec(tok);
     if (!m) return JSON.parse(b64.dec(tok));
     return { f: m[1], m: Math.max(1, Math.min(180, +m[2])), r: m[3], q: m[4] ? m[4].split(".").map(x => parseInt(x, 36)) : 0, t: m[5] ? b64.dec(m[5]) : "" };
@@ -519,11 +522,15 @@
       const t = String(fd.get("t")).slice(0, 120).trim();
       const token = [f.id, m, fd.get("r"), qs.length === n ? "" : qs.map(x => x.toString(36)).join(".")].join("-").replace(/-$/, "")
         + (t && t !== defTitle(f) ? "~" + b64.enc(t) : "");
-      const url = location.origin + location.pathname + "#/thi/" + token;
-      if (!assign) { d.close(); location.hash = "#/thi/" + token; return; }
-      d.querySelector("form").innerHTML = `<h3>Link giao đề</h3><p class="muted">${qs.length} câu · ${m} phút. Gửi link này cho học sinh qua Zalo.</p>
-        <textarea readonly rows="3">${esc(url)}</textarea><div class="row end"><button value="cancel" class="btn">Đóng</button><button type="button" class="btn primary" id="cp">Sao chép link</button></div>`;
-      d.querySelector("#cp").onclick = async () => { try { await navigator.clipboard.writeText(url); toast("Đã sao chép link."); } catch { d.querySelector("textarea").select(); } };
+      const title = t || defTitle(f);
+      const url = location.origin + location.pathname + "#/thi/" + token + "/" + slugify(title);
+      if (!assign) { d.close(); location.hash = "#/thi/" + token + "/" + slugify(title); return; }
+      const msg = `📘 ${title}\n${qs.length} câu · ${m} phút\n👉 ${url}`;
+      d.querySelector("form").innerHTML = `<h3>Link giao đề</h3><p class="muted">${qs.length} câu · ${m} phút. Gửi nội dung này cho học sinh qua Zalo.</p>
+        <textarea readonly rows="5">${esc(msg)}</textarea><div class="row end"><button value="cancel" class="btn">Đóng</button><button type="button" class="btn sm" id="cpl">Chỉ chép link</button><button type="button" class="btn primary" id="cp">Sao chép tên đề + link</button></div>`;
+      const copy = async (txt, ok) => { try { await navigator.clipboard.writeText(txt); toast(ok); } catch { d.querySelector("textarea").select(); } };
+      d.querySelector("#cp").onclick = () => copy(msg, "Đã sao chép tên đề và link.");
+      d.querySelector("#cpl").onclick = () => copy(url, "Đã sao chép link.");
     });
   }
 
@@ -536,7 +543,7 @@
     view().innerHTML = '<p class="loading">Đang tải đề…</p>';
     const doc = await loadDoc(f);
     const qs = (cfg.q ? cfg.q.map(no => doc.qs[no - 1]) : doc.qs).filter(Boolean);
-    const KEY = "lhm-exam-" + fnv(token), saved = store.get(KEY);
+    const KEY = "lhm-exam-" + fnv(token.split("/")[0]), saved = store.get(KEY);
     const sections = ["TN", "DS", "TLN", "TL"].map(t => [t, qs.filter(q => q.type === t)]).filter(([, a]) => a.length);
     const intro = () => {
       view().innerHTML = `<section class="examIntro"><p class="eyebrow">${esc(f.subject + " · " + f.grade)}</p><h1>${esc(cfg.t)}</h1>
