@@ -250,7 +250,9 @@
         const o = opt(s, p); if (o) p = o[1]; const g = group(s, p);
         if (g) { const url = ctx.resolveImg ? ctx.resolveImg(g[0].trim()) : g[0].trim();
           const w = o && /width\s*=\s*([\d.]+)\s*\\(linewidth|textwidth)/.exec(o[0]);
-          out += url ? `<img class="fig" loading="lazy" src="${esc(url)}" alt=""${w ? ` style="width:${Math.min(100, Math.round(+w[1] * 100))}%"` : ""}>` : `<span class="missing">[thiếu hình]</span>`; }
+          const wc = !w && o && /width\s*=\s*([\d.]+)\s*(cm|mm)/.exec(o[0]);
+          const st = w ? ` style="width:${Math.min(100, Math.round(+w[1] * 100))}%"` : wc ? ` style="width:${(+wc[1] * (wc[2] === "mm" ? 0.125 : 1.25)).toFixed(2)}cm;max-width:100%"` : "";
+          out += url ? `<img class="fig" loading="lazy" src="${esc(url)}" alt=""${st}>` : `<span class="missing">[thiếu hình]</span>`; }
         i = g ? g[1] : p; continue;
       }
       if (name === "immini" || name === "haicotchay" || name === "kienthuccot") {
