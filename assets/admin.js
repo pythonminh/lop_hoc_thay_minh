@@ -35,9 +35,84 @@
     await writeFile("manifest.json", JSON.stringify(m), msha, "Cập nhật manifest: " + path);
   }
 
+  /* ---------- đăng nhập ADMIN ---------- */
+  const AUTH_FILE = "data/admin.json", AUTH_SES = "lhm-admin-session";
+  const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  async function pbkdf2(pw, saltHex, iter) {
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+    const salt = new Uint8Array(saltHex.match(/../g).map(h => parseInt(h, 16)));
+    return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: iter }, key, 256));
+  }
+  async function loadAuth() {
+    try { const r = await fetch(AUTH_FILE + "?t=" + Date.now(), { cache: "no-store" }); return r.ok ? await r.json() : null; } catch { return null; }
+  }
+  const sesGet = () => { try { return sessionStorage.getItem(AUTH_SES) || localStorage.getItem(AUTH_SES) || ""; } catch { return ""; } };
+  async function makeAuth(pw) {
+    const salt = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 300000;
+    return { v: 1, salt, iter, hash: await pbkdf2(pw, salt, iter) };
+  }
+  async function saveAuth(auth) {
+    let oldSha; try { oldSha = (await readFile(AUTH_FILE)).sha; } catch {}
+    await writeFile(AUTH_FILE, JSON.stringify(auth, null, 2) + "\n", oldSha, "Đặt mật khẩu ADMIN");
+  }
+  function logout() { try { sessionStorage.removeItem(AUTH_SES); localStorage.removeItem(AUTH_SES); } catch {} A.toast("Đã đăng xuất ADMIN."); gate(); }
+
+  async function gate() {
+    A.view().innerHTML = `<p class="muted">Đang kiểm tra…</p>`;
+    const auth = await loadAuth();
+    if (auth && sesGet() === auth.hash) return page(auth);
+    if (!auth) return setup();
+    A.view().innerHTML = `<h1 class="pageT">Đăng nhập ADMIN</h1>
+      <form class="card" id="lgF" style="max-width:420px">
+        <label>Mật khẩu ADMIN<input id="lgPw" type="password" autocomplete="current-password" required autofocus></label>
+        <label style="flex-direction:row;align-items:center;font-weight:400"><input type="checkbox" id="lgKeep"> Duy trì đăng nhập trên máy này</label>
+        <div class="row"><button class="btn primary">Đăng nhập</button><span class="muted sm" id="lgSt"></span></div></form>`;
+    document.getElementById("lgF").onsubmit = async e => {
+      e.preventDefault(); const st = document.getElementById("lgSt"); st.textContent = "Đang kiểm tra…";
+      if (await pbkdf2(lgPw.value, auth.salt, auth.iter) !== auth.hash) { st.textContent = "Sai mật khẩu."; lgPw.select(); return; }
+      try { sessionStorage.setItem(AUTH_SES, auth.hash); if (lgKeep.checked) localStorage.setItem(AUTH_SES, auth.hash); } catch {}
+      A.toast("Đã đăng nhập ADMIN."); page(auth);
+    };
+  }
+
+  function setup() {
+    A.view().innerHTML = `<h1 class="pageT">Tạo mật khẩu ADMIN (lần đầu)</h1>
+      <form class="card" id="suF" style="max-width:460px">
+        <p class="muted sm">Chưa có mật khẩu ADMIN. Nhập token GitHub (quyền Contents: Read and write cho repo <b>${A.esc(A.REPO)}</b>) và mật khẩu mới. Mật khẩu chỉ được lưu dạng mã băm trong <code>${AUTH_FILE}</code>.</p>
+        <label>Token GitHub<input id="suGh" type="password" autocomplete="off" value="${A.esc(get(K.gh))}" required></label>
+        <label>Mật khẩu mới (ít nhất 8 kí tự)<input id="suPw" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Nhập lại mật khẩu<input id="suPw2" type="password" autocomplete="new-password" required></label>
+        <div class="row"><button class="btn primary">Tạo mật khẩu</button><span class="muted sm" id="suSt"></span></div></form>`;
+    document.getElementById("suF").onsubmit = async e => {
+      e.preventDefault(); const st = document.getElementById("suSt");
+      if (suPw.value !== suPw2.value) { st.textContent = "Hai mật khẩu không khớp."; return; }
+      st.textContent = "Đang lưu…";
+      try {
+        set(K.gh, suGh.value.trim());
+        const auth = await makeAuth(suPw.value); await saveAuth(auth);
+        try { sessionStorage.setItem(AUTH_SES, auth.hash); } catch {}
+        A.toast("Đã tạo mật khẩu ADMIN."); page(auth);
+      } catch (err) { st.textContent = err.message; }
+    };
+  }
+
+  async function changePw() {
+    const auth = await loadAuth();
+    const old = prompt("Mật khẩu ADMIN hiện tại:"); if (old == null) return;
+    if (await pbkdf2(old, auth.salt, auth.iter) !== auth.hash) return alert("Sai mật khẩu hiện tại.");
+    const pw = prompt("Mật khẩu mới (ít nhất 8 kí tự):"); if (!pw) return;
+    if (pw.length < 8) return alert("Mật khẩu quá ngắn.");
+    if (prompt("Nhập lại mật khẩu mới:") !== pw) return alert("Hai mật khẩu không khớp.");
+    try {
+      const n = await makeAuth(pw); await saveAuth(n);
+      try { sessionStorage.setItem(AUTH_SES, n.hash); if (localStorage.getItem(AUTH_SES)) localStorage.setItem(AUTH_SES, n.hash); } catch {}
+      A.toast("Đã đổi mật khẩu (web cập nhật sau khoảng 1 phút).");
+    } catch (e) { alert(e.message); }
+  }
+
   function page() {
     const files = [...A.S.manifest.files].sort((a, b) => a.path.localeCompare(b.path, "vi"));
-    A.view().innerHTML = `<h1 class="pageT">Giáo viên · Soạn và sửa đề</h1>
+    A.view().innerHTML = `<h1 class="pageT">Giáo viên · Soạn và sửa đề <span class="row" style="display:inline-flex;gap:6px;vertical-align:middle"><button class="btn" id="aPw">🔑 Đổi mật khẩu</button><button class="btn" id="aOut">Đăng xuất</button></span></h1>
       <details class="adm-set" ${get(K.gh) ? "" : "open"}><summary>⚙ Cài đặt ${get(K.gh) ? "(đã có token GitHub)" : "— cần token GitHub"}</summary>
         <p class="muted sm">Token chỉ lưu trên trình duyệt máy này. Tạo tại GitHub → Settings → Developer settings → Fine-grained tokens, chọn repo <b>${A.esc(A.REPO)}</b>, quyền <b>Contents: Read and write</b>.</p>
         <label>Token GitHub<input id="aGh" type="password" autocomplete="off" value="${A.esc(get(K.gh))}"></label>
@@ -51,6 +126,8 @@
       <div id="aEd"></div>`;
     document.getElementById("aSave").onclick = () => { set(K.gh, aGh.value.trim()); set(K.gm, aGm.value.trim()); set(K.model, aModel.value.trim()); A.toast("Đã lưu cài đặt."); page(); };
     document.getElementById("aClear").onclick = () => { set(K.gh, ""); set(K.gm, ""); A.toast("Đã xóa."); page(); };
+    document.getElementById("aPw").onclick = changePw;
+    document.getElementById("aOut").onclick = logout;
     document.getElementById("aOpen").onclick = () => openPath(aFind.value.trim());
     aFind.onkeydown = e => { if (e.key === "Enter") openPath(aFind.value.trim()); };
     document.getElementById("aNew").onclick = newFile;
@@ -214,5 +291,5 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     } catch (e) { st.textContent = ""; alert("Gemini: " + e.message); }
   }
 
-  window.LHMAdmin = { open(api) { A = api; page(); } };
+  window.LHMAdmin = { open(api) { A = api; gate(); } };
 })();
