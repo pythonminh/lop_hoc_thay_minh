@@ -577,7 +577,47 @@ Trong một chu kì có 4 lần $\left| i\right| =\dfrac{I_{0}}{\sqrt{2}}$\\
 	\loigiai{
 		Dòng điện xoay chiều có chu kì là $T=\dfrac{2\pi}{\omega}=0{,}02\text{ s.}$\\
 		
-\begin{center}\includegraphics[width=8.9cm]{images/cd7-09.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1, >=Stealth, thick, font=\small]
+	    % Các tọa độ trục nằm ngang trên và dưới
+	    \coordinate (A) at (0,0);   % -U_0
+	    \coordinate (B) at (1.5,0); % -\frac{U_0\sqrt{2}}{2}
+	    \coordinate (C) at (4,0);   % 0
+	    \coordinate (D) at (6.5,0); % \frac{U_0\sqrt{2}}{2}
+	    \coordinate (E) at (8,0);   % U_0
+	
+	    \coordinate (A2) at (0,-1);
+	    \coordinate (B2) at (1.5,-1);
+	    \coordinate (E2) at (8,-1);
+	    \coordinate (D2) at (6.5,-2);
+	
+	    % Vẽ trục nằm ngang phía trên
+	    \draw[orange] (A) -- (E);
+	
+	    % Vẽ đường đi phía dưới (đường gấp khúc)
+	    \draw[orange] (A2) -- (B2);
+	    \draw[orange] (B2) -- (8,-1) -- (8,-2) -- (D2);
+	
+	    % Các điểm nút tròn màu cam
+	    \foreach \p in {A, B, C, D, E, A2, B2, D2}
+	        \fill[orange] (\p) circle (2.5pt);
+	
+	    % Nhãn phía trên
+	    \node[above=3pt] at (A) {$-U_0$};
+	    \node[above=3pt] at (B) {$\dfrac{-U_0\sqrt{2}}{2}$};
+	    \node[above=3pt] at (C) {$0$};
+	    \node[above=3pt] at (D) {$\dfrac{U_0\sqrt{2}}{2}$};
+	    \node[above=3pt] at (E) {$U_0$};
+	
+	    % Nhãn phía dưới
+	    \node[below=3pt] at (D2) {$2$};
+	
+	    % Đường gióng nét đứt
+	    \draw[orange, dashed] (B) -- (B2) node[midway, right] {$1$};
+	    \draw[orange, dashed] (D) -- (D2);
+	
+	\end{tikzpicture}
+	\end{center}
 Trong một chu kì có 2 lần đèn tắt khi $\left| u\right| \le\dfrac{U_{0}}{\sqrt{2}}$\\
 		Tách $2016=1007.2+2\Rightarrow\Delta t=1007.T+\Delta t'$\\
 		Sử dụng trục phần bố thời gian (hoặc vòng tròn lượng giác) để xác định $\Delta t'$ (thời gian đèn tắt thêm 2 lần nữa).\\
