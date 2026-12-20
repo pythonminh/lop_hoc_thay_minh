@@ -355,6 +355,26 @@
   /* ---------- xem tệp ---------- */
   function remember(id) { const r = store.get("lhm-recent", []).filter(x => x !== id); r.unshift(id); store.set("lhm-recent", r.slice(0, 8)); }
 
+  /* ---------- xáo trộn đề: thứ tự câu trong từng phần + phương án trắc nghiệm ---------- */
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const newSeed = () => (crypto.getRandomValues(new Uint32Array(1))[0] | 1);
+  function shuf(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function mixQ(q, r) {
+    if (q.type !== "TN" || !q.options || q.options.length !== 4) return { ...q };
+    const ord = shuf([0, 1, 2, 3], r);
+    return { ...q, options: ord.map(i => q.options[i]), answer: q.answer == null ? q.answer : ord.indexOf(q.answer) };
+  }
+  function mixList(qs, seed) { if (!seed) return qs; const r = rng(seed); return shuf(qs, r).map(q => mixQ(q, r)); }
+  function mixDoc(doc, seed) {
+    if (!seed) return doc;
+    const r = rng(seed), nodes = []; let run = [];
+    const flush = () => { if (run.length) { for (const n of shuf(run, r)) nodes.push({ ...n, q: mixQ(n.q, r) }); run = []; } };
+    for (const n of doc.nodes) { if (n.t === "q" && (!run.length || run[0].q.type === n.q.type)) run.push(n); else { flush(); if (n.t === "q") run.push(n); else nodes.push(n); } }
+    flush();
+    let no = 0; for (const n of nodes) if (n.t === "q") n.q.no = ++no;
+    return { ...doc, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q) };
+  }
+
   async function pageFile(id) {
     const f = S.byId.get(id);
     if (!f) { view().innerHTML = `<p class="muted">Không tìm thấy tệp. <a href="#/">Về trang chủ</a></p>`; return; }
@@ -364,6 +384,11 @@
       `<h1 class="pageT">${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}</h1>${f.kind !== "exam" ? `<p class="sub">${esc(f.title)}</p>` : ""}<p class="loading">Đang tải câu hỏi…</p>`;
     let doc; try { doc = await loadDoc(f); } catch (e) { $(".loading").textContent = e.message; return; }
     if (location.hash.split("?")[0] !== "#/f/" + id) return;
+    if (f.kind === "exam") { // đề: mỗi lần mở (khi chưa làm dở) xáo thứ tự câu trong từng phần và phương án A–D
+      const MIX = "lhm-mix-" + f.id, busy = Object.keys(store.get("lhm-practice-" + f.id, {})).length;
+      let seed = busy ? store.get(MIX) : 0; if (!seed) { seed = newSeed(); store.set(MIX, seed); }
+      doc = mixDoc(doc, seed);
+    }
     const ctx = { tikz: [] };
     const types = [...new Set(doc.qs.map(q => q.type))].sort((a, b) => Object.keys(TYPE_NAME).indexOf(a) - Object.keys(TYPE_NAME).indexOf(b));
     const tools = doc.qs.length ? `<div class="tools">
@@ -519,7 +544,7 @@
       const r = $("#resetPractice"); if (r) r.hidden = !d;
     }
     const reset = $("#resetPractice");
-    if (reset) reset.onclick = () => { if (confirm("Làm lại bài: xóa các câu đã kiểm tra để làm lại từ đầu?")) { store.del(KEY); route(); } };
+    if (reset) reset.onclick = () => { if (confirm("Làm lại bài: xóa các câu đã kiểm tra để làm lại từ đầu (đề sẽ được xáo lại)?")) { store.del(KEY); store.del("lhm-mix-" + f.id); route(); } };
     updateProgress();
   }
 
@@ -577,15 +602,16 @@
     const doc = await loadDoc(f);
     const qs = (cfg.q ? cfg.q.map(no => doc.qs[no - 1]) : doc.qs).filter(Boolean);
     const KEY = "lhm-exam-" + fnv(token.split("/")[0]), saved = store.get(KEY);
-    const sections = ["TN", "DS", "TLN", "TL"].map(t => [t, qs.filter(q => q.type === t)]).filter(([, a]) => a.length);
+    const secs = seed => ["TN", "DS", "TLN", "TL"].map(t => [t, mixList(qs.filter(q => q.type === t), seed)]).filter(([, a]) => a.length);
+    const sections = secs(0);
     const intro = () => {
       view().innerHTML = `<section class="examIntro"><p class="eyebrow">${esc(f.subject + " · " + f.grade)}</p><h1>${esc(cfg.t)}</h1>
         <ul class="facts"><li>⏱ <b>${cfg.m} phút</b></li><li>📄 <b>${qs.length} câu</b>: ${sections.map(([t, a]) => a.length + " " + TYPE_NAME[t].toLowerCase()).join(", ")}</li><li>Hết giờ bài tự nộp.</li></ul>
         <button class="btn primary big" id="go">Bắt đầu làm bài</button></section>`;
-      $("#go").onclick = () => { store.set(KEY, { end: Date.now() + cfg.m * 60e3, a: {} }); run(); };
+      $("#go").onclick = () => { store.set(KEY, { end: Date.now() + cfg.m * 60e3, a: {}, seed: newSeed() }); run(); };
     };
     const run = () => {
-      const st = store.get(KEY); const ctx = { tikz: [] };
+      const st = store.get(KEY); const ctx = { tikz: [] }; const sections = secs(st.seed || 0);
       let no = 0, html = "";
       const renum = sections.map(([t, a]) => { const head = `<h2 class="secH">${{ TN: "Phần I. Trắc nghiệm nhiều lựa chọn", DS: "Phần II. Trắc nghiệm đúng sai", TLN: "Phần III. Trả lời ngắn", TL: "Phần IV. Tự luận" }[t]}</h2>`; return head + a.map(q => questionHTML({ ...q, no: ++no }, f, ctx, "exam", String(q.no))).join(""); });
       html = renum.join("");
@@ -623,7 +649,7 @@
       $("#submit").onclick = () => finish(false); $("#submit2").onclick = () => finish(false);
     };
     const result = () => {
-      const st = store.get(KEY), show = cfg.r === "p" || seeKey(); const ctx = { tikz: [] };
+      const st = store.get(KEY), show = cfg.r === "p" || seeKey(); const ctx = { tikz: [] }; const sections = secs(st.seed || 0);
       let got = 0, max = 0, no = 0; const rows = [];
       for (const [t, a] of sections) for (const q of a) {
         no++; const v = st.a[String(q.no)]; let pts = 0, mx = 0, ok = null;
