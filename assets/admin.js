@@ -10,13 +10,13 @@
 
   async function gh(path, opts = {}) {
     const r = await fetch(`https://api.github.com/repos/${A.REPO}/${path}`, {
-      ...opts, headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + get(K.gh), ...(opts.headers || {}) }
+      cache: "no-store", ...opts, headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + get(K.gh), ...(opts.headers || {}) }
     });
     if (!r.ok) { let m = r.status + ""; try { m += " " + (await r.json()).message; } catch {} throw Error("GitHub: " + m); }
     return r.status === 204 ? null : r.json();
   }
   const contentPath = p => "contents/" + p.split("/").map(encodeURIComponent).join("/");
-  async function readFile(p) { const d = await gh(contentPath(p) + "?ref=" + A.BRANCH); return { text: dec64(d.content), sha: d.sha }; }
+  async function readFile(p) { const d = await gh(contentPath(p) + "?ref=" + A.BRANCH + "&t=" + Date.now()); return { text: dec64(d.content), sha: d.sha }; }
   async function writeFile(p, text, oldSha, msg, raw64) {
     return gh(contentPath(p), { method: "PUT", body: JSON.stringify({ message: msg, content: raw64 || enc64(text), branch: A.BRANCH, ...(oldSha ? { sha: oldSha } : {}) }) });
   }
@@ -530,12 +530,18 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
   async function saveQuestion(path, oldSrc, newSrc) {
     if (!get(K.gh)) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
     if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
-    const { text, sha } = await readFile(path);
-    const i = text.indexOf(oldSrc);
-    if (i < 0 || text.indexOf(oldSrc, i + 1) >= 0) throw Error("Tệp trên web đã thay đổi. Tải lại trang rồi sửa lại.");
-    const out = text.slice(0, i) + newSrc + text.slice(i + oldSrc.length);
-    await writeFile(path, out, sha, "Sửa câu trong " + path);
-    try { await updateManifest(path, out); } catch (e) { console.warn(e); }
+    let out;
+    for (let k = 0; ; k++) {
+      const { text, sha } = await readFile(path);
+      const i = text.indexOf(oldSrc);
+      if (i < 0 || text.indexOf(oldSrc, i + 1) >= 0) throw Error("Tệp trên web đã thay đổi. Tải lại trang rồi sửa lại.");
+      out = text.slice(0, i) + newSrc + text.slice(i + oldSrc.length);
+      try { await writeFile(path, out, sha, "Sửa câu trong " + path); break; }
+      catch (e) { if (k < 2 && /GitHub: (409|422)/.test(e.message)) { await new Promise(r => setTimeout(r, 1500)); continue; } throw e; }
+    }
+    for (let k = 0; k < 3; k++) {
+      try { await updateManifest(path, out); break; } catch (e) { console.warn(e); await new Promise(r => setTimeout(r, 1500)); }
+    }
     return out;
   }
   // nhập khóa Gemini ngay trong khung sửa câu; mã hóa bằng mật khẩu ADMIN rồi lưu cho mọi máy
