@@ -1,0 +1,309 @@
+/* latex.js — đọc tệp LaTeX của ngân hàng đề và chuyển thành HTML (công thức để MathJax vẽ). */
+(function (global) {
+  "use strict";
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* ---------- tiện ích đọc ---------- */
+  function stripComments(s) {
+    let out = "", i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (c === "\\") { out += s.substr(i, 2); i += 2; continue; }
+      if (c === "%") { const j = s.indexOf("\n", i); if (j < 0) break; i = j; /* giữ xuống dòng */ 
+        // nối dòng: "%\n" trong LaTeX nuốt cả xuống dòng
+        i++; while (s[i] === " " || s[i] === "\t") i++; continue; }
+      out += c; i++;
+    }
+    return out;
+  }
+  function skipWs(s, i) { while (i < s.length && /\s/.test(s[i])) i++; return i; }
+  // đọc nhóm {...} bắt đầu tại s[i] (bỏ khoảng trắng trước). Trả [nội dung, vị trí sau '}'] hoặc null.
+  function group(s, i, open = "{", close = "}") {
+    const j = skipWs(s, i);
+    if (s[j] !== open) return null;
+    let d = 0;
+    for (let k = j; k < s.length; k++) {
+      const c = s[k];
+      if (c === "\\") { k++; continue; }
+      if (c === open) d++;
+      else if (c === close && --d === 0) return [s.slice(j + 1, k), k + 1];
+    }
+    return [s.slice(j + 1), s.length];
+  }
+  const opt = (s, i) => { const j = skipWs(s, i); return s[j] === "[" ? group(s, j, "[", "]") : null; };
+  // tìm \end{env} khớp với \begin{env} (có lồng)
+  function findEnd(s, i, env) {
+    const b = "\\begin{" + env + "}", e = "\\end{" + env + "}";
+    let d = 1, k = i;
+    while (k < s.length) {
+      const nb = s.indexOf(b, k), ne = s.indexOf(e, k);
+      if (ne < 0) return [s.length, s.length];
+      if (nb >= 0 && nb < ne) { d++; k = nb + b.length; continue; }
+      if (--d === 0) return [ne, ne + e.length];
+      k = ne + e.length;
+    }
+    return [s.length, s.length];
+  }
+  // tìm lệnh \name ở cấp ngoài cùng (không nằm trong {...})
+  function findTop(s, names, from = 0) {
+    let d = 0;
+    for (let k = from; k < s.length; k++) {
+      const c = s[k];
+      if (c === "{") d++;
+      else if (c === "}") d--;
+      else if (c === "\\") {
+        if (d === 0) {
+          const m = /^\\([a-zA-Z]+)/.exec(s.slice(k, k + 30));
+          if (m && names.includes(m[1])) return { i: k, name: m[1], end: k + m[0].length };
+        }
+        k++;
+      }
+    }
+    return null;
+  }
+
+  /* ---------- câu hỏi ---------- */
+  const LEVEL_RE = /\b(NB|TH|VDC|VD)\b/;
+  function parseQuestion(raw, env) {
+    const meta = {};
+    const tag = /^\s*%\s*\[([^\]]*)\]/.exec(raw);
+    if (tag) { const l = LEVEL_RE.exec(tag[1]); if (l) meta.level = l[1]; }
+    const lv = /%\s*Mức:\s*(NB|TH|VDC|VD)/.exec(raw); if (!meta.level && lv) meta.level = lv[1];
+    const idm = /%\s*ID:\s*(\S+)/.exec(raw); if (idm) meta.qid = idm[1];
+    let s = stripComments(raw);
+    const db = findTop(s, ["dangbt"]);
+    if (db) { const g = group(s, db.end); if (g) { meta.dang = g[0].trim(); s = s.slice(0, db.i) + s.slice(g[1]); } }
+    const q = { env, ...meta, type: "TL", stem: "", options: [], answer: null, solution: "" };
+    const first = findTop(s, ["choiceTF", "choice", "shortans", "loigiai"]);
+    q.stem = (first ? s.slice(0, first.i) : s).trim();
+    let k = first ? first.i : s.length;
+    const read = (name, n) => {
+      const f = findTop(s, [name], k); if (!f) return null;
+      let p = f.end; const o = opt(s, p); if (o) p = o[1];
+      const args = [];
+      for (let a = 0; a < n; a++) { const g = group(s, p); if (!g) break; args.push(g[0]); p = g[1]; }
+      return { args, end: p, opt: o && o[0] };
+    };
+    const tf = read("choiceTF", 4), ch = tf ? null : read("choice", 4);
+    const c = tf || ch;
+    if (c && c.args.length >= 2) {
+      q.type = tf ? "DS" : "TN";
+      q.options = c.args.map(a => ({ text: a.replace(/\\True\b\s*/g, "").trim(), ok: /\\True\b/.test(a) }));
+      if (q.type === "TN") { const i = q.options.findIndex(o => o.ok); q.answer = i >= 0 ? i : null; }
+      else q.answer = q.options.map(o => o.ok);
+    }
+    const sa = read("shortans", 1);
+    if (sa && sa.args.length && q.type === "TL") { q.type = "TLN"; q.answer = sa.args[0].replace(/\$/g, "").trim(); }
+    const lg = read("loigiai", 1);
+    if (lg && lg.args.length) q.solution = lg.args[0].trim();
+    return q;
+  }
+
+  /* ---------- tài liệu ---------- */
+  const HEADS = ["section", "subsection", "subsubsection", "paragraph"];
+  function parseDoc(text) {
+    const nodes = [];
+    let i = 0, buf = "";
+    const flush = () => { if (buf.trim()) nodes.push({ t: "text", src: buf }); buf = ""; };
+    const re = /\\(section|subsection|subsubsection|paragraph)\*?\s*(?=[\[{])|\\begin\{(ex|bt)\}/g;
+    let m;
+    while ((m = re.exec(text))) {
+      // bỏ qua nếu nằm sau dấu % trên cùng dòng
+      const ls = text.lastIndexOf("\n", m.index) + 1, line = text.slice(ls, m.index);
+      if (/(^|[^\\])%/.test(line)) continue;
+      buf += text.slice(i, m.index);
+      if (m[2]) {
+        const [e, after] = findEnd(text, m.index + m[0].length, m[2]);
+        flush();
+        nodes.push({ t: "q", q: parseQuestion(text.slice(m.index + m[0].length, e), m[2]) });
+        i = after; re.lastIndex = after;
+      } else {
+        let p = m.index + m[0].length; const o = opt(text, p); if (o) p = o[1];
+        const g = group(text, p);
+        flush();
+        if (g) { nodes.push({ t: "h", level: HEADS.indexOf(m[1]) + 1, src: g[0] }); i = g[1]; re.lastIndex = g[1]; }
+        else i = p;
+      }
+    }
+    buf += text.slice(i); flush();
+    let n = 0; for (const x of nodes) if (x.t === "q") x.q.no = ++n;
+    return nodes;
+  }
+
+  /* ---------- chữ LaTeX -> HTML ---------- */
+  const BOXES = { kienthuc: "Kiến thức", phuongphap: "Phương pháp", vidumau: "Ví dụ mẫu", emcobiet: "Em có biết",
+    emdahoc: "Em đã học", emcothe: "Em có thể", hoatdong: "Hoạt động", dang: "Dạng", vd: "Ví dụ", chuy: "Chú ý" };
+  const MATH_ENVS = { "equation": 0, "equation*": 0, "align": 1, "align*": 1, "aligned": 1, "eqnarray": 2, "eqnarray*": 2,
+    "gather": 0, "gather*": 0, "gathered": 0, "multline*": 0, "cases": 3, "array": 3, "matrix": 3, "pmatrix": 3 };
+  const IGNORE = new Set(("centering noindent medskip smallskip bigskip newpage clearpage pagebreak hfill vfill hrule " +
+    "small footnotesize scriptsize tiny large Large LARGE huge normalsize bfseries itshape normalfont ttfamily " +
+    "selectfont protect relax displaystyle raggedright raggedleft tableofcontents maketitle anloigiai hienthiloigiai " +
+    "hline toprule midrule bottomrule allowbreak linebreak nobreak indent onehalfspacing").split(" "));
+  // lệnh bỏ hẳn: số nhóm {..} cần nuốt (kèm các [..])
+  const DROP = { label: 1, ref: 1, eqref: 1, cite: 1, vspace: 1, hspace: 1, setcounter: 2, addtocounter: 2, input: 1, include: 1,
+    Opensolutionfile: 1, Closesolutionfile: 1, color: 1, definecolor: 3, setlength: 2, pagestyle: 1, thispagestyle: 1,
+    usetikzlibrary: 1, newcommand: 2, renewcommand: 2, providecommand: 2, phantom: 1, hphantom: 1, vphantom: 1, def: 0,
+    documentclass: 1, usepackage: 1, geometry: 1, graphicspath: 1, tikzset: 1, pgfplotsset: 1, newenvironment: 3 };
+  const WRAP = { textbf: "b", indam: "b", textit: "i", emph: "i", textsl: "i", underline: "u", uline: "u", texttt: "code", textsc: "span", textrm: "span", textsf: "span", mbox: "span", text: "span", textup: "span", textnormal: "span", fbox: "span", boxed: "span" };
+  const SYMBOLS = { "ldots": "…", "dots": "…", "textellipsis": "…", "LaTeX": "LaTeX", "TeX": "TeX", "S": "§", "copyright": "©",
+    "textdegree": "°", "degree": "°", "quad": "\u2003", "qquad": "\u2003\u2003", "textendash": "–", "textemdash": "—",
+    "textbullet": "•", "times": "×", "checkmark": "✓", "ding": "" };
+
+  function render(src, ctx = {}) {
+    ctx.tikz = ctx.tikz || [];
+    return paragraphs(inline(stripComments(src), ctx));
+  }
+  function paragraphs(html) {
+    const parts = html.split(/\n[ \t]*\n+|<!--par-->/).map(x => x.trim()).filter(Boolean);
+    if (parts.length <= 1) return parts[0] || "";
+    return parts.map(p => /^<(div|ol|ul|table|figure|h\d|p)\b/.test(p) ? p : "<p>" + p + "</p>").join("");
+  }
+  function mathSpan(tex, display) {
+    const t = tex.trim(); if (!t) return "";
+    return display ? `<div class="mx">\\[${esc(t)}\\]</div>` : `<span class="mx">\\(${esc(t)}\\)</span>`;
+  }
+
+  function inline(s, ctx) {
+    let out = "", i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      // ---- công thức
+      if (c === "$") {
+        const dbl = s[i + 1] === "$", d = dbl ? "$$" : "$";
+        let j = i + d.length;
+        while (j < s.length) { if (s[j] === "\\") { j += 2; continue; } if (s.startsWith(d, j)) break; j++; }
+        out += mathSpan(s.slice(i + d.length, j), dbl); i = j + d.length; continue;
+      }
+      if (c === "\\" && (s[i + 1] === "[" || s[i + 1] === "(")) {
+        const close = s[i + 1] === "[" ? "\\]" : "\\)", j = s.indexOf(close, i + 2);
+        const e = j < 0 ? s.length : j;
+        out += mathSpan(s.slice(i + 2, e), s[i + 1] === "["); i = e + 2; continue;
+      }
+      if (c === "~") { out += "&nbsp;"; i++; continue; }
+      if (c === "{" ) { const g = group(s, i); out += inline(g[0], ctx); i = g[1]; continue; }
+      if (c === "}") { i++; continue; }
+      if (c === "&") { out += " "; i++; continue; }
+      if (c === "`" && s[i + 1] === "`") { out += "“"; i += 2; continue; }
+      if (c === "'" && s[i + 1] === "'") { out += "”"; i += 2; continue; }
+      if (c === "-" && s.startsWith("---", i)) { out += "—"; i += 3; continue; }
+      if (c === "-" && s[i + 1] === "-") { out += "–"; i += 2; continue; }
+      if (c !== "\\") { out += esc(c); i++; continue; }
+      // ---- lệnh
+      const nx = s[i + 1];
+      if (nx === "\\") { i += 2; const o = opt(s, i); if (o) i = o[1]; out += "<br>"; continue; }
+      if (nx && /[%&#_${}]/.test(nx)) { out += esc(nx); i += 2; continue; }
+      if (nx === "," || nx === ";" || nx === ":" || nx === " " || nx === "!") { out += nx === "!" ? "" : " "; i += 2; continue; }
+      const m = /^\\([a-zA-Z]+)\*?/.exec(s.slice(i, i + 40));
+      if (!m) { i++; continue; }
+      const name = m[1]; let p = i + m[0].length;
+      if (name === "begin") {
+        const g = group(s, p); if (!g) { i = p; continue; }
+        const env = g[0].trim(); p = g[1];
+        if (BOXES[env] !== undefined && !(env in MATH_ENVS)) {
+          let title = BOXES[env]; const a = env === "hoatdong" ? group(s, p) : null; if (a) p = a[1];
+          out += `<div class="box-h">${esc(title)}${a && a[0].trim() ? ": " + inline(a[0], ctx) : ""}</div>`; i = p; continue;
+        }
+        const [e, after] = findEnd(s, p, env);
+        out += environment(env, s.slice(p, e), ctx); i = after; continue;
+      }
+      if (name === "end") { const g = group(s, p); i = g ? g[1] : p; continue; }
+      if (name === "item") { const o = opt(s, p); out += `<!--item${o ? ":" + esc(o[0]) : ""}-->`; i = o ? o[1] : p; continue; }
+      if (name === "par" || name === "newline") { out += name === "par" ? "<!--par-->" : "<br>"; i = p; continue; }
+      if (IGNORE.has(name)) { i = p; continue; }
+      if (name === "def") { const d = /^\\[a-zA-Z@]+(#\d)*/.exec(s.slice(p).trimStart()); if (d) { p = skipWs(s, p) + d[0].length; const g = group(s, p); if (g) p = g[1]; } i = p; continue; }
+      if (name in DROP) { let n = DROP[name]; for (;;) { const j = skipWs(s, p); const g = s[j] === "[" ? group(s, j, "[", "]") : s[j] === "{" && n > 0 ? group(s, j) : null; if (!g) break; p = g[1]; if (s[j] === "{") n--; } i = p; continue; }
+      if (name in SYMBOLS) { out += SYMBOLS[name]; i = p; if (s[i] === "{" && s[i + 1] === "}") i += 2; continue; }
+      if (WRAP[name]) { const g = group(s, p); if (!g) { i = p; continue; } const t = WRAP[name]; out += `<${t}${t === "span" ? ' class="' + name + '"' : ""}>${inline(g[0], ctx)}</${t}>`; i = g[1]; continue; }
+      if (name === "textcolor") { const a = group(s, p), b = a && group(s, a[1]); out += b ? inline(b[0], ctx) : ""; i = b ? b[1] : p; continue; }
+      if (name === "dangbt") { const g = group(s, p); if (g) out += `<div class="dang">${inline(g[0], ctx)}</div>`; i = g ? g[1] : p; continue; }
+      if (name === "nguon") { const g = group(s, p); i = g ? g[1] : p; continue; }
+      if (name === "chuy" || name === "luuy" || name === "ghichu" || name === "vidu") {
+        const g = group(s, p); const lab = { chuy: "", luuy: "Lưu ý. ", ghichu: "Ghi chú. ", vidu: "Ví dụ. " }[name];
+        out += `<div class="note">${lab ? "<b>" + lab + "</b>" : ""}${g ? inline(g[0], ctx) : ""}</div>`; i = g ? g[1] : p; continue;
+      }
+      if (name === "footnote") { const g = group(s, p); out += g ? ` <small>(${inline(g[0], ctx)})</small>` : ""; i = g ? g[1] : p; continue; }
+      if (name === "url") { const g = group(s, p); if (g) out += `<a href="${esc(g[0])}" target="_blank" rel="noopener">${esc(g[0])}</a>`; i = g ? g[1] : p; continue; }
+      if (name === "href") { const a = group(s, p), b = a && group(s, a[1]); if (b) out += `<a href="${esc(a[0])}" target="_blank" rel="noopener">${inline(b[0], ctx)}</a>`; i = b ? b[1] : p; continue; }
+      if (name === "includegraphics") {
+        const o = opt(s, p); if (o) p = o[1]; const g = group(s, p);
+        if (g) { const url = ctx.resolveImg ? ctx.resolveImg(g[0].trim()) : g[0].trim();
+          const w = o && /width\s*=\s*([\d.]+)\s*\\(linewidth|textwidth)/.exec(o[0]);
+          out += url ? `<img class="fig" loading="lazy" src="${esc(url)}" alt=""${w ? ` style="width:${Math.min(100, Math.round(+w[1] * 100))}%"` : ""}>` : `<span class="missing">[thiếu hình]</span>`; }
+        i = g ? g[1] : p; continue;
+      }
+      if (name === "immini" || name === "haicotchay" || name === "kienthuccot") {
+        const o = opt(s, p); if (o) p = o[1]; const a = group(s, p), b = a && group(s, a[1]);
+        if (b) out += `<div class="cols"><div class="col-t">${paragraphs(inline(a[0], ctx))}</div><div class="col-f">${paragraphs(inline(b[0], ctx))}</div></div>`;
+        i = b ? b[1] : p; continue;
+      }
+      if (name === "resizebox" || name === "scalebox" || name === "adjustbox") {
+        const n = name === "resizebox" ? 2 : 1; for (let k = 0; k < n; k++) { const g = group(s, p); if (g) p = g[1]; }
+        const o = opt(s, p); if (o) p = o[1]; const g = group(s, p); if (g) { out += inline(g[0], ctx); p = g[1]; } i = p; continue;
+      }
+      if (name === "captionof" || name === "caption") { const a = group(s, p); let pp = a ? a[1] : p; let txt = a ? a[0] : ""; if (name === "captionof") { const b = group(s, pp); if (b) { txt = b[0]; pp = b[1]; } } out += `<div class="caption">${inline(txt, ctx)}</div>`; i = pp; continue; }
+      if (HEADS.includes(name)) { const o = opt(s, p); if (o) p = o[1]; const g = group(s, p); if (g) out += `<h4>${inline(g[0], ctx)}</h4>`; i = g ? g[1] : p; continue; }
+      if (name === "True") { i = p; continue; }
+      // lệnh lạ: giữ nội dung đối số
+      const o = opt(s, p); if (o) p = o[1];
+      const g = group(s, p);
+      if (g) { out += inline(g[0], ctx); i = g[1]; } else i = p;
+    }
+    return out;
+  }
+
+  function lists(html, ordered, abc) {
+    const items = html.split(/<!--item(?::([^>]*))?-->/);
+    let head = items.shift(); let li = "";
+    for (let k = 0; k < items.length; k += 2) {
+      const lab = items[k], body = paragraphs(items[k + 1] || "");
+      li += `<li${lab ? ` data-l="${lab}" class="lab"` : ""}>${body}</li>`;
+    }
+    const tag = ordered ? "ol" : "ul";
+    return (head.trim() ? head : "") + `<${tag}${abc ? ' class="abc"' : ""}>${li}</${tag}>`;
+  }
+
+  function environment(env, body, ctx) {
+    const base = env.replace(/\*$/, "");
+    if (env in MATH_ENVS) {
+      let t = body;
+      const k = MATH_ENVS[env];
+      if (k === 2) t = t.replace(/&\s*=\s*&/g, "&=").replace(/&([^&\\]*)&/g, "&$1");
+      if (k === 3) return mathSpan(`\\begin{${env}}${body}\\end{${env}}`, true);
+      if (k === 1 || k === 2) t = `\\begin{aligned}${t.replace(/\\(label|nonumber|notag)(\{[^}]*\})?/g, "")}\\end{aligned}`;
+      if (k === 0 && /\\\\/.test(t)) t = `\\begin{gathered}${t}\\end{gathered}`;
+      return mathSpan(t, true);
+    }
+    switch (base) {
+      case "itemize": return lists(inline(body.replace(/^\s*\[[^\]]*\]/, ""), ctx), false);
+      case "enumerate": { const o = /^\s*\[([^\]]*)\]/.exec(body); const abc = o && /a|label\s*=\s*\\?\(?\\?alph|\\alph/.test(o[1]);
+        return lists(inline(body.replace(/^\s*\[[^\]]*\]/, ""), ctx), true, abc); }
+      case "itemchoice": case "enumEX": return lists(inline(body.replace(/^\s*(\{\d+\}|\[[^\]]*\])/, ""), ctx), true, true);
+      case "center": case "flushleft": case "flushright": case "figure": case "wrapfigure": case "quote": case "quotation":
+        return `<div class="${base === "center" || base === "figure" ? "center" : "blk"}">${paragraphs(inline(body.replace(/^\s*(\[[^\]]*\])?(\{[^}]*\}){0,2}/, base === "wrapfigure" ? "" : "$1"), ctx))}</div>`;
+      case "minipage": { let b = body; const o = /^\s*\[[^\]]*\]/.exec(b); if (o) b = b.slice(o[0].length); const g = group(b, 0);
+        let w = 100; if (g) { const m = /([\d.]+)\s*\\(linewidth|textwidth)/.exec(g[0]); if (m) w = Math.round(+m[1] * 100); b = b.slice(g[1]); }
+        return `<div class="mini" style="width:${Math.min(100, w)}%">${paragraphs(inline(b, ctx))}</div>`; }
+      case "multicols": { const g = group(body, 0); return `<div class="multi">${paragraphs(inline(g ? body.slice(g[1]) : body, ctx))}</div>`; }
+      case "tabular": case "tabularx": case "longtable": case "array": {
+        let b = body; if (base === "tabularx") { const g = group(b, 0); if (g) b = b.slice(g[1]); }
+        const spec = group(b, 0); if (spec) b = b.slice(spec[1]);
+        const rows = b.split(/\\\\(?:\[[^\]]*\])?/).map(r => r.replace(/\\(hline|cline\{[^}]*\}|toprule|midrule|bottomrule)/g, "").trim()).filter(r => r);
+        const cells = r => { const out = []; let d = 0, cur = ""; for (let k = 0; k < r.length; k++) { const ch = r[k]; if (ch === "\\") { cur += r.substr(k, 2); k++; continue; } if (ch === "{") d++; if (ch === "}") d--; if (ch === "$") { const j = r.indexOf("$", k + 1); if (j > 0) { cur += r.slice(k, j + 1); k = j; continue; } } if (ch === "&" && d === 0) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out; };
+        return `<div class="tblwrap"><table>${rows.map(r => "<tr>" + cells(r).map(c => {
+          const mc = /^\s*\\multicolumn\s*\{(\d+)\}\s*\{[^}]*\}\s*\{([\s\S]*)\}\s*$/.exec(c);
+          return mc ? `<td colspan="${mc[1]}">${inline(mc[2], ctx)}</td>` : `<td>${inline(c, ctx)}</td>`; }).join("") + "</tr>").join("")}</table></div>`;
+      }
+      case "tikzpicture": case "circuitikz": {
+        const src = `\\begin{${env}}${body}\\end{${env}}`;
+        ctx.tikz.push(src);
+        return `<figure class="tikz" data-k="${ctx.tikz.length - 1}"><span class="spin">Đang vẽ hình…</span></figure>`;
+      }
+      case "scope": case "axis": return "";
+      case "verbatim": case "lstlisting": return `<pre>${esc(body)}</pre>`;
+      default: return paragraphs(inline(body, ctx));
+    }
+  }
+
+  global.LX = { parseDoc, parseQuestion, render, stripComments, esc };
+})(window);
