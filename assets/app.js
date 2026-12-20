@@ -238,7 +238,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=14"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=15"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -776,8 +776,9 @@
     const box = document.createElement("div"); box.className = "qeditor";
     box.innerHTML = `<div class="row wrap aiBar"><b class="sm">AI:</b><button type="button" class="btn sm" data-ai="dapan">✅ Tạo đáp án</button><button type="button" class="btn sm" data-ai="loigiai">📝 Tạo lời giải</button><button type="button" class="btn sm" data-ai="tuongtu">🔁 Câu tương tự</button><button type="button" class="btn sm" data-ai="doiso">🔢 Đổi số &amp; giải lại</button><button type="button" class="btn sm" data-a="img">🖼 Hình</button><button type="button" class="btn sm ghost" data-a="undo" hidden>↶ Hoàn tác</button><span class="sm aiSt"></span></div>
       <div class="imgPanel" hidden>
-        <div class="row wrap"><button type="button" class="btn sm" data-g="diagram">📐 Vẽ sơ đồ (AI)</button><button type="button" class="btn sm" data-g="picture">🎨 Ảnh minh hoạ (AI)</button><label class="btn sm">📁 Tải ảnh lên<input type="file" accept="image/*" hidden></label><span class="muted sm">hoặc bấm Ctrl+V để dán ảnh</span></div>
+        <div class="row wrap"><button type="button" class="btn sm" data-g="diagram">📐 Vẽ sơ đồ (AI)</button><button type="button" class="btn sm" data-g="picture">🎨 Ảnh minh hoạ (AI)</button><button type="button" class="btn sm" data-g="wiki">🔎 Tìm ảnh (Wikimedia)</button><label class="btn sm">📁 Tải ảnh lên<input type="file" accept="image/*" hidden></label><span class="muted sm">hoặc bấm Ctrl+V để dán ảnh</span></div>
         <input class="imgDesc" type="text" placeholder="Mô tả hình muốn có (để trống: AI tự đọc đề)">
+        <div class="wikiBox" hidden><div class="row"><input class="wikiQ" type="search" placeholder="Từ khoá (tiếng Anh cho nhiều kết quả hơn), ví dụ: loudspeaker diagram"><button type="button" class="btn sm primary" data-g="wikigo">Tìm</button></div><div class="wikiRes"></div></div>
         <div class="imgOut"></div>
         <div class="row wrap imgAct" hidden><label class="sm">Rộng <input class="imgW" type="number" min="2" max="16" step="0.5" value="7"> cm</label><button type="button" class="btn sm primary" data-g="insert">➕ Chèn vào đề</button><button type="button" class="btn sm" data-g="again">🔄 Tạo lại</button></div>
         <span class="sm imgSt"></span>
@@ -854,6 +855,38 @@
       } catch (e) { ist.textContent = "⚠️ " + e.message; }
       finally { bs.forEach(b => b.disabled = false); }
     };
+    // tìm ảnh giấy phép tự do trên Wikimedia Commons (tự ghi nguồn khi chèn)
+    const wb = ip.querySelector(".wikiBox"), wq = ip.querySelector(".wikiQ"), wr = ip.querySelector(".wikiRes");
+    const strip = h => { const d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.replace(/\s+/g, " ").trim(); };
+    ip.querySelector('[data-g="wiki"]').onclick = () => { wb.hidden = !wb.hidden; if (!wb.hidden) { if (!wq.value) wq.value = ip.querySelector(".imgDesc").value; wq.focus(); } };
+    const wsearch = async () => {
+      const q = wq.value.trim(); if (!q) return;
+      wr.innerHTML = '<p class="muted sm">⏳ Đang tìm…</p>';
+      try {
+        const u = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch="
+          + encodeURIComponent(q + " filetype:bitmap|drawing") + "&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=1000";
+        const d = await (await fetch(u)).json();
+        const items = Object.values(d.query?.pages || {}).sort((a, b) => a.index - b.index).map(pg => {
+          const ii = pg.imageinfo?.[0] || {}, md = ii.extmetadata || {};
+          return { title: pg.title.replace(/^File:/, ""), thumb: ii.thumburl, page: ii.descriptionurl, svg: /svg/.test(ii.mime || ""),
+            author: strip(md.Artist?.value).slice(0, 80) || "không rõ tác giả", lic: strip(md.LicenseShortName?.value) || "xem trang ảnh" };
+        }).filter(x => x.thumb && !/non-free|fair use/i.test(x.lic));
+        if (!items.length) { wr.innerHTML = '<p class="muted sm">Không thấy ảnh. Thử từ khoá tiếng Anh khác.</p>'; return; }
+        wr.innerHTML = items.map((x, i) => `<button type="button" class="wikiItem" data-i="${i}" title="${esc(x.title)}"><img src="${esc(x.thumb)}" loading="lazy" alt=""><small>${x.svg ? "SVG · " : ""}${esc(x.lic)}</small></button>`).join("");
+        wr.querySelectorAll(".wikiItem").forEach(b => b.onclick = async () => {
+          const x = items[+b.dataset.i]; ist.textContent = "⏳ Đang lấy ảnh…";
+          try {
+            const blob = await (await fetch(x.thumb)).blob();
+            const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+            lastG = null; const c = await toPng(url, 1200, !x.svg && blob.size > 300e3);
+            c.credit = `Ảnh: ${x.author}, ${x.lic}, Wikimedia Commons`; c.page = x.page;
+            showCand(c); ist.innerHTML = `Nguồn: <a href="${esc(x.page)}" target="_blank" rel="noopener">${esc(x.title)}</a> — ${esc(x.author)} · ${esc(x.lic)}. Khi chèn sẽ tự ghi nguồn dưới ảnh.`;
+          } catch (e) { ist.textContent = "⚠️ Không lấy được ảnh: " + e.message; }
+        });
+      } catch (e) { wr.innerHTML = `<p class="err sm">⚠️ Không tìm được: ${esc(e.message)}</p>`; }
+    };
+    ip.querySelector('[data-g="wikigo"]').onclick = wsearch;
+    wq.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); wsearch(); } };
     ip.querySelector('[data-g="diagram"]').onclick = () => gen("diagram");
     ip.querySelector('[data-g="picture"]').onclick = () => gen("picture");
     ip.querySelector('[data-g="again"]').onclick = () => lastG && gen(lastG);
@@ -873,7 +906,8 @@
       const full = dir + "/images/" + name;
       pending.set(full, cand.b64); S.imgData.set(full, cand.url); S.images.add(full);
       const w = Math.max(2, Math.min(16, +ip.querySelector(".imgW").value || 7));
-      const line = `\\begin{center}\\includegraphics[width=${w}cm]{images/${name}}\\end{center}`;
+      const tex = t => t.replace(/[\\{}$%&#_^~]/g, ch => ({ "\\": "", "~": " ", "^": "" }[ch] ?? "\\" + ch));
+      const line = `\\begin{center}\\includegraphics[width=${w}cm]{images/${name}}${cand.credit ? `\\\\ \\textit{${tex(cand.credit)}}` : ""}\\end{center}`;
       history.push(ta.value); undoB.hidden = false;
       const v = ta.value, m = /^[ \t]*\\(choiceTF|choice|shortans|loigiai)\b/m.exec(v);
       const at = m ? m.index : (ta.selectionStart || v.lastIndexOf("\\end{"));
