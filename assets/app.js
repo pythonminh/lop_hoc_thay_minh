@@ -148,7 +148,18 @@
   /* ================= VIP (lời giải) — dùng máy chủ VIP sẵn có ================= */
   const VIP_API = "https://lop-hocthayminh-vip.lienminh102.workers.dev", VIP_SESSION = "lhm-vip-pin-session-v1", VIP_DEVICE = "lhm-vip-device-v1";
   const vipState = { name: "", expires: 0, token: "" };
-  const vip = () => !!vipState.name && vipState.expires > Date.now();
+  const ADMIN_SES = "lhm-admin-session";
+  const isAdmin = () => { try { return !!(sessionStorage.getItem(ADMIN_SES) || localStorage.getItem(ADMIN_SES)); } catch { return false; } };
+  const vip = () => isAdmin() || (!!vipState.name && vipState.expires > Date.now());
+  let loginMode = "hs";
+  function setLoginMode(m) {
+    loginMode = m; $("#tabHs").classList.toggle("on", m === "hs"); $("#tabAd").classList.toggle("on", m === "ad");
+    $("#hsBox").style.display = m === "hs" ? "contents" : "none"; $("#admBox").hidden = m !== "ad"; $("#vipReg").hidden = m !== "hs";
+    $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
+  }
+  async function loadAdminJs() {
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=6"; s.onload = res; s.onerror = rej; document.head.append(s); });
+  }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
     if (!/^[a-f0-9]{64}$/.test(d || "")) { d = [...crypto.getRandomValues(new Uint8Array(32))].map(v => v.toString(16).padStart(2, "0")).join(""); localStorage.setItem(VIP_DEVICE, d); }
@@ -176,6 +187,13 @@
     if (vip()) route(); // vẽ lại trang để mở lời giải (trước đó trang đã vẽ khi chưa kịp kiểm tra phiên)
   }
   function openVip() {
+    if (isAdmin()) {
+      if (confirm("Đang đăng nhập ADMIN. Bấm OK để đăng xuất trên máy này.")) {
+        try { sessionStorage.removeItem(ADMIN_SES); localStorage.removeItem(ADMIN_SES); } catch {}
+        syncUnlock(); route();
+      }
+      return;
+    }
     if (vip()) {
       if (confirm(`Đang đăng nhập VIP: ${vipState.name}. Bấm OK để đăng xuất trên máy này.`)) {
         vipApi("/api/vip/logout", {}, vipState.token).catch(() => {});
@@ -184,7 +202,7 @@
       }
       return;
     }
-    const d = $("#vipDlg"); $("#vipMsg").textContent = ""; $("#vipMove").hidden = true; $("#vipMoveOut").textContent = ""; $("#vipPin").value = ""; d.showModal(); $("#vipPhone").focus();
+    const d = $("#vipDlg"); $("#vipMsg").textContent = ""; $("#vipMove").hidden = true; $("#vipMoveOut").textContent = ""; $("#vipPin").value = ""; $("#admPw").value = ""; d.showModal(); setLoginMode(loginMode);
   }
 
   /* ================= mở khóa ================= */
@@ -196,7 +214,7 @@
   const seeKey = () => unlocked() || vip() || !!S.forceKey;
   function syncUnlock() {
     const b = $("#unlockBtn"); b.textContent = unlocked() ? "✓ Đáp án" : "🔑 Mã đáp án"; b.classList.toggle("on", unlocked());
-    const v = $("#vipBtn"); v.textContent = vip() ? "⭐ " + vipState.name : "⭐ VIP"; v.classList.toggle("on", vip());
+    const v = $("#vipBtn"); v.textContent = isAdmin() ? "👑 ADMIN" : vip() ? "⭐ " + vipState.name : "⭐ Đăng nhập"; v.classList.toggle("on", vip());
     document.body.classList.toggle("unlocked", seeKey());
   }
   function openUnlock() {
@@ -216,9 +234,23 @@
         $("#vipMoveCopy").onclick = async () => { try { await navigator.clipboard.writeText(text); toast("Đã sao chép. Dán vào Zalo gửi thầy."); } catch { prompt("Sao chép tin nhắn này gửi thầy:", text); } };
       } catch (e) { out.textContent = e.message; } finally { b.disabled = false; }
     };
+    $("#tabHs").onclick = () => setLoginMode("hs"); $("#tabAd").onclick = () => setLoginMode("ad");
+    $("#admPw").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#vipOk").click(); } });
     $("#vipPhone").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#vipPin").focus(); } });
     $("#vipDlg").addEventListener("submit", async e => {
       if (e.submitter?.value !== "ok") return; e.preventDefault();
+      if (loginMode === "ad") {
+        const msg = $("#vipMsg"), btn = $("#vipOk"); btn.disabled = true; msg.textContent = "Đang kiểm tra…";
+        try {
+          await loadAdminJs();
+          const r = await window.LHMAdmin.login($("#admPw").value, $("#vipRemember").checked);
+          if (r === "nopw") { $("#vipDlg").close(); location.hash = "#/admin"; return; }
+          if (!r) { msg.textContent = "Sai mật khẩu ADMIN."; $("#admPw").select(); return; }
+          $("#vipDlg").close(); syncUnlock(); toast("Đã đăng nhập ADMIN.");
+          if (location.hash.split("?")[0] === "#/admin") route(); else location.hash = "#/admin";
+        } catch (err) { msg.textContent = err.message; } finally { btn.disabled = false; }
+        return;
+      }
       const phone = $("#vipPhone").value.trim(), pin = $("#vipPin").value.trim(), msg = $("#vipMsg"), btn = $("#vipOk");
       if (!/^\+?\d[\d .]{8,13}$/.test(phone)) { msg.textContent = "Ô đầu tiên là số điện thoại (chỉ gồm chữ số), không phải tên."; return; }
       if (!phone || !/^\d{6}$/.test(pin)) { msg.textContent = "Nhập số điện thoại và PIN 6 số."; return; }
@@ -270,7 +302,7 @@
         <a class="bigcard amber" href="#/de"><span class="ic">📝</span><b>Đề ôn thi – kiểm tra</b><span>Đề giữa kì, cuối kì I và II. Làm có tính giờ.</span></a>
         ${files().some(f => f.term === "THPT") ? `<a class="bigcard red" href="#/de"><span class="ic">🎯</span><b>Ôn thi THPT QG</b><span>${files().filter(f => f.term === "THPT").length} đề theo cấu trúc mới (Toán, Vật lí), làm có tính giờ.</span></a>` : ""}
         <div class="bigcard green"><span class="ic">🔑</span><b>Đáp án &amp; lời giải</b><span><b>Đáp án:</b> nhập mã thầy gửi qua Zalo.<br><b>Lời giải:</b> dành cho học viên VIP.</span>
-          <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập VIP"}</button></span></div>
+          <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${isAdmin() ? "👑 ADMIN" : vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập HS / ADMIN"}</button></span></div>
       </section>
       ${last.length ? `<section><h2 class="h2">Mở gần đây</h2><div class="recent">${last.map(f => `<a href="#/f/${f.id}"><b>${esc(f.title)}</b><span>${esc([f.subject, f.grade, f.kind === "exam" ? TERM_NAME[f.term] : lessonName(f.lesson || f.chapter)].join(" · "))}</span></a>`).join("")}</div></section>` : ""}`;
     $("#homeKey").onclick = openUnlock; $("#homeVip").onclick = openVip;
@@ -704,7 +736,7 @@
   /* ================= admin ================= */
   async function pageAdmin() {
     setNav("");
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=5"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    await loadAdminJs();
     window.LHMAdmin.open({ S, view, outline, esc, rich, typeset, drawFigures, loadDoc, describe, toast, REPO, BRANCH, fnv, urlOf, crumbs });
   }
 
