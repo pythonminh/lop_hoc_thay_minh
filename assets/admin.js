@@ -609,6 +609,7 @@ Quy tắc bắt buộc:
 - Chỉ trả về MỘT khối \\begin{tikzpicture}[...] ... \\end{tikzpicture}, không giải thích, không markdown, không \\documentclass, không \\usepackage.
 - Chỉ dùng TikZ lõi và các thư viện: arrows.meta, calc, positioning, angles, quotes, patterns, intersections, decorations.markings, shapes.geometric, backgrounds. KHÔNG dùng pgfplots, tkz-euclide, circuitikz, \\usetikzlibrary.
 - Đồ thị hàm số: \\draw[domain=a:b, smooth, samples=100] plot (\\x, {biểu thức}); hàm lượng giác dùng radian với "r", ví dụ sin(\\x r). Trục có mũi tên -Stealth, nhãn trục, vạch chia và số ghi trên trục; đường gióng nét đứt (dashed).
+- Nhãn trên hình ưu tiên kí hiệu ($u$, $t$, $I_0$, (1), (2)…), hạn chế chữ tiếng Việt có dấu.
 - Mọi lệnh toán (\\mathrm, \\sqrt, chỉ số _ ^, kí hiệu Hi Lạp) phải nằm trong $...$, ví dụ node {$u\\ (\\mathrm{V})$}; không viết \\mathrm ngoài $.
 - Kích thước khoảng 7–9 cm chiều ngang, nét rõ (thick), chữ cỡ \\small, kí hiệu toán đặt trong $...$. Không vẽ đáp án lên hình.`;
     const parts = [{ text: prompt }];

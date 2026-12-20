@@ -194,13 +194,21 @@
       }
       fig.innerHTML = '<span class="spin">Đang vẽ hình…</span>';
       loadTikzJax().then(() => {
-        const sc = document.createElement("script"); sc.type = "text/tikz"; sc.textContent = src;
+        // TikZJax chỉ có phông OT1: chữ tiếng Việt có dấu làm TeX lỗi -> bỏ dấu khi vẽ trên trình duyệt
+        // (bản dựng sẵn bằng XeLaTeX vẫn giữ nguyên dấu)
+        const plainVi = src.replace(/[^\x00-\x7f]/g, ch => ({ "đ": "d", "Đ": "D", "–": "-", "—": "-", "’": "'", "“": '"', "”": '"', "…": "..." }[ch] ?? (ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x00-\x7f]/g, ""))));
+        const sc = document.createElement("script"); sc.type = "text/tikz"; sc.textContent = plainVi;
         // nạp thêm gói TeX cho TikZJax: amsmath (\\dfrac, \\text…), amssymb; pgfplots/circuitikz khi hình cần
         const pk = { amsmath: "", amssymb: "" };
         if (/\\begin\{axis\}|\\addplot/.test(src)) pk.pgfplots = "";
         if (/circuitikz|to\s*\[\s*(R|C|L|battery|lamp)/.test(src)) pk.circuitikz = "";
         sc.dataset.texPackages = JSON.stringify(pk);
         fig.replaceChildren(sc);
+        // báo rõ khi mã TikZ lỗi thay cho biểu tượng ảnh hỏng
+        let n = 0; const tm = setInterval(() => {
+          if (fig.querySelector(".tikzjax-broken-wrapper")) { clearInterval(tm); fig.innerHTML = '<span class="missing">[Hình TikZ có lỗi, chưa vẽ được — ADMIN kiểm tra lại mã]</span>'; }
+          else if (++n > 90 || fig.querySelector("svg:not(.tikzjax-loader svg)") && !fig.querySelector(".tikzjax-loading")) clearInterval(tm);
+        }, 1000);
       }).catch(() => { fig.innerHTML = '<span class="missing">[Không vẽ được hình]</span>'; });
     }
   }
@@ -243,7 +251,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=17"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=18"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
