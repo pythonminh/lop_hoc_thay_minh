@@ -21,7 +21,7 @@
   function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600); }
 
   /* ================= dữ liệu ================= */
-  const S = { manifest: null, byId: new Map(), images: new Set(), imgByName: new Map(), figs: new Map(), docs: new Map() };
+  const S = { manifest: null, byId: new Map(), imgData: new Map(), images: new Set(), imgByName: new Map(), figs: new Map(), docs: new Map() };
   const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(16).padStart(8, "0"); };
   const urlOf = p => p.split("/").map(encodeURIComponent).join("/");
 
@@ -146,6 +146,7 @@
     const dir = f.path.split("/").slice(0, -1);
     const norm = p => { const out = []; for (const s of p.split("/")) { if (s === "..") out.pop(); else if (s && s !== ".") out.push(s); } return out.join("/"); };
     const base = norm(dir.join("/") + "/" + ref.replace(/^\.\//, ""));
+    if (S.imgData.has(base)) return S.imgData.get(base);
     for (const c of [base, base + ".png", base + ".jpg", base + ".jpeg"]) if (S.images.has(c)) return urlOf(c);
     const name = ref.split("/").pop().toLowerCase();
     for (const c of [name, name + ".png", name + ".jpg"]) if (S.imgByName.has(c)) return urlOf(S.imgByName.get(c));
@@ -237,7 +238,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=13"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=14"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -773,7 +774,14 @@
     await loadAdminJs();
     const src = doc.text.slice(q.span[0], q.span[1]);
     const box = document.createElement("div"); box.className = "qeditor";
-    box.innerHTML = `<div class="row wrap aiBar"><b class="sm">AI:</b><button type="button" class="btn sm" data-ai="dapan">✅ Tạo đáp án</button><button type="button" class="btn sm" data-ai="loigiai">📝 Tạo lời giải</button><button type="button" class="btn sm" data-ai="tuongtu">🔁 Câu tương tự</button><button type="button" class="btn sm" data-ai="doiso">🔢 Đổi số &amp; giải lại</button><button type="button" class="btn sm ghost" data-a="undo" hidden>↶ Hoàn tác</button><span class="sm aiSt"></span></div>
+    box.innerHTML = `<div class="row wrap aiBar"><b class="sm">AI:</b><button type="button" class="btn sm" data-ai="dapan">✅ Tạo đáp án</button><button type="button" class="btn sm" data-ai="loigiai">📝 Tạo lời giải</button><button type="button" class="btn sm" data-ai="tuongtu">🔁 Câu tương tự</button><button type="button" class="btn sm" data-ai="doiso">🔢 Đổi số &amp; giải lại</button><button type="button" class="btn sm" data-a="img">🖼 Hình</button><button type="button" class="btn sm ghost" data-a="undo" hidden>↶ Hoàn tác</button><span class="sm aiSt"></span></div>
+      <div class="imgPanel" hidden>
+        <div class="row wrap"><button type="button" class="btn sm" data-g="diagram">📐 Vẽ sơ đồ (AI)</button><button type="button" class="btn sm" data-g="picture">🎨 Ảnh minh hoạ (AI)</button><label class="btn sm">📁 Tải ảnh lên<input type="file" accept="image/*" hidden></label><span class="muted sm">hoặc bấm Ctrl+V để dán ảnh</span></div>
+        <input class="imgDesc" type="text" placeholder="Mô tả hình muốn có (để trống: AI tự đọc đề)">
+        <div class="imgOut"></div>
+        <div class="row wrap imgAct" hidden><label class="sm">Rộng <input class="imgW" type="number" min="2" max="16" step="0.5" value="7"> cm</label><button type="button" class="btn sm primary" data-g="insert">➕ Chèn vào đề</button><button type="button" class="btn sm" data-g="again">🔄 Tạo lại</button></div>
+        <span class="sm imgSt"></span>
+      </div>
       <textarea spellcheck="false"></textarea>
       <div class="qprev"><p class="muted sm">Xem trước:</p><div class="qprevBody"></div></div>
       <div class="row"><button type="button" class="btn sm primary" data-a="save">💾 Lưu lên web</button><button type="button" class="btn sm" data-a="cancel">Hủy</button><span class="muted sm" data-a="st"></span></div>`;
@@ -810,12 +818,78 @@
       } catch (e) { say("⚠️ " + e.message); }
       finally { btns.forEach(x => x.disabled = false); }
     };
+    // ---- hình cho câu hỏi: vẽ sơ đồ / ảnh minh hoạ bằng AI, hoặc dán/tải ảnh ----
+    const pending = new Map(); // đường dẫn trong repo -> base64
+    const ip = box.querySelector(".imgPanel"), iout = ip.querySelector(".imgOut"), iact = ip.querySelector(".imgAct"), ist = ip.querySelector(".imgSt");
+    let cand = null, lastG = null;
+    box.querySelector('[data-a="img"]').onclick = () => { ip.hidden = !ip.hidden; };
+    const toPng = (url, maxW, jpeg) => new Promise((res, rej) => {
+      const im = new Image(); im.onload = () => {
+        const k = Math.min(1, maxW / (im.naturalWidth || maxW)), w = Math.round((im.naturalWidth || maxW) * k), h = Math.round((im.naturalHeight || maxW * .6) * k);
+        const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d");
+        g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h);
+        const type = jpeg ? "image/jpeg" : "image/png", d = c.toDataURL(type, 0.86);
+        res({ url: d, b64: d.split(",")[1], ext: jpeg ? "jpg" : "png", w, h });
+      }; im.onerror = () => rej(Error("Không đọc được ảnh.")); im.src = url;
+    });
+    const showCand = c => { cand = c; iout.innerHTML = `<img src="${c.url}" alt="">`; iact.hidden = false; ip.querySelector('[data-g="again"]').hidden = !lastG; };
+    const gen = async kind => {
+      if (!window.LHMAdmin.hasAI()) { ist.textContent = "⚠️ Chưa có khóa Gemini: bấm một nút AI ở trên để nhập khóa."; return; }
+      lastG = kind; const bs = ip.querySelectorAll("button"); bs.forEach(b => b.disabled = true);
+      ist.textContent = kind === "diagram" ? "⏳ AI đang vẽ sơ đồ… (10–40 giây)" : "⏳ AI đang tạo ảnh… (10–60 giây)";
+      try {
+        const desc = ip.querySelector(".imgDesc").value.trim();
+        if (kind === "diagram") {
+          const svg = await window.LHMAdmin.aiDiagram(ta.value, desc);
+          const el = new DOMParser().parseFromString(svg, "image/svg+xml").documentElement;
+          const vb = (el.getAttribute("viewBox") || "0 0 600 400").split(/[\s,]+/).map(Number), k = 1400 / (vb[2] || 600);
+          el.setAttribute("width", Math.round(vb[2] * k)); el.setAttribute("height", Math.round(vb[3] * k));
+          const sized = new XMLSerializer().serializeToString(el);
+          showCand(await toPng("data:image/svg+xml;charset=utf-8," + encodeURIComponent(sized), 1400, false));
+        } else {
+          const r = await window.LHMAdmin.aiPicture(ta.value, desc);
+          showCand(await toPng(`data:${r.mime};base64,${r.b64}`, 1200, true));
+        }
+        ist.textContent = "Xem hình. Vừa ý thì bấm “Chèn vào đề”, chưa thì ghi thêm mô tả rồi “Tạo lại”.";
+      } catch (e) { ist.textContent = "⚠️ " + e.message; }
+      finally { bs.forEach(b => b.disabled = false); }
+    };
+    ip.querySelector('[data-g="diagram"]').onclick = () => gen("diagram");
+    ip.querySelector('[data-g="picture"]').onclick = () => gen("picture");
+    ip.querySelector('[data-g="again"]').onclick = () => lastG && gen(lastG);
+    const fromFile = async file => {
+      if (!file || !/^image\//.test(file.type)) return;
+      ip.hidden = false; lastG = null; ist.textContent = "⏳ Đang đọc ảnh…";
+      const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); });
+      const png = await toPng(url, 1400, false);
+      showCand(png.b64.length > 600e3 ? await toPng(url, 1400, true) : png);
+      ist.textContent = "Bấm “Chèn vào đề” để dùng ảnh này.";
+    };
+    ip.querySelector('input[type=file]').onchange = e => fromFile(e.target.files[0]);
+    box.addEventListener("paste", e => { const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/")); if (it) { e.preventDefault(); fromFile(it.getAsFile()); } });
+    ip.querySelector('[data-g="insert"]').onclick = () => {
+      if (!cand) return;
+      const dir = f.path.split("/").slice(0, -1).join("/"), name = "hinh-" + Date.now().toString(36) + "." + cand.ext;
+      const full = dir + "/images/" + name;
+      pending.set(full, cand.b64); S.imgData.set(full, cand.url); S.images.add(full);
+      const w = Math.max(2, Math.min(16, +ip.querySelector(".imgW").value || 7));
+      const line = `\\begin{center}\\includegraphics[width=${w}cm]{images/${name}}\\end{center}`;
+      history.push(ta.value); undoB.hidden = false;
+      const v = ta.value, m = /^[ \t]*\\(choiceTF|choice|shortans|loigiai)\b/m.exec(v);
+      const at = m ? m.index : (ta.selectionStart || v.lastIndexOf("\\end{"));
+      ta.value = v.slice(0, at) + "\t" + line + "\n" + v.slice(at);
+      preview(); cand = null; iout.innerHTML = ""; iact.hidden = true;
+      ist.textContent = "✅ Đã chèn hình. Có thể sửa vị trí/độ rộng trong khung LaTeX, rồi bấm Lưu lên web.";
+    };
     box.querySelector('[data-a="cancel"]').onclick = () => box.remove();
     box.querySelector('[data-a="save"]').onclick = async () => {
       const nsrc = ta.value; if (nsrc === src) { box.remove(); return; }
       st.textContent = "Đang lưu…";
       try {
-        const text = await window.LHMAdmin.saveQuestion(f.path, src, nsrc);
+        const used = [...pending.keys()].filter(p => nsrc.includes("images/" + p.split("/").pop()));
+        for (const [i, p] of used.entries()) { st.textContent = `Đang tải hình ${i + 1}/${used.length}…`; await window.LHMAdmin.uploadImage(p, pending.get(p)); pending.delete(p); }
+        st.textContent = "Đang lưu câu…";
+        const text = await window.LHMAdmin.saveQuestion(f.path, src, nsrc, used);
         const nodes = LX.parseDoc(text);
         Object.assign(doc, { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q) });
         toast("Đã lưu câu " + q.no + " (web cập nhật sau khoảng 1 phút).");

@@ -24,9 +24,10 @@
   function counts(text) {
     const c = {}; for (const n of LX.parseDoc(text)) if (n.t === "q") c[n.q.type] = (c[n.q.type] || 0) + 1; return c;
   }
-  async function updateManifest(path, text) {
+  async function updateManifest(path, text, imgs = []) {
     const { text: mt, sha: msha } = await readFile("manifest.json");
     const m = JSON.parse(mt), e = A.describe(path); delete e.live;
+    for (const p of imgs) if (!m.images.includes(p)) m.images.push(p);
     const hit = m.files.find(f => f.path === path);
     const sec = /\\section\*?\s*\{([^}]*)\}/.exec(LX.stripComments(text));
     const entry = Object.assign(hit || e, { counts: counts(text), size: new TextEncoder().encode(text).length });
@@ -527,7 +528,7 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     try { sessionStorage.setItem(AUTH_SES, auth.hash); if (keep) localStorage.setItem(AUTH_SES, auth.hash); } catch {}
     return true;
   }
-  async function saveQuestion(path, oldSrc, newSrc) {
+  async function saveQuestion(path, oldSrc, newSrc, imgs = []) {
     if (!get(K.gh)) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
     if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
     let out;
@@ -540,7 +541,7 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
       catch (e) { if (k < 2 && /GitHub: (409|422)/.test(e.message)) { await new Promise(r => setTimeout(r, 1500)); continue; } throw e; }
     }
     for (let k = 0; k < 3; k++) {
-      try { await updateManifest(path, out); break; } catch (e) { console.warn(e); await new Promise(r => setTimeout(r, 1500)); }
+      try { await updateManifest(path, out, imgs); break; } catch (e) { console.warn(e); await new Promise(r => setTimeout(r, 1500)); }
     }
     return out;
   }
@@ -554,5 +555,62 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     try { sessionStorage.setItem(AUTH_SES, n.hash); if (localStorage.getItem(AUTH_SES)) localStorage.setItem(AUTH_SES, n.hash); } catch {}
     return true;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiQuestion, aiRaw, setGeminiKey, hasAI: () => !!get(K.gm) };
+  /* ---------- hình cho câu hỏi ---------- */
+  async function uploadImage(path, b64) {
+    if (!get(K.gh)) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
+    if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
+    await writeFile(path, null, null, "Thêm hình " + path, b64);
+  }
+  const gemKey = () => { const k = get(K.gm); if (!k) throw Error("Chưa có khóa Gemini."); return k; };
+  async function gemini(model, body) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(gemKey())}`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const d = await r.json(); if (!r.ok) throw Error(d.error?.message || r.status);
+    return d.candidates?.[0]?.content?.parts || [];
+  }
+  function cleanSvg(t) {
+    const m = /<svg[\s\S]*<\/svg>/i.exec(t); if (!m) throw Error("AI không trả về hình SVG. Bấm tạo lại.");
+    const doc = new DOMParser().parseFromString(m[0], "image/svg+xml");
+    if (doc.querySelector("parsererror")) throw Error("Hình SVG lỗi cú pháp. Bấm tạo lại.");
+    const svg = doc.documentElement;
+    svg.querySelectorAll("script,foreignObject,iframe,image").forEach(n => n.remove());
+    for (const el of [svg, ...svg.querySelectorAll("*")]) for (const a of [...el.attributes]) {
+      if (/^on/i.test(a.name) || (/href$/i.test(a.name) && !/^#/.test(a.value))) el.removeAttribute(a.name);
+    }
+    svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    if (!svg.getAttribute("viewBox")) { const w = parseFloat(svg.getAttribute("width")) || 600, h = parseFloat(svg.getAttribute("height")) || 400; svg.setAttribute("viewBox", `0 0 ${w} ${h}`); }
+    return new XMLSerializer().serializeToString(svg);
+  }
+  // vẽ sơ đồ vật lí dạng SVG từ nội dung câu hỏi
+  async function aiDiagram(src, desc) {
+    const prompt = `Bạn là giáo viên Vật lí/Toán THPT Việt Nam, vẽ hình minh hoạ cho câu hỏi trong sách giáo khoa.
+Câu hỏi (LaTeX):
+${src}
+${desc ? "Yêu cầu riêng của giáo viên về hình: " + desc : "Hãy tự chọn hình phù hợp nhất cho đề (sơ đồ, hình vẽ thí nghiệm, đồ thị, mạch điện...)."}
+Quy tắc:
+- Chỉ trả về MỘT thẻ <svg>...</svg> hoàn chỉnh, không giải thích, không markdown.
+- Có viewBox, nền trắng (rect fill white), nét đen/xanh đậm rõ ràng, stroke-width 2, kiểu hình sách giáo khoa, gọn và cân đối.
+- Hình phải đúng với số liệu, chiều và kí hiệu trong đề. Không vẽ đáp án hay lời giải lên hình.
+- Nhãn chữ dùng font-family="Times New Roman, serif", cỡ 18–22, chữ nghiêng cho đại lượng (B, I, F, α). Vectơ: vẽ mũi tên nhỏ phía trên chữ. Chỉ số dưới dùng <tspan baseline-shift="sub" font-size="70%">.
+- Kí hiệu dòng điện/từ trường đi vào trang: vòng tròn có dấu ×; đi ra: vòng tròn có chấm.
+- Mũi tên dùng <marker>. Không dùng <image>, <script>, <foreignObject>.`;
+    const parts = await gemini(encodeURIComponent(get(K.model) || "gemini-2.5-flash"), { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3 } });
+    return cleanSvg(parts.map(p => p.text || "").join(""));
+  }
+  // ảnh minh hoạ (Gemini tạo ảnh)
+  async function aiPicture(src, desc) {
+    const prompt = `Tạo MỘT ảnh minh hoạ rõ ràng, phong cách sách giáo khoa Vật lí (tranh vẽ sạch, nền sáng, không chữ hoặc rất ít chữ, không logo, không người thật nổi tiếng) cho câu hỏi sau. Không thể hiện đáp án.
+${desc ? "Mô tả ảnh giáo viên muốn: " + desc + "\n" : ""}Câu hỏi: ${src.replace(/\\loigiai\{[\s\S]*$/, "")}`;
+    let last;
+    for (const [model, mods] of [["gemini-2.5-flash-image", ["IMAGE"]], ["gemini-2.5-flash-image-preview", ["TEXT", "IMAGE"]], ["gemini-2.0-flash-preview-image-generation", ["TEXT", "IMAGE"]]]) {
+      try {
+        const parts = await gemini(model, { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseModalities: mods } });
+        const img = parts.find(p => p.inlineData || p.inline_data);
+        if (img) { const d = img.inlineData || img.inline_data; return { mime: d.mimeType || d.mime_type || "image/png", b64: d.data }; }
+        last = Error("AI không trả về ảnh. Thử mô tả cụ thể hơn rồi tạo lại.");
+      } catch (e) { last = e; if (!/not found|not supported|404/i.test(e.message)) break; }
+    }
+    throw Error("Không tạo được ảnh: " + (last?.message || "") + (/quota|billing|limit|exceeded/i.test(last?.message || "") ? " (khóa Gemini hiện tại có thể chưa được phép tạo ảnh hoặc đã hết lượt)" : ""));
+  }
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, uploadImage, aiDiagram, aiPicture, aiQuestion, aiRaw, setGeminiKey, hasAI: () => !!get(K.gm) };
 })();
