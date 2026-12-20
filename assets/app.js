@@ -171,8 +171,9 @@
     let saved = null; try { saved = JSON.parse(localStorage.getItem(VIP_SESSION) || "null"); } catch {}
     const token = saved?.token || sessionStorage.getItem("lhm-online-vip-token");
     if (!token || !/^[a-f0-9]{48}$/.test(token)) return;
-    try { await vipCheck(token); } catch (e) { if (e.status === 401 || e.status === 403) { try { localStorage.removeItem(VIP_SESSION); } catch {} } }
+    try { await vipCheck(token); } catch (e) { if (e.status === 401 || e.status === 403) { try { localStorage.removeItem(VIP_SESSION); sessionStorage.removeItem("lhm-online-vip-token"); } catch {} } }
     syncUnlock();
+    if (vip()) route(); // vẽ lại trang để mở lời giải (trước đó trang đã vẽ khi chưa kịp kiểm tra phiên)
   }
   function openVip() {
     if (vip()) {
@@ -718,9 +719,9 @@
     else if (!location.hash && p.get("view") === "bank") location.hash = "#/bai";
     try { await loadData(); } catch (e) { view().innerHTML = `<p class="err">Không tải được ngân hàng đề. Kiểm tra mạng rồi tải lại trang.</p>`; return; }
     if (p.get("unlock") === "1") openUnlock();
-    vipRestore();
     window.addEventListener("hashchange", route);
     route();
+    vipRestore();
   }
   window.LHM = { S, unlocked, vip, loadDoc, describe };
   boot();
