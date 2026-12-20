@@ -67,5 +67,55 @@ window.MathJax = {
   </form>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<!-- Phương pháp ôn tập riêng cho đề onhk1ly12 -->
+<script>
+(() => {
+  const methods = [
+    ['Cấu trúc của chất','TN 1','Rắn: phân tử dao động quanh vị trí cân bằng xác định. Lỏng: phân tử ở gần nhau, đổi chỗ được. Khí: chuyển động hỗn loạn, khoảng cách lớn.','So sánh vị trí, khoảng cách và chuyển động của phân tử ở ba thể.','Phân tử chất rắn không đứng yên.'],
+    ['Thang nhiệt độ và nhiệt kế tuyến tính','TN 2 · Đ/S 40','\\[T=t+273;\\quad \\Delta T=\\Delta t\\]\\[t=100\\frac{\\ell-\\ell_0}{\\ell_{100}-\\ell_0}\\]','Đổi Celsius sang Kelvin; với nhiệt kế tuyến tính, lấy hai mốc nước đá đang tan và nước đang sôi rồi lập tỉ số độ dài.','Chỉ cộng 273 vào nhiệt độ, không cộng vào độ tăng nhiệt độ.'],
+    ['Định luật I nhiệt động lực học và công của khí','TN 3 · Ngắn 44','\\[\\Delta U=Q+A\\]\\[A\u2032=p\\Delta V=pS\\Delta h;\\quad \\Delta U=Q-A\u2032\\]','Quy ước khí nhận nhiệt Q dương, nhận công A dương. Nếu khí nở đẳng áp, tính công khí thực hiện A′ rồi trừ khỏi nhiệt lượng nhận.','Đổi S sang m², h sang m. Không nhầm công khí nhận với công khí thực hiện.'],
+    ['Nhiệt dung riêng, công suất và hiệu suất','TN 4 · Ngắn 45','\\[Q=mc\\Delta t;\\quad Q=HP\\tau\\]\\[\\tau=\\frac{mc\\Delta t}{HP}\\]','Tính nhiệt lượng có ích; đổi hiệu suất H thành số thập phân rồi tính công suất hoặc thời gian. Khi cùng m và Q, độ tăng nhiệt độ tỉ lệ nghịch với c.','Không nhân H khi tìm thời gian từ Q; đổi thời gian sang giây.'],
+    ['Nhiệt nóng chảy, hóa hơi và đồ thị m–t','TN 5–6 · Ngắn 46','\\[Q_{\\mathrm{nc}}=m\\lambda;\\quad Q_{\\mathrm{hh}}=mL\\]\\[L=\\frac{HP\\Delta t}{\\Delta m}\\]','Chọn công thức theo sự chuyển thể. Từ đồ thị, đọc hai điểm rõ tọa độ; tính độ tăng khối lượng và thời gian tương ứng, rồi dùng năng lượng có ích.','Đổi g sang kg, MJ sang J. Không dùng mcΔt cho chuyển thể đẳng nhiệt.'],
+    ['Mô hình động học phân tử và động năng','TN 7–8, 18 · Đ/S 41','\\[\\overline{E_{\\mathrm{đ}}}=\\frac32 kT;\\quad v_{\\mathrm{cqp}}=\\sqrt{\\frac{3RT}{M}}\\]\\[\\mu=\\frac{N}{V}\\]','So sánh động năng trung bình và tốc độ căn quân phương theo nhiệt độ tuyệt đối. Áp suất do phân tử va chạm lên thành bình.','Động năng tỉ lệ với T, tốc độ căn quân phương tỉ lệ với căn T; mật độ phân tử trong bình kín cứng không đổi.'],
+    ['Quá trình đẳng nhiệt – Boyle','TN 9, 11','\\[p_1V_1=p_2V_2;\\quad p_2=p_1\\frac{V_1}{V_2}\\]','Nhận ra T và lượng khí không đổi. Ghi hai trạng thái, rút đại lượng cần tìm.','Nén khí làm V giảm và p tăng. Thống nhất từng cặp đơn vị.'],
+    ['Quá trình đẳng áp – Charles và pit-tông','TN 12–13 · Đ/S 42 · Ngắn 48','\\[\\frac{V_1}{T_1}=\\frac{V_2}{T_2};\\quad V=Sh\\]\\[\\Delta h=\\frac{V_2-V_1}{S}=h_1\\left(\\frac{T_2}{T_1}-1\\right)\\]','Đổi nhiệt độ sang Kelvin; nếu tiết diện cố định, thay thể tích bằng chiều cao cột khí. Độ dịch chuyển là hiệu hai chiều cao.','Không nhầm chiều cao sau với độ dịch chuyển. Thống nhất đơn vị S và V.'],
+    ['Đọc đồ thị trạng thái khí','TN 10, 17','\\[T=\\frac{pV}{nR};\\quad \\frac{T_2}{T_1}=\\frac{p_2V_2}{p_1V_1}\\]','Đọc tên hai trục. Trên p–V, đường ngang là đẳng áp, đường đứng là đẳng tích, hypebol là đẳng nhiệt. Với cùng lượng khí và cùng V, đường có p cao hơn ứng với T cao hơn.','Nếu cả p và V thay đổi, so sánh tích pV, không chỉ so sánh p.'],
+    ['Phương trình trạng thái – tỉ lệ và nhiều quá trình','TN 14, 16, 20–27, 36 · Ngắn 50','\\[\\frac{p_1V_1}{T_1}=\\frac{p_2V_2}{T_2}\\]\\[\\frac{T_2}{T_1}=\\frac{p_2}{p_1}\\frac{V_2}{V_1}\\]','Lập bảng p, V, T của hai trạng thái. Giảm a% nghĩa là nhân với 1−a/100. Nếu lượng khí không đổi, có thể nối trực tiếp trạng thái đầu và cuối qua nhiều quá trình.','Nhiệt độ dùng K. 1 at = 98 066,5 Pa; 1 atm = 101 325 Pa, không đánh đồng.'],
+    ['Bóng khí hình cầu, biến đổi bán kính','TN 19','\\[V=\\frac43\\pi r^3;\\quad \\frac{p_1r_1^3}{T_1}=\\frac{p_2r_2^3}{T_2}\\]\\[r_2=r_1\\sqrt[3]{\\frac{p_1T_2}{p_2T_1}}\\]','Thay thể tích hình cầu vào phương trình trạng thái; rút gọn rồi lấy căn bậc ba để tìm bán kính.','Thể tích tỉ lệ với lập phương bán kính, không tỉ lệ thuận với bán kính.'],
+    ['Phương trình Clapeyron – số mol, khối lượng','TN 15, 28, 37–39','\\[pV=nRT=\\frac{m}{M}RT\\]\\[m=\\frac{pVM}{RT};\\quad V=\\frac{mRT}{pM}\\]','Với R = 8,31 J/(mol·K), dùng p theo Pa, V theo m³, T theo K. Rút đại lượng chưa biết.','1 L = 10⁻³ m³; m và M cùng hệ đơn vị khối lượng.'],
+    ['Khối lượng riêng và áp suất theo độ cao','TN 29, 32, 34–35','\\[\\rho=\\frac{pM}{RT};\\quad M=\\frac{\\rho RT}{p}\\]\\[\\rho_2=\\rho_1\\frac{p_2}{p_1}\\frac{T_1}{T_2}\\]','Tính áp suất tại độ cao theo giả thiết đề; đổi nhiệt độ sang Kelvin; dùng công thức tỉ số đối với cùng loại khí.','Hai áp suất có thể dùng mmHg nếu cùng đơn vị. Không áp dụng quy luật giảm áp tuyến tính ngoài giả thiết đề.'],
+    ['Xi lanh hai ngăn có pit-tông cách nhiệt','TN 30–31','\\[\\frac{\\ell_0+x}{\\ell_0-x}=\\frac{T_1}{T_2}\\]\\[x=\\ell_0\\frac{T_1-T_2}{T_1+T_2}=\\ell_0\\frac{\\Delta T}{T_0}\\]','Hai ngăn bằng nhau và cùng số mol, pit-tông tự do: đặt chiều dài sau là ℓ₀+x và ℓ₀−x. Hai bên cân bằng áp suất; chia hai phương trình pV=nRT. Công thức cuối dùng khi tăng giảm cùng ΔT.','Pit-tông dịch về phía khí lạnh. Công thức rút gọn chỉ dùng khi nhiệt độ biến thiên đối xứng.'],
+    ['Máy bơm hoặc máy nén khí vào bình','TN 33','\\[n_{\\mathrm{thêm}}=\\frac{Np_0v_0}{RT_0}\\]\\[p=\\frac{Np_0v_0T}{VT_0}\\]','Tính số mol thêm qua N lần nén. Nếu ban đầu bình rỗng, số mol cuối bằng số mol thêm; nếu có khí sẵn, cộng số mol ban đầu.','v₀ là thể tích khí hút vào mỗi lần, V là thể tích bình chứa.'],
+    ['Khí thoát ra khỏi bình cứng','Đ/S 43','\\[m=\\frac{pVM}{RT}\\]\\[\\Delta m=\\frac{MV}{R}\\left(\\frac{p_1}{T_1}-\\frac{p_2}{T_2}\\right)\\]','Tính riêng khối lượng ở hai trạng thái; lượng đã sử dụng bằng khối lượng ban đầu trừ khối lượng còn lại.','Khi khí thoát ra, n thay đổi nên pV/T không còn là hằng số.'],
+    ['Bọt khí dưới nước','Ngắn 47','\\[p=p_0+\\rho gh\\]\\[(p_0+\\rho gh_1)V_1=(p_0+\\rho gh_2)V_2\\]','Tính áp suất tuyệt đối tại đáy; dùng Boyle vì nhiệt độ không đổi; tìm áp suất ở trạng thái sau rồi tìm độ sâu.','h đo từ mặt nước xuống; không bỏ quên áp suất khí quyển.'],
+    ['Hai bình chứa khí nối với nhau qua van','Ngắn 49','\\[n_1+n_2=n_{\\mathrm{sau}}\\]\\[p=\\frac{T}{V_1+V_2}\\left(\\frac{p_1V_1}{T_1}+\\frac{p_2V_2}{T_2}\\right)\\]','Tính số mol từng bình trước khi mở van, cộng lại; khi cân bằng cùng nhiệt độ và áp suất, dùng tổng thể tích hai bình.','Không lấy trung bình cộng áp suất khi các bình khác thể tích hoặc nhiệt độ. Giả thiết không rò khí.']
+  ];
+  const make = (tag, text, cls) => { const el = document.createElement(tag); if(text) el.textContent=text; if(cls) el.className=cls; return el; };
+  function mount() {
+    const root = document.getElementById('view');
+    if (!root || location.hash.split('?')[0] !== '#/f/bb92b4f7') return;
+    const doc = root.querySelector('.doc');
+    if (!doc || root.querySelector('#examMethods')) return;
+    const panel=make('details','','prose'); panel.id='examMethods';
+    panel.style.cssText='margin:12px 0;border:1px solid #93c5fd;border-left:5px solid #2563eb;background:#f8fbff';
+    const title=make('summary','📘 Phương pháp giải · 18 dạng bài'); title.style.cssText='cursor:pointer;font-size:17px;font-weight:700;color:#12355b'; panel.append(title);
+    panel.append(make('p','Ôn công thức và cách nhận dạng trước khi làm bài. Số câu theo thứ tự trên trang: TN 1–39, Đ/S 40–43, Ngắn 44–50.','muted sm'));
+    methods.forEach(([name,ref,formula,steps,tip],i)=>{
+      const card=make('details'); card.style.cssText='margin:8px 0;padding:11px 13px;border:1px solid #dbe5ef;border-radius:10px;background:white;min-width:0';
+      const head=make('summary','Dạng '+(i+1)+'. '+name+' · '+ref); head.style.cssText='cursor:pointer;font-weight:700;color:#12355b;line-height:1.5'; card.append(head);
+      const content=make('div'); content.style.paddingTop='10px';
+      const box=make('div'); box.style.cssText='background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:9px;color:#174b89;overflow-x:auto'; box.append(make('b','Công thức / kiến thức cần nhớ'),make('div',formula));
+      const guide=make('p','Phương pháp giải: '+steps); guide.style.color='#167447';
+      const note=make('p','Lưu ý: '+tip); note.style.color='#a12b26';
+      content.append(box,guide,note); card.append(content); panel.append(card);
+      card.addEventListener('toggle',async()=>{if(!card.open||card.dataset.done)return;card.dataset.done='1';try{await window.MathJax?.startup?.promise;if(window.MathJax?.typesetPromise&&card.isConnected)await window.MathJax.typesetPromise([box]);}catch(e){delete card.dataset.done;}});
+    });
+    const nav=root.querySelector('.dangNav'); root.insertBefore(panel,nav||doc);
+  }
+  const root=document.getElementById('view');
+  if(root){new MutationObserver(mount).observe(root,{childList:true});mount();}
+})();
+</script>
+
 </body>
 </html>
