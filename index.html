@@ -9,7 +9,7 @@
 <meta property="og:description" content="Bài tập theo chương · Đề ôn thi · Đáp án và lời giải">
 <meta name="theme-color" content="#12355b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312355b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/app.css?v=10">
+<link rel="stylesheet" href="assets/app.css?v=11">
 <script>
 window.MathJax = {
   tex: {
@@ -29,7 +29,7 @@ window.MathJax = {
 </script>
 <script defer src="vendor/mathjax/tex-svg-full.js"></script>
 <script defer src="assets/latex.js?v=6"></script>
-<script defer src="assets/app.js?v=15"></script>
+<script defer src="assets/app.js?v=16"></script>
 </head>
 <body>
 <header class="top">
@@ -63,6 +63,13 @@ window.MathJax = {
     <input id="vipPin" inputmode="numeric" enterkeyhint="go" maxlength="6" autocomplete="one-time-code" type="password" placeholder="PIN 6 số" aria-label="PIN">
     <label class="chk"><input type="checkbox" id="vipRemember" checked> Duy trì đăng nhập trên máy này</label>
     <p id="vipMsg" class="err"></p>
+    <div id="vipMove" class="vipMove" hidden>
+      <b>📱 Muốn dùng VIP trên máy này?</b>
+      <span>Nhập họ tên đã đăng ký rồi bấm nút. Máy sẽ tạo một link, em gửi link qua Zalo cho thầy duyệt. Sau khi thầy duyệt, đăng nhập lại bằng SĐT và PIN cũ.</span>
+      <input id="vipMoveName" maxlength="100" placeholder="Họ tên đã đăng ký" autocomplete="name">
+      <button type="button" class="btn sm vipb" id="vipMoveBtn">Xin đổi sang máy này</button>
+      <div id="vipMoveOut" class="sm"></div>
+    </div>
     <div class="vipReg"><span>Chưa có tài khoản VIP? Nhắn Zalo thầy <b>0946 111 107</b> kèm <b>họ tên, lớp, số điện thoại</b> để được cấp PIN.</span>
       <a class="btn sm vipb" href="https://zalo.me/0946111107" target="_blank" rel="noopener">💬 Đăng ký VIP qua Zalo</a></div>
     <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button id="vipOk" value="ok" class="btn primary">Đăng nhập</button></div>
