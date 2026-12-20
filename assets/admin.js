@@ -609,13 +609,14 @@ Quy tắc bắt buộc:
 - Chỉ trả về MỘT khối \\begin{tikzpicture}[...] ... \\end{tikzpicture}, không giải thích, không markdown, không \\documentclass, không \\usepackage.
 - Chỉ dùng TikZ lõi và các thư viện: arrows.meta, calc, positioning, angles, quotes, patterns, intersections, decorations.markings, shapes.geometric, backgrounds. KHÔNG dùng pgfplots, tkz-euclide, circuitikz, \\usetikzlibrary.
 - Đồ thị hàm số: \\draw[domain=a:b, smooth, samples=100] plot (\\x, {biểu thức}); hàm lượng giác dùng radian với "r", ví dụ sin(\\x r). Trục có mũi tên -Stealth, nhãn trục, vạch chia và số ghi trên trục; đường gióng nét đứt (dashed).
+- Mọi lệnh toán (\\mathrm, \\sqrt, chỉ số _ ^, kí hiệu Hi Lạp) phải nằm trong $...$, ví dụ node {$u\\ (\\mathrm{V})$}; không viết \\mathrm ngoài $.
 - Kích thước khoảng 7–9 cm chiều ngang, nét rõ (thick), chữ cỡ \\small, kí hiệu toán đặt trong $...$. Không vẽ đáp án lên hình.`;
     const parts = [{ text: prompt }];
     if (img) parts.push({ inline_data: { mime_type: img.mime, data: img.b64 } });
     const out = (await gemini(encodeURIComponent(get(K.model) || "gemini-2.5-flash"), { contents: [{ role: "user", parts }], generationConfig: { temperature: 0.2 } })).map(p => p.text || "").join("");
     const m = /\\begin\{tikzpicture\}[\s\S]*\\end\{tikzpicture\}/.exec(out);
     if (!m) throw Error("AI không trả về mã TikZ. Bấm tạo lại.");
-    return m[0].replace(/^\s*\\usetikzlibrary.*$/gm, "");
+    return m[0].replace(/^\s*\\usetikzlibrary.*$/gm, "").split("$").map((seg, i) => i % 2 ? seg : seg.replace(/\\(?:mathrm|mathbf|mathit)\s*\{([^{}]*)\}/g, "$1")).join("$");
   }
   // ảnh minh hoạ (Gemini tạo ảnh)
   async function aiPicture(src, desc) {

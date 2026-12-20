@@ -238,7 +238,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=16"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=17"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -769,6 +769,8 @@
     showSolution(card, q, f);
     const ed = card.querySelector(".qedit"); if (ed) ed.onclick = () => editCard(card, q, doc, f);
   }
+  // sửa lỗi TikZ hay gặp: \mathrm/\mathbf… nằm ngoài $…$ trong nhãn node (TeX báo lỗi, hình không vẽ được)
+  const fixTikz = v => v.replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, t => t.split("$").map((seg, i) => i % 2 ? seg : seg.replace(/\\(?:mathrm|mathbf|mathit)\s*\{([^{}]*)\}/g, "$1")).join("$"));
   async function editCard(card, q, doc, f) {
     if (card.querySelector(".qeditor")) return;
     await loadAdminJs();
@@ -792,7 +794,7 @@
     const st = box.querySelector('[data-a="st"]'), prev = box.querySelector(".qprevBody"), undoB = box.querySelector('[data-a="undo"]');
     const history = [];
     const preview = () => {
-      const qs = LX.parseDoc(ta.value).filter(n => n.t === "q").map(n => n.q);
+      const qs = LX.parseDoc(fixTikz(ta.value)).filter(n => n.t === "q").map(n => n.q);
       if (qs.length !== 1) { prev.innerHTML = `<p class="err sm">Cần đúng một câu \\begin{ex}…\\end{ex} hoặc \\begin{bt}…\\end{bt} (đang có ${qs.length}).</p>`; return; }
       const pq = { ...qs[0], no: q.no }, ctx = { tikz: [] };
       prev.innerHTML = questionHTML(pq, f, ctx, "review");
@@ -971,6 +973,8 @@
     };
     box.querySelector('[data-a="cancel"]').onclick = () => box.remove();
     box.querySelector('[data-a="save"]').onclick = async () => {
+      // sửa lỗi TikZ hay gặp: \mathrm/\text… nằm ngoài $…$ trong nhãn node (TeX báo lỗi, hình không vẽ được)
+      ta.value = fixTikz(ta.value);
       const nsrc = ta.value; if (nsrc === src) { box.remove(); return; }
       st.textContent = "Đang lưu…";
       try {
