@@ -1,0 +1,1040 @@
+% Đã soát lại toàn bộ đáp án; viết lại lời giải TN câu 4 và TLN câu 4.
+\section{Đề ôn tập cuối học kì I – Toán 12 (Đề 1202)}
+\label{sec:made1002}
+%\input{Khaibao/phieulambai}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+\setcounter{dang}{0}
+\setcounter{dn}{0}
+\setcounter{vd}{0}
+%\tableofcontents
+\hienthiloigiai
+%\anloigiai
+
+
+%=====================================================%
+% BÀI TẬP CƠ BẢN (btmau đặt trước)
+%=====================================================%
+
+% (Không có btmau)
+
+
+%=====================================================%
+\subsection{Trắc nghiệm. Mỗi câu hỏi thí sinh chỉ chọn một phương án.}
+\setcounter{ex}{0}
+%------------------------------------------------------%
+\Opensolutionfile{ans}[Ans/made1002TN]
+\Opensolutionfile{ansex}[Ans/LGmade1002TN]
+
+%%----------Câu 1----------%%
+\begin{ex}
+	Hàm số $y=f(x)$ có bảng biến thiên sau:
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[lgt=1.2,espcl=2.5]
+			{$x$ / 0.6, $f'(x)$ / 0.6, $f(x)$ / 2}
+			{$-\infty$, $-1$, $1$, $+\infty$}
+			\tkzTabLine{,+,0,-,0,+,}
+			\tkzTabVar{-/$-\infty$,+/$2$,-/$-2$,+/$+\infty$}
+		\end{tikzpicture}
+	\end{center}
+	Giá trị cực đại của hàm số đã cho bằng:
+	\choice
+	{\True $2$.}
+	{$-1$.}
+	{$1$.}
+	{$-5$.}
+	\loigiai{
+		Từ bảng biến thiên, hàm số đạt cực đại tại $x=-1$ với giá trị cực đại $f(-1)=2$.
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+	Trong không gian $Oxyz$, gọi $M'$ là hình chiếu vuông góc của điểm $M(2;3;-1)$ trên trục $Oy$. Khi đó $\overrightarrow{MM'}$ có toạ độ là:
+	\choice
+	{$(0;-2;3)$.}
+	{$(0;2;3)$.}
+	{$(3;0;0)$.}
+	{\True $(-2;0;1)$.}
+	\loigiai{
+		Hình chiếu của $M$ lên $Oy$ là $M'(0;3;0)$. Do đó $\overrightarrow{MM'}=(-2;0;1)$.
+	}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}
+	Cho mẫu số liệu ghép nhóm về khoảng tuổi và số người như bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+			\hline
+			Khoảng tuổi & $[22;31)$ & $[31;40)$ & $[40;49)$ & $[49;58)$ & $[58;67)$ & $[67;76)$ \\
+			\hline
+			Số người & $33$ & $23$ & $23$ & $16$ & $16$ & $9$ \\
+			\hline
+		\end{tabular}
+	\end{center}
+	Khoảng tứ phân vị $\Delta_Q = Q_3 - Q_1$ (làm tròn kết quả đến hàng phần trăm) của mẫu số liệu ghép nhóm đã cho bằng
+	\choice
+	{$13{,}62$.}
+	{\True $25{,}01$.}
+	{$11{,}38$.}
+	{$32{,}18$.}
+	\loigiai{
+		Ta có $n=120$. Tứ phân vị thứ nhất thuộc nhóm $[22;31)$, tứ phân vị thứ ba thuộc nhóm $[49;58)$. \[Q_1=22+\dfrac{30}{33}\cdot9,\qquad Q_3=49+\dfrac{90-79}{16}\cdot9.\] Vậy $\Delta_Q=Q_3-Q_1\approx25{,}01$.
+	}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}
+\immini[thm]{	Đường cong trong hình vẽ là đồ thị của hàm số nào dưới đây?
+
+\choice[1]
+				{$y = \dfrac{2x-1}{x-2}$.}
+				{$y = \dfrac{x^2+1}{x+1}$.}
+				{$y = x^3-3x-1$.}
+				{\True $y = \dfrac{x+2}{x-2}$.}}{	\begin{tikzpicture}[line join=round, line cap=round,>=stealth, scale=0.5]
+					\def\xmin{-3.8}
+					\def\xmax{7.0}
+					\def\ymin{-3.5}
+					\def\ymax{4.8}
+					\draw (2,\ymin) -- (2,\ymax)
+					(\xmin,1) -- (\xmax,1);
+					\draw[->] (\xmin,0) -- (\xmax,0) node[below] {$x$}
+					(0,\ymin) -- (0,\ymax) node[right] {$y$};
+					\draw[smooth, samples=100, domain=\xmin:1.15] plot (\x,{(\x+2)/(\x-2)});
+					\draw[smooth, samples=100, domain=2.85:\xmax] plot (\x,{(\x+2)/(\x-2)});
+					\node[above right] at (0,1) {$1$};
+					\node[below right] at (0,0) {$O$};
+					\node[below left] at (0,-1) {$-1$};
+					\node[below] at (-2,0) {$-2$};
+					\node[below right] at (2,0) {$2$};
+					\end{tikzpicture}}
+	\loigiai{
+		Quan sát đồ thị: tiệm cận đứng $x=2$, tiệm cận ngang $y=1$, đồ thị cắt $Ox$ tại $(-2;0)$ và cắt $Oy$ tại $(0;-1)$.
+		\begin{itemize}
+			\item $y=\dfrac{2x-1}{x-2}$ có tiệm cận ngang $y=2$: loại.
+			\item $y=\dfrac{x^2+1}{x+1}$ có tiệm cận đứng $x=-1$: loại.
+			\item $y=x^3-3x-1$ không có tiệm cận: loại.
+			\item $y=\dfrac{x+2}{x-2}$ có tiệm cận đứng $x=2$, tiệm cận ngang $y=1$, $y(0)=-1$, $y(-2)=0$: phù hợp.
+		\end{itemize}
+	}
+\end{ex}
+
+%%----------Câu 5----------%%
+\begin{ex}
+	Cho hình chóp tứ giác đều $S.ABCD$ có độ dài tất cả các cạnh bằng $a$. Tính tích vô hướng $\overrightarrow{AS}.\overrightarrow{BC}$.
+	\choice
+	{$\dfrac{-a^2\sqrt{3}}{2}$.}
+	{$\dfrac{a^2\sqrt{3}}{2}$.}
+	{$\dfrac{-a^2}{2}$.}
+	{\True $\dfrac{a^2}{2}$.}
+		\loigiai{
+		Gọi $O$ là tâm đáy. Vì $SO\perp(ABCD)$ nên $\overrightarrow{OS}\cdot\overrightarrow{BC}=0$. Lại có $\overrightarrow{AO}=\dfrac12(\overrightarrow{AB}+\overrightarrow{AD})$. Do $\overrightarrow{AD}=\overrightarrow{BC}$ và $AB\perp BC$, suy ra \[\overrightarrow{AS}\cdot\overrightarrow{BC}=\dfrac{a^2}{2}.\]
+	}
+\end{ex}
+	
+	%%----------Câu 6----------%%
+	\begin{ex}
+		Trong không gian $Oxyz$, cho $\vec{a}=(3;-2;1)$, $\vec{b}=(4;m;-2)$. Với giá trị nào của $m$ thì vecto $\vec{a}$ vuông góc với vecto $\vec{b}$?
+		\choice
+		{$m=6$.}
+		{$m=10$.}
+		{\True $m=5$.}
+		{$m=-5$.}
+		\loigiai{
+		Điều kiện vuông góc là $\vec a\cdot\vec b=12-2m-2=0\Rightarrow m=5$.
+	}
+\end{ex}
+	
+	%%----------Câu 7----------%%
+	\begin{ex}
+		Cho hàm số $y=f(x)$ có bảng biến thiên sau:
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[lgt=1.2,espcl=2.5]
+				{$x$ / 0.6, $f'(x)$ / 0.6, $f(x)$ / 2}
+				{$-\infty$, $-1$, $0$, $1$, $+\infty$}
+				\tkzTabLine{,-,0,+,0,-,0,+,}
+				\tkzTabVar{+/$+\infty$,-/$-2$,+/$3$,-/$-2$,+/$+\infty$}
+			\end{tikzpicture}
+		\end{center}
+		Hàm số đã cho đồng biến trên khoảng nào dưới đây?
+		\choice
+		{$(-2;3)$.}
+		{$(-\infty;-1)$.}
+		{\True $(-1;0)$.}
+		{$(-2;+\infty)$.}
+		\loigiai{
+		Từ bảng biến thiên, $f'(x)>0$ trên $(-1;0)$ và $(1;+\infty)$. Chọn $(-1;0)$.
+	}
+\end{ex}
+	
+	%%----------Câu 8----------%%
+	\begin{ex}
+		Tuổi của các học viên của một lớp tiếng Anh buổi tối ở một trung tâm ghi lại trong bảng tần số ghép nhóm sau:
+		\begin{center}
+			\begin{tabular}{|c|c|c|c|c|c|c|}
+				\hline
+				Tuổi của học viên & $[15;20)$ & $[20;25)$ & $[25;30)$ & $[30;35)$ & $[35;40)$ & \\
+				\hline
+				Số học viên & $10$ & $12$ & $14$ & $9$ & $5$ & $n=50$ \\
+				\hline
+			\end{tabular}
+		\end{center}
+		Phương sai của mẫu số liệu ghép nhóm trên thuộc khoảng nào sau đây?
+		\choice
+		{$(40;50)$.}
+		{$(20;30)$.}
+		{$(50;60)$.}
+		{\True $(30;40)$.}
+		\loigiai{
+		Các giá trị đại diện là $17{,}5;22{,}5;27{,}5;32{,}5;37{,}5$. Ta có \[\overline{x}=26{,}2,\qquad s^2=\dfrac{\sum n_i x_i^2}{50}-\overline{x}^2=38{,}81.\] Vậy $s^2\in(30;40)$.
+	}
+\end{ex}
+	
+	%%----------Câu 9----------%%
+	\begin{ex}
+		Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt là trung điểm của $AD$ và $BC$, $G$ là trung điểm của $MN$. Đẳng thức nào dưới đây là đúng?
+		\choice
+		{$\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=-2\overrightarrow{MN}$.}
+		{$\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\overrightarrow{MN}$.}
+		{\True $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\vec{0}$.}
+		{$\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=2\overrightarrow{MN}$.}
+		\loigiai{
+		Vì $M,N$ là các trung điểm nên $\overrightarrow{GA}+\overrightarrow{GD}=2\overrightarrow{GM}$ và $\overrightarrow{GB}+\overrightarrow{GC}=2\overrightarrow{GN}$. Do $G$ là trung điểm $MN$, tổng bốn vectơ bằng $\vec 0$.
+	}
+\end{ex}
+	
+	%%----------Câu 10----------%%
+	\begin{ex}
+		Trong không gian $Oxyz$, cho $\vec{a}=(3;-2;3)$, $\vec{b}=(1;4;-4)$ và $\vec{c}=(3;2;-2)$. Tọa độ của vecto $\vec{u}=2\vec{a}-\vec{b}+4\vec{c}$ là
+		\choice
+		{\True $(17;0;2)$.}
+		{$(19;8;-6)$.}
+		{$(14;2;-1)$.}
+		{$(11;6;-8)$.}
+		\loigiai{
+		$\vec u=(6;-4;6)-(1;4;-4)+(12;8;-8)=(17;0;2)$.
+	}
+\end{ex}
+	
+	%%----------Câu 11----------%%
+	\begin{ex}
+		Trong không gian $Oxyz$, cho điểm $K(1;5;-2)$ và $\overrightarrow{KH}=(3;6;4)$. Tọa độ của điểm $H$ là
+		\choice
+		{\True $(4;11;2)$.}
+		{$(-2;-1;-6)$.}
+		{$(2;1;6)$.}
+		{$(3;30;-8)$.}
+		\loigiai{
+		$H(1+3;5+6;-2+4)=(4;11;2)$.
+	}
+\end{ex}
+	
+	%%----------Câu 12----------%%
+	\begin{ex}
+		Phương trình đường tiệm cận xiên của đồ thị hàm số $y=\dfrac{-x^2+4x-2}{x+3}$ là
+		\choice
+		{$y=x+3$.}
+		{$y=-x+4$.}
+		{$y=x-7$.}
+		{\True $y=-x+7$.}
+		\loigiai{
+		Chia đa thức: $y=-x+7-\dfrac{23}{x+3}$. Vậy tiệm cận xiên là $y=-x+7$.
+	}
+\end{ex}
+	
+	\Closesolutionfile{ansex}
+	\Closesolutionfile{ans}
+	
+	%=====================================================%
+	\subsection{Trong mỗi ý a), b), c), d) ở mỗi câu, chọn Đúng hoặc Sai.}
+	\setcounter{ex}{0}
+	%------------------------------------------------------%
+	\Opensolutionfile{ansbook}[Ansbook/made1002TF]
+	\Opensolutionfile{ansex}[Ans/LGTFmade1002TF]
+	
+	%%----------Câu 1----------%%
+	\begin{ex}
+		Cho hàm số $y=f(x)=\dfrac{x^2+x+2}{x-1}$.
+		\choiceTF[t]
+		{\True Tập xác định của hàm số $y=f(x)$ là $\mathbb{R}\setminus\{1\}$.}
+		{Tâm đối xứng của đồ thị hàm số $y=f(x)$ là điểm $I(1;2)$.}
+		{Đồ thị hàm số $y=f(x)$ có hai điểm cực trị nằm cùng phía với trục hoành.}
+		{\True Gọi $M$ là giao điểm của đồ thị hàm số $y=f(x)$ với trục tung. Phương trình tiếp tuyến của đồ thị hàm số $y=f(x)$ tại điểm $M$ là $y=-3x-2$.}
+		\loigiai{
+		\begin{itemchoice}
+\item Đúng. Điều kiện $x\ne1$.
+\item Sai. Viết $f(x)=x+2+\dfrac4{x-1}$, hai tiệm cận cắt nhau tại $I(1;3)$.
+\item Sai. $f'(x)=1-\dfrac4{(x-1)^2}=0\Leftrightarrow x=-1$ hoặc $x=3$. Hai giá trị cực trị là $-1$ và $7$, trái dấu.
+\item Đúng. $f(0)=-2$, $f'(0)=-3$ nên tiếp tuyến là $y=-3x-2$.
+\end{itemchoice}
+	}
+\end{ex}
+	
+	%%----------Câu 2----------%%
+%%----------Câu 2----------%%
+\begin{ex}
+	Kết quả kiểm tra môn Tiếng Anh (cùng một đề) 
+	của học sinh hai lớp 12A và 12B được cho lần lượt 
+	bởi mẫu số liệu ghép nhóm ở Bảng A và Bảng B.
+	
+	\begin{center}
+		\begin{minipage}{0.48\linewidth}
+			\centering
+			\renewcommand{\arraystretch}{1.3}
+			\begin{tabular}{|c|c|c|}
+				\hline
+				Nhóm & 
+				\shortstack{Giá trị\\ đại diện} & Tần số\\
+				\hline
+				$[0;2)$ & $1$ & $3$\\
+				\hline
+				$[2;4)$ & $3$ & $5$\\
+				\hline
+				$[4;6)$ & $5$ & $5$\\
+				\hline
+				$[6;8)$ & $7$ & $25$\\
+				\hline
+				$[8;10)$ & $9$ & $2$\\
+				\hline
+				& & $n=40$\\
+				\hline
+			\end{tabular}
+			
+			\smallskip
+			\textbf{Bảng A}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.48\linewidth}
+			\centering
+			\renewcommand{\arraystretch}{1.3}
+			\begin{tabular}{|c|c|c|}
+				\hline
+				Nhóm & 
+				\shortstack{Giá trị\\ đại diện} & Tần số\\
+				\hline
+				$[0;2)$ & $1$ & $1$\\
+				\hline
+				$[2;4)$ & $3$ & $4$\\
+				\hline
+				$[4;6)$ & $5$ & $15$\\
+				\hline
+				$[6;8)$ & $7$ & $16$\\
+				\hline
+				$[8;10)$ & $9$ & $4$\\
+				\hline
+				& & $n=40$\\
+				\hline
+			\end{tabular}
+			
+			\smallskip
+			\textbf{Bảng B}
+		\end{minipage}
+	\end{center}
+	
+	\choiceTF[t]
+	{Độ lệch chuẩn của mẫu số liệu lớp 12A nhỏ hơn $2$.}
+	{\True Phương sai của mẫu số liệu lớp 12B lớn hơn $3$.}
+	{\True Số trung bình cộng của hai mẫu số liệu trên 
+		bằng nhau.}
+	{\True Dựa vào độ lệch chuẩn ta thấy điểm thi 
+		của học sinh lớp 12B đồng đều hơn lớp 12A.}
+	
+	\loigiai{
+		\begin{itemchoice}
+			\item 
+			Số trung bình cộng của mẫu số liệu lớp 12A là
+			\[
+			\begin{aligned}
+				\overline{x}_A
+				&=\dfrac{3\cdot1+5\cdot3+5\cdot5
+					+25\cdot7+2\cdot9}{40}\\
+				&=\dfrac{236}{40}=5{,}9.
+			\end{aligned}
+			\]
+			
+			Phương sai của mẫu số liệu lớp 12A là
+			\[
+			\begin{aligned}
+				s_A^2
+				&=\dfrac{3\cdot1^2+5\cdot3^2
+					+5\cdot5^2+25\cdot7^2
+					+2\cdot9^2}{40}
+				-\overline{x}_A^2\\
+				&=\dfrac{1560}{40}-5{,}9^2\\
+				&=39-34{,}81\\
+				&=4{,}19.
+			\end{aligned}
+			\]
+			
+			Độ lệch chuẩn của mẫu số liệu lớp 12A là
+			\[
+			s_A=\sqrt{4{,}19}
+			\approx 2{,}047>2.
+			\]
+			Vậy khẳng định a) sai.
+			
+			\item 
+			Số trung bình cộng của mẫu số liệu lớp 12B là
+			\[
+			\begin{aligned}
+				\overline{x}_B
+				&=\dfrac{1\cdot1+4\cdot3+15\cdot5
+					+16\cdot7+4\cdot9}{40}\\
+				&=\dfrac{236}{40}=5{,}9.
+			\end{aligned}
+			\]
+			
+			Phương sai của mẫu số liệu lớp 12B là
+			\[
+			\begin{aligned}
+				s_B^2
+				&=\dfrac{1\cdot1^2+4\cdot3^2
+					+15\cdot5^2+16\cdot7^2
+					+4\cdot9^2}{40}
+				-\overline{x}_B^2\\
+				&=\dfrac{1520}{40}-5{,}9^2\\
+				&=38-34{,}81\\
+				&=3{,}19>3.
+			\end{aligned}
+			\]
+			Vậy khẳng định b) đúng.
+			
+			\item 
+			Từ các kết quả trên, ta có
+			\[
+			\overline{x}_A=\overline{x}_B=5{,}9.
+			\]
+			Vậy khẳng định c) đúng.
+			
+			\item 
+			Độ lệch chuẩn của hai mẫu số liệu lần lượt là
+			\[
+			\begin{aligned}
+				s_A&=\sqrt{4{,}19}\approx2{,}047,\\
+				s_B&=\sqrt{3{,}19}\approx1{,}786.
+			\end{aligned}
+			\]
+			Vì $s_B<s_A$ nên điểm thi của học sinh 
+			lớp 12B đồng đều hơn lớp 12A.
+			
+			Vậy khẳng định d) đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+	%%----------Câu 3----------%%
+\begin{ex}
+	\immini[thm]{
+		Hình bên minh hoạ sơ đồ một ngôi nhà trong hệ toạ độ $Oxyz$, 
+		trong đó $OABC.DEFG$ là hình hộp chữ nhật, $EFN.DGM$ là hình lăng trụ đứng 
+		và các điểm có toạ độ như hình vẽ.
+	}{
+\begin{tikzpicture}[line join=round, line cap=round,>=stealth, scale=0.5]
+	\definecolor{myblue}{RGB}{50,65,170}
+	\definecolor{mypoint}{RGB}{180,20,20}
+	\tikzset{myline/.style={thick, myblue},mydashed/.style={thick, myblue, dashed}
+	}
+	\begin{scope}[x={(-0.36cm,-0.34cm)}, y={(1.0cm,0.0cm)}, z={(0.0cm,1.06cm)}]
+		\coordinate (O) at (0,0,0);
+		\coordinate (A) at (7,0,0);
+		\coordinate (B) at (7,6,0);
+		\coordinate (C) at (0,6,0);
+		\coordinate (D) at (0,0,4);
+		\coordinate (E) at (7,0,4);
+		\coordinate (F) at (7,6,4);
+		\coordinate (G) at (0,6,4);
+		\coordinate (M) at (0,3,5);
+		\coordinate (N) at (7,3,5);
+		\draw[mydashed] (O) -- (A);
+		\draw[mydashed] (O) -- (C);
+		\draw[mydashed] (O) -- (D);
+		\draw[mydashed] (D) -- (G);
+		\draw[myline] (A) -- (B) -- (C) -- (G) -- (F) -- (B);
+		\draw[myline] (A) -- (E) -- (F);
+		\draw[myline] (E) -- (D) -- (M) -- (G);
+		\draw[myline] (E) -- (N) -- (F);
+		\draw[myline] (M) -- (N);
+		\foreach \p in {O,A,B,C,D,E,F,G,M,N} {\fill[mypoint] (\p) circle (1pt);
+		}
+		\node[anchor=east, shift={(180:3pt)}] at (A) {$A$};
+		\node[anchor=north west, shift={(-30:2pt)}] at (B) {$B(7;6;0)$};
+		\node[anchor=west, shift={(0:3pt)}] at (C) {$C$};
+		\node[anchor=east, shift={(180:3pt)}] at (D) {$D(0;0;4)$};
+		\node[anchor=east, shift={(180:3pt)}] at (E) {$E$};
+		\node[anchor=west, shift={(0:3pt)}] at (F) {$F$};
+		\node[anchor=west, shift={(0:3pt)}] at (G) {$G$};
+		\node[anchor=west, shift={(0:3pt)}] at (M) {$M(0;3;5)$};
+		\node[anchor=west, shift={(0:3pt)}] at (N) {$N(7;3;5)$};
+		\node[anchor=north west, shift={(-40:2pt)}] at (O) {$O(0;0;0)$};
+	\end{scope}
+\end{tikzpicture}
+	}
+	\choiceTF[t]
+	{\True Điểm $F(7;6;4)$.}
+	{\True Độ dài $FN=\sqrt{10}$.}
+	{Tích vô hướng $\overrightarrow{FN}\cdot\overrightarrow{FE}=-18$.}
+	{Độ dốc của mái nhà (góc $\widehat{NFE}$) xấp xỉ bằng $20,4^\circ$ (kết quả làm tròn đến hàng đơn vị).}
+	\loigiai{
+		Từ hình vẽ, ta đọc được các tọa độ
+		\[
+		E(7;0;4),\quad F(7;6;4),\quad N(7;3;5).
+		\]
+		
+		\begin{itemchoice}
+			\item Xét mệnh đề a):
+			
+			Điểm $F$ trên hình có tọa độ
+			\[
+			F(7;6;4).
+			\]
+			Vậy mệnh đề a) đúng.
+			
+			\item Xét mệnh đề b):
+			
+			Ta có
+			\[
+			\overrightarrow{FN}
+			=
+			(x_N-x_F;\,y_N-y_F;\,z_N-z_F)
+			=
+			(7-7;\,3-6;\,5-4)
+			=
+			(0;-3;1).
+			\]
+			Suy ra
+			\[
+			FN=\left|\overrightarrow{FN}\right|
+			=\sqrt{0^2+(-3)^2+1^2}
+			=\sqrt{10}.
+			\]
+			Vậy mệnh đề b) đúng.
+			
+			\item Xét mệnh đề c):
+			
+			Ta có
+			\[
+			\overrightarrow{FE}
+			=
+			(x_E-x_F;\,y_E-y_F;\,z_E-z_F)
+			=
+			(7-7;\,0-6;\,4-4)
+			=
+			(0;-6;0).
+			\]
+			Khi đó
+			\[
+			\overrightarrow{FN}\cdot\overrightarrow{FE}
+			=
+			0\cdot 0+(-3)\cdot(-6)+1\cdot 0
+			=18.
+			\]
+			Do đó
+			\[
+			\overrightarrow{FN}\cdot\overrightarrow{FE}\ne -18.
+			\]
+			Vậy mệnh đề c) sai.
+			
+			\item Xét mệnh đề d):
+			
+			Góc $\widehat{NFE}$ là góc giữa hai vectơ
+			$\overrightarrow{FN}$ và $\overrightarrow{FE}$.
+			
+			Ta có
+			\[
+			\cos\widehat{NFE}
+			=
+			\dfrac{\overrightarrow{FN}\cdot\overrightarrow{FE}}
+			{\left|\overrightarrow{FN}\right|\cdot\left|\overrightarrow{FE}\right|}
+			=
+			\dfrac{18}{\sqrt{10}\cdot 6}
+			=
+			\dfrac{3}{\sqrt{10}}.
+			\]
+			Suy ra
+			\[
+			\widehat{NFE}
+			=
+			\arccos\left(\dfrac{3}{\sqrt{10}}\right)
+			\approx 18{,}4^\circ.
+			\]
+			Làm tròn đến hàng đơn vị, ta được
+			\[
+			\widehat{NFE}\approx 18^\circ.
+			\]
+			Như vậy góc này không xấp xỉ $20{,}4^\circ$.
+			Vậy mệnh đề d) sai.
+		\end{itemchoice}
+		
+		Kết luận:
+		\[
+		\text{a) Đúng;\quad b) Đúng;\quad c) Sai;\quad d) Sai.}
+		\]
+	}
+\end{ex}
+	%%----------Câu 4----------%%
+	\begin{ex}
+		Một hộ làm nghề dệt vải lụa tơ tằm sản xuất mỗi ngày được $x$ mét vải lụa ($1\le x\le 18$). Tổng chi phí sản xuất $x$ mét vải lụa, tính bằng nghìn đồng, cho bởi hàm chi phí: $C(x)=x^3-3x^2-20x+500$. Giả sử hộ làm nghề dệt này bán hết sản phẩm mỗi ngày với giá $220$ nghìn đồng/mét và phải nộp thuế kinh doanh bằng $15\%$ doanh thu bán hàng. Gọi $B(x)$ là doanh thu bán hàng và $L(x)$ là lợi nhuận sau thuế thu được khi bán $x$ mét vải lụa. Khi đó:
+		\choiceTF[t]
+		{\True Biểu thức tính $B(x)$ theo $x$ là $B(x)=220x$.}
+		{Biểu thức tính $L(x)$ theo $x$ là $L(x)=-x^3+3x^2+240x-500$.}
+		{\True Nếu bán được $5$ mét vải lụa thì hộ làm nghề dệt lai sau thuế được $485$ nghìn đồng.}
+		{\True Để đạt lợi nhuận sau thuế tối đa mỗi ngày thì hộ làm nghề dệt cần sản xuất và bán ra mỗi ngày khoảng $9,4$ mét vải lụa (làm tròn kết quả đến hàng phần chục).}
+		\loigiai{
+		\begin{itemchoice}
+\item Đúng. $B(x)=220x$.
+\item Sai. Lợi nhuận sau thuế là $L(x)=0{,}85B(x)-C(x)=-x^3+3x^2+207x-500$.
+\item Đúng. $L(5)=-125+75+1035-500=485$ (nghìn đồng).
+\item Đúng. $L'(x)=-3x^2+6x+207$. Nghiệm dương là $x=1+\sqrt{70}\approx9{,}4$. Đạo hàm đổi dấu từ dương sang âm tại nghiệm này trên $[1;18]$, nên lợi nhuận lớn nhất tại đó.
+\end{itemchoice}
+	}
+\end{ex}
+	
+	\Closesolutionfile{ansex}
+	\Closesolutionfile{ansbook}
+	
+	%=====================================================%
+	\subsection{Trả lời ngắn. Ghi đáp án}
+	\setcounter{ex}{0}
+	%------------------------------------------------------%
+	\Opensolutionfile{ansbt}[Ansbook/made1002SA]
+	\Opensolutionfile{ansex}[Ans/LGTLNmade1002SA]
+	
+	%%----------Câu 1----------%%
+	\begin{bt}
+		Một cửa hàng thực phẩm bán thịt gà với chi phí mua vào là $120$ nghìn đồng $/1\text{ kg}$, bán ra là $150$ nghìn đồng $/1\text{ kg}$. Với giá bán này thì một tháng cửa hàng bán được $1000\text{ kg}$. Nhằm đẩy mạnh hơn nữa doanh số tiêu thụ trong một tháng, của hàng dự định giảm giá bán và ước tính rằng nếu giảm $1\text{ nghìn đồng } / 1\text{ kg}$ thì khối lượng thịt gà bán ra trong một tháng sẽ tăng thêm $50\text{ kg}$. Cửa hàng phải định giá bán mới là bao nhiêu nghìn đồng một kilôgam để lợi nhuận thu được trong tháng cao nhất?
+		\shortans{145}
+		\loigiai{
+		Gọi $t$ là số nghìn đồng giảm trên mỗi kilôgam, $0\le t\le30$. Lợi nhuận là \[L(t)=(30-t)(1000+50t)=-50t^2+500t+30000.\] Hàm đạt cực đại tại $t=5$. Giá mới là $150-5=145$ nghìn đồng/kg.
+	}
+\end{bt}
+	
+	%%----------Câu 2----------%%
+	\begin{bt}
+		Giáo viên tìm hiểu thời gian hoàn thành một bài tập của một số học sinh thu được kết quả như sau:
+		\begin{center}
+			\begin{tabular}{|c|c|c|c|c|c|}
+				\hline
+				Thời gian (phút) & $[0;4)$ & $[4;8)$ & $[8;12)$ & $[12;16)$ & $[16;20)$ \\
+				\hline
+				Số học sinh & $2$ & $4$ & $7$ & $4$ & $3$ \\
+				\hline
+			\end{tabular}
+		\end{center}
+		Giáo viên muốn xác định mức thời gian chuẩn sao cho có $75\%$ học sinh hoàn thành bài tập trong khoảng thời gian không vượt quá mức này. Hỏi mức thời gian chuẩn đó là bao nhiêu phút?
+		\shortans{14}
+		\loigiai{
+		Ta có $n=20$, vị trí $Q_3$ là $15$, thuộc nhóm $[12;16)$. \[Q_3=12+\dfrac{15-13}{4}\cdot4=14\ \text{phút}.\]
+	}
+\end{bt}
+	
+	%%----------Câu 3----------%%
+	\begin{bt}
+		Trong không gian $Oxyz$, cho hai điểm $A(4;2;-1)$, $B(1;-1;2)$. Điểm $N(a;b;0)$ thuộc mặt phẳng $(Oxy)$ sao cho $A, B, N$ thẳng hàng. Tính giá trị biểu thức $P=a+2b$.
+		\shortans{5}
+		\loigiai{
+		$\overrightarrow{AB}=(-3;-3;3)$. Đặt $N=(4-3t;2-3t;-1+3t)$. Vì $N\in(Oxy)$ nên $t=\dfrac13$. Suy ra $N(3;1;0)$ và $P=3+2\cdot1=5$.
+	}
+\end{bt}
+	
+	%%----------Câu 4----------%%
+	\begin{bt}
+\immini[thm]{		Hình dáng phần đất liền của hai xã thuộc tỉnh Đồng Tháp được mô hình hóa bởi đồ thị hàm số $y=\dfrac{x^2+ax+b}{x-2}$; biết đồ thị có một điểm cực trị là $(1;1)$, với hệ trục tọa độ $Oxy$ như hình vẽ, đơn vị trên mỗi trục là $10\text{ mét}$. Để thuận tiện cho giao thông hai xã, lãnh đạo tỉnh đã phê duyệt dự án xây một chiếc cầu nối phần đất liền của hai xã này. Nhằm tiết kiệm chi phí cho công trình, người kỹ sư trưởng thiết kế có nhiệm vụ nghiên cứu để chọn được hai vị trí $A, B$ trên phần đất liền hai xã sao cho độ dài chiếc cầu (đoạn $AB$) là ngắn nhất có thể. Hỏi độ dài ngắn nhất của chiếc cầu đó (tính theo đường chim bay) là bao nhiêu mét (làm tròn đến hàng phần chục)?}{	\begin{tikzpicture}[line join=round, line cap=round,>=stealth, scale=0.75]
+		\definecolor{skyblue}{RGB}{180,215,230}
+		\definecolor{forest}{RGB}{35,85,55}
+		\definecolor{pinkdot}{RGB}{235,20,120}
+		\clip (-2.3,-2.3) rectangle (2.6,2.6);
+		\fill[skyblue] (-2.5,-2.5) rectangle (2.8,2.8);
+		\fill[forest] (-2.5,-2.5) -- (-2.5,-2.5)
+		.. controls (-1.2,-1.0) and (-0.2,0.5).. (0.5,0.95)
+		.. controls (0.8,1.0) and (1.0,1.0).. (1.0,1.0)
+		.. controls (1.2,1.0) and (1.32,-0.2).. (1.35,-2.5)
+		-- cycle;
+		\fill[forest] (1.45,2.8)
+		.. controls (1.5,1.4) and (1.75,1.3).. (2.0,1.6)
+		.. controls (2.3,1.9) and (2.6,2.3).. (2.8,2.5)
+		-- (2.8,2.8) -- cycle;
+		\draw[line width=1.2pt] (-2.5,-2.5)
+		.. controls (-1.2,-1.0) and (-0.2,0.5).. (0.5,0.95)
+		.. controls (0.8,1.0) and (1.0,1.0).. (1.0,1.0)
+		.. controls (1.2,1.0) and (1.32,-0.2).. (1.35,-2.5);
+		\draw[line width=1.2pt] (1.45,2.8)
+		.. controls (1.5,1.4) and (1.75,1.3).. (2.0,1.6)
+		.. controls (2.3,1.9) and (2.6,2.3).. (2.8,2.5);
+		\draw[->, line width=0.9pt] (-2.3,0) -- (2.5,0) node[below] {$x$}
+		(0,-2.3) -- (0,2.5) node[left] {$y$};
+		\draw[dashed, line width=0.6pt] (0,1) -- (1,1) -- (1,0);
+		\draw[line width=0.6pt] (-0.06,1) -- (0,1)
+		(1,-0.06) -- (1,0);
+		\foreach \p in {(0,0),(1,1)}{\fill[pinkdot, draw=black, line width=0.3pt] \p circle (1pt);
+		}
+		\node[shift={(225:8pt)}] at (0,0) {$O$};
+		\node[shift={(180:7pt)}] at (0,1) {$1$};
+		\node[shift={(270:8pt)}] at (1,0) {$1$};
+\end{tikzpicture}}
+		\shortans{43,9}
+		\loigiai{
+		Từ $f(1)=1$, $f'(1)=0$ suy ra $a=b=-1$. Đặt $t=x-2$, ta có $y-3=t+\dfrac1t$. Hai nhánh đối xứng qua $I(2;3)$. Với hai điểm trên hai nhánh, đặt hoành độ tương đối là $u$ và $-v$ ($u,v>0$), $s=u+v$. Khi đó
+\[AB^2=s^2+\left(s+\dfrac1u+\dfrac1v\right)^2\ge s^2+\left(s+\dfrac4s\right)^2=2s^2+8+\dfrac{16}{s^2}\ge8+8\sqrt2.\]
+Dấu bằng đạt được khi $u=v$ và $s^4=8$. Với đơn vị $10\ \mathrm{m}$, độ dài nhỏ nhất là $10\sqrt{8+8\sqrt2}\approx43{,}9\ \mathrm{m}$.
+	}
+\end{bt}
+	
+	%%----------Câu 5----------%%
+
+		\begin{bt}
+			\immini[thm]{
+				Từ một tấm bìa hình chữ nhật có chiều rộng $30\text{ cm}$ và chiều dài $80\text{ cm}$ như hình a), người ta cắt ở bốn góc bốn hình vuông có cạnh $x$ với $5\le x\le 8$ và gấp lại để tạo thành chiếc hộp có dạng hình hộp chữ nhật không nắp như hình b). Tìm $x$ để thể tích chiếc hộp là lớn nhất (kết quả làm tròn đến hàng phần mười).
+			}{
+				\begin{tikzpicture}[line join=round, line cap=round,>=stealth, scale=0.5]
+					\def\w{5.0}
+					\def\h{3.6}
+					\def\x{0.8}
+					\draw[line width=0.6pt] (0,0) rectangle (\w,\h)
+					(0,\h-\x) -- (\x,\h-\x)
+					(\w-\x,\h-\x) -- (\w,\h-\x)
+					(0,\x) -- (\x,\x)
+					(\w-\x,\x) -- (\w,\x)
+					(\x,\h) -- (\x,\h-\x)
+					(\w-\x,\h) -- (\w-\x,\h-\x)
+					(\x,0) -- (\x,\x)
+					(\w-\x,0) -- (\w-\x,\x);
+					\draw[dashed, line width=0.6pt] (\x,\h-\x) -- (\w-\x,\h-\x)
+					(\x,\x) -- (\w-\x,\x)
+					(\x,\x) -- (\x,\h-\x)
+					(\w-\x,\x) -- (\w-\x,\h-\x);
+					\node at (0.4*\x,\h + 0.25) {$x$};
+					\node at (\w - 0.4*\x,\h + 0.25) {$x$};
+					\node at (0.4*\x,-0.25) {$x$};
+					\node at (\w - 0.4*\x,-0.25) {$x$};
+					\node at (-0.25,\h - 0.5*\x) {$x$};
+					\node at (-0.25,0.5*\x) {$x$};
+					\node at (\w + 0.25,\h - 0.5*\x) {$x$};
+					\node at (\w + 0.25,0.5*\x) {$x$};
+					\draw[<->, line width=0.5pt] (-0.8,0) -- (-0.8,\h) node[midway, rotate=90, above] {30 cm}
+					(0,-1.0) -- (\w,-1.0) node[midway, above] {80 cm};
+					\node at (0.5*\w,-1.6) {a)};
+					\begin{scope}[xshift=7.0cm, yshift=-0.9cm]
+						\def\bw{3.0}
+						\def\bh{2.0}
+						\def\dx{0.8}
+						\def\dy{0.8}
+						\coordinate (FBL) at (0,0);
+						\coordinate (FBR) at (\bw,0);
+						\coordinate (FTR) at (\bw,\bh);
+						\coordinate (FTL) at (0,\bh);
+						\coordinate (BBL) at (\dx,\dy);
+						\coordinate (BBR) at (\bw+\dx,\dy);
+						\coordinate (BTR) at (\bw+\dx,\bh+\dy);
+						\coordinate (BTL) at (\dx,\bh+\dy);
+						\draw[line width=0.6pt] (FBL) -- (FBR) -- (FTR) -- (FTL) -- cycle
+						(FTL) -- (BTL) -- (BTR) -- (FTR)
+						(FBR) -- (BBR) -- (BTR);
+						\draw[dashed, line width=0.6pt] (FBL) -- (BBL)
+						(BBL) -- (BBR)
+						(BBL) -- (BTL);
+						\node at (0.5*\bw + 0.5*\dx,-0.7) {b)};
+					\end{scope}
+				\end{tikzpicture}
+			}
+			\shortans{6,7}
+			\loigiai{
+				Sau khi cắt bốn hình vuông cạnh $x$ và gấp lên, chiếc hộp thu được có:
+				
+				\begin{itemize}
+					\item chiều cao là $x$ (cm),
+					\item chiều rộng đáy là $30-2x$ (cm),
+					\item chiều dài đáy là $80-2x$ (cm).
+				\end{itemize}
+				
+				Vì $5\le x\le 8$ nên các kích thước của hộp đều dương.
+				
+				Thể tích của chiếc hộp là
+				\[
+				\begin{aligned}
+					V(x)&=x(30-2x)(80-2x) \\
+					&=x(2400-220x+4x^2) \\
+					&=4x^3-220x^2+2400x.
+				\end{aligned}
+				\]
+				
+				Xét hàm số $V(x)$ trên đoạn $[5;8]$.
+				
+				Ta có
+				\[
+				\begin{aligned}
+					V'(x)&=12x^2-440x+2400 \\
+					&=4(3x^2-110x+600) \\
+					&=12\left(x-\dfrac{20}{3}\right)(x-30).
+				\end{aligned}
+				\]
+				
+				Cho
+				\[
+				V'(x)=0
+				\Leftrightarrow
+				x=\dfrac{20}{3}\ \text{hoặc}\ x=30.
+				\]
+				
+				Do $x\in[5;8]$ nên chỉ có
+				\[
+				x=\dfrac{20}{3}
+				\]
+				thuộc đoạn đang xét.
+				
+				Xét dấu $V'(x)$ trên $[5;8]$:
+				\begin{itemize}
+					\item với $5<x<\dfrac{20}{3}$ thì $V'(x)>0$,
+					\item với $\dfrac{20}{3}<x<8$ thì $V'(x)<0$.
+				\end{itemize}
+				
+				Vậy $V(x)$ tăng trên $\left[5;\dfrac{20}{3}\right]$ và giảm trên $\left[\dfrac{20}{3};8\right]$.
+				Suy ra thể tích lớn nhất khi
+				\[
+				x=\dfrac{20}{3}\approx 6{,}666\ldots
+				\]
+				
+				Làm tròn đến hàng phần mười, ta được
+				\[
+				\boxed{x\approx 6{,}7\text{ cm}}.
+				\]
+			}
+		\end{bt}
+	
+	
+%%----------Câu 6----------%%
+\begin{bt}
+	Trong không gian với hệ tọa độ $Oxyz$, cho ba điểm
+	$A(1;-2;2)$, $B(3;1;-1)$, $C(2;2;0)$.
+	Điểm $M$ có tọa độ $M(a;b;c)$ thuộc mặt phẳng
+	$(Oyz)$ sao cho
+	$\left|3\overrightarrow{MA}+2\overrightarrow{MB}
+	-\overrightarrow{MC}\right|$
+	đạt giá trị nhỏ nhất.
+	Giá trị của biểu thức $P=3a-2b+c$ bằng bao nhiêu?
+	\shortans{4}
+	\loigiai{
+		Gọi $G$ là điểm thỏa mãn
+		\[
+		3\overrightarrow{GA}
+		+2\overrightarrow{GB}
+		-\overrightarrow{GC}=\vec{0}.
+		\]
+		
+		Theo quy tắc ba điểm, ta có
+		\[
+		\begin{aligned}
+			&3\overrightarrow{GA}
+			+2\overrightarrow{GB}
+			-\overrightarrow{GC}=\vec{0}\\
+			\Leftrightarrow\;&
+			3(\overrightarrow{OA}-\overrightarrow{OG})
+			+2(\overrightarrow{OB}-\overrightarrow{OG})\\
+			&-(\overrightarrow{OC}-\overrightarrow{OG})
+			=\vec{0}\\
+			\Leftrightarrow\;&
+			4\overrightarrow{OG}
+			=3\overrightarrow{OA}
+			+2\overrightarrow{OB}
+			-\overrightarrow{OC}.
+		\end{aligned}
+		\]
+		
+		Suy ra
+		\[
+		\overrightarrow{OG}
+		=\dfrac{3\overrightarrow{OA}
+			+2\overrightarrow{OB}
+			-\overrightarrow{OC}}{4}.
+		\]
+		
+		Tọa độ của điểm $G$ được xác định như sau:
+		\[
+		\begin{aligned}
+			x_G
+			&=\dfrac{3x_A+2x_B-x_C}{4}\\
+			&=\dfrac{3\cdot1+2\cdot3-2}{4}
+			=\dfrac74,\\
+			y_G
+			&=\dfrac{3y_A+2y_B-y_C}{4}\\
+			&=\dfrac{3\cdot(-2)+2\cdot1-2}{4}
+			=-\dfrac32,\\
+			z_G
+			&=\dfrac{3z_A+2z_B-z_C}{4}\\
+			&=\dfrac{3\cdot2+2\cdot(-1)-0}{4}
+			=1.
+		\end{aligned}
+		\]
+		
+		Vậy
+		\[
+		G\left(\dfrac74;-\dfrac32;1\right).
+		\]
+		
+		Mặt khác, ta có
+		\[
+		\begin{aligned}
+			&3\overrightarrow{MA}
+			+2\overrightarrow{MB}
+			-\overrightarrow{MC}\\
+			&=3(\overrightarrow{MG}+\overrightarrow{GA})
+			+2(\overrightarrow{MG}+\overrightarrow{GB})\\
+			&\quad-(\overrightarrow{MG}+\overrightarrow{GC})\\
+			&=4\overrightarrow{MG}
+			+3\overrightarrow{GA}
+			+2\overrightarrow{GB}
+			-\overrightarrow{GC}\\
+			&=4\overrightarrow{MG}.
+		\end{aligned}
+		\]
+		
+		Do đó
+		\[
+		\left|3\overrightarrow{MA}
+		+2\overrightarrow{MB}
+		-\overrightarrow{MC}\right|
+		=4MG.
+		\]
+		
+		\immini[thm]{
+			Vì $M$ thuộc mặt phẳng $(Oyz)$ nên
+			$MG$ đạt giá trị nhỏ nhất khi $M$
+			là hình chiếu vuông góc của $G$ lên
+			mặt phẳng $(Oyz)$.
+			
+			Mặt phẳng $(Oyz)$ có phương trình $x=0$.
+			
+			Do đó
+			\[
+			M\left(0;-\dfrac32;1\right).
+			\]
+		}{
+			\begin{tikzpicture}[
+				line join=round,line cap=round,
+				>=stealth,scale=0.9,
+				x={(0.85cm,-0.4cm)},
+				y={(0.9cm,0cm)},
+				z={(0cm,1cm)},
+				font=\small
+				]
+				
+				% Khai bao cac diem
+				\coordinate (O) at (0,0,0);
+				\coordinate (M) at (0,-1.5,1);
+				\coordinate (G) at (1.75,-1.5,1);
+				
+				% Mat phang Oyz
+				\fill[cyan!12]
+				(0,-2.8,-0.6)--(0,1.5,-0.6)
+				--(0,1.5,2.5)--(0,-2.8,2.5)--cycle;
+				
+				\draw[cyan!60!black]
+				(0,-2.8,-0.6)--(0,1.5,-0.6)
+				--(0,1.5,2.5)--(0,-2.8,2.5)--cycle;
+				
+				% He truc toa do
+				\draw[->] (O)--(3.5,0,0)
+				node[right]{$x$};
+				\draw[->] (0,-3,0)--(0,2,0)
+				node[right]{$y$};
+				\draw[->] (0,0,-0.8)--(0,0,3)
+				node[above]{$z$};
+				
+				% Duong vuong goc tu G den Oyz
+				\draw[red,thick] (M)--(G)
+				node[midway,above,sloped]{$\dfrac74$};
+				
+				% Duong chieu tren mat phang
+				\draw[dashed,gray]
+				(0,-1.5,0)--(M)--(0,0,1);
+				
+				% Ky hieu vuong goc
+				\draw[thin]
+				(0,-1.25,1)
+				--(0.25,-1.25,1)
+				--(0.25,-1.5,1);
+				
+				% Danh dau cac diem
+				\foreach \p/\g in {O/-135,M/135,G/0}
+				{
+					\fill[blue!70!black] (\p) circle (1pt);
+					\node[shift={(\g:7pt)}]
+					at (\p) {$\p$};
+				}
+				
+				\node[below] at (0,-1.5,0)
+				{$-\dfrac32$};
+				\node[right] at (0,0,1) {$1$};
+				\node[cyan!60!black] at (0,0.8,2)
+				{$(Oyz)$};
+			\end{tikzpicture}
+		}
+		
+		Suy ra
+		\[
+		a=0,\qquad b=-\dfrac32,\qquad c=1.
+		\]
+		
+		Vậy giá trị của biểu thức cần tìm là
+		\[
+		\begin{aligned}
+			P&=3a-2b+c\\
+			&=3\cdot0-2\cdot\left(-\dfrac32\right)+1\\
+			&=3+1\\
+			&=\boxed{4}.
+		\end{aligned}
+		\]
+	}
+\end{bt}
+	
+	\Closesolutionfile{ansex}
+	\Closesolutionfile{ansbt}
+	
+	%----------------------------------------------%
+	\newpage
+	
+	%=====================================================%
+	
+	%\begin{center}
+	%   \Large\bfseries\sffamily PHẦN ĐÁP ÁN  \\ Chương~\ref{sec:\thesection}:~\nameref{sec:\thesection}
+	%\end{center}
+	%\setcounterref{subsection}{0}
+	%\begin{enumerate}
+	% \item {\Large\textcolor{red}{\textbf{Trắc nghiệm}}}
+	%\begin{flushleft}
+	%\input{Ans/made1002TN}
+	%\end{flushleft}
+	% \item {\Large\textcolor{red}{\textbf{Đúng Sai }}}
+	%\begin{flushleft}
+	%\input{Ansbook/made1002TF}
+	%\end{flushleft}
+	%\item {\Large\textcolor{red}{\textbf{Trả lời ngắn}}}
+	%\begin{flushleft}
+	%\input{Ansbook/made1002SA}
+	%\end{flushleft}
+	%\item {\Large\textcolor{red}{\textbf{Bài tập tự luận}}}
+	%\begin{flushleft}
+	%\input{Ans/LGTLmade1002BT}
+	%\end{flushleft}
+	%\end{enumerate}
+	%\newpage
+	
+	%=====================================================%
+	%\begin{center}
+	%\Large\bfseries\sffamily PHẦN ĐÁP ÁN CHI TIẾT \\  Chương~\ref{sec:\thesection}:~\nameref{sec:\thesection}
+	%\end{center}
+	
+	%\setcounterref{subsection}{0}
+	%\begin{enumerate}
+	%\item {\Large\textcolor{red}{\textbf{Trắc nghiệm}}}
+	%\input{Ans/LGmade1002TN}
+	%\item {\Large\textcolor{red}{\textbf{Đúng Sai }}}
+	%\input{Ans/LGTFmade1002TF}
+	% \item {\Large\textcolor{red}{\textbf{Trả lời ngắn}}}
+	%\input{Ans/LGTLNmade1002SA}
+	% \item {\Large\textcolor{red}{\textbf{Bài tập tự luận}}}
+	%\input{Ans/LGTLmade1002BT}
+	%\end{enumerate}
+	%\newpage
+	
