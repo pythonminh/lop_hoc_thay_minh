@@ -213,7 +213,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=11"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=10"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -257,7 +257,7 @@
       }
       return;
     }
-    const d = $("#vipDlg"); $("#vipMsg").textContent = ""; $("#vipMove").hidden = true; $("#vipMoveOut").textContent = ""; $("#vipPin").value = ""; $("#admPw").value = ""; try { if (!$("#vipPhone").value) $("#vipPhone").value = localStorage.getItem("lhm-vip-phone") || ""; } catch {} d.showModal(); setLoginMode(loginMode); if (loginMode === "hs" && $("#vipPhone").value) $("#vipPin").focus();
+    const d = $("#vipDlg"); $("#vipMsg").textContent = ""; $("#vipMove").hidden = true; $("#vipMoveOut").textContent = ""; $("#vipPin").value = ""; $("#admPw").value = ""; d.showModal(); setLoginMode(loginMode);
   }
 
   /* ================= mở khóa ================= */
@@ -314,7 +314,7 @@
         const r = await vipApi("/api/vip/pin-login", { phone, pin, remember: $("#vipRemember").checked });
         if (r.deviceBound !== true || !/^[a-f0-9]{48}$/.test(r.token || "")) throw Error("Phiên VIP không hợp lệ.");
         await vipCheck(r.token);
-        try { sessionStorage.setItem("lhm-online-vip-token", r.token); localStorage.setItem("lhm-vip-phone", phone); if ($("#vipRemember").checked) localStorage.setItem(VIP_SESSION, JSON.stringify({ token: r.token, expires: vipState.expires })); } catch {}
+        try { sessionStorage.setItem("lhm-online-vip-token", r.token); if ($("#vipRemember").checked) localStorage.setItem(VIP_SESSION, JSON.stringify({ token: r.token, expires: vipState.expires })); } catch {}
         $("#vipDlg").close(); syncUnlock(); toast("Đã đăng nhập VIP: xem được lời giải."); route();
       } catch (err) { msg.textContent = err.status === 404 ? "Máy chủ chưa hỗ trợ PIN. Liên hệ thầy." : err.message; $("#vipMove").hidden = err.status !== 403; }
       finally { btn.disabled = false; }
@@ -998,31 +998,7 @@
     } catch (e) { console.error(e); view().innerHTML = `<p class="err">Có lỗi: ${esc(e.message)}</p>`; }
   }
 
-  /* ================= cài thành app (PWA) ================= */
-  function initInstall() {
-    const b = $("#installBtn"); if (!b) return;
-    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-    if (standalone) return;
-    let ev = null;
-    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; b.hidden = false; });
-    addEventListener("appinstalled", () => { b.hidden = true; toast("Đã cài app Lớp Học Thầy Minh."); });
-    if (ios) b.hidden = false;
-    b.onclick = async () => {
-      if (ev) { ev.prompt(); const r = await ev.userChoice; if (r.outcome === "accepted") b.hidden = true; ev = null; return; }
-      const d = document.createElement("dialog");
-      d.innerHTML = `<form method="dialog"><h3>📲 Cài app lên màn hình</h3>${ios
-        ? `<ol class="steps"><li>Mở trang này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> <span class="kbd">⎋↑</span> ở thanh dưới.</li><li>Chọn <b>Thêm vào MH chính</b> (Add to Home Screen) › <b>Thêm</b>.</li></ol>
-           <p class="muted sm">Trên iPhone/iPad, app cài xong là một "máy" riêng: học viên VIP cần đăng nhập lại một lần trong app và nếu báo "thiết bị chưa được duyệt" thì bấm xin đổi máy để thầy duyệt.</p>`
-        : `<ol class="steps"><li>Mở trang bằng <b>Chrome</b> hoặc <b>Edge</b>.</li><li>Bấm menu <b>⋮</b> › <b>Cài đặt ứng dụng</b> / <b>Thêm vào màn hình chính</b>.</li></ol>`}
-        <div class="row end"><button class="btn primary" value="ok">Đã hiểu</button></div></form>`;
-      document.body.append(d); d.addEventListener("close", () => d.remove()); d.showModal();
-    };
-  }
-
   async function boot() {
-    initInstall();
     initUnlock();
     // link cũ dạng ?view=bank, ?tab=de
     const p = new URLSearchParams(location.search);
