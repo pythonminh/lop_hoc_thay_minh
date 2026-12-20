@@ -83,9 +83,63 @@
     const r = await fetch(urlOf(f.path) + "?v=" + (S.manifest.version || 0) + (f.live ? "&l=" + Date.now() : ""));
     if (!r.ok) throw Error("Không tải được tệp " + f.path);
     const text = await r.text();
-    const nodes = LX.parseDoc(text);
-    const doc = { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q) };
+    const nodes = markClusters(LX.parseDoc(text));
+    numberDoc(nodes, f.kind === "exam");
+    const doc = { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q), exam: f.kind === "exam" };
     S.docs.set(f.id, doc); return doc;
+  }
+
+  /* ---------- đề chùm & đánh số theo phần ---------- */
+  // "Sử dụng (các) thông tin sau cho Câu 1, câu 2 và Câu 3:" / "Dùng thông tin sau để trả lời câu 4 và 5:" / "... từ câu 1 đến câu 3"
+  const CL_RE = /(?:Sử dụng|Dùng)\s+(?:các\s+)?(?:thông tin|dữ kiện|dữ liệu)(?:\s+(?:sau|dưới đây))?(?:\s+để\s+trả\s+lời)?\s+(?:cho\s+)?(?:các\s+)?[Cc]âu\s*([0-9][0-9,;\s–\-]*(?:\s*(?:và|đến|tới)\s*(?:[Cc]âu\s*)?[0-9]+|\s*,?\s*[Cc]âu\s*[0-9]+)*)\s*:?/;
+  function clusterCount(ref) {
+    const nums = (ref.match(/\d+/g) || []).map(Number);
+    if (nums.length === 2 && /đến|tới|–|-/.test(ref)) return Math.max(1, nums[1] - nums[0] + 1);
+    return nums.length;
+  }
+  function markClusters(nodes) {
+    const out = []; let id = 0;
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      const m = n.t === "text" && CL_RE.exec(n.src);
+      const cnt = m ? clusterCount(m[1]) : 0;
+      if (!m || cnt < 2 || cnt > 10) { out.push(n); continue; }
+      // tách phần chữ đứng trước câu dẫn (nếu có) ra thành đoạn thường
+      let a = n.src.lastIndexOf("\n", m.index); a = a < 0 ? 0 : a;
+      const pre = n.src.slice(0, a), ctxSrc = n.src.slice(a);
+      if (pre.trim()) out.push({ t: "text", src: pre });
+      const cl = ++id; out.push({ t: "text", src: ctxSrc, cl });
+      let k = 0;
+      for (let j = i + 1; j < nodes.length && k < cnt; j++) {
+        const x = nodes[j]; if (x.t === "h") break; if (x.t !== "q") continue;
+        Object.assign(x.q, { cl, clk: k++, clSrc: ctxSrc });
+      }
+      for (const x of nodes.slice(i + 1)) if (x.t === "q" && x.q.cl === cl) x.q.cln = k;
+    }
+    return out;
+  }
+  // Đề: mỗi phần (tiêu đề con hoặc khi đổi loại câu) đánh số lại từ Câu 1. Bài tập: đánh số liên tục.
+  function numberDoc(nodes, exam) {
+    let d = 0, prev = null;
+    for (const n of nodes) {
+      if (exam && n.t === "h" && n.level >= 2) { d = 0; prev = null; }
+      if (n.t !== "q") continue;
+      if (exam && prev && n.q.type !== prev) d = 0;
+      n.q.dno = ++d; prev = n.q.type;
+    }
+    return nodes;
+  }
+  // "Câu 1, câu 2 và Câu 3" -> theo số câu đang hiển thị
+  function clusterLabel(nos) {
+    nos = [...nos].sort((a, b) => a - b); if (!nos.length) return "";
+    const run = nos.every((x, i) => !i || x === nos[i - 1] + 1);
+    if (nos.length === 1) return `Câu ${nos[0]}`;
+    if (nos.length === 2) return `Câu ${nos[0]} và Câu ${nos[1]}`;
+    return run ? `Câu ${nos[0]} đến Câu ${nos[nos.length - 1]}` : nos.slice(0, -1).map(x => "Câu " + x).join(", ") + " và Câu " + nos[nos.length - 1];
+  }
+  const clusterSrc = (src, nos) => src.replace(CL_RE, `Sử dụng các thông tin sau cho ${clusterLabel(nos)}:`);
+  function clusterBox(src, nos, f, ctx) {
+    return `<div class="prose cluster"><span class="clTag">📎 Đề chùm · ${clusterLabel(nos)}</span>${rich(clusterSrc(src, nos), f, ctx)}</div>`;
   }
 
   function resolveImg(f, ref) {
@@ -405,19 +459,37 @@
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const newSeed = () => (crypto.getRandomValues(new Uint32Array(1))[0] | 1);
   function shuf(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const SEC_NAME = { TN: "Phần I. Trắc nghiệm nhiều lựa chọn", DS: "Phần II. Trắc nghiệm đúng sai", TLN: "Phần III. Trả lời ngắn", TL: "Phần IV. Tự luận" };
+  // vẽ danh sách câu, chèn khung thông tin chung trước câu đầu của mỗi đề chùm; số câu đếm lại từ 1
+  function withClusters(list, f, ctx, render) {
+    let html = ""; const seen = new Set();
+    list.forEach((q, i) => {
+      if (q.cl && !seen.has(q.cl)) { seen.add(q.cl); html += clusterBox(q.clSrc, list.map((x, j) => x.cl === q.cl ? j + 1 : 0).filter(Boolean), f, ctx); }
+      html += render(q, i + 1);
+    });
+    return html;
+  }
   function mixQ(q, r) {
     if (q.type !== "TN" || !q.options || q.options.length !== 4) return { ...q };
     const ord = shuf([0, 1, 2, 3], r);
     return { ...q, options: ord.map(i => q.options[i]), answer: q.answer == null ? q.answer : ord.indexOf(q.answer) };
   }
-  function mixList(qs, seed) { if (!seed) return qs; const r = rng(seed); return shuf(qs, r).map(q => mixQ(q, r)); }
+  function mixList(qs, seed) {
+    if (!seed) return qs; const r = rng(seed), units = [], byCl = new Map();
+    for (const q of qs) { if (q.cl) { if (!byCl.has(q.cl)) { const u = []; byCl.set(q.cl, u); units.push(u); } byCl.get(q.cl).push(q); } else units.push([q]); }
+    return shuf(units, r).flat().map(q => mixQ(q, r));
+  }
   function mixDoc(doc, seed) {
     if (!seed) return doc;
     const r = rng(seed), nodes = []; let run = [];
     const flush = () => { if (run.length) { for (const n of shuf(run, r)) nodes.push({ ...n, q: mixQ(n.q, r) }); run = []; } };
-    for (const n of doc.nodes) { if (n.t === "q" && (!run.length || run[0].q.type === n.q.type)) run.push(n); else { flush(); if (n.t === "q") run.push(n); else nodes.push(n); } }
+    for (const n of doc.nodes) {
+      if (n.t === "q" && n.q.cl) { flush(); nodes.push({ ...n, q: mixQ(n.q, r) }); continue; } // câu đề chùm: giữ nguyên chỗ và thứ tự
+      if (n.t === "q" && (!run.length || run[0].q.type === n.q.type)) run.push(n); else { flush(); if (n.t === "q") run.push(n); else nodes.push(n); }
+    }
     flush();
     let no = 0; for (const n of nodes) if (n.t === "q") n.q.no = ++no;
+    numberDoc(nodes, true);
     return { ...doc, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q) };
   }
 
@@ -464,6 +536,7 @@
       if (multi && it.g && it.g !== shown) { const first = !seenH.has(it.g.no); seenH.add(it.g.no); shown = it.g; body += `<h2 class="dangH" ${first ? `id="dang-${it.g.no}"` : ""} data-d="${it.g.no}"><span class="dn">Dạng ${it.g.no}</span><span class="dt">${esc(it.g.name)}</span><small>${it.g.n} câu</small></h2>`; }
       if (n.t === "h" && k === 0 && f.kind === "exam") continue; // tiêu đề trùng tên đề
       if (n.t === "h") body += `<h${Math.min(n.level + 1, 4)} class="dh">${rich(n.src, f, ctx)}</h${Math.min(n.level + 1, 4)}>`;
+      else if (n.t === "text" && n.cl) { const nos = doc.qs.filter(x => x.cl === n.cl).map(x => x.dno || x.no); body += clusterBox(n.src, nos, f, ctx).replace('<div class="prose cluster"', `<div class="prose cluster"${multi && shown ? ` data-d="${shown.no}"` : ""}`); }
       else if (n.t === "text") { const h = rich(multi ? it.src : n.src, f, ctx); if (h.replace(/<[^>]+>|\s|&nbsp;/g, "")) body += `<div class="prose"${multi && shown ? ` data-d="${shown.no}"` : ""}>${h}</div>`; }
       else body += questionHTML(multi ? { ...n.q, dang: "" } : n.q, f, ctx, "practice").replace('<article class="q"', `<article data-d="${multi && it.g ? it.g.no : ""}" class="q"`);
     }
@@ -499,13 +572,13 @@
   /* ---------- câu hỏi ---------- */
   const LETTERS = "ABCD", SUBS = "abcd";
   function questionHTML(q, f, ctx, mode, key = "") {
-    const head = `<div class="qh"><span class="qno">Câu ${q.no}</span><span class="qtype t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="qlv lv-${q.level}"><i>${"●".repeat(LEVEL_DOTS[q.level] || 1)}${"○".repeat(4 - (LEVEL_DOTS[q.level] || 1))}</i>${LEVEL_NAME[q.level] || q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}${mode === "practice" && isAdmin() && q.span ? '<button type="button" class="btn sm qedit" title="Sửa câu này (ADMIN)">✏️ Sửa</button>' : ""}</div>`;
+    const head = `<div class="qh"><span class="qno">Câu ${q.dno || q.no}</span>${q.cl ? '<span class="qcl" title="Dùng thông tin chung ở trên">📎 Đề chùm</span>' : ""}<span class="qtype t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="qlv lv-${q.level}"><i>${"●".repeat(LEVEL_DOTS[q.level] || 1)}${"○".repeat(4 - (LEVEL_DOTS[q.level] || 1))}</i>${LEVEL_NAME[q.level] || q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}${mode === "practice" && isAdmin() && q.span ? '<button type="button" class="btn sm qedit" title="Sửa câu này (ADMIN)">✏️ Sửa</button>' : ""}</div>`;
     let ans = "";
     if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
     else if (q.type === "TLN") ans = `<div class="short"><input inputmode="decimal" autocomplete="off" placeholder="Nhập đáp số"></div>`;
     const actions = mode === "practice" ? `<div class="qa">${q.type !== "TL" ? '<button type="button" class="btn sm primary check" disabled>Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? `<button type="button" class="btn sm sol"${q.type !== "TL" ? ' disabled title="Chọn đáp án và bấm Kiểm tra trước"' : ""}>Xem lời giải</button>` : ""}<button type="button" class="btn sm mark" title="Đánh dấu để ôn lại">🔖 Đánh dấu ôn lại</button><span class="res"></span></div>` : "";
-    return `<article class="q" data-type="${q.type}" data-no="${q.no}" data-key="${esc(key)}">${head}<div class="stem">${rich(q.stem, f, ctx)}</div>${ans}${actions}<div class="solution" hidden></div></article>`;
+    return `<article class="q${q.cl ? " inCluster" : ""}" data-type="${q.type}" data-no="${q.no}" data-key="${esc(key)}">${head}<div class="stem">${rich(q.stem, f, ctx)}</div>${ans}${actions}<div class="solution" hidden></div></article>`;
   }
   const num = s => { const t = String(s).replace(/\s/g, "").replace(/,/g, ".").replace(/[^\d.\-+eE]/g, ""); const v = parseFloat(t); return isFinite(v) ? v : null; };
   function tlnOk(input, answer) {
@@ -783,10 +856,10 @@
     const run = () => {
       const st = store.get(KEY); const ctx = { tikz: [] }; const sections = secs(st.seed || 0);
       let no = 0, html = "";
-      const renum = sections.map(([t, a]) => { const head = `<h2 class="secH">${{ TN: "Phần I. Trắc nghiệm nhiều lựa chọn", DS: "Phần II. Trắc nghiệm đúng sai", TLN: "Phần III. Trả lời ngắn", TL: "Phần IV. Tự luận" }[t]}</h2>`; return head + a.map(q => questionHTML({ ...q, no: ++no }, f, ctx, "exam", String(q.no))).join(""); });
+      const renum = sections.map(([t, a]) => { const head = `<h2 class="secH">${SEC_NAME[t]}</h2>`; return head + withClusters(a, f, ctx, (q, d) => questionHTML({ ...q, no: ++no, dno: d }, f, ctx, "exam", String(q.no))); });
       html = renum.join("");
       view().innerHTML = `<div class="examBar"><b>${esc(cfg.t)}</b><span id="clock">--:--</span><button class="btn primary sm" id="submit">Nộp bài</button></div><div class="doc exam">${html}</div><div class="row center"><button class="btn primary big" id="submit2">Nộp bài</button></div>`;
-      for (const el of view().querySelectorAll(".q,.secH")) lazyTypeset(el);
+      for (const el of view().querySelectorAll(".q,.secH,.prose")) lazyTypeset(el);
       drawFigures(view(), ctx);
       const cards = [...view().querySelectorAll(".q")];
       const save = () => { const s = store.get(KEY); if (s && !s.done) { s.a = collect(); store.set(KEY, s); } };
@@ -819,6 +892,7 @@
       $("#submit").onclick = () => finish(false); $("#submit2").onclick = () => finish(false);
     };
     const result = () => {
+      let lastT = null;
       const st = store.get(KEY), show = cfg.r === "p" || seeKey(); const ctx = { tikz: [] }; const sections = secs(st.seed || 0);
       let got = 0, max = 0, no = 0; const rows = [];
       for (const [t, a] of sections) for (const q of a) {
@@ -826,22 +900,24 @@
         if (t === "TN" && q.answer != null) { mx = .25; ok = v === q.answer; pts = ok ? .25 : 0; }
         if (t === "DS" && q.answer) { mx = 1; const k = (v || []).filter((x, i) => x != null && (x === "1") === q.answer[i]).length; pts = dsScore(k); ok = k === 4; }
         if (t === "TLN" && q.answer != null) { const w = f.subject === "Toán" ? .5 : .25; mx = w; ok = !!tlnOk(v ?? "", q.answer); pts = ok ? w : 0; }
-        got += pts; max += mx; rows.push({ q, no, t, v, ok, pts, mx });
+        got += pts; max += mx; rows.push({ q, no, dno: rows.filter(x => x.t === t).length + 1, t, v, ok, pts, mx });
       }
       const score10 = max ? Math.round(got / max * 100) / 10 : 0;
       const fmt = x => String(Math.round(x * 100) / 100).replace(".", ",");
       view().innerHTML = `<section class="scoreBox"><p class="eyebrow">${esc(cfg.t)}</p><div class="score">${fmt(score10)}<small>/10</small></div>
         <p>Đúng ${rows.filter(r => r.ok).length}/${rows.filter(r => r.ok !== null).length} câu chấm tự động · ${fmt(got)}/${fmt(max)} điểm thô</p>
         <div class="row center"><a class="btn" href="#/f/${f.id}">Xem lại đề</a><button class="btn" id="again">Làm lại</button>${show ? "" : '<button class="btn primary" id="k">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn" id="kv">⭐ VIP: lời giải</button>'}</div></section>
-        <div class="grid10" id="resGrid">${rows.map(r => `<a href="#r${r.no}" data-r="${r.no}" class="cell ${r.ok === null ? "na" : r.ok ? "ok" : "bad"}">${r.no}</a>`).join("")}</div>
+        <div id="resGrid">${[...new Set(rows.map(r => r.t))].map(t => `<p class="gridH">${SEC_NAME[t]}</p><div class="grid10">${rows.filter(r => r.t === t).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="cell ${r.ok === null ? "na" : r.ok ? "ok" : "bad"}">${r.dno}</a>`).join("")}</div>`).join("")}</div>
         <div class="doc review">${rows.map(r => {
-          const q = { ...r.q, no: r.no }; let mine = "";
+          const q = { ...r.q, no: r.no, dno: r.dno }; let mine = "";
+          let pre = ""; if (r.t !== lastT) { pre += `<h2 class="secH">${SEC_NAME[r.t]}</h2>`; lastT = r.t; }
+          if (q.cl && !rows.slice(0, rows.indexOf(r)).some(x => x.q.cl === q.cl)) pre += clusterBox(q.clSrc, rows.filter(x => x.q.cl === q.cl).map(x => x.dno), f, ctx);
           if (r.t === "TN") mine = r.v != null ? `Bạn chọn <b>${LETTERS[r.v]}</b>` : "Chưa chọn";
           if (r.t === "DS") mine = "Bạn chọn: " + (r.v || []).map((x, i) => `${SUBS[i]}) ${x == null ? "—" : x === "1" ? "Đ" : "S"}`).join(" · ");
           if (r.t === "TLN") mine = `Bạn trả lời: <b>${esc(r.v || "—")}</b>`;
-          return `<div id="r${r.no}" class="revWrap ${r.ok === null ? "" : r.ok ? "isOk" : "isBad"}"><p class="mine">${mine} ${r.ok === null ? "" : r.ok ? "· ✓ Đúng" : "· ✗ Sai"}${r.mx ? ` · ${fmt(r.pts)}/${fmt(r.mx)} đ` : ""}</p>${questionHTML(q, f, ctx, "review")}</div>`;
+          return pre + `<div id="r${r.no}" class="revWrap ${r.ok === null ? "" : r.ok ? "isOk" : "isBad"}"><p class="mine">${mine} ${r.ok === null ? "" : r.ok ? "· ✓ Đúng" : "· ✗ Sai"}${r.mx ? ` · ${fmt(r.pts)}/${fmt(r.mx)} đ` : ""}</p>${questionHTML(q, f, ctx, "review")}</div>`;
         }).join("")}</div>`;
-      for (const el of view().querySelectorAll(".q")) lazyTypeset(el);
+      for (const el of view().querySelectorAll(".q,.prose,.secH")) lazyTypeset(el); window.scrollTo(0, 0);
       drawFigures(view(), ctx);
       const cards = view().querySelectorAll(".q");
       rows.forEach((r, i) => {
