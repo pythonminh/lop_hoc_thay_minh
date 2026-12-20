@@ -57,15 +57,16 @@
     const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aesKey(pw, ks, iter), new TextEncoder().encode(tok));
     return { ks, iv: hex(iv), ct: hex(ct) };
   }
-  async function decTok(pw, auth) {
-    const t = auth.tok; if (!t) return "";
+  async function decTok(pw, auth, field = "tok") {
+    const t = auth[field]; if (!t) return "";
     try { return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unhex(t.iv) }, await aesKey(pw, t.ks, auth.iter), unhex(t.ct))); } catch { return ""; }
   }
   let PW = ""; // mật khẩu chỉ giữ trong bộ nhớ của tab, không lưu
-  async function makeAuth(pw, tok) {
+  async function makeAuth(pw, tok, gm = get(K.gm)) {
     const salt = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 300000;
     const a = { v: 2, salt, iter, hash: await pbkdf2(pw, salt, iter) };
     if (tok) a.tok = await encTok(pw, tok, iter);
+    if (gm) a.gm = await encTok(pw, gm, iter);
     return a;
   }
   async function askPw(auth) {
@@ -95,6 +96,7 @@
       if (await pbkdf2(lgPw.value, auth.salt, auth.iter) !== auth.hash) { st.textContent = "Sai mật khẩu."; lgPw.select(); return; }
       PW = lgPw.value;
       const tok = await decTok(PW, auth); if (tok) set(K.gh, tok);
+      const gmk = await decTok(PW, auth, "gm"); if (gmk) set(K.gm, gmk);
       try { sessionStorage.setItem(AUTH_SES, auth.hash); if (lgKeep.checked) localStorage.setItem(AUTH_SES, auth.hash); } catch {}
       A.toast(tok ? "Đã đăng nhập ADMIN, đã nạp token." : "Đã đăng nhập ADMIN."); page(auth);
     };
@@ -129,7 +131,7 @@
     if (pw.length < 8) return alert("Mật khẩu quá ngắn.");
     if (prompt("Nhập lại mật khẩu mới:") !== pw) return alert("Hai mật khẩu không khớp.");
     try {
-      const n = await makeAuth(pw, get(K.gh) || await decTok(old, auth)); await saveAuth(n); PW = pw;
+      const n = await makeAuth(pw, get(K.gh) || await decTok(old, auth), get(K.gm) || await decTok(old, auth, "gm")); await saveAuth(n); PW = pw;
       try { sessionStorage.setItem(AUTH_SES, n.hash); if (localStorage.getItem(AUTH_SES)) localStorage.setItem(AUTH_SES, n.hash); } catch {}
       A.toast("Đã đổi mật khẩu (web cập nhật sau khoảng 1 phút).");
     } catch (e) { alert(e.message); }
@@ -150,11 +152,12 @@
         <button class="btn" id="aOpen">Mở</button><button class="btn" id="aNew">+ Tệp mới</button></div>
       <div id="aEd"></div>`;
     document.getElementById("aSave").onclick = async () => {
-      const tok = aGh.value.trim(), changed = tok !== get(K.gh);
-      set(K.gh, tok); set(K.gm, aGm.value.trim()); set(K.model, aModel.value.trim());
-      if (changed && tok) try {
-        const auth = await loadAuth(), pw = auth && await askPw(auth);
-        if (pw) { const n = await makeAuth(pw, tok); await saveAuth(n); try { sessionStorage.setItem(AUTH_SES, n.hash); if (localStorage.getItem(AUTH_SES)) localStorage.setItem(AUTH_SES, n.hash); } catch {} A.toast("Đã lưu token (mã hóa) cho mọi máy."); page(); return; }
+      const tok = aGh.value.trim(), gm = aGm.value.trim(), changed = tok !== get(K.gh) || gm !== get(K.gm);
+      set(K.gh, tok); set(K.gm, gm); set(K.model, aModel.value.trim());
+      const auth0 = await loadAuth().catch(() => null);
+      if (tok && auth0 && (changed || !auth0.tok || (gm && !auth0.gm))) try {
+        const pw = await askPw(auth0);
+        if (pw) { const n = await makeAuth(pw, tok, gm); await saveAuth(n); try { sessionStorage.setItem(AUTH_SES, n.hash); if (localStorage.getItem(AUTH_SES)) localStorage.setItem(AUTH_SES, n.hash); } catch {} A.toast("Đã lưu token và khóa Gemini (mã hóa) cho mọi máy."); page(); return; }
       } catch (e) { alert(e.message); }
       A.toast("Đã lưu cài đặt."); page();
     };
@@ -324,10 +327,41 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     } catch (e) { st.textContent = ""; alert("Gemini: " + e.message); }
   }
 
+  /* ---------- AI cho từng câu (ADMIN) ---------- */
+  const AI_BASE = `Bạn là giáo viên Vật lí/Toán THPT Việt Nam, soạn câu hỏi LaTeX theo gói ex_test.
+Quy ước:
+- Trắc nghiệm: \\begin{ex} đề \\choice {..}{..}{..}{..} (đúng 4 phương án, đúng một phương án có \\True ở đầu) \\loigiai{..} \\end{ex}
+- Đúng/Sai: \\begin{ex} đề \\choiceTF {..}{..}{..}{..} (mỗi ý đúng có \\True ở đầu) \\loigiai{\\begin{itemchoice}\\item ...(4 item)\\end{itemchoice}} \\end{ex}
+- Trả lời ngắn: \\begin{bt} đề \\shortans{đáp số, tối đa 4 kí tự, dấu phẩy thập phân} \\loigiai{..} \\end{bt}; Tự luận: \\begin{bt} đề \\loigiai{..} \\end{bt}
+- Công thức trong $...$ hoặc \\[...\\]; số thập phân viết $0{,}5$; đơn vị \\ \\mathrm{m/s} cách số bằng \\ ; độ C viết ^\\circ\\mathrm{C}.
+- Lời giải ngắn gọn, đúng kiến thức, trình bày từng bước: công thức chữ rồi thay số, kết quả có đơn vị.
+- Giữ nguyên các dòng chú thích % ở đầu câu (mức độ, ID), hình (\\includegraphics, tikzpicture) trừ khi yêu cầu nói khác.
+Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\begin{bt}...\\end{bt}, không giải thích, không bọc trong \`\`\`.`;
+  const AI_TASK = {
+    dapan: "Giải câu dưới đây và đánh dấu đáp án đúng: với \\choice đặt \\True vào đúng một phương án đúng (bỏ \\True sai nếu có); với \\choiceTF đặt \\True cho từng ý đúng; với câu trả lời ngắn điền/sửa \\shortans{..}. Giữ nguyên đề và thứ tự phương án. Nếu chưa có \\loigiai thì viết thêm.",
+    loigiai: "Viết lại (hoặc viết mới nếu chưa có) phần \\loigiai{..} đầy đủ, chính xác cho câu dưới đây. Giữ nguyên đề, phương án, đáp án; nếu đáp án đang đánh dấu sai thì sửa cho đúng.",
+    tuongtu: "Soạn MỘT câu MỚI tương tự câu dưới đây: cùng loại câu, cùng dạng bài, cùng mức độ, nhưng khác bối cảnh và số liệu. Có đầy đủ đáp án và lời giải. Nếu câu gốc có hình mà câu mới không dùng được hình đó thì bỏ hình và mô tả bằng lời.",
+    doiso: "Giữ nguyên bối cảnh và cấu trúc câu dưới đây, chỉ thay đổi số liệu (số đẹp, hợp lí thực tế), rồi tính lại toàn bộ: các phương án/mệnh đề, đáp án và lời giải phải khớp số mới. Phương án nhiễu phải hợp lí (sai lầm thường gặp)."
+  };
+  async function aiQuestion(mode, src) {
+    const key = get(K.gm); if (!key) throw Error("Chưa có khóa Gemini. Vào trang Giáo viên › ⚙ Cài đặt để nhập (lưu một lần, máy khác tự có).");
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent?key=${encodeURIComponent(key)}`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: AI_BASE + "\n\nYÊU CẦU: " + AI_TASK[mode] + "\n\nCÂU GỐC:\n" + src }] }], generationConfig: { temperature: mode === "tuongtu" || mode === "doiso" ? 0.7 : 0.1 } })
+    });
+    const d = await r.json(); if (!r.ok) throw Error(d.error?.message || r.status);
+    let out = (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+    out = out.replace(/^```(?:latex|tex)?\s*/i, "").replace(/```\s*$/, "").trim();
+    const m = /\\begin\{(ex|bt)\}[\s\S]*\\end\{\1\}/.exec(out);
+    if (!m) throw Error("Gemini không trả về câu hỏi hợp lệ. Thử lại.");
+    return m[0];
+  }
+
   async function login(pw, keep) {
     const auth = await loadAuth(); if (!auth) return "nopw";
     if (await pbkdf2(pw, auth.salt, auth.iter) !== auth.hash) return false;
     PW = pw; const tok = await decTok(pw, auth); if (tok) set(K.gh, tok);
+    const gmk = await decTok(pw, auth, "gm"); if (gmk) set(K.gm, gmk);
     try { sessionStorage.setItem(AUTH_SES, auth.hash); if (keep) localStorage.setItem(AUTH_SES, auth.hash); } catch {}
     return true;
   }
@@ -342,5 +376,5 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     try { await updateManifest(path, out); } catch (e) { console.warn(e); }
     return out;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiQuestion, hasAI: () => !!get(K.gm) };
 })();
