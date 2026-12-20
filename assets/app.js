@@ -207,6 +207,7 @@
     $("#vipDlg").addEventListener("submit", async e => {
       if (e.submitter?.value !== "ok") return; e.preventDefault();
       const phone = $("#vipPhone").value.trim(), pin = $("#vipPin").value.trim(), msg = $("#vipMsg"), btn = $("#vipOk");
+      if (!/^\+?\d[\d .]{8,13}$/.test(phone)) { msg.textContent = "Ô đầu tiên là số điện thoại (chỉ gồm chữ số), không phải tên."; return; }
       if (!phone || !/^\d{6}$/.test(pin)) { msg.textContent = "Nhập số điện thoại và PIN 6 số."; return; }
       btn.disabled = true; msg.textContent = "Đang xác thực…";
       try {
