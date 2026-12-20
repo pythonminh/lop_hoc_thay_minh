@@ -1,7 +1,7 @@
 /* admin.js — giáo viên sửa đề trên web, đẩy thẳng lên GitHub; chuẩn hóa bằng Gemini. */
 (() => {
   "use strict";
-  const K = { gh: "lhm-admin-gh-token", gm: "lhm-admin-gemini-key", model: "lhm-admin-gemini-model" };
+  const K = { gh: "lhm-admin-gh-token", gm: "lhm-admin-gemini-key", model: "lhm-admin-gemini-model", vk: "lhm-admin-vip-secret" };
   const get = k => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };
   const set = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
   const enc64 = s => btoa(unescape(encodeURIComponent(s)));
@@ -62,16 +62,17 @@
     try { return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unhex(t.iv) }, await aesKey(pw, t.ks, auth.iter), unhex(t.ct))); } catch { return ""; }
   }
   let PW = ""; // mật khẩu chỉ giữ trong bộ nhớ của tab, không lưu
-  async function makeAuth(pw, tok, gm = get(K.gm)) {
+  async function makeAuth(pw, tok, gm = get(K.gm), vk = get(K.vk)) {
     const salt = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 300000;
     const a = { v: 2, salt, iter, hash: await pbkdf2(pw, salt, iter) };
     if (tok) a.tok = await encTok(pw, tok, iter);
     if (gm) a.gm = await encTok(pw, gm, iter);
+    if (vk) a.vk = await encTok(pw, vk, iter);
     return a;
   }
   async function askPw(auth) {
     if (PW) return PW;
-    const p = prompt("Nhập mật khẩu ADMIN để mã hóa token:"); if (p == null) return "";
+    const p = prompt("Nhập mật khẩu ADMIN để mã hóa và lưu khóa cho mọi máy:"); if (p == null) return "";
     if (await pbkdf2(p, auth.salt, auth.iter) !== auth.hash) { alert("Sai mật khẩu."); return ""; }
     return PW = p;
   }
@@ -97,6 +98,7 @@
       PW = lgPw.value;
       const tok = await decTok(PW, auth); if (tok) set(K.gh, tok);
       const gmk = await decTok(PW, auth, "gm"); if (gmk) set(K.gm, gmk);
+      const vkk = await decTok(PW, auth, "vk"); if (vkk) set(K.vk, vkk);
       try { sessionStorage.setItem(AUTH_SES, auth.hash); if (lgKeep.checked) localStorage.setItem(AUTH_SES, auth.hash); } catch {}
       A.toast(tok ? "Đã đăng nhập ADMIN, đã nạp token." : "Đã đăng nhập ADMIN."); page(auth);
     };
@@ -131,7 +133,7 @@
     if (pw.length < 8) return alert("Mật khẩu quá ngắn.");
     if (prompt("Nhập lại mật khẩu mới:") !== pw) return alert("Hai mật khẩu không khớp.");
     try {
-      const n = await makeAuth(pw, get(K.gh) || await decTok(old, auth), get(K.gm) || await decTok(old, auth, "gm")); await saveAuth(n); PW = pw;
+      const n = await makeAuth(pw, get(K.gh) || await decTok(old, auth), get(K.gm) || await decTok(old, auth, "gm"), get(K.vk) || await decTok(old, auth, "vk")); await saveAuth(n); PW = pw;
       try { sessionStorage.setItem(AUTH_SES, n.hash); if (localStorage.getItem(AUTH_SES)) localStorage.setItem(AUTH_SES, n.hash); } catch {}
       A.toast("Đã đổi mật khẩu (web cập nhật sau khoảng 1 phút).");
     } catch (e) { alert(e.message); }
@@ -146,6 +148,7 @@
         <label>Khóa Gemini API (tùy chọn)<input id="aGm" type="password" autocomplete="off" value="${A.esc(get(K.gm))}"></label>
         <label>Model Gemini<input id="aModel" value="${A.esc(get(K.model) || "gemini-2.5-flash")}"></label>
         <div class="row"><button class="btn primary" id="aSave">Lưu cài đặt</button><button class="btn" id="aClear">Xóa khỏi máy này</button></div></details>
+      <details class="adm-set" id="aVip"><summary>👥 Quản lí VIP · cấp PIN, gia hạn, khóa, duyệt đổi máy</summary><div id="aVipBody"><p class="muted sm">Đang tải…</p></div></details>
       <div class="adm-pick row">
         <input id="aFind" list="aFiles" placeholder="Gõ để tìm tệp… (vd: Lớp 11 HK1)" class="grow">
         <datalist id="aFiles">${files.map(f => `<option value="${A.esc(f.path)}">`).join("")}</datalist>
@@ -167,6 +170,7 @@
     document.getElementById("aOpen").onclick = () => openPath(aFind.value.trim());
     aFind.onkeydown = e => { if (e.key === "Enter") openPath(aFind.value.trim()); };
     document.getElementById("aNew").onclick = newFile;
+    document.getElementById("aVip").addEventListener("toggle", e => { if (e.target.open) vipPanel(); });
     const q = new URLSearchParams(location.hash.split("?")[1] || "").get("p"); if (q) openPath(q);
   }
 
@@ -327,6 +331,133 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     } catch (e) { st.textContent = ""; alert("Gemini: " + e.message); }
   }
 
+  /* ---------- Quản lí VIP (máy chủ Cloudflare, khóa ADMIN_SECRET) ---------- */
+  const VIP_API = "https://lop-hocthayminh-vip.lienminh102.workers.dev", SITE = "https://pythonminh.github.io/lop_hoc_thay_minh/";
+  async function vapi(path, body) {
+    const r = await fetch(VIP_API + path, { method: body === undefined ? "GET" : "POST", cache: "no-store", credentials: "omit",
+      headers: { Authorization: "Bearer " + get(K.vk), "Content-Type": "application/json" }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+    let x = {}; try { x = await r.json(); } catch {}
+    if (!r.ok) throw Error(x.error || "Lỗi máy chủ VIP (" + r.status + ")");
+    return x;
+  }
+  const vDate = ms => new Date(ms).toLocaleDateString("vi-VN");
+  let vipRows = [];
+  function vipSecretForm(box, msg = "") {
+    box.innerHTML = `<p class="muted sm">Nhập <b>khóa ADMIN của máy chủ VIP</b> (biến <code>ADMIN_SECRET</code> trong Cloudflare › Workers › lop-hocthayminh-vip › Settings › Variables). Chỉ nhập một lần: khóa được mã hóa bằng mật khẩu ADMIN, máy khác đăng nhập ADMIN tự có.</p>
+      <label>Khóa ADMIN máy chủ VIP<input id="vKey" type="password" autocomplete="off"></label>
+      <div class="row"><button class="btn primary" id="vKeyOk">Kết nối</button><span class="err sm">${A.esc(msg)}</span></div>`;
+    document.getElementById("vKeyOk").onclick = async () => {
+      const k = vKey.value.trim(); if (k.length < 24) return alert("Khóa phải từ 24 kí tự.");
+      set(K.vk, k);
+      try { await vapi("/api/admin/list"); } catch (e) { set(K.vk, ""); return vipSecretForm(box, e.message); }
+      try { const auth = await loadAuth(), pw = auth && await askPw(auth); if (pw) { const n = await makeAuth(pw, get(K.gh)); await saveAuth(n); try { sessionStorage.setItem(AUTH_SES, n.hash); if (localStorage.getItem(AUTH_SES)) localStorage.setItem(AUTH_SES, n.hash); } catch {} A.toast("Đã lưu khóa VIP (mã hóa) cho mọi máy."); } }
+      catch (e) { A.toast("Đã lưu khóa trên máy này (chưa lưu lên web: " + e.message + ")"); }
+      vipPanel();
+    };
+  }
+  function pinMessage(name, phone, pin) {
+    return `Lớp Học Thầy Minh – VIP\n${name}\nSĐT: ${phone}\nPIN: ${pin}\nVào ${SITE} › ⭐ Đăng nhập › Học sinh (VIP), nhập SĐT và PIN. Không chia sẻ PIN cho người khác.`;
+  }
+  function showPin(name, phone, pin) {
+    const out = document.getElementById("vOut"), msg = pinMessage(name, phone, pin);
+    out.hidden = false;
+    out.innerHTML = `<b>${A.esc(name)}</b> · SĐT <b>${A.esc(phone)}</b> · PIN <b class="pinBig">${A.esc(pin)}</b><div class="row"><button class="btn sm primary" id="vCopy">📋 Sao chép tin nhắn gửi Zalo</button><span class="muted sm">PIN chỉ hiện lúc này; cấp lại sẽ đổi PIN mới.</span></div>`;
+    document.getElementById("vCopy").onclick = async () => { try { await navigator.clipboard.writeText(msg); A.toast("Đã sao chép. Dán vào Zalo gửi học sinh."); } catch { prompt("Sao chép tin nhắn:", msg); } };
+    out.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  async function vipPanel() {
+    const box = document.getElementById("aVipBody"); if (!box) return;
+    if (!get(K.vk)) return vipSecretForm(box);
+    box.innerHTML = `<div class="card vNew"><b>➕ Thêm học viên VIP và cấp PIN</b>
+        <div class="row wrap"><label class="grow">Họ tên<input id="vName" maxlength="100"></label><label>Số điện thoại<input id="vPhone" type="tel" placeholder="09xxxxxxxx"></label>
+        <label>Số ngày<input id="vDays" type="number" min="1" max="366" value="30" style="width:90px"></label></div>
+        <button class="btn primary" id="vCreate">Tạo và cấp PIN</button></div>
+      <div id="vOut" class="card vOut" hidden></div>
+      <div class="card"><b>🔄 Duyệt học sinh đổi máy</b><p class="muted sm">Dán link học sinh gửi qua Zalo (dạng …/admin#reset=…). Chỉ duyệt khi đã xác minh đúng học sinh.</p>
+        <div class="row"><input id="vReset" class="grow" placeholder="https://lop-hocthayminh-vip…/admin#reset=…"><button class="btn" id="vResetChk">Kiểm tra</button></div><pre id="vResetInfo" class="sm"></pre>
+        <button class="btn primary" id="vResetOk" hidden>Đã xác minh · Duyệt đổi sang máy mới</button></div>
+      <div class="row"><input id="vFind" class="grow" placeholder="Tìm tên, số điện thoại…"><select id="vFilter"><option value="">Tất cả</option><option value="on">Đang hoạt động</option><option value="soon">Sắp hết hạn (≤ 7 ngày)</option><option value="off">Hết hạn / đã khóa</option></select><button class="btn sm" id="vReload">↻</button><button class="btn sm ghost" id="vForget" title="Xóa khóa VIP khỏi máy này">Đổi khóa</button></div>
+      <p class="muted sm" id="vCount"></p><div id="vList" class="vList"></div>`;
+    const $v = id => document.getElementById(id);
+    $v("vReload").onclick = vipPanel;
+    $v("vForget").onclick = () => { if (confirm("Xóa khóa VIP trên máy này để nhập khóa khác?")) { set(K.vk, ""); vipPanel(); } };
+    $v("vCreate").onclick = async () => {
+      const name = vName.value.trim(), phone = vPhone.value.trim(), days = Math.round(+vDays.value);
+      if (!name || !phone || !(days >= 1 && days <= 366)) return alert("Nhập họ tên, số điện thoại và số ngày (1–366).");
+      $v("vCreate").disabled = true;
+      try {
+        const c = await vapi("/api/admin/create", { name, phone, days });
+        const p = await vapi("/api/admin/pin-issue", { id: c.id });
+        showPin(name, p.phone, p.pin); vName.value = ""; vPhone.value = ""; await loadList();
+      } catch (e) { alert(e.message); } finally { $v("vCreate").disabled = false; }
+    };
+    let resetChecked = null;
+    $v("vReset").oninput = () => { resetChecked = null; $v("vResetOk").hidden = true; $v("vResetInfo").textContent = ""; };
+    $v("vResetChk").onclick = async () => {
+      const link = vReset.value.trim(); resetChecked = null; $v("vResetOk").hidden = true;
+      try {
+        await vapi("/api/admin/reset-init", {}).catch(() => {});
+        const r = (await vapi("/api/admin/reset-inspect", { link })).request;
+        resetChecked = { link, r };
+        $v("vResetInfo").textContent = [`Hồ sơ: ${r.name} · SĐT ${r.phone}`, `Tên học sinh khai: ${r.request_name}`, `Máy cũ: ${(r.old_ref || "chưa gắn").toUpperCase()} → Máy mới: ${r.new_ref.toUpperCase()}`, r.new_label, `Hạn VIP: ${vDate(r.expires)}`].join("\n");
+        $v("vResetOk").hidden = false;
+      } catch (e) { $v("vResetInfo").textContent = e.message; }
+    };
+    $v("vResetOk").onclick = async () => {
+      if (!resetChecked || resetChecked.link !== vReset.value.trim()) return;
+      if (!confirm("Đã xác minh đúng chủ tài khoản? Máy cũ sẽ mất quyền, học sinh đăng nhập lại bằng SĐT và PIN cũ trên máy mới.")) return;
+      const { link, r } = resetChecked;
+      try { await vapi("/api/admin/reset-approve", { link, confirm: "VERIFIED_PHONE_RESET", vipId: r.vip_id, oldRef: r.old_ref, newRef: r.new_ref }); $v("vResetInfo").textContent = "✅ Đã duyệt. Học sinh đăng nhập bằng SĐT và PIN cũ trên máy mới."; $v("vResetOk").hidden = true; resetChecked = null; vReset.value = ""; await loadList(); }
+      catch (e) { $v("vResetInfo").textContent = e.message; }
+    };
+    $v("vFind").oninput = renderList; $v("vFilter").onchange = renderList;
+    await loadList();
+  }
+  async function loadList() {
+    const L = document.getElementById("vList"); if (!L) return;
+    try { vipRows = (await vapi("/api/admin/list")).codes || []; }
+    catch (e) { if (/quyền/i.test(e.message)) { set(K.vk, ""); return vipSecretForm(document.getElementById("aVipBody"), e.message); } L.innerHTML = `<p class="err">${A.esc(e.message)}</p>`; return; }
+    renderList();
+  }
+  function renderList() {
+    const L = document.getElementById("vList"); if (!L) return;
+    const q = (document.getElementById("vFind").value || "").toLowerCase(), fl = document.getElementById("vFilter").value, now = Date.now();
+    const state = x => x.revoked ? "off" : x.expires <= now ? "off" : x.expires - now <= 7 * 864e5 ? "soon" : "on";
+    const rows = vipRows.filter(x => (x.name + " " + (x.phone || "")).toLowerCase().includes(q) && (!fl || state(x) === fl || (fl === "on" && state(x) === "soon")));
+    const act = vipRows.filter(x => state(x) !== "off").length;
+    document.getElementById("vCount").textContent = `${vipRows.length} hồ sơ · ${act} đang hoạt động · đang hiện ${rows.length}`;
+    L.innerHTML = rows.map(x => { const s = state(x), left = Math.ceil((x.expires - now) / 864e5);
+      return `<div class="vRow s-${s}" data-id="${x.id}"><div class="vInfo"><b>${A.esc(x.name)}</b> <span class="muted">${A.esc(x.phone || "chưa có SĐT")}</span>
+        <span class="vTag">${x.revoked ? "🔒 Đã khóa" : s === "off" ? "Hết hạn" : s === "soon" ? `⚠️ Còn ${left} ngày` : `Còn ${left} ngày`}</span>
+        <div class="muted sm">Hạn: ${vDate(x.expires)} · ${x.device_ref ? `Máy ${x.device_ref.toUpperCase()} · dùng gần nhất ${vDate(x.last_seen)}` : "Chưa đăng nhập máy nào"}${x.session_active ? " · đang đăng nhập" : ""}</div></div>
+        <div class="row wrap vAct"><button class="btn sm" data-a="pin">🔑 Cấp PIN</button><button class="btn sm" data-a="d30">+30 ngày</button><button class="btn sm" data-a="d90">+90 ngày</button><button class="btn sm" data-a="date">📅 Đặt hạn</button><button class="btn sm" data-a="edit">✏️ Tên/SĐT</button><button class="btn sm ${x.revoked ? "" : "ghost"}" data-a="lock">${x.revoked ? "🔓 Mở khóa" : "🔒 Khóa"}</button></div></div>`; }).join("") || '<p class="muted">Không có hồ sơ phù hợp.</p>';
+    for (const b of L.querySelectorAll("[data-a]")) b.onclick = async () => {
+      const x = vipRows.find(v => v.id === b.closest(".vRow").dataset.id); if (!x) return;
+      const ext = async days => { const base = Math.max(Date.now(), x.expires); await vapi("/api/admin/edit", { id: x.id, name: x.name, expires: base + days * 864e5 }); A.toast(`Đã gia hạn ${x.name} thêm ${days} ngày.`); };
+      b.disabled = true;
+      try {
+        if (b.dataset.a === "pin") { if (!confirm(`Cấp PIN mới cho ${x.name}? PIN cũ và phiên đăng nhập cũ hết hiệu lực.`)) return; const p = await vapi("/api/admin/pin-issue", { id: x.id }); showPin(x.name, p.phone, p.pin); }
+        if (b.dataset.a === "d30") await ext(30);
+        if (b.dataset.a === "d90") await ext(90);
+        if (b.dataset.a === "date") {
+          const cur = new Date(x.expires), def = `${String(cur.getDate()).padStart(2, "0")}/${String(cur.getMonth() + 1).padStart(2, "0")}/${cur.getFullYear()}`;
+          const s = prompt("Ngày hết hạn mới (dd/mm/yyyy):", def); if (!s) return;
+          const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s.trim()); if (!m) return alert("Sai định dạng ngày.");
+          const d = new Date(+m[3], +m[2] - 1, +m[1], 23, 59, 0); await vapi("/api/admin/edit", { id: x.id, name: x.name, expires: d.getTime() }); A.toast("Đã đặt hạn " + vDate(d.getTime()));
+        }
+        if (b.dataset.a === "edit") {
+          const name = prompt("Họ tên:", x.name); if (name === null) return;
+          const phone = prompt("Số điện thoại:", x.phone || ""); if (phone === null) return;
+          if (name.trim() && name.trim() !== x.name) await vapi("/api/admin/edit", { id: x.id, name: name.trim(), expires: x.expires });
+          if (phone.trim() && phone.trim() !== x.phone) await vapi("/api/admin/phone", { id: x.id, phone: phone.trim() });
+          A.toast("Đã cập nhật.");
+        }
+        if (b.dataset.a === "lock") { if (!confirm(`${x.revoked ? "Mở khóa" : "Khóa"} VIP của ${x.name}?`)) return; await vapi("/api/admin/revoke", { id: x.id, revoked: !x.revoked }); }
+        await loadList();
+      } catch (e) { alert(e.message); } finally { b.disabled = false; }
+    };
+  }
+
   /* ---------- AI cho từng câu (ADMIN) ---------- */
   const AI_BASE = `Bạn là giáo viên Vật lí/Toán THPT Việt Nam, soạn câu hỏi LaTeX theo gói ex_test.
 Quy ước:
@@ -362,6 +493,7 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     if (await pbkdf2(pw, auth.salt, auth.iter) !== auth.hash) return false;
     PW = pw; const tok = await decTok(pw, auth); if (tok) set(K.gh, tok);
     const gmk = await decTok(pw, auth, "gm"); if (gmk) set(K.gm, gmk);
+    const vkk = await decTok(pw, auth, "vk"); if (vkk) set(K.vk, vkk);
     try { sessionStorage.setItem(AUTH_SES, auth.hash); if (keep) localStorage.setItem(AUTH_SES, auth.hash); } catch {}
     return true;
   }
@@ -376,5 +508,15 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     try { await updateManifest(path, out); } catch (e) { console.warn(e); }
     return out;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiQuestion, hasAI: () => !!get(K.gm) };
+  // nhập khóa Gemini ngay trong khung sửa câu; mã hóa bằng mật khẩu ADMIN rồi lưu cho mọi máy
+  async function setGeminiKey(key) {
+    set(K.gm, key);
+    if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
+    const auth = await loadAuth(); if (!auth || !get(K.gh)) return false;
+    const pw = await askPw(auth); if (!pw) return false;
+    const n = await makeAuth(pw, get(K.gh), key); await saveAuth(n);
+    try { sessionStorage.setItem(AUTH_SES, n.hash); if (localStorage.getItem(AUTH_SES)) localStorage.setItem(AUTH_SES, n.hash); } catch {}
+    return true;
+  }
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiQuestion, setGeminiKey, hasAI: () => !!get(K.gm) };
 })();
