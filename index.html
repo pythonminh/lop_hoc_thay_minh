@@ -29,7 +29,7 @@ window.MathJax = {
 </script>
 <script defer src="vendor/mathjax/tex-svg-full.js"></script>
 <script defer src="assets/latex.js?v=6"></script>
-<script defer src="assets/app.js?v=13"></script>
+<script defer src="assets/app.js?v=15"></script>
 </head>
 <body>
 <header class="top">
@@ -59,11 +59,11 @@ window.MathJax = {
   <form method="dialog">
     <h3>⭐ Đăng nhập VIP</h3>
     <p class="muted">Học viên VIP xem được đáp án và lời giải chi tiết. Dùng số điện thoại và PIN 6 số do thầy cấp.</p>
-    <input id="vipPhone" inputmode="tel" autocomplete="username" type="tel" placeholder="Số điện thoại (VD: 0912345678)" aria-label="Số điện thoại">
-    <input id="vipPin" inputmode="numeric" maxlength="6" autocomplete="current-password" type="password" placeholder="PIN 6 số" aria-label="PIN">
+    <input id="vipPhone" inputmode="tel" autocomplete="tel" type="tel" placeholder="Số điện thoại (VD: 0912345678)" aria-label="Số điện thoại">
+    <input id="vipPin" inputmode="numeric" maxlength="6" autocomplete="one-time-code" type="password" placeholder="PIN 6 số" aria-label="PIN">
     <label class="chk"><input type="checkbox" id="vipRemember" checked> Duy trì đăng nhập trên máy này</label>
     <p id="vipMsg" class="err"></p>
-    <div class="vipReg">Chưa có tài khoản VIP? Nhắn Zalo thầy <b>0946 111 107</b> kèm <b>họ tên, lớp, số điện thoại</b> để được cấp PIN.
+    <div class="vipReg"><span>Chưa có tài khoản VIP? Nhắn Zalo thầy <b>0946 111 107</b> kèm <b>họ tên, lớp, số điện thoại</b> để được cấp PIN.</span>
       <a class="btn sm vipb" href="https://zalo.me/0946111107" target="_blank" rel="noopener">💬 Đăng ký VIP qua Zalo</a></div>
     <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button id="vipOk" value="ok" class="btn primary">Đăng nhập</button></div>
   </form>
