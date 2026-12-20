@@ -331,5 +331,16 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     try { sessionStorage.setItem(AUTH_SES, auth.hash); if (keep) localStorage.setItem(AUTH_SES, auth.hash); } catch {}
     return true;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login };
+  async function saveQuestion(path, oldSrc, newSrc) {
+    if (!get(K.gh)) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
+    if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
+    const { text, sha } = await readFile(path);
+    const i = text.indexOf(oldSrc);
+    if (i < 0 || text.indexOf(oldSrc, i + 1) >= 0) throw Error("Tệp trên web đã thay đổi. Tải lại trang rồi sửa lại.");
+    const out = text.slice(0, i) + newSrc + text.slice(i + oldSrc.length);
+    await writeFile(path, out, sha, "Sửa câu trong " + path);
+    try { await updateManifest(path, out); } catch (e) { console.warn(e); }
+    return out;
+  }
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion };
 })();

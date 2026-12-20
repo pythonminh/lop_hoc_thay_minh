@@ -7,6 +7,7 @@
   const TERMS = ["GK1", "HK1", "GK2", "HK2", "THPT"];
   const TERM_NAME = { GK1: "Giữa học kì I", HK1: "Cuối học kì I", GK2: "Giữa học kì II", HK2: "Cuối học kì II", THPT: "Ôn thi THPT QG" };
   const TYPE_NAME = { TN: "Trắc nghiệm", DS: "Đúng/Sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
+  const LEVEL_NAME = { NB: "Nhận biết", TH: "Thông hiểu", VD: "Vận dụng", VDC: "Vận dụng cao" };
   const KIND_ORDER = { lt: 0, pp: 1, de: 2, dang: 3 };
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -158,7 +159,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=6"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=7"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -496,7 +497,7 @@
   /* ---------- câu hỏi ---------- */
   const LETTERS = "ABCD", SUBS = "abcd";
   function questionHTML(q, f, ctx, mode, key = "") {
-    const head = `<div class="qh"><b>Câu ${q.no}</b><span class="tag t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="tag lv">${q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}</div>`;
+    const head = `<div class="qh"><span class="qno">Câu ${q.no}</span><span class="qtype t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="qlv lv-${q.level}" title="${LEVEL_NAME[q.level] || q.level}">${LEVEL_NAME[q.level] || q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}${mode === "practice" && isAdmin() && q.span ? '<button type="button" class="btn sm qedit" title="Sửa câu này (ADMIN)">✏️ Sửa</button>' : ""}</div>`;
     let ans = "";
     if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
@@ -533,6 +534,36 @@
   }
   function bindLocks(box) { for (const b of box.querySelectorAll("[data-a]")) b.onclick = b.dataset.a === "vip" ? openVip : openUnlock; }
 
+  // ADMIN: hiện ngay đáp án + lời giải mọi câu, có nút sửa trực tiếp.
+  function adminCard(card, q, doc, f) {
+    const chk = card.querySelector(".check"); if (chk) chk.remove();
+    const sb = card.querySelector(".sol"); if (sb) sb.remove();
+    showSolution(card, q, f);
+    const ed = card.querySelector(".qedit"); if (ed) ed.onclick = () => editCard(card, q, doc, f);
+  }
+  async function editCard(card, q, doc, f) {
+    if (card.querySelector(".qeditor")) return;
+    await loadAdminJs();
+    const src = doc.text.slice(q.span[0], q.span[1]);
+    const box = document.createElement("div"); box.className = "qeditor";
+    box.innerHTML = `<textarea spellcheck="false"></textarea><div class="row"><button type="button" class="btn sm primary" data-a="save">💾 Lưu lên web</button><button type="button" class="btn sm" data-a="cancel">Hủy</button><span class="muted sm" data-a="st"></span></div>`;
+    const ta = box.querySelector("textarea"); ta.value = src; ta.rows = Math.min(30, src.split("\n").length + 2);
+    card.append(box); ta.focus();
+    const st = box.querySelector('[data-a="st"]');
+    box.querySelector('[data-a="cancel"]').onclick = () => box.remove();
+    box.querySelector('[data-a="save"]').onclick = async () => {
+      const nsrc = ta.value; if (nsrc === src) { box.remove(); return; }
+      st.textContent = "Đang lưu…";
+      try {
+        const text = await window.LHMAdmin.saveQuestion(f.path, src, nsrc);
+        const nodes = LX.parseDoc(text);
+        Object.assign(doc, { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q) });
+        toast("Đã lưu câu " + q.no + " (web cập nhật sau khoảng 1 phút).");
+        const scroll = window.scrollY; await route(); window.scrollTo(0, scroll);
+      } catch (e) { st.textContent = e.message; }
+    };
+  }
+
   // Luyện tập: chọn xong mới được kiểm tra; đã kiểm tra thì khóa câu (lưu trên máy) cho tới khi "Làm lại bài".
   function bindPractice(root, doc, f) {
     const KEY = "lhm-practice-" + f.id, saved = store.get(KEY, {});
@@ -540,6 +571,7 @@
     let done = 0;
     for (const card of root.querySelectorAll(".q")) {
       const q = doc.qs[+card.dataset.no - 1]; if (!q) continue;
+      if (isAdmin()) { adminCard(card, q, doc, f); continue; }
       const res = card.querySelector(".res"), chk = card.querySelector(".check");
       const say = (ok, txt) => { res.className = "res " + (ok ? "ok" : "bad"); res.textContent = txt; };
       const lock = () => { card.classList.add("checked"); card.querySelectorAll(".opt,.tfb button,.short input").forEach(x => x.disabled = true); if (chk) { chk.disabled = true; chk.textContent = "Đã kiểm tra"; } const sb = card.querySelector(".sol"); if (sb) { sb.disabled = false; sb.removeAttribute("title"); } };
@@ -767,6 +799,6 @@
     route();
     vipRestore();
   }
-  window.LHM = { S, unlocked, vip, loadDoc, describe };
+  window.LHM = { S, unlocked, vip, loadDoc, describe, REPO, BRANCH };
   boot();
 })();
