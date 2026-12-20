@@ -213,7 +213,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=8"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=9"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -644,7 +644,7 @@
     await loadAdminJs();
     const src = doc.text.slice(q.span[0], q.span[1]);
     const box = document.createElement("div"); box.className = "qeditor";
-    box.innerHTML = `<div class="row wrap aiBar"><b class="sm">AI:</b><button type="button" class="btn sm" data-ai="dapan">✅ Tạo đáp án</button><button type="button" class="btn sm" data-ai="loigiai">📝 Tạo lời giải</button><button type="button" class="btn sm" data-ai="tuongtu">🔁 Câu tương tự</button><button type="button" class="btn sm" data-ai="doiso">🔢 Đổi số &amp; giải lại</button><button type="button" class="btn sm ghost" data-a="undo" hidden>↶ Hoàn tác</button></div>
+    box.innerHTML = `<div class="row wrap aiBar"><b class="sm">AI:</b><button type="button" class="btn sm" data-ai="dapan">✅ Tạo đáp án</button><button type="button" class="btn sm" data-ai="loigiai">📝 Tạo lời giải</button><button type="button" class="btn sm" data-ai="tuongtu">🔁 Câu tương tự</button><button type="button" class="btn sm" data-ai="doiso">🔢 Đổi số &amp; giải lại</button><button type="button" class="btn sm ghost" data-a="undo" hidden>↶ Hoàn tác</button><span class="sm aiSt"></span></div>
       <textarea spellcheck="false"></textarea>
       <div class="qprev"><p class="muted sm">Xem trước:</p><div class="qprevBody"></div></div>
       <div class="row"><button type="button" class="btn sm primary" data-a="save">💾 Lưu lên web</button><button type="button" class="btn sm" data-a="cancel">Hủy</button><span class="muted sm" data-a="st"></span></div>`;
@@ -663,14 +663,22 @@
     let pt = null; ta.oninput = () => { clearTimeout(pt); pt = setTimeout(preview, 600); };
     preview();
     undoB.onclick = () => { if (!history.length) return; ta.value = history.pop(); undoB.hidden = !history.length; preview(); };
+    const aiSt = box.querySelector(".aiSt");
     for (const b of box.querySelectorAll("[data-ai]")) b.onclick = async () => {
+      if (!window.LHMAdmin.hasAI()) {
+        const k = (prompt("Chưa có khóa Gemini API.\nTạo miễn phí tại aistudio.google.com/apikey rồi dán vào đây (chỉ cần làm một lần):") || "").trim();
+        if (!k) return;
+        try { const ok = await window.LHMAdmin.setGeminiKey(k); toast(ok ? "Đã lưu khóa Gemini cho mọi máy." : "Đã lưu khóa Gemini trên máy này."); }
+        catch (e) { toast("Đã lưu khóa trên máy này (chưa lưu lên web: " + e.message + ")"); }
+      }
       const btns = box.querySelectorAll("[data-ai]"); btns.forEach(x => x.disabled = true);
-      st.textContent = "AI đang xử lí… (10–30 giây)";
+      const say = t => { st.textContent = t; aiSt.textContent = t; };
+      say("⏳ AI đang xử lí… (10–30 giây)");
       try {
         const out = await window.LHMAdmin.aiQuestion(b.dataset.ai, ta.value);
         history.push(ta.value); undoB.hidden = false; ta.value = out; preview();
-        st.textContent = "AI đã sửa xong. Kiểm tra phần xem trước rồi bấm Lưu.";
-      } catch (e) { st.textContent = e.message; }
+        say("✅ AI đã sửa xong. Kiểm tra phần xem trước rồi bấm Lưu.");
+      } catch (e) { say("⚠️ " + e.message); }
       finally { btns.forEach(x => x.disabled = false); }
     };
     box.querySelector('[data-a="cancel"]').onclick = () => box.remove();

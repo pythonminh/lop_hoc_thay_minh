@@ -71,7 +71,7 @@
   }
   async function askPw(auth) {
     if (PW) return PW;
-    const p = prompt("Nhập mật khẩu ADMIN để mã hóa token:"); if (p == null) return "";
+    const p = prompt("Nhập mật khẩu ADMIN để mã hóa và lưu khóa cho mọi máy:"); if (p == null) return "";
     if (await pbkdf2(p, auth.salt, auth.iter) !== auth.hash) { alert("Sai mật khẩu."); return ""; }
     return PW = p;
   }
@@ -376,5 +376,15 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     try { await updateManifest(path, out); } catch (e) { console.warn(e); }
     return out;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiQuestion, hasAI: () => !!get(K.gm) };
+  // nhập khóa Gemini ngay trong khung sửa câu; mã hóa bằng mật khẩu ADMIN rồi lưu cho mọi máy
+  async function setGeminiKey(key) {
+    set(K.gm, key);
+    if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
+    const auth = await loadAuth(); if (!auth || !get(K.gh)) return false;
+    const pw = await askPw(auth); if (!pw) return false;
+    const n = await makeAuth(pw, get(K.gh), key); await saveAuth(n);
+    try { sessionStorage.setItem(AUTH_SES, n.hash); if (localStorage.getItem(AUTH_SES)) localStorage.setItem(AUTH_SES, n.hash); } catch {}
+    return true;
+  }
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiQuestion, setGeminiKey, hasAI: () => !!get(K.gm) };
 })();
