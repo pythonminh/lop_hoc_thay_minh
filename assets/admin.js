@@ -66,7 +66,7 @@
       <div class="row wrap"><label>Môn<select id="nS">${subs.map(s => `<option>${A.esc(s)}</option>`)}</select></label>
       <label>Lớp<select id="nG">${grs.map(s => `<option>${A.esc(s)}</option>`)}</select></label>
       <label>Loại<select id="nK"><option value="exam">Đề ôn thi (GK/HK)</option><option value="lesson">Bài tập theo bài</option></select></label></div>
-      <div class="row wrap" id="nExam"><label>Kì<select id="nT"><option>GK1</option><option>HK1</option><option>GK2</option><option>HK2</option></select></label>
+      <div class="row wrap" id="nExam"><label>Kì<select id="nT"><option>GK1</option><option>HK1</option><option>GK2</option><option>HK2</option><option value="THPT">Ôn thi THPT QG</option></select></label>
       <label>Tên thư mục đề (vd: tên trường)<input id="nD" placeholder="TVG"></label></div>
       <div class="row wrap" id="nLesson" hidden><label class="grow">Bài (theo SGK)<select id="nB"></select></label>
       <label>Tệp<select id="nF"><option value="de">Bài tập (de.tex)</option><option value="lt">Lý thuyết (lt.tex)</option><option value="pp">Phương pháp (pp.tex)</option></select></label></div>

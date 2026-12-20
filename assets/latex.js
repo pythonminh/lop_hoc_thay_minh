@@ -74,6 +74,7 @@
     let s = stripComments(raw);
     const db = findTop(s, ["dangbt"]);
     if (db) { const g = group(s, db.end); if (g) { meta.dang = g[0].trim(); s = s.slice(0, db.i) + s.slice(g[1]); } }
+    s = unwrapImmini(s);
     const q = { env, ...meta, type: "TL", stem: "", options: [], answer: null, solution: "" };
     const first = findTop(s, ["choiceTF", "choice", "shortans", "loigiai"]);
     q.stem = (first ? s.slice(0, first.i) : s).trim();
@@ -98,6 +99,16 @@
     const lg = read("loigiai", 1);
     if (lg && lg.args.length) q.solution = lg.args[0].trim();
     return q;
+  }
+
+  // \immini[..]{đề + \choice{..}..}{hình} -> \immini[..]{đề}{hình} \choice{..}.. (để đọc được phương án)
+  function unwrapImmini(s) {
+    const im = findTop(s, ["immini"]); if (!im) return s;
+    let p = im.end; const o = opt(s, p); if (o) p = o[1];
+    const a = group(s, p); if (!a) return s; const b = group(s, a[1]); if (!b) return s;
+    const inner = findTop(a[0], ["choiceTF", "choice", "shortans"]); if (!inner) return s;
+    const head = s.slice(0, p), stem = a[0].slice(0, inner.i), ans = a[0].slice(inner.i);
+    return head + "{" + stem + "}{" + b[0] + "}\n" + ans + s.slice(b[1]);
   }
 
   /* ---------- tài liệu ---------- */
@@ -144,7 +155,7 @@
   const DROP = { label: 1, ref: 1, eqref: 1, cite: 1, vspace: 1, hspace: 1, setcounter: 2, addtocounter: 2, input: 1, include: 1,
     Opensolutionfile: 1, Closesolutionfile: 1, color: 1, definecolor: 3, setlength: 2, pagestyle: 1, thispagestyle: 1,
     usetikzlibrary: 1, newcommand: 2, renewcommand: 2, providecommand: 2, phantom: 1, hphantom: 1, vphantom: 1, def: 0,
-    documentclass: 1, usepackage: 1, geometry: 1, graphicspath: 1, tikzset: 1, pgfplotsset: 1, newenvironment: 3 };
+    documentclass: 1, dotlinefull: 1, tcbset: 1, fontsize: 2, rule: 2, linespread: 1, renewenvironment: 3, tikzstyle: 1, usepackage: 1, geometry: 1, graphicspath: 1, tikzset: 1, pgfplotsset: 1, newenvironment: 3 };
   const WRAP = { textbf: "b", indam: "b", textit: "i", emph: "i", textsl: "i", underline: "u", uline: "u", texttt: "code", textsc: "span", textrm: "span", textsf: "span", mbox: "span", text: "span", textup: "span", textnormal: "span", fbox: "span", boxed: "span" };
   const SYMBOLS = { "ldots": "…", "dots": "…", "textellipsis": "…", "LaTeX": "LaTeX", "TeX": "TeX", "S": "§", "copyright": "©",
     "textdegree": "°", "degree": "°", "quad": "\u2003", "qquad": "\u2003\u2003", "textendash": "–", "textemdash": "—",
@@ -208,7 +219,7 @@
         out += environment(env, s.slice(p, e), ctx); i = after; continue;
       }
       if (name === "end") { const g = group(s, p); i = g ? g[1] : p; continue; }
-      if (name === "item") { const o = opt(s, p); out += `<!--item${o ? ":" + esc(o[0]) : ""}-->`; i = o ? o[1] : p; continue; }
+      if (name === "item" || name === "itemch") { const o = opt(s, p); out += `<!--item${o ? ":" + esc(o[0]) : ""}-->`; i = o ? o[1] : p; continue; }
       if (name === "par" || name === "newline") { out += name === "par" ? "<!--par-->" : "<br>"; i = p; continue; }
       if (IGNORE.has(name)) { i = p; continue; }
       if (name === "def") { const d = /^\\[a-zA-Z@]+(#\d)*/.exec(s.slice(p).trimStart()); if (d) { p = skipWs(s, p) + d[0].length; const g = group(s, p); if (g) p = g[1]; } i = p; continue; }
@@ -283,7 +294,7 @@
         return `<div class="${base === "center" || base === "figure" ? "center" : "blk"}">${paragraphs(inline(body.replace(/^\s*(\[[^\]]*\])?(\{[^}]*\}){0,2}/, base === "wrapfigure" ? "" : "$1"), ctx))}</div>`;
       case "minipage": { let b = body; const o = /^\s*\[[^\]]*\]/.exec(b); if (o) b = b.slice(o[0].length); const g = group(b, 0);
         let w = 100; if (g) { const m = /([\d.]+)\s*\\(linewidth|textwidth)/.exec(g[0]); if (m) w = Math.round(+m[1] * 100); b = b.slice(g[1]); }
-        return `<div class="mini" style="width:${Math.min(100, w)}%">${paragraphs(inline(b, ctx))}</div>`; }
+        if (!(w > 0)) w = 100; return `<div class="mini" style="width:${Math.min(100, w)}%">${paragraphs(inline(b, ctx))}</div>`; }
       case "multicols": { const g = group(body, 0); return `<div class="multi">${paragraphs(inline(g ? body.slice(g[1]) : body, ctx))}</div>`; }
       case "tabular": case "tabularx": case "longtable": case "array": {
         let b = body; if (base === "tabularx") { const g = group(b, 0); if (g) b = b.slice(g[1]); }

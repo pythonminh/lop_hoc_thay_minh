@@ -4,8 +4,8 @@
   const REPO = "pythonminh/lop_hoc_thay_minh", BRANCH = "main";
   const UNLOCK_KEY = "lhm-zalo-unlock-v1";
   const UNLOCK_HASH = "9201789ec050e1a0a1368677ce34bbae75e2beb6dc83bce6184505a3a7cca6e6";
-  const TERMS = ["GK1", "HK1", "GK2", "HK2"];
-  const TERM_NAME = { GK1: "Giữa học kì I", HK1: "Cuối học kì I", GK2: "Giữa học kì II", HK2: "Cuối học kì II" };
+  const TERMS = ["GK1", "HK1", "GK2", "HK2", "THPT"];
+  const TERM_NAME = { GK1: "Giữa học kì I", HK1: "Cuối học kì I", GK2: "Giữa học kì II", HK2: "Cuối học kì II", THPT: "Ôn thi THPT QG" };
   const TYPE_NAME = { TN: "Trắc nghiệm", DS: "Đúng/Sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
   const KIND_ORDER = { lt: 0, pp: 1, de: 2, dang: 3 };
   const $ = (s, r = document) => r.querySelector(s);
@@ -27,9 +27,9 @@
   function describe(path) { // giống tools/build.py (bản rút gọn cho tệp chưa có trong manifest)
     const parts = path.split("/"), name = parts[parts.length - 1].replace(/\.tex$/, "");
     const e = { id: fnv(path), path, subject: parts[1], grade: parts[2], counts: {}, live: true };
-    const t = parts.length > 4 && /^(GK|HK)\s*([12])$/i.exec(parts[3].trim());
+    const t = parts.length > 4 && /^(?:(GK|HK)\s*([12])|(THPT)(?:\s*QG)?)$/i.exec(parts[3].trim());
     if (t) {
-      const term = (t[1] + t[2]).toUpperCase(); const rest = parts.slice(4, -1);
+      const term = t[3] ? "THPT" : (t[1] + t[2]).toUpperCase(); const rest = parts.slice(4, -1);
       if (!/^de\d*$/i.test(name) || !rest.length) rest.push(name.replace(/^de\s*(\d+)$/i, "Đề $1").replace(/^de$/i, "Đề"));
       return Object.assign(e, { kind: "exam", term, chapter: "Đề ôn thi", lesson: TERM_NAME[term], title: rest.join(" · ") || "Đề" });
     }
@@ -332,7 +332,7 @@
       <p class="muted">Chọn đề rồi bấm <b>Làm bài có tính giờ</b>, hoặc xem và luyện từng câu.</p>
       <div class="examGrid">${keys.map(k => {
         const [s, g] = k.split("|"), fs = groups.get(k);
-        return `<article class="examCard"><h3>${esc(s)} · ${esc(g)}</h3>${TERMS.map(t => {
+        return `<article class="examCard"><h3>${esc(s)} · ${esc(g)}</h3>${TERMS.filter(t => t !== "THPT" || /12/.test(g) || fs.some(f => f.term === t)).map(t => {
           const list = fs.filter(f => f.term === t).sort((a, b) => coll.compare(a.title, b.title));
           return `<div class="term ${list.length ? "" : "empty"}"><div class="termH"><b>${t}</b><span>${TERM_NAME[t]}</span></div>${list.length ? list.map(f => `<a class="examLink" href="#/f/${f.id}"><span>${esc(f.title)}</span><small>${countQ(f)} câu</small></a>`).join("") : '<span class="muted sm">Chưa có đề</span>'}</div>`;
         }).join("")}</article>`;
@@ -483,7 +483,7 @@
     dec: s => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))) };
   function examDialog(f, doc, assign) {
     const d = document.createElement("dialog"); d.className = "examDlg";
-    const n = doc.qs.length, def = f.kind === "exam" ? 45 : Math.min(90, Math.max(10, Math.round(n * 1.5 / 5) * 5));
+    const n = doc.qs.length, def = f.kind === "exam" ? (f.term === "THPT" ? 50 : 45) : Math.min(90, Math.max(10, Math.round(n * 1.5 / 5) * 5));
     d.innerHTML = `<form method="dialog"><h3>${assign ? "Giao đề cho học sinh" : "Làm bài có tính giờ"}</h3>
       <label>Tên bài<input name="t" value="${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter) + " – " + f.title)}"></label>
       <div class="row"><label>Thời gian (phút)<input name="m" type="number" min="1" max="180" value="${def}"></label>
@@ -603,7 +603,7 @@
   /* ================= admin ================= */
   async function pageAdmin() {
     setNav("");
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=2"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=3"; s.onload = res; s.onerror = rej; document.head.append(s); });
     window.LHMAdmin.open({ S, view, outline, esc, rich, typeset, drawFigures, loadDoc, describe, toast, REPO, BRANCH, fnv, urlOf, crumbs });
   }
 
