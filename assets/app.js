@@ -205,6 +205,7 @@
   }
   function initUnlock() {
     $("#unlockBtn").onclick = openUnlock; $("#vipBtn").onclick = openVip;
+    $("#vipPhone").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#vipPin").focus(); } });
     $("#vipDlg").addEventListener("submit", async e => {
       if (e.submitter?.value !== "ok") return; e.preventDefault();
       const phone = $("#vipPhone").value.trim(), pin = $("#vipPin").value.trim(), msg = $("#vipMsg"), btn = $("#vipOk");
