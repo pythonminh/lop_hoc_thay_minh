@@ -368,22 +368,45 @@
     const tools = doc.qs.length ? `<div class="tools">
         <div class="filters"><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}</div>
         <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
-    let body = "";
-    for (const [k, n] of doc.nodes.entries()) {
+    // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
+    const DB = /\\dangbt\s*\{([^{}]*)\}/g;
+    const groups = []; let cur = null;
+    const openDang = name => { name = name.trim(); if (!name || (cur && cur.name === name)) return; cur = groups.find(g => g.name === name) || (groups.push({ name, n: 0, no: groups.length + 1 }), groups[groups.length - 1]); };
+    const plan = doc.nodes.map(n => {
+      if (n.t === "text") { const ms = [...n.src.matchAll(DB)]; ms.forEach(m => openDang(m[1])); return { n, src: n.src.replace(DB, ""), g: ms.length ? cur : null }; }
+      if (n.t === "q") { if (n.q.dang) openDang(n.q.dang); if (cur) cur.n++; return { n, g: cur }; }
+      return { n };
+    });
+    const multi = groups.length >= 2;
+    let body = "", shown = null; const seenH = new Set();
+    for (const [k, it] of plan.entries()) {
+      const n = it.n;
+      if (multi && it.g && it.g !== shown) { const first = !seenH.has(it.g.no); seenH.add(it.g.no); shown = it.g; body += `<h2 class="dangH" ${first ? `id="dang-${it.g.no}"` : ""} data-d="${it.g.no}"><span class="dn">Dạng ${it.g.no}</span><span class="dt">${esc(it.g.name)}</span><small>${it.g.n} câu</small></h2>`; }
       if (n.t === "h" && k === 0 && f.kind === "exam") continue; // tiêu đề trùng tên đề
       if (n.t === "h") body += `<h${Math.min(n.level + 1, 4)} class="dh">${rich(n.src, f, ctx)}</h${Math.min(n.level + 1, 4)}>`;
-      else if (n.t === "text") { const h = rich(n.src, f, ctx); if (h.replace(/<[^>]+>|\s|&nbsp;/g, "")) body += `<div class="prose">${h}</div>`; }
-      else body += questionHTML(n.q, f, ctx, "practice");
+      else if (n.t === "text") { const h = rich(multi ? it.src : n.src, f, ctx); if (h.replace(/<[^>]+>|\s|&nbsp;/g, "")) body += `<div class="prose"${multi && shown ? ` data-d="${shown.no}"` : ""}>${h}</div>`; }
+      else body += questionHTML(multi ? { ...n.q, dang: "" } : n.q, f, ctx, "practice").replace('<article class="q"', `<article data-d="${multi && it.g ? it.g.no : ""}" class="q"`);
     }
+    const dangNav = multi ? `<nav class="dangNav"><b>Dạng bài</b>${groups.map(g => `<button class="dchip" data-d="${g.no}"><span>${g.no}</span>${esc(g.name)} <small>${g.n}</small></button>`).join("")}</nav>` : "";
     $(".loading").remove();
-    view().insertAdjacentHTML("beforeend", tools + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
+    view().insertAdjacentHTML("beforeend", tools + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
     for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
     drawFigures(view(), ctx);
     bindPractice(view(), doc, f);
+    let fType = "", fDang = "";
+    const applyFilter = () => {
+      for (const q of view().querySelectorAll(".doc .q")) q.hidden = (fType && q.dataset.type !== fType) || (fDang && q.dataset.d !== fDang);
+      for (const p of view().querySelectorAll(".doc .prose,.doc .dh")) p.hidden = !!fType || (fDang && p.dataset.d !== fDang);
+      for (const h of view().querySelectorAll(".doc .dangH")) h.hidden = ![...view().querySelectorAll(`.doc .q[data-d="${h.dataset.d}"]`)].some(q => !q.hidden);
+      for (const d of view().querySelectorAll(".dangNav .dchip")) d.classList.toggle("on", d.dataset.d === fDang);
+    };
     for (const c of view().querySelectorAll(".filters .chip")) c.onclick = () => {
       for (const x of view().querySelectorAll(".filters .chip")) x.classList.toggle("on", x === c);
-      for (const q of view().querySelectorAll(".q")) q.hidden = c.dataset.t && q.dataset.type !== c.dataset.t;
-      for (const p of view().querySelectorAll(".prose,.dh")) p.hidden = !!c.dataset.t;
+      fType = c.dataset.t; applyFilter();
+    };
+    for (const d of view().querySelectorAll(".dangNav .dchip")) d.onclick = () => {
+      fDang = fDang === d.dataset.d ? "" : d.dataset.d; applyFilter();
+      const h = $("#dang-" + d.dataset.d); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
     };
     if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = () => examDialog(f, doc, true); }
     if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
