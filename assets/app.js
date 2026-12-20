@@ -1,0 +1,523 @@
+/* app.js — Lớp Học Thầy Minh: duyệt bài tập, đề ôn thi, làm bài, thi có giờ. */
+(() => {
+  "use strict";
+  const REPO = "pythonminh/lop_hoc_thay_minh", BRANCH = "main";
+  const UNLOCK_KEY = "lhm-zalo-unlock-v1";
+  const UNLOCK_HASH = "9201789ec050e1a0a1368677ce34bbae75e2beb6dc83bce6184505a3a7cca6e6";
+  const TERMS = ["GK1", "HK1", "GK2", "HK2"];
+  const TERM_NAME = { GK1: "Giữa học kì I", HK1: "Cuối học kì I", GK2: "Giữa học kì II", HK2: "Cuối học kì II" };
+  const TYPE_NAME = { TN: "Trắc nghiệm", DS: "Đúng/Sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
+  const KIND_ORDER = { lt: 0, pp: 1, de: 2, dang: 3 };
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const coll = new Intl.Collator("vi", { numeric: true, sensitivity: "base" });
+  const store = {
+    get(k, d = null) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+    del(k) { try { localStorage.removeItem(k); } catch {} }
+  };
+  const view = () => $("#view");
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600); }
+
+  /* ================= dữ liệu ================= */
+  const S = { manifest: null, byId: new Map(), images: new Set(), imgByName: new Map(), figs: new Map(), docs: new Map() };
+  const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(16).padStart(8, "0"); };
+  const urlOf = p => p.split("/").map(encodeURIComponent).join("/");
+
+  function describe(path) { // giống tools/build.py (bản rút gọn cho tệp chưa có trong manifest)
+    const parts = path.split("/"), name = parts[parts.length - 1].replace(/\.tex$/, "");
+    const e = { id: fnv(path), path, subject: parts[1], grade: parts[2], counts: {}, live: true };
+    const t = parts.length > 4 && /^(GK|HK)\s*([12])$/i.exec(parts[3].trim());
+    if (t) {
+      const term = (t[1] + t[2]).toUpperCase(); const rest = parts.slice(4, -1);
+      if (!/^de\d*$/i.test(name) || !rest.length) rest.push(name.replace(/^de\s*(\d+)$/i, "Đề $1").replace(/^de$/i, "Đề"));
+      return Object.assign(e, { kind: "exam", term, chapter: "Đề ôn thi", lesson: TERM_NAME[term], title: rest.join(" · ") || "Đề" });
+    }
+    e.chapter = parts.length > 4 ? parts[3] : "Khác"; e.lesson = parts.length > 5 ? parts[4] : "";
+    if (name === "lt") Object.assign(e, { kind: "lt", title: "Lý thuyết" });
+    else if (name === "pp") Object.assign(e, { kind: "pp", title: "Phương pháp" });
+    else if (/^dang-/.test(name)) Object.assign(e, { kind: "dang", title: "Dạng: " + name.slice(5).replace(/-/g, " ") });
+    else Object.assign(e, { kind: "de", title: /^de\d*$/i.test(name) ? "Bài tập" : name.replace(/-/g, " ") });
+    return e;
+  }
+
+  async function liveTree() { // tệp vừa đưa lên GitHub nhưng manifest chưa cập nhật
+    const KEY = "lhm-tree-v2", c = store.get(KEY);
+    if (c && Date.now() - c.t < 3 * 60e3) return c.paths;
+    try {
+      const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 4000);
+      const r = await fetch(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`, { signal: ctl.signal, headers: c?.etag ? { "If-None-Match": c.etag } : {} });
+      clearTimeout(tm);
+      if (r.status === 304 && c) { c.t = Date.now(); store.set(KEY, c); return c.paths; }
+      if (!r.ok) return c?.paths || null;
+      const d = await r.json(); if (d.truncated) return c?.paths || null;
+      const paths = d.tree.filter(x => x.type === "blob" && /^ngan-hang\//.test(x.path) && /\.(tex|png|jpe?g|svg|webp|gif)$/i.test(x.path)
+        && !/\/(_[^/]*|tikz|html-practice)\//.test(x.path)).map(x => x.path);
+      store.set(KEY, { t: Date.now(), etag: r.headers.get("ETag"), paths }); return paths;
+    } catch { return c?.paths || null; }
+  }
+
+  async function loadData() {
+    const r = await fetch("manifest.json?t=" + Math.floor(Date.now() / 60e3), { cache: "no-cache" });
+    const m = await r.json();
+    const paths = await liveTree();
+    if (paths) {
+      const have = new Set(m.files.map(f => f.path)), imgs = new Set(m.images);
+      for (const p of paths) {
+        if (/\.tex$/.test(p)) { if (!have.has(p) && p.split("/").length >= 4) m.files.push(describe(p)); }
+        else if (!imgs.has(p)) m.images.push(p);
+      }
+      const live = new Set(paths.filter(p => p.endsWith(".tex")));
+      if (live.size > 20) m.files = m.files.filter(f => live.has(f.path));
+    }
+    S.manifest = m;
+    for (const f of m.files) S.byId.set(f.id, f);
+    for (const p of m.images) { S.images.add(p); S.imgByName.set(p.split("/").pop().toLowerCase(), p); }
+    for (const f of m.figs || []) S.figs.set(f.slice(0, -4), f);
+  }
+
+  async function loadDoc(f) {
+    if (S.docs.has(f.id)) return S.docs.get(f.id);
+    const r = await fetch(urlOf(f.path) + "?v=" + (S.manifest.version || 0) + (f.live ? "&l=" + Date.now() : ""));
+    if (!r.ok) throw Error("Không tải được tệp " + f.path);
+    const text = await r.text();
+    const nodes = LX.parseDoc(text);
+    const doc = { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q) };
+    S.docs.set(f.id, doc); return doc;
+  }
+
+  function resolveImg(f, ref) {
+    const dir = f.path.split("/").slice(0, -1);
+    const norm = p => { const out = []; for (const s of p.split("/")) { if (s === "..") out.pop(); else if (s && s !== ".") out.push(s); } return out.join("/"); };
+    const base = norm(dir.join("/") + "/" + ref.replace(/^\.\//, ""));
+    for (const c of [base, base + ".png", base + ".jpg", base + ".jpeg"]) if (S.images.has(c)) return urlOf(c);
+    const name = ref.split("/").pop().toLowerCase();
+    for (const c of [name, name + ".png", name + ".jpg"]) if (S.imgByName.has(c)) return urlOf(S.imgByName.get(c));
+    return null;
+  }
+
+  /* ================= vẽ công thức & hình ================= */
+  let mjQueue = Promise.resolve();
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); typeset(e.target); }
+  }, { rootMargin: "600px 0px" }) : null;
+  function typeset(el) {
+    mjQueue = mjQueue.then(async () => {
+      for (let i = 0; i < 100 && !(window.MathJax && MathJax.typesetPromise); i++) await new Promise(r => setTimeout(r, 100));
+      if (window.MathJax?.typesetPromise && el.isConnected) { try { await MathJax.typesetPromise([el]); } catch (e) { console.warn(e); } }
+    });
+    return mjQueue;
+  }
+  function lazyTypeset(el) { if (io) io.observe(el); else typeset(el); }
+
+  async function sha1(s) {
+    const b = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(s.replace(/\r\n/g, "\n").trim()));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 16);
+  }
+  let tikzjax = null;
+  function loadTikzJax() {
+    if (tikzjax) return tikzjax;
+    const CDN = "https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/";
+    window.TikzJaxOptions = { assetBaseUrl: CDN, workerMode: "blob", renderTimeout: 30000,
+      tex: { tikzLibraries: ["arrows.meta", "calc", "positioning", "angles", "quotes", "patterns", "intersections", "decorations.pathmorphing", "decorations.markings", "shapes.geometric", "backgrounds"] } };
+    tikzjax = new Promise((res, rej) => {
+      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = CDN + "fonts.min.css"; document.head.append(l);
+      const s = document.createElement("script"); s.src = CDN + "tikzjax.min.js"; s.async = true; s.onload = res; s.onerror = rej; document.head.append(s);
+    });
+    return tikzjax;
+  }
+  async function drawFigures(root, ctx) {
+    for (const fig of root.querySelectorAll("figure.tikz[data-k]")) {
+      const src = ctx.tikz[+fig.dataset.k]; fig.removeAttribute("data-k");
+      const h = await sha1(src), file = S.figs.get(h);
+      if (file) {
+        const img = new Image(); img.alt = "Hình vẽ"; img.loading = "lazy"; img.src = "fig/" + file;
+        img.onload = () => { const w = file.endsWith(".png") ? img.naturalWidth / 170 * 96 : img.naturalWidth * 1.4; img.style.width = Math.round(w) + "px"; };
+        fig.replaceChildren(img); continue;
+      }
+      fig.innerHTML = '<span class="spin">Đang vẽ hình…</span>';
+      loadTikzJax().then(() => {
+        const sc = document.createElement("script"); sc.type = "text/tikz"; sc.textContent = src;
+        fig.replaceChildren(sc);
+      }).catch(() => { fig.innerHTML = '<span class="missing">[Không vẽ được hình]</span>'; });
+    }
+  }
+  function rich(src, f, ctx) { return LX.render(src || "", Object.assign(ctx, { resolveImg: r => resolveImg(f, r) })); }
+
+  /* ================= mở khóa ================= */
+  const unlocked = () => store.get(UNLOCK_KEY) === UNLOCK_HASH || localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH;
+  async function checkCode(t) {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(t || "").replace(/\s+/g, "").toLowerCase()));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("") === UNLOCK_HASH;
+  }
+  function syncUnlock() {
+    const b = $("#unlockBtn"); b.textContent = unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"; b.classList.toggle("on", unlocked());
+    document.body.classList.toggle("unlocked", unlocked());
+  }
+  function openUnlock() {
+    if (unlocked()) { if (confirm("Máy này đã mở đáp án. Bấm OK để khóa lại.")) { store.del(UNLOCK_KEY); syncUnlock(); route(); } return; }
+    const d = $("#unlockDlg"); $("#unlockCode").value = ""; $("#unlockMsg").textContent = ""; d.showModal(); $("#unlockCode").focus();
+  }
+  function initUnlock() {
+    $("#unlockBtn").onclick = openUnlock;
+    $("#unlockDlg").addEventListener("submit", async e => {
+      if (e.submitter?.value !== "ok") return; e.preventDefault();
+      if (await checkCode($("#unlockCode").value)) { localStorage.setItem(UNLOCK_KEY, UNLOCK_HASH); $("#unlockDlg").close(); syncUnlock(); toast("Đã mở đáp án và lời giải trên máy này."); route(); }
+      else $("#unlockMsg").textContent = "Mã chưa đúng. Liên hệ thầy qua Zalo 0946 111 107.";
+    });
+    syncUnlock();
+  }
+
+  /* ================= nhóm dữ liệu ================= */
+  const subjOrder = s => s === "Vật lý" ? 0 : s === "Toán" ? 1 : 2;
+  const files = () => S.manifest.files;
+  const subjects = () => [...new Set(files().map(f => f.subject))].sort((a, b) => subjOrder(a) - subjOrder(b) || coll.compare(a, b));
+  const grades = s => [...new Set(files().filter(f => f.subject === s).map(f => f.grade))].sort(coll.compare);
+  const countQ = f => Object.values(f.counts || {}).reduce((a, b) => a + b, 0);
+  const lessonName = l => l.replace(/^L\d+C\d+\s+/, "");
+
+  /* ================= trang ================= */
+  function setNav(k) { for (const a of document.querySelectorAll("[data-nav]")) a.classList.toggle("on", a.dataset.nav === k); }
+  function crumbs(items) { return `<nav class="crumbs">${items.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join("<i>›</i>")}</nav>`; }
+  const params = () => new URLSearchParams(location.hash.split("?")[1] || "");
+  const hashWith = (base, obj) => base + "?" + new URLSearchParams(obj).toString();
+
+  function pageHome() {
+    setNav("");
+    const nQ = files().reduce((a, f) => a + countQ(f), 0), nExam = files().filter(f => f.kind === "exam").length;
+    const last = store.get("lhm-recent", []).map(id => S.byId.get(id)).filter(Boolean).slice(0, 4);
+    view().innerHTML = `
+      <section class="hero">
+        <div><p class="eyebrow">Toán &amp; Vật lí · Lớp 10–12</p>
+        <h1>Học chắc kiến thức.<br>Tự tin làm bài.</h1>
+        <p class="lead">Luyện bài tập theo từng chương, làm đề ôn thi giữa kì – cuối kì, xem đáp án và lời giải chi tiết.</p>
+        <p class="stats"><b>${nQ.toLocaleString("vi")}</b> câu hỏi · <b>${nExam}</b> đề ôn thi</p></div>
+      </section>
+      <section class="big3">
+        <a class="bigcard blue" href="#/bai"><span class="ic">📘</span><b>Bài tập theo chương</b><span>Chọn môn, lớp, chương rồi luyện từng bài, từng dạng.</span></a>
+        <a class="bigcard amber" href="#/de"><span class="ic">📝</span><b>Đề ôn thi – kiểm tra</b><span>Đề giữa kì, cuối kì I và II. Làm có tính giờ.</span></a>
+        <button class="bigcard green" type="button" id="homeKey"><span class="ic">🔑</span><b>${unlocked() ? "Đã mở đáp án" : "Xem đáp án &amp; lời giải"}</b><span>${unlocked() ? "Máy này xem được đáp án và lời giải." : "Nhập mã thầy gửi qua Zalo."}</span></button>
+      </section>
+      ${last.length ? `<section><h2 class="h2">Mở gần đây</h2><div class="recent">${last.map(f => `<a href="#/f/${f.id}"><b>${esc(f.title)}</b><span>${esc([f.subject, f.grade, f.kind === "exam" ? TERM_NAME[f.term] : lessonName(f.lesson || f.chapter)].join(" · "))}</span></a>`).join("")}</div></section>` : ""}`;
+    $("#homeKey").onclick = openUnlock;
+  }
+
+  function subjGradePicker(base, s, g) {
+    return `<div class="picker">
+      <div class="seg">${subjects().map(x => `<a class="${x === s ? "on" : ""}" href="${hashWith(base, { s: x })}">${esc(x)}</a>`).join("")}</div>
+      <div class="seg sm">${grades(s).map(x => `<a class="${x === g ? "on" : ""}" href="${hashWith(base, { s, g: x })}">${esc(x)}</a>`).join("")}</div></div>`;
+  }
+  function pickSG(base, filter) {
+    const p = params(), saved = store.get("lhm-sg-" + base, {});
+    let s = p.get("s") || saved.s; if (!subjects().includes(s)) s = subjects()[0];
+    let g = p.get("g") || (s === saved.s ? saved.g : null); const gs = grades(s).filter(x => files().some(f => f.subject === s && f.grade === x && filter(f)));
+    if (!gs.includes(g)) g = gs[gs.length - 1] || grades(s)[0];
+    store.set("lhm-sg-" + base, { s, g }); return [s, g];
+  }
+
+  function pageBai() {
+    setNav("bai");
+    const [s, g] = pickSG("#/bai", f => f.kind !== "exam");
+    const q = (params().get("q") || "").trim().toLowerCase();
+    const list = files().filter(f => f.kind !== "exam" && f.subject === s && f.grade === g);
+    const chapters = new Map();
+    for (const f of list) {
+      if (!chapters.has(f.chapter)) chapters.set(f.chapter, new Map());
+      const ls = chapters.get(f.chapter), key = f.lesson || "Chung"; if (!ls.has(key)) ls.set(key, []); ls.get(key).push(f);
+    }
+    const match = (c, l, fs) => !q || (c + " " + l + " " + fs.map(f => f.title).join(" ")).toLowerCase().includes(q);
+    let html = "";
+    for (const [c, ls] of [...chapters].sort((a, b) => coll.compare(a[0], b[0]))) {
+      const items = [...ls].sort((a, b) => coll.compare(a[0], b[0])).filter(([l, fs]) => match(c, l, fs));
+      if (!items.length) continue;
+      const nq = items.reduce((a, [, fs]) => a + fs.reduce((b, f) => b + countQ(f), 0), 0);
+      html += `<details class="chap" ${q || chapters.size <= 1 ? "open" : ""}><summary><b>${esc(c)}</b><small>${items.length} bài · ${nq} câu</small></summary><div class="lessons">
+        ${items.map(([l, fs]) => {
+          fs.sort((a, b) => (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9) || coll.compare(a.title, b.title));
+          return `<div class="lesson"><h3>${esc(lessonName(l))}</h3><div class="files">${fs.map(f => `<a class="fileChip k-${f.kind}" href="#/f/${f.id}"><span>${esc(f.title)}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`).join("")}</div></div>`;
+        }).join("")}</div></details>`;
+    }
+    view().innerHTML = `<h1 class="pageT">📘 Bài tập theo chương</h1>${subjGradePicker("#/bai", s, g)}
+      <input class="search" type="search" id="baiSearch" placeholder="Tìm bài, chương, dạng…" value="${esc(params().get("q") || "")}">
+      <div class="chaps">${html || '<p class="muted">Không tìm thấy bài phù hợp.</p>'}</div>`;
+    const inp = $("#baiSearch"); let t;
+    inp.oninput = () => { clearTimeout(t); t = setTimeout(() => { history.replaceState(null, "", hashWith("#/bai", { s, g, q: inp.value })); pageBai(); const i = $("#baiSearch"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); };
+  }
+
+  function pageDe() {
+    setNav("de");
+    const ex = files().filter(f => f.kind === "exam");
+    const groups = new Map();
+    for (const f of ex) { const k = f.subject + "|" + f.grade; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
+    const keys = [...groups.keys()].sort((a, b) => { const [sa, ga] = a.split("|"), [sb, gb] = b.split("|"); return subjOrder(sa) - subjOrder(sb) || coll.compare(ga, gb); });
+    view().innerHTML = `<h1 class="pageT">📝 Đề ôn thi – kiểm tra</h1>
+      <p class="muted">Chọn đề rồi bấm <b>Làm bài có tính giờ</b>, hoặc xem và luyện từng câu.</p>
+      <div class="examGrid">${keys.map(k => {
+        const [s, g] = k.split("|"), fs = groups.get(k);
+        return `<article class="examCard"><h3>${esc(s)} · ${esc(g)}</h3>${TERMS.map(t => {
+          const list = fs.filter(f => f.term === t).sort((a, b) => coll.compare(a.title, b.title));
+          return `<div class="term ${list.length ? "" : "empty"}"><div class="termH"><b>${t}</b><span>${TERM_NAME[t]}</span></div>${list.length ? list.map(f => `<a class="examLink" href="#/f/${f.id}"><span>${esc(f.title)}</span><small>${countQ(f)} câu</small></a>`).join("") : '<span class="muted sm">Chưa có đề</span>'}</div>`;
+        }).join("")}</article>`;
+      }).join("") || '<p class="muted">Chưa có đề.</p>'}</div>`;
+  }
+
+  /* ---------- xem tệp ---------- */
+  function remember(id) { const r = store.get("lhm-recent", []).filter(x => x !== id); r.unshift(id); store.set("lhm-recent", r.slice(0, 8)); }
+
+  async function pageFile(id) {
+    const f = S.byId.get(id);
+    if (!f) { view().innerHTML = `<p class="muted">Không tìm thấy tệp. <a href="#/">Về trang chủ</a></p>`; return; }
+    setNav(f.kind === "exam" ? "de" : "bai"); remember(id);
+    const back = f.kind === "exam" ? [["Đề ôn thi", "#/de"]] : [["Bài tập", hashWith("#/bai", { s: f.subject, g: f.grade })]];
+    view().innerHTML = crumbs([...back, [f.subject + " · " + f.grade, null], [f.kind === "exam" ? TERM_NAME[f.term] : f.chapter, null]]) +
+      `<h1 class="pageT">${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}</h1>${f.kind !== "exam" ? `<p class="sub">${esc(f.title)}</p>` : ""}<p class="loading">Đang tải câu hỏi…</p>`;
+    let doc; try { doc = await loadDoc(f); } catch (e) { $(".loading").textContent = e.message; return; }
+    if (location.hash.split("?")[0] !== "#/f/" + id) return;
+    const ctx = { tikz: [] };
+    const types = [...new Set(doc.qs.map(q => q.type))].sort((a, b) => Object.keys(TYPE_NAME).indexOf(a) - Object.keys(TYPE_NAME).indexOf(b));
+    const tools = doc.qs.length ? `<div class="tools">
+        <div class="filters"><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}</div>
+        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${unlocked() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}</div></div>` : "";
+    let body = "";
+    for (const [k, n] of doc.nodes.entries()) {
+      if (n.t === "h" && k === 0 && f.kind === "exam") continue; // tiêu đề trùng tên đề
+      if (n.t === "h") body += `<h${Math.min(n.level + 1, 4)} class="dh">${rich(n.src, f, ctx)}</h${Math.min(n.level + 1, 4)}>`;
+      else if (n.t === "text") { const h = rich(n.src, f, ctx); if (h.replace(/<[^>]+>|\s|&nbsp;/g, "")) body += `<div class="prose">${h}</div>`; }
+      else body += questionHTML(n.q, f, ctx, "practice");
+    }
+    $(".loading").remove();
+    view().insertAdjacentHTML("beforeend", tools + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
+    for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
+    drawFigures(view(), ctx);
+    bindPractice(view(), doc, f);
+    for (const c of view().querySelectorAll(".filters .chip")) c.onclick = () => {
+      for (const x of view().querySelectorAll(".filters .chip")) x.classList.toggle("on", x === c);
+      for (const q of view().querySelectorAll(".q")) q.hidden = c.dataset.t && q.dataset.type !== c.dataset.t;
+      for (const p of view().querySelectorAll(".prose,.dh")) p.hidden = !!c.dataset.t;
+    };
+    if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = () => examDialog(f, doc, true); }
+    if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
+  }
+
+  /* ---------- câu hỏi ---------- */
+  const LETTERS = "ABCD", SUBS = "abcd";
+  function questionHTML(q, f, ctx, mode, key = "") {
+    const head = `<div class="qh"><b>Câu ${q.no}</b><span class="tag t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="tag lv">${q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}</div>`;
+    let ans = "";
+    if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
+    else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
+    else if (q.type === "TLN") ans = `<div class="short"><input inputmode="decimal" autocomplete="off" placeholder="Nhập đáp số"></div>`;
+    const actions = mode === "practice" ? `<div class="qa">${q.type === "DS" || q.type === "TLN" ? '<button type="button" class="btn sm check">Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? '<button type="button" class="btn sm ghost sol">Xem lời giải</button>' : ""}<span class="res"></span></div>` : "";
+    return `<article class="q" data-type="${q.type}" data-no="${q.no}" data-key="${esc(key)}">${head}<div class="stem">${rich(q.stem, f, ctx)}</div>${ans}${actions}<div class="solution" hidden></div></article>`;
+  }
+  const num = s => { const t = String(s).replace(/\s/g, "").replace(/,/g, ".").replace(/[^\d.\-+eE]/g, ""); const v = parseFloat(t); return isFinite(v) ? v : null; };
+  function tlnOk(input, answer) {
+    if (answer == null) return null;
+    const a = num(answer), b = num(input);
+    if (a != null && b != null) return Math.abs(a - b) <= Math.max(1e-9, Math.abs(a) * 1e-6);
+    return String(input).trim().toLowerCase() === String(answer).trim().toLowerCase();
+  }
+  function dsScore(k) { return [0, 0.1, 0.25, 0.5, 1][k]; }
+
+  function showSolution(card, q, f) {
+    const box = card.querySelector(".solution");
+    if (!unlocked()) { box.hidden = false; box.innerHTML = `<p class="lock">🔒 Nhập mã để xem đáp án và lời giải. <button type="button" class="btn sm primary">Nhập mã</button></p>`; box.querySelector("button").onclick = openUnlock; return; }
+    const ctx = { tikz: [] }; let key = "";
+    if (q.type === "TN" && q.answer != null) key = `Đáp án: <b>${LETTERS[q.answer]}</b>`;
+    if (q.type === "DS" && q.answer) key = "Đáp án: " + q.answer.map((v, i) => `<b>${SUBS[i]})</b> ${v ? "Đúng" : "Sai"}`).join(" · ");
+    if (q.type === "TLN" && q.answer != null) key = `Đáp số: <b>${esc(q.answer)}</b>`;
+    box.hidden = false; box.innerHTML = (key ? `<p class="key">${key}</p>` : "") + (q.solution ? `<div class="lg"><b>Lời giải</b>${rich(q.solution, f, ctx)}</div>` : (key ? "" : '<p class="muted">Câu này chưa có lời giải.</p>'));
+    if (q.type === "TN" && q.answer != null) card.querySelectorAll(".opt").forEach((b, i) => b.classList.toggle("right", i === q.answer));
+    if (q.type === "DS" && q.answer) card.querySelectorAll(".tfrow").forEach((r, i) => r.classList.add(q.answer[i] ? "isT" : "isF"));
+    typeset(box); drawFigures(box, ctx);
+  }
+
+  function bindPractice(root, doc, f) {
+    for (const card of root.querySelectorAll(".q")) {
+      const q = doc.qs[+card.dataset.no - 1]; if (!q) continue;
+      const res = card.querySelector(".res");
+      const say = (ok, txt) => { res.className = "res " + (ok ? "ok" : "bad"); res.textContent = txt; };
+      if (q.type === "TN") card.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+        card.querySelectorAll(".opt").forEach(x => x.classList.remove("picked", "right", "wrong"));
+        b.classList.add("picked");
+        if (q.answer == null) return say(false, "Câu này chưa có đáp án.");
+        const ok = +b.dataset.i === q.answer; b.classList.add(ok ? "right" : "wrong");
+        say(ok, ok ? "Chính xác!" : "Chưa đúng, thử lại nhé.");
+        if (unlocked() && !ok) showSolution(card, q, f);
+      });
+      if (q.type === "DS") {
+        card.querySelectorAll(".tfrow").forEach(r => r.querySelectorAll("button").forEach(b => b.onclick = () => { r.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); r.dataset.v = b.dataset.v; r.classList.remove("good", "badr"); }));
+        card.querySelector(".check").onclick = () => {
+          const rows = [...card.querySelectorAll(".tfrow")];
+          if (rows.some(r => r.dataset.v == null)) return say(false, "Chọn Đúng/Sai cho cả 4 ý.");
+          const k = rows.filter((r, i) => (r.dataset.v === "1") === q.answer[i]).length;
+          if (unlocked()) rows.forEach((r, i) => r.classList.add((r.dataset.v === "1") === q.answer[i] ? "good" : "badr"));
+          say(k === 4, `Đúng ${k}/4 ý · ${String(dsScore(k)).replace(".", ",")} điểm`);
+        };
+      }
+      if (q.type === "TLN") {
+        const inp = card.querySelector("input");
+        const check = () => { const ok = tlnOk(inp.value, q.answer); if (ok == null) return say(false, "Câu này chưa có đáp số."); inp.classList.toggle("good", ok); inp.classList.toggle("badi", !ok); say(ok, ok ? "Chính xác!" : "Chưa đúng."); };
+        card.querySelector(".check").onclick = check; inp.onkeydown = e => { if (e.key === "Enter") check(); };
+      }
+      const sol = card.querySelector(".sol"); if (sol) sol.onclick = () => { const box = card.querySelector(".solution"); if (!box.hidden && unlocked()) { box.hidden = true; return; } showSolution(card, q, f); };
+    }
+  }
+
+  /* ================= thi có giờ ================= */
+  const b64 = { enc: s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
+    dec: s => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))) };
+  function examDialog(f, doc, assign) {
+    const d = document.createElement("dialog"); d.className = "examDlg";
+    const n = doc.qs.length, def = f.kind === "exam" ? 45 : Math.min(90, Math.max(10, Math.round(n * 1.5 / 5) * 5));
+    d.innerHTML = `<form method="dialog"><h3>${assign ? "Giao đề cho học sinh" : "Làm bài có tính giờ"}</h3>
+      <label>Tên bài<input name="t" value="${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter) + " – " + f.title)}"></label>
+      <div class="row"><label>Thời gian (phút)<input name="m" type="number" min="1" max="180" value="${def}"></label>
+      <label>Số câu<select name="pick"><option value="all">Tất cả ${n} câu</option>${n > 10 ? `<option value="10">Ngẫu nhiên 10 câu</option>` : ""}${n > 20 ? `<option value="20">Ngẫu nhiên 20 câu</option>` : ""}${n > 28 ? `<option value="28">Ngẫu nhiên 28 câu</option>` : ""}</select></label></div>
+      <label>Sau khi nộp<select name="r"><option value="e">Chỉ xem điểm và câu đúng/sai</option><option value="p">Xem cả đáp án và lời giải</option></select></label>
+      <div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">${assign ? "Tạo link" : "Bắt đầu"}</button></div></form>`;
+    document.body.append(d); d.showModal();
+    d.addEventListener("close", () => d.remove());
+    d.addEventListener("submit", e => {
+      if (e.submitter?.value !== "ok") return; e.preventDefault();
+      const fd = new FormData(d.querySelector("form")), m = Math.max(1, Math.min(180, +fd.get("m") || def));
+      let qs = doc.qs.map(q => q.no);
+      if (fd.get("pick") !== "all") { qs = qs.sort(() => Math.random() - .5).slice(0, +fd.get("pick")).sort((a, b) => a - b); }
+      const token = b64.enc(JSON.stringify({ v: 1, f: f.id, p: f.path, t: String(fd.get("t")).slice(0, 120), m, r: fd.get("r"), q: qs.length === n ? 0 : qs }));
+      const url = location.origin + location.pathname + "#/thi/" + token;
+      if (!assign) { d.close(); location.hash = "#/thi/" + token; return; }
+      d.querySelector("form").innerHTML = `<h3>Link giao đề</h3><p class="muted">${qs.length} câu · ${m} phút. Gửi link này cho học sinh qua Zalo.</p>
+        <textarea readonly rows="3">${esc(url)}</textarea><div class="row end"><button value="cancel" class="btn">Đóng</button><button type="button" class="btn primary" id="cp">Sao chép link</button></div>`;
+      d.querySelector("#cp").onclick = async () => { try { await navigator.clipboard.writeText(url); toast("Đã sao chép link."); } catch { d.querySelector("textarea").select(); } };
+    });
+  }
+
+  async function pageExam(token) {
+    setNav("de");
+    let cfg; try { cfg = JSON.parse(b64.dec(token)); } catch { view().innerHTML = '<p class="muted">Link đề không hợp lệ.</p>'; return; }
+    const f = S.byId.get(cfg.f) || files().find(x => x.path === cfg.p);
+    if (!f) { view().innerHTML = '<p class="muted">Đề này không còn trên hệ thống.</p>'; return; }
+    view().innerHTML = '<p class="loading">Đang tải đề…</p>';
+    const doc = await loadDoc(f);
+    const qs = (cfg.q ? cfg.q.map(no => doc.qs[no - 1]) : doc.qs).filter(Boolean);
+    const KEY = "lhm-exam-" + fnv(token), saved = store.get(KEY);
+    const sections = ["TN", "DS", "TLN", "TL"].map(t => [t, qs.filter(q => q.type === t)]).filter(([, a]) => a.length);
+    const intro = () => {
+      view().innerHTML = `<section class="examIntro"><p class="eyebrow">${esc(f.subject + " · " + f.grade)}</p><h1>${esc(cfg.t)}</h1>
+        <ul class="facts"><li>⏱ <b>${cfg.m} phút</b></li><li>📄 <b>${qs.length} câu</b>: ${sections.map(([t, a]) => a.length + " " + TYPE_NAME[t].toLowerCase()).join(", ")}</li><li>Hết giờ bài tự nộp.</li></ul>
+        <button class="btn primary big" id="go">Bắt đầu làm bài</button></section>`;
+      $("#go").onclick = () => { store.set(KEY, { end: Date.now() + cfg.m * 60e3, a: {} }); run(); };
+    };
+    const run = () => {
+      const st = store.get(KEY); const ctx = { tikz: [] };
+      let no = 0, html = "";
+      const renum = sections.map(([t, a]) => { const head = `<h2 class="secH">${{ TN: "Phần I. Trắc nghiệm nhiều lựa chọn", DS: "Phần II. Trắc nghiệm đúng sai", TLN: "Phần III. Trả lời ngắn", TL: "Phần IV. Tự luận" }[t]}</h2>`; return head + a.map(q => questionHTML({ ...q, no: ++no }, f, ctx, "exam", String(q.no))).join(""); });
+      html = renum.join("");
+      view().innerHTML = `<div class="examBar"><b>${esc(cfg.t)}</b><span id="clock">--:--</span><button class="btn primary sm" id="submit">Nộp bài</button></div><div class="doc exam">${html}</div><div class="row center"><button class="btn primary big" id="submit2">Nộp bài</button></div>`;
+      for (const el of view().querySelectorAll(".q,.secH")) lazyTypeset(el);
+      drawFigures(view(), ctx);
+      const cards = [...view().querySelectorAll(".q")];
+      const save = () => { const s = store.get(KEY); if (s && !s.done) { s.a = collect(); store.set(KEY, s); } };
+      const collect = () => { const a = {}; for (const c of cards) { const k = c.dataset.key, t = c.dataset.type;
+        if (t === "TN") { const p = c.querySelector(".opt.picked"); if (p) a[k] = +p.dataset.i; }
+        if (t === "DS") a[k] = [...c.querySelectorAll(".tfrow")].map(r => r.dataset.v ?? null);
+        if (t === "TLN") a[k] = c.querySelector("input").value;
+        if (t === "TL") { const ta = c.querySelector("textarea"); if (ta) a[k] = ta.value; } } return a; };
+      for (const c of cards) {
+        const k = c.dataset.key, t = c.dataset.type, v = st.a[k];
+        if (t === "TN") c.querySelectorAll(".opt").forEach(b => { if (v === +b.dataset.i) b.classList.add("picked"); b.onclick = () => { c.querySelectorAll(".opt").forEach(x => x.classList.toggle("picked", x === b)); save(); }; });
+        if (t === "DS") c.querySelectorAll(".tfrow").forEach((r, i) => { if (v && v[i] != null) { r.dataset.v = v[i]; r.querySelector(`[data-v="${v[i]}"]`)?.classList.add("on"); }
+          r.querySelectorAll("button").forEach(b => b.onclick = () => { r.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); r.dataset.v = b.dataset.v; save(); }); });
+        if (t === "TLN") { const inp = c.querySelector("input"); inp.value = v || ""; inp.oninput = save; }
+        if (t === "TL") { c.querySelector(".stem").insertAdjacentHTML("afterend", '<textarea class="tlAns" rows="4" placeholder="Ghi tóm tắt bài làm (không chấm tự động)"></textarea>'); const ta = c.querySelector("textarea"); ta.value = v || ""; ta.oninput = save; }
+      }
+      const tick = () => {
+        const s = store.get(KEY); if (!s || s.done) return;
+        const left = Math.max(0, s.end - Date.now()), mm = Math.floor(left / 60e3), ss = Math.floor(left / 1000) % 60;
+        const c = $("#clock"); if (!c) return clearInterval(timer);
+        c.textContent = `${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`; c.classList.toggle("warn", left < 5 * 60e3);
+        if (left <= 0) { clearInterval(timer); finish(true); }
+      };
+      const timer = setInterval(tick, 500); tick();
+      const finish = auto => {
+        if (!auto) { const blank = cards.filter(c => { const a = collect()[c.dataset.key]; return a == null || a === "" || (Array.isArray(a) && a.some(x => x == null)); }).length;
+          if (!confirm(blank ? `Còn ${blank} câu chưa làm xong. Nộp bài?` : "Nộp bài?")) return; }
+        clearInterval(timer); const s = store.get(KEY); s.a = collect(); s.done = Date.now(); store.set(KEY, s); result();
+      };
+      $("#submit").onclick = () => finish(false); $("#submit2").onclick = () => finish(false);
+    };
+    const result = () => {
+      const st = store.get(KEY), show = cfg.r === "p" || unlocked(); const ctx = { tikz: [] };
+      let got = 0, max = 0, no = 0; const rows = [];
+      for (const [t, a] of sections) for (const q of a) {
+        no++; const v = st.a[String(q.no)]; let pts = 0, mx = 0, ok = null;
+        if (t === "TN" && q.answer != null) { mx = .25; ok = v === q.answer; pts = ok ? .25 : 0; }
+        if (t === "DS" && q.answer) { mx = 1; const k = (v || []).filter((x, i) => x != null && (x === "1") === q.answer[i]).length; pts = dsScore(k); ok = k === 4; }
+        if (t === "TLN" && q.answer != null) { mx = .25; ok = !!tlnOk(v ?? "", q.answer); pts = ok ? .25 : 0; }
+        got += pts; max += mx; rows.push({ q, no, t, v, ok, pts, mx });
+      }
+      const score10 = max ? Math.round(got / max * 100) / 10 : 0;
+      const fmt = x => String(Math.round(x * 100) / 100).replace(".", ",");
+      view().innerHTML = `<section class="scoreBox"><p class="eyebrow">${esc(cfg.t)}</p><div class="score">${fmt(score10)}<small>/10</small></div>
+        <p>Đúng ${rows.filter(r => r.ok).length}/${rows.filter(r => r.ok !== null).length} câu chấm tự động · ${fmt(got)}/${fmt(max)} điểm thô</p>
+        <div class="row center"><a class="btn" href="#/f/${f.id}">Xem lại đề</a><button class="btn" id="again">Làm lại</button>${show ? "" : '<button class="btn primary" id="k">🔑 Mở đáp án</button>'}</div></section>
+        <div class="grid10">${rows.map(r => `<a href="#r${r.no}" class="cell ${r.ok === null ? "na" : r.ok ? "ok" : "bad"}">${r.no}</a>`).join("")}</div>
+        <div class="doc review">${rows.map(r => {
+          const q = { ...r.q, no: r.no }; let mine = "";
+          if (r.t === "TN") mine = r.v != null ? `Bạn chọn <b>${LETTERS[r.v]}</b>` : "Chưa chọn";
+          if (r.t === "DS") mine = "Bạn chọn: " + (r.v || []).map((x, i) => `${SUBS[i]}) ${x == null ? "—" : x === "1" ? "Đ" : "S"}`).join(" · ");
+          if (r.t === "TLN") mine = `Bạn trả lời: <b>${esc(r.v || "—")}</b>`;
+          return `<div id="r${r.no}" class="revWrap ${r.ok === null ? "" : r.ok ? "isOk" : "isBad"}"><p class="mine">${mine} ${r.ok === null ? "" : r.ok ? "· ✓ Đúng" : "· ✗ Sai"}${r.mx ? ` · ${fmt(r.pts)}/${fmt(r.mx)} đ` : ""}</p>${questionHTML(q, f, ctx, "review")}</div>`;
+        }).join("")}</div>`;
+      for (const el of view().querySelectorAll(".q")) lazyTypeset(el);
+      drawFigures(view(), ctx);
+      const cards = view().querySelectorAll(".q");
+      rows.forEach((r, i) => {
+        const c = cards[i];
+        if (r.t === "TN" && r.v != null) c.querySelectorAll(".opt")[r.v]?.classList.add("picked", r.ok ? "right" : "wrong");
+        if (r.t === "DS") c.querySelectorAll(".tfrow").forEach((row, j) => { const x = (r.v || [])[j]; if (x != null) row.querySelector(`[data-v="${x}"]`)?.classList.add("on"); });
+        c.querySelectorAll("button").forEach(b => b.disabled = true);
+        if (show) showSolution(c, r.q, f);
+      });
+      $("#again").onclick = () => { store.del(KEY); intro(); };
+      if ($("#k")) $("#k").onclick = openUnlock;
+    };
+    if (!saved) intro(); else if (saved.done) result(); else run();
+  }
+
+  /* ================= admin ================= */
+  async function pageAdmin() {
+    setNav("");
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=1"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    window.LHMAdmin.open({ S, view, esc, rich, typeset, drawFigures, loadDoc, describe, toast, REPO, BRANCH, fnv, urlOf, crumbs });
+  }
+
+  /* ================= định tuyến ================= */
+  async function route() {
+    const h = location.hash.split("?")[0] || "#/";
+    window.scrollTo(0, 0);
+    try {
+      if (h === "#/" || h === "#") pageHome();
+      else if (h === "#/bai") pageBai();
+      else if (h === "#/de") pageDe();
+      else if (h.startsWith("#/f/")) await pageFile(h.slice(4));
+      else if (h.startsWith("#/thi/")) await pageExam(h.slice(6));
+      else if (h === "#/admin") await pageAdmin();
+      else pageHome();
+    } catch (e) { console.error(e); view().innerHTML = `<p class="err">Có lỗi: ${esc(e.message)}</p>`; }
+  }
+
+  async function boot() {
+    initUnlock();
+    // link cũ dạng ?view=bank, ?tab=de
+    const p = new URLSearchParams(location.search);
+    if (!location.hash && p.get("tab") === "de") location.hash = "#/de";
+    else if (!location.hash && p.get("view") === "bank") location.hash = "#/bai";
+    try { await loadData(); } catch (e) { view().innerHTML = `<p class="err">Không tải được ngân hàng đề. Kiểm tra mạng rồi tải lại trang.</p>`; return; }
+    if (p.get("unlock") === "1") openUnlock();
+    window.addEventListener("hashchange", route);
+    route();
+  }
+  window.LHM = { S, unlocked, loadDoc, describe };
+  boot();
+})();

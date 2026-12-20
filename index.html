@@ -1,25 +1,59 @@
 <!doctype html>
-<html lang="vi"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lớp Học Thầy Minh · Bài luyện tập</title>
-<meta name="description" content="Ngân hàng Toán và Vật lí · Bài tập theo chương, đề ôn thi giữa kì – cuối kì, đáp án và lời giải.">
-<meta property="og:title" content="Lớp Học Thầy Minh"><meta property="og:description" content="Bài tập theo chương · Đề ôn thi · Đáp án và lời giải">
-<meta name="theme-color" content="#0f2a4a">
-<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff}iframe{display:block;width:100%;height:100%;border:0}noscript{display:block;padding:1rem;font:16px system-ui}</style>
-</head><body>
-<iframe id="classroom" title="Lớp Học Thầy Minh" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
-<noscript>Vui lòng bật JavaScript hoặc <a href="https://pythonminh.github.io/luyen-de-vat-ly/index.html">mở trang luyện tập</a>.</noscript>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lớp Học Thầy Minh</title>
+<meta name="description" content="Bài tập Toán, Vật lí theo chương và đề ôn thi giữa kì, cuối kì có đáp án, lời giải.">
+<meta property="og:title" content="Lớp Học Thầy Minh">
+<meta property="og:description" content="Bài tập theo chương · Đề ôn thi · Đáp án và lời giải">
+<meta name="theme-color" content="#12355b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312355b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css?v=1">
 <script>
-const SITE='https://pythonminh.github.io/luyen-de-vat-ly/';
-const here=new URL(location.href),params=new URLSearchParams(here.search);
-const p=params.get('p');params.delete('p');
-const page=new URL((p&&/^[a-z0-9-]+$/i.test(p)?p:'index')+'.html',SITE);
-page.search=params.toString();
-page.hash=here.hash;
-document.getElementById('classroom').src=page.href;
-// Trang bên trong báo địa chỉ hiện tại -> cập nhật thanh địa chỉ để tải lại / chia sẻ vẫn đúng chỗ.
-addEventListener('message',e=>{
- if(e.origin!=='https://pythonminh.github.io'||!e.data||typeof e.data.lhmUrl!=='string')return;
- try{const u=new URL(e.data.lhmUrl);if(u.origin===location.origin&&u.pathname===location.pathname&&u.href!==location.href)history.replaceState(null,'',u.href);}catch{}
- if(e.data.title)document.title=e.data.title;
-});
-</script></body></html>
+window.MathJax = {
+  tex: {
+    inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], processEscapes: true,
+    macros: {
+      heva: ["\\left\\{\\begin{aligned}#1\\end{aligned}\\right.", 1],
+      hoac: ["\\left[\\begin{aligned}#1\\end{aligned}\\right.", 1],
+      vv: ["\\overrightarrow{#1}", 1], ang: ["\\widehat{#1}", 1], goc: ["\\widehat{#1}", 1],
+      degree: "^\\circ", ohm: "\\Omega", tron: ["\\mathcal{C}", 0], lq: "\\left.", indam: ["\\mathbf{#1}", 1],
+      dotEX: "\\cdot", R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", diem: ["\\mathrm{#1}", 1]
+    }
+  },
+  svg: { fontCache: "global" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+  startup: { typeset: false }
+};
+</script>
+<script defer src="vendor/mathjax/tex-svg-full.js"></script>
+<script defer src="assets/latex.js?v=1"></script>
+<script defer src="assets/app.js?v=1"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><span class="logo">M</span><span><b>Lớp Học Thầy Minh</b><small>Toán · Vật lí · Lớp 10–12</small></span></a>
+  <nav class="nav">
+    <a href="#/bai" data-nav="bai">📘 Bài tập</a>
+    <a href="#/de" data-nav="de">📝 Đề ôn thi</a>
+    <button type="button" id="unlockBtn" class="key">🔑 Nhập mã</button>
+  </nav>
+</header>
+<main id="view" tabindex="-1"><p class="loading">Đang tải…</p></main>
+<footer class="foot">
+  <span>Hỗ trợ học tập · Zalo <a href="https://zalo.me/0946111107" target="_blank" rel="noopener">0946 111 107</a></span>
+  <a href="#/admin" class="adminLink">Giáo viên</a>
+</footer>
+<dialog id="unlockDlg">
+  <form method="dialog">
+    <h3>Xem đáp án và lời giải</h3>
+    <p class="muted">Nhập mã thầy gửi qua Zalo. Máy này sẽ nhớ mã.</p>
+    <input id="unlockCode" autocomplete="off" placeholder="Nhập mã" aria-label="Mã xem đáp án">
+    <p id="unlockMsg" class="err"></p>
+    <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button id="unlockOk" value="ok" class="btn primary">Mở khóa</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

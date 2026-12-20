@@ -1,0 +1,203 @@
+/* admin.js — giáo viên sửa đề trên web, đẩy thẳng lên GitHub; chuẩn hóa bằng Gemini. */
+(() => {
+  "use strict";
+  const K = { gh: "lhm-admin-gh-token", gm: "lhm-admin-gemini-key", model: "lhm-admin-gemini-model" };
+  const get = k => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };
+  const set = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
+  const enc64 = s => btoa(unescape(encodeURIComponent(s)));
+  const dec64 = s => decodeURIComponent(escape(atob(s.replace(/\s/g, ""))));
+  let A, cur = null, sha = null, timer = null;
+
+  async function gh(path, opts = {}) {
+    const r = await fetch(`https://api.github.com/repos/${A.REPO}/${path}`, {
+      ...opts, headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + get(K.gh), ...(opts.headers || {}) }
+    });
+    if (!r.ok) { let m = r.status + ""; try { m += " " + (await r.json()).message; } catch {} throw Error("GitHub: " + m); }
+    return r.status === 204 ? null : r.json();
+  }
+  const contentPath = p => "contents/" + p.split("/").map(encodeURIComponent).join("/");
+  async function readFile(p) { const d = await gh(contentPath(p) + "?ref=" + A.BRANCH); return { text: dec64(d.content), sha: d.sha }; }
+  async function writeFile(p, text, oldSha, msg, raw64) {
+    return gh(contentPath(p), { method: "PUT", body: JSON.stringify({ message: msg, content: raw64 || enc64(text), branch: A.BRANCH, ...(oldSha ? { sha: oldSha } : {}) }) });
+  }
+
+  function counts(text) {
+    const c = {}; for (const n of LX.parseDoc(text)) if (n.t === "q") c[n.q.type] = (c[n.q.type] || 0) + 1; return c;
+  }
+  async function updateManifest(path, text) {
+    const { text: mt, sha: msha } = await readFile("manifest.json");
+    const m = JSON.parse(mt), e = A.describe(path); delete e.live;
+    const hit = m.files.find(f => f.path === path);
+    const sec = /\\section\*?\s*\{([^}]*)\}/.exec(LX.stripComments(text));
+    const entry = Object.assign(hit || e, { counts: counts(text), size: new TextEncoder().encode(text).length });
+    if (!hit) { if (e.kind === "exam" && sec) entry.title = sec[1].trim(); m.files.push(entry); }
+    m.version = Math.floor(Date.now() / 1000);
+    await writeFile("manifest.json", JSON.stringify(m), msha, "Cập nhật manifest: " + path);
+  }
+
+  function page() {
+    const files = [...A.S.manifest.files].sort((a, b) => a.path.localeCompare(b.path, "vi"));
+    A.view().innerHTML = `<h1 class="pageT">Giáo viên · Soạn và sửa đề</h1>
+      <details class="adm-set" ${get(K.gh) ? "" : "open"}><summary>⚙ Cài đặt ${get(K.gh) ? "(đã có token GitHub)" : "— cần token GitHub"}</summary>
+        <p class="muted sm">Token chỉ lưu trên trình duyệt máy này. Tạo tại GitHub → Settings → Developer settings → Fine-grained tokens, chọn repo <b>${A.esc(A.REPO)}</b>, quyền <b>Contents: Read and write</b>.</p>
+        <label>Token GitHub<input id="aGh" type="password" autocomplete="off" value="${A.esc(get(K.gh))}"></label>
+        <label>Khóa Gemini API (tùy chọn)<input id="aGm" type="password" autocomplete="off" value="${A.esc(get(K.gm))}"></label>
+        <label>Model Gemini<input id="aModel" value="${A.esc(get(K.model) || "gemini-2.5-flash")}"></label>
+        <div class="row"><button class="btn primary" id="aSave">Lưu cài đặt</button><button class="btn" id="aClear">Xóa khỏi máy này</button></div></details>
+      <div class="adm-pick row">
+        <input id="aFind" list="aFiles" placeholder="Gõ để tìm tệp… (vd: Lớp 11 HK1)" class="grow">
+        <datalist id="aFiles">${files.map(f => `<option value="${A.esc(f.path)}">`).join("")}</datalist>
+        <button class="btn" id="aOpen">Mở</button><button class="btn" id="aNew">+ Tệp mới</button></div>
+      <div id="aEd"></div>`;
+    document.getElementById("aSave").onclick = () => { set(K.gh, aGh.value.trim()); set(K.gm, aGm.value.trim()); set(K.model, aModel.value.trim()); A.toast("Đã lưu cài đặt."); page(); };
+    document.getElementById("aClear").onclick = () => { set(K.gh, ""); set(K.gm, ""); A.toast("Đã xóa."); page(); };
+    document.getElementById("aOpen").onclick = () => openPath(aFind.value.trim());
+    aFind.onkeydown = e => { if (e.key === "Enter") openPath(aFind.value.trim()); };
+    document.getElementById("aNew").onclick = newFile;
+    const q = new URLSearchParams(location.hash.split("?")[1] || "").get("p"); if (q) openPath(q);
+  }
+
+  function newFile() {
+    const S = A.S.manifest.files, subs = [...new Set(S.map(f => f.subject))], grs = [...new Set(S.map(f => f.grade))].sort();
+    const box = document.getElementById("aEd");
+    box.innerHTML = `<div class="card"><h3>Tạo tệp mới</h3>
+      <div class="row wrap"><label>Môn<select id="nS">${subs.map(s => `<option>${A.esc(s)}</option>`)}</select></label>
+      <label>Lớp<select id="nG">${grs.map(s => `<option>${A.esc(s)}</option>`)}</select></label>
+      <label>Loại<select id="nK"><option value="exam">Đề ôn thi (GK/HK)</option><option value="lesson">Bài tập theo bài</option></select></label></div>
+      <div class="row wrap" id="nExam"><label>Kì<select id="nT"><option>GK1</option><option>HK1</option><option>GK2</option><option>HK2</option></select></label>
+      <label>Tên thư mục đề (vd: tên trường)<input id="nD" placeholder="TVG"></label></div>
+      <div class="row wrap" id="nLesson" hidden><label class="grow">Chương<input id="nC" list="nCs"></label><datalist id="nCs">${[...new Set(S.map(f => f.chapter))].filter(c => c !== "Đề ôn thi").map(c => `<option value="${A.esc(c)}">`).join("")}</datalist>
+      <label class="grow">Bài<input id="nL" list="nLs"></label><datalist id="nLs">${[...new Set(S.map(f => f.lesson).filter(Boolean))].map(c => `<option value="${A.esc(c)}">`).join("")}</datalist>
+      <label>Tệp<select id="nF"><option value="de">Bài tập (de.tex)</option><option value="lt">Lý thuyết (lt.tex)</option><option value="pp">Phương pháp (pp.tex)</option></select></label></div>
+      <p class="muted sm" id="nPath"></p><button class="btn primary" id="nGo">Tạo và mở</button></div>`;
+    const calc = () => {
+      const ex = nK.value === "exam"; nExam.hidden = !ex; nLesson.hidden = ex;
+      const p = ex ? ["ngan-hang", nS.value, nG.value, nT.value, ...(nD.value.trim() ? [nD.value.trim()] : []), "de.tex"]
+        : ["ngan-hang", nS.value, nG.value, nC.value.trim() || "?", nL.value.trim() || "?", nF.value + ".tex"];
+      nPath.textContent = "Đường dẫn: " + p.join("/"); return p.join("/");
+    };
+    for (const id of ["nS", "nG", "nK", "nT", "nD", "nC", "nL", "nF"]) document.getElementById(id).oninput = calc;
+    calc();
+    nGo.onclick = () => { const p = calc(); if (p.includes("/?/")) return A.toast("Điền chương và bài."); if (A.S.manifest.files.some(f => f.path === p)) return openPath(p); startEditor(p, "% " + p.split("/").slice(1, -1).join(" · ") + "\n\n\\begin{ex}%[NB]\n\t\n\t\\choice\n\t{\\True }\n\t{}\n\t{}\n\t{}\n\t\\loigiai{\n\t\t\n\t}\n\\end{ex}\n", null); };
+  }
+
+  async function openPath(p) {
+    if (!p) return;
+    const box = document.getElementById("aEd"); box.innerHTML = '<p class="loading">Đang mở…</p>';
+    try {
+      let text, s = null;
+      if (get(K.gh)) { const r = await readFile(p); text = r.text; s = r.sha; }
+      else { const r = await fetch(A.urlOf(p) + "?t=" + Date.now()); if (!r.ok) throw Error("Không đọc được tệp."); text = await r.text(); }
+      startEditor(p, text, s);
+    } catch (e) { box.innerHTML = `<p class="err">${A.esc(e.message)}</p>`; }
+  }
+
+  function startEditor(p, text, s) {
+    cur = p; sha = s;
+    history.replaceState(null, "", "#/admin?p=" + encodeURIComponent(p));
+    const box = document.getElementById("aEd");
+    box.innerHTML = `<div class="adm-bar"><b class="path">${A.esc(p)}</b>${!get(K.gh) ? ' <span class="tag">chưa có token: chỉ xem</span>' : sha ? "" : ' <span class="tag">tệp mới</span>'}</div>
+      <div class="adm-tools row wrap">
+        <button class="btn primary" id="eSave">💾 Lưu lên GitHub</button>
+        <button class="btn" id="eGem">✨ Chuẩn hóa bằng Gemini</button>
+        <label class="btn">🖼 Tải ảnh<input id="eImg" type="file" accept="image/*" hidden></label>
+        <button class="btn ghost" id="eView">Xem trên web</button>
+        <span class="muted sm" id="eStat"></span></div>
+      <p class="muted sm">Mẹo: bôi đen một đoạn rồi bấm Gemini để chỉ chuẩn hóa đoạn đó.</p>
+      <div class="adm-split"><textarea id="eTxt" spellcheck="false"></textarea><div id="ePrev" class="doc prev"></div></div>`;
+    const ta = document.getElementById("eTxt"); ta.value = text;
+    ta.oninput = () => { clearTimeout(timer); timer = setTimeout(preview, 600); eStat.textContent = "Chưa lưu"; };
+    ta.onkeydown = e => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); save(); } if (e.key === "Tab") { e.preventDefault(); ta.setRangeText("\t", ta.selectionStart, ta.selectionEnd, "end"); } };
+    eSave.onclick = save; eGem.onclick = gemini; eImg.onchange = upload;
+    eView.onclick = () => { const f = A.S.manifest.files.find(x => x.path === p); if (f) location.hash = "#/f/" + f.id; else A.toast("Lưu xong, tải lại trang để xem."); };
+    preview();
+  }
+
+  function preview() {
+    const ta = document.getElementById("eTxt"), out = document.getElementById("ePrev"); if (!ta) return;
+    const f = { path: cur, id: "preview" }, ctx = { tikz: [] };
+    let html = "", n = 0, warn = [];
+    try {
+      for (const node of LX.parseDoc(ta.value)) {
+        if (node.t === "h") html += `<h3 class="dh">${A.rich(node.src, f, ctx)}</h3>`;
+        else if (node.t === "text") { const h = A.rich(node.src, f, ctx); if (h.replace(/<[^>]+>|\s/g, "")) html += `<div class="prose">${h}</div>`; }
+        else {
+          const q = node.q; n++;
+          if (q.type === "TN" && q.answer == null) warn.push(`Câu ${q.no}: chưa có \\True`);
+          if (q.type === "DS" && q.options.length !== 4) warn.push(`Câu ${q.no}: Đúng/Sai cần 4 ý`);
+          if (q.type === "TN" && q.options.length !== 4) warn.push(`Câu ${q.no}: cần 4 phương án`);
+          html += `<article class="q"><div class="qh"><b>Câu ${q.no}</b><span class="tag t-${q.type}">${q.type}</span>${q.level ? `<span class="tag lv">${q.level}</span>` : ""}</div>
+            <div class="stem">${A.rich(q.stem, f, ctx)}</div>
+            ${q.options.length ? `<ol class="abc pv">${q.options.map(o => `<li class="${o.ok ? "okOpt" : ""}">${A.rich(o.text, f, ctx)}</li>`).join("")}</ol>` : ""}
+            ${q.type === "TLN" ? `<p class="key">Đáp số: <b>${A.esc(q.answer)}</b></p>` : ""}
+            ${q.solution ? `<div class="lg"><b>Lời giải</b>${A.rich(q.solution, f, ctx)}</div>` : ""}</article>`;
+        }
+      }
+    } catch (e) { html = `<p class="err">Lỗi đọc LaTeX: ${A.esc(e.message)}</p>`; }
+    out.innerHTML = (warn.length ? `<div class="warnBox">⚠ ${warn.slice(0, 8).map(A.esc).join("<br>")}${warn.length > 8 ? "<br>…" : ""}</div>` : "") + `<p class="muted sm">${n} câu</p>` + html;
+    A.typeset(out); A.drawFigures(out, ctx);
+  }
+
+  async function save() {
+    if (!get(K.gh)) return A.toast("Cần nhập token GitHub trong Cài đặt.");
+    const text = document.getElementById("eTxt").value, st = document.getElementById("eStat");
+    const msg = prompt("Ghi chú cho lần lưu:", (sha ? "Sửa " : "Thêm ") + cur.split("/").slice(-3).join("/"));
+    if (msg == null) return;
+    try {
+      st.textContent = "Đang lưu…";
+      const r = await writeFile(cur, text, sha, msg); sha = r.content.sha;
+      st.textContent = "Đang cập nhật danh mục…";
+      await updateManifest(cur, text);
+      A.S.docs.clear();
+      st.textContent = "Đã lưu ✓ (web cập nhật sau khoảng 1 phút)"; A.toast("Đã lưu lên GitHub.");
+    } catch (e) { st.textContent = ""; alert(e.message + (/409|sha/i.test(e.message) ? "\nTệp vừa bị sửa ở nơi khác: mở lại tệp rồi sửa tiếp." : "")); }
+  }
+
+  async function upload(e) {
+    const file = e.target.files[0]; if (!file) return;
+    if (!get(K.gh)) return A.toast("Cần token GitHub.");
+    const name = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-");
+    const dir = cur.split("/").slice(0, -1).join("/") + "/images/";
+    const b64 = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(",")[1]); fr.readAsDataURL(file); });
+    try {
+      await writeFile(dir + name, "", null, "Thêm ảnh " + name, b64);
+      const ta = document.getElementById("eTxt");
+      ta.setRangeText(`\\begin{center}\n\t\\includegraphics[width=0.6\\linewidth]{images/${name}}\n\\end{center}\n`, ta.selectionStart, ta.selectionEnd, "end");
+      A.S.images.add(dir + name); preview(); A.toast("Đã tải ảnh lên.");
+    } catch (err) { alert(err.message); }
+    e.target.value = "";
+  }
+
+  const PROMPT = `Bạn là trợ lí chuẩn hóa đề Vật lí/Toán viết bằng LaTeX (gói ex_test). Chuẩn hóa đoạn LaTeX dưới đây, KHÔNG đổi nội dung kiến thức, số liệu, đáp án.
+Quy ước:
+- Trắc nghiệm: \\begin{ex}%[mức độ] đề \\choice {..}{..}{..}{..} (đúng 4 phương án, đúng một phương án có \\True ở đầu) \\loigiai{..} \\end{ex}
+- Đúng/Sai: \\begin{ex} ... \\choiceTF {..}{..}{..}{..} (ý đúng có \\True) \\loigiai{\\begin{itemchoice}\\item ... \\end{itemchoice}} \\end{ex}
+- Trả lời ngắn: \\begin{bt} ... \\shortans[oly]{đáp số tối đa 4 kí tự} \\loigiai{..} \\end{bt}; Tự luận: \\begin{bt} ... \\loigiai{..} \\end{bt}
+- Công thức trong $...$ hoặc \\[...\\]; số thập phân dùng {,} như $0{,}5$; đơn vị \\ \\mathrm{...} cách số bằng \\ ; độ C viết ^\\circ\\mathrm{C}.
+- Lời giải trình bày từng bước, công thức chính đặt trong \\[ \\].
+Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
+
+  async function gemini() {
+    const key = get(K.gm); if (!key) return A.toast("Cần khóa Gemini trong Cài đặt.");
+    const ta = document.getElementById("eTxt"), st = document.getElementById("eStat");
+    let a = ta.selectionStart, b = ta.selectionEnd; if (a === b) { a = 0; b = ta.value.length; }
+    const part = ta.value.slice(a, b);
+    if (part.length > 60000) return A.toast("Đoạn quá dài: bôi đen từng phần nhỏ hơn.");
+    st.textContent = "Gemini đang xử lí…";
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent?key=${encodeURIComponent(key)}`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: PROMPT + "\n\n" + part }] }], generationConfig: { temperature: 0.1 } })
+      });
+      const d = await r.json(); if (!r.ok) throw Error(d.error?.message || r.status);
+      let out = (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+      out = out.replace(/^```(?:latex|tex)?\s*/i, "").replace(/```\s*$/, "");
+      if (!out) throw Error("Gemini không trả về nội dung.");
+      if (!confirm(`Gemini đã chuẩn hóa ${part.length} → ${out.length} kí tự. Thay vào đoạn đã chọn? (Ctrl+Z để hoàn tác)`)) { st.textContent = ""; return; }
+      ta.focus(); ta.setSelectionRange(a, b); document.execCommand("insertText", false, out) || ta.setRangeText(out, a, b, "end");
+      st.textContent = "Chưa lưu"; preview();
+    } catch (e) { st.textContent = ""; alert("Gemini: " + e.message); }
+  }
+
+  window.LHMAdmin = { open(api) { A = api; page(); } };
+})();
