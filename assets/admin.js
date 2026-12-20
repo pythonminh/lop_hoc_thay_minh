@@ -78,7 +78,7 @@
     let oldSha; try { oldSha = (await readFile(AUTH_FILE)).sha; } catch {}
     await writeFile(AUTH_FILE, JSON.stringify(auth, null, 2) + "\n", oldSha, "Đặt mật khẩu ADMIN");
   }
-  function logout() { PW = ""; try { sessionStorage.removeItem(AUTH_SES); localStorage.removeItem(AUTH_SES); } catch {} A.toast("Đã đăng xuất ADMIN."); gate(); }
+  function logout() { PW = ""; try { sessionStorage.removeItem(AUTH_SES); localStorage.removeItem(AUTH_SES); } catch {} A.toast("Đã đăng xuất ADMIN."); location.hash = "#/"; }
 
   async function gate() {
     A.view().innerHTML = `<p class="muted">Đang kiểm tra…</p>`;
@@ -324,5 +324,12 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     } catch (e) { st.textContent = ""; alert("Gemini: " + e.message); }
   }
 
-  window.LHMAdmin = { open(api) { A = api; gate(); } };
+  async function login(pw, keep) {
+    const auth = await loadAuth(); if (!auth) return "nopw";
+    if (await pbkdf2(pw, auth.salt, auth.iter) !== auth.hash) return false;
+    PW = pw; const tok = await decTok(pw, auth); if (tok) set(K.gh, tok);
+    try { sessionStorage.setItem(AUTH_SES, auth.hash); if (keep) localStorage.setItem(AUTH_SES, auth.hash); } catch {}
+    return true;
+  }
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login };
 })();
