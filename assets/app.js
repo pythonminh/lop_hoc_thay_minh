@@ -301,7 +301,7 @@
   const draftKey = card => "lhm-draft-" + fnv(location.hash.split("?")[0].split("/").slice(0, 3).join("/")) + "-" + (card.dataset.key || card.dataset.no);
   function toggleDraft(card) {
     const open = card.querySelector(".draft");
-    if (open) { open.remove(); card.querySelector(".draftBtn")?.classList.remove("on"); return; }
+    if (open) { open.remove(); card.querySelector(".draftBtn")?.classList.remove("on"); card.classList.remove("split"); document.body.classList.remove("splitOn"); return; }
     card.querySelector(".draftBtn")?.classList.add("on");
     const K = draftKey(card); let data = {}; try { data = JSON.parse(localStorage.getItem(K) || "{}"); } catch {}
     const box = document.createElement("div"); box.className = "draft";
@@ -313,6 +313,10 @@
       <div class="dPane" data-p="note" hidden><textarea placeholder="Ghi chú, tóm tắt, công thức… cho câu này (tự lưu trên máy)"></textarea></div>
       <p class="muted sm dHint">Nháp tự lưu trên máy này, không ảnh hưởng bài làm.</p>`;
     const ref = card.querySelector(".solution") || null; card.insertBefore(box, ref);
+    // điện thoại xoay ngang: câu hỏi bên trái, nháp bên phải (toàn màn hình)
+    const LAND = matchMedia("(orientation: landscape) and (max-height: 560px)");
+    const split = () => { if (!box.isConnected) return LAND.removeEventListener("change", split); const on = LAND.matches; card.classList.toggle("split", on); document.body.classList.toggle("splitOn", on); requestAnimationFrame(() => fit()); };
+    LAND.addEventListener("change", split); requestAnimationFrame(split);
     const cv = box.querySelector("canvas"), ctx2 = cv.getContext("2d"), ta = box.querySelector("textarea");
     ta.value = data.note || "";
     let inited = false, color = "#1b2a3a", width = 3.5, erase = false, drawing = false, last = null, undo = [], saveT = null;
@@ -377,7 +381,7 @@
       stamp: img => { fit(); pushUndo(); const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(1, (w - 20) / img.width, (h - 20) / img.height); ctx2.save(); ctx2.globalCompositeOperation = "source-over"; ctx2.drawImage(img, (w - img.width * k) / 2, (h - img.height * k) / 2, img.width * k, img.height * k); ctx2.restore(); save(); } };
     loadTools().then(() => window.LHMTools.attach(api)).catch(() => {});
   }
-  const loadTools = () => window.LHMTools ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/tools.js?v=1"; s.onload = res; s.onerror = rej; document.head.append(s); });
+  const loadTools = () => window.LHMTools ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/tools.js?v=3"; s.onload = res; s.onerror = rej; document.head.append(s); });
   // đánh dấu những câu đã có nháp
   function markDrafts(root = document) {
     for (const c of root.querySelectorAll(".q")) { let has = false; try { has = !!localStorage.getItem(draftKey(c)); } catch {} c.querySelector(".draftBtn")?.classList.toggle("has", has); }

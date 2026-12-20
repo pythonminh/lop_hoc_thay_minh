@@ -37,7 +37,7 @@
     const s = src.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/π/g, "pi").replace(/√/g, "sqrt").replace(/∛/g, "cbrt").replace(/,/g, ".");
     let i = 0;
     const peek = () => s[i], ws = () => { while (/\s/.test(s[i] || "")) i++; };
-    const FN = ["sqrt", "cbrt", "abs", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "exp"], CONST = ["pi", "e", "ans", "g"];
+    const FN = ["sqrt", "cbrt", "abs", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "exp"], CONST = ["pi", "e", "ans", "g", "x"];
     function expr() { let v = term(); for (;;) { ws(); const c = peek(); if (c === "+" || c === "-") { i++; v = { t: "bin", op: c, a: v, b: term() }; } else return v; } }
     function term() { let v = signed(); for (;;) { ws(); const c = peek(); if (c === "*" || c === "/") { i++; v = { t: "bin", op: c, a: v, b: signed() }; } else if (c && /[a-zA-Z(\d.]/.test(c)) v = { t: "bin", op: "imp", a: v, b: signed() }; else return v; } }
     function signed() { ws(); if (peek() === "-") { i++; return { t: "neg", a: signed() }; } if (peek() === "+") { i++; return signed(); } return power(); }
@@ -48,7 +48,9 @@
       if (c === "(") { i++; const v = expr(); ws(); if (peek() === ")") i++; return { t: "par", a: v }; } // cho phép thiếu ")" ở cuối
       if (c && /[\d.]/.test(c)) { const m = /^\d*\.?\d*/.exec(s.slice(i))[0]; if (m === "." ) throw Error("Số không hợp lệ"); i += m.length; return { t: "num", v: parseFloat(m), s: m }; }
       if (c && /[a-zA-Z]/.test(c)) {
-        const m = /^[a-zA-Z]+/.exec(s.slice(i))[0], k = m.toLowerCase(); i += m.length;
+        let m = /^[a-zA-Z]+/.exec(s.slice(i))[0];
+        if (!FN.includes(m.toLowerCase()) && !CONST.includes(m.toLowerCase()) && m[0] === "x") m = "x"; // "xsin" -> x · sin
+        const k = m.toLowerCase(); i += m.length;
         if (FN.includes(k)) { ws(); let arg; if (peek() === "(") { i++; arg = expr(); ws(); if (peek() === ")") i++; } else arg = power(); return { t: "fn", f: k, a: arg }; }
         if (CONST.includes(k)) return { t: "c", k };
         throw Error("Không hiểu: " + m);
@@ -62,7 +64,7 @@
     const T = f => x => f(env.deg ? x * Math.PI / 180 : x), A = f => x => env.deg ? f(x) * 180 / Math.PI : f(x);
     const F = { sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs, sin: T(Math.sin), cos: T(Math.cos), tan: T(Math.tan), asin: A(Math.asin), acos: A(Math.acos), atan: A(Math.atan), ln: Math.log, log: Math.log10, exp: Math.exp };
     switch (n.t) {
-      case "num": return n.v; case "c": return { pi: Math.PI, e: Math.E, ans: env.ans, g: 9.8 }[n.k]; case "par": return val(n.a, env); case "neg": return -val(n.a, env);
+      case "num": return n.v; case "c": return { pi: Math.PI, e: Math.E, ans: env.ans, g: 9.8, x: env.x }[n.k]; case "par": return val(n.a, env); case "neg": return -val(n.a, env);
       case "hole": throw Error("Chưa nhập đủ");
       case "pow": return Math.pow(val(n.a, env), val(n.b, env)); case "sci": return val(n.a, env) * Math.pow(10, val(n.b, env));
       case "fact": { const x = Math.round(val(n.a, env)); if (x < 0 || x > 170) throw Error("Lỗi toán"); let f = 1; for (let k = 2; k <= x; k++) f *= k; return f; }
@@ -73,7 +75,7 @@
   function tex(n) {
     const strip = x => x.t === "par" ? x.a : x;
     switch (n.t) {
-      case "num": return n.s.replace(".", "{,}"); case "c": return { pi: "\\pi", e: "e", ans: "\\mathrm{Ans}", g: "g" }[n.k];
+      case "num": return n.s.replace(".", "{,}"); case "c": return { pi: "\\pi", e: "e", ans: "\\mathrm{Ans}", g: "g", x: "x" }[n.k];
       case "hole": return "\\square"; case "par": return "\\left(" + tex(n.a) + "\\right)"; case "neg": return "-" + tex(n.a);
       case "pow": return "{" + tex(n.a) + "}^{" + tex(strip(n.b)) + "}"; case "sci": return tex(n.a) + "\\times10^{" + tex(strip(n.b)) + "}";
       case "fact": return tex(n.a) + "!";
@@ -298,12 +300,173 @@ Không giải thích, không bọc trong \`\`\`.`;
     draw();
   }
 
+  /* ================= đồ thị hàm số ================= */
+  const FAM = {
+    b1: { name: "Bậc nhất  y = ax + b", ps: { a: 1, b: 1 }, f: (x, p) => p.a * x + p.b, tex: p => `y=${poly([[p.a, 1], [p.b, 0]])}` },
+    b2: { name: "Bậc hai  y = ax² + bx + c", ps: { a: 1, b: -2, c: -3 }, f: (x, p) => p.a * x * x + p.b * x + p.c, tex: p => `y=${poly([[p.a, 2], [p.b, 1], [p.c, 0]])}` },
+    b3: { name: "Bậc ba  y = ax³ + bx² + cx + d", ps: { a: 1, b: -3, c: 0, d: 2 }, f: (x, p) => ((p.a * x + p.b) * x + p.c) * x + p.d, tex: p => `y=${poly([[p.a, 3], [p.b, 2], [p.c, 1], [p.d, 0]])}` },
+    b4: { name: "Trùng phương  y = ax⁴ + bx² + c", ps: { a: 1, b: -2, c: -1 }, f: (x, p) => p.a * x ** 4 + p.b * x * x + p.c, tex: p => `y=${poly([[p.a, 4], [p.b, 2], [p.c, 0]])}` },
+    p11: { name: "Phân thức  y = (ax + b)/(cx + d)", ps: { a: 2, b: 1, c: 1, d: -1 }, f: (x, p) => (p.a * x + p.b) / (p.c * x + p.d), tex: p => `y=\\dfrac{${poly([[p.a, 1], [p.b, 0]])}}{${poly([[p.c, 1], [p.d, 0]])}}` },
+    p21: { name: "Phân thức  y = (ax² + bx + c)/(dx + e)", ps: { a: 1, b: -1, c: 1, d: 1, e: -1 }, f: (x, p) => (p.a * x * x + p.b * x + p.c) / (p.d * x + p.e), tex: p => `y=\\dfrac{${poly([[p.a, 2], [p.b, 1], [p.c, 0]])}}{${poly([[p.d, 1], [p.e, 0]])}}` },
+    sin: { name: "Lượng giác  y = a·sin(bx + c) + d", ps: { a: 2, b: 1, c: 0, d: 0 }, f: (x, p) => p.a * Math.sin(p.b * x + p.c) + p.d, tex: p => `y=${nf(p.a)}\\sin\\left(${poly([[p.b, 1], [p.c, 0]])}\\right)${p.d ? (p.d > 0 ? "+" : "") + nf(p.d) : ""}` },
+    free: { name: "Tự nhập  y = f(x)", ps: {}, f: null, tex: null }
+  };
+  const nf = v => String(+(+v).toFixed(3)).replace(".", "{,}");
+  function poly(terms) { // [[hệ số, bậc]] -> TeX gọn
+    let out = "";
+    for (const [c, k] of terms) {
+      if (!c) continue; const a = Math.abs(c), sg = c < 0 ? "-" : out ? "+" : "";
+      const co = k && a === 1 ? "" : nf(a); out += sg + co + (k === 0 ? "" : k === 1 ? "x" : `x^{${k}}`);
+    }
+    return out || "0";
+  }
+  const SUP = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+  const plainTex = t => t.replace(/\\dfrac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)").replace(/\^\{(\d)\}/g, (m, d) => SUP[d]).replace(/\{,\}/g, ",").replace(/\\left|\\right/g, "").replace(/\\sin/g, "sin").replace(/=/, " = ").replace(/([^ (])([+-])/g, "$1 $2 ");
+  const vn = v => (Math.abs(v) < 5e-10 ? 0 : +v.toFixed(2)).toString().replace(".", ",");
+  function openGraph(api) {
+    const d = document.createElement("dialog"); d.className = "dG";
+    d.innerHTML = `<form method="dialog"><div class="row gHead"><b>📈 Đồ thị hàm số</b><select class="gFam">${Object.entries(FAM).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join("")}</select><button value="cancel" class="btn sm">✕</button></div>
+      <div class="gBody"><div class="gSide"><div class="gTex"></div><div class="gFree" hidden><label class="sm">f(x) =<input class="gExpr" value="x^3-3x+1" spellcheck="false"></label><p class="muted sm">Dùng x, + − × ÷ ^, sqrt, sin, cos, ln, abs… vd: (x^2-1)/(x-2)</p></div>
+        <div class="gPs"></div>
+        <div class="gOpt sm"><label><input type="checkbox" class="gGrid" checked> Lưới</label><label><input type="checkbox" class="gPts" checked> Điểm đặc biệt</label><label><input type="checkbox" class="gAsy" checked> Tiệm cận</label></div>
+        <div class="gInfo sm"></div></div>
+        <div class="gMain"><canvas class="gCv"></canvas><div class="row sm muted">Kéo để dời · lăn chuột để phóng to/thu nhỏ <button type="button" class="btn sm gReset">↺ Mặc định</button></div></div></div>
+      <div class="row end"><button value="cancel" class="btn">Đóng</button><button type="button" class="btn primary gIns">↧ Chèn vào bảng nháp</button></div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+    const $ = s => d.querySelector(s), cv = $(".gCv"), g = cv.getContext("2d"), fam = $(".gFam");
+    const CW = 640, CH = 440, dpr = window.devicePixelRatio || 1; cv.width = CW * dpr; cv.height = CH * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let P = {}, view = { cx: 0, cy: 0, s: 40 }, freeTree = null;
+    const F = x => { const k = fam.value; if (k === "free") { if (!freeTree) return NaN; try { return val(freeTree, { deg: false, ans: 0, x }); } catch { return NaN; } } return FAM[k].f(x, P); };
+    function params() {
+      const k = fam.value; P = { ...FAM[k].ps }; $(".gFree").hidden = k !== "free";
+      $(".gPs").innerHTML = Object.keys(P).map(n => `<div class="gP"><b>${n}</b><input type="range" min="-10" max="10" step="0.1" value="${P[n]}" data-p="${n}"><input type="number" step="0.1" value="${P[n]}" data-n="${n}"></div>`).join("");
+      d.querySelectorAll("[data-p]").forEach(r => r.oninput = () => { P[r.dataset.p] = +r.value; d.querySelector(`[data-n="${r.dataset.p}"]`).value = r.value; draw(); });
+      d.querySelectorAll("[data-n]").forEach(r => r.oninput = () => { if (r.value === "" || isNaN(+r.value)) return; P[r.dataset.n] = +r.value; d.querySelector(`[data-p="${r.dataset.n}"]`).value = r.value; draw(); });
+      draw();
+    }
+    // tiệm cận (chỉ cho các dạng phân thức)
+    function asymptotes() {
+      const k = fam.value, out = { v: [], h: [], o: [] };
+      if (k === "p11" && P.c) { const x0 = -P.d / P.c; if (Math.abs(P.a * x0 + P.b) > 1e-9) { out.v.push(x0); out.h.push(P.a / P.c); } }
+      if (k === "p21" && P.d) { const x0 = -P.e / P.d, num = P.a * x0 * x0 + P.b * x0 + P.c; if (Math.abs(num) > 1e-9) { out.v.push(x0); if (P.a) { const m = P.a / P.d, n = (P.b - m * P.e) / P.d; out.o.push([m, n]); } else out.h.push(P.b / P.d); } }
+      if (k === "free") { // dò tiệm cận đứng: giữa hai điểm, |f| rất lớn và đổi dấu (hoặc f không xác định ở giữa)
+        const [x1, x2] = [view.cx - CW / 2 / view.s, view.cx + CW / 2 / view.s], N = 1201, big = 20 * CH / view.s;
+        let lx = null, lf = null, gap = false;
+        for (let i = 0; i <= N; i++) {
+          const x = x1 + (x2 - x1) * i / N, f = F(x);
+          if (!isFinite(f)) { gap = true; continue; }
+          if (lf !== null && (Math.sign(f) !== Math.sign(lf) || gap) && Math.abs(f) + Math.abs(lf) > big) {
+            let lo = lx, hi = x; for (let t = 0; t < 50; t++) { const m = (lo + hi) / 2, fm = F(m); if (!isFinite(fm)) { lo = hi = m; break; } Math.sign(fm) === Math.sign(lf) && Math.abs(fm) < 1e12 ? lo = m : hi = m; }
+            const v = (lo + hi) / 2; if (Math.abs(F(v - 1e-7)) > big || !isFinite(F(v))) out.v.push(+v.toFixed(9));
+          }
+          lx = x; lf = f; gap = false;
+        }
+      }
+      return out;
+    }
+    // điểm đặc biệt: giao Ox, Oy, cực trị, điểm uốn (tìm số trong khung nhìn)
+    function special(asy) {
+      const pts = [], [x1, x2] = [view.cx - CW / 2 / view.s, view.cx + CW / 2 / view.s], N = 1500, h = (x2 - x1) / N;
+      const near = x => asy.v.some(v => Math.abs(x - v) < 2 * h);
+      const df = x => (F(x + 1e-5) - F(x - 1e-5)) / 2e-5, d2 = x => (F(x + 1e-3) - 2 * F(x) + F(x - 1e-3)) / 1e-6;
+      const root = (fn, a, b) => { let fa = fn(a); for (let t = 0; t < 60; t++) { const m = (a + b) / 2, fm = fn(m); if (Math.sign(fm) === Math.sign(fa)) { a = m; fa = fm; } else b = m; } return (a + b) / 2; };
+      // tìm cực trị chính xác: cực đại/cực tiểu của f trên đoạn nhỏ (lát cắt vàng)
+      const golden = (a, b, max) => { const r = (Math.sqrt(5) - 1) / 2, sg = max ? -1 : 1; let c = b - r * (b - a), d2_ = a + r * (b - a); for (let t = 0; t < 80; t++) { if (sg * F(c) < sg * F(d2_)) { b = d2_; } else { a = c; } c = b - r * (b - a); d2_ = a + r * (b - a); } return (a + b) / 2; };
+      const add = (x, kind) => { const y = F(x); if (!isFinite(y) || pts.some(p => Math.abs(p.x - x) < h * 2 && p.kind === kind)) return; pts.push({ x, y, kind }); };
+      const y0 = F(0); if (isFinite(y0)) pts.push({ x: 0, y: y0, kind: "Oy" });
+      let px = null, pf = null, pd = 0, ps = 0; // điểm trước: giá trị, dấu đạo hàm, dấu đạo hàm cấp 2 (khác 0)
+      for (let i = 0; i <= N; i++) {
+        const x = x1 + i * h; if (near(x)) { px = null; pd = ps = 0; continue; }
+        const f = F(x); if (!isFinite(f)) { px = null; pd = ps = 0; continue; }
+        if (f === 0) add(x, "Ox"); else if (px !== null && pf !== 0 && Math.sign(f) !== Math.sign(pf)) add(root(F, px, x), "Ox");
+        const dv = df(x), sd = Math.abs(dv) < 1e-9 ? 0 : Math.sign(dv);
+        if (sd && pd && sd !== pd && fam.value !== "b1") { const xr = golden(px - h, x + h, pd > 0); if (!pts.some(q => (q.kind === "CĐ" || q.kind === "CT") && Math.abs(q.x - xr) < 3 * h)) add(xr, pd > 0 ? "CĐ" : "CT"); }
+        if (sd) pd = sd;
+        if (["b3", "b4", "free"].includes(fam.value)) { const s2 = d2(x), ss = Math.abs(s2) < 1e-6 ? 0 : Math.sign(s2); if (ss && ps && ss !== ps && !asy.v.some(v => Math.abs(v - x) < 0.05)) add(root(d2, px, x), "U"); if (ss) ps = ss; }
+        px = x; pf = f;
+      }
+      return pts;
+    }
+    function render(G, o) {
+      const X = x => CW / 2 + (x - view.cx) * view.s, Y = y => CH / 2 - (y - view.cy) * view.s, x1 = view.cx - CW / 2 / view.s, x2 = view.cx + CW / 2 / view.s, y1 = view.cy - CH / 2 / view.s, y2 = view.cy + CH / 2 / view.s;
+      G.save(); if (!o.transparent) { G.fillStyle = "#fffef8"; G.fillRect(0, 0, CW, CH); }
+      // lưới & trục
+      const step = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50].find(t => t * view.s >= 28) || 100;
+      if ($(".gGrid").checked) { G.strokeStyle = "#e3eaf3"; G.lineWidth = 1; G.beginPath(); for (let x = Math.ceil(x1 / step) * step; x <= x2; x += step) { G.moveTo(X(x), 0); G.lineTo(X(x), CH); } for (let y = Math.ceil(y1 / step) * step; y <= y2; y += step) { G.moveTo(0, Y(y)); G.lineTo(CW, Y(y)); } G.stroke(); }
+      G.strokeStyle = o.axis; G.fillStyle = o.axis; G.lineWidth = 1.4; G.beginPath(); G.moveTo(0, Y(0)); G.lineTo(CW, Y(0)); G.moveTo(X(0), CH); G.lineTo(X(0), 0); G.stroke();
+      arrowHead(G, 0, Y(0), CW - 2, Y(0), 1); arrowHead(G, X(0), CH, X(0), 2, 1);
+      G.font = "12px system-ui"; G.textAlign = "center"; G.textBaseline = "top";
+      for (let x = Math.ceil(x1 / step) * step; x <= x2; x += step) if (Math.abs(x) > 1e-9 && X(x) < CW - 14) { G.fillText(vn(x), X(x), Y(0) + 4); G.fillRect(X(x) - .5, Y(0) - 3, 1, 6); }
+      G.textAlign = "right"; G.textBaseline = "middle";
+      for (let y = Math.ceil(y1 / step) * step; y <= y2; y += step) if (Math.abs(y) > 1e-9 && Y(y) > 14) { G.fillText(vn(y), X(0) - 5, Y(y)); G.fillRect(X(0) - 3, Y(y) - .5, 6, 1); }
+      G.font = "italic 15px 'Times New Roman',serif"; G.textAlign = "left"; G.fillText("x", CW - 14, Y(0) - 12); G.fillText("y", X(0) + 8, 10); G.fillText("O", X(0) - 16, Y(0) + 12);
+      const asy = asymptotes();
+      if ($(".gAsy").checked) {
+        G.save(); G.setLineDash([6, 5]); G.strokeStyle = "#c0392b"; G.lineWidth = 1.3; G.beginPath();
+        for (const v of asy.v) { G.moveTo(X(v), 0); G.lineTo(X(v), CH); } for (const hh of asy.h) { G.moveTo(0, Y(hh)); G.lineTo(CW, Y(hh)); }
+        for (const [m, n] of asy.o) { G.moveTo(X(x1), Y(m * x1 + n)); G.lineTo(X(x2), Y(m * x2 + n)); } G.stroke(); G.restore();
+      }
+      // đường cong (ngắt tại chỗ gián đoạn)
+      G.strokeStyle = o.color; G.lineWidth = o.width; G.lineJoin = G.lineCap = "round"; G.beginPath();
+      let pen = false, py = null; const N = CW * 2;
+      for (let i = 0; i <= N; i++) {
+        const x = x1 + (x2 - x1) * i / N, y = F(x);
+        if (!isFinite(y) || asy.v.some(v => Math.abs(x - v) < (x2 - x1) / N) || (py !== null && Math.abs(y - py) * view.s > CH * 1.5)) { pen = false; py = isFinite(y) ? y : null; continue; }
+        const sy = Math.max(-2 * CH, Math.min(3 * CH, Y(y))); pen ? G.lineTo(X(x), sy) : G.moveTo(X(x), sy); pen = true; py = y;
+      }
+      G.stroke();
+      const pts = $(".gPts").checked ? special(asy) : [];
+      G.font = "12.5px system-ui"; G.textBaseline = "bottom"; G.textAlign = "left";
+      for (const p of pts) { if (Y(p.y) < -5 || Y(p.y) > CH + 5) continue;
+        if (p.kind === "CĐ" || p.kind === "CT") { G.save(); G.setLineDash([3, 4]); G.strokeStyle = "#8a97a8"; G.lineWidth = 1; G.beginPath(); G.moveTo(X(p.x), Y(p.y)); G.lineTo(X(p.x), Y(0)); G.moveTo(X(p.x), Y(p.y)); G.lineTo(X(0), Y(p.y)); G.stroke(); G.restore(); }
+        G.fillStyle = { "CĐ": "#c0392b", "CT": "#1f9a63", "U": "#7b4fd6" }[p.kind] || "#1f63b0"; G.beginPath(); G.arc(X(p.x), Y(p.y), 3.5, 0, Math.PI * 2); G.fill();
+        if (o.labels) G.fillText(`(${vn(p.x)}; ${vn(p.y)})`, X(p.x) + 6, Y(p.y) - 4); }
+      G.restore();
+      return { asy, pts };
+    }
+    function draw() {
+      const k = fam.value;
+      if (k === "free") { try { freeTree = parse($(".gExpr").value.replace(/\bx\b/g, "x")); } catch { freeTree = null; } }
+      const r = render(g, { color: "#1f63b0", width: 2.4, axis: "#1b2a3a", labels: true });
+      const t = k === "free" ? "y=" + (freeTree ? tex(freeTree) : "?") : FAM[k].tex(P);
+      $(".gTex").innerHTML = mj(t);
+      const L = [];
+      const ext = r.pts.filter(p => p.kind === "CĐ" || p.kind === "CT"), ox = r.pts.filter(p => p.kind === "Ox"), uo = r.pts.filter(p => p.kind === "U"), oy = r.pts.find(p => p.kind === "Oy");
+      if (ext.length) L.push(...ext.map(p => `<span class="k-${p.kind === "CĐ" ? "cd" : "ct"}">${p.kind === "CĐ" ? "Cực đại" : "Cực tiểu"}</span>: (${vn(p.x)}; ${vn(p.y)})`));
+      else if (!["b1", "sin"].includes(k)) L.push("Không có cực trị (trong khung nhìn)");
+      if (k === "b2" && P.a) L.push(`Đỉnh I(${vn(-P.b / 2 / P.a)}; ${vn(F(-P.b / 2 / P.a))}), trục đối xứng x = ${vn(-P.b / 2 / P.a)}`);
+      if (uo.length) L.push(...uo.map(p => `Điểm uốn: (${vn(p.x)}; ${vn(p.y)})`));
+      if (ox.length) L.push("Cắt Ox tại x = " + ox.map(p => vn(p.x)).join("; "));
+      if (oy) L.push(`Cắt Oy tại (0; ${vn(oy.y)})`);
+      r.asy.v.forEach(v => L.push(`<span class="k-as">TCĐ</span>: x = ${vn(v)}`)); r.asy.h.forEach(v => L.push(`<span class="k-as">TCN</span>: y = ${vn(v)}`)); r.asy.o.forEach(([m, n]) => L.push(`<span class="k-as">TCX</span>: y = ${m === 1 ? "" : m === -1 ? "−" : vn(m)}x${Math.abs(n) < 1e-9 ? "" : ` ${n < 0 ? "−" : "+"} ${vn(Math.abs(n))}`}`));
+      if (k === "p11" && P.c && Math.abs(P.a * P.d - P.b * P.c) < 1e-9) L.push("⚠️ ad − bc = 0: hàm suy biến thành hằng số (đường thẳng bỏ một điểm)");
+      $(".gInfo").innerHTML = L.map(x => `<div>${x}</div>`).join("");
+    }
+    fam.onchange = () => { view = { cx: 0, cy: 0, s: 40 }; params(); };
+    $(".gExpr").oninput = draw; d.querySelectorAll(".gOpt input").forEach(i => i.onchange = draw);
+    $(".gReset").onclick = () => { view = { cx: 0, cy: 0, s: 40 }; draw(); };
+    let drag = null;
+    cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy }; };
+    cv.onpointermove = e => { if (!drag) return; const r = cv.getBoundingClientRect(), k = CW / r.width; view.cx = drag.cx - (e.clientX - drag.x) * k / view.s; view.cy = drag.cy + (e.clientY - drag.y) * k / view.s; draw(); };
+    cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+    cv.onwheel = e => { e.preventDefault(); view.s = Math.max(4, Math.min(400, view.s * (e.deltaY < 0 ? 1.12 : .9))); draw(); };
+    $(".gIns").onclick = () => {
+      const off = document.createElement("canvas"); off.width = CW; off.height = CH; const og = off.getContext("2d");
+      render(og, { color: api.color() === "#1b2a3a" ? "#1f63b0" : api.color(), width: Math.max(2, api.width() * .7), axis: "#1b2a3a", labels: true, transparent: true });
+      // ghi công thức ở góc
+      og.fillStyle = "#1b2a3a"; og.font = "italic 16px 'Times New Roman',serif"; og.textBaseline = "top"; og.fillText(fam.value === "free" ? "y = " + $(".gExpr").value : plainTex(FAM[fam.value].tex(P)), 10, 8);
+      api.stamp(off); d.close();
+    };
+    params();
+  }
+
   /* ================= gắn vào bảng nháp ================= */
   function attach(api) {
     const { box, cv } = api;
     const bar = document.createElement("div"); bar.className = "dRail";
     bar.innerHTML = `<button type="button" data-k="pen" class="on" title="Bút vẽ tay">✏️</button>
       <span class="dGroup"><button type="button" data-k="shapes" title="Hình phẳng 2D">📐</button><div class="dMenu" hidden><b>Hình phẳng 2D</b>${SHAPES.map(([t, ic, n]) => `<button type="button" data-s="${t}"><span>${ic}</span>${n}</button>`).join("")}<label class="sm"><input type="checkbox" class="dDash"> Nét đứt</label></div></span>
+      <button type="button" data-k="graph" title="Đồ thị hàm số">📈</button>
       <button type="button" data-k="3d" title="Hình không gian 3D">🧊</button>
       <button type="button" data-k="calc" title="Máy tính bỏ túi">🧮</button>`;
     box.querySelector('.dPane[data-p="ve"]').prepend(bar);
@@ -322,6 +485,7 @@ Không giải thích, không bọc trong \`\`\`.`;
       if (k === "pen") { shape = null; menu.hidden = true; setOn("pen"); bar.querySelector('[data-k="shapes"]').textContent = "📐"; api.setTool(null); }
       if (k === "shapes") { menu.hidden = !menu.hidden; }
       if (k === "3d") { menu.hidden = true; open3D(api, api.stemText()); }
+      if (k === "graph") { menu.hidden = true; openGraph(api); }
       if (k === "calc") { menu.hidden = true; calculator(box, api); }
     };
     const tool = {
