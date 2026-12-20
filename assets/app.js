@@ -299,6 +299,17 @@
   }
   /* ================= nháp: bảng vẽ + ghi chú cho từng câu (lưu trên máy) ================= */
   const draftKey = card => "lhm-draft-" + fnv(location.hash.split("?")[0].split("/").slice(0, 3).join("/")) + "-" + (card.dataset.key || card.dataset.no);
+  // toàn màn hình thật (ẩn thanh địa chỉ trình duyệt) nếu máy hỗ trợ
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function goFull() { const el = document.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen; if (f && !fsEl()) { try { const p = f.call(el, { navigationUI: "hide" }); if (p && p.catch) p.catch(() => {}); } catch {} } }
+  function exitFull() { const f = document.exitFullscreen || document.webkitExitFullscreen; if (f && fsEl()) { try { const p = f.call(document); if (p && p.catch) p.catch(() => {}); } catch {} } }
+  // thoát toàn màn hình bằng nút Back / vuốt: trả nháp về cỡ thường
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => {
+    if (fsEl()) return;
+    for (const b of document.querySelectorAll(".draft.big")) { b.classList.remove("big"); const w = b.querySelector('[data-a="big"]'); if (w) { w.textContent = "⛶"; w.title = "Toàn màn hình"; } }
+    document.querySelectorAll('.q.split .draft [data-a="big"]').forEach(w => { w.textContent = "⛶"; w.title = "Toàn màn hình"; });
+    document.body.classList.remove("draftBig");
+  }));
   function toggleDraft(card) {
     const open = card.querySelector(".draft");
     if (open) { open.remove(); card.querySelector(".draftBtn")?.classList.remove("on"); card.classList.remove("split"); document.body.classList.remove("splitOn"); return; }
@@ -368,8 +379,14 @@
       if (a.dataset.a === "grid") cv.classList.toggle("grid");
       if (a.dataset.a === "undo" && undo.length) { ctx2.putImageData(undo.pop(), 0, 0); save(); }
       if (a.dataset.a === "clear" && confirm("Xóa hết nét vẽ của câu này?")) { undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); ctx2.clearRect(0, 0, cv.width, cv.height); save(); }
-      if (a.dataset.a === "big") { box.classList.toggle("big"); document.body.classList.toggle("draftBig", box.classList.contains("big")); requestAnimationFrame(fit); }
-      if (a.dataset.a === "close") { if (box.classList.contains("big")) document.body.classList.remove("draftBig"); save(); toggleDraft(card); }
+      if (a.dataset.a === "big") {
+        const on = !(box.classList.contains("big") || (card.classList.contains("split") && fsEl()));
+        // màn hình ngang (chia đôi): giữ câu hỏi bên trái, chỉ ẩn thanh trình duyệt; màn hình dọc: nháp chiếm hết
+        if (!card.classList.contains("split")) { box.classList.toggle("big", on); document.body.classList.toggle("draftBig", on); }
+        on ? goFull() : exitFull(); a.textContent = on ? "🗗" : "⛶"; a.title = on ? "Thu nhỏ" : "Toàn màn hình";
+        requestAnimationFrame(fit); setTimeout(fit, 400);
+      }
+      if (a.dataset.a === "close") { if (box.classList.contains("big")) document.body.classList.remove("draftBig"); exitFull(); save(); toggleDraft(card); }
     };
     box.querySelector('[data-a="w"]').onchange = e => { width = +e.target.value; };
     // công cụ thêm: hình phẳng 2D, hình 3D, máy tính

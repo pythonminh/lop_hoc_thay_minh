@@ -427,3 +427,9 @@ dialog.dG{max-width:min(98vw,1020px)}.gHead{align-items:center;gap:8px}.gHead se
 .q.split .dTabs{padding:4px 6px;gap:4px}.q.split .dTools button,.q.split .dTabs>button,.q.split .dWin button{padding:3px 7px}
 .q.split .dRail{top:4px;left:4px}.q.split .dRail>button,.q.split .dGroup>button{width:32px;height:32px;font-size:16px}
 body.splitOn{overflow:hidden}body.splitOn .examBar,body.splitOn .top{visibility:hidden}
+
+/* toàn màn hình thật: nháp phủ kín, không chừa mép */
+.draft.big{inset:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+:fullscreen .q.split{padding-top:max(8px,env(safe-area-inset-top))}
+@media (max-width:640px){.dTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dTabs::-webkit-scrollbar{display:none}.dTools{flex-wrap:nowrap;margin-left:8px}.dTabs>*{flex:none}}
+.draft.big .dHint{display:none}
