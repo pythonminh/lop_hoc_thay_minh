@@ -59,6 +59,8 @@
 
   function newFile() {
     const S = A.S.manifest.files, subs = [...new Set(S.map(f => f.subject))], grs = [...new Set(S.map(f => f.grade))].sort();
+    for (const sub of Object.values(A.S.cur?.subjects || {})) for (const g of Object.keys(sub)) if (!grs.includes(g)) grs.push(g);
+    grs.sort();
     const box = document.getElementById("aEd");
     box.innerHTML = `<div class="card"><h3>Tạo tệp mới</h3>
       <div class="row wrap"><label>Môn<select id="nS">${subs.map(s => `<option>${A.esc(s)}</option>`)}</select></label>
@@ -66,19 +68,32 @@
       <label>Loại<select id="nK"><option value="exam">Đề ôn thi (GK/HK)</option><option value="lesson">Bài tập theo bài</option></select></label></div>
       <div class="row wrap" id="nExam"><label>Kì<select id="nT"><option>GK1</option><option>HK1</option><option>GK2</option><option>HK2</option></select></label>
       <label>Tên thư mục đề (vd: tên trường)<input id="nD" placeholder="TVG"></label></div>
-      <div class="row wrap" id="nLesson" hidden><label class="grow">Chương<input id="nC" list="nCs"></label><datalist id="nCs">${[...new Set(S.map(f => f.chapter))].filter(c => c !== "Đề ôn thi").map(c => `<option value="${A.esc(c)}">`).join("")}</datalist>
-      <label class="grow">Bài<input id="nL" list="nLs"></label><datalist id="nLs">${[...new Set(S.map(f => f.lesson).filter(Boolean))].map(c => `<option value="${A.esc(c)}">`).join("")}</datalist>
+      <div class="row wrap" id="nLesson" hidden><label class="grow">Bài (theo SGK)<select id="nB"></select></label>
       <label>Tệp<select id="nF"><option value="de">Bài tập (de.tex)</option><option value="lt">Lý thuyết (lt.tex)</option><option value="pp">Phương pháp (pp.tex)</option></select></label></div>
       <p class="muted sm" id="nPath"></p><button class="btn primary" id="nGo">Tạo và mở</button></div>`;
+    const plan = () => A.S.cur?.subjects?.[nS.value]?.[nG.value] || [];
+    const fillLessons = () => { nB.innerHTML = plan().map((c, ci) => `<optgroup label="${A.esc(c.chapter)}">${c.lessons.map((l, li) => `<option value="${ci}|${li}">${A.esc(l)}</option>`).join("")}</optgroup>`).join(""); };
+    const lessonPath = () => {
+      const [ci, li] = (nB.value || "").split("|").map(Number), c = plan()[ci]; if (!c) return null;
+      const lesson = c.lessons[li], num = +/^Bài (\d+)/.exec(lesson)[1];
+      // dùng lại thư mục đã có của bài này (nếu có) để không tách đôi
+      const old = S.find(f => f.subject === nS.value && f.grade === nG.value && f.kind !== "exam" && +(/Bài\s*(\d+)/i.exec(f.lesson || "") || [])[1] === num);
+      if (old) return [old.chapter, old.lesson];
+      const g = (/\d+/.exec(nG.value) || [""])[0];
+      return [c.chapter, nS.value === "Vật lý" ? `L${g}C${ci + 1} ${lesson.replace(/:/g, "-")}` : lesson.replace(/:/g, "-")];
+    };
     const calc = () => {
       const ex = nK.value === "exam"; nExam.hidden = !ex; nLesson.hidden = ex;
+      const lp = ex ? null : lessonPath();
       const p = ex ? ["ngan-hang", nS.value, nG.value, nT.value, ...(nD.value.trim() ? [nD.value.trim()] : []), "de.tex"]
-        : ["ngan-hang", nS.value, nG.value, nC.value.trim() || "?", nL.value.trim() || "?", nF.value + ".tex"];
+        : ["ngan-hang", nS.value, nG.value, ...(lp || ["?", "?"]), nF.value + ".tex"];
       nPath.textContent = "Đường dẫn: " + p.join("/"); return p.join("/");
     };
-    for (const id of ["nS", "nG", "nK", "nT", "nD", "nC", "nL", "nF"]) document.getElementById(id).oninput = calc;
+    for (const id of ["nS", "nG"]) document.getElementById(id).addEventListener("input", fillLessons);
+    fillLessons();
+    for (const id of ["nS", "nG", "nK", "nT", "nD", "nB", "nF"]) document.getElementById(id).addEventListener("input", calc);
     calc();
-    nGo.onclick = () => { const p = calc(); if (p.includes("/?/")) return A.toast("Điền chương và bài."); if (A.S.manifest.files.some(f => f.path === p)) return openPath(p); startEditor(p, "% " + p.split("/").slice(1, -1).join(" · ") + "\n\n\\begin{ex}%[NB]\n\t\n\t\\choice\n\t{\\True }\n\t{}\n\t{}\n\t{}\n\t\\loigiai{\n\t\t\n\t}\n\\end{ex}\n", null); };
+    nGo.onclick = () => { const p = calc(); if (p.includes("/?/")) return A.toast("Chọn bài."); if (A.S.manifest.files.some(f => f.path === p)) return openPath(p); startEditor(p, "% " + p.split("/").slice(1, -1).join(" · ") + "\n\n\\begin{ex}%[NB]\n\t\n\t\\choice\n\t{\\True }\n\t{}\n\t{}\n\t{}\n\t\\loigiai{\n\t\t\n\t}\n\\end{ex}\n", null); };
   }
 
   async function openPath(p) {

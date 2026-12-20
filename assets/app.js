@@ -70,6 +70,7 @@
       const live = new Set(paths.filter(p => p.endsWith(".tex")));
       if (live.size > 20) m.files = m.files.filter(f => live.has(f.path));
     }
+    try { S.cur = await (await fetch("data/chuong-trinh.json?v=" + (m.version || 0))).json(); } catch { S.cur = null; }
     S.manifest = m;
     for (const f of m.files) S.byId.set(f.id, f);
     for (const p of m.images) { S.images.add(p); S.imgByName.set(p.split("/").pop().toLowerCase(), p); }
@@ -144,22 +145,79 @@
   }
   function rich(src, f, ctx) { return LX.render(src || "", Object.assign(ctx, { resolveImg: r => resolveImg(f, r) })); }
 
+  /* ================= VIP (lời giải) — dùng máy chủ VIP sẵn có ================= */
+  const VIP_API = "https://lop-hocthayminh-vip.lienminh102.workers.dev", VIP_SESSION = "lhm-vip-pin-session-v1", VIP_DEVICE = "lhm-vip-device-v1";
+  const vipState = { name: "", expires: 0, token: "" };
+  const vip = () => !!vipState.name && vipState.expires > Date.now();
+  function vipDevice() {
+    let d = localStorage.getItem(VIP_DEVICE);
+    if (!/^[a-f0-9]{64}$/.test(d || "")) { d = [...crypto.getRandomValues(new Uint8Array(32))].map(v => v.toString(16).padStart(2, "0")).join(""); localStorage.setItem(VIP_DEVICE, d); }
+    return d;
+  }
+  async function vipApi(path, data, token) {
+    const r = await fetch(VIP_API + path, { method: data ? "POST" : "GET", cache: "no-store", credentials: "omit",
+      headers: { ...(token ? { Authorization: "Bearer " + token } : {}), "X-VIP-Device": vipDevice(), ...(data ? { "Content-Type": "application/json" } : {}) },
+      ...(data ? { body: JSON.stringify(data) } : {}) });
+    let v; try { v = await r.json(); } catch { throw Error("Máy chủ VIP chưa sẵn sàng."); }
+    if (!r.ok) { const e = Error(v.error || "Không kết nối được máy chủ VIP."); e.status = r.status; throw e; }
+    return v;
+  }
+  async function vipCheck(token) {
+    const r = await vipApi("/api/vip/status", null, token);
+    if (r.vip !== true || r.deviceBound !== true || !(Number(r.expires) > Date.now())) throw Error("Phiên VIP không hợp lệ hoặc đã hết hạn.");
+    Object.assign(vipState, { name: r.name || "VIP", expires: Number(r.expires), token }); return r;
+  }
+  async function vipRestore() {
+    let saved = null; try { saved = JSON.parse(localStorage.getItem(VIP_SESSION) || "null"); } catch {}
+    const token = saved?.token || sessionStorage.getItem("lhm-online-vip-token");
+    if (!token || !/^[a-f0-9]{48}$/.test(token)) return;
+    try { await vipCheck(token); } catch (e) { if (e.status === 401 || e.status === 403) { try { localStorage.removeItem(VIP_SESSION); } catch {} } }
+    syncUnlock();
+  }
+  function openVip() {
+    if (vip()) {
+      if (confirm(`Đang đăng nhập VIP: ${vipState.name}. Bấm OK để đăng xuất trên máy này.`)) {
+        vipApi("/api/vip/logout", {}, vipState.token).catch(() => {});
+        Object.assign(vipState, { name: "", expires: 0, token: "" }); try { localStorage.removeItem(VIP_SESSION); sessionStorage.removeItem("lhm-online-vip-token"); } catch {}
+        syncUnlock(); route();
+      }
+      return;
+    }
+    const d = $("#vipDlg"); $("#vipMsg").textContent = ""; $("#vipPin").value = ""; d.showModal(); $("#vipPhone").focus();
+  }
+
   /* ================= mở khóa ================= */
   const unlocked = () => store.get(UNLOCK_KEY) === UNLOCK_HASH || localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH;
   async function checkCode(t) {
     const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(t || "").replace(/\s+/g, "").toLowerCase()));
     return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("") === UNLOCK_HASH;
   }
+  const seeKey = () => unlocked() || vip() || !!S.forceKey;
   function syncUnlock() {
-    const b = $("#unlockBtn"); b.textContent = unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"; b.classList.toggle("on", unlocked());
-    document.body.classList.toggle("unlocked", unlocked());
+    const b = $("#unlockBtn"); b.textContent = unlocked() ? "✓ Đáp án" : "🔑 Mã đáp án"; b.classList.toggle("on", unlocked());
+    const v = $("#vipBtn"); v.textContent = vip() ? "⭐ " + vipState.name : "⭐ VIP"; v.classList.toggle("on", vip());
+    document.body.classList.toggle("unlocked", seeKey());
   }
   function openUnlock() {
     if (unlocked()) { if (confirm("Máy này đã mở đáp án. Bấm OK để khóa lại.")) { store.del(UNLOCK_KEY); syncUnlock(); route(); } return; }
     const d = $("#unlockDlg"); $("#unlockCode").value = ""; $("#unlockMsg").textContent = ""; d.showModal(); $("#unlockCode").focus();
   }
   function initUnlock() {
-    $("#unlockBtn").onclick = openUnlock;
+    $("#unlockBtn").onclick = openUnlock; $("#vipBtn").onclick = openVip;
+    $("#vipDlg").addEventListener("submit", async e => {
+      if (e.submitter?.value !== "ok") return; e.preventDefault();
+      const phone = $("#vipPhone").value.trim(), pin = $("#vipPin").value.trim(), msg = $("#vipMsg"), btn = $("#vipOk");
+      if (!phone || !/^\d{6}$/.test(pin)) { msg.textContent = "Nhập số điện thoại và PIN 6 số."; return; }
+      btn.disabled = true; msg.textContent = "Đang xác thực…";
+      try {
+        const r = await vipApi("/api/vip/pin-login", { phone, pin, remember: $("#vipRemember").checked });
+        if (r.deviceBound !== true || !/^[a-f0-9]{48}$/.test(r.token || "")) throw Error("Phiên VIP không hợp lệ.");
+        await vipCheck(r.token);
+        try { sessionStorage.setItem("lhm-online-vip-token", r.token); if ($("#vipRemember").checked) localStorage.setItem(VIP_SESSION, JSON.stringify({ token: r.token, expires: vipState.expires })); } catch {}
+        $("#vipDlg").close(); syncUnlock(); toast("Đã đăng nhập VIP: xem được lời giải."); route();
+      } catch (err) { msg.textContent = err.status === 404 ? "Máy chủ chưa hỗ trợ PIN. Liên hệ thầy." : err.message; }
+      finally { btn.disabled = false; }
+    });
     $("#unlockDlg").addEventListener("submit", async e => {
       if (e.submitter?.value !== "ok") return; e.preventDefault();
       if (await checkCode($("#unlockCode").value)) { localStorage.setItem(UNLOCK_KEY, UNLOCK_HASH); $("#unlockDlg").close(); syncUnlock(); toast("Đã mở đáp án và lời giải trên máy này."); route(); }
@@ -171,8 +229,8 @@
   /* ================= nhóm dữ liệu ================= */
   const subjOrder = s => s === "Vật lý" ? 0 : s === "Toán" ? 1 : 2;
   const files = () => S.manifest.files;
-  const subjects = () => [...new Set(files().map(f => f.subject))].sort((a, b) => subjOrder(a) - subjOrder(b) || coll.compare(a, b));
-  const grades = s => [...new Set(files().filter(f => f.subject === s).map(f => f.grade))].sort(coll.compare);
+  const subjects = () => [...new Set([...files().map(f => f.subject), ...Object.keys(S.cur?.subjects || {})])].sort((a, b) => subjOrder(a) - subjOrder(b) || coll.compare(a, b));
+  const grades = s => [...new Set([...files().filter(f => f.subject === s).map(f => f.grade), ...Object.keys(S.cur?.subjects?.[s] || {})])].sort(coll.compare);
   const countQ = f => Object.values(f.counts || {}).reduce((a, b) => a + b, 0);
   const lessonName = l => l.replace(/^L\d+C\d+\s+/, "");
 
@@ -196,10 +254,11 @@
       <section class="big3">
         <a class="bigcard blue" href="#/bai"><span class="ic">📘</span><b>Bài tập theo chương</b><span>Chọn môn, lớp, chương rồi luyện từng bài, từng dạng.</span></a>
         <a class="bigcard amber" href="#/de"><span class="ic">📝</span><b>Đề ôn thi – kiểm tra</b><span>Đề giữa kì, cuối kì I và II. Làm có tính giờ.</span></a>
-        <button class="bigcard green" type="button" id="homeKey"><span class="ic">🔑</span><b>${unlocked() ? "Đã mở đáp án" : "Xem đáp án &amp; lời giải"}</b><span>${unlocked() ? "Máy này xem được đáp án và lời giải." : "Nhập mã thầy gửi qua Zalo."}</span></button>
+        <div class="bigcard green"><span class="ic">🔑</span><b>Đáp án &amp; lời giải</b><span><b>Đáp án:</b> nhập mã thầy gửi qua Zalo.<br><b>Lời giải:</b> dành cho học viên VIP.</span>
+          <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập VIP"}</button></span></div>
       </section>
       ${last.length ? `<section><h2 class="h2">Mở gần đây</h2><div class="recent">${last.map(f => `<a href="#/f/${f.id}"><b>${esc(f.title)}</b><span>${esc([f.subject, f.grade, f.kind === "exam" ? TERM_NAME[f.term] : lessonName(f.lesson || f.chapter)].join(" · "))}</span></a>`).join("")}</div></section>` : ""}`;
-    $("#homeKey").onclick = openUnlock;
+    $("#homeKey").onclick = openUnlock; $("#homeVip").onclick = openVip;
   }
 
   function subjGradePicker(base, s, g) {
@@ -210,35 +269,54 @@
   function pickSG(base, filter) {
     const p = params(), saved = store.get("lhm-sg-" + base, {});
     let s = p.get("s") || saved.s; if (!subjects().includes(s)) s = subjects()[0];
-    let g = p.get("g") || (s === saved.s ? saved.g : null); const gs = grades(s).filter(x => files().some(f => f.subject === s && f.grade === x && filter(f)));
+    let g = p.get("g") || (s === saved.s ? saved.g : null); const gs = grades(s).filter(x => S.cur?.subjects?.[s]?.[x] || files().some(f => f.subject === s && f.grade === x && filter(f)));
     if (!gs.includes(g)) g = gs[gs.length - 1] || grades(s)[0];
     store.set("lhm-sg-" + base, { s, g }); return [s, g];
   }
 
+  const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
+  const fold = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  // Xếp tệp vào khung chương trình (SGK Kết nối tri thức): theo số bài, theo tên bài, rồi theo số chương.
+  function outline(subject, grade, list) {
+    const plan = S.cur?.subjects?.[subject]?.[grade] || [];
+    const chs = plan.map(c => ({ name: c.chapter, lessons: c.lessons.map(l => ({ name: l, files: [] })), extra: new Map() }));
+    const other = { name: "Tài liệu khác", lessons: [], extra: new Map() };
+    const byNum = new Map(); chs.forEach(c => c.lessons.forEach(l => { const n = /^Bài (\d+)\./.exec(l.name); if (n) byNum.set(+n[1], l); }));
+    for (const f of list) {
+      const n = /Bài\s*(\d+)/i.exec(f.lesson || "");
+      let target = n && byNum.get(+n[1]);
+      if (!target && f.lesson) { const k = fold(f.lesson.replace(/^L\d+C\d+\s*/, "")); if (k.length > 3) target = chs.flatMap(c => c.lessons).find(l => fold(l.name).includes(k)); }
+      if (target) { target.files.push(f); continue; }
+      const cm = /Chương\s*([IVX]+|\d+)/i.exec(f.chapter || ""); const ci = cm ? (ROMAN[cm[1].toUpperCase()] || +cm[1]) : 0;
+      const c = chs[ci - 1] || other, key = f.lesson ? f.lesson.replace(/^L\d+C\d+\s*/, "") : "Chung";
+      if (!c.extra.has(key)) c.extra.set(key, []); c.extra.get(key).push(f);
+    }
+    if (other.extra.size) chs.push(other);
+    return chs;
+  }
+  const fileChips = fs => fs.sort((a, b) => (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9) || coll.compare(a.title, b.title))
+    .map(f => `<a class="fileChip k-${f.kind}" href="#/f/${f.id}"><span>${esc(f.title)}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`).join("");
+
   function pageBai() {
     setNav("bai");
     const [s, g] = pickSG("#/bai", f => f.kind !== "exam");
-    const q = (params().get("q") || "").trim().toLowerCase();
-    const list = files().filter(f => f.kind !== "exam" && f.subject === s && f.grade === g);
-    const chapters = new Map();
-    for (const f of list) {
-      if (!chapters.has(f.chapter)) chapters.set(f.chapter, new Map());
-      const ls = chapters.get(f.chapter), key = f.lesson || "Chung"; if (!ls.has(key)) ls.set(key, []); ls.get(key).push(f);
-    }
-    const match = (c, l, fs) => !q || (c + " " + l + " " + fs.map(f => f.title).join(" ")).toLowerCase().includes(q);
+    const q = fold(params().get("q") || "");
+    const chs = outline(s, g, files().filter(f => f.kind !== "exam" && f.subject === s && f.grade === g));
+    const hit = t => !q || fold(t).includes(q);
     let html = "";
-    for (const [c, ls] of [...chapters].sort((a, b) => coll.compare(a[0], b[0]))) {
-      const items = [...ls].sort((a, b) => coll.compare(a[0], b[0])).filter(([l, fs]) => match(c, l, fs));
-      if (!items.length) continue;
-      const nq = items.reduce((a, [, fs]) => a + fs.reduce((b, f) => b + countQ(f), 0), 0);
-      html += `<details class="chap" ${q || chapters.size <= 1 ? "open" : ""}><summary><b>${esc(c)}</b><small>${items.length} bài · ${nq} câu</small></summary><div class="lessons">
-        ${items.map(([l, fs]) => {
-          fs.sort((a, b) => (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9) || coll.compare(a.title, b.title));
-          return `<div class="lesson"><h3>${esc(lessonName(l))}</h3><div class="files">${fs.map(f => `<a class="fileChip k-${f.kind}" href="#/f/${f.id}"><span>${esc(f.title)}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`).join("")}</div></div>`;
-        }).join("")}</div></details>`;
+    for (const c of chs) {
+      const rows = c.lessons.filter(l => hit(c.name + " " + l.name + " " + l.files.map(f => f.title).join(" ")));
+      const extras = [...c.extra].filter(([k, fs]) => hit(c.name + " " + k + " " + fs.map(f => f.title).join(" ")));
+      if (!rows.length && !extras.length) continue;
+      const have = c.lessons.filter(l => l.files.length).length;
+      const nq = [...c.lessons.flatMap(l => l.files), ...[...c.extra.values()].flat()].reduce((a, f) => a + countQ(f), 0);
+      html += `<details class="chap ${have || c.extra.size ? "" : "empty"}" ${q ? "open" : ""}><summary><b>${esc(c.name)}</b><small>${c.lessons.length ? `${have}/${c.lessons.length} bài có học liệu` : ""}${nq ? ` · ${nq} câu` : ""}</small></summary><div class="lessons">
+        ${rows.map(l => `<div class="lesson ${l.files.length ? "" : "none"}"><h3>${esc(l.name)}</h3>${l.files.length ? `<div class="files">${fileChips(l.files)}</div>` : '<p class="soon">Đang cập nhật</p>'}</div>`).join("")}
+        ${extras.map(([k, fs]) => `<div class="lesson extra"><h3>📎 ${esc(k)}</h3><div class="files">${fileChips(fs)}</div></div>`).join("")}</div></details>`;
     }
     view().innerHTML = `<h1 class="pageT">📘 Bài tập theo chương</h1>${subjGradePicker("#/bai", s, g)}
       <input class="search" type="search" id="baiSearch" placeholder="Tìm bài, chương, dạng…" value="${esc(params().get("q") || "")}">
+      <p class="muted sm">Theo SGK ${esc(S.cur?.book || "")} · bài chưa có học liệu sẽ được bổ sung dần.</p>
       <div class="chaps">${html || '<p class="muted">Không tìm thấy bài phù hợp.</p>'}</div>`;
     const inp = $("#baiSearch"); let t;
     inp.oninput = () => { clearTimeout(t); t = setTimeout(() => { history.replaceState(null, "", hashWith("#/bai", { s, g, q: inp.value })); pageBai(); const i = $("#baiSearch"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); };
@@ -277,7 +355,7 @@
     const types = [...new Set(doc.qs.map(q => q.type))].sort((a, b) => Object.keys(TYPE_NAME).indexOf(a) - Object.keys(TYPE_NAME).indexOf(b));
     const tools = doc.qs.length ? `<div class="tools">
         <div class="filters"><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}</div>
-        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${unlocked() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}</div></div>` : "";
+        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
     let body = "";
     for (const [k, n] of doc.nodes.entries()) {
       if (n.t === "h" && k === 0 && f.kind === "exam") continue; // tiêu đề trùng tên đề
@@ -297,6 +375,7 @@
     };
     if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = () => examDialog(f, doc, true); }
     if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
+    if ($("#vipHint")) $("#vipHint").onclick = openVip;
   }
 
   /* ---------- câu hỏi ---------- */
@@ -307,7 +386,7 @@
     if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
     else if (q.type === "TLN") ans = `<div class="short"><input inputmode="decimal" autocomplete="off" placeholder="Nhập đáp số"></div>`;
-    const actions = mode === "practice" ? `<div class="qa">${q.type === "DS" || q.type === "TLN" ? '<button type="button" class="btn sm check">Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? '<button type="button" class="btn sm ghost sol">Xem lời giải</button>' : ""}<span class="res"></span></div>` : "";
+    const actions = mode === "practice" ? `<div class="qa">${q.type === "DS" || q.type === "TLN" ? '<button type="button" class="btn sm check">Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? '<button type="button" class="btn sm ghost sol">Đáp án &amp; lời giải</button>' : ""}<span class="res"></span></div>` : "";
     return `<article class="q" data-type="${q.type}" data-no="${q.no}" data-key="${esc(key)}">${head}<div class="stem">${rich(q.stem, f, ctx)}</div>${ans}${actions}<div class="solution" hidden></div></article>`;
   }
   const num = s => { const t = String(s).replace(/\s/g, "").replace(/,/g, ".").replace(/[^\d.\-+eE]/g, ""); const v = parseFloat(t); return isFinite(v) ? v : null; };
@@ -320,17 +399,24 @@
   function dsScore(k) { return [0, 0.1, 0.25, 0.5, 1][k]; }
 
   function showSolution(card, q, f) {
-    const box = card.querySelector(".solution");
-    if (!unlocked()) { box.hidden = false; box.innerHTML = `<p class="lock">🔒 Nhập mã để xem đáp án và lời giải. <button type="button" class="btn sm primary">Nhập mã</button></p>`; box.querySelector("button").onclick = openUnlock; return; }
+    const box = card.querySelector(".solution"); box.hidden = false;
+    const lockKey = `<span>🔑 Nhập mã để xem <b>đáp án</b>.</span><button type="button" class="btn sm primary" data-a="key">Nhập mã</button>`;
+    const lockVip = `<span>⭐ <b>Lời giải</b> dành cho học viên VIP.</span><button type="button" class="btn sm vipb" data-a="vip">Đăng nhập VIP</button>`;
+    if (!seeKey()) { box.innerHTML = `<p class="lock">${lockKey}</p><p class="lock">${lockVip}</p>`; bindLocks(box); return; }
     const ctx = { tikz: [] }; let key = "";
     if (q.type === "TN" && q.answer != null) key = `Đáp án: <b>${LETTERS[q.answer]}</b>`;
     if (q.type === "DS" && q.answer) key = "Đáp án: " + q.answer.map((v, i) => `<b>${SUBS[i]})</b> ${v ? "Đúng" : "Sai"}`).join(" · ");
     if (q.type === "TLN" && q.answer != null) key = `Đáp số: <b>${esc(q.answer)}</b>`;
-    box.hidden = false; box.innerHTML = (key ? `<p class="key">${key}</p>` : "") + (q.solution ? `<div class="lg"><b>Lời giải</b>${rich(q.solution, f, ctx)}</div>` : (key ? "" : '<p class="muted">Câu này chưa có lời giải.</p>'));
+    let sol = "";
+    if (q.solution) sol = vip() ? `<div class="lg"><b>Lời giải</b>${rich(q.solution, f, ctx)}</div>` : `<p class="lock">${lockVip}</p>`;
+    else if (!key) sol = '<p class="muted">Câu này chưa có lời giải.</p>';
+    box.innerHTML = (key ? `<p class="key">${key}</p>` : "") + sol;
+    bindLocks(box);
     if (q.type === "TN" && q.answer != null) card.querySelectorAll(".opt").forEach((b, i) => b.classList.toggle("right", i === q.answer));
     if (q.type === "DS" && q.answer) card.querySelectorAll(".tfrow").forEach((r, i) => r.classList.add(q.answer[i] ? "isT" : "isF"));
     typeset(box); drawFigures(box, ctx);
   }
+  function bindLocks(box) { for (const b of box.querySelectorAll("[data-a]")) b.onclick = b.dataset.a === "vip" ? openVip : openUnlock; }
 
   function bindPractice(root, doc, f) {
     for (const card of root.querySelectorAll(".q")) {
@@ -343,7 +429,7 @@
         if (q.answer == null) return say(false, "Câu này chưa có đáp án.");
         const ok = +b.dataset.i === q.answer; b.classList.add(ok ? "right" : "wrong");
         say(ok, ok ? "Chính xác!" : "Chưa đúng, thử lại nhé.");
-        if (unlocked() && !ok) showSolution(card, q, f);
+        if (seeKey() && !ok) showSolution(card, q, f);
       });
       if (q.type === "DS") {
         card.querySelectorAll(".tfrow").forEach(r => r.querySelectorAll("button").forEach(b => b.onclick = () => { r.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); r.dataset.v = b.dataset.v; r.classList.remove("good", "badr"); }));
@@ -351,7 +437,7 @@
           const rows = [...card.querySelectorAll(".tfrow")];
           if (rows.some(r => r.dataset.v == null)) return say(false, "Chọn Đúng/Sai cho cả 4 ý.");
           const k = rows.filter((r, i) => (r.dataset.v === "1") === q.answer[i]).length;
-          if (unlocked()) rows.forEach((r, i) => r.classList.add((r.dataset.v === "1") === q.answer[i] ? "good" : "badr"));
+          if (seeKey()) rows.forEach((r, i) => r.classList.add((r.dataset.v === "1") === q.answer[i] ? "good" : "badr"));
           say(k === 4, `Đúng ${k}/4 ý · ${String(dsScore(k)).replace(".", ",")} điểm`);
         };
       }
@@ -360,7 +446,7 @@
         const check = () => { const ok = tlnOk(inp.value, q.answer); if (ok == null) return say(false, "Câu này chưa có đáp số."); inp.classList.toggle("good", ok); inp.classList.toggle("badi", !ok); say(ok, ok ? "Chính xác!" : "Chưa đúng."); };
         card.querySelector(".check").onclick = check; inp.onkeydown = e => { if (e.key === "Enter") check(); };
       }
-      const sol = card.querySelector(".sol"); if (sol) sol.onclick = () => { const box = card.querySelector(".solution"); if (!box.hidden && unlocked()) { box.hidden = true; return; } showSolution(card, q, f); };
+      const sol = card.querySelector(".sol"); if (sol) sol.onclick = () => { const box = card.querySelector(".solution"); if (!box.hidden && seeKey()) { box.hidden = true; return; } showSolution(card, q, f); };
     }
   }
 
@@ -374,7 +460,7 @@
       <label>Tên bài<input name="t" value="${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter) + " – " + f.title)}"></label>
       <div class="row"><label>Thời gian (phút)<input name="m" type="number" min="1" max="180" value="${def}"></label>
       <label>Số câu<select name="pick"><option value="all">Tất cả ${n} câu</option>${n > 10 ? `<option value="10">Ngẫu nhiên 10 câu</option>` : ""}${n > 20 ? `<option value="20">Ngẫu nhiên 20 câu</option>` : ""}${n > 28 ? `<option value="28">Ngẫu nhiên 28 câu</option>` : ""}</select></label></div>
-      <label>Sau khi nộp<select name="r"><option value="e">Chỉ xem điểm và câu đúng/sai</option><option value="p">Xem cả đáp án và lời giải</option></select></label>
+      <label>Sau khi nộp<select name="r"><option value="e">Chỉ xem điểm và câu đúng/sai</option><option value="p">Xem cả đáp án (lời giải vẫn cần VIP)</option></select></label>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">${assign ? "Tạo link" : "Bắt đầu"}</button></div></form>`;
     document.body.append(d); d.showModal();
     d.addEventListener("close", () => d.remove());
@@ -447,7 +533,7 @@
       $("#submit").onclick = () => finish(false); $("#submit2").onclick = () => finish(false);
     };
     const result = () => {
-      const st = store.get(KEY), show = cfg.r === "p" || unlocked(); const ctx = { tikz: [] };
+      const st = store.get(KEY), show = cfg.r === "p" || seeKey(); const ctx = { tikz: [] };
       let got = 0, max = 0, no = 0; const rows = [];
       for (const [t, a] of sections) for (const q of a) {
         no++; const v = st.a[String(q.no)]; let pts = 0, mx = 0, ok = null;
@@ -460,7 +546,7 @@
       const fmt = x => String(Math.round(x * 100) / 100).replace(".", ",");
       view().innerHTML = `<section class="scoreBox"><p class="eyebrow">${esc(cfg.t)}</p><div class="score">${fmt(score10)}<small>/10</small></div>
         <p>Đúng ${rows.filter(r => r.ok).length}/${rows.filter(r => r.ok !== null).length} câu chấm tự động · ${fmt(got)}/${fmt(max)} điểm thô</p>
-        <div class="row center"><a class="btn" href="#/f/${f.id}">Xem lại đề</a><button class="btn" id="again">Làm lại</button>${show ? "" : '<button class="btn primary" id="k">🔑 Mở đáp án</button>'}</div></section>
+        <div class="row center"><a class="btn" href="#/f/${f.id}">Xem lại đề</a><button class="btn" id="again">Làm lại</button>${show ? "" : '<button class="btn primary" id="k">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn" id="kv">⭐ VIP: lời giải</button>'}</div></section>
         <div class="grid10">${rows.map(r => `<a href="#r${r.no}" class="cell ${r.ok === null ? "na" : r.ok ? "ok" : "bad"}">${r.no}</a>`).join("")}</div>
         <div class="doc review">${rows.map(r => {
           const q = { ...r.q, no: r.no }; let mine = "";
@@ -477,10 +563,11 @@
         if (r.t === "TN" && r.v != null) c.querySelectorAll(".opt")[r.v]?.classList.add("picked", r.ok ? "right" : "wrong");
         if (r.t === "DS") c.querySelectorAll(".tfrow").forEach((row, j) => { const x = (r.v || [])[j]; if (x != null) row.querySelector(`[data-v="${x}"]`)?.classList.add("on"); });
         c.querySelectorAll("button").forEach(b => b.disabled = true);
-        if (show) showSolution(c, r.q, f);
+        if (show) { if (cfg.r === "p" && !seeKey()) S.forceKey = true; showSolution(c, r.q, f); S.forceKey = false; }
       });
       $("#again").onclick = () => { store.del(KEY); intro(); };
       if ($("#k")) $("#k").onclick = openUnlock;
+      if ($("#kv")) $("#kv").onclick = openVip;
     };
     if (!saved) intro(); else if (saved.done) result(); else run();
   }
@@ -488,8 +575,8 @@
   /* ================= admin ================= */
   async function pageAdmin() {
     setNav("");
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=1"; s.onload = res; s.onerror = rej; document.head.append(s); });
-    window.LHMAdmin.open({ S, view, esc, rich, typeset, drawFigures, loadDoc, describe, toast, REPO, BRANCH, fnv, urlOf, crumbs });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=2"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    window.LHMAdmin.open({ S, view, outline, esc, rich, typeset, drawFigures, loadDoc, describe, toast, REPO, BRANCH, fnv, urlOf, crumbs });
   }
 
   /* ================= định tuyến ================= */
@@ -515,9 +602,10 @@
     else if (!location.hash && p.get("view") === "bank") location.hash = "#/bai";
     try { await loadData(); } catch (e) { view().innerHTML = `<p class="err">Không tải được ngân hàng đề. Kiểm tra mạng rồi tải lại trang.</p>`; return; }
     if (p.get("unlock") === "1") openUnlock();
+    vipRestore();
     window.addEventListener("hashchange", route);
     route();
   }
-  window.LHM = { S, unlocked, loadDoc, describe };
+  window.LHM = { S, unlocked, vip, loadDoc, describe };
   boot();
 })();

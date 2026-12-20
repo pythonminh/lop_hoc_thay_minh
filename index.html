@@ -9,7 +9,7 @@
 <meta property="og:description" content="Bài tập theo chương · Đề ôn thi · Đáp án và lời giải">
 <meta name="theme-color" content="#12355b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312355b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/app.css?v=1">
+<link rel="stylesheet" href="assets/app.css?v=2">
 <script>
 window.MathJax = {
   tex: {
@@ -28,8 +28,8 @@ window.MathJax = {
 };
 </script>
 <script defer src="vendor/mathjax/tex-svg-full.js"></script>
-<script defer src="assets/latex.js?v=1"></script>
-<script defer src="assets/app.js?v=1"></script>
+<script defer src="assets/latex.js?v=2"></script>
+<script defer src="assets/app.js?v=2"></script>
 </head>
 <body>
 <header class="top">
@@ -37,7 +37,8 @@ window.MathJax = {
   <nav class="nav">
     <a href="#/bai" data-nav="bai">📘 Bài tập</a>
     <a href="#/de" data-nav="de">📝 Đề ôn thi</a>
-    <button type="button" id="unlockBtn" class="key">🔑 Nhập mã</button>
+    <button type="button" id="unlockBtn" class="key">🔑 Mã đáp án</button>
+    <button type="button" id="vipBtn" class="vipn">⭐ VIP</button>
   </nav>
 </header>
 <main id="view" tabindex="-1"><p class="loading">Đang tải…</p></main>
@@ -47,11 +48,22 @@ window.MathJax = {
 </footer>
 <dialog id="unlockDlg">
   <form method="dialog">
-    <h3>Xem đáp án và lời giải</h3>
-    <p class="muted">Nhập mã thầy gửi qua Zalo. Máy này sẽ nhớ mã.</p>
+    <h3>Mở đáp án</h3>
+    <p class="muted">Nhập mã thầy gửi qua Zalo để xem đáp án. Máy này sẽ nhớ mã. Lời giải chi tiết dành cho học viên VIP.</p>
     <input id="unlockCode" autocomplete="off" placeholder="Nhập mã" aria-label="Mã xem đáp án">
     <p id="unlockMsg" class="err"></p>
     <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button id="unlockOk" value="ok" class="btn primary">Mở khóa</button></div>
+  </form>
+</dialog>
+<dialog id="vipDlg">
+  <form method="dialog">
+    <h3>⭐ Đăng nhập VIP</h3>
+    <p class="muted">Học viên VIP xem được đáp án và lời giải chi tiết. Dùng số điện thoại và PIN 6 số do thầy cấp.</p>
+    <input id="vipPhone" inputmode="tel" autocomplete="username" placeholder="Số điện thoại" aria-label="Số điện thoại">
+    <input id="vipPin" inputmode="numeric" maxlength="6" autocomplete="current-password" type="password" placeholder="PIN 6 số" aria-label="PIN">
+    <label class="chk"><input type="checkbox" id="vipRemember" checked> Duy trì đăng nhập trên máy này</label>
+    <p id="vipMsg" class="err"></p>
+    <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button id="vipOk" value="ok" class="btn primary">Đăng nhập</button></div>
   </form>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
