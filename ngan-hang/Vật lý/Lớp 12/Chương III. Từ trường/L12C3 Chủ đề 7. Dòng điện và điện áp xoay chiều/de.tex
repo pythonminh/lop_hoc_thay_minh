@@ -542,8 +542,23 @@ Dòng điện xoay chiều có chu kì $T=\dfrac{2\pi}{\omega}=0{,}02\text{ s.}$
 	{$10{,}3\,\text{s.}$}
 	\loigiai{
 		Dòng điện xoay chiều có chu kì $T=\dfrac{2\pi}{\omega}=\dfrac{1}{60}\text{ s.}$\\
-		
-\begin{center}\includegraphics[width=7.8cm]{images/cd7-08.png}\end{center}
+	\begin{center}
+	\begin{tikzpicture}[scale=1.1,>=Stealth,font=\small]
+		\draw[thick] (-3.2,0) -- (4.2,0);
+		\foreach \x/\t in {-3/{-I_0}, 0/{0}, 2/{\dfrac{I_0}{2}}, 2.83/{\dfrac{I_0\sqrt{2}}{2}}, 4/{I_0}}
+			{\fill[orange] (\x,0) circle (2.5pt); \node[above=3pt] at (\x,0) {$\t$};}
+		\fill[orange] (2,-0.7) circle (2.5pt);
+		\node[left] at (2,-0.7) {$t=0$};
+		% (1): từ I0/2 đến I0 hết T/6
+		\draw[thick,orange,->] (2,-0.7) -- (4,-0.7);
+		\node[below] at (3,-0.7) {(1) $\dfrac{T}{6}$};
+		% (2): từ I0 quay về I0√2/2 hết T/8
+		\draw[thick,orange] (4,-0.7) -- (4,-1.6);
+		\draw[thick,orange,->] (4,-1.6) -- (2.83,-1.6);
+		\node[below] at (3.4,-1.6) {(2) $\dfrac{T}{8}$};
+		\draw[dashed,gray] (2.83,0) -- (2.83,-1.6);
+	\end{tikzpicture}
+\end{center}
 Trong một chu kì có 4 lần $\left| i\right| =\dfrac{I_{0}}{\sqrt{2}}$\\
 		Tách $2018=504.4+2\Rightarrow\Delta t=504.T+\Delta t'$\\
 		Sử dụng trục phân bố thời gian (hoặc vòng tròn lượng giác) để xác định $\Delta t'$.\\
