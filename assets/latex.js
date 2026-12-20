@@ -127,7 +127,8 @@
       if (m[2]) {
         const [e, after] = findEnd(text, m.index + m[0].length, m[2]);
         flush();
-        nodes.push({ t: "q", q: parseQuestion(text.slice(m.index + m[0].length, e), m[2]) });
+        const qq = parseQuestion(text.slice(m.index + m[0].length, e), m[2]); qq.span = [m.index, after];
+        nodes.push({ t: "q", q: qq });
         i = after; re.lastIndex = after;
       } else {
         let p = m.index + m[0].length; const o = opt(text, p); if (o) p = o[1];

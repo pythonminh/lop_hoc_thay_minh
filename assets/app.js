@@ -7,6 +7,7 @@
   const TERMS = ["GK1", "HK1", "GK2", "HK2", "THPT"];
   const TERM_NAME = { GK1: "Giữa học kì I", HK1: "Cuối học kì I", GK2: "Giữa học kì II", HK2: "Cuối học kì II", THPT: "Ôn thi THPT QG" };
   const TYPE_NAME = { TN: "Trắc nghiệm", DS: "Đúng/Sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
+  const LEVEL_NAME = { NB: "Nhận biết", TH: "Thông hiểu", VD: "Vận dụng", VDC: "Vận dụng cao" }, LEVEL_DOTS = { NB: 1, TH: 2, VD: 3, VDC: 4 };
   const KIND_ORDER = { lt: 0, pp: 1, de: 2, dang: 3 };
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -158,7 +159,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=6"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=7"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -437,7 +438,8 @@
     const ctx = { tikz: [] };
     const types = [...new Set(doc.qs.map(q => q.type))].sort((a, b) => Object.keys(TYPE_NAME).indexOf(a) - Object.keys(TYPE_NAME).indexOf(b));
     const tools = doc.qs.length ? `<div class="tools">
-        <div class="filters"><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}</div>
+        <div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div>
+        <div class="pbar"><span id="pbarFill"></span></div>
         <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const DB = /\\dangbt\s*\{([^{}]*)\}/g;
@@ -473,22 +475,23 @@
     bindPractice(view(), doc, f);
     let fType = "", fDang = "";
     const applyFilter = () => {
-      for (const q of view().querySelectorAll(".doc .q")) q.hidden = (fType && q.dataset.type !== fType) || (fDang && q.dataset.d !== fDang);
+      for (const q of view().querySelectorAll(".doc .q")) q.hidden = (fType === "mark" ? !q.classList.contains("marked") : fType && q.dataset.type !== fType) || (fDang && q.dataset.d !== fDang);
       const vis = d => [...view().querySelectorAll(`.doc .q[data-d="${d}"]`)].some(q => !q.hidden);
       for (const p of view().querySelectorAll(".doc .prose,.doc .dh"))
         p.hidden = fDang ? p.dataset.d !== fDang : (fType ? !(p.classList.contains("prose") && p.dataset.d && vis(p.dataset.d)) : false);
       for (const h of view().querySelectorAll(".doc .dangH")) h.hidden = ![...view().querySelectorAll(`.doc .q[data-d="${h.dataset.d}"]`)].some(q => !q.hidden);
       for (const d of view().querySelectorAll(".dangNav .dchip")) d.classList.toggle("on", d.dataset.d === fDang);
     };
-    for (const c of view().querySelectorAll(".filters .chip")) c.onclick = () => {
-      for (const x of view().querySelectorAll(".filters .chip")) x.classList.toggle("on", x === c);
+    bindToc(f);
+    for (const c of view().querySelectorAll(".filters .chip:not(.tocBtn)")) c.onclick = () => {
+      for (const x of view().querySelectorAll(".filters .chip:not(.tocBtn)")) x.classList.toggle("on", x === c);
       fType = c.dataset.t; applyFilter();
     };
     for (const d of view().querySelectorAll(".dangNav .dchip")) d.onclick = () => {
       fDang = fDang === d.dataset.d ? "" : d.dataset.d; applyFilter();
       const h = $("#dang-" + d.dataset.d); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = () => examDialog(f, doc, true); }
+    if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; }
     if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
     if ($("#vipHint")) $("#vipHint").onclick = openVip;
   }
@@ -496,12 +499,12 @@
   /* ---------- câu hỏi ---------- */
   const LETTERS = "ABCD", SUBS = "abcd";
   function questionHTML(q, f, ctx, mode, key = "") {
-    const head = `<div class="qh"><b>Câu ${q.no}</b><span class="tag t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="tag lv">${q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}</div>`;
+    const head = `<div class="qh"><span class="qno">Câu ${q.no}</span><span class="qtype t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="qlv lv-${q.level}"><i>${"●".repeat(LEVEL_DOTS[q.level] || 1)}${"○".repeat(4 - (LEVEL_DOTS[q.level] || 1))}</i>${LEVEL_NAME[q.level] || q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}${mode === "practice" && isAdmin() && q.span ? '<button type="button" class="btn sm qedit" title="Sửa câu này (ADMIN)">✏️ Sửa</button>' : ""}</div>`;
     let ans = "";
     if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
     else if (q.type === "TLN") ans = `<div class="short"><input inputmode="decimal" autocomplete="off" placeholder="Nhập đáp số"></div>`;
-    const actions = mode === "practice" ? `<div class="qa">${q.type !== "TL" ? '<button type="button" class="btn sm primary check" disabled>Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? `<button type="button" class="btn sm ghost sol"${q.type !== "TL" ? ' disabled title="Chọn đáp án và bấm Kiểm tra trước"' : ""}>Đáp án &amp; lời giải</button>` : ""}<span class="res"></span></div>` : "";
+    const actions = mode === "practice" ? `<div class="qa">${q.type !== "TL" ? '<button type="button" class="btn sm primary check" disabled>Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? `<button type="button" class="btn sm sol"${q.type !== "TL" ? ' disabled title="Chọn đáp án và bấm Kiểm tra trước"' : ""}>Xem lời giải</button>` : ""}<button type="button" class="btn sm mark" title="Đánh dấu để ôn lại">🔖 Đánh dấu ôn lại</button><span class="res"></span></div>` : "";
     return `<article class="q" data-type="${q.type}" data-no="${q.no}" data-key="${esc(key)}">${head}<div class="stem">${rich(q.stem, f, ctx)}</div>${ans}${actions}<div class="solution" hidden></div></article>`;
   }
   const num = s => { const t = String(s).replace(/\s/g, "").replace(/,/g, ".").replace(/[^\d.\-+eE]/g, ""); const v = parseFloat(t); return isFinite(v) ? v : null; };
@@ -533,6 +536,59 @@
   }
   function bindLocks(box) { for (const b of box.querySelectorAll("[data-a]")) b.onclick = b.dataset.a === "vip" ? openVip : openUnlock; }
 
+  // Mục lục: ngăn kéo bên trái, liệt kê các dạng / phần của tệp.
+  function bindToc(f) {
+    const btn = view().querySelector(".tocBtn"); if (!btn) return;
+    btn.onclick = () => {
+      const items = [...view().querySelectorAll(".doc .dangH[id]")].map(h => ({ el: h, t: h.querySelector(".dt")?.textContent || h.textContent, n: h.querySelector(".dn")?.textContent || "" }));
+      const secs = items.length ? "" : [...view().querySelectorAll(".filters .chip[data-t]")].filter(c => c.dataset.t && c.dataset.t !== "mark").map(c => `<a href="#" data-t="${c.dataset.t}">${esc(c.firstChild.textContent.trim())}</a>`).join("");
+      const o = document.createElement("div"); o.className = "toc";
+      o.innerHTML = `<aside><header><b>Mục lục</b><button type="button" aria-label="Đóng">✕</button></header><div class="tocBody"><p class="tocT">${esc(view().querySelector("h1")?.textContent || "")}</p>
+        ${items.map((it, i) => `<a href="#" data-i="${i}"><span>${esc(it.n)}</span>${esc(it.t)}</a>`).join("")}${secs}
+        <a href="#" data-a="mark">🔖 Câu đã đánh dấu ôn lại</a><a href="#" data-a="top">⬆ Về đầu trang</a></div></aside>`;
+      document.body.append(o); requestAnimationFrame(() => o.classList.add("open"));
+      const close = () => { o.classList.remove("open"); setTimeout(() => o.remove(), 200); };
+      o.onclick = e => {
+        if (e.target === o || e.target.closest("header button")) return close();
+        const a = e.target.closest("a"); if (!a) return; e.preventDefault(); close();
+        if (a.dataset.i) items[+a.dataset.i].el.scrollIntoView({ behavior: "smooth", block: "start" });
+        else if (a.dataset.t) view().querySelector(`.filters .chip[data-t="${a.dataset.t}"]`)?.click();
+        else if (a.dataset.a === "mark") view().querySelector(".markChip")?.click();
+        else window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    };
+  }
+
+  // ADMIN: hiện ngay đáp án + lời giải mọi câu, có nút sửa trực tiếp.
+  function adminCard(card, q, doc, f) {
+    const chk = card.querySelector(".check"); if (chk) chk.remove();
+    const sb = card.querySelector(".sol"); if (sb) sb.remove();
+    showSolution(card, q, f);
+    const ed = card.querySelector(".qedit"); if (ed) ed.onclick = () => editCard(card, q, doc, f);
+  }
+  async function editCard(card, q, doc, f) {
+    if (card.querySelector(".qeditor")) return;
+    await loadAdminJs();
+    const src = doc.text.slice(q.span[0], q.span[1]);
+    const box = document.createElement("div"); box.className = "qeditor";
+    box.innerHTML = `<textarea spellcheck="false"></textarea><div class="row"><button type="button" class="btn sm primary" data-a="save">💾 Lưu lên web</button><button type="button" class="btn sm" data-a="cancel">Hủy</button><span class="muted sm" data-a="st"></span></div>`;
+    const ta = box.querySelector("textarea"); ta.value = src; ta.rows = Math.min(30, src.split("\n").length + 2);
+    card.append(box); ta.focus();
+    const st = box.querySelector('[data-a="st"]');
+    box.querySelector('[data-a="cancel"]').onclick = () => box.remove();
+    box.querySelector('[data-a="save"]').onclick = async () => {
+      const nsrc = ta.value; if (nsrc === src) { box.remove(); return; }
+      st.textContent = "Đang lưu…";
+      try {
+        const text = await window.LHMAdmin.saveQuestion(f.path, src, nsrc);
+        const nodes = LX.parseDoc(text);
+        Object.assign(doc, { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q) });
+        toast("Đã lưu câu " + q.no + " (web cập nhật sau khoảng 1 phút).");
+        const scroll = window.scrollY; await route(); window.scrollTo(0, scroll);
+      } catch (e) { st.textContent = e.message; }
+    };
+  }
+
   // Luyện tập: chọn xong mới được kiểm tra; đã kiểm tra thì khóa câu (lưu trên máy) cho tới khi "Làm lại bài".
   function bindPractice(root, doc, f) {
     const KEY = "lhm-practice-" + f.id, saved = store.get(KEY, {});
@@ -540,6 +596,7 @@
     let done = 0;
     for (const card of root.querySelectorAll(".q")) {
       const q = doc.qs[+card.dataset.no - 1]; if (!q) continue;
+      if (isAdmin()) { adminCard(card, q, doc, f); continue; }
       const res = card.querySelector(".res"), chk = card.querySelector(".check");
       const say = (ok, txt) => { res.className = "res " + (ok ? "ok" : "bad"); res.textContent = txt; };
       const lock = () => { card.classList.add("checked"); card.querySelectorAll(".opt,.tfb button,.short input").forEach(x => x.disabled = true); if (chk) { chk.disabled = true; chk.textContent = "Đã kiểm tra"; } const sb = card.querySelector(".sol"); if (sb) { sb.disabled = false; sb.removeAttribute("title"); } };
@@ -586,8 +643,19 @@
     function updateProgress() {
       const n = doc.qs.filter(q => q.type !== "TL").length, d = Object.keys(store.get(KEY, {})).length, el = $("#progress");
       if (el) el.innerHTML = n ? `Đã kiểm tra <b>${d}/${n}</b> câu` : "";
+      const pf = $("#pbarFill"); if (pf) pf.style.width = (n ? Math.round(d / n * 100) : 0) + "%";
       const r = $("#resetPractice"); if (r) r.hidden = !d;
     }
+    // đánh dấu ôn lại (lưu trên máy)
+    const MK = "lhm-mark-" + f.id, marks = new Set(store.get(MK, []));
+    const syncMarks = () => { const n = $("#markN"); if (n) n.textContent = marks.size; };
+    for (const card of root.querySelectorAll(".q")) {
+      const b = card.querySelector(".mark"); if (!b) continue; const no = card.dataset.no;
+      const paint = () => { const on = marks.has(no); card.classList.toggle("marked", on); b.classList.toggle("on", on); b.textContent = on ? "🔖 Đã đánh dấu ôn lại" : "🔖 Đánh dấu ôn lại"; };
+      b.onclick = () => { marks.has(no) ? marks.delete(no) : marks.add(no); store.set(MK, [...marks]); paint(); syncMarks(); };
+      paint();
+    }
+    syncMarks();
     const reset = $("#resetPractice");
     if (reset) reset.onclick = () => { if (confirm("Làm lại bài: xóa các câu đã kiểm tra để làm lại từ đầu (đề sẽ được xáo lại)?")) { store.del(KEY); store.del("lhm-mix-" + f.id); route(); } };
     updateProgress();
@@ -602,9 +670,38 @@
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
   function parseToken(tok) {
     tok = tok.split("/")[0]; // phần sau dấu / chỉ là tên đề cho dễ đọc
-    const m = /^([0-9a-f]{6,12})-(\d{1,3})-([ep])(?:-([0-9a-z.]+))?(?:~(.+))?$/.exec(tok);
+    const m = /^([0-9a-f]{6,12})-(\d{1,3})-([ep])(?:-([0-9a-z.]+))?(?:@([0-9a-z]+))?(?:~(.+))?$/.exec(tok);
     if (!m) return JSON.parse(b64.dec(tok));
-    return { f: m[1], m: Math.max(1, Math.min(180, +m[2])), r: m[3], q: m[4] ? m[4].split(".").map(x => parseInt(x, 36)) : 0, t: m[5] ? b64.dec(m[5]) : "" };
+    return { f: m[1], m: Math.max(1, Math.min(180, +m[2])), r: m[3], q: m[4] ? m[4].split(".").map(x => parseInt(x, 36)) : 0, s: m[5] ? parseInt(m[5], 36) * 60e3 : 0, t: m[6] ? b64.dec(m[6]) : "" };
+  }
+  const hhmm = ms => { const x = new Date(ms); return `${String(x.getHours()).padStart(2, "0")}:${String(x.getMinutes()).padStart(2, "0")}`; };
+  function qrSvg(text) {
+    if (!window.qrcode) return '<p class="muted sm">Không tải được mã QR.</p>';
+    const q = qrcode(0, "M"); q.addData(text); q.make();
+    return q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+  }
+  const loadQr = () => window.qrcode ? Promise.resolve() : new Promise(res => { const s = document.createElement("script"); s.src = "vendor/qrcode.min.js"; s.onload = res; s.onerror = res; document.head.append(s); });
+  // Màn hình chiếu lên máy chiếu/TV: mã QR lớn + đồng hồ chung.
+  function projectExam(url, title, nq, m, startMs) {
+    const o = document.createElement("div"); o.className = "project";
+    o.innerHTML = `<button class="btn sm pjClose" type="button">✕ Đóng</button>
+      <div class="pjInfo"><p class="eyebrow">Lớp Học Thầy Minh</p><h1>${esc(title)}</h1><p class="pjFacts">${nq} câu · ${m} phút</p>
+        <p class="pjStep">📱 Mở camera hoặc Zalo, quét mã để vào làm bài</p><div class="pjClock" id="pjClock"></div><p class="pjUrl">${esc(url)}</p></div>
+      <div class="pjQr">${qrSvg(url)}</div>`;
+    document.body.append(o);
+    try { o.requestFullscreen?.().catch(() => {}); } catch {}
+    const clock = o.querySelector("#pjClock");
+    const fmt = ms => { const s = Math.max(0, Math.round(ms / 1000)); const h = Math.floor(s / 3600), mm = Math.floor(s / 60) % 60, ss = s % 60; return (h ? h + ":" : "") + String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0"); };
+    const tick = () => {
+      if (!startMs) { clock.innerHTML = ""; return; }
+      const now = Date.now(), end = startMs + m * 60e3;
+      clock.innerHTML = now < startMs ? `Bắt đầu sau <b>${fmt(startMs - now)}</b> <small>(lúc ${hhmm(startMs)})</small>`
+        : now < end ? `Đang làm bài · còn <b class="${end - now < 5 * 60e3 ? "warn" : ""}">${fmt(end - now)}</b>` : "<b>Hết giờ</b> · bài đã tự nộp";
+    };
+    tick(); const tm = setInterval(tick, 500);
+    const close = () => { clearInterval(tm); try { document.fullscreenElement && document.exitFullscreen(); } catch {} o.remove(); document.removeEventListener("keydown", esc_); };
+    const esc_ = e => { if (e.key === "Escape") close(); };
+    o.querySelector(".pjClose").onclick = close; document.addEventListener("keydown", esc_);
   }
   function examDialog(f, doc, assign) {
     const d = document.createElement("dialog"); d.className = "examDlg";
@@ -614,23 +711,40 @@
       <div class="row"><label>Thời gian (phút)<input name="m" type="number" min="1" max="180" value="${def}"></label>
       <label>Số câu<select name="pick"><option value="all">Tất cả ${n} câu</option>${n > 10 ? `<option value="10">Ngẫu nhiên 10 câu</option>` : ""}${n > 20 ? `<option value="20">Ngẫu nhiên 20 câu</option>` : ""}${n > 28 ? `<option value="28">Ngẫu nhiên 28 câu</option>` : ""}</select></label></div>
       <label>Sau khi nộp<select name="r"><option value="e">Chỉ xem điểm và câu đúng/sai</option><option value="p">Xem cả đáp án (lời giải vẫn cần VIP)</option></select></label>
-      <div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">${assign ? "Tạo link" : "Bắt đầu"}</button></div></form>`;
+      ${assign ? `<div class="row"><label>Bắt đầu<select name="sm"><option value="self">Mỗi em tự bấm bắt đầu</option><option value="all">Cả lớp làm chung, bắt đầu cùng lúc</option></select></label>
+      <label class="startAt" hidden>Giờ bắt đầu<input name="at" type="time"></label></div>` : ""}
+      <div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">${assign ? "Tạo link + mã QR" : "Bắt đầu"}</button></div></form>`;
     document.body.append(d); d.showModal();
     d.addEventListener("close", () => d.remove());
+    if (assign) {
+      const sm = d.querySelector('[name="sm"]'), at = d.querySelector('[name="at"]');
+      const soon = new Date(Date.now() + 5 * 60e3); at.value = `${String(soon.getHours()).padStart(2, "0")}:${String(soon.getMinutes()).padStart(2, "0")}`;
+      sm.onchange = () => { d.querySelector(".startAt").hidden = sm.value !== "all"; };
+    }
     d.addEventListener("submit", e => {
       if (e.submitter?.value !== "ok") return; e.preventDefault();
       const fd = new FormData(d.querySelector("form")), m = Math.max(1, Math.min(180, +fd.get("m") || def));
       let qs = doc.qs.map(q => q.no);
       if (fd.get("pick") !== "all") { qs = qs.sort(() => Math.random() - .5).slice(0, +fd.get("pick")).sort((a, b) => a - b); }
       const t = String(fd.get("t")).slice(0, 120).trim();
+      let startMs = 0;
+      if (assign && fd.get("sm") === "all") {
+        const [hh, mi] = String(fd.get("at") || "").split(":").map(Number), s = new Date(); s.setHours(hh || 0, mi || 0, 0, 0);
+        if (s.getTime() < Date.now() - 60e3) s.setDate(s.getDate() + 1); // giờ đã qua: hiểu là ngày mai
+        startMs = s.getTime();
+      }
       const token = [f.id, m, fd.get("r"), qs.length === n ? "" : qs.map(x => x.toString(36)).join(".")].join("-").replace(/-$/, "")
+        + (startMs ? "@" + Math.round(startMs / 60e3).toString(36) : "")
         + (t && t !== defTitle(f) ? "~" + b64.enc(t) : "");
       const title = t || defTitle(f);
       const url = location.origin + location.pathname + "#/thi/" + token + "/" + slugify(title);
       if (!assign) { d.close(); location.hash = "#/thi/" + token + "/" + slugify(title); return; }
-      const msg = `📘 ${title}\n${qs.length} câu · ${m} phút\n👉 ${url}`;
-      d.querySelector("form").innerHTML = `<h3>Link giao đề</h3><p class="muted">${qs.length} câu · ${m} phút. Gửi nội dung này cho học sinh qua Zalo.</p>
-        <textarea readonly rows="5">${esc(msg)}</textarea><div class="row end"><button value="cancel" class="btn">Đóng</button><button type="button" class="btn sm" id="cpl">Chỉ chép link</button><button type="button" class="btn primary" id="cp">Sao chép tên đề + link</button></div>`;
+      const when = startMs ? `\n🕒 Bắt đầu lúc ${hhmm(startMs)}` : "";
+      const msg = `📘 ${title}\n${qs.length} câu · ${m} phút${when}\n👉 ${url}`;
+      d.querySelector("form").innerHTML = `<h3>Link giao đề</h3><p class="muted">${qs.length} câu · ${m} phút${startMs ? ` · cả lớp bắt đầu lúc <b>${hhmm(startMs)}</b>` : ""}. Cho học sinh quét mã QR hoặc gửi link qua Zalo.</p>
+        <div class="qrBox">${qrSvg(url)}</div>
+        <textarea readonly rows="4">${esc(msg)}</textarea><div class="row end wrap"><button value="cancel" class="btn">Đóng</button><button type="button" class="btn sm" id="cpl">Chỉ chép link</button><button type="button" class="btn sm" id="cp">Sao chép tên đề + link</button><button type="button" class="btn primary" id="show">📺 Chiếu cho cả lớp</button></div>`;
+      d.querySelector("#show").onclick = () => { d.close(); projectExam(url, title, qs.length, m, startMs); };
       const copy = async (txt, ok) => { try { await navigator.clipboard.writeText(txt); toast(ok); } catch { d.querySelector("textarea").select(); } };
       d.querySelector("#cp").onclick = () => copy(msg, "Đã sao chép tên đề và link.");
       d.querySelector("#cpl").onclick = () => copy(url, "Đã sao chép link.");
@@ -653,7 +767,18 @@
       view().innerHTML = `<section class="examIntro"><p class="eyebrow">${esc(f.subject + " · " + f.grade)}</p><h1>${esc(cfg.t)}</h1>
         <ul class="facts"><li>⏱ <b>${cfg.m} phút</b></li><li>📄 <b>${qs.length} câu</b>: ${sections.map(([t, a]) => a.length + " " + TYPE_NAME[t].toLowerCase()).join(", ")}</li><li>Hết giờ bài tự nộp.</li></ul>
         <button class="btn primary big" id="go">Bắt đầu làm bài</button></section>`;
-      $("#go").onclick = () => { store.set(KEY, { end: Date.now() + cfg.m * 60e3, a: {}, seed: newSeed() }); run(); };
+      $("#go").onclick = () => { store.set(KEY, { end: cfg.s ? cfg.s + cfg.m * 60e3 : Date.now() + cfg.m * 60e3, a: {}, seed: newSeed() }); run(); };
+      if (cfg.s) {
+        const go = $("#go"), end = cfg.s + cfg.m * 60e3;
+        const wait = () => {
+          if (!document.body.contains(go)) return clearInterval(w);
+          const now = Date.now();
+          if (now < cfg.s) { const s = Math.ceil((cfg.s - now) / 1000); go.disabled = true; go.textContent = `Cả lớp bắt đầu lúc ${hhmm(cfg.s)} · còn ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+          else if (now < end) { clearInterval(w); go.disabled = false; go.textContent = "Bắt đầu làm bài"; go.click(); }
+          else { clearInterval(w); go.disabled = true; go.textContent = "Đã hết giờ làm bài"; }
+        };
+        const w = setInterval(wait, 500); wait();
+      }
     };
     const run = () => {
       const st = store.get(KEY); const ctx = { tikz: [] }; const sections = secs(st.seed || 0);
@@ -767,6 +892,6 @@
     route();
     vipRestore();
   }
-  window.LHM = { S, unlocked, vip, loadDoc, describe };
+  window.LHM = { S, unlocked, vip, loadDoc, describe, REPO, BRANCH };
   boot();
 })();
