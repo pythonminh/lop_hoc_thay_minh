@@ -960,6 +960,7 @@
       const fmt = x => String(Math.round(x * 100) / 100).replace(".", ",");
       view().innerHTML = `<section class="scoreBox"><p class="eyebrow">${esc(cfg.t)}</p><div class="score">${fmt(score10)}<small>/10</small></div>
         <p>Đúng ${rows.filter(r => r.ok).length}/${rows.filter(r => r.ok !== null).length} câu chấm tự động · ${fmt(got)}/${fmt(max)} điểm thô</p>
+        ${rows.some(r => r.ok === false) ? `<div class="wrongSum"><b>❌ Các câu sai:</b> ${[...new Set(rows.map(r => r.t))].filter(t => rows.some(r => r.t === t && r.ok === false)).map(t => `<span class="wsPart">${SEC_NAME[t].split(".")[0]}: ${rows.filter(r => r.t === t && r.ok === false).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="wsNo">Câu ${r.dno}</a>`).join("")}</span>`).join("")}</div>` : '<p class="allOk">🎉 Không sai câu nào được chấm tự động!</p>'}
         <div class="row center"><a class="btn" href="#/f/${f.id}">Xem lại đề</a><button class="btn" id="again">Làm lại</button>${show ? "" : '<button class="btn primary" id="k">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn" id="kv">⭐ VIP: lời giải</button>'}</div></section>
         <div id="resGrid">${[...new Set(rows.map(r => r.t))].map(t => `<p class="gridH">${SEC_NAME[t]}</p><div class="grid10">${rows.filter(r => r.t === t).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="cell ${r.ok === null ? "na" : r.ok ? "ok" : "bad"}">${r.dno}</a>`).join("")}</div>`).join("")}</div>
         <div class="doc review">${rows.map(r => {
@@ -969,7 +970,7 @@
           if (r.t === "TN") mine = r.v != null ? `Bạn chọn <b>${LETTERS[r.v]}</b>` : "Chưa chọn";
           if (r.t === "DS") mine = "Bạn chọn: " + (r.v || []).map((x, i) => `${SUBS[i]}) ${x == null ? "—" : x === "1" ? "Đ" : "S"}`).join(" · ");
           if (r.t === "TLN") mine = `Bạn trả lời: <b>${esc(r.v || "—")}</b>`;
-          return pre + `<div id="r${r.no}" class="revWrap ${r.ok === null ? "" : r.ok ? "isOk" : "isBad"}"><p class="mine">${mine} ${r.ok === null ? "" : r.ok ? "· ✓ Đúng" : "· ✗ Sai"}${r.mx ? ` · ${fmt(r.pts)}/${fmt(r.mx)} đ` : ""}</p>${questionHTML(q, f, ctx, "review")}</div>`;
+          return pre + `<div id="r${r.no}" class="revWrap ${r.ok === null ? "" : r.ok ? "isOk" : "isBad"}"><p class="mine">${r.ok === null ? "📝" : r.ok ? "✅" : "❌"} <b>Câu ${r.dno}</b> <small>(${SEC_NAME[r.t].split(".")[0]})</small> — ${r.ok === null ? "Không chấm tự động" : r.ok ? "Đúng" : "<b>Sai</b>"} · ${mine}${r.mx ? ` · ${fmt(r.pts)}/${fmt(r.mx)} đ` : ""}</p>${questionHTML(q, f, ctx, "review")}</div>`;
         }).join("")}</div>`;
       for (const el of view().querySelectorAll(".q,.prose,.secH")) lazyTypeset(el); window.scrollTo(0, 0);
       drawFigures(view(), ctx);
@@ -982,7 +983,7 @@
         if (show) { if (cfg.r === "p" && !seeKey()) S.forceKey = true; showSolution(c, r.q, f); S.forceKey = false; }
       });
       // bấm số câu trong bảng: cuộn tới câu đó (không đổi địa chỉ trang)
-      for (const a of view().querySelectorAll(".grid10 .cell")) a.onclick = e => {
+      for (const a of view().querySelectorAll(".grid10 .cell, .wsNo")) a.onclick = e => {
         e.preventDefault(); const el = document.getElementById("r" + a.dataset.r); if (!el) return;
         el.scrollIntoView({ behavior: "smooth", block: "start" });
         setTimeout(() => el.scrollIntoView({ block: "start" }), 700); // chỉnh lại sau khi công thức phía trên vẽ xong
