@@ -92,7 +92,9 @@ def describe(path, text):
             m = re.search(r"^%\s*Bài:.*·\s*(.+)$", text, re.M)
             title = (m.group(1).strip() if m else "") or first_arg(text, "dangbt") or name[5:].replace("-", " ")
             title = "Dạng: " + title
-        else: kind, title = "de", name.replace("-", " ")
+        else:
+            kind = "lt" if name.startswith("ly-thuyet") else "de"
+            title = first_arg(text, "section") or name.replace("-", " ")
         entry.update(kind=kind, title=title)
     body = strip_comments(text)
     counts = {"TN": 0, "DS": 0, "TLN": 0, "TL": 0}
