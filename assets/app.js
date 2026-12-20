@@ -863,9 +863,25 @@
       const q = wq.value.trim(); if (!q) return;
       wr.innerHTML = '<p class="muted sm">⏳ Đang tìm…</p>';
       try {
-        const u = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch="
-          + encodeURIComponent(q + " filetype:bitmap|drawing") + "&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=1000";
-        const d = await (await fetch(u)).json();
+        // tiếng Việt -> AI dịch thành vài bộ từ khoá tiếng Anh ngắn, thử lần lượt tới khi có ảnh
+        let qs = [q], note = "";
+        if (/[^\x00-\x7f]/.test(q) && window.LHMAdmin.hasAI()) {
+          wr.innerHTML = '<p class="muted sm">⏳ Đang dịch sang tiếng Anh…</p>';
+          try {
+            const t = await window.LHMAdmin.aiRaw([{ text: `Dịch nội dung sau thành từ khoá tìm ảnh trên Wikimedia Commons. Trả về JSON {"q":[...]} gồm 3 chuỗi tiếng Anh, mỗi chuỗi 1–3 từ, từ cụ thể đến chung (ví dụ ["wireless charging coil","inductive charging","induction"]). Nội dung: ${q}` }]);
+            const a = (JSON.parse(t).q || []).map(x => String(x).trim()).filter(Boolean);
+            if (a.length) { qs = a.slice(0, 4); note = "Đã dịch: " + qs.join(" · "); }
+          } catch {}
+        } else if (/[^\x00-\x7f]/.test(q)) note = "Mẹo: nhập khoá Gemini (bấm một nút AI) để tự dịch từ khoá sang tiếng Anh.";
+        let d = null, used = qs[0];
+        for (const k of qs) {
+          used = k; wr.innerHTML = `<p class="muted sm">⏳ Đang tìm “${esc(k)}”…</p>`;
+          const u = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch="
+            + encodeURIComponent(k + " filetype:bitmap|drawing") + "&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=1000";
+          d = await (await fetch(u)).json();
+          if (Object.keys(d.query?.pages || {}).length) break;
+        }
+        if (note) ist.textContent = note + (qs.length > 1 ? ` (đang hiện kết quả cho “${used}”)` : "");
         const items = Object.values(d.query?.pages || {}).sort((a, b) => a.index - b.index).map(pg => {
           const ii = pg.imageinfo?.[0] || {}, md = ii.extmetadata || {};
           return { title: pg.title.replace(/^File:/, ""), thumb: ii.thumburl, page: ii.descriptionurl, svg: /svg/.test(ii.mime || ""),
