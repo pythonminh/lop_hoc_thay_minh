@@ -254,6 +254,7 @@
       <section class="big3">
         <a class="bigcard blue" href="#/bai"><span class="ic">📘</span><b>Bài tập theo chương</b><span>Chọn môn, lớp, chương rồi luyện từng bài, từng dạng.</span></a>
         <a class="bigcard amber" href="#/de"><span class="ic">📝</span><b>Đề ôn thi – kiểm tra</b><span>Đề giữa kì, cuối kì I và II. Làm có tính giờ.</span></a>
+        ${files().some(f => f.term === "THPT") ? `<a class="bigcard red" href="#/de"><span class="ic">🎯</span><b>Ôn thi THPT QG</b><span>${files().filter(f => f.term === "THPT").length} đề theo cấu trúc mới, làm có tính giờ 50 phút.</span></a>` : ""}
         <div class="bigcard green"><span class="ic">🔑</span><b>Đáp án &amp; lời giải</b><span><b>Đáp án:</b> nhập mã thầy gửi qua Zalo.<br><b>Lời giải:</b> dành cho học viên VIP.</span>
           <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập VIP"}</button></span></div>
       </section>
@@ -325,18 +326,29 @@
   function pageDe() {
     setNav("de");
     const ex = files().filter(f => f.kind === "exam");
+    const link = f => `<a class="examLink" href="#/f/${f.id}"><span>${esc(f.title)}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`;
+    // Ôn thi THPT QG: khu riêng, đặt trên cùng cho dễ thấy (nhất là trên điện thoại)
+    const thpt = ex.filter(f => f.term === "THPT");
+    const tg = new Map();
+    for (const f of thpt) { const k = f.subject + " · " + f.grade; if (!tg.has(k)) tg.set(k, []); tg.get(k).push(f); }
+    const thptHTML = thpt.length ? `<section class="thptBox" id="thpt"><h2>🎯 Ôn thi THPT QG <small>${thpt.length} đề</small></h2>${[...tg.keys()].sort(coll.compare).map(k =>
+      `<div class="thptGrp"><h3>${esc(k)}</h3><div class="thptList">${tg.get(k).sort((a, b) => coll.compare(a.title, b.title)).map(f => `<a class="examLink" href="#/f/${f.id}"><span>${esc(f.title.replace(/^.*\s[–-]\s(Đề số .*)$/, "$1"))}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`).join("")}</div></div>`).join("")}</section>` : "";
     const groups = new Map();
-    for (const f of ex) { const k = f.subject + "|" + f.grade; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
+    for (const f of ex.filter(f => f.term !== "THPT")) { const k = f.subject + "|" + f.grade; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
     const keys = [...groups.keys()].sort((a, b) => { const [sa, ga] = a.split("|"), [sb, gb] = b.split("|"); return subjOrder(sa) - subjOrder(sb) || coll.compare(ga, gb); });
     view().innerHTML = `<h1 class="pageT">📝 Đề ôn thi – kiểm tra</h1>
       <p class="muted">Chọn đề rồi bấm <b>Làm bài có tính giờ</b>, hoặc xem và luyện từng câu.</p>
+      ${thpt.length ? `<div class="jump"><a href="#thpt" class="btn primary sm">🎯 Ôn thi THPT QG (${thpt.length} đề)</a><a href="#kiemtra" class="btn sm">📅 Đề giữa kì – cuối kì</a></div>` : ""}
+      ${thptHTML}
+      <h2 class="h2" id="kiemtra">📅 Đề giữa kì – cuối kì</h2>
       <div class="examGrid">${keys.map(k => {
         const [s, g] = k.split("|"), fs = groups.get(k);
-        return `<article class="examCard"><h3>${esc(s)} · ${esc(g)}</h3>${TERMS.filter(t => t !== "THPT" || /12/.test(g) || fs.some(f => f.term === t)).map(t => {
+        return `<article class="examCard"><h3>${esc(s)} · ${esc(g)}</h3>${TERMS.filter(t => t !== "THPT").map(t => {
           const list = fs.filter(f => f.term === t).sort((a, b) => coll.compare(a.title, b.title));
-          return `<div class="term ${list.length ? "" : "empty"}"><div class="termH"><b>${t}</b><span>${TERM_NAME[t]}</span></div>${list.length ? list.map(f => `<a class="examLink" href="#/f/${f.id}"><span>${esc(f.title)}</span><small>${countQ(f)} câu</small></a>`).join("") : '<span class="muted sm">Chưa có đề</span>'}</div>`;
+          return `<div class="term ${list.length ? "" : "empty"}"><div class="termH"><b>${t}</b><span>${TERM_NAME[t]}</span></div>${list.length ? list.map(link).join("") : '<span class="muted sm">Chưa có đề</span>'}</div>`;
         }).join("")}</article>`;
       }).join("") || '<p class="muted">Chưa có đề.</p>'}</div>`;
+    view().querySelectorAll('.jump a').forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView({ behavior: "smooth" }); }));
   }
 
   /* ---------- xem tệp ---------- */
