@@ -655,7 +655,7 @@
     const tools = doc.qs.length ? `<div class="tools">
         <div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div>
         <div class="pbar"><span id="pbarFill"></span></div>
-        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
+        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const DB = /\\dangbt\s*\{([^{}]*)\}/g;
     const DENV = /\\begin\{dang\}[ \t]*\n?[ \t]*(?:\{([^{}]*)\}|([^\n\\$%{}]{2,90}?)[ \t]*\n)/g;
@@ -719,11 +719,39 @@
     let ans = "";
     if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
-    else if (q.type === "TLN") ans = `<div class="short"><input inputmode="decimal" autocomplete="off" placeholder="Nhập đáp số"></div>`;
+    else if (q.type === "TLN") ans = `<div class="short"><input class="tlnReal" inputmode="decimal" autocomplete="off" tabindex="-1"><div class="tln4" role="group" aria-label="Điền đáp số, mỗi ô một kí tự (dấu âm và dấu phẩy cũng chiếm một ô)">${Array.from({ length: Math.min(8, Math.max(4, String(q.answer ?? "").replace(/[{}$\\\s]/g, "").length)) }, (_, i) => `<input class="tb" maxlength="1" inputmode="decimal" autocomplete="off" aria-label="Ô ${i + 1}">`).join("")}</div></div>`;
     const actions = mode === "practice" ? `<div class="qa">${q.type !== "TL" ? '<button type="button" class="btn sm primary check" disabled>Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? `<button type="button" class="btn sm sol"${q.type !== "TL" ? ' disabled title="Chọn đáp án và bấm Kiểm tra trước"' : ""}>Xem lời giải</button>` : ""}<button type="button" class="btn sm mark" title="Đánh dấu để ôn lại">🔖 Đánh dấu ôn lại</button><span class="res"></span></div>` : "";
     return `<article class="q${q.cl ? " inCluster" : ""}" data-type="${q.type}" data-no="${q.no}" data-key="${esc(key)}">${head}<div class="stem">${rich(q.stem, f, ctx)}</div>${ans}${actions}<div class="solution" hidden></div></article>`;
   }
   const num = s => { const t = String(s).replace(/\s/g, "").replace(/,/g, ".").replace(/[^\d.\-+eE]/g, ""); const v = parseFloat(t); return isFinite(v) ? v : null; };
+  // Ô đáp số kiểu phiếu trả lời: mỗi kí tự một ô (số, dấu âm, dấu phẩy); input.tlnReal giữ giá trị ghép để phần còn lại dùng như cũ.
+  function tlnPaint(real) {
+    const boxes = real.parentElement?.querySelectorAll(".tln4 .tb"); if (!boxes) return;
+    const ch = [...String(real.value)]; boxes.forEach((b, i) => { b.value = ch[i] || ""; });
+  }
+  (() => {
+    const boxesOf = b => [...b.parentElement.querySelectorAll(".tb")];
+    const sync = b => { const real = b.closest(".short").querySelector(".tlnReal"); real.value = boxesOf(b).map(x => x.value).join(""); real.dispatchEvent(new Event("input", { bubbles: true })); };
+    document.addEventListener("input", e => {
+      const b = e.target; if (!b.classList?.contains("tb")) return;
+      let c = b.value.slice(-1).replace(".", ","); if (c === "–" || c === "−") c = "-";
+      if (!/^[0-9,\-]$/.test(c)) c = ""; b.value = c; sync(b);
+      if (c) boxesOf(b)[boxesOf(b).indexOf(b) + 1]?.focus();
+    });
+    document.addEventListener("keydown", e => {
+      const b = e.target; if (!b.classList?.contains("tb")) return;
+      const all = boxesOf(b), i = all.indexOf(b);
+      if (e.key === "Backspace" && !b.value && i > 0) { e.preventDefault(); all[i - 1].value = ""; all[i - 1].focus(); sync(b); }
+      else if (e.key === "ArrowLeft" && i > 0) { e.preventDefault(); all[i - 1].focus(); }
+      else if (e.key === "ArrowRight" && i < all.length - 1) { e.preventDefault(); all[i + 1].focus(); }
+      else if (e.key === "Enter") { e.preventDefault(); const c = b.closest(".q")?.querySelector(".check"); if (c && !c.disabled) c.click(); }
+    });
+    document.addEventListener("paste", e => {
+      const b = e.target; if (!b.classList?.contains("tb")) return;
+      e.preventDefault(); const t = (e.clipboardData?.getData("text") || "").replace(/\./g, ",").replace(/[^0-9,\-]/g, "");
+      const all = boxesOf(b); all.forEach((x, i) => { x.value = t[i] || ""; }); sync(b); all[Math.min(t.length, all.length - 1)].focus();
+    });
+  })();
   function tlnOk(input, answer) {
     if (answer == null) return null;
     const a = num(answer), b = num(input);
@@ -1043,7 +1071,7 @@
         const inp = card.querySelector("input");
         inp.oninput = () => ready(inp.value.trim() !== "");
         check = (v = inp.value.trim()) => {
-          if (!v) return; inp.value = v;
+          if (!v) return; inp.value = v; tlnPaint(inp);
           const ok = tlnOk(v, q.answer);
           if (ok == null) say(false, "Câu này chưa có đáp số."); else { inp.classList.add(ok ? "good" : "badi"); say(ok, ok ? "Chính xác!" : "Chưa đúng."); }
           lock(); return v;
@@ -1070,6 +1098,37 @@
       paint();
     }
     syncMarks();
+    // Tổng kết: thống kê theo phần, mức độ, dạng; làm lại câu sai; xem câu cần ôn
+    const verdict = (q, v) => {
+      if (v == null) return null;
+      if (q.type === "TN") return q.answer == null ? "na" : +v === q.answer;
+      if (q.type === "DS") return !q.answer || q.answer.length !== 4 ? "na" : v.filter((x, i) => (x === "1") === q.answer[i]).length === 4;
+      if (q.type === "TLN") { const ok = tlnOk(v, q.answer); return ok == null ? "na" : !!ok; }
+      return null;
+    };
+    const summary = $("#summaryBtn");
+    if (summary) summary.onclick = () => {
+      const ans = store.get(KEY, {}), qs = doc.qs.filter(q => q.type !== "TL");
+      const rows = qs.map(q => ({ q, r: verdict(q, ans[q.no]) }));
+      const cnt = a => ({ n: a.length, done: a.filter(x => x.r !== null).length, ok: a.filter(x => x.r === true).length, bad: a.filter(x => x.r === false).length });
+      const T = cnt(rows), rem = T.n - T.done, wrong = rows.filter(x => x.r === false), marked = marks.size;
+      const tbl = (head, groups) => `<table class="sumT"><tr><th>${head}</th><th>Đã làm</th><th>Đúng</th><th>Cần ôn</th></tr>${groups.map(([name, a]) => { const c = cnt(a); return `<tr><td>${name}</td><td>${c.done}/${c.n}</td><td>${c.ok}</td><td>${c.bad}</td></tr>`; }).join("")}</table>`;
+      const types = [...new Set(qs.map(q => q.type))], lvs = ["NB", "TH", "VD", "VDC"].filter(l => qs.some(q => q.level === l));
+      const dangs = [...new Set(qs.map(q => q.dang || "").filter(Boolean))];
+      const d = document.createElement("dialog"); d.className = "examDlg sumDlg";
+      d.innerHTML = `<form method="dialog"><h3>📊 Tổng kết luyện tập</h3>
+        <p class="sumLine">${T.done === 0 ? "Em chưa kiểm tra câu nào." : `Em đã làm <b>${T.done}/${T.n}</b> câu, đúng <b>${T.ok}</b>, cần ôn <b>${T.bad}</b>${rem ? `, còn <b>${rem}</b> câu chưa làm` : ""}.`}</p>
+        <div class="sumCards"><div><b>${T.done}/${T.n}</b><span>Đã làm</span></div><div class="g"><b>${T.ok}</b><span>Đúng</span></div><div class="r"><b>${T.bad}</b><span>Cần làm lại</span></div><div><b>${rem}</b><span>Chưa làm</span></div></div>
+        <h4>Theo loại câu</h4>${tbl("Loại câu", types.map(t => [TYPE_NAME[t], rows.filter(x => x.q.type === t)]))}
+        ${lvs.length ? `<h4>Theo mức độ</h4>${tbl("Mức độ", lvs.map(l => [LEVEL_NAME[l], rows.filter(x => x.q.level === l)]))}` : ""}
+        ${dangs.length >= 2 ? `<h4>Theo dạng</h4>${tbl("Dạng", dangs.map(g => [esc(g), rows.filter(x => x.q.dang === g)]))}` : ""}
+        <p class="muted sm">Đ/S chỉ tính đúng khi đúng đủ 4 ý. Tiến độ lưu trên trình duyệt này; mở lại bài sẽ làm tiếp được.</p>
+        <div class="row end wrap"><button value="cancel" class="btn">Đóng</button><button type="button" class="btn" id="sumMark" ${marked ? "" : "disabled"}>🔖 Xem câu cần ôn (${marked})</button><button type="button" class="btn" id="sumRedo" ${wrong.length ? "" : "disabled"}>↻ Làm lại câu sai (${wrong.length})</button><button type="button" class="btn" id="sumClear" ${T.done ? "" : "disabled"}>🗑 Xóa tiến độ</button></div></form>`;
+      document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+      d.querySelector("#sumMark").onclick = () => { d.close(); view().querySelector('.filters .chip[data-t="mark"]')?.click(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      d.querySelector("#sumRedo").onclick = () => { const cur = store.get(KEY, {}); wrong.forEach(x => delete cur[x.q.no]); store.set(KEY, cur); d.close(); toast("Đã mở lại " + wrong.length + " câu sai để làm lại."); route(); };
+      d.querySelector("#sumClear").onclick = () => { if (confirm("Xóa toàn bộ tiến độ luyện tập của đề này?")) { store.del(KEY); store.del("lhm-mix-" + f.id); d.close(); route(); } };
+    };
     const reset = $("#resetPractice");
     if (reset) reset.onclick = () => { if (confirm("Làm lại bài: xóa các câu đã kiểm tra để làm lại từ đầu (đề sẽ được xáo lại)?")) { store.del(KEY); store.del("lhm-mix-" + f.id); route(); } };
     updateProgress();
@@ -1248,7 +1307,7 @@
         if (t === "TN") c.querySelectorAll(".opt").forEach(b => { if (v === +b.dataset.i) b.classList.add("picked"); b.onclick = () => { c.querySelectorAll(".opt").forEach(x => x.classList.toggle("picked", x === b)); save(); }; });
         if (t === "DS") c.querySelectorAll(".tfrow").forEach((r, i) => { if (v && v[i] != null) { r.dataset.v = v[i]; r.querySelector(`[data-v="${v[i]}"]`)?.classList.add("on"); }
           r.querySelectorAll("button").forEach(b => b.onclick = () => { r.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); r.dataset.v = b.dataset.v; save(); }); });
-        if (t === "TLN") { const inp = c.querySelector("input"); inp.value = v || ""; inp.oninput = save; }
+        if (t === "TLN") { const inp = c.querySelector("input"); inp.value = v || ""; tlnPaint(inp); inp.oninput = save; }
         if (t === "TL") { c.querySelector(".stem").insertAdjacentHTML("afterend", '<textarea class="tlAns" rows="4" placeholder="Ghi tóm tắt bài làm (không chấm tự động)"></textarea>'); const ta = c.querySelector("textarea"); ta.value = v || ""; ta.oninput = save; }
       }
       const tick = () => {
