@@ -552,3 +552,8 @@ body.focusOn{overflow:hidden}body.focusOn .examBar,body.focusOn .top{visibility:
 .dProt .pSize{position:absolute;width:20px;height:20px;border-radius:50%;background:#3a7bd5;border:2px solid #fff;pointer-events:auto;cursor:ns-resize;touch-action:none}
 .dProt .pBase{position:absolute;height:18px;pointer-events:auto;cursor:crosshair;touch-action:none}
 .dProt .pCen{position:absolute;width:28px;height:28px;border-radius:50%;pointer-events:auto;cursor:crosshair;touch-action:none;box-shadow:0 0 0 2px #c0392b66}
+.dProt .pLock{position:absolute;font-style:normal;font-size:16px;line-height:24px;width:28px;height:28px;text-align:center;pointer-events:auto;cursor:pointer;background:#fff;border:2px solid #3a7bd5;border-radius:50%}
+.dProt.locked .pMove,.dProt.locked .pRot,.dProt.locked .pSize{display:none}
+.dRuler .rPin{position:absolute;left:14px;top:24px;width:24px;height:24px;line-height:20px;text-align:center;font-style:normal;font-size:13px;border-radius:50%;background:#fff;border:2px solid #c9a227;pointer-events:auto;cursor:pointer;z-index:2}
+.dRuler.pinned .rPin{background:#c9a227}.dRuler.pinned .rRot{display:none}.dRuler.pinned .zMid{cursor:grab}
+.dAng{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:9;background:#12355b;color:#fff;font-weight:700;font-size:15px;padding:5px 14px;border-radius:999px;pointer-events:none}
