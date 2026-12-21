@@ -145,7 +145,7 @@
 
   /* ---------- chữ LaTeX -> HTML ---------- */
   const BOXES = { kienthuc: "Kiến thức", phuongphap: "Phương pháp", vidumau: "Ví dụ mẫu", emcobiet: "Em có biết",
-    emdahoc: "Em đã học", emcothe: "Em có thể", hoatdong: "Hoạt động", dang: "Dạng", vd: "Ví dụ", chuy: "Chú ý" };
+    emdahoc: "Em đã học", emcothe: "Em có thể", hoatdong: "Hoạt động", dang: "Dạng", vd: "Ví dụ", chuy: "Chú ý", sanpham: "Sản phẩm dự kiến" };
   const MATH_ENVS = { "equation": 0, "equation*": 0, "align": 1, "align*": 1, "aligned": 1, "eqnarray": 2, "eqnarray*": 2,
     "gather": 0, "gather*": 0, "gathered": 0, "multline*": 0, "cases": 3, "array": 3, "matrix": 3, "pmatrix": 3 };
   const IGNORE = new Set(("centering noindent medskip smallskip bigskip newpage clearpage pagebreak hfill vfill hrule " +
@@ -222,7 +222,7 @@
             i = p; continue;
           }
           let title = BOXES[env]; const a = env === "hoatdong" ? group(s, p) : null; if (a) p = a[1];
-          const ic = { phuongphap: "💡 ", kienthuc: "📘 ", vidumau: "✍️ ", vd: "✍️ ", chuy: "⚠️ ", emcobiet: "🌟 " }[env] || "";
+          const ic = { phuongphap: "💡 ", kienthuc: "📘 ", vidumau: "✍️ ", vd: "✍️ ", chuy: "⚠️ ", emcobiet: "🌟 ", sanpham: "🎯 " }[env] || "";
           out += `<div class="box-h b-${env === "phuongphap" ? "pp" : env}">${ic}${esc(title)}${a && a[0].trim() ? ": " + inline(a[0], ctx) : ""}</div>`; i = p; continue;
         }
         const [e, after] = findEnd(s, p, env);
@@ -251,6 +251,8 @@
         if (g) { const url = ctx.resolveImg ? ctx.resolveImg(g[0].trim()) : g[0].trim();
           const w = o && /width\s*=\s*([\d.]+)\s*\\(linewidth|textwidth)/.exec(o[0]);
           const wc = !w && o && /width\s*=\s*([\d.]+)\s*(cm|mm)/.exec(o[0]);
+          const he = o && /height\s*=\s*([\d.]+)\s*em/.exec(o[0]);
+          if (he) { out += url ? `<img class="ieq" loading="lazy" src="${esc(url)}" alt="" style="height:${(+he[1]).toFixed(2)}em">` : `<span class="missing">[thiếu hình]</span>`; i = g ? g[1] : p; continue; }
           const st = w ? ` style="width:${Math.min(100, Math.round(+w[1] * 100))}%"` : wc ? ` style="width:${(+wc[1] * (wc[2] === "mm" ? 0.125 : 1.25)).toFixed(2)}cm;max-width:100%"` : "";
           out += url ? `<img class="fig" loading="lazy" src="${esc(url)}" alt=""${st}>` : `<span class="missing">[thiếu hình]</span>`; }
         i = g ? g[1] : p; continue;
