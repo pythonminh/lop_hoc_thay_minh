@@ -715,7 +715,7 @@
   /* ---------- câu hỏi ---------- */
   const LETTERS = "ABCD", SUBS = "abcd";
   function questionHTML(q, f, ctx, mode, key = "") {
-    const head = `<div class="qh"><span class="qno">Câu ${q.dno || q.no}</span>${q.cl ? '<span class="qcl" title="Dùng thông tin chung ở trên">📎 Đề chùm</span>' : ""}<span class="qtype t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="qlv lv-${q.level}"><i>${"●".repeat(LEVEL_DOTS[q.level] || 1)}${"○".repeat(4 - (LEVEL_DOTS[q.level] || 1))}</i>${LEVEL_NAME[q.level] || q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}<button type="button" class="btn sm draftBtn" title="Bảng vẽ nháp và ghi chú cho câu này">🖊 Nháp</button>${mode === "practice" && isAdmin() && q.span ? '<button type="button" class="btn sm qedit" title="Sửa câu này (ADMIN)">✏️ Sửa</button>' : ""}</div>`;
+    const head = `<div class="qh"><span class="qno">Câu ${q.dno || q.no}</span>${q.cl ? '<span class="qcl" title="Dùng thông tin chung ở trên">📎 Đề chùm</span>' : ""}<span class="qtype t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="qlv lv-${q.level}"><i>${"●".repeat(LEVEL_DOTS[q.level] || 1)}${"○".repeat(4 - (LEVEL_DOTS[q.level] || 1))}</i>${LEVEL_NAME[q.level] || q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}<button type="button" class="btn sm draftBtn" title="Bảng vẽ nháp và ghi chú cho câu này">🖊 Nháp</button><button type="button" class="btn sm recQ" title="Chỉ quay/ghi âm riêng câu này (đề + bảng nháp)">⏺ Ghi câu này</button>${mode === "practice" && isAdmin() && q.span ? '<button type="button" class="btn sm qedit" title="Sửa câu này (ADMIN)">✏️ Sửa</button>' : ""}</div>`;
     let ans = "";
     if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
@@ -839,7 +839,7 @@
       if (qs.length !== 1) { prev.innerHTML = `<p class="err sm">Cần đúng một câu \\begin{ex}…\\end{ex} hoặc \\begin{bt}…\\end{bt} (đang có ${qs.length}).</p>`; return; }
       const pq = { ...qs[0], no: q.no }, ctx = { tikz: [] };
       prev.innerHTML = questionHTML(pq, f, ctx, "review");
-      const c = prev.querySelector(".q"); c.querySelectorAll("button:not(.draftBtn)").forEach(b => b.disabled = true);
+      const c = prev.querySelector(".q"); c.querySelectorAll("button:not(.draftBtn):not(.recQ)").forEach(b => b.disabled = true);
       showSolution(c, pq, f); typeset(prev); drawFigures(prev, ctx);
     };
     let pt = null; ta.oninput = () => { clearTimeout(pt); pt = setTimeout(preview, 600); };
@@ -1179,31 +1179,45 @@
   /* ================= quay màn hình / ghi âm (lưu trên máy, không tải lên mạng) ================= */
   let REC = null;
   const fmtT = sec => String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
-  function openRecorder() {
+  function openRecorder(card) {
     if (REC) { toast("Đang ghi: bấm ⏹ Dừng ở góc trái phía dưới."); return; }
     if (!window.MediaRecorder) { toast("Trình duyệt này chưa hỗ trợ ghi hình. Hãy dùng Chrome hoặc Edge."); return; }
     const canScreen = !!navigator.mediaDevices?.getDisplayMedia, canMic = !!navigator.mediaDevices?.getUserMedia;
     const d = document.createElement("dialog"); d.className = "examDlg";
-    d.innerHTML = `<form method="dialog"><h3>⏺ Ghi hình / ghi âm</h3>
+    d.innerHTML = `<form method="dialog"><h3>${card ? "⏺ Ghi riêng câu này" : "⏺ Ghi hình / ghi âm"}</h3>
       <label class="chk"><input type="checkbox" name="screen" ${canScreen ? "checked" : "disabled"}> Quay màn hình${canScreen ? "" : " (thiết bị này không hỗ trợ)"}</label>
       <label class="chk"><input type="checkbox" name="mic" ${canMic ? "checked" : "disabled"}> Ghi âm micro (giọng giảng/giọng em)</label>
-      <label class="chk"><input type="checkbox" name="sys"> Kèm âm thanh của máy/tab <small class="muted">(chỉ Chrome/Edge, chọn "Chia sẻ âm thanh")</small></label>
-      <p class="muted sm">Khi trình duyệt hỏi, chọn <b>Toàn bộ màn hình</b> hoặc tab này. Bản ghi được lưu ngay trên máy bạn và <b>không tải lên mạng</b>. Ghi lâu sẽ nặng vì file lưu trong bộ nhớ đến khi bấm Dừng.</p>
+      <label class="chk" ${card ? "hidden" : ""}><input type="checkbox" name="sys"> Kèm âm thanh của máy/tab <small class="muted">(chỉ Chrome/Edge, chọn "Chia sẻ âm thanh")</small></label>
+      <p class="muted sm">${card ? "Chỉ quay <b>khung câu hỏi này</b> (đề + bảng nháp + lời giải nếu mở), không lấy câu khác. Khi trình duyệt hỏi, chọn thẻ <b>Tab này</b>. Chỉ Chrome/Edge trên máy tính; cuộn để câu nằm trọn trong màn hình." : "Khi trình duyệt hỏi, chọn <b>Toàn bộ màn hình</b> hoặc tab này."} Bản ghi được lưu ngay trên máy bạn và <b>không tải lên mạng</b>. Ghi lâu sẽ nặng vì file lưu trong bộ nhớ đến khi bấm Dừng.</p>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">Bắt đầu ghi</button></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
     d.addEventListener("submit", e => {
       if (e.submitter?.value !== "ok") return; e.preventDefault();
       const fd = new FormData(d.querySelector("form")); d.close();
-      startRec({ screen: !!fd.get("screen"), mic: !!fd.get("mic"), sys: !!fd.get("sys") });
+      startRec({ screen: !!fd.get("screen"), mic: !!fd.get("mic"), sys: !!fd.get("sys"), card });
     });
   }
   async function startRec(o) {
     if (!o.screen && !o.mic) { toast("Hãy chọn quay màn hình hoặc ghi âm."); return; }
-    const all = []; let vs = null, mic = null;
+    const all = []; let vs = null, mic = null, cropObs = null;
+    if (o.card && o.screen && !(window.CropTarget && window.CropTarget.fromElement && window.MediaStreamTrack && MediaStreamTrack.prototype.cropTo)) { toast("Trình duyệt này không quay riêng 1 câu được (cần Chrome/Edge trên máy tính). Bạn vẫn có thể ghi âm riêng."); return; }
     try {
-      if (o.screen) { vs = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 }, audio: !!o.sys }); all.push(...vs.getTracks()); }
+      if (o.screen) {
+        const opt = { video: { frameRate: 15 }, audio: !!o.sys };
+        if (o.card) { opt.preferCurrentTab = true; opt.selfBrowserSurface = "include"; opt.audio = false; try { o.card.scrollIntoView({ block: "start" }); } catch {} }
+        vs = await navigator.mediaDevices.getDisplayMedia(opt); all.push(...vs.getTracks());
+        if (o.card) {
+          const vt = vs.getVideoTracks()[0];
+          if (!vt.cropTo) throw Object.assign(new Error("Hãy chọn thẻ \"Tab này\" (không chọn cả màn hình/cửa sổ) để quay riêng 1 câu."), { name: "CropErr" });
+          const aim = () => (o.card.querySelector(".draft.big") || o.card);
+          let cur = null; const crop = async () => { const el = aim(); if (el === cur) return; cur = el; await vt.cropTo(await CropTarget.fromElement(el)); };
+          try { await crop(); } catch { throw Object.assign(new Error("Hãy chọn thẻ \"Tab này\" (không chọn cả màn hình/cửa sổ) để quay riêng 1 câu."), { name: "CropErr" }); }
+          // nháp phóng to toàn màn hình → tự cắt theo bảng nháp; thu nhỏ → cắt lại theo câu
+          cropObs = new MutationObserver(() => { crop().catch(() => {}); }); cropObs.observe(o.card, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true });
+        }
+      }
       if (o.mic) { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); all.push(...mic.getTracks()); }
-    } catch (e) { all.forEach(t => t.stop()); toast(e.name === "NotAllowedError" ? "Chưa bắt đầu: bạn chưa cho phép." : "Không bắt đầu được: " + e.message); return; }
+    } catch (e) { all.forEach(t => t.stop()); cropObs?.disconnect(); toast(e.name === "NotAllowedError" ? "Chưa bắt đầu: bạn chưa cho phép." : "Không bắt đầu được: " + e.message); return; }
     const sys = vs ? vs.getAudioTracks() : [], mt = mic ? mic.getAudioTracks() : []; let ctx = null, audio = null;
     if (sys.length && mt.length) {
       try { ctx = new (window.AudioContext || window.webkitAudioContext)(); const dest = ctx.createMediaStreamDestination();
@@ -1229,7 +1243,8 @@
     const warn = e => { e.preventDefault(); e.returnValue = ""; };
     window.addEventListener("beforeunload", warn);
     pill.querySelector("button").onclick = stop;
-    vs?.getVideoTracks()[0]?.addEventListener("ended", stop); // người dùng bấm "Ngừng chia sẻ" của trình duyệt
+    vs?.getVideoTracks()[0]?.addEventListener("ended", stop);
+    if (o.card) { const watch = setInterval(() => { if (!o.card.isConnected) { clearInterval(watch); stop(); toast("Câu hỏi đã đổi/đóng nên dừng ghi."); } }, 700); rec.addEventListener("stop", () => { clearInterval(watch); cropObs?.disconnect(); }); } // người dùng bấm "Ngừng chia sẻ" của trình duyệt
     REC = { rec, stop }; rec.start(1000); toast(hasV ? "Bắt đầu quay màn hình." : "Bắt đầu ghi âm.");
   }
   function showRecResult(blob, hasV) {
@@ -1244,7 +1259,7 @@
     document.body.append(d); d.showModal(); d.addEventListener("close", () => { setTimeout(() => URL.revokeObjectURL(url), 60e3); d.remove(); });
     d.querySelector("a").addEventListener("click", () => toast("Đang tải về…"));
   }
-  document.addEventListener("click", e => { if (e.target.closest?.("[data-rec]")) openRecorder(); });
+  document.addEventListener("click", e => { const q = e.target.closest?.(".recQ"); if (q) { e.preventDefault(); openRecorder(q.closest(".q")); return; } if (e.target.closest?.("[data-rec]")) openRecorder(); });
 
   function examDialog(f, doc, assign) {
     const d = document.createElement("dialog"); d.className = "examDlg";
@@ -1466,7 +1481,7 @@
         const c = cards[i];
         if (r.t === "TN" && r.v != null) c.querySelectorAll(".opt")[r.v]?.classList.add("picked", r.ok ? "right" : "wrong");
         if (r.t === "DS") c.querySelectorAll(".tfrow").forEach((row, j) => { const x = (r.v || [])[j]; if (x != null) row.querySelector(`[data-v="${x}"]`)?.classList.add("on"); });
-        c.querySelectorAll("button:not(.draftBtn)").forEach(b => b.disabled = true);
+        c.querySelectorAll("button:not(.draftBtn):not(.recQ)").forEach(b => b.disabled = true);
         if (show) { if (cfg.r === "p" && !seeKey()) S.forceKey = true; showSolution(c, r.q, f); S.forceKey = false; }
       });
       // bấm số câu trong bảng: cuộn tới câu đó (không đổi địa chỉ trang)
