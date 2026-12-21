@@ -452,3 +452,23 @@ body.splitOn{overflow:hidden}body.splitOn .examBar,body.splitOn .top{visibility:
 .short .tln4 input.tb:focus{outline:2px solid #1b5fb4;outline-offset:1px}
 .short input.good~.tln4 input.tb{border-color:var(--green);background:var(--greenBg)}
 .short input.badi~.tln4 input.tb{border-color:var(--red);background:var(--redBg)}
+/* tổng kết luyện tập */
+dialog.sumDlg{max-width:min(94vw,560px)}
+.sumLine{margin:0;font-size:15px}
+.sumCards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sumCards div{border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.sumCards b{font-size:20px;color:#1b5fb4}.sumCards .g b{color:#16825d}.sumCards .r b{color:#c0392b}
+.sumCards span{font-size:12px;color:#667}
+dialog.sumDlg h4{margin:4px 0 0;color:#1b5fb4;font-size:15px}
+.sumT{border-collapse:collapse;width:100%;font-size:14px}
+.sumT th,.sumT td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.sumT th:not(:first-child),.sumT td:not(:first-child){text-align:center;width:72px}
+.sumT th{background:#eef5fc}
+/* chọn câu theo cấu trúc / ma trận */
+.pickBox{border:1px dashed var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;overflow-x:auto}
+.pickBox[hidden]{display:none}
+.pickT{border-collapse:collapse;width:100%;font-size:14px}
+.pickT th,.pickT td{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.pickT td small{color:#667;margin-left:2px}
+dialog .pickT input.pk{width:64px;padding:6px 8px;font-size:15px}
+dialog.examDlg{max-width:min(94vw,640px)}
