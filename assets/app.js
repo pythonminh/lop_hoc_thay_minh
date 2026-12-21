@@ -452,37 +452,72 @@
     if (window.ResizeObserver) new ResizeObserver(() => applyV()).observe(pane);
     /* ===== chèn hình vào bảng vẽ: chọn file / dán Ctrl+V / kéo thả; kéo để dời, kéo góc để đổi cỡ, ✓ để đặt ===== */
     let ov = null;
-    const endImg = () => { if (ov) { URL.revokeObjectURL(ov.url); ov.el.remove(); ov = null; } };
+    const endImg = () => { if (ov) { ov.el.remove(); ov = null; } };
     const addImg = file => {
       if (!file || !/^image\//.test(file.type)) { toast("Chỉ chèn được file hình (PNG, JPG…)."); return; }
       endImg(); fit();
       const url = URL.createObjectURL(file), im = new Image();
       im.onerror = () => { URL.revokeObjectURL(url); toast("Không đọc được hình này."); };
       im.onload = () => {
-        const W = cv.clientWidth, H = cv.clientHeight, k = Math.min(1, W * .6 / im.naturalWidth, H * .7 / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+        URL.revokeObjectURL(url);
+        // ảnh gốc đưa vào canvas nguồn (giảm còn tối đa 2000px) để xoay 90° / cắt trực tiếp trên điểm ảnh
+        const kk = Math.min(1, 2000 / Math.max(im.naturalWidth, im.naturalHeight));
+        let src = document.createElement("canvas"); src.width = Math.round(im.naturalWidth * kk); src.height = Math.round(im.naturalHeight * kk); src.getContext("2d").drawImage(im, 0, 0, src.width, src.height);
+        const W = cv.clientWidth, H = cv.clientHeight, k = Math.min(1, W * .6 / src.width, H * .7 / src.height), w = src.width * k, h = src.height * k;
         const vx = (pane.clientWidth / 2 - ZV.x) / ZV.s, vy = (pane.clientHeight / 2 - ZV.y) / ZV.s;
-        const st = { x: Math.max(0, Math.min(W - w, vx - w / 2)), y: Math.max(0, Math.min(H - h, vy - h / 2)), w, h };
+        const st = { x: Math.max(0, Math.min(W - w, vx - w / 2)), y: Math.max(0, Math.min(H - h, vy - h / 2)), w, h, a: 0 };
         const el = document.createElement("div"); el.className = "dImg";
-        el.innerHTML = `<img alt="" draggable="false" src="${url}"><i class="dImgH" title="Kéo để đổi cỡ"></i><div class="dImgBar"><button type="button" data-o="ok" class="btn sm primary">✓ Đặt hình</button><button type="button" data-o="no" class="btn sm">✕ Bỏ</button></div>`;
-        const put = () => { el.style.cssText = `left:${st.x}px;top:${st.y}px;width:${st.w}px;height:${st.h}px`; }; put();
-        vw.append(el); ov = { el, url };
+        el.innerHTML = `<div class="dImgRot"><i class="dImgA" title="Kéo để xoay"></i><i class="dImgH" title="Kéo để phóng to/thu nhỏ"></i><div class="dCrop" hidden></div></div>
+          <div class="dImgBar"><button type="button" data-o="rl" class="btn sm" title="Xoay trái 90°">↺</button><button type="button" data-o="rr" class="btn sm" title="Xoay phải 90°">↻</button><button type="button" data-o="zo" class="btn sm" title="Thu nhỏ hình">➖</button><button type="button" data-o="zi" class="btn sm" title="Phóng to hình">➕</button><button type="button" data-o="crop" class="btn sm" title="Cắt hình">✂ Cắt</button><button type="button" data-o="ok" class="btn sm primary">✓ Đặt hình</button><button type="button" data-o="no" class="btn sm">✕ Bỏ</button></div>`;
+        const rot = el.querySelector(".dImgRot"), crop = el.querySelector(".dCrop"); src.className = "dImgC"; rot.prepend(src);
+        let cropOn = false, cr = null;
+        const put = () => { el.style.cssText = `left:${st.x}px;top:${st.y}px;width:${st.w}px;height:${st.h}px`; rot.style.transform = `rotate(${st.a}rad)`; };
+        const setCanvas = c => { src.replaceWith(c); c.className = "dImgC"; src = c; };
+        put(); vw.append(el); ov = { el };
+        const P = e => { const r = pane.getBoundingClientRect(); return { x: (e.clientX - r.left - ZV.x) / ZV.s, y: (e.clientY - r.top - ZV.y) / ZV.s }; };
+        const scaleBy = f => { const cx = st.x + st.w / 2, cy = st.y + st.h / 2; st.w = Math.max(30, st.w * f); st.h = Math.max(30, st.h * f); st.x = cx - st.w / 2; st.y = cy - st.h / 2; put(); };
+        const rot90 = dir => {
+          const c = document.createElement("canvas"); c.width = src.height; c.height = src.width; const g = c.getContext("2d");
+          g.translate(c.width / 2, c.height / 2); g.rotate(dir * Math.PI / 2); g.drawImage(src, -src.width / 2, -src.height / 2);
+          const cx = st.x + st.w / 2, cy = st.y + st.h / 2; [st.w, st.h] = [st.h, st.w]; st.x = cx - st.w / 2; st.y = cy - st.h / 2; setCanvas(c); put();
+        };
+        const setCrop = on => {
+          cropOn = on; cr = null; crop.hidden = !on; crop.style.cssText = ""; el.classList.toggle("cropping", on);
+          const b = el.querySelector('[data-o="crop"]'); b.textContent = on ? "✂ Áp dụng cắt" : "✂ Cắt";
+          if (on) { st.a = 0; put(); toast("Kéo trên hình để chọn vùng giữ lại, rồi bấm Áp dụng cắt."); }
+        };
         let g = null;
         el.addEventListener("pointerdown", e => {
           if (e.target.closest(".dImgBar")) return; e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId);
-          g = { m: e.target.classList.contains("dImgH") ? "r" : "m", sx: e.clientX, sy: e.clientY, x: st.x, y: st.y, w: st.w, h: st.h };
+          const p = P(e), cx = st.x + st.w / 2, cy = st.y + st.h / 2;
+          if (cropOn) { const lx = Math.max(0, Math.min(st.w, p.x - st.x)), ly = Math.max(0, Math.min(st.h, p.y - st.y)); g = { m: "c", x0: lx, y0: ly }; cr = { x: lx, y: ly, w: 0, h: 0 }; return; }
+          const t = e.target;
+          g = t.classList.contains("dImgH") ? { m: "r", d0: Math.hypot(p.x - cx, p.y - cy) || 1, w: st.w, h: st.h } : t.classList.contains("dImgA") ? { m: "a" } : { m: "m", px: p.x, py: p.y, x: st.x, y: st.y };
         });
         el.addEventListener("pointermove", e => {
-          if (!g) return; const dx = (e.clientX - g.sx) / ZV.s, dy = (e.clientY - g.sy) / ZV.s;
-          if (g.m === "m") { st.x = g.x + dx; st.y = g.y + dy; }
-          else { const r = g.w / g.h, nw = Math.max(30, g.w + Math.max(dx, dy * r)); st.w = nw; st.h = nw / r; }
+          if (!g) return; const p = P(e), cx = st.x + st.w / 2, cy = st.y + st.h / 2;
+          if (g.m === "m") { st.x = g.x + p.x - g.px; st.y = g.y + p.y - g.py; }
+          else if (g.m === "r") { const f = Math.hypot(p.x - cx, p.y - cy) / g.d0; st.w = Math.max(30, g.w * f); st.h = Math.max(30, g.h * f); st.x = cx - st.w / 2; st.y = cy - st.h / 2; }
+          else if (g.m === "a") { let a = Math.atan2(p.y - cy, p.x - cx) + Math.PI / 2; const q = Math.PI / 2, n = Math.round(a / q); if (Math.abs(a - n * q) < .05) a = n * q; st.a = a; }
+          else if (g.m === "c") { const lx = Math.max(0, Math.min(st.w, p.x - st.x)), ly = Math.max(0, Math.min(st.h, p.y - st.y)); cr = { x: Math.min(g.x0, lx), y: Math.min(g.y0, ly), w: Math.abs(lx - g.x0), h: Math.abs(ly - g.y0) }; crop.style.cssText = `left:${cr.x}px;top:${cr.y}px;width:${cr.w}px;height:${cr.h}px`; return; }
           put();
         });
         el.addEventListener("pointerup", () => { g = null; }); el.addEventListener("pointercancel", () => { g = null; });
+        el.addEventListener("wheel", e => { e.preventDefault(); e.stopPropagation(); scaleBy(e.deltaY < 0 ? 1.1 : 1 / 1.1); }, { passive: false });
         el.addEventListener("click", e => {
-          const b = e.target.closest("[data-o]"); if (!b) return;
-          if (b.dataset.o === "ok") {
+          const b = e.target.closest("[data-o]"); if (!b) return; const o = b.dataset.o;
+          if (o === "rl") return rot90(-1); if (o === "rr") return rot90(1); if (o === "zi") return scaleBy(1.15); if (o === "zo") return scaleBy(1 / 1.15);
+          if (o === "crop") {
+            if (!cropOn) return setCrop(true);
+            if (!cr || cr.w < 8 || cr.h < 8) { toast("Hãy kéo chọn vùng cần giữ lại."); return; }
+            const fx = src.width / st.w, fy = src.height / st.h, c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(cr.w * fx)); c.height = Math.max(1, Math.round(cr.h * fy));
+            c.getContext("2d").drawImage(src, cr.x * fx, cr.y * fy, cr.w * fx, cr.h * fy, 0, 0, c.width, c.height);
+            st.x += cr.x; st.y += cr.y; st.w = cr.w; st.h = cr.h; setCanvas(c); setCrop(false); put(); return;
+          }
+          if (o === "ok") {
             if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height));
-            ctx2.save(); ctx2.globalCompositeOperation = "source-over"; ctx2.drawImage(im, st.x, st.y, st.w, st.h); ctx2.restore(); save();
+            ctx2.save(); ctx2.globalCompositeOperation = "source-over"; ctx2.translate(st.x + st.w / 2, st.y + st.h / 2); ctx2.rotate(st.a); ctx2.drawImage(src, -st.w / 2, -st.h / 2, st.w, st.h); ctx2.restore(); save();
           }
           endImg();
         });
