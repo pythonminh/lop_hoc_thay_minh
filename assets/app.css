@@ -563,8 +563,8 @@ body.studioOn{overflow:hidden}
 body.studioOn::before{content:"";position:fixed;inset:0;z-index:1099;background:radial-gradient(circle at 50% 40%,#1d3456,#0a1422)}
 body.studioOn .top,body.studioOn .examBar{visibility:hidden}
 .q.studio{position:fixed;inset:auto;z-index:1100;margin:0;padding:0;border:0;border-radius:0;background:#fff;overflow:hidden;display:grid;gap:0;box-shadow:0 0 0 1px #0004,0 20px 60px #0008;--sp:.4;--qz:1;--qb:17px}
-.q.studio[data-lay=h]{grid-template-columns:minmax(0,calc(var(--sp)*100%)) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"brand brand" "lq ld" "q d"}
-.q.studio[data-lay=v]{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "lq" "q" "ld" "d";grid-template-rows:auto auto minmax(0,calc(var(--sp)*(100% - 6.6em))) auto minmax(0,1fr)}
+.q.studio[data-lay=h]{grid-template-columns:minmax(0,calc(var(--sp)*100%)) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"brand brand" "q d"}
+.q.studio[data-lay=v]{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "q" "d";grid-template-rows:auto minmax(0,calc(var(--sp)*(100% - 2.6em))) minmax(0,1fr)}
 .q.studio>.stBrand{grid-area:brand;display:flex;align-items:center;justify-content:center;position:relative;min-height:2.4em;padding:.35em 4.6em;background:linear-gradient(#1a3a66,#0f2647);border-bottom:3px solid #f5b301;color:#fff;font-size:var(--bf,18px);white-space:nowrap;letter-spacing:.01em;text-align:center}
 .stBrand b{font-weight:800}.stBrand>span>span{font-weight:800}
 .stBrand .stClock{position:absolute;right:.7em;top:50%;transform:translateY(-50%);font:700 .7em ui-monospace,monospace;font-style:normal;color:#cfe0f5}
@@ -575,7 +575,7 @@ body.studioOn .top,body.studioOn .examBar{visibility:hidden}
 .q.studio>.qTop .qh{font-size:.82em}
 .q.studio>.qTop img.fig{max-width:100%;height:auto}
 .q.studio>.draft{grid-area:d;min-height:0;margin:0;border-radius:0;display:flex;flex-direction:column}
-.q.studio[data-lay=h]>.draft{border-left:2px solid #9fc0e6}.q.studio[data-lay=v]>.stLabD{border-top:2px solid #9fc0e6}
+.q.studio[data-lay=h]>.draft{border-left:2px solid #9fc0e6}.q.studio[data-lay=v]>.draft{border-top:2px solid #9fc0e6}
 .q.studio>.draft .dPane:not([hidden]){flex:1;display:flex;min-height:0}.q.studio>.draft canvas{height:auto;flex:1}.q.studio>.draft textarea{flex:1}
 .q.studio .dWin,.q.studio>.draft .dHint,.q.studio>.solution,.q.studio .qh .btn,.q.studio .qh button{display:none!important}
 .q.studio .dTabs{padding:3px 6px;gap:4px}.q.studio .dTools button,.q.studio .dTabs>button{padding:3px 7px}

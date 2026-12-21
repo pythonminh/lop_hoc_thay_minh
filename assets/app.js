@@ -1610,7 +1610,6 @@
     // các phần cố định của sân khấu
     const mk = (cls, html) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; card.append(d); return d; };
     const brand = mk("stBrand", `<span><b>Lớp học Thầy Minh</b> <span>Zalo 0946111107</span></span><i class="stClock" hidden></i>`);
-    const labQ = mk("stLab stLabQ", "ĐỀ BÀI"), labD = mk("stLab stLabD", "BẢNG GIẢNG – DỰNG HÌNH");
     const div = mk("stDiv", "<i></i>"); div.title = "Kéo để đổi kích thước vùng đề / vùng giảng";
     const camV = document.createElement("video"); camV.className = "stCam"; camV.muted = true; camV.playsInline = true; camV.setAttribute("playsinline", ""); camV.hidden = true; card.append(camV);
     // ---- camera: khung tròn, kéo để dời
@@ -1735,8 +1734,7 @@
       // 3. công cụ đang dùng (thanh công cụ, thanh dựng hình, máy tính bỏ túi)
       for (const [el, im] of UI) { if (!el.isConnected || !el.offsetWidth) continue; const r = R(el, cr, k); if (r.x > W || r.y > H || r.x + r.w < 0 || r.y + r.h < 0) continue; g.drawImage(im, r.x, r.y, r.w, r.h); }
       // 4. nhãn vùng + đường chia
-      label(labQ, cr, k); label(labD, cr, k);
-      g.fillStyle = "#9fc0e6"; if (card.dataset.lay === "h") g.fillRect(br.x - 2 * k, tr.y - (tr.y - R(labQ, cr, k).y), 2 * k, H); else g.fillRect(0, br.y - R(labD, cr, k).h - 2 * k, W, 2 * k);
+      g.fillStyle = "#9fc0e6"; if (card.dataset.lay === "h") g.fillRect(br.x - 2 * k, tr.y, 2 * k, H); else g.fillRect(0, br.y - 2 * k, W, 2 * k);
       // 5. camera (khung tròn, lật gương)
       if (S.cam && camV.videoWidth && !camV.hidden) {
         const c = R(camV, cr, k), vw2 = camV.videoWidth, vh2 = camV.videoHeight, sq = Math.min(vw2, vh2);
@@ -1820,7 +1818,7 @@
       alive = false; clearInterval(S.tick); clearInterval(clock); clearInterval(watchCalc); clearTimeout(hideT); clearTimeout(snapT); clearTimeout(uiT); mo.disconnect(); calcObs.disconnect();
       top.removeEventListener("input", reSnap, true); box.removeEventListener("change", snapUi, true);
       vt?.stop(); micS?.getTracks().forEach(t => t.stop()); camS?.getTracks().forEach(t => t.stop());
-      [camV, brand, labQ, labD, div].forEach(x => x.remove()); bar.remove(); document.querySelector(".stCount")?.remove();
+      [camV, brand, div].forEach(x => x.remove()); bar.remove(); document.querySelector(".stCount")?.remove();
       removeEventListener("resize", size); removeEventListener("orientationchange", onRot); visualViewport?.removeEventListener("resize", size); removeEventListener("beforeunload", warn);
       clearInterval(watch); REC = null;
       items().forEach(x => x.classList.remove("hlStep")); card.classList.remove("studio", "stepping");
