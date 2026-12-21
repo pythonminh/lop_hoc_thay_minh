@@ -1200,7 +1200,7 @@
   async function startRec(o) {
     if (!o.screen && !o.mic) { toast("Hãy chọn quay màn hình hoặc ghi âm."); return; }
     const all = []; let vs = null, mic = null, cropObs = null;
-    if (o.card && o.screen && !(window.CropTarget && window.CropTarget.fromElement && window.MediaStreamTrack && MediaStreamTrack.prototype.cropTo)) { toast("Trình duyệt này không quay riêng 1 câu được (cần Chrome/Edge trên máy tính). Bạn vẫn có thể ghi âm riêng."); return; }
+    if (o.card && o.screen && !(window.CropTarget && window.CropTarget.fromElement)) { toast("Trình duyệt này không quay riêng 1 câu được (cần Chrome/Edge trên máy tính). Bạn vẫn có thể ghi âm riêng."); return; }
     try {
       if (o.screen) {
         const opt = { video: { frameRate: 15 }, audio: !!o.sys };
