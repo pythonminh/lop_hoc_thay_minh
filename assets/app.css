@@ -619,3 +619,17 @@ body.studioOn .top,body.studioOn .examBar{visibility:hidden}
 }
 @media (max-width:420px){.qh .lg2{display:none}.qh .recQ{color:#d8443a}.qh .btn.sm{padding:4px 8px;font-size:14px}}
 @media (max-width:375px){.qh{gap:3px}.qno{padding:3px 7px;font-size:12.5px}.qtype,.qlv{font-size:10.5px;padding:2px 5px}.qh .btn.sm{padding:3px 6px;font-size:13px}}
+
+/* màn hình dọc (iPad/điện thoại) và studio dọc: thanh công cụ nháp 1 hàng, gọn, vuốt ngang để xem thêm */
+@media (orientation:portrait){
+  .draft .dTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;padding:3px 5px}.draft .dTabs::-webkit-scrollbar{display:none}
+  .draft .dTabs>*{flex:none}.draft .dTools{flex-wrap:nowrap;margin-left:6px;gap:3px}
+  .draft .dTabs>button,.draft .dTools button,.draft .dTools select,.draft .dWin button{padding:2px 6px;font-size:12.5px;border-radius:7px;min-height:28px}
+  .draft .dTools select{max-width:76px;padding:2px 3px}
+  .draft .dTools i{width:17px;height:17px}
+  .draft .dTabs .dl{display:none}
+  .draft .zPct{min-width:40px;font-size:11px}
+}
+.q.studio[data-lay=v] .dTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;padding:3px 5px}
+.q.studio[data-lay=v] .dTabs>*{flex:none}.q.studio[data-lay=v] .dTools{flex-wrap:nowrap;margin-left:6px;gap:3px}
+.q.studio[data-lay=v] .dTabs .dl{display:none}
