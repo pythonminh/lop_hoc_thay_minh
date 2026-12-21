@@ -1,0 +1,466 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VIII. Đại số tổ hợp
+% Bài: Bài 24. Hoán vị, chỉnh hợp và tổ hợp
+% Loại: Lý thuyết
+% Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C8B2-Hoanvichinhhoptohop.tex của thầy Minh
+
+\subsection{Hoán vị}
+\begin{kienthuc}
+	Cho tập hợp $A$ có $n$ phần tử $(n \geq 1)$.\\
+	Mỗi cách sắp xếp $n$ phần tử của $A$ theo một thứ tự gọi là một \textbf{\textit{hoán vị}} các phần tử đó (gọi tắt là hoán vị của $A$ hay của $n$ phần tử).\\
+	Kí hiệu $\mathrm{P}_{n}$ là số hoán vị của $n$ phần tử.
+\end{kienthuc}
+Người ta chứng minh được rằng:\\
+
+Số các hoán vị của $n$ phần tử $(n \geq 1)$ bằng
+$$\mathrm{P}_{n}=n(n-1)(n-2) \cdots 2\cdot 1.$$
+
+\begin{chuy}
+	\begin{itemize}
+		\item Ta đưa vào kí hiệu: $n !=n(n-1)(n-2) \cdots 2\cdot 1$ và đọc là $n$ \textit{giai thừa} hoặc \textit{giai thừa của} $n$. Khi đó, $\mathrm{P}_{n}=n !$.
+		\item Quy ước: $0 !=1$. 
+	\end{itemize}
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Bãi đỗ xe ô tô còn lại ba chỗ trống như hình bên dưới. Có ba chiếc ô tô (kí hiệu $A$, $B$, $C$) đang đi vào bãi để đỗ xe.
+	\begin{center}
+		\begin{tikzpicture}[scale=.7, font=\footnotesize, line join=round, line cap=round,>=stealth]
+		\fill[gray!30](-2,-1)rectangle(15,9);
+		\tikzset{car/.pic={
+				\foreach \x in{1,-1}{
+					\fill[xscale=\x,blue,draw=blue,line width=1pt](0,4.1)..controls++(180:1.5) and++(95:2.2)..(-1.75,1.7)..controls++(-140:0.5) and++(-140:0.5)..(-1.68,1.5)..controls++(-95:0.8) and++(95:0.8)..(-1.68,-1.5)--++(-110:0.15)..controls++(-92:1.9) and++(180:2)..(0,-4.1)--cycle;
+					\fill[ball color=black!80,black,xscale=\x](-1.5,1.8)..controls++(-95:0.75) and++(90:1)..(-1.55,-1.6)..controls++(-85:0.5) and++(180:0.1)..(-1.45,-2.35)..controls++(0:0.075) and++(-83:3)..(-1.5,1.8);
+					\fill[out=30,in=150,bend left=1.5cm](-1.42,2.2)to (1.42,2.2)--++(-95:1.3)..controls++(160:1) and++(15:1)..([shift={(-85:1.3)}]-1.42,2.2)--cycle;
+					\fill[out=-20,in=-160,bend right=3mm](-1.15,-1.9)to(1.15,-1.9)--++(-88:1.2)..controls++(-150:1)and++(-30:1)..([shift={(-92:1.2)}]-1.15,-1.9)--cycle;
+					\begin{scope}[xscale=\x]
+					\fill[white,draw=orange,rotate around={45:(-1,3.5)}](-1,3.5)arc(0:360:0.25 and 0.15);
+					\fill[red!80!orange,rotate around={45:(-1,3.5)}](-1.1,3.5)arc(0:360:0.15 and 0.1);
+					\end{scope}
+					\fill[green, rounded corners=0.2mm,draw=green](-0.15,3.9)rectangle(0.15,3.75);
+					\fill[green, rounded corners=1mm,draw=red](-0.55,-3.8)rectangle(0.55,-4);
+					\begin{scope}[xscale=\x,yscale=-1.1]
+					\fill[orange,draw=orange,rotate around={20:(-1,3.5)}](-1,3.5)arc(0:360:0.25 and 0.1);
+					\fill[red!80!orange,rotate around={20:(-1,3.5)}](-1.1,3.5)arc(0:360:0.15 and 0.1);
+					\end{scope}
+				}
+		}}
+		\tikzset{co/.pic={
+				\fill[green,rounded corners=2mm,draw=brown, line width=5pt](0,0)rectangle(10,1);
+		}}
+		\path(0,0)pic{co}(0,7)pic{co};
+		\draw[white,line width =3pt](0,6.8)--(10,6.8);
+		\foreach \i in{0,...,5}{
+			\draw[white,line width =3pt](2*\i,6.8)--++(-60:2);
+			\draw[white,line width =3pt](2*\i,1.2)--++(60:2);
+			\draw[white,line width =3pt](0,1.2)--++(0:10);
+		}
+		\foreach \i [count=\j]in{0,...,4}
+		\path(2*\i,6.8)++(1,-0.5)node{\j};
+		\path(1,1.2)++(0,0.5)node{3};
+		\foreach \i/\mau [count=\j]in{2/yellow,3/green,4/pink}
+		\path(2*\i,6.8)++(1.5,-1.2)pic[scale=0.25,rotate=30,\mau]{car};
+		\foreach \i/\mau [count=\j]in{1/red,2/yellow,3/green,4/pink}
+		\path(2*\i,1.2)++(1.5,1.2)pic[scale=0.25,rotate=-30,\mau]{car};
+		\end{tikzpicture}
+	\end{center}
+		\begin{enumerate}
+			\item Có bao nhiêu cách sắp xếp ba chiếc xe vào ba chỗ trống?
+			\item Vẽ sơ đồ hình cây về các cách sắp xếp và kiểm tra kết quả tính toán ở trên.
+		\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Mỗi cách sắp xếp ba chiếc xe vào ba chỗ trống là một hoán vị của ba chiếc xe. Do đó, số cách sắp xếp ba chiếc xe vào ba chỗ trống là
+			$$\mathrm{P}_{3}=3\cdot 2\cdot 1=6\text{ (cách)}.$$
+			\item 
+			\immini{Sơ đồ hình cây như bên. Sơ đồ có ba cành lớn, mỗi cành lớn có hai cành vừa, mỗi cành vừa có một cành bé. Từ đó, số cành bé bằng $3\cdot 2\cdot 1=6$. Từ đó, số cách sắp xếp ba chiếc xe vào ba chỗ trống là $6$ cách.
+			}{
+		\begin{tikzpicture}
+		[level distance=15mm,
+		every node/.style={fill=red!60,circle,inner sep=1pt},
+		level 1/.style={sibling distance=20mm,nodes={fill=white!30}},
+		level 2/.style={sibling distance=10mm},
+		level 3/.style={sibling distance=15mm}, rotate = 90]
+		\node {}
+		child {node {C}
+			child {node {A}
+				child {node {B}}
+			}
+			child {node {B}
+				child {node {A}}
+			}
+		}
+		child {node {B}
+			child {node {C}
+				child {node {A}}
+			}
+			child {node {A}
+				child {node {C}}
+			}
+		}
+		child {node {A}
+			child {node {C}
+				child {node {B}}}
+			child {node {B}
+				child {node {C}}}
+		}
+		;
+		\end{tikzpicture}
+	}
+		\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Từ các chữ số $1$; $2$; $3$; $4$; $5$ lập các số có năm chữ số khác nhau.
+	\begin{enumerate}
+		\item Có thể lập được bao nhiêu số như vậy?
+		\item Trong số đó có bao nhiêu số chẵn?
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Mỗi số tự nhiên có năm chữ số khác
+			nhau được lập từ năm chữ số $1$; $2$; $3$; $4$; $5$ là một hoán vị của năm chữ số này. Do đó, số số tự nhiên lập được là
+			$$\mathrm{P}_{5}=5 !=5\cdot 4\cdot 3\cdot 2\cdot 1=120\text{ (số)}.$$
+			\item 
+			\begin{enumerate}[\it Bước 1.]
+				\item Chọn chữ số hàng đơn vị là chữ số chẵn. Có $2$ cách chọn (chọn $2$ hoặc $4$).
+				\item Chọn bốn chữ số còn lại, có $\mathrm{P}_{4}=4 !$ cách chọn.\\
+				Từ đó, theo quy tắc nhân, số số tự nhiên chẵn có năm chữ số khác nhau lập từ các chữ số đã cho là
+				$$2\cdot  \mathrm{P}_{4}=2\cdot 4 !=2 \cdot  4\cdot 3\cdot 2\cdot 1=48\text{ (số)}.$$ 
+			\end{enumerate}
+		\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Một nhóm bạn gồm sáu thành viên cùng đi xem phim, đã mua sáu vé có ghế ngồi cùng dãy và kế tiếp nhau. Có bao nhiêu cách sắp xếp chỗ ngồi cho các thành viên của nhóm?
+
+\textit{Lời giải.}
+
+Mỗi cách sắp xếp  là một hoán vị của sáu bạn. Do đó, số cách sắp xếp là
+		$$\mathrm{P}_{6}=6 !=6\cdot5\cdot 4\cdot 3\cdot 2\cdot 1=720\text{ (cách)}.$$
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 4.} Một giải bóng đá có $14$ đội bóng tham gia. Có bao nhiêu khả năng về thứ hạng các đội bóng khi mùa giải kết thúc?
+
+\textit{Lời giải.}
+
+Mỗi cách sắp xếp thứ hạng là một hoán vị của $14$ đội. Do đó, số khả năng về thứ hạng các đội bóng khi mùa giải kết thúc là
+		$$\mathrm{P}_{14}=14 !=14\cdot13 \cdots 3\cdot 2\cdot 1=87\,178\,291\,200\text{ (cách)}.$$
+\end{vidumau}
+\subsection{Chỉnh hợp}
+
+\begin{kienthuc}
+	Cho tập hợp $A$ có $n$ phần tử ($n \geq 1)$ và số nguyên $k$ với $1 \leq k \leq n$.
+	\\
+	Mỗi cách lấy $k$ phần tử của $A$ và sắp xếp chúng theo một thứ tự gọi là một \textbf{\textit{chỉnh hợp}} chập $k$ của $n$ phần tử đó.
+\end{kienthuc}
+Ki hiệu $\mathrm{A}_{n}^{k}$ là số chỉnh hợp chập $k$ của $n$ phần tử.\\
+Người ta chứng minh được rằng:\\
+Số các chỉnh hợp chập $k$ của $n$ phần tử $(1 \leq k \leq n)$ bằng
+$$\mathrm{A}_{n}^{k}=n(n-1)(n-2)\cdots (n-k+1)=\dfrac{n!}{(n-k)!}.$$
+\textbf{Nhận xét:} Mỗi hoán vị của $n$ phần tử cũng chính là chỉnh hợp chập $n$ của $n$ phần tử đó.\\
+Ta có $\mathrm{P}_{n}=\mathrm{A}_{n}^{n}$, $ n \geq 1$. 
+
+\begin{vidumau}
+\textbf{Ví dụ 5.} Tính:
+	\begin{multicols}{3}
+		\begin{enumerate}
+		\item $\mathrm{A}_{5}^{3}$;
+		\item $\mathrm{A}_{7}^{4}$;
+		\item $\mathrm{A}_{5}^{2}$.
+	\end{enumerate}
+	\end{multicols}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item $\mathrm{A}_{3}^{3}=5\cdot 4\cdot 3=60$;
+			\item $\mathrm{A}_{7}^{4}=7\cdot 6\cdot 5\cdot 4=840$;
+			\item $\mathrm{A}_{5}^{2}=5\cdot 4=20$.
+	\end{enumerate}
+\end{vidumau} 
+\begin{vidumau}
+\textbf{Ví dụ 6.} Phần thi chung kết nội dung chạy cự li $1\,500$ m của môt giải đấu có $10$ vận động viên tham gia. Có bao nhiêu khả năng về kết quả $3$ vận động viên đoạt huy chương vàng, bạc và đồng sau khi phần thi kết thúc? Biết rằng không có hai vận động viên nào về đích cùng lúc.
+
+\textit{Lời giải.}
+
+Mỗi kết quả về $3$ vận động viên đoạt huy chưong vàng, bạc và đồng của nội dung thi đấu là một chỉnh hợp chập $3$ của $10$ vận động viên. Do đó, số kết quả có thể là
+		$$\mathrm{A}_{10}^3=10\cdot 9\cdot 8=720.$$
+\end{vidumau} 
+\begin{vidumau}
+\textbf{Ví dụ 7.} Từ bảy chữ số $1$; $2$; $3$; $4$; $5$; $6$; $7$, lập các số có ba chữ số khác nhau.
+	\begin{enumerate}
+		\item Có thể lập được bao nhiêu số như vậy?
+		\item Trong các số đó có bao nhiêu số lẻ?
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Số có $3$ chữ số khác nhau được lập từ $7$ chữ số đã cho là một chỉnh hợp chập $3$ của $7$ phần tử.\\
+			Do đó có $\mathrm{A}_7^3=210$ (số).
+			\item Số lẻ là số có chữ số tận cùng là lẻ, để lập được số thỏa yêu cầu bài toán, ta thực hiện qua $3$ bước:
+			\begin{itemize}
+				\item Chọn $1$ số lẻ trong $4$ chữ số lẻ xếp vào vị trí thứ ba, có $4$ cách chọn; 
+				\item Chọn $1$ số trong $6$ chữ số còn lại  xếp vào vị trí thứ nhất, có $6$ cách chọn; 
+				\item Chọn $1$ số trong $5$ chữ số còn lại  xếp vào vị trí thứ hai, có $5$ cách chọn.
+			\end{itemize} 
+			Vậy có $4\cdot 6\cdot 5=120\text{ (số lẻ)}. $
+	\end{enumerate}
+\end{vidumau} 
+
+\subsection{Tổ hợp}
+\begin{kienthuc}
+	Cho tập hợp $A$ có $n$ phần tử $(n \geq 1)$.\\
+	Mỗi tập con gồm $k$ phần tử $(1 \leq k \leq n)$ của $A$ được gọi là một \textbf{\textit{tổ hợp}} chập $k$ của $n$ phần tử.
+\end{kienthuc}
+Kí hiệu $\mathrm{C}_{n}^{k}$ là số tổ hợp chập $k$ của $n$ phần tử $(1 \leq k \leq n)$.\\
+Người ta chứng minh được rằng:\\
+Số các tổ hợp chập $k$ của $n$ phần tử $(1 \leq k \leq n)$ bằng
+$$\mathrm{C}_{n}^{k}=\dfrac{n !}{k !(n-k) !}.$$
+\begin{chuy}
+	Người ta quy ước $\mathrm{C}_{n}^{0}=1$.
+\end{chuy}
+\begin{vidumau}
+\textbf{Ví dụ 8.} Tổ Một có $9$ thành viên. Tuần tới là phiên trực nhật của tổ, nên cần phân công $4$ bạn đi bê ghế của lớp cho buổi chào cờ.
+	\begin{enumerate}
+		\item Tổ có bao nhiêu cách phân công $4$ bạn đi bê ghế?
+		\item Tổ có bao nhiêu cách chọn $5$ bạn không phải đi bê ghế?
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Mỗi cách phân công $4$ bạn từ $9$ bạn là một tổ hợp chập $4$ của $9$ bạn. Do đó, số cách phân công $4$ bạn của tổ đi bê ghế là
+			$$
+			\mathrm{C}_{9}^{4}=\dfrac{9 !}{4 ! 5 !}=\dfrac{9\cdot 8\cdot 7\cdot 6}{4\cdot 3\cdot 2}=126\text { (cách).}$$
+			\item Tương tự, số cách chọn $5$ bạn từ $9$ bạn không phải đi bê ghế là
+			$$
+			\mathrm{C}_{9}^{5}=\dfrac{9 !}{5 ! 4 !}=126 \text { (cách).}$$
+	\end{enumerate}
+\end{vidumau} 
+		
+\begin{vidumau}
+\textbf{Ví dụ 9.} Tính:
+	\begin{multicols}{3}
+		\begin{enumerate}
+		\item $\mathrm{C}_{7}^{2}$;
+		\item $\mathrm{C}_{9}^{0}+\mathrm{C}_{9}^{9}$;
+		\item $\mathrm{C}_{15}^{3}-\mathrm{C}_{14}^{3}$.
+	\end{enumerate}
+	\end{multicols}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item $
+			\mathrm{C}_{7}^{2}=\dfrac{7 !}{2 ! 5 !}=\dfrac{7\cdot 6}{1\cdot 2}=21$;
+			\item $
+			\mathrm{C}_{9}^{0}+\mathrm{C}_{9}^{9}=2\mathrm{C}_{9}^{0}=2\cdot\dfrac{9 !}{0 ! 9 !}=1$;
+			\item $\mathrm{C}_{15}^{3}-\mathrm{C}_{14}^{3}=\dfrac{15 !}{3 ! 12 !}-\dfrac{14 !}{3 ! 11 !}= \dfrac{15\cdot 14\cdot 13}{1\cdot 2\cdot 3}-\dfrac{14\cdot 13\cdot 12}{1\cdot 2\cdot 3}=\dfrac{14\cdot 13\cdot 3}{1\cdot 2\cdot 3}=91$.
+	\end{enumerate}
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 10.} Nội dung thi đấu đôi nam nữ của giải bóng bàn cấp trường có $7$ đội tham gia. Các đội thi đấu vòng tròn một lượt.
+	\begin{enumerate}
+		\item Nội dung này có tất cả bao nhiêu trận đấu?
+		\item Sau giải đấu, ba đội có thành tích tốt nhất sẽ được chọn đi thi đấu cấp liên trường. Có bao nhiêu khả năng có thể xảy ra về ba đội được chọn đi thi đấu cấp liên trường?
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Cứ $2$ trong $7$ đội thì có $1$ trận thi đấu, vậy số  trận đấu của nội dung này là số tổ hợp chập $2$ của $7$. Do đó, số trận đấu là
+			$$\mathrm{C}_{7}^{2}=\dfrac{7 !}{2 ! 5 !}=\dfrac{7\cdot 6}{1\cdot 2}=21 \text{ (trận)}.$$
+			\item Ba đội có thành tích tốt nhất được chọn đi thi đấu cấp liên trường  là số tổ hợp chập $3$ của $7$. Do đó, số khả năng là
+			$$\mathrm{C}_{7}^{3}=\dfrac{7 !}{3 ! 4 !}=\dfrac{7\cdot 6\cdot 5}{1\cdot 2\cdot 3}=35 \text{ (khả năng)}.$$
+\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 11.} \immini[thm]{Cho $6$ điểm cùng nằm trên một đường tròn như hình bên.
+		\begin{enumerate}
+			\item Có bao nhiêu đoạn thẳng có điểm đầu mút thuộc các điểm đã cho?
+			\item Có bao nhiêu tam giác có đỉnh thuộc các điểm đã cho?
+	\end{enumerate}
+}{
+	\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round, >=stealth,declare function={r=1.8;}]
+	\foreach \a/\g in {A/100,B/150,C/190,D/230,E/-60,F/30}{
+		\path (\g:r) coordinate (\a);
+		\fill (\a) circle (1pt) node[shift={(\g:7pt)}] {$\a$};
+	}
+	\draw (0,0) circle (r);
+	\end{tikzpicture}
+}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Cứ lấy hai điểm bất kỳ trong $6$ điểm đã cho, ta được một đoạn thẳng cần tìm, vậy mỗi đoạn thẳng có điểm đầu mút thuộc các điểm đã cho là một tổ hợp chập $2$ của $6$, số đoạn thẳng là
+			$$\mathrm{C}_{6}^{2}=\dfrac{6 !}{2 ! 4 !}=\dfrac{6\cdot 5}{1\cdot 2}=15 \text{ (đoạn thẳng)}.$$
+			\item Cứ lấy ba điểm bất kỳ trong $6$ điểm đã cho, ta được một tam giác, vậy số tam giác là 
+			$$\mathrm{C}_{6}^{3}=\dfrac{6 !}{3 ! 3 !}=\dfrac{6\cdot 5\cdot 4}{1\cdot 2\cdot 3}=20 \text{ (tam giác)}.$$
+	\end{enumerate}
+\end{vidumau}
+
+\subsection{Tính số các hoán vị, chỉnh hợp, tổ hợp bằng máy tính cầm tay}
+Với một số máy tính cầm tay, ta có thể tính toán nhanh số các hoán vị, chỉnh hợp và tổ hợp.
+\begin{vidumau}
+\textbf{Ví dụ 12.} \begin{enumerate}
+		\item 
+		\immini{
+			Để tính $\mathrm{P}_{8}=8$, ta ấn liên tiếp các phím
+			\eightk\shiftk\inversek\equalk thì nhận được kết quả là $40\,320$.
+		}
+		{
+			\renewcommand{\CS}[2]{
+				\tikz{
+					\draw[fill=gray!50,line width=0.7pt,smooth,rounded corners=3.5mm]
+					(2.5,2.17)--(5.262,2.17)--(5.262,-0.32)
+					..controls +(-170:0.75) and +(-10:0.75)..
+					(-0.262,-0.32)--(-0.262,2.17)--cycle;
+					\draw[black,fill=green!7,line width=0.8pt,smooth,rounded corners=1.75mm]
+					(2.5,1.94)--(5.015,1.94)--(5.015,-0.07)--(-0.015,-0.07)--(-0.015,1.94)--cycle;
+					\draw[gray!120,line width=0.7pt,smooth,rounded corners=1.8mm]
+					(2.5,1.95)--(5.025,1.95)--(5.025,-0.08)--(-0.025,-0.08)--(-0.025,1.95)--cycle;
+					\node at (1.68,1.89) [below,scale=0.45,xscale=0.9,fill=black,inner sep=1.5pt,font=\color{white}] {\fontfamily{qbk}\selectfont R};
+					\node at (0.13,1.72) [below right, scale=0.95, xscale=0.9] {\fontfamily{phv}\fontsize{13}{0}\selectfont #1};
+					\node at (4.9,-0.05) [above left, scale=0.95] {\fontfamily{phv}\fontsize{13.2}{0}\selectfont #2};
+				}
+			}
+			\CS{$8!$}{$40320$}
+		} 
+		\item 
+		\immini{	
+			Để tính $\mathrm{A} _{12}^{5}$, ta ấn liên tiếp các phím 
+			\onek\twok\shiftk\mulk\fivek\equalk
+			thì nhận được kết quả là $95\,040$.
+		}
+		{
+			\renewcommand{\CS}[2]{
+				\tikz{
+					\draw[fill=gray!50,line width=0.7pt,smooth,rounded corners=3.5mm]
+					(2.5,2.17)--(5.262,2.17)--(5.262,-0.32)
+					..controls +(-170:0.75) and +(-10:0.75)..
+					(-0.262,-0.32)--(-0.262,2.17)--cycle;
+					\draw[black,fill=green!7,line width=0.8pt,smooth,rounded corners=1.75mm]
+					(2.5,1.94)--(5.015,1.94)--(5.015,-0.07)--(-0.015,-0.07)--(-0.015,1.94)--cycle;
+					\draw[gray!120,line width=0.7pt,smooth,rounded corners=1.8mm]
+					(2.5,1.95)--(5.025,1.95)--(5.025,-0.08)--(-0.025,-0.08)--(-0.025,1.95)--cycle;
+					\node at (1.68,1.89) [below,scale=0.45,xscale=0.9,fill=black,inner sep=1.5pt,font=\color{white}] {\fontfamily{qbk}\selectfont R};
+					\node at (0.13,1.72) [below right, scale=0.95, xscale=0.9] {\fontfamily{phv}\fontsize{13}{0}\selectfont #1};
+					\node at (4.9,-0.05) [above left, scale=0.95] {\fontfamily{phv}\fontsize{13.2}{0}\selectfont #2};
+				}
+			}
+			\CS{$12\mathrm{P}5$}{$95040$}
+		}
+		\item \immini{Để tính $\mathrm{C}_{20}^{11}$, ta ấn liên tiếp các phím
+			\twok\zerok\shiftk\divk\onek\onek\equalk
+			thì nhận được kết quả là $167\,960$.}
+		{
+			\renewcommand{\CS}[2]{
+				\tikz{
+					\draw[fill=gray!50,line width=0.7pt,smooth,rounded corners=3.5mm]
+					(2.5,2.17)--(5.262,2.17)--(5.262,-0.32)
+					..controls +(-170:0.75) and +(-10:0.75)..
+					(-0.262,-0.32)--(-0.262,2.17)--cycle;
+					\draw[black,fill=green!7,line width=0.8pt,smooth,rounded corners=1.75mm]
+					(2.5,1.94)--(5.015,1.94)--(5.015,-0.07)--(-0.015,-0.07)--(-0.015,1.94)--cycle;
+					\draw[gray!120,line width=0.7pt,smooth,rounded corners=1.8mm]
+					(2.5,1.95)--(5.025,1.95)--(5.025,-0.08)--(-0.025,-0.08)--(-0.025,1.95)--cycle;
+					\node at (1.68,1.89) [below,scale=0.45,xscale=0.9,fill=black,inner sep=1.5pt,font=\color{white}] {\fontfamily{qbk}\selectfont R};
+					\node at (0.13,1.72) [below right, scale=0.95, xscale=0.9] {\fontfamily{phv}\fontsize{13}{0}\selectfont #1};
+					\node at (4.9,-0.05) [above left, scale=0.95] {\fontfamily{phv}\fontsize{13.2}{0}\selectfont #2};
+				}
+			}
+			\CS{$20\mathrm{C}11$}{$167960$}	
+		}
+	\end{enumerate}
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 13.} Sử dụng máy tính cầm tay, tính giá trị các biểu thức sau:
+	\begin{multicols}{3}
+		\begin{enumerate}
+		\item $\mathrm{A}_{15}^{10}$;
+		\item $\mathrm{C}_{10}^{6}+\mathrm{C}_{10}^{7}+\mathrm{C}_{11}^{8}$;
+		\item $\mathrm{C}_{5}^{1} \mathrm{C}_{20}^{2}+\mathrm{C}_{5}^{2} \mathrm{C}_{20}^{1}$.
+	\end{enumerate}
+	\end{multicols}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item \immini{Để tính $A_{15}^{10} $, ta ấn liên tiếp các phím
+				\onek\fivek\shiftk\mulk\onek\zerok\equalk thì ta nhận được kết quả là $1.08972864\times 10^{10}$
+			}
+			{
+				\renewcommand{\CS}[2]{
+					\tikz{
+						\draw[fill=gray!50,line width=0.7pt,smooth,rounded corners=3.5mm]
+						(2.5,2.17)--(5.262,2.17)--(5.262,-0.32)
+						..controls +(-170:0.75) and +(-10:0.75)..
+						(-0.262,-0.32)--(-0.262,2.17)--cycle;
+						\draw[black,fill=green!7,line width=0.8pt,smooth,rounded corners=1.75mm]
+						(2.5,1.94)--(5.015,1.94)--(5.015,-0.07)--(-0.015,-0.07)--(-0.015,1.94)--cycle;
+						\draw[gray!120,line width=0.7pt,smooth,rounded corners=1.8mm]
+						(2.5,1.95)--(5.025,1.95)--(5.025,-0.08)--(-0.025,-0.08)--(-0.025,1.95)--cycle;
+						\node at (1.68,1.89) [below,scale=0.45,xscale=0.9,fill=black,inner sep=1.5pt,font=\color{white}] {\fontfamily{qbk}\selectfont R};
+						\node at (0.13,1.72) [below right, scale=0.95, xscale=0.9] {\fontfamily{phv}\fontsize{13}{0}\selectfont #1};
+						\node at (4.9,-0.05) [above left, scale=0.95] {\fontfamily{phv}\fontsize{13.2}{0}\selectfont #2};
+					}
+				}
+				\CS{$15\mathrm{P}10$}{$1.08972864\times 10^{10}$}	
+			}
+			\item \immini{Để tính $\mathrm{C}_{10}^{6}+\mathrm{C}_{10}^{7}+\mathrm{C}_{11}^{8}$, ta ấn liên tiếp các phím \onek\zerok\shiftk\mulk\sixk\addk\\
+				\onek\zerok\shiftk\mulk\sevenk\addk\\
+				\onek\onek\shiftk\mulk\eightk\equalk
+				thì ta nhận được kết quả là $495$
+			}
+			{
+				\renewcommand{\CS}[2]{
+					\tikz{
+						\draw[fill=gray!50,line width=0.7pt,smooth,rounded corners=3.5mm]
+						(2.5,2.17)--(5.262,2.17)--(5.262,-0.32)
+						..controls +(-170:0.75) and +(-10:0.75)..
+						(-0.262,-0.32)--(-0.262,2.17)--cycle;
+						\draw[black,fill=green!7,line width=0.8pt,smooth,rounded corners=1.75mm]
+						(2.5,1.94)--(5.015,1.94)--(5.015,-0.07)--(-0.015,-0.07)--(-0.015,1.94)--cycle;
+						\draw[gray!120,line width=0.7pt,smooth,rounded corners=1.8mm]
+						(2.5,1.95)--(5.025,1.95)--(5.025,-0.08)--(-0.025,-0.08)--(-0.025,1.95)--cycle;
+						\node at (1.68,1.89) [below,scale=0.45,xscale=0.9,fill=black,inner sep=1.5pt,font=\color{white}] {\fontfamily{qbk}\selectfont R};
+						\node at (0.13,1.72) [below right, scale=0.95, xscale=0.9] {\fontfamily{phv}\fontsize{13}{0}\selectfont #1};
+						\node at (4.9,-0.05) [above left, scale=0.95] {\fontfamily{phv}\fontsize{13.2}{0}\selectfont #2};
+					}
+				}
+				\CS{$10\mathrm{C}6+10\mathrm{C}7+11\mathrm{C}8$}{$495$}	
+			}	
+			\item \immini{Để tính $\mathrm{C}_{5}^{1} \mathrm{C}_{20}^{2}+\mathrm{C}_{5}^{2} \mathrm{C}_{20}^{1}$, ta ấn liên tiếp các phím \fivek\shiftk\mulk\onek\mulk\twok\zerok\shiftk\twok\addk\\\fivek\shiftk\mulk\twok\mulk\twok\zerok\shiftk\onek\equalk thì ta nhận được kết quả là $1150$
+				
+			}
+			{
+				
+				\renewcommand{\CS}[2]{
+					\tikz{
+						\draw[fill=gray!50,line width=0.7pt,smooth,rounded corners=3.5mm]
+						(2.5,2.17)--(5.262,2.17)--(5.262,-0.32)
+						..controls +(-170:0.75) and +(-10:0.75)..
+						(-0.262,-0.32)--(-0.262,2.17)--cycle;
+						\draw[black,fill=green!7,line width=0.8pt,smooth,rounded corners=1.75mm]
+						(2.5,1.94)--(5.015,1.94)--(5.015,-0.07)--(-0.015,-0.07)--(-0.015,1.94)--cycle;
+						\draw[gray!120,line width=0.7pt,smooth,rounded corners=1.8mm]
+						(2.5,1.95)--(5.025,1.95)--(5.025,-0.08)--(-0.025,-0.08)--(-0.025,1.95)--cycle;
+						\node at (1.68,1.89) [below,scale=0.45,xscale=0.9,fill=black,inner sep=1.5pt,font=\color{white}] {\fontfamily{qbk}\selectfont R};
+						\node at (0.13,1.72) [below right, scale=0.95, xscale=0.9] {\fontfamily{phv}\fontsize{13}{0}\selectfont #1};
+						\node at (4.9,-0.05) [above left, scale=0.95] {\fontfamily{phv}\fontsize{13.2}{0}\selectfont #2};
+					}
+				}
+				\CS{$5\mathrm{C}1\times 20\mathrm{C}2+5\mathrm{C}2\times 20\mathrm{C}1$}{$1150$}	
+			}	
+			
+		\end{enumerate}
+\end{vidumau}

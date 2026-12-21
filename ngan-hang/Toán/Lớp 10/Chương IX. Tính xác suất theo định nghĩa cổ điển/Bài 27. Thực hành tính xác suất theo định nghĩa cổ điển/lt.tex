@@ -1,0 +1,500 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IX. Tính xác suất theo định nghĩa cổ điển
+% Bài: Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
+% Loại: Lý thuyết
+% Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C10B2-Xacsuatcuabienco.tex của thầy Minh
+
+\subsection{Lý thuyết trọng tâm}
+\subsubsection{Xác suất của biến cố}
+\begin{kienthuc}
+	Giả sử một phép thử có không gian mẫu $\Omega$ gồm hữu hạn các kết quả có cùng khả năng xảy ra và $A$ là một biến cố.\\
+	\textbf{Xác suất của biến cố} $A$ là một số, kí hiệu là $\mathrm{P}(A)$, được xác định bởi công thức:
+	$$\mathrm{P}(A)=\dfrac{n(A)}{n(\Omega)}$$
+	trong đó: $n(A)$ và $n(\Omega)$ lần lượt kí hiệu số phần tử của tập $A$ và $\Omega$.\\
+\end{kienthuc}
+\begin{chuy}
+	\begin{itemize}
+		\item Định nghĩa trên được gọi là định nghĩa cổ điển của xác suất.
+		\item Với mọi biến cố $A$, $0\leq\mathrm{P}(A)\leq 1$.
+		\item $\mathrm{P}(\Omega)=1$, $\mathrm{P}(\varnothing)=0$.
+		\item Xác suất của mỗi biến cố đo lường khả năng xảy ra của biến cố đó. Biến cố có khả năng xảy ra càng cao thì xác suất của nó càng gần $1$.
+	\end{itemize}	
+\end{chuy}
+\subsubsection{Tính xác suất bằng sơ đồ hình cây}
+\begin{kienthuc}
+	Ta có thể sử dụng sơ đồ hình cây dể liệt kê các kết quả của một thí nghiệm, từ đó tính được xác suất của các biến cố theo yêu cầu đề bài.
+\end{kienthuc}
+\begin{chuy}
+	\begin{itemize}
+		\item Gieo đồng xu cân đối và đồng chất hai lần liên tiếp, ta có sơ đồ cây như sau
+		\begin{center}
+			\begin{tikzpicture}
+				\def\gocm{20}
+				\def\gocn{10}
+				\def\r{3}
+				\tikzset{s/.style={outer sep=0.5 mm,draw=magenta,rectangle,minimum width=1.5cm,rounded corners=1mm}}
+				\path
+				(0,0)node(O){Phép thử}++(\gocm:\r)node[s](A1){$S$}++(\gocn:\r)node[s](A2){$S$};
+				\path(A1)++({-\gocn}:\r)node[s](a2){$N$};
+				\path(O)++(-\gocm:\r)node[s](B1){$N$}++(\gocn:\r)node[s](B2){$S$};
+				\path(B1)++({-\gocn}:\r)node[s](b2){$N$};
+				\foreach \x/\y in {
+					O/A1,A1/A2,
+					O/B1,B1/B2,
+					A1/a2,
+					B1/b2}
+				\draw[-stealth](\x.east)--(\y.west);
+			\end{tikzpicture}
+		\end{center}
+		\item Gieo đồng xu cân đối và đồng chất ba lần liên tiếp, ta có sơ đồ cây như sau
+		\begin{center}
+			\begin{tikzpicture}
+				\def\gocm{35}
+				\def\gocn{18}
+				\def\gocp{8}
+				\def\r{3}
+				\tikzset{s/.style={outer sep=0.5 mm,draw=magenta,rectangle,minimum width=1.5cm,rounded corners=1mm}}
+				\path
+				(0,0)node(O){Phép thử}++(\gocm:\r)node[s](A1){$S$}++(\gocn:\r)node[s](A2){$S$}++(\gocp:\r)node[s](A3){$S$};
+				\path(A2)++({-\gocp}:\r)node[s](a3){$N$};
+				
+				\path(A1)++({-\gocn}:\r)node[s](a2){$N$}++(\gocp:\r)node[s](B3){$S$};
+				\path(a2)++({-\gocp}:\r)node[s](b3){$N$};
+				
+				\path(O)++(-\gocm:\r)node[s](B1){$N$}++(\gocn:\r)node[s](B2){$S$}++(\gocp:\r)node[s](A4){$S$};
+				\path(B2)++({-\gocp}:\r)node[s](a4){$N$};
+				
+				\path(B1)++({-\gocn}:\r)node[s](b2){$N$}++(\gocp:\r)node[s](B4){$S$};
+				\path(b2)++({-\gocp}:\r)node[s](b4){$N$};
+				\foreach \x/\y in {
+					O/A1,A1/A2,A2/A3,A2/a3,
+					O/B1,B1/B2,a2/B3,a2/b3,
+					A1/a2,B2/A4,B2/a4,
+					B1/b2,b2/B4,b2/b4}
+				\draw[-stealth](\x.east)--(\y.west);
+			\end{tikzpicture}
+		\end{center}
+	\end{itemize}
+\end{chuy}
+\subsubsection{Biến cố đối}
+\begin{kienthuc}
+	Cho $A$ là một biến cố. Khi đó biến cố “Không xảy ra $A$”, kí hiệu là $\overline{A}$, được gọi là biến cố đối của $A$.
+	$$\overline{A}= \Omega \setminus A;\qquad P(\overline{A})+\mathrm{P}(A)=1.$$
+\end{kienthuc}
+
+\subsubsection{Nguyên lí xác suất bé}
+\begin{kienthuc}
+	Nếu một biến cố có xác suất rất bé thì trong một phép thử, biến cố đó sẽ không xảy ra.
+\end{kienthuc}
+\subsubsection{Các dạng toán}
+
+\begin{dang}{Bài toán xác suất liên quan đến gieo đồng xu, gieo xúc xắc}
+\end{dang}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Gieo hai con xúc xắc cân đối và đồng chất. Tính xác suất của các biến cố $A$, $B$ sau:
+	\begin{enumerate}
+		\item $A\colon$“Hai mặt xuất hiện có cùng số chấm ”;
+		\item $B\colon$“Tổng số chấm trên hai mặt bằng $9$”.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+Gọi $\Omega$ là không gian mẫu. Khi đó $\Omega=\{(i;j)\,|\,1\leq i,j\leq 6\}$. Do đó $n(\Omega)=6\cdot 6=36$.
+		\begin{enumerate}
+			\item Biến cố $A=\{(1;1);(2;2);(3;3);(4;4);(5;5);(6;6)\}$.\\
+			Số các kết quả thuận lợi cho $A$ là $n(A)=6$. Do đó, xác suất của biến cố $A$ là
+			$$\mathrm P(A)=\dfrac{6}{36}=\dfrac{1}{6}.$$
+			\item Biến cố $B=\{(6;3);(5;4);(4;5);(3;6)\}$.\\
+			Số các kết quả thuận lợi cho $B$ là $n(B)=4$. Do đó, xác suất của biến cố $B$ là $$\mathrm P(B)=\dfrac{4}{36}=\dfrac{1}{9}.$$
+		\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Gieo đồng thời ba con xúc xắc cân đối và đồng chất. Gọi $A$ là biển cố “Tích số chấm ở mặt xuất hiện trên ba con xúc xắc đó là số chẵn”.
+	\begin{enumerate}
+		\item Hãy tìm biến cố đối của biến cố $A$.
+		\item Hãy tính xác suất của biến cố $A$.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Biến cố đối của biến cố $A$ là biến cố “Tích số chấm ở mặt xuất hiện trên ba con xúc xắc đó là số lẻ”.
+			\item Gọi $\Omega$ là không gian mẫu. Khi đó số phần tử của không gian mẫu là $n(\Omega)=6^3$.\\
+			$\overline{A}$ xảy ra khi mặt xuất hiện trên cả ba con xúc xắc đều có số chấm là số lẻ. Số kết quả thuận lợi cho $\overline{A}$ là $n(\overline{A})=3^3$.\\
+			Xác suất của biến cố $\overline{A}$ là $\mathrm P(\overline{A})=\dfrac{3^3}{6^3}=\dfrac{1}{8}$.\\
+			Xác suất của biến cố $A$ là $\mathrm P(A)=1-\mathrm P(\overline{A})=1-\dfrac{1}{8}=\dfrac{7}{8}$.
+		\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Gieo đồng thời ba con xúc xắc cân đối và đồng chất. Tính xác suất của các biến cố:
+	\begin{enumerate}
+		\item “Tích các số chấm ở mặt xuất hiện trên ba con xúc xắc chia hết cho $3$”;
+		\item “Tổng các số chấm ở mặt xuất hiện trên ba con xúc xắc lớn hơn $4$”.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+Gọi $\Omega$ là không gian mẫu. Khi đó số phân tử của không gian mẫu là $n(\Omega)=6^3$.\\
+		\begin{enumerate}
+			\item Gọi $A$ là biến cố “Tích các số chấm ở mặt xuất hiện trên ba con xúc xắc chia hết cho $3$”.\\
+			Khi đó $\overline{A}$ là biến cố “ Tích các số chấm ở mặt xuất hiện trên ba con xúc xắc không chia hết cho $3$”.\\
+			$\overline{A}$ xảy ra khi mặt xuất hiện trên cả ba con xúc xắc đều có số chấm là số không chia hết cho $3$. Số kết quả thuận lợi cho $\overline{A}$ là $n(\overline{A})=4^3$.\\
+			Suy ra $\mathrm P(\overline{A})=\dfrac{4^3}{6^3}=\dfrac{8}{27}$.\\
+			Do đó $\mathrm P(A)=1-\mathrm P(\overline{A})=1-\dfrac{8}{27}=\dfrac{19}{27}$.
+			\item Gọi $B$ là biến cố “Tổng các số chấm ở mặt xuất hiện trên ba con xúc xắc lớn hơn $4$”.\\
+			Khi đó $\overline{B}$ là biến cố “Tổng các số chấm ở mặt xuất hiện trên ba con xúc xắc nhỏ hơn hoặc bằng $4$”.\\
+			Ta có $\overline{B}=\{(1;1;1);(1;1;2);(1;2;1);(2;1;1)\}$. Suy ra $n(\overline{B})=4$.\\
+			Do đó $\mathrm P(\overline{B})=\dfrac{4}{6^3}=\dfrac{1}{54}$.\\
+			Suy ra $\mathrm P(B)=1-\dfrac{1}{54}=\dfrac{53}{54}$.
+		\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 4.} Gieo hai con xúc xắc cân đối và đồng chất. Tính xác suất của mỗi biến cố sau:
+	\begin{enumerate}
+		\item “Tổng số chấm xuất hiện nhỏ hơn $10$”;
+		\item “Tích số chấm xuất hiện chia hết cho $3$”.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+Gọi $\Omega$ là không gian mẫu. Khi đó $n(\Omega)=6\cdot 6=36$.
+		\begin{enumerate}
+			\item Gọi $A$ là biến cố “Tổng số chấm xuất hiện nhỏ hơn $10$”.\\
+			Khi đó biến cố đối $\overline{A}$ của $A$ là biến cố “Tổng số chấm xuất hiện lớn hơn hoặc bằng $10$”.\\
+			Ta có $\overline{A}=\{(6;4);(5;5);(4;6);(6;5);(5;6);(6;6)\}$.\\
+			Suy ra $n(\overline{A})=6\Rightarrow \mathrm{P}(\overline{A})=\dfrac{6}{36}=\dfrac{1}{6}$.\\
+			Do đó $\mathrm{P}(A)=1-\dfrac{1}{6}=\dfrac{5}{6}$.
+			\item Gọi $B$ là biến cố “Tích số chấm xuất hiện chia hết cho $3$”.\\
+			Khi đó $\overline{B}$ là biến cố “Tích số chấm xuất hiện không chia hết cho $3$”.\\
+			$\overline{B}$ xảy ra khi mặt xuất hiệm trên cả hai con xúc xắc đều có số chấm là số không chia hết cho $3$. Số kết quả thuận lợi cho $\overline{B}$ là $n(\overline{B})=4\cdot4=16$.\\
+			Suy ra $\mathrm P(\overline{B})=\dfrac{16}{36}=\dfrac{4}{9}$.\\
+			Suy ra $\mathrm{P}(B)=1-\dfrac{4}{9}=\dfrac{5}{9}$.
+		\end{enumerate}
+\end{vidumau}
+
+\begin{dang}{Bài toán xác suất liên quan đến chọn người, chọn đồ vật,...}
+	
+\end{dang}
+
+\begin{vidumau}
+\textbf{Ví dụ 5.} Trong hộp có một số quả bóng màu xanh và màu đỏ có kích thước và khối lượng như nhau. An nhận thấy nếu lấy ngẫu nhiên hai quả bóng từ hộp thì xác suất để hai quả này khác màu là $0{,}6$. Hỏi xác suất để hai quả bóng lấy ra cùng màu là bao nhiêu?
+
+\textit{Lời giải.}
+
+Biến cố “Hai quả bóng lấy ra cùng màu”\ là biến cố đối của biến cố “Hai quả bóng lấy ra khác màu”.\\
+		Suy ra xác suất để hai quả bóng lấy ra cùng màu là $1-0{,}6=0{,}4$.
+\end{vidumau}
+\vspace*{0.5cm}
+\begin{vidumau}
+\textbf{Ví dụ 6.} Hộp thứ nhất đựng $4$ tấm thẻ  cùng loại được đánh số từ $1$ đến $4$. Hộp thứ hai đựng $6$ tấm thẻ cùng loại được đánh số từ $1$ đến $6$. Lấy ra ngẫu nhiên từ mỗi hộp một tấm thẻ.
+	\begin{enumerate}
+		\item Hãy xác định không gian mẫu của phép thử.
+		\item Gọi $A$ là biến cố “Hai thẻ lấy ra có cùng số”. Hãy liệt kê các kết quả thuận lợi cho $A$ và tính xác suất của biến cố $A$.
+		\item Gọi $B$ là biến cố “Tổng hai số trên hai thẻ lấy ra lớn hơn 8”. Hãy liệt kê các kết quả thuận lợi cho $B$ và tính xác suất của biến cố $B$.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+Gọi $\Omega$ là không gian mẫu.
+		\begin{enumerate}
+			\item Kết quả của mỗi lần thử là một cặp $(i;j)$ với $i\in\{1;2;3;4\}$ là số trên thẻ được lấy ra từ hộp thứ nhất và $j\in\{1;2;3;4;5;6\}$ là số thẻ được lấy ra từ hộp thứ hai. Không gian mẫu của phép thử là
+			\begin{align*}
+				\Omega=\{&(1;1);(1;2);(1;3);(1;4);(1;5);(1;6);\\
+				&(2;1);(2;2);(2;3);(2;4);(2;5);(2;6);\\
+				&(3;1);(3;2);(3;3);(3;4);(3;5);(3;6);\\
+				&(4;1);(4;2);(4;3);(4;4);(4;5);(4;6)\}.
+			\end{align*}
+			\item Không gian mẫu gồm $24$ kết quả, tức là $n(\Omega)=24$.\\
+			Biến cố $A=\{(1;1);(2;2);(3;3);(4;4)\}$.\\
+			Số các kết quả thuận lợi cho $A$ là $n(A)=4$. Do đó, xác suất của biến cố $A$ là
+			$$\mathrm P(A)=\dfrac{4}{24}=\dfrac{1}{6}.$$
+			\item Biến cố $B=\{(3;6);(4;5);(4;6)\}$.\\
+			Số các kết quả thuận lợi cho $B$ là $n(B)=3$. Do đó, xác suất của biến cố $B$ là $$\mathrm P(B)=\dfrac{3}{24}=\dfrac{1}{8}.$$
+		\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 7.} Trong hộp có $5$ viên bi xanh và $7$ viên bi trắng có kích thước và khối lượng như nhau. Ta lấy hai viên bi bằng hai cách như sau:
+	\begin{itemize}
+		\item Cách thứ nhất: Lấy ngẫu nhiên một viên bi, xem màu rồi trả lại hộp. Sau đó lại lấy một viên bi một cách ngẫu nhiên.
+		\item Cách thứ hai: Lấy cùng lúc hai viên bi từ hộp. 
+	\end{itemize}
+	Gọi $A$ là biến cố “Cả hai bi lấy ra đều là màu trắng”. Với cách lấy bi nào thì biến cố $A$ có khả năng xảy ra cao hơn.
+
+\textit{Lời giải.}
+
+Gọi $\Omega$ là không gian mẫu.\\
+		Theo cách lấy bi thứ nhất, áp dụng quy tắc nhân ta có số phần tử của không gian mẫu là $n(\Omega)=12\cdot 12=144$.\\
+		Số khả năng thuận lợi cho $A$ là $7\cdot 7=49$.\\
+		Do đó xác suất của biến cố $A$ theo cách lấy thứ nhất là $\dfrac{49}{144}$.\\
+		Theo cách lấy bi thứ hai, số phần tử của không gian mẫu là $n(\Omega)=\mathrm C_{12}^2=66$.\\
+		Số khả năng thuận lợi cho $A$ là $n(A)=\mathrm C_7^2=21$.\\
+		Do đó xác suất của biến cố $A$ theo cách lấy thứ hai là $\dfrac{21}{66}=\dfrac{7}{22}$.\\
+		Ta có $\dfrac{49}{144}>\dfrac{7}{22}$ nên với cách lấy bi thứ nhất thì biến cố $A$ có khả năng xảy ra cao hơn.
+\end{vidumau}
+\vspace*{0.5cm}
+\begin{vidumau}
+\textbf{Ví dụ 8.} Lấy ra ngẫu nhiên đồng thời $2$ viên bi từ một hộp có chứa $5$ bi xanh và $5$ bi đỏ có cùng kích thước và trọng lượng. Biến cố lấy được $2$ viên bi cùng màu hay $2$ viên bi khác màu có khả năng xảy ra cao hơn?
+
+\textit{Lời giải.}
+
+Gọi $\Omega$ là không gian mẫu.\\
+		Số phần tử của không gian mẫu là $n(\Omega)=\mathrm C_{10}^2=45$.\\
+		Gọi $A$ là biến cố lấy được $2$ viên bi cùng màu, $B$ là biến cố lấy được $2$ viên bi khác màu.\\
+		Ta có $n(A)=\mathrm C_5^2+\mathrm C_5^2=20$. Suy ra $\mathrm P(A)=\dfrac{20}{45}=\dfrac{4}{9}$.\\
+		Ta có $n(B)=5\cdot 5=25$. Suy ra $\mathrm P(B)=\dfrac{25}{45}=\dfrac{5}{9}$.\\
+		Vì $P(B)>P(A)$ nên biến cố lấy được hai bi khác màu có khả năng xảy ra cao hơn biến cố lấy được hai bi cùng màu.
+\end{vidumau}
+\vspace*{0.5cm}
+\begin{vidumau}
+\textbf{Ví dụ 9.} Trong hộp có $3$ bi xanh, $4$ bi đỏ và $5$ bi vàng có kích thước và khối lượng như nhau. Lấy ngẫu nhiên từ trong hộp $4$ viên bi. Tính xác suất để trong $4$ bi lấy ra sao cho
+	\begin{enumerate}
+		\item có ít nhất $1$ bi xanh.
+		\item có ít nhất $2$ bi đỏ.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+Gọi $\Omega$ là không gian mẫu.\\
+		Số phần tử của không gian mẫu là $n(\Omega)=\mathrm C_{12}^4=495$.
+		\begin{enumerate}
+			\item Gọi $A$ là biến cố “Trong $4$ bi lấy ra có ít nhất $1$ bi xanh”.\\
+			Suy ra biến cố $\overline{A}$ là biến cố “Trong $4$ bi lấy ra không có bi xanh nào”. Khi đó $4$ bi lấy ra chỉ từ số bi đỏ và bi vàng. Suy ra $n(\overline{A})=\mathrm C_9^4=126$.\\
+			Do đó $\mathrm P(\overline{A})=\dfrac{126}{495}=\dfrac{14}{55}$.\\
+			Suy ra $\mathrm P(A)=1-\dfrac{14}{55}=\dfrac{41}{55}$.		
+			\item Gọi $B$ là biến cố “Trong $4$ bi lấy ra có ít nhất $2$ bi đỏ”.\\
+			Suy ra biến cố $\overline{B}$ là biến cố “Trong $4$ bi lấy ra không có bi đỏ hoặc có đúng một bi đỏ”.\\
+			Suy ra $n(\overline{B})=\mathrm C_8^4+4\cdot \mathrm C_8^3=70+4\cdot 56=294$.\\
+			Suy ra $\mathrm P(\overline{B})=\dfrac{294}{495}=\dfrac{98}{165}$.\\
+			Suy ra $\mathrm P(B)=1-\dfrac{98}{165}=\dfrac{67}{165}$.
+		\end{enumerate}
+\end{vidumau}
+
+\begin{dang}{Tính xác suất bằng sơ đồ hình cây}
+\end{dang}
+
+\begin{vidumau}
+\textbf{Ví dụ 10.} Tung đồng xu cân đối và đồng chất hai lần liên tiếp. Tính xác suất của mỗi biến cố $A$, $B$ sau.
+	\begin{enumerate}
+		\item $A\colon$“Xuất hiện hai mặt giống nhau”;
+		\item $B\colon$“Xuất hiện ít nhất một mặt ngửa”.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+Tung đồng xu cân đối và đồng chất hai lần liên tiếp, ta có sơ đồ cây như sau
+		\begin{center}
+			\begin{tikzpicture}
+				\def\gocm{20}
+				\def\gocn{10}
+				\def\r{3}
+				\tikzset{s/.style={outer sep=0.5 mm,draw=magenta,rectangle,minimum width=1.5cm,rounded corners=1mm}}
+				\path
+				(0,0)node(O){Phép thử}++(\gocm:\r)node[s](A1){$S$}++(\gocn:\r)node[s](A2){$S$};
+				\path(A1)++({-\gocn}:\r)node[s](a2){$N$};
+				\path(O)++(-\gocm:\r)node[s](B1){$N$}++(\gocn:\r)node[s](B2){$S$};
+				\path(B1)++({-\gocn}:\r)node[s](b2){$N$};
+				\foreach \x/\y in {
+					O/A1,A1/A2,
+					O/B1,B1/B2,
+					A1/a2,
+					B1/b2}
+				\draw[-stealth](\x.east)--(\y.west);
+			\end{tikzpicture}
+		\end{center}
+		Gọi $\Omega$ là không gian mẫu. Khi đó số phần tử của không gian mẫu là $n(\Omega)=4$.
+		\begin{enumerate}
+			\item Các kết quả thuận lợi cho biến cố $A$ là $SS$; $NN$. Suy ra $n(A)=2\Rightarrow \mathrm P(A)=\dfrac{2}{4}=\dfrac{1}{2}$.\\
+			\item Các kết quả thuận lợi cho biến cố $B$ là $SN$; $NS$ và $NN$. Suy ra $n(B)=3\Rightarrow\mathrm{P}(B)=\dfrac{3}{4}$.
+		\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 11.} Tung đồng xu cân đối và đồng chất ba lần liên tiếp. Xác định biến cố đối của mỗi biến cố $A$, $B$ sau và tính xác suất của nó.
+	\begin{enumerate}
+		\item $A\colon$“Xuất hiện ba mặt sấp”;
+		\item $B\colon$“Xuất hiện ít nhất một mặt sấp”.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+Tung đồng xu cân đối và đồng chất ba lần liên tiếp, ta có sơ đồ cây như sau
+		\begin{center}
+			\begin{tikzpicture}
+				\def\gocm{35}
+				\def\gocn{18}
+				\def\gocp{8}
+				\def\r{3}
+				\tikzset{s/.style={outer sep=0.5 mm,draw=magenta,rectangle,minimum width=1.5cm,rounded corners=1mm}}
+				\path
+				(0,0)node(O){Phép thử}++(\gocm:\r)node[s](A1){$S$}++(\gocn:\r)node[s](A2){$S$}++(\gocp:\r)node[s](A3){$S$};
+				\path(A2)++({-\gocp}:\r)node[s](a3){$N$};
+				
+				\path(A1)++({-\gocn}:\r)node[s](a2){$N$}++(\gocp:\r)node[s](B3){$S$};
+				\path(a2)++({-\gocp}:\r)node[s](b3){$N$};
+				
+				\path(O)++(-\gocm:\r)node[s](B1){$N$}++(\gocn:\r)node[s](B2){$S$}++(\gocp:\r)node[s](A4){$S$};
+				\path(B2)++({-\gocp}:\r)node[s](a4){$N$};
+				
+				\path(B1)++({-\gocn}:\r)node[s](b2){$N$}++(\gocp:\r)node[s](B4){$S$};
+				\path(b2)++({-\gocp}:\r)node[s](b4){$N$};
+				\foreach \x/\y in {
+					O/A1,A1/A2,A2/A3,A2/a3,
+					O/B1,B1/B2,a2/B3,a2/b3,
+					A1/a2,B2/A4,B2/a4,
+					B1/b2,b2/B4,b2/b4}
+				\draw[-stealth](\x.east)--(\y.west);
+			\end{tikzpicture}
+		\end{center}
+		Gọi $\Omega$ là không gian mẫu. Khi đó số phần tử của không gian mẫu là $n(\Omega)=8$.
+		\begin{enumerate}
+			\item Các kết quả thuận lợi cho biến cố $A$ là $SSS$. Suy ra $n(A)=1\Rightarrow \mathrm P(A)=\dfrac{1}{8}$.\\
+			Do đó $\mathrm P(\overline{A})=1-\mathrm P(A)=1-\dfrac{1}{8}=\dfrac{7}{8}$.
+			\item Biến cố đối $\overline{B}\colon$ “Xuất hiện ba mặt ngửa”.\\
+			Các kết quả thuận lợi cho biến cố $\overline{B}$ là $NNN$. Suy ra $n(\overline{B})=1\Rightarrow\mathrm{P}(\overline{B})=\dfrac{1}{8}$.\\
+			Suy ra $\mathrm{P} (B)=1-\mathrm{P} (\overline{B})=\dfrac{7}{8}$.
+		\end{enumerate}
+\end{vidumau}
+
+\begin{dang}{Bài toán xác suất khác}
+	
+\end{dang}
+
+\begin{vidumau}
+\textbf{Ví dụ 12.} Hai bạn nam Dũng, Huy và hai bạn nữ Hoa, Thảo được xếp ngồi ngẫu nhiên vào bốn ghế xếp thành hai dãy đối diện nhau. Tính xác suất xếp được
+	\begin{enumerate}
+		\item Nam, nữ ngồi đối diện nhau;
+		\item Nữ ngồi đối diện nhau.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+Gọi $\Omega$ là không gian mẫu.\\
+		Mỗi cách xếp $4$ bạn vào $4$ vị trí ngồi là hoán vị của $4$ phần tử. Do đó số phần tử của không gian mẫu là $n(\Omega)=4!=24$.
+		\begin{enumerate}
+			\item Gọi $A$ là biến cố “Nam, nữ ngồi đối diện nhau”.\\
+			Dãy $I$ ta đánh số vị trí $1$ và $2$, dãy $II$ ta đánh số vị trí $3$ và $4$.
+			\begin{itemize}
+				\item Xếp $1$ bạn nam vào vị trí $1$ có $2$ cách.
+				\item Xếp $1$ bạn nữ vào vị trí $3$ có $2$ cách.
+				\item $2$ bạn còn lại vào vị trí $2$, $4$ có $2!$ cách.
+				\item Đổi chỗ ta có $2!$ cách.
+			\end{itemize}
+			Do đó $n(A)=2\cdot2\cdot2!\cdot2!=16$ phần tử.\\
+			Xác suất của biến cố $A$ là $\mathrm{P}(A)=\dfrac{n(A)}{n(\Omega)}=\dfrac{16}{24}=\dfrac{2}{3}$.
+			\item Ta có $2$ nữ ngồi đối diện nhau là biến cố đối của biến cố $A$.\\
+			Do đó $\mathrm{P}(\overline{A})=1-\mathrm{P}(A)=1-\dfrac{2}{3}=\dfrac{1}{3}$.
+		\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 13.} Xếp ngẫu nhiên $5$ bạn $A$, $B$, $C$, $D$, $E$ vào một cái bàn dài có $5$ chỗ ngồi.
+	\begin{enumerate}
+		\item Tính xác suất để bạn $A$ và $B$ ngồi chính giữa.
+		\item Tính xác suất để hai bạn $A$ và $B$ ngồi đầu bàn.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+Gọi $\Omega$ là không gian mẫu.\\
+		Số cách xếp $5$ bạn vào bàn $5$ chỗ là một hoán vị của $5$ phần tử nên có $n(\Omega)=5!=120$.
+		\begin{enumerate}
+			\item Gọi $M$ là biến cố “Xếp $5$ bạn trong đó $A$ ngồi chính giữa”. Suy ra $n(M)=4!=24$.\\
+			Xác suất của biến cố $M$ là $\dfrac{24}{120}=\dfrac{1}{5}$.
+			\item
+			Gọi $X$ là biến cố “Xếp $5$ bạn trong đó bạn $A$ và $B$ ngồi đầu bàn”, có hai giai đoạn:
+			\begin{itemize}
+				\item Xếp $A$ và $B$ ngồi đầu bàn có $2$ cách.
+				\item Xếp $3$ bạn còn lại vào $3$ chỗ có $3!$ cách.
+			\end{itemize}
+			Do đó số khả năng xảy ra biến cố $X$ là $2\cdot 3!=12.$\\
+			Vậy xác suất để hai bạn $A$ và $B$ ngồi đầu bàn là $\mathrm{P}(X)=\dfrac{12}{120}=0{,}1.$
+		\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 14.} Một giáo viên muốn chọn hai câu hỏi ra đề kiểm tra $15$ phút môn Toán lớp $11$. Trong ngân hàng đề có $10$ câu lượng giác, $6$ câu toán tổ hợp, $8$ câu hỏi toán xác suất.
+	\begin{enumerate}
+		\item Tính xác suất để hai câu hỏi rơi vào cùng một chủ đề.
+		\item Tính xác suất để hai câu hỏi rơi vào hai chủ đề khác nhau.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+Gọi $\Omega$ là không gian mẫu.\\
+		Ta có $n(\Omega)=\mathrm{C}_{24}^2$.
+		\begin{enumerate}
+			\item Gọi $A$ là biến cố: “Chọn được hai câu cùng chủ đề”.\\
+			$A_1$ là biến cố: “Chọn được hai câu lượng giác”\,$\Rightarrow \mathrm{P}(A_1)=\dfrac{\mathrm{C}_{10}^2}{\mathrm{C}_{24}^2}$.\\
+			$A_2$ là biến cố: “Chọn được hai câu tổ hợp”\, $\Rightarrow \mathrm{P}(A_2)=\dfrac{\mathrm{C}_8^2}{\mathrm{C}_{24}^2}$.\\
+			$A_3$ là biến cố: “Chọn được hai câu xác suất”\, $\Rightarrow \mathrm{P}(A_3)=\dfrac{\mathrm{C}_6^2}{\mathrm{C}_{24}^2}$.\\
+			Vậy $\mathrm{P}(A)=\mathrm{P}(A_1\cup A_2\cup A_3)=\mathrm{P}(A_1)+\mathrm{P}(A_2)+\mathrm{P}(A_3)=\dfrac{\mathrm{C}_{10}^2+\mathrm{C}_8^2+C_6^2}{\mathrm{C}_{24}^2}=\dfrac{22}{69}$.
+			\item Gọi $B$ là biến cố: “Chọn được hai câu vào hai chủ đề khác nhau”.\\
+			Vì $B=\overline{A}$ nên $\mathrm{P}(B)=1-\mathrm{P}(A)=\dfrac{47}{69}$.
+		\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 15.} Có $4$ hành khách lên một đoàn tàu gồm $4$ toa. Mỗi hành khách độc lập với nhau và chọn ngẫu nhiên một toa. Tính xác suất để $1$ toa có $3$ người, $1$ toa có $1$ người, $2$ toa còn lại không có ai.
+
+\textit{Lời giải.}
+
+Gọi $\Omega$ là không gian mẫu.\\
+		Mỗi hành khách có $4$ cách chọn toa nên có $4^4$ cách xếp $4$ người lên một đoàn tàu $4$ toa.\\
+		Do đó số phần tử của không gian mẫu là $n(\Omega)=4^4$.\\
+		Gọi $A$ là biến cố “$1$ toa có $3$ người, $1$ toa có $1$ người, $2$ toa còn lại không có ai”.\\
+		Ta có hai giai đoạn:
+		\begin{itemize}
+			\item Chọn $3$ hành khách trong $4$ hành khách, chọn $1$ toa trong $4$ toa và xếp lên toa đó $3$ hành khách vừa chọn. Suy ra có $\mathrm{C}_4^3\cdot \mathrm{C}_4^1$ cách.
+			\item Chọn $1$ toa trong $3$ toa còn lại và xếp lên toa đó một hành khách còn lại. Suy ra có $\mathrm{C}_3^1$ cách.
+		\end{itemize}
+		Do đó số khả năng xảy ra biến cố $A$ là $n(\Omega)=\mathrm{C}_4^3\cdot \mathrm{C}_4^1+\mathrm{C}_3^1.$\\
+		Vậy xác suất của biến cố $A$ là $\mathrm{P}(A)=\dfrac{\mathrm{C}_4^3\cdot \mathrm{C}_4^1+\mathrm{C}_3^1}{4^4}=\dfrac{19}{256}$.
+\end{vidumau}
+\vspace*{0.5cm}
+\begin{vidumau}
+\textbf{Ví dụ 16.} Có $8$ người khách bước ngẫu nhiên vào một cửa hàng có ba quầy. Tính xác suất để $3$ người cùng đến quầy thứ nhất.
+
+\textit{Lời giải.}
+
+Gọi $\Omega$ là không gian mẫu.\\
+		Mỗi người khách có $3$ cách chọn quầy nên có $3^8$ khả năng xảy ra.\\
+		Do đó số phần tử của không gian mẫu là $n(\Omega)=3^8.$\\
+		Gọi $A$ là biến cố “Có $3$ người cùng đến quầy thứ nhất, $5$ người còn lại đến quầy thứ hai hoặc ba”.\\
+		Ta có hai giai đoạn:
+		\begin{itemize}
+			\item Có $\mathrm{C}_8^3$ cách chọn $3$ người khách vào quầy thứ nhất.
+			\item Còn lại $5$ người khách xếp vào hai quầy. Mỗi người khách có hai cách chọn (vào quầy thứ hai hoặc thứ ba). Suy ra có $2^5$ cách xếp.
+		\end{itemize}
+		Do đó số khả năng xảy ra biến cố $A$ là $n(\Omega)=\mathrm{C}_5^3\cdot 2^5$.\\
+		Vậy xác suất của biến cố $A$ là $\mathrm{P}(A)=\dfrac{\mathrm{C}_5^3\cdot 2^5}{3^8}=\dfrac{320}{6561}$.
+\end{vidumau}
+\vspace*{0.5cm}
+\begin{vidumau}
+\textbf{Ví dụ 17.} Từ các chữ số $0$, $1$, $2$, $3$, $4$, $5$ lập các số lẻ có bốn chữ số đôi một khác nhau. Lấy ngẫu nhiên một số vừa lập, tính xác suất để lấy được một số nhỏ hơn $2\,025$.
+
+\textit{Lời giải.}
+
+Số lẻ có bốn chữ số đôi một khác nhau có dạng $\overline{abcd}$. Gọi $M=\left\{0,1,2,3,4,5\right\}$.
+		\begin{itemize}
+			\item Số cách chọn $d=\left\{1,3,5\right\}$ có $3$ cách chọn.
+			\item Số cách chọn $a\in M\backslash \left\{0,d\right\}$ có $4$ cách chọn.
+			\item Chọn thứ tự $b$, $c$ trong tập $M\backslash \left\{a,d\right\}$ có $\mathrm{A}_4^2=12$ cách.
+		\end{itemize}
+		Gọi $\Omega$ là không gian mẫu.\\
+		Do đó ta lập được $3\cdot 4 \cdot 12=144$ số lẻ có bốn chữ số đôi một khác nhau.\\
+		Gọi $X$ là biến cố “Số lẻ có bốn chữ số đôi một khác nhau và nhỏ hơn $2\,025$”.\\
+		Ta có hai trường hợp:
+		\begin{itemize}
+			\item $a=2$ thì có $2$ số thoả yêu cầu là $2\,013$, $2\,015$.
+			\item $a=1$ thì số có dạng $\overline{1bcd}$. Khi đó:\\
+			Chọn $d=\left\{3,5\right\}$ có $2$ cách chọn; chọn thứ tự $b$, $c$ trong tập $A\backslash \left\{1,d\right\}$ có $\mathrm{A}_4^2=12$ cách. Suy ra số các số thuộc dạng này có $2\cdot 12=24$ số.
+		\end{itemize}
+		Do đó tập các kết quả thuận lợi cho biến cố $X$ là $2+24=26$.\\
+		Vậy xác suất cần tính là $\mathrm{P}(X)=\dfrac{26}{144}\approx 0{,}18$.
+\end{vidumau}
