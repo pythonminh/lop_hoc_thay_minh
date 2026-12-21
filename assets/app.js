@@ -1382,14 +1382,34 @@
   function showRecResult(blob, hasV) {
     const url = URL.createObjectURL(blob), ext = /mp4/.test(blob.type) ? (hasV ? "mp4" : "m4a") : /ogg/.test(blob.type) ? "ogg" : "webm";
     const now = new Date(), pad = n => String(n).padStart(2, "0");
-    const name = `${hasV ? "quay-man-hinh" : "ghi-am"}-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.${ext}`;
+    const base = `${hasV ? "Lớp Học Thầy Minh" : "Ghi âm"} ${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()} ${pad(now.getHours())}h${pad(now.getMinutes())}`;
+    const canShare = !!(navigator.canShare && navigator.share);
     const d = document.createElement("dialog"); d.className = "examDlg";
     d.innerHTML = `<form method="dialog"><h3>✅ Đã ghi xong</h3>
       ${hasV ? `<video controls playsinline src="${url}" class="recPrev"></video>` : `<audio controls src="${url}" style="width:100%"></audio>`}
-      <p class="muted sm">${name} · ${(blob.size / 1048576).toFixed(1)} MB. File chưa được lưu: bấm <b>Tải về</b> để giữ lại.</p>
-      <div class="row end wrap"><button value="cancel" class="btn">Bỏ bản ghi</button><a class="btn primary" href="${url}" download="${name}">⬇ Tải về</a></div></form>`;
+      <label class="recName">Tên file <span class="row"><input type="text" value="${esc(base)}" maxlength="120" spellcheck="false"><b>.${ext}</b></span></label>
+      <p class="muted sm">${(blob.size / 1048576).toFixed(1)} MB. File chưa được lưu: bấm <b>Tải về</b> hoặc <b>Chia sẻ</b>.</p>
+      <div class="row end wrap"><button value="cancel" class="btn">Bỏ bản ghi</button>
+        <button type="button" class="btn" data-s="share">📤 Chia sẻ (Zalo…)</button>
+        <a class="btn primary" href="${url}">⬇ Tải về</a></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => { setTimeout(() => URL.revokeObjectURL(url), 60e3); d.remove(); });
-    d.querySelector("a").addEventListener("click", () => toast("Đang tải về…"));
+    const inp = d.querySelector(".recName input");
+    // tên file: giữ chữ có dấu, bỏ kí tự cấm trong tên file
+    const fname = () => (inp.value.replace(/[\\/:*?"<>|#%&{}$!'@+`=\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim() || base) + "." + ext;
+    const a = d.querySelector("a");
+    a.addEventListener("click", () => { a.download = fname(); toast("Đang tải về: " + a.download); });
+    d.querySelector('[data-s="share"]').onclick = async () => {
+      const file = new File([blob], fname(), { type: blob.type || (hasV ? "video/mp4" : "audio/mp4") });
+      if (canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: fname(), text: "Lớp Học Thầy Minh · Zalo 0946 111 107" }); }
+        catch (e) { if (e.name !== "AbortError") toast("Không chia sẻ được: " + e.message); }
+      } else {
+        // máy không chia sẻ file trực tiếp (thường là máy tính): tải về rồi mở Zalo để gửi
+        a.download = fname(); a.click();
+        toast("Máy này không chia sẻ trực tiếp được. Đã tải file về, mở Zalo để gửi file.");
+        setTimeout(() => window.open("https://chat.zalo.me/", "_blank", "noopener"), 800);
+      }
+    };
   }
   document.addEventListener("click", e => { const q = e.target.closest?.(".recQ"); if (q) { e.preventDefault(); openRecorder(q.closest(".q")); return; } if (e.target.closest?.("[data-rec]")) openRecorder(); });
 
