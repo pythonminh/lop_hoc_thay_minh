@@ -633,3 +633,16 @@ body.studioOn .top,body.studioOn .examBar{visibility:hidden}
 .q.studio[data-lay=v] .dTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;padding:3px 5px}
 .q.studio[data-lay=v] .dTabs>*{flex:none}.q.studio[data-lay=v] .dTools{flex-wrap:nowrap;margin-left:6px;gap:3px}
 .q.studio[data-lay=v] .dTabs .dl{display:none}
+
+/* studio ghi câu & màn dọc: công cụ nhỏ gọn hơn nữa */
+.q.studio .dTabs,.q.focus .dTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:3px;padding:2px 4px}
+.q.studio .dTabs::-webkit-scrollbar,.q.focus .dTabs::-webkit-scrollbar{display:none}
+.q.studio .dTabs>*,.q.focus .dTabs>*{flex:none}.q.studio .dTools,.q.focus .dTools{flex-wrap:nowrap;margin-left:4px;gap:2px}
+.q.studio .dTabs>button,.q.studio .dTools button,.q.studio .dTools select,.q.focus .dTabs>button,.q.focus .dTools button,.q.focus .dTools select{padding:1px 5px;font-size:11.5px;border-radius:6px;min-height:24px;line-height:1.2}
+.q.studio .dTools select,.q.focus .dTools select{max-width:66px;padding:1px 2px}
+.q.studio .dTools i,.q.focus .dTools i{width:15px;height:15px;border-width:1.5px}
+.q.studio .dTabs .dl,.q.focus .dTabs .dl{display:none}
+.q.studio .zPct,.q.focus .zPct{min-width:36px!important;font-size:10.5px!important}
+.q.studio .dRail,.q.focus .dRail{top:4px;left:4px;gap:2px;padding:3px;border-radius:10px}
+.q.studio .dRail>button,.q.studio .dGroup>button,.q.focus .dRail>button,.q.focus .dGroup>button{width:28px;height:28px;font-size:15px;border-radius:7px}
+@media (orientation:portrait){.draft .dRail{gap:2px;padding:3px}.draft .dRail>button,.draft .dGroup>button{width:30px;height:30px;font-size:16px}}
