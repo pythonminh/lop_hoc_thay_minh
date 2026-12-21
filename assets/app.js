@@ -357,7 +357,7 @@
     box.innerHTML = `<div class="dTabs"><button type="button" class="on" data-t="ve">🖊 Bảng vẽ</button><button type="button" data-t="note">📝 Ghi chú</button>
         <span class="dTools"><i data-c="#1b2a3a" class="on" style="--c:#1b2a3a"></i><i data-c="#1f63b0" style="--c:#1f63b0"></i><i data-c="#c0392b" style="--c:#c0392b"></i><i data-c="#1f9a63" style="--c:#1f9a63"></i>
         <select data-a="w" title="Nét"><option value="2">Mảnh</option><option value="3.5" selected>Vừa</option><option value="7">Đậm</option></select>
-        <button type="button" data-a="erase" title="Tẩy">🧽</button><button type="button" data-a="zout" title="Thu nhỏ">➖</button><button type="button" data-a="zreset" title="Về 100%" class="zPct">100%</button><button type="button" data-a="zin" title="Phóng to">➕</button><button type="button" data-a="pan" title="Di chuyển bản vẽ (kéo bằng 1 ngón/chuột)">✋</button><select data-a="bg" title="Nền giấy"><option value="">▦ Trắng</option><option value="li">Ô li</option><option value="ot">Ô tập (ô lớn)</option><option value="thua">Hàng kẻ thưa</option><option value="day">Hàng kẻ dày</option><option value="cham">Hàng chấm</option><option value="oxy">Trục Oxy + ô</option></select><button type="button" data-a="undo" title="Hoàn tác">↶</button><button type="button" data-a="clear" title="Xóa hết">🗑</button></span><span class="dWin"><button type="button" data-a="big" title="Phóng to / thu nhỏ">⛶</button><button type="button" data-a="close" title="Đóng">✕</button></span></div>
+        <button type="button" data-a="erase" title="Tẩy">🧽</button><button type="button" data-a="img" title="Chèn hình vào bảng vẽ (hoặc dán Ctrl+V, kéo thả)">🖼 Hình</button><button type="button" data-a="zout" title="Thu nhỏ">➖</button><button type="button" data-a="zreset" title="Về 100%" class="zPct">100%</button><button type="button" data-a="zin" title="Phóng to">➕</button><button type="button" data-a="pan" title="Di chuyển bản vẽ (kéo bằng 1 ngón/chuột)">✋</button><select data-a="bg" title="Nền giấy"><option value="">▦ Trắng</option><option value="li">Ô li</option><option value="ot">Ô tập (ô lớn)</option><option value="thua">Hàng kẻ thưa</option><option value="day">Hàng kẻ dày</option><option value="cham">Hàng chấm</option><option value="oxy">Trục Oxy + ô</option></select><button type="button" data-a="undo" title="Hoàn tác">↶</button><button type="button" data-a="clear" title="Xóa hết">🗑</button></span><span class="dWin"><button type="button" data-a="big" title="Phóng to / thu nhỏ">⛶</button><button type="button" data-a="close" title="Đóng">✕</button></span></div>
       <div class="dPane" data-p="ve"><canvas></canvas></div>
       <div class="dPane" data-p="note" hidden><textarea placeholder="Ghi chú, tóm tắt, công thức… cho câu này (tự lưu trên máy)"></textarea></div>
       <p class="muted sm dHint">Nháp tự lưu trên máy này, không ảnh hưởng bài làm.</p>`;
@@ -450,6 +450,54 @@
     cv.addEventListener("pointerup", endP, true); cv.addEventListener("pointercancel", endP, true);
     box._zoom = { zin: () => zoomCenter(1.25), zout: () => zoomCenter(.8), reset: () => { ZV.s = 1; ZV.x = ZV.y = 0; applyV(); }, pan: () => { panMode = !panMode; cv.style.cursor = panMode ? "grab" : ""; return panMode; } };
     if (window.ResizeObserver) new ResizeObserver(() => applyV()).observe(pane);
+    /* ===== chèn hình vào bảng vẽ: chọn file / dán Ctrl+V / kéo thả; kéo để dời, kéo góc để đổi cỡ, ✓ để đặt ===== */
+    let ov = null;
+    const endImg = () => { if (ov) { URL.revokeObjectURL(ov.url); ov.el.remove(); ov = null; } };
+    const addImg = file => {
+      if (!file || !/^image\//.test(file.type)) { toast("Chỉ chèn được file hình (PNG, JPG…)."); return; }
+      endImg(); fit();
+      const url = URL.createObjectURL(file), im = new Image();
+      im.onerror = () => { URL.revokeObjectURL(url); toast("Không đọc được hình này."); };
+      im.onload = () => {
+        const W = cv.clientWidth, H = cv.clientHeight, k = Math.min(1, W * .6 / im.naturalWidth, H * .7 / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+        const vx = (pane.clientWidth / 2 - ZV.x) / ZV.s, vy = (pane.clientHeight / 2 - ZV.y) / ZV.s;
+        const st = { x: Math.max(0, Math.min(W - w, vx - w / 2)), y: Math.max(0, Math.min(H - h, vy - h / 2)), w, h };
+        const el = document.createElement("div"); el.className = "dImg";
+        el.innerHTML = `<img alt="" draggable="false" src="${url}"><i class="dImgH" title="Kéo để đổi cỡ"></i><div class="dImgBar"><button type="button" data-o="ok" class="btn sm primary">✓ Đặt hình</button><button type="button" data-o="no" class="btn sm">✕ Bỏ</button></div>`;
+        const put = () => { el.style.cssText = `left:${st.x}px;top:${st.y}px;width:${st.w}px;height:${st.h}px`; }; put();
+        vw.append(el); ov = { el, url };
+        let g = null;
+        el.addEventListener("pointerdown", e => {
+          if (e.target.closest(".dImgBar")) return; e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId);
+          g = { m: e.target.classList.contains("dImgH") ? "r" : "m", sx: e.clientX, sy: e.clientY, x: st.x, y: st.y, w: st.w, h: st.h };
+        });
+        el.addEventListener("pointermove", e => {
+          if (!g) return; const dx = (e.clientX - g.sx) / ZV.s, dy = (e.clientY - g.sy) / ZV.s;
+          if (g.m === "m") { st.x = g.x + dx; st.y = g.y + dy; }
+          else { const r = g.w / g.h, nw = Math.max(30, g.w + Math.max(dx, dy * r)); st.w = nw; st.h = nw / r; }
+          put();
+        });
+        el.addEventListener("pointerup", () => { g = null; }); el.addEventListener("pointercancel", () => { g = null; });
+        el.addEventListener("click", e => {
+          const b = e.target.closest("[data-o]"); if (!b) return;
+          if (b.dataset.o === "ok") {
+            if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height));
+            ctx2.save(); ctx2.globalCompositeOperation = "source-over"; ctx2.drawImage(im, st.x, st.y, st.w, st.h); ctx2.restore(); save();
+          }
+          endImg();
+        });
+      };
+      im.src = url;
+    };
+    box._addImg = addImg;
+    const onPaste = e => {
+      if (!box.isConnected) return document.removeEventListener("paste", onPaste);
+      if (e.target.closest?.("textarea,input")) return;
+      const f = [...(e.clipboardData?.files || [])].find(x => /^image\//.test(x.type)); if (f) { e.preventDefault(); addImg(f); }
+    };
+    document.addEventListener("paste", onPaste);
+    pane.addEventListener("dragover", e => { if ([...(e.dataTransfer?.types || [])].includes("Files")) e.preventDefault(); });
+    pane.addEventListener("drop", e => { const f = e.dataTransfer?.files?.[0]; if (f && /^image\//.test(f.type)) { e.preventDefault(); addImg(f); } });
     ta.oninput = save;
     box.querySelector(".dTabs").onclick = e => {
       const t = e.target.closest("[data-t]"), c = e.target.closest("[data-c]"), a = e.target.closest("[data-a]");
@@ -458,6 +506,7 @@
       if (!a) return;
       if (a.dataset.a === "erase") { erase = !erase; a.classList.toggle("on", erase); }
       
+      if (a.dataset.a === "img") { const fi = document.createElement("input"); fi.type = "file"; fi.accept = "image/*"; fi.onchange = () => box._addImg(fi.files[0]); fi.click(); }
       if (a.dataset.a === "zin") box._zoom.zin();
       if (a.dataset.a === "zout") box._zoom.zout();
       if (a.dataset.a === "zreset") box._zoom.reset();
