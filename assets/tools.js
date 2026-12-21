@@ -467,6 +467,8 @@ Không giải thích, không bọc trong \`\`\`.`;
     bar.innerHTML = `<button type="button" data-k="pen" class="on" title="Bút vẽ tay">✏️</button>
       <span class="dGroup"><button type="button" data-k="shapes" title="Hình phẳng 2D">📐</button><div class="dMenu" hidden><b>Hình phẳng 2D</b>${SHAPES.map(([t, ic, n]) => `<button type="button" data-s="${t}"><span>${ic}</span>${n}</button>`).join("")}<label class="sm"><input type="checkbox" class="dDash"> Nét đứt</label></div></span>
       <button type="button" data-k="graph" title="Đồ thị hàm số">📈</button>
+      <button type="button" data-k="ruler" title="Thước thẳng (vẽ sát cạnh thước thì nét thẳng)">📏</button>
+      <button type="button" data-k="prot" title="Thước đo độ">◠</button>
       <button type="button" data-k="3d" title="Hình không gian 3D">🧊</button>
       <button type="button" data-k="calc" title="Máy tính bỏ túi">🧮</button>`;
     box.querySelector('.dPane[data-p="ve"]').prepend(bar);

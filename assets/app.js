@@ -525,6 +525,86 @@
       im.src = url;
     };
     box._addImg = addImg;
+    /* ===== thước thẳng (có hít nét vẽ theo cạnh thước) và thước đo độ ===== */
+    const CM = 37.8, RH = 46, RB = 12; let RUL = null, PRO = null;
+    const Pz = e => { const r = pane.getBoundingClientRect(); return { x: (e.clientX - r.left - ZV.x) / ZV.s, y: (e.clientY - r.top - ZV.y) / ZV.s }; };
+    const NS = "http://www.w3.org/2000/svg";
+    const snapA = a => { const q = Math.PI / 12, n = Math.round(a / q); return Math.abs(a - n * q) < .045 ? n * q : a; };
+    const rulerSvg = L => {
+      const n = Math.round(L / CM * 10); let t = `<rect x="0.5" y="0.5" width="${L - 1}" height="${RH - 1}" rx="4" fill="#ffe9a8" fill-opacity=".9" stroke="#c9a227"/>`;
+      for (let i = 0; i <= n; i++) { const x = i * CM / 10, big = i % 10 === 0, half = i % 5 === 0; t += `<line x1="${x}" y1="0" x2="${x}" y2="${big ? 20 : half ? 14 : 9}" stroke="#5a4a14" stroke-width="${big ? 1.4 : 1}"/>`; if (big && i > 0 && i < n) t += `<text x="${x}" y="33" font-size="11" text-anchor="middle" fill="#5a4a14" font-family="system-ui,sans-serif">${i / 10}</text>`; }
+      return `<svg class="rBody" width="${L}" height="${RH}" viewBox="0 0 ${L} ${RH}" style="top:${RB}px">${t}<text x="${L - 8}" y="40" font-size="10" text-anchor="end" fill="#5a4a14" font-family="system-ui,sans-serif">cm</text></svg>`;
+    };
+    const toggleRuler = () => {
+      if (RUL) { RUL.el.remove(); RUL = null; return false; }
+      const st = { L: 20 * CM, a: 0, x: 0, y: 0 }; const el = document.createElement("div"); el.className = "dTool dRuler";
+      const W = () => st.L, Hh = () => RH + RB * 2;
+      const draw = () => { el.style.cssText = `left:${st.x}px;top:${st.y}px;width:${W()}px;height:${Hh()}px;transform:rotate(${st.a}rad)`; };
+      const build = () => { el.innerHTML = rulerSvg(st.L) + '<div class="zTop"></div><div class="zMid" title="Kéo để dời thước"></div><div class="zBot"></div><i class="rRot" title="Kéo để xoay"></i><i class="rLen" title="Kéo để đổi độ dài"></i>'; draw(); };
+      const cen = () => ({ x: st.x + W() / 2, y: st.y + Hh() / 2 });
+      const loc = p => { const c = cen(), dx = p.x - c.x, dy = p.y - c.y, co = Math.cos(st.a), si = Math.sin(st.a); return { x: co * dx + si * dy + W() / 2, y: -si * dx + co * dy + Hh() / 2 }; };
+      const wor = (lx, ly) => { const c = cen(), dx = lx - W() / 2, dy = ly - Hh() / 2, co = Math.cos(st.a), si = Math.sin(st.a); return { x: c.x + co * dx - si * dy, y: c.y + si * dx + co * dy }; };
+      const vx = (pane.clientWidth / 2 - ZV.x) / ZV.s, vy = (pane.clientHeight / 2 - ZV.y) / ZV.s;
+      st.x = Math.max(0, vx - W() / 2); st.y = Math.max(0, vy - Hh() / 2); build(); vw.append(el); RUL = { el };
+      let g = null;
+      el.addEventListener("pointerdown", e => {
+        const t = e.target; if (!t.closest(".zTop,.zMid,.zBot,.rRot,.rLen")) return; e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId); const p = Pz(e);
+        if (t.classList.contains("zMid")) g = { m: "m", px: p.x, py: p.y, x: st.x, y: st.y };
+        else if (t.classList.contains("rRot")) g = { m: "r" }; else if (t.classList.contains("rLen")) g = { m: "l", p0: wor(0, Hh() / 2) };
+        else { // hít nét vẽ theo cạnh thước
+          fit(); const top = t.classList.contains("zTop"), ly = top ? RB - width / 2 - .5 : RB + RH + width / 2 + .5, lx = Math.max(0, Math.min(W(), loc(p).x));
+          if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); g = { m: "d", ly, x0: lx };
+        }
+      });
+      el.addEventListener("pointermove", e => {
+        if (!g) return; const p = Pz(e);
+        if (g.m === "m") { st.x = g.x + p.x - g.px; st.y = g.y + p.y - g.py; draw(); }
+        else if (g.m === "r") { const c = cen(); st.a = snapA(Math.atan2(p.y - c.y, p.x - c.x) + Math.PI); draw(); }
+        else if (g.m === "l") { const l = loc(p).x; const nl = Math.max(5, Math.min(40, Math.round(l / CM))) * CM; if (nl !== st.L) { st.L = nl; const c = { x: g.p0.x + Math.cos(st.a) * nl / 2, y: g.p0.y + Math.sin(st.a) * nl / 2 }; st.x = c.x - nl / 2; st.y = c.y - Hh() / 2; build(); } }
+        else if (g.m === "d") {
+          const lx = Math.max(0, Math.min(W(), loc(p).x)), a = wor(g.x0, g.ly), b = wor(lx, g.ly);
+          ctx2.putImageData(undo[undo.length - 1], 0, 0); ctx2.save(); ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.strokeStyle = color; ctx2.lineWidth = erase ? width * 5 : width; ctx2.lineCap = "round";
+          ctx2.beginPath(); ctx2.moveTo(a.x, a.y); ctx2.lineTo(b.x, b.y); ctx2.stroke(); ctx2.restore();
+        }
+      });
+      const up = () => { if (g && g.m === "d") save(); g = null; }; el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+      return true;
+    };
+    const protSvg = R => {
+      const cx = R + 12, cy = R + 30; let t = `<path d="M${cx - R},${cy} A${R},${R} 0 0 1 ${cx + R},${cy} Z" fill="#9ccaff" fill-opacity=".28" stroke="#3a7bd5" stroke-width="1.5"/><path d="M${cx - R * .42},${cy} A${R * .42},${R * .42} 0 0 1 ${cx + R * .42},${cy}" fill="none" stroke="#3a7bd5" stroke-opacity=".5"/>`;
+      const pt = (r, d) => [cx + r * Math.cos(d * Math.PI / 180), cy - r * Math.sin(d * Math.PI / 180)];
+      for (let d = 0; d <= 180; d++) { const L = d % 10 === 0 ? 14 : d % 5 === 0 ? 10 : 6, [x1, y1] = pt(R, d), [x2, y2] = pt(R - L, d); t += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1d4f91" stroke-width="${d % 10 === 0 ? 1.3 : .8}"/>`; }
+      for (let d = 0; d <= 180; d += 10) { const [x, y] = pt(R - 25, d), [x2, y2] = pt(R * .42 + 12, d); t += `<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" font-size="10" text-anchor="middle" fill="#1d4f91" font-family="system-ui,sans-serif">${d}</text><text x="${x2.toFixed(1)}" y="${(y2 + 3.5).toFixed(1)}" font-size="9" text-anchor="middle" fill="#7a8aa0" font-family="system-ui,sans-serif">${180 - d}</text>`; }
+      for (let d = 0; d <= 180; d += 30) { const [x, y] = pt(R, d), [x2, y2] = pt(R * .42, d); t += `<line x1="${x2.toFixed(1)}" y1="${y2.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#3a7bd5" stroke-opacity=".25"/>`; }
+      t += `<line x1="${cx - R - 8}" y1="${cy}" x2="${cx + R + 8}" y2="${cy}" stroke="#1d4f91"/><circle cx="${cx}" cy="${cy}" r="3" fill="#c0392b"/>`;
+      return `<svg class="pBody" width="${2 * R + 24}" height="${R + 54}" viewBox="0 0 ${2 * R + 24} ${R + 54}">${t}</svg>`;
+    };
+    const toggleProt = () => {
+      if (PRO) { PRO.el.remove(); PRO = null; return false; }
+      const st = { R: 170, a: 0, x: 0, y: 0 }; const el = document.createElement("div"); el.className = "dTool dProt";
+      const cx = () => st.R + 12, cy = () => st.R + 30, c0 = () => ({ x: st.x + cx(), y: st.y + cy() });
+      const draw = () => { el.style.cssText = `left:${st.x}px;top:${st.y}px;width:${2 * st.R + 24}px;height:${st.R + 54}px;transform-origin:${cx()}px ${cy()}px;transform:rotate(${st.a}rad)`; };
+      const build = () => { el.innerHTML = protSvg(st.R) + `<i class="pMove" title="Kéo để dời thước đo độ" style="left:${cx() - 15}px;top:${cy() - 36}px">✥</i><i class="pRot" title="Kéo để xoay" style="left:${cx() + st.R + 6}px;top:${cy() - 14}px"></i><i class="pSize" title="Kéo để đổi cỡ" style="left:${cx() - 10}px;top:6px"></i>`; draw(); };
+      const vx = (pane.clientWidth / 2 - ZV.x) / ZV.s, vy = (pane.clientHeight / 2 - ZV.y) / ZV.s;
+      st.x = Math.max(0, vx - cx()); st.y = Math.max(0, vy - cy() + 40); build(); vw.append(el); PRO = { el };
+      let g = null;
+      el.addEventListener("pointerdown", e => {
+        const t = e.target; if (!t.classList.contains("pMove") && !t.classList.contains("pRot") && !t.classList.contains("pSize")) return; e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId); const p = Pz(e);
+        g = t.classList.contains("pMove") ? { m: "m", px: p.x, py: p.y, x: st.x, y: st.y } : t.classList.contains("pRot") ? { m: "r" } : { m: "s", c: c0(), R: st.R, d0: Math.hypot(p.x - c0().x, p.y - c0().y) || 1 };
+      });
+      el.addEventListener("pointermove", e => {
+        if (!g) return; const p = Pz(e);
+        if (g.m === "m") { st.x = g.x + p.x - g.px; st.y = g.y + p.y - g.py; draw(); }
+        else if (g.m === "r") { const c = c0(); st.a = snapA(Math.atan2(p.y - c.y, p.x - c.x)); draw(); }
+        else { const nr = Math.max(80, Math.min(420, Math.round(g.R * Math.hypot(p.x - g.c.x, p.y - g.c.y) / g.d0))); if (nr !== st.R) { st.R = nr; st.x = g.c.x - cx(); st.y = g.c.y - cy(); build(); } }
+      });
+      const up = () => { g = null; }; el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+      return true;
+    };
+    box.addEventListener("click", e => {
+      const b = e.target.closest('.dRail [data-k="ruler"],.dRail [data-k="prot"]'); if (!b) return;
+      const on = b.dataset.k === "ruler" ? toggleRuler() : toggleProt(); b.classList.toggle("on", on);
+    });
     const onPaste = e => {
       if (!box.isConnected) return document.removeEventListener("paste", onPaste);
       if (e.target.closest?.("textarea,input")) return;
