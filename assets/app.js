@@ -1849,6 +1849,9 @@
         <button type="button" class="btn" data-s="share">📤 Chia sẻ (Zalo…)</button>
         <a class="btn primary" href="${url}">⬇ Tải về</a></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => { setTimeout(() => URL.revokeObjectURL(url), 60e3); d.remove(); });
+    // video dọc/vuông: khung xem lại ôm sát video, không còn 2 dải đen hai bên
+    const pv = d.querySelector("video.recPrev");
+    pv?.addEventListener("loadedmetadata", () => { if (pv.videoWidth && pv.videoHeight) { pv.style.aspectRatio = pv.videoWidth + " / " + pv.videoHeight; pv.classList.toggle("tall", pv.videoHeight >= pv.videoWidth * .9); } });
     const inp = d.querySelector(".recName input");
     d.querySelector('[data-s="again"]')?.addEventListener("click", () => { if (!confirm("Bỏ bản ghi này và ghi lại?")) return; d.close(); ex.again(); });
     // tên file: giữ chữ có dấu, bỏ kí tự cấm trong tên file
