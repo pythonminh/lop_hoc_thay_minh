@@ -1294,12 +1294,12 @@
       try {
         const el = scroller(); inlineMjx(el);
         const cw = el === card ? (card.querySelector(".qh")?.offsetWidth || el.clientWidth) : el.clientWidth;
-        const url = await htmlToImage.toPng(el, { width: cw, pixelRatio: 1.5, backgroundColor: "#fff", filter: n => !(n.classList && ["draft", "solution", "qh", "qa"].some(c => n.classList.contains(c))),
+        const url = await htmlToImage.toPng(el, { width: cw, pixelRatio: 1.5, backgroundColor: "#fff", filter: n => !(n.classList && (["draft", "solution", "qa"].some(c => n.classList.contains(c)) || (n.tagName === "BUTTON" && n.closest(".qh")))),
           height: el.scrollHeight, style: { display: "block", width: cw + "px", maxHeight: "none", overflow: "visible", position: "static", inset: "auto", height: el.scrollHeight + "px", padding: "8px" } });
         const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; }); qImg = im;
         // chiều cao phần đề (trước các phương án) để ghim cố định khi phải cuộn
-        const st = el.querySelector(".stem"), hd = el.querySelector(".qh");
-        stemH = st ? (st.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop - (hd && el.contains(hd) ? hd.offsetHeight : 0) + 14) * (im.width / cw) : 0;
+        const st = el.querySelector(".stem");
+        stemH = st ? (st.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop + 14) * (im.width / cw) : 0;
       } catch (e) { console.warn(e); } finally { snapping = false; }
     };
     await snap();
