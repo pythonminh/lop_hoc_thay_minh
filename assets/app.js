@@ -324,9 +324,20 @@
     document.querySelectorAll('.q.split .draft [data-a="big"]').forEach(w => { w.textContent = "⛶"; w.title = "Toàn màn hình"; });
     document.body.classList.remove("draftBig");
   }));
+  function focusDraft(card, box) {
+    if (card.classList.contains("focus")) return;
+    const top = document.createElement("div"); top.className = "qTop";
+    [...card.children].filter(c => c !== box && !c.classList.contains("solution")).forEach(c => top.append(c));
+    card.prepend(top); card.classList.add("focus"); document.body.classList.add("focusOn");
+  }
+  function unfocusDraft(card) {
+    const top = card.querySelector(":scope > .qTop"); if (!top) return;
+    top.replaceWith(...top.childNodes); card.classList.remove("focus"); document.body.classList.remove("focusOn");
+    card.scrollIntoView({ block: "start" });
+  }
   function toggleDraft(card) {
     const open = card.querySelector(".draft");
-    if (open) { open.remove(); card.querySelector(".draftBtn")?.classList.remove("on"); card.classList.remove("split"); document.body.classList.remove("splitOn"); return; }
+    if (open) { open.remove(); card.querySelector(".draftBtn")?.classList.remove("on"); card.classList.remove("split"); document.body.classList.remove("splitOn"); unfocusDraft(card); return; }
     card.querySelector(".draftBtn")?.classList.add("on");
     const K = draftKey(card); let data = {}; try { data = JSON.parse(localStorage.getItem(K) || "{}"); } catch {}
     const box = document.createElement("div"); box.className = "draft";
@@ -340,8 +351,13 @@
     const ref = card.querySelector(".solution") || null; card.insertBefore(box, ref);
     // điện thoại xoay ngang: câu hỏi bên trái, nháp bên phải (toàn màn hình)
     const LAND = matchMedia("(orientation: landscape) and (max-height: 560px)");
-    const split = () => { if (!box.isConnected) return LAND.removeEventListener("change", split); const on = LAND.matches; card.classList.toggle("split", on); document.body.classList.toggle("splitOn", on); requestAnimationFrame(() => fit()); };
+    const split = () => { if (!box.isConnected) return LAND.removeEventListener("change", split); const on = LAND.matches || (!!card.dataset.rec && !matchMedia("(orientation: portrait) and (max-width: 820px)").matches); card.classList.toggle("split", on); document.body.classList.toggle("splitOn", on); requestAnimationFrame(() => fit()); };
     LAND.addEventListener("change", split); requestAnimationFrame(split);
+    card._layout = () => { split(); focus(); };
+    // điện thoại dọc: chỉ còn câu này — đề ở trên (cuộn được), vùng nháp rộng phía dưới
+    const PORT = matchMedia("(orientation: portrait) and (max-width: 820px)");
+    const focus = () => { if (!box.isConnected) return PORT.removeEventListener("change", focus); split(); PORT.matches ? focusDraft(card, box) : unfocusDraft(card); requestAnimationFrame(() => fit()); };
+    PORT.addEventListener("change", focus); requestAnimationFrame(focus);
     const cv = box.querySelector("canvas"), ctx2 = cv.getContext("2d"), ta = box.querySelector("textarea");
     ta.value = data.note || "";
     let inited = false, color = "#1b2a3a", width = 3.5, erase = false, drawing = false, last = null, undo = [], saveT = null;
@@ -382,6 +398,7 @@
         last = p; mid = m;
       }
     };
+    ["touchstart", "touchmove"].forEach(t => cv.addEventListener(t, e => { if (e.touches.length === 1) e.preventDefault(); }, { passive: false }));
     cv.onpointerup = cv.onpointercancel = () => { if (drawing === "tool") { drawing = false; return tool.up(); } if (drawing) { drawing = false; ctx2.beginPath(); ctx2.moveTo(mid.x, mid.y); ctx2.lineTo(last.x, last.y); ctx2.stroke(); save(); } };
     ta.oninput = save;
     box.querySelector(".dTabs").onclick = e => {
@@ -1182,13 +1199,14 @@
   function openRecorder(card) {
     if (REC) { toast("Đang ghi: bấm ⏹ Dừng ở góc trái phía dưới."); return; }
     if (!window.MediaRecorder) { toast("Trình duyệt này chưa hỗ trợ ghi hình. Hãy dùng Chrome hoặc Edge."); return; }
-    const canScreen = !!navigator.mediaDevices?.getDisplayMedia, canMic = !!navigator.mediaDevices?.getUserMedia;
+    const canScreen = !!navigator.mediaDevices?.getDisplayMedia, canMic = !!navigator.mediaDevices?.getUserMedia, canCard = !!HTMLCanvasElement.prototype.captureStream;
     const d = document.createElement("dialog"); d.className = "examDlg";
     d.innerHTML = `<form method="dialog"><h3>${card ? "⏺ Ghi riêng câu này" : "⏺ Ghi hình / ghi âm"}</h3>
-      <label class="chk"><input type="checkbox" name="screen" ${canScreen ? "checked" : "disabled"}> Quay màn hình${canScreen ? "" : " (thiết bị này không hỗ trợ)"}</label>
+      ${card ? `<label class="chk"><input type="checkbox" name="screen" ${canCard ? "checked" : "disabled"}> Quay khung câu này + bảng nháp${canCard ? "" : " (trình duyệt này không hỗ trợ)"}</label>`
+        : `<label class="chk"><input type="checkbox" name="screen" ${canScreen ? "checked" : "disabled"}> Quay màn hình${canScreen ? "" : " (thiết bị này không hỗ trợ)"}</label>`}
       <label class="chk"><input type="checkbox" name="mic" ${canMic ? "checked" : "disabled"}> Ghi âm micro (giọng giảng/giọng em)</label>
       <label class="chk" ${card ? "hidden" : ""}><input type="checkbox" name="sys"> Kèm âm thanh của máy/tab <small class="muted">(chỉ Chrome/Edge, chọn "Chia sẻ âm thanh")</small></label>
-      <p class="muted sm">${card ? "Chỉ quay <b>khung câu hỏi này</b> (đề + bảng nháp + lời giải nếu mở), không lấy câu khác. Khi trình duyệt hỏi, chọn thẻ <b>Tab này</b>. Chỉ Chrome/Edge trên máy tính; cuộn để câu nằm trọn trong màn hình." : "Khi trình duyệt hỏi, chọn <b>Toàn bộ màn hình</b> hoặc tab này."} Bản ghi được lưu ngay trên máy bạn và <b>không tải lên mạng</b>. Ghi lâu sẽ nặng vì file lưu trong bộ nhớ đến khi bấm Dừng.</p>
+      <p class="muted sm">${card ? "Màn hình chỉ còn <b>câu này</b>: đề ở trên/bên trái, <b>bảng nháp lớn</b> để viết. Video chỉ quay đề + bảng nháp, chạy được cả trên <b>điện thoại</b> (Chrome, Safari). Cuộn phần đề thì video cuộn theo." : "Khi trình duyệt hỏi, chọn <b>Toàn bộ màn hình</b> hoặc tab này."} Bản ghi được lưu ngay trên máy bạn và <b>không tải lên mạng</b>. Ghi lâu sẽ nặng vì file lưu trong bộ nhớ đến khi bấm Dừng.</p>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">Bắt đầu ghi</button></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
     d.addEventListener("submit", e => {
@@ -1199,6 +1217,7 @@
   }
   async function startRec(o) {
     if (!o.screen && !o.mic) { toast("Hãy chọn quay màn hình hoặc ghi âm."); return; }
+    if (o.card && o.screen) return startCardRec(o);
     const all = []; let vs = null, mic = null, cropObs = null;
     if (o.card && o.screen && !(window.CropTarget && window.CropTarget.fromElement)) { toast("Trình duyệt này không quay riêng 1 câu được (cần Chrome/Edge trên máy tính). Bạn vẫn có thể ghi âm riêng."); return; }
     try {
@@ -1246,6 +1265,86 @@
     vs?.getVideoTracks()[0]?.addEventListener("ended", stop);
     if (o.card) { const watch = setInterval(() => { if (!o.card.isConnected) { clearInterval(watch); stop(); toast("Câu hỏi đã đổi/đóng nên dừng ghi."); } }, 700); rec.addEventListener("stop", () => { clearInterval(watch); cropObs?.disconnect(); }); } // người dùng bấm "Ngừng chia sẻ" của trình duyệt
     REC = { rec, stop }; rec.start(1000); toast(hasV ? "Bắt đầu quay màn hình." : "Bắt đầu ghi âm.");
+  }
+  /* ghi riêng 1 câu: ghép ảnh đề + bảng nháp vào 1 canvas rồi quay canvas đó (chạy cả trên điện thoại, không cần chia sẻ màn hình) */
+  const loadH2I = () => window.htmlToImage ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "vendor/html-to-image.js"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được bộ chụp đề.")); document.head.append(sc); });
+  // MathJax dùng chung bộ glyph (<use href="#…">) ở chỗ khác trong trang: chép glyph vào từng công thức để ảnh chụp không mất chữ
+  function inlineMjx(root) {
+    root.querySelectorAll("mjx-container svg").forEach(svg => {
+      if (svg.dataset.ld) return; const ids = new Set();
+      svg.querySelectorAll("use").forEach(u => { const h = u.getAttribute("href") || u.getAttribute("xlink:href"); if (h && h[0] === "#") ids.add(h.slice(1)); });
+      if (!ids.size) return; const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+      ids.forEach(id => { const g = document.getElementById(id); if (g) defs.append(g.cloneNode(true)); });
+      svg.prepend(defs); svg.dataset.ld = "1";
+    });
+  }
+  async function startCardRec(o) {
+    const card = o.card;
+    try { await loadH2I(); } catch (e) { toast(e.message); return; }
+    card.dataset.rec = "1";
+    if (!card.querySelector(".draft")) toggleDraft(card); else card._layout?.();
+    await new Promise(r => setTimeout(r, 400));
+    const box = card.querySelector(".draft"), cv = box.querySelector("canvas");
+    const portrait = card.classList.contains("focus");
+    const scroller = () => card.querySelector(":scope > .qTop") || card;
+    // ảnh đề (mọi thứ trừ bảng nháp, lời giải)
+    let qImg = null, snapT = null, snapping = false;
+    const snap = async () => {
+      if (snapping) return; snapping = true;
+      try {
+        const el = scroller(); inlineMjx(el);
+        const cw = el === card ? (card.querySelector(".qh")?.offsetWidth || el.clientWidth) : el.clientWidth;
+        const url = await htmlToImage.toPng(el, { width: cw, pixelRatio: 1.5, backgroundColor: "#fff", filter: n => !(n.classList && (n.classList.contains("draft") || n.classList.contains("solution") || n.classList.contains("qh"))),
+          height: el.scrollHeight, style: { display: "block", width: cw + "px", maxHeight: "none", overflow: "visible", position: "static", inset: "auto", height: el.scrollHeight + "px", padding: "8px" } });
+        const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; }); qImg = im;
+      } catch (e) { console.warn(e); } finally { snapping = false; }
+    };
+    await snap();
+    const reSnap = () => { clearTimeout(snapT); snapT = setTimeout(snap, 600); };
+    const W = portrait ? 720 : 1280, H = portrait ? 1280 : 720, out = document.createElement("canvas"); out.width = W; out.height = H;
+    const g = out.getContext("2d");
+    const frame = () => {
+      g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+      const qa = portrait ? { x: 0, y: 0, w: W, h: Math.round(H * .36) } : { x: 0, y: 0, w: Math.round(W * .44), h: H };
+      const da = portrait ? { x: 0, y: qa.h + 4, w: W, h: H - qa.h - 4 } : { x: qa.w + 4, y: 0, w: W - qa.w - 4, h: H };
+      if (qImg && qImg.width) {
+        const el = scroller(), k = qa.w / qImg.width, visH = qa.h / k;
+        const maxS = Math.max(0, qImg.height - visH), sc = el.scrollHeight > el.clientHeight ? el.scrollTop / (el.scrollHeight - el.clientHeight) : 0;
+        const sy = Math.min(maxS, sc * maxS), sh = Math.min(qImg.height - sy, visH);
+        g.drawImage(qImg, 0, sy, qImg.width, sh, qa.x, qa.y, qa.w, sh * k);
+      }
+      g.fillStyle = "#c9dcf3"; portrait ? g.fillRect(0, qa.h, W, 4) : g.fillRect(qa.w, 0, 4, H);
+      g.fillStyle = "#fffef8"; g.fillRect(da.x, da.y, da.w, da.h);
+      if (cv.width && cv.height) { const k = Math.min(da.w / cv.width, da.h / cv.height); g.drawImage(cv, da.x, da.y, cv.width * k, cv.height * k); }
+    };
+    frame();
+    const vt = out.captureStream(24).getVideoTracks()[0];
+    let mic = null;
+    if (o.mic) { try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { toast("Không mở được micro, chỉ quay hình."); } }
+    const stream = new MediaStream([vt, ...(mic ? mic.getAudioTracks() : [])]);
+    const mime = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4;codecs=avc1,mp4a", "video/mp4"].find(t => MediaRecorder.isTypeSupported(t)) || "";
+    let rec; try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 1.5e6 } : {}); } catch (e) { stream.getTracks().forEach(t => t.stop()); delete card.dataset.rec; toast("Không tạo được bộ ghi: " + e.message); return; }
+    const chunks = []; rec.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
+    let alive = true; const loop = () => { if (!alive) return; frame(); requestAnimationFrame(loop); }; loop();
+    const tick = setInterval(() => { if (alive && document.hidden) frame(); }, 250); // rAF dừng khi ẩn tab
+    const top = scroller(); top.addEventListener("click", reSnap, true);
+    const pill = document.createElement("div"); pill.className = "recPill";
+    pill.innerHTML = `<i class="recDot"></i><b>00:00</b><span>Đang ghi câu này</span><button type="button" class="btn sm">⏹ Dừng</button>`;
+    document.body.append(pill);
+    const t0 = Date.now(), clock = setInterval(() => { pill.querySelector("b").textContent = fmtT(Math.round((Date.now() - t0) / 1000)); }, 500);
+    const warn = e => { e.preventDefault(); e.returnValue = ""; };
+    window.addEventListener("beforeunload", warn);
+    const stop = () => { if (rec.state !== "inactive") rec.stop(); };
+    const watch = setInterval(() => { if (!card.isConnected || !card.querySelector(".draft")) { stop(); } }, 700);
+    rec.onstop = () => {
+      alive = false; clearInterval(tick); clearInterval(clock); clearInterval(watch); pill.remove(); top.removeEventListener("click", reSnap, true);
+      stream.getTracks().forEach(t => t.stop()); window.removeEventListener("beforeunload", warn); REC = null;
+      delete card.dataset.rec; card._layout?.();
+      if (!chunks.length) { toast("Bản ghi trống."); return; }
+      showRecResult(new Blob(chunks, { type: rec.mimeType || mime || "video/webm" }), true);
+    };
+    pill.querySelector("button").onclick = stop;
+    REC = { rec, stop }; rec.start(1000); toast("Bắt đầu ghi câu này. Viết trên bảng nháp, bấm ⏹ Dừng khi xong.");
   }
   function showRecResult(blob, hasV) {
     const url = URL.createObjectURL(blob), ext = /mp4/.test(blob.type) ? "mp4" : /ogg/.test(blob.type) ? "ogg" : "webm";
