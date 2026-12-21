@@ -1120,10 +1120,21 @@
   function examDialog(f, doc, assign) {
     const d = document.createElement("dialog"); d.className = "examDlg";
     const n = doc.qs.length, def = f.kind === "exam" ? (f.term === "THPT" ? (f.subject === "Toán" ? 90 : 50) : 45) : Math.min(90, Math.max(10, Math.round(n * 1.5 / 5) * 5));
+    const TYPES = ["TN", "DS", "TLN", "TL"].filter(t => doc.qs.some(q => q.type === t)), QUOTA = { TN: 18, DS: 4, TLN: 6, TL: 4 };
+    const LV = ["NB", "TH", "VD", "VDC", ""].filter(l => doc.qs.some(q => (q.level || "") === l)), hasLv = LV.length >= 2;
+    const DANGS = [...new Set(doc.qs.map(q => q.dang || "").filter(Boolean))], hasDang = DANGS.length >= 2;
+    const cntOf = pred => doc.qs.filter(pred).length, hasThpt = cntOf(q => q.type === "TN") > 0 && (cntOf(q => q.type === "DS") > 0 || cntOf(q => q.type === "TLN") > 0);
     d.innerHTML = `<form method="dialog"><h3>${assign ? "Giao đề cho học sinh" : "Làm bài có tính giờ"}</h3>
       <label>Tên bài<input name="t" value="${esc(defTitle(f))}"></label>
       <div class="row"><label>Thời gian (phút)<input name="m" type="number" min="1" max="180" value="${def}"></label>
-      <label>Số câu<select name="pick"><option value="all">Tất cả ${n} câu</option>${n > 10 ? `<option value="10">Ngẫu nhiên 10 câu</option>` : ""}${n > 20 ? `<option value="20">Ngẫu nhiên 20 câu</option>` : ""}${n > 28 ? `<option value="28">Ngẫu nhiên 28 câu</option>` : ""}</select></label></div>
+      </div>
+      <label>Chọn câu<select name="pick"><option value="all">Tất cả ${n} câu</option>${n > 10 ? `<option value="10">Ngẫu nhiên 10 câu</option>` : ""}${n > 20 ? `<option value="20">Ngẫu nhiên 20 câu</option>` : ""}${n > 28 ? `<option value="28">Ngẫu nhiên 28 câu</option>` : ""}<option value="part">Theo số câu từng phần</option>${hasLv ? '<option value="matrix">Theo ma trận (phần × mức độ)</option>' : ""}${hasDang ? '<option value="dang">Theo dạng bài</option>' : ""}</select></label>
+      <div class="pickBox" data-m="part" hidden>${hasThpt ? '<button type="button" class="btn sm" data-preset="thpt">Cấu trúc THPT 2025: 18 TN · 4 Đ/S · 6 TLN</button>' : ""}
+        <table class="pickT"><tr><th>Phần</th><th>Có</th><th>Lấy</th></tr>${TYPES.map(t => { const a = cntOf(q => q.type === t); return `<tr><td>${TYPE_NAME[t]}</td><td>${a}</td><td><input class="pk" type="number" min="0" max="${a}" data-t="${t}" value="${Math.min(a, QUOTA[t] || a)}"></td></tr>`; }).join("")}</table></div>
+      ${hasLv ? `<div class="pickBox" data-m="matrix" hidden><p class="muted sm">Nhập số câu cần lấy ở mỗi ô (phần × mức độ). Ô gạch là không có câu.</p>
+        <table class="pickT"><tr><th></th>${LV.map(l => `<th>${l ? LEVEL_NAME[l] : "Chưa phân mức"}</th>`).join("")}</tr>${TYPES.map(t => `<tr><td>${TYPE_NAME[t]}</td>${LV.map(l => { const a = cntOf(q => q.type === t && (q.level || "") === l); return a ? `<td><input class="pk" type="number" min="0" max="${a}" data-t="${t}" data-l="${l}" value="${Math.round(a / 2)}" title="Có ${a} câu"><small>/${a}</small></td>` : "<td>–</td>"; }).join("")}</tr>`).join("")}</table></div>` : ""}
+      ${hasDang ? `<div class="pickBox" data-m="dang" hidden><table class="pickT"><tr><th>Dạng bài</th><th>Có</th><th>Lấy</th></tr>${DANGS.map(g => { const a = cntOf(q => q.dang === g); return `<tr><td>${esc(g)}</td><td>${a}</td><td><input class="pk" type="number" min="0" max="${a}" data-d="${esc(g)}" value="${Math.min(a, 3)}"></td></tr>`; }).join("")}</table></div>` : ""}
+      <p class="muted sm" id="pickTotal"></p>
       <label>Sau khi nộp<select name="r"><option value="e">Chỉ xem điểm và câu đúng/sai</option><option value="p">Xem cả đáp án (lời giải vẫn cần VIP)</option></select></label>
       ${assign ? `<div class="row"><label>Bắt đầu<select name="sm"><option value="self">Mỗi em tự bấm bắt đầu</option><option value="all">Cả lớp làm chung, bắt đầu cùng lúc</option></select></label>
       <label class="startAt" hidden>Giờ bắt đầu<input name="at" type="time"></label></div>` : ""}
@@ -1135,11 +1146,34 @@
       const soon = new Date(Date.now() + 5 * 60e3); at.value = `${String(soon.getHours()).padStart(2, "0")}:${String(soon.getMinutes()).padStart(2, "0")}`;
       sm.onchange = () => { d.querySelector(".startAt").hidden = sm.value !== "all"; };
     }
+    const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const take = (pred, k) => shuffle(doc.qs.filter(pred)).slice(0, k).map(q => q.no);
+    const val = el => Math.max(0, Math.min(+el.max, Math.floor(+el.value || 0)));
+    const box = m => d.querySelector(`.pickBox[data-m="${m}"]`);
+    function choose(mode) {
+      let r;
+      if (mode === "all") r = doc.qs.map(q => q.no);
+      else if (mode === "part") r = [...box("part").querySelectorAll(".pk")].flatMap(i => take(q => q.type === i.dataset.t, val(i)));
+      else if (mode === "matrix") r = [...box("matrix").querySelectorAll(".pk")].flatMap(i => take(q => q.type === i.dataset.t && (q.level || "") === i.dataset.l, val(i)));
+      else if (mode === "dang") r = [...box("dang").querySelectorAll(".pk")].flatMap(i => take(q => q.dang === i.dataset.d, val(i)));
+      else r = take(() => true, +mode);
+      return r.sort((a, b) => a - b);
+    }
+    const sel = d.querySelector('[name="pick"]'), tot = d.querySelector("#pickTotal");
+    const refresh = () => {
+      d.querySelectorAll(".pickBox").forEach(b => { b.hidden = b.dataset.m !== sel.value; });
+      const b = box(sel.value);
+      tot.textContent = b ? `Tổng: ${[...b.querySelectorAll(".pk")].reduce((x, i) => x + val(i), 0)} câu (chọn ngẫu nhiên trong từng ô).` : "";
+    };
+    sel.onchange = refresh; d.addEventListener("input", e => { if (e.target.classList.contains("pk")) refresh(); }); refresh();
+    d.querySelector('[data-preset="thpt"]')?.addEventListener("click", () => {
+      d.querySelectorAll('.pickBox[data-m="part"] .pk').forEach(i => { i.value = Math.min(+i.max, { TN: 18, DS: 4, TLN: 6 }[i.dataset.t] ?? 0); }); refresh();
+    });
     d.addEventListener("submit", e => {
       if (e.submitter?.value !== "ok") return; e.preventDefault();
       const fd = new FormData(d.querySelector("form")), m = Math.max(1, Math.min(180, +fd.get("m") || def));
-      let qs = doc.qs.map(q => q.no);
-      if (fd.get("pick") !== "all") { qs = qs.sort(() => Math.random() - .5).slice(0, +fd.get("pick")).sort((a, b) => a - b); }
+      let qs = choose(fd.get("pick"));
+      if (!qs.length) { toast("Chưa chọn câu nào: hãy nhập số câu cần lấy."); return; }
       const t = String(fd.get("t")).slice(0, 120).trim();
       let startMs = 0;
       if (assign && fd.get("sm") === "all") {
