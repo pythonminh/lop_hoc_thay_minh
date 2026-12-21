@@ -651,7 +651,7 @@
       stamp: img => { fit(); pushUndo(); const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(1, (w - 20) / img.width, (h - 20) / img.height); ctx2.save(); ctx2.globalCompositeOperation = "source-over"; ctx2.drawImage(img, (w - img.width * k) / 2, (h - img.height * k) / 2, img.width * k, img.height * k); ctx2.restore(); save(); } };
     loadTools().then(() => window.LHMTools.attach(api)).catch(() => {});
   }
-  const loadTools = () => window.LHMTools ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/tools.js?v=3"; s.onload = res; s.onerror = rej; document.head.append(s); });
+  const loadTools = () => window.LHMTools ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/tools.js?v=4"; s.onload = res; s.onerror = rej; document.head.append(s); });
   // đánh dấu những câu đã có nháp
   function markDrafts(root = document) {
     for (const c of root.querySelectorAll(".q")) { let has = false; try { has = !!localStorage.getItem(draftKey(c)); } catch {} c.querySelector(".draftBtn")?.classList.toggle("has", has); }
