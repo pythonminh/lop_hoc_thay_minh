@@ -1288,34 +1288,53 @@
     const portrait = card.classList.contains("focus");
     const scroller = () => card.querySelector(":scope > .qTop") || card;
     // ảnh đề (mọi thứ trừ bảng nháp, lời giải)
-    let qImg = null, snapT = null, snapping = false;
+    let qImg = null, snapT = null, snapping = false, stemH = 0;
     const snap = async () => {
       if (snapping) return; snapping = true;
       try {
         const el = scroller(); inlineMjx(el);
         const cw = el === card ? (card.querySelector(".qh")?.offsetWidth || el.clientWidth) : el.clientWidth;
-        const url = await htmlToImage.toPng(el, { width: cw, pixelRatio: 1.5, backgroundColor: "#fff", filter: n => !(n.classList && (n.classList.contains("draft") || n.classList.contains("solution") || n.classList.contains("qh"))),
+        const url = await htmlToImage.toPng(el, { width: cw, pixelRatio: 1.5, backgroundColor: "#fff", filter: n => !(n.classList && ["draft", "solution", "qh", "qa"].some(c => n.classList.contains(c))),
           height: el.scrollHeight, style: { display: "block", width: cw + "px", maxHeight: "none", overflow: "visible", position: "static", inset: "auto", height: el.scrollHeight + "px", padding: "8px" } });
         const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; }); qImg = im;
+        // chiều cao phần đề (trước các phương án) để ghim cố định khi phải cuộn
+        const st = el.querySelector(".stem"), hd = el.querySelector(".qh");
+        stemH = st ? (st.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop - (hd && el.contains(hd) ? hd.offsetHeight : 0) + 14) * (im.width / cw) : 0;
       } catch (e) { console.warn(e); } finally { snapping = false; }
     };
     await snap();
     const reSnap = () => { clearTimeout(snapT); snapT = setTimeout(snap, 600); };
     const W = portrait ? 720 : 1280, H = portrait ? 1280 : 720, out = document.createElement("canvas"); out.width = W; out.height = H;
     const g = out.getContext("2d");
+    // bố cục video: cố gắng thấy TOÀN BỘ đề; đề quá dài (vd. Đ/S) thì giữ cỡ chữ và cuộn theo phần đề trên màn hình
     const frame = () => {
       g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
-      const qa = portrait ? { x: 0, y: 0, w: W, h: Math.round(H * .36) } : { x: 0, y: 0, w: Math.round(W * .44), h: H };
-      const da = portrait ? { x: 0, y: qa.h + 4, w: W, h: H - qa.h - 4 } : { x: qa.w + 4, y: 0, w: W - qa.w - 4, h: H };
+      let qa = portrait ? { x: 0, y: 0, w: W, h: Math.round(H * .36) } : { x: 0, y: 0, w: Math.round(W * .44), h: H };
       if (qImg && qImg.width) {
-        const el = scroller(), k = qa.w / qImg.width, visH = qa.h / k;
-        const maxS = Math.max(0, qImg.height - visH), sc = el.scrollHeight > el.clientHeight ? el.scrollTop / (el.scrollHeight - el.clientHeight) : 0;
-        const sy = Math.min(maxS, sc * maxS), sh = Math.min(qImg.height - sy, visH);
-        g.drawImage(qImg, 0, sy, qImg.width, sh, qa.x, qa.y, qa.w, sh * k);
+        const iw = qImg.width, ih = qImg.height, kw = qa.w / iw;
+        if (portrait) qa.h = Math.round(Math.min(H * .55, Math.max(H * .25, ih * kw)));
+        const el = scroller(), kf = Math.min(kw, qa.h / ih);
+        if (ih * kw <= qa.h + 1 || kf >= kw * .72) {
+          // vừa khung (hoặc thu nhỏ chút vẫn đọc được): hiện trọn đề
+          const dw = iw * kf, dh = ih * kf; g.drawImage(qImg, qa.x + (qa.w - dw) / 2, qa.y + (qa.h - dh) / 2, dw, dh);
+        } else {
+          // đề dài: giữ cỡ chữ, cuộn theo vị trí cuộn của phần đề trên màn hình
+          const r = el.scrollHeight > el.clientHeight ? el.scrollTop / (el.scrollHeight - el.clientHeight) : 0;
+          // phần đề ngắn: ghim đề ở trên, chỉ các phương án cuộn bên dưới
+          const pin = stemH > 0 && stemH * kw <= qa.h * .55 ? stemH : 0, ph = pin * kw;
+          if (pin) { g.drawImage(qImg, 0, 0, iw, pin, qa.x, qa.y, qa.w, ph); g.fillStyle = "#d6e4f7"; g.fillRect(qa.x + 8, qa.y + ph + 1, qa.w - 16, 2); }
+          const ay = qa.y + ph + (pin ? 4 : 0), ah = qa.h - (ay - qa.y), visH = ah / kw, maxS = Math.max(0, ih - pin - visH);
+          const sy = pin + Math.min(maxS, r * maxS);
+          g.drawImage(qImg, 0, sy, iw, visH, qa.x, ay, qa.w, ah);
+          // thanh cuộn nhỏ báo còn nội dung
+          const bh = Math.max(30, ah * visH / (ih - pin)), by = ay + (ah - bh) * (maxS ? (sy - pin) / maxS : 0);
+          g.fillStyle = "#1f63b066"; g.fillRect(qa.x + qa.w - 7, by, 5, bh);
+        }
       }
+      const da = portrait ? { x: 0, y: qa.h + 4, w: W, h: H - qa.h - 4 } : { x: qa.w + 4, y: 0, w: W - qa.w - 4, h: H };
       g.fillStyle = "#c9dcf3"; portrait ? g.fillRect(0, qa.h, W, 4) : g.fillRect(qa.w, 0, 4, H);
       g.fillStyle = "#fffef8"; g.fillRect(da.x, da.y, da.w, da.h);
-      if (cv.width && cv.height) { const k = Math.min(da.w / cv.width, da.h / cv.height); g.drawImage(cv, da.x, da.y, cv.width * k, cv.height * k); }
+      if (cv.width && cv.height) { const k = Math.min(da.w / cv.width, da.h / cv.height); g.drawImage(cv, da.x + (da.w - cv.width * k) / 2, da.y, cv.width * k, cv.height * k); }
     };
     frame();
     const vt = out.captureStream(24).getVideoTracks()[0];
