@@ -719,11 +719,39 @@
     let ans = "";
     if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
-    else if (q.type === "TLN") ans = `<div class="short"><input inputmode="decimal" autocomplete="off" placeholder="Nhập đáp số"></div>`;
+    else if (q.type === "TLN") ans = `<div class="short"><input class="tlnReal" inputmode="decimal" autocomplete="off" tabindex="-1"><div class="tln4" role="group" aria-label="Điền đáp số, mỗi ô một kí tự (dấu âm và dấu phẩy cũng chiếm một ô)">${Array.from({ length: Math.min(8, Math.max(4, String(q.answer ?? "").replace(/[{}$\\\s]/g, "").length)) }, (_, i) => `<input class="tb" maxlength="1" inputmode="decimal" autocomplete="off" aria-label="Ô ${i + 1}">`).join("")}</div></div>`;
     const actions = mode === "practice" ? `<div class="qa">${q.type !== "TL" ? '<button type="button" class="btn sm primary check" disabled>Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? `<button type="button" class="btn sm sol"${q.type !== "TL" ? ' disabled title="Chọn đáp án và bấm Kiểm tra trước"' : ""}>Xem lời giải</button>` : ""}<button type="button" class="btn sm mark" title="Đánh dấu để ôn lại">🔖 Đánh dấu ôn lại</button><span class="res"></span></div>` : "";
     return `<article class="q${q.cl ? " inCluster" : ""}" data-type="${q.type}" data-no="${q.no}" data-key="${esc(key)}">${head}<div class="stem">${rich(q.stem, f, ctx)}</div>${ans}${actions}<div class="solution" hidden></div></article>`;
   }
   const num = s => { const t = String(s).replace(/\s/g, "").replace(/,/g, ".").replace(/[^\d.\-+eE]/g, ""); const v = parseFloat(t); return isFinite(v) ? v : null; };
+  // Ô đáp số kiểu phiếu trả lời: mỗi kí tự một ô (số, dấu âm, dấu phẩy); input.tlnReal giữ giá trị ghép để phần còn lại dùng như cũ.
+  function tlnPaint(real) {
+    const boxes = real.parentElement?.querySelectorAll(".tln4 .tb"); if (!boxes) return;
+    const ch = [...String(real.value)]; boxes.forEach((b, i) => { b.value = ch[i] || ""; });
+  }
+  (() => {
+    const boxesOf = b => [...b.parentElement.querySelectorAll(".tb")];
+    const sync = b => { const real = b.closest(".short").querySelector(".tlnReal"); real.value = boxesOf(b).map(x => x.value).join(""); real.dispatchEvent(new Event("input", { bubbles: true })); };
+    document.addEventListener("input", e => {
+      const b = e.target; if (!b.classList?.contains("tb")) return;
+      let c = b.value.slice(-1).replace(".", ","); if (c === "–" || c === "−") c = "-";
+      if (!/^[0-9,\-]$/.test(c)) c = ""; b.value = c; sync(b);
+      if (c) boxesOf(b)[boxesOf(b).indexOf(b) + 1]?.focus();
+    });
+    document.addEventListener("keydown", e => {
+      const b = e.target; if (!b.classList?.contains("tb")) return;
+      const all = boxesOf(b), i = all.indexOf(b);
+      if (e.key === "Backspace" && !b.value && i > 0) { e.preventDefault(); all[i - 1].value = ""; all[i - 1].focus(); sync(b); }
+      else if (e.key === "ArrowLeft" && i > 0) { e.preventDefault(); all[i - 1].focus(); }
+      else if (e.key === "ArrowRight" && i < all.length - 1) { e.preventDefault(); all[i + 1].focus(); }
+      else if (e.key === "Enter") { e.preventDefault(); const c = b.closest(".q")?.querySelector(".check"); if (c && !c.disabled) c.click(); }
+    });
+    document.addEventListener("paste", e => {
+      const b = e.target; if (!b.classList?.contains("tb")) return;
+      e.preventDefault(); const t = (e.clipboardData?.getData("text") || "").replace(/\./g, ",").replace(/[^0-9,\-]/g, "");
+      const all = boxesOf(b); all.forEach((x, i) => { x.value = t[i] || ""; }); sync(b); all[Math.min(t.length, all.length - 1)].focus();
+    });
+  })();
   function tlnOk(input, answer) {
     if (answer == null) return null;
     const a = num(answer), b = num(input);
@@ -1043,7 +1071,7 @@
         const inp = card.querySelector("input");
         inp.oninput = () => ready(inp.value.trim() !== "");
         check = (v = inp.value.trim()) => {
-          if (!v) return; inp.value = v;
+          if (!v) return; inp.value = v; tlnPaint(inp);
           const ok = tlnOk(v, q.answer);
           if (ok == null) say(false, "Câu này chưa có đáp số."); else { inp.classList.add(ok ? "good" : "badi"); say(ok, ok ? "Chính xác!" : "Chưa đúng."); }
           lock(); return v;
@@ -1214,7 +1242,7 @@
         if (t === "TN") c.querySelectorAll(".opt").forEach(b => { if (v === +b.dataset.i) b.classList.add("picked"); b.onclick = () => { c.querySelectorAll(".opt").forEach(x => x.classList.toggle("picked", x === b)); save(); }; });
         if (t === "DS") c.querySelectorAll(".tfrow").forEach((r, i) => { if (v && v[i] != null) { r.dataset.v = v[i]; r.querySelector(`[data-v="${v[i]}"]`)?.classList.add("on"); }
           r.querySelectorAll("button").forEach(b => b.onclick = () => { r.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); r.dataset.v = b.dataset.v; save(); }); });
-        if (t === "TLN") { const inp = c.querySelector("input"); inp.value = v || ""; inp.oninput = save; }
+        if (t === "TLN") { const inp = c.querySelector("input"); inp.value = v || ""; tlnPaint(inp); inp.oninput = save; }
         if (t === "TL") { c.querySelector(".stem").insertAdjacentHTML("afterend", '<textarea class="tlAns" rows="4" placeholder="Ghi tóm tắt bài làm (không chấm tự động)"></textarea>'); const ta = c.querySelector("textarea"); ta.value = v || ""; ta.oninput = save; }
       }
       const tick = () => {
