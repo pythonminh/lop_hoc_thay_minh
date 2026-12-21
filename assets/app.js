@@ -356,7 +356,7 @@
     box.innerHTML = `<div class="dTabs"><button type="button" class="on" data-t="ve">🖊 Bảng vẽ</button><button type="button" data-t="note">📝 Ghi chú</button>
         <span class="dTools"><i data-c="#1b2a3a" class="on" style="--c:#1b2a3a"></i><i data-c="#1f63b0" style="--c:#1f63b0"></i><i data-c="#c0392b" style="--c:#c0392b"></i><i data-c="#1f9a63" style="--c:#1f9a63"></i>
         <select data-a="w" title="Nét"><option value="2">Mảnh</option><option value="3.5" selected>Vừa</option><option value="7">Đậm</option></select>
-        <button type="button" data-a="erase" title="Tẩy">🧽</button><select data-a="bg" title="Nền giấy"><option value="">▦ Trắng</option><option value="li">Ô li</option><option value="ot">Ô tập (ô lớn)</option><option value="thua">Hàng kẻ thưa</option><option value="day">Hàng kẻ dày</option><option value="cham">Hàng chấm</option><option value="oxy">Trục Oxy + ô</option></select><button type="button" data-a="undo" title="Hoàn tác">↶</button><button type="button" data-a="clear" title="Xóa hết">🗑</button></span><span class="dWin"><button type="button" data-a="big" title="Phóng to / thu nhỏ">⛶</button><button type="button" data-a="close" title="Đóng">✕</button></span></div>
+        <button type="button" data-a="erase" title="Tẩy">🧽</button><button type="button" data-a="zout" title="Thu nhỏ">➖</button><button type="button" data-a="zreset" title="Về 100%" class="zPct">100%</button><button type="button" data-a="zin" title="Phóng to">➕</button><button type="button" data-a="pan" title="Di chuyển bản vẽ (kéo bằng 1 ngón/chuột)">✋</button><select data-a="bg" title="Nền giấy"><option value="">▦ Trắng</option><option value="li">Ô li</option><option value="ot">Ô tập (ô lớn)</option><option value="thua">Hàng kẻ thưa</option><option value="day">Hàng kẻ dày</option><option value="cham">Hàng chấm</option><option value="oxy">Trục Oxy + ô</option></select><button type="button" data-a="undo" title="Hoàn tác">↶</button><button type="button" data-a="clear" title="Xóa hết">🗑</button></span><span class="dWin"><button type="button" data-a="big" title="Phóng to / thu nhỏ">⛶</button><button type="button" data-a="close" title="Đóng">✕</button></span></div>
       <div class="dPane" data-p="ve"><canvas></canvas></div>
       <div class="dPane" data-p="note" hidden><textarea placeholder="Ghi chú, tóm tắt, công thức… cho câu này (tự lưu trên máy)"></textarea></div>
       <p class="muted sm dHint">Nháp tự lưu trên máy này, không ảnh hưởng bài làm.</p>`;
@@ -371,6 +371,8 @@
     const focus = () => { if (!box.isConnected) return PORT.removeEventListener("change", focus); split(); PORT.matches ? focusDraft(card, box) : unfocusDraft(card); requestAnimationFrame(() => fit()); };
     PORT.addEventListener("change", focus); requestAnimationFrame(focus);
     const cv = box.querySelector("canvas"), ctx2 = cv.getContext("2d"), ta = box.querySelector("textarea");
+    const vw = document.createElement("div"); vw.className = "dView"; cv.replaceWith(vw); vw.append(cv);
+    let ZV = { s: 1, x: 0, y: 0 }; box._zv = () => ZV;
     ta.value = data.note || "";
     let inited = false, color = "#1b2a3a", width = 3.5, erase = false, drawing = false, last = null, undo = [], saveT = null;
     const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { data.img = inited ? cv.toDataURL("image/png") : (data.img || ""); data.note = ta.value; data.w = cv.width; if (!data.img && !data.note && !data.bg) localStorage.removeItem(K); else localStorage.setItem(K, JSON.stringify(data)); } catch { toast("Bộ nhớ máy đầy, không lưu được nháp."); } }, 400); };
@@ -412,6 +414,41 @@
     };
     ["touchstart", "touchmove"].forEach(t => cv.addEventListener(t, e => { if (e.touches.length === 1) e.preventDefault(); }, { passive: false }));
     cv.onpointerup = cv.onpointercancel = () => { if (drawing === "tool") { drawing = false; return tool.up(); } if (drawing) { drawing = false; ctx2.beginPath(); ctx2.moveTo(mid.x, mid.y); ctx2.lineTo(last.x, last.y); ctx2.stroke(); save(); } };
+    /* ===== phóng to / thu nhỏ / di chuyển bản vẽ ===== */
+    const pane = vw.parentElement, pts = new Map(); let panMode = false, pan = null, gest = null;
+    const clampV = () => { const W = pane.clientWidth, H = pane.clientHeight, s = ZV.s; ZV.x = s >= 1 ? Math.min(0, Math.max(W * (1 - s), ZV.x)) : Math.min(W * (1 - s), Math.max(0, ZV.x)); ZV.y = s >= 1 ? Math.min(0, Math.max(H * (1 - s), ZV.y)) : Math.min(H * (1 - s), Math.max(0, ZV.y)); };
+    const applyV = () => { clampV(); vw.style.transform = `translate(${ZV.x}px,${ZV.y}px) scale(${ZV.s})`; const z = box.querySelector(".zPct"); if (z) z.textContent = Math.round(ZV.s * 100) + "%"; };
+    const zoomAt = (cx, cy, ns) => { ns = Math.max(.5, Math.min(6, ns)); ZV.x = cx - (cx - ZV.x) * ns / ZV.s; ZV.y = cy - (cy - ZV.y) * ns / ZV.s; ZV.s = ns; applyV(); };
+    const zoomCenter = f => zoomAt(pane.clientWidth / 2, pane.clientHeight / 2, ZV.s * f);
+    const rel = e => { const r = pane.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    vw.style.transformOrigin = "0 0";
+    cv.addEventListener("wheel", e => { e.preventDefault(); const q = rel(e); zoomAt(q.x, q.y, ZV.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
+    cv.addEventListener("contextmenu", e => e.preventDefault());
+    cv.addEventListener("pointerdown", e => {
+      pts.set(e.pointerId, rel(e));
+      if (pts.size === 2) {
+        if (drawing === true && undo.length) ctx2.putImageData(undo.pop(), 0, 0);
+        if (drawing === "tool") try { tool.up(); } catch {}
+        drawing = false; pan = null; const [a, b] = [...pts.values()];
+        gest = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, s: ZV.s, x: ZV.x, y: ZV.y };
+        e.stopImmediatePropagation(); e.preventDefault(); return;
+      }
+      if (panMode || e.button === 1 || e.button === 2) { pan = { sx: e.clientX, sy: e.clientY, x: ZV.x, y: ZV.y }; cv.setPointerCapture(e.pointerId); e.stopImmediatePropagation(); e.preventDefault(); }
+    }, true);
+    cv.addEventListener("pointermove", e => {
+      if (pts.has(e.pointerId)) pts.set(e.pointerId, rel(e));
+      if (gest && pts.size >= 2) {
+        const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1, cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+        const ns = Math.max(.5, Math.min(6, gest.s * d / gest.d));
+        ZV.s = ns; ZV.x = cx - (gest.cx - gest.x) * ns / gest.s; ZV.y = cy - (gest.cy - gest.y) * ns / gest.s; applyV();
+        e.stopImmediatePropagation(); return;
+      }
+      if (pan) { ZV.x = pan.x + e.clientX - pan.sx; ZV.y = pan.y + e.clientY - pan.sy; applyV(); e.stopImmediatePropagation(); }
+    }, true);
+    const endP = e => { pts.delete(e.pointerId); if (pts.size < 2) gest = null; if (pan) { pan = null; e.stopImmediatePropagation(); } };
+    cv.addEventListener("pointerup", endP, true); cv.addEventListener("pointercancel", endP, true);
+    box._zoom = { zin: () => zoomCenter(1.25), zout: () => zoomCenter(.8), reset: () => { ZV.s = 1; ZV.x = ZV.y = 0; applyV(); }, pan: () => { panMode = !panMode; cv.style.cursor = panMode ? "grab" : ""; return panMode; } };
+    if (window.ResizeObserver) new ResizeObserver(() => applyV()).observe(pane);
     ta.oninput = save;
     box.querySelector(".dTabs").onclick = e => {
       const t = e.target.closest("[data-t]"), c = e.target.closest("[data-c]"), a = e.target.closest("[data-a]");
@@ -420,6 +457,10 @@
       if (!a) return;
       if (a.dataset.a === "erase") { erase = !erase; a.classList.toggle("on", erase); }
       
+      if (a.dataset.a === "zin") box._zoom.zin();
+      if (a.dataset.a === "zout") box._zoom.zout();
+      if (a.dataset.a === "zreset") box._zoom.reset();
+      if (a.dataset.a === "pan") a.classList.toggle("on", box._zoom.pan());
       if (a.dataset.a === "undo" && undo.length) { ctx2.putImageData(undo.pop(), 0, 0); save(); }
       if (a.dataset.a === "clear" && confirm("Xóa hết nét vẽ của câu này?")) { undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); ctx2.clearRect(0, 0, cv.width, cv.height); save(); }
       if (a.dataset.a === "big") {
@@ -1355,8 +1396,13 @@
       const da = portrait ? { x: 0, y: qa.h + 4, w: W, h: H - qa.h - 4 } : { x: qa.w + 4, y: 0, w: W - qa.w - 4, h: H };
       g.fillStyle = "#c9dcf3"; portrait ? g.fillRect(0, qa.h, W, 4) : g.fillRect(qa.w, 0, 4, H);
       g.fillStyle = "#fffef8"; g.fillRect(da.x, da.y, da.w, da.h);
-      drawPaper(g, cv.parentElement.dataset.bg, da.x, da.y, da.w, da.h);
-      if (cv.width && cv.height) { const k = Math.min(da.w / cv.width, da.h / cv.height); g.drawImage(cv, da.x + (da.w - cv.width * k) / 2, da.y, cv.width * k, cv.height * k); }
+      if (cv.width && cv.height) {
+        const k = Math.min(da.w / cv.width, da.h / cv.height), dp = cv.width / (cv.clientWidth || cv.width), zv = box._zv ? box._zv() : { s: 1, x: 0, y: 0 };
+        g.save(); g.beginPath(); g.rect(da.x, da.y, da.w, da.h); g.clip();
+        g.translate(da.x + (da.w - cv.width * k) / 2, da.y); g.scale(k, k); g.translate(zv.x * dp, zv.y * dp); g.scale(zv.s, zv.s);
+        g.save(); g.scale(dp, dp); drawPaper(g, cv.parentElement.dataset.bg, 0, 0, cv.clientWidth, cv.clientHeight); g.restore();
+        g.drawImage(cv, 0, 0); g.restore();
+      }
       // chữ chìm mờ giữa màn hình (chống lấy video)
       g.save(); g.translate(W / 2, H / 2); g.rotate(-Math.PI / 12); g.globalAlpha = .14; g.fillStyle = "#16355b";
       g.font = `700 ${portrait ? 30 : 28}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";

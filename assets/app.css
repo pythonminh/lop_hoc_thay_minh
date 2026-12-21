@@ -509,12 +509,12 @@ body.focusOn{overflow:hidden}body.focusOn .examBar,body.focusOn .top{visibility:
 .recPrev{max-height:52dvh;background:#000;border-radius:10px}
 
 /* nền giấy cho bảng nháp */
-.draft .dPane.bg-li{background-color:#fffef8;background-image:linear-gradient(#cfe0f1 1px,transparent 1px),linear-gradient(90deg,#cfe0f1 1px,transparent 1px);background-size:19px 19px}
-.draft .dPane.bg-ot{background-color:#fffef8;background-image:linear-gradient(#b9cfe6 1.2px,transparent 1.2px),linear-gradient(90deg,#b9cfe6 1.2px,transparent 1.2px);background-size:38px 38px}
-.draft .dPane.bg-thua{background-color:#fffef8;background-image:linear-gradient(#cfe0f1 1.5px,transparent 1.5px);background-size:100% 44px}
-.draft .dPane.bg-day{background-color:#fffef8;background-image:linear-gradient(#cfe0f1 1.5px,transparent 1.5px);background-size:100% 26px}
-.draft .dPane.bg-cham{background-color:#fffef8;background-image:radial-gradient(#9fb6cf 1.5px,transparent 1.6px);background-size:24px 24px}
-.draft .dPane.bg-oxy{background-color:#fffef8;background-image:linear-gradient(#1b2a3a 0 0),linear-gradient(#1b2a3a 0 0),linear-gradient(#dbe6f2 1px,transparent 1px),linear-gradient(90deg,#dbe6f2 1px,transparent 1px);background-size:100% 2px,2px 100%,28px 28px,28px 28px;background-position:0 50%,50% 0,center,center;background-repeat:no-repeat,no-repeat,repeat,repeat}
+.draft .dView.bg-li{background-color:#fffef8;background-image:linear-gradient(#cfe0f1 1px,transparent 1px),linear-gradient(90deg,#cfe0f1 1px,transparent 1px);background-size:19px 19px}
+.draft .dView.bg-ot{background-color:#fffef8;background-image:linear-gradient(#b9cfe6 1.2px,transparent 1.2px),linear-gradient(90deg,#b9cfe6 1.2px,transparent 1.2px);background-size:38px 38px}
+.draft .dView.bg-thua{background-color:#fffef8;background-image:linear-gradient(#cfe0f1 1.5px,transparent 1.5px);background-size:100% 44px}
+.draft .dView.bg-day{background-color:#fffef8;background-image:linear-gradient(#cfe0f1 1.5px,transparent 1.5px);background-size:100% 26px}
+.draft .dView.bg-cham{background-color:#fffef8;background-image:radial-gradient(#9fb6cf 1.5px,transparent 1.6px);background-size:24px 24px}
+.draft .dView.bg-oxy{background-color:#fffef8;background-image:linear-gradient(#1b2a3a 0 0),linear-gradient(#1b2a3a 0 0),linear-gradient(#dbe6f2 1px,transparent 1px),linear-gradient(90deg,#dbe6f2 1px,transparent 1px);background-size:100% 2px,2px 100%,28px 28px,28px 28px;background-position:0 50%,50% 0,center,center;background-repeat:no-repeat,no-repeat,repeat,repeat}
 /* máy tính: đề 30% – bản vẽ 70% */
 @media (min-width:900px){.q.split{grid-template-columns:minmax(0,3fr) minmax(0,7fr)}}
-.draft .dPane[data-p=ve]{background-color:#fffef8}.draft .dPane[data-p=ve] canvas{background:transparent!important}
+.draft .dPane[data-p=ve]{background-color:#fffef8;overflow:hidden}.draft .dView{display:flex;flex-direction:column;flex:1;min-width:0;background-color:#fffef8;will-change:transform}.draft .dView canvas{width:100%}.draft .zPct{min-width:48px;font-size:12px}.draft .dPane[data-p=ve] canvas{background:transparent!important}
