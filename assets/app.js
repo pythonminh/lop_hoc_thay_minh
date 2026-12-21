@@ -1399,8 +1399,12 @@
     const a = d.querySelector("a");
     a.addEventListener("click", () => { a.download = fname(); toast("Đang tải về: " + a.download); });
     d.querySelector('[data-s="share"]').onclick = async () => {
-      const file = new File([blob], fname(), { type: blob.type || (hasV ? "video/mp4" : "audio/mp4") });
-      if (canShare && navigator.canShare({ files: [file] })) {
+      // loại file phải "trơn" (video/mp4), kèm ";codecs=…" thì Chrome điện thoại từ chối chia sẻ
+      const type = (blob.type || (hasV ? "video/mp4" : "audio/mp4")).split(";")[0].trim();
+      let file = new File([blob], fname(), { type }), ok = false;
+      try { ok = canShare && navigator.canShare({ files: [file] }); } catch {}
+      if (!ok && canShare) { const alt = new File([blob], fname(), { type: hasV ? "video/mp4" : "audio/mpeg" }); try { if (navigator.canShare({ files: [alt] })) { file = alt; ok = true; } } catch {} }
+      if (ok) {
         try { await navigator.share({ files: [file], title: fname(), text: "Lớp Học Thầy Minh · Zalo 0946 111 107" }); }
         catch (e) { if (e.name !== "AbortError") toast("Không chia sẻ được: " + e.message); }
       } else {
