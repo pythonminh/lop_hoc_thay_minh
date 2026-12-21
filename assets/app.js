@@ -536,20 +536,35 @@
       return `<svg class="rBody" width="${L}" height="${RH}" viewBox="0 0 ${L} ${RH}" style="top:${RB}px">${t}<text x="${L - 8}" y="40" font-size="10" text-anchor="end" fill="#5a4a14" font-family="system-ui,sans-serif">cm</text></svg>`;
     };
     const toggleRuler = () => {
-      if (RUL) { RUL.el.remove(); RUL = null; return false; }
+      if (RUL) { RUL.el.remove(); RUL.lab?.remove(); RUL = null; return false; }
       const st = { L: 20 * CM, a: 0, x: 0, y: 0 }; const el = document.createElement("div"); el.className = "dTool dRuler";
       const W = () => st.L, Hh = () => RH + RB * 2;
       const draw = () => { el.style.cssText = `left:${st.x}px;top:${st.y}px;width:${W()}px;height:${Hh()}px;transform:rotate(${st.a}rad)`; };
-      const build = () => { el.innerHTML = rulerSvg(st.L) + '<div class="zTop"></div><div class="zMid" title="Kéo để dời thước"></div><div class="zBot"></div><i class="rRot" title="Kéo để xoay"></i><i class="rLen" title="Kéo để đổi độ dài"></i>'; draw(); };
+      const build = () => { el.innerHTML = rulerSvg(st.L) + '<div class="zTop"></div><div class="zMid" title="Kéo để dời thước"></div><div class="zBot"></div><i class="rPin" title="Ghim đầu thước vào tâm thước đo độ">📌</i><i class="rRot" title="Kéo để xoay"></i><i class="rLen" title="Kéo để đổi độ dài"></i>'; el.classList.toggle("pinned", !!st.pin); if (st.pin) place(); else draw(); };
       const cen = () => ({ x: st.x + W() / 2, y: st.y + Hh() / 2 });
+      const unpin = () => { st.pin = false; el.classList.remove("pinned"); if (RUL && RUL.lab) RUL.lab.hidden = true; const b = el.querySelector(".rPin"); if (b) b.title = "Ghim đầu thước vào tâm thước đo độ"; };
+      const place = () => { // đầu thước (mép vẽ) luôn đặt đúng tâm thước đo độ
+        if (!PRO) return unpin(); const c = PRO.c0(), co = Math.cos(st.a), si = Math.sin(st.a), dx = W() / 2, dy = Hh() / 2 - RB;
+        st.x = c.x + co * dx - si * dy - W() / 2; st.y = c.y + si * dx + co * dy - Hh() / 2; draw();
+        let th = Math.round(-(st.a - PRO.ang()) * 180 / Math.PI) % 360; if (th < 0) th += 360; if (RUL && RUL.lab) { RUL.lab.hidden = false; RUL.lab.textContent = "Góc thước: " + th + "°"; }
+      };
+      const aimPin = p => { const c = PRO.c0(), a0 = Math.atan2(p.y - c.y, p.x - c.x), d = Math.round(-(a0 - PRO.ang()) * 180 / Math.PI); st.a = PRO.ang() - d * Math.PI / 180; place(); };
       const loc = p => { const c = cen(), dx = p.x - c.x, dy = p.y - c.y, co = Math.cos(st.a), si = Math.sin(st.a); return { x: co * dx + si * dy + W() / 2, y: -si * dx + co * dy + Hh() / 2 }; };
       const wor = (lx, ly) => { const c = cen(), dx = lx - W() / 2, dy = ly - Hh() / 2, co = Math.cos(st.a), si = Math.sin(st.a); return { x: c.x + co * dx - si * dy, y: c.y + si * dx + co * dy }; };
       const vx = (pane.clientWidth / 2 - ZV.x) / ZV.s, vy = (pane.clientHeight / 2 - ZV.y) / ZV.s;
       st.x = Math.max(0, vx - W() / 2); st.y = Math.max(0, vy - Hh() / 2); build(); vw.append(el); RUL = { el };
+      const lab = document.createElement("div"); lab.className = "dAng"; lab.hidden = true; pane.append(lab); RUL.lab = lab;
       let g = null;
       el.addEventListener("pointerdown", e => {
-        const t = e.target; if (!t.closest(".zTop,.zMid,.zBot,.rRot,.rLen")) return; e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId); const p = Pz(e);
-        if (t.classList.contains("zMid")) g = { m: "m", px: p.x, py: p.y, x: st.x, y: st.y };
+        const t = e.target; if (!t.closest(".zTop,.zMid,.zBot,.rRot,.rLen,.rPin")) return; e.preventDefault(); e.stopPropagation();
+        if (t.classList.contains("rPin")) {
+          if (st.pin) { unpin(); return; }
+          if (!PRO) { toast("Hãy bật thước đo độ (◠) trước, rồi ghim thước vào tâm của nó."); return; }
+          PRO.lock(true); st.pin = true; el.classList.add("pinned"); t.title = "Bỏ ghim (thước di chuyển tự do)"; st.a = PRO.ang(); place(); toast("Đã khóa thước đo độ. Kéo thước để quay quanh tâm, số đo hiện ở góc trên; vẽ sát cạnh thước để kẻ góc."); return;
+        }
+        el.setPointerCapture(e.pointerId); const p = Pz(e);
+        if (t.classList.contains("zMid") && st.pin) g = { m: "pr" };
+        else if (t.classList.contains("zMid")) g = { m: "m", px: p.x, py: p.y, x: st.x, y: st.y };
         else if (t.classList.contains("rRot")) g = { m: "r" }; else if (t.classList.contains("rLen")) g = { m: "l", p0: wor(0, Hh() / 2) };
         else { // hít nét vẽ theo cạnh thước
           fit(); const top = t.classList.contains("zTop"), ly = top ? RB - width / 2 - .5 : RB + RH + width / 2 + .5, lx = Math.max(0, Math.min(W(), loc(p).x));
@@ -558,7 +573,8 @@
       });
       el.addEventListener("pointermove", e => {
         if (!g) return; const p = Pz(e);
-        if (g.m === "m") { st.x = g.x + p.x - g.px; st.y = g.y + p.y - g.py; draw(); }
+        if (g.m === "pr" || (g.m === "r" && st.pin && PRO)) aimPin(p);
+        else if (g.m === "m") { st.x = g.x + p.x - g.px; st.y = g.y + p.y - g.py; draw(); }
         else if (g.m === "r") { const c = cen(); st.a = snapA(Math.atan2(p.y - c.y, p.x - c.x) + Math.PI); draw(); }
         else if (g.m === "l") { const l = loc(p).x; const nl = Math.max(5, Math.min(40, Math.round(l / CM))) * CM; if (nl !== st.L) { st.L = nl; const c = { x: g.p0.x + Math.cos(st.a) * nl / 2, y: g.p0.y + Math.sin(st.a) * nl / 2 }; st.x = c.x - nl / 2; st.y = c.y - Hh() / 2; build(); } }
         else if (g.m === "d") {
@@ -585,9 +601,12 @@
       const cx = () => st.R + 12, cy = () => st.R + 30, c0 = () => ({ x: st.x + cx(), y: st.y + cy() });
       const pl = p => { const c = c0(), dx = p.x - c.x, dy = p.y - c.y, co = Math.cos(st.a), si = Math.sin(st.a); return { x: co * dx + si * dy, y: -si * dx + co * dy }; };
       const draw = () => { el.style.cssText = `left:${st.x}px;top:${st.y}px;width:${2 * st.R + 24}px;height:${st.R + 54}px;transform-origin:${cx()}px ${cy()}px;transform:rotate(${st.a}rad)`; };
-      const build = () => { el.innerHTML = protSvg(st.R) + `<i class="pBase" title="Vẽ thẳng dọc đáy thước" style="left:${cx() - st.R - 8}px;top:${cy() - 9}px;width:${2 * st.R + 16}px"></i><i class="pCen" title="Bấm giữ ở tâm rồi kéo để vẽ tia và ghi số đo góc" style="left:${cx() - 14}px;top:${cy() - 14}px"></i><i class="pMove" title="Kéo để dời thước đo độ" style="left:${cx() - 15}px;top:${cy() - 36}px">✥</i><i class="pRot" title="Kéo để xoay" style="left:${cx() + st.R + 6}px;top:${cy() - 14}px"></i><i class="pSize" title="Kéo để đổi cỡ" style="left:${cx() - 10}px;top:6px"></i>`; draw(); };
+      const build = () => { el.innerHTML = protSvg(st.R) + `<i class="pBase" title="Vẽ thẳng dọc đáy thước" style="left:${cx() - st.R - 8}px;top:${cy() - 9}px;width:${2 * st.R + 16}px"></i><i class="pCen" title="Bấm giữ ở tâm rồi kéo để vẽ tia và ghi số đo góc" style="left:${cx() - 14}px;top:${cy() - 14}px"></i><i class="pLock" title="Khóa cố định thước đo độ" style="left:${cx() - st.R}px;top:${cy() + 8}px">${st.lock ? "🔒" : "🔓"}</i><i class="pMove" title="Kéo để dời thước đo độ" style="left:${cx() - 15}px;top:${cy() - 36}px">✥</i><i class="pRot" title="Kéo để xoay" style="left:${cx() + st.R + 6}px;top:${cy() - 14}px"></i><i class="pSize" title="Kéo để đổi cỡ" style="left:${cx() - 10}px;top:6px"></i>`; draw(); };
       const vx = (pane.clientWidth / 2 - ZV.x) / ZV.s, vy = (pane.clientHeight / 2 - ZV.y) / ZV.s;
-      st.x = Math.max(0, vx - cx()); st.y = Math.max(0, vy - cy() + 40); build(); vw.append(el); PRO = { el };
+      st.x = Math.max(0, vx - cx()); st.y = Math.max(0, vy - cy() + 40); build(); vw.append(el);
+      const lock = on => { st.lock = on; el.classList.toggle("locked", on); const l = el.querySelector(".pLock"); if (l) { l.textContent = on ? "🔒" : "🔓"; l.title = on ? "Mở khóa để dời/xoay thước đo độ" : "Khóa cố định thước đo độ"; } };
+      PRO = { el, c0, lock, ang: () => st.a, locked: () => !!st.lock };
+      el.addEventListener("click", e => { if (e.target.classList.contains("pLock")) lock(!st.lock); });
       let g = null;
       el.addEventListener("pointerdown", e => {
         const t = e.target; if (!t.classList.contains("pMove") && !t.classList.contains("pRot") && !t.classList.contains("pSize") && !t.classList.contains("pCen") && !t.classList.contains("pBase")) return; e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId); const p = Pz(e);
