@@ -88,6 +88,7 @@ def describe(path, text):
         elif name == "pp": kind, title = "pp", "Phương pháp"
         elif name == "khbd": kind, title = "kh", "Kế hoạch bài dạy"
         elif name == "khgd": kind, title = "kh", "Kế hoạch giáo dục"
+        elif name == "khdh": kind, title = "kh", "Kế hoạch dạy học"
         elif re.fullmatch(r"de\d*", name, re.I): kind, title = "de", "Bài tập" + (" " + name[2:] if name[2:] else "")
         elif name.startswith("dang-"):
             kind = "dang"
