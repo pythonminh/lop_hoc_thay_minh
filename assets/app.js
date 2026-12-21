@@ -1561,7 +1561,7 @@
     const scroller = () => card.querySelector(":scope > .qTop") || card;
     // ảnh đề (mọi thứ trừ bảng nháp, lời giải)
     let qImg = null, snapT = null, snapping = false, stemH = 0;
-    let qno = null, qnoT = "";
+    let qno = null, qnoT = "", restoreImgs = () => {};
     const snap = async () => {
       if (snapping) return; snapping = true;
       try {
@@ -1570,14 +1570,29 @@
         // video không ghi số câu (để dùng lại ở đề khác): tạm đổi "Câu 41" thành "Câu" khi chụp
         qno = el.querySelector(".qh .qno"); qnoT = qno?.textContent; if (qno) qno.textContent = "Câu";
         // chừa thêm lề phải: công thức không xuống dòng được có thể tràn khỏi khung (iPad ngang) → chụp rộng rồi cắt phần trắng
-        const url = await htmlToImage.toPng(el, { width: cw + 240, pixelRatio: 1.5, backgroundColor: "#fff", filter: n => !(n.classList && (["draft", "solution", "qa"].some(c => n.classList.contains(c)) || (n.tagName === "BUTTON" && n.closest(".qh")))),
-          height: el.scrollHeight, style: { display: "block", width: cw + "px", maxHeight: "none", overflow: "visible", position: "static", inset: "auto", height: el.scrollHeight + "px", padding: "8px" } });
+        // hình trong đề (bảng, đồ thị): tải xong hẳn trước khi chụp; Safari/iPad cần chụp "mồi" một lần mới có hình
+        const imgs = [...el.querySelectorAll("img")]; imgs.forEach(m => { m.loading = "eager"; });
+        await Promise.all(imgs.map(m => m.complete && m.naturalWidth ? (m.decode ? m.decode().catch(() => {}) : 0) : new Promise(r => { m.addEventListener("load", r, { once: true }); m.addEventListener("error", r, { once: true }); setTimeout(r, 4000); })));
+        // đổi tạm hình (nhất là SVG của bảng/TikZ) thành PNG: Safari không vẽ được SVG lồng trong ảnh chụp
+        const back = [];
+        for (const m of imgs) { try { if (!m.naturalWidth || m.src.startsWith("data:image/png")) continue;
+          const k = Math.min(3, 1600 / Math.max(m.naturalWidth, m.naturalHeight, 1)) || 1, c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(m.naturalWidth * k)); c.height = Math.max(1, Math.round(m.naturalHeight * k));
+          const gx = c.getContext("2d"); gx.fillStyle = "#fff"; gx.fillRect(0, 0, c.width, c.height); gx.drawImage(m, 0, 0, c.width, c.height);
+          const w0 = m.style.width, h0 = m.style.height, r = m.getBoundingClientRect();
+          back.push([m, m.src, w0, h0]); m.style.width = r.width + "px"; m.style.height = r.height + "px"; m.src = c.toDataURL("image/png");
+          if (m.decode) await m.decode().catch(() => {}); } catch {} }
+        restoreImgs = () => { for (const [m, src, w0, h0] of back) { m.src = src; m.style.width = w0; m.style.height = h0; } back.length = 0; };
+        const opt = { width: cw + 240, pixelRatio: 1.5, backgroundColor: "#fff", filter: n => !(n.classList && (["draft", "solution", "qa"].some(c => n.classList.contains(c)) || (n.tagName === "BUTTON" && n.closest(".qh")))),
+          height: el.scrollHeight, style: { display: "block", width: cw + "px", maxHeight: "none", overflow: "visible", position: "static", inset: "auto", height: el.scrollHeight + "px", padding: "8px" } };
+        if (imgs.length && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent)) { try { await htmlToImage.toPng(el, opt); } catch {} }
+        const url = await htmlToImage.toPng(el, opt); restoreImgs();
         if (qno) { qno.textContent = qnoT; qno = null; }
         const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; }); qImg = trimRight(im, Math.round(cw * 1.5));
         // chiều cao phần đề (trước các phương án) để ghim cố định khi phải cuộn
         const st = el.querySelector(".stem");
         stemH = st ? (st.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop + 14) * 1.5 : 0;
-      } catch (e) { console.warn(e); } finally { snapping = false; if (qno) { qno.textContent = qnoT; qno = null; } }
+      } catch (e) { console.warn(e); } finally { snapping = false; restoreImgs(); if (qno) { qno.textContent = qnoT; qno = null; } }
     };
     await snap();
     const reSnap = () => { clearTimeout(snapT); snapT = setTimeout(snap, 600); };
