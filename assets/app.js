@@ -1245,7 +1245,7 @@
     const out = new MediaStream([...(vs ? vs.getVideoTracks() : []), ...(audio ? [audio] : [])]);
     if (!out.getTracks().length) { all.forEach(t => t.stop()); toast("Không có luồng hình hoặc tiếng để ghi."); return; }
     const hasV = out.getVideoTracks().length > 0;
-    const mime = (hasV ? ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"] : ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"]).find(t => MediaRecorder.isTypeSupported(t)) || "";
+    const mime = (hasV ? ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"] : ["audio/mp4;codecs=mp4a.40.2", "audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"]).find(t => MediaRecorder.isTypeSupported(t)) || "";
     let rec; try { rec = new MediaRecorder(out, mime ? { mimeType: mime, videoBitsPerSecond: 1.5e6 } : {}); } catch (e) { all.forEach(t => t.stop()); toast("Không tạo được bộ ghi: " + e.message); return; }
     const chunks = []; rec.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
     const pill = document.createElement("div"); pill.className = "recPill";
@@ -1322,7 +1322,7 @@
     let mic = null;
     if (o.mic) { try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { toast("Không mở được micro, chỉ quay hình."); } }
     const stream = new MediaStream([vt, ...(mic ? mic.getAudioTracks() : [])]);
-    const mime = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4;codecs=avc1,mp4a", "video/mp4"].find(t => MediaRecorder.isTypeSupported(t)) || "";
+    const mime = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(t => MediaRecorder.isTypeSupported(t)) || "";
     let rec; try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 1.5e6 } : {}); } catch (e) { stream.getTracks().forEach(t => t.stop()); delete card.dataset.rec; toast("Không tạo được bộ ghi: " + e.message); return; }
     const chunks = []; rec.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
     let alive = true; const loop = () => { if (!alive) return; frame(); requestAnimationFrame(loop); }; loop();
@@ -1347,7 +1347,7 @@
     REC = { rec, stop }; rec.start(1000); toast("Bắt đầu ghi câu này. Viết trên bảng nháp, bấm ⏹ Dừng khi xong.");
   }
   function showRecResult(blob, hasV) {
-    const url = URL.createObjectURL(blob), ext = /mp4/.test(blob.type) ? "mp4" : /ogg/.test(blob.type) ? "ogg" : "webm";
+    const url = URL.createObjectURL(blob), ext = /mp4/.test(blob.type) ? (hasV ? "mp4" : "m4a") : /ogg/.test(blob.type) ? "ogg" : "webm";
     const now = new Date(), pad = n => String(n).padStart(2, "0");
     const name = `${hasV ? "quay-man-hinh" : "ghi-am"}-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.${ext}`;
     const d = document.createElement("dialog"); d.className = "examDlg";
