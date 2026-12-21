@@ -1,0 +1,410 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương X. Xác suất
+% Bài: Bài 1. Không gian mẫu và biến cố
+% Số câu: 25
+% Nguồn: file 0-C10B1-Khonggianmauvabienco.tex của thầy Minh
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%%----------Câu 1----------%%
+\begin{ex}%[0D0H1-2]
+	Gieo $3$ đồng tiền là một phép thử ngẫu nhiên có không gian mẫu là
+	\choice
+	{$\left\{NN, NS, SN, SS\right\}$}
+	{$\left\{NNN, SSS, NNS, SSN, NSN, SNS\right\}$}
+	{\True $\left\{NNN, SSS, NNS, SSN, NSN, SNS, NSS, SNN\right\}$}
+	{$\left\{NNN, SSS, NNS, SSN, NSS, SNN\right\}$}
+	\loigiai{Không gian mẫu là $\Omega=\left\{NNN, SSS, NNS, SSN, NSN, SNS, NSS, SNN\right\}$.}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}%[0D0H1-3]
+	Có $9$ tấm thẻ được đánh số từ $1$ đến $9$. Chọn ngẫu nhiên đồng thời ra $2$ thẻ. Gọi $A$ là biến cố “Tích $2$ số ghi trên $2$ thẻ là một số chẵn”. Số phần tử của biến cố $A$ là
+	\choice
+	{$n(A)=6$}
+	{$n(A)=36$}
+	{$n(A)=24$}
+	{\True $n(A)=26$}
+	\loigiai{
+		Ta có tích của hai thẻ là một số chắn có các trường hợp sau
+		\begin{itemize}
+			\item Trường hợp 1: Hai thẻ bốc ra là hai số chẵn. Số cách thỏa mãn là $\mathrm{C}_{4}^2=6$ cách.
+			\item Trường hợp 2: Hai thẻ bốc ra một số lẻ và một số chẵn. Số cách thỏa mãn là $\mathrm{C}_{5}^1\cdot\mathrm{C}_{2}^1=20$ cách
+			Theo quy tắc cộng số cách thỏa mãn là $6+20=26$ cách.
+	\end{itemize}}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}%[0D0H1-3]
+	Gieo ngẫu nhiên một con súc sắc $6$ mặt cân đối và đồng chất liên tiếp $3$ lần thì số phần tử của không gian mẫu là
+	\choice
+	{$6$}
+	{\True $216$}
+	{$18$}
+	{$36$}
+	\loigiai{Số cách thỏa mãn bài toán là $6^3=216$ cách.}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}%[0D0H1-3]
+	Lấy ngẫu nhiên một thẻ từ một chiếc hộp chứa $20$ thẻ được đánh số từ $1$ đến $20$. Số kết quả có lợi cho biến cố “Lấy được thẻ là một số nguyên tố” là
+	\choice
+	{$8$}
+	{$9$}
+	{\True $10$}
+	{$11$}
+	\loigiai{Số phần tử không gian mẫu là $n(\Omega)=20$ cách.\\
+		Gọi $A$ là biến cố lấy được thẻ là số nguyên tố.\\
+		Suy ra $A=\left\{2;3;5;7;11;13;17;19\right\}$.
+		Vậy $n(A)=8$.\\
+		Xác suất cần tìm là $\mathrm{P}(A)=\dfrac{n(A)}{n(\Omega)}=\dfrac{8}{20}=\dfrac{2}{5}$.}
+\end{ex}
+
+%%----------Câu 5----------%%
+\begin{ex}%[0D0H1-3]
+	Số nguyên tố là số tự nhiên lớn hơn $1$ chỉ có $2$ ước số là $1$ và chính nó. Gọi $A$ là biến cố: “Chọn được $1$ số nguyên tố có $2$ chữ số và nhỏ hơn $100$”. Số kết quả thuận lợi của biến cố $A$ là
+	\choice
+	{$20$}
+	{$25$}
+	{$24$}
+	{\True $21$}
+	\loigiai{
+		Các số nguyên tố có $2$ chữ số và nhỏ hơn $1$00 là\\
+		\centerline{$11$; $13$; $17$; $19$; $23$; $29$; $31$; $37$; $41$; $43$; $47$; $53$; $59$; $61$; $67$; $71$; $73$; $79$; $83$; $89$; $97$.}
+	}
+\end{ex}
+
+%%----------Câu 6----------%%
+\begin{ex}%[0D0N1-1]
+	Phát biểu nào dưới đây là phát biểu \textbf{sai}?
+	\choice
+	{Biến cố chắc chắn là tập hợp tất cả các kết quả có thể xảy ra của phép thử}
+	{Biến cố chắc chắn là biến cố đối của biến cố “không”}
+	{Biến cố chắc chắn là không gian mẫu của phép thử}
+	{\True Biến cố chắc chắn là một tập hợp không có phần tử nào}
+	\loigiai{
+	Biến cố chắc chắn là một tập hợp không có phần tử nào.
+	}
+\end{ex}
+
+%%----------Câu 7----------%%
+\begin{ex}%[0D0N1-3]
+	Trong phép thử gieo ngẫu nhiên một con xúc xắc. Số phần tử của biến cố “Con xúc xắc xuất hiện mặt có số chấm không nhỏ hơn $5$” là
+	\choice
+	{$1$}
+	{\True $2$}
+	{$3$}
+	{$4$}
+	\loigiai{Ta có $A=\left\{5;6\right\}\Rightarrow n(A)=2$.}
+\end{ex}
+
+%%----------Câu 8----------%%
+\begin{ex}%[0D0N2-1]
+	Trong một phép thử ngẫu nhiên, xác suất của biến cố chắc chắn bằng
+	\choice
+	{$\dfrac{1}{3}$}
+	{$0$}
+	{$\dfrac{1}{2}$}
+	{\True $1$}
+	\loigiai{
+	Biến cố chắc chắn là biến cố $\Omega$ có $P(\Omega)=1$.
+	}
+\end{ex}
+
+%%----------Câu 9----------%%
+\begin{ex}%[0D0N1-2]
+	Xét phép thử $T$ “Gieo một con súc sắc cân đối và đồng chất”. Gọi $A$ là biến cố “Số chấm trên mặt xuất hiện là số chấm chẵn”. Tất cả các kết quả thuận lợi của biến cố $A$ là
+	\choice
+	{\True $A=\left\{2,4,6\right\}$}
+	{$A=\left\{3,5,7\right\}$}
+	{$A=\left\{1,2,3\right\}$}
+	{$A=\left\{0,2,4,6\right\}$}
+	\loigiai{Ta có $A=\left\{2;4;6\right\}$.}
+\end{ex}
+
+%%----------Câu 10----------%%
+\begin{ex}%[0D0N1-1]
+	Hai người độc lập nhau ném bóng vào rổ (biết rằng mỗi người ném bóng vào rổ của mình). Gọi $A$ là biến cố “Cả hai người không ném trúng bóng vào rổ”. Gọi $B$ là biến cố “Có ít nhất một người ném trúng bóng vào rổ”. Khẳng định nào sau đây đúng?
+	\choice
+	{$A$ và $B$ là hai biến cố chắc chắn}
+	{$A$ và $B$ là hai biến cố không thể}
+	{\True $A$ và $B$ là hai biến cố đối nhau}
+	{$A$ và $B$ là hai biến cố xung khắc và không phải đối nhau}
+	\loigiai{
+	Ta thấy $A$ và $B$ là hai biến cố đối nhau.
+	}
+\end{ex}
+
+%%----------Câu 11----------%%
+\begin{ex}%[0D0N1-3]
+		Xét phép thử tung con súc sắc $6$ mặt hai lần. Số phần tử của biến cố $C\colon$ “Số chấm xuất hiện ở lần một lớn hơn số chấm xuất hiện ở lần hai ” là
+		\choice
+		{$14$}
+		{\True $15$}
+		{$16$}
+		{$17$}
+		\loigiai{
+			Các cặp $(i,j);i>j$ là 
+			$(2,1)$; $(3,1)$; $(3,2)$; $(4,1)$; $(4,2)$; $(4,3)$; $(5,1)$; $(5,2)$; $(5,3)$; $(5,4)$; $(6,1)$; $(6,2)$; $(6,3)$; $(6,4)$; $(6,5)$.\\
+			Vậy $n(C)=15$.
+		}
+\end{ex}
+
+%%----------Câu 12----------%%
+\begin{ex}%[0D0N1-3]
+	Xét phép thử tung con súc sắc $6$ mặt hai lần. Số phần tử của biến cố $B\colon$ “Tổng số chấm xuất hiện ở hai lần tung chia hết cho $3$ ” là
+	\choice
+	{$10$}
+	{\True $11$}
+	{$12$}
+	{$13$}
+	\loigiai{
+		Xét các cặp $(i,j)$ với $i,j\in \left\{1,2,3,4,5,6\right\}$ mà $(i+j)\vdots 3$.\\
+		Ta có các cặp có tổng chia hết cho $3$ là $(1,2);~(1,5);~(2,4);~(3,3);~(3,6);~(4,5)$.\\
+		Hơn nữa mỗi cặp (trừ cặp $\left(3,3\right)$) khi hoán vị ta được một cặp thỏa yêu cầu bài toán.\\
+		Vậy $n(B)=11$.
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%%----------Câu 13----------%%
+\begin{ex}%[0D0H1-2]
+	Xét phép thử $T\colon$ “Gieo một đồng xu cân đối và đồng chất ba lần liên tiếp”.
+	\choiceTF
+	{\True $n\left(\Omega\right)=8$}
+	{\True Gọi $A$ là biến cố “Cả ba lần đều gieo được mặt sấp”. Khi đó $n(A)=1$}
+	{Gọi $B$ là biến cố “Có ít nhất một lần ngửa”. Khi đó $n\left(\overline{B}\right)=4$}
+	{Gọi $C$ là biến cố “Kết quả gieo lần hai và lần ba khác nhau”. Khi đó $n\left(C\right)=4$}
+	\loigiai{
+			\begin{itemchoice}
+					\itemch Ta có $n(\Omega)=2^3=8$.
+					\itemch Ta có $A=\{SSS\}$ nên suy ra $n(A)=1$.
+					\itemch Xét biến cố $\overline{B}\colon$ “Không có lần nào ngửa”. Suy ra $\overline{B}=\{SSS\}$\\
+					Suy ra $n(\overline{B})=1$.
+					\itemch Ta có $C=\{SSN; SNS; NNS; NSN\}$ nên suy ra $n(C)=4$.
+			\end{itemchoice}
+	}
+\end{ex}
+
+%%----------Câu 14----------%%
+\begin{ex}%[0D0H1-3]
+	Gọi $S$ là tập hợp các số tự nhiên có ba chữ số. Chọn ngẫu nhiên một số từ tập $S$.
+	\choiceTF
+	{$n\left(\Omega\right)=1000$}
+	{Gọi $A$ là biến cố “Chọn được số tự nhiên có các chữ số đôi một khác nhau”. Khi đó $n\left(A\right)=648$}
+	{Gọi $B$ là biến cố “Chọn được số tự nhiên chia hết cho $5$”. Khi đó $n\left(B\right)=180$}
+	{Gọi $C$ là biến cố “Chọn được số tự nhiên chẵn”. Khi đó $n\left(C\right)=500$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Tập các số tự nhiên có ba chữ số là $\{100; 101; 102; \ldots; 999\}$.\\
+			Số các số tự nhiên có ba chữ số là $n=\dfrac{999-100}{1}+1=900$ (số).\\
+			Vậy $n\left(\Omega\right)=900$.
+			\itemch Gọi số tự nhiên có ba chữ số có dạng $\overline{abc} (a\neq0)$.\\
+			Khi đó 
+			\begin{itemize}
+				\item Chữ số $a$ có $9$ cách chọn.
+				\item Chữ số $b$ có $9$ cách chọn.
+				\item Chữ số $c$ có $9$ cách chọn.
+			\end{itemize}
+			Số các số tự nhiên có ba chữ số khác nhau là \[9\cdot9\cdot8=648 (\text{số}).\]
+			\itemch Tập hợp các số tự nhiên có ba chữ số chia hết cho $5$ là $\{100; 105; 110; \ldots995\}$.\\
+			Khi đó, số các số tự nhiên chia hết cho $5$ là \[n\left(B\right)=\dfrac{995-100}{5}+1=180 (\text{số}).\]
+			\itemch Giả sử số được chọn có dạng $\overrightarrow{abc}$, với $a\neq0$, $c\in\{0; 2; 4; 6; 8\}$.\\
+			Ta có 
+			\begin{itemize}
+				\item Chữ số $a$ có $9$ cách chọn.
+				\item Chữ số $b$ có $10$ cách chọn.
+				\item Chữ số $c$ có $5$ cách chọn.
+			\end{itemize}
+			Khi đó, số các số tự nhiên chẵn có ba chữ số là \[n\left(C\right)=9\cdot10\cdot5=450 (\text{số}).\]
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%%----------Câu 15----------%%
+\begin{ex}%[0D0H1-3]
+	Một nhóm có $ 5 $ bạn nam và $ 4 $ bạn nữ. Chọn ngẫu nhiên cùng một lúc ra $ 3 $ bạn đi làm. Số các kết quả thuận lợi cho biến cố “Trong $ 3 $ bạn được chọn có đúng $ 2 $ bạn nữ” là
+	\shortans{51}
+	\loigiai{
+		\begin{enumerate}
+			\item Do ta chọn ra $ 3 $ bạn khác nhau từ $ 9 $ bạn trong nhóm và không tính đến thứ tự nên số phần tử của không gian mẫu là $ \mathrm{C}_9^3=84 $.
+			\item Ta có $ \mathrm{C}_4^2 $ cách chọn ra $ 2 $ bạn nữ từ $ 4 $ bạn nữ. Ứng với mỗi cách chọn $ 2 $ bạn nữ có $ \mathrm{C}_5^1 $ cách chọn ra $ 1 $	 bạn nam từ $ 5 $ bạn nam.\\
+			Theo quy tắc nhân ta có tất cả  $ \mathrm{C}_4^2\cdot \mathrm{C}_5^1 $ cách chọn ra $ 2 $ bạn nữ và $ 1 $ bạn nam từ nhóm bạn.\\
+			Do đó số các kết quả thuận lợi cho biến cố “Trong $ 3 $ bạn được chọn có đúng $ 2 $ bạn nữ”\, là $ \mathrm{C}_4^2\cdot \mathrm{C}_5^1 =30$.
+		\end{enumerate}
+	}
+\end{ex}
+
+%%----------Câu 16----------%%
+\begin{ex}%[0D0H1-3]
+	Một hộp chứa $10$ quả bóng được đánh số từ $1$ đến $10$. Hai bạn Bình và An mỗi người lấy ngẫu nhiên một quả từ trong hộp. Số kết quả có lợi cho biến cố $A\colon$ “Tích hai số ghi trên hai quả bóng chia hết cho $3$” là bao nhiêu?
+	\shortans{48}
+	\loigiai{
+		Số kết quả có thể xảy ra của phép thử là $n\left(\Omega\right)=10\cdot9=90$.\\
+		Tập hợp các số chia hết cho $3$ từ $1$ đến $10$ là $\{3; 6; 9\}$
+		Xét biến cố $\overline{A}\colon$ “Tích hai số trên hai quả bóng không chia hết cho $3$”.\\
+		Khi đó $n\left(\overline{A}\right)=7\cdot6=42$.\\
+		Suy ra $n\left(A\right)=n\left(\Omega\right)-n\left(\overline{A}\right)=90-42=48$.
+	}
+\end{ex}
+
+%%----------Câu 17----------%%
+\begin{ex}%[0D0H1-3]
+	Có ba chiếc hộp, hộp thứ nhất chứa $6$ bi xanh được đánh số từ $1$ đến $6$, hộp thứ hai chứa $5$ bi đỏ được đánh số từ $1$ đến $5$, hộp thứ ba chứa $4$ bi vàng được đánh số từ $1$ đến $4$. Lấy ngẫu nhiên ba viên bi. Tính số phần tử của biến cố $A\colon$ “Ba bi được chọn vừa khác màu, vừa khác số”.
+	\shortans{64}
+	\loigiai{
+		Ta chọn mỗi hộp một viên bi.\\
+		Chọn một viên bi từ hộp thứ ba có $4$ cách chọn.\\
+		Chọn một viên bi từ hộp thứ hai khác số với viên bi từ hộp thứ ba có $4$ cách chọn.\\
+		Chọn một viên bi từ hộp thứ nhất khác số với viên bi được chọn từ hộp thứ ba và hộp thứ hai có $4$ cách.\\
+		Khi đó $n\left(A\right)=4\cdot4\cdot4=64$ (cách).
+	}
+\end{ex}
+
+%%----------Câu 18----------%%
+\begin{ex}%[0D0V1-3]
+	Một nhóm gồm $4$ bạn Mạnh, Dũng, Hoa và Lan được xếp ngẫu nhiên vào một hàng ghế dài. Kí hiệu $MDHL$ là cách sắp xếp các bạn theo thứ tự Mạnh, Dũng, Hoa, Lan. Số phần kết quả có lợi của biến cố $A\colon$ “Xếp hai nam ngồi cạnh nhau là
+	\shortans{50}
+	\loigiai{
+		Ta đánh số ghế theo tứ tự $1$, $2$, $3$, $4$.\\
+		Khi đó, hai bạn ngồi cạnh nhau sẽ tương ứng với các vị trí $(1; 2)$ hoặc $(2; 3)$ hoặc $(3; 4)$.\\
+		Coi hai bạn nam ngồi cạnh nhau là một vị trí, khi đó số cách sắp xếp vị trí cho hai bạn nam là $3!=6$.\\
+		Số cách sắp xếp hai bạn nam vào hai vị trí cạnh nhau là $2!=2$.\\
+		Khi đó số cách sắp xếp thỏa mãn đề bài là $2\cdot6=12$ (cách).
+	}
+\end{ex}
+
+\subsection{Tự luận}
+
+%%----------Câu 19----------%%
+\begin{bt} %[0D0H1-3]
+	Chọn ngẫu nhiên một số nguyên dương nhỏ hơn $ 100 $.
+	\begin{enumerate}
+		\item Hãy mô tả không gian mẫu,
+		\item Gọi $ \mathrm{A} $ là biến cố “Số được chọn là số chính phương”. Hãy viết tập hợp mô tả biến cố $ \mathrm{A} $.
+		\item Gọi $ \mathrm{B} $ là biến cố “Số được chọn chia hết cho $ 4 $”. Hãy tính số các kết quả thuận lợi cho $ \mathrm{B} $.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item $ \Omega=\{1; 2; 3;\ldots; 99\}=\{n\in\mathbb{N^*}\,|\, n<100\} $.
+			\item $ \mathrm{A}=\{1; 4; 9; 16; 25; 36; 49; 64; 81\}=\{n^2\, |\, n\in\mathbb{N^*}, n<10\}  $.
+			\item $ \mathrm{B}=\{4k\, |\, k\in\mathbb{N^*}, k<25\}   $. Có $ 24 $ kết quả thuận lợi cho $ \mathrm{B} $.
+		\end{enumerate}
+		
+	}
+\end{bt}
+
+%%----------Câu 20----------%%
+\begin{bt} %[0D0H1-3]
+	Trong hộp có $ 3 $ tấm thẻ được đánh số từ $ 1 $ đến $ 3 $. Hãy xác định không gian mẫu của các phép thử
+	\begin{enumerate}
+		\item Lấy $ 1 $ thẻ từ hộp, xem số, trả thẻ vào hộp rồi lại lấy tiếp $ 1 $  thẻ từ hộp;
+		\item Lấy $ 1 $ thẻ từ hộp, xem số, bỏ ra ngoài rồi lại lấy tiếp $ 1 $  thẻ khác từ hộp;
+		\item Lấy đồng thời $ 2 $ thẻ từ hộp.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item $\Omega=\left\{(1; 1); (1; 2); (1; 3); (2; 1); (2; 2); (2; 3); (3; 1); (3; 2); (3; 3)\right\}$.\\
+			Kí hiệu $ (i; j) $ là kết quả thẻ lấy ra lần thứ nhất ghi số $ i $, thẻ lấy ra lần thứ hai ghi số $ j $. Có thể viết không gian mẫu như sau $ \Omega=\{(i;j)\,|\, i, j=1, 2, 3\} $.
+			\item $\Omega=\left\{(1; 2); (1; 3); (2; 1); (2; 3); (3; 1); (3; 2)\right\}$.
+			\item $\Omega=\left\{\{1; 2\}; \{1; 3\}; \{2; 3\}\right\}$.
+		\end{enumerate}
+		
+	}	
+\end{bt}
+
+%%----------Câu 21----------%%
+\begin{bt} %[0D0H1-3]
+	Gieo hai con xúc xắc. Hãy tính số các kết quả thuận lợi cho biến cố
+	\begin{enumerate}
+		\item “Số chấm xuất hiện trên hai con xúc xắc hơn kém nhau $ 3 $ chấm”;
+		\item “Tích số chấm xuất hiện trên hai con xúc xắc chia hết cho $5 $”;
+		\item “Tổng số chấm xuất hiện trên hai con xúc xắc là số lẻ”.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item $\mathrm{A}=\left\{(1; 4); (2; 5); (3; 6); (4; 1); (5; 2); (6; 3)\right\}$. Có $ 6 $ kết quả thuận lợi cho $ \mathrm{A} $.
+			\item $\mathrm{B}=\left\{(1; 5); (2; 5); (3; 5); (4; 5); (5; 5); (6; 5); (5; 1); (5; 2); (5; 3); (5; 4); (5; 6)\right\}$. \\
+			Có $ 11 $ kết quả thuận lợi cho $ \mathrm{B} $.
+			\item 
+			\allowdisplaybreaks
+			\begin{eqnarray*}
+				\mathrm{C}&=&\{(1; 2); (1; 4); (1; 6); (2; 1); (2; 3); (2; 5); (3; 2); (3; 4); (3; 6); (4; 1); (4; 3); (4; 5); \\
+				&&(5; 2); (5; 4); (5; 6); (6; 1); (6; 3); (6; 5)\}. 
+			\end{eqnarray*}
+			Có $ 18 $ kết quả thuận lợi cho $ \mathrm{C} $.
+		\end{enumerate}
+	}	
+\end{bt}
+
+%%----------Câu 22----------%%
+\begin{bt} %[0D0H1-3]
+	Xếp $ 4 $ viên bi xanh và $ 5 $ viên bi trắng có các kích thước khác nhau thành một hàng ngang  một cách ngẫu nhiên. Hãy tính số các kết quả thuận lợi cho biến cố 
+	\begin{enumerate}
+		\item “Không có hai viên bi trắng nào xếp liền nhau”;
+		\item “Bốn viên bi xanh được xếp liền nhau”.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Xếp $ 4 $ viên bi xanh trước có $ 4! $ cách.\\
+			Sau đó xếp $ 5 $ viên bi xanh vào xen kẻ có $ 5! $ cách.\\
+			Vậy có $ 4!\cdot 5!=2880 $ kết quả thuận lợi.
+			\item Xếp $ 5 $ viên bi trắng trước có $ 5! $ cách.\\
+			Sau đó xếp $ 4 $ viên bi trắng vào  $ 6 $ chỗ trống có $ 6 $ cách.\\
+			Vậy có $ 4!\cdot 5!\cdot 6= 17280$ kết quả thuận lợi.
+		\end{enumerate}
+		
+	}	
+\end{bt}
+
+%%----------Câu 23----------%%
+\begin{bt}%[0D0H1-3]
+	Xét phép thử $T$ “Gieo một con súc sắc”. Xét biến cố $A$ “Số chấm trên mặt xuất hiện là số chẵn”\, và $B$ “Số chấm trên mặt xuất hiện là số chia hết cho $3$”. Mô tả không gian mẫu, các biến cố $\overline{A}$, $A \cup B$, $A B$.
+	\loigiai{
+		\begin{itemize}
+			\item Không gian mẫu là $\Omega=\{1; 2; 3; 4; 5; 6\}$.
+			\item $A=\{2; 4; 6\}$; $B=\{3; 6\}$.
+			\item $\overline{A}$ là biến cố “Số chấm trên mặt xuất hiện là số lẻ”\, suy ra $\overline{A}=\{1; 3; 5\}$.
+			\item $A \cup B$ là biến cố “Số chấm trên mặt xuất hiện là số chẵn hoặc chia hết cho $3$”.\\
+			Suy ra $A \cup B=\{2; 3; 4; 6\}.$
+			\item $AB$ là biến cố “Số chấm trên mặt xuất hiện là số chẵn và chia hết cho $3$”.\\
+			Suy ra $AB=\{6\}$.
+		\end{itemize}
+	}
+\end{bt}
+
+%%----------Câu 24----------%%
+\begin{bt}%[0D0H1-3]
+	Trong một chiếc hộp có $7$ viên bi trắng, $8$ viên bi đỏ và $10$ viên bi vàng. Xét phép thử lấy ngẫu nhiên ra $6$ viên bi. Tính số phần tử của không gian mẫu.
+	\loigiai{
+		Trong hộp có tổng cộng $7+8+10=25$ viên bi. Lấy ngẫu nhiên $6$ viên bi ra khỏi hộp là một tổ hợp chập $6$ của $25$ phần tử, số tổ hợp này chính là số phần tử của không gian mẫu $\Omega$. Vậy $n\left(\Omega\right)=\mathrm{C}^6_{25}=177100$.
+	}
+\end{bt}
+
+%%----------Câu 25----------%%
+\begin{bt}%[0D0V1-2]
+	Khi tham gia một trò chơi bốc thăm trúng thưởng, mỗi người chơi chọn một bộ $ 6 $ số đôi một khác nhau từ $ 45 $ số: $ 1 $; $ 2 $; \ldots ; $45$, chẳng hạn bạn An chọn $ \{5; 13; 20; 31; 32; 35\} $.\\
+	Sau đó, người quản trò  bốc ngẫu nhiên $ 6 $ quả bóng (không hoàn lại) từ một thùng kín đựng $ 45 $ quả bóng như nhau ghi các số $ 1 $; $ 2 $; $\ldots$ ; $ 45 $. Bộ $ 6 $ số ghi trên $ 6 $ quả bóng đó được gọi là bộ số trúng thưởng.\\
+	Nếu bộ số người chơi trùng với bộ số trúng thưởng thì người chơi trúng giải độc đắc; nếu trùng với $ 5 $ số của bộ số trúng thưởng thì người chơi trúng giải nhất.
+	\begin{enumerate}
+		\item Phép thử là gì? Mô tả không gian mẫu $ \Omega $.
+		\item Gọi $ \mathrm{F} $ là biến cố: “Bạn An trúng giải độc đắc”. Hỏi $ \mathrm{F} $ là tập con nào của không gian mẫu?
+		\item Gọi $ \mathrm{G} $ là biến cố: “Bạn An trúng giải nhất”. Hãy chỉ ra ba phần tử của tập $ \mathrm{G} $. Từ đó, hãy mô tả tập hợp $ \mathrm{G} $ bằng cách chỉ ra tính chất đặc trưng cho các phần tử của $ \mathrm{G} $.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Phép thử là chọn ngẫu nhiên $ 6 $ số trong $ 45 $ số: $ 1 $ ; $ 2 $; \ldots ; $ 45 $. Không gian mẫu $ \Omega $ là tập hợp tất cả các tập con có $ 6 $ phần tử của tập $ \{1; 2; \ldots ;44; 45\} $.
+			\item $ \mathrm{F}=\{5; 13; 20; 31; 32; 35\} $.
+			\item Ba phần tử thuộc $ \mathrm{G} $ chẳng hạn là  $$ \{6; 13; 20; 31; 32; 35\};  \{5; 7; 20; 31; 32; 35\};  \{5; 13; 8; 31; 32; 35\}.$$
+			$ \mathrm{G} $  là tập hợp tất cả các tập con gồm sáu phần tử của tập $ \{1; 2; \ldots ;44; 45\} $ có tính chất 
+			\begin{itemize}
+				\item Năm phần tử của nó thuộc tập $ \{5; 13; 20; 31; 32; 35\} $;
+				\item Một phần tử còn lại không thuộc tập $ \{5; 13; 20; 31; 32; 35\} $.
+			\end{itemize}
+		\end{enumerate}
+	}
+\end{bt}
