@@ -335,6 +335,18 @@
     top.replaceWith(...top.childNodes); card.classList.remove("focus"); document.body.classList.remove("focusOn");
     card.scrollIntoView({ block: "start" });
   }
+  // nền giấy (dùng khi ghép video; trên màn hình dùng CSS .dPane.bg-*)
+  function drawPaper(g, kind, x, y, w, h) {
+    if (!kind) return; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+    const line = (x1, y1, x2, y2, c, lw) => { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+    const grid = (st, c, lw) => { for (let i = 0; i <= w; i += st) line(x + i, y, x + i, y + h, c, lw); for (let j = 0; j <= h; j += st) line(x, y + j, x + w, y + j, c, lw); };
+    const rows = (st, c, lw) => { for (let j = st; j <= h; j += st) line(x, y + j, x + w, y + j, c, lw); };
+    if (kind === "li") grid(19, "#cfe0f1", 1); else if (kind === "ot") grid(38, "#b9cfe6", 1.2);
+    else if (kind === "thua") rows(44, "#cfe0f1", 1.5); else if (kind === "day") rows(26, "#cfe0f1", 1.5);
+    else if (kind === "cham") { g.fillStyle = "#9fb6cf"; for (let i = 0; i <= w; i += 24) for (let j = 0; j <= h; j += 24) { g.beginPath(); g.arc(x + i, y + j, 1.5, 0, 7); g.fill(); } }
+    else if (kind === "oxy") { grid(28, "#dbe6f2", 1); line(x, y + h / 2, x + w, y + h / 2, "#1b2a3a", 2); line(x + w / 2, y, x + w / 2, y + h, "#1b2a3a", 2); }
+    g.restore();
+  }
   function toggleDraft(card) {
     const open = card.querySelector(".draft");
     if (open) { open.remove(); card.querySelector(".draftBtn")?.classList.remove("on"); card.classList.remove("split"); document.body.classList.remove("splitOn"); unfocusDraft(card); return; }
@@ -344,14 +356,14 @@
     box.innerHTML = `<div class="dTabs"><button type="button" class="on" data-t="ve">🖊 Bảng vẽ</button><button type="button" data-t="note">📝 Ghi chú</button>
         <span class="dTools"><i data-c="#1b2a3a" class="on" style="--c:#1b2a3a"></i><i data-c="#1f63b0" style="--c:#1f63b0"></i><i data-c="#c0392b" style="--c:#c0392b"></i><i data-c="#1f9a63" style="--c:#1f9a63"></i>
         <select data-a="w" title="Nét"><option value="2">Mảnh</option><option value="3.5" selected>Vừa</option><option value="7">Đậm</option></select>
-        <button type="button" data-a="erase" title="Tẩy">🧽</button><button type="button" data-a="grid" title="Lưới ô li">▦</button><button type="button" data-a="undo" title="Hoàn tác">↶</button><button type="button" data-a="clear" title="Xóa hết">🗑</button></span><span class="dWin"><button type="button" data-a="big" title="Phóng to / thu nhỏ">⛶</button><button type="button" data-a="close" title="Đóng">✕</button></span></div>
+        <button type="button" data-a="erase" title="Tẩy">🧽</button><select data-a="bg" title="Nền giấy"><option value="">▦ Trắng</option><option value="li">Ô li</option><option value="ot">Ô tập (ô lớn)</option><option value="thua">Hàng kẻ thưa</option><option value="day">Hàng kẻ dày</option><option value="cham">Hàng chấm</option><option value="oxy">Trục Oxy + ô</option></select><button type="button" data-a="undo" title="Hoàn tác">↶</button><button type="button" data-a="clear" title="Xóa hết">🗑</button></span><span class="dWin"><button type="button" data-a="big" title="Phóng to / thu nhỏ">⛶</button><button type="button" data-a="close" title="Đóng">✕</button></span></div>
       <div class="dPane" data-p="ve"><canvas></canvas></div>
       <div class="dPane" data-p="note" hidden><textarea placeholder="Ghi chú, tóm tắt, công thức… cho câu này (tự lưu trên máy)"></textarea></div>
       <p class="muted sm dHint">Nháp tự lưu trên máy này, không ảnh hưởng bài làm.</p>`;
     const ref = card.querySelector(".solution") || null; card.insertBefore(box, ref);
     // điện thoại xoay ngang: câu hỏi bên trái, nháp bên phải (toàn màn hình)
     const LAND = matchMedia("(orientation: landscape) and (max-height: 560px)");
-    const split = () => { if (!box.isConnected) return LAND.removeEventListener("change", split); const on = LAND.matches || (!!card.dataset.rec && !matchMedia("(orientation: portrait) and (max-width: 820px)").matches); card.classList.toggle("split", on); document.body.classList.toggle("splitOn", on); requestAnimationFrame(() => fit()); };
+    const split = () => { if (!box.isConnected) return LAND.removeEventListener("change", split); const on = LAND.matches || !matchMedia("(orientation: portrait) and (max-width: 820px)").matches; card.classList.toggle("split", on); document.body.classList.toggle("splitOn", on); requestAnimationFrame(() => fit()); };
     LAND.addEventListener("change", split); requestAnimationFrame(split);
     card._layout = () => { split(); focus(); };
     // điện thoại dọc: chỉ còn câu này — đề ở trên (cuộn được), vùng nháp rộng phía dưới
@@ -361,7 +373,7 @@
     const cv = box.querySelector("canvas"), ctx2 = cv.getContext("2d"), ta = box.querySelector("textarea");
     ta.value = data.note || "";
     let inited = false, color = "#1b2a3a", width = 3.5, erase = false, drawing = false, last = null, undo = [], saveT = null;
-    const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { data.img = inited ? cv.toDataURL("image/png") : (data.img || ""); data.note = ta.value; data.w = cv.width; if (!data.img && !data.note) localStorage.removeItem(K); else localStorage.setItem(K, JSON.stringify(data)); } catch { toast("Bộ nhớ máy đầy, không lưu được nháp."); } }, 400); };
+    const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { data.img = inited ? cv.toDataURL("image/png") : (data.img || ""); data.note = ta.value; data.w = cv.width; if (!data.img && !data.note && !data.bg) localStorage.removeItem(K); else localStorage.setItem(K, JSON.stringify(data)); } catch { toast("Bộ nhớ máy đầy, không lưu được nháp."); } }, 400); };
     // khớp kích thước điểm ảnh của canvas với kích thước hiển thị (nếu lệch thì nét vẽ không theo con trỏ)
     const fit = () => {
       const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
@@ -407,7 +419,7 @@
       if (c) { color = c.dataset.c; erase = false; box.querySelectorAll("[data-c]").forEach(x => x.classList.toggle("on", x === c)); box.querySelector('[data-a="erase"]').classList.remove("on"); }
       if (!a) return;
       if (a.dataset.a === "erase") { erase = !erase; a.classList.toggle("on", erase); }
-      if (a.dataset.a === "grid") cv.classList.toggle("grid");
+      
       if (a.dataset.a === "undo" && undo.length) { ctx2.putImageData(undo.pop(), 0, 0); save(); }
       if (a.dataset.a === "clear" && confirm("Xóa hết nét vẽ của câu này?")) { undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); ctx2.clearRect(0, 0, cv.width, cv.height); save(); }
       if (a.dataset.a === "big") {
@@ -419,6 +431,10 @@
       }
       if (a.dataset.a === "close") { if (box.classList.contains("big")) document.body.classList.remove("draftBig"); exitFull(); save(); toggleDraft(card); }
     };
+    const BGS = ["li", "ot", "thua", "day", "cham", "oxy"];
+    const setBg = v => { BGS.forEach(b => cv.parentElement.classList.toggle("bg-" + b, b === v)); cv.parentElement.dataset.bg = v || ""; data.bg = v || ""; box.querySelector('[data-a="bg"]').value = v || ""; };
+    setBg(data.bg || (data.grid ? "li" : ""));
+    box.querySelector('[data-a="bg"]').onchange = e => { setBg(e.target.value); save(); };
     box.querySelector('[data-a="w"]').onchange = e => { width = +e.target.value; };
     // công cụ thêm: hình phẳng 2D, hình 3D, máy tính
     const pushUndo = () => { if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); };
@@ -1339,6 +1355,7 @@
       const da = portrait ? { x: 0, y: qa.h + 4, w: W, h: H - qa.h - 4 } : { x: qa.w + 4, y: 0, w: W - qa.w - 4, h: H };
       g.fillStyle = "#c9dcf3"; portrait ? g.fillRect(0, qa.h, W, 4) : g.fillRect(qa.w, 0, 4, H);
       g.fillStyle = "#fffef8"; g.fillRect(da.x, da.y, da.w, da.h);
+      drawPaper(g, cv.parentElement.dataset.bg, da.x, da.y, da.w, da.h);
       if (cv.width && cv.height) { const k = Math.min(da.w / cv.width, da.h / cv.height); g.drawImage(cv, da.x + (da.w - cv.width * k) / 2, da.y, cv.width * k, cv.height * k); }
       // chữ chìm mờ giữa màn hình (chống lấy video)
       g.save(); g.translate(W / 2, H / 2); g.rotate(-Math.PI / 12); g.globalAlpha = .14; g.fillStyle = "#16355b";
