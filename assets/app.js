@@ -838,7 +838,7 @@
     if (other.extra.size) chs.push(other);
     return chs;
   }
-  const fileChips = fs => fs.sort((a, b) => (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9) || coll.compare(a.title, b.title))
+  const fileChips = fs => fs.sort((a, b) => (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9) || coll.compare(a.path, b.path) || coll.compare(a.title, b.title))
     .map(f => `<a class="fileChip k-${f.kind}" href="#/f/${f.id}"><span>${esc(f.title)}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`).join("");
 
   function pageBai() {
