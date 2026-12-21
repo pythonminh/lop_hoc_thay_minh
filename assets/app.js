@@ -392,9 +392,11 @@
     requestAnimationFrame(fit);
     if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
     const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.clientWidth / r.width, y: (e.clientY - r.top) * cv.clientHeight / r.height, p: e.pressure > 0 && e.pointerType === "pen" ? e.pressure : .5 }; };
-    let mid = null, tool = null;
+    let mid = null, tool = null, penSeen = false, drawId = null; // chống chạm tay: đã dùng bút thì ngón tay/lòng bàn tay không vẽ
     cv.onpointerdown = e => {
-      e.preventDefault(); fit(); cv.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      if (drawing && drawId !== null && e.pointerId !== drawId) return; // đang vẽ một nét thì bỏ qua chạm khác
+      fit(); cv.setPointerCapture(e.pointerId); drawId = e.pointerId;
       if (tool) { drawing = tool.down(pos(e)) ? "tool" : false; return; }
       drawing = true; last = pos(e); mid = last;
       if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height));
@@ -403,6 +405,7 @@
       ctx2.beginPath(); ctx2.arc(last.x, last.y, (erase ? width * 5 : width) / 2, 0, Math.PI * 2); ctx2.fill();
     };
     cv.onpointermove = e => {
+      if (drawId !== null && e.pointerId !== drawId) return;
       if (drawing === "tool") return tool.move(pos(e), e);
       if (!drawing) return; const pts = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
       ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.strokeStyle = color;
@@ -414,7 +417,7 @@
       }
     };
     ["touchstart", "touchmove"].forEach(t => cv.addEventListener(t, e => { if (e.touches.length === 1) e.preventDefault(); }, { passive: false }));
-    cv.onpointerup = cv.onpointercancel = () => { if (drawing === "tool") { drawing = false; return tool.up(); } if (drawing) { drawing = false; ctx2.beginPath(); ctx2.moveTo(mid.x, mid.y); ctx2.lineTo(last.x, last.y); ctx2.stroke(); save(); } };
+    cv.onpointerup = cv.onpointercancel = e => { if (drawId !== null && e.pointerId !== drawId) return; drawId = null; if (drawing === "tool") { drawing = false; return tool.up(); } if (drawing) { drawing = false; ctx2.beginPath(); ctx2.moveTo(mid.x, mid.y); ctx2.lineTo(last.x, last.y); ctx2.stroke(); save(); } };
     /* ===== phóng to / thu nhỏ / di chuyển bản vẽ ===== */
     const pane = vw.parentElement, pts = new Map(); let panMode = false, pan = null, gest = null;
     const clampV = () => { const W = pane.clientWidth, H = pane.clientHeight, s = ZV.s; ZV.x = s >= 1 ? Math.min(0, Math.max(W * (1 - s), ZV.x)) : Math.min(W * (1 - s), Math.max(0, ZV.x)); ZV.y = s >= 1 ? Math.min(0, Math.max(H * (1 - s), ZV.y)) : Math.min(H * (1 - s), Math.max(0, ZV.y)); };
@@ -426,7 +429,15 @@
     cv.addEventListener("wheel", e => { e.preventDefault(); const q = rel(e); zoomAt(q.x, q.y, ZV.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
     cv.addEventListener("contextmenu", e => e.preventDefault());
     cv.addEventListener("pointerdown", e => {
+      if (e.pointerType === "pen") penSeen = true;
+      const palm = penSeen && e.pointerType === "touch";
+      if (penSeen && e.pointerType === "pen") { // bút: chỉ vẽ, không tính vào cử chỉ 2 ngón
+        if (panMode || e.button === 1 || e.button === 2) { pan = { sx: e.clientX, sy: e.clientY, x: ZV.x, y: ZV.y }; cv.setPointerCapture(e.pointerId); e.stopImmediatePropagation(); e.preventDefault(); }
+        return;
+      }
+      if (palm && drawing) { e.stopImmediatePropagation(); e.preventDefault(); return; } // tay chạm khi bút đang viết
       pts.set(e.pointerId, rel(e));
+      if (palm && pts.size === 1 && !panMode) { e.stopImmediatePropagation(); e.preventDefault(); return; } // 1 ngón/lòng tay: không vẽ
       if (pts.size === 2) {
         if (drawing === true && undo.length) ctx2.putImageData(undo.pop(), 0, 0);
         if (drawing === "tool") try { tool.up(); } catch {}
