@@ -86,6 +86,7 @@ def describe(path, text):
         entry["lesson"] = parts[4] if len(parts) > 5 else ""
         if name == "lt": kind, title = "lt", "Lý thuyết"
         elif name == "pp": kind, title = "pp", "Phương pháp"
+        elif name == "khbd": kind, title = "kh", "Kế hoạch bài dạy"
         elif re.fullmatch(r"de\d*", name, re.I): kind, title = "de", "Bài tập" + (" " + name[2:] if name[2:] else "")
         elif name.startswith("dang-"):
             kind = "dang"

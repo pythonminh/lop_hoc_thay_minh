@@ -8,7 +8,7 @@
   const TERM_NAME = { GK1: "Giữa học kì I", HK1: "Cuối học kì I", GK2: "Giữa học kì II", HK2: "Cuối học kì II", THPT: "Ôn thi THPT QG" };
   const TYPE_NAME = { TN: "Trắc nghiệm", DS: "Đúng/Sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
   const LEVEL_NAME = { NB: "Nhận biết", TH: "Thông hiểu", VD: "Vận dụng", VDC: "Vận dụng cao" }, LEVEL_DOTS = { NB: 1, TH: 2, VD: 3, VDC: 4 };
-  const KIND_ORDER = { lt: 0, pp: 1, de: 2, dang: 3 };
+  const KIND_ORDER = { kh: -1, lt: 0, pp: 1, de: 2, dang: 3 };
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const coll = new Intl.Collator("vi", { numeric: true, sensitivity: "base" });
@@ -771,7 +771,7 @@
 
   /* ================= nhóm dữ liệu ================= */
   const subjOrder = s => s === "Vật lý" ? 0 : s === "Toán" ? 1 : 2;
-  const files = () => S.manifest.files;
+  const files = () => isAdmin() ? S.manifest.files : S.manifest.files.filter(f => f.kind !== "kh"); // kế hoạch bài dạy: chỉ ADMIN
   const subjects = () => [...new Set([...files().map(f => f.subject), ...Object.keys(S.cur?.subjects || {})])].sort((a, b) => subjOrder(a) - subjOrder(b) || coll.compare(a, b));
   const grades = s => [...new Set([...files().filter(f => f.subject === s).map(f => f.grade), ...Object.keys(S.cur?.subjects?.[s] || {})])].sort(coll.compare);
   const countQ = f => Object.values(f.counts || {}).reduce((a, b) => a + b, 0);
@@ -786,7 +786,7 @@
   function pageHome() {
     setNav("");
     const nQ = files().reduce((a, f) => a + countQ(f), 0), nExam = files().filter(f => f.kind === "exam").length;
-    const last = store.get("lhm-recent", []).map(id => S.byId.get(id)).filter(Boolean).slice(0, 4);
+    const last = store.get("lhm-recent", []).map(id => S.byId.get(id)).filter(f => f && (f.kind !== "kh" || isAdmin())).slice(0, 4);
     view().innerHTML = `
       <section class="hero">
         <div><p class="eyebrow">Toán &amp; Vật lí · Lớp 10–12</p>
@@ -937,6 +937,7 @@
 
   async function pageFile(id) {
     const f = S.byId.get(id);
+    if (f && f.kind === "kh" && !isAdmin()) { view().innerHTML = `<p class="muted">Kế hoạch bài dạy chỉ dành cho giáo viên. <a href="#/">Về trang chủ</a></p>`; return; }
     if (!f) { view().innerHTML = `<p class="muted">Không tìm thấy tệp. <a href="#/">Về trang chủ</a></p>`; return; }
     setNav(f.kind === "exam" ? "de" : "bai"); remember(id);
     const back = f.kind === "exam" ? [["Đề ôn thi", "#/de"]] : [["Bài tập", hashWith("#/bai", { s: f.subject, g: f.grade })]];
