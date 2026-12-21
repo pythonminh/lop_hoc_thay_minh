@@ -583,22 +583,40 @@
       if (PRO) { PRO.el.remove(); PRO = null; return false; }
       const st = { R: 170, a: 0, x: 0, y: 0 }; const el = document.createElement("div"); el.className = "dTool dProt";
       const cx = () => st.R + 12, cy = () => st.R + 30, c0 = () => ({ x: st.x + cx(), y: st.y + cy() });
+      const pl = p => { const c = c0(), dx = p.x - c.x, dy = p.y - c.y, co = Math.cos(st.a), si = Math.sin(st.a); return { x: co * dx + si * dy, y: -si * dx + co * dy }; };
       const draw = () => { el.style.cssText = `left:${st.x}px;top:${st.y}px;width:${2 * st.R + 24}px;height:${st.R + 54}px;transform-origin:${cx()}px ${cy()}px;transform:rotate(${st.a}rad)`; };
-      const build = () => { el.innerHTML = protSvg(st.R) + `<i class="pMove" title="Kéo để dời thước đo độ" style="left:${cx() - 15}px;top:${cy() - 36}px">✥</i><i class="pRot" title="Kéo để xoay" style="left:${cx() + st.R + 6}px;top:${cy() - 14}px"></i><i class="pSize" title="Kéo để đổi cỡ" style="left:${cx() - 10}px;top:6px"></i>`; draw(); };
+      const build = () => { el.innerHTML = protSvg(st.R) + `<i class="pBase" title="Vẽ thẳng dọc đáy thước" style="left:${cx() - st.R - 8}px;top:${cy() - 9}px;width:${2 * st.R + 16}px"></i><i class="pCen" title="Bấm giữ ở tâm rồi kéo để vẽ tia và ghi số đo góc" style="left:${cx() - 14}px;top:${cy() - 14}px"></i><i class="pMove" title="Kéo để dời thước đo độ" style="left:${cx() - 15}px;top:${cy() - 36}px">✥</i><i class="pRot" title="Kéo để xoay" style="left:${cx() + st.R + 6}px;top:${cy() - 14}px"></i><i class="pSize" title="Kéo để đổi cỡ" style="left:${cx() - 10}px;top:6px"></i>`; draw(); };
       const vx = (pane.clientWidth / 2 - ZV.x) / ZV.s, vy = (pane.clientHeight / 2 - ZV.y) / ZV.s;
       st.x = Math.max(0, vx - cx()); st.y = Math.max(0, vy - cy() + 40); build(); vw.append(el); PRO = { el };
       let g = null;
       el.addEventListener("pointerdown", e => {
-        const t = e.target; if (!t.classList.contains("pMove") && !t.classList.contains("pRot") && !t.classList.contains("pSize")) return; e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId); const p = Pz(e);
+        const t = e.target; if (!t.classList.contains("pMove") && !t.classList.contains("pRot") && !t.classList.contains("pSize") && !t.classList.contains("pCen") && !t.classList.contains("pBase")) return; e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId); const p = Pz(e);
+        if (t.classList.contains("pCen") || t.classList.contains("pBase")) {
+          fit(); if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height));
+          g = t.classList.contains("pCen") ? { m: "ray" } : { m: "base", x0: Math.max(-st.R - 8, Math.min(st.R + 8, pl(p).x)) }; return;
+        }
         g = t.classList.contains("pMove") ? { m: "m", px: p.x, py: p.y, x: st.x, y: st.y } : t.classList.contains("pRot") ? { m: "r" } : { m: "s", c: c0(), R: st.R, d0: Math.hypot(p.x - c0().x, p.y - c0().y) || 1 };
       });
       el.addEventListener("pointermove", e => {
         if (!g) return; const p = Pz(e);
+        if (g.m === "ray" || g.m === "base") {
+          const c = c0(), co = Math.cos(st.a), si = Math.sin(st.a), W2 = (lx, ly) => ({ x: c.x + co * lx - si * ly, y: c.y + si * lx + co * ly });
+          ctx2.putImageData(undo[undo.length - 1], 0, 0); ctx2.save(); ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.strokeStyle = ctx2.fillStyle = color; ctx2.lineWidth = erase ? width * 5 : width; ctx2.lineCap = "round";
+          if (g.m === "base") { const lx = Math.max(-st.R - 8, Math.min(st.R + 8, pl(p).x)), a1 = W2(g.x0, 0), b1 = W2(lx, 0); ctx2.beginPath(); ctx2.moveTo(a1.x, a1.y); ctx2.lineTo(b1.x, b1.y); ctx2.stroke(); }
+          else {
+            const q = pl(p); let th = q.y > 0 ? (q.x >= 0 ? 0 : 180) : Math.round(Math.atan2(-q.y, q.x) * 180 / Math.PI); th = Math.max(0, Math.min(180, th));
+            const len = Math.max(24, Math.hypot(q.x, q.y)), r = th * Math.PI / 180, e1 = W2(len * Math.cos(r), -len * Math.sin(r));
+            ctx2.beginPath(); ctx2.moveTo(c.x, c.y); ctx2.lineTo(e1.x, e1.y); ctx2.stroke();
+            if (th > 0 && th < 180) { ctx2.lineWidth = Math.max(1.5, width * .6); ctx2.beginPath(); ctx2.arc(c.x, c.y, 34, st.a - r, st.a, false); ctx2.stroke();
+              ctx2.font = "700 15px system-ui,sans-serif"; ctx2.textAlign = "center"; ctx2.textBaseline = "middle"; const lp = W2(56 * Math.cos(r / 2), -56 * Math.sin(r / 2)); ctx2.fillText(th + "°", lp.x, lp.y); }
+          }
+          ctx2.restore(); return;
+        }
         if (g.m === "m") { st.x = g.x + p.x - g.px; st.y = g.y + p.y - g.py; draw(); }
         else if (g.m === "r") { const c = c0(); st.a = snapA(Math.atan2(p.y - c.y, p.x - c.x)); draw(); }
         else { const nr = Math.max(80, Math.min(420, Math.round(g.R * Math.hypot(p.x - g.c.x, p.y - g.c.y) / g.d0))); if (nr !== st.R) { st.R = nr; st.x = g.c.x - cx(); st.y = g.c.y - cy(); build(); } }
       });
-      const up = () => { g = null; }; el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+      const up = () => { if (g && (g.m === "ray" || g.m === "base")) save(); g = null; }; el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
       return true;
     };
     box.addEventListener("click", e => {
