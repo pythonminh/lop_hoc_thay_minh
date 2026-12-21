@@ -1,0 +1,125 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VI. Thống kê
+% Bài: Bài 2. Mô tả và biểu diễn dữ liệu trên các bảng và biểu đồ
+% Loại: Lý thuyết
+% Nguồn: file 0-C6B2-Motavabieudiendulieutrencacbangvabieudo.tex của thầy Minh
+
+\subsection{Bảng số liệu}
+\begin{kienthuc}
+Dựa vào các thông tin đã biết và sử dụng mối liên hệ Toán học giữa các số liệu, ta có thể phát hiện ra được số liệu không chính xác trong một số trường hợp.
+\end{kienthuc}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trong $6$ tháng đầu năm, số sản phẩm bán ra mỗi tháng của một cửa hàng đều tăng khoảng $20\%$ so với tháng trước đó. Biết rằng, trong bảng dưới đây, số sản phẩm bán ra của một tháng bị nhập sai. Hãy tìm tháng đó.
+	\begin{center}
+		\begin{tabular}{ |c|c|c|c|c|c|c| }
+			\hline
+			\textbf {Tháng}& 1 & 2 & 3 & 4 & 5 & 6\\ 
+			\hline
+			\textbf{Số sản phẩm bán ra} & 145 & 175 & 211 & 256 & 340 & 371   \\  
+			\hline   
+		\end{tabular}
+	\end{center}
+
+\textit{Lời giải.}
+
+Tỉ lệ phần trăm tăng thêm của số sản phẩm bán ra mỗi tháng được tính ở bảng dưới đây:
+		\begin{center}
+			\begin{tabular}{|c|c|c|c|c|c|}
+				\hline
+				\textbf{Tháng}& $2$ & $3$ & $4$ & $5$ & $6$ \\ 
+				\hline
+				\textbf{Tỉ lệ phần trăm tăng thêm so với tháng trước} & $20,7\%$ & $20,6\%$ & $21,3\%$ & $32,8\%$ & $9,1\%$ \\
+				\hline   
+			\end{tabular}
+		\end{center}
+		Ta thấy tỉ lệ tăng của tháng $5$ và tháng $6$ đều khác xa $20 \%$. Do đó trong bảng số liệu đã cho, số sản phẩm của tháng $5$ là không chính xác.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Một đội $20$ thợ thủ công được chia đều vào $5$ tổ. Trong một ngày, mỗi người thợ làm được $4$ hoặc $5$ sản phẩm. Cuối ngày, đội trưởng thống kê lại số sản phẩm mà mỗi tổ làm được ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			\textbf{Tổ}& $1$ & $2$ & $3$ & $4$ & $5$ \\ 
+			\hline
+			\textbf{Số sản phẩm} & $17$ & $19$ & $19$ & $21$ & $20$ \\
+			\hline   
+		\end{tabular}
+	\end{center}
+	Đội trưởng đã thống kê đúng chưa? Tại sao?
+
+\textit{Lời giải.}
+
+Mỗi tổ có $20:5=4$ người. Trong một ngày, mỗi người thợ làm được $4$ hoặc $5$ sản phẩm nên mỗi tổ làm được từ $16$ đến $20$ sản phẩm. Do đó, bảng trên ghi Tổ $4$ làm được $21$ sản phẩm là không chính xác.\\
+		Vậy đội trưởng thống kê chưa đúng.
+\end{vidumau}
+\subsection{Biểu đồ}
+\begin{vidumau}
+\textbf{Ví dụ 3.} Lượng điện sinh hoạt trong tháng $1/2021$ của các hộ gia đình thuộc Khu A ($60$ hộ), Khu B ($100$ hộ) và Khu C ($120$ hộ) được biểu diễn ở biểu đồ bên dưới (đơn vị: kWh)
+	\begin{center}
+		\begin{tikzpicture}[scale=0.75,font=\footnotesize,line join = round, line cap = round, >= stealth]
+			\def\xmin{0}	\def\xmax{9}	\def\ymin{0}	\def\ymax{8}
+			\draw (\xmin,0)--(\xmax,0);
+			\draw[->] (0,\ymin)--(0,\ymax);
+			\foreach \i in {1,2,...,7}
+			\draw[color=cyan!80, thin] (0,\i)--(\xmax,\i);		
+			\fill[blue] (1,0) rectangle (2,3.1)	(4,0) rectangle (5,5.2)	(7,0) rectangle (8,6.5);
+			\foreach \i/\j in {0/0, 1/2000, 2/4000, 3/6000, 4/8000, 5/10000, 6/12000, 7/14000}
+			\draw (0,\i)node[left]{$\j$};
+			\foreach \i/\j in {1.5/A, 4.5/B, 7.5/C}
+			\draw (\i,-.5) node{Khu \j};
+		\end{tikzpicture}
+	\end{center}
+	Hãy cho biết các phát biểu sau là đúng hay sai:
+	\begin{enumerate}[a)]
+		\item Mỗi khu đều tiêu thụ trên $6 000$ kWh.
+		\item Trung bình mỗi hộ ở khu C sử dụng số điện gấp hai lần mỗi hộ ở Khu A.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+Nhìn vào biểu đồ ta thấy mỗi khu đều tiêu thụ trên $6000$ kWh nên khẳng định ở câu a) là đúng.\\
+		Mặc dù lượng điện tiêu thụ ở Khu C gần gấp hai lần lượng điện tiêu thụ ở Khu A nhưng số hộ ở Khu C lại gấp hai lần số hộ Khu A. Do đó khẳng định ở câu b) là sai.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 4.} \immini{
+		Bình vẽ biểu đồ biểu thị tỉ lệ số lượng mỗi loại gia cầm trong một trang trại theo bảng thống kê dưới đây:
+		\begin{center}
+			\begin{tabular}{|c|c|}
+				\hline
+				\textbf {Loại gia cầm} & \textbf{Số con}\\
+				\hline
+				Gà & $120$\\
+				\hline
+				Ngan & $40$\\
+				\hline
+				Ngỗng & $40$\\
+				\hline
+				Vịt & $10$\\
+				\hline
+			\end{tabular}
+		\end{center}
+		Bạn hãy cho biết biểu đồ Bình vẽ đã chính xác chưa. Nếu chưa thì cần điều chỉnh lại như thế nào cho đúng?
+	}
+	{	\begin{tikzpicture}[scale=0.75,font=\footnotesize,line join = round, line cap = round, >= stealth]
+			\draw(0,0) circle (3cm);
+			\draw[fill=yellow] (0,0) -- +(0:3) arc (0:17.28:3)--(0,0) 
+			(2.2,0.3) node{\footnotesize $4,8\%$};
+			\draw[fill=gray!30] (0,0) -- +(17.28:3) arc (17.28:85.68:3)--(0,0) (1.2,1.5) node{\footnotesize $19\%$ };
+			\draw[fill=orange] (0,0) -- +(85.68:3) arc 
+			(85.68:154.08:3)--(0,0)(-1,1.5)node{\footnotesize $19\%$ };
+			\draw[fill=blue] (0,0) -- +(154.08:3) arc 
+			(154.08:360:3)--(0,0)(0,-1)node{\footnotesize $57,2\%$ };
+			\draw[fill=blue] (3.5,1.5) rectangle (4,2) (5.25,1.75) node{\footnotesize Gà};
+			\draw[fill=orange] (3.5,0.5) rectangle (4,1) (5.25,0.75) node{\footnotesize Vịt};
+			\draw[fill=gray!30] (3.5,-0.5) rectangle (4,0) (5.25,-0.25) node{\footnotesize Ngan};
+			\draw[fill=yellow] (3.5,-1.5) rectangle (4,-1) (5.25,-1.25) node{\footnotesize Ngỗng};
+	\end{tikzpicture}}
+
+\textit{Lời giải.}
+
+Theo bảng thống kê thì số ngan và ngỗng bằng nhau nên trên biểu đồ hình quạt, hình quạt biểu diễn thỉ lệ ngan và ngỗng phải bằng nhau. Do đó biểu đồ Bình vẽ chưa chính xác.\\
+		Nếu ở phần chú giải, Bình đổi chỗ ``Vịt'' và ``Ngỗng'' thì sẽ được biểu đồ chính xác.
+\end{vidumau}

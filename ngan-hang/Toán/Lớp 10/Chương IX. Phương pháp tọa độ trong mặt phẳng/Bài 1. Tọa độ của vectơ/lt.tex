@@ -1,0 +1,482 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IX. Phương pháp tọa độ trong mặt phẳng
+% Bài: Bài 1. Tọa độ của vectơ
+% Loại: Lý thuyết
+% Nguồn: file 0-C9B1-Toadocuavecto.tex của thầy Minh
+
+\subsection{Lý thuyết trọng tâm}
+\subsubsection{Tọa độ của véc-tơ đối với một hệ trục tọa độ}
+\paragraph{Trục tọa độ}
+\begin{kienthuc}
+\immini{Trục tọa độ (gọi tắt là trục) là một đường thẳng trên đó đã xác định một điểm $O$ (gọi là điểm gốc) và một véc-tơ $\overrightarrow{e}$ có độ dài bằng $1$ gọi là véc-tơ đơn vị của trục.\\
+	Ta kí hiệu trục đó là $\left(O;\overrightarrow{e}\right)$.}{\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round, >=stealth]
+		\draw (-1,0)--(4,0);
+		\draw[->,red] (0,0)--(1,0) node[above,midway,rotate=0,black] {\footnotesize $\overrightarrow{e}$};	
+		\fill (0,0)circle(1.5pt)node[below] {\footnotesize $O$};
+\end{tikzpicture}}
+\end{kienthuc}
+\paragraph{Hệ trục tọa độ}
+\begin{kienthuc}
+\immini{Hệ trục tọa độ $\left( O;\overrightarrow{i},\overrightarrow{j}\right)$ gồm hai trục $\left( O;\overrightarrow{i}\right) $ và $\left( O;\overrightarrow{j}\right) $ vuông góc với nhau. Điểm gốc $O$ chung của hai trục gọi là gốc tọa độ. Trục $\left( O;\overrightarrow{i}\right) $ được gọi là trục hoành và kí hiệu là $Ox$, trục $\left( O;\overrightarrow{j}\right) $ được gọi là trục tung và kí hiệu là $Oy$. Các véc-tơ $\overrightarrow{i}$ và $\overrightarrow{j}$ là các véc-tơ đơn vị trên $Ox$ và $Oy$. Hệ trục toạ độ $\left(O;\overrightarrow{i},\overrightarrow{j}\right) $ còn được kí hiệu là $Oxy$.}{\begin{tikzpicture}[>=stealth,x=1cm,y=1cm]
+		\draw[->,line width = 1pt] (-1,0)--(0,0)%
+		node[below left]{$O$}--(1,0)--(3,0) node[below left]{$x$};
+		\draw[->,line width = 1pt] (0,-1)--(0,1)--(0,3) node[below left]{$y$};
+		\draw[->,line width = 1pt,red] (0,0) --(1,0) node[below,black]{$\overrightarrow{i}$};
+		\draw[->,line width = 1pt,blue] (0,0) --(0,1) node[left,black]{$\overrightarrow{j}$};
+		\draw[fill] (0,0) circle(1.5pt);
+\end{tikzpicture}}
+\end{kienthuc}
+\begin{chuy}
+	Mặt phẳng mà trên đó đã cho một hệ trục toạ độ $Oxy$ được gọi là mặt phẳng tọa độ $Oxy$, hay gọi tắt là mặt phẳng $Oxy$.
+\end{chuy}
+
+\paragraph{Tọa độ của một véc-tơ}
+\begin{kienthuc}
+Trong mặt phẳng $Oxy$, cặp số $(x;y)$ trong biểu diễn $\overrightarrow{a}=x \overrightarrow{i}+y \overrightarrow{j}$ được gọi là tọa độ của véc-tơ $\overrightarrow{a}$, kí hiệu $\overrightarrow{a}=(x;y),$ $x$ gọi là hoành độ, $y$ gọi là tung độ của véc-tơ $\overrightarrow{a}$.
+\end{kienthuc}
+\begin{chuy}
+	\begin{itemize}
+		\item $\overrightarrow{a}=(x; y) \Leftrightarrow \overrightarrow{a}=x \overrightarrow{i}+y \overrightarrow{j}$.
+		\item Nếu   $\overrightarrow{a}=(x; y)$ và $\overrightarrow{b}=\left(x';y'\right)$ thì $\overrightarrow{a}=\overrightarrow{b} \Leftrightarrow\heva{&x=x' \\& y=y'.}$
+	\end{itemize}
+\end{chuy}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Tìm tọa độ của các vectơ sau.
+	\begin{enumEX}{2}
+		\item $\overrightarrow{a}=3 \overrightarrow{i}+\overrightarrow{j}$;
+		\item $\overrightarrow{b}=-3 \overrightarrow{j}$.
+	\end{enumEX}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Ta có $\overrightarrow{a}=3 \overrightarrow{i}+\overrightarrow{j}$  nên $\overrightarrow{a}= (3;1)$.
+			\item Ta có $\overrightarrow{b}=-3 \overrightarrow{j}$ nên $\overrightarrow{b}= (0;-3)$.
+		\end{enumerate}
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Tìm hai số thực $x$ và $y$ sao cho hai vectơ $\overrightarrow{u}=(-2; -4), \overrightarrow{v}=(2 x-y; y)$ bằng nhau.
+
+\textit{Lời giải.}
+
+Hai vectơ $\overrightarrow{u}=(-2; -4)$, $\overrightarrow{v}=(2x-y; y)$ bằng nhau khi 
+		\[
+		\heva{&2x-y=-2\\&y=-4} \Leftrightarrow \heva{&x=-1\\&y=-4.}
+		\]
+\end{vidumau}
+\paragraph{Tọa độ của một điểm}
+\immini{\begin{kienthuc}
+		Trong mặt phẳng toạ độ, cho một điểm $M$ tuỳ ý. Toạ độ của véc-tơ $\overrightarrow{OM}$ chính là toa độ của điểm $M$.
+\end{kienthuc}}{\begin{tikzpicture}[>=stealth,x=1cm,y=1cm]
+		\draw[line width=0.2pt] (-1,-1) grid (4,4);
+		\draw[->,line width = 1pt] (-1,0)--(0,0)%
+		node[below left]{$O$}--(4,0) node[below left]{$x$};
+		\draw[->,line width = 1pt] (0,-1)--(0,4) node[below left]{$y$};
+		\draw[->,line width = 1pt] (0,0) --(1,0) node[below,midway,rotate=0]{$\overrightarrow{i}$};
+		\draw[->,line width = 1pt] (0,0) --(0,1) node[left,midway,rotate=0]{$\overrightarrow{j}$};
+		\draw[fill] (0,0) circle(1.5pt);
+		\draw[fill] (2,3) circle(1.5pt);
+		\draw[->,line width = 1pt,blue] (0,0) --(2,3) node[above right,black]{$M(x;y)$};
+\end{tikzpicture}}
+
+\begin{chuy}
+	\begin{itemize}
+		\item Nếu $\overrightarrow{OM}=(x; y)$ thì cặp số $(x; y)$ là toạ độ của điểm $M$, kí hiệu $M(x; y)$, $x$ gọi là hoành độ, $y$ gọi là tung độ của điểm $M$.
+		\item $M(x;y) \Leftrightarrow \overrightarrow{OM}=x\overrightarrow{i}+y\overrightarrow{j}$.
+		\item Hoành độ của điểm $M$ còn được kí hiệu là $x_{M}$, tung độ của điểm $M$ còn được kí hiệu là $y_{M}$. Khi đó ta viết $M\left(x_{M};y_{M}\right)$.
+	\end{itemize}
+\end{chuy}
+\begin{vidumau}
+\textbf{Ví dụ 3.} \immini{Trong mặt phẳng $Oxy$, cho ba điểm $A$, $B$, $C$ được biểu diễn như hình bên
+		\begin{enumerate}
+			\item Hãy biểu thị các véc-tơ $\overrightarrow{OA}$, $\overrightarrow{OB}$, $\overrightarrow{OC}$ qua hai véc-tơ $\overrightarrow{i}$ và $\overrightarrow{j}$.
+			\item Tìm toạ độ của các véc-tơ $\overrightarrow{a}$, $\overrightarrow{b}$, $\overrightarrow{c}$ và các điểm $A$, $B$, $C$.
+	\end{enumerate}}{\begin{tikzpicture}[>=stealth,x=1cm,y=1cm]
+			\draw[line width=0.2pt] (-4,-3) grid (4,4);
+			\draw[->,line width = 1pt] (-4,0)--(0,0)%
+			node[above right]{$O$}--(4,0) node[below left]{$x$};
+			\draw[->,line width = 1pt] (0,-3)--(0,4) node[below left]{$y$};
+			\draw[->,line width = 1pt] (0,0) --(1,0) node[below,midway,rotate=0]{$\overrightarrow{i}$};
+			\draw[->,line width = 1pt] (0,0) --(0,1) node[left,midway,rotate=0]{$\overrightarrow{j}$};
+			\draw[fill] (1,3) circle(1.5pt);
+			\draw[fill] (-2,-1) circle(1.5pt);
+			\draw[fill] (3,0) circle(1.5pt);
+			\draw[->,line width = 1.5pt,blue] (0,0) --(1,3) node[above right,black]{$A$};
+			\draw[->,line width = 1.5pt,blue] (0,0) --(-2,-1) node[below left,black]{$C$};
+			\draw[->,line width = 1.5pt,blue] (0,0) --(3,0) node[above right,black]{$B$};
+			\draw[->,line width = 1.5pt,blue] (2,1) --(3,4) node[right,midway,rotate=0,black]{$\overrightarrow{a}$};
+			\draw[->,line width = 1.5pt,blue] (1,-2) --(4,-2) node[below,midway,rotate=0,black]{$\overrightarrow{b}$};
+			\draw[->,line width = 1.5pt,blue] (-1,2) --(-3,1) node[above left,midway,rotate=0,black]{$\overrightarrow{c}$};
+			\draw[fill] (0,0) circle(1.5pt);
+	\end{tikzpicture}}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Ta có: $\overrightarrow{OA}=\overrightarrow{i}+3\overrightarrow{j}$, $\overrightarrow{OB}=3\overrightarrow{i}+0 \overrightarrow{j}$, $\overrightarrow{OC}=-2\overrightarrow{i}-\overrightarrow{j}$.
+			\item Từ kết quả trên, suy ra: $\overrightarrow{a}=\overrightarrow{OA}=(1; 3)$, $\overrightarrow{b}=\overrightarrow{OB}=(3; 0)$, $\overrightarrow{c}=\overrightarrow{OC}=(-2; -1)$.\\
+			Do đó $A(1; 3)$, $B(3; 0)$, $C(-2; -1)$.
+		\end{enumerate}
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 4.} Trong mặt phẳng $Oxy$, cho ba điểm $D(-1;4)$, $E(0;-3)$, $F(5;0)$.
+	\begin{enumerate}
+		\item Vẽ các điểm $D$, $E$, $F$ trên mặt phẳng $Oxy$.
+		\item Tìm toạ độ của các vectơ $\overrightarrow{OD}$, $\overrightarrow{OE}$, $\overrightarrow{OF}$. 
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Biểu diễn các điểm $D$, $E$, $F$
+			\begin{center}
+				\begin{tikzpicture}[>=stealth,x=0.8cm,y=0.8cm]
+					\draw[->,line width = 1pt] (-2,0)--(0,0)%
+					node[above right]{$O$}--(6,0) node[below left]{$x$};
+					\draw[->,line width = 1pt] (0,-4)--(0,5) node[below left]{$y$};
+					\draw[dashed] (-1,0)--(-1,4)node[left]{$D$}--(0,4);\fill (-1,4) circle (1pt);
+					\fill (0,-3) circle (1pt) node[left]{$E$};
+					\fill (5,0) circle (1pt) node[above]{$F$};
+					\draw(0,4) node[right]{$4$};
+					\draw(-1,0) node[below]{$-1$};
+					\draw(0,-3) node[right]{$-3$};
+					\draw(5,0) node[below]{$5$};
+				\end{tikzpicture}
+			\end{center}
+			\item Ta có $\overrightarrow{OD}=(-1;4)$; $\overrightarrow{OE}=(0;-3)$, $\overrightarrow{OF}=(5;0)$. 
+		\end{enumerate}
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 5.} Trong mặt phẳng $(Oxy)$, tìm tọa độ của các điểm thỏa mãn
+	\begin{listEX}[2]
+		\item $\overrightarrow{OM}=-2\overrightarrow{i}+\overrightarrow{j}$;
+		\item $\overrightarrow{ON}=-3\overrightarrow{i}+4\overrightarrow{j}$;
+		\item $\overrightarrow{OP}=2\overrightarrow{j}$;
+		\item $\overrightarrow{OQ}=-5\overrightarrow{i}$.
+	\end{listEX}
+
+\textit{Lời giải.}
+
+Áp dụng định nghĩa tọa độ của điểm, ta có
+		\begin{listEX}[2]
+			\item $\overrightarrow{OM}=\left(-2;1\right) \Leftrightarrow M\left(-2;1\right)$.
+			\item $\overrightarrow{ON}=\left(-3;4\right) \Leftrightarrow N\left(-3;4\right)$.
+			\item $\overrightarrow{OP}=\left(0;2\right) \Leftrightarrow P\left(0;2\right)$.
+			\item $\overrightarrow{OQ}=\left(-5;0\right) \Leftrightarrow Q\left(-5;0\right)$.
+		\end{listEX}
+\end{vidumau}
+\paragraph{Biểu thức tọa độ của các phép toán véc-tơ}
+\begin{kienthuc}
+	Cho hai véc-tơ $\overrightarrow{a}=\left(a_{1}; a_{2}\right)$, $\overrightarrow{b}=\left(b_{1}; b_{2}\right)$ và số thực $k$. Khi đó:
+	\begin{itemize}
+		\item $\overrightarrow{a}+\overrightarrow{b}=\left(a_{1}+b_{1}; a_{2}+b_{2}\right)$
+		\item $\overrightarrow{a}-\overrightarrow{b}=\left(a_{1}-b_{1}; a_{2}-b_{2}\right)$
+		\item $k \overrightarrow{a}=\left(k a_{1} ; k a_{2}\right)$
+		\item $\overrightarrow{a} \cdot \overrightarrow{b}=a_{1} b_{1}+a_{2} b_{2}$
+	\end{itemize}
+\end{kienthuc}
+\begin{vidumau}
+\textbf{Ví dụ 6.} Cho hai véc-tơ $\overrightarrow{a}=(1; 5)$, $\overrightarrow{b}=(4;-2)$.
+	\begin{enumerate}
+		\item Tìm toạ độ của các véc-tơ $\overrightarrow{a}+\overrightarrow{b}$, $\overrightarrow{a}-\overrightarrow{b}$, $3\overrightarrow{a}$, $-5 \overrightarrow{b}$.
+		\item Tính các tích vô hướng $\overrightarrow{a} \cdot \overrightarrow{b}$, $\left( 3 \overrightarrow{a}\right)  \cdot\left( -\overrightarrow{b}\right) $.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Ta có
+			$\overrightarrow{a}+\overrightarrow{b}=(1+4;5+(-2))=(5;3)$;\\
+			$\overrightarrow{a}-\overrightarrow{b}=(1-4; 5-(-2))=(-3; 7)$;\\
+			$3 \overrightarrow{a}=(3\cdot1 ; 3\cdot5)=(3; 15)$;\\
+			$-5 \overrightarrow{b}=(-5 \cdot 4 ;-5 \cdot(-2))=(-20; 10)$.
+			\item Ta có
+			$\overrightarrow{a} \cdot \overrightarrow{b}=1 \cdot 4+5 \cdot(-2)=4-10=-6$;\\
+			$3 \overrightarrow{a}=(3;15)$ và $-\overrightarrow{b}=(-4;2)$ nên $\left( 3 \overrightarrow{a}\right)  \cdot\left( -\overrightarrow{b}\right) =3 \cdot(-4)+15 \cdot 2=-12+30=18$.
+		\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 7.} Cho hai vectơ $\overrightarrow{m}=(-6;1)$, $\overrightarrow{n}=(0;2)$.
+	\begin{enumerate}
+		\item Tìm toạ độ của các vectơ $\overrightarrow{m}+\overrightarrow{n}$, $\overrightarrow{m}-\overrightarrow{n}$, $10 \overrightarrow{m}$, $-4 \overrightarrow{n}$.
+		\item Tính các tích vô hướng $\overrightarrow{m} \cdot \overrightarrow{n}$, $\left( 10 \overrightarrow{m}\right) \cdot\left( -4 \overrightarrow{n}\right) $.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Ta có $\overrightarrow{m}+\overrightarrow{n}=(-6;3)$, $\overrightarrow{m}-\overrightarrow{n}=(-6;-1)$, $10\overrightarrow{m}=(-60;10)$, $-4 \overrightarrow{n}=(0;-8)$.
+			\item Ta có $\overrightarrow{m} \cdot \overrightarrow{n}=-6\cdot0+1\cdot2=2$;\\
+			Vì $10 \overrightarrow{m}=(-60;10)$ và $-4 \overrightarrow{n}=(0;-8)$ nên
+			$\left( 10 \overrightarrow{m}\right) \cdot\left( -4 \overrightarrow{n}\right)=-60\cdot0+10\cdot(-8)=-80$.
+		\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 8.} Một thiết bị thăm dò đáy biển đang lặn với vận tốc $\overrightarrow{v}=(10;-8)$ (Hình 8$)$. Cho biết vận tốc của dòng hải lưu vùng biển là $\overrightarrow{w}=(3,5;0)$. Tìm tọa độ của vectơ tổng hai vận tốc $\overrightarrow{v}$ và $\overrightarrow{w}$.
+	\begin{center}
+		\begin{tikzpicture}
+			\tikzset{thuyen/.pic={
+					\fill[red](-0.36,3.8)--++(180:2)--(-0.36,4.5)--cycle;
+					\draw[orange,line width=2pt](-0.4,-3.2)--++(90:7.8);
+					\fill[ball color=orange!60!black](-3.9,-4.35)--(2.75,-4.35)--++(43:1.4)--++(182:8.1)--cycle;
+					\fill[ball color=yellow](-4.5,-3.55)--++(1.8:8.75)--++(65:0.7)--++(184.2:9.1)--cycle;
+					\fill(-4.2,-3.3)..controls++(45:2.5) and++(-108:3)..(-0.45,2.7)..controls++(-95:2) and++(100:2)..(-0.45,-2.6);
+					\fill[ball color=teal!50!green](-0.4,-2.6)..controls++(20:1) and++(160:2)..(3.75,-2.7)..controls++(105:3.25) and++(-35:2)..(-0.4,3.65)..controls++(-65:2) and++(65:2)..(-0.4,-2.6);
+			}}
+			\tikzset{Lan/.pic={
+					\begin{scope}[rotate=-45]
+						\fill[ball color=teal](-0.25,0)rectangle(0.25,0.5);
+						\fill[ball color=orange](1,0)arc(0:360:1 and 0.3);
+						\foreach \i in{0.2,0,-0.2}
+						\fill[white](\i,0)circle(2pt);
+					\end{scope}
+					\draw[->](-45:1)--++(2.5,-2);
+					\draw[->](-45:1)--++(3.5/4,0);
+			}}
+			\fill[teal!15](-5,0)rectangle(10,5);
+			\fill[cyan!60](-5,0)rectangle(10,-5);
+			\path(2,-2)pic{Lan};
+			\path(-2,2)pic[scale=0.45]{thuyen};
+			\draw[->](-5,0)--(9,0)node[below]{$x$};
+			\draw[->](0,-5)--(0,4.5)node[left]{$y$};
+			\draw(3.5,-2.5)node[left]{$\overrightarrow{w}$};
+			\draw(3.9,-3.8)node[left]{$\overrightarrow{v}$};
+			\fill(0,0)node[below left]{$O$};
+		\end{tikzpicture}
+	\end{center}
+
+\textit{Lời giải.}
+
+Ta có $\overrightarrow{v}+\overrightarrow{w}=\left( 13{,}5;-8\right)$.
+\end{vidumau}
+\subsubsection{Áp dụng tọa độ véc-tơ}
+\paragraph{Liên hệ giữa toạ độ của điểm và toạ độ của véc-tơ trong mặt phẳng}
+\begin{kienthuc}
+	Cho hai điểm $A\left(x_{A} ; y_{A}\right)$, $B\left(x_{B} ; y_{B}\right)$. Ta có:
+	$$\overrightarrow{A B}=\left(x_{B}-x_{A} ; y_{B}-y_{A}\right) .$$
+\end{kienthuc}
+
+\begin{vidumau}
+\textbf{Ví dụ 9.} Cho $M(1;2)$, $N(-3;4)$, $P(5;0)$. Tìm tọa độ của các véc-tơ $\overrightarrow{MN}$, $\overrightarrow{PM}$, $\overrightarrow{NP}$.
+
+\textit{Lời giải.}
+
+$\overrightarrow{M N}=\left(x_{N}-x_{M} ; y_{N}-y_{M}\right)=(-3-1 ; 4-2)=(-4 ; 2)$.\\
+		$\overrightarrow{P M}=\left(x_{M}-x_{P} ; y_{M}-y_{P}\right)=(1-5 ; 2-0)=(-4 ; 2)$.\\
+		$\overrightarrow{N P}=\left(x_{P}-x_{N} ; y_{P}-y_{N}\right)=(5+3 ; 0-4)=(8 ;-4).$
+\end{vidumau}
+
+\paragraph{Toạ độ trung điểm của đoạn thẳng và trọng tâm của tam giác}
+\begin{kienthuc}
+	Cho hai điểm $A\left(x_{A};y_{A}\right)$ và $B\left(x_{B};y_{B}\right)$. Toạ độ trung điểm $M\left(x_{M};y_{M}\right)$ của đoạn thẳng $AB$ là:
+	$$x_{M}=\dfrac{x_{A}+x_{B}}{2}, y_{M}=\dfrac{y_{A}+y_{B}}{2}.$$
+	Cho tam giác $ABC$ có $A\left(x_{A};y_{A}\right)$, $B\left(x_{B};y_{B}\right)$, $C\left(x_{C};y_{C}\right)$. Toạ độ trọng tâm $G\left(x_{G};y_{G}\right)$ của tam giác $ABC$ là:
+	$$x_{G}=\dfrac{x_{A}+x_{B}+x_{C}}{3}, y_{G}=\dfrac{y_{A}+y_{B}+y_{C}}{3}.$$
+\end{kienthuc}
+
+\begin{vidumau}
+\textbf{Ví dụ 10.} Cho tam giác $MNP$ có toạ độ các đỉnh là $M(2;2)$, $N(6;3)$ và $P(5;5)$.
+	\begin{enumerate}
+		\item Tìm toạ độ trung điểm $E$ của cạnh $MN$.
+		\item Tìm toạ độ trọng tâm $G$ của tam giác $MNP$.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Ta có: $x_{E}=\dfrac{x_{M}+x_{N}}{2}=\dfrac{2+6}{2}=4, y_{E}=\dfrac{y_{M}+y_{N}}{2}=\dfrac{2+3}{2}=\dfrac{5}{2}$.\\
+			Vậy $E\left(4 ; \dfrac{5}{2}\right)$.
+			\item Ta có: $x_{G}=\dfrac{x_{M}+x_{N}+x_{P}}{3}=\dfrac{2+6+5}{3}=\dfrac{13}{3}, y_{G}=\dfrac{y_{M}+y_{N}+y_{P}}{3}=\dfrac{2+3+5}{3}=\dfrac{10}{3}$.\\
+			Vậy $G\left(\dfrac{13}{3} ; \dfrac{10}{3}\right)$.
+		\end{enumerate}
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 11.} Cho tam giác $QRS$ có toạ độ các đỉnh là $Q(7;-2)$, $R(-4;9)$ và $S(5;8)$.
+	\begin{enumerate}
+		\item Tìm toạ độ trung điểm $M$ của cạnh $QS$.
+		\item Tìm toạ độ trọng tâm $G$ của tam giác $QRS$.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Ta có $x_{M}=\dfrac{x_{Q}+x_{S}}{2}=\dfrac{7+5}{2}=6, y_{M}=\dfrac{y_{Q}+y_{S}}{2}=\dfrac{-2+8}{2}=3$.\\
+			Vậy $M(6;3)$.
+			\item Ta có: $x_{G}=\dfrac{x_{Q}+x_{R}+x_{S}}{3}=\dfrac{7-4+5}{3}=\dfrac{8}{3}, y_{G}=\dfrac{y_{Q}+y_{R}+y_{S}}{3}=\dfrac{-2+9+8}{3}=5$.\\
+			Vậy $G\left(\dfrac{8}{3};5\right)$.
+		\end{enumerate}
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 12.} Cho ba điểm $A(2 ; 2)$; $B(3 ; 5)$, $C(5 ; 5)$.
+	\begin{enumerate}
+		\item Tìm tọa độ điểm $D$ sao cho $A B C D$ là hình bình hành.
+		\item Tìm tọa độ giao điểm hai đường chéo của hình bình hành. 
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Gọi $D(x_D; y_D)$. Khi đó $\overrightarrow{AD}=(x_D-2; y_D-2)$; $\overrightarrow{BC}=(2;0)$.\\
+			Tứ giác $A B C D$ là hình bình hành khi và chỉ khi\\ $\overrightarrow{AD}=\overrightarrow{BC}\Leftrightarrow \heva{&x_D-2=2\\&y_D-2=0}\Leftrightarrow \heva{&x_D=4\\&y_D=2.}$\\
+			Vậy $D(4;2)$.
+			\item Giao điểm hai đường chéo của hình bình hành là trung điểm của của $AC$.\\ Gọi $I(x_I;y_I)$ là trung điểm của $AC$. \\ Khi đó $\heva{&x_I=\dfrac{x_A+x_C}{2}=\dfrac{2+5}{2}=\dfrac{7}{2}\\&y_I=\dfrac{y_A+y_C}{2}=\dfrac{2+5}{2}=\dfrac{7}{2}.}$\\
+			Vậy $I\left(\dfrac{7}{2};\dfrac{7}{2}\right)$.
+		\end{enumerate}
+\end{vidumau}
+\paragraph{Ứng dụng biểu thức toạ độ của các phép toán véc-tơ}
+\begin{kienthuc}
+	Cho hai véc-tơ $\overrightarrow{a}=\left(a_{1}; a_{2}\right)$, $\overrightarrow{b}=\left(b_{1}; b_{2}\right)$ và hai điểm $A\left(x_{A}; y_{A}\right)$, $B\left(x_{B} ; y_{B}\right)$. Ta có:
+	\begin{itemize}
+		\item $\overrightarrow{a} \perp \overrightarrow{b} \Leftrightarrow a_{1} b_{1}+a_{2} b_{2}=0$;
+		\item $\overrightarrow{a}$ và $\overrightarrow{b}$ cùng phương $\Leftrightarrow a_{1} b_{2}-a_{2} b_{1}=0$;
+		\item $\left| \overrightarrow{a}\right| =\sqrt{a_{1}^{2}+a_{2}^{2}}$;
+		\item $A B=\sqrt{\left(x_{B}-x_{A}\right)^{2}+\left(y_{B}-y_{A}\right)^{2}}$;
+		\item $\cos (\overrightarrow{a}, \overrightarrow{b})=\dfrac{\overrightarrow{a} \cdot \overrightarrow{b}}{\left| \overrightarrow{a}\right|  \cdot\left| \overrightarrow{b}\right| }=\dfrac{a_{1} b_{1}+a_{2} b_{2}}{\sqrt{a_{1}^{2}+a_{2}^{2}} \cdot \sqrt{b_{1}^{2}+b_{2}^{2}}}$ $\left( \overrightarrow{a}, \overrightarrow{b} \text{ khác } \overrightarrow{0}\right)$.
+	\end{itemize}
+\end{kienthuc}
+\begin{vidumau}
+\textbf{Ví dụ 13.} Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có toạ độ các đỉnh là $A(1;1)$, $B(5;2)$ và $C(4;4)$.
+	\begin{enumerate}
+		\item Tìm tọa độ điểm $H$ là chân đường cao của tam giác $ABC$ kẻ từ $A$.
+		\item Giải tam giác $ABC$.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Xét điểm $H(x;y)$, ta có $\overrightarrow{AH}=(x-1 ; y-1)$, $\overrightarrow{BH}=(x-5 ; y-2)$, $\overrightarrow{B C}=(-1;2)$. $H(x;y)$ là chân đường cao của tam giác $ABC$ kẻ từ $A$, nên ta có:
+			\begin{itemize}
+				\item $\overrightarrow{AH} \perp \overrightarrow{BC} \Leftrightarrow(x-1)  \cdot(-1)+(y-1) \cdot 2=0 \Leftrightarrow-x+2 y-1=0$. (1)
+				\item Hai véc-tơ $\overrightarrow{BH}, \overrightarrow{BC}$ cùng phương $\Leftrightarrow(x-5) \cdot 2-(y-2) \cdot(-1)=0 \Leftrightarrow 2 x+y-12=0$. (2)
+			\end{itemize}
+			Từ (1) và (2) ta được hệ phương trình
+			$\heva{&-x+2 y-1=0\\&2 x+y-12=0}\Leftrightarrow\heva{&x=\dfrac{23}{5}
+				\\&y=\dfrac{14}{5}.}$\\
+			Vậy $H\left(\dfrac{23}{5};\dfrac{14}{5}\right)$.
+			\item Ta có: $\overrightarrow{AB}=(4;1)$, $\overrightarrow{BC}=(-1 ; 2)$, $\overrightarrow{AC}=(3;3)$.\\
+			Suy ra
+			\begin{eqnarray*}
+				&&AB=\left| \overrightarrow{AB}\right| =\sqrt{4^{2}+1^{2}}=\sqrt{17}; BC=\left| \overrightarrow{BC}\right| =\sqrt{(-1)^{2}+2^{2}}=\sqrt{5};\\
+				&&AC=\left| \overrightarrow{AC}\right| =\sqrt{3^{2}+3^{2}}=3 \sqrt{2};\\
+				&&\cos A=\cos \left( \overrightarrow{A B}, \overrightarrow{A C}\right) =\dfrac{\overrightarrow{AB} \cdot \overrightarrow{AC}}{AB \cdot AC}=\dfrac{4 \cdot 3+1\cdot3}{\sqrt{17} \cdot 3 \sqrt{2}} \approx 0{,}857 \Rightarrow \widehat{A} \approx 30^{\circ} 57';\\
+				&&\cos B=\cos \left( \overrightarrow{BA}, \overrightarrow{BC}\right) =\frac{\overrightarrow{BA} \cdot \overrightarrow{BC}}{B A \cdot BC}=\frac{(-4) \cdot(-1)+(-1) \cdot 2}{\sqrt{17} \cdot \sqrt{5}} \approx 0{,}217 \Rightarrow \widehat{B} \approx 77^{\circ} 28';\\
+				&&\widehat{C}=180^{\circ}-\widehat{A}-\widehat{B} \approx 180^{\circ}-30^{\circ} 57'-77^{\circ} 28'=71^{\circ} 35'.
+			\end{eqnarray*}
+			
+		\end{enumerate}
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 14.} Trong mặt phẳng $Oxy$, cho tam giác $DEF$ có toạ độ các đỉnh là $D(2;2)$, $E(6;2)$ và $F(2;6)$.
+	\begin{enumerate}
+		\item Tìm toạ độ điểm $H$ là chân đường cao của tam giác $DEF$ kẻ từ $D$.
+		\item Giải tam giác $DEF$.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Xét điểm $H(x;y)$, ta có: $\overrightarrow{DH}=(x-2; y-2)$, $\overrightarrow{EH}=(x-6; y-2)$, $\overrightarrow{EF}=(-4; 4)$. $H(x; y)$ là chân đường cao của tam giác $DEF$ kẻ từ $D$, nên ta có:
+			\begin{itemize}
+				\item $\overrightarrow{DH} \perp \overrightarrow{EF} \Leftrightarrow(x-2)  \cdot(-4)+(y-2) \cdot 4=0 \Leftrightarrow-4x+4y=0$. (1)
+				\item Hai véc-tơ $\overrightarrow{EH}, \overrightarrow{EF}$ cùng phương $\Leftrightarrow(x-6) \cdot 4-(y-2) \cdot(-4)=0 \Leftrightarrow 4x+4y-16=0$. (2)
+			\end{itemize}
+			Từ (1) và (2) ta được hệ phương trình
+			$\heva{&-4x+4y=0\\&4x+4y-32=0}\Leftrightarrow\heva{&x=4
+				\\&y=4.}$\\
+			Vậy $H\left(4;4\right)$.
+			\item Ta có: $\overrightarrow{DE}=(4;0)$, $\overrightarrow{EF}=(-4;4)$, $\overrightarrow{DF}=(0;4)$.\\
+			Suy ra
+			\begin{eqnarray*}
+				&&DE=\left| \overrightarrow{DE}\right| =\sqrt{4^{2}+0^{2}}=4; EF=\left| \overrightarrow{EF}\right| =\sqrt{(-4)^{2}+4^{2}}=4\sqrt{2};\\
+				&&DF=\left| \overrightarrow{DF}\right| =\sqrt{0^{2}+4^{2}}=4.
+			\end{eqnarray*}
+			Vì $DE=DF$ và $EF^2=DE^2+DF^2$ nên tam giác $DEF$ vuông cân tại $D$, suy ra \[\widehat{D}=90^\circ; \widehat{E}=\widehat{F}=45^\circ.\]
+		\end{enumerate}
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 15.} Cho hai điểm $A(1;3)$, $B(4;2)$.
+	\begin{enumerate}
+		\item  Tìm tọa độ điểm $D$ nằm trên trục $Ox$ sao cho $DA=DB$.
+		\item  Tính chu vi tam giác $OAB$.
+		\item  Chứng minh rằng $OA$ vuông góc với $AB$ và từ đó tính diện tích tam giác $OAB$.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Gọi toạ độ điểm $D$ là $D\left(x;0\right)$.\\
+			Ta có $\overrightarrow{DB}=(4-x; 2) \Rightarrow DB=\left|\overrightarrow{DB}\right|=\sqrt{(4-x)^2+2^2}$.
+			\begin{eqnarray*}
+				DA=DB &\Rightarrow& \sqrt{(1-x)^2+3^2}=\sqrt{(4-x)^2+2^2} \\
+				& \Rightarrow & (1-x)^2+3^2=(4-x)^2+2^2 \\
+				& \Rightarrow& x^2-2x+10=x^2-8x+20 \\
+				& \Rightarrow&  6 x=10 \\
+				& \Rightarrow& x=\dfrac{5}{3}.
+			\end{eqnarray*}
+			Thay $x=\dfrac{5}{3}$ ta thấy thảo mãn phương trình
+			Vậy khi $D\left(\dfrac{5}{3}; 0\right)$ thì $DA=DB$.
+			\item Ta có 
+			\begin{eqnarray*}
+				&& \overrightarrow{OA}=(1;3) \Rightarrow O A=\left|\overrightarrow{OA}\right|=\sqrt{1^2+3^2}=\sqrt{10};\\
+				&& \overrightarrow{OB}=(4;2) \Rightarrow O B=\left|\overrightarrow{OB}\right|=\sqrt{4^2+2^2}=2 \sqrt{5}; \\
+				&& \overrightarrow{AB}=(3;-1) \Rightarrow AB=\left|\overrightarrow{AB}\right|=\sqrt{3^2+(-1)^2}=\sqrt{10}.
+			\end{eqnarray*}
+			Chu vi tam giác $OAB$ là
+			$OA+OB+AB=\sqrt{10}+2 \sqrt{5}+\sqrt{10}=2 \sqrt{10}+2 \sqrt{5}$.
+			\item Ta có $\overrightarrow{OA} \cdot \overrightarrow{AB}=1\cdot3+3 \cdot(-1)=0 \Rightarrow OA \perp AB$.\\
+			Tam giác $OAB$ vuông tại $A$ nên diện tích của tam giác là
+			$$
+			S_{OAB}=\dfrac{1}{2} OA \cdot AB=\dfrac{1}{2} \sqrt{10} \cdot \sqrt{10}=5.
+			$$
+		\end{enumerate}
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 16.} Một trò chơi trên máy tính đang mô phỏng một vùng biển có hai hòn đảo nhỏ có toạ độ $B(50; 30)$ và $C(32; -23)$. Một con tàu đang neo đậu tại điểm $A(-10; 20)$.
+	\begin{enumerate}
+		\item Tính số đo của $\widehat{BAC}$.
+		\item Cho biết một đơn vị trên hệ trục tọa độ tương ứng với $1$ km. Tính khoảng cách từ con tàu đến mỗi hòn đảo.
+	\end{enumerate}
+	\begin{center}
+		\begin{tikzpicture}[scale=.7]
+			\fill[color=cyan!50](-5,-5)rectangle(10,7);
+			\tikzset{Tau/.pic={
+					\fill[double,white,draw=blue](0,0)--++(90:1)..controls++(0:2) and++(140:1)..(3,0.5)..controls++(-140:1) and++(0:2)..(0,0);
+					\fill[cyan](0.2,0.2)rectangle(0.5,0.8);
+					\fill[green!40](1,0.2)rectangle(1.5,0.8);
+					\draw[red,double,line width=2pt,out=-30,in=30](2,0.2)to(2,0.8);
+			}}
+			\tikzset{Dao/.pic={
+					\fill[white,rounded corners=1mm,scale=1.2,shift={(-0.2,-0.1)}] (0,0)--++(2,0)--++(50:1)--++(170:2)--++(-120:1)--cycle;
+					\fill[orange!30,rounded corners=1mm] (0,0)--++(2,0)--++(50:1)--++(170:2)--++(-120:1)--cycle;
+					\foreach \i in {0,10,...,360}
+					\fill[green!30!teal,shift={(1,0.5)}](\i:0.1)circle(0.1)--(\i:0.5)--(\i+10:0.1)--cycle;
+			}}
+			\path(-4,1.5)pic{Tau}(5,3)pic{Dao}(3.2,-2.3)pic{Dao};
+			\draw[->](-5,0)--(9,0)node[below]{$x$};
+			\draw[->](0,-3)--(0,6)node[left]{$y$};
+			\fill(0,0)node[below left]{$O$};
+			\draw(-3,1.4)node[below]{$A$};
+			\draw(6.3,2.8)node[below]{$B$};
+			\draw(4.5,-2.5)node[below]{$C$};
+			\draw[->,dashed](-1,2)--(5,3);
+			\draw[->,dashed](-1,2)--(3,-2.3);
+		\end{tikzpicture}
+	\end{center}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+			\item Ta có $\overrightarrow{AB}=(60;10)$, $\overrightarrow{AC}=(42;-43)$.\\
+			Suy ra
+			$$AB=\left| \overrightarrow{AB}\right| =\sqrt{60^{2}+10^{2}}=10\sqrt{37}; 
+			AC=\left| \overrightarrow{AC}\right| =\sqrt{42^{2}+(-43)^{2}}=\sqrt{3613}.$$
+			Áp dụng định lý cô-sin ta có
+			$$\cos\widehat{BAC}=\cos \left( \overrightarrow{AB}, \overrightarrow{AC}\right) =\dfrac{\overrightarrow{AB} \cdot \overrightarrow{AC}}{AB \cdot AC}=\dfrac{60 \cdot 42+10\cdot (-43)}{10\sqrt{37} \cdot \sqrt{3613}}\approx0{,}5716 \Rightarrow \widehat{A} \approx 55^{\circ} 8'.$$
+			\item Ta có $\overrightarrow{BC}=(-18;-53)$ suy ra $BC=\left| \overrightarrow{BC}\right| =\sqrt{(-18)^{2}+(-53)^{2}}=\sqrt{3133}$.\\
+			Vậy khoảng cách từ tàu $A$ đến đảo $B$ và $C$ lần lượt là $AB=10\sqrt{37}$ (km) và $\sqrt{3133}$ (km).
+		\end{enumerate}
+\end{vidumau}
+\

@@ -1,0 +1,290 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VI. Thống kê
+% Bài: Bài 4. Các số đặc trưng đo mức độ phân tán của mẫu số liệu
+% Loại: Lý thuyết
+% Nguồn: file 0-C6B4-Cacsodactrungdomucdophantancuamausolieu.tex của thầy Minh
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{Khoảng biến thiên và khoảng tứ phân vị}
+
+\paragraph{Định nghĩa}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Thời gian hoàn thành bài chạy $5$ km (tính theo phút) của hai nhóm thanh niên được cho theo bảng sau
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+			\hline
+			Nhóm 1 & 30 & 32 & 47 & 31 & 32 & 30 & 32 & 29 & 17 & 29 & 32 & 31 \\
+			\hline
+			Nhóm 2 & 32 & 29 & 32 & 30 & 32 & 31 & 29 & 31 & 32 & 30 & 31 & 29 \\
+			\hline
+		\end{tabular}
+	\end{center}
+	\begin{enumEX}{1}
+		\item Hãy tính độ chênh lệch giữa thời gian chạy của người nhanh nhất và người chậm nhất trong từng nhóm.
+		\item Nhóm nào có thành tích chạy đồng đều hơn?
+	\end{enumEX}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+		\item Độ lệch giữa thời gian của người chạy nhanh nhất và người chạy chậm nhất của nhóm $1$ là \[47-29=18\,\,\, (\text{phút}).\]
+		Độ lệch giữa thời gian của người chạy nhanh nhất và người chạy chậm nhất của nhóm $1$ là \[32-29=3\,\,\, (\text{phút}).\]
+		\item Theo bảng số liệu, ta có thể thấy Nhóm $2$ có thành tích đồng đều hơn.
+	\end{enumerate}
+\end{vidumau}
+
+\begin{kienthuc}
+	Sắp xếp mẫu số liệu theo thứ tự không giảm, ta được: 
+	$$x_{1} \leq x_{2} \leq \ldots \leq x_{n}. $$ 
+	\textbf{\textit{Khoảng biến thiên}} của một mẫu số liệu, kí hiệu là $R$, là hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất của mẫu số liệu đó, tức là 
+	$$ R=x_{n}-x_{1}. $$ 
+	\textbf{\textit{Khoảng tứ phân vị}}, kí hiệu là $\Delta_{Q}$, là hiệu giữa $Q_{3}$ và $Q_{1}$, tức là $\Delta_{Q}=Q_{3}-Q_{1}.$
+\end{kienthuc}
+
+\begin{chuy}
+	Trong \textbf{Ví dụ 1}, độ chênh lệch giữa kết quả cao nhất và kết quả thấp nhất chính là khoảng biến thiên của kết quả các lần chạy của từng nhóm.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Hãy tính khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu
+	\begin{longtable}{p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}}
+		$10$ & $20$ & $3$ & $1$ & $3$ & $4$ & $7$ & $4$ & $9$
+	\end{longtable}
+
+\textit{Lời giải.}
+
+Xét mẫu số liệu đã sắp xếp là
+		\begin{longtable}{p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}}
+			$1$ & $3$ & $3$ & $4$ & $4$ & $7$ & $9$ & $10$ & $20$
+		\end{longtable}
+		\begin{itemize}
+			\item Khoảng biến thiên của mẫu số liệu là $R=20-1=19$.
+			\item Cỡ mẫu là $n=9$ là số lẻ nên giá trị tứ phân vị thứ hai là $Q_{2}=4$.
+			\item Tứ phân vị thứ nhất là trung vị của mẫu $1 ; 3 ; 3 ; 4$.\\ 
+			Do đó $Q_{1}=\dfrac{3+3}{2}=3$.
+			\item Tứ phân vị thứ ba là trung vị của mẫu $7 ; 9 ; 10 ; 20$.\\ 
+			Do đó $Q_{3}=\dfrac{9+10}{2}=9{,}5$.
+			\item Khoảng tứ phân vị của mẫu là $\Delta_{Q}=9{,}5-3=6{,}5$.
+	\end{itemize}
+\end{vidumau}
+
+\paragraph{Ý nghĩa của khoảng biến thiên và khoảng tứ phân vị}
+
+\begin{chuy}
+	\begin{itemize}
+		\item Khoảng biến thiên đặc trưng cho độ phân tán của toàn bộ mẫu số liệu. 
+		\item Khoảng tứ phân vị đặc trưng cho độ phân tán của một nửa các số liệu, có giá trị thuộc đoạn từ $Q_{1}$ đến $Q_{3}$ trong mẫu.
+		\item Khoảng tứ phân vị không bị ảnh hưởng bởi các giá trị rất lớn hoặc rất bé trong mẫu.
+		\item Trong \textbf{Ví dụ 1} có sự khác biệt lớn nếu sử dụng khoảng biến thiên để so sánh độ chênh lệch kết quả giữa hai nhóm. Nhưng nếu sử dụng khoảng tứ phân vị thì thấy sự chênh lệch thời gian chạy của đa số các thanh niên ở hai nhóm là như nhau.
+	\end{itemize}
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Hãy tìm khoảng biến thiên và khoảng tứ phân vị của các mẫu số liệu sau 
+	\begin{enumEX}{2}
+		\item $10;\, 13;\, 15;\, 2;\, 10;\, 19;\, 2;\, 5;\, 7$. 
+		\item $15;\, 19;\, 10;\, 5;\, 9;\, 10;\, 1;\, 2;\, 5;\, 15$.
+	\end{enumEX}
+
+\textit{Lời giải.}
+
+a) Xét mẫu số liệu đã sắp xếp là: $2;2;5;7;10;10;13;15;19$.
+		\begin{itemize}
+			\item Khoảng biến thiên của mẫu số liệu là $R=19-2=17$.
+			\item Cỡ mẫu là $n=9$ là số lẻ nên giá trị tứ phân vị thứ hai là $Q_{2}=10$.
+			\item Tứ phân vị thứ nhất là trung vị của mẫu: $2;2;5;7$.\\ 
+			Do đó $Q_{1}=\dfrac{2+5}{2}=3{,}5$.
+			\item Tứ phân vị thứ ba là trung vị của mẫu $10;13;15;19$.\\ 
+			Do đó $Q_{3}=\dfrac{13+15}{2}=14$.
+			\item Khoảng tứ phân vị của mẫu là $\Delta_{Q}=14-3{,}5=10{,}5$.
+		\end{itemize}
+		b)Xét mẫu số liệu đã sắp xếp là $1;2;5;5;9;10;10;15;15;19$. 
+		\begin{itemize}
+			\item Khoảng biến thiên của mẫu số liệu là $R=19-1=18$.
+			\item Cỡ mẫu là $n=10$ là số chẵn nên giá trị tứ phân vị thứ hai là $Q_{2}=\dfrac{9+10}{2}=9{,}5$.
+			\item Tứ phân vị thứ nhất là trung vị của mẫu $1;2;5;5;9$.\\ 
+			Do đó $Q_{1}=5$.
+			\item Tứ phân vị thứ ba là trung vị của mẫu $10;10;15;15;19$.\\ 
+			Do đó $Q_{3}=15$.
+			\item Khoảng tứ phân vị của mẫu là $\Delta_{Q}=Q_3-Q_1=15-5=10$.
+	\end{itemize}
+\end{vidumau}
+
+\paragraph{Giá trị ngoại lệ}
+
+\begin{kienthuc}
+	Khoảng tứ phân vị được dùng để xác định các \textit{\textbf{giá trị ngoại lệ}} trong mẫu, đó là các giá trị quá nhỏ hay quá lớn so với đa số các giá trị của mẫu. Cụ thể, phần tử $x$ trong mẫu là \textit{\textbf{giá trị ngoại lệ}} nếu $x>Q_{3}+1{,}5 \Delta_{Q}$ hoặc $x< Q_{1}-1{,}5 \Delta_{Q}$.
+\end{kienthuc}
+
+\begin{chuy}
+	Sự xuất hiện của các giá trị ngoại lệ làm cho số trung bình và phạm vi của mẫu thay đổi lớn. Do đó, khi mẫu có giá trị ngoại lệ, người ta thường sử dụng trung vị và khoảng tứ phân vị để đo mức độ tập trung và mức độ phân tán của đa số các phần tử trong mẫu số liệu.
+\end{chuy} 
+
+\begin{vidumau}
+\textbf{Ví dụ 4.} Hãy tìm giá trị ngoại lệ của mẫu số liệu: $37 ; 12 ; 3 ; 9 ; 10 ; 9 ; 12 ; 3 ; 10$.
+
+\textit{Lời giải.}
+
+Xét mẫu số liệu đã sắp xếp là 
+		$$3 ; 3 ; 9 ; 9 ; 10 ; 10 ; 12 ; 12 ; 37.$$
+		\begin{itemize}
+			\item Khoảng biến thiên của mẫu số liệu là $R=37-3=34.$
+			\item Cỡ mẫu là $n=9$ là số lẻ nên giá trị tứ phân vị thứ hai là $Q_{2}=10$.
+			\item Tứ phân vị thứ nhất là trung vị của mẫu: $3 ; 3 ; 9 ; 9$.\\ 
+			Do đó $Q_{1}=\dfrac{3+9}{2}=6$.
+			\item Tứ phân vị thứ ba là trung vị của mẫu $10 ; 12 ; 12 ; 37$.\\ 
+			Do đó $Q_{3}=\dfrac{12+12}{2}=12$.
+			\item Khoảng tứ phân vị của mẫu là $\Delta_{Q}=12-6=6$.
+			\item Ta có $Q_{3}+1{,}5 \Delta_{Q}=12+6\cdot 1{,}5=21$ và $Q_{1}-1{,}5\Delta_{Q}=6-1{,}5\cdot 6 = -3$.\\ 
+			Do đó $37>21$ là giá trị ngoại lệ.
+	\end{itemize}
+\end{vidumau}
+
+\subsubsection{Phương sai và độ lệch chuẩn}
+
+\begin{vidumau}
+\textbf{Ví dụ 5.} Hai cung thủ A và B đã ghi lại kết quả từng lần bắn của mình ở bảng sau
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+			\hline
+			\textbf{Cung thủ A} & 8 & 9 & 10 & 7 & 6 & 10 & 6 & 7 & 9 & 8 \\
+			\hline
+			\textbf{Cung thủ B} & 10 & 6 & 8 & 7 & 9 & 9 & 8 & 7 & 8 & 8 \\
+			\hline
+		\end{tabular}
+	\end{center}
+	\begin{enumEX}{1}
+		\item Tính kết quả trung bình của mỗi cung thủ trên.
+		\item Cung thủ nào có kết quả các lần bắn ổn định hơn?
+	\end{enumEX}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+		\item Kết quả trung bình của cung thủ $A$ là \[\overline{x}_A=\dfrac{8+9+10+7+6+10+6+7+9+8}{10}=8.\]
+		Kết quả trung bình của cung thủ $B$ là \[\overline{x}_B=\dfrac{10+6+8+7+9+9+8+7+8+8}{10}=8.\]
+		\item Dựa vào bảng số liệu, có thể thấy cung thủ $B$ có kết quả ổn định hơn.
+	\end{enumerate}
+\end{vidumau}
+
+\begin{kienthuc}
+	Giả sử ta có một mẫu số liệu là $x_{1}, x_{2}, \ldots, x_{n}$. 
+	\begin{itemize}
+		\item Phương sai của mẫu số liệu này, kí hiệu là $S^{2}$, được tính bởi công thức:
+		$$S^{2}=\dfrac{1}{n}\left[\left(x_{1}-\overline{x}\right)^{2}+\left(x_{2}-\overline{x}\right)^{2}+\cdots+\left(x_{n}-\overline{x}\right)^{2}\right], $$
+		trong đó $\overline{x}$ là số trung bình của mẫu số liệu
+		\item Căn bậc hai của phương sai được gọi là độ lệch chuẩn, kí hiệu là $S$.
+	\end{itemize}
+\end{kienthuc}
+
+\begin{chuy}
+	Có thể biến đổi công thức tính phương sai ở trên thành
+	$$S^2=\dfrac{1}{n}\left(x_1^2+x_2^2+\cdots+x_n^2\right)-\overline{x}^2.$$
+	Trong thống kê, người ta cũng quan tâm đến phương sai hiệu chỉnh, kí hiệu là $\hat{s}^{2}$, được tính bởi công thức 
+	$$ \hat{s}^{2}=\frac{1}{n-1}\left[\left(x_{1}-\overline{x}\right)^{2}+\left(x_{2}-\overline{x}\right)^{2}+\cdots+\left(x_{n}-\overline{x}\right)^{2}\right].$$
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 6.} Hãy tính phương sai và độ lệch chuẩn của mỗi mẫu số liệu ghi kết quả các lần bắn của từng cung thủ trong \textbf{Ví dụ 5}.
+
+\textit{Lời giải.}
+
+Số trung bình của kết quả các lần bắn của cung thủ $A$ là 
+		$$ (8+9+10+7+6+10+6+7+9+8): 10=8.$$ 
+		Số trung bình của kết quả các lần bắn của cung thủ $B$ là 
+		$$(10+6+8+7+9+9+8+7+8+8): 10=8.$$ 
+		Phương sai mẫu số liệu của cung thủ $A$ là 
+		$$ S_{A}^{2}=\dfrac{1}{10}\left(8^{2}+9^{2}+10^{2}+7^{2}+6^{2}+10^{2}+6^{2}+7^{2}+9^{2}+8^{2}\right)-8^{2}=2. $$ 
+		Độ lệch chuẩn mẫu số liệu của cung thủ $A$ là 
+		$$S_{A}=\sqrt{S_{A}^{2}}=\sqrt{2} \approx 1{,}41.$$ 
+		Phương sai mẫu số liệu của cung thủ $B$ là 
+		$$ S_{B}^{2}=\frac{1}{10}\left(10^{2}+6^{2}+8^{2}+7^{2}+9^{2}+9^{2}+8^{2}+7^{2}+8^{2}+8^{2}\right)-8^{2}=1{,}2.$$ 
+		Độ lệch chuẩn mẫu số liệu của cung thủ $B$ là 
+		$$S_{B}=\sqrt{S_{B}^{2}}=\sqrt{1{,}2} \approx 1{,}10.$$
+\end{vidumau}
+
+\paragraph{Ý nghĩa của phương sai và độ lệch chuẩn}
+
+\begin{chuy}
+	\begin{enumerate}
+		\item  Phương sai là trung bình cộng của các bình phương độ lệch từ mỗi giá trị của mẫu số liệu đến số trung bình.
+		\item Phương sai và độ lệch chuẩn được dùng để đo mức độ phân tán của các số liệu trong mẫu quanh số trung bình. Phương sai và độ lệch chuẩn càng lớn thì các giá trị của mẫu càng cách xa nhau (có độ phân tán lớn).
+	\end{enumerate}
+\end{chuy}
+
+\begin{chuy}
+	Trong \textbf{Ví dụ 5}, kết quả các lần bắn của hai cung thủ có cùng khoảng biến thiên và khoảng tứ phân vị. Tuy nhiên, nếu so sánh bằng phương sai hoặc độ lệch chuẩn thì kết quả của cung thủ $A$ có độ phân tán cao hơn cung thủ $B$. Do đó, cung thủ $B$ bắn ổn định hơn cung thủ $A$.
+\end{chuy}
+
+\begin{chuy}
+	Giả sử mẫu số liệu được cho dưới dạng bảng tần số
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|}
+			\hline
+			Giá trị & $x_1$ & $x_2$ & $\ldots$ & $x_k$ \\
+			\hline
+			Tần số & $n_1$ & $n_2$ & $\ldots$ & $n_k$ \\
+			\hline
+		\end{tabular}
+	\end{center}
+	Khi đó, công thức tính phương sai trở thành
+	$$ S^{2}=\dfrac{1}{n}\left[n_{1}\left(x_{1}-\overline{x}\right)^{2}+n_{2}\left(x_{2}-\overline{x}\right)^{2}+\ldots+n_{k}\left(x_{k}-\overline{x}\right)^{2}\right], $$ 
+	trong đó $n=n_{1}+n_{2}+\ldots+n_{k}$.\\ 
+	Có thể biến đổi công thức tính phương sai trên thành $$ S^{2}=\dfrac{1}{n}\left(n_{1} x_{1}^{2}+n_{2} x_{2}^{2}+\ldots+n_{k} x_{k}^{2}\right)-\overline{x}. $$
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 7.} Điều tra một số học sinh về số cái bánh chưng mà gia đình mỗi bạn tiêu thụ trong dịp Tết Nguyên đán, kết quả được ghi lại ở bảng sau: 
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|} 
+			\hline Số cái bánh chưng & $ \text{6}$ & $ \text{7}$ & $ \text{8}$ & $ \text{9}$ & $ \text{10}$ & $ \text{11}$ & $ \text{15}$ \\ 
+			\hline Số gia đình & $ \text{5}$ & $ \text{7}$ & $ \text{10}$ & $ \text{8}$ & $ \text{5}$ & $ \text{4}$ & $ \text{1}$ \\ 
+			\hline 
+		\end{tabular} 
+	\end{center}
+
+\textit{Lời giải.}
+
+Số trung bình của mẫu số liệu trên là 
+	$$ \overline{x}=\dfrac{1}{40}(5\cdot6+7\cdot7+10\cdot8+8\cdot9+5\cdot10+4\cdot11+15)=8{,}5.$$ 
+	Phương sai của mẫu số liệu trên là 
+	$$ S^{2}=\dfrac{1}{40}\left(5\cdot6^{2}+7\cdot7^{2}+10\cdot8^{2}+8\cdot9^{2}+5\cdot10^{2}+4\cdot11^{2}+15^{2}\right)-8{,}5^{2}=3{,}25.$$ 
+	Độ lệch chuẩn của mẫu số liệu là 
+	$$ S=\sqrt{S^{2}}=\sqrt{3{,}25} \approx 1{,}8.$$
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 8.} Bảng dưới đây thống kê tổng số giờ nắng trong năm $2019$ theo từng tháng được đo bởi hai trạm quan sát khí tượng đặt ở Tuyên Quang và Cà Mau.
+	\begin{center} 
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|} 
+			\hline 
+			\textbf{Tháng} & $ 1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$\\ 
+			\hline 
+			\textbf{Tuyên Quang} & $25$ & $89$ & $72$ & $117$ & $106$ & $177$ & $156$ & $203$ & $227$ & $146$ & $117$ & $145$\\ 
+			\hline 
+			\textbf{Cà Mau} & $180$ & $223$ & $257$ & $245$ & $191$ & $111$ & $141$ & $134$ & $130$ & $122$ & $157$ & $173$\\ 
+			\hline 
+		\end{tabular}
+	\end{center}
+	\begin{enumEX}{1}
+		\item Hãy tính phương sai và độ lệch chuẩn của dữ liệu từng tỉnh. 
+		\item Nêu nhận xét về sự thay đổi tổng số giờ nắng theo từng tháng ở mỗi tỉnh.
+	\end{enumEX}
+
+\textit{Lời giải.}
+
+a) Số trung bình tổng số giờ nắng của Tuyên Quang
+		$$ \dfrac{1}{12}\left(25+89+72+117+106+177+156+203+227+146+117+145\right)=\dfrac{395}{3}.$$
+		Phương sai của mẫu số liệu ở Tuyên Quang là 
+		$$\dfrac{1}{12}\left(25^2+89^2+72^2+117^2+106^2+177^2+156^2+203^2+227^2+146^2+117^2+145^2\right)-\left(\dfrac{395}{3}\right)^2\approx 3186,79$$
+		Độ lệch chuẩn của mẫu số liệu ở Tuyên Quang là $\mathrm{s}=\sqrt{3186{,}79}\approx 56{,}45$.\\
+		Số trung bình tổng số giờ nắng của Cà Mau
+		$$\dfrac{1}{12}\left(180+223+257+245+191+111+141+134+130+122+157+173\right)=172.$$
+		Phương sai của mẫu số liệu ở Cà Mau là
+		$$\dfrac{1}{12}\left(180^2+223^2+257^2+245^2+191^2+111^2+141^2+134^2+130^2+122^2+157^2+173^2\right)\approx 2381{,}45$$
+		Độ lệch chuẩn của mẫu số liệu ở Cà Mau là $\mathrm{s}=\sqrt{2381{,}45}\approx 48{,}8$.\\
+		b) Tổng số giờ nắng mỗi tháng ờ Tuyên Quang thay đổi nhiều hơn ở Cà Mau.
+\end{vidumau}

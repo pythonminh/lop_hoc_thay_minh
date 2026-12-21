@@ -1,0 +1,369 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VII. Bất phương trình bậc hai một ẩn
+% Bài: Bài 1. Dấu của tam thức bậc hai
+% Loại: Lý thuyết
+% Nguồn: file 0-C7B1-Daucuatamthucbachai.tex của thầy Minh
+
+\subsection{Lý thuyết trọng tâm}
+\subsubsection{Tam thức bậc hai}
+\begin{kienthuc}
+	Đa thức bậc hai $f(x)=a x^2+b x+c$ với $a, b, c$ là các hệ số, $a \neq 0$ và $x$ là biến số được gọi là tam thức bậc hai.
+\end{kienthuc}
+\begin{chuy}
+	Cho tam thức bậc hai $f(x)=a x^2+b x+c\,(a \neq 0)$. Khi thay $x$ bằng giá trị $x_0$ vào $f(x)$, ta được $f\left(x_0\right)=a x_0^2+b x_0+c$, gọi là giá trị của tam thức bậc hai tại $x_0$.
+	\begin{itemize}
+		\item Nếu $f\left(x_0\right)=0$ thì ta nói $x_0$ là một nghiệm của $f(x)$;
+		\item Nếu $f\left(x_0\right)>0$ thì ta nói $f(x)$ dương tại $x_0$;
+		\item Nếu $f\left(x_0\right)<0$ thì ta nói $f(x)$ âm tại $x_0$;
+		\item Nếu $f(x)$ dương (âm) tại mọi điểm $x$ thuộc một khoảng hoặc một đoạn thì ta nói $f(x)$ dương (âm) trên khoảng hoặc đoạn đó.
+	\end{itemize}
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Biểu thức nào sau đây là tam thức bậc hai? Nếu là tam thức bậc hai, hãy xét dấu của nó tại $x=2$.
+	\begin{enumEX}{2}
+		\item $f(x)=-x^2+x+3$;
+		\item $g(x)=-3x+\dfrac{13}{2}$.
+	\end{enumEX}
+
+\textit{Lời giải.}
+
+\begin{listEX}
+		\item Biểu thức $f(x)=-x^2+x+3$ là một tam thức bậc hai.\\
+		$f(2)=-2^2+2+3=1>0$ nên $f(x)$ dương tại $x=2$.
+		\item Biểu thức $g(x)=-3x+\dfrac{13}{2}$ không phải một tam thức bậc hai.
+	\end{listEX}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Biểu thức nào sau đây là tam thức bậc hai? Nếu là tam thức bậc hai, hãy xét dấu của nó tại $x=1$.
+	\begin{enumEX}{2}
+		\item $f(x)=2x^2+x-1$;
+		\item $g(x)=-x^4+2x^2+1$;
+		\item $h(x)=-x^2+\sqrt{2}x-3$.
+	\end{enumEX}
+
+\textit{Lời giải.}
+
+\begin{listEX}
+		\item Biểu thức $f(x)=2x^2+x-1$ là một tam thức bậc hai.\\
+		$f(1)=2\cdot 1^2+1-1=2>0$ nên $f(x)$ dương tại $x=1$.
+		\item Biểu thức $g(x)=-x^4+2x^2+1$ không phải một tam thức bậc hai.
+		\item Biểu thức $h(x)=-x^2+\sqrt{2}x-3$ là một tam thức bậc hai.\\
+		$h(1)=-(1)^2+\sqrt{2}\cdot 1-3<0$ nên $h(x)$ âm tại $x=1$.
+	\end{listEX}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Tìm các giá trị của tham số $m$ để
+	\begin{enumerate}
+		\item $f(x) = (2m-8)x^2 + 2mx + 1$ là một tam thức bậc hai.
+		\item $f(x) = mx^3 + (m-1)x^2 + 2mx + 1$ là một tam thức bậc hai.
+	\end{enumerate}
+
+\textit{Lời giải.}
+
+\begin{enumerate}
+		\item Để $f(x)=(2m-8)x^2+2mx+1$ là một tam thức bậc hai thì $2m-8 \ne 0 \Leftrightarrow m \ne 4$.
+		\item Để $f(x) = mx^3 + (m-1)x^2 + 2mx + 1$ là một tam thức bậc hai thì $\heva{&m=0\\&m-1\neq 0} \Leftrightarrow \heva{&m=0\\&m\neq 1} \Leftrightarrow m = 0$.
+	\end{enumerate}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 4.} Tìm các giá trị của tham số $m$ để $f(x)=(2 m+3)x^{2}+3x-4m^{2}$ là một tam thức bậc hai có $x=3$ là một nghiệm.
+
+\textit{Lời giải.}
+
+Để $f(x)$ là một tam thức bậc hai thì $2m+3\ne 0 \Rightarrow m \ne \dfrac{-3}{2}$.\\
+	Ta có
+	$$f(3)=0 \Leftrightarrow (2m+3)\cdot 3^2 + 3\cdot 3 - 4m^2 = 0 \Leftrightarrow -4m^2+18m+36=0 \Rightarrow \hoac{&m=6\\&m=\dfrac{-3}{2}.}$$
+	Kết hợp điều kiện để tam thức bậc hai $f(x)$ có nghiệm $x=3$ thì $m=6$.
+\end{vidumau}
+\subsubsection{Định lý về dấu của tam thức bậc hai}
+\begin{kienthuc}
+	Cho tam thức bậc hai $f(x)=a x^2+b x+c \ (a \neq 0)$.
+	\begin{itemize}
+		\item Nếu $\Delta<0$ thì $f(x)$ cùng dấu với $a$ với mọi giá trị $x$.
+		\item Nếu $\Delta=0$ và $x_{0}=-\dfrac{b}{2a}$ là nghiệm kép của $f(x)$ thì $f(x)$ cùng dấu với $a$ với mọi $x$ khác $x_{0}$.
+		\item Nếu $\Delta>0$ và $x_1, x_2$ là hai nghiệm của $f(x)\left(x_1<x_2\right)$ thì $f(x)$ trái dấu với $a$ với mọi $x$ trong khoảng $\left(x_1 ; x_2\right)$; $f(x)$ cùng dấu với $a$ với mọi $x$ thuộc hai khoảng $\left(-\infty; x_1\right)$, $\left(x_2 ;+\infty\right)$.
+	\end{itemize}
+	
+	\begin{chuy}{Ghi nhớ dấu của $f(x)$ và $a$}
+		\begin{itemize}
+			\item[\iconCH] Nếu $\Delta < 0$ thì
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzTabInit[nocadre=false,lgt=1.2,espcl=4.2]
+					{$x$ /0.7,$f(x)$ /0.8}
+					{$-\infty$,$+\infty$}
+					\tkzTabLine{,\text{cùng dấu $a$},}
+				\end{tikzpicture}
+			\end{center}
+			\item[\iconCH] Nếu $\Delta = 0$ thì
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzTabInit[nocadre=false,lgt=1.2,espcl=3]
+					{$x$ /0.7,$f(x)$ /0.8}
+					{$-\infty$,$-\frac{b}{2a}$,$+\infty$}
+					\tkzTabLine{,\text{cùng dấu $a$},$0$,\text{ cùng dấu $a$},}
+				\end{tikzpicture}
+			\end{center}
+			\item[\iconCH] Nếu $\Delta > 0$ thì
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzTabInit[nocadre=false,lgt=1.2,espcl=3]
+					{$x$ /0.7,$f(x)$ /1}
+					{$-\infty$,$x_1$,$x_2$,$+\infty$}
+					\tkzTabLine{,\text{\textbf{cùng} dấu $a$},$0$,\text{ \textbf{trái} dấu $a$ },$0$,\text{ \textbf{cùng} dấu $a$},}
+				\end{tikzpicture}
+			\end{center}
+			\textbf{Câu nhớ:} “trong trái, ngoài cùng”.
+		\end{itemize}
+	\end{chuy}
+\end{kienthuc}
+\begin{chuy}
+	\begin{listEX}
+		\item Để xét dấu tam thức bậc hai $f(x)=ax^2+bx+c$ ($a\ne 0$), ta thực hiện các bước sau:
+		\begin{enumerate}[Bước 1.]
+			\item Tính và xác định dấu của biệt thức $\Delta$;
+			\item Xác định nghiệm của $f(x)$ (nếu có);
+			\item Xác định dấu của hệ số $a$;
+			\item Xác định dấu của $f(x)$.
+		\end{enumerate}
+		\item Khi xét dấu của tam thức bậc hai, ta có thể dùng biệt thức thu gọn $\Delta'$ thay cho biệt thức $\Delta$.
+	\end{listEX}
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 5.} Xét dấu của các tam thức bậc hai sau:
+	\begin{enumEX}{3}
+		\item $f(x)=-x^2+3 x+10$;
+		\item  $f(x)=4 x^2+4 x+1$;
+		\item  $f(x)=2 x^2-2 x+1$.
+	\end{enumEX}
+
+\textit{Lời giải.}
+
+\begin{listEX}[1]
+		\item $f(x)=-x^2+3 x+10$ có $\Delta=49>0$, hai nghiệm phân biệt là $x_1=-2$, $x_2=5$ và $a=-1<0$.\\
+		Ta có bảng xét dấu $f(x)$ như sau
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[deltacl=0.5,espcl=2.5,lgt=2]
+				{$x$/1,$f(x)$/1}
+				{$-\infty$,$-2$,$5$,$+\infty$}
+				\tkzTabLine{,-,0,+,0,-,}
+			\end{tikzpicture}
+		\end{center}
+		Vậy $f(x)$ dương trong khoảng $(-2 ; 5)$ và âm trong hai khoảng $(-\infty ;-2)$ và $(5 ;+\infty)$.
+		\item $f(x)=4x^2+4x+1$ có $\Delta=0$, nghiệm kép là $x_0=-\dfrac{1}{2}$ và $a=4>0$.\\
+		Vậy $f(x)$ dương với mọi $x \neq-\dfrac{1}{2}$.
+		\item $f(x)=2 x^2-2 x+1$ có $\Delta=-4<0$ và $a=2>0$.\\
+		Vậy $f(x)$ dương với mọi $x \in \mathbb{R}$.
+	\end{listEX}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 6.} Xét dấu của các tam thức bậc hai sau
+	\begin{enumEX}{2}
+		\item $f(x)=2x^2-3x-2$;
+		\item $g(x)=-x^2+2x-3$.
+	\end{enumEX}
+
+\textit{Lời giải.}
+
+\begin{listEX}
+		\item $f(x)=2x^2-3x-2$ có $\Delta=25$, hai nghiệm phân biệt là $x_1=2$; $x=-\dfrac{1}{2}$.\\
+		Ta có bảng xét dấu $f(x)$ như sau
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[deltacl=0.5,espcl=2.5,lgt=2]
+				{$x$/1,$f(x)$/1}
+				{$-\infty$,$-\dfrac{1}{2}$,$2$,$+\infty$}
+				\tkzTabLine{,+,0,-,0,+,}
+			\end{tikzpicture}
+		\end{center}
+		Vậy $f(x)$ âm trong khoảng $\left(-\dfrac{1}{2};2\right)$ và dương trong hai khoảng $\left(-\infty ;-\dfrac{1}{2}\right)$ và $(2 ;+\infty)$.
+		\item $g(x)=-x^2+2x-3$ có $\Delta=-8<0$ và $a=-1<0$.\\
+		Vậy $g(x)$ âm với mọi $x\in \mathbb{R}$.
+	\end{listEX}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 7.} Dựa vào đồ thị của các hàm số bậc hai sau đây, hãy lập bảng xét dấu của tam thức bậc hai tương ứng.
+	\begin{listEX}[3]
+		\item \newline
+		\begin{tikzpicture}[scale=0.5,>=stealth, font=\footnotesize, line join=round, line cap=round]
+			\def\a{1} \def\b{1.5} \def\c{-1} % Hệ số
+			\def\xmin{-5} \def\xmax{4}
+			\def\ymin{-3} \def\ymax{6}
+			\draw[color=gray!50,dashed] (\xmin,\ymin) grid (\xmax,\ymax);
+			\draw[->] (\xmin,0)--(\xmax,0) node [below]{$x$};
+			\draw[->] (0,\ymin)--(0,\ymax) node [left]{$y$};
+			\node at (0,0) [above left]{$O$};
+			\clip (\xmin+0.1,\ymin-1) rectangle (\xmax-0.5,\ymax-0.1);
+			\draw[smooth,samples=300] plot(\x,{\a*(\x)^2+\b*(\x)+\c});
+			\draw[fill=black]
+			(-2,0)node[below left]{$-2$}circle(1pt)
+			(0.5,0)node[below right]{$\dfrac{1}{2}$}circle(1pt)
+			(0,2)node[right]{$2$}circle(1pt)
+			(-1,-3)node[below]{$f(x)=x^2+1,5x-1$};
+		\end{tikzpicture}
+		\item \newline
+		\begin{tikzpicture}[scale=0.5,>=stealth, font=\footnotesize, line join=round, line cap=round]
+			\def\a{1} \def\b{1} \def\c{1} % Hệ số
+			\def\xmin{-5} \def\xmax{4}
+			\def\ymin{-3} \def\ymax{6}
+			\draw[color=gray!50,dashed] (\xmin,\ymin) grid (\xmax,\ymax);
+			\draw[->] (\xmin,0)--(\xmax,0) node [below]{$x$};
+			\draw[->] (0,\ymin)--(0,\ymax) node [left]{$y$};
+			\node at (0,0) [below left]{$O$};
+			\clip (\xmin+0.1,\ymin-1) rectangle (\xmax-0.5,\ymax-0.1);
+			\draw[smooth,samples=300] plot(\x,{\a*(\x)^2+\b*(\x)+\c});
+			\draw[fill=black]
+			(-2,0)node[below left]{$-2$}circle(1pt)
+			(1,0)node[below right]{$1$}circle(1pt)
+			(0,1)node[right]{$1$}circle(1pt)
+			(-1,-3)node[below]{$f(x)=x^2+x+1$};
+		\end{tikzpicture}
+		\item \newline
+		\begin{tikzpicture}[scale=0.5,>=stealth, font=\footnotesize, line join=round, line cap=round]
+			\def\a{-9} \def\b{-12} \def\c{-4} % Hệ số
+			\def\xmin{-5} \def\xmax{4}
+			\def\ymin{-6} \def\ymax{3}
+			\draw[color=gray!50,dashed] (\xmin,\ymin) grid (\xmax,\ymax);
+			\draw[->] (\xmin,0)--(\xmax,0) node [below]{$x$};
+			\draw[->] (0,\ymin)--(0,\ymax) node [left]{$y$};
+			\node at (0,0) [below right]{$O$};
+			\clip (\xmin+0.1,\ymin-1) rectangle (\xmax-0.5,\ymax-0.1);
+			\draw[smooth,samples=300,domain=-1.48:0.16] plot(\x,{\a*(\x)^2+\b*(\x)+\c});
+			\draw[fill=black]
+			(-0.66666,0)node[above]{$-\dfrac{2}{3}$}circle(1pt)
+			(0,-4)node[right]{$1$}circle(1pt)
+			(-1,-6)node[below]{$f(x)=-9x^2-12x-4$};
+		\end{tikzpicture}
+		\item \newline
+		\begin{tikzpicture}[scale=0.5,>=stealth, font=\footnotesize, line join=round, line cap=round]
+			\def\a{-0.5} \def\b{3} \def\c{-6} % Hệ số
+			\def\xmin{-2} \def\xmax{7}
+			\def\ymin{-7} \def\ymax{2}
+			\draw[color=gray!50,dashed] (\xmin,\ymin) grid (\xmax,\ymax);
+			\draw[->] (\xmin,0)--(\xmax,0) node [below]{$x$};
+			\draw[->] (0,\ymin)--(0,\ymax) node [left]{$y$};
+			\node at (0,0) [below right]{$O$};
+			\clip (\xmin+0.1,\ymin-1) rectangle (\xmax-0.5,\ymax-0.1);
+			\draw[smooth,samples=300,domain=-0.3:6.3] plot(\x,{\a*(\x)^2+\b*(\x)+\c});
+			\draw[fill=black]
+			(3,0)node[above]{$3$}circle(1pt)
+			(0,-6)node[left]{$-6$}circle(1pt)
+			(2,-7)node[below]{$f(x)=-0,5x^2+3x-6$};
+		\end{tikzpicture}
+		\item \newline
+		\begin{tikzpicture}[scale=0.5,>=stealth, font=\footnotesize, line join=round, line cap=round]
+			\def\a{-1} \def\b{-0.5} \def\c{3} % Hệ số
+			\def\xmin{-5} \def\xmax{4}
+			\def\ymin{-4} \def\ymax{5}
+			\draw[color=gray!50,dashed] (\xmin,\ymin) grid (\xmax,\ymax);
+			\draw[->] (\xmin,0)--(\xmax,0) node [below]{$x$};
+			\draw[->] (0,\ymin)--(0,\ymax) node [left]{$y$};
+			\node at (0,0) [above left]{$O$};
+			\clip (\xmin+0.1,\ymin-1) rectangle (\xmax-0.5,\ymax-0.1);
+			\draw[smooth,samples=300,domain=-2.9:2.4] plot(\x,{\a*(\x)^2+\b*(\x)+\c});
+			\draw[fill=black]
+			(-2,0)node[below right]{$-2$}circle(1pt)
+			(1.5,0)node[below left]{$\dfrac{3}{2}$}circle(1pt)
+			(0,3)node[above right]{$3$}circle(1pt)
+			(-1,-4)node[below]{$f(x)=-x^2-0,5x+3$};
+		\end{tikzpicture}
+		\item \newline
+		\begin{tikzpicture}[scale=0.5,>=stealth, font=\footnotesize, line join=round, line cap=round]
+			\def\a{1} \def\b{2.828427125} \def\c{2} % Hệ số
+			\def\xmin{-6} \def\xmax{3}
+			\def\ymin{-2} \def\ymax{7}
+			\draw[color=gray!50,dashed] (\xmin,\ymin) grid (\xmax,\ymax);
+			\draw[->] (\xmin,0)--(\xmax,0) node [below]{$x$};
+			\draw[->] (0,\ymin)--(0,\ymax) node [left]{$y$};
+			\node at (0,0) [below left]{$O$};
+			\clip (\xmin+0.1,\ymin-1) rectangle (\xmax-0.5,\ymax-0.1);
+			\draw[smooth,samples=300] plot(\x,{\a*(\x)^2+\b*(\x)+\c});
+			\draw[fill=black]
+			(-1.414213562,0)node[below left]{$-\sqrt{2}$}circle(1pt)
+			(0,2)node[below right]{$2$}circle(1pt)
+			(-1,-2)node[below]{$f(x)=x^2+2\sqrt{2}x+2$};
+		\end{tikzpicture}
+	\end{listEX}
+
+\textit{Lời giải.}
+
+\begin{listEX}
+		\item Bảng xét dấu
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[,nocadre=false,lgt=2,espcl=2,deltacl=0.5]{$x$/1 ,$f(x)$/1}
+				{$-\infty$ , $-2$ , $\dfrac{1}{2}$, $+\infty$}
+				\tkzTabLine{,+,0,-,0,+,}
+			\end{tikzpicture}
+		\end{center}
+		\item Bảng xét dấu
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[,nocadre=false,lgt=2,espcl=4,deltacl=0.5]{$x$/1 ,$f(x)$/1}
+				{$-\infty$ , $+\infty$}
+				\tkzTabLine{,+,}
+			\end{tikzpicture}
+		\end{center}
+		\item Bảng xét dấu
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[,nocadre=false,lgt=2,espcl=2,deltacl=0.5]{$x$/1 ,$f(x)$/1}
+				{$-\infty$ , $-\dfrac{2}{3}$, $+\infty$}
+				\tkzTabLine{,-,0,-,}
+			\end{tikzpicture}
+		\end{center}
+		\item Bảng xét dấu
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[,nocadre=false,lgt=2,espcl=4,deltacl=0.5]{$x$/1 ,$f(x)$/1}
+				{$-\infty$ , $+\infty$}
+				\tkzTabLine{,-,}
+			\end{tikzpicture}
+		\end{center}
+		\item Bảng xét dấu
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[,nocadre=false,lgt=2,espcl=2,deltacl=0.5]{$x$/1 ,$f(x)$/1}
+				{$-\infty$ , $-2$ , $\dfrac{3}{2}$, $+\infty$}
+				\tkzTabLine{,-,0,+,0,-,}
+			\end{tikzpicture}
+		\end{center}
+		\item Bảng xét dấu
+		\begin{center}
+				\begin{tikzpicture}
+						\tkzTabInit[lgt=2,espcl=2,deltacl=0.5,,nocadre=false]{$x$/1 ,$f(x)$/1}
+						{$-\infty$ , $-\sqrt{2}$, $+\infty$}
+						\tkzTabLine{,+,0,+,}
+				\end{tikzpicture}
+		\end{center}
+	\end{listEX}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 8.} Tìm $m$ để tam thức $f(x) = -x^2 + 2(m-3)x - 5 + m$ nhận giá trị âm với mọi $x \in \mathbb{R}$.
+
+\textit{Lời giải.}
+
+Ta có $\Delta = 4m^2-20m+16<0$.\\
+	Vì $a=-1<0$ nên $f(x)<0$, với mọi $x \in \mathbb{R}$ thì $\Delta <0$ hay $4m^2-20m+16<0$.\\
+	Lại có $g(m)=4m^2-20m+16=0$ có hai nghiệm phân biệt là $m_1=1$; $m_2=4$.\\
+	Bảng xét dấu
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[deltacl=0.6,espcl=2.5,lgt=4,nocadre=false]
+			{$m$/0.8,$4m^2-20m+16$/0.8}
+			{$-\infty$,$1$,$4$,$+\infty$}
+			\tkzTabLine{,+,0,-,0,+,}
+		\end{tikzpicture}
+	\end{center}
+	Vậy $1<m<4$ thì $f(x)<0$, với mọi $x \in \mathbb{R}$.
+\end{vidumau}
