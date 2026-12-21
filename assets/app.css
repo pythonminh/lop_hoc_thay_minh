@@ -487,3 +487,10 @@ body .examBar{position:fixed!important;top:0!important;left:0;right:0;z-index:60
 .rmList li{display:flex;gap:8px;align-items:center;font-size:14px}.rmList li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rmList .x{border:0;background:none;color:var(--red);cursor:pointer;font-size:16px}
 .rmBanner{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:70;background:#fff8e1;border:2px solid #f0b429;border-radius:12px;padding:10px 16px;box-shadow:0 10px 30px #0004;font-size:16px;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 24px)}
+
+/* ghi hình / ghi âm */
+.recPill{position:fixed;left:12px;bottom:12px;z-index:80;display:flex;align-items:center;gap:10px;background:#1b2a3d;color:#fff;border-radius:999px;padding:8px 10px 8px 14px;box-shadow:0 8px 24px #0005;font-size:14px}
+.recPill b{font:700 16px ui-monospace,monospace}.recPill .btn{background:#d8443a;color:#fff;border-color:#d8443a}
+.recDot{width:10px;height:10px;border-radius:50%;background:#ff4d4d;animation:recBlink 1s infinite}
+@keyframes recBlink{50%{opacity:.25}}
+.recPrev{width:100%;max-height:50vh;background:#000;border-radius:10px}
