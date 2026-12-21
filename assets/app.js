@@ -1538,6 +1538,18 @@
     });
   }
   const BRAND = "Lớp Học Thầy Minh  ·  Zalo 0946 111 107";
+  // cắt bỏ vùng trắng bên phải ảnh chụp (giữ tối thiểu minW), để phần tràn của công thức không bị mất
+  function trimRight(im, minW) {
+    try {
+      const c = document.createElement("canvas"); c.width = im.width; c.height = im.height;
+      const g = c.getContext("2d"); g.drawImage(im, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height).data; let right = Math.min(minW, c.width);
+      for (let x = c.width - 1; x >= minW; x -= 2) { let ink = false;
+        for (let y = 0; y < c.height; y += 2) { const i = (y * c.width + x) * 4; if (d[i + 3] > 20 && (d[i] < 235 || d[i + 1] < 235 || d[i + 2] < 235)) { ink = true; break; } }
+        if (ink) { right = Math.min(c.width, x + 16); break; } }
+      const o = document.createElement("canvas"); o.width = right; o.height = c.height; o.getContext("2d").drawImage(c, 0, 0); return o;
+    } catch { return im; }
+  }
   async function startCardRec(o) {
     const card = o.card;
     try { await loadH2I(); } catch (e) { toast(e.message); return; }
@@ -1557,13 +1569,14 @@
         const cw = el === card ? (card.querySelector(".qh")?.offsetWidth || el.clientWidth) : el.clientWidth;
         // video không ghi số câu (để dùng lại ở đề khác): tạm đổi "Câu 41" thành "Câu" khi chụp
         qno = el.querySelector(".qh .qno"); qnoT = qno?.textContent; if (qno) qno.textContent = "Câu";
-        const url = await htmlToImage.toPng(el, { width: cw, pixelRatio: 1.5, backgroundColor: "#fff", filter: n => !(n.classList && (["draft", "solution", "qa"].some(c => n.classList.contains(c)) || (n.tagName === "BUTTON" && n.closest(".qh")))),
+        // chừa thêm lề phải: công thức không xuống dòng được có thể tràn khỏi khung (iPad ngang) → chụp rộng rồi cắt phần trắng
+        const url = await htmlToImage.toPng(el, { width: cw + 240, pixelRatio: 1.5, backgroundColor: "#fff", filter: n => !(n.classList && (["draft", "solution", "qa"].some(c => n.classList.contains(c)) || (n.tagName === "BUTTON" && n.closest(".qh")))),
           height: el.scrollHeight, style: { display: "block", width: cw + "px", maxHeight: "none", overflow: "visible", position: "static", inset: "auto", height: el.scrollHeight + "px", padding: "8px" } });
         if (qno) { qno.textContent = qnoT; qno = null; }
-        const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; }); qImg = im;
+        const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; }); qImg = trimRight(im, Math.round(cw * 1.5));
         // chiều cao phần đề (trước các phương án) để ghim cố định khi phải cuộn
         const st = el.querySelector(".stem");
-        stemH = st ? (st.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop + 14) * (im.width / cw) : 0;
+        stemH = st ? (st.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop + 14) * 1.5 : 0;
       } catch (e) { console.warn(e); } finally { snapping = false; if (qno) { qno.textContent = qnoT; qno = null; } }
     };
     await snap();
