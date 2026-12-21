@@ -655,7 +655,7 @@
     const tools = doc.qs.length ? `<div class="tools">
         <div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div>
         <div class="pbar"><span id="pbarFill"></span></div>
-        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
+        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const DB = /\\dangbt\s*\{([^{}]*)\}/g;
     const DENV = /\\begin\{dang\}[ \t]*\n?[ \t]*(?:\{([^{}]*)\}|([^\n\\$%{}]{2,90}?)[ \t]*\n)/g;
@@ -1176,6 +1176,76 @@
     const esc_ = e => { if (e.key === "Escape") close(); };
     o.querySelector(".pjClose").onclick = close; document.addEventListener("keydown", esc_);
   }
+  /* ================= quay màn hình / ghi âm (lưu trên máy, không tải lên mạng) ================= */
+  let REC = null;
+  const fmtT = sec => String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+  function openRecorder() {
+    if (REC) { toast("Đang ghi: bấm ⏹ Dừng ở góc trái phía dưới."); return; }
+    if (!window.MediaRecorder) { toast("Trình duyệt này chưa hỗ trợ ghi hình. Hãy dùng Chrome hoặc Edge."); return; }
+    const canScreen = !!navigator.mediaDevices?.getDisplayMedia, canMic = !!navigator.mediaDevices?.getUserMedia;
+    const d = document.createElement("dialog"); d.className = "examDlg";
+    d.innerHTML = `<form method="dialog"><h3>⏺ Ghi hình / ghi âm</h3>
+      <label class="chk"><input type="checkbox" name="screen" ${canScreen ? "checked" : "disabled"}> Quay màn hình${canScreen ? "" : " (thiết bị này không hỗ trợ)"}</label>
+      <label class="chk"><input type="checkbox" name="mic" ${canMic ? "checked" : "disabled"}> Ghi âm micro (giọng giảng/giọng em)</label>
+      <label class="chk"><input type="checkbox" name="sys"> Kèm âm thanh của máy/tab <small class="muted">(chỉ Chrome/Edge, chọn "Chia sẻ âm thanh")</small></label>
+      <p class="muted sm">Khi trình duyệt hỏi, chọn <b>Toàn bộ màn hình</b> hoặc tab này. Bản ghi được lưu ngay trên máy bạn và <b>không tải lên mạng</b>. Ghi lâu sẽ nặng vì file lưu trong bộ nhớ đến khi bấm Dừng.</p>
+      <div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">Bắt đầu ghi</button></div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+    d.addEventListener("submit", e => {
+      if (e.submitter?.value !== "ok") return; e.preventDefault();
+      const fd = new FormData(d.querySelector("form")); d.close();
+      startRec({ screen: !!fd.get("screen"), mic: !!fd.get("mic"), sys: !!fd.get("sys") });
+    });
+  }
+  async function startRec(o) {
+    if (!o.screen && !o.mic) { toast("Hãy chọn quay màn hình hoặc ghi âm."); return; }
+    const all = []; let vs = null, mic = null;
+    try {
+      if (o.screen) { vs = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 }, audio: !!o.sys }); all.push(...vs.getTracks()); }
+      if (o.mic) { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); all.push(...mic.getTracks()); }
+    } catch (e) { all.forEach(t => t.stop()); toast(e.name === "NotAllowedError" ? "Chưa bắt đầu: bạn chưa cho phép." : "Không bắt đầu được: " + e.message); return; }
+    const sys = vs ? vs.getAudioTracks() : [], mt = mic ? mic.getAudioTracks() : []; let ctx = null, audio = null;
+    if (sys.length && mt.length) {
+      try { ctx = new (window.AudioContext || window.webkitAudioContext)(); const dest = ctx.createMediaStreamDestination();
+        ctx.createMediaStreamSource(new MediaStream(sys)).connect(dest); ctx.createMediaStreamSource(new MediaStream(mt)).connect(dest); audio = dest.stream.getAudioTracks()[0]; } catch { audio = mt[0]; }
+    } else audio = mt[0] || sys[0] || null;
+    const out = new MediaStream([...(vs ? vs.getVideoTracks() : []), ...(audio ? [audio] : [])]);
+    if (!out.getTracks().length) { all.forEach(t => t.stop()); toast("Không có luồng hình hoặc tiếng để ghi."); return; }
+    const hasV = out.getVideoTracks().length > 0;
+    const mime = (hasV ? ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"] : ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"]).find(t => MediaRecorder.isTypeSupported(t)) || "";
+    let rec; try { rec = new MediaRecorder(out, mime ? { mimeType: mime, videoBitsPerSecond: 1.5e6 } : {}); } catch (e) { all.forEach(t => t.stop()); toast("Không tạo được bộ ghi: " + e.message); return; }
+    const chunks = []; rec.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
+    const pill = document.createElement("div"); pill.className = "recPill";
+    pill.innerHTML = `<i class="recDot"></i><b>00:00</b><span>${hasV ? "Đang quay" : "Đang ghi âm"}</span><button type="button" class="btn sm">⏹ Dừng</button>`;
+    document.body.append(pill);
+    const t0 = Date.now(), clock = setInterval(() => { pill.querySelector("b").textContent = fmtT(Math.round((Date.now() - t0) / 1000)); }, 500);
+    const stop = () => { if (rec.state !== "inactive") rec.stop(); };
+    rec.onstop = () => {
+      clearInterval(clock); pill.remove(); all.forEach(t => t.stop()); out.getTracks().forEach(t => t.stop()); try { ctx?.close(); } catch {}
+      window.removeEventListener("beforeunload", warn); REC = null;
+      if (!chunks.length) { toast("Bản ghi trống."); return; }
+      showRecResult(new Blob(chunks, { type: rec.mimeType || mime || (hasV ? "video/webm" : "audio/webm") }), hasV);
+    };
+    const warn = e => { e.preventDefault(); e.returnValue = ""; };
+    window.addEventListener("beforeunload", warn);
+    pill.querySelector("button").onclick = stop;
+    vs?.getVideoTracks()[0]?.addEventListener("ended", stop); // người dùng bấm "Ngừng chia sẻ" của trình duyệt
+    REC = { rec, stop }; rec.start(1000); toast(hasV ? "Bắt đầu quay màn hình." : "Bắt đầu ghi âm.");
+  }
+  function showRecResult(blob, hasV) {
+    const url = URL.createObjectURL(blob), ext = /mp4/.test(blob.type) ? "mp4" : /ogg/.test(blob.type) ? "ogg" : "webm";
+    const now = new Date(), pad = n => String(n).padStart(2, "0");
+    const name = `${hasV ? "quay-man-hinh" : "ghi-am"}-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.${ext}`;
+    const d = document.createElement("dialog"); d.className = "examDlg";
+    d.innerHTML = `<form method="dialog"><h3>✅ Đã ghi xong</h3>
+      ${hasV ? `<video controls playsinline src="${url}" class="recPrev"></video>` : `<audio controls src="${url}" style="width:100%"></audio>`}
+      <p class="muted sm">${name} · ${(blob.size / 1048576).toFixed(1)} MB. File chưa được lưu: bấm <b>Tải về</b> để giữ lại.</p>
+      <div class="row end wrap"><button value="cancel" class="btn">Bỏ bản ghi</button><a class="btn primary" href="${url}" download="${name}">⬇ Tải về</a></div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => { setTimeout(() => URL.revokeObjectURL(url), 60e3); d.remove(); });
+    d.querySelector("a").addEventListener("click", () => toast("Đang tải về…"));
+  }
+  document.addEventListener("click", e => { if (e.target.closest?.("[data-rec]")) openRecorder(); });
+
   function examDialog(f, doc, assign) {
     const d = document.createElement("dialog"); d.className = "examDlg";
     const n = doc.qs.length, def = f.kind === "exam" ? (f.term === "THPT" ? (f.subject === "Toán" ? 90 : 50) : 45) : Math.min(90, Math.max(10, Math.round(n * 1.5 / 5) * 5));
@@ -1292,7 +1362,7 @@
       let no = 0, html = "";
       const renum = sections.map(([t, a]) => { const head = `<h2 class="secH">${SEC_NAME[t]}</h2>`; return head + withClusters(a, f, ctx, (q, d) => questionHTML({ ...q, no: ++no, dno: d }, f, ctx, "exam", String(q.no))); });
       html = renum.join("");
-      view().innerHTML = `<div class="examBar"><b>${esc(cfg.t)}</b><span id="clock">--:--</span><button class="btn sm" id="rmBtn" type="button" title="Hẹn giờ nhắc trong lúc làm bài">⏰ Nhắc <small id="rmN"></small></button><button class="btn primary sm" id="submit">Nộp bài</button><div class="rmPanel" id="rmPanel" hidden></div></div><div class="examSpace"></div><div class="doc exam">${html}</div><div class="row center"><button class="btn primary big" id="submit2">Nộp bài</button></div>`;
+      view().innerHTML = `<div class="examBar"><b>${esc(cfg.t)}</b><span id="clock">--:--</span><button class="btn sm" data-rec type="button" title="Quay màn hình / ghi âm">⏺</button><button class="btn sm" id="rmBtn" type="button" title="Hẹn giờ nhắc trong lúc làm bài">⏰ Nhắc <small id="rmN"></small></button><button class="btn primary sm" id="submit">Nộp bài</button><div class="rmPanel" id="rmPanel" hidden></div></div><div class="examSpace"></div><div class="doc exam">${html}</div><div class="row center"><button class="btn primary big" id="submit2">Nộp bài</button></div>`;
       for (const el of view().querySelectorAll(".q,.secH,.prose")) lazyTypeset(el);
       drawFigures(view(), ctx);
       const cards = [...view().querySelectorAll(".q")];
