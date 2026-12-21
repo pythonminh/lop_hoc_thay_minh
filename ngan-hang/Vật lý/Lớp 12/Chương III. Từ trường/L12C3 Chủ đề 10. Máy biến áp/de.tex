@@ -4,8 +4,23 @@
 % Bài: L12C3 Chủ đề 10. Máy biến áp
 % Số câu: 43
 % Nguồn: tài liệu Chủ đề 10 (Word) của thầy Minh
+% Chia dạng: mỗi dạng có phương pháp giải, bài mẫu và các câu (TN → Đ/S → TLN)
 
-\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+%%%%%%%%%%%%%%%% DẠNG 1 %%%%%%%%%%%%%%%%
+\begin{dang}{Cấu tạo, nguyên tắc và vai trò của máy biến áp}
+\begin{itemize}
+\item Cấu tạo: lõi sắt (thép kĩ thuật điện ghép từ các lá mỏng cách điện) và hai cuộn dây: cuộn sơ cấp $N_1$ nối nguồn, cuộn thứ cấp $N_2$ nối tải.
+\item Nguyên tắc: dựa trên hiện tượng \textbf{cảm ứng điện từ}; chỉ biến đổi điện áp \textbf{xoay chiều}, \textbf{không làm thay đổi tần số}.
+\item $N_2>N_1$: máy tăng áp; $N_2<N_1$: máy hạ áp. Trong truyền tải: tăng áp ở nơi phát, hạ áp ở nơi tiêu thụ.
+\item Hao phí: tỏa nhiệt trên dây quấn và do dòng Foucault trong lõi.
+\end{itemize}
+\end{dang}
+
+\begin{vidumau}
+\textbf{Bài mẫu.} Có thể dùng máy biến áp để tăng điện áp của một acquy $12\,\text{V}$ không? Vì sao?
+
+\textit{Lời giải.} \textbf{Không}. Dòng điện một chiều tạo từ thông không đổi trong lõi, nên cuộn thứ cấp không có suất điện động cảm ứng.
+\end{vidumau}
 
 %%----------Câu 1----------%%
 \begin{ex}
@@ -73,16 +88,6 @@
 
 %%----------Câu 6----------%%
 \begin{ex}
-	Trong máy biến áp lý tưởng, với $U_{1}$ và $U_{2}$ lần lượt là điện áp hiệu dụng giữa hai đầu cuộn dây sơ cấp và cuộn dây thứ cấp, với $N_{1}$ và $N_{2}$ lần lượt là số vòng dây của cuộn sơ cấp và thứ cấp. Hệ thức liên hệ nào sau đây là đúng?
-	\choice
-	{$\dfrac{U_{1}}{U_{2}}=\dfrac{N_{2}}{N_{1}}.$}
-	{\True $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}.$}
-	{$\dfrac{U_{1}}{U_{2}}=\sqrt{\dfrac{N_{1}}{N_{2}}}.$}
-	{$\dfrac{U_{1}}{U_{1}}=\sqrt{\dfrac{N_{2}}{N_{1}}}.$}
-\end{ex}
-
-%%----------Câu 7----------%%
-\begin{ex}
 	Lõi máy biến áp nóng lên khi hoạt động chủ yếu là do tác dụng nhiệt của
 	\choice
 	{dòng điện xoay chiều chạy trong cuộn dây sơ cấp.}
@@ -94,7 +99,7 @@
 	}
 \end{ex}
 
-%%----------Câu 8----------%%
+%%----------Câu 7----------%%
 \begin{ex}
 	Một trong những ưu điểm của máy biến áp trong sử dụng là
 	\choice
@@ -107,7 +112,7 @@
 	}
 \end{ex}
 
-%%----------Câu 9----------%%
+%%----------Câu 8----------%%
 \begin{ex}
 	Biện pháp nào sau đây không góp phần tăng hiệu suất của máy biến áp?
 	\choice
@@ -120,33 +125,7 @@
 	}
 \end{ex}
 
-%%----------Câu 10----------%%
-\begin{ex}
-	Đối với máy biến áp lí tưởng, cuộn sơ cấp có $N_{1}$vòng dây, cuộn thứ cấp có $N_{2}$vòng dây. Cuộn thứ cấp nối với điện trở thành mạch kín, khi máy hoạt động, điện áp và cường độ dòng điện hiệu dụng ở cuộn sơ cấp và thứ cấp lần lượt là $\text{U}_{\text{1}}\text{,}\,\text{ I}_{\text{1}}$​ và $\text{U}_{\text{2}}\text{,}\,\text{ I}_{\text{2}}$ Mối liên hệ nào sau đây là sai?
-	\choice
-	{$\dfrac{N_{1}}{N_{2}}=\dfrac{I_{2}}{I_{1}}$.}
-	{\True $\dfrac{N_{1}}{N_{2}}=\dfrac{U_{2}}{U_{1}}$.}
-	{$\dfrac{U_{2}}{U_{1}}=\dfrac{I_{1}}{I_{2}}$.}
-	{$\dfrac{N_{1}}{U_{1}}=\dfrac{N_{2}}{U_{2}}$.}
-	\loigiai{
-		Trong máy biến áp lý tưởng ta có $\dfrac{N_{1}}{N_{2}}=\dfrac{U_{1}}{U_{2}}=\dfrac{I_{2}}{I_{1}}$
-	}
-\end{ex}
-
-%%----------Câu 11----------%%
-\begin{ex}
-	Gọi $N_{1}$ là số vòng dây của cuộn sơ cấp, $N_{2}$ là số vòng dây của cuộn thứ cấp của một máy biến áp. Biết $N_{1}\,>N_{2}$, máy biến áp có tác dụng
-	\choice
-	{\True tăng cường dòng điện, giảm điện áp.}
-	{giảm cường độ dòng điện, tăng điện áp.}
-	{tăng cường độ dòng điện, tăng điện áp.}
-	{giảm cường độ dòng điện, giảm điện áp.}
-	\loigiai{
-		Trong máy biến áp lý tưởng ta có $\dfrac{N_{1}}{N_{2}}=\dfrac{U_{1}}{U_{2}}=\dfrac{I_{2}}{I_{1}}>1\Rightarrow\begin{cases}U_{1}>U_{2} \\ I_{2}>I_{1}\end{cases}$
-	}
-\end{ex}
-
-%%----------Câu 12----------%%
+%%----------Câu 9----------%%
 \begin{ex}
 	Nhận định nào sau đây là không đúng khi nói về vai trò của máy biến áp trong truyền tải điện năng?
 	\choice
@@ -159,178 +138,7 @@
 	}
 \end{ex}
 
-%%----------Câu 13----------%%
-\begin{ex}
-	Một máy biến áp lí tưởng có tỉ số giữa số vòng dây của cuộn sơ cấp và số vòng dây của cuộn thứ cấp là 8. Đặt điện áp xoay chiều có giá trị hiệu dụng 200 V vào hai đầu cuộn sơ cấp thì điện áp hiệu dụng hai đầu cuộn thứ cấp để hở là
-	\choice
-	{10 V.}
-	{$25\sqrt{2}\ V.$}
-	{$10\sqrt{2}\ V.$.}
-	{\True 25 V.}
-	\loigiai{
-		Ta có $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{U_{2}}\Rightarrow U_{2}=25\ V.$
-	}
-\end{ex}
-
-%%----------Câu 14----------%%
-\begin{ex}
-	Một máy biến áp lí tưởng có cuộn sơ cấp 1000 vòng dây, mắc vào mạng điện xoay chiều có điện áp $U_{1}$ = 200 V, khi đó điện áp ở hai đầu cuộn thứ cấp để hở là $U_{2}$ = 10 V. Số vòng dây ở cuộn thứ cấp là
-	\choice
-	{100 vòng.}
-	{\True 50 vòng.}
-	{500 vòng.}
-	{25 vòng.}
-	\loigiai{
-		Ta có $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\Rightarrow N_{2}=50\ vòng.$
-	}
-\end{ex}
-
-%%----------Câu 15----------%%
-\begin{ex}
-	Điện áp hiệu dụng giữa hai đầu cuộn thứ cấp và điện áp hiệu dụng giữa hai đầu cuộn sơ cấp của một máy biến áp lí tưởng khi không có tải lần lượt là 55 V và 220 V. Tỉ số giữa số vòng dây cuộn sơ cấp và số vòng dây cuộn thứ cấp bằng
-	\choice
-	{2.}
-	{4.}
-	{\True 0,25.}
-	{0,5.}
-	\loigiai{
-		Ta có $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\Rightarrow\dfrac{N_{1}}{N_{2}}=0{,}25$
-	}
-\end{ex}
-
-%%----------Câu 16----------%%
-\begin{ex}
-	Trong một máy biến áp lí tưởng, số vòng dây của cuộn thứ cấp gấp đôi số vòng dây của cuộn sơ cấp. Đặt vào hai đầu cuộn sơ cấp một điện áp xoay chiều $u=U_{0}\cos\left(\omega t\right) \,\left(V\right)$thì điện áp hiệu dụng giữa hai đầu của cuộn thứ cấp có giá trị là
-	\choice
-	{$2U_{0}.$}
-	{\True $\sqrt{2}U_{0}.$}
-	{$\dfrac{U_{0}}{\sqrt{2}}.$}
-	{$0{,}5U_{0}.$}
-	\loigiai{
-		Đối với máy biến áp lí tưởng, với $U_{1}$ và $U_{2}$ lần lượt là điện áp hiệu dụng giữa hai đầu cuộn dây sơ cấp và cuộn dây thứ cấp, với $N_{1}$ và $N_{2}$ lần lượt là số vòng dây của cuộn sơ cấp và thứ cấp.\\
-		Ta có $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\Rightarrow U_{2}=\dfrac{N_{2}}{N_{1}}\cdot U_{1}=2\cdot\dfrac{U_{0}}{\sqrt{2}}=\sqrt{2}U_{0}.$
-	}
-\end{ex}
-
-%%----------Câu 17----------%%
-\begin{ex}
-	Một dao động kí điện tử hai chùm tia được nối với hai đầu cuộn sơ cấp và hai đầu cuộn thứ cấp của một máy biến áp thì thu được tín hiệu như hình. Biết đồ thị có biên độ cao là tín hiệu điện áp giữa hai đầu cuộn thứ cấp và đồ thị có biên độ thấp là tín hiệu điện áp ở hai đầu cuộn sơ cấp. Kết luận nào sau đây là đúng?
-\begin{center}\includegraphics[width=9.1cm]{images/cd10-03.png}\end{center}
-
-	\choice
-	{Điện áp giữa hai đầu cuộn sơ cấp và thứ cấp lệch pha nhau một góc $\dfrac{\pi}{2}.$}
-	{\True Máy biến áp là máy tăng áp.}
-	{Tần số dòng điện qua cuộn sơ cấp lớn hơn tần số dòng điện qua cuộn thứ cấp.}
-	{Giá trị hiệu dụng của cuộn sơ cấp và thứ cấp đều thay đổi theo thời gian.}
-	\loigiai{
-		Đồ thị cao là tín hiệu điện áp giữa hai đầu cuộn thứ cấp và đồ thị thấp là tín hiệu điện áp ở hai đầu cuộn sơ cấp nên ta có $U_{2}>U_{1}$. Vậy máy biến áp này là máy tăng áp.
-	}
-\end{ex}
-
-%%----------Câu 18----------%%
-\begin{ex}
-	Một máy tăng áp lí tưởng, nếu giữ nguyên điện áp đầu vào cuộn sơ cấp và cùng tăng số vòng dây của cuộn sơ cấp và thứ cấp lên một lượng như nhau thì điện áp đầu ra của cuộn thứ cấp khi cuộn thứ cấp để hở so với điện áp lúc đầu
-	\choice
-	{có thể tăng hoặc giảm.}
-	{tăng lên.}
-	{\True giảm đi.}
-	{Không đổi.}
-	\loigiai{
-		Đối với máy biến áp lí tưởng, với $U_{1}$ và $U_{2}$ lần lượt là điện áp hiệu dụng giữa hai đầu cuộn dây sơ cấp và cuộn dây thứ cấp, với $N_{1}$ và $N_{2}$ lần lượt là số vòng dây của cuộn sơ cấp và thứ cấp.\\
-		Ta có $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\left(1\right)$\\
-		Khi tăng số vòng ở mỗi cuộn dây lên n vòng thì $\dfrac{U_{1}}{U_{2}^{'}}=\dfrac{N_{1}+n}{N_{2}+n}\,\left(2\right)$\\
-		Từ (1) và (2) suy ra $\dfrac{U'_{2}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\cdot\dfrac{N_{2}+n}{N_{1}+n}=\dfrac{N_{1}N_{2}+N_{1}n}{N_{1}N_{2}+N_{2}n}\,<1\Rightarrow U'_{2}<U_{2}$\\
-		Vì máy tăng áp nên $N_{2}>N_{1}\Rightarrow\dfrac{N_{1}N_{2}+N_{1}n}{N_{1}N_{2}+N_{2}n}\,<1$
-	}
-\end{ex}
-
-%%----------Câu 19----------%%
-\begin{ex}
-	Một máy biến áp lí tưởng có cuộn sơ cấp gồm 1000 vòng, cuộn thứ cấp gồm 50 vòng. Ðiện áp hiệu dụng giữa hai đầu cuộn sơ cấp là 220 V. Bỏ qua hao phí. Ðiện áp hiệu dụng giữa hai đầu cuộn thứ cấp để hở là
-	\choice
-	{440 V.}
-	{44 V.}
-	{110 V.}
-	{\True 11 V.}
-	\loigiai{
-		Áp dụng mối liên hệ giữa điện áp hiệu dụng và số vòng dây ta có\\
-		$\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\Rightarrow U_{2}=\dfrac{N_{2}}{N_{1}}\cdot U_{1}=\dfrac{50}{1000}\cdot220=11\,V$
-	}
-\end{ex}
-
-%%----------Câu 20----------%%
-\begin{ex}
-	Cuộn thứ cấp của một máy biến áp có 800 vòng. Từ thông trong lõi biến thế biến thiên với tần số 50 Hz và giá trị từ thông cực đại qua một vòng dây bằng 2,4 mWb. Suất điện động hiệu dụng cuộn thứ cấp có giá trị xấp xỉ bằng
-	\choice
-	{220 V.}
-	{456,8 V.}
-	{\True 426,5 V.}
-	{140 V.}
-	\loigiai{
-		Do cấu tạo của máy biến áp, hầu như mọi đường sức từ chỉ chạy trong lõi biến áp nên từ thông qua mỗi vòng dây ở cả hai cuộn bằng nhau, suất điện động cảm ứng trong mỗi vòng dây cũng bằng nhau.\\
-		Suất điện động ở cuộn thứ cấp là $e_{c2}=-N_{2}\dfrac{\Delta\Phi}{\Delta t}=2\pi fN_{2}\Phi_{0}.\sin\left(\omega t\right)$\\
-		Suất điện động hiệu dụng cuộn thứ cấp là $E_{2}=\dfrac{E_{0}}{\sqrt{2}}=\dfrac{2\pi fN_{2}\Phi_{0}}{\sqrt{2}}=\dfrac{2\pi\cdot50\cdot800\cdot2{,}4\cdot10^{-3}}{\sqrt{2}}\simeq426{,}5\ V.$
-	}
-\end{ex}
-
-%%----------Câu 21----------%%
-\begin{ex}
-	Một máy biến áp lí tưởng có số vòng dây của cuộn sơ cấp nhiều hơn số vòng dây của cuộn thứ cấp là 1200 vòng, tổng số vòng dây của hai cuộn là 2400 vòng. Nếu đặt vào hai đầu cuộn sơ cấp một điện áp xoay chiều có giá trị hiệu dụng 120 V thì điện áp hiệu dụng ở hai đầu cuộn thứ cấp để hở là
-	\choice
-	{240 V.}
-	{60 V.}
-	{360 V.}
-	{\True 40 V.}
-	\loigiai{
-		Theo đề ta có $\begin{cases}N_{1}-N_{2}=1200 \\ N_{1}+N_{2}=2400\end{cases}\Rightarrow\begin{cases}N_{1}=1800 \\ N_{2}=600\end{cases}$\\
-		Áp dụng mối liên hệ giữa điện áp hiệu dụng và số vòng dây ta có\\
-		$\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\Rightarrow U_{2}=\dfrac{N_{2}}{N_{1}}\cdot U_{1}=\dfrac{600}{1800}\cdot120=40\,V$
-	}
-\end{ex}
-
-%%----------Câu 22----------%%
-\begin{ex}
-	Đặt một điện áp xoay chiều $\text{u = 200cos}\left(\omega\text{t}\right) \,\left(\text{V}\right)$vào hai đầu cuộn dây sơ cấp của một máy biến áp lí tưởng thì điện áp hiệu dụng đo được ở hai đầu cuộn thứ cấp là $10\sqrt{2}\ V.$ Nếu điện áp xoay chiều $\text{u = 30cos}\left(\omega\text{t}\right) \,\left(\text{V}\right)$ vào hai đầu cuộn dây thứ cấp thì điện áp đo được ở hai đầu cuộn dây sơ cấp bằng
-	\choice
-	{$300\ V.$}
-	{$200\sqrt{2}\ V.$}
-	{$300\sqrt{2}\ V.$}
-	{\True $150\sqrt{2}\ V.$}
-	\loigiai{
-		$\begin{cases}\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}} \\ \dfrac{U'_{1}}{U'_{2}}=\,\dfrac{N_{2}}{N_{1}}\end{cases}\Rightarrow\dfrac{U_{1}U'_{1}}{U_{2}U'_{2}}=1\Rightarrow U'_{2}=\dfrac{U_{1}U'_{1}}{U_{2}}=\dfrac{100\sqrt{2}.15\sqrt{2}}{10\sqrt{2}}=150\sqrt{2}\ V.$
-	}
-\end{ex}
-
-%%----------Câu 23----------%%
-\begin{ex}
-	Một máy biết áp lí tưởng có hiệu suất bằng 1 được nối với nguồn xoay chiều có điện áp hiệu dụng 5 V. Biết số vòng dây của cuộn sơ cấp và thứ cấp lần lượt là 100 vòng và 150 vòng. Do ở cuộn sơ cấp có 10 vòng dây bị quấn ngược nên điện áp thu được ở cuộn thứ cấp là
-	\choice
-	{\True 9,37 V.}
-	{8,33 V.}
-	{7,5 V.}
-	{7,78 V.}
-	\loigiai{
-		Ta có $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}-2n}{N_{2}}\Leftrightarrow\dfrac{5}{U_{2}}=\dfrac{100-20}{150}\Rightarrow U_{2}=9{,}37.$
-	}
-\end{ex}
-
-%%----------Câu 24----------%%
-\begin{ex}
-	Đặt vào hai đầu cuộn sơ cấp của một máy biến áp lí tưởng (bỏ qua hao phí) một điện áp xoay chiều có giá trị hiệu dụng không đổi thì điện áp hiệu dụng giữa hai đầu cuộn thứ cấp để hở là 20 V. Ở cuộn thứ cấp, nếu tăng thêm 60 vòng thì điện áp hiệu dụng giữa hai đầu để hở của nó là 25 V, nếu giảm bớt 90 vòng thì điện áp đó là
-	\choice
-	{10 V}
-	{\True 12,5 V}
-	{17,5 V}
-	{15 V}
-	\loigiai{
-		$\begin{cases}\dfrac{U_{1}}{20}=\dfrac{N_{1}}{N_{2}} \\ \dfrac{U_{1}}{25}=\dfrac{N_{1}}{N_{2}+60}\end{cases}\Rightarrow\dfrac{25}{20}=\dfrac{N_{1}}{N_{2}+60}\Rightarrow N_{2}=240$\\
-		$\begin{cases}\dfrac{U_{1}}{20}=\dfrac{N_{1}}{N_{2}} \\ \dfrac{U_{1}}{x}=\dfrac{N_{1}}{150}\end{cases}\Rightarrow\dfrac{x}{20}=\dfrac{150}{240}\Rightarrow x=12{,}5\ V$
-	}
-\end{ex}
-
-\subsection{Trắc nghiệm đúng sai}
-
-%%----------Câu 1----------%%
+%%----------Câu 10----------%%
 \begin{ex}
 	Máy biến áp
 	\choiceTF
@@ -348,7 +156,7 @@
 	}
 \end{ex}
 
-%%----------Câu 2----------%%
+%%----------Câu 11----------%%
 \begin{ex}
 	Máy hàn điện hoạt động theo nguyên tắc biến áp, còn gọi máy biến thế hàn. Máy biến áp này
 	\choiceTF
@@ -365,7 +173,7 @@
 	}
 \end{ex}
 
-%%----------Câu 3----------%%
+%%----------Câu 12----------%%
 \begin{ex}
 	Khi nói về máy biến áp, phát biểu nào đúng, phát biểu nào sai?
 	\choiceTF
@@ -382,25 +190,7 @@
 	}
 \end{ex}
 
-%%----------Câu 4----------%%
-\begin{ex}
-	Đối với máy biến áp lý tưởng thì
-	\choiceTF
-	{\True từ thông qua mỗi vòng dây có giá trị tức thời bằng nhau.}
-	{\True ở hai đầu cuộn thứ cấp điện áp hiệu dụng tăng bao nhiều lần thì cường độ hiệu dụng qua cuộn này giảm bấy nhiêu lần.}
-	{\True tỷ số điện áp hiệu dụng ở hai đầu cuộn thứ cấp và cuộn sơ cấp tỷ lệ với tỷ số số vòng dây của hai cuộn.}
-	{\True dòng điện cảm ứng xoay chiều ở tải tiêu thụ biến thiên cùng tần số với dòng điện trong cuộn sơ cấp.}
-	\loigiai{
-		\begin{itemize}
-			\item[a)] Đối với máy biến áp lý tưởng thì từ thông qua mỗi vòng dây có giá trị tức thời bằng nhau.
-			\item[b)] Đối với máy biến áp lý tưởng thì ở hai đầu cuộn thứ cấp điện áp hiệu dụng tăng bao nhiều lần thì cường độ hiệu dụng qua cuộn này giảm bấy nhiêu lần.
-			\item[c)] Đối với máy biến áp lý tưởng thì tỷ số điện áp hiệu dụng ở hai đầu cuộn thứ cấp và cuộn sơ cấp tỷ lệ với tỷ số số vòng dây của hai cuộn.
-			\item[d)] Đối với máy biến áp lý tưởng thì dòng điện cảm ứng xoay chiều ở tải tiêu thụ biến thiên cùng tần số với dòng điện trong cuộn sơ cấp.
-		\end{itemize}
-	}
-\end{ex}
-
-%%----------Câu 5----------%%
+%%----------Câu 13----------%%
 \begin{ex}
 	Máy biến áp có
 	\choiceTF
@@ -418,7 +208,246 @@
 	}
 \end{ex}
 
-%%----------Câu 6----------%%
+%%%%%%%%%%%%%%%% DẠNG 2 %%%%%%%%%%%%%%%%
+\begin{dang}{Công thức máy biến áp lí tưởng}
+\begin{itemize}
+\item Máy biến áp lí tưởng: $\dfrac{U_2}{U_1}=\dfrac{N_2}{N_1}=\dfrac{I_1}{I_2}$; công suất $P_1=P_2$ ($U_1I_1=U_2I_2$).
+\item Có hiệu suất $H$: $P_2=HP_1$.
+\item Suất điện động trong mỗi vòng dây như nhau: $\dfrac{U_1}{N_1}=\dfrac{U_2}{N_2}$ (số vôn trên một vòng). Từ thông cực đại qua mỗi vòng: $\Phi_0=\dfrac{U_2\sqrt2}{N_2\omega}$.
+\item Hai máy nối tiếp: nhân các tỉ số vòng dây.
+\end{itemize}
+\end{dang}
+
+\begin{vidumau}
+\textbf{Bài mẫu.} Máy biến áp lí tưởng có $N_1=2400$ vòng, $N_2=800$ vòng, cuộn sơ cấp nối điện áp $U_1=210\,\text{V}$. Tính $U_2$; nếu $I_2=3\,\text{A}$ thì $I_1$ bằng bao nhiêu?
+
+\textit{Lời giải.} $U_2=U_1\dfrac{N_2}{N_1}=210\cdot\dfrac{800}{2400}=70\,\text{V}$; $I_1=I_2\dfrac{N_2}{N_1}=3\cdot\dfrac{1}{3}=1\,\text{A}$.
+\end{vidumau}
+
+%%----------Câu 14----------%%
+\begin{ex}
+	Trong máy biến áp lý tưởng, với $U_{1}$ và $U_{2}$ lần lượt là điện áp hiệu dụng giữa hai đầu cuộn dây sơ cấp và cuộn dây thứ cấp, với $N_{1}$ và $N_{2}$ lần lượt là số vòng dây của cuộn sơ cấp và thứ cấp. Hệ thức liên hệ nào sau đây là đúng?
+	\choice
+	{$\dfrac{U_{1}}{U_{2}}=\dfrac{N_{2}}{N_{1}}.$}
+	{\True $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}.$}
+	{$\dfrac{U_{1}}{U_{2}}=\sqrt{\dfrac{N_{1}}{N_{2}}}.$}
+	{$\dfrac{U_{1}}{U_{1}}=\sqrt{\dfrac{N_{2}}{N_{1}}}.$}
+\end{ex}
+
+%%----------Câu 15----------%%
+\begin{ex}
+	Đối với máy biến áp lí tưởng, cuộn sơ cấp có $N_{1}$vòng dây, cuộn thứ cấp có $N_{2}$vòng dây. Cuộn thứ cấp nối với điện trở thành mạch kín, khi máy hoạt động, điện áp và cường độ dòng điện hiệu dụng ở cuộn sơ cấp và thứ cấp lần lượt là $\text{U}_{\text{1}}\text{,}\,\text{ I}_{\text{1}}$​ và $\text{U}_{\text{2}}\text{,}\,\text{ I}_{\text{2}}$ Mối liên hệ nào sau đây là sai?
+	\choice
+	{$\dfrac{N_{1}}{N_{2}}=\dfrac{I_{2}}{I_{1}}$.}
+	{\True $\dfrac{N_{1}}{N_{2}}=\dfrac{U_{2}}{U_{1}}$.}
+	{$\dfrac{U_{2}}{U_{1}}=\dfrac{I_{1}}{I_{2}}$.}
+	{$\dfrac{N_{1}}{U_{1}}=\dfrac{N_{2}}{U_{2}}$.}
+	\loigiai{
+		Trong máy biến áp lý tưởng ta có $\dfrac{N_{1}}{N_{2}}=\dfrac{U_{1}}{U_{2}}=\dfrac{I_{2}}{I_{1}}$
+	}
+\end{ex}
+
+%%----------Câu 16----------%%
+\begin{ex}
+	Gọi $N_{1}$ là số vòng dây của cuộn sơ cấp, $N_{2}$ là số vòng dây của cuộn thứ cấp của một máy biến áp. Biết $N_{1}\,>N_{2}$, máy biến áp có tác dụng
+	\choice
+	{\True tăng cường dòng điện, giảm điện áp.}
+	{giảm cường độ dòng điện, tăng điện áp.}
+	{tăng cường độ dòng điện, tăng điện áp.}
+	{giảm cường độ dòng điện, giảm điện áp.}
+	\loigiai{
+		Trong máy biến áp lý tưởng ta có $\dfrac{N_{1}}{N_{2}}=\dfrac{U_{1}}{U_{2}}=\dfrac{I_{2}}{I_{1}}>1\Rightarrow\begin{cases}U_{1}>U_{2} \\ I_{2}>I_{1}\end{cases}$
+	}
+\end{ex}
+
+%%----------Câu 17----------%%
+\begin{ex}
+	Một máy biến áp lí tưởng có tỉ số giữa số vòng dây của cuộn sơ cấp và số vòng dây của cuộn thứ cấp là 8. Đặt điện áp xoay chiều có giá trị hiệu dụng 200 V vào hai đầu cuộn sơ cấp thì điện áp hiệu dụng hai đầu cuộn thứ cấp để hở là
+	\choice
+	{10 V.}
+	{$25\sqrt{2}\ V.$}
+	{$10\sqrt{2}\ V.$.}
+	{\True 25 V.}
+	\loigiai{
+		Ta có $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{U_{2}}\Rightarrow U_{2}=25\ V.$
+	}
+\end{ex}
+
+%%----------Câu 18----------%%
+\begin{ex}
+	Một máy biến áp lí tưởng có cuộn sơ cấp 1000 vòng dây, mắc vào mạng điện xoay chiều có điện áp $U_{1}$ = 200 V, khi đó điện áp ở hai đầu cuộn thứ cấp để hở là $U_{2}$ = 10 V. Số vòng dây ở cuộn thứ cấp là
+	\choice
+	{100 vòng.}
+	{\True 50 vòng.}
+	{500 vòng.}
+	{25 vòng.}
+	\loigiai{
+		Ta có $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\Rightarrow N_{2}=50\ vòng.$
+	}
+\end{ex}
+
+%%----------Câu 19----------%%
+\begin{ex}
+	Điện áp hiệu dụng giữa hai đầu cuộn thứ cấp và điện áp hiệu dụng giữa hai đầu cuộn sơ cấp của một máy biến áp lí tưởng khi không có tải lần lượt là 55 V và 220 V. Tỉ số giữa số vòng dây cuộn sơ cấp và số vòng dây cuộn thứ cấp bằng
+	\choice
+	{2.}
+	{4.}
+	{\True 0,25.}
+	{0,5.}
+	\loigiai{
+		Ta có $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\Rightarrow\dfrac{N_{1}}{N_{2}}=0{,}25$
+	}
+\end{ex}
+
+%%----------Câu 20----------%%
+\begin{ex}
+	Trong một máy biến áp lí tưởng, số vòng dây của cuộn thứ cấp gấp đôi số vòng dây của cuộn sơ cấp. Đặt vào hai đầu cuộn sơ cấp một điện áp xoay chiều $u=U_{0}\cos\left(\omega t\right) \,\left(V\right)$thì điện áp hiệu dụng giữa hai đầu của cuộn thứ cấp có giá trị là
+	\choice
+	{$2U_{0}.$}
+	{\True $\sqrt{2}U_{0}.$}
+	{$\dfrac{U_{0}}{\sqrt{2}}.$}
+	{$0{,}5U_{0}.$}
+	\loigiai{
+		Đối với máy biến áp lí tưởng, với $U_{1}$ và $U_{2}$ lần lượt là điện áp hiệu dụng giữa hai đầu cuộn dây sơ cấp và cuộn dây thứ cấp, với $N_{1}$ và $N_{2}$ lần lượt là số vòng dây của cuộn sơ cấp và thứ cấp.\\
+		Ta có $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\Rightarrow U_{2}=\dfrac{N_{2}}{N_{1}}\cdot U_{1}=2\cdot\dfrac{U_{0}}{\sqrt{2}}=\sqrt{2}U_{0}.$
+	}
+\end{ex}
+
+%%----------Câu 21----------%%
+\begin{ex}
+	Một dao động kí điện tử hai chùm tia được nối với hai đầu cuộn sơ cấp và hai đầu cuộn thứ cấp của một máy biến áp thì thu được tín hiệu như hình. Biết đồ thị có biên độ cao là tín hiệu điện áp giữa hai đầu cuộn thứ cấp và đồ thị có biên độ thấp là tín hiệu điện áp ở hai đầu cuộn sơ cấp. Kết luận nào sau đây là đúng?
+\begin{center}\includegraphics[width=9.1cm]{images/cd10-03.png}\end{center}
+
+	\choice
+	{Điện áp giữa hai đầu cuộn sơ cấp và thứ cấp lệch pha nhau một góc $\dfrac{\pi}{2}.$}
+	{\True Máy biến áp là máy tăng áp.}
+	{Tần số dòng điện qua cuộn sơ cấp lớn hơn tần số dòng điện qua cuộn thứ cấp.}
+	{Giá trị hiệu dụng của cuộn sơ cấp và thứ cấp đều thay đổi theo thời gian.}
+	\loigiai{
+		Đồ thị cao là tín hiệu điện áp giữa hai đầu cuộn thứ cấp và đồ thị thấp là tín hiệu điện áp ở hai đầu cuộn sơ cấp nên ta có $U_{2}>U_{1}$. Vậy máy biến áp này là máy tăng áp.
+	}
+\end{ex}
+
+%%----------Câu 22----------%%
+\begin{ex}
+	Một máy tăng áp lí tưởng, nếu giữ nguyên điện áp đầu vào cuộn sơ cấp và cùng tăng số vòng dây của cuộn sơ cấp và thứ cấp lên một lượng như nhau thì điện áp đầu ra của cuộn thứ cấp khi cuộn thứ cấp để hở so với điện áp lúc đầu
+	\choice
+	{có thể tăng hoặc giảm.}
+	{tăng lên.}
+	{\True giảm đi.}
+	{Không đổi.}
+	\loigiai{
+		Đối với máy biến áp lí tưởng, với $U_{1}$ và $U_{2}$ lần lượt là điện áp hiệu dụng giữa hai đầu cuộn dây sơ cấp và cuộn dây thứ cấp, với $N_{1}$ và $N_{2}$ lần lượt là số vòng dây của cuộn sơ cấp và thứ cấp.\\
+		Ta có $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\left(1\right)$\\
+		Khi tăng số vòng ở mỗi cuộn dây lên n vòng thì $\dfrac{U_{1}}{U_{2}^{'}}=\dfrac{N_{1}+n}{N_{2}+n}\,\left(2\right)$\\
+		Từ (1) và (2) suy ra $\dfrac{U'_{2}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\cdot\dfrac{N_{2}+n}{N_{1}+n}=\dfrac{N_{1}N_{2}+N_{1}n}{N_{1}N_{2}+N_{2}n}\,<1\Rightarrow U'_{2}<U_{2}$\\
+		Vì máy tăng áp nên $N_{2}>N_{1}\Rightarrow\dfrac{N_{1}N_{2}+N_{1}n}{N_{1}N_{2}+N_{2}n}\,<1$
+	}
+\end{ex}
+
+%%----------Câu 23----------%%
+\begin{ex}
+	Một máy biến áp lí tưởng có cuộn sơ cấp gồm 1000 vòng, cuộn thứ cấp gồm 50 vòng. Ðiện áp hiệu dụng giữa hai đầu cuộn sơ cấp là 220 V. Bỏ qua hao phí. Ðiện áp hiệu dụng giữa hai đầu cuộn thứ cấp để hở là
+	\choice
+	{440 V.}
+	{44 V.}
+	{110 V.}
+	{\True 11 V.}
+	\loigiai{
+		Áp dụng mối liên hệ giữa điện áp hiệu dụng và số vòng dây ta có\\
+		$\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\Rightarrow U_{2}=\dfrac{N_{2}}{N_{1}}\cdot U_{1}=\dfrac{50}{1000}\cdot220=11\,V$
+	}
+\end{ex}
+
+%%----------Câu 24----------%%
+\begin{ex}
+	Cuộn thứ cấp của một máy biến áp có 800 vòng. Từ thông trong lõi biến thế biến thiên với tần số 50 Hz và giá trị từ thông cực đại qua một vòng dây bằng 2,4 mWb. Suất điện động hiệu dụng cuộn thứ cấp có giá trị xấp xỉ bằng
+	\choice
+	{220 V.}
+	{456,8 V.}
+	{\True 426,5 V.}
+	{140 V.}
+	\loigiai{
+		Do cấu tạo của máy biến áp, hầu như mọi đường sức từ chỉ chạy trong lõi biến áp nên từ thông qua mỗi vòng dây ở cả hai cuộn bằng nhau, suất điện động cảm ứng trong mỗi vòng dây cũng bằng nhau.\\
+		Suất điện động ở cuộn thứ cấp là $e_{c2}=-N_{2}\dfrac{\Delta\Phi}{\Delta t}=2\pi fN_{2}\Phi_{0}.\sin\left(\omega t\right)$\\
+		Suất điện động hiệu dụng cuộn thứ cấp là $E_{2}=\dfrac{E_{0}}{\sqrt{2}}=\dfrac{2\pi fN_{2}\Phi_{0}}{\sqrt{2}}=\dfrac{2\pi\cdot50\cdot800\cdot2{,}4\cdot10^{-3}}{\sqrt{2}}\simeq426{,}5\ V.$
+	}
+\end{ex}
+
+%%----------Câu 25----------%%
+\begin{ex}
+	Một máy biến áp lí tưởng có số vòng dây của cuộn sơ cấp nhiều hơn số vòng dây của cuộn thứ cấp là 1200 vòng, tổng số vòng dây của hai cuộn là 2400 vòng. Nếu đặt vào hai đầu cuộn sơ cấp một điện áp xoay chiều có giá trị hiệu dụng 120 V thì điện áp hiệu dụng ở hai đầu cuộn thứ cấp để hở là
+	\choice
+	{240 V.}
+	{60 V.}
+	{360 V.}
+	{\True 40 V.}
+	\loigiai{
+		Theo đề ta có $\begin{cases}N_{1}-N_{2}=1200 \\ N_{1}+N_{2}=2400\end{cases}\Rightarrow\begin{cases}N_{1}=1800 \\ N_{2}=600\end{cases}$\\
+		Áp dụng mối liên hệ giữa điện áp hiệu dụng và số vòng dây ta có\\
+		$\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\Rightarrow U_{2}=\dfrac{N_{2}}{N_{1}}\cdot U_{1}=\dfrac{600}{1800}\cdot120=40\,V$
+	}
+\end{ex}
+
+%%----------Câu 26----------%%
+\begin{ex}
+	Đặt một điện áp xoay chiều $\text{u = 200cos}\left(\omega\text{t}\right) \,\left(\text{V}\right)$vào hai đầu cuộn dây sơ cấp của một máy biến áp lí tưởng thì điện áp hiệu dụng đo được ở hai đầu cuộn thứ cấp là $10\sqrt{2}\ V.$ Nếu điện áp xoay chiều $\text{u = 30cos}\left(\omega\text{t}\right) \,\left(\text{V}\right)$ vào hai đầu cuộn dây thứ cấp thì điện áp đo được ở hai đầu cuộn dây sơ cấp bằng
+	\choice
+	{$300\ V.$}
+	{$200\sqrt{2}\ V.$}
+	{$300\sqrt{2}\ V.$}
+	{\True $150\sqrt{2}\ V.$}
+	\loigiai{
+		$\begin{cases}\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}} \\ \dfrac{U'_{1}}{U'_{2}}=\,\dfrac{N_{2}}{N_{1}}\end{cases}\Rightarrow\dfrac{U_{1}U'_{1}}{U_{2}U'_{2}}=1\Rightarrow U'_{2}=\dfrac{U_{1}U'_{1}}{U_{2}}=\dfrac{100\sqrt{2}.15\sqrt{2}}{10\sqrt{2}}=150\sqrt{2}\ V.$
+	}
+\end{ex}
+
+%%----------Câu 27----------%%
+\begin{ex}
+	Một máy biết áp lí tưởng có hiệu suất bằng 1 được nối với nguồn xoay chiều có điện áp hiệu dụng 5 V. Biết số vòng dây của cuộn sơ cấp và thứ cấp lần lượt là 100 vòng và 150 vòng. Do ở cuộn sơ cấp có 10 vòng dây bị quấn ngược nên điện áp thu được ở cuộn thứ cấp là
+	\choice
+	{\True 9,37 V.}
+	{8,33 V.}
+	{7,5 V.}
+	{7,78 V.}
+	\loigiai{
+		Ta có $\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}-2n}{N_{2}}\Leftrightarrow\dfrac{5}{U_{2}}=\dfrac{100-20}{150}\Rightarrow U_{2}=9{,}37.$
+	}
+\end{ex}
+
+%%----------Câu 28----------%%
+\begin{ex}
+	Đặt vào hai đầu cuộn sơ cấp của một máy biến áp lí tưởng (bỏ qua hao phí) một điện áp xoay chiều có giá trị hiệu dụng không đổi thì điện áp hiệu dụng giữa hai đầu cuộn thứ cấp để hở là 20 V. Ở cuộn thứ cấp, nếu tăng thêm 60 vòng thì điện áp hiệu dụng giữa hai đầu để hở của nó là 25 V, nếu giảm bớt 90 vòng thì điện áp đó là
+	\choice
+	{10 V}
+	{\True 12,5 V}
+	{17,5 V}
+	{15 V}
+	\loigiai{
+		$\begin{cases}\dfrac{U_{1}}{20}=\dfrac{N_{1}}{N_{2}} \\ \dfrac{U_{1}}{25}=\dfrac{N_{1}}{N_{2}+60}\end{cases}\Rightarrow\dfrac{25}{20}=\dfrac{N_{1}}{N_{2}+60}\Rightarrow N_{2}=240$\\
+		$\begin{cases}\dfrac{U_{1}}{20}=\dfrac{N_{1}}{N_{2}} \\ \dfrac{U_{1}}{x}=\dfrac{N_{1}}{150}\end{cases}\Rightarrow\dfrac{x}{20}=\dfrac{150}{240}\Rightarrow x=12{,}5\ V$
+	}
+\end{ex}
+
+%%----------Câu 29----------%%
+\begin{ex}
+	Đối với máy biến áp lý tưởng thì
+	\choiceTF
+	{\True từ thông qua mỗi vòng dây có giá trị tức thời bằng nhau.}
+	{\True ở hai đầu cuộn thứ cấp điện áp hiệu dụng tăng bao nhiều lần thì cường độ hiệu dụng qua cuộn này giảm bấy nhiêu lần.}
+	{\True tỷ số điện áp hiệu dụng ở hai đầu cuộn thứ cấp và cuộn sơ cấp tỷ lệ với tỷ số số vòng dây của hai cuộn.}
+	{\True dòng điện cảm ứng xoay chiều ở tải tiêu thụ biến thiên cùng tần số với dòng điện trong cuộn sơ cấp.}
+	\loigiai{
+		\begin{itemize}
+			\item[a)] Đối với máy biến áp lý tưởng thì từ thông qua mỗi vòng dây có giá trị tức thời bằng nhau.
+			\item[b)] Đối với máy biến áp lý tưởng thì ở hai đầu cuộn thứ cấp điện áp hiệu dụng tăng bao nhiều lần thì cường độ hiệu dụng qua cuộn này giảm bấy nhiêu lần.
+			\item[c)] Đối với máy biến áp lý tưởng thì tỷ số điện áp hiệu dụng ở hai đầu cuộn thứ cấp và cuộn sơ cấp tỷ lệ với tỷ số số vòng dây của hai cuộn.
+			\item[d)] Đối với máy biến áp lý tưởng thì dòng điện cảm ứng xoay chiều ở tải tiêu thụ biến thiên cùng tần số với dòng điện trong cuộn sơ cấp.
+		\end{itemize}
+	}
+\end{ex}
+
+%%----------Câu 30----------%%
 \begin{ex}
 	Một máy biến áp lí tưởng như hình vẽ dưới đây.
 \begin{center}\includegraphics[width=7.4cm]{images/cd10-04.png}\end{center}
@@ -438,7 +467,7 @@
 	}
 \end{ex}
 
-%%----------Câu 7----------%%
+%%----------Câu 31----------%%
 \begin{ex}
 	Một máy biến áp lí tưởng có cuộn sơ cấp gồm 100 vòng dây và cuộn thứ cấp gồm 150 vòng dây. Mắc hai đầu cuộn sơ cấp vào mạng điện xoay chiều $u=5\sqrt{2}\cos\left(\omega t\right) \left(V\right) .$ Phát biểu nào sau đây đúng hay sai về máy biến áp?
 	\choiceTF
@@ -456,7 +485,7 @@
 	}
 \end{ex}
 
-%%----------Câu 8----------%%
+%%----------Câu 32----------%%
 \begin{ex}
 	Một máy biến áp dùng để biến đổi điện áp xoay chiều có giá trị hiệu dụng từ 220 V về 110 V. Biết cuộn sơ cấp có số vòng 2000 vòng.
 	\choiceTF
@@ -474,9 +503,7 @@
 	}
 \end{ex}
 
-\subsection{Trắc nghiệm trả lời ngắn}
-
-%%----------Câu 1----------%%
+%%----------Câu 33----------%%
 \begin{bt}
 	Một máy biến áp lí tưởng có cuộn sơ cấp gồm 2400 vòng dây, cuộn thứ cấp gồm 800 vòng dây. Nối hai đầu cuộn sơ cấp với điện áp xoay chiều có giá trị hiệu dụng 210 V. Điện áp hai đầu cuộn thứ cấp khi máy biến áp hoạt động không tải bằng bao nhiêu vôn?
 	\shortans{70}
@@ -486,7 +513,7 @@
 	}
 \end{bt}
 
-%%----------Câu 2----------%%
+%%----------Câu 34----------%%
 \begin{bt}
 	Một máy biến thế dùng làm máy giảm thế (hạ thế) gồm hai cuộn dây 100 vòng và cuộn dây 500 vòng. Bỏ qua mọi hao phí của máy biến thế. Khi nối tắt hai đầu cuộn sơ cấp với hiệu điện thế $u=100\sqrt{2}\cos\left(100\pi t\right) \left(V\right)$ thì hiệu điện thế hiệu dụng ở hai đầu cuộn thứ cấp bằng bao nhiêu Vold?
 	\shortans{20}
@@ -496,7 +523,7 @@
 	}
 \end{bt}
 
-%%----------Câu 3----------%%
+%%----------Câu 35----------%%
 \begin{bt}
 	Một máy biến thế có cuộn sơ cấp 1000 vòng dây được mắc vào mạng điện xoay chiều có hiệu điện thế hiệu dụng 220 V. Khi đó hiệu điện thế hiệu dụng ở hai đầu cuộn thứ cấp đế hở là 484 V. Bỏ qua mọi hao phí của máy biến thế. Số vòng dây của cuộn thứ cấp?
 	\shortans{2200}
@@ -505,7 +532,7 @@
 	}
 \end{bt}
 
-%%----------Câu 4----------%%
+%%----------Câu 36----------%%
 \begin{bt}
 	Một máy biến áp lí tường có cuộn sơ cấp gồm 2400 vòng dây, cuộn thứ cấp gồm 800 vòng dây. Nối hai đầu cuộn sơ cấp với điện áp xoay chiều có giá trị hiệu dụng 210 V. Điện áp hiệu dụng giữa hai đầu cuộn thứ cấp khi biến áp hoạt động không tải là bao nhiêu?
 	\shortans{70}
@@ -514,7 +541,7 @@
 	}
 \end{bt}
 
-%%----------Câu 5----------%%
+%%----------Câu 37----------%%
 \begin{bt}
 	Một máy biến áp lí tưởng có cuộn sơ cấp gồm 100 vòng dây và cuộn thứ cấp gồm 150 vòng dây. Mắc hai đầu cuộn sơ cấp vào mạng điện xoay chiều có điện áp hiệu dụng 5 V. Nếu ở cuộn sơ cấp có 10 vòng dây bị quấn ngược thì điện áp hiệu dụng ở hai đầu cuộn thứ cấp khi để hở bằng bao nhiêu Vold? (Kết quả được làm tròn đến một chữ số sau dấu phẩy thập phân).
 	\shortans{9,4}
@@ -525,7 +552,7 @@
 	}
 \end{bt}
 
-%%----------Câu 6----------%%
+%%----------Câu 38----------%%
 \begin{bt}
 	Một máy biến áp có cuộn sơ cấp 1000 vòng dây được mắc vào mạng điện xoay chiều có điện áp hiệu dụng 220 V. Khi đó điện áp giữa hai đầu cuộn thứ cấp để hở là 484 V. Bỏ qua mọi hao phí của máy biến áp. Số vòng dây của cuộn thứ cấp là bao nhiêu?
 	\shortans{2200}
@@ -537,18 +564,7 @@
 	}
 \end{bt}
 
-%%----------Câu 7----------%%
-\begin{bt}
-	Một máy biến áp có lõi đối xứng gồm 4 nhánh nhưng chỉ có hai nhánh được quấn hai cuộn dây. Khi mắc một cuộn dây vào điện áp xoay chiều thì các đường sức từ do nó sinh ra không bị thoát ra ngoài và được chia đều cho các nhánh còn lại. Khi mắc cuộn 1 (có 1000 vòng) vào điện áp hiệu dụng 60 V thì ở cuộn 2 khi để hở có điện áp hiệu dụng là 40 V. Số vòng dây của cuộn 2 là bao nhiêu?
-	\shortans{2000}
-	\loigiai{
-		Nếu máy biến áp có n lõi thép và cuộn sơ cấp và thứ cấp được quấn 2 trong n lõi thì từ thông của cuộn sơ cấp là $\Phi$được chia đều cho $\left(n-1\right)$ lõi còn lại. Từ thông qua cuộn thứ cấp là $\dfrac{\Phi}{n-1}$ nên điện áp trên cuộn thứ cấp giảm $\left(n-1\right)$lần.\\
-		Ta có thể xem như điện áp trên cuộn sơ cấp chia đều cho $(n-1)$ nhánh và mỗi nhánh chỉ nhận được 1 phần $\dfrac{\dfrac{U_{1}}{n-1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}.$\\
-		$\dfrac{\dfrac{U_{1}}{n-1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\Rightarrow\dfrac{\dfrac{60}{4-1}}{40}=\dfrac{1000}{N_{2}}\Rightarrow N_{2}=2000\ vòng.$
-	}
-\end{bt}
-
-%%----------Câu 8----------%%
+%%----------Câu 39----------%%
 \begin{bt}
 	Đặt vào hai đầu cuộn sơ cấp của máy biến áp $M_{1}$ một điện áp xoay chiều có giá trị hiệu dụng 200 V. Khi nối hai đầu cuộn sơ cấp của máy biến áp $M_{2}$ vào hai đầu cuộn thứ cấp của $M_{1}$ thì điện áp hiệu dụng ở hai đầu cuộn thứ cấp của $M_{2}$ để hở bằng 12,5 V. Khi nối hai đầu cuộn thứ cấp của $M_{2}$ với hai đầu cuộn thứ cấp của $M_{1}$ thì điện áp hiệu dụng ở hai đầu cuộn sơ cấp của $M_{2}$ để hở bằng 50 V. Bỏ qua mọi hao phí. Tỉ số giữa số vòng dây cuộn sơ cấp và số vòng dây cuộn thứ cấp của máy biến áp $M_{1}$ bằng bao nhiêu?
 \begin{center}\includegraphics[width=6.7cm]{images/cd10-06.png}\end{center}
@@ -562,17 +578,7 @@
 	}
 \end{bt}
 
-%%----------Câu 9----------%%
-\begin{bt}
-	Một học sinh quấn một máy biển áp với dự định số vòng dây của cuộn sơ cấp gấp hai lần số vòng dây của cuộn thứ cấp. Do sơ suất nên cuộn thứ cấp bị thiếu một số vòng dây. Muốn xác định số vòng dây thiếu để quấn tiếp thêm vào cuộn thứ cấp cho đủ, học sinh này đặt vào hai đầu cuộn sơ cấp một điện áp xoay chiều có giá trị hiệu dụng không đổi, rồi dùng vôn kết xác định tỉ số điện áp ở cuộn thứ cấp để hở và cuộn sơ cấp. Lúc đầu tỉ số điện áp bằng 0,43. Sau khi quấn thêm vào cuộn thứ cấp 24 vòng dây thì tỉ số điện áp bằng 0,45. Bỏ qua mọi hao phí trong máy biến áp. Để được máy biến áp đúng như dự định, học sinh này phải tiếp tục quấn thêm vào cuộn thứ cấp bao nhiêu vòng?
-	\shortans{60}
-	\loigiai{
-		Gọi số vòng dây quấn thiếu là x $\begin{cases}\dfrac{U_{2}}{U_{1}}=\dfrac{N_{2}-x}{2N_{2}}=0{,}43 \\ \dfrac{U_{2}^{'}}{U_{1}}=\dfrac{N_{2}-x+24}{2N_{2}}=0{,}45\end{cases}\Rightarrow\begin{cases}N_{2}=600 \\ x=84\end{cases}$\\
-		Vậy số vòng cần quấn thêm là: 84 – 24 = 60 vòng.
-	}
-\end{bt}
-
-%%----------Câu 10----------%%
+%%----------Câu 40----------%%
 \begin{bt}
 	Đặt vào hai đầu cuộn sơ cấp của máy biến áp $M_{1}$ một điện áp xoay chiều có giá trị hiệu dụng 200 V. Khi nối hai đầu cuộn sơ cấp của máy biến áp $M_{2}$ vào hai đầu cuộn thứ cấp của $M_{1}$ thì điện áp hiệu dụng ở hai đầu cuộn thứ cấp của $M_{2}$ để hở bằng 12,5 V. Khi nối hai đầu của cuộn thứ cấp của $M_{2}$ với hai đầu cuộn thứ cấp của $M_{1}$ thì điện áp hiệu dụng ở hai đầu cuộn sơ cấp của $M_{2}$ để hở bằng 50 V. Bỏ qua mọi hao phí. $M_{1}$ có tỉ số giữa số vòng dây cuộn sơ cấp và số vòng cuộn thứ cấp là bao nhiêu?
 	\shortans{8}
@@ -585,11 +591,47 @@
 	}
 \end{bt}
 
-%%----------Câu 11----------%%
+%%----------Câu 41----------%%
 \begin{bt}
 	Một máy biến áp lí tường có cuộn sơ cấp gồm $N_{1}$ vòng dây, cuộn thứ cấp gồm 400 vòng dây. Nối hai đầu cuộn sơ cấp với điện áp xoay chiều có giá trị hiệu dụng 220 V. Điện áp hiệu dụng giữa hai đầu cuộn thứ cấp khi biến áp hoạt động không tải là 110. Số vòng dây của cuộn sơ cấp là bao nhiêu?
 	\shortans{800}
 	\loigiai{
 		Ta có $\dfrac{U_{2}}{U_{1}}=\dfrac{N_{2}}{N_{1}}\Leftrightarrow\dfrac{110}{220}=\dfrac{400}{N_{1}}\Rightarrow N_{1}=800\ vòng.$
+	}
+\end{bt}
+
+%%%%%%%%%%%%%%%% DẠNG 3 %%%%%%%%%%%%%%%%
+\begin{dang}{Máy biến áp quấn thiếu, quấn ngược vòng và lõi nhiều nhánh}
+\begin{itemize}
+\item Quấn ngược $n$ vòng ở một cuộn: số vòng hiệu dụng giảm $2n$ (các vòng quấn ngược triệt tiêu số vòng quấn đúng).
+\item Quấn thiếu: đo tỉ số $\dfrac{U_2}{U_1}$ để suy ra số vòng thực, rồi tính số vòng cần quấn thêm.
+\item Lõi có nhiều nhánh đối xứng: từ thông do một cuộn tạo ra chia đều cho các nhánh còn lại, nên $\dfrac{U_2}{U_1}=\dfrac{N_2}{N_1}\cdot k$ với $k$ là phần từ thông qua nhánh kia.
+\end{itemize}
+\end{dang}
+
+\begin{vidumau}
+\textbf{Bài mẫu.} Một máy biến áp dự định có $N_1=2N_2$ nhưng quấn ngược một số vòng ở cuộn thứ cấp. Đặt $U_1=200\,\text{V}$ thì đo được $U_2=80\,\text{V}$. Biết $N_2$ dự định là $100$ vòng, tìm số vòng quấn ngược.
+
+\textit{Lời giải.} $N_1=200$ vòng. Số vòng hiệu dụng thứ cấp: $N_2'=N_1\dfrac{U_2}{U_1}=200\cdot\dfrac{80}{200}=80$ vòng $=100-2n\Rightarrow n=10$ vòng.
+\end{vidumau}
+
+%%----------Câu 42----------%%
+\begin{bt}
+	Một máy biến áp có lõi đối xứng gồm 4 nhánh nhưng chỉ có hai nhánh được quấn hai cuộn dây. Khi mắc một cuộn dây vào điện áp xoay chiều thì các đường sức từ do nó sinh ra không bị thoát ra ngoài và được chia đều cho các nhánh còn lại. Khi mắc cuộn 1 (có 1000 vòng) vào điện áp hiệu dụng 60 V thì ở cuộn 2 khi để hở có điện áp hiệu dụng là 40 V. Số vòng dây của cuộn 2 là bao nhiêu?
+	\shortans{2000}
+	\loigiai{
+		Nếu máy biến áp có n lõi thép và cuộn sơ cấp và thứ cấp được quấn 2 trong n lõi thì từ thông của cuộn sơ cấp là $\Phi$được chia đều cho $\left(n-1\right)$ lõi còn lại. Từ thông qua cuộn thứ cấp là $\dfrac{\Phi}{n-1}$ nên điện áp trên cuộn thứ cấp giảm $\left(n-1\right)$lần.\\
+		Ta có thể xem như điện áp trên cuộn sơ cấp chia đều cho $(n-1)$ nhánh và mỗi nhánh chỉ nhận được 1 phần $\dfrac{\dfrac{U_{1}}{n-1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}.$\\
+		$\dfrac{\dfrac{U_{1}}{n-1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}\Rightarrow\dfrac{\dfrac{60}{4-1}}{40}=\dfrac{1000}{N_{2}}\Rightarrow N_{2}=2000\ vòng.$
+	}
+\end{bt}
+
+%%----------Câu 43----------%%
+\begin{bt}
+	Một học sinh quấn một máy biển áp với dự định số vòng dây của cuộn sơ cấp gấp hai lần số vòng dây của cuộn thứ cấp. Do sơ suất nên cuộn thứ cấp bị thiếu một số vòng dây. Muốn xác định số vòng dây thiếu để quấn tiếp thêm vào cuộn thứ cấp cho đủ, học sinh này đặt vào hai đầu cuộn sơ cấp một điện áp xoay chiều có giá trị hiệu dụng không đổi, rồi dùng vôn kết xác định tỉ số điện áp ở cuộn thứ cấp để hở và cuộn sơ cấp. Lúc đầu tỉ số điện áp bằng 0,43. Sau khi quấn thêm vào cuộn thứ cấp 24 vòng dây thì tỉ số điện áp bằng 0,45. Bỏ qua mọi hao phí trong máy biến áp. Để được máy biến áp đúng như dự định, học sinh này phải tiếp tục quấn thêm vào cuộn thứ cấp bao nhiêu vòng?
+	\shortans{60}
+	\loigiai{
+		Gọi số vòng dây quấn thiếu là x $\begin{cases}\dfrac{U_{2}}{U_{1}}=\dfrac{N_{2}-x}{2N_{2}}=0{,}43 \\ \dfrac{U_{2}^{'}}{U_{1}}=\dfrac{N_{2}-x+24}{2N_{2}}=0{,}45\end{cases}\Rightarrow\begin{cases}N_{2}=600 \\ x=84\end{cases}$\\
+		Vậy số vòng cần quấn thêm là: 84 – 24 = 60 vòng.
 	}
 \end{bt}

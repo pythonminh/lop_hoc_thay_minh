@@ -4,8 +4,23 @@
 % Bài: L12C3 Chủ đề 11. Đàn ghi-ta điện và sạc không dây
 % Số câu: 31
 % Nguồn: tài liệu Chủ đề 11 (Word) của thầy Minh
+% Chia dạng: mỗi dạng có phương pháp giải, bài mẫu và các câu (TN → Đ/S → TLN)
 
-\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+%%%%%%%%%%%%%%%% DẠNG 1 %%%%%%%%%%%%%%%%
+\begin{dang}{Nguyên tắc hoạt động của các thiết bị ứng dụng cảm ứng điện từ}
+\begin{itemize}
+\item \textbf{Đàn ghi-ta điện:} dây đàn thép bị từ hóa bởi nam châm của bộ cảm biến; dây dao động làm từ thông qua cuộn dây biến thiên, sinh suất điện động có cùng tần số với dây đàn, đưa ra bộ khuếch đại.
+\item \textbf{Bếp từ:} dòng điện xoay chiều tần số cao trong cuộn dây tạo từ trường biến thiên, sinh dòng Foucault làm nóng đáy nồi kim loại nhiễm từ; mặt bếp không tự nóng.
+\item \textbf{Sạc không dây:} hoạt động như máy biến áp, cuộn phát (đế sạc) và cuộn thu (điện thoại); hiệu suất giảm nhanh khi khoảng cách tăng hoặc lệch vị trí.
+\item Micro điện động, loa điện động, đầu đọc thẻ từ, NFC đều dựa trên cảm ứng điện từ.
+\end{itemize}
+\end{dang}
+
+\begin{vidumau}
+\textbf{Bài mẫu.} Vì sao đặt nồi nhôm hoặc nồi thủy tinh lên bếp từ thì bếp không đun nóng được?
+
+\textit{Lời giải.} Bếp từ đun nóng nhờ dòng Foucault (và từ trễ) trong đáy nồi \textbf{nhiễm từ}. Nồi thủy tinh không dẫn điện; nồi nhôm có điện trở suất nhỏ, không nhiễm từ nên nhiệt tỏa ra rất ít. Phải dùng nồi đáy nhiễm từ (gang, thép, inox nhiễm từ).
+\end{vidumau}
 
 %%----------Câu 1----------%%
 \begin{ex}
@@ -219,36 +234,6 @@
 
 %%----------Câu 17----------%%
 \begin{ex}
-	Một bếp từ có công suất $2000\,W$và hiệu suất $85\%$ được sử dụng để đun nồi có điện trở $0{,}1\,\Omega.$ Giả sử điện áp cung cấp cho cuộn dây từ là $220\,V.$ Cường độ dòng điện trong cuộn dây làm tròn đến hai chữ số sau dấu phẩy thập phân bằng
-	\choice
-	{$5{,}67\,A.$}
-	{\True $7{,}73\,A.$}
-	{$8{,}79\,A.$}
-	{$6{,}12\,A.$}
-	\loigiai{
-		$\text{P}_{\text{tt}}\text{= PΗ}=2000\cdot0{,}85=1700\,W.$\\
-		$\text{P}_{\text{tt}}=UI\Rightarrow I=\dfrac{\text{P}_{\text{tt}}}{\text{U}}=\dfrac{1700}{220}\approx7{,}73\,A.$
-	}
-\end{ex}
-
-%%----------Câu 18----------%%
-\begin{ex}
-	Một cuộn dây có $1000$ vòng được đặt trong máy phát điện công suất cao, nơi từ trường biến thiên với tốc độ biến đổi của từ thông là $\text{0{,}1 Wb/s.}$ Nếu cuộn dây có điện trở là $0{,}5\,\Omega$ thì cường độ dòng điện qua cuộn dây có độ lớn bằng
-	\choice
-	{$50\,A.$}
-	{\True $200\,A.$}
-	{$100\,A.$}
-	{$150\,A.$}
-	\loigiai{
-		Độ lớn suất điện động cảm ứng $\left| e_{c}\right| =N\left| \dfrac{\Delta\Phi}{\Delta t}\right| =1000\cdot0{,}1=100\,V.$\\
-		Cường độ dòng điện qua cuộn dây$I=\dfrac{\left| e_{c}\right| }{R}=\dfrac{100}{0{,}5}=200\,A.$
-	}
-\end{ex}
-
-\subsection{Trắc nghiệm đúng sai}
-
-%%----------Câu 1----------%%
-\begin{ex}
 	Sạc không dây hoạt động dựa trên hiện tượng cảm ứng điện từ như máy biến áp. Kết nối được thực hiện giữa hai cuộn cảm: dòng điện xoay chiều qua cuộn sơ cấp biến thiên sẽ sinh ra suất điện động cảm ứng trong cuộn thứ cấp để sạc pin điện thoại.
 \begin{center}\includegraphics[width=5.7cm]{images/cd11-04.png}\end{center}
 
@@ -266,7 +251,7 @@
 	}
 \end{ex}
 
-%%----------Câu 2----------%%
+%%----------Câu 18----------%%
 \begin{ex}
 	Hình dưới đây mô tả một cảm biến từ cho đàn guitar điện. Cảm biến này gồm có một cuộn cảm được quấn quanh 6 nam châm vĩnh cửu, mỗi nam châm dành cho một dây đàn. Dây đàn của guitar điện làm từ vật liệu ferromagnetic.
 \begin{center}\includegraphics[width=10.1cm]{images/cd11-05.png}\end{center}
@@ -286,7 +271,7 @@
 	}
 \end{ex}
 
-%%----------Câu 3----------%%
+%%----------Câu 19----------%%
 \begin{ex}
 	Nhận định nào sau đây là đúng hay sai về nguyên tắc hoạt động của guitar điện?
 	\choiceTF
@@ -304,7 +289,7 @@
 	}
 \end{ex}
 
-%%----------Câu 4----------%%
+%%----------Câu 20----------%%
 \begin{ex}
 	Nhận định nào sau đây là đúng hay sai về nguyên tắc hoạt động của bếp từ?
 	\choiceTF
@@ -322,7 +307,7 @@
 	}
 \end{ex}
 
-%%----------Câu 5----------%%
+%%----------Câu 21----------%%
 \begin{ex}
 	Nhận định nào sau đây là đúng hay sai về nguyên tắc hoạt động của sạc điện không dây?
 	\choiceTF
@@ -340,7 +325,7 @@
 	}
 \end{ex}
 
-%%----------Câu 6----------%%
+%%----------Câu 22----------%%
 \begin{ex}
 	Nhận định nào sau đây là đúng hay sai về nguyên tắc hoạt động của guitar điện?
 	\choiceTF
@@ -358,7 +343,7 @@
 	}
 \end{ex}
 
-%%----------Câu 7----------%%
+%%----------Câu 23----------%%
 \begin{ex}
 	Sạc điện không dây ngày càng được sử dụng rộng rãi để sạc điện thoại, đồng hồ thông minh, máy hút bụi,... Ở trên sạc có cuộn dây gồm 1100 vòng được nối với dòng điện xoay chiều có $u=220\sqrt{2}\cos\left(100\pi t\right) \,\left(V\right)$, đóng vai trò như cuộn sơ cấp. Phía sau của điện thoại có cuộn dây gồm 25 vòng được nối với pin, đóng vai trò như cuộn thứ cấp.
 	\choiceTF
@@ -376,9 +361,53 @@
 	}
 \end{ex}
 
-\subsection{Trắc nghiệm trả lời ngắn}
+%%%%%%%%%%%%%%%% DẠNG 2 %%%%%%%%%%%%%%%%
+\begin{dang}{Bài toán định lượng về thiết bị cảm ứng điện từ}
+\begin{itemize}
+\item Hiệu suất: $H=\dfrac{Q_{\text{có ích}}}{A}=\dfrac{mc\Delta t}{Pt}$; thời gian đun $t=\dfrac{mc\Delta t}{HP}$.
+\item Suất điện động tự cảm: $|e_{tc}|=L\dfrac{\Delta i}{\Delta t}$; suất điện động cảm ứng $|e_c|=N\dfrac{\Delta\Phi}{\Delta t}$.
+\item Sạc không dây như máy biến áp: $\dfrac{U_2}{U_1}=\dfrac{N_2}{N_1}$; dung lượng pin $Q$ (mAh), thời gian sạc $t=\dfrac{Q}{I}$ (chia thêm hiệu suất).
+\item Mạch $LC$: $f=\dfrac{1}{2\pi\sqrt{LC}}$.
+\end{itemize}
+\end{dang}
 
-%%----------Câu 1----------%%
+\begin{vidumau}
+\textbf{Bài mẫu.} Bếp từ công suất $2000\,\text{W}$, hiệu suất $85\%$, đun $2\,\text{kg}$ nước từ $25^\circ\text{C}$ đến $100^\circ\text{C}$ ($c=4200\,\text{J/(kg·K)}$). Tính thời gian đun.
+
+\textit{Lời giải.} $Q=mc\Delta t=2\cdot 4200\cdot 75=630\,000\,\text{J}$.
+
+$t=\dfrac{Q}{HP}=\dfrac{630\,000}{0{,}85\cdot 2000}\approx 371\,\text{s}\approx 6{,}2$ phút.
+\end{vidumau}
+
+%%----------Câu 24----------%%
+\begin{ex}
+	Một bếp từ có công suất $2000\,W$và hiệu suất $85\%$ được sử dụng để đun nồi có điện trở $0{,}1\,\Omega.$ Giả sử điện áp cung cấp cho cuộn dây từ là $220\,V.$ Cường độ dòng điện trong cuộn dây làm tròn đến hai chữ số sau dấu phẩy thập phân bằng
+	\choice
+	{$5{,}67\,A.$}
+	{\True $7{,}73\,A.$}
+	{$8{,}79\,A.$}
+	{$6{,}12\,A.$}
+	\loigiai{
+		$\text{P}_{\text{tt}}\text{= PΗ}=2000\cdot0{,}85=1700\,W.$\\
+		$\text{P}_{\text{tt}}=UI\Rightarrow I=\dfrac{\text{P}_{\text{tt}}}{\text{U}}=\dfrac{1700}{220}\approx7{,}73\,A.$
+	}
+\end{ex}
+
+%%----------Câu 25----------%%
+\begin{ex}
+	Một cuộn dây có $1000$ vòng được đặt trong máy phát điện công suất cao, nơi từ trường biến thiên với tốc độ biến đổi của từ thông là $\text{0{,}1 Wb/s.}$ Nếu cuộn dây có điện trở là $0{,}5\,\Omega$ thì cường độ dòng điện qua cuộn dây có độ lớn bằng
+	\choice
+	{$50\,A.$}
+	{\True $200\,A.$}
+	{$100\,A.$}
+	{$150\,A.$}
+	\loigiai{
+		Độ lớn suất điện động cảm ứng $\left| e_{c}\right| =N\left| \dfrac{\Delta\Phi}{\Delta t}\right| =1000\cdot0{,}1=100\,V.$\\
+		Cường độ dòng điện qua cuộn dây$I=\dfrac{\left| e_{c}\right| }{R}=\dfrac{100}{0{,}5}=200\,A.$
+	}
+\end{ex}
+
+%%----------Câu 26----------%%
 \begin{bt}
 	Một guitar điện có độ tự cảm của cuộn dây là $4\,mH.$ Nếu dòng điện qua cuộn dây thay đổi với tốc độ $0{,}5\text{ A/s}$ thì độ lớn của suất điện động tự cảm bằng bao nhiêu mV?
 	\shortans{2}
@@ -387,7 +416,7 @@
 	}
 \end{bt}
 
-%%----------Câu 2----------%%
+%%----------Câu 27----------%%
 \begin{bt}
 	Một loa bluetooth có cấu tạo gồm một cuộn cảm có độ tự cảm bằng $10\,mH$ và một tụ điện có điện dung bằng $2\,\mu F$ trong mạch LC của nó. Tần số góc của mạch LC này bằng bao nhiêu? (Kết quả được làm tròn đến hàng đơn vị).
 	\shortans{7071}
@@ -396,7 +425,7 @@
 	}
 \end{bt}
 
-%%----------Câu 3----------%%
+%%----------Câu 28----------%%
 \begin{bt}
 	Một bếp từ có công suất $1\,kW$được mắc vào điện áp xoay chiều có hiệu điện thế $U.$Nếu hiệu suất của bếp là $90\,\%,$ công suất thực tế sử dụng của bếp này là bao nhiêu W?
 	\shortans{900}
@@ -405,7 +434,7 @@
 	}
 \end{bt}
 
-%%----------Câu 4----------%%
+%%----------Câu 29----------%%
 \begin{bt}
 	Một cuộn dây trong sạc không dây có độ tự cảm $5\,mH$ và điện trở $R.$ Nếu dòng điện qua cuộn dây là $1\,A,$ năng lượng từ trường trong cuộn dây bằng bao nhiêu milijun $\left(mJ\right) ?$
 	\shortans{2,5}
@@ -414,7 +443,7 @@
 	}
 \end{bt}
 
-%%----------Câu 5----------%%
+%%----------Câu 30----------%%
 \begin{bt}
 	Một sạc không dây sử dụng công nghệ PD Quick Charge có cuộn dây sơ cấp với số vòng $N_{1}=300\ vòng$và cuộn dây thứ cấp với số vòng $N_{2}=150\ vòng.$ Điện áp đầu vào của cuộn dây sơ cấp là $U_{1}=20\ V.$ Điện áp đầu ra của cuộn dây thứ cấp bằng bao nhiêu V? Biết rằng công nghệ PD Quick Charge đảm bảo hiệu suất truyền tải là $95\,\%.$
 \begin{center}\includegraphics[width=3.9cm]{images/cd11-06.png}\end{center}
@@ -426,7 +455,7 @@
 	}
 \end{bt}
 
-%%----------Câu 6----------%%
+%%----------Câu 31----------%%
 \begin{bt}
 	Một pin sạc dự phòng của hãng PHANTOM có các thông số kỹ thuật như sau:
 \begin{center}\includegraphics[width=4.8cm]{images/cd11-07.png}\end{center}
