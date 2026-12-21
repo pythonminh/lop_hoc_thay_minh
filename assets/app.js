@@ -331,6 +331,7 @@
     card.prepend(top); card.classList.add("focus"); document.body.classList.add("focusOn");
   }
   function unfocusDraft(card) {
+    if (card.classList.contains("studio")) return;
     const top = card.querySelector(":scope > .qTop"); if (!top) return;
     top.replaceWith(...top.childNodes); card.classList.remove("focus"); document.body.classList.remove("focusOn");
     card.scrollIntoView({ block: "start" });
@@ -355,7 +356,7 @@
     const K = draftKey(card); let data = {}; try { data = JSON.parse(localStorage.getItem(K) || "{}"); } catch {}
     const box = document.createElement("div"); box.className = "draft";
     box.innerHTML = `<div class="dTabs"><button type="button" class="on" data-t="ve">🖊 Bảng vẽ</button><button type="button" data-t="note">📝 Ghi chú</button>
-        <span class="dTools"><i data-c="#1b2a3a" class="on" style="--c:#1b2a3a"></i><i data-c="#1f63b0" style="--c:#1f63b0"></i><i data-c="#c0392b" style="--c:#c0392b"></i><i data-c="#1f9a63" style="--c:#1f9a63"></i>
+        <span class="dTools"><i data-c="#1b2a3a" class="on" style="--c:#1b2a3a"></i><i data-c="#1f63b0" style="--c:#1f63b0"></i><i data-c="#c0392b" style="--c:#c0392b"></i><i data-c="#1f9a63" style="--c:#1f9a63"></i><i data-c="hl" class="hlPen" style="--c:#ffe45c" title="Bút tô sáng (dạ quang)"></i>
         <select data-a="w" title="Nét"><option value="2">Mảnh</option><option value="3.5" selected>Vừa</option><option value="7">Đậm</option></select>
         <button type="button" data-a="erase" title="Tẩy">🧽</button><button type="button" data-a="img" title="Chèn hình vào bảng vẽ (hoặc dán Ctrl+V, kéo thả)">🖼 Hình</button><button type="button" data-a="zout" title="Thu nhỏ">➖</button><button type="button" data-a="zreset" title="Về 100%" class="zPct">100%</button><button type="button" data-a="zin" title="Phóng to">➕</button><button type="button" data-a="pan" title="Di chuyển bản vẽ (kéo bằng 1 ngón/chuột)">✋</button><select data-a="bg" title="Nền giấy"><option value="">▦ Trắng</option><option value="li">Ô li</option><option value="ot">Ô tập (ô lớn)</option><option value="thua">Hàng kẻ thưa</option><option value="day">Hàng kẻ dày</option><option value="cham">Hàng chấm</option><option value="oxy">Trục Oxy + ô</option></select><button type="button" data-a="undo" title="Hoàn tác">↶</button><button type="button" data-a="clear" title="Xóa hết">🗑</button></span><span class="dWin"><button type="button" data-a="big" title="Phóng to / thu nhỏ">⛶</button><button type="button" data-a="close" title="Đóng">✕</button></span></div>
       <div class="dPane" data-p="ve"><canvas></canvas></div>
@@ -364,7 +365,7 @@
     const ref = card.querySelector(".solution") || null; card.insertBefore(box, ref);
     // điện thoại xoay ngang: câu hỏi bên trái, nháp bên phải (toàn màn hình)
     const LAND = matchMedia("(orientation: landscape) and (max-height: 560px)");
-    const split = () => { if (!box.isConnected) return LAND.removeEventListener("change", split); const on = LAND.matches || !matchMedia("(orientation: portrait) and (max-width: 820px)").matches; card.classList.toggle("split", on); document.body.classList.toggle("splitOn", on); requestAnimationFrame(() => fit()); };
+    const split = () => { if (!box.isConnected) return LAND.removeEventListener("change", split); if (card.classList.contains("studio")) { card.classList.remove("split"); document.body.classList.remove("splitOn"); return; } const on = LAND.matches || !matchMedia("(orientation: portrait) and (max-width: 820px)").matches; card.classList.toggle("split", on); document.body.classList.toggle("splitOn", on); requestAnimationFrame(() => fit()); };
     LAND.addEventListener("change", split); requestAnimationFrame(split);
     card._layout = () => { split(); focus(); };
     // điện thoại dọc: chỉ còn câu này — đề ở trên (cuộn được), vùng nháp rộng phía dưới
@@ -389,32 +390,37 @@
       else if (!inited && data.img) { const im = new Image(); im.onload = () => { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.globalCompositeOperation = "destination-over"; ctx2.drawImage(im, 0, 0); ctx2.restore(); }; im.src = data.img; }
       inited = true;
     };
-    requestAnimationFrame(fit);
+    requestAnimationFrame(fit); box._fit = fit;
     if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
     const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.clientWidth / r.width, y: (e.clientY - r.top) * cv.clientHeight / r.height, p: e.pressure > 0 && e.pointerType === "pen" ? e.pressure : .5 }; };
-    let mid = null, tool = null;
+    let mid = null, tool = null, penSeen = false, drawId = null; // chống chạm tay: đã dùng bút thì ngón tay/lòng bàn tay không vẽ
+    // bút tô sáng: màu vàng nhạt, chế độ "darken" nên tô chồng không bị đậm dần và không che chữ đã viết
+    const hl = () => !erase && color === "hl", comp = () => erase ? "destination-out" : hl() ? "darken" : "source-over", ink = () => hl() ? "#ffe866" : color;
     cv.onpointerdown = e => {
-      e.preventDefault(); fit(); cv.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      if (drawing && drawId !== null && e.pointerId !== drawId) return; // đang vẽ một nét thì bỏ qua chạm khác
+      fit(); cv.setPointerCapture(e.pointerId); drawId = e.pointerId;
       if (tool) { drawing = tool.down(pos(e)) ? "tool" : false; return; }
       drawing = true; last = pos(e); mid = last;
       if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height));
       // chấm một điểm ngay chỗ bấm
-      ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.fillStyle = color;
-      ctx2.beginPath(); ctx2.arc(last.x, last.y, (erase ? width * 5 : width) / 2, 0, Math.PI * 2); ctx2.fill();
+      ctx2.globalCompositeOperation = comp(); ctx2.fillStyle = ink();
+      ctx2.beginPath(); ctx2.arc(last.x, last.y, (erase ? width * 5 : hl() ? width * 5 : width) / 2, 0, Math.PI * 2); ctx2.fill();
     };
     cv.onpointermove = e => {
+      if (drawId !== null && e.pointerId !== drawId) return;
       if (drawing === "tool") return tool.move(pos(e), e);
       if (!drawing) return; const pts = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-      ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.strokeStyle = color;
+      ctx2.globalCompositeOperation = comp(); ctx2.strokeStyle = ink();
       for (const ev of pts) {
         const p = pos(ev), m = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 };
-        ctx2.lineWidth = erase ? width * 5 : width * (.6 + p.p * .8);
+        ctx2.lineWidth = erase || hl() ? width * 5 : width * (.6 + p.p * .8);
         ctx2.beginPath(); ctx2.moveTo(mid.x, mid.y); ctx2.quadraticCurveTo(last.x, last.y, m.x, m.y); ctx2.stroke();
         last = p; mid = m;
       }
     };
     ["touchstart", "touchmove"].forEach(t => cv.addEventListener(t, e => { if (e.touches.length === 1) e.preventDefault(); }, { passive: false }));
-    cv.onpointerup = cv.onpointercancel = () => { if (drawing === "tool") { drawing = false; return tool.up(); } if (drawing) { drawing = false; ctx2.beginPath(); ctx2.moveTo(mid.x, mid.y); ctx2.lineTo(last.x, last.y); ctx2.stroke(); save(); } };
+    cv.onpointerup = cv.onpointercancel = e => { if (drawId !== null && e.pointerId !== drawId) return; drawId = null; if (drawing === "tool") { drawing = false; return tool.up(); } if (drawing) { drawing = false; ctx2.beginPath(); ctx2.moveTo(mid.x, mid.y); ctx2.lineTo(last.x, last.y); ctx2.stroke(); save(); } };
     /* ===== phóng to / thu nhỏ / di chuyển bản vẽ ===== */
     const pane = vw.parentElement, pts = new Map(); let panMode = false, pan = null, gest = null;
     const clampV = () => { const W = pane.clientWidth, H = pane.clientHeight, s = ZV.s; ZV.x = s >= 1 ? Math.min(0, Math.max(W * (1 - s), ZV.x)) : Math.min(W * (1 - s), Math.max(0, ZV.x)); ZV.y = s >= 1 ? Math.min(0, Math.max(H * (1 - s), ZV.y)) : Math.min(H * (1 - s), Math.max(0, ZV.y)); };
@@ -426,7 +432,15 @@
     cv.addEventListener("wheel", e => { e.preventDefault(); const q = rel(e); zoomAt(q.x, q.y, ZV.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
     cv.addEventListener("contextmenu", e => e.preventDefault());
     cv.addEventListener("pointerdown", e => {
+      if (e.pointerType === "pen") penSeen = true;
+      const palm = penSeen && e.pointerType === "touch";
+      if (penSeen && e.pointerType === "pen") { // bút: chỉ vẽ, không tính vào cử chỉ 2 ngón
+        if (panMode || e.button === 1 || e.button === 2) { pan = { sx: e.clientX, sy: e.clientY, x: ZV.x, y: ZV.y }; cv.setPointerCapture(e.pointerId); e.stopImmediatePropagation(); e.preventDefault(); }
+        return;
+      }
+      if (palm && drawing) { e.stopImmediatePropagation(); e.preventDefault(); return; } // tay chạm khi bút đang viết
       pts.set(e.pointerId, rel(e));
+      if (palm && pts.size === 1 && !panMode) { e.stopImmediatePropagation(); e.preventDefault(); return; } // 1 ngón/lòng tay: không vẽ
       if (pts.size === 2) {
         if (drawing === true && undo.length) ctx2.putImageData(undo.pop(), 0, 0);
         if (drawing === "tool") try { tool.up(); } catch {}
@@ -681,7 +695,7 @@
     box.querySelector('[data-a="w"]').onchange = e => { width = +e.target.value; };
     // công cụ thêm: hình phẳng 2D, hình 3D, máy tính
     const pushUndo = () => { if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); };
-    const api = { box, cv, ctx: ctx2, color: () => color, width: () => width, save, pushUndo, isAdmin, setTool: t => { tool = t; erase = false; box.querySelector('[data-a="erase"]')?.classList.remove("on"); },
+    const api = { box, cv, ctx: ctx2, color: () => color === "hl" ? "#d9a400" : color, width: () => width, save, pushUndo, isAdmin, setTool: t => { tool = t; erase = false; box.querySelector('[data-a="erase"]')?.classList.remove("on"); },
       appendNote: t => { ta.value = (ta.value ? ta.value.replace(/\s*$/, "\n") : "") + t; save(); },
       stemText: () => (card.querySelector(".stem")?.innerText || "").trim(),
       ai: async parts => { await loadAdminJs(); return window.LHMAdmin.aiRaw(parts); },
@@ -1457,6 +1471,7 @@
   const fmtT = sec => String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
   function openRecorder(card) {
     if (REC) { toast("Đang ghi: bấm ⏹ Dừng ở góc trái phía dưới."); return; }
+    if (card) return openStudio(card);
     if (!window.MediaRecorder) { toast("Trình duyệt này chưa hỗ trợ ghi hình. Hãy dùng Chrome hoặc Edge."); return; }
     const canScreen = !!navigator.mediaDevices?.getDisplayMedia, canMic = !!navigator.mediaDevices?.getUserMedia, canCard = !!HTMLCanvasElement.prototype.captureStream;
     const d = document.createElement("dialog"); d.className = "examDlg";
@@ -1538,114 +1553,291 @@
     });
   }
   const BRAND = "Lớp Học Thầy Minh  ·  Zalo 0946 111 107";
-  async function startCardRec(o) {
-    const card = o.card;
-    try { await loadH2I(); } catch (e) { toast(e.message); return; }
-    card.dataset.rec = "1";
-    if (!card.querySelector(".draft")) toggleDraft(card); else card._layout?.();
-    await new Promise(r => setTimeout(r, 400));
-    const box = card.querySelector(".draft"), cv = box.querySelector("canvas");
-    const portrait = card.classList.contains("focus");
-    const scroller = () => card.querySelector(":scope > .qTop") || card;
-    // ảnh đề (mọi thứ trừ bảng nháp, lời giải)
-    let qImg = null, snapT = null, snapping = false, stemH = 0;
-    let qno = null, qnoT = "";
-    const snap = async () => {
-      if (snapping) return; snapping = true;
-      try {
-        const el = scroller(); inlineMjx(el);
-        const cw = el === card ? (card.querySelector(".qh")?.offsetWidth || el.clientWidth) : el.clientWidth;
-        // video không ghi số câu (để dùng lại ở đề khác): tạm đổi "Câu 41" thành "Câu" khi chụp
-        qno = el.querySelector(".qh .qno"); qnoT = qno?.textContent; if (qno) qno.textContent = "Câu";
-        const url = await htmlToImage.toPng(el, { width: cw, pixelRatio: 1.5, backgroundColor: "#fff", filter: n => !(n.classList && (["draft", "solution", "qa"].some(c => n.classList.contains(c)) || (n.tagName === "BUTTON" && n.closest(".qh")))),
-          height: el.scrollHeight, style: { display: "block", width: cw + "px", maxHeight: "none", overflow: "visible", position: "static", inset: "auto", height: el.scrollHeight + "px", padding: "8px" } });
-        if (qno) { qno.textContent = qnoT; qno = null; }
-        const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; }); qImg = im;
-        // chiều cao phần đề (trước các phương án) để ghim cố định khi phải cuộn
-        const st = el.querySelector(".stem");
-        stemH = st ? (st.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop + 14) * (im.width / cw) : 0;
-      } catch (e) { console.warn(e); } finally { snapping = false; if (qno) { qno.textContent = qnoT; qno = null; } }
-    };
-    await snap();
-    const reSnap = () => { clearTimeout(snapT); snapT = setTimeout(snap, 600); };
-    const W = portrait ? 720 : 1280, H = portrait ? 1280 : 720, out = document.createElement("canvas"); out.width = W; out.height = H;
-    const g = out.getContext("2d");
-    // bố cục video: cố gắng thấy TOÀN BỘ đề; đề quá dài (vd. Đ/S) thì giữ cỡ chữ và cuộn theo phần đề trên màn hình
-    const frame = () => {
-      g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
-      let qa = portrait ? { x: 0, y: 0, w: W, h: Math.round(H * .36) } : { x: 0, y: 0, w: Math.round(W * .44), h: H };
-      if (qImg && qImg.width) {
-        const iw = qImg.width, ih = qImg.height, kw = qa.w / iw;
-        if (portrait) qa.h = Math.round(Math.min(H * .55, Math.max(H * .25, ih * kw)));
-        const el = scroller(), kf = Math.min(kw, qa.h / ih);
-        if (ih * kw <= qa.h + 1 || kf >= kw * .72) {
-          // vừa khung (hoặc thu nhỏ chút vẫn đọc được): hiện trọn đề
-          const dw = iw * kf, dh = ih * kf; g.drawImage(qImg, qa.x + (qa.w - dw) / 2, qa.y + (qa.h - dh) / 2, dw, dh);
-        } else {
-          // đề dài: giữ cỡ chữ, cuộn theo vị trí cuộn của phần đề trên màn hình
-          const r = el.scrollHeight > el.clientHeight ? el.scrollTop / (el.scrollHeight - el.clientHeight) : 0;
-          // phần đề ngắn: ghim đề ở trên, chỉ các phương án cuộn bên dưới
-          const pin = stemH > 0 && stemH * kw <= qa.h * .55 ? stemH : 0, ph = pin * kw;
-          if (pin) { g.drawImage(qImg, 0, 0, iw, pin, qa.x, qa.y, qa.w, ph); g.fillStyle = "#d6e4f7"; g.fillRect(qa.x + 8, qa.y + ph + 1, qa.w - 16, 2); }
-          const ay = qa.y + ph + (pin ? 4 : 0), ah = qa.h - (ay - qa.y), visH = ah / kw, maxS = Math.max(0, ih - pin - visH);
-          const sy = pin + Math.min(maxS, r * maxS);
-          g.drawImage(qImg, 0, sy, iw, visH, qa.x, ay, qa.w, ah);
-          // thanh cuộn nhỏ báo còn nội dung
-          const bh = Math.max(30, ah * visH / (ih - pin)), by = ay + (ah - bh) * (maxS ? (sy - pin) / maxS : 0);
-          g.fillStyle = "#1f63b066"; g.fillRect(qa.x + qa.w - 7, by, 5, bh);
-        }
-      }
-      const da = portrait ? { x: 0, y: qa.h + 4, w: W, h: H - qa.h - 4 } : { x: qa.w + 4, y: 0, w: W - qa.w - 4, h: H };
-      g.fillStyle = "#c9dcf3"; portrait ? g.fillRect(0, qa.h, W, 4) : g.fillRect(qa.w, 0, 4, H);
-      g.fillStyle = "#fffef8"; g.fillRect(da.x, da.y, da.w, da.h);
-      if (cv.width && cv.height) {
-        const pane = cv.parentElement.parentElement, dp = cv.width / (cv.clientWidth || cv.width), kc = Math.min(da.w / (cv.width / dp), da.h / (cv.height / dp)) * 1, zv = box._zv ? box._zv() : { s: 1, x: 0, y: 0 };
-        const k = Math.min(da.w / cv.width, da.h / cv.height), kk = k * dp;
-        g.save(); g.beginPath(); g.rect(da.x, da.y, da.w, da.h); g.clip();
-        g.translate(da.x + (da.w - cv.width * k) / 2, da.y); g.scale(kk, kk);
-        drawPaper(g, pane.dataset.bg, pane.clientWidth, pane.clientHeight, zv.s, zv.x, zv.y, cv.clientWidth, cv.clientHeight);
-        g.translate(zv.x, zv.y); g.scale(zv.s, zv.s); g.drawImage(cv, 0, 0, cv.clientWidth, cv.clientHeight); g.restore();
-      }
-      // chữ chìm mờ giữa màn hình (chống lấy video)
-      g.save(); g.translate(W / 2, H / 2); g.rotate(-Math.PI / 12); g.globalAlpha = .14; g.fillStyle = "#16355b";
-      g.font = `700 ${portrait ? 30 : 28}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
-      g.fillText("Lớp Học Thầy Minh", 0, -18); g.fillText("Zalo 0946 111 107", 0, 18); g.restore();
-      // dải quảng bá cuối video
-      const bh = portrait ? 54 : 44, fs = portrait ? 26 : 22;
-      g.fillStyle = "#16355bee"; g.fillRect(0, H - bh, W, bh);
-      g.fillStyle = "#fff"; g.font = `700 ${fs}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
-      g.fillText(BRAND, W / 2, H - bh / 2); g.textAlign = "start";
-    };
-    frame();
-    const vt = out.captureStream(24).getVideoTracks()[0];
-    let mic = null;
-    if (o.mic) { try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { toast("Không mở được micro, chỉ quay hình."); } }
-    const stream = new MediaStream([vt, ...(mic ? mic.getAudioTracks() : [])]);
-    const mime = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(t => MediaRecorder.isTypeSupported(t)) || "";
-    let rec; try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 1.5e6 } : {}); } catch (e) { stream.getTracks().forEach(t => t.stop()); delete card.dataset.rec; toast("Không tạo được bộ ghi: " + e.message); return; }
-    const chunks = []; rec.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
-    let alive = true; const loop = () => { if (!alive) return; frame(); requestAnimationFrame(loop); }; loop();
-    const tick = setInterval(() => { if (alive && document.hidden) frame(); }, 250); // rAF dừng khi ẩn tab
-    const top = scroller(); top.addEventListener("click", reSnap, true);
-    const pill = document.createElement("div"); pill.className = "recPill";
-    pill.innerHTML = `<i class="recDot"></i><b>00:00</b><span>Đang ghi câu này</span><button type="button" class="btn sm">⏹ Dừng</button>`;
-    document.body.append(pill);
-    const t0 = Date.now(), clock = setInterval(() => { pill.querySelector("b").textContent = fmtT(Math.round((Date.now() - t0) / 1000)); }, 500);
-    const warn = e => { e.preventDefault(); e.returnValue = ""; };
-    window.addEventListener("beforeunload", warn);
-    const stop = () => { if (rec.state !== "inactive") rec.stop(); };
-    const watch = setInterval(() => { if (!card.isConnected || !card.querySelector(".draft")) { stop(); } }, 700);
-    rec.onstop = () => {
-      alive = false; clearInterval(tick); clearInterval(clock); clearInterval(watch); pill.remove(); top.removeEventListener("click", reSnap, true);
-      stream.getTracks().forEach(t => t.stop()); window.removeEventListener("beforeunload", warn); REC = null;
-      delete card.dataset.rec; card._layout?.();
-      if (!chunks.length) { toast("Bản ghi trống."); return; }
-      showRecResult(new Blob(chunks, { type: rec.mimeType || mime || "video/webm" }), true);
-    };
-    pill.querySelector("button").onclick = stop;
-    REC = { rec, stop }; rec.start(1000); toast("Bắt đầu ghi câu này. Viết trên bảng nháp, bấm ⏹ Dừng khi xong.");
+  // cắt bỏ vùng trắng bên phải ảnh chụp (giữ tối thiểu minW), để phần tràn của công thức không bị mất
+  function trimRight(im, minW) {
+    try {
+      const c = document.createElement("canvas"); c.width = im.width; c.height = im.height;
+      const g = c.getContext("2d"); g.drawImage(im, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height).data; let right = Math.min(minW, c.width);
+      for (let x = c.width - 1; x >= minW; x -= 2) { let ink = false;
+        for (let y = 0; y < c.height; y += 2) { const i = (y * c.width + x) * 4; if (d[i + 3] > 20 && (d[i] < 235 || d[i + 1] < 235 || d[i + 2] < 235)) { ink = true; break; } }
+        if (ink) { right = Math.min(c.width, x + 16); break; } }
+      const o = document.createElement("canvas"); o.width = right; o.height = c.height; o.getContext("2d").drawImage(c, 0, 0); return o;
+    } catch { return im; }
   }
-  function showRecResult(blob, hasV) {
+  /* ===== STUDIO "Ghi câu này" — studio bài giảng: thấy gì trên màn hình thì video ghi đúng như vậy =====
+     Sân khấu (khung đúng tỉ lệ video) gồm: dải thương hiệu · vùng ĐỀ BÀI · vùng BẢNG GIẢNG – DỰNG HÌNH (+ camera).
+     Mỗi khung hình (30 hình/giây) được ghép lại từ từng lớp: thương hiệu, đề (ảnh chụp sắc nét), nền giấy, nét bút,
+     thước thẳng/thước đo độ/hình chèn, thanh công cụ đang dùng, máy tính bỏ túi, camera — nên ghi được cả quá trình. */
+  const ARS = { auto: { t: "Theo màn hình", i: "▣" }, h: { t: "Ngang 16:9", i: "▭", w: 1920, h: 1080 }, v: { t: "Dọc 9:16", i: "▯", w: 1080, h: 1920 }, s: { t: "Vuông 1:1", i: "□", w: 1080, h: 1080 } };
+  const ST_BRAND = "Lớp học Thầy Minh Zalo 0946111107";
+  const stPref = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem("lhm-st-" + k)); localStorage.setItem("lhm-st-" + k, JSON.stringify(v)); } catch {} return null; };
+  const svgCache = new Map();
+  // SVG trên màn hình (thân thước, thước đo độ) → ảnh để vẽ vào video
+  const svgImg = svg => {
+    const key = svg.outerHTML; let im = svgCache.get(key); if (im) return im.complete && im.naturalWidth ? im : null;
+    if (svgCache.size > 40) svgCache.clear();
+    const c = svg.cloneNode(true); c.setAttribute("xmlns", "http://www.w3.org/2000/svg"); c.removeAttribute("style");
+    im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(c.outerHTML); svgCache.set(key, im); return null;
+  };
+  const cssT = (g, el, cs) => { const t = cs.transform; if (!t || t === "none") return; const [ox, oy] = cs.transformOrigin.split(" ").map(parseFloat); const m = new DOMMatrix(t); g.translate(ox, oy); g.transform(m.a, m.b, m.c, m.d, m.e, m.f); g.translate(-ox, -oy); };
+  // các lớp nằm trên bảng vẽ (cùng hệ toạ độ với nét bút): thước, thước đo độ, hình đang chèn
+  function drawOverlays(g, vw, cv) {
+    for (const el of vw.children) {
+      if (el === cv || el.hidden) continue; const cs = getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden") continue;
+      g.save(); g.translate(el.offsetLeft, el.offsetTop); cssT(g, el, cs);
+      if (el.classList.contains("dTool")) for (const s of el.querySelectorAll(":scope > svg")) { const im = svgImg(s), sc = getComputedStyle(s); if (im) g.drawImage(im, parseFloat(sc.left) || 0, parseFloat(sc.top) || 0, s.width.baseVal.value, s.height.baseVal.value); }
+      if (el.classList.contains("dImg")) { const rot = el.querySelector(".dImgRot"), src = el.querySelector(".dImgC"); if (rot) cssT(g, rot, getComputedStyle(rot)); if (src) try { g.drawImage(src, 0, 0, el.clientWidth, el.clientHeight); } catch {} }
+      g.restore();
+    }
+  }
+  let STUDIO = null;
+  async function startCardRec(o) { return openStudio(o.card, { mic: o.mic }); }
+  async function openStudio(card, o = {}) {
+    if (STUDIO || REC) { toast("Đang mở giao diện ghi hình."); return; }
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { toast("Trình duyệt này chưa ghi video được. Hãy cập nhật iOS/iPadOS hoặc dùng Chrome, Edge, Safari bản mới."); return; }
+    try { await loadH2I(); } catch (e) { toast(e.message); return; }
+    const openedDraft = !card.querySelector(".draft");
+    if (openedDraft) toggleDraft(card);
+    const box = card.querySelector(".draft"), cv = box.querySelector("canvas"), pane = cv.closest(".dPane"), vwEl = cv.parentElement;
+    box.querySelector('[data-t="ve"]')?.click();
+    if (box.classList.contains("big")) { box.classList.remove("big"); document.body.classList.remove("draftBig"); }
+    focusDraft(card, box); card.classList.remove("split"); document.body.classList.remove("splitOn");
+    const top = card.querySelector(":scope > .qTop");
+    card.classList.add("studio"); card.dataset.rec = "1"; document.body.classList.add("studioOn");
+    const S = STUDIO = { card, ar: stPref("ar") || "auto", q: stPref("q") || 1080, mic: o.mic ?? (stPref("mic") ?? true), cam: false, qz: stPref("qz") || 1, step: -1, state: "setup", lock: 0 };
+    let wentFull = false; try { if (!fsEl() && document.documentElement.requestFullscreen) { await document.documentElement.requestFullscreen({ navigationUI: "hide" }); wentFull = true; } } catch {}
+    // các phần cố định của sân khấu
+    const mk = (cls, html) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; card.append(d); return d; };
+    const brand = mk("stBrand", `<span><b>Lớp học Thầy Minh</b> <span>Zalo 0946111107</span></span><i class="stClock" hidden></i>`);
+    const labQ = mk("stLab stLabQ", "ĐỀ BÀI"), labD = mk("stLab stLabD", "BẢNG GIẢNG – DỰNG HÌNH");
+    const div = mk("stDiv", "<i></i>"); div.title = "Kéo để đổi kích thước vùng đề / vùng giảng";
+    const camV = document.createElement("video"); camV.className = "stCam"; camV.muted = true; camV.playsInline = true; camV.setAttribute("playsinline", ""); camV.hidden = true; card.append(camV);
+    // ---- camera: khung tròn, kéo để dời
+    let camS = null, camPos = stPref("campos") || { x: .97, y: .95 };
+    const placeCam = () => { const cr = card.getBoundingClientRect(), d = Math.round(Math.min(cr.width, cr.height) * .22); camV.style.width = camV.style.height = d + "px";
+      camV.style.left = Math.round((cr.width - d) * Math.min(1, Math.max(0, camPos.x))) + "px"; camV.style.top = Math.round((cr.height - d) * Math.min(1, Math.max(0, camPos.y))) + "px"; };
+    const dragOn = (el, mv, done) => el.addEventListener("pointerdown", e => { e.preventDefault(); el.setPointerCapture(e.pointerId); const st = mv(e, true);
+      const m = ev => mv(ev, false, st), u = () => { el.removeEventListener("pointermove", m); el.removeEventListener("pointerup", u); el.removeEventListener("pointercancel", u); done?.(); };
+      el.addEventListener("pointermove", m); el.addEventListener("pointerup", u); el.addEventListener("pointercancel", u); });
+    dragOn(camV, (e, first, st) => { const cr = card.getBoundingClientRect(), r = camV.getBoundingClientRect(); if (first) return { dx: e.clientX - r.left, dy: e.clientY - r.top };
+      camPos = { x: (e.clientX - st.dx - cr.left) / Math.max(1, cr.width - r.width), y: (e.clientY - st.dy - cr.top) / Math.max(1, cr.height - r.height) }; placeCam(); }, () => stPref("campos", camPos));
+    const setCam = async on => {
+      if (on && !camS) {
+        try { camS = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 640 } }, audio: false }); }
+        catch (e) { toast(e.name === "NotAllowedError" ? "Chưa cho phép dùng camera." : "Không mở được camera."); camS = null; }
+        if (camS) { camV.srcObject = camS; camV.play().catch(() => {}); }
+      }
+      if (!on && camS) { camS.getTracks().forEach(t => t.stop()); camS = null; camV.srcObject = null; }
+      S.cam = !!camS; camV.hidden = !S.cam; placeCam(); paintBar();
+    };
+    // ---- đường chia 2 vùng (kéo được)
+    const spKey = () => "sp-" + card.dataset.lay, spGet = () => stPref(spKey()) || (card.dataset.lay === "h" ? .4 : .42);
+    const placeDiv = () => { const cr = card.getBoundingClientRect(), r = top.getBoundingClientRect();
+      if (card.dataset.lay === "h") Object.assign(div.style, { left: (r.right - cr.left - 9) + "px", top: (r.top - cr.top) + "px", width: "18px", height: r.height + (cr.bottom - r.bottom) + "px" });
+      else Object.assign(div.style, { left: "0px", top: (r.bottom - cr.top - 9) + "px", width: cr.width + "px", height: "18px" }); };
+    dragOn(div, (e, first) => { if (first) { div.classList.add("on"); return {}; } const cr = card.getBoundingClientRect(), b = brand.getBoundingClientRect();
+      const sp = card.dataset.lay === "h" ? (e.clientX - cr.left) / cr.width : (e.clientY - b.bottom) / (cr.bottom - b.bottom);
+      card.style.setProperty("--sp", Math.min(.72, Math.max(.22, sp))); placeDiv(); }, () => { div.classList.remove("on"); stPref(spKey(), +card.style.getPropertyValue("--sp")); box._fit?.(); reSnap(); });
+    // ---- sân khấu: đúng tỉ lệ đã chọn, tận dụng tối đa màn hình; bố cục ngang (trái/phải) hay dọc (trên/dưới)
+    const aspect = () => S.lock || (S.ar === "auto" ? innerWidth / (visualViewport?.height || innerHeight) : ARS[S.ar].w / ARS[S.ar].h);
+    const size = () => {
+      if (STUDIO !== S) return;
+      const vw = innerWidth, vh = visualViewport?.height || innerHeight, a = aspect();
+      let w = vw, h = vw / a; if (h > vh) { h = vh; w = vh * a; }
+      w = Math.floor(w); h = Math.floor(h);
+      Object.assign(card.style, { left: Math.floor((vw - w) / 2) + "px", top: Math.floor((vh - h) / 2) + "px", width: w + "px", height: h + "px" });
+      card.dataset.lay = w / h >= 1.15 ? "h" : "v"; card.style.setProperty("--sp", spGet()); card.style.setProperty("--qz", S.qz);
+      const qb = Math.max(14, Math.min(24, Math.min(w, h) / (card.dataset.lay === "h" ? 34 : 28)));
+      card.style.setProperty("--qb", qb + "px"); card.style.setProperty("--bf", Math.max(11, Math.min(qb * 1.1, (w - 130) / 19)) + "px");
+      requestAnimationFrame(() => { box._fit?.(); placeCam(); placeDiv(); reSnap(); snapUi(); });
+    };
+    // ---- ảnh chụp sắc nét phần đề (chụp lại khi chọn đáp án, đổi cỡ chữ, chuyển ý, xoay máy)
+    let qImg = null, qPR = 2, snapT = null, snapping = false, again = false;
+    const outW = () => S.W || (ARS[S.ar].w || 1920) * S.q / 1080;
+    const snap = async () => {
+      if (snapping) { again = true; return; } snapping = true; let qno = null, qnoT = "", back = [];
+      try {
+        const el = top; inlineMjx(el);
+        const cw = el.clientWidth, cr = card.getBoundingClientRect(); if (!cw) return;
+        qPR = Math.min(3, Math.max(1.5, outW() / Math.max(cr.width, 1)));
+        qno = el.querySelector(".qh .qno"); qnoT = qno?.textContent; if (qno) qno.textContent = "Câu";
+        const imgs = [...el.querySelectorAll("img")]; imgs.forEach(m => { m.loading = "eager"; });
+        await Promise.all(imgs.map(m => m.complete && m.naturalWidth ? (m.decode ? m.decode().catch(() => {}) : 0) : new Promise(r => { m.addEventListener("load", r, { once: true }); m.addEventListener("error", r, { once: true }); setTimeout(r, 4000); })));
+        // hình SVG (bảng số liệu, TikZ) → PNG tạm thời: Safari/iPad mới chụp được
+        for (const m of imgs) { try { if (!m.naturalWidth || m.src.startsWith("data:image/png")) continue;
+          const kk = Math.min(3, 1600 / Math.max(m.naturalWidth, m.naturalHeight, 1)) || 1, c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(m.naturalWidth * kk)); c.height = Math.max(1, Math.round(m.naturalHeight * kk));
+          const gx = c.getContext("2d"); gx.fillStyle = "#fff"; gx.fillRect(0, 0, c.width, c.height); gx.drawImage(m, 0, 0, c.width, c.height);
+          const r = m.getBoundingClientRect(); back.push([m, m.src, m.style.width, m.style.height]); m.style.width = r.width + "px"; m.style.height = r.height + "px"; m.src = c.toDataURL("image/png");
+          if (m.decode) await m.decode().catch(() => {}); } catch {} }
+        const cs = getComputedStyle(el);
+        const opt = { width: cw + 240, height: el.scrollHeight, pixelRatio: qPR, backgroundColor: "#fff",
+          filter: n => !(n.classList && (["draft", "solution", "qa"].some(c => n.classList.contains(c)) || (n.tagName === "BUTTON" && n.closest(".qh")))),
+          style: { display: "block", width: cw + "px", height: el.scrollHeight + "px", maxHeight: "none", overflow: "visible", position: "static", inset: "auto", margin: "0", border: "0", padding: cs.padding, fontSize: cs.fontSize } };
+        if (imgs.length && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent)) { try { await htmlToImage.toPng(el, opt); } catch {} }
+        const url = await htmlToImage.toPng(el, opt);
+        const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; });
+        if (im.width) qImg = trimRight(im, Math.round(cw * qPR));
+      } catch (e) { console.warn(e); }
+      finally { for (const [m, src, w0, h0] of back) { m.src = src; m.style.width = w0; m.style.height = h0; } if (qno) qno.textContent = qnoT; snapping = false; if (again) { again = false; reSnap(); } }
+    };
+    const reSnap = () => { clearTimeout(snapT); snapT = setTimeout(snap, 250); };
+    // thanh công cụ dựng hình đang dùng + máy tính bỏ túi: chụp lại khi có thao tác
+    const UI = new Map(); let uiT = null;
+    const shot = async el => { if (!el?.isConnected || !el.offsetWidth) { UI.delete(el); return; }
+      try { const url = await htmlToImage.toPng(el, { width: el.offsetWidth, height: el.offsetHeight, style: { margin: "0" }, pixelRatio: Math.min(3, Math.max(1.5, outW() / card.getBoundingClientRect().width)), filter: n => !(n.classList && n.classList.contains("dMenu") && n.hidden) });
+        const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; }); if (im.width) UI.set(el, im); } catch {} };
+    const uiEls = () => [box.querySelector(".dTabs"), pane.querySelector(".dRail"), document.querySelector(".dCalc")].filter(Boolean);
+    const snapUi = () => { clearTimeout(uiT); uiT = setTimeout(() => { for (const k of UI.keys()) if (!k.isConnected) UI.delete(k); uiEls().forEach(shot); }, 120); };
+    const mo = new MutationObserver(ms => { let q = false, u = false; for (const m of ms) { const t = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (!t) continue; if (top.contains(t)) q = true; else u = true; } if (q) reSnap(); if (u) snapUi(); });
+    mo.observe(top, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true, characterData: true });
+    mo.observe(box.querySelector(".dTabs"), { subtree: true, attributes: true, attributeFilter: ["class", "value"], childList: true, characterData: true });
+    mo.observe(pane, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+    mo.observe(document.body, { childList: true });
+    const calcObs = new MutationObserver(snapUi); let calcEl = null;
+    const watchCalc = setInterval(() => { const c = document.querySelector(".dCalc"); if (c !== calcEl) { calcObs.disconnect(); calcEl = c; if (c) { calcObs.observe(c, { subtree: true, childList: true, characterData: true, attributes: true }); snapUi(); } } }, 400);
+    top.addEventListener("input", reSnap, true); box.addEventListener("change", snapUi, true);
+    // ---- trình bày lần lượt từng ý (Đ/S) / từng phương án
+    const items = () => [...top.querySelectorAll(".tf .tfrow, .opts .opt")];
+    const setStep = i => { const it = items(); S.step = i < 0 || i >= it.length ? -1 : i; it.forEach((x, j) => x.classList.toggle("hlStep", j === S.step)); card.classList.toggle("stepping", S.step >= 0);
+      if (S.step >= 0) it[S.step].scrollIntoView({ block: "nearest", behavior: "smooth" }); paintBar(); reSnap(); };
+    // ---- ghép 1 khung hình video từ các lớp
+    let out = null, g = null;
+    const R = (el, cr, k) => { const r = el.getBoundingClientRect(); return { x: (r.left - cr.left) * k, y: (r.top - cr.top) * k, w: r.width * k, h: r.height * k }; };
+    const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+    const fitText = (t, maxW, fs, wt) => { g.font = `${wt} ${fs}px ${FONT}`; while (g.measureText(t).width > maxW && fs > 8) { fs--; g.font = `${wt} ${fs}px ${FONT}`; } return fs; };
+    const label = (el, cr, k) => { const r = R(el, cr, k); g.fillStyle = "#eaf2fc"; g.fillRect(r.x, r.y, r.w, r.h); g.fillStyle = "#16355b"; g.textBaseline = "middle";
+      fitText(el.textContent, r.w - 20 * k, Math.round(r.h * .55), 800); g.fillText(el.textContent, r.x + 12 * k, r.y + r.h / 2); };
+    const frame = () => {
+      const W = out.width, H = out.height, cr = card.getBoundingClientRect(); if (!cr.width) return;
+      const k = W / cr.width; g.textAlign = "start";
+      g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+      // 1. đề bài
+      const tr = R(top, cr, k);
+      if (qImg && qImg.width) {
+        const kq = Math.min(k / qPR, tr.w / qImg.width), visH = tr.h / kq, maxS = Math.max(0, qImg.height - visH);
+        const sr = top.scrollHeight > top.clientHeight ? top.scrollTop / (top.scrollHeight - top.clientHeight) : 0, sy = Math.min(maxS, sr * maxS), hh = Math.min(visH, qImg.height - sy);
+        g.save(); g.beginPath(); g.rect(tr.x, tr.y, tr.w, tr.h); g.clip(); g.drawImage(qImg, 0, sy, qImg.width, hh, tr.x, tr.y, qImg.width * kq, hh * kq); g.restore();
+        if (maxS > 2) { const bh = Math.max(30, tr.h * visH / qImg.height), by = tr.y + (tr.h - bh) * (sy / maxS); g.fillStyle = "#1f63b055"; g.fillRect(tr.x + tr.w - 5 * k, by, 3 * k, bh); }
+      }
+      // 2. bảng giảng: nền giấy, nét bút, thước/thước đo độ/hình chèn, đúng vị trí và độ phóng như trên màn hình
+      const br = R(box, cr, k); g.fillStyle = "#fffef8"; g.fillRect(br.x, br.y, br.w, br.h);
+      if (cv.width && cv.height && !pane.hidden) {
+        const pr = R(pane, cr, k), zv = box._zv ? box._zv() : { s: 1, x: 0, y: 0 };
+        g.save(); g.beginPath(); g.rect(pr.x, pr.y, pr.w, pr.h); g.clip(); g.translate(pr.x, pr.y); g.scale(k, k);
+        drawPaper(g, pane.dataset.bg, pane.clientWidth, pane.clientHeight, zv.s, zv.x, zv.y, cv.clientWidth, cv.clientHeight);
+        g.translate(zv.x, zv.y); g.scale(zv.s, zv.s); g.drawImage(cv, 0, 0, cv.clientWidth, cv.clientHeight); drawOverlays(g, vwEl, cv); g.restore();
+        for (const a of pane.querySelectorAll(".dAng")) { if (a.hidden || !a.offsetWidth) continue; const r = R(a, cr, k); g.fillStyle = "#16355bdd"; g.fillRect(r.x, r.y, r.w, r.h); g.fillStyle = "#fff"; g.textBaseline = "middle"; fitText(a.textContent, r.w - 8 * k, Math.round(r.h * .6), 700); g.fillText(a.textContent, r.x + 4 * k, r.y + r.h / 2); }
+      } else if (!pane.hidden || box.querySelector('[data-p="note"]:not([hidden]) textarea')) {
+        const ta = box.querySelector('[data-p="note"]:not([hidden]) textarea'); if (ta) { const r = R(ta, cr, k); g.fillStyle = "#1b2a3a"; g.textBaseline = "top"; const fs = Math.round(18 * k); g.font = `${fs}px ${FONT}`; ta.value.split("\n").forEach((l, i) => g.fillText(l, r.x + 8 * k, r.y + 8 * k + i * fs * 1.35)); }
+      }
+      // 3. công cụ đang dùng (thanh công cụ, thanh dựng hình, máy tính bỏ túi)
+      for (const [el, im] of UI) { if (!el.isConnected || !el.offsetWidth) continue; const r = R(el, cr, k); if (r.x > W || r.y > H || r.x + r.w < 0 || r.y + r.h < 0) continue; g.drawImage(im, r.x, r.y, r.w, r.h); }
+      // 4. nhãn vùng + đường chia
+      label(labQ, cr, k); label(labD, cr, k);
+      g.fillStyle = "#9fc0e6"; if (card.dataset.lay === "h") g.fillRect(br.x - 2 * k, tr.y - (tr.y - R(labQ, cr, k).y), 2 * k, H); else g.fillRect(0, br.y - R(labD, cr, k).h - 2 * k, W, 2 * k);
+      // 5. camera (khung tròn, lật gương)
+      if (S.cam && camV.videoWidth && !camV.hidden) {
+        const c = R(camV, cr, k), vw2 = camV.videoWidth, vh2 = camV.videoHeight, sq = Math.min(vw2, vh2);
+        g.save(); g.beginPath(); g.arc(c.x + c.w / 2, c.y + c.h / 2, c.w / 2, 0, 7); g.closePath(); g.clip();
+        g.translate(c.x + c.w, c.y); g.scale(-1, 1); g.drawImage(camV, (vw2 - sq) / 2, (vh2 - sq) / 2, sq, sq, 0, 0, c.w, c.h); g.restore();
+        g.strokeStyle = "#fff"; g.lineWidth = 3 * k; g.beginPath(); g.arc(c.x + c.w / 2, c.y + c.h / 2, c.w / 2, 0, 7); g.stroke();
+      }
+      // 6. thương hiệu (duy nhất, luôn có trong mọi khung hình) + đồng hồ
+      const b = R(brand, cr, k), gr = g.createLinearGradient(0, b.y, 0, b.y + b.h); gr.addColorStop(0, "#1a3a66"); gr.addColorStop(1, "#0f2647");
+      g.fillStyle = gr; g.fillRect(b.x, b.y, b.w, b.h); g.fillStyle = "#f5b301"; g.fillRect(b.x, b.y + b.h - 3 * k, b.w, 3 * k);
+      const tm = fmtT(Math.round(elapsed() / 1000)); g.font = `700 ${Math.round(b.h * .32)}px ui-monospace, monospace`; const tw = g.measureText(tm).width + 16 * k;
+      const fs = fitText(ST_BRAND, b.w - 2 * tw - 16 * k, Math.round(b.h * .5), 800);
+      g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff"; g.font = `800 ${fs}px ${FONT}`; g.fillText(ST_BRAND, b.x + b.w / 2, b.y + b.h / 2);
+      g.textAlign = "right"; g.font = `700 ${Math.round(b.h * .32)}px ui-monospace, monospace`; g.fillStyle = "#cfe0f5"; g.fillText(tm, b.x + b.w - 12 * k, b.y + b.h / 2); g.textAlign = "start";
+    };
+    // ---- thanh điều khiển (nằm ngoài sân khấu, không vào video, tự thu gọn khi đang ghi)
+    const bar = document.createElement("div"); bar.className = "stBar"; document.body.append(bar);
+    let rec = null, chunks = [], micS = null, vt = null, alive = false, tPrev = 0, acc = 0, t0 = 0, clock = null, hideT = null;
+    const elapsed = () => acc + (rec && rec.state === "recording" ? Date.now() - t0 : 0);
+    function paintBar() {
+      if (STUDIO !== S) return;
+      const recOn = S.state !== "setup", paused = rec?.state === "paused", nIt = items().length;
+      bar.innerHTML = (recOn
+        ? `<span class="stTime"><i class="recDot${paused ? " p" : ""}"></i><b>${fmtT(Math.round(elapsed() / 1000))}</b>${paused ? "<small>Tạm dừng</small>" : ""}</span><button type="button" data-k="pause" class="stB">${paused ? "▶ Tiếp tục" : "⏸ Tạm dừng"}</button><button type="button" data-k="stop" class="stB red">⏹ Kết thúc</button>`
+        : `<span class="stSeg">${Object.entries(ARS).map(([id, a]) => `<button type="button" data-ar="${id}" class="${S.ar === id ? "on" : ""}" title="${a.t}"><i>${a.i}</i>${a.t}</button>`).join("")}</span><span class="stSeg">${[1080, 720].map(q => `<button type="button" data-q="${q}" class="${S.q === q ? "on" : ""}">${q}p</button>`).join("")}</span><button type="button" data-k="go" class="stB red">● Bắt đầu ghi</button>`)
+        + `<span class="stGrp"><button type="button" data-k="mic" class="stB ${S.mic ? "on" : ""}" ${recOn && !micS ? "disabled" : ""} title="Bật/tắt micro">${S.mic ? "🎙" : "🔇"}<small>Micro</small></button>`
+        + `<button type="button" data-k="cam" class="stB ${S.cam ? "on" : ""}" title="Bật/tắt camera (kéo khung tròn để dời chỗ)">📷<small>Camera</small></button>`
+        + `<button type="button" data-k="zout" class="stB" title="Chữ đề nhỏ lại">A−</button><button type="button" data-k="zin" class="stB" title="Chữ đề to lên">A+</button>`
+        + (nIt ? `<button type="button" data-k="prev" class="stB" title="Ý / phương án trước">◀</button><button type="button" data-k="next" class="stB" title="Trình bày lần lượt từng ý">${S.step < 0 ? "Từng ý" : (top.querySelector(".tf") ? String.fromCharCode(97 + S.step) : "ABCD"[S.step] || S.step + 1) + " / " + nIt} ▶</button>` : "")
+        + `</span><button type="button" data-k="exit" class="stB" title="Thoát, quay lại câu hỏi">✕ Thoát</button>`;
+    }
+    const wake = () => { bar.classList.remove("mini"); clearTimeout(hideT); if (S.state === "rec") hideT = setTimeout(() => bar.classList.add("mini"), 3500); };
+    bar.addEventListener("pointerdown", wake); bar.addEventListener("pointerenter", wake); bar.addEventListener("pointermove", () => { if (!bar.classList.contains("mini")) { clearTimeout(hideT); if (S.state === "rec") hideT = setTimeout(() => bar.classList.add("mini"), 3500); } });
+    bar.addEventListener("click", async e => {
+      const b = e.target.closest("button"); if (!b || b.disabled) return; wake();
+      if (b.dataset.ar) { S.ar = b.dataset.ar; stPref("ar", S.ar); size(); paintBar(); return; }
+      if (b.dataset.q) { S.q = +b.dataset.q; stPref("q", S.q); paintBar(); return; }
+      const kk = b.dataset.k;
+      if (kk === "go") return go();
+      if (kk === "stop") return finish();
+      if (kk === "pause" && rec) { if (rec.state === "recording") { rec.pause(); acc += Date.now() - t0; } else if (rec.state === "paused") { rec.resume(); t0 = Date.now(); } paintBar(); }
+      if (kk === "mic") { S.mic = !S.mic; if (S.state === "setup") stPref("mic", S.mic); micS?.getAudioTracks().forEach(t => t.enabled = S.mic); paintBar(); }
+      if (kk === "cam") await setCam(!S.cam);
+      if (kk === "zin" || kk === "zout") { S.qz = Math.round(Math.min(1.8, Math.max(.7, S.qz + (kk === "zin" ? .1 : -.1))) * 10) / 10; stPref("qz", S.qz); card.style.setProperty("--qz", S.qz); toast("Cỡ chữ đề: " + Math.round(S.qz * 100) + "%"); reSnap(); }
+      if (kk === "next") setStep(S.step + 1);
+      if (kk === "prev") setStep(S.step < 0 ? items().length - 1 : S.step - 1);
+      if (kk === "exit") { if (S.state === "rec" && !confirm("Đang ghi. Thoát sẽ BỎ bản ghi này?")) return; close(true); }
+    });
+    // ---- bắt đầu ghi: khoá tỉ lệ, đếm ngược 3-2-1
+    async function go() {
+      if (S.state !== "setup") return;
+      const cr = card.getBoundingClientRect(), a = cr.width / cr.height, def = ARS[S.ar], L = S.q === 720 ? 1280 : 1920, ev = n => Math.round(n / 2) * 2;
+      let W, H; if (def.w) { const f = S.q / 1080; W = ev(def.w * f); H = ev(def.h * f); } else if (a >= 1) { W = L; H = ev(L / a); } else { H = L; W = ev(L * a); }
+      S.W = W; S.H = H; S.lock = W / H; S.state = "count"; size(); bar.classList.add("busy"); paintBar();
+      if (S.mic) { try { micS = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); } catch (e) { toast(e.name === "NotAllowedError" ? "Chưa cho phép micro: video sẽ không có tiếng." : "Không mở được micro: video sẽ không có tiếng."); S.mic = false; } }
+      await new Promise(r => setTimeout(r, 300)); await snap(); uiEls().forEach(shot);
+      const cd = document.createElement("div"); cd.className = "stCount"; document.body.append(cd);
+      for (const n of [3, 2, 1]) { if (STUDIO !== S) { cd.remove(); return; } cd.textContent = n; await new Promise(r => setTimeout(r, 800)); }
+      cd.remove(); if (STUDIO !== S) return;
+      out = document.createElement("canvas"); out.width = W; out.height = H; g = out.getContext("2d"); frame();
+      vt = out.captureStream(30).getVideoTracks()[0];
+      const stream = new MediaStream([vt, ...(micS ? micS.getAudioTracks() : [])]);
+      const mime = ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4;codecs=avc1.4D0028,mp4a.40.2", "video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(t => MediaRecorder.isTypeSupported(t)) || "";
+      const bps = Math.round(Math.min(8e6, Math.max(2.5e6, W * H * 30 * .08)));
+      try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: bps, audioBitsPerSecond: 128000 } : { videoBitsPerSecond: bps }); }
+      catch { try { rec = new MediaRecorder(stream); } catch (e2) { toast("Không tạo được bộ ghi: " + e2.message); S.state = "setup"; S.lock = 0; S.W = 0; bar.classList.remove("busy"); size(); paintBar(); return; } }
+      chunks = []; rec.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
+      rec.onstop = () => { const blob = chunks.length ? new Blob(chunks, { type: rec.mimeType || mime || "video/webm" }) : null, keep = S.keep; close(false); if (!keep) return;
+        if (!blob) { toast("Bản ghi trống."); return; } showRecResult(blob, true, { again: () => card.isConnected && openStudio(card), info: `${W}×${H} · ${ARS[S.ar].t}` }); };
+      alive = true; const loop = ts => { if (!alive) return; if (ts - tPrev > 30) { tPrev = ts; try { frame(); } catch (e) { console.warn(e); } } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+      S.tick = setInterval(() => { if (alive && document.hidden) frame(); }, 200);
+      S.state = "rec"; acc = 0; t0 = Date.now(); rec.start(1000); bar.classList.remove("busy"); brand.querySelector(".stClock").hidden = false;
+      clock = setInterval(() => { const t = fmtT(Math.round(elapsed() / 1000)), b = bar.querySelector(".stTime b"); if (b) b.textContent = t; brand.querySelector(".stClock").textContent = t; }, 500);
+      REC = { rec, stop: finish }; paintBar(); wake(); toast("Đang ghi. Thanh điều khiển tự thu gọn, chạm vào để mở lại.");
+    }
+    function finish() { if (rec && rec.state !== "inactive") { S.keep = true; try { frame(); } catch {} rec.stop(); } else close(false); }
+    // ---- rời studio, trả trang về như cũ
+    function close(discard) {
+      if (STUDIO !== S) return; STUDIO = null;
+      if (discard && rec && rec.state !== "inactive") { S.keep = false; rec.onstop = null; try { rec.stop(); } catch {} }
+      alive = false; clearInterval(S.tick); clearInterval(clock); clearInterval(watchCalc); clearTimeout(hideT); clearTimeout(snapT); clearTimeout(uiT); mo.disconnect(); calcObs.disconnect();
+      top.removeEventListener("input", reSnap, true); box.removeEventListener("change", snapUi, true);
+      vt?.stop(); micS?.getTracks().forEach(t => t.stop()); camS?.getTracks().forEach(t => t.stop());
+      [camV, brand, labQ, labD, div].forEach(x => x.remove()); bar.remove(); document.querySelector(".stCount")?.remove();
+      removeEventListener("resize", size); removeEventListener("orientationchange", onRot); visualViewport?.removeEventListener("resize", size); removeEventListener("beforeunload", warn);
+      clearInterval(watch); REC = null;
+      items().forEach(x => x.classList.remove("hlStep")); card.classList.remove("studio", "stepping");
+      ["left", "top", "width", "height", "--qz", "--qb", "--sp", "--bf"].forEach(p => card.style.removeProperty(p));
+      delete card.dataset.lay; delete card.dataset.rec; document.body.classList.remove("studioOn");
+      if (wentFull && fsEl()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch {} }
+      if (openedDraft && card.querySelector(".draft")) toggleDraft(card); else { unfocusDraft(card); card._layout?.(); }
+    }
+    const warn = e => { if (S.state === "rec") { e.preventDefault(); e.returnValue = ""; } };
+    addEventListener("beforeunload", warn);
+    const watch = setInterval(() => { if (!card.isConnected || !card.querySelector(".draft")) { if (S.state === "rec") { toast("Câu hỏi đã đóng nên dừng ghi."); finish(); } else close(false); } }, 700);
+    const onRot = () => { setTimeout(size, 300); if (S.state !== "setup") toast("Video vẫn giữ đúng tỉ lệ đã chọn khi xoay máy."); };
+    addEventListener("resize", size); addEventListener("orientationchange", onRot); visualViewport?.addEventListener("resize", size);
+    S.close = close; size(); paintBar(); wake();
+    toast("Xem trước bố cục, chọn tỉ lệ video rồi bấm ● Bắt đầu ghi.");
+  }
+  function showRecResult(blob, hasV, ex = {}) {
     const url = URL.createObjectURL(blob), ext = /mp4/.test(blob.type) ? (hasV ? "mp4" : "m4a") : /ogg/.test(blob.type) ? "ogg" : "webm";
     const now = new Date(), pad = n => String(n).padStart(2, "0");
     const base = `${hasV ? "Lớp Học Thầy Minh" : "Ghi âm"} ${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()} ${pad(now.getHours())}h${pad(now.getMinutes())}`;
@@ -1654,12 +1846,13 @@
     d.innerHTML = `<form method="dialog"><h3>✅ Đã ghi xong</h3>
       ${hasV ? `<video controls playsinline src="${url}" class="recPrev"></video>` : `<audio controls src="${url}" style="width:100%"></audio>`}
       <label class="recName">Tên file <span class="row"><input type="text" value="${esc(base)}" maxlength="120" spellcheck="false"><b>.${ext}</b></span></label>
-      <p class="muted sm">${(blob.size / 1048576).toFixed(1)} MB. File chưa được lưu: bấm <b>Tải về</b> hoặc <b>Chia sẻ</b>.</p>
-      <div class="row end wrap"><button value="cancel" class="btn">Bỏ bản ghi</button>
+      <p class="muted sm">${ex.info ? esc(ex.info) + " · " : ""}${ext.toUpperCase()} · ${(blob.size / 1048576).toFixed(1)} MB. File chưa được lưu: bấm <b>Tải về</b> hoặc <b>Chia sẻ</b>.</p>
+      <div class="row end wrap"><button value="cancel" class="btn">Bỏ bản ghi</button>${ex.again ? '<button type="button" class="btn" data-s="again">🔁 Ghi lại</button>' : ""}
         <button type="button" class="btn" data-s="share">📤 Chia sẻ (Zalo…)</button>
         <a class="btn primary" href="${url}">⬇ Tải về</a></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => { setTimeout(() => URL.revokeObjectURL(url), 60e3); d.remove(); });
     const inp = d.querySelector(".recName input");
+    d.querySelector('[data-s="again"]')?.addEventListener("click", () => { if (!confirm("Bỏ bản ghi này và ghi lại?")) return; d.close(); ex.again(); });
     // tên file: giữ chữ có dấu, bỏ kí tự cấm trong tên file
     const fname = () => (inp.value.replace(/[\\/:*?"<>|#%&{}$!'@+`=\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim() || base) + "." + ext;
     const a = d.querySelector("a");
@@ -1681,7 +1874,7 @@
       }
     };
   }
-  document.addEventListener("click", e => { const q = e.target.closest?.(".recQ"); if (q) { e.preventDefault(); openRecorder(q.closest(".q")); return; } if (e.target.closest?.("[data-rec]")) openRecorder(); });
+  document.addEventListener("click", e => { const q = e.target.closest?.(".recQ"); if (q) { e.preventDefault(); openRecorder(q.closest(".q")); return; } if (e.target.closest?.("button[data-rec]")) openRecorder(); });
 
   function examDialog(f, doc, assign) {
     const d = document.createElement("dialog"); d.className = "examDlg";
