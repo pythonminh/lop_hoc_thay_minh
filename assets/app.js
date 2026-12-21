@@ -655,7 +655,7 @@
     const tools = doc.qs.length ? `<div class="tools">
         <div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div>
         <div class="pbar"><span id="pbarFill"></span></div>
-        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
+        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const DB = /\\dangbt\s*\{([^{}]*)\}/g;
     const DENV = /\\begin\{dang\}[ \t]*\n?[ \t]*(?:\{([^{}]*)\}|([^\n\\$%{}]{2,90}?)[ \t]*\n)/g;
@@ -1070,6 +1070,37 @@
       paint();
     }
     syncMarks();
+    // Tổng kết: thống kê theo phần, mức độ, dạng; làm lại câu sai; xem câu cần ôn
+    const verdict = (q, v) => {
+      if (v == null) return null;
+      if (q.type === "TN") return q.answer == null ? "na" : +v === q.answer;
+      if (q.type === "DS") return !q.answer || q.answer.length !== 4 ? "na" : v.filter((x, i) => (x === "1") === q.answer[i]).length === 4;
+      if (q.type === "TLN") { const ok = tlnOk(v, q.answer); return ok == null ? "na" : !!ok; }
+      return null;
+    };
+    const summary = $("#summaryBtn");
+    if (summary) summary.onclick = () => {
+      const ans = store.get(KEY, {}), qs = doc.qs.filter(q => q.type !== "TL");
+      const rows = qs.map(q => ({ q, r: verdict(q, ans[q.no]) }));
+      const cnt = a => ({ n: a.length, done: a.filter(x => x.r !== null).length, ok: a.filter(x => x.r === true).length, bad: a.filter(x => x.r === false).length });
+      const T = cnt(rows), rem = T.n - T.done, wrong = rows.filter(x => x.r === false), marked = marks.size;
+      const tbl = (head, groups) => `<table class="sumT"><tr><th>${head}</th><th>Đã làm</th><th>Đúng</th><th>Cần ôn</th></tr>${groups.map(([name, a]) => { const c = cnt(a); return `<tr><td>${name}</td><td>${c.done}/${c.n}</td><td>${c.ok}</td><td>${c.bad}</td></tr>`; }).join("")}</table>`;
+      const types = [...new Set(qs.map(q => q.type))], lvs = ["NB", "TH", "VD", "VDC"].filter(l => qs.some(q => q.level === l));
+      const dangs = [...new Set(qs.map(q => q.dang || "").filter(Boolean))];
+      const d = document.createElement("dialog"); d.className = "examDlg sumDlg";
+      d.innerHTML = `<form method="dialog"><h3>📊 Tổng kết luyện tập</h3>
+        <p class="sumLine">${T.done === 0 ? "Em chưa kiểm tra câu nào." : `Em đã làm <b>${T.done}/${T.n}</b> câu, đúng <b>${T.ok}</b>, cần ôn <b>${T.bad}</b>${rem ? `, còn <b>${rem}</b> câu chưa làm` : ""}.`}</p>
+        <div class="sumCards"><div><b>${T.done}/${T.n}</b><span>Đã làm</span></div><div class="g"><b>${T.ok}</b><span>Đúng</span></div><div class="r"><b>${T.bad}</b><span>Cần làm lại</span></div><div><b>${rem}</b><span>Chưa làm</span></div></div>
+        <h4>Theo loại câu</h4>${tbl("Loại câu", types.map(t => [TYPE_NAME[t], rows.filter(x => x.q.type === t)]))}
+        ${lvs.length ? `<h4>Theo mức độ</h4>${tbl("Mức độ", lvs.map(l => [LEVEL_NAME[l], rows.filter(x => x.q.level === l)]))}` : ""}
+        ${dangs.length >= 2 ? `<h4>Theo dạng</h4>${tbl("Dạng", dangs.map(g => [esc(g), rows.filter(x => x.q.dang === g)]))}` : ""}
+        <p class="muted sm">Đ/S chỉ tính đúng khi đúng đủ 4 ý. Tiến độ lưu trên trình duyệt này; mở lại bài sẽ làm tiếp được.</p>
+        <div class="row end wrap"><button value="cancel" class="btn">Đóng</button><button type="button" class="btn" id="sumMark" ${marked ? "" : "disabled"}>🔖 Xem câu cần ôn (${marked})</button><button type="button" class="btn" id="sumRedo" ${wrong.length ? "" : "disabled"}>↻ Làm lại câu sai (${wrong.length})</button><button type="button" class="btn" id="sumClear" ${T.done ? "" : "disabled"}>🗑 Xóa tiến độ</button></div></form>`;
+      document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+      d.querySelector("#sumMark").onclick = () => { d.close(); view().querySelector('.filters .chip[data-t="mark"]')?.click(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      d.querySelector("#sumRedo").onclick = () => { const cur = store.get(KEY, {}); wrong.forEach(x => delete cur[x.q.no]); store.set(KEY, cur); d.close(); toast("Đã mở lại " + wrong.length + " câu sai để làm lại."); route(); };
+      d.querySelector("#sumClear").onclick = () => { if (confirm("Xóa toàn bộ tiến độ luyện tập của đề này?")) { store.del(KEY); store.del("lhm-mix-" + f.id); d.close(); route(); } };
+    };
     const reset = $("#resetPractice");
     if (reset) reset.onclick = () => { if (confirm("Làm lại bài: xóa các câu đã kiểm tra để làm lại từ đầu (đề sẽ được xáo lại)?")) { store.del(KEY); store.del("lhm-mix-" + f.id); route(); } };
     updateProgress();
