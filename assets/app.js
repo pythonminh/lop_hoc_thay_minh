@@ -1289,18 +1289,22 @@
     const scroller = () => card.querySelector(":scope > .qTop") || card;
     // ảnh đề (mọi thứ trừ bảng nháp, lời giải)
     let qImg = null, snapT = null, snapping = false, stemH = 0;
+    let qno = null, qnoT = "";
     const snap = async () => {
       if (snapping) return; snapping = true;
       try {
         const el = scroller(); inlineMjx(el);
         const cw = el === card ? (card.querySelector(".qh")?.offsetWidth || el.clientWidth) : el.clientWidth;
+        // video không ghi số câu (để dùng lại ở đề khác): tạm đổi "Câu 41" thành "Câu" khi chụp
+        qno = el.querySelector(".qh .qno"); qnoT = qno?.textContent; if (qno) qno.textContent = "Câu";
         const url = await htmlToImage.toPng(el, { width: cw, pixelRatio: 1.5, backgroundColor: "#fff", filter: n => !(n.classList && (["draft", "solution", "qa"].some(c => n.classList.contains(c)) || (n.tagName === "BUTTON" && n.closest(".qh")))),
           height: el.scrollHeight, style: { display: "block", width: cw + "px", maxHeight: "none", overflow: "visible", position: "static", inset: "auto", height: el.scrollHeight + "px", padding: "8px" } });
+        if (qno) { qno.textContent = qnoT; qno = null; }
         const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; }); qImg = im;
         // chiều cao phần đề (trước các phương án) để ghim cố định khi phải cuộn
         const st = el.querySelector(".stem");
         stemH = st ? (st.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop + 14) * (im.width / cw) : 0;
-      } catch (e) { console.warn(e); } finally { snapping = false; }
+      } catch (e) { console.warn(e); } finally { snapping = false; if (qno) { qno.textContent = qnoT; qno = null; } }
     };
     await snap();
     const reSnap = () => { clearTimeout(snapT); snapT = setTimeout(snap, 600); };
