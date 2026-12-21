@@ -39,19 +39,20 @@
     const peek = () => s[i], ws = () => { while (/\s/.test(s[i] || "")) i++; };
     const FN = ["sqrt", "cbrt", "abs", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "exp"], CONST = ["pi", "e", "ans", "g", "x"];
     function expr() { let v = term(); for (;;) { ws(); const c = peek(); if (c === "+" || c === "-") { i++; v = { t: "bin", op: c, a: v, b: term() }; } else return v; } }
-    function term() { let v = signed(); for (;;) { ws(); const c = peek(); if (c === "*" || c === "/") { i++; v = { t: "bin", op: c, a: v, b: signed() }; } else if (c && /[a-zA-Z(\d.]/.test(c)) v = { t: "bin", op: "imp", a: v, b: signed() }; else return v; } }
+    function term() { let v = signed(); for (;;) { ws(); const c = peek(); if (c === "*" || c === "/") { i++; v = { t: "bin", op: c, a: v, b: signed() }; } else if (c && /[a-zA-Z(\d.\u2038√∛]/.test(c)) v = { t: "bin", op: "imp", a: v, b: signed() }; else return v; } }
     function signed() { ws(); if (peek() === "-") { i++; return { t: "neg", a: signed() }; } if (peek() === "+") { i++; return signed(); } return power(); }
     function power() { let v = postfix(); ws(); if (peek() === "^") { i++; v = { t: "pow", a: v, b: signed() }; } return v; }
     function postfix() { let v = atom(); for (;;) { ws(); if (peek() === "!") { i++; v = { t: "fact", a: v }; } else if (peek() === "E") { i++; v = { t: "sci", a: v, b: signed() }; } else return v; } }
     function atom() {
       ws(); const c = peek();
-      if (c === "(") { i++; const v = expr(); ws(); if (peek() === ")") i++; return { t: "par", a: v }; } // cho phép thiếu ")" ở cuối
+      if (c === "\u2038") { i++; return { t: "cur" }; } // con trỏ (chỉ dùng để hiển thị)
+      if (c === "(") { i++; ws(); if (peek() === ")" || i >= s.length) { if (peek() === ")") i++; return { t: "par", a: { t: "hole" } }; } const v = expr(); ws(); if (peek() === ")") i++; return { t: "par", a: v }; } // cho phép thiếu ")" ở cuối
       if (c && /[\d.]/.test(c)) { const m = /^\d*\.?\d*/.exec(s.slice(i))[0]; if (m === "." ) throw Error("Số không hợp lệ"); i += m.length; return { t: "num", v: parseFloat(m), s: m }; }
       if (c && /[a-zA-Z]/.test(c)) {
         let m = /^[a-zA-Z]+/.exec(s.slice(i))[0];
         if (!FN.includes(m.toLowerCase()) && !CONST.includes(m.toLowerCase()) && m[0] === "x") m = "x"; // "xsin" -> x · sin
         const k = m.toLowerCase(); i += m.length;
-        if (FN.includes(k)) { ws(); let arg; if (peek() === "(") { i++; arg = expr(); ws(); if (peek() === ")") i++; } else arg = power(); return { t: "fn", f: k, a: arg }; }
+        if (FN.includes(k)) { ws(); let arg; if (peek() === "(") { i++; ws(); if (peek() === ")" || i >= s.length) { arg = { t: "hole" }; if (peek() === ")") i++; } else { arg = expr(); ws(); if (peek() === ")") i++; } } else arg = power(); return { t: "fn", f: k, a: arg }; }
         if (CONST.includes(k)) return { t: "c", k };
         throw Error("Không hiểu: " + m);
       }
@@ -72,17 +73,20 @@
       case "bin": { const a = val(n.a, env), b = val(n.b, env); return n.op === "+" ? a + b : n.op === "-" ? a - b : n.op === "/" ? a / b : a * b; }
     }
   }
+  const CURT = "{\\color{#c62828}{|}}";
   function tex(n) {
     const strip = x => x.t === "par" ? x.a : x;
+    const endC = x => x.t === "cur" || (x.t === "bin" && x.op === "imp" && endC(x.b)), begC = x => x.t === "cur" || (x.t === "bin" && x.op === "imp" && begC(x.a));
+    const grp = x => x.t === "cur" ? CURT + "\\square" : tex(x); // ô trống đang có con trỏ
     switch (n.t) {
       case "num": return n.s.replace(".", "{,}"); case "c": return { pi: "\\pi", e: "e", ans: "\\mathrm{Ans}", g: "g", x: "x" }[n.k];
-      case "hole": return "\\square"; case "par": return "\\left(" + tex(n.a) + "\\right)"; case "neg": return "-" + tex(n.a);
-      case "pow": return "{" + tex(n.a) + "}^{" + tex(strip(n.b)) + "}"; case "sci": return tex(n.a) + "\\times10^{" + tex(strip(n.b)) + "}";
+      case "hole": return "\\square"; case "cur": return CURT; case "par": return "\\left(" + grp(n.a) + "\\right)"; case "neg": return "-" + tex(n.a);
+      case "pow": return "{" + tex(n.a) + "}^{" + grp(strip(n.b)) + "}"; case "sci": return tex(n.a) + "\\times10^{" + tex(strip(n.b)) + "}";
       case "fact": return tex(n.a) + "!";
-      case "fn": { const a = tex(strip(n.a)); if (n.f === "sqrt") return "\\sqrt{" + a + "}"; if (n.f === "cbrt") return "\\sqrt[3]{" + a + "}"; if (n.f === "abs") return "\\left|" + a + "\\right|";
+      case "fn": { const a = grp(strip(n.a)); if (n.f === "sqrt") return "\\sqrt{" + a + "}"; if (n.f === "cbrt") return "\\sqrt[3]{" + a + "}"; if (n.f === "abs") return "\\left|" + a + "\\right|";
         const nm = { asin: "\\sin^{-1}", acos: "\\cos^{-1}", atan: "\\tan^{-1}", exp: "\\exp", ln: "\\ln", log: "\\log" }[n.f] || "\\" + n.f; return nm + "\\left(" + a + "\\right)"; }
-      case "bin": { if (n.op === "/") return "\\dfrac{" + tex(strip(n.a)) + "}{" + tex(strip(n.b)) + "}";
-        const op = n.op === "*" ? "\\times " : n.op === "imp" ? (n.b.t === "num" ? "\\times " : "\\,") : n.op; return tex(n.a) + op + tex(n.b); }
+      case "bin": { if (n.op === "/") return "\\dfrac{" + grp(strip(n.a)) + "}{" + grp(strip(n.b)) + "}";
+        const op = n.op === "*" ? "\\times " : n.op === "imp" ? (endC(n.a) || begC(n.b) ? "" : n.b.t === "num" ? "\\times " : "\\,") : n.op; return tex(n.a) + op + tex(n.b); }
     }
   }
   function evaluate(src, deg, ans) { return val(parse(src), { deg, ans }); }
@@ -91,7 +95,19 @@
     if (!isFinite(x) || Math.abs(x - Math.round(x)) < 1e-9 * Math.max(1, Math.abs(x))) return null;
     let h1 = 1, h0 = 0, k1 = 0, k0 = 1, b = x;
     for (let it = 0; it < 30; it++) { const a = Math.floor(b), h2 = a * h1 + h0, k2 = a * k1 + k0; h0 = h1; h1 = h2; k0 = k1; k1 = k2; if (Math.abs(x - h1 / k1) < 1e-10 * Math.max(1, Math.abs(x))) break; b = 1 / (b - a); if (!isFinite(b)) break; }
-    return k1 > 1 && k1 <= 100000 && Math.abs(x - h1 / k1) < 1e-10 * Math.max(1, Math.abs(x)) ? [h1, k1] : null;
+    return k1 > 1 && k1 <= 10000 && Math.abs(x - h1 / k1) < 1e-12 * Math.max(1, Math.abs(x)) ? [h1, k1] : null;
+  }
+  // dạng căn như máy Casio: a√b hoặc a√b/c
+  function toSurd(x) {
+    if (!isFinite(x) || Math.abs(x) < 1e-12) return null;
+    for (const n of [2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 17, 19, 21]) {
+      const y = x / Math.sqrt(n), ry = Math.round(y);
+      let p, q;
+      if (Math.abs(y - ry) < 1e-11 * Math.max(1, Math.abs(y)) && ry !== 0) { p = ry; q = 1; } else { const f = toFrac(y); if (!f || f[1] > 1000) continue; [p, q] = f; }
+      const sg = p < 0 ? "-" : "", a = Math.abs(p), num = (a === 1 ? "" : a) + "\\sqrt{" + n + "}";
+      return q === 1 ? sg + num : sg + "\\dfrac{" + num + "}{" + q + "}";
+    }
+    return null;
   }
   const fmtNum = v => { if (!isFinite(v)) return "Math ERROR"; const a = Math.abs(v); const s = a !== 0 && (a >= 1e10 || a < 1e-6) ? v.toExponential(9).replace(/\.?0+e/, "e") : String(+v.toPrecision(10)); return s.replace(".", ","); };
   const mj = t => { try { if (window.MathJax?.tex2svg) return window.MathJax.tex2svg(t, { display: false }).outerHTML; } catch {} return esc(t); };
@@ -117,14 +133,14 @@
     let src = "", cur = 0, shift = false, deg = true, ans = 0, shown = false, lastVal = null, frac = true, hist = [];
     const paint = () => {
       shI.classList.toggle("on", shift); dgI.textContent = deg ? "D" : "R"; c.classList.toggle("shift", shift);
-      let t; try { t = src ? tex(parse(src)) : null; } catch { t = null; }
-      // con trỏ: hiện dạng một dòng có vạch đứng, ngoài ra hiện công thức đẹp
+      // hiển thị như sách giáo khoa (phân số, căn, mũ có ô trống □), con trỏ đỏ nằm đúng chỗ đang nhập
+      let t = null; try { t = shown ? tex(parse(src)) : src ? tex(parse(src.slice(0, cur) + "\u2038" + src.slice(cur))) : CURT; } catch { t = null; }
       const lin = esc(src.slice(0, cur)) + '<i class="cCur"></i>' + esc(src.slice(cur));
-      ex.innerHTML = shown && t ? mj(t) : `<div class="cLin">${lin || '<i class="cCur"></i>'}</div>${t && src ? `<div class="cPre">${mj(t)}</div>` : ""}`;
+      ex.innerHTML = t && window.MathJax?.tex2svg ? `<div class="cNat">${mj(t)}</div>` : `<div class="cLin">${lin || '<i class="cCur"></i>'}</div>`;
     };
     const showRes = () => {
-      if (lastVal === null) return; const f = frac ? toFrac(lastVal) : null;
-      res.innerHTML = f ? mj((f[0] < 0 ? "-" : "") + "\\dfrac{" + Math.abs(f[0]) + "}{" + f[1] + "}") : esc(fmtNum(lastVal)); fxI.textContent = f ? "a/b" : "";
+      if (lastVal === null) return; const f = frac ? toFrac(lastVal) : null, r = frac && !f ? toSurd(lastVal) : null;
+      res.innerHTML = f ? mj((f[0] < 0 ? "-" : "") + "\\dfrac{" + Math.abs(f[0]) + "}{" + f[1] + "}") : r ? mj(r) : esc(fmtNum(lastVal)); fxI.textContent = f ? "a/b" : r ? "√" : "";
     };
     const ins = t => { if (shown) { if (/^[+\-×÷^!E]/.test(t) || t === "−") { src = "Ans"; cur = 3; } else { src = ""; cur = 0; } shown = false; }
       src = src.slice(0, cur) + t + src.slice(cur); cur += t.length; };
@@ -134,8 +150,8 @@
       shift = false;
       if (v === "@ac") { src = ""; cur = 0; shown = false; res.textContent = "0"; lastVal = null; fxI.textContent = ""; }
       else if (v === "@del") { if (shown) shown = false; else if (cur > 0) { const m = /(asin\(|acos\(|atan\(|sin\(|cos\(|tan\(|log\(|ln\(|abs\(|√\(|∛\(|Ans)$/.exec(src.slice(0, cur)); const n = m ? m[0].length : 1; src = src.slice(0, cur - n) + src.slice(cur); cur -= n; } }
-      else if (v === "@left") { shown = false; cur = Math.max(0, cur - 1); }
-      else if (v === "@right") { shown = false; cur = Math.min(src.length, cur + 1); }
+      else if (v === "@left") { shown = false; const m = /(asin\(|acos\(|atan\(|sin\(|cos\(|tan\(|log\(|ln\(|abs\(|√\(|∛\(|Ans|\)\/\()$/.exec(src.slice(0, cur)); cur = Math.max(0, cur - (m ? (m[0] === ")/(" ? 3 : m[0].length) : 1)); }
+      else if (v === "@right") { shown = false; const m = /^(asin\(|acos\(|atan\(|sin\(|cos\(|tan\(|log\(|ln\(|abs\(|√\(|∛\(|Ans|\)\/\()/.exec(src.slice(cur)); cur = Math.min(src.length, cur + (m ? m[0].length : 1)); }
       else if (v === "@drg") deg = !deg;
       else if (v === "@sd") { frac = !frac; showRes(); }
       else if (v === "@note") { if (lastVal !== null) api.appendNote(src + " = " + fmtNum(lastVal)); toast2(c, "Đã chép vào ghi chú"); }
