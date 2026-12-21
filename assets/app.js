@@ -1648,7 +1648,8 @@
       w = Math.floor(w); h = Math.floor(h);
       Object.assign(card.style, { left: Math.floor((vw - w) / 2) + "px", top: Math.floor((vh - h) / 2) + "px", width: w + "px", height: h + "px" });
       card.dataset.lay = w / h >= 1.15 ? "h" : "v"; card.style.setProperty("--sp", spGet()); card.style.setProperty("--qz", S.qz);
-      card.style.setProperty("--qb", Math.max(14, Math.min(24, Math.min(w, h) / (card.dataset.lay === "h" ? 34 : 28))) + "px");
+      const qb = Math.max(14, Math.min(24, Math.min(w, h) / (card.dataset.lay === "h" ? 34 : 28)));
+      card.style.setProperty("--qb", qb + "px"); card.style.setProperty("--bf", Math.max(11, Math.min(qb * 1.1, (w - 130) / 19)) + "px");
       requestAnimationFrame(() => { box._fit?.(); placeCam(); placeDiv(); reSnap(); snapUi(); });
     };
     // ---- ảnh chụp sắc nét phần đề (chụp lại khi chọn đáp án, đổi cỡ chữ, chuyển ý, xoay máy)
@@ -1685,7 +1686,7 @@
     // thanh công cụ dựng hình đang dùng + máy tính bỏ túi: chụp lại khi có thao tác
     const UI = new Map(); let uiT = null;
     const shot = async el => { if (!el?.isConnected || !el.offsetWidth) { UI.delete(el); return; }
-      try { const url = await htmlToImage.toPng(el, { pixelRatio: Math.min(3, Math.max(1.5, outW() / card.getBoundingClientRect().width)), filter: n => !(n.classList && n.classList.contains("dMenu") && n.hidden) });
+      try { const url = await htmlToImage.toPng(el, { width: el.offsetWidth, height: el.offsetHeight, style: { margin: "0" }, pixelRatio: Math.min(3, Math.max(1.5, outW() / card.getBoundingClientRect().width)), filter: n => !(n.classList && n.classList.contains("dMenu") && n.hidden) });
         const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; }); if (im.width) UI.set(el, im); } catch {} };
     const uiEls = () => [box.querySelector(".dTabs"), pane.querySelector(".dRail"), document.querySelector(".dCalc")].filter(Boolean);
     const snapUi = () => { clearTimeout(uiT); uiT = setTimeout(() => { for (const k of UI.keys()) if (!k.isConnected) UI.delete(k); uiEls().forEach(shot); }, 120); };
@@ -1746,9 +1747,10 @@
       // 6. thương hiệu (duy nhất, luôn có trong mọi khung hình) + đồng hồ
       const b = R(brand, cr, k), gr = g.createLinearGradient(0, b.y, 0, b.y + b.h); gr.addColorStop(0, "#1a3a66"); gr.addColorStop(1, "#0f2647");
       g.fillStyle = gr; g.fillRect(b.x, b.y, b.w, b.h); g.fillStyle = "#f5b301"; g.fillRect(b.x, b.y + b.h - 3 * k, b.w, 3 * k);
-      const tm = fmtT(Math.round(elapsed() / 1000)), fs = fitText(ST_BRAND, b.w - 150 * k, Math.round(b.h * .52), 800);
+      const tm = fmtT(Math.round(elapsed() / 1000)); g.font = `700 ${Math.round(b.h * .32)}px ui-monospace, monospace`; const tw = g.measureText(tm).width + 16 * k;
+      const fs = fitText(ST_BRAND, b.w - 2 * tw - 16 * k, Math.round(b.h * .5), 800);
       g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff"; g.font = `800 ${fs}px ${FONT}`; g.fillText(ST_BRAND, b.x + b.w / 2, b.y + b.h / 2);
-      g.textAlign = "right"; g.font = `700 ${Math.round(b.h * .38)}px ui-monospace, monospace`; g.fillStyle = "#cfe0f5"; g.fillText(tm, b.x + b.w - 12 * k, b.y + b.h / 2); g.textAlign = "start";
+      g.textAlign = "right"; g.font = `700 ${Math.round(b.h * .32)}px ui-monospace, monospace`; g.fillStyle = "#cfe0f5"; g.fillText(tm, b.x + b.w - 12 * k, b.y + b.h / 2); g.textAlign = "start";
     };
     // ---- thanh điều khiển (nằm ngoài sân khấu, không vào video, tự thu gọn khi đang ghi)
     const bar = document.createElement("div"); bar.className = "stBar"; document.body.append(bar);
@@ -1767,7 +1769,7 @@
         + `</span><button type="button" data-k="exit" class="stB" title="Thoát, quay lại câu hỏi">✕ Thoát</button>`;
     }
     const wake = () => { bar.classList.remove("mini"); clearTimeout(hideT); if (S.state === "rec") hideT = setTimeout(() => bar.classList.add("mini"), 3500); };
-    bar.addEventListener("pointerdown", wake);
+    bar.addEventListener("pointerdown", wake); bar.addEventListener("pointerenter", wake); bar.addEventListener("pointermove", () => { if (!bar.classList.contains("mini")) { clearTimeout(hideT); if (S.state === "rec") hideT = setTimeout(() => bar.classList.add("mini"), 3500); } });
     bar.addEventListener("click", async e => {
       const b = e.target.closest("button"); if (!b || b.disabled) return; wake();
       if (b.dataset.ar) { S.ar = b.dataset.ar; stPref("ar", S.ar); size(); paintBar(); return; }
@@ -1822,7 +1824,7 @@
       removeEventListener("resize", size); removeEventListener("orientationchange", onRot); visualViewport?.removeEventListener("resize", size); removeEventListener("beforeunload", warn);
       clearInterval(watch); REC = null;
       items().forEach(x => x.classList.remove("hlStep")); card.classList.remove("studio", "stepping");
-      ["left", "top", "width", "height", "--qz", "--qb", "--sp"].forEach(p => card.style.removeProperty(p));
+      ["left", "top", "width", "height", "--qz", "--qb", "--sp", "--bf"].forEach(p => card.style.removeProperty(p));
       delete card.dataset.lay; delete card.dataset.rec; document.body.classList.remove("studioOn");
       if (wentFull && fsEl()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch {} }
       if (openedDraft && card.querySelector(".draft")) toggleDraft(card); else { unfocusDraft(card); card._layout?.(); }
@@ -1872,7 +1874,7 @@
       }
     };
   }
-  document.addEventListener("click", e => { const q = e.target.closest?.(".recQ"); if (q) { e.preventDefault(); openRecorder(q.closest(".q")); return; } if (e.target.closest?.("[data-rec]")) openRecorder(); });
+  document.addEventListener("click", e => { const q = e.target.closest?.(".recQ"); if (q) { e.preventDefault(); openRecorder(q.closest(".q")); return; } if (e.target.closest?.("button[data-rec]")) openRecorder(); });
 
   function examDialog(f, doc, assign) {
     const d = document.createElement("dialog"); d.className = "examDlg";

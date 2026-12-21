@@ -565,9 +565,9 @@ body.studioOn .top,body.studioOn .examBar{visibility:hidden}
 .q.studio{position:fixed;inset:auto;z-index:1100;margin:0;padding:0;border:0;border-radius:0;background:#fff;overflow:hidden;display:grid;gap:0;box-shadow:0 0 0 1px #0004,0 20px 60px #0008;--sp:.4;--qz:1;--qb:17px}
 .q.studio[data-lay=h]{grid-template-columns:minmax(0,calc(var(--sp)*100%)) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"brand brand" "lq ld" "q d"}
 .q.studio[data-lay=v]{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "lq" "q" "ld" "d";grid-template-rows:auto auto minmax(0,calc(var(--sp)*(100% - 6.6em))) auto minmax(0,1fr)}
-.q.studio>.stBrand{grid-area:brand;display:flex;align-items:center;justify-content:center;position:relative;min-height:2.5em;padding:.35em 5.5em;background:linear-gradient(#1a3a66,#0f2647);border-bottom:3px solid #f5b301;color:#fff;font-size:calc(var(--qb)*1.05);letter-spacing:.01em;text-align:center}
+.q.studio>.stBrand{grid-area:brand;display:flex;align-items:center;justify-content:center;position:relative;min-height:2.4em;padding:.35em 4.6em;background:linear-gradient(#1a3a66,#0f2647);border-bottom:3px solid #f5b301;color:#fff;font-size:var(--bf,18px);white-space:nowrap;letter-spacing:.01em;text-align:center}
 .stBrand b{font-weight:800}.stBrand>span>span{font-weight:800}
-.stBrand .stClock{position:absolute;right:.8em;top:50%;transform:translateY(-50%);font:700 .8em ui-monospace,monospace;font-style:normal;color:#cfe0f5}
+.stBrand .stClock{position:absolute;right:.7em;top:50%;transform:translateY(-50%);font:700 .7em ui-monospace,monospace;font-style:normal;color:#cfe0f5}
 .q.studio>.stLab{display:flex;align-items:center;padding:.3em .8em;background:#eaf2fc;color:#16355b;font:800 calc(var(--qb)*.78)/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.06em;min-height:1.9em;white-space:nowrap;overflow:hidden}
 .q.studio>.stLabQ{grid-area:lq}.q.studio>.stLabD{grid-area:ld}
 .q.studio[data-lay=h]>.stLabD{border-left:2px solid #9fc0e6}
