@@ -1292,7 +1292,7 @@
       let no = 0, html = "";
       const renum = sections.map(([t, a]) => { const head = `<h2 class="secH">${SEC_NAME[t]}</h2>`; return head + withClusters(a, f, ctx, (q, d) => questionHTML({ ...q, no: ++no, dno: d }, f, ctx, "exam", String(q.no))); });
       html = renum.join("");
-      view().innerHTML = `<div class="examBar"><b>${esc(cfg.t)}</b><span id="clock">--:--</span><button class="btn primary sm" id="submit">Nộp bài</button></div><div class="doc exam">${html}</div><div class="row center"><button class="btn primary big" id="submit2">Nộp bài</button></div>`;
+      view().innerHTML = `<div class="examBar"><b>${esc(cfg.t)}</b><span id="clock">--:--</span><button class="btn sm" id="rmBtn" type="button" title="Hẹn giờ nhắc trong lúc làm bài">⏰ Nhắc <small id="rmN"></small></button><button class="btn primary sm" id="submit">Nộp bài</button><div class="rmPanel" id="rmPanel" hidden></div></div><div class="examSpace"></div><div class="doc exam">${html}</div><div class="row center"><button class="btn primary big" id="submit2">Nộp bài</button></div>`;
       for (const el of view().querySelectorAll(".q,.secH,.prose")) lazyTypeset(el);
       drawFigures(view(), ctx);
       const cards = [...view().querySelectorAll(".q")];
@@ -1310,11 +1310,48 @@
         if (t === "TLN") { const inp = c.querySelector("input"); inp.value = v || ""; tlnPaint(inp); inp.oninput = save; }
         if (t === "TL") { c.querySelector(".stem").insertAdjacentHTML("afterend", '<textarea class="tlAns" rows="4" placeholder="Ghi tóm tắt bài làm (không chấm tự động)"></textarea>'); const ta = c.querySelector("textarea"); ta.value = v || ""; ta.oninput = save; }
       }
+      // Hẹn giờ nhắc: nhắc khi còn X phút hoặc sau N phút; kêu bíp, rung và hiện thông báo; lưu để tải lại trang không mất
+      const RK = KEY + "-rm"; let rms = store.get(RK, []).filter(r => r.at > Date.now()); let actx = null;
+      const beep = () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); [0, .35, .7].forEach(t => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; g.gain.value = .15; o.connect(g); g.connect(actx.destination); o.start(actx.currentTime + t); o.stop(actx.currentTime + t + .2); }); } catch {} };
+      const mmss = ms => { const x = Math.max(0, Math.round(ms / 1000)); return String(Math.floor(x / 60)).padStart(2, "0") + ":" + String(x % 60).padStart(2, "0"); };
+      const saveRm = () => { store.set(RK, rms); paintRm(); };
+      const fire = r => {
+        beep(); try { navigator.vibrate?.([300, 150, 300]); } catch {}
+        const left = Math.max(0, (store.get(KEY)?.end || 0) - Date.now());
+        document.querySelector(".rmBanner")?.remove();
+        const bn = document.createElement("div"); bn.className = "rmBanner"; bn.innerHTML = `⏰ <b>${esc(r.label)}</b> · còn <b>${mmss(left)}</b> <button class="btn sm" type="button">Đã biết</button>`;
+        bn.querySelector("button").onclick = () => bn.remove(); document.body.append(bn); setTimeout(() => bn.remove(), 20000);
+      };
+      function paintRm() {
+        const n = $("#rmN"), pn = $("#rmPanel"); if (!n || !pn) return;
+        n.textContent = rms.length || ""; if (pn.hidden) return;
+        const left = Math.max(0, (store.get(KEY)?.end || 0) - Date.now());
+        pn.innerHTML = `<p class="rmH">Nhắc khi còn:</p><div class="rmChips">${[30, 15, 10, 5, 1].filter(x => x * 60e3 < left).map(x => `<button type="button" class="chip ${rms.some(r => r.k === "e" + x) ? "on" : ""}" data-e="${x}">${x} phút</button>`).join("")}</div>
+          <p class="rmH">Hẹn giờ nhắc sau:</p><div class="rmRow"><input id="rmMin" type="number" min="1" max="180" value="10"><span>phút</span><input id="rmLabel" placeholder="Nội dung nhắc (tùy chọn)"><button type="button" class="btn sm primary" id="rmAdd">Đặt</button></div>
+          ${rms.length ? `<p class="rmH">Đang chờ:</p><ul class="rmList">${[...rms].sort((a, b) => a.at - b.at).map(r => `<li><span>${esc(r.label)}</span><b>${mmss(r.at - Date.now())}</b><button type="button" class="x" data-id="${r.id}" aria-label="Xóa nhắc">✕</button></li>`).join("")}</ul>` : ""}`;
+        pn.querySelectorAll("[data-e]").forEach(b => b.onclick = () => {
+          const x = +b.dataset.e, k = "e" + x, st = store.get(KEY);
+          if (rms.some(r => r.k === k)) rms = rms.filter(r => r.k !== k); else { rms.push({ id: k, k, at: st.end - x * 60e3, label: `Còn ${x} phút` }); beep(); }
+          saveRm();
+        });
+        pn.querySelector("#rmAdd").onclick = () => {
+          const m = Math.max(1, Math.min(180, +pn.querySelector("#rmMin").value || 10)), at = Date.now() + m * 60e3, st = store.get(KEY);
+          if (at >= st.end) { toast("Hẹn giờ phải trước lúc hết giờ làm bài."); return; }
+          rms.push({ id: "c" + at, k: "c", at, label: pn.querySelector("#rmLabel").value.trim().slice(0, 60) || `Đã ${m} phút` }); beep(); saveRm();
+        };
+        pn.querySelectorAll(".x").forEach(b => b.onclick = () => { rms = rms.filter(r => r.id !== b.dataset.id); saveRm(); });
+      }
+      $("#rmBtn").onclick = e => { e.stopPropagation(); const pn = $("#rmPanel"); pn.hidden = !pn.hidden; paintRm(); };
+      document.addEventListener("click", e => { const pn = $("#rmPanel"); if (pn && !pn.hidden && !e.composedPath().includes(pn) && e.target.id !== "rmBtn") pn.hidden = true; });
+      paintRm();
       const tick = () => {
         const s = store.get(KEY); if (!s || s.done) return;
         const left = Math.max(0, s.end - Date.now()), mm = Math.floor(left / 60e3), ss = Math.floor(left / 1000) % 60;
         const c = $("#clock"); if (!c) return clearInterval(timer);
         c.textContent = `${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`; c.classList.toggle("warn", left < 5 * 60e3);
+        const due = rms.filter(r => r.at <= Date.now());
+        if (due.length) { rms = rms.filter(r => r.at > Date.now()); saveRm(); due.forEach(fire); }
+        else if (!$("#rmPanel").hidden) paintRm();
         if (left <= 0) { clearInterval(timer); finish(true); }
       };
       const timer = setInterval(tick, 500); tick();
