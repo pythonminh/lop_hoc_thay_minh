@@ -538,3 +538,15 @@ body.focusOn{overflow:hidden}body.focusOn .examBar,body.focusOn .top{visibility:
 .dImg.cropping .dImgH,.dImg.cropping .dImgA{display:none}.dImg.cropping{cursor:crosshair}
 .dCrop{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px #0007,0 0 0 1px #1f63b0;pointer-events:none}
 .dImgBar{flex-wrap:wrap;top:calc(100% + 16px)!important}
+
+/* thước thẳng / thước đo độ */
+.dTool{position:absolute;z-index:4;pointer-events:none;transform-origin:50% 50%}
+.dTool>svg{position:absolute;left:0;top:0;pointer-events:none}
+.dRuler .zTop,.dRuler .zMid,.dRuler .zBot{position:absolute;left:0;right:0;pointer-events:auto;touch-action:none}
+.dRuler .zTop{top:0;height:22px;cursor:crosshair}.dRuler .zBot{bottom:0;height:22px;cursor:crosshair}.dRuler .zMid{top:22px;bottom:22px;cursor:move}
+.dRuler .rRot,.dProt .pRot{position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #c9a227;pointer-events:auto;cursor:grab;touch-action:none}
+.dRuler .rRot{left:-28px;top:calc(50% - 11px)}
+.dRuler .rLen{position:absolute;right:-12px;top:calc(50% - 12px);width:12px;height:24px;border-radius:4px;background:#c9a227;pointer-events:auto;cursor:ew-resize;touch-action:none}
+.dProt .pRot{border-color:#3a7bd5}
+.dProt .pMove{position:absolute;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:#fff;border:2px solid #3a7bd5;color:#1d4f91;font-style:normal;pointer-events:auto;cursor:move;touch-action:none}
+.dProt .pSize{position:absolute;width:20px;height:20px;border-radius:50%;background:#3a7bd5;border:2px solid #fff;pointer-events:auto;cursor:ns-resize;touch-action:none}
