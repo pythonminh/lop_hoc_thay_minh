@@ -335,16 +335,17 @@
     top.replaceWith(...top.childNodes); card.classList.remove("focus"); document.body.classList.remove("focusOn");
     card.scrollIntoView({ block: "start" });
   }
-  // nền giấy (dùng khi ghép video; trên màn hình dùng CSS .dPane.bg-*)
-  function drawPaper(g, kind, x, y, w, h) {
-    if (!kind) return; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  // nền giấy (dùng khi ghép video; trên màn hình dùng CSS .dPane.bg-*). Toạ độ theo khung vẽ, s/ox/oy = zoom và dịch chuyển
+  function drawPaper(g, kind, pw, ph, s, ox, oy, cw, ch) {
+    if (!kind) return; g.save(); g.beginPath(); g.rect(0, 0, pw, ph); g.clip();
+    const md = (a, m) => ((a % m) + m) % m;
     const line = (x1, y1, x2, y2, c, lw) => { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
-    const grid = (st, c, lw) => { for (let i = 0; i <= w; i += st) line(x + i, y, x + i, y + h, c, lw); for (let j = 0; j <= h; j += st) line(x, y + j, x + w, y + j, c, lw); };
-    const rows = (st, c, lw) => { for (let j = st; j <= h; j += st) line(x, y + j, x + w, y + j, c, lw); };
-    if (kind === "li") grid(19, "#cfe0f1", 1); else if (kind === "ot") grid(38, "#b9cfe6", 1.2);
+    const grid = (st, c, lw, ax, ay) => { st *= s; for (let x = md(ax, st); x <= pw; x += st) line(x, 0, x, ph, c, lw); for (let y = md(ay, st); y <= ph; y += st) line(0, y, pw, y, c, lw); };
+    const rows = (st, c, lw) => { st *= s; for (let y = md(oy, st); y <= ph; y += st) line(0, y, pw, y, c, lw); };
+    if (kind === "li") grid(19, "#cfe0f1", 1, ox, oy); else if (kind === "ot") grid(38, "#b9cfe6", 1.2, ox, oy);
     else if (kind === "thua") rows(44, "#cfe0f1", 1.5); else if (kind === "day") rows(26, "#cfe0f1", 1.5);
-    else if (kind === "cham") { g.fillStyle = "#9fb6cf"; for (let i = 0; i <= w; i += 24) for (let j = 0; j <= h; j += 24) { g.beginPath(); g.arc(x + i, y + j, 1.5, 0, 7); g.fill(); } }
-    else if (kind === "oxy") { grid(28, "#dbe6f2", 1); line(x, y + h / 2, x + w, y + h / 2, "#1b2a3a", 2); line(x + w / 2, y, x + w / 2, y + h, "#1b2a3a", 2); }
+    else if (kind === "cham") { const st = 24 * s; g.fillStyle = "#9fb6cf"; for (let x = md(ox, st); x <= pw; x += st) for (let y = md(oy, st); y <= ph; y += st) { g.beginPath(); g.arc(x, y, 1.5, 0, 7); g.fill(); } }
+    else if (kind === "oxy") { const cx = ox + cw * s / 2, cy = oy + ch * s / 2; grid(28, "#dbe6f2", 1, cx, cy); line(0, cy, pw, cy, "#1b2a3a", 2); line(cx, 0, cx, ph, "#1b2a3a", 2); }
     g.restore();
   }
   function toggleDraft(card) {
@@ -417,7 +418,7 @@
     /* ===== phóng to / thu nhỏ / di chuyển bản vẽ ===== */
     const pane = vw.parentElement, pts = new Map(); let panMode = false, pan = null, gest = null;
     const clampV = () => { const W = pane.clientWidth, H = pane.clientHeight, s = ZV.s; ZV.x = s >= 1 ? Math.min(0, Math.max(W * (1 - s), ZV.x)) : Math.min(W * (1 - s), Math.max(0, ZV.x)); ZV.y = s >= 1 ? Math.min(0, Math.max(H * (1 - s), ZV.y)) : Math.min(H * (1 - s), Math.max(0, ZV.y)); };
-    const applyV = () => { clampV(); vw.style.transform = `translate(${ZV.x}px,${ZV.y}px) scale(${ZV.s})`; const z = box.querySelector(".zPct"); if (z) z.textContent = Math.round(ZV.s * 100) + "%"; };
+    const applyV = () => { clampV(); vw.style.transform = `translate(${ZV.x}px,${ZV.y}px) scale(${ZV.s})`; const st = pane.style; st.setProperty("--zs", ZV.s); st.setProperty("--zx", ZV.x + "px"); st.setProperty("--zy", ZV.y + "px"); st.setProperty("--ox", (ZV.x + cv.clientWidth * ZV.s / 2) + "px"); st.setProperty("--oy", (ZV.y + cv.clientHeight * ZV.s / 2) + "px"); const z = box.querySelector(".zPct"); if (z) z.textContent = Math.round(ZV.s * 100) + "%"; };
     const zoomAt = (cx, cy, ns) => { ns = Math.max(.5, Math.min(6, ns)); ZV.x = cx - (cx - ZV.x) * ns / ZV.s; ZV.y = cy - (cy - ZV.y) * ns / ZV.s; ZV.s = ns; applyV(); };
     const zoomCenter = f => zoomAt(pane.clientWidth / 2, pane.clientHeight / 2, ZV.s * f);
     const rel = e => { const r = pane.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
@@ -473,7 +474,7 @@
       if (a.dataset.a === "close") { if (box.classList.contains("big")) document.body.classList.remove("draftBig"); exitFull(); save(); toggleDraft(card); }
     };
     const BGS = ["li", "ot", "thua", "day", "cham", "oxy"];
-    const setBg = v => { BGS.forEach(b => cv.parentElement.classList.toggle("bg-" + b, b === v)); cv.parentElement.dataset.bg = v || ""; data.bg = v || ""; box.querySelector('[data-a="bg"]').value = v || ""; };
+    const setBg = v => { BGS.forEach(b => vw.parentElement.classList.toggle("bg-" + b, b === v)); vw.parentElement.dataset.bg = v || ""; data.bg = v || ""; box.querySelector('[data-a="bg"]').value = v || ""; };
     setBg(data.bg || (data.grid ? "li" : ""));
     box.querySelector('[data-a="bg"]').onchange = e => { setBg(e.target.value); save(); };
     box.querySelector('[data-a="w"]').onchange = e => { width = +e.target.value; };
@@ -1397,11 +1398,12 @@
       g.fillStyle = "#c9dcf3"; portrait ? g.fillRect(0, qa.h, W, 4) : g.fillRect(qa.w, 0, 4, H);
       g.fillStyle = "#fffef8"; g.fillRect(da.x, da.y, da.w, da.h);
       if (cv.width && cv.height) {
-        const k = Math.min(da.w / cv.width, da.h / cv.height), dp = cv.width / (cv.clientWidth || cv.width), zv = box._zv ? box._zv() : { s: 1, x: 0, y: 0 };
+        const pane = cv.parentElement.parentElement, dp = cv.width / (cv.clientWidth || cv.width), kc = Math.min(da.w / (cv.width / dp), da.h / (cv.height / dp)) * 1, zv = box._zv ? box._zv() : { s: 1, x: 0, y: 0 };
+        const k = Math.min(da.w / cv.width, da.h / cv.height), kk = k * dp;
         g.save(); g.beginPath(); g.rect(da.x, da.y, da.w, da.h); g.clip();
-        g.translate(da.x + (da.w - cv.width * k) / 2, da.y); g.scale(k, k); g.translate(zv.x * dp, zv.y * dp); g.scale(zv.s, zv.s);
-        g.save(); g.scale(dp, dp); drawPaper(g, cv.parentElement.dataset.bg, 0, 0, cv.clientWidth, cv.clientHeight); g.restore();
-        g.drawImage(cv, 0, 0); g.restore();
+        g.translate(da.x + (da.w - cv.width * k) / 2, da.y); g.scale(kk, kk);
+        drawPaper(g, pane.dataset.bg, pane.clientWidth, pane.clientHeight, zv.s, zv.x, zv.y, cv.clientWidth, cv.clientHeight);
+        g.translate(zv.x, zv.y); g.scale(zv.s, zv.s); g.drawImage(cv, 0, 0, cv.clientWidth, cv.clientHeight); g.restore();
       }
       // chữ chìm mờ giữa màn hình (chống lấy video)
       g.save(); g.translate(W / 2, H / 2); g.rotate(-Math.PI / 12); g.globalAlpha = .14; g.fillStyle = "#16355b";
