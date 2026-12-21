@@ -457,3 +457,11 @@ dialog.sumDlg h4{margin:4px 0 0;color:#1b5fb4;font-size:15px}
 .sumT th,.sumT td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
 .sumT th:not(:first-child),.sumT td:not(:first-child){text-align:center;width:72px}
 .sumT th{background:#eef5fc}
+/* chọn câu theo cấu trúc / ma trận */
+.pickBox{border:1px dashed var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;overflow-x:auto}
+.pickBox[hidden]{display:none}
+.pickT{border-collapse:collapse;width:100%;font-size:14px}
+.pickT th,.pickT td{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.pickT td small{color:#667;margin-left:2px}
+dialog .pickT input.pk{width:64px;padding:6px 8px;font-size:15px}
+dialog.examDlg{max-width:min(94vw,640px)}
