@@ -601,7 +601,7 @@ body.studioOn .top,body.studioOn .examBar{visibility:hidden}
 .stBar .stGrp{display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:center}
 .stBar .stTime{display:inline-flex;align-items:center;gap:7px;padding:0 6px}.stBar .stTime b{font:700 17px ui-monospace,monospace}.stBar .stTime small{color:#ffd27a}
 .recDot.p{animation:none;background:#ffb020}
-.stBar.mini{opacity:.55;padding:4px 6px}.stBar.mini .stGrp,.stBar.mini [data-k=exit],.stBar.mini [data-k=pause]{display:none}
+.stBar.mini{opacity:.6;padding:4px 6px}.stBar.mini .stB:not(.red){display:none}
 .stCount{position:fixed;inset:0;z-index:1700;display:grid;place-items:center;font:900 min(30vw,30vh)/1 system-ui,sans-serif;color:#fff;text-shadow:0 8px 40px #000a;pointer-events:none;animation:stPop .8s ease-out}
 @keyframes stPop{from{transform:scale(1.4);opacity:0}30%{opacity:1}to{transform:scale(1)}}
 @media (max-width:600px){.stBar .stSeg button{padding:5px 6px;font-size:12px}.stBar .stB{min-width:34px;padding:5px 7px}}
@@ -648,3 +648,17 @@ body.studioOn .top,body.studioOn .examBar{visibility:hidden}
 @media (orientation:portrait){.draft .dRail{gap:2px;padding:3px}.draft .dRail>button,.draft .dGroup>button{width:30px;height:30px;font-size:16px}}
 
 .recPrev.tall{display:block;width:auto!important;height:62dvh;max-height:62dvh;max-width:100%;margin:0 auto;background:transparent}
+
+.stBar{flex-wrap:wrap;gap:5px;padding:5px 6px}
+.stBar .stB{min-width:38px;min-height:36px;justify-content:center;font-size:15px}
+.stBar .stB.wide{min-width:96px;font-size:13px}
+.stBar .stMore{display:flex;gap:5px;flex-basis:100%;justify-content:center;flex-wrap:wrap}
+
+/* máy tính: hiển thị như sách (phân số, căn, mũ, ô trống) */
+.cExpr{min-height:58px;display:flex;align-items:center}
+.cNat{font-size:21px;line-height:1;padding:4px 2px;white-space:nowrap}
+.cNat mjx-container{margin:0!important}
+.cLcd{min-height:124px}
+.cRes{font-size:30px}.cRes svg{font-size:24px}
+/* ⛶ trên máy tính/iPad: bảng nháp phủ kín màn hình kể cả khi đang chia đôi đề – nháp */
+.q.split>.draft.big,.q.focus>.draft.big{position:fixed;inset:0;height:auto;z-index:1200;margin:0;border-radius:0}

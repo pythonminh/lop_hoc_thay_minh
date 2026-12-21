@@ -680,9 +680,10 @@
       if (a.dataset.a === "undo" && undo.length) { ctx2.putImageData(undo.pop(), 0, 0); save(); }
       if (a.dataset.a === "clear" && confirm("Xóa hết nét vẽ của câu này?")) { undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); ctx2.clearRect(0, 0, cv.width, cv.height); save(); }
       if (a.dataset.a === "big") {
-        const on = !(box.classList.contains("big") || (card.classList.contains("split") && fsEl()));
-        // màn hình ngang (chia đôi): giữ câu hỏi bên trái, chỉ ẩn thanh trình duyệt; màn hình dọc: nháp chiếm hết
-        if (!card.classList.contains("split")) { box.classList.toggle("big", on); document.body.classList.toggle("draftBig", on); }
+        // điện thoại xoay ngang: giữ câu hỏi bên trái, chỉ ẩn thanh trình duyệt; máy tính, iPad, màn dọc: bảng nháp phủ kín màn hình
+        const keepQ = card.classList.contains("split") && matchMedia("(orientation: landscape) and (max-height: 560px)").matches;
+        const on = !(box.classList.contains("big") || (keepQ && fsEl()));
+        if (!keepQ) { box.classList.toggle("big", on); document.body.classList.toggle("draftBig", on); }
         on ? goFull() : exitFull(); a.textContent = on ? "🗗" : "⛶"; a.title = on ? "Thu nhỏ" : "Toàn màn hình";
         requestAnimationFrame(fit); setTimeout(fit, 400);
       }
@@ -702,7 +703,7 @@
       stamp: img => { fit(); pushUndo(); const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(1, (w - 20) / img.width, (h - 20) / img.height); ctx2.save(); ctx2.globalCompositeOperation = "source-over"; ctx2.drawImage(img, (w - img.width * k) / 2, (h - img.height * k) / 2, img.width * k, img.height * k); ctx2.restore(); save(); } };
     loadTools().then(() => window.LHMTools.attach(api)).catch(() => {});
   }
-  const loadTools = () => window.LHMTools ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/tools.js?v=4"; s.onload = res; s.onerror = rej; document.head.append(s); });
+  const loadTools = () => window.LHMTools ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/tools.js?v=5"; s.onload = res; s.onerror = rej; document.head.append(s); });
   // đánh dấu những câu đã có nháp
   function markDrafts(root = document) {
     for (const c of root.querySelectorAll(".q")) { let has = false; try { has = !!localStorage.getItem(draftKey(c)); } catch {} c.querySelector(".draftBtn")?.classList.toggle("has", has); }
@@ -1605,7 +1606,8 @@
     focusDraft(card, box); card.classList.remove("split"); document.body.classList.remove("splitOn");
     const top = card.querySelector(":scope > .qTop");
     card.classList.add("studio"); card.dataset.rec = "1"; document.body.classList.add("studioOn");
-    const S = STUDIO = { card, ar: stPref("ar") || "auto", q: stPref("q") || 1080, mic: o.mic ?? (stPref("mic") ?? true), cam: false, qz: stPref("qz") || 1, step: -1, state: "setup", lock: 0 };
+    const TOUCH = matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 1, FPS = 30; // 30 hình/giây chia đều cho màn 60Hz/120Hz (24 hình/giây làm video giật, lắc)
+    const S = STUDIO = { card, ar: stPref("ar") || "auto", q: stPref("q") || (TOUCH ? 720 : 1080), mic: o.mic ?? (stPref("mic") ?? true), cam: false, qz: stPref("qz") || 1, step: -1, state: "setup", lock: 0 };
     let wentFull = false; try { if (!fsEl() && document.documentElement.requestFullscreen) { await document.documentElement.requestFullscreen({ navigationUI: "hide" }); wentFull = true; } } catch {}
     // các phần cố định của sân khấu
     const mk = (cls, html) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; card.append(d); return d; };
@@ -1649,10 +1651,10 @@
       card.dataset.lay = w / h >= 1.15 ? "h" : "v"; card.style.setProperty("--sp", spGet()); card.style.setProperty("--qz", S.qz);
       const qb = Math.max(14, Math.min(24, Math.min(w, h) / (card.dataset.lay === "h" ? 34 : 28)));
       card.style.setProperty("--qb", qb + "px"); card.style.setProperty("--bf", Math.max(11, Math.min(qb * 1.1, (w - 130) / 19)) + "px");
-      requestAnimationFrame(() => { box._fit?.(); placeCam(); placeDiv(); reSnap(); snapUi(); });
+      requestAnimationFrame(() => { box._fit?.(); placeCam(); placeDiv(); reSnap(); snapUi(); dirty(); });
     };
     // ---- ảnh chụp sắc nét phần đề (chụp lại khi chọn đáp án, đổi cỡ chữ, chuyển ý, xoay máy)
-    let qImg = null, qPR = 2, snapT = null, snapping = false, again = false;
+    let qN = 0, qImg = null, qPR = 2, snapT = null, snapping = false, again = false;
     const outW = () => S.W || (ARS[S.ar].w || 1920) * S.q / 1080;
     const snap = async () => {
       if (snapping) { again = true; return; } snapping = true; let qno = null, qnoT = "", back = [];
@@ -1677,7 +1679,7 @@
         if (imgs.length && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent)) { try { await htmlToImage.toPng(el, opt); } catch {} }
         const url = await htmlToImage.toPng(el, opt);
         const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; });
-        if (im.width) qImg = trimRight(im, Math.round(cw * qPR));
+        if (im.width) { qImg = trimRight(im, Math.round(cw * qPR)); qN++; }
       } catch (e) { console.warn(e); }
       finally { for (const [m, src, w0, h0] of back) { m.src = src; m.style.width = w0; m.style.height = h0; } if (qno) qno.textContent = qnoT; snapping = false; if (again) { again = false; reSnap(); } }
     };
@@ -1702,85 +1704,106 @@
     const setStep = i => { const it = items(); S.step = i < 0 || i >= it.length ? -1 : i; it.forEach((x, j) => x.classList.toggle("hlStep", j === S.step)); card.classList.toggle("stepping", S.step >= 0);
       if (S.step >= 0) it[S.step].scrollIntoView({ block: "nearest", behavior: "smooth" }); paintBar(); reSnap(); };
     // ---- ghép 1 khung hình video từ các lớp
-    let out = null, g = null;
-    const R = (el, cr, k) => { const r = el.getBoundingClientRect(); return { x: (r.left - cr.left) * k, y: (r.top - cr.top) * k, w: r.width * k, h: r.height * k }; };
+    // Nhẹ cho iPad: vị trí các vùng đo lại tối đa 4 lần/giây; lớp tĩnh (thương hiệu, đề, nền giấy) vẽ sẵn 1 lần, chỉ vẽ lại khi đổi.
+    let out = null, g = null, base = null, bg = null, paper = null, pg2 = null, baseKey = "", paperKey = "", RC = null, rcT = 0;
     const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-    const fitText = (t, maxW, fs, wt) => { g.font = `${wt} ${fs}px ${FONT}`; while (g.measureText(t).width > maxW && fs > 8) { fs--; g.font = `${wt} ${fs}px ${FONT}`; } return fs; };
-    const label = (el, cr, k) => { const r = R(el, cr, k); g.fillStyle = "#eaf2fc"; g.fillRect(r.x, r.y, r.w, r.h); g.fillStyle = "#16355b"; g.textBaseline = "middle";
-      fitText(el.textContent, r.w - 20 * k, Math.round(r.h * .55), 800); g.fillText(el.textContent, r.x + 12 * k, r.y + r.h / 2); };
-    const frame = () => {
-      const W = out.width, H = out.height, cr = card.getBoundingClientRect(); if (!cr.width) return;
-      const k = W / cr.width; g.textAlign = "start";
-      g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
-      // 1. đề bài
-      const tr = R(top, cr, k);
+    const fitText = (t, maxW, fs, wt, c = g) => { c.font = `${wt} ${fs}px ${FONT}`; while (c.measureText(t).width > maxW && fs > 8) { fs--; c.font = `${wt} ${fs}px ${FONT}`; } return fs; };
+    const dirty = () => { rcT = 0; };
+    const measure = () => {
+      const now = performance.now(); if (RC && now - rcT < 250) return RC; rcT = now;
+      const cr = card.getBoundingClientRect(), k = out.width / Math.max(1, cr.width);
+      const R = el => { const r = el.getBoundingClientRect(); return { x: (r.left - cr.left) * k, y: (r.top - cr.top) * k, w: r.width * k, h: r.height * k }; };
+      RC = { k, cr, top: R(top), box: R(box), pane: pane.hidden ? null : R(pane), brand: R(brand), cam: S.cam && !camV.hidden ? R(camV) : null,
+        ui: [...UI].filter(([el]) => el.isConnected && el.offsetWidth).map(([el, im]) => [R(el), im]),
+        ang: [...pane.querySelectorAll(".dAng")].filter(a => !a.hidden && a.offsetWidth).map(a => [R(a), a.textContent]),
+        note: box.querySelector('[data-p="note"]:not([hidden]) textarea'), pw: pane.clientWidth, ph: pane.clientHeight, lay: card.dataset.lay };
+      if (RC.note) RC.noteR = R(RC.note);
+      return RC;
+    };
+    const drawBase = (c) => {
+      const W = base.width, H = base.height, k = c.k, tr = c.top, b = c.brand;
+      bg.fillStyle = "#fff"; bg.fillRect(0, 0, W, H);
       if (qImg && qImg.width) {
         const kq = Math.min(k / qPR, tr.w / qImg.width), visH = tr.h / kq, maxS = Math.max(0, qImg.height - visH);
         const sr = top.scrollHeight > top.clientHeight ? top.scrollTop / (top.scrollHeight - top.clientHeight) : 0, sy = Math.min(maxS, sr * maxS), hh = Math.min(visH, qImg.height - sy);
-        g.save(); g.beginPath(); g.rect(tr.x, tr.y, tr.w, tr.h); g.clip(); g.drawImage(qImg, 0, sy, qImg.width, hh, tr.x, tr.y, qImg.width * kq, hh * kq); g.restore();
-        if (maxS > 2) { const bh = Math.max(30, tr.h * visH / qImg.height), by = tr.y + (tr.h - bh) * (sy / maxS); g.fillStyle = "#1f63b055"; g.fillRect(tr.x + tr.w - 5 * k, by, 3 * k, bh); }
+        bg.save(); bg.beginPath(); bg.rect(tr.x, tr.y, tr.w, tr.h); bg.clip(); bg.drawImage(qImg, 0, sy, qImg.width, hh, tr.x, tr.y, qImg.width * kq, hh * kq); bg.restore();
+        if (maxS > 2) { const bh = Math.max(30, tr.h * visH / qImg.height), by = tr.y + (tr.h - bh) * (sy / maxS); bg.fillStyle = "#1f63b055"; bg.fillRect(tr.x + tr.w - 5 * k, by, 3 * k, bh); }
       }
-      // 2. bảng giảng: nền giấy, nét bút, thước/thước đo độ/hình chèn, đúng vị trí và độ phóng như trên màn hình
-      const br = R(box, cr, k); g.fillStyle = "#fffef8"; g.fillRect(br.x, br.y, br.w, br.h);
-      if (cv.width && cv.height && !pane.hidden) {
-        const pr = R(pane, cr, k), zv = box._zv ? box._zv() : { s: 1, x: 0, y: 0 };
-        g.save(); g.beginPath(); g.rect(pr.x, pr.y, pr.w, pr.h); g.clip(); g.translate(pr.x, pr.y); g.scale(k, k);
-        drawPaper(g, pane.dataset.bg, pane.clientWidth, pane.clientHeight, zv.s, zv.x, zv.y, cv.clientWidth, cv.clientHeight);
-        g.translate(zv.x, zv.y); g.scale(zv.s, zv.s); g.drawImage(cv, 0, 0, cv.clientWidth, cv.clientHeight); drawOverlays(g, vwEl, cv); g.restore();
-        for (const a of pane.querySelectorAll(".dAng")) { if (a.hidden || !a.offsetWidth) continue; const r = R(a, cr, k); g.fillStyle = "#16355bdd"; g.fillRect(r.x, r.y, r.w, r.h); g.fillStyle = "#fff"; g.textBaseline = "middle"; fitText(a.textContent, r.w - 8 * k, Math.round(r.h * .6), 700); g.fillText(a.textContent, r.x + 4 * k, r.y + r.h / 2); }
-      } else if (!pane.hidden || box.querySelector('[data-p="note"]:not([hidden]) textarea')) {
-        const ta = box.querySelector('[data-p="note"]:not([hidden]) textarea'); if (ta) { const r = R(ta, cr, k); g.fillStyle = "#1b2a3a"; g.textBaseline = "top"; const fs = Math.round(18 * k); g.font = `${fs}px ${FONT}`; ta.value.split("\n").forEach((l, i) => g.fillText(l, r.x + 8 * k, r.y + 8 * k + i * fs * 1.35)); }
-      }
-      // 3. công cụ đang dùng (thanh công cụ, thanh dựng hình, máy tính bỏ túi)
-      for (const [el, im] of UI) { if (!el.isConnected || !el.offsetWidth) continue; const r = R(el, cr, k); if (r.x > W || r.y > H || r.x + r.w < 0 || r.y + r.h < 0) continue; g.drawImage(im, r.x, r.y, r.w, r.h); }
-      // 4. nhãn vùng + đường chia
-      g.fillStyle = "#9fc0e6"; if (card.dataset.lay === "h") g.fillRect(br.x - 2 * k, tr.y, 2 * k, H); else g.fillRect(0, br.y - 2 * k, W, 2 * k);
-      // 5. camera (khung tròn, lật gương)
-      if (S.cam && camV.videoWidth && !camV.hidden) {
-        const c = R(camV, cr, k), vw2 = camV.videoWidth, vh2 = camV.videoHeight, sq = Math.min(vw2, vh2);
-        g.save(); g.beginPath(); g.arc(c.x + c.w / 2, c.y + c.h / 2, c.w / 2, 0, 7); g.closePath(); g.clip();
-        g.translate(c.x + c.w, c.y); g.scale(-1, 1); g.drawImage(camV, (vw2 - sq) / 2, (vh2 - sq) / 2, sq, sq, 0, 0, c.w, c.h); g.restore();
-        g.strokeStyle = "#fff"; g.lineWidth = 3 * k; g.beginPath(); g.arc(c.x + c.w / 2, c.y + c.h / 2, c.w / 2, 0, 7); g.stroke();
-      }
-      // 6. thương hiệu (duy nhất, luôn có trong mọi khung hình) + đồng hồ
-      const b = R(brand, cr, k), gr = g.createLinearGradient(0, b.y, 0, b.y + b.h); gr.addColorStop(0, "#1a3a66"); gr.addColorStop(1, "#0f2647");
-      g.fillStyle = gr; g.fillRect(b.x, b.y, b.w, b.h); g.fillStyle = "#f5b301"; g.fillRect(b.x, b.y + b.h - 3 * k, b.w, 3 * k);
-      const tm = fmtT(Math.round(elapsed() / 1000)); g.font = `700 ${Math.round(b.h * .32)}px ui-monospace, monospace`; const tw = g.measureText(tm).width + 16 * k;
-      const fs = fitText(ST_BRAND, b.w - 2 * tw - 16 * k, Math.round(b.h * .5), 800);
-      g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff"; g.font = `800 ${fs}px ${FONT}`; g.fillText(ST_BRAND, b.x + b.w / 2, b.y + b.h / 2);
-      g.textAlign = "right"; g.font = `700 ${Math.round(b.h * .32)}px ui-monospace, monospace`; g.fillStyle = "#cfe0f5"; g.fillText(tm, b.x + b.w - 12 * k, b.y + b.h / 2); g.textAlign = "start";
+      const br = c.box; bg.fillStyle = "#fffef8"; bg.fillRect(br.x, br.y, br.w, br.h);
+      bg.fillStyle = "#9fc0e6"; if (c.lay === "h") bg.fillRect(br.x - 2 * k, tr.y, 2 * k, H); else bg.fillRect(0, br.y - 2 * k, W, 2 * k);
+      const gr = bg.createLinearGradient(0, b.y, 0, b.y + b.h); gr.addColorStop(0, "#1a3a66"); gr.addColorStop(1, "#0f2647");
+      bg.fillStyle = gr; bg.fillRect(b.x, b.y, b.w, b.h); bg.fillStyle = "#f5b301"; bg.fillRect(b.x, b.y + b.h - 3 * k, b.w, 3 * k);
+      bg.font = `700 ${Math.round(b.h * .32)}px ui-monospace, monospace`; const tw = bg.measureText("00:00").width + 16 * k;
+      const fs = fitText(ST_BRAND, b.w - 2 * tw - 16 * k, Math.round(b.h * .5), 800, bg);
+      bg.textAlign = "center"; bg.textBaseline = "middle"; bg.fillStyle = "#fff"; bg.font = `800 ${fs}px ${FONT}`; bg.fillText(ST_BRAND, b.x + b.w / 2, b.y + b.h / 2); bg.textAlign = "start";
     };
-    // ---- thanh điều khiển (nằm ngoài sân khấu, không vào video, tự thu gọn khi đang ghi)
+    const frame = () => {
+      const W = out.width, H = out.height, c = measure(), k = c.k; if (!c.cr.width) return;
+      // 1. lớp tĩnh: thương hiệu + đề + khung bảng giảng (vẽ lại chỉ khi đổi)
+      const bk = [qImg?.width, qImg?.height, qN, top.scrollTop, c.top.x, c.top.y, c.top.w, c.top.h, c.box.x, c.box.y, c.box.w, c.brand.h, c.lay].join();
+      if (bk !== baseKey) { baseKey = bk; drawBase(c); }
+      g.drawImage(base, 0, 0);
+      // 2. bảng giảng: nền giấy (vẽ sẵn) + nét bút + thước/thước đo độ/hình chèn
+      if (cv.width && cv.height && c.pane) {
+        const pr = c.pane, zv = box._zv ? box._zv() : { s: 1, x: 0, y: 0 }, kind = pane.dataset.bg || "";
+        if (kind) {
+          const pk = [kind, zv.s, zv.x, zv.y, Math.round(pr.w), Math.round(pr.h)].join();
+          if (pk !== paperKey) { paperKey = pk; if (!paper) { paper = document.createElement("canvas"); pg2 = paper.getContext("2d"); }
+            paper.width = Math.max(1, Math.round(pr.w)); paper.height = Math.max(1, Math.round(pr.h)); pg2.setTransform(k, 0, 0, k, 0, 0);
+            drawPaper(pg2, kind, c.pw, c.ph, zv.s, zv.x, zv.y, cv.clientWidth, cv.clientHeight); }
+          g.drawImage(paper, pr.x, pr.y);
+        }
+        g.save(); g.beginPath(); g.rect(pr.x, pr.y, pr.w, pr.h); g.clip(); g.translate(pr.x, pr.y); g.scale(k, k);
+        g.translate(zv.x, zv.y); g.scale(zv.s, zv.s); g.drawImage(cv, 0, 0, cv.clientWidth, cv.clientHeight); if (vwEl.children.length > 1) drawOverlays(g, vwEl, cv); g.restore();
+        for (const [r, t] of c.ang) { g.fillStyle = "#16355bdd"; g.fillRect(r.x, r.y, r.w, r.h); g.fillStyle = "#fff"; g.textBaseline = "middle"; fitText(t, r.w - 8 * k, Math.round(r.h * .6), 700); g.fillText(t, r.x + 4 * k, r.y + r.h / 2); }
+      } else if (c.note) { const r = c.noteR; g.fillStyle = "#1b2a3a"; g.textBaseline = "top"; const fs = Math.round(18 * k); g.font = `${fs}px ${FONT}`; c.note.value.split("\n").forEach((l, i) => g.fillText(l, r.x + 8 * k, r.y + 8 * k + i * fs * 1.35)); }
+      // 3. công cụ đang dùng (thanh công cụ, thanh dựng hình, máy tính bỏ túi)
+      for (const [r, im] of c.ui) { if (r.x > W || r.y > H || r.x + r.w < 0 || r.y + r.h < 0) continue; g.drawImage(im, r.x, r.y, r.w, r.h); }
+      // 4. camera (khung tròn, lật gương)
+      if (c.cam && camV.videoWidth) {
+        const q = c.cam, vw2 = camV.videoWidth, vh2 = camV.videoHeight, sq = Math.min(vw2, vh2);
+        g.save(); g.beginPath(); g.arc(q.x + q.w / 2, q.y + q.h / 2, q.w / 2, 0, 7); g.closePath(); g.clip();
+        g.translate(q.x + q.w, q.y); g.scale(-1, 1); g.drawImage(camV, (vw2 - sq) / 2, (vh2 - sq) / 2, sq, sq, 0, 0, q.w, q.h); g.restore();
+        g.strokeStyle = "#fff"; g.lineWidth = 3 * k; g.beginPath(); g.arc(q.x + q.w / 2, q.y + q.h / 2, q.w / 2, 0, 7); g.stroke();
+      }
+      // 5. đồng hồ trên dải thương hiệu
+      const b = c.brand; g.textAlign = "right"; g.textBaseline = "middle"; g.font = `700 ${Math.round(b.h * .32)}px ui-monospace, monospace`; g.fillStyle = "#cfe0f5";
+      g.fillText(fmtT(Math.round(elapsed() / 1000)), b.x + b.w - 12 * k, b.y + b.h / 2); g.textAlign = "start";
+    };
+    // ---- thanh điều khiển gọn (nằm ngoài sân khấu, không vào video, tự thu gọn khi đang ghi)
     const bar = document.createElement("div"); bar.className = "stBar"; document.body.append(bar);
-    let rec = null, chunks = [], micS = null, vt = null, alive = false, tPrev = 0, acc = 0, t0 = 0, clock = null, hideT = null;
+    let rec = null, chunks = [], micS = null, vt = null, alive = false, tPrev = 0, acc = 0, t0 = 0, clock = null, hideT = null, more = false;
     const elapsed = () => acc + (rec && rec.state === "recording" ? Date.now() - t0 : 0);
+    const AR_ORDER = ["auto", "h", "v", "s"], AR_SHORT = { auto: "Màn hình", h: "16:9", v: "9:16", s: "1:1" };
     function paintBar() {
       if (STUDIO !== S) return;
       const recOn = S.state !== "setup", paused = rec?.state === "paused", nIt = items().length;
-      bar.innerHTML = (recOn
-        ? `<span class="stTime"><i class="recDot${paused ? " p" : ""}"></i><b>${fmtT(Math.round(elapsed() / 1000))}</b>${paused ? "<small>Tạm dừng</small>" : ""}</span><button type="button" data-k="pause" class="stB">${paused ? "▶ Tiếp tục" : "⏸ Tạm dừng"}</button><button type="button" data-k="stop" class="stB red">⏹ Kết thúc</button>`
-        : `<span class="stSeg">${Object.entries(ARS).map(([id, a]) => `<button type="button" data-ar="${id}" class="${S.ar === id ? "on" : ""}" title="${a.t}"><i>${a.i}</i>${a.t}</button>`).join("")}</span><span class="stSeg">${[1080, 720].map(q => `<button type="button" data-q="${q}" class="${S.q === q ? "on" : ""}">${q}p</button>`).join("")}</span><button type="button" data-k="go" class="stB red">● Bắt đầu ghi</button>`)
-        + `<span class="stGrp"><button type="button" data-k="mic" class="stB ${S.mic ? "on" : ""}" ${recOn && !micS ? "disabled" : ""} title="Bật/tắt micro">${S.mic ? "🎙" : "🔇"}<small>Micro</small></button>`
-        + `<button type="button" data-k="cam" class="stB ${S.cam ? "on" : ""}" title="Bật/tắt camera (kéo khung tròn để dời chỗ)">📷<small>Camera</small></button>`
-        + `<button type="button" data-k="zout" class="stB" title="Chữ đề nhỏ lại">A−</button><button type="button" data-k="zin" class="stB" title="Chữ đề to lên">A+</button>`
-        + (nIt ? `<button type="button" data-k="prev" class="stB" title="Ý / phương án trước">◀</button><button type="button" data-k="next" class="stB" title="Trình bày lần lượt từng ý">${S.step < 0 ? "Từng ý" : (top.querySelector(".tf") ? String.fromCharCode(97 + S.step) : "ABCD"[S.step] || S.step + 1) + " / " + nIt} ▶</button>` : "")
-        + `</span><button type="button" data-k="exit" class="stB" title="Thoát, quay lại câu hỏi">✕ Thoát</button>`;
+      const stepTxt = S.step < 0 ? "Ý ▶" : (top.querySelector(".tf") ? String.fromCharCode(97 + S.step) : "ABCD"[S.step] || S.step + 1) + " ▶";
+      const B = (k, ic, t, cls = "") => `<button type="button" data-k="${k}" class="stB ${cls}" title="${t}">${ic}</button>`;
+      bar.innerHTML = recOn
+        ? `<span class="stTime"><i class="recDot${paused ? " p" : ""}"></i><b>${fmtT(Math.round(elapsed() / 1000))}</b></span>`
+          + B("pause", paused ? "▶" : "⏸", paused ? "Tiếp tục" : "Tạm dừng") + B("stop", "⏹ Xong", "Kết thúc ghi", "red")
+          + (micS ? B("mic", S.mic ? "🎙" : "🔇", "Bật/tắt micro", S.mic ? "on" : "") : "") + (nIt ? B("next", stepTxt, "Trình bày lần lượt từng ý", S.step >= 0 ? "on" : "") : "")
+        : B("ar", `${ARS[S.ar].i} ${AR_SHORT[S.ar]}`, "Đổi tỉ lệ video (bấm để chuyển)", "wide")
+          + B("mic", S.mic ? "🎙" : "🔇", "Bật/tắt micro", S.mic ? "on" : "") + B("cam", "📷", "Bật/tắt camera (kéo khung tròn để dời)", S.cam ? "on" : "")
+          + B("more", "⚙", "Cỡ chữ đề, độ nét video", more ? "on" : "") + B("go", "● Ghi", "Bắt đầu ghi", "red") + B("exit", "✕", "Thoát, quay lại câu hỏi")
+          + (more ? `<span class="stMore">${B("zout", "A−", "Chữ đề nhỏ lại")}${B("zin", "A+", "Chữ đề to lên")}<span class="stSeg">${[720, 1080].map(q => `<button type="button" data-q="${q}" class="${S.q === q ? "on" : ""}">${q}p</button>`).join("")}</span>${nIt ? B("next", stepTxt, "Trình bày lần lượt từng ý", S.step >= 0 ? "on" : "") : ""}</span>` : "");
     }
-    const wake = () => { bar.classList.remove("mini"); clearTimeout(hideT); if (S.state === "rec") hideT = setTimeout(() => bar.classList.add("mini"), 3500); };
-    bar.addEventListener("pointerdown", wake); bar.addEventListener("pointerenter", wake); bar.addEventListener("pointermove", () => { if (!bar.classList.contains("mini")) { clearTimeout(hideT); if (S.state === "rec") hideT = setTimeout(() => bar.classList.add("mini"), 3500); } });
+    const wake = () => { bar.classList.remove("mini"); clearTimeout(hideT); if (S.state === "rec") hideT = setTimeout(() => bar.classList.add("mini"), 3000); };
+    bar.addEventListener("pointerdown", wake); bar.addEventListener("pointerenter", wake);
     bar.addEventListener("click", async e => {
       const b = e.target.closest("button"); if (!b || b.disabled) return; wake();
-      if (b.dataset.ar) { S.ar = b.dataset.ar; stPref("ar", S.ar); size(); paintBar(); return; }
       if (b.dataset.q) { S.q = +b.dataset.q; stPref("q", S.q); paintBar(); return; }
       const kk = b.dataset.k;
+      if (kk === "ar") { S.ar = AR_ORDER[(AR_ORDER.indexOf(S.ar) + 1) % AR_ORDER.length]; stPref("ar", S.ar); size(); paintBar(); toast("Tỉ lệ video: " + ARS[S.ar].t); return; }
+      if (kk === "more") { more = !more; paintBar(); return; }
       if (kk === "go") return go();
       if (kk === "stop") return finish();
       if (kk === "pause" && rec) { if (rec.state === "recording") { rec.pause(); acc += Date.now() - t0; } else if (rec.state === "paused") { rec.resume(); t0 = Date.now(); } paintBar(); }
       if (kk === "mic") { S.mic = !S.mic; if (S.state === "setup") stPref("mic", S.mic); micS?.getAudioTracks().forEach(t => t.enabled = S.mic); paintBar(); }
       if (kk === "cam") await setCam(!S.cam);
       if (kk === "zin" || kk === "zout") { S.qz = Math.round(Math.min(1.8, Math.max(.7, S.qz + (kk === "zin" ? .1 : -.1))) * 10) / 10; stPref("qz", S.qz); card.style.setProperty("--qz", S.qz); toast("Cỡ chữ đề: " + Math.round(S.qz * 100) + "%"); reSnap(); }
-      if (kk === "next") setStep(S.step + 1);
-      if (kk === "prev") setStep(S.step < 0 ? items().length - 1 : S.step - 1);
+      if (kk === "next") setStep(S.step + 1 >= items().length ? -1 : S.step + 1);
       if (kk === "exit") { if (S.state === "rec" && !confirm("Đang ghi. Thoát sẽ BỎ bản ghi này?")) return; close(true); }
     });
     // ---- bắt đầu ghi: khoá tỉ lệ, đếm ngược 3-2-1
@@ -1794,17 +1817,18 @@
       const cd = document.createElement("div"); cd.className = "stCount"; document.body.append(cd);
       for (const n of [3, 2, 1]) { if (STUDIO !== S) { cd.remove(); return; } cd.textContent = n; await new Promise(r => setTimeout(r, 800)); }
       cd.remove(); if (STUDIO !== S) return;
-      out = document.createElement("canvas"); out.width = W; out.height = H; g = out.getContext("2d"); frame();
-      vt = out.captureStream(30).getVideoTracks()[0];
+      out = document.createElement("canvas"); out.width = W; out.height = H; g = out.getContext("2d", { alpha: false });
+      base = document.createElement("canvas"); base.width = W; base.height = H; bg = base.getContext("2d", { alpha: false }); baseKey = ""; paperKey = ""; RC = null; frame();
+      vt = out.captureStream(FPS).getVideoTracks()[0];
       const stream = new MediaStream([vt, ...(micS ? micS.getAudioTracks() : [])]);
       const mime = ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4;codecs=avc1.4D0028,mp4a.40.2", "video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(t => MediaRecorder.isTypeSupported(t)) || "";
-      const bps = Math.round(Math.min(8e6, Math.max(2.5e6, W * H * 30 * .08)));
+      const bps = Math.round(Math.min(8e6, Math.max(2.5e6, W * H * FPS * .08)));
       try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: bps, audioBitsPerSecond: 128000 } : { videoBitsPerSecond: bps }); }
       catch { try { rec = new MediaRecorder(stream); } catch (e2) { toast("Không tạo được bộ ghi: " + e2.message); S.state = "setup"; S.lock = 0; S.W = 0; bar.classList.remove("busy"); size(); paintBar(); return; } }
       chunks = []; rec.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
       rec.onstop = () => { const blob = chunks.length ? new Blob(chunks, { type: rec.mimeType || mime || "video/webm" }) : null, keep = S.keep; close(false); if (!keep) return;
         if (!blob) { toast("Bản ghi trống."); return; } showRecResult(blob, true, { again: () => card.isConnected && openStudio(card), info: `${W}×${H} · ${ARS[S.ar].t}` }); };
-      alive = true; const loop = ts => { if (!alive) return; if (ts - tPrev > 30) { tPrev = ts; try { frame(); } catch (e) { console.warn(e); } } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+      alive = true; const IV = 1000 / FPS; const loop = ts => { if (!alive) return; if (ts >= tPrev - 2) { tPrev = Math.max(tPrev + IV, ts + IV / 2); try { frame(); } catch (e) { console.warn(e); } } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
       S.tick = setInterval(() => { if (alive && document.hidden) frame(); }, 200);
       S.state = "rec"; acc = 0; t0 = Date.now(); rec.start(1000); bar.classList.remove("busy"); brand.querySelector(".stClock").hidden = false;
       clock = setInterval(() => { const t = fmtT(Math.round(elapsed() / 1000)), b = bar.querySelector(".stTime b"); if (b) b.textContent = t; brand.querySelector(".stClock").textContent = t; }, 500);
