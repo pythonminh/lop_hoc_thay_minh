@@ -826,7 +826,13 @@
     const chs = plan.map(c => ({ name: c.chapter, lessons: c.lessons.map(l => ({ name: l, files: [] })), extra: new Map() }));
     const other = { name: "Tài liệu khác", lessons: [], extra: new Map() };
     const byNum = new Map(); chs.forEach(c => c.lessons.forEach(l => { const n = /^Bài (\d+)\./.exec(l.name); if (n) byNum.set(+n[1], l); }));
+    const dyn = new Map(); // chương riêng: chuyên đề, trải nghiệm, kế hoạch giáo dục
     for (const f of list) {
+      if (/^(Chuyên đề|Hoạt động trải nghiệm|Kế hoạch)/i.test(f.chapter || "")) {
+        if (!dyn.has(f.chapter)) dyn.set(f.chapter, { name: f.chapter, lessons: [], extra: new Map() });
+        const c = dyn.get(f.chapter); let l = c.lessons.find(x => x.name === f.lesson);
+        if (!l) c.lessons.push(l = { name: f.lesson || "Chung", files: [] }); l.files.push(f); continue;
+      }
       const n = /Bài\s*(\d+)/i.exec(f.lesson || "");
       let target = n && byNum.get(+n[1]);
       if (!target && f.lesson) { const k = fold(f.lesson.replace(/^L\d+C\d+\s*/, "")); if (k.length > 3) target = chs.flatMap(c => c.lessons).find(l => fold(l.name).includes(k)); }
@@ -836,7 +842,8 @@
       if (!c.extra.has(key)) c.extra.set(key, []); c.extra.get(key).push(f);
     }
     if (other.extra.size) chs.push(other);
-    return chs;
+    const ds = [...dyn.values()].sort((a, b) => coll.compare(a.name, b.name)); ds.forEach(c => c.lessons.sort((a, b) => coll.compare(a.name, b.name)));
+    return [...ds.filter(c => /^Kế hoạch/i.test(c.name)), ...chs, ...ds.filter(c => !/^Kế hoạch/i.test(c.name))];
   }
   const fileChips = fs => fs.sort((a, b) => (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9) || coll.compare(a.path, b.path) || coll.compare(a.title, b.title))
     .map(f => `<a class="fileChip k-${f.kind}" href="#/f/${f.id}"><span>${esc(f.title)}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`).join("");

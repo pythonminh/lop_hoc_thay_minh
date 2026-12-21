@@ -1,0 +1,517 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 8. Tổng và hiệu của hai vectơ
+% Loại: Kế hoạch bài dạy (chỉ ADMIN xem)
+
+\section{Kế hoạch bài dạy – Bài 8. Tổng và hiệu của hai vectơ}
+
+\begin{kienthuc}
+\textbf{Thời lượng theo KHGD: 2 tiết} (tiết PPCT 28–29); tuần 10.
+
+\textbf{Yêu cầu cần đạt (KHGD):}
+\begin{itemize}
+\item Thực hiện được các phép toán tổng và hiệu hai vectơ.
+\item Mô tả được trung điểm của đoạn thẳng, trọng tâm tam giác bằng vectơ.
+\item Vận dụng vectơ trong bài toán tổng hợp lực, tổng hợp vận tốc.
+\end{itemize}
+\end{kienthuc}
+
+\textit{(2 tiết)}
+
+\subsection{I. MỤC TIÊU}
+
+1. Kiến thức
+
+Học xong bài này, HS đạt các yêu cầu sau:
+
+\begin{itemize}
+
+\item Thực hiện được các phép toán cộng, trừ vectơ.
+
+\item Mô tả được trung điểm của đoạn thẳng, trọng tâm của tam giác bằng vectơ.
+
+\item Vận dụng vectơ trong giải các bài toán tổng hợp, phân tích lực, tổng hợp vận tốc.
+
+\end{itemize}
+
+2. Năng lực
+
+\textit{\textbf{Năng lực chung:}}
+
+\begin{itemize}
+
+\item Năng lực tự chủ và tự học trong tìm tòi khám phá
+
+\item Năng lực giao tiếp và hợp tác trong trình bày, thảo luận và làm việc nhóm
+
+\item Năng lực giải quyết vấn đề và sáng tạo trong thực hành, vận dụng.
+
+\end{itemize}
+
+\textit{\textbf{Năng lực riêng:}}
+
+\begin{itemize}
+
+\item Tư duy và lập luận toán học: So sánh, phân tích dữ liệu tìm ra mối liên hệ giữa các đối tượng đã cho và nội dung bài học về tổng và hiệu của hai vectơ, từ đó có thể áp dụng kiến thức đã học để giải quyết các bài toán.
+
+\item Mô hình hóa toán học, giải quyết vấn đề toán học: thiết lập đối tượng toán học, tính toán với tổng hiệu của hai vectơ từ đó, giải quyết các vấn đề liên quan tới các đại lượng đó.
+
+\item Giao tiếp toán học.
+
+\item Sử dụng công cụ, phương tiện học toán.
+
+\end{itemize}
+
+3. Phẩm chất
+
+\begin{itemize}
+
+\item Có ý thức học tập, ý thức tìm tòi, khám phá và sáng tạo, có ý thức làm việc nhóm, tôn trọng ý kiến các thành viên khi hợp tác.
+
+\item Chăm chỉ tích cực xây dựng bài, có trách nhiệm, chủ động chiếm lĩnh kiến thức theo sự hướng dẫn của GV.
+
+\end{itemize}
+
+\subsection{II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU}
+
+\begin{itemize}
+
+\item GV: KHBD, SGK, SBT Toán 10, bài trình chiếu (Slide), phòng thực hành máy tính kết nối Internet, máy chiếu.
+
+\item HS: SGK, SBT Toán 10 – Kết nối tri thức, vở ghi.
+
+\end{itemize}
+
+\subsection{III. TIẾN TRÌNH DẠY HỌC}
+
+\begin{hoatdong}{MỞ ĐẦU – HOẠT ĐỘNG KHỞI ĐỘNG}
+
+\textbf{a) Mục tiêu:}
+
+- HS thấy nhu cầu thiết lập các phép toán trên vectơ tương thích với các phép hợp lực, tổng hợp vận tốc.
+
+\textbf{b) Nội dung:} HS đọc tình huống mở đầu, suy nghĩ trả lời câu hỏi.
+
+\textbf{c) Sản phẩm:} HS trả lời được câu hỏi mở đầu, bước đầu có hình dung về việc phải thiết lập phép toán giữa các vectơ.
+
+\textbf{d) Tổ chức thực hiện:}
+
+\textbf{Bước 1: Chuyển giao nhiệm vụ:}
+
+- GV yêu cầu HS đọc tình huống mở đầu:
+
+Một con tàu chuyển động từ bờ bên này sáng bờ bên kia của một dòng sông với vận tốc riêng không đổi. Giả sử vận tốc dòng nước là không đổi và đáng kể, các yếu tố bên ngoài khác không ảnh hưởng đến vận tốc thực tế của tàu. Nếu không quan tâm đến điểm đến thì cần giữ lái cho tàu tạo với bờ sông một góc bao nhiêu để tàu sang bờ bên kia được nhanh nhất?
+
+\includegraphics[width=7.6cm]{t10khbd-88.png}
+
+- GV đặt vấn đề:
+
+\textit{+ Vận tốc thực tế của tàu phụ thuộc vào những vận tốc nào?}
+
+\textit{+ Hướng của tàu đi có theo hướng ban đầu không, hay theo một hướng khác?}
+
+\textbf{Bước 2: Thực hiện nhiệm vụ:}
+
+- HS quan sát và chú ý lắng nghe, thảo luận nhóm đôi hoàn thành yêu cầu.
+
+\textbf{Bước 3: Báo cáo, thảo luận:}
+
+- GV gọi một số HS trả lời, HS khác nhận xét, bổ sung.
+
+\textbf{\underline{HS trả lời:}}
+
+\textit{+ Vận tốc thực tế của tàu phụ thuộc vào vận tốc riêng của tàu (đối với dòng nước) và vận tốc của dòng nước (đối với bờ).}
+
+\textit{+ Dự đoán: hướng của tàu không đi theo hướng ban đầu mà sẽ bị lệch so với ban đầu, vì do dòng nước đẩy.}
+
+\textbf{Bước 4: Kết luận, nhận định:}
+
+- GV nhận xét, đánh giá và kết luận.
+
+- GV đánh giá kết quả của HS, trên cơ sở đó dẫn dắt HS vào bài học mới: "Vận tốc thực tế của con tàu trên sông đối với bờ phụ thuộc vào vận tốc riêng của tàu (đối với dòng nước) và vận tốc của dòng nước (đối với bờ). Tương tự, một vật thường chịu tác động của nhiều lực. Ta đã biết dùng vectơ để biểu diễn các đại lượng đó; bài học này xây dựng các phép toán trên vectơ, tương thích với việc tổng hợp vận tốc, tổng hợp và phân tích lực."
+
+\subsubsection{HÌNH THÀNH KIẾN THỨC MỚI}
+
+\subsubsection{🕘 TIẾT 1: TỔNG, HIỆU CỦA HAI VECTƠ.}
+
+SỰ BIỂU THỊ TRUNG ĐIỂM CỦA ĐOẠN THẲNG VÀ
+
+TRỌNG TÂM CỦA TAM GIÁC BẰNG VECTƠ
+
+\paragraph{Hoạt động 1: Tổng, hiệu của hai vectơ và sự biểu thị trung điểm của đoạn thẳng và trọng tâm của tam giác bằng vectơ}
+
+\textbf{a) Mục tiêu:}
+
+- Phát biểu được và thực hiện được các phép toán tổng, hiệu của hai vectơ theo định nghĩa và theo quy tắc.
+
+- HS sử dụng quy tắc cộng, vectơ đối để biểu thị trung điểm đoạn thẳng, trọng tâm tam giác theo vectơ.
+
+\textbf{b) Nội dung:}
+
+HS đọc SGK, nghe giảng, thực hiện các nhiệm vụ được giao, suy nghĩ làm các HĐ 1, 2, 3, 4, Ví dụ 1, 2, 3, 4, Luyện tập 1.
+
+\textbf{c) Sản phẩm:} HS hình thành được kiến thức bài học, tính được tổng và hiệu của hai vectơ.
+
+\textbf{d) Tổ chức thực hiện:}
+
+\subsubsection{🕘 TIẾT 2: VẬN DỤNG PHÉP TOÁN VECTƠ ĐỂ BIỂU DIỄN}
+
+HỢP LỰC VÀ TỔNG HỢP VẬN TỐC
+
+\paragraph{Hoạt động 2: Vận dụng phép toán vectơ để biểu diễn hợp lực và tổng hợp vận tốc}
+
+\textbf{a) Mục tiêu:}
+
+- HS vận dụng tổng, hiệu hai vectơ để tổng hợp lực, tổng hợp vận tốc, vận dụng giải quyết các bài toán tính toán, chứng minh và bài toán thực tế.
+
+\textbf{b) Nội dung:} HS quan sát SGK để tìm hiểu nội dung kiến thức theo yêu cầu của GV, chú ý nghe giảng, làm Luyện tập 2.
+
+\textbf{c) Sản phẩm:} HS nêu được, giải được
+
+\textbf{d) Tổ chức thực hiện:}
+
+\textbf{Bước 1: Chuyển giao nhiệm vụ:}
+
+- GV cho HS nhắc lại các quy tắc ba điểm, quy tắc hiệu.
+
+- GV yêu cầu HS thảo luận nhóm đôi, hoàn thành \textbf{Luyện tập 2}. GV gợi ý:
+
+Cách 1:
+
+\textit{+ Để thực hiện phép cộng giữa} $\overrightarrow{OA}$ \textit{và} $\overrightarrow{OB}$ \textit{ta có thể sử dụng quy tắc nào?}
+
+(Quy tắc hình bình hành vì chung gốc)
+
+\textit{+ GV hướng dẫn HS vẽ thêm các hình bình hành để thực hiện.}
+
+Cách 2:
+
+\textit{+ Sử dụng tính chất của trung điểm đoạn thẳng của bài trước ta có điều gì?}
+
+($\overrightarrow{MA} + \overrightarrow{MB} = \overrightarrow{0}$,$\overrightarrow{NC} + \overrightarrow{ND} = \overrightarrow{0}$).
+
+\textit{+ Viết vectơ} $\overrightarrow{MA}$ \textit{theo hai vectơ} $\overrightarrow{OA}$ \textit{và} $\overrightarrow{OM}$\textit{, tương tự với các vectơ khác. Ta có thể suy ra điều gì?}
+
++ GV hướng dẫn HS viết thành tổng
+
+$\overrightarrow{OM} + \overrightarrow{OM} + \overrightarrow{ON} + \overrightarrow{ON}$ rồi nhận xét tính chất của các vectơ, từ đó suy ra tổng bằng $\overrightarrow{0}$.
+
+- GV nhắc lại phần mở đầu bài học về tổng hợp vận tốc.
+
+Cho HS đọc phần chú ý, giảng giải cho HS.
+
+- HS thảo luận, đọc hiểu \textbf{Ví dụ 4}. GV hướng dẫn.
+
+- HS thảo luận nhóm 4, làm \textbf{Vận dụng}. Gợi ý:
+
+\textit{+ Khẩu pháo chịu 3 lực là các loại lực nào, được biểu diễn bởi các vectơ nào trên hình vẽ?}
+
+\textit{+ Để kéo khẩu pháp lên thì mối quan hệ của 3 lực như thế nào?}
+
+($\left| \overrightarrow{F} \right| > \left| \overrightarrow{P} + \overrightarrow{w} \right|$).
+
+\includegraphics[width=4.8cm]{t10khbd-89.png}
+
+\textit{+ Gọi hợp lực} $\overrightarrow{P} + \overrightarrow{w} = \overrightarrow{T}$\textit{, tính độ lớn của lực T.}
+
+\textit{Từ đó giải quyết bài toán.}
+
+\textbf{Bước 2: Thực hiện nhiệm vụ:}
+
+- HS theo dõi SGK, chú ý nghe, tiếp nhận kiến thức, hoàn thành các yêu cầu, hoạt động nhóm, suy nghĩ bài toán.
+
+- GV: quan sát và trợ giúp HS.
+
+\textbf{Bước 3: Báo cáo, thảo luận:}
+
+- Đại diện nhóm trình bày bài tập.
+
+- HS giơ tay phát biểu, lên bảng trình bày
+
+- HS khác nhận xét, bổ sung.
+
+\textbf{Bước 4: Kết luận, nhận định:} GV tổng quát lưu ý lại kiến thức trọng tâm và yêu cầu HS ghi chép đầy đủ vào vở.
+
+\begin{sanpham}
+
+\textbf{Luyện tập 2:}
+
+Cách 1: Sử dụng quy tắc hình bình hành
+
+Lấy K và L lần lượt đối xứng với O qua M và N. Khi đó các tứ giác AOBK, CODL là các hình bình hành.
+
+\includegraphics[width=4.5cm]{t10khbd-90.png}
+
+Hơn nữa, do O là trung điểm của MN nên
+
+OK = 2OM = 2ON = OL, do đó O cũng là trung điểm của KL. Suy ra $\overrightarrow{OK} + \overrightarrow{OL} = \overrightarrow{0}$.
+
+Từ đó suy ra:
+
+\[{\overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC} + \overrightarrow{OD}
+}{= \left( \overrightarrow{OA} + \overrightarrow{OB} \right) + \left( \overrightarrow{OC} + \overrightarrow{OD} \right)
+}{= \overrightarrow{OK} + \overrightarrow{OL} = \overrightarrow{0}}\]
+
+Cách 2:
+
+Do M là trung điểm của AB nên ta có: $\overrightarrow{MA} + \overrightarrow{MB} = \overrightarrow{0}$
+
+\[\Rightarrow \overrightarrow{OA} - \overrightarrow{OM} + \overrightarrow{OB} - \overrightarrow{OM} = \overrightarrow{0}\]
+
+Hay $\overrightarrow{OA} + \overrightarrow{OB} = \overrightarrow{OM} + \overrightarrow{OM}$
+
+Tương tự ta có: $\overrightarrow{OC} + \overrightarrow{OD} = \overrightarrow{ON} + \overrightarrow{ON}$
+
+Từ đó suy ra:
+
+\[{\overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC} + \overrightarrow{OD}
+}{= \overrightarrow{OM} + \overrightarrow{OM} + \overrightarrow{ON} + \overrightarrow{ON}
+}{= \overrightarrow{0}}\]
+
+\textbf{Chú ý:}
+
+Phép cộng vectơ tương ứng với các quy tắc tổng hợp lực, tổng hợp vận tốc:
+
+- Nếu hai lực cùng tác động vào chất điểm A và được biểu diễn bởi các vectơ $\overrightarrow{u_{1}},\overrightarrow{u_{2}}$ thì hợp lực tác động vào A được biểu diễn bởi vectơ $\overrightarrow{u_{1}} + \overrightarrow{u_{2}}$.
+
+- Nếu một con thuyền di chuyển trên sông với vận tốc riêng (vận tốc so với dòng nước) được biểu diễn bởi vectơ $\overrightarrow{v_{r}}$ và vận tốc của dòng nước (so với bờ) được biểu diễn bởi vectơ $\overrightarrow{v_{n}}$ thì vận tốc thực tế của thuyền (so với bờ) được biểu diễn bởi vectơ $\overrightarrow{v_{r}} + \overrightarrow{v_{n}}$.
+
+\textbf{Ví dụ 4:} Giải bài toán trong tình huống mở đầu
+
+\textbf{Vận dụng:}
+
+Lực tổng hợp của trọng lực $\overrightarrow{P}$ và phản lực $\overrightarrow{w}$ là lực $\overrightarrow{T}$theo phương dốc, hướng từ đỉnh dốc xuống chân dốc, có độ lớn bằng $\left| \overrightarrow{P} \right|.\sin 30^{o}$=11074 (N). Bởi vậy, để kéo được pháo lên dốc, lực kéo $\overrightarrow{F}$cần phải có độ lớn lớn hơn độ lớn của lực $\overrightarrow{T}$. Và do đó $\left| \overrightarrow{F} \right| > \left| \overrightarrow{T} \right|$=11074 (N).
+
+Do $\frac{11074}{100} = 110,74$nên nếu lực kéo của mỗi người bằng 100 N thì cần tối thiểu 111 người để kéo pháo lên dốc.
+
+\includegraphics[width=4.8cm]{t10khbd-89.png}
+
+\end{sanpham}
+
+\subsubsection{HOẠT ĐỘNG LUYỆN TẬP}
+
+\textbf{a) Mục tiêu:} Học sinh củng cố lại kiến thức của bài học.
+
+\textbf{b) Nội dung:} HS vận dụng các kiến thức của bài học làm phần bài tập trắc nghiệm và Bài 4.6, 4.7, 4.8 (SGK – tr 54).
+
+\textbf{c) Sản phẩm học tập:} HS giải được bài về chứng minh đẳng thức chứa vectơ, tính tổng hoặc hiệu của các vectơ.
+
+\textbf{d) Tổ chức thực hiện:}
+
+\textbf{Bước 1: Chuyển giao nhiệm vụ:}
+
+- GV tổng hợp các kiến thức cần ghi nhớ cho HS.
+
+- GV tổ chức cho HS hoạt động theo nhóm đôi \textbf{Bài 4.6, 4.7, 4.8} (SGK – tr 54).
+
+\textbf{Câu 1:} Cho 4 điểm bất kỳ $A,B,C,D$. Đẳng thức nào sau đây là đúng:
+
+\textbf{A.} $\overrightarrow{OA} = \overrightarrow{CA} + \overrightarrow{CO}$. \textbf{B.} $\overrightarrow{BC} + \overrightarrow{CA} + \overrightarrow{AB} = \overrightarrow{0}$.
+
+\textbf{C.} $\overrightarrow{BA} = \overrightarrow{OB} + \overrightarrow{AO}$. \textbf{D.} $\overrightarrow{OA} = \overrightarrow{OB} + \overrightarrow{AB}$.
+
+\textbf{Câu 2:} Cho 4 điểm bất kì $A,B,C,O$. Đẳng thức nào sau đây đúng?
+
+\textbf{A.} $\overrightarrow{OA} = \overrightarrow{OB} + \overrightarrow{AB}$. \textbf{B.} $\overrightarrow{AB} = \overrightarrow{OB} + \overrightarrow{OA}$.
+
+\textbf{C.} $\overrightarrow{AB} = \overrightarrow{AC} + \overrightarrow{BC}$. \textbf{D.} $\overrightarrow{OA} = \overrightarrow{CA} + \overrightarrow{OC}$.
+
+\textbf{Câu 3:} Cho hình bình hành $ABCD$có tâm $O$. Khẳng định nào sau đây là đúng:
+
+\textbf{A.} $\overrightarrow{AO} + \overrightarrow{BO} = \overrightarrow{BD}$. \textbf{B.} $\overrightarrow{AO} + \overrightarrow{AC} = \overrightarrow{BO}$.
+
+\textbf{C.} $\overrightarrow{OB} + \overrightarrow{AO} = \overrightarrow{CD}$. \textbf{D.} $\overrightarrow{AB} + \overrightarrow{CA} = \overrightarrow{DA}$.
+
+\textbf{Câu 4:} Cho bốn điểm $A,B,C,D$phân biệt. Khi đó vectơ $\overrightarrow{u} = \overrightarrow{AD} + \overrightarrow{BA} + \overrightarrow{CB} + \overrightarrow{DC}$bằng:
+
+\textbf{A.} $\overrightarrow{u} = \overrightarrow{AD}$. \textbf{B.} $\overrightarrow{u} = \overrightarrow{0}$.
+
+\textbf{C.} $u = \overrightarrow{CD}$. \textbf{D.} $\overrightarrow{u} = \overrightarrow{AC}$.
+
+\textbf{Câu 5:} Cho 4 điểm bất kỳ $A,B,C,O$. Đẳng thức nào sau đây là đúng:
+
+\textbf{A.} $\overrightarrow{OA} = \overrightarrow{CA} + \overrightarrow{OC}$. \textbf{B.} $\overrightarrow{AB} = \overrightarrow{AC} + \overrightarrow{BC}$.
+
+\textbf{C.} $\overrightarrow{AB} = \overrightarrow{OB} + \overrightarrow{OA}$. \textbf{D.} $\overrightarrow{OA} = \overrightarrow{OB} + \overrightarrow{AB}$.
+
+\textbf{Câu 6:} Cho 6 điểm $A,B,C,D,E,F$. Tổng véc tơ: $\overrightarrow{AB} + \overrightarrow{CD} + \overrightarrow{EF}$ bằng
+
+\textbf{A.} $\overrightarrow{AF} + \overrightarrow{CE} + \overrightarrow{DB}$. \textbf{B.} $\overrightarrow{AE} + \overrightarrow{CB} + \overrightarrow{DF}$.
+
+\textbf{C.} $\overrightarrow{AD} + \overrightarrow{CF} + \overrightarrow{EB}$. \textbf{D.} $\overrightarrow{AE} + \overrightarrow{BC} + \overrightarrow{DF}$.
+
+\textbf{Câu 7:} Cho hình vuông $ABCD$ có cạnh bằng $a$. Khi đó $\left| \overrightarrow{AB} + \overrightarrow{AC} \right|$ bằng:
+
+\textbf{A.} $\frac{a\sqrt{5}}{2}$. \textbf{B.} $\frac{a\sqrt{3}}{2}$. \textbf{C.} $\frac{a\sqrt{3}}{3}$. \textbf{D.} $a\sqrt{5}$.
+
+\textbf{Câu 8:} Cho tam giác đều$ABC$cạnh$a$, trọng tâm là $G$. Phát biểu nào là đúng?
+
+\textbf{A.} $\overrightarrow{AB} = \overrightarrow{AC}$.
+
+\textbf{B.} $\overrightarrow{GA} = \overrightarrow{GB} = \overrightarrow{GC}$.
+
+\textbf{C.} $\left| \overrightarrow{AB} + \overrightarrow{AC} \right| = 2a$.
+
+\textbf{D.} $\left| \overrightarrow{AB} + \overrightarrow{AC} \right| = \sqrt{3}\left| \overrightarrow{AB} + \overrightarrow{CA} \right|$.
+
+\textbf{Câu 9:} Cho hình bình hành ABCD với I là giao điểm của 2 đường chéo. Khẳng định nào sau đây là khẳng định \textbf{sai}?
+
+\textbf{A.} $\overrightarrow{IA} - \overrightarrow{CI} = \overrightarrow{0}$ \textbf{B.} $\overrightarrow{AB} = \overrightarrow{DC}$
+
+\textbf{C.} $\overrightarrow{AC} = \overrightarrow{BD}$ \textbf{D.} $\overrightarrow{AB} - \overrightarrow{DA} = \overrightarrow{AC}$
+
+\textbf{Câu 10:} Cho hình bình hành$ABCD$,với giao điểm hai đường chéo là$I$. Khi đó:
+
+\textbf{A.} $\overrightarrow{AB} - \overrightarrow{AI} = \overrightarrow{BI}$. \textbf{B.} $\overrightarrow{AB} - \overrightarrow{DA} = \overrightarrow{BD}$.
+
+\textbf{C.} $\overrightarrow{AB} - \overrightarrow{DC} = \overrightarrow{0}$. \textbf{D.} $\overrightarrow{AB} - \overrightarrow{DB} = \overrightarrow{0}$.
+
+\textbf{Bước 2: Thực hiện nhiệm vụ:}
+
+- HS quan sát và chú ý lắng nghe, thảo luận nhóm 2, hoàn thành các bài tập GV yêu cầu.
+
+- HS suy nghĩ trả lời bài tập trắc nghiệm.
+
+- GV quan sát và hỗ trợ.
+
+\textbf{Bước 3: Báo cáo, thảo luận:}
+
+- Câu trắc nghiệm: HS trả lời nhanh, giải thích được đáp án, các HS khác nhận xét và bổ sung.
+
+- Mỗi bài tập GV mời HS trình bày. Các HS khác chú ý chữa bài, theo dõi nhận xét bài trên bảng.
+
+\textbf{\underline{Đáp án bài tập SGK:}}
+
+\textbf{Bài 4.6:}
+
+a) Xét vế trái:
+
+$\left( \overrightarrow{AB} + \overrightarrow{BC} \right) + \overrightarrow{CD} + \overrightarrow{DA} = \overrightarrow{AC} + \overrightarrow{CD} + \overrightarrow{DA} = \overrightarrow{AD} + \overrightarrow{DA} = \overrightarrow{AD} - \overrightarrow{AD} = \overrightarrow{0}$
+
+Vậy $\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CD} + \overrightarrow{DA} = \overrightarrow{0}$
+
+b) Xét vế trái: $\overrightarrow{AC} - \overrightarrow{AD} = \overrightarrow{DC}$
+
+Vế phải: $\overrightarrow{BC} - \overrightarrow{BD} = \overrightarrow{DC}$
+
+Vậy $\overrightarrow{AC} - \overrightarrow{AD}$= $\overrightarrow{BC} - \overrightarrow{BD}$
+
+\textbf{Bài 4.7.} Giả sử tìm được điểm $M$ thoả mãn $\overrightarrow{BM} = \overrightarrow{AB} + \overrightarrow{AD}$.
+
+\includegraphics[width=8.8cm]{t10khbd-91.jpeg}
+
+Khi đó, theo quy tắc hình bình hành ta được $\overrightarrow{BM} = \overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}$. Từ đó, theo kết quả Bài tập 4.3, tứ giác $ABMC$ là một hình bình hành. Vậy điểm $M$ cần tìm là đỉnh thứ tư của hình bình hành dựng trên hai cạnh $AB,AC$.
+
+Do tứ giác $ABMC$ là hình bình hành nên $\overrightarrow{AB} = \overrightarrow{CM}$. (1)
+
+Do tứ giác $ABCD$ là hình bình hành nên $\overrightarrow{AB} = \overrightarrow{DC} = - \overrightarrow{CD}$. (2)
+
+Từ (1) và (2) suy ra $\overrightarrow{CD}$ và $\overrightarrow{CM}$ là hai vectơ đối nhau.
+
+\textbf{Bài 4.8.}
+
++) $\overrightarrow{AB} - \overrightarrow{AC} = \overrightarrow{CB} \Rightarrow \left| \overrightarrow{AB} - \overrightarrow{AC} \right| = \left| \overrightarrow{CB} \right| = a$
+
++) Dựng hình bình hành ABDC có: $\overrightarrow{AB} + \overrightarrow{AC} = \overrightarrow{AD}$
+
+Gọi I là giao của AD và CB, AD = 2AI. Vì tam giác ABC là tam giác đều nên AI vừa là đường cao vừa là đường trung tuyến của tam giác ABC, ta có: $AI = \frac{a\sqrt{3}}{2}$.
+
+\[\Rightarrow AD = 2.AI = a\sqrt{3}\]
+
+Vậy $\left| \overrightarrow{AB} + \overrightarrow{AC} \right| = a\sqrt{3}$.
+
+\includegraphics[width=6.4cm]{t10khbd-92.png}
+
+\textbf{\underline{Đáp án câu hỏi trắc nghiệm:}}
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}
+\hline
+
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\hline
+
+B & D & D & B & A & C & D & D & C & C \\
+\hline
+
+\end{tabular}
+\end{center}
+
+\textbf{Bước 4: Kết luận, nhận định:}
+
+- GV chữa bài, chốt đáp án, tuyên dương các hoạt động tốt, nhanh và chính xác.
+
+\subsubsection{HOẠT ĐỘNG VẬN DỤNG}
+
+\textbf{a) Mục tiêu:}
+
+- Học sinh thực hiện làm bài tập vận dụng để nắm vững kiến thức.
+
+- HS thấy sự liên hệ của toán học với thực tế và các môn học khác.
+
+\textbf{b) Nội dung:} HS sử dụng SGK và vận dụng kiến thức đã học để làm bài tập Bài 4.9, 4.10 (SGK – tr54)
+
+\textbf{c) Sản phẩm:} HS vận dụng kiến thức đã học giải quyết được bài toán về tổng hợp vận tốc và tổng hợp lực.
+
+\textbf{d) Tổ chức thực hiện:}
+
+\textbf{Bước 1: Chuyển giao nhiệm vụ}}\textbf{
+
+- GV yêu cầu HS hoạt động nhóm 4 hoàn thành bài tập \textbf{Bài 4.9, 4.10} (SGK – tr54)
+
+\textbf{Bước 2: Thực hiện nhiệm vụ}}\textbf{
+
+- HS tự phân công nhóm trưởng, hợp tác thảo luận đưa ra ý kiến.
+
+- GV điều hành, quan sát, hỗ trợ.
+
+\textbf{Bước 3: Báo cáo, thảo luận}}\textbf{
+
+- Bài tập: đại diện nhóm trình bày kết quả thảo luận, các nhóm khác theo dõi, đưa ý kiến.
+
+\textbf{\underline{Đáp án:}}
+
+\textbf{Bài 4.9.} Vectơ $\overrightarrow{OA}$ biểu diễn cho lực ${\overrightarrow{F}}_{1}$, vectơ $\overrightarrow{OB}$ biểu diễn cho lực $\overrightarrow{F_{2}}$ và vectơ $\overrightarrow{OC}$ biểu diễn cho hợp lực $\overrightarrow{F}$.
+
+Trong tam giác $OAC$ có
+
+\[OA = \left| {\overrightarrow{F}}_{1} \right| = 3,AC = OB = \left| \overrightarrow{F_{2}} \right| = 2\]
+
+và $\widehat{OAC} = 180^{\circ} - \widehat{AOB} = 60^{\circ}$.
+
+Theo định lí côsin, ta có $|\overrightarrow{F}| = OC = \sqrt{AO^{2} + AC^{2} - 2 \cdot AO \cdot AC \cdot cos\widehat{OAC}} = \sqrt{7}(\text{ }N)$.
+
+\includegraphics[width=9.5cm]{t10khbd-93.jpeg}
+
+\textbf{Bài 4.10.} Biểu thị hai bờ sông là hai đường thẳng song song $d_{1}$ và $d_{2}$. Giả sử tàu thứ nhất xuất phát từ $A$ hướng về hạ lưu và tàu thứ hai xuất phát từ $B$ hướng về thượng nguồn.
+
+\includegraphics[width=15.2cm]{t10khbd-94.jpeg}
+
+Ta sử dụng các vectơ $\overrightarrow{v},\overrightarrow{v_{1}},\overrightarrow{v_{2}}$ để biểu diễn cho vận tốc của dòng nước, vận tốc riêng của tàu thứ nhất và tàu thứ hai.
+
+Lấy các điểm $K,M$ sao cho $\overrightarrow{BK} = \overrightarrow{v_{2}},\overrightarrow{AM} = \overrightarrow{v_{1}}$. Từ giả thiết suy ra tứ giác $ABKM$ là một hình thang cân.
+
+Lấy các điểm $L,N$ sao cho $\overrightarrow{KL} = \overrightarrow{v} = \overrightarrow{MN}$. Khi đó $K,L,M,N$ cùng nằm trên một đường thẳng song song với $d_{1},d_{2}$ và các vectơ $\overrightarrow{AN} = \overrightarrow{v_{1}} + \overrightarrow{v},\overrightarrow{BL} = \overrightarrow{v_{2}} + \overrightarrow{v}$ tương ứng biểu diễn cho vận tốc thực của tàu thứ nhất và tàu thứ hai.
+
+Khi đó tàu thứ nhất chuyển động theo hướng $\overrightarrow{AN}$ đến đích là điểm $D$ và tàu thứ hai chuyển động theo hướng $\overrightarrow{BL}$ và đến đích là điểm $C$ bên bờ đối diện.
+
+Do các đường thẳng $KL,MN,d_{1},d_{2}$ đôi một song song, nên theo định lí Thales $\frac{AD}{AN} = \frac{BC}{BL}$. Suy ra hai tàu cần thời gian như nhau để sang được đến bờ bên kia.
+
+Bởi vậy cả hai tàu sang đến bờ bên kia cùng một lúc.
+
+\textbf{Bước 4: Kết luận, nhận định}}\textbf{
+
+- GV nhận xét, đánh giá, đưa ra đáp án đúng, chú ý các lỗi sai của học sinh hay mắc phải.
+
+\textbf{* HƯỚNG DẪN VỀ NHÀ}
+
+\begin{itemize}
+
+\item Ghi nhớ kiến thức trong bài.
+
+\item Hoàn thành các bài tập trong SBT
+
+\item Chuẩn bị bài mới "\textbf{Tích của một vectơ với một số}"
+
+\end{itemize}
