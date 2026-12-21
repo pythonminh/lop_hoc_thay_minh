@@ -529,3 +529,12 @@ body.focusOn{overflow:hidden}body.focusOn .examBar,body.focusOn .top{visibility:
 .dImg>img{width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .dImgH{position:absolute;right:-9px;bottom:-9px;width:20px;height:20px;border-radius:50%;background:#1f63b0;border:2px solid #fff;cursor:nwse-resize}
 .dImgBar{position:absolute;left:0;top:-38px;display:flex;gap:6px;white-space:nowrap;cursor:default}
+
+.dImgRot{position:absolute;inset:0;transform-origin:50% 50%;outline:2px dashed #1f63b0}
+.dImg{outline:0!important;background:transparent!important}
+.dImgC{width:100%;height:100%;display:block;pointer-events:none}
+.dImgA{position:absolute;left:calc(50% - 10px);top:-34px;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #1f63b0;cursor:grab}
+.dImgA::after{content:"";position:absolute;left:7px;top:18px;width:2px;height:14px;background:#1f63b0}
+.dImg.cropping .dImgH,.dImg.cropping .dImgA{display:none}.dImg.cropping{cursor:crosshair}
+.dCrop{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px #0007,0 0 0 1px #1f63b0;pointer-events:none}
+.dImgBar{flex-wrap:wrap;top:calc(100% + 16px)!important}
