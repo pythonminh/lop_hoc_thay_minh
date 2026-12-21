@@ -605,3 +605,17 @@ body.studioOn .top,body.studioOn .examBar{visibility:hidden}
 .stCount{position:fixed;inset:0;z-index:1700;display:grid;place-items:center;font:900 min(30vw,30vh)/1 system-ui,sans-serif;color:#fff;text-shadow:0 8px 40px #000a;pointer-events:none;animation:stPop .8s ease-out}
 @keyframes stPop{from{transform:scale(1.4);opacity:0}30%{opacity:1}to{transform:scale(1)}}
 @media (max-width:600px){.stBar .stSeg button{padding:5px 6px;font-size:12px}.stBar .stB{min-width:34px;padding:5px 7px}}
+
+/* điện thoại dọc: đầu câu gọn trên 1 hàng */
+@media (max-width:600px){
+  .qh{flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.qh::-webkit-scrollbar{display:none}
+  .qh>*{flex:0 0 auto;white-space:nowrap}
+  .qno{font-size:13px;padding:4px 9px}
+  .qtype{font-size:11px;padding:2px 6px}
+  .qlv{font-size:11px;padding:2px 6px;gap:3px}.qlv i{display:none}
+  .qcl,.dangName{font-size:11.5px}
+  .qh .btn.sm{font-size:12px;padding:4px 7px;min-height:0}
+  .qh .lg{display:none}
+}
+@media (max-width:420px){.qh .lg2{display:none}.qh .recQ{color:#d8443a}.qh .btn.sm{padding:4px 8px;font-size:14px}}
+@media (max-width:375px){.qh{gap:3px}.qno{padding:3px 7px;font-size:12.5px}.qtype,.qlv{font-size:10.5px;padding:2px 5px}.qh .btn.sm{padding:3px 6px;font-size:13px}}
