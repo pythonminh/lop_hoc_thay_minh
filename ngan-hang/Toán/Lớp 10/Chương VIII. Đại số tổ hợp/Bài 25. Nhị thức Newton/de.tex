@@ -1,0 +1,552 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VIII. Đại số tổ hợp
+% Bài: Bài 25. Nhị thức Newton
+% Số câu: 26
+% Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C8B3-Nhithucnewton.tex của thầy Minh
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%%----------Câu 1----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-4]
+	Tìm số hạng tự do trong khai triển biểu thức $(-x^2+1)^{5}$.
+	\choice
+	{\True $1$}
+	{$-2$}
+	{$3$}
+	{$0$}
+	\loigiai{
+		Theo khai triển Nhị thức Newton
+		$$(-x^2+1)^5=\sum_{k=0}^{5}\mathrm C_5^k(-x^2)^k\cdot 1^{5-k}.$$
+		Số hạng tổng quát là 
+		$$T_{k+1}=\mathrm C_5^k(-1)^k x^{2k}.$$
+		Số hạng tự do là số hạng không chứa $x$, tức $2k=0\Rightarrow k=0.$  
+		Thay vào ta được
+		$$T_1=\mathrm C_5^0(-1)^0=1.$$
+		Vậy số hạng tự do bằng $1$.
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8H3-4]
+	Biết $(3x^2+2)^{4}=a_0+a_1x^{2}+a_2x^{4}+\cdots+a_{3}x^{6}+a_{4}x^{8}$. Tính $a_{1}$.
+	\choice
+	{$93$}
+	{\True $96$}
+	{$99$}
+	{$94$}
+	\loigiai{
+		Khai triển
+		$$(3x^2+2)^4=\sum_{k=0}^{4}\mathrm C_4^k(3x^2)^k 2^{4-k}
+		=\sum_{k=0}^{4}\mathrm C_4^k3^k2^{4-k}x^{2k}.$$
+		Số hạng chứa $x^2$ ứng với $k=1$  
+		$$a_1=\mathrm C_4^1\cdot 3^1\cdot2^{3}=4\cdot3\cdot8=96.$$
+	}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8H3-2]
+	Khai triển biểu thức $(3x+1)^{5}$ ta được
+	\choice
+	{\True $243x^5+405x^4+270x^3+90x^2+15x+1$}
+	{$243x^5+408x^4+273x^3+87x^2+13x+1$}
+	{$243x^5+402x^4+267x^3+88x^2+18x+1$}
+	{$243x^5+406x^4+271x^3+88x^2+14x+1$}
+	\loigiai{
+		Theo công thức Nhị thức Newton
+		$$(3x+1)^5=\sum_{k=0}^{5}\mathrm C_5^k(3x)^k 1^{5-k}
+		=\sum_{k=0}^{5}\mathrm C_5^k3^k x^{k}.$$
+		Thay $k=0\to5$ ta được
+		$$1+5(3x)+10(3x)^2+10(3x)^3+5(3x)^4+(3x)^5$$
+		$$=1+15x+90x^2+270x^3+405x^4+243x^5.$$
+		Sắp theo thứ tự giảm dần $243x^5+405x^4+270x^3+90x^2+15x+1.$
+	}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8H3-4]
+	Tìm hệ số của số hạng thứ 2 trong khai triển biểu thức $\left(x^2+2\right)^{4}$ theo số mũ của $x$ tăng dần.
+	\choice
+	{$30$}
+	{$33$}
+	{\True $32$}
+	{$34$}
+	\loigiai{
+		Theo công thức Nhị thức Newton
+		$$\left(x^2+2\right)^4=\sum_{k=0}^{4}\mathrm C_4^k(x^2)^k2^{4-k}
+		=\sum_{k=0}^{4}\mathrm C_4^k2^{4-k}x^{2k}.$$
+		Số hạng thứ 1 tương ứng $k=0$, số hạng thứ 2 ứng $k=1$  
+		$$T_2=\mathrm C_4^1\left(x^2\right)^1\cdot2^{3}\Rightarrow \text{hệ số}=4\cdot8=32.$$
+	}
+\end{ex}
+
+%%----------Câu 5----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-4]
+	Biết $(2x^2+2)^{4}=a_1x^{8}+a_2x^{6}+a_3x^{4}+\cdots+a_{4}x^{2}+a_{5}$. Tính $a_{2}$.
+	\choice
+	{$67$}
+	{\True $64$}
+	{$61$}
+	{$66$}
+	\loigiai{
+		Khai triển
+		$$\left(2x^2+2\right)^4=\sum_{k=0}^{4}\mathrm C_4^k\left(2x^2\right)^k2^{4-k}
+		=\sum_{k=0}^{4}\mathrm C_4^k2^k2^{4-k}x^{2k}= \sum_{k=0}^{4}\mathrm C_4^k2^{4}x^{2k}.$$
+		Số hạng chứa $x^6$ tương ứng $k=3$
+		$$a_2=\mathrm C_4^3 2^{4}=4\cdot16=64.$$
+	}
+\end{ex}
+
+%%----------Câu 6----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-4]
+	Tìm số hạng không chứa $x$ trong khai triển $\left(-2x^2+\dfrac{1}{x^{3}}\right)^{5}$.
+	\choice
+	{$-83$}
+	{\True $-80$}
+	{$-81$}
+	{$-78$}
+	\loigiai{
+		Số hạng tổng quát
+		$$T_{k+1}=\mathrm C_5^k\left(-2x^2\right)^k\left(\dfrac{1}{x^3}\right)^{5-k}
+		=\mathrm C_5^k(-2)^k x^{2k-3(5-k)}.$$
+		Để không chứa $x$ $$2k-15+3k=0\Rightarrow5k=15\Rightarrow k=3.$$
+		Hệ số
+		$$\mathrm C_5^3(-2)^3=10\cdot(-8)=-80.$$	}
+\end{ex}
+
+%%----------Câu 7----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-4]
+	Tổng hệ số của ba số hạng cuối trong khai triển $\left(3x^2-1\right)^{4}$ theo số mũ tăng dần bằng
+	\choice
+	{$25$}
+	{$28$}
+	{\True $27$}
+	{$26$}
+	\loigiai{
+		Khai triển tổng quát
+		$$(3x^2-1)^4=\sum_{k=0}^{4}\mathrm C_4^k(3x^2)^k(-1)^{4-k}.$$
+		Ba số hạng cuối ứng với $k=2,3,4$  
+		\begin{align*}
+			H &= \mathrm C_4^2 3^2(-1)^{2}+\mathrm C_4^3 3^3(-1)^{1}+\mathrm C_4^4 3^4(-1)^0\\
+			&=6\cdot9 - 4\cdot27 + 1\cdot81 = 54 - 108 + 81 = 27.
+		\end{align*}
+	}
+\end{ex}
+
+%%----------Câu 8----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-4]
+	Tìm số hạng chứa $x^{6}$ trong $\left(-x^2-2\right)^{5}$.
+	\choice
+	{$-38x^{6}$}
+	{$40x^{6}$}
+	{$36x^{6}$}
+	{\True $-40x^{6}$}
+	\loigiai{
+		Số hạng tổng quát
+		$$T_{k+1}=\mathrm C_5^k(-x^2)^k(-2)^{5-k}=\mathrm C_5^k(-1)^k(-2)^{5-k}x^{2k}.$$
+		Để có $x^6$, ta có $2k=6\Rightarrow k=3.$  
+		Thay vào
+		$$T_4=\mathrm C_5^3(-1)^3(-2)^2x^6=10(-1)(4)x^6=-40x^6.$$
+	}
+\end{ex}
+
+%%----------Câu 9----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-4]
+	Hệ số số hạng thứ 3 của $(2x^2-1)^{5}$ theo mũ $x$ giảm dần.
+	\choice
+	{$83$}
+	{\True $80$}
+	{$79$}
+	{$82$}
+	\loigiai{
+		Theo Nhị thức Newton
+		$$(2x^2-1)^5=\sum_{k=0}^{5}\mathrm C_5^k(2x^2)^k(-1)^{5-k}.$$
+		Giảm dần nghĩa là $k=5,4,3,\ldots$.  
+		Số hạng thứ 3 tương ứng $k=3$ 
+		$$\mathrm C_5^3(2)^3(-1)^{2}=10\cdot8=80.$$
+	}
+\end{ex}
+
+%%----------Câu 10----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-4]
+	Số hạng thứ 2 trong khai triển $(-x^4+2)^{4}$ theo mũ $x$ giảm dần là
+	\choice
+	{$C_{4}^{1}(-x^4)^{1}(2)^{3}$}
+	{\True $C_{4}^{1}(-x^4)^{3}(2)^{1}$}
+	{$C_{4}^{3}(-x^4)^{1}(2)^{3}$}
+	{$C_{4}^{2}(-x^4)^{2}(2)^{2}$}
+	\loigiai{
+		Khai triển
+		$$(-x^4+2)^4=\sum_{k=0}^{4}\mathrm C_4^k(-x^4)^k2^{4-k}.$$
+		Số hạng có mũ $x$ giảm dần bắt đầu từ $k=4$, nên số hạng thứ 2 ứng $k=3$  
+		$$T_2=\mathrm C_4^3(-x^4)^3\cdot2^1=\mathrm C_4^1(-x^4)^3\cdot2.$$
+	}
+\end{ex}
+
+%%----------Câu 11----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-5]
+	Tổng các số mũ của $x$ của các số hạng trong $(3x^3+3)^{5}$ bằng
+	\choice
+	{$44$}
+	{$46$}
+	{\True $45$}
+	{$47$}
+	\loigiai{
+		Khai triển tạo ra các số mũ của $x$ là  
+		$3k$ với $k=0,1,2,3,4,5$.  
+		Tổng tất cả các mũ
+		$$3(0+1+2+3+4+5)=3\cdot15=45.$$
+	}
+\end{ex}
+
+%%----------Câu 12----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8H3-2]
+	Khai triển $(3x-1)^{5}$ ta được
+	\choice
+	{\True $243\mathrm{C}^0_5\cdot x^5-81\mathrm{C}^1_5\cdot x^4+27\mathrm{C}^2_5\cdot x^3-9\mathrm{C}^3_5\cdot x^2+3\mathrm{C}^4_5\cdot x-\mathrm{C}^5_5$}
+	{$243\mathrm{C}^0_5\cdot x^5-82\mathrm{C}^1_5\cdot x^4+24\mathrm{C}^2_5\cdot x^3-10\mathrm{C}^3_5\cdot x^2+5\mathrm{C}^4_5\cdot x-\mathrm{C}^5_5$}
+	{$243\mathrm{C}^0_5\cdot x^5-84\mathrm{C}^1_5\cdot x^4+26\mathrm{C}^2_5\cdot x^3-11\mathrm{C}^3_5\cdot x^2+4\mathrm{C}^4_5\cdot x-\mathrm{C}^5_5$}
+	{$243\mathrm{C}^0_5\cdot x^5-83\mathrm{C}^1_5\cdot x^4+24\mathrm{C}^2_5\cdot x^3-7\mathrm{C}^3_5\cdot x^2+2\mathrm{C}^4_5\cdot x-\mathrm{C}^5_5$}
+	
+	
+	\loigiai{
+		Theo công thức Nhị thức Newton
+		$$(3x-1)^5=\sum_{k=0}^{5}\mathrm C_5^k(3x)^{5-k}(-1)^k.$$
+		Thay dần $k=0\to5$ ta được
+		\begin{align*}
+			(3x)^5 &- \mathrm C_5^1(3x)^4 + \mathrm C_5^2(3x)^3(-1)^2
+			- \mathrm C_5^3(3x)^2(-1)^3 + \mathrm C_5^4(3x)(-1)^4 - \mathrm C_5^5(-1)^5\\
+			&= 243C_5^0x^5 -81C_5^1x^4 + 27C_5^2x^3 -9C_5^3x^2 +3C_5^4x - C_5^5.
+		\end{align*}
+		Đây chính là biểu thức đúng với đáp án đã chọn.
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%%----------Câu 13----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8V3-5]
+	Xét khai triển
+	$(a + b)^5 
+		= \sum\limits_{k=0}^{5} \mathrm{C}_5^k\, a^{5-k} b^k$
+	 Hãy xác định tính đúng – sai của các phát biểu sau
+	\choiceTF
+	{\True Tổng các hệ số trong khai triển $(a+b)^5$ bằng $2^5=32$}
+	{Số hạng thứ 3 trong khai triển là $\mathrm C_5^2a^2b^3$}
+	{\True Hệ số của số hạng chứa $a^3b^2$ là $\mathrm C_5^2=10$}	{Tổng số hạng trong khai triển $(a+b)^5$ là $4$}
+	\loigiai{
+		Số hạng tổng quát $T_{k+1}=\mathrm C_5^k a^{5-k}b^k\ (k=0,\dots,5).$\\
+		\begin{enumerate}
+			\item Khai triển
+			$$
+	(a + b)^5 
+	= \sum\limits_{k=0}^{5} \mathrm{C}_5^k\, a^{5-k} b^k
+			$$
+			Hệ số của các số hạng lần lượt là $\mathrm{C}_5^0,\,\mathrm{C}_5^1,\,\mathrm{C}_5^2,\,\mathrm{C}_5^3,\,\mathrm{C}_5^4,\,\mathrm{C}_5^5$
+			tương ứng với hàng $n=5$ của tam giác Pascal: $1,\;5,\;10,\;10,\;5,\;1$.
+			Tổng các hệ số trong khai triển $(a+b)^5$ bằng
+			$
+			1+5+10+10+5+1=32.
+			$
+			\item  Số hạng thứ $3$ ứng với $k=2$, $T_3=\mathrm C_5^2 a^{3}b^{2}$.
+			\item $a^3b^2$ ứng với $k=2$, hệ số là $\mathrm C_5^2=10.$
+			\item  Tổng các  số hạng trong khai triển $(a+b)^5$ bằng $5+1=6$ số hạng.
+		\end{enumerate}
+	}
+\end{ex}
+
+%%----------Câu 14----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8V3-5]
+	Xét khai triển $\left(x-\dfrac{1}{x}\right)^6$. Hãy xác định tính đúng – sai của các phát biểu sau
+	\choiceTF
+	{\True Tổng các hệ số trong khai triển bằng $0$}
+	{$\mathrm C_6^3$ là hệ số của số hạng chứa $x^0$}
+	{\True Số hạng không chứa $x$ ứng với $k=3$}
+	{Hệ số của số hạng chứa $x^2$ là $-60$}
+	\loigiai{
+		Số hạng tổng quát
+		\[
+		T_{k+1}=\mathrm C_6^k\,x^{6-k}\!\left(-\frac{1}{x}\right)^{k}
+		=\mathrm C_6^k(-1)^k\,x^{\,6-2k}\quad (k=0,\dots,6).
+		\]
+		\begin{enumerate}
+			\item Tổng hệ số $=(1-1)^6=0.$
+			\item  Số hạng không chứa $x$ là khi $6-2k=0\Rightarrow k=3$. Hệ số khi đó
+			$(-1)^3\mathrm C_6^3=-20$.
+			\item Như trên, $k=3$ cho $x^0$ (không chứa $x$).
+			\item  Với $x^2$: $6-2k=2\Rightarrow k=2$. Hệ số $=(-1)^2\mathrm C_6^2=15$.
+		\end{enumerate}
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%%----------Câu 15----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8H3-3]
+	Cho $\left(2x - \dfrac{1}{x^{2}}\right)^{6}$. Hãy tìm số hạng \textbf{ không } chứa $x$.
+	\shortans{5}
+	\loigiai{
+		Số hạng tổng quát
+		$$T_{k+1}=\mathrm C_6^k(2x)^k\!\left(-\frac{1}{x^2}\right)^{6-k}
+		=\mathrm C_6^k\,2^k(-1)^{6-k}\,x^{\,k-2(6-k)}=\mathrm C_6^k\,2^k(-1)^{6-k}\,x^{3k-12}.$$
+		Không chứa $x$ khi $3k-12=0\Rightarrow k=4$.\\
+		Hệ số khi đó
+		$$\mathrm C_6^4\cdot 2^4\cdot(-1)^{2}=15\cdot16\cdot1=240.$$
+		Vậy số hạng không chứa $x$ là \({5}\).
+	}
+\end{ex}
+
+%%----------Câu 16----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-5]
+	Tính tổng các hệ số trong khai triển $\left(2x-3\right)^4$.
+	\shortans{1}
+	\loigiai{
+		Tổng các hệ số được tính bằng cách cho $x=1$
+		$$ (2\cdot1 - 3)^4 = (-1)^4 = 1. $$
+		Vậy tổng các hệ số là $1$.
+	}
+\end{ex}
+
+%%----------Câu 17----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8H3-3]
+	Tìm hệ số số hạng chứa $x^6$ trong khai triển $(x^2+2)^{5}$.
+	\shortans{40}
+	\loigiai{
+		Số hạng tổng quát
+		$$ T_{k+1} = \mathrm C_5^k (x^2)^k 2^{5-k} = \mathrm C_5^k 2^{5-k} x^{2k}. $$
+		Để có $x^6$: $2k=6\Rightarrow k=3$.  
+		$$ T_4 = \mathrm C_5^3 2^2 x^6 = 10\cdot4x^6 = 40x^6. $$
+	}
+\end{ex}
+
+%%----------Câu 18----------%%
+\begin{ex}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8H3-3]
+	Cho $\left(x+\dfrac{1}{x}\right)^8$. Hãy tìm số hạng không chứa $x$.
+	\shortans{70}
+	\loigiai{
+		Số hạng tổng quát
+		$$T_{k+1} = \mathrm C_8^k x^{8-2k}.$$
+		Không chứa $x$ khi $8-2k=0\Rightarrow k=4$.  
+		Hệ số: $$\mathrm C_8^4 = 70.$$
+		Vậy số hạng không chứa $x$ là $70.$
+	}
+\end{ex}
+
+\subsection{Tự luận}
+
+%%----------Câu 19----------%%
+\begin{bt}%[Tex hóa SGK CD-CT,T8/22, Nguyễn Đắc Giáp]%[1D2B3-1]
+	Sử dụng công thức nhị thức Newton, khai triển các biểu thức sau
+	\begin{enumEX}{2}
+		\item $(3x+y)^4$;
+		\item $\left(x-\sqrt{2}\right)^5$.
+	\end{enumEX}
+	\loigiai{
+		\begin{enumerate}
+			\item Theo công thức nhị thức Newton, ta có
+			\begin{eqnarray*}
+				(3x+y)^4 &=&1 \cdot (3x)^4 +4 \cdot (3y)^3 \cdot y+6 \cdot (3x)^2 \cdot y^2+4 \cdot (3x) \cdot y^3+1 \cdot y^4 \\
+				&=&81x^4+4\cdot 27x^3 \cdot y +6 \cdot 9x^2\cdot y^2 +4 \cdot 3x\cdot y^3 +y^4 \\
+				&=&81x^4+108x^3y+54x^2y^2+12xy^3+y^4.
+			\end{eqnarray*}
+			\item Theo công thức nhị thức Newton, ta có
+				\begin{align*}
+					\left(x - \sqrt{2}\right)^5 
+					&= x^5 + 5x^4\left(-\sqrt{2}\right) + 10x^3\left(-\sqrt{2}\right)^2 + 10x^2\left(-\sqrt{2}\right)^3 + 5x\left(-\sqrt{2}\right)^4 + \left(-\sqrt{2}\right)^5 \\[4pt]
+					&= x^5 + 5x^4\left(-\sqrt{2}\right) + 10x^3(2) + 10x^2\left(-2\sqrt{2}\right) + 5x(4) + \left(-4\sqrt{2}\right) \\[4pt]
+					&= x^5 - 5\sqrt{2}x^4 + 20x^3 - 20\sqrt{2}x^2 + 20x - 4\sqrt{2}.
+				\end{align*}
+				
+	
+		\end{enumerate}
+	}
+\end{bt}
+
+%%----------Câu 20----------%%
+\begin{bt}%[Tex hóa SGK CD-CT,T8/22, Nguyễn Đắc Giáp]%[1D2B3-1]
+	Khai triển và rút gọn các biểu thức sau
+	\begin{enumEX}{3}
+		\item $\left(2+\sqrt{2}\right)^4$;
+		\item $\left(2+\sqrt{2}\right)^4+\left(2-\sqrt{2}\right)^4$;
+		\item $\left(1-\sqrt{3}\right)^5$.
+	\end{enumEX}
+	\loigiai{
+		\begin{enumerate}
+			\item Theo công thức nhị thức Newton, ta có
+			\begin{eqnarray*}
+				\left(2+\sqrt{2}\right)^4 &=&1 \cdot 2^4 +4 \cdot 2^3 \cdot \sqrt{2}+6 \cdot 2^2 \cdot \left(\sqrt{2}\right)^2+4 \cdot 2 \cdot \left(\sqrt{2}\right)^3+1 \cdot \left(\sqrt{2}\right)^4 \\
+				&=&16+4\cdot 8 \cdot \sqrt{2} +6 \cdot 4\cdot 2 +4 \cdot 2\cdot 2\sqrt{2} +4 \\
+				&=&68+48\sqrt{2}.
+			\end{eqnarray*}
+			\item Theo công thức nhị thức Newton, ta có
+			\begin{eqnarray*}
+				\left(2+\sqrt{2}\right)^4 &=&1 \cdot 2^4 +4 \cdot 2^3 \cdot \sqrt{2}+6 \cdot 2^2 \cdot \left(\sqrt{2}\right)^2+4 \cdot 2 \cdot \left(\sqrt{2}\right)^3+1 \cdot \left(\sqrt{2}\right)^4 \\
+				&=&16+4\cdot 8 \cdot \sqrt{2} +6 \cdot 4\cdot 2 +4 \cdot 2\cdot 2\sqrt{2} +4 \\
+				&=&68+48\sqrt{2}.\\
+				\left(2-\sqrt{2}\right)^4 &=&1 \cdot 2^4 +4 \cdot 2^3 \left(-\sqrt{2}\right)+6 \cdot 2^2 \cdot \left(-\sqrt{2}\right)^2+4 \cdot 2 \cdot \left(-\sqrt{2}\right)^3+1 \cdot \left(-\sqrt{2}\right)^4 \\
+				&=&16+4\cdot 8 \cdot \left(-\sqrt{2}\right) +6 \cdot 4\cdot 2 +4 \cdot 2\cdot (-2\sqrt{2}) +4 \\
+				&=&68-48\sqrt{2}.
+			\end{eqnarray*}
+			Do đó $$(2+\sqrt{2})^4+(2-\sqrt{2})^4=68+48\sqrt{2}+68-48\sqrt{2}=136.$$
+			\item Theo công thức nhị thức Newton, ta có
+			\begin{eqnarray*}
+				\left(1-\sqrt{3}\right)^5&=& 1^5+5\cdot  1^4\cdot(-\sqrt{3})+10\cdot  1^3\cdot(-\sqrt{3})^2+10\cdot  1^2\cdot(-\sqrt{3})^3+5\cdot  1\cdot(-\sqrt{3})^4+1\cdot(-\sqrt{3})^5\\
+				&=& 1^5+5\cdot  1^4\cdot\left(-\sqrt{3}\right)+10\cdot  1^3\cdot 3+10\cdot  1^2\cdot(-3\sqrt{3})+5\cdot  1\cdot 9+1\cdot(-9\sqrt{3})\\
+				&=& 76-44\sqrt{3}.
+			\end{eqnarray*}
+		\end{enumerate}
+	}
+\end{bt}
+
+%%----------Câu 21----------%%
+\begin{bt}%[Tex hóa SGK CD-CT,T8/22, Nguyễn Đắc Giáp]%[1D2B3-2]
+	Tìm hệ số của $x^3$ trong khai triển $\left(3x-2\right)^5$.
+	\loigiai{
+		Ta có
+		$$\left(3x-2\right)^5=\mathrm{C}_5^0\cdot \left(3x\right)^5+\mathrm{C}_5^1\cdot \left(3x\right)^4\cdot \left(-2\right)+\mathrm{C}_5^2\cdot \left(3x\right)^3\cdot \left(-2\right)^2+\mathrm{C}_5^3\cdot \left(3x\right)^2\cdot \left(-2\right)^3+\mathrm{C}_5^4\cdot \left(3x\right)\cdot \left(-2\right)^4+\mathrm{C}_5^5\cdot \left(-2\right)^5.$$
+		Suy ra hệ số của $x^3$ trong khai triển là $\mathrm{C}_5^2\cdot 3^3\cdot (-2)^2=1\,080$.
+			}
+\end{bt}
+
+%%----------Câu 22----------%%
+\begin{bt}%[Tex hóa SGK CD-CT,T8/22, Nguyễn Đắc Giáp]%[1D2B3-3]
+	Cho $A=\left\{a_1 ; a_2 ; a_3 ; a_4 ; a_5\right\}$ là một tập hợp có $5$ phần tử. Chứng minh rằng số tập hợp con có số lẻ, phần tử của $A$ bằng số tập hợp con có số chẵn phần tử của $A$.
+	\loigiai{
+		\begin{itemize}
+			\item Số tập hợp con có $1$, $3$, $5$ phần tử của tập hợp $A$ lần lượt là $\mathrm{C}_5^1$, $\mathrm{C}_5^3$, $\mathrm{C}_5^5$.
+			\item Số tập hợp con có $0$, $2$, $4$ phần tử của tập hợp $A$ lần lượt là $\mathrm{C}_5^0$, $\mathrm{C}_5^2$, $\mathrm{C}_5^4$.
+		\end{itemize}
+		Ta phải chứng minh $$\mathrm{C}_5^1+\mathrm{C}_5^3+\mathrm{C}_5^5=\mathrm{C}_5^0+\mathrm{C}_5^2+\mathrm{C}_5^4.$$
+		Thật vậy, xét khai triển $$(1+x)^5=\mathrm{C}_5^0+\mathrm{C}_5^1 x+\mathrm{C}_5^2 x^2+\mathrm{C}_5^3 x^3+\mathrm{C}_5^4 x^4+\mathrm{C}_5^5 x^5.$$
+		Thay $x=-1$ vào công thức trên ta được
+		\begin{eqnarray*}
+			&&(1-1)^5=\mathrm{C}_5^0-\mathrm{C}_5^1+\mathrm{C}_5^2-\mathrm{C}_5^3 +\mathrm{C}_5^4-\mathrm{C}_5^5\\
+			&\Leftrightarrow& 0=\mathrm{C}_5^0-\mathrm{C}_5^1+\mathrm{C}_5^2-\mathrm{C}_5^3 +\mathrm{C}_5^4-\mathrm{C}_5^5\\
+			&\Leftrightarrow& \mathrm{C}_5^1+\mathrm{C}_5^3+\mathrm{C}_5^5=\mathrm{C}_5^0+\mathrm{C}_5^2+\mathrm{C}_5^4.\text{ (đpcm)}
+		\end{eqnarray*}
+	}
+\end{bt}
+
+%%----------Câu 23----------%%
+\begin{bt}%[Tex hóa SGK CD-CT,T8/22, Nguyễn Đắc Giáp]%[1D2B3-3]
+	Chứng minh rằng $\mathrm{C}_5^0-\mathrm{C}_5^1+\mathrm{C}_5^2-\mathrm{C}_5^3+\mathrm{C}_5^4-\mathrm{C}_5^5=0$.
+	\loigiai{
+		Xét khai triển $$(1+x)^5=\mathrm{C}_5^0+\mathrm{C}_5^1 x+\mathrm{C}_5^2 x^2+\mathrm{C}_5^3 x^3+\mathrm{C}_5^4 x^4+\mathrm{C}_5^5 x^5.$$
+		Thay $x=-1$ vào công thức trên ta được
+		\begin{eqnarray*}
+			&&(1-1)^5=\mathrm{C}_5^0-\mathrm{C}_5^1+\mathrm{C}_5^2-\mathrm{C}_5^3 +\mathrm{C}_5^4-\mathrm{C}_5^5\\
+			&\Leftrightarrow& 0=\mathrm{C}_5^0-\mathrm{C}_5^1+\mathrm{C}_5^2-\mathrm{C}_5^3 +\mathrm{C}_5^4-\mathrm{C}_5^5\\
+			&\Leftrightarrow& \mathrm{C}_5^1+\mathrm{C}_5^3+\mathrm{C}_5^5=\mathrm{C}_5^0+\mathrm{C}_5^2+\mathrm{C}_5^4.\text{ (đpcm)}
+		\end{eqnarray*}
+	}
+\end{bt}
+
+%%----------Câu 24----------%%
+\begin{bt}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-3]
+	Tính hệ số của số hạng chứa $x^6$ trong khai triển $\left(2x^2-3\right)^{5}$.
+	\loigiai{
+		Số hạng tổng quát
+		$$ T_{k+1} = \mathrm C_5^k (2x^2)^k (-3)^{5-k} = \mathrm C_5^k 2^k (-3)^{5-k} x^{2k}. $$
+		Cần $x^6 \Rightarrow 2k = 6 \Rightarrow k = 3.$  
+		Khi đó
+		$$ T_4 = \mathrm C_5^3 2^3 (-3)^2 x^6 = 10 \cdot 8 \cdot 9 \, x^6 = 720x^6.$$
+		Vậy hệ số của số hạng chứa $x^6$ là $720$.
+	}
+\end{bt}
+
+%%----------Câu 25----------%%
+\begin{bt}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-5]
+	Khai triển biểu thức 
+	$$\left(2x^3 - \dfrac{1}{x^2}\right)^6$$ 
+	và tính tổng các hệ số.
+	\loigiai{
+		Số hạng tổng quát của khai triển là
+		$$
+		T_{k+1}=\mathrm C_6^k (2x^3)^k\!\left(-\dfrac{1}{x^2}\right)^{6-k}
+		=\mathrm C_6^k\,2^k(-1)^{6-k}x^{3k-2(6-k)}.
+		$$
+		Rút gọn
+		$$
+		T_{k+1}=\mathrm C_6^k\,2^k(-1)^{6-k}x^{5k-12}.
+		$$
+		
+		Thay $k=0,1,2,3,4,5,6$, ta được
+		
+		\begin{align*}
+			T_1 &= \mathrm C_6^0 2^0 (-1)^6 x^{-12} = 1x^{-12},\\
+			T_2 &= \mathrm C_6^1 2^1 (-1)^5 x^{-7} = -12x^{-7},\\
+			T_3 &= \mathrm C_6^2 2^2 (-1)^4 x^{-2} = 60x^{-2},\\
+			T_4 &= \mathrm C_6^3 2^3 (-1)^3 x^{3} = -160x^{3},\\
+			T_5 &= \mathrm C_6^4 2^4 (-1)^2 x^{8} = 240x^{8},\\
+			T_6 &= \mathrm C_6^5 2^5 (-1)^1 x^{13} = -192x^{13},\\
+			T_7 &= \mathrm C_6^6 2^6 (-1)^0 x^{18} = 64x^{18}.
+		\end{align*}
+		
+		Khi đó:
+		$$
+		\left(2x^3 - \dfrac{1}{x^2}\right)^6 =
+		x^{-12} - 12x^{-7} + 60x^{-2} - 160x^{3} + 240x^{8} - 192x^{13} + 64x^{18}.
+		$$
+		
+		Thay $x=1$ để tính tổng các hệ số
+		$$
+		1 - 12 + 60 - 160 + 240 - 192 + 64 = 1.
+		$$
+		
+		Vậy tổng các hệ số bằng ${1}$.
+	}
+\end{bt}
+
+%%----------Câu 26----------%%
+\begin{bt}%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8H3-5]
+	Cho đa thức
+	$$P(x)=\left(2x^2-\dfrac{3}{x}\right)^{6}.$$
+	\begin{enumerate}
+		\item[(a)] Viết số hạng tổng quát $T_{k+1}$ của khai triển $P(x)$.
+		\item[(b)] Tìm số hạng không chứa $x$ và hệ số của nó.
+		\item[(c)] Tìm hệ số của $x^3$ trong $P(x)$.
+		\item[(d)] Xác định số mũ lớn nhất của $x$ xuất hiện trong $P(x)$ và hệ số đi kèm.
+		\item[(e)] Tính tổng các hệ số của $P(x)$.
+	\end{enumerate}
+	\loigiai{
+		(a) Số hạng tổng quát. Theo Nhị thức Newton,
+		$$
+		P(x)=\sum_{k=0}^{6}\mathrm C_{6}^{k}\,(2x^2)^{k}\!\left(-\dfrac{3}{x}\right)^{6-k}
+		=\sum_{k=0}^{6}\mathrm C_{6}^{k}\,2^{k}(-3)^{6-k}\,x^{\,2k-(6-k)}.
+		$$
+		Suy ra số hạng tổng quát
+		$$
+		{\,T_{k+1}=\mathrm C_{6}^{k}\,2^{k}(-3)^{6-k}\,x^{\,3k-6}\,}\qquad(k=0,1,\ldots,6).
+		$$
+		
+		(b) Số hạng không chứa $x$. Điều kiện không chứa $x$:
+		$$3k-6=0 \;\Rightarrow\; k=2.$$
+		Thay $k=2$ vào $T_{k+1}$
+		$$
+		T_{3}=\mathrm C_6^2\,2^{2}(-3)^{4}x^{0}
+		=15\cdot4\cdot81
+		={4\,860}.
+		$$
+		Vậy số hạng không chứa $x$ là ${4\,860}$.
+		
+		(c) Hệ số của $x^3$. Ta cần $3k-6=3\Rightarrow k=3$. Khi đó
+		$$
+		P(x)=\mathrm C_6^3\,2^{3}(-3)^{3}
+		=20\cdot8\cdot(-27)
+		={-4\,320}.
+		$$
+		
+		(d) Số mũ lớn nhất của $x$ và hệ số.
+		Mũ của $x$ là $3k-6$ (tăng theo $k$). Lớn nhất khi $k=6$:
+		$$
+		\text{mũ lớn nhất}=3\cdot6-6=12,\quad
+		\text{hệ số}=\mathrm C_6^6\,2^{6}(-3)^{0}=1\cdot64\cdot1={64}.
+		$$
+		Vậy số hạng bậc cao nhất là ${64x^{12}}$.
+		
+		(e) Tổng các hệ số. Đặt $x=1$
+		$$
+		\sum \text{hệ số}=P(1)=\left(2\cdot1^2-\dfrac{3}{1}\right)^{6}=(-1)^{6}={1}.
+		$$
+	}
+\end{bt}
