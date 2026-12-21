@@ -317,6 +317,14 @@
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   function goFull() { const el = document.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen; if (f && !fsEl()) { try { const p = f.call(el, { navigationUI: "hide" }); if (p && p.catch) p.catch(() => {}); } catch {} } }
   function exitFull() { const f = document.exitFullscreen || document.webkitExitFullscreen; if (f && fsEl()) { try { const p = f.call(document); if (p && p.catch) p.catch(() => {}); } catch {} } }
+  // nút toàn màn hình trên thanh menu (ẩn ở máy không hỗ trợ, vd iPhone)
+  { const b = document.getElementById("fsBtn"), de = document.documentElement;
+    if (b && (de.requestFullscreen || de.webkitRequestFullscreen)) {
+      b.hidden = false;
+      const sync = () => { const on = !!fsEl(); b.textContent = on ? "🗗" : "⛶"; b.title = on ? "Thoát toàn màn hình (Esc)" : "Toàn màn hình (F11)"; b.classList.toggle("on", on); };
+      b.onclick = () => { fsEl() ? exitFull() : goFull(); };
+      ["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, sync)); sync();
+    } }
   // thoát toàn màn hình bằng nút Back / vuốt: trả nháp về cỡ thường
   ["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => {
     if (fsEl()) return;
