@@ -1340,6 +1340,10 @@
       g.fillStyle = "#c9dcf3"; portrait ? g.fillRect(0, qa.h, W, 4) : g.fillRect(qa.w, 0, 4, H);
       g.fillStyle = "#fffef8"; g.fillRect(da.x, da.y, da.w, da.h);
       if (cv.width && cv.height) { const k = Math.min(da.w / cv.width, da.h / cv.height); g.drawImage(cv, da.x + (da.w - cv.width * k) / 2, da.y, cv.width * k, cv.height * k); }
+      // chữ chìm mờ giữa màn hình (chống lấy video)
+      g.save(); g.translate(W / 2, H / 2); g.rotate(-Math.PI / 12); g.globalAlpha = .14; g.fillStyle = "#16355b";
+      g.font = `700 ${portrait ? 30 : 28}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText("Lớp Học Thầy Minh", 0, -18); g.fillText("Zalo 0946 111 107", 0, 18); g.restore();
       // dải quảng bá cuối video
       const bh = portrait ? 54 : 44, fs = portrait ? 26 : 22;
       g.fillStyle = "#16355bee"; g.fillRect(0, H - bh, W, bh);
