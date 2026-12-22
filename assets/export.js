@@ -144,6 +144,7 @@ img{max-width:100%}figure{margin:4pt 0;text-align:center}
         if (c.nodeType === 3) { const t = c.textContent.replace(/\s+/g, " "); if (t.trim() || t === " ") o += run(t, f); continue; }
         if (c.nodeType !== 1) continue;
         const tg = c.tagName;
+        if (c.dataset?.om != null) { o += OM[+c.dataset.om]; continue; }
         if (tg === "IMG") o += pic(c, f);
         else if (tg === "BR") o += "<w:r><w:br/></w:r>";
         else if (tg === "STYLE" || tg === "SCRIPT") continue;
@@ -179,7 +180,7 @@ img{max-width:100%}figure{margin:4pt 0;text-align:center}
       flush(); return o;
     };
     const body = blocks(root, {});
-    const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
+    const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"';
     const te = new TextEncoder(), T = s => te.encode(s), H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
     const files = [
       ["[Content_Types].xml", T(`${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`)],
@@ -192,10 +193,55 @@ img{max-width:100%}figure{margin:4pt 0;text-align:center}
     return zip(files);
   }
 
-  async function word(api, qs, opt) {
-    const R = await render(api, qs, opt);
-    try { await R.rasterize(); return toDocx(R.host, opt.title); } finally { R.host.remove(); }
+  let OM = [];
+  async function loadOmml() {
+    if (window.mml2omml) return true;
+    try { await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "vendor/mathml2omml.js?v=1"; sc.onload = res; sc.onerror = rej; document.head.append(sc); }); } catch { return false; }
+    return !!window.mml2omml;
+  }
+  // mathml2omml đôi khi để chữ trần trong <m:e>…; Word coi là file lỗi -> bọc lại thành <m:r><m:t>
+  function fixOmml(om) {
+    const M = "http://schemas.openxmlformats.org/officeDocument/2006/math";
+    const d = new DOMParser().parseFromString(`<r xmlns:m="${M}">${om}</r>`, "application/xml");
+    if (d.querySelector("parsererror")) throw new Error("OMML không hợp lệ");
+    const w = d.createTreeWalker(d.documentElement, NodeFilter.SHOW_TEXT), bad = [];
+    for (let n = w.nextNode(); n; n = w.nextNode()) if (n.parentNode.localName !== "t" && n.data.trim()) bad.push(n);
+    for (const n of bad) {
+      const r = d.createElementNS(M, "m:r"), t = d.createElementNS(M, "m:t"); t.setAttribute("xml:space", "preserve"); t.textContent = n.data; r.append(t); n.replaceWith(r);
+    }
+    return [...d.documentElement.childNodes].map(x => new XMLSerializer().serializeToString(x).replace(/ xmlns:m="[^"]*"/g, "")).join("");
+  }
+  // Công thức MathJax -> OMML (Word sửa được). Công thức nào chuyển lỗi thì để lại, sẽ đổi thành ảnh.
+  function toOmml(host) {
+    OM = []; const MJ = window.MathJax; if (!MJ?.startup?.document || !window.mml2omml) return 0;
+    const byRoot = new Map(); for (const it of MJ.startup.document.math) if (it.typesetRoot) byRoot.set(it.typesetRoot, it);
+    let ok = 0;
+    for (const c of host.querySelectorAll("mjx-container")) {
+      const it = byRoot.get(c); if (!it) continue;
+      try {
+        const mml = MJ.startup.toMML ? MJ.startup.toMML(it.root) : MJ.tex2mml(it.math, { display: it.display });
+        let om = window.mml2omml(mml, { disallowedTags: [] });
+        if (!om || !/<m:oMath/.test(om)) continue;
+        om = om.replace(/ xmlns:[mw]="[^"]*"/g, "");
+        om = fixOmml(om);
+        if (it.display) om = om.replace(/^<m:oMath>/, "<m:oMathPara><m:oMath>").replace(/<\/m:oMath>$/, "</m:oMath></m:oMathPara>");
+        const sp = document.createElement("span"); sp.dataset.om = OM.push(om) - 1; c.replaceWith(sp); ok++;
+      } catch (e) { console.warn("OMML lỗi", e); }
+    }
+    return ok;
   }
 
-  window.LHMExport = { pdf, word };
+  async function word(api, qs, opt) {
+    await loadOmml();
+    const R = await render(api, qs, opt);
+    try { toOmml(R.host); await R.rasterize(); return toDocx(R.host, opt.title); } finally { R.host.remove(); }
+  }
+  // ZIP gồm 2 file: đề cho học sinh + bản có đáp án, lời giải
+  async function wordZip(api, qs, opt) {
+    const a = await word(api, qs, { ...opt, withKey: false }), b = await word(api, qs, { ...opt, withKey: true });
+    const nm = (opt.name || "de");
+    return zip([[nm + "-hoc-sinh.docx", new Uint8Array(await a.arrayBuffer())], [nm + "-dap-an.docx", new Uint8Array(await b.arrayBuffer())]]);
+  }
+
+  window.LHMExport = { pdf, word, wordZip };
 })();

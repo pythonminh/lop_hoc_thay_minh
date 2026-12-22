@@ -2112,7 +2112,7 @@
       ${assign ? `<div class="row"><label>Bắt đầu<select name="sm"><option value="self">Mỗi em tự bấm bắt đầu</option><option value="all">Cả lớp làm chung, bắt đầu cùng lúc</option></select></label>
       <label class="startAt" hidden>Giờ bắt đầu<input name="at" type="time"></label></div>` : ""}
       <div class="expBox"><label class="chk"><input type="checkbox" name="xk"> Kèm đáp án và lời giải (cuối đề)</label>
-        <div class="row"><button type="button" class="btn sm" data-x="pdf">📄 Xuất PDF</button><button type="button" class="btn sm" data-x="word">📝 Xuất Word</button></div></div>
+        <div class="row"><button type="button" class="btn sm" data-x="pdf">📄 Xuất PDF</button><button type="button" class="btn sm" data-x="word">📝 Word</button><button type="button" class="btn sm" data-x="zip" title="2 file Word: đề cho học sinh và bản có đáp án, lời giải">📦 Word ZIP (đề + đáp án)</button></div></div>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">${assign ? "Tạo link + mã QR" : "Bắt đầu"}</button></div></form>`;
     document.body.append(d); d.showModal();
     d.addEventListener("close", () => d.remove());
@@ -2152,10 +2152,10 @@
       if (fmt === "pdf" && !w) { toast("Trình duyệt chặn cửa sổ mới. Hãy cho phép cửa sổ bật lên rồi bấm lại."); return; }
       const old = b.textContent; b.disabled = true; b.textContent = "Đang tạo…";
       try {
-        if (!window.LHMExport) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=2"; s.onload = res; s.onerror = rej; document.head.append(s); });
-        const api = { f, rich, clusterBox, typeset, drawFigures }, opt = { title, withKey: !!fd.get("xk"), minutes: +fd.get("m") || 0 };
+        if (!window.LHMExport) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=4"; s.onload = res; s.onerror = rej; document.head.append(s); });
+        const api = { f, rich, clusterBox, typeset, drawFigures }, opt = { title, withKey: !!fd.get("xk"), minutes: +fd.get("m") || 0, name: slugify(title) };
         if (fmt === "pdf") { await LHMExport.pdf(api, qs, opt, w); toast("Đã mở bản in: chọn « Lưu thành PDF »."); }
-        else { const blob = await LHMExport.word(api, qs, opt), a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = slugify(title) + ".docx"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("Đã tải file Word."); }
+        else { const zp = fmt === "zip", blob = await (zp ? LHMExport.wordZip : LHMExport.word)(api, qs, opt), a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = slugify(title) + (zp ? ".zip" : ".docx"); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("Đã tải file Word."); }
       } catch (err) { console.warn(err); if (w) w.close(); toast("Xuất đề lỗi: " + (err?.message || err)); }
       b.disabled = false; b.textContent = old;
     });
