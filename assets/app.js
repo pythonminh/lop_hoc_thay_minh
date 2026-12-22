@@ -1284,10 +1284,14 @@
     b.onclick = async () => {
       try {
         if (isAdmin()) await loadAdminJs().catch(() => {});
-        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=3"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
-        const mine = (card.closest(".revWrap")?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim();
+        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=4"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
+        const rev = card.closest(".revWrap");
+        const mine = (rev?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim();
+        const sol = card.querySelector(".solution");
+        // đã nộp bài / đã kiểm tra mà xem được lời giải → phân tích đáp án; chưa → chỉ nhắc khái niệm, không lộ đáp án
+        const reveal = isAdmin() || (!!rev && !!sol && !sol.hidden && !sol.querySelector(".lock")) || (card.classList.contains("checked") && !!sol && !sol.hidden && !sol.querySelector(".lock"));
         const render = async (el, src) => { const c = { tikz: [] }; el.innerHTML = rich(src, f, c); await drawFigures(el, c); await typeset(el); };
-        window.LHMAsk.open({ q, f, mine: card.closest(".revWrap") ? mine : "", render });
+        window.LHMAsk.open({ q, f, mine: rev ? mine : "", reveal, submitted: !!rev, auto: reveal && (!!rev || card.classList.contains("checked")), render });
       } catch (e) { toast(e.message); }
     };
     const anchor = h.querySelector(".draftBtn"); anchor ? anchor.before(b) : h.append(b);
@@ -1336,7 +1340,7 @@
       if (qs.length !== 1) { prev.innerHTML = `<p class="err sm">Cần đúng một câu \\begin{ex}…\\end{ex} hoặc \\begin{bt}…\\end{bt} (đang có ${qs.length}).</p>`; return; }
       const pq = { ...qs[0], no: q.no }, ctx = { tikz: [] };
       prev.innerHTML = questionHTML(pq, f, ctx, "review");
-      const c = prev.querySelector(".q"); c.querySelectorAll("button:not(.draftBtn):not(.recQ)").forEach(b => b.disabled = true);
+      const c = prev.querySelector(".q"); c.querySelectorAll("button:not(.draftBtn):not(.recQ):not(.askAI)").forEach(b => b.disabled = true);
       showSolution(c, pq, f); typeset(prev); drawFigures(prev, ctx);
     };
     let pt = null; ta.oninput = () => { clearTimeout(pt); pt = setTimeout(preview, 600); };
@@ -1536,6 +1540,7 @@
     for (const card of root.querySelectorAll(".q")) {
       const q = doc.qs[+card.dataset.no - 1]; if (!q) continue;
       if (isAdmin()) { adminCard(card, q, doc, f); continue; }
+      addAskBtn(card, q, f);
       const res = card.querySelector(".res"), chk = card.querySelector(".check");
       const say = (ok, txt) => { res.className = "res " + (ok ? "ok" : "bad"); res.textContent = txt; };
       const lock = () => { card.classList.add("checked"); card.querySelectorAll(".opt,.tfb button,.short input").forEach(x => x.disabled = true); if (chk) { chk.disabled = true; chk.textContent = "Đã kiểm tra"; } const sb = card.querySelector(".sol"); if (sb) { sb.disabled = false; sb.removeAttribute("title"); } };
@@ -2252,6 +2257,7 @@
         if (t === "TL") { const ta = c.querySelector("textarea"); if (ta) a[k] = ta.value; } } return a; };
       for (const c of cards) {
         const k = c.dataset.key, t = c.dataset.type, v = st.a[k];
+        { const q0 = qs.find(x => String(x.no) === k); if (q0) addAskBtn(c, { ...q0, dno: c.querySelector(".qno")?.textContent.replace(/\D+/g, "") || q0.no }, f); }
         if (t === "TN") c.querySelectorAll(".opt").forEach(b => { if (v === +b.dataset.i) b.classList.add("picked"); b.onclick = () => { c.querySelectorAll(".opt").forEach(x => x.classList.toggle("picked", x === b)); save(); }; });
         if (t === "DS") c.querySelectorAll(".tfrow").forEach((r, i) => { if (v && v[i] != null) { r.dataset.v = v[i]; r.querySelector(`[data-v="${v[i]}"]`)?.classList.add("on"); }
           r.querySelectorAll("button").forEach(b => b.onclick = () => { r.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); r.dataset.v = b.dataset.v; save(); }); });
@@ -2344,9 +2350,9 @@
         const c = cards[i];
         if (r.t === "TN" && r.v != null) c.querySelectorAll(".opt")[r.v]?.classList.add("picked", r.ok ? "right" : "wrong");
         if (r.t === "DS") c.querySelectorAll(".tfrow").forEach((row, j) => { const x = (r.v || [])[j]; if (x != null) row.querySelector(`[data-v="${x}"]`)?.classList.add("on"); });
-        c.querySelectorAll("button:not(.draftBtn):not(.recQ)").forEach(b => b.disabled = true);
+        c.querySelectorAll("button:not(.draftBtn):not(.recQ):not(.askAI)").forEach(b => b.disabled = true);
         if (show) { if (cfg.r === "p" && !seeKey()) S.forceKey = true; showSolution(c, r.q, f); S.forceKey = false; }
-        if (show || isAdmin()) addAskBtn(c, { ...r.q, no: r.no, dno: r.dno }, f);
+        addAskBtn(c, { ...r.q, no: r.no, dno: r.dno }, f);
       });
       // bấm số câu trong bảng: cuộn tới câu đó (không đổi địa chỉ trang)
       for (const a of view().querySelectorAll(".grid10 .cell, .wsNo")) a.onclick = e => {
