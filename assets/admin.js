@@ -240,6 +240,7 @@
       <div class="adm-tools row wrap">
         <button class="btn primary" id="eSave">💾 Lưu lên GitHub</button>
         <button class="btn" id="eGem">✨ Chuẩn hóa bằng Gemini</button>
+        <label class="btn primary camBtn">📷 Chụp đề → LaTeX<input id="eCam" type="file" accept="image/*" multiple hidden></label>
         <label class="btn">🖼 Tải ảnh<input id="eImg" type="file" accept="image/*" hidden></label>
         <button class="btn ghost" id="eView">Xem trên web</button>
         <span class="muted sm" id="eStat"></span></div>
@@ -248,7 +249,7 @@
     const ta = document.getElementById("eTxt"); ta.value = text;
     ta.oninput = () => { clearTimeout(timer); timer = setTimeout(preview, 600); eStat.textContent = "Chưa lưu"; };
     ta.onkeydown = e => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); save(); } if (e.key === "Tab") { e.preventDefault(); ta.setRangeText("\t", ta.selectionStart, ta.selectionEnd, "end"); } };
-    eSave.onclick = save; eGem.onclick = gemini; eImg.onchange = upload;
+    eSave.onclick = save; eGem.onclick = geminiFix; eCam.onchange = photoToTex; eImg.onchange = upload;
     eView.onclick = () => { const f = A.S.manifest.files.find(x => x.path === p); if (f) location.hash = "#/f/" + f.id; else A.toast("Lưu xong, tải lại trang để xem."); };
     preview();
   }
@@ -308,6 +309,59 @@
     e.target.value = "";
   }
 
+  // ảnh đề (chụp bằng điện thoại) → LaTeX theo mẫu của web, chèn vào chỗ con trỏ
+  async function shrink(file, max = 1800) {
+    const url = URL.createObjectURL(file);
+    try {
+      const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(Error("Không đọc được ảnh " + file.name)); i.src = url; });
+      const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      return c.toDataURL("image/jpeg", 0.86).split(",")[1];
+    } finally { URL.revokeObjectURL(url); }
+  }
+  async function photoToTex(e) {
+    const files = [...e.target.files]; e.target.value = ""; if (!files.length) return;
+    const key = get(K.gm); if (!key) return A.toast("Cần khóa Gemini: vào ⚙ Cài đặt nhập một lần.");
+    const ta = document.getElementById("eTxt"), st = document.getElementById("eStat"), at = ta.selectionEnd;
+    const [, subj = "", grade = ""] = (cur || "").split("/");
+    const note = (prompt(`Đọc ${files.length} ảnh. Ghi chú thêm cho AI (tuỳ chọn), ví dụ: "nguồn THPT Tân Bình", "chỉ lấy câu 1–10", "đáp án ở trang cuối":`, "") ?? null);
+    if (note === null) return;
+    st.textContent = `📷 Đang nén ${files.length} ảnh…`;
+    try {
+      const imgs = []; for (const f of files) imgs.push(await shrink(f));
+      st.textContent = `🤖 Gemini đang đọc ${files.length} ảnh và soạn LaTeX (có thể 1–2 phút)…`;
+      const model = get(K.model) || "gemini-2.5-flash";
+      const text = `Đây là ${files.length} ảnh chụp đề/bài tập ${subj} ${grade} (theo thứ tự trang). Chép lại TOÀN BỘ các câu thành LaTeX đúng mẫu sau, không bỏ sót câu nào, giữ nguyên số liệu và đáp án của đề.
+- Mỗi câu một khối, trước mỗi câu có dòng chú thích %----------Câu N----------%
+- Trắc nghiệm: \\begin{ex} đề \\choice {..}{..}{..}{..} (đúng một phương án đúng có \\True ở đầu) \\loigiai{..} \\end{ex}
+- Đúng/Sai: \\begin{ex} đề \\choiceTF {..}{..}{..}{..} (ý đúng có \\True ở đầu) \\loigiai{ \\begin{itemchoice} \\itemch Đúng/Sai. lí do … \\end{itemchoice} } \\end{ex}
+- Trả lời ngắn: \\begin{bt} đề \\shortans{đáp số} \\loigiai{..} \\end{bt}
+- Tự luận: \\begin{bt} đề \\loigiai{..} \\end{bt}
+- Giữ tiêu đề phần (PHẦN I, II, …) bằng \\subsection{...}.
+- Nếu đề có sẵn đáp án/lời giải thì dùng đúng như vậy; nếu không có thì TỰ GIẢI cẩn thận, lời giải ngắn gọn từng bước, công thức chính đặt trong \\[ \\].
+- Công thức trong $...$; số thập phân dùng dấu phẩy {,} như $0{,}5$; đơn vị \\mathrm{...}; độ C viết ^\\circ\\mathrm{C}.
+- Hình vẽ đơn giản (đồ thị, mạch điện, hình học) thì vẽ lại bằng \\begin{tikzpicture} … \\end{tikzpicture} đặt trong \\begin{center}…\\end{center}; hình phức tạp/ảnh chụp thì thay bằng dòng % [HÌNH: mô tả ngắn] để thầy chèn ảnh sau. Bảng số liệu dùng tabular.
+- Chữ mờ, không chắc chắn thì đánh dấu % [KIỂM TRA: …] ngay dòng đó.
+${note ? "Ghi chú của thầy: " + note + "\n" : ""}Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text }, ...imgs.map(d => ({ inlineData: { mimeType: "image/jpeg", data: d } }))] }],
+          generationConfig: { temperature: 0.1, maxOutputTokens: 65536, ...(/2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: 4096 } } : {}) } })
+      });
+      const d = await r.json().catch(() => ({})); if (!r.ok) throw Error(r.status === 429 ? "Gemini đang quá tải hoặc hết lượt, thử lại sau ít phút." : (d.error?.message || "Lỗi " + r.status));
+      let out = (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim().replace(/^```(?:latex|tex)?\s*/i, "").replace(/```\s*$/, "").trim();
+      if (!out) throw Error("Gemini không đọc được ảnh. Chụp rõ, thẳng, đủ sáng rồi thử lại.");
+      if (d.candidates?.[0]?.finishReason === "MAX_TOKENS") out += "\n% [KIỂM TRA: AI dừng giữa chừng vì quá dài – chụp ít trang hơn cho phần còn lại]";
+      const stamp = new Date().toLocaleString("vi-VN");
+      const ins = (at > 0 && ta.value[at - 1] !== "\n" ? "\n" : "") + `\n% ===== Chép từ ${files.length} ảnh lúc ${stamp}${note ? " · " + note.replace(/\n/g, " ") : ""} =====\n` + out + "\n";
+      ta.focus(); ta.setSelectionRange(at, at); document.execCommand("insertText", false, ins) || ta.setRangeText(ins, at, at, "end");
+      const n = (out.match(/\\begin\{(ex|bt)\}/g) || []).length, chk = (out.match(/\[KIỂM TRA/g) || []).length, fig = (out.match(/\[HÌNH:/g) || []).length;
+      st.textContent = `✅ Đã chèn ${n} câu${chk ? ` · ${chk} chỗ cần kiểm tra` : ""}${fig ? ` · ${fig} hình cần chèn ảnh` : ""}. Xem lại rồi bấm 💾 Lưu.`;
+      preview();
+    } catch (err) { st.textContent = ""; alert("Chụp đề: " + err.message); }
+  }
+
   const PROMPT = `Bạn là trợ lí chuẩn hóa đề Vật lí/Toán viết bằng LaTeX (gói ex_test). Chuẩn hóa đoạn LaTeX dưới đây, KHÔNG đổi nội dung kiến thức, số liệu, đáp án.
 Quy ước:
 - Trắc nghiệm: \\begin{ex}%[mức độ] đề \\choice {..}{..}{..}{..} (đúng 4 phương án, đúng một phương án có \\True ở đầu) \\loigiai{..} \\end{ex}
@@ -317,7 +371,7 @@ Quy ước:
 - Lời giải trình bày từng bước, công thức chính đặt trong \\[ \\].
 Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
 
-  async function gemini() {
+  async function geminiFix() {
     const key = get(K.gm); if (!key) return A.toast("Cần khóa Gemini trong Cài đặt.");
     const ta = document.getElementById("eTxt"), st = document.getElementById("eStat");
     let a = ta.selectionStart, b = ta.selectionEnd; if (a === b) { a = 0; b = ta.value.length; }
