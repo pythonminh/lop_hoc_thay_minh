@@ -33,6 +33,13 @@
   function open(api) {
     A = api; css();
     let kind = "video";
+    if (A.gem) { // đường nhanh: 1 cú bấm = chép prompt + mở Gemini (giữ Shift khi bấm để xem/sửa prompt, đổi sang infographic)
+      const t = buildPrompt("video"), w = A.gem;
+      (async () => { try { await navigator.clipboard.writeText(t); } catch { const x = document.createElement("textarea"); x.value = t; document.body.append(x); x.select(); document.execCommand("copy"); x.remove(); } })();
+      try { w.location.href = "https://gemini.google.com/app"; } catch {}
+      A.toast && A.toast("✅ Đã chép prompt – dán (Ctrl+V) vào Gemini rồi gửi. Giữ Shift khi bấm 🎬 để đổi sang infographic.");
+      return;
+    }
     const box = document.createElement("div"); box.className = "vdWrap";
     box.innerHTML = `<div class="vdBox"><div class="vdTop"><h3>📋 Prompt Gemini${A.no ? " – Câu " + A.no : ""}</h3><button class="btn sm ghost" data-p="x">✕ Đóng</button></div>
       <div class="vdCtl"><select data-p="k"><option value="video">🎬 Video vở ô ly (V110)</option><option value="ig">🖼 Infographic vở ô ly (V108)</option></select>

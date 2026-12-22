@@ -1264,16 +1264,17 @@
   // câu thiếu đề: phần đề (bỏ lệnh, hình) còn quá ít chữ
   const isNoStem = q => (q.stem || "").replace(/\\[a-zA-Z]+\*?(\[[^\]]*\])?|[{}$%\s]|Câu\s*\d+[.:]?/g, "").length < 12;
   // ADMIN: video / infographic bài giảng cho một câu (assets/video.js)
-  async function openVideo(card, q, doc, f) {
+  async function openVideo(card, q, doc, f, ev) {
+    const gem = ev && !ev.shiftKey ? window.open("about:blank", "_blank") : null; // mở tab ngay trong cú bấm để không bị chặn popup
     try {
       await loadAdminJs();
-      if (!window.LHMVideo) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/video.js?v=4"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được xưởng video.")); document.head.append(sc); });
+      if (!window.LHMVideo) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/video.js?v=5"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được xưởng video.")); document.head.append(sc); });
       const renderInto = async (el, src) => {
         const c = { tikz: [] }; el.innerHTML = rich(src, f, c); await drawFigures(el, c); await typeset(el);
         await Promise.all([...el.querySelectorAll("img")].map(m => m.complete ? 0 : new Promise(r => { m.onload = m.onerror = r; setTimeout(r, 4000); })));
       };
-      window.LHMVideo.open({ q, no: q.dno || q.no, src: doc.text.slice(q.span[0], q.span[1]), info: { subject: f.subject, grade: f.grade, lesson: f.lesson || f.chapter, level: q.level, path: f.path }, renderInto, loadH2I, showResult: showRecResult });
-    } catch (e) { toast(e.message); }
+      window.LHMVideo.open({ q, no: q.dno || q.no, src: doc.text.slice(q.span[0], q.span[1]), info: { subject: f.subject, grade: f.grade, lesson: f.lesson || f.chapter, level: q.level, path: f.path }, renderInto, loadH2I, showResult: showRecResult, gem, toast });
+    } catch (e) { if (gem) gem.close(); toast(e.message); }
   }
   // ADMIN: hiện ngay đáp án + lời giải mọi câu, có nút sửa trực tiếp.
   function adminCard(card, q, doc, f) {
@@ -1281,7 +1282,7 @@
     const sb = card.querySelector(".sol"); if (sb) sb.remove();
     showSolution(card, q, f);
     const ed = card.querySelector(".qedit"); if (ed) ed.onclick = () => editCard(card, q, doc, f);
-    const vb = card.querySelector(".qvid"); if (vb) vb.onclick = () => openVideo(card, q, doc, f);
+    const vb = card.querySelector(".qvid"); if (vb) vb.onclick = ev => openVideo(card, q, doc, f, ev);
     if (isNoStem(q) && ed && !card.querySelector(".noStemBtn")) {
       const nb = document.createElement("button"); nb.type = "button"; nb.className = "btn sm primary noStemBtn"; nb.textContent = "📄 Thiếu đề – tạo đề bằng AI";
       nb.onclick = async () => { await editCard(card, q, doc, f); card.querySelector('.qeditor [data-ai="taode"]')?.click(); };
