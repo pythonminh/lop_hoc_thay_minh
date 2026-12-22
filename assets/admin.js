@@ -666,5 +666,42 @@ QUY TẮC:
     if (!out) throw Error("Gemini không trả về nội dung. Thử lại.");
     return out;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, uploadImage, aiDiagram, aiPicture, aiTikz, aiQuestion, aiRaw, setGeminiKey, hasAI: () => !!get(K.gm) };
+  /* ---------- video / infographic bài giảng cho một câu ---------- */
+  async function aiStoryboard(src, info) {
+    const prompt = `Bạn là giáo viên ${info.subject || "Toán/Vật lí"} THPT Việt Nam (nam, 40–45 tuổi, giọng miền Nam), soạn KỊCH BẢN VIDEO bài giảng kiểu INFOGRAPHIC ĐỘNG giải chi tiết câu hỏi LaTeX dưới đây.
+Câu hỏi (LaTeX, gồm đề, phương án, đáp án và lời giải gốc):
+${src}
+
+Trả về DUY NHẤT một JSON:
+{"kiemtra": "ok" hoặc mô tả ngắn sai sót phát hiện trong đề/đáp án/lời giải,
+ "steps": [ {"type": "...", "title": "...", "lines": ["..."], "say": "..."} ],
+ "answer": "đáp án cuối cùng (ngắn)"}
+Thứ tự và loại bước (type):
+1. "de": đọc đề. lines rỗng []. say: đọc nguyên văn đề và các phương án (đọc công thức bằng lời).
+2. "dulieu": phân tích dữ kiện. lines: "Cho: ...", "Tìm: ...", điều kiện, đổi đơn vị (mỗi dòng ngắn, công thức trong $...$).
+3. "minhhoa": bản chất hiện tượng/tình huống: 2–4 dòng mô tả ngắn, có thể dùng mũi tên $\\rightarrow$ để thể hiện quá trình.
+4. "congthuc": công thức cần nhớ (1–3 công thức, mỗi dòng một công thức, kèm ý nghĩa ngắn sau dấu " – ").
+5. Một hoặc nhiều bước "giai": mỗi bước 2–5 dòng biến đổi, thay số rõ ràng (công thức trong $...$). Với câu ĐÚNG/SAI: thay bằng 4 bước "y" có title "Ý a) …" … "Ý d) …", dòng cuối mỗi ý là "⇒ ĐÚNG" hoặc "⇒ SAI".
+6. "ketluan": đáp án/kết quả nổi bật (dòng đầu), vì sao đúng, mẹo giải nhanh.
+7. "luuy": 1–2 sai lầm thường gặp.
+8. "tongket": tóm tắt cả bài trong 3–5 dòng (công thức trọng tâm + đáp án). Với câu Đ/S: 4 dòng "a) ĐÚNG/SAI" ….
+Quy tắc:
+- Không thêm, bớt, đổi dữ kiện. Tự kiểm tra lại kết quả. Trắc nghiệm: KHÔNG nói đáp án trước bước ketluan.
+- "say": lời giảng tự nhiên, xưng "thầy", gọi "các em", câu ngắn, đọc công thức bằng chữ (ví dụ "delta U bằng A cộng Q"), đọc đúng đơn vị; chỉ nói về nội dung của chính bước đó. Mỗi bước 2–5 câu.
+- lines: tiếng Việt, ngắn gọn (≤ 90 kí tự/dòng), công thức LaTeX trong $...$, không dùng markdown, không dùng \\\\begin{...}.
+- Thời lượng tổng phù hợp mức độ: Nhận biết 30–45 s, Thông hiểu 45–60 s, Vận dụng 60–120 s, Vận dụng cao 120–180 s.`;
+    const out = await aiRaw([{ text: prompt }]);
+    let j; try { j = JSON.parse(out.replace(/^```(?:json)?\s*|```\s*$/g, "")); } catch { throw Error("AI trả kịch bản không đúng định dạng. Bấm tạo lại."); }
+    if (!Array.isArray(j.steps) || !j.steps.length) throw Error("AI chưa tạo được kịch bản. Bấm tạo lại.");
+    return j;
+  }
+  // giọng đọc: Gemini TTS -> PCM 16-bit mono
+  async function aiTts(text, voice = "Charon") {
+    const parts = await gemini("gemini-2.5-flash-preview-tts", { contents: [{ role: "user", parts: [{ text: "Đọc bằng tiếng Việt, giọng thầy giáo nam trung niên miền Nam, trầm ấm, rõ ràng, chậm rãi, có ngắt nghỉ tự nhiên: " + text }] }],
+      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } } });
+    const a = parts.find(p => p.inlineData || p.inline_data); if (!a) throw Error("Không tạo được giọng đọc.");
+    const d = a.inlineData || a.inline_data; const rate = +((/rate=(\d+)/.exec(d.mimeType || d.mime_type || "") || [])[1] || 24000);
+    return { b64: d.data, rate };
+  }
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiTikz, aiQuestion, aiRaw, setGeminiKey, hasAI: () => !!get(K.gm) };
 })();
