@@ -16,6 +16,32 @@
   const P_IG = "# PROMPT V108 – VỞ Ô LY | V110 VỞ VIẾT TAY ĐỘNG\nInfographic 2D dọc như vở giáo viên ghi bài. Giấy trắng ô ly xanh nhạt, lề đỏ trái, viền gỗ mỏng; bút, thước, tẩy ngoài mép. Nền cố định, ô ly mờ, chữ viết tay ngay ngắn thẳng hàng. ĐỀ BÀI xanh dương, HÌNH VẼ cam, BÀI GIẢI xanh lá, GHI NHỚ nền vàng kem/xanh nhạt. Hình vẽ từng nét như bút, thước, compa; đường gióng và vectơ xuất hiện đúng thời điểm. Công thức LaTeX rõ nét, dấu bằng thẳng hàng, phân số và đơn vị đúng. Không slideshow cứng nhắc, không zoom giật.\n\nXuất 1 ảnh PNG dọc 1080×1920 (hoặc dài hơn nếu cần), đủ 4 vùng ĐỀ BÀI · HÌNH VẼ · BÀI GIẢI · GHI NHỚ, chân trang #LophocThayMinh • Zalo: 0946111107. Giữ nguyên đề, phương án, dữ kiện; kiểm tra lại phép tính, báo rõ nếu nguồn mâu thuẫn, không sửa âm thầm.";
   const TYPE_NAME = { TN: "Trắc nghiệm nhiều lựa chọn", DS: "Trắc nghiệm đúng/sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
   const plainTex = t => String(t || "").replace(/\\True\s*/g, "").replace(/\n{3,}/g, "\n\n").trim();
+  // ---- kịch bản hoạt cảnh / bố cục infographic dựng sẵn từ dữ liệu của chính câu này ----
+  const hasFig = () => /tikzpicture|includegraphics|\\begin\{tabular\}/.test(A.src || "");
+  const solSteps = q => plainTex(q.solution).split(/\n+/).map(s => s.trim()).filter(Boolean);
+  function scenePlan(q, ans, L) {
+    const steps = solSteps(q), n = 0, fig = hasFig(), ds = q.type === "DS", out = [];
+    out.push("KỊCH BẢN HOẠT CẢNH CỦA CÂU NÀY (bám đúng dữ liệu bên dưới, không thêm dữ kiện):");
+    out.push("Cảnh 1 · ĐỌC ĐỀ: hiện và đọc nguyên văn đề" + ((q.options || []).length ? " cùng các phương án " + L.slice(0, q.options.length).split("").join("/") : "") + (fig ? ", kèm hình/bảng gốc (dựng lại từ LaTeX/TikZ bên dưới)" : "") + ".");
+    out.push("Cảnh 2 · TỰ SUY NGHĨ: giữ tĩnh 3 giây, đếm ngược 3-2-1, chưa lộ đáp án.");
+    out.push("Cảnh 3 · " + (fig ? "VẼ HÌNH TỪNG NÉT: vẽ lại hình, ghi nhãn, đường gióng/vectơ; làm nổi các dữ kiện của đề." : "PHÂN TÍCH DỮ KIỆN: gạch chân/tô màu từng dữ kiện và yêu cầu của đề."));
+    if (ds) (q.options || []).forEach((o, k) => out.push(`Cảnh ${4 + k} · XÉT Ý ${L[k]}): đọc nguyên văn ý ${L[k]}, phân tích ≥5 giây, kết luận ${o.ok ? "ĐÚNG (xanh)" : "SAI (đỏ, chỉ rõ sai ở đâu)"}.`));
+    else if (steps.length) steps.slice(0, 14).forEach((s, k) => out.push(`Cảnh ${4 + k} · BÀI GIẢI bước ${k + 1}: viết tay và giải thích: ${s.length > 220 ? s.slice(0, 220) + "…" : s}`));
+    else out.push("Cảnh 4 · BÀI GIẢI: tự giải chi tiết từng bước, kiểm tra lại phép tính.");
+    const base = 4 + (ds ? (q.options || []).length : Math.max(1, Math.min(steps.length, 14)));
+    out.push(`Cảnh ${base} · GHI NHỚ / ĐÁP ÁN: ${ans ? "khoanh đáp án " + ans + "; " : ""}nêu phương pháp và lỗi dễ sai.`);
+    out.push(`Cảnh ${base + 1} · TỔNG HỢP: đề + hình + lời giải đầy đủ, giữ tĩnh ≥3 giây${ds ? " (bảng Đúng/Sai ≥5 giây)" : ""}.`);
+    out.push(`Cảnh ${base + 2} · OUTRO Lớp học Thầy Minh (Zalo 0946111107) theo quy định ở trên.`);
+    return out.join("\n");
+  }
+  function igPlan(q, ans) {
+    const steps = solSteps(q);
+    return ["BỐ CỤC INFOGRAPHIC CỦA CÂU NÀY (bám đúng dữ liệu bên dưới):",
+      "1. ĐỀ BÀI (xanh dương): nguyên văn đề" + ((q.options || []).length ? " và đủ phương án" : "") + ".",
+      "2. HÌNH VẼ (cam): " + (hasFig() ? "vẽ lại hình/bảng gốc, ghi nhãn, đường gióng, vectơ." : "sơ đồ minh hoạ dữ kiện chính (nếu cần)."),
+      "3. BÀI GIẢI (xanh lá): " + (steps.length ? steps.length + " bước, mỗi bước một dòng, công thức rõ nét." : "tự giải từng bước, kiểm tra phép tính."),
+      "4. GHI NHỚ (vàng kem): " + (ans ? "đáp án " + ans + ", " : "") + "phương pháp và lỗi dễ sai."].join("\n");
+  }
   function buildPrompt(kind) {
     const q = A.q, i = A.info || {}, L = q.type === "TN" ? "ABCDEF" : "abcdef";
     const opts = (q.options || []).map((o, k) => `${L[k]}) ${plainTex(o.text)}`).join("\n");
@@ -28,7 +54,7 @@
       i.path ? "Tệp nguồn: " + i.path : "", "Đề bài:", plainTex(q.stem), opts, ans ? "Đáp án nguồn: " + ans : "",
       q.solution ? "Lời giải nguồn:\n" + plainTex(q.solution) : "", "", "LaTeX gốc (bao gồm TikZ nếu có):", A.src || ""].filter(x => x !== "").join("\n");
     return (kind === "ig" ? P_IG : P_VIDEO) + "\n\n" + (kind === "ig" ? "CHẾ ĐỘ XUẤT: 1 câu · 1 ảnh infographic dọc." : "CHẾ ĐỘ XUẤT: 1 câu · 1 clip dọc riêng, giải theo thứ tự nguồn.") +
-      "\nCHỦ ĐỀ: " + topic + "\n\n" + data;
+      "\nCHỦ ĐỀ: " + topic + "\n\n" + (kind === "ig" ? igPlan(q, ans) : scenePlan(q, ans, L)) + "\n\n" + data;
   }
   function open(api) {
     A = api; css();
