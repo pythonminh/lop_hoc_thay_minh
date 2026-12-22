@@ -317,6 +317,62 @@
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   function goFull() { const el = document.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen; if (f && !fsEl()) { try { const p = f.call(el, { navigationUI: "hide" }); if (p && p.catch) p.catch(() => {}); } catch {} } }
   function exitFull() { const f = document.exitFullscreen || document.webkitExitFullscreen; if (f && fsEl()) { try { const p = f.call(document); if (p && p.catch) p.catch(() => {}); } catch {} } }
+  /* ---------- tuần học: báo tuần hiện tại + gợi ý bài của tuần ---------- */
+  let TUAN = null;
+  const DAY = 864e5, dmy = d => `${d.getDate()}/${d.getMonth() + 1}`;
+  async function loadTuan() { if (!TUAN) { const r = await fetch("data/tuan.json?v=" + (S.manifest?.version || Date.now())); if (!r.ok) throw Error("Chưa có lịch tuần."); TUAN = await r.json(); } return TUAN; }
+  function weekOf(cal, day = new Date()) {
+    const t = new Date(day); t.setHours(0, 0, 0, 0);
+    const ws = Object.entries(cal).map(([w, d]) => [+w, new Date(d + "T00:00:00")]).sort((a, b) => a[0] - b[0]);
+    for (const [w, st] of ws) if (t >= st && t < new Date(st.getTime() + 7 * DAY)) return { w, st };
+    if (t < ws[0][1]) return { before: true, w: ws[0][0], st: ws[0][1] };
+    const nx = ws.find(x => x[1] > t); return nx ? { gap: true, w: nx[0], st: nx[1] } : { after: true, w: ws[ws.length - 1][0], st: ws[ws.length - 1][1] };
+  }
+  const SHORT = c => (c.subject === "Vật lý" ? "Lí " : "Toán ") + c.grade.replace("Lớp ", "");
+  async function initWeekBtn() {
+    const b = document.getElementById("weekBtn"); if (!b) return;
+    try { const T = await loadTuan(); const k = weekOf(T.cal);
+      b.textContent = k.gap ? "📅 Nghỉ" : k.before || k.after ? "📅 Lịch tuần" : `📅 Tuần ${k.w}`;
+      b.title = k.gap ? `Đang nghỉ – tuần ${k.w} bắt đầu ${dmy(k.st)}` : k.before ? "Chưa vào năm học" : k.after ? "Đã hết năm học" : `Tuần ${k.w} (${dmy(k.st)} – ${dmy(new Date(k.st.getTime() + 6 * DAY))}): bấm xem tuần này học bài nào`;
+      b.hidden = false; b.onclick = () => weekPop(k.w);
+    } catch { b.hidden = true; }
+  }
+  async function weekPop(w) {
+    const T = await loadTuan(); const now = weekOf(T.cal);
+    let pick = store.get("lhm-week-class", "");
+    document.querySelector(".weekPop")?.remove();
+    const pop = document.createElement("div"); pop.className = "weekPop"; document.body.append(pop);
+    const KIND = { lt: "📘 Lý thuyết", pp: "💡 Phương pháp", de: "📝 Bài tập" };
+    const draw = () => {
+      const st = new Date(T.cal[w] + "T00:00:00"), en = new Date(st.getTime() + 5 * DAY);
+      const cls = T.classes.filter(c => !pick || SHORT(c) === pick);
+      pop.innerHTML = `<div class="wpBox" role="dialog" aria-label="Tuần học">
+        <div class="wpHead"><button class="btn sm" data-w="${w - 1}" ${w <= 1 ? "disabled" : ""}>◀</button>
+          <div><b>Tuần ${w}</b>${w === now.w && !now.gap && !now.before && !now.after ? ' <span class="wpNow">tuần này</span>' : ""}<small>${dmy(st)} – ${dmy(en)}/${en.getFullYear()}</small></div>
+          <button class="btn sm" data-w="${w + 1}" ${w >= 35 ? "disabled" : ""}>▶</button><button class="btn sm ghost wpX" aria-label="Đóng">✕</button></div>
+        <div class="wpChips"><button class="chip${pick ? "" : " on"}" data-c="">Tất cả</button>${T.classes.map(c => `<button class="chip${pick === SHORT(c) ? " on" : ""}" data-c="${SHORT(c)}">${SHORT(c)}</button>`).join("")}</div>
+        <div class="wpBody">${cls.map(c => {
+          const its = c.weeks[w] || [];
+          return `<section><h4>${esc(c.subject)} · ${esc(c.grade)}${isAdmin() ? ` <a class="wpPlan" href="#/f/${c.plan}">📅 Kế hoạch</a>` : ""}</h4>${its.length ? `<ul>${its.map(it => {
+            const fs = it.f || []; const main = fs.filter(x => x[1] !== "dang"), dg = fs.filter(x => x[1] === "dang");
+            const dup = k => main.filter(y => y[1] === k).length > 1;
+            const chips = main.map(x => `<a class="wpF" href="#/f/${x[0]}">${dup(x[1]) && x[3] ? KIND[x[1]].slice(0, 2) + " " + esc(x[3]) : KIND[x[1]]}${x[2] ? ` <small>${x[2]} câu</small>` : ""}</a>`).join("")
+              + (dg.length ? `<a class="wpF" href="#/f/${dg[0][0]}">📝 ${dg.length} dạng <small>${dg.reduce((a, x) => a + x[2], 0)} câu</small></a>` : "")
+              + (isAdmin() && it.kh ? `<a class="wpF kh" href="#/f/${it.kh}">🗂 KHBD</a>` : "");
+            return `<li><span class="wpT">${esc(it.t)}</span>${chips ? `<span class="wpFs">${chips}</span>` : ""}</li>`;
+          }).join("")}</ul>` : '<p class="muted sm">Không có tiết.</p>'}</section>`;
+        }).join("")}</div></div>`;
+    };
+    draw();
+    pop.onclick = e => {
+      if (e.target === pop || e.target.closest(".wpX") || e.target.closest("a")) { pop.remove(); return; }
+      const wb = e.target.closest("[data-w]"); if (wb && !wb.disabled) { w = +wb.dataset.w; draw(); return; }
+      const cb = e.target.closest("[data-c]"); if (cb) { pick = cb.dataset.c; store.set("lhm-week-class", pick); draw(); }
+    };
+    document.addEventListener("keydown", function k(e) { if (e.key === "Escape") { pop.remove(); document.removeEventListener("keydown", k); } });
+  }
+  setTimeout(initWeekBtn, 300);
+
   // nút toàn màn hình trên thanh menu (ẩn ở máy không hỗ trợ, vd iPhone)
   { const b = document.getElementById("fsBtn"), de = document.documentElement;
     if (b && (de.requestFullscreen || de.webkitRequestFullscreen)) {

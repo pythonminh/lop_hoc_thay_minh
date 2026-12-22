@@ -163,3 +163,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import weeks; weeks.main()
+    except Exception as e: print("tuần học:", e)
