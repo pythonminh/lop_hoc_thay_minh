@@ -245,7 +245,7 @@
       }
       if (name === "footnote") { const g = group(s, p); out += g ? ` <small>(${inline(g[0], ctx)})</small>` : ""; i = g ? g[1] : p; continue; }
       if (name === "url") { const g = group(s, p); if (g) out += `<a href="${esc(g[0])}" target="_blank" rel="noopener">${esc(g[0])}</a>`; i = g ? g[1] : p; continue; }
-      if (name === "href") { const a = group(s, p), b = a && group(s, a[1]); if (b) out += `<a href="${esc(a[0])}" target="_blank" rel="noopener">${inline(b[0], ctx)}</a>`; i = b ? b[1] : p; continue; }
+      if (name === "href") { const a = group(s, p), b = a && group(s, a[1]); if (b) out += a[0].startsWith("#") ? `<a class="kLink" href="${esc(a[0])}">${inline(b[0], ctx)}</a>` : `<a href="${esc(a[0])}" target="_blank" rel="noopener">${inline(b[0], ctx)}</a>`; i = b ? b[1] : p; continue; }
       if (name === "includegraphics") {
         const o = opt(s, p); if (o) p = o[1]; const g = group(s, p);
         if (g) { const url = ctx.resolveImg ? ctx.resolveImg(g[0].trim()) : g[0].trim();

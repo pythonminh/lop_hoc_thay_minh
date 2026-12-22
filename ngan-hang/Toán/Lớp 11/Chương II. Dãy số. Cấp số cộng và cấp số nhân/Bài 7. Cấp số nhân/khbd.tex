@@ -1,0 +1,543 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 7. Cấp số nhân
+% Loại: Kế hoạch bài dạy (chỉ ADMIN xem)
+
+\section{Kế hoạch bài dạy – Bài 7. Cấp số nhân}
+\href{#/f/5efbedb1}{📅 Kế hoạch giáo dục cả năm (tra theo tuần)}
+
+\begin{kienthuc}
+\textbf{Thời lượng theo KHGD: 2 tiết} (tiết PPCT 15–16); tuần 5, 6.
+
+\textbf{Yêu cầu cần đạt (KHGD):}
+\begin{itemize}
+\item Nhận biết được một dãy số là cấp số nhân.
+\item Giải thích được công thức xác định số hạng tổng quát của cấp số nhân.
+\item Tính được tổng của $n$ số hạng đầu tiên của cấp số nhân.
+\item Giải quyết được một số vấn đề thực tiễn gắn với cấp số nhân (ví dụ: một số vấn đề trong Sinh học, trong Giáo dục dân số,...).
+\end{itemize}
+\end{kienthuc}
+
+\textit{(2 tiết)}
+
+\subsection{\textbf{I. MỤC TIÊU}}
+
+\textbf{1. Kiến thức}
+
+Học xong bài này, HS đạt các yêu cầu sau:
+
+\begin{itemize}
+
+\item Nhận biết được một dãy số là cấp số nhân.
+
+\item Giải thích được công thức xác định số hạng tổng quát của cấp số nhân.
+
+\item Tính được tổng của n số hạng đầu của cấp số nhân.
+
+\item Giải quyết được một số vấn đề thực tiễn liên quan đến cấp số nhân.
+
+\end{itemize}
+
+\textbf{2. Năng lực}
+
+\textit{\textbf{Năng lực chung:}}
+
+\begin{itemize}
+
+\item Năng lực tự chủ và tự học trong tìm tòi khám phá
+
+\item Năng lực giao tiếp và hợp tác trong trình bày, thảo luận và làm việc nhóm
+
+\item Năng lực giải quyết vấn đề và sáng tạo trong thực hành, vận dụng.
+
+\end{itemize}
+
+\textit{\textbf{Năng lực riêng:}}
+
+\begin{itemize}
+
+\item Tư duy và lập luận toán học: HS phải áp dụng kiến thức và quy tắc của cấp số nhân để phân tích, suy luận và đưa ra các bước giải quyết vấn đề, phải có khả năng tư duy logic, phân tích và tổ chức thông tin để tìm hiểu và hiểu rõ các tính chất, quy tắc và công thức của cấp số nhân.
+
+\item Giao tiếp toán học: HS cần thể hiện khả năng diễn đạt ý kiến và ý tưởng toán học của mình một cách rõ ràng và chính xác, cần thể hiện khả năng lắng nghe và hiểu ý kiến của người khác và thể hiện sự tương tác toán học thông qua thảo luận và trao đổi thông tin với giáo viên và bạn bè.
+
+\item Mô hình hóa toán học: HS cần áp dụng kiến thức và quy tắc của cấp số nhân để mô hình hóa các vấn đề và tìm hiểu các mô hình toán học liên quan, cần có khả năng chuyển đổi các vấn đề và tình huống thực tế thành dạng toán học và sử dụng các mô hình để phân tích và giải quyết vấn đề.
+
+\item Giải quyết vấn đề toán học: HS cần sử dụng kiến thức và quy tắc của cấp số nhân để giải quyết các vấn đề toán học có liên quan, cần có khả năng áp dụng các phương pháp và kỹ năng phù hợp để giải quyết các bài toán và tìm ra các kết quả chính xác và hợp lý.
+
+\end{itemize}
+
+\textbf{3. Phẩm chất}
+
+\begin{itemize}
+
+\item Có ý thức học tập, ý thức tìm tòi, khám phá và sáng tạo, có ý thức làm việc nhóm, tôn trọng ý kiến các thành viên khi hợp tác.
+
+\item Chăm chỉ tích cực xây dựng bài, có trách nhiệm, chủ động chiếm lĩnh kiến thức theo sự hướng dẫn của GV.
+
+\end{itemize}
+
+\subsection{\textbf{II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU}}
+
+\begin{itemize}
+
+\item GV: KHBD, SGK, SBT Toán 11, bài trình chiếu (Slide), phòng thực hành máy tính kết nối Internet, máy chiếu.
+
+\item HS: SGK, SBT Toán 11 – Kết nối tri thức, vở ghi.
+
+\end{itemize}
+
+\subsection{\textbf{III. TIẾN TRÌNH DẠY HỌC}}
+
+\begin{hoatdong}{MỞ ĐẦU – \textbf{1. HOẠT ĐỘNG KHỞI ĐỘNG}}
+
+\textbf{a) Mục tiêu:}
+
+- Tạo hứng thú, thu hút HS tìm hiểu nội dung bài học.
+
+\textbf{b) Nội dung:} HS đọc tình huống mở đầu, suy nghĩ trả lời câu hỏi.
+
+\textbf{c) Sản phẩm:} HS trả lời được câu hỏi mở đầu, bước đầu hình dung về nội dung sẽ học: cấp số nhân.
+
+\textbf{d) Tổ chức thực hiện:}
+
+\textbf{Bước 1: Chuyển giao nhiệm vụ:}
+
+- GV yêu cầu HS đọc tình huống mở đầu:
+
+Một công ty tuyển một chuyên gia về công nghệ thông tin với mức lương năm đầu là 240 triệu đồng và cam kết sẽ tăng thêm 5\% lương mỗi năm so với năm liền trước đó. Tính tổng số lương mà chuyên gia đó nhận được sau khi làm việc cho công ty 10 năm (làm tròn đến triệu đồng).
+
+\textbf{Bước 2: Thực hiện nhiệm vụ:}
+
+- HS quan sát và chú ý lắng nghe, thảo luận nhóm đôi hoàn thành yêu cầu.
+
+\textbf{Bước 3: Báo cáo, thảo luận:}
+
+- GV gọi một số HS trả lời, HS khác nhận xét, bổ sung.
+
+\textbf{Bước 4: Kết luận, nhận định:}
+
+- GV nhận xét, đánh giá và kết luận.
+
+- GV đánh giá kết quả của HS, trên cơ sở đó dẫn dắt HS vào bài học mới: “Hôm nay, chúng ta sẽ khám phá cấp số nhân - một khái niệm toán học quan trọng và cũng rất hữu ích trong đời sống hàng ngày. Từ việc tính lãi suất ngân hàng, đo độ dài của DNA cho đến mô hình tăng trưởng dân số, cấp số nhân đang tồn tại khắp nơi. Hãy cùng nhau tìm hiểu và áp dụng những kiến thức này vào thực tế để trở nên thông thạo hơn trong cuộc sống! Cùng với đó là giải quyết được vấn đề trong bài toán mở đầu trên”
+
+Bài mới: \textbf{Cấp số nhân.}
+
+\subsubsection{\textbf{2. HÌNH THÀNH KIẾN THỨC MỚI}}
+
+\subsubsection{🕘 TIẾT 2: TỔNG n SỐ HẠNG ĐẦU CỦA MỘT CẤP SỐ NHÂN}
+
+\paragraph{Hoạt động 3: Xây dựng công thức tính tổng \textit{n} số hạng đầu của cấp số nhân}
+
+\textbf{a) Mục tiêu:}
+
+- HS nhận biết được thế nào là tổng của n số hạng đầu của một cấp số nhân và công thức.
+
+- Giải quyết được một số vấn đề có liên quan đến môn học khác hoặc thực tiễn gắn với tổng của n số hạng đầu của một cấp số nhân.
+
+\textbf{b) Nội dung:} HS đọc SGK để tìm hiểu nội dung kiến thức theo yêu cầu của GV, chú ý nghe giảng, thực hiện hoạt động, trả lời câu hỏi, làm HĐ 3; Ví dụ 5, 6; Vận dụng.
+
+\textbf{c) Sản phẩm:} HS hình thành được kiến thức bài học, câu trả lời của HS cho các câu hỏi, HS nhận biết được tổng của n số hạng đầu của một cấp số nhân và trả lời được các bài tập đơn giản, thực tế trong SGK.
+
+\textbf{d) Tổ chức thực hiện:}
+
+\textbf{Bước 1: Chuyển giao nhiệm vụ:}
+
+- GV cho HS tự thực hiện lần lượt các yêu cầu của \textbf{HĐ3} để xây dựng được công thức tính tổng của n số hạng đầu của một cấp số nhân.
+
++ GV quan sát HS và hỗ trợ HS khi cần.
+
++ GV mời 3 HS trình bày câu trả lời và chốt đáp án để dẫn vào \textbf{Kết luận} trong phần khung kiến thức trọng tâm.
+
+- GV cho HS suy nghĩ \textbf{Câu hỏi} trong (SGK – tr.54) và GV mời 1 HS đứng tại chỗ để trình bày hướng giải.
+
+- GV cho HS đọc phần \textbf{Ví dụ 5} và hướng dẫn HS làm bài: \textit{Các em cần hiểu được tổng số lương của chuyên giá đó sau 10 năm chính là tổng của 10 số hạng đầu tiên của cấp số nhân.}
+
+- GV cho HS thảo luận, đọc – hiểu phần \textbf{Ví dụ 6} và trình bày lại cách làm cho GV và cả lớp cùng nghe.
+
+- GV chia nhóm cho HS, mỗi nhóm tương ứng với mỗi nhóm là mỗi tổ trong lớp để làm phần \textbf{Vận dụng.}
+
++ Các tổ thực hiện trao đổi và cử một đại diện trình bày câu trả lời.
+
++ Các tổ khác lắng nghe và đưa ra nhận xét, phản biện và tranh luận.
+
++ GV chốt đáp án cho HS.
+
+\textbf{Bước 2: Thực hiện nhiệm vụ:}
+
+- HS theo dõi SGK, chú ý nghe, tiếp nhận kiến thức, suy nghĩ trả lời câu hỏi, hoàn thành các yêu cầu.
+
+- GV: quan sát và trợ giúp HS.
+
+\textbf{Bước 3: Báo cáo, thảo luận:}
+
+- HS giơ tay phát biểu, lên bảng trình bày
+
+- Một số HS khác nhận xét, bổ sung cho bạn.
+
+\textbf{Bước 4: Kết luận, nhận định:} GV tổng quát lưu ý lại kiến thức:
+
++ Tổng của n số hạng đầu của một cấp số nhân và công thức của nó.
+
+\begin{sanpham}
+
+\textbf{3. Tổng của \textit{n} số hạng đầu của một cấp số nhân}
+
+\textbf{HĐ3}
+
+a) Ta có: $u_{2}\ = \ u_{1}\ .\ q;\ ...$;
+
+$u_{n\ - 1} = \ u_{1}\ .\ q^{(n\ - \ 1) - \ 1} = u_{1}\ .\ q^{n\ - \ 2};\ u_{n} = \ u_{1}\ .\ q^{n\ - 1}$.
+
+Do đó, $S_{n} = u_{1} + u_{2} + \ ...\ + \ u_{n\ - \ 1} + \ u_{n}$
+
+$= \ u_{1} + u_{1}\ .\ q\ + \ ...\ + \ u_{1}\ .\ q^{n\ - \ 2} + \ u_{1}\ .\ q^{n\ - \ 1}$
+
+(1).
+
+b) Ta có:
+
+$q\ .\ S_{n}\ = q\ .\ (u_{1}\ + u_{1}\ .\ q\ + \ ...\ + \ u_{1}\ .\ q^{n\ - \ 2} + u_{1}\ .\ q^{n\ - 1})$
+
+$\Leftrightarrow \ q\ .\ S_{n} = u_{1}\ .\ q\ + \ u_{1}\ .\ q^{2}\ + \ ...\ + \ u_{1}\ .\ q^{n\ - 1} + u_{1}\ .\ q^{n}$ (2).
+
+c) Lấy (1) trừ vế theo vế cho (2) ta được:
+
+$S_{n}\ - \ q\ .\ S_{n}\ = \left( u_{1}\ + u_{1}\ .\ q\ + \ \ldots\ + \ u_{1}\ .\ q^{n\ - \ 2} + u_{1}\ .\ q^{n\ - 1} \right)\ - (u_{1}\ .\ q\ + \ u_{1}\ .\ q_{2}\ + \ ...\ + \ u_{1}\ .\ q^{n\ - 1}\ + \ u_{1}\ .\ q^{n})$
+
+$\Leftrightarrow \ (1\ - \ q)S_{n}\ = \ u_{1}\ - \ u_{1}\ .\ q^{n}$
+
+$\Leftrightarrow \ (1\ - \ q)S_{n}\ = \ u_{1}(1\ - \ q^{n})$
+
+$S_{n} = \frac{u_{1}\left( 1 - q^{n} \right)}{1 - q}$với $q \neq 1$.
+
+\textbf{Kết luận}
+
+\textit{Cho cấp số nhân} $(u_{n})$ \textit{với công bội} $q \neq 1$\textit{. Đặt} $S_{n} = u_{1} + u_{2} + \ldots + u_{n}$\textit{. Khi đó}
+
+\[S_{n} = \frac{u_{1}\left( 1 - q^{n} \right)}{1 - q}\]
+
+\textbf{Câu hỏi}
+
+Nếu cấp số nhân có công bội $q = 1$ thì cấp số nhân là $u_{1},\ u_{1},\ ...,\ u_{1},...$ Khi đó
+
+$S_{n} = u_{1} + u_{1} + \ ...\ + \ u_{1} = n\ .\ u_{1}$ (tổng của $n$ số hạng $u_{1}$).
+
+\textit{\textbf{Ví dụ 5:} (SGK – tr.54).}
+
+\textit{Hướng dẫn giải (SGK – tr.54).}
+
+\textit{\textbf{Ví dụ 6:} (SGK – tr.54).}
+
+\textit{Hướng dẫn giải (SGK – tr.55).}
+
+\textbf{Vận dụng}
+
+Ta có: 3 năm bằng 12 quý (mỗi quý gồm 3 tháng).
+
++ Theo phương án 1:
+
+Lương của công nhân trong quý 1 là: $5\ .\ 3\ = \ 15$ (triệu đồng).
+
+Sau mỗi quý, lương tháng sẽ tăng thêm 500 nghìn đồng hay $0,5$ triệu đồng, do đó từ quý thứ hai trở đi, lương sẽ tăng mỗi quý là $0,5\ .\ 3\ = \ 1,5$ (triệu đồng).
+
+Khi đó, lương mỗi quý của công nhân lập thành một cấp số cộng với số hạng đầu $u_{1} = 15$ và công sai $d = 1,5.$ Vậy tổng lương nhận được của người công nhân đó sau ba năm hay 12 quý làm việc chính là tổng của 12 số hạng đầu của cấp số cộng trên và là:
+
+$S_{12} = \frac{12}{2}\left( 2u_{1} + (12 - 1)d \right)$
+
+$\ = 6(2.15 + 11.1,5) = 279$ (triệu đồng).
+
++ Theo phương án 2:
+
+Lương của công nhân trong quý 1 là: $5\ .\ 3 = 15$ (triệu đồng).
+
+Sau mỗi quý, lương tháng sẽ tăng thêm 5\%, có nghĩa là lương mỗi tháng trong quý tiếp theo bằng 105\% lương mỗi tháng quý liền trước đó, tức là lương của quý tiếp theo bằng 105\% lương mỗi quý liền trước đó.
+
+Khi đó, lương mỗi quý của công nhân lập thành một cấp số nhân với số hạng đầu $u_{1}^{'} = 15$ và công bội $q = 1,05$.
+
+Vậy tổng lương nhận được của người công nhân đó sau ba năm hay 12 quý là
+
+$S_{12}^{'} = \frac{u_{1}^{'}\left( 1 - q^{12} \right)}{1 - q} = \frac{15\left( 1 - (1,05)^{12} \right)}{1 - 1,05} \approx 238,76$ (triệu đồng).
+
++ Vì $279 > 238,76$, do đó với phương án 1 thì tổng lương nhận được sau ba năm làm việc của người công nhân sẽ lớn hơn.
+
+\end{sanpham}
+
+\subsubsection{\textbf{3. HOẠT ĐỘNG LUYỆN TẬP}}
+
+\textbf{a) Mục tiêu:} Học sinh củng cố lại kiến thức đã học.
+
+\textbf{b) Nội dung:} HS vận dụng các kiến thức của bài học làm bài tập 2.15 đến 2.18 (SGK – tr.55), HS trả lời các câu hỏi trắc nghiệm.
+
+\textbf{c) Sản phẩm học tập:} Câu trả lời của HS về xác định công bội, sống hạng tổng quát, số hạng thứ n của cấp số nhân.
+
+\textbf{d) Tổ chức thực hiện:}
+
+\textbf{Bước 1: Chuyển giao nhiệm vụ:}
+
+\textbf{Câu 1.} Dãy số $(u_{n})$ có phải là cấp số nhân không? Nếu phải hãy xác định số công bội? Biết: $u_{n} = 2n$
+
+A. $q = 3$ B. $q = 2$ C. $q = 4$ D. $q = \varnothing$
+
+\textbf{Câu 2.} Cho dãy số: $- 1;x;0,64$. Chọn x để dãy số đã cho theo thứ tự lập thành cấp số nhân?
+
+A. Không có giá trị nào của $x$
+
+B. $x = - 0,008$
+
+C. $x = 0,008$
+
+D. $x = 0,004$
+
+\textbf{Câu 3.} Hãy chọn cấp số nhân trong các dãy số được cho sau đây:
+
+A. $u_{n} = \frac{1}{4^{n}} - 1$ B. $u_{n} = \frac{1}{4^{n - 2}}$
+
+C. $u_{n} = n^{2} + \frac{1}{4}$ D. $u_{n} = n^{2} - \frac{1}{4}$
+
+\textbf{Câu 4}. Cho dãy số: $- 1;\ 1;\ - 1;\ 1;\ - 1;\ \ldots$ Khẳng định nào sau đây là đúng?
+
+A. Dãy số này không phải là cấp số nhân
+
+B. Số hạng tổng quát $u_{n}$ $= \ 1n\ = \ 1$
+
+C. Dãy số này là cấp số nhân có $u_{1}$ $= \ - 1,\ q\ = \ - 1$
+
+D. Số hạng tổng quát $u_{n}$ $= \ ( - 1).2n.$
+
+\textbf{Câu 5}. Cho dãy số: $1;\frac{1}{2};\frac{1}{4};\frac{1}{8};\frac{1}{16};\ldots$ Khẳng định nào sau đây là sai?
+
+A. Dãy số này là cấp số nhân có $u_{1} = 1$, $q = \frac{1}{2}$.
+
+B. Số hạng tổng quát $u_{n} = \frac{1}{2^{n - 1}}$
+
+C. Số hạng tổng quát $u_{n} = \frac{1}{2^{n}}$
+
+D. Dãy số này là dãy số giảm.
+
+- GV tổ chức cho HS hoạt động thực hiện nhóm đôi làm bài Bài 2.15 đến 2.18. HS thực hiện cá nhân hoàn thành Bài 2.15 đến 2.18 (SGK – tr.55).
+
+\textbf{Bước 2: Thực hiện nhiệm vụ:}
+
+- HS quan sát và chú ý lắng nghe, thảo luận nhóm, hoàn thành các bài tập GV yêu cầu.
+
+- GV quan sát và hỗ trợ.
+
+\textbf{Bước 3: Báo cáo, thảo luận:}
+
+- Câu hỏi trắc nghiệm: HS trả lời nhanh, giải thích, các HS chú ý lắng nghe sửa lỗi sai.
+
+- Mỗi bài tập GV mời HS trình bày. Các HS khác chú ý chữa bài, theo dõi nhận xét bài trên bảng.
+
+\textbf{\underline{Đáp án câu hỏi trắc nghiệm:}}
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\
+\hline
+
+D & A & B & C & C \\
+\hline
+
+\end{tabular}
+\end{center}
+
+\textbf{\underline{Đáp án bài tập SGK:}}
+
+\textbf{Bài 2.15.}
+
+a) Cấp số nhân đã cho có số hạng đầu u$_{1}$ = 1 và công bội là $q\ = \ 4\ :1 = 4.$
+
+Số hạng thứ 5 là $u_{5} = \ u_{1}\ .\ q^{5\ - 1} = 1\ .\ 4^{4} = \ 256.$
+
+Số hạng tổng quát là $u_{n} = u_{1}\ .\ q^{n\ - 1} = 1\ .\ 4^{n\ - 1} = 4^{n\ - 1}$.
+
+Số hạng thứ 100 là $u_{100} = 4^{100\ - \ 1} = 4^{99}$.
+
+b) Cấp số nhân đã cho có số hạng đầu $u_{1} = 2$và công bội là: $q = - \frac{1}{2}\ :2 = - \frac{1}{4}$.
+
+Số hạng thứ 5 là $u_{5} = u_{1}.q^{5 - 1} = 2.\left( - \frac{1}{4} \right)^{4} = \frac{1}{128}.$
+
+Số hạng tổng quát là $u_{n} = u_{1}.q^{n - 1} = 2.\left( - \frac{1}{4} \right)^{n - 1}.$
+
+Số hạng thứ 100 là $u_{100} = 2.\left( - \frac{1}{4} \right)^{100 - 1} = 2.\frac{( - 1)^{99}}{4^{99}} = - \frac{2}{2^{2.99}} = - \frac{2}{2^{198}} = - \frac{1}{2^{197}}$.
+
+\textbf{Bài 2.16.}
+
+a) +) Năm số hạng đầu của dãy số là:
+
+$u_{1}\ = \ 5.1\ = \ 5;$
+
+$u_{2}\ = \ 5.2\ = \ 10;$
+
+$u_{3}\ = \ 5.3\ = \ 15;$
+
+$u_{4}\ = \ 5.4\ = \ 20;$
+
+$u_{5}\ = \ 5.5\ = \ 25;$
+
++) Với mọi $n \geq 2$ ta có $\frac{u_{n}}{u_{n - 1}} = \frac{5n}{5(n - 1)} = \frac{n}{n - 1} = \frac{n - 1 + 1}{n - 1} = 1 + \frac{1}{n - 1}$ luôn thay đổi.
+
+Do đó, dãy số $(u_{n})$ không là cấp số nhân.
+
+b) +) Năm số hạng đầu của dãy số là:
+
+$u_{1} = 5^{1} = \ 5;$
+
+$u_{2} = 5^{2}\ = \ 25;$
+
+$u_{3} = 5^{3} = 125;$
+
+$u_{4} = 5^{4} = \ 625;$
+
+$u_{5} = \ 5^{5} = \ 3\ 125;$
+
++) Với mọi $n \geq 2$ ta có $\frac{u_{n}}{u_{n - 1}} = \frac{5^{n}}{5^{n - 1}} = \frac{5^{n - 1}.5}{5^{n - 1}} = 5.$
+
+Tức là $u_{n} = 5u_{n - 1}$ với mọi $n \geq 2$.
+
+Do đó, (u$_{n}$) là cấp số nhân với số hạng đầu $u_{1} = \ 5$, công bội $q\ = \ 5$ và số hạng tổng quát là $u_{n} = \ u_{1}\ .\ q^{n\ - 1} = \ 5\ .\ 5^{n\ - \ 1} = 5^{1 + n\ - 1} = 5^{n}$.
+
+c) +) Năm số hạng đầu của dãy số là:
+
+$u_{1}\ = \ 1;$
+
+$u_{2}\ = \ 2.u_{1}\ = \ 2.1\ = \ 2;$
+
+$u_{3}\ = \ 3.u_{2}\ = \ 3.2\ = \ 6;$
+
+$u_{4}\ = \ 4.u_{3}\ = \ 4.6\ = \ 24;$
+
+$u_{5}\ = \ 5.u_{4}\ = \ 5.24\ = \ 120$.
+
++) Ta có: $u_{n} = nu_{n - 1}$, suy ra $\frac{u_{n}}{u_{n - 1}} = n$ luôn thay đổi với mọi $n \geq 2$.
+
+Vậy dãy số $(u_{n})$ không là cấp số nhân.
+
+d) +) Năm số hạng đầu của dãy số là:
+
+$u_{1}\ = \ 1;$
+
+$u_{2}\ = \ 5.u_{1}\ = \ 5.1\ = \ 5;$
+
+$u_{3}\ = \ 5.u_{2}\ = \ 5.5\ = \ 25;$
+
+$u_{4}\ = \ 5.u_{3}\ = \ 5.25\ = \ 125;$
+
+$u_{5}\ = \ 5.u_{4}\ = \ 5.125\ = \ 625.$
+
++) Ta có: $u_{n} = 5u_{n - 1}$, suy ra $\frac{u_{n}}{u_{n - 1}} = 5$ với mọi $n \geq 2$.
+
+Vậy dãy số $(u_{n})$ là cấp số nhân với số hạng đầu $u_{1} = 1$, công bội $q = 5$ và có số hạng tổng quát $u_{n} = u_{1}\ .\ q^{n\ - 1} = 1\ .\ 5^{n\ - 1} = 5^{n\ - 1}.$
+
+\textbf{Bài 2.17.}
+
+Giả sử cấp số nhân có số hạng đầu u$_{1}$ và công bội q. Khi đó theo bài ra ta có:
+
+$u_{6} = u_{1}.q^{6\ - 1} = \ u_{1}.q^{5}\ = \ 96$ và $u_{3} = u_{1}.q^{3\ - 1} = u_{1}.q^{2} = 12$.
+
+Do đó, $\frac{u_{6}}{u_{3}} = \frac{u_{1}.q^{5}}{u_{1}.q^{2}} = q^{3} = \frac{96}{12} = 8 \rightarrow q = 2$, thay vào $u_{1}.q^{2} = 12$ ta được:
+
+$u_{1}.2^{2} = 12 \rightarrow u_{1} = 3$
+
+Vậy số hạng thứ 50 của cấp số nhân là $u_{50} = u_{1}.q^{50 - 1} = {3.2}^{50 - 1} = {3.2}^{49}.$
+
+\textbf{Bài 2.18.}
+
+Cấp số nhân đã cho có số hạng đầu $u_{1} = 5$ và công bội $q = 2$.
+
+Giả sử tổng của $n$ số hạng đầu bằng 5 115.
+
+Khi đó ta có: $S_{n} = \frac{u_{1}\left( 1 - q^{n} \right)}{1 - q} = \frac{5\left( 1 - 2^{n} \right)}{1 - 2} = - 5(1 - 2^{n})$ hay $- 5\left( 1 - 2^{n} \right) = 5\ 115$.
+
+$\Longleftrightarrow 1 - 2^{n} = - 1\ 023 \Longleftrightarrow 2^{n} = 1\ 024 \Longleftrightarrow n = 10$.
+
+Vậy để có tổng bằng 5 115 thì phải lấy tổng của 10 số hạng đầu của cấp số nhân đã cho.
+
+\textbf{Bước 4: Kết luận, nhận định:}
+
+- GV chữa bài, chốt đáp án, tuyên dương các hoạt động tốt, nhanh và chính xác.
+
+\subsubsection{\textbf{4. HOẠT ĐỘNG VẬN DỤNG}}
+
+\textbf{a) Mục tiêu:}
+
+- Học sinh thực hiện làm bài tập vận dụng để nắm vững kiến thức.
+
+\textbf{b) Nội dung:} HS sử dụng SGK và vận dụng kiến thức đã học để làm bài 2.19, 2.20, 2.21 (SGK – tr.55).
+
+\textbf{c) Sản phẩm:} Kết quả thực hiện các bài tập. HS vận dụng được cấp số nhân vào các bài toán thực tế.
+
+\textbf{d) Tổ chức thực hiện:}
+
+\textbf{Bước 1: Chuyển giao nhiệm vụ}}\textbf{
+
+- GV yêu cầu HS hoạt động hoàn thành 2.19, 2.20, 2.21 (SGK – tr.55).
+
+\textbf{Bước 2: Thực hiện nhiệm vụ}}\textbf{
+
+- HS suy nghĩ, trao đổi, thảo luận thực hiện nhiệm vụ.
+
+- GV điều hành, quan sát, hỗ trợ.
+
+\textbf{Bước 3: Báo cáo, thảo luận}}\textbf{
+
+- Bài tập: đại diện HS trình bày kết quả, các HS khác theo dõi, đưa ý kiến.
+
+\textbf{\underline{Gợi ý đáp án:}}
+
+\textbf{Bài 2.19.}
+
+Cứ sau mỗi năm sử dụng, giá trị của chiếc máy ủi giảm $20\%$ so với giá trị của nó trong năm liền trước đó, tức là giá trị của chiếc máy ủi năm sau thì bằng $80\%$ giá trị của chiếc máy ủi so với năm liền trước đó.
+
+Giá trị của chiếc máy ủi sau 1 năm sử dụng là $3.0,8 = 2,4$ (tỉ đồng).
+
+Giá trị của chiếc máy ủi sau mỗi năm sử dụng lập thành một cấp số nhân với số hạng đầu $u_{1} = 2,4$ và công bội $q = 0,8$.
+
+Vậy giá trị còn lại của chiếc máy ủi sau 5 năm sử dụng là
+
+$u_{5} = u_{1}.q^{5\ - 1} = 2,4.0,84 = 0,98304$ (tỉ đồng) $= 983\ 040\ 000$ (đồng).
+
+\textbf{Bài 2.20.}
+
+Giả sử dân số của quốc gia đó là N. Vì tốc độ tăng trưởng dân số là $0,91\%$ nên sau một năm, số dân tăng thêm là $0,91\%.N$.
+
+Vậy dân số của quốc gia đó vào năm sau là
+
+$N\ + \ 0,91\%.N\ = \ 100,91\%.N\ = \ 1,0091N$.
+
+Như vậy, dân số của quốc gia đó sau mỗi năm lập thành một cấp số nhân với số hạng đầu $u_{1} = N$ và công bội $q = 1,0091$.
+
+Theo bài ra ta có: $u_{1} = 97$ ứng với năm 2020.
+
+Ta có: $2030\ - \ 2020\ = \ 10$.
+
+Dân số của quốc gia đó vào năm 2030 chính là dân số của quốc gia sau 10 năm kể từ năm 2020, ứng với $u_{11}$ và $u_{11} = u_{1}.q^{11 - 1} = {97.1,0091}^{10} \approx 106,2$ (triệu người)
+
+Vậy nếu tốc độ tăng trưởng dân số được giữ nguyên hằng năm thì dân số của quốc gia đó vào năm 2030 xấp xỉ khoảng 106,2 triệu người.
+
+\textbf{Bài 2.21.}
+
+Lượng thuốc (tính bằng mg) trong máu của bệnh nhân sau mỗi ngày dùng thuốc lập thành một cấp số nhân với số hạng đầu $u_{1} = 50$ và công bội $q = \frac{1}{2}$.
+
+Tổng lượng thuốc (tính bằng mg) trong máu của bệnh nhân sau khi dùng thuốc 10 ngày liên tiếp chính bằng tổng của 10 số hạng đầu của cấp số nhân trên và là
+
+$S_{10} = \frac{u_{1}\left( 1 - q^{10} \right)}{1 - q} = \frac{50\left( 1 - \left( \frac{1}{2} \right)^{10} \right)}{1 - \frac{1}{2}} = \frac{25575}{256}$ (mg).
+
+\textbf{Bước 4: Kết luận, nhận định}}\textbf{
+
+- GV nhận xét, đánh giá, đưa ra đáp án đúng, chú ý các lỗi sai của học sinh hay mắc phải.
+
+\textbf{* HƯỚNG DẪN VỀ NHÀ}
+
+\begin{itemize}
+
+\item Ghi nhớ kiến thức trong bài.
+
+\item Hoàn thành các bài tập trong SBT
+
+\item Chuẩn bị bài mới: "\textbf{Bài tập cuối chương II}".
+
+\end{itemize}
