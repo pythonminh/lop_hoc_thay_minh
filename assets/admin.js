@@ -16,7 +16,14 @@
     return r.status === 204 ? null : r.json();
   }
   const contentPath = p => "contents/" + p.split("/").map(encodeURIComponent).join("/");
-  async function readFile(p) { const d = await gh(contentPath(p) + "?ref=" + A.BRANCH + "&t=" + Date.now()); return { text: dec64(d.content), sha: d.sha }; }
+  async function readFile(p) {
+    const q = contentPath(p) + "?ref=" + A.BRANCH + "&t=" + Date.now(), d = await gh(q);
+    if (d.content || !d.size) return { text: dec64(d.content || ""), sha: d.sha };
+    // tệp > 1 MB (như manifest.json): GitHub không gửi nội dung kèm, phải xin bản thô
+    const r = await fetch(`https://api.github.com/repos/${A.REPO}/${q}`, { cache: "no-store", headers: { Accept: "application/vnd.github.raw", Authorization: "Bearer " + get(K.gh) } });
+    if (!r.ok) throw Error("GitHub: " + r.status);
+    return { text: await r.text(), sha: d.sha };
+  }
   async function writeFile(p, text, oldSha, msg, raw64) {
     return gh(contentPath(p), { method: "PUT", body: JSON.stringify({ message: msg, content: raw64 || enc64(text), branch: A.BRANCH, ...(oldSha ? { sha: oldSha } : {}) }) });
   }
@@ -560,6 +567,31 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     }
     return out;
   }
+  // sửa nhiều đoạn trong một tệp, một lần lưu (dùng cho gán mức độ cả đề)
+  async function saveMany(path, edits, msg) {
+    if (!get(K.gh)) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
+    if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
+    let out;
+    for (let k = 0; ; k++) {
+      const { text, sha } = await readFile(path); out = text;
+      for (const e of edits) {
+        let i = out.indexOf(e.old), len = e.old.length;
+        if (i < 0 || out.indexOf(e.old, i + 1) >= 0) { // trang đang mở là bản cũ: bỏ qua khác biệt ở các dòng "% Mức:"
+          const ML = /\n?[ \t]*%[ \t]*Mức:[^\n]*/g, base = e.old.replace(ML, "");
+          const re = new RegExp(base.split("\n").map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(?:\\n[ \\t]*%[ \\t]*Mức:[^\\n]*)*\\n"), "g");
+          const ms = [...out.matchAll(re)];
+          if (ms.length !== 1) throw Error("Không tìm thấy câu trong tệp trên GitHub. Tải lại trang (Ctrl+F5) rồi làm lại.");
+          i = ms[0].index; len = ms[0][0].length;
+        }
+        out = out.slice(0, i) + e.new + out.slice(i + len);
+      }
+      try { await writeFile(path, out, sha, msg || ("Sửa nhiều câu trong " + path)); break; }
+      catch (e) { if (k < 2 && /GitHub: (409|422)/.test(e.message)) { await new Promise(r => setTimeout(r, 1500)); continue; } throw e; }
+    }
+    for (let k = 0; k < 3; k++) { try { await updateManifest(path, out, []); break; } catch (e) { console.warn(e); await new Promise(r => setTimeout(r, 1500)); } }
+    try { localStorage.setItem("lhm-ov-" + A.describe(path).id, JSON.stringify({ t: Date.now(), text: out })); } catch {}
+    return out;
+  }
   // nhập khóa Gemini ngay trong khung sửa câu; mã hóa bằng mật khẩu ADMIN rồi lưu cho mọi máy
   async function setGeminiKey(key) {
     set(K.gm, key);
@@ -719,5 +751,5 @@ Quy tắc:
     const d = a.inlineData || a.inline_data; const rate = +((/rate=(\d+)/.exec(d.mimeType || d.mime_type || "") || [])[1] || 24000);
     return { b64: d.data, rate };
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiTikz, aiQuestion, aiRaw, aiChat, setGeminiKey, hasAI: () => !!get(K.gm) };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiTikz, aiQuestion, aiRaw, saveMany, aiChat, setGeminiKey, hasAI: () => !!get(K.gm) };
 })();

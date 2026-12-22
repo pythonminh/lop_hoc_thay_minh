@@ -80,9 +80,13 @@
 
   async function loadDoc(f) {
     if (S.docs.has(f.id)) return S.docs.get(f.id);
-    const r = await fetch(urlOf(f.path) + "?v=" + (S.manifest.version || 0) + (f.live ? "&l=" + Date.now() : ""));
-    if (!r.ok) throw Error("Không tải được tệp " + f.path);
-    const text = await r.text();
+    let text = null; // bản ADMIN vừa lưu: dùng ngay trong ~10 phút chờ GitHub Pages cập nhật
+    try { const o = JSON.parse(localStorage.getItem("lhm-ov-" + f.id) || "null"); if (o && Date.now() - o.t < 6e5) text = o.text; else if (o) localStorage.removeItem("lhm-ov-" + f.id); } catch {}
+    if (text == null) {
+      const r = await fetch(urlOf(f.path) + "?v=" + (S.manifest.version || 0) + (f.live || isAdmin() ? "&l=" + Date.now() : ""), isAdmin() ? { cache: "no-store" } : {});
+      if (!r.ok) throw Error("Không tải được tệp " + f.path);
+      text = await r.text();
+    }
     const nodes = markClusters(LX.parseDoc(text));
     numberDoc(nodes, f.kind === "exam");
     const doc = { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q), exam: f.kind === "exam" };
@@ -251,7 +255,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=23"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=27"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1113,7 +1117,7 @@
     const tools = doc.qs.length ? `<div class="tools">
         <div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div>
         <div class="pbar"><span id="pbarFill"></span></div>
-        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
+        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const DB = /\\dangbt\s*\{([^{}]*)\}/g;
     const DENV = /\\begin\{dang\}[ \t]*\n?[ \t]*(?:\{([^{}]*)\}|([^\n\\$%{}]{2,90}?)[ \t]*\n)/g;
@@ -1165,7 +1169,7 @@
       fDang = fDang === d.dataset.d ? "" : d.dataset.d; applyFilter();
       const h = $("#dang-" + d.dataset.d); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; }
+    if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); }
     if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
     if ($("#vipHint")) $("#vipHint").onclick = openVip;
   }
@@ -1644,12 +1648,18 @@
   // Link ngắn: <mã đề>-<phút>-<e|p>[-<câu base36, cách nhau dấu chấm>][~<tên đề base64>]; vẫn đọc được link cũ (base64 JSON)
   const slugify = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
+  async function shareText(title, text) {
+    if (navigator.share) { try { await navigator.share({ title, text }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(text); toast("Đã chép kết quả. Mở Zalo rồi dán (Ctrl+V) để gửi."); } catch { prompt("Chép đoạn này để gửi:", text); }
+  }
   function parseToken(tok) {
     tok = tok.split("/")[0]; // phần sau dấu / chỉ là tên đề cho dễ đọc
-    const m = /^([0-9a-f]{6,12})-(\d{1,3})-([ep])(?:-([0-9a-z.]+))?(?:@([0-9a-z]+))?(?:~(.+))?$/.exec(tok);
+    const m = /^([0-9a-f]{6,12})-(\d{1,3})-([ep])(?:-([0-9a-z.]+))?(?:@([0-9a-z]+))?(?:~([^!]+))?(?:!(.+))?$/.exec(tok);
     if (!m) return JSON.parse(b64.dec(tok));
-    return { f: m[1], m: Math.max(1, Math.min(180, +m[2])), r: m[3], q: m[4] ? m[4].split(".").map(x => parseInt(x, 36)) : 0, s: m[5] ? parseInt(m[5], 36) * 60e3 : 0, t: m[6] ? b64.dec(m[6]) : "" };
+    let d = null; if (m[7]) try { d = JSON.parse(b64.dec(m[7])); } catch {}
+    return { f: m[1], m: Math.max(1, Math.min(180, +m[2])), r: m[3], q: m[4] ? m[4].split(".").map(x => parseInt(x, 36)) : 0, s: m[5] ? parseInt(m[5], 36) * 60e3 : 0, t: m[6] ? b64.dec(m[6]) : "", d };
   }
+  const mmssOf = sec => `${Math.floor(sec / 60)} phút ${String(sec % 60).padStart(2, "0")} giây`;
   const hhmm = ms => { const x = new Date(ms); return `${String(x.getHours()).padStart(2, "0")}:${String(x.getMinutes()).padStart(2, "0")}`; };
   function qrSvg(text) {
     if (!window.qrcode) return '<p class="muted sm">Không tải được mã QR.</p>';
@@ -2113,33 +2123,121 @@
   }
   document.addEventListener("click", e => { const q = e.target.closest?.(".recQ"); if (q) { e.preventDefault(); openRecorder(q.closest(".q")); return; } if (e.target.closest?.("button[data-rec]")) openRecorder(); });
 
+  // ADMIN: gán mức độ cả đề (AI gợi ý + sửa tay), lưu dòng "% Mức: XX" vào từng câu
+  function levelDialog(f, doc) {
+    const qs = doc.qs.filter(q => q.span), LVS = ["NB", "TH", "VD", "VDC"];
+    const plain = t => String(t || "").replace(/\$[^$]*\$/g, "[CT]").replace(/\\[a-zA-Z]+\*?/g, " ").replace(/[{}%]/g, " ").replace(/\s+/g, " ").trim();
+    const d = document.createElement("dialog"); d.className = "examDlg lvDlg";
+    d.innerHTML = `<form method="dialog"><h3>🏷 Gán mức độ – ${esc(f.title || "")}</h3>
+      <p class="muted sm">Bấm <b>AI gợi ý</b> để Gemini đề xuất mức độ từng câu (dựa trên đề và lời giải), rồi chỉnh tay nếu cần. Ô tô vàng là đã đổi so với hiện tại.</p>
+      <div class="row wrap"><button type="button" class="btn primary sm" id="lvAI">🤖 AI gợi ý mức độ</button><button type="button" class="btn sm" id="lvKeep">Chỉ gợi ý câu chưa có mức</button>
+        <span class="lvSet">Đặt tất cả: ${LVS.map(l => `<button type="button" class="btn sm" data-all="${l}">${l}</button>`).join("")}</span></div>
+      <p class="sm" id="lvSum"></p><p class="muted sm" id="lvSt"></p>
+      <div class="lvWrap"><table class="pickT lvT"><tr><th>Câu</th><th>Loại</th><th>Nội dung</th><th>Hiện tại</th><th>Mức độ</th></tr>
+      ${qs.map(q => `<tr data-no="${q.no}"><td>${q.no}</td><td>${TYPE_NAME[q.type] || q.type}</td><td class="lvTx" title="${esc(plain(q.stem).slice(0, 400))}">${esc(plain(q.stem).slice(0, 90))}</td><td>${q.level || "—"}</td>
+        <td><select data-no="${q.no}"><option value="">—</option>${LVS.map(l => `<option value="${l}"${q.level === l ? " selected" : ""}>${l} · ${LEVEL_NAME[l]}</option>`).join("")}</select><div class="lvWhy muted"></div></td></tr>`).join("")}</table></div>
+      <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary" id="lvSave">💾 Lưu</button></div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+    const st = d.querySelector("#lvSt"), byNo = new Map(qs.map(q => [String(q.no), q]));
+    const sels = () => [...d.querySelectorAll("select[data-no]")];
+    const paint = () => {
+      let ch = 0; const cnt = { NB: 0, TH: 0, VD: 0, VDC: 0, "": 0 };
+      for (const s of sels()) { const q = byNo.get(s.dataset.no), diff = (q.level || "") !== s.value; s.classList.toggle("chg", diff); ch += diff; cnt[s.value]++; }
+      d.querySelector("#lvSum").innerHTML = `Ma trận: ${LVS.map(l => `<b>${LEVEL_NAME[l]}</b> ${cnt[l]}`).join(" · ")}${cnt[""] ? ` · <b>Chưa có</b> ${cnt[""]}` : ""}`;
+      const b = d.querySelector("#lvSave"); b.textContent = ch ? `💾 Lưu ${ch} thay đổi` : "💾 Lưu"; b.disabled = !ch;
+    };
+    d.addEventListener("change", e => { if (e.target.matches("select[data-no]")) paint(); });
+    d.querySelectorAll("[data-all]").forEach(b => b.onclick = () => { sels().forEach(s => s.value = b.dataset.all); paint(); });
+    paint();
+    async function suggest(onlyEmpty) {
+      try { await loadAdminJs(); } catch {}
+      if (!window.LHMAdmin?.hasAI()) { const k = (prompt("Chưa có khóa Gemini API. Dán khóa vào đây (một lần):") || "").trim(); if (!k) return; try { await window.LHMAdmin.setGeminiKey(k); } catch {} }
+      const list = qs.filter(q => !onlyEmpty || !q.level);
+      if (!list.length) { st.textContent = "Câu nào cũng đã có mức độ."; return; }
+      const btns = d.querySelectorAll("#lvAI,#lvKeep"); btns.forEach(b => b.disabled = true);
+      const cut = (t, n) => { t = String(t || "").replace(/\\True\s*/g, "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n) + "…" : t; };
+      try {
+        for (let i = 0; i < list.length; i += 20) {
+          const part = list.slice(i, i + 20);
+          st.textContent = `🤖 AI đang xếp mức độ câu ${i + 1}–${i + part.length}/${list.length}…`;
+          const items = part.map(q => `### Câu ${q.no} (${TYPE_NAME[q.type] || q.type})\nĐề: ${cut(q.stem, 900)}${q.options?.length ? "\nPhương án/ý: " + q.options.map(o => cut(o.text, 160)).join(" | ") : ""}${q.solution ? "\nLời giải: " + cut(q.solution, 700) : ""}`).join("\n\n");
+          const prompt = `Bạn là giáo viên ${f.subject} THPT Việt Nam, xếp mức độ nhận thức cho từng câu theo chương trình GDPT 2018 / cấu trúc đề thi tốt nghiệp THPT từ 2025:
+- NB (Nhận biết): nhớ, nhận ra định nghĩa, công thức, tính chất; áp dụng trực tiếp 1 bước.
+- TH (Thông hiểu): hiểu, giải thích, áp dụng công thức quen thuộc 1–2 bước, đọc đồ thị/bảng đơn giản.
+- VD (Vận dụng): kết hợp nhiều kiến thức, nhiều bước tính, bài toán thực tế quen thuộc.
+- VDC (Vận dụng cao): tình huống mới, lập luận/biến đổi phức tạp, cần sáng tạo.
+Với câu Đúng/Sai có nhiều ý, xếp theo ý khó nhất. Môn: ${f.subject} · ${f.grade}${f.lesson ? " · " + f.lesson : ""}.
+Trả về DUY NHẤT một mảng JSON, mỗi phần tử dạng {"no": số câu, "level": "NB|TH|VD|VDC", "why": "lí do ngắn ≤ 12 chữ"}.
+
+${items}`;
+          const out = await window.LHMAdmin.aiRaw([{ text: prompt }]);
+          let arr = []; try { const m = /\[[\s\S]*\]/.exec(out); arr = JSON.parse(m ? m[0] : out); } catch { throw Error("AI trả về sai định dạng, bấm lại."); }
+          for (const r of arr) { const s = d.querySelector(`select[data-no="${r.no}"]`), L = String(r.level || "").toUpperCase(); if (!s || !LVS.includes(L)) continue;
+            s.value = L; const w = s.parentElement.querySelector(".lvWhy"); if (w) w.textContent = "🤖 " + String(r.why || "").slice(0, 80); }
+          paint();
+        }
+        st.textContent = "✅ AI đã gợi ý xong. Thầy xem lại, chỉnh nếu cần rồi bấm Lưu.";
+      } catch (e) { st.textContent = "⚠️ " + e.message; }
+      btns.forEach(b => b.disabled = false);
+    }
+    d.querySelector("#lvAI").onclick = () => suggest(false);
+    d.querySelector("#lvKeep").onclick = () => suggest(true);
+    d.querySelector("#lvSave").onclick = async () => {
+      const edits = [];
+      for (const s of sels()) {
+        const q = byNo.get(s.dataset.no); if ((q.level || "") === s.value) continue;
+        const old = doc.text.slice(q.span[0], q.span[1]); let nw;
+        if (/%[ \t]*Mức:[ \t]*\S*/.test(old)) nw = s.value ? old.replace(/%[ \t]*Mức:[ \t]*\S*/, "% Mức: " + s.value) : old.replace(/\n?[ \t]*%[ \t]*Mức:[ \t]*\S*[ \t]*/, "");
+        else if (s.value) { const nl = old.indexOf("\n"); nw = nl < 0 ? old + "\n% Mức: " + s.value : old.slice(0, nl + 1) + "% Mức: " + s.value + "\n" + old.slice(nl + 1); }
+        else continue;
+        edits.push({ old, new: nw });
+      }
+      if (!edits.length) return;
+      const b = d.querySelector("#lvSave"); b.disabled = true; st.textContent = `💾 Đang lưu ${edits.length} câu lên GitHub…`;
+      try {
+        await loadAdminJs();
+        await window.LHMAdmin.saveMany(f.path, edits, `Gán mức độ ${edits.length} câu – ${f.path}`);
+        st.textContent = "✅ Đã lưu. Đang tải lại đề…"; toast("Đã lưu mức độ. Web cập nhật sau 1–2 phút (Ctrl+F5).");
+        S.docs?.delete?.(f.id); setTimeout(() => { d.close(); location.reload(); }, 900);
+      } catch (e) { st.textContent = "⚠️ " + e.message; b.disabled = false; }
+    };
+  }
   function examDialog(f, doc, assign) {
+    const duel = assign === "duel";
     const d = document.createElement("dialog"); d.className = "examDlg";
     const n = doc.qs.length, def = f.kind === "exam" ? (f.term === "THPT" ? (f.subject === "Toán" ? 90 : 50) : 45) : Math.min(90, Math.max(10, Math.round(n * 1.5 / 5) * 5));
     const TYPES = ["TN", "DS", "TLN", "TL"].filter(t => doc.qs.some(q => q.type === t)), QUOTA = { TN: 18, DS: 4, TLN: 6, TL: 4 };
     const LV = ["NB", "TH", "VD", "VDC", ""].filter(l => doc.qs.some(q => (q.level || "") === l)), hasLv = LV.length >= 2;
     const DANGS = [...new Set(doc.qs.map(q => q.dang || "").filter(Boolean))], hasDang = DANGS.length >= 2;
     const cntOf = pred => doc.qs.filter(pred).length, hasThpt = cntOf(q => q.type === "TN") > 0 && (cntOf(q => q.type === "DS") > 0 || cntOf(q => q.type === "TLN") > 0);
-    d.innerHTML = `<form method="dialog"><h3>${assign ? "Giao đề cho học sinh" : "Làm bài có tính giờ"}</h3>
+    const LVA = ["NB", "TH", "VD", "VDC", ""].filter(l => doc.qs.some(q => (q.level || "") === l));
+    let myName = ""; try { myName = localStorage.getItem("lhm-duel-name") || ""; } catch {}
+    d.innerHTML = `<form method="dialog"><h3>${duel ? "⚔️ Tạo thách đấu" : assign ? "Giao đề cho học sinh" : "Làm bài có tính giờ"}</h3>
+      ${duel ? `<p class="muted sm">Chọn số câu, mức độ rồi gửi link cho bạn. Ai làm xong cũng gửi lại được kết quả để so điểm.</p><label>Tên của em (hiện cho bạn thấy)<input name="who" maxlength="30" required placeholder="VD: Minh Anh 12A1" value="${esc(myName)}"></label>` : ""}
       <label>Tên bài<input name="t" value="${esc(defTitle(f))}"></label>
       <div class="row"><label>Thời gian (phút)<input name="m" type="number" min="1" max="180" value="${def}"></label>
       </div>
-      <label>Chọn câu<select name="pick"><option value="all">Tất cả ${n} câu</option>${n > 10 ? `<option value="10">Ngẫu nhiên 10 câu</option>` : ""}${n > 20 ? `<option value="20">Ngẫu nhiên 20 câu</option>` : ""}${n > 28 ? `<option value="28">Ngẫu nhiên 28 câu</option>` : ""}<option value="part">Theo số câu từng phần</option>${hasLv ? '<option value="matrix">Theo ma trận (phần × mức độ)</option>' : ""}${hasDang ? '<option value="dang">Theo dạng bài</option>' : ""}</select></label>
+      <label>Chọn câu<select name="pick"><option value="all">Tất cả ${n} câu</option>${n > 10 ? `<option value="10">Ngẫu nhiên 10 câu</option>` : ""}${n > 20 ? `<option value="20">Ngẫu nhiên 20 câu</option>` : ""}${n > 28 ? `<option value="28">Ngẫu nhiên 28 câu</option>` : ""}<option value="custom">Chọn đúng số câu + mức độ</option><option value="part">Theo số câu từng phần</option>${hasLv ? '<option value="matrix">Theo ma trận (phần × mức độ)</option>' : ""}${hasDang ? '<option value="dang">Theo dạng bài</option>' : ""}</select></label>
       <div class="pickBox" data-m="part" hidden>${hasThpt ? '<button type="button" class="btn sm" data-preset="thpt">Cấu trúc THPT 2025: 18 TN · 4 Đ/S · 6 TLN</button>' : ""}
         <table class="pickT"><tr><th>Phần</th><th>Có</th><th>Lấy</th></tr>${TYPES.map(t => { const a = cntOf(q => q.type === t); return `<tr><td>${TYPE_NAME[t]}</td><td>${a}</td><td><input class="pk" type="number" min="0" max="${a}" data-t="${t}" value="${Math.min(a, QUOTA[t] || a)}"></td></tr>`; }).join("")}</table></div>
       ${hasLv ? `<div class="pickBox" data-m="matrix" hidden><p class="muted sm">Nhập số câu cần lấy ở mỗi ô (phần × mức độ). Ô gạch là không có câu.</p>
         <table class="pickT"><tr><th></th>${LV.map(l => `<th>${l ? LEVEL_NAME[l] : "Chưa phân mức"}</th>`).join("")}</tr>${TYPES.map(t => `<tr><td>${TYPE_NAME[t]}</td>${LV.map(l => { const a = cntOf(q => q.type === t && (q.level || "") === l); return a ? `<td><input class="pk" type="number" min="0" max="${a}" data-t="${t}" data-l="${l}" value="${Math.round(a / 2)}" title="Có ${a} câu"><small>/${a}</small></td>` : "<td>–</td>"; }).join("")}</tr>`).join("")}</table></div>` : ""}
       ${hasDang ? `<div class="pickBox" data-m="dang" hidden><table class="pickT"><tr><th>Dạng bài</th><th>Có</th><th>Lấy</th></tr>${DANGS.map(g => { const a = cntOf(q => q.dang === g); return `<tr><td>${esc(g)}</td><td>${a}</td><td><input class="pk" type="number" min="0" max="${a}" data-d="${esc(g)}" value="${Math.min(a, 3)}"></td></tr>`; }).join("")}</table></div>` : ""}
+      <div class="pickBox" data-m="custom" hidden>
+        <label>Số câu<input class="pkN" type="number" min="1" max="${n}" value="${Math.min(10, n)}"></label>
+        <p class="muted sm" style="margin:6px 0 2px">Mức độ${LVA.length < 2 ? " (đề này chưa phân mức độ)" : ""}:</p><div class="chkRow">${LVA.map(l => `<label class="chk"><input type="checkbox" class="pkL" value="${l}" checked> ${l ? LEVEL_NAME[l] : "Chưa phân mức"} <small class="muted">(${cntOf(q => (q.level || "") === l)})</small></label>`).join("")}</div>
+        <p class="muted sm" style="margin:6px 0 2px">Loại câu:</p><div class="chkRow">${TYPES.map(t => `<label class="chk"><input type="checkbox" class="pkT" value="${t}" checked> ${TYPE_NAME[t]} <small class="muted">(${cntOf(q => q.type === t)})</small></label>`).join("")}</div>
+      </div>
       <p class="muted sm" id="pickTotal"></p>
       <label>Sau khi nộp<select name="r"><option value="e">Chỉ xem điểm và câu đúng/sai</option><option value="p">Xem cả đáp án (lời giải vẫn cần VIP)</option></select></label>
-      ${assign ? `<div class="row"><label>Bắt đầu<select name="sm"><option value="self">Mỗi em tự bấm bắt đầu</option><option value="all">Cả lớp làm chung, bắt đầu cùng lúc</option></select></label>
+      ${assign && !duel ? `<div class="row"><label>Bắt đầu<select name="sm"><option value="self">Mỗi em tự bấm bắt đầu</option><option value="all">Cả lớp làm chung, bắt đầu cùng lúc</option></select></label>
       <label class="startAt" hidden>Giờ bắt đầu<input name="at" type="time"></label></div>` : ""}
-      <div class="expBox"><label class="chk"><input type="checkbox" name="xk"> Kèm đáp án và lời giải (cuối đề)</label>
+      <div class="expBox"${duel ? " hidden" : ""}><label class="chk"><input type="checkbox" name="xk"> Kèm đáp án và lời giải (cuối đề)</label>
         <div class="row"><button type="button" class="btn sm" data-x="pdf">📄 Xuất PDF</button><button type="button" class="btn sm" data-x="word">📝 Word</button><button type="button" class="btn sm" data-x="zip" title="2 file Word: đề cho học sinh và bản có đáp án, lời giải">📦 Word ZIP (đề + đáp án)</button></div></div>
-      <div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">${assign ? "Tạo link + mã QR" : "Bắt đầu"}</button></div></form>`;
+      <div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">${duel ? "⚔️ Tạo link thách đấu" : assign ? "Tạo link + mã QR" : "Bắt đầu"}</button></div></form>`;
     document.body.append(d); d.showModal();
     d.addEventListener("close", () => d.remove());
-    if (assign) {
+    if (assign && !duel) {
       const sm = d.querySelector('[name="sm"]'), at = d.querySelector('[name="at"]');
       const soon = new Date(Date.now() + 5 * 60e3); at.value = `${String(soon.getHours()).padStart(2, "0")}:${String(soon.getMinutes()).padStart(2, "0")}`;
       sm.onchange = () => { d.querySelector(".startAt").hidden = sm.value !== "all"; };
@@ -2153,17 +2251,29 @@
       if (mode === "all") r = doc.qs.map(q => q.no);
       else if (mode === "part") r = [...box("part").querySelectorAll(".pk")].flatMap(i => take(q => q.type === i.dataset.t, val(i)));
       else if (mode === "matrix") r = [...box("matrix").querySelectorAll(".pk")].flatMap(i => take(q => q.type === i.dataset.t && (q.level || "") === i.dataset.l, val(i)));
+      else if (mode === "custom") r = take(customPred(), Math.max(1, Math.floor(+d.querySelector(".pkN").value || 1)));
       else if (mode === "dang") r = [...box("dang").querySelectorAll(".pk")].flatMap(i => take(q => q.dang === i.dataset.d, val(i)));
       else r = take(() => true, +mode);
       return r.sort((a, b) => a - b);
     }
-    const sel = d.querySelector('[name="pick"]'), tot = d.querySelector("#pickTotal");
+    function customPred() {
+      const L = new Set([...d.querySelectorAll(".pkL:checked")].map(x => x.value)), T = new Set([...d.querySelectorAll(".pkT:checked")].map(x => x.value));
+      return q => L.has(q.level || "") && T.has(q.type);
+    }
+    const sel = d.querySelector('[name="pick"]'), tot = d.querySelector("#pickTotal"), minI = d.querySelector('[name="m"]');
+    let minTouched = false; minI.addEventListener("input", () => { minTouched = true; });
     const refresh = () => {
       d.querySelectorAll(".pickBox").forEach(b => { b.hidden = b.dataset.m !== sel.value; });
       const b = box(sel.value);
-      tot.textContent = b ? `Tổng: ${[...b.querySelectorAll(".pk")].reduce((x, i) => x + val(i), 0)} câu (chọn ngẫu nhiên trong từng ô).` : "";
+      if (sel.value === "custom") {
+        const av = doc.qs.filter(customPred()).length, want = Math.max(1, Math.floor(+d.querySelector(".pkN").value || 1)), got = Math.min(av, want);
+        tot.innerHTML = av ? `Sẽ lấy ngẫu nhiên <b>${got}</b> câu trong ${av} câu phù hợp.${want > av ? " (Không đủ câu, đã lấy tối đa.)" : ""}` : "⚠️ Không có câu nào phù hợp: hãy chọn thêm mức độ hoặc loại câu.";
+        if (!minTouched) minI.value = Math.max(5, Math.round(got * 1.5));
+      } else tot.textContent = b ? `Tổng: ${[...b.querySelectorAll(".pk")].reduce((x, i) => x + val(i), 0)} câu (chọn ngẫu nhiên trong từng ô).` : "";
     };
-    sel.onchange = refresh; d.addEventListener("input", e => { if (e.target.classList.contains("pk")) refresh(); }); refresh();
+    sel.onchange = refresh; d.addEventListener("input", e => { if (e.target.matches(".pk,.pkN")) refresh(); }); d.addEventListener("change", e => { if (e.target.matches(".pkL,.pkT")) refresh(); });
+    if (duel) { sel.value = "custom"; const tl = d.querySelector('.pkT[value="TL"]'); if (tl && TYPES.length > 1) tl.checked = false; } // tự luận không chấm tự động nên bỏ khi thách đấu
+    refresh();
     d.querySelector('[data-preset="thpt"]')?.addEventListener("click", () => {
       d.querySelectorAll('.pickBox[data-m="part"] .pk').forEach(i => { i.value = Math.min(+i.max, { TN: 18, DS: 4, TLN: 6 }[i.dataset.t] ?? 0); }); refresh();
     });
@@ -2198,6 +2308,19 @@
         + (startMs ? "@" + Math.round(startMs / 60e3).toString(36) : "")
         + (t && t !== defTitle(f) ? "~" + b64.enc(t) : "");
       const title = t || defTitle(f);
+      if (duel) {
+        const who = String(fd.get("who") || "").trim().slice(0, 30); try { localStorage.setItem("lhm-duel-name", who); } catch {}
+        const dtok = token + "!" + b64.enc(JSON.stringify({ n: who }));
+        const durl = location.origin + location.pathname + "#/thi/" + dtok + "/" + slugify(title);
+        const dmsg = `⚔️ ${who} thách bạn: ${title}\n${qs.length} câu · ${m} phút. Làm xong gửi lại kết quả so điểm nhé!\n👉 ${durl}`;
+        d.querySelector("form").innerHTML = `<h3>⚔️ Link thách đấu</h3><p class="muted">${qs.length} câu · ${m} phút. Gửi cho bạn qua Zalo/Messenger hoặc cho quét mã QR. Em cũng nên tự làm trước để gửi điểm thách bạn.</p>
+          <div class="qrBox">${qrSvg(durl)}</div><textarea readonly rows="4">${esc(dmsg)}</textarea>
+          <div class="row end wrap"><button value="cancel" class="btn">Đóng</button><button type="button" class="btn sm" id="dcp">📋 Chép lời thách + link</button><button type="button" class="btn sm" id="dsh">📤 Gửi</button><a class="btn primary" href="#/thi/${dtok}/${slugify(title)}" id="dgo">Tự làm trước</a></div>`;
+        d.querySelector("#dgo").onclick = () => d.close();
+        d.querySelector("#dcp").onclick = async () => { try { await navigator.clipboard.writeText(dmsg); toast("Đã chép. Dán vào Zalo để gửi bạn."); } catch { d.querySelector("textarea").select(); } };
+        d.querySelector("#dsh").onclick = () => shareText(title, dmsg);
+        return;
+      }
       const url = location.origin + location.pathname + "#/thi/" + token + "/" + slugify(title);
       if (!assign) { d.close(); location.hash = "#/thi/" + token + "/" + slugify(title); return; }
       const when = startMs ? `\n🕒 Bắt đầu lúc ${hhmm(startMs)}` : "";
@@ -2225,7 +2348,8 @@
     const secs = seed => ["TN", "DS", "TLN", "TL"].map(t => [t, mixList(qs.filter(q => q.type === t), seed)]).filter(([, a]) => a.length);
     const sections = secs(0);
     const intro = () => {
-      view().innerHTML = `<section class="examIntro"><p class="eyebrow">${esc(f.subject + " · " + f.grade)}</p><h1>${esc(cfg.t)}</h1>
+      const dl = cfg.d && cfg.d.n ? `<div class="duelBan">⚔️ <b>${esc(cfg.d.n)}</b> thách em làm bài này${cfg.d.s != null ? `: đạt <b>${String(cfg.d.s).replace(".", ",")}/10</b>${cfg.d.k != null ? ` (đúng ${cfg.d.k}/${cfg.d.N} câu)` : ""}${cfg.d.sec ? ` trong ${mmssOf(cfg.d.sec)}` : ""}. Em có vượt qua không?` : "!"}</div>` : "";
+      view().innerHTML = `<section class="examIntro">${dl}<p class="eyebrow">${esc(f.subject + " · " + f.grade)}</p><h1>${esc(cfg.t)}</h1>
         <ul class="facts"><li>⏱ <b>${cfg.m} phút</b></li><li>📄 <b>${qs.length} câu</b>: ${sections.map(([t, a]) => a.length + " " + TYPE_NAME[t].toLowerCase()).join(", ")}</li><li>Hết giờ bài tự nộp.</li></ul>
         <button class="btn primary big" id="go">Bắt đầu làm bài</button></section>`;
       $("#go").onclick = () => { store.set(KEY, { end: cfg.s ? cfg.s + cfg.m * 60e3 : Date.now() + cfg.m * 60e3, a: {}, seed: newSeed() }); run(); };
@@ -2330,10 +2454,14 @@
       }
       const score10 = max ? Math.round(got / max * 100) / 10 : 0;
       const fmt = x => String(Math.round(x * 100) / 100).replace(".", ",");
+      const usedSec = st.done && st.end ? Math.max(0, Math.round((st.done - (st.end - cfg.m * 60e3)) / 1000)) : 0;
+      const nOk = rows.filter(r => r.ok).length, nAuto = rows.filter(r => r.ok !== null).length;
+      let vs = "";
+      if (cfg.d && cfg.d.n && cfg.d.s != null) { const o = +cfg.d.s; vs = score10 > o || (score10 === o && cfg.d.sec && usedSec && usedSec < cfg.d.sec) ? "🏆 Em đã thắng" : score10 === o ? "🤝 Hòa với" : "💪 Em chưa vượt qua"; vs = `<p class="duelRes">${vs} <b>${esc(cfg.d.n)}</b> (${fmt(o)} điểm${cfg.d.sec ? ", " + mmssOf(cfg.d.sec) : ""})</p>`; }
       view().innerHTML = `<section class="scoreBox"><p class="eyebrow">${esc(cfg.t)}</p><div class="score">${fmt(score10)}<small>/10</small></div>
-        <p>Đúng ${rows.filter(r => r.ok).length}/${rows.filter(r => r.ok !== null).length} câu chấm tự động · ${fmt(got)}/${fmt(max)} điểm thô</p>
+        <p>Đúng ${nOk}/${nAuto} câu chấm tự động · ${fmt(got)}/${fmt(max)} điểm thô${usedSec ? " · ⏱ " + mmssOf(usedSec) : ""}</p>${vs}
         ${rows.some(r => r.ok === false) ? `<div class="wrongSum"><b>❌ Các câu sai:</b> ${[...new Set(rows.map(r => r.t))].filter(t => rows.some(r => r.t === t && r.ok === false)).map(t => `<span class="wsPart">${SEC_NAME[t].split(".")[0]}: ${rows.filter(r => r.t === t && r.ok === false).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="wsNo">Câu ${r.dno}</a>`).join("")}</span>`).join("")}</div>` : '<p class="allOk">🎉 Không sai câu nào được chấm tự động!</p>'}
-        <div class="row center"><a class="btn" href="#/f/${f.id}">Xem lại đề</a><button class="btn" id="again">Làm lại</button>${show ? "" : '<button class="btn primary" id="k">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn" id="kv">⭐ VIP: lời giải</button>'}</div></section>
+        <div class="row center"><a class="btn" href="#/f/${f.id}">Xem lại đề</a><button class="btn" id="again">Làm lại</button><button class="btn primary" id="sendRes">📤 Gửi kết quả / thách bạn</button>${show ? "" : '<button class="btn primary" id="k">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn" id="kv">⭐ VIP: lời giải</button>'}</div></section>
         <div id="resGrid">${[...new Set(rows.map(r => r.t))].map(t => `<p class="gridH">${SEC_NAME[t]}</p><div class="grid10">${rows.filter(r => r.t === t).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="cell ${r.ok === null ? "na" : r.ok ? "ok" : "bad"}">${r.dno}</a>`).join("")}</div>`).join("")}</div>
         <div class="doc review">${rows.map(r => {
           const q = { ...r.q, no: r.no, dno: r.dno }; let mine = "";
@@ -2365,6 +2493,21 @@
       view().insertAdjacentHTML("beforeend", '<button type="button" class="btn toGrid" id="toGrid">↑ Bảng kết quả</button>');
       $("#toGrid").onclick = () => $("#resGrid").scrollIntoView({ behavior: "smooth", block: "center" });
       $("#again").onclick = () => { store.del(KEY); intro(); };
+      $("#sendRes").onclick = () => {
+        let who = ""; try { who = localStorage.getItem("lhm-duel-name") || ""; } catch {}
+        who = (prompt("Tên của em (để bạn biết ai thách):", who) || "").trim().slice(0, 30); if (!who) return;
+        try { localStorage.setItem("lhm-duel-name", who); } catch {}
+        const part = [...new Set(rows.map(r => r.t))].filter(t => rows.some(r => r.t === t && r.ok !== null)).map(t => { const a = rows.filter(r => r.t === t && r.ok !== null); return `${{ TN: "Trắc nghiệm", DS: "Đúng/Sai", TLN: "Trả lời ngắn" }[t] || t} ${a.filter(r => r.ok).length}/${a.length}`; }).join(" · ");
+        const lv = ["NB", "TH", "VD", "VDC"].filter(l => rows.some(r => r.q.level === l && r.ok !== null)).map(l => { const a = rows.filter(r => r.q.level === l && r.ok !== null); return `${LEVEL_NAME[l]} ${a.filter(r => r.ok).length}/${a.length}`; }).join(" · ");
+        const wrong = [...new Set(rows.map(r => r.t))].filter(t => rows.some(r => r.t === t && r.ok === false)).map(t => `${{ TN: "TN", DS: "Đ/S", TLN: "TLN" }[t] || t}: ${rows.filter(r => r.t === t && r.ok === false).map(r => r.dno).join(", ")}`).join("; ");
+        const base = token.split("/")[0].replace(/!.*$/, "");
+        const link = location.origin + location.pathname + "#/thi/" + base + "!" + b64.enc(JSON.stringify({ n: who, s: score10, k: nOk, N: nAuto, sec: usedSec })) + "/" + slugify(cfg.t);
+        const txt = [`⚔️ ${cfg.t}`, `👤 ${who}: ${fmt(score10)}/10 điểm · đúng ${nOk}/${nAuto} câu${usedSec ? " · ⏱ " + mmssOf(usedSec) : ""}`,
+          part ? "📌 Theo phần: " + part : "", lv ? "📊 Theo mức độ: " + lv : "", wrong ? "❌ Câu sai: " + wrong : "🎯 Không sai câu nào!",
+          cfg.d && cfg.d.n && cfg.d.s != null ? `${score10 > +cfg.d.s ? "🏆 Thắng" : score10 === +cfg.d.s ? "🤝 Hòa" : "😅 Thua"} ${cfg.d.n} (${fmt(+cfg.d.s)} điểm)` : "",
+          `🔥 Bạn có vượt qua mình không? Làm cùng đề tại 👉 ${link}`, "— Lớp học Thầy Minh · Zalo 0946111107"].filter(Boolean).join("\n");
+        shareText(cfg.t, txt);
+      };
       if ($("#k")) $("#k").onclick = openUnlock;
       if ($("#kv")) $("#kv").onclick = openVip;
     };
