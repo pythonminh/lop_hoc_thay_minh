@@ -80,9 +80,13 @@
 
   async function loadDoc(f) {
     if (S.docs.has(f.id)) return S.docs.get(f.id);
-    const r = await fetch(urlOf(f.path) + "?v=" + (S.manifest.version || 0) + (f.live ? "&l=" + Date.now() : ""));
-    if (!r.ok) throw Error("Không tải được tệp " + f.path);
-    const text = await r.text();
+    let text = null; // bản ADMIN vừa lưu: dùng ngay trong ~10 phút chờ GitHub Pages cập nhật
+    try { const o = JSON.parse(localStorage.getItem("lhm-ov-" + f.id) || "null"); if (o && Date.now() - o.t < 6e5) text = o.text; else if (o) localStorage.removeItem("lhm-ov-" + f.id); } catch {}
+    if (text == null) {
+      const r = await fetch(urlOf(f.path) + "?v=" + (S.manifest.version || 0) + (f.live ? "&l=" + Date.now() : ""));
+      if (!r.ok) throw Error("Không tải được tệp " + f.path);
+      text = await r.text();
+    }
     const nodes = markClusters(LX.parseDoc(text));
     numberDoc(nodes, f.kind === "exam");
     const doc = { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q), exam: f.kind === "exam" };
@@ -2192,8 +2196,9 @@ ${items}`;
       const b = d.querySelector("#lvSave"); b.disabled = true; st.textContent = `💾 Đang lưu ${edits.length} câu lên GitHub…`;
       try {
         await loadAdminJs();
-        await window.LHMAdmin.saveMany(f.path, edits, `Gán mức độ ${edits.length} câu – ${f.path}`);
-        st.textContent = "✅ Đã lưu. Đang tải lại đề…"; toast("Đã lưu mức độ. Web cập nhật sau 1–2 phút (Ctrl+F5).");
+        const out = await window.LHMAdmin.saveMany(f.path, edits, `Gán mức độ ${edits.length} câu – ${f.path}`);
+        try { if (out) localStorage.setItem("lhm-ov-" + f.id, JSON.stringify({ t: Date.now(), text: out })); } catch {}
+        st.textContent = "✅ Đã lưu. Đang tải lại đề…"; toast("Đã lưu mức độ. Máy khác thấy sau 1–2 phút.");
         S.docs?.delete?.(f.id); setTimeout(() => { d.close(); location.reload(); }, 900);
       } catch (e) { st.textContent = "⚠️ " + e.message; b.disabled = false; }
     };
