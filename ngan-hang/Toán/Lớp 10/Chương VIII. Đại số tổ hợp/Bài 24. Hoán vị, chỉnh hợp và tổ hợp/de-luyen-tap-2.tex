@@ -1,0 +1,300 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VIII. Đại số tổ hợp
+% Bài: Bài 24. Hoán vị, chỉnh hợp và tổ hợp
+% Số câu: 21
+% Nguồn: Chuong-8-Bai-2.tex – Đề 2 (Biên soạn: Thầy Đình Nguyên & Phản biện: Cô Phạm Thị Ngọc Huyền)
+
+\section{Đề luyện tập 2 – Hoán vị, chỉnh hợp, tổ hợp}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+\begin{ex}%[0D8N2-6]
+Cho $10$ điểm phân biệt cùng nằm trên một đường tròn, số tam giác tạo thành là
+\choice
+{$720$}
+{\True $120$}
+{$82$}
+{$186$}
+\loigiai{
+Vì các điểm đã cho phân biệt và nằm trên một đường tròn nên không có $3$ điểm nào thẳng hàng.\\
+Số tam giác được tạo thành là số cách chọn ra $3$ trong số $10$ điểm đã cho.\\
+Do đó, số tam giác tạo thành bằng $\mathrm{C}_{10}^3=120$.}
+\end{ex}
+
+\begin{ex}%[0D8H2-4]
+Có $14$ người gồm $8$ nam và $6$ nữ. Có bao nhiêu cách chọn một tổ $6$ người trong đó có nhiều nhất $2$ nữ?
+\choice
+{$1\ 524$}
+{$472$}
+{\True $1\ 414$}
+{$3\ 003$}
+\loigiai{
+Ta có các trường hợp sau:
+\begin{itemize}
+\item Chọn $6$ nam và không có nữ có $\mathrm{C}_8^6=28$ (cách).
+\item Chọn $1$ nữ và $5$ nam có $\mathrm{C}_6^1\mathrm{C}_8^5=336$ (cách).
+\item Chọn $2$ nữ $4$ nam có $\mathrm{C}_6^2\mathrm{C}_8^4=1\ 050$ (cách).
+\end{itemize}
+Theo quy tắc cộng ta có $28+336+1\ 050=1\ 414$ cách để chọn một tổ có $6$ người trong đó có nhiều nhất $2$ nữ.
+}
+\end{ex}
+
+\begin{ex}%[0D8H2-3]
+Có bao nhiêu số có ba chữ số đôi một khác nhau mà các chữ số đó thuộc tập hợp $\left\{1;2;3;..;9\right\}$?
+\choice
+{$\mathrm{C}_9^3$}
+{$9^3$}
+{\True $\mathrm{A}_9^3$}
+{$3^9$}
+\loigiai{
+Số tự nhiên có ba chữ số đôi một khác nhau mà các chữ số đó thuộc tập hợp $\left\{1;2;3;..;9\right\}$ là $\mathrm{A}_9^3$.
+}
+\end{ex}
+
+\begin{ex}%[0D8H2-6]
+Cho $n$ điểm phân biệt. Xét tất cả các véc-tơ khác $\overrightarrow{0}$, có điểm đầu và điểm cuối là các điểm đã cho. Số véc-tơ thoả mãn là
+\choice
+{$n$}
+{$n-1$}
+{$\dfrac{n(n-1)}{2}$}
+{\True $n(n-1)$}
+\loigiai{
+Mỗi véc-tơ khác $\overrightarrow{0}$ là một chỉnh hợp chập $2$ của $n$ điểm đã cho.\\
+Vậy số véc-tơ thoả mãn bài toán là $\mathrm{A}_n^2=n(n-1)$.
+}
+\end{ex}
+
+\begin{ex}%[0D8H2-6]
+Cho $2$ đường thẳng $a$ và $b$ song song với nhau. Trên đường thẳng $a$ ta chọn $10$ điểm phân biệt và trên đường thẳng $b$ ta chọn $11$ điểm phân biệt. Có bao nhiêu hình thang được tạo thành từ các điểm đã chọn ở trên?
+\choice
+{\True $2475$}
+{$2512$}
+{$304$}
+{$406$}
+\loigiai{
+Chọn $2$ điểm phân biệt trên $a$ và $2$ điểm phân biệt trên $b$.\\
+Ta có $\mathrm{C}_{10}^2\cdot\mathrm{C}_{11}^2=2475$ hình thang được tạo thành từ các điểm đã cho.}
+\end{ex}
+
+\begin{ex}%[0D8H2-2]
+Nếu $\mathrm{C}_n^3=10$ thì $n$ có giá trị là
+\choice
+{$6$}
+{\True $5$}
+{$3$}
+{$4$}
+\loigiai{Điều kiện $n\in\mathbb{N}$, $n\geq 3$.\\
+Ta có $\mathrm{C}_n^3=10\Leftrightarrow\dfrac{n(n-1)(n-2)}{6}=10\Leftrightarrow n^3-3n^2+2n-60=0\Leftrightarrow n=5$.}
+\end{ex}
+
+\begin{ex}%[0D8H2-6]
+Số giao điểm tối đa của $5$ đường tròn phân biệt là
+\choice
+{$20$}
+{$22$}
+{$18$}
+{\True $10$}
+\loigiai{
+Cứ hai đường tròn phân biệt sẽ có tối đa $2$ giao điểm. Do đó số giao điểm tối đa của $5$ đường tròn phân biệt là $\mathrm{C}_5^2=10$.}
+\end{ex}
+
+\begin{ex}%[0D8V2-6]
+Cho hai đường thẳng $d_1$ và $d_2$ song song với nhau. Trên $d_1$ có $10$ điểm phân biệt, trên $d_2$ có $n$ điểm phân biệt ($n\geq 2$). Biết rằng có $1725$ tam giác có các đỉnh là ba trong số các điểm thuộc $d_1$ và $d_2$ nói trên. Tìm tổng các chữ số của $n$.
+\choice
+{$3$}
+{\True $6$}
+{$4$}
+{$5$}
+\loigiai{
+Ta thấy cứ một điểm bất kì trên đường thẳng $d_1$ với hai điểm phân biệt trên $d_2$ hoặc cứ một điểm bất kì trên đường thẳng $d_2$ với hai điểm phân biệt trên $d_1$ tạo thành một tam giác.\\
+Do đó số tam giác có $3$ đỉnh trong số các điểm thuộc $d_1$ và $d_2$ là $10\cdot\mathrm{C}_n^2+n\mathrm{C}_{10}^2$.
+Ta có \begin{eqnarray*}
+10\cdot\mathrm{C}_n^2+n\mathrm{C}_{10}^2=1725 &
+\Leftrightarrow & 10\cdot\dfrac{n(n-1)}{2}+45n=1725\\
+&\Leftrightarrow & 5n\left(n-1\right)+45n-1725=0\\
+&\Leftrightarrow & 5n^2+40n-1725=0\\
+&\Leftrightarrow &\hoac{&n=15 \\&n=-23.}
+\end{eqnarray*}
+Vậy $n=15$ và $1+5=6$.}
+\end{ex}
+
+\begin{ex}%[0D8V2-6]
+Một đa giác đều có số đường chéo gấp đôi số cạnh. Hỏi đa giác đó có bao nhiêu cạnh?
+\choice
+{\True $7$}
+{$6$}
+{$8$}
+{$5$}
+\loigiai{
+Giả sử đa giác lồi có $n$ cạnh $\left(n\in \mathbb{N}, n\ge 3\right)$.\\
+Khi đó số đường chéo của đa giác là  $\mathrm{C}_n^2-n=\dfrac{n(n-1)}{2}-n=\dfrac{n(n-3)}{2}$.\\
+Theo đề bài ta có $\dfrac{n(n-3)}{2}=2n\Leftrightarrow n^2-7n=0\Leftrightarrow \hoac{&n=0 &&(\text{loại}) \\&n=7 &&(\text{nhận}).}$\\
+Vậy đa giác có $7$ cạnh thì số đường chéo gấp đôi số cạnh.}
+\end{ex}
+
+\begin{ex}%[0D8H2-2]
+Gọi $n_1$, $n_2$ là hai nghiệm của phương trình $\dfrac{1}{\mathrm{C}_n^1}-\dfrac{1}{\mathrm{C}_{n+1}^2}=\dfrac{7}{6\mathrm{C}_{n+4}^1}$. Khi đó $n_1^2+n_2^2$ bằng
+\choice
+{$85$}
+{$64$}
+{$80$}
+{\True $73$}
+\loigiai{
+Điều kiện $\heva{&n\geq 1\\ &n+1\geq 2\\ &n+4\geq 1 \\&n\in \mathbb{N}}\Leftrightarrow\heva{& n\geq 1 \\ & n\in\mathbb{N}.}$\\
+Khi đó \begin{eqnarray*}
+\dfrac{1}{\mathrm{C}_n^1}-\dfrac{1}{\mathrm{C}_{n+1}^2}=\dfrac{7}{6\mathrm{C}_{n+4}^1} &
+\Leftrightarrow & \dfrac{1}{n}-\dfrac{1}{\dfrac{(n+1)n}{2}}=\dfrac{7}{6(n+4)}\\
+&\Leftrightarrow & \dfrac{1}{n}-\dfrac{2}{n(n+1)}=\dfrac{7}{6(n+4)}\\
+&\Leftrightarrow & 6(n+1)(n+4)-12(n+4)=7n(n+1)\\
+&\Leftrightarrow & n^2-11n+24=0\\
+&\Leftrightarrow& \hoac{&n=8 &&(\text{nhận}) \\&n=3&&(\text{nhận}).}
+\end{eqnarray*}
+Vậy $n_1^2+n_2^2=8^2+3^2=73$.}
+\end{ex}
+
+\begin{ex}%[0D8N2-1]
+Cho $n\in{\mathbb{N}^{*}}$ thỏa mãn $\mathrm{C}_n^5=2002$. Tính $\mathrm{A}_n^5$.
+\choice
+{\True $240\ 240$}
+{$10\ 010$}
+{$40\ 040$}
+{$2\ 007$}
+\loigiai{
+Ta có $\mathrm{A}_n^5=\mathrm{C}_n^5\cdot 5!=240\ 240$.}
+\end{ex}
+
+\begin{ex}%[0D8H2-2]
+Nghiệm của phương trình $\mathrm{A}_n^3=20n$ là
+\choice
+{$n=5$}
+{\True $n=6$}
+{$n=8$}
+{$n=9$}
+\loigiai{
+Điều kiện $\heva{&n\in \mathbb{N} \\&n\ge 3.}$\\
+Ta có  $\mathrm{A}_n^3=20n\Leftrightarrow n\left(n-1\right)\left(n-2\right)=20n\Leftrightarrow n^2-3n-18=0\Leftrightarrow \hoac{&n=6&&(\text{nhận}) \\&n=-3&&(\text{loại}).}$\\
+Vậy nghiệm của phương trình đã cho là $n=6$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+\begin{ex}%[0D8H2-5]
+	Một hộp có $6$ viên bi xanh, $5$ viên bi đỏ và $4$ viên bi vàng, chọn ngẫu nhiên $4$ viên bi. Khi đó, xét tính đúng sai của các mệnh đề sau.
+\choiceTF 
+{\True Chọn $2$ bi xanh, $1$ bi đỏ và $1$ bi vàng: có $300$ cách}
+{ Chọn $1$ bi xanh, $2$ bi đỏ và $1$ bi vàng: có $120$ cách}
+{\True  Chọn $1$ bi xanh, $1$ bi đỏ và $2$ bi vàng: có $180$ cách}
+{Có $600$ cách chọn ngẫu nhiên $4$ viên bi từ hộp sao cho có đủ cả ba màu}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Chọn $2$ bi xanh, $1$ bi đỏ và $1$ bi vàng: có $\mathrm{C}_6^2 \cdot 5\cdot 4=300$ cách.
+\itemch Sai. Chọn $1$ bi xanh, $2$ bi đỏ và $1$ bi vàng: có $6\cdot \mathrm{C}_5^2\cdot 4=240$ cách.
+\itemch Đúng. Chọn $1$ bi xanh, $1$ bi đỏ và $2$ bi vàng: có $6\cdot 5 \cdot \mathrm{C}_4^2=180$ cách.
+\itemch Sai. Số cách chọn ngẫu nhiên $4$ viên bi từ hộp sao cho có đủ cả ba màu là $300+240+180=720$ cách.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}%[0D8V2-2]
+	Cho phương trình $\mathrm{A}_x^3+\mathrm{C}_x^{x-3}=14 x$. Các mệnh đề sau đúng hay sai?
+\choiceTF 
+{\True  Điều kiện: $x \in \mathbb{N}$ và $x \geq 3$}
+{Phương trình có chung tập nghiệm với phương trình $x^2-3x-10=0$}
+{Phương trình có $2$ nghiệm phân biệt}
+{\True Nghiệm của phương trình là số nguyên tố}
+\loigiai{
+Điều kiện: $x \in \mathbb{N}$ và $x \geq 3$.\\
+Khi đó \begin{eqnarray*}
+\mathrm{A}_x^3+\mathrm{C}_x^{x-3}=14x& \Leftrightarrow  & x(x-1)(x-2)+\dfrac{x(x-1)(x-2)}{6}=14x\\
+&\Leftrightarrow & 7(x-1)(x-2)=84\quad
+(\text{vì } x>0)\\
+&\Leftrightarrow & x^2-3x-10=0\\
+&\Leftrightarrow & \hoac{&x=5&& (\text{nhận})\\&x=-2 && (\text{loại}).}
+\end{eqnarray*} 
+Vậy phương trình có nghiệm là $x=5$.
+\begin{itemchoice}
+\itemch Đúng.
+\itemch Sai. Phương trình $x^2-3x-10=0$ có tập nghiệm là $S=\{-2;5\}$.
+\itemch Sai. Phương trình đã cho có đúng một nghiệm.
+\itemch Đúng. Nghiệm $x=5$ là số nguyên tố.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+\begin{ex}%[0D8H2-3]
+	Từ tập $X=\{2; 3; 4; 5; 6\}$ có thể lập được bao nhiêu số tự nhiên có ba chữ số mà các chữ số đôi một khác nhau?
+\shortans{60}
+\loigiai{
+Số các số tự nhiên có ba chữ số mà các chữ số đôi một khác nhau được lập từ tập $X$ là số chỉnh hợp chập $3$ của $5$ phần tử.\\
+Vậy số các số cần lập là $\mathrm{A}_5^3=60$ (số).}
+\end{ex}
+
+\begin{ex}%[0D8H2-3]
+	Có bao nhiêu số tự nhiên có ba chữ số dạng $\overline{a b c}$ với $a, b, c \in\{0; 1; 2; 3; 4; 5; 6\}$ sao cho $a<b<c$.
+\shortans{20}
+\loigiai{
+Vì số tự nhiên có ba chữ số dạng $\overline{abc}$ với $a, b, c \in\{0; 1; 2; 3; 4; 5; 6\}$ sao cho $a<b<c$ nên $a, b, c \in\{1; 2; 3; 4; 5; 6\}$.\\
+Suy ra số các số có dạng $\overline{abc}$ là $\mathrm{C}_6^3=20$.}
+\end{ex}
+
+\begin{ex}%[0D8H2-4]
+	Một đội thanh niên tình nguyện có $9$ người gồm $6$ nam và $3$ nữ.
+Hỏi có bao nhiêu cách phân công đội thanh niên tình nguyện đó về $3$ tỉnh miền núi sao cho mỗi tỉnh có $2$ nam và $1$ nữ.
+\shortans{540}
+\loigiai{Chọn $2$ nam và $1$ nữ về tỉnh thứ nhất có $\mathrm{C}_{6}^2\cdot \mathrm{C}_3^1=45$ (cách).\\
+Khi đó còn lại $4$ nam và $2$ nữ. Chọn $2$ nam và $1$ nữ về tỉnh thứ hai có $\mathrm{C}_{4}^2\cdot \mathrm{C}_2^1=12$ (cách). \\
+Cuối cùng còn $2$ nam và $1$ nữ nên có $1$ cách chọn $2$ nam và $1$ nữ này về tỉnh thứ ba.\\
+Vậy số cách phân công thỏa mãn yêu cầu bài toán là
+$45\cdot 12\cdot 1=540$.}
+\end{ex}
+
+\begin{ex}%[0D8H2-2]
+	Cho $\mathrm{C}_n^{n-3}=1140$. Tính $A=\dfrac{\mathrm{A}_n^6+\mathrm{A}_n^5}{\mathrm{A}_n^4}$.
+\shortans{256}
+\loigiai{
+Điều kiện$:\heva{&n\in \mathbb{N}\\&n\ge 6.}$\\
+Ta có $\mathrm{C}_n^{n-3}=1140 \Leftrightarrow \dfrac{n(n-1)(n-2)}{6}=1140 \Leftrightarrow n^3-3n^2+2n-6840=0\Leftrightarrow n=20$.\\
+Vậy $A=\dfrac{\mathrm{A}_{20}^6+\mathrm{A}_{20}^5}{\mathrm{A}_{20}^4}=256$.}
+\end{ex}
+
+\subsection{Tự luận}
+
+\begin{ex}%[0D8H2-4]
+	Một trường trung học phổ thông có $8$ giáo viên Toán gồm có $3$ nữ và $5$ nam, giáo viên Vật lý thì có $4$ giáo viên nam (không có giáo viên nữ). Nhà trường muốn chọn ra một đoàn thanh tra công tác ôn thi THPTQG  gồm $3$ giáo viên sao cho phải có cả giáo viên Toán và Vật lý, đồng thời phải có cả nam và nữ. Hỏi nhà trường có bao nhiêu cách chọn ra một ban thanh tra?
+	\loigiai{
+		Vì chọn ra $3$ người mà yêu cầu phải có giáo viên nam và giáo viên nữ trong đoàn nên số giáo viên nữ được chọn chỉ có thể bằng $1$ hoặc $2$. Ta xét hai trường hợp sau.\\
+		\textbf{Trường hợp 1.} Chọn $1$ giáo viên nữ: có $\mathrm{C}_3^1$ cách. Khi đó,\\
+		Chọn $1$ giáo viên nam môn Toán và $1$ nam môn Vật lý: có $\mathrm{C}_5^1\cdot \mathrm{C}_4^1$ cách.\\
+		Chọn $2$ giáo viên nam môn Vật lý: có $\mathrm{C}_4^2$ cách.\\
+		Trường hợp này có $\mathrm{C}_3^1\left(\mathrm{C}_5^1\cdot \mathrm{C}_4^1+\mathrm{C}_4^2\right)$ cách chọn.\\
+		\textbf{Trường hợp 2.} Chọn $2$ giáo viên nữ: có $\mathrm{C}_3^2$ cách chọn. Khi đó, chọn thêm $1$ giáo viên nam môn Vật lý: có $\mathrm{C}_4^1$ cách.\\
+		Trường hợp này có $\mathrm{C}_3^2\cdot \mathrm{C}_4^1$ cách chọn.\\
+		Vậy tất cả có $\mathrm{C}_3^1\left(\mathrm{C}_5^1\cdot \mathrm{C}_4^1+\mathrm{C}_4^2\right)+\mathrm{C}_3^2\cdot \mathrm{C}_4^1=90$ cách chọn.
+	}
+\end{ex}
+\begin{ex}%[0D8V2-7]
+	Vợ chồng ông An cùng $4$ người con đang lên máy bay theo một hàng dọc. Có bao nhiêu cách xếp hàng khác nhau sao cho ông An hay vợ ông An đứng ở đầu hoặc cuối hàng?
+	\loigiai{
+		Sắp $6$ người vào $6$ vị trí theo hàng dọc có $6!$ cách sắp xếp.\\
+		Sắp vợ chồng ông An vào $2$ trong $4$ vị trí (trừ vị trí đầu và cuối hàng) có $\mathrm{A}_4^2$ cách.\\
+		Sắp $4$ người con vào $4$ vị trí còn lại có $4!$ cách.\\
+		Vậy có $6!-\mathrm{A}_4^2 \cdot 4!=432$ cách sắp xếp thỏa mãn yêu cầu đề bài.}
+\end{ex}
+\begin{ex}%[0D8C2-3]
+	Có bao nhiêu số tự nhiên có $5$ chữ số mà tổng các chữ số trong mỗi số là $3$.
+	\loigiai{
+		Tổng $5$ chữ số bằng $3$ thì tập hợp các số đó có thể là $\{0; 1; 2\},\{1; 1; 1\},\{3; 0\}$.\\
+		\textbf{Trường hợp 1.} Số có $5$ chữ số gồm $3$ chữ số $0$, $1$ chữ số $1$ và $1$ chữ số $2$.\\
+		Chọn chữ số xếp vào vị trí đầu có $2$ cách, xếp chữ số còn lại vào $4$ vị trí cuối có $4$ cách.\\
+		Do đó, trường hợp này  có $2\cdot 4=8$ (số).\\
+		\textbf{Trường hợp 2.} Số có $5$ chữ số gồm $3$ chữ số $1$, $2$ chữ số $0$.\\
+		Xếp số $1$ vào vị trí đầu có $1$ cách.\\
+		Xếp $2$ số $1$ còn lại vào $4$ vị trí cuối có $\mathrm{C}_4^2$ cách.\\
+		Do đó, trường hợp này có $\mathrm{C}_4^2=6$ (số).\\
+		\textbf{Trường hợp 3.} số có $5$ chữ số gồm $1$ chữ số $3$, $4$ chữ số $0$. Trường hợp này duy nhất $1$ số là $30\ 000$.\\
+		Vậy có $8+6+1=15$ số thoả yêu cầu bài toán.}
+\end{ex}

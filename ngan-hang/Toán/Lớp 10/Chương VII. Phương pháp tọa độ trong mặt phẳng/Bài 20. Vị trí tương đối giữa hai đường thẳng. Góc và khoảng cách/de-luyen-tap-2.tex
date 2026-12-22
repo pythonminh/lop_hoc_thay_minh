@@ -1,0 +1,473 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VII. Phương pháp tọa độ trong mặt phẳng
+% Bài: Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách
+% Số câu: 21
+% Nguồn: Chuong-7-Bai-2.tex – Đề 2 (Biên soạn: Thầy Tú TLH & Phản biện: Trương Đăng Khoa)
+
+\section{Đề luyện tập 2 – Vị trí tương đối của hai đường thẳng}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+\begin{ex}%[0H9H3-3]
+	Xét vị trí tương đối của hai đường thẳng $d_1 \colon 3 x-2 y-6=0$ và $d_2 \colon 6 x-2 y-8=0$.
+	\choice
+	{Trùng nhau}
+	{Song song}
+	{Vuông góc với nhau}
+	{\True Cắt nhau nhưng không vuông góc nhau}
+	\loigiai{
+		Đường thẳng $ d_1 \colon 3 x-2 y-6=0 $ có một vectơ pháp tuyến $ \overrightarrow{n}_1=(3 ;-2) $.
+		\\
+		Đường thẳng $ d_2 \colon 6 x-2 y-8=0 $ có một vectơ pháp tuyến $ \overrightarrow{n}_2=(6 ;-2) $.
+		\\
+		Ta thấy
+		$$
+		\heva{&\dfrac{3}{6} \neq \dfrac{-2}{-2}
+			\\&\overrightarrow{n}_1 \cdot \overrightarrow{n}_2 \neq 0.}
+		$$
+		Suy ra $ d_1 $ và $ d_2 $ cắt nhau nhưng không vuông góc.
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Xét vị trí tương đối của hai đường thẳng $d_1 \colon \heva{&x=-3+4 t \\ &y=2-6 t}$ và $d_2 \colon \heva{&x=1-2 t' \\ &y=4+3 t'.}$
+	\choice
+	{Trùng nhau}
+	{\True Song song}
+	{Vuông góc với nhau}
+	{Cắt nhau nhưng không vuông góc nhau}
+	\loigiai{
+		Đường thẳng $d_1 \colon \heva{&x=-3+4 t \\ &y=2-6 t}$ có một vectơ chỉ phương $ \overrightarrow{u}_1=(2 ;-3) $ và đi qua điểm $ A(-3 ; 2) $.
+		\\
+		Đường thẳng $d_2 \colon \heva{&x=1-2 t' \\&y=4+3 t'}$ có một vectơ chỉ phương $ \overrightarrow{u}_2=(-2 ;3) $.
+		\\
+		Ta thấy
+		$$
+		\heva{&\dfrac{2}{-2}=\dfrac{-3}{3} \\
+			&A \notin d_2.}
+		$$
+		Suy ra hai đường $ d_1 $ và $ d_2 $ song song với nhau.
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Phương trình nào sau đây biểu diển đường thẳng \textbf{không} song song với đường thẳng $(d): y=2 x-1$?
+	\choice
+	{$2 x-y+5=0$}
+	{$2 x-y-5=0$}
+	{$-2 x+y=0$}
+	{\True $2 x+y-5=0$}
+	\loigiai{
+		Ta có $(d)\colon y=2 x-1 \Rightarrow(d)\colon 2 x-y-1=0$.\\
+		Dễ thấy $ (d) $ không song song với đường thẳng có phương trình $2 x+y-5=0$.
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Cho hai đường thẳng $\left(d_1\right)\colon m x+y=m+1$, $\left(d_2\right)\colon x+m y=2$ song song nhau khi và chỉ khi
+	\choice
+	{$m=2$}
+	{$m= \pm 1$}
+	{$m=1$}
+	{\True $m=-1$}
+	\loigiai{
+		Hai đường thẳng $\left(d_1\right)\colon m x+y=m+1$, $\left(d_2\right)\colon x+m y=2$ lần lượt nhận $ \overrightarrow{n}_1=(m;1) $ và $ \overrightarrow{n}_2=(1;m) $ làm vectơ pháp tuyến.\\
+		Để hai đường thẳng này song song với nhau thì
+		$$
+		\heva{&m^2=1 \\ &m^2+m \neq 2}
+		\Leftrightarrow
+		\heva{&\hoac{&m=1 \\ &m=-1} \\&\heva{&m \neq 1 \\ &m \neq-2}}
+		\Leftrightarrow
+		m=-1.
+		$$
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Với giá trị nào của $m$ thì hai đường thẳng $\left(\Delta_1\right)\colon 3 x+4 y-1=0$ và $\left(\Delta_2\right)\colon(2 m-1) x+m^2 y+1=0$ trùng nhau.
+	\choice
+	{$m=2$}
+	{mọi $m$}
+	{\True không có $m$}
+	{$m= \pm 1$}
+	\loigiai{
+		Để $ \Delta_1 $ trùng $ \Delta_2 $ thì
+		$$
+		\dfrac{2m-1}{3} = \dfrac{m^2}{4} = \dfrac{1}{-1}
+		\Leftrightarrow
+		\heva{&-2m+1=3 \\&-m^2=4 \quad (\text{vô lý vì $ m^2 \ge 0 $})}
+		\Leftrightarrow
+		m \in \varnothing.
+		$$
+	}
+\end{ex}
+
+\begin{ex}%[0H9V3-3]
+	Nếu ba đường thẳng $d_1\colon 2 x+y-4=0$, $d_2\colon 5 x-2 y+3=0$ và $d_3\colon m x+3 y-2=0$ đồng quy thì $m$ nhận giá trị nào sau đây?
+	\choice
+	{$\dfrac{12}{5}$}
+	{$-\dfrac{12}{5}$}
+	{$ 12 $}
+	{\True $ -12 $}
+	\loigiai{
+		Xét hệ phương trình tọa độ giao điểm $ A $ của $ d_1 $ và $ d_2 $
+		$$
+		\heva{&2 x + y - 4 = 0 \\&5 x - 2 y + 3 = 0}
+		\Leftrightarrow
+		\heva{&x=\dfrac{5}{9} \\&y=\dfrac{26}{9}}
+		\Rightarrow
+		A\left(\dfrac{5}{9} ; \dfrac{26}{9}\right).
+		$$
+		Để $ 3 $ đường thẳng đã cho đồng quy thì
+		$$
+		A \in d_3
+		\Leftrightarrow
+		\dfrac{5 m}{9}+\dfrac{26}{3}-2=0 
+		\Leftrightarrow
+		m=-12.
+		$$
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Cho đường thẳng $d_1\colon 2 x+3 y+15=0$ và $d_2\colon x-2 y-3=0$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $d_1$ và $d_2$ cắt nhau và không vuông góc với nhau}
+	{$d_1$ và $d_2$ song song với nhau}
+	{$d_1$ và $d_2$ trùng nhau}
+	{$d_1$ và $d_2$ vuông góc với nhau}
+	\loigiai{
+		Đường thẳng $d_1v 2 x+3 y+15=0$ có một vectơ pháp tuyến là $\overrightarrow{n_1}=(2 ; 3)$ và đường thẳng $d_2\colon x-2 y-3=0$ có một vectơ pháp tuyến là $\overrightarrow{n_2}=(1 ;-2)$.
+		\\
+		Ta thấy $\dfrac{2}{1} \neq \dfrac{3}{-2}$ và $\overrightarrow{n_1} \cdot \overrightarrow{n_2}=2 \cdot 1+3 \cdot (-2)=-4 \neq 0$.
+		\\
+		Vậy $d_1$ và $d_2$ cắt nhau và không vuông góc với nhau.
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Với giá trị nào của $m$ thì hai đường thẳng $d_1\colon 3 x+4 y+10=0$ và $d_2\colon(2 m-1) x+m^2 y+10=0$ trùng nhau?
+	\choice
+	{$m \pm 2$}
+	{$m= \pm 1$}
+	{\True $m=2$}
+	{$m=-2$}
+	\loigiai{
+		Để $ d_1 $ và $ d_2 $ trùng nhau thì 
+		$$
+		\dfrac{2 m-1}{3}=\dfrac{m^2}{4}=\dfrac{10}{10}
+		\Leftrightarrow
+		\heva{&2 m-1=3 \\&m^2=4}
+		\Leftrightarrow
+		m=2.
+		$$
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Tìm $m$ để hai đường thẳng $d_1\colon 2 x-3 y+4=0$ và $d_2\colon\heva{&x=2-3 t \\ &y=1-4 m t}$ cắt nhau.
+	\choice
+	{$m \neq-\dfrac{1}{2}$}
+	{$m \neq 2$}
+	{\True $m \neq \dfrac{1}{2}$}
+	{$m=\dfrac{1}{2}$}
+	\loigiai{
+		Đường thẳng $ d_1 $ có một vectơ pháp tuyến là $ \overrightarrow{n}_1=(2;-3) $.
+		\\
+		Đường thẳng $ d_2 $ có một vectơ chỉ phương là $ \overrightarrow{u}_2=(-3;-4m) $\\ 
+		hay có một vectơ pháp tuyến là $ \overrightarrow{n}_2=(4m;-3) $.	
+		\\
+		Để $ d_1 $ và $ d_2 $ cắt nhau thì
+		$$
+		2 \cdot (-3) \ne 4m \cdot (-3)
+		\Leftrightarrow
+		m \neq \dfrac{1}{2}.
+		$$
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Góc giữa hai đường thẳng $a \colon \sqrt{3} x-y+7=0$ và $b\colon x-\sqrt{3} y-1=0$ là
+	\choice
+	{\True $30^{\circ}$}
+	{$90^{\circ}$}
+	{$60^{\circ}$}
+	{$45^{\circ}$}
+	\loigiai{
+		Đường thẳng $a$ có vectơ pháp tuyến là $\overrightarrow{n_1}=(\sqrt{3} ;-1)$;
+		\\
+		Đường thẳng $b$ có vectơ pháp tuyến là $\overrightarrow{n_2}=(1 ;-\sqrt{3})$.
+		\\
+		Áp dụng công thức tính góc giữa hai đường thẳng, ta có
+		$$
+		\cos (a, b)
+		=\dfrac{\left|\overrightarrow{n_1} \cdot \overrightarrow{n_2}\right|}{\left|\overrightarrow{n_1}\right| \cdot \left|\overrightarrow{n_2}\right|}
+		=\dfrac{\left|1 \cdot \sqrt{3}+(-1)(-\sqrt{3})\right|}{2 \cdot 2}
+		=\dfrac{\sqrt{3}}{2}.
+		$$
+		Suy ra góc giữa hai đường thẳng bằng $30^{\circ}$.
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Tìm côsin góc giữa hai đường thẳng $\Delta_1\colon 2 x+y-1=0$ và $\Delta_2\colon\heva{&x=2+t \\ &y=1-t.}$
+	\choice
+	{$\dfrac{\sqrt{10}}{10}$}
+	{$\dfrac{3}{10}$}
+	{$\dfrac{3}{5}$}
+	{\True $\dfrac{3 \sqrt{10}}{10}$}
+	\loigiai{
+		Véctơ pháp tuyến của đường thẳng $\Delta_1$ là $\overrightarrow{n}=(2 ; 1)$ nên véctơ chỉ phương $\overrightarrow{u}=(1 ;-2)$.
+		\\
+		Véctơ chỉ phương của đường thẳng $\Delta_2$ là $\overrightarrow{u'}=(1 ;-1)$.
+		\\
+		Khi đó
+		$$
+		\cos \left(\Delta_1 ; \Delta_2\right)
+		=\left|\cos \left(\overrightarrow{u} ; \overrightarrow{u'}\right)\right|
+		=\dfrac{\left|\overrightarrow{u} \cdot \overrightarrow{u'}\right|}{|\overrightarrow{u}| \cdot\left|\overrightarrow{u'}\right|}
+		=\dfrac{3}{\sqrt{5} \cdot \sqrt{2}}
+		=\dfrac{3 \sqrt{10}}{10}.
+		$$
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Cho đường thẳng $d \colon 3 x+5 y-15=0$. Trong các điểm sau đây, điểm nào \textbf{không} thuộc đường thẳng $d$?
+	\choice
+	{$M_1(5 ; 0)$}
+	{$M_4(-5 ; 6)$}
+	{$M_2(0 ; 3)$}
+	{\True $M_3(5 ; 3)$}
+	\loigiai{
+		Thay tọa độ các điểm vào phương trình đường thẳng $d$, ta có $M_1\,, M_4,\, M_2 \in d$ và $M_3 \notin d$.
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+\begin{ex}%[0H9H3-3]
+	Cho hai đường thẳng $ \Delta_1\colon 2 x+y+15=0 $ và $ \Delta_2\colon x-2 y-3=0 $. Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{\True $\Delta_1$ có vectơ pháp tuyến $\overrightarrow{n}_1=(2 ; 1)$, $\Delta_2$ có vectơ pháp tuyến $\overrightarrow{n}_2=(1 ;-2)$}
+	{\True Hai đường thẳng $\Delta_1$, $\Delta_2$ cắt nhau}
+	{$\Delta_1$, $\Delta_2$ cắt nhau tại $\left(-\dfrac{27}{4} ;-\dfrac{21}{4}\right)$}
+	{\True $\Delta_1$, $\Delta_2$ vuông góc với nhau}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\Delta_1$ có vectơ pháp tuyến $\overrightarrow{n}_1=(2 ; 1)$, $\Delta_2$ có vectơ pháp tuyến $\overrightarrow{n}_2=(1 ;-2)$.
+			
+			\itemch Vì $2 \cdot (-2) \neq 1 \cdot 1$ nên hai vectơ trên không cùng phương, suy ra hai đường thẳng $\Delta_1$, $\Delta_2$ cắt nhau.
+			
+			\itemch Xét hệ
+			$$
+			\heva{&2 x+y+15=0 \\ &x-2 y-3=0}
+			\Leftrightarrow
+			\heva{&x=-\dfrac{27}{5} \\ &y=-\dfrac{21}{5}}
+			$$
+			Vậy $\Delta_1$, $\Delta_2$ cắt nhau tại $\left(-\dfrac{27}{5} ;-\dfrac{21}{5}\right)$.
+			
+			\itemch Ta thấy
+			$\overrightarrow{n}_1 \cdot \overrightarrow{n}_2=2 \cdot 1+1 \cdot(-2)=0$.
+			\\
+			Vậy $d_1$ và $d_2$ vuông góc với nhau.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Cho đường thẳng $d\colon x+2 y-1=0$. Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{\True $d$ cắt $\Delta_1\colon-x+3 y=0$ tại $A\left(\dfrac{3}{5} ; \dfrac{1}{5}\right)$}
+	{\True $d \parallel \Delta_2\colon y=-\dfrac{1}{2} x+3$}
+	{\True $d \parallel \Delta_3\colon 3 x+6 y+3=0$}
+	{$d$ trùng với $\Delta_4\colon 2 x+y-1=0$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Ta có $\dfrac{1}{-1} \neq \dfrac{2}{3}$ nên $d$ cắt $\Delta_1$. Tọa độ giao điểm của $d$ và $\Delta_1$ là nghiệm của hệ phương trình
+			$$
+			\heva{&x + 2 y - 1 = 0 \\&- x + 3 y = 0}
+			\Leftrightarrow
+			\heva{&x=\dfrac{3}{5} \\&y=\dfrac{1}{5}.}
+			$$
+			Vậy $d$ cắt $\Delta_1$ tại $A\left(\dfrac{3}{5} ; \dfrac{1}{5}\right)$
+			
+			\itemch $\Delta_2\colon y=-\dfrac{1}{2} x+3 \Leftrightarrow x+2 y-6=0$.
+			\\
+			Ta có $\dfrac{1}{1}=\dfrac{2}{2} \neq \dfrac{-1}{-6}$ nên $d \parallel \Delta_2$.
+			
+			\itemch Ta có $\dfrac{1}{3}=\dfrac{2}{6} \neq \dfrac{-1}{3}$ nên $d \parallel \Delta_3$.
+			
+			\itemch $d\colon x + 2 y - 1 = 0$ cắt $\Delta_4 \colon 2 x+y-1=0$ vì $ \dfrac{1}{1} \ne \dfrac{2}{1} $.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+\begin{ex}%[0H9H3-3]
+	Đường thẳng $d$ song song và cách đường thẳng $\Delta: y-3=0$ một khoảng bằng $ 5 $. Tìm được bao nhiêu đường thẳng $ d $ thỏa mãn yêu cầu bài toán?
+	\shortans{$ 2 $}
+	\loigiai{
+		Ta có $d \parallel \Delta: y-3=0 \Rightarrow$ Phương trình $d$ có dạng $y+c=0$.
+		\\
+		Ta có $M(0 ; 3) \in \Delta$. Vì $d$ cách $\Delta$ một khoảng bằng $5$ nên
+		$$
+		\mathrm{d}(d, \Delta)=5
+		\Rightarrow \mathrm{d}(M, d)=5 
+		\Rightarrow 
+		\dfrac{|3+c|}{\sqrt{0+1}}=5
+		\Rightarrow
+		\hoac{&c=2 \\&c=-8.}
+		$$
+		Vậy có hai phương trình đường thẳng thỏa mãn là $y+2=0$; $y-8=0$.
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Trong mặt phẳng tọa độ $O x y$, cho điểm $A(-2 ; 5)$. Điểm $M$ trên trục hoành sao cho đường thẳng $\Delta\colon 3 x+2 y-3=0$ cách đều hai điểm $A$ và $M$. Tổng hoành độ $ 2 $ điểm $ M $ tìm được là bao nhiêu?
+	\shortans{$ 2 $}
+	\loigiai{
+		Gọi $M(a ; 0)$ là điểm thuộc trục hoành. Khoảng cách từ $A$, $M$ đến đường thẳng $\Delta\colon 3 x+2 y-3=0$ lần lượt là $\dfrac{1}{\sqrt{13}}$, $\dfrac{|3 a-3|}{\sqrt{13}}$.
+		\\
+		Vì đường thẳng $\Delta\colon 3 x+2 y-3=0$ cách đều hai điểm $A$, $M$ nên
+		$$
+		\dfrac{1}{\sqrt{13}}=\dfrac{|3 a-3|}{\sqrt{13}} 
+		\Leftrightarrow 
+		|3 a-3|=1
+		\Leftrightarrow 
+		\hoac{&a=\dfrac{4}{3} \\&a=\dfrac{2}{3}.}
+		$$
+		Ta tìm được $ 2 $ điểm $M\left(\dfrac{4}{3} ; 0\right)$ hoặc $M\left(\dfrac{2}{3} ; 0\right)$.
+		\\
+		Tổng hoành độ là $ \dfrac{4}{3}+\dfrac{2}{3}=2 $.
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Ta tìm được $ 2 $ tham số $m_1$, $ m_2 $ để $ \Delta_1\colon\heva{&x=8-(m+1) t \\&y=10+t} $ và $ \Delta_2\colon m x+2 y-14=0 $ song song với nhau.
+	Tính $ m_1^2+m_2^2 $.
+	\shortans{$ 5 $}
+	\loigiai{
+		$\Delta_1$, $\Delta_2$ lần lượt có vectơ pháp tuyến $\overrightarrow{n}_1=(1 ; m+1)$, $\overrightarrow{n}_2=(m ; 2)$.
+		\\
+		Điều kiện cần: $\Delta_1 \parallel \Delta_2 \Rightarrow \overrightarrow{n}_1$ cùng phương với $\overrightarrow{n}_2$
+		\\
+		$
+		\Rightarrow 1 \cdot 2=(m+1) m 
+		\Rightarrow m^2+m-2=0 
+		\Rightarrow \hoac{&m=1 \\&m=-2.}
+		$
+		\\
+		Thử lại (điều kiện đủ):
+		\begin{itemize}
+			\item Với $m=1$ thì $\Delta_1\colon\heva{&x=8-2 t \\ &y=10+t}$, $\Delta_2\colon x+2 y-14=0$ (hai đường thẳng này đã có cặp vectơ pháp tuyến cùng phương nhau).
+			\\
+			Vì $A(8 ; 10) \in \Delta_1$, $A \notin \Delta_2$ nên $\Delta_1 \parallel \Delta_2$.
+			\\
+			Do vậy $m=1$ thỏa mãn đề bài.
+			
+			\item Với $m=-2$ thì $\Delta_1\colon\heva{&x=8+t \\ &y=10+t}$, $\Delta_2\colon-2 x+2 y-14=0$ (hai đường thẳng này đã có cặp vectơ pháp tuyến cùng phương nhau).
+			\\
+			Vì $A(8 ; 10) \in \Delta_1$, $A \notin \Delta_2$ nên $\Delta_1 \parallel \Delta_2$.
+			\\
+			Do vậy $m=-2$ thỏa mãn đề bài.
+		\end{itemize}
+		Ta tìm được hai giá trị $m$ thỏa mãn là $m_1=1$ và $m_2=-2$.
+		\\
+		Do vậy $ m_1^2+m_2^2=5 $.
+	}
+\end{ex}
+
+\begin{ex}%[0H9H3-3]
+	Tìm $m$ để hai đường thẳng $\Delta_1\colon\heva{&x=8+(m+1) t \\ &y=10-t}$ và $\Delta_2\colon m x+6 y-76=0$ song song với nhau.
+	\shortans{$ -3 $}
+	\loigiai{
+		Hai đường thẳng $\Delta_1$, $\Delta_2$ có cặp vectơ pháp tuyến $\overrightarrow{n}_1=(1 ; m+1)$, $\overrightarrow{n}_2=(m ; 6)$.
+		\\
+		Điều kiện cần để $\Delta_1, \Delta_2$ song song nhau là $\overrightarrow{n}_1$, $\overrightarrow{n}_2$ cùng phương
+		$
+		\Leftrightarrow 1.6=(m+1) m 
+		\Leftrightarrow m^2+m-6=0 
+		\Leftrightarrow \hoac{&m=2 \\&m=-3.}
+		$
+		\begin{itemize}
+			\item Với $m=2$ thì $\Delta_2\colon 2 x+6 y-76=0 \Leftrightarrow x+3 y-38=0$.
+			\\
+			Ta có $A(8 ; 10) \in \Delta_1$, $A \in \Delta_2$ nên loại $m=2$.
+			
+			\item Với $m=-3$ thì $\Delta_2\colon-3 x+6 y-76=0$.
+			\\
+			Ta có $A(8 ; 10) \in \Delta_1$, $A \notin \Delta_2$ nên loại $m=-3$ thỏa mãn.
+		\end{itemize}
+		Vậy với $m=-3$ thì $\Delta_1$, $\Delta_2$ song song nhau.
+	}
+\end{ex}
+
+\subsection{Tự luận}
+
+\begin{ex}%[0H9V3-3]
+	Tính góc giữa các cặp đường thẳng sau
+	\begin{enumerate}
+		\item $d_1\colon 2 x+2 \sqrt{3} y+\sqrt{5}=0$, $d_2\colon y-\sqrt{6}=0$;
+		\item $\Delta_1\colon\heva{&x=4+2 t \\ &y=1-3 t}$ và $\Delta_2\colon 3 x+2 y-14=0$. 
+	\end{enumerate} 
+	\loigiai{
+		\begin{enumerate}			
+			\item Hai đường thẳng $d_1$, $d_2$ có cặp vectơ pháp tuyến $\overrightarrow{n}_1=(2 ; 2 \sqrt{3})$, $\overrightarrow{n}_2=(0 ; 1)$.
+			\\
+			Vì vậy
+			$$
+			\cos \left(d_1, d_2\right)
+			=\dfrac{\left|\overrightarrow{n}_1 \cdot \overrightarrow{n}_2\right|}{\left|\overrightarrow{n}_1\right| \cdot\left|\overrightarrow{n}_2\right|}
+			=\dfrac{|2.0+2 \sqrt{3} \cdot 1|}{\sqrt{4+12} \cdot \sqrt{0+1}}
+			=\dfrac{\sqrt{3}}{2}.
+			$$
+			Suy ra $\left(d_1, d_2\right)=30^{\circ}$.
+			
+			\item $\Delta_1$ có vectơ chỉ phương $\overrightarrow{u}_1=(2 ;-3)$ nên có một vectơ pháp tuyến $\overrightarrow{n}_1=(3 ; 2)$;	\\
+			$\Delta_2$ có một vectơ pháp tuyến $\overrightarrow{n}_2=(3 ; 2)$.\\
+			Ta có $3 \cdot 2=2 \cdot 3$ nên hai vectơ pháp tuyến này cùng phương nhau.\\
+			Mặt khác, điểm $A(4 ; 1) \in d_1$ và $A \in d_2$.\\
+			Vậy $\Delta_1$, $\Delta_2$ trùng nhau.
+		\end{enumerate} 
+	}
+\end{ex}
+\begin{ex}%[0H9H3-3]
+	Trong mặt phẳng toạ độ $O x y$, cho điểm $I(-2 ; 4)$. Tính bán kính của đường tròn tâm $I$ tiếp xúc với đường thẳng $\Delta\colon\heva{&x=2+3 t \\ &y=-2-t}$. 
+	\loigiai{
+		Đường thẳng $\Delta\colon\heva{&x=2+3 t \\ &y=-2-t}$ có vectơ chỉ phương là $\overrightarrow{u}=(3 ;-1)$ nên nhận $\overrightarrow{n}=(1 ; 3)$ làm vectơ pháp tuyến.
+		\\
+		Do đó, phương trình tổng quát của đường thẳng $\Delta$ là $(x-2)+3(y+2)=0 \Leftrightarrow x+3 y+4=0$.
+		\\
+		Vì đường tròn tâm $I$ tiếp xúc với đường thẳng $\Delta$ tâm $I$ nên có bán kính $ R $ bằng khoảng cách từ $I$ đến đường thẳng $\Delta$.
+		$$
+		R=\mathrm{d}(I, \Delta)
+		=\dfrac{|(-2)+3 \cdot 4+4|}{\sqrt{1^2+3^2}}.
+		$$
+	}
+\end{ex}
+\begin{ex}%[0H9V3-3]
+	Có bao nhiêu giá trị của tham số $m$ để hai đường thẳng $\Delta_1: 3 x+4 y-1=0$ và   $\Delta_2:(2 m-1) x+m^2 y+1=0$ trùng nhau?
+	\loigiai{
+		$\Delta_1$, $\Delta_2$ có hai vectơ pháp tuyến là $\overrightarrow{n}_1=(3 ; 4)$, $\overrightarrow{n}_2=\left(2 m-1 ; m^2\right)$.
+		\\
+		Điều kiện cần: $\Delta_1, \Delta_2$ trùng nhau suy ra hai vectơ $\overrightarrow{n}_1$, $\overrightarrow{n}_2$ cùng phương, suy ra
+		$$
+		3 m^2=4 \cdot(2 m-1) 
+		\Leftrightarrow 3 m^2-8 m+4=0 
+		\Leftrightarrow \hoac{&m=2 \\&m=\dfrac{2}{3}.}
+		$$
+		\begin{itemize}
+			\item Với $m=2$ thì $\Delta_2\colon 3 x+4 y+1=0$.
+			\\
+			Ta thấy $A(-1 ; 1) \in \Delta_1$ mà $A \notin \Delta_2$ nên $\Delta_1$, $\Delta_2$ không trùng nhau (loại $m=2$).
+			
+			\item Với $m=\dfrac{2}{3}$ thì $\Delta_2\colon \dfrac{1}{3} x+\dfrac{4}{9} y+1=0$.
+			\\
+			Ta thấy $A(-1 ; 1) \in \Delta_1$ mà $A \notin \Delta_2$ nên $\Delta_1$, $\Delta_2$ không trùng nhau (loại $m=\dfrac{2}{3}$).
+		\end{itemize}
+		Vậy không có giá trị $m$ nào thỏa mãn đề bài.
+	}
+\end{ex}

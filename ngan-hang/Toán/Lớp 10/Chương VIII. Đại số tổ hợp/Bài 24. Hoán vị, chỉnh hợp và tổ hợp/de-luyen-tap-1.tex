@@ -1,0 +1,309 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VIII. Đại số tổ hợp
+% Bài: Bài 24. Hoán vị, chỉnh hợp và tổ hợp
+% Số câu: 21
+% Nguồn: Chuong-8-Bai-2.tex – Đề 1 (Biên soạn: Thầy Đình Nguyên & Phản biện: Cô Phạm Thị Ngọc Huyền)
+
+\section{Đề luyện tập 1 – Hoán vị, chỉnh hợp, tổ hợp}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+\begin{ex}%[0D8N2-2]
+Cho tập $M$ có $10$ phần tử. Số tập con gồm $2$ phần tử của $M$ là
+\choice
+{$\mathrm{A}_{10}^8$}
+{$\mathrm{A}_{10}^2$}
+{\True $\mathrm{C}_{10}^2$}
+{$10^2$}
+\loigiai{
+Số tập con gồm $2$ phần tử của tập $M$ có $10$ phần tử là $\mathrm{C}_{10}^2$.}
+\end{ex}
+
+\begin{ex}%[0D8N2-2]
+Cần chọn $3$ người đi công tác từ một tổ có $30$ người, khi đó số cách chọn là
+\choice
+{$\mathrm{A}_{30}^3$}
+{$3^{30}$}
+{$10$}
+{\True $\mathrm{C}_{30}^3$}
+\loigiai{
+Số cách chọn $3$ người bất kì trong $30$ người là $\mathrm{C}_{30}^3$.
+}
+\end{ex}
+
+\begin{ex}%[0D8N2-2]
+Số cách sắp xếp $6$ nam sinh và $4$ nữ sinh vào một dãy ghế hàng ngang có $10$ chỗ ngồi là
+\choice
+{$6!\cdot 4!$}
+{\True $10!$}
+{$6!+4!$}
+{$6!-4!$}
+\loigiai{
+Có $10$ học sinh xếp vào một dãy ngế hàng ngang có $10$ chỗ ngồi nên có $10!$ cách.
+}
+\end{ex}
+
+\begin{ex}%[0D8H2-3]
+Có bao nhiêu số tự nhiên có $5$ chữ số, các chữ số khác $0$ và đôi một khác nhau?
+\choice
+{$5!$}
+{$9^5$}
+{$\mathrm{C}_9^5$}
+{\True $\mathrm{A}_9^5$}
+\loigiai{
+Mỗi cách lập số tự nhiên có $5$ chữ số, các chữ số khác $0$ và đôi một khác nhau là một chỉnh hợp chập $5$ của $9$ phần tử.\\
+Vậy có tất cả $\mathrm{A}_9^5$ số cần tìm.
+}
+\end{ex}
+
+\begin{ex}%[0D8H2-3]
+Có bao nhiêu số tự nhiên có $5$ chữ số dạng $\overline{abcde}$ và thỏa mãn $a\le b<c\le d\le e$?
+\choice
+{$\mathrm{A}_9^5$}
+{$\mathrm{A}_{15}^5$}
+{$\mathrm{C}_9^5$}
+{\True $\mathrm{C}_{12}^5$}
+\loigiai{
+Ta có $1\le a<b+1<c+1<d+2<e+3\le 12$.\\
+Với mỗi bộ số $a,b+1,c+1,d+2,e+3$ có $1$ số thỏa mãn đề bài.\\
+Vậy có $\mathrm{C}_{12}^5$ số thỏa mãn đề bài.
+}
+\end{ex}
+
+\begin{ex}%[0D8H2-2]
+Có bao nhiêu cách xếp $5$ quyển sách Văn khác nhau và $7$ quyển sách Toán khác nhau trên một kệ sách dài nếu các quyển sách Văn phải xếp kề nhau?
+\choice
+{$12!$}
+{$2\cdot 5!\cdot 7!$}
+{\True $8!\cdot 5!$}
+{$5!.7!$}
+\loigiai{
+Ta coi $5$ quyển sách Văn là một Quyển và xếp Quyển này với $7$ quyển sách Toán khác nhau ta có $8!$ cách xếp. Mỗi cách đổi vị trí các quyển sách văn cho nhau thì tương ứng sinh ra một cách xếp mới, mà có $5!$ cách đổi vị trí các quyển sách Văn.\\
+Vậy số cách xếp là $8!\cdot 5!$.
+}
+\end{ex}
+
+\begin{ex}%[0D8N2-2]
+Có bao nhiêu khả năng có thể xảy ra đối với thứ tự giữa các đội trong một giải bóng có $4$ đội bóng tham gia (giả sử rằng không có hai đội nào có điểm trùng nhau)?
+\choice
+{$4$}
+{$10$}
+{$16$}
+{\True $24$}
+\loigiai{
+Mỗi kết quả thứ tự của $4$ đội bóng là một hoán vị của $4$ phần tử.\\
+Vậy có tất cả $4!=24$ khả năng xảy ra.}
+\end{ex}
+
+\begin{ex}%[0D8N2-6]
+Trong mặt phẳng cho tập hợp gồm $25$ điểm phân biệt. Có bao nhiêu véc-tơ khác véc-tơ $\overrightarrow{0}$ có điểm đầu và điểm cuối thuộc tập hợp điểm này?
+\choice
+{$50$}
+{$300$}
+{\True $600$}
+{$625$}
+\loigiai{
+Số véc-tơ khác $\overrightarrow{0}$ có điểm đầu và điểm cuối được tạo ra bởi $25$ điểm phân biệt là $\mathrm{A}_{25}^2=600$ véc-tơ.
+}
+\end{ex}
+
+\begin{ex}%[0D8N2-6]
+Số giao điểm tối đa của $10$ đường thẳng phân biệt là
+\choice
+{$50$}
+{$100$}
+{$120$}
+{\True $45$}
+\loigiai{
+Số giao điểm tối đa của $10$ đường thẳng phân biệt là $\mathrm{C}_{10}^2=45$.
+}
+\end{ex}
+
+\begin{ex}%[0D8H2-4]
+Một đội văn nghệ của nhà trường gồm $4$ học sinh lớp $12A$, $3$ học sinh lớp $12B$ và $2$ học sinh lớp $12C$. Chọn ngẫu nhiên $5$ học sinh từ đội văn nghệ để biểu diễn trong lễ bế giảng năm học. Hỏi có bao nhiêu cách chọn sao cho lớp nào cũng có học sinh được chọn?
+\choice
+{\True $98$}
+{$66$}
+{$360$}
+{$32$}
+\loigiai{
+Chọn ngẫu nhiên $5$ học sinh từ đội văn nghệ của trường có $\mathrm{C}_9^5=126$ cách.\\
+Ta tính số cách chọn $5$ học sinh sao cho không có đủ học sinh của ba lớp.\\
+\textbf{Trường hợp 1.} Chọn $5$ học sinh từ hai lớp $A$, $B$ có $\mathrm{C}_7^5=21$ cách.\\
+\textbf{Trường hợp 2.} Chọn $5$ học sinh từ hai lớp $A$, $C$ có $\mathrm{C}_6^5=6$ cách.\\
+\textbf{Trường hợp 3.} Chọn $5$ học sinh từ hai lớp $B$, $C$ có $\mathrm{C}_5^5=1$ cách.\\
+Do đó có $21+6+1=28$ cách chọn $5$ học sinh sao cho không có đủ học sinh của ba lớp.\\
+Vậy có $126-28=98$ cách chọn $5$ học sinh sao cho có đủ học sinh của ba lớp.
+}
+\end{ex}
+
+\begin{ex}%[0D8H2-6]
+Số đường chéo của một lục giác lồi là.
+\choice
+{$6$}
+{$18$}
+{\True $9$}
+{$30$}
+\loigiai{
+Số đoạn thẳng tạo bởi hai điểm bất kỳ từ các đỉnh của hình lục giác lồi là $\mathrm{C}_6^2=15$.\\
+Trong số các đoạn thẳng này có $6$ đoạn thẳng là cạnh và $15-6=9$ đoạn thẳng là đường chéo.
+}
+\end{ex}
+
+\begin{ex}%[0D8V2-6]
+Cho tập $A$ gồm $n$ điểm phân biệt trên mặt phẳng sao cho không có $3$ điểm nào thẳng hàng. Tìm $n$ sao cho số tam giác có $3$ đỉnh lấy từ $3$ điểm thuộc $A$ gấp đôi số đoạn thẳng được nối từ $2$ điểm thuộc $A$.
+\choice
+{$n=6$}
+{$n=12$}
+{\True $n=8$}
+{$n=15$}
+\loigiai{Điều kiện $n\in\mathbb{N}$, $n\geq 3$.\\
+Số tam giác có $3$ đỉnh thuộc tập $A$ là $\mathrm{C}_n^3$.\\
+Số đoạn thẳng được nối từ $2$ điểm thuộc tập $A$ là $\mathrm{C}_n^2$.\\
+Theo đề bài ta có \begin{eqnarray*}
+&&\mathrm{C}_n^3=2\mathrm{C}_n^2\\
+&\Leftrightarrow& \dfrac{n(n-1)(n-2)}{6}=2\cdot\dfrac{n(n-1)}{2}\\
+&\Leftrightarrow& n-2=6\Leftrightarrow n=8.
+\end{eqnarray*} 
+Vậy $n=8$.}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+\begin{ex}%[0D8H2-7]
+	Một trường trung học phổ thông có $20$ bạn học sinh tham dự tọa đàm về tháng Thanh niên do Quận Đoàn tổ chức. Vị trí ngồi của trường là khu vực gồm $4$ hàng ghế, mỗi hàng có $6$ ghế. Xét tính đúng sai của các mệnh đề sau.
+\choiceTF 
+{Có $\mathrm{C}_{20}^6$ cách sắp xếp $6$ bạn ngồi vào hàng ghế đầu tiên}
+{\True Sau khi sắp xếp xong hàng ghế đầu tiên, có $\mathrm{A}_{14}^6$ cách sắp xếp $6$ bạn ngồi vào hàng ghế thứ hai}
+{\True Sau khi sắp xếp xong hàng ghế thứ hai, có $\mathrm{A}_8^6$ cách sắp xếp $6$ bạn ngồi vào hàng ghế thứ ba}
+{Sau khi sắp xếp xong hàng ghế thứ ba, có $\mathrm{C}_6^2$ cách sắp xếp các bạn còn lại ngồi vào hàng ghế cuối cùng}
+\loigiai{
+\begin{itemchoice}
+\itemch Mỗi cách chọn $6$ bạn trong $20$ bạn để ngồi vào hàng ghế đầu tiên là một chỉnh hợp chập $6$ của $20$. Vậy có $\mathrm{A}_{20}^6$ cách xếp $6$ bạn ngồi vào hàng ghế đầu tiên.
+\itemch Mỗi cách chọn $6$ bạn trong $14$ bạn để ngồi vào hàng ghế thứ hai là một chỉnh hợp chập $6$ của $14$. Vậy có $\mathrm{A}_{14}^6$ cách xếp $6$ bạn ngồi vào hàng ghế thứ hai sau khi sắp xếp xong hàng ghế đầu tiên.
+\itemch Mỗi cách chọn $6$ bạn trong $8$ bạn để ngồi vào hàng ghế thứ ba là một chỉnh hợp chập $6$ của $8$. Vậy có $\mathrm{A}_8^6$ cách xếp $6$ bạn ngồi vào hàng ghế thứ ba sau khi sắp xếp xong hai hàng ghế đầu.
+\itemch Còn lại $2$ bạn ngồi vào hàng ghế cuối cùng. Mỗi cách chọn $2$ ghế trong $6$ ghế để xếp chỗ ngồi cho $2$ bạn là một chỉnh hợp chập $2$ của 6. Vậy có $\mathrm{A}_6^2$ cách xếp $2$ bạn còn lại ngồi vào hàng ghế cuối cùng.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}%[0D8V2-7]
+Một đoàn tàu nhỏ có $3$ toa khách đỗ ở sân ga. Có $3$ hành khách không quen biết cùng bước lên tàu. Khi đó, xét tính đúng sai của các mệnh đề sau.
+\choiceTF 
+{Số khả năng khách lên tàu tùy ý là $9$ khả năng}
+{Số khả năng $3$ hành khách lên cùng một toa là $1$ khả năng}
+{\True Số khả năng mỗi khách lên một toa là $6$ khả năng}
+{\True Số khả năng có $2$ hành khách cùng lên một toa, hành khách thứ ba thì lên toa khác là 18}
+\loigiai{
+\begin{itemchoice}
+\itemch Khách lên tàu tùy ý nên mỗi khách sẽ có $3$ lựa chọn. Vậy số khả năng thỏa mãn là $3 \cdot 3 \cdot 3=27$.
+\itemch Số khả năng $3$ hành khách lên cùng một toa là $3$.
+\itemch Số cách chọn $3$ toa để xếp $3$ hành khách là $\mathrm{A}_3^3=3!=6$.
+\itemch \textbf{Giai đoạn 1.} Chia $3$ hành khách ra làm hai nhóm X, Y: một nhóm có $2$ người và một nhóm có $1$ người. Số cách thực hiện là $\mathrm{C}_3^2 \cdot 1$.\\
+\textbf{Giai đoạn 2.} Chọn $2$ trong $3$ toa tàu để xếp hai nhóm vào, số cách thực hiện là $\mathrm{A}_3^2$.\\
+Vậy số cách xếp khách lên tàu thỏa mãn là $\mathrm{C}_3^2 \cdot 1 \cdot \mathrm{A}_3^2=18$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+\begin{ex}%[0D8H2-3]
+	Từ các chữ số $0; 1; 2; 3; 4; 5; 6$ có thể lập được bao nhiêu số tự nhiên có ba chữ số khác nhau?
+\shortans{180}
+\loigiai{
+Số cách chọn ra chữ số hàng trăm là $6$ cách.\\
+ Với chữ số hàng chục và chữ số hàng đơn vị, mỗi cách chọn ra $2$ số chính là một chỉnh hợp chập $2$ của $6$ phần tử.\\
+ Vậy số các số tự nhiên có ba chữ số khác nhau lập được là $6 \cdot \mathrm{A}_6^2=180$.}
+\end{ex}
+
+\begin{ex}%[0D8H2-3]
+	Có bao nhiêu số tự nhiên chia hết cho $2$ mà mỗi số có ba chữ số khác nhau?
+	\shortans{328}
+	\loigiai{
+		Gọi số có ba chữ số cần tìm là $\overline{abc}$ $(a \neq 0)$.\\
+		Vì số cần tìm chia hết cho $2$ nên $c$ phải là chữ số chẵn.
+		\begin{itemize}
+			\item TH 1: $c=0$\\
+			Số cách chọn $a$, $b$ và sắp vào số là $\mathrm{A}_9^2=72$ (cách).\\
+			Do đó trường hợp này có $72$ số.
+			\item TH 2: $c\ne0$.\\
+			Chọn $c$ có $4$ cách ($2$,$4$,$6$,$8$).\\
+			Chọn $a$ có $8$ cách ($a\ne 0$, $a\ne c$).\\
+			Chọn $b$ có $8$ cách ($b\ne a$, $b\ne c$).\\
+			Vậy trường hợp này có $4\cdot 8\cdot8=256$ số.
+		\end{itemize}
+		Vậy số các số chia hết cho $2$ mà mỗi số có ba chữ số khác nhau là $72+256=328$ (số).}
+\end{ex}
+
+\begin{ex}%[0D8H2-7]
+	Có $9$ cuốn sách khác nhau gồm $3$ cuốn sách Lý, $4$ cuốn sách Sinh, $2$ cuốn sách Địa. Hỏi có bao nhiêu cách sắp xếp các cuốn sách trên vào giá sách hàng ngang nếu các cuốn sách cùng môn học đứng cạnh nhau?
+\shortans{1728}
+\loigiai{
+Gọi L là nhóm $3$ sách lý, S là nhóm $4$ sách sinh, Đ là nhóm $2$ sách địa.\\
+Số cách xếp trong L là $3!$; số cách xếp trong S là $4!$; số cách xếp trong Đ là $2!$; số cách xếp L, S, Đ với nhau là $3!$.\\
+Vậy số cách xếp thỏa mãn đề bài là $3!\cdot 4!\cdot 2!\cdot 3!=1\ 728$ (cách).}
+\end{ex}
+
+\begin{ex}%[0D8V2-6]
+	Cho đa giác lồi có $n$ cạnh $(n \geq 4)$. Tìm $n$ để đa giác đó có số đường chéo bằng số cạnh?
+\shortans{5}
+\loigiai{Số đường chéo của đa giác lồi $n$ cạnh là $\mathrm{C}_n^2-n=\dfrac{n(n-1)}{2}-n=\dfrac{n(n-3)}{2}$.\\
+Theo đề bài thì $\dfrac{n(n-3)}{2}=n \Leftrightarrow n^2-5 n=0\Leftrightarrow\hoac{& n=0 &&(\text{loại}) \\ & n=5.&&}$ \\
+Vậy đa giác cần tìm có $5$ cạnh.
+}
+\end{ex}
+
+\subsection{Tự luận}
+
+\begin{ex}%[0D8H2-5]
+	Có $5$ bông hồng, $4$ bông trắng (mỗi bông đều khác nhau về hình dáng). Một người cần chọn một bó gồm $4$ bông từ số bông này.
+	\begin{enumerate}
+		\item Có bao nhiêu cách chọn sao cho số bông mỗi màu bằng nhau?
+		\item Có bao nhiêu cách chọn sao cho có đủ cả hai màu?
+	\end{enumerate} 
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Số cách chọn $2$ bông hồng từ $5$ bông hồng là $\mathrm{C}_5^2$ (cách).\\
+			Số cách chọn $2$ bông trắng từ $4$ bông trắng là $\mathrm{C}_4^2$ (cách).\\
+			Số cách chọn một bó bông thỏa mãn đề bài là $\mathrm{C}_5^2 \cdot \mathrm{C}_4^2=60$ (cách).
+			\item
+			\textbf{Trường hợp 1.} Chọn $3$ bông hồng, $1$ bông trắng: có $\mathrm{C}_5^3 \cdot \mathrm{C}_4^1=40$ (cách).\\
+			\textbf{Trường hợp 2.} Chọn $2$ bông hồng, $2$ bông trắng: có $\mathrm{C}_5^2 \cdot \mathrm{C}_4^2=60$ (cách).\\
+			\textbf{Trường hợp 3.} Chọn $1$ bông hồng, $3$ bông trắng: có $\mathrm{C}_5^1 \cdot \mathrm{C}_4^3=20$ (cách).\\
+			Theo quy tắc cộng ta có tất cả $40+60+20=120$ (cách chọn).
+		\end{enumerate}
+	}
+\end{ex}
+\begin{ex}%[0D8V2-7]
+	An và Bình cùng $7$ bạn khác rủ nhau đi xem bóng đá. Cả $9$ bạn được xếp vào $9$ ghế theo hàng ngang. Khi đó, xét tính đúng sai của các mệnh đề sau.
+	\begin{enumerate}
+		\item Có bao nhiêu cách xếp để An và Bình ngồi $2$ đầu dãy ghế?
+		\item Có bao nhiêu cách xếp An và Bình không ngồi cạnh nhau?
+	\end{enumerate} 
+
+	\loigiai{
+		\begin{enumerate}
+			\item Số cách xếp để An, Bình ngồi $2$ đầu dãy ghế là $2!\cdot 7!=10\ 080$.
+			\item Số cách xếp $9$ bạn vào $9$ chỗ là $9!$ cách.\\
+			Xếp chỗ cho An và Bình ngồi cạnh nhau (thành nhóm $X$), số cách xếp trong $X$ là $2!$.\\
+			Số cách xếp nhóm $X$ với $7$ người còn lại (ta xem là hoán vị của $8$ phần tử) là $8 !$.\\
+			Suy ra số cách xếp hàng sao cho An và Bình ngồi cạnh nhau là $2!\cdot 8!=80\ 640$ (cách).\\
+			Vậy số cách xếp để An và Bình không ngồi cạnh nhau là $9!-2!\cdot 8!=28\ 2240$ (cách).
+		\end{enumerate}
+	}
+\end{ex}
+\begin{ex}%[0D8V2-3]
+	Tính số các số tự nhiên đôi một khác nhau có $6$ chữ số tạo thành từ các chữ số $0,1,2,3,4,5$ sao cho hai chữ số $3$ và $4$ đứng cạnh nhau.
+	\loigiai{
+		Xét số có hình thức $\overline{0bcdef}$.\\
+		Số cách hoán đổi vị trí hai chữ số $3$, $4$ (cùng nhóm $X$) là $2$.\\
+		Số cách hoán đổi vị trí của $X$ với các chữ số $1$, $2$, $5$ là $4!$.\\
+		Do đó, số các số được lập theo hình thức này là $2\cdot 4!=48$.\\
+		Xét số có hình thức $\overline{abcdef}$ trong đó $a$ được phép bằng $0$.\\
+		Số cách hoán đổi vị trí của hai chữ số $3$, $4$ (cùng nhóm $X$) là $2$.\\
+		Số cách hoán đổi vị trí của $X$ với các chữ số $0$, $1$, $2$, $5$ là $5!$\\
+		Số các số được lập theo hình thức này là $2\cdot 5!=240$.\\
+		Vậy số các số tự nhiên thỏa mãn đề bài là $240-48=192$.}
+\end{ex}
