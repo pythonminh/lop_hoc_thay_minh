@@ -185,7 +185,7 @@
       d.innerHTML = `📚 Em đã hỏi trợ lý ${n} ${what || "lần"} rồi, rất chăm đó! Để được <b>Thầy Minh</b> giảng trực tiếp, bổ sung kiến thức nền và luyện đề bài bản, em nên đăng ký <b>Lớp học Thầy Minh</b>.<br><a href="${ZALO}" target="_blank" rel="noopener">💬 Nhắn Zalo 0946111107</a>`;
       log.append(d); log.scrollTop = log.scrollHeight; };
     const opens = bump("lhm-ask-open");
-    if (!direct) add("sys", "Trợ lý AI trực tiếp chưa bật. Em gõ hoặc nói câu hỏi rồi bấm Gửi: câu hỏi kèm đề sẽ được chép sẵn và mở Gemini, em chỉ cần dán (Ctrl+V / giữ để dán).");
+    if (!direct) add("sys", "Trợ lý trực tiếp chưa sẵn sàng. Em vẫn gõ hoặc nói câu hỏi rồi bấm Gửi: câu hỏi kèm đề sẽ được chép sẵn để em hỏi Gemini nếu muốn.");
     else {
       await add("ai", "Chào em 👋 Mình là trợ lý của Thầy Minh.");
       if (!o.reveal) await add("ai", "Em chưa nộp bài nên mình chỉ nhắc khái niệm, công thức và gợi ý hướng làm thôi nhé. Nộp bài xong mình sẽ phân tích đáp án cùng em.");
@@ -203,11 +203,11 @@
     const send = async text => {
       text = (text || "").trim(); if (!text || busy) return;
       ta.value = "";
-      if (!direct) {
-        const pc = copy(gemPrompt(text)); // gọi ngay trong cú bấm
-        const w = window.open("https://gemini.google.com/app", "_blank"); if (w) try { w.opener = null; } catch {}
-        add("me", text); const ok = await pc;
-        add("sys", (ok ? "✅ Đã chép câu hỏi kèm đề. Dán vào Gemini rồi gửi nhé." : "Không chép tự động được: em bấm ✨ Gemini rồi dán đề thủ công.") + (w ? "" : " (Trình duyệt chặn mở tab: bấm nút ✨ Gemini ở trên.)"));
+      if (!direct) { // chưa bật máy chủ trợ lý: không tự nhảy sang Gemini, chỉ chép sẵn và để em tự bấm
+        const pc = copy(gemPrompt(text)); add("me", text); const ok = await pc;
+        const d = document.createElement("div"); d.className = "askMsg sys";
+        d.innerHTML = (ok ? "✅ Đã chép câu hỏi kèm đề." : "Chưa chép tự động được.") + " Trợ lý trực tiếp đang bảo trì, em có thể hỏi tiếp bằng Gemini:<br><a class=\"btn sm primary\" href=\"https://gemini.google.com/app\" target=\"_blank\" rel=\"noopener\" style=\"margin-top:6px\">✨ Mở Gemini rồi dán</a>";
+        log.append(d); log.scrollTop = log.scrollHeight;
         return;
       }
       if (/(ôn thêm|luyện thêm|bài (khác|tương tự|nữa|mới)|câu (khác|tương tự|nữa|mới)|cho em (thử|làm|bài|câu)|bài tập)/i.test(text)) { log.querySelectorAll(".askNext").forEach(x => x.remove()); return similar(text); }
