@@ -1,0 +1,867 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VI. Hàm số mũ và hàm số lôgarit
+% Bài: Bài 19. Lôgarit
+% Loại: Kế hoạch bài dạy (chỉ ADMIN xem)
+
+\section{Kế hoạch bài dạy – Bài 19. Lôgarit}
+\href{#/f/5efbedb1}{📅 Kế hoạch giáo dục cả năm (tra theo tuần)}
+
+\begin{kienthuc}
+\textbf{Thời lượng theo KHGD: 2 tiết} (tiết PPCT 57–58); tuần 19, 20.
+
+\textbf{Yêu cầu cần đạt (KHGD):}
+\begin{itemize}
+\item Nhận biết được khái niệm lôgarit cơ số $a$ ($a>0$, $a\ne 1$) của một số thực dương.
+\item Giải thích được các tính chất của phép tính lôgarit nhờ sử dụng định nghĩa hoặc các tính chất đã biết trước đó.
+\item Sử dụng được tính chất của phép tính lôgarit trong tính toán các biểu thức số và rút gọn các biểu thức chứa biến (tính viết và tính nhẩm, tính nhanh một cách hợp lí).
+\item Tính được giá trị (đúng hoặc gần đúng) của lôgarit bằng cách sử dụng máy tính cầm tay.
+\item Giải quyết được một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với phép tính lôgarit (ví dụ: bài toán liên quan đến độ pH trong Hoá học,...).
+\end{itemize}
+\end{kienthuc}
+
+Môn học/Hoạt động giáo dục: Toán 11 – Đại số
+
+\textit{\textbf{Thời gian thực hiện: 02 tiết}}
+
+\subsection{I. MỤC TIÊU}
+
+1. Kiến thức:
+
+- Nhận biết khái niệm lôgarit cơ số của một số thực dương và các điều kiện xác định của nó.
+
+- Giải thích các tính chất cơ bản của phép tính lôgarit dựa trên định nghĩa và các tính chất đã biết của lũy thừa.
+
+- Vận dụng các tính chất của lôgarit để tính toán giá trị biểu thức số và rút gọn biểu thức chứa biến một cách hợp lí.
+
+- Thực hiện tính toán giá trị (đúng hoặc gần đúng) của lôgarit bằng cách sử dụng máy tính cầm tay.
+
+- Giải quyết các vấn đề thực tiễn hoặc liên môn (ví dụ: độ pH trong Hóa học, lãi suất ngân hàng) có liên quan đến phép tính lôgarit.
+
+2. Năng lực:
+
+\textit{Năng lực chung:}
+
+\textit{- Năng lực tự chủ và tự học:} Chủ động tìm tòi, khám phá kiến thức mới về lôgarit và các ứng dụng của nó.
+
+\textit{- Năng lực giao tiếp và hợp tác:} Tích cực trao đổi, thảo luận và làm việc nhóm để giải quyết các nhiệm vụ học tập.
+
+\textit{Năng lực riêng:}
+
+\textit{- Năng lực tư duy và lập luận Toán học:} Phân tích, so sánh các dữ liệu để đưa ra lập luận chính xác trong quá trình hình thành và vận dụng kiến thức lôgarit.
+
+\textit{- Năng lực mô hình hoá Toán học:} Xây dựng mô hình toán học từ các tình huống thực tiễn (ví dụ: bài toán lãi kép, độ pH) để áp dụng phép tính lôgarit.
+
+\textit{- Năng lực giải quyết vấn đề toán học:} Vận dụng linh hoạt kiến thức về lũy thừa và lôgarit để giải quyết các bài toán tính giá trị, rút gọn biểu thức và các bài toán thực tế.
+
+\textit{- Năng lực giao tiếp toán học:} Sử dụng chính xác các thuật ngữ, khái niệm, công thức và kí hiệu toán học khi trình bày, thảo luận và làm việc nhóm.
+
+\textit{- Năng lực sử dụng công cụ, phương tiện học toán:} Thành thạo sử dụng máy tính cầm tay và các phần mềm hỗ trợ để tính toán và kiểm chứng kết quả lôgarit.
+
+\textit{Năng lực số:}
+
+- 2.1.NC1a: Tương tác thông qua công nghệ số. Học sinh tham gia trò chơi trắc nghiệm trực tuyến trên Wayground để ôn tập và kiểm tra kiến thức.
+
+- 5.3.NC1a: Sử dụng sáng tạo công nghệ số. Học sinh sử dụng phần mềm GeoGebra để trực quan hóa hàm số mũ và ứng dụng máy tính cầm tay/ứng dụng tính toán trên điện thoại để kiểm chứng kết quả.
+
+- 2.4.NC1a: Hợp tác thông qua công nghệ số. Học sinh cộng tác trên Google Sheets hoặc Google Docs để ghi nhận kết quả, so sánh và xây dựng công thức chung.
+
+- 3.1.NC1a: Phát triển nội dung số. Học sinh sử dụng Google Sheets để lập bảng tính lãi kép và Canva để thiết kế infographic tóm tắt thông tin.
+
+- 1.1.NC1a: Duyệt, tìm kiếm và lọc dữ liệu, thông tin và nội dung số. Học sinh tìm kiếm thông tin trên internet về các nhà toán học và ứng dụng của lôgarit.
+
+3. Phẩm chất:
+
+- Chăm chỉ: Tích cực tham gia các hoạt động học tập, hoàn thành đầy đủ các nhiệm vụ được giao.
+
+- Trách nhiệm: Có ý thức tự giác trong học tập, làm việc nhóm và bảo vệ thông tin cá nhân trên môi trường số.
+
+- Trung thực: Nghiêm túc trong việc kiểm tra, đối chiếu kết quả và báo cáo sản phẩm học tập.
+
+- Sáng tạo: Mạnh dạn đề xuất ý tưởng mới, tìm tòi các cách giải quyết vấn đề khác nhau.
+
+\subsection{\textbf{II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU}}
+
+\textbf{1. Đối với giáo viên:}
+
+- Kế hoạch bài dạy, SGK Toán 11 – \textit{Kết nối tri thức} (Tập 2)
+
+- Giáo án PPT, PBT (ghi đề bài cho các hoạt động trên lớp).
+
+- Các hình ảnh liên quan đến nội dung bài học,...
+
+- Video giới thiệu tình huống mở đầu (có thể là video AI hoặc video thực tế).
+
+- Các nền tảng số: Wayground (trắc nghiệm), GeoGebra (trực quan hóa hàm số), Google Sheets/Docs (cộng tác), Canva (thiết kế infographic), Padlet (chia sẻ sản phẩm).
+
+- Máy tính có kết nối internet, máy chiếu.
+
+2. Đối với học sinh:
+
+- SGK Toán 11 – \textit{Kết nối tri thức} (Tập 2)
+
+- Vở, dụng cụ học tập (bút, thước thẳng, tẩy, ...), máy tính cầm tay.
+
+- Thiết bị số cá nhân (điện thoại thông minh, máy tính bảng, laptop) có kết nối Internet để tham gia các hoạt động tương tác số.
+
+\subsection{\textbf{III. TIẾN TRÌNH DẠY HỌC:}}
+
+\paragraph{\textbf{HOẠT ĐỘNG 1: HOẠT ĐỘNG KHỞI ĐỘNG}}
+
+a. Mục tiêu:
+
+- Tạo hứng thú học tập, kích thích tư duy và kết nối kiến thức thực tiễn với nội dung bài học mới về lôgarit.
+
+b. Nội dung:
+
+- Học sinh tham gia trò chơi tương tác để ôn tập kiến thức về lũy thừa và dự đoán cách giải quyết bài toán thực tế về lãi suất ngân hàng.
+
+c. Sản phẩm:
+
+- Học sinh đưa ra được dự đoán ban đầu về cách giải quyết bài toán lãi suất và nhận biết được sự cần thiết của một phép toán mới.
+
+d. Tổ chức thực hiện:
+
+\textbf{HOẠT ĐỘNG CỦA GV VÀ HS:}
+
+\textbf{Bước 1: Chuyển giao nhiệm vụ}}\textbf{
+
+- GV trình chiếu tình huống mở đầu bài học từ SGK: \textit{"Bác An gửi tiết kiệm ngân hàng 100 triệu đồng kì hạn 12 tháng, với lãi suất không đổi là 6\% một năm. Khi đó sau n năm gửi thì tổng số tiền bác An thu được (cả vốn lẫn lãi) cho bởi công thức sau:} \includegraphics[height=1.63em]{t11hk2-312.png} \textit{(triệu đồng). Hỏi sau ít nhất bao nhiêu năm, tổng số tiền bác An thu được là không dưới 150 triệu đồng?"}
+
+- GV yêu cầu HS \underline{truy cập vào nền tảng Wayground} bằng mã QR hoặc đường link được cung cấp.
+
+- GV tổ chức trò chơi khởi động nhanh với 3 câu hỏi trắc nghiệm liên quan đến lũy thừa và dự đoán về bài toán lãi suất.
+
+- \textbf{Câu hỏi 1:} \textit{Nếu} \includegraphics[height=1.36em]{t11hk2-313.png}\textit{, thì} \includegraphics[height=0.93em]{t11hk2-63.png} \textit{bằng bao nhiêu?}
+
+A. 2
+
+B. 4
+
+C. 8
+
+D. 16
+
+- \textbf{Câu hỏi 2:} \textit{Để số tiền 100 triệu đồng tăng lên 150 triệu đồng với lãi suất 6\% mỗi năm, chúng ta cần tìm giá trị nào trong công thức} \includegraphics[height=1.63em]{t11hk2-314.png}\textit{?}
+
+A. A
+
+B. n
+
+C. 100
+
+D. 0,06
+
+- \textbf{Câu hỏi 3:} \textit{Theo em, có cách nào để tìm số mũ} \includegraphics[height=0.98em]{t11hk2-6.png} \textit{khi biết cơ số và kết quả của phép lũy thừa không?}
+
+A. Có, bằng phép chia.
+
+B. Có, bằng phép nhân.
+
+C. Có, bằng một phép toán mới.
+
+D. Không thể tìm được.
+
+- GV yêu cầu HS thảo luận nhanh với bạn bên cạnh về cách giải quyết bài toán của bác An.
+
+\textbf{Bước 2: Thực hiện nhiệm vụ}}\textbf{
+
+- HS \underline{sử dụng thiết bị cá nhân để truy cập Wayground} và trả lời các câu hỏi trắc nghiệm.
+
+- HS thảo luận nhóm đôi về tình huống mở đầu và các câu hỏi gợi mở của GV.
+
+- GV quan sát, theo dõi tiến độ và hỗ trợ kỹ thuật cho HS khi cần.
+
+\textbf{Bước 3: Báo cáo, thảo luận}}\textbf{
+
+- GV mời một vài HS chia sẻ ý kiến về cách giải quyết bài toán lãi suất.
+
+- GV trình chiếu kết quả tổng hợp từ Wayground, nhận xét về mức độ hiểu bài của HS.
+
+\textbf{Bước 4: Kết luận, nhận định}}\textbf{
+
+- GV tổng hợp các ý kiến, nhấn mạnh rằng để tìm số mũ \includegraphics[height=0.98em]{t11hk2-6.png} trong trường hợp này, cần một phép toán mới.
+
+- GV dẫn dắt vào bài học: "Phép toán mới đó chính là lôgarit, một công cụ mạnh mẽ giúp chúng ta giải quyết các bài toán liên quan đến số mũ. Chúng ta sẽ cùng tìm hiểu về khái niệm và tính chất của nó trong bài học hôm nay."
+
+\textbf{DỰ KIẾN SẢN PHẨM:}
+
+\textbf{Tình huống mở đầu và câu hỏi gợi mở}
+
+\includegraphics[width=7.5cm]{t11hk2-315.jpg}
+
+- \textbf{Câu hỏi 1:} \textit{Nếu} \includegraphics[height=1.36em]{t11hk2-316.png}\textit{, thì} \includegraphics[height=0.93em]{t11hk2-63.png} \textit{bằng bao nhiêu?}
+
+Đáp án: B. 4
+
+- \textbf{Câu hỏi 2:} \textit{Để số tiền 100 triệu đồng tăng lên 150 triệu đồng với lãi suất 6\% mỗi năm, chúng ta cần tìm giá trị nào trong công thức} \includegraphics[height=1.63em]{t11hk2-317.png}\textit{?}
+
+Đáp án: B. n
+
+- \textbf{Câu hỏi 3:} \textit{Theo em, có cách nào để tìm số mũ} \includegraphics[height=0.98em]{t11hk2-6.png} \textit{khi biết cơ số và kết quả của phép lũy thừa không?}
+
+Đáp án: C. Có, bằng một phép toán mới.
+
+- HS có thể đưa ra các dự đoán như: - Cần thử các giá trị \includegraphics[height=0.98em]{t11hk2-36.png} khác nhau. - Cần một phép toán ngược với lũy thừa.
+
+\textbf{NĂNG LỰC SỐ:}
+
+- \textbf{2.1.NC1a:} Học sinh truy cập và tương tác trên nền tảng Wayground để trả lời câu hỏi.
+
+- \textbf{1.2.NC1a:} Học sinh phân tích thông tin từ tình huống thực tế để đưa ra dự đoán ban đầu.
+
+\par\noindent\rule{\linewidth}{0.4pt}
+
+\subsubsection{\textbf{HOẠT ĐỘNG 2: HÌNH THÀNH KIẾN THỨC MỚI}}
+
+\paragraph{\textbf{Hoạt động 2.1: Khái niệm lôgarit và các tính chất cơ bản}}
+
+a. Mục tiêu:
+
+- Nhận biết khái niệm lôgarit cơ số a của một số thực dương M và các điều kiện xác định.
+
+- Vận dụng định nghĩa để tính toán các giá trị lôgarit đơn giản.
+
+- Phát hiện và nắm vững các tính chất cơ bản của lôgarit (lôgarit của một tích, một thương, một lũy thừa) và công thức đổi cơ số.
+
+- Vận dụng các tính chất để rút gọn biểu thức và giải các bài toán liên quan.
+
+b. Nội dung:
+
+- Học sinh thực hiện các hoạt động khám phá, ví dụ, luyện tập trong SGK để hình thành khái niệm và tính chất lôgarit.
+
+c. Sản phẩm:
+
+- Học sinh ghi nhớ định nghĩa, các tính chất của lôgarit, hoàn thành các bài tập ví dụ và luyện tập trong SGK.
+
+d. Tổ chức thực hiện:
+
+\textbf{HOẠT ĐỘNG CỦA GV VÀ HS:}
+
+\textbf{Bước 1: Chuyển giao nhiệm vụ}}\textbf{
+
+- GV yêu cầu HS thảo luận nhóm đôi, hoàn thành \textbf{HĐ1} trong SGK: \textit{"Tìm} \includegraphics[height=0.93em]{t11hk2-30.png}\textit{, biết: a)} \includegraphics[height=1.36em]{t11hk2-318.png}\textit{; b)} \includegraphics[height=2.67em]{t11hk2-319.png}\textit{; c)} \includegraphics[height=1.47em]{t11hk2-320.png}\textit{."}
+
+- GV giới thiệu định nghĩa lôgarit: \textit{"Cho} \includegraphics[height=0.93em]{t11hk2-7.png} \textit{là một số thực dương khác 1 và} \includegraphics[height=1.09em]{t11hk2-321.png} \textit{là một số thực dương. Số thực} \includegraphics[height=0.98em]{t11hk2-177.png} \textit{để} \includegraphics[height=1.36em]{t11hk2-322.png} \textit{được gọi là lôgarit cơ số} \includegraphics[height=0.93em]{t11hk2-7.png} \textit{của} \includegraphics[height=1.09em]{t11hk2-323.png} \textit{và kí hiệu là} \includegraphics[height=1.63em]{t11hk2-324.png}\textit{."}
+
+- GV nhấn mạnh các điều kiện xác định của lôgarit: \textit{"Không có lôgarit của số âm và số 0. Cơ số của lôgarit phải dương và khác 1."}
+
+- GV yêu cầu HS làm \textbf{Ví dụ 1} (SGK - tr.10): \textit{"Tính: a)} \includegraphics[height=2.67em]{t11hk2-325.png}\textit{; b)} \includegraphics[height=1.63em]{t11hk2-326.png}\textit{."}
+
+- GV yêu cầu HS thực hiện \textbf{Luyện tập 1} (SGK - tr.11): \textit{"Tính: a)} \includegraphics[height=1.80em]{t11hk2-327.png}\textit{; b)} \includegraphics[height=1.63em]{t11hk2-328.png}\textit{."}
+
+- GV dẫn dắt HS tìm hiểu tính chất của lôgarit bằng \textbf{HĐ2} (SGK - tr.11): \textit{"Cho} \includegraphics[height=1.36em]{t11hk2-329.png}\textit{,} \includegraphics[height=1.36em]{t11hk2-330.png}\textit{. Tính và so sánh: a)} \includegraphics[height=1.63em]{t11hk2-331.png} \textit{và} \includegraphics[height=1.63em]{t11hk2-332.png}\textit{; b)} \includegraphics[height=2.94em]{t11hk2-333.png} \textit{và} \includegraphics[height=1.63em]{t11hk2-334.png}\textit{."}
+
+- GV yêu cầu HS thảo luận nhóm để dự đoán các tính chất từ kết quả HĐ2.
+
+- GV chốt lại các tính chất của lôgarit: \textit{"Với} \includegraphics[height=0.93em]{t11hk2-7.png} \textit{là số thực dương khác 1,} \includegraphics[height=1.09em]{t11hk2-321.png} \textit{và} \includegraphics[height=1.25em]{t11hk2-283.png} \textit{là các số thực dương,} \includegraphics[height=0.98em]{t11hk2-177.png} \textit{là số thực tùy ý. Khi đó:} \includegraphics[height=1.63em]{t11hk2-335.png}\textit{;} \includegraphics[height=2.94em]{t11hk2-336.png}\textit{;} \includegraphics[height=1.69em]{t11hk2-337.png}\textit{."}
+
+- GV yêu cầu HS làm \textbf{Ví dụ 2} (SGK - tr.11): \textit{"Tính giá trị của các biểu thức sau: a)} \includegraphics[height=1.63em]{t11hk2-338.png}\textit{; b)} \includegraphics[height=1.63em]{t11hk2-339.png}\textit{."}
+
+- GV yêu cầu HS thực hiện \textbf{Luyện tập 2} (SGK - tr.11): \textit{"Rút gọn biểu thức:} \includegraphics[height=1.69em]{t11hk2-340.png} \textit{(}\includegraphics[height=1.25em]{t11hk2-341.png}\textit{)."}
+
+- GV dẫn dắt về công thức đổi cơ số và yêu cầu HS suy nghĩ, trả lời \textbf{HĐ3} (SGK - tr.11): \textit{"Giả sử đã cho} \includegraphics[height=1.63em]{t11hk2-342.png} \textit{và ta muốn tính} \includegraphics[height=1.63em]{t11hk2-343.png}\textit{. Để tìm mối liên hệ giữa} \includegraphics[height=1.63em]{t11hk2-344.png} \textit{và} \includegraphics[height=1.63em]{t11hk2-345.png}\textit{, hãy thực hiện các yêu cầu sau: a) Đặt} \includegraphics[height=1.63em]{t11hk2-346.png}\textit{, tính} \includegraphics[height=1.09em]{t11hk2-323.png} \textit{theo} \includegraphics[height=1.09em]{t11hk2-347.png}\textit{; b) Lấy lôgarit theo cơ số} \includegraphics[height=1.25em]{t11hk2-110.png} \textit{cả hai vế của kết quả nhận được trong câu a, từ đó suy ra công thức mới để tính} \includegraphics[height=1.09em]{t11hk2-347.png}\textit{."}
+
+- GV chốt lại công thức đổi cơ số: \textit{"Với các cơ số lôgarit} \includegraphics[height=0.93em]{t11hk2-7.png} \textit{và} \includegraphics[height=1.25em]{t11hk2-110.png} \textit{bất kì (}\includegraphics[height=1.25em]{t11hk2-348.png}\textit{,} \includegraphics[height=1.25em]{t11hk2-349.png}\textit{) và} \includegraphics[height=1.09em]{t11hk2-321.png} \textit{là số thực dương tuỳ ý, ta luôn có:} \includegraphics[height=2.94em]{t11hk2-350.png}\textit{."}
+
+- GV yêu cầu HS làm \textbf{Ví dụ 3} (SGK - tr.12): \textit{"Không dùng máy tính cầm tay, hãy tính} \includegraphics[height=1.63em]{t11hk2-351.png}\textit{."}
+
+- GV yêu cầu HS làm \textbf{Ví dụ 4} (SGK - tr.12): \textit{"Chứng minh rằng: a) Nếu} \includegraphics[height=0.93em]{t11hk2-7.png} \textit{và} \includegraphics[height=1.25em]{t11hk2-110.png} \textit{là hai số dương khác 1 thì} \includegraphics[height=2.94em]{t11hk2-352.png}\textit{; b) Nếu} \includegraphics[height=0.93em]{t11hk2-7.png} \textit{là số dương khác 1,} \includegraphics[height=1.09em]{t11hk2-323.png} \textit{là số dương và} \includegraphics[height=1.25em]{t11hk2-353.png}\textit{, thì} \includegraphics[height=2.67em]{t11hk2-354.png}\textit{."}
+
+- GV yêu cầu HS thực hiện \textbf{Luyện tập 3} (SGK - tr.12): \textit{"Không dùng máy tính cầm tay, hãy tính} \includegraphics[height=2.67em]{t11hk2-355.png}\textit{."}
+
+\textbf{Bước 2: Thực hiện nhiệm vụ}}\textbf{
+
+- HS thảo luận nhóm đôi để giải \textbf{HĐ1}. GV hướng dẫn HS \underline{sử dụng GeoGebra} để vẽ đồ thị hàm số \includegraphics[height=1.63em]{t11hk2-356.png} và tìm \includegraphics[height=0.93em]{t11hk2-63.png} tương ứng với các giá trị \includegraphics[height=1.09em]{t11hk2-347.png} cho trước.
+
+- HS làm \textbf{Ví dụ 1}, \textbf{Luyện tập 1}. GV hướng dẫn HS \underline{sử dụng ứng dụng máy tính cầm tay trên điện thoại} để kiểm tra kết quả.
+
+- HS \underline{cộng tác trên Google Sheets hoặc Jamboard} để ghi lại kết quả tính toán và so sánh trong \textbf{HĐ2}.
+
+- HS làm \textbf{Ví dụ 2}, \textbf{Luyện tập 2}.
+
+- HS \underline{cộng tác trên Google Docs} để xây dựng công thức đổi cơ số trong \textbf{HĐ3}.
+
+- HS làm \textbf{Ví dụ 3}, \textbf{Ví dụ 4}, \textbf{Luyện tập 3}. GV hướng dẫn HS \underline{sử dụng ứng dụng máy tính cầm tay trên điện thoại} để kiểm tra kết quả.
+
+\textbf{Bước 3: Báo cáo, thảo luận}}\textbf{
+
+- GV mời đại diện các nhóm trình bày kết quả \textbf{HĐ1}, \textbf{HĐ2}, \textbf{HĐ3}.
+
+- GV mời HS lên bảng trình bày lời giải các \textbf{Ví dụ} và \textbf{Luyện tập}.
+
+- Các HS khác nhận xét, bổ sung và đối chiếu kết quả của mình.
+
+\textbf{Bước 4: Kết luận, nhận định}}\textbf{
+
+- GV chốt lại định nghĩa, các tính chất cơ bản và công thức đổi cơ số của lôgarit.
+
+- GV nhấn mạnh các lỗi thường gặp và lưu ý HS về điều kiện xác định của lôgarit.
+
+\textbf{DỰ KIẾN SẢN PHẨM:}
+
+\textbf{1. Khái niệm lôgarit}
+
+\textbf{HĐ1:}
+
+a) \includegraphics[height=1.36em]{t11hk2-357.png}
+
+b) \includegraphics[height=2.67em]{t11hk2-358.png}
+
+c) \includegraphics[height=2.67em]{t11hk2-359.png}
+
+\includegraphics[width=7.4cm]{t11hk2-360.jpg}
+
+\textbf{Định nghĩa:}
+
+Cho \includegraphics[height=0.93em]{t11hk2-9.png} là một số thực dương khác 1 và \includegraphics[height=1.09em]{t11hk2-321.png} là một số thực dương. Số thực \includegraphics[height=0.98em]{t11hk2-177.png} để \includegraphics[height=1.36em]{t11hk2-361.png} được gọi là lôgarit cơ số \includegraphics[height=0.93em]{t11hk2-9.png} của \includegraphics[height=1.09em]{t11hk2-321.png} và kí hiệu là \includegraphics[height=1.63em]{t11hk2-362.png}.
+
+\includegraphics[height=1.69em]{t11hk2-363.png}.
+
+\textbf{Chú ý:}
+
+- Không có lôgarit của số âm và số 0.
+
+- Cơ số của lôgarit phải dương và khác 1.
+
+\textbf{Tính chất:}
+
+Với \includegraphics[height=1.25em]{t11hk2-348.png}, \includegraphics[height=1.25em]{t11hk2-364.png} và \includegraphics[height=0.98em]{t11hk2-177.png} là số thực tùy ý, ta có:
+
+\includegraphics[height=1.63em]{t11hk2-365.png}; \includegraphics[height=1.63em]{t11hk2-366.png};
+
+\includegraphics[height=1.36em]{t11hk2-367.png}; \includegraphics[height=1.69em]{t11hk2-368.png}.
+
+\textbf{Ví dụ 1 (SGK – tr.10):}
+
+a) \includegraphics[height=2.67em]{t11hk2-369.png}.
+
+b) \includegraphics[height=1.63em]{t11hk2-326.png}. (Giá trị này không tính được chính xác bằng tay, cần máy tính hoặc để nguyên).
+
+\textbf{Luyện tập 1 (SGK – tr.11):}
+
+a) \includegraphics[height=2.67em]{t11hk2-370.png}.
+
+b) \includegraphics[height=1.69em]{t11hk2-371.png}.
+
+\textbf{2. Tính chất của lôgarit}
+
+\textbf{a) Quy tắc tính lôgarit}
+
+\textbf{HĐ2:}
+
+a) \includegraphics[height=1.69em]{t11hk2-372.png}.
+
+\includegraphics[height=1.69em]{t11hk2-373.png}.
+
+Do đó \includegraphics[height=1.63em]{t11hk2-374.png}.
+
+b) \includegraphics[height=3.32em]{t11hk2-375.png}.
+
+\includegraphics[height=1.69em]{t11hk2-376.png}.
+
+Do đó \includegraphics[height=2.94em]{t11hk2-377.png}.
+
+\includegraphics[width=7.2cm]{t11hk2-378.jpg}
+
+\textbf{Kết luận:}
+
+Giả sử \includegraphics[height=0.93em]{t11hk2-9.png} là số thực dương khác 1, \includegraphics[height=1.09em]{t11hk2-321.png} và \includegraphics[height=1.25em]{t11hk2-379.png} là các số thực dương, \includegraphics[height=0.98em]{t11hk2-154.png} là số thực tùy ý. Khi đó:
+
+\includegraphics[height=1.63em]{t11hk2-380.png};
+
+\includegraphics[height=2.94em]{t11hk2-381.png};
+
+\includegraphics[height=1.69em]{t11hk2-382.png}.
+
+\textbf{Ví dụ 2 (SGK - tr.11):}
+
+a) \includegraphics[height=8.00em]{t11hk2-383.png}.
+
+b) \includegraphics[height=8.00em]{t11hk2-384.png}.
+
+\textbf{Luyện tập 2 (SGK - tr.11):}
+
+\includegraphics[height=1.69em]{t11hk2-385.png}
+
+\includegraphics[height=1.69em]{t11hk2-386.png}
+
+\includegraphics[height=1.63em]{t11hk2-387.png}
+
+\includegraphics[height=3.16em]{t11hk2-388.png}
+
+\includegraphics[height=1.63em]{t11hk2-389.png}.
+
+\textbf{b) Đổi cơ số của lôgarit}
+
+\textbf{HĐ3:}
+
+a) Đặt \includegraphics[height=1.63em]{t11hk2-390.png}. Theo định nghĩa lôgarit, ta có \includegraphics[height=1.36em]{t11hk2-391.png}.
+
+b) Lấy lôgarit cơ số \includegraphics[height=0.93em]{t11hk2-9.png} cả hai vế của \includegraphics[height=1.36em]{t11hk2-391.png}, ta được:
+
+\includegraphics[height=1.69em]{t11hk2-392.png}
+
+\includegraphics[height=1.63em]{t11hk2-393.png}
+
+\includegraphics[height=2.94em]{t11hk2-394.png}.
+
+Do đó, \includegraphics[height=2.94em]{t11hk2-395.png}.
+
+\textbf{Kết luận:}
+
+Với các cơ số lôgarit \includegraphics[height=0.93em]{t11hk2-9.png} và \includegraphics[height=1.25em]{t11hk2-66.png} bất kì (\includegraphics[height=1.25em]{t11hk2-348.png}, \includegraphics[height=1.25em]{t11hk2-349.png}) và \includegraphics[height=1.09em]{t11hk2-321.png} là số thực dương tuỳ ý, ta luôn có:
+
+\includegraphics[height=2.94em]{t11hk2-396.png}.
+
+\textbf{Ví dụ 3 (SGK - tr.12):}
+
+Ta có: \includegraphics[height=3.16em]{t11hk2-397.png}.
+
+\textbf{Ví dụ 4 (SGK - tr.12):}
+
+a) Theo công thức đổi cơ số, ta có: \includegraphics[height=2.94em]{t11hk2-398.png}.
+
+b) Theo công thức đổi cơ số, ta có: \includegraphics[height=8.00em]{t11hk2-399.png}.
+
+\textbf{Luyện tập 3 (SGK - tr.12):}
+
+\includegraphics[height=2.67em]{t11hk2-400.png}.
+
+\textbf{NĂNG LỰC SỐ:}
+
+- \textbf{5.3.NC1a:} Học sinh sử dụng GeoGebra để trực quan hóa hàm số mũ và tìm \includegraphics[height=0.93em]{t11hk2-63.png}.
+
+- \textbf{5.3.NC1a:} Học sinh sử dụng ứng dụng máy tính cầm tay để kiểm tra kết quả.
+
+- \textbf{2.4.NC1a:} Học sinh cộng tác trên Google Sheets/Jamboard để ghi nhận và so sánh kết quả.
+
+- \textbf{2.4.NC1a:} Học sinh cộng tác trên Google Docs để xây dựng công thức đổi cơ số.
+
+\par\noindent\rule{\linewidth}{0.4pt}
+
+\paragraph{\textbf{Hoạt động 2.2: Tìm hiểu về lôgarit thập phân và lôgarit tự nhiên}}
+
+a. Mục tiêu:
+
+- Nhận biết và phân biệt lôgarit thập phân (\textbackslash{}log M) và lôgarit tự nhiên (\textbackslash{}ln M).
+
+- Hiểu được khái niệm số e và công thức lãi kép liên tục.
+
+- Vận dụng máy tính cầm tay để tính giá trị lôgarit thập phân và lôgarit tự nhiên.
+
+- Giải quyết các bài toán thực tế liên quan đến độ pH, lãi kép liên tục bằng lôgarit.
+
+b. Nội dung:
+
+- Học sinh tìm hiểu các khái niệm mới, thực hiện các ví dụ và vận dụng trong SGK, đặc biệt là các bài toán thực tế.
+
+c. Sản phẩm:
+
+- Học sinh nắm vững định nghĩa, kí hiệu lôgarit thập phân và tự nhiên, hiểu công thức lãi kép liên tục, hoàn thành các bài tập ví dụ và vận dụng.
+
+d. Tổ chức thực hiện:
+
+\textbf{HOẠT ĐỘNG CỦA GV VÀ HS:}
+
+\textbf{Bước 1: Chuyển giao nhiệm vụ}}\textbf{
+
+- GV giới thiệu về lôgarit thập phân: \textit{"Lôgarit cơ số 10 của một số dương} \includegraphics[height=1.09em]{t11hk2-321.png} \textit{gọi là lôgarit thập phân của} \includegraphics[height=1.09em]{t11hk2-323.png}\textit{, kí hiệu là} \includegraphics[height=1.36em]{t11hk2-401.png} \textit{hoặc} \includegraphics[height=1.36em]{t11hk2-402.png} \textit{(đọc là lốc của} \includegraphics[height=1.09em]{t11hk2-323.png}\textit{)."}
+
+- GV yêu cầu HS đọc và tìm hiểu \textbf{Ví dụ 5} (SGK - tr.12) về độ pH: \textit{"Độ pH của một dung dịch hoá học được tính theo công thức:} \includegraphics[height=1.63em]{t11hk2-403.png}\textit{..."}
+
+- GV giới thiệu khái niệm lãi kép liên tục và số \includegraphics[height=0.98em]{t11hk2-404.png} thông qua bài toán lãi kép: \textit{"Nếu kì tính lãi được chia càng ngày càng nhỏ... thì dẫn đến việc tính giới hạn của dãy số} \includegraphics[height=1.63em]{t11hk2-405.png} \textit{khi} \includegraphics[height=1.03em]{t11hk2-406.png}\textit{."}
+
+- GV giới thiệu định nghĩa lôgarit tự nhiên: \textit{"Lôgarit cơ số} \includegraphics[height=0.98em]{t11hk2-404.png} \textit{của một số dương} \includegraphics[height=1.09em]{t11hk2-323.png} \textit{gọi là lôgarit tự nhiên của} \includegraphics[height=1.09em]{t11hk2-323.png}\textit{, kí hiệu là} \includegraphics[height=1.09em]{t11hk2-407.png} \textit{(đọc là lôgarit Nêpe của} \includegraphics[height=1.09em]{t11hk2-323.png}\textit{)."}
+
+- GV yêu cầu HS đọc và tìm hiểu \textbf{Ví dụ 6} (SGK - tr.13) về thời gian tăng gấp đôi khoản đầu tư: \textit{"Biết thời gian cần thiết (tính theo năm) để tăng gấp đôi số tiền đầu tư theo thể thức lãi kép liên tục với lãi suất không đổi} \includegraphics[height=0.90em]{t11hk2-134.png} \textit{mỗi năm được cho bởi công thức sau:} \includegraphics[height=2.67em]{t11hk2-408.png}\textit{."}
+
+- GV hướng dẫn HS cách \underline{sử dụng máy tính cầm tay} để tính lôgarit thập phân và tự nhiên.
+
+- GV yêu cầu HS đọc \textbf{Ví dụ 7} (SGK - tr.14) để giải bài toán mở đầu.
+
+- GV yêu cầu HS thảo luận nhóm để giải bài tập \textbf{Vận dụng} (SGK - tr.14): \textit{"Cô Hương gửi tiết kiệm 100 triệu đồng với lãi suất 6\% một năm. a) Tính số tiền cô Hương thu được (cả vốn lẫn lãi) sau 1 năm, nếu lãi suất được tính theo một trong các thể thức sau: Lãi kép kì hạn 12 tháng; Lãi kép kì hạn 1 tháng; Lãi kép liên tục. b) Tính thời gian cần thiết để cô Hương thu được số tiền (cả vốn lẫn lãi) là 150 triệu đồng nếu gửi theo thể thức lãi kép liên tục (làm tròn kết quả đến chữ số thập phân thứ nhất)."}
+
+\textbf{Bước 2: Thực hiện nhiệm vụ}}\textbf{
+
+- HS đọc \textbf{Ví dụ 5}. GV hướng dẫn HS \underline{sử dụng ứng dụng máy tính cầm tay} để kiểm tra các phép tính pH.
+
+- HS đọc và hiểu các khái niệm về số \includegraphics[height=0.98em]{t11hk2-409.png} và lãi kép liên tục.
+
+- HS đọc \textbf{Ví dụ 6}. GV hướng dẫn HS \underline{sử dụng ứng dụng máy tính cầm tay} để tính thời gian \includegraphics[height=1.03em]{t11hk2-286.png}.
+
+- HS \underline{thực hành bấm máy tính} để tính \includegraphics[height=1.36em]{t11hk2-410.png}, \includegraphics[height=1.36em]{t11hk2-411.png}, \includegraphics[height=1.63em]{t11hk2-412.png} theo hướng dẫn trong SGK.
+
+- HS đọc \textbf{Ví dụ 7}.
+
+- HS thảo luận nhóm để giải bài \textbf{Vận dụng}. GV hướng dẫn các nhóm \underline{sử dụng Google Sheets} để lập bảng tính và so sánh kết quả của các hình thức lãi kép khác nhau.
+
+\textbf{Bước 3: Báo cáo, thảo luận}}\textbf{
+
+- GV mời đại diện các nhóm trình bày kết quả bài \textbf{Vận dụng}, đặc biệt là bảng so sánh lãi suất trên \underline{Google Sheets}.
+
+- GV mời HS chia sẻ cách \underline{sử dụng máy tính cầm tay} để tính các giá trị lôgarit.
+
+\textbf{Bước 4: Kết luận, nhận định}}\textbf{
+
+- GV tổng kết các khái niệm lôgarit thập phân, lôgarit tự nhiên, số \includegraphics[height=0.98em]{t11hk2-409.png} và công thức lãi kép liên tục.
+
+- GV nhấn mạnh tầm quan trọng của việc \underline{sử dụng máy tính cầm tay} và các công cụ số để giải quyết các bài toán thực tế.
+
+\textbf{DỰ KIẾN SẢN PHẨM:}
+
+\textbf{3. Lôgarit thập phân và lôgarit tự nhiên}
+
+\textbf{a) Lôgarit thập phân}
+
+Lôgarit cơ số 10 của một số dương \includegraphics[height=1.09em]{t11hk2-321.png} gọi là lôgarit thập phân của \includegraphics[height=1.09em]{t11hk2-321.png}, kí hiệu là \includegraphics[height=1.36em]{t11hk2-413.png} hoặc \includegraphics[height=1.36em]{t11hk2-402.png}.
+
+\textbf{Ví dụ 5 (SGK - tr.12):}
+
+a) Khi \includegraphics[height=1.63em]{t11hk2-414.png}, ta có: \includegraphics[height=1.63em]{t11hk2-415.png}.
+
+b) Nồng độ ion hydrogen trong dung dịch có độ pH = 7,4 là \includegraphics[height=1.63em]{t11hk2-416.png}.
+
+\textbf{b) Số} \includegraphics[height=0.98em]{t11hk2-409.png} \textbf{và lôgarit tự nhiên}
+
+\textit{\textbf{Bài toán lãi kép liên tục và số}} \includegraphics[height=0.98em]{t11hk2-404.png}
+
+- Giới hạn: \includegraphics[height=3.21em]{t11hk2-417.png}.
+
+- Với số vốn ban đầu là \includegraphics[height=1.09em]{t11hk2-288.png}, theo thể thức lãi kép liên tục, lãi suất hằng năm không đổi là \includegraphics[height=0.90em]{t11hk2-134.png} thì sau \includegraphics[height=1.03em]{t11hk2-286.png} năm, số tiền thu được cả vốn lẫn lãi sẽ là \includegraphics[height=1.42em]{t11hk2-418.png}.
+
+\textit{\textbf{Lôgarit tự nhiên}}
+
+Lôgarit cơ số \includegraphics[height=0.98em]{t11hk2-404.png} của một số dương \includegraphics[height=1.09em]{t11hk2-321.png} gọi là lôgarit tự nhiên của \includegraphics[height=1.09em]{t11hk2-321.png}, kí hiệu là \includegraphics[height=1.09em]{t11hk2-407.png}.
+
+\textbf{Ví dụ 6 (SGK - tr.13):}
+
+Ta có: \includegraphics[height=1.36em]{t11hk2-419.png}. Thời gian cần thiết để tăng gấp đôi khoản đầu tư là \includegraphics[height=2.89em]{t11hk2-420.png} (năm).
+
+\textbf{c) Tính lôgarit bằng máy tính cầm tay}
+
+\textbf{Ví dụ 7 (SGK - tr.14):}
+
+Giải bài toán mở đầu: \includegraphics[height=1.63em]{t11hk2-421.png}.
+
+\includegraphics[height=1.69em]{t11hk2-422.png}.
+
+Vì \includegraphics[height=0.98em]{t11hk2-36.png} phải là số nguyên (kì hạn 12 tháng), chọn \includegraphics[height=1.25em]{t11hk2-423.png}.
+
+Vậy sau ít nhất 7 năm thì bác An nhận được số tiền ít nhất là 150 triệu đồng.
+
+\textbf{Vận dụng (SGK - tr.14):}
+
+\includegraphics[width=8.5cm]{t11hk2-424.jpg}
+
+a) Số tiền cô Hương thu được sau 1 năm:
+
+- Lãi kép kì hạn 12 tháng:
+
+\includegraphics[height=3.21em]{t11hk2-425.png} (triệu đồng).
+
+- Lãi kép kì hạn 1 tháng:
+
+\includegraphics[height=3.21em]{t11hk2-426.png} (triệu đồng).
+
+- Lãi kép liên tục: \includegraphics[height=1.63em]{t11hk2-427.png} (triệu đồng).
+
+b) Thời gian cần thiết để cô Hương thu được 150 triệu đồng theo thể thức lãi kép liên tục:
+
+\includegraphics[height=7.90em]{t11hk2-428.png}
+
+Làm tròn đến chữ số thập phân thứ nhất, \includegraphics[height=1.36em]{t11hk2-429.png} năm.
+
+\textbf{NĂNG LỰC SỐ:}
+
+- \textbf{5.3.NC1a:} Học sinh sử dụng ứng dụng máy tính cầm tay để tính toán pH và kiểm tra kết quả.
+
+- \textbf{5.3.NC1a:} Học sinh sử dụng ứng dụng máy tính cầm tay để tính thời gian \includegraphics[height=1.03em]{t11hk2-286.png}.
+
+- \textbf{3.1.NC1a:} Học sinh sử dụng Google Sheets để lập bảng tính và so sánh các hình thức lãi kép, tạo biểu đồ trực quan.
+
+\par\noindent\rule{\linewidth}{0.4pt}
+
+\subsubsection{\textbf{HOẠT ĐỘNG 3: LUYỆN TẬP}}
+
+a. Mục tiêu:
+
+- Củng cố kiến thức về định nghĩa, các tính chất của lôgarit, lôgarit thập phân và tự nhiên thông qua việc giải các bài tập.
+
+b. Nội dung:
+
+- Học sinh làm các bài tập trắc nghiệm và bài tập trong SGK để luyện tập và khắc sâu kiến thức.
+
+c. Sản phẩm:
+
+- Học sinh hoàn thành các câu hỏi trắc nghiệm và bài tập SGK, đưa ra lời giải chính xác.
+
+d. Tổ chức thực hiện:
+
+\textbf{HOẠT ĐỘNG CỦA GV VÀ HS:}
+
+\textbf{Bước 1: Chuyển giao nhiệm vụ}}\textbf{
+
+- GV tổ chức trò chơi trắc nghiệm trên Wayground để củng cố kiến thức.
+
+- GV cung cấp mã QR hoặc đường link để HS tham gia.
+
+- \textbf{Câu 1:} \textit{Cho} \includegraphics[height=1.36em]{t11hk2-430.png}\textit{,} \includegraphics[height=1.25em]{t11hk2-431.png}\textit{. Khẳng định nào sau đây là đúng?}
+
+A. \includegraphics[height=1.69em]{t11hk2-432.png}
+
+B. \includegraphics[height=1.69em]{t11hk2-433.png}
+
+C. \includegraphics[height=1.69em]{t11hk2-434.png}
+
+D. \includegraphics[height=2.94em]{t11hk2-435.png}
+
+- \textbf{Câu 2:} \textit{Giá trị của biểu thức} \includegraphics[height=1.63em]{t11hk2-436.png} \textit{là:}
+
+A. 3
+
+B. 4
+
+C. 5
+
+D. 6
+
+- \textbf{Câu 3:} \textit{Cho} \includegraphics[height=1.63em]{t11hk2-437.png}\textit{. Giá trị của} \includegraphics[height=0.93em]{t11hk2-30.png} \textit{là:}
+
+A. 10
+
+B. 25
+
+C. 32
+
+D. 1/32
+
+- \textbf{Câu 4:} \textit{Rút gọn biểu thức} \includegraphics[height=1.63em]{t11hk2-438.png} \textit{ta được:}
+
+A. 2
+
+B. 3
+
+C. 4
+
+D. 5
+
+- \textbf{Câu 5:} \textit{Nếu} \includegraphics[height=1.63em]{t11hk2-439.png} \textit{thì} \includegraphics[height=1.80em]{t11hk2-440.png} \textit{bằng:}
+
+A. 6
+
+B. 12
+
+C. 9
+
+D. 1.5
+
+- GV yêu cầu HS hoạt động thực hiện \textbf{Bài 6.9 – 6.12} (SGK - tr.14, 15).
+
+\textbf{Bước 2: Thực hiện nhiệm vụ}}\textbf{
+
+- HS \underline{sử dụng thiết bị cá nhân để truy cập Wayground}, nhập tên và làm bài trong thời gian quy định.
+
+- HS làm việc cá nhân hoặc nhóm nhỏ để giải các bài tập SGK.
+
+\textbf{Bước 3: Báo cáo, thảo luận}}\textbf{
+
+- GV trình chiếu bảng xếp hạng và kết quả tổng hợp từ Wayground.
+
+- GV chữa các câu hỏi trắc nghiệm mà nhiều HS làm sai, dựa trên báo cáo thống kê của Wayground.
+
+- GV mời HS lên bảng trình bày lời giải các bài tập SGK. Các HS khác theo dõi, nhận xét và bổ sung.
+
+\textbf{Bước 4: Kết luận, nhận định}}\textbf{
+
+- GV chữa bài, chốt đáp án, tuyên dương các HS có hoạt động tốt và chính xác.
+
+- GV tổng kết các kiến thức trọng tâm cần ghi nhớ.
+
+\textbf{DỰ KIẾN SẢN PHẨM:}
+
+\textbf{Nhiệm vụ 1: Trả lời câu hỏi trắc nghiệm}
+
+- \textbf{Câu 1:} A. \includegraphics[height=1.69em]{t11hk2-441.png}
+
+- \textbf{Câu 2:} C. 5
+
+- \textbf{Câu 3:} C. 32
+
+- \textbf{Câu 4:} B. 3
+
+- \textbf{Câu 5:} A. 6
+
+\textbf{Nhiệm vụ 2: Hoàn thành bài tập trong SGK tr.14, 15}
+
+\textbf{Bài 6.9.} Tính:
+
+a) \includegraphics[height=1.69em]{t11hk2-442.png}.
+
+b) \includegraphics[height=1.63em]{t11hk2-443.png}.
+
+c) \includegraphics[height=2.94em]{t11hk2-444.png}.
+
+d) \includegraphics[height=2.94em]{t11hk2-445.png}.
+
+\textbf{Bài 6.10.} Viết mỗi biểu thức sau thành lôgarit của một biểu thức:
+
+a) \includegraphics[height=2.67em]{t11hk2-446.png}
+
+\includegraphics[height=2.67em]{t11hk2-447.png}
+
+\includegraphics[height=2.67em]{t11hk2-448.png}
+
+\includegraphics[height=2.94em]{t11hk2-449.png}
+
+b) \includegraphics[height=1.80em]{t11hk2-450.png}
+
+\includegraphics[height=1.80em]{t11hk2-451.png}
+
+\includegraphics[height=1.69em]{t11hk2-452.png}
+
+\includegraphics[height=1.69em]{t11hk2-453.png}
+
+\includegraphics[height=3.32em]{t11hk2-454.png}.
+
+\textbf{Bài 6.11.} Rút gọn các biểu thức sau:
+
+a) \includegraphics[height=2.67em]{t11hk2-455.png}
+
+\includegraphics[height=1.69em]{t11hk2-456.png}
+
+\includegraphics[height=1.63em]{t11hk2-457.png}.
+
+b) \includegraphics[height=1.80em]{t11hk2-458.png}
+
+\includegraphics[height=2.67em]{t11hk2-459.png}
+
+\includegraphics[height=1.63em]{t11hk2-460.png}.
+
+\textbf{Bài 6.12.} Tính giá trị của các biểu thức sau:
+
+a) \includegraphics[height=1.63em]{t11hk2-461.png}
+
+\includegraphics[height=2.67em]{t11hk2-462.png}
+
+\includegraphics[height=2.67em]{t11hk2-463.png}.
+
+b) \includegraphics[height=1.69em]{t11hk2-464.png}
+
+\includegraphics[height=1.69em]{t11hk2-465.png}.
+
+\textbf{NĂNG LỰC SỐ:}
+
+- \textbf{2.1.NC1a:} Học sinh tham gia trò chơi trắc nghiệm trên Wayground để củng cố kiến thức.
+
+- \textbf{1.2.NC1a:} Học sinh phân tích báo cáo kết quả từ Wayground để nhận diện lỗi sai và cải thiện.
+
+\par\noindent\rule{\linewidth}{0.4pt}
+
+\subsubsection{\textbf{HOẠT ĐỘNG 4: VẬN DỤNG}}
+
+a. Mục tiêu:
+
+- Vận dụng kiến thức lôgarit vào giải quyết các bài toán thực tế và phát triển năng lực sáng tạo nội dung số.
+
+b. Nội dung:
+
+- Học sinh giải các bài tập vận dụng trong SGK và thực hiện nhiệm vụ sáng tạo infographic về các nhà toán học liên quan đến lôgarit.
+
+c. Sản phẩm:
+
+- Học sinh hoàn thành lời giải các bài tập 6.13, 6.14 và tạo ra infographic về nhà toán học, chia sẻ trên Padlet.
+
+d. Tổ chức thực hiện:
+
+\textbf{HOẠT ĐỘNG CỦA GV VÀ HS:}
+
+\textbf{Bước 1: Chuyển giao nhiệm vụ}}\textbf{
+
+- GV yêu cầu HS hoạt động hoàn thành \textbf{Bài 6.13} (SGK - tr.15): \textit{"Biết rằng khi độ cao tăng lên, áp suất không khí sẽ giảm và công thức tính áp suất dựa trên độ cao là} \includegraphics[height=1.36em]{t11hk2-466.png}\textit{, trong đó} \includegraphics[height=0.93em]{t11hk2-7.png} \textit{là độ cao so với mực nước biển (tính bằng mét) và} \includegraphics[height=1.09em]{t11hk2-467.png} \textit{là áp suất không khí (tính bằng pascal). Tính áp suất không khí ở đỉnh Everest có độ cao 8850 m so với mực nước biển."}
+
+- GV yêu cầu HS hoạt động hoàn thành \textbf{Bài 6.14} (SGK - tr.15): \textit{"Mức cường độ âm} \includegraphics[height=1.09em]{t11hk2-468.png} \textit{đo bằng decibel (dB) của âm thanh có cường độ} \includegraphics[height=1.09em]{t11hk2-469.png} \textit{(đo bằng oát trên mét vuông, kí hiệu là W/m}\includegraphics[height=1.36em]{t11hk2-470.png}\textit{) được định nghĩa như sau:} \includegraphics[height=2.94em]{t11hk2-471.png}\textit{, trong đó} \includegraphics[height=1.69em]{t11hk2-472.png} \textit{W/m}\includegraphics[height=1.36em]{t11hk2-473.png} \textit{là cường độ âm thanh nhỏ nhất mà tai người có thể phát hiện được (gọi là ngưỡng nghe). Xác định mức cường độ âm của mỗi âm sau: a) Cuộc trò chuyện bình thường có cường độ} \includegraphics[height=1.36em]{t11hk2-474.png} \textit{W/m}\includegraphics[height=1.36em]{t11hk2-473.png}\textit{; b) Giao thông thành phố đông đúc có cường độ} \includegraphics[height=1.36em]{t11hk2-475.png} \textit{W/m}\includegraphics[height=1.36em]{t11hk2-470.png}\textit{."}
+
+- GV giới thiệu phần \textbf{Em có biết?} (SGK - tr.15) về lịch sử lôgarit và các nhà toán học.
+
+- GV giao nhiệm vụ: \textit{"\underline{Tìm kiếm thông tin trên internet} về một trong các nhà toán học (Napier, Oresme, Chuquet, Briggs) đã đóng góp vào sự phát triển của lôgarit. Sau đó, \underline{sử dụng Canva để thiết kế một infographic} ngắn gọn tóm tắt tiểu sử và đóng góp của họ. Cuối cùng, \underline{đăng sản phẩm lên Padlet của lớp} để chia sẻ và nhận xét từ bạn bè."}
+
+\textbf{Bước 2: Thực hiện nhiệm vụ}}\textbf{
+
+- HS suy nghĩ, trao đổi, thảo luận để giải \textbf{Bài 6.13} và \textbf{6.14}. GV hướng dẫn HS \underline{sử dụng ứng dụng máy tính cầm tay} để tính toán.
+
+- Đối với nhiệm vụ "Em có biết":
+
++ HS \underline{sử dụng công cụ tìm kiếm (Google Search)} để thu thập thông tin về nhà toán học được chọn.
+
++ HS \underline{truy cập Canva} và \underline{sử dụng các công cụ thiết kế} để tạo infographic.
+
++ HS \underline{đăng tải infographic lên Padlet} của lớp.
+
+\textbf{Bước 3: Báo cáo, thảo luận}}\textbf{
+
+- GV mời đại diện HS trình bày lời giải \textbf{Bài 6.13} và \textbf{6.14}.
+
+- GV trình chiếu các infographic của HS trên Padlet. HS khác \underline{đọc, nhận xét và đặt câu hỏi} về sản phẩm của bạn.
+
+\textbf{Bước 4: Kết luận, nhận định}}\textbf{
+
+- GV nhận xét, đánh giá các lời giải bài tập và các sản phẩm infographic của HS.
+
+- GV tổng kết về ứng dụng của lôgarit trong thực tiễn và tầm quan trọng của các nhà toán học.
+
+\textbf{DỰ KIẾN SẢN PHẨM:}
+
+\textbf{Bài 6.13 (SGK - tr.15):}
+
+Ta có: \includegraphics[height=1.36em]{t11hk2-476.png}.
+
+Thay \includegraphics[height=1.25em]{t11hk2-477.png} (độ cao đỉnh Everest), ta được:
+
+\includegraphics[height=1.36em]{t11hk2-478.png}
+
+\includegraphics[height=2.67em]{t11hk2-479.png}
+
+\includegraphics[height=1.36em]{t11hk2-480.png}
+
+\includegraphics[height=1.63em]{t11hk2-481.png} (Pa).
+
+Vậy áp suất không khí ở đỉnh Everest là khoảng 26854,9 Pa.
+
+\textbf{Bài 6.14 (SGK - tr.15):}
+
+a) Mức cường độ âm của cuộc trò chuyện bình thường có cường độ \includegraphics[height=1.36em]{t11hk2-482.png} W/m\includegraphics[height=1.36em]{t11hk2-473.png} là:
+
+\includegraphics[height=2.89em]{t11hk2-483.png} (dB).
+
+b) Mức cường độ âm của giao thông thành phố đông đúc có cường độ \includegraphics[height=1.36em]{t11hk2-484.png} W/m\includegraphics[height=1.36em]{t11hk2-470.png} là:
+
+\includegraphics[height=2.89em]{t11hk2-485.png} (dB).
+
+\textbf{Nhiệm vụ "Em có biết":}
+
+- Infographic về một nhà toán học (ví dụ: John Napier) bao gồm: tiểu sử, đóng góp cho lôgarit.
+
+- Sản phẩm được \underline{đăng tải trên Padlet} của lớp.
+
+\includegraphics[width=7.4cm]{t11hk2-486.jpg}
+
+\textbf{NĂNG LỰC SỐ:}
+
+- \textbf{5.3.NC1a:} Học sinh sử dụng ứng dụng máy tính cầm tay để tính toán các giá trị lôgarit trong bài toán thực tế.
+
+- \textbf{1.1.NC1a:} Học sinh tìm kiếm thông tin trên internet về các nhà toán học.
+
+- \textbf{3.1.NC1a:} Học sinh sử dụng Canva để thiết kế infographic.
+
+- \textbf{2.4.NC1a:} Học sinh đăng tải sản phẩm lên Padlet và tương tác với sản phẩm của bạn.
+
+\par\noindent\rule{\linewidth}{0.4pt}
+
+\subsection{IV. HƯỚNG DẪN VỀ NHÀ}
+
+- Ghi nhớ kiến thức trọng tâm về định nghĩa, tính chất, lôgarit thập phân và tự nhiên.
+
+- Hoàn thành các bài tập còn lại trong Sách bài tập.
+
+- Chuẩn bị bài mới \textit{Bài 20. Hàm số mũ và hàm số lôgarit.}
