@@ -12,6 +12,24 @@
   const ZALO = "https://zalo.me/0946111107";
   const bump = k => { let n = 0; try { n = (+localStorage.getItem(k) || 0) + 1; localStorage.setItem(k, n); } catch {} return n; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // mèo nhỏ (biểu tượng trợ lý) và hoa nở khi trả lời
+  const CAT = `<svg viewBox="0 0 64 64" class="cat" aria-hidden="true"><path d="M10 26 8 6l16 11a26 26 0 0 1 16 0L56 6l-2 20a24 22 0 1 1-44 0z" fill="#f6b26b" stroke="#7a4a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 12l1 10 7-5zM51 12l-1 10-7-5z" fill="#f9d3dc"/><g class="eyes"><ellipse cx="24" cy="34" rx="3.2" ry="4.2" fill="#2b2b2b"/><ellipse cx="40" cy="34" rx="3.2" ry="4.2" fill="#2b2b2b"/><circle cx="25" cy="32.5" r="1.1" fill="#fff"/><circle cx="41" cy="32.5" r="1.1" fill="#fff"/></g><path d="M30 41h4l-2 2.4z" fill="#e8738a"/><path d="M32 43.4q-2 3.6-6 2.4M32 43.4q2 3.6 6 2.4" fill="none" stroke="#7a4a1d" stroke-width="1.8" stroke-linecap="round"/><path d="M8 38l10 1M8 44l10-2M56 38l-10 1M56 44l-10-2" stroke="#7a4a1d" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="18" cy="42" rx="3.4" ry="2" fill="#f4a3b4" opacity=".7"/><ellipse cx="46" cy="42" rx="3.4" ry="2" fill="#f4a3b4" opacity=".7"/></svg>`;
+  const PETAL = ["#f9a8d4", "#fda4af", "#fcd34d", "#c4b5fd", "#93c5fd", "#86efac"];
+  const flower = c => `<svg viewBox="-12 -12 24 24" aria-hidden="true">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="3.6" ry="6.4" cy="-5.4" fill="${c}" transform="rotate(${a})"/>`).join("")}<circle r="3.3" fill="#fbbf24"/><circle r="1.6" fill="#f59e0b"/></svg>`;
+  const calm = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
+  function bloom(el, n = 1) {
+    if (!el || calm()) return;
+    const host = el.closest(".askLog"); if (!host) return;
+    const r = el.getBoundingClientRect(), h = host.getBoundingClientRect();
+    for (let k = 0; k < n; k++) {
+      const f = document.createElement("i"); f.className = "askFlower" + (n > 1 ? " burst" : "");
+      f.innerHTML = flower(PETAL[Math.floor(Math.random() * PETAL.length)]);
+      const x = n > 1 ? r.left - h.left + r.width * (0.1 + 0.8 * Math.random()) : r.right - h.left - 6, y = (n > 1 ? r.top + r.height * Math.random() : r.top) - h.top + host.scrollTop - 8;
+      f.style.left = x + "px"; f.style.top = y + "px"; f.style.setProperty("--d", (k * 70) + "ms"); f.style.setProperty("--s", (n > 1 ? 0.8 + Math.random() * 0.7 : 1).toFixed(2));
+      f.style.setProperty("--dx", (n > 1 ? (Math.random() * 60 - 30) : 0) + "px");
+      host.append(f); setTimeout(() => f.remove(), 2200 + k * 70);
+    }
+  }
   const clean = t => String(t || "").replace(/\\True\s*/g, "").replace(/\n{3,}/g, "\n\n").trim();
   let serverOK = null; // null: chưa thử
   async function server() {
@@ -177,7 +195,17 @@
 .qzEx{margin-top:6px;padding:6px 8px;border-radius:10px}.qzEx.ok{background:#dcfce7}.qzEx.ng{background:#fee2e2}
 .askMsg.promo{align-self:stretch;max-width:none;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fdba74;color:#7c2d12;font-size:13.5px}
 .askMsg.promo a{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;background:#0068ff;color:#fff;text-decoration:none;font-weight:600}
-.askLog{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.askLog{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px;position:relative}
+.askTop h3 .cat{width:30px;height:30px;vertical-align:-8px;margin-right:4px}
+.askTop h3 .cat .eyes{animation:catBlink 4s infinite;transform-origin:32px 34px}
+@keyframes catBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.askTyping .cat{width:22px;height:22px;margin-right:4px;animation:catBob .8s ease-in-out infinite}
+.askTyping{align-items:center}
+@keyframes catBob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.askFlower{position:absolute;width:22px;height:22px;pointer-events:none;z-index:3;transform:scale(0) rotate(-90deg);opacity:0;animation:askBloom 2s var(--d,0ms) ease-out forwards}
+.askFlower svg{width:100%;height:100%;display:block}
+@keyframes askBloom{0%{transform:translateX(0) scale(0) rotate(-120deg);opacity:0}25%{transform:translateX(calc(var(--dx)*.4)) scale(calc(var(--s)*1.15)) rotate(10deg);opacity:1}45%{transform:translateX(calc(var(--dx)*.6)) scale(var(--s)) rotate(0)}80%{opacity:1}100%{transform:translate(var(--dx),-26px) scale(calc(var(--s)*.9)) rotate(25deg);opacity:0}}
+.askFlower.burst{width:26px;height:26px}
 .askMsg{max-width:85%;padding:6px 11px;border-radius:14px;line-height:1.45;font-size:14px;overflow-wrap:anywhere}
 .askMsg.ai+.askMsg.ai{border-top-left-radius:4px}
 .askMsg p{margin:0}
@@ -204,7 +232,7 @@
     css();
     const sys = context(o), msgs = [];
     const wrap = document.createElement("div"); wrap.className = "askWrap";
-    wrap.innerHTML = `<div class="askBox"><div class="askTop"><h3>🤖 Trợ lý Thầy Minh · Câu ${esc(o.q.dno || o.q.no || "")}</h3>
+    wrap.innerHTML = `<div class="askBox"><div class="askTop"><h3>${CAT}Trợ lý Thầy Minh · Câu ${esc(o.q.dno || o.q.no || "")}</h3>
       <a class="btn sm" data-k="gem" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Chép câu hỏi kèm đề, mở Gemini (có trò chuyện bằng giọng nói trên app)">✨ Gemini</a>
       <button class="btn sm ghost" data-k="x">✕</button></div>
       <div class="askChips">${(o.reveal ? QUICK : HINT).map(([k, l]) => `<button data-q="${k}"${k === "sim" ? ' class="simB"' : ""}>${k === "sim" ? "🎯 " : ""}${esc(l)}</button>`).join("")}</div>
@@ -219,7 +247,8 @@
       const d = document.createElement("div"); d.className = "askMsg " + who; log.append(d);
       if (who === "ai") { const b = document.createElement("button"); b.className = "spk"; b.title = "Đọc"; b.textContent = "🔊"; b.onclick = () => speakText(text, b);
         const body = document.createElement("div"); d.append(b, body);
-        try { await o.render(body, String(text).replace(/\*\*([^*]+)\*\*/g, "\\textbf{$1}").replace(/\r?\n/g, "\n\n")); } catch { body.textContent = text; } }
+        try { await o.render(body, String(text).replace(/\*\*([^*]+)\*\*/g, "\\textbf{$1}").replace(/\r?\n/g, "\n\n")); } catch { body.textContent = text; }
+        bloom(d); }
       else d.textContent = text;
       log.scrollTop = log.scrollHeight; return d;
     };
@@ -281,7 +310,7 @@
       }
       if (/(ôn thêm|luyện thêm|bài (khác|tương tự|nữa|mới)|câu (khác|tương tự|nữa|mới)|cho em (thử|làm|bài|câu)|bài tập)/i.test(text)) { log.querySelectorAll(".askNext").forEach(x => x.remove()); return similar(text); }
       await add("me", text); log.querySelectorAll(".askNext").forEach(x => x.remove());
-      busy = true; const typing = () => { const t = document.createElement("div"); t.className = "askTyping"; t.innerHTML = "<i></i><i></i><i></i>"; log.append(t); log.scrollTop = log.scrollHeight; return t; };
+      busy = true; const typing = () => { const t = document.createElement("div"); t.className = "askTyping"; t.innerHTML = CAT + "<i></i><i></i><i></i>"; log.append(t); log.scrollTop = log.scrollHeight; return t; };
       let wait = typing();
       msgs.push({ role: "user", text });
       try {
@@ -338,7 +367,7 @@
         : t === "DS" ? '{"type":"DS","stem":"đề chung","items":["ý a","ý b","ý c","ý d"],"answer":[true,false,true,false],"explain":["giải thích a","b","c","d"]}'
         : '{"type":"TLN","stem":"đề","answer":"12,5","unit":"đơn vị","explain":"lời giải ngắn"}';
       const req = `NHIỆM VỤ: Soạn MỘT câu ${t === "TN" ? "trắc nghiệm 4 phương án (đúng 1)" : t === "DS" ? "đúng/sai có 4 ý" : "trả lời ngắn (đáp số là một số)"} ${want ? `theo yêu cầu của em: "${want}" (vẫn bám kiến thức của câu trên)` : "TƯƠNG TỰ câu trên"}: cùng mức độ, đổi số liệu/ngữ cảnh, KHÔNG trùng đề cũ, đáp án phải chính xác (tự kiểm tra lại phép tính). Công thức viết LaTeX trong $...$. Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác, theo mẫu: ${fmt}`;
-      let wait = document.createElement("div"); wait.className = "askTyping"; wait.innerHTML = "<i></i><i></i><i></i>"; log.append(wait); log.scrollTop = log.scrollHeight;
+      let wait = document.createElement("div"); wait.className = "askTyping"; wait.innerHTML = CAT + "<i></i><i></i><i></i>"; log.append(wait); log.scrollTop = log.scrollHeight;
       try {
         let d = null;
         for (let k = 0; k < 2 && !d; k++) d = parseQuiz(await ask(sys, [{ role: "user", text: req }], true), t); // lỗi thì tự thử lại 1 lần
@@ -351,7 +380,7 @@
       const card = document.createElement("div"); card.className = "askMsg ai askQuiz"; log.append(card);
       const st = document.createElement("div"); card.append(st); await o.render(st, "\\textbf{Bài tương tự:} " + d.stem);
       const L = "ABCD", done = ok => { const n = bump("lhm-ask-n"); if (n === 5 || (n > 5 && n % 10 === 0)) promo(n); return ok; };
-      const explain = async (txt, ok) => { const e = document.createElement("div"); e.className = "qzEx " + (ok ? "ok" : "ng"); card.append(e); await o.render(e, (ok ? "✅ Chính xác! " : "❌ Chưa đúng. ") + txt); log.scrollTop = log.scrollHeight; if (tts.checked) speakText((ok ? "Chính xác. " : "Chưa đúng. ") + txt); };
+      const explain = async (txt, ok) => { const e = document.createElement("div"); e.className = "qzEx " + (ok ? "ok" : "ng"); card.append(e); if (ok) setTimeout(() => bloom(card, 9), 50); await o.render(e, (ok ? "✅ Chính xác! " : "❌ Chưa đúng. ") + txt); log.scrollTop = log.scrollHeight; if (tts.checked) speakText((ok ? "Chính xác. " : "Chưa đúng. ") + txt); };
       if (d.type === "TN") {
         const box = document.createElement("div"); box.className = "qzOpts"; card.append(box);
         for (const [i, op] of (d.options || []).entries()) { const b = document.createElement("button"); b.type = "button"; box.append(b);
