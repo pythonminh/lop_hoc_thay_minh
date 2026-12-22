@@ -59,11 +59,11 @@
   function open(api) {
     A = api; css();
     let kind = "video";
-    if (A.gem) { // đường nhanh: 1 cú bấm = chép prompt + mở Gemini (giữ Shift khi bấm để xem/sửa prompt, đổi sang infographic)
+    if (A.gem) { // đường nhanh: 1 cú bấm = chép prompt + mở Gemini (giữ Shift khi bấm để bỏ qua bước xem prompt)
       const t = buildPrompt("video"), w = A.gem;
       (async () => { try { await navigator.clipboard.writeText(t); } catch { const x = document.createElement("textarea"); x.value = t; document.body.append(x); x.select(); document.execCommand("copy"); x.remove(); } })();
       try { w.location.href = "https://gemini.google.com/app"; } catch {}
-      A.toast && A.toast("✅ Đã chép prompt – dán (Ctrl+V) vào Gemini rồi gửi. Giữ Shift khi bấm 🎬 để đổi sang infographic.");
+      A.toast && A.toast("✅ Đã chép prompt – dán (Ctrl+V) vào Gemini rồi gửi.");
       return;
     }
     const box = document.createElement("div"); box.className = "vdWrap";
