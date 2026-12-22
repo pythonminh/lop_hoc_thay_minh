@@ -943,7 +943,8 @@
   }
 
   /* ---------- kế hoạch bài dạy: chia phần, mỗi phần có nút sửa + AI (ADMIN) ---------- */
-  const KH_HEAD = /^\\(section|subsection|subsubsection|paragraph)\*?\{/gm;
+  // mỗi tiêu đề, mỗi hộp hoạt động, mỗi nhãn "Hoạt động"/"TIẾT" là một phần riêng để AI xử lí nhanh
+  const KH_HEAD = /^(?:\\(?:section|subsection|subsubsection|paragraph)\*?\{|\\begin\{hoatdong\})/gm;
   function khSections(text) {
     const pos = [...text.matchAll(KH_HEAD)].map(m => m.index); const out = [];
     if (!pos.length || pos[0] > 0) out.push(text.slice(0, pos[0] ?? text.length));
@@ -1204,12 +1205,19 @@
     };
   }
 
+  // câu thiếu đề: phần đề (bỏ lệnh, hình) còn quá ít chữ
+  const isNoStem = q => (q.stem || "").replace(/\\[a-zA-Z]+\*?(\[[^\]]*\])?|[{}$%\s]|Câu\s*\d+[.:]?/g, "").length < 12;
   // ADMIN: hiện ngay đáp án + lời giải mọi câu, có nút sửa trực tiếp.
   function adminCard(card, q, doc, f) {
     const chk = card.querySelector(".check"); if (chk) chk.remove();
     const sb = card.querySelector(".sol"); if (sb) sb.remove();
     showSolution(card, q, f);
     const ed = card.querySelector(".qedit"); if (ed) ed.onclick = () => editCard(card, q, doc, f);
+    if (isNoStem(q) && ed && !card.querySelector(".noStemBtn")) {
+      const nb = document.createElement("button"); nb.type = "button"; nb.className = "btn sm primary noStemBtn"; nb.textContent = "📄 Thiếu đề – tạo đề bằng AI";
+      nb.onclick = async () => { await editCard(card, q, doc, f); card.querySelector('.qeditor [data-ai="taode"]')?.click(); };
+      ed.after(nb);
+    }
   }
   // sửa lỗi TikZ hay gặp: \mathrm/\mathbf… nằm ngoài $…$ trong nhãn node (TeX báo lỗi, hình không vẽ được)
   const fixTikz = v => v.replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, t => t.split("$").map((seg, i) => i % 2 ? seg : seg.replace(/\\(?:mathrm|mathbf|mathit)\s*\{([^{}]*)\}/g, "$1")).join("$"));
@@ -1217,8 +1225,9 @@
     if (card.querySelector(".qeditor")) return;
     await loadAdminJs();
     const src = doc.text.slice(q.span[0], q.span[1]);
+    const noStem = isNoStem(q);
     const box = document.createElement("div"); box.className = "qeditor";
-    box.innerHTML = `<div class="row wrap aiBar"><b class="sm">AI:</b><button type="button" class="btn sm" data-ai="dapan">✅ Tạo đáp án</button><button type="button" class="btn sm" data-ai="loigiai">📝 Tạo lời giải</button><button type="button" class="btn sm" data-ai="tuongtu">🔁 Câu tương tự</button><button type="button" class="btn sm" data-ai="doiso">🔢 Đổi số &amp; giải lại</button><button type="button" class="btn sm" data-a="img">🖼 Hình</button><button type="button" class="btn sm ghost" data-a="undo" hidden>↶ Hoàn tác</button><span class="sm aiSt"></span></div>
+    box.innerHTML = `<div class="row wrap aiBar"><b class="sm">AI:</b><button type="button" class="btn sm${noStem ? " primary" : ""}" data-ai="taode">📄 Tạo đề từ lời giải</button><button type="button" class="btn sm" data-ai="dapan">✅ Tạo đáp án</button><button type="button" class="btn sm" data-ai="loigiai">📝 Tạo lời giải</button><button type="button" class="btn sm" data-ai="tuongtu">🔁 Câu tương tự</button><button type="button" class="btn sm" data-ai="doiso">🔢 Đổi số &amp; giải lại</button><button type="button" class="btn sm" data-a="img">🖼 Hình</button><button type="button" class="btn sm ghost" data-a="undo" hidden>↶ Hoàn tác</button><span class="sm aiSt"></span></div>
       <div class="imgPanel" hidden>
         <div class="row wrap"><button type="button" class="btn sm" data-g="tikz">✏️ Vẽ TikZ (AI)</button><button type="button" class="btn sm" data-g="diagram">📐 Vẽ sơ đồ (AI)</button><button type="button" class="btn sm" data-g="picture">🎨 Ảnh minh hoạ (AI)</button><button type="button" class="btn sm" data-g="wiki">🔎 Tìm ảnh (Wikimedia)</button><label class="btn sm">📁 Tải ảnh lên<input type="file" accept="image/*" hidden></label><span class="muted sm">hoặc bấm Ctrl+V để dán ảnh</span></div>
         <input class="imgDesc" type="text" placeholder="Mô tả hình muốn có (để trống: AI tự đọc đề)">
