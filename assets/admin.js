@@ -565,9 +565,15 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     for (let k = 0; ; k++) {
       const { text, sha } = await readFile(path); out = text;
       for (const e of edits) {
-        const i = out.indexOf(e.old);
-        if (i < 0 || out.indexOf(e.old, i + 1) >= 0) throw Error("Tệp trên web đã thay đổi. Tải lại trang rồi làm lại.");
-        out = out.slice(0, i) + e.new + out.slice(i + e.old.length);
+        let i = out.indexOf(e.old), len = e.old.length;
+        if (i < 0 || out.indexOf(e.old, i + 1) >= 0) { // trang đang mở là bản cũ: bỏ qua khác biệt ở các dòng "% Mức:"
+          const ML = /\n?[ \t]*%[ \t]*Mức:[^\n]*/g, base = e.old.replace(ML, "");
+          const re = new RegExp(base.split("\n").map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(?:\\n[ \\t]*%[ \\t]*Mức:[^\\n]*)*\\n"), "g");
+          const ms = [...out.matchAll(re)];
+          if (ms.length !== 1) throw Error("Tệp trên web đã thay đổi. Tải lại trang rồi làm lại.");
+          i = ms[0].index; len = ms[0][0].length;
+        }
+        out = out.slice(0, i) + e.new + out.slice(i + len);
       }
       try { await writeFile(path, out, sha, msg || ("Sửa nhiều câu trong " + path)); break; }
       catch (e) { if (k < 2 && /GitHub: (409|422)/.test(e.message)) { await new Promise(r => setTimeout(r, 1500)); continue; } throw e; }
