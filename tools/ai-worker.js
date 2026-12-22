@@ -16,7 +16,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     const url = new URL(req.url);
     if (url.pathname === "/ping") return json({ ok: !!env.GEMINI_KEY }, cors, env.GEMINI_KEY ? 200 : 503);
-    if (url.pathname !== "/ask" || req.method !== "POST") return json({ error: "Không có" }, cors, 404);
+    if (!["/ask", "/tts"].includes(url.pathname) || req.method !== "POST") return json({ error: "Không có" }, cors, 404);
     if (!ORIGINS.includes(origin)) return json({ error: "Không được phép" }, cors, 403);
     if (!env.GEMINI_KEY) return json({ error: "Máy chủ chưa có khóa Gemini" }, cors, 503);
     const ip = req.headers.get("CF-Connecting-IP") || "?", now = Date.now(), h = hits.get(ip) || { n: 0, t: now };
@@ -24,6 +24,17 @@ export default {
     if (++h.n > LIMIT) { hits.set(ip, h); return json({ error: "Em hỏi nhiều quá rồi, nghỉ một lát rồi hỏi tiếp nhé." }, cors, 429); }
     hits.set(ip, h);
     let b; try { b = await req.json(); } catch { return json({ error: "Dữ liệu sai" }, cors, 400); }
+    if (url.pathname === "/tts") { // giọng nam Gemini (Charon) đọc câu trả lời
+      const text = String(b.text || "").slice(0, 1500); if (!text) return json({ error: "Thiếu nội dung" }, cors, 400);
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${env.GEMINI_KEY}`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Đọc bằng tiếng Việt, giọng thầy giáo nam trầm ấm, chậm rãi, rõ ràng: " + text }] }],
+          generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: env.VOICE || "Charon" } } } } })
+      });
+      const d = await r.json().catch(() => ({}));
+      const a = (d.candidates?.[0]?.content?.parts || []).find(p => p.inlineData); if (!r.ok || !a) return json({ error: "Không tạo được giọng đọc" }, cors, 502);
+      return json({ b64: a.inlineData.data, rate: +((/rate=(\d+)/.exec(a.inlineData.mimeType || "") || [])[1] || 24000) }, cors);
+    }
     const system = String(b.system || "").slice(0, 14000);
     const msgs = (Array.isArray(b.messages) ? b.messages : []).slice(-12).map(m => ({ role: m.role === "model" ? "model" : "user", parts: [{ text: String(m.text || "").slice(0, 2000) }] }));
     if (!msgs.length || msgs[msgs.length - 1].role !== "user") return json({ error: "Thiếu câu hỏi" }, cors, 400);

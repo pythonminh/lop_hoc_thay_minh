@@ -1284,7 +1284,7 @@
     b.onclick = async () => {
       try {
         if (isAdmin()) await loadAdminJs().catch(() => {});
-        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=1"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
+        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=2"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
         const mine = (card.closest(".revWrap")?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim();
         const render = async (el, src) => { const c = { tikz: [] }; el.innerHTML = rich(src, f, c); await drawFigures(el, c); await typeset(el); };
         window.LHMAsk.open({ q, f, mine: card.closest(".revWrap") ? mine : "", render });

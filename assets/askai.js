@@ -53,18 +53,46 @@
     return null; // không có đường gọi trực tiếp
   }
 
-  function speakText(t) {
-    if (!window.speechSynthesis) return;
-    const s = String(t).replace(/\$\$?([^$]+)\$\$?/g, (_, m) => " " + m
+  const toSpeech = t => String(t).replace(/\$\$?([^$]+)\$\$?/g, (_, m) => " " + m
       .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "$1 phần $2").replace(/\\sqrt\{([^{}]*)\}/g, "căn $1")
       .replace(/\^\{?2\}?/g, " bình phương").replace(/\^\{?3\}?/g, " lập phương").replace(/\\cdot|\\times/g, " nhân ")
       .replace(/\\Rightarrow|\\to/g, " suy ra ").replace(/=/g, " bằng ").replace(/\\[a-zA-Z]+/g, " ").replace(/[{}_^\\]/g, " ") + " ")
-      .replace(/[*#`]/g, "").replace(/\s+/g, " ").trim();
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(s); u.lang = "vi-VN"; u.rate = 0.95;
-    const v = speechSynthesis.getVoices().find(x => /^vi/i.test(x.lang)); if (v) u.voice = v;
+    .replace(/[*#`]/g, "").replace(/\s+/g, " ").trim();
+  // giọng nam: ưu tiên giọng nam có sẵn trên máy (Edge: NamMinh, Windows: An); không có thì dùng giọng nam Gemini (Charon)
+  const MALE = /NamMinh|Microsoft An\b|\bNam\b|male|Minh/i;
+  const viVoices = () => (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^vi/i.test(v.lang));
+  let AC = null, SRC = null;
+  function stopAll() { try { window.speechSynthesis?.cancel(); } catch {} try { SRC && SRC.stop(); } catch {} SRC = null; }
+  function playPcm(b64, rate) {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const bin = atob(b64), n = bin.length >> 1, buf = AC.createBuffer(1, n, rate), ch = buf.getChannelData(0);
+    for (let j = 0; j < n; j++) { let v = bin.charCodeAt(2 * j) | (bin.charCodeAt(2 * j + 1) << 8); if (v >= 32768) v -= 65536; ch[j] = v / 32768; }
+    const src = AC.createBufferSource(); src.buffer = buf; src.connect(AC.destination); src.start(); SRC = src;
+  }
+  async function geminiVoice(text) {
+    if (adminAI() && window.LHMAdmin.aiTts) return await window.LHMAdmin.aiTts(text, "Charon");
+    if (await server()) {
+      const r = await fetch(AI_API + "/tts", { method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+      const d = await r.json().catch(() => ({})); if (!r.ok || !d.b64) throw Error(d.error || "TTS " + r.status); return d;
+    }
+    throw Error("no-server");
+  }
+  async function speakText(t, btn) {
+    stopAll(); const text = toSpeech(t); if (!text) return;
+    if (AC && AC.state === "suspended") AC.resume();
+    const male = viVoices().find(v => MALE.test(v.name));
+    if (!male && (adminAI() || await server())) {
+      try { if (btn) btn.textContent = "⏳"; AC = AC || new (window.AudioContext || window.webkitAudioContext)(); await AC.resume();
+        const r = await geminiVoice(text.slice(0, 1500)); playPcm(r.b64, r.rate || 24000); return; }
+      catch {} finally { if (btn) btn.textContent = "🔊"; }
+    }
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(text); u.lang = "vi-VN"; u.rate = 0.95;
+    const v = male || viVoices()[0]; if (v) u.voice = v;
+    if (!male) u.pitch = 0.7; // máy chỉ có giọng nữ: hạ giọng cho trầm hơn
     speechSynthesis.speak(u);
   }
+  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => {};
 
   function css() {
     if (document.getElementById("askCss")) return;
@@ -108,10 +136,10 @@
     document.body.append(wrap);
     const $ = s => wrap.querySelector(s), log = $(".askLog"), ta = $("textarea");
     const tts = $('[data-k="tts"]'); try { tts.checked = localStorage.getItem("lhm-ask-tts") === "1"; } catch {}
-    tts.onchange = () => { try { localStorage.setItem("lhm-ask-tts", tts.checked ? "1" : "0"); } catch {} if (!tts.checked) window.speechSynthesis?.cancel(); };
+    tts.onchange = () => { try { localStorage.setItem("lhm-ask-tts", tts.checked ? "1" : "0"); } catch {} if (!tts.checked) stopAll(); };
     const add = async (who, text) => {
       const d = document.createElement("div"); d.className = "askMsg " + who; log.append(d);
-      if (who === "ai") { const b = document.createElement("button"); b.className = "spk"; b.title = "Đọc"; b.textContent = "🔊"; b.onclick = () => speakText(text);
+      if (who === "ai") { const b = document.createElement("button"); b.className = "spk"; b.title = "Đọc"; b.textContent = "🔊"; b.onclick = () => speakText(text, b);
         const body = document.createElement("div"); d.append(b, body);
         try { await o.render(body, String(text).replace(/\*\*([^*]+)\*\*/g, "\\textbf{$1}").replace(/\r?\n/g, "\n\n")); } catch { body.textContent = text; } }
       else d.textContent = text;
@@ -141,7 +169,7 @@
       try {
         const out = await ask(sys, msgs.slice(-12)); wait.remove();
         msgs.push({ role: "model", text: out }); await add("ai", out);
-        if (tts.checked) speakText(out);
+        if (tts.checked) speakText(out, wrap.querySelector(".askMsg.ai:last-child .spk"));
       } catch (e) { wait.remove(); msgs.pop(); add("sys", "⚠️ " + (e.message || e) + " — em có thể bấm ✨ Gemini để hỏi."); }
       busy = false;
     };
@@ -160,14 +188,14 @@
       if (!SR) { ta.focus(); add("sys", "Trình duyệt này chưa nhận giọng nói. Em dùng nút 🎤 trên bàn phím điện thoại, hoặc mở bằng Chrome/Edge."); return; }
       if (rec) { rec.stop(); return; }
       rec = new SR(); rec.lang = "vi-VN"; rec.interimResults = true; rec.continuous = false;
-      const b = $('[data-k="mic"]'); b.classList.add("on"); window.speechSynthesis?.cancel();
+      const b = $('[data-k="mic"]'); b.classList.add("on"); stopAll();
       let final = "";
       rec.onresult = ev => { let t = ""; for (const r of ev.results) { t += r[0].transcript; if (r.isFinal) final = t; } ta.value = t; };
       rec.onerror = ev => { if (ev.error === "not-allowed") add("sys", "Em cần cho phép dùng micro trong trình duyệt."); };
       rec.onend = () => { b.classList.remove("on"); rec = null; const t = (final || ta.value).trim(); if (t) send(t); };
       rec.start();
     }
-    function close() { try { rec && rec.abort(); } catch {} window.speechSynthesis?.cancel(); wrap.remove(); }
+    function close() { try { rec && rec.abort(); } catch {} stopAll(); wrap.remove(); }
     setTimeout(() => ta.focus(), 50);
   }
   window.LHMAsk = { open };
