@@ -145,7 +145,7 @@
 
   /* ---------- chữ LaTeX -> HTML ---------- */
   const BOXES = { kienthuc: "Kiến thức", phuongphap: "Phương pháp", vidumau: "Ví dụ mẫu", emcobiet: "Em có biết",
-    emdahoc: "Em đã học", emcothe: "Em có thể", hoatdong: "Hoạt động", dang: "Dạng", vd: "Ví dụ", chuy: "Chú ý", sanpham: "Sản phẩm dự kiến" };
+    emdahoc: "Em đã học", emcothe: "Em có thể", hoatdong: "Hoạt động", dang: "Dạng", vd: "Ví dụ", chuy: "Chú ý", sanpham: "Sản phẩm dự kiến", mtkt: "Kiến thức", mtnl: "Năng lực", mtpc: "Phẩm chất", mtnlc: "Năng lực chung", mtnlr: "Năng lực đặc thù", mtnls: "Năng lực số" };
   const MATH_ENVS = { "equation": 0, "equation*": 0, "align": 1, "align*": 1, "aligned": 1, "eqnarray": 2, "eqnarray*": 2,
     "gather": 0, "gather*": 0, "gathered": 0, "multline*": 0, "cases": 3, "array": 3, "matrix": 3, "pmatrix": 3 };
   const IGNORE = new Set(("centering noindent medskip smallskip bigskip newpage clearpage pagebreak hfill vfill hrule " +
@@ -222,7 +222,7 @@
             i = p; continue;
           }
           let title = BOXES[env]; const a = env === "hoatdong" ? group(s, p) : null; if (a) p = a[1];
-          const ic = { phuongphap: "💡 ", kienthuc: "📘 ", vidumau: "✍️ ", vd: "✍️ ", chuy: "⚠️ ", emcobiet: "🌟 ", sanpham: "🎯 " }[env] || "";
+          const ic = { phuongphap: "💡 ", kienthuc: "📘 ", vidumau: "✍️ ", vd: "✍️ ", chuy: "⚠️ ", emcobiet: "🌟 ", sanpham: "🎯 ", mtkt: "📚 ", mtnl: "🧠 ", mtpc: "💚 ", mtnlc: "🤝 ", mtnlr: "🔬 ", mtnls: "💻 " }[env] || "";
           out += `<div class="box-h b-${env === "phuongphap" ? "pp" : env}">${ic}${esc(title)}${a && a[0].trim() ? ": " + inline(a[0], ctx) : ""}</div>`; i = p; continue;
         }
         const [e, after] = findEnd(s, p, env);
