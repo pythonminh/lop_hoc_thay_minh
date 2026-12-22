@@ -668,7 +668,7 @@ QUY TẮC:
   }
   /* ---------- video / infographic bài giảng cho một câu ---------- */
   async function aiStoryboard(src, info) {
-    const prompt = `Bạn là giáo viên ${info.subject || "Toán/Vật lí"} THPT Việt Nam (nam, 40–45 tuổi, giọng miền Nam), soạn KỊCH BẢN VIDEO bài giảng kiểu INFOGRAPHIC ĐỘNG giải chi tiết câu hỏi LaTeX dưới đây.
+    const prompt = `Bạn là giáo viên ${info.subject || "Toán/Vật lí"} THPT Việt Nam (nam, 40–45 tuổi, giọng miền Nam), soạn KỊCH BẢN VIDEO bài giảng kiểu VỞ Ô LY VIẾT TAY ĐỘNG (thầy viết từng dòng lên vở, giảng chậm rãi) giải chi tiết câu hỏi LaTeX dưới đây.
 Câu hỏi (LaTeX, gồm đề, phương án, đáp án và lời giải gốc):
 ${src}
 
@@ -689,7 +689,9 @@ Quy tắc:
 - Không thêm, bớt, đổi dữ kiện. Tự kiểm tra lại kết quả. Trắc nghiệm: KHÔNG nói đáp án trước bước ketluan.
 - "say": lời giảng tự nhiên, xưng "thầy", gọi "các em", câu ngắn, đọc công thức bằng chữ (ví dụ "delta U bằng A cộng Q"), đọc đúng đơn vị; chỉ nói về nội dung của chính bước đó. Mỗi bước 2–5 câu.
 - lines: tiếng Việt, ngắn gọn (≤ 90 kí tự/dòng), công thức LaTeX trong $...$, không dùng markdown, không dùng \\\\begin{...}.
-- Thời lượng tổng phù hợp mức độ: Nhận biết 30–45 s, Thông hiểu 45–60 s, Vận dụng 60–120 s, Vận dụng cao 120–180 s.`;
+- Trình tự giải: dữ kiện → đổi đơn vị (nếu cần) → công thức và điều kiện → biến đổi → thay số → kết quả có đơn vị → kết luận. Không hiện kết quả trước phép tính.
+- Câu trả lời ngắn: nói rõ cách làm tròn và dòng cuối ketluan là "Đáp án ghi phiếu: …". Câu Đ/S: mỗi ý phân tích thực chất, chỉ rõ sai ở đâu.
+- Lời giảng chậm rãi (khoảng 100–120 từ/phút); thời lượng ưu tiên đủ giải: câu dễ khoảng 60–90 s, câu khó dài hơn, không ép ngắn.`;
     const out = await aiRaw([{ text: prompt }]);
     let j; try { j = JSON.parse(out.replace(/^```(?:json)?\s*|```\s*$/g, "")); } catch { throw Error("AI trả kịch bản không đúng định dạng. Bấm tạo lại."); }
     if (!Array.isArray(j.steps) || !j.steps.length) throw Error("AI chưa tạo được kịch bản. Bấm tạo lại.");
@@ -697,7 +699,7 @@ Quy tắc:
   }
   // giọng đọc: Gemini TTS -> PCM 16-bit mono
   async function aiTts(text, voice = "Charon") {
-    const parts = await gemini("gemini-2.5-flash-preview-tts", { contents: [{ role: "user", parts: [{ text: "Đọc bằng tiếng Việt, giọng thầy giáo nam trung niên miền Nam, trầm ấm, rõ ràng, chậm rãi, có ngắt nghỉ tự nhiên: " + text }] }],
+    const parts = await gemini("gemini-2.5-flash-preview-tts", { contents: [{ role: "user", parts: [{ text: "Đọc bằng tiếng Việt, giọng thầy giáo nam khoảng 43 tuổi, ấm áp, điềm đạm như đang giảng trực tiếp; đọc CHẬM RÃI khoảng 100–120 từ/phút, chậm hơn ở công thức và số liệu; phát âm rõ dấu, số, đơn vị; ngắt nghỉ 0,5–1 giây giữa các câu, không nói dồn: " + text }] }],
       generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } } });
     const a = parts.find(p => p.inlineData || p.inline_data); if (!a) throw Error("Không tạo được giọng đọc.");
     const d = a.inlineData || a.inline_data; const rate = +((/rate=(\d+)/.exec(d.mimeType || d.mime_type || "") || [])[1] || 24000);

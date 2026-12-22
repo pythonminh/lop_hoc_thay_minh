@@ -57,7 +57,7 @@
 /* infographic */
 .ig{position:fixed;left:-30000px;top:0;width:1080px;background:#f5f9ff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#0f172a;font-size:24px;padding-bottom:30px}
 .ig .vsBrand{height:90px;font-size:38px}.ig .sec{background:#fff;margin:22px 26px 0;border-radius:20px;border:3px solid var(--c,#13325b);padding:18px 22px}
-.ig .sec h4{margin:0 0 10px;color:var(--c,#13325b);font-size:26px}.ig .vsLn{opacity:1}`;
+.ig .sec h4{margin:0 0 10px;color:var(--c,#13325b);font-size:26px}.ig .vsLn{opacity:1}` + VO_CSS;
     document.head.append(st);
   }
 
@@ -77,22 +77,29 @@
   }
 
   /* ---------- giọng đọc ---------- */
-  async function audioFor(i, ac, voice, say) {
-    const s = SB.steps[i]; const key = voice + "|" + s.say;
-    if (AUD[i] && AUD[i].key === key) return AUD[i];
+  const AUDX = {};
+  async function ttsBuf(text, ac, voice, say) {
     let buf = null, err = "";
-    if (s.say && s.say.trim()) {
+    if (text && text.trim()) {
       for (let k = 0; k < 3 && !buf; k++) {
-        try { const r = await window.LHMAdmin.aiTts(s.say, voice);
+        try { const r = await window.LHMAdmin.aiTts(text, voice);
           const bin = atob(r.b64), n = bin.length >> 1, b = ac.createBuffer(1, n, r.rate), ch = b.getChannelData(0);
           for (let j = 0; j < n; j++) { let v = bin.charCodeAt(2 * j) | (bin.charCodeAt(2 * j + 1) << 8); if (v >= 32768) v -= 65536; ch[j] = v / 32768; }
           buf = b; }
         catch (e) { err = e.message; if (/quota|rate|429|exhaust/i.test(err)) { say(`Đợi lượt giọng đọc (${k + 1}/3)…`); await sleep(20000); } else break; }
       }
     }
-    const words = (s.say || "").split(/\s+/).length;
-    AUD[i] = { key, buf, dur: buf ? buf.duration : Math.max(3, words * 0.38), err };
-    return AUD[i];
+    // không có giọng: ước lượng 110 từ/phút để vẫn đủ thời gian đọc
+    return { buf, dur: buf ? buf.duration : Math.max(3, (text || "").split(/\s+/).length * 0.55), err };
+  }
+  async function audioFor(i, ac, voice, say) {
+    const s = SB.steps[i]; const key = voice + "|" + s.say;
+    if (AUD[i] && AUD[i].key === key && (!AUD[i].buf || AUD[i].buf.sampleRate)) return AUD[i];
+    AUD[i] = Object.assign({ key }, await ttsBuf(s.say, ac, voice, say)); return AUD[i];
+  }
+  async function audioText(id, text, ac, voice, say) {
+    const key = voice + "|" + text; if (AUDX[id] && AUDX[id].key === key) return AUDX[id];
+    AUDX[id] = Object.assign({ key }, await ttsBuf(text, ac, voice, say)); return AUDX[id];
   }
 
   /* ---------- sân khấu & khung hình ---------- */
@@ -215,17 +222,263 @@
     } finally { ig.remove(); }
   }
 
+  /* =================== GIAO DIỆN "VỞ Ô LY – VIẾT TAY ĐỘNG" (V110) =================== */
+  const VO = {
+    v: { W: 1080, H: 1920, fr: 22, safe: { l: 100, r: 200, t: 180, b: 350 }, fs: 46, fsMin: 36, deFs: 32, gap: 16, c1: 24 },
+    h: { W: 1920, H: 1080, fr: 20, safe: { l: 120, r: 110, t: 70, b: 80 }, fs: 40, fsMin: 30, deFs: 32, gap: 14, c1: 24 }
+  };
+  const REG = { dulieu: "B", minhhoa: "B", congthuc: "C", giai: "C", y: "C", ketluan: "C", luuy: "D", tongket: "D" };
+  const REGLAB = { A: "ĐỀ BÀI", B: "HÌNH VẼ · PHÂN TÍCH", C: "BÀI GIẢI", D: "GHI NHỚ" };
+  const OUTRO = ["LỚP HỌC THẦY MINH", "TOÁN – VẬT LÍ THPT", "Hiểu bản chất – Vững phương pháp", "Zalo: 0946111107", "#LophocThayMinh"];
+  const OUTRO_SAY = "Lớp học Thầy Minh. Hiểu bản chất, vững phương pháp. Liên hệ Zalo: không chín bốn sáu, một một một, một không bảy.";
+  const VO_CSS = `
+.vo{position:fixed;left:-30000px;top:0;overflow:hidden;font-family:"VoHand","Patrick Hand","Segoe Print","Comic Sans MS",cursive;color:#1f2937;background:linear-gradient(135deg,#9a6a35,#c9995a 45%,#8a5a2b)}
+.vo .paper{position:absolute;inset:var(--fr);background-color:#fffefb;background-image:linear-gradient(#b8cbe8 1.4px,transparent 1.4px),linear-gradient(90deg,#b8cbe8 1.4px,transparent 1.4px),linear-gradient(#e3ecf8 1px,transparent 1px),linear-gradient(90deg,#e3ecf8 1px,transparent 1px);background-size:var(--c4) var(--c4),var(--c4) var(--c4),var(--c1) var(--c1),var(--c1) var(--c1);border-radius:8px;box-shadow:0 0 0 2px #6b4423,inset 0 0 30px rgba(0,0,0,.05)}
+.vo .mg{position:absolute;top:0;bottom:0;left:var(--ml);width:3px;background:#e11d48;opacity:.7}
+.vo .vtools{position:absolute;font-size:70px;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.25));line-height:1}
+.vo .safe{position:absolute;display:flex;flex-direction:column;gap:var(--gap)}
+.vo .hd{flex:none;font-size:28px;color:#334155;border-bottom:2px dashed #94a3b8;padding-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vo .ft{flex:none;font-size:28px;color:#1e3a8a;text-align:center;border-top:2px dashed #94a3b8;padding-top:4px}
+.vo .vcols{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--gap)}
+.vo.h .vcols{display:grid;grid-template-columns:40fr 60fr}
+.vo .reg{display:flex;flex-direction:column;min-height:0}
+.vo .lab{align-self:flex-start;font-weight:700;font-size:30px;padding:0 14px;border-radius:8px;color:#fff;margin-bottom:6px;letter-spacing:.5px}
+.vo .rA .lab{background:#1d4ed8}.vo .rB .lab{background:#ea580c}.vo .rC .lab{background:#15803d}.vo .rD .lab{background:#b45309}
+.vo .bd{flex:1;min-height:0;overflow:hidden;line-height:1.36}
+.vo .rA .bd{background:rgba(219,234,254,.55);border-left:6px solid #1d4ed8;padding:4px 12px;border-radius:6px;color:#0f172a}
+.vo .rB .bd{border-left:6px solid #ea580c;padding:2px 12px;color:#7c2d12}
+.vo .rC .bd{padding:2px 4px;color:#14532d}
+.vo .rD .bd{background:rgba(254,249,215,.92);border:3px solid #facc15;border-radius:14px;padding:6px 14px;color:#422006}
+.vo .bd img{max-width:100%;height:auto}.vo .bd mjx-container,.vo .ln mjx-container{color:inherit!important}
+.vo .ttl{font-weight:700;margin-bottom:.15em;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.vo .ln{margin:.14em 0;visibility:hidden}.vo .ln.on{visibility:visible}.vo .ln.off{display:none}
+.vo .ln.cf{border:3px solid #2563eb;border-radius:12px;padding:0 .35em;width:fit-content;max-width:100%;box-sizing:border-box;color:#1e3a8a}
+.vo .ln.red{color:#dc2626}
+.vo .ln.ans{border:4px solid #16a34a;border-radius:44px;padding:.05em .55em;width:fit-content;max-width:100%;box-sizing:border-box;color:#15803d;font-weight:700}
+.vo .ok{color:#15803d;font-weight:700}.vo .ng{color:#dc2626;font-weight:700}
+.vo .op{margin:.1em 0}.vo .op b{color:#1d4ed8;margin-right:.2em}
+.vo .op.right{border:4px solid #16a34a;border-radius:40px;padding:0 .4em;width:fit-content;max-width:100%;box-sizing:border-box}
+.vo .think{flex:none;background:#fef3c7;border:3px dashed #f59e0b;border-radius:18px;padding:10px 14px;text-align:center;color:#92400e;font-size:38px;line-height:1.25}
+.vo .think small{display:block;font-size:30px;color:#a16207}
+.vo .think .cd{font-size:84px;font-weight:700;color:#dc2626;line-height:1.05}
+.vo .outro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;color:#1e3a8a}
+.vo .outro .ln{margin:0}.vo .outro .o0{font-size:86px;font-weight:700;color:#13325b}.vo .outro .o1{font-size:52px;color:#1d4ed8}
+.vo .outro .o2{font-size:46px;color:#15803d}.vo .outro .o3{font-size:76px;font-weight:700;color:#dc2626}.vo .outro .o4{font-size:44px;color:#475569}
+.vo.v .outro .o0{font-size:70px}.vo.v .outro .o3{font-size:66px}
+.vo.ig{position:fixed;height:auto}.vo.ig .safe{position:relative;margin:110px 90px 110px 130px;gap:22px}.vo.ig .bd{flex:none;overflow:visible}.vo.ig .ln{visibility:visible}`;
+
+  let FONT_CSS = null;
+  async function voFont() {
+    if (FONT_CSS !== null) return FONT_CSS;
+    const base = new URL("assets/fonts/", location.href).href;
+    const faces = [["vietnamese", "U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB"],
+      ["latin-ext", "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"],
+      ["latin", "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"]];
+    let css = "";
+    for (const [sub, range] of faces) {
+      try { const b = await (await fetch(base + `patrick-hand-${sub}-400-normal.woff2`)).blob();
+        const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
+        css += `@font-face{font-family:"VoHand";font-style:normal;font-weight:400;font-display:block;src:url(${url}) format("woff2");unicode-range:${range}}\n`; } catch {}
+    }
+    const st = document.createElement("style"); st.id = "voFont"; st.textContent = css; document.head.append(st);
+    try { await document.fonts.load('46px "VoHand"', "Tiếng Việt ạẫđơư"); } catch {}
+    FONT_CSS = css; return css;
+  }
+  async function voShot(st, W, H) {
+    const url = await window.htmlToImage.toPng(st, { width: W, height: H, pixelRatio: 1, fontEmbedCSS: FONT_CSS || "", style: { left: "0", top: "0", position: "static" } });
+    const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; }); return im;
+  }
+  const relRect = (st, el) => { const a = st.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: b.left - a.left, y: b.top - a.top, w: Math.max(20, b.width), h: Math.max(20, b.height) }; };
+  function voHead() {
+    const i = A.info || {}; const bits = [i.subject, i.grade, i.lesson, A.no ? "Câu " + A.no : ""].filter(Boolean).map(esc);
+    return `<div class="hd">📒 ${bits.join(" • ")}</div>`;
+  }
+  const voFoot = () => `<div class="ft">#LophocThayMinh • Zalo: 0946111107</div>`;
+  function voStage(fmt) {
+    const d = VO[fmt], s = d.safe; const st = document.createElement("div"); st.className = "vo " + fmt;
+    st.style.cssText = `width:${d.W}px;height:${d.H}px;font-size:${d.fs}px;--fr:${d.fr}px;--c1:${d.c1}px;--c4:${d.c1 * 4}px;--ml:${s.l - 28}px;--gap:${d.gap}px`;
+    st.innerHTML = `<div class="paper"><div class="mg"></div></div><div class="vtools" style="right:${fmt === "v" ? 40 : 26}px;bottom:${fmt === "v" ? 70 : 18}px">✏️📏</div>
+      <div class="safe" style="left:${s.l}px;top:${s.t}px;width:${d.W - s.l - s.r}px;height:${d.H - s.t - s.b}px"></div>`;
+    document.body.append(st); return st;
+  }
+  async function voDe(bd, circled) {
+    const q = A.q; await A.renderInto(bd, q.stem || "");
+    if (q.type === "TN" || q.type === "DS") {
+      const L = q.type === "TN" ? "ABCDEF" : "abcdef";
+      for (const [i, o] of q.options.entries()) { const el = document.createElement("div"); el.className = "op" + (circled && q.type === "TN" && o.ok ? " right" : "");
+        el.innerHTML = `<b>${L[i]}${q.type === "TN" ? "." : ")"}</b><span></span>`; bd.append(el); await A.renderInto(el.querySelector("span"), o.text); }
+    }
+  }
+  async function voFit(el, fs, min) { for (let f = fs; f >= min && el.scrollHeight > el.clientHeight + 2; f -= 2) { el.style.fontSize = f + "px"; await sleep(25); } }
+  const markOkNg = el => { if (/ĐÚNG/.test(el.textContent)) el.innerHTML = el.innerHTML.replace(/ĐÚNG/g, '<span class="ok">ĐÚNG</span>'); else if (/\bSAI\b/.test(el.textContent)) el.innerHTML = el.innerHTML.replace(/SAI/g, '<span class="ng">SAI</span>'); };
+  const prepLine = l => l.replace(/⇒\s*ĐÚNG/g, "⇒ \\textbf{ĐÚNG}").replace(/⇒\s*SAI/g, "⇒ \\textbf{SAI}");
+
+  // Dòng viết lần lượt trong một vùng: chia trang nếu dài, chụp ảnh trước/sau mỗi dòng (để "viết" từ trái sang phải)
+  async function voWrite(st, d, bd, lns, say, label) {
+    lns.forEach(x => x.classList.add("on")); await voFit(bd, d.fs, d.fsMin);
+    const H = bd.clientHeight, pg = []; let p = 0, top0 = lns.length ? lns[0].offsetTop : 0;
+    lns.forEach((x, i) => { if (i && x.offsetTop + x.offsetHeight - top0 > H) { p++; top0 = x.offsetTop; } pg.push(p); });
+    const show = (k, page) => lns.forEach((x, j) => { x.classList.toggle("off", pg[j] !== page); x.classList.toggle("on", j < k && pg[j] === page); });
+    show(0, 0); const img0 = await voShot(st, d.W, d.H); const rev = []; let prevF = img0;
+    for (let k = 1; k <= lns.length; k++) {
+      say(`${label}: dòng ${k}/${lns.length}…`);
+      const pc = k > 1 && pg[k - 1] !== pg[k - 2]; let B = prevF;
+      if (pc) { show(k - 1, pg[k - 1]); lns[k - 1].classList.remove("on"); B = await voShot(st, d.W, d.H); }
+      show(k, pg[k - 1]); const rect = relRect(st, lns[k - 1]); const F = await voShot(st, d.W, d.H);
+      rev.push({ B, F, rect, pc, n: lns[k - 1].textContent.length }); prevF = F;
+    }
+    return { img0, rev, last: prevF };
+  }
+
+  async function voFrames(fmt, say) {
+    await A.loadH2I(); await voFont(); const d = VO[fmt]; const st = voStage(fmt); const safe = st.querySelector(".safe"); const segs = [];
+    const q = A.q; let circled = false;
+    try {
+      /* 1–2. Đọc đề + tự suy nghĩ */
+      say("Dựng cảnh đọc đề…");
+      safe.innerHTML = voHead() + `<div class="reg rA" style="flex:1"><span class="lab">A · ĐỀ BÀI${A.no ? " – CÂU " + A.no : ""}</span><div class="bd"></div></div>
+        <div class="think" style="visibility:hidden">Em hãy tự làm bài trước khi xem lời giải!<small>Có thể nhấn dừng video để suy nghĩ thêm.</small><div class="cd">3</div></div>` + voFoot();
+      const deBd = safe.querySelector(".rA .bd"); await voDe(deBd, false); await voFit(deBd, d.fs, d.fsMin);
+      const deImg = await voShot(st, d.W, d.H); segs.push({ kind: "de", img0: deImg, rev: [], last: deImg, step: SB.steps.findIndex(s => s.type === "de") });
+      const th = safe.querySelector(".think"); th.style.visibility = "visible"; const timed = [];
+      for (const c of [3, 2, 1]) { th.querySelector(".cd").textContent = c; timed.push(await voShot(st, d.W, d.H)); }
+      segs.push({ kind: "think", timed, last: timed[2] });
+      /* 3–5. Phân tích, giải, ghi nhớ */
+      for (let i = 0; i < SB.steps.length; i++) {
+        const s = SB.steps[i]; if (s.type === "de") continue; const t = TYPES[s.type] || TYPES.giai, R = REG[s.type] || "C";
+        if (s.type === "ketluan") circled = true;
+        safe.innerHTML = voHead() + `<div class="vcols"><div class="reg rA" style="${fmt === "v" ? "flex:none;max-height:30%" : ""}"><span class="lab">A · ĐỀ BÀI</span><div class="bd" style="font-size:${d.deFs}px"></div></div>
+          <div class="reg r${R}" style="flex:1"><span class="lab">${R} · ${REGLAB[R]}</span><div class="bd"><div class="ttl"></div></div></div></div>` + voFoot();
+        const a = safe.querySelector(".rA .bd"); await voDe(a, circled); await voFit(a, d.deFs, 22);
+        const bd = safe.querySelector(`.r${R} .bd`); await A.renderInto(bd.querySelector(".ttl"), (t[0] + " " + (s.title || t[1])));
+        const lns = [];
+        for (const [j, l] of (s.lines || []).entries()) { const el = document.createElement("div");
+          el.className = "ln" + (s.type === "congthuc" ? " cf" : "") + (s.type === "luuy" ? " red" : "") + (s.type === "ketluan" && j === 0 ? " ans" : "");
+          bd.append(el); await A.renderInto(el, prepLine(l)); markOkNg(el); lns.push(el); }
+        const w = await voWrite(st, d, bd, lns, say, `Bước ${i + 1}/${SB.steps.length}`);
+        segs.push(Object.assign({ kind: "step", step: i, type: s.type }, w));
+      }
+      /* 6. Tổng hợp */
+      say("Dựng cảnh tổng hợp…");
+      const sum = SB.steps.find(s => s.type === "tongket") || SB.steps.find(s => s.type === "ketluan");
+      safe.innerHTML = voHead() + `<div class="vcols"><div class="reg rA" style="${fmt === "v" ? "flex:none;max-height:44%" : ""}"><span class="lab">A · ĐỀ BÀI</span><div class="bd" style="font-size:${d.deFs + 2}px"></div></div>
+        <div class="reg rD" style="flex:1"><span class="lab">TỔNG HỢP · ĐÁP ÁN</span><div class="bd"></div></div></div>` + voFoot();
+      const a2 = safe.querySelector(".rA .bd"); await voDe(a2, true); await voFit(a2, d.deFs + 2, 22);
+      const sb = safe.querySelector(".rD .bd");
+      for (const l of (sum ? sum.lines : []) || []) { const el = document.createElement("div"); el.className = "ln on"; sb.append(el); await A.renderInto(el, prepLine(l)); markOkNg(el); }
+      if (SB.answer) { const el = document.createElement("div"); el.className = "ln on ans"; sb.append(el); await A.renderInto(el, "Đáp án: " + SB.answer); }
+      await voFit(sb, d.fs, 24); const sumImg = await voShot(st, d.W, d.H); segs.push({ kind: "sum", img0: sumImg, rev: [], last: sumImg });
+      /* 7. Outro thương hiệu */
+      say("Dựng cảnh kết…");
+      safe.innerHTML = `<div class="outro">${OUTRO.map((x, i) => `<div class="ln o${i}">${esc(x)}</div>`).join("")}</div>`;
+      const ow = await voWrite(st, Object.assign({}, d, { fsMin: d.fs }), safe.querySelector(".outro"), [...safe.querySelectorAll(".outro .ln")], say, "Cảnh kết");
+      segs.push(Object.assign({ kind: "outro" }, ow));
+    } finally { st.remove(); }
+    return segs;
+  }
+
+  function voTimeline(segs, auds, outroAud) {
+    let t = 0.3;
+    for (const g of segs) {
+      g.t0 = t; let dur;
+      if (g.kind === "de") { g.a = g.step >= 0 ? auds[g.step] : null; dur = (g.a ? g.a.dur : 4) + 1.2; }
+      else if (g.kind === "think") { dur = 3.2; g.timedT = [0, 1, 2]; }
+      else if (g.kind === "sum") { dur = A.q.type === "DS" ? 6 : 4.5; }
+      else {
+        g.a = g.kind === "outro" ? outroAud : auds[g.step]; const n = g.rev.length, ad = g.a ? g.a.dur : 3;
+        const slot = Math.max(ad, n * (g.kind === "outro" ? 0.9 : 1.8)); let x = 0.6;
+        g.rev.forEach(r => { r.wd = Math.min(g.kind === "outro" ? 0.8 : 1.6, 0.5 + r.n * 0.025, slot / Math.max(1, n) * 0.85); r.t = x; x += slot / Math.max(1, n); });
+        dur = 0.6 + slot + (g.kind === "outro" ? 3.5 : 1.5);
+        if (g.type === "y") dur = Math.max(dur, 6);
+        if (g.kind === "outro") dur = Math.max(dur, 8);
+      }
+      g.dur = dur; t += dur;
+    }
+    return t + 0.4;
+  }
+  function voDraw(g, seg, local, W, H) {
+    if (seg.timed) { const k = Math.min(seg.timed.length - 1, Math.floor(local)); g.drawImage(seg.timed[Math.max(0, k)], 0, 0, W, H); return; }
+    const R = seg.rev; let k = 0; while (k < R.length && local >= R[k].t) k++;
+    if (!k) { g.drawImage(seg.img0, 0, 0, W, H); return; }
+    const r = R[k - 1], prevF = k > 1 ? R[k - 2].F : seg.img0; let tt = local - r.t; const al = g.globalAlpha;
+    if (r.pc) { if (tt < 0.35) { g.drawImage(prevF, 0, 0, W, H); g.globalAlpha = al * tt / 0.35; g.drawImage(r.B, 0, 0, W, H); g.globalAlpha = al; return; } tt -= 0.35; }
+    if (tt >= r.wd) { g.drawImage(r.F, 0, 0, W, H); return; }
+    const p = Math.max(0, tt / r.wd), { x, y, w, h } = r.rect, cw = w * p;
+    g.drawImage(r.B, 0, 0, W, H);
+    g.save(); g.beginPath(); g.rect(x - 8, y - 8, cw + 8, h + 16); g.clip(); g.drawImage(r.F, 0, 0, W, H); g.restore();
+    g.font = "52px 'Segoe UI Emoji','Noto Color Emoji',sans-serif"; g.fillText("✒️", x + cw - 4, y + Math.min(h, 70) + 6);
+  }
+  async function playVo(view, fmt, voice, record, say) {
+    const d = VO[fmt]; const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const auds = [];
+    for (let i = 0; i < SB.steps.length; i++) { say(`Tạo giọng đọc bước ${i + 1}/${SB.steps.length}…`); auds.push(await audioFor(i, ac, voice, say)); }
+    say("Tạo giọng đọc cảnh kết…"); const outroAud = await audioText("outro", OUTRO_SAY, ac, voice, say);
+    const noVoice = auds.filter((a, i) => !a.buf && SB.steps[i].say).length + (outroAud.buf ? 0 : 1);
+    const segs = await voFrames(fmt, say); const total = voTimeline(segs, auds, outroAud);
+    const cv = view.querySelector("canvas"); cv.width = d.W; cv.height = d.H; view.classList.toggle("tall", fmt === "v"); const g = cv.getContext("2d");
+    const dest = ac.createMediaStreamDestination(); const t0 = ac.currentTime + 0.3;
+    for (const s of segs) if (s.a && s.a.buf) { const src = ac.createBufferSource(); src.buffer = s.a.buf; src.connect(ac.destination); src.connect(dest); src.start(t0 + s.t0 + 0.3); }
+    let rec, chunks = [];
+    if (record) {
+      const mime = ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"].find(m => MediaRecorder.isTypeSupported(m)) || "";
+      const stream = new MediaStream([cv.captureStream(30).getVideoTracks()[0], ...dest.stream.getAudioTracks()]);
+      rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6e6, audioBitsPerSecond: 128000 } : {});
+      rec.ondataavailable = e => e.data.size && chunks.push(e.data); rec.start(1000);
+    }
+    say(record ? "⏺ Đang ghi video… (giữ nguyên tab này đến khi xong)" : "▶ Đang phát xem trước…" + (noVoice ? ` (${noVoice} cảnh chưa có giọng đọc)` : ""));
+    await new Promise(res => {
+      const tick = () => {
+        if (!busy) return res();
+        const now = ac.currentTime - t0; if (now >= total) return res();
+        let si = segs.findIndex(s => now >= s.t0 && now < s.t0 + s.dur); if (si < 0) si = now < segs[0].t0 ? 0 : segs.length - 1;
+        const s = segs[si], local = Math.max(0, now - s.t0);
+        g.globalAlpha = 1;
+        if (si > 0 && local < 0.4) { g.drawImage(segs[si - 1].last, 0, 0, d.W, d.H); g.globalAlpha = local / 0.4; }
+        voDraw(g, s, local, d.W, d.H); g.globalAlpha = 1;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    let blob = null;
+    if (rec) { await new Promise(r => { rec.onstop = r; rec.stop(); }); blob = new Blob(chunks, { type: (rec.mimeType || "video/webm").split(";")[0] }); }
+    ac.close();
+    return { blob, noVoice, total };
+  }
+  async function voInfographic(say) {
+    await A.loadH2I(); await voFont(); say("Đang dựng infographic vở ô ly…");
+    const st = document.createElement("div"); st.className = "vo v ig";
+    st.style.cssText = `width:1080px;font-size:40px;--fr:22px;--c1:24px;--c4:96px;--ml:100px;--gap:22px`;
+    st.innerHTML = `<div class="paper"><div class="mg"></div></div><div class="vtools" style="right:30px;bottom:30px">✏️📏</div><div class="safe">${voHead()}<div class="reg rA"><span class="lab">A · ĐỀ BÀI</span><div class="bd"></div></div></div>`;
+    document.body.append(st);
+    try {
+      const safe = st.querySelector(".safe"); await voDe(safe.querySelector(".rA .bd"), true);
+      for (const R of ["B", "C", "D"]) {
+        const ss = SB.steps.filter(s => (REG[s.type] || "C") === R && (s.lines || []).length); if (!ss.length) continue;
+        const reg = document.createElement("div"); reg.className = "reg r" + R; reg.innerHTML = `<span class="lab">${R} · ${REGLAB[R]}</span><div class="bd"></div>`; safe.append(reg);
+        const bd = reg.querySelector(".bd");
+        for (const s of ss) { const t = TYPES[s.type] || TYPES.giai; const h = document.createElement("div"); h.className = "ttl"; bd.append(h); await A.renderInto(h, t[0] + " " + (s.title || t[1]));
+          for (const [j, l] of s.lines.entries()) { const el = document.createElement("div");
+            el.className = "ln" + (s.type === "congthuc" ? " cf" : "") + (s.type === "luuy" ? " red" : "") + (s.type === "ketluan" && j === 0 ? " ans" : "");
+            bd.append(el); await A.renderInto(el, prepLine(l)); markOkNg(el); } }
+      }
+      safe.insertAdjacentHTML("beforeend", voFoot()); await sleep(300);
+      const h = st.scrollHeight; st.style.height = h + "px";
+      return await window.htmlToImage.toPng(st, { width: 1080, height: h, pixelRatio: 2, fontEmbedCSS: FONT_CSS || "", style: { left: "0", position: "static" } });
+    } finally { st.remove(); }
+  }
+
   /* ---------- giao diện ---------- */
   function open(api) {
     A = api; css(); SB = null; AUD = [];
     const wrap = document.createElement("div"); wrap.className = "vdWrap";
     wrap.innerHTML = `<div class="vdBox"><div class="vdTop"><h3>🎬 Video / Infographic bài giảng${A.no ? " – Câu " + A.no : ""}</h3><button class="btn sm ghost" data-a="x">✕ Đóng</button></div>
-      <div class="vdCtl"><select data-a="fmt"><option value="h">Ngang 16:9 (1920×1080)</option><option value="v">Dọc 9:16 (1080×1920)</option></select>
+      <div class="vdCtl"><select data-a="theme"><option value="vo">📒 Vở ô ly – viết tay động</option><option value="bang">🖥 Bảng hiện đại</option></select>
+        <select data-a="fmt"><option value="v">Dọc 9:16 (1080×1920) – Shorts/TikTok/Reels</option><option value="h">Ngang 16:9 (1920×1080)</option></select>
         <select data-a="voice">${VOICES.map(v => `<option value="${v[0]}">🎙 ${v[1]}</option>`).join("")}</select>
         <button class="btn sm primary" data-a="gen">🧠 Tạo kịch bản</button><button class="btn sm" data-a="play" disabled>▶ Xem trước</button><button class="btn sm" data-a="rec" disabled>⏺ Xuất video</button><button class="btn sm" data-a="ig" disabled>🖼 Infographic</button><button class="btn sm ghost" data-a="stop" hidden>■ Dừng</button></div>
       <div class="vdSt"></div>
-      <div class="vdGrid"><div class="vdSteps"><p class="muted sm">Bấm <b>Tạo kịch bản</b>: AI phân tích đề, lời giải và soạn các bước giảng (đọc đề → dữ kiện → bản chất → công thức → giải → kết luận → lưu ý → tổng kết). Thầy sửa được từng bước trước khi xuất.</p></div>
-        <div class="vdView"><canvas width="1920" height="1080"></canvas><div class="vdInfo"></div></div></div></div>`;
+      <div class="vdGrid"><div class="vdSteps"><p class="muted sm">Bấm <b>Tạo kịch bản</b>: AI soạn các bước giảng. Video kiểu <b>vở ô ly</b>: đọc đề → dừng 3 giây tự làm (đếm ngược 3–2–1) → phân tích → bài giải viết tay từng dòng → ghi nhớ → tổng hợp → cảnh kết Lớp học Thầy Minh · Zalo 0946111107. Thầy sửa được từng bước trước khi xuất.</p></div>
+        <div class="vdView"><canvas width="1080" height="1920"></canvas><div class="vdInfo"></div></div></div></div>`;
     document.body.append(wrap);
     const $ = s => wrap.querySelector(s), st = $(".vdSt");
     const say = (t, err) => { st.textContent = t; st.classList.toggle("err", !!err); };
@@ -246,11 +499,11 @@
           steps.innerHTML = (SB.kiemtra && SB.kiemtra !== "ok" ? `<div class="vdStep" style="--c:#dc2626"><div class="h">⚠️ AI phát hiện</div>${esc(SB.kiemtra)}</div>` : "") + stepsHTML();
           say(`✅ Kịch bản ${SB.steps.length} bước${SB.answer ? " · đáp án: " + SB.answer : ""}. Sửa nếu cần rồi bấm Xem trước hoặc Xuất video.`); }
         else if (a === "play" || a === "rec") { readSteps(steps); setBusy(true); $(".vdInfo").innerHTML = "";
-          const r = await play($(".vdView"), btn("fmt").value, btn("voice").value, a === "rec", say);
+          const r = await (btn("theme").value === "vo" ? playVo : play)($(".vdView"), btn("fmt").value, btn("voice").value, a === "rec", say);
           if (r.blob) { say(`✅ Xong video ${Math.round(r.total)} giây.` + (r.noVoice ? ` ⚠️ ${r.noVoice} bước không tạo được giọng đọc (hết lượt Gemini?).` : ""), !!r.noVoice);
             A.showResult(r.blob, true, { name: "Cau" + (A.no || "") + "-video" }); }
           else say(busy ? "Đã phát xong." : "Đã dừng."); }
-        else if (a === "ig") { readSteps(steps); setBusy(true); const url = await infographic(say);
+        else if (a === "ig") { readSteps(steps); setBusy(true); const url = await (btn("theme").value === "vo" ? voInfographic : infographic)(say);
           $(".vdInfo").innerHTML = `<p class="sm"><a class="btn sm primary" download="Cau${A.no || ""}-infographic.png" href="${url}">⬇ Tải ảnh PNG</a></p><img src="${url}" alt="Infographic">`; say("✅ Infographic xong."); }
       } catch (err) { say("⚠️ " + err.message, true); }
       setBusy(false);
