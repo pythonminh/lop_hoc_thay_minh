@@ -6,7 +6,7 @@
     congthuc: ["📘", "Công thức cần nhớ", "#2563eb"], giai: ["✍️", "Giải chi tiết", "#15803d"], y: ["✅", "Xét từng ý", "#15803d"],
     ketluan: ["🏁", "Kết luận", "#ea580c"], luuy: ["⚠️", "Sai lầm thường gặp", "#dc2626"], tongket: ["📌", "Tổng kết", "#1e3a8a"]
   };
-  const VOICES = [["Charon", "Nam trầm ấm"], ["Orus", "Nam rõ ràng"], ["Iapetus", "Nam nhẹ nhàng"], ["Fenrir", "Nam mạnh mẽ"]];
+  const VOICES = [["Charon", "Nam trầm ấm"], ["none", "Không giọng (nhanh)"], ["Orus", "Nam rõ ràng"], ["Iapetus", "Nam nhẹ nhàng"], ["Fenrir", "Nam mạnh mẽ"]];
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   let A, SB = null, AUD = [], busy = false;
@@ -80,7 +80,7 @@
   const AUDX = {};
   async function ttsBuf(text, ac, voice, say) {
     let buf = null, err = "";
-    if (text && text.trim()) {
+    if (text && text.trim() && voice !== "none") {
       for (let k = 0; k < 3 && !buf; k++) {
         try { const r = await window.LHMAdmin.aiTts(text, voice);
           const bin = atob(r.b64), n = bin.length >> 1, b = ac.createBuffer(1, n, r.rate), ch = b.getChannelData(0);
@@ -161,7 +161,7 @@
     const d = dims(fmt); const ac = new (window.AudioContext || window.webkitAudioContext)();
     say("Đang tạo giọng đọc…"); const auds = [];
     for (let i = 0; i < SB.steps.length; i++) { say(`Tạo giọng đọc bước ${i + 1}/${SB.steps.length}…`); auds.push(await audioFor(i, ac, voice, say)); }
-    const noVoice = auds.filter(a => !a.buf && SB.steps[auds.indexOf(a)].say).length;
+    const noVoice = voice === "none" ? 0 : auds.filter(a => !a.buf && SB.steps[auds.indexOf(a)].say).length;
     const frames = await buildFrames(fmt, say);
     // dòng thời gian
     const T = []; let t = 0.4;
@@ -413,7 +413,7 @@
     const auds = [];
     for (let i = 0; i < SB.steps.length; i++) { say(`Tạo giọng đọc bước ${i + 1}/${SB.steps.length}…`); auds.push(await audioFor(i, ac, voice, say)); }
     say("Tạo giọng đọc cảnh kết…"); const outroAud = await audioText("outro", OUTRO_SAY, ac, voice, say);
-    const noVoice = auds.filter((a, i) => !a.buf && SB.steps[i].say).length + (outroAud.buf ? 0 : 1);
+    const noVoice = voice === "none" ? 0 : auds.filter((a, i) => !a.buf && SB.steps[i].say).length + (outroAud.buf ? 0 : 1);
     const segs = await voFrames(fmt, say); const total = voTimeline(segs, auds, outroAud);
     const cv = view.querySelector("canvas"); cv.width = d.W; cv.height = d.H; view.classList.toggle("tall", fmt === "v"); const g = cv.getContext("2d");
     const dest = ac.createMediaStreamDestination(); const t0 = ac.currentTime + 0.3;
@@ -467,6 +467,43 @@
     } finally { st.remove(); }
   }
 
+
+  /* ---------- prompt dán sang Gemini (không gọi API, có ngay) ---------- */
+  const P_VIDEO = "# PROMPT V108 – VỞ Ô LY | V110 VỞ VIẾT TAY ĐỘNG\nInfographic 2D dọc như vở giáo viên ghi bài. Giấy trắng ô ly xanh nhạt, lề đỏ trái, viền gỗ mỏng; bút, thước, tẩy ngoài mép. Nền cố định, ô ly mờ, chữ viết tay ngay ngắn thẳng hàng. ĐỀ BÀI xanh dương, HÌNH VẼ cam, BÀI GIẢI xanh lá, GHI NHỚ nền vàng kem/xanh nhạt. Hình vẽ từng nét như bút, thước, compa; đường gióng và vectơ xuất hiện đúng thời điểm. Công thức LaTeX rõ nét, dấu bằng thẳng hàng, phân số và đơn vị đúng. Không slideshow cứng nhắc, không zoom giật.\n## V110 – VỞ VIẾT TAY ĐỘNG: QUY TẮC CHUNG\nXuất MP4 dọc 9:16, 1080×1920, 30 fps, H.264/AAC, một câu một clip. Tối ưu YouTube Shorts, TikTok, Facebook Reels. Vùng an toàn tham khảo trái 100 px, phải 200 px, trên 180 px, dưới 350 px; điều chỉnh theo giao diện thực tế. Mọi nội dung quan trọng, hình và thương hiệu nằm trong vùng an toàn. Chữ 44–52 px trở lên, công thức từ 48 px; chia trang nếu dài, không ép chữ nhỏ. Thời lượng ưu tiên đủ giải, không bắt buộc dưới 60 giây; câu dễ khoảng 60–90 giây, câu khó dài hơn. Không cần ảnh chân dung, không bắt buộc hiệu ứng che ống kính.\n\n## CHỮ VIẾT TAY GIÁO VIÊN\nChữ viết tay tiếng Việt đẹp, ngay ngắn, rõ dấu. Ưu tiên Patrick Hand, Kalam hoặc font tương đương sau khi kiểm tra đủ glyph tiếng Việt; nếu thiếu dấu dùng font hỗ trợ tiếng Việt. Dựng chữ bằng lớp văn bản thực, công thức bằng LaTeX/SVG chính xác; không dùng AI tạo ảnh tự vẽ chữ. Nét viết xuất hiện từ trái sang phải theo cụm chữ hoặc dòng công thức, đồng bộ lời giảng, giữ nguyên khi viết xong. Dấu bằng thẳng hàng; phân số, căn, số mũ, vectơ, đơn vị, dấu phẩy thập phân đúng chuẩn. Đầu bút tùy chọn, không che chữ. Không hiện kết quả trước phép tính.\n\n## BỐN VÙNG RIÊNG\nA. ĐỀ BÀI: nhãn xanh dương đậm, nền xanh rất nhạt hoặc gạch chân; chữ mực tối. Môn học • lớp • chủ đề • số câu. Hiện nguyên văn đề, đủ A/B/C/D hoặc a/b/c/d, yêu cầu TLN/tự luận, bảng, hình gốc/TikZ ngay khi đọc đề. Không hiện đáp án hoặc gợi ý sớm.\nB. HÌNH VẼ: nhãn cam, vùng đủ lớn, không chồng lên chữ. Hình gốc hiện trước lúc học sinh tự làm; sau khoảng dừng vẽ lại từng nét hoặc chú thích trực tiếp, tô nổi dữ kiện cần xét. Dùng SVG/vector/TikZ chính xác: trục, đơn vị, mốc, đường gióng, điểm, phương chiều vectơ, tỉ lệ tương đối. Kẻ đường thẳng như thước, đường tròn như compa; vẽ trục rồi mốc, đường biểu diễn, đường gióng. Đồ thị li độ/độ dịch chuyển xanh dương, vận tốc đỏ, gia tốc tím. Hình học, bảng biến thiên, mô hình khoa học đúng bản chất. Không bịa điểm hoặc dữ kiện; nếu thiếu hình gốc chỉ dựng phần xác định được và ghi “Sơ đồ minh họa từ dữ kiện”; thiếu hình thiết yếu thì yêu cầu bổ sung. Bài không cần hình có thể dùng bảng/sơ đồ dữ kiện hữu ích hoặc bỏ vùng hình.\nC. BÀI GIẢI: nhãn xanh lá, chữ xanh đậm/đen; công thức trọng tâm gạch chân hoặc khung xanh dương, bẫy và lưu ý mực đỏ, đáp án khoanh xanh lá. Dữ kiện → đổi đơn vị nếu cần → công thức và điều kiện → biến đổi → thay số → kết quả có đơn vị → kết luận. Viết từng dòng theo lời giảng. Không trộn đề với giải, không che hình.\nD. GHI NHỚ: nhãn riêng, nền vàng kem/xanh lá nhạt; công thức, điều kiện, lỗi dễ sai, cách tính nhanh có căn cứ và đáp án. Không thay lời giải. Chia trang theo từng phần nếu nội dung dài, giữ số câu nhất quán.\n\n## ĐỌC CHẬM RÃI – TỐC ĐỘ ƯU TIÊN\nGiọng nam tiếng Việt trưởng thành khoảng 43 tuổi, ấm áp, điềm đạm như giáo viên giảng trực tiếp; phát âm rõ dấu, số, đơn vị và công thức. Nhịp đọc tham khảo 100–120 từ/phút đối với văn xuôi, chậm hơn khi đọc công thức, số liệu, đoạn khó; không ép cứng tốc độ. Không tăng tốc âm thanh, không nuốt chữ, không nói dồn, không đọc nhanh để vừa thời lượng. Ngắt tự nhiên 0,5–1 giây giữa câu, 1–2 giây sau dữ kiện quan trọng/công thức/phép tính mới; dành thêm thời gian cho hình vẽ và kết quả để học sinh theo kịp. Viết xong từng dòng rồi giữ đủ lâu để đọc. Không chuyển cảnh khi chưa đọc và giải thích xong. Nhạc nền nhẹ, không lấn giọng. Không tự nhận giọng tổng hợp là giọng thật. Nếu thời lượng không đủ, kéo dài video thay vì tăng tốc đọc.\n\n## DỪNG 3 GIÂY SAU KHI ĐỌC ĐỀ\nSau khi đọc xong toàn bộ đề, giữ đề + hình gốc + phương án tĩnh ít nhất 3 giây, không zoom/cuộn/chuyển cảnh, không đọc lời giải, không lộ công thức hoặc đáp án. Hiện “Em hãy tự làm bài trước khi xem lời giải!” và “Có thể nhấn dừng video để suy nghĩ thêm.” Đếm ngược nhỏ 3 → 2 → 1, mỗi số 1 giây, không che đề. MP4 vẫn phát bình thường; người xem dùng nút tạm dừng của nền tảng, không giả nút tương tác. Đề dài chia trang đọc rõ, giữ đủ dữ kiện và hình để học sinh chủ động dừng, không thu nhỏ chữ.\n\n## TRÌNH TỰ PHÂN CẢNH\n1. ĐỌC ĐỀ: vào thẳng đề, hiện nguyên văn và hình gốc, đọc rõ ràng, đủ nội dung.\n2. TỰ SUY NGHĨ: giữ tĩnh ít nhất 3 giây sau khi đọc xong, đếm ngược.\n3. VẼ HÌNH / PHÂN TÍCH: vẽ từng nét, làm nổi dữ kiện, đọc chậm từng mốc; nếu không cần hình, phân tích dữ kiện.\n4. BÀI GIẢI: viết và giải thích từng bước, ngắt nghỉ phù hợp, chốt sau kiểm chứng.\n5. GHI NHỚ / ĐÁP ÁN: khoanh hoặc ghi kết quả, nêu phương pháp và lỗi dễ sai.\n6. TỔNG HỢP: đề, hình, lời giải đầy đủ giữ tĩnh ít nhất 3 giây, Đúng/Sai ít nhất 5 giây; chia trang nếu dài để học sinh dừng/chụp màn hình.\n7. OUTRO riêng sau tổng hợp. Không tính thời gian đọc đề, đếm ngược, Outro vào thời lượng giải. Không hy sinh độ rõ hoặc tốc độ đọc vì giới hạn clip.\n\n## QUY ĐỊNH TỪNG LOẠI CÂU\nTN đủ A/B/C/D, chỉ khoanh xanh phương án đúng sau giải. Đúng/Sai: từng ý a–d nguyên văn, ít nhất 5 giây phân tích thực chất mỗi ý (không tính đọc đề), kết luận sau kiểm chứng, đúng xanh/sai đỏ, chỉ rõ sai ở đâu; bảng tổng kết ít nhất 5 giây. TLN: có đơn vị trong phép tính, giải thích làm tròn, ô ĐÁP ÁN GHI PHIẾU đúng định dạng. Tự luận đủ từng yêu cầu và lập luận.\nCasio chỉ khi cần: ClassWiz cố định, LCD lớp chữ riêng, từng phím cập nhật đúng ký tự, chỉ hiện kết quả sau dấu bằng, giữ ít nhất 3 giây; không bịa thao tác, không che công thức. Bài đơn giản tính trực tiếp trên vở.\n\n## OUTRO THƯƠNG HIỆU BẮT BUỘC\nCảnh riêng sau tổng hợp, khoảng 6–9 giây hoặc lâu hơn để đọc chậm rõ, giữ nền vở, nét viết tay hiện từng dòng, hình sách/bút nhẹ. Không nhấp nháy, không che lời giải. Hiện chính xác:\nLỚP HỌC THẦY MINH\nTOÁN – VẬT LÍ THPT\nHiểu bản chất – Vững phương pháp\nZalo: 0946111107\n#LophocThayMinh\nTên lớp và Zalo lớn nhất, giữ số điện thoại tĩnh ít nhất 3 giây trong vùng an toàn. Giọng nam đọc chậm rõ “Lớp học Thầy Minh. Liên hệ Zalo: không chín bốn sáu, một một một, một không bảy.” Nhạc kết nhẹ, chuyển tối tự nhiên. Không bịa lịch học, học phí hoặc cam kết điểm. Chân trang cảnh học tập: #LophocThayMinh • Zalo: 0946111107. Nếu dùng ảnh chân dung, chỉ dùng ảnh tham chiếu đã cung cấp, không đổi nhận diện.\n\n## KIỂM TRA\nGiữ nguyên đề, ID, thứ tự, dữ kiện, hình gốc/TikZ, bảng, phương án. Kiểm tra phép tính độc lập; nguồn mâu thuẫn phải báo rõ, không sửa âm thầm. Kiểm tra đủ dấu tiếng Việt, công thức, đồ thị, phân vùng, khoảng dừng 3 giây, không lộ đáp án, chữ không chồng/tràn, vùng an toàn, tốc độ đọc chậm và đồng bộ, tổng hợp và Outro đúng Zalo. Nếu không hỗ trợ xuất MP4, nêu giới hạn và cung cấp timeline, lời thoại, hình vector, phương án dựng khả thi; không báo đã xuất khi chưa có.";
+  const P_IG = "# PROMPT V108 – VỞ Ô LY | V110 VỞ VIẾT TAY ĐỘNG\nInfographic 2D dọc như vở giáo viên ghi bài. Giấy trắng ô ly xanh nhạt, lề đỏ trái, viền gỗ mỏng; bút, thước, tẩy ngoài mép. Nền cố định, ô ly mờ, chữ viết tay ngay ngắn thẳng hàng. ĐỀ BÀI xanh dương, HÌNH VẼ cam, BÀI GIẢI xanh lá, GHI NHỚ nền vàng kem/xanh nhạt. Hình vẽ từng nét như bút, thước, compa; đường gióng và vectơ xuất hiện đúng thời điểm. Công thức LaTeX rõ nét, dấu bằng thẳng hàng, phân số và đơn vị đúng. Không slideshow cứng nhắc, không zoom giật.\n\nXuất 1 ảnh PNG dọc 1080×1920 (hoặc dài hơn nếu cần), đủ 4 vùng ĐỀ BÀI · HÌNH VẼ · BÀI GIẢI · GHI NHỚ, chân trang #LophocThayMinh • Zalo: 0946111107. Giữ nguyên đề, phương án, dữ kiện; kiểm tra lại phép tính, báo rõ nếu nguồn mâu thuẫn, không sửa âm thầm.";
+  const TYPE_NAME = { TN: "Trắc nghiệm nhiều lựa chọn", DS: "Trắc nghiệm đúng/sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
+  const plainTex = t => String(t || "").replace(/\\True\s*/g, "").replace(/\n{3,}/g, "\n\n").trim();
+  function buildPrompt(kind) {
+    const q = A.q, i = A.info || {}, L = q.type === "TN" ? "ABCDEF" : "abcdef";
+    const opts = (q.options || []).map((o, k) => `${L[k]}) ${plainTex(o.text)}`).join("\n");
+    let ans = "";
+    if (q.type === "TN") ans = L[(q.options || []).findIndex(o => o.ok)] || "";
+    else if (q.type === "DS") ans = (q.options || []).map((o, k) => `${L[k]}) ${o.ok ? "Đúng" : "Sai"}`).join("; ");
+    else if (q.answer) ans = plainTex(q.answer);
+    const topic = [i.subject, i.grade ? "Lớp " + String(i.grade).replace(/^Lớp\s*/, "") : "", i.lesson].filter(Boolean).join(" · ");
+    const data = ["DỮ LIỆU CÂU HỎI:", `CÂU ${A.no || 1} · ${TYPE_NAME[q.type] || q.type}${q.level ? " · Mức: " + q.level : ""}`,
+      i.path ? "Tệp nguồn: " + i.path : "", "Đề bài:", plainTex(q.stem), opts, ans ? "Đáp án nguồn: " + ans : "",
+      q.solution ? "Lời giải nguồn:\n" + plainTex(q.solution) : "", "", "LaTeX gốc (bao gồm TikZ nếu có):", A.src || ""].filter(x => x !== "").join("\n");
+    return (kind === "ig" ? P_IG : P_VIDEO) + "\n\n" + (kind === "ig" ? "CHẾ ĐỘ XUẤT: 1 câu · 1 ảnh infographic dọc." : "CHẾ ĐỘ XUẤT: 1 câu · 1 clip dọc riêng, giải theo thứ tự nguồn.") +
+      "\nCHỦ ĐỀ: " + topic + "\n\n" + data;
+  }
+  function promptPanel() {
+    let kind = "video";
+    const box = document.createElement("div"); box.className = "vdWrap"; box.style.zIndex = 10001;
+    box.innerHTML = `<div class="vdBox" style="max-width:900px"><div class="vdTop"><h3>📋 Prompt dán sang Gemini</h3><button class="btn sm ghost" data-p="x">✕ Đóng</button></div>
+      <div class="vdCtl"><select data-p="k"><option value="video">🎬 Video vở ô ly (V110)</option><option value="ig">🖼 Infographic vở ô ly (V108)</option></select>
+      <button class="btn sm primary" data-p="copy">📋 Chép</button><a class="btn sm" href="https://gemini.google.com/app" target="_blank" rel="noopener">✨ Mở Gemini ↗</a></div>
+      <p class="muted sm" style="margin:6px 0">Đã chép sẵn. Mở Gemini, dán (Ctrl+V) rồi gửi. Muốn ra video thì chọn công cụ <b>Video</b> trong Gemini (nếu tài khoản có).</p>
+      <textarea style="width:100%;height:60vh;font:13px/1.45 ui-monospace,Consolas,monospace" spellcheck="false"></textarea></div>`;
+    document.body.append(box);
+    const ta = box.querySelector("textarea"), cb = box.querySelector("[data-p=copy]");
+    const copy = async () => { try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand("copy"); } cb.textContent = "✅ Đã chép"; };
+    const fill = () => { ta.value = buildPrompt(kind); copy(); };
+    box.querySelector("[data-p=k]").onchange = e => { kind = e.target.value; cb.textContent = "📋 Chép"; fill(); };
+    box.addEventListener("click", e => { const p = e.target.closest("[data-p]")?.dataset.p; if (p === "x") box.remove(); else if (p === "copy") copy(); });
+    fill();
+  }
+
   /* ---------- giao diện ---------- */
   function open(api) {
     A = api; css(); SB = null; AUD = [];
@@ -475,7 +512,7 @@
       <div class="vdCtl"><select data-a="theme"><option value="vo">📒 Vở ô ly – viết tay động</option><option value="bang">🖥 Bảng hiện đại</option></select>
         <select data-a="fmt"><option value="v">Dọc 9:16 (1080×1920) – Shorts/TikTok/Reels</option><option value="h">Ngang 16:9 (1920×1080)</option></select>
         <select data-a="voice">${VOICES.map(v => `<option value="${v[0]}">🎙 ${v[1]}</option>`).join("")}</select>
-        <button class="btn sm primary" data-a="gen">🧠 Tạo kịch bản</button><button class="btn sm" data-a="play" disabled>▶ Xem trước</button><button class="btn sm" data-a="rec" disabled>⏺ Xuất video</button><button class="btn sm" data-a="ig" disabled>🖼 Infographic</button><button class="btn sm ghost" data-a="stop" hidden>■ Dừng</button></div>
+        <button class="btn sm primary" data-a="pr" title="Tạo ngay, không tốn lượt AI">📋 Prompt Gemini</button><button class="btn sm" data-a="gen">🧠 Tạo kịch bản</button><button class="btn sm" data-a="play" disabled>▶ Xem trước</button><button class="btn sm" data-a="rec" disabled>⏺ Xuất video</button><button class="btn sm" data-a="ig" disabled>🖼 Infographic</button><button class="btn sm ghost" data-a="stop" hidden>■ Dừng</button></div>
       <div class="vdSt"></div>
       <div class="vdGrid"><div class="vdSteps"><p class="muted sm">Bấm <b>Tạo kịch bản</b>: AI soạn các bước giảng. Video kiểu <b>vở ô ly</b>: đọc đề → dừng 3 giây tự làm (đếm ngược 3–2–1) → phân tích → bài giải viết tay từng dòng → ghi nhớ → tổng hợp → cảnh kết Lớp học Thầy Minh · Zalo 0946111107. Thầy sửa được từng bước trước khi xuất.</p></div>
         <div class="vdView"><canvas width="1080" height="1920"></canvas><div class="vdInfo"></div></div></div></div>`;
@@ -490,6 +527,7 @@
       if (a === "x") { busy = false; wrap.remove(); return; }
       if (a === "stop") { busy = false; return; }
       if (busy) return;
+      if (a === "pr") { promptPanel(); return; }
       if (!window.LHMAdmin?.hasAI()) {
         const k = (prompt("Chưa có khóa Gemini API.\nTạo miễn phí tại aistudio.google.com/apikey rồi dán vào đây (một lần):") || "").trim(); if (!k) return;
         try { await window.LHMAdmin.setGeminiKey(k); } catch {} }
