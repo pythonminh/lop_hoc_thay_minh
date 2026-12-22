@@ -55,10 +55,10 @@
     ].filter(x => x !== "").join("\n");
   }
 
-  async function ask(sys, msgs) {
-    if (adminAI()) return await window.LHMAdmin.aiChat(sys, msgs);
+  async function ask(sys, msgs, json) {
+    if (adminAI()) return await window.LHMAdmin.aiChat(sys, msgs, { json: !!json });
     if (await server()) {
-      const r = await fetch(AI_API + "/ask", { method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system: sys, messages: msgs }) });
+      const r = await fetch(AI_API + "/ask", { method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system: sys, messages: msgs, json: !!json }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw Error(d.error || ("Máy chủ AI lỗi " + r.status));
       return d.text || "";
@@ -66,6 +66,24 @@
     return null; // không có đường gọi trực tiếp
   }
 
+  // đọc JSON đề AI soạn: bỏ rào ```, sửa dấu \ của LaTeX chưa nhân đôi, chuẩn hóa đáp án
+  function parseQuiz(out, t) {
+    let s = String(out || "").replace(/```(?:json)?/gi, "");
+    const a = s.indexOf("{"), b = s.lastIndexOf("}"); if (a < 0 || b <= a) return null;
+    s = s.slice(a, b + 1);
+    let d = null;
+    for (const fix of [x => x, x => x.replace(/(^|[^\\])\\(?=[a-zA-Z]{2,}|[{}()[\],;!|])/g, "$1\\\\"), x => x.replace(/\\/g, "\\\\").replace(/\\\\(["\\/])/g, "\\$1")]) {
+      try { const v = JSON.parse(fix(s)); if (/[\f\t\b\r]/.test(JSON.stringify(v).replace(/\\[ntr"\\/]/g, "")) || /[\f\t\b\r]/.test(Object.values(v).flat().join(" "))) continue; d = v; break; } catch {}
+    }
+    if (!d || !d.stem) return null;
+    d.type = d.type || t;
+    if (d.type === "TN") { if (!Array.isArray(d.options) || d.options.length < 2) return null;
+      if (typeof d.answer === "string") { const L = d.answer.trim().toUpperCase(); d.answer = /^[A-D]/.test(L) ? L.charCodeAt(0) - 65 : +L; }
+      d.answer = Math.max(0, Math.min(d.options.length - 1, +d.answer || 0)); }
+    if (d.type === "DS") { if (!Array.isArray(d.items) || d.items.length < 2) return null;
+      d.answer = (d.answer || []).map(x => x === true || /^(true|đúng|đ|1)$/i.test(String(x).trim())); }
+    return d;
+  }
   const toSpeech = t => String(t).replace(/\$\$?([^$]+)\$\$?/g, (_, m) => " " + m
       .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "$1 phần $2").replace(/\\sqrt\{([^{}]*)\}/g, "căn $1")
       .replace(/\^\{?2\}?/g, " bình phương").replace(/\^\{?3\}?/g, " lập phương").replace(/\\cdot|\\times/g, " nhân ")
@@ -271,9 +289,10 @@
       const req = `NHIỆM VỤ: Soạn MỘT câu ${t === "TN" ? "trắc nghiệm 4 phương án (đúng 1)" : t === "DS" ? "đúng/sai có 4 ý" : "trả lời ngắn (đáp số là một số)"} ${want ? `theo yêu cầu của em: "${want}" (vẫn bám kiến thức của câu trên)` : "TƯƠNG TỰ câu trên"}: cùng mức độ, đổi số liệu/ngữ cảnh, KHÔNG trùng đề cũ, đáp án phải chính xác (tự kiểm tra lại phép tính). Công thức viết LaTeX trong $...$. Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác, theo mẫu: ${fmt}`;
       let wait = document.createElement("div"); wait.className = "askTyping"; wait.innerHTML = "<i></i><i></i><i></i>"; log.append(wait); log.scrollTop = log.scrollHeight;
       try {
-        const out = await ask(sys, [{ role: "user", text: req }]); wait.remove();
-        const m = /\{[\s\S]*\}/.exec(out || ""); if (!m) throw Error("AI chưa soạn được bài, em bấm lại nhé.");
-        const d = JSON.parse(m[0]); await quiz(d);
+        let d = null;
+        for (let k = 0; k < 2 && !d; k++) d = parseQuiz(await ask(sys, [{ role: "user", text: req }], true), t); // lỗi thì tự thử lại 1 lần
+        wait.remove(); if (!d) throw Error("AI chưa soạn được bài, em bấm lại nhé.");
+        await quiz(d);
       } catch (e) { wait.remove(); add("sys", "⚠️ " + (e.message || e)); }
       busy = false;
     }

@@ -521,11 +521,14 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
   }
 
   // trò chuyện văn bản (Hỏi AI trên từng câu): system + lịch sử [{role:"user"|"model", text}]
-  async function aiChat(system, msgs) {
+  // gemini-2.5 tính cả phần "suy nghĩ" vào giới hạn chữ → nới giới hạn, giới hạn suy nghĩ để không bị cụt
+  const chatCfg = (model, json) => Object.assign({ temperature: json ? 0.5 : 0.4, maxOutputTokens: 8192 }, json ? { responseMimeType: "application/json" } : {},
+    /2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: json ? 1024 : 256 } } : {});
+  async function aiChat(system, msgs, opt = {}) {
     const key = get(K.gm); if (!key) throw Error("Chưa có khóa Gemini.");
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent?key=${encodeURIComponent(key)}`, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: msgs.map(m => ({ role: m.role === "model" ? "model" : "user", parts: [{ text: m.text }] })), generationConfig: { temperature: 0.4, maxOutputTokens: 2048 } })
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: msgs.map(m => ({ role: m.role === "model" ? "model" : "user", parts: [{ text: m.text }] })), generationConfig: chatCfg(get(K.model) || "gemini-2.5-flash", opt.json) })
     });
     const d = await r.json(); if (!r.ok) throw Error(d.error?.message || r.status);
     return (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
