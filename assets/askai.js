@@ -7,7 +7,9 @@
 (() => {
   const AI_API = "https://lhm-ai.lienminh102.workers.dev";
   const TYPE_NAME = { TN: "Trắc nghiệm nhiều lựa chọn", DS: "Trắc nghiệm đúng/sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
-  const QUICK = [["why", "Vì sao đáp án là như vậy?"], ["easy", "Giải thích lại thật dễ hiểu, từng bước giúp em."], ["mine", "Bài làm của em sai ở đâu?"], ["tip", "Cho em mẹo nhớ / cách làm nhanh dạng này."], ["sim", "Cho em 1 bài tương tự (chưa có đáp án) để tự luyện."]];
+  const QUICK = [["why", "Vì sao?", "Vì sao đáp án là như vậy?"], ["easy", "Giải thích dễ hiểu", "Giải thích lại thật dễ hiểu, từng bước giúp em."], ["mine", "Em sai ở đâu?", "Bài làm của em sai ở đâu?"], ["tip", "Mẹo nhớ", "Cho em mẹo nhớ / cách làm nhanh dạng này."], ["sim", "Bài tương tự", "Cho em 1 bài tương tự (chưa có đáp án) để tự luyện."]];
+  const ZALO = "https://zalo.me/0946111107";
+  const bump = k => { let n = 0; try { n = (+localStorage.getItem(k) || 0) + 1; localStorage.setItem(k, n); } catch {} return n; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const clean = t => String(t || "").replace(/\\True\s*/g, "").replace(/\n{3,}/g, "\n\n").trim();
   let serverOK = null; // null: chưa thử
@@ -26,9 +28,12 @@
     else if (q.type === "DS") ans = (q.options || []).map((x, k) => `${L[k]}) ${x.ok ? "Đúng" : "Sai"}`).join("; ");
     else if (q.answer != null) ans = clean(q.answer);
     return [
-      `Bạn là trợ giảng AI của "Lớp học Thầy Minh" (môn ${f.subject || ""}, ${f.grade || ""}${f.lesson ? ", " + f.lesson : ""}).`,
+      `Bạn là "Trợ lý của Thầy Minh" – trợ lý AI của Lớp học Thầy Minh (môn ${f.subject || ""}, ${f.grade || ""}${f.lesson ? ", " + f.lesson : ""}).`,
       "Học sinh vừa làm câu hỏi dưới đây và muốn hỏi lại. Quy tắc trả lời:",
-      "- Tiếng Việt, thân thiện, xưng \"thầy\" hoặc \"mình\", gọi học sinh là \"em\"; ngắn gọn (tối đa khoảng 150 chữ trừ khi em yêu cầu chi tiết), chia bước rõ ràng.",
+      "- Tiếng Việt, thân thiện; tự xưng \"mình\" (là trợ lý, không xưng là thầy), gọi học sinh là \"em\", nhắc đến giáo viên là \"Thầy Minh\".",
+      "- Trả lời thành 2–4 TIN NHẮN NGẮN (mỗi tin 1–3 câu, không quá 45 chữ), các tin ngăn cách bằng một dòng chỉ có ===.",
+      "- Đi lần lượt, có hệ thống: tin 1 nêu ý chính/kết luận; tin tiếp theo giải thích bước then chốt (công thức → thay số → kết quả); tin cuối là mẹo, lưu ý hoặc một câu hỏi ngắn kiểm tra em đã hiểu chưa. Em yêu cầu chi tiết hơn thì mới giảng dài.",
+      "- Dòng cuối cùng ghi đúng dạng: GỢI Ý: <câu em có thể hỏi tiếp 1> | <câu hỏi tiếp 2> (mỗi câu ≤ 8 chữ).",
       "- Công thức viết LaTeX trong $...$; đơn vị, số thập phân dùng dấu phẩy kiểu Việt Nam.",
       "- Bám sát đề, đáp án và lời giải chuẩn bên dưới. Nếu thấy đáp án/lời giải nguồn có vẻ sai thì nói rõ để em hỏi lại thầy.",
       "- Nếu em làm sai, chỉ đúng chỗ sai và vì sao, rồi gợi ý cách tránh.",
@@ -102,10 +107,21 @@
 .askBox{width:min(460px,100%);height:100%;background:var(--card,#fff);display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
 .askTop{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line,#e5e7eb)}
 .askTop h3{margin:0;font-size:16px;flex:1}
-.askChips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line,#e5e7eb)}
-.askChips button{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;cursor:pointer}
-.askLog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
-.askMsg{max-width:92%;padding:8px 12px;border-radius:14px;line-height:1.5;font-size:15px;overflow-wrap:anywhere}
+.askChips{display:flex;gap:6px;padding:7px 12px;border-bottom:1px solid var(--line,#e5e7eb);overflow-x:auto;scrollbar-width:none;flex:none}
+.askChips::-webkit-scrollbar{display:none}
+.askChips button,.askNext button{flex:none;white-space:nowrap;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;cursor:pointer}
+.askNext{display:flex;flex-wrap:wrap;gap:5px;align-self:flex-start;max-width:92%}
+.askNext button{background:#fff}
+.askTyping{align-self:flex-start;background:#f1f5f9;border-radius:14px;padding:8px 12px;display:flex;gap:4px}
+.askTyping i{width:6px;height:6px;border-radius:50%;background:#94a3b8;animation:askDot 1s infinite}
+.askTyping i:nth-child(2){animation-delay:.15s}.askTyping i:nth-child(3){animation-delay:.3s}
+@keyframes askDot{50%{transform:translateY(-4px);opacity:.5}}
+.askMsg.promo{align-self:stretch;max-width:none;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fdba74;color:#7c2d12;font-size:13.5px}
+.askMsg.promo a{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;background:#0068ff;color:#fff;text-decoration:none;font-weight:600}
+.askLog{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.askMsg{max-width:85%;padding:6px 11px;border-radius:14px;line-height:1.45;font-size:14px;overflow-wrap:anywhere}
+.askMsg.ai+.askMsg.ai{border-top-left-radius:4px}
+.askMsg p{margin:0}
 .askMsg.me{align-self:flex-end;background:#2563eb;color:#fff;border-bottom-right-radius:4px}
 .askMsg.ai{align-self:flex-start;background:#f1f5f9;color:#0f172a;border-bottom-left-radius:4px}
 .askMsg.ai .spk{float:right;margin-left:6px;border:0;background:none;cursor:pointer;font-size:16px}
@@ -126,10 +142,10 @@
     css();
     const sys = context(o), msgs = [];
     const wrap = document.createElement("div"); wrap.className = "askWrap";
-    wrap.innerHTML = `<div class="askBox"><div class="askTop"><h3>🤖 Hỏi AI – Câu ${esc(o.q.dno || o.q.no || "")}</h3>
+    wrap.innerHTML = `<div class="askBox"><div class="askTop"><h3>🤖 Trợ lý Thầy Minh · Câu ${esc(o.q.dno || o.q.no || "")}</h3>
       <a class="btn sm" data-k="gem" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Chép câu hỏi kèm đề, mở Gemini (có trò chuyện bằng giọng nói trên app)">✨ Gemini</a>
       <button class="btn sm ghost" data-k="x">✕</button></div>
-      <div class="askChips">${QUICK.map(([k, t]) => `<button data-q="${k}">${esc(t.replace(/\.$|\?$/, ""))}</button>`).join("")}</div>
+      <div class="askChips">${QUICK.map(([k, l]) => `<button data-q="${k}">${esc(l)}</button>`).join("")}</div>
       <div class="askLog"></div>
       <div class="askIn"><button class="mic" data-k="mic" title="Nói câu hỏi">🎤</button><textarea rows="1" placeholder="Em hỏi gì về câu này? (Enter để gửi)"></textarea><button class="btn primary" data-k="send">Gửi</button></div>
       <div class="askFoot"><label><input type="checkbox" data-k="tts"> 🔊 Tự đọc câu trả lời</label><span class="askMode"></span></div></div>`;
@@ -146,9 +162,18 @@
       log.scrollTop = log.scrollHeight; return d;
     };
     const direct = adminAI() || await server();
-    $(".askMode").textContent = adminAI() ? "· Gemini (khóa ADMIN)" : direct ? "· Trợ giảng AI" : "";
-    if (!direct) add("sys", "Trợ giảng AI trực tiếp chưa bật. Em gõ hoặc nói câu hỏi rồi bấm Gửi: câu hỏi kèm đề sẽ được chép sẵn và mở Gemini, em chỉ cần dán (Ctrl+V / giữ để dán).");
-    else add("ai", "Chào em! Em muốn hỏi gì về câu này? Có thể bấm nhanh một gợi ý phía trên hoặc bấm 🎤 để nói.");
+    $(".askMode").textContent = adminAI() ? "· Gemini (khóa ADMIN)" : direct ? "· Trợ lý AI" : "";
+    const promo = (n, what) => { const d = document.createElement("div"); d.className = "askMsg promo";
+      d.innerHTML = `📚 Em đã hỏi trợ lý ${n} ${what || "lần"} rồi, rất chăm đó! Để được <b>Thầy Minh</b> giảng trực tiếp, bổ sung kiến thức nền và luyện đề bài bản, em nên đăng ký <b>Lớp học Thầy Minh</b>.<br><a href="${ZALO}" target="_blank" rel="noopener">💬 Nhắn Zalo 0946111107</a>`;
+      log.append(d); log.scrollTop = log.scrollHeight; };
+    const opens = bump("lhm-ask-open");
+    if (!direct) add("sys", "Trợ lý AI trực tiếp chưa bật. Em gõ hoặc nói câu hỏi rồi bấm Gửi: câu hỏi kèm đề sẽ được chép sẵn và mở Gemini, em chỉ cần dán (Ctrl+V / giữ để dán).");
+    else { await add("ai", "Chào em 👋 Mình là trợ lý của Thầy Minh."); await add("ai", "Em muốn hỏi gì về câu này? Bấm nhanh một gợi ý ở trên hoặc bấm 🎤 để nói nhé."); }
+    // đếm số câu khác nhau đã hỏi trong cùng một bài
+    let perFile = 0;
+    try { const k = "lhm-ask-f-" + ((o.f && (o.f.id || o.f.path)) || ""), set = new Set(JSON.parse(localStorage.getItem(k) || "[]")); set.add(String(o.q.dno || o.q.no)); perFile = set.size; localStorage.setItem(k, JSON.stringify([...set])); } catch {}
+    if (perFile >= 3 && perFile % 3 === 0) promo(perFile, "câu trong bài này");
+    else if (opens >= 5 && opens % 5 === 0) promo(opens);
     const gemPrompt = qtext => sys + "\n\nCÂU HỎI CỦA HỌC SINH: " + qtext;
     const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
     $('[data-k="gem"]').onclick = () => { copy(gemPrompt(ta.value.trim() || "Giải thích giúp em câu này.")); };
@@ -163,20 +188,34 @@
         add("sys", (ok ? "✅ Đã chép câu hỏi kèm đề. Dán vào Gemini rồi gửi nhé." : "Không chép tự động được: em bấm ✨ Gemini rồi dán đề thủ công.") + (w ? "" : " (Trình duyệt chặn mở tab: bấm nút ✨ Gemini ở trên.)"));
         return;
       }
-      await add("me", text);
-      busy = true; const wait = await add("sys", "⏳ Đang suy nghĩ…");
+      await add("me", text); log.querySelectorAll(".askNext").forEach(x => x.remove());
+      busy = true; const typing = () => { const t = document.createElement("div"); t.className = "askTyping"; t.innerHTML = "<i></i><i></i><i></i>"; log.append(t); log.scrollTop = log.scrollHeight; return t; };
+      let wait = typing();
       msgs.push({ role: "user", text });
       try {
         const out = await ask(sys, msgs.slice(-12)); wait.remove();
-        msgs.push({ role: "model", text: out }); await add("ai", out);
-        if (tts.checked) speakText(out, wrap.querySelector(".askMsg.ai:last-child .spk"));
+        msgs.push({ role: "model", text: out });
+        // tách: các tin ngắn (===) và dòng GỢI Ý
+        let body = out, next = [];
+        const gm = /^\s*(?:\*\*)?GỢI Ý(?:\*\*)?\s*:\s*(.+)$/im.exec(body);
+        if (gm) { next = gm[1].split("|").map(x => x.replace(/[*<>]/g, "").trim()).filter(Boolean).slice(0, 3); body = body.slice(0, gm.index); }
+        const parts = body.split(/^\s*={3,}\s*$/m).map(x => x.trim()).filter(Boolean);
+        if (tts.checked) speakText(parts.join(". "));
+        for (const [i, pt] of parts.entries()) {
+          if (i) { wait = typing(); await new Promise(r => setTimeout(r, Math.min(1600, 450 + pt.length * 12))); wait.remove(); }
+          await add("ai", pt);
+        }
+        if (next.length) { const nx = document.createElement("div"); nx.className = "askNext";
+          nx.innerHTML = next.map(x => `<button data-n="${esc(x)}">${esc(x)}</button>`).join(""); log.append(nx); log.scrollTop = log.scrollHeight; }
+        const n = bump("lhm-ask-n"); if (n === 5 || (n > 5 && n % 10 === 0)) promo(n);
       } catch (e) { wait.remove(); msgs.pop(); add("sys", "⚠️ " + (e.message || e) + " — em có thể bấm ✨ Gemini để hỏi."); }
       busy = false;
     };
     wrap.addEventListener("click", e => {
       if (e.target === wrap) { close(); return; }
       const k = e.target.closest("[data-k]")?.dataset.k, qk = e.target.closest("[data-q]")?.dataset.q;
-      if (qk) { const t = QUICK.find(x => x[0] === qk)[1]; send(qk === "mine" && !o.mine ? "Em chưa làm câu này, giải thích giúp em cách làm." : t); }
+      const nb = e.target.closest("[data-n]"); if (nb) { send(nb.dataset.n); return; }
+      if (qk) { const t = QUICK.find(x => x[0] === qk)[2]; send(qk === "mine" && !o.mine ? "Em chưa làm câu này, giải thích giúp em cách làm." : t); }
       if (k === "x") close();
       if (k === "send") send(ta.value);
       if (k === "mic") mic();
