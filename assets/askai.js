@@ -19,6 +19,27 @@
     try { const r = await fetch(AI_API + "/ping", { cache: "no-store", credentials: "omit" }); serverOK = r.ok; } catch { serverOK = false; }
     return serverOK;
   }
+  // key Gemini riêng của học sinh: chỉ lưu trên máy em, gọi thẳng Google
+  const MYK = "lhm-my-gemini-key";
+  const myKey = () => { try { return localStorage.getItem(MYK) || ""; } catch { return ""; } };
+  async function gem(model, body) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: "POST", credentials: "omit",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": myKey() }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { const m = d.error?.message || ""; throw Error(r.status === 429 ? "Key của em đã hết lượt miễn phí, em thử lại sau ít phút." : /API key not valid|API_KEY_INVALID/i.test(m) ? "Key Gemini của em không đúng, em kiểm tra lại (bấm 🔑)." : (m || "Lỗi Gemini " + r.status)); }
+    return d.candidates?.[0]?.content?.parts || [];
+  }
+  async function myChat(sys, msgs, json) {
+    const parts = await gem("gemini-2.5-flash", { systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(m => ({ role: m.role === "model" ? "model" : "user", parts: [{ text: m.text }] })),
+      generationConfig: { maxOutputTokens: 8192, thinkingConfig: { thinkingBudget: json ? 1024 : 256 }, ...(json ? { responseMimeType: "application/json" } : {}) } });
+    return parts.map(p => p.text || "").join("").trim();
+  }
+  async function myTts(text) {
+    const parts = await gem("gemini-2.5-flash-preview-tts", { contents: [{ role: "user", parts: [{ text: "Đọc bằng tiếng Việt, giọng thầy giáo nam ấm áp, chậm rãi, rõ ràng: " + text }] }],
+      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Charon" } } } } });
+    const a = parts.find(p => p.inlineData); if (!a) throw Error("TTS");
+    return { b64: a.inlineData.data, rate: +((/rate=(\d+)/.exec(a.inlineData.mimeType || "") || [])[1] || 24000) };
+  }
   const adminAI = () => !!(window.LHMAdmin && window.LHMAdmin.hasAI && window.LHMAdmin.hasAI() && window.LHMAdmin.aiChat);
 
   function context(o) {
@@ -57,10 +78,11 @@
 
   async function ask(sys, msgs, json) {
     if (adminAI()) return await window.LHMAdmin.aiChat(sys, msgs, { json: !!json });
+    if (myKey()) return await myChat(sys, msgs, json);
     if (await server()) {
       const r = await fetch(AI_API + "/ask", { method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system: sys, messages: msgs, json: !!json }) });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw Error(d.error || ("Máy chủ AI lỗi " + r.status));
+      if (!r.ok) { const e = Error(d.error || ("Máy chủ AI lỗi " + r.status)); e.busy = true; throw e; }
       return d.text || "";
     }
     return null; // không có đường gọi trực tiếp
@@ -102,6 +124,7 @@
   }
   async function geminiVoice(text) {
     if (adminAI() && window.LHMAdmin.aiTts) return await window.LHMAdmin.aiTts(text, "Charon");
+    if (myKey()) return await myTts(text);
     if (await server()) {
       const r = await fetch(AI_API + "/tts", { method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
       const d = await r.json().catch(() => ({})); if (!r.ok || !d.b64) throw Error(d.error || "TTS " + r.status); return d;
@@ -112,7 +135,7 @@
     stopAll(); const text = toSpeech(t); if (!text) return;
     if (AC && AC.state === "suspended") AC.resume();
     const male = viVoices().find(v => MALE.test(v.name));
-    if (!male && (adminAI() || await server())) {
+    if (!male && (adminAI() || myKey() || await server())) {
       try { if (btn) btn.textContent = "⏳"; AC = AC || new (window.AudioContext || window.webkitAudioContext)(); await AC.resume();
         const r = await geminiVoice(text.slice(0, 1500)); playPcm(r.b64, r.rate || 24000); return; }
       catch {} finally { if (btn) btn.textContent = "🔊"; }
@@ -169,6 +192,9 @@
 @keyframes askPulse{50%{box-shadow:0 0 0 8px rgba(220,38,38,.2)}}
 .askFoot{display:flex;gap:8px;align-items:center;padding:0 12px 10px;font-size:13px;color:#64748b;flex-wrap:wrap}
 .askFoot label{display:flex;gap:4px;align-items:center;cursor:pointer}
+.askKeyB{margin-left:auto;border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer;color:#475569}
+.askKey{max-width:100%!important;font-size:14px}.askKey ol{margin:6px 0 6px 18px;padding:0}.askKey a{color:#1d4ed8}
+.askKeyRow{display:flex;gap:6px;margin:6px 0}.askKeyRow input{flex:1;min-width:0;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px}.askKeyMsg{margin-top:4px;font-weight:600}
 .qh .askAI{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
 @media (max-width:640px){.askWrap{align-items:flex-end}.askBox{height:88vh;border-radius:16px 16px 0 0}}`;
     document.head.append(st);
@@ -184,7 +210,7 @@
       <div class="askChips">${(o.reveal ? QUICK : HINT).map(([k, l]) => `<button data-q="${k}"${k === "sim" ? ' class="simB"' : ""}>${k === "sim" ? "🎯 " : ""}${esc(l)}</button>`).join("")}</div>
       <div class="askLog"></div>
       <div class="askIn"><button class="mic" data-k="mic" title="Nói câu hỏi">🎤</button><textarea rows="1" placeholder="Em hỏi gì về câu này? (Enter để gửi)"></textarea><button class="btn primary" data-k="send">Gửi</button></div>
-      <div class="askFoot"><label><input type="checkbox" data-k="tts"> 🔊 Tự đọc câu trả lời</label><span class="askMode"></span></div></div>`;
+      <div class="askFoot"><label><input type="checkbox" data-k="tts"> 🔊 Tự đọc câu trả lời</label><span class="askMode"></span><button class="askKeyB" data-k="key" title="Dùng key Gemini riêng của em (miễn phí)">🔑 Key của em</button></div></div>`;
     document.body.append(wrap);
     const $ = s => wrap.querySelector(s), log = $(".askLog"), ta = $("textarea");
     const tts = $('[data-k="tts"]'); try { tts.checked = localStorage.getItem("lhm-ask-tts") === "1"; } catch {}
@@ -197,13 +223,38 @@
       else d.textContent = text;
       log.scrollTop = log.scrollHeight; return d;
     };
-    const direct = adminAI() || await server();
-    $(".askMode").textContent = adminAI() ? "· Gemini (khóa ADMIN)" : direct ? "· Trợ lý AI" : "";
+    let direct = adminAI() || !!myKey() || await server();
+    const mode = () => { $(".askMode").textContent = adminAI() ? "· Gemini (khóa ADMIN)" : myKey() ? "· Gemini (key của em)" : direct ? "· Trợ lý AI" : ""; };
+    mode();
+    // ô nhập key Gemini riêng của em
+    let keyShown = false;
+    const keyPanel = why => {
+      log.querySelector(".askKey")?.remove(); keyShown = true;
+      const d = document.createElement("div"); d.className = "askMsg sys askKey"; const has = !!myKey();
+      d.innerHTML = `<b>🔑 Dùng key Gemini của em</b>${why ? `<div>${esc(why)}</div>` : ""}
+        <div>Trợ lý dùng chung có giới hạn lượt hỏi. Em có thể tạo key Gemini <b>miễn phí</b> để hỏi thoải mái hơn:</div>
+        <ol><li>Mở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, đăng nhập Gmail.</li><li>Bấm <b>Create API key</b>, rồi bấm sao chép key.</li><li>Dán vào ô dưới rồi bấm Lưu.</li></ol>
+        <div class="askKeyRow"><input type="password" placeholder="${has ? "Đã có key trên máy này" : "Dán key bắt đầu bằng AIza…"}" autocomplete="off"><button class="btn sm primary" data-a="save">Lưu</button>${has ? '<button class="btn sm" data-a="del">Xóa key</button>' : ""}</div>
+        <div class="muted">Key chỉ lưu trên máy này, không gửi cho Thầy hay ai khác. Không dùng máy chung thì mới nên lưu.</div>`;
+      log.append(d); log.scrollTop = log.scrollHeight;
+      const inp = d.querySelector("input"), msg = t => { let m = d.querySelector(".askKeyMsg"); if (!m) { m = document.createElement("div"); m.className = "askKeyMsg"; d.append(m); } m.textContent = t; };
+      d.querySelector('[data-a="save"]').onclick = async () => {
+        const k = inp.value.trim(); if (!/^AIza[\w-]{30,}$/.test(k)) return msg("⚠️ Key Gemini thường bắt đầu bằng AIza… và dài khoảng 39 kí tự.");
+        const old = myKey(); try { localStorage.setItem(MYK, k); } catch {}
+        msg("⏳ Đang thử key…");
+        try { await myChat("Trả lời đúng 1 từ.", [{ role: "user", text: "Chào" }]); direct = true; mode(); d.remove(); add("sys", "✅ Đã dùng key Gemini của em. Em hỏi tiếp nhé!"); }
+        catch (e) { try { old ? localStorage.setItem(MYK, old) : localStorage.removeItem(MYK); } catch {} msg("⚠️ " + e.message); }
+      };
+      const del = d.querySelector('[data-a="del"]');
+      if (del) del.onclick = async () => { try { localStorage.removeItem(MYK); } catch {} direct = adminAI() || await server(); mode(); d.remove(); add("sys", "Đã xóa key của em khỏi máy này."); };
+    };
+    $('[data-k="key"]').onclick = () => keyPanel();
+    const offerKey = e => { if (!adminAI() && !keyShown && (e?.busy || /hết lượt|nhiều quá|quá tải|không đúng/i.test(e?.message || ""))) keyPanel(); };
     const promo = (n, what) => { const d = document.createElement("div"); d.className = "askMsg promo";
       d.innerHTML = `📚 Em đã hỏi trợ lý ${n} ${what || "lần"} rồi, rất chăm đó! Để được <b>Thầy Minh</b> giảng trực tiếp, bổ sung kiến thức nền và luyện đề bài bản, em nên đăng ký <b>Lớp học Thầy Minh</b>.<br><a href="${ZALO}" target="_blank" rel="noopener">💬 Nhắn Zalo 0946111107</a>`;
       log.append(d); log.scrollTop = log.scrollHeight; };
     const opens = bump("lhm-ask-open");
-    if (!direct) add("sys", "Trợ lý trực tiếp chưa sẵn sàng. Em vẫn gõ hoặc nói câu hỏi rồi bấm Gửi: câu hỏi kèm đề sẽ được chép sẵn để em hỏi Gemini nếu muốn.");
+    if (!direct) { add("sys", "Trợ lý trực tiếp chưa sẵn sàng. Em vẫn gõ hoặc nói câu hỏi rồi bấm Gửi: câu hỏi kèm đề sẽ được chép sẵn để em hỏi Gemini nếu muốn."); keyPanel(); }
     else {
       await add("ai", "Chào em 👋 Mình là trợ lý của Thầy Minh.");
       if (!o.reveal) await add("ai", "Em chưa nộp bài nên mình chỉ nhắc khái niệm, công thức và gợi ý hướng làm thôi nhé. Nộp bài xong mình sẽ phân tích đáp án cùng em.");
@@ -251,7 +302,7 @@
         if (next.length) { const nx = document.createElement("div"); nx.className = "askNext";
           nx.innerHTML = next.map(x => `<button data-n="${esc(x)}">${esc(x)}</button>`).join(""); log.append(nx); log.scrollTop = log.scrollHeight; }
         const n = bump("lhm-ask-n"); if (n === 5 || (n > 5 && n % 10 === 0)) promo(n);
-      } catch (e) { wait.remove(); msgs.pop(); add("sys", "⚠️ " + (e.message || e) + " — em có thể bấm ✨ Gemini để hỏi."); }
+      } catch (e) { wait.remove(); msgs.pop(); add("sys", "⚠️ " + (e.message || e) + " — em có thể bấm ✨ Gemini để hỏi."); offerKey(e); }
       busy = false;
     };
     wrap.addEventListener("click", e => {
@@ -293,7 +344,7 @@
         for (let k = 0; k < 2 && !d; k++) d = parseQuiz(await ask(sys, [{ role: "user", text: req }], true), t); // lỗi thì tự thử lại 1 lần
         wait.remove(); if (!d) throw Error("AI chưa soạn được bài, em bấm lại nhé.");
         await quiz(d);
-      } catch (e) { wait.remove(); add("sys", "⚠️ " + (e.message || e)); }
+      } catch (e) { wait.remove(); add("sys", "⚠️ " + (e.message || e)); offerKey(e); }
       busy = false;
     }
     async function quiz(d) {
