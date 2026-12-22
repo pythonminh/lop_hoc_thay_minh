@@ -80,9 +80,13 @@
 
   async function loadDoc(f) {
     if (S.docs.has(f.id)) return S.docs.get(f.id);
-    const r = await fetch(urlOf(f.path) + "?v=" + (S.manifest.version || 0) + (f.live ? "&l=" + Date.now() : ""));
-    if (!r.ok) throw Error("Không tải được tệp " + f.path);
-    const text = await r.text();
+    let text = null; // bản ADMIN vừa lưu: dùng ngay trong ~10 phút chờ GitHub Pages cập nhật
+    try { const o = JSON.parse(localStorage.getItem("lhm-ov-" + f.id) || "null"); if (o && Date.now() - o.t < 6e5) text = o.text; else if (o) localStorage.removeItem("lhm-ov-" + f.id); } catch {}
+    if (text == null) {
+      const r = await fetch(urlOf(f.path) + "?v=" + (S.manifest.version || 0) + (f.live || isAdmin() ? "&l=" + Date.now() : ""), isAdmin() ? { cache: "no-store" } : {});
+      if (!r.ok) throw Error("Không tải được tệp " + f.path);
+      text = await r.text();
+    }
     const nodes = markClusters(LX.parseDoc(text));
     numberDoc(nodes, f.kind === "exam");
     const doc = { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q), exam: f.kind === "exam" };
@@ -251,7 +255,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=24"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=26"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
