@@ -1267,12 +1267,12 @@
   async function openVideo(card, q, doc, f) {
     try {
       await loadAdminJs();
-      if (!window.LHMVideo) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/video.js?v=2"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được xưởng video.")); document.head.append(sc); });
+      if (!window.LHMVideo) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/video.js?v=3"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được xưởng video.")); document.head.append(sc); });
       const renderInto = async (el, src) => {
         const c = { tikz: [] }; el.innerHTML = rich(src, f, c); await drawFigures(el, c); await typeset(el);
         await Promise.all([...el.querySelectorAll("img")].map(m => m.complete ? 0 : new Promise(r => { m.onload = m.onerror = r; setTimeout(r, 4000); })));
       };
-      window.LHMVideo.open({ q, no: q.dno || q.no, src: doc.text.slice(q.span[0], q.span[1]), info: { subject: f.subject, grade: f.grade, lesson: f.lesson || f.chapter, level: q.level }, renderInto, loadH2I, showResult: showRecResult });
+      window.LHMVideo.open({ q, no: q.dno || q.no, src: doc.text.slice(q.span[0], q.span[1]), info: { subject: f.subject, grade: f.grade, lesson: f.lesson || f.chapter, level: q.level, path: f.path }, renderInto, loadH2I, showResult: showRecResult });
     } catch (e) { toast(e.message); }
   }
   // ADMIN: hiện ngay đáp án + lời giải mọi câu, có nút sửa trực tiếp.
