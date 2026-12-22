@@ -251,7 +251,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=18"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=19"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -942,6 +942,99 @@
     return { ...doc, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q) };
   }
 
+  /* ---------- kế hoạch bài dạy: chia phần, mỗi phần có nút sửa + AI (ADMIN) ---------- */
+  const KH_HEAD = /^\\(section|subsection|subsubsection|paragraph)\*?\{/gm;
+  function khSections(text) {
+    const pos = [...text.matchAll(KH_HEAD)].map(m => m.index); const out = [];
+    if (!pos.length || pos[0] > 0) out.push(text.slice(0, pos[0] ?? text.length));
+    pos.forEach((p, i) => out.push(text.slice(p, pos[i + 1] ?? text.length)));
+    return out;
+  }
+  function khSecHTML(src, f, ctx) {
+    const m = /^\\(section|subsection|subsubsection|paragraph)\*?\{/.exec(src);
+    let h = "", body = src;
+    if (m) {
+      let i = m[0].length, d = 1; while (i < src.length && d) { if (src[i] === "{") d++; else if (src[i] === "}") d--; i++; }
+      const lv = { section: 2, subsection: 3, subsubsection: 4, paragraph: 4 }[m[1]];
+      h = `<h${lv} class="dh">${rich(src.slice(m[0].length, i - 1), f, ctx)}</h${lv}>`; body = src.slice(i);
+    }
+    const b = rich(body.replace(/^%.*$/gm, ""), f, ctx);
+    return h + (b.replace(/<[^>]+>|\s|&nbsp;/g, "") || /<img/.test(b) ? `<div class="prose">${b}</div>` : "");
+  }
+  function renderKh(f, doc) {
+    const ctx = { tikz: [] }; const secs = khSections(doc.text);
+    const bar = `<div class="khBar"><button class="btn sm" data-k="edit">✏️ Sửa</button><button class="btn sm" data-k="rewrite">✨ Viết lại</button><button class="btn sm" data-k="add">➕ Bổ sung</button><button class="btn sm" data-k="fix">🩹 Sửa lỗi</button><button class="btn sm" data-k="custom">💬 Yêu cầu khác</button></div>`;
+    const html = secs.map((s, i) => `<section class="khSec" data-i="${i}">${bar}<div class="khBody">${khSecHTML(s, f, ctx)}</div></section>`).join("");
+    view().insertAdjacentHTML("beforeend", `<div class="doc khDoc">${html}<div class="khEnd"><button class="btn" data-k="new">➕ Thêm phần mới bằng AI</button><span class="muted sm"> (ví dụ: “Hoạt động vận dụng”, “Phiếu học tập số 1”, “Câu hỏi trắc nghiệm củng cố”)</span></div></div>`);
+    const root = view().querySelector(".khDoc");
+    for (const el of root.querySelectorAll(".prose,.dh")) lazyTypeset(el);
+    drawFigures(root, ctx);
+    const info = () => ({ subject: f.subject, grade: f.grade, lesson: lessonName(f.lesson || f.chapter), head: doc.text.slice(0, 1800) });
+    root.addEventListener("click", async e => {
+      const b = e.target.closest("[data-k]"); if (!b || b.closest(".khEd")) return;
+      const sec = b.closest(".khSec"); const k = b.dataset.k;
+      if (k === "new") return khEditor(f, doc, null, "new", info);
+      khEditor(f, doc, sec, k, info);
+    });
+  }
+  async function khEditor(f, doc, sec, mode, info) {
+    await loadAdminJs();
+    const host = sec || view().querySelector(".khEnd");
+    if (host.querySelector(".khEd")) return;
+    const secs = khSections(doc.text), idx = sec ? +sec.dataset.i : secs.length - 1;
+    const old = sec ? secs[idx] : "";
+    const ed = document.createElement("div"); ed.className = "khEd qeditor";
+    ed.innerHTML = `<div class="row wrap aiBar"><b class="sm">AI:</b><button type="button" class="btn sm" data-m="rewrite">✨ Viết lại</button><button type="button" class="btn sm" data-m="add">➕ Bổ sung</button><button type="button" class="btn sm" data-m="fix">🩹 Sửa lỗi</button><button type="button" class="btn sm ghost" data-m="undo" hidden>↶ Hoàn tác</button><span class="sm aiSt"></span></div>
+      <div class="row"><input class="khAsk" type="text" placeholder="${mode === "new" ? "Thầy muốn thêm phần gì? Ví dụ: Hoạt động 4 – Vận dụng: thiết kế thí nghiệm đo tần số sóng âm bằng điện thoại" : "Yêu cầu riêng cho AI (tuỳ chọn), ví dụ: thêm phiếu học tập, rút gọn còn 1 tiết, thêm câu hỏi gợi mở…"}"><button type="button" class="btn sm primary" data-m="${mode === "new" ? "new" : "custom"}">Gửi</button></div>
+      <textarea spellcheck="false"></textarea>
+      <div class="qprev"><p class="muted sm">Xem trước:</p><div class="qprevBody"></div></div>
+      <div class="row"><button type="button" class="btn sm primary" data-m="save">💾 Lưu lên web</button><button type="button" class="btn sm" data-m="cancel">Hủy</button><span class="muted sm st"></span></div>`;
+    host.appendChild(ed);
+    const ta = ed.querySelector("textarea"), st = ed.querySelector(".st"), aiSt = ed.querySelector(".aiSt"), ask = ed.querySelector(".khAsk");
+    ta.value = old; ta.rows = Math.min(22, Math.max(6, old.split("\n").length + 2));
+    let undo = [];
+    const prev = () => { const c = { tikz: [] }; const pb = ed.querySelector(".qprevBody"); pb.innerHTML = khSecHTML(ta.value, f, c); lazyTypeset(pb); drawFigures(pb, c); };
+    let tm; ta.oninput = () => { clearTimeout(tm); tm = setTimeout(prev, 400); }; prev();
+    const run = async m => {
+      if (!window.LHMAdmin.hasAI()) {
+        const key = (prompt("Chưa có khóa Gemini API.\nTạo miễn phí tại aistudio.google.com/apikey rồi dán vào đây (chỉ cần làm một lần):") || "").trim();
+        if (!key) return;
+        try { await window.LHMAdmin.setGeminiKey(key); } catch {}
+      }
+      if ((m === "custom" || m === "new") && !ask.value.trim()) { ask.focus(); aiSt.textContent = "Nhập yêu cầu trước."; return; }
+      const btns = ed.querySelectorAll("[data-m]"); btns.forEach(x => x.disabled = true); aiSt.textContent = "⏳ AI đang soạn…";
+      try {
+        const out = await window.LHMAdmin.aiKh(ta.value, m, ask.value.trim(), info());
+        undo.push(ta.value); ta.value = out; ta.rows = Math.min(22, Math.max(6, out.split("\n").length + 2)); prev();
+        ed.querySelector('[data-m="undo"]').hidden = false; aiSt.textContent = "✅ Xong. Xem trước rồi bấm Lưu.";
+      } catch (e) { aiSt.textContent = "⚠️ " + e.message; }
+      btns.forEach(x => x.disabled = false);
+    };
+    ed.addEventListener("click", async e => {
+      const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m;
+      if (m === "cancel") return ed.remove();
+      if (m === "undo") { if (undo.length) { ta.value = undo.pop(); prev(); } if (!undo.length) b.hidden = true; return; }
+      if (m === "save") {
+        const nv = ta.value.replace(/\s+$/, "") + "\n";
+        if (nv.trim() === old.trim()) return ed.remove();
+        st.textContent = "Đang lưu…";
+        try {
+          let oldSrc = old, newSrc = nv;
+          if (!sec) { oldSrc = secs[idx]; newSrc = secs[idx].replace(/\s+$/, "") + "\n\n" + nv; }
+          const out = await window.LHMAdmin.saveQuestion(f.path, oldSrc, newSrc);
+          doc.text = out || doc.text.replace(oldSrc, newSrc);
+          S.docs.set(f.id, doc); toast("Đã lưu. Web cập nhật sau khoảng 1 phút.");
+          const box = view().querySelector(".khDoc"); if (box) box.remove(); renderKh(f, doc);
+        } catch (err) { st.textContent = "⚠️ " + err.message; }
+        return;
+      }
+      run(m);
+    });
+    if (["rewrite", "add", "fix"].includes(mode)) run(mode);
+    else if (mode === "custom" || mode === "new") ask.focus();
+    ed.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
   async function pageFile(id) {
     const f = S.byId.get(id);
     if (f && f.kind === "kh" && !isAdmin()) { view().innerHTML = `<p class="muted">Kế hoạch bài dạy chỉ dành cho giáo viên. <a href="#/">Về trang chủ</a></p>`; return; }
@@ -952,6 +1045,7 @@
       `<h1 class="pageT">${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}</h1>${f.kind !== "exam" ? `<p class="sub">${esc(f.title)}</p>` : ""}<p class="loading">Đang tải câu hỏi…</p>`;
     let doc; try { doc = await loadDoc(f); } catch (e) { $(".loading").textContent = e.message; return; }
     if (location.hash.split("?")[0] !== "#/f/" + id) return;
+    if (f.kind === "kh") { $(".loading").remove(); renderKh(f, doc); return; }
     if (f.kind === "exam") { // đề: mỗi lần mở (khi chưa làm dở) xáo thứ tự câu trong từng phần và phương án A–D
       const MIX = "lhm-mix-" + f.id, busy = Object.keys(store.get("lhm-practice-" + f.id, {})).length;
       let seed = busy ? store.get(MIX) : 0; if (!seed) { seed = newSeed(); store.set(MIX, seed); }
