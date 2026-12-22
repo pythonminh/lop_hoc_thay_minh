@@ -1151,18 +1151,21 @@
     for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
     drawFigures(view(), ctx);
     bindPractice(view(), doc, f);
-    let fType = "", fDang = "";
+    let fType = "", fDang = "", fLv = null;
     const applyFilter = () => {
-      for (const q of view().querySelectorAll(".doc .q")) q.hidden = (fType === "mark" ? !q.classList.contains("marked") : fType && q.dataset.type !== fType) || (fDang && q.dataset.d !== fDang);
+      for (const q of view().querySelectorAll(".doc .q")) q.hidden = (fType === "mark" ? !q.classList.contains("marked") : fType && q.dataset.type !== fType) || (fDang && q.dataset.d !== fDang) || (fLv !== null && q.dataset.lv !== fLv);
+      const lb = view().querySelector(".lvFilt"); if (lb) { lb.hidden = fLv === null; lb.querySelector("b").textContent = fLv ? LEVEL_NAME[fLv] : "Chưa phân mức"; }
       const vis = d => [...view().querySelectorAll(`.doc .q[data-d="${d}"]`)].some(q => !q.hidden);
       for (const p of view().querySelectorAll(".doc .prose,.doc .dh"))
         p.hidden = fDang ? p.dataset.d !== fDang : (fType ? !(p.classList.contains("prose") && p.dataset.d && vis(p.dataset.d)) : false);
       for (const h of view().querySelectorAll(".doc .dangH")) h.hidden = ![...view().querySelectorAll(`.doc .q[data-d="${h.dataset.d}"]`)].some(q => !q.hidden);
       for (const d of view().querySelectorAll(".dangNav .dchip")) d.classList.toggle("on", d.dataset.d === fDang);
     };
-    bindToc(f);
-    for (const c of view().querySelectorAll(".filters .chip:not(.tocBtn)")) c.onclick = () => {
-      for (const x of view().querySelectorAll(".filters .chip:not(.tocBtn)")) x.classList.toggle("on", x === c);
+    view().querySelector(".filters")?.insertAdjacentHTML("beforeend", '<button class="chip on lvFilt" type="button" hidden title="Bỏ lọc mức độ">Mức: <b></b> ✕</button>');
+    view().querySelector(".lvFilt")?.addEventListener("click", e => { e.stopPropagation(); fLv = null; applyFilter(); });
+    bindToc(f, doc, v => { fLv = v; applyFilter(); view().querySelector(".doc")?.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    for (const c of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.lvFilt)")) c.onclick = () => {
+      for (const x of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.lvFilt)")) x.classList.toggle("on", x === c);
       fType = c.dataset.t; applyFilter();
     };
     for (const d of view().querySelectorAll(".dangNav .dchip")) d.onclick = () => {
@@ -1183,7 +1186,7 @@
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
     else if (q.type === "TLN") ans = `<div class="short"><input class="tlnReal" inputmode="decimal" autocomplete="off" tabindex="-1"><div class="tln4" role="group" aria-label="Điền đáp số, mỗi ô một kí tự (dấu âm và dấu phẩy cũng chiếm một ô)">${Array.from({ length: Math.min(8, Math.max(4, String(q.answer ?? "").replace(/[{}$\\\s]/g, "").length)) }, (_, i) => `<input class="tb" maxlength="1" inputmode="decimal" autocomplete="off" aria-label="Ô ${i + 1}">`).join("")}</div></div>`;
     const actions = mode === "practice" ? `<div class="qa">${q.type !== "TL" ? '<button type="button" class="btn sm primary check" disabled>Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? `<button type="button" class="btn sm sol"${q.type !== "TL" ? ' disabled title="Chọn đáp án và bấm Kiểm tra trước"' : ""}>Xem lời giải</button>` : ""}<button type="button" class="btn sm mark" title="Đánh dấu để ôn lại">🔖 Đánh dấu ôn lại</button><span class="res"></span></div>` : "";
-    return `<article class="q${q.cl ? " inCluster" : ""}" data-type="${q.type}" data-no="${q.no}" data-key="${esc(key)}">${head}<div class="stem">${rich(q.stem, f, ctx)}</div>${ans}${actions}<div class="solution" hidden></div></article>`;
+    return `<article class="q${q.cl ? " inCluster" : ""}" data-type="${q.type}" data-lv="${q.level || ""}" data-no="${q.no}" data-key="${esc(key)}">${head}<div class="stem">${rich(q.stem, f, ctx)}</div>${ans}${actions}<div class="solution" hidden></div></article>`;
   }
   const num = s => { const t = String(s).replace(/\s/g, "").replace(/,/g, ".").replace(/[^\d.\-+eE]/g, ""); const v = parseFloat(t); return isFinite(v) ? v : null; };
   // Ô đáp số kiểu phiếu trả lời: mỗi kí tự một ô (số, dấu âm, dấu phẩy); input.tlnReal giữ giá trị ghép để phần còn lại dùng như cũ.
@@ -1243,14 +1246,20 @@
   function bindLocks(box) { for (const b of box.querySelectorAll("[data-a]")) b.onclick = b.dataset.a === "vip" ? openVip : openUnlock; }
 
   // Mục lục: ngăn kéo bên trái, liệt kê các dạng / phần của tệp.
-  function bindToc(f) {
+  function bindToc(f, doc, setLv) {
     const btn = view().querySelector(".tocBtn"); if (!btn) return;
     btn.onclick = () => {
       const items = [...view().querySelectorAll(".doc .dangH[id]")].map(h => ({ el: h, t: h.querySelector(".dt")?.textContent || h.textContent, n: h.querySelector(".dn")?.textContent || "" }));
-      const secs = items.length ? "" : [...view().querySelectorAll(".filters .chip[data-t]")].filter(c => c.dataset.t && c.dataset.t !== "mark").map(c => `<a href="#" data-t="${c.dataset.t}">${esc(c.firstChild.textContent.trim())}</a>`).join("");
+      const qs = doc?.qs || [], nOf = t => qs.filter(q => q.type === t).length;
+      const secs = items.length ? "" : [...view().querySelectorAll(".filters .chip[data-t]")].filter(c => c.dataset.t && c.dataset.t !== "mark").map(c => `<a href="#" data-t="${c.dataset.t}">${esc(c.firstChild.textContent.trim())}<small class="tocN">${nOf(c.dataset.t)} câu</small></a>`).join("");
+      const lv = {}; for (const q of qs) lv[q.level || ""] = (lv[q.level || ""] || 0) + 1;
+      const LVC = { NB: "#16a34a", TH: "#2563eb", VD: "#ea580c", VDC: "#dc2626", "": "#94a3b8" };
+      const lvs = qs.length && Object.keys(lv).some(k => k) ? `<p class="tocH">Mức độ · ${qs.length} câu</p>
+        <div class="tocBar">${["NB", "TH", "VD", "VDC", ""].filter(k => lv[k]).map(k => `<i style="flex:${lv[k]};background:${LVC[k]}" title="${k ? LEVEL_NAME[k] : "Chưa phân mức"}: ${lv[k]}"></i>`).join("")}</div>
+        ${["NB", "TH", "VD", "VDC", ""].filter(k => lv[k]).map(k => `<a href="#" data-lv="${k || "-"}"><em style="background:${LVC[k]}"></em>${k ? LEVEL_NAME[k] : "Chưa phân mức"}<small class="tocN">${lv[k]} câu</small></a>`).join("")}` : "";
       const o = document.createElement("div"); o.className = "toc";
       o.innerHTML = `<aside><header><b>Mục lục</b><button type="button" aria-label="Đóng">✕</button></header><div class="tocBody"><p class="tocT">${esc(view().querySelector("h1")?.textContent || "")}</p>
-        ${items.map((it, i) => `<a href="#" data-i="${i}"><span>${esc(it.n)}</span>${esc(it.t)}</a>`).join("")}${secs}
+        ${items.length || secs ? `<p class="tocH">Phần · Dạng</p>` : ""}${items.map((it, i) => `<a href="#" data-i="${i}"><span>${esc(it.n)}</span>${esc(it.t)}</a>`).join("")}${secs}${lvs}
         <a href="#" data-a="mark">🔖 Câu đã đánh dấu ôn lại</a><a href="#" data-a="top">⬆ Về đầu trang</a></div></aside>`;
       document.body.append(o); requestAnimationFrame(() => o.classList.add("open"));
       const close = () => { o.classList.remove("open"); setTimeout(() => o.remove(), 200); };
@@ -1259,6 +1268,7 @@
         const a = e.target.closest("a"); if (!a) return; e.preventDefault(); close();
         if (a.dataset.i) items[+a.dataset.i].el.scrollIntoView({ behavior: "smooth", block: "start" });
         else if (a.dataset.t) view().querySelector(`.filters .chip[data-t="${a.dataset.t}"]`)?.click();
+        else if (a.dataset.lv && setLv) setLv(a.dataset.lv === "-" ? "" : a.dataset.lv);
         else if (a.dataset.a === "mark") view().querySelector(".markChip")?.click();
         else window.scrollTo({ top: 0, behavior: "smooth" });
       };
