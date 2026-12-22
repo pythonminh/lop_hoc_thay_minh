@@ -278,8 +278,37 @@
 \begin{bt}
 	Một chuông lặn cao $2$ m được thả chìm theo phương thẳng đứng từ mặt nước xuống đáy hồ nước sâu $10$ m (hình vẽ). Giả sử nhiệt độ của khối khí (coi là khí lí tưởng) trong chuông không đổi, áp suất khí quyển $p_0=10^5$ Pa, khối lượng riêng của nước là $\rho=10^3\ \mathrm{kg/m^3}$, $g=10\ \mathrm{m/s^2}$. Độ cao $h$ của mực nước trong chuông bằng bao nhiêu mét? (Kết quả lấy đến hai chữ số sau dấu phẩy thập phân)
 	\begin{center}\includegraphics[width=4.5cm]{images/tb-d1-t5.png}\end{center}
-	\shortans[oly]{$0,95$}
-	\loigiai{Khí: $p_0\cdot2S=[p_0+\rho g(10-h)](2-h)S\Rightarrow20=(20-h)(2-h)\Rightarrow h^2-22h+20=0\Rightarrow h\approx0,95$ m.}
+	\shortans{0,95}
+	\loigiai{
+		Gọi diện tích thiết diện ngang của chuông là $S$ (m$^2$).
+		
+		Ban đầu, khi chuông ở trên mặt nước, áp suất của khí trong chuông là $p_1 = p_0 = 10^5\ \mathrm{Pa}$ và thể tích của khối khí là $V_1 = 2S$ (m$^3$).
+		
+		Khi chuông chìm xuống đáy hồ, độ sâu từ mặt nước đến đáy chuông là $10\ \mathrm{m}$. Phần nước tràn vào chuông có chiều cao là $h$, do đó chiều cao cột khí còn lại trong chuông là $2 - h$ (m).
+		
+		Áp suất của khối khí trong chuông lúc này chịu tác dụng của áp suất khí quyển và áp suất cột nước từ mặt hồ đến đáy chuông:
+		\[p_2 = p_0 + \rho g \cdot 10\]
+		Thay số với $p_0 = 10^5\ \mathrm{Pa} = \rho g H_0$ (với $H_0 = \frac{10^5}{10^3 \cdot 10} = 10\ \mathrm{m}$ là độ cao cột nước tương ứng với áp suất khí quyển), ta có:
+		\[p_2 = 10^5 + 10^3 \cdot 10 \cdot 10 = 2\cdot 10^5\ \mathrm{Pa}\]
+		Hoặc tính theo độ sâu của tâm khối khí: Áp suất ở độ sâu của mặt thoáng nước trong chuông là:
+		\[p_2 = p_0 + \rho g (10 - h)\]
+		Thể tích của khối khí lúc sau là:
+		\[V_2 = (2 - h)S\]
+		Theo định luật Boyle (Bôi-lơ - Ma-ri-ốt) cho quá trình đẳng nhiệt của khối khí:
+		\[p_1 V_1 = p_2 V_2\]
+		Thay các đại lượng vào phương trình, ta được:
+		\[p_0 \cdot 2S = [p_0 + \rho g (10 - h)](2 - h)S\]
+		Chia cả hai vế cho $S$ và đổi ra mét cột nước ($p_0 = \rho g \cdot 10 = 10^5\ \mathrm{Pa}$):
+		\[10 \cdot 2 = [10 + (10 - h)](2 - h)\]
+		\[20 = (20 - h)(2 - h)\]
+		Khai triển và rút gọn phương trình trên:
+		\[20 = 40 - 20h - 2h + h^2\]
+		\[h^2 - 22h + 20 = 0\]
+		Giải phương trình bậc hai trên, ta thu được hai nghiệm:
+		\[h_1 \approx 0{,}95\ \mathrm{m}\]
+		\[h_2 \approx 21{,}05\ \mathrm{m} \text{ (loại vì } h \le 2\mathrm{m}\text{)}\]
+		Vậy độ cao của mực nước trong chuông là $0{,}95\ \mathrm{m}$.
+	}
 \end{bt}
 
 \begin{bt}
