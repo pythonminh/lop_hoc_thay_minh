@@ -251,7 +251,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=21"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=22"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1276,6 +1276,22 @@
       window.LHMVideo.open({ q, no: q.dno || q.no, src: doc.text.slice(q.span[0], q.span[1]), info: { subject: f.subject, grade: f.grade, lesson: f.lesson || f.chapter, level: q.level, path: f.path }, renderInto, loadH2I, showResult: showRecResult, gem, toast });
     } catch (e) { if (gem) gem.close(); toast(e.message); }
   }
+  // Hỏi AI trên từng câu (sau khi nộp bài, hoặc ADMIN khi xem đề)
+  function addAskBtn(card, q, f) {
+    const h = card.querySelector(".qh"); if (!h || h.querySelector(".askAI")) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn sm askAI"; b.title = "Hỏi trợ giảng AI về câu này (gõ hoặc nói)";
+    b.innerHTML = '🤖<span class="lg2"> Hỏi AI</span>';
+    b.onclick = async () => {
+      try {
+        if (isAdmin()) await loadAdminJs().catch(() => {});
+        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=1"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
+        const mine = (card.closest(".revWrap")?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim();
+        const render = async (el, src) => { const c = { tikz: [] }; el.innerHTML = rich(src, f, c); await drawFigures(el, c); await typeset(el); };
+        window.LHMAsk.open({ q, f, mine: card.closest(".revWrap") ? mine : "", render });
+      } catch (e) { toast(e.message); }
+    };
+    const anchor = h.querySelector(".draftBtn"); anchor ? anchor.before(b) : h.append(b);
+  }
   // ADMIN: hiện ngay đáp án + lời giải mọi câu, có nút sửa trực tiếp.
   function adminCard(card, q, doc, f) {
     const chk = card.querySelector(".check"); if (chk) chk.remove();
@@ -1283,6 +1299,7 @@
     showSolution(card, q, f);
     const ed = card.querySelector(".qedit"); if (ed) ed.onclick = () => editCard(card, q, doc, f);
     const vb = card.querySelector(".qvid"); if (vb) vb.onclick = ev => openVideo(card, q, doc, f, ev);
+    addAskBtn(card, q, f);
     if (isNoStem(q) && ed && !card.querySelector(".noStemBtn")) {
       const nb = document.createElement("button"); nb.type = "button"; nb.className = "btn sm primary noStemBtn"; nb.textContent = "📄 Thiếu đề – tạo đề bằng AI";
       nb.onclick = async () => { await editCard(card, q, doc, f); card.querySelector('.qeditor [data-ai="taode"]')?.click(); };
@@ -2329,6 +2346,7 @@
         if (r.t === "DS") c.querySelectorAll(".tfrow").forEach((row, j) => { const x = (r.v || [])[j]; if (x != null) row.querySelector(`[data-v="${x}"]`)?.classList.add("on"); });
         c.querySelectorAll("button:not(.draftBtn):not(.recQ)").forEach(b => b.disabled = true);
         if (show) { if (cfg.r === "p" && !seeKey()) S.forceKey = true; showSolution(c, r.q, f); S.forceKey = false; }
+        if (show || isAdmin()) addAskBtn(c, { ...r.q, no: r.no, dno: r.dno }, f);
       });
       // bấm số câu trong bảng: cuộn tới câu đó (không đổi địa chỉ trang)
       for (const a of view().querySelectorAll(".grid10 .cell, .wsNo")) a.onclick = e => {

@@ -520,6 +520,17 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     return (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
   }
 
+  // trò chuyện văn bản (Hỏi AI trên từng câu): system + lịch sử [{role:"user"|"model", text}]
+  async function aiChat(system, msgs) {
+    const key = get(K.gm); if (!key) throw Error("Chưa có khóa Gemini.");
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent?key=${encodeURIComponent(key)}`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: msgs.map(m => ({ role: m.role === "model" ? "model" : "user", parts: [{ text: m.text }] })), generationConfig: { temperature: 0.4, maxOutputTokens: 2048 } })
+    });
+    const d = await r.json(); if (!r.ok) throw Error(d.error?.message || r.status);
+    return (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+  }
+
   async function login(pw, keep) {
     const auth = await loadAuth(); if (!auth) return "nopw";
     if (await pbkdf2(pw, auth.salt, auth.iter) !== auth.hash) return false;
@@ -705,5 +716,5 @@ Quy tắc:
     const d = a.inlineData || a.inline_data; const rate = +((/rate=(\d+)/.exec(d.mimeType || d.mime_type || "") || [])[1] || 24000);
     return { b64: d.data, rate };
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiTikz, aiQuestion, aiRaw, setGeminiKey, hasAI: () => !!get(K.gm) };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiTikz, aiQuestion, aiRaw, aiChat, setGeminiKey, hasAI: () => !!get(K.gm) };
 })();
