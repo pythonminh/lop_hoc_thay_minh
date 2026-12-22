@@ -1,0 +1,362 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VIII. Đại số tổ hợp
+% Bài: Bài 23. Quy tắc đếm
+% Số câu: 21
+% Nguồn: Chuong-8-Bai-1.tex – Đề 1 (Biên soạn: Thầy Võ Văn Lê & Phản biện: Đình Nguyên)
+
+\section{Đề luyện tập 1 – Quy tắc cộng và sơ đồ hình cây}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+\begin{ex}%[0D8V2-3]
+	Có bao nhiêu số tự nhiên lẻ có $6$ chữ số và chia hết cho $9$?
+	\choice
+	{$30\,000$}
+	{$40\,000$}
+	{\True $50\,000$}
+	{$60\,000$}
+	\loigiai{
+	\textbf{Cách 1:}\\
+		Gọi số có $6$ chữ số và chia hết cho $9$ là $\overline{a b c d e f}$.\\
+		Số tự nhiên lẻ nên $f$ có số cách chọn là  $5$ cách.\\
+		Số cách chọn $b$, $c$, $d$, $e$ là  $10^4$ cách.\\
+		Gọi $r$ là số dư khi tổng $\left(b+c+d+e+f\right)$ chia cho $9$.\\
+		Để $\overline{a b c d e f}$ chia hết cho $9$ thì $r+a\,\vdots\, 9$. Mà $0<r+a<18 \Rightarrow r+a=9 \Rightarrow a=9-r \Rightarrow a$ có $1$ cách chọn.\\
+		Vậy số các số tự nhiên lẻ có $6$ chữ số và chia hết cho $9$ là $5\cdot10^4\cdot1=50\,000$ số.\\
+	\textbf{Cách 2:}\\
+		Số lẻ nhỏ nhất có $6$ chữ số và chia hết cho $9$ là $100\,017$.\\
+		Số lẻ lớn nhất có $6$ chữ số và chia hết cho $9$ là $999\,999$.\\
+		Hai số liên tiếp là số lẻ có $6$ chữ số và chia hết cho $9$, cách nhau $18$ đơn vị.\\
+		Vậy số các số tự nhiên lẻ có $6$ chữ số và chia hết cho $9$ là $\dfrac{999\,999-100\,017}{18}+1=50\,000$ số.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N2-3]
+	Có bao nhiêu số tự nhiên có bốn chữ số?
+	\choice
+	{\True $9\,000$}
+	{$4\,536$}
+	{$5\,040$}
+	{$10\,000$}
+	\loigiai{
+	Gọi số tự nhiên cần tìm là $n=\overline{a b c d}$, trong đó $a$, $b$, $c$, $d\in\left\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\right\}$ và $a\ne 0$.\\
+	Ta có $a$ có $9$ cách chọn; $b$, $c$, $d$ mỗi số có $10$ cách chọn.\\
+	Vậy có cả thảy $9\cdot 10^3=9\,000$ số cần tìm.
+	}
+\end{ex}
+
+\begin{ex}%[0D8H2-3]
+	Có bao nhiêu số tự nhiên gồm $3$ chữ số đôi một khác nhau và khác $0$, biết rằng tổng của ba chữ số này bằng $8$?
+	\choice
+	{$24$}
+	{\True $12$}
+	{$6$}
+	{$18$}
+	\loigiai{
+	Gọi số cần tìm là $\overline{a b c}$ với $a$, $b$, $c\in\{ 1;2;3;\ldots ;9\}$ và đôi một khác nhau.\\
+	Do tổng của ba chữ số này bằng $8$ nên $a$, $b$, $c\in\{1; 2; 5\}$ hoặc $a$, $b$, $c\in\{ 1; 3; 4\}$.\\
+	Do đó có $3!+3!=12$ số cần tìm.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N1-2]
+	Có $3$ kiểu mặt đồng hồ đeo tay (vuông, tròn, elip) và $4$ kiểu dây (kim loại, da, vải và nhựa). Hỏi có bao nhiêu cách chọn một chiếc đồng hồ gồm một mặt và một dây?
+	\choice
+	{$7$}
+	{$4$}
+	{\True $12$}
+	{$16$}
+	\loigiai{
+	Chọn $1$ kiểu mặt từ $3$ kiểu mặt có $3$ cách.\\
+	Chọn $1$ kiểu dây từ $4$ kiểu dây có $4$ cách.\\
+	Vậy theo quy tắc nhân có $12$ cách chọn $1$ chiếc đồng hồ gồm một mặt và một dây.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N1-2]
+	Có bao nhiêu số tự nhiên có $5$ chữ số và các chữ số cách đều chữ số chính giữa là giống nhau?
+	\choice
+	{$9000$}
+	{\True $900$}
+	{$90000$}
+	{$500$}
+	\loigiai{
+	Gọi số tự nhiên cần tìm là $\overline{abcba}$ trong đó $a$, $b$, $c\in\mathbb{N},\,a\ne 0$.
+	Ta có 
+	\begin{itemize}
+		\item $a$ có $9$ cách chọn khác $0$.
+		\item $b$ có $10$ cách chọn.
+		\item $c$ có $10$ cách chọn.
+	\end{itemize}
+	Vậy có tất cả là $9\cdot 10\cdot 10\cdot  1\cdot  1=900$ số.
+	}
+\end{ex}
+
+\begin{ex}%[0D8H1-3]
+	Trên giá sách có $10$ quyển sách Toán khác nhau, $8$ quyển sách Tiếng Anh khác nhau và $6$ quyển sách Lý khác nhau. Hỏi có bao nhiêu cách chọn hai quyển sách không cùng thuộc một môn?
+	\choice
+	{$480$}
+	{$80$}
+	{$60$}
+	{\True $188$}
+	\loigiai{
+	Số cách chọn $2$ quyển sách khác nhau gồm $1$ Toán và $1$ Tiếng Anh là $10\cdot8=80$.\\
+	Số cách chọn $2$ quyển sách khác nhau gồm $1$ Toán và $1$ Lý là $10\cdot6=60$.\\
+	Số cách chọn $2$ quyển sách khác nhau gồm $1$ Tiếng Anh và $1$ Lý là $8\cdot6=48$.\\
+	Theo quy tắc cộng, số cách chọn thỏa yêu cầu bài toán là $80+60+48=188$ cách.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N2-3]
+	Từ các chữ số $2$, $4$, $6$, $7$ người ta lập thành các số, mỗi số gồm $3$ chữ số. Số các số lẻ lập được là
+	\choice
+	{\True $16$}
+	{$24$}
+	{$6$}
+	{$27$}
+	\loigiai{
+	Có $1$ cách chọn chữ số lẻ là chữ số $7$. Các chữ số còn lại có $4\cdot 4=16$ cách chọn.\\
+	Vậy có $1\cdot16=16$ số lẻ tạo thành.
+	}
+\end{ex}
+
+\begin{ex}%[0D8H1-3]
+	Cho hai đường thẳng song song $d$ và $d'$. Trên đường thẳng $d$ lấy $5$ điểm khác nhau, trên đường thẳng $d'$ lấy $8$ điểm khác nhau. Hỏi có thể vẽ được bao nhiêu vectơ mà các điểm đầu và điểm cuối không cùng nằm trên một đường thẳng.
+	\choice
+	{$32$}
+	{$13$}
+	{\True $80$}
+	{$40$}
+	\loigiai{
+		\begin{itemize}
+			\item Chọn điểm đầu trên $d_1$ và điểm cuối trên $d_2$ thì số vectơ có được là $5\cdot8=40$.
+			\item Chọn điểm đầu trên $d_2$ và điểm cuối trên $d_1$ thì số vectơ có được là $5\cdot8=40$.
+		\end{itemize}
+	Vậy số vectơ có được là $40+40=80$.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N1-2]
+	Có bao nhiêu cách chọn $2$ số tự nhiên nhỏ hơn $7$, trong đó có $1$ số lẻ và $1$ số chẵn?
+	\choice
+	{\True $12$}
+	{$20$}
+	{$9$}
+	{$6$}
+	\loigiai{
+	Tập các số tự nhiên nhỏ hơn $7$ là $\{0, 1, 2, 3, 4, 5, 6\}$.
+	\begin{itemize}
+		\item Chọn $1$ số lẻ trong $3$ số lẻ có $3$ cách.
+		\item Chọn $1$ số chẵn trong $4$ số chẵn có $4$ cách.
+	\end{itemize}
+	Áp dụng quy tắc nhân, có $3\cdot 4=12$ cách.
+	}
+\end{ex}
+
+\begin{ex}%[0D8H2-5]
+	Trong kho đèn trang trí đang còn $5$ bóng đèn loại $I$, $7$ bóng đèn loại $II$, các bóng đèn đều khác nhau về màu sắc và hình dáng. Lấy ra $5$ bóng đèn bất kỳ. Hỏi có bao nhiêu khả năng xảy ra số bóng đèn loại $I$ nhiều hơn số bóng đèn loại $II$?
+	\choice
+	{\True $246$}
+	{$3360$}
+	{$3480$}
+	{$245$}
+	\loigiai{
+	Có $3$ trường hợp xảy ra:
+	\begin{enumerate}[TH 1:]
+		\item Lấy được $5$ bóng đèn loại $I$ có $1$ cách.
+		\item Lấy được $4$ bóng đèn loại $I$, $1$ bóng đèn loại $II$ có $\mathrm{C}_5^4\cdot \mathrm{C}_7^1$ cách.
+		\item Lấy được $3$ bóng đèn loại $I$, $2$ bóng đèn loại $II$ có $\mathrm{C}_5^3\cdot \mathrm{C}_7^2$ cách.
+	\end{enumerate}
+	Theo quy tắc cộng, có $1+\mathrm{C}_5^4\cdot \mathrm{C}_7^1+\mathrm{C}_5^3\cdot \mathrm{C}_7^2=246$ cách.
+	}
+\end{ex}
+
+\begin{ex}%[0D8H2-3]
+	Cho tập $E=\left\{0;1;2;3;4;5;6\right\}$. Hỏi có thể lập được bao nhiêu số tự nhiên gồm $4$ chữ số khác nhau chọn từ tập $E$ sao cho mỗi số chia hết cho $5$?
+	\choice
+	{$240$}
+	{$1200$}
+	{$100$}
+	{\True $220$}
+	\loigiai{
+	Gọi số tự nhiên $4$ chữ số khác nhau là $\overline{a b c d}$.
+	\begin{enumerate}[TH1:]
+		\item $d=5$, chọn $a$, $b$, $c$ lần lượt có $5$, $5$, $4$ cách. Do đó $5\cdot5\cdot4=100$ số.
+		\item $d=0$, chọn $a$, $b$, $c$ lần lượt có $6$, $5$, $4$ cách. Do đó $6\cdot5\cdot4=120$ số.
+	\end{enumerate}
+	Vậy, theo quy tắc cộng có $100+120=220$ số.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N1-2]
+	Từ thành phố $A$ tới thành phố $B$ có $3$ con đường, từ thành phố $B$ tới thành phố $C$ có $4$ con đường. Hỏi có bao nhiêu cách đi từ $A$ tới $C$ qua $B$?
+	\choice
+	{\True $12$}
+	{$24$}
+	{$6$}
+	{$7$}
+	\loigiai{
+	Từ $A$ đến $B$ có $3$ cách chọn đường đi, từ $B$ đến $C$ có $4$ cách chọn đường đi.\\
+	Vậy số cách chọn đường đi từ $A$ đến $C$ phải đi qua $B$ là  $3\cdot 4=12$ cách.
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+\begin{ex}%[0D8N1-1]
+	Trong một cuộc thi tìm hiểu về đất nước Việt Nam, ban tổ chức công bố danh sách các đề tài bao gồm: $6$ đề tài về lịch sử, $5$ đề tài về thiên nhiên, $4$ đề tài về con người và $3$ đề tài về văn hóa. Mỗi thí sinh được quyền chọn một đề tài. Khi đó, xét tính đúng sai của các mệnh đề sau
+	\choiceTF
+	{\True Chọn một đề tài thiên nhiên có $5$ cách}
+	{Mỗi thí sinh có $360$ khả năng lựa chọn đề tài}
+	{\True Chọn một đề tài văn hóa có $3$ cách}
+	{Chọn một đề tài lịch sử có $720$ cách}
+	\loigiai{
+	\begin{itemchoice}
+		\itemch \textbf{Đúng}. Chọn một đề tài thiên nhiên có $5$ cách.
+		\itemch \textbf{Sai}. Theo quy tắc cộng, số cách chọn một đề tài là  $6+5+4+3=18$ cách.
+		\itemch \textbf{Đúng}. Chọn một đề tài văn hóa có $3$ cách.
+		\itemch \textbf{Sai}. Chọn một đề tài lịch sử có $6$ cách.
+	\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}%[0D8N1-3]
+	Trên giá sách có $5$ quyển sách Tiếng Anh khác nhau, $6$ quyển sách Toán khác nhau và $8$ quyển sách Tiếng Việt khác nhau. Xét tính đúng sai của các mệnh đề sau
+	\choiceTF
+	{\True Số cách chọn ba quyển sách khác môn là $240$ cách}
+	{Số cách chọn hai quyển gồm Tiếng Anh và Toán là $11$ cách}
+	{\True Số cách chọn ra một quyển sách từ số sách đã cho là $19$ cách}
+	{\True Số cách chọn hai quyển sách khác môn là $118$ cách}
+	\loigiai{
+	\begin{itemchoice}
+		\itemch \textbf{Đúng}.
+		\begin{itemize}
+			\item Chọn một quyển sách Tiếng Anh có $5$ cách.
+			\item Chọn một quyển sách Toán có $6$ cách.
+			\item Chọn một quyển sách Tiếng Việt có $8$ cách.
+		\end{itemize}
+		Số cách chọn ba quyển sách khác môn là  $5\cdot6\cdot 8=240$ cách.
+		\itemch \textbf{Sai}. Chọn được hai quyển gồm Tiếng Anh và Toán.\\
+		Số cách chọn là $5\cdot 6=30$ cách.
+		\itemch \textbf{Đúng}.
+		Số cách chọn ra một quyển sách từ số sách đã cho $5+6+8=19$ cách.
+		\itemch \textbf{Đúng}.
+		\begin{enumerate}[TH1:]
+			\item Chọn được hai quyển gồm Tiếng Anh và Toán.\\
+			Số cách chọn là $5\cdot6=30$ cách.
+			\item Chọn được hai quyển gồm Tiếng Anh và Tiếng Việt.\\
+			Số cách chọn là $5\cdot 8=40$ cách.
+			\item Chọn được hai quyển gồm Toán và Tiếng Việt.\\
+			Số cách chọn là $6\cdot 8=48$ cách.
+		\end{enumerate}
+		Số cách chọn hai quyển sách khác môn là  $30+40+48=118$ cách.
+	\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+\begin{ex}%[0D8N1-1]
+	Trong một cuộc thi tìm hiểu về đất nước Việt Nam, ban tổ chức công bố danh sách các đề tài bao gồm: $8$ đề tài về lịch sử, $7$ đề tài về thiên nhiên, $10$ đề tài về con người và $6$ đề tài về văn hóa. Mỗi thí sinh được quyền chọn một đề tài. Hỏi mỗi thí sinh có bao nhiêu khả năng lựa chọn đề tài?
+	\shortans{$31$}
+	\loigiai{
+	\begin{enumerate}[TH1:]
+		\item Nếu chọn đề tài về lịch sử có $8$ cách.
+		\item Nếu chọn đề tài về thiên nhiên có $7$ cách.
+		\item Nếu chọn đề tài về con người có $10$ cách.
+		\item Nếu chọn đề tài về văn hóa có $6$ cách.
+	\end{enumerate}
+	Theo quy tắc cộng, ta có $8+7+10+6=31$ cách chọn.
+	}
+\end{ex}
+
+\begin{ex}%[0D8H1-2]
+	Một nhóm gồm $5$ em học sinh (trong đó có một bạn tên Tùng) đang đứng xếp thành một hàng dọc, hỏi có bao nhiêu cách xếp sao cho Bạn Tùng đứng đầu hàng?
+	\shortans{$24$}
+	\loigiai{
+	Giai đoạn 1: Xếp bạn Tùng đứng ở đầu hàng có $1$ cách.\\
+	Giai đoạn 2: Chọn một học sinh đứng vị trí tiếp theo có $4$ cách.\\
+	Giai đoạn 3: Chọn một học sinh đứng vị trí tiếp theo có $3$ cách.\\
+	Giai đoạn 4: Chọn một học sinh đứng vị trí tiếp theo có $2$ cách.\\
+	Giai đoạn 5: Chọn một học sinh đứng cuối hàng có $1$ cách.\\
+	Số cách xếp một hàng thỏa mãn là $1\cdot 4\cdot 3\cdot 2\cdot 1=24$ cách.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N1-4]
+	Từ $6$ chữ số $1$, $2$, $3$, $4$, $5$, $6$ có thể lập được bao nhiêu số các số gồm $3$ chữ số đôi một khác nhau không chia hết cho $5$?
+	\shortans{$100$}
+	\loigiai{
+	Gọi số có dạng $\overline{a b c}$ là số có ba chữ số đôi một khác nhau và chia hết cho $5$ với $a$, $b$, $c\in\{1; 2; 3; 4; 5; 6\}$ thì số cần tìm có dạng $ \overline{ab5}$.\\
+	Chọn $c$ có $1$ cách chọn ($c=5$);\\
+	Khi đó chọn $a$ có $5$ cách chọn (khác $d$), chọn $b$ có $4$ cách chọn.\\
+	Vậy có tất cả $1\cdot5\cdot4=20$ số chia hết cho $5$ được lấy từ $\{1; 2; 3; 4; 5; 6\}$.\\
+	Có $6\cdot 5\cdot 4=120$ số có ba chữ số khác nhau được lấy từ $\{1; 2; 3; 4; 5; 6\}$.\\ 
+	Vậy có $120-20=100$ số cần tìm.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N1-5]
+	Từ 6 chữ số $1$, $2$, $3$, $4$, $5$, $6$ có thể lập được bao nhiêu số có $2$ chữ số khác nhau và chia hết cho $9$?
+	\shortans{$4$}
+	\loigiai{
+	Số có hai chữ số chia hết cho $9$ nếu tổng của chúng chia hết cho $9$, trong $6$ chữ số chỉ có $2$ cặp số $\{4,5\}$ và $\{3,6\}$. Do đó ta có $4$ số thỏa mãn yêu cầu là  $45$, $54$, $36$, $63$.
+}
+\end{ex}
+
+\subsection{Tự luận}
+
+\begin{ex}%[0D8H1-3]
+	Cho tập $X=\{0; 1; 2; 3; 4; 5; 6; 7; 8; 9\}$. Hỏi có bao nhiêu số tự nhiên có $5$ chữ số khác nhau từ $X$ và là số chẵn?
+	\loigiai{
+Gọi $\overline{abcde}$ là số tự nhiên có $5$ chữ số khác nhau từ $X$ và là số chẵn.
+\begin{itemize}
+	\item Xét trường hợp $e=0$.\\
+	Chọn $a \neq 0$ (tức là $a$ cũng khác $e$) có $9$ cách chọn.\\
+	Mỗi chữ số $b$, $c$, $d$ lần lượt có $8$, $7$, $6$ cách chọn. Khi đó, ta có được $1\cdot9\cdot8\cdot7\cdot6=3\,024$ số.
+	\item Xét trường hợp $e\in\left\{2 ; 4 ; 6 ; 8\right\}$. Chọn $e$ có $4$ cách chọn.\\
+	Chọn $a$ với $a\neq 0$, $a\neq e$, ta có $8$ cách chọn.\\
+	Mỗi chữ số $b$, $c$, $d$ lần lượt có $8$, $7$, $6$ cách chọn. Khi đó ta có được $4\cdot8\cdot8\cdot7\cdot6=10\,752$ số.\\
+	Vậy số các số tự nhiên thỏa mãn $3\,024+10\,752=13\,776$ số.
+\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}%[0D8H2-5]
+Có bao nhiêu cách xếp $6$ quyển sách Toán và $6$ quyển sách Tiếng Anh (các quyển sách là khác nhau) vào một hàng ngang của giá sách sao cho các quyển sách Toán và sách Tiếng Anh ở vị trí xen kẽ nhau?
+	\loigiai{
+	Giả sử trên hàng ngang của giá sách có đánh số từ $1$ đến $12$.\\
+	Nếu $6$ quyển sách Toán được xếp vào vị trí lẻ thì $6$ quyển sách Tiếng Anh xếp vào các vị trí còn lại nên có $6!$ cách xếp quyển sách Toán và $6!$ cách xếp quyển sách Tiếng Anh. Suy ra có $(6!)^2=518\,400$ cách xếp.\\
+	Nếu $6$ quyển sách Toán được xếp vào vị trí chẵn thì $6$ quyển sách Tiếng Anh xếp vào các vị trí còn lại nên có $6!$ cách xếp quyển sách Toán và $6!$ cách xếp quyển sách Tiếng Anh. Suy ra có $(6!)^2=518\,400$ cách xếp.\\
+	Vậy có tất cả $2\cdot 518\,400=1\,036\,800$ cách sắp xếp sao cho các quyển sách Toán và sách Tiếng Anh ở vị trí xen kẽ nhau.
+	}
+\end{ex}
+
+\begin{ex}%[0D8V1-3]
+	Từ các chữ số $0$, $1$, $2$, $3$, $4$, $5$, $6$, $7$, $8$ có thể lập được bao nhiêu số tự nhiên chẵn có $4$ chữ số khác nhau đôi một và không lớn hơn $4\,568$?	
+	\loigiai{
+	Gọi số cần tìm có dạng $\overline{a b c d}$. Xảy ra các trường hợp sau
+	\begin{enumerate}[label=Trường hợp \arabic*:, font = \bfseries, leftmargin=*]
+		\item $a<4$. Chọn $a\in\left\{1,2,3\right\}$ xảy ra hai tình huống:
+		\begin{itemize}
+			\item $a\in\left\{1,3\right\}$. Chọn $a$ có $2$ cách. Chọn $d\in\{0,2,4,6,8\}$ có $5$ cách. Chọn $b\neq a, d$ có $7$ cách. Chọn $c\neq a, b, d$ có $6$ cách.
+			\item $a=2$. Chọn $d\in\{0,4,6,8\}$ có $4$ cách. Chọn $b\neq a, d$ có $ 7$ cách. Chọn $c\neq a, b, d$ có $6$ cách.
+		\end{itemize}
+		Vậy số kết quả trong trường hợp này là  $2\cdot 5\cdot7 \cdot6+4\cdot7 \cdot6=588$ số.
+		\item $a=4, b<5$. Chọn $b\in\{0,1,2,3\}$ xảy ra hai tình huống:
+		\begin{itemize}
+			\item $b\in\{1,3\}$. Chọn $b$ có $2$ cách. Chọn $d\in\{0,2,6,8\}$ có $4$ cách. Chọn $c\neq a, b, d$ có $6$ cách.
+			\item $b\in\{0,2\}$. Chọn $b$ có $2$ cách. Chọn $d\in\left\{0,2,6,8\right\}\setminus \left\{b\right\}$ có $3$ cách. Chọn $c\neq a, b, d$ có $6$ cách.
+		\end{itemize}
+		Vậy số kết quả trong trường hợp này là  $2\cdot 4\cdot6+2\cdot3 \cdot6=84$ số.
+		\item $a=4, b=5, c<6$. Chọn $c\in\left\{0,1,2,3\right\}$ xảy ra hai tình huống:\\
+		$c\in\{1,3\}$. Chọn $c$ có $2$ cách. Chọn $d\in\{0,2,6,8\}$ có $4$ cách.\\
+		$c\in\{0,2\}$. Chọn $c$ có $2$ cách. Chọn $d\in\left\{0,2,6,8\right\}\setminus \left\{b\right\}$ có $3$ cách.\\
+		Vậy số kết quả trong trường hợp này là $2\cdot4+2\cdot3=14$ số.
+		\item $a=4$, $b=5$, $c=6$, $d\leq 8$. Chọn $d\in\left\{0{,}2{,}8\right\}$ có $3$ cách.\\
+		Vậy số kết quả trong trường hợp này là  $3$ số.
+	\end{enumerate}
+
+	Kết quả cần tìm là  $588+84+14+3=689$ số.}
+\end{ex}

@@ -1,0 +1,376 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VII. Phương pháp tọa độ trong mặt phẳng
+% Bài: Bài 19–20. Phương trình đường thẳng. Vị trí tương đối, góc và khoảng cách
+% Số câu: 21
+% Nguồn: Chuong-7-Bai-1.tex – Đề 2 (Biên soạn: Thầy Đắc Vũ & Phản biện: Thầy Tú Tlh)
+
+\section{Đề luyện tập 2 – Phương trình đường thẳng}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+\begin{ex}%[0H9N3-1]
+	Một đường thẳng có bao nhiêu vectơ chỉ phương?
+	\choice
+	{$1$}
+	{$2$}
+	{$3$}
+	{\True Vô số}
+	\loigiai{}
+\end{ex}
+\begin{ex}%[0H9N3-1]
+	Một đường thẳng có bao nhiêu vectơ pháp tuyến?
+	\choice
+	{$1$}
+	{$2$}
+	{$3$}
+	{\True Vô số}
+	\loigiai{
+	}
+\end{ex}
+\begin{ex}%[0H9N3-1]
+	Vectơ nào dưới đây là một vectơ chỉ phương của đường thẳng $d\colon \heva{&{x=2} \\	&{y=-1+6t}}$?
+	\choice
+	{$\overrightarrow{u_1}=\left(6;0\right)$}
+	{$\overrightarrow{u_2}=\left(-6;0\right)$}
+	{$\overrightarrow{u_3}=\left(2;6\right)$}
+	{\True $\overrightarrow{u_4}=\left(0;1\right)$}
+	\loigiai{
+		Từ phương trình tham số ta thấy một vectơ chỉ phương của $d$ là $\overrightarrow{u}=\left(0;6\right)=6\left(0;1\right)$ nên ta có thể chọn một vectơ chỉ phương là $\overrightarrow{u_4}=\left(0;1\right)$.
+	}
+\end{ex}
+\begin{ex}%[0H9N3-1]
+	vectơ nào dưới đây là một vectơ chỉ phương của đường thẳng $\Delta\colon \heva{&{x=5-\dfrac{1}{2} t} \\	&{y=-3+3t}}$?
+	\choice
+	{$\overrightarrow{u_1}=\left(-1;3\right)$}
+	{$\overrightarrow{u_2}=\left(\dfrac{1}{2};3\right)$}
+	{$\overrightarrow{u_3}=\left(5;-3\right)$}
+	{\True $\overrightarrow{u_4}=\left(1;-6\right)$}
+	\loigiai{
+		Từ phương trình tham số ta thấy một vectơ chỉ phương của $\Delta\colon \heva{&{x=5-\dfrac{1}{2} t} \\&{y=-3+3t}}$ là $\overrightarrow{u}=\left(-\dfrac{1}{2};3\right)$ nên ta có thể chọn một vectơ chỉ phương là $\overrightarrow{u_4}=\left(1;-6\right)$.
+	}
+\end{ex}
+\begin{ex}%[0H9N3-1]
+	Cho đường thẳng $\Delta$ có phường trình tổng quát $-2x+3y-1=0$.
+	vectơ nào sau đây là vectơ chỉ phương của đường thẳng $\Delta$.
+	\choice
+	{\True $(3; 2)$}
+	{$(2; 3)$}
+	{$(-3; 2)$}
+	{$(2;-3)$}
+	\loigiai{
+		Từ phương trình tổng quát ta thấy một vectơ pháp tuyến của $\Delta$ là $\overrightarrow{n}=(-2; 3)$ suy ra một vectơ chỉ phương là $\overrightarrow{u}=(3;2)$.
+	}
+\end{ex}
+\begin{ex}%[0H9N3-1]
+	Cho đường thẳng $\Delta$ có phương trình tổng quát $-2x+3y-1=0$. vectơ nào sau đây không là vectơ chỉ phướng của $\Delta$.
+	\choice
+	{$\left(1; \dfrac{2}{3}\right)$}
+	{$(3; 2)$}
+	{\True $(2; 3)$}
+	{$(-3;-2)$}
+	\loigiai{
+		Từ phương trình tổng quát ta thấy một vectơ pháp tuyến là $\overrightarrow{n}=(-2;3)$ suy ra một vectơ chỉ phương của đường thẳng là $\overrightarrow{u}=(3;2)=-1(-3;-2)=3\left(1; \dfrac{2}{3}\right)$.\\
+		Vậy vectơ có tọa độ $(2;3)$ không phải là vectơ chỉ phương của $\Delta$.
+	}
+\end{ex}
+\begin{ex}%[0H9N3-7]
+	Đường thẳng $\Delta\colon 5x+3y=15$ tạo với các trục tọa độ một tam giác có diện tích bằng bao nhiêu?
+	\choice
+	{\True $7,5$}
+	{$5$}
+	{$15$}
+	{$3$}
+	\loigiai{
+		Ta có $\heva{&\Delta \cap Ox=A\left(3;0\right)\\&\Delta \cap Oy=B\left(0;5\right)}$.\\
+		Vậy $S_{\triangle OAB}=\dfrac{1}{2} OA\cdot OB=\dfrac{15}{2}=7,5$.
+	}
+\end{ex}
+\begin{ex}%[0H9N3-2]
+	Viết phương trình tham số của đường thẳng đi qua $A\left(3;4\right)$ và có vectơ chỉ phương $\overrightarrow{u}=\left(3;-2\right)$
+	\def\dotEX{}
+	\choice
+	{$\heva{&{x=3+3t} \\&{y=-2+4t}.}$}
+	{$\heva{&{x=3-6t} \\&{y=-2+4t}.}$}
+	{$\heva{&{x=3+2t} \\&{y=4+3t}.}$}
+	{\True $\heva{&{x=3+3t} \\&{y=4-2t}.}$}
+	\loigiai{
+		Phương trình tham số của đường thẳng đi qua $A\left(3;4\right)$ và có vectơ chỉ phương $\overrightarrow{u}=\left(3;-2\right)$
+		có dạng $\heva{&{x=3+3t} \\&{y=4-2t}.}$
+	}
+\end{ex}
+\begin{ex}%[0H9N3-2]
+	Phương trình tham số của đường thẳng qua $M\left(1;-1\right)$, $N\left(4;3\right)$ là
+	\def\dotEX{}
+	\choice
+	{$\heva{&{x=3+t} \\	&{y=4-t}.}$}
+	{$\heva{&{x=1+3t} \\&{y=1+4t}.}$}
+	{$\heva{&{x=3-3t} \\&{y=4-3t}.}$}
+	{\True $\heva{&{x=1+3t} \\&{y=-1+4t}.}$}
+	\loigiai{
+		Đường thẳng đi qua hai điểm $M\left(1;-1\right)$, $N\left(4;3\right)$ có một vectơ chỉ phương $\overrightarrow{MN}=\left(3;\; 4\right)$.\\
+		Phương trình tham số của đường thẳng qua $M\left(1;-1\right)$, $N\left(4;3\right)$ là $\heva{&{x=1+3t} \\&{y=-1+4t}.}$
+	}
+\end{ex}
+\begin{ex}%[0H9N3-2]
+	Phương trình tổng quát của đường thẳng đi qua $A\left(1;\;-2\right)$ và nhận $\overrightarrow{n}=\left(-1;\; 2\right)$ làm vectơ pháp tuyến có phương trình là
+	\choice
+	{$-x+2y=0$}
+	{$x+2y+4=0$}
+	{\True $x-2y-5=0$}
+	{$x-2y+4=0$}
+	\loigiai{
+		Phương trình đường thẳng là $-1\left(x-1\right)+2\left(y+2\right)=0$ hay $x-2y-5=0$.
+	}
+\end{ex}
+\begin{ex}%[0H9N3-2]
+	Đường thẳng đi qua điểm $A\left(1;-2\right)$ và nhận $\overrightarrow{n}=\left(-2;4\right)$ làm vectơ pháp tuyến có phương trình
+	\choice
+	{$x+2 y+4=0$}
+	{$x-2 y+4=0$}
+	{\True $x-2 y-5=0$}
+	{$-2 x+4 y=0$}
+	\loigiai{
+		Đường thẳng đi qua điểm $A\left(1;-2\right)$ và nhận $\overrightarrow{n}=\left(-2;4\right)$ làm vectơ pháp tuyến có phương trình là $-2\left(x-1\right)+4\left(y+2\right)=0$ $\Leftrightarrow-2x+4y+10=0$ $\Leftrightarrow x-2y-5=0$.
+	}
+\end{ex}
+\begin{ex}%[0H9N3-2]
+	Đường thẳng $d$ qua $A(1; 1)$ và có véctơ chỉ phương $\overrightarrow{u}=(2; 3)$ có phương trình tham số là
+	\def\dotEX{}
+	\choice
+	{$\heva{&x=1-t \\	&y=3-t.}$}
+	{\True $\heva{&x=1+2t \\&y=1+3t.}$}
+	{$\heva{&x=2+t \\&y=3+t.}$}
+	{$\heva{&x=2t \\&y=3t.}$}
+	\loigiai{
+		Đường thẳng $d$ qua $A(1; 1)$ và có vectơ chỉ phương $\overrightarrow{u}=(2; 3)$ có phương trình tham số là
+		$$\heva{&x=1+2t \\&y=1+3t.}
+		$$
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+\begin{ex}%[0H9N3-2]
+	Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{\True $\Delta$ qua điểm $A(-2;1)$ và có vectơ pháp tuyến $\overrightarrow{n}=(3;5)$, khi đó phương trình tổng quát của $\Delta$ là $3x+5y+1=0$}
+	{\True $\Delta$ qua điểm $M(4;3)$ và có vectơ chỉ phương $\overrightarrow{u}=(6;1)$, khi đó phương trình tổng quát của $\Delta$ là $-x+6y-14=0$}
+	{\True $\Delta$ qua điểm $H(2;-2)$ và $K(-5;-1)$, khi đó phương trình tổng quát của $\Delta$ là $x+7y+12=0$}
+	{\True $\Delta$ qua $M(-2,-3)$ và $\Delta \parallel Oy$, khi đó phương trình tổng quát của $\Delta$ là $x+2=0$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\Delta$ qua $A(-2;1)$ và vectơ pháp tuyến $\overrightarrow{n}=(3;5)$.
+			\[\Rightarrow \Delta\colon 3(x+2)+5(y-1)=0\Leftrightarrow \Delta:3x+5y+1=0.\]
+			\itemch Vì $\Delta$ có vectơ chỉ phương $\overrightarrow{u}=(6;1)$ nên vectơ pháp tuyến của $\Delta$ là $\overrightarrow{n}=(-1;6)$.\\
+			$\Delta$ qua $M(4;3)$ và vectơ pháp tuyến $\overrightarrow{n}=(-1;6)$.
+			\[\Rightarrow \Delta\colon -1(x-4)+6(y-3)=0\Leftrightarrow \Delta:-x+6y-14=0.
+			\]
+			\itemch Vì $\Delta$ có vectơ chỉ phương $\overrightarrow{HK}=(-7;1)$ nên vectơ pháp tuyến của $\Delta$ là $\overrightarrow{n}=(1;7)$.\\ $\Delta$ qua $H(2;-2)$ và vectơ pháp tuyến $\overrightarrow{n}=(1;7)$.
+			\[\Rightarrow \Delta\colon 1(x-2)+7(y+2)=0\Leftrightarrow \Delta\colon x+7y+12=0.\]
+			\itemch Qua $M(-2,-3)$ và $\Delta \parallel Oy$
+			$M(-2,-3)\in \Delta$.\\ Vì $\Delta \parallel Oy\Rightarrow$ vectơ pháp tuyến của $\Delta$ là $\overrightarrow{n_{\Delta}}=\overrightarrow{i}=(1,0)$.\\
+			Phương trình tổng quát của $\Delta\colon 1(x+2)+0(y+3)=0\Leftrightarrow x+2=0$.
+		\end{itemchoice}
+		
+	}
+\end{ex}
+\begin{ex}%[0H9H3-2]
+	Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{Phương trình tham số của đường thẳng $AB$ biết $A(3;1),B(-1;3)$ là $\heva{&{x=3+t} \\	&{y=1-2t}}$}
+	{Phương trình tham số của đường thẳng $\Delta$ qua $M(-1;7)$ và song song với trục $Ox$ là $\heva{&{x=-1} \\	&{y=7+t}}$}
+	{\True $\Delta$ là đường trung trực của đoạn thẳng $AB$ với $A(3;1),B(-3;5)$, khi đó phương trình tham số của đường thẳng $\Delta$ là 
+		$\heva{&{x=2t} \\&{y=3+3t}}$}
+	{\True Phương trình tổng quát của $\Delta\colon \heva{&{x=-3} \\&{y=6-2t}}(t\in \mathbb{R})$ là $x+3=0$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Ta có $\overrightarrow{AB}=(-4;2)=-2\overrightarrow{u}$ với $\overrightarrow{u}=(2;-1)$ là một vectơ chỉ phương của đường thẳng $AB$.\\
+			Phương trình tham số $AB\colon \heva{&{x=3+2t} \\&{y=1-t}.}$
+			\itemch  Vì $\Delta$ song song với trục hoành $Ox$ nên $\Delta$ nhận vectơ $\overrightarrow{i}=(1;0)$ làm vectơ chỉ phương.\\
+			Vậy phương trình tham số của $\Delta$ là $\heva{&{x=-1+t} \\
+				&{y=7}.}$	
+			\itemch Đường thẳng $\Delta$ qua trung điểm $I(0;3)$ của đoạn $AB$, đồng thời nhận $\overrightarrow{AB}(-6;4)$ làm vectơ pháp tuyến, vì vậy $\Delta$ nhận $\overrightarrow{u}=(2;3)$ làm vectơ chỉ phương.\\
+			Vậy phương trình tham số của $\Delta$ là $\heva{&{x=2t} \\
+				&{y=3+3t}.}$
+			\itemch $\Delta\colon \heva{&{x=-3} \\&{y=6-2t}} (t\in \mathbb{R})$ có $\heva{&M(-3;6)\in \Delta\\&\overrightarrow{u_{\Delta}}=(0;-2).}$\\
+			Suy ra, vectơ pháp tuyến của $\Delta$ là $\overrightarrow{n_{\Delta}}=(2;0)$.\\ Vậy phương trình tổng quát $\Delta\colon 2(x+3)+0(y-6)=0\Leftrightarrow x+3=0$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+\begin{ex}%[0H9H3-6]
+	Cho $\triangle ABC$ có trọng tâm $G(-2;-1)$; $AB\colon 4x+y+15=0$; $AC\colon 2x+5y+3=0$. Gọi $C(x_0;y_0)$, khi đó $x_0+2y_0$ bằng bao nhiêu?
+	\shortans{$-1$}
+	\loigiai{
+		Tọa độ điểm $A=AB\cap AC$ là nghiệm của
+		hệ $\heva{&{4x+y+15=0} \\&{2x+5y+3=0}}\Leftrightarrow \heva{&{x=-4} \\	&{y=1}}\Rightarrow A(-4;1).$
+		Ta có
+		\begin{itemize}
+			\item $B\in AB\colon y=-4x-15\Rightarrow B\left(x_B;-4x_B-15\right)$.
+			\item $C\in AC:y=\dfrac{-2x-3}{5} \Rightarrow C\left(x_C;\dfrac{-2x_C-3}{5} \right)$.
+		\end{itemize}
+		Vì $G$ là trọng tâm $\triangle ABC\Leftrightarrow \heva{&{x_A+x_B+x_C=3x_G} \\
+			&{y_A+y_B+y_C=3y_G}}\Leftrightarrow \heva{&{-4+x_B+x_C=3(-2)} \\
+			&{-1-4x_B-15+\dfrac{-2x_C-3}{5}=-3}}\\\Leftrightarrow \heva{&{x_B=-3} \\&{x_C=1}}\Rightarrow B(-3;-3),C(1;-1)$.\\
+		Suy ra, $x_0=1$ và $y_0=-1$ do đó, $x_0+2y_0=1-2=-1$.
+	}
+\end{ex}
+\begin{ex}%[0H9V3-6]
+	Cho $\triangle ABC$ có trung điểm cạnh $BC$ là $M(-1,-1)$; $AB\colon x+y-2=0$; $AC\colon 2x+6y+3=0$. Tính diện tích $ABC$.
+	\shortans{$10$}
+	\loigiai{
+		Tọa độ điểm $A=AB\cap AC$ là nghiệm của hệ $\left\{\begin{array}{l} {x+y-2=0} \\ {2x+6y+3=0} \end{array}\Leftrightarrow \left\{\begin{array}{l} {x=\dfrac{15}{4}} \\ {y=\dfrac{-7}{4}} \end{array}\Rightarrow A\left(\dfrac{15}{4};\dfrac{-7}{4} \right).\right. \right.$ 
+		Ta có
+		\begin{itemize}
+			\item $B\in AB\colon y=-x+2\Rightarrow B\left(x_B;-x_B+2\right)$.
+			\item $C\in AC\colon y=\dfrac{-2x-3}{6} \Rightarrow C\left(x_c;\dfrac{-2x_c-3}{6} \right)$.
+		\end{itemize}
+		Vì $M$ là trung điểm của $BC\Leftrightarrow \left\{\begin{array}{l} {x_B+x_C=2x_M} \\ {y_B+y_C=2y_M} \end{array}\Leftrightarrow \left\{\begin{array}{l} {x_B+x_C=-2} \\ {-x_B+2+\dfrac{-2x_C-3}{6}=-2} \end{array}\right. \right.$
+		\[\Leftrightarrow \left\{\begin{array}{l} {\begin{array}{l} {x_B+x_C=-26} \\ {x_B-2x_C=-21} \end{array}} \end{array}\Leftrightarrow \left\{\begin{array}{l} {\begin{array}{l} {x_B=\dfrac{25}{4}} \\ {x_C=\dfrac{-33}{4}} \end{array}} \end{array}\Rightarrow B\left(\dfrac{25}{4};\dfrac{-17}{4} \right),C\left(\dfrac{-33}{4};\dfrac{9}{4} \right).\right. \right.
+		\]
+		Ta có $\overrightarrow{AB}=\left(\dfrac{5}{2};-\dfrac{5}{2}\right)$ và $\overrightarrow{AC}=\left(-12;4\right)$.\\
+		Khi đó, diện tích $ABC$ là $S_{ABC}=\dfrac{1}{2}\cdot \left|\dfrac{5}{2}\cdot 4-\left(-\dfrac{5}{2}\right)\cdot (-12)\right|=10$.
+	}
+\end{ex}
+\begin{ex}%[0H9H3-2]
+	Trong mặt phẳng tọa độ $Oxy$, cho $\triangle ABC$ có $A(1;1),B(0;-2),C(4;2)$. Phương trình tổng quát của đường cao $AH$ có dạng $x+by+c=0$. Khi đó $b+2c$ bằng bao nhiêu?
+	\shortans{$-3$}
+	\loigiai{
+		Đường thẳng $AH$ qua $A(1;1)$ và vectơ pháp tuyến $\vec{n}=\dfrac{1}{4} \overrightarrow{BC}=(1;1)$
+		\[\Rightarrow AH\colon 1(x-1)+1(y-1)=0\Leftrightarrow AH\colon x+y-2=0.
+		\]
+		Vậy $b=1$ và $c=-2$ nên $b+2c=1-4=-3$.
+	}
+\end{ex}
+\begin{ex}%[0H9H3-2]
+	Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ biết trung điểm các cạnh $AB,BC$, $CA$ lần lượt là $M(-1;-1),N(1;9),P(9;1)$. Phương trình tổng quát của đường trung trực của đoạn thẳng $AB$ có dạng $y=kx+b$. Khi đó $k$ bằng bao nhiêu?
+	\shortans{$1$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}
+				\coordinate (A) at (0,3);
+				\coordinate (B) at (-2,0);
+				\coordinate (C) at (3,0);
+				\coordinate [label=left:$M$](M) at ($(A)!0.5!(B)$);
+				\coordinate [label=below:$N$](N) at ($(C)!0.5!(B)$);
+				\coordinate [label=right:$P$](P) at ($(A)!0.5!(C)$);
+				\draw(A)--(B)--(C)--cycle (M)--(N)--(P)--(M);
+				\foreach \i/\g in {A/90,B/-90,C/-90}{\draw[fill=white](\i) circle (1.5pt) ($(\i)+(\g:3mm)$) node[scale=1]{$\i$};}
+			\end{tikzpicture}
+		\end{center}
+		Vì $d$ là đường trung trực cạnh $AB$ nên $d$ vuông góc với $NP$
+		$\Rightarrow$ vectơ pháp tuyến của $d$ là $\overrightarrow{u}=\dfrac{1}{8} \overrightarrow{NP}=(1;-1)$.\\
+		Ta có $d$ qua $M(-1;-1)$ và có vectơ pháp tuyến $\overrightarrow{u}=(1;-1)$.
+		\[\Rightarrow d\colon 1(x+1)-1(y+1)=0\Leftrightarrow d\colon x-y=0.\]
+		Khi đó, $y=x$ suy ra $k=1$.
+	}
+\end{ex}
+
+\subsection{Tự luận}
+
+\begin{ex}%[0H9H3-6]
+	Trong mặt phẳng tọa độ $Oxy$, cho đường thẳng $d\colon \heva{&{x=-2-2t} \\
+		&{y=1+2t}}$ và điểm $M(3;1)$. Xác định tung độ $M'$ đối xứng với $M$ qua đường thẳng $d$.
+	\loigiai{
+		Ta có $d\colon\heva{&{x=-2-2t} \\&{y=1+2t}}\Rightarrow d\colon x+y+1=0$.\\
+		Phương trình đường thẳng $MI$ là $x-y-2=0$.\\
+		Toạ độ toạ hình chiếu $I$ của điểm $M$ là nghiệm hệ phương trình
+		\[\left\{\begin{array}{l} {x+y=-1} \\ {x-y=2} \end{array}\Leftrightarrow \left\{\begin{array}{l} {x=\dfrac{1}{2}} \\ {y=-\dfrac{3}{2}} \end{array}\Rightarrow I\left(\dfrac{1}{2};-\dfrac{3}{2} \right).\right. \right.\]
+		Vì $M'$ đối xứng với $M$ qua đường thẳng $d$ nên $I$ là trung điểm của $MM'$
+		\[\Rightarrow \left\{\begin{array}{l} {x_{M'}=2x_I-x_M=-2} \\ {y_{M'}=2y_I-y_M=-4} \end{array}\Rightarrow M'(-2;-4)\right..\]
+		Suy ra tung độ $M{'}$ là $-4$.
+	}
+\end{ex}
+\begin{ex}%[0H9V3-2]
+	Trong mặt phẳng tọa độ $Oxy$, cho đường thẳng $(d)$ có phương trình $x-2y+5=0$. Gọi $\Delta$ là phương trình đường thẳng qua $M(2;1)$ và tạo với $(d)$ một góc $45^{^\circ}$. Viết phương trình của đường thẳng $\Delta$ thỏa điều kiện trên.
+	\loigiai{
+		Gọi $\Delta$ là đường thẳng cần tìm; $\overrightarrow{n}=(A,B)$ là vectơ pháp tuyến của $\Delta \left(A^2+B^2\ne 0\right)$.\\
+		Để $\Delta$ tạo với $(d)$ một góc $45^{^\circ}$ thì
+		\[\cos 45^{^\circ}=\dfrac{|A-2B|}{\sqrt{A^2+B^2} \cdot \sqrt{5}}=\dfrac{1}{\sqrt{2}} \Leftrightarrow 2(A-2B)^2=5\left(A^2+B^2\right)\Leftrightarrow \left[\begin{array}{l} {A=-3B} \\ {B=3A} .\end{array}\right.\]
+		\begin{itemize}
+			\item Với $A=-3B$, chọn $B=-1\Rightarrow A=3$.
+			Khi đó $\Delta$ qua $M(2;1)$ và vectơ pháp tuyến $\overrightarrow{n}=(3;-1)$.
+			\[\Rightarrow \Delta\colon 3(x-2)-1(y-1)=0\Leftrightarrow \Delta\colon 3x-y-5=0.\]
+			\item Với $B=3A$, chọn $A=1\Rightarrow B=3$.
+			Khi đó $\Delta$ qua $M(2;1)$ và vectơ pháp tuyến $\overrightarrow{n}=(1;3)$.
+			\[\Rightarrow \Delta\colon 1(x-2)+3(y-1)=0\Leftrightarrow \Delta\colon x+3y-5=0.\]
+			
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}%[0H9C3-7]
+	\immini[thm]{Một ao cá có dạng hình chữ nhật $ABCD$ với chiều dài $AD=17$\,m, chiều rộng $AB=13$\,m. Phần tam giác $DEF$ người ta để nuôi vịt, biết $AE=6$\,m, $CF=6{,}5$\,m (minh họa như hình vẽ). Tính khoảng cách từ vị trí người đứng ở vị trí $B$ câu cá đến vách ngăn nuôi vịt là đường thẳng $EF$ (kết quả làm tròn đến hàng phần chục).}
+	{		\begin{tikzpicture}[scale=0.5, font=\footnotesize, line join = round, line cap = round,>=stealth]
+			\path
+			(-4,0) coordinate (B)
+			(-4,7) coordinate (A)
+			(3,0) coordinate (C)
+			(3,7) coordinate (D)
+			(-5/3,7) coordinate (E)
+			(3,3.5) coordinate (F);
+			\draw[fill=black!30!green,opacity=0.6]
+			(-5,-1.5)
+			.. controls ++(90:0.1) and ++(180: 1) .. (-5,8)
+			.. controls ++(180:0.1) and ++(90: 1) .. (5.5,8)
+			.. controls ++(90:0.1) and ++(100: 1) .. (5.5,-1.5)
+			.. controls ++(180:0.1) and ++(30: 1) .. (-5,-1.5);
+			\draw[fill=green!50] plot[smooth cycle] coordinates{(5.11,1.14)(5.87,1.01) (6.09,1.88) (5.93,2.62) (6.03,3.31)(5.5,3.65)(5.37,4.45)(5,5)(4.66,4.29)(4.29,3.55)(4.5,2.88)(3.94,2.62)(3.81,1.8)(4.23,1.24)(4.82,1.19)};
+			\draw[fill=black!70] plot[smooth ] coordinates{(5.3,0)(5.25,1.14)(5.25,1.8)(5.7,2.9)(5.18,2.05)(5.09,4.2)(5.06,2.3)(5.0,1.65)(4.2,2.4)(5.01,1.29) (5,0) };
+			\fill[cyan!30]  (-4,0) rectangle (3,7);
+			\draw (A)--(B)--(C)--(D)--cycle;
+			\draw[red]  (E)--(F);
+			\draw (-3.5,-0.4)
+			.. controls ++(30:0.1) and ++(70: 1) .. (-2,1);
+			\foreach \y in {0,60,...,720} {
+				\draw[color=white] (0.5,6.5)--++(\y:.1) (1.5,6.5)--++(\y:.1) (2.5,6.5)--++(\y:.1)
+				(1,5.7)--++(\y:.1) (2,5.7)--++(\y:.1) (2.7,5.7)--++(\y:.1)
+				(1.8,4.7)--++(\y:.1)(2.6,4.7)--++(\y:.1);}
+			\foreach \p/\r in {B/-90,C/-90,F/0,D/60,E/90,A/110}
+			\fill[color=white] (\p) circle (1.5pt) node[shift={(\r:3mm)}]{$\p$};
+	\end{tikzpicture}}
+	\loigiai{
+		Chọn hệ trục tọa độ $Oxy$, có điểm $O$ trùng với điểm $B$, các tia $Ox$, $Oy$ tương ứng trùng với các tia $BC$, $BA$. Chọn $1$ đơn vị độ dài trên mặt phẳng tọa độ tương ứng với $1$\,m trong thực tế.
+		\begin{center}
+			\begin{tikzpicture}[scale=0.5, font=\footnotesize, line join = round, line cap = round,>=stealth]
+				\path
+				(-4,0) coordinate (B)
+				(-4,7) coordinate (A)
+				(3,0) coordinate (C)
+				(3,7) coordinate (D)
+				(-5/3,7) coordinate (E)
+				(3,3.5) coordinate (F);
+				\draw[fill=black!30!green,opacity=0.6]
+				(-5,-1.5)
+				.. controls ++(90:0.1) and ++(180: 1) .. (-5,8)
+				.. controls ++(180:0.1) and ++(90: 1) .. (5.5,8)
+				.. controls ++(90:0.1) and ++(100: 1) .. (5.5,-1.5)
+				.. controls ++(180:0.1) and ++(30: 1) .. (-5,-1.5);
+				\draw[fill=green!50] plot[smooth cycle] coordinates{(5.11,1.14)(5.87,1.01) (6.09,1.88) (5.93,2.62) (6.03,3.31)(5.5,3.65)(5.37,4.45)(5,5)(4.66,4.29)(4.29,3.55)(4.5,2.88)(3.94,2.62)(3.81,1.8)(4.23,1.24)(4.82,1.19)};
+				\draw[fill=black!70] plot[smooth ] coordinates{(5.3,0)(5.25,1.14)(5.25,1.8)(5.7,2.9)(5.18,2.05)(5.09,4.2)(5.06,2.3)(5.0,1.65)(4.2,2.4)(5.01,1.29) (5,0) };
+				\fill[cyan!30]  (-4,0) rectangle (3,7);
+				\draw (A)--(B)--(C)--(D)--cycle;
+				\draw[red]  (E)--(F);
+				\draw (-3.5,-0.4)
+				.. controls ++(30:0.1) and ++(70: 1) .. (-2,1);
+				\foreach \y in {0,60,...,720} {
+					\draw[color=white] (0.5,6.5)--++(\y:.1) (1.5,6.5)--++(\y:.1) (2.5,6.5)--++(\y:.1)
+					(1,5.7)--++(\y:.1) (2,5.7)--++(\y:.1) (2.7,5.7)--++(\y:.1)
+					(1.8,4.7)--++(\y:.1)(2.6,4.7)--++(\y:.1);}
+				\foreach \p/\r in {B/-90,C/-90,F/0,D/60,E/90,A/110}
+				\fill[color=white] (\p) circle (1.5pt) node[shift={(\r:3mm)}]{$\p$};
+				\draw[->] (-6,0)--(7,0)node[above]{$x$};
+				\draw[->] (-4,-2)--(-4,10)node[left]{$y$};
+			\end{tikzpicture}
+		\end{center}
+		Khi đó $A(0;13)$, $B(0;0)$, $C(17;0)$, $D(17;13)$, $E(6;13)$, $F(17;6{,}5)$,
+		$\overrightarrow{EF}=(11;-6{,}5)$.\\
+		Đường thẳng $EF$ có vectơ chỉ phương là $\overrightarrow{EF}=(11;-6{,}5)$ nên có vectơ pháp tuyến $\overrightarrow{n}=(6{,}5;11)$ và đi qua điểm $E(6;13)$.\\
+		Suy ra phương trình tổng quát của đường thẳng $EF$ là
+		\[6{,}5(x-6)+11(y-13)= 0\Leftrightarrow 6{,}5x+11y-182=0.\]
+		Khoảng cách từ $B$ đến đường thẳng $EF$ là $\mathrm{d}(B,EF)=\dfrac{|-182|}{\sqrt{6{,}5^2+11^2}} \approx 14{,}24$.\\
+		Vậy khoảng cách từ vị trí người đứng ở vị trí $B$ câu cá đến vách ngăn nuôi vịt là đường thẳng $EF$ bằng $14{,}24$ mét.
+	}
+\end{ex}

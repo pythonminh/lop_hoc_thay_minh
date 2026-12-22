@@ -1,0 +1,498 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VII. Phương pháp tọa độ trong mặt phẳng
+% Bài: Bài 21. Đường tròn trong mặt phẳng tọa độ
+% Số câu: 21
+% Nguồn: Chuong-7-Bai-3.tex – Đề 1 (Biên soạn: Thầy Trương Đăng Khoa & Phản biện: Thầy Trần Xuân Hòa)
+
+\section{Đề luyện tập 1 – Phương trình đường tròn}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+\begin{ex}%[0H9H4-2]
+Phương trình nào sau đây là phương trình của đường tròn?
+\begin{itemize}
+	\item[(1)] $x^2+y^2-4x+15y-12=0$.
+	\item[(2)] $x^2+y^2-3x+4y+20=0$.
+	\item[(3)] $2x^2+2y^2-4x+6y+1=0$.
+\end{itemize}
+	\choice
+		{$(1)$}
+		{$(2)$}
+		{$(3)$}
+		{\True $(1)$ và $(3)$}
+	\loigiai{
+		\begin{itemize}
+		 \item $(1)$ ta có $a^2+b^2-c=4+\left(\dfrac{15}{2} \right)^2+12=\dfrac{289}{4} > 0$.
+		 \item $(2)$ ta có $a^2+b^2-c=\left(\dfrac{3}{2} \right)^2+\left(\dfrac{4}{2} \right)^2-20=-\dfrac{55}{4} < 0$.
+		 \item $(3) \Leftrightarrow x^2+y^2-2x-3y+\dfrac{1}{2}=0$.\\
+		 Phương trình này có $a^2+b^2-c=1+\left(\dfrac{3}{2} \right)^2-\dfrac{1}{2}=\dfrac{11}{4} > 0$.
+		\end{itemize}
+		Vậy chỉ $(1)$ và $(3)$ là phương trình đường tròn.
+		}
+\end{ex}
+\begin{ex}%[0H9H4-2]
+Phương trình $x^2+y^2-2(m+1)x-2(m+2)y+6m+7=0$ là phương trình đường tròn khi và chỉ khi
+	\choice
+		{$m < 0$}
+		{$m < 1$}
+		{$m > 1$}
+		{\True $m <-1$ hoặc $m > 1$}
+	\loigiai{
+	Ta có
+		\begin{eqnarray*}
+			& & x^2+y^2-2(m+1)x-2(m+2)y+6m+7=0\\
+			 & \Leftrightarrow &  x^2-2(m+1)x+(m+1)^2+y^2-2(m+2)y+(m+2)^2 = (m+1)^2-(m+2)^2 - 6m- 7\\
+			& \Leftrightarrow & \left[x-(m+1)\right]^2+\left[y-(m+2)\right]^2=2m^2-2.
+		\end{eqnarray*}			
+		Vậy điều kiện để phương trình đã cho là phương trình đường tròn là 
+		\[
+			2m^2-2> 0\Leftrightarrow \hoac{& m <-1 \\ & m > 1.}
+		\]
+		}
+\end{ex}
+\begin{ex}%[0H9H4-1]
+Đường tròn $3x^2+3y^2-6x+9y-9=0$ có bán kính bằng
+	\choice
+		{$\dfrac{15}{2}$}
+		{\True $\dfrac{5}{2}$}
+		{$25$}
+		{$\sqrt{5}$}
+	\loigiai{Ta có
+	\[
+		3x^2+3y^2-6x+9y-9=0\Leftrightarrow x^2+y^2-2x+3y-3=0.
+	\]
+	Suy ra $P=1^2+\left(\dfrac{3}{2} \right)^2-\left(-3\right)=\dfrac{25}{4} > 0$.\\
+	Vậy bán kính là $R=\dfrac{5}{2}$.
+		}
+\end{ex}
+\begin{ex}%[0H9H4-2]
+Trong mặt phẳng $Oxy$, cho hai điểm $A(-2;1)$, $B(3;5)$. Tập hợp điểm $M(x;y)$ nhìn $AB$ dưới một góc vuông nằm trên đường tròn có phương trình là
+	\choice
+		{\True $x^2+y^2-x-6y-1=0$}
+		{$x^2+y^2+x+6y-1=0$}
+		{$x^2+y^2+5x-4y+11=0$}
+		{Chọn khác}
+	\loigiai{
+		Tập hợp điểm $M(x;y)$ nhìn $AB$ dưới một góc vuông là đường tròn đường kính $AB$ và tâm là trung điểm của $AB$.\\
+		Trung điểm của $AB$ là  $I\left(\dfrac{1}{2};3\right)$.\\
+		Bán kính đường tròn là $R=\dfrac{AB}{2}=\dfrac{\sqrt{5^2+4^2}}{2}=\dfrac{\sqrt{41}}{2}$.\\
+		Phương trình đường tròn $\left(x-\dfrac{1}{2} \right)^2+(y-3)^2=\dfrac{41}{4}$ $\Leftrightarrow x^2+y^2-x-6y-1=0$.
+		}
+\end{ex}
+\begin{ex}%[0H9H4-1]
+Trong mặt phẳng $Oxy$, đường tròn tâm $I(-1;2)$ và đi qua điểm $M(2;1)$ có phương trình là
+	\choice
+		{\True $x^2+y^2+2x-4y-5=0$}
+		{$x^2+y^2+2x-4y-3=0$}
+		{$x^2+y^2-2x-4y-5=0$}
+		{$x^2+y^2+2x+4y-5=0$}
+	\loigiai{
+		Đường tròn có tâm $I(-1;2)$ và đi qua $M(2;1)$ có bán kính là 
+		\[
+			R=IM=\sqrt{3^2+(-1)^2}=\sqrt{10}.
+		\]
+		Khi đó có phương trình là $(x+1)^2+(y-2)^2=10\Leftrightarrow x^2+y^2+2x-4y-5=0$.
+		}
+\end{ex}
+\begin{ex}%[0H9H4-1]
+Trong mặt phẳng $Oxy$, đường tròn $(C)$ tâm $I(-4;3)$ và tiếp xúc với trục tung có phương trình là
+	\choice
+		{$x^2+y^2-4x+3y+9=0$}
+		{\True $(x+4)^2+(y-3)^2=16$}
+		{$(x-4)^2+(y+3)^2=16$}
+		{$x^2+y^2+8x-6y-12=0$}
+	\loigiai{
+		Vì $(C)$ tiếp xúc với $y'Oy$ và có tâm $I(-4;3)$ nên $a=-4$, $b=3$, $ R=\left|a\right|=4$.\\
+		Do đó, $(C)$ có phương trình $\left(x+4\right)^2+(y-3)^2=16$.
+		}
+\end{ex}
+\begin{ex}%[0H9V4-2]
+Trong mặt phẳng $Oxy$, đường tròn $(C)$ đi qua điểm $A(2;4)$ và tiếp xúc với các trục tọa độ có phương trình là
+	\choice
+		{\True $(x-2)^2+(y-2)^2=4$ hoặc $(x-10)^2+(y-10)^2=100$}
+		{$(x+2)^2+(y+2)^2=4$ hoặc $(x-10)^2+(y-10)^2=100$}
+		{$(x+2)^2+(y+2)^2=4$ hoặc $(x+10)^2+(y+10)^2=100$}
+		{$(x-2)^2+(y-2)^2=4$ hoặc $(x+10)^2+(y+10)^2=100$}
+	\loigiai{
+	Ta có  $(C)\colon (x-a)^2+(y-b)^2=R^2$ tiếp xúc với các trục tọa độ nên $\left|a\right|=\left|b\right|=R$ và điểm $A(2;4)\in (C)$ nằm trong góc phần tư thứ nhất nên $I(a;b)$ cũng ở góc phần tư thứ nhất. \\
+	Suy ra $a=b=R$. Vậy $(C)\colon (x-a)^2+(y-a)^2=a^2$.\\
+	Khi đó
+	\[
+		A\in (C)\Rightarrow (2-a)^2+(4-a)^2=a^2\Leftrightarrow a^2-12a+20=0\Leftrightarrow
+		 \hoac{& a=2 \\	& a=10.}
+	\]
+	Vậy phương trình các đường tròn là $(x-2)^2+(y-2)^2=4$ hoặc $(x-10)^2+(y-10)^2=100$.
+}
+\end{ex}
+\begin{ex}%[0H9H4-2]
+Trong mặt phẳng $Oxy$, đường tròn $(C)$ tiếp xúc với trục tung tại điểm $A(0;-2)$ và đi qua điểm $B(4;-2)$ có phương trình là
+	\choice
+		{\True $(x-2)^2+(y+2)^2=4$}
+		{$(x+2)^2+(y-2)^2=4$}
+		{$(x-3)^2+(y-2)^2=4$}
+		{$(x-3)^2+(y+2)^2=4$}
+	\loigiai{
+	Vì $y_A=y_B=-2$  nên $ AB\perp  y'Oy$ và $AB$ là đường kính của $(C)$.\\
+	Suy ra $I(2;-2)$ và bán kính $R=IA=2$.\\
+	Vậy $(C)\colon (x-2)^2+(y+2)^2=4$.
+		}
+\end{ex}
+\begin{ex}%[0H9H4-2]
+Trong mặt phẳng $Oxy$, đường tròn đi qua $3$ điểm $A(0;2)$, $B(2;2)$, $C(1;1+\sqrt{2})$ có phương trình là
+	\choice
+		{$x^2+y^2+2x+2y-\sqrt{2}=0$}
+		{\True $x^2+y^2-2x-2y=0$}
+		{$x^2+y^2-2x-2y-2=0$}
+		{$x^2+y^2+2x-2y+\sqrt{2}=0$}
+	\loigiai{
+	Gọi phương trình đường tròn cần tìm có dạng  $x^2+y^2-2ax-2by+c=0\left(a^2+b^2-c > 0\right)$.\\
+	Đường tròn đi qua $3$ điểm $A(0;2)$, $B(2;2)$, $C(1;1+\sqrt{2})$ nên ta có
+	\[
+		\heva{& 4-4b+c=0  \\ & 8-4a-4b+c=0  \\  & 4+2\sqrt{2}-2a-2\left(1+\sqrt{2} \right)b+c=0.}
+		 \Leftrightarrow \heva{& a=1  \\  & b=1  \\ & c=0.}
+	\]
+Vậy phương trình đường tròn đi qua $3$ điểm $A(0;2)$, $B(2;2)$, $C(1;1+\sqrt{2})$ là
+	\[
+		x^2+y^2-2x-2y=0.
+	\]
+}
+\end{ex}
+\begin{ex}%[0H9H4-4]
+Trong mặt phẳng $Oxy$, tọa độ giao điểm của đường thẳng $\Delta\colon x-2y+3=0$ và đường tròn $(C)\colon x^2+y^2-2x-4y=0$ là
+	\choice
+		{\True $(3;3)$ và $(-1;1)$}
+		{$(-1;1)$ và $(3;-3)$}
+		{$(3;3)$ và $(1;1)$}
+		{$(2;1)$ và $(2;-1)$}
+	\loigiai{
+	Tọa độ giao điểm là nghiệm của hệ phương trình sau
+	\begin{eqnarray*}
+	& & \heva{	& x-2y+3=0 \\ 
+					& x^2+y^2-2x-4y=0
+					} 		 \Leftrightarrow
+		\heva{	 & x=2y-3  \\
+					& (2y-3)^2+y^2-2(2y-3)-4y=0
+					} \\
+	& \Leftrightarrow & \heva{&{y^2-4y+3=0} \\ & x=2y-3}  \Leftrightarrow \hoac{& \heva{& y=1  \\  &  x=-1} \\& \heva{& y=3 \\ 	& x=3.}}
+	\end{eqnarray*}
+		Vậy tọa độ giao điểm là $(3;3)$ và $(-1;1)$.
+		}
+\end{ex}
+\begin{ex}%[0H9V4-4]
+Trong mặt phẳng $Oxy$,  cho đường tròn $(C)\colon  x^2+y^2+6x-2y+5=0$ và đường thẳng $d$ đi qua điểm $A(-4;2)$, cắt $(C)$ tại hai điểm $M$, $N$ sao cho $A$ là trung điểm của $MN$. Phương trình của đường thẳng $d$ là
+	\choice
+		{\True $x-y+6=0$}
+		{$7x-3y+34=0$}
+		{$7x-3y+30=0$}
+		{$7x-y+35=0$}
+	\loigiai{
+		\immini{
+		$(C)$ có tâm $I(-3;1),R=\sqrt{5}$. Do đó $IA=\sqrt{2} < R \Rightarrow A$ ở trong $(C)$.\\
+		$A$ là trung điểm của $MN\Rightarrow IA\perp  MN\Rightarrow \overrightarrow{IA}=(-1;1)$ là vectơ pháp tuyến của $d$, nên $d$ có phương trình là
+		\[
+			-1(x+4)+1(y-2)=0\Leftrightarrow x-y+6=0.
+		\]
+		}{
+		\begin{tikzpicture}[line join=round, line cap=round,thick,scale= 0.6]
+			\def\r{3}
+			\def\goc{65}
+			\def\gochai{170}
+			\path 
+			(0,0) coordinate (I)
+			++(\goc:\r) coordinate (N)
+			(I)++(\gochai:\r) coordinate (M)  
+			($(N)!0.5!(M)$) coordinate (A)
+			;
+			\foreach \x/\y/\z in {
+				I/A/M}{\draw pic[draw, angle radius=2.5mm]{right angle=\x--\y--\z};}
+			\draw (M)--(N) (I)--(A);
+			\draw [blue]let \p1 = ($ (I) - (M) $) in (I) circle ({veclen(\x1,\y1)});
+			\foreach \i/\g in {
+				I/-90,M/180,A/95,N/30
+			}{\draw[fill=white](\i) circle (1pt) ($(\i)+(\g:3mm)$) node[scale=0.7]{$\i$};}
+		\end{tikzpicture}
+		}
+		}
+\end{ex}
+\begin{ex}%[0H9V4-4]
+Trong mặt phẳng $Oxy$, cho đường tròn $(C)\colon  x^2+y^2-2x+6y+6=0$ và đường thẳng $d \colon  4x-3y+5=0$. Đường thẳng $d'$ song song với đường thẳng $d$ và chắn trên $(C)$ một dây cung có độ dài bằng $2\sqrt{3}$ có phương trình là
+	\choice
+		{$4x-3y+8=0$}
+		{\True $4x-3y-8=0$ hoặc $4x-3y-18$}
+		{$4x-3y-8=0$}
+		{$4x+3y+8=0$}
+	\loigiai{
+		\immini{
+		$(C)$ có tâm $I(1; -3)$ và bán kính $R=2$.\\
+		$d' \parallel  d\Rightarrow d'$ có phương trình $4x-3y+m=0$, $\left(m\ne 5\right)$.\\
+		Vẽ $IH\perp  MN\Rightarrow HM=\sqrt{3} \Rightarrow IH^2=R^2-HM^2=4-3=1$.\\
+		Ta có $	\mathrm{d}\left(I,d'\right)=IH\Leftrightarrow \dfrac{\left|4\cdot 1-3\cdot (-3)+m\right|}{\sqrt{16+9}}=1$\\
+		$\Leftrightarrow \left|m+13\right|=5\Leftrightarrow \hoac{& m=-8  \\	& m=-18.}$\\
+		Vậy $d'\colon 4x-3y-8=0$ hoặc $d'\colon 4x-3y-18=0$.
+		}{
+		\begin{tikzpicture}[line join=round, line cap=round,thick,scale= 0.6]
+			\def\r{3}
+			\def\goc{65}
+			\def\gochai{170}
+			\path 
+			(0,0) coordinate (I)
+			++(\goc:\r) coordinate (N)
+			(I)++(\gochai:\r) coordinate (M)  
+			($(N)!0.5!(M)$) coordinate (H)
+			;
+			\foreach \x/\y/\z in {
+				I/H/M}{\draw pic[draw, angle radius=2.5mm]{right angle=\x--\y--\z};}
+			\draw (M)--(N) (I)--(H);
+			\draw [blue]let \p1 = ($ (I) - (M) $) in (I) circle ({veclen(\x1,\y1)});
+			\foreach \i/\g in {
+				I/-90,M/180,H/95,N/30
+			}{\draw[fill=white](\i) circle (1pt) ($(\i)+(\g:3mm)$) node[scale=0.7]{$\i$};}
+		\end{tikzpicture}
+		}
+		}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+\begin{ex}%[0H9H4-2]
+	Trong mặt phẳng $Oxy$, cho đường tròn $(C)$ đi qua hai điểm $A(2;3)$, $B(-1;1)$ có tâm thuộc $\Delta \colon x-3y-11=0$.
+	\choiceTF
+		{Tâm của đường tròn $(C)$ là $I\left(7; -\dfrac{4}{3}\right)$}
+		{\True Điểm $O(0;0)$ nằm bên trong đường tròn $(C)$}
+		{ Đường kính của đường tròn $(C)$ bằng $65$}
+		{\True Đường tròn $(C)$ đi qua điểm $(0;2)$}
+	\loigiai{
+	\begin{itemchoice}
+		\itemch Gọi tâm đường tròn là $I(3t+11;t)\in \Delta$. Ta có $IA=IB\Leftrightarrow IA^2=IB^2$.
+		\[
+			\Leftrightarrow (3t+11-2)^2+(t-3)^2=(3t+11+1)^2+(t-1)^2\Leftrightarrow 22t=-55\Leftrightarrow t=-\dfrac{5}{2}.
+		\]
+		Suy ra $I\left(\dfrac{7}{2};-\dfrac{5}{2} \right)$.
+		\itemch Ta có $OI^2 = \dfrac{49}{4} + \dfrac{25}{4} = \dfrac{74}{4} < R^2 = \dfrac{130}{4}$. Suy ra điểm $O$ nằm bên trong đường tròn.
+		\itemch Bán kính đường tròn $R=IA=\sqrt{\left(2-\dfrac{7}{2} \right)^2+\left(3+\dfrac{5}{2} \right)^2}=\dfrac{\sqrt{130}}{2}$.\\
+		 Suy ra đường kính là $d = 2R = \sqrt{130}$.		
+		\itemch Phương trình đường tròn $(C)\colon \left(x-\dfrac{7}{2} \right)^2+\left(y+\dfrac{5}{2} \right)^2=\dfrac{65}{2}$.\\
+		Thay tọa độ điểm $A(0;2)$ ta thấy thỏa mãn.
+	\end{itemchoice}		
+		}
+\end{ex}
+\begin{ex}%[0H9V4-3]
+	Trong mặt phẳng $Oxy$, cho đường tròn $(C)$ có phương trình $x^2+y^2-6x+2y+6=0$ và hai điểm $A(1;-1)$, $B(1;3)$. 
+	\choiceTF
+		{\True Điểm $A$ thuộc đường tròn}
+		{Điểm $B$ nằm trong đường tròn}
+		{\True $x=1$ phương trình tiếp tuyến của $(C)$ tại điểm $A$}
+		{Qua $B$ kẻ được hai tiếp tuyến với $(C)$ có phương trình là $x=1$; $3x+4y-12=0$}
+	\loigiai{
+	Đường tròn $(C)$ có tâm $I(3;-1)$ bán kính $R=\sqrt{9+1-6}=2$.
+	\begin{itemchoice}
+		\itemch Ta có $IA=2=R$ nên $A\in (C)$.
+		\itemch Ta có $IB=2\sqrt{5} > R$ suy ra điểm $B$ nằm ngoài đường tròn.
+		\itemch Tiếp tuyến của $(C)$ tại điểm $A$ nhận $\overrightarrow{AI}=(2;0)$ làm véc-tơ pháp tuyến nên có phương trình là $2(x-1)+0(y+1)=0$ hay $x=1$.
+		\itemch Phương trình đường thẳng $\Delta$ đi qua $B$ có dạng $a(x-1)+b(y-3)=0$ (với $a^2+b^2 \ne 0$) hay $ax+by-a-3b=0$.\\
+		Đường thẳng $\Delta$ là tiếp tuyến của đường tròn khi và chỉ khi
+		\[
+		\mathrm{d}(I,\Delta)=R \Leftrightarrow \dfrac{|3a-b-a-3b|}{\sqrt{a^2+b^2}}=2\Leftrightarrow (a-2b)^2=a^2+b^2\Leftrightarrow 3b^2-4ab=0\Leftrightarrow \hoac{& b=0 \\	& 3b=4a.}
+		\]
+		Với $b=0$, chọn $a=1$; phương trình tiếp tuyến là $x=1$.\\
+		Với $3b=4a$, chọn $a=3\Rightarrow b=4$; phương trình tiếp tuyến là $3x+4y-15=0$.\\
+		Vậy qua $B$ kẻ được hai tiếp tuyến với $(C)$ có phương trình là $x=1$; $3x+4y-15=0$.\\
+	\end{itemchoice}
+		}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+\begin{ex}%[0H9H4-3]
+	Trong mặt phẳng $Oxy$, cho đường tròn $(C)\colon x^2+y^2+2x-4y-4=0$.	Biết rằng qua điểm $A(2;m)$ chỉ có một tiếp tuyến với $(C)$. Giá trị của $m$ bằng bao nhiêu?
+	\shortans{$2$}
+\loigiai{
+	Qua điểm $A$ chỉ có một tiếp tuyến với đường tròn 
+	\[
+		(C)\Leftrightarrow A\in (C) \Leftrightarrow 2^2+m^2+2\cdot 2-4m-4=0\Leftrightarrow m^2-4m+4=0\Leftrightarrow (m-2)^2=0\Leftrightarrow m=2.
+	\]
+	}
+\end{ex}
+
+\begin{ex}%[0H9H4-4]
+	Trong mặt phẳng $Oxy$, cho đường tròn $(C)$ có tâm $B(1;1)$ và cắt $d \colon 3x+4y+8=0$ tại $M$, $N$ thoả mãn $MN=8$. Bán kính của $(C)$ bằng bao nhiêu?
+	\shortans{$5$}
+\loigiai{
+	\immini{
+	Gọi $H$ là hình chiếu của $B$ lên $d\colon 3x+4y+8=0$. Khi đó khoảng cách từ điểm $B$ đến đường thẳng $d$ là
+	\[
+		BH=\dfrac{|3\cdot 1+4\cdot 1+8|}{\sqrt{3^2+4^2}}=3.
+	\]
+	$H$ là trung điểm của $MN$ nên $HM=4$. Suy ra bán kính đường tròn $(C)$ là $R=\sqrt{BH^2+HM^2}=\sqrt{3^2+4^2}=5$.
+	}{
+	\begin{tikzpicture}[line join=round, line cap=round,thick,scale= 0.6]
+			\def\r{3}
+			\def\goc{65}
+			\def\gochai{170}
+			\path 
+			(0,0) coordinate (B)
+			++(\goc:\r) coordinate (N)
+			(B)++(\gochai:\r) coordinate (M)  
+			($(N)!0.5!(M)$) coordinate (H)
+			;
+			\foreach \x/\y/\z in {
+				B/H/M}{\draw pic[draw, angle radius=2.5mm]{right angle=\x--\y--\z};}
+			\draw (M)--(N) (B)--(H);
+			\draw [blue]let \p1 = ($ (B) - (M) $) in (B) circle ({veclen(\x1,\y1)});
+			\foreach \i/\g in {
+				B/-90,M/180,H/95,N/30
+			}{\draw[fill=white](\i) circle (1pt) ($(\i)+(\g:3mm)$) node[scale=0.7]{$\i$};}
+		\end{tikzpicture}
+		}
+		}
+\end{ex}
+
+\begin{ex}%[0H9V4-5]
+	Trong mặt phẳng $Oxy$ (đơn vị trên các trục là mét), một chất điểm $M$ chuyển động đều luôn cách điểm $I(3;3)$ một khoảng bằng $2$. Một chất điểm $N$ chuyển động thẳng đều trên đường thẳng, tại hai thời điểm khác nhau, chất điểm đó ở vị trí $A(-3;2)$ và $B(2;7)$. Khoảng cách ngắn nhất giữa hai chất điểm bằng bao nhiêu mét (làm tròn kết quả đến hàng phần chục)?
+	\shortans{$1{,}5$}
+\loigiai{
+	\immini{
+	Quỹ đạo chuyển động của chất điểm $M$ là đường tròn $(C)$ có phương trình chính tắc $(x-3)^2+(y-3)^2=4$.\\
+	Vì $\overrightarrow{AB}=(5;5)$ là một véc-tơ chỉ phương của đường thẳng $AB$ nên phương trình đường thẳng $AB$ là $\dfrac{x+3}{5}=\dfrac{y-2}{5} \Leftrightarrow x-y+5=0$.\\
+	Gọi $H$ là hình chiếu vuông góc của $I$ lên đường thẳng $AB$.\\
+	Ta có $IH=\dfrac{|3-3+5|}{\sqrt{1^2+(-1)^2}}=\dfrac{5}{\sqrt{2}}$.
+	}{
+	\begin{tikzpicture}[line join=round, line cap=round,thick,scale= 0.8]
+			\path 
+			(0,0) coordinate (H)
+			++(0:2) coordinate (B)
+			($(H)+(-180:2)$) coordinate (A)
+			($(H)+(90:3.5)$) coordinate (I)  
+			($(I)+(-90:2)$) coordinate (K)  
+			($(H)!0.4!(B)$) coordinate (N)  
+			($(I)+(30:2)$) coordinate (M)  
+			;
+			\foreach \x/\y/\z in {
+				I/H/B}{\draw pic[draw, angle radius=2.5mm]{right angle=\x--\y--\z};}
+			\draw (M)--(N) (A)--(B) (I)--(H);
+			\draw [blue]let \p1 = ($ (I) - (K) $) in (I) circle ({veclen(\x1,\y1)});
+			\foreach \i/\g in {
+				A/-90,B/-90,M/60,H/-90, N/-90,K/-40,I/90
+			}{\draw[fill=black](\i) circle (1pt) ($(\i)+(\g:3mm)$) node[scale=0.7]{$\i$};}
+		\end{tikzpicture}
+		}
+	\noindent
+	Vì $\dfrac{5}{\sqrt{2}} > 2$, tức là $IH> R$ nên đường thẳng $AB$ và đường tròn $(C)$ không có điểm chung.\\
+	Gọi $K$ là giao điểm của đoạn thẳng $IH$ và đường tròn.\\
+	Xét $M$ là điểm bất kì trên đường tròn, $N$ là điểm bất kì trên đường thẳng $AB$.\\
+	Ta có $MN\ge IN-IM = IN - IK \ge IH - IK=\dfrac{5}{\sqrt{2}}-2 \approx 1{,}5$.\\
+	Dấu “ = ” \, xảy ra khi và chỉ khi $M \equiv K$ và $N \equiv H$.
+	}
+\end{ex}
+
+\begin{ex}%[0H9V4-5]
+	Trong mặt phẳng $Oxy$, cho đường tròn $(C)$ có phương trình $x^2+y^2-2x+2y-7=0$ và điểm $A(2;-2)$. Gọi $M$, $N$ là các điểm thuộc $(C)$ sao cho $AM$, $AN$ lần lượt đạt giá trị lớn nhất và nhỏ nhất. Giá trị của $AM+AN$ bằng bao nhiêu?
+	\shortans{$6$}
+\loigiai{
+	\immini{
+	$(C)$ có tâm $I(1;-1)$ và bán kính $R=\sqrt{1+1+7}=3$.\\
+	Ta có $IA=\sqrt{(2-1)^2+(-2+1)^2}=\sqrt{2} < R$ nên $A$ nằm bên trong đường tròn. \\	
+	Vì $M$ thuộc $(C)$ và $AM$ lớn nhất nên $A$, $I$, $M$ thẳng hàng ($I$ nằm giữa $A$, $M$).
+	Khi đó $AM=R+IA$.\\
+	Vì $N$ thuộc $(C)$, $AN$ bé nhất nên $I$, $A$, $N$ thẳng hàng ($A$ nằm giữa $I$, $N$).
+	Khi đó $AN=R-IA$.\\
+	Vậy $AM+AN=\left(R+IA\right)+\left(R-IA\right)=2R=6$.
+	}{
+	\begin{tikzpicture}[line join=round, line cap=round,thick,scale= 0.8]
+			\path 
+			(1,1) coordinate (A)
+			(0,0) coordinate (I)++(0:3) coordinate (B)
+			($(I)+(-135:3)$) coordinate (M)  
+			($(I)+(45:3)$) coordinate (N)  
+			;
+			\draw (M)--(N) ;
+			\draw [blue]let \p1 = ($ (I) - (B) $) in (I) circle ({veclen(\x1,\y1)});
+			\foreach \i/\g in {
+				A/150,N/60, M/-130,I/120
+			}{\draw[fill=black](\i) circle (1pt) ($(\i)+(\g:3mm)$) node[scale=1]{$\i$};}
+	\end{tikzpicture}
+	}
+	}
+\end{ex}
+ 
+ 
+ 
+
+\subsection{Tự luận}
+
+\begin{ex}
+Trong mặt phẳng $Oxy$, cho đường tròn $(C)$ đi qua hai điểm $A(2;3)$, $B(-1;1)$ có tâm thuộc $\Delta \colon x-3y-11=0$. Viết phương trình đường tròn $(C)$.
+\loigiai{
+Gọi tâm đường tròn là $I(3t+11;t)\in \Delta$. Ta có $IA=IB\Leftrightarrow IA^2=IB^2$.
+\[
+\Leftrightarrow (3t+11-2)^2+(t-3)^2=(3t+11+1)^2+(t-1)^2\Leftrightarrow 22t=-55\Leftrightarrow t=-\dfrac{5}{2}.
+\]
+Suy ra $I\left(\dfrac{7}{2};-\dfrac{5}{2} \right)$.\\
+Bán kính đường tròn $R=IA=\sqrt{\left(2-\dfrac{7}{2} \right)^2+\left(3+\dfrac{5}{2} \right)^2}=\dfrac{\sqrt{130}}{2}$.\\
+Phương trình đường tròn $(C)\colon \left(x-\dfrac{7}{2} \right)^2+\left(y+\dfrac{5}{2} \right)^2=\dfrac{65}{2}$.
+}
+\end{ex}
+
+\begin{ex}%[0H9V4-3]
+	Trong mặt phẳng $Oxy$, cho đường tròn $(C)\colon (x-6)^2+(y-7)^2=25$. Gọi $d$ là đường thẳng tiếp xúc với đường tròn $(C)$ và song song với đường thẳng $\Delta \colon x+2y-5\sqrt{5}-20=0$. Đường thẳng $d$ cắt đường thẳng $x + 5\sqrt{5} = 0$ tại điểm có tung độ bằng bao nhiêu?
+	\loigiai{
+		Đường tròn $(C)$ có tâm $I(6;7)$, bán kính $R=5$.\\
+		Đường thẳng $d$ song song với $\Delta$ nên có dạng: $x+2y+m=0, (m\ne -5\sqrt{5}-20)$.\\
+		Mặt khác, đường thẳng $d$ tiếp xúc với đường tròn $(C)$ nên\\
+		\[
+		\mathrm{d}(I,\Delta)=\dfrac{|6+2\cdot 7+m|}{\sqrt{1^2+2^2}}=\dfrac{|20+m|}{\sqrt{5}}=5.
+		\]
+		Giải ra được $m=5\sqrt{5}-20$ (thỏa mãn) hoặc $m=-5\sqrt{5}-20$ (loại).\\
+		Suy ra $d\colon x+2y + 5\sqrt{5}-20=0$.\\
+		Do đó đường thẳng $d$ cắt đường thẳng $x + 5\sqrt{5} = 0$ tại điểm có tung độ thỏa mãn $2y - 20 = 0 \Leftrightarrow y = 10$.
+	}
+\end{ex}
+
+\begin{ex}%[0H9V4-7]
+	\immini[thm]{
+	Hình vẽ bên  mô phỏng một trạm thu phát sóng điện thoại di động đặt ở vị trí $I$ có tọa độ $(-2;1)$ trong mặt phẳng toạ độ (đơn vị trên hai trục là ki-lô-mét). Tính theo đường chim bay, xác định khoảng cách ngắn nhất để một người ở vị trí có toạ độ $(-3;4)$ di chuyển được tới vùng phủ sóng theo đơn vị ki-lô-mét (làm tròn kết quả đến hàng phần trăm). Biết rằng trạm thu phát sóng đó được thiết kế với bán kính phủ sóng $3$ (km).
+	}{
+	\begin{tikzpicture}[line join=round, line cap=round,thick,scale= 0.6]
+			\path 
+			(0,0) coordinate (O)
+			(-2,1) coordinate (I)++(0:3) coordinate (t)
+			;
+			\draw[->] (-6,0)--(3,0) node[below]{$x$} ;
+			\draw[->] (0,-3)--(0,6) node[right]{$y$} ;
+			\draw[dashed] (-2,0) circle (1pt) node[below]{$-2$} -- (-2,1) --(0,1)circle (1pt) node[right]{$1$};
+			\draw [blue]let \p1 = ($ (I) - (t) $) in (I) circle ({veclen(\x1,\y1)});
+			\foreach \i/\g in {
+				O/-135,I/150
+			}{\draw[fill=black](\i) circle (1pt) ($(\i)+(\g:4mm)$) node[scale=0.8]{$\i$};}
+	\end{tikzpicture}
+		}
+\loigiai{
+	\immini{
+	Đường tròn màu xanh mô tả ranh giới bên ngoài của vùng phủ sóng có tâm $I(-2;1)$ và bán kính phủ sóng $3$(km) nên phương trình đường tròn đó là $(x+2)^2+(y-1)^2=9$.\\
+	Giả sử vị trí đứng của người đó là $B(-3;4)$.\\
+	Gọi $A$ là giao điểm thứ nhất của đường tròn tâm $I$ và $BI$.\\
+	Suy ra khoảng cách ngắn nhất để người đó di chuyển được từ vị trí $B(-3;4)$ tới vùng phủ sóng là $BA$.\\
+	Ta có $IB=\sqrt{(-3+2)^2+(4-1)^2}=\sqrt{10}$, suy ra $AB=IB-IA=\sqrt{10}-3\approx 0{,}16$.
+	}{
+	\begin{tikzpicture}[line join=round, line cap=round,thick,scale= 0.8]
+			\path 
+			(0,0) coordinate (O)
+			(-2,1) coordinate (I)++(0:3) coordinate (t)
+			;
+			\draw (I)--(-3,4);
+			\draw[->] (-6,0)--(3,0) node[below]{$x$} ;
+			\draw[->] (0,-3)--(0,6) node[right]{$y$} ;
+			\draw (-3,4) node[below right]{$A$};
+			\draw[dashed] (-2,0) circle (1pt) node[below]{$-2$} -- (-2,1) --(0,1)circle (1pt) node[right]{$1$};
+			\draw[dashed] (-3,0) circle (1pt) node[below]{$-3$} -- (-3,4) circle (1pt) node[above right]{$B$} --(0,4)circle (1pt) node[right]{$4$};
+			\draw [blue]let \p1 = ($ (I) - (t) $) in (I) circle ({veclen(\x1,\y1)});
+			\foreach \i/\g in {
+				O/-135,I/180
+			}{\draw[fill=black](\i) circle (1pt) ($(\i)+(\g:3mm)$) node[scale=0.7]{$\i$};}
+	\end{tikzpicture}
+		}
+	}
+\end{ex}

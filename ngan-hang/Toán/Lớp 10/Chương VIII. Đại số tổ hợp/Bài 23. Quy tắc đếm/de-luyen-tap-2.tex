@@ -1,0 +1,368 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VIII. Đại số tổ hợp
+% Bài: Bài 23. Quy tắc đếm
+% Số câu: 21
+% Nguồn: Chuong-8-Bai-1.tex – Đề 2 (Biên soạn: Thầy Võ Văn Lê & Phản biện: Đình Nguyên)
+
+\section{Đề luyện tập 2 – Quy tắc cộng và sơ đồ hình cây}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+\begin{ex}%[0D8H2-3]
+	Có bao nhiêu số tự nhiên có $3$ chữ số đôi một phân biệt và chia hết cho $5$?
+	\choice
+	{$256$}
+	{$1458$}
+	{$128$}
+	{\True $136$}
+	\loigiai{
+	Gọi $x=\overline{a b c}$ (với $a\ne b,\,\,b\ne c,\,\,c\ne a$) là số tự nhiên có $3$ chữ số đôi một phân biệt và chia hết cho $5$. Vì $x \,\vdots\, 5$ nên $c\in\left\{0;5\right\}$.
+	\begin{enumerate}[TH1:]
+		\item $c=0$.\\
+		Chọn $c$ có $1$ cách.\\
+		Chọn $a$ có $9$ cách ($a\ne 0$).\\
+		Chọn $b$ có $8$ cách ($b\ne 0, b\ne a$).\\
+		$\Rightarrow $ có $1\cdot9\cdot8=72$ số.
+		\item $c=5$.\\
+		Chọn $c$ có $1$ cách.\\
+		Chọn $a$ có $8$ cách ($a\ne 5, a\ne 0$).\\
+		Chọn $b$ có $8$ cách ($b\ne 5, b\ne a$).\\
+		$\Rightarrow $ có $1\cdot8\cdot8=64$ số.
+	\end{enumerate}
+	Theo quy tắc cộng, ta có tất cả $72+64=136$ số thỏa mãn yêu cầu bài toán.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N2-3]
+	Cho các số $1$, $5$, $6$, $7$ có thể lập được bao nhiêu số tự nhiên có $4$ chữ số và các chữ số khác nhau?
+	\choice
+	{$12$}
+	{$64$}
+	{\True $24$}
+	{$256$}
+	\loigiai{
+	Số cần tìm có dạng $\overline{abcd}$ với $a,b,c,d\in\{1,5,6,7\}$. Khi đó
+	\begin{itemize}
+		\item $a$ có $4$ cách chọn.
+		\item $b$ có $3$ cách chọn.
+		\item $c$ có $2$ cách chọn.
+		\item $d$ có $1$ cách chọn.
+		\end{itemize}
+	Vậy có $4\cdot3\cdot2\cdot1=24$ số thỏa mãn yêu cầu của đề bài.
+	}
+\end{ex}
+
+\begin{ex}%[0D8V2-3]
+	Có tất cả bao nhiêu số tự nhiên có ba chữ số $\overline{a b c}$ sao cho $a$, $b$, $c$ là độ dài ba cạnh của một tam giác cân.
+	\choice
+	{$45$}
+	{\True $165$}
+	{$81$}
+	{$216$}
+	\loigiai{
+	Không mất tính tổng quát, giả sử $a=b$ $\Rightarrow c<2a$ (Bất đẳng thức tam giác).
+	\begin{enumerate}[Th1:]
+		\item $a=b=1 \Rightarrow c<2\Rightarrow c=1$.
+		\item $a=b=2 \Rightarrow c<4\Rightarrow c\in\{1;2;3\}$.
+		\item $a=b=3 \Rightarrow c<6\Rightarrow c\in\{1;2;3;4;5\}$.
+		\item $a=b=4 \Rightarrow c<8\Rightarrow c\in\{1;2;3;4;5;\ldots;7\}$.
+		\item $a=b\in\{ 5;6;7;8;9\} \Rightarrow c\in\{ 1;2;3;\ldots;9\}$.
+	\end{enumerate}
+	Do đó có tất cả $1+3+5+7+9\cdot5=61$ bộ số thỏa mãn bài toán trong đó có $9$ bộ số là độ dài ba cạnh của một tam giác đều và $52$ bộ số là độ dài của ba cạnh tam giác cân không đều.\\
+	Với mỗi bộ ba số $a$, $b$, $c$ là độ dài ba cạnh của tam giác cân, ta có $3$ cách sắp xếp để tạo thành một số có ba chữ số.\\
+	Vậy số các số cần tìm là  $9+52\cdot3=165$ số.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N1-2]
+	Một người vào cửa hàng ăn, người đó chọn thực đơn gồm $1$ món ăn trong $5$ món ăn, $1$ loại quả tráng miệng trong $4$ loại quả tráng miệng và $1$ loại nước uống trong $3$ loại nước uống. Hỏi có bao nhiêu cách chọn thực đơn?
+	\choice
+	{$3$}
+	{$12$}
+	{\True $60$}
+	{$75$}
+	\loigiai{
+	Có $5$ cách chọn $1$ món ăn trong $5$ món ăn, $4$ cách chọn $1$ loại quả tráng miệng trong $4$ loại quả tráng miệng và $3$ cách chọn $1$ loại nước uống trong $3$ loại nước uống.\\
+	Theo quy tắc nhân có $5\cdot 4\cdot3=60$ cách chọn thực đơn.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N1-2]
+	Một hộp đựng $5$ bi đỏ và $4$ bi xanh. Có bao nhiêu cách lấy $2$ bi có đủ cả $2$ màu?
+	\choice
+	{\True $20$}
+	{$9$}
+	{$36$}
+	{$16$}
+	\loigiai{
+	Lấy $1$ bi đỏ có $5$ cách.\\
+	Lấy $1$ bi xanh có $4$ cách.\\
+	Theo quy tắc nhân, số cách lấy $2$ bi có đủ cả $2$ màu là $5\cdot 4=20$ cách.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N1-4]
+	Có $10$ cặp vợ chồng đi dự tiệc. Tính số cách chọn một người đàn ông và một người đàn bà trong bữa tiệc phát biểu ý kiến sao cho hai người đó không là vợ chồng.
+	\choice
+	{$19$}
+	{\True $90$}
+	{$100$}
+	{$20$}
+	\loigiai{
+	Chọn $1$ người đàn ông phát biểu có $10$ cách.\\
+	Chọn $1$ người đàn bà phát biểu có $10$ cách.\\
+	Số cách chọn một người đàn ông và một người đàn bà trong bữa tiệc phát biểu ý kiến sao cho hai người đó không là vợ chồng là $10\cdot10-10=90$ cách.
+	}
+\end{ex}
+
+\begin{ex}%[0D0H2-5]
+	Có hai hộp bút chì màu. Hộp thứ nhất có $5$ bút chì màu đỏ khác nhau và $7$ bút chì màu xanh khác nhau. Hộp thứ hai có $8$ bút chì màu đỏ khác nhau và $4$ bút chì màu xanh khác nhau. Chọn ngẫu nhiên hai cây bút chì. Số cách để có $1$ cây bút chì màu đỏ và $1$ cây bút chì màu xanh là
+	\choice
+	{\True $143$}
+	{$35$}
+	{$32$}
+	{$24$}
+	\loigiai{
+	\begin{itemize}
+		\item Số cách để chọn được $1$ cây bút chì màu đỏ là $5+8=13$ cách.
+		\item Số cách để chọn được $1$ cây bút chì màu xanh là $7+4=11$ cách.
+	\end{itemize}
+	Vậy có $13\cdot11=143$ cách.
+	}
+\end{ex}
+
+\begin{ex}%[0D8H2-3]
+	Từ các chữ số $0$, $1$, $2$, $3$, $4$, $5$ có thể lập được bao nhiêu số chẵn có $4$ chữ số đôi một khác nhau?
+	\choice
+	{\True  $156$}
+	{$240$}
+	{$160$}
+	{$752$}
+	\loigiai{
+	Gọi số cần tìm là $\overline{a b c d}$, trong đó $a\neq 0$ và $a$, $b$, $c$, $d$ đôi một khác nhau.\\
+	Vì $\overline{a b c d}$ là số chẵn nên $d\in\left\{0,\text2,\text4\right\}$.
+	\begin{enumerate}[TH1:]
+		\item Nếu $d=0$
+		\begin{itemize}
+			\item $d$ có $1$ cách chọn.
+			\item $a$ có $5$ cách chọn.
+			\item $b$ có $4$ cách chọn.
+			\item $c$ có $3$ cách chọn.
+		\end{itemize} 
+		Suy ra có $1\cdot5\cdot4\cdot3=60$ cách chọn.
+		\item 	Nếu $d\ne 0$
+		\begin{itemize}
+			\item $d$ có $2$ cách chọn.
+			\item $a$ có $4$ cách chọn.
+			\item $b$ có $4$ cách chọn.
+			\item $c$ có $3$ cách chọn.
+		\end{itemize} 
+		Suy ra có $2\cdot4\cdot4\cdot3=96$ cách chọn.
+	\end{enumerate}
+	Vậy có $60+96=156$ số chẵn có $4$ chữ số khác nhau.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N2-5]
+	Có $10$ cái bút khác nhau và $8$ quyển sách giáo khoa khác nhau. Một bạn học sinh cần chọn $1$ cái bút và $1$ quyển sách. Hỏi bạn học sinh đó có bao nhiêu cách chọn?
+	\choice
+	{\True $80$}
+	{$70$}
+	{$60$}
+	{$90$}
+	\loigiai{
+	Số cách chọn $1$ cái bút có $10$ cách, số cách chọn $1$ quyển sách có $8$ cách.\\
+	Vậy theo quy tắc nhân, số cách chọn $1$ cái bút và $1$ quyển sách là  $10\cdot 8=80$ cách.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N1-3]
+	Một người có $5$ cái áo khác nhau trong đó $3$ áo màu trắng và $2$ áo màu xanh, có $3$ cái cà vạt khác nhau trong đó có $1$ cà vạt màu đỏ và $2$ cà vạt màu vàng. Hỏi người đó có bao nhiêu cách phối một bộ đồ biết nếu chọn áo xanh thì không cà vạt màu đỏ.
+	\choice
+	{$15$}
+		{$5$}
+		{$10$}
+		{\True $13$}
+	\loigiai{
+	\begin{enumerate}[TH1:]
+		\item Chọn áo màu trắng có $3$ cách.\\
+		Chọn cà vạt có $3$ cách\\
+		Vậy có $3\cdot3=9$ cách phối một bộ đồ.
+		\item Chọn áo màu xanh có $2$ cách.\\
+		Chọn cà vạt màu vàng có $2$ cách.\\
+			Vậy có $2\cdot2=4$ cách phối một bộ đồ.
+	\end{enumerate}
+	Theo qui tắc cộng ta có cách phối một bộ đồ thỏa mãn yêu cầu là  $9+4=13$ cách.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N1-2]
+	Một khu di tích nọ có bốn cửa Đông, Tây, Nam, Bắc. Một người đi vào tham quan rồi đi ra, khi vào và ra phải đi hai cửa khác nhau. Tất cả các cách đi vào và đi ra của người đó là
+	\choice
+	{$8$}
+	{$4$}
+	{\True $12$}
+	{$16$}
+	\loigiai{
+	Cứ mỗi cách đi vào sẽ có $3$ cách để đi ra.\\
+	Người đó có $4$ lựa chọn để đi vào.\\
+	Do đó có $4\cdot 3=12$ cách để đi vào và đi ra thỏa mãn yêu cầu bài toán.
+	}
+\end{ex}
+
+\begin{ex}%[0D8N2-4]
+	Một tổ có $6$ học sinh nam và $5$ học sinh nữ. Có bao nhiêu cách chọn một học sinh nam và một học sinh nữ để đi tập văn nghệ?
+	\choice
+	{\True $30$}
+	{$\mathrm{C}_{11}^2$}
+	{$11$}
+	{$\mathrm{A}_{11}^2$}
+	\loigiai{
+	Có $6$ cách chọn $1$ học sinh nam từ $6$ học sinh nam.\\
+	Ứng với mỗi cách chọn $1$ học sinh nam có $5$ cách chọn $1$ học sinh nữ từ $5$ học sinh nữ.\\
+	Theo quy tắc nhân có $6\cdot 5=30$ cách chọn một học sinh nam và một học sinh nữ để đi tập văn nghệ.
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+\begin{ex}%[0D8N1-3]
+	Một túi có $20$ viên bi khác nhau trong đó có $7$ bi đỏ, $8$ bi xanh và $5$ bi vàng. Khi đó, xét tính \textbf{đúng}, \textbf{sai} của các mệnh đề sau
+	\choiceTF
+	{\True Số cách chọn ba bi khác màu là $280$ cách}
+	{Số cách chọn hai viên khác màu, trong đó có $1$ bi đỏ và $1$ bi vàng là  $40$ cách}
+	{\True Số cách chọn hai viên khác màu, trong đó có $1$ bi đỏ và $1$ bi xanh là $56$ cách}
+	{Số cách chọn hai bi khác màu là  $96$ cách}
+	\loigiai{
+	\begin{itemchoice}
+		\itemch \textbf{Đúng}.
+		Việc chọn ba viên bi khác màu phải tiến hành ba giai đoạn liên tiếp:
+		\begin{enumerate}[label=Giai đoạn \arabic*:, font = \bfseries, leftmargin=*]
+			\item Chọn một viên bi đỏ có $7$ cách.
+			\item Chọn một viên bi xanh có $8$ cách.
+			\item Chọn một viên bi vàng có $5$ cách.
+		\end{enumerate}
+		Số cách chọn ba bi khác màu là $7\cdot 8\cdot 5=280$ cách.
+		\itemch \textbf{Sai}.
+		Hai viên khác màu là bi đỏ và bi vàng. Ta có số cách chọn là  $7\cdot 5=35$ cách.
+		\itemch \textbf{Đúng}.
+		Hai viên khác màu là bi đỏ và bi xanh.
+		\begin{enumerate}[label=Giai đoạn \arabic*:, font = \bfseries, leftmargin=*]
+			\item Chọn một viên bi đỏ có $7$ cách.
+			\item Chọn một viên bi xanh có $8$ cách.
+		\end{enumerate}
+		Số cách chọn trường hợp này là $7\cdot 8=56$ cách.
+		\itemch \textbf{Sai}.
+		Hai viên khác màu là bi xanh và bi vàng. Ta có số cách chọn là  $8\cdot 5=40$ cách.\\
+		Vậy số cách chọn hai bi khác màu là  $56+35+40=131$ cách.
+	\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}%[0D8N1-1]
+	Trên bàn có $8$ chiếc bút chì khác nhau, $6$ chiếc bút bi khác nhau và $10$ cuốn tập khác nhau. Khi đó, \textbf{đúng}, \textbf{sai} của các mệnh đề sau
+	\choiceTF
+	{Có $480$ cách chọn một đồ vật duy nhất hoặc một cây bút chì hoặc một cây bút bi hoặc một cuốn tập}
+	{\True Nếu chọn một cây bút chì thì có $8$ cách}
+	{\True Nếu chọn một cuốn tập thì có $10$ cách}
+	{\True Nếu chọn một cây bút bi thì có $6$ cách}
+	\loigiai{
+	\begin{itemchoice}
+		\itemch \textbf{Sai}. Theo quy tắc cộng, ta có $8+6+10=24$ cách chọn.
+		\itemch \textbf{Đúng}. Nếu chọn một cây bút chì có $8$ cách.
+		\itemch \textbf{Đúng}. Nếu chọn một cuốn tập có $10$ cách.
+		\itemch \textbf{Đúng}. Nếu chọn một cây bút bi có $6$ cách.
+	\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+\begin{ex}%[0D8N1-1]
+	Trong một trường THPT, khối $11$ có $280$ học sinh nam và $325$ học sinh nữ. Nhà trường cần chọn một học sinh ở khối $11$ đi dự dạ hội của học sinh thành phố. Hỏi nhà trường có bao nhiêu cách chọn?
+	\shortans{$605$}
+	\loigiai{
+	Phương án $1$: Nếu chọn một học sinh nam có $280$ cách.\\
+	Phương án $2$: Nếu chọn một học sinh nữ có $325$ cách.\\
+	Theo quy tắc cộng, ta có $280+325=605$ cách chọn.
+	}
+\end{ex}
+
+\begin{ex}%[0D8H1-5] 
+	Cho tập hợp $A=\{1;2;3;4;5;6;7;8\}$. Từ tập hợp $A$ có thể lập được bao nhiêu số gồm $8$ chữ số đôi một khác nhau sao cho các số này lẻ và không chia hết cho $5$. Khi đó, tổng các chữ số của kết quả bằng bao nhiêu?
+	\shortans{$9$}
+	\loigiai{
+		\begin{itemize}
+			\item Chữ số cuối có $3$ cách chọn là $\{1;3;7\}$. 
+			\item Số cách chọn các chữ số còn lại là $7 \cdot 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 \Rightarrow 15120$ số cần tìm.
+		\end{itemize}
+	}
+\end{ex}
+\begin{ex}%[0D8H1-2]
+	Có bao nhiêu cách xếp $4$ người $A$, $B$, $C$, $D$ lên $3$ hàng ghế trên một toa tàu được đánh thứ tự $1$, $2$, $3$. Biết mỗi hàng ghế có thể chứa tối đa $4$ người?
+	\shortans{$81$}
+	\loigiai{
+	Xếp $A$ lên một trong $3$ hàng ghế có $3$ cách.\\
+	Xếp $B$ lên một trong $3$ hàng ghế có $3$ cách.\\
+	Tương tự, số cách xếp $C$ và $D$ cũng là $3$ cách.\\
+	Với mỗi cách xếp $A$ ta có $3$ cách xếp $B$ lên hàng ghế.\\
+	Vậy số cách xếp thỏa mãn là $3\cdot 3\cdot 3\cdot 3=81$ cách.}
+\end{ex}
+
+\begin{ex}%[0D8H1-3]
+	Một trường THPT được cử một học sinh đi dự trại hè toàn quốc. Nhà trường quyết định chọn một học sinh giỏi lớp 11A hoặc lớp 12A. Hỏi nhà trường có bao nhiêu cách chọn, nếu biết rằng lớp 11A có $20$ học sinh giỏi và lớp 12A có $22$ học sinh giỏi?
+	\shortans{$42$}
+	\loigiai{
+	Nhà trường có hai phương án để thực hiện là
+	\begin{enumerate}[TH 1:]
+		\item Chọn một học sinh giỏi từ lớp 11A có $20$ cách.
+		\item Chọn một học sinh giỏi từ lớp 12A có $22$ cách.
+	\end{enumerate}
+	Theo quy tắc cộng, nhà trường sẽ có $20+22=42$ cách chọn thỏa mãn.
+	}
+\end{ex}
+
+\subsection{Tự luận}
+
+\begin{ex}%[0D8H1-2]
+	Có $3$ học sinh nữ và $4$ học sinh nam cùng xếp theo một hàng ngang. Có bao nhiêu cách xếp hàng để học sinh nam và nữ xếp xen kẽ nhau?
+	\loigiai{
+Hàng được xếp phải thỏa mãn Nam-Nữ-Nam-Nữ-Nam-Nữ-Nam.
+	\begin{itemize}
+	\item Chọn một nam sinh cho vị trí thứ nhất có $4$ cách.
+	\item Chọn một nữ sinh cho vị trí thứ hai có $3$ cách.
+	\item Số cách chọn học sinh cho các vị trí tiếp theo lần lượt là  $3$, $2$, $2$, $1$.
+	\end{itemize}
+Vậy số cách xếp thỏa mãn là  $4\cdot 3\cdot 3\cdot 2\cdot 2\cdot 1=144$ cách.
+	}
+\end{ex}
+
+\begin{ex}%[0D8H1-1]
+	Tính số giao điểm tối đa của $10$ đường thẳng phân biệt khi không có ba đường nào đồng quy và hai đường nào song song?
+	\loigiai{
+	\begin{itemize}
+		\item Đường thẳng thứ nhất giao với $9$ đường còn lại nên có $9$ giao điểm.
+		\item Đường thẳng thứ hai giao với $8$ đường còn lại nên có thêm $8$ giao điểm (đã tính giao điểm với đường thẳng thứ nhất ở trên).
+		\item Đường thẳng thứ $9$ giao với $1$ đường còn lại nên có thêm $1$ giao điểm.
+	\end{itemize}	
+	Vậy có $9+8+7+6+5+4+3+2+1=45$ giao điểm.
+	}
+\end{ex}
+
+\begin{ex}%[0D8H2-3]
+	Từ các chữ số $0$, $1$, $2$, $3$, $4$, $5$. Hỏi có thể lập được bao nhiêu số tự nhiên gồm bốn chữ số phân biệt và chia hết cho $4$?
+	\loigiai{
+	Gọi số tự nhiên cần tìm $\overline{a b c d}$.\\
+	Nhận xét: Một số tự nhiên (gồm nhiều chữ số) chia hết cho $4$ khi hai chữ số cuối của nó hình thành một số tự nhiên chia hết cho $4$.\\
+	Theo đề, ta có $\overline{c d}\in\{04,12,20,24,32,40,52\}$.
+	\begin{enumerate}[TH1:]
+	\item $\overline{c d}\in\{04,20,40\}$, có $3$ cách chọn $\overline{cd}$.\\
+	Chọn $a$ có $4$ cách; chọn $b 3$ cách.\\
+	Vậy số các số thỏa mãn là $3\cdot4\cdot3=36$ số.
+	\item $\overline{c d}\in\{12,24,32,52\}$, có $4$ cách chọn.\\
+	Chọn $a$ có $3$ cách; chọn $b$ có $3$ cách. Số các số thỏa mãn là $4\cdot3\cdot 3=36$ số.
+	\end{enumerate}
+Vậy số các số tự nhiên thỏa đề bài là $36+36=72$ số.
+}
+\end{ex}
