@@ -943,7 +943,8 @@
   }
 
   /* ---------- kế hoạch bài dạy: chia phần, mỗi phần có nút sửa + AI (ADMIN) ---------- */
-  const KH_HEAD = /^\\(section|subsection|subsubsection|paragraph)\*?\{/gm;
+  // mỗi tiêu đề, mỗi hộp hoạt động, mỗi nhãn "Hoạt động"/"TIẾT" là một phần riêng để AI xử lí nhanh
+  const KH_HEAD = /^(?:\\(?:section|subsection|subsubsection|paragraph)\*?\{|\\begin\{hoatdong\})/gm;
   function khSections(text) {
     const pos = [...text.matchAll(KH_HEAD)].map(m => m.index); const out = [];
     if (!pos.length || pos[0] > 0) out.push(text.slice(0, pos[0] ?? text.length));
