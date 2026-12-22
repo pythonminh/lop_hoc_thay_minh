@@ -637,5 +637,33 @@ ${desc ? "Mô tả ảnh giáo viên muốn: " + desc + "\n" : ""}Câu hỏi: ${
     if (/quota|exceeded|rate/i.test(msg)) throw Error("Đã hết lượt tạo ảnh của khóa Gemini, thử lại sau.");
     throw Error("Không tạo được ảnh: " + msg.slice(0, 200));
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, uploadImage, aiDiagram, aiPicture, aiTikz, aiQuestion, aiRaw, setGeminiKey, hasAI: () => !!get(K.gm) };
+  // kế hoạch bài dạy: viết lại / bổ sung / sửa một phần
+  async function aiKh(src, mode, extra, info) {
+    const TASK = {
+      rewrite: "VIẾT LẠI phần này cho rõ ràng, mạch lạc, đúng khung CV 5512: mỗi hoạt động có a) Mục tiêu, b) Nội dung, c) Sản phẩm, d) Tổ chức thực hiện gồm 4 bước (chuyển giao – thực hiện – báo cáo, thảo luận – kết luận, nhận định). Giữ nguyên ý chính, số liệu, hình ảnh (\\includegraphics) và công thức.",
+      add: "BỔ SUNG những gì còn thiếu (mục tiêu, nội dung, sản phẩm, đủ 4 bước tổ chức, câu hỏi gợi mở cụ thể, dự kiến câu trả lời của HS, phiếu học tập nếu cần). GIỮ NGUYÊN toàn bộ nội dung đang có, chỉ thêm vào chỗ phù hợp.",
+      fix: "SỬA LỖI chính tả, câu chữ, công thức và kiến thức sai. Không thay đổi cấu trúc, không thêm bớt ý.",
+      new: "VIẾT MỚI phần được yêu cầu, đầy đủ theo khung CV 5512 (a) Mục tiêu, b) Nội dung, c) Sản phẩm, d) Tổ chức thực hiện 4 bước), cụ thể cho bài này.",
+      custom: "Làm theo yêu cầu của giáo viên."
+    }[mode] || "";
+    const prompt = `Bạn là giáo viên ${info.subject} THPT Việt Nam giàu kinh nghiệm, đang hoàn thiện KẾ HOẠCH BÀI DẠY (SGK Kết nối tri thức, khung CV 5512, có tích hợp năng lực số) cho ${info.grade}, ${info.lesson}.
+Thông tin chung của bài (để tham khảo):
+${info.head}
+
+PHẦN CẦN XỬ LÍ (LaTeX):
+${src || "(trống)"}
+
+NHIỆM VỤ: ${TASK}
+${extra ? "YÊU CẦU CỦA GIÁO VIÊN: " + extra : ""}
+QUY TẮC:
+- Trả về DUY NHẤT đoạn LaTeX thay thế cho phần trên, không markdown, không giải thích.
+- Nếu phần có dòng tiêu đề (\\subsection{...}, \\subsubsection{...}, \\paragraph{...}) ở đầu thì giữ dòng đó.
+- Chỉ dùng: \\subsubsection, \\paragraph, \\textbf, \\textit, itemize/enumerate, tabular đơn giản, công thức trong $...$; các nhãn \\begin{hdmt}\\end{hdmt} (Mục tiêu), \\begin{hdnd}\\end{hdnd} (Nội dung), \\begin{hdsp}\\end{hdsp} (Sản phẩm), \\begin{hdtc}\\end{hdtc} (Tổ chức thực hiện), \\begin{buoc1}\\end{buoc1} … \\begin{buoc4}\\end{buoc4} (4 bước), \\begin{sanpham} … \\end{sanpham}, \\begin{hoatdong}{Tên} … \\end{hoatdong}.
+- Tiếng Việt chuẩn, ngắn gọn, thực tế với lớp học; không bịa tên người, tên trường.`;
+    let out = (await gemini(encodeURIComponent(get(K.model) || "gemini-2.5-flash"), { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.4 } })).map(p => p.text || "").join("");
+    out = out.replace(/^\s*```(?:latex|tex)?\s*/i, "").replace(/```\s*$/, "").trim();
+    if (!out) throw Error("Gemini không trả về nội dung. Thử lại.");
+    return out;
+  }
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, uploadImage, aiDiagram, aiPicture, aiTikz, aiQuestion, aiRaw, setGeminiKey, hasAI: () => !!get(K.gm) };
 })();
