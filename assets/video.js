@@ -53,8 +53,8 @@
     const data = ["DỮ LIỆU CÂU HỎI:", `CÂU ${A.no || 1} · ${TYPE_NAME[q.type] || q.type}${q.level ? " · Mức: " + q.level : ""}`,
       i.path ? "Tệp nguồn: " + i.path : "", "Đề bài:", plainTex(q.stem), opts, ans ? "Đáp án nguồn: " + ans : "",
       q.solution ? "Lời giải nguồn:\n" + plainTex(q.solution) : "", "", "LaTeX gốc (bao gồm TikZ nếu có):", A.src || ""].filter(x => x !== "").join("\n");
-    return (kind === "ig" ? P_IG : P_VIDEO) + "\n\n" + (kind === "ig" ? "CHẾ ĐỘ XUẤT: 1 câu · 1 ảnh infographic dọc." : "CHẾ ĐỘ XUẤT: 1 câu · 1 clip dọc riêng, giải theo thứ tự nguồn.") +
-      "\nCHỦ ĐỀ: " + topic + "\n\n" + (kind === "ig" ? igPlan(q, ans) : scenePlan(q, ans, L)) + "\n\n" + data;
+    const mode = kind === "ig" ? "CHẾ ĐỘ XUẤT: 1 câu · 1 ảnh infographic dọc." : "CHẾ ĐỘ XUẤT: 1 câu · 1 clip dọc riêng, giải theo thứ tự nguồn.";
+    return mode + "\nCHỦ ĐỀ: " + topic + "\n\n" + (kind === "ig" ? igPlan(q, ans) : scenePlan(q, ans, L)) + "\n\n" + (kind === "ig" ? P_IG : P_VIDEO) + "\n\n" + data;
   }
   function open(api) {
     A = api; css();
