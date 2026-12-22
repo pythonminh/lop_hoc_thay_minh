@@ -35,6 +35,7 @@
       "- Tiếng Việt, thân thiện; tự xưng \"mình\" (là trợ lý, không xưng là thầy), gọi học sinh là \"em\", nhắc đến giáo viên là \"Thầy Minh\".",
       "- Trả lời thành 2–4 TIN NHẮN NGẮN (mỗi tin 1–3 câu, không quá 45 chữ), các tin ngăn cách bằng một dòng chỉ có ===.",
       "- Đi lần lượt, có hệ thống: tin 1 nêu ý chính/kết luận; tin tiếp theo giải thích bước then chốt (công thức → thay số → kết quả); tin cuối là mẹo, lưu ý hoặc một câu hỏi ngắn kiểm tra em đã hiểu chưa. Em yêu cầu chi tiết hơn thì mới giảng dài.",
+      "- Khi em xin bài tập/câu hỏi để luyện (ôn thêm, bài khác, câu tương tự, cho em thử…) thì KHÔNG tự viết đề ra; chỉ trả lời đúng một dòng: [[BAITAP: <chủ đề hoặc yêu cầu của em>]] để hệ thống tạo bài có ô chọn đáp án.",
       "- Dòng cuối cùng ghi đúng dạng: GỢI Ý: <câu em có thể hỏi tiếp 1> | <câu hỏi tiếp 2> (mỗi câu ≤ 8 chữ).",
       "- Công thức viết LaTeX trong $...$; đơn vị, số thập phân dùng dấu phẩy kiểu Việt Nam.",
       ...(hide ? [
@@ -209,6 +210,7 @@
         add("sys", (ok ? "✅ Đã chép câu hỏi kèm đề. Dán vào Gemini rồi gửi nhé." : "Không chép tự động được: em bấm ✨ Gemini rồi dán đề thủ công.") + (w ? "" : " (Trình duyệt chặn mở tab: bấm nút ✨ Gemini ở trên.)"));
         return;
       }
+      if (/(ôn thêm|luyện thêm|bài (khác|tương tự|nữa|mới)|câu (khác|tương tự|nữa|mới)|cho em (thử|làm|bài|câu)|bài tập)/i.test(text)) { log.querySelectorAll(".askNext").forEach(x => x.remove()); return similar(text); }
       await add("me", text); log.querySelectorAll(".askNext").forEach(x => x.remove());
       busy = true; const typing = () => { const t = document.createElement("div"); t.className = "askTyping"; t.innerHTML = "<i></i><i></i><i></i>"; log.append(t); log.scrollTop = log.scrollHeight; return t; };
       let wait = typing();
@@ -216,6 +218,8 @@
       try {
         const out = await ask(sys, msgs.slice(-12)); wait.remove();
         msgs.push({ role: "model", text: out });
+        const bt = /\[\[\s*BAITAP\s*:?\s*([^\]]*)\]\]/i.exec(out);
+        if (bt) { busy = false; return similar(bt[1].trim() || text, true); }
         // tách: các tin ngắn (===) và dòng GỢI Ý
         let body = out, next = [];
         const gm = /^\s*(?:\*\*)?GỢI Ý(?:\*\*)?\s*:\s*(.+)$/im.exec(body);
@@ -258,13 +262,13 @@
     }
     function close() { try { rec && rec.abort(); } catch {} stopAll(); wrap.remove(); }
     // luyện câu tương tự ngay trong khung chat (chọn đáp án được)
-    async function similar() {
-      if (busy) return; busy = true; await add("me", "🎯 Cho em một bài tương tự để luyện");
+    async function similar(want, shown) {
+      if (busy) return; busy = true; if (!shown) await add("me", want || "🎯 Cho em một bài tương tự để luyện");
       const t = ["TN", "DS", "TLN"].includes(o.q.type) ? o.q.type : "TN";
       const fmt = t === "TN" ? '{"type":"TN","stem":"đề","options":["A","B","C","D"],"answer":0,"explain":"lời giải ngắn"}'
         : t === "DS" ? '{"type":"DS","stem":"đề chung","items":["ý a","ý b","ý c","ý d"],"answer":[true,false,true,false],"explain":["giải thích a","b","c","d"]}'
         : '{"type":"TLN","stem":"đề","answer":"12,5","unit":"đơn vị","explain":"lời giải ngắn"}';
-      const req = `NHIỆM VỤ: Soạn MỘT câu ${t === "TN" ? "trắc nghiệm 4 phương án (đúng 1)" : t === "DS" ? "đúng/sai có 4 ý" : "trả lời ngắn (đáp số là một số)"} TƯƠNG TỰ câu trên: cùng kiến thức và mức độ, đổi số liệu/ngữ cảnh, KHÔNG trùng đề cũ, đáp án phải chính xác (tự kiểm tra lại phép tính). Công thức viết LaTeX trong $...$. Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác, theo mẫu: ${fmt}`;
+      const req = `NHIỆM VỤ: Soạn MỘT câu ${t === "TN" ? "trắc nghiệm 4 phương án (đúng 1)" : t === "DS" ? "đúng/sai có 4 ý" : "trả lời ngắn (đáp số là một số)"} ${want ? `theo yêu cầu của em: "${want}" (vẫn bám kiến thức của câu trên)` : "TƯƠNG TỰ câu trên"}: cùng mức độ, đổi số liệu/ngữ cảnh, KHÔNG trùng đề cũ, đáp án phải chính xác (tự kiểm tra lại phép tính). Công thức viết LaTeX trong $...$. Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác, theo mẫu: ${fmt}`;
       let wait = document.createElement("div"); wait.className = "askTyping"; wait.innerHTML = "<i></i><i></i><i></i>"; log.append(wait); log.scrollTop = log.scrollHeight;
       try {
         const out = await ask(sys, [{ role: "user", text: req }]); wait.remove();

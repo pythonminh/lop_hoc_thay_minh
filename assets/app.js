@@ -1284,7 +1284,7 @@
     b.onclick = async () => {
       try {
         if (isAdmin()) await loadAdminJs().catch(() => {});
-        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=4"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
+        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=5"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
         const rev = card.closest(".revWrap");
         const mine = (rev?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim();
         const sol = card.querySelector(".solution");
