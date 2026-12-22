@@ -251,7 +251,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=19"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=20"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1173,7 +1173,7 @@
   /* ---------- câu hỏi ---------- */
   const LETTERS = "ABCD", SUBS = "abcd";
   function questionHTML(q, f, ctx, mode, key = "") {
-    const head = `<div class="qh"><span class="qno">Câu ${q.dno || q.no}</span>${q.cl ? '<span class="qcl" title="Dùng thông tin chung ở trên">📎 Đề chùm</span>' : ""}<span class="qtype t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="qlv lv-${q.level}"><i>${"●".repeat(LEVEL_DOTS[q.level] || 1)}${"○".repeat(4 - (LEVEL_DOTS[q.level] || 1))}</i>${LEVEL_NAME[q.level] || q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}<button type="button" class="btn sm draftBtn" title="Bảng vẽ nháp và ghi chú cho câu này">🖊<span class="lg2"> Nháp</span></button><button type="button" class="btn sm recQ" title="Chỉ quay/ghi âm riêng câu này (đề + bảng nháp)">⏺<span class="lg2"> Ghi</span><span class="lg"> câu này</span></button>${mode === "practice" && isAdmin() && q.span ? '<button type="button" class="btn sm qedit" title="Sửa câu này (ADMIN)">✏️<span class="lg"> Sửa</span></button>' : ""}</div>`;
+    const head = `<div class="qh"><span class="qno">Câu ${q.dno || q.no}</span>${q.cl ? '<span class="qcl" title="Dùng thông tin chung ở trên">📎 Đề chùm</span>' : ""}<span class="qtype t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="qlv lv-${q.level}"><i>${"●".repeat(LEVEL_DOTS[q.level] || 1)}${"○".repeat(4 - (LEVEL_DOTS[q.level] || 1))}</i>${LEVEL_NAME[q.level] || q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}<button type="button" class="btn sm draftBtn" title="Bảng vẽ nháp và ghi chú cho câu này">🖊<span class="lg2"> Nháp</span></button><button type="button" class="btn sm recQ" title="Chỉ quay/ghi âm riêng câu này (đề + bảng nháp)">⏺<span class="lg2"> Ghi</span><span class="lg"> câu này</span></button>${mode === "practice" && isAdmin() && q.span ? '<button type="button" class="btn sm qvid" title="Tạo video bài giảng / infographic bằng AI (ADMIN)">🎬<span class="lg"> Video AI</span></button><button type="button" class="btn sm qedit" title="Sửa câu này (ADMIN)">✏️<span class="lg"> Sửa</span></button>' : ""}</div>`;
     let ans = "";
     if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
@@ -1263,12 +1263,25 @@
 
   // câu thiếu đề: phần đề (bỏ lệnh, hình) còn quá ít chữ
   const isNoStem = q => (q.stem || "").replace(/\\[a-zA-Z]+\*?(\[[^\]]*\])?|[{}$%\s]|Câu\s*\d+[.:]?/g, "").length < 12;
+  // ADMIN: video / infographic bài giảng cho một câu (assets/video.js)
+  async function openVideo(card, q, doc, f) {
+    try {
+      await loadAdminJs();
+      if (!window.LHMVideo) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/video.js?v=1"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được xưởng video.")); document.head.append(sc); });
+      const renderInto = async (el, src) => {
+        const c = { tikz: [] }; el.innerHTML = rich(src, f, c); await drawFigures(el, c); await typeset(el);
+        await Promise.all([...el.querySelectorAll("img")].map(m => m.complete ? 0 : new Promise(r => { m.onload = m.onerror = r; setTimeout(r, 4000); })));
+      };
+      window.LHMVideo.open({ q, no: q.dno || q.no, src: doc.text.slice(q.span[0], q.span[1]), info: { subject: f.subject, grade: f.grade, level: q.level }, renderInto, loadH2I, showResult: showRecResult });
+    } catch (e) { toast(e.message); }
+  }
   // ADMIN: hiện ngay đáp án + lời giải mọi câu, có nút sửa trực tiếp.
   function adminCard(card, q, doc, f) {
     const chk = card.querySelector(".check"); if (chk) chk.remove();
     const sb = card.querySelector(".sol"); if (sb) sb.remove();
     showSolution(card, q, f);
     const ed = card.querySelector(".qedit"); if (ed) ed.onclick = () => editCard(card, q, doc, f);
+    const vb = card.querySelector(".qvid"); if (vb) vb.onclick = () => openVideo(card, q, doc, f);
     if (isNoStem(q) && ed && !card.querySelector(".noStemBtn")) {
       const nb = document.createElement("button"); nb.type = "button"; nb.className = "btn sm primary noStemBtn"; nb.textContent = "📄 Thiếu đề – tạo đề bằng AI";
       nb.onclick = async () => { await editCard(card, q, doc, f); card.querySelector('.qeditor [data-ai="taode"]')?.click(); };
