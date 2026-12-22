@@ -816,7 +816,27 @@ $\tan\theta=\dfrac{F}{P}=1\Rightarrow\theta=45^\circ$.
 %%----------Câu 51----------%%
 \begin{ex}
 	Một dây dẫn thẳng $MN$ dài $25\ cm,$ khối lượng của một đơn vị chiều dài của dây là $D=0{,}04\ \text{kg/m.}$ Dây được treo bằng hai dây nhẹ theo phương thẳng đứng và đặt trong từ trường đều có véctơ cảm ứng từ vuông góc với mặt phẳng chứa $MN$ và dây treo với $B=0{,}04\ T.$ Cho dòng điện $I=16\ A$ có chiều từ $M$ tới $N$ chạy qua dây và $g=10\ \text{m/s}^{\text{2}}.$ Độ lớn lực căng của mỗi dây là
-\begin{center}\includegraphics[width=4.8cm]{images/cd2-39.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1, >=Stealth, thick]
+	    % Dây treo bên trái và bên phải
+	    \draw (0,0) coordinate (M) -- (0,3) coordinate (A);
+	    \draw (4,0) coordinate (N) -- (4,3) coordinate (B);
+	    
+	    % Thanh MN dày hơn
+	    \draw[line width=1.5pt] (M) -- (N);
+	    
+	    % Nhãn điểm M và N
+	    \node[below left] at (M) {$M$};
+	    \node[below right] at (N) {$N$};
+	    
+	    % Ký hiệu véc tơ cảm ứng từ B (dấu chấm trong vòng tròn) hướng ra ngoài
+	    \begin{scope}[shift={(5.5,1.5)}]
+	        \draw (0,0) circle (0.25);
+	        \fill (0,0) circle (0.06);
+	        \node[right=0.3cm] at (0,0) {$\vec{B}$};
+	    \end{scope}
+	\end{tikzpicture}
+	\end{center}
 
 	\choice
 	{$0{,}1\ N.$}
