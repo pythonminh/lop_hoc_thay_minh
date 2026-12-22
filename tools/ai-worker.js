@@ -41,7 +41,7 @@ export default {
     const model = env.MODEL || "gemini-2.5-flash";
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${env.GEMINI_KEY}`, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: msgs, generationConfig: { temperature: 0.4, maxOutputTokens: 2048 } })
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: msgs, generationConfig: Object.assign({ temperature: b.json ? 0.5 : 0.4, maxOutputTokens: 8192 }, b.json ? { responseMimeType: "application/json" } : {}, /2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: b.json ? 1024 : 256 } } : {}) })
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) return json({ error: r.status === 429 ? "AI đang quá tải, em thử lại sau ít phút." : (d.error?.message || "Lỗi AI " + r.status) }, cors, 502);
