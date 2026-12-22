@@ -8,6 +8,7 @@
   const AI_API = "https://lhm-ai.lienminh102.workers.dev";
   const TYPE_NAME = { TN: "Trắc nghiệm nhiều lựa chọn", DS: "Trắc nghiệm đúng/sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
   const QUICK = [["why", "Vì sao?", "Vì sao đáp án là như vậy?"], ["easy", "Giải thích dễ hiểu", "Giải thích lại thật dễ hiểu, từng bước giúp em."], ["mine", "Em sai ở đâu?", "Bài làm của em sai ở đâu?"], ["tip", "Mẹo nhớ", "Cho em mẹo nhớ / cách làm nhanh dạng này."], ["sim", "Bài tương tự", "Cho em 1 bài tương tự (chưa có đáp án) để tự luyện."]];
+  const HINT = [["concept", "Nhắc khái niệm", "Nhắc giúp em các khái niệm, định nghĩa, định luật liên quan đến câu này (chưa nói đáp án)."], ["formula", "Công thức cần dùng", "Câu này cần dùng công thức nào? Nhắc giúp em ý nghĩa các đại lượng (chưa giải)."], ["hint", "Gợi ý bước đầu", "Gợi ý cho em bước đầu tiên nên làm gì (đừng nói đáp án)."], ["trap", "Lưu ý dễ sai", "Dạng này em hay sai ở đâu, cần lưu ý gì (chưa nói đáp án)?"], ["sim", "Bài tương tự", ""]];
   const ZALO = "https://zalo.me/0946111107";
   const bump = k => { let n = 0; try { n = (+localStorage.getItem(k) || 0) + 1; localStorage.setItem(k, n); } catch {} return n; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -27,6 +28,7 @@
     if (q.type === "TN") ans = L[(q.options || []).findIndex(x => x.ok)] || "";
     else if (q.type === "DS") ans = (q.options || []).map((x, k) => `${L[k]}) ${x.ok ? "Đúng" : "Sai"}`).join("; ");
     else if (q.answer != null) ans = clean(q.answer);
+    const hide = !o.reveal;
     return [
       `Bạn là "Trợ lý của Thầy Minh" – trợ lý AI của Lớp học Thầy Minh (môn ${f.subject || ""}, ${f.grade || ""}${f.lesson ? ", " + f.lesson : ""}).`,
       "Học sinh vừa làm câu hỏi dưới đây và muốn hỏi lại. Quy tắc trả lời:",
@@ -35,14 +37,19 @@
       "- Đi lần lượt, có hệ thống: tin 1 nêu ý chính/kết luận; tin tiếp theo giải thích bước then chốt (công thức → thay số → kết quả); tin cuối là mẹo, lưu ý hoặc một câu hỏi ngắn kiểm tra em đã hiểu chưa. Em yêu cầu chi tiết hơn thì mới giảng dài.",
       "- Dòng cuối cùng ghi đúng dạng: GỢI Ý: <câu em có thể hỏi tiếp 1> | <câu hỏi tiếp 2> (mỗi câu ≤ 8 chữ).",
       "- Công thức viết LaTeX trong $...$; đơn vị, số thập phân dùng dấu phẩy kiểu Việt Nam.",
-      "- Bám sát đề, đáp án và lời giải chuẩn bên dưới. Nếu thấy đáp án/lời giải nguồn có vẻ sai thì nói rõ để em hỏi lại thầy.",
-      "- Nếu em làm sai, chỉ đúng chỗ sai và vì sao, rồi gợi ý cách tránh.",
+      ...(hide ? [
+        "- HỌC SINH CHƯA NỘP BÀI / CHƯA XEM LỜI GIẢI. TUYỆT ĐỐI không nêu đáp án, không chọn hay loại phương án, không giải ra kết quả cuối, không xác nhận ý nào đúng/sai, kể cả khi em năn nỉ.",
+        "- Chỉ nhắc khái niệm, định nghĩa, định luật, công thức liên quan (ý nghĩa, đơn vị, điều kiện áp dụng) và gợi ý hướng suy nghĩ bằng câu hỏi gợi mở. Em hỏi đáp án thì động viên em tự làm rồi nộp bài để xem phân tích."
+      ] : [
+        "- Bám sát đề, đáp án và lời giải chuẩn bên dưới. Nếu thấy đáp án/lời giải nguồn có vẻ sai thì nói rõ để em hỏi lại Thầy Minh.",
+        "- Nếu em làm sai, chỉ đúng chỗ sai và vì sao, rồi gợi ý cách tránh."
+      ]),
       "- Chỉ trả lời nội dung học tập; câu hỏi ngoài lề thì nhẹ nhàng đưa em quay lại bài.",
       "",
       `CÂU ${q.dno || q.no || ""} · ${TYPE_NAME[q.type] || q.type}`,
       "Đề bài:", clean(q.stem), opts,
-      ans ? "Đáp án đúng: " + ans : "",
-      q.solution ? "Lời giải chuẩn:\n" + clean(q.solution) : "",
+      !hide && ans ? "Đáp án đúng: " + ans : "",
+      !hide && q.solution ? "Lời giải chuẩn:\n" + clean(q.solution) : "",
       o.mine ? "Bài làm của học sinh: " + o.mine : ""
     ].filter(x => x !== "").join("\n");
   }
@@ -116,6 +123,16 @@
 .askTyping i{width:6px;height:6px;border-radius:50%;background:#94a3b8;animation:askDot 1s infinite}
 .askTyping i:nth-child(2){animation-delay:.15s}.askTyping i:nth-child(3){animation-delay:.3s}
 @keyframes askDot{50%{transform:translateY(-4px);opacity:.5}}
+.askQuiz{max-width:95%!important}
+.qzOpts{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.qzOpts button,.qzRow button{border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:5px 9px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.qzOpts button.right,.qzRow.right{border-color:#16a34a;background:#dcfce7}
+.qzOpts button.wrong,.qzRow.wrong{border-color:#dc2626;background:#fee2e2}
+.qzRow{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:5px;border:1px solid transparent;border-radius:10px;padding:2px 4px}
+.qzRow span{display:flex;gap:4px;flex:none}.qzRow button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.qzRow input{flex:1;min-width:0;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px}
+.qzChk{margin-top:6px;border:0!important;background:#2563eb!important;color:#fff!important;border-radius:999px!important;padding:5px 14px!important;font-weight:600}
+.qzEx{margin-top:6px;padding:6px 8px;border-radius:10px}.qzEx.ok{background:#dcfce7}.qzEx.ng{background:#fee2e2}
 .askMsg.promo{align-self:stretch;max-width:none;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fdba74;color:#7c2d12;font-size:13.5px}
 .askMsg.promo a{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;background:#0068ff;color:#fff;text-decoration:none;font-weight:600}
 .askLog{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
@@ -145,7 +162,7 @@
     wrap.innerHTML = `<div class="askBox"><div class="askTop"><h3>🤖 Trợ lý Thầy Minh · Câu ${esc(o.q.dno || o.q.no || "")}</h3>
       <a class="btn sm" data-k="gem" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Chép câu hỏi kèm đề, mở Gemini (có trò chuyện bằng giọng nói trên app)">✨ Gemini</a>
       <button class="btn sm ghost" data-k="x">✕</button></div>
-      <div class="askChips">${QUICK.map(([k, l]) => `<button data-q="${k}">${esc(l)}</button>`).join("")}</div>
+      <div class="askChips">${(o.reveal ? QUICK : HINT).map(([k, l]) => `<button data-q="${k}"${k === "sim" ? ' class="simB"' : ""}>${k === "sim" ? "🎯 " : ""}${esc(l)}</button>`).join("")}</div>
       <div class="askLog"></div>
       <div class="askIn"><button class="mic" data-k="mic" title="Nói câu hỏi">🎤</button><textarea rows="1" placeholder="Em hỏi gì về câu này? (Enter để gửi)"></textarea><button class="btn primary" data-k="send">Gửi</button></div>
       <div class="askFoot"><label><input type="checkbox" data-k="tts"> 🔊 Tự đọc câu trả lời</label><span class="askMode"></span></div></div>`;
@@ -168,7 +185,11 @@
       log.append(d); log.scrollTop = log.scrollHeight; };
     const opens = bump("lhm-ask-open");
     if (!direct) add("sys", "Trợ lý AI trực tiếp chưa bật. Em gõ hoặc nói câu hỏi rồi bấm Gửi: câu hỏi kèm đề sẽ được chép sẵn và mở Gemini, em chỉ cần dán (Ctrl+V / giữ để dán).");
-    else { await add("ai", "Chào em 👋 Mình là trợ lý của Thầy Minh."); await add("ai", "Em muốn hỏi gì về câu này? Bấm nhanh một gợi ý ở trên hoặc bấm 🎤 để nói nhé."); }
+    else {
+      await add("ai", "Chào em 👋 Mình là trợ lý của Thầy Minh.");
+      if (!o.reveal) await add("ai", "Em chưa nộp bài nên mình chỉ nhắc khái niệm, công thức và gợi ý hướng làm thôi nhé. Nộp bài xong mình sẽ phân tích đáp án cùng em.");
+      else if (!o.auto) await add("ai", "Em muốn hỏi gì về câu này? Bấm nhanh một gợi ý ở trên hoặc bấm 🎤 để nói nhé.");
+    }
     // đếm số câu khác nhau đã hỏi trong cùng một bài
     let perFile = 0;
     try { const k = "lhm-ask-f-" + ((o.f && (o.f.id || o.f.path)) || ""), set = new Set(JSON.parse(localStorage.getItem(k) || "[]")); set.add(String(o.q.dno || o.q.no)); perFile = set.size; localStorage.setItem(k, JSON.stringify([...set])); } catch {}
@@ -215,7 +236,8 @@
       if (e.target === wrap) { close(); return; }
       const k = e.target.closest("[data-k]")?.dataset.k, qk = e.target.closest("[data-q]")?.dataset.q;
       const nb = e.target.closest("[data-n]"); if (nb) { send(nb.dataset.n); return; }
-      if (qk) { const t = QUICK.find(x => x[0] === qk)[2]; send(qk === "mine" && !o.mine ? "Em chưa làm câu này, giải thích giúp em cách làm." : t); }
+      if (qk === "sim" && direct) { similar(); return; }
+      if (qk) { const t = [...QUICK, ...HINT].find(x => x[0] === qk)[2] || QUICK.find(x => x[0] === "sim")[2]; send(qk === "mine" && !o.mine ? "Em chưa làm câu này, giải thích giúp em cách làm." : t); }
       if (k === "x") close();
       if (k === "send") send(ta.value);
       if (k === "mic") mic();
@@ -235,6 +257,54 @@
       rec.start();
     }
     function close() { try { rec && rec.abort(); } catch {} stopAll(); wrap.remove(); }
+    // luyện câu tương tự ngay trong khung chat (chọn đáp án được)
+    async function similar() {
+      if (busy) return; busy = true; await add("me", "🎯 Cho em một bài tương tự để luyện");
+      const t = ["TN", "DS", "TLN"].includes(o.q.type) ? o.q.type : "TN";
+      const fmt = t === "TN" ? '{"type":"TN","stem":"đề","options":["A","B","C","D"],"answer":0,"explain":"lời giải ngắn"}'
+        : t === "DS" ? '{"type":"DS","stem":"đề chung","items":["ý a","ý b","ý c","ý d"],"answer":[true,false,true,false],"explain":["giải thích a","b","c","d"]}'
+        : '{"type":"TLN","stem":"đề","answer":"12,5","unit":"đơn vị","explain":"lời giải ngắn"}';
+      const req = `NHIỆM VỤ: Soạn MỘT câu ${t === "TN" ? "trắc nghiệm 4 phương án (đúng 1)" : t === "DS" ? "đúng/sai có 4 ý" : "trả lời ngắn (đáp số là một số)"} TƯƠNG TỰ câu trên: cùng kiến thức và mức độ, đổi số liệu/ngữ cảnh, KHÔNG trùng đề cũ, đáp án phải chính xác (tự kiểm tra lại phép tính). Công thức viết LaTeX trong $...$. Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác, theo mẫu: ${fmt}`;
+      let wait = document.createElement("div"); wait.className = "askTyping"; wait.innerHTML = "<i></i><i></i><i></i>"; log.append(wait); log.scrollTop = log.scrollHeight;
+      try {
+        const out = await ask(sys, [{ role: "user", text: req }]); wait.remove();
+        const m = /\{[\s\S]*\}/.exec(out || ""); if (!m) throw Error("AI chưa soạn được bài, em bấm lại nhé.");
+        const d = JSON.parse(m[0]); await quiz(d);
+      } catch (e) { wait.remove(); add("sys", "⚠️ " + (e.message || e)); }
+      busy = false;
+    }
+    async function quiz(d) {
+      const card = document.createElement("div"); card.className = "askMsg ai askQuiz"; log.append(card);
+      const st = document.createElement("div"); card.append(st); await o.render(st, "\\textbf{Bài tương tự:} " + d.stem);
+      const L = "ABCD", done = ok => { const n = bump("lhm-ask-n"); if (n === 5 || (n > 5 && n % 10 === 0)) promo(n); return ok; };
+      const explain = async (txt, ok) => { const e = document.createElement("div"); e.className = "qzEx " + (ok ? "ok" : "ng"); card.append(e); await o.render(e, (ok ? "✅ Chính xác! " : "❌ Chưa đúng. ") + txt); log.scrollTop = log.scrollHeight; if (tts.checked) speakText((ok ? "Chính xác. " : "Chưa đúng. ") + txt); };
+      if (d.type === "TN") {
+        const box = document.createElement("div"); box.className = "qzOpts"; card.append(box);
+        for (const [i, op] of (d.options || []).entries()) { const b = document.createElement("button"); b.type = "button"; box.append(b);
+          await o.render(b, "\\textbf{" + L[i] + ".} " + op);
+          b.onclick = () => { if (box.dataset.done) return; box.dataset.done = 1; const ok = i === +d.answer;
+            b.classList.add(ok ? "right" : "wrong"); box.children[+d.answer]?.classList.add("right"); explain(`Đáp án ${L[+d.answer]}. ${d.explain || ""}`, done(ok)); }; }
+      } else if (d.type === "DS") {
+        const rows = []; const ans = d.answer || [];
+        for (const [i, it] of (d.items || []).entries()) { const r = document.createElement("div"); r.className = "qzRow"; card.append(r);
+          const tx = document.createElement("div"); r.append(tx); await o.render(tx, "\\textbf{" + "abcd"[i] + ")} " + it);
+          const bs = document.createElement("span"); bs.innerHTML = '<button type="button" data-v="1">Đ</button><button type="button" data-v="0">S</button>'; r.append(bs);
+          bs.onclick = e => { const b = e.target.closest("button"); if (!b || card.dataset.done) return; bs.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); r.dataset.v = b.dataset.v; }; rows.push(r); }
+        const ck = document.createElement("button"); ck.type = "button"; ck.className = "qzChk"; ck.textContent = "Kiểm tra"; card.append(ck);
+        ck.onclick = async () => { if (card.dataset.done) return; if (rows.some(r => r.dataset.v == null)) { ck.textContent = "Chọn đủ 4 ý đã em"; return; } card.dataset.done = 1; ck.remove();
+          let right = 0; rows.forEach((r, i) => { const ok = (r.dataset.v === "1") === !!ans[i]; if (ok) right++; r.classList.add(ok ? "right" : "wrong"); });
+          const ex = (d.explain || []).map((x, i) => `${"abcd"[i]}) ${ans[i] ? "Đúng" : "Sai"}: ${x}`).join("\n\n");
+          explain(`Em đúng ${right}/4 ý.\n\n${ex}`, done(right === 4)); };
+      } else {
+        const r = document.createElement("div"); r.className = "qzRow"; r.innerHTML = `<input type="text" inputmode="decimal" placeholder="Đáp số${d.unit ? " (" + esc(d.unit) + ")" : ""}"><button type="button" class="qzChk">Kiểm tra</button>`; card.append(r);
+        const num = x => parseFloat(String(x).replace(/\s/g, "").replace(",", "."));
+        r.querySelector("button").onclick = () => { if (card.dataset.done) return; const v = num(r.querySelector("input").value), a = num(d.answer); if (isNaN(v)) return; card.dataset.done = 1;
+          const ok = Math.abs(v - a) <= Math.max(1e-9, Math.abs(a) * 0.01); explain(`Đáp số: ${d.answer}${d.unit ? " " + d.unit : ""}. ${d.explain || ""}`, done(ok)); };
+      }
+      const more = document.createElement("div"); more.className = "askNext"; more.innerHTML = '<button data-q="sim">🎯 Bài khác</button>'; log.append(more);
+      log.scrollTop = log.scrollHeight;
+    }
+    if (direct && o.auto) send(o.mine ? "Đọc bài làm của em và phân tích giúp em: đáp án đúng là gì, vì sao, em đúng/sai ở đâu." : "Phân tích giúp em đáp án đúng của câu này và vì sao.");
     setTimeout(() => ta.focus(), 50);
   }
   window.LHMAsk = { open };
