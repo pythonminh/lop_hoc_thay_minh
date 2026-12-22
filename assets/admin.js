@@ -557,6 +557,24 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     }
     return out;
   }
+  // sửa nhiều đoạn trong một tệp, một lần lưu (dùng cho gán mức độ cả đề)
+  async function saveMany(path, edits, msg) {
+    if (!get(K.gh)) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
+    if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
+    let out;
+    for (let k = 0; ; k++) {
+      const { text, sha } = await readFile(path); out = text;
+      for (const e of edits) {
+        const i = out.indexOf(e.old);
+        if (i < 0 || out.indexOf(e.old, i + 1) >= 0) throw Error("Tệp trên web đã thay đổi. Tải lại trang rồi làm lại.");
+        out = out.slice(0, i) + e.new + out.slice(i + e.old.length);
+      }
+      try { await writeFile(path, out, sha, msg || ("Sửa nhiều câu trong " + path)); break; }
+      catch (e) { if (k < 2 && /GitHub: (409|422)/.test(e.message)) { await new Promise(r => setTimeout(r, 1500)); continue; } throw e; }
+    }
+    for (let k = 0; k < 3; k++) { try { await updateManifest(path, out, []); break; } catch (e) { console.warn(e); await new Promise(r => setTimeout(r, 1500)); } }
+    return out;
+  }
   // nhập khóa Gemini ngay trong khung sửa câu; mã hóa bằng mật khẩu ADMIN rồi lưu cho mọi máy
   async function setGeminiKey(key) {
     set(K.gm, key);
@@ -716,5 +734,5 @@ Quy tắc:
     const d = a.inlineData || a.inline_data; const rate = +((/rate=(\d+)/.exec(d.mimeType || d.mime_type || "") || [])[1] || 24000);
     return { b64: d.data, rate };
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiTikz, aiQuestion, aiRaw, aiChat, setGeminiKey, hasAI: () => !!get(K.gm) };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiTikz, aiQuestion, aiRaw, saveMany, aiChat, setGeminiKey, hasAI: () => !!get(K.gm) };
 })();

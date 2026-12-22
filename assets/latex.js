@@ -68,8 +68,9 @@
   function parseQuestion(raw, env) {
     const meta = {};
     const tag = /^\s*%\s*\[([^\]]*)\]/.exec(raw);
-    if (tag) { const l = LEVEL_RE.exec(tag[1]); if (l) meta.level = l[1]; }
-    const lv = /%\s*Mức:\s*(NB|TH|VDC|VD)/.exec(raw); if (!meta.level && lv) meta.level = lv[1];
+    const lv = /%\s*Mức:\s*(NB|TH|VDC|VD)/.exec(raw); if (lv) meta.level = lv[1]; // Thầy gán tay/AI: ưu tiên
+    if (!meta.level && tag) { const l = LEVEL_RE.exec(tag[1]); if (l) meta.level = l[1];
+      else { const x = /^\s*\d[A-Z]\d{1,2}([NHVC])\d/.exec(tag[1]); if (x) meta.level = { N: "NB", H: "TH", V: "VD", C: "VDC" }[x[1]]; } }
     const idm = /%\s*ID:\s*(\S+)/.exec(raw); if (idm) meta.qid = idm[1];
     let s = stripComments(raw);
     const db = findTop(s, ["dangbt"]);

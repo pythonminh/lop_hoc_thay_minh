@@ -251,7 +251,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=22"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=24"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1113,7 +1113,7 @@
     const tools = doc.qs.length ? `<div class="tools">
         <div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div>
         <div class="pbar"><span id="pbarFill"></span></div>
-        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button><button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
+        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const DB = /\\dangbt\s*\{([^{}]*)\}/g;
     const DENV = /\\begin\{dang\}[ \t]*\n?[ \t]*(?:\{([^{}]*)\}|([^\n\\$%{}]{2,90}?)[ \t]*\n)/g;
@@ -1165,7 +1165,7 @@
       fDang = fDang === d.dataset.d ? "" : d.dataset.d; applyFilter();
       const h = $("#dang-" + d.dataset.d); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; }
+    if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); }
     if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
     if ($("#vipHint")) $("#vipHint").onclick = openVip;
   }
@@ -2119,6 +2119,85 @@
   }
   document.addEventListener("click", e => { const q = e.target.closest?.(".recQ"); if (q) { e.preventDefault(); openRecorder(q.closest(".q")); return; } if (e.target.closest?.("button[data-rec]")) openRecorder(); });
 
+  // ADMIN: gán mức độ cả đề (AI gợi ý + sửa tay), lưu dòng "% Mức: XX" vào từng câu
+  function levelDialog(f, doc) {
+    const qs = doc.qs.filter(q => q.span), LVS = ["NB", "TH", "VD", "VDC"];
+    const plain = t => String(t || "").replace(/\$[^$]*\$/g, "[CT]").replace(/\\[a-zA-Z]+\*?/g, " ").replace(/[{}%]/g, " ").replace(/\s+/g, " ").trim();
+    const d = document.createElement("dialog"); d.className = "examDlg lvDlg";
+    d.innerHTML = `<form method="dialog"><h3>🏷 Gán mức độ – ${esc(f.title || "")}</h3>
+      <p class="muted sm">Bấm <b>AI gợi ý</b> để Gemini đề xuất mức độ từng câu (dựa trên đề và lời giải), rồi chỉnh tay nếu cần. Ô tô vàng là đã đổi so với hiện tại.</p>
+      <div class="row wrap"><button type="button" class="btn primary sm" id="lvAI">🤖 AI gợi ý mức độ</button><button type="button" class="btn sm" id="lvKeep">Chỉ gợi ý câu chưa có mức</button>
+        <span class="lvSet">Đặt tất cả: ${LVS.map(l => `<button type="button" class="btn sm" data-all="${l}">${l}</button>`).join("")}</span></div>
+      <p class="sm" id="lvSum"></p><p class="muted sm" id="lvSt"></p>
+      <div class="lvWrap"><table class="pickT lvT"><tr><th>Câu</th><th>Loại</th><th>Nội dung</th><th>Hiện tại</th><th>Mức độ</th></tr>
+      ${qs.map(q => `<tr data-no="${q.no}"><td>${q.no}</td><td>${TYPE_NAME[q.type] || q.type}</td><td class="lvTx" title="${esc(plain(q.stem).slice(0, 400))}">${esc(plain(q.stem).slice(0, 90))}</td><td>${q.level || "—"}</td>
+        <td><select data-no="${q.no}"><option value="">—</option>${LVS.map(l => `<option value="${l}"${q.level === l ? " selected" : ""}>${l} · ${LEVEL_NAME[l]}</option>`).join("")}</select><div class="lvWhy muted"></div></td></tr>`).join("")}</table></div>
+      <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary" id="lvSave">💾 Lưu</button></div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+    const st = d.querySelector("#lvSt"), byNo = new Map(qs.map(q => [String(q.no), q]));
+    const sels = () => [...d.querySelectorAll("select[data-no]")];
+    const paint = () => {
+      let ch = 0; const cnt = { NB: 0, TH: 0, VD: 0, VDC: 0, "": 0 };
+      for (const s of sels()) { const q = byNo.get(s.dataset.no), diff = (q.level || "") !== s.value; s.classList.toggle("chg", diff); ch += diff; cnt[s.value]++; }
+      d.querySelector("#lvSum").innerHTML = `Ma trận: ${LVS.map(l => `<b>${LEVEL_NAME[l]}</b> ${cnt[l]}`).join(" · ")}${cnt[""] ? ` · <b>Chưa có</b> ${cnt[""]}` : ""}`;
+      const b = d.querySelector("#lvSave"); b.textContent = ch ? `💾 Lưu ${ch} thay đổi` : "💾 Lưu"; b.disabled = !ch;
+    };
+    d.addEventListener("change", e => { if (e.target.matches("select[data-no]")) paint(); });
+    d.querySelectorAll("[data-all]").forEach(b => b.onclick = () => { sels().forEach(s => s.value = b.dataset.all); paint(); });
+    paint();
+    async function suggest(onlyEmpty) {
+      try { await loadAdminJs(); } catch {}
+      if (!window.LHMAdmin?.hasAI()) { const k = (prompt("Chưa có khóa Gemini API. Dán khóa vào đây (một lần):") || "").trim(); if (!k) return; try { await window.LHMAdmin.setGeminiKey(k); } catch {} }
+      const list = qs.filter(q => !onlyEmpty || !q.level);
+      if (!list.length) { st.textContent = "Câu nào cũng đã có mức độ."; return; }
+      const btns = d.querySelectorAll("#lvAI,#lvKeep"); btns.forEach(b => b.disabled = true);
+      const cut = (t, n) => { t = String(t || "").replace(/\\True\s*/g, "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n) + "…" : t; };
+      try {
+        for (let i = 0; i < list.length; i += 20) {
+          const part = list.slice(i, i + 20);
+          st.textContent = `🤖 AI đang xếp mức độ câu ${i + 1}–${i + part.length}/${list.length}…`;
+          const items = part.map(q => `### Câu ${q.no} (${TYPE_NAME[q.type] || q.type})\nĐề: ${cut(q.stem, 900)}${q.options?.length ? "\nPhương án/ý: " + q.options.map(o => cut(o.text, 160)).join(" | ") : ""}${q.solution ? "\nLời giải: " + cut(q.solution, 700) : ""}`).join("\n\n");
+          const prompt = `Bạn là giáo viên ${f.subject} THPT Việt Nam, xếp mức độ nhận thức cho từng câu theo chương trình GDPT 2018 / cấu trúc đề thi tốt nghiệp THPT từ 2025:
+- NB (Nhận biết): nhớ, nhận ra định nghĩa, công thức, tính chất; áp dụng trực tiếp 1 bước.
+- TH (Thông hiểu): hiểu, giải thích, áp dụng công thức quen thuộc 1–2 bước, đọc đồ thị/bảng đơn giản.
+- VD (Vận dụng): kết hợp nhiều kiến thức, nhiều bước tính, bài toán thực tế quen thuộc.
+- VDC (Vận dụng cao): tình huống mới, lập luận/biến đổi phức tạp, cần sáng tạo.
+Với câu Đúng/Sai có nhiều ý, xếp theo ý khó nhất. Môn: ${f.subject} · ${f.grade}${f.lesson ? " · " + f.lesson : ""}.
+Trả về DUY NHẤT một mảng JSON, mỗi phần tử dạng {"no": số câu, "level": "NB|TH|VD|VDC", "why": "lí do ngắn ≤ 12 chữ"}.
+
+${items}`;
+          const out = await window.LHMAdmin.aiRaw([{ text: prompt }]);
+          let arr = []; try { const m = /\[[\s\S]*\]/.exec(out); arr = JSON.parse(m ? m[0] : out); } catch { throw Error("AI trả về sai định dạng, bấm lại."); }
+          for (const r of arr) { const s = d.querySelector(`select[data-no="${r.no}"]`), L = String(r.level || "").toUpperCase(); if (!s || !LVS.includes(L)) continue;
+            s.value = L; const w = s.parentElement.querySelector(".lvWhy"); if (w) w.textContent = "🤖 " + String(r.why || "").slice(0, 80); }
+          paint();
+        }
+        st.textContent = "✅ AI đã gợi ý xong. Thầy xem lại, chỉnh nếu cần rồi bấm Lưu.";
+      } catch (e) { st.textContent = "⚠️ " + e.message; }
+      btns.forEach(b => b.disabled = false);
+    }
+    d.querySelector("#lvAI").onclick = () => suggest(false);
+    d.querySelector("#lvKeep").onclick = () => suggest(true);
+    d.querySelector("#lvSave").onclick = async () => {
+      const edits = [];
+      for (const s of sels()) {
+        const q = byNo.get(s.dataset.no); if ((q.level || "") === s.value) continue;
+        const old = doc.text.slice(q.span[0], q.span[1]); let nw;
+        if (/%[ \t]*Mức:[ \t]*\S*/.test(old)) nw = s.value ? old.replace(/%[ \t]*Mức:[ \t]*\S*/, "% Mức: " + s.value) : old.replace(/\n?[ \t]*%[ \t]*Mức:[ \t]*\S*[ \t]*/, "");
+        else if (s.value) { const nl = old.indexOf("\n"); nw = nl < 0 ? old + "\n% Mức: " + s.value : old.slice(0, nl + 1) + "% Mức: " + s.value + "\n" + old.slice(nl + 1); }
+        else continue;
+        edits.push({ old, new: nw });
+      }
+      if (!edits.length) return;
+      const b = d.querySelector("#lvSave"); b.disabled = true; st.textContent = `💾 Đang lưu ${edits.length} câu lên GitHub…`;
+      try {
+        await loadAdminJs();
+        await window.LHMAdmin.saveMany(f.path, edits, `Gán mức độ ${edits.length} câu – ${f.path}`);
+        st.textContent = "✅ Đã lưu. Đang tải lại đề…"; toast("Đã lưu mức độ. Web cập nhật sau 1–2 phút (Ctrl+F5).");
+        S.docs?.delete?.(f.id); setTimeout(() => { d.close(); location.reload(); }, 900);
+      } catch (e) { st.textContent = "⚠️ " + e.message; b.disabled = false; }
+    };
+  }
   function examDialog(f, doc, assign) {
     const duel = assign === "duel";
     const d = document.createElement("dialog"); d.className = "examDlg";
