@@ -328,7 +328,7 @@
     if (t < ws[0][1]) return { before: true, w: ws[0][0], st: ws[0][1] };
     const nx = ws.find(x => x[1] > t); return nx ? { gap: true, w: nx[0], st: nx[1] } : { after: true, w: ws[ws.length - 1][0], st: ws[ws.length - 1][1] };
   }
-  const SHORT = c => (c.subject === "Vật lý" ? "Lí " : "Toán ") + c.grade.replace("Lớp ", "");
+  const SHORT = c => (c.subject === "Vật lý" ? "Lí " : c.subject === "Hóa học" ? "Hóa " : "Toán ") + c.grade.replace("Lớp ", "");
   async function initWeekBtn() {
     const b = document.getElementById("weekBtn"); if (!b) return;
     try { const T = await loadTuan(); const k = weekOf(T.cal);
