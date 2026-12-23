@@ -316,6 +316,10 @@
     const d = $("#unlockDlg"); $("#unlockCode").value = ""; $("#unlockMsg").textContent = ""; d.showModal(); $("#unlockCode").focus();
   }
   /* ================= nháp: bảng vẽ + ghi chú cho từng câu (lưu trên máy) ================= */
+  // Ảnh nét vẽ lưu trong IndexedDB (rất rộng); localStorage chỉ giữ ghi chú chữ + nền giấy (localStorage ~5MB nên ảnh dán vào là đầy)
+  const idb = (() => { let dbp = null; const open = () => dbp ||= new Promise((res, rej) => { try { const r = indexedDB.open("lhm-draft", 1); r.onupgradeneeded = () => r.result.createObjectStore("img"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } });
+    const run = (mode, f) => open().then(db => new Promise((res, rej) => { const t = db.transaction("img", mode), st = t.objectStore("img"), rq = f(st); t.oncomplete = () => res(rq?.result); t.onerror = t.onabort = () => rej(t.error); }));
+    return { get: k => run("readonly", st => st.get(k)).catch(() => null), set: (k, v) => run("readwrite", st => st.put(v, k)), del: k => run("readwrite", st => st.delete(k)).catch(() => {}) }; })();
   const draftKey = card => "lhm-draft-" + fnv(location.hash.split("?")[0].split("/").slice(0, 3).join("/")) + "-" + (card.dataset.key || card.dataset.no);
   // toàn màn hình thật (ẩn thanh địa chỉ trình duyệt) nếu máy hỗ trợ
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
@@ -422,6 +426,7 @@
     if (open) { open.remove(); card.querySelector(".draftBtn")?.classList.remove("on"); card.classList.remove("split"); document.body.classList.remove("splitOn"); unfocusDraft(card); return; }
     card.querySelector(".draftBtn")?.classList.add("on");
     const K = draftKey(card); let data = {}; try { data = JSON.parse(localStorage.getItem(K) || "{}"); } catch {}
+    let imgBox = null; idb.get(K).then(v => { if (typeof v === "string" && v) { data.img = v; if (imgBox) imgBox(v); } });
     const box = document.createElement("div"); box.className = "draft";
     box.innerHTML = `<div class="dTabs"><button type="button" class="on" data-t="ve">🖊<span class="dl"> Bảng vẽ</span></button><button type="button" data-t="note">📝<span class="dl"> Ghi chú</span></button>
         <span class="dTools"><i data-c="#1b2a3a" class="on" style="--c:#1b2a3a"></i><i data-c="#1f63b0" style="--c:#1f63b0"></i><i data-c="#c0392b" style="--c:#c0392b"></i><i data-c="#1f9a63" style="--c:#1f9a63"></i><i data-c="hl" class="hlPen" style="--c:#ffe45c" title="Bút tô sáng (dạ quang)"></i>
@@ -448,7 +453,15 @@
     let ZV = { s: 1, x: 0, y: 0 }; box._zv = () => ZV;
     ta.value = data.note || "";
     let inited = false, color = "#1b2a3a", width = 3.5, erase = false, drawing = false, last = null, undo = [], saveT = null;
-    const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { data.img = inited ? cv.toDataURL("image/png") : (data.img || ""); data.note = ta.value; data.w = cv.width; if (!data.img && !data.note && !data.bg) localStorage.removeItem(K); else localStorage.setItem(K, JSON.stringify(data)); } catch { toast("Bộ nhớ máy đầy, không lưu được nháp."); } }, 400); };
+    const save = () => { clearTimeout(saveT); saveT = setTimeout(async () => {
+      const img = inited ? cv.toDataURL("image/png") : (data.img || ""); data.img = img; data.note = ta.value; data.w = cv.width;
+      const small = { note: data.note, bg: data.bg, w: data.w, grid: data.grid, idb: 1 };
+      try {
+        if (!img && !data.note && !data.bg) { localStorage.removeItem(K); idb.del(K); return; }
+        try { await idb.set(K, img); } catch { // không dùng được IndexedDB: quay về localStorage như cũ
+          localStorage.setItem(K, JSON.stringify(data)); return; }
+        try { localStorage.setItem(K, JSON.stringify(small)); } catch { localStorage.removeItem(K); localStorage.setItem(K, JSON.stringify(small)); }
+      } catch { toast("Bộ nhớ máy đầy, không lưu được nháp."); } }, 400); };
     // khớp kích thước điểm ảnh của canvas với kích thước hiển thị (nếu lệch thì nét vẽ không theo con trỏ)
     const fit = () => {
       const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
@@ -459,7 +472,7 @@
       cv.width = W; cv.height = H; ctx2.setTransform(dpr, 0, 0, dpr, 0, 0); ctx2.lineCap = ctx2.lineJoin = "round";
       if (keep) { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.drawImage(keep, 0, 0); ctx2.restore(); }
       else if (!inited && data.img) { const im = new Image(); im.onload = () => { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.globalCompositeOperation = "destination-over"; ctx2.drawImage(im, 0, 0); ctx2.restore(); }; im.src = data.img; }
-      inited = true;
+      inited = true; imgBox = v => { const im = new Image(); im.onload = () => { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.globalCompositeOperation = "destination-over"; ctx2.drawImage(im, 0, 0); ctx2.restore(); }; im.src = v; };
     };
     requestAnimationFrame(fit); box._fit = fit;
     if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
@@ -2562,7 +2575,7 @@ ${items}`;
       if (k === "del") {
         if (pg.list.length < 2) { toast("Sổ phải còn ít nhất 1 trang."); return; }
         if (!confirm("Xóa trang « " + cur().name + " »? Không khôi phục được.")) return;
-        const id = pg.cur; try { localStorage.removeItem(draftKey({ dataset: { key: "note-" + id } })); } catch {}
+        const id = pg.cur; try { const kk = draftKey({ dataset: { key: "note-" + id } }); localStorage.removeItem(kk); idb.del(kk); } catch {}
         pg.list = pg.list.filter(x => x.id !== id); pg.cur = pg.list[0].id; save(); open();
       }
       if (k === "png") {
