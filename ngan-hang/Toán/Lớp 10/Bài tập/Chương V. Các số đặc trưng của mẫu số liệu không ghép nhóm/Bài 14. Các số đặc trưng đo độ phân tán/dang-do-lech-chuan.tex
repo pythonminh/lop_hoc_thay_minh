@@ -1,0 +1,386 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+% Bài:  Các số đặc trưng đo độ phân tán · Độ lệch chuẩn
+% Số câu: 21
+% Nguồn: bộ bài tập thống kê của thầy Minh; đã tính lại toàn bộ đáp án và bổ sung lời giải
+
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%%----------Câu 1----------%%
+\begin{ex}
+Cho mẫu số liệu như sau: ${18; 15; 19; 16; 18; 14; 18; 19; 16; 15; 19}$. Tính độ lệch chuẩn của mẫu số liệu đã cho.
+\choice
+{$3{,}09$}
+{\True $1{,}76$}
+{$18$}
+{$17$}
+\loigiai{
+Số trung bình: \[\overline{x}=\dfrac{18+15+19+16+18+14+18+19+16+15+19}{11}=\dfrac{187}{11}\approx 17{,}00.\]
+
+Phương sai: \[s^2=\dfrac{18^2+15^2+19^2+16^2+18^2+14^2+18^2+19^2+16^2+15^2+19^2}{11}-\overline{x}^2=\dfrac{3213}{11}-\left(\dfrac{187}{11}\right)^2\approx 3{,}09.\]
+
+Độ lệch chuẩn: \[s=\sqrt{s^2}\approx 1{,}76.\]
+}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+Cho mẫu số liệu như sau: ${10; 18; 14; 11; 10; 14; 14; 7; 11; 6}$. Tính độ lệch chuẩn của mẫu số liệu đã cho.
+\choice
+{\True $3{,}41$}
+{$11{,}65$}
+{$11{,}5$}
+{$11$}
+\loigiai{
+Số trung bình: \[\overline{x}=\dfrac{10+18+14+11+10+14+14+7+11+6}{10}=\dfrac{115}{10}\approx 11{,}50.\]
+
+Phương sai: \[s^2=\dfrac{10^2+18^2+14^2+11^2+10^2+14^2+14^2+7^2+11^2+6^2}{10}-\overline{x}^2=\dfrac{1439}{10}-\left(\dfrac{115}{10}\right)^2\approx 11{,}65.\]
+
+Độ lệch chuẩn: \[s=\sqrt{s^2}\approx 3{,}41.\]
+}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}
+Cho mẫu số liệu như sau: ${12; 25; 20; 16; 13; 26; 12; 24; 16; 16; 26; 9}$. Tính độ lệch chuẩn của mẫu số liệu đã cho.
+\choice
+{$16$}
+{\True $5{,}82$}
+{$33{,}91$}
+{$17{,}92$}
+\loigiai{
+Số trung bình: \[\overline{x}=\dfrac{12+25+20+16+13+26+12+24+16+16+26+9}{12}=\dfrac{215}{12}\approx 17{,}92.\]
+
+Phương sai: \[s^2=\dfrac{12^2+25^2+20^2+16^2+13^2+26^2+12^2+24^2+16^2+16^2+26^2+9^2}{12}-\overline{x}^2=\dfrac{4259}{12}-\left(\dfrac{215}{12}\right)^2\approx 33{,}91.\]
+
+Độ lệch chuẩn: \[s=\sqrt{s^2}\approx 5{,}82.\]
+}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}
+Cho mẫu số liệu như sau: ${23; 31; 27; 24; 23; 27; 27; 20; 24; 19}$. Tính độ lệch chuẩn của mẫu số liệu đã cho.
+\choice
+{$11{,}65$}
+{\True $3{,}41$}
+{$24{,}5$}
+{$24$}
+\loigiai{
+Số trung bình: \[\overline{x}=\dfrac{23+31+27+24+23+27+27+20+24+19}{10}=\dfrac{245}{10}\approx 24{,}50.\]
+
+Phương sai: \[s^2=\dfrac{23^2+31^2+27^2+24^2+23^2+27^2+27^2+20^2+24^2+19^2}{10}-\overline{x}^2=\dfrac{6119}{10}-\left(\dfrac{245}{10}\right)^2\approx 11{,}65.\]
+
+Độ lệch chuẩn: \[s=\sqrt{s^2}\approx 3{,}41.\]
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%%----------Câu 5----------%%
+\begin{ex}
+Trong lĩnh vực y tế, bạn Lam thu thập được dãy số liệu về huyết áp tâm thu (mmHg) của bệnh nhân như sau: ${123; \,  127; \,  167; \,  114; \,  112; \,  122; \,  110; \,  114; \,  115; \,  127}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{15,8}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${110; \,  112; \,  114; \,  114; \,  115; \,  122; \,  123; \,  127; \,  127; \,  167}$.
+
+Dãy có $n=10$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=15{,}8$.
+}
+\end{ex}
+
+%%----------Câu 6----------%%
+\begin{ex}
+Trong lĩnh vực khoa học, bạn Phúc thu thập được dãy số liệu về thời gian phản ứng (ms) trong một thí nghiệm như sau: ${221; \,  253; \,  205; \,  319; \,  307; \,  236; \,  209; \,  244; \,  195; \,  246}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{39,3}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${195; \,  205; \,  209; \,  221; \,  236; \,  244; \,  246; \,  253; \,  307; \,  319}$.
+
+Dãy có $n=10$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=39{,}3$.
+}
+\end{ex}
+
+%%----------Câu 7----------%%
+\begin{ex}
+Trong lĩnh vực vận tải, bạn Lam thu thập được dãy số liệu về thời gian di chuyển (phút) của một tuyến xe như sau: ${44; \,  27; \,  83; \,  32; \,  69; \,  69; \,  47; \,  34; \,  63; \,  26}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{19,3}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${26; \,  27; \,  32; \,  34; \,  44; \,  47; \,  63; \,  69; \,  69; \,  83}$.
+
+Dãy có $n=10$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=19{,}3$.
+}
+\end{ex}
+
+%%----------Câu 8----------%%
+\begin{ex}
+Trong lĩnh vực giáo dục, bạn Vinh thu thập được dãy số liệu về điểm kiểm tra (thang 10) của một nhóm học sinh như sau: ${4; \,  8; \,  8; \,  8; \,  8; \,  10; \,  9; \,  6}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{1,7}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${4; \,  6; \,  8; \,  8; \,  8; \,  8; \,  9; \,  10}$.
+
+Dãy có $n=8$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=1{,}7$.
+}
+\end{ex}
+
+%%----------Câu 9----------%%
+\begin{ex}
+Trong lĩnh vực y tế, bạn Nam thu thập được dãy số liệu về huyết áp tâm thu (mmHg) của bệnh nhân như sau: ${146; \,  107; \,  130; \,  153; \,  118; \,  142; \,  143}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{15,4}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${107; \,  118; \,  130; \,  142; \,  143; \,  146; \,  153}$.
+
+Dãy có $n=7$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=15{,}4$.
+}
+\end{ex}
+
+%%----------Câu 10----------%%
+\begin{ex}
+Trong lĩnh vực khoa học, bạn Hải thu thập được dãy số liệu về thời gian phản ứng (ms) trong một thí nghiệm như sau: ${294; \,  196; \,  232; \,  316; \,  248; \,  307; \,  316}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{44,0}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${196; \,  232; \,  248; \,  294; \,  307; \,  316; \,  316}$.
+
+Dãy có $n=7$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=44{,}0$.
+}
+\end{ex}
+
+%%----------Câu 11----------%%
+\begin{ex}
+Trong lĩnh vực y tế, bạn Tuấn thu thập được dãy số liệu về huyết áp tâm thu (mmHg) của bệnh nhân như sau: ${153; \,  96; \,  135; \,  126; \,  126; \,  108; \,  139}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{17,7}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${96; \,  108; \,  126; \,  126; \,  135; \,  139; \,  153}$.
+
+Dãy có $n=7$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=17{,}7$.
+}
+\end{ex}
+
+%%----------Câu 12----------%%
+\begin{ex}
+Trong lĩnh vực khoa học, bạn An thu thập được dãy số liệu về thời gian phản ứng (ms) trong một thí nghiệm như sau: ${308; \,  222; \,  186; \,  291; \,  320; \,  315; \,  218; \,  245}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{48,4}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${186; \,  218; \,  222; \,  245; \,  291; \,  308; \,  315; \,  320}$.
+
+Dãy có $n=8$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=48{,}4$.
+}
+\end{ex}
+
+%%----------Câu 13----------%%
+\begin{ex}
+Cho mẫu số liệu: ${6; 7; 5; 7; 7; 4; 5; 5; 5; 7; 6}$. Tính độ lệch chuẩn của mẫu số liệu (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{1,0}
+\loigiai{
+Số trung bình là:
+
+ $\overline{x}=\dfrac{6+7+5+7+7+4+5+5+5+7+6}{11}=5{,}8$.
+
+Phương sai của mẫu số liệu là:
+
+ $S^2=\frac{1}{11}(6^2+7^2+5^2+7^2+7^2+4^2+5^2+5^2+5^2+7^2+6^2)-5{,}8^2=1{,}1$.
+
+Độ lệch chuẩn của mẫu số liệu là:
+
+ $S=\sqrt{1{,}1}=1{,}0$.
+}
+\end{ex}
+
+%%----------Câu 14----------%%
+\begin{ex}
+Cho mẫu số liệu: ${16; 24; 20; 17; 16; 28; 20; 20; 13}$. Tính độ lệch chuẩn của mẫu số liệu (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{4,3}
+\loigiai{
+Số trung bình là:
+
+ $\overline{x}=\dfrac{16+24+20+17+16+28+20+20+13}{9}=19{,}3$.
+
+Phương sai của mẫu số liệu là:
+
+ $S^2=\frac{1}{9}(16^2+24^2+20^2+17^2+16^2+28^2+20^2+20^2+13^2)-19{,}3^2=18{,}4$.
+
+Độ lệch chuẩn của mẫu số liệu là:
+
+ $S=\sqrt{18{,}4}=4{,}3$.
+}
+\end{ex}
+
+%%----------Câu 15----------%%
+\begin{ex}
+Cho mẫu số liệu: ${24; 37; 32; 28; 25; 38; 24; 43; 36; 40; 28; 28; 41}$. Tính độ lệch chuẩn của mẫu số liệu (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{6,6}
+\loigiai{
+Số trung bình là:
+
+ $\overline{x}=\dfrac{24+37+32+28+25+38+24+43+36+40+28+28+41}{13}=32{,}6$.
+
+Phương sai của mẫu số liệu là:
+
+ $S^2=\frac{1}{13}(24^2+37^2+32^2+28^2+25^2+38^2+24^2+43^2+36^2+40^2+28^2+28^2+41^2)-32{,}6^2=43{,}3$.
+
+Độ lệch chuẩn của mẫu số liệu là:
+
+ $S=\sqrt{43{,}3}=6{,}6$.
+}
+\end{ex}
+
+%%----------Câu 16----------%%
+\begin{ex}
+Cho mẫu số liệu: ${23; 36; 45; 31; 27; 24; 45; 37; 23; 42; 35; 39}$. Tính độ lệch chuẩn của mẫu số liệu (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{7,9}
+\loigiai{
+Số trung bình là:
+
+ $\overline{x}=\dfrac{23+36+45+31+27+24+45+37+23+42+35+39}{12}=33{,}9$.
+
+Phương sai của mẫu số liệu là:
+
+ $S^2=\frac{1}{12}(23^2+36^2+45^2+31^2+27^2+24^2+45^2+37^2+23^2+42^2+35^2+39^2)-33{,}9^2=62{,}1$.
+
+Độ lệch chuẩn của mẫu số liệu là:
+
+ $S=\sqrt{62{,}1}=7{,}9$.
+}
+\end{ex}
+
+%%----------Câu 17----------%%
+\begin{ex}
+Cho mẫu số liệu: ${13; 26; 21; 17; 14; 27; 13; 25}$. Tính độ lệch chuẩn của mẫu số liệu (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{5,6}
+\loigiai{
+Số trung bình là:
+
+ $\overline{x}=\dfrac{13+26+21+17+14+27+13+25}{8}=19{,}5$.
+
+Phương sai của mẫu số liệu là:
+
+ $S^2=\frac{1}{8}(13^2+26^2+21^2+17^2+14^2+27^2+13^2+25^2)-19{,}5^2=31{,}5$.
+
+Độ lệch chuẩn của mẫu số liệu là:
+
+ $S=\sqrt{31{,}5}=5{,}6$.
+}
+\end{ex}
+
+%%----------Câu 18----------%%
+\begin{ex}
+Cho mẫu số liệu: ${10; 7; 16; 14; 11; 16; 8; 10; 13; 6; 10}$. Tính độ lệch chuẩn của mẫu số liệu (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{3,2}
+\loigiai{
+Số trung bình là:
+
+ $\overline{x}=\dfrac{10+7+16+14+11+16+8+10+13+6+10}{11}=11{,}0$.
+
+Phương sai của mẫu số liệu là:
+
+ $S^2=\frac{1}{11}(10^2+7^2+16^2+14^2+11^2+16^2+8^2+10^2+13^2+6^2+10^2)-11{,}0^2=10{,}5$.
+
+Độ lệch chuẩn của mẫu số liệu là:
+
+ $S=\sqrt{10{,}5}=3{,}2$.
+}
+\end{ex}
+
+%%----------Câu 19----------%%
+\begin{ex}
+Cho mẫu số liệu: ${10; 18; 14; 11; 10; 22; 14; 14; 7}$. Tính độ lệch chuẩn của mẫu số liệu (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{4,3}
+\loigiai{
+Số trung bình là:
+
+ $\overline{x}=\dfrac{10+18+14+11+10+22+14+14+7}{9}=13{,}3$.
+
+Phương sai của mẫu số liệu là:
+
+ $S^2=\frac{1}{9}(10^2+18^2+14^2+11^2+10^2+22^2+14^2+14^2+7^2)-13{,}3^2=18{,}4$.
+
+Độ lệch chuẩn của mẫu số liệu là:
+
+ $S=\sqrt{18{,}4}=4{,}3$.
+}
+\end{ex}
+
+%%----------Câu 20----------%%
+\begin{ex}
+Cho mẫu số liệu: ${22; 30; 26; 23; 22; 34; 26; 26; 19}$. Tính độ lệch chuẩn của mẫu số liệu (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{4,3}
+\loigiai{
+Số trung bình là:
+
+ $\overline{x}=\dfrac{22+30+26+23+22+34+26+26+19}{9}=25{,}3$.
+
+Phương sai của mẫu số liệu là:
+
+ $S^2=\frac{1}{9}(22^2+30^2+26^2+23^2+22^2+34^2+26^2+26^2+19^2)-25{,}3^2=18{,}4$.
+
+Độ lệch chuẩn của mẫu số liệu là:
+
+ $S=\sqrt{18{,}4}=4{,}3$.
+}
+\end{ex}
+
+%%----------Câu 21----------%%
+\begin{ex}
+Cho mẫu số liệu: ${25; 38; 33; 29; 26; 39; 25; 44; 37; 41; 29; 29}$. Tính độ lệch chuẩn của mẫu số liệu (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{6,4}
+\loigiai{
+Số trung bình là:
+
+ $\overline{x}=\dfrac{25+38+33+29+26+39+25+44+37+41+29+29}{12}=32{,}9$.
+
+Phương sai của mẫu số liệu là:
+
+ $S^2=\frac{1}{12}(25^2+38^2+33^2+29^2+26^2+39^2+25^2+44^2+37^2+41^2+29^2+29^2)-32{,}9^2=40{,}6$.
+
+Độ lệch chuẩn của mẫu số liệu là:
+
+ $S=\sqrt{40{,}6}=6{,}4$.
+}
+\end{ex}

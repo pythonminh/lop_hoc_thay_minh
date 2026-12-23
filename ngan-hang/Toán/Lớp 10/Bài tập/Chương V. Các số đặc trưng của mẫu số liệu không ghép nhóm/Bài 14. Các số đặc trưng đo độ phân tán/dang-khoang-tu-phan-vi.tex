@@ -1,0 +1,606 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+% Bài:  Các số đặc trưng đo độ phân tán · Khoảng tứ phân vị
+% Số câu: 27
+% Nguồn: bộ bài tập thống kê của thầy Minh; đã tính lại toàn bộ đáp án và bổ sung lời giải
+
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%%----------Câu 1----------%%
+\begin{ex}
+Trong lĩnh vực công nghệ, bạn Tuấn thu thập được dãy số liệu về tốc độ tải dữ liệu (Mbps) tại một điểm đo như sau: ${24, 115, 42, 158, 81, 106, 108}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{73}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${24, 42, 81, 106, 108, 115, 158}$.
+
+Dãy có $n=7$ giá trị.
+
+Nửa dưới: $(24, 42, 81)$ nên $Q_1=42$.
+
+Nửa trên: $(108, 115, 158)$ nên $Q_3=115$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=115-42=73$ (Mbps).
+}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+Trong lĩnh vực giáo dục, bạn Lam thu thập được dãy số liệu về điểm kiểm tra (thang 10) của một nhóm học sinh như sau: ${4, 7, 6, 5, 6, 7, 8, 4, 9}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{3}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${4, 4, 5, 6, 6, 7, 7, 8, 9}$.
+
+Dãy có $n=9$ giá trị.
+
+Nửa dưới: $(4, 4, 5, 6)$ nên $Q_1=4{,}5$.
+
+Nửa trên: $(7, 7, 8, 9)$ nên $Q_3=7{,}5$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=7{,}5-4{,}5=3$ (điểm).
+}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}
+Trong lĩnh vực y tế, bạn Tuấn thu thập được dãy số liệu về huyết áp tâm thu (mmHg) của bệnh nhân như sau: ${162, 125, 161, 104, 143, 104, 134, 121, 163}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{49}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${104, 104, 121, 125, 134, 143, 161, 162, 163}$.
+
+Dãy có $n=9$ giá trị.
+
+Nửa dưới: $(104, 104, 121, 125)$ nên $Q_1=112{,}5$.
+
+Nửa trên: $(143, 161, 162, 163)$ nên $Q_3=161{,}5$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=161{,}5-112{,}5=49$ (mmHg).
+}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}
+Trong lĩnh vực sinh học, bạn Lam thu thập được dãy số liệu về chiều cao cây non (cm) trong thí nghiệm sinh học như sau: ${32, 22, 11, 43, 33, 42, 36}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{20}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${11, 22, 32, 33, 36, 42, 43}$.
+
+Dãy có $n=7$ giá trị.
+
+Nửa dưới: $(11, 22, 32)$ nên $Q_1=22$.
+
+Nửa trên: $(36, 42, 43)$ nên $Q_3=42$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=42-22=20$ (cm).
+}
+\end{ex}
+
+%%----------Câu 5----------%%
+\begin{ex}
+Trong lĩnh vực vận tải, bạn Vinh thu thập được dãy số liệu về thời gian di chuyển (phút) của một tuyến xe như sau: ${77, 94, 31, 38, 72, 99, 91}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{56}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${31, 38, 72, 77, 91, 94, 99}$.
+
+Dãy có $n=7$ giá trị.
+
+Nửa dưới: $(31, 38, 72)$ nên $Q_1=38$.
+
+Nửa trên: $(91, 94, 99)$ nên $Q_3=94$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=94-38=56$ (phút).
+}
+\end{ex}
+
+%%----------Câu 6----------%%
+\begin{ex}
+Trong lĩnh vực giáo dục, bạn Hùng thu thập được dãy số liệu về điểm kiểm tra (thang 10) của một nhóm học sinh như sau: ${10, 6, 10, 8, 8, 9, 5, 8, 7}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{3}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${5, 6, 7, 8, 8, 8, 9, 10, 10}$.
+
+Dãy có $n=9$ giá trị.
+
+Nửa dưới: $(5, 6, 7, 8)$ nên $Q_1=6{,}5$.
+
+Nửa trên: $(8, 9, 10, 10)$ nên $Q_3=9{,}5$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=9{,}5-6{,}5=3$ (điểm).
+}
+\end{ex}
+
+%%----------Câu 7----------%%
+\begin{ex}
+Trong lĩnh vực khoa học, bạn Quân thu thập được dãy số liệu về thời gian phản ứng (ms) trong một thí nghiệm như sau: ${262, 282, 225, 251, 198, 258, 210, 187}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{56}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${187, 198, 210, 225, 251, 258, 262, 282}$.
+
+Dãy có $n=8$ giá trị.
+
+Nửa dưới: $(187, 198, 210, 225)$ nên $Q_1=204{,}0$.
+
+Nửa trên: $(251, 258, 262, 282)$ nên $Q_3=260{,}0$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=260{,}0-204{,}0=56$ (ms).
+}
+\end{ex}
+
+%%----------Câu 8----------%%
+\begin{ex}
+Trong lĩnh vực khoa học, bạn Vinh thu thập được dãy số liệu về thời gian phản ứng (ms) trong một thí nghiệm như sau: ${241, 280, 208, 203, 199, 281, 269, 186}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{73,5}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${186, 199, 203, 208, 241, 269, 280, 281}$.
+
+Dãy có $n=8$ giá trị.
+
+Nửa dưới: $(186, 199, 203, 208)$ nên $Q_1=201{,}0$.
+
+Nửa trên: $(241, 269, 280, 281)$ nên $Q_3=274{,}5$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=274{,}5-201{,}0=73{,}5$ (ms).
+}
+\end{ex}
+
+%%----------Câu 9----------%%
+\begin{ex}
+Trong lĩnh vực công nghệ, bạn Tuấn thu thập được dãy số liệu về tốc độ tải dữ liệu (Mbps) tại một điểm đo như sau: ${77, 150, 142, 37, 95, 35, 162, 59, 117, 169}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{91}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${35, 37, 59, 77, 95, 117, 142, 150, 162, 169}$.
+
+Dãy có $n=10$ giá trị.
+
+Nửa dưới: $(35, 37, 59, 77, 95)$ nên $Q_1=59$.
+
+Nửa trên: $(117, 142, 150, 162, 169)$ nên $Q_3=150$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=150-59=91$ (Mbps).
+}
+\end{ex}
+
+%%----------Câu 10----------%%
+\begin{ex}
+Trong lĩnh vực nông nghiệp, bạn Phúc thu thập được dãy số liệu về năng suất lúa (tạ/ha) đo trên các thửa ruộng như sau: ${80, 64, 70, 41, 75, 71, 63, 58, 39, 48}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{23}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${39, 41, 48, 58, 63, 64, 70, 71, 75, 80}$.
+
+Dãy có $n=10$ giá trị.
+
+Nửa dưới: $(39, 41, 48, 58, 63)$ nên $Q_1=48$.
+
+Nửa trên: $(64, 70, 71, 75, 80)$ nên $Q_3=71$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=71-48=23$ (tạ/ha).
+}
+\end{ex}
+
+%%----------Câu 11----------%%
+\begin{ex}
+Cho mẫu số liệu ${13; 26; 21; 17; 14; 27; 13; 32}$. Tính khoảng tứ phân vị của mẫu số liệu (các kết quả làm tròn đến hàng phần mười):
+\shortans[4]{13,0}
+\loigiai{
+Sắp xếp dãy số liệu ta được: ${13, 13, 14, 17, 21, 26, 27, 32}$.
+
+Tứ phân vị thứ nhất là $Q_1=13{,}5$.
+
+Tứ phân vị thứ ba là $Q_3=26{,}5$.
+
+Khoảng tứ phân vị của mẫu số liệu là: $\Delta_Q=26{,}5-13{,}5=13{,}0$.
+}
+\end{ex}
+
+%%----------Câu 12----------%%
+\begin{ex}
+Cho mẫu số liệu ${ 9; 22; 17; 13; 10; 9; 21; 13}$. Tính khoảng tứ phân vị của mẫu số liệu (các kết quả làm tròn đến hàng phần mười):
+\shortans[4]{9,5}
+\loigiai{
+Sắp xếp dãy số liệu ta được: ${9, 9, 10, 13, 13, 17, 21, 22}$.
+
+Tứ phân vị thứ nhất là $Q_1=9{,}5$.
+
+Tứ phân vị thứ ba là $Q_3=19{,}0$.
+
+Khoảng tứ phân vị của mẫu số liệu là: $\Delta_Q=19{,}0-9{,}5=9{,}5$.
+}
+\end{ex}
+
+%%----------Câu 13----------%%
+\begin{ex}
+Cho mẫu số liệu ${ 7; 15; 11; 8; 7; 19; 11}$. Tính khoảng tứ phân vị của mẫu số liệu (các kết quả làm tròn đến hàng phần mười):
+\shortans[4]{8,0}
+\loigiai{
+Sắp xếp dãy số liệu ta được: ${7, 7, 8, 11, 11, 15, 19}$.
+
+Tứ phân vị thứ nhất là $Q_1=7{,}0$.
+
+Tứ phân vị thứ ba là $Q_3=15{,}0$.
+
+Khoảng tứ phân vị của mẫu số liệu là: $\Delta_Q=15{,}0-7{,}0=8{,}0$.
+}
+\end{ex}
+
+%%----------Câu 14----------%%
+\begin{ex}
+Cho mẫu số liệu ${ 8; 5; 12; 9; 6; 8; 11; 4; 8; 12}$. Tính khoảng tứ phân vị của mẫu số liệu (các kết quả làm tròn đến hàng phần mười):
+\shortans[4]{5,0}
+\loigiai{
+Sắp xếp dãy số liệu ta được: ${4, 5, 6, 8, 8, 8, 9, 11, 12, 12}$.
+
+Tứ phân vị thứ nhất là $Q_1=6{,}0$.
+
+Tứ phân vị thứ ba là $Q_3=11{,}0$.
+
+Khoảng tứ phân vị của mẫu số liệu là: $\Delta_Q=11{,}0-6{,}0=5{,}0$.
+}
+\end{ex}
+
+%%----------Câu 15----------%%
+\begin{ex}
+Cho mẫu số liệu ${ 7; 4; 8; 5; 7; 10; 3; 7}$. Tính khoảng tứ phân vị của mẫu số liệu (các kết quả làm tròn đến hàng phần mười):
+\shortans[4]{3,0}
+\loigiai{
+Sắp xếp dãy số liệu ta được: ${3, 4, 5, 7, 7, 7, 8, 10}$.
+
+Tứ phân vị thứ nhất là $Q_1=4{,}5$.
+
+Tứ phân vị thứ ba là $Q_3=7{,}5$.
+
+Khoảng tứ phân vị của mẫu số liệu là: $\Delta_Q=7{,}5-4{,}5=3{,}0$.
+}
+\end{ex}
+
+%%----------Câu 16----------%%
+\begin{ex}
+Cho mẫu số liệu ${18; 15; 19; 16; 18; 14; 18; 19; 16; 15; 19; 19}$. Tính khoảng tứ phân vị của mẫu số liệu (các kết quả làm tròn đến hàng phần mười):
+\shortans[4]{3,5}
+\loigiai{
+Sắp xếp dãy số liệu ta được: ${14, 15, 15, 16, 16, 18, 18, 18, 19, 19, 19, 19}$.
+
+Tứ phân vị thứ nhất là $Q_1=15{,}5$.
+
+Tứ phân vị thứ ba là $Q_3=19{,}0$.
+
+Khoảng tứ phân vị của mẫu số liệu là: $\Delta_Q=19{,}0-15{,}5=3{,}5$.
+}
+\end{ex}
+
+%%----------Câu 17----------%%
+\begin{ex}
+Cho mẫu số liệu ${ 7; 20; 15; 11; 8; 21; 7; 19; 23; 11}$. Tính khoảng tứ phân vị của mẫu số liệu (các kết quả làm tròn đến hàng phần mười):
+\shortans[4]{12,0}
+\loigiai{
+Sắp xếp dãy số liệu ta được: ${7, 7, 8, 11, 11, 15, 19, 20, 21, 23}$.
+
+Tứ phân vị thứ nhất là $Q_1=8{,}0$.
+
+Tứ phân vị thứ ba là $Q_3=20{,}0$.
+
+Khoảng tứ phân vị của mẫu số liệu là: $\Delta_Q=20{,}0-8{,}0=12{,}0$.
+}
+\end{ex}
+
+%%----------Câu 18----------%%
+\begin{ex}
+Cho mẫu số liệu ${23; 36; 45; 31; 27; 24; 45; 37; 23; 42; 35; 39; 27}$. Tính khoảng tứ phân vị của mẫu số liệu (các kết quả làm tròn đến hàng phần mười):
+\shortans[4]{15,0}
+\loigiai{
+Sắp xếp dãy số liệu ta được: ${23, 23, 24, 27, 27, 31, 35, 36, 37, 39, 42, 45, 45}$.
+
+Tứ phân vị thứ nhất là $Q_1=25{,}5$.
+
+Tứ phân vị thứ ba là $Q_3=40{,}5$.
+
+Khoảng tứ phân vị của mẫu số liệu là: $\Delta_Q=40{,}5-25{,}5=15{,}0$.
+}
+\end{ex}
+
+%%----------Câu 19----------%%
+\begin{ex}
+Cho mẫu số liệu ${12; 9; 10; 12; 8; 13; 10; 10; 12; 7; 8; 12; 8}$. Tính khoảng tứ phân vị của mẫu số liệu (các kết quả làm tròn đến hàng phần mười):
+\shortans[4]{4,0}
+\loigiai{
+Sắp xếp dãy số liệu ta được: ${7, 8, 8, 8, 9, 10, 10, 10, 12, 12, 12, 12, 13}$.
+
+Tứ phân vị thứ nhất là $Q_1=8{,}0$.
+
+Tứ phân vị thứ ba là $Q_3=12{,}0$.
+
+Khoảng tứ phân vị của mẫu số liệu là: $\Delta_Q=12{,}0-8{,}0=4{,}0$.
+}
+\end{ex}
+
+%%----------Câu 20----------%%
+\begin{ex}
+Cho mẫu số liệu ${ 7; 4; 13; 15; 11; 8; 13; 5; 7}$. Tính khoảng tứ phân vị của mẫu số liệu (các kết quả làm tròn đến hàng phần mười):
+\shortans[4]{7,0}
+\loigiai{
+Sắp xếp dãy số liệu ta được: ${4, 5, 7, 7, 8, 11, 13, 13, 15}$.
+
+Tứ phân vị thứ nhất là $Q_1=6{,}0$.
+
+Tứ phân vị thứ ba là $Q_3=13{,}0$.
+
+Khoảng tứ phân vị của mẫu số liệu là: $\Delta_Q=13{,}0-6{,}0=7{,}0$.
+}
+\end{ex}
+
+%%----------Câu 21----------%%
+\begin{ex}
+Trong lĩnh vực y tế, bạn Vinh thu thập được bảng số liệu về huyết áp tâm thu của bệnh nhân (đơn vị: mmHg) như sau:
+\begin{center}
+
+    \centering
+    \setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+    \begin{tabular}{|c|c|c|c|c|c|c|}
+        \hline
+        Huyết áp & $108$ & $113$ & $118$ & $123$ & $128$ & $138$ \\
+        \hline
+        Tần số & $10$ & $6$ & $8$ & $5$ & $10$ & $3$ \\
+        \hline
+    \end{tabular}
+    
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{15}
+\loigiai{
+Tổng tần số $N=10+6+8+5+10+3=42$.
+
+Tần số tích lũy ứng với các giá trị $108; 113; 118; 123; 128; 138$ lần lượt là $10; 16; 24; 29; 39; 42$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $21$ ($m=21$ giá trị, lẻ) nên $Q_1$ (trung vị của nửa dưới) là giá trị thứ $11$, bằng $113$.
+
+Nhóm gồm các giá trị thứ $22$ đến thứ $42$ ($m=21$ giá trị, lẻ) nên $Q_3$ (trung vị của nửa trên) là giá trị thứ $32$, bằng $128$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=128-113=15.\]
+}
+\end{ex}
+
+%%----------Câu 22----------%%
+\begin{ex}
+Trong lĩnh vực y tế, bạn Hải thu thập được bảng số liệu về huyết áp tâm thu của bệnh nhân (đơn vị: mmHg) như sau:
+\begin{center}
+
+    \centering
+    \setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        Huyết áp & $121$ & $126$ & $136$ & $146$ & $156$ \\
+        \hline
+        Tần số & $6$ & $5$ & $3$ & $3$ & $6$ \\
+        \hline
+    \end{tabular}
+    
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{35}
+\loigiai{
+Tổng tần số $N=6+5+3+3+6=23$.
+
+Tần số tích lũy ứng với các giá trị $121; 126; 136; 146; 156$ lần lượt là $6; 11; 14; 17; 23$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $11$ ($m=11$ giá trị, lẻ) nên $Q_1$ (trung vị của nửa dưới) là giá trị thứ $6$, bằng $121$.
+
+Nhóm gồm các giá trị thứ $13$ đến thứ $23$ ($m=11$ giá trị, lẻ) nên $Q_3$ (trung vị của nửa trên) là giá trị thứ $18$, bằng $156$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=156-121=35.\]
+}
+\end{ex}
+
+%%----------Câu 23----------%%
+\begin{ex}
+Trong lĩnh vực khoa học, bạn Minh thu thập được bảng số liệu về thời gian phản ứng trong thí nghiệm (đơn vị: ms) như sau:
+\begin{center}
+
+    \centering
+    \setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        Thời gian & $201$ & $216$ & $226$ & $236$ & $241$ & $251$ & $256$ \\
+        \hline
+        Tần số & $3$ & $9$ & $9$ & $4$ & $3$ & $5$ & $5$ \\
+        \hline
+    \end{tabular}
+    
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{35}
+\loigiai{
+Tổng tần số $N=3+9+9+4+3+5+5=38$.
+
+Tần số tích lũy ứng với các giá trị $201; 216; 226; 236; 241; 251; 256$ lần lượt là $3; 12; 21; 25; 28; 33; 38$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $19$ ($m=19$ giá trị, lẻ) nên $Q_1$ (trung vị của nửa dưới) là giá trị thứ $10$, bằng $216$.
+
+Nhóm gồm các giá trị thứ $20$ đến thứ $38$ ($m=19$ giá trị, lẻ) nên $Q_3$ (trung vị của nửa trên) là giá trị thứ $29$, bằng $251$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=251-216=35.\]
+}
+\end{ex}
+
+%%----------Câu 24----------%%
+\begin{ex}
+Trong lĩnh vực khoa học, bạn Hải thu thập được bảng số liệu về thời gian phản ứng trong thí nghiệm (đơn vị: ms) như sau:
+\begin{center}
+
+    \centering
+    \setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        Thời gian & $200$ & $215$ & $225$ & $240$ & $245$ \\
+        \hline
+        Tần số & $2$ & $9$ & $4$ & $9$ & $8$ \\
+        \hline
+    \end{tabular}
+    
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{27,5}
+\loigiai{
+Tổng tần số $N=2+9+4+9+8=32$.
+
+Tần số tích lũy ứng với các giá trị $200; 215; 225; 240; 245$ lần lượt là $2; 11; 15; 24; 32$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $16$ ($m=16$ giá trị, chẵn) nên $Q_1$ (trung vị của nửa dưới) là trung bình cộng của giá trị thứ $8$ và thứ $9$: $\dfrac{215+215}{2}=215$.
+
+Nhóm gồm các giá trị thứ $17$ đến thứ $32$ ($m=16$ giá trị, chẵn) nên $Q_3$ (trung vị của nửa trên) là trung bình cộng của giá trị thứ $24$ và thứ $25$: $\dfrac{240+245}{2}=242{,}5$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=242{,}5-215=27{,}5.\]
+}
+\end{ex}
+
+%%----------Câu 25----------%%
+\begin{ex}
+Trong lĩnh vực vận tải, bạn Quân thu thập được bảng số liệu về thời gian di chuyển của một tuyến xe (đơn vị: phút) như sau:
+\begin{center}
+
+    \centering
+    \setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        Thời gian & $79$ & $82$ & $87$ & $90$ & $93$ \\
+        \hline
+        Tần số & $9$ & $6$ & $4$ & $8$ & $7$ \\
+        \hline
+    \end{tabular}
+    
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{11}
+\loigiai{
+Tổng tần số $N=9+6+4+8+7=34$.
+
+Tần số tích lũy ứng với các giá trị $79; 82; 87; 90; 93$ lần lượt là $9; 15; 19; 27; 34$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $17$ ($m=17$ giá trị, lẻ) nên $Q_1$ (trung vị của nửa dưới) là giá trị thứ $9$, bằng $79$.
+
+Nhóm gồm các giá trị thứ $18$ đến thứ $34$ ($m=17$ giá trị, lẻ) nên $Q_3$ (trung vị của nửa trên) là giá trị thứ $26$, bằng $90$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=90-79=11.\]
+}
+\end{ex}
+
+%%----------Câu 26----------%%
+\begin{ex}
+Trong lĩnh vực vận tải, bạn Lam thu thập được bảng số liệu về thời gian di chuyển của một tuyến xe (đơn vị: phút) như sau:
+\begin{center}
+
+    \centering
+    \setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        Thời gian & $42$ & $45$ & $50$ & $53$ & $58$ \\
+        \hline
+        Tần số & $4$ & $5$ & $3$ & $6$ & $12$ \\
+        \hline
+    \end{tabular}
+    
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{13}
+\loigiai{
+Tổng tần số $N=4+5+3+6+12=30$.
+
+Tần số tích lũy ứng với các giá trị $42; 45; 50; 53; 58$ lần lượt là $4; 9; 12; 18; 30$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $15$ ($m=15$ giá trị, lẻ) nên $Q_1$ (trung vị của nửa dưới) là giá trị thứ $8$, bằng $45$.
+
+Nhóm gồm các giá trị thứ $16$ đến thứ $30$ ($m=15$ giá trị, lẻ) nên $Q_3$ (trung vị của nửa trên) là giá trị thứ $23$, bằng $58$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=58-45=13.\]
+}
+\end{ex}
+
+%%----------Câu 27----------%%
+\begin{ex}
+Trong lĩnh vực giáo dục, bạn Hải thu thập được bảng số liệu về điểm kiểm tra của một nhóm học sinh (đơn vị: điểm) như sau:
+\begin{center}
+
+    \centering
+    \setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+    \begin{tabular}{|c|c|c|c|c|c|c|}
+        \hline
+        Điểm số & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ \\
+        \hline
+        Tần số & $2$ & $11$ & $3$ & $7$ & $6$ & $6$ \\
+        \hline
+    \end{tabular}
+    
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{3}
+\loigiai{
+Tổng tần số $N=2+11+3+7+6+6=35$.
+
+Tần số tích lũy ứng với các giá trị $5; 6; 7; 8; 9; 10$ lần lượt là $2; 13; 16; 23; 29; 35$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $17$ ($m=17$ giá trị, lẻ) nên $Q_1$ (trung vị của nửa dưới) là giá trị thứ $9$, bằng $6$.
+
+Nhóm gồm các giá trị thứ $19$ đến thứ $35$ ($m=17$ giá trị, lẻ) nên $Q_3$ (trung vị của nửa trên) là giá trị thứ $27$, bằng $9$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=9-6=3.\]
+}
+\end{ex}
