@@ -80,6 +80,7 @@
 .igPic{padding:0;overflow:hidden;margin-top:0;display:flex;align-items:center;justify-content:center;background:#fff}.igPic img,.igPic svg{max-width:94%!important;max-height:94%!important;height:auto}
 .igRow.r1.one>.igPic.simw{min-height:232px}
 .ig.cp .igSt{grid-template-columns:28px fit-content(42%) minmax(0,1fr);align-items:center;margin-top:5px}.ig.cp .igN{width:27px;height:27px;font-size:15px;line-height:23px}.ig.cp .igY{grid-column:3;margin-top:0;padding:3px 8px;font-size:1em}.ig.cp .igTx{grid-column:2/4}.ig.cp .igK>div{font-size:16.5px}.ig.cp .igIn{gap:9px}
+.ig.sc .igIn{justify-content:flex-start}.ig.sc .igRow.r1{flex:none}.ig.sc .igF{margin-top:auto}.ig.sc .igY{font-size:1em;line-height:1.42;padding:6px 12px}.ig.sc .igY.tx{text-align:left}.ig.sc .igSt+.igSt{margin-top:9px}
 .igPic.ph{background:none;border:0;box-shadow:none}
 .igT{position:absolute;top:-15px;left:10px;height:28px;padding:0 13px 0 9px;border-radius:14px;background:linear-gradient(#2f8bf5,#0b48a8);border:1.5px solid #fff;color:#fff;font-weight:800;font-size:15.5px;line-height:24px;white-space:nowrap}
 .igB b,.igB strong{color:#d8141c;font-weight:800}.igOp{display:grid;gap:3px 10px;margin-top:4px}.igOp.fr{row-gap:9px}.igOp.c2{grid-template-columns:1fr 1fr}.igOp>div{display:flex;gap:6px;align-items:center}.igOp>div>i{font-style:normal;font-weight:800;color:#0b48c8}
@@ -132,19 +133,25 @@ Trả về DUY NHẤT một JSON phẳng {"mau":"...", ...các thông số}. Đ�
     let j; try { j = JSON.parse(out.replace(/^```(?:json)?\s*|```\s*$/g, "")); } catch { throw Error("AI trả lời không đúng định dạng, thử lại."); }
     if (j && j.mophong) j = j.mophong; if (!j || !j.mau || !window.LHMSim.FIELDS[j.mau]) throw Error("AI không tìm được mẫu hợp với gợi ý này. Hãy tự chọn mẫu trong danh sách."); return simLines(j);
   }
-  async function aiText() {
+  async function aiText(full = true) {
     const q = A.q, L = q.type === "TN" ? "ABCD" : "abcd";
     const out = await window.LHMAdmin.aiRaw([{ text: `Bạn là giáo viên ${topicOf(A.info || {})} Việt Nam, soạn chữ cho một tấm infographic giải câu hỏi dưới đây.
 Câu hỏi (LaTeX):
 ${A.src || q.stem}
 Thứ tự phương án đang hiển thị: ${(q.options || []).map((o, k) => L[k] + ") " + clean1(o.text) + (o.ok ? " [ĐÚNG]" : "")).join("; ") || "không có"}
 Trả về DUY NHẤT JSON:
-{"kiemtra":"ok hoặc mô tả sai sót trong đề/đáp án/lời giải","tieude":"tên bài học hoặc chủ đề, tối đa 40 kí tự","tinhhuong":"tên tình huống của câu, tối đa 45 kí tự","phantich":["đúng 2 ý, mỗi ý tối đa 80 kí tự"],"dukien":["2-4 dòng, mỗi dòng một đại lượng đã cho"],"loigiai":[{"y":"tên bước ngắn","ct":"phép tính của bước, một dòng, trong $...$"}],"ketluan":"đáp số có đơn vị; trắc nghiệm ghi cả chữ cái phương án","nhan":["0-5 nhãn rất ngắn đặt lên ảnh minh hoạ, chữ thường không LaTeX, chỉ số liệu có trong đề, ví dụ F = 10 N, α = 30°, d = ?; mỗi nhãn phải có số hoặc dấu ?; không có thì để []"],"mophong":{"mau":"tên 1 mẫu trong DANH SÁCH MẪU hợp với câu, không có mẫu hợp thì để trống","...":"các thông số của mẫu đó, chỉ lấy số có trong đề hoặc lời giải, đổi đúng đơn vị ghi ở mẫu"},"canh":"tả 1 cảnh THẬT cụ thể minh hoạ đề để tạo ảnh chụp: vật gì, chất liệu gì (suy ra từ số liệu nếu được), ở đâu tại Việt Nam, đang diễn ra gì, bố trí và góc nghiêng đúng đề; 2-3 câu, không kí hiệu, không công thức, không nêu đáp số","dong":"tả vật/người trong cảnh đó chuyển động thế nào trong 6 giây, đúng chiều và đúng vật lí; 1-2 câu","doc":{"de":"đọc trọn đề và phương án","phantich":"","dukien":"","buoc":["mỗi bước giải một đoạn"],"ketluan":""}}
-Quy tắc: công thức LaTeX đặt trong $...$; số thập phân viết {,}; đơn vị trong \\\\mathrm{}. 2-4 bước giải. Câu đúng/sai: 4 bước, "y" là "a) Đúng" hoặc "a) Sai", "ct" là lí do ngắn. Không thêm dữ kiện, tính lại kết quả, không dùng kí tự | ngoài công thức. Mọi công thức kể cả ở "ketluan" phải nằm trong $...$.
+{"kiemtra":"ok hoặc mô tả sai sót trong đề/đáp án/lời giải","tieude":"tên bài học hoặc chủ đề, tối đa 40 kí tự","tinhhuong":"tên tình huống của câu, tối đa 45 kí tự","phantich":["đúng 2 ý, mỗi ý tối đa 80 kí tự"],"dukien":["2-4 dòng, mỗi dòng một đại lượng đã cho"],"loigiai":[{"y":"tên bước ngắn","ct":"${full ? "nội dung đầy đủ của bước: lập luận bằng lời kèm công thức trong $...$, tối đa 200 kí tự" : "phép tính của bước, một dòng, trong $...$"}"}],"ketluan":"đáp số có đơn vị; trắc nghiệm ghi cả chữ cái phương án","nhan":["0-5 nhãn rất ngắn đặt lên ảnh minh hoạ, chữ thường không LaTeX, chỉ số liệu có trong đề, ví dụ F = 10 N, α = 30°, d = ?; mỗi nhãn phải có số hoặc dấu ?; không có thì để []"],"mophong":{"mau":"tên 1 mẫu trong DANH SÁCH MẪU hợp với câu, không có mẫu hợp thì để trống","...":"các thông số của mẫu đó, chỉ lấy số có trong đề hoặc lời giải, đổi đúng đơn vị ghi ở mẫu"},"canh":"tả 1 cảnh THẬT cụ thể minh hoạ đề để tạo ảnh chụp: vật gì, chất liệu gì (suy ra từ số liệu nếu được), ở đâu tại Việt Nam, đang diễn ra gì, bố trí và góc nghiêng đúng đề; 2-3 câu, không kí hiệu, không công thức, không nêu đáp số","dong":"tả vật/người trong cảnh đó chuyển động thế nào trong 6 giây, đúng chiều và đúng vật lí; 1-2 câu","doc":{"de":"đọc trọn đề và phương án","phantich":"","dukien":"","buoc":["mỗi bước giải một đoạn"],"ketluan":""}}
+Quy tắc: công thức LaTeX đặt trong $...$; số thập phân viết {,}; đơn vị trong \\\\mathrm{}. ${full ? `LỜI GIẢI PHẢI ĐỦ Ý để học sinh yếu đọc hiểu, không tóm tắt cụt lủn:
+- Câu tính toán: 3-5 bước gồm đại lượng đã cho và đổi đơn vị; công thức cần dùng và vì sao dùng; biến đổi ra đại lượng cần tìm; thay số có đơn vị; kết quả và chọn đáp án.
+- Trắc nghiệm lí thuyết: bước 1 nêu kiến thức cần nhớ; sau đó mỗi phương án một bước, "y" là "A) Đúng" hoặc "A) Sai" theo đúng thứ tự phương án đang hiển thị, "ct" giải thích rõ VÌ SAO đúng hoặc sai ở chỗ nào.
+- Câu đúng/sai: 4 bước, "y" là "a) Đúng" hoặc "a) Sai", "ct" nêu căn cứ và phép tính.
+Bám lời giải gốc, bổ sung chỗ còn thiếu.` : `2-4 bước giải. Câu đúng/sai: 4 bước, "y" là "a) Đúng" hoặc "a) Sai", "ct" là lí do ngắn.`} Không thêm dữ kiện, tính lại kết quả, không dùng kí tự | ngoài công thức. Mọi công thức kể cả ở "ketluan" phải nằm trong $...$.
 DANH SÁCH MẪU MÔ PHỎNG: ${window.LHMSim ? window.LHMSim.GUIDE : ""}
-"doc" là lời đọc thành tiếng, CỰC GỌN, cả bài không quá 80 từ: "de" một câu nêu điều đã cho và điều cần tìm, tối đa 25 từ, KHÔNG đọc các phương án (riêng câu đúng/sai: chỉ nói tình huống chung); "phantich" để trống; "dukien" để trống, trừ khi phải đổi đơn vị thì một câu ngắn; mỗi "buoc" một câu tối đa 18 từ; "ketluan" một câu nêu đáp án. Không chào hỏi, không "các em chú ý", không nhắc lại đề, không nói câu thừa. TUYỆT ĐỐI không LaTeX, không kí hiệu; công thức, số và đơn vị viết bằng chữ như người đọc (ví dụ "ba phần hai ca tê", "mét trên giây"). Không nói đáp án trước "ketluan".` }]);
+"doc" là lời đọc thành tiếng, CỰC GỌN, cả bài không quá ${full ? 130 : 80} từ: "de" một câu nêu điều đã cho và điều cần tìm, tối đa 25 từ, KHÔNG đọc các phương án (riêng câu đúng/sai: chỉ nói tình huống chung); "phantich" để trống; "dukien" để trống, trừ khi phải đổi đơn vị thì một câu ngắn; "buoc" có ĐÚNG số phần tử như "loigiai", mỗi phần tử một câu tối đa ${full ? 28 : 18} từ; "ketluan" một câu nêu đáp án. Không chào hỏi, không "các em chú ý", không nhắc lại đề, không nói câu thừa. TUYỆT ĐỐI không LaTeX, không kí hiệu; công thức, số và đơn vị viết bằng chữ như người đọc (ví dụ "ba phần hai ca tê", "mét trên giây"). Không nói đáp án trước "ketluan".` }]);
     let j; try { j = JSON.parse(out.replace(/^```(?:json)?\s*|```\s*$/g, "")); } catch { throw Error("AI trả nội dung không đúng định dạng, bấm soạn lại."); }
-    const ln = a => (Array.isArray(a) ? a : a ? [a] : []).map(x => joinEq(wrapMath(String(x).replace(/\s*\n\s*/g, " "))).replace(/\\frac/g, "\\dfrac")).join("\n");
+    // AI đôi khi quên nhân đôi dấu \\ trong JSON: \\frac, \\text, \\vec… biến thành kí tự điều khiển → khôi phục
+    const uc = x => String(x).replace(/\f/g, "\\f").replace(/\t(?=[a-z])/g, "\\t").replace(/[\b]/g, "\\b").replace(/\v/g, "\\v").replace(/\r(?=[a-z])/g, "\\r").replace(/\n(?=eq\b|abla\b|u\b)/g, "\\n");
+    const ln = a => (Array.isArray(a) ? a : a ? [a] : []).map(x => joinEq(wrapMath(uc(x).replace(/\s*\n\s*/g, " "))).replace(/\\frac/g, "\\dfrac")).join("\n");
     const dd = j.doc || {}, one = x => String(Array.isArray(x) ? x.join(" ") : x || "").replace(/\s*\n\s*/g, " ").trim();
     const ld = [["Đề", dd.de], ["Phân tích", dd.phantich], ["Dữ kiện", dd.dukien], ...(Array.isArray(dd.buoc) ? dd.buoc : dd.buoc ? [dd.buoc] : []).map((x, k) => ["Bước " + (k + 1), x]), ["Kết luận", dd.ketluan]].filter(x => one(x[1])).map(x => x[0] + ": " + one(x[1])).join("\n");
     const mp = j.mophong && typeof j.mophong === "object" ? j.mophong : {}, sm = simLines(mp);
@@ -202,7 +209,8 @@ Trả về DUY NHẤT JSON: {"loi":"để trống nếu ảnh dùng được, n�
   function syncLabels(old, names) { return [...new Set(names.map(unTex).filter(Boolean))].slice(0, 5).map((t, k) => old.find(o => o.t === t) || { t, x: 0, y: .1 + .15 * k }); }
   let mix = null; // khung phụ để làm mềm mép tranh
   // dựng khung chữ → { base, pic:{x,y,w,h,r}|null, hl:[…], small }
-  async function buildBase(text, media) {
+  // two = lời giải đầy đủ: nếu một trang không đủ chỗ thì GIỮ NGUYÊN đề + minh hoạ, phần dưới đổi lần lượt (B.sc = các cảnh)
+  async function buildBase(text, media, two = true) {
     const d = parseText(text), q = A.q, i = A.info || {}, L = q.type === "TN" ? "ABCDEF" : "abcdef", ops = q.options || [];
     const host = document.createElement("div"); host.className = "igHost"; document.body.append(host);
     try {
@@ -212,13 +220,13 @@ Trả về DUY NHẤT JSON: {"loi":"để trống nếu ảnh dùng được, n�
       const li = a => a.map(x => `<div class="igLi"><span>▶</span>${R(x.replace(/^[-•]\s*/, ""))}</div>`).join("");
       const short = ops.length && Math.max(...ops.map(o => clean1(o.text).replace(/\\[a-zA-Z]+/g, "x").length)) < (wide ? 34 : 11);
       const opt = ops.length ? `<div class="igOp${short ? " c2" : ""}${ops.some(o => /frac/.test(o.text)) ? " fr" : ""}">${ops.map((o, k) => `<div><i>${L[k]})</i>${R(clean1(o.text))}</div>`).join("")}</div>` : "";
-      const steps = d.lg.map((x, k) => { const p = x.split("||"), a = p[0].trim(), b = p.slice(1).join("||").trim(); return `<div class="igSt" data-hl="lg${k}"><div class="igN">${k + 1}</div>${b ? R(a, "igHd") + R(b, "igY") : R(a, "igTx")}</div>`; }).join("");
+      const steps = d.lg.map((x, k) => { const p = x.split("||"), a = p[0].trim(), b = p.slice(1).join("||").trim(); return `<div class="igSt" data-hl="lg${k}"><div class="igN">${k + 1}</div>${b ? R(a, "igHd") + R(b, "igY" + (b.replace(/\$[^$]*\$/g, "").length > 45 ? " tx" : "")) : R(a, "igTx")}</div>`; }).join("");
       const two = d.pt.length && d.dk.length;
       host.innerHTML = `<div class="ig"><svg class="igW" viewBox="0 0 540 150" preserveAspectRatio="none"><path d="M0 14Q270 74 540 14V150H0z" fill="#ffd936"/><path d="M0 23Q270 83 540 23V150H0z" fill="#0b48a8"/><path d="M0 72Q270 130 540 72V150H0z" fill="#083678"/></svg><div class="igIn">
 <div class="igTop"><div class="igChip">${h(topicOf(i).toUpperCase())}</div>${R(d.title.join(" "), "igTitle")}${d.sub.length ? R(d.sub.join(" "), "igSub") : ""}</div>
 <div class="igRow r1${wide ? " one" : ""}">${box("📖", "Đề bài", R(redNum(q.stem || "")) + opt, "de")}<div class="igB igPic${simw ? " simw" : ""}"></div></div>
 ${d.pt.length || d.dk.length ? `<div class="igRow r2 ${two ? "two" : "one"}">${d.pt.length ? box("🔍", "Phân tích", li(d.pt), "pt") : ""}${d.dk.length ? box("📋", "Dữ kiện", d.dk.map(x => R(x)).join(""), "dk") : ""}</div>` : ""}
-${steps ? `<div class="igB"><div class="igT">⚙️ Lời giải chi tiết</div>${steps}</div>` : ""}
+${steps ? `<div class="igB igGr"><div class="igT">⚙️ Lời giải chi tiết</div>${steps}</div>` : ""}
 ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(d.kl.join(" "))}</div>` : ""}
 <div class="igF"><span>Lớp học thầy Minh • Zalo <b>0946 111 107</b></span></div></div></div>`;
       const ig = host.firstElementChild, inn = ig.querySelector(".igIn"), pic = ig.querySelector(".igPic"), r1 = ig.querySelector(".r1");
@@ -234,26 +242,49 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
       let f = 20, tooLong = false; ig.style.setProperty("--f", f + "px");
       const fit = min => { f = 20; ig.style.setProperty("--f", f + "px"); while (over() && f > min) { f -= .5; ig.style.setProperty("--f", f + "px"); } };
       // chật thì lần lượt: xếp mỗi bước giải vào một dòng → (có mô phỏng) bỏ hàng Phân tích/Dữ kiện vì số liệu đã hiện trên mô phỏng → thu khung tranh
-      fit(13.5); if (over()) { ig.classList.add("cp"); fit(13); }
-      if (over() && simw) { ig.querySelector(".r2")?.remove(); fit(13); }
-      if (over()) { if (simw) pic.style.minHeight = "190px"; fit(10.5); }
+      let cramped = false; fit(13.5); if (over()) { cramped = true; ig.classList.add("cp"); fit(13); }
+      const gr = ig.querySelector(".igGr"), r2 = ig.querySelector(".r2"), kl = ig.querySelector(".igK"), sts = [...ig.querySelectorAll(".igSt")], shows = []; let many = two && cramped && sts.length > 0;
+      if (many) {
+        // 1) phần cố định: đề + minh hoạ, chừa ít nhất 250px cho phần dưới
+        ig.classList.remove("cp"); ig.classList.add("sc"); const low = [r2, gr, kl].filter(Boolean), hide = (e, h1) => { e.style.display = h1 ? "none" : ""; }; low.forEach(e => hide(e, true));
+        const foot = ig.querySelector(".igF"), room = () => foot.getBoundingClientRect().top - r1.getBoundingClientRect().bottom - 12; if (hasPic) pic.style.minHeight = (simw ? 226 : wide ? 205 : 225) + "px";
+        for (f = 17; ; f -= .5) { ig.style.setProperty("--f", f + "px"); if (room() >= 262 || f <= 12) break; } if (room() < 235 && hasPic) pic.style.minHeight = "175px";
+        // 2) phần thay đổi: xếp các bước vào từng cảnh, chữ to nhất có thể
+        const size = v => low.forEach(e => { e.style.fontSize = v + "px"; }), base = Math.max(f, 15), bad = () => inn.scrollHeight > inn.clientHeight + 1, only = (a, b, k) => { hide(gr, a >= b); sts.forEach((e, i) => hide(e, i < a || i >= b)); if (kl) hide(kl, !k); }; size(base);
+        if (r2) { hide(r2, false); let v = base; while (bad() && v > 11.5) size(v -= .5); shows.push({ r2: true, v }); hide(r2, true); }
+        for (let i = 0; i < sts.length;) { let v = base, j = i + 1; size(v); only(i, j, false); while (bad() && v > 11.5) size(v -= .5); if (bad()) tooLong = true; while (j < sts.length) { only(i, j + 1, false); if (bad()) break; j++; } shows.push({ a: i, b: j, v }); i = j; }
+        if (kl) { const e = shows[shows.length - 1]; let v = e.v; size(v); only(e.a, e.b, true); while (bad() && v > 13) size(v -= .5); if (!bad()) { e.k = true; e.v = v; } else shows.push({ a: 0, b: 0, k: true, v: base }); }
+        shows.apply = e => { if (r2) hide(r2, !e.r2); size(e.v); only(e.a || 0, e.r2 ? 0 : e.b, e.k); };
+      }
+      if (!many && over() && simw) { r2?.remove(); fit(13); }
+      if (!many && over()) { if (simw) pic.style.minHeight = "190px"; fit(10.5); }
       for (const e of ig.querySelectorAll("[data-r]")) { const k = e.clientWidth / Math.max(1, e.scrollWidth); if (e.scrollWidth > e.clientWidth + 2) { if (k < .6) tooLong = true; e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * Math.max(.6, k * .98) + "px"; } }
-      tooLong = tooLong || over();
+      tooLong = tooLong || (!many && over());
       if (!hasPic) inn.style.justifyContent = "space-evenly";
       for (const m of ig.querySelectorAll("img")) { m.loading = "eager"; if (!m.complete) await new Promise(r => { m.onload = m.onerror = r; setTimeout(r, 4000); }); }
       inlineGlyphs(ig); await A.loadH2I();
       const o = ig.getBoundingClientRect(), rc = (e, p = 0) => { const b = e.getBoundingClientRect(); return { x: (b.left - o.left - p) * PR, y: (b.top - o.top - p) * PR, w: (b.width + 2 * p) * PR, h: (b.height + 2 * p) * PR }; };
-      const hl = [...ig.querySelectorAll("[data-hl]")].map(e => { const b = rc(e, 4); b.k = e.dataset.hl; if (e.querySelector(".igT")) { b.y -= 14 * PR; b.h += 14 * PR; } return b; });
-      const pr = media ? rc(pic, media.fit ? -2.5 : 5) : null;
-      const opt2 = { width: SW, height: SH, pixelRatio: PR };
-      if (/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent)) { try { await window.htmlToImage.toPng(ig, opt2); } catch {} }
-      const base = await loadImg(await window.htmlToImage.toPng(ig, opt2));
-      return { base, pic: pr, hl, f, tooLong, hasPic, nh: d.nh, ld: d.ld, loose: looseMath(d) };
+      const hls = () => [...ig.querySelectorAll("[data-hl]")].filter(e => e.offsetWidth).map(e => { const b = rc(e, 4); b.k = e.dataset.hl; if (e.querySelector(".igT")) { b.y -= 14 * PR; b.h += 14 * PR; } return b; });
+      const opt2 = { width: SW, height: SH, pixelRatio: PR }, sf = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent), shot = async () => { if (sf) { try { await window.htmlToImage.toPng(ig, opt2); } catch {} } return loadImg(await window.htmlToImage.toPng(ig, opt2)); };
+      const sc = []; if (many) for (const e of shows) { shows.apply(e); for (const x of ig.querySelectorAll(".igGr [data-r], .r2 [data-r], .igK [data-r]")) if (x.offsetWidth && x.scrollWidth > x.clientWidth + 2) x.style.fontSize = parseFloat(getComputedStyle(x).fontSize) * Math.max(.6, x.clientWidth / x.scrollWidth * .98) + "px"; sc.push({ base: await shot(), hl: hls() }); }
+      const pr = media ? rc(pic, media.fit ? -2.5 : 5) : null, one = many ? sc[0] : { base: await shot(), hl: hls() };
+      return { base: one.base, hl: one.hl, sc: sc.length > 1 ? sc : null, view: 0, pic: pr, f: many ? 14 : f, tooLong, hasPic, nh: d.nh, ld: d.ld, loose: looseMath(d) };
     } finally { host.remove(); }
   }
   const rr = (g, x, y, w, hh, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + hh, r); g.arcTo(x + w, y + hh, x, y + hh, r); g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  // mốc thời gian cho từng khung khi không có giọng đọc: đọc chữ lời giải cần lâu hơn
+  const allKeys = B => [...new Set((B.sc || [B]).flatMap(x => x.hl.map(y => y.k)))];
+  const autoSeg = (B, T) => { const ks = allKeys(B), w = ks.map(k => /^lg/.test(k) ? 1.6 : 1), sum = w.reduce((a, b) => a + b, 0); let a = .3; return ks.map((k, i) => { const d = (T - 1) * w[i] / sum, r = { k, a, b: a + d }; a += d; return r; }); };
+  // cảnh đang chiếu ở thời điểm t: đổi cảnh khi đọc tới bước nằm ở cảnh sau; đề và minh hoạ nằm cùng chỗ ở mọi cảnh nên đứng yên
+  function sceneAt(B, t) { let i = 0, at = 0; for (const x of B.seg || []) { if (x.a - .2 > t) break; const n = B.sc.findIndex(z => z.hl.some(y => y.k === x.k && x.k !== "de")); if (n > i) { i = n; at = x.a - .2; } } return [i, at]; }
   function paint(g, B, media, t = -1, T = 12) {
-    g.drawImage(B.base, 0, 0, SW * PR, SH * PR);
+    if (!B.sc) return paint1(g, B, media, t, T);
+    if (t < 0) return paint1(g, Object.assign({}, B, B.sc[B.view || 0]), media);
+    const [i, at] = sceneAt(B, t), u = i ? Math.min(1, (t - at) / .4) : 1; if (u < 1) g.drawImage(B.sc[i - 1].base, 0, 0, SW * PR, SH * PR);
+    paint1(g, Object.assign({}, B, B.sc[i]), media, t, T, u);
+  }
+  function paint1(g, B, media, t = -1, T = 12, al = 1) {
+    g.save(); g.globalAlpha = al; g.drawImage(B.base, 0, 0, SW * PR, SH * PR); g.restore();
     if (media && media.sim && B.pic) { const p = B.pic; g.save(); rr(g, p.x, p.y, p.w, p.h, 22); g.clip(); g.fillStyle = "#fff"; g.fillRect(p.x, p.y, p.w, p.h); media.sim.draw(g, p.x, p.y, p.w, p.h, t >= 0 ? t : media.pt ?? 4.5); g.restore(); }
     else if (media && B.pic) {
       const e = media.el, mw = e.videoWidth || e.naturalWidth || e.width, mh = e.videoHeight || e.naturalHeight || e.height, p = B.pic;
@@ -284,8 +315,8 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
   async function record(B, media, onT, voice) {
     const c = document.createElement("canvas"); c.width = SW * PR; c.height = SH * PR; const g = c.getContext("2d", { alpha: false });
     const v = media && media.video ? media.el : null, D = v && isFinite(v.duration) && v.duration > 1 ? v.duration : 0;
-    const T = voice ? voice.f.length / voice.rate + 1.8 : D ? D * Math.max(1, Math.ceil(12 / D - .05)) : Math.max(12, B.hl.length * 2.2);
-    if (voice) { const L = voice.seg.reduce((n, x) => n + x.t.length + 12, 0), V = voice.f.length / voice.rate; let a = .5; B.seg = voice.seg.map(x => { const w = V * (x.t.length + 12) / L, r = { k: x.k, a, b: a + w }; a += w; return r; }); } else B.seg = null;
+    const T = voice ? voice.f.length / voice.rate + 1.8 : D ? D * Math.max(1, Math.ceil(12 / D - .05)) : Math.max(12, B.sc ? allKeys(B).length * 4 : B.hl.length * 2.2);
+    if (voice) { const L = voice.seg.reduce((n, x) => n + x.t.length + 12, 0), V = voice.f.length / voice.rate; let a = .5; B.seg = voice.seg.map(x => { const w = V * (x.t.length + 12) / L, r = { k: x.k, a, b: a + w }; a += w; return r; }); } else B.seg = B.sc ? autoSeg(B, T) : null;
     paint(g, B, media, 0, T); const st = c.captureStream(30); let ac, ds, src;
     if (voice) { ac = new AudioContext(); await ac.resume().catch(() => {}); if (ac.state !== "running") throw Error("Trình duyệt chặn âm thanh. Bấm Tạo video lần nữa."); ds = ac.createMediaStreamDestination(); const bf = ac.createBuffer(1, voice.f.length, voice.rate); bf.copyToChannel(voice.f, 0); src = ac.createBufferSource(); src.buffer = bf; src.connect(ds); st.addTrack(ds.stream.getAudioTracks()[0]); }
     if (v) { v.loop = true; v.currentTime = 0;
@@ -311,7 +342,8 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
     box.innerHTML = `<div class="vdBox igBox"><div class="vdTop"><h3>🎬 Video infographic${A.no ? " – Câu " + A.no : ""}</h3><button class="btn sm ghost" data-p="x">✕ Đóng</button></div>
       <p class="muted sm" style="margin:6px 0">Chữ và công thức do web dựng từ đề gốc. AI chỉ tạo ảnh minh hoạ.</p>
       <div class="igAuto"><button class="btn primary" data-p="auto">⚡ Làm tự động</button><select data-p="kind" aria-label="Kiểu tranh"><option value="sim">🧪 Mô phỏng chuyển động (không tốn tiền tạo ảnh)</option><option value="photo">Ảnh thật (Google tính phí, vài nghìn đồng)</option><option value="clip">Clip chuyển động (Google tính phí, khoảng 1 USD)</option><option value="dia">Sơ đồ, đồ thị (theo hạn mức khoá)</option></select></div>
-      <select class="igVoice" data-p="voice" aria-label="Giọng đọc"><option value="Charon">🔊 Giọng thầy (nam)</option><option value="Kore">🔊 Giọng cô (nữ)</option><option value="">🔇 Không giọng đọc</option></select>
+      <select class="igVoice" data-p="voice" aria-label="Giọng đọc" title="Giọng đọc"><option value="Charon">🔊 Giọng thầy (nam)</option><option value="Kore">🔊 Giọng cô (nữ)</option><option value="">🔇 Không giọng đọc</option></select>
+      <select class="igVoice" data-p="lg" aria-label="Độ dài lời giải"><option value="full">📖 Lời giải đầy đủ (chạy lần lượt, đề và hình đứng yên)</option><option value="short">📄 Lời giải gọn một trang</option></select>
       <details class="igMan"><summary>Tự làm từng bước, miễn phí</summary><h4>Tranh minh hoạ</h4><div class="vdCtl"><button class="btn sm primary" data-p="fl">1. ✨ Chép prompt ảnh, mở Google Flow</button><button class="btn sm" data-p="move">2. 🎞 Chép prompt chuyển động</button></div>
       <div class="vdCtl"><label class="btn sm primary" style="cursor:pointer">3. ⬆ Tải ảnh hoặc clip lên<input type="file" accept="image/*,video/*" hidden></label><button class="btn sm" data-p="dia">📈 AI vẽ sơ đồ, đồ thị</button><button class="btn sm ghost" data-p="nopic" hidden>Bỏ tranh</button></div>
       <p class="muted sm" style="margin:0"><b>Bước 1:</b> dán (Ctrl+V) vào Flow, gửi, chờ ra ảnh. <b>Bước 2:</b> quay lại đây bấm nút 2, sang Flow đính kèm ảnh vừa tạo, dán, gửi, tải clip về. Chỉ cần ảnh tĩnh thì tải ảnh về rồi làm luôn bước 3. Đừng chụp màn hình.</p><p class="muted sm" style="margin:8px 0 0">Chỉ cần ảnh, không dùng Flow: <button class="btn sm ghost" data-p="gpt">ChatGPT (điền sẵn)</button> <button class="btn sm ghost" data-p="pic">Gemini (Ctrl+V)</button></p></details>
@@ -320,6 +352,7 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
         <label class="igFl">Gợi ý cho AI (không bắt buộc)<input type="text" data-s="hint" maxlength="300" placeholder="Ví dụ: vẽ hai nam châm cùng cực đẩy nhau"></label>
         <div class="vdCtl"><button class="btn sm primary" data-p="sim">▶ Xem mô phỏng</button><button class="btn sm" data-p="simai">🤖 AI điền theo gợi ý</button></div></details>
       <label class="sm" style="display:block;margin:10px 0 0"><input type="checkbox" data-p="lab"> Hiện nhãn số liệu trên ảnh (kéo để đổi chỗ)</label>
+      <div class="vdCtl" style="justify-content:center;margin-bottom:0"><button class="btn sm" data-p="pg" hidden></button></div>
       <canvas class="igPrev" width="${SW * PR}" height="${SH * PR}"></canvas><div class="igMsg" role="status"></div>
       <h4>Xuất</h4><div class="vdCtl"><button class="btn primary" data-p="vid">🎬 Tạo video</button><button class="btn" data-p="png">🖼 Tải ảnh PNG</button></div>
       <h4>Sửa chữ (nếu cần)</h4><p class="muted sm" style="margin:0 0 4px">Mỗi dòng một ý. Lời giải viết: Tên bước || $công thức$. Nhãn: mỗi dòng một nhãn hiện trên ảnh. Lời đọc: viết công thức bằng chữ. Cảnh ảnh, Chuyển động: mô tả gửi cho AI tạo ảnh và clip. Mô phỏng: mẫu và số liệu, sửa số rồi bấm Vẽ lại.</p><textarea spellcheck="false" aria-label="Nội dung infographic"></textarea>
@@ -331,15 +364,16 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
       try { await fn(); } catch (e) { msg("❌ " + e.message, true); } finally { busy = false; inp.disabled = false; box.querySelectorAll("button,select").forEach(b => b.disabled = false); $("nopic").hidden = !media; } };
     let note = "";
     const readScene = () => { const d = parseText(ta.value); scene = { canh: d.canh.join(" "), dong: d.dong.join(" ") }; };
+    const showPg = () => { const n = B && B.sc ? B.sc.length : 0; $("pg").hidden = !n; $("pg").textContent = n ? `Xem phần tiếp theo ▶ (${(B.view || 0) + 1}/${n})` : ""; };
     let labs = [];
-    const draw = async () => { msg("Đang dựng khung chữ…"); B = await buildBase(ta.value, media); if (dead) return; labs = syncLabels(labs, B.nh); if (media) { media.lab = labs; media.showLab = $("lab").checked; } paint(cv.getContext("2d"), B, media);
+    const draw = async () => { msg("Đang dựng khung chữ…"); B = await buildBase(ta.value, media, $("lg").value === "full"); showPg(); if (dead) return; labs = syncLabels(labs, B.nh); if (media) { media.lab = labs; media.showLab = $("lab").checked; } paint(cv.getContext("2d"), B, media);
       if (B.tooLong) msg("⚠️ Nội dung quá dài so với một trang. Hãy rút gọn lời giải ở phần Sửa chữ rồi bấm Vẽ lại.", true);
       else if (B.loose) msg("⚠️ Có công thức chưa đặt trong $…$: " + B.loose.slice(0, 80), true);
       else if (note) msg("⚠️ AI báo: " + note, true);
       else if (B.f < 13) msg("⚠️ Chữ hơi nhỏ. Nên rút gọn lời giải ở phần Sửa chữ.", true);
       else msg(B.hasPic ? media && !media.sim && media.showLab && labs.length ? "Kéo các nhãn trên ảnh vào đúng chỗ, rồi tạo video." : "Soát lại chữ, rồi tạo video." : "Khung đã xong. Thêm tranh để đẹp hơn."); };
     let composed = false;
-    const compose = async () => { composed = false; note = ""; msg("AI đang soạn phân tích, dữ kiện, lời giải…"); const r = await aiText(); ta.value = r.text; readScene(); showSim(); composed = true; if (r.note && !/^\s*ok\b/i.test(r.note)) note = r.note; };
+    const compose = async () => { composed = false; note = ""; msg("AI đang soạn phân tích, dữ kiện, lời giải…"); const r = await aiText($("lg").value === "full"); ta.value = r.text; readScene(); showSim(); composed = true; if (r.note && !/^\s*ok\b/i.test(r.note)) note = r.note; };
     const drop = () => { if (media && media.url) URL.revokeObjectURL(media.url); media = null; };
     const setFile = async f => { let m; const url = URL.createObjectURL(f);
       if (/^video\//.test(f.type)) { const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = url;
@@ -429,10 +463,12 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
       else if (p === "dia") run(drawDia);
       else if (p === "sim") run(drawSim);
       else if (p === "simai") run(fillSim);
+      else if (p === "pg") { if (B && B.sc) { B.view = ((B.view || 0) + 1) % B.sc.length; showPg(); paint(cv.getContext("2d"), B, media); } }
       else if (p === "auto") run(auto);
-      else if (p === "png") run(async () => { if (!B) await draw(); const c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; paint(c.getContext("2d"), B, media); const b = await new Promise(r => c.toBlob(r, "image/png")); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `Infographic cau ${A.no || 1}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); msg("✅ Đã tải ảnh."); });
+      else if (p === "png") run(async () => { if (!B) await draw(); const keep = B.view; for (const n of B.sc ? B.sc.map((x, i) => i + 1) : [0]) { if (n) B.view = n - 1; const c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; paint(c.getContext("2d"), B, media); const b = await new Promise(r => c.toBlob(r, "image/png")); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `Infographic cau ${A.no || 1}${n ? " phan " + n : ""}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); await new Promise(r => setTimeout(r, 400)); } B.view = keep; msg(B.sc ? `✅ Đã tải ${B.sc.length} ảnh.` : "✅ Đã tải ảnh."); });
       else if (p === "vid") run(makeVideo);
     });
+    $("lg").onchange = () => run(async () => { if (window.LHMAdmin?.hasAI()) await compose(); if (media && media.sim) await drawSim(); else await draw(); });
     ta.value = draftText(); readScene(); showSim();
     run(async () => { let e1 = ""; if (window.LHMAdmin?.hasAI()) { try { await compose(); } catch (e) { e1 = e.message; } } if (dead) return; await draw(); if (e1) msg("⚠️ AI chưa soạn được (" + e1.slice(0, 120) + "). Đang dùng lời giải gốc.", true); });
   }
