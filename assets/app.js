@@ -79,6 +79,10 @@
     }).catch(() => {});
   }
 
+  // chạm/rê vào một đề là tải trước nội dung: bấm vào là mở ngay
+  const warm = e => { const a = e.target.closest?.('a[href^="#/f/"]'); if (!a) return; const f = S.byId.get(a.getAttribute("href").slice(4)); if (f && f.kind !== "kh" && !S.docs.has(f.id)) loadDoc(f).catch(() => {}); };
+  document.addEventListener("pointerover", warm, { passive: true }); document.addEventListener("touchstart", warm, { passive: true });
+
   async function loadDoc(f) {
     if (S.docs.has(f.id)) return S.docs.get(f.id);
     let text = null; // bản ADMIN vừa lưu: dùng ngay trong ~10 phút chờ GitHub Pages cập nhật

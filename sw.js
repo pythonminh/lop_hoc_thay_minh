@@ -1,12 +1,25 @@
-/* sw.js — cho phép cài web thành app; luôn lấy bản mới từ mạng, mất mạng thì dùng bản đã lưu. */
-const CACHE = "lhm-v1";
+/* sw.js — cài được thành app, tải nhanh: tệp tĩnh (JS/CSS/MathJax/hình/đề .tex) trả ngay từ bộ nhớ rồi cập nhật ngầm;
+   trang + danh mục (manifest, data/*.json) luôn ưu tiên mạng, mất mạng hoặc mạng chậm thì dùng bản đã lưu. */
+const CACHE = "lhm-v2";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "index.html"]).catch(() => {}))); });
-self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+const STATIC = /\.(css|js|png|svg|tex|jpg|jpeg|webp|gif|woff2?)$/i;
+const put = (r, res) => { if (res && res.ok && res.type === "basic") { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); } return res; };
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return; // API VIP, Gemini, GitHub: không can thiệp
-  e.respondWith(fetch(r).then(res => {
-    if (res.ok && (r.mode === "navigate" || /\.(css|js|png|svg|json|tex|jpg|jpeg|webp|woff2?)$/i.test(u.pathname))) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); }
-    return res;
-  }).catch(() => caches.match(r).then(m => m || (r.mode === "navigate" ? caches.match("index.html") : Response.error()))));
+  if (STATIC.test(u.pathname) && r.mode !== "navigate") {
+    e.respondWith(caches.match(r).then(m => {
+      const net = fetch(r).then(res => put(r, res)).catch(() => m || Response.error());
+      return m || net;               // có bản lưu: trả ngay, mạng cập nhật ngầm cho lần sau
+    }));
+    return;
+  }
+  // trang, manifest, JSON: mạng trước (tối đa 4 giây), rồi mới tới bản lưu
+  e.respondWith(new Promise(res => {
+    let done = false; const fall = () => caches.match(r).then(m => m || (r.mode === "navigate" ? caches.match("index.html") : null));
+    const t = setTimeout(() => fall().then(m => { if (m && !done) { done = true; res(m); } }), 4000);
+    fetch(r).then(x => { clearTimeout(t); if (!done) { done = true; res(put(r, x)); } else put(r, x); })
+      .catch(() => { clearTimeout(t); fall().then(m => { if (!done) { done = true; res(m || Response.error()); } }); });
+  }));
 });
