@@ -1282,7 +1282,7 @@
     const gem = ev && ev.shiftKey ? window.open("about:blank", "_blank") : null; // mở tab ngay trong cú bấm để không bị chặn popup
     try {
       await loadAdminJs();
-      if (!window.LHMVideo) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/video.js?v=9"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được xưởng video.")); document.head.append(sc); });
+      if (!window.LHMVideo) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/video.js?v=10"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được xưởng video.")); document.head.append(sc); });
       const renderInto = async (el, src) => {
         const c = { tikz: [] }; el.innerHTML = rich(src, f, c); await drawFigures(el, c); await typeset(el);
         await Promise.all([...el.querySelectorAll("img")].map(m => m.complete ? 0 : new Promise(r => { m.onload = m.onerror = r; setTimeout(r, 4000); })));

@@ -1,5 +1,6 @@
-/* video.js — chỉ tạo prompt bài giảng cho một câu rồi gửi sang Gemini (ADMIN).
-   Đã bỏ phần dựng/ghi video trong trình duyệt vì quá chậm; Gemini tự dựng video/infographic. */
+/* video.js — xưởng video infographic cho một câu (ADMIN).
+   Chữ, công thức, khung do web dựng (luôn đúng, nét); Gemini chỉ vẽ TRANH minh hoạ hoặc làm tranh chuyển động.
+   Web ghép tranh vào khung rồi xuất PNG / video 1080×1920. Hai prompt vở ô ly cũ nằm ở nút "Prompt vở ô ly". */
 (() => {
   let A;
   const css = () => {
@@ -42,20 +43,6 @@
       "3. BÀI GIẢI (xanh lá): " + (steps.length ? steps.length + " bước, mỗi bước một dòng, công thức rõ nét." : "tự giải từng bước, kiểm tra phép tính."),
       "4. GHI NHỚ (vàng kem): " + (ans ? "đáp án " + ans + ", " : "") + "phương pháp và lỗi dễ sai."].join("\n");
   }
-  // ---- kiểu "infographic sinh động": 1 trang cố định, chỉ khung tranh minh hoạ chuyển động ----
-  const P_IG2 = `Vẽ 1 ảnh infographic dọc 9:16 (1080×1920), phong cách poster bài giảng Việt Nam tươi sáng: nền xanh dương chuyển sắc, khung trắng bo góc viền xanh, nhãn mục xanh đậm chữ trắng, công thức nằm trong ô vàng, số liệu quan trọng màu đỏ. Chữ in đậm, rõ dấu tiếng Việt, không viết tay.
-BỐ CỤC từ trên xuống:
-1. Dải đầu: môn, lớp; dòng lớn: tên bài học; dòng nhỏ: tên tình huống của câu.
-2. Hàng một, bên trái: "Đề bài" – nguyên văn đề (và đủ phương án/ý nếu có). Bên phải, chiếm hơn nửa chiều rộng: TRANH MINH HOẠ hoạt hình đúng tình huống của đề, có người/vật thật, gắn vectơ, góc, quãng đường và số liệu đúng đề. Đại lượng cần tìm ghi dấu "?". Câu không có tình huống thực tế thì vẽ hình/đồ thị/sơ đồ của câu.
-3. Hàng hai: "Phân tích" (2 ý ngắn, công thức chính) và "Dữ kiện" (mỗi dòng một đại lượng).
-4. "Lời giải chi tiết": các bước đánh số tròn 1, 2, 3; tiêu đề bước màu đỏ, phép tính trong ô vàng. Câu đúng/sai: mỗi ý một dòng, ghi Đúng (xanh) hoặc Sai (đỏ) kèm lí do ngắn.
-5. "Kết luận": dải vàng, đáp số chữ lớn.
-6. Chân trang: Lớp học thầy Minh • Zalo 0946111107. Để trống khoảng 250 px dưới cùng vì Reels/TikTok che phần này.
-QUY TẮC: giữ nguyên đề và số liệu, không thêm dữ kiện; tính lại, nếu nguồn sai thì báo rõ thay vì tự sửa. Dấu thập phân là dấu phẩy. Không chép tên, logo của kênh khác. Lời giải dài thì rút gọn câu chữ, không thu nhỏ chữ.`;
-  const P_MOVE = `Dùng ảnh infographic đính kèm làm khung hình đầu, tạo video dọc 9:16.
-CHỈ khung tranh minh hoạ chuyển động. Mọi thứ còn lại (chữ, công thức, số, khung, nhãn, màu nền) ĐỨNG YÊN tuyệt đối, không biến dạng, không viết lại, không nhấp nháy.
-Trong tranh: nhân vật và vật thể chuyển động tự nhiên, đúng chiều và đúng hiện tượng vật lí/toán học của đề dưới đây; mây, cỏ cây lay nhẹ. Vectơ và nhãn số liệu giữ nguyên nội dung.
-Máy quay cố định, không zoom, không chuyển cảnh. Khung cuối gần giống khung đầu để lặp liền mạch. Âm thanh: tiếng nền nhẹ hợp cảnh, không lời thoại, không thêm phụ đề.`;
   function buildPrompt(kind) {
     const q = A.q, i = A.info || {}, L = q.type === "TN" ? "ABCDEF" : "abcdef";
     const opts = (q.options || []).map((o, k) => `${L[k]}) ${plainTex(o.text)}`).join("\n");
@@ -67,26 +54,260 @@ Máy quay cố định, không zoom, không chuyển cảnh. Khung cuối gần 
     const data = ["DỮ LIỆU CÂU HỎI:", `CÂU ${A.no || 1} · ${TYPE_NAME[q.type] || q.type}${q.level ? " · Mức: " + q.level : ""}`,
       i.path ? "Tệp nguồn: " + i.path : "", "Đề bài:", plainTex(q.stem), opts, ans ? "Đáp án nguồn: " + ans : "",
       q.solution ? "Lời giải nguồn:\n" + plainTex(q.solution) : "", "", "LaTeX gốc (bao gồm TikZ nếu có):", A.src || ""].filter(x => x !== "").join("\n");
-    if (kind === "ig2") return "CHỦ ĐỀ: " + topic + "\n\n" + P_IG2 + "\n\n" + data;
-    if (kind === "move") return P_MOVE + "\n\nTÌNH HUỐNG CỦA ĐỀ:\n" + plainTex(q.stem);
     const mode = kind === "ig" ? "CHẾ ĐỘ XUẤT: 1 câu · 1 ảnh infographic dọc." : "CHẾ ĐỘ XUẤT: 1 câu · 1 clip dọc riêng, giải theo thứ tự nguồn.";
     return mode + "\nCHỦ ĐỀ: " + topic + "\n\n" + (kind === "ig" ? igPlan(q, ans) : scenePlan(q, ans, L)) + "\n\n" + (kind === "ig" ? P_IG : P_VIDEO) + "\n\n" + data;
   }
-  function open(api) {
-    A = api; css();
-    let kind = "ig2";
-    if (A.gem) { // đường nhanh: 1 cú bấm = chép prompt + mở Gemini (giữ Shift khi bấm để bỏ qua bước xem prompt)
-      const t = buildPrompt("ig2"), w = A.gem;
-      (async () => { try { await navigator.clipboard.writeText(t); } catch { const x = document.createElement("textarea"); x.value = t; document.body.append(x); x.select(); document.execCommand("copy"); x.remove(); } })();
-      try { w.location.href = "https://gemini.google.com/app"; } catch {}
-      A.toast && A.toast("✅ Đã chép prompt – dán (Ctrl+V) vào Gemini rồi gửi.");
-      return;
+  // ================= XƯỞNG VIDEO INFOGRAPHIC =================
+  const SW = 540, SH = 960, PR = 2, GEM = "https://gemini.google.com/app";
+  const h = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const css2 = () => {
+    if (document.getElementById("igCss")) return;
+    const st = document.createElement("style"); st.id = "igCss"; st.textContent = `
+.igBox .igPrev{display:block;width:min(100%,340px);margin:10px auto;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);background:#0a56b8;aspect-ratio:9/16}
+.igBox h4{margin:14px 0 4px;color:#13325b;font-size:16px}.igBox textarea{width:100%;height:230px;font:14px/1.5 ui-monospace,Consolas,monospace;box-sizing:border-box}
+.igBox .igMsg{min-height:22px;margin:8px 0;font-weight:600;color:#0b5bd3}.igBox .igMsg.bad{color:#c30d17}
+.igHost{position:fixed;left:-3000px;top:0;width:${SW}px;height:${SH}px;pointer-events:none}
+.ig{--f:16px;position:relative;width:${SW}px;height:${SH}px;overflow:hidden;box-sizing:border-box;font:600 var(--f)/1.36 "Montserrat","Be Vietnam Pro",Roboto,"Segoe UI",Arial,sans-serif;color:#10233f;text-align:left;background:linear-gradient(#0a56b8,#7fd0f5 13%,#e9f7ff 24%,#f4fbff 55%,#bfe8fb 82%,#3aa4e6)}
+.ig *{box-sizing:border-box}.ig p,.ig div.center,.ig div.blk{margin:0}.ig mjx-container{margin:0!important;color:inherit!important}.ig mjx-container[display=true]{display:inline-block!important;margin:0 4px!important}
+.igIn{position:absolute;left:10px;right:10px;top:16px;height:846px;display:flex;flex-direction:column;gap:12px}.igIn>*{flex-shrink:0}
+.igTop{text-align:center}.igChip{display:inline-block;padding:3px 22px;border-radius:20px;background:#083c8c;border:1.5px solid #7fd4ff;color:#ffe14a;font-size:15px;font-weight:800}
+.igTitle{margin:7px 0 6px;padding:7px 14px;border-radius:26px;background:linear-gradient(#2d86f0,#0a419c);border:2px solid #fff;color:#fff;font-weight:900;font-size:23px;line-height:1.2;text-transform:uppercase}
+.igSub{display:inline-block;max-width:92%;padding:3px 20px;border-radius:16px;background:#ffe33d;border:1.5px solid #fff;color:#0b2f73;font-size:15.5px;font-weight:800;font-style:italic}
+.igRow{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1fr);gap:9px}.igRow.two{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}.igRow.one{grid-template-columns:minmax(0,1fr)}
+.igRow.r1{flex:1 0 auto}.igRow.r1>.igPic{min-height:225px}.igRow.r1.one>.igPic{min-height:170px}.igRow.r1.one{grid-template-rows:auto minmax(170px,1fr)}.igRow.r1.nopic{grid-template-rows:auto;flex:0 0 auto}
+.igB{position:relative;background:#fff;border:2.5px solid #1267d2;border-radius:14px;box-shadow:0 0 0 2px rgba(255,255,255,.7),0 4px 9px rgba(4,48,104,.33);padding:20px 10px 9px 12px;margin-top:13px}
+.igPic{padding:0;overflow:hidden;margin-top:0;display:flex;align-items:center;justify-content:center;background:#fff}.igPic img,.igPic svg{max-width:94%!important;max-height:94%!important;height:auto}
+.igPic.ph{background:none;border:0;box-shadow:none}
+.igT{position:absolute;top:-15px;left:10px;height:28px;padding:0 13px 0 9px;border-radius:14px;background:linear-gradient(#2f8bf5,#0b48a8);border:1.5px solid #fff;color:#fff;font-weight:800;font-size:15.5px;line-height:24px;white-space:nowrap}
+.igB b,.igB strong{color:#d8141c;font-weight:800}.igOp{display:grid;gap:1px 10px;margin-top:4px}.igOp.c2{grid-template-columns:1fr 1fr}.igOp>div{display:flex;gap:6px}.igOp>div>i{font-style:normal;font-weight:800;color:#0b48c8}
+.igLi{display:flex;gap:6px}.igLi>span{color:#0b63d1;font-size:.8em;line-height:1.7}
+.igSt{display:grid;grid-template-columns:33px minmax(0,1fr);gap:0 9px;margin-top:5px}.igN{width:31px;height:31px;border-radius:50%;color:#fff;font-weight:800;font-size:18px;line-height:27px;text-align:center;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.4);background:#c50f18}.igSt:nth-of-type(odd) .igN{background:#0b48a8}
+.igHd{color:#d8141c;font-weight:800;align-self:center}.igY{grid-column:2;margin-top:3px;padding:5px 10px;border-radius:12px;background:linear-gradient(#fff36b,#ffd21c);border:1.5px solid #e0a100;text-align:center;font-size:1.1em}
+.igK{display:flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border-radius:27px;background:linear-gradient(#fff36b,#ffd21c);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3)}.igK>span{flex:none;padding:7px 15px;border-radius:20px;background:#c30d17;color:#fff;font-size:17px;font-weight:800}.igK>div{flex:1;text-align:center;font-size:20px;font-weight:900;color:#d8141c}
+.igF{text-align:center}.igF>span{display:inline-block;padding:5px 19px;border-radius:20px;background:#083678;border:2px solid #ffe14a;color:#fff;font-size:17px;font-weight:800}.igF b{color:#ffe14a}
+.igW{position:absolute;left:0;bottom:0;width:100%;height:150px}`;
+    document.head.append(st);
+  };
+  const topicOf = i => [i.subject, i.grade ? "lớp " + String(i.grade).replace(/^Lớp\s*/i, "") : ""].filter(Boolean).join(" ");
+  const clean1 = t => plainTex(t).replace(/\s*\n\s*/g, " ").trim();
+  // nội dung nháp lấy thẳng từ nguồn (khi không có khoá Gemini)
+  function draftText() {
+    const q = A.q, L = q.type === "TN" ? "ABCDEF" : "abcdef", ops = q.options || [];
+    const body = String(q.solution || "").replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, "").replace(/\\(begin|end)\{(itemchoice|itemize|enumerate|center|align\*?|aligned)\}(\[[^\]]*\])?/g, "").replace(/\\itemch\b|\\item\b/g, "\n").replace(/\\\[([\s\S]*?)\\\]/g, (_, m) => "$" + m.trim() + "$").replace(/\\\\/g, "\n");
+    const st = plainTex(body).split(/\n+/).map(x => x.trim()).filter(Boolean).slice(0, 8);
+    let kl = "";
+    if (q.type === "TN") { const k = ops.findIndex(o => o.ok); if (k >= 0) kl = "Đáp án " + L[k] + ": " + clean1(ops[k].text); }
+    else if (q.type === "DS") kl = ops.map((o, k) => L[k] + ") " + (o.ok ? "Đúng" : "Sai")).join(" · ").replace(/\) /g, ")\u00a0");
+    else kl = clean1(q.answer || "");
+    const i = A.info || {};
+    return `[TIÊU ĐỀ]\n${String(i.lesson || topicOf(i) || "Luyện tập").replace(/^(.{60}\S*).*$/, "$1…")}\n[TÌNH HUỐNG]\nCâu ${A.no || 1}\n[PHÂN TÍCH]\n\n[DỮ KIỆN]\n\n[LỜI GIẢI]\n${st.map(x => x.replace(/\|/g, "\\vert ")).join("\n")}\n[KẾT LUẬN]\n${kl}\n[NHÃN]\n`;
+  }
+  const SEC = { "TIÊU ĐỀ": "title", "TÌNH HUỐNG": "sub", "PHÂN TÍCH": "pt", "DỮ KIỆN": "dk", "LỜI GIẢI": "lg", "KẾT LUẬN": "kl", "NHÃN": "nh" };
+  function parseText(t) {
+    const o = { title: [], sub: [], pt: [], dk: [], lg: [], kl: [], nh: [] }; let k = null;
+    for (const raw of String(t).split("\n")) { const m = /^\s*\[([^\]]+)\]\s*$/.exec(raw), s = m && SEC[m[1].trim().toUpperCase()]; if (s) k = s; else if (k && raw.trim()) o[k].push(raw.trim()); }
+    return o;
+  }
+  async function aiText() {
+    const q = A.q, L = q.type === "TN" ? "ABCD" : "abcd";
+    const out = await window.LHMAdmin.aiRaw([{ text: `Bạn là giáo viên ${topicOf(A.info || {})} Việt Nam, soạn chữ cho một tấm infographic giải câu hỏi dưới đây.
+Câu hỏi (LaTeX):
+${A.src || q.stem}
+Thứ tự phương án đang hiển thị: ${(q.options || []).map((o, k) => L[k] + ") " + clean1(o.text) + (o.ok ? " [ĐÚNG]" : "")).join("; ") || "không có"}
+Trả về DUY NHẤT JSON:
+{"kiemtra":"ok hoặc mô tả sai sót trong đề/đáp án/lời giải","tieude":"tên bài học hoặc chủ đề, tối đa 40 kí tự","tinhhuong":"tên tình huống của câu, tối đa 45 kí tự","phantich":["đúng 2 ý, mỗi ý tối đa 80 kí tự"],"dukien":["2-4 dòng, mỗi dòng một đại lượng đã cho"],"loigiai":[{"y":"tên bước ngắn","ct":"phép tính của bước, một dòng, trong $...$"}],"ketluan":"đáp số có đơn vị; trắc nghiệm ghi cả chữ cái phương án","nhan":["0-5 nhãn rất ngắn đặt lên ảnh minh hoạ, chữ thường không LaTeX, chỉ số liệu có trong đề, ví dụ F = 10 N, α = 30°, d = ?"]}
+Quy tắc: công thức LaTeX đặt trong $...$; số thập phân viết {,}; đơn vị trong \\\\mathrm{}. 2-4 bước giải. Câu đúng/sai: 4 bước, "y" là "a) Đúng" hoặc "a) Sai", "ct" là lí do ngắn. Không thêm dữ kiện, tính lại kết quả, không dùng kí tự | ngoài công thức.` }]);
+    let j; try { j = JSON.parse(out.replace(/^```(?:json)?\s*|```\s*$/g, "")); } catch { throw Error("AI trả nội dung không đúng định dạng, bấm soạn lại."); }
+    const ln = a => (Array.isArray(a) ? a : a ? [a] : []).map(x => String(x).replace(/\s*\n\s*/g, " ")).join("\n");
+    return { note: j.kiemtra, text: `[TIÊU ĐỀ]\n${j.tieude || ""}\n[TÌNH HUỐNG]\n${j.tinhhuong || ""}\n[PHÂN TÍCH]\n${ln(j.phantich)}\n[DỮ KIỆN]\n${ln(j.dukien)}\n[LỜI GIẢI]\n${ln((j.loigiai || []).map(b => `${b.y || ""} || ${b.ct || ""}`))}\n[KẾT LUẬN]\n${ln(j.ketluan)}\n[NHÃN]\n${ln(j.nhan)}\n` };
+  }
+  const stemPlain = () => { const q = A.q; return plainTex(q.stem).replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, "") + ((q.type === "DS" || q.type === "TN") ? "" : ""); };
+  const isWide = () => stemPlain().length + (A.q.options || []).reduce((n, o) => n + clean1(o.text).length + 4, 0) > 330;
+  const picPrompt = () => `Tạo MỘT bức ảnh khổ ngang ${isWide() ? "16:9 (toàn bộ người và vật nằm gọn trong dải giữa ảnh, trên dưới chừa thoáng)" : "5:4"}, CHÂN THỰC như ảnh chụp bằng máy ảnh chuyên nghiệp, đúng tình huống trong đề dưới đây. Không phải hoạt hình, không phải tranh vẽ, không 3D giả.
+Bối cảnh Việt Nam đời thường (đồng quê, đường làng, bến sông, xưởng, sân trường… chọn nơi hợp với đề). Nếu có người: người Việt trưởng thành không phải nhân vật nổi tiếng, khuôn mặt và bàn tay tự nhiên, trang phục giản dị, đang làm đúng hành động của đề.
+Bố cục: chụp ngang tầm mắt, thấy trọn người và toàn bộ vật thể liên quan, vật thể chính to rõ ở giữa, chừa khoảng trống phía trên và quanh vật để đặt nhãn. Ánh sáng ban ngày trong trẻo, màu tươi tự nhiên, nền xa hơi mờ, chi tiết sắc nét.
+Vật lí: tư thế, hướng chuyển động, góc nghiêng và tỉ lệ dài ngắn phải khớp số liệu của đề.
+TUYỆT ĐỐI không có chữ, số, công thức, mũi tên, khung, logo trong ảnh; không làm infographic. Nhãn sẽ được thêm sau.
+Nếu đề không có tình huống thực tế: chụp một vật hoặc cảnh đời thật gợi đúng chủ đề.
+
+ĐỀ: ${stemPlain()}`;
+  const movePrompt = () => `Làm bức ảnh đính kèm chuyển động thành clip CHÂN THỰC như quay thật, giữ nguyên khổ hình, khuôn mặt, trang phục và bối cảnh.
+Người và vật chuyển động tự nhiên, có trọng lượng, đúng chiều và đúng hiện tượng trong đề. Bước chân chạm đất chắc, không trượt; tay chân, vật thể không biến dạng. Gió nhẹ làm lay cây cỏ, vạt áo.
+Nhân vật và vật chính luôn nằm trong khung, gần giữa hình. Máy quay cố định, không zoom, không chuyển cảnh. Không chữ, không phụ đề, không lời thoại; chỉ có tiếng cảnh vật. Khung cuối gần giống khung đầu để lặp liền mạch.
+
+ĐỀ: ${stemPlain()}`;
+  const copyText = async t => { try { await navigator.clipboard.writeText(t); } catch { const x = document.createElement("textarea"); x.value = t; document.body.append(x); x.select(); document.execCommand("copy"); x.remove(); } };
+  // số liệu thuần (45 m, 10 m/s…) trong đề → tô đỏ
+  const redNum = t => t.replace(/\$([^$]+)\$/g, (m, x) => { const y = x.replace(/\\(?:text|mathrm|rm)\s*\{[^{}]*\}|\\[,;:! ]|~|\^\\circ|\\%/g, ""); return /\\(?:text|mathrm)/.test(x) && /\d/.test(y) && /^[\d.,{}\s\-+^]+$/.test(y) ? `\\textbf{${m}}` : m; });
+  // MathJax dùng chung glyph qua <use>: thay bằng nét vẽ thật để ảnh chụp không mất chữ, không lẫn màu
+  const inlineGlyphs = root => root.querySelectorAll("mjx-container svg use").forEach(u => {
+    const id = (u.getAttribute("href") || u.getAttribute("xlink:href") || "").slice(1), g = id && document.getElementById(id); if (!g) return;
+    const c = g.cloneNode(true); c.removeAttribute("id"); if (u.getAttribute("transform")) c.setAttribute("transform", u.getAttribute("transform")); u.replaceWith(c);
+  });
+  const loadImg = src => new Promise((res, rej) => { const m = new Image(); m.onload = () => res(m); m.onerror = () => rej(Error("Không mở được ảnh.")); m.src = src; });
+
+  // nhãn đặt trên tranh: vị trí theo tỉ lệ khung tranh, kéo được trên ảnh xem trước
+  const LAB = 34, labFont = `800 ${LAB}px "Montserrat","Be Vietnam Pro",Roboto,"Segoe UI",Arial,sans-serif`;
+  function labBox(g, l, p) { g.font = labFont; const w = g.measureText(l.t).width + 34, hh = LAB + 22; return { x: Math.max(p.x + 4, Math.min(p.x + p.w - w - 4, p.x + l.x * p.w - w / 2)), y: Math.max(p.y + 4, Math.min(p.y + p.h - hh - 4, p.y + l.y * p.h - hh / 2)), w, h: hh }; }
+  function syncLabels(old, names) { return names.slice(0, 8).map((t, k) => old.find(o => o.t === t) || { t, x: k % 2 ? .74 : .26, y: .1 + .14 * Math.floor(k / 2) }); }
+  let mix = null; // khung phụ để làm mềm mép tranh
+  // dựng khung chữ → { base, pic:{x,y,w,h,r}|null, hl:[…], small }
+  async function buildBase(text, media) {
+    const d = parseText(text), q = A.q, i = A.info || {}, L = q.type === "TN" ? "ABCDEF" : "abcdef", ops = q.options || [];
+    const host = document.createElement("div"); host.className = "igHost"; document.body.append(host);
+    try {
+      const wide = isWide();
+      const slot = [], R = (t, c = "") => { slot.push(t); return `<div class="${c}" data-r="${slot.length - 1}"></div>`; };
+      const box = (ic, t, body, k) => `<div class="igB" data-hl="${k}"><div class="igT">${ic} ${t}</div>${body}</div>`;
+      const li = a => a.map(x => `<div class="igLi"><span>▶</span>${R(x.replace(/^[-•]\s*/, ""))}</div>`).join("");
+      const short = ops.length && Math.max(...ops.map(o => clean1(o.text).replace(/\\[a-zA-Z]+/g, "x").length)) < (wide ? 34 : 11);
+      const opt = ops.length ? `<div class="igOp${short ? " c2" : ""}">${ops.map((o, k) => `<div><i>${L[k]})</i>${R(clean1(o.text))}</div>`).join("")}</div>` : "";
+      const steps = d.lg.map((x, k) => { const p = x.split("||"), a = p[0].trim(), b = p.slice(1).join("||").trim(); return `<div class="igSt" data-hl="lg${k}"><div class="igN">${k + 1}</div>${b ? R(a, "igHd") + R(b, "igY") : R(a, "igTx")}</div>`; }).join("");
+      const two = d.pt.length && d.dk.length;
+      host.innerHTML = `<div class="ig"><svg class="igW" viewBox="0 0 540 150" preserveAspectRatio="none"><path d="M0 14Q270 74 540 14V150H0z" fill="#ffd936"/><path d="M0 23Q270 83 540 23V150H0z" fill="#0b48a8"/><path d="M0 72Q270 130 540 72V150H0z" fill="#083678"/></svg><div class="igIn">
+<div class="igTop"><div class="igChip">${h(topicOf(i).toUpperCase())}</div>${R(d.title.join(" "), "igTitle")}${d.sub.length ? R(d.sub.join(" "), "igSub") : ""}</div>
+<div class="igRow r1${wide ? " one" : ""}">${box("📖", "Đề bài", R(redNum(q.stem || "")) + opt, "de")}<div class="igB igPic"></div></div>
+${d.pt.length || d.dk.length ? `<div class="igRow ${two ? "two" : "one"}">${d.pt.length ? box("🔍", "Phân tích", li(d.pt), "pt") : ""}${d.dk.length ? box("📋", "Dữ kiện", d.dk.map(x => R(x)).join(""), "dk") : ""}</div>` : ""}
+${steps ? `<div class="igB"><div class="igT">⚙️ Lời giải chi tiết</div>${steps}</div>` : ""}
+${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(d.kl.join(" "))}</div>` : ""}
+<div class="igF"><span>Lớp học thầy Minh • Zalo <b>0946 111 107</b></span></div></div></div>`;
+      const ig = host.firstElementChild, inn = ig.querySelector(".igIn"), pic = ig.querySelector(".igPic"), r1 = ig.querySelector(".r1");
+      for (const el of ig.querySelectorAll("[data-r]")) await A.renderInto(el, slot[+el.dataset.r]);
+      // hình có sẵn trong đề: đưa sang khung tranh khi chưa có tranh riêng
+      const figs = [...ig.querySelectorAll('[data-hl="de"] figure, [data-hl="de"] img')].filter(x => !x.parentElement.closest("figure"));
+      let hasPic = !!media;
+      if (figs.length === 1 && !media) { pic.append(figs[0]); hasPic = true; }
+      if (media && !media.fit) pic.classList.add("ph");
+      if (!hasPic) { pic.remove(); r1.className = "igRow r1 one nopic"; }
+      // cỡ chữ lớn nhất còn vừa trang; dòng công thức dài quá ô thì thu riêng dòng đó
+      const over = () => inn.scrollHeight > inn.clientHeight + 1;
+      let f = 20, tooLong = false; ig.style.setProperty("--f", f + "px");
+      while (over() && f > 10.5) { f -= .5; ig.style.setProperty("--f", f + "px"); }
+      for (const e of ig.querySelectorAll("[data-r]")) { const k = e.clientWidth / Math.max(1, e.scrollWidth); if (e.scrollWidth > e.clientWidth + 2) { if (k < .6) tooLong = true; e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * Math.max(.6, k * .98) + "px"; } }
+      tooLong = tooLong || over();
+      if (!hasPic) inn.style.justifyContent = "space-evenly";
+      for (const m of ig.querySelectorAll("img")) { m.loading = "eager"; if (!m.complete) await new Promise(r => { m.onload = m.onerror = r; setTimeout(r, 4000); }); }
+      inlineGlyphs(ig); await A.loadH2I();
+      const o = ig.getBoundingClientRect(), rc = (e, p = 0) => { const b = e.getBoundingClientRect(); return { x: (b.left - o.left - p) * PR, y: (b.top - o.top - p) * PR, w: (b.width + 2 * p) * PR, h: (b.height + 2 * p) * PR }; };
+      const hl = [...ig.querySelectorAll("[data-hl]")].map(e => { const b = rc(e, 4); if (e.querySelector(".igT")) { b.y -= 14 * PR; b.h += 14 * PR; } return b; });
+      const pr = media ? rc(pic, media.fit ? -2.5 : 5) : null;
+      const opt2 = { width: SW, height: SH, pixelRatio: PR };
+      if (/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent)) { try { await window.htmlToImage.toPng(ig, opt2); } catch {} }
+      const base = await loadImg(await window.htmlToImage.toPng(ig, opt2));
+      return { base, pic: pr, hl, f, tooLong, hasPic, nh: d.nh };
+    } finally { host.remove(); }
+  }
+  const rr = (g, x, y, w, hh, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + hh, r); g.arcTo(x + w, y + hh, x, y + hh, r); g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  function paint(g, B, media, t = -1, T = 12) {
+    g.drawImage(B.base, 0, 0, SW * PR, SH * PR);
+    if (media && B.pic) {
+      const e = media.el, mw = e.videoWidth || e.naturalWidth || e.width, mh = e.videoHeight || e.naturalHeight || e.height, p = B.pic;
+      // sơ đồ: thấy trọn hình; tranh/clip: phủ kín khung
+      let k = media.fit ? Math.min(p.w / mw, p.h / mh) * .96 : Math.max(p.w / mw, p.h / mh);
+      if (!media.fit && !media.video && t >= 0) k *= 1.03 - .03 * Math.cos(2 * Math.PI * t / T);
+      if (media.fit) { g.save(); rr(g, p.x, p.y, p.w, p.h, 22); g.clip(); g.fillStyle = "#fff"; g.fillRect(p.x, p.y, p.w, p.h); g.drawImage(e, p.x + (p.w - mw * k) / 2, p.y + (p.h - mh * k) / 2, mw * k, mh * k); g.restore(); }
+      else { // ảnh thật: mép mờ dần, hoà vào nền
+        const W = Math.round(p.w), H = Math.round(p.h);
+        if (!mix || mix.W !== W || mix.H !== H) { const c = document.createElement("canvas"), m = document.createElement("canvas"); c.width = m.width = W; c.height = m.height = H; const q = m.getContext("2d"), e1 = 46;
+          q.fillStyle = "#000"; q.fillRect(0, 0, W, H); q.globalCompositeOperation = "destination-in";
+          for (const [x1, y1] of [[W, 0], [0, H]]) { const gr = q.createLinearGradient(0, 0, x1, y1), z = e1 / (x1 || y1); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(z, "#000"); gr.addColorStop(1 - z, "#000"); gr.addColorStop(1, "rgba(0,0,0,0)"); q.fillStyle = gr; q.fillRect(0, 0, W, H); }
+          mix = { W, H, c, m }; }
+        const q = mix.c.getContext("2d"); q.globalCompositeOperation = "copy"; q.drawImage(e, (W - mw * k) / 2, (H - mh * k) / 2, mw * k, mh * k); q.globalCompositeOperation = "destination-in"; q.drawImage(mix.m, 0, 0); g.drawImage(mix.c, p.x, p.y);
+      }
+      for (const l of media.lab || []) { const b = labBox(g, l, p); g.save(); g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 8; g.fillStyle = "#fff6d6"; rr(g, b.x, b.y, b.w, b.h, b.h / 2); g.fill(); g.shadowBlur = 0; g.lineWidth = 3; g.strokeStyle = "#d9a400"; g.stroke(); g.fillStyle = /\?/.test(l.t) ? "#d8141c" : "#0b2f73"; g.font = labFont; g.textBaseline = "middle"; g.fillText(l.t, b.x + 17, b.y + b.h / 2 + 2); g.restore(); }
     }
+    if (t >= 0 && B.hl.length) {
+      const d = (T - 1) / B.hl.length, n = Math.floor((t - .3) / d), u = (t - .3) - n * d;
+      if (n >= 0 && n < B.hl.length) { const b = B.hl[n]; g.save(); g.globalAlpha = Math.max(0, Math.min(1, u / .25, (d - u) / .25)); g.strokeStyle = "#ff9d00"; g.lineWidth = 8; g.shadowColor = "#ffb52c"; g.shadowBlur = 24; rr(g, b.x, b.y, b.w, b.h, Math.min(30, b.h / 2)); g.stroke(); g.restore(); }
+    }
+  }
+  async function record(B, media, onT) {
+    const c = document.createElement("canvas"); c.width = SW * PR; c.height = SH * PR; const g = c.getContext("2d", { alpha: false });
+    const v = media && media.video ? media.el : null, D = v && isFinite(v.duration) && v.duration > 1 ? v.duration : 0;
+    const T = D ? D * Math.max(1, Math.ceil(12 / D - .05)) : Math.max(12, B.hl.length * 2.2);
+    paint(g, B, media, 0, T); const st = c.captureStream(30); let ac;
+    if (v) { v.loop = true; v.currentTime = 0;
+      try { ac = new AudioContext(); const s2 = v.captureStream ? v.captureStream() : null, a = s2 && s2.getAudioTracks()[0]; if (a) { const ds = ac.createMediaStreamDestination(); ac.createMediaStreamSource(new MediaStream([a])).connect(ds); st.addTrack(ds.stream.getAudioTracks()[0]); } } catch {}
+      await v.play().catch(() => {}); }
+    const au = st.getAudioTracks().length > 0;
+    const mime = (au ? ["video/mp4;codecs=avc1.4D0028,mp4a.40.2", "video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"] : ["video/mp4;codecs=avc1.4D0028", "video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm"]).find(m => MediaRecorder.isTypeSupported(m));
+    const rec = new MediaRecorder(st, { ...(mime ? { mimeType: mime } : {}), videoBitsPerSecond: 8e6 }), ch = [];
+    rec.ondataavailable = e => e.data.size && ch.push(e.data); const done = new Promise((r, j) => { rec.onstop = r; rec.onerror = e => j(e.error || Error("Trình duyệt không ghi được video.")); });
+    rec.start(1000); const t0 = performance.now();
+    await new Promise(res => { const f = () => { const t = (performance.now() - t0) / 1000; paint(g, B, media, Math.min(t, T), T); onT(t, T); t < T ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+    rec.stop(); await done; st.getTracks().forEach(x => x.stop()); if (ac) ac.close(); if (v) v.pause();
+    return new Blob(ch, { type: rec.mimeType || mime });
+  }
+  function open(api) {
+    A = api; css(); css2();
+    if (A.gem) { // giữ Shift: chép prompt tranh + mở Gemini ngay
+      copyText(picPrompt()); try { A.gem.location.href = GEM; } catch {}
+      A.toast && A.toast("✅ Đã chép prompt tranh – dán vào Gemini, rồi đem tranh về nút 🎬 để ghép."); return;
+    }
+    let media = null, B = null, busy = false, dead = false;
+    const box = document.createElement("div"); box.className = "vdWrap";
+    box.innerHTML = `<div class="vdBox igBox"><div class="vdTop"><h3>🎬 Video infographic${A.no ? " – Câu " + A.no : ""}</h3><button class="btn sm ghost" data-p="x">✕ Đóng</button></div>
+      <p class="muted sm" style="margin:6px 0">Chữ và công thức do web dựng từ đề gốc. Gemini chỉ vẽ tranh.</p>
+      <h4>1. Tranh minh hoạ</h4><div class="vdCtl"><button class="btn sm primary" data-p="pic">✨ Chép prompt ảnh thật, mở Gemini</button><button class="btn sm" data-p="move">🎞 Chép prompt làm ảnh chuyển động</button><button class="btn sm" data-p="dia">📈 AI vẽ sơ đồ, đồ thị</button></div>
+      <div class="vdCtl"><label class="btn sm primary" style="cursor:pointer">⬆ Tải tranh hoặc clip lên<input type="file" accept="image/*,video/*" hidden></label><button class="btn sm ghost" data-p="nopic" hidden>Bỏ tranh</button></div>
+      <p class="muted sm" style="margin:0">Trong Gemini hãy bấm tải ảnh hoặc clip về máy, đừng chụp màn hình.</p>
+      <canvas class="igPrev" width="${SW * PR}" height="${SH * PR}"></canvas><div class="igMsg" role="status"></div>
+      <h4>2. Xuất</h4><div class="vdCtl"><button class="btn primary" data-p="vid">🎬 Tạo video</button><button class="btn" data-p="png">🖼 Tải ảnh PNG</button></div>
+      <h4>3. Sửa chữ (nếu cần)</h4><p class="muted sm" style="margin:0 0 4px">Mỗi dòng một ý. Lời giải viết: Tên bước || $công thức$. Nhãn: mỗi dòng một nhãn hiện trên ảnh.</p><textarea spellcheck="false" aria-label="Nội dung infographic"></textarea>
+      <div class="vdCtl"><button class="btn sm primary" data-p="draw">🔄 Vẽ lại</button><button class="btn sm" data-p="ai">🤖 AI soạn lại</button><button class="btn sm ghost" data-p="old">📋 Prompt vở ô ly (cũ)</button></div></div>`;
+    document.body.append(box);
+    const $ = p => box.querySelector(`[data-p=${p}]`), ta = box.querySelector("textarea"), cv = box.querySelector("canvas"), msgEl = box.querySelector(".igMsg"), inp = box.querySelector("input[type=file]");
+    const msg = (t, bad) => { msgEl.textContent = t; msgEl.classList.toggle("bad", !!bad); };
+    const run = async fn => { if (busy) return; busy = true; box.querySelectorAll("button:not([data-p=x])").forEach(b => b.disabled = true); inp.disabled = true;
+      try { await fn(); } catch (e) { msg("❌ " + e.message, true); } finally { busy = false; inp.disabled = false; box.querySelectorAll("button").forEach(b => b.disabled = false); $("nopic").hidden = !media; } };
+    let note = "";
+    let labs = [];
+    const draw = async () => { msg("Đang dựng khung chữ…"); B = await buildBase(ta.value, media); if (dead) return; labs = syncLabels(labs, B.nh); if (media) media.lab = labs; paint(cv.getContext("2d"), B, media);
+      if (B.tooLong) msg("⚠️ Nội dung quá dài so với một trang. Hãy rút gọn lời giải ở mục 3 rồi bấm Vẽ lại.", true);
+      else if (note) msg("⚠️ AI báo: " + note, true);
+      else if (B.f < 13) msg("⚠️ Chữ hơi nhỏ. Nên rút gọn lời giải ở mục 3.", true);
+      else msg(B.hasPic ? media && labs.length ? "Kéo các nhãn trên ảnh vào đúng chỗ, rồi tạo video." : "Soát lại chữ, rồi tạo video." : "Khung đã xong. Thêm tranh để đẹp hơn."); };
+    const compose = async () => { note = ""; msg("AI đang soạn phân tích, dữ kiện, lời giải…"); const r = await aiText(); ta.value = r.text; if (r.note && !/^\s*ok\b/i.test(r.note)) note = r.note; };
+    const drop = () => { if (media && media.url) URL.revokeObjectURL(media.url); media = null; };
+    const setFile = async f => { let m; const url = URL.createObjectURL(f);
+      if (/^video\//.test(f.type)) { const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = url;
+        await new Promise((r, j) => { v.onloadeddata = r; v.onerror = () => j(Error("Không mở được clip này.")); setTimeout(() => j(Error("Clip tải quá lâu.")), 20000); }); m = { el: v, video: true, url }; }
+      else m = { el: await loadImg(url), url };
+      drop(); media = m; await draw();
+      const w = m.el.videoWidth || m.el.naturalWidth, hh = m.el.videoHeight || m.el.naturalHeight; if (hh > w * 1.5) msg("⚠️ Hình này rất dọc, có thể là cả tấm infographic hoặc ảnh chụp màn hình. Ở đây chỉ cần bức tranh minh hoạ.", true); };
+    // kéo nhãn ngay trên ảnh xem trước
+    let grab = null; const at = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * cv.width / b.width, (e.clientY - b.top) * cv.height / b.height]; };
+    const hit = (x, y) => media && B && B.pic && [...labs].reverse().find(l => { const b = labBox(cv.getContext("2d"), l, B.pic); return x > b.x - 14 && x < b.x + b.w + 14 && y > b.y - 14 && y < b.y + b.h + 14; });
+    cv.addEventListener("touchstart", e => { if (hit(...at(e.touches[0]))) e.preventDefault(); }, { passive: false });
+    cv.addEventListener("pointerdown", e => { if (busy) return; const [x, y] = at(e); grab = hit(x, y); if (grab) { cv.setPointerCapture(e.pointerId); e.preventDefault(); } });
+    cv.addEventListener("pointermove", e => { if (!grab) return; const [x, y] = at(e), p = B.pic; grab.x = Math.max(0, Math.min(1, (x - p.x) / p.w)); grab.y = Math.max(0, Math.min(1, (y - p.y) / p.h)); paint(cv.getContext("2d"), B, media); });
+    cv.addEventListener("pointerup", () => { grab = null; }); cv.addEventListener("pointercancel", () => { grab = null; });
+    inp.onchange = () => { const f = inp.files[0]; inp.value = ""; if (f) run(() => setFile(f)); };
+    const go = async (t, m) => { await copyText(t); window.open(GEM, "_blank", "noopener"); msg(m); };
+    box.addEventListener("click", e => {
+      const p = e.target.closest("[data-p]")?.dataset.p; if (!p) return;
+      if (p === "x") { if (busy && !confirm("Đang xử lý, đóng luôn?")) return; dead = true; drop(); box.remove(); }
+      else if (p === "pic") go(picPrompt(), "✅ Đã chép. Dán vào Gemini, tải tranh về rồi bấm Tải tranh lên.");
+      else if (p === "move") go(movePrompt(), "✅ Đã chép. Trong Gemini chọn công cụ Video, đính kèm bức tranh, dán prompt rồi tải clip về.");
+      else if (p === "old") { dead = true; drop(); box.remove(); openOld(); }
+      else if (p === "nopic") run(async () => { drop(); await draw(); });
+      else if (p === "draw") run(async () => { note = ""; await draw(); });
+      else if (p === "ai") run(async () => { await compose(); await draw(); });
+      else if (p === "dia") run(async () => { msg("AI đang vẽ sơ đồ…"); let s = await window.LHMAdmin.aiDiagram(A.src || A.q.stem, "Không ghi đáp số. Chữ to, nét đậm."); const im = await loadImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(typeof s === "string" ? s : s.svg)); drop(); media = { el: im, fit: true }; await draw(); });
+      else if (p === "png") run(async () => { if (!B) await draw(); const c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; paint(c.getContext("2d"), B, media); const b = await new Promise(r => c.toBlob(r, "image/png")); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `Infographic cau ${A.no || 1}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); msg("✅ Đã tải ảnh."); });
+      else if (p === "vid") run(async () => { if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) throw Error("Trình duyệt này chưa ghi được video. Hãy dùng Chrome bản mới."); if (!B) await draw();
+        const b = await record(B, media, (t, T) => msg(`Đang ghi ${Math.min(T, t).toFixed(0)}/${T.toFixed(0)} giây. Giữ nguyên trang này, đừng khoá màn hình.`)); if (dead) return; if (!b.size) throw Error("Bản ghi trống, thử lại."); msg("✅ Đã tạo xong video."); A.showResult(b, true, { info: "1080×1920" }); });
+    });
+    ta.value = draftText();
+    run(async () => { let e1 = ""; if (window.LHMAdmin?.hasAI()) { try { await compose(); } catch (e) { e1 = e.message; } } if (dead) return; await draw(); if (e1) msg("⚠️ AI chưa soạn được (" + e1.slice(0, 120) + "). Đang dùng lời giải gốc.", true); });
+  }
+  function openOld() {
+    let kind = "video";
     const box = document.createElement("div"); box.className = "vdWrap";
     box.innerHTML = `<div class="vdBox"><div class="vdTop"><h3>📋 Prompt Gemini${A.no ? " – Câu " + A.no : ""}</h3><button class="btn sm ghost" data-p="x">✕ Đóng</button></div>
-      <div class="vdCtl"><select data-p="k"><option value="ig2">① Ảnh infographic sinh động</option><option value="move">② Làm tranh trong ảnh chuyển động</option><option value="video">🎬 Video vở ô ly (V110)</option><option value="ig">🖼 Infographic vở ô ly (V108)</option></select>
+      <div class="vdCtl"><select data-p="k"><option value="video">🎬 Video vở ô ly (V110)</option><option value="ig">🖼 Infographic vở ô ly (V108)</option></select>
       <button class="btn sm primary" data-p="go">✨ Chép &amp; mở Gemini</button><button class="btn sm" data-p="copy">📋 Chỉ chép</button></div>
-      <p class="muted sm" style="margin:6px 0">Bấm <b>Chép &amp; mở Gemini</b>, rồi dán (Ctrl+V) vào Gemini và gửi. Kiểu infographic sinh động làm 2 bước: gửi <b>①</b> để lấy ảnh, soát lại chữ và số; rồi chọn công cụ <b>Video</b> trong Gemini (nếu tài khoản có), đính kèm ảnh đó và gửi <b>②</b>.</p>
+      <p class="muted sm" style="margin:6px 0">Bấm <b>Chép &amp; mở Gemini</b>, rồi dán (Ctrl+V) vào Gemini và gửi. Muốn ra video thì chọn công cụ <b>Video</b> trong Gemini (nếu tài khoản có).</p>
       <textarea style="width:100%;height:55vh;font:13px/1.45 ui-monospace,Consolas,monospace" spellcheck="false"></textarea></div>`;
     document.body.append(box);
     const ta = box.querySelector("textarea"), cb = box.querySelector("[data-p=copy]"), gb = box.querySelector("[data-p=go]");
