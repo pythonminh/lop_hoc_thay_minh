@@ -81,6 +81,7 @@
 .igRow.r1.one>.igPic.simw{min-height:232px}
 .ig.cp .igSt{grid-template-columns:28px fit-content(42%) minmax(0,1fr);align-items:center;margin-top:5px}.ig.cp .igN{width:27px;height:27px;font-size:15px;line-height:23px}.ig.cp .igY{grid-column:3;margin-top:0;padding:3px 8px;font-size:1em}.ig.cp .igTx{grid-column:2/4}.ig.cp .igK>div{font-size:16.5px}.ig.cp .igIn{gap:9px}
 .ig.sc .igIn{justify-content:flex-start}.ig.sc .igRow.r1{flex:none}.ig.sc .igF{margin-top:auto}.ig.sc .igY{font-size:1em;line-height:1.42;padding:6px 12px}.ig.sc .igY.tx{text-align:left}.ig.sc .igSt+.igSt{margin-top:9px}
+.igDf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34%);gap:10px;align-items:center}.igDr{display:flex;flex-direction:column;align-items:center;gap:6px}.igDr figure{margin:0;width:100%;text-align:center}.igDr img,.igDr svg{width:auto!important;height:auto!important;max-width:100%!important;max-height:132px!important}
 .igPic.ph{background:none;border:0;box-shadow:none}
 .igT{position:absolute;top:-15px;left:10px;height:28px;padding:0 13px 0 9px;border-radius:14px;background:linear-gradient(#2f8bf5,#0b48a8);border:1.5px solid #fff;color:#fff;font-weight:800;font-size:15.5px;line-height:24px;white-space:nowrap}
 .igB b,.igB strong{color:#d8141c;font-weight:800}.igOp{display:grid;gap:3px 10px;margin-top:4px}.igOp.fr{row-gap:9px}.igOp.c2{grid-template-columns:1fr 1fr}.igOp>div{display:flex;gap:6px;align-items:center}.igOp>div>i{font-style:normal;font-weight:800;color:#0b48c8}
@@ -120,6 +121,13 @@
   // trắc nghiệm, đúng/sai: kết luận lấy thẳng từ đáp án nguồn, không nhờ AI chép
   function sureKL() { const q = A.q, ops = q.options || []; if (q.type === "TN") { const k = ops.findIndex(o => o.ok); return k < 0 ? "" : "Chọn " + "ABCDEF"[k] + ": " + clean1(ops[k].text); }
     return q.type === "DS" ? ops.map((o, k) => "abcdef"[k] + ")\u00a0" + (o.ok ? "Đúng" : "Sai")).join(" · ") : ""; }
+  // đọc JSON của AI: AI hay viết LaTeX với MỘT dấu \\ (\\int, \\frac, \\,) nên JSON hỏng → nhân đôi các dấu đó trước khi đọc
+  function parseAI(out) {
+    let t = String(out).replace(/^\s*```(?:json)?\s*|```\s*$/g, "").trim(); const a = t.indexOf("{"), b = t.lastIndexOf("}"); if (a >= 0 && b > a) t = t.slice(a, b + 1);
+    const fix = t.replace(/\\([\s\S])([a-zA-Z0-9]*)/g, (m, c, rest) => { if (c === "\\" || c === '"' || c === "/") return m;
+      if (c === "u" && /^[0-9a-fA-F]{4}/.test(rest)) return m; if (c === "n" && !/^(eq|e|u|abla|otin|exists|ot|mid)$/.test(rest)) return m; if (/[bfrt]/.test(c) && !rest) return m; return "\\\\" + c + rest; });
+    for (const v of [fix, t, fix.replace(/,\s*([}\]])/g, "$1")]) { try { return JSON.parse(v); } catch {} } return null;
+  }
   const simLines = p => p && p.mau ? Object.entries(p).filter(([k, v]) => /^[A-Za-z0-9]+$/.test(k) && v !== "" && v != null && typeof v !== "object").map(([k, v]) => k + ": " + String(v).replace(/\s+/g, " ").trim()).join("\n") : "";
   // AI điền mô phỏng theo gợi ý của giáo viên
   async function aiSim(hint, cur) {
@@ -130,7 +138,7 @@ DANH SÁCH MẪU: ${window.LHMSim.GUIDE}
 Đang chọn: ${cur || "chưa có"}
 YÊU CẦU CỦA GIÁO VIÊN (ưu tiên cao nhất, số giáo viên đưa thì dùng đúng số đó): ${hint || "tự chọn mẫu hợp nhất với đề"}
 Trả về DUY NHẤT một JSON phẳng {"mau":"...", ...các thông số}. Đổi đúng đơn vị ghi ở mẫu. Không bịa số: thông số đề và giáo viên đều không cho thì bỏ qua. Không mẫu nào hợp thì trả {"mau":""}.` }]);
-    let j; try { j = JSON.parse(out.replace(/^```(?:json)?\s*|```\s*$/g, "")); } catch { throw Error("AI trả lời không đúng định dạng, thử lại."); }
+    let j = parseAI(out); if (!j) throw Error("AI trả lời không đúng định dạng, thử lại.");
     if (j && j.mophong) j = j.mophong; if (!j || !j.mau || !window.LHMSim.FIELDS[j.mau]) throw Error("AI không tìm được mẫu hợp với gợi ý này. Hãy tự chọn mẫu trong danh sách."); return simLines(j);
   }
   // các con số ở lời giải gốc phải có mặt trong lời giải AI viết; trả về những số bị thiếu
@@ -154,7 +162,7 @@ TRÌNH BÀY ĐỦ Ý để học sinh yếu đọc hiểu, không tóm tắt c�
 - Câu đúng/sai: 4 bước, "y" là "a) Đúng" hoặc "a) Sai", "ct" nêu căn cứ và phép tính.` : `2-4 bước giải. Câu đúng/sai: 4 bước, "y" là "a) Đúng" hoặc "a) Sai", "ct" là lí do ngắn.`} Không thêm dữ kiện, tính lại kết quả, không dùng kí tự | ngoài công thức. Mọi công thức kể cả ở "ketluan" phải nằm trong $...$.
 DANH SÁCH MẪU MÔ PHỎNG: ${window.LHMSim ? window.LHMSim.GUIDE : ""}
 "doc" là lời thầy giảng để đọc thành tiếng. ${full ? `Giảng CHẬM, CHÍNH XÁC, ĐỦ Ý, bám đúng nội dung từng bước ở "loigiai": "de" 1-2 câu nêu điều đã cho và điều cần tìm, không đọc các phương án; "phantich" 1 câu nêu hướng giải; "dukien" 1 câu nếu có số liệu hoặc phải đổi đơn vị, không thì để trống; "buoc" có ĐÚNG số phần tử như "loigiai", mỗi phần tử 2-3 câu ngắn (25-45 từ): làm gì, vì sao, công thức và phép tính đọc bằng lời, ra kết quả gì; "ketluan" 1 câu nêu đáp án. Mỗi câu một ý.` : `CỰC GỌN, cả bài không quá 80 từ: "de" một câu tối đa 25 từ, không đọc các phương án; "phantich", "dukien" để trống; "buoc" có ĐÚNG số phần tử như "loigiai", mỗi phần tử một câu tối đa 18 từ; "ketluan" một câu nêu đáp án.`} Không chào hỏi, không nói câu đệm thừa, không nhắc tới giọng đọc. TUYỆT ĐỐI không LaTeX, không kí hiệu; công thức, số và đơn vị viết bằng chữ như người đọc (ví dụ "ba phần hai ca tê", "mét trên giây"). Không nói đáp án trước "ketluan".` }]);
-    let j; try { j = JSON.parse(out.replace(/^```(?:json)?\s*|```\s*$/g, "")); } catch { throw Error("AI trả nội dung không đúng định dạng, bấm soạn lại."); }
+    const j = parseAI(out); if (!j || !Array.isArray(j.loigiai)) throw Error("AI trả nội dung không đúng định dạng");
     // AI đôi khi quên nhân đôi dấu \\ trong JSON: \\frac, \\text, \\vec… biến thành kí tự điều khiển → khôi phục
     const uc = x => String(x).replace(/\f/g, "\\f").replace(/\t(?=[a-z])/g, "\\t").replace(/[\b]/g, "\\b").replace(/\v/g, "\\v").replace(/\r(?=[a-z])/g, "\\r").replace(/\n(?=eq\b|abla\b|u\b)/g, "\\n");
     const ln = a => (Array.isArray(a) ? a : a ? [a] : []).map(x => joinEq(wrapMath(uc(x).replace(/\s*\n\s*/g, " "))).replace(/\\frac/g, "\\dfrac")).join("\n");
@@ -203,7 +211,7 @@ ${scene.dong ? "CHUYỂN ĐỘNG: " + scene.dong : "ĐỀ: " + stemPlain()}`;
 1) Ảnh (hoặc mô phỏng, là một khung hình đang chuyển động) có khớp tình huống của đề và đúng vật lí không, có dính chữ hoặc chi tiết biến dạng không?
 2) Chọn chỗ đặt tâm cho từng nhãn sau, sát vật mà nhãn nói tới, không che mặt người, không chồng nhau: ${JSON.stringify(names)}
 Trả về DUY NHẤT JSON: {"loi":"để trống nếu ảnh dùng được, nếu không thì ghi ngắn gọn chỗ sai","nhan":[{"t":"nguyên văn nhãn","x":0.5,"y":0.5}]} với x, y từ 0 đến 1, gốc ở góc trên bên trái.` }]);
-    return JSON.parse(out.replace(/^```(?:json)?\s*|```\s*$/g, ""));
+    return parseAI(out);
   }
   // nhãn đặt trên tranh: vị trí theo tỉ lệ khung tranh, kéo được trên ảnh xem trước
   const LAB = 34, labFont = `800 ${LAB}px "Montserrat","Be Vietnam Pro",Roboto,"Segoe UI",Arial,sans-serif`;
@@ -237,9 +245,14 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
 <div class="igF"><span>Lớp học thầy Minh • Zalo <b>0946 111 107</b></span></div></div></div>`;
       const ig = host.firstElementChild, inn = ig.querySelector(".igIn"), pic = ig.querySelector(".igPic"), r1 = ig.querySelector(".r1");
       for (const el of ig.querySelectorAll("[data-r]")) await A.renderInto(el, slot[+el.dataset.r]);
+      // đợi hình tải xong rồi mới đo chỗ, không thì khung đề phình ra sau khi đã xếp
+      for (const m of ig.querySelectorAll("img")) { m.loading = "eager"; if (!m.complete || !m.naturalWidth) await new Promise(r => { m.addEventListener("load", () => setTimeout(r, 0), { once: true }); m.addEventListener("error", r, { once: true }); setTimeout(r, 5000); }); }
       // hình có sẵn trong đề: đưa sang khung tranh khi chưa có tranh riêng
       const figs = [...ig.querySelectorAll('[data-hl="de"] figure, [data-hl="de"] img')].filter(x => !x.parentElement.closest("figure"));
       let hasPic = !!media;
+      // đã có mô phỏng/ảnh riêng: hình của đề thu nhỏ, nằm bên phải chữ
+      if (figs.length && media) { const bx = ig.querySelector('[data-hl="de"]'), row = document.createElement("div"), l = document.createElement("div"), rt = document.createElement("div"); row.className = "igDf"; rt.className = "igDr"; const flat = figs.map(f => f.closest("figure") || f); let par = flat[0].parentElement;
+        flat.forEach(f => rt.append(f)); [...bx.children].filter(e => !e.classList.contains("igT")).forEach(e => l.append(e)); row.append(l, rt); bx.append(row); while (par && par !== l && l.contains(par) && !par.textContent.trim() && !par.querySelector("svg,img")) { const up = par.parentElement; par.remove(); par = up; } l.querySelectorAll("*").forEach(e => { const d = getComputedStyle(e).display; if (d.includes("grid") || d.includes("flex")) if (!e.closest(".igOp") && !e.closest("mjx-container") && e.children.length < 2) e.style.display = "block"; }); }
       if (figs.length === 1 && !media) { pic.append(figs[0]); hasPic = true; }
       if (media && !media.fit) pic.classList.add("ph");
       if (!hasPic) { pic.remove(); r1.className = "igRow r1 one nopic"; }
@@ -267,7 +280,6 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
       for (const e of ig.querySelectorAll("[data-r]")) { const k = e.clientWidth / Math.max(1, e.scrollWidth); if (e.scrollWidth > e.clientWidth + 2) { if (k < .6) tooLong = true; e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * Math.max(.6, k * .98) + "px"; } }
       tooLong = tooLong || (!many && over());
       if (!hasPic) inn.style.justifyContent = "space-evenly";
-      for (const m of ig.querySelectorAll("img")) { m.loading = "eager"; if (!m.complete) await new Promise(r => { m.onload = m.onerror = r; setTimeout(r, 4000); }); }
       inlineGlyphs(ig); await A.loadH2I();
       const o = ig.getBoundingClientRect(), rc = (e, p = 0) => { const b = e.getBoundingClientRect(); return { x: (b.left - o.left - p) * PR, y: (b.top - o.top - p) * PR, w: (b.width + 2 * p) * PR, h: (b.height + 2 * p) * PR }; };
       const hls = () => [...ig.querySelectorAll("[data-hl]")].filter(e => e.offsetWidth).map(e => { const b = rc(e, 4); b.k = e.dataset.hl; if (e.querySelector(".igT")) { b.y -= 14 * PR; b.h += 14 * PR; } return b; });
@@ -389,8 +401,8 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
       else if (B.f < 13) msg("⚠️ Chữ hơi nhỏ. Nên rút gọn lời giải ở phần Sửa chữ.", true);
       else msg(B.hasPic ? media && !media.sim && media.showLab && labs.length ? "Kéo các nhãn trên ảnh vào đúng chỗ, rồi tạo video." : "Soát lại chữ, rồi tạo video." : "Khung đã xong. Thêm tranh để đẹp hơn."); };
     let composed = false;
-    let warn = "";
-    const compose = async () => { composed = false; note = ""; warn = ""; msg("AI đang soạn phân tích, dữ kiện, lời giải…"); const r = await aiText($("lg").value === "full"); ta.value = r.text; readScene(); showSim(); composed = true; warn = $("lg").value === "full" ? missing(r.text) : ""; if (r.note && !/^\s*ok\b/i.test(r.note)) note = r.note; };
+    let warn = "", edited = false;
+    const compose = async () => { composed = false; note = ""; warn = ""; msg("AI đang soạn phân tích, dữ kiện, lời giải…"); let r; for (let i = 0; ; i++) { try { r = await aiText($("lg").value === "full"); break; } catch (e) { if (dead) return; const m = String(e.message); if (i >= 2 || /API key|khóa|khoá|permission|invalid.*key/i.test(m)) throw Error("AI chưa soạn được: " + (/quota|exceeded|429/i.test(m) ? "khoá Gemini đã hết hạn mức, thử lại sau ít phút hoặc đổi khoá." : /overload|unavailable|503|high demand/i.test(m) ? "máy chủ Gemini đang quá tải, thử lại sau ít phút." : m.slice(0, 160))); msg(`AI trả lời lỗi, đang thử lại lần ${i + 2}…`); await new Promise(z => setTimeout(z, 2500 * (i + 1))); } } ta.value = r.text; readScene(); showSim(); composed = true; warn = $("lg").value === "full" ? missing(r.text) : ""; if (r.note && !/^\s*ok\b/i.test(r.note)) note = r.note; };
     const drop = () => { if (media && media.url) URL.revokeObjectURL(media.url); media = null; };
     const setFile = async f => { let m; const url = URL.createObjectURL(f);
       if (/^video\//.test(f.type)) { const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = url;
@@ -431,7 +443,7 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
     let sT = null;
     const liveSim = () => { clearTimeout(sT); sT = setTimeout(() => { if (dead || busy || !media || !media.sim) return; try { media.sim = SM.make(SM.parse(parseText(ta.value).sim)); msg("🧪 " + media.sim.name + ". Soát số liệu, rồi tạo video."); } catch (e) { msg("⚠️ " + e.message, true); } }, 350); };
     sSel.onchange = () => { setSim(simLines({ mau: sSel.value })); showSim(); pushSim(); liveSim(); };
-    sFs.addEventListener("input", () => { pushSim(); liveSim(); }); ta.addEventListener("change", () => { showSim(); });
+    sFs.addEventListener("input", () => { pushSim(); liveSim(); }); ta.addEventListener("change", () => { showSim(); }); ta.addEventListener("input", () => { edited = true; });
     const fillSim = async () => { if (!SM) throw Error("Chưa tải được bộ mô phỏng, hãy tải lại trang."); if (!window.LHMAdmin?.hasAI()) throw Error("Cần khoá Gemini để AI điền. Không có khoá thì tự chọn mẫu và điền số."); msg("AI đang chọn mẫu và điền số…"); setSim(await aiSim(sHint.value.trim(), parseText(ta.value).sim.join(", "))); showSim(); await drawSim(); };
     const live = setInterval(() => { if (dead) return clearInterval(live); if (media && media.sim && B && B.pic && !busy && !document.hidden) { media.pt = performance.now() / 1000; paint(cv.getContext("2d"), B, media); } }, 50);
     const drawDia = async () => { msg("AI đang vẽ sơ đồ…"); const s = await window.LHMAdmin.aiDiagram(A.src || A.q.stem, (isWide() ? "Khổ ngang rất rộng, viewBox 0 0 900 340, hình trải kín khung." : "viewBox 0 0 600 480, hình trải kín khung.") + " Không ghi đáp số, không khoanh đáp án. Chữ cỡ 26–32, nét đậm 4, nhãn không chồng nhau. Đồ thị phải đúng dạng hàm: tỉ lệ thuận là ĐƯỜNG THẲNG qua gốc toạ độ, không vẽ cong."); const im = await loadImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(cropSvg(typeof s === "string" ? s : s.svg))); drop(); media = { el: im, fit: true }; await draw(); };
@@ -443,7 +455,7 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
       const kind = $("kind").value;
       if (!window.LHMAdmin?.hasAI()) throw Error("Chưa có khoá Gemini. Nhập ở Giáo viên › ⚙ Cài đặt, hoặc mở phần “Tự làm từng bước”.");
       if (kind === "clip" && !confirm("Google sẽ tính phí khoảng 1 USD vào khoá Gemini của Thầy cho mỗi clip. Tiếp tục?")) return;
-      if (!composed) await compose(); if (dead) return;
+      if (!composed && (!edited || confirm("AI chưa soạn được câu này. Cho AI soạn lại? Phần chữ Thầy vừa sửa sẽ bị thay."))) await compose(); if (dead) return;
       if (note) { await draw(); msg("⚠️ AI thấy đề hoặc lời giải có vấn đề: " + note + " Sửa chữ rồi bấm Làm tự động lại.", true); note = ""; return; } // dừng trước khi tốn tiền
       if ($("voice").value && !speech(parseText(ta.value).ld).length) throw Error("Chưa có lời đọc. Bấm “AI soạn lại”, hoặc chọn Không giọng đọc."); // kiểm tra trước khi tốn tiền tạo ảnh
       // mô phỏng là bắt buộc: thiếu mẫu hoặc thiếu số thì nhờ AI chọn lại, vẫn không được thì dựng mô hình tự do, cuối cùng mới dùng sơ đồ
@@ -492,11 +504,14 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
       else if (p === "pg") { if (B && B.sc) { B.view = ((B.view || 0) + 1) % B.sc.length; showPg(); paint(cv.getContext("2d"), B, media); } }
       else if (p === "auto") run(auto);
       else if (p === "png") run(async () => { if (!B) await draw(); const keep = B.view; for (const n of B.sc ? B.sc.map((x, i) => i + 1) : [0]) { if (n) B.view = n - 1; const c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; paint(c.getContext("2d"), B, media); const b = await new Promise(r => c.toBlob(r, "image/png")); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `Infographic cau ${A.no || 1}${n ? " phan " + n : ""}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); await new Promise(r => setTimeout(r, 400)); } B.view = keep; msg(B.sc ? `✅ Đã tải ${B.sc.length} ảnh.` : "✅ Đã tải ảnh."); });
-      else if (p === "vid") run(makeVideo);
+      else if (p === "vid") run(async () => { // chưa soạn xong hoặc chưa có hình động: chạy trọn quy trình thay vì báo thiếu
+        const kd = $("kind").value; if (window.LHMAdmin?.hasAI() && !media && kd === "sim") return auto();
+        if (window.LHMAdmin?.hasAI() && $("voice").value && !speech(parseText(ta.value).ld).length && !edited) { await compose(); if (dead) return; if (media && media.sim) await drawSim(); else await draw(); }
+        return makeVideo(); });
     });
     $("lg").onchange = () => run(async () => { if (window.LHMAdmin?.hasAI()) await compose(); if (media && media.sim) await drawSim(); else await draw(); });
     ta.value = draftText(); readScene(); showSim();
-    run(async () => { let e1 = ""; if (window.LHMAdmin?.hasAI()) { try { await compose(); } catch (e) { e1 = e.message; } } if (dead) return; await draw(); if (e1) msg("⚠️ AI chưa soạn được (" + e1.slice(0, 120) + "). Đang dùng lời giải gốc.", true); });
+    run(async () => { let e1 = ""; if (window.LHMAdmin?.hasAI()) { try { await compose(); } catch (e) { e1 = e.message; } } if (dead) return; await draw(); if (e1) msg("⚠️ " + e1 + " Đang tạm dùng lời giải gốc, bấm ⚡ Làm tự động để thử lại.", true); });
   }
   function openOld() {
     let kind = "video";
