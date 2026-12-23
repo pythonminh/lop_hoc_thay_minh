@@ -871,6 +871,26 @@
   const params = () => new URLSearchParams(location.hash.split("?")[1] || "");
   const hashWith = (base, obj) => base + "?" + new URLSearchParams(obj).toString();
 
+  // Thống kê kho đề (tính từ manifest, không tính kế hoạch dạy học)
+  function statsHtml() {
+    const fs = S.manifest.files.filter(f => f.kind !== "kh"), n = f => countQ(f), sum = (l, k) => l.reduce((a, f) => a + (k ? f[k] || 0 : n(f)), 0);
+    const total = sum(fs), sol = sum(fs, "sol"), ex = fs.filter(f => f.kind === "exam");
+    const KIND = { exam: "Đề ôn thi – kiểm tra", de: "Bộ bài tập theo bài", dang: "Bài tập theo dạng", pp: "Phương pháp giải", lt: "Lý thuyết và ví dụ" };
+    const COL = ["#7c3aed", "#2563eb", "#0f9d8a", "#d97706", "#db2777", "#4f46e5", "#0891b2", "#16a34a"];
+    const rows = (list, max) => list.map(([name, nf, nq], i) => `<div class="stRow"><i style="background:${COL[i % COL.length]}"></i><span class="stN">${esc(name)}<em style="width:${Math.max(3, Math.round(100 * nf / max))}%;background:${COL[i % COL.length]}"></em></span><b style="color:${COL[i % COL.length]}">${nf.toLocaleString("vi")} tệp</b><small>${nq.toLocaleString("vi")} câu</small></div>`).join("");
+    const grp = (keyf) => { const m = new Map(); for (const f of fs) { const k = keyf(f); if (!k) continue; const e = m.get(k) || [k, 0, 0]; e[1]++; e[2] += n(f); m.set(k, e); } return [...m.values()].sort((a, b) => b[2] - a[2]); };
+    const byKind = grp(f => KIND[f.kind]), bySG = grp(f => f.subject + " · " + f.grade).slice(0, 8);
+    const T = ["TN", "DS", "TLN", "TL"], TN = { TN: "Trắc nghiệm", DS: "Đúng – Sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
+    const types = T.map(t => `<span class="stChip"><b>${fs.reduce((a, f) => a + (f.counts?.[t] || 0), 0).toLocaleString("vi")}</b> ${TN[t]}</span>`).join("");
+    const grades = [...new Set(fs.map(f => f.grade))].sort(coll.compare).map(g => `${esc(g)}: <b>${fs.filter(f => f.grade === g).length}</b> tệp`).join(" · ");
+    return `<section class="stats2"><h2 class="h2">📊 Thống kê kho đề</h2>
+      <div class="stBig"><span>TỔNG NGÂN HÀNG CÂU HỎI</span><b>${total.toLocaleString("vi")}</b><small>câu hỏi · ${sol.toLocaleString("vi")} câu có lời giải chi tiết</small></div>
+      <div class="stTri"><div><b>${ex.length.toLocaleString("vi")}</b><span>đề ôn thi, kiểm tra</span></div><div><b>${sum(ex).toLocaleString("vi")}</b><span>câu nằm trong các đề</span></div><div><b>${fs.filter(f => f.kind !== "exam" && n(f) > 0).length.toLocaleString("vi")}</b><span>bộ bài luyện theo bài, dạng</span></div></div>
+      <div class="stChips">${types}</div>
+      <div class="stCols"><div><h3>Theo loại tài liệu</h3>${rows(byKind, Math.max(1, ...byKind.map(x => x[1])))}</div><div><h3>Theo môn và lớp</h3>${rows(bySG, Math.max(1, ...bySG.map(x => x[1])))}</div></div>
+      <p class="muted sm stFoot">${grades}</p></section>`;
+  }
+
   function pageHome() {
     setNav("");
     const nQ = files().reduce((a, f) => a + countQ(f), 0), nExam = files().filter(f => f.kind === "exam").length;
@@ -882,6 +902,7 @@
         <p class="lead">Luyện bài tập theo từng chương, làm đề ôn thi giữa kì – cuối kì, xem đáp án và lời giải chi tiết.</p>
         <p class="stats"><b>${nQ.toLocaleString("vi")}</b> câu hỏi · <b>${nExam}</b> đề ôn thi</p></div>
       </section>
+      ${statsHtml()}
       <section class="big3">
         <a class="bigcard blue" href="#/bai"><span class="ic">📘</span><b>Bài tập theo chương</b><span>Chọn môn, lớp, chương rồi luyện từng bài, từng dạng.</span></a>
         <a class="bigcard amber" href="#/de"><span class="ic">📝</span><b>Đề ôn thi – kiểm tra</b><span>Đề giữa kì, cuối kì I và II. Làm có tính giờ.</span></a>

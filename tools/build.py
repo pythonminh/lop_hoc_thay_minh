@@ -100,10 +100,12 @@ def describe(path, text):
             title = first_arg(text, "section") or name.replace("-", " ")
         entry.update(kind=kind, title=title)
     body = strip_comments(text)
-    counts = {"TN": 0, "DS": 0, "TLN": 0, "TL": 0}
+    counts = {"TN": 0, "DS": 0, "TLN": 0, "TL": 0}; sol = 0
     for m in re.finditer(r"\\begin\{(ex|bt)\}(.*?)\\end\{\1\}", body, re.S):
         counts[qtype(m.group(2))] += 1
+        if "\\loigiai" in m.group(2): sol += 1
     entry["counts"] = {k: v for k, v in counts.items() if v}
+    if sol: entry["sol"] = sol
     entry["size"] = len(text.encode("utf-8"))
     return entry
 
