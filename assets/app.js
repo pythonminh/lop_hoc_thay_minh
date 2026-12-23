@@ -2557,19 +2557,25 @@ ${items}`;
     if (!pg || !pg.list?.length) pg = { list: [{ id: "p1", name: "Trang 1" }], cur: "p1", n: 1 };
     const save = () => { try { localStorage.setItem(NK, JSON.stringify(pg)); } catch {} };
     const v = view();
-    v.innerHTML = `<div class="noteWrap"><div class="noteBar"><b>📒 Sổ ghi chú</b><div class="noteTabs"></div>
+    v.innerHTML = `<div class="noteWrap"><div class="noteBar"><b>📒 Sổ ghi chú</b><button type="button" class="btn sm" data-n="prev" title="Trang trước (PageUp)">◀</button><span class="noteNo muted"></span><button type="button" class="btn sm" data-n="next" title="Trang sau (PageDown)">▶</button><div class="noteTabs"></div>
       <button type="button" class="btn sm" data-n="add">＋ Trang mới</button><button type="button" class="btn sm" data-n="ren">✎ Đổi tên</button><button type="button" class="btn sm" data-n="png">⬇ Tải ảnh</button><button type="button" class="btn sm" data-n="del">🗑 Xóa trang</button></div>
       <div class="noteHost"></div><p class="muted sm">Mỗi trang tự lưu trên máy này. Dán ảnh bằng Ctrl+V hoặc nút 🖼 Hình, kéo thả file ảnh vào bảng; viết lên ảnh bình thường. Nút giấy kẻ ở thanh công cụ đổi nền (kẻ dòng, ô li, chấm…).</p></div>`;
     const tabs = v.querySelector(".noteTabs"), host = v.querySelector(".noteHost");
     const cur = () => pg.list.find(x => x.id === pg.cur) || pg.list[0];
     const open = () => {
+      const ix = pg.list.findIndex(x => x.id === pg.cur); v.querySelector(".noteNo").textContent = (ix + 1) + "/" + pg.list.length;
+      v.querySelector('[data-n=prev]').disabled = ix <= 0; v.querySelector('[data-n=next]').disabled = ix >= pg.list.length - 1;
       tabs.innerHTML = pg.list.map(x => `<button type="button" class="nt${x.id === pg.cur ? " on" : ""}" data-id="${x.id}">${esc(x.name)}</button>`).join("");
       host.innerHTML = ""; const card = document.createElement("article"); card.className = "card noteCard"; card.dataset.key = "note-" + pg.cur; host.append(card);
       toggleDraft(card); card.querySelector(".draft [data-t=ve]")?.click();
     };
+    const go = d => { const ix = pg.list.findIndex(x => x.id === pg.cur) + d; if (ix < 0 || ix >= pg.list.length) return; pg.cur = pg.list[ix].id; save(); open(); };
+    const key = e => { if (!v.isConnected || location.hash !== "#/so") return document.removeEventListener("keydown", key); if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === "PageDown") { e.preventDefault(); go(1); } else if (e.key === "PageUp") { e.preventDefault(); go(-1); } };
+    document.addEventListener("keydown", key);
     tabs.onclick = e => { const b = e.target.closest("[data-id]"); if (!b || b.dataset.id === pg.cur) return; pg.cur = b.dataset.id; save(); open(); };
     v.querySelector(".noteBar").addEventListener("click", e => {
       const k = e.target.closest("[data-n]")?.dataset.n; if (!k) return;
+      if (k === "prev" || k === "next") go(k === "next" ? 1 : -1);
       if (k === "add") { pg.n++; const id = "p" + Date.now().toString(36); pg.list.push({ id, name: "Trang " + pg.n }); pg.cur = id; save(); open(); }
       if (k === "ren") { const n = prompt("Tên trang:", cur().name); if (n && n.trim()) { cur().name = n.trim().slice(0, 40); save(); open(); } }
       if (k === "del") {
