@@ -441,6 +441,9 @@
     const focus = () => { if (!box.isConnected) return PORT.removeEventListener("change", focus); split(); PORT.matches ? focusDraft(card, box) : unfocusDraft(card); requestAnimationFrame(() => fit()); };
     PORT.addEventListener("change", focus); requestAnimationFrame(focus);
     const cv = box.querySelector("canvas"), ctx2 = cv.getContext("2d"), ta = box.querySelector("textarea");
+    // Hoàn tác bằng bản sao canvas (sao chép trên GPU) thay cho getImageData/putImageData (đọc 9MB về CPU mỗi nét -> khựng, nhất là khi đang ghi hình)
+    const snapCv = () => { const c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; c.getContext("2d").drawImage(cv, 0, 0); return c; };
+    const putCv = c => { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.globalCompositeOperation = "source-over"; ctx2.globalAlpha = 1; ctx2.clearRect(0, 0, cv.width, cv.height); ctx2.drawImage(c, 0, 0); ctx2.restore(); };
     const vw = document.createElement("div"); vw.className = "dView"; cv.replaceWith(vw); vw.append(cv);
     let ZV = { s: 1, x: 0, y: 0 }; box._zv = () => ZV;
     ta.value = data.note || "";
@@ -470,7 +473,7 @@
       fit(); cv.setPointerCapture(e.pointerId); drawId = e.pointerId;
       if (tool) { drawing = tool.down(pos(e)) ? "tool" : false; return; }
       drawing = true; last = pos(e); mid = last;
-      if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height));
+      if (undo.length > 20) undo.shift(); undo.push(snapCv());
       // chấm một điểm ngay chỗ bấm
       ctx2.globalCompositeOperation = comp(); ctx2.fillStyle = ink();
       ctx2.beginPath(); ctx2.arc(last.x, last.y, (erase ? width * 5 : hl() ? width * 5 : width) / 2, 0, Math.PI * 2); ctx2.fill();
@@ -510,7 +513,7 @@
       pts.set(e.pointerId, rel(e));
       if (palm && pts.size === 1 && !panMode) { e.stopImmediatePropagation(); e.preventDefault(); return; } // 1 ngón/lòng tay: không vẽ
       if (pts.size === 2) {
-        if (drawing === true && undo.length) ctx2.putImageData(undo.pop(), 0, 0);
+        if (drawing === true && undo.length) putCv(undo.pop());
         if (drawing === "tool") try { tool.up(); } catch {}
         drawing = false; pan = null; const [a, b] = [...pts.values()];
         gest = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, s: ZV.s, x: ZV.x, y: ZV.y };
@@ -598,7 +601,7 @@
             st.x += cr.x; st.y += cr.y; st.w = cr.w; st.h = cr.h; setCanvas(c); setCrop(false); put(); return;
           }
           if (o === "ok") {
-            if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height));
+            if (undo.length > 20) undo.shift(); undo.push(snapCv());
             ctx2.save(); ctx2.globalCompositeOperation = "source-over"; ctx2.translate(st.x + st.w / 2, st.y + st.h / 2); ctx2.rotate(st.a); ctx2.drawImage(src, -st.w / 2, -st.h / 2, st.w, st.h); ctx2.restore(); save();
           }
           endImg();
@@ -650,7 +653,7 @@
         else if (t.classList.contains("rRot")) g = { m: "r" }; else if (t.classList.contains("rLen")) g = { m: "l", p0: wor(0, Hh() / 2) };
         else { // hít nét vẽ theo cạnh thước
           fit(); const top = t.classList.contains("zTop"), ly = top ? RB - width / 2 - .5 : RB + RH + width / 2 + .5, lx = Math.max(0, Math.min(W(), loc(p).x));
-          if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); g = { m: "d", ly, x0: lx };
+          if (undo.length > 20) undo.shift(); undo.push(snapCv()); g = { m: "d", ly, x0: lx };
         }
       });
       el.addEventListener("pointermove", e => {
@@ -661,7 +664,7 @@
         else if (g.m === "l") { const l = loc(p).x; const nl = Math.max(5, Math.min(40, Math.round(l / CM))) * CM; if (nl !== st.L) { st.L = nl; const c = { x: g.p0.x + Math.cos(st.a) * nl / 2, y: g.p0.y + Math.sin(st.a) * nl / 2 }; st.x = c.x - nl / 2; st.y = c.y - Hh() / 2; build(); } }
         else if (g.m === "d") {
           const lx = Math.max(0, Math.min(W(), loc(p).x)), a = wor(g.x0, g.ly), b = wor(lx, g.ly);
-          ctx2.putImageData(undo[undo.length - 1], 0, 0); ctx2.save(); ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.strokeStyle = color; ctx2.lineWidth = erase ? width * 5 : width; ctx2.lineCap = "round";
+          putCv(undo[undo.length - 1]); ctx2.save(); ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.strokeStyle = color; ctx2.lineWidth = erase ? width * 5 : width; ctx2.lineCap = "round";
           ctx2.beginPath(); ctx2.moveTo(a.x, a.y); ctx2.lineTo(b.x, b.y); ctx2.stroke(); ctx2.restore();
         }
       });
@@ -693,7 +696,7 @@
       el.addEventListener("pointerdown", e => {
         const t = e.target; if (!t.classList.contains("pMove") && !t.classList.contains("pRot") && !t.classList.contains("pSize") && !t.classList.contains("pCen") && !t.classList.contains("pBase")) return; e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId); const p = Pz(e);
         if (t.classList.contains("pCen") || t.classList.contains("pBase")) {
-          fit(); if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height));
+          fit(); if (undo.length > 20) undo.shift(); undo.push(snapCv());
           g = t.classList.contains("pCen") ? { m: "ray" } : { m: "base", x0: Math.max(-st.R - 8, Math.min(st.R + 8, pl(p).x)) }; return;
         }
         g = t.classList.contains("pMove") ? { m: "m", px: p.x, py: p.y, x: st.x, y: st.y } : t.classList.contains("pRot") ? { m: "r" } : { m: "s", c: c0(), R: st.R, d0: Math.hypot(p.x - c0().x, p.y - c0().y) || 1 };
@@ -702,7 +705,7 @@
         if (!g) return; const p = Pz(e);
         if (g.m === "ray" || g.m === "base") {
           const c = c0(), co = Math.cos(st.a), si = Math.sin(st.a), W2 = (lx, ly) => ({ x: c.x + co * lx - si * ly, y: c.y + si * lx + co * ly });
-          ctx2.putImageData(undo[undo.length - 1], 0, 0); ctx2.save(); ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.strokeStyle = ctx2.fillStyle = color; ctx2.lineWidth = erase ? width * 5 : width; ctx2.lineCap = "round";
+          putCv(undo[undo.length - 1]); ctx2.save(); ctx2.globalCompositeOperation = erase ? "destination-out" : "source-over"; ctx2.strokeStyle = ctx2.fillStyle = color; ctx2.lineWidth = erase ? width * 5 : width; ctx2.lineCap = "round";
           if (g.m === "base") { const lx = Math.max(-st.R - 8, Math.min(st.R + 8, pl(p).x)), a1 = W2(g.x0, 0), b1 = W2(lx, 0); ctx2.beginPath(); ctx2.moveTo(a1.x, a1.y); ctx2.lineTo(b1.x, b1.y); ctx2.stroke(); }
           else {
             const q = pl(p); let th = q.y > 0 ? (q.x >= 0 ? 0 : 180) : Math.round(Math.atan2(-q.y, q.x) * 180 / Math.PI); th = Math.max(0, Math.min(180, th));
@@ -745,8 +748,8 @@
       if (a.dataset.a === "zout") box._zoom.zout();
       if (a.dataset.a === "zreset") box._zoom.reset();
       if (a.dataset.a === "pan") a.classList.toggle("on", box._zoom.pan());
-      if (a.dataset.a === "undo" && undo.length) { ctx2.putImageData(undo.pop(), 0, 0); save(); }
-      if (a.dataset.a === "clear" && confirm("Xóa hết nét vẽ của câu này?")) { undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); ctx2.clearRect(0, 0, cv.width, cv.height); save(); }
+      if (a.dataset.a === "undo" && undo.length) { putCv(undo.pop()); save(); }
+      if (a.dataset.a === "clear" && confirm("Xóa hết nét vẽ của câu này?")) { undo.push(snapCv()); ctx2.clearRect(0, 0, cv.width, cv.height); save(); }
       if (a.dataset.a === "big") {
         // điện thoại xoay ngang: giữ câu hỏi bên trái, chỉ ẩn thanh trình duyệt; máy tính, iPad, màn dọc: bảng nháp phủ kín màn hình
         const keepQ = card.classList.contains("split") && matchMedia("(orientation: landscape) and (max-height: 560px)").matches;
@@ -763,7 +766,7 @@
     box.querySelector('[data-a="bg"]').onchange = e => { setBg(e.target.value); save(); };
     box.querySelector('[data-a="w"]').onchange = e => { width = +e.target.value; };
     // công cụ thêm: hình phẳng 2D, hình 3D, máy tính
-    const pushUndo = () => { if (undo.length > 30) undo.shift(); undo.push(ctx2.getImageData(0, 0, cv.width, cv.height)); };
+    const pushUndo = () => { if (undo.length > 20) undo.shift(); undo.push(snapCv()); };
     const api = { box, cv, ctx: ctx2, color: () => color === "hl" ? "#d9a400" : color, width: () => width, save, pushUndo, isAdmin, setTool: t => { tool = t; erase = false; box.querySelector('[data-a="erase"]')?.classList.remove("on"); },
       appendNote: t => { ta.value = (ta.value ? ta.value.replace(/\s*$/, "\n") : "") + t; save(); },
       stemText: () => (card.querySelector(".stem")?.innerText || "").trim(),
@@ -1840,7 +1843,7 @@
     const top = card.querySelector(":scope > .qTop");
     card.classList.add("studio"); card.dataset.rec = "1"; document.body.classList.add("studioOn");
     const TOUCH = matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 1, FPS = 30; // 30 hình/giây chia đều cho màn 60Hz/120Hz (24 hình/giây làm video giật, lắc)
-    const S = STUDIO = { card, ar: stPref("ar") || "auto", q: stPref("q") || (TOUCH ? 720 : 1080), mic: o.mic ?? (stPref("mic") ?? true), cam: false, qz: stPref("qz") || 1, step: -1, state: "setup", lock: 0 };
+    const S = STUDIO = { card, ar: stPref("ar") || "auto", q: stPref("q") || (TOUCH || (navigator.hardwareConcurrency || 8) <= 4 ? 720 : 1080), mic: o.mic ?? (stPref("mic") ?? true), cam: false, qz: stPref("qz") || 1, step: -1, state: "setup", lock: 0 };
     let wentFull = false; try { if (!fsEl() && document.documentElement.requestFullscreen) { await document.documentElement.requestFullscreen({ navigationUI: "hide" }); wentFull = true; } } catch {}
     // các phần cố định của sân khấu
     const mk = (cls, html) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; card.append(d); return d; };
@@ -2050,7 +2053,7 @@
       const cd = document.createElement("div"); cd.className = "stCount"; document.body.append(cd);
       for (const n of [3, 2, 1]) { if (STUDIO !== S) { cd.remove(); return; } cd.textContent = n; await new Promise(r => setTimeout(r, 800)); }
       cd.remove(); if (STUDIO !== S) return;
-      out = document.createElement("canvas"); out.width = W; out.height = H; g = out.getContext("2d", { alpha: false });
+      out = document.createElement("canvas"); out.width = W; out.height = H; g = out.getContext("2d", { alpha: false, desynchronized: true });
       base = document.createElement("canvas"); base.width = W; base.height = H; bg = base.getContext("2d", { alpha: false }); baseKey = ""; paperKey = ""; RC = null; frame();
       vt = out.captureStream(FPS).getVideoTracks()[0];
       const stream = new MediaStream([vt, ...(micS ? micS.getAudioTracks() : [])]);
