@@ -66,12 +66,20 @@ def first_arg(s, cmd):
     return re.sub(r"\s+", " ", "".join(out)).strip()
 
 
+TYPES = ("Bài tập", "Đề thi", "Kế hoạch")  # tầng loại: ngan-hang/<Môn>/<Lớp>/<Loại>/…
+try:
+    IDMAP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "id-map.json"), encoding="utf-8"))
+except Exception:
+    IDMAP = {}  # mã tệp cũ (tính từ đường dẫn trước khi chia tầng Loại) được giữ nguyên để link cũ vẫn mở
+
+
 def describe(path, text):
     parts = path.split("/")
+    if len(parts) > 4 and parts[3] in TYPES: del parts[3]  # bỏ tầng Loại, phần còn lại xử lý như trước
     subject, grade = parts[1], parts[2]
     name = parts[-1][:-4]
     t = TERM_RE.match(parts[3].strip()) if len(parts) > 4 else None
-    entry = {"id": fnv(path), "path": path, "subject": subject, "grade": grade}
+    entry = {"id": IDMAP.get(path) or fnv(path), "path": path, "subject": subject, "grade": grade}
     if t:
         term = "THPT" if t.group(3) else (t.group(1) + t.group(2)).upper()
         rest = parts[4:-1] + ([] if re.fullmatch(r"de\d*", name, re.I) and len(parts) > 5 else [name])

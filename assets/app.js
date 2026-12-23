@@ -27,7 +27,8 @@
 
   function describe(path) { // giống tools/build.py (bản rút gọn cho tệp chưa có trong manifest)
     const parts = path.split("/"), name = parts[parts.length - 1].replace(/\.tex$/, "");
-    const e = { id: fnv(path), path, subject: parts[1], grade: parts[2], counts: {}, live: true };
+    const e0 = path; if (parts.length > 4 && ["Bài tập", "Đề thi", "Kế hoạch"].includes(parts[3])) parts.splice(3, 1); // bỏ tầng Loại
+    const e = { id: fnv(e0), path, subject: parts[1], grade: parts[2], counts: {}, live: true };
     const t = parts.length > 4 && /^(?:(GK|HK)\s*([12])|(THPT)(?:\s*QG)?)$/i.exec(parts[3].trim());
     if (t) {
       const term = t[3] ? "THPT" : (t[1] + t[2]).toUpperCase(); const rest = parts.slice(4, -1);
@@ -260,7 +261,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=35"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=36"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);

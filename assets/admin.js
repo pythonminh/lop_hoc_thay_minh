@@ -244,8 +244,8 @@
     const calc = () => {
       const ex = nK.value === "exam"; nExam.hidden = !ex; nLesson.hidden = ex;
       const lp = ex ? null : lessonPath();
-      const p = ex ? ["ngan-hang", nS.value, nG.value, nT.value, ...(nD.value.trim() ? [nD.value.trim()] : []), "de.tex"]
-        : ["ngan-hang", nS.value, nG.value, ...(lp || ["?", "?"]), nF.value + ".tex"];
+      const p = ex ? ["ngan-hang", nS.value, nG.value, "Đề thi", nT.value, ...(nD.value.trim() ? [nD.value.trim()] : []), "de.tex"]
+        : ["ngan-hang", nS.value, nG.value, "Bài tập", ...(lp || ["?", "?"]), nF.value + ".tex"];
       nPath.textContent = "Đường dẫn: " + p.join("/"); return p.join("/");
     };
     for (const id of ["nS", "nG"]) document.getElementById(id).addEventListener("input", fillLessons);

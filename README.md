@@ -26,10 +26,17 @@ Bài tập Toán, Vật lí lớp 10–12 theo chương, đề ôn thi giữa k�
 └─ .github/workflows/    Dựng app Android
 ```
 
-`ngan-hang/<Môn>/<Lớp>/<Chương>/<Bài>/`: `de.tex` (bài tập), `lt.tex` (lý thuyết), `pp.tex` (phương pháp), `dang-*.tex` (theo dạng), ảnh trong `images/`.
-`ngan-hang/<Môn>/<Lớp>/<GK1|HK1|GK2|HK2|THPT>/<tên đề>/de.tex`: đề ôn thi theo kì.
+Bố cục ngân hàng đề: `ngan-hang/<Môn>/<Lớp>/<Loại>/…`, trong đó `<Loại>` là một trong 3 thư mục:
 
-> **Đừng đổi tên hoặc di chuyển tệp trong `ngan-hang/`**: mã tệp (`#/f/<mã>`) được tính từ đường dẫn, nên đổi tên sẽ làm hỏng mọi link đã gửi cho học sinh, đề đã giao và bản nháp đã lưu.
+| Loại | Bên trong |
+|---|---|
+| `Bài tập/` | `<Chương hoặc Chuyên đề>/<Bài>/` chứa `de.tex` (bài tập), `lt.tex` (lý thuyết), `pp.tex` (phương pháp), `dang-*.tex` (theo dạng), ảnh trong `images/` |
+| `Đề thi/` | `<GK1\|HK1\|GK2\|HK2\|THPT>/<tên đề>/de.tex` |
+| `Kế hoạch/` | `Kế hoạch giáo dục`, `Kế hoạch dạy học` (chỉ ADMIN xem) |
+
+`data/id-map.json`: giữ mã cũ của từng tệp (mã `#/f/<mã>` ban đầu được tính từ đường dẫn trước khi có tầng `<Loại>`), để link đã gửi học sinh vẫn mở được. Tệp mới thì mã tự tính từ đường dẫn.
+
+> **Muốn đổi tên hoặc di chuyển tệp trong `ngan-hang/`:** sau khi di chuyển, thêm `đường dẫn mới → mã cũ` vào `data/id-map.json` (mã cũ lấy từ `manifest.json` trước khi chạy `build.py`), nếu không link đã gửi học sinh, đề đã giao và bản nháp đã lưu sẽ mất.
 
 **Mỗi lần sửa `assets/app.js` hoặc `app.css`:** tăng số `?v=` tương ứng trong `index.html` để trình duyệt tải bản mới.
 
