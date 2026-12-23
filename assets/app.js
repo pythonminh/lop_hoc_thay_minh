@@ -1924,7 +1924,7 @@
         const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; }); if (im.width) UI.set(el, im); } catch {} };
     const uiEls = () => [box.querySelector(".dTabs"), pane.querySelector(".dRail"), document.querySelector(".dCalc")].filter(Boolean);
     const snapUi = () => { clearTimeout(uiT); uiT = setTimeout(() => { for (const k of UI.keys()) if (!k.isConnected) UI.delete(k); uiEls().forEach(shot); }, 120); };
-    const mo = new MutationObserver(ms => { let q = false, u = false; for (const m of ms) { const t = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (!t) continue; if (top.contains(t)) q = true; else u = true; } if (q) reSnap(); if (u) snapUi(); });
+    const mo = new MutationObserver(ms => { let q = false, u = false; for (const m of ms) { const t = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (!t || t.closest(".qno")) continue; /* snap() tự đổi số câu rồi trả lại: bỏ qua, không thì tự chụp lại mãi */ if (top.contains(t)) q = true; else u = true; } if (q) reSnap(); if (u) snapUi(); });
     mo.observe(top, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true, characterData: true });
     mo.observe(box.querySelector(".dTabs"), { subtree: true, attributes: true, attributeFilter: ["class", "value"], childList: true, characterData: true });
     mo.observe(pane, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
