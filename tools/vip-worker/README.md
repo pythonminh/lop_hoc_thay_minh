@@ -11,6 +11,8 @@ Cloudflare Worker + D1. Chạy song song với máy chủ cũ `lop-hocthayminh-v
 
 Trưởng nhóm không có token GitHub: mọi lần lưu đi qua Worker (`/api/gh/…`), Worker giữ `GH_TOKEN` và từ chối mọi đường dẫn ngoài thư mục nhóm.
 
+Học viên cũng có thể kiêm trưởng nhóm: ADMIN bấm « ⭐ Đặt trưởng nhóm » ở hồ sơ học viên (phải đang thuộc một nhóm). Học viên chỉ cần đăng nhập VIP (SĐT + PIN), phiên VIP gắn máy đó đóng vai khóa trưởng nhóm; bỏ quyền có hiệu lực ngay.
+
 ## Cài đặt (một lần, ~10 phút, cần Node 18+)
 ```
 cd tools/vip-worker

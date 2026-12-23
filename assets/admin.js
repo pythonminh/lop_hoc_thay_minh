@@ -55,7 +55,7 @@
   async function gh(path, opts = {}) {
     const q = ghReq(path);
     const r = await fetch(q.url, {
-      cache: "no-store", ...opts, headers: { Accept: "application/vnd.github+json", Authorization: q.auth, ...(opts.headers || {}) }
+      cache: "no-store", ...opts, headers: { Accept: "application/vnd.github+json", Authorization: q.auth, ...(leader() ? { "X-VIP-Device": get("lhm-vip-device-v1") } : {}), ...(opts.headers || {}) }
     });
     if (!r.ok) { let m = r.status + ""; try { m += " " + (await r.json()).message; } catch {} throw Error("GitHub: " + m); }
     return r.status === 204 ? null : r.json();
@@ -65,7 +65,7 @@
     const q = contentPath(p) + "?ref=" + A.BRANCH + "&t=" + Date.now(), d = await gh(q);
     if (d.content || !d.size) return { text: dec64(d.content || ""), sha: d.sha };
     // tệp > 1 MB (như manifest.json): GitHub không gửi nội dung kèm, phải xin bản thô
-    const rq = ghReq(q), r = await fetch(rq.url, { cache: "no-store", headers: { Accept: "application/vnd.github.raw", Authorization: rq.auth } });
+    const rq = ghReq(q), r = await fetch(rq.url, { cache: "no-store", headers: { Accept: "application/vnd.github.raw", Authorization: rq.auth, ...(leader() ? { "X-VIP-Device": get("lhm-vip-device-v1") } : {}) } });
     if (!r.ok) throw Error("GitHub: " + r.status);
     return { text: await r.text(), sha: d.sha };
   }
@@ -582,7 +582,7 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
   const VIP_API = window.LHM_VIP_API || "https://lop-hocthayminh-vip.lienminh102.workers.dev", SITE = "https://pythonminh.github.io/lop_hoc_thay_minh/";
   async function vapi(path, body) {
     const r = await fetch(VIP_API + path, { method: body === undefined ? "GET" : "POST", cache: "no-store", credentials: "omit",
-      headers: { Authorization: "Bearer " + vkey(), "Content-Type": "application/json" }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+      headers: { Authorization: "Bearer " + vkey(), "X-VIP-Device": get("lhm-vip-device-v1"), "Content-Type": "application/json" }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
     let x = {}; try { x = await r.json(); } catch {}
     if (!r.ok) throw Error(x.error || "Lỗi máy chủ VIP (" + r.status + ")");
     return x;
@@ -695,10 +695,10 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     const act = vipRows.filter(x => state(x) !== "off").length;
     document.getElementById("vCount").textContent = `${vipRows.length} hồ sơ · ${act} đang hoạt động · đang hiện ${rows.length}`;
     L.innerHTML = rows.map(x => { const s = state(x), left = Math.ceil((x.expires - now) / 864e5);
-      return `<div class="vRow s-${s}" data-id="${x.id}"><div class="vInfo"><b>${A.esc(x.name)}</b> <span class="muted">${A.esc(x.phone || "chưa có SĐT")}</span>${x.group_name ? ` <span class="vTag">👥 ${A.esc(x.group_name)}</span>` : ""}
+      return `<div class="vRow s-${s}" data-id="${x.id}"><div class="vInfo"><b>${A.esc(x.name)}</b> <span class="muted">${A.esc(x.phone || "chưa có SĐT")}</span>${x.group_name ? ` <span class="vTag">👥 ${A.esc(x.group_name)}${x.is_leader ? " ⭐ trưởng nhóm" : ""}</span>` : ""}
         <span class="vTag">${x.revoked ? "🔒 Đã khóa" : s === "off" ? "Hết hạn" : s === "soon" ? `⚠️ Còn ${left} ngày` : `Còn ${left} ngày`}</span>
         <div class="muted sm">Hạn: ${vDate(x.expires)} · ${x.device_ref ? `📱 <b>${A.esc(devName(x.device_label))}</b> <code>${x.device_ref.toUpperCase()}</code> · gắn từ ${vDate(x.bound_at)} · dùng gần nhất ${vDate(x.last_seen)}` : "Chưa đăng nhập máy nào"}${x.session_active ? " · 🟢 đang đăng nhập" : ""}${(() => { const n = (vipHist || []).filter(h => h.phone && h.phone === x.phone).length; return n ? ` · <span class="vChg">🔄 đã đổi máy ${n} lần</span>` : ""; })()}</div></div>
-        <div class="row wrap vAct"><button class="btn sm" data-a="pin">🔑 Cấp PIN</button><button class="btn sm" data-a="d30">+30 ngày</button><button class="btn sm" data-a="d90">+90 ngày</button><button class="btn sm" data-a="date">📅 Đặt hạn</button><button class="btn sm" data-a="edit">✏️ Tên/SĐT</button>${leader() ? "" : '<button class="btn sm" data-a="grp">👥 Nhóm</button>'}<button class="btn sm ${x.revoked ? "" : "ghost"}" data-a="lock">${x.revoked ? "🔓 Mở khóa" : "🔒 Khóa"}</button></div></div>`; }).join("") || '<p class="muted">Không có hồ sơ phù hợp.</p>';
+        <div class="row wrap vAct"><button class="btn sm" data-a="pin">🔑 Cấp PIN</button><button class="btn sm" data-a="d30">+30 ngày</button><button class="btn sm" data-a="d90">+90 ngày</button><button class="btn sm" data-a="date">📅 Đặt hạn</button><button class="btn sm" data-a="edit">✏️ Tên/SĐT</button>${leader() ? "" : '<button class="btn sm" data-a="grp">👥 Nhóm</button>'}${!leader() && x.group_id ? `<button class="btn sm ${x.is_leader ? "" : "ghost"}" data-a="ld">${x.is_leader ? "⭐ Bỏ trưởng nhóm" : "⭐ Đặt trưởng nhóm"}</button>` : ""}<button class="btn sm ${x.revoked ? "" : "ghost"}" data-a="lock">${x.revoked ? "🔓 Mở khóa" : "🔒 Khóa"}</button></div></div>`; }).join("") || '<p class="muted">Không có hồ sơ phù hợp.</p>';
     for (const b of L.querySelectorAll("[data-a]")) b.onclick = async () => {
       const x = vipRows.find(v => v.id === b.closest(".vRow").dataset.id); if (!x) return;
       const ext = async days => { const base = Math.max(Date.now(), x.expires); await vapi("/api/admin/edit", { id: x.id, name: x.name, expires: base + days * 864e5 }); A.toast(`Đã gia hạn ${x.name} thêm ${days} ngày.`); };
@@ -720,6 +720,7 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
           if (phone.trim() && phone.trim() !== x.phone) await vapi("/api/admin/phone", { id: x.id, phone: phone.trim() });
           A.toast("Đã cập nhật.");
         }
+        if (b.dataset.a === "ld") { if (!confirm(x.is_leader ? `Bỏ quyền trưởng nhóm của ${x.name}?` : `Cho ${x.name} làm trưởng nhóm ${x.group_name}? Họ đăng nhập VIP như thường và có thêm quyền quản lí nhóm.`)) return; await vapi("/api/admin/leader-set", { id: x.id, leader: !x.is_leader }); }
         if (b.dataset.a === "grp") {
           const list = grpRows.map((g, i) => `${i + 1}. ${g.name}`).join("\n"), v = prompt(`Chuyển ${x.name} sang nhóm (nhập số, 0 = không nhóm):\n${list}`, "0"); if (v === null) return;
           const g = +v ? grpRows[+v - 1] : null; if (+v && !g) return alert("Số không đúng.");

@@ -4,7 +4,7 @@
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS groups (id TEXT PRIMARY KEY, name TEXT NOT NULL, folder TEXT NOT NULL UNIQUE, key_hash TEXT, disabled INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL)`,
-  `CREATE TABLE IF NOT EXISTS vips (id TEXT PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL UNIQUE, expires INTEGER NOT NULL, revoked INTEGER NOT NULL DEFAULT 0, group_id TEXT, pin_salt TEXT, pin_hash TEXT,
+  `CREATE TABLE IF NOT EXISTS vips (id TEXT PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL UNIQUE, expires INTEGER NOT NULL, revoked INTEGER NOT NULL DEFAULT 0, group_id TEXT, is_leader INTEGER NOT NULL DEFAULT 0, pin_salt TEXT, pin_hash TEXT,
      device_hash TEXT, device_ref TEXT, device_label TEXT, bound_at INTEGER, last_seen INTEGER, created_at INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS vips_group ON vips(group_id)`,
   `CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, vip_id TEXT NOT NULL, device_hash TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)`,
@@ -56,6 +56,15 @@ async function who(req, env) {
   if (!tok) throw bad(401, "Chưa nhập khóa.");
   if (await tooMany(env, "auth:" + ip, 15, 10 * 60e3)) throw bad(429, "Sai khóa quá nhiều lần. Thử lại sau 10 phút.");
   if (env.ADMIN_SECRET && eq(tok, env.ADMIN_SECRET)) return { role: "admin", group: null };
+  if (/^[a-f0-9]{48}$/.test(tok)) { // học viên được ADMIN đặt làm trưởng nhóm: dùng chính phiên VIP, gắn máy
+    const dev = req.headers.get("X-VIP-Device") || "";
+    const row = DEVICE.test(dev) && await env.DB.prepare("SELECT v.*, s.device_hash sdev, s.expires_at sexp FROM sessions s JOIN vips v ON v.id=s.vip_id WHERE s.token_hash=?").bind(await sha(tok)).first();
+    if (row && row.sexp > Date.now() && row.is_leader && row.group_id && !row.revoked && row.expires > Date.now() && row.device_hash && eq(row.sdev, await sha(dev)) && eq(row.device_hash, row.sdev)) {
+      const g = await env.DB.prepare("SELECT * FROM groups WHERE id=? AND disabled=0").bind(row.group_id).first();
+      if (g) return { role: "leader", group: g, via: row.id };
+    }
+    await addFail(env, "auth:" + ip); throw bad(403, "Không có quyền trưởng nhóm.");
+  }
   const g = await env.DB.prepare("SELECT * FROM groups WHERE key_hash=? AND disabled=0").bind(await sha(tok)).first();
   if (g) return { role: "leader", group: g };
   await addFail(env, "auth:" + ip);
@@ -69,7 +78,7 @@ async function ownVip(env, w, id) {
   if (w.role === "leader" && v.group_id !== w.group.id) throw bad(403, "Học viên này không thuộc nhóm của bạn.");
   return v;
 }
-const pub = (v, groups, sess) => ({ id: v.id, name: v.name, phone: v.phone, expires: v.expires, revoked: !!v.revoked, group_id: v.group_id || null, group_name: v.group_id ? (groups.get(v.group_id)?.name || "") : "",
+const pub = (v, groups, sess) => ({ id: v.id, is_leader: !!v.is_leader, name: v.name, phone: v.phone, expires: v.expires, revoked: !!v.revoked, group_id: v.group_id || null, group_name: v.group_id ? (groups.get(v.group_id)?.name || "") : "",
   device_ref: v.device_ref || null, device_label: v.device_label || null, bound_at: v.bound_at || null, last_seen: v.last_seen || null, created_at: v.created_at, session_active: sess.has(v.id) });
 
 async function body(req) { try { return await req.json(); } catch { return {}; } }
@@ -116,8 +125,9 @@ async function handle(req, env, url) {
   }
   if (p === "/api/vip/status" && m === "GET") {
     const { v, s } = await studentSession(req, env); await env.DB.prepare("UPDATE vips SET last_seen=? WHERE id=?").bind(Date.now(), v.id).run();
-    const g = v.group_id ? await env.DB.prepare("SELECT folder FROM groups WHERE id=?").bind(v.group_id).first() : null;
-    return json({ vip: true, deviceBound: true, name: v.name, expires: v.expires, group: g?.folder || null });
+    const g = v.group_id ? await env.DB.prepare("SELECT id,name,folder,disabled FROM groups WHERE id=?").bind(v.group_id).first() : null;
+    return json({ vip: true, deviceBound: true, name: v.name, expires: v.expires, group: g?.folder || null,
+      leader: !!(v.is_leader && g && !g.disabled), group_info: g ? { id: g.id, name: g.name, folder: g.folder } : null });
   }
   if (p === "/api/vip/logout" && m === "POST") {
     const tok = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
@@ -185,10 +195,15 @@ async function handle(req, env, url) {
       return json({ ok: true });
     }
     if (a === "delete" && m === "POST") { const v = await ownVip(env, w, (await body(req)).id); await env.DB.batch([env.DB.prepare("DELETE FROM sessions WHERE vip_id=?").bind(v.id), env.DB.prepare("DELETE FROM vips WHERE id=?").bind(v.id)]); return json({ ok: true }); }
+    if (a === "leader-set" && m === "POST") {
+      needAdmin(w); const b = await body(req), v = await ownVip(env, w, b.id);
+      if (b.leader && !v.group_id) throw bad(400, "Hãy chuyển học viên vào một nhóm trước.");
+      await env.DB.prepare("UPDATE vips SET is_leader=? WHERE id=?").bind(b.leader ? 1 : 0, v.id).run(); return json({ ok: true });
+    }
     if (a === "move" && m === "POST") {
       needAdmin(w); const b = await body(req), v = await ownVip(env, w, b.id); let gid = null;
       if (b.group_id) { const g = await env.DB.prepare("SELECT id FROM groups WHERE id=?").bind(String(b.group_id)).first(); if (!g) throw bad(404, "Không thấy nhóm."); gid = g.id; }
-      await env.DB.prepare("UPDATE vips SET group_id=? WHERE id=?").bind(gid, v.id).run(); return json({ ok: true });
+      await env.DB.prepare("UPDATE vips SET group_id=?, is_leader=0 WHERE id=?").bind(gid, v.id).run(); return json({ ok: true });
     }
 
     /* đổi máy */

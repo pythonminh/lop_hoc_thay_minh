@@ -264,7 +264,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=38"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=39"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -282,23 +282,30 @@
   async function vipCheck(token) {
     const r = await vipApi("/api/vip/status", null, token);
     if (r.vip !== true || r.deviceBound !== true || !(Number(r.expires) > Date.now())) throw Error("Phiên VIP không hợp lệ hoặc đã hết hạn.");
-    Object.assign(vipState, { name: r.name || "VIP", expires: Number(r.expires), token, group: r.group || "" }); return r;
+    Object.assign(vipState, { name: r.name || "VIP", expires: Number(r.expires), token, group: r.group || "" });
+    try { // học viên đồng thời là trưởng nhóm: dùng chính phiên VIP làm khóa trưởng nhóm
+      if (r.leader && r.group_info) localStorage.setItem("lhm-leader", JSON.stringify({ key: token, group: r.group_info, via: "vip" }));
+      else if (JSON.parse(localStorage.getItem("lhm-leader") || "null")?.via === "vip") localStorage.removeItem("lhm-leader");
+    } catch {}
+    return r;
   }
   async function vipRestore() {
     let saved = null; try { saved = JSON.parse(localStorage.getItem(VIP_SESSION) || "null"); } catch {}
     const token = saved?.token || sessionStorage.getItem("lhm-online-vip-token");
     if (!token || !/^[a-f0-9]{48}$/.test(token)) return;
-    try { await vipCheck(token); } catch (e) { if (e.status === 401 || e.status === 403) { try { localStorage.removeItem(VIP_SESSION); sessionStorage.removeItem("lhm-online-vip-token"); } catch {} } }
+    try { await vipCheck(token); } catch (e) { if (e.status === 401 || e.status === 403) { try { if (JSON.parse(localStorage.getItem("lhm-leader") || "null")?.via === "vip") localStorage.removeItem("lhm-leader"); localStorage.removeItem(VIP_SESSION); sessionStorage.removeItem("lhm-online-vip-token"); } catch {} } }
     syncUnlock();
     if (vip()) route(); // vẽ lại trang để mở lời giải (trước đó trang đã vẽ khi chưa kịp kiểm tra phiên)
   }
   function openVip() {
-    if (leaderGroup()) { location.hash = "#/admin"; return; }
     if (adminSession()) return adminMenu();
     if (vip()) {
+      if (leaderGroup() && !adminSession() && !vipState.name) { location.hash = "#/admin"; return; }
+      if (leaderGroup() && vipState.name && confirm(`${vipState.name} là trưởng nhóm. Bấm OK để mở trang trưởng nhóm, Hủy để xem tùy chọn đăng xuất.`)) { location.hash = "#/admin"; return; }
       if (confirm(`Đang đăng nhập VIP: ${vipState.name}. Bấm OK để đăng xuất trên máy này.`)) {
         vipApi("/api/vip/logout", {}, vipState.token).catch(() => {});
-        Object.assign(vipState, { name: "", expires: 0, token: "", group: "" }); try { localStorage.removeItem(VIP_SESSION); sessionStorage.removeItem("lhm-online-vip-token"); } catch {}
+        Object.assign(vipState, { name: "", expires: 0, token: "", group: "" }); try { if (JSON.parse(localStorage.getItem("lhm-leader") || "null")?.via === "vip") localStorage.removeItem("lhm-leader"); } catch {}
+        try { localStorage.removeItem(VIP_SESSION); sessionStorage.removeItem("lhm-online-vip-token"); } catch {}
         syncUnlock(); route();
       }
       return;
