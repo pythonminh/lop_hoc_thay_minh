@@ -27,8 +27,9 @@
 
   function describe(path) { // giống tools/build.py (bản rút gọn cho tệp chưa có trong manifest)
     const parts = path.split("/"), name = parts[parts.length - 1].replace(/\.tex$/, "");
-    const e0 = path; if (parts.length > 4 && ["Bài tập", "Đề thi", "Kế hoạch"].includes(parts[3])) parts.splice(3, 1); // bỏ tầng Loại
-    const e = { id: fnv(e0), path, subject: parts[1], grade: parts[2], counts: {}, live: true };
+    const e0 = path; const grp = parts.length > 5 && parts[3] === "Nhóm" ? parts[4] : "";
+    if (parts.length > 4 && ["Bài tập", "Đề thi", "Kế hoạch", "Nhóm"].includes(parts[3])) parts.splice(3, 1); // bỏ tầng Loại
+    const e = { id: fnv(e0), path, subject: parts[1], grade: parts[2], counts: {}, live: true, ...(grp ? { group: grp } : {}) };
     const t = parts.length > 4 && /^(?:(GK|HK)\s*([12])|(THPT)(?:\s*QG)?)$/i.exec(parts[3].trim());
     if (t) {
       const term = t[3] ? "THPT" : (t[1] + t[2]).toUpperCase(); const rest = parts.slice(4, -1);
@@ -225,8 +226,10 @@
   function rich(src, f, ctx) { return LX.render(src || "", Object.assign(ctx, { resolveImg: r => resolveImg(f, r) })); }
 
   /* ================= VIP (lời giải) — dùng máy chủ VIP sẵn có ================= */
-  const VIP_API = "https://lop-hocthayminh-vip.lienminh102.workers.dev", VIP_SESSION = "lhm-vip-pin-session-v1", VIP_DEVICE = "lhm-vip-device-v1";
-  const vipState = { name: "", expires: 0, token: "" };
+  const VIP_API = window.LHM_VIP_API || "https://lop-hocthayminh-vip.lienminh102.workers.dev", VIP_SESSION = "lhm-vip-pin-session-v1", VIP_DEVICE = "lhm-vip-device-v1";
+  const vipState = { name: "", expires: 0, token: "", group: "" };
+  const leaderGroup = () => { try { return JSON.parse(localStorage.getItem("lhm-leader") || "null")?.group?.folder || ""; } catch { return ""; } };
+  const seeGroup = f => !f.group || adminSession() || f.group === (vipState.group || leaderGroup()); // nhóm riêng: chỉ ADMIN, trưởng nhóm và học viên nhóm đó
   const ADMIN_SES = "lhm-admin-session";
   const ADMIN_PREVIEW = "lhm-admin-preview";
   const adminSession = () => { try { return !!(sessionStorage.getItem(ADMIN_SES) || localStorage.getItem(ADMIN_SES)); } catch { return false; } };
@@ -261,7 +264,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=36"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=37"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -279,7 +282,7 @@
   async function vipCheck(token) {
     const r = await vipApi("/api/vip/status", null, token);
     if (r.vip !== true || r.deviceBound !== true || !(Number(r.expires) > Date.now())) throw Error("Phiên VIP không hợp lệ hoặc đã hết hạn.");
-    Object.assign(vipState, { name: r.name || "VIP", expires: Number(r.expires), token }); return r;
+    Object.assign(vipState, { name: r.name || "VIP", expires: Number(r.expires), token, group: r.group || "" }); return r;
   }
   async function vipRestore() {
     let saved = null; try { saved = JSON.parse(localStorage.getItem(VIP_SESSION) || "null"); } catch {}
@@ -290,11 +293,12 @@
     if (vip()) route(); // vẽ lại trang để mở lời giải (trước đó trang đã vẽ khi chưa kịp kiểm tra phiên)
   }
   function openVip() {
+    if (leaderGroup()) { location.hash = "#/admin"; return; }
     if (adminSession()) return adminMenu();
     if (vip()) {
       if (confirm(`Đang đăng nhập VIP: ${vipState.name}. Bấm OK để đăng xuất trên máy này.`)) {
         vipApi("/api/vip/logout", {}, vipState.token).catch(() => {});
-        Object.assign(vipState, { name: "", expires: 0, token: "" }); try { localStorage.removeItem(VIP_SESSION); sessionStorage.removeItem("lhm-online-vip-token"); } catch {}
+        Object.assign(vipState, { name: "", expires: 0, token: "", group: "" }); try { localStorage.removeItem(VIP_SESSION); sessionStorage.removeItem("lhm-online-vip-token"); } catch {}
         syncUnlock(); route();
       }
       return;
@@ -860,7 +864,7 @@
 
   /* ================= nhóm dữ liệu ================= */
   const subjOrder = s => s === "Vật lý" ? 0 : s === "Toán" ? 1 : 2;
-  const files = () => isAdmin() ? S.manifest.files : S.manifest.files.filter(f => f.kind !== "kh"); // kế hoạch bài dạy: chỉ ADMIN
+  const files = () => (isAdmin() ? S.manifest.files : S.manifest.files.filter(f => f.kind !== "kh")).filter(seeGroup); // kế hoạch bài dạy: chỉ ADMIN
   const subjects = () => [...new Set([...files().map(f => f.subject), ...Object.keys(S.cur?.subjects || {})])].sort((a, b) => subjOrder(a) - subjOrder(b) || coll.compare(a, b));
   const grades = s => [...new Set([...files().filter(f => f.subject === s).map(f => f.grade), ...Object.keys(S.cur?.subjects?.[s] || {})])].sort(coll.compare);
   const countQ = f => Object.values(f.counts || {}).reduce((a, b) => a + b, 0);
@@ -874,7 +878,7 @@
 
   // Thống kê kho đề (tính từ manifest, không tính kế hoạch dạy học)
   function statsHtml() {
-    const fs = S.manifest.files.filter(f => f.kind !== "kh"), n = f => countQ(f), sum = (l, k) => l.reduce((a, f) => a + (k ? f[k] || 0 : n(f)), 0);
+    const fs = S.manifest.files.filter(f => f.kind !== "kh" && !f.group), n = f => countQ(f), sum = (l, k) => l.reduce((a, f) => a + (k ? f[k] || 0 : n(f)), 0);
     const total = sum(fs), sol = sum(fs, "sol"), ex = fs.filter(f => f.kind === "exam");
     const KIND = { exam: "Đề ôn thi – kiểm tra", de: "Bộ bài tập theo bài", dang: "Bài tập theo dạng", pp: "Phương pháp giải", lt: "Lý thuyết và ví dụ" };
     const COL = ["#7c3aed", "#2563eb", "#0f9d8a", "#d97706", "#db2777", "#4f46e5", "#0891b2", "#16a34a"];
@@ -895,7 +899,7 @@
   function pageHome() {
     setNav("");
     const nQ = files().reduce((a, f) => a + countQ(f), 0), nExam = files().filter(f => f.kind === "exam").length;
-    const last = store.get("lhm-recent", []).map(id => S.byId.get(id)).filter(f => f && (f.kind !== "kh" || isAdmin())).slice(0, 4);
+    const last = store.get("lhm-recent", []).map(id => S.byId.get(id)).filter(f => f && (f.kind !== "kh" || isAdmin()) && seeGroup(f)).slice(0, 4);
     view().innerHTML = `
       <section class="hero">
         <div><p class="eyebrow">Toán &amp; Vật lí · Lớp 10–12</p>
@@ -1149,6 +1153,7 @@
   async function pageFile(id) {
     const f = S.byId.get(id);
     if (f && f.kind === "kh" && !isAdmin()) { view().innerHTML = `<p class="muted">Kế hoạch bài dạy chỉ dành cho giáo viên. <a href="#/">Về trang chủ</a></p>`; return; }
+    if (f && f.group && !seeGroup(f)) { view().innerHTML = `<p class="muted">Tài liệu riêng của nhóm <b>${esc(f.group)}</b>. Đăng nhập VIP của nhóm để xem. <a href="#/">Về trang chủ</a></p>`; return; }
     if (!f) { view().innerHTML = `<p class="muted">Không tìm thấy tệp. <a href="#/">Về trang chủ</a></p>`; return; }
     setNav(f.kind === "exam" ? "de" : "bai"); remember(id);
     const back = f.kind === "exam" ? [["Đề ôn thi", "#/de"]] : [["Bài tập", hashWith("#/bai", { s: f.subject, g: f.grade })]];

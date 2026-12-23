@@ -1,0 +1,14 @@
+name = "lop-hocthayminh-vip2"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lhm-vip"
+database_id = "DAN-ID-CUA-D1-VAO-DAY"   # lấy từ lệnh: npx wrangler d1 create lhm-vip
+
+[vars]
+ALLOWED_ORIGINS = "https://pythonminh.github.io"
+GH_REPO = "pythonminh/lop_hoc_thay_minh"
+GH_BRANCH = "main"
+# Bí mật (KHÔNG ghi vào tệp này), đặt bằng: npx wrangler secret put ADMIN_SECRET  /  GH_TOKEN

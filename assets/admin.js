@@ -42,9 +42,20 @@
   }
   let A, cur = null, sha = null, timer = null;
 
+  // trưởng nhóm: không có token GitHub, mọi thao tác đi qua máy chủ VIP (chỉ ghi được trong thư mục nhóm của mình)
+  const LK = "lhm-leader";
+  const hasTok = () => !!(get(K.gh) || leader());
+  const leader = () => { try { return JSON.parse(get(LK) || "null"); } catch { return null; } };
+  const vkey = () => leader()?.key || get(K.vk);
+  function ghReq(path) {
+    const L = leader(), m = L && /^contents\/([^?]*)/.exec(path);
+    if (L) { if (!m) throw Error("Trưởng nhóm không dùng được thao tác này."); return { url: VIP_API + "/api/gh/" + m[1], auth: "Bearer " + L.key }; }
+    return { url: `https://api.github.com/repos/${A.REPO}/${path}`, auth: "Bearer " + get(K.gh) };
+  }
   async function gh(path, opts = {}) {
-    const r = await fetch(`https://api.github.com/repos/${A.REPO}/${path}`, {
-      cache: "no-store", ...opts, headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + get(K.gh), ...(opts.headers || {}) }
+    const q = ghReq(path);
+    const r = await fetch(q.url, {
+      cache: "no-store", ...opts, headers: { Accept: "application/vnd.github+json", Authorization: q.auth, ...(opts.headers || {}) }
     });
     if (!r.ok) { let m = r.status + ""; try { m += " " + (await r.json()).message; } catch {} throw Error("GitHub: " + m); }
     return r.status === 204 ? null : r.json();
@@ -54,7 +65,7 @@
     const q = contentPath(p) + "?ref=" + A.BRANCH + "&t=" + Date.now(), d = await gh(q);
     if (d.content || !d.size) return { text: dec64(d.content || ""), sha: d.sha };
     // tệp > 1 MB (như manifest.json): GitHub không gửi nội dung kèm, phải xin bản thô
-    const r = await fetch(`https://api.github.com/repos/${A.REPO}/${q}`, { cache: "no-store", headers: { Accept: "application/vnd.github.raw", Authorization: "Bearer " + get(K.gh) } });
+    const rq = ghReq(q), r = await fetch(rq.url, { cache: "no-store", headers: { Accept: "application/vnd.github.raw", Authorization: rq.auth } });
     if (!r.ok) throw Error("GitHub: " + r.status);
     return { text: await r.text(), sha: d.sha };
   }
@@ -66,6 +77,7 @@
     const c = {}; for (const n of LX.parseDoc(text)) if (n.t === "q") c[n.q.type] = (c[n.q.type] || 0) + 1; return c;
   }
   async function updateManifest(path, text, imgs = []) {
+    if (leader()) return; // manifest do ADMIN dựng lại; tệp của nhóm vẫn hiện nhờ cây thư mục GitHub
     const { text: mt, sha: msha } = await readFile("manifest.json");
     const m = JSON.parse(mt), e = A.describe(path); delete e.live;
     for (const p of imgs) if (!m.images.includes(p)) m.images.push(p);
@@ -122,20 +134,22 @@
     let oldSha; try { oldSha = (await readFile(AUTH_FILE)).sha; } catch {}
     await writeFile(AUTH_FILE, JSON.stringify(auth, null, 2) + "\n", oldSha, "Đặt mật khẩu ADMIN");
   }
-  function logout() { PW = ""; try { sessionStorage.removeItem(AUTH_SES); localStorage.removeItem(AUTH_SES); } catch {} A.toast("Đã đăng xuất ADMIN."); location.hash = "#/"; }
+  function logout() { PW = ""; set(LK, ""); try { sessionStorage.removeItem(AUTH_SES); localStorage.removeItem(AUTH_SES); } catch {} A.toast("Đã đăng xuất ADMIN."); location.hash = "#/"; }
 
   async function gate() {
+    if (leader()) return pageLeader();
     A.view().innerHTML = `<p class="muted">Đang kiểm tra…</p>`;
     const auth = await loadAuth();
     if (auth && sesGet() === auth.hash) return page(auth);
     if (!auth) return setup();
     A.view().innerHTML = `<h1 class="pageT">Đăng nhập ADMIN</h1>
       <form class="card" id="lgF" style="max-width:420px">
-        <label>Mật khẩu ADMIN<input id="lgPw" type="password" autocomplete="current-password" required autofocus></label>
+        <label>Mật khẩu ADMIN (hoặc khóa trưởng nhóm LK-…)<input id="lgPw" type="password" autocomplete="current-password" required autofocus></label>
         <label style="flex-direction:row;align-items:center;font-weight:400"><input type="checkbox" id="lgKeep"> Duy trì đăng nhập trên máy này</label>
         <div class="row"><button class="btn primary">Đăng nhập</button><span class="muted sm" id="lgSt"></span></div></form>`;
     document.getElementById("lgF").onsubmit = async e => {
       e.preventDefault(); const st = document.getElementById("lgSt"); st.textContent = "Đang kiểm tra…";
+      if (/^LK-/i.test(lgPw.value.trim())) { try { await leaderLogin(lgPw.value); A.toast("Đã đăng nhập trưởng nhóm."); return pageLeader(); } catch (er) { st.textContent = er.message; return; } }
       if (await pbkdf2(lgPw.value, auth.salt, auth.iter) !== auth.hash) { st.textContent = "Sai mật khẩu."; lgPw.select(); return; }
       PW = lgPw.value;
       const tok = await decTok(PW, auth); if (tok) set(K.gh, tok);
@@ -191,6 +205,7 @@
         <label>Model Gemini<input id="aModel" value="${A.esc(get(K.model) || "gemini-2.5-flash")}"></label>
         <div class="row"><button class="btn primary" id="aSave">Lưu cài đặt</button><button class="btn" id="aClear">Xóa khỏi máy này</button></div></details>
       <details class="adm-set" id="aVip"><summary>👥 Quản lí VIP · cấp PIN, gia hạn, khóa, duyệt đổi máy</summary><div id="aVipBody"><p class="muted sm">Đang tải…</p></div></details>
+      <details class="adm-set" id="aGrp"><summary>🧑‍🏫 Nhóm và trưởng nhóm · mỗi nhóm có học viên và tài liệu riêng</summary><div id="aGrpBody"><p class="muted sm">Đang tải…</p></div></details>
       <div class="adm-pick row">
         <input id="aFind" list="aFiles" placeholder="Gõ để tìm tệp… (vd: Lớp 11 HK1)" class="grow">
         <datalist id="aFiles">${files.map(f => `<option value="${A.esc(f.path)}">`).join("")}</datalist>
@@ -213,7 +228,85 @@
     aFind.onkeydown = e => { if (e.key === "Enter") openPath(aFind.value.trim()); };
     document.getElementById("aNew").onclick = newFile;
     document.getElementById("aVip").addEventListener("toggle", e => { if (e.target.open) vipPanel(); });
+    document.getElementById("aGrp").addEventListener("toggle", e => { if (e.target.open) groupsPanel(); });
     const q = new URLSearchParams(location.hash.split("?")[1] || "").get("p"); if (q) openPath(q);
+  }
+
+  /* ---------- TRƯỞNG NHÓM: chỉ quản lí học viên và tài liệu của nhóm mình ---------- */
+  function pageLeader() {
+    const L = leader(), g = L.group, files = A.S.manifest.files.filter(f => f.group === g.folder).sort((a, b) => a.path.localeCompare(b.path, "vi"));
+    A.view().innerHTML = `<h1 class="pageT">Trưởng nhóm · ${A.esc(g.name)} <span class="row" style="display:inline-flex;gap:6px;vertical-align:middle"><button class="btn" id="aOut">Đăng xuất</button></span></h1>
+      <p class="muted sm">Bạn chỉ thấy và quản lí học viên, tài liệu của nhóm <b>${A.esc(g.name)}</b>. Tài liệu lưu ở <code>ngan-hang/&lt;Môn&gt;/&lt;Lớp&gt;/Nhóm/${A.esc(g.folder)}/…</code> và chỉ học viên của nhóm xem được.</p>
+      <details class="adm-set" id="aVip" open><summary>👥 Học viên của nhóm · cấp PIN, gia hạn, khóa, duyệt đổi máy</summary><div id="aVipBody"><p class="muted sm">Đang tải…</p></div></details>
+      <div class="adm-pick row"><input id="aFind" list="aFiles" placeholder="Tìm tài liệu của nhóm…" class="grow">
+        <datalist id="aFiles">${files.map(f => `<option value="${A.esc(f.path)}">`).join("")}</datalist><button class="btn" id="aOpen">Mở</button><button class="btn" id="aNew">+ Tài liệu mới</button></div>
+      <div id="aEd"></div>`;
+    document.getElementById("aOut").onclick = () => { set(LK, ""); A.toast("Đã đăng xuất."); location.hash = "#/"; };
+    document.getElementById("aOpen").onclick = () => openPath(aFind.value.trim());
+    document.getElementById("aNew").onclick = newGroupFile;
+    vipPanel();
+  }
+  function newGroupFile() {
+    const g = leader().group, S = A.S.manifest.files, subs = [...new Set(S.map(f => f.subject))], grs = [...new Set(S.map(f => f.grade))].sort();
+    document.getElementById("aEd").innerHTML = `<div class="card"><h3>Tài liệu mới của nhóm ${A.esc(g.name)}</h3>
+      <div class="row wrap"><label>Môn<select id="nS">${subs.map(x => `<option>${A.esc(x)}</option>`)}</select></label><label>Lớp<select id="nG">${grs.map(x => `<option>${A.esc(x)}</option>`)}</select></label>
+      <label class="grow">Tên tài liệu / đề<input id="nD" placeholder="de-so-1"></label></div><p class="muted sm" id="nPath"></p><button class="btn primary" id="nGo">Tạo và mở</button></div>`;
+    const path = () => { const n = nD.value.trim().replace(/[\\/:*?"<>|#%&]/g, " ").replace(/\s+/g, "-"); return ["ngan-hang", nS.value, nG.value, "Nhóm", g.folder, n || "?", "de.tex"].join("/"); };
+    for (const id of ["nS", "nG", "nD"]) document.getElementById(id).addEventListener("input", () => nPath.textContent = "Đường dẫn: " + path());
+    nPath.textContent = "Đường dẫn: " + path();
+    nGo.onclick = () => { const p = path(); if (p.includes("/?/")) return A.toast("Nhập tên tài liệu."); startEditor(p, "% " + p.split("/").slice(1, -1).join(" · ") + "\n\n\\begin{ex}\n\t\n\t\\choice\n\t{\\True }\n\t{}\n\t{}\n\t{}\n\t\\loigiai{\n\t}\n\\end{ex}\n", null); };
+  }
+
+  /* ---------- ADMIN: nhóm và trưởng nhóm ---------- */
+  let grpRows = [];
+  async function groupsPanel() {
+    const box = document.getElementById("aGrpBody"); if (!box) return;
+    if (!vkey()) return box.innerHTML = '<p class="muted sm">Hãy kết nối máy chủ VIP ở mục « Quản lí VIP » trước.</p>';
+    box.innerHTML = `<div class="card"><b>➕ Tạo nhóm mới</b><div class="row wrap"><label class="grow">Tên nhóm (vd: Lớp 12A1 thầy Nam)<input id="gName" maxlength="60"></label><button class="btn primary" id="gAdd">Tạo nhóm và khóa trưởng nhóm</button></div></div>
+      <div id="gOut" class="card vOut" hidden></div><div id="gList"></div>
+      <div class="card"><b>📥 Nhập học viên từ máy chủ VIP cũ</b><p class="muted sm">Chép hồ sơ (tên, SĐT, hạn) sang máy chủ mới. PIN cũ không đọc được nên mỗi người được cấp PIN mới, phải gửi lại cho học viên.</p>
+        <div class="row wrap"><label class="grow">Địa chỉ máy chủ cũ<input id="oUrl" value="https://lop-hocthayminh-vip.lienminh102.workers.dev"></label><label class="grow">Khóa ADMIN máy chủ cũ<input id="oKey" type="password" autocomplete="off"></label><button class="btn" id="oGo">Nhập</button></div><div id="oOut" class="sm"></div></div>`;
+    document.getElementById("oGo").onclick = async () => {
+      const out = document.getElementById("oOut"), base = oUrl.value.trim().replace(/\/+$/, "");
+      if (base === VIP_API) return alert("Địa chỉ cũ trùng máy chủ mới.");
+      out.textContent = "Đang đọc máy chủ cũ…";
+      try {
+        const r = await fetch(base + "/api/admin/list", { cache: "no-store", credentials: "omit", headers: { Authorization: "Bearer " + oKey.value.trim() } }), x = await r.json();
+        if (!r.ok) throw Error(x.error || "Máy chủ cũ từ chối (" + r.status + ")");
+        const rows = (x.codes || []).map(c => ({ name: c.name, phone: c.phone, expires: c.expires, revoked: !!c.revoked }));
+        const res = await vapi("/api/admin/import", { rows });
+        const text = res.created.map(c => `${c.name}\t${c.phone}\t${c.pin}`).join("\n");
+        out.innerHTML = `Đã nhập <b>${res.created.length}</b> học viên, bỏ qua ${res.skipped.length}. <button class="btn sm" id="oCopy">📋 Sao chép danh sách PIN</button><pre class="sm">${A.esc(text.slice(0, 3000))}</pre>`;
+        document.getElementById("oCopy").onclick = async () => { try { await navigator.clipboard.writeText(text); A.toast("Đã sao chép (tên, SĐT, PIN)."); } catch { prompt("Sao chép:", text); } };
+      } catch (e) { out.textContent = e.message; }
+    };
+    document.getElementById("gAdd").onclick = async () => {
+      const name = gName.value.trim(); if (!name) return alert("Nhập tên nhóm.");
+      try { const r = await vapi("/api/admin/group-create", { name }); gName.value = ""; showKey(r.group.name, r.key); await loadGroups(); } catch (e) { alert(e.message); }
+    };
+    await loadGroups();
+  }
+  function showKey(name, key) {
+    const out = document.getElementById("gOut"), msg = `Trưởng nhóm "${name}" – Lớp Học Thầy Minh\nKhóa đăng nhập: ${key}\nVào ${SITE} › ⭐ Đăng nhập › ADMIN, dán khóa này vào ô mật khẩu. Không chia sẻ khóa cho người khác.`;
+    out.hidden = false; out.innerHTML = `<b>${A.esc(name)}</b> · khóa <b class="pinBig" style="letter-spacing:0;font-size:1.05em">${A.esc(key)}</b><div class="row"><button class="btn sm primary" id="gCopy">📋 Sao chép gửi trưởng nhóm</button><span class="muted sm">Khóa chỉ hiện lúc này; cấp lại sẽ thu hồi khóa cũ.</span></div>`;
+    document.getElementById("gCopy").onclick = async () => { try { await navigator.clipboard.writeText(msg); A.toast("Đã sao chép."); } catch { prompt("Sao chép:", msg); } };
+  }
+  async function loadGroups() {
+    const L = document.getElementById("gList"); if (!L) return;
+    try { grpRows = (await vapi("/api/admin/groups")).groups || []; } catch (e) { L.innerHTML = `<p class="err">${A.esc(e.message)}</p>`; return; }
+    L.innerHTML = grpRows.length ? grpRows.map(g => `<div class="vRow ${g.disabled ? "s-off" : "s-on"}" data-id="${g.id}"><div class="vInfo"><b>${A.esc(g.name)}</b> <span class="vTag">${g.members} học viên</span>${g.disabled ? ' <span class="vTag">🔒 Tạm khóa</span>' : ""}
+        <div class="muted sm">Thư mục tài liệu: <code>…/Nhóm/${A.esc(g.folder)}/</code></div></div>
+        <div class="row wrap vAct"><button class="btn sm" data-g="key">🔑 Cấp khóa mới</button><button class="btn sm" data-g="name">✏️ Đổi tên</button><button class="btn sm ghost" data-g="lock">${g.disabled ? "🔓 Mở" : "🔒 Khóa"}</button><button class="btn sm ghost" data-g="del">🗑 Xóa</button></div></div>`).join("") : '<p class="muted sm">Chưa có nhóm nào.</p>';
+    for (const b of L.querySelectorAll("[data-g]")) b.onclick = async () => {
+      const g = grpRows.find(x => x.id === b.closest(".vRow").dataset.id); if (!g) return; b.disabled = true;
+      try {
+        if (b.dataset.g === "key") { if (!confirm(`Cấp khóa mới cho nhóm ${g.name}? Khóa cũ hết hiệu lực.`)) return; showKey(g.name, (await vapi("/api/admin/group-key", { id: g.id })).key); }
+        if (b.dataset.g === "name") { const n = prompt("Tên nhóm:", g.name); if (!n) return; await vapi("/api/admin/group-edit", { id: g.id, name: n, disabled: g.disabled }); }
+        if (b.dataset.g === "lock") { await vapi("/api/admin/group-edit", { id: g.id, name: g.name, disabled: !g.disabled }); }
+        if (b.dataset.g === "del") { if (!confirm(`Xóa nhóm ${g.name}? (chỉ xóa được khi nhóm hết học viên)`)) return; await vapi("/api/admin/group-delete", { id: g.id }); }
+        await loadGroups();
+      } catch (e) { alert(e.message); } finally { b.disabled = false; }
+    };
   }
 
   function newFile() {
@@ -260,7 +353,7 @@
     const box = document.getElementById("aEd"); box.innerHTML = '<p class="loading">Đang mở…</p>';
     try {
       let text, s = null;
-      if (get(K.gh)) { const r = await readFile(p); text = r.text; s = r.sha; }
+      if (hasTok()) { const r = await readFile(p); text = r.text; s = r.sha; }
       else { const r = await fetch(A.urlOf(p) + "?t=" + Date.now()); if (!r.ok) throw Error("Không đọc được tệp."); text = await r.text(); }
       startEditor(p, text, s);
     } catch (e) { box.innerHTML = `<p class="err">${A.esc(e.message)}</p>`; }
@@ -270,7 +363,7 @@
     cur = p; sha = s;
     history.replaceState(null, "", "#/admin?p=" + encodeURIComponent(p));
     const box = document.getElementById("aEd");
-    box.innerHTML = `<div class="adm-bar"><b class="path">${A.esc(p)}</b>${!get(K.gh) ? ' <span class="tag">chưa có token: chỉ xem</span>' : sha ? "" : ' <span class="tag">tệp mới</span>'}</div>
+    box.innerHTML = `<div class="adm-bar"><b class="path">${A.esc(p)}</b>${!hasTok() ? ' <span class="tag">chưa có token: chỉ xem</span>' : sha ? "" : ' <span class="tag">tệp mới</span>'}</div>
       <div class="adm-tools row wrap">
         <button class="btn primary" id="eSave">💾 Lưu lên GitHub</button>
         <button class="btn" id="eGem">✨ Chuẩn hóa bằng Gemini</button>
@@ -314,7 +407,7 @@
   }
 
   async function save() {
-    if (!get(K.gh)) return A.toast("Cần nhập token GitHub trong Cài đặt.");
+    if (!hasTok()) return A.toast("Cần nhập token GitHub trong Cài đặt.");
     const text = document.getElementById("eTxt").value, st = document.getElementById("eStat");
     const msg = prompt("Ghi chú cho lần lưu:", (sha ? "Sửa " : "Thêm ") + cur.split("/").slice(-3).join("/"));
     if (msg == null) return;
@@ -330,7 +423,7 @@
 
   async function upload(e) {
     const file = e.target.files[0]; if (!file) return;
-    if (!get(K.gh)) return A.toast("Cần token GitHub.");
+    if (!hasTok()) return A.toast("Cần token GitHub.");
     const name = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-");
     const dir = cur.split("/").slice(0, -1).join("/") + "/images/";
     const b64 = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(",")[1]); fr.readAsDataURL(file); });
@@ -428,10 +521,10 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
   }
 
   /* ---------- Quản lí VIP (máy chủ Cloudflare, khóa ADMIN_SECRET) ---------- */
-  const VIP_API = "https://lop-hocthayminh-vip.lienminh102.workers.dev", SITE = "https://pythonminh.github.io/lop_hoc_thay_minh/";
+  const VIP_API = window.LHM_VIP_API || "https://lop-hocthayminh-vip.lienminh102.workers.dev", SITE = "https://pythonminh.github.io/lop_hoc_thay_minh/";
   async function vapi(path, body) {
     const r = await fetch(VIP_API + path, { method: body === undefined ? "GET" : "POST", cache: "no-store", credentials: "omit",
-      headers: { Authorization: "Bearer " + get(K.vk), "Content-Type": "application/json" }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+      headers: { Authorization: "Bearer " + vkey(), "Content-Type": "application/json" }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
     let x = {}; try { x = await r.json(); } catch {}
     if (!r.ok) throw Error(x.error || "Lỗi máy chủ VIP (" + r.status + ")");
     return x;
@@ -475,10 +568,10 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
   }
   async function vipPanel() {
     const box = document.getElementById("aVipBody"); if (!box) return;
-    if (!get(K.vk)) return vipSecretForm(box);
+    if (!vkey()) return vipSecretForm(box);
     box.innerHTML = `<div class="card vNew"><b>➕ Thêm học viên VIP và cấp PIN</b>
         <div class="row wrap"><label class="grow">Họ tên<input id="vName" maxlength="100"></label><label>Số điện thoại<input id="vPhone" type="tel" placeholder="09xxxxxxxx"></label>
-        <label>Số ngày<input id="vDays" type="number" min="1" max="366" value="30" style="width:90px"></label></div>
+        <label>Số ngày<input id="vDays" type="number" min="1" max="366" value="30" style="width:90px"></label>${leader() ? "" : '<label>Nhóm<select id="vGrp"><option value="">(không nhóm)</option></select></label>'}</div>
         <button class="btn primary" id="vCreate">Tạo và cấp PIN</button></div>
       <div id="vOut" class="card vOut" hidden></div>
       <div class="card"><b>🔄 Duyệt học sinh đổi máy</b><p class="muted sm">Dán link học sinh gửi qua Zalo (dạng …/admin#reset=…). Chỉ duyệt khi đã xác minh đúng học sinh.</p>
@@ -501,7 +594,7 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
       if (!name || !phone || !(days >= 1 && days <= 366)) return alert("Nhập họ tên, số điện thoại và số ngày (1–366).");
       $v("vCreate").disabled = true;
       try {
-        const c = await vapi("/api/admin/create", { name, phone, days });
+        const c = await vapi("/api/admin/create", { name, phone, days, group_id: document.getElementById("vGrp")?.value || undefined });
         const p = await vapi("/api/admin/pin-issue", { id: c.id });
         showPin(name, p.phone, p.pin); vName.value = ""; vPhone.value = ""; await loadList();
       } catch (e) { alert(e.message); } finally { $v("vCreate").disabled = false; }
@@ -526,6 +619,8 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
       catch (e) { $v("vResetInfo").textContent = e.message; }
     };
     $v("vFind").oninput = renderList; $v("vFilter").onchange = renderList;
+    if (!leader()) { try { grpRows = (await vapi("/api/admin/groups")).groups || []; $v("vGrp").innerHTML += grpRows.filter(g => !g.disabled).map(g => `<option value="${g.id}">${A.esc(g.name)}</option>`).join(""); } catch {} }
+    else $v("vForget").hidden = true;
     await loadList();
   }
   async function loadList() {
@@ -542,10 +637,10 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     const act = vipRows.filter(x => state(x) !== "off").length;
     document.getElementById("vCount").textContent = `${vipRows.length} hồ sơ · ${act} đang hoạt động · đang hiện ${rows.length}`;
     L.innerHTML = rows.map(x => { const s = state(x), left = Math.ceil((x.expires - now) / 864e5);
-      return `<div class="vRow s-${s}" data-id="${x.id}"><div class="vInfo"><b>${A.esc(x.name)}</b> <span class="muted">${A.esc(x.phone || "chưa có SĐT")}</span>
+      return `<div class="vRow s-${s}" data-id="${x.id}"><div class="vInfo"><b>${A.esc(x.name)}</b> <span class="muted">${A.esc(x.phone || "chưa có SĐT")}</span>${x.group_name ? ` <span class="vTag">👥 ${A.esc(x.group_name)}</span>` : ""}
         <span class="vTag">${x.revoked ? "🔒 Đã khóa" : s === "off" ? "Hết hạn" : s === "soon" ? `⚠️ Còn ${left} ngày` : `Còn ${left} ngày`}</span>
         <div class="muted sm">Hạn: ${vDate(x.expires)} · ${x.device_ref ? `📱 <b>${A.esc(devName(x.device_label))}</b> <code>${x.device_ref.toUpperCase()}</code> · gắn từ ${vDate(x.bound_at)} · dùng gần nhất ${vDate(x.last_seen)}` : "Chưa đăng nhập máy nào"}${x.session_active ? " · 🟢 đang đăng nhập" : ""}${(() => { const n = (vipHist || []).filter(h => h.phone && h.phone === x.phone).length; return n ? ` · <span class="vChg">🔄 đã đổi máy ${n} lần</span>` : ""; })()}</div></div>
-        <div class="row wrap vAct"><button class="btn sm" data-a="pin">🔑 Cấp PIN</button><button class="btn sm" data-a="d30">+30 ngày</button><button class="btn sm" data-a="d90">+90 ngày</button><button class="btn sm" data-a="date">📅 Đặt hạn</button><button class="btn sm" data-a="edit">✏️ Tên/SĐT</button><button class="btn sm ${x.revoked ? "" : "ghost"}" data-a="lock">${x.revoked ? "🔓 Mở khóa" : "🔒 Khóa"}</button></div></div>`; }).join("") || '<p class="muted">Không có hồ sơ phù hợp.</p>';
+        <div class="row wrap vAct"><button class="btn sm" data-a="pin">🔑 Cấp PIN</button><button class="btn sm" data-a="d30">+30 ngày</button><button class="btn sm" data-a="d90">+90 ngày</button><button class="btn sm" data-a="date">📅 Đặt hạn</button><button class="btn sm" data-a="edit">✏️ Tên/SĐT</button>${leader() ? "" : '<button class="btn sm" data-a="grp">👥 Nhóm</button>'}<button class="btn sm ${x.revoked ? "" : "ghost"}" data-a="lock">${x.revoked ? "🔓 Mở khóa" : "🔒 Khóa"}</button></div></div>`; }).join("") || '<p class="muted">Không có hồ sơ phù hợp.</p>';
     for (const b of L.querySelectorAll("[data-a]")) b.onclick = async () => {
       const x = vipRows.find(v => v.id === b.closest(".vRow").dataset.id); if (!x) return;
       const ext = async days => { const base = Math.max(Date.now(), x.expires); await vapi("/api/admin/edit", { id: x.id, name: x.name, expires: base + days * 864e5 }); A.toast(`Đã gia hạn ${x.name} thêm ${days} ngày.`); };
@@ -566,6 +661,11 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
           if (name.trim() && name.trim() !== x.name) await vapi("/api/admin/edit", { id: x.id, name: name.trim(), expires: x.expires });
           if (phone.trim() && phone.trim() !== x.phone) await vapi("/api/admin/phone", { id: x.id, phone: phone.trim() });
           A.toast("Đã cập nhật.");
+        }
+        if (b.dataset.a === "grp") {
+          const list = grpRows.map((g, i) => `${i + 1}. ${g.name}`).join("\n"), v = prompt(`Chuyển ${x.name} sang nhóm (nhập số, 0 = không nhóm):\n${list}`, "0"); if (v === null) return;
+          const g = +v ? grpRows[+v - 1] : null; if (+v && !g) return alert("Số không đúng.");
+          await vapi("/api/admin/move", { id: x.id, group_id: g ? g.id : null }); A.toast("Đã chuyển nhóm.");
         }
         if (b.dataset.a === "lock") { if (!confirm(`${x.revoked ? "Mở khóa" : "Khóa"} VIP của ${x.name}?`)) return; await vapi("/api/admin/revoke", { id: x.id, revoked: !x.revoked }); }
         await loadList();
@@ -629,7 +729,16 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     return (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
   }
 
+  async function leaderLogin(key) {
+    key = String(key || "").trim();
+    const r = await fetch(VIP_API + "/api/admin/whoami", { cache: "no-store", credentials: "omit", headers: { Authorization: "Bearer " + key } });
+    let x = {}; try { x = await r.json(); } catch {}
+    if (!r.ok) throw Error(x.error || "Khóa trưởng nhóm không đúng.");
+    if (x.role !== "leader") throw Error("Đây là khóa ADMIN: hãy đăng nhập bằng mật khẩu ADMIN.");
+    set(LK, JSON.stringify({ key, group: x.group })); return x.group;
+  }
   async function login(pw, keep) {
+    if (/^LK-/i.test(String(pw).trim())) { await leaderLogin(pw); return true; }
     const auth = await loadAuth(); if (!auth) return "nopw";
     if (await pbkdf2(pw, auth.salt, auth.iter) !== auth.hash) return false;
     PW = pw; const tok = await decTok(pw, auth); if (tok) set(K.gh, tok);
@@ -639,7 +748,7 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     return true;
   }
   async function saveQuestion(path, oldSrc, newSrc, imgs = []) {
-    if (!get(K.gh)) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
+    if (!hasTok()) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
     if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
     let out;
     for (let k = 0; ; k++) {
@@ -657,7 +766,7 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
   }
   // sửa nhiều đoạn trong một tệp, một lần lưu (dùng cho gán mức độ cả đề)
   async function saveMany(path, edits, msg) {
-    if (!get(K.gh)) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
+    if (!hasTok()) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
     if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
     let out;
     for (let k = 0; ; k++) {
@@ -692,7 +801,7 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
   }
   /* ---------- hình cho câu hỏi ---------- */
   async function uploadImage(path, b64) {
-    if (!get(K.gh)) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
+    if (!hasTok()) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
     if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
     await writeFile(path, null, null, "Thêm hình " + path, b64);
   }
