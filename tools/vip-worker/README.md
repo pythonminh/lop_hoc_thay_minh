@@ -29,5 +29,6 @@ Bảng tự tạo ở lần gọi đầu tiên. Lệnh cuối in ra địa chỉ
 4. Học viên phải gắn lại máy ở lần đăng nhập đầu.
 
 ## Lưu ý
+- Trưởng nhóm xem đủ đáp án và lời giải như ADMIN nhưng không sửa được tài liệu chung (chỉ sửa trong thư mục nhóm). Mục « Rà soát » quét thiếu đáp án, thiếu lời giải, sai số phương án và gửi báo cáo cho ADMIN.
 - Repo công khai: tài liệu nhóm chỉ bị **ẩn** trên giao diện, ai biết đường dẫn vẫn mở được tệp. Muốn kín thật phải để repo riêng tư.
 - Trưởng nhóm lưu tệp nhưng không cập nhật `manifest.json`; tệp vẫn hiện nhờ cây thư mục GitHub, ADMIN chạy `python3 tools/build.py` để cập nhật số liệu.

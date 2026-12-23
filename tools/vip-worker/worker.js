@@ -11,6 +11,8 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS sess_vip ON sessions(vip_id)`,
   `CREATE TABLE IF NOT EXISTS resets (token TEXT PRIMARY KEY, vip_id TEXT NOT NULL, request_name TEXT, old_ref TEXT, new_ref TEXT NOT NULL, new_hash TEXT NOT NULL, new_label TEXT, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'pending')`,
   `CREATE TABLE IF NOT EXISTS history (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, vip_id TEXT, group_id TEXT, name TEXT, phone TEXT, old_ref TEXT, new_ref TEXT, approved_at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, group_id TEXT, author TEXT, path TEXT NOT NULL, qno TEXT, kind TEXT, note TEXT, snippet TEXT, status TEXT NOT NULL DEFAULT 'open', created_at INTEGER NOT NULL, done_at INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS rep_group ON reports(group_id, status)`,
   `CREATE TABLE IF NOT EXISTS fails (k TEXT NOT NULL, t INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS fails_k ON fails(k, t)`,
 ];
@@ -213,6 +215,27 @@ async function handle(req, env, url) {
       if (a === "recovery-history") return json({ history: [] });
       const rs = await (w.role === "admin" ? env.DB.prepare("SELECT * FROM history WHERE kind='reset' ORDER BY approved_at DESC LIMIT 300") : env.DB.prepare("SELECT * FROM history WHERE kind='reset' AND group_id=? ORDER BY approved_at DESC LIMIT 300").bind(w.group.id)).all();
       return json({ history: rs.results });
+    }
+
+    /* báo cáo lỗi câu hỏi: trưởng nhóm gửi, ADMIN xử lý */
+    if (a === "report-add" && m === "POST") {
+      const b = await body(req), path = String(b.path || "").slice(0, 300);
+      if (!path.startsWith("ngan-hang/")) throw bad(400, "Đường dẫn tệp không hợp lệ.");
+      const dup = await env.DB.prepare("SELECT id FROM reports WHERE path=? AND qno=? AND kind=? AND status='open'").bind(path, String(b.qno || ""), String(b.kind || "").slice(0, 40)).first();
+      if (dup) return json({ ok: true, id: dup.id, duplicate: true });
+      const r = await env.DB.prepare("INSERT INTO reports(group_id,author,path,qno,kind,note,snippet,created_at) VALUES(?,?,?,?,?,?,?,?)")
+        .bind(w.group?.id || null, w.role === "admin" ? "ADMIN" : w.group.name, path, String(b.qno || "").slice(0, 20), String(b.kind || "").slice(0, 40), String(b.note || "").slice(0, 500), String(b.snippet || "").slice(0, 300), Date.now()).run();
+      return json({ ok: true });
+    }
+    if (a === "reports" && m === "GET") {
+      const st = url.searchParams.get("status") === "done" ? "done" : url.searchParams.get("status") === "all" ? "" : "open";
+      const where = [st ? "r.status='" + st + "'" : "1=1", w.role === "leader" ? "r.group_id=?" : "1=1"].join(" AND ");
+      const q = env.DB.prepare(`SELECT r.*, g.name group_name FROM reports r LEFT JOIN groups g ON g.id=r.group_id WHERE ${where} ORDER BY r.created_at DESC LIMIT 500`);
+      return json({ reports: (await (w.role === "leader" ? q.bind(w.group.id) : q).all()).results });
+    }
+    if (a === "report-set" && m === "POST") {
+      needAdmin(w); const b = await body(req), done = b.status === "done";
+      await env.DB.prepare("UPDATE reports SET status=?, done_at=? WHERE id=?").bind(done ? "done" : "open", done ? Date.now() : null, Number(b.id)).run(); return json({ ok: true });
     }
 
     /* ===== chỉ ADMIN: nhóm, nhập hồ sơ ===== */

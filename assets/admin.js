@@ -205,6 +205,7 @@
         <label>Model Gemini<input id="aModel" value="${A.esc(get(K.model) || "gemini-2.5-flash")}"></label>
         <div class="row"><button class="btn primary" id="aSave">Lưu cài đặt</button><button class="btn" id="aClear">Xóa khỏi máy này</button></div></details>
       <details class="adm-set" id="aVip"><summary>👥 Quản lí VIP · cấp PIN, gia hạn, khóa, duyệt đổi máy</summary><div id="aVipBody"><p class="muted sm">Đang tải…</p></div></details>
+      <details class="adm-set" id="aAud"><summary>🔎 Rà soát câu hỏi · báo cáo lỗi từ trưởng nhóm</summary><div id="aAudBody"></div></details>
       <details class="adm-set" id="aGrp"><summary>🧑‍🏫 Nhóm và trưởng nhóm · mỗi nhóm có học viên và tài liệu riêng</summary><div id="aGrpBody"><p class="muted sm">Đang tải…</p></div></details>
       <div class="adm-pick row">
         <input id="aFind" list="aFiles" placeholder="Gõ để tìm tệp… (vd: Lớp 11 HK1)" class="grow">
@@ -228,6 +229,7 @@
     aFind.onkeydown = e => { if (e.key === "Enter") openPath(aFind.value.trim()); };
     document.getElementById("aNew").onclick = newFile;
     document.getElementById("aVip").addEventListener("toggle", e => { if (e.target.open) vipPanel(); });
+    document.getElementById("aAud").addEventListener("toggle", e => { const b = document.getElementById("aAudBody"); if (e.target.open && !b.innerHTML) { b.innerHTML = auditHtml(); auditInit(); } });
     document.getElementById("aGrp").addEventListener("toggle", e => { if (e.target.open) groupsPanel(); });
     const q = new URLSearchParams(location.hash.split("?")[1] || "").get("p"); if (q) openPath(q);
   }
@@ -238,12 +240,14 @@
     A.view().innerHTML = `<h1 class="pageT">Trưởng nhóm · ${A.esc(g.name)} <span class="row" style="display:inline-flex;gap:6px;vertical-align:middle"><button class="btn" id="aOut">Đăng xuất</button></span></h1>
       <p class="muted sm">Bạn chỉ thấy và quản lí học viên, tài liệu của nhóm <b>${A.esc(g.name)}</b>. Tài liệu lưu ở <code>ngan-hang/&lt;Môn&gt;/&lt;Lớp&gt;/Nhóm/${A.esc(g.folder)}/…</code> và chỉ học viên của nhóm xem được.</p>
       <details class="adm-set" id="aVip" open><summary>👥 Học viên của nhóm · cấp PIN, gia hạn, khóa, duyệt đổi máy</summary><div id="aVipBody"><p class="muted sm">Đang tải…</p></div></details>
+      <details class="adm-set" id="aAud"><summary>🔎 Rà soát câu hỏi · thiếu đáp án, thiếu lời giải, sai số phương án · báo ADMIN</summary><div id="aAudBody"></div></details>
       <div class="adm-pick row"><input id="aFind" list="aFiles" placeholder="Tìm tài liệu của nhóm…" class="grow">
         <datalist id="aFiles">${files.map(f => `<option value="${A.esc(f.path)}">`).join("")}</datalist><button class="btn" id="aOpen">Mở</button><button class="btn" id="aNew">+ Tài liệu mới</button></div>
       <div id="aEd"></div>`;
     document.getElementById("aOut").onclick = () => { set(LK, ""); A.toast("Đã đăng xuất."); location.hash = "#/"; };
     document.getElementById("aOpen").onclick = () => openPath(aFind.value.trim());
     document.getElementById("aNew").onclick = newGroupFile;
+    document.getElementById("aAud").addEventListener("toggle", e => { const b = document.getElementById("aAudBody"); if (e.target.open && !b.innerHTML) { b.innerHTML = auditHtml(); auditInit(); } });
     vipPanel();
   }
   function newGroupFile() {
@@ -255,6 +259,60 @@
     for (const id of ["nS", "nG", "nD"]) document.getElementById(id).addEventListener("input", () => nPath.textContent = "Đường dẫn: " + path());
     nPath.textContent = "Đường dẫn: " + path();
     nGo.onclick = () => { const p = path(); if (p.includes("/?/")) return A.toast("Nhập tên tài liệu."); startEditor(p, "% " + p.split("/").slice(1, -1).join(" · ") + "\n\n\\begin{ex}\n\t\n\t\\choice\n\t{\\True }\n\t{}\n\t{}\n\t{}\n\t\\loigiai{\n\t}\n\\end{ex}\n", null); };
+  }
+
+  /* ---------- RÀ SOÁT câu hỏi + báo cáo lỗi cho ADMIN ---------- */
+  const KIND = { noans: "Thiếu đáp án", multi: "Nhiều hơn 1 đáp án đúng", opts: "Sai số phương án", nosol: "Thiếu lời giải", nostem: "Thiếu đề", custom: "Lỗi khác" };
+  function auditQ(q) {
+    const out = [], ok = (q.options || []).filter(o => o.ok).length, n = (q.options || []).length;
+    if (!String(q.stem || "").trim()) out.push("nostem");
+    if (q.type === "TN") { if (n !== 4) out.push("opts"); if (ok === 0) out.push("noans"); else if (ok > 1) out.push("multi"); }
+    else if (q.type === "DS") { if (n !== 4) out.push("opts"); }
+    else if (q.type === "TLN") { if (!String(q.answer ?? "").trim()) out.push("noans"); }
+    if (!String(q.solution || "").trim()) out.push("nosol");
+    return out;
+  }
+  const TYPE_VI = { TN: "Trắc nghiệm", DS: "Đúng/Sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
+  function auditHtml() {
+    const L = leader(), me = !!L;
+    const subs = [...new Set(A.S.manifest.files.filter(f => !me || f.group === L.group.folder).map(f => f.subject + " · " + f.grade))].sort();
+    return `<div class="row wrap"><label>Phạm vi<select id="auScope">${me ? "" : '<option value="">Tất cả (hơi lâu)</option>'}${subs.map(x => `<option>${A.esc(x)}</option>`).join("")}</select></label>
+      <button class="btn primary" id="auGo">🔎 Rà soát</button><span class="muted sm" id="auSt"></span></div><div id="auSum"></div><div id="auList"></div>
+      <div class="row"><b>📋 Báo cáo đã gửi</b><select id="rpSt"><option value="open">Chưa xử lí</option><option value="done">Đã xử lí</option><option value="all">Tất cả</option></select><button class="btn sm" id="rpReload">↻</button></div><div id="rpList"></div>`;
+  }
+  function auditInit() {
+    const $a = id => document.getElementById(id), me = leader();
+    const loadReports = async () => {
+      const box = $a("rpList"); if (!box) return;
+      try {
+        const rs = (await vapi("/api/admin/reports?status=" + $a("rpSt").value)).reports || [];
+        box.innerHTML = rs.length ? rs.map(r => `<div class="vRow" data-id="${r.id}"><div class="vInfo"><b>${A.esc(KIND[r.kind] || r.kind)}</b> · câu ${A.esc(r.qno || "?")} · <span class="muted">${A.esc(r.author || "")}${r.group_name && !me ? "" : ""}</span>
+          <span class="vTag">${r.status === "done" ? "✅ Đã xử lí" : "Mới"}</span><div class="muted sm"><code>${A.esc(r.path.replace(/^ngan-hang\//, ""))}</code> · ${new Date(r.created_at).toLocaleString("vi-VN")}</div>
+          ${r.snippet ? `<div class="sm">${A.esc(r.snippet)}</div>` : ""}${r.note ? `<div class="sm">💬 ${A.esc(r.note)}</div>` : ""}</div>
+          <div class="row wrap vAct"><a class="btn sm" href="#/admin?p=${encodeURIComponent(r.path)}">✏️ Mở sửa</a>${me ? "" : `<button class="btn sm" data-r="${r.status === "done" ? "open" : "done"}">${r.status === "done" ? "↩ Mở lại" : "✅ Xong"}</button>`}</div></div>`).join("") : '<p class="muted sm">Chưa có báo cáo.</p>';
+        for (const b of box.querySelectorAll("[data-r]")) b.onclick = async () => { try { await vapi("/api/admin/report-set", { id: +b.closest(".vRow").dataset.id, status: b.dataset.r }); loadReports(); } catch (e) { alert(e.message); } };
+      } catch (e) { box.innerHTML = `<p class="err">${A.esc(e.message)}</p>`; }
+    };
+    $a("rpSt").onchange = loadReports; $a("rpReload").onclick = loadReports; loadReports();
+    $a("auGo").onclick = async () => {
+      const sc = $a("auScope").value, load = A.loadDoc || window.LHM.loadDoc, st = $a("auSt"), btn = $a("auGo");
+      const fs = A.S.manifest.files.filter(f => f.kind !== "kh" && (!me || f.group === me.group.folder) && (!sc || f.subject + " · " + f.grade === sc));
+      btn.disabled = true; const issues = [], tot = {}; let done = 0, nq = 0;
+      const one = async f => {
+        try { const d = await load(f); for (const q of d.qs) { nq++; for (const k of auditQ(q)) { issues.push({ f, q, k }); tot[k] = (tot[k] || 0) + 1; } } } catch (e) { issues.push({ f, q: { no: "—", type: "" }, k: "custom", err: e.message }); }
+        st.textContent = `Đang quét ${++done}/${fs.length} tệp…`;
+      };
+      const it = fs[Symbol.iterator](); await Promise.all(Array.from({ length: 6 }, async () => { for (let r = it.next(); !r.done; r = it.next()) await one(r.value); }));
+      btn.disabled = false; st.textContent = `Đã quét ${fs.length} tệp, ${nq} câu, ${issues.length} vấn đề.`;
+      $a("auSum").innerHTML = `<p>${Object.keys(KIND).filter(k => tot[k]).map(k => `<span class="vTag">${KIND[k]}: <b>${tot[k]}</b></span>`).join(" ") || "✅ Không thấy lỗi."}</p>`;
+      const shown = issues.slice(0, 300);
+      $a("auList").innerHTML = (issues.length > 300 ? `<p class="muted sm">Hiện 300/${issues.length} vấn đề đầu. Chọn phạm vi hẹp hơn để xem hết.</p>` : "") + shown.map((x, i) => `<div class="vRow" data-i="${i}"><div class="vInfo"><b>${A.esc(KIND[x.k])}</b> · ${TYPE_VI[x.q.type] || ""} · câu ${A.esc(String(x.q.no ?? "?"))} <span class="muted sm"><code>${A.esc(x.f.path.replace(/^ngan-hang\//, ""))}</code></span></div>
+        <div class="row wrap vAct"><a class="btn sm" href="#/f/${x.f.id}" target="_blank">👁 Xem</a><button class="btn sm" data-s="1">📨 Báo ADMIN</button></div></div>`).join("");
+      for (const b of $a("auList").querySelectorAll("[data-s]")) b.onclick = async () => {
+        const x = shown[+b.closest(".vRow").dataset.i], note = prompt("Ghi chú cho ADMIN (có thể bỏ trống):", ""); if (note === null) return;
+        try { await vapi("/api/admin/report-add", { path: x.f.path, qno: String(x.q.no ?? ""), kind: x.k, note, snippet: String(x.q.stem || "").replace(/\s+/g, " ").slice(0, 160) }); b.textContent = "✔ Đã báo"; b.disabled = true; loadReports(); } catch (e) { alert(e.message); }
+      };
+    };
   }
 
   /* ---------- ADMIN: nhóm và trưởng nhóm ---------- */

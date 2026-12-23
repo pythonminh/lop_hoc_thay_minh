@@ -236,7 +236,7 @@
   // ADMIN có thể "xem như học sinh VIP" để làm bài thử: lời giải như VIP, phải chọn đáp án và Kiểm tra như học sinh, không có nút Sửa.
   const previewVip = () => { try { return adminSession() && sessionStorage.getItem(ADMIN_PREVIEW) === "1"; } catch { return false; } };
   const isAdmin = () => adminSession() && !previewVip();
-  const vip = () => adminSession() || (!!vipState.name && vipState.expires > Date.now());
+  const vip = () => adminSession() || !!leaderGroup() || (!!vipState.name && vipState.expires > Date.now()); // trưởng nhóm xem đủ đáp án như ADMIN, không sửa được
   function setPreview(on) {
     try { on ? sessionStorage.setItem(ADMIN_PREVIEW, "1") : sessionStorage.removeItem(ADMIN_PREVIEW); } catch {}
     syncUnlock(); route(); toast(on ? "Đang xem như học sinh VIP. Bấm « Quay lại ADMIN » để trở về." : "Đã quay lại chế độ ADMIN.");
@@ -264,7 +264,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=37"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=38"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
