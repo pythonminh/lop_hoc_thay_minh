@@ -79,6 +79,7 @@
 .igB{position:relative;background:#fff;border:2.5px solid #1267d2;border-radius:14px;box-shadow:0 0 0 2px rgba(255,255,255,.7),0 4px 9px rgba(4,48,104,.33);padding:20px 10px 9px 12px;margin-top:13px}
 .igPic{padding:0;overflow:hidden;margin-top:0;display:flex;align-items:center;justify-content:center;background:#fff}.igPic img,.igPic svg{max-width:94%!important;max-height:94%!important;height:auto}
 .igRow.r1.one>.igPic.simw{min-height:232px}
+.ig.cp .igSt{grid-template-columns:28px fit-content(42%) minmax(0,1fr);align-items:center;margin-top:5px}.ig.cp .igN{width:27px;height:27px;font-size:15px;line-height:23px}.ig.cp .igY{grid-column:3;margin-top:0;padding:3px 8px;font-size:1em}.ig.cp .igTx{grid-column:2/4}.ig.cp .igK>div{font-size:16.5px}.ig.cp .igIn{gap:9px}
 .igPic.ph{background:none;border:0;box-shadow:none}
 .igT{position:absolute;top:-15px;left:10px;height:28px;padding:0 13px 0 9px;border-radius:14px;background:linear-gradient(#2f8bf5,#0b48a8);border:1.5px solid #fff;color:#fff;font-weight:800;font-size:15.5px;line-height:24px;white-space:nowrap}
 .igB b,.igB strong{color:#d8141c;font-weight:800}.igOp{display:grid;gap:3px 10px;margin-top:4px}.igOp.fr{row-gap:9px}.igOp.c2{grid-template-columns:1fr 1fr}.igOp>div{display:flex;gap:6px;align-items:center}.igOp>div>i{font-style:normal;font-weight:800;color:#0b48c8}
@@ -219,9 +220,10 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
       const over = () => inn.scrollHeight > inn.clientHeight + 1;
       let f = 20, tooLong = false; ig.style.setProperty("--f", f + "px");
       const fit = min => { f = 20; ig.style.setProperty("--f", f + "px"); while (over() && f > min) { f -= .5; ig.style.setProperty("--f", f + "px"); } };
-      if (simw) { // mô phỏng cần chỗ: chật thì bỏ hàng Phân tích/Dữ kiện (số liệu đã hiện trên mô phỏng), chật nữa thì thu khung mô phỏng
-        fit(13.5); if (over()) { ig.querySelector(".r2")?.remove(); fit(13); } if (over()) { pic.style.minHeight = "190px"; fit(10.5); }
-      } else fit(10.5);
+      // chật thì lần lượt: xếp mỗi bước giải vào một dòng → (có mô phỏng) bỏ hàng Phân tích/Dữ kiện vì số liệu đã hiện trên mô phỏng → thu khung tranh
+      fit(13.5); if (over()) { ig.classList.add("cp"); fit(13); }
+      if (over() && simw) { ig.querySelector(".r2")?.remove(); fit(13); }
+      if (over()) { if (simw) pic.style.minHeight = "190px"; fit(10.5); }
       for (const e of ig.querySelectorAll("[data-r]")) { const k = e.clientWidth / Math.max(1, e.scrollWidth); if (e.scrollWidth > e.clientWidth + 2) { if (k < .6) tooLong = true; e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * Math.max(.6, k * .98) + "px"; } }
       tooLong = tooLong || over();
       if (!hasPic) inn.style.justifyContent = "space-evenly";
