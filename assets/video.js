@@ -364,8 +364,9 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
       if (!composed) await compose(); if (dead) return;
       if (note) { await draw(); msg("⚠️ AI thấy đề hoặc lời giải có vấn đề: " + note + " Sửa chữ rồi bấm Làm tự động lại.", true); note = ""; return; } // dừng trước khi tốn tiền
       if ($("voice").value && !speech(parseText(ta.value).ld).length) throw Error("Chưa có lời đọc. Bấm “AI soạn lại”, hoặc chọn Không giọng đọc."); // kiểm tra trước khi tốn tiền tạo ảnh
-      if (kind === "sim") { await drawSim(); if (dead || B.tooLong) return; return makeVideo(); }
-      if (kind === "dia") { await drawDia(); if (dead || B.tooLong) return; msg("AI đang soát sơ đồ…"); let r = null; try { r = await aiPlace(media.el, B.nh); } catch {} if (dead) return;
+      const noSim = kind === "sim" && !parseText(ta.value).sim.length; // câu chưa có mẫu mô phỏng: tự chuyển sang sơ đồ
+      if (kind === "sim" && !noSim) { await drawSim(); if (dead || B.tooLong) return; return makeVideo(); }
+      if (kind === "dia" || noSim) { await drawDia(); if (dead || B.tooLong) return; msg("AI đang soát sơ đồ…"); let r = null; try { r = await aiPlace(media.el, B.nh); } catch {} if (dead) return;
         if (r) placeBy(r); if (r && r.loi) return msg("⚠️ Sơ đồ có thể sai: " + r.loi + " Bấm Làm tự động để vẽ lại, hoặc Tạo video nếu thấy ổn.", true); return makeVideo(); }
       msg("Đang tạo ảnh thật… (khoảng nửa phút)"); const ph = await toBlob(await window.LHMAdmin.aiPhoto(picPrompt(kind === "clip"), kind === "clip" || isWide() ? "16:9" : "5:4")); if (dead) return;
       await setFile(ph); if (dead) return;
