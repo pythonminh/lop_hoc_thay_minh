@@ -4,7 +4,47 @@
 \begin{ex}
 % Mức: NB
 	Cho hàm số $y=f(x)$ có bảng biến thiên như sau:
-	\begin{center}\includegraphics[width=6cm]{images/toan-thpt-de02-image2.png}\end{center}
+	\begin{center}
+	\begin{tikzpicture}[scale=1, >=Stealth, font=\small]
+	    % Khung bảng biến thiên
+	    \draw[thick] (0, 0) rectangle (9, 2.2);
+	    \draw[thick] (0, 1.5) -- (9, 1.5);
+	    \draw[thick] (0, 0.75) -- (9, 0.75);
+	    \draw[thick] (1.5, 0) -- (1.5, 2.2);
+	
+	    % Hàng 1: x
+	    \node at (0.75, 1.85) {$x$};
+	    \node at (2.0, 1.85) {$-\infty$};
+	    \node at (3.7, 1.85) {$-3$};
+	    \node at (5.2, 1.85) {$0$};
+	    \node at (6.9, 1.85) {$3$};
+	    \node at (8.5, 1.85) {$+\infty$};
+	
+	    % Hàng 2: f'(x)
+	    \node at (0.75, 1.125) {$f'(x)$};
+	    \node at (3.7, 1.125) {$0$};
+	    \node at (5.2, 1.125) {$0$};
+	    \node at (6.9, 1.125) {$0$};
+	    \node at (2.85, 1.125) {$-$};
+	    \node at (4.45, 1.125) {$+$};
+	    \node at (6.05, 1.125) {$-$};
+	    \node at (7.7, 1.125) {$+$};
+	
+	    % Hàng 3: f(x)
+	    \node at (0.75, 0.375) {$f(x)$};
+	    \node at (2.1, 0.6) {$+\infty$};
+	    \node at (3.7, 0.1) {$-1$};
+	    \node at (5.2, 0.65) {$1$};
+	    \node at (6.9, 0.1) {$-1$};
+	    \node at (8.5, 0.6) {$+\infty$};
+	
+	    % Mũi tên biến thiên
+	    \draw[->, thick] (2.4, 0.5) -- (3.3, 0.2);
+	    \draw[->, thick] (4.1, 0.2) -- (4.8, 0.55);
+	    \draw[->, thick] (5.6, 0.55) -- (6.5, 0.2);
+	    \draw[->, thick] (7.3, 0.2) -- (8.1, 0.5);
+	\end{tikzpicture}
+	\end{center}
 	Hàm số đã cho đồng biến trên khoảng nào dưới đây?
 	\choice
 	{$(-3; 3)$}
