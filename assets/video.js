@@ -58,7 +58,7 @@
     return mode + "\nCHỦ ĐỀ: " + topic + "\n\n" + (kind === "ig" ? igPlan(q, ans) : scenePlan(q, ans, L)) + "\n\n" + (kind === "ig" ? P_IG : P_VIDEO) + "\n\n" + data;
   }
   // ================= XƯỞNG VIDEO INFOGRAPHIC =================
-  const SW = 540, SH = 960, PR = 2, GEM = "https://gemini.google.com/app", FLOW = "https://flow.google.com/";
+  const SW = 540, SH = 960, PR = 2, GEM = "https://gemini.google.com/app", FLOW = "https://flow.google.com/", GPT = "https://chatgpt.com/";
   const h = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const css2 = () => {
     if (document.getElementById("igCss")) return;
@@ -286,7 +286,7 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
       <p class="muted sm" style="margin:6px 0">Chữ và công thức do web dựng từ đề gốc. AI chỉ tạo ảnh minh hoạ.</p>
       <div class="igAuto"><button class="btn primary" data-p="auto">⚡ Làm tự động</button><select data-p="kind" aria-label="Kiểu tranh"><option value="photo">Ảnh thật (Google tính phí, vài nghìn đồng)</option><option value="clip">Clip chuyển động (Google tính phí, khoảng 1 USD)</option><option value="dia">Sơ đồ, đồ thị (theo hạn mức khoá)</option></select></div>
       <select class="igVoice" data-p="voice" aria-label="Giọng đọc"><option value="Charon">🔊 Giọng thầy (nam)</option><option value="Kore">🔊 Giọng cô (nữ)</option><option value="">🔇 Không giọng đọc</option></select>
-      <details class="igMan"><summary>Tự làm từng bước, miễn phí</summary><h4>Tranh minh hoạ</h4><div class="vdCtl"><button class="btn sm primary" data-p="pic">1. ✨ Chép prompt ảnh thật, mở Gemini</button><button class="btn sm" data-p="move">2. 🎞 Chép prompt chuyển động, mở Google Flow</button><button class="btn sm" data-p="dia">📈 AI vẽ sơ đồ, đồ thị</button></div>
+      <details class="igMan"><summary>Tự làm từng bước, miễn phí</summary><h4>Tranh minh hoạ</h4><div class="vdCtl"><button class="btn sm primary" data-p="gpt">1. ✨ Tạo ảnh bằng ChatGPT (điền sẵn)</button><button class="btn sm" data-p="pic">hoặc Gemini (Ctrl+V)</button><button class="btn sm" data-p="move">2. 🎞 Làm chuyển động bằng Google Flow (Ctrl+V)</button><button class="btn sm" data-p="dia">📈 AI vẽ sơ đồ, đồ thị</button></div>
       <div class="vdCtl"><label class="btn sm primary" style="cursor:pointer">3. ⬆ Tải ảnh hoặc clip lên<input type="file" accept="image/*,video/*" hidden></label><button class="btn sm ghost" data-p="nopic" hidden>Bỏ tranh</button></div>
       <p class="muted sm" style="margin:0">Bước 2 bỏ qua được nếu chỉ cần ảnh tĩnh. Luôn bấm tải ảnh hoặc clip về máy, đừng chụp màn hình.</p></details>
       <canvas class="igPrev" width="${SW * PR}" height="${SH * PR}"></canvas><div class="igMsg" role="status"></div>
@@ -359,10 +359,14 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
         if (dead) return; await setFile(cl); place(); }
       if (!dead) await makeVideo();
     };
+    // ChatGPT nhận nội dung qua link (?q=); Gemini và Flow không nhận nên phải dán. Luôn chép kèm để phòng khi link không điền được
+    const goGpt = () => { const t = picPrompt(), u = GPT + "?q=" + encodeURIComponent(t), ok = u.length < 7500; window.open(ok ? u : GPT, "_blank", "noopener"); copyText(t);
+      msg(ok ? "✅ ChatGPT đã mở với nội dung điền sẵn, chỉ cần bấm gửi. Nếu ô trống thì nhấn Ctrl+V. Có ảnh thì tải về rồi bấm nút số 3." : "✅ Đề dài nên không điền sẵn được. Nhấn Ctrl+V trong ChatGPT rồi gửi."); };
     const go = async (t, m, u = GEM) => { await copyText(t); window.open(u, "_blank", "noopener"); msg(m); };
     box.addEventListener("click", e => {
       const p = e.target.closest("[data-p]")?.dataset.p; if (!p) return;
       if (p === "x") { if (busy && !confirm("Đang xử lý, đóng luôn?")) return; dead = true; drop(); box.remove(); }
+      else if (p === "gpt") goGpt();
       else if (p === "pic") go(picPrompt(), "✅ Đã chép. Dán vào Gemini, tải tranh về rồi bấm nút số 3.");
       else if (p === "move") go(movePrompt(), "✅ Đã chép. Trong Google Flow: tạo dự án mới, đưa ảnh ở bước 1 lên, dán prompt, tạo clip rồi tải về.", FLOW);
       else if (p === "old") { dead = true; drop(); box.remove(); openOld(); }
