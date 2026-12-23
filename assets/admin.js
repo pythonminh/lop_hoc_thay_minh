@@ -6,6 +6,40 @@
   const set = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
   const enc64 = s => btoa(unescape(encodeURIComponent(s)));
   const dec64 = s => decodeURIComponent(escape(atob(s.replace(/\s/g, ""))));
+  /* ---------- khoá AI: K.gm giữ nhiều khoá, mỗi dòng một khoá. Gemini chạy theo thứ tự; khoá nào lỗi/hết lượt thì sang khoá sau.
+     Khoá Claude (sk-ant-…) là dự phòng cho phần CHỮ; giọng đọc, ảnh, clip chỉ Gemini làm được ---------- */
+  const keyList = () => [...new Set(get(K.gm).split(/[\s,;]+/).filter(Boolean))], isCl = k => /^sk-ant-/.test(k), gKeys = () => keyList().filter(k => !isCl(k)), cKey = () => keyList().find(isCl) || "";
+  const rest = {}; let aiUsed = "";
+  const reply = (status, d) => ({ ok: status >= 200 && status < 300, status, json: async () => d });
+  const CL = "https://api.anthropic.com/v1/", clHead = key => ({ "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }); let clModel = "claude-sonnet-5-6";
+  // đổi yêu cầu kiểu Gemini sang Claude, trả lời lại đúng khuôn của Gemini
+  async function viaClaude(b) {
+    const part = x => { const im = x.inlineData || x.inline_data; return im ? { type: "image", source: { type: "base64", media_type: im.mimeType || im.mime_type, data: im.data } } : { type: "text", text: x.text || "" }; };
+    const sys = [(b.systemInstruction?.parts || []).map(x => x.text || "").join("\n"), b.generationConfig?.responseMimeType === "application/json" ? "Chỉ trả về đúng một JSON hợp lệ, không giải thích, không bọc trong ```. Dấu \\ của LaTeX trong JSON phải viết đôi." : ""].filter(Boolean).join("\n");
+    const send = () => fetch(CL + "messages", { method: "POST", credentials: "omit", headers: clHead(cKey()), body: JSON.stringify({ model: clModel, max_tokens: 16000, ...(sys ? { system: sys } : {}), messages: (b.contents || []).map(c => ({ role: c.role === "model" ? "assistant" : "user", content: c.parts.map(part) })) }) });
+    let q = await send();
+    if (q.status === 404) { const l = await (await fetch(CL + "models", { credentials: "omit", headers: clHead(cKey()) })).json().catch(() => ({})), m = (l.data || []).map(x => x.id).find(x => /sonnet/.test(x)); if (m && m !== clModel) { clModel = m; q = await send(); } }
+    const d = await q.json().catch(() => ({})); if (!q.ok) return reply(q.status, { error: { message: "Claude: " + (d.error?.message || q.status) } });
+    aiUsed = "Claude"; return reply(200, { candidates: [{ content: { parts: [{ text: (d.content || []).filter(x => x.type === "text").map(x => x.text).join("") }] }, finishReason: d.stop_reason === "max_tokens" ? "MAX_TOKENS" : "STOP" }] });
+  }
+  async function gfetch(path, o) {
+    const G = gKeys(), body = JSON.parse(o.body), gen = /generateContent/.test(path), text = gen && !(body.generationConfig?.responseModalities || []).some(m => m !== "TEXT"), tag = (gen ? path : path + body.model) + "|", now = Date.now();
+    if (!G.length && !(text && cKey())) return reply(400, { error: { message: cKey() ? "Phần này cần khoá Gemini (Claude không tạo được giọng đọc, ảnh, clip)." : "Chưa có khoá Gemini." } });
+    const ready = G.filter(k => !(rest[tag + k] > now)), list = ready.length || text && cKey() ? ready : G; let last = null, thrown = null;
+    for (const k of list) { let q, d; try { q = await fetch("https://generativelanguage.googleapis.com/v1beta/" + path, { method: "POST", credentials: "omit", headers: { "Content-Type": "application/json", "x-goog-api-key": k }, body: o.body }); d = await q.json().catch(() => ({})); } catch (e) { thrown = e; break; }
+      if (q.ok) { aiUsed = "Gemini" + (G.length > 1 ? " khoá " + (G.indexOf(k) + 1) : ""); return reply(200, d); }
+      const m = String(d.error?.message || ""), bad = /API key|API_KEY/i.test(m) || q.status === 401 || q.status === 403; last = reply(q.status, d);
+      if (q.status === 429 || bad) rest[tag + k] = now + (bad ? 36e5 : Math.min(36e5, 1e3 * (+(/retry in ([\d.]+)s/i.exec(m) || [])[1] || 60)));
+      if (q.status !== 429 && !bad && q.status < 500) return last; } // yêu cầu sai hoặc không có model: đổi khoá cũng vô ích
+    if (text && cKey()) { try { const c = await viaClaude(body); if (c.ok || !last) return c; const cd = await c.json(), ld = await last.json(); return reply(c.status, { error: { message: (ld.error?.message || "Gemini lỗi " + last.status) + " · " + cd.error.message } }); } catch (e) { if (!last) throw thrown || e; } }
+    if (last) return last; throw thrown || Error("Không gọi được AI.");
+  }
+  // hỏi thử từng khoá bằng lệnh xem danh sách model (không tốn lượt, không tốn tiền)
+  async function checkKeys(txt) {
+    const L = [...new Set(String(txt).split(/[\s,;]+/).filter(Boolean))], out = []; let g = 0;
+    for (const k of L) { const cl = isCl(k), name = (cl ? "Claude" : "Gemini " + ++g) + " (…" + k.slice(-4) + ")"; try { const q = await fetch(cl ? CL + "models" : "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", { credentials: "omit", headers: cl ? clHead(k) : { "x-goog-api-key": k } }), d = q.ok ? {} : await q.json().catch(() => ({})); out.push((q.ok ? "✅ " : "❌ ") + name + (q.ok ? ": khoá đúng" : ": " + String(d.error?.message || q.status).slice(0, 90))); } catch { out.push("❌ " + name + ": không kết nối được"); } }
+    return out;
+  }
   let A, cur = null, sha = null, timer = null;
 
   async function gh(path, opts = {}) {
@@ -153,7 +187,7 @@
       <details class="adm-set" ${get(K.gh) ? "" : "open"}><summary>⚙ Cài đặt ${get(K.gh) ? "(đã có token GitHub)" : "— cần token GitHub"}</summary>
         <p class="muted sm">Token được mã hóa bằng mật khẩu ADMIN và lưu lên repo: máy khác chỉ cần đăng nhập ADMIN là có token. Tạo tại GitHub → Settings → Developer settings → Fine-grained tokens, chọn repo <b>${A.esc(A.REPO)}</b>, quyền <b>Contents: Read and write</b>.</p>
         <label>Token GitHub<input id="aGh" type="password" autocomplete="off" value="${A.esc(get(K.gh))}"></label>
-        <label>Khóa Gemini API (tùy chọn)<input id="aGm" type="password" autocomplete="off" value="${A.esc(get(K.gm))}"></label>
+        <label>Khoá AI: mỗi dòng một khoá, Gemini hoặc Claude (sk-ant-…)<textarea id="aGm" rows="3" autocomplete="off" spellcheck="false" style="-webkit-text-security:disc;font:14px/1.5 ui-monospace,Consolas,monospace;padding:9px 12px;border:1px solid var(--line);border-radius:10px">${A.esc(keyList().join("\n"))}</textarea></label>
         <label>Model Gemini<input id="aModel" value="${A.esc(get(K.model) || "gemini-2.5-flash")}"></label>
         <div class="row"><button class="btn primary" id="aSave">Lưu cài đặt</button><button class="btn" id="aClear">Xóa khỏi máy này</button></div></details>
       <details class="adm-set" id="aVip"><summary>👥 Quản lí VIP · cấp PIN, gia hạn, khóa, duyệt đổi máy</summary><div id="aVipBody"><p class="muted sm">Đang tải…</p></div></details>
@@ -163,7 +197,7 @@
         <button class="btn" id="aOpen">Mở</button><button class="btn" id="aNew">+ Tệp mới</button></div>
       <div id="aEd"></div>`;
     document.getElementById("aSave").onclick = async () => {
-      const tok = aGh.value.trim(), gm = aGm.value.trim(), changed = tok !== get(K.gh) || gm !== get(K.gm);
+      const tok = aGh.value.trim(), gm = aGm.value.split(/[\s,;]+/).filter(Boolean).join("\n"), changed = tok !== get(K.gh) || gm !== get(K.gm);
       set(K.gh, tok); set(K.gm, gm); set(K.model, aModel.value.trim());
       const auth0 = await loadAuth().catch(() => null);
       if (tok && auth0 && (changed || !auth0.tok || (gm && !auth0.gm))) try {
@@ -344,7 +378,7 @@
 - Hình vẽ đơn giản (đồ thị, mạch điện, hình học) thì vẽ lại bằng \\begin{tikzpicture} … \\end{tikzpicture} đặt trong \\begin{center}…\\end{center}; hình phức tạp/ảnh chụp thì thay bằng dòng % [HÌNH: mô tả ngắn] để thầy chèn ảnh sau. Bảng số liệu dùng tabular.
 - Chữ mờ, không chắc chắn thì đánh dấu % [KIỂM TRA: …] ngay dòng đó.
 ${note ? "Ghi chú của thầy: " + note + "\n" : ""}Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
+      const r = await gfetch(`models/${encodeURIComponent(model)}:generateContent`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ contents: [{ role: "user", parts: [{ text }, ...imgs.map(d => ({ inlineData: { mimeType: "image/jpeg", data: d } }))] }],
           generationConfig: { temperature: 0.1, maxOutputTokens: 65536, ...(/2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: 4096 } } : {}) } })
@@ -379,7 +413,7 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     if (part.length > 60000) return A.toast("Đoạn quá dài: bôi đen từng phần nhỏ hơn.");
     st.textContent = "Gemini đang xử lí…";
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent?key=${encodeURIComponent(key)}`, {
+      const r = await gfetch(`models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: PROMPT + "\n\n" + part }] }], generationConfig: { temperature: 0.1 } })
       });
@@ -558,7 +592,7 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
   };
   async function aiQuestion(mode, src) {
     const key = get(K.gm); if (!key) throw Error("Chưa có khóa Gemini. Vào trang Giáo viên › ⚙ Cài đặt để nhập (lưu một lần, máy khác tự có).");
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent?key=${encodeURIComponent(key)}`, {
+    const r = await gfetch(`models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent`, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: AI_BASE + "\n\nYÊU CẦU: " + AI_TASK[mode] + "\n\nCÂU GỐC:\n" + src }] }], generationConfig: { temperature: mode === "tuongtu" || mode === "doiso" ? 0.7 : 0.1 } })
     });
@@ -573,7 +607,7 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
   // gọi Gemini với nhiều phần (chữ, ảnh); dùng cho công cụ dựng hình
   async function aiRaw(parts) {
     const key = get(K.gm); if (!key) throw Error("Chưa có khóa Gemini. Thầy nhập ở Giáo viên › ⚙ Cài đặt hoặc bấm một nút AI trong khung Sửa câu.");
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent?key=${encodeURIComponent(key)}`, {
+    const r = await gfetch(`models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent`, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { temperature: 0.2, responseMimeType: "application/json" } })
     });
@@ -587,7 +621,7 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     /2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: json ? 1024 : 256 } } : {});
   async function aiChat(system, msgs, opt = {}) {
     const key = get(K.gm); if (!key) throw Error("Chưa có khóa Gemini.");
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent?key=${encodeURIComponent(key)}`, {
+    const r = await gfetch(`models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent`, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: msgs.map(m => ({ role: m.role === "model" ? "model" : "user", parts: [{ text: m.text }] })), generationConfig: chatCfg(get(K.model) || "gemini-2.5-flash", opt.json) })
     });
@@ -648,7 +682,7 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
   }
   // nhập khóa Gemini ngay trong khung sửa câu; mã hóa bằng mật khẩu ADMIN rồi lưu cho mọi máy
   async function setGeminiKey(key) {
-    set(K.gm, key);
+    key = String(key).split(/[\s,;]+/).filter(Boolean).join("\n"); for (const k in rest) delete rest[k]; set(K.gm, key);
     if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
     const auth = await loadAuth(); if (!auth || !get(K.gh)) return false;
     const pw = await askPw(auth); if (!pw) return false;
@@ -662,9 +696,8 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
     await writeFile(path, null, null, "Thêm hình " + path, b64);
   }
-  const gemKey = () => { const k = get(K.gm); if (!k) throw Error("Chưa có khóa Gemini."); return k; };
-  async function gemini(model, body) {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(gemKey())}`, {
+    async function gemini(model, body) {
+    const r = await gfetch(`models/${model}:generateContent`, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const d = await r.json(); if (!r.ok) throw Error(d.error?.message || r.status);
     return d.candidates?.[0]?.content?.parts || [];
@@ -672,7 +705,7 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
   // tạo ảnh / clip bằng Interactions API của Gemini (tính phí theo tài khoản Google của khoá) → {mime, b64}
   const b64Of = blob => new Promise((r, j) => { const f = new FileReader(); f.onload = () => r(String(f.result).split(",")[1]); f.onerror = j; f.readAsDataURL(blob); });
   async function interact(body, kind) {
-    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": gemKey() }, body: JSON.stringify(body) });
+    const r = await gfetch("interactions", { method: "POST", body: JSON.stringify(body) });
     const d = await r.json(); if (!r.ok) throw Object.assign(Error(d.error?.message || String(r.status)), { status: r.status });
     const it = (d.steps || []).filter(s => s.type === "model_output").flatMap(s => s.content || []).find(c => c.type === kind && c.data) || (d["output_" + kind]?.data ? d["output_" + kind] : null);
     if (!it) throw Error(d.status && d.status !== "completed" ? "Google dừng tạo (" + d.status + ")." : "Google không trả về " + (kind === "video" ? "clip" : "ảnh") + ", có thể do bộ lọc nội dung.");
@@ -847,5 +880,5 @@ Quy tắc:
     }
     throw last;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiRaw, saveMany, aiChat, setGeminiKey, hasAI: () => !!get(K.gm) };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiRaw, saveMany, aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
 })();
