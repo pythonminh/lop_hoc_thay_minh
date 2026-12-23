@@ -828,12 +828,23 @@ Quy tắc:
     return j;
   }
   // giọng đọc: Gemini TTS -> PCM 16-bit mono
-  async function aiTts(text, voice = "Charon") {
-    const parts = await gemini("gemini-2.5-flash-preview-tts", { contents: [{ role: "user", parts: [{ text: "Đọc bằng tiếng Việt, giọng thầy giáo nam khoảng 43 tuổi, ấm áp, điềm đạm như đang giảng trực tiếp; đọc CHẬM RÃI khoảng 100–120 từ/phút, chậm hơn ở công thức và số liệu; phát âm rõ dấu, số, đơn vị; ngắt nghỉ 0,5–1 giây giữa các câu, không nói dồn: " + text }] }],
-      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } } });
-    const a = parts.find(p => p.inlineData || p.inline_data); if (!a) throw Error("Không tạo được giọng đọc.");
-    const d = a.inlineData || a.inline_data; const rate = +((/rate=(\d+)/.exec(d.mimeType || d.mime_type || "") || [])[1] || 24000);
-    return { b64: d.data, rate };
+  async function aiTts(text, voice = "Charon", slow = true) {
+    const gt = voice === "Kore" ? "cô giáo trẻ" : "thầy giáo nam khoảng 43 tuổi";
+    const p = `Đọc bằng tiếng Việt, giọng ${gt}, ấm áp, điềm đạm như đang giảng trực tiếp; ${slow ? "đọc CHẬM RÃI khoảng 100–120 từ/phút, chậm hơn ở công thức và số liệu" : "đọc rõ ràng, nhịp vừa phải khoảng 150 từ/phút"}; phát âm rõ dấu, số, đơn vị; ngắt nghỉ ngắn giữa các câu, không nói dồn: ` + text;
+    // WAV → phần PCM 16-bit bên trong
+    const unwav = b64 => { const s = atob(b64); if (s.slice(0, 4) !== "RIFF") return { b64, rate: 0 }; const u4 = i => s.charCodeAt(i) | s.charCodeAt(i + 1) << 8 | s.charCodeAt(i + 2) << 16 | s.charCodeAt(i + 3) << 24; let i = 12, rate = 24000;
+      while (i + 8 <= s.length) { const id = s.slice(i, i + 4), n = u4(i + 4); if (id === "fmt ") rate = u4(i + 12); if (id === "data") return { b64: btoa(n > 0 ? s.slice(i + 8, i + 8 + n) : s.slice(i + 8)), rate }; i += 8 + n + (n & 1); } throw Error("Tệp âm thanh lỗi."); };
+    let last;
+    for (const model of ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]) {
+      try { const a = await interact({ model, input: [{ type: "user_input", content: [{ type: "text", text: p }] }], response_format: { type: "audio" }, generation_config: { speech_config: [{ voice }] } }, "audio");
+        const w = unwav(a.b64); return { b64: w.b64, rate: w.rate || +((/rate=(\d+)/.exec(a.mime) || [])[1] || 24000) }; } catch (e) { last = e; }
+    }
+    for (const model of ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]) {
+      try { const parts = await gemini(model, { contents: [{ role: "user", parts: [{ text: p }] }], generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } } });
+        const x = parts.find(q => q.inlineData || q.inline_data); if (!x) throw Error("Không tạo được giọng đọc.");
+        const d = x.inlineData || x.inline_data, w = unwav(d.data); return { b64: w.b64, rate: w.rate || +((/rate=(\d+)/.exec(d.mimeType || d.mime_type || "") || [])[1] || 24000) }; } catch (e) { if (!/not found|not supported/i.test(e.message)) last = e; }
+    }
+    throw last;
   }
   window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiRaw, saveMany, aiChat, setGeminiKey, hasAI: () => !!get(K.gm) };
 })();
