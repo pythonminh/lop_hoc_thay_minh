@@ -158,7 +158,8 @@ Trả về DUY NHẤT một JSON phẳng {"mau":"...", ...các thông số}. Đ�
   const words = t => String(t).replace(/\$[^$]*\$|\\[a-zA-Z]+/g, " ").toLowerCase().normalize("NFC").match(/\p{L}{2,}/gu) || [];
   const sameQ = t => { const w = words(t), h = new Set(words(A.q.stem)); return w.length < 5 || h.size < 5 || w.filter(x => h.has(x)).length >= w.length * .5; };
   // số ở mục Dữ kiện mà đề và lời giải gốc đều không có
-  const alien = text => { const h = numsOf(A.src || A.q.stem + " " + A.q.solution); return [...numsOf(parseText(text).dk.join(" "))].filter(x => !h.has(x)); };
+  const loose = t => t.replace(/(\d)\s*[,.]\s*(?=\d)/g, "$1,") + " " + t.replace(/(\d)[\s\u00a0.,]+(?=\d{3}(?!\d))/g, "$1").replace(/(\d)[\s\u00a0]+(?=\d{3}(?!\d))/g, "$1"); // "0, 4", "2 000", "2.000"
+  const alien = text => { const S = plainTex(A.src || A.q.stem + " " + A.q.solution).replace(/\\[,;: ]|\{,\}/g, m => m === "{,}" ? "," : ""), h = numsOf(S + " " + loose(S)); return [...numsOf(parseText(text).dk.join(" ").replace(/(\d)[\s\u00a0](?=\d{3}(?!\d))/g, "$1"))].filter(x => !h.has(x)); };
   async function aiText(full = true, vui = false) {
     const q = A.q, L = q.type === "TN" ? "ABCD" : "abcd";
     const out = await window.LHMAdmin.aiRaw([{ text: `Bạn là giáo viên ${topicOf(A.info || {})} Việt Nam, soạn chữ cho một tấm infographic giải câu hỏi dưới đây.
@@ -266,7 +267,7 @@ Trả về DUY NHẤT JSON: {"loi":"để trống nếu ảnh dùng được, n�
   const annFs = p => Math.max(24, Math.min(38, p.w * .047));
   // tâm chữ của từng hình vẽ, dùng chung cho vẽ và kéo
   function annLab(a, p) { const fs = annFs(p), X = v => p.x + v * p.w, Y = v => p.y + v * p.h; if (a.loai === "nhan") return [X(a.x), Y(a.y)]; if (a.loai === "goc") { const b = (u, v) => { const l = Math.hypot(u, v) || 1; return [u / l, v / l]; }, p1 = b((a.x1 - a.x) * p.w, (a.y1 - a.y) * p.h), p2 = b((a.x2 - a.x) * p.w, (a.y2 - a.y) * p.h); let m = [p1[0] + p2[0], p1[1] + p2[1]]; if (Math.hypot(...m) < .2) m = [0, -1]; m = b(...m); return [X(a.x) + m[0] * fs * 2.3, Y(a.y) + m[1] * fs * 2.3]; }
-    let nx = -(a.y2 - a.y1) * p.h, ny = (a.x2 - a.x1) * p.w; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; const down = a.loai === "dichchuyen" ? 1 : -1; if (ny * down < 0 || Math.abs(ny) < .15 && nx < 0) { nx = -nx; ny = -ny; } const d = fs * (Math.abs(ny) < .5 ? .7 + String(a.chu).length * .24 : 1); const mx = (X(a.x1) + X(a.x2)) / 2, my = (Y(a.y1) + Y(a.y2)) / 2, q = my + ny * d; const z = q < p.y + fs * .8 || q > p.y + p.h - fs * .8 ? -1 : 1; return [mx + z * nx * d, my + z * ny * d]; }
+    let nx = -(a.y2 - a.y1) * p.h, ny = (a.x2 - a.x1) * p.w; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; const down = a.loai === "dichchuyen" ? 1 : -1; if (ny * down < 0 || Math.abs(ny) < .15 && nx < 0) { nx = -nx; ny = -ny; } const d = fs * (Math.abs(ny) < .5 ? .7 + String(a.chu).length * .24 : 1); const c = a.loai === "luc" ? .68 : .5, mx = X(a.x1) * (1 - c) + X(a.x2) * c, my = Y(a.y1) * (1 - c) + Y(a.y2) * c, q = my + ny * d; const z = q < p.y + fs * .8 || q > p.y + p.h - fs * .8 ? -1 : 1; return [mx + z * nx * d, my + z * ny * d]; }
   function drawAnn(g, L, p, t) {
     const fs = annFs(p), X = v => p.x + v * p.w, Y = v => p.y + v * p.h, w = fs * .2, e = fs * .09; g.save(); rr(g, p.x, p.y, p.w, p.h, 22); g.clip();
     L.forEach((a, i) => { const u = t < 0 ? 1 : Math.max(0, Math.min(1, (t - .5 - i * .45) / .6)); if (!u) return; const k = u * u * (3 - 2 * u), col = ANN[a.loai]; g.globalAlpha = Math.min(1, u * 2);
