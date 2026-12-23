@@ -1897,7 +1897,7 @@
       let w = vw, h = vw / a; if (h > vh) { h = vh; w = vh * a; }
       w = Math.floor(w); h = Math.floor(h);
       Object.assign(card.style, { left: Math.floor((vw - w) / 2) + "px", top: Math.floor((vh - h) / 2) + "px", width: w + "px", height: h + "px" });
-      card.dataset.lay = w / h >= 1.15 ? "h" : "v"; card.style.setProperty("--sp", spGet()); card.style.setProperty("--qz", S.qz);
+      const NT = card.classList.contains("noteCard"); card.dataset.lay = !NT && w / h >= 1.15 ? "h" : "v"; card.style.setProperty("--sp", NT ? .1 : spGet()); card.style.setProperty("--qz", S.qz);
       const qb = Math.max(14, Math.min(24, Math.min(w, h) / (card.dataset.lay === "h" ? 34 : 28)));
       card.style.setProperty("--qb", qb + "px"); card.style.setProperty("--bf", Math.max(11, Math.min(qb * 1.1, (w - 130) / 19)) + "px");
       requestAnimationFrame(() => { box._fit?.(); placeCam(); placeDiv(); reSnap(); snapUi(); dirty(); });
@@ -2558,7 +2558,7 @@ ${items}`;
     const save = () => { try { localStorage.setItem(NK, JSON.stringify(pg)); } catch {} };
     const v = view();
     v.innerHTML = `<div class="noteWrap"><div class="noteBar"><b>📒 Sổ ghi chú</b><button type="button" class="btn sm" data-n="prev" title="Trang trước (PageUp)">◀</button><span class="noteNo muted"></span><button type="button" class="btn sm" data-n="next" title="Trang sau (PageDown)">▶</button><div class="noteTabs"></div>
-      <button type="button" class="btn sm" data-n="add">＋ Trang mới</button><button type="button" class="btn sm" data-n="ren">✎ Đổi tên</button><button type="button" class="btn sm" data-n="png">⬇ Tải ảnh</button><button type="button" class="btn sm" data-n="del">🗑 Xóa trang</button></div>
+      <button type="button" class="btn sm" data-n="add">＋ Trang mới</button><button type="button" class="btn sm" data-n="ren">✎ Đổi tên</button><button type="button" class="btn sm" data-n="rec">🎬 Quay phim</button><button type="button" class="btn sm" data-n="png">⬇ Tải ảnh</button><button type="button" class="btn sm" data-n="del">🗑 Xóa trang</button></div>
       <div class="noteHost"></div><p class="muted sm">Mỗi trang tự lưu trên máy này. Dán ảnh bằng Ctrl+V hoặc nút 🖼 Hình, kéo thả file ảnh vào bảng; viết lên ảnh bình thường. Nút giấy kẻ ở thanh công cụ đổi nền (kẻ dòng, ô li, chấm…).</p></div>`;
     const tabs = v.querySelector(".noteTabs"), host = v.querySelector(".noteHost");
     const cur = () => pg.list.find(x => x.id === pg.cur) || pg.list[0];
@@ -2566,7 +2566,7 @@ ${items}`;
       const ix = pg.list.findIndex(x => x.id === pg.cur); v.querySelector(".noteNo").textContent = (ix + 1) + "/" + pg.list.length;
       v.querySelector('[data-n=prev]').disabled = ix <= 0; v.querySelector('[data-n=next]').disabled = ix >= pg.list.length - 1;
       tabs.innerHTML = pg.list.map(x => `<button type="button" class="nt${x.id === pg.cur ? " on" : ""}" data-id="${x.id}">${esc(x.name)}</button>`).join("");
-      host.innerHTML = ""; const card = document.createElement("article"); card.className = "card noteCard"; card.dataset.key = "note-" + pg.cur; host.append(card);
+      host.innerHTML = ""; const card = document.createElement("article"); card.className = "card q noteCard"; card.dataset.key = "note-" + pg.cur; card.innerHTML = `<div class="qTop"><div class="qh"><span class="qno">📒 ${esc(cur().name)}</span></div></div>`; host.append(card);
       toggleDraft(card); card.querySelector(".draft [data-t=ve]")?.click();
     };
     const go = d => { const ix = pg.list.findIndex(x => x.id === pg.cur) + d; if (ix < 0 || ix >= pg.list.length) return; pg.cur = pg.list[ix].id; save(); open(); };
@@ -2575,6 +2575,7 @@ ${items}`;
     tabs.onclick = e => { const b = e.target.closest("[data-id]"); if (!b || b.dataset.id === pg.cur) return; pg.cur = b.dataset.id; save(); open(); };
     v.querySelector(".noteBar").addEventListener("click", e => {
       const k = e.target.closest("[data-n]")?.dataset.n; if (!k) return;
+      if (k === "rec") { const c = host.querySelector(".noteCard"); if (c) openStudio(c); }
       if (k === "prev" || k === "next") go(k === "next" ? 1 : -1);
       if (k === "add") { pg.n++; const id = "p" + Date.now().toString(36); pg.list.push({ id, name: "Trang " + pg.n }); pg.cur = id; save(); open(); }
       if (k === "ren") { const n = prompt("Tên trang:", cur().name); if (n && n.trim()) { cur().name = n.trim().slice(0, 40); save(); open(); } }
