@@ -320,6 +320,13 @@
   const idb = (() => { let dbp = null; const open = () => dbp ||= new Promise((res, rej) => { try { const r = indexedDB.open("lhm-draft", 1); r.onupgradeneeded = () => r.result.createObjectStore("img"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } });
     const run = (mode, f) => open().then(db => new Promise((res, rej) => { const t = db.transaction("img", mode), st = t.objectStore("img"), rq = f(st); t.oncomplete = () => res(rq?.result); t.onerror = t.onabort = () => rej(t.error); }));
     return { get: k => run("readonly", st => st.get(k)).catch(() => null), set: (k, v) => run("readwrite", st => st.put(v, k)), del: k => run("readwrite", st => st.delete(k)).catch(() => {}) }; })();
+  // Một lần: chuyển các nháp cũ (ảnh nằm trong localStorage, làm đầy bộ nhớ) sang IndexedDB
+  (async () => { try {
+    for (const k of Object.keys(localStorage).filter(k => k.startsWith("lhm-draft-"))) {
+      let d; try { d = JSON.parse(localStorage.getItem(k)); } catch { continue; }
+      if (!d || typeof d.img !== "string" || d.img.length < 50000) continue;
+      await idb.set(k, d.img); const { img, ...rest } = d; rest.idb = 1; localStorage.setItem(k, JSON.stringify(rest));
+    } } catch {} })();
   const draftKey = card => "lhm-draft-" + fnv(location.hash.split("?")[0].split("/").slice(0, 3).join("/")) + "-" + (card.dataset.key || card.dataset.no);
   // toàn màn hình thật (ẩn thanh địa chỉ trình duyệt) nếu máy hỗ trợ
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
@@ -460,7 +467,7 @@
         if (!img && !data.note && !data.bg) { localStorage.removeItem(K); idb.del(K); return; }
         try { await idb.set(K, img); } catch { // không dùng được IndexedDB: quay về localStorage như cũ
           localStorage.setItem(K, JSON.stringify(data)); return; }
-        try { localStorage.setItem(K, JSON.stringify(small)); } catch { localStorage.removeItem(K); localStorage.setItem(K, JSON.stringify(small)); }
+        try { localStorage.setItem(K, JSON.stringify(small)); } catch { try { localStorage.removeItem(K); localStorage.setItem(K, JSON.stringify(small)); } catch {} } // ảnh đã nằm an toàn trong IndexedDB: localStorage đầy cũng không báo lỗi
       } catch { toast("Bộ nhớ máy đầy, không lưu được nháp."); } }, 400); };
     // khớp kích thước điểm ảnh của canvas với kích thước hiển thị (nếu lệch thì nét vẽ không theo con trỏ)
     const fit = () => {
