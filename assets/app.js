@@ -255,7 +255,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=31"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=32"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1299,7 +1299,7 @@
       try {
         let hasKey = false; try { hasKey = !!localStorage.getItem("lhm-admin-gemini-key"); } catch {}
         if (isAdmin() || hasKey) await loadAdminJs().catch(() => {}); // máy của Thầy có khóa Gemini: dùng luôn, kể cả khi đang xem như học sinh
-        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=10"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
+        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=11"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
         const rev = card.closest(".revWrap");
         const mine = (rev?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim();
         const sol = card.querySelector(".solution");

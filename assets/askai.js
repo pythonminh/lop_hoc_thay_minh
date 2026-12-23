@@ -53,7 +53,7 @@
     return parts.map(p => p.text || "").join("").trim();
   }
   async function myTts(text) {
-    const parts = await gem("gemini-2.5-flash-preview-tts", { contents: [{ role: "user", parts: [{ text: "Đọc bằng tiếng Việt, giọng thầy giáo nam ấm áp, chậm rãi, rõ ràng: " + text }] }],
+    const parts = await gem("gemini-2.5-flash-preview-tts", { contents: [{ role: "user", parts: [{ text }] }],
       generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Charon" } } } } });
     const a = parts.find(p => p.inlineData); if (!a) throw Error("TTS");
     return { b64: a.inlineData.data, rate: +((/rate=(\d+)/.exec(a.inlineData.mimeType || "") || [])[1] || 24000) };
