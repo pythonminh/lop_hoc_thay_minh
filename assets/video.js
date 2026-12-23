@@ -42,6 +42,20 @@
       "3. BÀI GIẢI (xanh lá): " + (steps.length ? steps.length + " bước, mỗi bước một dòng, công thức rõ nét." : "tự giải từng bước, kiểm tra phép tính."),
       "4. GHI NHỚ (vàng kem): " + (ans ? "đáp án " + ans + ", " : "") + "phương pháp và lỗi dễ sai."].join("\n");
   }
+  // ---- kiểu "infographic sinh động": 1 trang cố định, chỉ khung tranh minh hoạ chuyển động ----
+  const P_IG2 = `Vẽ 1 ảnh infographic dọc 9:16 (1080×1920), phong cách poster bài giảng Việt Nam tươi sáng: nền xanh dương chuyển sắc, khung trắng bo góc viền xanh, nhãn mục xanh đậm chữ trắng, công thức nằm trong ô vàng, số liệu quan trọng màu đỏ. Chữ in đậm, rõ dấu tiếng Việt, không viết tay.
+BỐ CỤC từ trên xuống:
+1. Dải đầu: môn, lớp; dòng lớn: tên bài học; dòng nhỏ: tên tình huống của câu.
+2. Hàng một, bên trái: "Đề bài" – nguyên văn đề (và đủ phương án/ý nếu có). Bên phải, chiếm hơn nửa chiều rộng: TRANH MINH HOẠ hoạt hình đúng tình huống của đề, có người/vật thật, gắn vectơ, góc, quãng đường và số liệu đúng đề. Đại lượng cần tìm ghi dấu "?". Câu không có tình huống thực tế thì vẽ hình/đồ thị/sơ đồ của câu.
+3. Hàng hai: "Phân tích" (2 ý ngắn, công thức chính) và "Dữ kiện" (mỗi dòng một đại lượng).
+4. "Lời giải chi tiết": các bước đánh số tròn 1, 2, 3; tiêu đề bước màu đỏ, phép tính trong ô vàng. Câu đúng/sai: mỗi ý một dòng, ghi Đúng (xanh) hoặc Sai (đỏ) kèm lí do ngắn.
+5. "Kết luận": dải vàng, đáp số chữ lớn.
+6. Chân trang: Lớp học thầy Minh • Zalo 0946111107. Để trống khoảng 250 px dưới cùng vì Reels/TikTok che phần này.
+QUY TẮC: giữ nguyên đề và số liệu, không thêm dữ kiện; tính lại, nếu nguồn sai thì báo rõ thay vì tự sửa. Dấu thập phân là dấu phẩy. Không chép tên, logo của kênh khác. Lời giải dài thì rút gọn câu chữ, không thu nhỏ chữ.`;
+  const P_MOVE = `Dùng ảnh infographic đính kèm làm khung hình đầu, tạo video dọc 9:16.
+CHỈ khung tranh minh hoạ chuyển động. Mọi thứ còn lại (chữ, công thức, số, khung, nhãn, màu nền) ĐỨNG YÊN tuyệt đối, không biến dạng, không viết lại, không nhấp nháy.
+Trong tranh: nhân vật và vật thể chuyển động tự nhiên, đúng chiều và đúng hiện tượng vật lí/toán học của đề dưới đây; mây, cỏ cây lay nhẹ. Vectơ và nhãn số liệu giữ nguyên nội dung.
+Máy quay cố định, không zoom, không chuyển cảnh. Khung cuối gần giống khung đầu để lặp liền mạch. Âm thanh: tiếng nền nhẹ hợp cảnh, không lời thoại, không thêm phụ đề.`;
   function buildPrompt(kind) {
     const q = A.q, i = A.info || {}, L = q.type === "TN" ? "ABCDEF" : "abcdef";
     const opts = (q.options || []).map((o, k) => `${L[k]}) ${plainTex(o.text)}`).join("\n");
@@ -53,14 +67,16 @@
     const data = ["DỮ LIỆU CÂU HỎI:", `CÂU ${A.no || 1} · ${TYPE_NAME[q.type] || q.type}${q.level ? " · Mức: " + q.level : ""}`,
       i.path ? "Tệp nguồn: " + i.path : "", "Đề bài:", plainTex(q.stem), opts, ans ? "Đáp án nguồn: " + ans : "",
       q.solution ? "Lời giải nguồn:\n" + plainTex(q.solution) : "", "", "LaTeX gốc (bao gồm TikZ nếu có):", A.src || ""].filter(x => x !== "").join("\n");
+    if (kind === "ig2") return "CHỦ ĐỀ: " + topic + "\n\n" + P_IG2 + "\n\n" + data;
+    if (kind === "move") return P_MOVE + "\n\nTÌNH HUỐNG CỦA ĐỀ:\n" + plainTex(q.stem);
     const mode = kind === "ig" ? "CHẾ ĐỘ XUẤT: 1 câu · 1 ảnh infographic dọc." : "CHẾ ĐỘ XUẤT: 1 câu · 1 clip dọc riêng, giải theo thứ tự nguồn.";
     return mode + "\nCHỦ ĐỀ: " + topic + "\n\n" + (kind === "ig" ? igPlan(q, ans) : scenePlan(q, ans, L)) + "\n\n" + (kind === "ig" ? P_IG : P_VIDEO) + "\n\n" + data;
   }
   function open(api) {
     A = api; css();
-    let kind = "video";
+    let kind = "ig2";
     if (A.gem) { // đường nhanh: 1 cú bấm = chép prompt + mở Gemini (giữ Shift khi bấm để bỏ qua bước xem prompt)
-      const t = buildPrompt("video"), w = A.gem;
+      const t = buildPrompt("ig2"), w = A.gem;
       (async () => { try { await navigator.clipboard.writeText(t); } catch { const x = document.createElement("textarea"); x.value = t; document.body.append(x); x.select(); document.execCommand("copy"); x.remove(); } })();
       try { w.location.href = "https://gemini.google.com/app"; } catch {}
       A.toast && A.toast("✅ Đã chép prompt – dán (Ctrl+V) vào Gemini rồi gửi.");
@@ -68,9 +84,9 @@
     }
     const box = document.createElement("div"); box.className = "vdWrap";
     box.innerHTML = `<div class="vdBox"><div class="vdTop"><h3>📋 Prompt Gemini${A.no ? " – Câu " + A.no : ""}</h3><button class="btn sm ghost" data-p="x">✕ Đóng</button></div>
-      <div class="vdCtl"><select data-p="k"><option value="video">🎬 Video vở ô ly (V110)</option><option value="ig">🖼 Infographic vở ô ly (V108)</option></select>
+      <div class="vdCtl"><select data-p="k"><option value="ig2">① Ảnh infographic sinh động</option><option value="move">② Làm tranh trong ảnh chuyển động</option><option value="video">🎬 Video vở ô ly (V110)</option><option value="ig">🖼 Infographic vở ô ly (V108)</option></select>
       <button class="btn sm primary" data-p="go">✨ Chép &amp; mở Gemini</button><button class="btn sm" data-p="copy">📋 Chỉ chép</button></div>
-      <p class="muted sm" style="margin:6px 0">Bấm <b>Chép &amp; mở Gemini</b>, rồi dán (Ctrl+V) vào Gemini và gửi. Muốn ra video thì chọn công cụ <b>Video</b> trong Gemini (nếu tài khoản có).</p>
+      <p class="muted sm" style="margin:6px 0">Bấm <b>Chép &amp; mở Gemini</b>, rồi dán (Ctrl+V) vào Gemini và gửi. Kiểu infographic sinh động làm 2 bước: gửi <b>①</b> để lấy ảnh, soát lại chữ và số; rồi chọn công cụ <b>Video</b> trong Gemini (nếu tài khoản có), đính kèm ảnh đó và gửi <b>②</b>.</p>
       <textarea style="width:100%;height:55vh;font:13px/1.45 ui-monospace,Consolas,monospace" spellcheck="false"></textarea></div>`;
     document.body.append(box);
     const ta = box.querySelector("textarea"), cb = box.querySelector("[data-p=copy]"), gb = box.querySelector("[data-p=go]");
