@@ -259,9 +259,9 @@
   }
   let loginMode = "hs";
   function setLoginMode(m) {
-    loginMode = m; $("#tabHs").classList.toggle("on", m === "hs"); $("#tabAd").classList.toggle("on", m === "ad");
-    $("#hsBox").style.display = m === "hs" ? "contents" : "none"; $("#admBox").hidden = m !== "ad"; $("#vipReg").hidden = m !== "hs";
-    $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" ? $("#admPw") : $("#vipPhone")).focus();
+    loginMode = m; $("#tabHs").classList.toggle("on", m === "hs"); $("#tabAd").classList.toggle("on", m === "ad"); $("#tabLd").classList.toggle("on", m === "ld"); const pw = $("#admPw"); pw.placeholder = m === "ld" ? "Khóa trưởng nhóm (LK-…)" : "Mật khẩu ADMIN"; pw.setAttribute("aria-label", pw.placeholder);
+    $("#hsBox").style.display = m === "hs" ? "contents" : "none"; $("#admBox").hidden = m !== "ad" && m !== "ld"; $("#vipReg").hidden = m !== "hs";
+    $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
     if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=38"; s.onload = res; s.onerror = rej; document.head.append(s); });
@@ -824,19 +824,20 @@
         $("#vipMoveCopy").onclick = async () => { try { await navigator.clipboard.writeText(text); toast("Đã sao chép. Dán vào Zalo gửi thầy."); } catch { prompt("Sao chép tin nhắn này gửi thầy:", text); } };
       } catch (e) { out.textContent = e.message; } finally { b.disabled = false; }
     };
-    $("#tabHs").onclick = () => setLoginMode("hs"); $("#tabAd").onclick = () => setLoginMode("ad");
+    $("#tabHs").onclick = () => setLoginMode("hs"); $("#tabAd").onclick = () => setLoginMode("ad"); $("#tabLd").onclick = () => setLoginMode("ld");
     $("#admPw").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#vipOk").click(); } });
     $("#vipPhone").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#vipPin").focus(); } });
     $("#vipDlg").addEventListener("submit", async e => {
       if (e.submitter?.value !== "ok") return; e.preventDefault();
-      if (loginMode === "ad") {
+      if (loginMode === "ad" || loginMode === "ld") {
         const msg = $("#vipMsg"), btn = $("#vipOk"); btn.disabled = true; msg.textContent = "Đang kiểm tra…";
         try {
           await loadAdminJs();
+          if (loginMode === "ld" && !/^LK-/i.test($("#admPw").value.trim())) { msg.textContent = "Khóa trưởng nhóm bắt đầu bằng LK-."; return; }
           const r = await window.LHMAdmin.login($("#admPw").value, $("#vipRemember").checked);
           if (r === "nopw") { $("#vipDlg").close(); location.hash = "#/admin"; return; }
           if (!r) { msg.textContent = "Sai mật khẩu ADMIN."; $("#admPw").select(); return; }
-          $("#vipDlg").close(); syncUnlock(); toast("Đã đăng nhập ADMIN.");
+          $("#vipDlg").close(); syncUnlock(); toast(loginMode === "ld" ? "Đã đăng nhập trưởng nhóm." : "Đã đăng nhập ADMIN.");
           if (location.hash.split("?")[0] === "#/admin") route(); else location.hash = "#/admin";
         } catch (err) { msg.textContent = err.message; } finally { btn.disabled = false; }
         return;
