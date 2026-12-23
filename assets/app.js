@@ -433,12 +433,12 @@
     const ref = card.querySelector(".solution") || null; card.insertBefore(box, ref);
     // điện thoại xoay ngang: câu hỏi bên trái, nháp bên phải (toàn màn hình)
     const LAND = matchMedia("(orientation: landscape) and (max-height: 560px)");
-    const split = () => { if (!box.isConnected) return LAND.removeEventListener("change", split); if (card.classList.contains("studio")) { card.classList.remove("split"); document.body.classList.remove("splitOn"); return; } const on = LAND.matches || !matchMedia("(orientation: portrait) and (max-width: 820px)").matches; card.classList.toggle("split", on); document.body.classList.toggle("splitOn", on); requestAnimationFrame(() => fit()); };
+    const split = () => { if (!box.isConnected) return LAND.removeEventListener("change", split); if (card.classList.contains("studio") || card.classList.contains("noteCard")) { card.classList.remove("split"); document.body.classList.remove("splitOn"); return; } const on = LAND.matches || !matchMedia("(orientation: portrait) and (max-width: 820px)").matches; card.classList.toggle("split", on); document.body.classList.toggle("splitOn", on); requestAnimationFrame(() => fit()); };
     LAND.addEventListener("change", split); requestAnimationFrame(split);
     card._layout = () => { split(); focus(); };
     // điện thoại dọc: chỉ còn câu này — đề ở trên (cuộn được), vùng nháp rộng phía dưới
     const PORT = matchMedia("(orientation: portrait) and (max-width: 820px)");
-    const focus = () => { if (!box.isConnected) return PORT.removeEventListener("change", focus); split(); PORT.matches ? focusDraft(card, box) : unfocusDraft(card); requestAnimationFrame(() => fit()); };
+    const focus = () => { if (!box.isConnected) return PORT.removeEventListener("change", focus); split(); if (card.classList.contains("noteCard")) { requestAnimationFrame(() => fit()); return; } PORT.matches ? focusDraft(card, box) : unfocusDraft(card); requestAnimationFrame(() => fit()); };
     PORT.addEventListener("change", focus); requestAnimationFrame(focus);
     const cv = box.querySelector("canvas"), ctx2 = cv.getContext("2d"), ta = box.querySelector("textarea");
     // Hoàn tác bằng bản sao canvas (sao chép trên GPU) thay cho getImageData/putImageData (đọc 9MB về CPU mỗi nét -> khựng, nhất là khi đang ghi hình)
@@ -2536,6 +2536,47 @@ ${items}`;
   }
 
   /* ================= định tuyến ================= */
+
+  /* ================= Sổ ghi chú: nhiều trang, mỗi trang là một bảng vẽ (bút, tô sáng, tẩy, hình, zoom, giấy kẻ…) ================= */
+  function pageNote() {
+    setNav("so"); const NK = "lhm-note-pages";
+    let pg; try { pg = JSON.parse(localStorage.getItem(NK) || "null"); } catch {}
+    if (!pg || !pg.list?.length) pg = { list: [{ id: "p1", name: "Trang 1" }], cur: "p1", n: 1 };
+    const save = () => { try { localStorage.setItem(NK, JSON.stringify(pg)); } catch {} };
+    const v = view();
+    v.innerHTML = `<div class="noteWrap"><div class="noteBar"><b>📒 Sổ ghi chú</b><div class="noteTabs"></div>
+      <button type="button" class="btn sm" data-n="add">＋ Trang mới</button><button type="button" class="btn sm" data-n="ren">✎ Đổi tên</button><button type="button" class="btn sm" data-n="png">⬇ Tải ảnh</button><button type="button" class="btn sm" data-n="del">🗑 Xóa trang</button></div>
+      <div class="noteHost"></div><p class="muted sm">Mỗi trang tự lưu trên máy này. Dán ảnh bằng Ctrl+V hoặc nút 🖼 Hình, kéo thả file ảnh vào bảng; viết lên ảnh bình thường. Nút giấy kẻ ở thanh công cụ đổi nền (kẻ dòng, ô li, chấm…).</p></div>`;
+    const tabs = v.querySelector(".noteTabs"), host = v.querySelector(".noteHost");
+    const cur = () => pg.list.find(x => x.id === pg.cur) || pg.list[0];
+    const open = () => {
+      tabs.innerHTML = pg.list.map(x => `<button type="button" class="nt${x.id === pg.cur ? " on" : ""}" data-id="${x.id}">${esc(x.name)}</button>`).join("");
+      host.innerHTML = ""; const card = document.createElement("article"); card.className = "card noteCard"; card.dataset.key = "note-" + pg.cur; host.append(card);
+      toggleDraft(card); card.querySelector(".draft [data-t=ve]")?.click();
+    };
+    tabs.onclick = e => { const b = e.target.closest("[data-id]"); if (!b || b.dataset.id === pg.cur) return; pg.cur = b.dataset.id; save(); open(); };
+    v.querySelector(".noteBar").addEventListener("click", e => {
+      const k = e.target.closest("[data-n]")?.dataset.n; if (!k) return;
+      if (k === "add") { pg.n++; const id = "p" + Date.now().toString(36); pg.list.push({ id, name: "Trang " + pg.n }); pg.cur = id; save(); open(); }
+      if (k === "ren") { const n = prompt("Tên trang:", cur().name); if (n && n.trim()) { cur().name = n.trim().slice(0, 40); save(); open(); } }
+      if (k === "del") {
+        if (pg.list.length < 2) { toast("Sổ phải còn ít nhất 1 trang."); return; }
+        if (!confirm("Xóa trang « " + cur().name + " »? Không khôi phục được.")) return;
+        const id = pg.cur; try { localStorage.removeItem(draftKey({ dataset: { key: "note-" + id } })); } catch {}
+        pg.list = pg.list.filter(x => x.id !== id); pg.cur = pg.list[0].id; save(); open();
+      }
+      if (k === "png") {
+        const box = host.querySelector(".draft"), cv = box?.querySelector("canvas"), pane = cv?.closest(".dPane"); if (!cv) return;
+        const o = document.createElement("canvas"); o.width = cv.width; o.height = cv.height; const g = o.getContext("2d"), r = cv.width / Math.max(1, cv.clientWidth);
+        g.fillStyle = "#fff"; g.fillRect(0, 0, o.width, o.height);
+        g.save(); g.scale(r, r); drawPaper(g, pane.dataset.bg || "", cv.clientWidth, cv.clientHeight, 1, 0, 0, cv.clientWidth, cv.clientHeight); g.restore();
+        g.drawImage(cv, 0, 0);
+        const a = document.createElement("a"); a.href = o.toDataURL("image/png"); a.download = "so-ghi-chu-" + cur().name.replace(/[^\p{L}\p{N}]+/gu, "-") + ".png"; a.click();
+      }
+    });
+    open();
+  }
+
   async function route() {
     const h = location.hash.split("?")[0] || "#/";
     window.scrollTo(0, 0);
@@ -2545,6 +2586,7 @@ ${items}`;
       else if (h === "#/de") pageDe();
       else if (h.startsWith("#/f/")) await pageFile(h.slice(4));
       else if (h.startsWith("#/thi/")) await pageExam(h.slice(6));
+      else if (h === "#/so") pageNote();
       else if (h === "#/admin") await pageAdmin();
       else pageHome();
       setTimeout(() => markDrafts(view()), 300);
