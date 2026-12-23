@@ -237,7 +237,48 @@ Số ngày & 3 & 6 & 5 & 4 & 2 \\ \hline
 	{\True Khi mực nước cách miệng bể 0,5 dm, người ta ngừng bơm và bắt đầu xả ra với ước lượng tốc độ giảm chiều cao của mực nước trong bể theo thời gian $t$ (phút) được mô hình hóa bởi hàm số: $h'(t)=\dfrac{1}{350}t-\dfrac{193}{700}$ (dm/phút). Sau 5 phút, thể tích nước trong bể là 11,97 dm³.}
 	{Cùng với dữ kiện của c) thì sau 23,59 phút nước trong bể vừa được xả hết.}
 	}{
-	\includegraphics[width=5cm]{images/toan-thpt-de02-image135.png}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9, thick, line join=round, line cap=round]
+	    % Đỉnh chóp ngược hướng xuống dưới
+	    \coordinate (S) at (0,0);
+	    
+	    % Các đỉnh của đáy trên (hình chóp tứ giác đều ngược)
+	    % Đáy là hình vuông bị phối cảnh thành hình bình hành/thoi
+	    \coordinate (A) at (-2.2, 4.2);
+	    \coordinate (B) at (2.5, 4.2);
+	    \coordinate (C) at (1.2, 5.2);
+	    \coordinate (D) at (-3.5, 5.2);
+	    
+	    % Các điểm trên mặt phẳng nước (cắt bởi mặt phẳng song song với đáy)
+	    % Tỉ lệ chiều cao mực nước khoảng 0.7 từ đỉnh S lên
+	    \coordinate (A1) at ($(S)!0.7!(A)$);
+	    \coordinate (B1) at ($(S)!0.7!(B)$);
+	    \coordinate (C1) at ($(S)!0.7!(C)$);
+	    \coordinate (D1) at ($(S)!0.7!(D)$);
+	    
+	    % Tô màu phần nước bên trong
+	    \fill[cyan!30, opacity=0.8] (S) -- (A1) -- (B1) -- cycle;
+	    \fill[cyan!40, opacity=0.8] (S) -- (B1) -- (C1) -- cycle;
+	    \fill[cyan!30, opacity=0.8] (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+	    
+	    % Vẽ mặt nước (hình bình hành nhỏ bên trong)
+	    \draw[cyan!60!black, thin] (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+	    
+	    % Vẽ các cạnh của hình chóp
+	    % Cạnh từ đỉnh S lên các đỉnh đáy
+	    \draw (S) -- (A);
+	    \draw (S) -- (B);
+	    \draw (S) -- (C);
+	    \draw (S) -- (D);
+	    
+	    % Cạnh đáy trên
+	    \draw (A) -- (B) -- (C) -- (D) -- cycle;
+	    
+	    % Đường chéo mờ hoặc nét đứt bên trong nếu cần (ở đây theo ảnh gốc là nét liền cho cạnh bên thấy được)
+	    \draw[thin, cyan!60!black] (S) -- (B1);
+	    \draw[thin, cyan!60!black] (S) -- (C1);
+	\end{tikzpicture}
+	\end{center}
 	}
 	\loigiai{
 	\begin{itemchoice}
