@@ -1,0 +1,406 @@
+\section{Đề ôn kiểm tra học kì I – Toán 10 (Viễn Đông)}
+\label{sec:toan10hk1VD}
+%
+% Nguồn: Đề ôn kiểm tra học kì 1 – Môn Toán 10 (90 phút), bản học sinh. Lời giải soạn thêm.
+% Đã soát đáp án. Khác bản gốc:
+%  - TLN câu 1: đề in A \cap B "có dạng [a;b)", đáp án -3. Giao đúng là (-1;3) nên sửa dạng (a;b), đáp án -4.
+%  - TLN câu 3: bản gốc ghi 5 (bỏ sót chính vectơ OC). Tính đủ là 6.
+%  - TLN câu 4: đề in "vectơ a và b", sửa thành u và v. TLN câu 6: số gần đúng in 346,53, sửa thành 347,53.
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+\setcounter{dang}{0}
+\setcounter{dn}{0}
+\setcounter{vd}{0}
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+\setcounter{ex}{0}
+
+%%----------Câu 1----------%%
+\begin{ex}
+	Trong các câu sau, câu nào là mệnh đề?
+	\choice
+	{\True Hà Giang là một tỉnh miền núi phía Bắc của Việt Nam}
+	{Lan có thích uống trà sữa không?}
+	{Bão lớn quá!}
+	{Trời mưa to quá!}
+	\loigiai{
+		Mệnh đề là câu khẳng định có tính đúng hoặc sai.
+		
+		Câu ``Lan có thích uống trà sữa không?'' là câu hỏi, hai câu ``Bão lớn quá!'', ``Trời mưa to quá!'' là câu cảm thán nên không phải mệnh đề.
+		
+		Câu ``Hà Giang là một tỉnh miền núi phía Bắc của Việt Nam'' là câu khẳng định, xác định được tính đúng sai nên là mệnh đề.
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+	Trong mặt phẳng với hệ trục tọa độ $Oxy$, điểm nào sau đây thuộc miền nghiệm của hệ bất phương trình $\heva{&2x-y+3>0\\&x+2y-1<0}$?
+	\choice
+	{\True $P(1;-2)$}
+	{$Q(1;1)$}
+	{$M(-1;1)$}
+	{$N(1;2)$}
+	\loigiai{
+		Thay tọa độ từng điểm vào hệ.
+		
+		Điểm $P(1;-2)$: $2\cdot 1-(-2)+3=7>0$ và $1+2\cdot(-2)-1=-4<0$, thỏa mãn cả hai bất phương trình.
+		
+		Điểm $Q(1;1)$: $1+2\cdot 1-1=2>0$, không thỏa mãn bất phương trình thứ hai.
+		
+		Điểm $M(-1;1)$: $2\cdot(-1)-1+3=0$, không thỏa mãn bất phương trình thứ nhất.
+		
+		Điểm $N(1;2)$: $1+2\cdot 2-1=4>0$, không thỏa mãn bất phương trình thứ hai.
+		
+		Vậy điểm $P(1;-2)$ thuộc miền nghiệm của hệ.
+	}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}
+	Trong các đẳng thức sau, đẳng thức nào \textbf{sai}?
+	\choice
+	{$\cos 120^\circ=-\dfrac{1}{2}$}
+	{$\tan 120^\circ=-\sqrt{3}$}
+	{\True $\cot 120^\circ=\dfrac{1}{\sqrt{3}}$}
+	{$\sin 120^\circ=\dfrac{\sqrt{3}}{2}$}
+	\loigiai{
+		Vì $120^\circ=180^\circ-60^\circ$ nên $\cot 120^\circ=-\cot 60^\circ=-\dfrac{1}{\sqrt{3}}$.
+		
+		Vậy đẳng thức $\cot 120^\circ=\dfrac{1}{\sqrt{3}}$ là sai.
+	}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}
+	Cho tam giác $ABC$, có thể xác định được bao nhiêu vectơ khác vectơ-không có điểm đầu và điểm cuối là các đỉnh $A$, $B$, $C$?
+	\choice
+	{$3$}
+	{\True $6$}
+	{$9$}
+	{$12$}
+	\loigiai{
+		Mỗi vectơ khác vectơ-không ứng với một cách chọn điểm đầu và điểm cuối khác nhau trong ba điểm $A$, $B$, $C$.
+		
+		Có $3$ cách chọn điểm đầu, $2$ cách chọn điểm cuối nên có $3\cdot 2=6$ vectơ: $\overrightarrow{AB}$, $\overrightarrow{BA}$, $\overrightarrow{AC}$, $\overrightarrow{CA}$, $\overrightarrow{BC}$, $\overrightarrow{CB}$.
+	}
+\end{ex}
+
+%%----------Câu 5----------%%
+\begin{ex}
+	Cho hình bình hành $ABCD$ có tâm $O$.
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9,line width=0.8pt]
+			\coordinate (D) at (0,0); \coordinate (C) at (3.6,0); \coordinate (A) at (1,2.4); \coordinate (B) at (4.6,2.4);
+			\coordinate (O) at (2.3,1.2);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\fill (O) circle (1.5pt);
+			\node[above] at (A) {$A$}; \node[above] at (B) {$B$}; \node[below] at (C) {$C$}; \node[below] at (D) {$D$}; \node[above=2pt] at (O) {$O$};
+		\end{tikzpicture}
+	\end{center}
+	Vectơ $\overrightarrow{OB}$ bằng vectơ nào dưới đây?
+	\choice
+	{$\overrightarrow{BO}$}
+	{$\overrightarrow{OC}$}
+	{\True $\overrightarrow{DO}$}
+	{$\overrightarrow{OA}$}
+	\loigiai{
+		Vì $O$ là tâm hình bình hành $ABCD$ nên $O$ là trung điểm của $BD$.
+		
+		Hai vectơ $\overrightarrow{DO}$ và $\overrightarrow{OB}$ cùng hướng và có độ dài bằng nhau nên $\overrightarrow{OB}=\overrightarrow{DO}$.
+	}
+\end{ex}
+
+%%----------Câu 6----------%%
+\begin{ex}
+	Cho hình vuông $ABCD$ có cạnh bằng $2$. Giá trị $\left|\overrightarrow{CB}+\overrightarrow{CD}\right|$ bằng
+	\choice
+	{$2$}
+	{$1$}
+	{$\sqrt{2}$}
+	{\True $2\sqrt{2}$}
+	\loigiai{
+		Theo quy tắc hình bình hành, $\overrightarrow{CB}+\overrightarrow{CD}=\overrightarrow{CA}$.
+		
+		Đường chéo hình vuông cạnh $2$ là $CA=2\sqrt{2}$.
+		
+		Vậy $\left|\overrightarrow{CB}+\overrightarrow{CD}\right|=2\sqrt{2}$.
+	}
+\end{ex}
+
+%%----------Câu 7----------%%
+\begin{ex}
+	Cho đoạn thẳng $AB$ có trung điểm $I$. Khẳng định nào sau đây đúng?
+	\choice
+	{$\overrightarrow{AB}=2\overrightarrow{IA}$}
+	{$\overrightarrow{AI}=-\dfrac{1}{2}\overrightarrow{AB}$}
+	{$\overrightarrow{IA}+\overrightarrow{IB}=\overrightarrow{AB}$}
+	{\True $\overrightarrow{AB}=2\overrightarrow{IB}$}
+	\loigiai{
+		Vì $I$ là trung điểm của $AB$ nên $\overrightarrow{AI}=\overrightarrow{IB}=\dfrac{1}{2}\overrightarrow{AB}$ và $\overrightarrow{IA}+\overrightarrow{IB}=\overrightarrow{0}$.
+		
+		Suy ra $\overrightarrow{AB}=2\overrightarrow{IB}$ là khẳng định đúng.
+	}
+\end{ex}
+
+%%----------Câu 8----------%%
+\begin{ex}
+	Trên mặt phẳng với hệ tọa độ $Oxy$, cho vectơ $\vec{u}=9\vec{i}-\vec{j}$. Tọa độ của vectơ $\vec{u}$ là
+	\choice
+	{$\vec{u}=(9;1)$}
+	{$\vec{u}=(1;9)$}
+	{$\vec{u}=(-1;9)$}
+	{\True $\vec{u}=(9;-1)$}
+	\loigiai{
+		Nếu $\vec{u}=x\vec{i}+y\vec{j}$ thì $\vec{u}=(x;y)$.
+		
+		Ta có $\vec{u}=9\vec{i}+(-1)\vec{j}$ nên $\vec{u}=(9;-1)$.
+	}
+\end{ex}
+
+%%----------Câu 9----------%%
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai vectơ $\vec{a}=(a_1;a_2)$, $\vec{b}=(b_1;b_2)$. Khẳng định nào sau đây là \textbf{đúng}?
+	\choice
+	{$\vec{a}\cdot\vec{b}=a_1\cdot a_2-b_1\cdot b_2$}
+	{\True $\vec{a}\cdot\vec{b}=a_1\cdot b_1+a_2\cdot b_2$}
+	{$\left|\vec{a}\right|=\sqrt{a_1+a_2}$}
+	{$\cos\left(\vec{a},\vec{b}\right)=\dfrac{\vec{a}+\vec{b}}{\left|\vec{a}\right|\cdot\left|\vec{b}\right|}$}
+	\loigiai{
+		Biểu thức tọa độ của tích vô hướng là $\vec{a}\cdot\vec{b}=a_1b_1+a_2b_2$.
+		
+		Các công thức đúng còn lại là $\left|\vec{a}\right|=\sqrt{a_1^2+a_2^2}$ và $\cos\left(\vec{a},\vec{b}\right)=\dfrac{\vec{a}\cdot\vec{b}}{\left|\vec{a}\right|\cdot\left|\vec{b}\right|}$ (với $\vec{a},\vec{b}\ne\vec{0}$).
+	}
+\end{ex}
+
+%%----------Câu 10----------%%
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(2;-5)$ và $B(-4;1)$. Tọa độ trung điểm $I$ của đoạn thẳng $AB$ là
+	\choice
+	{\True $I(-1;-2)$}
+	{$I(1;2)$}
+	{$I(-2;-4)$}
+	{$I(2;4)$}
+	\loigiai{
+		Ta có $x_I=\dfrac{2+(-4)}{2}=-1$ và $y_I=\dfrac{-5+1}{2}=-2$.
+		
+		Vậy $I(-1;-2)$.
+	}
+\end{ex}
+
+%%----------Câu 11----------%%
+\begin{ex}
+	Cho số gần đúng $a=123456$ với độ chính xác $d=30$. Hãy viết số quy tròn của số $a$.
+	\choice
+	{$123400$}
+	{\True $123500$}
+	{$123200$}
+	{$123450$}
+	\loigiai{
+		Độ chính xác $d=30$ có chữ số khác $0$ đầu tiên ở hàng chục nên ta quy tròn $a$ đến hàng trăm.
+		
+		Chữ số hàng chục của $123456$ là $5$ nên làm tròn lên, được $123500$.
+	}
+\end{ex}
+
+%%----------Câu 12----------%%
+\begin{ex}
+	Số sản phẩm sản xuất mỗi ngày của một phân xưởng trong $9$ ngày liên tiếp được ghi lại như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+			\hline
+			$30$ & $26$ & $28$ & $28$ & $25$ & $33$ & $27$ & $35$ & $29$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Khoảng biến thiên của mẫu số liệu này là
+	\choice
+	{$6$}
+	{$9$}
+	{$8$}
+	{\True $10$}
+	\loigiai{
+		Giá trị lớn nhất là $35$, giá trị nhỏ nhất là $25$.
+		
+		Khoảng biến thiên $R=35-25=10$.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+\setcounter{ex}{0}
+
+%%----------Câu 1----------%%
+\begin{ex}
+	Cho tam giác $ABC$ có $AB=25$, $AC=19$ và $\widehat{BAC}=60^\circ$.
+	\choiceTF
+	{Độ dài cạnh $BC=5\sqrt{11}$}
+	{Theo định lí sin trong tam giác $ABC$, ta có $\dfrac{BC}{\sin A}=\dfrac{AC}{\sin B}=\dfrac{AB}{\sin C}=R$ (với $R$ là bán kính đường tròn ngoại tiếp tam giác $ABC$)}
+	{\True Giá trị $\tan\widehat{BAC}=\sqrt{3}$}
+	{\True Diện tích tam giác $ABC$ bằng $S_{\Delta ABC}\approx 206$ (đvdt) (kết quả làm tròn đến hàng đơn vị)}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Sai. Theo định lí côsin, $BC^2=AB^2+AC^2-2\cdot AB\cdot AC\cdot\cos 60^\circ=25^2+19^2-25\cdot 19=511$, suy ra $BC=\sqrt{511}\approx 22{,}6$, khác $5\sqrt{11}=\sqrt{275}$.
+			\itemch Sai. Định lí sin là $\dfrac{BC}{\sin A}=\dfrac{AC}{\sin B}=\dfrac{AB}{\sin C}=2R$.
+			\itemch Đúng. $\tan 60^\circ=\sqrt{3}$.
+			\itemch Đúng. $S_{\Delta ABC}=\dfrac{1}{2}\cdot AB\cdot AC\cdot\sin 60^\circ=\dfrac{1}{2}\cdot 25\cdot 19\cdot\dfrac{\sqrt{3}}{2}\approx 205{,}7\approx 206$ (đvdt).
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+	Cho hình vuông $ABCD$ tâm $O$, cạnh $a$ (tham khảo hình vẽ bên dưới).
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9,line width=0.8pt]
+			\coordinate (D) at (0,0); \coordinate (C) at (3,0); \coordinate (B) at (3,3); \coordinate (A) at (0,3);
+			\coordinate (O) at (1.5,1.5);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\fill (O) circle (1.5pt);
+			\node[above left] at (A) {$A$}; \node[above right] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[below left] at (D) {$D$}; \node[right=3pt] at (O) {$O$};
+		\end{tikzpicture}
+	\end{center}
+	Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{\True $\overrightarrow{OB}+\overrightarrow{OD}=\overrightarrow{OA}+\overrightarrow{OC}$}
+	{$\left|\overrightarrow{CB}\right|=\left|\overrightarrow{CA}\right|$}
+	{$\overrightarrow{AC}=-\dfrac{1}{2}\overrightarrow{CO}$}
+	{\True $\overrightarrow{DO}=\overrightarrow{OB}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. $O$ là trung điểm của $BD$ và $AC$ nên $\overrightarrow{OB}+\overrightarrow{OD}=\overrightarrow{0}$ và $\overrightarrow{OA}+\overrightarrow{OC}=\overrightarrow{0}$.
+			\itemch Sai. $\left|\overrightarrow{CB}\right|=a$ còn $\left|\overrightarrow{CA}\right|=a\sqrt{2}$.
+			\itemch Sai. $O$ là trung điểm của $AC$ nên $\overrightarrow{CO}=\dfrac{1}{2}\overrightarrow{CA}=-\dfrac{1}{2}\overrightarrow{AC}$, suy ra $\overrightarrow{AC}=-2\overrightarrow{CO}$.
+			\itemch Đúng. $O$ là trung điểm của $BD$ nên $\overrightarrow{DO}=\overrightarrow{OB}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(3;-2)$, $B(7;3)$, $C(-1;2)$.
+	\choiceTF
+	{Tọa độ của vectơ $\overrightarrow{BC}$ là $(8;-1)$}
+	{\True Tích vô hướng của $\overrightarrow{AB}$ và $\overrightarrow{AC}$ bằng $4$}
+	{\True Độ dài cạnh $AC$ bằng $4\sqrt{2}$}
+	{\True Chu vi tam giác $ABC$ bằng $20{,}1$ (kết quả làm tròn đến hàng phần mười)}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Sai. $\overrightarrow{BC}=(-1-7;2-3)=(-8;-1)$.
+			\itemch Đúng. $\overrightarrow{AB}=(4;5)$, $\overrightarrow{AC}=(-4;4)$ nên $\overrightarrow{AB}\cdot\overrightarrow{AC}=4\cdot(-4)+5\cdot 4=4$.
+			\itemch Đúng. $AC=\sqrt{(-4)^2+4^2}=4\sqrt{2}$.
+			\itemch Đúng. $AB=\sqrt{4^2+5^2}=\sqrt{41}$, $BC=\sqrt{(-8)^2+(-1)^2}=\sqrt{65}$ nên chu vi bằng $\sqrt{41}+\sqrt{65}+4\sqrt{2}\approx 20{,}1$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}
+	Số áo bán được trong một quý ở cửa hàng bán áo sơ mi nam được thống kê như sau:
+	\begin{center}
+		\begin{tabular}{|l|c|c|c|c|c|c|c|}
+			\hline
+			Cỡ áo & $36$ & $37$ & $38$ & $39$ & $40$ & $41$ & $42$\\
+			\hline
+			Tần số (số người mua áo) & $13$ & $45$ & $126$ & $125$ & $110$ & $40$ & $121$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\choiceTF
+	{\True Mốt của mẫu số liệu trên là $38$}
+	{Số trung bình của mẫu số liệu trên là $\overline{X}\approx 39{,}8$ và khoảng biến thiên $R=108$}
+	{Khoảng tứ phân vị của mẫu số liệu trên là $\Delta_Q=4$}
+	{Độ lệch chuẩn của mẫu số liệu trên là $s\approx 1{,}62$ (kết quả làm tròn đến hàng phần trăm)}
+	\loigiai{
+		Cỡ mẫu $n=13+45+126+125+110+40+121=580$.
+		\begin{itemchoice}
+			\itemch Đúng. Cỡ áo $38$ có tần số lớn nhất ($126$).
+			\itemch Sai. $\overline{X}=\dfrac{13\cdot 36+45\cdot 37+126\cdot 38+125\cdot 39+110\cdot 40+40\cdot 41+121\cdot 42}{580}=\dfrac{22918}{580}\approx 39{,}5$ và $R=42-36=6$.
+			\itemch Sai. $Q_1$ là trung bình cộng của số liệu thứ $145$ và $146$ nên $Q_1=38$; $Q_3$ là trung bình cộng của số liệu thứ $435$ và $436$ nên $Q_3=41$. Vậy $\Delta_Q=41-38=3$.
+			\itemch Sai. $s^2=\dfrac{13\cdot 36^2+45\cdot 37^2+\ldots+121\cdot 42^2}{580}-\overline{X}^2=\dfrac{907206}{580}-\left(\dfrac{22918}{580}\right)^2\approx 2{,}81$ nên $s\approx 1{,}68$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+\setcounter{bt}{0}
+
+%%----------Câu 1----------%%
+\begin{bt}
+	Cho hai tập hợp $A=[-4;3)$ và $B=(-1;+\infty)$. Tập hợp $A\cap B$ có dạng $(a;b)$. Tính giá trị của $a-b$.
+	\shortans{-4}
+	\loigiai{
+		Ta có $A\cap B=[-4;3)\cap(-1;+\infty)=(-1;3)$.
+		
+		Suy ra $a=-1$, $b=3$ nên $a-b=-1-3=-4$.
+	}
+\end{bt}
+
+%%----------Câu 2----------%%
+\begin{bt}
+	Một công ty du lịch cần thuê xe để chở $60$ người và $24$ tấn hành lí. Nơi cho thuê xe chỉ có hai loại xe: xe loại A và xe loại B. Trong đó xe loại A có $8$ chiếc, xe loại B có $7$ chiếc. Một chiếc xe loại A cho thuê với giá $6$ triệu và một chiếc xe loại B cho thuê với giá $4$ triệu. Biết rằng mỗi xe loại A chỉ chở tối đa $10$ người và $2$ tấn hành lí; mỗi xe loại B chỉ chở tối đa $5$ người và $4$ tấn hành lí. Tính số tiền (đơn vị triệu đồng) ít nhất công ty cần bỏ ra để thuê xe thực hiện chuyến đi.
+	\shortans{40}
+	\loigiai{
+		Gọi $x$, $y$ lần lượt là số xe loại A, loại B cần thuê ($x,y\in\mathbb{N}$, $x\le 8$, $y\le 7$).
+		
+		Điều kiện chở đủ người và hành lí:
+		\[
+		\heva{&10x+5y\ge 60\\&2x+4y\ge 24}\Leftrightarrow\heva{&2x+y\ge 12\\&x+2y\ge 12.}
+		\]
+		Số tiền thuê xe là $F=6x+4y$ (triệu đồng).
+		
+		Miền nghiệm là đa giác có các đỉnh $(4;4)$, $(8;2)$, $(8;7)$, $\left(\dfrac{5}{2};7\right)$.
+		
+		Giá trị của $F$ tại các đỉnh lần lượt là $40$; $56$; $76$; $43$.
+		
+		Vậy số tiền ít nhất là $40$ triệu đồng khi thuê $4$ xe loại A và $4$ xe loại B.
+	}
+\end{bt}
+
+%%----------Câu 3----------%%
+\begin{bt}
+	Cho hình bình hành $ABCD$ có tâm $O$. Có bao nhiêu vectơ khác vectơ $\vec{0}$, có điểm đầu và điểm cuối là các điểm trong $5$ điểm $A$, $B$, $C$, $D$, $O$ cùng phương với vectơ $\overrightarrow{OC}$?
+	\shortans{6}
+	\loigiai{
+		Vectơ cùng phương với $\overrightarrow{OC}$ có giá song song hoặc trùng với đường thẳng $AC$.
+		
+		Trong $5$ điểm đã cho, chỉ có $A$, $O$, $C$ nằm trên $AC$; không có cặp điểm nào khác tạo thành đường thẳng song song với $AC$.
+		
+		Các vectơ thỏa mãn là $\overrightarrow{AO}$, $\overrightarrow{OA}$, $\overrightarrow{OC}$, $\overrightarrow{CO}$, $\overrightarrow{AC}$, $\overrightarrow{CA}$.
+		
+		Vậy có $6$ vectơ (kể cả chính $\overrightarrow{OC}$).
+	}
+\end{bt}
+
+%%----------Câu 4----------%%
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai vectơ $\vec{u}=(-2;6)$ và $\vec{v}=(4;-2)$. Tính góc giữa hai vectơ $\vec{u}$ và $\vec{v}$ (theo đơn vị độ).
+	\shortans{135}
+	\loigiai{
+		Ta có
+		\[
+		\cos\left(\vec{u},\vec{v}\right)=\dfrac{(-2)\cdot 4+6\cdot(-2)}{\sqrt{(-2)^2+6^2}\cdot\sqrt{4^2+(-2)^2}}=\dfrac{-20}{\sqrt{40}\cdot\sqrt{20}}=-\dfrac{\sqrt{2}}{2}.
+		\]
+		Vậy $\left(\vec{u},\vec{v}\right)=135^\circ$.
+	}
+\end{bt}
+
+%%----------Câu 5----------%%
+\begin{bt}
+	Sự chuyển động của một ô tô được thể hiện trên một mặt phẳng tọa độ như sau: Ô tô di chuyển từ bãi đỗ xe ở điểm $O(0;0)$, chuyển động thẳng đều với vectơ vận tốc $\vec{v}=(20;35)$ (đơn vị $\mathrm{km/h}$). Sau khi di chuyển $2$ giờ, chiếc xe gặp phải sự cố tại vị trí $A(x_0;y_0)$. Tính giá trị biểu thức $P=2x_0-y_0$.
+	\shortans{10}
+	\loigiai{
+		Sau $2$ giờ, $\overrightarrow{OA}=2\vec{v}=(40;70)$ nên $A(40;70)$.
+		
+		Vậy $P=2\cdot 40-70=10$.
+	}
+\end{bt}
+
+%%----------Câu 6----------%%
+\begin{bt}
+	Độ cao của một ngọn cây là $h=347{,}53\ \mathrm{m}\pm 0{,}2\ \mathrm{m}$. Hãy viết số quy tròn của số gần đúng $347{,}53$.
+	\shortans{348}
+	\loigiai{
+		Độ chính xác $d=0{,}2$ có chữ số khác $0$ đầu tiên ở hàng phần mười nên ta quy tròn đến hàng đơn vị.
+		
+		Chữ số hàng phần mười của $347{,}53$ là $5$ nên làm tròn lên, được $348$.
+	}
+\end{bt}
