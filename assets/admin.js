@@ -669,6 +669,36 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     const d = await r.json(); if (!r.ok) throw Error(d.error?.message || r.status);
     return d.candidates?.[0]?.content?.parts || [];
   }
+  // tạo ảnh / clip bằng Interactions API của Gemini (tính phí theo tài khoản Google của khoá) → {mime, b64}
+  const b64Of = blob => new Promise((r, j) => { const f = new FileReader(); f.onload = () => r(String(f.result).split(",")[1]); f.onerror = j; f.readAsDataURL(blob); });
+  async function interact(body, kind) {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": gemKey() }, body: JSON.stringify(body) });
+    const d = await r.json(); if (!r.ok) throw Object.assign(Error(d.error?.message || String(r.status)), { status: r.status });
+    const it = (d.steps || []).filter(s => s.type === "model_output").flatMap(s => s.content || []).find(c => c.type === kind && c.data) || (d["output_" + kind]?.data ? d["output_" + kind] : null);
+    if (!it) throw Error(d.status && d.status !== "completed" ? "Google dừng tạo (" + d.status + ")." : "Google không trả về " + (kind === "video" ? "clip" : "ảnh") + ", có thể do bộ lọc nội dung.");
+    return { mime: it.mime_type || (kind === "video" ? "video/mp4" : "image/png"), b64: it.data };
+  }
+  const payErr = e => { const m = String(e.message || e);
+    if (/limit: 0|free_tier|free tier|billing|FAILED_PRECONDITION|paid/i.test(m)) return Error("Khoá Gemini này chưa bật thanh toán nên Google không cho tạo ảnh/clip. Bật thanh toán ở aistudio.google.com, hoặc chọn “Sơ đồ”.");
+    if (/quota|exceeded|rate|RESOURCE_EXHAUSTED/i.test(m) || e.status === 429) return Error("Khoá Gemini đã hết hạn mức tạo ảnh/clip hoặc chưa bật thanh toán. Thử lại sau hoặc chọn “Sơ đồ”.");
+    return Error("Google báo lỗi: " + m.slice(0, 180)); };
+  async function aiPhoto(prompt, ar) {
+    let last;
+    for (const model of ["gemini-nano-banana-2.1", "gemini-3.1-flash-lite-image"]) {
+      try { return await interact({ model, input: prompt, response_format: { type: "image", aspect_ratio: ar } }, "image"); }
+      catch (e) { last = e; if (e.status !== 404 && !/not found|not supported/i.test(e.message)) break; }
+    }
+    // chỉ thử cách gọi cũ khi model không có hoặc trình duyệt không gọi được địa chỉ mới (không gọi lại khi đã có thể bị tính phí)
+    if (last.status === 404 || last instanceof TypeError) {
+      try { const ps = await gemini("gemini-3.1-flash-image", { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: ar } } });
+        const d = ps.map(p => p.inlineData || p.inline_data).find(Boolean); if (d) return { mime: d.mimeType || d.mime_type || "image/png", b64: d.data }; last = Error("Google không trả về ảnh."); } catch (e) { last = e; }
+    }
+    throw payErr(last);
+  }
+  async function aiClip(prompt, blob) {
+    try { return await interact({ model: "gemini-omni-1.1-flash", input: [{ type: "image", mime_type: blob.type, data: await b64Of(blob) }, { type: "text", text: prompt }], generation_config: { video_config: { task: "image_to_video" } }, response_format: { type: "video", aspect_ratio: "16:9", resolution: "720p" } }, "video"); }
+    catch (e) { throw payErr(e); }
+  }
   function cleanSvg(t) {
     const m = /<svg[\s\S]*<\/svg>/i.exec(t); if (!m) throw Error("AI không trả về hình SVG. Bấm tạo lại.");
     const doc = new DOMParser().parseFromString(m[0], "image/svg+xml");
@@ -805,5 +835,5 @@ Quy tắc:
     const d = a.inlineData || a.inline_data; const rate = +((/rate=(\d+)/.exec(d.mimeType || d.mime_type || "") || [])[1] || 24000);
     return { b64: d.data, rate };
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiTikz, aiQuestion, aiRaw, saveMany, aiChat, setGeminiKey, hasAI: () => !!get(K.gm) };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiRaw, saveMany, aiChat, setGeminiKey, hasAI: () => !!get(K.gm) };
 })();
