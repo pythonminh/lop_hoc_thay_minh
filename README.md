@@ -6,14 +6,32 @@ Bài tập Toán, Vật lí lớp 10–12 theo chương, đề ôn thi giữa k�
 
 ## Cấu trúc
 
-| Thư mục / tệp | Nội dung |
-|---|---|
-| `ngan-hang/<Môn>/<Lớp>/<Chương>/<Bài>/` | `de.tex` (bài tập), `lt.tex` (lý thuyết), `pp.tex` (phương pháp), `dang-*.tex` (theo dạng), ảnh trong `images/` |
-| `ngan-hang/<Môn>/<Lớp>/<GK1\|HK1\|GK2\|HK2>/[tên]/de.tex` | Đề ôn thi theo kì |
-| `manifest.json` | Danh mục tệp, số câu (tạo bằng `tools/build.py`) |
-| `fig/` | Hình TikZ dựng sẵn (`<mã>.svg`/`.png`) |
-| `assets/` | Mã nguồn trang: `latex.js` (đọc LaTeX), `app.js` (giao diện), `admin.js` (giáo viên) |
-| `vendor/mathjax/` | MathJax 3 (Apache 2.0) |
+```
+/
+├─ index.html            Trang duy nhất (định tuyến bằng #/…)
+├─ sw.js                 Service worker: tải nhanh, dùng được khi mất mạng
+├─ app.webmanifest       Cài thành app (PWA)
+├─ manifest.json         Danh mục tệp + số câu (TẠO TỰ ĐỘNG bằng tools/build.py, không sửa tay)
+├─ ngan-hang/            NỘI DUNG: ngân hàng đề LaTeX (xem bên dưới)
+├─ fig/                  Hình TikZ dựng sẵn (<mã>.svg / .png) — tự sinh
+├─ assets/               Mã nguồn giao diện
+│   ├─ app.js            Giao diện chính, luyện đề, nháp, ghi hình, sổ ghi chú
+│   ├─ latex.js          Đọc LaTeX → HTML
+│   ├─ export.js         Xuất đề ra PDF / Word
+│   ├─ video.js, askai.js, sim.js, tools.js, admin.js   Các mô-đun nạp khi cần
+│   └─ app.css, fonts/, icon-*.png
+├─ vendor/               Thư viện bên thứ ba (MathJax, qrcode, html-to-image, mathml2omml)
+├─ data/                 chuong-trinh.json (khung SGK), tuan.json (lịch tuần), admin.json
+├─ tools/                build.py (dựng manifest + hình), weeks.py, ai-worker.js, android/ (đóng gói app Android)
+└─ .github/workflows/    Dựng app Android
+```
+
+`ngan-hang/<Môn>/<Lớp>/<Chương>/<Bài>/`: `de.tex` (bài tập), `lt.tex` (lý thuyết), `pp.tex` (phương pháp), `dang-*.tex` (theo dạng), ảnh trong `images/`.
+`ngan-hang/<Môn>/<Lớp>/<GK1|HK1|GK2|HK2|THPT>/<tên đề>/de.tex`: đề ôn thi theo kì.
+
+> **Đừng đổi tên hoặc di chuyển tệp trong `ngan-hang/`**: mã tệp (`#/f/<mã>`) được tính từ đường dẫn, nên đổi tên sẽ làm hỏng mọi link đã gửi cho học sinh, đề đã giao và bản nháp đã lưu.
+
+**Mỗi lần sửa `assets/app.js` hoặc `app.css`:** tăng số `?v=` tương ứng trong `index.html` để trình duyệt tải bản mới.
 
 ## Thêm hoặc sửa đề
 
