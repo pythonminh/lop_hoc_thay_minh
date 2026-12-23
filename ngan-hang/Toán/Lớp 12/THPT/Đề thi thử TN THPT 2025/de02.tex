@@ -72,7 +72,44 @@
 	{$\overrightarrow{BD'}$}
 	{\True $\overrightarrow{B'D}$}
 	\loigiai{
-	\begin{center}\includegraphics[width=6cm]{images/toan-thpt-de02-image52.png}\end{center}\\
+	\begin{center}
+	\begin{tikzpicture}[scale=1, thick, font=\small]
+		% Định nghĩa tọa độ các đỉnh của hình hộp ABCD.A'B'C'D'
+		\coordinate (A) at (0,0);
+		\coordinate (B) at (-1.5,-2);
+		\coordinate (D) at (4,0);
+		\coordinate (C) at ($(B)+(D)-(A)$);
+		
+		\coordinate (A') at (-0.5,2.5);
+		\coordinate (B') at ($(B)+(A')-(A)$);
+		\coordinate (D') at ($(D)+(A')-(A)$);
+		\coordinate (C') at ($(C)+(A')-(A)$);
+		
+		% Vẽ các cạnh khuất (nét đứt)
+		\draw[dashed] (A) -- (B);
+		\draw[dashed] (A) -- (D);
+		\draw[dashed] (A) -- (A');
+		
+		% Vẽ các cạnh nhìn thấy (nét liền)
+		\draw (B) -- (C) -- (D) -- (D') -- (C') -- (B') -- (A') -- (D');
+		\draw (C) -- (C');
+		\draw (B) -- (B');
+		\draw (A') -- (B');
+		
+		% Vẽ các điểm đỉnh và gán nhãn
+		\foreach \p/\pos in {A/left, B/below left, C/below right, D/right, A'/left, B'/left, C'/right, D'/above right}
+			\fill (\p) circle (1.5pt);
+		
+		\node[left] at (A) {$A$};
+		\node[below left] at (B) {$B$};
+		\node[below right] at (C) {$C$};
+		\node[right] at (D) {$D$};
+		\node[left] at (A') {$A'$};
+		\node[left] at (B') {$B'$};
+		\node[right] at (C') {$C'$};
+		\node[above right] at (D') {$D'$};
+	\end{tikzpicture}
+	\end{center}\\
 	Theo quy tắc hình hộp ta có $\overrightarrow{v}=\overrightarrow{B'A'}+\overrightarrow{B'C'}+\overrightarrow{B'B}=\overrightarrow{B'D}$.
 	}
 \end{ex}
