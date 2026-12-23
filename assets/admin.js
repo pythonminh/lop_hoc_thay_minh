@@ -834,10 +834,10 @@ Quy tắc:
     const unwav = b64 => { const s = atob(b64); if (s.slice(0, 4) !== "RIFF") return { b64, rate: 0 }; const u4 = i => s.charCodeAt(i) | s.charCodeAt(i + 1) << 8 | s.charCodeAt(i + 2) << 16 | s.charCodeAt(i + 3) << 24; let i = 12, rate = 24000;
       while (i + 8 <= s.length) { const id = s.slice(i, i + 4), n = u4(i + 4); if (id === "fmt ") rate = u4(i + 12); if (id === "data") return { b64: btoa(n > 0 ? s.slice(i + 8, i + 8 + n) : s.slice(i + 8)), rate }; i += 8 + n + (n & 1); } throw Error("Tệp âm thanh lỗi."); };
     let last;
-    const style = slow ? "warm, calm, slow and clear, like teaching a class" : "warm, clear, natural pace, like teaching a class";
+    const style = slow ? "warm, calm, very slow and clear, unhurried, like explaining step by step to students" : "warm, clear, natural pace, like teaching a class";
     for (const [model, st] of [["gemini-3.8-flash-tts", style], ["gemini-3.8-flash-tts", ""], ["gemini-3.8-flash-lite-tts", ""]]) {
       if (last && !st && model === "gemini-3.8-flash-tts" && last.status !== 400) continue; // chỉ thử lại khi Google không nhận phần style
-      try { const a = await interact({ model, input: [{ type: "user_input", content: [{ type: "text", text, ...(st ? { annotations: [{ type: "speech_metadata", style: st }] } : {}) }] }], response_format: { type: "audio" }, generation_config: { speech_config: [{ voice }] } }, "audio");
+      try { const a = await interact({ model, input: [{ type: "user_input", content: [{ type: "text", text: text.replace(/\n+/g, " <short pause>\n"), ...(st ? { annotations: [{ type: "speech_metadata", style: st }] } : {}) }] }], response_format: { type: "audio" }, generation_config: { speech_config: [{ voice }] } }, "audio");
         const w = unwav(a.b64); return { b64: w.b64, rate: w.rate || +((/rate=(\d+)/.exec(a.mime) || [])[1] || 24000) }; } catch (e) { last = e; }
     }
     for (const model of ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]) {

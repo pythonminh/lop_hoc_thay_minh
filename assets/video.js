@@ -133,6 +133,9 @@ Trả về DUY NHẤT một JSON phẳng {"mau":"...", ...các thông số}. Đ�
     let j; try { j = JSON.parse(out.replace(/^```(?:json)?\s*|```\s*$/g, "")); } catch { throw Error("AI trả lời không đúng định dạng, thử lại."); }
     if (j && j.mophong) j = j.mophong; if (!j || !j.mau || !window.LHMSim.FIELDS[j.mau]) throw Error("AI không tìm được mẫu hợp với gợi ý này. Hãy tự chọn mẫu trong danh sách."); return simLines(j);
   }
+  // các con số ở lời giải gốc phải có mặt trong lời giải AI viết; trả về những số bị thiếu
+  const numsOf = t => new Set((String(t).replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, "").replace(/\{,\}/g, ",").replace(/\\[,;: ]/g, "").match(/\d+(?:[.,]\d+)?/g) || []).map(x => x.replace(",", ".")).filter(x => x.length > 1).map(x => String(+x)));
+  function missing(text) { const src = String(A.q.solution || ""); if (src.replace(/\s/g, "").length < 12) return "Câu này chưa có lời giải gốc, lời giải do AI tự viết."; const d = parseText(text), have = numsOf([...d.lg, ...d.kl, ...d.dk].join(" ")), miss = [...numsOf(src)].filter(x => !have.has(x)); return miss.length ? "Lời giải AI viết thiếu số so với lời giải gốc: " + miss.slice(0, 6).map(x => x.replace(".", ",")).join("; ") + "." : ""; }
   async function aiText(full = true) {
     const q = A.q, L = q.type === "TN" ? "ABCD" : "abcd";
     const out = await window.LHMAdmin.aiRaw([{ text: `Bạn là giáo viên ${topicOf(A.info || {})} Việt Nam, soạn chữ cho một tấm infographic giải câu hỏi dưới đây.
@@ -140,14 +143,17 @@ Câu hỏi (LaTeX):
 ${A.src || q.stem}
 Thứ tự phương án đang hiển thị: ${(q.options || []).map((o, k) => L[k] + ") " + clean1(o.text) + (o.ok ? " [ĐÚNG]" : "")).join("; ") || "không có"}
 Trả về DUY NHẤT JSON:
-{"kiemtra":"ok hoặc mô tả sai sót trong đề/đáp án/lời giải","tieude":"tên bài học hoặc chủ đề, tối đa 40 kí tự","tinhhuong":"tên tình huống của câu, tối đa 45 kí tự","phantich":["đúng 2 ý, mỗi ý tối đa 80 kí tự"],"dukien":["2-4 dòng, mỗi dòng một đại lượng đã cho"],"loigiai":[{"y":"tên bước ngắn","ct":"${full ? "nội dung đầy đủ của bước: lập luận bằng lời kèm công thức trong $...$, tối đa 200 kí tự" : "phép tính của bước, một dòng, trong $...$"}"}],"ketluan":"đáp số có đơn vị; trắc nghiệm ghi cả chữ cái phương án","nhan":["0-5 nhãn rất ngắn đặt lên ảnh minh hoạ, chữ thường không LaTeX, chỉ số liệu có trong đề, ví dụ F = 10 N, α = 30°, d = ?; mỗi nhãn phải có số hoặc dấu ?; không có thì để []"],"mophong":{"mau":"tên 1 mẫu trong DANH SÁCH MẪU hợp với câu, không có mẫu hợp thì để trống","...":"các thông số của mẫu đó, chỉ lấy số có trong đề hoặc lời giải, đổi đúng đơn vị ghi ở mẫu"},"canh":"tả 1 cảnh THẬT cụ thể minh hoạ đề để tạo ảnh chụp: vật gì, chất liệu gì (suy ra từ số liệu nếu được), ở đâu tại Việt Nam, đang diễn ra gì, bố trí và góc nghiêng đúng đề; 2-3 câu, không kí hiệu, không công thức, không nêu đáp số","dong":"tả vật/người trong cảnh đó chuyển động thế nào trong 6 giây, đúng chiều và đúng vật lí; 1-2 câu","doc":{"de":"đọc trọn đề và phương án","phantich":"","dukien":"","buoc":["mỗi bước giải một đoạn"],"ketluan":""}}
-Quy tắc: công thức LaTeX đặt trong $...$; số thập phân viết {,}; đơn vị trong \\\\mathrm{}. ${full ? `LỜI GIẢI PHẢI ĐỦ Ý để học sinh yếu đọc hiểu, không tóm tắt cụt lủn:
+{"kiemtra":"ok hoặc mô tả sai sót trong đề/đáp án/lời giải","tieude":"tên bài học hoặc chủ đề, tối đa 40 kí tự","tinhhuong":"tên tình huống của câu, tối đa 45 kí tự","phantich":["đúng 2 ý, mỗi ý tối đa 80 kí tự"],"dukien":["2-4 dòng, mỗi dòng một đại lượng đã cho"],"loigiai":[{"y":"tên bước ngắn","ct":"${full ? "nội dung đầy đủ của bước: lập luận bằng lời kèm công thức trong $...$, tối đa 260 kí tự" : "phép tính của bước, một dòng, trong $...$"}"}],"ketluan":"đáp số có đơn vị; trắc nghiệm ghi cả chữ cái phương án","nhan":["0-5 nhãn rất ngắn đặt lên ảnh minh hoạ, chữ thường không LaTeX, chỉ số liệu có trong đề, ví dụ F = 10 N, α = 30°, d = ?; mỗi nhãn phải có số hoặc dấu ?; không có thì để []"],"mophong":{"mau":"BẮT BUỘC có: tên 1 mẫu trong DANH SÁCH MẪU đúng với hiện tượng của câu; không mẫu nào đúng thì dùng tudo","...":"các thông số của mẫu đó, lấy số có trong đề hoặc lời giải, đổi đúng đơn vị ghi ở mẫu; câu lí thuyết không có số thì chọn số điển hình và thêm minhhoa: 1"},"canh":"tả 1 cảnh THẬT cụ thể minh hoạ đề để tạo ảnh chụp: vật gì, chất liệu gì (suy ra từ số liệu nếu được), ở đâu tại Việt Nam, đang diễn ra gì, bố trí và góc nghiêng đúng đề; 2-3 câu, không kí hiệu, không công thức, không nêu đáp số","dong":"tả vật/người trong cảnh đó chuyển động thế nào trong 6 giây, đúng chiều và đúng vật lí; 1-2 câu","doc":{"de":"đọc trọn đề và phương án","phantich":"","dukien":"","buoc":["mỗi bước giải một đoạn"],"ketluan":""}}
+Quy tắc: công thức LaTeX đặt trong $...$; số thập phân viết {,}; đơn vị trong \\\\mathrm{}. ${full ? `LỜI GIẢI GỐC trong \\\\loigiai là CHUẨN, phải BÁM SÁT:
+- Giữ nguyên cách giải, trình tự, kí hiệu, mọi công thức và mọi số liệu của lời giải gốc; mỗi ý, mỗi phép tính gốc phải có mặt trong các bước. KHÔNG đổi sang cách giải khác, không lược phép tính.
+- Chỉ được THÊM: vì sao dùng công thức, đổi đơn vị, bước trung gian bị bỏ qua. Nếu lời giải gốc sai thì vẫn trình bày theo gốc và ghi rõ chỗ sai ở "kiemtra".
+- Không có lời giải gốc thì tự giải, kết quả phải khớp đáp án.
+TRÌNH BÀY ĐỦ Ý để học sinh yếu đọc hiểu, không tóm tắt cụt lủn:
 - Câu tính toán: 3-5 bước gồm đại lượng đã cho và đổi đơn vị; công thức cần dùng và vì sao dùng; biến đổi ra đại lượng cần tìm; thay số có đơn vị; kết quả và chọn đáp án.
 - Trắc nghiệm lí thuyết: bước 1 nêu kiến thức cần nhớ; sau đó mỗi phương án một bước, "y" là "A) Đúng" hoặc "A) Sai" theo đúng thứ tự phương án đang hiển thị, "ct" giải thích rõ VÌ SAO đúng hoặc sai ở chỗ nào.
-- Câu đúng/sai: 4 bước, "y" là "a) Đúng" hoặc "a) Sai", "ct" nêu căn cứ và phép tính.
-Bám lời giải gốc, bổ sung chỗ còn thiếu.` : `2-4 bước giải. Câu đúng/sai: 4 bước, "y" là "a) Đúng" hoặc "a) Sai", "ct" là lí do ngắn.`} Không thêm dữ kiện, tính lại kết quả, không dùng kí tự | ngoài công thức. Mọi công thức kể cả ở "ketluan" phải nằm trong $...$.
+- Câu đúng/sai: 4 bước, "y" là "a) Đúng" hoặc "a) Sai", "ct" nêu căn cứ và phép tính.` : `2-4 bước giải. Câu đúng/sai: 4 bước, "y" là "a) Đúng" hoặc "a) Sai", "ct" là lí do ngắn.`} Không thêm dữ kiện, tính lại kết quả, không dùng kí tự | ngoài công thức. Mọi công thức kể cả ở "ketluan" phải nằm trong $...$.
 DANH SÁCH MẪU MÔ PHỎNG: ${window.LHMSim ? window.LHMSim.GUIDE : ""}
-"doc" là lời đọc thành tiếng, CỰC GỌN, cả bài không quá ${full ? 130 : 80} từ: "de" một câu nêu điều đã cho và điều cần tìm, tối đa 25 từ, KHÔNG đọc các phương án (riêng câu đúng/sai: chỉ nói tình huống chung); "phantich" để trống; "dukien" để trống, trừ khi phải đổi đơn vị thì một câu ngắn; "buoc" có ĐÚNG số phần tử như "loigiai", mỗi phần tử một câu tối đa ${full ? 28 : 18} từ; "ketluan" một câu nêu đáp án. Không chào hỏi, không "các em chú ý", không nhắc lại đề, không nói câu thừa. TUYỆT ĐỐI không LaTeX, không kí hiệu; công thức, số và đơn vị viết bằng chữ như người đọc (ví dụ "ba phần hai ca tê", "mét trên giây"). Không nói đáp án trước "ketluan".` }]);
+"doc" là lời thầy giảng để đọc thành tiếng. ${full ? `Giảng CHẬM, CHÍNH XÁC, ĐỦ Ý, bám đúng nội dung từng bước ở "loigiai": "de" 1-2 câu nêu điều đã cho và điều cần tìm, không đọc các phương án; "phantich" 1 câu nêu hướng giải; "dukien" 1 câu nếu có số liệu hoặc phải đổi đơn vị, không thì để trống; "buoc" có ĐÚNG số phần tử như "loigiai", mỗi phần tử 2-3 câu ngắn (25-45 từ): làm gì, vì sao, công thức và phép tính đọc bằng lời, ra kết quả gì; "ketluan" 1 câu nêu đáp án. Mỗi câu một ý.` : `CỰC GỌN, cả bài không quá 80 từ: "de" một câu tối đa 25 từ, không đọc các phương án; "phantich", "dukien" để trống; "buoc" có ĐÚNG số phần tử như "loigiai", mỗi phần tử một câu tối đa 18 từ; "ketluan" một câu nêu đáp án.`} Không chào hỏi, không nói câu đệm thừa, không nhắc tới giọng đọc. TUYỆT ĐỐI không LaTeX, không kí hiệu; công thức, số và đơn vị viết bằng chữ như người đọc (ví dụ "ba phần hai ca tê", "mét trên giây"). Không nói đáp án trước "ketluan".` }]);
     let j; try { j = JSON.parse(out.replace(/^```(?:json)?\s*|```\s*$/g, "")); } catch { throw Error("AI trả nội dung không đúng định dạng, bấm soạn lại."); }
     // AI đôi khi quên nhân đôi dấu \\ trong JSON: \\frac, \\text, \\vec… biến thành kí tự điều khiển → khôi phục
     const uc = x => String(x).replace(/\f/g, "\\f").replace(/\t(?=[a-z])/g, "\\t").replace(/[\b]/g, "\\b").replace(/\v/g, "\\v").replace(/\r(?=[a-z])/g, "\\r").replace(/\n(?=eq\b|abla\b|u\b)/g, "\\n");
@@ -192,9 +198,9 @@ ${scene.dong ? "CHUYỂN ĐỘNG: " + scene.dong : "ĐỀ: " + stemPlain()}`;
   }
   // nhìn ảnh: tìm chỗ đặt nhãn và soát ảnh có khớp đề không (toạ độ 0–1 theo ảnh gốc)
   async function aiPlace(im, names) {
-    const c = document.createElement("canvas"), k = Math.min(1, 768 / Math.max(im.naturalWidth, im.naturalHeight)); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+    const c = document.createElement("canvas"), iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, k = Math.min(1, 768 / Math.max(iw, ih)); c.width = Math.round(iw * k); c.height = Math.round(ih * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
     const out = await window.LHMAdmin.aiRaw([{ inline_data: { mime_type: "image/jpeg", data: c.toDataURL("image/jpeg", .85).split(",")[1] } }, { text: `Ảnh minh hoạ cho đề: ${stemPlain()}
-1) Ảnh có khớp tình huống của đề và đúng vật lí không, có dính chữ hoặc chi tiết biến dạng không?
+1) Ảnh (hoặc mô phỏng, là một khung hình đang chuyển động) có khớp tình huống của đề và đúng vật lí không, có dính chữ hoặc chi tiết biến dạng không?
 2) Chọn chỗ đặt tâm cho từng nhãn sau, sát vật mà nhãn nói tới, không che mặt người, không chồng nhau: ${JSON.stringify(names)}
 Trả về DUY NHẤT JSON: {"loi":"để trống nếu ảnh dùng được, nếu không thì ghi ngắn gọn chỗ sai","nhan":[{"t":"nguyên văn nhãn","x":0.5,"y":0.5}]} với x, y từ 0 đến 1, gốc ở góc trên bên trái.` }]);
     return JSON.parse(out.replace(/^```(?:json)?\s*|```\s*$/g, ""));
@@ -253,7 +259,7 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
         const size = v => low.forEach(e => { e.style.fontSize = v + "px"; }), base = Math.max(f, 15), bad = () => inn.scrollHeight > inn.clientHeight + 1, only = (a, b, k) => { hide(gr, a >= b); sts.forEach((e, i) => hide(e, i < a || i >= b)); if (kl) hide(kl, !k); }; size(base);
         if (r2) { hide(r2, false); let v = base; while (bad() && v > 11.5) size(v -= .5); shows.push({ r2: true, v }); hide(r2, true); }
         for (let i = 0; i < sts.length;) { let v = base, j = i + 1; size(v); only(i, j, false); while (bad() && v > 11.5) size(v -= .5); if (bad()) tooLong = true; while (j < sts.length) { only(i, j + 1, false); if (bad()) break; j++; } shows.push({ a: i, b: j, v }); i = j; }
-        if (kl) { const e = shows[shows.length - 1]; let v = e.v; size(v); only(e.a, e.b, true); while (bad() && v > 13) size(v -= .5); if (!bad()) { e.k = true; e.v = v; } else shows.push({ a: 0, b: 0, k: true, v: base }); }
+        if (kl) { const e = shows[shows.length - 1]; let v = e.v; size(v); only(e.a, e.b, true); while (bad() && v > 13) size(v -= .5); if (!bad()) { e.k = true; e.v = v; } else { v = base; size(v); only(sts.length - 1, sts.length, true); while (bad() && v > 12) size(v -= .5); shows.push(bad() ? { a: 0, b: 0, k: true, v: base } : { a: sts.length - 1, b: sts.length, k: true, v }); } }
         shows.apply = e => { if (r2) hide(r2, !e.r2); size(e.v); only(e.a || 0, e.r2 ? 0 : e.b, e.k); };
       }
       if (!many && over() && simw) { r2?.remove(); fit(13); }
@@ -312,11 +318,20 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
   const LDK = { "đề": "de", "phân tích": "pt", "dữ kiện": "dk", "kết luận": "kl" };
   function speech(ld) { return ld.map(x => { const m = /^\s*(Đề|Phân tích|Dữ kiện|Kết luận|Bước\s*(\d+))\s*:\s*(.+)$/i.exec(x); return m ? { k: m[2] ? "lg" + (m[2] - 1) : LDK[m[1].toLowerCase()], t: m[3].trim() } : { k: "", t: x }; }).filter(x => x.t); }
   function pcm(b64) { const s = atob(b64), n = s.length >> 1, f = new Float32Array(n); for (let i = 0; i < n; i++) { const v = s.charCodeAt(2 * i) | s.charCodeAt(2 * i + 1) << 8; f[i] = (v > 32767 ? v - 65536 : v) / 32768; } return f; }
+  // canh từng đoạn lời theo chỗ ngắt thật trong giọng đọc, rồi chèn khoảng nghỉ để kịp đọc chữ trên màn hình
+  function align(f, rate, seg, need) {
+    const w = Math.round(rate * .02), n = Math.floor(f.length / w), e = new Float32Array(n); let mx = 0; for (let i = 0; i < n; i++) { let s = 0; for (let j = i * w; j < (i + 1) * w; j += 4) s = Math.max(s, Math.abs(f[j])); e[i] = s; mx = Math.max(mx, s); }
+    const sil = []; for (let i = 0; i < n;) { if (e[i] > mx * .03) { i++; continue; } let j = i; while (j < n && e[j] <= mx * .03) j++; if (j - i >= 12 && i > 0 && j < n) sil.push({ m: (i + j) / 2 * w, len: (j - i) * w / rate }); i = j; }
+    const L = seg.reduce((a, x) => a + x.t.length + 12, 0), cut = []; let acc = 0, prev = 0;
+    for (let i = 0; i < seg.length - 1; i++) { acc += seg[i].t.length + 12; const p = f.length * acc / L, tol = Math.max(1.5, Math.min(5, f.length / rate * .06)) * rate; const c = sil.filter(z => Math.abs(z.m - p) < tol && z.m > prev + rate * .6).sort((a, b) => (b.len - Math.abs(b.m - p) / rate * .12) - (a.len - Math.abs(a.m - p) / rate * .12))[0]; const m = Math.round(c ? c.m : Math.max(p, prev + rate * .6)); cut.push({ m, ok: !!c }); prev = m; }
+    const parts = [], seg2 = []; let at = 0, from = 0; seg.forEach((x, i) => { const to = i < cut.length ? cut[i].m : f.length, d = (to - from) / rate, gap = i < cut.length && !cut[i].ok ? 0 : Math.max(.6, Math.min(5, (need[x.k] || 0) - d)); parts.push(f.subarray(from, to), new Float32Array(Math.round(gap * rate))); seg2.push({ k: x.k, a: at + .5, b: at + d + gap + .5 }); at += d + gap; from = to; });
+    const out = new Float32Array(parts.reduce((a, x) => a + x.length, 0)); let o = 0; for (const x of parts) { out.set(x, o); o += x.length; } return { f: out, times: seg2 };
+  }
   async function record(B, media, onT, voice) {
     const c = document.createElement("canvas"); c.width = SW * PR; c.height = SH * PR; const g = c.getContext("2d", { alpha: false });
     const v = media && media.video ? media.el : null, D = v && isFinite(v.duration) && v.duration > 1 ? v.duration : 0;
     const T = voice ? voice.f.length / voice.rate + 1.8 : D ? D * Math.max(1, Math.ceil(12 / D - .05)) : Math.max(12, B.sc ? allKeys(B).length * 4 : B.hl.length * 2.2);
-    if (voice) { const L = voice.seg.reduce((n, x) => n + x.t.length + 12, 0), V = voice.f.length / voice.rate; let a = .5; B.seg = voice.seg.map(x => { const w = V * (x.t.length + 12) / L, r = { k: x.k, a, b: a + w }; a += w; return r; }); } else B.seg = B.sc ? autoSeg(B, T) : null;
+    if (voice) B.seg = voice.times; else B.seg = B.sc ? autoSeg(B, T) : null;
     paint(g, B, media, 0, T); const st = c.captureStream(30); let ac, ds, src;
     if (voice) { ac = new AudioContext(); await ac.resume().catch(() => {}); if (ac.state !== "running") throw Error("Trình duyệt chặn âm thanh. Bấm Tạo video lần nữa."); ds = ac.createMediaStreamDestination(); const bf = ac.createBuffer(1, voice.f.length, voice.rate); bf.copyToChannel(voice.f, 0); src = ac.createBufferSource(); src.buffer = bf; src.connect(ds); st.addTrack(ds.stream.getAudioTracks()[0]); }
     if (v) { v.loop = true; v.currentTime = 0;
@@ -369,11 +384,13 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
     const draw = async () => { msg("Đang dựng khung chữ…"); B = await buildBase(ta.value, media, $("lg").value === "full"); showPg(); if (dead) return; labs = syncLabels(labs, B.nh); if (media) { media.lab = labs; media.showLab = $("lab").checked; } paint(cv.getContext("2d"), B, media);
       if (B.tooLong) msg("⚠️ Nội dung quá dài so với một trang. Hãy rút gọn lời giải ở phần Sửa chữ rồi bấm Vẽ lại.", true);
       else if (B.loose) msg("⚠️ Có công thức chưa đặt trong $…$: " + B.loose.slice(0, 80), true);
+      else if (warn && !note) msg("⚠️ " + warn + " Soát lại ở phần Sửa chữ.", true);
       else if (note) msg("⚠️ AI báo: " + note, true);
       else if (B.f < 13) msg("⚠️ Chữ hơi nhỏ. Nên rút gọn lời giải ở phần Sửa chữ.", true);
       else msg(B.hasPic ? media && !media.sim && media.showLab && labs.length ? "Kéo các nhãn trên ảnh vào đúng chỗ, rồi tạo video." : "Soát lại chữ, rồi tạo video." : "Khung đã xong. Thêm tranh để đẹp hơn."); };
     let composed = false;
-    const compose = async () => { composed = false; note = ""; msg("AI đang soạn phân tích, dữ kiện, lời giải…"); const r = await aiText($("lg").value === "full"); ta.value = r.text; readScene(); showSim(); composed = true; if (r.note && !/^\s*ok\b/i.test(r.note)) note = r.note; };
+    let warn = "";
+    const compose = async () => { composed = false; note = ""; warn = ""; msg("AI đang soạn phân tích, dữ kiện, lời giải…"); const r = await aiText($("lg").value === "full"); ta.value = r.text; readScene(); showSim(); composed = true; warn = $("lg").value === "full" ? missing(r.text) : ""; if (r.note && !/^\s*ok\b/i.test(r.note)) note = r.note; };
     const drop = () => { if (media && media.url) URL.revokeObjectURL(media.url); media = null; };
     const setFile = async f => { let m; const url = URL.createObjectURL(f);
       if (/^video\//.test(f.type)) { const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = url;
@@ -391,15 +408,16 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
     $("lab").onchange = () => { if (media) { media.showLab = $("lab").checked; if (B) paint(cv.getContext("2d"), B, media); } };
     inp.onchange = () => { const f = inp.files[0]; inp.value = ""; if (f) run(() => setFile(f)); };
     let vcache = null;
+    const stepLen = i => (parseText(ta.value).lg[i] || "").replace(/\\[a-zA-Z]+|[{}$|]/g, "").length;
     const makeVideo = async () => { if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) throw Error("Trình duyệt này chưa ghi được video. Hãy dùng Chrome bản mới."); if (!B) await draw();
       if (B.loose) throw Error("Có công thức chưa đặt trong $…$: " + B.loose.slice(0, 80) + ". Sửa ở phần Sửa chữ rồi bấm Vẽ lại.");
       const vo = $("voice").value; let voice = null;
       if (vo) { const seg = speech(B.ld), txt = seg.map(x => x.t).join("\n"), key = vo + txt;
         if (!seg.length) throw Error("Chưa có lời đọc. Bấm “AI soạn lại”, hoặc chọn Không giọng đọc.");
         if (!window.LHMAdmin?.hasAI()) throw Error("Giọng đọc cần khoá Gemini. Nhập khoá ở ⚙ Cài đặt, hoặc chọn Không giọng đọc.");
-        if (!vcache || vcache.key !== key) { msg("Đang tạo giọng đọc…"); let a; try { a = await window.LHMAdmin.aiTts(txt, vo, false); } catch (e) { throw Error("Chưa tạo được giọng đọc (" + String(e.message).slice(0, 140) + "). Thử lại sau, hoặc chọn Không giọng đọc."); } vcache = { key, f: pcm(a.b64), rate: a.rate, seg }; }
+        if (!vcache || vcache.key !== key) { msg("Đang tạo giọng đọc…"); let a; try { a = await window.LHMAdmin.aiTts(txt, vo, $("lg").value === "full"); } catch (e) { throw Error("Chưa tạo được giọng đọc (" + String(e.message).slice(0, 140) + "). Thử lại sau, hoặc chọn Không giọng đọc."); } const need = {}; for (const x of B.ld ? seg : []) { const m = /^lg(\d+)$/.exec(x.k); if (m) need[x.k] = stepLen(+m[1]) / 15; } vcache = { key, rate: a.rate, seg, ...align(pcm(a.b64), a.rate, seg, need) }; }
         if (dead) return; voice = vcache; }
-      const b = await record(B, media, (t, T) => msg(`Đang ghi ${Math.min(T, t).toFixed(0)}/${T.toFixed(0)} giây. Giữ nguyên trang này, đừng khoá màn hình.`), voice); if (dead) return; if (!b.size) throw Error("Bản ghi trống, thử lại."); msg("✅ Đã tạo xong video. Soát lại trước khi đăng."); A.showResult(b, true, { info: "1080×1920" }); };
+      const b = await record(B, media, (t, T) => msg(`Đang ghi ${Math.min(T, t).toFixed(0)}/${T.toFixed(0)} giây. Giữ nguyên trang này, đừng khoá màn hình.`), voice); if (dead) return; if (!b.size) throw Error("Bản ghi trống, thử lại."); msg("✅ Đã tạo xong video. " + (warn ? "⚠️ " + warn : "Soát lại trước khi đăng."), !!warn); A.showResult(b, true, { info: "1080×1920" }); };
     // mô phỏng: AI chọn mẫu + số liệu (mục [MÔ PHỎNG]), web tính và vẽ
     const drawSim = async () => { const d = parseText(ta.value).sim; if (!d.length || !window.LHMSim) throw Error("Chưa có mẫu mô phỏng hợp với câu này. Hãy chọn Ảnh thật, Sơ đồ, hoặc mở “🧪 Mô phỏng: chọn mẫu, điền số” rồi tự chọn.");
       const sim = window.LHMSim.make(window.LHMSim.parse(d)); drop(); media = { sim, fit: true }; await draw(); if (!dead && !B.tooLong) msg("🧪 " + sim.name + ". Soát số liệu trên mô phỏng, rồi tạo video."); };
@@ -428,8 +446,16 @@ ${d.kl.length ? `<div class="igK" data-hl="kl"><span>✅ Kết luận</span>${R(
       if (!composed) await compose(); if (dead) return;
       if (note) { await draw(); msg("⚠️ AI thấy đề hoặc lời giải có vấn đề: " + note + " Sửa chữ rồi bấm Làm tự động lại.", true); note = ""; return; } // dừng trước khi tốn tiền
       if ($("voice").value && !speech(parseText(ta.value).ld).length) throw Error("Chưa có lời đọc. Bấm “AI soạn lại”, hoặc chọn Không giọng đọc."); // kiểm tra trước khi tốn tiền tạo ảnh
-      const noSim = kind === "sim" && !parseText(ta.value).sim.length; // câu chưa có mẫu mô phỏng: tự chuyển sang sơ đồ
-      if (kind === "sim" && !noSim) { await drawSim(); if (dead || B.tooLong) return; return makeVideo(); }
+      // mô phỏng là bắt buộc: thiếu mẫu hoặc thiếu số thì nhờ AI chọn lại, vẫn không được thì dựng mô hình tự do, cuối cùng mới dùng sơ đồ
+      let noSim = false;
+      if (kind === "sim") {
+        let err = ""; const cur = () => parseText(ta.value).sim, tryMake = () => { try { SM.make(SM.parse(cur())); return true; } catch (e) { err = e.message; return false; } };
+        let okSim = tryMake(); for (const hint of okSim ? [] : [`Lần trước lỗi: ${err}. Chọn lại mẫu ĐÚNG hiện tượng; đề không cho số thì chọn số điển hình và thêm minhhoa: 1.`, "Dùng mẫu tudo để dựng mô hình động thể hiện đúng hiện tượng của câu."]) { msg("AI đang dựng mô phỏng…"); try { setSim(await aiSim(hint, cur().join(", "))); showSim(); } catch {} if (dead) return; if (okSim = tryMake()) break; }
+        if (okSim) { await drawSim(); if (dead || B.tooLong) return;
+          msg("AI đang soát mô phỏng…"); const c = document.createElement("canvas"); c.width = 1040; c.height = 460; const q = c.getContext("2d"); q.fillStyle = "#fff"; q.fillRect(0, 0, 1040, 460); media.sim.draw(q, 0, 0, 1040, 460, 4.6); let v = null; try { v = await aiPlace(c, []); } catch {} if (dead) return;
+          if (v && v.loi) return msg("⚠️ Mô phỏng có thể chưa đúng: " + v.loi + " Sửa ở bảng mô phỏng, hoặc bấm Tạo video nếu thấy ổn.", true); return makeVideo(); }
+        noSim = true;
+      }
       if (kind === "dia" || noSim) { await drawDia(); if (dead || B.tooLong) return; msg("AI đang soát sơ đồ…"); let r = null; try { r = await aiPlace(media.el, B.nh); } catch {} if (dead) return;
         if (r) placeBy(r); if (r && r.loi) return msg("⚠️ Sơ đồ có thể sai: " + r.loi + " Bấm Làm tự động để vẽ lại, hoặc Tạo video nếu thấy ổn.", true); return makeVideo(); }
       msg("Đang tạo ảnh thật… (khoảng nửa phút)"); const ph = await toBlob(await window.LHMAdmin.aiPhoto(picPrompt(kind === "clip"), kind === "clip" || isWide() ? "16:9" : "5:4")); if (dead) return;
