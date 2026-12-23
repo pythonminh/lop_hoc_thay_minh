@@ -170,11 +170,32 @@
         if (p.ten) o.pills(String(p.ten).split(";").slice(0, 3), 0, W, 30); }; }
   };
   const NAMES = { nem: "Rơi tự do, ném", thang: "Chuyển động thẳng", keo: "Kéo vật trên mặt ngang", nghieng: "Mặt phẳng nghiêng", loxo: "Con lắc lò xo, dao động điều hoà", conlac: "Con lắc đơn", song: "Sóng", nhiet: "Đun nóng vật", khi: "Khí lí tưởng, pit-tông", donbay: "Đòn bẩy, moment lực", tron: "Chuyển động tròn", phongxa: "Phóng xạ", namcham: "Nam châm, từ trường nam châm", dongdien: "Từ trường của dòng điện thẳng", luctu: "Lực từ lên dây dẫn", camung: "Cảm ứng điện từ", mayphat: "Khung dây quay, dòng điện xoay chiều", dothi: "Đồ thị hàm số" };
+  // ô nhập của từng mẫu: [khoá, nhãn, lựa chọn?]
+  const FIELDS = {
+    nem: [["h", "Độ cao h (m)"], ["v0", "Vận tốc ném v₀ (m/s)"], ["goc", "Góc ném (°)"], ["g", "g (m/s²)"]],
+    thang: [["v0", "Vận tốc đầu v₀ (m/s)"], ["a", "Gia tốc a (m/s²)"], ["t", "Thời gian t (s)"], ["s", "hoặc quãng đường s (m)"]],
+    keo: [["m", "Khối lượng m (kg)"], ["F", "Lực kéo F (N)"], ["mu", "Hệ số ma sát μ"], ["goc", "Góc của lực (°)"], ["g", "g (m/s²)"]],
+    nghieng: [["goc", "Góc nghiêng (°)"], ["m", "Khối lượng m (kg)"], ["mu", "Hệ số ma sát μ"], ["g", "g (m/s²)"]],
+    loxo: [["A", "Biên độ A (cm)"], ["T", "Chu kì T (s)"], ["k", "hoặc độ cứng k (N/m)"], ["m", "và khối lượng m (kg)"], ["phi", "Pha ban đầu φ (rad)"]],
+    conlac: [["l", "Chiều dài ℓ (m)"], ["goc", "Góc lệch (°)"], ["g", "g (m/s²)"]],
+    song: [["A", "Biên độ A (cm)"], ["lamda", "Bước sóng λ"], ["v", "Tốc độ truyền v"], ["f", "Tần số f (Hz)"], ["donvi", "Đơn vị của λ", ["m", "cm"]]],
+    nhiet: [["Q", "Nhiệt lượng Q"], ["donviQ", "Đơn vị Q", ["kJ", "J"]], ["dt", "Độ tăng nhiệt độ Δt (°C)"], ["m", "Khối lượng m"], ["donvim", "Đơn vị m", ["g", "kg"]]],
+    khi: [["p1", "p₁"], ["V1", "V₁"], ["T1", "T₁ (K)"], ["p2", "p₂"], ["V2", "V₂"], ["T2", "T₂ (K)"], ["donvip", "Đơn vị p", ["atm", "Pa", "kPa", "bar", "mmHg"]], ["donviV", "Đơn vị V", ["lít", "cm³", "m³"]]],
+    donbay: [["F1", "Lực bên trái F₁ (N)"], ["d1", "Cánh tay đòn d₁"], ["F2", "Lực bên phải F₂ (N)"], ["d2", "Cánh tay đòn d₂"], ["donvi", "Đơn vị d", ["m", "cm"]]],
+    tron: [["r", "Bán kính r"], ["donvi", "Đơn vị r", ["m", "cm"]], ["T", "Chu kì T (s)"], ["v", "hoặc tốc độ v (m/s)"]],
+    phongxa: [["T", "Chu kì bán rã T"], ["donvi", "Đơn vị T", ["s", "phút", "giờ", "ngày", "năm"]]],
+    namcham: [["kieu", "Cảnh", [["duongsuc", "Đường sức và kim nam châm"], ["day", "Hai cực cùng tên đẩy nhau"], ["hut", "Hai cực khác tên hút nhau"]]]],
+    dongdien: [["I", "Cường độ I (A)"], ["r", "Khoảng cách r"], ["donvi", "Đơn vị r", ["cm", "m"]], ["chieu", "Chiều dòng điện", [["ra", "Ra ngoài màn hình"], ["vao", "Vào trong màn hình"]]]],
+    luctu: [["B", "Cảm ứng từ B (T)"], ["I", "Cường độ I (A)"], ["l", "Chiều dài ℓ (m)"], ["goc", "Góc giữa dây và B (°)"]],
+    camung: [["cuc", "Cực quay về ống dây", ["N", "S"]]],
+    mayphat: [["B", "Cảm ứng từ B (T)"], ["N", "Số vòng N"], ["S", "Diện tích S (cm²)"], ["f", "Tần số f (Hz)"], ["n", "hoặc tốc độ n (vòng/phút)"], ["E0", "Suất điện động cực đại E₀ (V)"]],
+    dothi: [["ham", "Hàm số, ví dụ x^3-3x+1"], ["ten", "Chữ hiện trên hình, ví dụ y = x³ − 3x + 1"], ["xmin", "x nhỏ nhất"], ["xmax", "x lớn nhất"], ["ymin", "y nhỏ nhất"], ["ymax", "y lớn nhất"], ["tcd", "Tiệm cận đứng x ="], ["diem", "Điểm đánh dấu, ví dụ 1,-1; -1,3"]]
+  };
   // mô tả mẫu cho AI
   const GUIDE = `nem{h,v0,goc,g}: rơi tự do (v0=0), ném ngang (goc=0), ném xiên; m, m/s, độ | thang{v0,a,t hoặc s}: xe chuyển động thẳng đều/biến đổi đều, không đổi chiều; m, s | keo{m,F,mu,goc,g}: kéo vật trên mặt ngang; kg, N, độ | nghieng{goc,m,mu,g}: vật trượt mặt phẳng nghiêng | loxo{A,T,phi} hoặc {A,k,m,phi}: dao động điều hoà; A cm, T s, k N/m, m kg, phi rad | conlac{l,goc,g}: con lắc đơn; m, độ | song{A,lamda,v,f,donvi}: sóng cơ; A cm; donvi của lamda ("m" hoặc "cm") | nhiet{Q,dt,m,donviQ,donvim}: vật nóng lên dt độ khi nhận nhiệt Q, không chuyển thể | khi{p1,V1,T1,p2,V2,T2,donvip,donviV}: khí lí tưởng biến đổi trạng thái; T kelvin; bỏ trống đại lượng chưa biết | donbay{F1,d1,F2,d2,donvi}: hai lực hai bên trục quay | tron{r,T hoặc v,donvi}: chuyển động tròn đều, hạt trong từ trường đều | phongxa{T,donvi}: phân rã theo chu kì bán rã | namcham{kieu}: kieu là "duongsuc" (đường sức, kim nam châm, từ trường của nam châm; câu lí thuyết chung về nam châm, từ trường), "day" (hai cực cùng tên) hoặc "hut" (hai cực khác tên) | dongdien{I,r,chieu,donvi}: từ trường dòng điện thẳng dài, chieu "ra" hoặc "vao" | luctu{B,I,l,goc}: lực từ lên đoạn dây; T, A, m, độ | camung{cuc}: nam châm đưa vào/ra ống dây, định luật Lenz, từ thông; cuc "N" hoặc "S" | mayphat{B,N,S,f hoặc n (vòng/phút),E0}: khung dây quay, suất điện động xoay chiều; S cm² | dothi{ham,xmin,xmax,ymin,ymax,tcd,diem,ten,tenx,teny}: hàm viết như "x^3-3*x+1", "log2(x-3)", "4*cos(2*pi*t)"; nhiều hàm ngăn bằng ";", tcd là tiệm cận đứng, diem dạng "1,-1; -1,3" (dấu chấm thập phân), ten là chữ hiện như "y = x³ − 3x + 1"`;
   const TXT = new Set(["mau", "donvi", "donviQ", "donvim", "donvip", "donviV", "ham", "ten", "tenx", "teny", "tcd", "diem", "kieu", "chieu", "cuc"]);
   function parse(lines) { const p = {}; for (const l of lines) { const m = /^\s*([A-Za-zẫà-ỹ0-9]+)\s*[:=]\s*(.*?)\s*$/.exec(l); if (!m || !m[2]) continue; const k = /^(mẫu|mau)$/i.test(m[1]) ? "mau" : m[1]; p[k] = TXT.has(k) ? m[2] : parseFloat(m[2].replace(/−/g, "-").replace(",", ".")); } return p; }
   function make(p) { const f = Object.prototype.hasOwnProperty.call(M, p.mau) && M[p.mau]; if (!f) throw Error("Chưa có mẫu mô phỏng cho câu này."); const d = f(p);
     return { name: NAMES[p.mau], draw(g, x, y, w, h, t) { const s = Math.min(w / W, h / H); g.save(); g.translate(x + (w - W * s) / 2, y + (h - H * s) / 2); g.scale(s, s); d(g, G(g), t); g.restore(); } }; }
-  window.LHMSim = { make, parse, NAMES, GUIDE, fn };
+  window.LHMSim = { make, parse, NAMES, FIELDS, TXT, GUIDE, fn };
 })();
