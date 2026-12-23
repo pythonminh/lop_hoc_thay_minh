@@ -59,23 +59,24 @@
   }
 
   async function loadData() {
-    const r = await fetch("manifest.json?t=" + Math.floor(Date.now() / 60e3), { cache: "no-cache" });
-    const m = await r.json();
-    const paths = await liveTree();
-    if (paths) {
-      const have = new Set(m.files.map(f => f.path)), imgs = new Set(m.images);
-      for (const p of paths) {
-        if (/\.tex$/.test(p)) { if (!have.has(p) && p.split("/").length >= 4) m.files.push(describe(p)); }
-        else if (!imgs.has(p)) m.images.push(p);
-      }
-      const live = new Set(paths.filter(p => p.endsWith(".tex")));
-      if (live.size > 20) m.files = m.files.filter(f => live.has(f.path));
-    }
-    try { S.cur = await (await fetch("data/chuong-trinh.json?v=" + (m.version || 0))).json(); } catch { S.cur = null; }
-    S.manifest = m;
-    for (const f of m.files) S.byId.set(f.id, f);
+    const mt = Math.floor(Date.now() / 60e3);
+    // tải song song; cây thư mục GitHub (liveTree) chạy nền, không chặn việc hiện trang
+    const [r, cur] = await Promise.all([fetch("manifest.json?t=" + mt, { cache: "no-cache" }), fetch("data/chuong-trinh.json?t=" + mt).then(x => x.json()).catch(() => null)]);
+    const m = await r.json(); S.cur = cur; S.manifest = m;
+    const add = f => { S.byId.set(f.id, f); };
+    for (const f of m.files) add(f);
     for (const p of m.images) { S.images.add(p); S.imgByName.set(p.split("/").pop().toLowerCase(), p); }
     for (const f of m.figs || []) S.figs.set(f.slice(0, -4), f);
+    liveTree().then(paths => {
+      if (!paths) return;
+      const have = new Set(m.files.map(f => f.path)), imgs = new Set(m.images);
+      for (const p of paths) {
+        if (/\.tex$/.test(p)) { if (!have.has(p) && p.split("/").length >= 4) { const f = describe(p); m.files.push(f); add(f); } }
+        else if (!imgs.has(p)) { m.images.push(p); S.images.add(p); S.imgByName.set(p.split("/").pop().toLowerCase(), p); }
+      }
+      const live = new Set(paths.filter(p => p.endsWith(".tex")));
+      if (live.size > 20) { m.files = m.files.filter(f => live.has(f.path)); for (const [id, f] of [...S.byId]) if (f.path && !live.has(f.path)) S.byId.delete(id); }
+    }).catch(() => {});
   }
 
   async function loadDoc(f) {
