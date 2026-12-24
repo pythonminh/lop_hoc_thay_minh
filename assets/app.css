@@ -757,3 +757,9 @@ details.examCard>summary{cursor:pointer;list-style:none}details.examCard>summary
 .examGrid{align-items:start}
 
 details.thptGrp>summary{cursor:pointer;list-style:none}details.thptGrp>summary::-webkit-details-marker{display:none}details.thptGrp>summary h3{display:flex;align-items:center;gap:8px}details.thptGrp>summary h3::after{content:"▾";color:#b7791f;margin-left:auto}details.thptGrp[open]>summary h3::after{content:"▴"}details.thptGrp>summary h3 small{font-size:12px;color:#8a6d3b;font-weight:600}details.thptGrp[open]>summary{margin-bottom:6px}
+/* thanh đầu trang: tên trang luôn một dòng; màn hình vừa thì thu gọn chữ và nút cho khỏi cao */
+.brand b,.brand small{white-space:nowrap}
+@media (min-width:761px){.brand{flex:none}.nav{flex-wrap:wrap;justify-content:flex-end}}
+@media (min-width:761px) and (max-width:1100px){.top{padding-top:7px;padding-bottom:7px}.logo{width:32px;height:32px;font-size:17px;border-radius:8px}.brand{gap:8px}.brand b{font-size:15px}.brand small{display:none}.nav{gap:5px}.nav a,.nav button,.nav .vipn{padding:5px 8px;font-size:13px}}
+@media (min-width:761px) and (max-width:930px){.brand b{font-size:14px}.nav{gap:4px}.nav a,.nav button,.nav .vipn{padding:5px 6px;font-size:12.5px}.nav .fsB{padding:5px 7px;font-size:15px}}
+@media (min-width:761px) and (max-width:820px){.brand b{display:none}}
