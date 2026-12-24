@@ -44,19 +44,20 @@
     return e;
   }
 
-  async function liveTree() { // tệp vừa đưa lên GitHub nhưng manifest chưa cập nhật
-    const KEY = "lhm-tree-v2", c = store.get(KEY);
+  async function liveTree(ver) { // tệp vừa đưa lên GitHub nhưng manifest chưa cập nhật
+    const KEY = "lhm-tree-v2", c0 = store.get(KEY);
+    const c = c0 && c0.v === ver ? c0 : null; // manifest đã đổi: bản lưu cũ có thể thiếu đề mới, không dùng
     if (c && Date.now() - c.t < 3 * 60e3) return c.paths;
     try {
       const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 4000);
-      const r = await fetch(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`, { signal: ctl.signal, headers: c?.etag ? { "If-None-Match": c.etag } : {} });
+      const r = await fetch(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`, { signal: ctl.signal, headers: c0?.etag ? { "If-None-Match": c0.etag } : {} });
       clearTimeout(tm);
-      if (r.status === 304 && c) { c.t = Date.now(); store.set(KEY, c); return c.paths; }
+      if (r.status === 304 && c0) { c0.t = Date.now(); c0.v = ver; store.set(KEY, c0); return c0.paths; }
       if (!r.ok) return c?.paths || null;
       const d = await r.json(); if (d.truncated) return c?.paths || null;
       const paths = d.tree.filter(x => x.type === "blob" && /^ngan-hang\//.test(x.path) && /\.(tex|png|jpe?g|svg|webp|gif)$/i.test(x.path)
         && !/\/(_[^/]*|tikz|html-practice)\//.test(x.path)).map(x => x.path);
-      store.set(KEY, { t: Date.now(), etag: r.headers.get("ETag"), paths }); return paths;
+      store.set(KEY, { t: Date.now(), v: ver, etag: r.headers.get("ETag"), paths }); return paths;
     } catch { return c?.paths || null; }
   }
 
@@ -69,7 +70,7 @@
     for (const f of m.files) add(f);
     for (const p of m.images) { S.images.add(p); S.imgByName.set(p.split("/").pop().toLowerCase(), p); }
     for (const f of m.figs || []) S.figs.set(f.slice(0, -4), f);
-    liveTree().then(paths => {
+    liveTree(m.version).then(paths => {
       if (!paths) return;
       const have = new Set(m.files.map(f => f.path)), imgs = new Set(m.images);
       for (const p of paths) {
