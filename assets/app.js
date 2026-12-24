@@ -264,7 +264,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=41"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=42"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -2326,16 +2326,19 @@ ${items}`;
     const b = document.createElement("button"); b.type = "button"; b.className = "btn sm rwOne"; b.textContent = "✨ AI viết lại"; b.title = "Cho AI viết lại câu này (xem trước rồi mới lưu)";
     b.onclick = () => rewriteDialog(f, doc, String(q.no)); (card.querySelector(".qh") || card).append(b);
   }
+  // dạng của câu: \dangbt{…} đứng trước, hoặc câu mở đầu bằng "Trong dạng “…”"
+  const rwDang = q => q.dang || ((/^\s*Trong dạng\s*[“"]([^”"]+)[”"]/.exec(String(q.stem || "")) || [])[1] || "").trim();
   function rewriteDialog(f, doc, preNo) {
     const adm = isAdmin(), mine = adm || f.group === leaderGroup(), qs = doc.qs.filter(q => q.span), byNo = new Map(qs.map(q => [String(q.no), q]));
     const plain = t => String(t || "").replace(/\$[^$]*\$/g, "[CT]").replace(/\\[a-zA-Z]+\*?/g, " ").replace(/[{}%]/g, " ").replace(/\s+/g, " ").trim();
     const MODES = [...(adm ? [["full", "Viết lại cả câu (đề + lời giải)"]] : []), ["stem", "Chỉ viết lại đề bài"], ["sol", "Chỉ viết lại lời giải"]], TASK = { full: "vietlai", stem: "vietde", sol: "vietloigiai" };
     const baseCount = LX.parseDoc(doc.text).filter(n => n.t === "q").length, results = new Map();
+    const DANGS = [...qs.reduce((m, q) => m.set(rwDang(q), (m.get(rwDang(q)) || 0) + 1), new Map())];
     const d = document.createElement("dialog"); d.className = "examDlg lvDlg";
     d.innerHTML = `<form method="dialog"><h3>✨ AI viết lại – ${esc(f.title || "")}</h3>
       <p class="muted sm">${adm ? "Tick câu cần viết lại (tick hết = cả đề) rồi bấm <b>Chạy AI</b>. " : "Trưởng nhóm: AI chỉ viết lại <b>đề bài</b> hoặc <b>lời giải</b>, không đổi đáp án. "}AI <b>không xóa câu</b>: mỗi câu chỉ được thay bằng đúng một câu mới hợp lệ (cùng loại, cùng số phương án, cùng đáp án, giữ hình), sai thì giữ nguyên câu cũ. Bấm 👁 để xem bản mới trước khi lưu.${mine ? "" : " <b>Tệp này không thuộc nhóm của bạn</b> nên chỉ tạo được bản đề xuất để gửi ADMIN."}</p>
       <div class="row wrap"><label>Cách viết lại <select id="rwMode">${MODES.map(m => `<option value="${m[0]}">${m[1]}</option>`).join("")}</select></label>
-        <button type="button" class="btn sm" id="rwAll">Chọn tất cả</button><button type="button" class="btn sm" id="rwNone">Bỏ chọn</button>${adm ? '<button type="button" class="btn sm" id="rwKey">🔑 Thêm khóa AI</button>' : ""}</div>
+        ${DANGS.length > 1 ? `<label>Dạng <select id="rwDang"><option value="*">Tất cả dạng (${qs.length} câu)</option>${DANGS.map(([k, n]) => `<option value="${esc(k)}">${esc(k || "(chưa phân dạng)")} (${n})</option>`).join("")}</select></label>` : ""}<button type="button" class="btn sm" id="rwAll">Chọn tất cả</button><button type="button" class="btn sm" id="rwNone">Bỏ chọn</button>${adm ? '<button type="button" class="btn sm" id="rwKey">🔑 Thêm khóa AI</button>' : ""}</div>
       <p class="sm" id="rwSt"></p>
       <div class="lvWrap"><table class="pickT lvT"><tr><th>Câu</th><th>Loại</th><th>Nội dung</th><th>Chọn</th><th>Kết quả</th></tr>
       ${qs.map(q => `<tr data-no="${q.no}"><td>${q.no}</td><td>${TYPE_NAME[q.type] || q.type}</td><td class="lvTx" title="${esc(plain(q.stem).slice(0, 300))}">${esc(plain(q.stem).slice(0, 90))}</td>
@@ -2356,6 +2359,7 @@ ${items}`;
     d.addEventListener("change", e => { if (e.target.matches("input[data-no]")) paint(); });
     $d("#rwAll").onclick = () => { boxes().forEach(x => x.checked = true); paint(); };
     $d("#rwNone").onclick = () => { boxes().forEach(x => x.checked = false); paint(); };
+    if ($d("#rwDang")) $d("#rwDang").onchange = e => { const v = e.target.value; boxes().forEach(x => { x.checked = v === "*" || rwDang(byNo.get(x.dataset.no)) === v; }); paint(); };
     d.addEventListener("click", async e => {
       const b = e.target.closest("[data-v]"); if (!b) return; e.preventDefault();
       const no = b.dataset.v, det = d.querySelector(`tr[data-det="${no}"]`), r = results.get(no); if (!r) return;
@@ -2380,34 +2384,64 @@ ${items}`;
       let i = 0, ok = 0, keep = 0, quota = "", done = 0;
       const ki = adm && window.LHMAdmin.aiKeyInfo ? window.LHMAdmin.aiKeyInfo() : { g: 1, c: false }, gap = adm ? (ki.c ? 1500 : 4400 / Math.max(1, ki.g)) : 0; // miễn phí Gemini: 15 lượt/phút/khóa
       let last = 0; const sleep = ms => new Promise(r => setTimeout(r, ms));
-      const one = async no => {
-        const q = byNo.get(no), old = doc.text.slice(q.span[0], q.span[1]); let why = "", tries = 0, waits = 0;
-        cell(no).className = "rwRes muted"; cell(no).textContent = "⏳ AI đang viết…";
-        while (tries < 2 && !stop && !quota) {
+      const srcOf = no => { const q = byNo.get(no); return doc.text.slice(q.span[0], q.span[1]); };
+      const pause = no => { cell(no).className = "rwRes muted"; cell(no).textContent = "⏸ Tạm dừng – bấm Chạy AI để chạy tiếp"; };
+      const fail = (no, why) => { results.delete(no); keep++; const cb = d.querySelector(`input[data-no="${no}"]`); if (cb) cb.checked = false; cell(no).className = "rwRes err"; cell(no).textContent = "⚠️ Giữ nguyên: " + (why || "đã dừng"); };
+      // gọi AI có giãn cách; hết lượt/phút thì chờ rồi gọi lại, hết hẳn thì dừng
+      const callAI = async (list, fn) => {
+        let waits = 0;
+        for (;;) {
+          if (stop || quota) return { stop: true };
           const w = last + gap - Date.now(); if (w > 0) await sleep(w); last = Date.now();
-          try {
-            const ai = await window.LHMAdmin.aiQuestion(TASK[mode], old), nw = rwBuild(old, ai, mode); tries++;
-            why = !nw ? "AI trả về sai định dạng" : rwNorm(nw) === rwNorm(old) && nw.replace(/\s+/g, "") === old.replace(/\s+/g, "") ? "AI không đổi gì" : rwCheck(old, nw, mode);
-            if (!why) { results.set(no, { old, nw }); ok++; cell(no).className = "rwRes okc"; cell(no).innerHTML = `✅ Sẵn sàng ${/CẦN KIỂM TRA ĐÁP ÁN/.test(nw) ? '<b class="err">· ⚠️ AI nghi đáp án đang sai</b> ' : ""}<button type="button" class="btn sm" data-v="${no}">👁 Xem</button>`; return; }
-          } catch (e) {
-            why = e.message;
-            const m = /retry in ([\d.]+)s/i.exec(why);
-            if (/per ?minute|retry in/i.test(why) && !/per ?day/i.test(why) && waits < 3) { // hết lượt theo phút: chờ rồi thử lại đúng câu này
+          try { return { val: await fn() }; }
+          catch (e) {
+            const why = e.message, m = /retry in ([\d.]+)s/i.exec(why);
+            if (/per ?minute|retry in/i.test(why) && !/per ?day/i.test(why) && waits < 3) {
               waits++; let sec = Math.min(70, Math.ceil(+(m && m[1] || 30)) + 2);
-              for (; sec > 0 && !stop; sec--) { cell(no).textContent = `⏳ Hết lượt/phút, chờ ${sec}s rồi tự chạy tiếp… (thêm khóa 🔑 để nhanh hơn)`; await sleep(1000); }
+              for (; sec > 0 && !stop; sec--) { list.forEach(n => { cell(n).textContent = `⏳ Hết lượt/phút, chờ ${sec}s rồi tự chạy tiếp… (thêm khóa 🔑 để nhanh hơn)`; }); await sleep(1000); }
               continue;
             }
-            if (/quota|exceeded|RESOURCE_EXHAUSTED|429|quá tải|hết lượt|nghỉ một lát|nhiều quá|chưa hoạt động|Chưa có khóa|API key/i.test(why)) { quota = why; break; }
-            tries++;
+            if (/quota|exceeded|RESOURCE_EXHAUSTED|429|quá tải|hết lượt|nghỉ một lát|nhiều quá|chưa hoạt động|Chưa có khóa|API key/i.test(why)) { quota = why; return { stop: true }; }
+            return { err: why };
           }
         }
-        if (quota || stop) { cell(no).className = "rwRes muted"; cell(no).textContent = "⏸ Tạm dừng – bấm Chạy AI để chạy tiếp"; return; }
-        results.delete(no); keep++; const cb = d.querySelector(`input[data-no="${no}"]`); if (cb) cb.checked = false;
-        cell(no).className = "rwRes err"; cell(no).textContent = "⚠️ Giữ nguyên: " + (why || "đã dừng");
       };
-      const work = async () => { while (i < nos.length && !stop && !quota) { const no = nos[i++]; await one(no); st.textContent = `🤖 Đã xử lí ${++done}/${nos.length} câu · ✅ ${ok} · giữ nguyên ${keep}`; paint(); } };
-      await work();
-      for (const no of nos.slice(i)) { cell(no).className = "rwRes muted"; cell(no).textContent = "— (chưa chạy)"; }
+      const accept = (no, old, ai) => {
+        const nw = ai && rwBuild(old, ai, mode), why = !nw ? "AI trả về sai định dạng" : nw.replace(/\s+/g, "") === old.replace(/\s+/g, "") ? "AI không đổi gì" : rwCheck(old, nw, mode);
+        if (why) return why;
+        results.set(no, { old, nw }); ok++; cell(no).className = "rwRes okc";
+        cell(no).innerHTML = `✅ Sẵn sàng ${/CẦN KIỂM TRA ĐÁP ÁN/.test(nw) ? '<b class="err">· ⚠️ AI nghi đáp án đang sai</b> ' : ""}<button type="button" class="btn sm" data-v="${no}">👁 Xem</button>`; return "";
+      };
+      const one = async no => {
+        const old = srcOf(no); let why = "";
+        cell(no).className = "rwRes muted"; cell(no).textContent = "⏳ AI đang viết…";
+        for (let t = 0; t < 2; t++) {
+          const r = await callAI([no], () => window.LHMAdmin.aiQuestion(TASK[mode], old));
+          if (r.stop) return pause(no);
+          why = r.err || accept(no, old, r.val); if (!why) return;
+        }
+        fail(no, why);
+      };
+      // một lượt AI cho cả nhóm câu cùng dạng
+      const batch = async list => {
+        if (list.length === 1) return one(list[0]);
+        const olds = list.map(srcOf); list.forEach(no => { cell(no).className = "rwRes muted"; cell(no).textContent = `⏳ AI đang viết (gộp ${list.length} câu cùng dạng)…`; });
+        const r = await callAI(list, () => window.LHMAdmin.aiQuestions(TASK[mode], olds));
+        if (r.stop) return list.forEach(pause);
+        if (r.err || r.val.length !== list.length) { for (const no of list) { if (stop || quota) pause(no); else await one(no); } return; }
+        const bad = []; list.forEach((no, k) => { if (accept(no, olds[k], r.val[k])) bad.push(no); });
+        for (const no of bad) { if (stop || quota) pause(no); else await one(no); }
+      };
+      // chia việc theo dạng: câu cùng dạng đi chung một lượt (tối đa 6 câu / ~6000 chữ; trưởng nhóm gửi nhỏ hơn)
+      const maxN = adm ? 6 : 3, maxC = adm ? 6000 : 4000, buckets = new Map();
+      for (const no of nos) { const k = rwDang(byNo.get(no)); (buckets.get(k) || buckets.set(k, []).get(k)).push(no); }
+      const jobs = []; for (const [k, arr] of buckets) { let cur = [], c = 0; for (const no of arr) { const len = srcOf(no).length; if (cur.length && (cur.length >= maxN || c + len > maxC)) { jobs.push({ k, list: cur }); cur = []; c = 0; } cur.push(no); c += len; } if (cur.length) jobs.push({ k, list: cur }); }
+      for (const job of jobs) {
+        if (stop || quota) break;
+        st.textContent = `🤖 ${job.k ? "Dạng “" + job.k.slice(0, 60) + "”" : "Câu chưa phân dạng"} · đã xử lí ${done}/${nos.length} · ✅ ${ok} · giữ nguyên ${keep}`;
+        await batch(job.list); done += job.list.length; paint();
+      }
+      for (const no of nos) if (!results.has(no) && /^(⏳|—)/.test(cell(no).textContent.trim())) { cell(no).className = "rwRes muted"; cell(no).textContent = "— (chưa chạy)"; }
       boxes().forEach(x => x.disabled = false); $d("#rwMode").disabled = false; $d("#rwStop").hidden = true; $d("#rwRun").disabled = false;
       st.innerHTML = `${quota ? "⚠️ " + esc(quota.slice(0, 300)) + "<br>👉 Bấm <b>🔑 Thêm khóa AI</b> (Gemini hoặc Claude) hoặc chờ hết lượt, rồi bấm <b>Chạy AI</b> để chạy tiếp các câu còn lại (câu đã xong được giữ).<br>" : ""}Xong: ✅ ${ok} câu có bản mới · ${keep} câu giữ nguyên.${ok ? " Bấm 👁 xem từng câu, bỏ tick câu không ưng, rồi bấm lưu." : ""}`;
       paint();

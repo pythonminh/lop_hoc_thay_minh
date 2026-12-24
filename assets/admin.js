@@ -752,6 +752,26 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     vietloigiai: "Chỉ viết lại phần \\loigiai{..} cho rõ ràng, đầy đủ, từng bước (công thức chữ rồi thay số, kết quả có đơn vị). Giữ NGUYÊN VĂN đề bài, các phương án, \\True và \\shortans; KHÔNG tự đổi đáp án. Nếu thấy đáp án đang đánh dấu là sai thì vẫn giữ đáp án đó và ghi ngay dòng đầu của lời giải: % CẦN KIỂM TRA ĐÁP ÁN",
     doiso: "Giữ nguyên bối cảnh và cấu trúc câu dưới đây, chỉ thay đổi số liệu (số đẹp, hợp lí thực tế), rồi tính lại toàn bộ: các phương án/mệnh đề, đáp án và lời giải phải khớp số mới. Phương án nhiễu phải hợp lí (sai lầm thường gặp)."
   };
+  // nhiều câu cùng dạng trong MỘT lượt gọi AI (nhanh, ít tốn lượt); trả về mảng câu mới theo đúng thứ tự
+  async function aiQuestions(mode, srcs) {
+    const n = srcs.length;
+    const sys = AI_BASE.replace(/Chỉ trả về đúng MỘT môi trường[\s\S]*$/, "") + `Có ${n} câu, đánh số CÂU 1…CÂU ${n}. Trả về đúng ${n} môi trường \\begin{ex}…\\end{ex} hoặc \\begin{bt}…\\end{bt}, THEO ĐÚNG THỨ TỰ, mỗi câu một môi trường, không gộp, không bỏ câu, không giải thích, không bọc trong \`\`\`.\n\nYÊU CẦU (áp dụng cho TỪNG câu): ` + AI_TASK[mode];
+    const user = srcs.map((x, i) => `CÂU ${i + 1}:\n${x}`).join("\n\n=====\n\n"); let out;
+    if (!get(K.gm)) {
+      if (!window.LHMAsk?.ask) throw Error("Chưa có khóa Gemini. Vào trang Giáo viên › ⚙ Cài đặt để nhập (lưu một lần, máy khác tự có).");
+      const all = sys + "\n\n" + user; if (all.length > 13500) throw Error("Nhóm câu quá dài để gửi qua máy chủ AI chung.");
+      out = await window.LHMAsk.ask(all, [{ role: "user", text: `Hãy thực hiện yêu cầu với ${n} câu ở trên. Chỉ trả về ${n} câu LaTeX.` }], false);
+      if (out == null) throw Error("Máy chủ AI chung (lhm-ai) chưa hoạt động. Nhờ ADMIN bật hoặc nhập khóa Gemini.");
+    } else {
+      const r = await gfetch(`models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: sys + "\n\n" + user }] }], generationConfig: { temperature: 0.1, maxOutputTokens: 16000 } })
+      });
+      const d = await r.json(); if (!r.ok) throw Error(d.error?.message || r.status);
+      out = (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+    }
+    return [...out.replace(/```(?:latex|tex)?/gi, "").matchAll(/\\begin\{(ex|bt)\}[\s\S]*?\\end\{\1\}/g)].map(m => m[0]);
+  }
   async function aiQuestion(mode, src) {
     const key = get(K.gm); let out;
     if (!key) { // trưởng nhóm / máy chưa có khóa: dùng máy chủ AI chung (lhm-ai)
@@ -1065,5 +1085,5 @@ Quy tắc:
     }
     throw last;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiRaw, saveMany, addAiKey, aiKeyInfo: () => ({ g: gKeys().length, c: !!cKey() }), reportAdd: b => vapi("/api/admin/report-add", b), aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiQuestions, aiRaw, saveMany, addAiKey, aiKeyInfo: () => ({ g: gKeys().length, c: !!cKey() }), reportAdd: b => vapi("/api/admin/report-add", b), aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
 })();
