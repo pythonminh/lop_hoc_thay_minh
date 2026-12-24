@@ -1,0 +1,177 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+% Bài: Bài 13. Các số đặc trưng đo xu thế trung tâm
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: chuyên đề Thống kê (chương trình cũ – Bài 2. Số trung bình cộng. Số trung vị. Mốt) của thầy Minh; đã chuẩn hóa theo SGK Kết nối tri thức, tính lại toàn bộ đáp án, bổ sung lời giải.
+
+
+\subsection{Kiến thức cần nhớ}
+
+\begin{kienthuc}
+\begin{itemize}
+\item \textbf{Số trung bình}: $\overline{x}=\dfrac{x_1+x_2+\dots+x_N}{N}$. Với bảng tần số: $\overline{x}=\dfrac{n_1x_1+n_2x_2+\dots+n_kx_k}{N}=f_1x_1+f_2x_2+\dots+f_kx_k$.
+\item \textbf{Trung vị} $M_e$: sắp xếp mẫu theo thứ tự không giảm. Nếu $N$ lẻ thì $M_e$ là giá trị đứng giữa (vị trí $\frac{N+1}{2}$); nếu $N$ chẵn thì $M_e$ là trung bình cộng của hai giá trị ở vị trí $\frac N2$ và $\frac N2+1$.
+\item \textbf{Mốt} $M_o$: giá trị có tần số lớn nhất; một mẫu có thể có nhiều mốt.
+\item Khi mẫu có giá trị bất thường (quá lớn hoặc quá nhỏ), nên dùng trung vị thay cho số trung bình để đại diện.
+\item \textit{Mở rộng (lớp 11):} với bảng ghép nhóm, tính gần đúng $\overline{x}\approx\dfrac{n_1c_1+\dots+n_kc_k}{N}$, $c_i$ là giá trị đại diện của nhóm.
+\end{itemize}
+\end{kienthuc}
+
+\subsection{Dạng bài tập mẫu}
+
+\subsubsection{Dạng 1. Tính số trung bình}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item Mẫu số liệu thô: cộng tất cả các giá trị rồi chia cho $N$.
+\item Bảng tần số: $\overline{x}=\dfrac{\sum n_ix_i}{N}$ (hoặc $\sum f_ix_i$).
+\item Bảng ghép nhóm: thay $x_i$ bằng giá trị đại diện $c_i$ (kết quả là giá trị gần đúng).
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Tuổi nghề của $20$ công nhân trong một phân xưởng:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$20$ & $18$ & $4$ & $5$ & $6$ & $2$ & $6$ & $5$ & $8$ & $5$\\ \hline
+$6$ & $4$ & $5$ & $5$ & $1$ & $15$ & $16$ & $5$ & $5$ & $4$\\ \hline
+\end{tabular}
+\end{center}
+Tính số trung bình của mẫu số liệu.
+
+\textit{Lời giải.} Tổng các giá trị bằng $145$ nên $\overline{x}=\dfrac{145}{20}=7{,}25$ (năm).
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Điểm trung bình thi học kì môn Toán và sĩ số học sinh các khối của một trường:
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{} & Khối 10 & Khối 11 & Khối 12\\ \hline
+\textbf{Điểm TB môn Toán} & $6{,}4$ & $6{,}8$ & $7{,}2$\\ \hline
+\textbf{Sĩ số} & $610$ & $540$ & $520$\\ \hline
+\end{tabular}
+\end{center}
+Tính điểm trung bình môn Toán của học sinh toàn trường.
+
+\textit{Lời giải.} $\overline{x}=\dfrac{6{,}4\cdot 610+6{,}8\cdot 540+7{,}2\cdot 520}{610+540+520}=\dfrac{11320}{1670}\approx 6{,}78$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Cân nặng (kg) của trẻ sơ sinh ở hai nhóm:\\
+Nhóm có bố không hút thuốc lá:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$3{,}8$ & $4{,}1$ & $3{,}8$ & $3{,}6$ & $3{,}8$ & $3{,}5$ & $3{,}6$ & $4{,}1$\\ \hline
+$3{,}6$ & $3{,}8$ & $3{,}3$ & $4{,}1$ & $3{,}3$ & $3{,}6$ & $3{,}5$ & $2{,}9$\\ \hline
+\end{tabular}
+\end{center}
+Nhóm có bố nghiện thuốc lá:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$3{,}3$ & $2{,}9$ & $2{,}9$ & $3{,}3$ & $3{,}6$ & $3{,}5$ & $3{,}3$ & $2{,}9$\\ \hline
+$2{,}6$ & $3{,}6$ & $3{,}8$ & $3{,}6$ & $3{,}5$ & $2{,}6$ & $2{,}6$ & $2{,}1$\\ \hline
+\end{tabular}
+\end{center}
+Nhóm trẻ nào có cân nặng trung bình lớn hơn?
+
+\textit{Lời giải.} $\overline{x}=\dfrac{58{,}4}{16}=3{,}65$ kg; $\overline{y}=\dfrac{50{,}1}{16}\approx 3{,}13$ kg. Vậy trẻ có bố không hút thuốc lá có cân nặng trung bình lớn hơn.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 4 (mở rộng – ghép nhóm).} Chiều cao của $100$ học sinh khối 10:
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Chiều cao (cm)} & \textbf{Số học sinh}\\ \hline
+$[150;152)$ & $5$\\ \hline
+$[152;154)$ & $18$\\ \hline
+$[154;156)$ & $40$\\ \hline
+$[156;158)$ & $26$\\ \hline
+$[158;160)$ & $8$\\ \hline
+$[160;162)$ & $3$\\ \hline
+\end{tabular}
+\end{center}
+Tính chiều cao trung bình (gần đúng).
+
+\textit{Lời giải.} Giá trị đại diện các nhóm: $151;153;155;157;159;161$.
+\[\overline{x}\approx\dfrac{5\cdot 151+18\cdot 153+40\cdot 155+26\cdot 157+8\cdot 159+3\cdot 161}{100}=155{,}46\ \text{cm}.\]
+\end{vidumau}
+
+\subsubsection{Dạng 2. Tìm trung vị và mốt}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item Sắp xếp mẫu theo thứ tự không giảm (với bảng tần số, dùng tần số cộng dồn để tìm vị trí).
+\item $N$ lẻ: $M_e=x_{\frac{N+1}{2}}$; $N$ chẵn: $M_e=\dfrac{x_{\frac N2}+x_{\frac N2+1}}{2}$.
+\item Mốt là giá trị có tần số lớn nhất (có thể có nhiều mốt).
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Ví dụ 5.} Tuổi của $30$ bệnh nhân:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$21$ & $17$ & $20$ & $18$ & $20$ & $17$ & $15$ & $13$ & $15$ & $20$\\ \hline
+$15$ & $12$ & $18$ & $17$ & $15$ & $16$ & $21$ & $15$ & $12$ & $18$\\ \hline
+$16$ & $20$ & $14$ & $18$ & $19$ & $13$ & $16$ & $19$ & $18$ & $17$\\ \hline
+\end{tabular}
+\end{center}
+a) Lập bảng tần số – tần suất. b) Tính số trung bình. c) Tìm mốt và trung vị.
+
+\textit{Lời giải.}
+a)
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Tuổi} & \textbf{Tần số ($n_i$)} & \textbf{Tần suất ($\%$)}\\ \hline
+$12$ & $2$ & $6{,}67$\\ \hline
+$13$ & $2$ & $6{,}67$\\ \hline
+$14$ & $1$ & $3{,}33$\\ \hline
+$15$ & $5$ & $16{,}67$\\ \hline
+$16$ & $3$ & $10$\\ \hline
+$17$ & $4$ & $13{,}33$\\ \hline
+$18$ & $5$ & $16{,}67$\\ \hline
+$19$ & $2$ & $6{,}67$\\ \hline
+$20$ & $4$ & $13{,}33$\\ \hline
+$21$ & $2$ & $6{,}67$\\ \hline
+Cộng & $N=30$ & $100\%$\\ \hline
+\end{tabular}
+\end{center}
+b) $\overline{x}=\dfrac{505}{30}\approx 16{,}83$.\\
+c) Hai giá trị $15$ và $18$ cùng có tần số lớn nhất là $5$ nên mẫu có hai mốt $M_o=15$ và $M_o=18$.\\
+$N=30$ chẵn; tần số cộng dồn đến tuổi $16$ là $13$, đến tuổi $17$ là $17$ nên $x_{15}=x_{16}=17$, suy ra $M_e=17$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 6.} Sản lượng chè (kg/sào) của $20$ hộ gia đình:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$111$ & $112$ & $112$ & $113$ & $114$ & $114$ & $115$ & $114$ & $115$ & $116$\\ \hline
+$112$ & $113$ & $113$ & $114$ & $115$ & $114$ & $116$ & $117$ & $113$ & $115$\\ \hline
+\end{tabular}
+\end{center}
+Tìm số trung bình, trung vị và mốt.
+
+\textit{Lời giải.}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Giá trị} & $111$ & $112$ & $113$ & $114$ & $115$ & $116$ & $117$\\ \hline
+\textbf{Tần số} & $1$ & $3$ & $4$ & $5$ & $4$ & $2$ & $1$\\ \hline
+\end{tabular}
+\end{center}
+$\overline{x}=\dfrac{2278}{20}=113{,}9$. $N=20$ chẵn, $x_{10}=x_{11}=114$ nên $M_e=114$. Giá trị $114$ có tần số lớn nhất ($5$) nên $M_o=114$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 7.} Người ta cân $10$ học sinh rồi xếp theo thứ tự tăng dần. Trung vị của mẫu số liệu là gì?
+
+\textit{Lời giải.} $N=10$ chẵn nên trung vị là trung bình cộng khối lượng của học sinh thứ năm và thứ sáu.
+\end{vidumau}

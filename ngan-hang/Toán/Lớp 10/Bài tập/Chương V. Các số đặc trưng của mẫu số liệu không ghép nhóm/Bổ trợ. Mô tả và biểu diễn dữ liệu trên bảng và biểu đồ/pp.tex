@@ -1,0 +1,318 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+% Bài: Bổ trợ. Mô tả và biểu diễn dữ liệu trên bảng và biểu đồ
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: chuyên đề Thống kê (chương trình cũ – Bài 1. Bảng phân bố tần số và tần suất. Biểu đồ) của thầy Minh; đã chuẩn hóa theo SGK Kết nối tri thức, tính lại toàn bộ đáp án, bổ sung lời giải.
+
+
+\subsection{Kiến thức cần nhớ}
+
+\begin{kienthuc}
+\begin{itemize}
+\item Một mẫu số liệu có kích thước $N$ (gồm $N$ giá trị), trong đó có $k$ giá trị khác nhau $x_1, x_2,\dots, x_k$. Nếu giá trị $x_i$ xuất hiện $n_i$ lần thì $n_i$ là \textbf{tần số} của $x_i$ và $f_i=\dfrac{n_i}{N}$ là \textbf{tần suất} (tần số tương đối) của $x_i$, thường ghi dưới dạng phần trăm.
+\item $n_1+n_2+\dots+n_k=N$ và $f_1+f_2+\dots+f_k=1\ (=100\%)$.
+\item \textbf{Bảng tần số – tần suất}: liệt kê các giá trị khác nhau cùng tần số, tần suất tương ứng.
+\item \textbf{Bảng ghép nhóm (ghép lớp)}: chia khoảng chứa số liệu thành các nhóm $[a_i;a_{i+1})$; tần số của nhóm là số giá trị thuộc nhóm; giá trị đại diện của nhóm là $c_i=\dfrac{a_i+a_{i+1}}{2}$ (học kĩ ở lớp 11).
+\item \textbf{Biểu đồ}: biểu đồ cột (chiều cao cột bằng tần số/tần suất), biểu đồ đoạn thẳng (đường gấp khúc nối các điểm $(c_i;f_i)$), biểu đồ hình quạt tròn (góc ở tâm của hình quạt thứ $i$ là $f_i\cdot 360^\circ$).
+\end{itemize}
+\end{kienthuc}
+
+\subsection{Dạng bài tập mẫu}
+
+\subsubsection{Dạng 1. Nhận biết mẫu số liệu}
+
+\begin{phuongphap}
+Dựa vào đề bài, xác định: dấu hiệu cần thống kê (đặc điểm được quan tâm), đơn vị điều tra (mỗi đối tượng được thu thập số liệu), kích thước mẫu $N$ (số giá trị) và các giá trị khác nhau của mẫu.
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Số học sinh giỏi của $20$ lớp ở trường THPT A được thống kê như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$0$ & $2$ & $1$ & $0$ & $0$ & $3$ & $0$ & $0$ & $1$ & $1$\\ \hline
+$1$ & $5$ & $2$ & $4$ & $5$ & $1$ & $0$ & $1$ & $2$ & $4$\\ \hline
+\end{tabular}
+\end{center}
+a) Dấu hiệu và đơn vị điều tra là gì? Kích thước mẫu bằng bao nhiêu?\\
+b) Viết các giá trị khác nhau của mẫu số liệu.
+
+\textit{Lời giải.}
+a) Dấu hiệu: số học sinh giỏi của mỗi lớp; đơn vị điều tra: mỗi lớp của trường THPT A; kích thước mẫu $N=20$.\\
+b) Các giá trị khác nhau: $0;\ 1;\ 2;\ 3;\ 4;\ 5$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Để may đồng phục cho học sinh khối 5 của trường tiểu học A, người ta đo chiều cao (cm) của $45$ học sinh lớp 5A:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+$102$ & $102$ & $113$ & $138$ & $111$ & $109$ & $98$ & $114$ & $101$\\ \hline
+$103$ & $127$ & $118$ & $111$ & $130$ & $124$ & $115$ & $122$ & $126$\\ \hline
+$107$ & $134$ & $108$ & $118$ & $122$ & $99$ & $109$ & $106$ & $109$\\ \hline
+$104$ & $122$ & $133$ & $124$ & $108$ & $102$ & $130$ & $107$ & $114$\\ \hline
+$147$ & $104$ & $141$ & $103$ & $108$ & $118$ & $113$ & $138$ & $112$\\ \hline
+\end{tabular}
+\end{center}
+a) Dấu hiệu và đơn vị điều tra là gì? Kích thước mẫu bằng bao nhiêu?\\
+b) Mẫu số liệu có bao nhiêu giá trị khác nhau?
+
+\textit{Lời giải.}
+a) Dấu hiệu: chiều cao của mỗi học sinh; đơn vị điều tra: một học sinh lớp 5A; kích thước mẫu $N=45$.\\
+b) Các giá trị khác nhau: $98, 99, 101, 102, 103, 104, 106, 107, 108, 109, 111, 112, 113, 114, 115, 118, 122, 124, 126, 127, 130, 133, 134, 138, 141, 147$.
+Mẫu có $26$ giá trị khác nhau. \textit{(Tài liệu gốc thiếu giá trị $134$.)}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Kết quả thống kê số từ dùng sai trong mỗi bài văn của học sinh lớp 10:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Số từ dùng sai ($x$)} & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$\\ \hline
+\textbf{Số bài ($n$)} & $6$ & $12$ & $3$ & $6$ & $5$ & $4$ & $2$ & $2$ & $5$\\ \hline
+\end{tabular}
+\end{center}
+Tính tổng số bài văn được thống kê, số các giá trị khác nhau và tổng các giá trị của mẫu số liệu.
+
+\textit{Lời giải.}
+Tổng số bài: $N=6+12+3+6+5+4+2+2+5=45$. Có $9$ giá trị khác nhau ($0$ đến $8$).\\
+Tổng các giá trị: $0\cdot 6+1\cdot 12+2\cdot 3+3\cdot 6+4\cdot 5+5\cdot 4+6\cdot 2+7\cdot 2+8\cdot 5=142$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Tần số, tần suất. Lập bảng tần số – tần suất}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item Liệt kê các giá trị khác nhau theo thứ tự tăng dần.
+\item Đếm số lần xuất hiện của mỗi giá trị (tần số $n_i$); kiểm tra $\sum n_i=N$.
+\item Tính tần suất $f_i=\dfrac{n_i}{N}\cdot 100\%$; kiểm tra tổng bằng $100\%$ (sai lệch nhỏ do làm tròn).
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Ví dụ 4.} Thời gian (phút) hoàn thành một sản phẩm của $50$ công nhân:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$42$ & $42$ & $42$ & $42$ & $44$ & $44$ & $44$ & $44$ & $44$ & $45$\\ \hline
+$45$ & $45$ & $45$ & $45$ & $45$ & $45$ & $45$ & $45$ & $45$ & $45$\\ \hline
+$45$ & $45$ & $45$ & $45$ & $45$ & $45$ & $45$ & $45$ & $45$ & $54$\\ \hline
+$54$ & $54$ & $50$ & $50$ & $50$ & $50$ & $48$ & $48$ & $48$ & $48$\\ \hline
+$48$ & $48$ & $48$ & $48$ & $48$ & $48$ & $50$ & $50$ & $50$ & $50$\\ \hline
+\end{tabular}
+\end{center}
+a) Lập bảng tần số – tần suất.\\
+b) Số công nhân có thời gian từ $45$ đến $50$ phút chiếm bao nhiêu phần trăm?
+
+\textit{Lời giải.}
+a)
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Thời gian (phút)} & \textbf{Tần số ($n_i$)} & \textbf{Tần suất ($\%$)}\\ \hline
+$42$ & $4$ & $8$\\ \hline
+$44$ & $5$ & $10$\\ \hline
+$45$ & $20$ & $40$\\ \hline
+$48$ & $10$ & $20$\\ \hline
+$50$ & $8$ & $16$\\ \hline
+$54$ & $3$ & $6$\\ \hline
+Cộng & $N=50$ & $100\%$\\ \hline
+\end{tabular}
+\end{center}
+b) Tỉ lệ cần tìm: $\dfrac{20+10+8}{50}\cdot 100\%=76\%$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 5.} Điểm kiểm tra Toán học kì I của học sinh lớp 10A:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Điểm ($x$)} & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$\\ \hline
+\textbf{Tần số ($n$)} & $1$ & $4$ & $15$ & $14$ & $10$ & $5$ & $1$\\ \hline
+\end{tabular}
+\end{center}
+Tìm kích thước mẫu, tần số của điểm $5$, giá trị có tần số $10$, điểm thấp nhất và điểm cao nhất.
+
+\textit{Lời giải.}
+$N=1+4+15+14+10+5+1=50$; tần số của điểm $5$ là $4$; giá trị có tần số $10$ là điểm $8$; điểm thấp nhất $4$, cao nhất $10$; mẫu có $7$ giá trị khác nhau.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Bảng ghép nhóm và biểu đồ (mở rộng)}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item Đếm số giá trị thuộc mỗi nhóm $[a_i;a_{i+1})$ (nhóm cuối thường lấy cả đầu mút phải) để được tần số, rồi tính tần suất.
+\item Biểu đồ cột: mỗi nhóm một cột, các cột đặt liền nhau, chiều cao bằng tần suất.
+\item Đường gấp khúc tần suất: nối các điểm $(c_i;f_i)$ với $c_i$ là giá trị đại diện.
+\item Biểu đồ quạt: góc ở tâm $=f_i\cdot 360^\circ$.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Ví dụ 6.} Thành tích chạy (giây) của $24$ học sinh lớp 10A:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$6{,}3$ & $6{,}2$ & $6{,}5$ & $6{,}8$ & $6{,}9$ & $8{,}2$ & $8{,}6$ & $6{,}6$\\ \hline
+$8{,}5$ & $7{,}4$ & $7{,}3$ & $7{,}2$ & $7{,}1$ & $7$ & $8{,}4$ & $8{,}1$\\ \hline
+$8{,}7$ & $7{,}6$ & $7{,}7$ & $7{,}8$ & $7{,}5$ & $7{,}7$ & $7{,}8$ & $7{,}2$\\ \hline
+\end{tabular}
+\end{center}
+a) Lập bảng tần số – tần suất ghép nhóm với các nhóm $[6{,}0;6{,}5),\ [6{,}5;7{,}0),\ \dots,\ [8{,}5;9{,}0]$.\\
+b) Vẽ đường gấp khúc tần suất.
+
+\textit{Lời giải.}
+a)
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Nhóm (giây)} & \textbf{Tần số} & \textbf{Tần suất ($\%$)}\\ \hline
+$[6;6{,}5)$ & $2$ & $8{,}3$\\ \hline
+$[6{,}5;7)$ & $4$ & $16{,}7$\\ \hline
+$[7;7{,}5)$ & $6$ & $25{,}0$\\ \hline
+$[7{,}5;8)$ & $6$ & $25{,}0$\\ \hline
+$[8;8{,}5)$ & $3$ & $12{,}5$\\ \hline
+$[8{,}5;9]$ & $3$ & $12{,}5$\\ \hline
+Cộng & $N=24$ & $100\%$\\ \hline
+\end{tabular}
+\end{center}
+b) Giá trị đại diện các nhóm: $6{,}25;\ 6{,}75;\ 7{,}25;\ 7{,}75;\ 8{,}25;\ 8{,}75$.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[->] (0,0) -- (8.00,0) node[below right]{giây};
+\draw[->] (0,0) -- (0,4.60) node[above]{Tần suất (\%)};
+\draw[gray!40] (-0.08,0.67) -- (7.60,0.67); \node[left] at (0,0.67) {$5$};
+\draw[gray!40] (-0.08,1.33) -- (7.60,1.33); \node[left] at (0,1.33) {$10$};
+\draw[gray!40] (-0.08,2.00) -- (7.60,2.00); \node[left] at (0,2.00) {$15$};
+\draw[gray!40] (-0.08,2.67) -- (7.60,2.67); \node[left] at (0,2.67) {$20$};
+\draw[gray!40] (-0.08,3.33) -- (7.60,3.33); \node[left] at (0,3.33) {$25$};
+\draw[gray!40] (-0.08,4.00) -- (7.60,4.00); \node[left] at (0,4.00) {$30$};
+\draw[thick,red!70!black] (0.80,1.11) -- (2.00,2.23) -- (3.20,3.33) -- (4.40,3.33) -- (5.60,1.67) -- (6.80,1.67);
+\fill[red!70!black] (0.80,1.11) circle (2pt); \node[above,font=\scriptsize] at (0.80,1.11) {$8{,}3$};
+\draw[dashed,gray] (0.80,0) -- (0.80,1.11); \node[below,font=\scriptsize] at (0.80,0) {$6{,}25$};
+\fill[red!70!black] (2.00,2.23) circle (2pt); \node[above,font=\scriptsize] at (2.00,2.23) {$16{,}7$};
+\draw[dashed,gray] (2.00,0) -- (2.00,2.23); \node[below,font=\scriptsize] at (2.00,0) {$6{,}75$};
+\fill[red!70!black] (3.20,3.33) circle (2pt); \node[above,font=\scriptsize] at (3.20,3.33) {$25$};
+\draw[dashed,gray] (3.20,0) -- (3.20,3.33); \node[below,font=\scriptsize] at (3.20,0) {$7{,}25$};
+\fill[red!70!black] (4.40,3.33) circle (2pt); \node[above,font=\scriptsize] at (4.40,3.33) {$25$};
+\draw[dashed,gray] (4.40,0) -- (4.40,3.33); \node[below,font=\scriptsize] at (4.40,0) {$7{,}75$};
+\fill[red!70!black] (5.60,1.67) circle (2pt); \node[above,font=\scriptsize] at (5.60,1.67) {$12{,}5$};
+\draw[dashed,gray] (5.60,0) -- (5.60,1.67); \node[below,font=\scriptsize] at (5.60,0) {$8{,}25$};
+\fill[red!70!black] (6.80,1.67) circle (2pt); \node[above,font=\scriptsize] at (6.80,1.67) {$12{,}5$};
+\draw[dashed,gray] (6.80,0) -- (6.80,1.67); \node[below,font=\scriptsize] at (6.80,0) {$8{,}75$};
+\end{tikzpicture}
+\end{center}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 7.} Thống kê điểm thi tốt nghiệp môn Toán của $900$ học sinh trường THPT A:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Điểm ($x$)} & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$\\ \hline
+\textbf{Tần số ($n$)} & \dots & 36 & 90 & \dots & 180 & 198 & 99 & \dots & 54 & 27 & 18\\ \hline
+\textbf{Tần suất ($\%$)} & 2 & \dots & \dots & 13 & \dots & \dots & \dots & 7 & \dots & \dots & \dots\\ \hline
+\end{tabular}
+\end{center}
+a) Điền các ô còn trống.\\
+b) Tính góc ở tâm của từng hình quạt để vẽ biểu đồ hình quạt.
+
+\textit{Lời giải.}
+Dùng $n_i=f_i\cdot 900$ và $f_i=\dfrac{n_i}{900}$; góc ở tâm $=f_i\cdot 360^\circ$.
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Điểm} & \textbf{Tần số} & \textbf{Tần suất ($\%$)} & \textbf{Góc ở tâm}\\ \hline
+$0$ & $18$ & $2$ & $7{,}2^\circ$\\ \hline
+$1$ & $36$ & $4$ & $14{,}4^\circ$\\ \hline
+$2$ & $90$ & $10$ & $36^\circ$\\ \hline
+$3$ & $117$ & $13$ & $46{,}800000000000004^\circ$\\ \hline
+$4$ & $180$ & $20$ & $72^\circ$\\ \hline
+$5$ & $198$ & $22$ & $79{,}2^\circ$\\ \hline
+$6$ & $99$ & $11$ & $39{,}6^\circ$\\ \hline
+$7$ & $63$ & $7$ & $25{,}2^\circ$\\ \hline
+$8$ & $54$ & $6$ & $21{,}6^\circ$\\ \hline
+$9$ & $27$ & $3$ & $10{,}8^\circ$\\ \hline
+$10$ & $18$ & $2$ & $7{,}2^\circ$\\ \hline
+Cộng & $900$ & $100$ & $360^\circ$\\ \hline
+\end{tabular}
+\end{center}
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 8.} Điểm thi Tiếng Anh (thang $100$) của $32$ học sinh:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$68$ & $79$ & $65$ & $85$ & $52$ & $81$ & $55$ & $65$ & $49$ & $42$\\ \hline
+$68$ & $66$ & $56$ & $57$ & $65$ & $72$ & $69$ & $60$ & $50$ & $63$\\ \hline
+$74$ & $88$ & $78$ & $95$ & $41$ & $87$ & $61$ & $72$ & $59$ & $47$\\ \hline
+$90$ & $74$ &  &  &  &  &  &  &  & \\ \hline
+\end{tabular}
+\end{center}
+a) Lập bảng tần số – tần suất ghép nhóm với các nhóm $[40;50), [50;60),\dots,[90;100]$.\\
+b) Vẽ biểu đồ cột và biểu đồ hình quạt tần suất.
+
+\textit{Lời giải.}
+a)
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Nhóm điểm} & \textbf{Tần số} & \textbf{Tần suất ($\%$)}\\ \hline
+$[40;50)$ & $4$ & $12{,}50$\\ \hline
+$[50;60)$ & $6$ & $18{,}75$\\ \hline
+$[60;70)$ & $10$ & $31{,}25$\\ \hline
+$[70;80)$ & $6$ & $18{,}75$\\ \hline
+$[80;90)$ & $4$ & $12{,}50$\\ \hline
+$[90;100]$ & $2$ & $6{,}25$\\ \hline
+Cộng & $N=32$ & $100\%$\\ \hline
+\end{tabular}
+\end{center}
+b) Biểu đồ cột tần suất:
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[->] (0,0) -- (7.20,0) node[below right]{điểm};
+\draw[->] (0,0) -- (0,4.60) node[above]{Tần suất (\%)};
+\draw[gray!40] (-0.08,1.00) -- (6.80,1.00); \node[left] at (0,1.00) {$10$};
+\draw[gray!40] (-0.08,2.00) -- (6.80,2.00); \node[left] at (0,2.00) {$20$};
+\draw[gray!40] (-0.08,3.00) -- (6.80,3.00); \node[left] at (0,3.00) {$30$};
+\draw[gray!40] (-0.08,4.00) -- (6.80,4.00); \node[left] at (0,4.00) {$40$};
+\fill[blue!45,draw=blue!70!black] (0.30,0) rectangle (1.40,1.25);
+\node[above,font=\scriptsize] at (0.85,1.25) {$12{,}5$};
+\node[below,font=\scriptsize,align=center,text width=1.30cm] at (0.85,0) {$[40;50)$};
+\fill[blue!45,draw=blue!70!black] (1.40,0) rectangle (2.50,1.88);
+\node[above,font=\scriptsize] at (1.95,1.88) {$18{,}75$};
+\node[below,font=\scriptsize,align=center,text width=1.30cm] at (1.95,0) {$[50;60)$};
+\fill[blue!45,draw=blue!70!black] (2.50,0) rectangle (3.60,3.12);
+\node[above,font=\scriptsize] at (3.05,3.12) {$31{,}25$};
+\node[below,font=\scriptsize,align=center,text width=1.30cm] at (3.05,0) {$[60;70)$};
+\fill[blue!45,draw=blue!70!black] (3.60,0) rectangle (4.70,1.88);
+\node[above,font=\scriptsize] at (4.15,1.88) {$18{,}75$};
+\node[below,font=\scriptsize,align=center,text width=1.30cm] at (4.15,0) {$[70;80)$};
+\fill[blue!45,draw=blue!70!black] (4.70,0) rectangle (5.80,1.25);
+\node[above,font=\scriptsize] at (5.25,1.25) {$12{,}5$};
+\node[below,font=\scriptsize,align=center,text width=1.30cm] at (5.25,0) {$[80;90)$};
+\fill[blue!45,draw=blue!70!black] (5.80,0) rectangle (6.90,0.62);
+\node[above,font=\scriptsize] at (6.35,0.62) {$6{,}25$};
+\node[below,font=\scriptsize,align=center,text width=1.30cm] at (6.35,0) {$[90;100]$};
+\end{tikzpicture}
+\end{center}
+Biểu đồ hình quạt (góc ở tâm lần lượt $45^\circ;\ 67{,}5^\circ;\ 112{,}5^\circ;\ 67{,}5^\circ;\ 45^\circ;\ 22{,}5^\circ$):
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+\fill[blue!55,draw=white,thick] (0,0) -- (90.00:2.0) arc (90.00:45.00:2.0) -- cycle;
+\node[align=center] at (67.50:2.75) {$[40;50)$\\$12{,}5\%$};
+\fill[orange!70,draw=white,thick] (0,0) -- (45.00:2.0) arc (45.00:-22.50:2.0) -- cycle;
+\node[align=center] at (11.25:2.75) {$[50;60)$\\$18{,}8\%$};
+\fill[green!55!black!60,draw=white,thick] (0,0) -- (-22.50:2.0) arc (-22.50:-135.00:2.0) -- cycle;
+\node[align=center] at (-78.75:2.75) {$[60;70)$\\$31{,}2\%$};
+\fill[red!55,draw=white,thick] (0,0) -- (-135.00:2.0) arc (-135.00:-202.50:2.0) -- cycle;
+\node[align=center] at (-168.75:2.75) {$[70;80)$\\$18{,}8\%$};
+\fill[violet!55,draw=white,thick] (0,0) -- (-202.50:2.0) arc (-202.50:-247.50:2.0) -- cycle;
+\node[align=center] at (-225.00:2.75) {$[80;90)$\\$12{,}5\%$};
+\fill[cyan!60,draw=white,thick] (0,0) -- (-247.50:2.0) arc (-247.50:-270.00:2.0) -- cycle;
+\node[align=center] at (-258.75:2.75) {$[90;100]$\\$6{,}2\%$};
+\end{tikzpicture}
+\end{center}
+\end{vidumau}
