@@ -1,0 +1,544 @@
+\section{Đề ôn tập cuối học kì I – Toán 12 (Sở Hà Tĩnh) – Đề số 04}
+% Nguồn: đề thi HK1 Toán 12 năm 2026-2027, Sở GD&ĐT Hà Tĩnh (tài liệu ôn HK1 Đồng Tháp, đề 04)
+\setcounter{ex}{0}
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+%%----------Câu 1----------%%
+\begin{ex}
+	Cho hàm số $y=f(x)$ có bảng biến thiên như hình vẽ.
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[lgt=1.4,espcl=2.5]
+			{$x$/0.7,$f'(x)$/0.7,$f(x)$/2}
+			{$-\infty$,$-2$,$1$,$+\infty$}
+			\tkzTabLine{,+,0,-,0,+,}
+			\tkzTabVar{-/$-\infty$,+/$5$,-/$-2$,+/$+\infty$}
+		\end{tikzpicture}
+	\end{center}
+	Hàm số đã cho nghịch biến trên khoảng nào dưới đây?
+	\choice
+	{\True $(-2;1)$.}
+	{$(-\infty;-2)$.}
+	{$(-2;5)$.}
+	{$(1;+\infty)$.}
+	\loigiai{
+		Từ bảng biến thiên, $f'(x)<0$ với mọi $x\in(-2;1)$ nên hàm số nghịch biến trên khoảng $(-2;1)$.\\
+		Lưu ý: số $5$ là giá trị cực đại của hàm số, không phải mốc của biến $x$.
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+	Cho hàm số $y=f(x)$ liên tục trên $\mathbb{R}$, có bảng xét dấu của đạo hàm như hình vẽ dưới đây:
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[lgt=1.4,espcl=2.2]
+			{$x$/0.7,$f'(x)$/0.8}
+			{$-\infty$,$-3$,$1$,$3$,$+\infty$}
+			\tkzTabLine{,-,0,+,0,-,0,+,}
+		\end{tikzpicture}
+	\end{center}
+	Số điểm cực tiểu của hàm số $y=f(x)$ là
+	\choice
+	{$3$.}
+	{$4$.}
+	{\True $2$.}
+	{$1$.}
+	\loigiai{
+		$f'(x)$ đổi dấu từ âm sang dương khi $x$ đi qua $-3$ và khi $x$ đi qua $3$ nên hàm số đạt cực tiểu tại $x=-3$ và $x=3$.\\
+		$f'(x)$ đổi dấu từ dương sang âm khi $x$ đi qua $1$ nên hàm số đạt cực đại tại $x=1$.\\
+		Vậy hàm số có $2$ điểm cực tiểu.
+	}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}
+	Cho hàm số $y=f(x)$ liên tục trên đoạn $[-2;4]$ và có đồ thị như hình vẽ. Giá trị nhỏ nhất của hàm số trên đoạn $[-2;4]$ bằng
+	\begin{center}
+		\begin{tikzpicture}[>=stealth,line join=round,line cap=round,x=0.75cm,y=0.45cm,font=\small]
+			\draw[->] (-3,0)--(5.2,0) node[below]{$x$};
+			\draw[->] (0,-5)--(0,8.6) node[left]{$y$};
+			\draw[dashed] (-2,0)--(-2,7)--(0,7) (0,2)--(3,2)--(3,0) (0,-2)--(1,-2)--(1,0) (0,-4)--(4,-4)--(4,0);
+			\draw[thick,smooth,samples=100,domain=-2:3,variable=\x] plot (\x,{(\x-1)^2-2});
+			\draw[thick] (3,2)--(4,-4);
+			\foreach \p in {(-2,7),(1,-2),(3,2),(4,-4)} \fill \p circle (1.2pt);
+			\node[above right] at (0,0) {$O$};
+			\node[below] at (-2,0) {$-2$};
+			\node[above] at (1,0) {$1$};
+			\node[below left] at (3.05,0) {$3$};
+			\node[above] at (4,0) {$4$};
+			\node[right] at (0,7) {$7$};
+			\node[left] at (0,2) {$2$};
+			\node[left] at (0,-2) {$-2$};
+			\node[left] at (0,-4) {$-4$};
+		\end{tikzpicture}
+	\end{center}
+	\choice
+	{$-2$.}
+	{$2$.}
+	{$7$.}
+	{\True $-4$.}
+	\loigiai{
+		Trên đoạn $[-2;4]$, điểm thấp nhất của đồ thị là điểm $(4;-4)$.\\
+		Vậy $\min\limits_{[-2;4]}f(x)=f(4)=-4$.\\
+		Lưu ý: số $-2$ là giá trị cực tiểu của hàm số, đạt tại $x=1$. Giá trị này lớn hơn $f(4)=-4$ nên không phải giá trị nhỏ nhất trên đoạn $[-2;4]$.
+	}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}
+	Đường tiệm cận đứng của đồ thị hàm số $y=\dfrac{x^2+2x-3}{x-2}$ có phương trình là
+	\choice
+	{$y=2$.}
+	{\True $x=2$.}
+	{$x=-2$.}
+	{$y=-2$.}
+	\loigiai{
+		Khi $x\to 2$, tử số $x^2+2x-3$ dần tới $5$, mẫu số $x-2$ dần tới $0$ nên
+		\[ \lim\limits_{x\to 2^+}\dfrac{x^2+2x-3}{x-2}=+\infty,\quad \lim\limits_{x\to 2^-}\dfrac{x^2+2x-3}{x-2}=-\infty. \]
+		Vậy tiệm cận đứng của đồ thị hàm số là đường thẳng $x=2$.
+	}
+\end{ex}
+
+%%----------Câu 5----------%%
+\begin{ex}
+	Trong không gian $Oxyz$, cho điểm $N$ thỏa mãn $\overrightarrow{ON}=\overrightarrow{i}+3\overrightarrow{j}-4\overrightarrow{k}$. Tọa độ điểm $N$ là
+	\choice
+	{\True $N(1;3;-4)$.}
+	{$N(0;3;-4)$.}
+	{$N(-1;-3;4)$.}
+	{$N(1;3;4)$.}
+	\loigiai{
+		Theo định nghĩa, $\overrightarrow{ON}=x\overrightarrow{i}+y\overrightarrow{j}+z\overrightarrow{k}$ khi và chỉ khi $N(x;y;z)$.\\
+		Ta có $\overrightarrow{ON}=1\overrightarrow{i}+3\overrightarrow{j}-4\overrightarrow{k}$ nên $N(1;3;-4)$.
+	}
+\end{ex}
+
+%%----------Câu 6----------%%
+\begin{ex}
+	Trong không gian $Oxyz$, cho véc-tơ $\overrightarrow{a}=(1;-2;3)$. Tọa độ của véc-tơ $2\overrightarrow{a}$ là
+	\choice
+	{$(2;4;6)$.}
+	{$(-2;-4;-6)$.}
+	{$(-2;4;-6)$.}
+	{\True $(2;-4;6)$.}
+	\loigiai{
+		\[ 2\overrightarrow{a}=(2\cdot 1;2\cdot(-2);2\cdot 3)=(2;-4;6). \]
+	}
+\end{ex}
+
+%%----------Câu 7----------%%
+\begin{ex}
+	Cho mẫu số liệu ghép nhóm có phương sai bằng $36$. Độ lệch chuẩn của mẫu số liệu ghép nhóm đó bằng
+	\choice
+	{$18$.}
+	{\True $6$.}
+	{$1296$.}
+	{$72$.}
+	\loigiai{
+		Độ lệch chuẩn là căn bậc hai số học của phương sai: $s=\sqrt{36}=6$.
+	}
+\end{ex}
+
+%%----------Câu 8----------%%
+\begin{ex}
+	Cho hàm số $y=\dfrac{ax+b}{cx+d}$ với $ad-bc\neq 0$, $c\neq 0$ có đồ thị như hình vẽ. Đường tiệm cận ngang của đồ thị hàm số đã cho có phương trình là
+	\begin{center}
+		\begin{tikzpicture}[>=stealth,line join=round,line cap=round,x=0.65cm,y=0.65cm,font=\small]
+			\draw[dashed] (-4.8,-1)--(4.6,-1) (-1,-4.5)--(-1,4.6);
+			\draw[->] (-4.8,0)--(5,0) node[below]{$x$};
+			\draw[->] (0,-4.5)--(0,4.9) node[right]{$y$};
+			\draw[thick,smooth,samples=150,domain=-4.8:-1.6,variable=\x] plot (\x,{-1+2/(\x+1)});
+			\draw[thick,smooth,samples=150,domain=-0.63:4.6,variable=\x] plot (\x,{-1+2/(\x+1)});
+			\node[below right] at (0,0) {$O$};
+			\node[below left] at (-1,0) {$-1$};
+			\node[below right] at (0,-1) {$-1$};
+		\end{tikzpicture}
+	\end{center}
+	\choice
+	{$x=1$.}
+	{$x=-1$.}
+	{$y=1$.}
+	{\True $y=-1$.}
+	\loigiai{
+		Khi $x\to\pm\infty$, đồ thị tiến sát đường nét đứt nằm ngang đi qua điểm $(0;-1)$.\\
+		Vậy tiệm cận ngang của đồ thị hàm số là đường thẳng $y=-1$.\\
+		Lưu ý: đường thẳng $x=-1$ là tiệm cận đứng.
+	}
+\end{ex}
+
+%%----------Câu 9----------%%
+\begin{ex}
+	Hàm số nào có đồ thị như hình vẽ?
+	\begin{center}
+		\begin{tikzpicture}[>=stealth,line join=round,line cap=round,x=0.95cm,y=0.6cm,font=\small]
+			\draw[->] (-1.8,0)--(4,0) node[below]{$x$};
+			\draw[->] (0,-5)--(0,2.2) node[left]{$y$};
+			\draw[dashed] (1,0)--(1,-2)--(0,-2) (2,0)--(2,-4)--(0,-4);
+			\draw[thick,smooth,samples=150,domain=-1.1:3.18,variable=\x] plot (\x,{(\x)^3-3*(\x)^2});
+			\foreach \p in {(0,0),(1,-2),(2,-4)} \fill \p circle (1.2pt);
+			\node[above left] at (0,0) {$O$};
+			\node[above] at (1,0) {$1$};
+			\node[above] at (2,0) {$2$};
+			\node[left] at (0,-2) {$-2$};
+			\node[left] at (0,-4) {$-4$};
+		\end{tikzpicture}
+	\end{center}
+	\choice
+	{$y=\dfrac{x+3}{x+1}$.}
+	{$y=x^2-3x$.}
+	{\True $y=x^3-3x^2$.}
+	{$y=\dfrac{x^2+3x+2}{x-1}$.}
+	\loigiai{
+		Đồ thị là một đường liền nét, có hai điểm cực trị là $(0;0)$ và $(2;-4)$.\\
+		Hàm số $y=\dfrac{x+3}{x+1}$ không xác định tại $x=-1$, hàm số $y=\dfrac{x^2+3x+2}{x-1}$ không xác định tại $x=1$ nên loại hai hàm số này.\\
+		Đồ thị hàm số $y=x^2-3x$ là parabol, chỉ có một điểm cực trị nên loại.\\
+		Hàm số $y=x^3-3x^2$ có $y'=3x^2-6x=0\Leftrightarrow x=0$ hoặc $x=2$; $y(0)=0$, $y(1)=-2$, $y(2)=-4$, đúng với đồ thị.
+	}
+\end{ex}
+
+%%----------Câu 10----------%%
+\begin{ex}
+	Cho hình hộp $ABCD.A'B'C'D'$ (xem hình vẽ). Véc-tơ nào sau đây bằng véc-tơ $\overrightarrow{AB}$?
+	\begin{center}
+		\begin{tikzpicture}[line join=round,line cap=round,font=\small]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (-0.95,-0.95);
+			\coordinate (D) at (3,0);
+			\coordinate (C) at (2.05,-0.95);
+			\coordinate (A1) at (0.5,2.3);
+			\coordinate (B1) at (-0.45,1.35);
+			\coordinate (D1) at (3.5,2.3);
+			\coordinate (C1) at (2.55,1.35);
+			\draw[dashed] (B)--(A)--(D) (A)--(A1);
+			\draw (B)--(C)--(D)--(D1)--(A1)--(B1)--(B) (B1)--(C1)--(D1) (C)--(C1);
+			\foreach \p in {A,B,C,D,A1,B1,C1,D1} \fill (\p) circle (1pt);
+			\node[below right] at (A) {$A$};
+			\node[left] at (B) {$B$};
+			\node[below right] at (C) {$C$};
+			\node[right] at (D) {$D$};
+			\node[above] at (A1) {$A'$};
+			\node[left] at (B1) {$B'$};
+			\node[below right] at (C1) {$C'$};
+			\node[above right] at (D1) {$D'$};
+		\end{tikzpicture}
+	\end{center}
+	\choice
+	{\True $\overrightarrow{D'C'}$.}
+	{$\overrightarrow{AD}$.}
+	{$\overrightarrow{CD}$.}
+	{$\overrightarrow{BC}$.}
+	\loigiai{
+		$ABCD$ và $DCC'D'$ là các hình bình hành nên $\overrightarrow{AB}=\overrightarrow{DC}=\overrightarrow{D'C'}$.\\
+		Lưu ý: $\overrightarrow{CD}=-\overrightarrow{AB}$; hai véc-tơ này cùng độ dài nhưng ngược hướng nên không bằng nhau.
+	}
+\end{ex}
+
+%%----------Câu 11----------%%
+\begin{ex}
+	Trong không gian $Oxyz$, điểm nào sau đây thuộc trục $Oz$?
+	\choice
+	{$N(0;4;0)$.}
+	{$P(3;0;0)$.}
+	{$Q(0;4;5)$.}
+	{\True $M(0;0;2)$.}
+	\loigiai{
+		Điểm thuộc trục $Oz$ có hoành độ và tung độ đều bằng $0$, tức là có dạng $(0;0;z)$.\\
+		Trong bốn điểm đã cho, chỉ có điểm $M(0;0;2)$ thỏa mãn.
+	}
+\end{ex}
+
+%%----------Câu 12----------%%
+\begin{ex}
+	Sau khi khảo sát về thời gian tự học của $42$ học sinh trong một ngày, người ta thu được mẫu số liệu ghép nhóm như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian (phút) & $[0;30)$ & $[30;60)$ & $[60;90)$ & $[90;120)$ & $[120;150)$ \\
+			\hline
+			Số học sinh & $5$ & $9$ & $12$ & $10$ & $6$ \\
+			\hline
+		\end{tabular}
+	\end{center}
+	Khoảng biến thiên của mẫu số liệu ghép nhóm đó bằng
+	\choice
+	{$120$.}
+	{$30$.}
+	{\True $150$.}
+	{$12$.}
+	\loigiai{
+		Khoảng biến thiên bằng đầu mút phải của nhóm cuối trừ đầu mút trái của nhóm đầu:
+		\[ R=150-0=150\text{ (phút)}. \]
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+%%----------Câu 1----------%%
+\begin{ex}
+	Cho hàm số $y=f(x)=x^3-3x^2+2$.
+	\choiceTF[t]
+	{\True Tập xác định của hàm số đã cho là $\mathbb{R}$.}
+	{$f(2)=0$.}
+	{\True Hàm số đã cho nghịch biến trên khoảng $(0;2)$.}
+	{Giá trị nhỏ nhất của hàm số đã cho trên đoạn $[1;3]$ bằng $0$.}
+	\loigiai{
+		Ta có $f'(x)=3x^2-6x=3x(x-2)$; $f'(x)=0\Leftrightarrow x=0$ hoặc $x=2$.
+		\begin{itemchoice}
+			\itemch Đúng. $f(x)$ là hàm đa thức nên có tập xác định là $\mathbb{R}$.
+			\itemch Sai. $f(2)=2^3-3\cdot 2^2+2=-2$, không phải $0$.
+			\itemch Đúng. $f'(x)=3x(x-2)<0$ với mọi $x\in(0;2)$ nên hàm số nghịch biến trên khoảng $(0;2)$.
+			\itemch Sai. Trên khoảng $(1;3)$, $f'(x)=0\Leftrightarrow x=2$.\\
+			Ta có $f(1)=0$; $f(2)=-2$; $f(3)=2$ nên $\min\limits_{[1;3]}f(x)=f(2)=-2$, không phải $0$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+	Trong không gian $Oxyz$, cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có đỉnh $A$ trùng với gốc tọa độ $O$, các đỉnh $B$, $D$, $A'$ lần lượt nằm trên các tia $Ox$, $Oy$, $Oz$ và tọa độ các đỉnh $B(2;0;0)$, $D'(0;4;3)$ (xem hình vẽ).
+	\begin{center}
+		\begin{tikzpicture}[>=stealth,line join=round,line cap=round,font=\small]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (-0.9,-1.1);
+			\coordinate (D) at (3.2,0);
+			\coordinate (C) at (2.3,-1.1);
+			\coordinate (A1) at (0,2.3);
+			\coordinate (B1) at (-0.9,1.2);
+			\coordinate (D1) at (3.2,2.3);
+			\coordinate (C1) at (2.3,1.2);
+			\draw[dashed] (B)--(A)--(D) (A)--(A1);
+			\draw (B)--(C)--(D)--(D1)--(A1)--(B1)--(B) (B1)--(C1)--(D1) (C)--(C1);
+			\draw[->] (B)--(-1.4,-1.71) node[left]{$x$};
+			\draw[->] (D)--(4.2,0) node[below]{$y$};
+			\draw[->] (A1)--(0,3.1) node[right]{$z$};
+			\foreach \p in {A,B,C,D,A1,B1,C1,D1} \fill (\p) circle (1pt);
+			\node[below right] at (A) {$A$};
+			\node[above left] at (B) {$B$};
+			\node[below right] at (C) {$C$};
+			\node[below right] at (D) {$D$};
+			\node[above left] at (A1) {$A'$};
+			\node[left] at (B1) {$B'$};
+			\node[below right] at (C1) {$C'$};
+			\node[above right] at (D1) {$D'$};
+		\end{tikzpicture}
+	\end{center}
+	\choiceTF[t]
+	{Tọa độ điểm $D$ là $(4;0;0)$.}
+	{\True Tọa độ của véc-tơ $\overrightarrow{BD'}$ là $(-2;4;3)$.}
+	{\True Tọa độ trung điểm của đoạn thẳng $BD'$ là $\left(1;2;\dfrac{3}{2}\right)$.}
+	{\True Độ dài đoạn $AC'$ bằng $\sqrt{29}$.}
+	\loigiai{
+		Điểm $D$ thuộc tia $Oy$, điểm $A'$ thuộc tia $Oz$ và $ADD'A'$ là hình chữ nhật có $D'(0;4;3)$ nên $D(0;4;0)$ và $A'(0;0;3)$.
+		\begin{itemchoice}
+			\itemch Sai. Tọa độ điểm $D$ là $(0;4;0)$, không phải $(4;0;0)$.
+			\itemch Đúng. $\overrightarrow{BD'}=(0-2;4-0;3-0)=(-2;4;3)$.
+			\itemch Đúng. Trung điểm của đoạn thẳng $BD'$ có tọa độ là $\left(\dfrac{2+0}{2};\dfrac{0+4}{2};\dfrac{0+3}{2}\right)=\left(1;2;\dfrac{3}{2}\right)$.
+			\itemch Đúng. Theo quy tắc hình hộp, $\overrightarrow{AC'}=\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}=(2;4;3)$.\\
+			Vậy $AC'=\sqrt{2^2+4^2+3^2}=\sqrt{29}$.\\
+			Nhận xét: hình hộp chữ nhật có bốn đường chéo bằng nhau nên $AC'=BD'$, có thể tính độ dài này từ tọa độ của véc-tơ $\overrightarrow{BD'}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+%%----------Câu 1----------%%
+\begin{ex}
+	Thời gian sử dụng mạng xã hội trong một ngày của $42$ học sinh được thống kê theo bảng ghép nhóm sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian sử dụng (phút) & $[20;25)$ & $[25;30)$ & $[30;35)$ & $[35;40)$ & $[40;45)$ \\
+			\hline
+			Số học sinh & $5$ & $8$ & $15$ & $8$ & $6$ \\
+			\hline
+		\end{tabular}
+	\end{center}
+	Tính khoảng tứ phân vị của mẫu số liệu ghép nhóm trên.
+	\shortans[oly]{$8{,}75$}
+	\loigiai{
+		Cỡ mẫu $n=42$.\\
+		$\dfrac{n}{4}=10{,}5$; nhóm đầu có tần số $5<10{,}5$, hai nhóm đầu có tần số tích lũy $5+8=13>10{,}5$ nên nhóm chứa $Q_1$ là nhóm $[25;30)$:
+		\[ Q_1=25+\dfrac{10{,}5-5}{8}\cdot(30-25)=28{,}4375. \]
+		$\dfrac{3n}{4}=31{,}5$; ba nhóm đầu có tần số tích lũy $28<31{,}5$, bốn nhóm đầu có $36>31{,}5$ nên nhóm chứa $Q_3$ là nhóm $[35;40)$:
+		\[ Q_3=35+\dfrac{31{,}5-28}{8}\cdot(40-35)=37{,}1875. \]
+		Vậy $\Delta_Q=Q_3-Q_1=37{,}1875-28{,}4375=8{,}75$ (phút).\\
+		Lưu ý: không làm tròn $Q_1$, $Q_3$ trước khi trừ, vì khi đó kết quả có thể lệch.
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+	Một nhà máy sản xuất $x$ sản phẩm trong một ngày ($x\in\mathbb{N}^*$, $x\le 200$) với tổng chi phí là $C(x)=0{,}01x^3-0{,}95x^2+30x+1000$ (nghìn đồng) và giá bán mỗi sản phẩm là $p(x)=150-0{,}5x$ (nghìn đồng). Giả sử toàn bộ sản phẩm sản xuất ra đều bán hết. Lợi nhuận lớn nhất mà nhà máy đạt được trong một ngày là bao nhiêu nghìn đồng?
+	\shortans[oly]{$6360$}
+	\loigiai{
+		Doanh thu khi bán hết $x$ sản phẩm là $x\cdot p(x)=150x-0{,}5x^2$ (nghìn đồng). Lợi nhuận của nhà máy (nghìn đồng) là
+		\[ L(x)=150x-0{,}5x^2-C(x)=-0{,}01x^3+0{,}45x^2+120x-1000. \]
+		Xét hàm số $L(x)$ trên đoạn $[1;200]$: $L'(x)=-0{,}03x^2+0{,}9x+120$;
+		\[ L'(x)=0\Leftrightarrow x^2-30x-4000=0\Leftrightarrow x=80\text{ hoặc }x=-50. \]
+		Trên đoạn $[1;200]$ chỉ có nghiệm $x=80$.\\
+		$L'(x)>0$ khi $1\le x<80$ và $L'(x)<0$ khi $80<x\le 200$. Do đó $L(x)$ đạt giá trị lớn nhất tại $x=80$ (thỏa mãn $x\in\mathbb{N}^*$):
+		\[ L(80)=-0{,}01\cdot 80^3+0{,}45\cdot 80^2+120\cdot 80-1000=6360. \]
+		Vậy lợi nhuận lớn nhất trong một ngày là $6360$ nghìn đồng.
+	}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}
+	Một khối đồ chơi có dạng khối lăng trụ $ABC.A'B'C'$ với đáy $ABC$ là tam giác vuông cân tại $A$, cạnh bên $AA'=25$ cm và hình chiếu vuông góc của đỉnh $A'$ lên mặt phẳng $(ABC)$ trùng với trung điểm $M$ của đoạn thẳng $BC$. Thể tích lớn nhất của khối đồ chơi bằng bao nhiêu $\mathrm{cm}^3$? (Không làm tròn các kết quả phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng đơn vị).
+	\shortans[oly]{$6014$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[line join=round,line cap=round,font=\small]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (1,-1.5);
+				\coordinate (C) at (3.8,0);
+				\coordinate (M) at (2.4,-0.75);
+				\coordinate (A1) at (2.4,2.85);
+				\coordinate (B1) at (3.4,1.35);
+				\coordinate (C1) at (6.2,2.85);
+				\draw[dashed] (A)--(C) (A)--(M) (A1)--(M);
+				\draw (A)--(B)--(C)--(C1)--(A1)--(A) (B)--(B1)--(C1) (A1)--(B1);
+				\draw (2.4,-0.5)--(2.16,-0.425)--(2.16,-0.675);
+				\foreach \p in {A,B,C,M,A1,B1,C1} \fill (\p) circle (1pt);
+				\node[left] at (A) {$A$};
+				\node[below left] at (B) {$B$};
+				\node[right] at (C) {$C$};
+				\node[below right] at (M) {$M$};
+				\node[above] at (A1) {$A'$};
+				\node[below right] at (B1) {$B'$};
+				\node[right] at (C1) {$C'$};
+				\node[above left] at (1.2,1.43) {$25$ cm};
+				\node[below] at (1.2,-0.38) {$x$};
+			\end{tikzpicture}
+		\end{center}
+		Đặt $AM=x$ (cm). Tam giác $ABC$ vuông cân tại $A$ và $M$ là trung điểm của $BC$ nên $AM\perp BC$ và $BC=2AM=2x$. Diện tích đáy là
+		\[ S_{ABC}=\dfrac{1}{2}\cdot AM\cdot BC=\dfrac{1}{2}\cdot x\cdot 2x=x^2. \]
+		Vì $A'M\perp(ABC)$ nên $A'M$ là chiều cao của lăng trụ và tam giác $A'MA$ vuông tại $M$. Suy ra
+		\[ A'M=\sqrt{AA'^2-AM^2}=\sqrt{625-x^2},\quad 0<x<25. \]
+		Thể tích của khối đồ chơi là $V(x)=S_{ABC}\cdot A'M=x^2\sqrt{625-x^2}$ $(\mathrm{cm}^3)$. Đạo hàm:
+		\[ V'(x)=2x\sqrt{625-x^2}-\dfrac{x^3}{\sqrt{625-x^2}}=\dfrac{x\left(1250-3x^2\right)}{\sqrt{625-x^2}}. \]
+		Trên khoảng $(0;25)$, $V'(x)=0\Leftrightarrow x^2=\dfrac{1250}{3}\Leftrightarrow x=\dfrac{25\sqrt{6}}{3}$.\\
+		$V'(x)$ đổi dấu từ dương sang âm khi $x$ đi qua $\dfrac{25\sqrt{6}}{3}$ nên $V(x)$ đạt giá trị lớn nhất tại điểm này:
+		\[ V_{\max}=\dfrac{1250}{3}\cdot\sqrt{625-\dfrac{1250}{3}}=\dfrac{31250\sqrt{3}}{9}\approx 6014{,}07. \]
+		Vậy thể tích lớn nhất của khối đồ chơi khoảng $6014\ \mathrm{cm}^3$.
+	}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}
+	Trong không gian $Oxyz$, đơn vị trên mỗi trục là mét, một tấm tròn có chất liệu chắn các tín hiệu sóng giữa các flycam được mô hình hóa nằm trên mặt phẳng tọa độ $(Oxy)$, có tâm là gốc tọa độ $O$ và bán kính $r=6$. Ở cùng một thời điểm, flycam thứ nhất bắt đầu chuyển động từ điểm $A(2;-16;-3)$ với véc-tơ vận tốc $\overrightarrow{u}=(0;2;0)$ và flycam thứ hai bắt đầu chuyển động từ điểm $B(26;0;3)$ với véc-tơ vận tốc $\overrightarrow{v}=(-2;0;0)$. Biết đơn vị của các vận tốc là m/s (xem hình vẽ).
+	\begin{center}
+		\begin{tikzpicture}[>=stealth,line join=round,line cap=round,font=\small]
+			\draw[fill=gray!40] (3.8,1.9) ellipse (1.5 and 0.52);
+			\fill (3.8,1.9) circle (1.2pt) node[above right] {$O$};
+			\fill (0,2.9) circle (1.2pt) node[below] {$B$};
+			\draw[dashed,->] (0,2.9)--(5.8,4.8) node[pos=0.92,above] {$\overrightarrow{v}$};
+			\fill (1,0) circle (1.2pt) node[left] {$A$};
+			\draw[dashed,->] (1,0)--(5.8,0) node[pos=0.9,below] {$\overrightarrow{u}$};
+		\end{tikzpicture}
+	\end{center}
+	Khoảng thời gian hai flycam không nhận được tín hiệu sóng của nhau là bao nhiêu giây? Cho rằng hai flycam chỉ truyền tín hiệu sóng theo đường thẳng và thời gian không nhận được tín hiệu của nhau chỉ xét khi bị chắn bởi tấm tròn nói trên.
+	\shortans[oly]{$6$}
+	\loigiai{
+		Sau $t$ giây ($t\ge 0$), flycam thứ nhất ở vị trí $M(2;-16+2t;-3)$, flycam thứ hai ở vị trí $N(26-2t;0;3)$.\\
+		Cao độ của $M$ và $N$ lần lượt là $-3$ và $3$ nên đoạn thẳng $MN$ cắt mặt phẳng $(Oxy)$ tại trung điểm $I$ của $MN$:
+		\[ I\left(\dfrac{2+26-2t}{2};\dfrac{-16+2t+0}{2};\dfrac{-3+3}{2}\right)=(14-t;t-8;0). \]
+		Hai flycam không nhận được tín hiệu của nhau khi và chỉ khi $I$ thuộc tấm tròn, tức là $OI\le 6$:
+		\[ (14-t)^2+(t-8)^2\le 36\Leftrightarrow 2t^2-44t+224\le 0\Leftrightarrow t^2-22t+112\le 0\Leftrightarrow 8\le t\le 14. \]
+		Vậy khoảng thời gian hai flycam không nhận được tín hiệu của nhau là $14-8=6$ (giây).\\
+		Lưu ý: hai flycam chuyển động cùng lúc nên phải dùng chung một biến thời gian $t$ cho cả hai vị trí $M$ và $N$.
+	}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+%%----------Bài 1----------%%
+\begin{bt}
+	Tìm tọa độ điểm cực tiểu của đồ thị hàm số $y=f(x)=\dfrac{x^2-2x+2}{x-1}$.
+	\loigiai{
+		Hàm số xác định khi $x\neq 1$. Đạo hàm của hàm số là
+		\[ y'=\dfrac{(2x-2)(x-1)-\left(x^2-2x+2\right)}{(x-1)^2}=\dfrac{x^2-2x}{(x-1)^2};\quad y'=0\Leftrightarrow x=0\text{ hoặc }x=2. \]
+		Bảng biến thiên:
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[lgt=1.2,espcl=2.2]
+				{$x$/0.7,$y'$/0.7,$y$/2}
+				{$-\infty$,$0$,$1$,$2$,$+\infty$}
+				\tkzTabLine{,+,0,-,d,-,0,+,}
+				\tkzTabVar{-/$-\infty$,+/$-2$,-D+/$-\infty$/$+\infty$,-/$2$,+/$+\infty$}
+			\end{tikzpicture}
+		\end{center}
+		Hàm số đạt cực tiểu tại $x=2$ và $y(2)=2$.\\
+		Vậy điểm cực tiểu của đồ thị hàm số có tọa độ là $(2;2)$.\\
+		Nhận xét: giá trị cực tiểu ($2$) lớn hơn giá trị cực đại ($-2$). Điều này vẫn xảy ra được vì hàm số gián đoạn tại $x=1$.
+	}
+\end{bt}
+
+%%----------Bài 2----------%%
+\begin{bt}
+	Trong không gian $Oxyz$, cho tam giác $ABC$ có $A(3;-1;2)$, $B(2;0;-3)$ và $C(4;4;3)$.
+	\begin{enumerate}[a)]
+		\item Tính tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{AC}$.
+		\item Tìm tọa độ điểm $D$ sao cho tứ giác $ABDC$ là hình thoi.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\overrightarrow{AB}=(-1;1;-5)$ và $\overrightarrow{AC}=(1;5;1)$ nên
+			\[ \overrightarrow{AB}\cdot\overrightarrow{AC}=(-1)\cdot 1+1\cdot 5+(-5)\cdot 1=-1. \]
+			\item Tứ giác $ABDC$ là hình thoi nên trước hết là hình bình hành, do đó $\overrightarrow{BD}=\overrightarrow{AC}=(1;5;1)$.\\
+			Suy ra $D(2+1;0+5;-3+1)$, tức là $D(3;5;-2)$.\\
+			Mặt khác, $AB=\sqrt{(-1)^2+1^2+(-5)^2}=3\sqrt{3}$ và $AC=\sqrt{1^2+5^2+1^2}=3\sqrt{3}$ nên $AB=AC$. Hình bình hành $ABDC$ có hai cạnh kề bằng nhau nên là hình thoi.\\
+			Vậy $D(3;5;-2)$.
+		\end{enumerate}
+		Lưu ý: thứ tự đỉnh là $ABDC$ nên $\overrightarrow{BD}=\overrightarrow{AC}$. Nếu đọc nhầm thành hình thoi $ABCD$ thì ra điểm $D$ khác.
+	}
+\end{bt}
+
+%%----------Bài 3----------%%
+\begin{bt}
+	Một người cứu hộ đứng tại điểm $A$ trên bãi cát, cách mép nước $15$ m (mép nước được coi là đường thẳng $\Delta$). Một người gặp nạn trên biển ở điểm $B$, cách mép nước $24$ m (cho rằng người gặp nạn không dịch chuyển trong quá trình cứu hộ). Gọi $H$, $K$ lần lượt là hình chiếu của $A$, $B$ trên đường thẳng $\Delta$, biết $HK=27$ m. Người cứu hộ chạy trên cát với vận tốc trung bình $5$ m/s đến điểm $M$ trên đoạn $HK$ rồi bơi thẳng đến $B$ với vận tốc trung bình $1{,}75$ m/s (tham khảo hình vẽ).
+	\begin{center}
+		\begin{tikzpicture}[>=stealth,line join=round,line cap=round,font=\small,x=0.16cm,y=0.13cm]
+			\fill[gray!15] (-5,0) rectangle (33,19);
+			\fill[gray!40] (-5,-28) rectangle (33,0);
+			\coordinate (H) at (0,0);
+			\coordinate (K) at (27,0);
+			\coordinate (A) at (0,15);
+			\coordinate (B) at (27,-24);
+			\coordinate (M) at (20,0);
+			\draw (-5,0)--(33,0) node[right] {$\Delta$};
+			\draw[dashed] (A)--(H) (B)--(K);
+			\draw[thick] (A)--(M)--(B);
+			\draw (1.6,0)--(1.6,2)--(0,2) (25.4,0)--(25.4,-2)--(27,-2);
+			\draw[<->] (-2.5,0)--(-2.5,15);
+			\draw[<->] (30,0)--(30,-24);
+			\node[left] at (-5,7.5) {$15$ m};
+			\node[right] at (33,-12) {$24$ m};
+			\foreach \p in {A,B,H,K,M} \fill (\p) circle (1.2pt);
+			\node[above right] at (A) {$A$};
+			\node[below] at (H) {$H$};
+			\node[above] at (M) {$M$};
+			\node[above] at (K) {$K$};
+			\node[left] at (B) {$B$};
+			\node at (20,14) {cát};
+			\node at (7,-14) {nước};
+		\end{tikzpicture}
+	\end{center}
+	Thời gian ngắn nhất để người cứu hộ đến chỗ người gặp nạn là bao nhiêu giây?
+	\loigiai{
+		Đặt $HM=x$ (m), $0\le x\le 27$. Khi đó $MK=27-x$ (m) và
+		\[ AM=\sqrt{x^2+15^2}=\sqrt{x^2+225},\quad MB=\sqrt{(27-x)^2+24^2}=\sqrt{(27-x)^2+576}. \]
+		Vì $1{,}75=\dfrac{7}{4}$ nên thời gian để người cứu hộ đến chỗ người gặp nạn (tính bằng giây) là
+		\[ T(x)=\dfrac{\sqrt{x^2+225}}{5}+\dfrac{4\sqrt{(27-x)^2+576}}{7},\quad 0\le x\le 27. \]
+		Đạo hàm:
+		\[ T'(x)=\dfrac{x}{5\sqrt{x^2+225}}-\dfrac{4(27-x)}{7\sqrt{(27-x)^2+576}}. \]
+		Ta có $T'(20)=\dfrac{20}{5\cdot 25}-\dfrac{4\cdot 7}{7\cdot 25}=\dfrac{4}{25}-\dfrac{4}{25}=0$.\\
+		Trên đoạn $[0;27]$, khi $x$ tăng thì $\dfrac{x}{\sqrt{x^2+225}}$ tăng còn $\dfrac{27-x}{\sqrt{(27-x)^2+576}}$ giảm, nên $T'(x)$ đồng biến. Do đó $x=20$ là nghiệm duy nhất của phương trình $T'(x)=0$; $T'(x)<0$ khi $0\le x<20$ và $T'(x)>0$ khi $20<x\le 27$.\\
+		Vậy $T(x)$ đạt giá trị nhỏ nhất tại $x=20$:
+		\[ T(20)=\dfrac{25}{5}+\dfrac{4\cdot 25}{7}=\dfrac{135}{7}\approx 19{,}29. \]
+		Thời gian ngắn nhất là $\dfrac{135}{7}$ giây (khoảng $19{,}29$ giây), khi điểm $M$ cách $H$ một khoảng $20$ m.
+	}
+\end{bt}
