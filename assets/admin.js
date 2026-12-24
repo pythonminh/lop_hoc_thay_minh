@@ -126,7 +126,13 @@
   }
   async function askPw(auth) {
     if (PW) return PW;
-    const p = prompt("Nhập mật khẩu ADMIN để mã hóa và lưu khóa cho mọi máy:"); if (p == null) return "";
+    const p = await new Promise(res => { // hộp nhập trong trang (prompt() trên máy tính bảng không có ô nhập)
+      const d = document.createElement("dialog"); d.className = "examDlg"; let v = null;
+      d.innerHTML = `<form method="dialog"><h3>🔐 Mật khẩu ADMIN</h3><p class="muted sm">Nhập mật khẩu ADMIN để mã hóa và lưu khóa cho mọi máy.</p><input id="pwI" type="password" autocomplete="current-password" style="width:100%"><div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button type="button" class="btn primary" id="pwOk">Xác nhận</button></div></form>`;
+      document.body.append(d); d.showModal(); const i = d.querySelector("#pwI"); setTimeout(() => i.focus(), 60);
+      d.querySelector("#pwOk").onclick = () => { v = i.value; d.close(); }; i.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); v = i.value; d.close(); } };
+      d.addEventListener("close", () => { d.remove(); res(v); });
+    }); if (p == null) return "";
     if (await pbkdf2(p, auth.salt, auth.iter) !== auth.hash) { alert("Sai mật khẩu."); return ""; }
     return PW = p;
   }
@@ -898,7 +904,7 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
   async function addAiKey(k) {
     const add = String(k).split(/[\s,;]+/).filter(Boolean); if (!add.length) throw Error("Chưa nhập khóa.");
     const bad = add.filter(x => !(/^AIza[\w-]{20,}$/.test(x) || isCl(x))); if (bad.length) throw Error("Khóa không đúng dạng: Gemini bắt đầu bằng AIza…, Claude bắt đầu bằng sk-ant-…");
-    const all = [...new Set([...keyList(), ...add])], saved = await setGeminiKey(all.join("\n")); return { saved, total: all.length };
+    const all = [...new Set([...keyList(), ...add])]; let saved = false; try { saved = await setGeminiKey(all.join("\n")); } catch (e) { console.warn(e); set(K.gm, all.join("\n")); } return { saved, total: all.length };
   }
   async function setGeminiKey(key) {
     key = String(key).split(/[\s,;]+/).filter(Boolean).join("\n"); for (const k in rest) delete rest[k]; set(K.gm, key);

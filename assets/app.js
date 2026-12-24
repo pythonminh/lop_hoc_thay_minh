@@ -264,7 +264,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=43"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=44"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1120,7 +1120,7 @@
     let tm; ta.oninput = () => { clearTimeout(tm); tm = setTimeout(prev, 400); }; prev();
     const run = async m => {
       if (!window.LHMAdmin.hasAI()) {
-        const key = (prompt("Chưa có khóa Gemini API.\nTạo miễn phí tại aistudio.google.com/apikey rồi dán vào đây (chỉ cần làm một lần):") || "").trim();
+        const key = (await askKeyText());
         if (!key) return;
         try { await window.LHMAdmin.setGeminiKey(key); } catch {}
       }
@@ -1428,7 +1428,7 @@
     const aiSt = box.querySelector(".aiSt");
     for (const b of box.querySelectorAll("[data-ai]")) b.onclick = async () => {
       if (!window.LHMAdmin.hasAI()) {
-        const k = (prompt("Chưa có khóa Gemini API.\nTạo miễn phí tại aistudio.google.com/apikey rồi dán vào đây (chỉ cần làm một lần):") || "").trim();
+        const k = (await askKeyText());
         if (!k) return;
         try { const ok = await window.LHMAdmin.setGeminiKey(k); toast(ok ? "Đã lưu khóa Gemini cho mọi máy." : "Đã lưu khóa Gemini trên máy này."); }
         catch (e) { toast("Đã lưu khóa trên máy này (chưa lưu lên web: " + e.message + ")"); }
@@ -2225,7 +2225,7 @@
     paint();
     async function suggest(onlyEmpty) {
       try { await loadAdminJs(); } catch {}
-      if (!window.LHMAdmin?.hasAI()) { const k = (prompt("Chưa có khóa Gemini API. Dán khóa vào đây (một lần):") || "").trim(); if (!k) return; try { await window.LHMAdmin.setGeminiKey(k); } catch {} }
+      if (!window.LHMAdmin?.hasAI()) { const k = (await askKeyText()); if (!k) return; try { await window.LHMAdmin.setGeminiKey(k); } catch {} }
       const list = qs.filter(q => !onlyEmpty || !q.level);
       if (!list.length) { st.textContent = "Câu nào cũng đã có mức độ."; return; }
       const btns = d.querySelectorAll("#lvAI,#lvKeep"); btns.forEach(b => b.disabled = true);
@@ -2315,9 +2315,21 @@ ${items}`;
     if (rwNorm(a.solution) && !rwNorm(b.solution)) return "AI làm mất lời giải";
     return "";
   }
+  // hộp nhập khóa AI trong trang (prompt() của trình duyệt trên máy tính bảng/ứng dụng không có ô nhập)
+  function askKeyText() {
+    return new Promise(res => {
+      const d = document.createElement("dialog"); d.className = "examDlg"; let v = "";
+      d.innerHTML = `<form method="dialog"><h3>🔑 Thêm khóa AI</h3><p class="muted sm">Dán khóa Gemini (bắt đầu bằng <code>AIza</code>) hoặc Claude (bắt đầu bằng <code>sk-ant-</code>). Nhiều khóa: mỗi khóa một dòng. Khóa mới được THÊM vào khóa đang có; khóa nào hết lượt máy tự chuyển sang khóa sau. Khóa Gemini miễn phí tạo tại aistudio.google.com/apikey.</p>
+        <textarea id="akT" rows="4" style="width:100%" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="AIza… hoặc sk-ant-…"></textarea>
+        <div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button type="button" class="btn primary" id="akOk">Lưu khóa</button></div></form>`;
+      document.body.append(d); d.showModal();
+      d.querySelector("#akOk").onclick = () => { v = d.querySelector("#akT").value.trim(); d.close(); };
+      d.addEventListener("close", () => { d.remove(); res(v); }); setTimeout(() => d.querySelector("#akT").focus(), 60);
+    });
+  }
   async function askAiKey(st) {
     await loadAdminJs();
-    const k = (prompt("Dán khóa Gemini (AIza…) hoặc Claude (sk-ant-…). Nhiều khóa thì cách nhau bằng dấu cách. Khóa mới được THÊM vào các khóa đang có; khóa nào hết lượt máy tự chuyển sang khóa sau.") || "").trim(); if (!k) return false;
+    const k = (await askKeyText()); if (!k) return false;
     try { const r = await window.LHMAdmin.addAiKey(k); toast(r.saved ? `Đã thêm khóa (tổng ${r.total}), lưu cho mọi máy.` : `Đã thêm khóa (tổng ${r.total}) trên máy này.`); if (st) st.textContent = `🔑 Đã có ${r.total} khóa AI. Bấm Chạy AI để chạy tiếp.`; return true; }
     catch (e) { if (st) st.textContent = "⚠️ " + e.message; return false; }
   }
@@ -2377,7 +2389,7 @@ ${items}`;
       const nos = boxes().filter(x => x.checked && !results.has(x.dataset.no)).map(x => x.dataset.no), mode = $d("#rwMode").value; if (!nos.length) return;
       try { await loadAdminJs(); await loadAskJs(); } catch (e) { st.textContent = "⚠️ " + e.message; return; }
       if (adm && !window.LHMAdmin.hasAI()) {
-        const k = (prompt("Chưa có khóa Gemini API. Dán khóa vào đây (một lần):") || "").trim(); if (!k) return;
+        const k = (await askKeyText()); if (!k) return;
         try { await window.LHMAdmin.setGeminiKey(k); } catch {}
       }
       stop = false; $d("#rwRun").disabled = true; $d("#rwStop").hidden = false; boxes().forEach(x => x.disabled = true); $d("#rwMode").disabled = true;
@@ -2518,7 +2530,7 @@ ${items}`;
       if (!groups.length) return; const btn = $d("#ddAI"); btn.disabled = true;
       try {
         await loadAdminJs();
-        if (!window.LHMAdmin.hasAI()) { const k = (prompt("Chưa có khóa Gemini API. Dán khóa vào đây (một lần):") || "").trim(); if (!k) return; try { await window.LHMAdmin.setGeminiKey(k); } catch {} }
+        if (!window.LHMAdmin.hasAI()) { const k = (await askKeyText()); if (!k) return; try { await window.LHMAdmin.setGeminiKey(k); } catch {} }
         const cut = (t, n) => { t = String(t || "").replace(/\\True\s*/g, "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n) + "…" : t; };
         for (let i = 0; i < groups.length; i += 8) {
           st.textContent = `🤖 AI đang đọc nhóm ${i + 1}–${Math.min(groups.length, i + 8)}/${groups.length}…`;
