@@ -1,0 +1,290 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài:  Bài 11. Nguyên hàm · Nguyên hàm của hàm số lượng giác
+% Số câu: 12
+% Nguồn: Claude tự soạn theo SGK Toán 12 Kết nối tri thức (Bài 11. Nguyên hàm); mọi đáp án đã được kiểm bằng phần mềm đại số
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%----------Câu 1----------%
+\begin{ex}
+% Mức: VD
+Họ nguyên hàm của hàm số $f(x)=3\cos x + 5\sin x + \dfrac{4}{\cos^2 x} + 1$ là
+\choice
+{$x + 3\sin x - 5\cos x + 4\cot x+C$}
+{$x - 3\sin x - 5\cos x + 4\tan x+C$}
+{$x - 8\cos x + 4\tan x+C$}
+{\True $x + 3\sin x - 5\cos x + 4\tan x+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int k\,dx=kx+C.\]
+
+\[\int \sin x\,dx=-\cos x+C.\]
+
+\[\int \cos x\,dx=\sin x+C.\]
+
+\[\int \dfrac{1}{\cos^2x}\,dx=\tan x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(3\cos x + 5\sin x + \dfrac{4}{\cos^2 x} + 1\right)dx=x + 3\sin x - 5\cos x + 4\tan x+C.\]
+
+Vậy $\int f(x)\,dx=x + 3\sin x - 5\cos x + 4\tan x+C$.
+}
+\end{ex}
+
+%----------Câu 2----------%
+\begin{ex}
+% Mức: NB
+Nguyên hàm $\displaystyle\int\left(4\sin x\right)\mathrm{d}x$ bằng
+\choice
+{$4\cos x+C$}
+{\True $-4\cos x+C$}
+{$-4\sin x+C$}
+{$4\sin x+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int \sin x\,dx=-\cos x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(4\sin x\right)dx=-4\cos x+C.\]
+
+Vậy $\int f(x)\,dx=-4\cos x+C$.
+}
+\end{ex}
+
+%----------Câu 3----------%
+\begin{ex}
+% Mức: NB
+Họ nguyên hàm của hàm số $f(x)=\dfrac{1}{\sin^2 x}$ là
+\choice
+{$\cot x+C$}
+{\True $-\cot x+C$}
+{$-\dfrac{1}{\sin^2 x}+C$}
+{$-\tan x+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int \dfrac{1}{\sin^2x}\,dx=-\cot x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(\dfrac{1}{\sin^2 x}\right)dx=-\cot x+C.\]
+
+Vậy $\int f(x)\,dx=-\cot x+C$.
+}
+\end{ex}
+
+%----------Câu 4----------%
+\begin{ex}
+% Mức: VD
+Họ tất cả các nguyên hàm của hàm số $f(x)=-\sin x + 2\cos x + \dfrac{1}{\cos^2 x}$ là
+\choice
+{$\cos x - 2\sin x + \tan x+C$}
+{$\sin x + \tan x+C$}
+{\True $\cos x + 2\sin x + \tan x+C$}
+{$3\cos x + \tan x+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int \sin x\,dx=-\cos x+C.\]
+
+\[\int \cos x\,dx=\sin x+C.\]
+
+\[\int \dfrac{1}{\cos^2x}\,dx=\tan x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(-\sin x + 2\cos x + \dfrac{1}{\cos^2 x}\right)dx=\cos x + 2\sin x + \tan x+C.\]
+
+Vậy $\int f(x)\,dx=\cos x + 2\sin x + \tan x+C$.
+}
+\end{ex}
+
+%----------Câu 5----------%
+\begin{ex}
+% Mức: VD
+Tìm nguyên hàm của hàm số $f(x)=4\cos x + \dfrac{1}{\sin^2 x} - 2\sin x + 4x$.
+\choice
+{\True $2x^2 + 4\sin x - \cot x + 2\cos x+C$}
+{$2x + 4\sin x - \cot x + 2\cos x+C$}
+{$2x^2 + 4\sin x - \tan x + 2\cos x+C$}
+{$2x^2 + 4\sin x - \dfrac{1}{\sin^2 x} + 2\cos x+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+\[\int \sin x\,dx=-\cos x+C.\]
+
+\[\int \cos x\,dx=\sin x+C.\]
+
+\[\int \dfrac{1}{\sin^2x}\,dx=-\cot x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(4\cos x + \dfrac{1}{\sin^2 x} - 2\sin x + 4x\right)dx=2x^2 + 4\sin x - \cot x + 2\cos x+C.\]
+
+Vậy $\int f(x)\,dx=2x^2 + 4\sin x - \cot x + 2\cos x+C$.
+}
+\end{ex}
+
+%----------Câu 6----------%
+\begin{ex}
+% Mức: NB
+Kết quả của $\displaystyle\int\left(2\sin x\right)\mathrm{d}x$ là
+\choice
+{$2\cos x+C$}
+{$2\sin x+C$}
+{\True $-2\cos x+C$}
+{$-2\sin x+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int \sin x\,dx=-\cos x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(2\sin x\right)dx=-2\cos x+C.\]
+
+Vậy $\int f(x)\,dx=-2\cos x+C$.
+}
+\end{ex}
+
+%----------Câu 7----------%
+\begin{ex}
+% Mức: VD
+Nguyên hàm $\displaystyle\int\left(2\cos x + \dfrac{4}{\sin^2 x} + 4x\right)\mathrm{d}x$ bằng
+\choice
+{\True $2x^2 + 2\sin x - 4\cot x+C$}
+{$2x + 2\sin x - 4\cot x+C$}
+{$2x^2 - 2\cos x - 4\cot x+C$}
+{$4 + 2\sin x - 4\cot x+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+\[\int \cos x\,dx=\sin x+C.\]
+
+\[\int \dfrac{1}{\sin^2x}\,dx=-\cot x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(2\cos x + \dfrac{4}{\sin^2 x} + 4x\right)dx=2x^2 + 2\sin x - 4\cot x+C.\]
+
+Vậy $\int f(x)\,dx=2x^2 + 2\sin x - 4\cot x+C$.
+}
+\end{ex}
+
+%----------Câu 8----------%
+\begin{ex}
+% Mức: TH
+Nguyên hàm của hàm số $f(x)=\dfrac{5}{\cos^2 x} + 1$ là
+\choice
+{$-x + 5\tan x+C$}
+{\True $x + 5\tan x+C$}
+{$x + \dfrac{5}{\cos^2 x}+C$}
+{$x - 5\tan x+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int k\,dx=kx+C.\]
+
+\[\int \dfrac{1}{\cos^2x}\,dx=\tan x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(\dfrac{5}{\cos^2 x} + 1\right)dx=x + 5\tan x+C.\]
+
+Vậy $\int f(x)\,dx=x + 5\tan x+C$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%----------Câu 9----------%
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=-2\sin x - \dfrac{1}{\cos^2 x} - 2\cos x$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{Hàm số $G(x)=-2\cos x - \tan x - 2\sin x$ là một nguyên hàm của $f(x)$}
+{\True $\displaystyle\int f(x)\,dx=2\cos x - \tan x - 2\sin x+C$}
+{Hàm số $f(x)$ và $f(x)+2025$ có cùng họ nguyên hàm}
+{\True Mọi nguyên hàm của $f(x)$ đều có dạng $F(x)+C$ với $C$ là hằng số thực}
+\loigiai{
+\begin{itemchoice}
+\item (Sai) Ta có $G'(x)=2\sin x - \dfrac{1}{\cos^2 x} - 2\cos x\ne f(x)$.
+\item (Đúng) Áp dụng công thức nguyên hàm và tính chất của nguyên hàm: $\int f(x)\,dx=2\cos x - \tan x - 2\sin x+C$.
+\item (Sai) Họ nguyên hàm của $f(x)+2025$ là $\int f(x)dx+2025x+C$, khác họ nguyên hàm của $f(x)$.
+\item (Đúng) Nếu $F(x)$ là một nguyên hàm của $f(x)$ thì mọi nguyên hàm của $f(x)$ đều có dạng $F(x)+C$.
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 10----------%
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=\dfrac{4}{\sin^2 x} - 2\sin x$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{$\displaystyle\int f(x)\,dx=-4\cot x + 2\sin x+C$}
+{\True Mọi nguyên hàm của $f(x)$ đều có dạng $F(x)+C$ với $C$ là hằng số thực}
+{Hàm số $G(x)=-4\tan x + 2\cos x$ là một nguyên hàm của $f(x)$}
+{\True Hai nguyên hàm bất kì của $f(x)$ hơn kém nhau một hằng số}
+\loigiai{
+\begin{itemchoice}
+\item (Sai) Đúng phải là $\int f(x)\,dx=-4\cot x + 2\cos x+C$.
+\item (Đúng) Nếu $F(x)$ là một nguyên hàm của $f(x)$ thì mọi nguyên hàm của $f(x)$ đều có dạng $F(x)+C$.
+\item (Sai) Ta có $G'(x)=-\dfrac{4}{\cos^2 x} - 2\sin x\ne f(x)$.
+\item (Đúng) Nếu $F_1,F_2$ là nguyên hàm của $f$ thì $(F_1-F_2)'=0$ nên $F_1-F_2$ là hằng số.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%----------Câu 11----------%
+\begin{ex}
+% Mức: TH
+Biết $F(x)$ là một nguyên hàm của hàm số $f(x)=2\sin x - 4\cos x$ và $F\left(0\right)=-4$. Tính $F\left(\dfrac{\pi}{2}\right)$.
+\shortans[4]{-6}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int \sin x\,dx=-\cos x+C.\]
+
+\[\int \cos x\,dx=\sin x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(2\sin x - 4\cos x\right)dx=-2\cos x - 4\sin x+C.\]
+
+Do đó $F(x)=-2\cos x - 4\sin x+C$.
+
+Vì $F\left(0\right)=-4$ nên $-2+C=-4$, suy ra $C=-2$.
+
+Vậy $F\left(\dfrac{\pi}{2}\right)=-4+(-2)=-6$.
+
+Vậy đáp số là $-6$.
+}
+\end{ex}
+
+%----------Câu 12----------%
+\begin{ex}
+% Mức: TH
+Biết $F(x)=4\tan x - 3\cot x+C$ là một nguyên hàm của $f(x)=\dfrac{4}{\cos^2 x} + \dfrac{3}{\sin^2 x}$ trên khoảng $\left(0;\dfrac{\pi}{2}\right)$ và $F\left(\dfrac{\pi}{4}\right)=-2$. Tìm hằng số $C$.
+\shortans[4]{-3}
+\loigiai{
+Thay $x=\dfrac{\pi}{4}$ vào $F(x)$, với $\tan\dfrac{\pi}{4}=1$ và $\cot\dfrac{\pi}{4}=1$ ta được:
+
+\[F\left(\dfrac{\pi}{4}\right)=1+C=-2.\]
+
+Suy ra $C=-2-(1)=-3$.
+
+Vậy đáp số là $-3$.
+}
+\end{ex}

@@ -1,0 +1,246 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài:  Bài 11. Nguyên hàm · Nguyên hàm của hàm số mũ
+% Số câu: 11
+% Nguồn: Claude tự soạn theo SGK Toán 12 Kết nối tri thức (Bài 11. Nguyên hàm); mọi đáp án đã được kiểm bằng phần mềm đại số
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%----------Câu 1----------%
+\begin{ex}
+% Mức: TH
+Nguyên hàm của hàm số $f(x)=4\cdot 3^x + 4e^x$ là
+\choice
+{$\dfrac{4\cdot 3^x}{\ln 3} + 4\cdot xe^{x-1}+C$}
+{$4\cdot 3^x\ln 3 + 4e^x+C$}
+{\True $\dfrac{4\cdot 3^x}{\ln 3} + 4e^x+C$}
+{$4\cdot \dfrac{3^{x+1}}{x+1} + 4e^x+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int e^x\,dx=e^x+C.\]
+
+\[\int a^x\,dx=\dfrac{a^x}{\ln a}+C\ (0<a\ne 1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(4\cdot 3^x + 4e^x\right)dx=\dfrac{4\cdot 3^x}{\ln 3} + 4e^x+C.\]
+
+Vậy $\int f(x)\,dx=\dfrac{4\cdot 3^x}{\ln 3} + 4e^x+C$.
+}
+\end{ex}
+
+%----------Câu 2----------%
+\begin{ex}
+% Mức: NB
+Tìm $\displaystyle\int\left(5\cdot 2^x - 3\cdot 3^x\right)\mathrm{d}x$.
+\choice
+{$5\cdot \dfrac{2^{x+1}}{x+1} - \dfrac{3\cdot 3^x}{\ln 3}+C$}
+{\True $\dfrac{5\cdot 2^x}{\ln 2} - \dfrac{3\cdot 3^x}{\ln 3}+C$}
+{$\dfrac{5\cdot 2^x}{\ln 2} - 3\cdot 3^x\ln 3+C$}
+{$\dfrac{5\cdot 2^x}{\ln 2} - 3\cdot \dfrac{3^{x+1}}{x+1}+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int a^x\,dx=\dfrac{a^x}{\ln a}+C\ (0<a\ne 1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(5\cdot 2^x - 3\cdot 3^x\right)dx=\dfrac{5\cdot 2^x}{\ln 2} - \dfrac{3\cdot 3^x}{\ln 3}+C.\]
+
+Vậy $\int f(x)\,dx=\dfrac{5\cdot 2^x}{\ln 2} - \dfrac{3\cdot 3^x}{\ln 3}+C$.
+}
+\end{ex}
+
+%----------Câu 3----------%
+\begin{ex}
+% Mức: NB
+Họ tất cả các nguyên hàm của hàm số $f(x)=4\cdot 3^x$ là
+\choice
+{$4\cdot 3^x\ln 3+C$}
+{\True $\dfrac{4\cdot 3^x}{\ln 3}+C$}
+{$4\cdot 3^x+C$}
+{$4\cdot \dfrac{3^{x+1}}{x+1}+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int a^x\,dx=\dfrac{a^x}{\ln a}+C\ (0<a\ne 1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(4\cdot 3^x\right)dx=\dfrac{4\cdot 3^x}{\ln 3}+C.\]
+
+Vậy $\int f(x)\,dx=\dfrac{4\cdot 3^x}{\ln 3}+C$.
+}
+\end{ex}
+
+%----------Câu 4----------%
+\begin{ex}
+% Mức: NB
+Họ tất cả các nguyên hàm của hàm số $f(x)=2\cdot 2^x + 5\cdot 3^x$ là
+\choice
+{\True $\dfrac{2\cdot 2^x}{\ln 2} + \dfrac{5\cdot 3^x}{\ln 3}+C$}
+{$\dfrac{2\cdot 2^x}{\ln 2} + 5\cdot \dfrac{3^{x+1}}{x+1}+C$}
+{$2\cdot \dfrac{2^{x+1}}{x+1} + \dfrac{5\cdot 3^x}{\ln 3}+C$}
+{$\dfrac{2\cdot 2^x}{\ln 2} + 5\cdot 3^x\ln 3+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int a^x\,dx=\dfrac{a^x}{\ln a}+C\ (0<a\ne 1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(2\cdot 2^x + 5\cdot 3^x\right)dx=\dfrac{2\cdot 2^x}{\ln 2} + \dfrac{5\cdot 3^x}{\ln 3}+C.\]
+
+Vậy $\int f(x)\,dx=\dfrac{2\cdot 2^x}{\ln 2} + \dfrac{5\cdot 3^x}{\ln 3}+C$.
+}
+\end{ex}
+
+%----------Câu 5----------%
+\begin{ex}
+% Mức: TH
+Kết quả của $\displaystyle\int\left(e^x + 2\cdot 5^x\right)\mathrm{d}x$ là
+\choice
+{$xe^{x-1} + \dfrac{2\cdot 5^x}{\ln 5}+C$}
+{$e^x + 2\cdot \dfrac{5^{x+1}}{x+1}+C$}
+{$\dfrac{e^{x+1}}{x+1} + \dfrac{2\cdot 5^x}{\ln 5}+C$}
+{\True $e^x + \dfrac{2\cdot 5^x}{\ln 5}+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int e^x\,dx=e^x+C.\]
+
+\[\int a^x\,dx=\dfrac{a^x}{\ln a}+C\ (0<a\ne 1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(e^x + 2\cdot 5^x\right)dx=e^x + \dfrac{2\cdot 5^x}{\ln 5}+C.\]
+
+Vậy $\int f(x)\,dx=e^x + \dfrac{2\cdot 5^x}{\ln 5}+C$.
+}
+\end{ex}
+
+%----------Câu 6----------%
+\begin{ex}
+% Mức: TH
+Nguyên hàm $\displaystyle\int\left(5e^x - 3^x\right)\mathrm{d}x$ bằng
+\choice
+{$5e^x - 3^x\ln 3+C$}
+{$-5e^x - \dfrac{3^x}{\ln 3}+C$}
+{$5\cdot xe^{x-1} - \dfrac{3^x}{\ln 3}+C$}
+{\True $5e^x - \dfrac{3^x}{\ln 3}+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int e^x\,dx=e^x+C.\]
+
+\[\int a^x\,dx=\dfrac{a^x}{\ln a}+C\ (0<a\ne 1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(5e^x - 3^x\right)dx=5e^x - \dfrac{3^x}{\ln 3}+C.\]
+
+Vậy $\int f(x)\,dx=5e^x - \dfrac{3^x}{\ln 3}+C$.
+}
+\end{ex}
+
+%----------Câu 7----------%
+\begin{ex}
+% Mức: NB
+Tìm nguyên hàm của hàm số $f(x)=5\cdot 5^x$.
+\choice
+{\True $\dfrac{5\cdot 5^x}{\ln 5}+C$}
+{$5\cdot \dfrac{5^{x+1}}{x+1}+C$}
+{$5\cdot 5^x+C$}
+{$5\cdot 5^x\ln 5+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int a^x\,dx=\dfrac{a^x}{\ln a}+C\ (0<a\ne 1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(5\cdot 5^x\right)dx=\dfrac{5\cdot 5^x}{\ln 5}+C.\]
+
+Vậy $\int f(x)\,dx=\dfrac{5\cdot 5^x}{\ln 5}+C$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%----------Câu 8----------%
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=-3^x + 4e^x + 4x$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Hai nguyên hàm bất kì của $f(x)$ hơn kém nhau một hằng số}
+{$\displaystyle\int f(x)\,dx=2x^2 - 3^x + 4e^x+C$}
+{Nguyên hàm của tích hai hàm số bằng tích các nguyên hàm của từng hàm số}
+{Hàm số $G(x)=2x^2 - \dfrac{3^x}{\ln 3} - 4e^x$ là một nguyên hàm của $f(x)$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Nếu $F_1,F_2$ là nguyên hàm của $f$ thì $(F_1-F_2)'=0$ nên $F_1-F_2$ là hằng số.
+\item (Sai) Đúng phải là $\int f(x)\,dx=2x^2 - \dfrac{3^x}{\ln 3} + 4e^x+C$.
+\item (Sai) Không có tính chất này; chỉ có $\int [f(x)\pm g(x)]dx=\int f(x)dx\pm\int g(x)dx$.
+\item (Sai) Ta có $G'(x)=4x - 3^x - 4e^x\ne f(x)$.
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 9----------%
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=2e^x - 3\cdot 5^x$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Mọi nguyên hàm của $f(x)$ đều có dạng $F(x)+C$ với $C$ là hằng số thực}
+{Nguyên hàm của tích hai hàm số bằng tích các nguyên hàm của từng hàm số}
+{$\displaystyle\int f(x)\,dx=2e^x - 3\cdot 5^x+C$}
+{\True Hàm số $G(x)=2e^x - \dfrac{3\cdot 5^x}{\ln 5}+7$ là một nguyên hàm của $f(x)$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Nếu $F(x)$ là một nguyên hàm của $f(x)$ thì mọi nguyên hàm của $f(x)$ đều có dạng $F(x)+C$.
+\item (Sai) Không có tính chất này; chỉ có $\int [f(x)\pm g(x)]dx=\int f(x)dx\pm\int g(x)dx$.
+\item (Sai) Đúng phải là $\int f(x)\,dx=2e^x - \dfrac{3\cdot 5^x}{\ln 5}+C$.
+\item (Đúng) Ta có $G'(x)=\left(2e^x - \dfrac{3\cdot 5^x}{\ln 5}+7\right)'=2e^x - 3\cdot 5^x=f(x)$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%----------Câu 10----------%
+\begin{ex}
+% Mức: TH
+Biết $F(x)=2x^2 + 4e^x+C$ là một nguyên hàm của hàm số $f(x)=4e^x + 4x$ trên $\mathbb{R}$ và $F(0)=2$. Tìm hằng số $C$.
+\shortans[4]{-2}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+\[\int e^x\,dx=e^x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(4e^x + 4x\right)dx=2x^2 + 4e^x+C.\]
+
+Thay $x=0$: $F(0)=4\cdot e^0+2\cdot 0^2+C=4+C=2$, suy ra $C=-2$.
+
+Vậy đáp số là $-2$.
+}
+\end{ex}
+
+%----------Câu 11----------%
+\begin{ex}
+% Mức: NB
+Biết $\displaystyle\int 10^x\,dx=\dfrac{10^x}{\ln a}+C$. Tìm $a$.
+\shortans[4]{10}
+\loigiai{
+Áp dụng công thức $\int b^x\,dx=\dfrac{b^x}{\ln b}+C$ ($0<b\ne 1$) với $b=10$ ta được $\int 10^x\,dx=\dfrac{10^x}{\ln 10}+C$.
+
+Đối chiếu với đề bài ta có $a=10$.
+
+Vậy đáp số là $10$.
+}
+\end{ex}

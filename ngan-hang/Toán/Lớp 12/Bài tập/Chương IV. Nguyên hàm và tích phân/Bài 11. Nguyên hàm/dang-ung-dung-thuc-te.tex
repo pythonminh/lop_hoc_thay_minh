@@ -1,0 +1,255 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài:  Bài 11. Nguyên hàm · Ứng dụng của nguyên hàm trong thực tế
+% Số câu: 14
+% Nguồn: Claude tự soạn theo SGK Toán 12 Kết nối tri thức (Bài 11. Nguyên hàm); mọi đáp án đã được kiểm bằng phần mềm đại số
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%----------Câu 1----------%
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với vận tốc $v(t)=3t^2 + 2t + 2$ (m/s), trong đó $t$ là thời gian tính bằng giây; biết $s(0)=6$ m. Hàm số $s(t)$ biểu thị vị trí của vật (tính bằng mét) tại thời điểm $t$ là
+\choice
+{\True $s(t)=t^3 + t^2 + 2t + 6$}
+{$s(t)=t^3 + 3t + 6$}
+{$s(t)=t^3 + 2t + 8$}
+{$s(t)=t^3 + 2t^2 + 2t + 6$}
+\loigiai{
+Vị trí $s(t)$ là một nguyên hàm của $v(t)$: $s(t)=\int\left(3t^2 + 2t + 2\right)dt=t^3 + t^2 + 2t+C$.
+
+Với điều kiện $s(0)=6$ ta được $C=6$. Vậy $s(t)=t^3 + t^2 + 2t + 6$.
+}
+\end{ex}
+
+%----------Câu 2----------%
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với vận tốc $v(t)=4t + 1$ (m/s), trong đó $t$ là thời gian tính bằng giây; biết lúc bắt đầu chuyển động vật ở gốc tọa độ (tức $s(0)=0$). Hàm số $s(t)$ biểu thị vị trí của vật (tính bằng mét) tại thời điểm $t$ là
+\choice
+{\True $s(t)=2t^2 + t$}
+{$s(t)=2t^2 - t$}
+{$s(t)=3t$}
+{$s(t)=4t^2 + t$}
+\loigiai{
+Vị trí $s(t)$ là một nguyên hàm của $v(t)$: $s(t)=\int\left(4t + 1\right)dt=2t^2 + t+C$.
+
+Với điều kiện $s(0)=0$ ta được $C=0$. Vậy $s(t)=2t^2 + t$.
+}
+\end{ex}
+
+%----------Câu 3----------%
+\begin{ex}
+% Mức: TH
+Chi phí biên để sản xuất thêm một sản phẩm là $C'(x)=8x + 20$ (nghìn đồng) khi đã sản xuất $x$ sản phẩm. Biết chi phí cố định là $200$ nghìn đồng. Hàm chi phí $C(x)$ (nghìn đồng) là
+\choice
+{$C(x)=4x^2 - 20x + 200$}
+{$C(x)=20x + 208$}
+{\True $C(x)=4x^2 + 20x + 200$}
+{$C(x)=24x + 200$}
+\loigiai{
+$C(x)$ là một nguyên hàm của $C'(x)$: $C(x)=\int\left(8x + 20\right)dx=4x^2 + 20x+K$.
+
+Chi phí cố định là $C(0)=200$ nên $K=200$. Vậy $C(x)=4x^2 + 20x + 200$.
+}
+\end{ex}
+
+%----------Câu 4----------%
+\begin{ex}
+% Mức: TH
+Một chất điểm chuyển động thẳng với gia tốc $a(t)=2t + 1$ (m/s$^2$) và vận tốc ban đầu $v(0)=0$ m/s. Vận tốc của chất điểm tại thời điểm $t=4$ giây là
+\choice
+{$18$ m/s}
+{$23$ m/s}
+{$9$ m/s}
+{\True $20$ m/s}
+\loigiai{
+$v(t)=\int a(t)\,dt=t^2 + t+C$. Vì $v(0)=0$ nên $C=0$.
+
+Do đó $v(t)=t^2 + t$ và $v(4)=20$ (m/s).
+}
+\end{ex}
+
+%----------Câu 5----------%
+\begin{ex}
+% Mức: TH
+Một chất điểm chuyển động thẳng với gia tốc $a(t)=3t + 2$ (m/s$^2$) và vận tốc ban đầu $v(0)=0$ m/s. Vận tốc của chất điểm tại thời điểm $t=4$ giây là
+\choice
+{$37$ m/s}
+{$14$ m/s}
+{\True $32$ m/s}
+{$35$ m/s}
+\loigiai{
+$v(t)=\int a(t)\,dt=\dfrac{3}{2}t^2 + 2t+C$. Vì $v(0)=0$ nên $C=0$.
+
+Do đó $v(t)=\dfrac{3}{2}t^2 + 2t$ và $v(4)=32$ (m/s).
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%----------Câu 6----------%
+\begin{ex}
+% Mức: VD
+Một vật chuyển động thẳng với vận tốc $v(t)=6t^2 + 4t + 5$ (m/s), $t$ là thời gian tính bằng giây, tại $t=0$ vật ở vị trí $s(0)=2$ m. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Gia tốc của vật tại thời điểm $t$ là $a(t)=12t + 4$ (m/s$^2$)}
+{Hàm số vị trí của vật là $s(t)=-2t^3 + 2t^2 + 5t + 2$}
+{\True Tại thời điểm $t=2$ giây, vật cách gốc tọa độ $36$ m}
+{Vận tốc của vật tại thời điểm $t=1$ giây là $17$ m/s}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) $a(t)=v'(t)=12t + 4$.
+\item (Sai) $s(t)=\int v(t)\,dt=2t^3 + 2t^2 + 5t+C$ và $s(0)=2$ nên $s(t)=2t^3 + 2t^2 + 5t + 2$.
+\item (Đúng) $s(2)=36$ (m).
+\item (Sai) $v(1)=15$ (m/s), không phải 17.
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 7----------%
+\begin{ex}
+% Mức: VD
+Một vật chuyển động thẳng với vận tốc $v(t)=6t^2 + 2t + 3$ (m/s), $t$ là thời gian tính bằng giây, tại $t=0$ vật ở vị trí $s(0)=2$ m. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{Vận tốc của vật tại thời điểm $t=4$ giây là $105$ m/s}
+{Hàm số vị trí của vật là $s(t)=2t^3 + t^2 + 5$}
+{\True Tại thời điểm $t=2$ giây, vật cách gốc tọa độ $28$ m}
+{Gia tốc của vật tại thời điểm $t$ là $a(t)=2t^3 + t^2 + 3t$ (m/s$^2$)}
+\loigiai{
+\begin{itemchoice}
+\item (Sai) $v(4)=107$ (m/s), không phải 105.
+\item (Sai) $s(t)=\int v(t)\,dt=2t^3 + t^2 + 3t+C$ và $s(0)=2$ nên $s(t)=2t^3 + t^2 + 3t + 2$.
+\item (Đúng) $s(2)=28$ (m).
+\item (Sai) Gia tốc là đạo hàm của vận tốc: $a(t)=v'(t)=12t + 2$.
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 8----------%
+\begin{ex}
+% Mức: VD
+Chi phí biên để sản xuất thêm một sản phẩm khi đã sản xuất $x$ sản phẩm là $C'(x)=2x + 30$ (nghìn đồng). Biết chi phí cố định là $200$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Chi phí để sản xuất thêm một sản phẩm khi đã sản xuất $5$ sản phẩm là $40$ nghìn đồng}
+{Chi phí sản xuất $20$ sản phẩm là $1000$ nghìn đồng}
+{\True Hàm chi phí là $C(x)=x^2 + 30x + 200$ (nghìn đồng)}
+{Chi phí cố định luôn bằng $0$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Chi phí biên $C'(5)=40$ (nghìn đồng).
+\item (Sai) $C(20)=1200$ (nghìn đồng), không phải 1000.
+\item (Đúng) $C(x)=\int C'(x)\,dx=x^2 + 30x+K$ và $C(0)=200$ nên $C(x)=x^2 + 30x + 200$.
+\item (Sai) Chi phí cố định là $C(0)=200$ nghìn đồng, khác $0$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%----------Câu 9----------%
+\begin{ex}
+% Mức: VD
+Một vật chuyển động thẳng với vận tốc $v(t)=3t^2 + 4t + 3$ (m/s), $t$ là thời gian tính bằng giây. Biết tại thời điểm $t=0$ vật cách gốc $O$ một đoạn $10$ m. Tính khoảng cách (theo mét) từ vật đến gốc $O$ tại thời điểm $t=3$ giây.
+\shortans[4]{64}
+\loigiai{
+Vị trí $s(t)$ của vật là một nguyên hàm của vận tốc $v(t)$ và $s(0)=10$.
+
+Ta có $s(t)=\int v(t)\,dt=t^3 + 2t^2 + 3t+C$.
+
+Vì $s(0)=10$ nên $C=10$, suy ra $s(t)=t^3 + 2t^2 + 3t+10$.
+
+Tại $t=3$: $s(3)=54+10=64$ (m).
+
+Vậy đáp số là $64$.
+}
+\end{ex}
+
+%----------Câu 10----------%
+\begin{ex}
+% Mức: TH
+Một chất điểm chuyển động thẳng với gia tốc $a(t)=3t + 1$ (m/s$^2$), $t$ tính bằng giây. Biết vận tốc ban đầu của chất điểm là $5$ m/s. Tính vận tốc (theo m/s) của chất điểm tại thời điểm $t=2$ giây.
+\shortans[4]{13}
+\loigiai{
+Vận tốc $v(t)$ là một nguyên hàm của gia tốc $a(t)$.
+
+Ta có $v(t)=\int a(t)\,dt=\int\left(3t + 1\right)dt=\dfrac{3}{2}t^2 + t+C$.
+
+Vì $v(0)=5$ nên $C=5$, suy ra $v(t)=\dfrac{3}{2}t^2 + t+5$.
+
+Vậy $v(2)=13$ (m/s).
+
+Vậy đáp số là $13$.
+}
+\end{ex}
+
+%----------Câu 11----------%
+\begin{ex}
+% Mức: TH
+Một vật được ném thẳng đứng lên cao từ mặt đất với vận tốc ban đầu $20$ m/s. Bỏ qua sức cản của không khí, vật chuyển động với gia tốc $a(t)=-9{,}8$ m/s$^2$. Tính độ cao (theo mét) của vật so với mặt đất sau $1$ giây kể từ lúc ném.
+\shortans[4]{15,1}
+\loigiai{
+Ta có $v(t)=\int(-9{,}8)\,dt=-9{,}8t+C$; vì $v(0)=20$ nên $v(t)=20-9{,}8t$.
+
+Độ cao $h(t)=\int v(t)\,dt=20t-4{,}9t^2+C'$; vì $h(0)=0$ nên $h(t)=20t-4{,}9t^2$.
+
+Sau $1$ giây: $h(1)=20\cdot 1-4{,}9\cdot 1^2=15{,}1$ (m).
+
+Vậy đáp số là $15{,}1$.
+}
+\end{ex}
+
+%----------Câu 12----------%
+\begin{ex}
+% Mức: TH
+Chi phí biên để sản xuất thêm một đơn vị sản phẩm khi đã sản xuất được $x$ đơn vị là $C'(x)=2x + 40$ (nghìn đồng). Biết chi phí cố định (khi $x=0$) là $1000$ nghìn đồng. Tính chi phí (nghìn đồng) để sản xuất $20$ đơn vị sản phẩm.
+\shortans[4]{2200}
+\loigiai{
+Hàm chi phí $C(x)$ là một nguyên hàm của $C'(x)$.
+
+Ta có $C(x)=\int\left(2x + 40\right)dx=x^2 + 40x+K$.
+
+Vì $C(0)=1000$ nên $K=1000$, suy ra $C(x)=x^2 + 40x+1000$.
+
+Chi phí sản xuất $20$ đơn vị là $C(20)=2200$ (nghìn đồng).
+
+Vậy đáp số là $2200$.
+}
+\end{ex}
+
+%----------Câu 13----------%
+\begin{ex}
+% Mức: TH
+Doanh thu cận biên khi bán được $x$ sản phẩm là $R'(x)=-6x + 60$ (nghìn đồng/sản phẩm). Biết rằng khi chưa bán sản phẩm nào thì doanh thu bằng $0$. Tính doanh thu (nghìn đồng) khi bán được $10$ sản phẩm.
+\shortans[4]{300}
+\loigiai{
+Doanh thu $R(x)$ là một nguyên hàm của $R'(x)$.
+
+Ta có $R(x)=\int\left(-6x + 60\right)dx=-3x^2 + 60x+C$.
+
+Vì $R(0)=0$ nên $C=0$, suy ra $R(x)=-3x^2 + 60x$.
+
+Doanh thu khi bán $10$ sản phẩm là $R(10)=300$ (nghìn đồng).
+
+Vậy đáp số là $300$.
+}
+\end{ex}
+
+%----------Câu 14----------%
+\begin{ex}
+% Mức: TH
+Nước chảy vào một bể chứa với tốc độ $V'(t)=4t + 15$ (lít/phút), trong đó $t$ tính bằng phút kể từ lúc mở vòi. Lúc mở vòi trong bể đã có $0$ lít nước. Tính lượng nước (lít) trong bể sau $5$ phút.
+\shortans[4]{125}
+\loigiai{
+Lượng nước $V(t)$ trong bể là một nguyên hàm của $V'(t)$.
+
+Ta có $V(t)=\int\left(4t + 15\right)dt=2t^2 + 15t+C$.
+
+Vì $V(0)=0$ nên $C=0$, suy ra $V(t)=2t^2 + 15t$.
+
+Sau $5$ phút, lượng nước là $V(5)=125$ (lít).
+
+Vậy đáp số là $125$.
+}
+\end{ex}

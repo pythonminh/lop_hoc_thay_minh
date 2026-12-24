@@ -1,0 +1,316 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài:  Bài 11. Nguyên hàm · Tìm nguyên hàm thỏa mãn điều kiện cho trước
+% Số câu: 12
+% Nguồn: Claude tự soạn theo SGK Toán 12 Kết nối tri thức (Bài 11. Nguyên hàm); mọi đáp án đã được kiểm bằng phần mềm đại số
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%----------Câu 1----------%
+\begin{ex}
+% Mức: VD
+Tìm nguyên hàm $F(x)$ của hàm số $f(x)=6x^4 + 3x^3 + 2x^2$ thỏa mãn $F(3)=0$.
+\choice
+{$\dfrac{6}{5}x^5 + \dfrac{3}{4}x^4 + \dfrac{2}{3}x^3$}
+{\True $\dfrac{6}{5}x^5 + \dfrac{3}{4}x^4 + \dfrac{2}{3}x^3 - \dfrac{7407}{20}$}
+{$\dfrac{39}{20}x^4 + \dfrac{2}{3}x^3 - \dfrac{7407}{20}$}
+{$\dfrac{6}{5}x^5 + \dfrac{2}{3}x^3 + 9x^2 - \dfrac{7407}{20}$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(6x^4 + 3x^3 + 2x^2\right)dx=\dfrac{6}{5}x^5 + \dfrac{3}{4}x^4 + \dfrac{2}{3}x^3+C.\]
+
+Do $F(x)$ là một nguyên hàm của $f(x)$ nên $F(x)=\dfrac{6}{5}x^5 + \dfrac{3}{4}x^4 + \dfrac{2}{3}x^3+C$.
+
+Vì $F(3)=0$ nên $\dfrac{7407}{20}+C=0$, suy ra $C=-\dfrac{7407}{20}$.
+
+Vậy $F(x)=\dfrac{6}{5}x^5 + \dfrac{3}{4}x^4 + \dfrac{2}{3}x^3 - \dfrac{7407}{20}$.
+}
+\end{ex}
+
+%----------Câu 2----------%
+\begin{ex}
+% Mức: VD
+Tìm nguyên hàm $F(x)$ của hàm số $f(x)=-5x^4 + 6x^3 + 3x^2$ thỏa mãn $F(4)=2$.
+\choice
+{$-x^5 + \dfrac{3}{2}x^4 + x^3 + 2$}
+{\True $-x^5 + \dfrac{3}{2}x^4 + x^3 + 578$}
+{$-x^5 + \dfrac{3}{2}x^4 + x^3$}
+{$-x^5 + \dfrac{3}{2}x^4 + x^3 - 578$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(-5x^4 + 6x^3 + 3x^2\right)dx=-x^5 + \dfrac{3}{2}x^4 + x^3+C.\]
+
+Do $F(x)$ là một nguyên hàm của $f(x)$ nên $F(x)=-x^5 + \dfrac{3}{2}x^4 + x^3+C$.
+
+Vì $F(4)=2$ nên $-576+C=2$, suy ra $C=578$.
+
+Vậy $F(x)=-x^5 + \dfrac{3}{2}x^4 + x^3 + 578$.
+}
+\end{ex}
+
+%----------Câu 3----------%
+\begin{ex}
+% Mức: VD
+Tìm nguyên hàm $F(x)$ của hàm số $f(x)=2x^4 + 2x^3 + 4$ thỏa mãn $F(3)=-3$.
+\choice
+{\True $\dfrac{2}{5}x^5 + \dfrac{1}{2}x^4 + 4x - \dfrac{1527}{10}$}
+{$\dfrac{2}{5}x^5 + \dfrac{1}{2}x^4 + 4x$}
+{$\dfrac{2}{5}x^5 - \dfrac{1}{2}x^4 + 4x - \dfrac{1527}{10}$}
+{$\dfrac{2}{5}x^5 + \dfrac{1}{2}x^4 + 4x - 3$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int k\,dx=kx+C.\]
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(2x^4 + 2x^3 + 4\right)dx=\dfrac{2}{5}x^5 + \dfrac{1}{2}x^4 + 4x+C.\]
+
+Do $F(x)$ là một nguyên hàm của $f(x)$ nên $F(x)=\dfrac{2}{5}x^5 + \dfrac{1}{2}x^4 + 4x+C$.
+
+Vì $F(3)=-3$ nên $\dfrac{1497}{10}+C=-3$, suy ra $C=-\dfrac{1527}{10}$.
+
+Vậy $F(x)=\dfrac{2}{5}x^5 + \dfrac{1}{2}x^4 + 4x - \dfrac{1527}{10}$.
+}
+\end{ex}
+
+%----------Câu 4----------%
+\begin{ex}
+% Mức: VD
+Tìm nguyên hàm $F(x)$ của hàm số $f(x)=2x^4 + 6\sqrt[3]{x} - \dfrac{4}{x^3}$ thỏa mãn $F(1)=4$.
+\choice
+{$8x^3 + \dfrac{9}{2}x\sqrt[3]{x} + \dfrac{2}{x^2} - \dfrac{29}{10}$}
+{$\dfrac{2}{5}x^5 + \dfrac{9}{2}x\sqrt[3]{x} + \dfrac{2}{x^2}$}
+{$\dfrac{2}{5}x^5 + \dfrac{9}{2}x\sqrt[3]{x} + \dfrac{2}{x^3} - \dfrac{29}{10}$}
+{\True $\dfrac{2}{5}x^5 + \dfrac{9}{2}x\sqrt[3]{x} + \dfrac{2}{x^2} - \dfrac{29}{10}$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Viết lại $f(x)=2x^{4} + 6x^{\frac{1}{3}} - 4x^{-3}$.
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(2x^4 + 6\sqrt[3]{x} - \dfrac{4}{x^3}\right)dx=\dfrac{2}{5}x^5 + \dfrac{9}{2}x\sqrt[3]{x} + \dfrac{2}{x^2}+C.\]
+
+Do $F(x)$ là một nguyên hàm của $f(x)$ nên $F(x)=\dfrac{2}{5}x^5 + \dfrac{9}{2}x\sqrt[3]{x} + \dfrac{2}{x^2}+C$.
+
+Vì $F(1)=4$ nên $\dfrac{69}{10}+C=4$, suy ra $C=-\dfrac{29}{10}$.
+
+Vậy $F(x)=\dfrac{2}{5}x^5 + \dfrac{9}{2}x\sqrt[3]{x} + \dfrac{2}{x^2} - \dfrac{29}{10}$.
+}
+\end{ex}
+
+%----------Câu 5----------%
+\begin{ex}
+% Mức: VD
+Tìm nguyên hàm $F(x)$ của hàm số $f(x)=-6x^3 + 3\sqrt[3]{x^2} - \dfrac{1}{x^3}$ thỏa mãn $F(8)=5$.
+\choice
+{$-\dfrac{3}{2}x^4 + \dfrac{9}{5}x\sqrt[3]{x^2} + \dfrac{1}{2x^2} - \dfrac{3898491}{640}$}
+{$-\dfrac{3}{2}x^4 + \dfrac{9}{5}x\sqrt[3]{x^2} + \dfrac{1}{2x^2} + 5$}
+{\True $-\dfrac{3}{2}x^4 + \dfrac{9}{5}x\sqrt[3]{x^2} + \dfrac{1}{2x^2} + \dfrac{3898491}{640}$}
+{$-6x^4 + \dfrac{9}{5}x\sqrt[3]{x^2} + \dfrac{1}{2x^2} + \dfrac{3898491}{640}$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Viết lại $f(x)=-6x^{3} + 3x^{\frac{2}{3}} - x^{-3}$.
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(-6x^3 + 3\sqrt[3]{x^2} - \dfrac{1}{x^3}\right)dx=-\dfrac{3}{2}x^4 + \dfrac{9}{5}x\sqrt[3]{x^2} + \dfrac{1}{2x^2}+C.\]
+
+Do $F(x)$ là một nguyên hàm của $f(x)$ nên $F(x)=-\dfrac{3}{2}x^4 + \dfrac{9}{5}x\sqrt[3]{x^2} + \dfrac{1}{2x^2}+C$.
+
+Vì $F(8)=5$ nên $-\dfrac{3895291}{640}+C=5$, suy ra $C=\dfrac{3898491}{640}$.
+
+Vậy $F(x)=-\dfrac{3}{2}x^4 + \dfrac{9}{5}x\sqrt[3]{x^2} + \dfrac{1}{2x^2} + \dfrac{3898491}{640}$.
+}
+\end{ex}
+
+%----------Câu 6----------%
+\begin{ex}
+% Mức: TH
+Tìm nguyên hàm $F(x)$ của hàm số $f(x)=4x - \dfrac{4}{x^2}$ thỏa mãn $F(4)=0$.
+\choice
+{$2x^2 + \dfrac{2}{x} - 33$}
+{$2x^2 + \dfrac{4}{x}$}
+{\True $2x^2 + \dfrac{4}{x} - 33$}
+{$2x^2 + \dfrac{4}{x} + 33$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Viết lại $f(x)=4x^{1} - 4x^{-2}$.
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(4x - \dfrac{4}{x^2}\right)dx=2x^2 + \dfrac{4}{x}+C.\]
+
+Do $F(x)$ là một nguyên hàm của $f(x)$ nên $F(x)=2x^2 + \dfrac{4}{x}+C$.
+
+Vì $F(4)=0$ nên $33+C=0$, suy ra $C=-33$.
+
+Vậy $F(x)=2x^2 + \dfrac{4}{x} - 33$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%----------Câu 7----------%
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=-4x^4 + 3x + 4$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Mọi nguyên hàm của $f(x)$ đều có dạng $F(x)+C$ với $C$ là hằng số thực}
+{Nguyên hàm $F(x)$ của $f(x)$ thỏa mãn $F(2)=-4$ là $F(x)=-\dfrac{4}{5}x^5 + \dfrac{3}{2}x^2 + 4x - 4$}
+{Với $F(x)$ ở trên, $F(3)=-\dfrac{1593}{10}$}
+{\True Mọi nguyên hàm của $f(x)$ đều có dạng $-\dfrac{4}{5}x^5 + \dfrac{3}{2}x^2 + 4x+C$ với $C\in\mathbb{R}$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Nếu $F(x)$ là một nguyên hàm của $f(x)$ thì mọi nguyên hàm của $f(x)$ đều có dạng $F(x)+C$.
+\item (Sai) Từ $F(2)=-4$ ta có $-\dfrac{58}{5}+C=-4$ nên $C=\dfrac{38}{5}$, không phải $-4$.
+\item (Sai) Với $F(x)=-\dfrac{4}{5}x^5 + \dfrac{3}{2}x^2 + 4x + \dfrac{38}{5}$ ta có $F(3)=-\dfrac{1613}{10}$, không phải -\dfrac{1593}{10}.
+\item (Đúng) $\int f(x)\,dx=-\dfrac{4}{5}x^5 + \dfrac{3}{2}x^2 + 4x+C$.
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 8----------%
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=-2\sqrt[3]{x} + \dfrac{4}{x^2}$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Nguyên hàm $F(x)$ của $f(x)$ thỏa mãn $F(8)=1$ là $F(x)=-\dfrac{3}{2}x\sqrt[3]{x} - \dfrac{4}{x} + \dfrac{51}{2}$}
+{Với $F(x)$ ở trên, $F(1)=18$}
+{\True Mọi nguyên hàm của $f(x)$ đều có dạng $F(x)+C$ với $C$ là hằng số thực}
+{\True Mọi nguyên hàm của $f(x)$ đều có dạng $-\dfrac{3}{2}x\sqrt[3]{x} - \dfrac{4}{x}+C$ với $C\in\mathbb{R}$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Từ $F(8)=1$ ta có $-\dfrac{49}{2}+C=1$ nên $C=\dfrac{51}{2}$.
+\item (Sai) Với $F(x)=-\dfrac{3}{2}x\sqrt[3]{x} - \dfrac{4}{x} + \dfrac{51}{2}$ ta có $F(1)=20$, không phải 18.
+\item (Đúng) Nếu $F(x)$ là một nguyên hàm của $f(x)$ thì mọi nguyên hàm của $f(x)$ đều có dạng $F(x)+C$.
+\item (Đúng) $\int f(x)\,dx=-\dfrac{3}{2}x\sqrt[3]{x} - \dfrac{4}{x}+C$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%----------Câu 9----------%
+\begin{ex}
+% Mức: TH
+Biết $F(x)$ là một nguyên hàm của hàm số $f(x)=-8x^3 + 2$ và $F(2)=3$. Tính $F(4)$.
+\shortans[4]{-473}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int k\,dx=kx+C.\]
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(-8x^3 + 2\right)dx=-2x^4 + 2x+C.\]
+
+Do $F(x)$ là một nguyên hàm của $f(x)$ nên $F(x)=-2x^4 + 2x+C$.
+
+Vì $F(2)=3$ nên $-28+C=3$, suy ra $C=31$.
+
+Vậy $F(x)=-2x^4 + 2x + 31$, suy ra $F(4)=-473$.
+
+Vậy đáp số là $-473$.
+}
+\end{ex}
+
+%----------Câu 10----------%
+\begin{ex}
+% Mức: VD
+Biết $F(x)$ là một nguyên hàm của hàm số $f(x)=4x^3 + 9x^2 - 6x$ và $F(1)=-3$. Tính $F(2)$.
+\shortans[4]{24}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(4x^3 + 9x^2 - 6x\right)dx=x^4 + 3x^3 - 3x^2+C.\]
+
+Do $F(x)$ là một nguyên hàm của $f(x)$ nên $F(x)=x^4 + 3x^3 - 3x^2+C$.
+
+Vì $F(1)=-3$ nên $1+C=-3$, suy ra $C=-4$.
+
+Vậy $F(x)=x^4 + 3x^3 - 3x^2 - 4$, suy ra $F(2)=24$.
+
+Vậy đáp số là $24$.
+}
+\end{ex}
+
+%----------Câu 11----------%
+\begin{ex}
+% Mức: TH
+Biết $F(x)$ là một nguyên hàm của hàm số $f(x)=12x^3 - 10x\sqrt{x}$ và $F(4)=-4$. Tính $F(1)$.
+\shortans[4]{-645}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Viết lại $f(x)=12x^{3} - 10x^{\frac{3}{2}}$.
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(12x^3 - 10x\sqrt{x}\right)dx=3x^4 - 4x^2\sqrt{x}+C.\]
+
+Do $F(x)$ là một nguyên hàm của $f(x)$ nên $F(x)=3x^4 - 4x^2\sqrt{x}+C$.
+
+Vì $F(4)=-4$ nên $640+C=-4$, suy ra $C=-644$.
+
+Vậy $F(x)=3x^4 - 4x^2\sqrt{x} - 644$, suy ra $F(1)=-645$.
+
+Vậy đáp số là $-645$.
+}
+\end{ex}
+
+%----------Câu 12----------%
+\begin{ex}
+% Mức: VD
+Biết $F(x)$ là một nguyên hàm của hàm số $f(x)=3x^2 + 4x - 3\sqrt{x}$ và $F(1)=-5$. Tính $F(9)$.
+\shortans[4]{831}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Viết lại $f(x)=3x^{2} + 4x^{1} - 3x^{\frac{1}{2}}$.
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(3x^2 + 4x - 3\sqrt{x}\right)dx=x^3 + 2x^2 - 2x\sqrt{x}+C.\]
+
+Do $F(x)$ là một nguyên hàm của $f(x)$ nên $F(x)=x^3 + 2x^2 - 2x\sqrt{x}+C$.
+
+Vì $F(1)=-5$ nên $1+C=-5$, suy ra $C=-6$.
+
+Vậy $F(x)=x^3 + 2x^2 - 2x\sqrt{x} - 6$, suy ra $F(9)=831$.
+
+Vậy đáp số là $831$.
+}
+\end{ex}

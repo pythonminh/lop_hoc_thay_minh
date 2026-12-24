@@ -1,0 +1,48 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài: Bài 11. Nguyên hàm
+% Loại: Lý thuyết
+
+\subsection{Lý thuyết cần nhớ}
+
+\subsubsection{Khái niệm nguyên hàm}
+\begin{kienthuc}
+\begin{itemize}
+	\item Cho hàm số $f(x)$ xác định trên $K$ ($K$ là khoảng, đoạn hoặc nửa khoảng). Hàm số $F(x)$ gọi là \textbf{nguyên hàm} của $f(x)$ trên $K$ nếu $F'(x)=f(x)$ với mọi $x\in K$.
+	\item Nếu $F(x)$ là một nguyên hàm của $f(x)$ trên $K$ thì mọi nguyên hàm của $f(x)$ trên $K$ đều có dạng $F(x)+C$ ($C$ là hằng số). Họ nguyên hàm được kí hiệu
+	\[
+	\int f(x)\,dx=F(x)+C.
+	\]
+	\item Mọi hàm số liên tục trên $K$ đều có nguyên hàm trên $K$.
+\end{itemize}
+\end{kienthuc}
+
+\subsubsection{Nguyên hàm của một số hàm số thường gặp}
+\begin{kienthuc}
+\[
+\begin{aligned}
+&\int 0\,dx=C, &&\int 1\,dx=x+C,\\
+&\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1), &&\int \dfrac1x\,dx=\ln|x|+C\ (x\ne0),\\
+&\int \sin x\,dx=-\cos x+C, &&\int \cos x\,dx=\sin x+C,\\
+&\int \dfrac{1}{\cos^2x}\,dx=\tan x+C, &&\int \dfrac{1}{\sin^2x}\,dx=-\cot x+C,\\
+&\int e^x\,dx=e^x+C, &&\int a^x\,dx=\dfrac{a^x}{\ln a}+C\ (0<a\ne1).
+\end{aligned}
+\]
+\end{kienthuc}
+
+\subsubsection{Tính chất cơ bản của nguyên hàm}
+\begin{kienthuc}
+Với $f(x)$, $g(x)$ liên tục trên $K$ và $k$ là hằng số khác $0$:
+\[
+\int k f(x)\,dx=k\int f(x)\,dx,\qquad \int\left[f(x)\pm g(x)\right]dx=\int f(x)\,dx\pm\int g(x)\,dx.
+\]
+\end{kienthuc}
+
+\begin{chuy}
+	\begin{itemize}
+	\item Quan hệ giữa đạo hàm và nguyên hàm: $\left(\int f(x)\,dx\right)'=f(x)$.
+	\item Nguyên hàm của $f(x)$ không duy nhất; hai nguyên hàm bất kì chỉ khác nhau một hằng số.
+	\item Nếu $s(t)$ là vị trí, $v(t)$ là vận tốc, $a(t)$ là gia tốc thì $s'(t)=v(t)$, $v'(t)=a(t)$; do đó $s(t)$ là nguyên hàm của $v(t)$ và $v(t)$ là nguyên hàm của $a(t)$.
+	\end{itemize}
+\end{chuy}

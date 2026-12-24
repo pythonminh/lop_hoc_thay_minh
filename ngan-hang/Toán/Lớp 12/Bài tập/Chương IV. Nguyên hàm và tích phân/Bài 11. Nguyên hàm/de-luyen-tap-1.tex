@@ -1,0 +1,615 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài:  Bài 11. Nguyên hàm
+% Số câu: 28
+% Nguồn: Claude tự soạn theo SGK Toán 12 Kết nối tri thức (Bài 11. Nguyên hàm); mọi đáp án đã được kiểm bằng phần mềm đại số
+
+
+\section{Đề luyện tập 1 – Nguyên hàm}
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%----------Câu 1----------%
+\begin{ex}
+% Mức: NB
+Nếu $F(x)$ là một nguyên hàm của $f(x)$ trên $K$ thì họ tất cả các nguyên hàm của $f(x)$ trên $K$ là
+\choice
+{\True $F(x)+C$ với $C\in\mathbb{R}$}
+{$F(x)$}
+{$C\cdot F(x)$ với $C\in\mathbb{R}$}
+{$F'(x)+C$ với $C\in\mathbb{R}$}
+\loigiai{
+Nếu $F(x)$ là một nguyên hàm của $f(x)$ thì $F(x)+C$ ($C\in\mathbb{R}$) cũng là nguyên hàm của $f(x)$, và mọi nguyên hàm của $f(x)$ đều có dạng đó.
+}
+\end{ex}
+
+%----------Câu 2----------%
+\begin{ex}
+% Mức: NB
+Cho $F(x)$ và $G(x)$ là hai nguyên hàm của cùng một hàm số $f(x)$ trên khoảng $K$. Khẳng định nào sau đây đúng?
+\choice
+{$F(x)=G(x)$ với mọi $x\in K$}
+{$F(x)+G(x)=C$ với $C$ là hằng số}
+{$F(x)\cdot G(x)=f(x)$}
+{\True $F(x)-G(x)=C$ với $C$ là hằng số}
+\loigiai{
+Vì $F'(x)=G'(x)=f(x)$ nên $[F(x)-G(x)]'=0$, suy ra $F(x)-G(x)=C$ là hằng số.
+}
+\end{ex}
+
+%----------Câu 3----------%
+\begin{ex}
+% Mức: VD
+Nguyên hàm $\displaystyle\int\left(4x^4 + 6x^2 - 4x\right)\mathrm{d}x$ bằng
+\choice
+{$-\dfrac{4}{5}x^5 + 2x^3 - 2x^2+C$}
+{\True $\dfrac{4}{5}x^5 + 2x^3 - 2x^2+C$}
+{$\dfrac{4}{5}x^5 + 2x^3 - 4x^2+C$}
+{$\dfrac{4}{5}x^5 + 6x^3 - 2x^2+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(4x^4 + 6x^2 - 4x\right)dx=\dfrac{4}{5}x^5 + 2x^3 - 2x^2+C.\]
+
+Vậy $\int f(x)\,dx=\dfrac{4}{5}x^5 + 2x^3 - 2x^2+C$.
+}
+\end{ex}
+
+%----------Câu 4----------%
+\begin{ex}
+% Mức: NB
+Họ tất cả các nguyên hàm của hàm số $f(x)=6x^2 + 6x$ là
+\choice
+{\True $2x^3 + 3x^2+C$}
+{$5x^2+C$}
+{$2x^3 + 6+C$}
+{$-2x^3 + 3x^2+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(6x^2 + 6x\right)dx=2x^3 + 3x^2+C.\]
+
+Vậy $\int f(x)\,dx=2x^3 + 3x^2+C$.
+}
+\end{ex}
+
+%----------Câu 5----------%
+\begin{ex}
+% Mức: VD
+Nguyên hàm của hàm số $f(x)=3x^4 - 4x^2 + 2x$ là
+\choice
+{$\dfrac{3}{5}x^5 - 2x^3 + x^2+C$}
+{$3x^5 - \dfrac{4}{3}x^3 + x^2+C$}
+{$\dfrac{3}{5}x^5 - \dfrac{4}{3}x^3 + 2x^2+C$}
+{\True $\dfrac{3}{5}x^5 - \dfrac{4}{3}x^3 + x^2+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(3x^4 - 4x^2 + 2x\right)dx=\dfrac{3}{5}x^5 - \dfrac{4}{3}x^3 + x^2+C.\]
+
+Vậy $\int f(x)\,dx=\dfrac{3}{5}x^5 - \dfrac{4}{3}x^3 + x^2+C$.
+}
+\end{ex}
+
+%----------Câu 6----------%
+\begin{ex}
+% Mức: TH
+Họ tất cả các nguyên hàm của hàm số $f(x)=2x^4 + 3x\sqrt{x}$ là
+\choice
+{\True $\dfrac{2}{5}x^5 + \dfrac{6}{5}x^2\sqrt{x}+C$}
+{$\dfrac{2}{5}x^5 + 2x^2\sqrt{x}+C$}
+{$-\dfrac{2}{5}x^5 + \dfrac{6}{5}x^2\sqrt{x}+C$}
+{$\dfrac{2}{5}x^4 + \dfrac{6}{5}x^2\sqrt{x}+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Viết lại $f(x)=2x^{4} + 3x^{\frac{3}{2}}$.
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(2x^4 + 3x\sqrt{x}\right)dx=\dfrac{2}{5}x^5 + \dfrac{6}{5}x^2\sqrt{x}+C.\]
+
+Vậy $\int f(x)\,dx=\dfrac{2}{5}x^5 + \dfrac{6}{5}x^2\sqrt{x}+C$.
+}
+\end{ex}
+
+%----------Câu 7----------%
+\begin{ex}
+% Mức: TH
+Họ nguyên hàm của hàm số $f(x)=4\sqrt{x} - \dfrac{1}{x^2}$ là
+\choice
+{$\dfrac{8}{3}x\sqrt{x} + \dfrac{2}{x^3}+C$}
+{\True $\dfrac{8}{3}x\sqrt{x} + \dfrac{1}{x}+C$}
+{$\dfrac{8}{3}\sqrt{x} + \dfrac{1}{x}+C$}
+{$\dfrac{8}{3}x\sqrt{x} - \dfrac{1}{x}+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Viết lại $f(x)=4x^{\frac{1}{2}} - x^{-2}$.
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(4\sqrt{x} - \dfrac{1}{x^2}\right)dx=\dfrac{8}{3}x\sqrt{x} + \dfrac{1}{x}+C.\]
+
+Vậy $\int f(x)\,dx=\dfrac{8}{3}x\sqrt{x} + \dfrac{1}{x}+C$.
+}
+\end{ex}
+
+%----------Câu 8----------%
+\begin{ex}
+% Mức: VD
+Tìm $\displaystyle\int\left(-\dfrac{3}{\cos^2 x} + 5\sin x - 5\cos x\right)\mathrm{d}x$.
+\choice
+{$3\tan x - 5\cos x - 5\sin x+C$}
+{$-3\tan x + 5\cos x - 5\sin x+C$}
+{\True $-3\tan x - 5\cos x - 5\sin x+C$}
+{$-3\tan x - 10\cos x+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int \sin x\,dx=-\cos x+C.\]
+
+\[\int \cos x\,dx=\sin x+C.\]
+
+\[\int \dfrac{1}{\cos^2x}\,dx=\tan x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(-\dfrac{3}{\cos^2 x} + 5\sin x - 5\cos x\right)dx=-3\tan x - 5\cos x - 5\sin x+C.\]
+
+Vậy $\int f(x)\,dx=-3\tan x - 5\cos x - 5\sin x+C$.
+}
+\end{ex}
+
+%----------Câu 9----------%
+\begin{ex}
+% Mức: NB
+Họ tất cả các nguyên hàm của hàm số $f(x)=\dfrac{5}{\sin^2 x}$ là
+\choice
+{\True $-5\cot x+C$}
+{$5\cot x+C$}
+{$-5\tan x+C$}
+{$-\dfrac{5}{\sin^2 x}+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int \dfrac{1}{\sin^2x}\,dx=-\cot x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(\dfrac{5}{\sin^2 x}\right)dx=-5\cot x+C.\]
+
+Vậy $\int f(x)\,dx=-5\cot x+C$.
+}
+\end{ex}
+
+%----------Câu 10----------%
+\begin{ex}
+% Mức: VD
+Họ tất cả các nguyên hàm của hàm số $f(x)=\dfrac{3}{\cos^2 x} + \cos x + 4x$ là
+\choice
+{\True $2x^2 + 3\tan x + \sin x+C$}
+{$-2x^2 + 3\tan x + \sin x+C$}
+{$2x^2 + 3\tan x - \cos x+C$}
+{$2x^2 + 3\tan x + \cos x+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+\[\int \cos x\,dx=\sin x+C.\]
+
+\[\int \dfrac{1}{\cos^2x}\,dx=\tan x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(\dfrac{3}{\cos^2 x} + \cos x + 4x\right)dx=2x^2 + 3\tan x + \sin x+C.\]
+
+Vậy $\int f(x)\,dx=2x^2 + 3\tan x + \sin x+C$.
+}
+\end{ex}
+
+%----------Câu 11----------%
+\begin{ex}
+% Mức: TH
+Kết quả của $\displaystyle\int\left(-3\cdot 5^x - 4e^x\right)\mathrm{d}x$ là
+\choice
+{$-3\cdot \dfrac{5^{x+1}}{x+1} - 4e^x+C$}
+{$-\dfrac{3\cdot 5^x}{\ln 5} - 4\cdot \dfrac{e^{x+1}}{x+1}+C$}
+{\True $-\dfrac{3\cdot 5^x}{\ln 5} - 4e^x+C$}
+{$-\dfrac{3\cdot 5^x}{\ln 5} + 4e^x+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int e^x\,dx=e^x+C.\]
+
+\[\int a^x\,dx=\dfrac{a^x}{\ln a}+C\ (0<a\ne 1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(-3\cdot 5^x - 4e^x\right)dx=-\dfrac{3\cdot 5^x}{\ln 5} - 4e^x+C.\]
+
+Vậy $\int f(x)\,dx=-\dfrac{3\cdot 5^x}{\ln 5} - 4e^x+C$.
+}
+\end{ex}
+
+%----------Câu 12----------%
+\begin{ex}
+% Mức: VD
+Họ tất cả các nguyên hàm của hàm số $f(x)=-4\cdot 5^x + 4e^x + 2x^2$ là
+\choice
+{$\dfrac{2}{3}x^3 - 4\cdot 5^x\ln 5 + 4e^x+C$}
+{\True $\dfrac{2}{3}x^3 - \dfrac{4\cdot 5^x}{\ln 5} + 4e^x+C$}
+{$\dfrac{2}{3}x^3 - \dfrac{4\cdot 5^x}{\ln 5} + 4\cdot \dfrac{e^{x+1}}{x+1}+C$}
+{$\dfrac{2}{3}x^3 - \dfrac{4\cdot 5^x}{\ln 5} + 4\cdot xe^{x-1}+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+\[\int e^x\,dx=e^x+C.\]
+
+\[\int a^x\,dx=\dfrac{a^x}{\ln a}+C\ (0<a\ne 1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(-4\cdot 5^x + 4e^x + 2x^2\right)dx=\dfrac{2}{3}x^3 - \dfrac{4\cdot 5^x}{\ln 5} + 4e^x+C.\]
+
+Vậy $\int f(x)\,dx=\dfrac{2}{3}x^3 - \dfrac{4\cdot 5^x}{\ln 5} + 4e^x+C$.
+}
+\end{ex}
+
+%----------Câu 13----------%
+\begin{ex}
+% Mức: VD
+Tìm nguyên hàm của hàm số $f(x)=e^x + 4\cdot 5^x + 3x$.
+\choice
+{$\dfrac{3}{2}x^2 - e^x + \dfrac{4\cdot 5^x}{\ln 5}+C$}
+{$\dfrac{3}{2}x + e^x + \dfrac{4\cdot 5^x}{\ln 5}+C$}
+{\True $\dfrac{3}{2}x^2 + e^x + \dfrac{4\cdot 5^x}{\ln 5}+C$}
+{$3 + e^x + \dfrac{4\cdot 5^x}{\ln 5}+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+\[\int e^x\,dx=e^x+C.\]
+
+\[\int a^x\,dx=\dfrac{a^x}{\ln a}+C\ (0<a\ne 1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(e^x + 4\cdot 5^x + 3x\right)dx=\dfrac{3}{2}x^2 + e^x + \dfrac{4\cdot 5^x}{\ln 5}+C.\]
+
+Vậy $\int f(x)\,dx=\dfrac{3}{2}x^2 + e^x + \dfrac{4\cdot 5^x}{\ln 5}+C$.
+}
+\end{ex}
+
+%----------Câu 14----------%
+\begin{ex}
+% Mức: VD
+Nguyên hàm $\displaystyle\int \left(\sqrt{x}+1\right)^2\,\mathrm{d}x$ bằng
+\choice
+{\True $\dfrac{1}{2}x^2 + \dfrac{4}{3}x\sqrt{x} + x+C$}
+{$\dfrac{1}{2}x^2 - \dfrac{4}{3}x\sqrt{x} + x+C$}
+{$\dfrac{1}{2}x^2 + \dfrac{4}{3}x\sqrt{x} - x+C$}
+{$x^2 + \dfrac{4}{3}x\sqrt{x} + x+C$}
+\loigiai{
+Biến đổi biểu thức dưới dấu tích phân về dạng tổng các hàm số có công thức nguyên hàm:
+
+\[\left(\sqrt{x}+1\right)^2=x + 2\sqrt{x} + 1.\]
+
+\[\int k\,dx=kx+C.\]
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Do đó:
+\[\int \left(\sqrt{x}+1\right)^2\,dx=\int\left(x + 2\sqrt{x} + 1\right)dx=\dfrac{1}{2}x^2 + \dfrac{4}{3}x\sqrt{x} + x+C.\]
+}
+\end{ex}
+
+%----------Câu 15----------%
+\begin{ex}
+% Mức: TH
+Tìm $\displaystyle\int x\left(2x^2 - 2\right)\,\mathrm{d}x$.
+\choice
+{$\dfrac{1}{2}x^4 - 2x^2+C$}
+{$\dfrac{1}{2}x^4 + x^2+C$}
+{\True $\dfrac{1}{2}x^4 - x^2+C$}
+{$\dfrac{1}{2}x^3 - x^2+C$}
+\loigiai{
+Biến đổi biểu thức dưới dấu tích phân về dạng tổng các hàm số có công thức nguyên hàm:
+
+\[x\left(2x^2 - 2\right)=2x^3 - 2x.\]
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Do đó:
+\[\int x\left(2x^2 - 2\right)\,dx=\int\left(2x^3 - 2x\right)dx=\dfrac{1}{2}x^4 - x^2+C.\]
+}
+\end{ex}
+
+%----------Câu 16----------%
+\begin{ex}
+% Mức: VD
+Tìm nguyên hàm $F(x)$ của hàm số $f(x)=6x^4 - x^3 - 2$ thỏa mãn $F(3)=-4$.
+\choice
+{$\dfrac{6}{5}x^5 - \dfrac{1}{4}x^4 - 2x - 4$}
+{\True $\dfrac{6}{5}x^5 - \dfrac{1}{4}x^4 - 2x - \dfrac{5387}{20}$}
+{$\dfrac{6}{5}x^5 - \dfrac{1}{4}x^4 - 2x + \dfrac{5387}{20}$}
+{$-\dfrac{6}{5}x^5 - \dfrac{1}{4}x^4 - 2x - \dfrac{5387}{20}$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int k\,dx=kx+C.\]
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(6x^4 - x^3 - 2\right)dx=\dfrac{6}{5}x^5 - \dfrac{1}{4}x^4 - 2x+C.\]
+
+Do $F(x)$ là một nguyên hàm của $f(x)$ nên $F(x)=\dfrac{6}{5}x^5 - \dfrac{1}{4}x^4 - 2x+C$.
+
+Vì $F(3)=-4$ nên $\dfrac{5307}{20}+C=-4$, suy ra $C=-\dfrac{5387}{20}$.
+
+Vậy $F(x)=\dfrac{6}{5}x^5 - \dfrac{1}{4}x^4 - 2x - \dfrac{5387}{20}$.
+}
+\end{ex}
+
+%----------Câu 17----------%
+\begin{ex}
+% Mức: TH
+Hàm số $F(x)=5e^x + \dfrac{3\cdot 5^x}{\ln 5}$ là một nguyên hàm của hàm số nào dưới đây trên khoảng $(0;+\infty)$?
+\choice
+{$-5e^x - 3\cdot 5^x$}
+{$5e^x + \dfrac{3\cdot 5^x}{\ln 5}$}
+{$-5e^x + 3\cdot 5^x$}
+{\True $5e^x + 3\cdot 5^x$}
+\loigiai{
+Hàm số $F(x)$ là một nguyên hàm của $f(x)$ trên khoảng đang xét khi và chỉ khi $F'(x)=f(x)$.
+
+Ta có:
+\[F'(x)=\left(5e^x + \dfrac{3\cdot 5^x}{\ln 5}\right)'=5e^x + 3\cdot 5^x.\]
+
+Vậy $F(x)$ là một nguyên hàm của hàm số $f(x)=5e^x + 3\cdot 5^x$.
+}
+\end{ex}
+
+%----------Câu 18----------%
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với vận tốc $v(t)=6t^2 + 6t + 2$ (m/s), trong đó $t$ là thời gian tính bằng giây; biết $s(0)=6$ m. Hàm số $s(t)$ biểu thị vị trí của vật (tính bằng mét) tại thời điểm $t$ là
+\choice
+{\True $s(t)=2t^3 + 3t^2 + 2t + 6$}
+{$s(t)=3t^2 + 14t + 6$}
+{$s(t)=2t^3 + 2t + 12$}
+{$s(t)=2t^3 + 3t^2 - 2t + 6$}
+\loigiai{
+Vị trí $s(t)$ là một nguyên hàm của $v(t)$: $s(t)=\int\left(6t^2 + 6t + 2\right)dt=2t^3 + 3t^2 + 2t+C$.
+
+Với điều kiện $s(0)=6$ ta được $C=6$. Vậy $s(t)=2t^3 + 3t^2 + 2t + 6$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%----------Câu 19----------%
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=x^4 - \dfrac{2}{x^2}$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Mọi nguyên hàm của $f(x)$ đều có dạng $F(x)+C$ với $C$ là hằng số thực}
+{$\displaystyle\int f(x)\,dx=4x^3 + \dfrac{2}{x}+C$}
+{Nếu $F(x)$ là một nguyên hàm của $f(x)$ thì $F'(2)=\dfrac{33}{2}$}
+{\True Hàm số $G(x)=\dfrac{1}{5}x^5 + \dfrac{2}{x}+7$ là một nguyên hàm của $f(x)$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Nếu $F(x)$ là một nguyên hàm của $f(x)$ thì mọi nguyên hàm của $f(x)$ đều có dạng $F(x)+C$.
+\item (Sai) Đúng phải là $\int f(x)\,dx=\dfrac{1}{5}x^5 + \dfrac{2}{x}+C$.
+\item (Sai) Vì $F'(x)=f(x)$ nên $F'(2)=f(2)=\dfrac{31}{2}$, không phải \dfrac{33}{2}.
+\item (Đúng) Ta có $G'(x)=\left(\dfrac{1}{5}x^5 + \dfrac{2}{x}+7\right)'=x^4 - \dfrac{2}{x^2}=f(x)$.
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 20----------%
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=5\sin x$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Hai nguyên hàm bất kì của $f(x)$ hơn kém nhau một hằng số}
+{Nguyên hàm của tích hai hàm số bằng tích các nguyên hàm của từng hàm số}
+{$\displaystyle\int f(x)\,dx=-5\sin x+C$}
+{\True Hàm số $G(x)=-5\cos x+1$ là một nguyên hàm của $f(x)$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Nếu $F_1,F_2$ là nguyên hàm của $f$ thì $(F_1-F_2)'=0$ nên $F_1-F_2$ là hằng số.
+\item (Sai) Không có tính chất này; chỉ có $\int [f(x)\pm g(x)]dx=\int f(x)dx\pm\int g(x)dx$.
+\item (Sai) Đúng phải là $\int f(x)\,dx=-5\cos x+C$.
+\item (Đúng) Ta có $G'(x)=\left(-5\cos x+1\right)'=5\sin x=f(x)$.
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 21----------%
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=-3x^4 + 4x$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Hai nguyên hàm bất kì của $f(x)$ hơn kém nhau một hằng số}
+{Nguyên hàm $F(x)$ của $f(x)$ thỏa mãn $F(2)=0$ là $F(x)=-\dfrac{3}{5}x^5 + 2x^2$}
+{Với $F(x)$ ở trên, $F(1)=\dfrac{53}{5}$}
+{\True Mọi nguyên hàm của $f(x)$ đều có dạng $-\dfrac{3}{5}x^5 + 2x^2+C$ với $C\in\mathbb{R}$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Nếu $F_1,F_2$ là nguyên hàm của $f$ thì $(F_1-F_2)'=0$ nên $F_1-F_2$ là hằng số.
+\item (Sai) Từ $F(2)=0$ ta có $-\dfrac{56}{5}+C=0$ nên $C=\dfrac{56}{5}$, không phải $0$.
+\item (Sai) Với $F(x)=-\dfrac{3}{5}x^5 + 2x^2 + \dfrac{56}{5}$ ta có $F(1)=\dfrac{63}{5}$, không phải \dfrac{53}{5}.
+\item (Đúng) $\int f(x)\,dx=-\dfrac{3}{5}x^5 + 2x^2+C$.
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 22----------%
+\begin{ex}
+% Mức: VD
+Chi phí biên để sản xuất thêm một sản phẩm khi đã sản xuất $x$ sản phẩm là $C'(x)=4x + 20$ (nghìn đồng). Biết chi phí cố định là $100$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Chi phí để sản xuất thêm một sản phẩm khi đã sản xuất $15$ sản phẩm là $80$ nghìn đồng}
+{Hàm chi phí là $C(x)=4x^2 + 20x + 100$ (nghìn đồng)}
+{\True Chi phí sản xuất $20$ sản phẩm là $1300$ nghìn đồng}
+{\True Nếu không có chi phí cố định (tức $C(0)=0$) thì $C(x)=2x^2 + 20x$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Chi phí biên $C'(15)=80$ (nghìn đồng).
+\item (Sai) $\int (4x + 20)\,dx=2x^2 + 20x$ chứ không phải $4x^2 + 20x$.
+\item (Đúng) $C(20)=1300$ (nghìn đồng).
+\item (Đúng) Khi $C(0)=0$ thì hằng số $K=0$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%----------Câu 23----------%
+\begin{ex}
+% Mức: TH
+Biết $\displaystyle\int\left(9x^2 - 6x + 3\right)dx=ax^3+bx^2+cx+C$ với $a,b,c$ là các hằng số. Tính $a+b+c$.
+\shortans[4]{3}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int k\,dx=kx+C.\]
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(9x^2 - 6x + 3\right)dx=3x^3 - 3x^2 + 3x+C.\]
+
+Đồng nhất với $ax^3+bx^2+cx+C$ ta được $a=3$, $b=-3$, $c=3$.
+
+Vậy $a+b+c=3$.
+
+Vậy đáp số là $3$.
+}
+\end{ex}
+
+%----------Câu 24----------%
+\begin{ex}
+% Mức: TH
+Biết $F(x)$ là một nguyên hàm của hàm số $f(x)=5x\sqrt{x} + 9\sqrt{x}$ và $F(4)=-1$. Tính $F(9)$.
+\shortans[4]{535}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Viết lại $f(x)=5x^{\frac{3}{2}} + 9x^{\frac{1}{2}}$.
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(5x\sqrt{x} + 9\sqrt{x}\right)dx=2x^2\sqrt{x} + 6x\sqrt{x}+C.\]
+
+Do $F(x)$ là một nguyên hàm của $f(x)$ nên $F(x)=2x^2\sqrt{x} + 6x\sqrt{x}+C$.
+
+Vì $F(4)=-1$ nên $112+C=-1$, suy ra $C=-113$.
+
+Vậy $F(x)=2x^2\sqrt{x} + 6x\sqrt{x} - 113$, suy ra $F(9)=535$.
+
+Vậy đáp số là $535$.
+}
+\end{ex}
+
+%----------Câu 25----------%
+\begin{ex}
+% Mức: TH
+Biết $F(x)$ là một nguyên hàm của hàm số $f(x)=-\sin x - 4\cos x$ và $F\left(0\right)=2$. Tính $F\left(\dfrac{\pi}{2}\right)$.
+\shortans[4]{-3}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int \sin x\,dx=-\cos x+C.\]
+
+\[\int \cos x\,dx=\sin x+C.\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(-\sin x - 4\cos x\right)dx=\cos x - 4\sin x+C.\]
+
+Do đó $F(x)=\cos x - 4\sin x+C$.
+
+Vì $F\left(0\right)=2$ nên $1+C=2$, suy ra $C=1$.
+
+Vậy $F\left(\dfrac{\pi}{2}\right)=-4+(1)=-3$.
+
+Vậy đáp số là $-3$.
+}
+\end{ex}
+
+%----------Câu 26----------%
+\begin{ex}
+% Mức: VD
+Biết $F(x)=(ax+b)e^x$ là một nguyên hàm của hàm số $f(x)=\left(-2x - 1\right)e^x$ với $a,b$ là các hằng số. Tính $a-b$.
+\shortans[4]{-3}
+\loigiai{
+Ta có $F'(x)=ae^x+(ax+b)e^x=\left(ax+a+b\right)e^x$.
+
+Vì $F(x)$ là một nguyên hàm của $f(x)$ nên $F'(x)=f(x)$ với mọi $x$, tức là $ax+a+b=-2x - 1$.
+
+Đồng nhất hệ số: $a=-2$, $a+b=-1$ nên $b=1$.
+
+Vậy $a-b=-3$.
+
+Vậy đáp số là $-3$.
+}
+\end{ex}
+
+%----------Câu 27----------%
+\begin{ex}
+% Mức: TH
+Một vật được ném thẳng đứng lên cao từ mặt đất với vận tốc ban đầu $30$ m/s. Bỏ qua sức cản của không khí, vật chuyển động với gia tốc $a(t)=-9{,}8$ m/s$^2$. Tính độ cao (theo mét) của vật so với mặt đất sau $2$ giây kể từ lúc ném.
+\shortans[4]{40,4}
+\loigiai{
+Ta có $v(t)=\int(-9{,}8)\,dt=-9{,}8t+C$; vì $v(0)=30$ nên $v(t)=30-9{,}8t$.
+
+Độ cao $h(t)=\int v(t)\,dt=30t-4{,}9t^2+C'$; vì $h(0)=0$ nên $h(t)=30t-4{,}9t^2$.
+
+Sau $2$ giây: $h(2)=30\cdot 2-4{,}9\cdot 2^2=40{,}4$ (m).
+
+Vậy đáp số là $40{,}4$.
+}
+\end{ex}
+
+%----------Câu 28----------%
+\begin{ex}
+% Mức: TH
+Cường độ dòng điện qua một dây dẫn tại thời điểm $t$ (giây) là $i(t)=2t + 3$ (A). Biết điện lượng $q(t)$ chuyển qua tiết diện thẳng của dây dẫn thỏa mãn $q'(t)=i(t)$ và $q(0)=0$. Tính điện lượng (C) chuyển qua tiết diện đó sau $3$ giây.
+\shortans[4]{18}
+\loigiai{
+Vì $q'(t)=i(t)$ nên $q(t)=\int i(t)\,dt=\int\left(2t + 3\right)dt=t^2 + 3t+C$.
+
+Do $q(0)=0$ nên $C=0$, suy ra $q(t)=t^2 + 3t$.
+
+Vậy $q(3)=18$ (C).
+
+Vậy đáp số là $18$.
+}
+\end{ex}

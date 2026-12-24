@@ -1,0 +1,70 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài: Bài 11. Nguyên hàm
+% Loại: Dạng mẫu · phương pháp giải
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Dạng bài tập mẫu}
+
+\subsubsection{Dạng 1. Tìm nguyên hàm bằng bảng nguyên hàm và tính chất}
+
+\begin{phuongphap}
+\begin{enumerate}
+	\item Biến đổi $f(x)$ (khai triển, đưa căn về lũy thừa, tách phân thức, hạ bậc\ldots) thành tổng các hàm trong bảng nguyên hàm.
+	\item Dùng tính chất $\int[kf\pm g]=k\int f\pm\int g$ và bảng nguyên hàm.
+	\item Cộng hằng số $C$ vào kết quả.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Bài mẫu.} Tìm $\displaystyle\int\left(3x^2-\dfrac{2}{x}+\sqrt{x}\right)dx$ trên khoảng $(0;+\infty)$.
+
+\loigiai{
+Ta có
+\[
+\int\left(3x^2-\dfrac{2}{x}+x^{\frac12}\right)dx=x^3-2\ln x+\dfrac{2}{3}x\sqrt{x}+C.
+\]
+}
+\end{vidumau}
+
+\subsubsection{Dạng 2. Tìm nguyên hàm $F(x)$ thỏa mãn điều kiện $F(x_0)=y_0$}
+
+\begin{phuongphap}
+\begin{enumerate}
+	\item Tìm họ nguyên hàm $F(x)=G(x)+C$.
+	\item Thay $x=x_0$ vào điều kiện $F(x_0)=y_0$ để tìm $C$.
+	\item Kết luận $F(x)$.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Bài mẫu.} Tìm nguyên hàm $F(x)$ của $f(x)=4x^3-6x+1$ biết $F(1)=3$.
+
+\loigiai{
+$F(x)=\int(4x^3-6x+1)\,dx=x^4-3x^2+x+C$.
+
+$F(1)=1-3+1+C=3\Rightarrow C=4$. Vậy $F(x)=x^4-3x^2+x+4$.
+}
+\end{vidumau}
+
+\subsubsection{Dạng 3. Ứng dụng: chuyển động, kinh tế}
+
+\begin{phuongphap}
+\begin{enumerate}
+	\item Xác định đại lượng cần tìm là nguyên hàm của đại lượng nào ($s\leftarrow v\leftarrow a$; chi phí, doanh thu $\leftarrow$ chi phí biên, doanh thu biên).
+	\item Tính nguyên hàm, dùng điều kiện ban đầu để tìm hằng số $C$.
+	\item Thay giá trị cụ thể để trả lời.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Bài mẫu.} Một vật chuyển động thẳng với vận tốc $v(t)=6t+2$ (m/s), $s(0)=0$. Tính quãng đường vật đi được sau $3$ giây.
+
+\loigiai{
+$s(t)=\int(6t+2)\,dt=3t^2+2t+C$; $s(0)=0\Rightarrow C=0$.
+
+$s(3)=27+6=33$ (m).
+}
+\end{vidumau}
