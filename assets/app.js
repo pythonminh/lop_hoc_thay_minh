@@ -998,7 +998,8 @@
   function pageDe() {
     setNav("de");
     const ex = files().filter(f => f.kind === "exam");
-    const link = f => `<a class="examLink" href="#/f/${f.id}"><span>${esc(f.title)}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`;
+    const shortT = t => { let r = t.replace(/^Đề[^–]*–\s*/, "").replace(/^(Toán|Vật lí|Vật lý|Hóa học)( THCS)?\s+\d+\s*(?=[(–-])/, "").replace(/^[–-]\s*/, "").trim(); return r.length > 2 ? r : t; };
+    const link = f => `<a class="examLink" href="#/f/${f.id}" title="${esc(f.title)}" data-t="${esc(fold(f.title + " " + f.subject + " " + f.grade))}"><span>${esc(shortT(f.title))}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`;
     // Ôn thi THPT QG: khu riêng, đặt trên cùng cho dễ thấy (nhất là trên điện thoại)
     const thpt = ex.filter(f => f.term === "THPT");
     const tg = new Map();
@@ -1013,16 +1014,24 @@
       ${thpt.length ? `<div class="jump"><a href="#thpt" class="btn primary sm">🎯 Ôn thi THPT QG (${thpt.length} đề)</a><a href="#kiemtra" class="btn sm">📅 Đề giữa kì – cuối kì</a></div>` : ""}
       ${thptHTML}
       <h2 class="h2" id="kiemtra">📅 Đề giữa kì – cuối kì</h2>
+      <input class="search" type="search" id="deSearch" placeholder="Tìm đề (tên, trường, lớp, số đề…)">
       ${[...new Set(keys.map(k => k.split("|")[0]))].map(s => `<section class="subjSec"><h2 class="subjH">${esc(s)} <small>${keys.filter(k => k.startsWith(s + "|")).reduce((a, k) => a + groups.get(k).length, 0)} đề</small></h2><div class="examGrid">${keys.filter(k => k.startsWith(s + "|")).map(k => {
         const g = k.split("|")[1], fs = groups.get(k);
         const chOf = f => (f.title.match(/\((Chương[^)]*)\)/) || [])[1] || "";
-        return `<article class="examCard"><h3>${esc(g)}</h3>${TERMS.filter(t => t !== "THPT").map(t => {
+        return `<details class="examCard"><summary><h3>${esc(g)} <small>${fs.length} đề</small></h3></summary>${TERMS.filter(t => t !== "THPT").map(t => {
           const list = fs.filter(f => f.term === t).sort((a, b) => coll.compare(chOf(a), chOf(b)) || coll.compare(a.title, b.title));
           let last = null;
           const body = list.map(f => { const c = chOf(f), h = c !== last && c ? `<div class="chapH">${esc(c)}</div>` : ""; last = c; return h + link(f); }).join("");
           return `<div class="term ${list.length ? "" : "empty"}"><div class="termH"><b>${t}</b><span>${TERM_NAME[t]}</span></div>${body || '<span class="muted sm">Chưa có đề</span>'}</div>`;
-        }).join("")}</article>`;
+        }).join("")}</details>`;
       }).join("")}</div></section>`).join("") || '<p class="muted">Chưa có đề.</p>'}`;
+    const ds = $("#deSearch");
+    ds.oninput = () => { const q = fold(ds.value.trim());
+      view().querySelectorAll("#kiemtra ~ .subjSec").forEach(sec => { let any = 0;
+        sec.querySelectorAll(".examCard").forEach(card => { let n = 0;
+          card.querySelectorAll(".term").forEach(t => { let m = 0; t.querySelectorAll(".examLink").forEach(l => { const ok = !q || l.dataset.t.includes(q); l.style.display = ok ? "" : "none"; if (ok) m++; }); t.querySelectorAll(".chapH").forEach(h => h.style.display = q && !m ? "none" : ""); t.style.display = q && !m ? "none" : ""; n += m; });
+          card.style.display = q && !n ? "none" : ""; card.open = !!q && n > 0; any += n; });
+        sec.style.display = q && !any ? "none" : ""; }); };
     view().querySelectorAll('.jump a').forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView({ behavior: "smooth" }); }));
   }
 
