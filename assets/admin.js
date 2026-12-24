@@ -837,14 +837,18 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     try { sessionStorage.setItem(AUTH_SES, auth.hash); if (keep) localStorage.setItem(AUTH_SES, auth.hash); } catch {}
     return true;
   }
-  async function saveQuestion(path, oldSrc, newSrc, imgs = []) {
+  async function saveQuestion(path, oldSrc, newSrc, imgs = [], at) {
     if (!hasTok()) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
     if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
     let out;
     for (let k = 0; ; k++) {
       const { text, sha } = await readFile(path);
-      const i = text.indexOf(oldSrc);
-      if (i < 0 || text.indexOf(oldSrc, i + 1) >= 0) throw Error("Tệp trên web đã thay đổi. Tải lại trang rồi sửa lại.");
+      let i = text.indexOf(oldSrc);
+      if (i >= 0 && text.indexOf(oldSrc, i + 1) >= 0) { // câu giống hệt nhau: chọn câu gần vị trí đang sửa nhất
+        if (at == null) throw Error("Tệp có nhiều câu giống hệt nhau, không xác định được câu cần sửa.");
+        const idxs = []; for (let x = i; x >= 0; x = text.indexOf(oldSrc, x + 1)) idxs.push(x); i = idxs.reduce((a, b) => Math.abs(b - at) < Math.abs(a - at) ? b : a);
+      }
+      if (i < 0) throw Error("Tệp trên web đã thay đổi. Tải lại trang rồi sửa lại.");
       out = text.slice(0, i) + newSrc + text.slice(i + oldSrc.length);
       try { await writeFile(path, out, sha, "Sửa câu trong " + path); break; }
       catch (e) { if (k < 2 && /GitHub: (409|422)/.test(e.message)) { await new Promise(r => setTimeout(r, 1500)); continue; } throw e; }
@@ -861,17 +865,27 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     let out;
     for (let k = 0; ; k++) {
       const { text, sha } = await readFile(path); out = text;
+      // định vị từng đoạn trong bản gốc trên GitHub; câu giống hệt nhau thì chọn câu gần vị trí e.at nhất (vị trí trong trang đang mở)
+      const pos = [], claimed = new Set();
       for (const e of edits) {
-        let i = out.indexOf(e.old), len = e.old.length;
-        if (i < 0 || out.indexOf(e.old, i + 1) >= 0) { // trang đang mở là bản cũ: bỏ qua khác biệt ở các dòng "% Mức:"
+        const idxs = []; for (let i = text.indexOf(e.old); i >= 0; i = text.indexOf(e.old, i + 1)) idxs.push(i);
+        let i = -1, len = e.old.length;
+        const free = idxs.filter(x => !claimed.has(x));
+        if (free.length === 1 && idxs.length === 1) i = free[0];
+        else if (free.length && e.at != null) i = free.reduce((a, b) => Math.abs(b - e.at) < Math.abs(a - e.at) ? b : a);
+        else if (idxs.length > 1) throw Error("Tệp có nhiều câu giống hệt nhau, không xác định được câu cần sửa. Tải lại trang (Ctrl+F5) rồi làm lại.");
+        else { // trang đang mở là bản cũ: bỏ qua khác biệt ở các dòng "% Mức:"
           const ML = /\n?[ \t]*%[ \t]*Mức:[^\n]*/g, base = e.old.replace(ML, "");
           const re = new RegExp(base.split("\n").map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(?:\\n[ \\t]*%[ \\t]*Mức:[^\\n]*)*\\n"), "g");
-          const ms = [...out.matchAll(re)];
-          if (ms.length !== 1) throw Error("Không tìm thấy câu trong tệp trên GitHub. Tải lại trang (Ctrl+F5) rồi làm lại.");
+          const ms = [...text.matchAll(re)];
+          if (ms.length !== 1) throw Error("Không tìm thấy câu trong tệp trên GitHub (tệp đã được sửa sau khi trang này tải). Tải lại trang (Ctrl+F5) rồi làm lại.");
           i = ms[0].index; len = ms[0][0].length;
         }
-        out = out.slice(0, i) + e.new + out.slice(i + len);
+        claimed.add(i); pos.push({ i, len, nw: e.new });
       }
+      pos.sort((a, b) => b.i - a.i);
+      for (let j = 1; j < pos.length; j++) if (pos[j].i + pos[j].len > pos[j - 1].i) throw Error("Hai đoạn sửa chồng lên nhau. Tải lại trang rồi làm lại.");
+      for (const q of pos) out = out.slice(0, q.i) + q.nw + out.slice(q.i + q.len);
       try { await writeFile(path, out, sha, msg || ("Sửa nhiều câu trong " + path)); break; }
       catch (e) { if (k < 2 && /GitHub: (409|422)/.test(e.message)) { await new Promise(r => setTimeout(r, 1500)); continue; } throw e; }
     }

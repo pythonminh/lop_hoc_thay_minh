@@ -264,7 +264,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=42"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=43"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1602,7 +1602,7 @@
         const used = [...pending.keys()].filter(p => nsrc.includes("images/" + p.split("/").pop()));
         for (const [i, p] of used.entries()) { st.textContent = `Đang tải hình ${i + 1}/${used.length}…`; await window.LHMAdmin.uploadImage(p, pending.get(p)); pending.delete(p); }
         st.textContent = "Đang lưu câu…";
-        const text = await window.LHMAdmin.saveQuestion(f.path, src, nsrc, used);
+        const text = await window.LHMAdmin.saveQuestion(f.path, src, nsrc, used, q.span[0]);
         const nodes = LX.parseDoc(text);
         Object.assign(doc, { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q) });
         toast("Đã lưu câu " + q.no + " (web cập nhật sau khoảng 1 phút).");
@@ -2449,12 +2449,12 @@ ${items}`;
     const chosen = () => ready().map(x => ({ no: x.dataset.no, ...results.get(x.dataset.no) }));
     if ($d("#rwSave")) $d("#rwSave").onclick = async () => {
       const edits = chosen(); if (!edits.length) return;
-      let t = doc.text; for (const e of edits) { const i = t.indexOf(e.old); if (i < 0 || t.indexOf(e.old, i + 1) >= 0) { st.textContent = "⚠️ Không định vị được câu " + e.no + ". Tải lại trang rồi làm lại."; return; } t = t.slice(0, i) + e.nw + t.slice(i + e.old.length); }
+      let t = doc.text; for (const e of [...edits].sort((x, y) => byNo.get(y.no).span[0] - byNo.get(x.no).span[0])) { const q = byNo.get(e.no); t = t.slice(0, q.span[0]) + e.nw + t.slice(q.span[1]); }
       if (LX.parseDoc(t).filter(n => n.t === "q").length !== baseCount) { st.textContent = "⚠️ Số câu của tệp sẽ thay đổi – đã HỦY lưu để không mất câu."; return; }
       const b = $d("#rwSave"); b.disabled = true; st.textContent = `💾 Đang lưu ${edits.length} câu lên GitHub…`;
       try {
         await loadAdminJs();
-        await window.LHMAdmin.saveMany(f.path, edits.map(e => ({ old: e.old, new: e.nw })), `AI viết lại ${edits.length} câu – ${f.path}`);
+        await window.LHMAdmin.saveMany(f.path, edits.map(e => ({ old: e.old, new: e.nw, at: byNo.get(e.no).span[0] })), `AI viết lại ${edits.length} câu – ${f.path}`);
         st.textContent = "✅ Đã lưu. Đang tải lại đề…"; toast("Đã lưu. Web cập nhật sau 1–2 phút (Ctrl+F5).");
         S.docs?.delete?.(f.id); setTimeout(() => { d.close(); location.reload(); }, 900);
       } catch (e) { st.textContent = "⚠️ " + e.message; b.disabled = false; }
@@ -2538,8 +2538,8 @@ ${items}`;
       for (const g of groups) if (g.items.every(x => nos.includes(String(x.q.no)))) { st.textContent = "⚠️ Có nhóm bị chọn xóa hết – hủy."; return; }
       if (!confirm(`Xóa ${nos.length} câu (${nos.sort((a, b) => a - b).join(", ")}) khỏi tệp này? Mỗi nhóm vẫn giữ lại một câu. Bản cũ còn trong lịch sử GitHub.`)) return;
       const byNo = new Map(qs.map(q => [String(q.no), q])), edits = [];
-      for (const no of nos) { const q = byNo.get(String(no)); let a = q.span[0], b = q.span[1]; while (doc.text[b] === "\n" && doc.text[b + 1] === "\n") b++; edits.push({ old: doc.text.slice(a, b), new: "" }); }
-      let t = doc.text; for (const e of edits) { const i = t.indexOf(e.old); if (i < 0 || t.indexOf(e.old, i + 1) >= 0) { st.textContent = "⚠️ Không định vị được một câu. Tải lại trang rồi làm lại."; return; } t = t.slice(0, i) + t.slice(i + e.old.length); }
+      for (const no of nos) { const q = byNo.get(String(no)); let a = q.span[0], b = q.span[1]; while (doc.text[b] === "\n" && doc.text[b + 1] === "\n") b++; edits.push({ old: doc.text.slice(a, b), new: "", at: a }); }
+      let t = doc.text; for (const e of [...edits].sort((x, y) => y.at - x.at)) t = t.slice(0, e.at) + t.slice(e.at + e.old.length);
       if (LX.parseDoc(t).filter(n => n.t === "q").length !== baseCount - nos.length) { st.textContent = "⚠️ Số câu còn lại không khớp dự kiến – đã HỦY, không xóa gì."; return; }
       const btn = $d("#ddDel"); btn.disabled = true; st.textContent = `💾 Đang lưu (xóa ${nos.length} câu)…`;
       try { await loadAdminJs(); await window.LHMAdmin.saveMany(f.path, edits, `Xóa ${nos.length} câu trùng – ${f.path}`);
