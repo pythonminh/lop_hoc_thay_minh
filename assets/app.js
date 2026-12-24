@@ -1180,7 +1180,7 @@
     const tools = doc.qs.length ? `<div class="tools">
         <div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div>
         <div class="pbar"><span id="pbarFill"></span></div>
-        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button>' : ""}${isAdmin() || isLeaderUser() ? '<button class="btn" id="rwBtn" title="Cho AI viết lại câu trong đề này (xem trước, không xóa câu)">✨ AI viết lại</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
+        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button>' : ""}${isAdmin() || isLeaderUser() ? '<button class="btn" id="rwBtn" title="Cho AI viết lại câu trong đề này (xem trước, không xóa câu)">✨ AI viết lại</button>' : ""}${isAdmin() ? '<button class="btn" id="ddBtn" title="AI/máy tìm câu gần giống nhau trong đề và xóa bớt (ADMIN)">🧹 Lọc câu trùng</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const DB = /\\dangbt\s*\{([^{}]*)\}/g;
     const DENV = /\\begin\{dang\}[ \t]*\n?[ \t]*(?:\{([^{}]*)\}|([^\n\\$%{}]{2,90}?)[ \t]*\n)/g;
@@ -1235,7 +1235,7 @@
       fDang = fDang === d.dataset.d ? "" : d.dataset.d; applyFilter();
       const h = $("#dang-" + d.dataset.d); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); const rwb = $("#rwBtn"); if (rwb) rwb.onclick = () => rewriteDialog(f, doc); }
+    if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); const rwb = $("#rwBtn"); if (rwb) rwb.onclick = () => rewriteDialog(f, doc); const ddb = $("#ddBtn"); if (ddb) ddb.onclick = () => dedupeDialog(f, doc); }
     if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
     if ($("#vipHint")) $("#vipHint").onclick = openVip;
   }
@@ -2412,6 +2412,85 @@ ${items}`;
         catch (e) { st.textContent = "⚠️ " + e.message; b.disabled = false; }
       };
     }
+  }
+  /* ---------- ADMIN: tìm và xóa câu gần giống nhau trong một đề ---------- */
+  function dedupeDialog(f, doc) {
+    const qs = doc.qs.filter(q => q.span), baseCount = LX.parseDoc(doc.text).filter(n => n.t === "q").length;
+    const txt = q => rwNorm([q.stem, ...(q.options || []).map(o => o.text)].join(" ")).toLowerCase().replace(/\\[a-zA-Z]+/g, "").replace(/[\s{}$\\]+/g, " ");
+    const gram = s => { const g = new Set(); for (let i = 0; i + 3 <= s.length; i++) g.add(s.slice(i, i + 3)); return g; };
+    const info = qs.map(q => { const t = txt(q); return { q, t, g: gram(t), nums: (t.match(/\d+(?:[.,]\d+)?/g) || []).join(","), sk: gram(t.replace(/\d+(?:[.,]\d+)?/g, "#")) }; });
+    const jac = (a, b) => { if (!a.size || !b.size) return 0; let c = 0; for (const x of a) if (b.has(x)) c++; return c / (a.size + b.size - c); };
+    const score = q => (q.solution ? 2 + Math.min(1, rwNorm(q.solution).length / 1000) : 0) + ((q.type === "TN" ? (q.options || []).some(o => o.ok) : q.answer != null || q.type === "DS" || q.type === "TL") ? 1 : 0);
+    const plain = t => String(t || "").replace(/\$[^$]*\$/g, "[CT]").replace(/\\[a-zA-Z]+\*?/g, " ").replace(/[{}%]/g, " ").replace(/\s+/g, " ").trim();
+    const d = document.createElement("dialog"); d.className = "examDlg lvDlg";
+    d.innerHTML = `<form method="dialog"><h3>🧹 Lọc câu gần giống – ${esc(f.title || "")}</h3>
+      <p class="muted sm">Máy so sánh nội dung các câu trong đề, gom nhóm câu gần giống. Mỗi nhóm giữ lại <b>ít nhất một câu</b> (mặc định giữ câu đầy đủ lời giải nhất). Câu cùng dạng nhưng <b>khác số liệu</b> mặc định KHÔNG xóa (chỉ tick câu trùng thật). Bấm <b>AI phân tích</b> để AI đọc từng nhóm và kết luận trùng hay khác.</p>
+      <div class="row wrap"><label>Độ giống ≥ <input id="ddT" type="range" min="60" max="98" value="82" style="width:140px"> <b id="ddTv">82%</b></label><button type="button" class="btn sm primary" id="ddAI">🤖 AI phân tích</button></div>
+      <p class="sm" id="ddSt"></p><div class="lvWrap" id="ddList" style="max-height:52vh"></div>
+      <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary" id="ddDel" disabled>🗑 Xóa</button></div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+    const $d = s => d.querySelector(s), st = $d("#ddSt"); let groups = [];
+    function build() {
+      const T = +$d("#ddT").value / 100, p = info.map((_, i) => i), find = i => p[i] === i ? i : (p[i] = find(p[i]));
+      for (let i = 0; i < info.length; i++) for (let j = i + 1; j < info.length; j++) {
+        if (info[i].q.type !== info[j].q.type) continue;
+        if (jac(info[i].g, info[j].g) >= T || (info[i].nums !== info[j].nums && jac(info[i].sk, info[j].sk) >= Math.max(T, 0.9))) p[find(j)] = find(i);
+      }
+      const m = new Map(); info.forEach((x, i) => { const r = find(i); (m.get(r) || m.set(r, []).get(r)).push(x); });
+      groups = [...m.values()].filter(g => g.length > 1).map(g => {
+        const ord = [...g].sort((a, b) => score(b.q) - score(a.q) || a.q.no - b.q.no), kept = [], del = new Set();
+        for (const x of ord) { if (kept.some(y => y.nums === x.nums && jac(x.g, y.g) >= T)) del.add(x.q.no); else kept.push(x); }
+        return { items: g, keep: ord[0].q.no, del, dupN: del.size, ai: null };
+      });
+      render();
+    }
+    function render() {
+      $d("#ddList").innerHTML = groups.length ? groups.map((g, gi) => `<div class="card ddG" data-g="${gi}"><b>Nhóm ${gi + 1}</b> · ${g.items.length} câu ${g.dupN ? `<span class="vTag" style="background:#fee2e2">${g.dupN} câu trùng</span>` : '<span class="vTag">chỉ khác số liệu / cách diễn đạt</span>'}${g.ai ? ` <span class="vTag">🤖 ${esc(g.ai)}</span>` : ""}
+        ${g.items.map(x => `<label class="ddRow"><input type="checkbox" data-del="${x.q.no}" data-g="${gi}"${g.del.has(x.q.no) ? " checked" : ""}> <b>Câu ${x.q.no}</b>${x.q.no === g.keep ? ' <span class="muted">(giữ)</span>' : ""} <span class="muted sm">${x.q.solution ? "có lời giải" : "chưa có lời giải"}</span><br><span class="sm">${esc(plain(x.q.stem).slice(0, 220))}</span></label>`).join("")}</div>`).join("") : '<p class="muted">✅ Không thấy câu nào gần giống ở mức này. Kéo thanh độ giống xuống thấp hơn để tìm rộng hơn.</p>';
+      paint();
+    }
+    const sel = () => [...d.querySelectorAll("input[data-del]:checked")].map(x => x.dataset.del);
+    function paint() { const n = sel().length; $d("#ddDel").textContent = n ? `🗑 Xóa ${n} câu` : "🗑 Xóa"; $d("#ddDel").disabled = !n; st.textContent = `${groups.length} nhóm câu gần giống (${groups.reduce((a, g) => a + g.items.length, 0)} câu).`; }
+    d.addEventListener("change", e => {
+      const c = e.target.closest("input[data-del]"); if (!c) return; const gi = +c.dataset.g, g = groups[gi];
+      const boxes = [...d.querySelectorAll(`input[data-del][data-g="${gi}"]`)];
+      if (boxes.every(b => b.checked)) { c.checked = false; st.textContent = "⚠️ Mỗi nhóm phải giữ lại ít nhất một câu."; return; }
+      g.del = new Set(boxes.filter(b => b.checked).map(b => b.dataset.del)); paint();
+    });
+    $d("#ddT").oninput = () => { $d("#ddTv").textContent = $d("#ddT").value + "%"; build(); };
+    $d("#ddAI").onclick = async () => {
+      if (!groups.length) return; const btn = $d("#ddAI"); btn.disabled = true;
+      try {
+        await loadAdminJs();
+        if (!window.LHMAdmin.hasAI()) { const k = (prompt("Chưa có khóa Gemini API. Dán khóa vào đây (một lần):") || "").trim(); if (!k) return; try { await window.LHMAdmin.setGeminiKey(k); } catch {} }
+        const cut = (t, n) => { t = String(t || "").replace(/\\True\s*/g, "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n) + "…" : t; };
+        for (let i = 0; i < groups.length; i += 8) {
+          st.textContent = `🤖 AI đang đọc nhóm ${i + 1}–${Math.min(groups.length, i + 8)}/${groups.length}…`;
+          const part = groups.slice(i, i + 8), body = part.map((g, k) => `## Nhóm ${i + k + 1}\n` + g.items.map(x => `- Câu ${x.q.no}: ${cut(x.q.stem, 500)}${x.q.options?.length ? " | " + x.q.options.map(o => cut(o.text, 80)).join(" ; ") : ""}${x.q.solution ? " | Lời giải: " + cut(x.q.solution, 250) : ""}`).join("\n")).join("\n\n");
+          const out = await window.LHMAdmin.aiRaw([{ text: `Bạn là giáo viên ${f.subject} THPT. Với mỗi nhóm câu dưới đây, quyết định các câu có TRÙNG nhau không. "trung": cùng một bài toán (chỉ khác cách diễn đạt, thứ tự phương án, hoặc giống hệt) nên chỉ cần giữ một câu. "khac": cùng dạng nhưng khác số liệu/bối cảnh/ý hỏi, nên giữ cả. Nếu "trung", chọn "keep" là số câu tốt nhất (đề rõ, đủ đáp án và lời giải).\nTrả về DUY NHẤT mảng JSON: [{"g": số nhóm, "verdict": "trung|khac", "keep": số câu giữ, "why": "≤ 12 chữ"}]\n\n${body}` }]);
+          let arr = []; try { const m = /\[[\s\S]*\]/.exec(out); arr = JSON.parse(m ? m[0] : out); } catch { throw Error("AI trả về sai định dạng, bấm lại."); }
+          for (const r of arr) { const g = groups[r.g - 1]; if (!g) continue;
+            if (r.verdict === "khac") { g.del = new Set(); g.ai = "khác nhau – giữ cả: " + String(r.why || "").slice(0, 60); }
+            else { const keep = g.items.some(x => String(x.q.no) === String(r.keep)) ? String(r.keep) : String(g.keep); g.keep = isNaN(+keep) ? keep : +keep; g.del = new Set(g.items.filter(x => String(x.q.no) !== keep).map(x => String(x.q.no))); g.ai = "trùng – giữ câu " + keep + ": " + String(r.why || "").slice(0, 60); } }
+          render();
+        }
+        st.textContent = "✅ AI đã phân tích xong. Thầy xem lại các ô tick rồi bấm Xóa.";
+      } catch (e) { st.textContent = "⚠️ " + e.message; } finally { btn.disabled = false; }
+    };
+    $d("#ddDel").onclick = async () => {
+      const nos = sel(); if (!nos.length) return;
+      for (const g of groups) if (g.items.every(x => nos.includes(String(x.q.no)))) { st.textContent = "⚠️ Có nhóm bị chọn xóa hết – hủy."; return; }
+      if (!confirm(`Xóa ${nos.length} câu (${nos.sort((a, b) => a - b).join(", ")}) khỏi tệp này? Mỗi nhóm vẫn giữ lại một câu. Bản cũ còn trong lịch sử GitHub.`)) return;
+      const byNo = new Map(qs.map(q => [String(q.no), q])), edits = [];
+      for (const no of nos) { const q = byNo.get(String(no)); let a = q.span[0], b = q.span[1]; while (doc.text[b] === "\n" && doc.text[b + 1] === "\n") b++; edits.push({ old: doc.text.slice(a, b), new: "" }); }
+      let t = doc.text; for (const e of edits) { const i = t.indexOf(e.old); if (i < 0 || t.indexOf(e.old, i + 1) >= 0) { st.textContent = "⚠️ Không định vị được một câu. Tải lại trang rồi làm lại."; return; } t = t.slice(0, i) + t.slice(i + e.old.length); }
+      if (LX.parseDoc(t).filter(n => n.t === "q").length !== baseCount - nos.length) { st.textContent = "⚠️ Số câu còn lại không khớp dự kiến – đã HỦY, không xóa gì."; return; }
+      const btn = $d("#ddDel"); btn.disabled = true; st.textContent = `💾 Đang lưu (xóa ${nos.length} câu)…`;
+      try { await loadAdminJs(); await window.LHMAdmin.saveMany(f.path, edits, `Xóa ${nos.length} câu trùng – ${f.path}`);
+        st.textContent = "✅ Đã lưu. Đang tải lại đề…"; toast("Đã xóa câu trùng. Web cập nhật sau 1–2 phút (Ctrl+F5)."); S.docs?.delete?.(f.id); setTimeout(() => { d.close(); location.reload(); }, 900);
+      } catch (e) { st.textContent = "⚠️ " + e.message; btn.disabled = false; }
+    };
+    build();
   }
   function examDialog(f, doc, assign) {
     const duel = assign === "duel";
