@@ -2812,13 +2812,13 @@ ${items}`;
         else if (!$("#rmPanel").hidden) paintRm();
         if (left <= 0) { clearInterval(timer); finish(true); }
       };
-      const timer = setInterval(tick, 500); tick();
       const finish = auto => {
         if (!auto) { const blank = cards.filter(c => { const a = collect()[c.dataset.key]; return a == null || a === "" || (Array.isArray(a) && a.some(x => x == null)); }).length;
           if (!confirm(blank ? `Còn ${blank} câu chưa làm xong. Nộp bài?` : "Nộp bài?")) return; }
-        clearInterval(timer); const s = store.get(KEY); s.a = collect(); s.done = Date.now(); store.set(KEY, s); result();
+        clearInterval(timer); const s = store.get(KEY); s.a = collect(); s.done = Math.min(Date.now(), s.end || Infinity); store.set(KEY, s); result();
       };
       $("#submit").onclick = () => finish(false); $("#submit2").onclick = () => finish(false);
+      const timer = setInterval(tick, 500); tick(); // sau finish: bài mở lại có thể đã hết giờ
     };
     const result = () => {
       let lastT = null;
@@ -2890,7 +2890,11 @@ ${items}`;
       if ($("#k")) $("#k").onclick = openUnlock;
       if ($("#kv")) $("#kv").onclick = openVip;
     };
-    if (!saved) intro(); else if (saved.done) result(); else run();
+    // bài bỏ dở từ trước, nay đã hết giờ: chưa làm câu nào thì cho làm mới, có làm thì nộp phần đã làm
+    const late = saved && !saved.done && saved.end <= Date.now(), any = saved && Object.values(saved.a || {}).some(v => Array.isArray(v) ? v.some(x => x != null) : v != null && v !== "");
+    if (late && !any) { store.del(KEY); intro(); }
+    else if (late) { saved.done = saved.end; store.set(KEY, saved); result(); toast("Bài lần trước đã hết giờ nên tự nộp. Bấm « Làm lại » để làm mới."); }
+    else if (!saved) intro(); else if (saved.done) result(); else run();
   }
 
   /* ================= admin ================= */
