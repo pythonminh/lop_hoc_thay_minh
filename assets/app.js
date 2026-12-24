@@ -871,7 +871,7 @@
   }
 
   /* ================= nhóm dữ liệu ================= */
-  const subjOrder = s => s === "Vật lý" ? 0 : s === "Toán" ? 1 : 2;
+  const subjOrder = s => s === "Toán THCS" ? 0 : s === "Toán" ? 1 : s === "Vật lý" ? 2 : s === "Hóa học" ? 3 : 4;
   const files = () => (isAdmin() ? S.manifest.files : S.manifest.files.filter(f => f.kind !== "kh")).filter(seeGroup); // kế hoạch bài dạy: chỉ ADMIN
   const subjects = () => [...new Set([...files().map(f => f.subject), ...Object.keys(S.cur?.subjects || {})])].sort((a, b) => subjOrder(a) - subjOrder(b) || coll.compare(a, b));
   const grades = s => [...new Set([...files().filter(f => f.subject === s).map(f => f.grade), ...Object.keys(S.cur?.subjects?.[s] || {})])].sort(coll.compare);
@@ -892,7 +892,7 @@
     const COL = ["#7c3aed", "#2563eb", "#0f9d8a", "#d97706", "#db2777", "#4f46e5", "#0891b2", "#16a34a"];
     const rows = (list, max) => list.map(([name, nf, nq], i) => `<div class="stRow"><i style="background:${COL[i % COL.length]}"></i><span class="stN">${esc(name)}<em style="width:${Math.max(3, Math.round(100 * nf / max))}%;background:${COL[i % COL.length]}"></em></span><b style="color:${COL[i % COL.length]}">${nf.toLocaleString("vi")} tệp</b><small>${nq.toLocaleString("vi")} câu</small></div>`).join("");
     const grp = (keyf) => { const m = new Map(); for (const f of fs) { const k = keyf(f); if (!k) continue; const e = m.get(k) || [k, 0, 0]; e[1]++; e[2] += n(f); m.set(k, e); } return [...m.values()].sort((a, b) => b[2] - a[2]); };
-    const byKind = grp(f => KIND[f.kind]), bySG = grp(f => f.subject + " · " + f.grade).slice(0, 8);
+    const byKind = grp(f => KIND[f.kind]), bySG = grp(f => f.subject + " · " + f.grade).sort((a, b) => { const [sa, ga] = a[0].split(" · "), [sb, gb] = b[0].split(" · "); return subjOrder(sa) - subjOrder(sb) || coll.compare(ga, gb); });
     const T = ["TN", "DS", "TLN", "TL"], TN = { TN: "Trắc nghiệm", DS: "Đúng – Sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
     const types = T.map(t => `<span class="stChip"><b>${fs.reduce((a, f) => a + (f.counts?.[t] || 0), 0).toLocaleString("vi")}</b> ${TN[t]}</span>`).join("");
     const grades = [...new Set(fs.map(f => f.grade))].sort(coll.compare).map(g => `${esc(g)}: <b>${fs.filter(f => f.grade === g).length}</b> tệp`).join(" · ");
@@ -1013,13 +1013,16 @@
       ${thpt.length ? `<div class="jump"><a href="#thpt" class="btn primary sm">🎯 Ôn thi THPT QG (${thpt.length} đề)</a><a href="#kiemtra" class="btn sm">📅 Đề giữa kì – cuối kì</a></div>` : ""}
       ${thptHTML}
       <h2 class="h2" id="kiemtra">📅 Đề giữa kì – cuối kì</h2>
-      <div class="examGrid">${keys.map(k => {
-        const [s, g] = k.split("|"), fs = groups.get(k);
-        return `<article class="examCard"><h3>${esc(s)} · ${esc(g)}</h3>${TERMS.filter(t => t !== "THPT").map(t => {
-          const list = fs.filter(f => f.term === t).sort((a, b) => coll.compare(a.title, b.title));
-          return `<div class="term ${list.length ? "" : "empty"}"><div class="termH"><b>${t}</b><span>${TERM_NAME[t]}</span></div>${list.length ? list.map(link).join("") : '<span class="muted sm">Chưa có đề</span>'}</div>`;
+      ${[...new Set(keys.map(k => k.split("|")[0]))].map(s => `<section class="subjSec"><h2 class="subjH">${esc(s)} <small>${keys.filter(k => k.startsWith(s + "|")).reduce((a, k) => a + groups.get(k).length, 0)} đề</small></h2><div class="examGrid">${keys.filter(k => k.startsWith(s + "|")).map(k => {
+        const g = k.split("|")[1], fs = groups.get(k);
+        const chOf = f => (f.title.match(/\((Chương[^)]*)\)/) || [])[1] || "";
+        return `<article class="examCard"><h3>${esc(g)}</h3>${TERMS.filter(t => t !== "THPT").map(t => {
+          const list = fs.filter(f => f.term === t).sort((a, b) => coll.compare(chOf(a), chOf(b)) || coll.compare(a.title, b.title));
+          let last = null;
+          const body = list.map(f => { const c = chOf(f), h = c !== last && c ? `<div class="chapH">${esc(c)}</div>` : ""; last = c; return h + link(f); }).join("");
+          return `<div class="term ${list.length ? "" : "empty"}"><div class="termH"><b>${t}</b><span>${TERM_NAME[t]}</span></div>${body || '<span class="muted sm">Chưa có đề</span>'}</div>`;
         }).join("")}</article>`;
-      }).join("") || '<p class="muted">Chưa có đề.</p>'}</div>`;
+      }).join("")}</div></section>`).join("") || '<p class="muted">Chưa có đề.</p>'}`;
     view().querySelectorAll('.jump a').forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView({ behavior: "smooth" }); }));
   }
 
