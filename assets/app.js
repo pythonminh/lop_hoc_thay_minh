@@ -474,13 +474,13 @@
     const cv = box.querySelector("canvas"), ctx2 = cv.getContext("2d"), ta = box.querySelector("textarea");
     // Hoàn tác bằng bản sao canvas (sao chép trên GPU) thay cho getImageData/putImageData (đọc 9MB về CPU mỗi nét -> khựng, nhất là khi đang ghi hình)
     const snapCv = () => { const c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; c.getContext("2d").drawImage(cv, 0, 0); return c; };
-    const putCv = c => { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.globalCompositeOperation = "source-over"; ctx2.globalAlpha = 1; ctx2.clearRect(0, 0, cv.width, cv.height); ctx2.drawImage(c, 0, 0); ctx2.restore(); };
+    const putCv = c => { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.globalCompositeOperation = "source-over"; ctx2.globalAlpha = 1; ctx2.clearRect(0, 0, cv.width, cv.height); ctx2.drawImage(c, 0, 0); ctx2.restore(); if (c._full) full = c._full; };
     const vw = document.createElement("div"); vw.className = "dView"; cv.replaceWith(vw); vw.append(cv);
     let ZV = { s: 1, x: 0, y: 0 }; box._zv = () => ZV;
     ta.value = data.note || "";
-    let inited = false, color = "#1b2a3a", width = 3.5, erase = false, drawing = false, last = null, undo = [], saveT = null;
+    let full = null, inited = false, color = "#1b2a3a", width = 3.5, erase = false, drawing = false, last = null, undo = [], saveT = null;
     const save = () => { clearTimeout(saveT); saveT = setTimeout(async () => {
-      const img = inited ? cv.toDataURL("image/png") : (data.img || ""); data.img = img; data.note = ta.value; data.w = cv.width;
+      const img = inited ? sync().toDataURL("image/png") : (data.img || ""); data.img = img; data.note = ta.value; data.w = cv.width;
       const small = { note: data.note, bg: data.bg, w: data.w, grid: data.grid, idb: 1 };
       try {
         if (!img && !data.note && !data.bg) { localStorage.removeItem(K); idb.del(K); return; }
@@ -488,17 +488,23 @@
           localStorage.setItem(K, JSON.stringify(data)); return; }
         try { localStorage.setItem(K, JSON.stringify(small)); } catch { try { localStorage.removeItem(K); localStorage.setItem(K, JSON.stringify(small)); } catch {} } // ảnh đã nằm an toàn trong IndexedDB: localStorage đầy cũng không báo lỗi
       } catch { toast("Bộ nhớ máy đầy, không lưu được nháp."); } }, 400); };
+    // full: bản đầy đủ của trang khi khung vẽ đang nhỏ hơn (thu cửa sổ, xoay máy), để phần nằm ngoài khung không bị mất
+    const sync = () => { if (!full) return cv; const f = full.getContext("2d"); f.clearRect(0, 0, cv.width, cv.height); f.drawImage(cv, 0, 0); return full; };
+    const grow = (W, H) => { if (full && full.width >= W && full.height >= H) return; const o = sync(), n = document.createElement("canvas"); n.width = Math.max(W, o.width); n.height = Math.max(H, o.height); n.getContext("2d").drawImage(o, 0, 0); full = n; };
+    const loadImg = v => { const im = new Image(); im.onload = () => {
+      if (im.width > cv.width || im.height > cv.height) { grow(im.width, im.height); const f = sync().getContext("2d"); f.globalCompositeOperation = "destination-over"; f.drawImage(im, 0, 0); f.globalCompositeOperation = "source-over"; }
+      ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.globalCompositeOperation = "destination-over"; ctx2.drawImage(im, 0, 0); ctx2.restore(); }; im.src = v; };
     // khớp kích thước điểm ảnh của canvas với kích thước hiển thị (nếu lệch thì nét vẽ không theo con trỏ)
     const fit = () => {
       const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
       const W = Math.round(w * dpr), H = Math.round(h * dpr);
       if (inited && cv.width === W && cv.height === H) return;
       let keep = null;
-      if (inited && cv.width && cv.height) { keep = document.createElement("canvas"); keep.width = cv.width; keep.height = cv.height; keep.getContext("2d").drawImage(cv, 0, 0); }
+      if (inited && cv.width && cv.height) { if (full || W < cv.width || H < cv.height) { grow(Math.max(W, cv.width), Math.max(H, cv.height)); keep = sync(); } else keep = snapCv(); }
       cv.width = W; cv.height = H; ctx2.setTransform(dpr, 0, 0, dpr, 0, 0); ctx2.lineCap = ctx2.lineJoin = "round";
-      if (keep) { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.drawImage(keep, 0, 0); ctx2.restore(); }
-      else if (!inited && data.img) { const im = new Image(); im.onload = () => { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.globalCompositeOperation = "destination-over"; ctx2.drawImage(im, 0, 0); ctx2.restore(); }; im.src = data.img; }
-      inited = true; imgBox = v => { const im = new Image(); im.onload = () => { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.globalCompositeOperation = "destination-over"; ctx2.drawImage(im, 0, 0); ctx2.restore(); }; im.src = v; };
+      if (keep) { ctx2.save(); ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.globalCompositeOperation = "source-over"; ctx2.drawImage(keep, 0, 0); ctx2.restore(); }
+      else if (!inited && data.img) loadImg(data.img);
+      inited = true; imgBox = loadImg;
     };
     requestAnimationFrame(fit); box._fit = fit;
     if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
@@ -788,7 +794,7 @@
       if (a.dataset.a === "zreset") box._zoom.reset();
       if (a.dataset.a === "pan") a.classList.toggle("on", box._zoom.pan());
       if (a.dataset.a === "undo" && undo.length) { putCv(undo.pop()); save(); }
-      if (a.dataset.a === "clear" && confirm("Xóa hết nét vẽ của câu này?")) { undo.push(snapCv()); ctx2.clearRect(0, 0, cv.width, cv.height); save(); }
+      if (a.dataset.a === "clear" && confirm("Xóa hết nét vẽ của câu này?")) { const c0 = snapCv(); c0._full = sync() === cv ? null : full; undo.push(c0); full = null; ctx2.clearRect(0, 0, cv.width, cv.height); save(); }
       if (a.dataset.a === "big") {
         // điện thoại xoay ngang: giữ câu hỏi bên trái, chỉ ẩn thanh trình duyệt; máy tính, iPad, màn dọc: bảng nháp phủ kín màn hình
         const keepQ = card.classList.contains("split") && matchMedia("(orientation: landscape) and (max-height: 560px)").matches;

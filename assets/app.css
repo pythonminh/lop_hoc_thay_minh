@@ -733,7 +733,7 @@ a.kLink{display:inline-block;padding:0 .45em;margin:0 .1em;border-radius:6px;bac
 .noteTabs{display:flex;gap:4px;flex:1;min-width:140px;overflow-x:auto;padding:2px}.nt{border:1px solid #c9dcf3;background:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;white-space:nowrap;font:inherit}.nt.on{background:#1f63b0;color:#fff;border-color:#1f63b0}
 .noteCard{padding:0!important;border:0!important;box-shadow:none!important;background:none!important;margin:0!important}
 .noteCard>.draft{margin:0;height:calc(100dvh - 190px);min-height:420px;display:flex;flex-direction:column}
-.noteCard>.draft .dPane{flex:1;min-height:0}
+.noteCard>.draft .dPane:not([hidden]){flex:1;display:flex;min-height:0}.noteCard>.draft canvas{height:auto;flex:1;min-height:0}.noteCard>.draft textarea{flex:1}
 .noteCard>.draft .dHint{display:none}
 .noteCard .dTools [data-a=close]{display:none}
 .noteNo{min-width:34px;text-align:center}.noteBar [disabled]{opacity:.4}
