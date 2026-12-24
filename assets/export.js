@@ -243,5 +243,5 @@ img{max-width:100%}figure{margin:4pt 0;text-align:center}
     return zip([[nm + "-hoc-sinh.docx", new Uint8Array(await a.arrayBuffer())], [nm + "-dap-an.docx", new Uint8Array(await b.arrayBuffer())]]);
   }
 
-  window.LHMExport = { pdf, word, wordZip };
+  window.LHMExport = { pdf, word, wordZip, zip };
 })();

@@ -72,7 +72,7 @@
     if (!meta.level && tag) { const l = LEVEL_RE.exec(tag[1]); if (l) meta.level = l[1];
       else { const x = /^\s*\d[A-Z]\d{1,2}([NHVC])\d/.exec(tag[1]); if (x) meta.level = { N: "NB", H: "TH", V: "VD", C: "VDC" }[x[1]]; } }
     const idm = /%\s*ID:\s*(\S+)/.exec(raw); if (idm) meta.qid = idm[1];
-    let s = stripComments(raw);
+    let s = stripComments(raw).replace(/\\choiceTFt\b/g, "\\choiceTF"); // \choiceTFt: đúng/sai dạng bảng của ex_test
     const db = findTop(s, ["dangbt"]);
     if (db) { const g = group(s, db.end); if (g) { meta.dang = g[0].trim(); s = s.slice(0, db.i) + s.slice(g[1]); } }
     s = unwrapImmini(s);

@@ -153,7 +153,9 @@
     return `<div class="prose cluster"><span class="clTag">📎 Đề chùm · ${clusterLabel(nos)}</span>${rich(clusterSrc(src, nos), f, ctx)}</div>`;
   }
 
+  const refUrl = new Map(); // ảnh của câu gộp từ nhiều tệp (trang Soạn đề)
   function resolveImg(f, ref) {
+    if (refUrl.has(ref)) return refUrl.get(ref);
     const dir = f.path.split("/").slice(0, -1);
     const norm = p => { const out = []; for (const s of p.split("/")) { if (s === "..") out.pop(); else if (s && s !== ".") out.push(s); } return out.join("/"); };
     const base = norm(dir.join("/") + "/" + ref.replace(/^\.\//, ""));
@@ -223,7 +225,7 @@
       }).catch(() => { fig.innerHTML = '<span class="missing">[Không vẽ được hình]</span>'; });
     }
   }
-  function rich(src, f, ctx) { return LX.render(src || "", Object.assign(ctx, { resolveImg: r => resolveImg(f, r) })); }
+  function rich(src, f, ctx) { return LX.render(String(src || "").replace(/\$\s*\\nguon\s*\{[^}]*\}\s*\$/g, ""), Object.assign(ctx, { resolveImg: r => resolveImg(f, r) })); }
 
   /* ================= VIP (lời giải) — dùng máy chủ VIP sẵn có ================= */
   const VIP_API = window.LHM_VIP_API || "https://lop-hocthayminh-vip.lienminh102.workers.dev", VIP_SESSION = "lhm-vip-pin-session-v1", VIP_DEVICE = "lhm-vip-device-v1";
@@ -326,7 +328,7 @@
     let bar = $("#pvBar");
     if (previewVip() && !bar) { bar = document.createElement("div"); bar.id = "pvBar"; bar.innerHTML = '👀 Đang xem như học sinh VIP <button type="button" class="btn sm">👑 Quay lại ADMIN</button>'; bar.querySelector("button").onclick = () => setPreview(false); document.body.append(bar); }
     if (!previewVip() && bar) bar.remove();
-    document.body.classList.toggle("unlocked", seeKey());
+    document.body.classList.toggle("unlocked", seeKey()); const so = $("#soanNav"); if (so) so.hidden = !vip();
   }
   function openUnlock() {
     if (unlocked()) { if (confirm("Máy này đã mở đáp án. Bấm OK để khóa lại.")) { store.del(UNLOCK_KEY); syncUnlock(); route(); } return; }
@@ -2609,7 +2611,7 @@ ${items}`;
       ${assign && !duel ? `<div class="row"><label>Bắt đầu<select name="sm"><option value="self">Mỗi em tự bấm bắt đầu</option><option value="all">Cả lớp làm chung, bắt đầu cùng lúc</option></select></label>
       <label class="startAt" hidden>Giờ bắt đầu<input name="at" type="time"></label></div>` : ""}
       <div class="expBox"${duel ? " hidden" : ""}><label class="chk"><input type="checkbox" name="xk"> Kèm đáp án và lời giải (cuối đề)</label>
-        <div class="row"><button type="button" class="btn sm" data-x="pdf">📄 Xuất PDF</button><button type="button" class="btn sm" data-x="word">📝 Word</button><button type="button" class="btn sm" data-x="zip" title="2 file Word: đề cho học sinh và bản có đáp án, lời giải">📦 Word ZIP (đề + đáp án)</button></div></div>
+        <div class="row"><button type="button" class="btn sm" data-x="pdf">📄 Xuất PDF</button><button type="button" class="btn sm" data-x="word">📝 Word</button><button type="button" class="btn sm" data-x="zip" title="2 file Word: đề cho học sinh và bản có đáp án, lời giải">📦 Word ZIP (đề + đáp án)</button>${vip() ? '<button type="button" class="btn sm primary" data-x="slide">🖥 Slide</button>' : ""}</div></div>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">${duel ? "⚔️ Tạo link thách đấu" : assign ? "Tạo link + mã QR" : "Bắt đầu"}</button></div></form>`;
     document.body.append(d); d.showModal();
     d.addEventListener("close", () => d.remove());
@@ -2657,11 +2659,12 @@ ${items}`;
       const fd = new FormData(d.querySelector("form")), nos = new Set(choose(fd.get("pick")));
       if (!nos.size) { toast("Chưa chọn câu nào: hãy nhập số câu cần lấy."); return; }
       const qs = doc.qs.filter(q => nos.has(q.no)), title = String(fd.get("t")).trim().slice(0, 120) || defTitle(f), fmt = b.dataset.x;
+      if (fmt === "slide") { try { await loadSlide(); window.LHMSlide.openFor(slideApi(), f, qs, title); } catch (e) { toast(e.message); } return; }
       const w = fmt === "pdf" ? window.open("about:blank", "_blank") : null;
       if (fmt === "pdf" && !w) { toast("Trình duyệt chặn cửa sổ mới. Hãy cho phép cửa sổ bật lên rồi bấm lại."); return; }
       const old = b.textContent; b.disabled = true; b.textContent = "Đang tạo…";
       try {
-        if (!window.LHMExport) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=4"; s.onload = res; s.onerror = rej; document.head.append(s); });
+        if (!window.LHMExport) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=5"; s.onload = res; s.onerror = rej; document.head.append(s); });
         const api = { f, rich, clusterBox, typeset, drawFigures }, opt = { title, withKey: !!fd.get("xk"), minutes: +fd.get("m") || 0, name: slugify(title) };
         if (fmt === "pdf") { await LHMExport.pdf(api, qs, opt, w); toast("Đã mở bản in: chọn « Lưu thành PDF »."); }
         else { const zp = fmt === "zip", blob = await (zp ? LHMExport.wordZip : LHMExport.word)(api, qs, opt), a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = slugify(title) + (zp ? ".zip" : ".docx"); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("Đã tải file Word."); }
@@ -2946,6 +2949,15 @@ ${items}`;
     open();
   }
 
+  /* ---------- Soạn đề & Slide (ADMIN, VIP) ---------- */
+  const loadExport = () => window.LHMExport ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=5"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ xuất đề.")); document.head.append(s); });
+  const loadSlide = () => window.LHMSlide ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/slide.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ làm slide.")); document.head.append(s); });
+  const slideApi = () => ({ files, countQ, lessonName, loadDoc, rich, clusterBox, typeset, drawFigures, resolveImg, refUrl, loadH2I, loadExport, slugify, toast, parseTex: t => markClusters(LX.parseDoc(t)).filter(n => n.t === "q").map((n, i) => (n.q.no ??= i + 1, n.q)) });
+  async function pageSoan() {
+    setNav("soan");
+    if (!vip()) { view().innerHTML = `<h1 class="pageT">🧰 Soạn đề & Slide</h1><p class="muted">Mục này dành cho ADMIN và học viên VIP.</p><button class="btn primary" id="soVip">⭐ Đăng nhập VIP</button>`; $("#soVip").onclick = () => openVip(); return; }
+    view().innerHTML = '<p class="loading">Đang mở…</p>'; const ld = view().querySelector(".loading"); await loadSlide(); if (ld.isConnected) await window.LHMSlide.page(slideApi(), view());
+  }
   async function route() {
     const h = location.hash.split("?")[0] || "#/";
     window.scrollTo(0, 0);
@@ -2956,6 +2968,7 @@ ${items}`;
       else if (h.startsWith("#/f/")) await pageFile(h.slice(4));
       else if (h.startsWith("#/thi/")) await pageExam(h.slice(6));
       else if (h === "#/so") pageNote();
+      else if (h === "#/soan") await pageSoan();
       else if (h === "#/admin") await pageAdmin();
       else pageHome();
       setTimeout(() => markDrafts(view()), 300);
