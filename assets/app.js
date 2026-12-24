@@ -1005,7 +1005,7 @@
     const tg = new Map();
     for (const f of thpt) { const k = f.subject + " · " + f.grade; if (!tg.has(k)) tg.set(k, []); tg.get(k).push(f); }
     const thptHTML = thpt.length ? `<section class="thptBox" id="thpt"><h2>🎯 Ôn thi THPT QG <small>${thpt.length} đề</small></h2>${[...tg.keys()].sort(coll.compare).map(k =>
-      `<div class="thptGrp"><h3>${esc(k)}</h3><div class="thptList">${tg.get(k).sort((a, b) => coll.compare(a.title, b.title)).map(f => `<a class="examLink" href="#/f/${f.id}"><span>${esc(f.title.replace(/^.*\s[–-]\s(Đề số .*)$/, "$1"))}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`).join("")}</div></div>`).join("")}</section>` : "";
+      `<details class="thptGrp"><summary><h3>${esc(k)} <small>${tg.get(k).length} đề</small></h3></summary><div class="thptList">${tg.get(k).sort((a, b) => coll.compare(a.title, b.title)).map(f => `<a class="examLink" href="#/f/${f.id}"><span>${esc(f.title.replace(/^.*\s[–-]\s(Đề số .*)$/, "$1"))}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`).join("")}</div></details>`).join("")}</section>` : "";
     const groups = new Map();
     for (const f of ex.filter(f => f.term !== "THPT")) { const k = f.subject + "|" + f.grade; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
     const keys = [...groups.keys()].sort((a, b) => { const [sa, ga] = a.split("|"), [sb, gb] = b.split("|"); return subjOrder(sa) - subjOrder(sb) || coll.compare(ga, gb); });
