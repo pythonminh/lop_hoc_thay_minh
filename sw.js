@@ -1,6 +1,6 @@
 /* sw.js — cài được thành app, tải nhanh: tệp tĩnh (JS/CSS/MathJax/hình/đề .tex) trả ngay từ bộ nhớ rồi cập nhật ngầm;
    trang + danh mục (manifest, data/*.json) luôn ưu tiên mạng, mất mạng hoặc mạng chậm thì dùng bản đã lưu. */
-const CACHE = "lhm-v2";
+const CACHE = "lhm-v3";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "index.html"]).catch(() => {}))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 const STATIC = /\.(css|js|png|svg|tex|jpg|jpeg|webp|gif|woff2?)$/i;
@@ -19,7 +19,7 @@ self.addEventListener("fetch", e => {
   e.respondWith(new Promise(res => {
     let done = false; const fall = () => caches.match(r).then(m => m || (r.mode === "navigate" ? caches.match("index.html") : null));
     const t = setTimeout(() => fall().then(m => { if (m && !done) { done = true; res(m); } }), 4000);
-    fetch(r).then(x => { clearTimeout(t); if (!done) { done = true; res(put(r, x)); } else put(r, x); })
+    fetch(r, { cache: "no-cache" }).then(x => { clearTimeout(t); if (!done) { done = true; res(put(r, x)); } else put(r, x); })
       .catch(() => { clearTimeout(t); fall().then(m => { if (!done) { done = true; res(m || Response.error()); } }); });
   }));
 });
