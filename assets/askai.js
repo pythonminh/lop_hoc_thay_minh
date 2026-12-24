@@ -60,6 +60,13 @@
   }
   const adminAI = () => !!(window.LHMAdmin && window.LHMAdmin.hasAI && window.LHMAdmin.hasAI() && window.LHMAdmin.aiChat);
 
+  // nguồn của câu: bộ đề (hoặc dạng bài), phần, môn, lớp, kì/chương
+  const PART = { TN: "Phần Trắc nghiệm", DS: "Phần Đúng/Sai", TLN: "Phần Trả lời ngắn", TL: "Phần Tự luận" };
+  function sourceOf(o) {
+    const f = o.f || {}, cut = t => String(t || "").replace(/^L\d+C\d+\s+/, "").replace(/\.$/, "").trim(), cls = [f.subject, f.grade].filter(Boolean).join(" ");
+    return f.kind === "exam" ? { main: cut(f.title) || "Đề ôn thi", sub: [PART[o.q.type], cls, f.lesson].filter(Boolean).join(" · ") }
+      : { main: [cut(f.lesson), cut(f.title)].filter(Boolean).join(" · ") || cut(f.chapter), sub: [PART[o.q.type], cls, cut(f.chapter)].filter(Boolean).join(" · ") };
+  }
   function context(o) {
     const q = o.q, f = o.f || {}, L = q.type === "TN" ? "ABCDEF" : "abcdef";
     const opts = (q.options || []).map((x, k) => `${L[k]}) ${clean(x.text)}`).join("\n");
@@ -87,6 +94,7 @@
       "- Chỉ trả lời nội dung học tập; câu hỏi ngoài lề thì nhẹ nhàng đưa em quay lại bài.",
       "",
       `CÂU ${q.dno || q.no || ""} · ${TYPE_NAME[q.type] || q.type}`,
+      `Nguồn: ${sourceOf(o).main} (${sourceOf(o).sub})`,
       "Đề bài:", clean(q.stem), opts,
       !hide && ans ? "Đáp án đúng: " + ans : "",
       !hide && q.solution ? "Lời giải chuẩn:\n" + clean(q.solution) : "",
@@ -185,7 +193,8 @@
 @keyframes askDot{50%{transform:translateY(-4px);opacity:.5}}
 .askChips .fullB{background:#1e4e8c;border-color:#1e4e8c;color:#fff;font-weight:600}
 .askMsg.ai.askDe{align-self:stretch;max-width:none;background:#fffbeb;border:1px solid #fcd34d}
-.askDe .deT{font-weight:700;color:#92400e;margin-bottom:4px}.askDe img,.askDe figure svg{max-width:100%;height:auto}
+.askDe .deT{font-weight:700;color:#92400e;margin-bottom:4px}.askDe .deN{font-size:12px;line-height:1.4;color:#78716c;margin-bottom:6px;padding-bottom:5px;border-bottom:1px dashed #fcd34d}
+.askNote{align-self:flex-start;max-width:96%;font-size:11.5px;font-style:italic;color:#64748b;padding:0 6px}.askDe img,.askDe figure svg{max-width:100%;height:auto}
 .askDe .deO{display:flex;gap:6px;margin-top:5px;padding:4px 8px;border:1px solid #e5e7eb;border-radius:9px;background:#fff}.askDe .deO>b{flex:none}.askDe .deO>div{flex:1;min-width:0;overflow-x:auto}.askDe .deO.ok{border-color:#16a34a;background:#dcfce7}.askDe .deO.ng{border-color:#dc2626;background:#fee2e2}.askDe .deO small{flex:none;align-self:center;font-weight:600}
 .askMsg.ai.long{max-width:96%}
 .askQuiz{max-width:95%!important}
@@ -370,7 +379,7 @@
     const L0 = o.q.type === "TN" ? "ABCDEF" : "abcdef", opt0 = o.q.options || [];
     async function deCard() {
       const d = document.createElement("div"); d.className = "askMsg ai askDe"; log.append(d);
-      d.innerHTML = `<div class="deT">📄 Đề bài · Câu ${esc(o.q.dno || o.q.no || "")}</div><div class="deS"></div>`;
+      d.innerHTML = `<div class="deT">📄 Đề bài · Câu ${esc(o.q.dno || o.q.no || "")}</div><div class="deN">📚 <b>${esc(sourceOf(o).main)}</b><br>${esc(sourceOf(o).sub)}</div><div class="deS"></div>`;
       try { await o.render(d.querySelector(".deS"), String(o.q.stem || "")); } catch { d.querySelector(".deS").textContent = clean(o.q.stem); }
       const pk = o.pick || {};
       for (const [i, x] of opt0.entries()) {
@@ -402,16 +411,23 @@
       const res = { TN: "KẾT QUẢ: <chữ cái phương án>", DS: "KẾT QUẢ: a) Đúng; b) Sai; … (đủ các ý)" }[o.q.type] || "KẾT QUẢ: <đáp số kèm đơn vị>";
       const req = `Giải lại TOÀN BỘ câu này từ đầu đến cuối cho em, đầy đủ từng bước, không chép lại đề. Chia thành các phần ngăn cách bằng một dòng chỉ có ===:
 1) Phân tích đề: đề cho gì, hỏi gì, dùng kiến thức nào.
-2) Từng bước giải, mỗi bước có tên in đậm: công thức → thay số kèm đơn vị → kết quả. Tự tính lại từng phép tính. ${how}
+2) Từng bước giải, mỗi bước có tên in đậm: công thức → thay số kèm đơn vị → kết quả. ${how}
 3) Kết luận và 1 lưu ý dễ sai.${o.mine ? " Nếu bài làm của em sai thì chỉ ra em sai ở đâu." : ""}
 Công thức trong $...$, không dùng bảng, không dùng tiêu đề #. Dòng cuối cùng ghi đúng dạng: ${res}`;
+      // có lời giải trong đề: bám sát; không có: tự giải thật chắc và ghi rõ là gợi ý của trợ lý
+      const has = !!clean(o.q.solution), rule = has
+        ? "\nBẮT BUỘC BÁM SÁT \"Lời giải chuẩn\" ở trên: đúng phương pháp, đúng thứ tự bước, đúng công thức, kí hiệu, số liệu và kết quả của lời giải đó; chỉ diễn giải kĩ hơn chỗ viết tắt, không đổi cách giải, không thêm số liệu lạ."
+        : "\nĐề KHÔNG có lời giải sẵn: hãy tự giải thật chính xác, dùng kiến thức trong chương trình, chỉ dùng số liệu của đề, làm xong thử lại kết quả bằng cách khác hoặc thay ngược vào đề. Đề thiếu dữ kiện thì nói rõ, không tự bịa.";
       try {
-        const out = await ask(full, [{ role: "user", text: req }]); wait.remove(); if (!out) throw Error("AI chưa trả lời được.");
-        const ok = sameAns(out), body = out.replace(/^\s*(?:\*\*)?KẾT QUẢ(?:\*\*)?\s*:\s*(.+)$/im, (_, b) => "\n✅ **Kết quả:** " + b.replace(/\*/g, ""));
+        let out = await ask(full, [{ role: "user", text: req + rule }]); if (!out) throw Error("AI chưa trả lời được.");
+        // lệch đáp án của đề: bắt giải lại một lần trước khi đưa cho học sinh
+        if (sameAns(out) === false) { const again = await ask(full, [{ role: "user", text: req + rule }, { role: "model", text: out.slice(-1800) }, { role: "user", text: "Kết quả này KHÁC đáp án đúng của đề. Kiểm tra lại từng phép tính" + (has ? ", theo đúng lời giải chuẩn," : "") + " rồi viết lại TOÀN BỘ bài giải theo đúng cấu trúc và dòng KẾT QUẢ đã yêu cầu. Nếu chắc chắn đáp án của đề sai thì giữ kết quả của mình." }]).catch(() => ""); if (again) out = again; }
+        wait.remove(); const ok = sameAns(out), body = out.replace(/^\s*(?:\*\*)?KẾT QUẢ(?:\*\*)?\s*:\s*(.+)$/im, (_, b) => "\n✅ **Kết quả:** " + b.replace(/\*/g, ""));
         msgs.push({ role: "user", text: "Giải lại toàn bộ câu này cho em." }, { role: "model", text: out });
         const parts = body.split(/^\s*={3,}\s*$/m).map(x => x.trim()).filter(Boolean);
         for (const p of parts) (await add("ai", p)).classList.add("long");
-        if (ok === false) { add("sys", "⚠️ AI ra kết quả khác đáp án của đề. Em theo lời giải của Thầy Minh ở dưới và hỏi lại Thầy nhé."); await source(); }
+        const note = document.createElement("div"); note.className = "askNote"; note.textContent = has ? "Trợ lý AI diễn giải theo lời giải có trong đề." : "Lời giải do trợ lý AI của Thầy Minh cung cấp, chỉ là gợi ý."; log.append(note);
+        if (ok === false) { add("sys", has ? "⚠️ AI ra kết quả khác đáp án của đề. Em theo lời giải của Thầy Minh ở dưới và hỏi lại Thầy nhé." : "⚠️ AI ra kết quả khác đáp án của đề. Em chưa dùng lời giải này, hãy hỏi lại Thầy Minh nhé."); if (has) await source(); }
         nxt((ok === false ? "" : srcB) + '<button data-n="Giải thích kĩ hơn bước khó nhất giúp em.">Giải kĩ bước khó</button><button data-n="Có cách nào làm nhanh hơn không?">Cách nhanh hơn?</button>');
         if (tts.checked) speakText(parts.join(". ")); const n = bump("lhm-ask-n"); if (n === 5 || (n > 5 && n % 10 === 0)) promo(n);
       } catch (e) { wait.remove(); add("sys", "⚠️ " + (e.message || e) + (srcB ? " Em xem tạm lời giải của Thầy Minh." : "")); if (srcB) await source(); offerKey(e); }

@@ -1179,7 +1179,10 @@
     const back = f.kind === "exam" ? [["Đề ôn thi", "#/de"]] : [["Bài tập", hashWith("#/bai", { s: f.subject, g: f.grade })]];
     view().innerHTML = crumbs([...back, [f.subject + " · " + f.grade, null], [f.kind === "exam" ? TERM_NAME[f.term] : f.chapter, null]]) +
       `<h1 class="pageT">${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}</h1>${f.kind !== "exam" ? `<p class="sub">${esc(f.title)}</p>` : ""}<p class="loading">Đang tải câu hỏi…</p>`;
-    let doc; try { doc = await loadDoc(f); } catch (e) { $(".loading").textContent = e.message; return; }
+    // trang có thể bị vẽ lại trong lúc tải (phiên VIP vừa xác nhận, học sinh bấm sang bài khác): lượt cũ dừng, không đụng trang mới
+    const ld = view().querySelector(".loading");
+    let doc; try { doc = await loadDoc(f); } catch (e) { ld.textContent = e.message; return; }
+    if (!ld.isConnected) return;
     if (location.hash.split("?")[0] !== "#/f/" + id) return;
     if (f.kind === "kh") { $(".loading").remove(); renderKh(f, doc); return; }
     if (f.kind === "exam") { // đề: mỗi lần mở (khi chưa làm dở) xáo thứ tự câu trong từng phần và phương án A–D
@@ -1375,7 +1378,7 @@
       try {
         let hasKey = false; try { hasKey = !!localStorage.getItem("lhm-admin-gemini-key"); } catch {}
         if (isAdmin() || hasKey) await loadAdminJs().catch(() => {}); // máy của Thầy có khóa Gemini: dùng luôn, kể cả khi đang xem như học sinh
-        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=13"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
+        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=14"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
         const rev = card.closest(".revWrap");
         const full = vip(), done = card.classList.contains("checked"); // VIP, ADMIN: được giải lại cả bài sau khi đã chọn đáp án
         let mine = (rev?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim(), pick = null;
@@ -2295,7 +2298,7 @@ ${items}`;
      KHÔNG BAO GIỜ XÓA CÂU: mỗi câu chỉ được thay bằng đúng MỘT câu mới hợp lệ (cùng loại, cùng số phương án, cùng đáp án, giữ hình);
      không hợp lệ thì giữ nguyên câu cũ; trước khi lưu kiểm tra lại tổng số câu của tệp không đổi. */
   const isLeaderUser = () => !adminSession() && !!leaderGroup();
-  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=13"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
+  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=14"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
   const rwNorm = s => String(s || "").replace(/\\True\s*/g, "").replace(/\s+/g, " ").trim();
   const rwFigs = s => (s.match(/\\includegraphics|\\begin\{tikzpicture\}/g) || []).length;
   const rwOne = src => { const qs = LX.parseDoc(fixTikz(src)).filter(n => n.t === "q").map(n => n.q); return qs.length === 1 ? qs[0] : null; };
@@ -2714,8 +2717,8 @@ ${items}`;
     const f = S.byId.get(cfg.f) || files().find(x => x.path === cfg.p);
     if (!f) { view().innerHTML = '<p class="muted">Đề này không còn trên hệ thống.</p>'; return; }
     if (!cfg.t) cfg.t = defTitle(f);
-    view().innerHTML = '<p class="loading">Đang tải đề…</p>';
-    const doc = await loadDoc(f);
+    view().innerHTML = '<p class="loading">Đang tải đề…</p>'; const ld = view().querySelector(".loading");
+    const doc = await loadDoc(f); if (!ld.isConnected) return; // trang đã vẽ lại trong lúc tải
     const qs = (cfg.q ? cfg.q.map(no => doc.qs[no - 1]) : doc.qs).filter(Boolean);
     const KEY = "lhm-exam-" + fnv(token.split("/")[0]), saved = store.get(KEY);
     const secs = seed => ["TN", "DS", "TLN", "TL"].map(t => [t, mixList(qs.filter(q => q.type === t), seed)]).filter(([, a]) => a.length);
