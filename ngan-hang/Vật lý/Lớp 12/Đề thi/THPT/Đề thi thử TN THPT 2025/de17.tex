@@ -1,0 +1,421 @@
+\section{Đề thi thử Tốt nghiệp THPT 2025 môn Vật lí – Đề số 17 (Yên Lạc 1 – Vĩnh Phúc)}
+% Ôn thi THPT QG · Vật lí · 50 phút
+\subsubsection*{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn}
+\begin{ex}
+% Mức: TH
+	\immini[thm]{
+	Một lượng khí lí tưởng có trạng thái biến đổi theo đồ thị hình bên. Chọn đáp án đúng.
+	\choice
+	{\True Giai đoạn từ (1) sang (2) là dãn (thể tích khí tăng) đẳng áp.}
+	{Giai đoạn từ (2) sang (3) là nén đẳng áp.}
+	{Giai đoạn từ (1) sang (2) là nén (thể tích khí giảm) đẳng áp.}
+	{Giai đoạn từ (2) sang (3) là dãn đẳng áp.}
+	}{
+\begin{tikzpicture}[scale=0.8,font=\small,>=stealth]
+\draw[->,thick] (0,0)--(5,0) node[above] {$V$ (lít)}; \draw[->,thick] (0,0)--(0,4.2) node[right] {$p$ (atm)}; \node[below left] at (0,0) {$O$};
+\draw[very thick,domain=1:4,samples=50] plot (\x,{3.6/\x}); \draw[very thick] (2,0.9)--(4,0.9);
+\draw[dashed] (0,3.6)--(1,3.6)--(1,0) (0,0.9)--(2,0.9)--(2,0) (4,0.9)--(4,0); \foreach \x/\y in {1/3.6,2/0.9,4/0.9} \fill (\x,\y) circle (2.4pt);
+\node[left] at (0,3.6) {$4$}; \node[left] at (0,0.9) {$1$}; \node[below] at (1,0) {$2$}; \node[below] at (2,0) {$4$}; \node[below] at (4,0) {$8$};
+\node[above left] at (2,0.85) {(1)}; \node[above right] at (4,0.9) {(2)}; \node[right] at (1.05,3.65) {(3)};
+\end{tikzpicture}
+	}
+	\loigiai{
+	Từ (1) sang (2): $p=1$ atm không đổi, $V$ tăng từ $4$ lít lên $8$ lít nên là dãn đẳng áp. Từ (2) sang (3): $pV=8$ atm.lít không đổi, là nén đẳng nhiệt.
+	}
+\end{ex}
+\begin{ex}
+% Mức: NB
+	Các thông số xác định trạng thái của một lượng khí là
+	\choice
+	{\True áp suất, thể tích, nhiệt độ.}
+	{áp suất, thể tích, khối lượng mol.}
+	{áp suất, nhiệt độ, khối lượng.}
+	{áp suất, nhiệt độ, khối lượng riêng.}
+	\loigiai{
+	Trạng thái của một lượng khí được xác định bởi áp suất, thể tích và nhiệt độ.
+	}
+\end{ex}
+\begin{ex}
+% Mức: TH
+	\immini[thm]{
+	Xét khối khí như trong hình vẽ. Dùng tay ấn mạnh và nhanh pit-tông, đồng thời nung nóng khí bằng ngọn lửa đèn cồn. Chọn đáp án \textbf{không} đúng.
+	\choice
+	{\True Nội năng của khối khí giảm một lượng $\Delta U=A+Q$.}
+	{Khối khí tiếp xúc ngọn lửa, nhận nhiệt từ bên ngoài nên $Q>0$.}
+	{Khối khí bị nén, nhận công từ bên ngoài nên $A>0$.}
+	{Nội năng của khối khí tăng một lượng $\Delta U=A+Q$.}
+	}{
+\begin{tikzpicture}[scale=0.8,font=\small,line join=round]
+\fill[pattern=dots] (0,0) rectangle (2.2,1.6); \draw[very thick] (0,2.6)--(0,0)--(2.2,0)--(2.2,2.6); \fill[gray!70] (0,1.6) rectangle (2.2,2); \draw (0,1.6) rectangle (2.2,2); \fill[gray] (1,2) rectangle (1.2,3.1); \fill[black!80] (0.3,3.1) rectangle (1.9,3.3);
+\fill[orange] (1.1,-0.1) .. controls (1.5,-0.5) .. (1.1,-0.75) .. controls (0.7,-0.5) .. (1.1,-0.1); \draw[fill=gray] (0.95,-0.95) rectangle (1.25,-0.75); \draw[thick,fill=cyan!20] (0.9,-0.95)--(0.35,-1.8)--(1.85,-1.8)--(1.3,-0.95)--cycle;
+\end{tikzpicture}
+	}
+	\loigiai{
+	$A>0$ và $Q>0$ nên $\Delta U=A+Q>0$: nội năng của khối khí tăng.
+	}
+\end{ex}
+\begin{ex}
+% Mức: TH
+	Một bình đựng khí oxygen có thể tích $150$ ml và áp suất bằng $450$ kPa. Coi nhiệt độ không đổi. Thể tích của lượng khí này là bao nhiêu khi áp suất của khí là $150$ kPa?
+	\choice
+	{$50$ ml.}
+	{$100$ ml.}
+	{$300$ ml.}
+	{\True $450$ ml.}
+	\loigiai{
+	$p_{1}V_{1}=p_{2}V_{2}\Rightarrow V_{2}=\dfrac{450\cdot 150}{150}=450$ ml.
+	}
+\end{ex}
+\begin{ex}
+% Mức: NB
+	Ở điều kiện tiêu chuẩn ($0^\circ\mathrm{C}$; $1$ atm), $n$ mol khí lí tưởng có
+	\choice
+	{\True áp suất $p\approx 1{,}013\cdot 10^{5}$ Pa.}
+	{thể tích $V=11{,}4n$ lít.}
+	{nhiệt độ $T=270$ K.}
+	{thể tích $V=22{,}4n\ \mathrm{m^{3}}$.}
+	\loigiai{
+	Ở điều kiện tiêu chuẩn: $p=1\ \mathrm{atm}\approx 1{,}013\cdot 10^{5}$ Pa; $T=273$ K; $V=22{,}4n$ lít.
+	}
+\end{ex}
+\begin{ex}
+% Mức: TH
+	Trong một quá trình đẳng áp, một lượng khí nhận công $4{,}5\cdot 10^{4}$ J và thể tích thay đổi từ $2{,}6\ \mathrm{m^{3}}$ đến $1{,}1\ \mathrm{m^{3}}$. Áp suất trong quá trình này là
+	\choice
+	{\True $3\cdot 10^{4}$ Pa.}
+	{$4{,}1\cdot 10^{4}$ Pa.}
+	{$2{,}4\cdot 10^{4}$ Pa.}
+	{$1{,}2\cdot 10^{4}$ Pa.}
+	\loigiai{
+	$A=p(V_{1}-V_{2})\Rightarrow p=\dfrac{4{,}5\cdot 10^{4}}{2{,}6-1{,}1}=3\cdot 10^{4}$ Pa.
+	}
+\end{ex}
+\begin{ex}
+% Mức: VD
+	Biết không khí có khối lượng mol là $M=29$ g/mol và khối lượng riêng $\rho=1{,}29\ \mathrm{kg/m^{3}}$; $N_{A}=6{,}02\cdot 10^{23}\ \mathrm{mol^{-1}}$. Một học sinh hít một hơi thật sâu và hít vào khoảng $400\ \mathrm{cm^{3}}$ không khí. Số phân tử không khí được hít vào xấp xỉ
+	\choice
+	{\True $1{,}1\cdot 10^{22}$.}
+	{$1{,}1\cdot 10^{25}$.}
+	{$5{,}4\cdot 10^{22}$.}
+	{$5{,}4\cdot 10^{25}$.}
+	\loigiai{
+	$m=\rho V=1{,}29\cdot 400\cdot 10^{-6}=0{,}516\cdot 10^{-3}\ \mathrm{kg}=0{,}516$ g.\\
+	$N=\dfrac{m}{M}N_{A}=\dfrac{0{,}516}{29}\cdot 6{,}02\cdot 10^{23}\approx 1{,}1\cdot 10^{22}$.
+	}
+\end{ex}
+\begin{ex}
+% Mức: NB
+	Đơn vị nào sau đây \textbf{không} dùng để đo áp suất?
+	\choice
+	{\True N.m.}
+	{Pa.}
+	{mmHg.}
+	{atm.}
+	\loigiai{
+	Áp suất có đơn vị $\mathrm{N/m^{2}}$ (Pa); N.m không phải là đơn vị áp suất.
+	}
+\end{ex}
+\begin{ex}
+% Mức: NB
+	Nhiệt nóng chảy riêng của đồng là $1{,}8\cdot 10^{5}$ J/kg. Câu nào dưới đây là đúng?
+	\choice
+	{Mỗi kilôgam đồng tỏa ra nhiệt lượng $1{,}8\cdot 10^{5}$ J khi hóa lỏng hoàn toàn.}
+	{\True Mỗi kilôgam đồng cần thu nhiệt lượng $1{,}8\cdot 10^{5}$ J để hóa lỏng hoàn toàn ở nhiệt độ nóng chảy.}
+	{Khối đồng bất kì cần thu nhiệt lượng $1{,}8\cdot 10^{5}$ J để hóa lỏng.}
+	{Khối đồng bất kì sẽ tỏa ra $1{,}8\cdot 10^{5}$ J khi nóng chảy hoàn toàn.}
+	\loigiai{
+	Nhiệt nóng chảy riêng là nhiệt lượng cần cung cấp cho $1$ kg chất nóng chảy hoàn toàn ở nhiệt độ nóng chảy.
+	}
+\end{ex}
+\begin{ex}
+% Mức: TH
+	\immini[thm]{
+	Một khí áp kế gồm ống thủy tinh cắm vào chậu đựng thủy ngân như hình vẽ, $\ell$ là chiều dài đoạn ống phía trên cột thủy ngân. Chọn câu đúng.
+	\choice
+	{Nếu trên đoạn $\ell$ là chân không thì chiều cao $h$ của cột thủy ngân cho biết áp suất lớn hơn áp suất khí quyển.}
+	{Nếu trên đoạn $\ell$ có lẫn khí thì chiều cao $h$ của cột thủy ngân cho biết áp suất lớn hơn áp suất khí quyển.}
+	{\True Nếu trên đoạn $\ell$ là chân không thì chiều cao $h$ của cột thủy ngân cho biết áp suất khí quyển.}
+	{Nếu trên đoạn $\ell$ có lẫn khí thì chiều cao $h$ của cột thủy ngân cho biết áp suất khí quyển.}
+	}{
+\begin{tikzpicture}[scale=0.8,font=\small,>=stealth]
+\fill[gray!35] (0,0) rectangle (3.4,1.2); \draw[very thick] (0,2)--(0,0)--(3.4,0)--(3.4,2); \draw[thick] (0,1.2)--(3.4,1.2);
+\fill[white] (1.45,0.6)--(1.45,4.8) arc (180:0:0.25)--(1.95,0.6)--cycle; \fill[gray!35] (1.45,0.6) rectangle (1.95,4); \draw[very thick] (1.45,0.6)--(1.45,4.8) arc (180:0:0.25)--(1.95,0.6); \draw[thick] (1.45,4)--(1.95,4);
+\draw[<->] (2.3,1.2)--(2.3,4) node[midway,right] {$h$}; \draw[<->] (2.3,4)--(2.3,5.05) node[midway,right] {$\ell$}; \draw[dashed] (1.95,4)--(2.4,4) (1.7,5.05)--(2.4,5.05);
+\end{tikzpicture}
+	}
+	\loigiai{
+	$p_{0}=p_{\ell}+\rho gh$. Khi đoạn $\ell$ là chân không thì $p_{\ell}=0$ nên $p_{0}=\rho gh$; khi có lẫn khí thì $h$ cho biết áp suất nhỏ hơn áp suất khí quyển.
+	}
+\end{ex}
+\begin{ex}
+% Mức: NB
+	Nhiệt độ cao nhất ghi trên nhiệt kế y tế thủy ngân thông thường là
+	\choice
+	{$100^\circ\mathrm{C}$.}
+	{\True $42^\circ\mathrm{C}$.}
+	{$39^\circ\mathrm{C}$.}
+	{$50^\circ\mathrm{C}$.}
+	\loigiai{
+	Nhiệt kế y tế thường có giới hạn đo từ $35^\circ\mathrm{C}$ đến $42^\circ\mathrm{C}$.
+	}
+\end{ex}
+\begin{ex}
+% Mức: TH
+	Thế giới từng ghi nhận sự thay đổi nhiệt độ rất lớn diễn ra ở Spearfish, South Dakota vào tháng 01/1943. Lúc 7 h 30 sáng, nhiệt độ ngoài trời là $-20^\circ\mathrm{C}$. Hai phút sau, nhiệt độ này đã tăng lên đến $7{,}2^\circ\mathrm{C}$. Độ tăng nhiệt độ trung bình trong $2$ phút đó xấp xỉ
+	\choice
+	{$1{,}36^\circ\mathrm{C}$/giây.}
+	{\True $0{,}227^\circ\mathrm{C}$/giây.}
+	{$2{,}27^\circ\mathrm{C}$/giây.}
+	{$13{,}6^\circ\mathrm{C}$/giây.}
+	\loigiai{
+	$\dfrac{7{,}2-(-20)}{2\cdot 60}\approx 0{,}227^\circ\mathrm{C}$/giây.
+	}
+\end{ex}
+\begin{ex}
+% Mức: TH
+	Một bọt khí do một thợ lặn tạo ra ở độ sâu $h$ nổi lên mặt nước. Coi nhiệt độ không đổi. Ta thấy
+	\choice
+	{\True thể tích bọt khí tăng khi nổi lên do áp suất giảm.}
+	{thể tích bọt khí giảm khi nổi lên do áp suất giảm.}
+	{thể tích bọt khí giảm khi nổi lên do áp suất tăng.}
+	{thể tích bọt khí tăng khi nổi lên do áp suất tăng.}
+	\loigiai{
+	$p=p_{0}+\rho gh$: khi nổi lên $h$ giảm nên $p$ giảm; $pV=$ hằng số nên $V$ tăng.
+	}
+\end{ex}
+\begin{ex}
+% Mức: TH
+	Ở $27^\circ\mathrm{C}$ thể tích của một lượng khí là $6$ lít. Thể tích của lượng khí đó ở nhiệt độ $227^\circ\mathrm{C}$ khi áp suất không đổi là
+	\choice
+	{$50$ lít.}
+	{$8$ lít.}
+	{$15$ lít.}
+	{\True $10$ lít.}
+	\loigiai{
+	$\dfrac{V_{1}}{T_{1}}=\dfrac{V_{2}}{T_{2}}\Rightarrow V_{2}=6\cdot\dfrac{227+273}{27+273}=10$ lít.
+	}
+\end{ex}
+\begin{ex}
+% Mức: NB
+	Công thức liên hệ nhiệt độ của các thang đo khác nhau nào sau đây là đúng?
+	\choice
+	{\True $t(^\circ\mathrm{F})=32+1{,}8\cdot t(^\circ\mathrm{C})$.}
+	{$T(\mathrm{K})=270+t(^\circ\mathrm{F})$.}
+	{$T(\mathrm{K})=263+t(^\circ\mathrm{C})$.}
+	{$t(^\circ\mathrm{F})=31-1{,}8\cdot t(^\circ\mathrm{C})$.}
+	\loigiai{
+	$t(^\circ\mathrm{F})=32+1{,}8\cdot t(^\circ\mathrm{C})$ và $T(\mathrm{K})=273+t(^\circ\mathrm{C})$.
+	}
+\end{ex}
+\begin{ex}
+% Mức: NB
+	Trong thí nghiệm xác định nhiệt hóa hơi riêng của nước bằng cách đun nước đang sôi, dụng cụ nào sau đây \textbf{không} cần dùng?
+	\choice
+	{Cân điện tử.}
+	{Oát kế.}
+	{Nhiệt lượng kế.}
+	{\True Nhiệt kế.}
+	\loigiai{
+	$L=\dfrac{\mathcal{P}\Delta\tau}{\Delta m}$: chỉ cần đo công suất, thời gian và khối lượng nước hóa hơi; nhiệt độ sôi không đổi nên không cần nhiệt kế.
+	}
+\end{ex}
+\begin{ex}
+% Mức: TH
+	\immini[thm]{
+	Đồ thị hình bên biểu diễn sự thay đổi nhiệt độ của một lượng nước theo thời gian. Nước sôi trong khoảng thời gian
+	\choice
+	{từ phút thứ $14$ đến phút thứ $16$.}
+	{từ phút thứ $0$ đến phút thứ $2$.}
+	{\True từ phút thứ $4$ đến phút thứ $14$.}
+	{từ phút thứ $0$ đến phút thứ $4$.}
+	}{
+\begin{tikzpicture}[xscale=0.42,yscale=0.42,font=\footnotesize,>=stealth]
+\draw[gray!60,dashed] (0,0) grid (10,9); \draw[->,thick] (0,0)--(11.2,0); \node[below] at (5,-0.8) {Thời gian (phút)}; \draw[->,thick] (0,0)--(0,10.2) node[right] {Nhiệt độ ($^\circ$C)};
+\draw[very thick] (0,1)--(2,5)--(7,5)--(8,7); \foreach \x/\y in {0/1,2/5,7/5,8/7} \fill (\x,\y) circle (4pt);
+\node[left] at (0,1) {$20$}; \node[left] at (0,5) {$100$}; \node[left] at (0,7) {$120$}; \foreach \x/\v in {1/2,2/4,7/14,8/16} \node[below] at (\x,0) {$\v$};
+\node[right] at (0.1,0.7) {$A$}; \node[above left] at (2,5) {$B$}; \node[below right] at (7,5) {$C$}; \node[above right] at (8,7) {$D$}; \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+	}
+	\loigiai{
+	Nước sôi trên đoạn $BC$ khi nhiệt độ không đổi ở $100^\circ\mathrm{C}$: từ phút thứ $4$ đến phút thứ $14$.
+	}
+\end{ex}
+\begin{ex}
+% Mức: TH
+	\immini[thm]{
+	Hình bên mô tả chuyển động của phân tử ở các thể khác nhau. Hình cầu là phân tử, mũi tên chỉ hướng chuyển động của phân tử. Các hình tương ứng với thể rắn, thể lỏng và thể khí lần lượt là
+	\choice
+	{Hình 3, Hình 2, Hình 1.}
+	{Hình 1, Hình 2, Hình 3.}
+	{\True Hình 2, Hình 3, Hình 1.}
+	{Hình 2, Hình 1, Hình 3.}
+	}{
+\begin{tikzpicture}[scale=0.8,font=\small,>=stealth]
+\shade[ball color=gray] (0,2.6) circle (0.2); \draw[dashed,->] (0.15,2.45)--(1.15,1.5); \draw[dashed] (1.25,1.35) circle (0.2); \draw[dashed,->] (1.05,1.25)--(0.25,0.8); \draw[dashed] (0.05,0.7) circle (0.2); \draw[dashed,->] (0.27,0.7)--(1.6,0.7); \node at (0.7,-0.2) {Hình 1};
+\foreach \a in {0,45,...,315} {\draw[->,thick] (3.6,1.9)++(\a:0.35)--++(\a:0.35); \draw[->,thick] (6,2.3)++(\a:0.35)--++(\a:0.3); \draw[->] (7.4,0.9)++(\a:0.35)--++(\a:0.25);}
+\shade[ball color=gray] (3.6,1.9) circle (0.33) (6,2.3) circle (0.33); \draw[dashed] (7.4,0.9) circle (0.33); \draw[dashed,->] (6.7,2.35) .. controls (7.2,2.3) .. (7.4,1.6); \node at (3.6,-0.2) {Hình 2}; \node at (6.7,-0.2) {Hình 3};
+\end{tikzpicture}
+	}
+	\loigiai{
+	Thể rắn: phân tử dao động quanh vị trí cân bằng cố định (Hình 2). Thể lỏng: dao động quanh vị trí cân bằng có thể dịch chuyển (Hình 3). Thể khí: chuyển động hỗn loạn (Hình 1).
+	}
+\end{ex}
+\subsubsection*{PHẦN II. Câu trắc nghiệm đúng sai}
+\begin{ex}
+% Mức: VDC
+	Lạc đà từng là phương tiện giao thông duy nhất ở Qatar từ rất lâu trước khi có ô tô và các phương thức vận tải khác. Lạc đà có thể chịu được những thay đổi lớn về nhiệt độ, nhờ đó tiết kiệm nước bằng cách không đổ mồ hôi khi nhiệt độ môi trường tăng. Biểu đồ cho thấy những thay đổi trung bình về nhiệt độ cơ thể lạc đà trong một ngày điển hình ở sa mạc Qatar, trong đó nhiệt độ lúc 12 giờ trưa khoảng $42^\circ\mathrm{C}$. Hình bên phải là mô hình bàn chân lạc đà (phần tô xám tiếp xúc với cát): hình tròn bán kính $10$ cm bị khuyết một hình quạt có góc ở tâm $30^\circ$. Xét con lạc đà có khối lượng $5{,}5\cdot 10^{2}$ kg đứng yên trên bốn chân. Lấy $\pi=3{,}14$ và $g=10\ \mathrm{m/s^{2}}$.
+	\begin{center}
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+\begin{scope}[xscale=0.33,yscale=0.42]
+\draw[gray!55,dashed] (0,0) grid (21,12); \draw[->,thick] (0,0)--(22.4,0); \draw[->,thick] (0,0)--(0,13) node[right] {Nhiệt độ ($^\circ$C)}; \node at (10.5,-2.1) {Thời gian (giờ)};
+\foreach \y/\v in {2/10,4/20,6/30,8/40,10/50} \node[left] at (0,\y) {$\v$}; \foreach \x/\v in {0/12,3/15,6/18,9/21,12/0,15/3,18/6,21/9} \node[below] at (\x,0) {$\v$};
+\draw[very thick,blue] plot[smooth] coordinates {(0,8.4) (3,8.1) (6,7.85) (8,7.3) (10,6.75) (12,6.6) (14,6.7) (17,7) (19,7.35) (21,8)};
+\end{scope}
+\begin{scope}[xshift=10.2cm,yshift=2.3cm] \fill[gray!40] (0,0)--(105:1.6) arc (105:435:1.6)--cycle; \draw[thick] (0,0)--(105:1.6) arc (105:435:1.6)--cycle; \draw (105:0.5) arc (105:75:0.5); \node at (90:1.25) {$30^\circ$}; \node[below] at (0,0) {$C$}; \node[right] at (75:1.75) {$r=10$ cm}; \end{scope}
+\end{tikzpicture}
+	\end{center}
+	\choiceTF[t]
+	{Lạc đà đến hiện nay vẫn là phương tiện giao thông duy nhất ở khu vực Qatar.}
+	{\True Nhiệt độ thấp nhất trong ngày của cơ thể lạc đà xấp xỉ $33^\circ\mathrm{C}$.}
+	{Nếu lạc đà dùng sự bay hơi của mồ hôi để giảm nhiệt độ cơ thể từ giá trị lúc 12 giờ trưa xuống giá trị thấp nhất trong ngày thì lượng nước cần bay hơi là $7{,}5$ lít (nhiệt dung riêng của cơ thể lạc đà $3{,}48\cdot 10^{3}$ J/kg.K, nhiệt hóa hơi riêng của nước khi đó là $2{,}42\cdot 10^{6}$ J/kg).}
+	{Áp suất do trọng lượng của lạc đà nén lên cát là $19{,}12\cdot 10^{4}$ Pa.}
+	\loigiai{
+	\begin{itemchoice}
+		\itemch Sai. Lạc đà từng là phương tiện giao thông duy nhất trước khi có ô tô và các phương thức vận tải khác, hiện nay thì không còn như vậy.
+		\itemch Đúng. Đọc điểm thấp nhất trên biểu đồ (khoảng nửa đêm).
+		\itemch Sai. $m_{n}=\dfrac{mc\Delta t}{L}=\dfrac{550\cdot 3480\cdot (42-33)}{2{,}42\cdot 10^{6}}\approx 7{,}1$ kg, ứng với khoảng $7{,}1$ lít.
+		\itemch Sai. $p=\dfrac{mg}{4S}=\dfrac{550\cdot 10}{4\cdot 3{,}14\cdot 0{,}1^{2}\cdot\frac{330}{360}}\approx 4{,}8\cdot 10^{4}$ Pa.
+	\end{itemchoice}
+	}
+\end{ex}
+\begin{ex}
+% Mức: VD
+	Quả bóng thời tiết (bóng thám không) là một công cụ quan trọng trong việc thu thập dữ liệu khí tượng phục vụ dự báo thời tiết. Bóng được thả từ các địa điểm quan sát trên khắp thế giới, thường là hai lần mỗi ngày vào 0 giờ và 12 giờ quốc tế. Khi được thả, thiết bị gắn trên bóng đo nhiệt độ, độ ẩm tương đối, áp suất, tốc độ gió, hướng gió và truyền dữ liệu về đài quan sát. Bóng có thể đạt đến độ cao $40$ km hoặc hơn, trước khi áp suất giảm làm quả bóng dãn nở đến giới hạn và vỡ.
+	\choiceTF[t]
+	{Bóng thường được thả vào thời điểm bất kì tùy vào kĩ thuật viên ở mỗi địa điểm quan sát.}
+	{\True Để bóng bay lên được, người ta cần bơm vào bóng loại khí có khối lượng riêng nhỏ hơn không khí.}
+	{\True Quả bóng có thể lên đến độ cao khoảng $40$ km rồi vỡ do áp suất không khí giảm khiến bóng dãn nở, vỏ bóng không chịu nổi.}
+	{Một quả bóng thời tiết khi thả có thể tích khí $15{,}8\ \mathrm{m^{3}}$, áp suất $105000$ Pa ở nhiệt độ $27^\circ\mathrm{C}$; bóng bị nổ khi áp suất là $27640$ Pa và thể tích tăng tới $39{,}5\ \mathrm{m^{3}}$. Khi quả bóng đó bị nổ, nhiệt độ của khí là $-86^\circ\mathrm{C}$.}
+	\loigiai{
+	\begin{itemchoice}
+		\itemch Sai. Bóng thường được thả hai lần mỗi ngày vào 0 giờ và 12 giờ quốc tế.
+		\itemch Đúng. Khi đó lực đẩy Archimedes lớn hơn trọng lượng của bóng.
+		\itemch Đúng. Áp suất bên ngoài giảm làm bóng dãn nở đến giới hạn rồi vỡ.
+		\itemch Sai. $T_{2}=T_{1}\dfrac{p_{2}V_{2}}{p_{1}V_{1}}=300\cdot\dfrac{27640\cdot 39{,}5}{105000\cdot 15{,}8}\approx 197$ K, tức khoảng $-76^\circ\mathrm{C}$.
+	\end{itemchoice}
+	}
+\end{ex}
+\begin{ex}
+% Mức: TH
+	\immini[thm]{
+	Trên đỉnh núi Everest cao $8848$ m so với mực nước biển, nước sôi ở khoảng $73{,}5^\circ\mathrm{C}$. Nếu đun tiếp thì nước hóa hơi, nhiệt độ của nó không tăng. Lòng trắng trứng bao gồm $54\%$ ovalbumin, không đông cho tới khi đạt $80^\circ\mathrm{C}$, trong khi lòng đỏ cần ít nhất $70^\circ\mathrm{C}$ để cứng lại. Đồ thị bên biểu diễn sự phụ thuộc của áp suất khí quyển theo độ cao.
+	\choiceTF[t]
+	{\True Áp suất khí quyển tại đỉnh núi Everest là $253$ mmHg, gần bằng $\dfrac{1}{3}$ áp suất khí quyển tại mực nước biển nên ta không thể luộc chín trứng bằng nồi thông thường.}
+	{Do nhiệt độ môi trường thấp (nhiệt độ trung bình tại đỉnh Everest là $-36^\circ\mathrm{C}$ vào tháng 1 và $-19^\circ\mathrm{C}$ vào tháng 7) nên ta không thể luộc chín trứng bằng nồi thông thường.}
+	{\True Nếu ở trên đỉnh núi Everest và muốn ăn trứng chín, giải pháp là sử dụng nồi áp suất hoặc cho thêm muối, đơn giản hơn nữa là nướng trứng.}
+	{Từ đồ thị ta thấy áp suất khí quyển giảm tuyến tính theo độ cao trên toàn đồ thị.}
+	}{
+\begin{tikzpicture}[xscale=0.95,yscale=0.42,font=\footnotesize,>=stealth]
+\draw[gray!60,dashed] (0,0) grid (5,11); \draw[->,thick] (0,0)--(5.7,0); \node[below] at (2.5,-0.9) {Độ cao (m)}; \draw[->,thick] (0,0)--(0,12.2) node[right] {Áp suất khí quyển (kPa)};
+\draw[very thick,blue] plot[smooth] coordinates {(0,10) (1,8) (1.5,7) (2,6) (2.5,5.1) (3,4.45) (3.5,3.95) (4,3.55) (4.5,3.25) (5,3)};
+\foreach \y in {1,...,11} \node[left] at (0,\y) {$\y0$}; \foreach \x in {2000,4000,6000,8000,10000} \node[below] at ({\x/2000},0) {$\x$}; \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+	}
+	\loigiai{
+	\begin{itemchoice}
+		\itemch Đúng. Áp suất thấp làm nước sôi ở $73{,}5^\circ\mathrm{C}$, chưa đủ $80^\circ\mathrm{C}$ để lòng trắng đông lại.
+		\itemch Sai. Nguyên nhân là nhiệt độ sôi của nước thấp do áp suất khí quyển thấp, không phải do nhiệt độ môi trường thấp.
+		\itemch Đúng. Nồi áp suất làm tăng áp suất nên tăng nhiệt độ sôi; thêm muối cũng làm tăng nhiệt độ sôi; nướng trứng không phụ thuộc nhiệt độ sôi của nước.
+		\itemch Sai. Đồ thị là đường cong: càng lên cao áp suất giảm càng chậm.
+	\end{itemchoice}
+	}
+\end{ex}
+\begin{ex}
+% Mức: VD
+	Một nhóm học sinh trường THPT Yên Lạc tiến hành thí nghiệm kiểm chứng định luật Boyle với bộ dụng cụ như hình vẽ và thu được bảng kết quả.
+	\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline Lần đo & 1 & 2 & 3 & 4 & 5 \\ \hline Áp suất $p$ (bar) & $1{,}14$ & $1{,}18$ & $1{,}23$ & $1{,}28$ & $1{,}35$ \\ \hline Thể tích $V$ (ml) & $130$ & $125$ & $120$ & $115$ & $110$ \\ \hline \end{tabular}\end{center}
+	\begin{center}
+\begin{tikzpicture}[scale=0.85,font=\small,line join=round,>=stealth]
+\draw[fill=yellow!35] (-0.6,-0.4) rectangle (7,0); \draw[fill=gray!35] (0.35,0) rectangle (0.75,2); \draw[thick,fill=white] (0.55,3) circle (1); \foreach \a in {-45,-15,...,225} \draw (0.55,3)++(\a:0.85)--++(\a:0.13); \draw[very thick,red] (0.55,3)--++(160:0.7); \fill (0.55,3) circle (0.07);
+\draw[fill=gray!50] (0.75,1) rectangle (2.1,1.2); \draw[fill=gray!40] (2.1,0) rectangle (2.35,1.9) (6.1,0) rectangle (6.35,1.9); \draw[thick,fill=cyan!12] (2.35,0.6) rectangle (6.1,1.6); \draw[fill=black!75] (4.1,0.6) rectangle (4.4,1.6); \draw[fill=gray] (4.4,1) rectangle (8.1,1.2);
+\draw[fill=gray!60] (8.1,0) rectangle (8.35,2.2); \draw[fill=black!75] (8.35,0.15) rectangle (9.1,0.4);
+\draw[->] (2,3.6) node[right] {(1)}--(1.5,3.3); \draw[->] (3.2,2.4) node[above] {(2)}--(3.2,1.4); \draw[->] (4.6,2.4) node[above] {(3)}--(4.27,1.55); \draw[->] (7.4,2.6) node[above] {(4)}--(8.05,2);
+\end{tikzpicture}
+	\end{center}
+	\choiceTF[t]
+	{\True (1) là áp kế; (2) là xilanh; (3) là pit-tông; (4) là tay quay.}
+	{\True Bộ phận (4) có tác dụng đưa pit-tông tiến, lùi, từ đó làm thay đổi thể tích của lượng khí trong xilanh.}
+	{\True Khi tiến hành cần xoay tay quay (4) sao cho pit-tông di chuyển từ từ để nhiệt độ khối khí không đổi.}
+	{Nhóm học sinh đó tính tích $pV$ sau mỗi lần đo và thu được giá trị trung bình của tích đó là $148{,}7$ bar.ml.}
+	\loigiai{
+	\begin{itemchoice}
+		\itemch Đúng. Đây là các bộ phận của bộ thí nghiệm khảo sát mối liên hệ giữa áp suất và thể tích của chất khí.
+		\itemch Đúng. Xoay tay quay làm pit-tông dịch chuyển trong xilanh.
+		\itemch Đúng. Pit-tông dịch chuyển chậm để khí kịp trao đổi nhiệt với môi trường, nhiệt độ không đổi.
+		\itemch Sai. $\overline{pV}=\dfrac{148{,}2+147{,}5+147{,}6+147{,}2+148{,}5}{5}=147{,}8$ bar.ml.
+	\end{itemchoice}
+	}
+\end{ex}
+\subsubsection*{PHẦN III. Câu trắc nghiệm trả lời ngắn}
+\begin{ex}
+% Mức: VD
+	Năm 2007, chương trình “The GLOBE” tìm được công thức liên hệ giữa tiếng kêu của con dế và nhiệt độ ngoài trời theo thang nhiệt độ Fahrenheit: $t_{F}=\dfrac{7n}{30}+40$, trong đó $n$ là số tiếng dế kêu trong thời gian $60$ s. Nếu trong đêm bạn ngồi nghe và đếm được $168$ tiếng dế kêu trong thời gian $2$ phút thì nhiệt độ ngoài trời khoảng bao nhiêu $^\circ\mathrm{C}$ (làm tròn đến chữ số thứ nhất sau dấu phẩy)?
+	\shortans[oly]{$15,3$}
+	\loigiai{
+	Số tiếng kêu trong $60$ s: $n=\dfrac{168}{2}=84$; $t_{F}=\dfrac{7\cdot 84}{30}+40=59{,}6^\circ\mathrm{F}$.\\
+	$t_{C}=\dfrac{59{,}6-32}{1{,}8}\approx 15{,}3^\circ\mathrm{C}$.
+	}
+\end{ex}
+\begin{ex}
+% Mức: VD
+	Tại một ngôi chùa người ta muốn đúc một chiếc chuông đồng $1000$ kg. Biết nhiệt độ ban đầu của đồng là $35^\circ\mathrm{C}$, đồng nóng chảy ở nhiệt độ $1084^\circ\mathrm{C}$, nhiệt dung riêng của đồng $c=380$ J/kg.K, nhiệt nóng chảy riêng của đồng $\lambda=1{,}8\cdot 10^{5}$ J/kg. Nhiệt lượng đồng cần thu vào từ lúc bắt đầu nung tới khi đồng hóa lỏng hoàn toàn là $x\cdot 10^{8}$ J. Tìm $x$ (làm tròn đến chữ số thứ hai sau dấu phẩy).
+	\shortans[oly]{$5,79$}
+	\loigiai{
+	$Q=mc\Delta t+m\lambda=1000\cdot 380\cdot (1084-35)+1000\cdot 1{,}8\cdot 10^{5}=5{,}7862\cdot 10^{8}$ J. Vậy $x\approx 5{,}79$.
+	}
+\end{ex}
+\begin{ex}
+% Mức: VD
+	Để nung nóng chảy hoàn toàn khối đồng dùng đúc một chiếc chuông, đồng cần thu vào nhiệt lượng $5{,}7862\cdot 10^{8}$ J. Biết năng suất tỏa nhiệt của than cốc là $q=30$ MJ/kg và hiệu suất nấu là $20\%$. Khối lượng than cốc cần thiết là bao nhiêu kg (làm tròn đến chữ số thứ nhất sau dấu phẩy)?
+	\shortans[oly]{$96,4$}
+	\loigiai{
+	Nhiệt lượng than cốc tỏa ra: $Q_{tp}=\dfrac{Q}{H}=\dfrac{5{,}7862\cdot 10^{8}}{0{,}2}=28{,}931\cdot 10^{8}$ J.\\
+	$m=\dfrac{Q_{tp}}{q}=\dfrac{28{,}931\cdot 10^{8}}{30\cdot 10^{6}}\approx 96{,}4$ kg.
+	}
+\end{ex}
+\begin{ex}
+% Mức: VD
+	Để hàn các linh kiện bị đứt trong mạch điện tử, người thợ sửa chữa thường sử dụng mỏ hàn điện để làm nóng chảy dây thiếc hàn. Biết loại thiếc hàn sử dụng là hỗn hợp của thiếc và chì với tỉ lệ khối lượng là $63:37$. Khối lượng của một cuộn dây thiếc hàn là $50$ g. Mỏ hàn có hai chế độ công suất $60$ W và $100$ W, đang được đặt ở chế độ công suất lớn nhất. Coi toàn bộ nhiệt lượng tỏa ra truyền cho thiếc hàn. Thời gian cần để làm nóng chảy hoàn toàn cuộn thiếc đó ở nhiệt độ nóng chảy là bao nhiêu giây? Cho nhiệt nóng chảy riêng của thiếc là $0{,}61\cdot 10^{5}$ J/kg và của chì là $0{,}25\cdot 10^{5}$ J/kg. (Làm tròn đến chữ số thứ nhất sau dấu phẩy)
+	\shortans[oly]{$23,8$}
+	\loigiai{
+	$Q=m(0{,}63\lambda_{1}+0{,}37\lambda_{2})=0{,}05\cdot (0{,}63\cdot 0{,}61\cdot 10^{5}+0{,}37\cdot 0{,}25\cdot 10^{5})=2384$ J.\\
+	$\tau=\dfrac{Q}{\mathcal{P}}=\dfrac{2384}{100}\approx 23{,}8$ s.
+	}
+\end{ex}
+\begin{ex}
+% Mức: VDC
+	\immini[thm]{
+	Một nhiệt kế khí đặc biệt làm bằng hai bầu chứa khí, mỗi bầu đặt trong một bình chứa nước như hình vẽ. Hiệu áp suất giữa hai bầu được đo bằng áp kế thủy ngân ở giữa. Thể tích khí trong hai bầu không đổi. Khi đổ nước đá đang tan vào hai bình chứa thì mực thủy ngân ở hai nhánh chữ U cao như nhau. Khi một bình đựng nước đá đang tan, một bình đựng nước đang sôi ($100^\circ\mathrm{C}$) thì chênh lệch mực thủy ngân ở hai nhánh là $120$ mm. Khi một bình đựng nước đá đang tan, một bình đựng nước cần đo nhiệt độ thì chênh lệch mực thủy ngân là $90$ mm. Nhiệt độ cần đo là bao nhiêu $^\circ\mathrm{C}$?
+	\shortans[oly]{$75$}
+	}{
+\begin{tikzpicture}[scale=0.75,font=\small,line join=round]
+\foreach \s in {0,5} {\fill[cyan!15] (\s,0) rectangle (\s+2.3,2.9); \draw[very thick] (\s,3.3)--(\s,0)--(\s+2.3,0)--(\s+2.3,3.3);}
+\draw[line width=6.4pt] (1.15,2.6)--(1.15,4.2)--(2.95,4.2)--(2.95,0.2)--(4.35,0.2)--(4.35,4.2)--(6.15,4.2)--(6.15,2.6);
+\draw[line width=4pt,white] (1.15,2.6)--(1.15,4.2)--(2.95,4.2)--(2.95,0.2)--(4.35,0.2)--(4.35,4.2)--(6.15,4.2)--(6.15,2.6);
+\draw[line width=4pt,gray] (2.95,1.6)--(2.95,0.2)--(4.35,0.2)--(4.35,1.6);
+\foreach \s in {1.15,6.15} {\draw[thick,fill=white] (\s,1.5) ellipse (0.65 and 1.05); \fill[white] (\s-0.07,2.4) rectangle (\s+0.07,2.7);}
+\end{tikzpicture}
+	}
+	\loigiai{
+	Thể tích không đổi nên $p$ tỉ lệ với $T$. Gọi $p_{1}$ là áp suất khí ở $273$ K: $p-p_{1}=p_{1}\dfrac{T-273}{273}=\dfrac{p_{1}}{273}t$, tức độ chênh mực thủy ngân tỉ lệ với $t$ ($^\circ\mathrm{C}$).\\
+	$\dfrac{t}{100}=\dfrac{90}{120}\Rightarrow t=75^\circ\mathrm{C}$.
+	}
+\end{ex}
+\begin{ex}
+% Mức: TH
+	Để xử lí nấm mốc của thóc giống trước khi ngâm, người nông dân dùng nước ấm “3 sôi 2 lạnh” được tạo ra bằng cách trộn $3$ phần nước sôi với $2$ phần nước lạnh (theo khối lượng). Coi rằng nước lạnh có nhiệt độ là $20^\circ\mathrm{C}$, nước sôi có nhiệt độ $100^\circ\mathrm{C}$ và nhiệt tỏa ra xung quanh là không đáng kể. Nhiệt độ của nước sau khi pha là bao nhiêu $^\circ\mathrm{C}$ (kết quả lấy đến hàng đơn vị)?
+	\shortans[oly]{$68$}
+	\loigiai{
+	$3c(100-t)=2c(t-20)\Rightarrow t=\dfrac{3\cdot 100+2\cdot 20}{5}=68^\circ\mathrm{C}$.
+	}
+\end{ex}
