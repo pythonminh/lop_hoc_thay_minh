@@ -193,14 +193,18 @@ Thay số với $\Delta x = 1\ \mathrm{m}$ và $\lambda = 4\ \mathrm{m}$, ta đ�
 \begin{ex}
 % ID: L11C2B14-03-TN
 % Mức: TH
-Trong dạng “Bài toán giao thoa sóng”, Hai điểm cách nhau $\lambda/4$ trên phương truyền sóng lệch pha
+Hai điểm cách nhau một khoảng $\dfrac{\lambda}{4}$ trên cùng một phương truyền sóng dao động lệch pha nhau một góc bằng bao nhiêu?
 \choice
-{\True $\pi/2$}
+{\True $\dfrac{\pi}{2}$}
 {$\pi$}
 {$2\pi$}
-{$\pi/4$}
+{$\dfrac{\pi}{4}$}
 \loigiai{
-Đáp án A. $\Delta\varphi=2\pi(\lambda/4)/\lambda=\pi/2$.
+Độ lệch pha giữa hai điểm cách nhau khoảng $d$ trên phương truyền sóng được tính bằng công thức:
+\[\Delta\varphi = \dfrac{2\pi d}{\lambda}\]
+Thay $d = \dfrac{\lambda}{4}$ vào công thức trên, ta được:
+\[\Delta\varphi = \dfrac{2\pi}{\lambda} \cdot \dfrac{\lambda}{4} = \dfrac{\pi}{2}\ (\mathrm{rad})\vphantom{\dfrac{1}{2}}\]
+Vậy hai điểm đó lệch pha nhau một góc $\dfrac{\pi}{2}$.
 }
 \end{ex}
 
@@ -210,18 +214,18 @@ Trong dạng “Bài toán giao thoa sóng”, Hai điểm cách nhau $\lambda/4
 \begin{ex}
 % ID: L11C2B14-04-DS
 % Mức: VD
-Xét các phát biểu sau trong dạng “Bài toán giao thoa sóng”.
+Xét các phát biểu về cường độ âm và mức cường độ âm trong chương trình Vật lí THPT:
 \choiceTF
-{\True Mức cường độ âm được tính bởi — phát biểu đúng là: $L=10\log(I/I_0)$.}
-{Mức cường độ âm được tính bởi — phát biểu $L=I/I_0$ là đúng.}
-{\True Khi khoảng cách đến nguồn điểm tăng gấp đôi, cường độ âm trong môi trường không hấp thụ — phát biểu đúng là: giảm 4 lần.}
-{Khi khoảng cách đến nguồn điểm tăng gấp đôi, cường độ âm trong môi trường không hấp thụ — phát biểu tăng 4 lần là đúng.}
+{\True Mức cường độ âm được tính bằng biểu thức $L = 10\log\left(\frac{I}{I_0}\right)$.}
+{Biểu thức tính mức cường độ âm là $L = \frac{I}{I_0}$.}
+{\True Khi khoảng cách từ nguồn âm điểm đến điểm khảo sát tăng gấp đôi và môi trường không hấp thụ âm, cường độ âm giảm $4$ lần.}
+{Khi khoảng cách từ nguồn âm điểm đến điểm khảo sát tăng gấp đôi và môi trường không hấp thụ âm, cường độ âm tăng $4$ lần.}
 \loigiai{
 \begin{itemchoice}
-\item (Đúng) Mức cường độ âm được tính bởi — phát biểu đúng là: $L=10\log(I/I_0)$. Vì: Theo định nghĩa, $L=10\log_{10}(I/I_0)$, đơn vị dB.
-\item (Sai) Mức cường độ âm được tính bởi — phát biểu $L=I/I_0$ là đúng. Vì: phương án nêu không phù hợp.
-\item (Đúng) Khi khoảng cách đến nguồn điểm tăng gấp đôi, cường độ âm trong môi trường không hấp thụ — phát biểu đúng là: giảm 4 lần. Vì: Với nguồn điểm $I\sim1/r^2$, nên r tăng 2 lần thì $I$ giảm 4 lần.
-\item (Sai) Khi khoảng cách đến nguồn điểm tăng gấp đôi, cường độ âm trong môi trường không hấp thụ — phát biểu tăng 4 lần là đúng. Vì: phương án nêu không phù hợp
+\item (Đúng) Mức cường độ âm được tính bằng biểu thức $L = 10\log\left(\frac{I}{I_0}\right)$ (đơn vị $\mathrm{dB}$).
+\item (Sai) Biểu thức $L = \frac{I}{I_0}$ là sai, không đúng với định nghĩa mức cường độ âm.
+\item (Đúng) Cường độ âm của nguồn điểm được tính bởi công thức $I = \frac{P}{4\pi r^2}$, suy ra $I \sim \frac{1}{r^2}$. Khi khoảng cách $r$ tăng gấp đôi thì cường độ âm $I$ giảm $2^2 = 4$ lần.
+\item (Sai) Phát biểu cường độ âm tăng $4$ lần là trái ngược với bản chất lan truyền sóng âm từ nguồn điểm.
 \end{itemchoice}
 }
 \end{ex}
@@ -232,9 +236,15 @@ Xét các phát biểu sau trong dạng “Bài toán giao thoa sóng”.
 \begin{bt}
 % ID: L11C2B14-04-TL
 % Mức: VD
-Trong dạng “Bài toán giao thoa sóng”, Dây hai đầu cố định dài $1,2\,\text{m}$ có tốc độ sóng $48\,\text{m}$ /s. Tính tần số họa âm thứ ba.
+Một sợi dây đàn hồi dài $1{,}2\ \mathrm{m}$ với hai đầu cố định, có tốc độ truyền sóng trên dây là $48\ \mathrm{m/s}$. Tính tần số của họa âm thứ ba.
 \loigiai{
-$f_1=v/(2L)=48/2,4=20$ Hz; $f_3=3f_1=60$ Hz.
+Điều kiện để có sóng dừng trên dây hai đầu cố định là:
+\[l = k\dfrac{\lambda}{2} = k\dfrac{v}{2f} \implies f_k = \dfrac{k v}{2l}\ (k = 1, 2, 3, \dots)\]
+Tần số của âm cơ bản ứng với $k = 1$ là:
+\[f_1 = \dfrac{v}{2l} = \dfrac{48}{2 \cdot 1{,}2} = 20\ \mathrm{Hz}\]
+Tần số của họa âm thứ ba ứng với $k = 3$ là:
+\[f_3 = 3f_1 = 3 \cdot 20 = 60\ \mathrm{Hz}\]
+Vậy tần số của họa âm thứ ba là $60\ \mathrm{Hz}$.
 }
 \end{bt}
 
@@ -244,10 +254,14 @@ $f_1=v/(2L)=48/2,4=20$ Hz; $f_3=3f_1=60$ Hz.
 \begin{ex}
 % ID: L11C2B14-04-TLN
 % Mức: VD
-Trong dạng “Bài toán giao thoa sóng”, Cường độ âm tăng 100 lần. Mức cường độ âm tăng bao nhiêu dB?
+Khi cường độ âm tăng lên $100$ lần thì mức cường độ âm tăng lên bao nhiêu decibel ($\mathrm{dB}$)?
 \shortans{20}
 \loigiai{
-$\Delta L=10\log100=20$ dB.
+Độ tăng mức cường độ âm được tính bằng công thức:
+\[\Delta L = L_2 - L_1 = 10\log\left(\dfrac{I_2}{I_1}\right)\ (\mathrm{dB})\]
+Theo đề bài, cường độ âm tăng $100$ lần nên $\dfrac{I_2}{I_1} = 100$. Thay vào công thức, ta có:
+\[\Delta L = 10\log(100) = 10 \cdot 2 = 20\ (\mathrm{dB})\vphantom{\dfrac{1}{2}}\]
+Vậy mức cường độ âm tăng thêm $20\ \mathrm{dB}$.
 }
 \end{ex}
 
