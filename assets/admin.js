@@ -13,25 +13,25 @@
   const reply = (status, d) => ({ ok: status >= 200 && status < 300, status, json: async () => d });
   const CL = "https://api.anthropic.com/v1/", clHead = key => ({ "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }); let clModel = "claude-sonnet-5-6";
   // đổi yêu cầu kiểu Gemini sang Claude, trả lời lại đúng khuôn của Gemini
-  async function viaClaude(b) {
-    const part = x => { const im = x.inlineData || x.inline_data; return im ? { type: "image", source: { type: "base64", media_type: im.mimeType || im.mime_type, data: im.data } } : { type: "text", text: x.text || "" }; };
+  async function viaClaude(b, max = 16000) {
+    const part = x => { const im = x.inlineData || x.inline_data; return im ? /pdf/.test(im.mimeType || im.mime_type) ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: im.data } } : { type: "image", source: { type: "base64", media_type: im.mimeType || im.mime_type, data: im.data } } : { type: "text", text: x.text || "" }; };
     const sys = [(b.systemInstruction?.parts || []).map(x => x.text || "").join("\n"), b.generationConfig?.responseMimeType === "application/json" ? "Chỉ trả về đúng một JSON hợp lệ, không giải thích, không bọc trong ```. Dấu \\ của LaTeX trong JSON phải viết đôi." : ""].filter(Boolean).join("\n");
-    const send = () => fetch(CL + "messages", { method: "POST", credentials: "omit", headers: clHead(cKey()), body: JSON.stringify({ model: clModel, max_tokens: 16000, ...(sys ? { system: sys } : {}), messages: (b.contents || []).map(c => ({ role: c.role === "model" ? "assistant" : "user", content: c.parts.map(part) })) }) });
+    const send = () => fetch(CL + "messages", { method: "POST", credentials: "omit", headers: clHead(cKey()), body: JSON.stringify({ model: clModel, max_tokens: max, ...(sys ? { system: sys } : {}), messages: (b.contents || []).map(c => ({ role: c.role === "model" ? "assistant" : "user", content: c.parts.map(part) })) }) });
     let q = await send();
     if (q.status === 404) { const l = await (await fetch(CL + "models", { credentials: "omit", headers: clHead(cKey()) })).json().catch(() => ({})), m = (l.data || []).map(x => x.id).find(x => /sonnet/.test(x)); if (m && m !== clModel) { clModel = m; q = await send(); } }
     const d = await q.json().catch(() => ({})); if (!q.ok) return reply(q.status, { error: { message: "Claude: " + (d.error?.message || q.status) } });
     aiUsed = "Claude"; return reply(200, { candidates: [{ content: { parts: [{ text: (d.content || []).filter(x => x.type === "text").map(x => x.text).join("") }] }, finishReason: d.stop_reason === "max_tokens" ? "MAX_TOKENS" : "STOP" }] });
   }
   async function gfetch(path, o) {
-    const G = gKeys(), body = JSON.parse(o.body), gen = /generateContent/.test(path), text = gen && !(body.generationConfig?.responseModalities || []).some(m => m !== "TEXT"), tag = (gen ? path : path + body.model) + "|", now = Date.now();
-    if (!G.length && !(text && cKey())) return reply(400, { error: { message: cKey() ? "Phần này cần khoá Gemini (Claude không tạo được giọng đọc, ảnh, clip)." : "Chưa có khoá Gemini." } });
-    const ready = G.filter(k => !(rest[tag + k] > now)), list = ready.length || text && cKey() ? ready : G; let last = null, thrown = null;
+    const G = o.engine === "claude" ? [] : gKeys(), ck = o.engine === "gemini" ? "" : cKey(), body = JSON.parse(o.body), gen = /generateContent/.test(path), text = gen && !(body.generationConfig?.responseModalities || []).some(m => m !== "TEXT"), tag = (gen ? path : path + body.model) + "|", now = Date.now();
+    if (!G.length && !(text && ck)) return reply(400, { error: { message: ck ? "Phần này cần khoá Gemini (Claude không tạo được giọng đọc, ảnh, clip)." : o.engine === "claude" ? "Chưa có khoá Claude." : "Chưa có khoá Gemini." } });
+    const ready = G.filter(k => !(rest[tag + k] > now)), list = ready.length || text && ck ? ready : G; let last = null, thrown = null;
     for (const k of list) { let q, d; try { q = await fetch("https://generativelanguage.googleapis.com/v1beta/" + path, { method: "POST", credentials: "omit", headers: { "Content-Type": "application/json", "x-goog-api-key": k }, body: o.body }); d = await q.json().catch(() => ({})); } catch (e) { thrown = e; break; }
       if (q.ok) { aiUsed = "Gemini" + (G.length > 1 ? " khoá " + (G.indexOf(k) + 1) : ""); return reply(200, d); }
       const m = String(d.error?.message || ""), bad = /API key|API_KEY/i.test(m) || q.status === 401 || q.status === 403; last = reply(q.status, d);
       if (q.status === 429 || bad) rest[tag + k] = now + (bad ? 36e5 : Math.min(36e5, 1e3 * (+(/retry in ([\d.]+)s/i.exec(m) || [])[1] || 60)));
       if (q.status !== 429 && !bad && q.status < 500) return last; } // yêu cầu sai hoặc không có model: đổi khoá cũng vô ích
-    if (text && cKey()) { try { const c = await viaClaude(body); if (c.ok || !last) return c; const cd = await c.json(), ld = await last.json(); return reply(c.status, { error: { message: (ld.error?.message || "Gemini lỗi " + last.status) + " · " + cd.error.message } }); } catch (e) { if (!last) throw thrown || e; } }
+    if (text && ck) { try { const c = await viaClaude(body, o.max); if (c.ok || !last) return c; const cd = await c.json(), ld = await last.json(); return reply(c.status, { error: { message: (ld.error?.message || "Gemini lỗi " + last.status) + " · " + cd.error.message } }); } catch (e) { if (!last) throw thrown || e; } }
     if (last) return last; throw thrown || Error("Không gọi được AI.");
   }
   // hỏi thử từng khoá bằng lệnh xem danh sách model (không tốn lượt, không tốn tiền)
@@ -204,6 +204,7 @@
   function page() {
     const files = [...A.S.manifest.files].sort((a, b) => a.path.localeCompare(b.path, "vi"));
     A.view().innerHTML = `<h1 class="pageT">Giáo viên · Soạn và sửa đề <span class="row" style="display:inline-flex;gap:6px;vertical-align:middle"><button class="btn" id="aPw">🔑 Đổi mật khẩu</button><button class="btn" id="aOut">Đăng xuất</button></span></h1>
+      <div class="card" id="aAI"></div>
       <details class="adm-set" ${get(K.gh) ? "" : "open"}><summary>⚙ Cài đặt ${get(K.gh) ? "(đã có token GitHub)" : "— cần token GitHub"}</summary>
         <p class="muted sm">Token được mã hóa bằng mật khẩu ADMIN và lưu lên repo: máy khác chỉ cần đăng nhập ADMIN là có token. Tạo tại GitHub → Settings → Developer settings → Fine-grained tokens, chọn repo <b>${A.esc(A.REPO)}</b>, quyền <b>Contents: Read and write</b>.</p>
         <label>Token GitHub<input id="aGh" type="password" autocomplete="off" value="${A.esc(get(K.gh))}"></label>
@@ -233,7 +234,7 @@
     document.getElementById("aOut").onclick = logout;
     document.getElementById("aOpen").onclick = () => openPath(aFind.value.trim());
     aFind.onkeydown = e => { if (e.key === "Enter") openPath(aFind.value.trim()); };
-    document.getElementById("aNew").onclick = newFile;
+    document.getElementById("aNew").onclick = () => newFile(); soanAI();
     document.getElementById("aVip").addEventListener("toggle", e => { if (e.target.open) vipPanel(); });
     document.getElementById("aAud").addEventListener("toggle", e => { const b = document.getElementById("aAudBody"); if (e.target.open && !b.innerHTML) { b.innerHTML = auditHtml(); auditInit(); } });
     document.getElementById("aGrp").addEventListener("toggle", e => { if (e.target.open) groupsPanel(); });
@@ -375,7 +376,7 @@
     };
   }
 
-  function newFile() {
+  function newFile(after) {
     const S = A.S.manifest.files, subs = [...new Set(S.map(f => f.subject))], grs = [...new Set(S.map(f => f.grade))].sort();
     for (const sub of Object.values(A.S.cur?.subjects || {})) for (const g of Object.keys(sub)) if (!grs.includes(g)) grs.push(g);
     grs.sort();
@@ -411,7 +412,7 @@
     fillLessons();
     for (const id of ["nS", "nG", "nK", "nT", "nD", "nB", "nF"]) document.getElementById(id).addEventListener("input", calc);
     calc();
-    nGo.onclick = () => { const p = calc(); if (p.includes("/?/")) return A.toast("Chọn bài."); if (A.S.manifest.files.some(f => f.path === p)) return openPath(p); startEditor(p, "% " + p.split("/").slice(1, -1).join(" · ") + "\n\n\\begin{ex}%[NB]\n\t\n\t\\choice\n\t{\\True }\n\t{}\n\t{}\n\t{}\n\t\\loigiai{\n\t\t\n\t}\n\\end{ex}\n", null); };
+    nGo.onclick = () => { const p = calc(); if (p.includes("/?/")) return A.toast("Chọn bài."); if (A.S.manifest.files.some(f => f.path === p)) return after ? openPath(p).then(after) : openPath(p); if (after) { startEditor(p, "% " + p.split("/").slice(1, -1).join(" · ") + "\n", null); return after(); } startEditor(p, "% " + p.split("/").slice(1, -1).join(" · ") + "\n\n\\begin{ex}%[NB]\n\t\n\t\\choice\n\t{\\True }\n\t{}\n\t{}\n\t{}\n\t\\loigiai{\n\t\t\n\t}\n\\end{ex}\n", null); };
   }
 
   async function openPath(p) {
@@ -426,33 +427,32 @@
   }
 
   function startEditor(p, text, s) {
-    cur = p; sha = s;
+    cur = p; sha = s; dirty = false;
     history.replaceState(null, "", "#/admin?p=" + encodeURIComponent(p));
     const box = document.getElementById("aEd");
     box.innerHTML = `<div class="adm-bar"><b class="path">${A.esc(p)}</b>${!hasTok() ? ' <span class="tag">chưa có token: chỉ xem</span>' : sha ? "" : ' <span class="tag">tệp mới</span>'}</div>
       <div class="adm-tools row wrap">
         <button class="btn primary" id="eSave">💾 Lưu lên GitHub</button>
         <button class="btn" id="eGem">✨ Chuẩn hóa bằng Gemini</button>
-        <label class="btn primary camBtn">📷 Chụp đề → LaTeX<input id="eCam" type="file" accept="image/*" multiple hidden></label>
+        ${document.getElementById("aAI") ? '<button class="btn primary" id="eAI">🤖 Chụp ảnh / AI soạn thêm</button>' : ""}
         <label class="btn">🖼 Tải ảnh<input id="eImg" type="file" accept="image/*" hidden></label>
         <button class="btn ghost" id="eView">Xem trên web</button>
         <span class="muted sm" id="eStat"></span></div>
       <p class="muted sm">Mẹo: bôi đen một đoạn rồi bấm Gemini để chỉ chuẩn hóa đoạn đó.</p>
       <div class="adm-split"><textarea id="eTxt" spellcheck="false"></textarea><div id="ePrev" class="doc prev"></div></div>`;
     const ta = document.getElementById("eTxt"); ta.value = text;
-    ta.oninput = () => { clearTimeout(timer); timer = setTimeout(preview, 600); eStat.textContent = "Chưa lưu"; };
+    ta.oninput = () => { clearTimeout(timer); timer = setTimeout(preview, 600); dirty = true; eStat.textContent = "Chưa lưu"; };
     ta.onkeydown = e => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); save(); } if (e.key === "Tab") { e.preventDefault(); ta.setRangeText("\t", ta.selectionStart, ta.selectionEnd, "end"); } };
-    eSave.onclick = save; eGem.onclick = geminiFix; eCam.onchange = photoToTex; eImg.onchange = upload;
+    eSave.onclick = save; eGem.onclick = geminiFix; if (document.getElementById("eAI")) eAI.onclick = () => document.getElementById("aAI").scrollIntoView({ behavior: "smooth" }); eImg.onchange = upload;
     eView.onclick = () => { const f = A.S.manifest.files.find(x => x.path === p); if (f) location.hash = "#/f/" + f.id; else A.toast("Lưu xong, tải lại trang để xem."); };
     preview();
   }
 
-  function preview() {
-    const ta = document.getElementById("eTxt"), out = document.getElementById("ePrev"); if (!ta) return;
-    const f = { path: cur, id: "preview" }, ctx = { tikz: [] };
+  function docHtml(text, path) {
+    const f = { path, id: "preview" }, ctx = { tikz: [] };
     let html = "", n = 0, warn = [];
     try {
-      for (const node of LX.parseDoc(ta.value)) {
+      for (const node of LX.parseDoc(text)) {
         if (node.t === "h") html += `<h3 class="dh">${A.rich(node.src, f, ctx)}</h3>`;
         else if (node.t === "text") { const h = A.rich(node.src, f, ctx); if (h.replace(/<[^>]+>|\s/g, "")) html += `<div class="prose">${h}</div>`; }
         else {
@@ -468,8 +468,11 @@
         }
       }
     } catch (e) { html = `<p class="err">Lỗi đọc LaTeX: ${A.esc(e.message)}</p>`; }
-    out.innerHTML = (warn.length ? `<div class="warnBox">⚠ ${warn.slice(0, 8).map(A.esc).join("<br>")}${warn.length > 8 ? "<br>…" : ""}</div>` : "") + `<p class="muted sm">${n} câu</p>` + html;
-    A.typeset(out); A.drawFigures(out, ctx);
+    return { n, ctx, html: (warn.length ? `<div class="warnBox">⚠ ${warn.slice(0, 8).map(A.esc).join("<br>")}${warn.length > 8 ? "<br>…" : ""}</div>` : "") + `<p class="muted sm">${n} câu</p>` + html };
+  }
+  function preview() {
+    const ta = document.getElementById("eTxt"), out = document.getElementById("ePrev"); if (!ta) return;
+    const r = docHtml(ta.value, cur); out.innerHTML = r.html; A.typeset(out); A.drawFigures(out, r.ctx);
   }
 
   async function save() {
@@ -478,10 +481,12 @@
     const msg = prompt("Ghi chú cho lần lưu:", (sha ? "Sửa " : "Thêm ") + cur.split("/").slice(-3).join("/"));
     if (msg == null) return;
     try {
+      const dir = cur.split("/").slice(0, -1).join("/") + "/images/", up = [...pend].filter(([n]) => text.includes("images/" + n)), add = [];
+      for (const [n, b64] of up) { st.textContent = `Đang tải hình ${add.length + 1}/${up.length}…`; await writeFile(dir + n, "", null, "Thêm hình " + n, b64); pend.delete(n); add.push(dir + n); A.S.images.add(dir + n); }
       st.textContent = "Đang lưu…";
-      const r = await writeFile(cur, text, sha, msg); sha = r.content.sha;
+      const r = await writeFile(cur, text, sha, msg); sha = r.content.sha; dirty = document.getElementById("eTxt")?.value !== text;
       st.textContent = "Đang cập nhật danh mục…";
-      await updateManifest(cur, text);
+      await updateManifest(cur, text, add);
       A.S.docs.clear();
       st.textContent = "Đã lưu ✓ (web cập nhật sau khoảng 1 phút)"; A.toast("Đã lưu lên GitHub.");
     } catch (e) { st.textContent = ""; alert(e.message + (/409|sha/i.test(e.message) ? "\nTệp vừa bị sửa ở nơi khác: mở lại tệp rồi sửa tiếp." : "")); }
@@ -502,7 +507,7 @@
     e.target.value = "";
   }
 
-  // ảnh đề (chụp bằng điện thoại) → LaTeX theo mẫu của web, chèn vào chỗ con trỏ
+  // thu nhỏ ảnh trước khi gửi AI
   async function shrink(file, max = 1800) {
     const url = URL.createObjectURL(file);
     try {
@@ -513,46 +518,36 @@
       return c.toDataURL("image/jpeg", 0.86).split(",")[1];
     } finally { URL.revokeObjectURL(url); }
   }
-  async function photoToTex(e) {
-    const files = [...e.target.files]; e.target.value = ""; if (!files.length) return;
-    const key = get(K.gm); if (!key) return A.toast("Cần khóa Gemini: vào ⚙ Cài đặt nhập một lần.");
-    const ta = document.getElementById("eTxt"), st = document.getElementById("eStat"), at = ta.selectionEnd;
-    const [, subj = "", grade = ""] = (cur || "").split("/");
-    const note = (prompt(`Đọc ${files.length} ảnh. Ghi chú thêm cho AI (tuỳ chọn), ví dụ: "nguồn THPT Tân Bình", "chỉ lấy câu 1–10", "đáp án ở trang cuối":`, "") ?? null);
-    if (note === null) return;
-    st.textContent = `📷 Đang nén ${files.length} ảnh…`;
-    try {
-      const imgs = []; for (const f of files) imgs.push(await shrink(f));
-      st.textContent = `🤖 Gemini đang đọc ${files.length} ảnh và soạn LaTeX (có thể 1–2 phút)…`;
-      const model = get(K.model) || "gemini-2.5-flash";
-      const text = `Đây là ${files.length} ảnh chụp đề/bài tập ${subj} ${grade} (theo thứ tự trang). Chép lại TOÀN BỘ các câu thành LaTeX đúng mẫu sau, không bỏ sót câu nào, giữ nguyên số liệu và đáp án của đề.
-- Mỗi câu một khối, trước mỗi câu có dòng chú thích %----------Câu N----------%
-- Trắc nghiệm: \\begin{ex} đề \\choice {..}{..}{..}{..} (đúng một phương án đúng có \\True ở đầu) \\loigiai{..} \\end{ex}
-- Đúng/Sai: \\begin{ex} đề \\choiceTF {..}{..}{..}{..} (ý đúng có \\True ở đầu) \\loigiai{ \\begin{itemchoice} \\itemch Đúng/Sai. lí do … \\end{itemchoice} } \\end{ex}
-- Trả lời ngắn: \\begin{bt} đề \\shortans{đáp số} \\loigiai{..} \\end{bt}
-- Tự luận: \\begin{bt} đề \\loigiai{..} \\end{bt}
-- Giữ tiêu đề phần (PHẦN I, II, …) bằng \\subsection{...}.
-- Nếu đề có sẵn đáp án/lời giải thì dùng đúng như vậy; nếu không có thì TỰ GIẢI cẩn thận, lời giải ngắn gọn từng bước, công thức chính đặt trong \\[ \\].
-- Công thức trong $...$; số thập phân dùng dấu phẩy {,} như $0{,}5$; đơn vị \\mathrm{...}; độ C viết ^\\circ\\mathrm{C}.
-- Hình vẽ đơn giản (đồ thị, mạch điện, hình học) thì vẽ lại bằng \\begin{tikzpicture} … \\end{tikzpicture} đặt trong \\begin{center}…\\end{center}; hình phức tạp/ảnh chụp thì thay bằng dòng % [HÌNH: mô tả ngắn] để thầy chèn ảnh sau. Bảng số liệu dùng tabular.
-- Chữ mờ, không chắc chắn thì đánh dấu % [KIỂM TRA: …] ngay dòng đó.
-${note ? "Ghi chú của thầy: " + note + "\n" : ""}Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
-      const r = await gfetch(`models/${encodeURIComponent(model)}:generateContent`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text }, ...imgs.map(d => ({ inlineData: { mimeType: "image/jpeg", data: d } }))] }],
-          generationConfig: { temperature: 0.1, maxOutputTokens: 65536, ...(/2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: 4096 } } : {}) } })
-      });
-      const d = await r.json().catch(() => ({})); if (!r.ok) throw Error(r.status === 429 ? "Gemini đang quá tải hoặc hết lượt, thử lại sau ít phút." : (d.error?.message || "Lỗi " + r.status));
-      let out = (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim().replace(/^```(?:latex|tex)?\s*/i, "").replace(/```\s*$/, "").trim();
-      if (!out) throw Error("Gemini không đọc được ảnh. Chụp rõ, thẳng, đủ sáng rồi thử lại.");
-      if (d.candidates?.[0]?.finishReason === "MAX_TOKENS") out += "\n% [KIỂM TRA: AI dừng giữa chừng vì quá dài – chụp ít trang hơn cho phần còn lại]";
-      const stamp = new Date().toLocaleString("vi-VN");
-      const ins = (at > 0 && ta.value[at - 1] !== "\n" ? "\n" : "") + `\n% ===== Chép từ ${files.length} ảnh lúc ${stamp}${note ? " · " + note.replace(/\n/g, " ") : ""} =====\n` + out + "\n";
-      ta.focus(); ta.setSelectionRange(at, at); document.execCommand("insertText", false, ins) || ta.setRangeText(ins, at, at, "end");
-      const n = (out.match(/\\begin\{(ex|bt)\}/g) || []).length, chk = (out.match(/\[KIỂM TRA/g) || []).length, fig = (out.match(/\[HÌNH:/g) || []).length;
-      st.textContent = `✅ Đã chèn ${n} câu${chk ? ` · ${chk} chỗ cần kiểm tra` : ""}${fig ? ` · ${fig} hình cần chèn ảnh` : ""}. Xem lại rồi bấm 💾 Lưu.`;
-      preview();
-    } catch (err) { st.textContent = ""; alert("Chụp đề: " + err.message); }
+  /* ---------- Trợ lý soạn đề (assets/soanai.js): AI trả LaTeX, đưa vào khung sửa bên dưới; ADMIN bấm 💾 mới lưu ---------- */
+  const pend = new Map(); let dirty = false; // hình cắt từ ảnh, chỉ tải lên GitHub khi lưu tệp
+  async function askAI(system, msgs, engine) {
+    const model = get(K.model) || "gemini-2.5-flash"; aiUsed = "";
+    const r = await gfetch(`models/${encodeURIComponent(model)}:generateContent`, { engine, max: 32000, method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: msgs, generationConfig: { temperature: 0.1, maxOutputTokens: 65536, ...(/2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: 4096 } } : {}) } }) });
+    const d = await r.json().catch(() => ({})); if (!r.ok) throw Error(r.status === 429 ? "AI đang quá tải hoặc hết lượt. Thử lại sau ít phút, hoặc chọn AI khác." : (d.error?.message || "Lỗi " + r.status));
+    const c = d.candidates?.[0]; return { text: (c?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim(), cut: c?.finishReason === "MAX_TOKENS", by: aiUsed };
+  }
+  const aiHost = {
+    keys: () => ({ g: gKeys().length, c: cKey() ? 1 : 0 }), shrink, ask: askAI, docHtml, current: () => document.getElementById("eTxt") ? cur : "",
+    selection() { const ta = document.getElementById("eTxt"); if (!ta) return null; const a = ta.selectionStart, b = ta.selectionEnd; return { name: (cur || "").split("/").slice(-2).join("/") + (b > a ? " (đoạn chọn)" : ""), text: b > a ? ta.value.slice(a, b) : ta.value }; },
+    async insert(path, code, imgs, pos) {
+      if (path !== cur || !document.getElementById("eTxt")) { if (dirty && document.getElementById("eTxt") && !confirm("Tài liệu đang mở chưa lưu. Bỏ phần chưa lưu để mở tài liệu khác?")) return; await openPath(path); pos = "end"; if (!document.getElementById("eTxt")) throw Error("Không mở được tài liệu."); }
+      aiPut(code, imgs, pos);
+    },
+    create(code, imgs) { if (dirty && document.getElementById("eTxt") && !confirm("Tài liệu đang mở chưa lưu. Bỏ phần chưa lưu để tạo tệp mới?")) return; dirty = false; newFile(() => aiPut(code, imgs, "end")); document.getElementById("aEd").scrollIntoView({ behavior: "smooth" }); }
+  };
+  function aiPut(code, imgs, pos) {
+    const ta = document.getElementById("eTxt"), n = ta.value.length; let a = pos === "end" ? n : ta.selectionStart, b = pos === "end" ? n : ta.selectionEnd; if (pos === "cur") a = b;
+    if (pos === "sel" && a === b) { A.toast("Chưa bôi đen đoạn nào trong khung sửa."); return; }
+    const end = ta.value.lastIndexOf("\\end{document}"); if (pos === "end" && end >= 0) a = b = end;
+    for (const x of imgs) pend.set(x.name, x.b64);
+    const txt = (a > 0 && ta.value[a - 1] !== "\n" ? "\n" : "") + (pos === "sel" ? "" : "\n") + code.trim() + "\n";
+    ta.focus(); ta.setSelectionRange(a, b); document.execCommand("insertText", false, txt) || ta.setRangeText(txt, a, b, "end"); dirty = true; preview();
+    document.getElementById("eStat").textContent = "✅ Đã đưa vào, chưa lưu. Xem lại rồi bấm 💾 Lưu lên GitHub."; document.querySelector("#aEd .adm-tools").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  async function soanAI() {
+    const box = document.getElementById("aAI"); if (!box) return;
+    try { if (!window.LHMSoanAI) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/soanai.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được trợ lý soạn đề.")); document.head.append(s); }); window.LHMSoanAI.mount(box, A, aiHost); } catch (e) { box.textContent = e.message; }
   }
 
   const PROMPT = `Bạn là trợ lí chuẩn hóa đề Vật lí/Toán viết bằng LaTeX (gói ex_test). Chuẩn hóa đoạn LaTeX dưới đây, KHÔNG đổi nội dung kiến thức, số liệu, đáp án.
