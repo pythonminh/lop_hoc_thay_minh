@@ -324,23 +324,25 @@
   /* ---------- ADMIN: nhóm và trưởng nhóm ---------- */
   let grpRows = [];
   async function groupsPanel() {
-    const box = document.getElementById("aGrpBody"); if (!box) return;
+    const box = document.getElementById("aGrpBody"); if (!box) return; keepOldKey();
     if (!vkey()) return box.innerHTML = '<p class="muted sm">Hãy kết nối máy chủ VIP ở mục « Quản lí VIP » trước.</p>';
     box.innerHTML = `<div class="card"><b>➕ Tạo nhóm mới</b><div class="row wrap"><label class="grow">Tên nhóm (vd: Lớp 12A1 thầy Nam)<input id="gName" maxlength="60"></label><button class="btn primary" id="gAdd">Tạo nhóm và khóa trưởng nhóm</button></div></div>
       <div id="gOut" class="card vOut" hidden></div><div id="gList"></div>
       <div class="card"><b>📥 Nhập học viên từ máy chủ VIP cũ</b><p class="muted sm">Chép hồ sơ (tên, SĐT, hạn) sang máy chủ mới. PIN cũ không đọc được nên mỗi người được cấp PIN mới, phải gửi lại cho học viên.</p>
-        <div class="row wrap"><label class="grow">Địa chỉ máy chủ cũ<input id="oUrl" value="https://lop-hocthayminh-vip.lienminh102.workers.dev"></label><label class="grow">Khóa ADMIN máy chủ cũ<input id="oKey" type="password" autocomplete="off"></label><button class="btn" id="oGo">Nhập</button></div><div id="oOut" class="sm"></div></div>`;
+        <div class="row wrap"><label class="grow">Địa chỉ máy chủ cũ<input id="oUrl" value="https://lop-hocthayminh-vip.lienminh102.workers.dev"></label><label class="grow">Khóa ADMIN máy chủ cũ<input id="oKey" type="password" autocomplete="off" placeholder="${get(OLDK) ? "Để trống: dùng khóa cũ còn lưu trên máy này" : ""}"></label><button class="btn" id="oGo">Nhập</button></div><div id="oOut" class="sm"></div></div>`;
     document.getElementById("oGo").onclick = async () => {
       const out = document.getElementById("oOut"), base = oUrl.value.trim().replace(/\/+$/, "");
       if (base === VIP_API) return alert("Địa chỉ cũ trùng máy chủ mới.");
       out.textContent = "Đang đọc máy chủ cũ…";
       try {
-        const r = await fetch(base + "/api/admin/list", { cache: "no-store", credentials: "omit", headers: { Authorization: "Bearer " + oKey.value.trim() } }), x = await r.json();
+        const r = await fetch(base + "/api/admin/list", { cache: "no-store", credentials: "omit", headers: { Authorization: "Bearer " + (oKey.value.trim() || (base === OLD_API ? get(OLDK) : "")) } }), x = await r.json();
         if (!r.ok) throw Error(x.error || "Máy chủ cũ từ chối (" + r.status + ")");
         const rows = (x.codes || []).map(c => ({ name: c.name, phone: c.phone, expires: c.expires, revoked: !!c.revoked }));
-        const res = await vapi("/api/admin/import", { rows });
+        const res = { created: [], skipped: [] }; let err = "";
+        // gửi từng 3 người: gói Cloudflare miễn phí giới hạn việc trong mỗi lần gọi; lỗi giữa chừng vẫn giữ PIN đã cấp
+        if (!rows.length) throw Error("Máy chủ cũ không có học viên nào."); for (let i = 0; i < rows.length; i += 3) { out.textContent = `Đang nhập ${Math.min(i + 3, rows.length)}/${rows.length}…`; try { const t = await vapi("/api/admin/import", { rows: rows.slice(i, i + 3) }); res.created.push(...t.created); res.skipped.push(...t.skipped); } catch (e) { err = e.message; break; } }
         const text = res.created.map(c => `${c.name}\t${c.phone}\t${c.pin}`).join("\n");
-        out.innerHTML = `Đã nhập <b>${res.created.length}</b> học viên, bỏ qua ${res.skipped.length}. <button class="btn sm" id="oCopy">📋 Sao chép danh sách PIN</button><pre class="sm">${A.esc(text.slice(0, 3000))}</pre>`;
+        out.innerHTML = `${err ? `<p class="err">Dừng giữa chừng: ${A.esc(err)}. Sao chép PIN bên dưới trước, rồi bấm Nhập lại để làm tiếp.</p>` : ""}Đã nhập <b>${res.created.length}</b> học viên, bỏ qua ${res.skipped.length}. <button class="btn sm" id="oCopy">📋 Sao chép danh sách PIN</button><pre class="sm">${A.esc(text.slice(0, 3000))}</pre>`;
         document.getElementById("oCopy").onclick = async () => { try { await navigator.clipboard.writeText(text); A.toast("Đã sao chép (tên, SĐT, PIN)."); } catch { prompt("Sao chép:", text); } };
       } catch (e) { out.textContent = e.message; }
     };
@@ -595,6 +597,9 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
   }
   const vDate = ms => new Date(ms).toLocaleDateString("vi-VN");
   let vipRows = [], vipHist = null;
+  // vừa đổi sang máy chủ VIP mới: khóa đang lưu trên máy là khóa máy chủ cũ, giữ lại để nhập học viên
+  const OLD_API = "https://lop-hocthayminh-vip.lienminh102.workers.dev", OLDK = "lhm-admin-vip-old";
+  function keepOldKey() { if (VIP_API !== OLD_API && !leader() && get(K.vk) && !get(OLDK) && get(OLDK + "-x") !== "1") { set(OLDK, get(K.vk)); set(OLDK + "-x", "1"); } }
   // "Mozilla/5.0 (Windows NT 10.0…) Chrome/131…" -> "Chrome · Windows"
   function devName(ua) {
     if (!ua) return "";
@@ -608,7 +613,7 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     return vipHist;
   }
   function vipSecretForm(box, msg = "") {
-    box.innerHTML = `<p class="muted sm">Nhập <b>khóa ADMIN của máy chủ VIP</b> (biến <code>ADMIN_SECRET</code> trong Cloudflare › Workers › lop-hocthayminh-vip › Settings › Variables). Chỉ nhập một lần: khóa được mã hóa bằng mật khẩu ADMIN, máy khác đăng nhập ADMIN tự có.</p>
+    box.innerHTML = `<p class="muted sm">Nhập <b>khóa ADMIN của máy chủ VIP</b> (biến <code>ADMIN_SECRET</code> trong Cloudflare › Workers › ${A.esc(VIP_API.replace(/^https:\/\/|\..*$/g, ""))} › Settings › Variables). Chỉ nhập một lần: khóa được mã hóa bằng mật khẩu ADMIN, máy khác đăng nhập ADMIN tự có.</p>
       <label>Khóa ADMIN máy chủ VIP<input id="vKey" type="password" autocomplete="off"></label>
       <div class="row"><button class="btn primary" id="vKeyOk">Kết nối</button><span class="err sm">${A.esc(msg)}</span></div>`;
     document.getElementById("vKeyOk").onclick = async () => {
@@ -632,6 +637,7 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
   }
   async function vipPanel() {
     const box = document.getElementById("aVipBody"); if (!box) return;
+    keepOldKey();
     if (!vkey()) return vipSecretForm(box);
     box.innerHTML = `<div class="card vNew"><b>➕ Thêm học viên VIP và cấp PIN</b>
         <div class="row wrap"><label class="grow">Họ tên<input id="vName" maxlength="100"></label><label>Số điện thoại<input id="vPhone" type="tel" placeholder="09xxxxxxxx"></label>
