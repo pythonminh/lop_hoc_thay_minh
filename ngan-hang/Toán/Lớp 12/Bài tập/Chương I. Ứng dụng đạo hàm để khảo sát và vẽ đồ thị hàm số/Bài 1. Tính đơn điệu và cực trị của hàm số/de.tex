@@ -55,8 +55,25 @@ $\immini$
 Cho hàm số $y=4x^3+8x^2-3x+3$. Giá trị cực đại của hàm số bằng bao nhiêu?
 \shortans{12}
 \loigiai{
-Tập xác định $\mathbb{R}.\y'=12x^2+16x-3.\y'=0 \Leftrightarrow x=- \dfrac{3}{2} \text{ hoặc } x=\dfrac{1}{6}.\
-  Hàm số đạt cực đại tạix=- \dfrac{3}{2}, y_{\text{CĐ}}=12$.
+Tập xác định: $\mathscr{D} = \mathbb{R}$.
+\begin{itemize}
+    \item Tính đạo hàm: $y' = 12x^2 + 16x - 3$.
+    \item Cho $y' = 0 \Leftrightarrow 12x^2 + 16x - 3 = 0 \Leftrightarrow \left[\begin{aligned} x &= -\dfrac{3}{2} \\ x &= \dfrac{1}{6} \end{aligned}\right.$.
+    \item Bảng biến thiên:
+    \begin{center}
+    \begin{tikzpicture}
+    \tkzTabInit[lgt=1.2,espcl=3]
+    {$x$ /0.6, $y'$ /0.6, $y$ /2}
+    {$-\infty$, $-\dfrac{3}{2}$, $\dfrac{1}{6}$, $+\infty$}
+    {,+,0,-,0,+,}
+    {-%
+    /+$12$,-%
+    -/-\dfrac{403}{108}$,-%
+    +/$+\infty$}%
+    \end{tikzpicture}
+    \end{center}
+    Dựa vào bảng biến thiên, hàm số đạt cực đại tại $x = -\dfrac{3}{2}$ và giá trị cực đại của hàm số là $y_{\text{CĐ}} = 12$.
+\end{itemize}
 }
 \end{ex}
 
