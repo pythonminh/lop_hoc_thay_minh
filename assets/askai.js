@@ -410,5 +410,5 @@
     if (direct && o.auto) send(o.mine ? "Đọc bài làm của em và phân tích giúp em: đáp án đúng là gì, vì sao, em đúng/sai ở đâu." : "Phân tích giúp em đáp án đúng của câu này và vì sao.");
     setTimeout(() => ta.focus(), 50);
   }
-  window.LHMAsk = { open };
+  window.LHMAsk = { open, ask };
 })();

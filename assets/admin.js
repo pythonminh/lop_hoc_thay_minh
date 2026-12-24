@@ -262,7 +262,7 @@
   }
 
   /* ---------- RÀ SOÁT câu hỏi + báo cáo lỗi cho ADMIN ---------- */
-  const KIND = { noans: "Thiếu đáp án", multi: "Nhiều hơn 1 đáp án đúng", opts: "Sai số phương án", nosol: "Thiếu lời giải", nostem: "Thiếu đề", custom: "Lỗi khác" };
+  const KIND = { noans: "Thiếu đáp án", multi: "Nhiều hơn 1 đáp án đúng", opts: "Sai số phương án", nosol: "Thiếu lời giải", nostem: "Thiếu đề", dexuat: "Đề xuất AI viết lại", custom: "Lỗi khác" };
   function auditQ(q) {
     const out = [], ok = (q.options || []).filter(o => o.ok).length, n = (q.options || []).length;
     if (!String(q.stem || "").trim()) out.push("nostem");
@@ -747,16 +747,27 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     loigiai: "Viết lại (hoặc viết mới nếu chưa có) phần \\loigiai{..} đầy đủ, chính xác cho câu dưới đây. Giữ nguyên đề, phương án, đáp án; nếu đáp án đang đánh dấu sai thì sửa cho đúng.",
     tuongtu: "Soạn MỘT câu MỚI tương tự câu dưới đây: cùng loại câu, cùng dạng bài, cùng mức độ, nhưng khác bối cảnh và số liệu. Có đầy đủ đáp án và lời giải. Nếu câu gốc có hình mà câu mới không dùng được hình đó thì bỏ hình và mô tả bằng lời.",
     taode: "Câu dưới đây THIẾU ĐỀ BÀI (hoặc đề bị cụt). Dựa vào lời giải và đáp án, viết ĐỀ BÀI đầy đủ, tự nhiên như đề kiểm tra: nêu đủ bối cảnh, dữ kiện, số liệu và đơn vị đúng như lời giải đã dùng; KHÔNG để lộ kết quả cần tìm trong đề. Với \\choice: có đủ 4 phương án, phương án đúng (\\True) khớp lời giải, 3 phương án nhiễu hợp lí. Với \\choiceTF: 4 mệnh đề a, b, c, d khớp đúng/sai trong lời giải. Với câu trả lời ngắn: \\shortans{..} khớp đáp số, đề nêu rõ đơn vị và cách làm tròn. GIỮ NGUYÊN lời giải và đáp án đang có (chỉ sửa nếu lời giải mâu thuẫn với đề mới).",
+    vietlai: "Viết lại TOÀN BỘ câu dưới đây cho rõ ràng, mạch lạc, đúng văn phong đề kiểm tra THPT Việt Nam (sửa lỗi chính tả, diễn đạt lủng củng, thiếu đơn vị hoặc kí hiệu); lời giải viết lại đầy đủ từng bước. BẮT BUỘC giữ nguyên: loại câu, số phương án và thứ tự phương án, phương án nào có \\True, giá trị \\shortans, số liệu, hình vẽ và các dòng chú thích %. Không thêm, không bớt câu.",
+    vietde: "Chỉ viết lại ĐỀ BÀI (phần đứng trước \\choice / \\choiceTF / \\shortans / \\loigiai) cho rõ ràng, mạch lạc, đúng văn phong đề kiểm tra THPT Việt Nam, giữ nguyên ý, số liệu và hình. Giữ NGUYÊN VĂN mọi thứ từ \\choice / \\choiceTF / \\shortans / \\loigiai trở đi (phương án, \\True, đáp số, lời giải).",
+    vietloigiai: "Chỉ viết lại phần \\loigiai{..} cho rõ ràng, đầy đủ, từng bước (công thức chữ rồi thay số, kết quả có đơn vị). Giữ NGUYÊN VĂN đề bài, các phương án, \\True và \\shortans; KHÔNG tự đổi đáp án. Nếu thấy đáp án đang đánh dấu là sai thì vẫn giữ đáp án đó và ghi ngay dòng đầu của lời giải: % CẦN KIỂM TRA ĐÁP ÁN",
     doiso: "Giữ nguyên bối cảnh và cấu trúc câu dưới đây, chỉ thay đổi số liệu (số đẹp, hợp lí thực tế), rồi tính lại toàn bộ: các phương án/mệnh đề, đáp án và lời giải phải khớp số mới. Phương án nhiễu phải hợp lí (sai lầm thường gặp)."
   };
   async function aiQuestion(mode, src) {
-    const key = get(K.gm); if (!key) throw Error("Chưa có khóa Gemini. Vào trang Giáo viên › ⚙ Cài đặt để nhập (lưu một lần, máy khác tự có).");
-    const r = await gfetch(`models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: AI_BASE + "\n\nYÊU CẦU: " + AI_TASK[mode] + "\n\nCÂU GỐC:\n" + src }] }], generationConfig: { temperature: mode === "tuongtu" || mode === "doiso" ? 0.7 : 0.1 } })
-    });
-    const d = await r.json(); if (!r.ok) throw Error(d.error?.message || r.status);
-    let out = (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+    const key = get(K.gm); let out;
+    if (!key) { // trưởng nhóm / máy chưa có khóa: dùng máy chủ AI chung (lhm-ai)
+      if (!window.LHMAsk?.ask) throw Error("Chưa có khóa Gemini. Vào trang Giáo viên › ⚙ Cài đặt để nhập (lưu một lần, máy khác tự có).");
+      const sys = AI_BASE + "\n\nYÊU CẦU: " + AI_TASK[mode] + "\n\nCÂU GỐC:\n" + src;
+      if (sys.length > 13500) throw Error("Câu quá dài để gửi qua máy chủ AI chung.");
+      out = await window.LHMAsk.ask(sys, [{ role: "user", text: "Hãy thực hiện yêu cầu với CÂU GỐC ở trên. Chỉ trả về câu LaTeX." }], false);
+      if (out == null) throw Error("Máy chủ AI chung (lhm-ai) chưa hoạt động. Nhờ ADMIN bật hoặc nhập khóa Gemini.");
+    } else {
+      const r = await gfetch(`models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: AI_BASE + "\n\nYÊU CẦU: " + AI_TASK[mode] + "\n\nCÂU GỐC:\n" + src }] }], generationConfig: { temperature: mode === "tuongtu" || mode === "doiso" ? 0.7 : 0.1 } })
+      });
+      const d = await r.json(); if (!r.ok) throw Error(d.error?.message || r.status);
+      out = (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+    }
     out = out.replace(/^```(?:latex|tex)?\s*/i, "").replace(/```\s*$/, "").trim();
     const m = /\\begin\{(ex|bt)\}[\s\S]*\\end\{\1\}/.exec(out);
     if (!m) throw Error("Gemini không trả về câu hỏi hợp lệ. Thử lại.");
@@ -1048,5 +1059,5 @@ Quy tắc:
     }
     throw last;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiRaw, saveMany, aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiRaw, saveMany, reportAdd: b => vapi("/api/admin/report-add", b), aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
 })();

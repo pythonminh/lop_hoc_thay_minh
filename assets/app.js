@@ -264,7 +264,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=39"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=40"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1180,7 +1180,7 @@
     const tools = doc.qs.length ? `<div class="tools">
         <div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div>
         <div class="pbar"><span id="pbarFill"></span></div>
-        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
+        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button>' : ""}${isAdmin() || isLeaderUser() ? '<button class="btn" id="rwBtn" title="Cho AI viết lại câu trong đề này (xem trước, không xóa câu)">✨ AI viết lại</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const DB = /\\dangbt\s*\{([^{}]*)\}/g;
     const DENV = /\\begin\{dang\}[ \t]*\n?[ \t]*(?:\{([^{}]*)\}|([^\n\\$%{}]{2,90}?)[ \t]*\n)/g;
@@ -1235,7 +1235,7 @@
       fDang = fDang === d.dataset.d ? "" : d.dataset.d; applyFilter();
       const h = $("#dang-" + d.dataset.d); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); }
+    if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); const rwb = $("#rwBtn"); if (rwb) rwb.onclick = () => rewriteDialog(f, doc); }
     if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
     if ($("#vipHint")) $("#vipHint").onclick = openVip;
   }
@@ -1363,7 +1363,7 @@
       try {
         let hasKey = false; try { hasKey = !!localStorage.getItem("lhm-admin-gemini-key"); } catch {}
         if (isAdmin() || hasKey) await loadAdminJs().catch(() => {}); // máy của Thầy có khóa Gemini: dùng luôn, kể cả khi đang xem như học sinh
-        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=11"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
+        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=12"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
         const rev = card.closest(".revWrap");
         const mine = (rev?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim();
         const sol = card.querySelector(".solution");
@@ -1382,7 +1382,7 @@
     showSolution(card, q, f);
     const ed = card.querySelector(".qedit"); if (ed) ed.onclick = () => editCard(card, q, doc, f);
     const vb = card.querySelector(".qvid"); if (vb) vb.onclick = ev => openVideo(card, q, doc, f, ev);
-    addAskBtn(card, q, f);
+    addAskBtn(card, q, f); addRewriteBtn(card, q, doc, f);
     if (isNoStem(q) && ed && !card.querySelector(".noStemBtn")) {
       const nb = document.createElement("button"); nb.type = "button"; nb.className = "btn sm primary noStemBtn"; nb.textContent = "📄 Thiếu đề – tạo đề bằng AI";
       nb.onclick = async () => { await editCard(card, q, doc, f); card.querySelector('.qeditor [data-ai="taode"]')?.click(); };
@@ -1619,7 +1619,7 @@
     for (const card of root.querySelectorAll(".q")) {
       const q = doc.qs[+card.dataset.no - 1]; if (!q) continue;
       if (isAdmin()) { adminCard(card, q, doc, f); continue; }
-      addAskBtn(card, q, f);
+      addAskBtn(card, q, f); if (isLeaderUser()) addRewriteBtn(card, q, doc, f);
       const res = card.querySelector(".res"), chk = card.querySelector(".check");
       const say = (ok, txt) => { res.className = "res " + (ok ? "ok" : "bad"); res.textContent = txt; };
       const lock = () => { card.classList.add("checked"); card.querySelectorAll(".opt,.tfb button,.short input").forEach(x => x.disabled = true); if (chk) { chk.disabled = true; chk.textContent = "Đã kiểm tra"; } const sb = card.querySelector(".sol"); if (sb) { sb.disabled = false; sb.removeAttribute("title"); } };
@@ -2275,6 +2275,143 @@ ${items}`;
         S.docs?.delete?.(f.id); setTimeout(() => { d.close(); location.reload(); }, 900);
       } catch (e) { st.textContent = "⚠️ " + e.message; b.disabled = false; }
     };
+  }
+  /* ---------- AI viết lại câu (ADMIN: cả đề / từng câu; trưởng nhóm: chỉ đề bài hoặc lời giải) ----------
+     KHÔNG BAO GIỜ XÓA CÂU: mỗi câu chỉ được thay bằng đúng MỘT câu mới hợp lệ (cùng loại, cùng số phương án, cùng đáp án, giữ hình);
+     không hợp lệ thì giữ nguyên câu cũ; trước khi lưu kiểm tra lại tổng số câu của tệp không đổi. */
+  const isLeaderUser = () => !adminSession() && !!leaderGroup();
+  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=12"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
+  const rwNorm = s => String(s || "").replace(/\\True\s*/g, "").replace(/\s+/g, " ").trim();
+  const rwFigs = s => (s.match(/\\includegraphics|\\begin\{tikzpicture\}/g) || []).length;
+  const rwOne = src => { const qs = LX.parseDoc(fixTikz(src)).filter(n => n.t === "q").map(n => n.q); return qs.length === 1 ? qs[0] : null; };
+  function rwBraceEnd(s, i) { let d = 0; for (let k = i; k < s.length; k++) { const c = s[k]; if (c === "\\") { k++; continue; } if (c === "{") d++; else if (c === "}") { d--; if (!d) return k + 1; } } return -1; }
+  function rwParts(src) {
+    const m = /\\begin\{(ex|bt)\}/.exec(src); if (!m) return null;
+    const s0 = m.index + m[0].length, t = /\\(?:choiceTFt?|choice|shortans|loigiai)\b/.exec(src.slice(s0)), e = src.lastIndexOf("\\end{" + m[1] + "}"); if (e < 0) return null;
+    return { stem: src.slice(s0, t ? s0 + t.index : e), cut: t ? s0 + t.index : e, s0, end: e };
+  }
+  function rwSol(src) { const m = /\\loigiai\s*\{/.exec(src); if (!m) return null; const end = rwBraceEnd(src, m.index + m[0].length - 1); return end < 0 ? null : [m.index, end]; }
+  // ghép kết quả AI vào câu cũ: chế độ "chỉ đề" / "chỉ lời giải" chỉ thay đúng phần đó, mọi thứ khác giữ nguyên văn
+  function rwBuild(old, ai, mode) {
+    const lead = /^(?:[ \t]*%[^\n]*\n)*/.exec(old)[0];
+    if (mode === "full") return lead && !ai.startsWith(lead) ? lead + ai.replace(/^(?:[ \t]*%[^\n]*\n)*/, "") : ai;
+    const po = rwParts(old), pa = rwParts(ai); if (!po || !pa) return null;
+    if (mode === "stem") { const st = pa.stem.trim(); return st ? old.slice(0, po.s0) + "\n" + st + "\n" + old.slice(po.cut) : null; }
+    const ra = rwSol(ai); if (!ra) return null; const blk = ai.slice(ra[0], ra[1]), ro = rwSol(old);
+    return ro ? old.slice(0, ro[0]) + blk + old.slice(ro[1]) : old.slice(0, po.end) + blk + "\n" + old.slice(po.end);
+  }
+  function rwCheck(old, nw, mode) {
+    const a = rwOne(old), b = rwOne(nw);
+    if (!a || !b) return "AI không trả về đúng một câu";
+    if (a.type !== b.type) return "AI đổi loại câu";
+    if ((a.options || []).length !== (b.options || []).length) return "AI đổi số phương án";
+    if (rwFigs(old) !== rwFigs(nw)) return "AI làm mất hoặc thêm hình";
+    const key = q => q.type === "TN" ? String((q.options || []).findIndex(o => o.ok)) : q.type === "DS" ? (q.options || []).map(o => o.ok ? 1 : 0).join("") : rwNorm(q.answer);
+    if (key(a) !== key(b)) return "AI đổi đáp án";
+    const opts = q => (q.options || []).map(o => rwNorm(o.text)).join("¦");
+    if (mode === "sol" && (rwNorm(a.stem) !== rwNorm(b.stem) || opts(a) !== opts(b))) return "AI sửa cả đề/phương án";
+    if (mode === "stem" && (rwNorm(a.solution) !== rwNorm(b.solution) || opts(a) !== opts(b))) return "AI sửa cả lời giải/phương án";
+    if (rwNorm(b.stem).length < 8) return "Đề bài quá ngắn";
+    if (rwNorm(a.solution) && !rwNorm(b.solution)) return "AI làm mất lời giải";
+    return "";
+  }
+  function addRewriteBtn(card, q, doc, f) {
+    if (card.querySelector(".rwOne")) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn sm rwOne"; b.textContent = "✨ AI viết lại"; b.title = "Cho AI viết lại câu này (xem trước rồi mới lưu)";
+    b.onclick = () => rewriteDialog(f, doc, String(q.no)); (card.querySelector(".qh") || card).append(b);
+  }
+  function rewriteDialog(f, doc, preNo) {
+    const adm = isAdmin(), mine = adm || f.group === leaderGroup(), qs = doc.qs.filter(q => q.span), byNo = new Map(qs.map(q => [String(q.no), q]));
+    const plain = t => String(t || "").replace(/\$[^$]*\$/g, "[CT]").replace(/\\[a-zA-Z]+\*?/g, " ").replace(/[{}%]/g, " ").replace(/\s+/g, " ").trim();
+    const MODES = [...(adm ? [["full", "Viết lại cả câu (đề + lời giải)"]] : []), ["stem", "Chỉ viết lại đề bài"], ["sol", "Chỉ viết lại lời giải"]], TASK = { full: "vietlai", stem: "vietde", sol: "vietloigiai" };
+    const baseCount = LX.parseDoc(doc.text).filter(n => n.t === "q").length, results = new Map();
+    const d = document.createElement("dialog"); d.className = "examDlg lvDlg";
+    d.innerHTML = `<form method="dialog"><h3>✨ AI viết lại – ${esc(f.title || "")}</h3>
+      <p class="muted sm">${adm ? "Tick câu cần viết lại (tick hết = cả đề) rồi bấm <b>Chạy AI</b>. " : "Trưởng nhóm: AI chỉ viết lại <b>đề bài</b> hoặc <b>lời giải</b>, không đổi đáp án. "}AI <b>không xóa câu</b>: mỗi câu chỉ được thay bằng đúng một câu mới hợp lệ (cùng loại, cùng số phương án, cùng đáp án, giữ hình), sai thì giữ nguyên câu cũ. Bấm 👁 để xem bản mới trước khi lưu.${mine ? "" : " <b>Tệp này không thuộc nhóm của bạn</b> nên chỉ tạo được bản đề xuất để gửi ADMIN."}</p>
+      <div class="row wrap"><label>Cách viết lại <select id="rwMode">${MODES.map(m => `<option value="${m[0]}">${m[1]}</option>`).join("")}</select></label>
+        <button type="button" class="btn sm" id="rwAll">Chọn tất cả</button><button type="button" class="btn sm" id="rwNone">Bỏ chọn</button></div>
+      <p class="sm" id="rwSt"></p>
+      <div class="lvWrap"><table class="pickT lvT"><tr><th>Câu</th><th>Loại</th><th>Nội dung</th><th>Chọn</th><th>Kết quả</th></tr>
+      ${qs.map(q => `<tr data-no="${q.no}"><td>${q.no}</td><td>${TYPE_NAME[q.type] || q.type}</td><td class="lvTx" title="${esc(plain(q.stem).slice(0, 300))}">${esc(plain(q.stem).slice(0, 90))}</td>
+        <td><input type="checkbox" data-no="${q.no}"${preNo ? (String(q.no) === preNo ? " checked" : "") : " checked"}></td><td class="rwRes muted">—</td></tr>
+        <tr class="rwDet" data-det="${q.no}" hidden><td colspan="5"><div class="rwPrev"></div></td></tr>`).join("")}</table></div>
+      <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn" id="rwStop" hidden>⏹ Dừng</button><button type="button" class="btn" id="rwRun">✨ Chạy AI</button>
+        ${mine ? '<button type="button" class="btn primary" id="rwSave" disabled>💾 Lưu</button>' : '<button type="button" class="btn" id="rwCopy" disabled>📋 Sao chép</button><button type="button" class="btn primary" id="rwSend" disabled>📨 Báo ADMIN</button>'}</div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+    const $d = s => d.querySelector(s), st = $d("#rwSt"), boxes = () => [...d.querySelectorAll("input[data-no]")];
+    const cell = no => d.querySelector(`tr[data-no="${no}"] .rwRes`);
+    const ready = () => boxes().filter(x => x.checked && results.get(x.dataset.no)?.nw);
+    const paint = () => {
+      const n = boxes().filter(x => x.checked).length, r = ready().length;
+      $d("#rwRun").textContent = `✨ Chạy AI (${n} câu)`; $d("#rwRun").disabled = !n;
+      const sv = $d("#rwSave"); if (sv) { sv.textContent = r ? `💾 Lưu ${r} câu` : "💾 Lưu"; sv.disabled = !r; }
+      for (const id of ["#rwCopy", "#rwSend"]) { const b = $d(id); if (b) b.disabled = !r; }
+    };
+    d.addEventListener("change", e => { if (e.target.matches("input[data-no]")) paint(); });
+    $d("#rwAll").onclick = () => { boxes().forEach(x => x.checked = true); paint(); };
+    $d("#rwNone").onclick = () => { boxes().forEach(x => x.checked = false); paint(); };
+    d.addEventListener("click", async e => {
+      const b = e.target.closest("[data-v]"); if (!b) return; e.preventDefault();
+      const no = b.dataset.v, det = d.querySelector(`tr[data-det="${no}"]`), r = results.get(no); if (!r) return;
+      det.hidden = !det.hidden; if (det.hidden || det.dataset.done) return; det.dataset.done = 1;
+      const pq = { ...rwOne(r.nw), no: byNo.get(no).no }, ctx = { tikz: [] }, box = det.querySelector(".rwPrev");
+      box.innerHTML = `<p class="muted sm">Bản mới:</p>` + questionHTML(pq, f, ctx, "review");
+      const c = box.querySelector(".q"); c.querySelectorAll("button:not(.draftBtn):not(.recQ):not(.askAI)").forEach(x => x.disabled = true);
+      showSolution(c, pq, f); typeset(box); drawFigures(box, ctx);
+    });
+    paint();
+    let stop = false;
+    $d("#rwStop").onclick = () => { stop = true; };
+    $d("#rwRun").onclick = async () => {
+      const nos = boxes().filter(x => x.checked).map(x => x.dataset.no), mode = $d("#rwMode").value; if (!nos.length) return;
+      try { await loadAdminJs(); await loadAskJs(); } catch (e) { st.textContent = "⚠️ " + e.message; return; }
+      if (adm && !window.LHMAdmin.hasAI()) {
+        const k = (prompt("Chưa có khóa Gemini API. Dán khóa vào đây (một lần):") || "").trim(); if (!k) return;
+        try { await window.LHMAdmin.setGeminiKey(k); } catch {}
+      }
+      stop = false; $d("#rwRun").disabled = true; $d("#rwStop").hidden = false; boxes().forEach(x => x.disabled = true); $d("#rwMode").disabled = true;
+      let i = 0, ok = 0, keep = 0, quota = "", done = 0;
+      const one = async no => {
+        const q = byNo.get(no), old = doc.text.slice(q.span[0], q.span[1]); let why = "";
+        cell(no).className = "rwRes muted"; cell(no).textContent = "⏳ AI đang viết…";
+        for (let t = 0; t < 2 && !stop && !quota; t++) {
+          try {
+            const ai = await window.LHMAdmin.aiQuestion(TASK[mode], old), nw = rwBuild(old, ai, mode);
+            why = !nw ? "AI trả về sai định dạng" : rwNorm(nw) === rwNorm(old) && nw.replace(/\s+/g, "") === old.replace(/\s+/g, "") ? "AI không đổi gì" : rwCheck(old, nw, mode);
+            if (!why) { results.set(no, { old, nw }); ok++; cell(no).className = "rwRes okc"; cell(no).innerHTML = `✅ Sẵn sàng ${/CẦN KIỂM TRA ĐÁP ÁN/.test(nw) ? '<b class="err">· ⚠️ AI nghi đáp án đang sai</b> ' : ""}<button type="button" class="btn sm" data-v="${no}">👁 Xem</button>`; return; }
+          } catch (e) { why = e.message; if (/quá tải|hết lượt|429|nghỉ một lát|nhiều quá|chưa hoạt động|Chưa có khóa/i.test(why)) { quota = why; break; } }
+        }
+        results.delete(no); keep++; const cb = d.querySelector(`input[data-no="${no}"]`); if (cb) cb.checked = false;
+        cell(no).className = "rwRes err"; cell(no).textContent = "⚠️ Giữ nguyên: " + (why || "đã dừng");
+      };
+      const work = async () => { while (i < nos.length && !stop && !quota) { const no = nos[i++]; await one(no); st.textContent = `🤖 Đã xử lí ${++done}/${nos.length} câu · ✅ ${ok} · giữ nguyên ${keep}`; paint(); } };
+      await Promise.all(Array.from({ length: adm ? 2 : 1 }, work));
+      for (const no of nos.slice(i)) { cell(no).textContent = "— (chưa chạy)"; }
+      boxes().forEach(x => x.disabled = false); $d("#rwMode").disabled = false; $d("#rwStop").hidden = true; $d("#rwRun").disabled = false;
+      st.innerHTML = `${quota ? "⚠️ " + esc(quota) + "<br>" : ""}Xong: ✅ ${ok} câu có bản mới · ${keep} câu giữ nguyên.${ok ? " Bấm 👁 xem từng câu, bỏ tick câu không ưng, rồi bấm lưu." : ""}`;
+      paint();
+    };
+    const chosen = () => ready().map(x => ({ no: x.dataset.no, ...results.get(x.dataset.no) }));
+    if ($d("#rwSave")) $d("#rwSave").onclick = async () => {
+      const edits = chosen(); if (!edits.length) return;
+      let t = doc.text; for (const e of edits) { const i = t.indexOf(e.old); if (i < 0 || t.indexOf(e.old, i + 1) >= 0) { st.textContent = "⚠️ Không định vị được câu " + e.no + ". Tải lại trang rồi làm lại."; return; } t = t.slice(0, i) + e.nw + t.slice(i + e.old.length); }
+      if (LX.parseDoc(t).filter(n => n.t === "q").length !== baseCount) { st.textContent = "⚠️ Số câu của tệp sẽ thay đổi – đã HỦY lưu để không mất câu."; return; }
+      const b = $d("#rwSave"); b.disabled = true; st.textContent = `💾 Đang lưu ${edits.length} câu lên GitHub…`;
+      try {
+        await loadAdminJs();
+        await window.LHMAdmin.saveMany(f.path, edits.map(e => ({ old: e.old, new: e.nw })), `AI viết lại ${edits.length} câu – ${f.path}`);
+        st.textContent = "✅ Đã lưu. Đang tải lại đề…"; toast("Đã lưu. Web cập nhật sau 1–2 phút (Ctrl+F5).");
+        S.docs?.delete?.(f.id); setTimeout(() => { d.close(); location.reload(); }, 900);
+      } catch (e) { st.textContent = "⚠️ " + e.message; b.disabled = false; }
+    };
+    if ($d("#rwCopy")) {
+      $d("#rwCopy").onclick = async () => { const txt = chosen().map(e => `% Câu ${e.no}\n${e.nw}`).join("\n\n"); try { await navigator.clipboard.writeText(txt); toast("Đã sao chép bản đề xuất."); } catch { prompt("Sao chép:", txt); } };
+      $d("#rwSend").onclick = async () => {
+        const es = chosen(), b = $d("#rwSend"); b.disabled = true;
+        try { await loadAdminJs(); await window.LHMAdmin.reportAdd({ path: f.path, qno: es.map(e => e.no).join(",").slice(0, 20), kind: "dexuat", note: `Đề xuất AI ${$d("#rwMode").selectedOptions[0].textContent.toLowerCase()}: câu ${es.map(e => e.no).join(", ")}. Bản mới do trưởng nhóm sao chép gửi ADMIN.`, snippet: plain(byNo.get(es[0].no).stem).slice(0, 160) }); toast("Đã báo ADMIN."); }
+        catch (e) { st.textContent = "⚠️ " + e.message; b.disabled = false; }
+      };
+    }
   }
   function examDialog(f, doc, assign) {
     const duel = assign === "duel";
