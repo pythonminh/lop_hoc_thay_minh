@@ -1,0 +1,508 @@
+\section{Đề ôn tập cuối học kì I – Toán 12 (Đồng Tháp) – Đề số 05}
+% Nguồn: đề thi HK1 Toán 12 năm 2026-2027, Sở GD&ĐT Tây Ninh (tài liệu ôn HK1 Đồng Tháp, đề 05)
+\setcounter{ex}{0}
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+%%----------Câu 1----------%%
+\begin{ex}
+	Cho hình chóp $S.ABC$ có $G$ là trọng tâm tam giác $ABC$. Véc-tơ $\overrightarrow{SA}+\overrightarrow{SB}+\overrightarrow{SC}$ bằng
+	\choice
+	{$\overrightarrow{0}$.}
+	{\True $3\overrightarrow{SG}$.}
+	{$\overrightarrow{SG}$.}
+	{$2\overrightarrow{SG}$.}
+	\loigiai{
+		$G$ là trọng tâm tam giác $ABC$ nên $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{0}$. Do đó
+		\[ \overrightarrow{SA}+\overrightarrow{SB}+\overrightarrow{SC}=3\overrightarrow{SG}+\left(\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}\right)=3\overrightarrow{SG}. \]
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+	Cho hàm số bậc ba $y=f(x)$ có bảng biến thiên như hình vẽ:
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[lgt=1.2,espcl=2.5]
+			{$x$/0.7,$y'$/0.7,$y$/2}
+			{$-\infty$,$-1$,$1$,$+\infty$}
+			\tkzTabLine{,+,0,-,0,+,}
+			\tkzTabVar{-/$-\infty$,+/$3$,-/$2$,+/$+\infty$}
+		\end{tikzpicture}
+	\end{center}
+	Giá trị cực đại của hàm số đã cho bằng
+	\choice
+	{$1$.}
+	{$2$.}
+	{\True $3$.}
+	{$-1$.}
+	\loigiai{
+		$y'$ đổi dấu từ dương sang âm khi $x$ đi qua $-1$ nên hàm số đạt cực đại tại $x=-1$.\\
+		Giá trị cực đại của hàm số là $y(-1)=3$.\\
+		Lưu ý: số $-1$ là điểm cực đại, số $2$ là giá trị cực tiểu của hàm số.
+	}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}
+	Trong không gian với hệ tọa độ $Oxyz$, cho hai véc-tơ $\overrightarrow{a}=(2;-1;3)$ và $\overrightarrow{b}=(-1;3;1)$. Véc-tơ $\overrightarrow{a}-\overrightarrow{b}$ có tọa độ là
+	\choice
+	{$(-3;4;-2)$.}
+	{$(1;2;4)$.}
+	{$(3;-4;4)$.}
+	{\True $(3;-4;2)$.}
+	\loigiai{
+		\[ \overrightarrow{a}-\overrightarrow{b}=(2-(-1);-1-3;3-1)=(3;-4;2). \]
+	}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}
+	Trên đoạn $[1;5]$, hàm số $y=x^2-4x+26$ có giá trị nhỏ nhất bằng
+	\choice
+	{$31$.}
+	{$26$.}
+	{\True $22$.}
+	{$23$.}
+	\loigiai{
+		Ta có $y'=2x-4$; $y'=0\Leftrightarrow x=2$, thuộc đoạn $[1;5]$.\\
+		$y(1)=23$; $y(2)=22$; $y(5)=31$ nên giá trị nhỏ nhất của hàm số trên đoạn $[1;5]$ bằng $22$.
+	}
+\end{ex}
+
+%%----------Câu 5----------%%
+\begin{ex}
+	Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $6$ (xem hình vẽ). Tích vô hướng của $\overrightarrow{AC}$ và $\overrightarrow{B'D'}$ bằng
+	\begin{center}
+		\begin{tikzpicture}[line join=round,line cap=round,font=\small]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (3,0);
+			\coordinate (D) at (-1.2,-1);
+			\coordinate (C) at (1.8,-1);
+			\coordinate (A1) at (0,2.8);
+			\coordinate (B1) at (3,2.8);
+			\coordinate (D1) at (-1.2,1.8);
+			\coordinate (C1) at (1.8,1.8);
+			\draw[dashed] (D)--(A)--(B) (A)--(A1) (A)--(C);
+			\draw (D)--(C)--(B)--(B1)--(A1)--(D1)--(D) (D1)--(C1)--(B1) (C)--(C1) (B1)--(D1);
+			\foreach \p in {A,B,C,D,A1,B1,C1,D1} \fill (\p) circle (1pt);
+			\node[above left] at (A) {$A$};
+			\node[right] at (B) {$B$};
+			\node[below right] at (C) {$C$};
+			\node[below left] at (D) {$D$};
+			\node[above] at (A1) {$A'$};
+			\node[above right] at (B1) {$B'$};
+			\node[below right] at (C1) {$C'$};
+			\node[left] at (D1) {$D'$};
+		\end{tikzpicture}
+	\end{center}
+	\choice
+	{\True $0$.}
+	{$-18$.}
+	{$36$.}
+	{$18$.}
+	\loigiai{
+		$BB'D'D$ là hình chữ nhật nên $\overrightarrow{B'D'}=\overrightarrow{BD}$. $ABCD$ là hình vuông nên $AC\perp BD$.\\
+		Vậy $\overrightarrow{AC}\cdot\overrightarrow{B'D'}=\overrightarrow{AC}\cdot\overrightarrow{BD}=0$.
+	}
+\end{ex}
+
+%%----------Câu 6----------%%
+\begin{ex}
+	Thống kê thời gian sử dụng ChatGPT hằng ngày của một số học sinh, được bảng số liệu ghép nhóm như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+			\hline
+			Thời gian (phút) & $[0;15)$ & $[15;30)$ & $[30;45)$ & $[45;60)$ & $[60;75)$ & $[75;90)$ \\
+			\hline
+			Số học sinh & $7$ & $13$ & $15$ & $10$ & $5$ & $0$ \\
+			\hline
+		\end{tabular}
+	\end{center}
+	Khoảng biến thiên (đơn vị: phút) của mẫu số liệu đã cho bằng
+	\choice
+	{$90$.}
+	{$60$.}
+	{$15$.}
+	{\True $75$.}
+	\loigiai{
+		Nhóm $[75;90)$ có tần số bằng $0$ nên nhóm cuối cùng có chứa số liệu là nhóm $[60;75)$.\\
+		Khoảng biến thiên của mẫu số liệu là $R=75-0=75$ (phút).\\
+		Lưu ý: khoảng biến thiên chỉ tính từ nhóm đầu tiên đến nhóm cuối cùng có tần số khác $0$. Lấy cả nhóm $[75;90)$ sẽ ra $90$ và chọn sai.
+	}
+\end{ex}
+
+%%----------Câu 7----------%%
+\begin{ex}
+	Cho hàm số $y=\dfrac{ax+b}{cx+d}$ (với $a,b,c,d\in\mathbb{R}$, $c\neq 0$ và $ad-bc\neq 0$) có bảng biến thiên như hình vẽ:
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[lgt=1.2,espcl=3]
+			{$x$/0.7,$y'$/0.7,$y$/2}
+			{$-\infty$,$1$,$+\infty$}
+			\tkzTabLine{,-,d,-,}
+			\tkzTabVar{+/$2$,-D+/$-\infty$/$+\infty$,-/$2$}
+		\end{tikzpicture}
+	\end{center}
+	Khẳng định nào sau đây là đúng?
+	\choice
+	{Hàm số đã cho đồng biến trên mỗi khoảng $(-\infty;2)$ và $(2;+\infty)$.}
+	{Hàm số đã cho nghịch biến trên mỗi khoảng $(-\infty;2)$ và $(2;+\infty)$.}
+	{\True Hàm số đã cho nghịch biến trên mỗi khoảng $(-\infty;1)$ và $(1;+\infty)$.}
+	{Hàm số đã cho đồng biến trên mỗi khoảng $(-\infty;1)$ và $(1;+\infty)$.}
+	\loigiai{
+		Theo bảng biến thiên, $y'<0$ với mọi $x\neq 1$.\\
+		Vậy hàm số nghịch biến trên mỗi khoảng $(-\infty;1)$ và $(1;+\infty)$.\\
+		Lưu ý: số $2$ trong bảng là giới hạn của $y$ khi $x\to\pm\infty$, không phải mốc của biến $x$.
+	}
+\end{ex}
+
+%%----------Câu 8----------%%
+\begin{ex}
+	Cho hàm số $y=f(x)$ liên tục trên đoạn $[-2;2]$ và có bảng biến thiên như hình vẽ:
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[lgt=1.2,espcl=2.5]
+			{$x$/0.7,$y'$/0.7,$y$/2}
+			{$-2$,$-1$,$1$,$2$}
+			\tkzTabLine{,+,0,-,0,+,}
+			\tkzTabVar{-/$-1$,+/$3$,-/$-2$,+/$1$}
+		\end{tikzpicture}
+	\end{center}
+	Trên đoạn $[-2;2]$, hàm số $y=f(x)$ có giá trị lớn nhất bằng
+	\choice
+	{$2$.}
+	{$1$.}
+	{$-1$.}
+	{\True $3$.}
+	\loigiai{
+		Theo bảng biến thiên, $f(-2)=-1$; $f(-1)=3$; $f(1)=-2$; $f(2)=1$ nên $\max\limits_{[-2;2]}f(x)=3$.
+	}
+\end{ex}
+
+%%----------Câu 9----------%%
+\begin{ex}
+	Phương trình đường tiệm cận ngang của đồ thị hàm số $y=\dfrac{2x+1}{x-3}$ là
+	\choice
+	{$x=3$.}
+	{\True $y=2$.}
+	{$y=3$.}
+	{$x=2$.}
+	\loigiai{
+		$\lim\limits_{x\to\pm\infty}\dfrac{2x+1}{x-3}=2$ nên tiệm cận ngang của đồ thị hàm số là đường thẳng $y=2$.
+	}
+\end{ex}
+
+%%----------Câu 10----------%%
+\begin{ex}
+	Thống kê điểm kiểm tra giữa kì 1 của học sinh lớp 12A, được bảng số liệu ghép nhóm như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|}
+			\hline
+			Điểm & $[0{,}0;2{,}5)$ & $[2{,}5;5{,}0)$ & $[5{,}0;7{,}5)$ & $[7{,}5;10]$ \\
+			\hline
+			Số học sinh & $3$ & $5$ & $18$ & $14$ \\
+			\hline
+		\end{tabular}
+	\end{center}
+	Độ lệch chuẩn của mẫu số liệu đã cho bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?
+	\choice
+	{\True $2{,}19$.}
+	{$2{,}22$.}
+	{$4{,}93$.}
+	{$4{,}81$.}
+	\loigiai{
+		Chọn giá trị đại diện cho mỗi nhóm, ta có bảng sau:
+		\begin{center}
+			\begin{tabular}{|c|c|c|c|c|}
+				\hline
+				Giá trị đại diện & $1{,}25$ & $3{,}75$ & $6{,}25$ & $8{,}75$ \\
+				\hline
+				Số học sinh & $3$ & $5$ & $18$ & $14$ \\
+				\hline
+			\end{tabular}
+		\end{center}
+		Cỡ mẫu là $n=3+5+18+14=40$. Số trung bình của mẫu số liệu là
+		\[ \overline{x}=\dfrac{3\cdot 1{,}25+5\cdot 3{,}75+18\cdot 6{,}25+14\cdot 8{,}75}{40}=6{,}4375. \]
+		Phương sai của mẫu số liệu là
+		\[ s^2=\dfrac{3\cdot 1{,}25^2+5\cdot 3{,}75^2+18\cdot 6{,}25^2+14\cdot 8{,}75^2}{40}-6{,}4375^2\approx 4{,}81. \]
+		Độ lệch chuẩn là $s=\sqrt{s^2}\approx 2{,}19$.\\
+		Lưu ý: số $4{,}81$ là phương sai. Độ lệch chuẩn là căn bậc hai của phương sai.
+	}
+\end{ex}
+
+%%----------Câu 11----------%%
+\begin{ex}
+	Trong không gian với hệ tọa độ $Oxyz$, cho hai điểm $A(-1;3;-2)$ và $B(3;-5;0)$. Trung điểm đoạn thẳng $AB$ có tọa độ là
+	\choice
+	{\True $(1;-1;-1)$.}
+	{$(2;-2;-2)$.}
+	{$(4;-8;2)$.}
+	{$(2;-4;1)$.}
+	\loigiai{
+		Trung điểm của đoạn thẳng $AB$ có tọa độ là
+		\[ \left(\dfrac{-1+3}{2};\dfrac{3+(-5)}{2};\dfrac{-2+0}{2}\right)=(1;-1;-1). \]
+	}
+\end{ex}
+
+%%----------Câu 12----------%%
+\begin{ex}
+	Cho hàm số $y=\dfrac{ax+b}{cx+d}$ (với $a,b,c,d\in\mathbb{R}$, $c\neq 0$ và $ad-bc\neq 0$) có đồ thị $(C)$ như hình vẽ. Khẳng định nào sau đây là đúng?
+	\begin{center}
+		\begin{tikzpicture}[>=stealth,line join=round,line cap=round,x=0.7cm,y=0.7cm,font=\small]
+			\draw[dashed] (-2.8,1)--(6,1) (2,-2.8)--(2,4.6);
+			\draw[->] (-2.8,0)--(6.3,0) node[below]{$x$};
+			\draw[->] (0,-2.8)--(0,4.8) node[left]{$y$};
+			\draw[thick,smooth,samples=150,domain=-2.8:1.72,variable=\x] plot (\x,{1+1/(\x-2)});
+			\draw[thick,smooth,samples=150,domain=2.29:6,variable=\x] plot (\x,{1+1/(\x-2)});
+			\node[below left] at (0,0){$O$};
+			\node[above left] at (0,1){$1$};
+			\node[below right] at (2,0){$2$};
+		\end{tikzpicture}
+	\end{center}
+	\choice
+	{Phương trình đường tiệm cận đứng của đồ thị $(C)$ là $x=1$.}
+	{\True Đồ thị $(C)$ có một điểm chung với trục tung.}
+	{Phương trình đường tiệm cận ngang của đồ thị $(C)$ là $y=2$.}
+	{Đồ thị $(C)$ không có điểm chung với trục hoành.}
+	\loigiai{
+		Đồ thị $(C)$ có tiệm cận đứng $x=2$ và tiệm cận ngang $y=1$ nên hai khẳng định về tiệm cận đều sai.\\
+		$(C)$ cắt trục hoành tại một điểm có hoành độ nằm giữa $0$ và $2$ nên khẳng định $(C)$ không có điểm chung với trục hoành là sai.\\
+		$(C)$ cắt trục tung tại đúng một điểm nên khẳng định $(C)$ có một điểm chung với trục tung là đúng.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+%%----------Câu 1----------%%
+\begin{ex}
+	Cho hàm số $y=x^3-3x^2-24x+10$.
+	\choiceTF[t]
+	{Đạo hàm của hàm số đã cho là $y'=x^2-6x-24$.}
+	{\True Hàm số đã cho nghịch biến trên khoảng $(-2;4)$.}
+	{Hàm số đã cho có giá trị cực đại bằng $-2$.}
+	{\True Trên đoạn $[1;6]$, hàm số đã cho có giá trị nhỏ nhất bằng $-70$.}
+	\loigiai{
+		Đạo hàm của hàm số là $y'=3x^2-6x-24=3(x+2)(x-4)$; $y'=0\Leftrightarrow x=-2$ hoặc $x=4$.\\
+		Bảng biến thiên:
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[lgt=1.2,espcl=2.5]
+				{$x$/0.7,$y'$/0.7,$y$/2}
+				{$-\infty$,$-2$,$4$,$+\infty$}
+				\tkzTabLine{,+,0,-,0,+,}
+				\tkzTabVar{-/$-\infty$,+/$38$,-/$-70$,+/$+\infty$}
+			\end{tikzpicture}
+		\end{center}
+		\begin{itemchoice}
+			\itemch Sai. Đạo hàm của $x^3$ là $3x^2$ nên $y'=3x^2-6x-24$, không phải $x^2-6x-24$.
+			\itemch Đúng. $y'<0\Leftrightarrow -2<x<4$ nên hàm số nghịch biến trên khoảng $(-2;4)$.
+			\itemch Sai. Giá trị cực đại của hàm số là $y(-2)=38$. Số $-2$ là điểm cực đại.
+			\itemch Đúng. Trên đoạn $[1;6]$, $y'=0\Leftrightarrow x=4$. Ta có $y(1)=-16$; $y(4)=-70$; $y(6)=-26$ nên giá trị nhỏ nhất của hàm số bằng $-70$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+	Cho hình hộp chữ nhật $OABC.O'A'B'C'$ có $OA=6$, $OC=8$ và $OO'=10$. Chọn hệ tọa độ $Oxyz$ với $O$ là gốc tọa độ, $A$ thuộc tia $Ox$, $C$ thuộc tia $Oy$, $O'$ thuộc tia $Oz$ và độ dài đơn vị trên mỗi trục bằng $1$ (xem hình vẽ).
+	\begin{center}
+		\begin{tikzpicture}[>=stealth,line join=round,line cap=round,font=\small]
+			\coordinate (O) at (0,0);
+			\coordinate (A) at (-1.1,-1);
+			\coordinate (C) at (2.8,0);
+			\coordinate (B) at (1.7,-1);
+			\coordinate (O1) at (0,2.9);
+			\coordinate (A1) at (-1.1,1.9);
+			\coordinate (C1) at (2.8,2.9);
+			\coordinate (B1) at (1.7,1.9);
+			\draw[dashed] (A)--(O)--(C) (O)--(O1);
+			\draw (A)--(B)--(C)--(C1)--(O1)--(A1)--(A) (A1)--(B1)--(C1) (B)--(B1);
+			\draw[->] (A)--(-1.76,-1.6) node[left]{$x$};
+			\draw[->] (C)--(3.7,0) node[below]{$y$};
+			\draw[->] (O1)--(0,3.7) node[right]{$z$};
+			\foreach \p in {O,A,B,C,O1,A1,B1,C1} \fill (\p) circle (1pt);
+			\node[below right] at (O) {$O$};
+			\node[above left] at (A) {$A$};
+			\node[below right] at (B) {$B$};
+			\node[below right] at (C) {$C$};
+			\node[above left] at (O1) {$O'$};
+			\node[left] at (A1) {$A'$};
+			\node[below right] at (B1) {$B'$};
+			\node[above right] at (C1) {$C'$};
+		\end{tikzpicture}
+	\end{center}
+	\choiceTF[t]
+	{\True Tọa độ $A(6;0;0)$ và $C(0;8;0)$.}
+	{Tọa độ $B'(6;8;0)$.}
+	{$\overrightarrow{OB'}\cdot\overrightarrow{AC}=-28$.}
+	{\True Góc giữa hai véc-tơ $\overrightarrow{OB'}$ và $\overrightarrow{AC}$ bằng $1{,}37$ radian (làm tròn kết quả đến hàng phần trăm).}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. $A$ thuộc tia $Ox$ và $OA=6$ nên $A(6;0;0)$; $C$ thuộc tia $Oy$ và $OC=8$ nên $C(0;8;0)$.
+			\itemch Sai. $O'$ thuộc tia $Oz$ và $OO'=10$ nên $O'(0;0;10)$. Theo quy tắc hình hộp, $\overrightarrow{OB'}=\overrightarrow{OA}+\overrightarrow{OC}+\overrightarrow{OO'}=(6;8;10)$.\\
+			Vậy $B'(6;8;10)$. Bộ số $(6;8;0)$ là tọa độ của điểm $B$.
+			\itemch Sai. $\overrightarrow{OB'}=(6;8;10)$ và $\overrightarrow{AC}=(-6;8;0)$ nên $\overrightarrow{OB'}\cdot\overrightarrow{AC}=6\cdot(-6)+8\cdot 8+10\cdot 0=28$, không phải $-28$.
+			\itemch Đúng. Ta có $\left|\overrightarrow{OB'}\right|=\sqrt{6^2+8^2+10^2}=10\sqrt{2}$ và $\left|\overrightarrow{AC}\right|=\sqrt{(-6)^2+8^2}=10$ nên
+			\[ \cos\left(\overrightarrow{OB'},\overrightarrow{AC}\right)=\dfrac{28}{10\sqrt{2}\cdot 10}=\dfrac{7\sqrt{2}}{50}. \]
+			Suy ra góc giữa hai véc-tơ khoảng $1{,}37$ radian.\\
+			Lưu ý: cần chuyển máy tính sang chế độ radian. Nếu để chế độ độ, kết quả hiện ra khoảng $78{,}58$ độ.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+%%----------Câu 1----------%%
+\begin{ex}
+	Giá trị cực đại của hàm số $y=\dfrac{x^2-2x+5}{x-1}$ bằng bao nhiêu?
+	\shortans[oly]{$-4$}
+	\loigiai{
+		Hàm số xác định khi $x\neq 1$. Đạo hàm của hàm số là
+		\[ y'=\dfrac{(2x-2)(x-1)-\left(x^2-2x+5\right)}{(x-1)^2}=\dfrac{x^2-2x-3}{(x-1)^2};\quad y'=0\Leftrightarrow x=-1\text{ hoặc }x=3. \]
+		Bảng biến thiên:
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[lgt=1.2,espcl=2.2]
+				{$x$/0.7,$y'$/0.7,$y$/2}
+				{$-\infty$,$-1$,$1$,$3$,$+\infty$}
+				\tkzTabLine{,+,0,-,d,-,0,+,}
+				\tkzTabVar{-/$-\infty$,+/$-4$,-D+/$-\infty$/$+\infty$,-/$4$,+/$+\infty$}
+			\end{tikzpicture}
+		\end{center}
+		Hàm số đạt cực đại tại $x=-1$. Vậy giá trị cực đại của hàm số là $y(-1)=-4$.\\
+		Lưu ý: giá trị cực đại ($-4$) nhỏ hơn giá trị cực tiểu ($4$), vì hàm số gián đoạn tại $x=1$. Không chọn $4$ chỉ vì đó là số lớn hơn.
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}
+	Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật có $AB=4$, $AD=3$, cạnh bên $SA$ vuông góc với mặt phẳng $(ABCD)$ và $SA=5$. Tích vô hướng của $\overrightarrow{SC}$ và $\overrightarrow{BD}$ bằng bao nhiêu?
+	\shortans[oly]{$-7$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[>=stealth,line join=round,line cap=round,font=\small]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (-1.2,-1.1);
+				\coordinate (D) at (2.9,0);
+				\coordinate (C) at (1.7,-1.1);
+				\coordinate (S) at (0,2.7);
+				\draw[dashed] (S)--(A)--(B) (A)--(D);
+				\draw[dashed,->] (B)--(D);
+				\draw (S)--(B)--(C)--(D)--(S);
+				\draw[->] (S)--(C);
+				\draw (0,0.25)--(0.25,0.25)--(0.25,0);
+				\foreach \p in {A,B,C,D,S} \fill (\p) circle (1pt);
+				\node[above left] at (A) {$A$};
+				\node[below left] at (B) {$B$};
+				\node[below right] at (C) {$C$};
+				\node[right] at (D) {$D$};
+				\node[above] at (S) {$S$};
+			\end{tikzpicture}
+		\end{center}
+		Ta có $\overrightarrow{SC}=\overrightarrow{SA}+\overrightarrow{AB}+\overrightarrow{AD}$ và $\overrightarrow{BD}=\overrightarrow{AD}-\overrightarrow{AB}$.\\
+		$SA\perp(ABCD)$ nên $\overrightarrow{SA}\cdot\overrightarrow{BD}=0$. Do đó
+		\[ \overrightarrow{SC}\cdot\overrightarrow{BD}=\left(\overrightarrow{AD}+\overrightarrow{AB}\right)\cdot\left(\overrightarrow{AD}-\overrightarrow{AB}\right)=AD^2-AB^2=3^2-4^2=-7. \]
+		Nhận xét: kết quả không phụ thuộc vào độ dài $SA$.
+	}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}
+	Một cửa hàng nhập sầu riêng với giá nhập là $60\,000$ đồng/kg và bán sầu riêng đó với giá bán là $110\,000$ đồng/kg. Với giá bán này thì cửa hàng dự kiến bán được $80$ kg. Cửa hàng quyết định giảm giá bán. Biết rằng nếu cửa hàng cứ giảm giá bán mỗi kg $5\,000$ đồng thì lượng sầu riêng bán được tăng thêm $20$ kg. Hỏi cửa hàng trên nên bán sầu riêng với giá bao nhiêu nghìn đồng một kg để thu được lợi nhuận lớn nhất?
+	\shortans[oly]{$95$}
+	\loigiai{
+		Gọi $x$ là số lần giảm giá, mỗi lần giảm $5$ nghìn đồng/kg ($0\le x\le 10$). Khi đó:\\
+		Giá bán mỗi kg là $110-5x$ (nghìn đồng).\\
+		Lãi mỗi kg là $110-5x-60=50-5x$ (nghìn đồng).\\
+		Số kg sầu riêng bán được là $80+20x$.\\
+		Lợi nhuận của cửa hàng (nghìn đồng) là
+		\[ L(x)=(50-5x)(80+20x)=-100x^2+600x+4000=-100(x-3)^2+4900. \]
+		Suy ra $L(x)\le 4900$, dấu bằng xảy ra khi $x=3$.\\
+		Vậy cửa hàng nên bán với giá $110-5\cdot 3=95$ (nghìn đồng/kg).
+	}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}
+	Người ta tiến hành khảo sát ý kiến của khán giả về một bộ phim mới công chiếu. Người được khảo sát đánh giá bộ phim bằng cách cho điểm theo một số tiêu chí nêu trong phiếu điều tra và sau đó lấy tổng số điểm (thang điểm $100$). Bảng thống kê ghép nhóm dưới đây trình bày kết quả khảo sát một nhóm khán giả:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Điểm đánh giá & $[0;20)$ & $[20;40)$ & $[40;60)$ & $[60;80)$ & $[80;100)$ \\
+			\hline
+			Số khán giả & $5$ & $11$ & $19$ & $15$ & $9$ \\
+			\hline
+		\end{tabular}
+	\end{center}
+	Khoảng tứ phân vị về điểm đánh giá của nhóm khán giả được khảo sát bằng bao nhiêu (làm tròn kết quả đến hàng phần mười)?
+	\shortans[oly]{$34{,}6$}
+	\loigiai{
+		Cỡ mẫu là $n=59$. Tần số tích lũy của các nhóm lần lượt là $5$; $16$; $35$; $50$; $59$.\\
+		$\dfrac{n}{4}=14{,}75$ và $5<14{,}75<16$ nên nhóm chứa $Q_1$ là nhóm $[20;40)$:
+		\[ Q_1=20+\dfrac{14{,}75-5}{11}\cdot 20=\dfrac{415}{11}. \]
+		$\dfrac{3n}{4}=44{,}25$ và $35<44{,}25<50$ nên nhóm chứa $Q_3$ là nhóm $[60;80)$:
+		\[ Q_3=60+\dfrac{44{,}25-35}{15}\cdot 20=\dfrac{217}{3}. \]
+		Khoảng tứ phân vị là $\Delta_Q=Q_3-Q_1=\dfrac{217}{3}-\dfrac{415}{11}=\dfrac{1142}{33}\approx 34{,}6$.
+	}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+%%----------Bài 1----------%%
+\begin{bt}
+	Tìm điểm cực đại và điểm cực tiểu của đồ thị hàm số $y=-x^3+6x^2-9x+2$.
+	\loigiai{
+		Hàm số xác định trên $\mathbb{R}$. Đạo hàm của hàm số là $y'=-3x^2+12x-9=-3(x-1)(x-3)$; $y'=0\Leftrightarrow x=1$ hoặc $x=3$.\\
+		Bảng biến thiên:
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[lgt=1.2,espcl=2.5]
+				{$x$/0.7,$y'$/0.7,$y$/2}
+				{$-\infty$,$1$,$3$,$+\infty$}
+				\tkzTabLine{,-,0,+,0,-,}
+				\tkzTabVar{+/$+\infty$,-/$-2$,+/$2$,-/$-\infty$}
+			\end{tikzpicture}
+		\end{center}
+		Vậy đồ thị hàm số có điểm cực đại là $(3;2)$ và điểm cực tiểu là $(1;-2)$.\\
+		Lưu ý: đề hỏi điểm cực trị của đồ thị nên phải ghi đủ hoành độ và tung độ. Các số $3$ và $1$ chỉ là điểm cực trị của hàm số.
+	}
+\end{bt}
+
+%%----------Bài 2----------%%
+\begin{bt}
+	Trong không gian với hệ tọa độ $Oxyz$, cho tam giác $ABC$ có tọa độ các đỉnh là $A(1;-1;0)$, $B(3;1;1)$ và $C(-3;-6;3)$. Tính số đo $\widehat{BAC}$ và diện tích tam giác $ABC$.
+	\loigiai{
+		Ta có $\overrightarrow{AB}=(2;2;1)$ và $\overrightarrow{AC}=(-4;-5;3)$. Suy ra
+		\[ AB=\sqrt{2^2+2^2+1^2}=3;\quad AC=\sqrt{(-4)^2+(-5)^2+3^2}=5\sqrt{2}; \]
+		\[ \overrightarrow{AB}\cdot\overrightarrow{AC}=2\cdot(-4)+2\cdot(-5)+1\cdot 3=-15. \]
+		Do đó
+		\[ \cos\widehat{BAC}=\dfrac{\overrightarrow{AB}\cdot\overrightarrow{AC}}{AB\cdot AC}=\dfrac{-15}{3\cdot 5\sqrt{2}}=-\dfrac{\sqrt{2}}{2}. \]
+		Vậy $\widehat{BAC}=135^\circ$.\\
+		Diện tích tam giác $ABC$ là
+		\[ S=\dfrac{1}{2}AB\cdot AC\cdot\sin\widehat{BAC}=\dfrac{1}{2}\cdot 3\cdot 5\sqrt{2}\cdot\dfrac{\sqrt{2}}{2}=\dfrac{15}{2}. \]
+	}
+\end{bt}
+
+%%----------Bài 3----------%%
+\begin{bt}
+	Một cơ sở sản xuất sản phẩm A, mỗi ngày sản xuất được không quá $20$ sản phẩm. Giả sử chi phí sản xuất $x$ sản phẩm A được cho bởi hàm số $C(x)=x^3-10x^2+50x+384$ (nghìn đồng). Biết chi phí bình quân (đơn vị: nghìn đồng) cho một sản phẩm là $G(x)=\dfrac{C(x)}{x}$ với $1\le x\le 20$. Chi phí bình quân nhỏ nhất cho một sản phẩm A là bao nhiêu nghìn đồng?
+	\loigiai{
+		Với $1\le x\le 20$, chi phí bình quân cho một sản phẩm A là
+		\[ G(x)=\dfrac{C(x)}{x}=x^2-10x+50+\dfrac{384}{x}. \]
+		Đạo hàm:
+		\[ G'(x)=2x-10-\dfrac{384}{x^2}=\dfrac{2\left(x^3-5x^2-192\right)}{x^2}=\dfrac{2(x-8)\left(x^2+3x+24\right)}{x^2}. \]
+		Vì $x^2+3x+24>0$ với mọi $x$ nên $G'(x)=0\Leftrightarrow x=8$.\\
+		Bảng biến thiên của $G(x)$ trên đoạn $[1;20]$:
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[lgt=1.4,espcl=3]
+				{$x$/0.7,$G'(x)$/0.7,$G(x)$/2}
+				{$1$,$8$,$20$}
+				\tkzTabLine{,-,0,+,}
+				\tkzTabVar{+/$425$,-/$82$,+/$269{,}2$}
+			\end{tikzpicture}
+		\end{center}
+		Vậy chi phí bình quân nhỏ nhất cho một sản phẩm A là $82$ nghìn đồng, đạt được khi sản xuất $8$ sản phẩm.
+	}
+\end{bt}
