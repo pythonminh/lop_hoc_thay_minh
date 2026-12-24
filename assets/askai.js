@@ -12,8 +12,8 @@
   const ZALO = "https://zalo.me/0946111107";
   const bump = k => { let n = 0; try { n = (+localStorage.getItem(k) || 0) + 1; localStorage.setItem(k, n); } catch {} return n; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  // mèo nhỏ (biểu tượng trợ lý) và hoa nở khi trả lời
-  const CAT = `<svg viewBox="0 0 64 64" class="cat" aria-hidden="true"><path d="M10 26 8 6l16 11a26 26 0 0 1 16 0L56 6l-2 20a24 22 0 1 1-44 0z" fill="#f6b26b" stroke="#7a4a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 12l1 10 7-5zM51 12l-1 10-7-5z" fill="#f9d3dc"/><g class="eyes"><ellipse cx="24" cy="34" rx="3.2" ry="4.2" fill="#2b2b2b"/><ellipse cx="40" cy="34" rx="3.2" ry="4.2" fill="#2b2b2b"/><circle cx="25" cy="32.5" r="1.1" fill="#fff"/><circle cx="41" cy="32.5" r="1.1" fill="#fff"/></g><path d="M30 41h4l-2 2.4z" fill="#e8738a"/><path d="M32 43.4q-2 3.6-6 2.4M32 43.4q2 3.6 6 2.4" fill="none" stroke="#7a4a1d" stroke-width="1.8" stroke-linecap="round"/><path d="M8 38l10 1M8 44l10-2M56 38l-10 1M56 44l-10-2" stroke="#7a4a1d" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="18" cy="42" rx="3.4" ry="2" fill="#f4a3b4" opacity=".7"/><ellipse cx="46" cy="42" rx="3.4" ry="2" fill="#f4a3b4" opacity=".7"/></svg>`;
+  // thầy giáo nhỏ (biểu tượng trợ lý) và hoa nở khi trả lời
+  const TEACH = `<svg viewBox="0 0 64 64" class="thay" aria-hidden="true"><path d="M8 63c1-12 9-17 24-17s23 5 24 17z" fill="#1e4e8c" stroke="#143a6b" stroke-width="2" stroke-linejoin="round"/><path d="M26 39h12v8l-6 6-6-6z" fill="#f0bf98"/><path d="M22 47l10 10 10-10-4-2-6 6-6-6z" fill="#fff"/><path d="M32 53l-3 3 1.500 7h3l1.500-7z" fill="#dc2626"/><ellipse cx="15.500" cy="29" rx="3" ry="4.200" fill="#f0bf98"/><ellipse cx="48.500" cy="29" rx="3" ry="4.200" fill="#f0bf98"/><path d="M16 22h32v8c0 9-7 15-16 15s-16-6-16-15z" fill="#fbd3b0"/><path d="M15 27C12 12 21 4 33 4s19 9 16 23l-3-7c-9 1-18-1-23-5-1 4-4 6-6 7z" fill="#2b2320"/><g class="eyes"><circle cx="25" cy="29.500" r="2.300" fill="#2b2b2b"/><circle cx="39" cy="29.500" r="2.300" fill="#2b2b2b"/></g><g fill="none" stroke="#1f2937" stroke-width="2"><circle cx="25" cy="29.500" r="5.800"/><circle cx="39" cy="29.500" r="5.800"/><path d="M30.800 29q1.200-1 2.400 0"/></g><path d="M27 38.500q5 4 10 0" fill="none" stroke="#a3472f" stroke-width="2" stroke-linecap="round"/></svg>`;
   const PETAL = ["#f9a8d4", "#fda4af", "#fcd34d", "#c4b5fd", "#93c5fd", "#86efac"];
   const flower = c => `<svg viewBox="-12 -12 24 24" aria-hidden="true">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="3.6" ry="6.4" cy="-5.4" fill="${c}" transform="rotate(${a})"/>`).join("")}<circle r="3.3" fill="#fbbf24"/><circle r="1.6" fill="#f59e0b"/></svg>`;
   const calm = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
@@ -183,6 +183,11 @@
 .askTyping i{width:6px;height:6px;border-radius:50%;background:#94a3b8;animation:askDot 1s infinite}
 .askTyping i:nth-child(2){animation-delay:.15s}.askTyping i:nth-child(3){animation-delay:.3s}
 @keyframes askDot{50%{transform:translateY(-4px);opacity:.5}}
+.askChips .fullB{background:#1e4e8c;border-color:#1e4e8c;color:#fff;font-weight:600}
+.askMsg.ai.askDe{align-self:stretch;max-width:none;background:#fffbeb;border:1px solid #fcd34d}
+.askDe .deT{font-weight:700;color:#92400e;margin-bottom:4px}.askDe img,.askDe figure svg{max-width:100%;height:auto}
+.askDe .deO{display:flex;gap:6px;margin-top:5px;padding:4px 8px;border:1px solid #e5e7eb;border-radius:9px;background:#fff}.askDe .deO>b{flex:none}.askDe .deO>div{flex:1;min-width:0;overflow-x:auto}.askDe .deO.ok{border-color:#16a34a;background:#dcfce7}.askDe .deO.ng{border-color:#dc2626;background:#fee2e2}.askDe .deO small{flex:none;align-self:center;font-weight:600}
+.askMsg.ai.long{max-width:96%}
 .askQuiz{max-width:95%!important}
 .qzOpts{display:flex;flex-direction:column;gap:5px;margin-top:6px}
 .qzOpts button,.qzRow button{border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:5px 9px;text-align:left;cursor:pointer;font:inherit;color:inherit}
@@ -196,12 +201,12 @@
 .askMsg.promo{align-self:stretch;max-width:none;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fdba74;color:#7c2d12;font-size:13.5px}
 .askMsg.promo a{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;background:#0068ff;color:#fff;text-decoration:none;font-weight:600}
 .askLog{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px;position:relative}
-.askTop h3 .cat{width:30px;height:30px;vertical-align:-8px;margin-right:4px}
-.askTop h3 .cat .eyes{animation:catBlink 4s infinite;transform-origin:32px 34px}
-@keyframes catBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.askTyping .cat{width:22px;height:22px;margin-right:4px;animation:catBob .8s ease-in-out infinite}
+.askTop h3 .thay{width:36px;height:36px;vertical-align:-11px;margin-right:4px}
+.askTop h3 .thay .eyes{animation:thayBlink 4s infinite;transform-origin:32px 29.5px}
+@keyframes thayBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.askTyping .thay{width:26px;height:26px;margin-right:4px;animation:thayBob .8s ease-in-out infinite}
 .askTyping{align-items:center}
-@keyframes catBob{50%{transform:translateY(-3px) rotate(-6deg)}}
+@keyframes thayBob{50%{transform:translateY(-3px) rotate(-6deg)}}
 .askFlower{position:absolute;width:22px;height:22px;pointer-events:none;z-index:3;transform:scale(0) rotate(-90deg);opacity:0;animation:askBloom 2s var(--d,0ms) ease-out forwards}
 .askFlower svg{width:100%;height:100%;display:block}
 @keyframes askBloom{0%{transform:translateX(0) scale(0) rotate(-120deg);opacity:0}25%{transform:translateX(calc(var(--dx)*.4)) scale(calc(var(--s)*1.15)) rotate(10deg);opacity:1}45%{transform:translateX(calc(var(--dx)*.6)) scale(var(--s)) rotate(0)}80%{opacity:1}100%{transform:translate(var(--dx),-26px) scale(calc(var(--s)*.9)) rotate(25deg);opacity:0}}
@@ -232,10 +237,10 @@
     css();
     const sys = context(o), msgs = [];
     const wrap = document.createElement("div"); wrap.className = "askWrap";
-    wrap.innerHTML = `<div class="askBox"><div class="askTop"><h3>${CAT}Trợ lý Thầy Minh · Câu ${esc(o.q.dno || o.q.no || "")}</h3>
+    wrap.innerHTML = `<div class="askBox"><div class="askTop"><h3>${TEACH}Trợ lý Thầy Minh · Câu ${esc(o.q.dno || o.q.no || "")}</h3>
       <a class="btn sm" data-k="gem" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Chép câu hỏi kèm đề, mở Gemini (có trò chuyện bằng giọng nói trên app)">✨ Gemini</a>
       <button class="btn sm ghost" data-k="x">✕</button></div>
-      <div class="askChips">${(o.reveal ? QUICK : HINT).map(([k, l]) => `<button data-q="${k}"${k === "sim" ? ' class="simB"' : ""}>${k === "sim" ? "🎯 " : ""}${esc(l)}</button>`).join("")}</div>
+      <div class="askChips">${o.full && o.reveal ? '<button class="fullB" data-full="1">📖 Giải lại cả bài</button>' : ""}${(o.reveal ? QUICK : HINT).map(([k, l]) => `<button data-q="${k}"${k === "sim" ? ' class="simB"' : ""}>${k === "sim" ? "🎯 " : ""}${esc(l)}</button>`).join("")}</div>
       <div class="askLog"></div>
       <div class="askIn"><button class="mic" data-k="mic" title="Nói câu hỏi">🎤</button><textarea rows="1" placeholder="Em hỏi gì về câu này? (Enter để gửi)"></textarea><button class="btn primary" data-k="send">Gửi</button></div>
       <div class="askFoot"><label><input type="checkbox" data-k="tts"> 🔊 Tự đọc câu trả lời</label><span class="askMode"></span><button class="askKeyB" data-k="key" title="Dùng key Gemini riêng của em (miễn phí)">🔑 Key của em</button></div></div>`;
@@ -310,7 +315,7 @@
       }
       if (/(ôn thêm|luyện thêm|bài (khác|tương tự|nữa|mới)|câu (khác|tương tự|nữa|mới)|cho em (thử|làm|bài|câu)|bài tập)/i.test(text)) { log.querySelectorAll(".askNext").forEach(x => x.remove()); return similar(text); }
       await add("me", text); log.querySelectorAll(".askNext").forEach(x => x.remove());
-      busy = true; const typing = () => { const t = document.createElement("div"); t.className = "askTyping"; t.innerHTML = CAT + "<i></i><i></i><i></i>"; log.append(t); log.scrollTop = log.scrollHeight; return t; };
+      busy = true; const typing = () => { const t = document.createElement("div"); t.className = "askTyping"; t.innerHTML = TEACH + "<i></i><i></i><i></i>"; log.append(t); log.scrollTop = log.scrollHeight; return t; };
       let wait = typing();
       msgs.push({ role: "user", text });
       try {
@@ -337,6 +342,8 @@
     wrap.addEventListener("click", e => {
       if (e.target === wrap) { close(); return; }
       const k = e.target.closest("[data-k]")?.dataset.k, qk = e.target.closest("[data-q]")?.dataset.q;
+      if (e.target.closest("[data-full]")) { solveAll(); return; }
+      if (e.target.closest("[data-src]")) { e.target.closest("[data-src]").remove(); source(); return; }
       const nb = e.target.closest("[data-n]"); if (nb) { send(nb.dataset.n); return; }
       if (qk === "sim" && direct) { similar(); return; }
       if (qk) { const t = [...QUICK, ...HINT].find(x => x[0] === qk)[2] || QUICK.find(x => x[0] === "sim")[2]; send(qk === "mine" && !o.mine ? "Em chưa làm câu này, giải thích giúp em cách làm." : t); }
@@ -359,6 +366,57 @@
       rec.start();
     }
     function close() { try { rec && rec.abort(); } catch {} stopAll(); wrap.remove(); }
+    // VIP, ADMIN: hiện lại nguyên đề (kèm hình, phương án) rồi giải lại toàn bài trong khung chat
+    const L0 = o.q.type === "TN" ? "ABCDEF" : "abcdef", opt0 = o.q.options || [];
+    async function deCard() {
+      const d = document.createElement("div"); d.className = "askMsg ai askDe"; log.append(d);
+      d.innerHTML = `<div class="deT">📄 Đề bài · Câu ${esc(o.q.dno || o.q.no || "")}</div><div class="deS"></div>`;
+      try { await o.render(d.querySelector(".deS"), String(o.q.stem || "")); } catch { d.querySelector(".deS").textContent = clean(o.q.stem); }
+      const pk = o.pick || {};
+      for (const [i, x] of opt0.entries()) {
+        const r = document.createElement("div"), tn = o.q.type === "TN", mine = tn && pk.i === i, tf = !tn && pk.v ? pk.v[i] === "1" : null;
+        r.className = "deO" + (tn ? (x.ok ? " ok" : mine ? " ng" : "") : tf === null ? "" : tf === !!x.ok ? " ok" : " ng");
+        r.innerHTML = `<b>${L0[i]}${tn ? "." : ")"}</b><div></div><small>${tn ? (mine ? (x.ok ? "✓ Em chọn" : "✗ Em chọn") : "") : tf === null ? (x.ok ? "Đúng" : "Sai") : "Em: " + (tf ? "Đ" : "S")}</small>`;
+        d.append(r); try { await o.render(r.children[1], clean(x.text)); } catch { r.children[1].textContent = clean(x.text); }
+      }
+      return d;
+    }
+    async function source() { if (!clean(o.q.solution)) return add("sys", "Câu này chưa có lời giải của Thầy Minh."); (await add("ai", "\\textbf{Lời giải của Thầy Minh}\n" + clean(o.q.solution))).classList.add("long"); }
+    // kết quả AI chốt có trùng đáp án của đề không (null: không so được)
+    function sameAns(t) {
+      const m = /^\s*(?:\*\*)?KẾT QUẢ(?:\*\*)?\s*:\s*(.+)$/im.exec(t); if (!m) return null; const v = m[1].replace(/[*$]/g, "");
+      if (o.q.type === "TN") { const k = opt0.findIndex(x => x.ok), g = /(?:^|[^A-Za-zÀ-ỹ])([A-F])(?![A-Za-zÀ-ỹ])/.exec(v); return k < 0 || !g ? null : g[1] === L0[k]; }
+      if (o.q.type === "DS") { const g = [...v.matchAll(/([a-f])\s*\)?\s*[:\-–]?\s*(Đúng|Sai|Đ|S)(?!\p{L})/giu)]; return !opt0.length || g.length !== opt0.length ? null : g.every((z, i) => /^đ/i.test(z[2]) === !!opt0[i].ok); }
+      if (o.q.type === "TLN" && o.q.answer != null) { const n = x => { const g = /-?\d+(?:[.,]\d+)?/.exec(String(x).replace(/[−–]/g, "-").replace(/\{,\}/g, ",").replace(/(\d)\s(?=\d{3})/g, "$1")); return g ? parseFloat(g[0].replace(",", ".")) : NaN; }, a = n(v), b = n(clean(o.q.answer)); return isNaN(a) || isNaN(b) ? null : Math.abs(a - b) <= Math.max(1e-9, Math.abs(b) * 0.011); }
+      return null;
+    }
+    async function solveAll() {
+      if (busy || !(o.full && o.reveal)) return; busy = true; log.querySelectorAll(".askNext").forEach(x => x.remove());
+      await add("me", "📖 Giải lại cả bài giúp em"); const card = await deCard(), top = () => { log.scrollTop = card.offsetTop - 8; }; top();
+      const nxt = html => { const nx = document.createElement("div"); nx.className = "askNext"; nx.innerHTML = html; log.append(nx); }, srcB = clean(o.q.solution) ? '<button data-src="1">📘 Lời giải của Thầy Minh</button>' : "";
+      if (!direct) { add("sys", "Trợ lý trực tiếp chưa sẵn sàng, em xem lời giải của Thầy Minh nhé."); await source(); top(); busy = false; return; }
+      const wait = document.createElement("div"); wait.className = "askTyping"; wait.innerHTML = TEACH + "<i></i><i></i><i></i>"; log.append(wait);
+      // bài giải đầy đủ: bỏ các luật "tin nhắn ngắn" của khung chat
+      const full = sys.split("\n").filter(x => !/^- (Trả lời thành 2–4|Đi lần lượt|Khi em xin bài tập|Dòng cuối cùng)/.test(x)).join("\n");
+      const how = { TN: "Giải ra kết quả rồi chọn phương án; nói ngắn vì sao từng phương án còn lại sai.", DS: "Xét lần lượt từng ý, mỗi ý là một phần riêng: ghi rõ Đúng hay Sai rồi chứng minh bằng công thức, số liệu.", TLN: "Tính tới đáp số, làm tròn đúng yêu cầu của đề." }[o.q.type] || "Trình bày như bài tự luận hoàn chỉnh.";
+      const res = { TN: "KẾT QUẢ: <chữ cái phương án>", DS: "KẾT QUẢ: a) Đúng; b) Sai; … (đủ các ý)" }[o.q.type] || "KẾT QUẢ: <đáp số kèm đơn vị>";
+      const req = `Giải lại TOÀN BỘ câu này từ đầu đến cuối cho em, đầy đủ từng bước, không chép lại đề. Chia thành các phần ngăn cách bằng một dòng chỉ có ===:
+1) Phân tích đề: đề cho gì, hỏi gì, dùng kiến thức nào.
+2) Từng bước giải, mỗi bước có tên in đậm: công thức → thay số kèm đơn vị → kết quả. Tự tính lại từng phép tính. ${how}
+3) Kết luận và 1 lưu ý dễ sai.${o.mine ? " Nếu bài làm của em sai thì chỉ ra em sai ở đâu." : ""}
+Công thức trong $...$, không dùng bảng, không dùng tiêu đề #. Dòng cuối cùng ghi đúng dạng: ${res}`;
+      try {
+        const out = await ask(full, [{ role: "user", text: req }]); wait.remove(); if (!out) throw Error("AI chưa trả lời được.");
+        const ok = sameAns(out), body = out.replace(/^\s*(?:\*\*)?KẾT QUẢ(?:\*\*)?\s*:\s*(.+)$/im, (_, b) => "\n✅ **Kết quả:** " + b.replace(/\*/g, ""));
+        msgs.push({ role: "user", text: "Giải lại toàn bộ câu này cho em." }, { role: "model", text: out });
+        const parts = body.split(/^\s*={3,}\s*$/m).map(x => x.trim()).filter(Boolean);
+        for (const p of parts) (await add("ai", p)).classList.add("long");
+        if (ok === false) { add("sys", "⚠️ AI ra kết quả khác đáp án của đề. Em theo lời giải của Thầy Minh ở dưới và hỏi lại Thầy nhé."); await source(); }
+        nxt((ok === false ? "" : srcB) + '<button data-n="Giải thích kĩ hơn bước khó nhất giúp em.">Giải kĩ bước khó</button><button data-n="Có cách nào làm nhanh hơn không?">Cách nhanh hơn?</button>');
+        if (tts.checked) speakText(parts.join(". ")); const n = bump("lhm-ask-n"); if (n === 5 || (n > 5 && n % 10 === 0)) promo(n);
+      } catch (e) { wait.remove(); add("sys", "⚠️ " + (e.message || e) + (srcB ? " Em xem tạm lời giải của Thầy Minh." : "")); if (srcB) await source(); offerKey(e); }
+      top(); busy = false;
+    }
     // luyện câu tương tự ngay trong khung chat (chọn đáp án được)
     async function similar(want, shown) {
       if (busy) return; busy = true; if (!shown) await add("me", want || "🎯 Cho em một bài tương tự để luyện");
@@ -367,7 +425,7 @@
         : t === "DS" ? '{"type":"DS","stem":"đề chung","items":["ý a","ý b","ý c","ý d"],"answer":[true,false,true,false],"explain":["giải thích a","b","c","d"]}'
         : '{"type":"TLN","stem":"đề","answer":"12,5","unit":"đơn vị","explain":"lời giải ngắn"}';
       const req = `NHIỆM VỤ: Soạn MỘT câu ${t === "TN" ? "trắc nghiệm 4 phương án (đúng 1)" : t === "DS" ? "đúng/sai có 4 ý" : "trả lời ngắn (đáp số là một số)"} ${want ? `theo yêu cầu của em: "${want}" (vẫn bám kiến thức của câu trên)` : "TƯƠNG TỰ câu trên"}: cùng mức độ, đổi số liệu/ngữ cảnh, KHÔNG trùng đề cũ, đáp án phải chính xác (tự kiểm tra lại phép tính). Công thức viết LaTeX trong $...$. Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác, theo mẫu: ${fmt}`;
-      let wait = document.createElement("div"); wait.className = "askTyping"; wait.innerHTML = CAT + "<i></i><i></i><i></i>"; log.append(wait); log.scrollTop = log.scrollHeight;
+      let wait = document.createElement("div"); wait.className = "askTyping"; wait.innerHTML = TEACH + "<i></i><i></i><i></i>"; log.append(wait); log.scrollTop = log.scrollHeight;
       try {
         let d = null;
         for (let k = 0; k < 2 && !d; k++) d = parseQuiz(await ask(sys, [{ role: "user", text: req }], true), t); // lỗi thì tự thử lại 1 lần
