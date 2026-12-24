@@ -1375,14 +1375,17 @@
       try {
         let hasKey = false; try { hasKey = !!localStorage.getItem("lhm-admin-gemini-key"); } catch {}
         if (isAdmin() || hasKey) await loadAdminJs().catch(() => {}); // máy của Thầy có khóa Gemini: dùng luôn, kể cả khi đang xem như học sinh
-        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=12"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
+        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=13"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
         const rev = card.closest(".revWrap");
-        const mine = (rev?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim();
+        const full = vip(), done = card.classList.contains("checked"); // VIP, ADMIN: được giải lại cả bài sau khi đã chọn đáp án
+        let mine = (rev?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim(), pick = null;
+        if (!rev && done) { const pi = card.querySelector(".opt.picked")?.dataset.i, tf = [...card.querySelectorAll(".tfrow")].map(r => r.dataset.v), sv = card.querySelector(".short input")?.value;
+          if (pi != null) { pick = { i: +pi }; mine = "chọn " + "ABCDEF"[+pi]; } else if (tf.length && tf.every(v => v != null)) { pick = { v: tf }; mine = tf.map((v, i) => "abcdef"[i] + ") " + (v === "1" ? "Đúng" : "Sai")).join("; "); } else if (sv) mine = "điền " + sv; }
         const sol = card.querySelector(".solution");
         // đã nộp bài / đã kiểm tra mà xem được lời giải → phân tích đáp án; chưa → chỉ nhắc khái niệm, không lộ đáp án
-        const reveal = isAdmin() || (!!rev && !!sol && !sol.hidden && !sol.querySelector(".lock")) || (card.classList.contains("checked") && !!sol && !sol.hidden && !sol.querySelector(".lock"));
+        const reveal = isAdmin() || (full && !rev && done) || (!!rev && !!sol && !sol.hidden && !sol.querySelector(".lock")) || (card.classList.contains("checked") && !!sol && !sol.hidden && !sol.querySelector(".lock"));
         const render = async (el, src) => { const c = { tikz: [] }; el.innerHTML = rich(src, f, c); await drawFigures(el, c); await typeset(el); };
-        window.LHMAsk.open({ q, f, mine: rev ? mine : "", reveal, submitted: !!rev, auto: reveal && (!!rev || card.classList.contains("checked")), render });
+        window.LHMAsk.open({ q, f, mine, pick, full, reveal, submitted: !!rev, auto: reveal && (!!rev || card.classList.contains("checked")), render });
       } catch (e) { toast(e.message); }
     };
     const anchor = h.querySelector(".draftBtn"); anchor ? anchor.before(b) : h.append(b);
@@ -2292,7 +2295,7 @@ ${items}`;
      KHÔNG BAO GIỜ XÓA CÂU: mỗi câu chỉ được thay bằng đúng MỘT câu mới hợp lệ (cùng loại, cùng số phương án, cùng đáp án, giữ hình);
      không hợp lệ thì giữ nguyên câu cũ; trước khi lưu kiểm tra lại tổng số câu của tệp không đổi. */
   const isLeaderUser = () => !adminSession() && !!leaderGroup();
-  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=12"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
+  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=13"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
   const rwNorm = s => String(s || "").replace(/\\True\s*/g, "").replace(/\s+/g, " ").trim();
   const rwFigs = s => (s.match(/\\includegraphics|\\begin\{tikzpicture\}/g) || []).length;
   const rwOne = src => { const qs = LX.parseDoc(fixTikz(src)).filter(n => n.t === "q").map(n => n.q); return qs.length === 1 ? qs[0] : null; };
