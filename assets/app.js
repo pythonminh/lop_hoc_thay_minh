@@ -264,7 +264,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=40"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=41"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -2315,6 +2315,12 @@ ${items}`;
     if (rwNorm(a.solution) && !rwNorm(b.solution)) return "AI làm mất lời giải";
     return "";
   }
+  async function askAiKey(st) {
+    await loadAdminJs();
+    const k = (prompt("Dán khóa Gemini (AIza…) hoặc Claude (sk-ant-…). Nhiều khóa thì cách nhau bằng dấu cách. Khóa mới được THÊM vào các khóa đang có; khóa nào hết lượt máy tự chuyển sang khóa sau.") || "").trim(); if (!k) return false;
+    try { const r = await window.LHMAdmin.addAiKey(k); toast(r.saved ? `Đã thêm khóa (tổng ${r.total}), lưu cho mọi máy.` : `Đã thêm khóa (tổng ${r.total}) trên máy này.`); if (st) st.textContent = `🔑 Đã có ${r.total} khóa AI. Bấm Chạy AI để chạy tiếp.`; return true; }
+    catch (e) { if (st) st.textContent = "⚠️ " + e.message; return false; }
+  }
   function addRewriteBtn(card, q, doc, f) {
     if (card.querySelector(".rwOne")) return;
     const b = document.createElement("button"); b.type = "button"; b.className = "btn sm rwOne"; b.textContent = "✨ AI viết lại"; b.title = "Cho AI viết lại câu này (xem trước rồi mới lưu)";
@@ -2329,7 +2335,7 @@ ${items}`;
     d.innerHTML = `<form method="dialog"><h3>✨ AI viết lại – ${esc(f.title || "")}</h3>
       <p class="muted sm">${adm ? "Tick câu cần viết lại (tick hết = cả đề) rồi bấm <b>Chạy AI</b>. " : "Trưởng nhóm: AI chỉ viết lại <b>đề bài</b> hoặc <b>lời giải</b>, không đổi đáp án. "}AI <b>không xóa câu</b>: mỗi câu chỉ được thay bằng đúng một câu mới hợp lệ (cùng loại, cùng số phương án, cùng đáp án, giữ hình), sai thì giữ nguyên câu cũ. Bấm 👁 để xem bản mới trước khi lưu.${mine ? "" : " <b>Tệp này không thuộc nhóm của bạn</b> nên chỉ tạo được bản đề xuất để gửi ADMIN."}</p>
       <div class="row wrap"><label>Cách viết lại <select id="rwMode">${MODES.map(m => `<option value="${m[0]}">${m[1]}</option>`).join("")}</select></label>
-        <button type="button" class="btn sm" id="rwAll">Chọn tất cả</button><button type="button" class="btn sm" id="rwNone">Bỏ chọn</button></div>
+        <button type="button" class="btn sm" id="rwAll">Chọn tất cả</button><button type="button" class="btn sm" id="rwNone">Bỏ chọn</button>${adm ? '<button type="button" class="btn sm" id="rwKey">🔑 Thêm khóa AI</button>' : ""}</div>
       <p class="sm" id="rwSt"></p>
       <div class="lvWrap"><table class="pickT lvT"><tr><th>Câu</th><th>Loại</th><th>Nội dung</th><th>Chọn</th><th>Kết quả</th></tr>
       ${qs.map(q => `<tr data-no="${q.no}"><td>${q.no}</td><td>${TYPE_NAME[q.type] || q.type}</td><td class="lvTx" title="${esc(plain(q.stem).slice(0, 300))}">${esc(plain(q.stem).slice(0, 90))}</td>
@@ -2362,8 +2368,9 @@ ${items}`;
     paint();
     let stop = false;
     $d("#rwStop").onclick = () => { stop = true; };
+    if ($d("#rwKey")) $d("#rwKey").onclick = () => askAiKey(st);
     $d("#rwRun").onclick = async () => {
-      const nos = boxes().filter(x => x.checked).map(x => x.dataset.no), mode = $d("#rwMode").value; if (!nos.length) return;
+      const nos = boxes().filter(x => x.checked && !results.has(x.dataset.no)).map(x => x.dataset.no), mode = $d("#rwMode").value; if (!nos.length) return;
       try { await loadAdminJs(); await loadAskJs(); } catch (e) { st.textContent = "⚠️ " + e.message; return; }
       if (adm && !window.LHMAdmin.hasAI()) {
         const k = (prompt("Chưa có khóa Gemini API. Dán khóa vào đây (một lần):") || "").trim(); if (!k) return;
@@ -2371,24 +2378,38 @@ ${items}`;
       }
       stop = false; $d("#rwRun").disabled = true; $d("#rwStop").hidden = false; boxes().forEach(x => x.disabled = true); $d("#rwMode").disabled = true;
       let i = 0, ok = 0, keep = 0, quota = "", done = 0;
+      const ki = adm && window.LHMAdmin.aiKeyInfo ? window.LHMAdmin.aiKeyInfo() : { g: 1, c: false }, gap = adm ? (ki.c ? 1500 : 4400 / Math.max(1, ki.g)) : 0; // miễn phí Gemini: 15 lượt/phút/khóa
+      let last = 0; const sleep = ms => new Promise(r => setTimeout(r, ms));
       const one = async no => {
-        const q = byNo.get(no), old = doc.text.slice(q.span[0], q.span[1]); let why = "";
+        const q = byNo.get(no), old = doc.text.slice(q.span[0], q.span[1]); let why = "", tries = 0, waits = 0;
         cell(no).className = "rwRes muted"; cell(no).textContent = "⏳ AI đang viết…";
-        for (let t = 0; t < 2 && !stop && !quota; t++) {
+        while (tries < 2 && !stop && !quota) {
+          const w = last + gap - Date.now(); if (w > 0) await sleep(w); last = Date.now();
           try {
-            const ai = await window.LHMAdmin.aiQuestion(TASK[mode], old), nw = rwBuild(old, ai, mode);
+            const ai = await window.LHMAdmin.aiQuestion(TASK[mode], old), nw = rwBuild(old, ai, mode); tries++;
             why = !nw ? "AI trả về sai định dạng" : rwNorm(nw) === rwNorm(old) && nw.replace(/\s+/g, "") === old.replace(/\s+/g, "") ? "AI không đổi gì" : rwCheck(old, nw, mode);
             if (!why) { results.set(no, { old, nw }); ok++; cell(no).className = "rwRes okc"; cell(no).innerHTML = `✅ Sẵn sàng ${/CẦN KIỂM TRA ĐÁP ÁN/.test(nw) ? '<b class="err">· ⚠️ AI nghi đáp án đang sai</b> ' : ""}<button type="button" class="btn sm" data-v="${no}">👁 Xem</button>`; return; }
-          } catch (e) { why = e.message; if (/quá tải|hết lượt|429|nghỉ một lát|nhiều quá|chưa hoạt động|Chưa có khóa/i.test(why)) { quota = why; break; } }
+          } catch (e) {
+            why = e.message;
+            const m = /retry in ([\d.]+)s/i.exec(why);
+            if (/per ?minute|retry in/i.test(why) && !/per ?day/i.test(why) && waits < 3) { // hết lượt theo phút: chờ rồi thử lại đúng câu này
+              waits++; let sec = Math.min(70, Math.ceil(+(m && m[1] || 30)) + 2);
+              for (; sec > 0 && !stop; sec--) { cell(no).textContent = `⏳ Hết lượt/phút, chờ ${sec}s rồi tự chạy tiếp… (thêm khóa 🔑 để nhanh hơn)`; await sleep(1000); }
+              continue;
+            }
+            if (/quota|exceeded|RESOURCE_EXHAUSTED|429|quá tải|hết lượt|nghỉ một lát|nhiều quá|chưa hoạt động|Chưa có khóa|API key/i.test(why)) { quota = why; break; }
+            tries++;
+          }
         }
+        if (quota || stop) { cell(no).className = "rwRes muted"; cell(no).textContent = "⏸ Tạm dừng – bấm Chạy AI để chạy tiếp"; return; }
         results.delete(no); keep++; const cb = d.querySelector(`input[data-no="${no}"]`); if (cb) cb.checked = false;
         cell(no).className = "rwRes err"; cell(no).textContent = "⚠️ Giữ nguyên: " + (why || "đã dừng");
       };
       const work = async () => { while (i < nos.length && !stop && !quota) { const no = nos[i++]; await one(no); st.textContent = `🤖 Đã xử lí ${++done}/${nos.length} câu · ✅ ${ok} · giữ nguyên ${keep}`; paint(); } };
-      await Promise.all(Array.from({ length: adm ? 2 : 1 }, work));
-      for (const no of nos.slice(i)) { cell(no).textContent = "— (chưa chạy)"; }
+      await work();
+      for (const no of nos.slice(i)) { cell(no).className = "rwRes muted"; cell(no).textContent = "— (chưa chạy)"; }
       boxes().forEach(x => x.disabled = false); $d("#rwMode").disabled = false; $d("#rwStop").hidden = true; $d("#rwRun").disabled = false;
-      st.innerHTML = `${quota ? "⚠️ " + esc(quota) + "<br>" : ""}Xong: ✅ ${ok} câu có bản mới · ${keep} câu giữ nguyên.${ok ? " Bấm 👁 xem từng câu, bỏ tick câu không ưng, rồi bấm lưu." : ""}`;
+      st.innerHTML = `${quota ? "⚠️ " + esc(quota.slice(0, 300)) + "<br>👉 Bấm <b>🔑 Thêm khóa AI</b> (Gemini hoặc Claude) hoặc chờ hết lượt, rồi bấm <b>Chạy AI</b> để chạy tiếp các câu còn lại (câu đã xong được giữ).<br>" : ""}Xong: ✅ ${ok} câu có bản mới · ${keep} câu giữ nguyên.${ok ? " Bấm 👁 xem từng câu, bỏ tick câu không ưng, rồi bấm lưu." : ""}`;
       paint();
     };
     const chosen = () => ready().map(x => ({ no: x.dataset.no, ...results.get(x.dataset.no) }));
@@ -2425,7 +2446,7 @@ ${items}`;
     const d = document.createElement("dialog"); d.className = "examDlg lvDlg";
     d.innerHTML = `<form method="dialog"><h3>🧹 Lọc câu gần giống – ${esc(f.title || "")}</h3>
       <p class="muted sm">Máy so sánh nội dung các câu trong đề, gom nhóm câu gần giống. Mỗi nhóm giữ lại <b>ít nhất một câu</b> (mặc định giữ câu đầy đủ lời giải nhất). Câu cùng dạng nhưng <b>khác số liệu</b> mặc định KHÔNG xóa (chỉ tick câu trùng thật). Bấm <b>AI phân tích</b> để AI đọc từng nhóm và kết luận trùng hay khác.</p>
-      <div class="row wrap"><label>Độ giống ≥ <input id="ddT" type="range" min="60" max="98" value="82" style="width:140px"> <b id="ddTv">82%</b></label><button type="button" class="btn sm primary" id="ddAI">🤖 AI phân tích</button></div>
+      <div class="row wrap"><label>Độ giống ≥ <input id="ddT" type="range" min="60" max="98" value="82" style="width:140px"> <b id="ddTv">82%</b></label><button type="button" class="btn sm primary" id="ddAI">🤖 AI phân tích</button><button type="button" class="btn sm" id="ddKey">🔑 Thêm khóa AI</button></div>
       <p class="sm" id="ddSt"></p><div class="lvWrap" id="ddList" style="max-height:52vh"></div>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary" id="ddDel" disabled>🗑 Xóa</button></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
@@ -2457,6 +2478,7 @@ ${items}`;
       if (boxes.every(b => b.checked)) { c.checked = false; st.textContent = "⚠️ Mỗi nhóm phải giữ lại ít nhất một câu."; return; }
       g.del = new Set(boxes.filter(b => b.checked).map(b => b.dataset.del)); paint();
     });
+    $d("#ddKey").onclick = () => askAiKey(st);
     $d("#ddT").oninput = () => { $d("#ddTv").textContent = $d("#ddT").value + "%"; build(); };
     $d("#ddAI").onclick = async () => {
       if (!groups.length) return; const btn = $d("#ddAI"); btn.disabled = true;

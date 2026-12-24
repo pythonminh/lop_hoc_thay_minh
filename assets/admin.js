@@ -860,6 +860,12 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     return out;
   }
   // nhập khóa Gemini ngay trong khung sửa câu; mã hóa bằng mật khẩu ADMIN rồi lưu cho mọi máy
+  // THÊM khóa (Gemini AIza… hoặc Claude sk-ant-…) vào danh sách đang có, không ghi đè
+  async function addAiKey(k) {
+    const add = String(k).split(/[\s,;]+/).filter(Boolean); if (!add.length) throw Error("Chưa nhập khóa.");
+    const bad = add.filter(x => !(/^AIza[\w-]{20,}$/.test(x) || isCl(x))); if (bad.length) throw Error("Khóa không đúng dạng: Gemini bắt đầu bằng AIza…, Claude bắt đầu bằng sk-ant-…");
+    const all = [...new Set([...keyList(), ...add])], saved = await setGeminiKey(all.join("\n")); return { saved, total: all.length };
+  }
   async function setGeminiKey(key) {
     key = String(key).split(/[\s,;]+/).filter(Boolean).join("\n"); for (const k in rest) delete rest[k]; set(K.gm, key);
     if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
@@ -1059,5 +1065,5 @@ Quy tắc:
     }
     throw last;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiRaw, saveMany, reportAdd: b => vapi("/api/admin/report-add", b), aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiRaw, saveMany, addAiKey, aiKeyInfo: () => ({ g: gKeys().length, c: !!cKey() }), reportAdd: b => vapi("/api/admin/report-add", b), aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
 })();
