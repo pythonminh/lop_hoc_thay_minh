@@ -1,0 +1,480 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài:  Bài 12. Tích phân
+% Số câu: 28
+% Nguồn: Claude tự soạn theo SGK Toán 12 Kết nối tri thức (Bài 12. Tích phân); đáp án được kiểm bằng phần mềm đại số
+
+
+\section{Đề luyện tập 2 – Tích phân}
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%----------Câu 1----------%
+\begin{ex}
+% Mức: NB
+Cho $a<c<b$ và $f(x)$ liên tục trên $[a;b]$. Khẳng định nào sau đây đúng?
+\choice
+{\True $\int_a^b f(x)\,dx=\int_a^c f(x)\,dx+\int_c^b f(x)\,dx$}
+{$\int_a^b f(x)\,dx=\int_a^c f(x)\,dx-\int_c^b f(x)\,dx$}
+{$\int_a^b f(x)\,dx=\int_c^a f(x)\,dx+\int_c^b f(x)\,dx$}
+{$\int_a^b f(x)\,dx=\int_a^c f(x)\,dx\cdot\int_c^b f(x)\,dx$}
+\loigiai{
+Tính chất cộng cận: $\int_a^b f=\int_a^c f+\int_c^b f$.
+}
+\end{ex}
+
+%----------Câu 2----------%
+\begin{ex}
+% Mức: NB
+Biết $\int_a^b f(x)\,dx=F(b)-F(a)$ với $F$ là nguyên hàm của $f$. Khi đó kí hiệu $F(x)\Big|_a^b$ có nghĩa là
+\choice
+{\True $F(b)-F(a)$}
+{$F(b)+F(a)$}
+{$F(b-a)$}
+{$F(a)-F(b)$}
+\loigiai{
+Kí hiệu $F(x)\Big|_a^b=F(b)-F(a)$.
+}
+\end{ex}
+
+%----------Câu 3----------%
+\begin{ex}
+% Mức: TH
+Cho $\int_{-1}^{1}f(x)\,dx=4$ và $\int_{1}^{3}f(x)\,dx=-3$. Tính $\int_{-1}^{3}f(x)\,dx$.
+\choice
+{\True $1$}
+{$-7$}
+{$-12$}
+{$7$}
+\loigiai{
+Theo tính chất $\int_a^c f=\int_a^b f+\int_b^c f$ nên $\int_{-1}^{3}f(x)\,dx=4+(-3)=1$.
+}
+\end{ex}
+
+%----------Câu 4----------%
+\begin{ex}
+% Mức: TH
+Cho $\int_{0}^{1}f(x)\,dx=4$ và $\int_{1}^{2}f(x)\,dx=3$. Tính $\int_{0}^{2}f(x)\,dx$.
+\choice
+{\True $7$}
+{$-1$}
+{$12$}
+{$1$}
+\loigiai{
+Theo tính chất $\int_a^c f=\int_a^b f+\int_b^c f$ nên $\int_{0}^{2}f(x)\,dx=4+(3)=7$.
+}
+\end{ex}
+
+%----------Câu 5----------%
+\begin{ex}
+% Mức: TH
+Cho $\int_{0}^{1}f(x)\,dx=10$. Tính $\int_{1}^{0}f(x)\,dx$.
+\choice
+{\True $-10$}
+{$100$}
+{$10$}
+{$0$}
+\loigiai{
+Theo tính chất $\int_b^a f(x)\,dx=-\int_a^b f(x)\,dx$ nên kết quả là $-10$.
+}
+\end{ex}
+
+%----------Câu 6----------%
+\begin{ex}
+% Mức: VD
+Giá trị của tích phân $I=\int\limits_{-1}^{1}\left(-3x^3 - 6x + 5\right)\,dx$ bằng
+\choice
+{$-10$}
+{\True $10$}
+{$-18$}
+{$- \dfrac{15}{2}$}
+\loigiai{
+Ta có $\int f(x)\,dx=-\dfrac{3}{4}x^4 - 3x^2 + 5x+C$ nên
+
+$I=\left.\left(-\dfrac{3}{4}x^4 - 3x^2 + 5x\right)\right|_{-1}^{1}=F(1)-F(-1)=\dfrac{5}{4}-(- \dfrac{35}{4})=10$.
+
+Vậy $I=10$.
+}
+\end{ex}
+
+%----------Câu 7----------%
+\begin{ex}
+% Mức: VD
+Cho $I=\int\limits_{1}^{2}\left(-2x^3 - 5x^2 - 5\right)\,dx$. Giá trị của $I$ là
+\choice
+{\True $- \dfrac{145}{6}$}
+{$- \dfrac{80}{3}$}
+{$- \dfrac{77}{2}$}
+{$\dfrac{145}{6}$}
+\loigiai{
+Ta có $\int f(x)\,dx=-\dfrac{1}{2}x^4 - \dfrac{5}{3}x^3 - 5x+C$ nên
+
+$I=\left.\left(-\dfrac{1}{2}x^4 - \dfrac{5}{3}x^3 - 5x\right)\right|_{1}^{2}=F(2)-F(1)=(- \dfrac{94}{3})-(- \dfrac{43}{6})=- \dfrac{145}{6}$.
+
+Vậy $I=- \dfrac{145}{6}$.
+}
+\end{ex}
+
+%----------Câu 8----------%
+\begin{ex}
+% Mức: VD
+Kết quả của phép tính $\int\limits_{1}^{3}\left(4x^4 + 6x^3 - 3\right)\,dx$ là
+\choice
+{$1082$}
+{$- \dfrac{1538}{5}$}
+{$\dfrac{1531}{5}$}
+{\True $\dfrac{1538}{5}$}
+\loigiai{
+Ta có $\int f(x)\,dx=\dfrac{4}{5}x^5 + \dfrac{3}{2}x^4 - 3x+C$ nên
+
+$I=\left.\left(\dfrac{4}{5}x^5 + \dfrac{3}{2}x^4 - 3x\right)\right|_{1}^{3}=F(3)-F(1)=\dfrac{3069}{10}-(- \dfrac{7}{10})=\dfrac{1538}{5}$.
+
+Vậy $I=\dfrac{1538}{5}$.
+}
+\end{ex}
+
+%----------Câu 9----------%
+\begin{ex}
+% Mức: VD
+Kết quả của phép tính $\int\limits_{1}^{4}\left(2x^3 + 4\sqrt{x} + \dfrac{4}{x^2} + \dfrac{1}{x}\right)\,dx$ là
+\choice
+{$\ln 4 + \dfrac{295}{2}$}
+{$- \dfrac{895}{6} - \ln 4$}
+{\True $\ln 4 + \dfrac{895}{6}$}
+{$\ln 4 + \dfrac{859}{6}$}
+\loigiai{
+Ta có $\int f(x)\,dx=\dfrac{1}{2}x^4 + \dfrac{8}{3}x\sqrt{x} - \dfrac{4}{x} + \ln|x|+C$ nên
+
+$I=\left.\left(\dfrac{1}{2}x^4 + \dfrac{8}{3}x\sqrt{x} - \dfrac{4}{x} + \ln|x|\right)\right|_{1}^{4}=F(4)-F(1)=\ln 4 + \dfrac{445}{3}-(- \dfrac{5}{6})=\ln 4 + \dfrac{895}{6}$.
+
+Vậy $I=\ln 4 + \dfrac{895}{6}$.
+}
+\end{ex}
+
+%----------Câu 10----------%
+\begin{ex}
+% Mức: VD
+Giá trị của tích phân $I=\int\limits_{1}^{8}\left(5x^4 + 6\sqrt[3]{x^2} + 2\sqrt[3]{x} - \dfrac{2}{x}\right)\,dx$ bằng
+\choice
+{\True $\dfrac{329011}{10} - \ln 64$}
+{$- \dfrac{329011}{10} + \ln 64$}
+{$\dfrac{329133}{10} - \ln 64$}
+{$\dfrac{5263861}{160}$}
+\loigiai{
+Ta có $\int f(x)\,dx=x^5 + \dfrac{18}{5}x\sqrt[3]{x^2} + \dfrac{3}{2}x\sqrt[3]{x} - 2\ln|x|+C$ nên
+
+$I=\left.\left(x^5 + \dfrac{18}{5}x\sqrt[3]{x^2} + \dfrac{3}{2}x\sqrt[3]{x} - 2\ln|x|\right)\right|_{1}^{8}=F(8)-F(1)=\dfrac{164536}{5} - \ln 64-\dfrac{61}{10}=\dfrac{329011}{10} - \ln 64$.
+
+Vậy $I=\dfrac{329011}{10} - \ln 64$.
+}
+\end{ex}
+
+%----------Câu 11----------%
+\begin{ex}
+% Mức: TH
+Kết quả của phép tính $\int\limits_{\frac{\pi}{6}}^{\frac{\pi}{3}}\left(-\dfrac{1}{\cos^2 x} - 2\sin x\right)\,dx$ là
+\choice
+{\True $1 - \dfrac{5 \sqrt{3}}{3}$}
+{$1 - \dfrac{\sqrt{3}}{3}$}
+{$-1 + \dfrac{5 \sqrt{3}}{3}$}
+{$-1 + \dfrac{\sqrt{3}}{3}$}
+\loigiai{
+Ta có $\int f(x)\,dx=-\tan x + 2\cos x+C$ nên
+
+$I=\left.\left(-\tan x + 2\cos x\right)\right|_{\frac{\pi}{6}}^{\frac{\pi}{3}}=F(\frac{\pi}{3})-F(\frac{\pi}{6})=(1 - \sqrt{3})-\dfrac{2 \sqrt{3}}{3}=1 - \dfrac{5 \sqrt{3}}{3}$.
+
+Vậy $I=1 - \dfrac{5 \sqrt{3}}{3}$.
+}
+\end{ex}
+
+%----------Câu 12----------%
+\begin{ex}
+% Mức: NB
+Cho $I=\int\limits_{\frac{\pi}{6}}^{\frac{\pi}{3}}\left(\dfrac{1}{\sin^2 x}\right)\,dx$. Giá trị của $I$ là
+\choice
+{$- \dfrac{4 \sqrt{3}}{3}$}
+{\True $\dfrac{2 \sqrt{3}}{3}$}
+{$\dfrac{8}{3}$}
+{$- \dfrac{2 \sqrt{3}}{3}$}
+\loigiai{
+Ta có $\int f(x)\,dx=-\cot x+C$ nên
+
+$I=\left.\left(-\cot x\right)\right|_{\frac{\pi}{6}}^{\frac{\pi}{3}}=F(\frac{\pi}{3})-F(\frac{\pi}{6})=(- \dfrac{\sqrt{3}}{3})-(- \sqrt{3})=\dfrac{2 \sqrt{3}}{3}$.
+
+Vậy $I=\dfrac{2 \sqrt{3}}{3}$.
+}
+\end{ex}
+
+%----------Câu 13----------%
+\begin{ex}
+% Mức: VD
+Tính tích phân $I=\int\limits_{\frac{\pi}{6}}^{\frac{\pi}{3}}\left(5\sin x + \dfrac{1}{\sin^2 x} - \cos x\right)\,dx$.
+\choice
+{\True $-2 + \dfrac{8 \sqrt{3}}{3}$}
+{$2 - \dfrac{8 \sqrt{3}}{3}$}
+{$-2 + \dfrac{4 \sqrt{3}}{3}$}
+{$- \dfrac{13 \sqrt{3}}{3} - 3$}
+\loigiai{
+Ta có $\int f(x)\,dx=-5\cos x - \cot x - \sin x+C$ nên
+
+$I=\left.\left(-5\cos x - \cot x - \sin x\right)\right|_{\frac{\pi}{6}}^{\frac{\pi}{3}}=F(\frac{\pi}{3})-F(\frac{\pi}{6})=(- \dfrac{5}{2} - \dfrac{5 \sqrt{3}}{6})-(- \dfrac{7 \sqrt{3}}{2} - \dfrac{1}{2})=-2 + \dfrac{8 \sqrt{3}}{3}$.
+
+Vậy $I=-2 + \dfrac{8 \sqrt{3}}{3}$.
+}
+\end{ex}
+
+%----------Câu 14----------%
+\begin{ex}
+% Mức: NB
+Tính tích phân $I=\int\limits_{0}^{1}\left(-3\cdot 5^x\right)\,dx$.
+\choice
+{\True $- \dfrac{12}{\ln 5}$}
+{$- \dfrac{18}{\ln 5}$}
+{$\dfrac{12}{\ln 5}$}
+{$- \dfrac{45}{2}$}
+\loigiai{
+Ta có $\int f(x)\,dx=-\dfrac{3\cdot 5^x}{\ln 5}+C$ nên
+
+$I=\left.\left(-\dfrac{3\cdot 5^x}{\ln 5}\right)\right|_{0}^{1}=F(1)-F(0)=(- \dfrac{15}{\ln 5})-(- \dfrac{3}{\ln 5})=- \dfrac{12}{\ln 5}$.
+
+Vậy $I=- \dfrac{12}{\ln 5}$.
+}
+\end{ex}
+
+%----------Câu 15----------%
+\begin{ex}
+% Mức: TH
+Giá trị của tích phân $I=\int\limits_{1}^{2}\left(3e^x + \dfrac{2}{x}\right)\,dx$ bằng
+\choice
+{$- 3 e^{2} - \ln 4 + 3 e$}
+{\True $- 3 e + \ln 4 + 3 e^{2}$}
+{$\ln 4 + 3 e + 3 e^{2}$}
+{$- 3 e - 1 + 3 e^{2}$}
+\loigiai{
+Ta có $\int f(x)\,dx=3e^x + 2\ln|x|+C$ nên
+
+$I=\left.\left(3e^x + 2\ln|x|\right)\right|_{1}^{2}=F(2)-F(1)=\ln 4 + 3 e^{2}-3 e=- 3 e + \ln 4 + 3 e^{2}$.
+
+Vậy $I=- 3 e + \ln 4 + 3 e^{2}$.
+}
+\end{ex}
+
+%----------Câu 16----------%
+\begin{ex}
+% Mức: VD
+Tính tích phân $I=\int\limits_{-1}^{4}|x-3|\,dx$.
+\choice
+{$\dfrac{19}{2}$}
+{$- \dfrac{15}{2}$}
+{$- \dfrac{17}{2}$}
+{\True $\dfrac{17}{2}$}
+\loigiai{
+Vì $x-3=0\Leftrightarrow x=3\in(-1;4)$ nên
+
+$I=\int_{-1}^{3}(3-x)\,dx+\int_{3}^{4}(x-3)\,dx$
+
+$=8+\dfrac{1}{2}=\dfrac{17}{2}$.
+
+Vậy $I=\dfrac{17}{2}$.
+}
+\end{ex}
+
+%----------Câu 17----------%
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=\begin{cases}x + 1 & \text{khi } x\le 1\\ x^2 + 1 & \text{khi } x>1\end{cases}$. Tính $I=\int\limits_{0}^{2}f(x)\,dx$.
+\choice
+{$- \dfrac{11}{6}$}
+{\True $\dfrac{29}{6}$}
+{$\dfrac{35}{6}$}
+{$4$}
+\loigiai{
+Tách tích phân tại $x=1$:
+
+$I=\int_{0}^{1}(x + 1)\,dx+\int_{1}^{2}(x^2 + 1)\,dx=\dfrac{3}{2}+\dfrac{10}{3}=\dfrac{29}{6}$.
+
+Vậy $I=\dfrac{29}{6}$.
+}
+\end{ex}
+
+%----------Câu 18----------%
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với vận tốc $v(t)=2t + 5$ (m/s), $t$ tính bằng giây. Quãng đường vật đi được từ $t=2$ đến $t=4$ là
+\choice
+{$20$ m}
+{$13$ m}
+{$27$ m}
+{\True $22$ m}
+\loigiai{
+$s=\int_{2}^{4}\left(2t + 5\right)dt=\left(t^2 + 5t\right)\Big|_{2}^{4}=22$ (m).
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%----------Câu 19----------%
+\begin{ex}
+% Mức: TH
+Cho $\int_{0}^{1}f(x)\,dx=8$ và $\int_{1}^{2}f(x)\,dx=3$ ($0<1<2$). Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{$\int_{0}^{1}2f(x)\,dx=15$}
+{$\int_{0}^{2}f(x)\,dx=9$}
+{$\int_{0}^{1}\left[f(x)+3\right]dx=13$}
+{\True $\int_{1}^{0}f(x)\,dx=-8$}
+\loigiai{
+\begin{itemchoice}
+\item (Sai) $\int_{0}^{1}2f=2\cdot8=16$.
+\item (Sai) $\int_{0}^{2}f=\int_{0}^{1}f+\int_{1}^{2}f=8+(3)=11$.
+\item (Sai) $\int_{0}^{1}[f+3]dx=8+3(1-0)=11$, không phải 13.
+\item (Đúng) $\int_{1}^{0}f=-\int_{0}^{1}f=-8$.
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 20----------%
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=3x^3 - 2x + 3$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{$\int\limits_{0}^{3}\left(9x^3 - 6x + 9\right)\,dx=\dfrac{267}{4}$}
+{$\int\limits_{3}^{0}\left(3x^3 - 2x + 3\right)\,dx=\dfrac{243}{4}$}
+{\True $\int_{0}^{1}f(x)\,dx+\int_{1}^{3}f(x)\,dx=\dfrac{243}{4}$}
+{\True $\int\limits_{0}^{3}\left(3x^3 - 2x + 3\right)\,dx=\dfrac{243}{4}$}
+\loigiai{
+\begin{itemchoice}
+\item (Sai) $\int k f=k\int f=3\cdot(\dfrac{243}{4})=\dfrac{729}{4}$.
+\item (Sai) Đổi cận thì đổi dấu: $\int_{3}^{0}f(x)\,dx=-\int_{0}^{3}f(x)\,dx=- \dfrac{243}{4}$.
+\item (Đúng) Tính chất cộng cận: $\int_{0}^{1}f+\int_{1}^{3}f=\int_{0}^{3}f=\dfrac{243}{4}$.
+\item (Đúng) $\int\limits_{0}^{3}\left(3x^3 - 2x + 3\right)\,dx=F(3)-F(0)=\dfrac{243}{4}$.
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 21----------%
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=-\dfrac{3}{\sin^2 x}$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True $\int_{\frac{\pi}{6}}^{\frac{\pi}{4}}f(x)\,dx+\int_{\frac{\pi}{4}}^{\frac{\pi}{3}}f(x)\,dx=- 2 \sqrt{3}$}
+{$\int\limits_{\frac{\pi}{6}}^{\frac{\pi}{3}}\left(\dfrac{3}{\sin^2 x}\right)\,dx=4 \sqrt{3}$}
+{\True $\int\limits_{\frac{\pi}{6}}^{\frac{\pi}{3}}\left(-\dfrac{3}{\sin^2 x}\right)\,dx=- 2 \sqrt{3}$}
+{$\int\limits_{\frac{\pi}{3}}^{\frac{\pi}{6}}\left(-\dfrac{3}{\sin^2 x}\right)\,dx=- 2 \sqrt{3}$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Tính chất cộng cận: $\int_{\frac{\pi}{6}}^{\frac{\pi}{4}}f+\int_{\frac{\pi}{4}}^{\frac{\pi}{3}}f=\int_{\frac{\pi}{6}}^{\frac{\pi}{3}}f=- 2 \sqrt{3}$.
+\item (Sai) $\int k f=k\int f=-1\cdot(- 2 \sqrt{3})=2 \sqrt{3}$.
+\item (Đúng) $\int\limits_{\frac{\pi}{6}}^{\frac{\pi}{3}}\left(-\dfrac{3}{\sin^2 x}\right)\,dx=F(\frac{\pi}{3})-F(\frac{\pi}{6})=- 2 \sqrt{3}$.
+\item (Sai) Đổi cận thì đổi dấu: $\int_{\frac{\pi}{3}}^{\frac{\pi}{6}}f(x)\,dx=-\int_{\frac{\pi}{6}}^{\frac{\pi}{3}}f(x)\,dx=2 \sqrt{3}$.
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 22----------%
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với vận tốc $v(t)=4t + 2$ (m/s), $t$ tính bằng giây. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{Quãng đường vật đi được từ giây thứ $2$ đến giây thứ $5$ là $45$ m}
+{Vị trí của vật tại thời điểm $t$ (khi $s(0)=0$) là $s(t)=4t^2 + 2t$}
+{Quãng đường vật đi được trong $2$ giây đầu tiên là $14$ m}
+{\True Quãng đường vật đi được trong $5$ giây đầu bằng tổng quãng đường trong hai khoảng $[0;2]$ và $[2;5]$, tức là $60$ m}
+\loigiai{
+\begin{itemchoice}
+\item (Sai) $\int_2^5 v(t)\,dt=48$ (m).
+\item (Sai) $s(t)=\int v(t)\,dt=2t^2 + 2t$.
+\item (Sai) $\int_0^2 v(t)\,dt=12$ (m).
+\item (Đúng) $\int_0^5=\int_0^2+\int_2^5=12+48=60$ (m).
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%----------Câu 23----------%
+\begin{ex}
+% Mức: TH
+Cho $F(x)=3x^4 + 2x^2$ là một nguyên hàm của hàm số $f(x)$ trên $\mathbb{R}$. Tính $\int_{1}^{3}f(x)\,dx$.
+\shortans[4]{256}
+\loigiai{
+Vì $F$ là một nguyên hàm của $f$ nên $\int_{1}^{3}f(x)\,dx=F(3)-F(1)=261-(5)=256$.
+
+Vậy kết quả là $256$.
+
+Vậy đáp số là $256$.
+}
+\end{ex}
+
+%----------Câu 24----------%
+\begin{ex}
+% Mức: VD
+Tính tích phân $I=\int\limits_{1}^{3}\left(8x^3 - 9x^2 + 2\right)\,dx$.
+\shortans[4]{86}
+\loigiai{
+Ta có $\int f(x)\,dx=2x^4 - 3x^3 + 2x+C$ nên
+
+$I=\left.\left(2x^4 - 3x^3 + 2x\right)\right|_{1}^{3}=F(3)-F(1)=87-1=86$.
+
+Vậy $I=86$.
+
+Vậy đáp số là $86$.
+}
+\end{ex}
+
+%----------Câu 25----------%
+\begin{ex}
+% Mức: VD
+Tính tích phân $I=\int\limits_{0}^{5}2|x-3|\,dx$.
+\shortans[4]{13}
+\loigiai{
+Vì $x-3=0\Leftrightarrow x=3\in(0;5)$ nên
+
+$I=\int_{0}^{3}2(3-x)\,dx+\int_{3}^{5}2(x-3)\,dx$
+
+$=9+4=13$.
+
+Vậy $I=13$.
+
+Vậy đáp số là $13$.
+}
+\end{ex}
+
+%----------Câu 26----------%
+\begin{ex}
+% Mức: TH
+Tính $I=\int\limits_{0}^{\ln 4}2e^x\,dx$.
+\shortans[4]{6}
+\loigiai{
+$I=2e^x\Big|_0^{\ln 4}=2(e^{\ln 4}-e^0)=2(4-1)=6$.
+
+Vậy đáp số là $6$.
+}
+\end{ex}
+
+%----------Câu 27----------%
+\begin{ex}
+% Mức: VD
+Biết $\int\limits_{0}^{a}\left(4x\right)dx=8$ với $a>0$. Tìm $a$.
+\shortans[4]{2}
+\loigiai{
+Ta có $\int_0^a (4x)\,dx=\left(2x^2\right)\Big|_0^a=2 a^{2}$.
+
+Theo giả thiết $2 a^{2}=8\Leftrightarrow 2 a^{2} - 8=0$. Với $a>0$ ta được $a=2$.
+
+Vậy $a=2$.
+
+Vậy đáp số là $2$.
+}
+\end{ex}
+
+%----------Câu 28----------%
+\begin{ex}
+% Mức: TH
+Công suất tiêu thụ điện của một khu phố tại thời điểm $t$ giờ là $p(t)=2x + 10$ (kW). Tính điện năng (kWh) tiêu thụ từ thời điểm $t=0$ đến $t=2$ (điện năng bằng tích phân của công suất theo thời gian).
+\shortans[4]{24}
+\loigiai{
+Đại lượng cần tìm là $\int_{0}^{2}p(t)\,dt$ $=\int_{0}^{2}\left(2x + 10\right)dt=\left(t^2 + 10t\right)\Big|_{0}^{2}=24$ (kWh).
+
+Vậy đáp số là $24$.
+}
+\end{ex}

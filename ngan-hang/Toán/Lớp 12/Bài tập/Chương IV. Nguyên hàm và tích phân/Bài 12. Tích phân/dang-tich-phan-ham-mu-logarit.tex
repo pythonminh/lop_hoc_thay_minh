@@ -1,0 +1,200 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài:  Bài 12. Tích phân · Tích phân của hàm số mũ và hàm số 1/x
+% Số câu: 11
+% Nguồn: Claude tự soạn theo SGK Toán 12 Kết nối tri thức (Bài 12. Tích phân); đáp án được kiểm bằng phần mềm đại số
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%----------Câu 1----------%
+\begin{ex}
+% Mức: TH
+Giá trị của tích phân $I=\int\limits_{-1}^{0}\left(2x + e^x\right)\,dx$ bằng
+\choice
+{$e^{-1}$}
+{$-1 - e^{-1}$}
+{$e^{-1} + 2$}
+{\True $- \dfrac{1}{e}$}
+\loigiai{
+Ta có $\int f(x)\,dx=x^2 + e^x+C$ nên
+
+$I=\left.\left(x^2 + e^x\right)\right|_{-1}^{0}=F(0)-F(-1)=1-(e^{-1} + 1)=- \dfrac{1}{e}$.
+
+Vậy $I=- \dfrac{1}{e}$.
+}
+\end{ex}
+
+%----------Câu 2----------%
+\begin{ex}
+% Mức: TH
+Tính tích phân $I=\int\limits_{1}^{2}\left(2e^x + \dfrac{1}{x}\right)\,dx$.
+\choice
+{$- 2 e^{2} - \ln 2 + 2 e$}
+{$-2 + \ln 2 + 4 e$}
+{\True $- 2 e + \ln 2 + 2 e^{2}$}
+{$\ln 2 + 2 e + 2 e^{2}$}
+\loigiai{
+Ta có $\int f(x)\,dx=2e^x + \ln|x|+C$ nên
+
+$I=\left.\left(2e^x + \ln|x|\right)\right|_{1}^{2}=F(2)-F(1)=\ln 2 + 2 e^{2}-2 e=- 2 e + \ln 2 + 2 e^{2}$.
+
+Vậy $I=- 2 e + \ln 2 + 2 e^{2}$.
+}
+\end{ex}
+
+%----------Câu 3----------%
+\begin{ex}
+% Mức: TH
+Tính tích phân $I=\int\limits_{1}^{2}\left(e^x + \dfrac{1}{x}\right)\,dx$.
+\choice
+{$-1 + \ln 2 + 2 e$}
+{\True $- e + \ln 2 + e^{2}$}
+{$- e^{2} - \ln 2 + e$}
+{$\ln 2 + e + e^{2}$}
+\loigiai{
+Ta có $\int f(x)\,dx=e^x + \ln|x|+C$ nên
+
+$I=\left.\left(e^x + \ln|x|\right)\right|_{1}^{2}=F(2)-F(1)=\ln 2 + e^{2}-e=- e + \ln 2 + e^{2}$.
+
+Vậy $I=- e + \ln 2 + e^{2}$.
+}
+\end{ex}
+
+%----------Câu 4----------%
+\begin{ex}
+% Mức: TH
+Kết quả của phép tính $\int\limits_{1}^{2}\left(-3e^x + \dfrac{2}{x}\right)\,dx$ là
+\choice
+{$- 3 e - \ln 4 + 3 e^{2}$}
+{$- 3 e^{2} - \ln 4 + 3 e$}
+{\True $- 3 e^{2} + \ln 4 + 3 e$}
+{$- 3 e^{2} - 3 e + \ln 4$}
+\loigiai{
+Ta có $\int f(x)\,dx=-3e^x + 2\ln|x|+C$ nên
+
+$I=\left.\left(-3e^x + 2\ln|x|\right)\right|_{1}^{2}=F(2)-F(1)=(- 3 e^{2} + \ln 4)-(- 3 e)=- 3 e^{2} + \ln 4 + 3 e$.
+
+Vậy $I=- 3 e^{2} + \ln 4 + 3 e$.
+}
+\end{ex}
+
+%----------Câu 5----------%
+\begin{ex}
+% Mức: NB
+Giá trị của tích phân $I=\int\limits_{0}^{3}\left(4\cdot 3^x\right)\,dx$ bằng
+\choice
+{$104$}
+{\True $\dfrac{104}{\ln 3}$}
+{$\dfrac{112}{\ln 3}$}
+{$- \dfrac{104}{\ln 3}$}
+\loigiai{
+Ta có $\int f(x)\,dx=\dfrac{4\cdot 3^x}{\ln 3}+C$ nên
+
+$I=\left.\left(\dfrac{4\cdot 3^x}{\ln 3}\right)\right|_{0}^{3}=F(3)-F(0)=\dfrac{108}{\ln 3}-\dfrac{4}{\ln 3}=\dfrac{104}{\ln 3}$.
+
+Vậy $I=\dfrac{104}{\ln 3}$.
+}
+\end{ex}
+
+%----------Câu 6----------%
+\begin{ex}
+% Mức: NB
+Tính tích phân $I=\int\limits_{-1}^{1}\left(3\cdot 3^x\right)\,dx$.
+\choice
+{$\dfrac{10}{\ln 3}$}
+{$- \dfrac{8}{\ln 3}$}
+{$\ln 6561$}
+{\True $\dfrac{8}{\ln 3}$}
+\loigiai{
+Ta có $\int f(x)\,dx=\dfrac{3\cdot 3^x}{\ln 3}+C$ nên
+
+$I=\left.\left(\dfrac{3\cdot 3^x}{\ln 3}\right)\right|_{-1}^{1}=F(1)-F(-1)=\dfrac{9}{\ln 3}-\dfrac{1}{\ln 3}=\dfrac{8}{\ln 3}$.
+
+Vậy $I=\dfrac{8}{\ln 3}$.
+}
+\end{ex}
+
+%----------Câu 7----------%
+\begin{ex}
+% Mức: TH
+Giá trị của tích phân $I=\int\limits_{0}^{2}\left(2e^x + 3\right)\,dx$ bằng
+\choice
+{$6 + 4 e$}
+{$- 2 e^{2} - 4$}
+{$8 + 2 e^{2}$}
+{\True $4 + 2 e^{2}$}
+\loigiai{
+Ta có $\int f(x)\,dx=3x + 2e^x+C$ nên
+
+$I=\left.\left(3x + 2e^x\right)\right|_{0}^{2}=F(2)-F(0)=6 + 2 e^{2}-2=4 + 2 e^{2}$.
+
+Vậy $I=4 + 2 e^{2}$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%----------Câu 8----------%
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=e^x$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True $\int\limits_{0}^{2}\left(-e^x\right)\,dx=1 - e^{2}$}
+{\True $\int\limits_{0}^{2}\left(e^x\right)\,dx=-1 + e^{2}$}
+{$\int\limits_{2}^{0}\left(e^x\right)\,dx=-1 + e^{2}$}
+{$\int_{0}^{1}f(x)\,dx+\int_{1}^{2}f(x)\,dx=- e^{2} - 1 + 2 e$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) $\int k f=k\int f=-1\cdot(-1 + e^{2})=1 - e^{2}$.
+\item (Đúng) $\int\limits_{0}^{2}\left(e^x\right)\,dx=F(2)-F(0)=-1 + e^{2}$.
+\item (Sai) Đổi cận thì đổi dấu: $\int_{2}^{0}f(x)\,dx=-\int_{0}^{2}f(x)\,dx=1 - e^{2}$.
+\item (Sai) Tính chất cộng cận: $\int_{0}^{1}f+\int_{1}^{2}f=\int_{0}^{2}f=-1 + e^{2}$, không phải - e^{2} - 1 + 2 e.
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 9----------%
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=-4\cdot 5^x$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True $\int\limits_{2}^{0}\left(-4\cdot 5^x\right)\,dx=\dfrac{96}{\ln 5}$}
+{\True $\int\limits_{0}^{2}\left(-4\cdot 5^x\right)\,dx=- \dfrac{96}{\ln 5}$}
+{$\int\limits_{0}^{2}\left(8\cdot 5^x\right)\,dx=- \dfrac{104}{\ln 5}$}
+{\True $\int_{0}^{1}f(x)\,dx+\int_{1}^{2}f(x)\,dx=- \dfrac{96}{\ln 5}$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Đổi cận thì đổi dấu: $\int_{2}^{0}f(x)\,dx=-\int_{0}^{2}f(x)\,dx=\dfrac{96}{\ln 5}$.
+\item (Đúng) $\int\limits_{0}^{2}\left(-4\cdot 5^x\right)\,dx=F(2)-F(0)=- \dfrac{96}{\ln 5}$.
+\item (Sai) $\int k f=k\int f=-2\cdot(- \dfrac{96}{\ln 5})=\dfrac{192}{\ln 5}$.
+\item (Đúng) Tính chất cộng cận: $\int_{0}^{1}f+\int_{1}^{2}f=\int_{0}^{2}f=- \dfrac{96}{\ln 5}$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%----------Câu 10----------%
+\begin{ex}
+% Mức: TH
+Tính $I=\int\limits_{0}^{\ln 4}e^x\,dx$.
+\shortans[4]{3}
+\loigiai{
+$I=e^x\Big|_0^{\ln 4}=(e^{\ln 4}-e^0)=(4-1)=3$.
+
+Vậy đáp số là $3$.
+}
+\end{ex}
+
+%----------Câu 11----------%
+\begin{ex}
+% Mức: TH
+Tính $I=\int\limits_{1}^{e^{2}}\dfrac{1}{x}\,dx$.
+\shortans[4]{2}
+\loigiai{
+$I=\ln|x|\Big|_1^{e^{2}}=(\ln e^{2}-\ln 1)=\cdot 2=2$.
+
+Vậy đáp số là $2$.
+}
+\end{ex}

@@ -1,0 +1,242 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài:  Bài 12. Tích phân · Tích phân của hàm đa thức và hàm lũy thừa
+% Số câu: 13
+% Nguồn: Claude tự soạn theo SGK Toán 12 Kết nối tri thức (Bài 12. Tích phân); đáp án được kiểm bằng phần mềm đại số
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%----------Câu 1----------%
+\begin{ex}
+% Mức: TH
+Tính tích phân $I=\int\limits_{0}^{4}\left(6x^4 - 6x^2\right)\,dx$.
+\choice
+{\True $\dfrac{5504}{5}$}
+{$\dfrac{6784}{5}$}
+{$1408$}
+{$- \dfrac{5504}{5}$}
+\loigiai{
+Ta có $\int f(x)\,dx=\dfrac{6}{5}x^5 - 2x^3+C$ nên
+
+$I=\left.\left(\dfrac{6}{5}x^5 - 2x^3\right)\right|_{0}^{4}=F(4)-F(0)=\dfrac{5504}{5}-0=\dfrac{5504}{5}$.
+
+Vậy $I=\dfrac{5504}{5}$.
+}
+\end{ex}
+
+%----------Câu 2----------%
+\begin{ex}
+% Mức: VD
+Cho $I=\int\limits_{0}^{3}\left(-4x^4 + 2x^3 + 3\right)\,dx$. Giá trị của $I$ là
+\choice
+{$- \dfrac{1629}{10}$}
+{\True $- \dfrac{1449}{10}$}
+{$- \dfrac{117}{5}$}
+{$\dfrac{1449}{10}$}
+\loigiai{
+Ta có $\int f(x)\,dx=-\dfrac{4}{5}x^5 + \dfrac{1}{2}x^4 + 3x+C$ nên
+
+$I=\left.\left(-\dfrac{4}{5}x^5 + \dfrac{1}{2}x^4 + 3x\right)\right|_{0}^{3}=F(3)-F(0)=(- \dfrac{1449}{10})-0=- \dfrac{1449}{10}$.
+
+Vậy $I=- \dfrac{1449}{10}$.
+}
+\end{ex}
+
+%----------Câu 3----------%
+\begin{ex}
+% Mức: VD
+Cho $I=\int\limits_{1}^{2}\left(x^4 - 3x + 5\right)\,dx$. Giá trị của $I$ là
+\choice
+{$- \dfrac{67}{10}$}
+{\True $\dfrac{67}{10}$}
+{$\dfrac{7}{2}$}
+{$\dfrac{141}{10}$}
+\loigiai{
+Ta có $\int f(x)\,dx=\dfrac{1}{5}x^5 - \dfrac{3}{2}x^2 + 5x+C$ nên
+
+$I=\left.\left(\dfrac{1}{5}x^5 - \dfrac{3}{2}x^2 + 5x\right)\right|_{1}^{2}=F(2)-F(1)=\dfrac{52}{5}-\dfrac{37}{10}=\dfrac{67}{10}$.
+
+Vậy $I=\dfrac{67}{10}$.
+}
+\end{ex}
+
+%----------Câu 4----------%
+\begin{ex}
+% Mức: VD
+Cho $I=\int\limits_{1}^{2}\left(-3x^3 + x^2 - 6\right)\,dx$. Giá trị của $I$ là
+\choice
+{$- \dfrac{107}{12}$}
+{$- \dfrac{111}{4}$}
+{$\dfrac{179}{12}$}
+{\True $- \dfrac{179}{12}$}
+\loigiai{
+Ta có $\int f(x)\,dx=-\dfrac{3}{4}x^4 + \dfrac{1}{3}x^3 - 6x+C$ nên
+
+$I=\left.\left(-\dfrac{3}{4}x^4 + \dfrac{1}{3}x^3 - 6x\right)\right|_{1}^{2}=F(2)-F(1)=(- \dfrac{64}{3})-(- \dfrac{77}{12})=- \dfrac{179}{12}$.
+
+Vậy $I=- \dfrac{179}{12}$.
+}
+\end{ex}
+
+%----------Câu 5----------%
+\begin{ex}
+% Mức: TH
+Tính tích phân $I=\int\limits_{1}^{4}\left(\sqrt{x} + \dfrac{4}{\sqrt{x}}\right)\,dx$.
+\choice
+{$\dfrac{2}{3}$}
+{$30$}
+{\True $\dfrac{38}{3}$}
+{$- \dfrac{38}{3}$}
+\loigiai{
+Ta có $\int f(x)\,dx=\dfrac{2}{3}x\sqrt{x} + 8\sqrt{x}+C$ nên
+
+$I=\left.\left(\dfrac{2}{3}x\sqrt{x} + 8\sqrt{x}\right)\right|_{1}^{4}=F(4)-F(1)=\dfrac{64}{3}-\dfrac{26}{3}=\dfrac{38}{3}$.
+
+Vậy $I=\dfrac{38}{3}$.
+}
+\end{ex}
+
+%----------Câu 6----------%
+\begin{ex}
+% Mức: VD
+Kết quả của phép tính $\int\limits_{1}^{8}\left(-3x^2 + \sqrt[3]{x} - \dfrac{4}{x^3} + \dfrac{2}{x}\right)\,dx$ là
+\choice
+{$\dfrac{16055}{32} - \ln 64$}
+{$- \dfrac{16775}{32} + \ln 64$}
+{\True $- \dfrac{16055}{32} + \ln 64$}
+{$- \dfrac{15943}{32} + \ln 64$}
+\loigiai{
+Ta có $\int f(x)\,dx=-x^3 + \dfrac{3}{4}x\sqrt[3]{x} + \dfrac{2}{x^2} + 2\ln|x|+C$ nên
+
+$I=\left.\left(-x^3 + \dfrac{3}{4}x\sqrt[3]{x} + \dfrac{2}{x^2} + 2\ln|x|\right)\right|_{1}^{8}=F(8)-F(1)=(- \dfrac{15999}{32} + \ln 64)-\dfrac{7}{4}=- \dfrac{16055}{32} + \ln 64$.
+
+Vậy $I=- \dfrac{16055}{32} + \ln 64$.
+}
+\end{ex}
+
+%----------Câu 7----------%
+\begin{ex}
+% Mức: VD
+Kết quả của phép tính $\int\limits_{1}^{4}\left(-x^3 - 2x\sqrt{x} + \dfrac{2}{x^2}\right)\,dx$ là
+\choice
+{$\dfrac{1741}{20}$}
+{$- \dfrac{1801}{20}$}
+{$- \dfrac{1863}{20}$}
+{\True $- \dfrac{1741}{20}$}
+\loigiai{
+Ta có $\int f(x)\,dx=-\dfrac{1}{4}x^4 - \dfrac{4}{5}x^2\sqrt{x} - \dfrac{2}{x}+C$ nên
+
+$I=\left.\left(-\dfrac{1}{4}x^4 - \dfrac{4}{5}x^2\sqrt{x} - \dfrac{2}{x}\right)\right|_{1}^{4}=F(4)-F(1)=(- \dfrac{901}{10})-(- \dfrac{61}{20})=- \dfrac{1741}{20}$.
+
+Vậy $I=- \dfrac{1741}{20}$.
+}
+\end{ex}
+
+%----------Câu 8----------%
+\begin{ex}
+% Mức: TH
+Cho $I=\int\limits_{1}^{8}\left(-5x^4 - 3x^3\right)\,dx$. Giá trị của $I$ là
+\choice
+{$- \dfrac{143367}{4}$}
+{$\dfrac{143353}{4}$}
+{\True $- \dfrac{143353}{4}$}
+{$- \dfrac{118783}{4}$}
+\loigiai{
+Ta có $\int f(x)\,dx=-x^5 - \dfrac{3}{4}x^4+C$ nên
+
+$I=\left.\left(-x^5 - \dfrac{3}{4}x^4\right)\right|_{1}^{8}=F(8)-F(1)=(-35840)-(- \dfrac{7}{4})=- \dfrac{143353}{4}$.
+
+Vậy $I=- \dfrac{143353}{4}$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%----------Câu 9----------%
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=-5x^4 + 6x^2$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True $\int\limits_{-1}^{1}\left(-5x^4 + 6x^2\right)\,dx=2$}
+{$\int\limits_{-1}^{1}\left(10x^4 - 12x^2\right)\,dx=0$}
+{$\int_{-1}^{0}f(x)\,dx+\int_{0}^{1}f(x)\,dx=0$}
+{$\int\limits_{1}^{-1}\left(-5x^4 + 6x^2\right)\,dx=2$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) $\int\limits_{-1}^{1}\left(-5x^4 + 6x^2\right)\,dx=F(1)-F(-1)=2$.
+\item (Sai) $\int k f=k\int f=-2\cdot(2)=-4$.
+\item (Sai) Tính chất cộng cận: $\int_{-1}^{0}f+\int_{0}^{1}f=\int_{-1}^{1}f=2$, không phải 0.
+\item (Sai) Đổi cận thì đổi dấu: $\int_{1}^{-1}f(x)\,dx=-\int_{-1}^{1}f(x)\,dx=-2$.
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 10----------%
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=-2x^4 + 2x^2$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{$\int\limits_{1}^{9}\left(-2x^4 + 2x^2\right)\,dx=\dfrac{347008}{15}$}
+{\True $\int_{1}^{5}f(x)\,dx+\int_{5}^{9}f(x)\,dx=- \dfrac{347008}{15}$}
+{\True $\int\limits_{9}^{1}\left(-2x^4 + 2x^2\right)\,dx=\dfrac{347008}{15}$}
+{\True $\int\limits_{1}^{9}\left(-6x^4 + 6x^2\right)\,dx=- \dfrac{347008}{5}$}
+\loigiai{
+\begin{itemchoice}
+\item (Sai) $\int\limits_{1}^{9}\left(-2x^4 + 2x^2\right)\,dx=F(9)-F(1)=- \dfrac{347008}{15}$.
+\item (Đúng) Tính chất cộng cận: $\int_{1}^{5}f+\int_{5}^{9}f=\int_{1}^{9}f=- \dfrac{347008}{15}$.
+\item (Đúng) Đổi cận thì đổi dấu: $\int_{9}^{1}f(x)\,dx=-\int_{1}^{9}f(x)\,dx=\dfrac{347008}{15}$.
+\item (Đúng) $\int k f=k\int f=3\cdot(- \dfrac{347008}{15})=- \dfrac{347008}{5}$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%----------Câu 11----------%
+\begin{ex}
+% Mức: VD
+Tính tích phân $I=\int\limits_{0}^{3}\left(4x^3 - 6x^2 + 2\right)\,dx$.
+\shortans[4]{33}
+\loigiai{
+Ta có $\int f(x)\,dx=x^4 - 2x^3 + 2x+C$ nên
+
+$I=\left.\left(x^4 - 2x^3 + 2x\right)\right|_{0}^{3}=F(3)-F(0)=33-0=33$.
+
+Vậy $I=33$.
+
+Vậy đáp số là $33$.
+}
+\end{ex}
+
+%----------Câu 12----------%
+\begin{ex}
+% Mức: TH
+Tính tích phân $I=\int\limits_{-2}^{2}\left(-8x^3 - 3\right)\,dx$.
+\shortans[4]{-12}
+\loigiai{
+Ta có $\int f(x)\,dx=-2x^4 - 3x+C$ nên
+
+$I=\left.\left(-2x^4 - 3x\right)\right|_{-2}^{2}=F(2)-F(-2)=(-38)-(-26)=-12$.
+
+Vậy $I=-12$.
+
+Vậy đáp số là $-12$.
+}
+\end{ex}
+
+%----------Câu 13----------%
+\begin{ex}
+% Mức: TH
+Tính tích phân $I=\int\limits_{1}^{9}\left(-3\sqrt{x} + \dfrac{3}{\sqrt{x}}\right)\,dx$.
+\shortans[4]{-40}
+\loigiai{
+Ta có $\int f(x)\,dx=-2x\sqrt{x} + 6\sqrt{x}+C$ nên
+
+$I=\left.\left(-2x\sqrt{x} + 6\sqrt{x}\right)\right|_{1}^{9}=F(9)-F(1)=(-36)-4=-40$.
+
+Vậy $I=-40$.
+
+Vậy đáp số là $-40$.
+}
+\end{ex}

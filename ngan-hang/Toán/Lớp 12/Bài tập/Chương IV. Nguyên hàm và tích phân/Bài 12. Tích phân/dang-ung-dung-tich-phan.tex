@@ -1,0 +1,190 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài:  Bài 12. Tích phân · Ứng dụng của tích phân trong thực tế
+% Số câu: 12
+% Nguồn: Claude tự soạn theo SGK Toán 12 Kết nối tri thức (Bài 12. Tích phân); đáp án được kiểm bằng phần mềm đại số
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%----------Câu 1----------%
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với vận tốc $v(t)=4t + 5$ (m/s), $t$ tính bằng giây. Quãng đường vật đi được từ $t=0$ đến $t=3$ là
+\choice
+{$29$ m}
+{$17$ m}
+{\True $33$ m}
+{$38$ m}
+\loigiai{
+$s=\int_{0}^{3}\left(4t + 5\right)dt=\left(2t^2 + 5t\right)\Big|_{0}^{3}=33$ (m).
+}
+\end{ex}
+
+%----------Câu 2----------%
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với vận tốc $v(t)=4t + 5$ (m/s), $t$ tính bằng giây. Quãng đường vật đi được từ $t=0$ đến $t=3$ là
+\choice
+{\True $33$ m}
+{$38$ m}
+{$29$ m}
+{$17$ m}
+\loigiai{
+$s=\int_{0}^{3}\left(4t + 5\right)dt=\left(2t^2 + 5t\right)\Big|_{0}^{3}=33$ (m).
+}
+\end{ex}
+
+%----------Câu 3----------%
+\begin{ex}
+% Mức: VD
+Tính tích phân $I=\int\limits_{0}^{2}|x^2-1|\,dx$.
+\choice
+{$\dfrac{2}{3}$}
+{$-2$}
+{\True $2$}
+{$3$}
+\loigiai{
+Ta có $x^2-1=0\Leftrightarrow x=\pm 1$; trên $[0;2]$ chỉ có nghiệm $x=1$.
+
+$I=\int_0^{1}(1-x^2)\,dx+\int_{1}^{2}(x^2-1)\,dx=\dfrac{2}{3}+\dfrac{4}{3}=2$.
+
+Vậy $I=2$.
+}
+\end{ex}
+
+%----------Câu 4----------%
+\begin{ex}
+% Mức: VD
+Tính tích phân $I=\int\limits_{0}^{3}|x-1|\,dx$.
+\choice
+{$\dfrac{3}{2}$}
+{\True $\dfrac{5}{2}$}
+{$\dfrac{7}{2}$}
+{$- \dfrac{5}{2}$}
+\loigiai{
+Vì $x-1=0\Leftrightarrow x=1\in(0;3)$ nên
+
+$I=\int_{0}^{1}(1-x)\,dx+\int_{1}^{3}(x-1)\,dx$
+
+$=\dfrac{1}{2}+2=\dfrac{5}{2}$.
+
+Vậy $I=\dfrac{5}{2}$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%----------Câu 5----------%
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với vận tốc $v(t)=6t + 4$ (m/s), $t$ tính bằng giây. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Vị trí của vật tại thời điểm $t$ (khi $s(0)=0$) là $s(t)=3t^2 + 4t$}
+{\True Quãng đường vật đi được trong $5$ giây đầu bằng tổng quãng đường trong hai khoảng $[0;2]$ và $[2;5]$, tức là $95$ m}
+{Quãng đường vật đi được trong $2$ giây đầu tiên là $22$ m}
+{Quãng đường vật đi được từ giây thứ $2$ đến giây thứ $5$ là $72$ m}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) $s(t)=\int v(t)\,dt=3t^2 + 4t$.
+\item (Đúng) $\int_0^5=\int_0^2+\int_2^5=20+75=95$ (m).
+\item (Sai) $\int_0^2 v(t)\,dt=20$ (m).
+\item (Sai) $\int_2^5 v(t)\,dt=75$ (m).
+\end{itemchoice}
+}
+\end{ex}
+
+%----------Câu 6----------%
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với vận tốc $v(t)=2t + 2$ (m/s), $t$ tính bằng giây. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Quãng đường vật đi được trong $2$ giây đầu tiên là $8$ m}
+{Quãng đường vật đi được trong $5$ giây đầu bằng tổng quãng đường trong hai khoảng $[0;2]$ và $[2;5]$, tức là $216$ m}
+{\True Quãng đường vật đi được từ giây thứ $2$ đến giây thứ $5$ là $27$ m}
+{Vị trí của vật tại thời điểm $t$ (khi $s(0)=0$) là $s(t)=2t^2 + 2t$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) $\int_0^2 v(t)\,dt=8$ (m).
+\item (Sai) $\int_0^5=\int_0^2+\int_2^5=8+27=35$ (m).
+\item (Đúng) $\int_2^5 v(t)\,dt=27$ (m).
+\item (Sai) $s(t)=\int v(t)\,dt=t^2 + 2t$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%----------Câu 7----------%
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với vận tốc $v(t)=6t + 1$ (m/s), $t$ là thời gian tính bằng giây. Tính quãng đường (theo mét) vật đi được từ thời điểm $t=1$ giây đến thời điểm $t=4$ giây.
+\shortans[4]{48}
+\loigiai{
+Vì $v(t)>0$ nên quãng đường là $s=\int_{1}^{4}\left(6t + 1\right)dt=\left(3t^2 + t\right)\Big|_{1}^{4}=48$ (m).
+
+Vậy đáp số là $48$.
+}
+\end{ex}
+
+%----------Câu 8----------%
+\begin{ex}
+% Mức: VDC
+Một vật chuyển động thẳng với vận tốc $v(t)=2(4-t)$ (m/s), $t$ là thời gian tính bằng giây. Tính quãng đường (theo mét) vật đi được trong khoảng thời gian từ $t=0$ đến $t=8$ (giây).
+\shortans[4]{32}
+\loigiai{
+Vận tốc đổi dấu tại $t=4$: $v(t)\ge0$ khi $0\le t\le 4$ và $v(t)<0$ khi $t>4$.
+
+Quãng đường là $s=\int_0^{8}|v(t)|\,dt=\int_0^{4}2(4-t)\,dt+\int_{4}^{8}2(t-4)\,dt=16+16=32$ (m).
+
+Vậy đáp số là $32$.
+}
+\end{ex}
+
+%----------Câu 9----------%
+\begin{ex}
+% Mức: TH
+Tốc độ tăng dân số của một thị trấn là $P'(t)=4t + 10$ (người/năm), $t$ là số năm. Tính số dân tăng thêm của thị trấn từ năm thứ $1$ đến năm thứ $5$.
+\shortans[4]{88}
+\loigiai{
+Đại lượng cần tìm là $\int_{1}^{5}P'(t)\,dt$ $=\int_{1}^{5}\left(4t + 10\right)dt=\left(2t^2 + 10t\right)\Big|_{1}^{5}=88$ (người).
+
+Vậy đáp số là $88$.
+}
+\end{ex}
+
+%----------Câu 10----------%
+\begin{ex}
+% Mức: TH
+Công suất tiêu thụ điện của một khu phố tại thời điểm $t$ giờ là $p(t)=2x + 20$ (kW). Tính điện năng (kWh) tiêu thụ từ thời điểm $t=0$ đến $t=2$ (điện năng bằng tích phân của công suất theo thời gian).
+\shortans[4]{44}
+\loigiai{
+Đại lượng cần tìm là $\int_{0}^{2}p(t)\,dt$ $=\int_{0}^{2}\left(2x + 20\right)dt=\left(t^2 + 20t\right)\Big|_{0}^{2}=44$ (kWh).
+
+Vậy đáp số là $44$.
+}
+\end{ex}
+
+%----------Câu 11----------%
+\begin{ex}
+% Mức: TH
+Tốc độ tăng dân số của một thị trấn là $P'(t)=2t + 10$ (người/năm), $t$ là số năm. Tính số dân tăng thêm của thị trấn từ năm thứ $0$ đến năm thứ $2$.
+\shortans[4]{24}
+\loigiai{
+Đại lượng cần tìm là $\int_{0}^{2}P'(t)\,dt$ $=\int_{0}^{2}\left(2t + 10\right)dt=\left(t^2 + 10t\right)\Big|_{0}^{2}=24$ (người).
+
+Vậy đáp số là $24$.
+}
+\end{ex}
+
+%----------Câu 12----------%
+\begin{ex}
+% Mức: TH
+Chi phí biên để sản xuất thêm một sản phẩm là $C'(x)=6x + 5$ (nghìn đồng/sản phẩm) khi đã sản xuất $x$ sản phẩm. Tính chi phí tăng thêm (nghìn đồng) khi sản lượng tăng từ $2$ lên $4$ sản phẩm.
+\shortans[4]{46}
+\loigiai{
+Đại lượng cần tìm là $C(4)-C(2)=\int_{2}^{4}C'(x)\,dx$ $=\int_{2}^{4}\left(6x + 5\right)dx=\left(3x^2 + 5x\right)\Big|_{2}^{4}=46$ (nghìn đồng).
+
+Vậy đáp số là $46$.
+}
+\end{ex}

@@ -1,0 +1,78 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài: Bài 12. Tích phân
+% Loại: Dạng mẫu · phương pháp giải
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Dạng bài tập mẫu}
+
+\subsubsection{Dạng 1. Tính tích phân bằng định nghĩa}
+
+\begin{phuongphap}
+\begin{enumerate}
+	\item Tìm một nguyên hàm $F(x)$ của $f(x)$ (dùng bảng nguyên hàm và tính chất).
+	\item Tính $F(b)-F(a)$.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Bài mẫu.} Tính $I=\displaystyle\int_0^{\frac{\pi}{2}}\left(2\cos x+3x^2\right)dx$.
+
+\loigiai{
+$I=\left(2\sin x+x^3\right)\Big|_0^{\frac{\pi}{2}}=2+\dfrac{\pi^3}{8}$.
+}
+\end{vidumau}
+
+\subsubsection{Dạng 2. Tích phân chứa dấu giá trị tuyệt đối, hàm nhiều biểu thức}
+
+\begin{phuongphap}
+\begin{enumerate}
+	\item Giải $f(x)=0$ trên $[a;b]$, lập bảng xét dấu để bỏ dấu giá trị tuyệt đối.
+	\item Tách tích phân tại các nghiệm: $\int_a^b=\int_a^c+\int_c^b$.
+	\item Tính từng tích phân rồi cộng lại.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Bài mẫu.} Tính $I=\displaystyle\int_0^3|x-1|\,dx$.
+
+\loigiai{
+$I=\int_0^1(1-x)\,dx+\int_1^3(x-1)\,dx=\dfrac12+2=\dfrac52$.
+}
+\end{vidumau}
+
+\subsubsection{Dạng 3. Tính tích phân từ giá trị tích phân cho trước}
+
+\begin{phuongphap}
+\begin{enumerate}
+	\item Viết biểu thức cần tính theo các tích phân đã cho, dùng tính chất: tổng, hiệu, nhân hằng số, đổi cận, tách cận.
+	\item Thay giá trị đã biết.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Bài mẫu.} Cho $\int_0^2 f(x)\,dx=3$ và $\int_0^2 g(x)\,dx=-1$. Tính $\int_0^2\left[2f(x)-3g(x)\right]dx$.
+
+\loigiai{
+$=2\cdot3-3\cdot(-1)=9$.
+}
+\end{vidumau}
+
+\subsubsection{Dạng 4. Ứng dụng: quãng đường, lượng thay đổi}
+
+\begin{phuongphap}
+\begin{enumerate}
+	\item Lượng thay đổi của $Q(t)$ từ $t_1$ đến $t_2$ là $Q(t_2)-Q(t_1)=\int_{t_1}^{t_2}Q'(t)\,dt$.
+	\item Quãng đường: $s=\int_{t_1}^{t_2}|v(t)|\,dt$; nếu $v(t)$ đổi dấu thì tách tại nghiệm của $v(t)=0$.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Bài mẫu.} Vật chuyển động với $v(t)=4-2t$ (m/s). Tính quãng đường đi được trong $4$ giây đầu.
+
+\loigiai{
+$v(t)=0\Leftrightarrow t=2$. $s=\int_0^2(4-2t)\,dt+\int_2^4(2t-4)\,dt=4+4=8$ (m).
+}
+\end{vidumau}

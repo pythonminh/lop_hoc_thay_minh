@@ -1,0 +1,39 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài: Bài 12. Tích phân
+% Loại: Lý thuyết
+
+\subsection{Lý thuyết cần nhớ}
+
+\subsubsection{Khái niệm tích phân}
+\begin{kienthuc}
+\begin{itemize}
+	\item Cho $f(x)$ là hàm số liên tục trên đoạn $[a;b]$ và $F(x)$ là một nguyên hàm của $f(x)$ trên $[a;b]$. Hiệu số $F(b)-F(a)$ gọi là \textbf{tích phân} của $f(x)$ từ $a$ đến $b$, kí hiệu
+	\[
+	\int_a^b f(x)\,dx=F(x)\Big|_a^b=F(b)-F(a).
+	\]
+	\item $a$ gọi là \textbf{cận dưới}, $b$ gọi là \textbf{cận trên}; $f(x)$ là hàm số dưới dấu tích phân.
+	\item Giá trị của tích phân không phụ thuộc vào việc chọn nguyên hàm (hằng số $C$ bị triệt tiêu) và không phụ thuộc kí hiệu biến: $\int_a^b f(x)\,dx=\int_a^b f(t)\,dt$.
+\end{itemize}
+\end{kienthuc}
+
+\subsubsection{Tính chất của tích phân}
+\begin{kienthuc}
+Cho $f(x)$, $g(x)$ liên tục trên $[a;b]$, $k$ là hằng số. Khi đó
+\[
+\begin{aligned}
+&\int_a^a f(x)\,dx=0, &&\int_b^a f(x)\,dx=-\int_a^b f(x)\,dx,\\
+&\int_a^b kf(x)\,dx=k\int_a^b f(x)\,dx, &&\int_a^b\left[f(x)\pm g(x)\right]dx=\int_a^b f(x)\,dx\pm\int_a^b g(x)\,dx,\\
+&\int_a^b f(x)\,dx=\int_a^c f(x)\,dx+\int_c^b f(x)\,dx &&(c\in[a;b]).
+\end{aligned}
+\]
+\end{kienthuc}
+
+\begin{chuy}
+	\begin{itemize}
+	\item Tích phân của một tích (hoặc một thương) không bằng tích (hoặc thương) các tích phân.
+	\item Với hàm chứa dấu giá trị tuyệt đối $|f(x)|$: tìm nghiệm của $f(x)=0$ trong $[a;b]$, xét dấu rồi tách tích phân theo các khoảng đó.
+	\item Nếu $v(t)$ là vận tốc của vật chuyển động thẳng thì quãng đường đi được từ $t_1$ đến $t_2$ là $s=\int_{t_1}^{t_2}|v(t)|\,dt$ (nếu $v(t)\ge0$ thì bỏ dấu giá trị tuyệt đối).
+	\end{itemize}
+\end{chuy}
