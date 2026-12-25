@@ -1,0 +1,46 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IX. Tính xác suất theo định nghĩa cổ điển
+% Bài: Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Tính xác suất bằng tổ hợp}
+\begin{phuongphap}
+Chọn đồng thời, không kể thứ tự: dùng tổ hợp. Có thứ tự hoặc chức vụ: dùng chỉnh hợp, hoán vị. Nhiều nhóm thì nhân số cách chọn của từng nhóm. Tử và mẫu phải đếm cùng một kiểu.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Lấy $2$ bi từ hộp $4$ đỏ, $6$ xanh. Tính xác suất được $2$ bi đỏ.
+
+\textit{Lời giải.}
+
+$\dfrac{C_4^2}{C_{10}^2}=\dfrac6{45}=\dfrac2{15}$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Tính xác suất bằng sơ đồ hình cây}
+\begin{phuongphap}
+Vẽ mỗi giai đoạn một tầng nhánh. Mỗi đường đi từ gốc đến ngọn là một kết quả. Đếm tất cả các đường đi và các đường đi thuận lợi.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tung đồng xu $3$ lần. Tính xác suất có đúng một mặt sấp.
+
+\textit{Lời giải.}
+
+$8$ đường đi, $3$ đường thuận lợi: $\dfrac38$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Tính xác suất qua biến cố đối}
+\begin{phuongphap}
+Khi biến cố có nhiều trường hợp (“ít nhất”, “có”), tính xác suất biến cố đối rồi lấy $1$ trừ đi.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Lấy $2$ bi từ hộp $3$ đỏ, $2$ xanh. Tính xác suất có ít nhất một bi đỏ.
+
+\textit{Lời giải.}
+
+$1-\dfrac{C_2^2}{C_5^2}=\dfrac9{10}$.
+\end{vidumau}

@@ -1,0 +1,166 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IX. Tính xác suất theo định nghĩa cổ điển
+% Bài: Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
+% Số câu: 10
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Tính xác suất bằng tổ hợp}
+\begin{ex}
+% Mức: NB
+Chọn ngẫu nhiên $2$ học sinh từ nhóm $10$ học sinh. Số phần tử của không gian mẫu là
+\choice
+{\True $45$}
+{$90$}
+{$20$}
+{$100$}
+\loigiai{
+$C_{10}^2=45$.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Tính xác suất bằng tổ hợp}
+\begin{ex}
+% Mức: TH
+Một hộp có $5$ bi xanh và $3$ bi đỏ. Lấy ngẫu nhiên $2$ bi. Xác suất để hai bi khác màu là
+\choice
+{$\dfrac{13}{28}$}
+{$\dfrac{15}{56}$}
+{\True $\dfrac{15}{28}$}
+{$\dfrac38$}
+\loigiai{
+$\dfrac{5\cdot3}{C_8^2}=\dfrac{15}{28}$.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Tính xác suất bằng tổ hợp}
+\begin{ex}
+% Mức: VD
+Xếp ngẫu nhiên $3$ bạn nam và $2$ bạn nữ thành một hàng. Xác suất để hai bạn nữ đứng cạnh nhau là
+\choice
+{\True $\dfrac25$}
+{$\dfrac15$}
+{$\dfrac35$}
+{$\dfrac1{10}$}
+\loigiai{
+$\dfrac{2!\cdot4!}{5!}=\dfrac25$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Tính xác suất bằng sơ đồ hình cây}
+\begin{ex}
+% Mức: TH
+Gia đình có $3$ người con. Giả sử khả năng sinh con trai, con gái như nhau. Xác suất để có đúng $2$ con gái là
+\choice
+{$\dfrac14$}
+{\True $\dfrac38$}
+{$\dfrac12$}
+{$\dfrac23$}
+\loigiai{
+Sơ đồ hình cây có $8$ kết quả, trong đó $3$ kết quả có đúng $2$ con gái.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Tính xác suất bằng sơ đồ hình cây}
+\begin{ex}
+% Mức: TH
+Có hai túi: túi I đựng thẻ số $1$, $2$; túi II đựng thẻ số $1$, $2$, $3$. Rút ngẫu nhiên từ mỗi túi một thẻ. Xác suất để tổng hai số bằng $4$ là
+\choice
+{$\dfrac16$}
+{\True $\dfrac13$}
+{$\dfrac12$}
+{$\dfrac23$}
+\loigiai{
+Có $6$ kết quả, thuận lợi: $(1;3)$, $(2;2)$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Tính xác suất qua biến cố đối}
+\begin{ex}
+% Mức: VD
+Một lô hàng có $12$ sản phẩm, trong đó $2$ phế phẩm. Lấy ngẫu nhiên $3$ sản phẩm. Xác suất để có ít nhất một phế phẩm là
+\choice
+{$\dfrac6{11}$}
+{$\dfrac12$}
+{$\dfrac1{22}$}
+{\True $\dfrac5{11}$}
+\loigiai{
+$1-\dfrac{C_{10}^3}{C_{12}^3}=1-\dfrac{120}{220}=\dfrac5{11}$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 7 ===%
+\dangbt{Tính xác suất bằng tổ hợp}
+\begin{ex}
+% Mức: TH
+Một đội văn nghệ có $6$ nam và $5$ nữ. Chọn ngẫu nhiên $4$ bạn đi biểu diễn.
+\choiceTF
+{\True Số cách chọn là $330$.}
+{\True Xác suất chọn được $2$ nam và $2$ nữ là $\dfrac5{11}$.}
+{Xác suất chọn được toàn nam là $\dfrac1{66}$.}
+{\True Xác suất chọn được ít nhất một nữ là $\dfrac{21}{22}$.}
+\loigiai{
+\begin{itemchoice}
+\item $C_{11}^4=330$.
+\item $\dfrac{15\cdot10}{330}=\dfrac5{11}$.
+\item $\dfrac{C_6^4}{330}=\dfrac{15}{330}=\dfrac1{22}$.
+\item $1-\dfrac1{22}$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Tính xác suất bằng sơ đồ hình cây}
+\begin{ex}
+% Mức: VD
+Bạn Hà có $3$ áo (trắng, xanh, vàng), $2$ quần (đen, xanh) và $2$ đôi giày (trắng, đen). Hà chọn ngẫu nhiên một bộ gồm một áo, một quần, một đôi giày.
+\choiceTF
+{\True Có $12$ bộ khác nhau.}
+{\True Xác suất chọn được áo trắng là $\dfrac13$.}
+{\True Xác suất để áo và quần cùng màu xanh là $\dfrac16$.}
+{Xác suất để bộ đồ không có vật nào màu đen là $\dfrac13$.}
+\loigiai{
+\begin{itemchoice}
+\item $3\cdot2\cdot2=12$.
+\item $\dfrac4{12}$.
+\item Có $2$ bộ (giày trắng hoặc đen).
+\item Quần xanh, giày trắng, áo tuỳ ý: $3$ bộ, xác suất $\dfrac14$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 9 ===%
+\dangbt{Tính xác suất bằng tổ hợp}
+\begin{ex}
+% Mức: TH
+Một tổ có $4$ nam và $6$ nữ. Chọn ngẫu nhiên $1$ tổ trưởng và $1$ tổ phó. Tính xác suất để cả hai là nữ. Kết quả làm tròn đến hàng phần trăm.
+\shortans{0{,}33}
+\loigiai{
+$\dfrac{6\cdot5}{10\cdot9}=\dfrac13\approx0{,}33$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Tính xác suất qua biến cố đối}
+\begin{ex}
+% Mức: VD
+Bốn bạn độc lập chọn ngẫu nhiên mỗi người một trong các số $1;2;3;4;5$. Tính xác suất để có ít nhất hai bạn chọn cùng số. Kết quả làm tròn đến hàng phần trăm.
+\shortans{0{,}81}
+\loigiai{
+$1-\dfrac{5\cdot4\cdot3\cdot2}{5^4}=1-0{,}192$ $=0{,}808\approx0{,}81$.
+}
+\end{ex}

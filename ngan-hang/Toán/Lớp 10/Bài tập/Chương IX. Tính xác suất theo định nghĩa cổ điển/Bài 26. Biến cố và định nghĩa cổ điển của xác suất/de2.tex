@@ -1,0 +1,166 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IX. Tính xác suất theo định nghĩa cổ điển
+% Bài: Bài 26. Biến cố và định nghĩa cổ điển của xác suất
+% Số câu: 10
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Mô tả không gian mẫu, biến cố}
+\begin{ex}
+% Mức: NB
+Gieo một đồng xu rồi gieo một con xúc xắc. Số phần tử của không gian mẫu là
+\choice
+{$8$}
+{$6$}
+{$36$}
+{\True $12$}
+\loigiai{
+$2\cdot6=12$.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Mô tả không gian mẫu, biến cố}
+\begin{ex}
+% Mức: NB
+Gieo một con xúc xắc. Biến cố $A$: “Số chấm nhỏ hơn $3$”. Tập hợp mô tả $A$ là
+\choice
+{$\{1;2;3\}$}
+{$\{3\}$}
+{\True $\{1;2\}$}
+{$\{4;5;6\}$}
+\loigiai{
+Các số chấm nhỏ hơn $3$ là $1$ và $2$.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Biến cố đối và nguyên lí xác suất bé}
+\begin{ex}
+% Mức: NB
+Biến cố đối của biến cố $A$ là $\overline A$. Công thức nào sau đây đúng?
+\choice
+{\True $P(\overline A)=1-P(A)$}
+{$P(\overline A)=P(A)$}
+{$P(\overline A)=1+P(A)$}
+{$P(\overline A)=-P(A)$}
+\loigiai{
+Tổng xác suất của hai biến cố đối nhau bằng $1$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Biến cố đối và nguyên lí xác suất bé}
+\begin{ex}
+% Mức: TH
+Gieo một con xúc xắc hai lần. Biến cố đối của biến cố “Có ít nhất một lần xuất hiện mặt $6$ chấm” là
+\choice
+{\True “Không lần nào xuất hiện mặt $6$ chấm”}
+{“Cả hai lần xuất hiện mặt $6$ chấm”}
+{“Có đúng một lần xuất hiện mặt $6$ chấm”}
+{“Có nhiều nhất một lần xuất hiện mặt $6$ chấm”}
+\loigiai{
+Phủ định của “có ít nhất một” là “không có”.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Tính xác suất theo định nghĩa cổ điển}
+\begin{ex}
+% Mức: TH
+Rút ngẫu nhiên một lá bài từ bộ bài $52$ lá. Xác suất rút được lá át là
+\choice
+{$\dfrac1{52}$}
+{\True $\dfrac1{13}$}
+{$\dfrac14$}
+{$\dfrac1{12}$}
+\loigiai{
+Có $4$ lá át: $\dfrac4{52}=\dfrac1{13}$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Tính xác suất theo định nghĩa cổ điển}
+\begin{ex}
+% Mức: VD
+Gieo hai con xúc xắc cân đối. Xác suất để tích số chấm bằng $12$ là
+\choice
+{$\dfrac1{12}$}
+{\True $\dfrac19$}
+{$\dfrac1{18}$}
+{$\dfrac16$}
+\loigiai{
+Có $4$ kết quả: $(2;6)$, $(6;2)$, $(3;4)$, $(4;3)$. Xác suất $\dfrac4{36}=\dfrac19$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 7 ===%
+\dangbt{Tính xác suất theo định nghĩa cổ điển}
+\begin{ex}
+% Mức: TH
+Gieo đồng thời hai con xúc xắc cân đối.
+\choiceTF
+{\True Không gian mẫu có $36$ phần tử.}
+{\True Xác suất để hai mặt có số chấm bằng nhau là $\dfrac16$.}
+{Xác suất để tổng số chấm bằng $8$ là $\dfrac16$.}
+{\True Xác suất để có ít nhất một mặt $6$ chấm là $\dfrac{11}{36}$.}
+\loigiai{
+\begin{itemchoice}
+\item $6\cdot6=36$.
+\item Có $6$ kết quả.
+\item Có $5$ kết quả nên xác suất là $\dfrac5{36}$.
+\item $1-\dfrac{25}{36}=\dfrac{11}{36}$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Biến cố đối và nguyên lí xác suất bé}
+\begin{ex}
+% Mức: TH
+Một hộp có $20$ tấm thẻ đánh số từ $1$ đến $20$. Rút ngẫu nhiên một thẻ. Gọi $A$ là biến cố “Số ghi trên thẻ chia hết cho $3$”.
+\choiceTF
+{\True $n(\Omega)=20$.}
+{\True $n(A)=6$.}
+{\True $P(\overline A)=0{,}7$.}
+{$\overline A$ là biến cố “Số ghi trên thẻ chia cho $3$ dư $1$”.}
+\loigiai{
+\begin{itemchoice}
+\item Có $20$ thẻ.
+\item Các số $3;6;9;12;15;18$.
+\item $1-\dfrac6{20}=0{,}7$.
+\item $\overline A$ là “Số ghi trên thẻ không chia hết cho $3$”, gồm cả trường hợp dư $2$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 9 ===%
+\dangbt{Tính xác suất theo định nghĩa cổ điển}
+\begin{ex}
+% Mức: TH
+Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Tính xác suất để số đó chia hết cho $5$.
+\shortans{0{,}2}
+\loigiai{
+Có $90$ số có hai chữ số, trong đó $18$ số chia hết cho $5$: $\dfrac{18}{90}=0{,}2$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Biến cố đối và nguyên lí xác suất bé}
+\begin{ex}
+% Mức: VD
+Xếp ngẫu nhiên $4$ bạn, trong đó có An và Bình, thành một hàng ngang. Tính xác suất để An và Bình \textbf{không} đứng cạnh nhau.
+\shortans{0{,}5}
+\loigiai{
+Số cách xếp để hai bạn đứng cạnh nhau là $2\cdot3!=12$, xác suất $\dfrac{12}{24}=0{,}5$. Xác suất cần tìm $1-0{,}5=0{,}5$.
+}
+\end{ex}

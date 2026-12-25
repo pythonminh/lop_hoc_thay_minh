@@ -293,6 +293,7 @@
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
   const NEWS = [
+    ["164", "26/12/2026", ["Toán 10: bù câu hỏi cho Bài 4, 5, 25, 26, 27 và bài bổ trợ chương V; thêm Phương pháp cho Bài 17 đến Bài 27."]],
     ["163", "26/12/2026", ["Toán 10: chuyên đề 3 (Elip, Hypebol, Parabol, Sự thống nhất giữa ba đường conic) có lý thuyết, phương pháp, đủ 3 loại bài tập."]],
     ["162", "26/12/2026", ["Toán 10: chuyên đề 1 (Hệ phương trình bậc nhất ba ẩn) và chuyên đề 2 (Quy nạp, Nhị thức Newton) có lý thuyết, phương pháp, đủ 3 loại bài tập."]],
     ["161", "26/12/2026", ["Toán 11: chuyên đề Phép biến hình có lý thuyết, phương pháp, đủ 3 loại bài tập cho cả 7 bài (thêm mới Bài 3 Phép đối xứng trục); bù trắc nghiệm cho Bài 1, Bài 2 lượng giác."]],

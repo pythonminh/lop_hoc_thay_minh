@@ -1,0 +1,58 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VIII. Đại số tổ hợp
+% Bài: Bài 24. Hoán vị, chỉnh hợp và tổ hợp
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+\begin{phuongphap}
+Xếp thứ tự tất cả $n$ phần tử: $P_n=n!$. Chọn $k$ phần tử \textbf{có} thứ tự: $A_n^k=\dfrac{n!}{(n-k)!}$. Chọn $k$ phần tử \textbf{không} kể thứ tự: $C_n^k=\dfrac{n!}{k!(n-k)!}$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Chọn lớp trưởng và lớp phó từ $10$ bạn có bao nhiêu cách?
+
+\textit{Lời giải.}
+
+Có thứ tự: $A_{10}^2=90$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Bài toán chọn có điều kiện}
+\begin{phuongphap}
+Chia trường hợp theo số phần tử của mỗi nhóm rồi cộng lại; hoặc lấy tổng số cách trừ đi số cách không thoả mãn khi gặp “ít nhất”.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Chọn $3$ bạn từ $4$ nam, $3$ nữ có ít nhất $1$ nữ.
+
+\textit{Lời giải.}
+
+$C_7^3-C_4^3=35-4=31$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Bài toán xếp chỗ}
+\begin{phuongphap}
+Các phần tử đứng cạnh nhau: gộp thành một khối rồi nhân với số cách xếp trong khối. Không đứng cạnh nhau: xếp các phần tử còn lại trước, rồi chọn khoảng trống.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Xếp $5$ người thành hàng, trong đó $A$, $B$ đứng cạnh nhau.
+
+\textit{Lời giải.}
+
+$4!\cdot2!=48$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Đếm hình học}
+\begin{phuongphap}
+Hai điểm tạo một đoạn thẳng: $C_n^2$. Ba điểm không thẳng hàng tạo một tam giác: $C_n^3$. Có thứ tự (vectơ): $A_n^2$. Trừ các bộ điểm thẳng hàng.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Từ $6$ điểm không có ba điểm nào thẳng hàng tạo được bao nhiêu tam giác?
+
+\textit{Lời giải.}
+
+$C_6^3=20$.
+\end{vidumau}
