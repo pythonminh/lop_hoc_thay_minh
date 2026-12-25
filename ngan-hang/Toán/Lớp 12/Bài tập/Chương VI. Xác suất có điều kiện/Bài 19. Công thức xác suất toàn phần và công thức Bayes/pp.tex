@@ -1,0 +1,62 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương VI. Xác suất có điều kiện
+% Bài: Bài 19. Công thức xác suất toàn phần và công thức Bayes
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt trong chương trình môn Toán lớp 12
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Nhận biết công thức xác suất toàn phần, công thức Bayes}
+\begin{phuongphap}
+Đặt $B$ là biến cố xảy ra trước (nguyên nhân), $A$ là biến cố xảy ra sau (kết quả). Hỏi $P(A)$ thì dùng công thức xác suất toàn phần, hỏi $P(B\mid A)$ thì dùng công thức Bayes.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Biết $P(B)=0{,}5$, $P(A\mid B)=0{,}4$, $P(A)=0{,}25$. Tính $P(B\mid A)$.
+
+\textit{Lời giải.}
+
+$\dfrac{0{,}5\cdot0{,}4}{0{,}25}=0{,}8$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Tính xác suất bằng công thức xác suất toàn phần}
+\begin{phuongphap}
+\begin{enumerate}
+\item Gọi tên $B$, $\overline B$ (hai trường hợp) và $A$.
+\item Ghi $P(B)$, $P\left(\overline B\right)$, $P(A\mid B)$, $P\left(A\mid\overline B\right)$ lên sơ đồ cây.
+\item Nhân dọc nhánh, cộng các nhánh có $A$.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tổ 1 chiếm $30\%$ lớp và có $50\%$ học sinh giỏi, phần còn lại của lớp có $20\%$ học sinh giỏi. Tính tỉ lệ học sinh giỏi của lớp.
+
+\textit{Lời giải.}
+
+$0{,}3\cdot0{,}5+0{,}7\cdot0{,}2=0{,}29$, tức là $29\%$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Tính xác suất bằng công thức Bayes}
+\begin{phuongphap}
+Tính $P(A)$ bằng công thức xác suất toàn phần trước. Sau đó lấy tích của nhánh cần tìm chia cho $P(A)$. Có thể thử lại: $P(B\mid A)+P\left(\overline B\mid A\right)=1$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Với ví dụ ở Dạng 2, chọn được một học sinh giỏi. Tính xác suất bạn đó thuộc tổ 1 (làm tròn đến hàng phần trăm).
+
+\textit{Lời giải.}
+
+$\dfrac{0{,}15}{0{,}29}\approx0{,}52$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Bài toán thực tế}
+\begin{phuongphap}
+Đổi phần trăm thành xác suất, chú ý phần trăm tính trên nhóm nào. Nếu khó hình dung, giả sử có $1\,000$ hoặc $10\,000$ người rồi lập bảng $2\times2$ để đếm.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Bệnh có tỉ lệ mắc $10\%$; dương tính ở $90\%$ người bệnh và $10\%$ người không bệnh. Trong $1\,000$ người, có bao nhiêu người dương tính và bao nhiêu trong số đó mắc bệnh?
+
+\textit{Lời giải.}
+
+$100$ người bệnh có $90$ người dương tính, $900$ người không bệnh có $90$ người dương tính. Có $180$ người dương tính, trong đó $90$ người mắc bệnh, tức là $50\%$.
+\end{vidumau}

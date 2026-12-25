@@ -1,0 +1,430 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương VI. Xác suất có điều kiện
+% Bài: Bài 19. Công thức xác suất toàn phần và công thức Bayes
+% Số câu: 28
+% Nguồn: AI soạn theo yêu cầu cần đạt trong chương trình môn Toán lớp 12, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập (18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn)}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Nhận biết công thức xác suất toàn phần, công thức Bayes}
+\begin{ex}
+% Mức: NB
+Cho hai biến cố $A$, $B$ với $0<P(B)<1$. Công thức xác suất toàn phần là
+\choice
+{\True $P(A)=P(B)\cdot P(A\mid B)+P\left(\overline B\right)\cdot P\left(A\mid\overline B\right)$}
+{$P(A)=P(A\mid B)+P\left(A\mid\overline B\right)$}
+{$P(A)=P(B)\cdot P(B\mid A)+P\left(\overline B\right)\cdot P\left(\overline B\mid A\right)$}
+{$P(A)=P(B)\cdot P(A\mid B)$}
+\loigiai{
+$A$ xảy ra cùng với $B$ hoặc cùng với $\overline B$; cộng xác suất của hai trường hợp.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Nhận biết công thức xác suất toàn phần, công thức Bayes}
+\begin{ex}
+% Mức: NB
+Cho hai biến cố $A$, $B$ với $P(A)>0$, $0<P(B)<1$. Công thức Bayes là
+\choice
+{$P(B\mid A)=\dfrac{P(A\mid B)}{P(A)}$}
+{$P(B\mid A)=\dfrac{P(A)\cdot P(A\mid B)}{P(B)}$}
+{\True $P(B\mid A)=\dfrac{P(B)\cdot P(A\mid B)}{P(B)\cdot P(A\mid B)+P\left(\overline B\right)\cdot P\left(A\mid\overline B\right)}$}
+{$P(B\mid A)=P(B)\cdot P(A\mid B)+P\left(\overline B\right)\cdot P\left(A\mid\overline B\right)$}
+\loigiai{
+Tử số là $P(AB)$, mẫu số là $P(A)$ tính theo công thức xác suất toàn phần.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Nhận biết công thức xác suất toàn phần, công thức Bayes}
+\begin{ex}
+% Mức: TH
+Trên sơ đồ cây, nhánh thứ nhất chia thành $B$ và $\overline B$, từ mỗi nhánh lại chia thành $A$ và $\overline A$. Xác suất ghi trên nhánh nối từ $\overline B$ đến $A$ là
+\choice
+{$P\left(\overline B\mid A\right)$}
+{$P\left(A\overline B\right)$}
+{\True $P\left(A\mid\overline B\right)$}
+{$P(A)$}
+\loigiai{
+Nhánh cấp hai ghi xác suất có điều kiện, với điều kiện là biến cố ở đầu nhánh.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Nhận biết công thức xác suất toàn phần, công thức Bayes}
+\begin{ex}
+% Mức: TH
+Cho $P(A\mid B)=0{,}5$, $P(A)=0{,}4$, $P(B)=0{,}6$. Khi đó $P(B\mid A)$ bằng
+\choice
+{$0{,}3$}
+{\True $0{,}75$}
+{$0{,}8$}
+{$0{,}12$}
+\loigiai{
+$P(B\mid A)=\dfrac{P(B)\cdot P(A\mid B)}{P(A)}=\dfrac{0{,}6\cdot0{,}5}{0{,}4}=0{,}75$.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Tính xác suất bằng công thức xác suất toàn phần}
+\begin{ex}
+% Mức: NB
+Cho $P(B)=0{,}4$, $P(A\mid B)=0{,}5$, $P\left(A\mid\overline B\right)=0{,}3$. Khi đó $P(A)$ bằng
+\choice
+{$0{,}8$}
+{\True $0{,}38$}
+{$0{,}2$}
+{$0{,}32$}
+\loigiai{
+$0{,}4\cdot0{,}5+0{,}6\cdot0{,}3=0{,}2+0{,}18=0{,}38$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Tính xác suất bằng công thức xác suất toàn phần}
+\begin{ex}
+% Mức: TH
+Hộp I có $3$ bi đỏ, $2$ bi xanh; hộp II có $1$ bi đỏ, $4$ bi xanh. Chọn ngẫu nhiên một hộp rồi lấy ngẫu nhiên một viên bi. Xác suất lấy được bi đỏ là
+\choice
+{$0{,}8$}
+{$0{,}6$}
+{\True $0{,}4$}
+{$0{,}12$}
+\loigiai{
+$\dfrac12\cdot\dfrac35+\dfrac12\cdot\dfrac15=0{,}4$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Tính xác suất bằng công thức xác suất toàn phần}
+\begin{ex}
+% Mức: TH
+Hộp có $4$ bi đỏ và $6$ bi vàng. Lấy lần lượt hai viên, không trả lại. Xác suất để viên thứ hai màu đỏ là
+\choice
+{\True $\dfrac25$}
+{$\dfrac49$}
+{$\dfrac13$}
+{$\dfrac{2}{15}$}
+\loigiai{
+$\dfrac{4}{10}\cdot\dfrac39+\dfrac{6}{10}\cdot\dfrac49=\dfrac{36}{90}=\dfrac25$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Tính xác suất bằng công thức xác suất toàn phần}
+\begin{ex}
+% Mức: TH
+Hai máy cùng sản xuất một loại sản phẩm. Máy I làm $60\%$ số sản phẩm với tỉ lệ phế phẩm $2\%$, máy II làm $40\%$ với tỉ lệ phế phẩm $3\%$. Lấy ngẫu nhiên một sản phẩm, xác suất gặp phế phẩm là
+\choice
+{$0{,}05$}
+{$0{,}025$}
+{$0{,}012$}
+{\True $0{,}024$}
+\loigiai{
+$0{,}6\cdot0{,}02+0{,}4\cdot0{,}03=0{,}024$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Tính xác suất bằng công thức xác suất toàn phần}
+\begin{ex}
+% Mức: VD
+Cho $P(B)=0{,}3$, $P(A\mid B)=0{,}8$ và $P(A)=0{,}45$. Khi đó $P\left(A\mid\overline B\right)$ bằng
+\choice
+{$0{,}21$}
+{\True $0{,}3$}
+{$0{,}2$}
+{$0{,}35$}
+\loigiai{
+$0{,}45=0{,}3\cdot0{,}8+0{,}7\cdot x\Leftrightarrow x=\dfrac{0{,}21}{0{,}7}=0{,}3$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Tính xác suất bằng công thức Bayes}
+\begin{ex}
+% Mức: TH
+Cho $P(B)=0{,}5$, $P(A\mid B)=0{,}6$, $P\left(A\mid\overline B\right)=0{,}2$. Khi đó $P(B\mid A)$ bằng
+\choice
+{$0{,}6$}
+{$0{,}3$}
+{$0{,}25$}
+{\True $0{,}75$}
+\loigiai{
+$\dfrac{0{,}5\cdot0{,}6}{0{,}5\cdot0{,}6+0{,}5\cdot0{,}2}=\dfrac{0{,}3}{0{,}4}=0{,}75$.
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\dangbt{Tính xác suất bằng công thức Bayes}
+\begin{ex}
+% Mức: TH
+Hộp I có $3$ bi đỏ, $2$ bi xanh; hộp II có $1$ bi đỏ, $4$ bi xanh. Chọn ngẫu nhiên một hộp rồi lấy một viên bi thì được bi đỏ. Xác suất để viên bi đó lấy từ hộp I là
+\choice
+{$\dfrac35$}
+{$\dfrac12$}
+{\True $\dfrac34$}
+{$\dfrac{3}{10}$}
+\loigiai{
+$\dfrac{0{,}5\cdot0{,}6}{0{,}4}=\dfrac34$.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\dangbt{Tính xác suất bằng công thức Bayes}
+\begin{ex}
+% Mức: VD
+Hai máy cùng sản xuất một loại sản phẩm. Máy I làm $60\%$ số sản phẩm với tỉ lệ phế phẩm $2\%$, máy II làm $40\%$ với tỉ lệ phế phẩm $3\%$. Lấy ngẫu nhiên một sản phẩm thì gặp phế phẩm. Xác suất để sản phẩm đó do máy I làm là
+\choice
+{\True $0{,}5$}
+{$0{,}6$}
+{$0{,}012$}
+{$0{,}4$}
+\loigiai{
+$\dfrac{0{,}6\cdot0{,}02}{0{,}024}=0{,}5$.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\dangbt{Tính xác suất bằng công thức Bayes}
+\begin{ex}
+% Mức: VD
+Một bệnh có tỉ lệ mắc $1\%$. Xét nghiệm cho kết quả dương tính với $99\%$ người mắc bệnh và với $5\%$ người không mắc bệnh. Một người có kết quả dương tính, xác suất người đó mắc bệnh xấp xỉ
+\choice
+{\True $0{,}17$}
+{$0{,}99$}
+{$0{,}95$}
+{$0{,}5$}
+\loigiai{
+$\dfrac{0{,}01\cdot0{,}99}{0{,}01\cdot0{,}99+0{,}99\cdot0{,}05}=\dfrac{0{,}0099}{0{,}0594}=\dfrac16\approx0{,}17$.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\dangbt{Tính xác suất bằng công thức Bayes}
+\begin{ex}
+% Mức: VD
+Lớp có $60\%$ học sinh nữ. Có $30\%$ học sinh nữ và $20\%$ học sinh nam tham gia câu lạc bộ sách. Gặp ngẫu nhiên một thành viên câu lạc bộ sách của lớp, xác suất bạn đó là nam là
+\choice
+{$\dfrac{9}{13}$}
+{$\dfrac25$}
+{$\dfrac{2}{25}$}
+{\True $\dfrac{4}{13}$}
+\loigiai{
+$\dfrac{0{,}4\cdot0{,}2}{0{,}4\cdot0{,}2+0{,}6\cdot0{,}3}=\dfrac{0{,}08}{0{,}26}=\dfrac{4}{13}$.
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\dangbt{Bài toán thực tế}
+\begin{ex}
+% Mức: TH
+Xác suất trời mưa là $0{,}3$. Khi trời mưa, xác suất tắc đường là $0{,}8$; khi không mưa là $0{,}2$. Xác suất tắc đường là
+\choice
+{$0{,}5$}
+{\True $0{,}38$}
+{$0{,}24$}
+{$1$}
+\loigiai{
+$0{,}3\cdot0{,}8+0{,}7\cdot0{,}2=0{,}38$.
+}
+\end{ex}
+
+%=== Câu 16 ===%
+\dangbt{Bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Xác suất trời mưa là $0{,}3$. Khi trời mưa, xác suất tắc đường là $0{,}8$; khi không mưa là $0{,}2$. Biết hôm nay tắc đường, xác suất trời mưa (làm tròn đến hàng phần trăm) là
+\choice
+{$0{,}80$}
+{\True $0{,}63$}
+{$0{,}24$}
+{$0{,}37$}
+\loigiai{
+$\dfrac{0{,}24}{0{,}38}\approx0{,}63$.
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\dangbt{Bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Bộ lọc thư rác: $40\%$ thư gửi đến là thư rác; $90\%$ thư rác bị chặn và $5\%$ thư bình thường bị chặn nhầm. Tỉ lệ thư bị chặn là
+\choice
+{\True $39\%$}
+{$95\%$}
+{$36\%$}
+{$45\%$}
+\loigiai{
+$0{,}4\cdot0{,}9+0{,}6\cdot0{,}05=0{,}39$.
+}
+\end{ex}
+
+%=== Câu 18 ===%
+\dangbt{Bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Bộ lọc thư rác: $40\%$ thư gửi đến là thư rác; $90\%$ thư rác bị chặn và $5\%$ thư bình thường bị chặn nhầm. Một thư bị chặn, xác suất đó là thư bình thường (làm tròn đến hàng phần trăm) là
+\choice
+{$0{,}05$}
+{$0{,}03$}
+{$0{,}92$}
+{\True $0{,}08$}
+\loigiai{
+$\dfrac{0{,}6\cdot0{,}05}{0{,}39}=\dfrac{0{,}03}{0{,}39}\approx0{,}08$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 19 ===%
+\dangbt{Nhận biết công thức xác suất toàn phần, công thức Bayes}
+\begin{ex}
+% Mức: TH
+Cho hai biến cố $A$, $B$ có $P(B)=0{,}2$, $P(A\mid B)=0{,}7$, $P\left(A\mid\overline B\right)=0{,}1$.
+\choiceTF
+{\True $P\left(\overline B\right)=0{,}8$}
+{\True $P(AB)=0{,}14$}
+{$P(A)=0{,}8$}
+{\True $P(B\mid A)=\dfrac{7}{11}$}
+\loigiai{
+\begin{itemchoice}
+\item $1-0{,}2=0{,}8$.
+\item $0{,}2\cdot0{,}7=0{,}14$.
+\item $P(A)=0{,}14+0{,}8\cdot0{,}1=0{,}22$.
+\item $\dfrac{0{,}14}{0{,}22}=\dfrac{7}{11}$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 20 ===%
+\dangbt{Tính xác suất bằng công thức xác suất toàn phần}
+\begin{ex}
+% Mức: VD
+Hộp I có $5$ bi trắng, $3$ bi đen; hộp II có $4$ bi trắng, $4$ bi đen. Lấy ngẫu nhiên một viên từ hộp I bỏ vào hộp II, trộn đều rồi lấy ngẫu nhiên một viên từ hộp II. Gọi $B$: “Viên lấy từ hộp I màu trắng”, $A$: “Viên lấy từ hộp II màu trắng”.
+\choiceTF
+{\True $P(B)=\dfrac58$}
+{$P(A\mid B)=\dfrac12$}
+{\True $P\left(A\mid\overline B\right)=\dfrac49$}
+{\True $P(A)=\dfrac{37}{72}$}
+\loigiai{
+\begin{itemchoice}
+\item Hộp I có $5$ bi trắng trong $8$ bi.
+\item Khi đó hộp II có $5$ bi trắng trong $9$ bi: $\dfrac59$.
+\item Hộp II vẫn có $4$ bi trắng, tổng $9$ bi.
+\item $\dfrac58\cdot\dfrac59+\dfrac38\cdot\dfrac49=\dfrac{37}{72}$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\dangbt{Tính xác suất bằng công thức Bayes}
+\begin{ex}
+% Mức: VD
+Một kì thi trắc nghiệm, mỗi câu có $4$ phương án. Một học sinh biết làm một câu với xác suất $0{,}6$ (khi đó chắc chắn trả lời đúng); nếu không biết làm thì chọn ngẫu nhiên một phương án.
+\choiceTF
+{\True Xác suất trả lời đúng khi không biết làm là $0{,}25$}
+{\True Xác suất trả lời đúng câu đó là $0{,}7$}
+{Biết học sinh trả lời đúng, xác suất bạn đó biết làm là $0{,}6$}
+{\True Biết học sinh trả lời sai thì chắc chắn bạn đó không biết làm}
+\loigiai{
+\begin{itemchoice}
+\item Có $1$ phương án đúng trong $4$ phương án.
+\item $0{,}6\cdot1+0{,}4\cdot0{,}25=0{,}7$.
+\item $\dfrac{0{,}6}{0{,}7}=\dfrac67\approx0{,}86$.
+\item Nếu biết làm thì chắc chắn trả lời đúng.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\dangbt{Bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Một bệnh có tỉ lệ mắc trong cộng đồng là $2\%$. Xét nghiệm cho kết quả dương tính với $95\%$ người mắc bệnh và với $4\%$ người không mắc bệnh. Chọn ngẫu nhiên một người đi xét nghiệm.
+\choiceTF
+{Xác suất người đó mắc bệnh và có kết quả dương tính là $0{,}95$}
+{\True Xác suất người đó có kết quả dương tính là $0{,}0582$}
+{\True Nếu có kết quả dương tính, xác suất người đó mắc bệnh nhỏ hơn $0{,}5$}
+{\True Nếu có kết quả âm tính, xác suất người đó không mắc bệnh lớn hơn $0{,}99$}
+\loigiai{
+\begin{itemchoice}
+\item $0{,}02\cdot0{,}95=0{,}019$.
+\item $0{,}019+0{,}98\cdot0{,}04=0{,}019+0{,}0392=0{,}0582$.
+\item $\dfrac{0{,}019}{0{,}0582}\approx0{,}33$.
+\item $\dfrac{0{,}98\cdot0{,}96}{0{,}98\cdot0{,}96+0{,}02\cdot0{,}05}=\dfrac{0{,}9408}{0{,}9418}\approx0{,}999$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 23 ===%
+\dangbt{Tính xác suất bằng công thức xác suất toàn phần}
+\begin{ex}
+% Mức: NB
+Cho $P(B)=0{,}7$, $P(A\mid B)=0{,}2$, $P\left(A\mid\overline B\right)=0{,}6$. Tính $P(A)$.
+\shortans{0{,}32}
+\loigiai{
+$0{,}7\cdot0{,}2+0{,}3\cdot0{,}6=0{,}32$.
+}
+\end{ex}
+
+%=== Câu 24 ===%
+\dangbt{Tính xác suất bằng công thức Bayes}
+\begin{ex}
+% Mức: TH
+Cho $P(B)=0{,}4$, $P(A\mid B)=0{,}3$, $P\left(A\mid\overline B\right)=0{,}05$. Tính $P(B\mid A)$.
+\shortans{0{,}8}
+\loigiai{
+$\dfrac{0{,}12}{0{,}12+0{,}6\cdot0{,}05}=\dfrac{0{,}12}{0{,}15}=0{,}8$.
+}
+\end{ex}
+
+%=== Câu 25 ===%
+\dangbt{Tính xác suất bằng công thức xác suất toàn phần}
+\begin{ex}
+% Mức: TH
+Một trường có $45\%$ học sinh khối 12, $55\%$ học sinh các khối khác. Tỉ lệ dùng xe đạp điện ở khối 12 là $60\%$, ở các khối khác là $40\%$. Chọn ngẫu nhiên một học sinh, tính xác suất để bạn đó dùng xe đạp điện.
+\shortans{0{,}49}
+\loigiai{
+$0{,}45\cdot0{,}6+0{,}55\cdot0{,}4=0{,}27+0{,}22=0{,}49$.
+}
+\end{ex}
+
+%=== Câu 26 ===%
+\dangbt{Tính xác suất bằng công thức Bayes}
+\begin{ex}
+% Mức: VD
+Kho hàng nhận $70\%$ linh kiện từ nhà cung cấp X, $30\%$ từ nhà cung cấp Y. Tỉ lệ linh kiện hỏng của X là $1\%$, của Y là $4\%$. Một linh kiện bị hỏng, tính xác suất để linh kiện đó của Y (làm tròn đến hàng phần trăm).
+\shortans{0{,}63}
+\loigiai{
+$\dfrac{0{,}3\cdot0{,}04}{0{,}3\cdot0{,}04+0{,}7\cdot0{,}01}=\dfrac{0{,}012}{0{,}019}\approx0{,}63$.
+}
+\end{ex}
+
+%=== Câu 27 ===%
+\dangbt{Bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Một cầu thủ sút phạt đền thành công với xác suất $0{,}9$ nếu lần sút trước thành công và $0{,}7$ nếu lần sút trước không thành công. Xác suất sút thành công ở lần thứ nhất là $0{,}8$. Tính xác suất sút thành công ở lần thứ hai.
+\shortans{0{,}86}
+\loigiai{
+$0{,}8\cdot0{,}9+0{,}2\cdot0{,}7=0{,}72+0{,}14=0{,}86$.
+}
+\end{ex}
+
+%=== Câu 28 ===%
+\dangbt{Bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Một hệ thống báo cháy: xác suất có cháy trong một đêm là $0{,}01$; khi có cháy, chuông kêu với xác suất $0{,}98$; khi không cháy, chuông kêu nhầm với xác suất $0{,}02$. Đêm nay chuông kêu, tính xác suất có cháy (làm tròn đến hàng phần trăm).
+\shortans{0{,}33}
+\loigiai{
+$\dfrac{0{,}0098}{0{,}0098+0{,}99\cdot0{,}02}=\dfrac{0{,}0098}{0{,}0296}\approx0{,}33$.
+}
+\end{ex}

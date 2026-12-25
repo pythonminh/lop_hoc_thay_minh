@@ -1,0 +1,58 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương VI. Xác suất có điều kiện
+% Bài: Bài 18. Xác suất có điều kiện
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt trong chương trình môn Toán lớp 12
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Khái niệm, công thức xác suất có điều kiện}
+\begin{phuongphap}
+Xác định biến cố nào là điều kiện (đứng sau từ “biết rằng”), đặt xác suất của nó ở mẫu. Tử số luôn là $P(AB)$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Cho $P(A)=0{,}6$, $P(B)=0{,}5$, $P(A\cup B)=0{,}8$. Tính $P(A\mid B)$.
+
+\textit{Lời giải.}
+
+$P(AB)=0{,}6+0{,}5-0{,}8=0{,}3$. $P(A\mid B)=\dfrac{0{,}3}{0{,}5}=0{,}6$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Tính xác suất có điều kiện bằng cách đếm}
+\begin{phuongphap}
+Thu hẹp không gian mẫu: liệt kê hoặc đếm số kết quả của biến cố điều kiện $B$, rồi đếm trong đó có bao nhiêu kết quả thuận lợi cho $A$. Với bảng số liệu, chỉ nhìn vào dòng hoặc cột của điều kiện.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Rút một thẻ từ $20$ thẻ đánh số $1$ đến $20$. Biết số ghi trên thẻ chia hết cho $3$, tính xác suất để đó là số chẵn.
+
+\textit{Lời giải.}
+
+$B=\{3;6;9;12;15;18\}$, có $3$ số chẵn. Xác suất $\dfrac36=\dfrac12$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Công thức nhân xác suất và sơ đồ cây}
+\begin{phuongphap}
+Khi phép thử có nhiều bước nối tiếp, tính xác suất bước đầu, rồi xác suất bước sau với điều kiện bước đầu đã xảy ra, nhân lại. Lấy không trả lại thì tổng số phần tử giảm đi $1$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Rút lần lượt hai lá từ bộ bài $52$ lá, không trả lại. Tính xác suất để cả hai lá đều là át.
+
+\textit{Lời giải.}
+
+$\dfrac{4}{52}\cdot\dfrac{3}{51}=\dfrac{1}{221}$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Xác suất có điều kiện trong bài toán thực tế}
+\begin{phuongphap}
+Đặt tên biến cố, đổi phần trăm thành xác suất. Phân biệt “trong số những người $B$ có bao nhiêu phần trăm $A$” (có điều kiện) với “có bao nhiêu phần trăm vừa $A$ vừa $B$” (biến cố giao).
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} $70\%$ hộ dân có xe máy, $35\%$ hộ dân có cả xe máy và ô tô. Tính tỉ lệ có ô tô trong số các hộ có xe máy.
+
+\textit{Lời giải.}
+
+$\dfrac{0{,}35}{0{,}7}=0{,}5$, tức là $50\%$.
+\end{vidumau}

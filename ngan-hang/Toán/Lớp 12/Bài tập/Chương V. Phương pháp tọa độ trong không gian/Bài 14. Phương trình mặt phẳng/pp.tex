@@ -1,0 +1,62 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương V. Phương pháp tọa độ trong không gian
+% Bài: Bài 14. Phương trình mặt phẳng
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt trong chương trình môn Toán lớp 12
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Vectơ pháp tuyến, phương trình tổng quát của mặt phẳng}
+\begin{phuongphap}
+Đọc hệ số của $x$, $y$, $z$ để có vectơ pháp tuyến (thiếu biến nào thì hệ số đó bằng $0$). Biết cặp vectơ chỉ phương thì lấy tích có hướng. Kiểm tra điểm thuộc mặt phẳng bằng cách thay toạ độ.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tìm một vectơ pháp tuyến của $(P)\colon x-3z+2=0$.
+
+\textit{Lời giải.}
+
+$\vec n=(1;0;-3)$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Lập phương trình mặt phẳng}
+\begin{phuongphap}
+\begin{enumerate}
+\item Tìm một điểm thuộc mặt phẳng.
+\item Tìm vectơ pháp tuyến: song song với $(Q)$ thì lấy $\vec n_Q$; vuông góc với $AB$ thì lấy $\overrightarrow{AB}$; chứa hoặc song song với hai hướng thì lấy tích có hướng.
+\item Viết phương trình, thu gọn rồi thử lại bằng các điểm đã cho.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Lập phương trình mặt phẳng qua $A(0;1;2)$ và vuông góc với $BC$, biết $B(1;0;1)$, $C(2;3;0)$.
+
+\textit{Lời giải.}
+
+$\vec n=\overrightarrow{BC}=(1;3;-1)$. Phương trình $x+3(y-1)-(z-2)=0\Leftrightarrow x+3y-z-1=0$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Vị trí tương đối của hai mặt phẳng, khoảng cách}
+\begin{phuongphap}
+So sánh hai vectơ pháp tuyến: tỉ lệ thì song song hoặc trùng (xét thêm $D$), tích vô hướng bằng $0$ thì vuông góc. Khoảng cách: thay toạ độ điểm vào vế trái, lấy giá trị tuyệt đối rồi chia cho độ dài vectơ pháp tuyến.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính khoảng cách giữa $x-2y+2z=0$ và $x-2y+2z-6=0$.
+
+\textit{Lời giải.}
+
+Lấy $O(0;0;0)$ thuộc mặt phẳng thứ nhất. $d=\dfrac{|-6|}{3}=2$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Bài toán thực tế về mặt phẳng}
+\begin{phuongphap}
+Gắn hệ trục (thường mặt đất là $(Oxy)$), đọc toạ độ ba điểm trên mặt phẳng cần xét, lập phương trình, rồi dùng công thức khoảng cách. Kết quả phải có đơn vị và hợp lí với thực tế.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Sân khấu nghiêng đi qua $A(0;0;1)$, $B(5;0;1)$, $C(0;4;2)$. Lập phương trình mặt sân khấu.
+
+\textit{Lời giải.}
+
+$\left[\overrightarrow{AB},\overrightarrow{AC}\right]=\left[(5;0;0),(0;4;1)\right]=(0;-5;20)$, chọn $\vec n=(0;1;-4)$. Phương trình $y-4z+4=0$.
+\end{vidumau}

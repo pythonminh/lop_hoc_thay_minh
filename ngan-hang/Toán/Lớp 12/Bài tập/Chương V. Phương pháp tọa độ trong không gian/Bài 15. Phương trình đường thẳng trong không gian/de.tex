@@ -1,0 +1,430 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương V. Phương pháp tọa độ trong không gian
+% Bài: Bài 15. Phương trình đường thẳng trong không gian
+% Số câu: 28
+% Nguồn: AI soạn theo yêu cầu cần đạt trong chương trình môn Toán lớp 12, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập (18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn)}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Vectơ chỉ phương, điểm thuộc đường thẳng}
+\begin{ex}
+% Mức: NB
+Trong không gian $Oxyz$, đường thẳng $d\colon\dfrac{x-1}{2}=\dfrac{y+3}{-1}=\dfrac{z}{4}$ có một vectơ chỉ phương là
+\choice
+{$\vec u=(1;-3;0)$}
+{$\vec u=(2;1;4)$}
+{$\vec u=(-1;3;0)$}
+{\True $\vec u=(2;-1;4)$}
+\loigiai{
+Các mẫu số trong phương trình chính tắc là toạ độ của một vectơ chỉ phương.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Vectơ chỉ phương, điểm thuộc đường thẳng}
+\begin{ex}
+% Mức: NB
+Trong không gian $Oxyz$, đường thẳng $d\colon$ $\begin{cases}x=1+3t\\y=2\\z=-1-2t\end{cases}$ có một vectơ chỉ phương là
+\choice
+{$\vec u=(1;2;-1)$}
+{$\vec u=(3;2;-2)$}
+{\True $\vec u=(3;0;-2)$}
+{$\vec u=(3;1;-2)$}
+\loigiai{
+Hệ số của $t$ trong $x$, $y$, $z$ lần lượt là $3$, $0$, $-2$.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Vectơ chỉ phương, điểm thuộc đường thẳng}
+\begin{ex}
+% Mức: NB
+Trong không gian $Oxyz$, điểm nào sau đây thuộc đường thẳng $d\colon\dfrac{x-2}{1}=\dfrac{y+1}{2}=\dfrac{z-3}{-1}$?
+\choice
+{\True $M(3;1;2)$}
+{$N(1;2;-1)$}
+{$P(-2;1;-3)$}
+{$Q(3;1;4)$}
+\loigiai{
+Thay $M$: $\dfrac11=\dfrac22=\dfrac{-1}{-1}=1$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Vectơ chỉ phương, điểm thuộc đường thẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, đường thẳng $d$ vuông góc với mặt phẳng $(P)\colon3x-y+2z-1=0$. Một vectơ chỉ phương của $d$ là
+\choice
+{$\vec u=(3;1;2)$}
+{\True $\vec u=(-3;1;-2)$}
+{$\vec u=(3;-1;-1)$}
+{$\vec u=(1;3;0)$}
+\loigiai{
+$d\perp(P)$ nên $d$ nhận $\vec n=(3;-1;2)$ làm vectơ chỉ phương; $(-3;1;-2)=-\vec n$.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Vectơ chỉ phương, điểm thuộc đường thẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, cho đường thẳng $d\colon$ $\begin{cases}x=2+t\\y=-1+2t\\z=3-2t\end{cases}$. Điểm thuộc $d$ có hoành độ bằng $4$ là
+\choice
+{\True $(4;3;-1)$}
+{$(4;2;-2)$}
+{$(4;-1;3)$}
+{$(4;5;-3)$}
+\loigiai{
+$2+t=4\Leftrightarrow t=2$, $y=-1+4=3$, $z=3-4=-1$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Lập phương trình đường thẳng}
+\begin{ex}
+% Mức: NB
+Trong không gian $Oxyz$, đường thẳng đi qua $A(1;-2;3)$ và có vectơ chỉ phương $\vec u=(2;1;-1)$ có phương trình chính tắc là
+\choice
+{$\dfrac{x+1}{2}=\dfrac{y-2}{1}=\dfrac{z+3}{-1}$}
+{$\dfrac{x-2}{1}=\dfrac{y-1}{-2}=\dfrac{z+1}{3}$}
+{$\dfrac{x-1}{2}=\dfrac{y-2}{1}=\dfrac{z-3}{-1}$}
+{\True $\dfrac{x-1}{2}=\dfrac{y+2}{1}=\dfrac{z-3}{-1}$}
+\loigiai{
+Phương trình chính tắc: $\dfrac{x-x_0}{a}=\dfrac{y-y_0}{b}=\dfrac{z-z_0}{c}$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Lập phương trình đường thẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, đường thẳng đi qua hai điểm $A(1;0;2)$, $B(3;-1;5)$ có phương trình là
+\choice
+{\True $\dfrac{x-1}{2}=\dfrac{y}{-1}=\dfrac{z-2}{3}$}
+{$\dfrac{x-1}{2}=\dfrac{y}{1}=\dfrac{z-2}{3}$}
+{$\dfrac{x+1}{2}=\dfrac{y}{-1}=\dfrac{z+2}{3}$}
+{$\dfrac{x-1}{4}=\dfrac{y}{-1}=\dfrac{z-2}{7}$}
+\loigiai{
+$\overrightarrow{AB}=(2;-1;3)$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Lập phương trình đường thẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, đường thẳng đi qua $M(2;1;0)$ và vuông góc với mặt phẳng $(P)\colon x-2y+z-3=0$ có phương trình tham số là
+\choice
+{$\begin{cases}x=1+2t\\y=-2+t\\z=1\end{cases}$}
+{\True $\begin{cases}x=2+t\\y=1-2t\\z=t\end{cases}$}
+{$\begin{cases}x=2+t\\y=1+2t\\z=t\end{cases}$}
+{$\begin{cases}x=-2+t\\y=-1-2t\\z=t\end{cases}$}
+\loigiai{
+Vectơ chỉ phương là $\vec n=(1;-2;1)$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Lập phương trình đường thẳng}
+\begin{ex}
+% Mức: VD
+Trong không gian $Oxyz$, đường thẳng đi qua $A(1;1;1)$ và song song với cả hai mặt phẳng $(P)\colon x+y-z=0$, $(Q)\colon2x-y+3=0$ có một vectơ chỉ phương là
+\choice
+{$\vec u=(1;-2;3)$}
+{\True $\vec u=(1;2;3)$}
+{$\vec u=(-1;2;3)$}
+{$\vec u=(1;2;-3)$}
+\loigiai{
+$\left[\vec n_P,\vec n_Q\right]=\left[(1;1;-1),(2;-1;0)\right]=(-1;-2;-3)$, chọn $\vec u=(1;2;3)$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Vị trí tương đối của hai đường thẳng}
+\begin{ex}
+% Mức: NB
+Trong không gian $Oxyz$, hai đường thẳng có vectơ chỉ phương $\vec u_1=(1;2;-1)$ và $\vec u_2=(3;-1;1)$. Khẳng định nào sau đây đúng?
+\choice
+{\True Hai đường thẳng vuông góc với nhau}
+{Hai đường thẳng song song với nhau}
+{Hai đường thẳng trùng nhau}
+{Hai đường thẳng luôn cắt nhau}
+\loigiai{
+$\vec u_1\cdot\vec u_2=3-2-1=0$ nên hai đường thẳng vuông góc (có thể cắt nhau hoặc chéo nhau).
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\dangbt{Vị trí tương đối của hai đường thẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, hai đường thẳng $d_1\colon\dfrac{x-1}{1}=\dfrac{y}{2}=\dfrac{z+1}{-1}$ và $d_2\colon\dfrac{x}{2}=\dfrac{y-1}{4}=\dfrac{z}{-2}$
+\choice
+{trùng nhau}
+{cắt nhau}
+{\True song song với nhau}
+{chéo nhau}
+\loigiai{
+$\vec u_2=2\vec u_1$. Điểm $A(1;0;-1)\in d_1$ thay vào $d_2$: $\dfrac12\ne\dfrac{-1}{4}$ nên $A\notin d_2$. Vậy $d_1\parallel d_2$.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\dangbt{Vị trí tương đối của hai đường thẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, hai đường thẳng $d_1\colon\dfrac{x}{1}=\dfrac{y}{1}=\dfrac{z}{1}$ và $d_2\colon\dfrac{x-1}{1}=\dfrac{y}{-1}=\dfrac{z}{2}$
+\choice
+{cắt nhau}
+{song song với nhau}
+{\True chéo nhau}
+{trùng nhau}
+\loigiai{
+$\left[\vec u_1,\vec u_2\right]=(3;-1;-2)$, $\overrightarrow{OA}=(1;0;0)$ với $A(1;0;0)\in d_2$. $\left[\vec u_1,\vec u_2\right]\cdot\overrightarrow{OA}=3\ne0$ nên hai đường thẳng chéo nhau.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\dangbt{Vị trí tương đối của hai đường thẳng}
+\begin{ex}
+% Mức: VD
+Trong không gian $Oxyz$, giao điểm của hai đường thẳng $d_1\colon\dfrac{x-1}{1}=\dfrac{y-2}{-1}=\dfrac{z}{1}$ và $d_2\colon\dfrac{x-3}{1}=\dfrac{y-3}{2}=\dfrac{z-2}{1}$ là
+\choice
+{$(3;0;2)$}
+{\True $(2;1;1)$}
+{$(3;3;2)$}
+{$(1;2;0)$}
+\loigiai{
+$M(1+t;2-t;t)\in d_1$. Thay vào $d_2$: $\dfrac{t-2}{1}=\dfrac{-1-t}{2}=\dfrac{t-2}{1}$, suy ra $2t-4=-1-t$, $t=1$. Vậy $M(2;1;1)$.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\dangbt{Vị trí tương đối của hai đường thẳng}
+\begin{ex}
+% Mức: VD
+Trong không gian $Oxyz$, tìm $m$ để hai đường thẳng $d_1\colon\dfrac{x-1}{2}=\dfrac{y}{m}=\dfrac{z}{1}$ và $d_2\colon\dfrac{x}{1}=\dfrac{y-2}{3}=\dfrac{z}{-5}$ vuông góc với nhau.
+\choice
+{$m=-1$}
+{\True $m=1$}
+{$m=6$}
+{$m=3$}
+\loigiai{
+$2+3m-5=0\Leftrightarrow m=1$.
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\dangbt{Giao điểm, hình chiếu và bài toán thực tế}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, giao điểm của đường thẳng $d\colon$ $\begin{cases}x=1+t\\y=2t\\z=2-t\end{cases}$ và mặt phẳng $(P)\colon x+y+z-5=0$ là
+\choice
+{$(1;0;2)$}
+{$(3;4;0)$}
+{$(0;-2;3)$}
+{\True $(2;2;1)$}
+\loigiai{
+$(1+t)+2t+(2-t)-5=0\Leftrightarrow2t=2\Leftrightarrow t=1$. Giao điểm $(2;2;1)$.
+}
+\end{ex}
+
+%=== Câu 16 ===%
+\dangbt{Giao điểm, hình chiếu và bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Trong không gian $Oxyz$, hình chiếu vuông góc của $M(1;2;3)$ trên mặt phẳng $(P)\colon x+y+z-3=0$ là
+\choice
+{$H(1;1;1)$}
+{$H(2;3;4)$}
+{\True $H(0;1;2)$}
+{$H(1;0;2)$}
+\loigiai{
+Đường thẳng qua $M$ vuông góc với $(P)$: $(1+t;2+t;3+t)$. $6+3t-3=0\Leftrightarrow t=-1$. $H(0;1;2)$.
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\dangbt{Giao điểm, hình chiếu và bài toán thực tế}
+\begin{ex}
+% Mức: TH
+Một máy bay đang ở vị trí $A(2;1;8)$ và bay thẳng theo hướng $\vec u=(3;4;0)$ (đơn vị km). Phương trình tham số của đường bay là
+\choice
+{\True $\begin{cases}x=2+3t\\y=1+4t\\z=8\end{cases}$}
+{$\begin{cases}x=3+2t\\y=4+t\\z=8t\end{cases}$}
+{$\begin{cases}x=2+3t\\y=1+4t\\z=8+t\end{cases}$}
+{$\begin{cases}x=2+3t\\y=1+4t\\z=8t\end{cases}$}
+\loigiai{
+Đường bay đi qua $A(2;1;8)$ và nhận $\vec u=(3;4;0)$ làm vectơ chỉ phương.
+}
+\end{ex}
+
+%=== Câu 18 ===%
+\dangbt{Giao điểm, hình chiếu và bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Một tia laser xuất phát từ $A(0;0;5)$ theo hướng $\vec u=(2;1;-1)$ (đơn vị mét, mặt sàn là $(Oxy)$). Tia laser gặp mặt sàn tại điểm
+\choice
+{$(5;10;0)$}
+{$(2;1;0)$}
+{$(-10;-5;0)$}
+{\True $(10;5;0)$}
+\loigiai{
+Tia: $(2t;t;5-t)$. $z=0\Leftrightarrow t=5$, điểm gặp sàn là $(10;5;0)$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 19 ===%
+\dangbt{Vectơ chỉ phương, điểm thuộc đường thẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, cho đường thẳng $d\colon\dfrac{x+1}{2}=\dfrac{y-3}{-2}=\dfrac{z-1}{1}$.
+\choiceTF
+{\True $d$ đi qua điểm $A(-1;3;1)$}
+{\True $\vec u=(-4;4;-2)$ là một vectơ chỉ phương của $d$}
+{$d$ vuông góc với mặt phẳng $(P)\colon x+y-3=0$}
+{\True $d$ cắt mặt phẳng $(Oxy)$ tại điểm $(-3;5;0)$}
+\loigiai{
+\begin{itemchoice}
+\item Thay toạ độ $A$ thì cả ba tỉ số bằng $0$.
+\item $(-4;4;-2)=-2(2;-2;1)$.
+\item $(2;-2;1)$ không cùng phương với $\vec n=(1;1;0)$; hơn nữa $\vec u\cdot\vec n=0$ nên $d$ song song với $(P)$.
+\item $z=0$ thì tỉ số bằng $-1$, $x=-1-2=-3$, $y=3+2=5$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 20 ===%
+\dangbt{Vị trí tương đối của hai đường thẳng}
+\begin{ex}
+% Mức: VD
+Trong không gian $Oxyz$, cho $d_1\colon$ $\begin{cases}x=1+t\\y=2t\\z=1+t\end{cases}$ và $d_2\colon\dfrac{x-2}{2}=\dfrac{y-2}{1}=\dfrac{z-2}{-4}$.
+\choiceTF
+{\True $\vec u_1=(1;2;1)$ là một vectơ chỉ phương của $d_1$}
+{\True $d_1$ và $d_2$ vuông góc với nhau}
+{$d_1$ và $d_2$ chéo nhau}
+{\True Mặt phẳng chứa $d_1$ và $d_2$ có một vectơ pháp tuyến là $\vec n=(3;-2;1)$}
+\loigiai{
+\begin{itemchoice}
+\item Lấy các hệ số của $t$.
+\item $2+2-4=0$.
+\item Với $t=1$, $d_1$ đi qua $(2;2;2)$, điểm này cũng thuộc $d_2$ nên hai đường thẳng cắt nhau.
+\item $\left[\vec u_1,\vec u_2\right]=(-9;6;-3)=-3(3;-2;1)$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\dangbt{Lập phương trình đường thẳng}
+\begin{ex}
+% Mức: VD
+Trong không gian $Oxyz$, cho hai điểm $A(2;0;1)$, $B(0;2;3)$ và mặt phẳng $(P)\colon x-y-z+3=0$.
+\choiceTF
+{\True Đường thẳng $AB$ có một vectơ chỉ phương là $(1;-1;-1)$}
+{\True Đường thẳng $AB$ vuông góc với $(P)$}
+{Phương trình chính tắc của $AB$ là $\dfrac{x-2}{1}=\dfrac{y}{-1}=\dfrac{z+1}{-1}$}
+{$AB$ cắt $(P)$ tại trung điểm của $AB$}
+\loigiai{
+\begin{itemchoice}
+\item $\overrightarrow{AB}=(-2;2;2)=-2(1;-1;-1)$.
+\item $\vec n=(1;-1;-1)$ cùng phương với $\overrightarrow{AB}$.
+\item Đường thẳng đi qua $A(2;0;1)$ nên tử số thứ ba là $z-1$.
+\item Trung điểm $I(1;1;2)$: $1-1-2+3=1\ne0$ nên $I\notin(P)$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\dangbt{Giao điểm, hình chiếu và bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Hai chiếc flycam bay thẳng đều (đơn vị mét, thời gian $t$ tính bằng giây). Chiếc I ở vị trí $M(t)=(2t;t;10)$, chiếc II ở vị trí $N(t)=(40-2t;t;14)$.
+\choiceTF
+{\True Chiếc I luôn bay ở độ cao $10$ m}
+{\True Đường bay của hai chiếc không cắt nhau}
+{\True Tốc độ của chiếc I là $\sqrt5$ m/s}
+{Khoảng cách nhỏ nhất giữa hai chiếc trong khi bay là $10$ m}
+\loigiai{
+\begin{itemchoice}
+\item Cao độ của $M$ bằng $10$ với mọi $t$.
+\item Chiếc I ở độ cao $10$ m, chiếc II ở độ cao $14$ m nên hai đường bay không có điểm chung.
+\item $\sqrt{2^2+1^2}=\sqrt5$.
+\item $MN^2=(40-4t)^2+16$ nhỏ nhất khi $t=10$, khi đó $MN=4$ m.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 23 ===%
+\dangbt{Vectơ chỉ phương, điểm thuộc đường thẳng}
+\begin{ex}
+% Mức: NB
+Trong không gian $Oxyz$, điểm $M(5;a;1)$ thuộc đường thẳng $d\colon\dfrac{x-1}{2}=\dfrac{y+3}{4}=\dfrac{z-3}{-1}$. Tìm $a$.
+\shortans{5}
+\loigiai{
+$\dfrac{5-1}{2}=2$, $\dfrac{1-3}{-1}=2$ nên $\dfrac{a+3}{4}=2$, $a=5$.
+}
+\end{ex}
+
+%=== Câu 24 ===%
+\dangbt{Lập phương trình đường thẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, đường thẳng đi qua $A(1;2;3)$, $B(4;0;9)$ có vectơ chỉ phương $\vec u=(3;b;c)$. Tính $b+c$.
+\shortans{4}
+\loigiai{
+$\overrightarrow{AB}=(3;-2;6)$ nên $b+c=-2+6=4$.
+}
+\end{ex}
+
+%=== Câu 25 ===%
+\dangbt{Giao điểm, hình chiếu và bài toán thực tế}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, đường thẳng $d\colon\dfrac{x-1}{1}=\dfrac{y-1}{2}=\dfrac{z}{3}$ cắt mặt phẳng $(P)\colon x+y+z-14=0$ tại điểm có cao độ bằng bao nhiêu?
+\shortans{6}
+\loigiai{
+$(1+t)+(1+2t)+3t-14=0\Leftrightarrow t=2$. Cao độ $z=3t=6$.
+}
+\end{ex}
+
+%=== Câu 26 ===%
+\dangbt{Giao điểm, hình chiếu và bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Trong không gian $Oxyz$, tính khoảng cách từ điểm $M(2;3;1)$ đến đường thẳng $d\colon\dfrac{x}{1}=\dfrac{y}{2}=\dfrac{z-1}{2}$ (làm tròn đến hàng phần trăm).
+\shortans{2{,}43}
+\loigiai{
+Gọi $H(t;2t;1+2t)$ là hình chiếu của $M$. $\overrightarrow{MH}=(t-2;2t-3;2t)$, $\overrightarrow{MH}\cdot\vec u=(t-2)+2(2t-3)+4t=0\Leftrightarrow t=\dfrac89$. $MH=\sqrt{\left(-\dfrac{10}{9}\right)^2+\left(-\dfrac{11}{9}\right)^2+\left(\dfrac{16}{9}\right)^2}=\dfrac{\sqrt{477}}{9}\approx2{,}43$.
+}
+\end{ex}
+
+%=== Câu 27 ===%
+\dangbt{Vị trí tương đối của hai đường thẳng}
+\begin{ex}
+% Mức: VD
+Trong không gian $Oxyz$, tìm $m$ để hai đường thẳng $d_1\colon\dfrac{x-1}{1}=\dfrac{y}{1}=\dfrac{z}{2}$ và $d_2\colon\dfrac{x-m}{2}=\dfrac{y-1}{1}=\dfrac{z-3}{1}$ cắt nhau.
+\shortans{1}
+\loigiai{
+$M(1+t;t;2t)\in d_1$. Từ $\dfrac{t-1}{1}=\dfrac{2t-3}{1}$ được $t=2$, tỉ số bằng $1$, $M(3;2;4)$. Khi đó $\dfrac{3-m}{2}=1\Leftrightarrow m=1$.
+}
+\end{ex}
+
+%=== Câu 28 ===%
+\dangbt{Giao điểm, hình chiếu và bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Một tàu ngầm ở vị trí $A(1;2;-3)$ (đơn vị trăm mét, mặt nước là $(Oxy)$) nổi lên theo hướng $\vec u=(2;2;1)$. Quãng đường tàu đi đến khi tới mặt nước là bao nhiêu mét?
+\shortans{900}
+\loigiai{
+$(1+2t;2+2t;-3+t)$, $z=0\Leftrightarrow t=3$. Quãng đường $3|\vec u|=3\cdot3=9$ (trăm mét), tức là $900$ m.
+}
+\end{ex}

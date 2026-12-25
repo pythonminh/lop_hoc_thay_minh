@@ -293,6 +293,7 @@
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
   const NEWS = [
+    ["148", "26/12/2026", ["Toán 12: thêm lý thuyết, phương pháp và 28 câu cho mỗi bài từ Bài 13 đến Bài 19 (ứng dụng tích phân, mặt phẳng, đường thẳng, góc, mặt cầu, xác suất có điều kiện, Bayes)."]],
     ["147", "25/12/2026", ["Máy tính bảng: bấm ⛶ Toàn màn hình khi làm trắc nghiệm, phần câu hỏi chiếm hết màn hình; làm bài có tính giờ thì tự bật.", "Toán 11: thêm lý thuyết, phương pháp và 28 câu cho Bài 14 (Phép chiếu song song), Bài 27 (Thể tích), Bài 28 (Biến cố).", "Sửa dấu ngoặc kép bị mất ở một số câu Toán 10 (Mệnh đề, Tập hợp)."]],
     ["146", "25/12/2026", ["Toán 11 Chương VI (lũy thừa, lôgarit, hàm số mũ, phương trình): thêm lý thuyết, phương pháp và 28 câu cho mỗi bài từ Bài 18 đến Bài 21."]],
     ["145", "25/12/2026", ["Có nút ← Quay lại và ↑ lên mục trên (bài → chương → lớp).", "Đầu mỗi bài có sẵn đường sang lý thuyết, phương pháp, bài tập của bài đó.", "Thêm lý thuyết, phương pháp và 28 câu cho mỗi bài: Toán 10 Bài 15, 16; Toán 11 Bài 8, 9."]],

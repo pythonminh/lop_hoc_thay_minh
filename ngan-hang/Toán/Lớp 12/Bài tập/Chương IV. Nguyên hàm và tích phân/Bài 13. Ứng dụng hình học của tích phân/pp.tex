@@ -1,0 +1,66 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài: Bài 13. Ứng dụng hình học của tích phân
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt trong chương trình môn Toán lớp 12
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Diện tích hình phẳng giới hạn bởi đồ thị và trục hoành}
+\begin{phuongphap}
+\begin{enumerate}
+\item Giải $f(x)=0$, lấy các nghiệm thuộc $[a;b]$. Nếu đề không cho cận thì cận là các nghiệm.
+\item Xét dấu $f(x)$ trên từng đoạn, bỏ dấu giá trị tuyệt đối.
+\item Tính từng tích phân rồi cộng lại. Diện tích luôn dương.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính diện tích hình phẳng giới hạn bởi đồ thị $y=x^2-3x$ và trục hoành.
+
+\textit{Lời giải.}
+
+$x^2-3x=0\Leftrightarrow x=0$ hoặc $x=3$. $S=\int_0^3\left(3x-x^2\right)dx=\dfrac92$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Diện tích hình phẳng giới hạn bởi hai đồ thị}
+\begin{phuongphap}
+\begin{enumerate}
+\item Giải $f(x)=g(x)$ để tìm cận.
+\item Trên mỗi đoạn giữa hai nghiệm, thử một giá trị để biết đồ thị nào nằm trên.
+\item Lấy hàm trên trừ hàm dưới rồi tính tích phân.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính diện tích hình phẳng giới hạn bởi $y=x^2$ và $y=4x$.
+
+\textit{Lời giải.}
+
+$x^2=4x\Leftrightarrow x=0$ hoặc $x=4$. $S=\int_0^4\left(4x-x^2\right)dx=32-\dfrac{64}{3}=\dfrac{32}{3}$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Thể tích vật thể và khối tròn xoay}
+\begin{phuongphap}
+Khối tròn xoay quanh $Ox$: bình phương hàm số rồi nhân $\pi$. Vật thể có thiết diện cho trước: tính diện tích thiết diện $S(x)$ rồi lấy tích phân, không nhân thêm $\pi$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi $y=\dfrac1x$, trục hoành, $x=1$, $x=2$ quanh $Ox$.
+
+\textit{Lời giải.}
+
+$V=\pi\int_1^2\dfrac{1}{x^2}\,dx=\pi\left(-\dfrac1x\right)\Big|_1^2=\dfrac{\pi}{2}$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Bài toán thực tế về diện tích, thể tích}
+\begin{phuongphap}
+Chọn hệ trục sao cho đường cong có phương trình đơn giản (thường đặt trục $Oy$ là trục đối xứng), tìm phương trình từ các số đo, lập tích phân rồi trả lời kèm đơn vị. $1\ \mathrm{dm^3}=1$ lít.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Một ô cửa parabol rộng $2$ m, cao $1$ m. Tính diện tích ô cửa.
+
+\textit{Lời giải.}
+
+Phương trình $y=1-x^2$. $S=\int_{-1}^1\left(1-x^2\right)dx=\dfrac43\ (\mathrm{m^2})$.
+\end{vidumau}

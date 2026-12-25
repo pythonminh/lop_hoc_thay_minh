@@ -1,0 +1,430 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài: Bài 13. Ứng dụng hình học của tích phân
+% Số câu: 28
+% Nguồn: AI soạn theo yêu cầu cần đạt trong chương trình môn Toán lớp 12, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập (18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn)}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi đồ thị và trục hoành}
+\begin{ex}
+% Mức: NB
+Cho hàm số $y=f(x)$ liên tục trên đoạn $[a;b]$. Diện tích hình phẳng giới hạn bởi đồ thị hàm số, trục hoành và hai đường thẳng $x=a$, $x=b$ là
+\choice
+{$S=\int_a^b f(x)\,dx$}
+{\True $S=\int_a^b|f(x)|\,dx$}
+{$S=\pi\int_a^b f^2(x)\,dx$}
+{$S=\left|\int_a^b f(x)\,dx\right|$}
+\loigiai{
+Diện tích hình phẳng bằng tích phân của giá trị tuyệt đối của hàm số.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi đồ thị và trục hoành}
+\begin{ex}
+% Mức: NB
+Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=x^2$, trục hoành và hai đường thẳng $x=0$, $x=3$ bằng
+\choice
+{\True $9$}
+{$27$}
+{$3$}
+{$9\pi$}
+\loigiai{
+$S=\int_0^3x^2\,dx=\dfrac{x^3}{3}\Big|_0^3=9$.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi đồ thị và trục hoành}
+\begin{ex}
+% Mức: TH
+Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=4-x^2$ và trục hoành bằng
+\choice
+{$\dfrac{16}{3}$}
+{\True $\dfrac{32}{3}$}
+{$8$}
+{$16$}
+\loigiai{
+$4-x^2=0\Leftrightarrow x=\pm2$. $S=\int_{-2}^2\left(4-x^2\right)dx=\left(4x-\dfrac{x^3}{3}\right)\Big|_{-2}^2=\dfrac{32}{3}$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi đồ thị và trục hoành}
+\begin{ex}
+% Mức: TH
+Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=e^x$, trục hoành và hai đường thẳng $x=0$, $x=1$ bằng
+\choice
+{$e$}
+{$e+1$}
+{\True $e-1$}
+{$1$}
+\loigiai{
+$S=\int_0^1e^x\,dx=e^x\Big|_0^1=e-1$.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi đồ thị và trục hoành}
+\begin{ex}
+% Mức: VD
+Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=x^3$, trục hoành và hai đường thẳng $x=-1$, $x=2$ bằng
+\choice
+{\True $\dfrac{17}{4}$}
+{$\dfrac{15}{4}$}
+{$4$}
+{$\dfrac{9}{4}$}
+\loigiai{
+$x^3\le0$ trên $[-1;0]$ và $x^3\ge0$ trên $[0;2]$. $S=-\int_{-1}^0x^3\,dx+\int_0^2x^3\,dx=\dfrac14+4=\dfrac{17}{4}$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi hai đồ thị}
+\begin{ex}
+% Mức: NB
+Cho hai hàm số $y=f(x)$ và $y=g(x)$ liên tục trên $[a;b]$. Diện tích hình phẳng giới hạn bởi hai đồ thị và hai đường thẳng $x=a$, $x=b$ là
+\choice
+{$S=\int_a^b\left[f(x)-g(x)\right]dx$}
+{$S=\int_a^b|f(x)+g(x)|\,dx$}
+{\True $S=\int_a^b|f(x)-g(x)|\,dx$}
+{$S=\pi\int_a^b\left[f(x)-g(x)\right]^2dx$}
+\loigiai{
+Đây là công thức tính diện tích hình phẳng giới hạn bởi hai đồ thị.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi hai đồ thị}
+\begin{ex}
+% Mức: TH
+Diện tích hình phẳng giới hạn bởi hai đồ thị $y=x^2$ và $y=x$ bằng
+\choice
+{\True $\dfrac16$}
+{$\dfrac56$}
+{$\dfrac13$}
+{$\dfrac12$}
+\loigiai{
+$x^2=x\Leftrightarrow x=0$ hoặc $x=1$. $S=\int_0^1\left(x-x^2\right)dx=\dfrac12-\dfrac13=\dfrac16$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi hai đồ thị}
+\begin{ex}
+% Mức: TH
+Diện tích hình phẳng giới hạn bởi hai đồ thị $y=x^2-2x$ và $y=x$ bằng
+\choice
+{$\dfrac{27}{2}$}
+{$9$}
+{$\dfrac{9}{4}$}
+{\True $\dfrac92$}
+\loigiai{
+$x^2-2x=x\Leftrightarrow x=0$ hoặc $x=3$. $S=\int_0^3\left(3x-x^2\right)dx=\dfrac{27}{2}-9=\dfrac92$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi hai đồ thị}
+\begin{ex}
+% Mức: VD
+Diện tích hình phẳng giới hạn bởi hai đồ thị $y=x^3$ và $y=x$ bằng
+\choice
+{$0$}
+{\True $\dfrac12$}
+{$\dfrac14$}
+{$1$}
+\loigiai{
+$x^3=x\Leftrightarrow x\in\{-1;0;1\}$. $S=\int_{-1}^0\left(x^3-x\right)dx+\int_0^1\left(x-x^3\right)dx=\dfrac14+\dfrac14=\dfrac12$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Thể tích vật thể và khối tròn xoay}
+\begin{ex}
+% Mức: NB
+Cho hàm số $y=f(x)$ liên tục, không âm trên $[a;b]$. Quay hình phẳng giới hạn bởi đồ thị hàm số, trục hoành và hai đường thẳng $x=a$, $x=b$ quanh trục $Ox$ thì được khối tròn xoay có thể tích
+\choice
+{\True $V=\pi\int_a^bf^2(x)\,dx$}
+{$V=\int_a^bf^2(x)\,dx$}
+{$V=\pi\int_a^bf(x)\,dx$}
+{$V=2\pi\int_a^bf^2(x)\,dx$}
+\loigiai{
+Thiết diện vuông góc với $Ox$ là hình tròn bán kính $f(x)$, có diện tích $\pi f^2(x)$.
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\dangbt{Thể tích vật thể và khối tròn xoay}
+\begin{ex}
+% Mức: NB
+Một vật thể nằm giữa hai mặt phẳng vuông góc với trục $Ox$ tại $x=a$ và $x=b$. Thiết diện tại điểm có hoành độ $x$ có diện tích $S(x)$ liên tục trên $[a;b]$. Thể tích vật thể là
+\choice
+{$V=\pi\int_a^bS(x)\,dx$}
+{$V=\int_a^bS^2(x)\,dx$}
+{\True $V=\int_a^bS(x)\,dx$}
+{$V=\pi\int_a^bS^2(x)\,dx$}
+\loigiai{
+Thể tích bằng tích phân của diện tích thiết diện.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\dangbt{Thể tích vật thể và khối tròn xoay}
+\begin{ex}
+% Mức: TH
+Cho hình phẳng giới hạn bởi đồ thị $y=\sqrt x$, trục hoành và đường thẳng $x=4$. Quay hình phẳng quanh trục $Ox$, khối tròn xoay có thể tích bằng
+\choice
+{$8$}
+{$16\pi$}
+{$\dfrac{16\pi}{3}$}
+{\True $8\pi$}
+\loigiai{
+$V=\pi\int_0^4x\,dx=8\pi$.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\dangbt{Thể tích vật thể và khối tròn xoay}
+\begin{ex}
+% Mức: TH
+Cho hình phẳng giới hạn bởi đồ thị $y=2x$, trục hoành và đường thẳng $x=3$. Quay hình phẳng quanh trục $Ox$, khối tròn xoay có thể tích bằng
+\choice
+{\True $36\pi$}
+{$36$}
+{$9\pi$}
+{$108\pi$}
+\loigiai{
+$V=\pi\int_0^3(2x)^2dx=\pi\cdot\dfrac{4x^3}{3}\Big|_0^3=36\pi$.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\dangbt{Thể tích vật thể và khối tròn xoay}
+\begin{ex}
+% Mức: TH
+Một vật thể nằm giữa hai mặt phẳng $x=0$ và $x=2$. Thiết diện vuông góc với $Ox$ tại điểm có hoành độ $x$ là hình vuông có cạnh $x+1$. Thể tích vật thể bằng
+\choice
+{$\dfrac{26\pi}{3}$}
+{$4$}
+{\True $\dfrac{26}{3}$}
+{$9$}
+\loigiai{
+$V=\int_0^2(x+1)^2dx=\dfrac{(x+1)^3}{3}\Big|_0^2=\dfrac{27-1}{3}=\dfrac{26}{3}$.
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\dangbt{Thể tích vật thể và khối tròn xoay}
+\begin{ex}
+% Mức: VD
+Cho hình phẳng giới hạn bởi hai đồ thị $y=x^2$ và $y=x$. Quay hình phẳng quanh trục $Ox$, khối tròn xoay có thể tích bằng
+\choice
+{$\dfrac{\pi}{30}$}
+{\True $\dfrac{2\pi}{15}$}
+{$\dfrac{\pi}{6}$}
+{$\dfrac{8\pi}{15}$}
+\loigiai{
+Trên $[0;1]$ có $x\ge x^2\ge0$. $V=\pi\int_0^1\left(x^2-x^4\right)dx=\pi\left(\dfrac13-\dfrac15\right)=\dfrac{2\pi}{15}$.
+}
+\end{ex}
+
+%=== Câu 16 ===%
+\dangbt{Bài toán thực tế về diện tích, thể tích}
+\begin{ex}
+% Mức: TH
+Một cánh cửa có mép trên là một phần parabol. Trong hệ trục toạ độ đơn vị mét, cửa là hình phẳng giới hạn bởi đồ thị $y=3-\dfrac{x^2}{3}$, trục hoành và hai đường thẳng $x=-1$, $x=1$. Diện tích cánh cửa bằng
+\choice
+{$\dfrac{50}{9}\ \mathrm{m^2}$}
+{\True $\dfrac{52}{9}\ \mathrm{m^2}$}
+{$6\ \mathrm{m^2}$}
+{$\dfrac{26}{9}\ \mathrm{m^2}$}
+\loigiai{
+$S=\int_{-1}^1\left(3-\dfrac{x^2}{3}\right)dx=6-\dfrac29=\dfrac{52}{9}\ (\mathrm{m^2})$.
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\dangbt{Bài toán thực tế về diện tích, thể tích}
+\begin{ex}
+% Mức: VD
+Một chiếc bát có mặt trong là mặt tròn xoay tạo bởi đường cong $y=\sqrt{6x}$ ($0\le x\le6$, đơn vị cm) quay quanh trục $Ox$. Bát chứa đầy được bao nhiêu nước?
+\choice
+{$36\pi\ \mathrm{cm^3}$}
+{$216\pi\ \mathrm{cm^3}$}
+{$108\ \mathrm{cm^3}$}
+{\True $108\pi\ \mathrm{cm^3}$}
+\loigiai{
+$V=\pi\int_0^66x\,dx=\pi\cdot3x^2\Big|_0^6=108\pi\ (\mathrm{cm^3})$.
+}
+\end{ex}
+
+%=== Câu 18 ===%
+\dangbt{Bài toán thực tế về diện tích, thể tích}
+\begin{ex}
+% Mức: VD
+Quay nửa hình tròn giới hạn bởi đồ thị $y=\sqrt{9-x^2}$ và trục hoành quanh trục $Ox$. Thể tích khối cầu tạo thành bằng
+\choice
+{$18\pi$}
+{$27\pi$}
+{$12\pi$}
+{\True $36\pi$}
+\loigiai{
+$V=\pi\int_{-3}^3\left(9-x^2\right)dx=\pi\left(9x-\dfrac{x^3}{3}\right)\Big|_{-3}^3=36\pi$, đúng bằng $\dfrac43\pi\cdot3^3$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 19 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi đồ thị và trục hoành}
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=x^2-4x+3$ có đồ thị $(C)$.
+\choiceTF
+{\True $(C)$ cắt trục hoành tại hai điểm có hoành độ $1$ và $3$}
+{Trên khoảng $(1;3)$, đồ thị $(C)$ nằm phía trên trục hoành}
+{\True Diện tích hình phẳng giới hạn bởi $(C)$ và trục hoành bằng $\dfrac43$}
+{Diện tích hình phẳng giới hạn bởi $(C)$, trục hoành và hai đường thẳng $x=0$, $x=3$ bằng $0$}
+\loigiai{
+\begin{itemchoice}
+\item $x^2-4x+3=0\Leftrightarrow x=1$ hoặc $x=3$.
+\item Hệ số $a=1>0$ nên $y<0$ khi $1<x<3$, đồ thị nằm phía dưới trục hoành.
+\item $S=-\int_1^3\left(x^2-4x+3\right)dx=\dfrac43$.
+\item $\int_0^3\left(x^2-4x+3\right)dx=0$ nhưng diện tích là $\int_0^1y\,dx-\int_1^3y\,dx=\dfrac43+\dfrac43=\dfrac83$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 20 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi hai đồ thị}
+\begin{ex}
+% Mức: VD
+Cho parabol $(P)\colon y=x^2$ và đường thẳng $d\colon y=x+2$.
+\choiceTF
+{\True $(P)$ và $d$ cắt nhau tại hai điểm có hoành độ $-1$ và $2$}
+{\True Trên đoạn $[-1;2]$ có $x+2\ge x^2$}
+{Diện tích hình phẳng giới hạn bởi $(P)$ và $d$ bằng $\dfrac{9}{4}$}
+{\True Phần hình phẳng nằm bên phải trục tung có diện tích $\dfrac{10}{3}$}
+\loigiai{
+\begin{itemchoice}
+\item $x^2-x-2=0\Leftrightarrow x=-1$ hoặc $x=2$.
+\item $x^2-x-2\le0$ khi $-1\le x\le2$.
+\item $S=\int_{-1}^2\left(x+2-x^2\right)dx=\dfrac92$.
+\item $\int_0^2\left(x+2-x^2\right)dx=2+4-\dfrac83=\dfrac{10}{3}$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\dangbt{Thể tích vật thể và khối tròn xoay}
+\begin{ex}
+% Mức: TH
+Cho hình phẳng $(H)$ giới hạn bởi đồ thị $y=e^x$, trục hoành và hai đường thẳng $x=0$, $x=1$.
+\choiceTF
+{\True Diện tích của $(H)$ bằng $e-1$}
+{Khi quay $(H)$ quanh $Ox$, thể tích khối tròn xoay là $V=\pi\int_0^1e^x\,dx$}
+{\True Thể tích khối tròn xoay đó bằng $\dfrac{\pi\left(e^2-1\right)}{2}$}
+{Thể tích khối tròn xoay đó lớn hơn $11$}
+\loigiai{
+\begin{itemchoice}
+\item $\int_0^1e^x\,dx=e-1$.
+\item $V=\pi\int_0^1\left(e^x\right)^2dx=\pi\int_0^1e^{2x}\,dx$.
+\item $\pi\cdot\dfrac{e^{2x}}{2}\Big|_0^1=\dfrac{\pi\left(e^2-1\right)}{2}$.
+\item $\dfrac{\pi\left(e^2-1\right)}{2}\approx10{,}04$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\dangbt{Bài toán thực tế về diện tích, thể tích}
+\begin{ex}
+% Mức: VD
+Một cổng chào có dạng parabol, chân cổng rộng $8$ m, chiều cao $4$ m. Chọn hệ trục $Oxy$ có $Ox$ trên mặt đất, $Oy$ là trục đối xứng của cổng (đơn vị mét).
+\choiceTF
+{\True Cổng cắt trục hoành tại hai điểm có hoành độ $-4$ và $4$}
+{Phương trình của cổng là $y=4-\dfrac{x^2}{2}$}
+{\True Diện tích phần bên trong cổng là $\dfrac{64}{3}\ \mathrm{m^2}$}
+{\True Tại vị trí cách trục đối xứng $2$ m, cổng cao $3$ m}
+\loigiai{
+\begin{itemchoice}
+\item Chân cổng rộng $8$ m và đối xứng qua $Oy$.
+\item $y=4-ax^2$ và $y(4)=0$ nên $a=\dfrac14$. Phương trình là $y=4-\dfrac{x^2}{4}$.
+\item $S=\int_{-4}^4\left(4-\dfrac{x^2}{4}\right)dx=\dfrac{64}{3}$.
+\item $y(2)=4-\dfrac44=3$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 23 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi đồ thị và trục hoành}
+\begin{ex}
+% Mức: NB
+Tính diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=2x+1$, trục hoành và hai đường thẳng $x=0$, $x=2$.
+\shortans{6}
+\loigiai{
+$S=\int_0^2(2x+1)\,dx=\left(x^2+x\right)\Big|_0^2=6$.
+}
+\end{ex}
+
+%=== Câu 24 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi hai đồ thị}
+\begin{ex}
+% Mức: TH
+Tính diện tích hình phẳng giới hạn bởi hai đồ thị $y=6x-x^2$ và $y=0$.
+\shortans{36}
+\loigiai{
+$6x-x^2=0\Leftrightarrow x=0$ hoặc $x=6$. $S=\int_0^6\left(6x-x^2\right)dx=108-72=36$.
+}
+\end{ex}
+
+%=== Câu 25 ===%
+\dangbt{Diện tích hình phẳng giới hạn bởi hai đồ thị}
+\begin{ex}
+% Mức: VD
+Diện tích hình phẳng giới hạn bởi hai đồ thị $y=x^2$ và $y=2x+3$ bằng bao nhiêu (làm tròn đến hàng phần mười)?
+\shortans{10{,}7}
+\loigiai{
+$x^2=2x+3\Leftrightarrow x=-1$ hoặc $x=3$. $S=\int_{-1}^3\left(2x+3-x^2\right)dx=\dfrac{32}{3}\approx10{,}7$.
+}
+\end{ex}
+
+%=== Câu 26 ===%
+\dangbt{Thể tích vật thể và khối tròn xoay}
+\begin{ex}
+% Mức: TH
+Quay hình phẳng giới hạn bởi đồ thị $y=x^2$, trục hoành và đường thẳng $x=2$ quanh trục $Ox$ được khối tròn xoay có thể tích $a\pi$. Tìm $a$.
+\shortans{6{,}4}
+\loigiai{
+$V=\pi\int_0^2x^4\,dx=\dfrac{32\pi}{5}=6{,}4\pi$. Vậy $a=6{,}4$.
+}
+\end{ex}
+
+%=== Câu 27 ===%
+\dangbt{Bài toán thực tế về diện tích, thể tích}
+\begin{ex}
+% Mức: VD
+Một mảnh vườn dạng hình phẳng giới hạn bởi parabol $y=\dfrac{x(12-x)}{6}$ và trục $Ox$ (đơn vị mét). Chi phí trồng cỏ là $50$ nghìn đồng mỗi mét vuông. Tính tổng chi phí theo đơn vị triệu đồng.
+\shortans{2{,}4}
+\loigiai{
+$S=\int_0^{12}\dfrac{12x-x^2}{6}\,dx=\dfrac16\left(864-576\right)=48\ (\mathrm{m^2})$. Chi phí $48\cdot50=2\,400$ nghìn đồng, tức là $2{,}4$ triệu đồng.
+}
+\end{ex}
+
+%=== Câu 28 ===%
+\dangbt{Bài toán thực tế về diện tích, thể tích}
+\begin{ex}
+% Mức: VD
+Một bình hoa cao $4$ dm. Cắt bình bởi mặt phẳng vuông góc với trục, cách đáy $x$ dm thì được hình tròn có bán kính $r(x)=\dfrac{x+2}{4}$ dm. Bình chứa được nhiều nhất bao nhiêu lít nước (bỏ qua độ dày, làm tròn đến hàng phần mười)?
+\shortans{13{,}6}
+\loigiai{
+$V=\pi\int_0^4\left(\dfrac{x+2}{4}\right)^2dx=\dfrac{\pi}{16}\cdot\dfrac{(x+2)^3}{3}\Big|_0^4=\dfrac{\pi}{48}(216-8)=\dfrac{13\pi}{3}\approx13{,}6\ (\mathrm{dm^3})$, tức là $13{,}6$ lít.
+}
+\end{ex}

@@ -1,0 +1,434 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương VI. Xác suất có điều kiện
+% Bài: Bài 18. Xác suất có điều kiện
+% Số câu: 28
+% Nguồn: AI soạn theo yêu cầu cần đạt trong chương trình môn Toán lớp 12, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập (18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn)}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Khái niệm, công thức xác suất có điều kiện}
+\begin{ex}
+% Mức: NB
+Xác suất của biến cố $A$, tính trong điều kiện biết rằng biến cố $B$ đã xảy ra, được kí hiệu là
+\choice
+{$P(B\mid A)$}
+{$P(AB)$}
+{\True $P(A\mid B)$}
+{$P(A\cup B)$}
+\loigiai{
+$P(A\mid B)$ đọc là xác suất của $A$ với điều kiện $B$.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Khái niệm, công thức xác suất có điều kiện}
+\begin{ex}
+% Mức: NB
+Cho hai biến cố $A$, $B$ với $P(B)>0$. Công thức nào sau đây đúng?
+\choice
+{\True $P(A\mid B)=\dfrac{P(AB)}{P(B)}$}
+{$P(A\mid B)=\dfrac{P(AB)}{P(A)}$}
+{$P(A\mid B)=\dfrac{P(B)}{P(AB)}$}
+{$P(A\mid B)=P(A)\cdot P(B)$}
+\loigiai{
+Đây là công thức tính xác suất có điều kiện.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Khái niệm, công thức xác suất có điều kiện}
+\begin{ex}
+% Mức: NB
+Cho $P(B)=0{,}5$ và $P(AB)=0{,}2$. Khi đó $P(A\mid B)$ bằng
+\choice
+{$0{,}1$}
+{\True $0{,}4$}
+{$0{,}7$}
+{$2{,}5$}
+\loigiai{
+$P(A\mid B)=\dfrac{0{,}2}{0{,}5}=0{,}4$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Khái niệm, công thức xác suất có điều kiện}
+\begin{ex}
+% Mức: TH
+Cho $A$ và $B$ là hai biến cố độc lập, $P(A)=0{,}3$, $P(B)=0{,}6$. Khi đó $P(A\mid B)$ bằng
+\choice
+{$0{,}6$}
+{$0{,}18$}
+{$0{,}5$}
+{\True $0{,}3$}
+\loigiai{
+$A$, $B$ độc lập nên $P(A\mid B)=P(A)=0{,}3$.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Khái niệm, công thức xác suất có điều kiện}
+\begin{ex}
+% Mức: TH
+Cho $P(A\mid B)=0{,}7$. Khi đó $P\left(\overline A\mid B\right)$ bằng
+\choice
+{$0{,}7$}
+{\True $0{,}3$}
+{$0{,}49$}
+{Không tính được}
+\loigiai{
+$P\left(\overline A\mid B\right)=1-P(A\mid B)=0{,}3$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Tính xác suất có điều kiện bằng cách đếm}
+\begin{ex}
+% Mức: NB
+Gieo một con xúc xắc cân đối. Biết số chấm xuất hiện là số chẵn. Xác suất để số chấm đó bằng $6$ là
+\choice
+{$\dfrac16$}
+{$\dfrac12$}
+{$\dfrac23$}
+{\True $\dfrac13$}
+\loigiai{
+Biết số chấm chẵn thì có $3$ khả năng $2;4;6$, trong đó có $1$ khả năng bằng $6$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Tính xác suất có điều kiện bằng cách đếm}
+\begin{ex}
+% Mức: TH
+Gieo hai con xúc xắc cân đối. Biết tổng số chấm bằng $8$. Xác suất để có ít nhất một con xuất hiện mặt $5$ chấm là
+\choice
+{$\dfrac15$}
+{$\dfrac{1}{18}$}
+{\True $\dfrac25$}
+{$\dfrac{11}{36}$}
+\loigiai{
+Tổng bằng $8$: $(2;6),(3;5),(4;4),(5;3),(6;2)$, có $5$ kết quả. Có mặt $5$ chấm: $2$ kết quả.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Tính xác suất có điều kiện bằng cách đếm}
+\begin{ex}
+% Mức: TH
+Hộp có $6$ bi đỏ và $4$ bi xanh. Lấy lần lượt hai viên, không trả lại. Biết viên thứ nhất màu đỏ, xác suất để viên thứ hai màu đỏ là
+\choice
+{$\dfrac35$}
+{\True $\dfrac59$}
+{$\dfrac13$}
+{$\dfrac23$}
+\loigiai{
+Còn $9$ viên, trong đó có $5$ viên đỏ.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Tính xác suất có điều kiện bằng cách đếm}
+\begin{ex}
+% Mức: TH
+Một lớp có $40$ học sinh được thống kê như sau.
+\begin{center}\begin{tabular}{|c|c|c|}\hline  & Cận thị & Không cận thị \\ \hline Nam & $8$ & $12$ \\ \hline Nữ & $10$ & $10$ \\ \hline\end{tabular}\end{center}
+Chọn ngẫu nhiên một học sinh. Biết học sinh đó là nữ, xác suất để bạn đó cận thị là
+\choice
+{$0{,}25$}
+{$0{,}45$}
+{\True $0{,}5$}
+{$\dfrac59$}
+\loigiai{
+Có $20$ học sinh nữ, trong đó $10$ bạn cận thị. Xác suất là $\dfrac{10}{20}=0{,}5$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Tính xác suất có điều kiện bằng cách đếm}
+\begin{ex}
+% Mức: VD
+Một lớp có $40$ học sinh được thống kê như sau.
+\begin{center}\begin{tabular}{|c|c|c|}\hline  & Cận thị & Không cận thị \\ \hline Nam & $8$ & $12$ \\ \hline Nữ & $10$ & $10$ \\ \hline\end{tabular}\end{center}
+Chọn ngẫu nhiên một học sinh. Biết học sinh đó cận thị, xác suất để bạn đó là nam là
+\choice
+{\True $\dfrac49$}
+{$\dfrac25$}
+{$\dfrac15$}
+{$\dfrac59$}
+\loigiai{
+Có $18$ học sinh cận thị, trong đó $8$ bạn nam. Xác suất là $\dfrac{8}{18}=\dfrac49$.
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\dangbt{Công thức nhân xác suất và sơ đồ cây}
+\begin{ex}
+% Mức: NB
+Công thức nhân xác suất cho hai biến cố $A$, $B$ bất kì là
+\choice
+{$P(AB)=P(A)\cdot P(B)$}
+{$P(AB)=P(A)+P(B)$}
+{$P(AB)=\dfrac{P(A\mid B)}{P(B)}$}
+{\True $P(AB)=P(B)\cdot P(A\mid B)$}
+\loigiai{
+Suy ra từ công thức xác suất có điều kiện. Công thức $P(AB)=P(A)\cdot P(B)$ chỉ đúng khi $A$, $B$ độc lập.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\dangbt{Công thức nhân xác suất và sơ đồ cây}
+\begin{ex}
+% Mức: TH
+Cho $P(A)=0{,}4$ và $P(B\mid A)=0{,}25$. Khi đó $P(AB)$ bằng
+\choice
+{\True $0{,}1$}
+{$0{,}65$}
+{$0{,}625$}
+{$0{,}15$}
+\loigiai{
+$P(AB)=0{,}4\cdot0{,}25=0{,}1$.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\dangbt{Công thức nhân xác suất và sơ đồ cây}
+\begin{ex}
+% Mức: TH
+Hộp có $5$ bi trắng và $3$ bi đen. Lấy lần lượt hai viên, không trả lại. Xác suất để cả hai viên màu trắng là
+\choice
+{$\dfrac{25}{64}$}
+{$\dfrac{5}{16}$}
+{\True $\dfrac{5}{14}$}
+{$\dfrac47$}
+\loigiai{
+$\dfrac58\cdot\dfrac47=\dfrac{5}{14}$.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\dangbt{Công thức nhân xác suất và sơ đồ cây}
+\begin{ex}
+% Mức: VD
+Hộp có $5$ bi trắng và $3$ bi đen. Lấy lần lượt hai viên, không trả lại. Xác suất để viên thứ nhất màu trắng và viên thứ hai màu đen là
+\choice
+{$\dfrac{15}{64}$}
+{\True $\dfrac{15}{56}$}
+{$\dfrac37$}
+{$\dfrac{15}{28}$}
+\loigiai{
+$\dfrac58\cdot\dfrac37=\dfrac{15}{56}$.
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\dangbt{Công thức nhân xác suất và sơ đồ cây}
+\begin{ex}
+% Mức: VD
+Một người có $5$ chìa khoá, trong đó có đúng $1$ chìa mở được cửa. Người đó thử lần lượt từng chìa, không thử lại chìa đã dùng. Xác suất để mở được cửa đúng ở lần thử thứ hai là
+\choice
+{$\dfrac14$}
+{$\dfrac{4}{25}$}
+{$\dfrac25$}
+{\True $\dfrac15$}
+\loigiai{
+$\dfrac45\cdot\dfrac14=\dfrac15$.
+}
+\end{ex}
+
+%=== Câu 16 ===%
+\dangbt{Xác suất có điều kiện trong bài toán thực tế}
+\begin{ex}
+% Mức: TH
+Khảo sát cho thấy $60\%$ khách hàng mua cà phê, $24\%$ khách hàng mua cả cà phê và bánh. Một khách đã mua cà phê, xác suất để khách đó mua bánh là
+\choice
+{\True $0{,}4$}
+{$0{,}24$}
+{$0{,}144$}
+{$0{,}36$}
+\loigiai{
+$\dfrac{0{,}24}{0{,}6}=0{,}4$.
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\dangbt{Xác suất có điều kiện trong bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Một công ty có $30\%$ nhân viên biết tiếng Nhật, trong số đó $20\%$ từng làm việc ở Nhật. Người không biết tiếng Nhật đều chưa từng làm việc ở Nhật. Chọn ngẫu nhiên một nhân viên, xác suất để người đó từng làm việc ở Nhật là
+\choice
+{$0{,}5$}
+{\True $0{,}06$}
+{$0{,}2$}
+{$0{,}1$}
+\loigiai{
+$0{,}3\cdot0{,}2=0{,}06$.
+}
+\end{ex}
+
+%=== Câu 18 ===%
+\dangbt{Xác suất có điều kiện trong bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Một thiết bị có xác suất hoạt động tốt quá $1$ năm là $0{,}9$ và quá $2$ năm là $0{,}72$. Biết thiết bị đã hoạt động tốt quá $1$ năm, xác suất để nó hoạt động tốt quá $2$ năm là
+\choice
+{\True $0{,}8$}
+{$0{,}72$}
+{$0{,}648$}
+{$0{,}18$}
+\loigiai{
+Biến cố “quá $2$ năm” kéo theo “quá $1$ năm” nên xác suất là $\dfrac{0{,}72}{0{,}9}=0{,}8$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 19 ===%
+\dangbt{Khái niệm, công thức xác suất có điều kiện}
+\begin{ex}
+% Mức: TH
+Cho hai biến cố $A$, $B$ có $P(A)=0{,}5$, $P(B)=0{,}4$, $P(AB)=0{,}1$.
+\choiceTF
+{\True $P(A\mid B)=0{,}25$}
+{$P(B\mid A)=0{,}25$}
+{$A$ và $B$ là hai biến cố độc lập}
+{\True $P\left(\overline A\mid B\right)=0{,}75$}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac{0{,}1}{0{,}4}=0{,}25$.
+\item $\dfrac{0{,}1}{0{,}5}=0{,}2$.
+\item $P(A)\cdot P(B)=0{,}2\ne0{,}1$.
+\item $1-0{,}25=0{,}75$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 20 ===%
+\dangbt{Tính xác suất có điều kiện bằng cách đếm}
+\begin{ex}
+% Mức: VD
+Gieo hai con xúc xắc cân đối. Gọi $A$: “Tổng số chấm bằng $7$”, $B$: “Có ít nhất một con xuất hiện mặt $4$ chấm”.
+\choiceTF
+{\True $P(A)=\dfrac16$}
+{\True $P(B)=\dfrac{11}{36}$}
+{$P(A\mid B)=\dfrac13$}
+{\True $P(B\mid A)=\dfrac13$}
+\loigiai{
+\begin{itemchoice}
+\item Có $6$ kết quả có tổng bằng $7$ trong $36$ kết quả.
+\item $36-25=11$ kết quả có ít nhất một mặt $4$ chấm.
+\item $AB=\{(3;4);(4;3)\}$ nên $P(A\mid B)=\dfrac{2}{11}$.
+\item Trong $6$ kết quả có tổng bằng $7$ có $2$ kết quả chứa mặt $4$ chấm.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\dangbt{Công thức nhân xác suất và sơ đồ cây}
+\begin{ex}
+% Mức: VD
+Một lô hàng có $20$ sản phẩm, trong đó có $4$ phế phẩm. Lấy lần lượt hai sản phẩm, không trả lại. Gọi $A$: “Sản phẩm thứ nhất là phế phẩm”, $B$: “Sản phẩm thứ hai là phế phẩm”.
+\choiceTF
+{\True $P(A)=0{,}2$}
+{$P(B\mid A)=\dfrac{4}{19}$}
+{\True $P(AB)=\dfrac{3}{95}$}
+{\True $P\left(B\mid\overline A\right)=\dfrac{4}{19}$}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac{4}{20}=0{,}2$.
+\item Sau khi lấy một phế phẩm còn $3$ phế phẩm trong $19$ sản phẩm: $\dfrac{3}{19}$.
+\item $\dfrac15\cdot\dfrac{3}{19}=\dfrac{3}{95}$.
+\item Sau khi lấy một sản phẩm tốt vẫn còn $4$ phế phẩm trong $19$ sản phẩm.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\dangbt{Xác suất có điều kiện trong bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Một xét nghiệm được thử trên $1\,000$ người: $100$ người có bệnh, trong đó $95$ người có kết quả dương tính; $900$ người không có bệnh, trong đó $45$ người có kết quả dương tính. Chọn ngẫu nhiên một người trong nhóm này.
+\choiceTF
+{\True Nếu người đó có bệnh thì xác suất có kết quả dương tính là $0{,}95$}
+{Nếu người đó không có bệnh thì xác suất có kết quả dương tính là $0{,}45$}
+{\True Có $140$ người có kết quả dương tính}
+{Nếu người đó có kết quả dương tính thì xác suất có bệnh là $0{,}95$}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac{95}{100}=0{,}95$.
+\item $\dfrac{45}{900}=0{,}05$.
+\item $95+45=140$.
+\item $\dfrac{95}{140}\approx0{,}68$. Cần phân biệt với xác suất dương tính khi có bệnh.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 23 ===%
+\dangbt{Khái niệm, công thức xác suất có điều kiện}
+\begin{ex}
+% Mức: NB
+Cho $P(A)=0{,}8$ và $P(AB)=0{,}6$. Tính $P(B\mid A)$.
+\shortans{0{,}75}
+\loigiai{
+$\dfrac{0{,}6}{0{,}8}=0{,}75$.
+}
+\end{ex}
+
+%=== Câu 24 ===%
+\dangbt{Tính xác suất có điều kiện bằng cách đếm}
+\begin{ex}
+% Mức: TH
+Gieo hai con xúc xắc cân đối. Biết hai con xuất hiện số chấm khác nhau, tính xác suất để tổng số chấm bằng $6$ (làm tròn đến hàng phần trăm).
+\shortans{0{,}13}
+\loigiai{
+Có $30$ kết quả có số chấm khác nhau, trong đó $(1;5),(2;4),(4;2),(5;1)$ có tổng bằng $6$. Xác suất $\dfrac{4}{30}\approx0{,}13$.
+}
+\end{ex}
+
+%=== Câu 25 ===%
+\dangbt{Công thức nhân xác suất và sơ đồ cây}
+\begin{ex}
+% Mức: TH
+Một hộp có $10$ vé, trong đó có $3$ vé trúng thưởng. Hai bạn lần lượt rút mỗi bạn một vé, không trả lại. Tính xác suất để cả hai bạn đều trúng thưởng (làm tròn đến hàng phần trăm).
+\shortans{0{,}07}
+\loigiai{
+$\dfrac{3}{10}\cdot\dfrac29=\dfrac{1}{15}\approx0{,}07$.
+}
+\end{ex}
+
+%=== Câu 26 ===%
+\dangbt{Công thức nhân xác suất và sơ đồ cây}
+\begin{ex}
+% Mức: VD
+Xác suất để trời mưa vào ngày mai là $0{,}4$. Nếu trời mưa, xác suất An đi học muộn là $0{,}3$. Tính xác suất để ngày mai trời mưa và An đi học muộn.
+\shortans{0{,}12}
+\loigiai{
+$0{,}4\cdot0{,}3=0{,}12$.
+}
+\end{ex}
+
+%=== Câu 27 ===%
+\dangbt{Xác suất có điều kiện trong bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Trong một trường, $55\%$ học sinh tham gia câu lạc bộ thể thao, $40\%$ tham gia câu lạc bộ âm nhạc và $75\%$ tham gia ít nhất một trong hai câu lạc bộ. Chọn ngẫu nhiên một học sinh tham gia câu lạc bộ âm nhạc, tính xác suất để bạn đó tham gia câu lạc bộ thể thao.
+\shortans{0{,}5}
+\loigiai{
+$P(AB)=0{,}55+0{,}4-0{,}75=0{,}2$. Xác suất cần tìm $\dfrac{0{,}2}{0{,}4}=0{,}5$.
+}
+\end{ex}
+
+%=== Câu 28 ===%
+\dangbt{Xác suất có điều kiện trong bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Một học sinh dự thi hai vòng. Xác suất vượt qua vòng một là $0{,}8$. Nếu qua vòng một thì xác suất vượt qua vòng hai là $0{,}6$; không qua vòng một thì bị loại. Biết học sinh đó bị loại, tính xác suất để bạn bị loại ở vòng hai (làm tròn đến hàng phần trăm).
+\shortans{0{,}62}
+\loigiai{
+Bị loại ở vòng một: $0{,}2$. Bị loại ở vòng hai: $0{,}8\cdot0{,}4=0{,}32$. Xác suất cần tìm $\dfrac{0{,}32}{0{,}2+0{,}32}=\dfrac{8}{13}\approx0{,}62$.
+}
+\end{ex}

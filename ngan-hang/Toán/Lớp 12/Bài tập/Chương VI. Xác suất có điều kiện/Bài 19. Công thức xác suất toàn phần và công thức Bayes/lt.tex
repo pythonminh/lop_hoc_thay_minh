@@ -1,0 +1,78 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương VI. Xác suất có điều kiện
+% Bài: Bài 19. Công thức xác suất toàn phần và công thức Bayes
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong chương trình môn Toán lớp 12
+
+\subsection{Lý thuyết trọng tâm}
+\subsubsection{1. Công thức xác suất toàn phần}
+\begin{kienthuc}
+Cho hai biến cố $A$ và $B$ với $0<P(B)<1$. Khi đó
+\[P(A)=P(B)\cdot P(A\mid B)+P\left(\overline B\right)\cdot P\left(A\mid\overline B\right).\]
+Công thức này gọi là \textbf{công thức xác suất toàn phần}.
+\end{kienthuc}
+\begin{chuy}
+Ý nghĩa: muốn tính xác suất của $A$, chia thành hai trường hợp ($B$ xảy ra và $B$ không xảy ra), tính riêng từng trường hợp rồi cộng lại.
+\end{chuy}
+\begin{phuongphap}
+\textbf{Sơ đồ cây}
+\begin{itemize}
+\item Tầng một: hai nhánh $B$ và $\overline B$, ghi $P(B)$ và $P\left(\overline B\right)$.
+\item Tầng hai: từ mỗi nhánh vẽ hai nhánh $A$ và $\overline A$, ghi xác suất có điều kiện.
+\item Nhân dọc theo từng đường đi, rồi cộng các đường đi kết thúc ở $A$.
+\end{itemize}
+\end{phuongphap}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Đường đi & Tầng một & Tầng hai & Tích \\ \hline
+$B$ rồi $A$ & $P(B)$ & $P(A\mid B)$ & $P(AB)$ \\ \hline
+$\overline B$ rồi $A$ & $P\left(\overline B\right)$ & $P\left(A\mid\overline B\right)$ & $P\left(A\overline B\right)$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Xác suất trời nắng là $0{,}7$. Khi trời nắng, quán bán hết hàng với xác suất $0{,}9$; khi không nắng là $0{,}5$. Tính xác suất quán bán hết hàng.
+
+\textit{Lời giải.}
+
+$P(A)=0{,}7\cdot0{,}9+0{,}3\cdot0{,}5=0{,}63+0{,}15=0{,}78$.
+\end{vidumau}
+
+\subsubsection{2. Công thức Bayes}
+\begin{kienthuc}
+Cho hai biến cố $A$ và $B$ với $P(A)>0$, $0<P(B)<1$. Khi đó
+\[P(B\mid A)=\dfrac{P(B)\cdot P(A\mid B)}{P(B)\cdot P(A\mid B)+P\left(\overline B\right)\cdot P\left(A\mid\overline B\right)}.\]
+\end{kienthuc}
+\begin{chuy}
+Công thức Bayes dùng khi biết \textbf{kết quả} $A$ đã xảy ra và cần tìm xác suất của \textbf{nguyên nhân} $B$. Có thể viết gọn $P(B\mid A)=\dfrac{P(B)\cdot P(A\mid B)}{P(A)}$.
+\end{chuy}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Với dữ kiện ở Ví dụ 1, biết quán đã bán hết hàng, tính xác suất hôm đó trời nắng (làm tròn đến hàng phần trăm).
+
+\textit{Lời giải.}
+
+$P(B\mid A)=\dfrac{0{,}63}{0{,}78}\approx0{,}81$.
+\end{vidumau}
+\begin{emdahoc}
+\begin{itemize}
+\item Công thức xác suất toàn phần, công thức Bayes và cách dùng sơ đồ cây.
+\end{itemize}
+\end{emdahoc}
+\begin{emcothe}
+\begin{itemize}
+\item Giải thích vì sao với bệnh hiếm, người có kết quả dương tính vẫn có thể không mắc bệnh.
+\item Đánh giá bộ lọc thư rác, hệ thống báo động.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Yêu cầu cần đạt và câu luyện tập}
+\begin{chuy}
+Theo SGK Toán 12, tập hai (Kết nối tri thức), Bài 19.
+\begin{itemize}
+\item Mô tả công thức xác suất toàn phần, công thức Bayes thông qua bảng dữ liệu thống kê và sơ đồ hình cây. Luyện tập: \href{#/f/9086764c?c=1}{câu 1}, \href{#/f/9086764c?c=2}{câu 2}, \href{#/f/9086764c?c=3}{câu 3}, \href{#/f/9086764c?c=4}{câu 4}, \href{#/f/9086764c?c=19}{câu 19}.
+\item Tính xác suất bằng công thức xác suất toàn phần. Luyện tập: \href{#/f/9086764c?c=5}{câu 5}, \href{#/f/9086764c?c=6}{câu 6}, \href{#/f/9086764c?c=7}{câu 7}, \href{#/f/9086764c?c=8}{câu 8}, \href{#/f/9086764c?c=9}{câu 9}, \href{#/f/9086764c?c=20}{câu 20}, \href{#/f/9086764c?c=23}{câu 23}, \href{#/f/9086764c?c=25}{câu 25}.
+\item Sử dụng công thức Bayes để tính xác suất có điều kiện. Luyện tập: \href{#/f/9086764c?c=10}{câu 10}, \href{#/f/9086764c?c=11}{câu 11}, \href{#/f/9086764c?c=12}{câu 12}, \href{#/f/9086764c?c=13}{câu 13}, \href{#/f/9086764c?c=14}{câu 14}, \href{#/f/9086764c?c=21}{câu 21}, \href{#/f/9086764c?c=24}{câu 24}, \href{#/f/9086764c?c=26}{câu 26}.
+\item Vận dụng hai công thức vào một số bài toán thực tiễn. Luyện tập: \href{#/f/9086764c?c=15}{câu 15}, \href{#/f/9086764c?c=16}{câu 16}, \href{#/f/9086764c?c=17}{câu 17}, \href{#/f/9086764c?c=18}{câu 18}, \href{#/f/9086764c?c=22}{câu 22}, \href{#/f/9086764c?c=27}{câu 27}, \href{#/f/9086764c?c=28}{câu 28}.
+\end{itemize}
+\end{chuy}

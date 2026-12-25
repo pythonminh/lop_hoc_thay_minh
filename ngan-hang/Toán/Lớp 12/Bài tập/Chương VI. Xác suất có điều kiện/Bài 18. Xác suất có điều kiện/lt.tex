@@ -1,0 +1,78 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương VI. Xác suất có điều kiện
+% Bài: Bài 18. Xác suất có điều kiện
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong chương trình môn Toán lớp 12
+
+\subsection{Lý thuyết trọng tâm}
+\subsubsection{1. Khái niệm xác suất có điều kiện}
+\begin{kienthuc}
+Cho hai biến cố $A$ và $B$. Xác suất của $A$, tính trong điều kiện biết rằng $B$ đã xảy ra, gọi là \textbf{xác suất của $A$ với điều kiện $B$}, kí hiệu $P(A\mid B)$.
+
+Nếu $P(B)>0$ thì
+\[P(A\mid B)=\dfrac{P(AB)}{P(B)}.\]
+\end{kienthuc}
+\begin{chuy}
+\begin{itemize}
+\item Khi biết $B$ đã xảy ra, không gian mẫu thu hẹp lại còn $B$: $P(A\mid B)=\dfrac{n(AB)}{n(B)}$.
+\item $P(A\mid B)$ và $P(B\mid A)$ nói chung khác nhau.
+\item $P\left(\overline A\mid B\right)=1-P(A\mid B)$.
+\item Nếu $A$, $B$ độc lập thì $P(A\mid B)=P(A)$ và $P(B\mid A)=P(B)$.
+\end{itemize}
+\end{chuy}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Gieo một con xúc xắc cân đối. Biết số chấm lớn hơn $3$, tính xác suất để số chấm là số chẵn.
+
+\textit{Lời giải.}
+
+$B=\{4;5;6\}$, $AB=\{4;6\}$. $P(A\mid B)=\dfrac23$.
+\end{vidumau}
+
+\subsubsection{2. Công thức nhân xác suất}
+\begin{kienthuc}
+Với hai biến cố $A$, $B$ bất kì có $P(B)>0$:
+\[P(AB)=P(B)\cdot P(A\mid B).\]
+Tương tự, nếu $P(A)>0$ thì $P(AB)=P(A)\cdot P(B\mid A)$.
+\end{kienthuc}
+\begin{phuongphap}
+\textbf{Dùng sơ đồ cây.} Mỗi nhánh ghi xác suất của biến cố ở đầu nhánh, với điều kiện các biến cố đứng trước đã xảy ra. Xác suất của một đường đi bằng tích các xác suất trên các nhánh của đường đó. Tổng xác suất các nhánh cùng xuất phát từ một điểm bằng $1$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Hộp có $4$ bi đỏ, $6$ bi vàng. Lấy lần lượt hai viên, không trả lại. Tính xác suất để viên thứ nhất đỏ và viên thứ hai vàng.
+
+\textit{Lời giải.}
+
+$P(A)=\dfrac{4}{10}$, $P(B\mid A)=\dfrac69$. $P(AB)=\dfrac{4}{10}\cdot\dfrac69=\dfrac{4}{15}$.
+\end{vidumau}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Cách hỏi trong đề & Kí hiệu \\ \hline
+Biết $B$ xảy ra, tính xác suất của $A$ & $P(A\mid B)$ \\ \hline
+Trong số những phần tử có tính chất $B$, tỉ lệ có tính chất $A$ & $P(A\mid B)$ \\ \hline
+Xác suất để $A$ và $B$ cùng xảy ra & $P(AB)$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{emdahoc}
+\begin{itemize}
+\item Khái niệm, công thức xác suất có điều kiện và công thức nhân xác suất.
+\end{itemize}
+\end{emdahoc}
+\begin{emcothe}
+\begin{itemize}
+\item Đọc bảng thống kê để tính tỉ lệ trong một nhóm.
+\item Giải thích vì sao tỉ lệ dương tính khi có bệnh khác tỉ lệ có bệnh khi dương tính.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Yêu cầu cần đạt và câu luyện tập}
+\begin{chuy}
+Theo SGK Toán 12, tập hai (Kết nối tri thức), Bài 18.
+\begin{itemize}
+\item Nhận biết khái niệm về xác suất có điều kiện. Luyện tập: \href{#/f/bdebb8c0?c=1}{câu 1}, \href{#/f/bdebb8c0?c=2}{câu 2}, \href{#/f/bdebb8c0?c=3}{câu 3}, \href{#/f/bdebb8c0?c=4}{câu 4}, \href{#/f/bdebb8c0?c=5}{câu 5}, \href{#/f/bdebb8c0?c=19}{câu 19}, \href{#/f/bdebb8c0?c=23}{câu 23}.
+\item Tính xác suất có điều kiện từ không gian mẫu thu hẹp, bảng số liệu. Luyện tập: \href{#/f/bdebb8c0?c=6}{câu 6}, \href{#/f/bdebb8c0?c=7}{câu 7}, \href{#/f/bdebb8c0?c=8}{câu 8}, \href{#/f/bdebb8c0?c=9}{câu 9}, \href{#/f/bdebb8c0?c=10}{câu 10}, \href{#/f/bdebb8c0?c=20}{câu 20}, \href{#/f/bdebb8c0?c=24}{câu 24}.
+\item Sử dụng công thức nhân xác suất và sơ đồ cây. Luyện tập: \href{#/f/bdebb8c0?c=11}{câu 11}, \href{#/f/bdebb8c0?c=12}{câu 12}, \href{#/f/bdebb8c0?c=13}{câu 13}, \href{#/f/bdebb8c0?c=14}{câu 14}, \href{#/f/bdebb8c0?c=15}{câu 15}, \href{#/f/bdebb8c0?c=21}{câu 21}, \href{#/f/bdebb8c0?c=25}{câu 25}, \href{#/f/bdebb8c0?c=26}{câu 26}.
+\item Giải thích ý nghĩa của xác suất có điều kiện trong những tình huống thực tiễn quen thuộc. Luyện tập: \href{#/f/bdebb8c0?c=16}{câu 16}, \href{#/f/bdebb8c0?c=17}{câu 17}, \href{#/f/bdebb8c0?c=18}{câu 18}, \href{#/f/bdebb8c0?c=22}{câu 22}, \href{#/f/bdebb8c0?c=27}{câu 27}, \href{#/f/bdebb8c0?c=28}{câu 28}.
+\end{itemize}
+\end{chuy}

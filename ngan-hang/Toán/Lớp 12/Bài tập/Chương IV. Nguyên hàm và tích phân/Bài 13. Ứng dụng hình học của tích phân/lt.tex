@@ -1,0 +1,74 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài: Bài 13. Ứng dụng hình học của tích phân
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong chương trình môn Toán lớp 12
+
+\subsection{Lý thuyết trọng tâm}
+\subsubsection{1. Diện tích hình phẳng}
+\begin{kienthuc}
+\begin{itemize}
+\item Hình phẳng giới hạn bởi đồ thị $y=f(x)$, trục hoành và hai đường thẳng $x=a$, $x=b$ ($f$ liên tục trên $[a;b]$) có diện tích
+\[S=\int_a^b|f(x)|\,dx.\]
+\item Hình phẳng giới hạn bởi hai đồ thị $y=f(x)$, $y=g(x)$ và hai đường thẳng $x=a$, $x=b$ có diện tích
+\[S=\int_a^b|f(x)-g(x)|\,dx.\]
+\end{itemize}
+\end{kienthuc}
+\begin{chuy}
+Nếu $f(x)-g(x)$ không đổi dấu trên $[a;b]$ thì $S=\left|\int_a^b\left[f(x)-g(x)\right]dx\right|$. Nếu có đổi dấu thì phải tách tích phân tại các nghiệm của $f(x)=g(x)$.
+\end{chuy}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Tính diện tích hình phẳng giới hạn bởi đồ thị $y=x^2-1$, trục hoành và hai đường thẳng $x=0$, $x=2$.
+
+\textit{Lời giải.}
+
+$x^2-1=0$ có nghiệm $x=1$ thuộc $[0;2]$.
+
+$S=\int_0^1\left(1-x^2\right)dx+\int_1^2\left(x^2-1\right)dx=\dfrac23+\dfrac43=2$.
+\end{vidumau}
+
+\subsubsection{2. Thể tích vật thể}
+\begin{kienthuc}
+Vật thể nằm giữa hai mặt phẳng vuông góc với $Ox$ tại $x=a$, $x=b$. Mặt phẳng vuông góc với $Ox$ tại điểm có hoành độ $x$ cắt vật thể theo thiết diện có diện tích $S(x)$ liên tục trên $[a;b]$. Khi đó
+\[V=\int_a^bS(x)\,dx.\]
+\end{kienthuc}
+
+\subsubsection{3. Thể tích khối tròn xoay}
+\begin{kienthuc}
+Cho $f$ liên tục, không âm trên $[a;b]$. Quay hình phẳng giới hạn bởi đồ thị $y=f(x)$, trục hoành và hai đường thẳng $x=a$, $x=b$ quanh trục $Ox$ thì được khối tròn xoay có thể tích
+\[V=\pi\int_a^bf^2(x)\,dx.\]
+\end{kienthuc}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Dùng tích phân, tính thể tích khối nón có chiều cao $h$ và bán kính đáy $r$.
+
+\textit{Lời giải.}
+
+Khối nón tạo thành khi quay tam giác giới hạn bởi $y=\dfrac rhx$, trục hoành, $x=0$, $x=h$ quanh $Ox$.
+
+$V=\pi\int_0^h\dfrac{r^2}{h^2}x^2\,dx=\dfrac{\pi r^2}{h^2}\cdot\dfrac{h^3}{3}=\dfrac13\pi r^2h$.
+\end{vidumau}
+\begin{chuy}
+Quay hình giới hạn bởi hai đồ thị $y=f(x)$, $y=g(x)$ với $f(x)\ge g(x)\ge0$ trên $[a;b]$ quanh $Ox$: $V=\pi\int_a^b\left[f^2(x)-g^2(x)\right]dx$. Không viết $\pi\int_a^b\left[f(x)-g(x)\right]^2dx$.
+\end{chuy}
+\begin{emdahoc}
+\begin{itemize}
+\item Công thức diện tích hình phẳng, thể tích vật thể, thể tích khối tròn xoay.
+\end{itemize}
+\end{emdahoc}
+\begin{emcothe}
+\begin{itemize}
+\item Tính diện tích cổng, cửa, mảnh vườn có đường biên là đồ thị hàm số.
+\item Tính dung tích bình, bát có dạng tròn xoay.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Yêu cầu cần đạt và câu luyện tập}
+\begin{chuy}
+Theo SGK Toán 12, tập hai (Kết nối tri thức), Bài 13.
+\begin{itemize}
+\item Sử dụng tích phân để tính diện tích một số hình phẳng. Luyện tập: \href{#/f/d4597a77?c=1}{câu 1}, \href{#/f/d4597a77?c=2}{câu 2}, \href{#/f/d4597a77?c=3}{câu 3}, \href{#/f/d4597a77?c=4}{câu 4}, \href{#/f/d4597a77?c=5}{câu 5}, \href{#/f/d4597a77?c=6}{câu 6}, \href{#/f/d4597a77?c=7}{câu 7}, \href{#/f/d4597a77?c=8}{câu 8}, \href{#/f/d4597a77?c=9}{câu 9}, \href{#/f/d4597a77?c=19}{câu 19}, \href{#/f/d4597a77?c=20}{câu 20}, \href{#/f/d4597a77?c=23}{câu 23}, \href{#/f/d4597a77?c=24}{câu 24}, \href{#/f/d4597a77?c=25}{câu 25}.
+\item Sử dụng tích phân để tính thể tích một số hình khối. Luyện tập: \href{#/f/d4597a77?c=10}{câu 10}, \href{#/f/d4597a77?c=11}{câu 11}, \href{#/f/d4597a77?c=12}{câu 12}, \href{#/f/d4597a77?c=13}{câu 13}, \href{#/f/d4597a77?c=14}{câu 14}, \href{#/f/d4597a77?c=15}{câu 15}, \href{#/f/d4597a77?c=21}{câu 21}, \href{#/f/d4597a77?c=26}{câu 26}.
+\item Vận dụng tích phân vào bài toán thực tiễn về diện tích, thể tích. Luyện tập: \href{#/f/d4597a77?c=16}{câu 16}, \href{#/f/d4597a77?c=17}{câu 17}, \href{#/f/d4597a77?c=18}{câu 18}, \href{#/f/d4597a77?c=22}{câu 22}, \href{#/f/d4597a77?c=27}{câu 27}, \href{#/f/d4597a77?c=28}{câu 28}.
+\end{itemize}
+\end{chuy}

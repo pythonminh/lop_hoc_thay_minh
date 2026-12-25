@@ -1,0 +1,430 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương V. Phương pháp tọa độ trong không gian
+% Bài: Bài 16. Công thức tính góc trong không gian
+% Số câu: 28
+% Nguồn: AI soạn theo yêu cầu cần đạt trong chương trình môn Toán lớp 12, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập (18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn)}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Góc giữa hai đường thẳng}
+\begin{ex}
+% Mức: NB
+Hai đường thẳng $\Delta$, $\Delta'$ có vectơ chỉ phương $\vec u$, $\vec u'$. Công thức nào sau đây đúng?
+\choice
+{$\cos(\Delta,\Delta')=\dfrac{\vec u\cdot\vec u'}{|\vec u|\cdot|\vec u'|}$}
+{$\sin(\Delta,\Delta')=\dfrac{|\vec u\cdot\vec u'|}{|\vec u|\cdot|\vec u'|}$}
+{$\cos(\Delta,\Delta')=\dfrac{|\vec u|\cdot|\vec u'|}{|\vec u\cdot\vec u'|}$}
+{\True $\cos(\Delta,\Delta')=\dfrac{|\vec u\cdot\vec u'|}{|\vec u|\cdot|\vec u'|}$}
+\loigiai{
+Góc giữa hai đường thẳng từ $0^\circ$ đến $90^\circ$ nên côsin không âm, phải có dấu giá trị tuyệt đối.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Góc giữa hai đường thẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, góc giữa hai đường thẳng có vectơ chỉ phương $\vec u=(1;0;1)$ và $\vec v=(0;1;1)$ bằng
+\choice
+{\True $60^\circ$}
+{$30^\circ$}
+{$45^\circ$}
+{$120^\circ$}
+\loigiai{
+$\cos\alpha=\dfrac{1}{\sqrt2\cdot\sqrt2}=\dfrac12$ nên $\alpha=60^\circ$.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Góc giữa hai đường thẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, góc giữa hai đường thẳng có vectơ chỉ phương $\vec u=(1;-1;0)$ và $\vec v=(-1;0;0)$ bằng
+\choice
+{$135^\circ$}
+{$60^\circ$}
+{\True $45^\circ$}
+{$90^\circ$}
+\loigiai{
+$\cos\alpha=\dfrac{|-1|}{\sqrt2\cdot1}=\dfrac{\sqrt2}{2}$ nên $\alpha=45^\circ$. Góc giữa hai đường thẳng không vượt quá $90^\circ$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Góc giữa hai đường thẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, côsin của góc giữa $d_1\colon\dfrac{x}{1}=\dfrac{y}{2}=\dfrac{z}{2}$ và $d_2\colon\dfrac{x-1}{2}=\dfrac{y}{-2}=\dfrac{z}{1}$ bằng
+\choice
+{\True $0$}
+{$\dfrac49$}
+{$\dfrac89$}
+{$1$}
+\loigiai{
+$\vec u_1\cdot\vec u_2=2-4+2=0$ nên $\cos=0$, hai đường thẳng vuông góc.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Góc giữa hai đường thẳng}
+\begin{ex}
+% Mức: VD
+Trong không gian $Oxyz$, cho $A(1;0;0)$, $B(0;1;0)$, $C(0;0;1)$, $O$ là gốc toạ độ. Góc giữa hai đường thẳng $AB$ và $OC$ bằng
+\choice
+{$45^\circ$}
+{$60^\circ$}
+{\True $90^\circ$}
+{$30^\circ$}
+\loigiai{
+$\overrightarrow{AB}=(-1;1;0)$, $\overrightarrow{OC}=(0;0;1)$, tích vô hướng bằng $0$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Góc giữa đường thẳng và mặt phẳng}
+\begin{ex}
+% Mức: NB
+Đường thẳng $\Delta$ có vectơ chỉ phương $\vec u$, mặt phẳng $(P)$ có vectơ pháp tuyến $\vec n$. Công thức nào sau đây đúng?
+\choice
+{$\cos(\Delta,(P))=\dfrac{|\vec u\cdot\vec n|}{|\vec u|\cdot|\vec n|}$}
+{\True $\sin(\Delta,(P))=\dfrac{|\vec u\cdot\vec n|}{|\vec u|\cdot|\vec n|}$}
+{$\sin(\Delta,(P))=\dfrac{\vec u\cdot\vec n}{|\vec u|\cdot|\vec n|}$}
+{$\tan(\Delta,(P))=\dfrac{|\vec u\cdot\vec n|}{|\vec u|\cdot|\vec n|}$}
+\loigiai{
+Góc giữa đường thẳng và mặt phẳng phụ với góc giữa đường thẳng và đường vuông góc với mặt phẳng nên dùng $\sin$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Góc giữa đường thẳng và mặt phẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, góc giữa đường thẳng có vectơ chỉ phương $\vec u=(0;1;1)$ và mặt phẳng $(Oxy)$ bằng
+\choice
+{$30^\circ$}
+{$60^\circ$}
+{\True $45^\circ$}
+{$90^\circ$}
+\loigiai{
+$\sin\alpha=\dfrac{|1|}{\sqrt2\cdot1}=\dfrac{\sqrt2}{2}$ nên $\alpha=45^\circ$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Góc giữa đường thẳng và mặt phẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, góc giữa đường thẳng $d\colon\dfrac{x}{1}=\dfrac{y-1}{1}=\dfrac{z}{-2}$ và mặt phẳng $(P)\colon x-2y+z+3=0$ bằng
+\choice
+{$60^\circ$}
+{\True $30^\circ$}
+{$45^\circ$}
+{$120^\circ$}
+\loigiai{
+$\sin\alpha=\dfrac{|1-2-2|}{\sqrt6\cdot\sqrt6}=\dfrac12$ nên $\alpha=30^\circ$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Góc giữa đường thẳng và mặt phẳng}
+\begin{ex}
+% Mức: NB
+Trong không gian $Oxyz$, đường thẳng $d$ có vectơ chỉ phương $\vec u=(2;-1;3)$, mặt phẳng $(P)$ có vectơ pháp tuyến $\vec n=(-4;2;-6)$. Góc giữa $d$ và $(P)$ bằng
+\choice
+{\True $90^\circ$}
+{$0^\circ$}
+{$180^\circ$}
+{$45^\circ$}
+\loigiai{
+$\vec n=-2\vec u$ nên $d\perp(P)$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Góc giữa đường thẳng và mặt phẳng}
+\begin{ex}
+% Mức: VD
+Trong không gian $Oxyz$, đường thẳng $d$ có vectơ chỉ phương $\vec u=(1;m;0)$ với $m>0$ tạo với mặt phẳng $(Oxz)$ góc $60^\circ$. Giá trị của $m$ là
+\choice
+{$\dfrac{\sqrt3}{3}$}
+{$1$}
+{\True $\sqrt3$}
+{$3$}
+\loigiai{
+$\sin60^\circ=\dfrac{m}{\sqrt{1+m^2}}=\dfrac{\sqrt3}{2}\Leftrightarrow4m^2=3+3m^2\Leftrightarrow m=\sqrt3$.
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\dangbt{Góc giữa hai mặt phẳng}
+\begin{ex}
+% Mức: NB
+Hai mặt phẳng $(P)$, $(Q)$ có vectơ pháp tuyến $\vec n$, $\vec n'$. Công thức nào sau đây đúng?
+\choice
+{$\sin((P),(Q))=\dfrac{|\vec n\cdot\vec n'|}{|\vec n|\cdot|\vec n'|}$}
+{\True $\cos((P),(Q))=\dfrac{|\vec n\cdot\vec n'|}{|\vec n|\cdot|\vec n'|}$}
+{$\cos((P),(Q))=\dfrac{\vec n\cdot\vec n'}{|\vec n|\cdot|\vec n'|}$}
+{$\cos((P),(Q))=\dfrac{|\vec n+\vec n'|}{|\vec n|\cdot|\vec n'|}$}
+\loigiai{
+Góc giữa hai mặt phẳng bằng góc giữa hai đường thẳng lần lượt vuông góc với chúng.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\dangbt{Góc giữa hai mặt phẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, góc giữa hai mặt phẳng $(P)\colon x+y-2=0$ và $(Q)\colon y+z+1=0$ bằng
+\choice
+{$30^\circ$}
+{$45^\circ$}
+{$90^\circ$}
+{\True $60^\circ$}
+\loigiai{
+$\cos\alpha=\dfrac{1}{\sqrt2\cdot\sqrt2}=\dfrac12$.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\dangbt{Góc giữa hai mặt phẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, góc giữa mặt phẳng $(P)\colon x+z-1=0$ và mặt phẳng $(Oxy)$ bằng
+\choice
+{\True $45^\circ$}
+{$30^\circ$}
+{$60^\circ$}
+{$90^\circ$}
+\loigiai{
+$\cos\alpha=\dfrac{1}{\sqrt2}$.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\dangbt{Góc giữa hai mặt phẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, côsin của góc giữa hai mặt phẳng $(P)\colon2x-y+2z=0$ và $(Q)\colon x+2y-2z+1=0$ bằng
+\choice
+{$-\dfrac49$}
+{$\dfrac89$}
+{$\dfrac{4}{3}$}
+{\True $\dfrac49$}
+\loigiai{
+$\cos\alpha=\dfrac{|2-2-4|}{3\cdot3}=\dfrac49$.
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\dangbt{Góc giữa hai mặt phẳng}
+\begin{ex}
+% Mức: VD
+Trong không gian $Oxyz$, có bao nhiêu giá trị của $m$ để góc giữa hai mặt phẳng $(P)\colon x+my=0$ và $(Oyz)$ bằng $45^\circ$?
+\choice
+{$1$}
+{\True $2$}
+{$0$}
+{Vô số}
+\loigiai{
+$\cos45^\circ=\dfrac{1}{\sqrt{1+m^2}}\Leftrightarrow1+m^2=2\Leftrightarrow m=\pm1$.
+}
+\end{ex}
+
+%=== Câu 16 ===%
+\dangbt{Bài toán thực tế và gắn hệ trục tọa độ}
+\begin{ex}
+% Mức: TH
+Cho hình lập phương $ABCD.A'B'C'D'$ có $A$ trùng gốc toạ độ, $B(1;0;0)$, $D(0;1;0)$, $A'(0;0;1)$. Góc giữa hai đường thẳng $A'B$ và $AC$ bằng
+\choice
+{\True $60^\circ$}
+{$45^\circ$}
+{$90^\circ$}
+{$30^\circ$}
+\loigiai{
+$\overrightarrow{A'B}=(1;0;-1)$, $\overrightarrow{AC}=(1;1;0)$. $\cos\alpha=\dfrac12$.
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\dangbt{Bài toán thực tế và gắn hệ trục tọa độ}
+\begin{ex}
+% Mức: VD
+Một mái nhà nằm trên mặt phẳng $3y-4z+16=0$, mặt đất là $(Oxy)$. Góc nghiêng của mái nhà so với mặt đất (làm tròn đến độ) là
+\choice
+{$53^\circ$}
+{\True $37^\circ$}
+{$45^\circ$}
+{$30^\circ$}
+\loigiai{
+$\cos\alpha=\dfrac{|-4|}{5\cdot1}=0{,}8$ nên $\alpha\approx37^\circ$.
+}
+\end{ex}
+
+%=== Câu 18 ===%
+\dangbt{Bài toán thực tế và gắn hệ trục tọa độ}
+\begin{ex}
+% Mức: VD
+Một máy bay cất cánh theo hướng $\vec u=(12;5;3)$, mặt đất là $(Oxy)$. Góc giữa đường bay và mặt đất (làm tròn đến độ) là
+\choice
+{$77^\circ$}
+{$23^\circ$}
+{$3^\circ$}
+{\True $13^\circ$}
+\loigiai{
+$\sin\alpha=\dfrac{3}{\sqrt{144+25+9}}=\dfrac{3}{\sqrt{178}}\approx0{,}225$ nên $\alpha\approx13^\circ$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 19 ===%
+\dangbt{Góc giữa hai đường thẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, cho hai đường thẳng $d_1$, $d_2$ có vectơ chỉ phương $\vec u_1=(2;1;2)$, $\vec u_2=(1;-1;0)$.
+\choiceTF
+{\True $|\vec u_1|=3$}
+{\True $\vec u_1\cdot\vec u_2=1$}
+{\True $\cos(d_1,d_2)=\dfrac{\sqrt2}{6}$}
+{Góc giữa $d_1$ và $d_2$ nhỏ hơn $60^\circ$}
+\loigiai{
+\begin{itemchoice}
+\item $\sqrt{4+1+4}=3$.
+\item $2-1+0=1$.
+\item $\dfrac{1}{3\sqrt2}=\dfrac{\sqrt2}{6}$.
+\item $\cos\approx0{,}236<0{,}5$ nên góc lớn hơn $60^\circ$ (khoảng $76^\circ$).
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 20 ===%
+\dangbt{Góc giữa đường thẳng và mặt phẳng}
+\begin{ex}
+% Mức: VD
+Trong không gian $Oxyz$, cho đường thẳng $d\colon\dfrac{x-1}{2}=\dfrac{y}{2}=\dfrac{z+1}{1}$ và mặt phẳng $(P)\colon x+y-4z+1=0$.
+\choiceTF
+{\True $\vec u=(2;2;1)$ là một vectơ chỉ phương của $d$}
+{$\vec u\cdot\vec n=8$ với $\vec n=(1;1;-4)$}
+{\True Góc giữa $d$ và $(P)$ bằng $0^\circ$}
+{\True $d$ song song với $(P)$}
+\loigiai{
+\begin{itemchoice}
+\item Lấy các mẫu số.
+\item $2+2-4=0$.
+\item $\sin\alpha=0$.
+\item $A(1;0;-1)\in d$: $1+0+4+1=6\ne0$ nên $A\notin(P)$. Do đó $d\parallel(P)$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\dangbt{Góc giữa hai mặt phẳng}
+\begin{ex}
+% Mức: VD
+Trong không gian $Oxyz$, cho $A(2;0;0)$, $B(0;2;0)$, $C(0;0;2)$.
+\choiceTF
+{\True Mặt phẳng $(ABC)$ có một vectơ pháp tuyến là $(1;1;1)$}
+{Góc giữa $(ABC)$ và $(Oxy)$ bằng $45^\circ$}
+{\True $(ABC)$ tạo với ba mặt phẳng toạ độ các góc bằng nhau}
+{\True Góc giữa đường thẳng $AB$ và mặt phẳng $(Oxz)$ bằng $45^\circ$}
+\loigiai{
+\begin{itemchoice}
+\item $(ABC)\colon x+y+z-2=0$.
+\item $\cos\alpha=\dfrac{1}{\sqrt3}$ nên $\alpha\approx54{,}7^\circ$.
+\item Côsin của cả ba góc đều bằng $\dfrac{1}{\sqrt3}$.
+\item $\overrightarrow{AB}=(-2;2;0)$, $\sin\alpha=\dfrac{2}{2\sqrt2}=\dfrac{\sqrt2}{2}$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\dangbt{Bài toán thực tế và gắn hệ trục tọa độ}
+\begin{ex}
+% Mức: VD
+Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $1$, $SA\perp(ABCD)$, $SA=1$. Chọn hệ trục có gốc $A$, $B(1;0;0)$, $D(0;1;0)$, $S(0;0;1)$.
+\choiceTF
+{\True $C(1;1;0)$}
+{\True Góc giữa $SB$ và $CD$ bằng $45^\circ$}
+{Góc giữa $SC$ và $(ABCD)$ bằng $45^\circ$}
+{Góc giữa hai mặt phẳng $(SBC)$ và $(ABCD)$ bằng $60^\circ$}
+\loigiai{
+\begin{itemchoice}
+\item $\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AD}$.
+\item $\overrightarrow{SB}=(1;0;-1)$, $\overrightarrow{CD}=(-1;0;0)$, $\cos=\dfrac{1}{\sqrt2}$.
+\item $\overrightarrow{SC}=(1;1;-1)$, $\sin\alpha=\dfrac{1}{\sqrt3}$ nên $\alpha\approx35{,}3^\circ$.
+\item $\left[\overrightarrow{SB},\overrightarrow{BC}\right]=\left[(1;0;-1),(0;1;0)\right]=(1;0;1)$, $\cos=\dfrac{1}{\sqrt2}$ nên góc bằng $45^\circ$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 23 ===%
+\dangbt{Góc giữa hai đường thẳng}
+\begin{ex}
+% Mức: NB
+Trong không gian $Oxyz$, hai đường thẳng có vectơ chỉ phương $\vec u=(1;2;3)$, $\vec v=(3;0;-1)$. Góc giữa chúng bằng bao nhiêu độ?
+\shortans{90}
+\loigiai{
+$\vec u\cdot\vec v=3+0-3=0$.
+}
+\end{ex}
+
+%=== Câu 24 ===%
+\dangbt{Góc giữa hai mặt phẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, góc giữa hai mặt phẳng $(P)\colon x-y=0$ và $(Q)\colon x-z+2=0$ bằng bao nhiêu độ?
+\shortans{60}
+\loigiai{
+$\cos\alpha=\dfrac{1}{\sqrt2\cdot\sqrt2}=\dfrac12$.
+}
+\end{ex}
+
+%=== Câu 25 ===%
+\dangbt{Góc giữa đường thẳng và mặt phẳng}
+\begin{ex}
+% Mức: TH
+Trong không gian $Oxyz$, góc giữa đường thẳng có vectơ chỉ phương $\vec u=(1;2;2)$ và mặt phẳng $(Oyz)$ bằng bao nhiêu độ (làm tròn đến hàng phần mười)?
+\shortans{19{,}5}
+\loigiai{
+$\sin\alpha=\dfrac13$ nên $\alpha\approx19{,}5^\circ$.
+}
+\end{ex}
+
+%=== Câu 26 ===%
+\dangbt{Bài toán thực tế và gắn hệ trục tọa độ}
+\begin{ex}
+% Mức: VD
+Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=3$, $AD=4$, $AA'=5$. Góc giữa đường chéo $AC'$ và mặt đáy $(ABCD)$ bằng bao nhiêu độ?
+\shortans{45}
+\loigiai{
+Chọn hệ trục gốc $A$, $\overrightarrow{AC'}=(3;4;5)$, $\vec n=(0;0;1)$. $\sin\alpha=\dfrac{5}{\sqrt{50}}=\dfrac{\sqrt2}{2}$.
+}
+\end{ex}
+
+%=== Câu 27 ===%
+\dangbt{Bài toán thực tế và gắn hệ trục tọa độ}
+\begin{ex}
+% Mức: VD
+Một dốc trượt nằm trên mặt phẳng đi qua ba điểm $A(0;0;0)$, $B(2;0;0)$, $C(0;6;2)$ (đơn vị mét, mặt đất là $(Oxy)$). Dốc nghiêng bao nhiêu độ so với mặt đất (làm tròn đến hàng phần mười)?
+\shortans{18{,}4}
+\loigiai{
+$\left[\overrightarrow{AB},\overrightarrow{AC}\right]=(0;-4;12)$, chọn $\vec n=(0;-1;3)$. $\cos\alpha=\dfrac{3}{\sqrt{10}}$ nên $\alpha\approx18{,}4^\circ$.
+}
+\end{ex}
+
+%=== Câu 28 ===%
+\dangbt{Bài toán thực tế và gắn hệ trục tọa độ}
+\begin{ex}
+% Mức: VD
+Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $2$, chiều cao bằng $1$. Góc giữa hai mặt phẳng $(SAB)$ và $(SCD)$ bằng bao nhiêu độ?
+\shortans{90}
+\loigiai{
+Gốc $O$ là tâm đáy, $A(-1;-1;0)$, $B(1;-1;0)$, $C(1;1;0)$, $D(-1;1;0)$, $S(0;0;1)$. $(SAB)$ có vectơ pháp tuyến $(0;-1;1)$, $(SCD)$ có vectơ pháp tuyến $(0;1;1)$. Tích vô hướng bằng $0$ nên góc bằng $90^\circ$.
+}
+\end{ex}
