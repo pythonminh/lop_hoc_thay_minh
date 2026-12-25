@@ -1,0 +1,426 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số · Bài toán vận dụng, thực tiễn về giá trị lớn nhất, nhỏ nhất
+% Số câu: 19
+% Nguồn: CODE12-2024 (đã chuẩn hóa)
+
+\begin{bt}
+	% ID: T12C1B2-C040-TL
+	% Mức: TH
+	% ID6: [2D1B3-6]
+	Một chất điểm chuyển động có vận tốc tức thời $v(t)$ phụ thuộc vào thời gian $t$ theo hàm số $v(t)=-t^4+24t^2+500$ (m/s). Trong khoảng thời gian từ $t=0$ (s) đến $t=5$ (s) chất điểm đạt vận tốc lớn nhất tại thời điểm nào?
+	\loigiai{Ta có $v'(t)=-4t^3+48t=-4t(t^2-12)$\\
+		$v'(t)=0\Leftrightarrow \left[\begin{aligned}&t=0\\&t=\pm 2\sqrt{3}\end{aligned}\right.$.\\
+		Bài toán trở thành tìm giá trị lớn nhất của hàm số $v(t)$ trên đoạn $[0;10]$, ta có:\\
+		$v(0)=500$, $v(2\sqrt{3})=664$, $v(5)=475$.\\
+		Vậy vận tốc lớn nhất khi $t=2\sqrt{3}\approx 4$ (s).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-C041-TL
+	\immini{
+		Sự phân huỷ của rác thải hữu cơ có trong nước sẽ làm tiêu hao oxygen hoà tan trong nước. Nồng độ oxygen (mg/l) trong một hồ nước sau $t$ giờ $(t \geq 0)$ khi một lượng rác thải hữu cơ bị xả vào hồ được xấp xỉ bởi hàm số (có đồ thị như đường màu đỏ ở hình bên)
+		\[y(t)=5-\frac{15 t}{9 t^2+1}.\]
+	}{
+		\includegraphics{images/T12C1B2-36635a21c7.png}
+	}
+
+	Vào các thời điểm nào nồng độ oxygen trong nước cao nhất và thấp nhất?\
+	\loigiai{
+		Xét hàm số $y(t)=5-\dfrac{15t}{9t^2+1}$ xác định và liên tục trên khoảng $[0;+\infty)$ .\\
+		Ta có $y'(t)=\dfrac{135t^2-15}{(9t^2+1)^2}=0\Leftrightarrow t=\dfrac{1}{3}$ (giờ).\\
+		Mặt khác $\lim\limits_{t\to+\infty}y(t)=\lim\limits_{t\to+\infty}\left[5-\dfrac{15t}{9t^2+1}\right]=5$ và $\lim\limits_{t\to 0}y(t)=\lim\limits_{t\to 0}\left[5-\dfrac{15t}{9t^2+1}\right]=5$.\\
+		Bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B2-ccb9eab0bc.png}
+		\end{center}
+		Từ bảng biến thiên, ta thấy $\min\limits_{[0;+\infty)}y(x)=0$ và $\max\limits_{[0;+\infty)}y(x)=5$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-C042-TL
+	% ID6: [2D1T3-6]
+	\immini{
+		Tính diện tích lớn nhất $S_{\max}$ của một hình chữ nhật nội tiếp trong nửa đường tròn bán kính $R=6$ cm nếu một cạnh của hình chữ nhật nằm dọc theo đường kính của hình tròn mà hình chữ nhật đó nội tiếp.
+	}{
+		\includegraphics{images/T12C1B2-3538ed42c6.png}
+	}
+	\loigiai{
+		\immini{
+			\textbf{Cách 1.}\\
+			Gọi chiều dài $AD=2x$ ($0<x<6$)\\
+			$\Rightarrow AB=\sqrt{36-x^{2}}$.\\
+			Diện tích hình chữ nhật là $S=2x\sqrt{36-x^{2}}$.\\
+			Xét $f(x)=x\sqrt{36-x^{2}}$ trên $(0;6)$, ta có \[f'(x)=\sqrt{36-x^{2}}-\dfrac{x^{2}}{\sqrt{36-x^{2}}}=0\Leftrightarrow x=\pm 3\sqrt{2}.\]
+		}{
+			\includegraphics{images/T12C1B2-3f2502a656.png}
+		}
+		Bảng biến thiên hàm số $f(x)$ trên $(0;6)$ ở hình bên\\
+		Vậy giá trị lớn nhất của diện tích hình chữ nhật $ABCD$ là $36$ cm$^2$.\\
+		\textbf{Cách 2.}\\
+		Đặt $AB=CD=2x$ ($0<x<6$). Khi đó $AD=\sqrt{DO^2-AO^2}=\sqrt{36-x^2}$. Suy ra
+		\[\begin{aligned}
+			S_{ABCD}=2x\sqrt{36-x^2}\le 2\cdot \dfrac{x^2+36-x^2}{2}=36.
+\end{aligned}\]
+		Dấu bằng xảy ra khi $x=\sqrt{36-x^2}$ hay $x=3\sqrt{2}$.\\
+		Vậy giá trị lớn nhất của diện tích hình chữ nhật $ABCD$ là $36$ cm$^2$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-C043-TL
+	% Mức: VD
+	% ID6: [2D1K3-6]
+	\immini{Một người muốn xây một cái bể chứa nước, dạng một khối hộp chữ nhật không nắp có thể tích
+	bằng $288$ dm$^3$. Đáy bể là hình chữ nhật có chiều dài gấp đôi chiều rộng, giá thuê nhân công để xây bể là
+	$500000$ đồng/ m$^2$. Nếu người đó biết xác định các kích thước của bể hợp lí thì chi phí thuê nhân công sẽ
+	thấp nhất. Hỏi người đó trả chi phí thấp nhất để thuê nhân công xây dựng bể đó là bao nhiêu?}{
+	\includegraphics{images/T12C1B2-ef4fdade85.png}}
+	\loigiai{
+		Gọi $x(x>0)$ là chiều rộng của đáy bể. Khi đó, chiều dài của bể là $2x$ và chiều cao của bể là $\dfrac{0{,}144}{x^2}$.\\
+		Diện tích cần xây $2x^2+\dfrac{0{,}864}{x}$\\
+		Xét $f(x) = 2x^2 + \dfrac{0{,}864}{x}$, có
+		$f'(x) = 4x - \dfrac{0{,}864}{x^2}$\\
+		$f'(x) = 0 \Leftrightarrow 4x - \dfrac{0{,}864}{x^2} \Leftrightarrow x=0{,}6.$\\
+		Bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B2-89fc6717ef.png}
+		\end{center}
+		Từ bảng biến thiên ta có $\min f(x)= 2{,}16.$\\
+		Vậy chi phí thấp nhất để thuê nhân công xây bể là $2{,}16 \times 500000 = 1080000$ đồng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-C044-TL
+	% ID6: [2D1T3-2]
+	\immini{Một nhà sản xuất cần làm ra những chiếc bình có dạng hình trụ với dung tích $1000\mathrm{~cm}^3$. Mặt trên và mặt dưới của bình được làm bằng vật liệu có giá 1,2 nghìn đồng$/\mathrm{cm}^2$, trong khi mặt bên của bình được làm bằng vật liệu có giá $0{,}75$ nghìn đồng$/\mathrm{cm}^2$. Tìm các kích thước của bình để chi phí vật liệu sản xuất mỗi chiếc bình là nhỏ nhất.}{
+	\includegraphics{images/T12C1B2-06ff171a2f.png}}
+	\loigiai{
+			Gọi bán kính đáy của bình là $x$ (cm), ($x > 0$).\\
+			Chiều cao của bình là $\dfrac{1000}{\pi \cdot x^2}$ (cm).\\
+			Chi phí để sản xuất một chiếc bình là
+			\[
+			T(x)=2\cdot1{,}2\cdot\pi \cdot x^2+0{,}75\cdot \dfrac{2000}{x}=2{,}4\pi \cdot x^2+\dfrac{1500}{x}~\text{(nghìn đồng)}.
+			\]
+			Để chi phí sản xuất mỗi chiếc bình là thấp nhất thì $T(x)$ là nhỏ nhất.\\
+			$T^{\prime}(x)=4{,}8\pi x-\dfrac{1500}{x^2}, T^{\prime}(x)=0\Leftrightarrow x=\sqrt[3]{\dfrac{625}{2\pi}}$ (thỏa mãn).\\
+			Bảng biến thiên:
+			\begin{center}
+				\includegraphics{images/T12C1B2-02524709ca.png}
+			\end{center}
+			Để chi phí sản xuất mỗi chiếc bình là nhỏ nhất thì bán kính đáy của bình là $\sqrt[3]{\dfrac{625}{2\pi}}$ cm và chiều cao của bình là $\dfrac{1000}{\pi \cdot\left(\sqrt[3]{\dfrac{625}{2\pi}}\right)^2}$ cm.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C1B2-C045-TN
+	% Mức: VD
+	Một chất điểm chuyển động với quãng đường $s(t)$ cho bởi công thức $s(t)=6t^2-t^3$, $t$ (giây) là thời gian. Hỏi trong khoảng thời gian từ $0$ đến $4$ giây, vận tốc tức thời của chất điểm đạt giá trị lớn nhất tại thời điểm  $t$ (giây) bằng bao nhiêu?
+	\choice
+	{$t=3$ s}
+	{$t=4$ s}
+	{\True $t=2$ s}
+	{$t=6$ s}
+	\loigiai{Ta có $v(t)=s'(t)=12t-3t^2$.\\
+		$v'(t)=12-6t$, $v'(t)=0\Leftrightarrow t=2$. \\
+		Lập bảng biến thiên ta thấy $v(t)$ đạt giá trị lớn nhất tại $t=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C046-TN
+	Trong $3$ giây đầu tiên, một chất điểm chuyển động theo phương trình $s(t)=-t^3+6t^2+t+5,$ trong đó $t$ tính bằng giây và $s$ tính bằng mét. Chất điểm có vận tốc tức thời lớn nhất bằng bao nhiêu trong $3$ giây đầu tiên đó?
+	\choice
+	{\True 13 m/s}
+	{10 m/s}
+	{9 m/s}
+	{12 m/s}
+	\loigiai{
+		Ta có $v(t)=s'(t)=-3t^2+12t+1.$ Xét hàm số $v(t)=-3t^2+12t+1$ trên đoạn $[0;5]$.\\
+		$v'(t)=-6t+12$; $v'(t)=0 \Leftrightarrow t=2$.\\
+		Tính các giá trị $v(0)=1$, $v\left(2\right)=13$, $v(3)=10$.\\
+		So sánh các giá trị, ta có $\max\limits_{[0;3]}v(t)=13$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C047-TN
+	Độ giảm huyết áp của một bệnh nhân được cho bởi công thức $G(x)=0{,}025x^2(30-x)$, trong đó $x$ là liều lượng thuốc được tiêm cho bệnh nhân ($x$ được tính bằng miligam). Liều lượng thuốc cần tiêm cho bệnh nhân là bao nhiêu để huyết áp được giảm nhanh nhất?
+	\choice
+	{$24$ mg}
+	{\True $20$ mg}
+	{$15$ mg}
+	{$10$ mg}
+	\loigiai
+	{
+		Bài toán trở thành: Tìm $x\in[0;30]$ để hàm số $G(x)=0{,}025x^2(30-x)$ đạt giá trị lớn nhất. \\
+		Ta có $G(x)=0{,}025\left(30x^2-x^3\right) \Rightarrow G'(x)=0{,}025\left(60x-3x^2\right)$. \\
+		Xét $G'(x)=0 \Leftrightarrow \left[\begin{aligned} & x=0 \\ & x=20.\end{aligned}\right.$ \\
+		Bảng biến thiên hàm số $G(x)$
+		\begin{center}
+			\includegraphics{images/T12C1B2-4367396315.png}
+		\end{center}
+		Từ bảng biến thiên ta có $\max\limits_{[0;30]} G(x)=G(20)=100$. \\
+		Vậy liều lượng thuốc cần tiêm cho bệnh nhân để huyết áp giảm nhanh nhất là $20$ mg.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C048-TN
+	Trong thí nghiệm y học, người ta cấy $1\,000$ vi khuẩn vào môi trường dinh dưỡng. Bằng thực nghiệm, người ta xác định số lượng vi khuẩn thay đổi theo thời gian bởi công thức \[N(t)=1\,000+\dfrac{100t}{100+t^2}\,\text{ (con)}.\]
+	trong đó $t$ là thời gian tính bằng giây. Tính số lượng vi khuẩn lớn nhất kể từ khi thực hiện cấy vi khuẩn vào môi trường dinh dưỡng.
+	\choice
+	{$1\,008$ con}
+	{$1\,012$ con}
+	{\True $1\,005$ con}
+	{$1\,020$ con}
+	\loigiai{
+		Xét hàm số $N(t)=1\,000+\dfrac{100t}{100+t^2}$ ($t>0$).\\
+		Ta có $N'(t)=\dfrac{100\cdot (100+t^2)-100t\cdot 2t}{\left(100+t^2\right)^2}=\dfrac{100\cdot (100-t^2)}{\left(100+t^2\right)^2}$.\\
+		Khi đó, với $t>0$, $N'(t)=0\Leftrightarrow 100-t^2=0\Leftrightarrow t^2=100\Leftrightarrow t=10$.\\
+		Bảng biến thiên của hàm số $N(t)$ như sau
+		\begin{center}
+			\includegraphics{images/T12C1B2-d9fe1bbac1.png}
+		\end{center}
+		Căn cứ vào bảng biến thiên, ta thấy trên khoảng $(0;+\infty)$, hàm số $N(t)$ đạt giá trị lớn nhất bằng $1\,005$ tại $t=10$.\\
+		Vậy số lượng vi khuẩn lớn nhất kể từ khi thực hiện nuôi cấy vi khuẩn vào môi trường dinh dưỡng là $1\,005$ con.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C049-TLN
+	Tam giác vuông có cạnh huyền bằng $5 \mathrm{~cm}$ có thể có diện tích lớn nhất bằng bao nhiêu $\mathrm{cm}^2$?
+	\shortans{6{,}25}
+	\loigiai{Gọi một cạnh góc vuông là $x$ ($0<x<5$) thì cạnh góc vuông còn lại là $\sqrt{25-x^2}$.\\ Như vậy, diện tích tam giác là $S=\dfrac{x\cdot\sqrt{25-x^2}}{2}$.
+		Đặt $f(x)=25x^2-x^4$.
+		\\Ta có $f'(x)=50x-4x^3$. Khi đó
+		$f'(x)=0 \Leftrightarrow x=\dfrac{5\sqrt{2}}{2}$.\\
+		Vì vậy $\max _{(0;5)} f(x)=f\left( \dfrac{5\sqrt{2}}{2}\right) =\dfrac{625}{4}$.\\
+		Vậy tam giác vuông có cạnh huyền bằng $5 \mathrm{~cm}$ có thể có diện tích lớn nhất bằng $\dfrac{1}{2}\sqrt{\dfrac{625}{4}}=\dfrac{25}{4}=6{,}25\ \mathrm{cm}^2$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C050-TN
+	\immini{
+		Từ một tấm tôn có hình dạng là nửa hình tròn bán kính $R=3$, người ta muốn cắt ra một hình chữ nhật (hình vẽ bên). Diện tích lớn nhất có thể của tấm tôn hình chữ nhật là
+		\choice
+		{$\dfrac{9}{2}$}
+		{$6\sqrt2$}
+		{\True $9$}
+		{$9\sqrt2$}
+	}
+	{
+		\includegraphics{images/T12C1B2-934752ff07.png}
+	}
+	\loigiai{
+		Đặt $OQ=x,\ (0<x<3) \Rightarrow MQ=\sqrt{MO^2-OQ^2}=\sqrt{9-x^2}$.\\
+		Ta có  $S_{MNPQ}=PQ\cdot MQ=2x\cdot\sqrt{9-x^2}\le 2\cdot\dfrac{x^2+9-x^2}{2}=9.$\\
+		Dấu $=$ xảy ra khi $x=\dfrac{3\sqrt2}{2}.$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C051-TN
+	% Mức: VD
+	% ID6: [2D1K3-6]
+	Cho một tấm tôn hình chữ nhật có kích thước $10$ cm $\times$ $16$ cm. Người ta cắt bỏ $4$ góc của tấm tôn $4$ miếng hình vuông bằng nhau rồi gò lại thành một hình hộp chữ nhật không có nắp. Để thể tích của hình hộp đó lớn nhất thì độ dài cạnh hình vuông của các miếng tôn bị cắt bỏ bằng
+	\choice
+	{$3$ m}
+	{$4$ m}
+	{$5$ m}
+	{\True $2$ m}
+	\loigiai{
+		\immini
+		{Giả sử độ dài cạnh hình vuông của các miếng tôn bị cắt bỏ bằng $x$ $(0<2x<10\Leftrightarrow 0<x<5)$. Khi đó hình hộp chữ nhật có chiều cao bằng $x$, chiều rộng bằng $10-2x$ và chiều dài bằng $16-2x$. Suy ra hình hộp chữ nhật có thể tích $V=x(10-2x)(16-2x)=4x^3-52x^2+160x$.}
+		{
+			\includegraphics{images/T12C1B2-12f31ed424.png}
+		}
+		Xét hàm $f(x)=4x^3-52x^2+160x$ trên $(0; 5)$. Tập xác định $\mathscr{D}=\mathbb{R}$,\\ $f'(x)=12x^2-104x+160=0\Leftrightarrow\left[\begin{aligned}&x=2\\&x=\dfrac{20}{3}.\end{aligned}\right.$
+		Bảng biến thiên hàm số $f(x)$ trên $(0; 5)$:
+		\begin{center}
+			\includegraphics{images/T12C1B2-674ccb32e3.png}
+		\end{center}
+		Dựa vào bảng biến thiên ta có hàm số đạt giá trị lớn nhất trên $(0; 5)$ tại $x=2$ hay hình hộp chữ nhật có thể tích lớn nhất khi độ dài cạnh hình vuông của miếng tôn bị cắt bỏ bằng $2$ m.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C052-TN
+	% Mức: VD
+	% ID6: [2H1K3-6]
+	Ông Bình dự định sử dụng hết $5{,}5\,\mathrm{m^2}$ kính để làm một bể cá bằng kính có dạng hình hộp chữ nhật không nắp, chiều dài gấp đôi chiều rộng (các mối ghép có kích thước không đáng kể). Bể cá có dung tích lớn nhất bằng bao nhiêu (làm tròn đến hàng phần trăm)?
+	\choice
+	{ $1{,}01\,\mathrm{m^3}$}
+	{\True $1{,}17\,\mathrm{m^3}$}
+	{ $1{,}51\,\mathrm{m^3}$}
+	{ $1{,}40\,\mathrm{m^3}$}
+	\loigiai{
+		\immini{
+			Gọi $x,2x,y$ với $x,y>0$  lần lượt là chiều rộng, chiều dài, chiều cao của bể cá.
+			Theo giả thiết ta có: \[2\cdot 2xy+2\cdot xy+2x^2=5{,}5\Leftrightarrow 6xy+2x^2=5{,}5\Rightarrow y=\dfrac{5{,}5-2x^2}{6x}.\]
+			Do $y>0$ nên $5{,}5 - 2x^2 >0 \Rightarrow 0<x<\dfrac{\sqrt{11}}{2}$.\\
+			Thể tích bể cá là \[V(x)=2x^2y=2x^2\cdot \dfrac{5{,}5-2x^2}{6x}=-\dfrac{2}{3}{x^3}+\dfrac{11}{6}x.\]
+			Khảo sát hàm số $V(x)=-\dfrac{2}{3}{x^3}+\dfrac{11}{6}x$ trên khoảng $\left( 0;\dfrac{\sqrt{11}}{2} \right) $
+			\begin{itemize}
+				\item $V'(x)=-2x^2+\dfrac{11}{6}$; $V'(x)=0\Leftrightarrow x=\sqrt{\dfrac{11}{12}}$.
+				\item Bảng biến thiên:
+				\begin{center}
+					\includegraphics{images/T12C1B2-f1aed2bae8.png}
+				\end{center}
+			\end{itemize}
+			Thể tích lớn nhất của bể cá là $V\left( \sqrt{\dfrac{11}{12}} \right)=1{,}17\,\mathrm{m^3}$.}{
+			\includegraphics{images/T12C1B2-e6708f6314.png}}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C053-TN
+	% ID6: [2D1T3-6]
+	Người ta muốn xây một chiếc bể nước có hình dạng là	một khối hộp chữ nhật không nắp có thể tích bằng $\dfrac {500}{3}$ m$^3$. Biết đáy bể là một hình chữ nhật có chiều dài gấp đôi chiều rộng và giá thuê thợ xây là $700\,000$ đồng/m$^2$. Để chi phí thuê nhân công ít nhất thì chi phí thuê nhân công là
+	\choice
+	{$120$ triệu đồng}
+	{\True $105$ triệu đồng}
+	{$115$ triệu đồng}
+	{$110$ triệu đồng}
+	\loigiai{
+		Gọi $x,y$ lần lượt là chiều rộng và chiều cao của bể cá (điều kiện $x,y>0$ ).
+		\immini{Với giả thiết của bài toán, thể tích bể cá là \[V=2x^2y=\dfrac {500}{3}\Rightarrow y=\dfrac {250}{3x^2}.\]
+			Để chi phí thuê nhân công ít nhất thì tổng diện tích các mặt của bể cá phải nhỏ nhất. Tổng diện tích các mặt của bể cá}
+		{\includegraphics{images/T12C1B2-3d4fed7d0d.png}}
+		$S=2xy+2\cdot 2xy+2x^2=6xy+2x^2=\dfrac {500}{x}+2x^2$.\\
+		Xét hàm số $S(x)=\dfrac {500}{x}+2x^2$ trên khoảng $(0;+\infty)$.\\
+		$\Rightarrow S'(x)=-\dfrac {500}{x^2}+4x$.\\
+		$S'(x)=0\Leftrightarrow -500+4x^3=0\Leftrightarrow x=5$.\\
+		Bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B2-3cd25ee41e.png}
+		\end{center}
+		Do đó $\min S=150$ tại $x=5$. \\
+		Khi đó, chi phí thuê nhân công là $150\cdot 700\,000=105\,000\,000$ đồng $=105$ triệu đồng.\\Vậy chi phí thuê nhân công ít nhất là $105$ triệu đồng.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C054-TN
+	% Mức: VD
+	% ID6: [2D1V3-6]
+	Từ một tấm bìa hình chữ nhật có chiều rộng $30 \mathrm{~cm}$ và chiều dài $80 \mathrm{~cm}$ (Hình a), người ta cắt ở bốn góc bốn hình vuông có cạnh $x(\mathrm{~cm})$ với $5 \leq x \leq 10$ và gấp lại để tạo thành chiếc hộp có dạng hình hộp chữ nhật không nắp như Hình b. Tìm $x$ để thể tích chiếc hộp là lớn nhất (kết quả làm tròn đến hàng phần trăm).
+	\begin{center}
+		\includegraphics{images/T12C1B2-476aab44eb.png}
+
+		\includegraphics{images/T12C1B2-a93a8dcaac.png}
+	\end{center}
+	\choice
+	{\True $x=\dfrac{20}{3} \mathrm{~cm}$}
+	{$x=\dfrac{20}{7} \mathrm{~cm}$}
+	{$x=\dfrac{25}{3} \mathrm{~cm}$}
+	{$x=\dfrac{25}{7} \mathrm{~cm}$}
+	\loigiai{
+		Thể tích chiếc hộp là $V(x)=x(30-2 x)(80-2 x)=2400 x-220 x^2+4 x^3$ với $5 \leq x \leq 10$.\\
+		Ta có: $V'(x)=12 x^2-440 x+2400$;\\
+		$V'(x)=0 \Leftrightarrow x=\dfrac{20}{3}$ hoặc $x=30$ (loại vì không thuộc $[5 ; 10]$);
+		\begin{center}
+			$V(5)=7000 ; V\left(\dfrac{20}{3}\right)=\dfrac{200000}{27} ; V(10)=6000$.
+		\end{center}
+		Do đó $\max \limits_{[5 ; 10]} V(x)=\dfrac{200000}{27}$ khi $x=\dfrac{20}{3}$.
+		Vậy để thể tích chiếc hộp là lớn nhất thì $x=\dfrac{20}{3} \mathrm{~cm}$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C055-TN
+	% Mức: VD
+	Một sợi dây có chiều dài là $6$ m, được chia thành $2$ phần. Phần thứ nhất được uốn thành hình tam giác đều, phần thứ hai uốn thành hình vuông. Hỏi độ dài của cạnh hình tam giác đều bằng bao nhiêu để tổng diện tích $2$ hình thu được là nhỏ nhất?
+	\begin{center}
+		\includegraphics{images/T12C1B2-5dbb7196d2.png}
+	\end{center}
+	\choice
+	{$\dfrac{12}{4+\sqrt{3}}$ m}
+	{$\dfrac{18\sqrt{3}}{4+\sqrt{3}}$ m}
+	{$\dfrac{36\sqrt{3}}{4+\sqrt{3}}$ m}
+	{\True $\dfrac{18}{9+4\sqrt{3}}$ m}
+	\loigiai{
+		Gọi độ dài cạnh hình tam giác đều là $x$ (m). Khi đó độ dài cạnh hình vuông là $\dfrac{6-3x}{4}$.\\
+		Tổng diện tích khi đó là $S =\dfrac{\sqrt{3}}{4}x^2 + \left(\dfrac{{6 - 3x}}{4}\right)^2 =\dfrac{1}{16}\left[\left(9+4\sqrt{3}\right)x^2 - 36x + 36 \right)]$.\\
+		Xét hàm số $f(x)=\left(9+4\sqrt{3}\right)x^2-36x+36, x\in(0;6)$.\\
+		Ta có $f(x)$ là tam thức bậc $2$ có $-\dfrac{b}{2a}=\dfrac{18}{9+4\sqrt{3}} \in (0;6)$ và $a>0$.\\
+		Suy ra $f(x)$ đạt giá trị nhỏ nhất tại
+		$x=-\dfrac{b}{2a}\dfrac{18}{9+4\sqrt{3}}$.\\
+		Vậy diện tích nhỏ nhất khi $x=\dfrac{18}{9+4\sqrt{3}}$ m.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C056-TN
+	Một doanh nghiệp tư nhân $A$ chuyên kinh doanh xe gắn máy các loại. Hiện nay doanh nghiệp đang tập trung vào chiến lược kinh doanh xe $X$ với chi phí mua vào một chiếc là 27 triệu đồng và bán ra với giá 31 triệu đồng. Với giá bán này, số lượng xe mà khách hàng đã mua trong một năm là 600 chiếc. Nhằm mục tiêu đẩy mạnh hơn nữa lượng tiêu thụ dòng xe đang bán chạy này, doanh nghiệp dự định giảm giá bán. Bộ phận nghiên cứu thị trường ước tính rằng nếu giảm 1 triệu đồng mỗi chiếc xe thì số lượng xe bán ra trong một năm sẽ tăng thêm 200 chiếc. Hỏi theo đó, giá bán mới là bao nhiêu thì lợi nhuận thu được cao nhất?
+	\choice
+	{$30$ triệu đồng}
+	{\True $30{,}5$ triệu đồng}
+	{$29{,}5$ triệu đồng}
+	{$32$ triệu đồng}
+	\loigiai{
+		Gọi giá bán mới là $x$ (triệu đồng) với $x \in [27;31]$.\\
+		Khi đó số xe bán ra là $600+(31-x) \cdot 200$.\\
+		Lợi nhuận thu được là
+		\[\begin{aligned}
+			f(x) &=  [600+(31-x) \cdot 200](x-27)\\
+			&=  (-200x+6800)(x-27)\\
+			&=  -200x^2+12200x-183600\\
+			&=  -200\left(x-\dfrac{61}{2}\right)^2+2450\\
+			&\leq&2450.
+\end{aligned}\]
+		Vậy giá bán mới là $30{,}5$ triệu đồng thì lợi nhuận thu được là lớn nhất là $2\,450$ (triệu đông).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C057-DS
+	Người ta bơm xăng vào bình xăng của một xe ô tô. Biết rằng thể tích $V$ (lít) của lượng xăng trong bình xăng tính theo thời gian bơm xăng $t$ (phút) được cho bởi công thức \[V(t)=300(t^2-t^3)+4 \text{ với } 0\le t\le 0{,}5.\]
+Gọi $V'(t)$ là tốc độ tăng thể tích tại thời điểm $t$ với $0\le t\le 0{,}5$.
+\choiceTF
+{Lượng xăng trong bình ban đầu là $1$ lít}
+{\True Lượng xăng lớn nhất bơm vào bình xăng là $41{,}5$ lít}
+{$V'(t)=300(2t-3t^2)+4$, với $0\le t\le 0{,}5$}
+{\True Xăng chảy vào bình xăng vào thời điểm ở giây thứ $30$ có tốc độ tăng thể tích là lớn nhất}
+	\loigiai{
+		\begin{itemchoice}
+			\item Số xăng trong bình ban đầu là $V(0)=4$ lít.
+			\item Lượng xăng lớn nhất bơm vào bình xăng là $V=V\left(\dfrac{1}{2}\right)=41{,}5$ lít.
+			\item Xét hàm số $V(t)=300(t^2-t^3)+4 \text{ với } 0\le t\le 0{,}5.$\\
+			Đạo hàm $V'(t)=300t(2-3t)$.\\
+			\item Cho $V'(t)=0 \Leftrightarrow 300t(t-3t)=0 \Leftrightarrow \left[\begin{aligned}&t=0\in[0;0{,}5]\\&t=\dfrac{2}{3}\notin[0;0{,5}].\end{aligned}\right.$\\
+			Các giá trị $V(0)=4$, $V\left(\dfrac{1}{2}\right)=41{,}5$.\\
+			Xăng chảy vào bình xăng vào thời điểm ở giây thứ $30$ có tốc độ tăng thể tích là lớn nhất.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C058-DS
+	Tại một xí nghiệp chuyên sản xuất vật liệu xây dựng, nếu trong một ngày xí nghiệp sản xuất $x$ (m$^3$) sản phẩm thì phải bỏ ra các khoản chi phí bao gồm: $4$ triệu đồng chi phí cố định; $0{,}2$ triệu đồng chi phí cho mỗi mét khối sản phẩm và $0{,}001 x^2$ triệu đồng chi phí bảo dưỡng máy móc. Biết rằng, mỗi ngày xí nghiệp sản xuất được tối đa $100$ m$^3$ sản phẩm. Goi $C(x)$ là tổng chi phí để xí nghiệp sản xuất $x$ (m$^3$) sản phẩm trong một ngày và $\overline{C}$ là chi phí trung bình  trên mỗi mét khối sản phẩm.
+	\choiceTF
+	{$C=0{,}2 x+0{,}001 x^2 \quad \text { với } 0 \leq x \leq 100$}
+	{\True Tổng chi phí khi sản xuất 100 m$^3$ sản phẩm là 34 triệu đồng}
+	{\True $\overline{C}=0{,}001 x+\dfrac{4}{x}+0{,}2 \quad\text { với } 0<x \leq 100$}
+	{\True $\overline{C}$ có giá trị thấp nhất bằng 0,326 triệu đồng (\textit{kết quả làm tròn 3 chữ số thập phân})}
+	\loigiai{
+		\begin{itemchoice}
+			\item Tổng chi phí (triệu đồng) để xí nghiệp sản xuất $x$ (m$^3$) sản phẩm trong một ngày là
+			\[C=C(x)=4+0{,}2 x+0{,}001 x^2 \text { với } 0 \leq x \leq 100.\]
+			\item Thay $x=100$ vào hàm $C(x)$, ta được kết quả 34 (triệu đồng).
+			\item Chi phí trung bình (triệu đồng) trên mỗi mét khối sản phẩm là
+			\[\overline{C}=\overline{C}(x)=\dfrac{C(x)}{x}=\dfrac{4+0{,}2 x+0{,}001 x^2}{x}=0{,}001 x+\dfrac{4}{x}+0{,}2 \text { với } 0<x \leq 100.\]
+			\item Ta có $\bar{C}'(x)=0{,}001-\dfrac{4}{x^2}$;
+			\[\overline{C}'(x)=0 \Leftrightarrow 0{,}001-\dfrac{4}{x^2}=0 \Leftrightarrow x^2=4\,000 \Leftrightarrow x=20 \sqrt{10} \in(0 ; 100].\]
+
+			Ta có $\overline{C}(20 \sqrt{10})=\dfrac{\sqrt{10}}{25}+\dfrac{1}{5} \approx 0{,}326$.\\
+			Bảng biến thiên
+			\begin{center}
+				\includegraphics{images/T12C1B2-10098c95c4.png}
+			\end{center}
+			Từ bảng biến thiên, ta thấy chi phí trung bình thấp nhất là $\bar{C}(20 \sqrt{10}) \approx 0{,}326$ (triệu đồng/m$^3$ sản phẩm), đạt được khi $x=20 \sqrt{10} \approx 63$ (m$^3$).
+		\end{itemchoice}
+	}
+\end{ex}

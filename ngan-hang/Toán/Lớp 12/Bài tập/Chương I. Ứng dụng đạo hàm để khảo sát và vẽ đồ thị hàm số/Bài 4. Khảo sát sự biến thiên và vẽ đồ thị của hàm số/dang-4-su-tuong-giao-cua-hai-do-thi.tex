@@ -1,0 +1,316 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số · Sự tương giao của hai đồ thị
+% Số câu: 18
+% Nguồn: CODE12-2024 (đã chuẩn hóa)
+
+\begin{bt}
+	% ID: T12C1B4-C046-TL
+	Xác định tọa độ giao điểm của hai đồ thị hàm số sau:
+	\begin{enumerate}[a)]
+		\item $y=x^3-2x^2+x-1$ và $y=1-2x$;
+		\item $y=\dfrac{x+8}{x-2}$ và $y=x+2$.
+	\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+	\item Xét phương trình hoành độ giao điểm\\
+	\begin{center}$x^3-2x^2+x-1=1-2x\Leftrightarrow x^3-2x^2+3x-2=0\Leftrightarrow(x-1)\left(x^2-x+2\right)=0\Leftrightarrow x=1$.\end{center}\\
+	Do đó $2$ đồ thị  hàm số có giao điểm là $(1;-1)$.
+	\item Với điều kiện $x\ne 2$ ta có\\
+	Phương trình hoành độ giao điểm $x+2=\dfrac{x+8}{x-2}\Leftrightarrow x^2-4=x+8 \Leftrightarrow x^2 -x -12 =0 \Leftrightarrow \left[\begin{aligned}&x=3\\&x=-4.\end{aligned}\right.$\\
+	Từ đó được $A(3;5)$ và $B(-4;-2)$.
+\end{enumerate}}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B4-C047-TL
+	Tìm tập hợp các giá trị thực của tham số $m$  để đồ thị hàm số $y=(x-2)(x^2+mx+m^2-3)$ cắt trục hoành tại ba điểm phân biệt.
+	\loigiai{
+		Đồ thị hàm số đã cho cắt trục hoành tại ba điểm phân biệt khi phương trình \[(x-2)(x^2+mx+m^2-3)=0\] có $3$ nghiệm phân biệt hay phương trình $x^2+mx+m^2-3=0$ có $2$ nghiệm phân biệt khác $2$
+		\[\Leftrightarrow \left\{\begin{aligned}\Delta& =-3m^2+12>0\\m&^2+2m+1\ne 0\end{aligned}\right.\Leftrightarrow \left\{\begin{aligned}-&2<m<2\\m&\ne -1\end{aligned}\right..\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B4-C048-TL
+	Tìm tham số m để phương trình $x^3 - 3x + 2-m=0$ có ba nghiệm phân biệt.
+	\loigiai{
+		Phương trình tương đương với  $x^3 - 3x + 2=m$.
+		\immini {
+			\begin{itemize}
+				\item Số nghiệm của phương trình bằng số giao điểm của đồ thị $y=x^3 - 3x + 2$ với đường thẳng $y=m$ (nằm ngang).
+				\item Đồ thị hàm số $ y = x^3 - 3x +2 $ như hình bên. Để đường thẳng $ y = m $ cắt đồ thị tại 3 điểm phân biệt khi và chỉ khi $ 0 < m < 4. $
+			\end{itemize}
+		Vậy $ 0 < m < 4. $
+			}
+		{\includegraphics{images/T12C1B4-1c4bd98e52.png}
+		}
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C1B4-C049-TN
+	% Mức: TH
+	% ID6: [2D1B5-4]
+	Đường thẳng $y=x-1$ cắt đồ thị hàm số $y=x^3-x^2+x-1$ tại hai điểm. Tìm tổng tung độ các giao điểm đó.
+	\choice
+	{$-3 $}
+	{$2 $}
+	{$0 $}
+	{\True $-1 $}
+	\loigiai{Phương trình hoành độ giao điểm
+		\[x^3-x^2+x-1=x-1\Leftrightarrow \left[ \begin{aligned} &x=1 \Rightarrow y=0\\ &x=0 \Rightarrow y=-1.\end{aligned} \right.\]
+		Tổng tung độ các giao điểm là $0+(-1)=-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C050-TN
+	% Mức: NB
+	% ID6: [2D1Y5-4]
+	Số giao điểm của đồ thị hàm số $y=(x-1)(x^2-3x+2)$ và trục hoành là
+	\choice
+	{$0$}
+	{$1$}
+	{\True $2$}
+	{$3$}
+	\loigiai{
+		Phương trình $y=0$ có hai nghiệm là $x=1$ và $x=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C051-TN
+	Đồ thị hàm số $y=x^3-3x^2+2x-1$ cắt đồ thị hàm số $y=x^2-3x+1$ tại hai điểm phân biệt $A,B$. Tính độ dài $AB$.
+	\choice
+	{$AB=3$}
+	{$AB=2\sqrt2$}
+	{$AB=2$}
+	{\True $AB=1$}
+	\loigiai{
+		Phương trình hoành độ giao điểm \[x^3-3x^2+2x-1=x^2-3x+1\Leftrightarrow x^3-4x^2+5x-2=0\Leftrightarrow \left[\begin{aligned}& x=1\\& x=2\end{aligned}\right.\Rightarrow \left[\begin{aligned}& y=-1\\& y=-1\end{aligned}\right..\]
+		Không mất tính tổng quát, ta giả sử $A(1;-1),B(2;-1)$. Suy ra $\vec{AB}=(1;0)\Rightarrow AB=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C052-TN
+	Đồ thị của hàm số $ y = \dfrac{x - 1}{x+1} $ cắt hai trục $ Ox $ và $ Oy $ tại $ A $ và $ B $. Khi đó diện tích của tam giác $ OAB $ (với $ O $ là gốc tọa độ) bằng
+	\choice
+	{$ 1 $}
+	{$ \dfrac{1}{4} $}
+	{$ 2 $}
+	{\True $ \dfrac{1}{2} $}
+	\loigiai{
+		Ta có $ A(1;0), B(0;-1) $. Diện tích $ S_{\triangle OAB} = \dfrac{OA\cdot OB}{2} = \dfrac{1}{2} $.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C053-TN
+	Biết đường thẳng $y=x-2$ cắt đồ thị hàm số $ y=\dfrac{x}{x-1} $ tại $ 2 $ điểm phân biệt $ A, $ $ B. $ Tìm hoành độ trọng tâm tam giác $OAB$ với $O$ là gốc tọa độ.
+	\choice
+	{$ \dfrac{2}{3} $}
+	{$ 2 $}
+	{\True $ \dfrac{4}{3} $}
+	{$ 4 $}
+	\loigiai{
+
+		Xét phương trình hoành độ giao điểm $ x-2=\dfrac{x}{x-1} $ (Điều kiện $ x\neq 1 $).
+
+		$ \Rightarrow (x-2)(x-1)=x\Leftrightarrow x^2-4x+2=0 \,  (1).$
+
+		Khi đó $ A(x_1;x_1-2), $ $ B(x_2;x_2-2) $  với $ x_1, x_2 $ là $ 2 $ nghiệm của phương trình $ (1) $ thỏa mãn
+
+		$ \left\{\begin{aligned}&x_1+x_2=4\\&x_1.x_2=2\end{aligned}\right.. $ Gọi $ G\left(x_G;y_G\right) $ là trọng tâm tam giác $ OAB. $
+
+		$ \Rightarrow x_G=\dfrac{0+x_1+x_2}{3}=\dfrac{4}{3}. $
+
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C054-TN
+	% Mức: TH
+	Gọi $ M, N $ là giao điểm của đường thẳng $ y = x + 1 $ và đường cong $ y = \dfrac{2x+4}{x-1} $. Tìm hoành độ trung điểm của đoạn thẳng $ MN. $
+	\choice
+	{$ x = -1 $}
+	{\True $ x = 1 $}
+	{$ x = -2 $}
+	{ $ x = 2$}
+	\loigiai
+	{Xét phương trình hoành độ giao điểm $ x+ 1 = \dfrac{2x +4}{x-1} \Leftrightarrow \left\{\begin{aligned}&x \ne 1\\ &x^2 - 2x- 5 = 0\end{aligned}\right.$\\
+		$ \Rightarrow x_M + x_N = 2 \Rightarrow x_I = \dfrac{x_M+x_N}{2} = 1.$}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C055-TN
+	Cho hàm số $y=\dfrac{2x}{x+1}$ có đồ thị $(C)$. Gọi $A,B$ là giao điểm của đường thẳng $d:y=x$ với đồ thị $(C)$. Tính độ dài đoạn $AB$.
+	\choice
+	{\True $AB=\sqrt{2}$}
+	{ $AB=\dfrac{\sqrt{2}}{2}$}
+	{$AB=1$}
+	{ $AB=2$}
+	\loigiai{
+		Phương trình hoành độ giao điểm\\
+		$\dfrac{2x}{x+1}=x,\left({x\ne -1}\right)\Rightarrow x^2-x=0\Rightarrow \left[{\begin{aligned}&{x=0\Rightarrow y=0\Rightarrow A\left({0;0}\right)} \\ &{x=1\Rightarrow y=1\Rightarrow B\left({1;1}\right)} \\ \end{aligned}}\right.$\\
+		Vậy $AB=\sqrt{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C056-TN
+	% Mức: TH
+	% ID6: [2D1B5-3]
+	\immini
+	{
+		Cho hàm số $y=f(x)$ có đồ thị như hình vẽ. Số nghiệm của phương trình $2f(x)-3=0$ là
+		\choice
+		{$2$}
+		{$1$}
+		{$0$}
+		{\True $3$}
+	}
+	{\includegraphics{images/T12C1B4-ecdf330440.png}
+	}
+
+	\loigiai{
+		Ta có $2f(x)-3=0\Leftrightarrow f(x)=\dfrac{3}{2}$.\\
+		Từ đồ thị suy ra phương trình có $3$ nghiệm phân biệt.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C057-TN
+	% Mức: TH
+	% ID6: [2D1B5-3]
+	\immini
+	{Cho hàm số $f(x)=ax^3 +bx^2 +cx +d$ $(d\ne 0)$ có đồ thị như hình vẽ bên. Số nghiệm của phương trình $3f(x) -1 =0$ bằng
+		\choice
+		{$0$}
+		{\True $1$}
+		{$2$}
+		{$3$}
+	}
+	{\includegraphics{images/T12C1B4-2127cd8a7a.png}}
+	\loigiai{
+		Ta có $3f(x)-1=0 \Leftrightarrow f(x) = \dfrac{1}{3}$.\\
+		Khi đó số giao điểm của đồ thị $y=f(x)$ và đường thẳng $y=\dfrac{1}{3}$ chính là số nghiệm của phương trình $3f(x) -1=0$. Dựa vào đồ thị ta có số nghiệm của phương trình là 1.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C058-TN
+	% Mức: TH
+	% ID6: [2D1B5-3]
+	\immini{Cho hàm số $y = f(x)$ có bảng biến thiên như sau. Số giao điểm của đồ thị hàm số $y = f(x)$ với trục hoành là
+		\choice
+		{$ 1$}
+		{$ 0$}
+		{$ 2  $}
+		{\True $ 3 $}}{
+		\includegraphics{images/T12C1B4-d297cc90e3.png}}
+	\loigiai{
+		Dựa vào bảng biến thiên thì đồ thị hàm số $y = f(x)$ và trục hoành có $3$ điểm chung.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C059-TN
+	% Mức: TH
+	% ID6: [2D1B5-3]
+	\immini{Cho hàm số $y=f(x)$ liên tục trên $(-\infty;+\infty)$ và có bảng biến thiên như hình bên. Số nghiệm thực của phương trình $2\big|f(x)\big|=7$ bằng
+		\choice
+		{$3$}
+		{\True $2$}
+		{$4$}
+		{$1$}
+
+	}{\includegraphics{images/T12C1B4-8ec57e09b5.png}}
+
+	\loigiai{
+		Ta có $2\big|f(x)\big|=7\Leftrightarrow f(x)=\dfrac{7}{2}$ hoặc $f(x)=-\dfrac{7}{2}$.\\
+		Từ bảng biến thiên, giá trị cực đại bằng $5$, giá trị cực tiểu bằng $4$. Vì $\dfrac{7}{2}<4$ và $-\dfrac{7}{2}<4$ nên mỗi đường thẳng $y=\dfrac{7}{2}$, $y=-\dfrac{7}{2}$ cắt đồ thị tại đúng một điểm.\\
+		Vậy phương trình đã cho có $2$ nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C060-TN
+	% Mức: VD
+	% ID6: [2D1K5-3]
+	\immini{Cho hàm số $y=f(x)$ liên tục trên $\mathbb{R}\setminus\{0\}$ và có bảng biến thiên như hình bên. Hỏi phương trình $3|f(x)|-10=0$ có bao nhiêu nghiệm?
+		\choice
+		{$2$ nghiệm}
+		{$4$ nghiệm}
+		{\True $3$ nghiệm}
+		{$1$ nghiệm}
+	}{
+		\includegraphics{images/T12C1B4-d0e0167f24.png}}
+	\loigiai
+	{
+		Từ bảng biến thiên đề bài, ta có bảng biến thiên của hàm số $y=|f(x)|$ như sau
+		\begin{center}
+			\includegraphics{images/T12C1B4-e4b634cfbc.png}
+		\end{center}
+		Ta có $3|f(x)|-10=0\Leftrightarrow |f(x)|=\dfrac{10}{3}.\qquad(1)$\\
+		Số nghiệm của phương trình (1) bằng số giao điểm của đồ thị $y=|f(x)|$ và đường thẳng $y=3$.\\
+		Dựa vào bảng biến thiên trên, suy ra phương trình (1) có $3$ nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C061-TN
+	% Mức: VD
+	% ID6: [2D1K5-3]
+	\immini{Cho hàm số $y = f(x)$ xác định và liên tục trên $\mathbb{R}$, có bảng biến thiên như sau. Số nghiệm của phương trình $2[f(x)]^2- 3 f(x)+ 1 = 0$ là
+		\choice
+		{$2$}
+		{\True $3$}
+		{$6$}
+		{$0$}}
+	{\includegraphics{images/T12C1B4-3ddd22e591.png}}
+	\loigiai{
+		Ta có $ 2[f(x)]^2- 3 f(x)+ 1 = 0\Leftrightarrow \left[\begin{array}{l}{f(x)= 1}\\{f(x)= \dfrac{1}{2}.}\end{array}\right.$\\
+		Phương trình $f(x)= 1$ có duy nhất nghiệm $ x_0 $.\\
+		Phương trình $f(x)= \dfrac{1}{2}$ có $2$ nghiệm phân biệt khác $x_{0}$.  Vậy phương trình có ba nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C062-TN
+	\immini{Cho hàm số $f(x)$ có bảng biến thiên như hình bên. Tìm tất cả các giá trị thực của tham số $m$ để phương trình $f(x)=m+1$ có ba nghiệm thực phân biệt.
+		\choice
+		{$-3\le m \le 3$}
+		{$-2\le m \le 4$}
+		{$-2<m<4$}
+		{\True $-3<m<3$}
+	}{
+		\includegraphics{images/T12C1B4-39a589a378.png}}
+	\loigiai{
+		Dựa vào bảng biến thiên phương trình $f(x)=m+1$ có ba nghiệm thực phân biệt khi
+		\begin{center}
+			$-2<m+1<4 \Leftrightarrow -3<m<3$.
+		\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C063-TN
+	\immini{Cho hàm số $y=f(x)$ có bảng biến thiên như hình bên. Phương trình $f(4x-x^2)-2=0$ có bao nhiêu nghiệm thực?
+		\choice
+		{$2$}
+		{$6$}
+		{$0$}
+		{\True $4$}
+	}{
+		\includegraphics{images/T12C1B4-bf430e3b9c.png} }
+	\loigiai{
+		Đặt $t=4x-x^2$. Khi đó $t=-(x-2)^2+4 \leq 4$.\\
+		Từ mỗi giá trị $t<4$ ta tìm được hai giá trị $x$. Với $t=4$ ta tìm được $x=2$.\\
+		Từ bảng biến thiên, ta thấy phương trình $f(t)=2 \Leftrightarrow \left [ \begin{aligned} &t=\alpha \in (-\infty;0)\\
+			&t=\beta \in (0;4)  \\
+			&t=\gamma \in  (4;+\infty)  \end{aligned} \right.$\\
+		Vậy phương trình $f(4x-x^2)-2=0$ có $4$ nghiệm.
+	}
+\end{ex}

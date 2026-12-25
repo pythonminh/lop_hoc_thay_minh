@@ -1,0 +1,571 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 1. Tính đơn điệu và cực trị của hàm số · Tìm khoảng đơn điệu và cực trị của hàm số cho trước
+% Số câu: 26
+% Nguồn: CODE12-2024 (đã chuẩn hóa)
+
+\begin{bt}
+	% ID: T12C1B1-C001-TL
+	Tìm các khoảng đơn điệu và các điểm cực trị của hàm số sau
+	\begin{enumerate}[a)]
+		\item $ y=-x^3+3x^2-4$;
+		\item $ y=x^3-3x^2+1$;
+		\item $y=x^3+3x^2+3x+2$;
+		\item $y=-2x^4+4x^2$;
+		\item $y=x^4+4x^3-1$;
+		\item $y=-16x^4+x-1$.
+	\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+		\item Tập xác định: $\mathscr{D}=\mathbb{R}$. \\
+		Đạo hàm: $y'=-3x^2+6x$.\\
+		Xét $y'=0 \Leftrightarrow -3x^2+6x=0 \Leftrightarrow
+		\left[\begin{aligned}
+			& x=0 \\
+			& x=2 \end{aligned}\right.$
+		Bảng biến thiên:\begin{center}
+			\includegraphics{images/T12C1B1-5473c84616.png}
+		\end{center}
+		\item Ta có: $ y'=3x^2-6x\Rightarrow y'=0\Leftrightarrow \left[\begin{aligned}&x=0\\&x=2.\end{aligned}\right. $\\
+		Từ bảng biến thiên suy ra hàm số đồng biến trên khoảng $ (-\infty;0) $ và $ (2;+\infty). $
+		\begin{center}
+			\includegraphics{images/T12C1B1-8768b02126.png}
+		\end{center}
+		\item Hàm số đã cho xác định trên $\mathscr{D}=\mathbb{R}$.\\
+		Ta có $y'=3x^2+6x+3$. Cho $y'=0 \Leftrightarrow 3x^2+6x+3=0 \Leftrightarrow x=-1$.\\
+		Bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B1-607cf4f812.png}
+		\end{center}
+		Vậy hàm số đồng biến trên $\mathbb{R}$.
+		\item Tập xác định của hàm số là $ \mathscr{D}=\mathbb{R}$.\\
+		Ta có $y'=-8x^3+8x$.
+		Cho $y'=0 \Leftrightarrow -8x^3+8x=0 \Leftrightarrow 8x(-x^2+1)=0$\\
+		\begin{center}$ \Leftrightarrow \left[\begin{aligned}
+				&8x=0 \\
+				&-x^2+1=0
+			\end{aligned}\right. \Leftrightarrow \left[\begin{aligned}
+				&x=0 \\
+				&x^2=1
+			\end{aligned}\right. \Leftrightarrow \left[\begin{aligned}
+				&x=0 \\
+				&x=\pm 1.
+			\end{aligned}\right. $\end{center}
+		Bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B1-9dc01c5406.png}
+		\end{center}
+		Vậy hàm số đồng biến trên mỗi khoảng $(-\infty;-1)$ và $(0;1)$,\\
+		hàm số nghịch biến trên mỗi khoảng $(-1;0)$ và $(1;+\infty)$.
+		\item Hàm số đã cho xác định trên $\mathscr{D}=\mathbb{R}$.\\
+		Ta có $y'=4x^3+12x^2=0=4x^2(x+3)$.\\
+		Cho $y'=0 \Leftrightarrow 4x^2(x+3)=0 \Leftrightarrow \left[\begin{aligned}
+			&x=0 \\
+			&x=-3.
+		\end{aligned}\right.$\\
+		Bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B1-abae922969.png}
+		\end{center}
+		Vậy hàm số nghịch biến trên khoảng $(-\infty;-3)$ và đồng biến trên khoảng $(-3;+\infty)$.
+		\item Ta có $y'=-64x^3+1<0\Leftrightarrow x>\dfrac{1}{4}$ nên hàm số nghịch biến trên khoảng $\left(\dfrac{1}{4};+\infty\right)$.
+\end{enumerate}
+}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B1-C002-TL
+	Tìm các khoảng đơn điệu và cực trị của các hàm số sau:
+	\begin{enumerate}[a)]
+		\item $y=\dfrac{2x+1}{x+1}$;
+		\item $y=\dfrac{3x+1}{x-1}$;
+		\item $y=\dfrac{x^2+2x+2}{x+1}$;
+		\item $y=x+\dfrac{4}{x}$;
+		\item $y=\sqrt{x^2-2x}$;
+		\item $y=x-3\sqrt[3]{x^2}$ .
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $y'=\dfrac{1}{(x+1)^2} > 0, \forall x \in \mathbb{R} \setminus \{-1\}$.\\
+			Vậy hàm số đồng biến trên $(-\infty ;-1)$ và $(-1 ;+\infty)$.\\
+			Hàm số không có cực trị.
+			\item Ta có $y'=\dfrac{-4}{(x-1)^2}>0,\,\forall x\in\mathbb{R}\setminus\{1\}$.\\
+			Do vậy hàm số nghịch biến trên các khoảng  $(-\infty;1)$; $(1;+\infty)$.\\
+			Hàm số không có cực trị.
+			\item \begin{itemize}
+				\item TXĐ: $\mathscr{D}=\mathbb{R}\setminus \left\{-1\right\}$.
+				\item $y'=\dfrac{x^2+2x}{(x+1)^2}$, $y'=0\Leftrightarrow \left[\begin{aligned}& x=-2 \\ & x=0.\end{aligned}\right.$\\
+				Ta có bảng biến thiên
+				\begin{center}
+					\begin{center}
+						\includegraphics{images/T12C1B1-9b5dbb930d.png}
+					\end{center}
+				\end{center}
+				Hàm số đồng biến trên khoảng $\left( -\infty;-2\right)$ và $\left( 0;+\infty\right)$;  nghịch biến trên $(-2;-1)$ và $(-1;0)$.\\
+				Hàm số đạt cực đại tại $x=-2$, giá trị cực đại $y=-2$\\
+				Hàm số đạt cực tiểu tại $x=0$, giá trị cực tiểu $y=2$.\\
+			\end{itemize}
+			\item Tập xác định $\mathscr{D}=\mathbb{R}\setminus\{0\}$.\\
+			Ta có $y'=1-\dfrac{4}{x^2}=\dfrac{x^2-4}{x^2}$, $y'=0\Leftrightarrow x=\pm 2$.\\
+			Bảng biến thiên
+			\begin{center}
+				\includegraphics{images/T12C1B1-95a00c7151.png}
+			\end{center}
+			Hàm số đồng biến trên khoảng $\left( -\infty;-4\right)$ và $\left( 2;+\infty\right)$; nghịch biến trên các khoảng $(-2;0)$ và $(0;2)$.\\
+			Hàm số đạt cực đại tại $x=-2$, giá trị cực đại $y=-4$\\
+			Hàm số đạt cực tiểu tại $x=2$, giá trị cực tiểu $y=4$\\
+			\item Tập xác định: $\mathscr{D}=(-\infty;0]\cup [2;+\infty)$.\\
+			Ta có $y'=\dfrac{x-1}{\sqrt{x^2-2x}},\forall x\in (-\infty;0)\cup (2;+\infty)$.\\
+			$y'=0 \Leftrightarrow \dfrac{x-1}{\sqrt{x^2-2x}}=0 \Rightarrow x-1=0 \Leftrightarrow x=1 \notin \mathscr{D}$.\\
+			Bảng biến thiên:
+			\begin{center}
+				\includegraphics{images/T12C1B1-8924c3429e.png}
+			\end{center}
+			Vậy hàm số nghịch biến trên khoảng $(-\infty;0)$ và đồng biến trên khoảng $(2;+\infty)$.\\
+			Hàm số không có cực trị.
+			\item Tập xác định: $\mathscr{D}=\mathbb{R}$.\\
+			Đạo hàm $y'=1-\dfrac{2}{\sqrt[3]{x}}$, xác định với mọi $x\neq 0$.\\
+			$y'=0\Leftrightarrow \sqrt[3]{x}=2\Leftrightarrow x=8$.\\
+			Đạo hàm không xác định tại $x=0$.\\
+			Bảng biến thiên
+			\begin{center}
+				\includegraphics{images/T12C1B1-2e8f7d2a95.png}
+			\end{center}
+	\end{enumerate}}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B1-C003-TL
+	Thể tích $V$ (đơn vị: centimét khối) của $1 \mathrm{~kg}$ nước tại nhiệt độ $T\,\left(0^{\circ} \mathrm{C} \leq T \leq 30^{\circ} \mathrm{C}\right)$ được tính bởi công thức	\[V(T)=999{,}87-0{,}06426 T+0{,}0085043 T^2-0{,}0000679 T^3\]
+	 Hỏi thể tích $V(T), \,0^{\circ} \mathrm{C} \leq T \leq 30^{\circ} \mathrm{C}$, giảm trong khoảng nhiệt độ nào?
+	\loigiai{
+		Xét hàm số  $V(T)=999{,}87-0{,}06426T+0{,}0085043T^2-0{,}0000679T^3$, với $T\in [0;30]$.\\
+	Ta có $V'(T)=-0{,}0002037T^2+0{,}0170086T-0{,}06426$.\\
+	$V'(T)=0\Leftrightarrow T=3{,}966514624=T_1$ hoặc $T=79{,}53176716\notin [0;30]$.\\
+	Bảng biến thiên của hàm số $V(T)$ như sau
+	\begin{center}
+		\includegraphics{images/T12C1B1-24b8de7284.png}
+	\end{center}
+	Từ bảng biến thiên suy ra, thể tích $V(T), 0^{\circ}\mathrm{C}\leq T \leq 30^{\circ}\mathrm{C}$, giảm trong khoảng nhiệt độ từ $0^\circ$C đến $3{,}966514624^\circ$C.}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C1B1-C004-TN
+	% Mức: TH
+	% ID6: [2D1B1-2]
+	\immini
+	{Cho hàm số $y=f(x)$ có đồ thị như hình vẽ bên. Hàm số $y=f(x)$ nghịch biến trên khoảng nào dưới đây?
+		\choice
+		{$(\sqrt{2};+\infty)$}
+		{$(-2;2)$}
+		{$(-\infty;0)$}
+		{\True $(0;\sqrt{2})$}
+	}
+	{\includegraphics{images/T12C1B1-1452d1a924.png}}
+	\loigiai
+	{
+		Dựa vào đồ thị, ta thấy trên khoảng $(0;\sqrt{2})$ đồ thị đi xuống nên hàm số $y=f(x)$ nghịch biến trên khoảng đó.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C005-TN
+	\immini{Cho hàm số $y=f(x)$ có đồ thị như hình vẽ bên. Mệnh đề nào sau đây là mệnh đề \textbf{sai}?
+		\choice
+		{Hàm số đạt cực đại tại $x=0$}
+		{Hàm số có giá trị cực tiểu bằng $-2$}
+		{\True Hàm số đồng biến trên $(-\infty; 2)$}
+		{Hàm số nghịch biến trên $(0; 2)$}
+	}
+	{
+
+		\includegraphics{images/T12C1B1-ae47374e23.png}
+	}
+
+	\loigiai{
+		Từ đồ thị, hàm số đồng biến trên các khoảng $(-\infty;0)$ và $(2;+\infty)$, nghịch biến trên khoảng $(0;2)$, đạt cực đại tại $x=0$ và có giá trị cực tiểu bằng $-2$ tại $x=2$.\\
+		Vậy mệnh đề ``Hàm số đồng biến trên $(-\infty;2)$'' là mệnh đề sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C006-TN
+	\immini{
+		Hàm số $y=f(x)$ có đồ thị là đường cong trong hình vẽ bên. Hàm số $y=f(x)$ đạt cực tiểu tại điểm nào dưới đây?
+		\choice
+		{$x=2$}
+		{\True $x=0$}
+		{$x=-2$}
+		{$x=4$}
+	}{
+		\includegraphics{images/T12C1B1-d83e4cb250.png}
+	}
+	\loigiai{
+		Dựa vào đồ thị hàm số ta thấy hàm số đạt cực tiểu tại $x=0$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C007-TN
+	\immini{Cho hàm số $y=f(x)$ có bảng biến thiên như hình bên. Mệnh đề nào sau đây là mệnh đề đúng?
+	\choice
+	{Hàm số đồng biến trên khoảng $(-\infty;3)$}
+	{Hàm số nghịch biến trên khoảng $(-2;+\infty)$}
+	{Hàm số đạt cực đại tại $x=3$}
+	{\True Hàm số đạt cực tiểu tại $x=2$}}{
+	\includegraphics{images/T12C1B1-addb4e9f26.png}}
+	\loigiai{
+		Từ bảng biến thiên, $f'(x)$ đổi dấu từ âm sang dương khi qua $x=2$ nên hàm số đạt cực tiểu tại $x=2$.\\
+		Hàm số đạt cực đại tại $x=-2$, đồng biến trên các khoảng $(-\infty;-2)$ và $(2;+\infty)$, nghịch biến trên khoảng $(-2;2)$ nên các mệnh đề còn lại sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C008-TN
+	Cho hàm số $y=f(x)$ có bảng biến thiên bên dưới
+
+	\begin{center}
+		\includegraphics{images/T12C1B1-26542f6dbf.png}
+	\end{center}
+Khẳng định nào sau đây là khẳng định \textbf{sai}?
+	\choice
+	{Hàm số có hai điểm cực trị}
+	{Tọa độ điểm cực đại của đồ thị hàm số là $(-2;-4)$}
+	{\True Hàm số nghịch biến trên khoảng $(-2;2)$}
+	{Hàm số đồng biến trên khoảng $(3;+\infty)$}
+	\loigiai{
+		Hàm số không xác định tại $x=0$ nên không nghịch biến trên cả khoảng $(-2;2)$; hàm số chỉ nghịch biến trên từng khoảng $(-2;0)$ và $(0;2)$.\\
+		Vậy khẳng định ``Hàm số nghịch biến trên khoảng $(-2;2)$'' là khẳng định sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C009-TN
+	Cho hàm số $y= - \dfrac{1}{3} x^3 - x -3 $. Mệnh đề nào dưới đây đúng?
+	\choice
+	{Hàm số đồng biến trên $(-\infty; 1)$ và trên $(1; +\infty)$}
+	{\True Hàm số nghịch biến trên $\mathbb{R}$}
+	{Hàm số đồng biến trên $(-1;1)$}
+	{Hàm số đồng biến trên $\mathbb{R}$}
+	\loigiai{
+		Tập xác định $\mathscr D = \mathbb{R}$.\\
+		$y'=-x^2 -1<0 $ với mọi $x$.\\
+		Suy ra  hàm số đã cho nghịch biến trên $\mathbb{R}$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C010-TN
+	Gọi $x_1$ là điểm cực đại $x_2$ là điểm cực tiểu của hàm số $y=-x^3+3x+2$. Tính $x_1+2x_2$.
+	\choice{$2$}
+	{$1$}
+	{\True $-1$}
+	{$0$}
+	\loigiai{
+		Ta có $y'=-3x^2+3$, $y'=0\Leftrightarrow x=\pm 1$.\\
+		Vì $y'$ đổi dấu từ âm sang dương khi qua $x=-1$ và đổi dấu từ dương sang âm khi qua $x=1$ nên $x_2=-1$ là điểm cực tiểu và $x_1=1$ là điểm cực đại của hàm số. Do đó $x_1+2x_2=1-2=-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C011-TN
+	Khoảng cách giữa hai điểm cực trị của đồ thị hàm số $y=x^3-3x^2+4$ bằng
+	\choice
+	{\True $2\sqrt{5}$}
+	{$2\sqrt{2}$}
+	{$2$}
+	{$ 4 $}
+	\loigiai{
+		Ta có $y'=3x^2-6x$, $ y'=0\Rightarrow \left[\begin{aligned}&x=0\Rightarrow y=4\\&x=2\Rightarrow y=0.\end{aligned}\right. $\\
+		Suy ra hai điểm cực trị của đồ thị hàm số là $A(0;4),B(2;0)$.\\
+		Do đó $AB=\sqrt{2^2+(-4)^2}=2\sqrt{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C012-TN
+	% Mức: TH
+	Hàm số $y=x^4-2x^2+1$ đồng biến trên khoảng nào dưới đây?
+	\choice
+	{\True $(-1;0)$}
+	{$(-1;+ \infty)$}
+	{$(-3;8)$}
+	{$(- \infty ; -1)$}
+	\loigiai
+	{
+		$y'= 4x^3-4x$ $\Rightarrow y'=0 \Leftrightarrow 4x^3-4x=0$ $\Leftrightarrow \left[\begin{aligned}x&= -1 \\ x&=0 \\ x &= 1\end{aligned}\right.$\\
+		Bảng xét dấu
+		\begin{center}
+			\includegraphics{images/T12C1B1-9edee25942.png}
+		\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C013-TN
+	Cho hàm số $ y = - \dfrac{1}{4}x^4 + \dfrac{1}{2}x^2 - 3 $. Khẳng định nào sau đây là khẳng định đúng?
+	\choice
+	{Hàm số đạt cực tiểu tại $ x = -3 $}
+	{ \True Hàm số đạt cực tiểu tại $ x = 0 $}
+	{Hàm số đạt cực đại tại $ x = 0 $}
+	{Hàm số đạt cực tiểu tại $ x = -1 $}
+	\loigiai{
+		Ta có $ y' = - x^3 + x = - x (x^2 - 1) $.
+		Ta có bảng biến thiên như hình bên
+		\begin{center}
+			\includegraphics{images/T12C1B1-2db9449a2e.png}
+		\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C014-TN
+	Cho hàm số $y=\dfrac{3x-1}{x-2}$. Mệnh đề nào dưới đây là đúng?
+	\choice
+	{Hàm số nghịch biến trên $\mathbb{R}$}
+	{Hàm số đồng biến trên các khoảng $(-\infty;2)$ và $(2;+\infty)$}
+	{\True Hàm số nghịch biến trên các khoảng $(-\infty;2)$ và $(2;+\infty)$}
+	{Hàm số đồng biến trên $\mathbb{R}\setminus\{2\}$}
+	\loigiai{Tập xác định là $\mathscr{D}=\mathbb{R}\setminus\{2\}$.\\
+		Có $y'=\dfrac{-5}{(x-2)^2}<0$, $\forall x\in\mathscr{D}$ nên hàm số nghịch biến trên các khoảng $(-\infty;2)$ và $(2;+\infty)$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C015-TN
+	Cho hàm số $y=\dfrac{x-2}{x+3}$. Mệnh đề nào dưới đây đúng?
+	\choice
+	{Hàm số nghịch biến trên khoảng $(-\infty;-3)\cup (-3;+\infty) $}
+	{\True Hàm số đồng biến trên khoảng $(-\infty;-3) $ và $(-3;+\infty)$}
+	{Hàm số nghịch biến trên khoảng $(-\infty;-3)$ và $(-3;+\infty)$}
+	{Hàm số đồng biến trên khoảng $(-\infty;-3)\cup (-3;+\infty) $}
+	\loigiai{
+		Tập xác định $\mathscr{D}=\mathbb{R}\setminus \{-3\}$. Ta có $y'=\dfrac{5}{(x+3)^2}>0$, $\forall x\in\mathscr{D}$.\\ Suy ra hàm số đồng biến trên khoảng $(-\infty;-3)$ và $(-3;+\infty)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C016-TN
+	Gọi $y_{\text{CĐ}},\,y_{\text{CT}}$ lần lượt là giá trị cực đại và giá trị cực tiểu của hàm số $y=\dfrac{x^2+3x+3}{x+2}$. Giá trị của biểu thức $y_{\text{CĐ}}^2-2y_{\text{CT}}^2$ bằng
+	\choice
+	{$8$}
+	{\True $7$}
+	{$9$}
+	{$6$}
+	\loigiai{
+		Ta có $y'=\dfrac{x^2+4x+3}{(x+2)^2}$; $y'=0 \Leftrightarrow \left[\begin{aligned}
+			&x=-1 \\
+			&x=-3
+		\end{aligned}\right. $. \\
+		Bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B1-8e6f34f400.png}
+		\end{center}
+		Từ bảng biến thiên ta tìm được $y_{\text{CĐ}}=-3;\,y_{\text{CT}}=1$ $ \Rightarrow $ $y_{\text{CĐ}}^2-2y_{\text{CT}}^2$ $=9-2=7$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C017-TN
+	Tìm điểm cực tiểu của hàm số $f(x)=(x-3)\mathrm{e}^x$.
+	\choice
+	{$x=3$}
+	{$x=0$}
+	{\True $x=2$}
+	{$x=1$}
+	\loigiai{
+		\begin{itemize}
+			\item Ta có $f'(x)=\mathrm{e}^x(x-2)$, $f''(x)=\mathrm{e}^x(x-1)$.
+			\item $f'(x)=0\Rightarrow x=2$ và $f''(2)=\mathrm{e}^2>0$.
+		\end{itemize}
+		Vậy hàm số đã cho đạt cực tiểu tại $x=2$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C018-TN
+	Cho hàm số $y=x^2+4\ln(3-x)$. Tìm giá trị cực đai $y_\text{CĐ}$ của hàm số đã cho.
+	\choice
+	{$y_\text{CĐ}=2$}
+	{\True $y_\text{CĐ}=4$}
+	{$y_\text{CĐ}=1+4\ln2$}
+	{$y_\text{CĐ}=1$}
+	\loigiai{
+		Tập xác định $\mathscr{D}=(-\infty;3)$.\\
+		Đạo hàm $y'=2x-\dfrac{4}{3-x}=\dfrac{-2x^2+6x-4}{3-x}$.\\
+		$y'=0\Leftrightarrow -2x^2+6x-4=0\Leftrightarrow \left[\begin{aligned}&x=1\\&x=2\end{aligned}\right.$.\\
+		Bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B1-cca63d05ef.png}
+		\end{center}
+		Hàm số đạt cực đại tại $x=2$, $y_\text{CĐ}=4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C019-TN
+	% Mức: VD
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R}$ và có đạo hàm $y' = f'(x) = 3x^3 - 3x^2$. Mệnh đề nào sau đây \textbf{sai}?
+	\choice
+	{Trên khoảng $(1;+\infty)$ hàm số đồng biến}
+	{Trên khoảng $(-1;1)$ hàm số nghịch biến}
+	{\True Đồ thị hàm số có hai điểm cực trị}
+	{Đồ thị hàm số có một điểm cực tiểu}
+	\loigiai
+	{
+		Ta có: $y' = 0 \Leftrightarrow 3x^3 - 3x^2 = 0 \Leftrightarrow \left[\begin{aligned}& x = 0 \\& x = 1.\end{aligned}\right.$\\
+		Bảng biến thiên:
+		\begin{center}
+			\includegraphics{images/T12C1B1-af7d787497.png}
+		\end{center}
+		Hàm số đồng biến trên khoảng $(1;+\infty)$.\\
+		Hàm số nghịch biến trên khoảng $(-\infty;1)$.\\
+		Hàm số đạt cực tiểu tại $x = 1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C020-TN
+	% Mức: TH
+	Cho hàm số $ y=f(x) $ liên tục trên $ \mathbb{R} $ và có đạo hàm $ f'(x)=x(x-1)^2(x-2)^3 $. Số điểm cực trị của hàm số $ y=f(x) $ là
+	\choice{1}{\True 2}{0}{3}
+	\loigiai{	Ta có bảng xét dấu của $ f'(x) $:
+		\begin{center}
+			\includegraphics{images/T12C1B1-02bd380af7.png}
+		\end{center}
+		Dựa vào bảng xét dấu ta thấy $ f(x) $ có 2 điểm cực trị.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C021-TN
+	% Mức: VD
+	% ID6: [2D1K2-2]
+	\immini{Cho hàm số bậc bốn $ y=f(x) $. Biết $f'(x) $ có đồ thị như hình bên. Khẳng định nào sau đây là khẳng định đúng?
+		\choice
+		{Hàm số $f(x)$ đồng biến trên khoảng $(-\infty;0)$}
+		{Hàm số $f(x)$ nghịch biến trên khoảng $(-1;1)$}
+		{Hàm số $f(x)$ có đúng một điểm cực tiểu}
+		{\True Hàm số $f(x)$ có đúng một điểm cực đại}
+	}{
+		\includegraphics{images/T12C1B1-ad00a46057.png}
+	}
+	\loigiai{
+		\immini{Dựa vào đồ thị, ta có bảng biến thiên như hình vẽ. \\
+		}{
+			\includegraphics{images/T12C1B1-d53e8877e9.png}}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C022-TN
+	\immini{
+		Cho hàm số $y=f(x)$ xác định và liên tục trên $\mathbb{R}$. Biết rằng hàm số $f(x)$ có đạo hàm $f'(x)$ và hàm số $y=f'(x)$ có đồ thị như hình vẽ. Khi đó nhận xét nào sau đây đúng?
+		\choice
+		{\True Hàm số $f(x)$ không có cực trị}
+		{Đồ thị hàm số $f(x)$ có đúng $2$ điểm cực tiểu}
+		{Đồ thị hàm số $f(x)$ có đúng một cực đại}
+		{Hàm số $f(x)$ có $3$ cực trị}
+	}{
+		\includegraphics{images/T12C1B1-de63be24d7.png}
+	}
+	\loigiai{
+		Dựa vào đồ thị ta thấy $f'(x)\geq 0$, với mọi $x\in\mathbb{R}$.\\
+		Suy ra, hàm số $f(x)$ không có cực trị.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C023-DS
+	Cho hàm số $y=f(x)$ liên tục trên $\mathbb{R}$ và có bảng xét dấu đạo hàm như hình bên.
+	\immini{
+		\choiceTF
+		{Hàm số đồng biến trên khoảng $(-\infty;1)$}
+		{\True Hàm số đồng biến trên khoảng $(1;+\infty)$}
+		{Hàm số đạt cực đại tại $x=2$}
+		{Hàm số có một điểm cực đại và hai điểm cực tiểu}
+	}{
+		\includegraphics{images/T12C1B1-6e99f55abf.png}}
+	\loigiai{
+		Ta có bảng biến thiên như sau:
+		\begin{center}
+			\includegraphics{images/T12C1B1-86b6148af4.png}
+		\end{center}
+	Từ đây, suy ra:
+		\begin{itemchoice}
+			\item Hàm số đồng biến trên khoảng $(-\infty;1)$ là khẳng định sai.
+			\item Hàm số đồng biến trên khoảng $(1;+\infty)$ là khẳng định đúng.
+			\item Hàm số đạt cực đại tại $x=2$ là khẳng định sai.
+			\item Hàm số có một điểm cực đại và hai điểm cực tiểu là khẳng định sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C024-DS
+	Cho hàm số $y=x^3-3x^2+4$ có đồ thị $(C)$. Gọi $A$, $B$ là hai điểm cực trị của $(C)$.
+	\choiceTF
+	{\True Tập xác định của hàm số là $\mathbb{R}$}
+	{Hàm số đồng biến trên khoảng $(0;2)$}
+	{\True Phương trình đường thẳng qua hai điểm cực trị của đồ thị hàm số là $2x+y-4=0$}
+	{\True Diện tích của tam giác $OAB$ bằng $4$, với $O$ là gốc tọa độ}
+	\loigiai{
+		\begin{itemchoice}
+			\item Hàm số đa thức nên có tập xác định là $D=\mathbb{R}$.
+			\item Ta có
+			\begin{itemize}
+				\item $y'=3x^2-6x$ và $y'=0 \Leftrightarrow x=0$ hoặc $x=2$.
+			\end{itemize}
+			Bảng biến thiên:
+			\begin{center}
+				\includegraphics{images/T12C1B1-3d8f0a54bd.png}
+			\end{center}
+		Suy ra hàm nghịch biến trên $(0;2)$.
+			\item Tọa độ $A(0;4)$, $B(2;0)$. Phương trình đường thẳng $AB$ là
+			\[\dfrac{x-0}{2-0}=\dfrac{y-4}{0-4} \Leftrightarrow 2x+y-4=0\]
+			\item Diện tích tam giác vuông $OAB$ là $S_{OAB}=\dfrac{1}{2}OA \cdot OB=4$.
+		\end{itemchoice}
+
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C025-DS
+	Cho hàm số $y=\dfrac{x^2+2x+2}{x+1}$ có đồ thị $(C)$. Gọi $A$, $B$ lần lượt là điểm cực tiểu và điểm cực đại của $(C)$.
+	\choiceTF
+	{Tập xác định của hàm số là $\mathbb{R}$}
+	{Hàm số nghịch biến trên khoảng $(-2;0)$}
+	{Tọa độ điểm $A(-2;-2)$, $B(0;2)$}
+	{\True Khoảng cách giữa hai điểm cực trị là $AB=2\sqrt{5}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Đặt điều kiện mẫu số khác 0, ta được $x+1 \ne 0 \Leftrightarrow x \ne -1$. Suy ra $\mathscr{D}=\mathbb{R}\setminus \left\{-1\right\}$.
+			\item $y'=\dfrac{x^2+2x}{(x+1)^2}\Rightarrow y'=0\Leftrightarrow \left[\begin{aligned}& x=-2 \\ & x=0.\end{aligned}\right.$\\
+			Ta có bảng xét dấu của hàm $f'(x)$ như sau
+			\begin{center}
+					\includegraphics{images/T12C1B1-132dc27ba9.png}
+			\end{center}
+			Dựa vào bảng xét dấu ta thấy rằng hàm số $y=f'(x)$ nghịch biến trên $(-2;-1)$ và $(-1;0)$.
+			\item Tọa độ điểm $A(0;2)$, $B(-2;-2)$
+			\item Độ dài $AB=\sqrt{(-2-0)^2+(-2-2)^2}=2\sqrt{5}$.
+		\end{itemchoice}
+
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B1-C026-DS
+	Xét một chất điểm chuyển động dọc theo trục $Ox$. Toạ độ của chất điểm tại thời điểm $t$ được xác định bởi hàm số $x(t)=t^3-6t^2+9t$ với $t\geq 0$. Khi đó $x'(t)$ là vận tốc của chất điểm tại thời điểm $t$, kí hiệu $v(t)$; $v'(t)$ là gia tốc chuyển động của chất điểm tại thời điểm $t$, kí hiệu $a(t)$.
+	\choiceTF
+	{Phương trình hàm vận tốc là $v(t)=3t^2-6t+9$}
+	{\True Phương trình hàm gia tốc là $a(t)=6t-12$}
+	{\True Vận tốc của chất điểm tăng khi $t\in (0;1) \cup (3;+\infty)$}
+	{\True Vận tốc của chất điểm giảm khi $t\in (1;3)$}
+	\loigiai{
+		\begin{enumerate}
+			\item Ta có $v(t)=x'(t)=3t^2-12t+9$ và $a(t)=v'(t)=6t-12$.
+			\item Xét $v(t)=0 \Leftrightarrow \left[\begin{aligned}& t=1\\& t=3.\end{aligned}\right.$\\
+			Bảng xét dấu
+			\begin{center}
+				\includegraphics{images/T12C1B1-bd830d276c.png}
+			\end{center}
+			Suy ra vận tốc của chất điểm tăng khi $t\in (0;1) \cup (3;+\infty)$, và giảm khi $t\in (1;3)$.
+		\end{enumerate}
+	}
+\end{ex}

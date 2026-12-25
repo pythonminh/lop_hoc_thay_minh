@@ -1,0 +1,252 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 3. Đường tiệm cận của đồ thị hàm số · Đường tiệm cận có chứa tham số
+% Số câu: 13
+% Nguồn: CODE12-2024 (đã chuẩn hóa)
+
+\begin{bt}
+	% ID: T12C1B3-C027-TL
+	% Mức: NB
+	% ID6: [2D1Y4-2]
+	Tìm tham số $m$ để đồ thị hàm số
+	\begin{enumerate}[a)]\item $y=\dfrac{3x-1}{x-m}$ có đường tiệm cận đứng là $x=5$.
+		\item $y=\dfrac{(m+1)x-5m}{2x-m}$ có tiệm cận ngang là đường thẳng $y=1$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Điều kiện để đồ thị hàm số có tiệm cận đứng là $-3m+1\neq 0\Leftrightarrow m\neq \dfrac{1}{3}$.\\
+			Đồ thị hàm số có tiệm cận đứng $x=m$.\\
+			Theo đề bài ta có $m=5$ (thoả mãn).
+			\item Điều kiện để đồ thị hàm số có tiệm cận ngang là $-m(m+1)+10m\neq 0$.\\
+			Tiệm cận ngang là $y=\dfrac{a}{c}=\dfrac{m+1}{2}.$\\
+			Theo đề bài ta có $\dfrac{m+1}{2}=1\Leftrightarrow m+1=2\Leftrightarrow m=1$ (thoả mãn).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B3-C028-TL
+	% Mức: VD
+	% ID6: [2D1K4-2]
+	Tìm $m$ để đồ thị hàm số
+	\begin{enumerate}[a)]\item $y=\dfrac{x-2}{x^2-mx+1}$ có hai đường tiệm cận đứng.
+		\item $y=\dfrac{2x^2-3x+m}{x-m}$ có đường tiệm cận xiên.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Đồ thị hàm số có hai tiệm cận đứng $\Leftrightarrow$ phương trình $g(x)=x^2-mx+1=0$ có hai nghiệm phân biệt khác $2$.
+			\[\Leftrightarrow\left\{\begin{aligned}&a=1\neq 0 \, (\text{LĐ})\\ & \Delta =m^2-4>0\\&g(2)=2^2-2m+1\neq 0\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}&\left[\begin{aligned}&m<-2\\&m>2\end{aligned}\right.\\& m\neq \dfrac{5}{2}\end{aligned}\right..\]
+			Vậy $m\in\left(-\infty; -2\right) \cup \left(2; +\infty\right) \setminus \left\{\dfrac{5}{2}\right\}$.
+			\item 	Đồ thị hàm số có đường tiệm cận xiên khi và chỉ khi phương trình $g(x)=2x^2-3x+m=0$ không có nghiệm $x=m$. Tức là:
+			\[g(m)\neq 0 \Leftrightarrow 2m^2-2m\neq 0 \Leftrightarrow \left\{\begin{aligned}&m\neq 0\\ &n\neq 1\end{aligned}\right..\]
+			Vậy $m\in\mathbb{R}\setminus\left\{0; 1\right\}$ là các giá trị cần tìm.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C1B3-C029-TN
+	Tìm tất cả các giá trị của $m$ để đồ thị hàm số $y=\dfrac{mx+2}{x-5}$ có đường tiệm cận ngang đi qua điểm $A(1; 3)$.
+	\choice
+	{$m=-3$}
+	{$m=1$}
+	{$m=-1$}
+	{\True $m=3$}
+	\loigiai{
+		Tiệm cận ngang $y=m$ đi qua điểm $A(1; 3)$ nên $m=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B3-C030-TN
+	Tìm tham số thực $m$ để đồ thị hàm số $y=\dfrac{mx+3}{x-m}$ có tiệm cận đứng là đường $x=1$, tiệm cận ngang là đường $y=1$.
+	\choice
+	{\True $m=1$}
+	{$m=2$}
+	{$m=-1$}
+	{$m=3$}
+	\loigiai{
+		\begin{itemize}
+			\item Điều kiện để đồ thị hàm số có tiệm cận là $-m^2-3\ne 0 \ \forall m$
+			\item Phương trình đường tiệm cận đứng là $x=m$ nên có $m=1$
+			\item Phương trình đường tiệm cận ngang là $y=m$ nên có $m=1$\\
+			Vậy $m=1$.
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B3-C031-TN
+	Biết rằng hai đường tiệm cận của đồ thị hàm số $y=\dfrac{2x+1}{x-m}$ (với $m$ là tham số) tạo với hai trục tọa độ một hình chữ nhật có diện tích bằng $2$. Giá trị của $m$ là
+	\choice
+	{$m=\pm 2$}
+	{$m=-1$}
+	{$m=2$}
+	{\True $m=\pm 1$}
+	\loigiai{
+		Điều kiện $ m\neq -\dfrac{1}{2} $.\\
+		Ta có $\lim\limits_{x\to+\infty}\dfrac{2x+1}{x-m}=2$ và $\lim\limits_{x\to-\infty}\dfrac{2x+1}{x-m}=2\Rightarrow y=2$ là tiệm cận ngang của đồ thị hàm số.\\
+		\begin{itemize}
+			\item Xét $ m>-\dfrac{1}{2} $, ta có $\lim\limits_{x\to m^{+}}\dfrac{2x+1}{x-m}=+\infty$, $\lim\limits_{x\to m^{-}}\dfrac{2x+1}{x-m}=-\infty\Rightarrow x=m$ là tiệm cận đứng của đồ thị hàm số.
+			\item Xét $ m<-\dfrac{1}{2} $, ta có $\lim\limits_{x\to m^{+}}\dfrac{2x+1}{x-m}=-\infty$, $\lim\limits_{x\to m^{-}}\dfrac{2x+1}{x-m}=+\infty\Rightarrow x=m$ là tiệm cận đứng của đồ thị hàm số.
+		\end{itemize}
+		Diện tích hình chữ nhật là $|2m|=2\Rightarrow m=\pm 1$ (thỏa mãn).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B3-C032-TN
+	Tìm giá trị của $m$ để đồ thị hàm số $y=\dfrac{2x^2-5x+m}{x-m}$ có tiệm cận đứng.
+	\choice
+	{$\left[\begin{aligned}&m=0\\&m=2\end{aligned}\right.$}
+	{$m\ne 0$}
+	{$m\ne 2$}
+	{\True $\left\{\begin{aligned}&m\ne 0\\&m\ne 2\end{aligned}\right.$}
+	\loigiai{
+		Ta có $x-m=0\Leftrightarrow x=m$. \\
+		Để đồ thị hàm số có tiệm cận đứng thì $2(m)^2-5(m)+m\ne 0\Leftrightarrow 2m^2-4m\ne 0\Leftrightarrow \left\{\begin{aligned}&m\ne 0\\&m\ne 2\end{aligned}\right.$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B3-C033-TN
+	% Mức: NB
+	% ID6: [2D1Y4-1]
+	Tìm tất cả các giá trị thực của tham số $m$ để đồ thị hàm số $y=\dfrac{x-4}{x^2-mx+4}$ có hai đường tiệm cận đứng?
+	\choice
+	{$m \in \left (-\infty;-4\right] \cup \left [4;+\infty \right )$}
+	{$m \ne 5$}
+	{\True $m \in \left (-\infty;-4\right) \cup \left (4;+\infty \right ) \setminus \left \{5\right \}$}
+	{$m \in \left (-\infty;-4\right) \cup \left (4;+\infty \right )$}
+	\loigiai{
+		Đồ thị hàm số có hai tiệm cận đứng khi phương trình $x^2-mx+4=0$ có hai nghiệm phân biệt khác $4\Leftrightarrow \left\{\begin{aligned}&m^2-16>0\\&16-4m+4\ne 0\end{aligned}\right.\Leftrightarrow m \in \left (-\infty;-4\right) \cup \left (4;+\infty \right ) \setminus \left \{5\right \}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B3-C034-TN
+	% Mức: TH
+	% ID6: [2D1B4-2]
+	Cho hàm số $ y = \dfrac{2x^2-3x+m}{x-m} $ có đồ thị $ (C) $. Tìm tất cả các giá trị của tham số $ m $ để $ (C) $ không có tiệm cận đứng.
+	\choice
+	{\True $ m = 0 $ hoặc $ m = 1 $}
+	{$ m = 2 $}
+	{$ m = 1 $}
+	{$ m = 0 $}
+	\loigiai{
+		Đồ thị $ (C) $ không có tiệm cận đứng khi $ m $ là nghiệm của $ 2x^2-3x+m $
+		\[\begin{aligned}
+			\Leftrightarrow 2m^2 - 3m + m = 0 \Leftrightarrow \left[\begin{aligned}& m = 0 \\& m = 1.\end{aligned}\right.
+\end{aligned}\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B3-C035-TN
+	Tìm tất cả các giá trị của tham số thực $m$ để đồ thị hàm số $y=\dfrac{x-2}{x^2-mx+1}$ có đúng $3$ đường tiệm cận.
+	\choice
+	{\True $\left[\begin{aligned}
+			&\left\{\begin{aligned}
+				&m>2 \\
+				&m\ne \dfrac{5}{2}
+			\end{aligned}\right. \\
+			&m<-2
+		\end{aligned}\right. $}
+	{$\left[\begin{aligned}
+			&m>2 \\
+			&\left\{\begin{aligned}
+				&m<-2 \\
+				&m\ne -\dfrac{5}{2}
+			\end{aligned}\right.
+		\end{aligned}\right. $}
+	{$\left[\begin{aligned}
+			&m>2 \\
+			&m<-2
+		\end{aligned}\right. $}
+	{$-2<m<2$}
+	\loigiai{
+		ĐKXĐ : $x^2-mx+1\ne 0$ \\
+		Ta có $\lim \limits_{x\to \pm \infty}y=\lim \limits_{x\to \pm \infty}\dfrac{x-2}{x^2-mx+1}=0$ $ \Rightarrow y=0$ là tiệm cận ngang. \\
+		Do đó đồ thị hàm số $y=\dfrac{x-2}{x^2-mx+1}$ có đúng $3$ đường tiệm cận khi và chỉ khi phương trình $x^2-mx+1=0$ có hai nghiệm phân biệt khác $2$. \\
+		$ \Leftrightarrow \left\{\begin{aligned}
+			& \Delta =m^2-4>0 \\
+			&2^2-2m+1\ne 0
+		\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}
+			&\left[\begin{aligned}
+				&m>2 \\
+				&m<-2
+			\end{aligned}\right. \\
+			&m\ne \dfrac{5}{2}
+		\end{aligned}\right. $. }
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B3-C036-TN
+	Cho hàm số $y=\dfrac{ax+1}{bx-2}$, xác định $a$ và $b$ để đồ thị của hàm số trên nhận đường thẳng $x=1$ làm tiệm cận đứng và đường thẳng $y=\dfrac{1}{2}$ làm tiệm cận ngang.
+	\choice
+	{$ \left\{\begin{aligned}&a=-1\\&b=-2\end{aligned}\right. $}
+	{\True $ \left\{\begin{aligned}&a=1\\&b=2\end{aligned}\right. $}
+	{$ \left\{\begin{aligned}&a=2\\&b=2\end{aligned}\right. $}
+	{$ \left\{\begin{aligned}&a=2\\&b=-2\end{aligned}\right. $}
+	\loigiai{Yêu cầu bài toán $\Leftrightarrow\left\{\begin{aligned}&\dfrac{a}{b}=\dfrac{1}{2}\\&\dfrac{2}{b}=1\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&b=2\\&a=1\end{aligned}\right.$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B3-C037-TN
+	% Mức: NB
+	% ID6: [2D1Y4-1]
+	Cho hàm số $y=\dfrac{mx+1}{x+3n+1}$. Đồ thị hàm số nhận trục hoành và trục tung làm tiệm cận ngang và tiệm cận đứng. Tính $m+n$.
+	\choice
+	{\True $m+n=-\dfrac{1}{3}$}
+	{$m+n=\dfrac{1}{3}$}
+	{$m+n=\dfrac{2}{3}$}
+	{$m+n=0$}
+	\loigiai{
+		\begin{itemize}
+			\item Điều kiện để đồ thị hàm số có tiệm cận là $m\left (3n+1\right )\ne 0$
+			\item Phương trình đường tiệm cận đứng là $x=-3n-1$ nên có $n=-\dfrac{1}{3}$
+			\item Phương trình đường tiệm cận ngang là $y=m$ nên có $m=0$\\
+			Vậy $m+n=-\dfrac{1}{3}$.
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B3-C038-TN
+	% Mức: VD
+	% ID6: [2D1K4-2]
+	Đồ thị hàm số $y=\dfrac{(4a-b)x^2+ax+1}{x^2+ax+b-12}$ nhận trục hoành và trục tung làm hai tiệm cận. Tính giá trị của $a+b$.
+	\choice
+	{$a+b=10$}
+	{$a+b=12$}
+	{$a+b=18$}
+	{\True $a+b=15$}
+	\loigiai{
+		Tiệm cận đứng $x=0 \Rightarrow 0^2+a.0+b-12=0\Leftrightarrow b=12.$\\
+		Tiệm cận ngang $y=0 \Rightarrow 4a-b=0\Leftrightarrow 4a-12=0 \Leftrightarrow a=3.$\\
+		\textbf{Kết luận:} $a+b=15.$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B3-C039-DS
+	% Mức: TH
+	% ID6: [2D1B4-2]
+	Cho hàm số $y=\dfrac{mx^2+6x-2}{x+2}$, với $m$ là tham số.
+	\choiceTF
+	{\True Tập xác định của hàm số là $\mathbb{R}\setminus\{-2\}$}
+	{Đồ thị hàm số có tiệm cận ngang khi $m>0$}
+	{Đồ thị hàm số có tiệm cận đứng khi $m\ne 0$}
+	{\True Tập hợp tất cả giá trị của $m$ đề đồ thị có hai đường tiệm cận là $\mathbb{R}\setminus\left\{\dfrac{7}{2}\right\}$}
+	\loigiai
+	{
+		\begin{itemchoice}
+			\item Điều kiện $x+2 \ne 0 \Leftrightarrow x \ne -2$. Vậy Tập xác định là $\mathbb{R}\setminus\{-2\}$
+			\item Đồ thị hàm số có tiệm cận ngang khi hệ số của $x^2$ trên tử số phải bằng 0. Suy ra $m=0$.
+			\item Đồ thị hàm số có tiệm cận đứng khi $x=-2$ không là nghiệm của tam thức $g(x)=mx^2+6x-2$. Suy ra
+			\[g(-2)\ne 0 \Leftrightarrow m \ne \dfrac{7}{2}\]
+			\item Đồ thị hàm số chắc chắn có 1 tiệm cận xiên (hoặc ngang). Suy ra, để đồ thị có hai đường tiệm cận thì nó phải có 1 tiệm cận đứng. Điều này tương đương với $m \ne \dfrac{7}{2}$.
+		\end{itemchoice}
+	}
+\end{ex}

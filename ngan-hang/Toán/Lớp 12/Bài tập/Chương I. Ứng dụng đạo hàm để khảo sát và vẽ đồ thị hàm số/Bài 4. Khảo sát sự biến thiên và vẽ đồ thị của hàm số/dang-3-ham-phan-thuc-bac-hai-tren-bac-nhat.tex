@@ -1,0 +1,275 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số · Khảo sát và vẽ đồ thị hàm phân thức bậc hai trên bậc nhất
+% Số câu: 11
+% Nguồn: CODE12-2024 (đã chuẩn hóa)
+
+\begin{bt}
+	% ID: T12C1B4-C035-TL
+	Khảo sát sự biến thiên và vẽ đồ thị các hàm số sau:
+	\begin{enumerate}[a)]
+		\item $ y = \dfrac{x^2+ 2x - 2}{x - 1}$;
+		\item $y=-x+2-\dfrac{1}{x+1}$;
+		\item $y=\dfrac{-x^2-3x+4}{x+2}$.
+	\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+	\item Ta viết lại hàm số $ y = \dfrac{x^2+ 2x - 2}{x - 1}=x+3+\dfrac{1}{x-1}$.\\
+	Tập xác định: $D = \mathbb{R} \setminus \left\{ 1 \right\}$.\\
+	Sự biến thiên:
+	\begin{itemize}
+		\item Đạo hàm $y'= \dfrac{x^2 - 2x}{(x - 1)^2}$; $y' = 0 \Leftrightarrow x = 0$  hoặc $x = 2$.
+		\item Giới hạn và tiệm cận:\\
+		$\lim _{x \rightarrow-\infty} y=-\infty,\, \lim _{x \rightarrow +\infty} y=+\infty$.\\
+		$\lim _{x \rightarrow 1^{-}} y= -\infty,\, \lim _{x \rightarrow 1^{+}} y=+\infty$. Suy ra $x=1$ là tiệm cận đứng.\\
+		$\lim _{x \rightarrow -\infty} \left(y-(x+3) \right) = 0,\, \lim _{x \rightarrow +\infty} \left(y-(x+3) \right) = 0$. Suy ra $y=x+3$ là tiệm cận xiên.
+		\item Bảng biến thiên:
+		\begin{center}
+			\includegraphics{images/T12C1B4-9e5a6f67d3.png}
+		\end{center}
+	Hàm số đồng biến trên khoảng $(-\infty;0)$ và $(2;+\infty)$; nghịch biến trên khoảng $(0;1)$ và $(1;2)$.\\
+	Hàm số đạt cực tiểu tại $x = 2$  và ${y_{CT}} = 6$ .\\
+	Hàm số đạt cực đại tại $x = 0$ và ${y_{CĐ}} = 2$ .\\
+	\end{itemize}
+	Đồ thị:\\
+	\immini{
+		\begin{itemize}
+			\item Đồ thị hàm số giao với trục $Ox$ tại điểm $(-1+\sqrt{3}; 0)$ và điểm $(-1-\sqrt{3}; 0)$.
+			\item Đồ thị nhận $I(1;4)$ làm tâm đối xứng.
+		\end{itemize}
+	}{
+	\includegraphics{images/T12C1B4-9931398fab.png}}
+
+	\item Tập xác định: $\mathscr{D}=\mathbb{R} \setminus\{-1\}$.\\
+	Sự biến thiên:
+	\begin{itemize}
+		\item Đạo hàm $y'=-1+\dfrac{1}{(x+1)^2}$, $y'=0\Leftrightarrow x=-2$ hoặc $x=0$.
+		\item Giới hạn và tiệm cận:\\
+		\begin{itemize}
+			\item $\lim\limits_{x \rightarrow +\infty} y= -\infty, \lim\limits_{x \rightarrow -\infty} y= +\infty$.
+			\item $\lim\limits_{x \rightarrow (-1)^{-}} y= +\infty, \lim\limits_{x \rightarrow (-1)^{+}} y= -\infty$.
+		\end{itemize}
+		Do đó, đường thẳng $x=-1$ là tiệm cận đứng của đồ thị hàm số.
+		\begin{itemize}
+			\item $\lim\limits_{x \rightarrow+\infty}[y - (-x+2)]=\lim\limits_{x \rightarrow +\infty} \dfrac{-1}{x+1}=0$,
+			\item $ \lim\limits_{x \rightarrow-\infty}[y - (-x+2)]=\lim\limits_{x \rightarrow +\infty} \dfrac{-1}{x+1}=0$.
+		\end{itemize}
+		Do đó, đường thẳng $y= -x+2 $ là tiệm cận xiên của đồ thị hàm số.
+		\item Bảng biến thiên:
+		\begin{center}
+			\includegraphics{images/T12C1B4-d500bce4cc.png}
+		\end{center}
+		Hàm số đồng biến trên các khoảng $(-2;-1)$, $(-1;0)$ và nghịch biến trên các khoảng $(-\infty;-2)$, $(0;+\infty)$.\\
+		Hàm số đạt cực tiểu tại $x=-2$, $y_{_\text{CT}}=5$; đạt cực đại tại $x=0$, $y_{_\text{CĐ}}=1$.\\
+	\end{itemize}
+	Đồ thị:\\
+	\immini{
+		\begin{itemize}
+			\item Đồ thị hàm số qua các điểm $\left(-3;-\dfrac{11}{2} \right)$, $\left(3;-\dfrac{5}{4} \right)$.
+			\item Đồ thị nhận $I(-1;3)$ làm tâm đối xứng.
+		\end{itemize}
+	}{
+		\includegraphics{images/T12C1B4-d46e6a8269.png}}
+
+	\item Ta viết lại hàm số $ y = \dfrac{x^2+ 2x - 2}{x - 1}=x+3+\dfrac{1}{x-1}$.\\
+	Tập xác định: $D=\mathbb{R} \setminus\{-2\}$.\\
+	Sự biến thiên:
+	\begin{itemize}
+		\item Đạo hàm Đạo hàm $y'=\dfrac{-x^2-4x-10}{(x+2)^2}<0$, với mọi $x \ne -2$.
+		\item Giới hạn và tiệm cận:\\
+		\[\lim\limits_{x \to-\infty} y=\lim\limits_{x \to-\infty} \dfrac{-x^2-3 x+4}{x+2}=+\infty; \lim\limits_{x \to+\infty} y=\lim\limits_{x \to+\infty} \dfrac{-x^2-3 x+4}{x+2}=-\infty.\]
+		Ta có
+		\begin{itemize}
+			\item $a=\lim\limits_{x \to+\infty} \dfrac{-x^2-3x+4}{x^2+2x}=-1$.
+			\item $b=\lim\limits_{x \to+\infty}\left[\dfrac{-x^2-3x+4}{x+2}-(-1) x\right]=\lim\limits_{x \to+\infty}\left(\dfrac{-x+4}{x+2}\right)=-1$.
+		\end{itemize}
+		Suy ra đường thẳng $y=-x-1$ là tiệm cận xiên của đồ thị hàm số.\\
+		Ta có $\lim\limits_{x \to-2^{-}} y=\lim\limits_{x \to-2^{-}} \dfrac{-x^2-3x+4}{x+2}=-\infty; \lim\limits_{x \to-2^{+}} y=\lim\limits_{x \to-2^{+}} \dfrac{-x^2-3x+4}{x+2}=+\infty$. Suy ra đường thẳng $x=-2$ là tiệm cận đứng của đồ thị hàm số.
+		\item Bảng biến thiên:
+		\begin{center}
+			\includegraphics{images/T12C1B4-7ae91417ca.png}
+		\end{center}
+		Hàm số nghịch biến trên khoảng $(-\infty;-2)$ và $(-2;+\infty)$.\\
+		Hàm số không có cực trị.
+	\end{itemize}
+	Đồ thị:\\
+	\immini{
+		\begin{itemize}
+			\item Đồ thị hàm số giao với trục $Ox$ tại điểm $(-4; 0)$ và điểm $(1; 0)$.
+			\item Đồ thị nhận $I(-2;1)$ làm tâm đối xứng.
+		\end{itemize}
+	}{
+		\includegraphics{images/T12C1B4-f372c97c58.png}}
+
+\end{enumerate}}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C1B4-C036-TN
+	\immini{Bảng biến thiên sau là của một trong bốn hàm số sau. Hỏi đó là hàm số nào?
+	\choice
+	{$y=\dfrac{x^2-3x+4}{-x-4}$}
+	{\True $y=\dfrac{x^2-4x+4}{-x-4}$}
+	{$y=\dfrac{x^2-5x+4}{x+4}$}
+	{$y=\dfrac{x^2-4x+4}{x+4}$}}{
+	\includegraphics{images/T12C1B4-d14b9105be.png}
+}
+\loigiai{
+		Từ bảng biến thiên, đồ thị có tiệm cận đứng $x=-4$ và $y(2)=0$.\\
+		Hàm số $y=\dfrac{x^2-4x+4}{-x-4}=-\dfrac{(x-2)^2}{x+4}$ có $y(2)=0$, $y(-10)=24$ và $\lim\limits_{x\to+\infty}y=-\infty$, phù hợp với bảng biến thiên.\\
+		Hàm số $y=\dfrac{x^2-4x+4}{x+4}$ có $\lim\limits_{x\to+\infty}y=+\infty$ nên bị loại; hai hàm số còn lại có $y(2)\ne 0$ nên cũng bị loại.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C037-TN
+	\immini{Bảng biến thiên sau là của một trong bốn hàm số sau. Hỏi đó là hàm số nào?
+		\choice
+		{$y=\dfrac{x^2-4x+3}{x-3}$}
+		{$y=\dfrac{-x^2-x+2}{x-3}$}
+		{\True $y=\dfrac{-x^2+x+2}{x-3}$}
+		{$y=\dfrac{x^2-4x+4}{-x+3}$}}{
+		\includegraphics{images/T12C1B4-e9ddeac93d.png}
+	}
+\loigiai{
+		Từ bảng biến thiên, $y(1)=-1$, $y(5)=-9$ và $\lim\limits_{x\to+\infty}y=-\infty$.\\
+		Hàm số $y=\dfrac{-x^2+x+2}{x-3}$ có $y(1)=\dfrac{2}{-2}=-1$, $y(5)=\dfrac{-18}{2}=-9$, phù hợp với bảng biến thiên.\\
+		Ba hàm số còn lại lần lượt có $y(1)$ bằng $0$; $0$; $\dfrac{1}{2}$ nên bị loại.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C038-TN
+	\immini{Bảng biến thiên sau là của một trong bốn hàm số sau. Hỏi đó là hàm số nào?
+		\choice
+		{\True $y=\dfrac{x^2-2x+1}{x+4}$}
+		{$y=\dfrac{x^2-4x+2}{x+4}$}
+		{$y=\dfrac{x^2-x+2}{-x-4}$}
+		{$y=\dfrac{x^2-3x+4}{-x-4}$}}{
+		\includegraphics{images/T12C1B4-be771ce3d4.png}
+	}
+\loigiai{
+		Từ bảng biến thiên, $y(1)=0$ và $y(-9)=-20$.\\
+		Hàm số $y=\dfrac{x^2-2x+1}{x+4}=\dfrac{(x-1)^2}{x+4}$ có $y(1)=0$, $y(-9)=\dfrac{100}{-5}=-20$, phù hợp với bảng biến thiên.\\
+		Ba hàm số còn lại có $y(1)\ne 0$ nên bị loại.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C039-TN
+	\immini{Bảng biến thiên sau là của một trong bốn hàm số sau. Hỏi đó là hàm số nào?
+		\choice
+		{$y=\dfrac{x^2-3}{x-2}$}
+		{\True $y=\dfrac{x^2-4x+2}{x-2}$}
+		{$y=\dfrac{x^2-x}{x-2}$}
+		{$y=\dfrac{x^2-4x+5}{x-2}$}}{
+			\includegraphics{images/T12C1B4-136ff8f1b2.png}
+	}
+\loigiai{
+		Từ bảng biến thiên, $y'>0$ trên mỗi khoảng xác định.\\
+		Ta có $y=\dfrac{x^2-4x+2}{x-2}=x-2-\dfrac{2}{x-2}$ nên $y'=1+\dfrac{2}{(x-2)^2}>0$ với mọi $x\ne 2$, phù hợp với bảng biến thiên.\\
+		Ba hàm số còn lại viết được dưới dạng $y=x+m+\dfrac{k}{x-2}$ với $k>0$ nên có hai điểm cực trị, bị loại.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C040-TN
+	\immini{Đồ thị hình bên là của một trong bốn hàm số sau. Hỏi đó là hàm số nào?
+		\choice
+		{$y=\dfrac{x^2+x-1}{x-1}$}
+		{\True $y=\dfrac{x^{2}-x+1}{x-1}$}
+		{$y=\dfrac{x^2-4x-1}{-x+1}$}
+		{$y=\dfrac{x^2-3x-1}{-x+1}$}}{
+		\includegraphics{images/T12C1B4-8e44da6819.png}
+	}
+\loigiai{
+		Từ đồ thị, tiệm cận đứng là $x=1$, tiệm cận xiên là $y=x$ và đồ thị đi qua điểm $(0;-1)$.\\
+		Ta có $y=\dfrac{x^2-x+1}{x-1}=x+\dfrac{1}{x-1}$ nên đồ thị có tiệm cận xiên $y=x$ và $y(0)=-1$, phù hợp với hình vẽ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C041-TN
+	\immini{Đồ thị hình bên là của một trong bốn hàm số sau. Hỏi đó là hàm số nào?
+		\choice
+		{$y=\dfrac{x^2-x}{x+1}$}
+		{$y=\dfrac{x^2-3x}{x+1}$}
+		{$y=\dfrac{x^2+1x+2}{x+1}$}
+		{\True $y=\dfrac{-x^{2}}{x+1}$}}{
+		\includegraphics{images/T12C1B4-5b9bf83d6d.png}
+	}
+\loigiai{
+		Từ đồ thị, tiệm cận xiên có hệ số góc âm nên hệ số của $x^2$ ở tử trái dấu với hệ số của $x$ ở mẫu.\\
+		Trong bốn hàm số chỉ có $y=\dfrac{-x^2}{x+1}$ thỏa mãn. Hàm số này có $y(0)=0$, $y(-2)=4$, phù hợp với hình vẽ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C042-TN
+	\immini{Đồ thị hình bên là của một trong bốn hàm số sau. Hỏi đó là hàm số nào?
+		\choice
+		{$y=\dfrac{x^2-x+4}{x+1}$}
+		{$y=\dfrac{x^2-2x+3}{x+1}$}
+		{\True $y=\dfrac{-x^2-x+2}{x+1}$}
+		{$y=\dfrac{x^2+x-1}{x+1}$}}{
+		\includegraphics{images/T12C1B4-76ca33fbae.png}
+	}
+\loigiai{
+		Từ đồ thị, tiệm cận xiên $y=-x$ có hệ số góc âm nên hệ số của $x^2$ ở tử trái dấu với hệ số của $x$ ở mẫu.\\
+		Ta có $y=\dfrac{-x^2-x+2}{x+1}=-x+\dfrac{2}{x+1}$, $y(0)=2$, $y(1)=0$, $y(3)=-\dfrac{5}{2}$, phù hợp với hình vẽ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C043-TN
+	\immini{Đồ thị hình bên là của một trong bốn hàm số sau. Hỏi đó là hàm số nào?
+		\choice
+		{$y=\dfrac{x^2+3}{x-1}$}
+		{\True 	$y=\dfrac{x^{2}+x-3}{x-1}$}
+		{$y=\dfrac{x^2-2x+3}{-x+1}$}
+		{$y=\dfrac{x^2+3}{-x+1}$}}{
+		\includegraphics{images/T12C1B4-8caaf6444a.png}
+	}
+\loigiai{
+		Từ đồ thị, tiệm cận đứng là $x=1$ và tiệm cận xiên là $y=x+2$.\\
+		Ta có $y=\dfrac{x^2+x-3}{x-1}=x+2-\dfrac{1}{x-1}$ nên đồ thị có tiệm cận xiên $y=x+2$, phù hợp với hình vẽ.\\
+		Hàm số $y=\dfrac{x^2+3}{x-1}$ có tiệm cận xiên $y=x+1$; hai hàm số còn lại có tiệm cận xiên với hệ số góc âm nên bị loại.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C044-DS
+	\immini{Cho hàm số $y=\dfrac{ax^2+bx+c}{mx+n}$ có đồ thị như hình bên.
+	\choiceTF
+	{Tập xác định của hàm số là $\mathbb{R}\setminus\{1\}$}
+	{\True Hàm số nghịch biến trên khoảng $(-\infty;2)$ và $(2;+\infty)$}
+	{\True Điểm $I(2;1)$ là tâm đối xứng của đồ thị}
+	{\True Hệ số $a$ và $m$ trái dấu}}{
+\includegraphics{images/T12C1B4-072a679412.png}}
+\loigiai{
+\begin{itemchoice}
+	\item
+	\item
+	\item
+	\item
+\end{itemchoice}}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B4-C045-DS
+	\immini{Cho hàm số $y=\dfrac{ax^2+bx+c}{x+n}$ có đồ thị như hình bên.
+		\choiceTF
+		{\True Tập xác định của hàm số là $\mathbb{R}\setminus\{1\}$}
+		{Điểm $I(1;2)$ là tâm đối xứng của đồ thị}
+		{$a+2b=4$}
+		{\True Đồ thị qua điểm $(2;10)$ khi $c=4$}}{
+		\includegraphics{images/T12C1B4-defe154bd6.png}}
+\loigiai{
+	\begin{itemchoice}
+		\item
+		\item
+		\item
+		\item
+\end{itemchoice}}
+\end{ex}

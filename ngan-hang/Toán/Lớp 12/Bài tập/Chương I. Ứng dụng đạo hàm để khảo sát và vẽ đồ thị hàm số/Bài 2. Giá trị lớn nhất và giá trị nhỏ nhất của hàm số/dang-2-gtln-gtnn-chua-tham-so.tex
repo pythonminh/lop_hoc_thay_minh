@@ -1,0 +1,217 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số · Giá trị lớn nhất, nhỏ nhất có chứa tham số m
+% Số câu: 11
+% Nguồn: CODE12-2024 (đã chuẩn hóa)
+
+\begin{bt}
+	% ID: T12C1B2-C029-TL
+	Tìm tất cả giá trị của tham số $m$ để
+	\begin{enumerate}[a)]\item giá trị lớn nhất của hàm số $f(x)= - x^3 -3x^2 +m$ trên $[-1;1]$ bằng $0$.
+		\item giá trị nhỏ nhất của hàm số $ f(x)=\dfrac{x+5m}{x-3} $ trên $[1;2]$ bằng $4$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Hàm số liên tục và xác định trên đoạn $[-1;1]$.\\
+			Ta có $f'(x)= -3x^2 -6x$.\\
+			Cho $f'(x)=0 \Leftrightarrow \left[\begin{aligned}& x=0 \in [-1;1]\\& x= -2 \notin [-1;1].\end{aligned}\right.$\\
+			Xét $f(-1)= -2 + m $; $f(1)= -4 + m$.\\
+			Suy ra $\max_{[-1;1]} f(x) = -2 + m$.\\
+			Theo đề bài, $-2+ m=0 \Leftrightarrow m=2.$
+			\item Ta có $ y'=\dfrac{-3-5m}{(x-3)^2} $.
+			\begin{itemize}
+				\item Trường hợp $ -3-5m>0\Leftrightarrow m<-\dfrac{3}{5}$\\
+				$\Rightarrow y'>0 $ thì $ \min_{[1;2]}y=y(1)\Leftrightarrow -\dfrac{1}{2}(1+5m)=4\Leftrightarrow m=-\dfrac{9}{5}$ (nhận vì $ -\dfrac{9}{5}<-\dfrac{3}{5} $).
+				\item Trường hợp $ -3-5m<0\Leftrightarrow m>-\dfrac{3}{5}$\\
+				$ \Rightarrow y'<0 $ thì $ \min_{[1;4]}y=y(2)\Leftrightarrow -(2+5m)=4\Leftrightarrow m=-\dfrac{6}{5} $ (loại vì $ -\dfrac{6}{5}<-\dfrac{3}{5} $).
+			\end{itemize}
+			Vậy  $m=-\dfrac{9}{5}$.
+		\end{enumerate}
+		}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C1B2-C030-TN
+	Cho hàm số $f(x) = 2x^3 -3x^2 + m$ thoả mãn $\min_{[0;5]} f(x) = 5$. Khi đó giá trị của $m$ bằng
+	\choice
+	{$10 $}
+	{$ 5$}
+	{\True $ 6$}
+	{$ 7$}
+	\loigiai{
+		Ta có $f'(x)= 6x^2 -6x$.\\
+		Cho $f'(x)=0 \Leftrightarrow \left[\begin{aligned}&x=0 \in [0;5] \\& x=1 \in [0;5].\end{aligned}\right.$\\
+		Xét $f(0)= m$; $f(1)= -1+ m$; $f(5)= 175 +m$.\\
+		Suy ra $\min_{[0;5]} f(x)= -1+m$.\\
+		Theo giả thiết $-1+ m= 5 \Leftrightarrow m=6$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C031-TN
+	Tìm $m$ để giá trị nhỏ nhất của hàm số $f(x) = 3x^3 - 4x^2 + 2(m - 10)$ trên đoạn $[1; 3]$ bằng $-5$.
+	\choice
+	{$m = \dfrac{15}{2}$}
+	{$m = - 15$}
+	{\True $m = 8$}
+	{$m = -8$}
+	\loigiai{
+		$\bullet$ $f'(x) = 9x^2-8x$. Ta có $f'(x) = 0 \Leftrightarrow \left[\begin{aligned}&x = 0\\&x = \dfrac{8}{9}.\end{aligned}\right.$\\
+		$\bullet$ Ta có bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B2-c7836c0ef8.png}
+		\end{center}
+		$\bullet$ Giá trị nhỏ nhất của $f(x)$ trên đoạn $[1;3]$ bằng $-5 \Leftrightarrow 2m - 21 = -5 \Leftrightarrow m= 8$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C032-TN
+	Tìm $m$ để giá trị nhỏ nhất của hàm số $f(x)=\dfrac{x-m^2+m}{x+1}$ trên đoạn $[0;1]$ bằng $-2$.
+	\choice
+	{$\left[\begin{aligned}&m=1\\&m=-2\end{aligned}\right.$}
+	{$\left[\begin{aligned}&m=1\\&m=2\end{aligned}\right.$}
+	{$m=\dfrac{1\pm\sqrt{21}}{2}$}
+	{\True $\left[\begin{aligned}&m=-1\\&m=2\end{aligned}\right.$}
+	\loigiai{
+		$\mathscr{D}=\mathbb{R}\setminus\{-1\}$.\\
+		Ta có $f'(x)=\dfrac{m^2-m+1}{(x+1)^2}>0$, $\forall x\in\mathscr{D}$.\\
+		Khi đó $\min\limits_{x\in[0;1]}f(x)=f(0)\Leftrightarrow -2=-m^2+m\Leftrightarrow \left[\begin{aligned}&m=-1\\&m=2\end{aligned}\right.$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C033-TN
+	Hàm số $y=\dfrac{x-m}{x+2}$ thỏa mãn $\min \limits_{x\in[0;3]}y+\max \limits_{x\in[0;3]}y=\dfrac{7}{6}$. Hỏi giá trị $m$ thuộc khoảng nào trong các khoảng dưới đây?
+	\choice
+	{$(2;+\infty)$}
+	{$(0;2)$}
+	{$(-\infty;-1)$}
+	{\True $(-1;0)$}
+	\loigiai{
+		Do hàm số $y=\dfrac{x-m}{x+2}$ luôn đơn điệu trên đoạn $[0;3]$.\\
+		Do đó $\min \limits_{x\in[0;3]}y+\max \limits_{x\in[0;3]}y=y(0)+y(3)=\dfrac{-m}{2}+\dfrac{3-m}{5}=\dfrac{7}{6}\Leftrightarrow\dfrac{-7m}{10}=\dfrac{17}{30}\Leftrightarrow m=\dfrac{-17}{21}$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C034-TN
+	Cho hàm số $y=\dfrac{x+m}{x+1}$ ($m$ là tham số thực) thỏa mãn $\min\limits_{[1;2]} y+\max\limits_{[1;2]} y=\dfrac{16}{3}$. Mệnh đề nào dưới đây đúng?
+	\choice
+	{\True $m>4$}
+	{$m\le 0$}
+	{$0<m\le 2$}
+	{$2<m\le 4$}
+	\loigiai{
+		Tập xác định $\mathscr{D}=\mathbb{R}$.\\
+		Ta có $y'=\dfrac{1-m}{(x+1)^2}$.
+		\begin{itemize}
+			\item Với $m=1$ thì $y=1$ nên $\min\limits_{[1;2]} y+\max\limits_{[1;2]} y=2$ (không thỏa mãn).
+			\item Với $m\neq 1$ thì hàm số đơn điệu trên $[1;2]$ nên
+			\[\begin{aligned}
+				&& \min\limits_{[1;2]} y+\max\limits_{[1;2]} y=\dfrac{16}{3}\\
+				&\Leftrightarrow  y(1)+y(2)=\dfrac{16}{3}\\
+				&\Leftrightarrow  \dfrac{m+1}{2}+\dfrac{m+2}{3}=\dfrac{16}{3}\\
+				&\Leftrightarrow  m=5>4.
+\end{aligned}\]
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C035-TN
+	Cho hàm số $ f(x)=\dfrac{x+m}{x-1} $ ($ m $ là tham số thực) thỏa mãn $ \min\limits_{[2 ; 4]} f(x)=3 $. Mệnh đề nào dưới đây đúng ?
+	\choice
+	{$1\leq m<3$}
+	{$m < -1$}
+	{$3<m\leq 4$}
+	{\True$m>4$}
+	\loigiai{
+		Tập xác định $ \mathscr{D} = \mathbb{R} \setminus\{1\}$.\\
+		Ta có $ f'(x)=\dfrac{-1-m}{(x-1)^{2}} $.\\
+		\underline{\textbf{TH1}}: $ -1-m<0 \Leftrightarrow m >-1 $.\\
+		Ta có $ \min\limits_{[2 ; 4]}y=y(4)=\dfrac{4+m}{4-1}=3\Leftrightarrow m=5$ (thỏa mãn).\\
+		\underline{\textbf{TH2}}: $  -1-m>0 \Leftrightarrow m <-1 $.\\
+		Ta có $ \min\limits_{[2 ; 4]}y=y(2)=\dfrac{2+m}{2-1}=3\Leftrightarrow m=1$ (loại).\\
+		Vậy $ m=5>4 $.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C036-TN
+	Gọi $S$ là tổng giá trị của $m$ để hàm số $f(x) = \dfrac{x - m^2 - m}{x+1}$ có giá trị nhỏ nhất trên $[0;1]$ bằng $-2$. Mệnh đề nào sau đây đúng?
+	\choice
+	{\True $S=-1 $}
+	{$S=1 $}
+	{$S=-2 $}
+	{$ S=-3$}
+	\loigiai{
+		Ta có $f'(x)= \dfrac{m^2 + m -1 }{(x+1)^2}$.
+		\begin{itemize}
+			\item Trường hợp $1$: $y'<0 \Leftrightarrow m^2 + m -1 <0$.\\
+			Khi đó hàm số nghịch biến trên $[0;1]$.\\
+			Suy ra $\min_{[0;1]} f(x) = f(1)= \dfrac{-m^2 -m +1}{2}$.\\
+			Theo giả thiết $\dfrac{-m^2 -m +1}{2} = -2 \Leftrightarrow m^2 + m =5$ (không thoả điều kiện $m^2 +m <1$).
+			\item Trường hợp $2$: $y'>0 \Leftrightarrow m^2 + m -1>0$.\\
+			Khi đó $\min_{[0;1]} f(x) = f(0)=-m^2 -m$.\\
+			Theo giả thiết $-m^2 -m =-2  \Leftrightarrow \left[\begin{aligned}&m= 1 \text{ (nhận) }\\& m=-2 \text{ (nhận).}\end{aligned}\right.$
+		\end{itemize}
+		Vậy tổng các giá trị của $m$ là $-2+1 =-1.$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C037-TN
+	Cho hàm số $f(x)=x^3+m x^2-m^2x+2$ với tham số $m>0$. Biết $\min\limits_{[-m ; m]}f(x)=\dfrac{14}{ 27}$. Mệnh đề nào dưới đây đúng
+	\choice
+	{$m\in (-\infty;-3)$}
+	{$m\in (3;+\infty)$}
+	{\True $m\in (1;3)$}
+	{$m\in (-3;-1)$}
+	\loigiai{
+		Ta có $f'(x)=3x^2+2mx-m^2=(x+m)(3x-m)$.\\
+		$f'(x)=0\Leftrightarrow \left[\begin{aligned}& x=-m \\ & x=\dfrac{m}{3}\end{aligned}\right.$. Suy ra $\left\{\begin{aligned}& f(-m)=m^3 +2\\ & f(m)=m^3+2\\ &f\left(\dfrac{m}{3}\right)=-\dfrac{5m^3}{27}+2.\end{aligned}\right.$\\
+		Vì $m>0$ nên $f(m)=f(-m)>f\left(\dfrac{m}{3}\right)$, suy ra $\min\limits_{  [-m;m]} f(x)=f\left(\dfrac{m}{3}\right)=\dfrac{14}{27}$.\\
+		Do đó $m=2$, vậy $m\in(1;3)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C038-TN
+	% Mức: VD
+	% ID6: [2D1K3-1]
+	Có tất cả bao nhiêu giá trị nguyên của tham số $m$ để giá trị nhỏ nhất của hàm số $y=x^3+\left(m^2-m+1\right)x+m^3-4m^2+m+2025$ trên đoạn $[0;2]$ bằng $2019$?
+	\choice
+	{$0$}
+	{$1$}
+	{$2$}
+	{\True $3$}
+	\loigiai{
+		Ta có $y'=f'(x)=3x^2+\left(m^2-m+1\right)$ trên đoạn $[0;2]$.\\
+		Ta có $y'=3x^2+\left(m-\dfrac{1}{2}\right)^2+\dfrac{3}{4}>0,\forall x\in\mathbb{R}$.\\
+		Do đó hàm số đồng biến trên $\mathbb{R}\Rightarrow$ ta có $\min\limits_{[0;2]}y=f(0)=m^3-4m^2+m+2025$.\\
+		Ta có $f(0)=2019\Leftrightarrow m^3-4m^2+m+2025=2019\Leftrightarrow m^3-4m^2+m+6=0\Leftrightarrow\left[\begin{aligned}&m=-1\\&m=2\\&m=3.\end{aligned}\right.$\\
+		Vậy tập các giá trị $m$ thỏa mãn là $\{-1;2;3\}$. Hay có tất cả $3$ giá trị $m$ thỏa mãn.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C039-TN
+	Gọi $S$ là tập tất cả các giá trị của $m$ sao cho giá trị nhỏ nhất của hàm số $y=\left(x^3-3x+m \right)^2 $ trên
+	đoạn $[-1;1]$ bằng $4$. Tính tổng các phần tử của $S$.
+	\choice
+	{\True  $ 0 $}
+	{$ 6 $}
+	{$ -5 $}
+	{$ 3 $}
+	\loigiai{
+		\immini{Ta có  $\min\limits_{[-1;1]}\left(x^3-3x+m \right)^2=4  \Leftrightarrow \min\limits_{[-1;1]}\left|x^3-3x+m \right|=2$.\\Xét hàm số $y=f(x)=x^3-3x+m$ trên $[-1;1]$.\\
+			Ta có $y'=3x^2-3=3(x^2-1)$, $y'=0\Leftrightarrow x=\pm1$.\\
+			Bảng biến thiên hàm số như hình bên.
+		}{\includegraphics{images/T12C1B2-8020f36b93.png}}
+		Từ bảng biến thiên của hàm số $y=f(x)$, ta có $\min\limits_{[-1;1]}\left|x^3-3x+m \right|=2$ khi và chỉ khi
+		\begin{enumerate}[TH1.]
+			\item $\left\{\begin{aligned}&m+2<0\\&m+2=-2\end{aligned}\right.\Leftrightarrow m=-4$.
+			\item $\left\{\begin{aligned}&m-2>0\\&m-2=2\end{aligned}\right.\Leftrightarrow m=4$.
+		\end{enumerate}
+		Vậy $S=\{-4;4\}\Rightarrow $ Tổng các phần tử của $S$ bằng $0$.
+	}
+\end{ex}

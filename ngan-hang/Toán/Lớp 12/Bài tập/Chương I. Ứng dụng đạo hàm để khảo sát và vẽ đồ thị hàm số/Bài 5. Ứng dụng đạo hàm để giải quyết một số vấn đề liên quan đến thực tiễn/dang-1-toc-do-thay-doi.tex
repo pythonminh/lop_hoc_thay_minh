@@ -1,0 +1,88 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn · Tốc độ thay đổi của một đại lượng
+% Số câu: 4
+% Nguồn: CODE12-2024 (đã chuẩn hóa)
+
+\begin{bt}
+	% ID: T12C1B5-C001-TL
+	Khi bỏ qua sức cản của không khí, độ cao (mét) của một vật được phóng thẳng đứng lên trên từ điểm cách mặt đất $2$ m với vận tốc ban đầu $24{,}5$ m/s là $h(t)=2+24{,}5t-4{,}9t^2$ (theo Vật lí đại cương, NXB Giáo dục Việt Nam, $2016$).
+	\begin{enumerate}
+		\item Tìm vận tốc của vật sau $2$ giây.
+		\item Khi nào vật đạt độ cao lớn nhất và độ cao lớn nhất đó là bao nhiêu?
+		\item Khi nào thì vật chạm đất và vận tốc của vật lúc chạm đất là bao nhiêu?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Theo ý nghĩa cơ học của đạo hàm, vận tốc của vật là $v=h'(t)=24{,}5-9{,}8t$ m/s.\\
+			Do đó, vận tốc của vật sau $2$ giây là $v(2)=24{,}5-9{,}8\cdot 2=4{,}9$ m/s.
+			\item Vì $h(t)$ là hàm số bậc hai có hệ số $a=-4{,}9< 0$ nên $h(t)$ đạt giá trị lớn nhất tại $t=-\dfrac{b}{2a}=\dfrac{24{,}5}{2\cdot 4{,}9}=2{,}5$ (giây). Khi đó, độ cao lớn nhất của vật là $h(2{,}5)=32{,}625$ m.
+			\item Vật chạm đất khi độ cao bằng 0, tức là $h=2+24{,}5t-4{,}9t^2=0$, hay $t \approx 5{,}08$ (giây).\\
+			Vận tốc của vật lúc chạm đất là $v(5{,}08)=24{,}5-9{,}8\cdot 5{,}08=-25{,}284$ m/s.\\
+			Vận tốc âm chứng tỏ chiều chuyển động của vật là ngược chiều dương (hướng lên trên) của trục đã chọn (khi lập phương trình chuyển động của vật).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-C002-TL
+	Xét phản ứng hóa học tạo ra chất $C$ từ hai chất $A$ và $B$: $A+B\longrightarrow C$. Giả sử nồng độ của hai chất $A$ và $B$ bằng nhau $[A]=[B]=a$ (mol/l). Khi đó, nồng độ của chất $C$ theo thời gian $t$ ($t>0$) được cho bởi công thức: $[C]=\dfrac{a^2Kt}{aKt+1}$ (mol/l), trong đó $K$ là hằng số dương.
+	\begin{enumerate}
+		\item Tìm tốc độ phản ứng ở thời điểm $t>0$.
+		\item Chứng minh nếu $x=[C]$ thì $x'(t)=K(a-x)^2$.
+		\item Nêu hiện tượng xảy ra với nồng độ các chất khi $t\longrightarrow +\infty$.
+		\item Nêu hiện tượng xảy ra với tốc độ phản ứng khi $t\longrightarrow +\infty$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Tìm tốc độ phản ứng ở thời điểm $t>0$.\\
+			Tốc độ của phản ứng là đạo hàm của $[C]=\dfrac{a^2Kt}{aKt+1}$ theo biến $t$. Do đó
+			\[[C]^\prime =\left(\dfrac{a^2Kt}{aKt+1}\right)^\prime=\dfrac{a^2K\left(aKt+1\right)-a^2Kt\cdot aK}{\left(aKt+1\right)^2}=\dfrac{a^2K}{\left(aKt+1\right)^2}.\]
+			\item Chứng minh nếu $x=[C]$ thì $x'(t)=K(a-x)^2$.\\
+			Theo câu trên, nếu nếu $x=[C]$ thì $x^\prime(t)=\dfrac{a^2K}{\left(aKt+1\right)^2}$.\\
+			Ta lại có
+			\[K(a-x)^2=K \left(a-\dfrac{a^2Kt}{aKt+1}\right)^2=\dfrac{a^2K}{\left(aKt+1\right)^2}.\]
+			Vậy $x'(t)=K(a-x)^2$.
+			\item Nêu hiện tượng xảy ra với nồng độ các chất khi $t\longrightarrow +\infty$.\\
+			Ta có $\lim\limits_{t\to +\infty}[C]=\lim\limits_{t\to +\infty}\dfrac{a^2Kt}{aKt+1}=a\  (mol/l)$.\\
+			Vậy nồng độ của chất $C$ dần đến $a\  (mol/l)$.
+			\item Nêu hiện tượng xảy ra với tốc độ phản ứng khi $t\longrightarrow +\infty$.\\
+			Ta có $\lim\limits_{t\to +\infty}x^\prime(t)=\lim\limits_{t\to +\infty}\dfrac{a^2K}{\left(aKt+1\right)^2}=0$.\\
+			Vậy tốc độ  của phản ứng  dần đến $0$.\\
+	\end{enumerate}}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-C003-TL
+	Giả sử số lượng của một quần thể nấm men tại môi trường nuôi cấy trong phòng thí nghiệm được mô hình hoá bằng hàm số $P(t)=\dfrac{a}{b+\mathrm{e}^{-0{,}75t}}$, trong đó thời gian $t$ được tính bằng giờ. Tại thời điểm ban đầu $t=0$, quần thể có 20 tế bào và tăng với tốc độ $12$ tế bào/giờ. Tìm các giá trị của $a$ và $b$. Theo mô hình này, điều gì xảy ra với quần thể nấm men về lâu dài?
+	\loigiai{
+		Ta có $P'(t)=\dfrac{0{,}75a \mathrm{e}^{-0{,}75t}}{\left(b+\mathrm{e}^{-0{,}75t}\right)^2}, t \geq 0$.\\
+		Theo đề bài, ta có $P(0)=20$ và $P'(0)=12$. Do đó, ta có hệ phương trình:
+		\[\left\{\begin{aligned}&\dfrac{a}{b+1}=20 \\& \dfrac{0{,}75a}{(b+1)^2}=12\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}&a=20(b+1)\\&\dfrac{15}{b+1}=12\end{aligned}\right.\]
+		Giải hệ phương trình này, ta được $a=25$ và $b=\dfrac{1}{4}$.\\
+		Khi đó, $P'(t)=\dfrac{18{,}75\mathrm{e}^{-0{,}75t}}{\left(\dfrac{1}{4}+\mathrm{e}^{-0{,}75 t}\right)^2} > 0, \forall t \geq 0$, tức là số lượng quần thể nấm men luôn tăng.\\
+		Tuy nhiên, do $\lim\limits_{t \rightarrow+\infty} P(t)=\lim\limits_{t \rightarrow+\infty} \dfrac{25}{\dfrac{1}{4}+\mathrm{e}^{-0{,}75t}}=100$ nên số lượng quần thể nấm men tăng nhưng không vượt quá $100$ tế bào.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-C004-TL
+	Giả sử chi phí $C(x)$ (nghìn đồng) để sản xuất $x$ đơn vị của một loại hàng hoá nào đó được cho bởi hàm số $C(x)=30\,000+300x-2{,}5x^2+0{,}125x^3$.
+	\begin{enumerate}
+		\item Tìm hàm chi phí biên.
+		\item Tìm $C'(200)$ và giải thích ý nghĩa.
+		\item So sánh $C'(200)$ với chi phí sản xuất đơn vị hàng hoá thứ 201.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Hàm chi phí biên là $C'(x)=300-5x+0{,}375x^2$.
+			\item Ta có $C'(200)=300-5\cdot 200+0{,}375\cdot 200^2=14300$.\\
+			Chi phí biên tại $x=200$ là $14\,300$ nghìn đồng, nghĩa là chi phí để sản xuất thêm một đơn vị hàng hoá tiếp theo (đơn vị hàng hoá thứ 201) là khoảng $14\,300$ nghìn đồng.
+			\item Chi phí sản xuất đơn vị hàng hoá thứ $201$ là
+			\[C(201)-C(200)=1\,004\,372{,}625- 990\,000=14\,372{,}625 \text { (nghìn đồng).}\]
+			Giá trị này xấp xỉ với chi phí biên $C'(200)$ đã tính ở câu b.
+		\end{enumerate}
+
+	}
+\end{bt}

@@ -1,0 +1,249 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương II. Vectơ và hệ trục tọa độ trong không gian
+% Bài: Bài 7. Hệ trục tọa độ trong không gian · Tọa độ hóa một số hình không gian
+% Số câu: 12
+% Nguồn: CODE12-2024 (đã chuẩn hóa)
+
+\begin{bt}
+	% ID: T12C2B7-C029-TL
+	\immini{Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có cạnh $AB=AA'=2$, $AD=4$. Gọi $E$ là tâm của hình chữ nhật $ABCD$, $F$ là trung điểm $AC'$. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với $A$), hãy xác định tọa độ các đỉnh của hình hộp chữ nhật và tọa độ hai điểm $E$, $F$.
+	}{
+		\includegraphics{images/T12C2B7-7dbebce7ee.png}}
+	\loigiai{
+		Từ hình vẽ, tia $Ox$ chứa $B$, tia $Oy$ chứa $D$, tia $Oz$ chứa $A'$. Vì $AB=AA'=2$, $AD=4$ nên
+		\begin{itemize}
+		\item $A(0;0;0)$, $B(2;0;0)$, $C(2;4;0)$, $D(0;4;0)$;
+		\item $A'(0;0;2)$, $B'(2;0;2)$, $C'(2;4;2)$, $D'(0;4;2)$.
+		\end{itemize}
+		Điểm $E$ là trung điểm của $AC$ nên $E(1;2;0)$. Điểm $F$ là trung điểm của $AC'$ nên $F(1;2;1)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B7-C030-TL
+	% Mức: VD
+	% ID6: [2H2V2-2]
+	\immini{
+		Một máy bay $M$ đang cất cánh từ phi trường. Với hệ toạ độ $Oxyz$ được thiết lập như Hình bên, cho biết $M$ là vị trí của máy bay với $OM=14$, $\widehat{NOB}=32^\circ$, $\widehat{MOC}=65^\circ$. Tính toạ độ điểm $M$.
+	}{
+		\includegraphics{images/T12C2B7-660820beb0.png}
+	}
+	\loigiai{
+		\immini{
+			Ta có:\\
+			$OC=OM\cos 65^\circ\approx 5{,}9$.\\
+			$ON=CN=OM\sin 65^\circ\approx 12{,}7$.\\
+			$OB=ON\cos 32^\circ\approx 10{,}8$.\\
+			$OA=BN=ON\sin 32^\circ\approx 6{,}7$.\\
+			Vì $OANB$ là hình chữ nhật nên $\vec{ON}=\vec{OA}+\vec{OB}$.\\
+			Vì $OCMN$ là hình chữ nhật nên \[\vec{OM}=\vec{OC}+\vec{ON}=\vec{OA}+\vec{OB}+\vec{OC}=6{,}7\vec{i}+10{,}8\vec{j}+5{,}9\vec{k}.\]
+			Do đó $M(6{,}7; 10{,}8; 5{,}9)$.
+		}{
+			\includegraphics{images/T12C2B7-94b384e192.png}
+		}
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C2B7-C031-TN
+	\immini{Hình bên mô tả một sân cầu lông với kích thước theo tiêu chuẩn quốc tế. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (đơn vị trên mỗi trục là mét), giả sử $AB$ là một trụ cầu lông để căng lưới, hãy xác định tọa độ của $B$.
+		\choice
+		{$\big(6{,}1\,;\,6{,}7\,;\,1{,}55\big)$}
+		{\True $\big(6{,}7\,;\,6{,}1\,;\,1{,}55\big)$}
+		{$\big(6{,}1\,;\,0\,;\,1{,}55\big)$}
+		{$\big(0\,;\,6{,}7\,;\,1{,}55\big)$}
+	}{
+		\includegraphics{images/T12C2B7-e1e0c3fa22.png}}
+	\loigiai{
+		\begin{itemize}
+			\item Gọi toạ độ điểm $A$ là $\left(x_A;y_A;z_A\right)$. Vì chiều rộng của sân là $6{,}1 \mathrm{~m}$ nên $y_A=6{,}1$. Do một nửa chiều dài của sân là $6{,}7 \mathrm{~m}$ nên $x_A=6{,}7$. Điểm $A$ thuộc mặt phẳng $(Oxy)$ nên $z_A=0$. Vì vậy, điểm $A$ có tọa độ là $(6{,}7;6{,}1;0)$.
+			\item Độ dài đoạn thẳng $AB$ là $1{,}55 \mathrm{~m}$ nên điểm $B$ có toạ độ là $(6{,}7;6{,}1;1{,}55)$.
+		\end{itemize}
+		Vậy ta có: $\overrightarrow{AB}=(6{,}7-6{,}7;6{,}1-6{,}1;1{,}55-0)$, tức là $\overrightarrow{AB}=(0;0;1{,}55)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C032-TN
+	\immini{Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng 2. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với điểm $A$), tọa độ điểm $B'$ là
+		\choice
+		{$B'(0;2;0)$}
+		{$B'(2;2;2)$}
+		{$B'(2;2;0)$}
+		{\True $B'(2;0;2)$}
+	}{
+		\includegraphics{images/T12C2B7-0dafb78c63.png}
+	}
+	\loigiai{
+		Từ hình vẽ, $\vec{AB}=2\vec{i}$ và $\vec{AA'}=2\vec{k}$ nên $\vec{AB'}=\vec{AB}+\vec{AA'}=2\vec{i}+2\vec{k}$.\\
+		Vậy $B'(2;0;2)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C033-TN
+	\immini{Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng 2. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với điểm $A$), tọa độ điểm $C'$ là
+		\choice
+		{$C'(2;2;0)$}
+		{\True $C'(2;2;2)$}
+		{$C'(0;2;2)$}
+		{$C'(2;0;2)$}
+	}{
+		\includegraphics{images/T12C2B7-67b1c196f5.png}
+	}
+	\loigiai{
+		Từ hình vẽ, $\vec{AB}=2\vec{i}$, $\vec{AD}=2\vec{j}$, $\vec{AA'}=2\vec{k}$ nên $\vec{AC'}=\vec{AB}+\vec{AD}+\vec{AA'}=2\vec{i}+2\vec{j}+2\vec{k}$.\\
+		Vậy $C'(2;2;2)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C034-TN
+	\immini{Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $a\sqrt{2}$, cạnh bên bằng $a\sqrt{5}$. Gọi $O$ là tâm của hình vuông $ABCD$. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với tâm hình vuông $ABCD$), tọa độ $\vec{SC}$ là
+		\choice
+		{$\vec{SC}=(2a;0;-2a)$}
+		{$\vec{SC}=(2a;-a;-2a)$}
+		{\True $\vec{SC}=(a;0;-2a)$}
+		{$\vec{SC}=(a;0;2a)$}}{
+		\includegraphics{images/T12C2B7-d9b9688b4e.png}}
+	\loigiai{
+		Hình vuông $ABCD$ có cạnh $a\sqrt{2}$ nên $AC=2a$, suy ra $OC=a$.\\
+		Tam giác $SOC$ vuông tại $O$ nên $SO=\sqrt{SC^2-OC^2}=\sqrt{5a^2-a^2}=2a$.\\
+		Từ hình vẽ, $C(a;0;0)$ và $S(0;0;2a)$. Vậy $\vec{SC}=(a;0;-2a)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C035-TN
+	% Mức: TH
+	% ID6: [2H2H2-2]
+	\immini{
+		Cho tứ diện $SABC$ có $ABC$ là tam giác vuông tại $B$, $BC=3$, $BA=2$, $SA$ vuông góc với mặt phẳng $(ABC)$ và có độ dài bằng $2$. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với điểm $B$), tìm khẳng định \textbf{sai}.
+		\choice
+		{$A(0; 2; 0)$}
+		{$B(0; 0; 0)$}
+		{$C(3; 0; 0)$}
+		{\True $S(-2; 2; 2)$}
+	}{
+		\includegraphics{images/T12C2B7-5a539feeb4.png}
+	}
+	\loigiai{
+		Từ hình vẽ, tia $Ox$ chứa $C$, tia $Oy$ chứa $A$ và tia $Oz$ cùng hướng với $\vec{AS}$. Do đó $B(0;0;0)$, $C(3;0;0)$, $A(0;2;0)$.\\
+		Vì $\vec{AS}=2\vec{k}$ nên $S(0;2;2)$. Vậy khẳng định $S(-2;2;2)$ là khẳng định sai.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C2B7-C036-TL
+	% Mức: TH
+	% ID6: [2H2H2-2]
+	\immini{Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh bằng $2$, $SA$ vuông góc với đáy và $SA =1$. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với trung điểm của đoạn $BC$), hãy tìm toạ độ điểm $S$.
+	}{
+		\includegraphics{images/T12C2B7-ae2bdc6ab8.png}
+	}
+	\loigiai{
+		Tam giác $ABC$ đều cạnh $2$ nên đường cao $OA=\dfrac{2\sqrt{3}}{2}=\sqrt{3}$. Điểm $A$ thuộc tia $Oy$ nên $A(0;\sqrt{3};0)$.\\
+		Vì $SA\perp (ABC)$ và $SA=1$ nên $S(0;\sqrt{3};1)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B7-C037-TL
+	% Mức: VD
+	% ID6: [2H2V2-6]
+	\immini{Ở một sân bay, vị trí của máy bay được xác định bởi điểm $M$ trong không gian $Oxyz$ như hình bên. Gọi $H$ là hình chiếu vuông góc của $M$ xuống mặt phẳng $(Oxy)$. Cho biết $OM = 50$, $\left(\overrightarrow{i},\overrightarrow{OH}\right) = 64^\circ$, $\left(\overrightarrow{OH},\overrightarrow{OM}\right) = 48^\circ$. Tìm toạ độ của điểm $M$.
+	}{
+		\includegraphics{images/T12C2B7-a53e284f8c.png}
+	}
+	\loigiai{
+		\immini{
+			Tam giác $OMH$ vuông tại $H$, $OM = 50$; $\widehat{MOH} = 48^\circ$ nên ta có
+			\begin{itemize}
+				\item $OH = OM\cdot \cos 48 \approx 33{,}5$
+				\item $OC = MH = OM \cdot \sin 48 \approx 37{,}2$.
+			\end{itemize}
+			Tam giác $OAH$ vuông tại $A$, $OH = 33{,}5$; $\widehat{AOH} = 64^\circ$ nên ta có
+			\begin{itemize}
+				\item $OA = OH\cdot \cos 64 \approx 14{,}7$,
+				\item $OB = AH = OH\cdot \sin 64 \approx 30{,}1$.
+			\end{itemize}
+		Suy ra
+			\[\begin{aligned}
+				\overrightarrow{OM} &=  \overrightarrow{OC} + \overrightarrow{OH} = \overrightarrow{OC} + \overrightarrow{OA}+\overrightarrow{OB} \\
+				&=  14{,}7\overrightarrow{i}+30{,}1\overrightarrow{j}+37{,}2\overrightarrow{k}.
+\end{aligned}\]
+			Vậy $M(14{,}7; 30{,}1; 37{,}2)$.
+		}{
+			\includegraphics{images/T12C2B7-a53e284f8c.png}
+		}
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C2B7-C038-DS
+	\immini{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $AB=1$, $AD=2$, $SA$ vuông góc với mặt đáy và $SA=3$. Với hệ toạ độ $Oxyz$ được thiết lập như sau: Gốc tọa độ $O$ trùng với điểm $A$, các véc tơ $\vec{AB}$, $\vec{AD}$, $\vec{AS}$ lần lượt cùng hướng với $\vec{i}$, $\vec{j}$ và $\vec{k}$. Xét tính đúng sai của các khẳng định sau
+		\choiceTF
+		{\True Tọa độ $D(0;2;0)$}
+		{Tọa độ $C(1;2;3)$}
+		{\True Tọa độ $S(2;0;0)$}
+		{Tọa độ $I(1;1;0)$}
+	}{
+		\includegraphics{images/T12C2B7-a12aea3329.png}	}
+	\loigiai{
+	\immini{
+		Với hệ trục đã chọn như hình vẽ thì
+	\begin{itemchoice}
+		\item Điểm $D \in Oy$ và $AD=2$ nên $D(0;2;0)$.
+		\item Điểm $C \in (Oxy)$ và có hình chiếu lên $Ox$, $Oy$ lần lượt là điểm $B$ và $D$.\\
+		Do $AB=1$ và $AD=2$ nên $C(2;2;0)$.
+		\item Điểm $S \in Oz$ và $AS=3$ nên $S(0;0;3)$.
+		\item Điểm $I \in (Oxy)$ và và có hình chiếu lên $Ox$, $Oy$ lần lượt là trung điểm của $AB$ và $AD$ nên $I(0{,}5;1;0)$.
+	\end{itemchoice}}{
+	\includegraphics{images/T12C2B7-543b0df8f5.png}}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C039-DS
+	\immini{Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $2$. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với tâm hình vuông $ABCD$), hãy xét tính đúng sai của các khẳng định sau:
+		\choiceTF
+		{Tọa độ $A(-1;0;0)$}
+		{\True $\vec{AC'}=(2\sqrt{2};0;2)$}
+		{\True Tọa độ $D'(0;\sqrt{2};2)$}
+		{$\vec{BD'}=(0;0;2)$}
+	}{
+		\includegraphics{images/T12C2B7-6eac75d0ca.png}
+	}
+	\loigiai{
+	Độ dài $AC=2\sqrt{2}$. Với hệ trục $Oxyz$ đã chọn như hình vẽ thì
+	\begin{itemchoice}
+		\item Điểm $A \in Ox$, nằm ngược chiều dương và $OA=\sqrt{2}$ nên $A(-\sqrt{2};0;0)$.
+		\item Tọa độ $C'(\sqrt{2};0;2)$. Suy ra $\vec{AC'}=(2\sqrt{2};0;2)$.
+		\item Điểm $D'$ có hình chiếu vuông góc xuống $(Oxy)$ là điểm $D(0;\sqrt{2};0)$ và $DD'=2$ nên $D'(0;\sqrt{2};2)$.
+		\item Tọa độ $B(0;-\sqrt{2};0)$, $D'(0;\sqrt{2};2)$. Suy ra $\vec{BD'}=(0;2\sqrt{2};2)$.
+	\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C040-DS
+	\immini{Cho hình lăng trụ $ABC.A'B'C'$ có đáy $ABC$ là tam giác đều cạnh bằng $2$ như hình vẽ. Hình chiếu vuông góc của $A'$ lên $(ABC)$ trùng với trung điểm cạnh $AB$, góc $\widehat{A'AO}=60^\circ$. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với trung điểm của đoạn $BC$), hãy xét tính đúng sai của các khẳng định sau:
+		\choiceTF
+		{\True Tọa độ điểm $A(-1;0;0)$}
+		{\True Tọa độ điểm $C(0;\sqrt{3};0)$}
+		{Tọa độ điểm $A'(0;-1;\sqrt{3})$}
+		{\True Tọa độ điểm $C'\big(1;\sqrt{3};\sqrt{3}\big)$}
+	}{
+		\includegraphics{images/T12C2B7-89d1f0156e.png}}
+	\loigiai{
+		Độ dài $OC=2.\dfrac{\sqrt{3}}{2}=\sqrt{3}$. $OA'=OA.\tan60^\circ=\sqrt{3}$. Với hệ trục $Oxyz$ đã chọn như hình vẽ trên thì
+	\begin{itemchoice}
+		\item Điểm $A \in Ox$, nằm ngược chiều dương và $OA=1$ nên $A(-1;0;0)$.
+		\item Điểm $A' \in Oy$, nằm cùng chiều dương và $OC=\sqrt{3}$ nên $C(0;\sqrt{3};0)$.
+		\item $A' \in Oz$, nằm cùng chiều dương và $OA'=\sqrt{3}$ nên $A'(0;0;\sqrt{3})$.
+		\item Gọi $C'(x;y;z)$. Ta có
+		\[\vec{A'C'}=\vec{AC} \Leftrightarrow\left\{\begin{aligned}&x-0=1\\&y-0=\sqrt{3}\\&z-\sqrt{3}=0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=1\\&y=\sqrt{3}\\&z=\sqrt{3}\end{aligned}\right..\]
+	\end{itemchoice}
+	}
+\end{ex}
