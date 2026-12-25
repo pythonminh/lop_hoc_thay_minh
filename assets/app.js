@@ -293,7 +293,7 @@
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
   const NEWS = [
-    ["148", "26/12/2026", ["Toán 12: thêm lý thuyết, phương pháp và 28 câu cho mỗi bài từ Bài 13 đến Bài 19 (ứng dụng tích phân, mặt phẳng, đường thẳng, góc, mặt cầu, xác suất có điều kiện, Bayes)."]],
+    ["148", "26/12/2026", ["Toán 12: thêm lý thuyết, phương pháp và 28 câu cho mỗi bài từ Bài 13 đến Bài 19 (ứng dụng tích phân, mặt phẳng, đường thẳng, góc, mặt cầu, xác suất có điều kiện, Bayes).", "Hàng sao chấm câu hỏi hiện sẵn dưới mỗi câu; làm xong câu thì chấm được."]],
     ["147", "25/12/2026", ["Máy tính bảng: bấm ⛶ Toàn màn hình khi làm trắc nghiệm, phần câu hỏi chiếm hết màn hình; làm bài có tính giờ thì tự bật.", "Toán 11: thêm lý thuyết, phương pháp và 28 câu cho Bài 14 (Phép chiếu song song), Bài 27 (Thể tích), Bài 28 (Biến cố).", "Sửa dấu ngoặc kép bị mất ở một số câu Toán 10 (Mệnh đề, Tập hợp)."]],
     ["146", "25/12/2026", ["Toán 11 Chương VI (lũy thừa, lôgarit, hàm số mũ, phương trình): thêm lý thuyết, phương pháp và 28 câu cho mỗi bài từ Bài 18 đến Bài 21."]],
     ["145", "25/12/2026", ["Có nút ← Quay lại và ↑ lên mục trên (bài → chương → lớp).", "Đầu mỗi bài có sẵn đường sang lý thuyết, phương pháp, bài tập của bài đó.", "Thêm lý thuyết, phương pháp và 28 câu cho mỗi bài: Toán 10 Bài 15, 16; Toán 11 Bài 8, 9."]],
@@ -1721,25 +1721,26 @@
       if (isAdmin()) h.insertAdjacentHTML("afterend", `<span class="rtB" title="${x.n} lượt chấm">⭐ ${soVN(Math.round(x.avg * 10) / 10)} (${x.n})${x.hard ? ` · khó ${x.hard}` : ""}${x.easy ? ` · dễ ${x.easy}` : ""}${x.pct != null ? ` · đúng ${x.pct}%` : ""}</span>`); }
   }
   const RTX = ["", "Chưa hay", "Tạm được", "Được", "Hay", "Rất hay"];
-  function rateBox(card, q, f, okOf) {
-    if (card.querySelector(".rate")) return; const v = { ...(store.get("lhm-sao-" + f.id, {})[rateKey(q)] || {}) };
-    const box = document.createElement("div"); box.className = "rate";
+  function rateBox(card, q, f, okOf, wait) { // wait: hàng sao hiện sẵn nhưng mờ, làm xong câu mới chấm được
+    const cu = card.querySelector(".rate"); if (cu) { if (!wait && cu.classList.contains("wait")) { cu.classList.remove("wait"); cu.querySelector(".rtT").textContent = ""; cu.paint(); } return; } const v = { ...(store.get("lhm-sao-" + f.id, {})[rateKey(q)] || {}) };
+    const box = document.createElement("div"); box.className = "rate"; const chua = () => box.classList.contains("wait"); if (wait) box.classList.add("wait");
     box.innerHTML = `<div class="rtL"><span class="rtQ">Em thấy câu này thế nào?</span><span class="rtS" role="group" aria-label="Chấm sao">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-s="${n}" aria-label="${n} sao: ${RTX[n]}" title="${n} sao: ${RTX[n]}">★</button>`).join("")}</span><span class="rtT" role="status"></span></div>
       <div class="rtH" hidden>${[[-1, "😌 Dễ quá"], [0, "👌 Vừa sức"], [1, "🥵 Khó quá"]].map(([h, t]) => `<button type="button" class="chip" data-h="${h}">${t}</button>`).join("")}<button type="button" class="btn sm rtN" hidden></button></div>`;
     const paint = () => {
       box.querySelectorAll("[data-s]").forEach(b => { b.classList.toggle("on", +b.dataset.s <= (v.s || 0)); b.setAttribute("aria-pressed", +b.dataset.s === v.s); });
-      box.querySelector(".rtT").textContent = v.s ? RTX[v.s] : ""; box.querySelector(".rtH").hidden = !v.s;
+      box.querySelector(".rtT").textContent = v.s ? RTX[v.s] : ""; box.querySelector(".rtH").hidden = !v.s || chua(); box.querySelectorAll("[data-s]").forEach(b => b.setAttribute("aria-disabled", chua()));
       box.querySelectorAll("[data-h]").forEach(b => { const on = v.h === +b.dataset.h; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
       const nx = box.querySelector(".rtN"), ask = card.querySelector(".askAI"); nx.hidden = !v.h || !ask?.ask || q.type === "TL"; nx.textContent = q.level === (v.h > 0 ? "NB" : "VDC") ? "🎯 Luyện thêm bài tương tự" : v.h > 0 ? "🎯 Luyện bài dễ hơn" : "🎯 Thử bài khó hơn";
     };
     const put = () => { const ok = okOf(); rateSave(f, q, { ...v, ...(ok == null ? {} : { ok: ok ? 1 : 0 }) }); paint(); };
     box.onclick = e => {
       const s = e.target.closest("[data-s]"), h = e.target.closest("[data-h]");
+      if (chua()) { if (s) box.querySelector(".rtT").textContent = q.type === "TL" ? "Xem lời giải rồi chấm sao nhé" : "Làm xong câu này rồi chấm sao nhé"; return; }
       if (s) { if (v.s === +s.dataset.s) { delete v.s; delete v.h; } else v.s = +s.dataset.s; put(); } // bấm lại đúng sao cũ: bỏ chấm
       else if (h) { if (v.h === +h.dataset.h) delete v.h; else v.h = +h.dataset.h; put(); }
       else if (e.target.closest(".rtN")) card.querySelector(".askAI").ask(v.h > 0 ? -1 : 1);
     };
-    paint(); (card.querySelector(".qa") || card.querySelector(".solution")).after(box);
+    box.paint = paint; paint(); (card.querySelector(".qa") || card.querySelector(".solution")).after(box);
   }
   // Hỏi AI trên từng câu (sau khi nộp bài, hoặc ADMIN khi xem đề)
   function addAskBtn(card, q, f) {
@@ -2014,7 +2015,7 @@
       const res = card.querySelector(".res"), chk = card.querySelector(".check");
       const say = (ok, txt) => { res.className = "res " + (ok ? "ok" : "bad"); res.textContent = txt; };
       const lock = () => { card.classList.add("checked"); card.querySelectorAll(".opt,.tfb button,.short input").forEach(x => x.disabled = true); if (chk) { chk.disabled = true; chk.textContent = "Đã kiểm tra"; } const sb = card.querySelector(".sol"); if (sb) { sb.disabled = false; sb.removeAttribute("title"); } rate(); };
-      const rate = () => rateBox(card, q, f, () => res?.classList.contains("ok") ? true : res?.classList.contains("bad") && !/chưa có đáp/.test(res.textContent) ? false : null); // làm xong câu mới hiện phần chấm sao
+      const okNow = () => res?.classList.contains("ok") ? true : res?.classList.contains("bad") && !/chưa có đáp/.test(res.textContent) ? false : null, rate = () => rateBox(card, q, f, okNow); // làm xong câu mới chấm sao được
       const ready = v => { if (chk && !card.classList.contains("checked")) chk.disabled = !v; };
       let check = null;
       if (q.type === "TN") {
@@ -2054,6 +2055,7 @@
       if (check && chk) chk.onclick = () => { const v = check(); if (v !== undefined) { record(q.no, v); updateProgress(); } };
       if (check && saved[q.no] !== undefined) { check(saved[q.no]); done++; }
       const sol = card.querySelector(".sol"); if (sol) sol.onclick = () => { const box = card.querySelector(".solution"); if (!box.hidden && seeKey(f)) { box.hidden = true; return; } showSolution(card, q, f); if (q.type === "TL") rate(); };
+      if (card.querySelector(".qa,.solution")) rateBox(card, q, f, okNow, true);
     }
     // nhãn trạng thái + nút tự đánh dấu hoàn thành (đề tự luận không chấm máy được)
     function paintState() {
