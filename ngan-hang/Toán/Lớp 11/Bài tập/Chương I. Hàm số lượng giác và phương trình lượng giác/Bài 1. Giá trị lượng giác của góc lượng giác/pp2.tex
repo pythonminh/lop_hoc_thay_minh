@@ -1,0 +1,82 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
+% Bài: Bài 1. Giá trị lượng giác của góc lượng giác
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Xét dấu các giá trị lượng giác}
+\begin{phuongphap}
+Xác định điểm biểu diễn góc thuộc góc phần tư nào. Góc phần tư I: tất cả dương; II: chỉ $\sin$ dương; III: chỉ $\tan$, $\cot$ dương; IV: chỉ $\cos$ dương.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Cho $\dfrac{\pi}2\lt\alpha\lt\pi$. Xét dấu $\cos\alpha$ và $\tan\alpha$.
+
+\textit{Lời giải.}
+
+$\alpha$ thuộc góc phần tư II nên $\cos\alpha\lt 0$, $\tan\alpha\lt 0$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Tính giá trị biểu thức khi biết một hệ thức lượng giác}
+\begin{phuongphap}
+Dùng $\sin^2\alpha+\cos^2\alpha=1$, $1+\tan^2\alpha=\dfrac1{\cos^2\alpha}$, $\tan\alpha\cot\alpha=1$. Chọn dấu theo góc phần tư. Biểu thức đẳng cấp theo $\sin$, $\cos$: chia cả tử và mẫu cho $\cos\alpha$ để đưa về $\tan\alpha$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Cho $\sin\alpha=\dfrac35$, $\dfrac{\pi}2\lt\alpha\lt\pi$. Tính $\cos\alpha$.
+
+\textit{Lời giải.}
+
+$\cos^2\alpha=1-\dfrac9{25}=\dfrac{16}{25}$, $\cos\alpha\lt 0$ nên $\cos\alpha=-\dfrac45$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Giá trị lượng giác của các góc liên quan đặc biệt}
+\begin{phuongphap}
+Cos đối: $\cos(-\alpha)=\cos\alpha$. Sin bù: $\sin(\pi-\alpha)=\sin\alpha$. Phụ chéo: $\sin\left(\dfrac{\pi}2-\alpha\right)=\cos\alpha$. Hơn kém $\pi$: $\tan(\pi+\alpha)=\tan\alpha$, còn $\sin$, $\cos$ đổi dấu.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính $\sin\dfrac{7\pi}6$.
+
+\textit{Lời giải.}
+
+$\sin\left(\pi+\dfrac{\pi}6\right)=-\sin\dfrac{\pi}6=-\dfrac12$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Rút gọn và tính giá trị biểu thức lượng giác}
+\begin{phuongphap}
+Đưa các góc về cùng góc $\alpha$ bằng công thức góc liên quan, thay $\tan$, $\cot$ theo $\sin$, $\cos$, rồi dùng hằng đẳng thức. Tổng các bình phương của $\sin$ với các góc phụ nhau: ghép cặp để dùng $\sin^2\alpha+\cos^2\alpha=1$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính $\sin^210^\circ+\sin^280^\circ$.
+
+\textit{Lời giải.}
+
+$\sin80^\circ=\cos10^\circ$ nên tổng bằng $1$.
+\end{vidumau}
+
+\subsubsection{Dạng 5. Tìm giá trị lớn nhất, so sánh các giá trị lượng giác}
+\begin{phuongphap}
+Dùng $-1\le\sin\alpha\le1$, $-1\le\cos\alpha\le1$, $0\le\sin^2\alpha\le1$. So sánh: đưa về cùng một hàm và các góc trong cùng góc phần tư rồi xem tung độ (hoành độ) trên đường tròn lượng giác.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tìm giá trị lớn nhất của $P=3-2\sin\alpha$.
+
+\textit{Lời giải.}
+
+$\sin\alpha\ge-1$ nên $P\le5$; giá trị lớn nhất là $5$.
+\end{vidumau}
+
+\subsubsection{Dạng 6. Hệ thức lượng giác trong tam giác}
+\begin{phuongphap}
+Dùng $A+B+C=\pi$. Khi đó $\sin(A+B)=\sin C$, $\cos(A+B)=-\cos C$, $\sin\dfrac{A+B}2=\cos\dfrac C2$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tam giác $ABC$ có $\cos C=\dfrac13$. Tính $\cos(A+B)$.
+
+\textit{Lời giải.}
+
+$\cos(A+B)=\cos(\pi-C)=-\dfrac13$.
+\end{vidumau}
