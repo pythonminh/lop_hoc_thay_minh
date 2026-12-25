@@ -1343,7 +1343,7 @@
     const tools = doc.qs.length ? `<div class="tools">
         <div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div>
         <div class="pbar"><span id="pbarFill"></span></div>
-        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button>' : ""}${isAdmin() || isLeaderUser() ? '<button class="btn" id="rwBtn" title="Cho AI viết lại câu trong đề này (xem trước, không xóa câu)">✨ AI viết lại</button>' : ""}${isAdmin() ? `<a class="btn" href="#/admin?p=${encodeURIComponent(f.path)}" title="Chụp ảnh, gửi PDF hoặc ra lệnh cho Gemini/Claude, rồi đưa thêm câu vào đề này (ADMIN)">🤖 Thêm bằng ảnh / AI</a>` : ""}${isAdmin() ? '<button class="btn" id="ddBtn" title="AI/máy tìm câu gần giống nhau trong đề và xóa bớt (ADMIN)">🧹 Lọc câu trùng</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span><span id="pgState"></span>${seeKey(f) ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vipFor(f) ? "" : `<button class="btn ghost" id="vipHint">${student() ? "🔒 Lời giải ngoài gói" : "⭐ VIP: lời giải"}</button>`}</div></div>` : "";
+        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() || isLeaderUser() ? '<button class="btn" id="liveBtn" title="Chiếu từng câu kèm mã QR, học sinh quét để làm đúng câu đang chiếu">📡 Chiếu trực tiếp</button>' : ""}${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button>' : ""}${isAdmin() || isLeaderUser() ? '<button class="btn" id="rwBtn" title="Cho AI viết lại câu trong đề này (xem trước, không xóa câu)">✨ AI viết lại</button>' : ""}${isAdmin() ? `<a class="btn" href="#/admin?p=${encodeURIComponent(f.path)}" title="Chụp ảnh, gửi PDF hoặc ra lệnh cho Gemini/Claude, rồi đưa thêm câu vào đề này (ADMIN)">🤖 Thêm bằng ảnh / AI</a>` : ""}${isAdmin() ? '<button class="btn" id="ddBtn" title="AI/máy tìm câu gần giống nhau trong đề và xóa bớt (ADMIN)">🧹 Lọc câu trùng</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span><span id="pgState"></span>${seeKey(f) ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vipFor(f) ? "" : `<button class="btn ghost" id="vipHint">${student() ? "🔒 Lời giải ngoài gói" : "⭐ VIP: lời giải"}</button>`}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const DB = /\\dangbt\s*\{([^{}]*)\}/g;
     const DENV = /\\begin\{dang\}[ \t]*\n?[ \t]*(?:\{([^{}]*)\}|([^\n\\$%{}]{2,90}?)[ \t]*\n)/g;
@@ -1406,7 +1406,7 @@
       },
       reveal: () => { fType = ""; fDang = ""; fLv = null; for (const x of view().querySelectorAll(".filters .chip[data-t]")) x.classList.toggle("on", !x.dataset.t); applyFilter(); }
     });
-    if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); const rwb = $("#rwBtn"); if (rwb) rwb.onclick = () => rewriteDialog(f, doc); const ddb = $("#ddBtn"); if (ddb) ddb.onclick = () => dedupeDialog(f, doc); }
+    if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const liv = $("#liveBtn"); if (liv) liv.onclick = async () => { try { await loadLive(); await window.LHMLive.start(liveApi(), f); } catch (e) { toast("Không mở được: " + (e?.message || e)); } }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); const rwb = $("#rwBtn"); if (rwb) rwb.onclick = () => rewriteDialog(f, doc); const ddb = $("#ddBtn"); if (ddb) ddb.onclick = () => dedupeDialog(f, doc); }
     if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
     // mở từ trang tiến trình: tới đúng câu đã đánh dấu, hoặc chỉ hiện các câu đã đánh dấu
     const go = view().querySelector(`.doc .q[data-ono="${+params().get("c") || 0}"]`); if (go) { go.classList.add("goto"); setTimeout(() => go.scrollIntoView({ block: "center" }), 350); }
@@ -1470,9 +1470,9 @@
     const ctx = { tikz: [] }; let key = "";
     if (q.type === "TN" && q.answer != null) key = `Đáp án: <b>${LETTERS[q.answer]}</b>`;
     if (q.type === "DS" && q.answer) key = "Đáp án: " + q.answer.map((v, i) => `<b>${SUBS[i]})</b> ${v ? "Đúng" : "Sai"}`).join(" · ");
-    if (q.type === "TLN" && q.answer != null) key = `Đáp số: <b>${esc(q.answer)}</b>`;
+    if (q.type === "TLN" && q.answer != null) key = `Đáp số: <b>${esc(String(q.answer).replace(/\{([.,])\}/g, "$1"))}</b>`;
     let sol = "";
-    if (q.solution) sol = vipFor(f) ? `<div class="lg"><b>Lời giải</b>${rich(q.solution, f, ctx)}</div>` : `<p class="lock">${lockVip}</p>`;
+    if (q.solution) sol = S.forceSol || vipFor(f) ? `<div class="lg"><b>Lời giải</b>${rich(q.solution, f, ctx)}</div>` : `<p class="lock">${lockVip}</p>`;
     else if (!key) sol = '<p class="muted">Câu này chưa có lời giải.</p>';
     box.innerHTML = (key ? `<p class="key">${key}</p>` : "") + sol;
     bindLocks(box);
@@ -3274,6 +3274,11 @@ ${items}`;
   /* ---------- Soạn đề & Slide (ADMIN, VIP) ---------- */
   const loadExport = () => window.LHMExport ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=5"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ xuất đề.")); document.head.append(s); });
   const loadSlide = () => window.LHMSlide ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/slide.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ làm slide.")); document.head.append(s); });
+  /* chiếu trực tiếp (assets/live.js) */
+  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=1"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
+  const liveApi = () => ({ view, esc, toast, store, fnv, coll, loadDoc, defTitle, byId: id => S.byId.get(id), myName: () => student() ? vipState.name : "", TYPE_NAME, SEC_NAME, questionHTML, clusterBox, typeset, drawFigures, tlnOk, tlnPaint, dsScore, qrSvg, loadQr,
+    reveal: (c, q, f) => { S.forceKey = S.forceSol = true; try { showSolution(c, q, f); } finally { S.forceKey = S.forceSol = false; } } });
+  async function pageLive(token) { setNav("de"); await loadLive(); await window.LHMLive.student(liveApi(), token.split("/")[0]); }
   const slideApi = () => ({ files: () => files().filter(vipFor), countQ, lessonName, loadDoc, rich, clusterBox, typeset, drawFigures, resolveImg, refUrl, loadH2I, loadExport, slugify, toast, parseTex: t => markClusters(LX.parseDoc(t)).filter(n => n.t === "q").map((n, i) => (n.q.no ??= i + 1, n.q)) });
   async function pageSoan() {
     setNav("soan");
@@ -3289,6 +3294,7 @@ ${items}`;
       else if (h === "#/de") pageDe();
       else if (h.startsWith("#/f/")) await pageFile(h.slice(4));
       else if (h.startsWith("#/thi/")) await pageExam(h.slice(6));
+      else if (h.startsWith("#/live/")) await pageLive(h.slice(7));
       else if (h === "#/toi") pageMe();
       else if (h === "#/so") pageNote();
       else if (h === "#/soan") await pageSoan();

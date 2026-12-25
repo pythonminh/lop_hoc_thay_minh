@@ -18,11 +18,11 @@ Bài tập Toán, Vật lí lớp 10–12 theo chương, đề ôn thi giữa k�
 │   ├─ app.js            Giao diện chính, luyện đề, nháp, ghi hình, sổ ghi chú
 │   ├─ latex.js          Đọc LaTeX → HTML
 │   ├─ export.js         Xuất đề ra PDF / Word
-│   ├─ video.js, askai.js, sim.js, tools.js, admin.js   Các mô-đun nạp khi cần
+│   ├─ video.js, askai.js, sim.js, tools.js, live.js, admin.js   Các mô-đun nạp khi cần
 │   └─ app.css, fonts/, icon-*.png
 ├─ vendor/               Thư viện bên thứ ba (MathJax, qrcode, html-to-image, mathml2omml)
 ├─ data/                 chuong-trinh.json (khung SGK), tuan.json (lịch tuần), admin.json
-├─ tools/                build.py (dựng manifest + hình), weeks.py, ai-worker.js, android/ (đóng gói app Android)
+├─ tools/                build.py (dựng manifest + hình), weeks.py, ai-worker.js, live-worker/ (máy chủ chiếu trực tiếp), android/ (đóng gói app Android)
 └─ .github/workflows/    Dựng app Android
 ```
 
