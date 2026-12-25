@@ -132,6 +132,22 @@
       d.answer = (d.answer || []).map(x => x === true || /^(true|đúng|đ|1)$/i.test(String(x).trim())); }
     return d;
   }
+  /* ---------- Bài tương tự: đánh số, mức độ, chống trùng ---------- */
+  const LVN = ["Nhận biết", "Thông hiểu", "Vận dụng", "Vận dụng cao"], LVK = ["NB", "TH", "VD", "VDC"];
+  const LVD = ["chỉ cần nhớ khái niệm, công thức hoặc áp dụng trực tiếp 1 bước", "hiểu bản chất, biến đổi hoặc tính 1–2 bước", "phối hợp 2–3 bước hoặc nhiều công thức, có lập luận", "bài tổng hợp nhiều kiến thức, từ 4 bước trở lên hoặc cần nhận xét mới giải được"];
+  // mỗi bài mới đi theo một hướng khác nhau
+  const SIMV = ["đổi hẳn bối cảnh hoặc đối tượng của bài và đổi toàn bộ số liệu", "đổi đại lượng cần tìm (cho cái đề cũ hỏi, hỏi cái đề cũ cho)", "đưa vào một tình huống thực tế khác", "cho dữ kiện dưới dạng khác (bảng số, mô tả đồ thị hoặc mô tả bằng lời)", "so sánh hai trường hợp hoặc hỏi tỉ số, độ thay đổi", "thêm hoặc bớt một điều kiện để cách lập luận thay đổi"];
+  const simText = x => [x.stem, ...(x.options || x.items || []).map(y => (y && y.text != null ? y.text : y))].join(" ");
+  const simNums = t => (String(t).replace(/\{,\}/g, ",").replace(/\\,|(\d)\s(?=\d{3}(?!\d))/g, "$1").match(/\d+(?:[.,]\d+)?/g) || []).map(x => x.replace(",", ".")).sort().join(" ");
+  const simSet = t => { const w = String(t).normalize("NFC").toLowerCase().replace(/\\(?:left|right|mathrm|text|textbf|dfrac|frac|cdot|true)\b/g, " ").replace(/\d+/g, " ").match(/[\p{L}]+/gu) || [], g = new Set(); w.forEach((x, i) => g.add(x + " " + (w[i + 1] || ""))); return g; };
+  // giống nhau bao nhiêu (0–1), bỏ qua con số
+  function simLike(a, b) { const A = simSet(a), B = simSet(b); if (!A.size || !B.size) return 0; let n = 0; for (const x of A) if (B.has(x)) n++; return n / (A.size + B.size - n); }
+  // 2: trùng (cùng lời, cùng số) · 1: chỉ thay số · 0: khác
+  function simDup(t, olds) { let m = 0; const n = simNums(t); for (const x of olds) { const k = simLike(t, x); if (k >= 0.6 && simNums(x) === n) return 2; if (k >= 0.75) m = 1; } return m; }
+  const SKEY = "lhm-sim", simAll = () => { try { return JSON.parse(localStorage.getItem(SKEY) || "{}") || {}; } catch { return {}; } };
+  function simSave(id, v) { // nhớ các bài đã ra của từng câu, giữ 40 câu gần nhất
+    try { const a = simAll(); delete a[id]; a[id] = { ...v, t: v.t.slice(-15) }; const k = Object.keys(a); while (k.length > 40) delete a[k.shift()]; localStorage.setItem(SKEY, JSON.stringify(a)); } catch {}
+  }
   const toSpeech = t => String(t).replace(/\$\$?([^$]+)\$\$?/g, (_, m) => " " + m
       .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "$1 phần $2").replace(/\\sqrt\{([^{}]*)\}/g, "căn $1")
       .replace(/\^\{?2\}?/g, " bình phương").replace(/\^\{?3\}?/g, " lập phương").replace(/\\cdot|\\times/g, " nhân ")
@@ -313,6 +329,9 @@ OUTPUT: repeat every marker line @@i.k@@ followed by its translation, in the sam
 .askChips button,.askNext button{flex:none;white-space:nowrap;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;cursor:pointer}
 .askNext{display:flex;flex-wrap:wrap;gap:5px;align-self:flex-start;max-width:92%}
 .askNext button{background:#fff}
+.simNext{max-width:96%}.simSay{flex:0 0 100%;font-size:13px;color:#334155}.askNext button.rec{background:#dcfce7;border-color:#22c55e;color:#166534;font-weight:700}
+.askNext button.end{border-color:#94a3b8;color:#334155}.simEnd{width:95%;max-width:95%!important}.simBig{font-size:16px;margin-bottom:6px}.simLv div{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}.simLv span{flex:0 0 96px}.simLv i{flex:1;height:8px;border-radius:9px;background:#fecaca;overflow:hidden}.simLv u{display:block;height:100%;background:#22c55e}.simLv{margin-bottom:8px}
+.simH{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}.simH b{color:#1e3a8a}.simH span{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:#e0f2fe;color:#075985}.simH .lv0{background:#dcfce7;color:#166534}.simH .lv2{background:#ffedd5;color:#9a3412}.simH .lv3{background:#fee2e2;color:#991b1b}.simH small{color:#64748b}
 .askTyping{align-self:flex-start;background:#f1f5f9;border-radius:14px;padding:8px 12px;display:flex;gap:4px}
 .askTyping i{width:6px;height:6px;border-radius:50%;background:#94a3b8;animation:askDot 1s infinite}
 .askTyping i:nth-child(2){animation-delay:.15s}.askTyping i:nth-child(3){animation-delay:.3s}
@@ -461,7 +480,7 @@ OUTPUT: repeat every marker line @@i.k@@ followed by its translation, in the sam
         log.append(d); log.scrollTop = log.scrollHeight;
         return;
       }
-      if (/(ôn thêm|luyện thêm|bài (khác|tương tự|nữa|mới)|câu (khác|tương tự|nữa|mới)|cho em (thử|làm|bài|câu)|bài tập)/i.test(text)) { log.querySelectorAll(".askNext").forEach(x => x.remove()); return similar(text); }
+      if (/(ôn thêm|luyện thêm|bài (khác|tương tự|nữa|mới|khó hơn|dễ hơn|cùng mức)|câu (khác|tương tự|nữa|mới)|cho em (thử|làm|bài|câu)|bài tập)/i.test(text)) { log.querySelectorAll(".askNext").forEach(x => x.remove()); return similar(text); }
       await add("me", text); log.querySelectorAll(".askNext").forEach(x => x.remove());
       busy = true; const typing = () => { const t = document.createElement("div"); t.className = "askTyping"; t.innerHTML = TEACH + "<i></i><i></i><i></i>"; log.append(t); log.scrollTop = log.scrollHeight; return t; };
       let wait = typing();
@@ -494,7 +513,8 @@ OUTPUT: repeat every marker line @@i.k@@ followed by its translation, in the sam
       const en = e.target.closest("[data-en]")?.dataset.en; if (en) { toEn(en === "all"); return; }
       if (e.target.closest("[data-src]")) { e.target.closest("[data-src]").remove(); source(); return; }
       const nb = e.target.closest("[data-n]"); if (nb) { send(nb.dataset.n); return; }
-      if (qk === "sim" && direct) { similar(); return; }
+      const sl = e.target.closest("[data-sl]")?.dataset.sl; if (sl === "end") { simEnd(); return; } if (sl != null) { similar("", false, +sl); return; }
+      if (qk === "sim" && direct) { pickLv(); return; }
       if (qk) { const t = [...QUICK, ...HINT].find(x => x[0] === qk)[2] || QUICK.find(x => x[0] === "sim")[2]; send(qk === "mine" && !o.mine ? "Em chưa làm câu này, giải thích giúp em cách làm." : t); }
       if (k === "x") close();
       if (k === "send") send(ta.value);
@@ -588,33 +608,97 @@ Công thức trong $...$, không dùng bảng, không dùng tiêu đề #. Dòng
       top(); busy = false;
     }
     // luyện câu tương tự ngay trong khung chat (chọn đáp án được)
-    async function similar(want, shown) {
-      if (busy) return; busy = true; if (!shown) await add("me", want || "🎯 Cho em một bài tương tự để luyện");
+    const simId = ((o.f && (o.f.id || o.f.path)) || "") + "#" + [...String(o.q.stem)].reduce((h, c) => (h * 31 + c.codePointAt(0)) | 0, 7).toString(36) + "#" + o.q.type; // theo nội dung đề: số câu đổi mỗi lần trộn
+    const lv0 = LVK.indexOf(o.q.level), base = lv0 < 0 ? 1 : lv0, sim = { n: 0, ok: 0, done: 0, t: [], ...(simAll()[simId] || {}) };
+    let lvNow = base, kq = [], made = 0; // mức của bài vừa làm; kết quả và số bài đã ra trong lượt này
+    const vsBase = l => (l === base ? "cùng mức bài gốc" : l > base ? "khó hơn bài gốc" : "dễ hơn bài gốc");
+    // hàng nút chọn mức cho bài kế tiếp; rec: mức nên làm
+    function lvBar(say, rec, yes) {
+      log.querySelectorAll(".askNext").forEach(x => x.remove());
+      const d = document.createElement("div"); d.className = "askNext simNext";
+      const bt = (l, name) => (l < 0 || l > 3 ? "" : `<button data-sl="${l}"${l === rec ? ' class="rec"' : ""}>${l === rec && yes ? "✅ Có, " + name.replace(/^\S+ /, "").toLowerCase() : name} · ${LVN[l]}${l === rec && !yes ? " ⭐ nên làm" : ""}</button>`);
+      d.innerHTML = `<div class="simSay">${esc(say)}</div>` + bt(lvNow - 1, "⬇️ Dễ hơn") + bt(lvNow, "➡️ Cùng mức") + bt(lvNow + 1, "⬆️ Khó hơn") + (kq.length ? '<button data-sl="end" class="end">🏁 Kết thúc, xem nhận xét</button>' : "");
+      log.append(d); log.scrollTop = log.scrollHeight;
+    }
+    function pickLv() {
+      if (busy) return;
+      lvBar((lv0 < 0 ? "Câu này chưa ghi mức độ." : `Câu này ở mức ${LVN[base]}.`) + (sim.n ? ` Em đã có ${sim.n} bài tương tự.` : "") + ` Em muốn làm bài tương tự số ${sim.n + 1} ở mức nào?`, lvNow);
+    }
+    async function similar(want, shown, lv) {
+      if (busy) return; busy = true; log.querySelectorAll(".askNext").forEach(x => x.remove());
+      if (lv == null) lv = Math.max(0, Math.min(3, lvNow + (/khó hơn|nâng cao|cao hơn/i.test(want || "") ? 1 : /dễ hơn|thấp hơn|cơ bản/i.test(want || "") ? -1 : 0)));
+      if (!shown) await add("me", want || `🎯 Cho em bài tương tự, mức ${LVN[lv]}`);
       const t = ["TN", "DS", "TLN"].includes(o.q.type) ? o.q.type : "TN";
       const fmt = t === "TN" ? '{"type":"TN","stem":"đề","options":["A","B","C","D"],"answer":0,"explain":"lời giải ngắn"}'
         : t === "DS" ? '{"type":"DS","stem":"đề chung","items":["ý a","ý b","ý c","ý d"],"answer":[true,false,true,false],"explain":["giải thích a","b","c","d"]}'
         : '{"type":"TLN","stem":"đề","answer":"12,5","unit":"đơn vị","explain":"lời giải ngắn"}';
-      const req = `NHIỆM VỤ: Soạn MỘT câu ${t === "TN" ? "trắc nghiệm 4 phương án (đúng 1)" : t === "DS" ? "đúng/sai có 4 ý" : "trả lời ngắn (đáp số là một số)"} ${want ? `theo yêu cầu của em: "${want}" (vẫn bám kiến thức của câu trên)` : "TƯƠNG TỰ câu trên"}: cùng mức độ, đổi số liệu/ngữ cảnh, KHÔNG trùng đề cũ, đáp án phải chính xác (tự kiểm tra lại phép tính). Công thức viết LaTeX trong $...$. Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác, theo mẫu: ${fmt}`;
+      const olds = [simText(o.q), ...sim.t], rest = (o.all || []).map(simText);
+      const req = `NHIỆM VỤ: Soạn MỘT câu ${t === "TN" ? "trắc nghiệm 4 phương án (đúng 1)" : t === "DS" ? "đúng/sai có 4 ý" : "trả lời ngắn (đáp số là một số)"} ${want ? `theo yêu cầu của em: "${want}" (vẫn bám kiến thức của câu trên)` : "TƯƠNG TỰ câu trên (cùng dạng kiến thức)"}. Đây là bài tương tự số ${sim.n + 1}.
+MỨC ĐỘ: ${LVN[lv]} – ${LVD[lv]}; tức là ${vsBase(lv)}.
+BẮT BUỘC KHÁC đề gốc và khác mọi bài đã ra: không chép lại câu chữ, không chỉ thay số. Hướng làm mới cho bài này: ${SIMV[sim.n % SIMV.length]}.${sim.t.length ? "\nCÁC BÀI ĐÃ RA (không được lặp lại):\n" + sim.t.slice(-8).map((x, i) => `${i + 1}) ${x.slice(0, 350)}`).join("\n") : ""}
+Đề đủ dữ kiện, không nhắc tới hình vẽ. Đáp án phải chính xác (tự kiểm tra lại phép tính). Công thức viết LaTeX trong $...$. Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác, theo mẫu: ${fmt}`;
       let wait = document.createElement("div"); wait.className = "askTyping"; wait.innerHTML = TEACH + "<i></i><i></i><i></i>"; log.append(wait); log.scrollTop = log.scrollHeight;
       try {
-        let d = null;
-        for (let k = 0; k < 2 && !d; k++) d = parseQuiz(await ask(sys, [{ role: "user", text: req }], true), t); // lỗi thì tự thử lại 1 lần
-        wait.remove(); if (!d) throw Error("AI chưa soạn được bài, em bấm lại nhé.");
+        let d = null, near = null, why = "";
+        for (let k = 0; k < 3 && !d; k++) { // hỏng hoặc trùng bài cũ thì soạn lại, tối đa 3 lượt
+          let x; try { x = parseQuiz(await ask(sys, [{ role: "user", text: req + why }], true), t); } catch (e) { if (near) break; throw e; } if (!x) continue;
+          const tx = simText(x), m = Math.max(simDup(tx, olds), simDup(tx, rest) === 2 ? 2 : 0);
+          if (!m) d = x; else { if (m === 1) near = near || x; why = `\n\nLƯỢT TRƯỚC BỊ LOẠI vì gần giống bài đã có: "${tx.slice(0, 300)}". Hãy đổi hẳn tình huống và cách hỏi.`; }
+        }
+        d = d || near; wait.remove(); if (!d) throw Error("AI chưa soạn được bài mới khác các bài trước, em bấm lại hoặc chọn mức khác nhé.");
+        sim.n++; made++; sim.t.push(simText(d).slice(0, 700)); simSave(simId, sim); lvNow = lv; d.no = sim.n; d.lv = lv;
         await quiz(d);
-      } catch (e) { wait.remove(); add("sys", "⚠️ " + (e.message || e)); offerKey(e); }
+      } catch (e) { wait.remove(); add("sys", "⚠️ " + (e.message || e)); offerKey(e); lvBar("Em chọn mức để thử lại nhé.", lv); }
       busy = false;
+    }
+    // kết thúc luyện: số liệu do trang tự đếm, AI chỉ viết lời nhận xét; AI lỗi thì dùng nhận xét soạn sẵn
+    async function simEnd() {
+      if (busy || !kq.length) return; busy = true; log.querySelectorAll(".askNext").forEach(x => x.remove());
+      const ds = kq, skip = made - ds.length, ok = ds.filter(x => x.ok).length, by = LVN.map((name, l) => { const a = ds.filter(x => x.lv === l); return a.length ? { l, name, n: a.length, ok: a.filter(x => x.ok).length } : null; }).filter(Boolean);
+      await add("me", "🏁 Kết thúc, nhận xét giúp em");
+      const wait = document.createElement("div"); wait.className = "askTyping"; wait.innerHTML = TEACH + "<i></i><i></i><i></i>"; log.append(wait); log.scrollTop = log.scrollHeight;
+      let text = "";
+      try {
+        text = await ask(`Bạn là trợ lý của Thầy Minh, nhận xét kết quả luyện tập cho một học sinh (môn ${o.f?.subject || ""} ${o.f?.grade || ""}${o.f?.lesson ? ", " + o.f.lesson : ""}). Tự xưng "mình", gọi học sinh là "em".
+Viết tiếng Việt, thân thiện, thật lòng, cụ thể theo bài em đã làm, không khen chung chung, không nêu số liệu khác với kết quả được cho. Đúng 3 dòng, mỗi dòng 1–2 câu ngắn, bắt đầu bằng đúng các nhãn:
+👍 Làm tốt: …
+📌 Cần ôn lại: … (kiến thức hoặc bước em sai và vì sao; đúng hết thì nói phần nên củng cố)
+🎯 Luyện tiếp: … (nên luyện mức nào, dạng gì)
+Công thức viết LaTeX trong $...$. Không ra thêm bài mới, không thêm dòng nào khác.`,
+          [{ role: "user", text: `Em vừa làm ${ds.length} bài tương tự, đúng ${ok} bài.\n` + ds.map(x => `Bài ${x.n} (${LVN[x.lv]}) – ${x.ok ? "ĐÚNG" : "SAI"}: ${x.stem}\nEm ${x.mine}\nLời giải: ${x.ex}`).join("\n\n").slice(0, 9000) }]) || "";
+        if (!/Cần ôn/i.test(text)) text = "";
+      } catch {}
+      if (!text) { // nhận xét soạn sẵn
+        const good = by.filter(x => x.ok === x.n), weak = by.find(x => x.ok < x.n), top = ds.reduce((m, x) => (x.ok ? Math.max(m, x.lv) : m), -1);
+        text = `👍 Làm tốt: ${good.length ? "em làm đúng hết các bài mức " + good.map(x => x.name).join(", ") + "." : ok ? `em đã làm đúng ${ok} bài.` : "em đã kiên trì làm đến cuối."}\n📌 Cần ôn lại: ${weak ? `mức ${weak.name} em còn sai ${weak.n - weak.ok} bài (bài tương tự ${ds.filter(x => !x.ok && x.lv === weak.l).map(x => x.n).join(", ")}), em đọc lại lời giải của các bài đó.` : "chưa thấy chỗ sai, em ôn lại công thức cho chắc."}\n🎯 Luyện tiếp: ${weak ? `làm thêm bài mức ${LVN[Math.max(0, weak.l - 1)]} rồi quay lại mức ${weak.name}.` : top < 3 ? `thử bài mức ${LVN[top + 1]}.` : "giữ mức Vận dụng cao và chuyển sang câu khác trong đề."}`;
+      }
+      wait.remove(); const card = document.createElement("div"); card.className = "askMsg ai simEnd"; log.append(card);
+      card.innerHTML = `<div class="simH"><b>🏁 Nhận xét lượt luyện tập</b></div><div class="simBig">Đúng <b>${ok}/${ds.length}</b> bài${skip > 0 ? ` <small>(${skip} bài chưa làm)</small>` : ""}</div><div class="simLv">${by.map(x => `<div><span>${x.name}</span><i><u style="width:${100 * x.ok / x.n}%"></u></i><b>${x.ok}/${x.n}</b></div>`).join("")}</div>`;
+      const body = document.createElement("div"); card.append(body); const tx = text.replace(/\*\*/g, "").trim();
+      try { await o.render(body, tx.replace(/\s*\n+\s*/g, "\n\n")); } catch { body.textContent = tx; }
+      if (ok === ds.length) bloom(card, 9); if (tts.checked) speakText(tx);
+      msgs.push({ role: "user", text: `Em vừa luyện ${ds.length} bài tương tự, đúng ${ok} bài.` }, { role: "model", text: tx });
+      kq = []; made = 0;
+      const nx = document.createElement("div"); nx.className = "askNext"; nx.innerHTML = '<button data-q="sim">🎯 Luyện thêm bài tương tự</button>'; log.append(nx);
+      log.scrollTop = card.offsetTop - 8; busy = false;
     }
     async function quiz(d) {
       const card = document.createElement("div"); card.className = "askMsg ai askQuiz"; log.append(card);
-      const st = document.createElement("div"); card.append(st); await o.render(st, "\\textbf{Bài tương tự:} " + d.stem);
-      const L = "ABCD", done = ok => { const n = bump("lhm-ask-n"); if (n === 5 || (n > 5 && n % 10 === 0)) promo(n); return ok; };
+      card.innerHTML = `<div class="simH"><b>Bài tương tự ${d.no}</b><span class="lv${d.lv}">${LVN[d.lv]}</span><small>${vsBase(d.lv)}</small></div>`;
+      const st = document.createElement("div"); card.append(st); await o.render(st, d.stem);
+      const L = "ABCD", done = (ok, mine) => { // làm đúng: gợi ý lên mức; sai: gợi ý xuống mức hoặc làm lại cùng mức
+        kq.push({ n: d.no, lv: d.lv, ok, stem: simText(d).slice(0, 500), mine, ex: [].concat(d.explain || "").join(" ").slice(0, 400) }); sim.done++; if (ok) sim.ok++; simSave(simId, sim); if (sim.n === d.no) setTimeout(() => { if (busy || sim.n !== d.no) return; lvNow = d.lv;
+          const rec = ok ? Math.min(3, d.lv + 1) : Math.max(0, d.lv - 1), cnt = ` (Đã làm ${sim.done} bài tương tự, đúng ${sim.ok}.)`;
+          lvBar((ok ? (rec > d.lv ? `🎉 Em làm đúng rồi! Em có muốn làm bài mức độ cao hơn (${LVN[rec]}) không?` : "🎉 Em làm đúng ở mức cao nhất rồi! Em có muốn làm thêm một bài cùng mức không?")
+            : rec < d.lv ? `Em làm chưa đúng. Em có muốn làm bài mức độ thấp hơn (${LVN[rec]}) để chắc kiến thức không?` : "Em làm chưa đúng, đây là mức cơ bản nhất. Em có muốn làm thêm một bài cùng mức không?") + cnt, rec, true); }, 400);
+        const n = bump("lhm-ask-n"); if (n === 5 || (n > 5 && n % 10 === 0)) promo(n); return ok; };
       const explain = async (txt, ok) => { const e = document.createElement("div"); e.className = "qzEx " + (ok ? "ok" : "ng"); card.append(e); if (ok) setTimeout(() => bloom(card, 9), 50); await o.render(e, (ok ? "✅ Chính xác! " : "❌ Chưa đúng. ") + txt); log.scrollTop = log.scrollHeight; if (tts.checked) speakText((ok ? "Chính xác. " : "Chưa đúng. ") + txt); };
       if (d.type === "TN") {
         const box = document.createElement("div"); box.className = "qzOpts"; card.append(box);
         for (const [i, op] of (d.options || []).entries()) { const b = document.createElement("button"); b.type = "button"; box.append(b);
           await o.render(b, "\\textbf{" + L[i] + ".} " + op);
           b.onclick = () => { if (box.dataset.done) return; box.dataset.done = 1; const ok = i === +d.answer;
-            b.classList.add(ok ? "right" : "wrong"); box.children[+d.answer]?.classList.add("right"); explain(`Đáp án ${L[+d.answer]}. ${d.explain || ""}`, done(ok)); }; }
+            b.classList.add(ok ? "right" : "wrong"); box.children[+d.answer]?.classList.add("right"); explain(`Đáp án ${L[+d.answer]}. ${d.explain || ""}`, done(ok, "chọn: " + op)); }; }
       } else if (d.type === "DS") {
         const rows = []; const ans = d.answer || [];
         for (const [i, it] of (d.items || []).entries()) { const r = document.createElement("div"); r.className = "qzRow"; card.append(r);
@@ -625,18 +709,18 @@ Công thức trong $...$, không dùng bảng, không dùng tiêu đề #. Dòng
         ck.onclick = async () => { if (card.dataset.done) return; if (rows.some(r => r.dataset.v == null)) { ck.textContent = "Chọn đủ 4 ý đã em"; return; } card.dataset.done = 1; ck.remove();
           let right = 0; rows.forEach((r, i) => { const ok = (r.dataset.v === "1") === !!ans[i]; if (ok) right++; r.classList.add(ok ? "right" : "wrong"); });
           const ex = (d.explain || []).map((x, i) => `${"abcd"[i]}) ${ans[i] ? "Đúng" : "Sai"}: ${x}`).join("\n\n");
-          explain(`Em đúng ${right}/4 ý.\n\n${ex}`, done(right === 4)); };
+          explain(`Em đúng ${right}/4 ý.\n\n${ex}`, done(right === 4, `đúng ${right}/4 ý` + (right < 4 ? "; sai ở: " + rows.map((r, i) => (r.classList.contains("wrong") ? d.items[i] : "")).filter(Boolean).join(" | ") : ""))); };
       } else {
         const r = document.createElement("div"); r.className = "qzRow"; r.innerHTML = `<input type="text" inputmode="decimal" placeholder="Đáp số${d.unit ? " (" + esc(d.unit) + ")" : ""}"><button type="button" class="qzChk">Kiểm tra</button>`; card.append(r);
         const num = x => parseFloat(String(x).replace(/\s/g, "").replace(",", "."));
         r.querySelector("button").onclick = () => { if (card.dataset.done) return; const v = num(r.querySelector("input").value), a = num(d.answer); if (isNaN(v)) return; card.dataset.done = 1;
-          const ok = Math.abs(v - a) <= Math.max(1e-9, Math.abs(a) * 0.01); explain(`Đáp số: ${d.answer}${d.unit ? " " + d.unit : ""}. ${d.explain || ""}`, done(ok)); };
+          const ok = Math.abs(v - a) <= Math.max(1e-9, Math.abs(a) * 0.01); explain(`Đáp số: ${d.answer}${d.unit ? " " + d.unit : ""}. ${d.explain || ""}`, done(ok, "điền: " + v)); };
       }
-      const more = document.createElement("div"); more.className = "askNext"; more.innerHTML = '<button data-q="sim">🎯 Bài khác</button>'; log.append(more);
+      if (!card.dataset.done) lvBar("Làm xong bài này, hoặc đổi sang bài khác:", null);
       log.scrollTop = log.scrollHeight;
     }
     if (direct && o.auto) send(o.mine ? "Đọc bài làm của em và phân tích giúp em: đáp án đúng là gì, vì sao, em đúng/sai ở đâu." : "Phân tích giúp em đáp án đúng của câu này và vì sao.");
     setTimeout(() => ta.focus(), 50);
   }
-  window.LHMAsk = { open, ask, en: { enItem, enBad, enOut, enParse, enSys } };
+  window.LHMAsk = { open, ask, en: { enItem, enBad, enOut, enParse, enSys }, sim: { simLike, simDup } };
 })();
