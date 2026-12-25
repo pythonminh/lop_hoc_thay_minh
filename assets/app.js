@@ -466,6 +466,21 @@
     else if (kind === "oxy") { const cx = ox + cw * s / 2, cy = oy + ch * s / 2; grid(28, "#dbe6f2", 1, cx, cy); line(0, cy, pw, cy, "#1b2a3a", 2); line(cx, 0, cx, ph, "#1b2a3a", 2); }
     g.restore();
   }
+  // Thanh kéo giữa đề và khung nháp/ghi chú: điện thoại dọc kéo lên xuống, màn hình ngang kéo sang hai bên; nhớ vị trí trên máy, bấm đúp về mặc định
+  function draftGrip(card, box) {
+    const g = document.createElement("div"); g.className = "dGrip"; g.tabIndex = 0; g.setAttribute("role", "separator"); g.setAttribute("aria-label", "Kéo để đổi cỡ khung nháp, ghi chú"); g.title = "Kéo để đổi cỡ khung, bấm đúp về mặc định"; g.innerHTML = "<i></i>"; box.prepend(g);
+    const PK = "lhm-draft-size", P = store.get(PK, {}), row = () => card.classList.contains("focus"), lim = v => Math.round(Math.max(row() ? 9 : 18, Math.min(row() ? 88 : 80, v)) * 10) / 10;
+    const put = () => { for (const [k, n] of [["y", "--dqy"], ["x", "--dqx"]]) P[k] ? card.style.setProperty(n, P[k]) : card.style.removeProperty(n); card.classList.toggle("dSized", !!P.y); };
+    const now = () => { const r = card.getBoundingClientRect(), b = box.getBoundingClientRect(); return row() ? (b.top - r.top) / r.height * 100 : (b.left - r.left) / r.width * 100; };
+    const to = v => { P[row() ? "y" : "x"] = lim(v); put(); };
+    let off = null, raf = 0;
+    g.onpointerdown = e => { if (e.button) return; e.preventDefault(); e.stopPropagation(); g.setPointerCapture(e.pointerId); const b = box.getBoundingClientRect(); off = row() ? e.clientY - b.top : e.clientX - b.left; g.classList.add("on"); };
+    g.onpointermove = e => { if (off === null || raf) return; const y = e.clientY, x = e.clientX; raf = requestAnimationFrame(() => { raf = 0; if (off === null) return; const r = card.getBoundingClientRect(); to(row() ? (y - off - r.top) / r.height * 100 : (x - off - r.left) / r.width * 100); }); };
+    g.onpointerup = g.onpointercancel = () => { if (off === null) return; off = null; g.classList.remove("on"); store.set(PK, P); };
+    g.ondblclick = () => { delete P[row() ? "y" : "x"]; put(); store.set(PK, P); };
+    g.onkeydown = e => { const k = { ArrowUp: -4, ArrowLeft: -4, ArrowDown: 4, ArrowRight: 4 }[e.key]; if (k) { e.preventDefault(); e.stopPropagation(); to(now() + k); store.set(PK, P); } };
+    put();
+  }
   function toggleDraft(card) {
     const open = card.querySelector(".draft");
     if (open) { open.remove(); card.querySelector(".draftBtn")?.classList.remove("on"); card.classList.remove("split"); document.body.classList.remove("splitOn"); unfocusDraft(card); return; }
@@ -481,6 +496,7 @@
       <div class="dPane" data-p="note" hidden><textarea placeholder="Ghi chú, tóm tắt, công thức… cho câu này (tự lưu trên máy)"></textarea></div>
       <p class="muted sm dHint">Nháp tự lưu trên máy này, không ảnh hưởng bài làm.</p>`;
     const ref = card.querySelector(".solution") || null; card.insertBefore(box, ref);
+    draftGrip(card, box);
     // điện thoại xoay ngang: câu hỏi bên trái, nháp bên phải (toàn màn hình)
     const LAND = matchMedia("(orientation: landscape) and (max-height: 560px)");
     const split = () => { if (!box.isConnected) return LAND.removeEventListener("change", split); if (card.classList.contains("studio") || card.classList.contains("noteCard")) { card.classList.remove("split"); document.body.classList.remove("splitOn"); return; } const on = LAND.matches || !matchMedia("(orientation: portrait) and (max-width: 820px)").matches; card.classList.toggle("split", on); document.body.classList.toggle("splitOn", on); requestAnimationFrame(() => fit()); };

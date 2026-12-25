@@ -879,3 +879,11 @@ dialog.lvSum{max-width:min(94vw,720px)}.lvTb{max-height:44vh;overflow:auto}.lvPc
 .pdL{max-height:38vh;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}.pdR{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--line)}.pdR:last-child{border:0}dialog .pdR .chk{flex:1;min-width:0;align-items:flex-start;line-height:1.35}dialog .pdR .chk input{flex:none;width:20px;height:20px;margin:0}dialog .pdR .pk{width:58px;padding:6px;font-size:15px;flex:none}.pdR small{color:var(--mute);min-width:28px}
 dialog label.pickBy[hidden]{display:none}
 .byD{margin-top:18px;text-align:left}.byD p{text-align:center}.byD .dchip{border-bottom:1px solid var(--line)}
+
+/* thanh kéo đổi cỡ khung nháp / ghi chú */
+.dGrip{display:none;touch-action:none;user-select:none;-webkit-user-select:none;align-items:center;justify-content:center;background:#e3eefb;flex:none}.dGrip i{background:#7f9dbf;border-radius:99px;pointer-events:none}.dGrip.on,.dGrip:hover{background:#c9dff7}.dGrip:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.q.focus>.draft:not(.big)>.dGrip{display:flex;height:24px;cursor:row-resize}.q.focus>.draft>.dGrip i{width:52px;height:5px}
+.q.focus.dSized>.qTop{flex:0 0 auto;max-height:none;height:calc(var(--dqy)*1dvh)}
+.q.split>.draft:not(.big)>.dGrip{display:flex;position:absolute;left:0;top:0;bottom:0;width:16px;cursor:col-resize;z-index:3}.q.split>.draft:not(.big){padding-left:16px}.q.split>.draft>.dGrip i{width:5px;height:52px}
+.q.split[style*="--dqx"]{grid-template-columns:minmax(0,calc(var(--dqx)*1%)) minmax(0,1fr)}
+.q:is(.studio,.noteCard)>.draft>.dGrip,.noteCard>.draft>.dGrip{display:none!important}.q.studio>.draft{padding-left:0!important}
