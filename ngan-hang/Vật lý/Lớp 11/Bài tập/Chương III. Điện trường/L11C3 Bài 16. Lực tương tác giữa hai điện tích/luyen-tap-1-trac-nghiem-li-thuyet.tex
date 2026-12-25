@@ -350,7 +350,46 @@
 	% ID: L11C3B16-LT022-TN
 	% Mức: TH
 	Hai điện tích điểm $\text{+2Q và -Q}$ được đặt cố định tại hai điểm như hình 11.1. Phải đặt điện tích $q_{0}$ ở vị trí nào thì lực điện do $\text{+2Q và -Q}$ tác dụng lên điện tích $q_{0}$ có thể bằng nhau?
-	\begin{center}\includegraphics[width=0.72\textwidth]{images/l11c3-image876.png}\end{center}
+	\begin{center}
+	\begin{tikzpicture}[scale=1, transform shape, font=\small, >=Stealth]
+	    % Định nghĩa màu sắc
+	    \definecolor{orangeLine}{RGB}{220,130,20}
+	    \definecolor{chargeCircle}{RGB}{120,195,195}
+	    \definecolor{chargeBorder}{RGB}{230,40,40}
+	
+	    % Đường ngang nét đứt màu cam
+	    \draw[orangeLine, dashed, thick] (-1, 0) -- (9, 0);
+	
+	    % Các đường gióng thẳng đứng nét đứt từ các vị trí (1), (2), (3), (4) lên trục
+	    \draw[orangeLine, dashed, thick] (0, 0) -- (0, -1.5);
+	    \draw[orangeLine, dashed, thick] (3, 0) -- (3, -1.5);
+	    \draw[orangeLine, dashed, thick] (5.5, 0) -- (5.5, -1.5);
+	    \draw[orangeLine, dashed, thick] (8, 0) -- (8, -1.5);
+	
+	    % Nhãn các vị trí ở phía dưới
+	    \node at (0, -1.8) {$(1)$};
+	    \node at (3, -1.8) {$(2)$};
+	    \node at (5.5, -1.8) {$(3)$};
+	    \node at (8, -1.8) {$(4)$};
+	
+	    % Điện tích +2Q tại vị trí 1.5
+	    \begin{scope}[shift={(1.5, 0)}]
+	        \fill[chargeCircle] (0,0) circle (0.35cm);
+	        \draw[chargeBorder, thick] (0,0) circle (0.35cm);
+	        \node[chargeBorder, thick] at (0,0) {\bfseries $+$};
+	        \node[above=0.4cm, black, font=\small\bfseries] at (0,0) {$+2Q$};
+	    \end{scope}
+	
+	    % Điện tích -Q tại vị trí 4.25
+	    \begin{scope}[shift={(4.25, 0)}]
+	        \fill[chargeCircle] (0,0) circle (0.35cm);
+	        \draw[chargeBorder, thick] (0,0) circle (0.35cm);
+	        \node[chargeBorder, thick] at (0,0) {\bfseries $-$};
+	        \node[above=0.4cm, black, font=\small\bfseries] at (0,0) {$-Q$};
+	    \end{scope}
+	
+	\end{tikzpicture}
+	\end{center}
 	\choice
 	{Vị trí $(1)$}
 	{\True Vị trí $(2)$}
