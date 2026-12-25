@@ -1,0 +1,106 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 15. Giới hạn của dãy số
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch giáo dục
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Giới hạn hữu hạn của dãy số}
+
+\begin{kienthuc}
+Dãy số $(u_n)$ có \textbf{giới hạn} $0$ khi $n$ dần tới dương vô cực nếu $\left\lvert u_n\right\rvert$ có thể nhỏ hơn một số dương bé tuỳ ý, kể từ một số hạng nào đó trở đi. Kí hiệu $\lim\limits_{n\to+\infty}u_n=0$.
+
+Dãy số $(u_n)$ có giới hạn là số thực $a$ nếu $\lim\limits_{n\to+\infty}(u_n-a)=0$. Kí hiệu $\lim\limits_{n\to+\infty}u_n=a$.
+\end{kienthuc}
+
+\begin{kienthuc}
+\textbf{Một số giới hạn cơ bản}
+\begin{itemize}
+\item $\lim\limits_{n\to+\infty}\dfrac1{n^k}=0$ với $k$ nguyên dương.
+\item $\lim\limits_{n\to+\infty}q^n=0$ nếu $\left\lvert q\right\rvert<1$.
+\item $\lim\limits_{n\to+\infty}c=c$ với $c$ là hằng số.
+\end{itemize}
+\end{kienthuc}
+
+\subsubsection{2. Định lí về giới hạn hữu hạn}
+
+\begin{kienthuc}
+Nếu $\lim u_n=a$ và $\lim v_n=b$ thì:
+\begin{itemize}
+\item $\lim(u_n\pm v_n)=a\pm b$; $\lim(u_nv_n)=ab$.
+\item $\lim\dfrac{u_n}{v_n}=\dfrac ab$ nếu $b\ne0$.
+\item Nếu $u_n\ge0$ với mọi $n$ thì $a\ge0$ và $\lim\sqrt{u_n}=\sqrt a$.
+\end{itemize}
+Viết tắt $\lim u_n$ thay cho $\lim\limits_{n\to+\infty}u_n$.
+\end{kienthuc}
+
+\subsubsection{3. Tổng của cấp số nhân lùi vô hạn}
+
+\begin{kienthuc}
+Cấp số nhân vô hạn có công bội $q$ thoả mãn $\left\lvert q\right\rvert<1$ gọi là \textbf{cấp số nhân lùi vô hạn}. Tổng của nó là
+\[S=u_1+u_1q+u_1q^2+\ldots=\dfrac{u_1}{1-q}.\]
+\end{kienthuc}
+
+\subsubsection{4. Giới hạn vô cực}
+
+\begin{kienthuc}
+$\lim\limits_{n\to+\infty}u_n=+\infty$ nếu $u_n$ có thể lớn hơn một số dương bất kì, kể từ một số hạng nào đó trở đi. $\lim\limits_{n\to+\infty}u_n=-\infty$ nếu $\lim\limits_{n\to+\infty}(-u_n)=+\infty$.
+\begin{itemize}
+\item $\lim n^k=+\infty$ với $k$ nguyên dương; $\lim q^n=+\infty$ nếu $q>1$.
+\item Nếu $\lim u_n=a$ và $\lim v_n=\pm\infty$ thì $\lim\dfrac{u_n}{v_n}=0$.
+\item Nếu $\lim u_n=+\infty$ và $\lim v_n=a>0$ thì $\lim(u_nv_n)=+\infty$.
+\end{itemize}
+\end{kienthuc}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item \textbf{Phân thức}: chia cả tử và mẫu cho luỹ thừa bậc cao nhất của $n$ ở mẫu.
+\item \textbf{Có luỹ thừa $a^n$}: chia cả tử và mẫu cho luỹ thừa có cơ số lớn nhất.
+\item \textbf{Có hiệu chứa căn dạng $\infty-\infty$}: nhân với biểu thức liên hợp hoặc đặt nhân tử chung.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Tính $\lim\dfrac{2n^2-n+1}{n^2+3}$ và $\lim\left(\sqrt{n^2+4n}-n\right)$.
+
+\textit{Lời giải.} $\lim\dfrac{2-\frac1n+\frac1{n^2}}{1+\frac3{n^2}}=2$. $\sqrt{n^2+4n}-n=\dfrac{4n}{\sqrt{n^2+4n}+n}$ $=\dfrac4{\sqrt{1+\frac4n}+1}$, có giới hạn bằng $2$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Viết số thập phân vô hạn tuần hoàn $0{,}(27)$ dưới dạng phân số.
+
+\textit{Lời giải.} $0{,}(27)=0{,}27+0{,}0027+\ldots$ là tổng cấp số nhân lùi vô hạn có $u_1=\dfrac{27}{100}$, $q=\dfrac1{100}$. $S=\dfrac{27}{100}:\dfrac{99}{100}=\dfrac{27}{99}=\dfrac3{11}$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Quả bóng rơi từ độ cao $10$ mét, mỗi lần chạm đất lại nảy lên bằng $\dfrac34$ độ cao trước đó. Tính tổng quãng đường bóng đi được đến khi dừng.
+
+\textit{Lời giải.} Sau lần rơi đầu, mỗi độ cao nảy được đi hai lần (lên và xuống): $S=10+2\cdot\dfrac{7{,}5}{1-\frac34}=10+60=70$ mét.
+\end{vidumau}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Các giới hạn cơ bản của $\dfrac1{n^k}$ và $q^n$.
+\item Tổng của cấp số nhân lùi vô hạn $S=\dfrac{u_1}{1-q}$.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Tính giới hạn của các dãy số đơn giản.
+\item Giải bài toán thực tế về tổng vô hạn: bóng nảy, liều thuốc tích luỹ.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/2d79aa2e}{Dạng: Dãy số có giới hạn bằng định nghĩa} (18 câu).
+\item \href{#/f/7eec6daf}{Dạng: Dãy số có giới hạn hữu hạn} (20 câu).
+\item \href{#/f/003dd243}{Dạng: Dãy số có giới hạn vô cực} (20 câu).
+\item \href{#/f/3ab94d82}{Dạng: Câu hỏi từ đề kiểm tra} (17 câu).
+\end{itemize}
+\end{chuy}

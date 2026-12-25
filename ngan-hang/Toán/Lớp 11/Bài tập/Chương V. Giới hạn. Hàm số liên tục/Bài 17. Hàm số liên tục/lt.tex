@@ -1,0 +1,96 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 17. Hàm số liên tục
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch giáo dục
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Hàm số liên tục tại một điểm}
+
+\begin{kienthuc}
+Hàm số $y=f(x)$ xác định trên khoảng $(a;b)$ chứa $x_0$ \textbf{liên tục tại} $x_0$ nếu
+\[\lim\limits_{x\to x_0}f(x)=f(x_0).\]
+Hàm số không liên tục tại $x_0$ gọi là gián đoạn tại điểm đó.
+\end{kienthuc}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item Tính $f(x_0)$.
+\item Tính $\lim\limits_{x\to x_0}f(x)$. Nếu hàm số cho bởi hai công thức ở hai bên $x_0$ thì tính riêng giới hạn trái và phải.
+\item So sánh: bằng nhau thì liên tục, khác nhau hoặc giới hạn không tồn tại thì gián đoạn.
+\end{enumerate}
+\end{phuongphap}
+
+\subsubsection{2. Hàm số liên tục trên một khoảng, một đoạn}
+
+\begin{kienthuc}
+\begin{itemize}
+\item Liên tục trên khoảng $(a;b)$: liên tục tại mọi điểm của khoảng.
+\item Liên tục trên đoạn $[a;b]$: liên tục trên $(a;b)$, $\lim\limits_{x\to a^+}f(x)=f(a)$ và $\lim\limits_{x\to b^-}f(x)=f(b)$.
+\end{itemize}
+Đồ thị của hàm số liên tục trên một khoảng là một đường liền nét trên khoảng đó.
+\end{kienthuc}
+
+\subsubsection{3. Các tính chất cơ bản}
+
+\begin{kienthuc}
+\begin{itemize}
+\item Hàm đa thức, $y=\sin x$, $y=\cos x$ liên tục trên $\mathbb R$.
+\item Hàm phân thức hữu tỉ, $y=\tan x$, $y=\cot x$, hàm căn thức liên tục trên từng khoảng của tập xác định.
+\item Nếu $f(x)$, $g(x)$ liên tục tại $x_0$ thì tổng, hiệu, tích liên tục tại $x_0$; thương $\dfrac{f(x)}{g(x)}$ liên tục tại $x_0$ nếu $g(x_0)\ne0$.
+\end{itemize}
+\end{kienthuc}
+
+\subsubsection{4. Ứng dụng chứng minh phương trình có nghiệm}
+
+\begin{kienthuc}
+Nếu hàm số $y=f(x)$ \textbf{liên tục trên đoạn} $[a;b]$ và $f(a)\cdot f(b)<0$ thì phương trình $f(x)=0$ có ít nhất một nghiệm thuộc khoảng $(a;b)$.
+\end{kienthuc}
+
+\begin{chuy}
+Phải nêu tính liên tục trước khi kết luận có nghiệm. Nếu $f(a)\cdot f(b)>0$ thì chưa kết luận được gì, phương trình vẫn có thể có nghiệm trong khoảng đó.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Cho $f(x)=\dfrac{x^2-1}{x-1}$ khi $x\ne1$ và $f(1)=m$. Tìm $m$ để hàm số liên tục tại $x=1$.
+
+\textit{Lời giải.} $\lim\limits_{x\to 1}f(x)=\lim\limits_{x\to 1}(x+1)=2$. Hàm số liên tục tại $x=1$ khi $m=2$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Chứng minh phương trình $x^3-3x+1=0$ có ba nghiệm phân biệt thuộc khoảng $(-2;2)$.
+
+\textit{Lời giải.} $f(x)=x^3-3x+1$ liên tục trên $\mathbb R$. $f(-2)=-1$, $f(0)=1$, $f(1)=-1$, $f(2)=3$. Giá trị đổi dấu trên mỗi khoảng $(-2;0)$, $(0;1)$, $(1;2)$ nên mỗi khoảng có ít nhất một nghiệm. Phương trình bậc ba có tối đa ba nghiệm nên có đúng ba nghiệm phân biệt.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Phí gửi xe là $5$ nghìn đồng nếu gửi không quá $2$ giờ, và $8$ nghìn đồng nếu gửi trên $2$ giờ đến $5$ giờ. Hàm số phí theo thời gian có liên tục tại $t=2$ không?
+
+\textit{Lời giải.} Giới hạn bên trái tại $t=2$ là $5$, bên phải là $8$. Hai giới hạn khác nhau nên hàm số gián đoạn tại $t=2$.
+\end{vidumau}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Hàm số liên tục tại $x_0$ khi $\lim\limits_{x\to x_0}f(x)=f(x_0)$.
+\item Hàm số liên tục đổi dấu trên một đoạn thì phương trình $f(x)=0$ có nghiệm.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Xét tính liên tục và tìm tham số để hàm số liên tục.
+\item Chứng minh phương trình có nghiệm.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/de7258f2}{Dạng: Hàm số liên tục tại một điểm, trên một tập} (33 câu).
+\item \href{#/f/cc6692e7}{Dạng: Chứng minh phương trình có nghiệm} (10 câu).
+\item \href{#/f/6a29e555}{Dạng: Câu hỏi từ đề kiểm tra} (11 câu).
+\end{itemize}
+\end{chuy}

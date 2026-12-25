@@ -1,0 +1,117 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 16. Giới hạn của hàm số
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch giáo dục
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Giới hạn hữu hạn tại một điểm}
+
+\begin{kienthuc}
+Cho hàm số $f(x)$ xác định trên khoảng chứa $x_0$ (có thể trừ $x_0$). $\lim\limits_{x\to x_0}f(x)=L$ nếu với dãy số $(x_n)$ bất kì, $x_n\ne x_0$ và $x_n\to x_0$, ta có $f(x_n)\to L$.
+
+Nếu $\lim\limits_{x\to x_0}f(x)=L$ và $\lim\limits_{x\to x_0}g(x)=M$ thì:
+\begin{itemize}
+\item Giới hạn của tổng, hiệu, tích bằng tổng, hiệu, tích các giới hạn: $L\pm M$, $LM$.
+\item Giới hạn của thương $\dfrac{f(x)}{g(x)}$ là $\dfrac LM$ nếu $M\ne0$.
+\item Nếu $f(x)\ge0$ quanh $x_0$ thì $L\ge0$ và $\lim\limits_{x\to x_0}\sqrt{f(x)}=\sqrt L$.
+\end{itemize}
+\end{kienthuc}
+
+\begin{chuy}
+Giới hạn tại $x_0$ không phụ thuộc giá trị $f(x_0)$; hàm số có thể không xác định tại $x_0$ mà vẫn có giới hạn.
+\end{chuy}
+
+\subsubsection{2. Giới hạn một bên}
+
+\begin{kienthuc}
+$\lim\limits_{x\to x_0^+}f(x)$: giới hạn bên phải (xét $x>x_0$). $\lim\limits_{x\to x_0^-}f(x)$: giới hạn bên trái (xét $x<x_0$).
+\[\lim\limits_{x\to x_0}f(x)=L\]
+khi và chỉ khi hai giới hạn một bên đều tồn tại và cùng bằng $L$.
+\end{kienthuc}
+
+\subsubsection{3. Giới hạn hữu hạn tại vô cực}
+
+\begin{kienthuc}
+\begin{itemize}
+\item $\lim\limits_{x\to \pm\infty}c=c$ với $c$ là hằng số.
+\item $\lim\limits_{x\to \pm\infty}\dfrac{c}{x^k}=0$ với $k$ nguyên dương.
+\item Các phép toán tổng, hiệu, tích, thương vẫn đúng khi $x$ dần tới vô cực.
+\end{itemize}
+\end{kienthuc}
+
+\subsubsection{4. Giới hạn vô cực}
+
+\begin{kienthuc}
+\begin{itemize}
+\item $\lim\limits_{x\to a^+}\dfrac1{x-a}=+\infty$; $\lim\limits_{x\to a^-}\dfrac1{x-a}=-\infty$.
+\item $\lim\limits_{x\to +\infty}x^k=+\infty$ với $k$ nguyên dương.
+\item $\lim\limits_{x\to -\infty}x^k$ bằng $+\infty$ nếu $k$ chẵn, bằng $-\infty$ nếu $k$ lẻ.
+\end{itemize}
+Khi tính giới hạn của $\dfrac{f(x)}{g(x)}$ mà $f(x)\to L\ne0$, $g(x)\to0$: kết quả là $+\infty$ hoặc $-\infty$ tuỳ theo dấu của $L$ và dấu của $g(x)$ ở gần điểm đang xét.
+\end{kienthuc}
+
+\subsubsection{5. Khử dạng vô định}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Dạng & Cách làm \\ \hline
+$\dfrac00$, đa thức & Phân tích thành nhân tử, rút gọn $x-x_0$ \\ \hline
+$\dfrac00$, có căn & Nhân với biểu thức liên hợp rồi rút gọn \\ \hline
+$\dfrac\infty\infty$ & Chia tử và mẫu cho luỹ thừa cao nhất của $x$ \\ \hline
+$\infty-\infty$ & Quy đồng, đặt nhân tử chung hoặc nhân liên hợp \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{chuy}
+Khi $x\to-\infty$ thì $\sqrt{x^2}=\left\lvert x\right\rvert=-x$. Quên dấu trừ này là lỗi hay gặp nhất. Mở rộng: $\lim\limits_{x\to 0}\dfrac{\sin x}x=1$.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Tính $\lim\limits_{x\to 2}\dfrac{x^2-4}{x-2}$ và $\lim\limits_{x\to 1}\dfrac{\sqrt{x+3}-2}{x-1}$.
+
+\textit{Lời giải.} $\lim\limits_{x\to 2}\dfrac{(x-2)(x+2)}{x-2}=\lim\limits_{x\to 2}(x+2)=4$. $\dfrac{\sqrt{x+3}-2}{x-1}=\dfrac1{\sqrt{x+3}+2}$ với $x\ne1$, nên giới hạn bằng $\dfrac14$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Tính $\lim\limits_{x\to -\infty}\dfrac{\sqrt{x^2+1}}x$ và $\lim\limits_{x\to 2^+}\dfrac{x+1}{x-2}$.
+
+\textit{Lời giải.} Với $x<0$: $\dfrac{\sqrt{x^2+1}}x=-\sqrt{1+\dfrac1{x^2}}$, có giới hạn bằng $-1$. Khi $x\to2^+$: $x+1\to3>0$, $x-2\to0$ và $x-2>0$ nên giới hạn bằng $+\infty$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Chi phí sản xuất $x$ sản phẩm là $C(x)=50\,000+105x$ (nghìn đồng). Chi phí trung bình mỗi sản phẩm tiến tới đâu khi sản xuất rất nhiều?
+
+\textit{Lời giải.} $\dfrac{C(x)}x=\dfrac{50\,000}x+105$. Khi $x\to+\infty$ giới hạn bằng $105$ nghìn đồng.
+\end{vidumau}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Giới hạn hữu hạn, giới hạn một bên, giới hạn tại vô cực và giới hạn vô cực.
+\item Cách khử các dạng vô định.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Tính giới hạn của hàm phân thức, hàm chứa căn.
+\item Dùng giới hạn để dự đoán xu hướng của chi phí trung bình, nồng độ thuốc.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/7f544a9d}{Dạng: Tìm giới hạn của hàm số bằng cách thay trực tiếp} (12 câu).
+\item \href{#/f/0ad9b559}{Dạng: Tìm giới hạn của hàm số dạng vô định 0/0} (18 câu).
+\item \href{#/f/11f4786c}{Dạng: Tìm giới hạn của hàm số dạng vô định ∞/∞} (20 câu).
+\item \href{#/f/cf02c8cc}{Dạng: Tìm giới hạn của hàm số dạng vô định ∞ – ∞ và 0 × ∞} (16 câu).
+\item \href{#/f/7bb575e7}{Dạng: Tìm giới hạn một bên và giới hạn vô cùng} (20 câu).
+\item \href{#/f/6f1f7c20}{Dạng: Tìm giới hạn hàm lượng giác} (15 câu).
+\item \href{#/f/a96b6137}{Dạng: Câu hỏi từ đề kiểm tra} (36 câu).
+\end{itemize}
+\end{chuy}
