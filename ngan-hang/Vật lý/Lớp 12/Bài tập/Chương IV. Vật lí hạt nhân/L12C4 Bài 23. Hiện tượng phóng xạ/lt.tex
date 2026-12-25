@@ -3,18 +3,113 @@
 % Chương: Chương IV. Vật lí hạt nhân
 % Bài: L12C4 Bài 23. Hiện tượng phóng xạ
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Hiện tượng phóng xạ}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+\textbf{Phóng xạ} là quá trình phân rã \textbf{tự phát} của một hạt nhân không bền vững, phát ra tia phóng xạ và biến đổi thành hạt nhân khác.
+\begin{itemize}
+\item Tính tự phát: không phụ thuộc nhiệt độ, áp suất, trạng thái hoá học.
+\item Tính ngẫu nhiên: không thể biết trước hạt nhân nào sẽ phân rã vào lúc nào.
+\end{itemize}
 \end{kienthuc}
+
+\subsubsection{2. Các tia phóng xạ}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+ & Tia $\alpha$ & Tia $\beta$ & Tia $\gamma$ \\ \hline
+Bản chất & Hạt nhân ${}^4_2\mathrm{He}$ & $\beta^-$: electron; $\beta^+$: positron & Sóng điện từ, bước sóng rất ngắn \\ \hline
+Tốc độ & Cỡ $2\cdot10^7\ \mathrm{m/s}$ & Xấp xỉ tốc độ ánh sáng & Tốc độ ánh sáng \\ \hline
+Ion hoá & Mạnh & Yếu hơn $\alpha$ & Yếu nhất \\ \hline
+Đâm xuyên & Vài $\ \mathrm{cm}$ không khí, tờ giấy chặn được & Vài $\ \mathrm{mm}$ nhôm & Mạnh nhất, cần chì dày hoặc bê tông \\ \hline
+Trong điện trường, từ trường & Lệch & Lệch, $\beta^-$ ngược phía $\alpha$ & Không lệch \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{kienthuc}
+\begin{itemize}
+\item Phóng xạ $\alpha$: ${}^A_Z\mathrm{X}\to{}^{A-4}_{Z-2}\mathrm{Y}+{}^4_2\mathrm{He}$.
+\item Phóng xạ $\beta^-$: ${}^A_Z\mathrm{X}\to{}^{\ A}_{Z+1}\mathrm{Y}+{}^{\ 0}_{-1}\mathrm{e}+{}^0_0\tilde\nu$.
+\item Phóng xạ $\beta^+$: ${}^A_Z\mathrm{X}\to{}^{\ A}_{Z-1}\mathrm{Y}+{}^0_1\mathrm{e}+{}^0_0\nu$.
+\item Phóng xạ $\gamma$: thường đi kèm phóng xạ $\alpha$, $\beta$; $A$ và $Z$ không đổi.
+\end{itemize}
+\end{kienthuc}
+
+\subsubsection{3. Định luật phóng xạ}
+
+\begin{kienthuc}
+\[N=N_0\cdot2^{-\frac tT}=N_0e^{-\lambda t}.\]
+\begin{itemize}
+\item \textbf{Chu kì bán rã} $T$: thời gian để một nửa số hạt nhân ban đầu phân rã.
+\item \textbf{Hằng số phóng xạ}: $\lambda=\dfrac{\ln2}{T}$, đơn vị $\ \mathrm{s^{-1}}$, đặc trưng cho từng chất phóng xạ.
+\item Số hạt nhân đã phân rã: $\Delta N=N_0-N=N_0\left(1-2^{-\frac tT}\right)$.
+\end{itemize}
+\end{kienthuc}
+
+\begin{kienthuc}
+\textbf{Độ phóng xạ} $H$: số hạt nhân phân rã trong một giây, đặc trưng cho tính phóng xạ mạnh hay yếu của lượng chất:
+\[H=\lambda N=H_0\cdot2^{-\frac tT}.\]
+Đơn vị: becơren ($\mathrm{Bq}$), $1\ \mathrm{Ci}=3{,}7\cdot10^{10}\ \mathrm{Bq}$.
+\end{kienthuc}
+
+\subsubsection{4. An toàn phóng xạ}
+
+\begin{kienthuc}
+\begin{itemize}
+\item Nhận biết biển cảnh báo phóng xạ (hình ba cánh quạt, nền vàng) và không tự ý vào khu vực đó.
+\item Giữ khoảng cách đủ xa nguồn phóng xạ.
+\item Giảm thời gian tiếp xúc.
+\item Dùng tấm chắn phù hợp (chì, bê tông), mặc đồ bảo hộ.
+\end{itemize}
+\end{kienthuc}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Iodine ${}^{131}_{\ 53}\mathrm{I}$ có chu kì bán rã $8$ ngày. Ban đầu có $40\ \mathrm{mg}$. Sau $24$ ngày còn lại bao nhiêu?
+
+\textit{Lời giải.} $\dfrac tT=3$. $m=m_0\cdot2^{-3}=\dfrac{40}{8}=5{,}0\ \mathrm{mg}$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Tính độ phóng xạ của $1{,}0\ \mathrm{\mu g}$ ${}^{131}_{\ 53}\mathrm{I}$, lấy $M=131\ \mathrm{g/mol}$.
+
+\textit{Lời giải.} $N=\dfrac{1{,}0\cdot10^{-6}}{131}\cdot6{,}02\cdot10^{23}$ $\approx4{,}6\cdot10^{15}$. $\lambda=\dfrac{\ln2}{8\cdot86\,400}\approx1{,}0\cdot10^{-6}\ \mathrm{s^{-1}}$. $H=\lambda N\approx4{,}6\cdot10^9\ \mathrm{Bq}$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Phóng xạ có tính tự phát và ngẫu nhiên; ba loại tia $\alpha$, $\beta$, $\gamma$.
+\item Định luật phóng xạ $N=N_0\cdot2^{-\frac tT}$ và độ phóng xạ $H=\lambda N$.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Nhận biết biển báo phóng xạ và thực hiện nguyên tắc an toàn.
+\item Tính lượng chất phóng xạ còn lại sau một thời gian.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/b9cb4685}{Bài tập} (162 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/b9cb4685?c=1}{Nhận biết hiện tượng phóng xạ và các tia phóng xạ}
+\item \href{#/f/b9cb4685?c=21}{Viết phương trình phóng xạ và xác định hạt nhân con}
+\item \href{#/f/b9cb4685?c=41}{Vận dụng định luật phóng xạ theo số hạt và khối lượng}
+\item \href{#/f/b9cb4685?c=61}{Tính chu kì bán rã, hằng số phóng xạ và tuổi mẫu vật}
+\item \href{#/f/b9cb4685?c=81}{Tính độ phóng xạ và khai thác đồ thị phóng xạ}
+\item \href{#/f/b9cb4685?c=101}{Ứng dụng, ảnh hưởng và an toàn phóng xạ}
+\end{itemize}
+\item \href{#/f/8b6f4764}{Luyện tập 1: Trắc nghiệm lí thuyết} (70 câu).
+\item \href{#/f/a96b4b12}{Luyện tập 2: Trắc nghiệm tính toán} (34 câu).
+\item \href{#/f/f94c27eb}{Luyện tập 3: Đúng sai} (30 câu).
+\item \href{#/f/78b27cf1}{Luyện tập 4: Trả lời ngắn} (26 câu).
+\end{itemize}
+\end{chuy}

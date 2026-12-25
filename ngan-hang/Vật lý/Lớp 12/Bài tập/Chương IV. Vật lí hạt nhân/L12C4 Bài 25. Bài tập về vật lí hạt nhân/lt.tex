@@ -3,18 +3,80 @@
 % Chương: Chương IV. Vật lí hạt nhân
 % Bài: L12C4 Bài 25. Bài tập về vật lí hạt nhân
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
-\begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
-\end{kienthuc}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Hệ thống kiến thức}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Nội dung & Công thức \\ \hline
+Cấu tạo hạt nhân ${}^A_Z\mathrm{X}$ & $Z$ proton, $N=A-Z$ neutron \\ \hline
+Số hạt nhân trong khối lượng $m$ & $N=\dfrac mMN_A$ \\ \hline
+Độ hụt khối & $\Delta m=Zm_p+(A-Z)m_n-m_X$ \\ \hline
+Năng lượng liên kết & $E_{lk}=\Delta mc^2$, $E_{lkr}=\dfrac{E_{lk}}{A}$ \\ \hline
+Năng lượng phản ứng & $W=(m_{\text{trước}}-m_{\text{sau}})c^2$ \\ \hline
+Định luật phóng xạ & $N=N_0\cdot2^{-\frac tT}$ \\ \hline
+Độ phóng xạ & $H=\lambda N$, $\lambda=\dfrac{\ln2}{T}$ \\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection{2. Phương pháp giải}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item \textbf{Viết phương trình}: dùng bảo toàn số nucleon và bảo toàn điện tích để tìm hạt chưa biết.
+\item \textbf{Tính năng lượng}: tính hiệu khối lượng theo $\ \mathrm{u}$, giữ đủ chữ số thập phân, rồi nhân $931{,}5\ \mathrm{MeV}$.
+\item \textbf{Phóng xạ}: lập tỉ số $\dfrac tT$. Nếu là số nguyên thì nhẩm theo luỹ thừa của $2$, nếu không thì dùng lôgarit: $t=T\log_2\dfrac{N_0}{N}$.
+\item \textbf{Xác định tuổi}: so sánh độ phóng xạ của mẫu cổ với mẫu mới cùng loại, cùng khối lượng.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{chuy}
+Khối lượng hạt nhân con tạo thành: $m_{\text{con}}=\Delta N\cdot\dfrac{A_{\text{con}}}{N_A}$, không bằng khối lượng chất mẹ đã phân rã (trừ phóng xạ $\beta$ thì xấp xỉ bằng). Không nhầm lượng \textbf{còn lại} với lượng \textbf{đã phân rã}.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Độ phóng xạ của carbon 14 trong một tượng gỗ cổ bằng $25\%$ độ phóng xạ của mẫu gỗ cùng loại, cùng khối lượng vừa mới chặt. Chu kì bán rã của carbon 14 là $5\,730$ năm. Tính tuổi của tượng gỗ.
+
+\textit{Lời giải.} $\dfrac{H}{H_0}=0{,}25=2^{-2}$ nên $t=2T=11\,460$ năm.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Hạt nhân ${}^{238}_{\ 92}\mathrm{U}$ sau một chuỗi phóng xạ $\alpha$ và $\beta^-$ biến thành ${}^{206}_{\ 82}\mathrm{Pb}$. Tính số lần phóng xạ mỗi loại.
+
+\textit{Lời giải.} Số khối: $238=206+4x$ nên $x=8$ lần phóng xạ $\alpha$. Điện tích: $92=82+2\cdot8-y$ nên $y=6$ lần phóng xạ $\beta^-$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Hệ thống công thức của chương Vật lí hạt nhân.
+\item Các bước giải bài toán phản ứng hạt nhân và phóng xạ.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Xác định tuổi cổ vật bằng carbon 14.
+\item Giải thích các vấn đề thực tế liên quan đến phóng xạ và năng lượng hạt nhân.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/9c2c9c08}{Bài tập} (189 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/9c2c9c08?c=1}{Bài toán vận dụng cao kết hợp nhiều nội dung của Chương IV}
+\item \href{#/f/9c2c9c08?c=21}{Tổng hợp cấu trúc hạt nhân và đồng vị}
+\item \href{#/f/9c2c9c08?c=41}{Tổng hợp độ hụt khối, năng lượng liên kết và độ bền vững}
+\item \href{#/f/9c2c9c08?c=61}{Tổng hợp phương trình và năng lượng phản ứng hạt nhân}
+\item \href{#/f/9c2c9c08?c=81}{Tổng hợp định luật phóng xạ, độ phóng xạ và đồ thị}
+\item \href{#/f/9c2c9c08?c=101}{Tổng hợp phân hạch, nhiệt hạch và công nghiệp hạt nhân}
+\end{itemize}
+\item \href{#/f/d574e53c}{Luyện tập 1: Tổng hợp} (10 câu).
+\end{itemize}
+\end{chuy}

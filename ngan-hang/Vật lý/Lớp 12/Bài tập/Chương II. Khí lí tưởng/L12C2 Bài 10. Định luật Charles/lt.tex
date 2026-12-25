@@ -3,18 +3,90 @@
 % Chương: Chương II. Khí lí tưởng
 % Bài: L12C2 Bài 10. Định luật Charles
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Định luật Charles}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+\textbf{Quá trình đẳng áp} là quá trình biến đổi trạng thái khi áp suất giữ không đổi.
+
+Khi áp suất của một khối lượng khí xác định giữ không đổi thì thể tích của khí \textbf{tỉ lệ thuận} với nhiệt độ tuyệt đối của nó:
+\[\dfrac VT=\text{hằng số}\quad\text{hay}\quad\dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}.\]
 \end{kienthuc}
+
+\begin{chuy}
+Phải đổi nhiệt độ ra kelvin: $T(\ \mathrm{K})=t(^\circ\mathrm{C})+273$. Thể tích \textbf{không} tỉ lệ thuận với nhiệt độ Celsius: khí nóng từ $20^\circ\mathrm{C}$ lên $40^\circ\mathrm{C}$ thì thể tích không tăng gấp đôi.
+\end{chuy}
+
+\subsubsection{2. Đường đẳng áp}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Hệ toạ độ & Dạng đường đẳng áp \\ \hline
+$(V,T)$ & Đoạn thẳng có phần kéo dài qua gốc toạ độ \\ \hline
+$(V,t)$ với $t$ theo $^\circ\mathrm{C}$ & Đoạn thẳng có phần kéo dài cắt trục $t$ tại $-273^\circ\mathrm{C}$ \\ \hline
+$(p,V)$ hoặc $(p,T)$ & Đoạn thẳng vuông góc với trục $p$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{chuy}
+Cùng một lượng khí, trong hệ $(V,T)$ đường có độ dốc lớn hơn ứng với áp suất \textbf{nhỏ hơn}.
+\end{chuy}
+
+\subsubsection{3. Thí nghiệm minh hoạ}
+
+\begin{kienthuc}
+\begin{enumerate}
+\item Dùng xi lanh thuỷ tinh có pit-tông nhẹ, dễ dịch chuyển, chứa một lượng khí. Áp suất khí luôn cân bằng với áp suất khí quyển.
+\item Nhúng xi lanh vào nước nóng, chờ cân bằng nhiệt, đọc thể tích $V$ và nhiệt độ $t$.
+\item Để nước nguội dần, đọc nhiều cặp số liệu, tính $\dfrac VT$ và vẽ đồ thị.
+\end{enumerate}
+\end{kienthuc}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Một lượng khí ở $27^\circ\mathrm{C}$ có thể tích $6{,}0\ \mathrm{l}$. Đun nóng đẳng áp đến $77^\circ\mathrm{C}$. Tính thể tích khí khi đó.
+
+\textit{Lời giải.} $T_1=300\ \mathrm{K}$, $T_2=350\ \mathrm{K}$. $V_2=V_1\dfrac{T_2}{T_1}=6{,}0\cdot\dfrac{350}{300}=7{,}0\ \mathrm{l}$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Định luật Charles: ở áp suất không đổi, $\dfrac VT$ không đổi.
+\item Phải dùng nhiệt độ tuyệt đối khi áp dụng định luật.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Giải thích vì sao khinh khí cầu bay lên khi đốt nóng không khí bên trong.
+\item Giải thích vì sao quả bóng bàn bị móp phồng lại khi thả vào nước nóng.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/aac6eb2f}{Dạng: Bài toán áp dụng định luật Charles tính toán thông số trạng thái (V,T)} (64 câu).
+\item \href{#/f/5460a692}{Dạng: Bài toán tổng hợp về quá trình đẳng nhiệt} (14 câu).
+\item \href{#/f/27ff9278}{Dạng: Đồ thị đẳng nhiệt trên các hệ tọa độ} (16 câu).
+\item \href{#/f/d0e4594f}{Dạng: Tính áp suất, thể tích trong quá trình đẳng nhiệt} (58 câu).
+\item \href{#/f/f347871e}{Dạng: Ứng dụng định luật Boyle trong bơm, xi lanh và đời sống} (17 câu).
+\item \href{#/f/338b99ca}{Bài tập} (165 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/338b99ca?c=1}{Bài toán tổng hợp về quá trình đẳng áp}
+\item \href{#/f/338b99ca?c=3}{Tính thể tích và nhiệt độ trong quá trình đẳng áp}
+\item \href{#/f/338b99ca?c=4}{Nhận biết quá trình đẳng áp và định luật Charles}
+\item \href{#/f/338b99ca?c=5}{Đồ thị đẳng áp trên các hệ tọa độ}
+\item \href{#/f/338b99ca?c=17}{Khối lượng riêng của chất khí trong quá trình đẳng áp}
+\item \href{#/f/338b99ca?c=26}{Cột khí bị giam bởi giọt chất lỏng trong ống tiết diện đều}
+\item \href{#/f/338b99ca?c=31}{Ứng dụng định luật Charles trong thực tế}
+\end{itemize}
+\item \href{#/f/79f1276f}{Luyện tập 1: Trắc nghiệm} (11 câu).
+\item \href{#/f/c7a2465b}{Luyện tập 2: Đúng sai} (3 câu).
+\item \href{#/f/46d8c0cb}{Luyện tập 3: Trả lời ngắn} (3 câu).
+\end{itemize}
+\end{chuy}

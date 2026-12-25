@@ -3,18 +3,77 @@
 % Chương: Chương II. Khí lí tưởng
 % Bài: L12C2 Bài 12. Áp suất khí theo mô hình động học phân tử
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Áp suất khí theo mô hình động học phân tử}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+Các phân tử khí chuyển động hỗn loạn, va chạm đàn hồi vào thành bình và tác dụng lực lên thành bình. Rất nhiều va chạm liên tiếp tạo nên áp suất ổn định. Áp suất tăng khi:
+\begin{itemize}
+\item Số phân tử trong một đơn vị thể tích tăng: va chạm nhiều hơn.
+\item Các phân tử chuyển động nhanh hơn: mỗi va chạm mạnh hơn và số va chạm nhiều hơn.
+\end{itemize}
 \end{kienthuc}
+
+\subsubsection{2. Hệ thức tính áp suất}
+
+\begin{kienthuc}
+Xét một phân tử khối lượng $m$, tốc độ $v$ bay vuông góc vào thành của hình lập phương cạnh $l$: động lượng thay đổi $2mv$ sau mỗi va chạm, hai va chạm liên tiếp lên cùng một thành cách nhau $\dfrac{2l}{v}$, nên lực trung bình là $\dfrac{mv^2}{l}$. Do các phân tử chuyển động theo ba chiều như nhau, trung bình chỉ $\dfrac13$ đóng góp cho mỗi phương:
+\[p=\dfrac13\mu m\overline{v^2}=\dfrac23\mu\overline{W_{\text{đ}}},\]
+với $\mu=\dfrac NV$ là mật độ phân tử (có tài liệu kí hiệu là $n$), $\overline{v^2}$ là trung bình của bình phương tốc độ. Dùng khối lượng riêng $\rho=\mu m$: $p=\dfrac13\rho\overline{v^2}$.
+\end{kienthuc}
+
+\subsubsection{3. Động năng trung bình và nhiệt độ}
+
+\begin{kienthuc}
+So sánh với $pV=nRT$ được
+\[\overline{W_{\text{đ}}}=\dfrac32kT,\]
+với $k=\dfrac{R}{N_A}\approx1{,}38\cdot10^{-23}\ \mathrm{J/K}$ là \textbf{hằng số Boltzmann}. Động năng tịnh tiến trung bình của phân tử tỉ lệ thuận với nhiệt độ tuyệt đối.
+\end{kienthuc}
+
+\begin{chuy}
+Ở cùng nhiệt độ, mọi khí lí tưởng có cùng động năng tịnh tiến trung bình; phân tử nhẹ hơn chuyển động nhanh hơn. Căn bậc hai của $\overline{v^2}$: $v_c=\sqrt{\dfrac{3kT}{m}}=\sqrt{\dfrac{3RT}{M}}$, với $M$ tính theo $\ \mathrm{kg/mol}$.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Tính động năng tịnh tiến trung bình của phân tử khí ở $27^\circ\mathrm{C}$ và giá trị $v_c$ của khí nitrogen, $M=28\ \mathrm{g/mol}$.
+
+\textit{Lời giải.} $\overline{W_{\text{đ}}}=\dfrac32\cdot1{,}38\cdot10^{-23}\cdot300$ $\approx6{,}2\cdot10^{-21}\ \mathrm{J}$. $v_c=\sqrt{\dfrac{3\cdot8{,}31\cdot300}{0{,}028}}$ $\approx5{,}2\cdot10^2\ \mathrm{m/s}$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Áp suất khí $p=\dfrac13\mu m\overline{v^2}$ do các phân tử va chạm vào thành bình.
+\item Động năng tịnh tiến trung bình $\overline{W_{\text{đ}}}=\dfrac32kT$.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Giải thích sự thay đổi áp suất khi nén khí, khi đun nóng khí bằng chuyển động phân tử.
+\item So sánh tốc độ phân tử của các khí khác nhau ở cùng nhiệt độ.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/301e2089}{Dạng: Giải thích áp suất khí bằng va chạm phân tử} (17 câu).
+\item \href{#/f/88a210aa}{Bài tập} (133 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/88a210aa?c=1}{Bài toán thực tế về áp suất khí theo mô hình động học phân tử}
+\item \href{#/f/88a210aa?c=16}{Công thức áp suất theo khối lượng riêng và tốc độ phân tử}
+\item \href{#/f/88a210aa?c=35}{Liên hệ áp suất với động năng tịnh tiến trung bình}
+\item \href{#/f/88a210aa?c=55}{Nguồn gốc áp suất khí và va chạm phân tử}
+\item \href{#/f/88a210aa?c=75}{So sánh chuyển động nhiệt của các loại khí}
+\item \href{#/f/88a210aa?c=90}{Tính tốc độ căn quân phương của phân tử khí}
+\end{itemize}
+\item \href{#/f/c2257027}{Luyện tập 1: Trắc nghiệm lí thuyết} (16 câu).
+\item \href{#/f/b5ed13e1}{Luyện tập 2: Trắc nghiệm tính toán} (10 câu).
+\item \href{#/f/c8c0092e}{Luyện tập 3: Đúng sai} (7 câu).
+\item \href{#/f/e877c1d4}{Luyện tập 4: Trả lời ngắn} (10 câu).
+\end{itemize}
+\end{chuy}

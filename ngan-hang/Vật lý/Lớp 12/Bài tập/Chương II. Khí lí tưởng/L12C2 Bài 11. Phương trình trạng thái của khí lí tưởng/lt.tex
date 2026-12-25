@@ -3,18 +3,84 @@
 % Chương: Chương II. Khí lí tưởng
 % Bài: L12C2 Bài 11. Phương trình trạng thái của khí lí tưởng
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Thiết lập phương trình trạng thái}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+Một lượng khí xác định chuyển từ trạng thái 1 $(p_1,V_1,T_1)$ sang trạng thái 2 $(p_2,V_2,T_2)$ có thể đi qua trạng thái trung gian: đẳng nhiệt (định luật Boyle) rồi đẳng áp (định luật Charles). Kết quả:
+\[\dfrac{pV}{T}=\text{hằng số}\quad\text{hay}\quad\dfrac{p_1V_1}{T_1}=\dfrac{p_2V_2}{T_2}.\]
 \end{kienthuc}
+
+\subsubsection{2. Phương trình Clapeyron}
+
+\begin{kienthuc}
+Với $n$ mol khí lí tưởng:
+\[pV=nRT=\dfrac mMRT,\]
+trong đó $R\approx8{,}31\ \mathrm{J/(mol\cdot K)}$ là hằng số khí lí tưởng.
+\end{kienthuc}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Quá trình & Điều kiện & Hệ thức \\ \hline
+Đẳng nhiệt & $T$ không đổi & $p_1V_1=p_2V_2$ \\ \hline
+Đẳng áp & $p$ không đổi & $\dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}$ \\ \hline
+Đẳng tích & $V$ không đổi & $\dfrac{p_1}{T_1}=\dfrac{p_2}{T_2}$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{chuy}
+Dùng $pV=nRT$ thì phải đổi $p$ ra $\ \mathrm{Pa}$, $V$ ra $\ \mathrm{m^3}$, $T$ ra $\ \mathrm{K}$. Dùng dạng tỉ số thì $p$, $V$ chỉ cần cùng đơn vị ở hai vế, còn $T$ \textbf{luôn} là kelvin. Dạng tỉ số chỉ đúng khi lượng khí không đổi.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Khí trong xi lanh động cơ có thể tích $2{,}0\ \mathrm{l}$, áp suất $1{,}0\cdot10^5\ \mathrm{Pa}$, nhiệt độ $27^\circ\mathrm{C}$ được nén còn $0{,}50\ \mathrm{l}$, nhiệt độ tăng đến $177^\circ\mathrm{C}$. Tính áp suất khí khi đó.
+
+\textit{Lời giải.} $T_1=300\ \mathrm{K}$, $T_2=450\ \mathrm{K}$. $p_2=p_1\dfrac{V_1}{V_2}\cdot\dfrac{T_2}{T_1}$ $=1{,}0\cdot10^5\cdot4{,}0\cdot1{,}5=6{,}0\cdot10^5\ \mathrm{Pa}$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Bình kín $10\ \mathrm{l}$ chứa $0{,}40\ \mathrm{mol}$ khí ở $27^\circ\mathrm{C}$. Tính áp suất của khí.
+
+\textit{Lời giải.} $p=\dfrac{nRT}{V}=\dfrac{0{,}40\cdot8{,}31\cdot300}{0{,}010}$ $\approx1{,}0\cdot10^5\ \mathrm{Pa}$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Phương trình trạng thái $\dfrac{pV}{T}$ không đổi với một lượng khí xác định.
+\item Phương trình Clapeyron $pV=nRT$.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Giải thích vì sao không nên để bình xịt, bật lửa gần nguồn nhiệt.
+\item Giải thích vì sao áp suất lốp xe tăng khi xe chạy đường dài.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/03b4871b}{Dạng: Các thông số trạng thái của một lượng khí} (47 câu).
+\item \href{#/f/93632426}{Bài tập} (243 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/93632426?c=1}{Bài toán thực tế dùng phương trình trạng thái}
+\item \href{#/f/93632426?c=3}{Áp dụng phương trình Clapeyron pV = nRT}
+\item \href{#/f/93632426?c=7}{Biến đổi trạng thái của một lượng khí xác định}
+\item \href{#/f/93632426?c=8}{Nhận biết phương trình trạng thái của khí lí tưởng}
+\item \href{#/f/93632426?c=15}{Xác định số mol, khối lượng và khối lượng riêng của khí}
+\item \href{#/f/93632426?c=36}{Xác định sự biến thiên khối lượng riêng của chất khí}
+\item \href{#/f/93632426?c=41}{Tính các thông số trạng thái p, V, T}
+\item \href{#/f/93632426?c=122}{Đồ thị và các quá trình biến đổi trạng thái liên tiếp}
+\end{itemize}
+\item \href{#/f/d74ebf49}{Luyện tập 1: Trắc nghiệm lí thuyết} (26 câu).
+\item \href{#/f/0013e7a3}{Luyện tập 2: Trắc nghiệm tính toán} (14 câu).
+\item \href{#/f/653a24b4}{Luyện tập 3: Đúng sai} (16 câu).
+\item \href{#/f/d48e6176}{Luyện tập 4: Trả lời ngắn} (20 câu).
+\end{itemize}
+\end{chuy}

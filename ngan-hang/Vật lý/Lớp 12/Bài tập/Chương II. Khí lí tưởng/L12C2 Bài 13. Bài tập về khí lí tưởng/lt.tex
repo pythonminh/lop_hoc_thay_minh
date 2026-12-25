@@ -3,18 +3,86 @@
 % Chương: Chương II. Khí lí tưởng
 % Bài: L12C2 Bài 13. Bài tập về khí lí tưởng
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
-\begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
-\end{kienthuc}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Hệ thống kiến thức}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Nội dung & Công thức \\ \hline
+Lượng chất & $n=\dfrac mM=\dfrac{N}{N_A}$ \\ \hline
+Đẳng nhiệt (Boyle) & $p_1V_1=p_2V_2$ \\ \hline
+Đẳng áp (Charles) & $\dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}$ \\ \hline
+Đẳng tích & $\dfrac{p_1}{T_1}=\dfrac{p_2}{T_2}$ \\ \hline
+Phương trình trạng thái & $\dfrac{p_1V_1}{T_1}=\dfrac{p_2V_2}{T_2}$ \\ \hline
+Phương trình Clapeyron & $pV=nRT$ \\ \hline
+Áp suất theo mô hình phân tử & $p=\dfrac13\mu m\overline{v^2}$ \\ \hline
+Động năng trung bình & $\overline{W_{\text{đ}}}=\dfrac32kT$ \\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection{2. Phương pháp giải}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item Xác định lượng khí khảo sát và kiểm tra lượng khí có thay đổi không.
+\item Ghi các thông số $p$, $V$, $T$ của từng trạng thái, đổi nhiệt độ ra kelvin.
+\item Nhận ra thông số nào không đổi để chọn định luật. Nếu cả ba thông số đổi thì dùng phương trình trạng thái.
+\item Nếu lượng khí thay đổi (bơm thêm, thoát bớt) thì dùng $pV=nRT$ cho từng trạng thái.
+\item Tính, kiểm tra đơn vị và tính hợp lí.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{chuy}
+Pit-tông di chuyển tự do, cân bằng: áp suất khí $p=p_0+\dfrac{mg}{S}$ (xi lanh thẳng đứng, pit-tông ở phía trên khí). Ở độ sâu $h$ trong chất lỏng: $p=p_0+\rho gh$.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Bọt khí ở đáy hồ sâu $10\ \mathrm{m}$, nhiệt độ $7^\circ\mathrm{C}$, nổi lên mặt nước có nhiệt độ $27^\circ\mathrm{C}$. Lấy $p_0=1{,}0\cdot10^5\ \mathrm{Pa}$, $\rho=1\,000\ \mathrm{kg/m^3}$, $g=10\ \mathrm{m/s^2}$. Thể tích bọt khí tăng bao nhiêu lần?
+
+\textit{Lời giải.} $p_1=p_0+\rho gh=2{,}0\cdot10^5\ \mathrm{Pa}$, $T_1=280\ \mathrm{K}$, $T_2=300\ \mathrm{K}$. $\dfrac{V_2}{V_1}=\dfrac{p_1T_2}{p_2T_1}=\dfrac{2{,}0\cdot300}{1{,}0\cdot280}\approx2{,}1$ lần.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Mỗi lần bơm đưa được $80\ \mathrm{cm^3}$ không khí ở áp suất $1{,}0\cdot10^5\ \mathrm{Pa}$ vào săm xe. Săm có thể tích $2{,}0\ \mathrm{l}$, lúc đầu không có khí. Sau $50$ lần bơm, áp suất khí trong săm là bao nhiêu? Coi nhiệt độ không đổi.
+
+\textit{Lời giải.} Tổng thể tích khí ở áp suất ban đầu: $50\cdot0{,}080=4{,}0\ \mathrm{l}$. $p=\dfrac{1{,}0\cdot10^5\cdot4{,}0}{2{,}0}=2{,}0\cdot10^5\ \mathrm{Pa}$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Hệ thống công thức của chương Khí lí tưởng.
+\item Cách chọn định luật phù hợp với từng quá trình.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Giải bài toán nhiều quá trình và chuyển đổi đồ thị giữa các hệ toạ độ.
+\item Giải thích các hiện tượng thực tế về chất khí.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/65721482}{Dạng: Đồ thị quá trình nhiệt} (3 câu).
+\item \href{#/f/ea67acf0}{Dạng: Nhận diện quá trình nhiệt động từ đồ thị và dữ kiện} (18 câu).
+\item \href{#/f/3457ee4e}{Bài tập} (132 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/3457ee4e?c=1}{Bài toán phương trình trạng thái và Clapeyron}
+\item \href{#/f/3457ee4e?c=16}{Bài toán quá trình đẳng nhiệt}
+\item \href{#/f/3457ee4e?c=31}{Bài toán quá trình đẳng tích}
+\item \href{#/f/3457ee4e?c=46}{Bài toán quá trình đẳng áp}
+\item \href{#/f/3457ee4e?c=61}{Bài toán tổng hợp, đồ thị và thực tiễn về khí lí tưởng}
+\item \href{#/f/3457ee4e?c=76}{Nhận diện và lựa chọn định luật khí phù hợp}
+\end{itemize}
+\item \href{#/f/56581b5f}{Luyện tập 1: Trắc nghiệm} (17 câu).
+\item \href{#/f/2c211beb}{Luyện tập 2: Đúng sai} (8 câu).
+\item \href{#/f/ce20b95b}{Luyện tập 3: Trả lời ngắn} (8 câu).
+\end{itemize}
+\end{chuy}

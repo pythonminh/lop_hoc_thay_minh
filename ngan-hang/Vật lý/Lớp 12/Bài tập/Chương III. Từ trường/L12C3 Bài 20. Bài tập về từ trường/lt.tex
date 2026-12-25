@@ -3,18 +3,95 @@
 % Chương: Chương III. Từ trường
 % Bài: L12C3 Bài 20. Bài tập về từ trường
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Hệ thống kiến thức}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Nội dung & Công thức \\ \hline
+Lực từ lên đoạn dây dẫn & $F=BIL\sin\theta$ \\ \hline
+Từ thông qua khung $N$ vòng & $\Phi=NBS\cos\alpha$ \\ \hline
+Suất điện động cảm ứng & $e_c=-\dfrac{\Delta\Phi}{\Delta t}$ \\ \hline
+Suất điện động xoay chiều & $E_0=\omega NBS$ \\ \hline
+Giá trị hiệu dụng & $I=\dfrac{I_0}{\sqrt2}$, $U=\dfrac{U_0}{\sqrt2}$ \\ \hline
+Máy biến áp lí tưởng & $\dfrac{U_1}{U_2}=\dfrac{N_1}{N_2}=\dfrac{I_2}{I_1}$ \\ \hline
+Sóng điện từ & $\lambda=\dfrac cf$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{chuy}
+$\theta$ là góc giữa $\vec B$ và chiều dòng điện; $\alpha$ là góc giữa $\vec B$ và \textbf{pháp tuyến} $\vec n$ của khung. Nếu đề cho góc giữa $\vec B$ và mặt phẳng khung là $\beta$ thì $\alpha=90^\circ-\beta$.
+\end{chuy}
+
+\subsubsection{2. Các quy tắc xác định chiều}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+\begin{itemize}
+\item \textbf{Nắm tay phải}: chiều đường sức từ của dòng điện thẳng, của ống dây.
+\item \textbf{Bàn tay trái}: chiều lực từ. Đường sức từ xuyên vào lòng bàn tay, chiều từ cổ tay đến ngón giữa là chiều dòng điện, ngón cái choãi ra chỉ chiều lực từ.
+\item \textbf{Định luật Lenz}: dòng điện cảm ứng có chiều sao cho từ trường của nó chống lại sự biến thiên từ thông đã sinh ra nó.
+\end{itemize}
 \end{kienthuc}
+
+\subsubsection{3. Phương pháp giải}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item Vẽ hình, xác định $\vec B$, chiều dòng điện hoặc pháp tuyến của khung.
+\item Chọn công thức theo hiện tượng: lực từ, từ thông, cảm ứng, dòng xoay chiều.
+\item Đổi đơn vị: diện tích ra $\ \mathrm{m^2}$, chiều dài ra $\ \mathrm{m}$, tốc độ quay ra $\ \mathrm{rad/s}$.
+\item Dùng quy tắc để tìm chiều, rồi kiểm tra kết quả.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Đoạn dây dài $40\ \mathrm{cm}$ mang dòng điện $5{,}0\ \mathrm{A}$ đặt trong từ trường đều $B=0{,}20\ \mathrm{T}$. Tính lực từ khi dây vuông góc với $\vec B$ và khi dây hợp với $\vec B$ góc $30^\circ$.
+
+\textit{Lời giải.} Vuông góc: $F=0{,}20\cdot5{,}0\cdot0{,}40=0{,}40\ \mathrm{N}$. Góc $30^\circ$: $F=0{,}40\cdot\sin30^\circ=0{,}20\ \mathrm{N}$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Khung dây $100$ vòng, diện tích $50\ \mathrm{cm^2}$, đặt vuông góc với đường sức từ. Cảm ứng từ giảm đều từ $0{,}40\ \mathrm{T}$ về $0$ trong $0{,}10\ \mathrm{s}$. Tính độ lớn suất điện động cảm ứng.
+
+\textit{Lời giải.} $\left\lvert e_c\right\rvert=\dfrac{NS\left\lvert\Delta B\right\rvert}{\Delta t}=\dfrac{100\cdot5{,}0\cdot10^{-3}\cdot0{,}40}{0{,}10}$ $=2{,}0\ \mathrm{V}$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Khung dây $200$ vòng, diện tích $100\ \mathrm{cm^2}$, quay đều $50$ vòng mỗi giây trong từ trường đều $B=0{,}10\ \mathrm{T}$ quanh trục vuông góc với $\vec B$. Tính suất điện động cực đại và hiệu dụng.
+
+\textit{Lời giải.} $\omega=100\pi\ \mathrm{rad/s}$. $E_0=\omega NBS=100\pi\cdot200\cdot0{,}10\cdot0{,}010$ $=20\pi\approx62{,}8\ \mathrm{V}$. $E=\dfrac{E_0}{\sqrt2}\approx44{,}4\ \mathrm{V}$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Hệ thống công thức của chương Từ trường.
+\item Các quy tắc xác định chiều lực từ, đường sức từ, dòng điện cảm ứng.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Giải bài toán tổng hợp về lực từ, cảm ứng điện từ, dòng điện xoay chiều.
+\item Giải thích hoạt động của động cơ điện, máy phát điện, bếp từ.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/f6c7821a}{Bài tập} (324 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/f6c7821a?c=1}{Bài toán vận dụng cao kết hợp nhiều nội dung của Chương III}
+\item \href{#/f/f6c7821a?c=21}{Tổng hợp lực từ tác dụng lên dây dẫn mang dòng điện}
+\item \href{#/f/f6c7821a?c=41}{Tổng hợp máy phát điện xoay chiều và đồ thị điện từ}
+\item \href{#/f/f6c7821a?c=42}{Tổng hợp máy biến áp, truyền tải điện năng và ứng dụng cảm ứng điện từ}
+\item \href{#/f/f6c7821a?c=102}{Tổng hợp từ thông, định luật Lenz và suất điện động cảm ứng}
+\item \href{#/f/f6c7821a?c=122}{Tổng hợp đường sức từ và xác định chiều từ trường}
+\end{itemize}
+\end{itemize}
+\end{chuy}
