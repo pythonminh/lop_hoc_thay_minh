@@ -1,0 +1,75 @@
+% Môn: Vật lý
+% Lớp: 10
+% Chương: Chương II
+% Bài: L10C2 Bài 6. Thực hành- Đo tốc độ của vật chuyển động
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+
+\subsection{Lý thuyết trọng tâm}
+\subsubsection{1. Dụng cụ đo thời gian}
+\begin{kienthuc}
+Muốn đo tốc độ, ta đo \textbf{quãng đường} và \textbf{thời gian} rồi tính. Quãng đường đo bằng thước. Thời gian đo bằng đồng hồ bấm giây, hoặc bằng \textbf{đồng hồ đo thời gian hiện số} điều khiển bằng \textbf{cổng quang điện}.
+\begin{itemize}
+\item \textbf{Thang đo}: chọn độ chia nhỏ nhất $0{,}001\ \mathrm{s}$ hoặc $0{,}01\ \mathrm{s}$.
+\item \textbf{MODE}: chọn kiểu làm việc.
+\item \textbf{RESET}: đưa số chỉ về $0000$ trước mỗi lần đo.
+\end{itemize}
+\end{kienthuc}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+MODE & Đại lượng đo được \\ \hline
+$A$ & Thời gian vật chắn cổng quang điện nối với ổ A \\ \hline
+$B$ & Thời gian vật chắn cổng quang điện nối với ổ B \\ \hline
+$A\leftrightarrow B$ & Thời gian vật đi từ cổng A đến cổng B \\ \hline
+$T$ & Chu kì dao động \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Phương án & Ưu điểm & Nhược điểm \\ \hline
+Đồng hồ bấm giây & Đơn giản, dễ làm & Sai số lớn do phản xạ của người bấm \\ \hline
+Cổng quang điện & Chính xác, sai số nhỏ & Thiết bị cồng kềnh, chi phí cao \\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection{2. Đo tốc độ của viên bi thép}
+\begin{kienthuc}
+\textbf{Tốc độ trung bình trên đoạn EF.} Chọn MODE $A\leftrightarrow B$, đọc khoảng cách $s=EF$ trên thước gắn ở máng và thời gian $t$ trên đồng hồ:
+\[v_{tb}=\dfrac{s}{t}.\]
+\textbf{Tốc độ tức thời khi qua một cổng.} Đo đường kính $d$ của viên bi bằng thước cặp, chọn MODE $A$ hoặc $B$, đọc thời gian $t$ viên bi chắn cổng:
+\[v=\dfrac{d}{t}.\]
+\end{kienthuc}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Viên bi đường kính $2{,}00\ \mathrm{cm}$ chắn cổng E trong $0{,}040\ \mathrm{s}$, rồi đi $0{,}45\ \mathrm{m}$ tới cổng F hết $0{,}75\ \mathrm{s}$. Tính tốc độ tức thời tại E và tốc độ trung bình trên EF.
+
+\textit{Lời giải.} $v_E=\dfrac{0{,}0200}{0{,}040}=0{,}50\ \mathrm{m/s}$; $v_{tb}=\dfrac{0{,}45}{0{,}75}=0{,}60\ \mathrm{m/s}$.
+\end{vidumau}
+\begin{chuy}
+Khi cắm cổng quang điện phải xoay đúng khe định vị và cắm thẳng giắc cắm. Đo xong cần tắt nguồn đồng hồ, tháo và xếp gọn dụng cụ.
+\end{chuy}
+
+\subsubsection{3. Xử lí số liệu}
+\begin{kienthuc}
+\begin{enumerate}
+\item Đo thời gian nhiều lần, tính $\overline t=\dfrac{t_1+t_2+\ldots+t_n}{n}$.
+\item Tính sai số từng lần $\Delta t_i=\left\lvert\overline t-t_i\right\rvert$, lấy trung bình được sai số ngẫu nhiên, cộng với sai số dụng cụ được $\Delta t$.
+\item Sai số tỉ đối: $\delta v=\delta s+\delta t=\dfrac{\Delta s}{\overline s}+\dfrac{\Delta t}{\overline t}$.
+\item Sai số tuyệt đối $\Delta v=\overline v\cdot\delta v$. Ghi kết quả $v=\overline v\pm\Delta v$.
+\end{enumerate}
+\end{kienthuc}
+\begin{chuy}
+\textbf{Giảm sai số:} đo nhiều lần, thả viên bi từ cùng một vị trí, đặt cổng quang điện vuông góc với máng và ngang tâm viên bi, chọn thang đo có độ chia nhỏ nhất bé.
+\end{chuy}
+
+\subsubsection{Đối chiếu sách giáo khoa và câu luyện tập}
+\begin{chuy}
+Theo SGK Vật lí 10 (Kết nối tri thức), Bài 6.
+\begin{itemize}
+\item Nắm nguyên lí hoạt động và cách dùng thước cặp, đồng hồ đo thời gian hiện số, cổng quang điện: SGK mục I. Tìm hiểu dụng cụ đo thời gian; Hình 6.3 (các MODE). Luyện tập: \href{#/f/f78f36bb?c=1}{câu 1}, \href{#/f/f78f36bb?c=2}{câu 2}, \href{#/f/f78f36bb?c=3}{câu 3}, \href{#/f/f78f36bb?c=4}{câu 4}, \href{#/f/f78f36bb?c=5}{câu 5}, \href{#/f/f78f36bb?c=6}{câu 6}, \href{#/f/f78f36bb?c=19}{câu 19}, \href{#/f/f78f36bb?c=28}{câu 28}.
+\item Đề xuất, lựa chọn phương án và lắp ráp dụng cụ đo tốc độ trung bình, tốc độ tức thời của viên bi thép: SGK mục II. Thiết kế phương án và tiến hành thí nghiệm. Luyện tập: \href{#/f/f78f36bb?c=7}{câu 7}, \href{#/f/f78f36bb?c=8}{câu 8}, \href{#/f/f78f36bb?c=9}{câu 9}, \href{#/f/f78f36bb?c=10}{câu 10}, \href{#/f/f78f36bb?c=11}{câu 11}, \href{#/f/f78f36bb?c=12}{câu 12}, \href{#/f/f78f36bb?c=20}{câu 20}, \href{#/f/f78f36bb?c=21}{câu 21}, \href{#/f/f78f36bb?c=23}{câu 23}, \href{#/f/f78f36bb?c=24}{câu 24}, \href{#/f/f78f36bb?c=25}{câu 25}.
+\item Thu thập dữ liệu, tính sai số của phép đo: SGK Bảng 6.1, Bảng 6.2. Luyện tập: \href{#/f/f78f36bb?c=13}{câu 13}, \href{#/f/f78f36bb?c=14}{câu 14}, \href{#/f/f78f36bb?c=15}{câu 15}, \href{#/f/f78f36bb?c=16}{câu 16}, \href{#/f/f78f36bb?c=17}{câu 17}, \href{#/f/f78f36bb?c=18}{câu 18}, \href{#/f/f78f36bb?c=22}{câu 22}, \href{#/f/f78f36bb?c=26}{câu 26}, \href{#/f/f78f36bb?c=27}{câu 27}.
+\end{itemize}
+\end{chuy}

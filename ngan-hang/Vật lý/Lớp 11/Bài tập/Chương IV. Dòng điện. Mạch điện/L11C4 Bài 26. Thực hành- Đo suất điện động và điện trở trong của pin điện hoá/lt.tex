@@ -1,0 +1,68 @@
+% Môn: Vật lý
+% Lớp: 11
+% Chương: Chương IV. Dòng điện. Mạch điện
+% Bài: L11C4 Bài 26. Thực hành- Đo suất điện động và điện trở trong của pin điện hoá
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+
+\subsection{Lý thuyết trọng tâm}
+\subsubsection{1. Cơ sở của phép đo}
+\begin{kienthuc}
+Khi pin phát dòng điện $I$, hiệu điện thế giữa hai cực của pin là
+\[U=\mathcal E-Ir.\]
+Đại lượng $Ir$ là \textbf{độ giảm thế} trên điện trở trong. Vì $\mathcal E$ và $r$ không đổi nên $U$ là hàm bậc nhất của $I$. Đo nhiều cặp $(I;\ U)$ ta tìm được $\mathcal E$ và $r$.
+\end{kienthuc}
+\begin{chuy}
+Khi mạch hở, $I\approx0$ nên vôn kế chỉ $U\approx\mathcal E$. Khi mạch kín, $U<\mathcal E$: đó là hiện tượng sụt thế.
+\end{chuy}
+\subsubsection{2. Dụng cụ và mạch điện}
+\begin{kienthuc}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Dụng cụ & Cách mắc & Vai trò \\ \hline
+Pin điện hoá & Nguồn của mạch & Đối tượng cần đo $\mathcal E$, $r$ \\ \hline
+Ampe kế & Nối tiếp & Đo $I$ \\ \hline
+Vôn kế & Song song với hai cực pin & Đo $U$ \\ \hline
+Biến trở & Nối tiếp & Thay đổi $I$ \\ \hline
+Khoá K & Nối tiếp & Đóng, ngắt mạch \\ \hline
+\end{tabular}
+\end{center}
+Có thể dùng hai đồng hồ đa năng hiện số thay cho ampe kế và vôn kế.
+\end{kienthuc}
+\subsubsection{3. Các bước tiến hành}
+\begin{kienthuc}
+\begin{enumerate}
+\item Mắc mạch khi khoá K mở, chỉnh biến trở đến giá trị lớn nhất, chọn đúng chế độ một chiều và thang đo.
+\item Đóng K, đọc đồng thời $I$ và $U$, rồi ngắt K ngay.
+\item Giảm dần biến trở, lặp lại để có ít nhất năm cặp số liệu.
+\item Vẽ đồ thị $U$ theo $I$ (có thể dùng bảng tính), xác định $\mathcal E$ và $r$.
+\end{enumerate}
+\end{kienthuc}
+\begin{chuy}
+Không nối tắt hai cực của pin. Không để K đóng lâu vì pin nóng lên và hao nhanh.
+\end{chuy}
+\subsubsection{4. Xử lí số liệu}
+\begin{kienthuc}
+Đồ thị $U$ theo $I$ là đoạn thẳng dốc xuống:
+\begin{itemize}
+\item kéo dài cắt trục $U$ tại $U=\mathcal E$;
+\item độ lớn hệ số góc bằng $r=\dfrac{U_1-U_2}{I_2-I_1}$.
+\end{itemize}
+Ghi kết quả: $\mathcal E=\overline{\mathcal E}\pm\Delta\mathcal E$, $r=\overline r\pm\Delta r$.
+\end{kienthuc}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Đồ thị $U$ theo $I$ đi qua hai điểm $(0{,}20\ \mathrm{A};\ 1{,}42\ \mathrm{V})$ và $(0{,}50\ \mathrm{A};\ 1{,}30\ \mathrm{V})$. Tìm $\mathcal E$ và $r$.
+
+\textit{Lời giải.} $r=\dfrac{1{,}42-1{,}30}{0{,}50-0{,}20}=0{,}40\ \mathrm{\Omega}$; $\mathcal E=1{,}42+0{,}20\cdot0{,}40=1{,}50\ \mathrm{V}$.
+\end{vidumau}
+
+\subsubsection{Đối chiếu sách giáo khoa và câu luyện tập}
+\begin{chuy}
+Theo SGK Vật lí 11 (Kết nối tri thức), Bài 26.
+\begin{itemize}
+\item Nêu được dụng cụ cần thiết, lựa chọn phương án và lắp ráp mạch đo suất điện động, điện trở trong của pin: SGK phần Dụng cụ và Thiết kế phương án thí nghiệm. Luyện tập: \href{#/f/257df0cf?c=1}{câu 1}, \href{#/f/257df0cf?c=2}{câu 2}, \href{#/f/257df0cf?c=3}{câu 3}, \href{#/f/257df0cf?c=4}{câu 4}, \href{#/f/257df0cf?c=5}{câu 5}, \href{#/f/257df0cf?c=6}{câu 6}, \href{#/f/257df0cf?c=19}{câu 19}, \href{#/f/257df0cf?c=28}{câu 28}.
+\item Vận dụng định luật Ohm cho toàn mạch để giải thích sự sụt thế khi mạch kín: SGK cơ sở lí thuyết của phép đo. Luyện tập: \href{#/f/257df0cf?c=7}{câu 7}, \href{#/f/257df0cf?c=8}{câu 8}, \href{#/f/257df0cf?c=9}{câu 9}, \href{#/f/257df0cf?c=10}{câu 10}, \href{#/f/257df0cf?c=11}{câu 11}, \href{#/f/257df0cf?c=20}{câu 20}, \href{#/f/257df0cf?c=25}{câu 25}, \href{#/f/257df0cf?c=26}{câu 26}, \href{#/f/257df0cf?c=27}{câu 27}.
+\item Tiến hành đo, xử lí số liệu và rút ra giá trị suất điện động, điện trở trong: SGK phần Tiến hành thí nghiệm và Kết quả thí nghiệm. Luyện tập: \href{#/f/257df0cf?c=12}{câu 12}, \href{#/f/257df0cf?c=13}{câu 13}, \href{#/f/257df0cf?c=14}{câu 14}, \href{#/f/257df0cf?c=15}{câu 15}, \href{#/f/257df0cf?c=16}{câu 16}, \href{#/f/257df0cf?c=17}{câu 17}, \href{#/f/257df0cf?c=18}{câu 18}, \href{#/f/257df0cf?c=21}{câu 21}, \href{#/f/257df0cf?c=22}{câu 22}, \href{#/f/257df0cf?c=23}{câu 23}, \href{#/f/257df0cf?c=24}{câu 24}.
+\end{itemize}
+\end{chuy}
