@@ -291,6 +291,7 @@
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
   const NEWS = [
+    ["142", "25/12/2026", ["Nút loa: bấm ở đâu đọc đúng phần đó, bấm lại để dừng; mỗi lúc chỉ một giọng đọc.", "Thêm loa cho bài tương tự, lời giải và nhận xét.", "Bài tương tự: trang tự tính lại đáp số và soát phép tính trong lời giải của AI."]],
     ["141", "25/12/2026", ["Bài tương tự của trợ lý AI: đánh số bài, chọn mức độ dễ hơn hoặc khó hơn, không ra bài trùng, kết thúc có nhận xét.", "Ghi phiên bản ở đầu trang."]],
     ["139", "25/12/2026", ["Thêm 20 đề thi thử Vật lí 2025 (đề 21–40).", "Trợ lý AI dịch câu hoặc cả đề sang tiếng Anh.", "Vẽ lại hình Bài 15 Lực từ (Vật lí 12)."]],
     ["138", "25/12/2026", ["Thêm bài luyện tập Vật lí 12 theo từng bài.", "Sửa nút sao chép link giao đề."]]
@@ -1619,7 +1620,7 @@
       try {
         let hasKey = false; try { hasKey = !!localStorage.getItem("lhm-admin-gemini-key"); } catch {}
         if (isAdmin() || hasKey) await loadAdminJs().catch(() => {}); // máy của Thầy có khóa Gemini: dùng luôn, kể cả khi đang xem như học sinh
-        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=17"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
+        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=18"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
         const rev = card.closest(".revWrap");
         const full = vipFor(f), done = card.classList.contains("checked"); // VIP, ADMIN: được giải lại cả bài sau khi đã chọn đáp án
         let mine = (rev?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim(), pick = null;
@@ -2679,7 +2680,7 @@ ${items}`;
      KHÔNG BAO GIỜ XÓA CÂU: mỗi câu chỉ được thay bằng đúng MỘT câu mới hợp lệ (cùng loại, cùng số phương án, cùng đáp án, giữ hình);
      không hợp lệ thì giữ nguyên câu cũ; trước khi lưu kiểm tra lại tổng số câu của tệp không đổi. */
   const isLeaderUser = () => !adminSession() && !!leaderGroup();
-  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=17"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
+  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=18"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
   const rwNorm = s => String(s || "").replace(/\\True\s*/g, "").replace(/\s+/g, " ").trim();
   const rwFigs = s => (s.match(/\\includegraphics|\\begin\{tikzpicture\}/g) || []).length;
   const rwOne = src => { const qs = LX.parseDoc(fixTikz(src)).filter(n => n.t === "q").map(n => n.q); return qs.length === 1 ? qs[0] : null; };
