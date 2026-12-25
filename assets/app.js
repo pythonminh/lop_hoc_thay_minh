@@ -293,6 +293,7 @@
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
   const NEWS = [
+    ["150", "26/12/2026", ["Soạn lý thuyết cho 22 bài Vật lý 10 còn thiếu (Chương II, III, V, VI, VII), có ví dụ và liên kết sang bài tập từng dạng."]],
     ["149", "26/12/2026", ["Soạn đủ lý thuyết, phương pháp và 28 câu cho 6 bài Vật lý còn trống: lớp 10 Bài 6, 11, 34; lớp 11 Bài 7, 26; lớp 12 Bài 7."]],
     ["148", "26/12/2026", ["Toán 12: thêm lý thuyết, phương pháp và 28 câu cho mỗi bài từ Bài 13 đến Bài 19 (ứng dụng tích phân, mặt phẳng, đường thẳng, góc, mặt cầu, xác suất có điều kiện, Bayes).", "Hàng sao chấm câu hỏi hiện sẵn dưới mỗi câu; làm xong câu thì chấm được."]],
     ["147", "25/12/2026", ["Máy tính bảng: bấm ⛶ Toàn màn hình khi làm trắc nghiệm, phần câu hỏi chiếm hết màn hình; làm bài có tính giờ thì tự bật.", "Toán 11: thêm lý thuyết, phương pháp và 28 câu cho Bài 14 (Phép chiếu song song), Bài 27 (Thể tích), Bài 28 (Biến cố).", "Sửa dấu ngoặc kép bị mất ở một số câu Toán 10 (Mệnh đề, Tập hợp)."]],

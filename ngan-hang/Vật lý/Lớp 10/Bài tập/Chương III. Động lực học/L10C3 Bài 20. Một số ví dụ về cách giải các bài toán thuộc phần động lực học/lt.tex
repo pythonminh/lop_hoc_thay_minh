@@ -3,18 +3,88 @@
 % Chương: Chương III. Động lực học
 % Bài: L10C3 Bài 20. Một số ví dụ về cách giải các bài toán thuộc phần động lực học
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Các bước giải bài toán động lực học}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item Đọc đề, vẽ hình, chọn vật (hoặc hệ vật) khảo sát.
+\item Chọn hệ quy chiếu: $Ox$ theo hướng chuyển động, $Oy$ vuông góc với $Ox$, gốc thời gian lúc bắt đầu khảo sát.
+\item Biểu diễn mọi lực tác dụng lên vật: trọng lực, phản lực, lực kéo, lực căng, lực ma sát.
+\item Viết định luật 2 Newton: $\vec F_1+\vec F_2+\ldots=m\vec a$, chiếu lên hai trục.
+\item Kết hợp công thức động học để tìm đại lượng cần tìm, kiểm tra dấu và đơn vị.
+\end{enumerate}
+\end{phuongphap}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+Có hai loại bài toán: \textbf{biết lực, tìm chuyển động} (tìm $a$ từ lực rồi tính $v$, $d$, $t$) và \textbf{biết chuyển động, tìm lực} (tìm $a$ từ động học rồi tính lực).
 \end{kienthuc}
+
+\subsubsection{2. Các trường hợp thường gặp}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Trường hợp & Gia tốc \\ \hline
+Mặt ngang, lực kéo ngang $F$ & $a=\dfrac{F}{m}-\mu g$ \\ \hline
+Mặt ngang, lực kéo chếch lên góc $\alpha$ & $a=\dfrac{F\cos\alpha-\mu(mg-F\sin\alpha)}{m}$ \\ \hline
+Mặt nghiêng, trượt xuống & $a=g(\sin\alpha-\mu\cos\alpha)$ \\ \hline
+Mặt nghiêng, trượt lên theo đà & Độ lớn $a=g(\sin\alpha+\mu\cos\alpha)$, hướng xuống \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{kienthuc}
+\textbf{Hệ hai vật nối bằng dây} nhẹ, không dãn: hai vật có cùng độ lớn gia tốc. Khảo sát cả hệ để tìm $a=\dfrac{\text{tổng ngoại lực theo hướng chuyển động}}{m_1+m_2}$, rồi khảo sát riêng một vật để tìm lực căng.
+\end{kienthuc}
+
+\begin{chuy}
+Phải kiểm tra vật có thật sự trượt không: trên mặt nghiêng, vật tự trượt xuống khi $\tan\alpha>\mu$ (coi ma sát nghỉ cực đại xấp xỉ ma sát trượt).
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Vật trượt không vận tốc đầu từ đỉnh dốc dài $10\ \mathrm{m}$, nghiêng $30^\circ$, hệ số ma sát trượt $0{,}20$, $g=9{,}8\ \mathrm{m/s^2}$. Tính gia tốc và tốc độ ở chân dốc.
+
+\textit{Lời giải.} $a=9{,}8\cdot(\sin30^\circ-0{,}20\cos30^\circ)\approx3{,}2\ \mathrm{m/s^2}$. $v=\sqrt{2as}=\sqrt{2\cdot3{,}2\cdot10}=8{,}0\ \mathrm{m/s}$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Hai vật $m_1=2{,}0\ \mathrm{kg}$, $m_2=3{,}0\ \mathrm{kg}$ nối bằng dây nhẹ trên mặt ngang nhẵn. Kéo $m_2$ bằng lực ngang $10\ \mathrm{N}$. Tính gia tốc và lực căng dây.
+
+\textit{Lời giải.} Cả hệ: $a=\dfrac{10}{2{,}0+3{,}0}=2{,}0\ \mathrm{m/s^2}$. Riêng $m_1$: $T=m_1a=4{,}0\ \mathrm{N}$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Các bước giải bài toán động lực học bằng định luật 2 Newton.
+\item Hai loại bài toán: tìm chuyển động khi biết lực và tìm lực khi biết chuyển động.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Phân tích lực và tính gia tốc của vật trên mặt ngang, mặt nghiêng, hệ vật nối dây.
+\item Kiểm tra tính hợp lí của kết quả trong tình huống thực tế.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/ffe4bb12}{Bài tập} (162 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/ffe4bb12?c=1}{Phân tích lực và lập phương trình định luật II Newton}
+\item \href{#/f/ffe4bb12?c=28}{Chuyển động của vật trên mặt phẳng ngang có ma sát}
+\item \href{#/f/ffe4bb12?c=55}{Chuyển động của vật trên mặt phẳng nghiêng}
+\item \href{#/f/ffe4bb12?c=82}{Hệ hai vật nối với nhau bằng dây không dãn}
+\item \href{#/f/ffe4bb12?c=109}{Chuyển động của vật chịu lực kéo xiên}
+\item \href{#/f/ffe4bb12?c=136}{Bài toán động lực học tổng hợp và ứng dụng thực tiễn}
+\end{itemize}
+\item \href{#/f/b3472d63}{Luyện tập 1: Trắc nghiệm} (17 câu).
+\item \href{#/f/5b890b6f}{Luyện tập 2: Đúng sai} (3 câu).
+\item \href{#/f/dbe265a7}{Luyện tập 3: Trả lời ngắn} (6 câu).
+\end{itemize}
+\end{chuy}
