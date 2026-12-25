@@ -287,6 +287,20 @@
       if (v === "logout" && confirm("Đăng xuất ADMIN trên máy này?")) { try { sessionStorage.removeItem(ADMIN_SES); localStorage.removeItem(ADMIN_SES); sessionStorage.removeItem(ADMIN_PREVIEW); } catch {} syncUnlock(); route(); }
     });
   }
+  /* ---------- Phiên bản trang: số lấy từ app.js?v=… trong index.html nên luôn khớp bản đang chạy ----------
+     Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
+  const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
+  const NEWS = [
+    ["141", "25/12/2026", ["Bài tương tự của trợ lý AI: đánh số bài, chọn mức độ dễ hơn hoặc khó hơn, không ra bài trùng, kết thúc có nhận xét.", "Ghi phiên bản ở đầu trang."]],
+    ["139", "25/12/2026", ["Thêm 20 đề thi thử Vật lí 2025 (đề 21–40).", "Trợ lý AI dịch câu hoặc cả đề sang tiếng Anh.", "Vẽ lại hình Bài 15 Lực từ (Vật lí 12)."]],
+    ["138", "25/12/2026", ["Thêm bài luyện tập Vật lí 12 theo từng bài.", "Sửa nút sao chép link giao đề."]]
+  ];
+  function showVer() {
+    const d = document.createElement("dialog"); d.className = "verDlg";
+    d.innerHTML = `<form method="dialog"><h3>🆕 Có gì mới?</h3><p class="muted sm">Máy này đang dùng phiên bản <b>${esc(VER)}</b>. Nếu thấp hơn bản Thầy báo, em tải lại trang.</p>${NEWS.map(([v, t, a]) => `<h4>Phiên bản ${v} <small class="muted">· ${t}</small></h4><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}<p><button class="btn primary">Đóng</button></p></form>`;
+    document.body.append(d); d.addEventListener("close", () => d.remove()); d.onclick = e => { if (e.target === d) d.close(); }; d.showModal();
+  }
+  { const b = document.getElementById("verBar"); if (b && VER) { const n = NEWS.find(x => x[0] === VER); b.innerHTML = `Phiên bản ${VER}${n ? " · cập nhật " + n[1] : ""} · <u>Có gì mới?</u>`; b.hidden = false; b.onclick = showVer; } window.LHM_VER = VER; }
   let loginMode = "hs";
   function setLoginMode(m) {
     loginMode = m; $("#tabHs").classList.toggle("on", m === "hs"); $("#tabAd").classList.toggle("on", m === "ad"); $("#tabLd").classList.toggle("on", m === "ld"); const pw = $("#admPw"); pw.placeholder = m === "ld" ? "Khóa trưởng nhóm (LK-…)" : "Mật khẩu ADMIN"; pw.setAttribute("aria-label", pw.placeholder);

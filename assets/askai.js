@@ -425,7 +425,7 @@ OUTPUT: repeat every marker line @@i.k@@ followed by its translation, in the sam
       log.scrollTop = log.scrollHeight; return d;
     };
     let direct = adminAI() || !!myKey() || await server();
-    const mode = () => { $(".askMode").textContent = adminAI() ? "· Gemini (khóa ADMIN)" : myKey() ? "· Gemini (key của em)" : direct ? "· Trợ lý AI" : ""; };
+    const mode = () => { $(".askMode").textContent = adminAI() ? "· Gemini (khóa ADMIN)" : myKey() ? "· Gemini (key của em)" : direct ? "· Trợ lý AI" : ""; if (window.LHM_VER) $(".askMode").textContent += " · bản " + window.LHM_VER; };
     mode();
     // ô nhập key Gemini riêng của em
     let keyShown = false;

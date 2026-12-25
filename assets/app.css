@@ -10,6 +10,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* header */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(16px,env(safe-area-inset-left));background:var(--navy);color:#fff;box-shadow:0 2px 10px #0003}
+.verBar{display:block;width:100%;border:0;margin:0;padding:3px 10px;background:#0f2747;color:#cbd5e1;font:500 11px/1.4 inherit;font-family:inherit;text-align:center;cursor:pointer}.verBar[hidden]{display:none}.verBar u{color:#fde68a;text-underline-offset:2px}.verBar:hover{color:#fff}
+body.splitOn .verBar,body.focusOn .verBar,body.studioOn .verBar{visibility:hidden}@media print{.verBar{display:none!important}}
+.verDlg h4{margin:12px 0 4px}.verDlg ul{margin:0;padding-left:20px}.verDlg li{margin:3px 0}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:0}
 .brand span:last-child{display:flex;flex-direction:column;line-height:1.2}
 .brand small{font-size:12px;opacity:.75}
