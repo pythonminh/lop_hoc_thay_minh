@@ -928,7 +928,7 @@
       <section class="big3">
         <a class="bigcard blue" href="#/bai"><span class="ic">📘</span><b>Bài tập theo chương</b><span>Chọn môn, lớp, chương rồi luyện từng bài, từng dạng.</span></a>
         <a class="bigcard amber" href="#/de"><span class="ic">📝</span><b>Đề ôn thi – kiểm tra</b><span>Đề giữa kì, cuối kì I và II. Làm có tính giờ.</span></a>
-        ${files().some(f => f.term === "THPT") ? `<a class="bigcard red" href="#/de"><span class="ic">🎯</span><b>Ôn thi THPT QG</b><span>${files().filter(f => f.term === "THPT").length} đề theo cấu trúc mới (Toán, Vật lí), làm có tính giờ.</span></a>` : ""}
+        ${files().some(f => f.term === "THPT") ? `<a class="bigcard red" href="${esc(hashWith("#/de", { s: files().find(f => f.term === "THPT").subject, g: "Lớp 12", k: "THPT" }))}"><span class="ic">🎯</span><b>Ôn thi THPT QG</b><span>${files().filter(f => f.term === "THPT").length} đề theo cấu trúc mới (Toán, Vật lí), làm có tính giờ.</span></a>` : ""}
         <div class="bigcard green"><span class="ic">🔑</span><b>Đáp án &amp; lời giải</b><span><b>Đáp án:</b> nhập mã thầy gửi qua Zalo.<br><b>Lời giải:</b> dành cho học viên VIP.</span>
           <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${isAdmin() ? "👑 ADMIN" : previewVip() ? "👀 VIP (thầy)" : vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập HS / ADMIN"}</button></span></div>
       </section>
@@ -1004,44 +1004,72 @@
     inp.oninput = () => { clearTimeout(t); t = setTimeout(() => { history.replaceState(null, "", hashWith("#/bai", { s, g, q: inp.value })); pageBai(); const i = $("#baiSearch"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); };
   }
 
+  /* Trang đề: chọn Môn → Lớp → Kì; trong mỗi kì chia theo loại đề. Gõ ô tìm thì tìm trong mọi môn, lớp. */
+  const TERM_FULL = { GK1: "Giữa học kì I", HK1: "Cuối học kì I", GK2: "Giữa học kì II", HK2: "Cuối học kì II", THPT: "Ôn thi tốt nghiệp THPT" };
+  // Tách tên đề thành: loại đề, số đề, ghi chú (trường, chương…)
+  function examInfo(f) {
+    const t = f.title.trim();
+    let type;
+    if (f.term === "THPT") type = t.replace(/\s*[–-]\s*Đề số.*$/i, "").replace(/\s+môn\s+(Toán|Vật l[íý]|Hóa học)/i, "").replace(/\s+(Toán|Vật l[íý]|Hóa học)\s+\d+/i, "").trim();
+    else if (/đề cương|nội dung ôn/i.test(t)) type = "Đề cương ôn tập";
+    else if (/^đề kiểm tra|^đề thi/i.test(t)) type = "Đề kiểm tra các trường";
+    else type = "Đề ôn tập";
+    const m = t.match(/(?:Đề số|Mã đề|\(Đề|–\s*Đề)\s*(\d+)/i), no = m ? m[1] : "";
+    const rest = f.term === "THPT" ? t.replace(/^.*?Đề số\s*\d+/i, "") : t;
+    const notes = [...rest.matchAll(/\(([^()]*)\)/g)].map(x => x[1].trim()).filter(x => x && !/^Đề\s*\d+$/i.test(x));
+    const school = !notes.length && (t.match(/[–-]\s*((?:THPT|THCS|Trường)\s.+)$/) || [])[1];
+    if (school) notes.push(school);
+    const topic = !no && (t.match(/[–-]\s*([^–()]+?)\s*\(/) || [])[1];
+    if (topic && !/^(Toán|Vật l[íý]|Hóa học)( THCS)?\s+\d+$/i.test(topic)) notes.push(topic);
+    const isCode = m && /^mã đề/i.test(m[0]);
+    let name = no ? `${isCode ? "Mã đề" : "Đề số"} ${no}` : notes.length ? notes.shift() : t;
+    if (/^đề$/i.test(name)) name = "Đề ôn tập (" + f.path.split("/").pop().replace(/\.tex$/, "") + ")";
+    return { type, no: +no || 0, name, note: notes.join(" · ") };
+  }
+  function examRow(f, where) {
+    const i = examInfo(f), c = f.counts || {}, L = { TN: "TN", DS: "Đ/S", TLN: "TLN", TL: "TL" };
+    const parts = Object.keys(L).filter(k => c[k]).map(k => `${c[k]} ${L[k]}`).join(" · ");
+    return `<a class="deRow" href="#/f/${f.id}" title="${esc(f.title)}"><span class="deN"><b>${esc(i.name)}</b>${i.note ? `<em>${esc(i.note)}</em>` : ""}${where ? `<em>${esc(where)}</em>` : ""}</span>${countQ(f) ? `<span class="deC"><b>${countQ(f)} câu</b><small>${parts}</small></span>` : ""}</a>`;
+  }
   function pageDe() {
     setNav("de");
-    const ex = files().filter(f => f.kind === "exam");
-    const shortT = t => { let r = t.replace(/^Đề[^–]*–\s*/, "").replace(/^(Toán|Vật lí|Vật lý|Hóa học)( THCS)?\s+\d+\s*(?=[(–-])/, "").replace(/^[–-]\s*/, "").trim(); return r.length > 2 ? r : t; };
-    const link = f => `<a class="examLink" href="#/f/${f.id}" title="${esc(f.title)}" data-t="${esc(fold(f.title + " " + f.subject + " " + f.grade))}"><span>${esc(shortT(f.title))}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`;
-    // Ôn thi THPT QG: khu riêng, đặt trên cùng cho dễ thấy (nhất là trên điện thoại)
-    const thpt = ex.filter(f => f.term === "THPT");
-    const tg = new Map();
-    for (const f of thpt) { const k = f.subject + " · " + f.grade; if (!tg.has(k)) tg.set(k, []); tg.get(k).push(f); }
-    const thptHTML = thpt.length ? `<section class="thptBox" id="thpt"><h2>🎯 Ôn thi THPT QG <small>${thpt.length} đề</small></h2>${[...tg.keys()].sort(coll.compare).map(k =>
-      `<details class="thptGrp"><summary><h3>${esc(k)} <small>${tg.get(k).length} đề</small></h3></summary><div class="thptList">${tg.get(k).sort((a, b) => coll.compare(a.title, b.title)).map(f => `<a class="examLink" href="#/f/${f.id}"><span>${esc(f.title.replace(/^.*\s[–-]\s(Đề số .*)$/, "$1"))}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`).join("")}</div></details>`).join("")}</section>` : "";
-    const groups = new Map();
-    for (const f of ex.filter(f => f.term !== "THPT")) { const k = f.subject + "|" + f.grade; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
-    const keys = [...groups.keys()].sort((a, b) => { const [sa, ga] = a.split("|"), [sb, gb] = b.split("|"); return subjOrder(sa) - subjOrder(sb) || coll.compare(ga, gb); });
+    const ex = files().filter(f => f.kind === "exam"), KEY = "lhm-de-sel";
+    if (!ex.length) { view().innerHTML = `<h1 class="pageT">📝 Đề ôn thi – kiểm tra</h1><p class="muted">Chưa có đề.</p>`; return; }
+    const p = params(), old = store.get(KEY, {}), num = (s, g, k) => ex.filter(f => (!s || f.subject === s) && (!g || f.grade === g) && (!k || f.term === k)).length;
+    const ss = [...new Set(ex.map(f => f.subject))].sort((a, b) => subjOrder(a) - subjOrder(b) || coll.compare(a, b));
+    let s = p.get("s") || old.s; if (!ss.includes(s)) s = ss.includes("Toán") ? "Toán" : ss[0];
+    const gs = [...new Set(ex.filter(f => f.subject === s).map(f => f.grade))].sort(coll.compare);
+    let g = p.get("g") || old.g; if (!gs.includes(g)) g = gs[gs.length - 1];
+    let k = p.has("s") || p.has("k") ? p.get("k") || "" : old.k || ""; if (k && !num(s, g, k)) k = "";
+    store.set(KEY, { s, g, k });
+    const q0 = p.get("q") || "", btn = (o, on, label, n) => `<a class="${on ? "on" : ""}${n ? "" : " off"}" ${n ? `href="${hashWith("#/de", o)}"` : 'aria-disabled="true"'}${on ? ' aria-current="true"' : ""}>${label}<small>${n}</small></a>`;
+    const cur = ex.filter(f => f.subject === s && f.grade === g);
+    const section = t => {
+      const list = cur.filter(f => f.term === t); if (!list.length) return "";
+      const by = new Map(); for (const f of list) { const y = examInfo(f).type; if (!by.has(y)) by.set(y, []); by.get(y).push(f); }
+      return `<section class="deSec t-${t}"><h2><span>${t === "THPT" ? "TN" : t}</span>${TERM_FULL[t]}<small>${list.length} đề</small></h2>${[...by.keys()].sort(coll.compare).map(y =>
+        `<div class="deType"><h3>${esc(y)} <small>${by.get(y).length} đề</small></h3><div class="deList">${by.get(y).sort((a, b) => (examInfo(a).no ? 0 : 1) - (examInfo(b).no ? 0 : 1) || coll.compare(examInfo(a).note, examInfo(b).note) * (t === "THPT" ? 0 : 1) || examInfo(a).no - examInfo(b).no || coll.compare(a.title, b.title)).map(f => examRow(f)).join("")}</div></div>`).join("")}</section>`;
+    };
+    const none = TERMS.filter(t => t !== "THPT" && !num(s, g, t)).map(t => TERM_FULL[t].toLowerCase());
     view().innerHTML = `<h1 class="pageT">📝 Đề ôn thi – kiểm tra</h1>
-      <p class="muted">Chọn đề rồi bấm <b>Làm bài có tính giờ</b>, hoặc xem và luyện từng câu.</p>
-      ${thpt.length ? `<div class="jump"><a href="#thpt" class="btn primary sm">🎯 Ôn thi THPT QG (${thpt.length} đề)</a><a href="#kiemtra" class="btn sm">📅 Đề giữa kì – cuối kì</a></div>` : ""}
-      ${thptHTML}
-      <h2 class="h2" id="kiemtra">📅 Đề giữa kì – cuối kì</h2>
-      <input class="search" type="search" id="deSearch" placeholder="Tìm đề (tên, trường, lớp, số đề…)">
-      ${[...new Set(keys.map(k => k.split("|")[0]))].map(s => `<section class="subjSec"><h2 class="subjH">${esc(s)} <small>${keys.filter(k => k.startsWith(s + "|")).reduce((a, k) => a + groups.get(k).length, 0)} đề</small></h2><div class="examGrid">${keys.filter(k => k.startsWith(s + "|")).map(k => {
-        const g = k.split("|")[1], fs = groups.get(k);
-        const chOf = f => (f.title.match(/\((Chương[^)]*)\)/) || [])[1] || "";
-        return `<details class="examCard"><summary><h3>${esc(g)} <small>${fs.length} đề</small></h3></summary>${TERMS.filter(t => t !== "THPT").map(t => {
-          const list = fs.filter(f => f.term === t).sort((a, b) => coll.compare(chOf(a), chOf(b)) || coll.compare(a.title, b.title));
-          let last = null;
-          const body = list.map(f => { const c = chOf(f), h = c !== last && c ? `<div class="chapH">${esc(c)}</div>` : ""; last = c; return h + link(f); }).join("");
-          return `<div class="term ${list.length ? "" : "empty"}"><div class="termH"><b>${t}</b><span>${TERM_NAME[t]}</span></div>${body || '<span class="muted sm">Chưa có đề</span>'}</div>`;
-        }).join("")}</details>`;
-      }).join("")}</div></section>`).join("") || '<p class="muted">Chưa có đề.</p>'}`;
-    const ds = $("#deSearch");
-    ds.oninput = () => { const q = fold(ds.value.trim());
-      view().querySelectorAll("#kiemtra ~ .subjSec").forEach(sec => { let any = 0;
-        sec.querySelectorAll(".examCard").forEach(card => { let n = 0;
-          card.querySelectorAll(".term").forEach(t => { let m = 0; t.querySelectorAll(".examLink").forEach(l => { const ok = !q || l.dataset.t.includes(q); l.style.display = ok ? "" : "none"; if (ok) m++; }); t.querySelectorAll(".chapH").forEach(h => h.style.display = q && !m ? "none" : ""); t.style.display = q && !m ? "none" : ""; n += m; });
-          card.style.display = q && !n ? "none" : ""; card.open = !!q && n > 0; any += n; });
-        sec.style.display = q && !any ? "none" : ""; }); };
-    view().querySelectorAll('.jump a').forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView({ behavior: "smooth" }); }));
+      <p class="muted">Chọn môn, lớp, kì rồi mở đề. Trong đề, bấm <b>Làm bài có tính giờ</b> hoặc luyện từng câu.</p>
+      <input class="search" type="search" id="deSearch" placeholder="Tìm trong tất cả ${ex.length} đề (tên, trường, lớp, số đề…)" aria-label="Tìm đề" value="${esc(q0)}">
+      <div id="deMain"><div class="dePick">
+        <div><b>Môn</b><nav class="seg" aria-label="Môn">${ss.map(x => btn({ s: x, g, k }, x === s, esc(x), num(x))).join("")}</nav></div>
+        <div><b>Lớp</b><nav class="seg" aria-label="Lớp">${gs.map(x => btn({ s, g: x, k }, x === g, esc(x), num(s, x))).join("")}</nav></div>
+        <div><b>Kì</b><nav class="seg" aria-label="Kì">${btn({ s, g }, !k, "Tất cả", cur.length)}${TERMS.filter(t => t !== "THPT" || num(s, g, t)).map(t => btn({ s, g, k: t }, k === t, t === "THPT" ? "Tốt nghiệp THPT" : TERM_FULL[t], num(s, g, t))).join("")}</nav></div>
+      </div>
+      ${(k ? [k] : TERMS).map(section).join("")}
+      ${!k && none.length ? `<p class="muted sm">Chưa có đề: ${none.join(", ")}.</p>` : ""}</div>
+      <div id="deFound" hidden></div>`;
+    const inp = $("#deSearch"), find = () => {
+      const q = fold(inp.value), box = $("#deFound"), main = $("#deMain"); main.hidden = !!q; box.hidden = !q; if (!q) return;
+      const ws = q.split(" "), hit = ex.filter(f => { const t = " " + fold([f.title, f.subject, f.grade, f.term, TERM_FULL[f.term]].join(" ")); return ws.every(w => t.includes(/^\d+$/.test(w) ? " " + w : w)); })
+        .sort((a, b) => subjOrder(a.subject) - subjOrder(b.subject) || coll.compare(a.grade, b.grade) || TERMS.indexOf(a.term) - TERMS.indexOf(b.term) || coll.compare(a.title, b.title));
+      box.innerHTML = `<p class="muted" role="status">${hit.length ? `Tìm thấy ${hit.length} đề` : "Không tìm thấy đề phù hợp. Thử tên trường hoặc số đề khác."}</p><div class="deList">${hit.map(f => examRow(f, `${f.subject} · ${f.grade} · ${TERM_FULL[f.term] || f.term}`)).join("")}</div>`;
+    };
+    inp.oninput = () => { history.replaceState(null, "", hashWith("#/de", { s, g, ...(k && { k }), ...(inp.value && { q: inp.value }) })); find(); };
+    if (q0) find();
   }
 
   /* ---------- xem tệp ---------- */
