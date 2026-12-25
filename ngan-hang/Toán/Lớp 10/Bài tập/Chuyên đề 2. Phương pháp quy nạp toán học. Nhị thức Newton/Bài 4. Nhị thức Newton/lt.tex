@@ -1,0 +1,84 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chuyên đề 2. Phương pháp quy nạp toán học. Nhị thức Newton
+% Bài: Bài 4. Nhị thức Newton
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Tam giác Pascal}
+
+\begin{kienthuc}
+Các hệ số của $(a+b)^n$ xếp thành hàng thứ $n$ của tam giác Pascal. Mỗi hàng bắt đầu và kết thúc bằng $1$; mỗi số ở giữa bằng tổng hai số ở hàng trên:
+\[C_n^k+C_n^{k+1}=C_{n+1}^{k+1}.\]
+\end{kienthuc}
+
+\begin{center}
+\begin{tabular}{|c|l|}
+\hline
+$n$ & Hệ số \\ \hline
+$2$ & $1$, $2$, $1$ \\ \hline
+$3$ & $1$, $3$, $3$, $1$ \\ \hline
+$4$ & $1$, $4$, $6$, $4$, $1$ \\ \hline
+$5$ & $1$, $5$, $10$, $10$, $5$, $1$ \\ \hline
+$6$ & $1$, $6$, $15$, $20$, $15$, $6$, $1$ \\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection{2. Công thức nhị thức Newton}
+
+\begin{kienthuc}
+\[(a+b)^n=C_n^0a^n+C_n^1a^{n-1}b+\ldots+C_n^nb^n.\]
+Khai triển có $n+1$ số hạng. Số hạng thứ $k+1$ là $C_n^ka^{n-k}b^k$. Hệ số có tính đối xứng: $C_n^k=C_n^{n-k}$.
+\end{kienthuc}
+
+\subsubsection{3. Tổng các hệ số}
+
+\begin{kienthuc}
+\begin{itemize}
+\item Cho $a=b=1$: $C_n^0+C_n^1+\ldots+C_n^n=2^n$.
+\item Cho $a=1$, $b=-1$: $C_n^0-C_n^1+C_n^2-\ldots+(-1)^nC_n^n=0$ $(n\ge1)$.
+\item Tổng các hệ số của đa thức $P(x)$ bằng $P(1)$.
+\end{itemize}
+\end{kienthuc}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Khai triển $(x+2)^4$.
+
+\textit{Lời giải.} $x^4+4\cdot2x^3+6\cdot4x^2+4\cdot8x+16$, tức là $x^4+8x^3+24x^2+32x+16$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Tìm hệ số của $x^3$ trong khai triển $(2x-1)^6$.
+
+\textit{Lời giải.} Số hạng tổng quát $C_6^k(2x)^{6-k}(-1)^k$. Cần $6-k=3$ nên $k=3$. Hệ số là $C_6^3\cdot2^3\cdot(-1)^3=-160$.
+\end{vidumau}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Tam giác Pascal và công thức nhị thức Newton.
+\item Số hạng tổng quát $C_n^ka^{n-k}b^k$.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Khai triển nhị thức, tìm hệ số của một luỹ thừa.
+\item Tính tổng các hệ số, tính gần đúng.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/add0439e}{Phương pháp}.
+\item \href{#/f/ce84d499}{Bài tập} (28 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/ce84d499?c=1}{Tam giác Pascal, khai triển nhị thức}
+\item \href{#/f/ce84d499?c=7}{Tìm hệ số, số hạng trong khai triển}
+\item \href{#/f/ce84d499?c=14}{Tính tổng các hệ số và ứng dụng}
+\end{itemize}
+\end{itemize}
+\end{chuy}

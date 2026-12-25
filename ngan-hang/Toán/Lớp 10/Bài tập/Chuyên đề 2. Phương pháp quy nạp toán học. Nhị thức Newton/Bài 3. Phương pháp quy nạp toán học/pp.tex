@@ -1,0 +1,46 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chuyên đề 2. Phương pháp quy nạp toán học. Nhị thức Newton
+% Bài: Bài 3. Phương pháp quy nạp toán học
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Các bước của phương pháp quy nạp}
+\begin{phuongphap}
+Xác định $n_0$ là giá trị nhỏ nhất. Viết rõ $P(n_0)$, giả thiết $P(k)$ và điều cần chứng minh $P(k+1)$ bằng cách thay $n$ bởi $k+1$ ở mọi chỗ.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Cho $P(n)$: “$n^2+n$ là số chẵn”. Viết $P(k+1)$.
+
+\textit{Lời giải.}
+
+“$(k+1)^2+(k+1)$ là số chẵn”.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{phuongphap}
+Vế trái ứng với $k+1$ bằng vế trái ứng với $k$ cộng thêm số hạng cuối. Thay giả thiết quy nạp rồi biến đổi về vế phải ứng với $k+1$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Chứng minh $1+2+\ldots+n=\dfrac{n(n+1)}2$.
+
+\textit{Lời giải.}
+
+$n=1$ đúng. $\dfrac{k(k+1)}2+(k+1)=\dfrac{(k+1)(k+2)}2$, đúng với $k+1$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Chứng minh tính chia hết, bất đẳng thức bằng quy nạp}
+\begin{phuongphap}
+\textbf{Chia hết}: tách biểu thức tại $k+1$ thành bội của biểu thức tại $k$ cộng một số chia hết. \textbf{Bất đẳng thức}: nhân hoặc cộng để từ $P(k)$ có vế trái của $P(k+1)$, rồi so sánh phần còn lại.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Chứng minh $3^n\gt n$ với mọi $n\ge1$.
+
+\textit{Lời giải.}
+
+$n=1$: $3\gt1$. $3^{k+1}=3\cdot3^k\gt3k\ge k+1$ với $k\ge1$.
+\end{vidumau}

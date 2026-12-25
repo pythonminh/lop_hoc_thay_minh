@@ -1,0 +1,51 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chuyên đề 1. Hệ phương trình bậc nhất ba ẩn
+% Bài: Bài 1. Hệ phương trình bậc nhất ba ẩn
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Nhận biết hệ phương trình bậc nhất ba ẩn và nghiệm}
+\begin{phuongphap}
+Thay bộ số vào \textbf{từng} phương trình; thoả mãn tất cả mới là nghiệm. Nhận dạng phương trình bậc nhất: các ẩn chỉ có số mũ $1$, không nhân với nhau, không ở mẫu, không trong căn.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} $(1;0;2)$ có phải là nghiệm của hệ $\begin{cases}x+y+z=3\\2x+y-z=0\\x-y+z=3\end{cases}$ không?
+
+\textit{Lời giải.}
+
+$1+0+2=3$; $2+0-2=0$; $1-0+2=3$. Có.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Giải hệ bằng phương pháp Gauss}
+\begin{phuongphap}
+\begin{enumerate}
+\item Chọn phương trình có hệ số của $x$ bằng $1$ làm phương trình thứ nhất.
+\item Dùng nó khử $x$ ở hai phương trình còn lại.
+\item Khử $y$ ở phương trình thứ ba.
+\item Tìm $z$, $y$, $x$ rồi thử lại.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Giải hệ $\begin{cases}x+y+z=3\\x+2y+z=4\\x+y+2z=4\end{cases}$.
+
+\textit{Lời giải.}
+
+Trừ phương trình một: $y=1$, $z=1$. Suy ra $x=1$. Nghiệm $(1;1;1)$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Hệ vô nghiệm, vô số nghiệm, hệ chứa tham số}
+\begin{phuongphap}
+Khử dần như phương pháp Gauss đến phương trình cuối. Phương trình cuối dạng $0=m$ $(m\ne0)$: vô nghiệm; dạng $0=0$: vô số nghiệm; dạng $az=c$ với $a\ne0$: nghiệm duy nhất.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tìm $m$ để hệ $\begin{cases}x+y+z=1\\y-z=2\\2x+3y+z=m\end{cases}$ có nghiệm.
+
+\textit{Lời giải.}
+
+Phương trình ba trừ hai lần phương trình một: $y-z=m-2$. Hệ có nghiệm khi $m-2=2$, tức là $m=4$.
+\end{vidumau}

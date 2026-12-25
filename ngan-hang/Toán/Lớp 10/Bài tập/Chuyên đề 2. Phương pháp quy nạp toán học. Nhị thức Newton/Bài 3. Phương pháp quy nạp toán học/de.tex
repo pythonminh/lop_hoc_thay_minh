@@ -1,0 +1,430 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chuyên đề 2. Phương pháp quy nạp toán học. Nhị thức Newton
+% Bài: Bài 3. Phương pháp quy nạp toán học
+% Số câu: 28
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Các bước của phương pháp quy nạp}
+\begin{ex}
+% Mức: NB
+Khi chứng minh mệnh đề $P(n)$ đúng với mọi $n\ge1$ bằng quy nạp, bước đầu tiên là
+\choice
+{kiểm tra $P(0)$ đúng}
+{giả sử $P(k+1)$ đúng}
+{\True kiểm tra $P(1)$ đúng}
+{chứng minh $P(k)$ đúng với mọi $k$}
+\loigiai{
+Bước cơ sở kiểm tra với giá trị nhỏ nhất $n=1$.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Các bước của phương pháp quy nạp}
+\begin{ex}
+% Mức: NB
+Trong bước quy nạp, ta giả sử $P(k)$ đúng với $k\ge1$ rồi chứng minh
+\choice
+{$P(k-1)$ đúng}
+{\True $P(k+1)$ đúng}
+{$P(1)$ đúng}
+{$P(2k)$ đúng}
+\loigiai{
+Từ $P(k)$ đúng suy ra $P(k+1)$ đúng.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Các bước của phương pháp quy nạp}
+\begin{ex}
+% Mức: NB
+Để chứng minh $2^n\gt n^2$ với mọi số tự nhiên $n\ge5$ bằng quy nạp, bước cơ sở kiểm tra với
+\choice
+{$n=0$}
+{$n=1$}
+{$n=4$}
+{\True $n=5$}
+\loigiai{
+Giá trị nhỏ nhất của $n$ là $5$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Các bước của phương pháp quy nạp}
+\begin{ex}
+% Mức: TH
+Đặt $S_n=1+2+\ldots+n$ và xét mệnh đề $P(n)$: “$S_n=\dfrac{n(n+1)}2$”. Mệnh đề $P(k+1)$ là
+\choice
+{“$S_{k+1}=\dfrac{k(k+1)}2$”}
+{“$S_{k+1}=\dfrac{k(k+1)}2+1$”}
+{“$S_{k+1}=\dfrac{(k+1)(k+3)}2$”}
+{\True “$S_{k+1}=\dfrac{(k+1)(k+2)}2$”}
+\loigiai{
+Thay $n$ bởi $k+1$ ở cả hai vế.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Các bước của phương pháp quy nạp}
+\begin{ex}
+% Mức: TH
+Mệnh đề $P(n)$: “$n^2+n+41$ là số nguyên tố”. Khẳng định nào sau đây đúng?
+\choice
+{$P(n)$ đúng với mọi số tự nhiên $n$}
+{\True $P(n)$ không đúng với mọi số tự nhiên $n$}
+{$P(0)$ sai}
+{$P(1)$ sai}
+\loigiai{
+Với $n=40$: $40^2+40+41=41^2$ không là số nguyên tố.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{ex}
+% Mức: NB
+Đặt $S_n=1+3+5+\ldots+(2n-1)$. Giá trị của $S_4$ là
+\choice
+{$9$}
+{$10$}
+{$25$}
+{\True $16$}
+\loigiai{
+$1+3+5+7=16$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{ex}
+% Mức: TH
+Tổng $1+2+3+\ldots+50$ bằng
+\choice
+{\True $1275$}
+{$1250$}
+{$2550$}
+{$1225$}
+\loigiai{
+$\dfrac{50\cdot51}2=1275$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{ex}
+% Mức: TH
+Tổng $1^2+2^2+\ldots+10^2$ bằng
+\choice
+{$100$}
+{$3025$}
+{\True $385$}
+{$330$}
+\loigiai{
+$\dfrac{10\cdot11\cdot21}6=385$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{ex}
+% Mức: TH
+Cho $S_n=\dfrac1{1\cdot2}+\dfrac1{2\cdot3}+\ldots+\dfrac1{n(n+1)}$. Công thức đúng là
+\choice
+{\True $S_n=\dfrac n{n+1}$}
+{$S_n=\dfrac1{n+1}$}
+{$S_n=\dfrac{n+1}{n+2}$}
+{$S_n=\dfrac{n-1}n$}
+\loigiai{
+$S_1=\dfrac12$, $S_2=\dfrac23$. Giả sử $S_k=\dfrac k{k+1}$ thì $S_{k+1}=\dfrac k{k+1}+\dfrac1{(k+1)(k+2)}=\dfrac{k+1}{k+2}$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{ex}
+% Mức: VD
+Khi chứng minh $1+2+2^2+\ldots+2^n=2^{n+1}-1$ bằng quy nạp, từ $n=k$ sang $n=k+1$, vế trái được cộng thêm
+\choice
+{\True $2^{k+1}$}
+{$2^k$}
+{$2^{k+2}$}
+{$2k$}
+\loigiai{
+Vế trái với $n=k+1$ có thêm số hạng $2^{k+1}$.
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\dangbt{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{ex}
+% Mức: VD
+Khi chứng minh $\dfrac1{n+1}+\dfrac1{n+2}+\ldots+\dfrac1{2n}\gt\dfrac{13}{24}$ bằng quy nạp, từ $n=k$ sang $n=k+1$, vế trái thay đổi một lượng
+\choice
+{$\dfrac1{2k+2}$}
+{\True $\dfrac1{2k+1}+\dfrac1{2k+2}-\dfrac1{k+1}$}
+{$\dfrac1{2k+1}+\dfrac1{2k+2}$}
+{$\dfrac1{2k+2}-\dfrac1{k+1}$}
+\loigiai{
+Thêm hai số hạng $\dfrac1{2k+1}$, $\dfrac1{2k+2}$ và bớt số hạng $\dfrac1{k+1}$.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\dangbt{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{ex}
+% Mức: VD
+Số đường chéo của đa giác lồi $n$ cạnh $(n\ge4)$ là
+\choice
+{$\dfrac{n(n-1)}2$}
+{$n(n-3)$}
+{\True $\dfrac{n(n-3)}2$}
+{$\dfrac{(n-1)(n-2)}2$}
+\loigiai{
+Kiểm tra $n=4$: $2$ đường chéo. Khi thêm một đỉnh, số đường chéo tăng thêm $k-1$: $\dfrac{k(k-3)}2+k-1=\dfrac{(k+1)(k-2)}2$.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\dangbt{Chứng minh tính chia hết, bất đẳng thức bằng quy nạp}
+\begin{ex}
+% Mức: TH
+Với mọi số tự nhiên $n$, số $7^n-1$ chia hết cho
+\choice
+{$7$}
+{$5$}
+{\True $6$}
+{$4$}
+\loigiai{
+$7^{k+1}-1=7(7^k-1)+6$. Với $n=1$ số đó bằng $6$ nên không chia hết cho $7$, $5$, $4$.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\dangbt{Chứng minh tính chia hết, bất đẳng thức bằng quy nạp}
+\begin{ex}
+% Mức: TH
+Với mọi số tự nhiên $n\ge1$, số $n^3-n$ luôn chia hết cho
+\choice
+{\True $6$}
+{$4$}
+{$9$}
+{$12$}
+\loigiai{
+$n^3-n=(n-1)n(n+1)$ là tích ba số tự nhiên liên tiếp. Với $n=2$ giá trị bằng $6$.
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\dangbt{Chứng minh tính chia hết, bất đẳng thức bằng quy nạp}
+\begin{ex}
+% Mức: TH
+Bất đẳng thức $2^n\gt2n+1$ đúng với mọi số tự nhiên
+\choice
+{$n\ge1$}
+{\True $n\ge3$}
+{$n\ge2$}
+{$n\ge0$}
+\loigiai{
+$n=2$: $4\gt5$ sai; $n=3$: $8\gt7$ đúng. Giả sử đúng với $k\ge3$: $2^{k+1}\gt4k+2\gt2(k+1)+1$.
+}
+\end{ex}
+
+%=== Câu 16 ===%
+\dangbt{Chứng minh tính chia hết, bất đẳng thức bằng quy nạp}
+\begin{ex}
+% Mức: VD
+Khi chứng minh $n^3+2n$ chia hết cho $3$ bằng quy nạp, hiệu giá trị của biểu thức tại $n=k+1$ và $n=k$ bằng
+\choice
+{$3k^2$}
+{\True $3(k^2+k+1)$}
+{$3(k^2+1)$}
+{$k^2+k+1$}
+\loigiai{
+$(k+1)^3+2(k+1)-k^3-2k$ $=3k^2+3k+3$.
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\dangbt{Chứng minh tính chia hết, bất đẳng thức bằng quy nạp}
+\begin{ex}
+% Mức: VD
+Số nguyên dương $n$ nhỏ nhất sao cho $2^n\gt n^2$ đúng với mọi số tự nhiên từ $n$ trở đi là
+\choice
+{$1$}
+{$3$}
+{$4$}
+{\True $5$}
+\loigiai{
+$n=4$: $16\gt16$ sai. $n=5$: $32\gt25$ đúng, từ đó chứng minh được bằng quy nạp.
+}
+\end{ex}
+
+%=== Câu 18 ===%
+\dangbt{Các bước của phương pháp quy nạp}
+\begin{ex}
+% Mức: VD
+Một bạn chứng minh: “Giả sử $P(k)$: $k=k+1$ đúng. Cộng $1$ vào hai vế được $k+1=k+2$ nên $P(k+1)$ đúng. Vậy $n=n+1$ với mọi $n\ge1$”. Sai lầm của bạn là
+\choice
+{\True thiếu bước cơ sở}
+{phép cộng hai vế sai}
+{không được giả sử $P(k)$ đúng}
+{phải chứng minh $P(k-1)$}
+\loigiai{
+$P(1)$: $1=2$ sai nên không có bước cơ sở.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 19 ===%
+\dangbt{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{ex}
+% Mức: TH
+Với mỗi số nguyên dương $n$, đặt $S_n=2+4+6+\ldots+2n$.
+\choiceTF
+{\True $S_3=12$.}
+{\True $S_{k+1}=S_k+2(k+1)$.}
+{\True $S_n=n(n+1)$ với mọi $n\ge1$.}
+{$S_{20}=400$.}
+\loigiai{
+\begin{itemchoice}
+\item $2+4+6=12$.
+\item Thêm số hạng thứ $k+1$ là $2(k+1)$.
+\item $S_1=2$. Giả sử $S_k=k(k+1)$ thì $S_{k+1}=k(k+1)+2(k+1)$ $=(k+1)(k+2)$.
+\item $S_{20}=20\cdot21=420$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 20 ===%
+\dangbt{Chứng minh tính chia hết, bất đẳng thức bằng quy nạp}
+\begin{ex}
+% Mức: TH
+Xét mệnh đề $P(n)$: “$5^n-1$ chia hết cho $4$” với $n$ là số nguyên dương.
+\choiceTF
+{\True $P(1)$ đúng.}
+{\True $5^{k+1}-1=5(5^k-1)+4$.}
+{\True $P(n)$ đúng với mọi số nguyên dương $n$.}
+{$5^n-1$ chia hết cho $8$ với mọi số nguyên dương $n$.}
+\loigiai{
+\begin{itemchoice}
+\item $5-1=4$.
+\item $5\cdot5^k-5+4=5^{k+1}-1$.
+\item Theo phương pháp quy nạp từ hai ý trên.
+\item Với $n=1$: $4$ không chia hết cho $8$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\dangbt{Các bước của phương pháp quy nạp}
+\begin{ex}
+% Mức: NB
+Xét các phát biểu về phương pháp quy nạp toán học.
+\choiceTF
+{\True Bước cơ sở kiểm tra mệnh đề với giá trị nhỏ nhất của $n$.}
+{Chỉ cần kiểm tra mệnh đề đúng với $100$ giá trị đầu tiên của $n$ là đủ kết luận đúng với mọi $n$.}
+{\True Ở bước quy nạp được dùng giả thiết $P(k)$ đúng.}
+{\True Thiếu bước cơ sở thì chứng minh không có giá trị.}
+\loigiai{
+\begin{itemchoice}
+\item Đây là bước 1.
+\item Kiểm tra hữu hạn giá trị không phải là chứng minh.
+\item Đó là giả thiết quy nạp.
+\item Có mệnh đề sai vẫn thoả mãn bước quy nạp.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\dangbt{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{ex}
+% Mức: VD
+Trên mặt phẳng kẻ $n$ đường thẳng, không có hai đường nào song song và không có ba đường nào đồng quy. Gọi $a_n$ là số phần mặt phẳng được chia ra.
+\choiceTF
+{\True $a_1=2$ và $a_2=4$.}
+{\True $a_{k+1}=a_k+(k+1)$.}
+{$a_4=12$.}
+{\True $a_n=1+\dfrac{n(n+1)}2$.}
+\loigiai{
+\begin{itemchoice}
+\item Một đường chia thành $2$ phần, hai đường cắt nhau chia thành $4$ phần.
+\item Đường thứ $k+1$ cắt $k$ đường đã có, đi qua $k+1$ phần và chia đôi mỗi phần.
+\item $a_3=7$, $a_4=11$.
+\item Đúng với $n=1$. $1+\dfrac{k(k+1)}2+(k+1)$ $=1+\dfrac{(k+1)(k+2)}2$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 23 ===%
+\dangbt{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{ex}
+% Mức: NB
+Tính tổng $1+3+5+\ldots+39$.
+\shortans{400}
+\loigiai{
+Tổng $20$ số lẻ đầu tiên bằng $20^2=400$.
+}
+\end{ex}
+
+%=== Câu 24 ===%
+\dangbt{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{ex}
+% Mức: TH
+Tính tổng $\dfrac1{1\cdot2}+\dfrac1{2\cdot3}+\ldots+\dfrac1{19\cdot20}$.
+\shortans{0{,}95}
+\loigiai{
+$S_n=\dfrac n{n+1}$ với $n=19$: $\dfrac{19}{20}=0{,}95$.
+}
+\end{ex}
+
+%=== Câu 25 ===%
+\dangbt{Chứng minh tính chia hết, bất đẳng thức bằng quy nạp}
+\begin{ex}
+% Mức: TH
+Tìm số nguyên dương $m$ lớn nhất sao cho $10^n-1$ chia hết cho $m$ với mọi số nguyên dương $n$.
+\shortans{9}
+\loigiai{
+Với $n=1$ số đó bằng $9$ nên $m\le9$. $10^{k+1}-1=10(10^k-1)+9$ nên chia hết cho $9$ với mọi $n$.
+}
+\end{ex}
+
+%=== Câu 26 ===%
+\dangbt{Chứng minh tính chia hết, bất đẳng thức bằng quy nạp}
+\begin{ex}
+% Mức: VD
+Tìm số tự nhiên $n_0$ nhỏ nhất sao cho $3^n\gt n^2+4n+5$ đúng với mọi số tự nhiên $n\ge n_0$.
+\shortans{3}
+\loigiai{
+$n=2$: $9\gt17$ sai; $n=3$: $27\gt26$ đúng. Giả sử đúng với $k\ge3$: $3^{k+1}\gt3k^2+12k+15$ và $3k^2+12k+15\gt(k+1)^2+4(k+1)+5$.
+}
+\end{ex}
+
+%=== Câu 27 ===%
+\dangbt{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{ex}
+% Mức: VD
+Có $10$ người trong phòng, mỗi người bắt tay một lần với mỗi người còn lại. Biết số cái bắt tay của $n$ người là $\dfrac{n(n-1)}2$. Có bao nhiêu cái bắt tay?
+\shortans{45}
+\loigiai{
+$\dfrac{10\cdot9}2=45$.
+}
+\end{ex}
+
+%=== Câu 28 ===%
+\dangbt{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\begin{ex}
+% Mức: VDC
+Trò chơi Tháp Hà Nội: để chuyển $n$ đĩa cần ít nhất $a_n$ bước, với $a_1=1$ và $a_{n+1}=2a_n+1$. Tính số bước ít nhất để chuyển $7$ đĩa.
+\shortans{127}
+\loigiai{
+Chứng minh bằng quy nạp $a_n=2^n-1$: $2(2^k-1)+1=2^{k+1}-1$. $a_7=127$.
+}
+\end{ex}

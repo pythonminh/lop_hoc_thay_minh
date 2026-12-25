@@ -1,0 +1,73 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chuyên đề 2. Phương pháp quy nạp toán học. Nhị thức Newton
+% Bài: Bài 3. Phương pháp quy nạp toán học
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Phương pháp quy nạp toán học}
+
+\begin{kienthuc}
+Để chứng minh mệnh đề $P(n)$ đúng với mọi số tự nhiên $n\ge n_0$:
+\begin{enumerate}
+\item \textbf{Bước 1 (cơ sở)}: chứng tỏ $P(n_0)$ đúng.
+\item \textbf{Bước 2 (quy nạp)}: giả sử $P(k)$ đúng với $k\ge n_0$ (giả thiết quy nạp), chứng minh $P(k+1)$ cũng đúng.
+\end{enumerate}
+Kết luận $P(n)$ đúng với mọi $n\ge n_0$.
+\end{kienthuc}
+
+\begin{chuy}
+Phải làm đủ cả hai bước. Thử đúng với nhiều giá trị của $n$ không phải là chứng minh: $n^2+n+41$ là số nguyên tố với $n=0{,}1,\ldots,39$ nhưng với $n=40$ thì bằng $41^2$.
+\end{chuy}
+
+\subsubsection{2. Một số kết quả thường gặp}
+
+\begin{kienthuc}
+\begin{itemize}
+\item $1+2+\ldots+n=\dfrac{n(n+1)}2$.
+\item $1+3+5+\ldots+(2n-1)=n^2$.
+\item $1^2+2^2+\ldots+n^2=\dfrac{n(n+1)(2n+1)}6$.
+\end{itemize}
+\end{kienthuc}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Chứng minh $1+3+5+\ldots+(2n-1)=n^2$ với mọi $n\ge1$.
+
+\textit{Lời giải.} Với $n=1$: $1=1^2$, đúng. Giả sử đúng với $n=k$: $1+3+\ldots+(2k-1)=k^2$. Khi đó $1+3+\ldots+(2k-1)+(2k+1)$ $=k^2+2k+1=(k+1)^2$. Vậy đẳng thức đúng với mọi $n\ge1$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Chứng minh $4^n-1$ chia hết cho $3$ với mọi $n\ge1$.
+
+\textit{Lời giải.} Với $n=1$: $4-1=3$, đúng. Giả sử $4^k-1$ chia hết cho $3$. Ta có $4^{k+1}-1=4(4^k-1)+3$, cả hai số hạng chia hết cho $3$. Vậy mệnh đề đúng với mọi $n\ge1$.
+\end{vidumau}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Hai bước của phương pháp quy nạp toán học.
+\item Giả thiết quy nạp và cách dùng nó.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Chứng minh đẳng thức, tính chia hết, bất đẳng thức.
+\item Tìm công thức tổng quát từ các trường hợp nhỏ rồi chứng minh.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/7d39cbb4}{Phương pháp}.
+\item \href{#/f/fd0a7827}{Bài tập} (28 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/fd0a7827?c=1}{Các bước của phương pháp quy nạp}
+\item \href{#/f/fd0a7827?c=6}{Chứng minh đẳng thức, tính tổng bằng quy nạp}
+\item \href{#/f/fd0a7827?c=13}{Chứng minh tính chia hết, bất đẳng thức bằng quy nạp}
+\end{itemize}
+\end{itemize}
+\end{chuy}

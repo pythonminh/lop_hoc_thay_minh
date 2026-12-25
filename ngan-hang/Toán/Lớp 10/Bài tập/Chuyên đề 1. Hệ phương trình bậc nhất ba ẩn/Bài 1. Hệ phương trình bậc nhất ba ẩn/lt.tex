@@ -1,0 +1,83 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chuyên đề 1. Hệ phương trình bậc nhất ba ẩn
+% Bài: Bài 1. Hệ phương trình bậc nhất ba ẩn
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Các khái niệm}
+
+\begin{kienthuc}
+\begin{itemize}
+\item \textbf{Phương trình bậc nhất ba ẩn} $x$, $y$, $z$ có dạng $ax+by+cz=d$, trong đó $a$, $b$, $c$ không đồng thời bằng $0$.
+\item \textbf{Hệ phương trình bậc nhất ba ẩn} là hệ gồm các phương trình bậc nhất ba ẩn.
+\item Bộ số $(x_0;y_0;z_0)$ là \textbf{nghiệm} của hệ nếu nó thoả mãn mọi phương trình của hệ.
+\end{itemize}
+\end{kienthuc}
+
+\subsubsection{2. Phương pháp Gauss}
+
+\begin{kienthuc}
+Dùng các phép biến đổi sau để đưa hệ về \textbf{dạng tam giác}:
+\begin{itemize}
+\item Đổi chỗ hai phương trình.
+\item Nhân hai vế của một phương trình với một số khác $0$.
+\item Cộng vào một phương trình một bội của phương trình khác.
+\end{itemize}
+Từ hệ dạng tam giác, tìm lần lượt $z$, rồi $y$, rồi $x$.
+\end{kienthuc}
+
+\begin{kienthuc}
+\textbf{Số nghiệm của hệ}:
+\begin{itemize}
+\item Có nghiệm duy nhất khi đưa được về dạng tam giác đủ ba ẩn.
+\item Vô nghiệm khi xuất hiện phương trình dạng $0=m$ với $m\ne0$.
+\item Vô số nghiệm khi xuất hiện $0=0$ và còn ít hơn ba phương trình thực sự.
+\end{itemize}
+\end{kienthuc}
+
+\begin{chuy}
+Dùng máy tính cầm tay để kiểm tra nghiệm: chọn chức năng giải hệ phương trình ba ẩn rồi nhập lần lượt các hệ số.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Giải hệ $\begin{cases}x+y+z=6\\x-y+2z=5\\2x+y-z=1\end{cases}$ bằng phương pháp Gauss.
+
+\textit{Lời giải.} Lấy phương trình hai trừ phương trình một: $-2y+z=-1$. Lấy phương trình ba trừ hai lần phương trình một: $-y-3z=-11$. Từ $z=2y-1$ thay vào: $-y-6y+3=-11$ nên $y=2$, $z=3$, $x=1$. Nghiệm $(1;2;3)$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Giải hệ $\begin{cases}x+y+z=1\\x+2y+3z=4\\2x+3y+4z=6\end{cases}$.
+
+\textit{Lời giải.} Cộng hai phương trình đầu: $2x+3y+4z=5$, mâu thuẫn với phương trình ba. Hệ vô nghiệm.
+\end{vidumau}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Khái niệm phương trình, hệ phương trình bậc nhất ba ẩn và nghiệm.
+\item Phương pháp Gauss đưa hệ về dạng tam giác.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Giải hệ bằng phương pháp Gauss và kiểm tra bằng máy tính cầm tay.
+\item Nhận ra hệ vô nghiệm, hệ có vô số nghiệm.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/2c8733af}{Phương pháp}.
+\item \href{#/f/684e8f2c}{Bài tập} (28 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/684e8f2c?c=1}{Nhận biết hệ phương trình bậc nhất ba ẩn và nghiệm}
+\item \href{#/f/684e8f2c?c=7}{Giải hệ bằng phương pháp Gauss}
+\item \href{#/f/684e8f2c?c=14}{Hệ vô nghiệm, vô số nghiệm, hệ chứa tham số}
+\end{itemize}
+\end{itemize}
+\end{chuy}
