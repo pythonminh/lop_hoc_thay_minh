@@ -126,7 +126,7 @@ K là số thứ tự ảnh; x0,y0 là góc trên trái, x1,y1 là góc dưới 
       el.addEventListener("click", async e => { const b = e.target.closest("button"); if (!b) return;
         if (b.dataset.fx) { const f = m.figs[+b.dataset.fx], n = await cropDlg(f.src, f.box); if (n) { f.box = n; f.url = await crop(f.src, n); A.refUrl.set("images/" + f.name, f.url); show(); } }
         else if (b.dataset.fr) { const f = m.figs.splice(+b.dataset.fr, 1)[0]; m.code = m.code.replace(block(f.name), ""); m.edited = true; ta.value = m.code; show(); }
-        else if (b.dataset.c === "copy") { try { await navigator.clipboard.writeText(m.code); A.toast("Đã chép mã LaTeX."); } catch { ta.select(); } }
+        else if (b.dataset.c === "copy") { try { await window.LHMCopy(m.code); A.toast("Đã chép mã LaTeX."); } catch { ta.select(); } }
         else if (b.dataset.c === "more") ask("Viết tiếp đúng từ chỗ vừa dừng, không lặp lại phần đã viết. Chỉ trả về phần còn thiếu.", m);
         else if (b.dataset.c === "new") H.create(m.code, used());
         else if (b.dataset.c === "put") { const p = q("to").value.trim(); if (p && !A.S.manifest.files.some(f => f.path === p)) return A.toast("Không có tài liệu này. Chọn trong danh sách gợi ý, hoặc bấm « Tạo tệp mới »."); if (!p && !H.current()) return A.toast("Chưa mở tài liệu nào: gõ tên để tìm, hoặc bấm « Tạo tệp mới »."); b.disabled = true; try { await H.insert(p || H.current(), m.code, used(), q("pos").value); } catch (er) { A.toast(er.message); } b.disabled = false; where(); } });

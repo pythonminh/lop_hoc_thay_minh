@@ -309,7 +309,7 @@
     if (perFile >= 3 && perFile % 3 === 0) promo(perFile, "câu trong bài này");
     else if (opens >= 5 && opens % 5 === 0) promo(opens);
     const gemPrompt = qtext => sys + "\n\nCÂU HỎI CỦA HỌC SINH: " + qtext;
-    const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
+    const copy = async t => { try { await window.LHMCopy(t); return true; } catch { return false; } };
     $('[data-k="gem"]').onclick = () => { copy(gemPrompt(ta.value.trim() || "Giải thích giúp em câu này.")); };
     let busy = false;
     const send = async text => {

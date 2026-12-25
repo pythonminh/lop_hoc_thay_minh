@@ -344,7 +344,7 @@
         if (!rows.length) throw Error("Máy chủ cũ không có học viên nào."); for (let i = 0; i < rows.length; i += 3) { out.textContent = `Đang nhập ${Math.min(i + 3, rows.length)}/${rows.length}…`; try { const t = await vapi("/api/admin/import", { rows: rows.slice(i, i + 3) }); res.created.push(...t.created); res.skipped.push(...t.skipped); } catch (e) { err = e.message; break; } }
         const text = res.created.map(c => `${c.name}\t${c.phone}\t${c.pin}`).join("\n");
         out.innerHTML = `${err ? `<p class="err">Dừng giữa chừng: ${A.esc(err)}. Sao chép PIN bên dưới trước, rồi bấm Nhập lại để làm tiếp.</p>` : ""}Đã nhập <b>${res.created.length}</b> học viên, bỏ qua ${res.skipped.length}. <button class="btn sm" id="oCopy">📋 Sao chép danh sách PIN</button><pre class="sm">${A.esc(text.slice(0, 3000))}</pre>`;
-        document.getElementById("oCopy").onclick = async () => { try { await navigator.clipboard.writeText(text); A.toast("Đã sao chép (tên, SĐT, PIN)."); } catch { prompt("Sao chép:", text); } };
+        document.getElementById("oCopy").onclick = async () => { try { await window.LHMCopy(text); A.toast("Đã sao chép (tên, SĐT, PIN)."); } catch { prompt("Sao chép:", text); } };
       } catch (e) { out.textContent = e.message; }
     };
     document.getElementById("gAdd").onclick = async () => {
@@ -356,7 +356,7 @@
   function showKey(name, key) {
     const out = document.getElementById("gOut"), msg = `Trưởng nhóm "${name}" – Lớp Học Thầy Minh\nKhóa đăng nhập: ${key}\nVào ${SITE} › ⭐ Đăng nhập › ADMIN, dán khóa này vào ô mật khẩu. Không chia sẻ khóa cho người khác.`;
     out.hidden = false; out.innerHTML = `<b>${A.esc(name)}</b> · khóa <b class="pinBig" style="letter-spacing:0;font-size:1.05em">${A.esc(key)}</b><div class="row"><button class="btn sm primary" id="gCopy">📋 Sao chép gửi trưởng nhóm</button><span class="muted sm">Khóa chỉ hiện lúc này; cấp lại sẽ thu hồi khóa cũ.</span></div>`;
-    document.getElementById("gCopy").onclick = async () => { try { await navigator.clipboard.writeText(msg); A.toast("Đã sao chép."); } catch { prompt("Sao chép:", msg); } };
+    document.getElementById("gCopy").onclick = async () => { try { await window.LHMCopy(msg); A.toast("Đã sao chép."); } catch { prompt("Sao chép:", msg); } };
   }
   async function loadGroups() {
     const L = document.getElementById("gList"); if (!L) return;
@@ -547,7 +547,7 @@
   }
   async function soanAI() {
     const box = document.getElementById("aAI"); if (!box) return;
-    try { if (!window.LHMSoanAI) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/soanai.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được trợ lý soạn đề.")); document.head.append(s); }); window.LHMSoanAI.mount(box, A, aiHost); } catch (e) { box.textContent = e.message; }
+    try { if (!window.LHMSoanAI) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/soanai.js?v=2"; s.onload = res; s.onerror = () => rej(Error("Không tải được trợ lý soạn đề.")); document.head.append(s); }); window.LHMSoanAI.mount(box, A, aiHost); } catch (e) { box.textContent = e.message; }
   }
 
   const PROMPT = `Bạn là trợ lí chuẩn hóa đề Vật lí/Toán viết bằng LaTeX (gói ex_test). Chuẩn hóa đoạn LaTeX dưới đây, KHÔNG đổi nội dung kiến thức, số liệu, đáp án.
@@ -665,7 +665,7 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     const out = document.getElementById("vOut"), msg = pinMessage(name, phone, pin);
     out.hidden = false;
     out.innerHTML = `<b>${A.esc(name)}</b> · SĐT <b>${A.esc(phone)}</b> · PIN <b class="pinBig">${A.esc(pin)}</b><div class="row"><button class="btn sm primary" id="vCopy">📋 Sao chép tin nhắn gửi Zalo</button><span class="muted sm">PIN chỉ hiện lúc này; cấp lại sẽ đổi PIN mới.</span></div>`;
-    document.getElementById("vCopy").onclick = async () => { try { await navigator.clipboard.writeText(msg); A.toast("Đã sao chép. Dán vào Zalo gửi học sinh."); } catch { prompt("Sao chép tin nhắn:", msg); } };
+    document.getElementById("vCopy").onclick = async () => { try { await window.LHMCopy(msg); A.toast("Đã sao chép. Dán vào Zalo gửi học sinh."); } catch { prompt("Sao chép tin nhắn:", msg); } };
     out.scrollIntoView({ behavior: "smooth", block: "center" });
   }
   async function vipPanel() {

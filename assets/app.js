@@ -18,7 +18,22 @@
     del(k) { try { localStorage.removeItem(k); } catch {} }
   };
   const view = () => $("#view");
-  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600); }
+  function toast(msg) {
+    const t = $("#toast"); t.textContent = msg;
+    // cửa sổ (dialog) mở đè lên mọi thứ: đưa thông báo lên lớp trên cùng để không bị che
+    if (t.showPopover) try { t.popover = "manual"; if (t.matches(":popover-open")) t.hidePopover(); t.showPopover(); void t.offsetWidth; } catch {}
+    t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600);
+  }
+  // sao chép: trình duyệt chặn clipboard thì chép kiểu cũ; vẫn không được thì báo lỗi (throw) để nơi gọi tự xử lí
+  async function copyText(txt) {
+    try { await navigator.clipboard.writeText(txt); return; } catch {}
+    const host = [...document.querySelectorAll("dialog[open]")].pop() || document.body, back = document.activeElement, x = document.createElement("textarea");
+    x.value = txt; x.readOnly = true; x.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px"; host.append(x);
+    let ok = false; try { x.focus({ preventScroll: true }); x.setSelectionRange(0, txt.length); ok = document.execCommand("copy"); } catch {}
+    x.remove(); try { back?.focus({ preventScroll: true }); } catch {}
+    if (!ok) throw Error("Trình duyệt chặn sao chép.");
+  }
+  window.LHMCopy = copyText;
 
   /* ================= dữ liệu ================= */
   const S = { manifest: null, byId: new Map(), imgData: new Map(), images: new Set(), imgByName: new Map(), figs: new Map(), docs: new Map() };
@@ -279,7 +294,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=49"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=50"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -871,7 +886,7 @@
         const r = await vipApi("/api/vip/reset-request", { name, phone });
         const text = `Thầy ơi, em xin đổi máy VIP.\nHọ tên: ${name}\nSĐT: ${phone}\nMã máy mới: ${r.deviceRef}\nLink: ${r.link}`;
         out.innerHTML = `Đã tạo yêu cầu (mã máy <b>${esc(r.deviceRef)}</b>, link dùng trong 24 giờ).<br><button type="button" class="btn sm" id="vipMoveCopy">📋 Sao chép tin nhắn</button> <a class="btn sm vipb" href="https://zalo.me/0946111107" target="_blank" rel="noopener">💬 Mở Zalo thầy</a>`;
-        $("#vipMoveCopy").onclick = async () => { try { await navigator.clipboard.writeText(text); toast("Đã sao chép. Dán vào Zalo gửi thầy."); } catch { prompt("Sao chép tin nhắn này gửi thầy:", text); } };
+        $("#vipMoveCopy").onclick = async () => { try { await copyText(text); toast("Đã sao chép. Dán vào Zalo gửi thầy."); } catch { prompt("Sao chép tin nhắn này gửi thầy:", text); } };
       } catch (e) { out.textContent = e.message; } finally { b.disabled = false; }
     };
     $("#tabHs").onclick = () => setLoginMode("hs"); $("#tabAd").onclick = () => setLoginMode("ad"); $("#tabLd").onclick = () => setLoginMode("ld");
@@ -1587,7 +1602,7 @@
       try {
         let hasKey = false; try { hasKey = !!localStorage.getItem("lhm-admin-gemini-key"); } catch {}
         if (isAdmin() || hasKey) await loadAdminJs().catch(() => {}); // máy của Thầy có khóa Gemini: dùng luôn, kể cả khi đang xem như học sinh
-        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=14"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
+        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=15"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
         const rev = card.closest(".revWrap");
         const full = vipFor(f), done = card.classList.contains("checked"); // VIP, ADMIN: được giải lại cả bài sau khi đã chọn đáp án
         let mine = (rev?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim(), pick = null;
@@ -1962,7 +1977,7 @@
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
   async function shareText(title, text) {
     if (navigator.share) { try { await navigator.share({ title, text }); return; } catch (e) { if (e.name === "AbortError") return; } }
-    try { await navigator.clipboard.writeText(text); toast("Đã chép kết quả. Mở Zalo rồi dán (Ctrl+V) để gửi."); } catch { prompt("Chép đoạn này để gửi:", text); }
+    try { await copyText(text); toast("Đã chép kết quả. Mở Zalo rồi dán (Ctrl+V) để gửi."); } catch { prompt("Chép đoạn này để gửi:", text); }
   }
   function parseToken(tok) {
     tok = tok.split("/")[0]; // phần sau dấu / chỉ là tên đề cho dễ đọc
@@ -2027,7 +2042,7 @@
       <textarea readonly rows="4">${esc(o.msg)}</textarea>
       <div class="shareG">${src ? `<button type="button" class="btn primary" data-s="send">📤 ${canFile ? "Gửi ảnh QR + link" : "Gửi link"}</button>${canImg ? '<button type="button" class="btn" data-s="img">🖼 Chép ảnh QR</button>' : ""}<button type="button" class="btn" data-s="dl">⬇ Tải ảnh QR</button>` : `<button type="button" class="btn primary" data-s="send">📤 Gửi link</button>`}<button type="button" class="btn" data-s="msg">📋 Chép lời nhắn + link</button><button type="button" class="btn" data-s="url">🔗 Chỉ chép link</button></div>
       <div class="row end wrap"><button value="cancel" class="btn">Đóng</button>${o.extra || ""}</div>`;
-    const copy = async (t, ok) => { try { await navigator.clipboard.writeText(t); toast(ok); } catch { box.querySelector("textarea").select(); } };
+    const copy = async (t, ok) => { try { await copyText(t); toast(ok); } catch { box.querySelector("textarea").select(); toast("Trình duyệt chặn sao chép. Chữ đã bôi đen, hãy bấm Ctrl+C (điện thoại: giữ tay rồi chọn Sao chép)."); } };
     const act = {
       zoom: () => { const z = document.createElement("dialog"); z.className = "qrZoom"; z.innerHTML = `<img src="${src}" alt="Mã QR"><button type="button" class="btn">✕ Đóng</button>`; document.body.append(z); z.onclick = () => z.close(); z.addEventListener("close", () => z.remove()); z.showModal(); },
       send: async () => {
@@ -2647,7 +2662,7 @@ ${items}`;
      KHÔNG BAO GIỜ XÓA CÂU: mỗi câu chỉ được thay bằng đúng MỘT câu mới hợp lệ (cùng loại, cùng số phương án, cùng đáp án, giữ hình);
      không hợp lệ thì giữ nguyên câu cũ; trước khi lưu kiểm tra lại tổng số câu của tệp không đổi. */
   const isLeaderUser = () => !adminSession() && !!leaderGroup();
-  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=14"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
+  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=15"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
   const rwNorm = s => String(s || "").replace(/\\True\s*/g, "").replace(/\s+/g, " ").trim();
   const rwFigs = s => (s.match(/\\includegraphics|\\begin\{tikzpicture\}/g) || []).length;
   const rwOne = src => { const qs = LX.parseDoc(fixTikz(src)).filter(n => n.t === "q").map(n => n.q); return qs.length === 1 ? qs[0] : null; };
@@ -2839,7 +2854,7 @@ ${items}`;
       } catch (e) { st.textContent = "⚠️ " + e.message; b.disabled = false; }
     };
     if ($d("#rwCopy")) {
-      $d("#rwCopy").onclick = async () => { const txt = chosen().map(e => `% Câu ${e.no}\n${e.nw}`).join("\n\n"); try { await navigator.clipboard.writeText(txt); toast("Đã sao chép bản đề xuất."); } catch { prompt("Sao chép:", txt); } };
+      $d("#rwCopy").onclick = async () => { const txt = chosen().map(e => `% Câu ${e.no}\n${e.nw}`).join("\n\n"); try { await copyText(txt); toast("Đã sao chép bản đề xuất."); } catch { prompt("Sao chép:", txt); } };
       $d("#rwSend").onclick = async () => {
         const es = chosen(), b = $d("#rwSend"); b.disabled = true;
         try { await loadAdminJs(); await window.LHMAdmin.reportAdd({ path: f.path, qno: es.map(e => e.no).join(",").slice(0, 20), kind: "dexuat", note: `Đề xuất AI ${$d("#rwMode").selectedOptions[0].textContent.toLowerCase()}: câu ${es.map(e => e.no).join(", ")}. Bản mới do trưởng nhóm sao chép gửi ADMIN.`, snippet: plain(byNo.get(es[0].no).stem).slice(0, 160) }); toast("Đã báo ADMIN."); }
