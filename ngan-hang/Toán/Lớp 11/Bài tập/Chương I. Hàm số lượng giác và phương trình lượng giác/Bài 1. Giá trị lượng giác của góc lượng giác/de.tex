@@ -227,14 +227,19 @@ Các cặp góc sau có cùng điểm biểu diễn trên đường tròn lượ
 \begin{ex}
 % ID: T11C1B1-05-DS
 % Mức: VDC
-$\immini$ {Trong hình vẽ bên, ta xem hình ảnh đường tròn trên một bánh lái tàu thuỷ tương ứng với một đường tròn lượng giác. Các mệnh đề sau \textbf{ĐÚNG} hay $\textbf{SAI}$ ?
+Một bánh lái tàu thuỷ có tám tay cầm $A$, $B$, $C$, $D$, $E$, $F$, $G$, $H$ chia đều đường tròn tâm $O$ thành tám cung bằng nhau, xếp theo chiều dương (ngược chiều kim đồng hồ). Coi đường tròn đó là đường tròn lượng giác có gốc là $A$. Các mệnh đề sau đúng hay sai?
 \choiceTF
-
+{$(OA,OB)=\dfrac{\pi}{2}+k2\pi$ $(k\in\mathbb Z)$.}
+{Các góc lượng giác có tia đầu $OA$, tia cuối đi qua một trong bốn điểm $A$, $C$, $E$, $G$ có số đo dạng $k\dfrac{\pi}{3}$ $(k\in\mathbb Z)$.}
+{\True Các góc lượng giác có tia đầu $OA$, tia cuối đi qua $A$ hoặc $E$ có số đo dạng $k\cdot180^\circ$ $(k\in\mathbb Z)$.}
+{$(OA,OC)+(OC,OH)=\dfrac{\pi}{4}+k2\pi$ $(k\in\mathbb Z)$.}
 \loigiai{
-A. Sai — Từ hình vẽ, $OA$ ứng với góc $0$ và $OB$ ứng với góc $\dfrac{\pi}{4}$, nên góc lượng giác $(OA, OB) = \dfrac{\pi}{4} + k2\pi\,(k \in \mathbb{Z})$. Tuy nhiên, đề bài ghi nhận $OB$ ứng với góc $\dfrac{\pi}{2}$, suy ra $(OA, OB) = \dfrac{\pi}{2} + k2\pi\,(k \in \mathbb{Z})$, không phải $\dfrac{\pi}{4} + k2\pi$. Vậy mệnh đề $A$ sai.
-B. Sai — Bốn điểm $A, C, E, G$ lần lượt ứng với các góc $0$, $\dfrac{\pi}{2}$, $\pi$, $\dfrac{3\pi}{2}$. Khoảng cách giữa hai góc liên tiếp là $\dfrac{\pi}{2}$, nên công thức tổng quát là $k\dfrac{\pi}{2}\,(k \in \mathbb{Z})$, không phải $k\dfrac{\pi}{3}$. Vậy mệnh đề $B$ sai.
-C. Đúng — iểm $A$ ứng với góc $0^\circ$ (tức $k \cdot 360^\circ$) và điểm $E$ ứng với góc $180^\circ$ (tức $180^\circ + k \cdot 360^\circ$). Gộp lại, các góc lượng giác biểu diễn cho hai điểm $A$ và $E$ đều có dạng $k \cdot 180^\circ\,(k \in \mathbb{Z})$. Vậy mệnh đề $C$ đúng.
-D. Sai — Theo hệ thức Saclơ, $(OA, OC) + (OC, OH) = (OA, OH)$. Từ hình vẽ, $OC$ ứng với $\dfrac{\pi}{2}$ và $OH$ ứng với $\dfrac{7\pi}{4}$, nên $(OA, OC) = \dfrac{\pi}{2}$ và $(OC, OH) = \dfrac{7\pi}{4} - \dfrac{\pi}{2} = \dfrac{5\pi}{4}$. Do đó $(OA, OH) = \dfrac{\pi}{2} + \dfrac{5\pi}{4} = \dfrac{7\pi}{4}$, công thức tổng quát là $\dfrac{7\pi}{4} + k2\pi\,(k \in \mathbb{Z})$, không phải $\dfrac{\pi}{4} + k2\pi$. Vậy mệnh đề $D$ sai.
+\begin{itemchoice}
+\item Hai tay cầm liên tiếp cách nhau $\dfrac{2\pi}{8}=\dfrac{\pi}{4}$ nên $(OA,OB)=\dfrac{\pi}{4}+k2\pi$. Mệnh đề sai.
+\item Bốn điểm $A$, $C$, $E$, $G$ ứng với các góc $0$, $\dfrac{\pi}{2}$, $\pi$, $\dfrac{3\pi}{2}$ nên công thức chung là $k\dfrac{\pi}{2}$. Mệnh đề sai.
+\item $A$ ứng với $k\cdot360^\circ$, $E$ ứng với $180^\circ+k\cdot360^\circ$. Gộp lại là $k\cdot180^\circ$. Mệnh đề đúng.
+\item Theo hệ thức Chasles, tổng đó bằng $(OA,OH)=7\cdot\dfrac{\pi}{4}+k2\pi=\dfrac{7\pi}{4}+k2\pi$. Mệnh đề sai.
+\end{itemchoice}
 }
 \end{ex}
 
@@ -245,14 +250,19 @@ D. Sai — Theo hệ thức Saclơ, $(OA, OC) + (OC, OH) = (OA, OH)$. Từ hình
 \begin{ex}
 % ID: T11C1B1-06-DS
 % Mức: TH
-Các mệnh đề sau đây \textbf{ĐÚNG} hay $\textbf{SAI}$?
+Xét điểm biểu diễn của các góc lượng giác trên đường tròn lượng giác. Các mệnh đề sau đúng hay sai?
 \choiceTF
-
+{\True Điểm biểu diễn của góc $218^\circ$ nằm ở góc phần tư thứ III.}
+{Điểm biểu diễn của góc $-405^\circ$ nằm ở góc phần tư thứ I.}
+{\True Điểm biểu diễn của góc $\dfrac{25\pi}{4}$ nằm ở góc phần tư thứ I.}
+{Điểm biểu diễn của góc $\dfrac{15\pi}{2}$ là $P(0;1)$.}
 \loigiai{
-A. Đúng — Điểm biểu diễn của góc lượng giác có số đo $218^\circ$ nằm ở góc phần tư thứ III, vì $180^\circ \lt  218^\circ \lt  270^\circ$.
-B. Sai — Điểm biểu diễn của góc lượng giác có số đo $-405^\circ$ tương đương với góc $-45^\circ$, nằm ở góc phần tư thứ IV, nhưng mệnh đề sai ở chỗ $\widehat{AON} = -45^\circ$, không phải $45^\circ$.
-C. Đúng — Điểm biểu diễn của góc lượng giác có số đo $\dfrac{25\pi}{4}$ tương đương với góc $\dfrac{\pi}{4}$, nằm ở góc phần tư thứ $I$.
-D. Sai — Điểm biểu diễn của góc lượng giác có số đo $\dfrac{15\pi}{2}$ tương đương với góc $-\dfrac{\pi}{2}$, nhưng điểm $Q(0;-1)$ không thoả mãn điều kiện này vì $\widehat{AOQ} = -\dfrac{\pi}{2}$, không phải $\dfrac{\pi}{2}$.
+\begin{itemchoice}
+\item $180^\circ\lt 218^\circ\lt 270^\circ$. Mệnh đề đúng.
+\item $-405^\circ=-45^\circ-360^\circ$ nên điểm biểu diễn trùng với điểm của góc $-45^\circ$, nằm ở góc phần tư thứ IV. Mệnh đề sai.
+\item $\dfrac{25\pi}{4}=\dfrac{\pi}{4}+3\cdot2\pi$. Mệnh đề đúng.
+\item $\dfrac{15\pi}{2}=-\dfrac{\pi}{2}+4\cdot2\pi$ nên điểm biểu diễn là $Q(0;-1)$. Mệnh đề sai.
+\end{itemchoice}
 }
 \end{ex}
 
