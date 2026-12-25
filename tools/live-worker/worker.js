@@ -26,14 +26,14 @@ export default {
   }
 };
 
-// chỉ nhận đúng các trường đã biết: f đề, q số câu gốc theo thứ tự chiếu, c câu đang chiếu, x câu xa nhất đã chiếu, t tên; k báo đúng/sai, a đáp án, s lời giải, l khóa trả lời, e kết thúc
+// chỉ nhận đúng các trường đã biết: f đề, q số câu gốc theo thứ tự chiếu, c câu đang chiếu, x câu xa nhất đã chiếu, t tên; k báo đúng/sai, a đáp án, s lời giải, l khóa trả lời, g cho tự làm trong cả đề (0: bám câu đang chiếu), e kết thúc
 function clean(p) {
   const o = {}; if (!p || typeof p !== "object") return o;
   if (/^[0-9a-f]{6,12}$/.test(p.f || "")) o.f = p.f;
   if (Array.isArray(p.q) && p.q.length && p.q.length <= 300 && p.q.every(n => Number.isInteger(n) && n > 0 && n < 5000)) o.q = p.q;
   if (typeof p.t === "string") o.t = p.t.slice(0, 160);
   if (Number.isInteger(p.c) && p.c >= 0 && p.c < 300) o.c = p.c;
-  for (const k of ["k", "a", "s", "l", "e"]) if (k in p) o[k] = p[k] ? 1 : 0;
+  for (const k of ["k", "a", "s", "l", "g", "e"]) if (k in p) o[k] = p[k] ? 1 : 0;
   return o;
 }
 
@@ -41,12 +41,13 @@ export class Room extends DurableObject {
   constructor(ctx, env) { super(ctx, env); ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong")); }
   async open(key, st) {
     if (await this.ctx.storage.get("key")) return false;
-    await this.ctx.storage.put({ key, st: { c: 0, k: 1, a: 0, s: 0, l: 0, e: 0, t: "", ...st, x: st.c || 0 } });
+    await this.ctx.storage.put({ key, st: { c: 0, k: 1, a: 0, s: 0, l: 0, g: 0, e: 0, t: "", ...st, x: st.c || 0 } });
     await this.ctx.storage.setAlarm(Date.now() + LIFE); return true;
   }
   async alarm() { for (const w of this.ctx.getWebSockets()) try { w.close(4404, "het gio"); } catch {} await this.ctx.storage.deleteAll(); }
   tell(tag, d, but) { const s = JSON.stringify(d); for (const w of this.ctx.getWebSockets(tag)) if (w !== but) try { w.send(s); } catch {} }
   count(but) { return new Set(this.ctx.getWebSockets("s").filter(w => w !== but).map(w => w.deserializeAttachment()?.s)).size; }
+  spots(but) { const m = {}; for (const w of this.ctx.getWebSockets("s")) if (w !== but) { const a = w.deserializeAttachment() || {}; m[a.s] = a.i ?? -1; } return m; } // học sinh đang có mặt → câu đang xem
   async fetch(req) {
     const u = new URL(req.url), pair = new WebSocketPair(), [cl, sv] = Object.values(pair), key = await this.ctx.storage.get("key");
     const end = (c, r) => { sv.accept(); sv.close(c, r); return new Response(null, { status: 101, webSocket: cl }); };
@@ -56,7 +57,7 @@ export class Room extends DurableObject {
       if (u.searchParams.get("k") !== key) return end(4403, "sai khoa");
       this.ctx.acceptWebSocket(sv, ["h"]); sv.serializeAttachment({ h: 1 });
       const all = [...(await this.ctx.storage.list({ prefix: "s:" })).entries()].map(([k, v]) => ({ s: k.slice(2), ...v }));
-      sv.send(JSON.stringify({ t: "hi", st, all, on: this.count() }));
+      sv.send(JSON.stringify({ t: "hi", st, all, at: this.spots(), on: this.count() }));
     } else {
       const s = u.searchParams.get("s") || "", n = (u.searchParams.get("n") || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 40);
       if (!/^[a-z0-9]{16,40}$/.test(s) || !n) return end(4400, "thieu ten");
@@ -74,14 +75,16 @@ export class Room extends DurableObject {
     if (w.h && d.t === "set") {
       const p = clean(d.p); delete p.f; delete p.q; if (p.c >= st.q.length) delete p.c;
       Object.assign(st, p); st.x = Math.max(st.x, st.c); await this.ctx.storage.put("st", st); this.tell(undefined, { t: "st", st });
+    } else if (w.s && d.t === "p" && Number.isInteger(d.i) && d.i >= 0 && d.i < st.q.length) {
+      if (w.i !== d.i) { ws.serializeAttachment({ ...w, i: d.i }); this.tell("h", { t: "p", s: w.s, i: d.i }); }
     } else if (w.s && d.t === "a" && Number.isInteger(d.q) && typeof d.v === "string" && d.v.length <= 20) {
       const k = "s:" + w.s, me = await this.ctx.storage.get(k), i = st.q.indexOf(d.q); if (!me) return;
       // chọn rồi không chọn lại: câu trả lời đầu tiên là câu trả lời cuối cùng; câu chưa chiếu tới hoặc đang khóa thì không nhận
-      const no = me.a[d.q] === undefined && (i < 0 || i > st.x || st.l || st.e);
+      const no = me.a[d.q] === undefined && (i < 0 || (i > st.x && !st.g) || st.l || st.e);
       if (!no && me.a[d.q] === undefined) { me.a[d.q] = d.v; await this.ctx.storage.put(k, me); this.tell("h", { t: "a", s: w.s, q: d.q, v: d.v }); }
       ws.send(JSON.stringify({ t: "ok", q: d.q, v: no ? null : me.a[d.q] }));
     }
   }
-  webSocketClose(ws, code) { try { ws.close(code === 1005 || code === 1006 ? 1000 : code); } catch {} this.tell("h", { t: "on", on: this.count(ws) }, ws); }
-  webSocketError(ws) { this.tell("h", { t: "on", on: this.count(ws) }, ws); }
+  webSocketClose(ws, code) { try { ws.close(code === 1005 || code === 1006 ? 1000 : code); } catch {} this.tell("h", { t: "on", on: this.count(ws), at: this.spots(ws) }, ws); }
+  webSocketError(ws) { this.tell("h", { t: "on", on: this.count(ws), at: this.spots(ws) }, ws); }
 }

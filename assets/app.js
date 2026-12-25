@@ -3275,7 +3275,7 @@ ${items}`;
   const loadExport = () => window.LHMExport ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=5"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ xuất đề.")); document.head.append(s); });
   const loadSlide = () => window.LHMSlide ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/slide.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ làm slide.")); document.head.append(s); });
   /* chiếu trực tiếp (assets/live.js) */
-  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=1"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
+  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=2"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
   const liveApi = () => ({ view, esc, toast, store, fnv, coll, loadDoc, defTitle, byId: id => S.byId.get(id), myName: () => student() ? vipState.name : "", TYPE_NAME, SEC_NAME, questionHTML, clusterBox, typeset, drawFigures, tlnOk, tlnPaint, dsScore, qrSvg, loadQr,
     reveal: (c, q, f) => { S.forceKey = S.forceSol = true; try { showSolution(c, q, f); } finally { S.forceKey = S.forceSol = false; } } });
   async function pageLive(token) { setNav("de"); await loadLive(); await window.LHMLive.student(liveApi(), token.split("/")[0]); }
