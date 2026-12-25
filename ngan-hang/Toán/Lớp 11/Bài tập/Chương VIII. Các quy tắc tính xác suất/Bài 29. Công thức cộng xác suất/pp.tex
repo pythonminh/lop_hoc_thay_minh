@@ -1,0 +1,66 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VIII. Các quy tắc tính xác suất
+% Bài: Bài 29. Công thức cộng xác suất
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Công thức cộng cho hai biến cố xung khắc}
+\begin{phuongphap}
+\begin{enumerate}
+\item Kiểm tra $A$ và $B$ không thể cùng xảy ra.
+\item Dùng $P(A\cup B)=P(A)+P(B)$.
+\end{enumerate}
+Có nhiều biến cố đôi một xung khắc thì cộng tất cả các xác suất.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Gieo một con xúc xắc cân đối. Tính xác suất để xuất hiện mặt $1$ chấm hoặc mặt $6$ chấm.
+
+\textit{Lời giải.}
+
+Hai biến cố xung khắc nên $P=\dfrac16+\dfrac16=\dfrac13$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Công thức cộng cho hai biến cố bất kì}
+\begin{phuongphap}
+Dùng $P(A\cup B)=P(A)+P(B)-P(AB)$. Biết ba trong bốn xác suất thì tìm được xác suất còn lại. Xác suất để không biến cố nào xảy ra bằng $1-P(A\cup B)$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Cho $P(A)=0{,}5$; $P(B)=0{,}3$; $P(AB)=0{,}1$. Tính $P(A\cup B)$.
+
+\textit{Lời giải.}
+
+$P(A\cup B)=0{,}5+0{,}3-0{,}1=0{,}7$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Kết hợp công thức cộng với phép đếm}
+\begin{phuongphap}
+\begin{enumerate}
+\item Tính số phần tử của không gian mẫu (thường dùng tổ hợp).
+\item Đếm số kết quả thuận lợi cho $A$, cho $B$ và cho $AB$.
+\item Tính các xác suất rồi dùng công thức cộng.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Hộp có $4$ bi đỏ, $2$ bi xanh. Lấy ngẫu nhiên $2$ viên. Tính xác suất để hai viên cùng màu.
+
+\textit{Lời giải.}
+
+$P=\dfrac{C_4^2}{C_6^2}+\dfrac{C_2^2}{C_6^2}$ $=\dfrac6{15}+\dfrac1{15}=\dfrac7{15}$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Bài toán thực tế về công thức cộng}
+\begin{phuongphap}
+Gọi tên biến cố, chuyển số người hoặc tỉ lệ phần trăm thành xác suất, xác định phần trùng nhau rồi dùng công thức cộng. Vẽ sơ đồ Ven khi đề có các từ “cả hai”, “chỉ”, “không môn nào”.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Trong một khu phố, $70\%$ số nhà dùng mạng cáp quang, $40\%$ dùng truyền hình cáp, $30\%$ dùng cả hai. Tính xác suất để một nhà chọn ngẫu nhiên dùng ít nhất một dịch vụ.
+
+\textit{Lời giải.}
+
+$0{,}7+0{,}4-0{,}3=0{,}8$.
+\end{vidumau}

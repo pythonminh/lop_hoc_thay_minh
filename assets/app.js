@@ -293,6 +293,7 @@
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
   const NEWS = [
+    ["157", "26/12/2026", ["Toán 11 Bài 3, 5, 6, 7, 29, 30: thêm 88 câu, mỗi bài có 4 câu đúng sai và 6 câu trả lời ngắn; soạn phương pháp cho Bài 5, 6, 7, 29, 30.", "Kế hoạch bài dạy Toán 11 có liên kết sang lý thuyết, phương pháp và bài tập của bài."]],
     ["156", "26/12/2026", ["Soạn lý thuyết Toán 11 Bài 22 đến 26 (quan hệ vuông góc), Bài 29, 30 (xác suất) và Bài 31 đến 33 (đạo hàm).", "Toán 11 Bài 2: sửa đáp án câu cos2α = 5/9."]],
     ["155", "26/12/2026", ["Sửa 57 câu đúng sai không hiện các ý a, b, c, d để chọn (Toán 11 Chương I; Vật lý 11 Bài 1, 5; Vật lý 12 Bài 12, 13).", "Gắn lại đúng tên dạng cho bài tập Toán 11 Bài 1, Bài 2."]],
     ["154", "26/12/2026", ["Soạn lý thuyết Toán 11 Bài 10 đến 13 (quan hệ song song) và Bài 15 đến 17 (giới hạn, liên tục).", "Toán 11 Chương I: chuyển hai bộ bài tập đặt lệch về đúng Bài 1, Bài 2 và soạn phương pháp cho Bài 2, Bài 3."]],

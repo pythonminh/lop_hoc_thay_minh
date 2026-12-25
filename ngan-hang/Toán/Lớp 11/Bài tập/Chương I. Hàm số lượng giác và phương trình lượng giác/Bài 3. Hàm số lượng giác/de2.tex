@@ -1,0 +1,158 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
+% Bài: Bài 3. Hàm số lượng giác
+% Số câu: 10
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 1 ===%
+\dangbt{Tìm tập xác định}
+\begin{ex}
+% Mức: NB
+Xét hàm số $y=\tan x$.
+\choiceTF
+{\True Hàm số có tập xác định $\mathbb R\setminus\left\{\dfrac{\pi}2+k\pi\mid k\in\mathbb Z\right\}$.}
+{Hàm số tuần hoàn với chu kì $2\pi$.}
+{\True Hàm số là hàm số lẻ.}
+{\True Hàm số đồng biến trên khoảng $\left(-\dfrac{\pi}2;\dfrac{\pi}2\right)$.}
+\loigiai{
+\begin{itemchoice}
+\item Điều kiện $\cos x\ne0$ $\Leftrightarrow x\ne\dfrac{\pi}2+k\pi$.
+\item Hàm số $y=\tan x$ tuần hoàn với chu kì $\pi$.
+\item $\tan(-x)=-\tan x$ với mọi $x$ thuộc tập xác định.
+\item Hàm số $y=\tan x$ đồng biến trên mỗi khoảng $\left(-\dfrac{\pi}2+k\pi;\dfrac{\pi}2+k\pi\right)$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Xét tính chẵn, lẻ}
+\begin{ex}
+% Mức: TH
+Cho hai hàm số $f(x)=x\sin x$ và $g(x)=\sin x+\cos x$.
+\choiceTF
+{\True Hàm số $f(x)$ có tập xác định $\mathbb R$.}
+{\True Hàm số $f(x)$ là hàm số chẵn.}
+{Hàm số $g(x)$ là hàm số lẻ.}
+{Đồ thị hàm số $f(x)$ nhận gốc toạ độ $O$ làm tâm đối xứng.}
+\loigiai{
+\begin{itemchoice}
+\item $x$ và $\sin x$ đều xác định với mọi $x\in\mathbb R$.
+\item $f(-x)=(-x)\sin(-x)=x\sin x=f(x)$.
+\item $g(0)=1\ne0$ nên $g(x)$ không phải hàm số lẻ.
+\item $f(x)$ là hàm số chẵn, khác hàm số $0$, nên đồ thị nhận trục $Oy$ làm trục đối xứng, không nhận $O$ làm tâm đối xứng.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Tìm giá trị lớn nhất, giá trị nhỏ nhất}
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=3\sin2x+1$.
+\choiceTF
+{\True Hàm số có giá trị lớn nhất bằng $4$.}
+{Tập giá trị của hàm số là $[-3;3]$.}
+{\True Hàm số tuần hoàn với chu kì $\pi$.}
+{\True Hàm số đạt giá trị lớn nhất tại $x=\dfrac{\pi}4$.}
+\loigiai{
+\begin{itemchoice}
+\item $-1\le\sin2x\le1$ nên $-2\le f(x)\le4$.
+\item Tập giá trị là $[-2;4]$.
+\item Chu kì $T=\dfrac{2\pi}2=\pi$.
+\item $f\left(\dfrac{\pi}4\right)=3\sin\dfrac{\pi}2+1=4$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Tìm giá trị lớn nhất, giá trị nhỏ nhất}
+\begin{ex}
+% Mức: VD
+Độ sâu của nước ở một cảng biển vào thời điểm $t$ (giờ, $0\le t\le24$) được cho bởi $h(t)=12+3\cos\dfrac{\pi t}6$ (mét).
+\choiceTF
+{\True Độ sâu lớn nhất của nước là $15$ mét.}
+{Lúc $t=3$ giờ, độ sâu của nước là $13{,}5$ mét.}
+{\True Độ sâu của nước lặp lại sau mỗi $12$ giờ.}
+{\True Có đúng hai thời điểm nước có độ sâu nhỏ nhất.}
+\loigiai{
+\begin{itemchoice}
+\item $\cos\dfrac{\pi t}6\le1$ nên $h(t)\le15$, đạt được khi $t=0$.
+\item $h(3)=12+3\cos\dfrac{\pi}2=12$ (mét).
+\item Chu kì $T=2\pi:\dfrac{\pi}6=12$ (giờ).
+\item $\cos\dfrac{\pi t}6=-1$ $\Leftrightarrow t=6+12k$. Trong $24$ giờ có $t=6$ và $t=18$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 5 ===%
+\dangbt{Tìm tập xác định}
+\begin{ex}
+% Mức: VD
+Tìm giá trị nhỏ nhất của $m$ để hàm số $y=\sqrt{\sin x+m}$ có tập xác định là $\mathbb R$.
+\shortans{1}
+\loigiai{
+Cần $\sin x+m\ge0$ với mọi $x$, tức là $m\ge-\sin x$ với mọi $x$. Vì giá trị lớn nhất của $-\sin x$ là $1$ nên $m\ge1$. Giá trị nhỏ nhất của $m$ là $1$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Tìm giá trị lớn nhất, giá trị nhỏ nhất}
+\begin{ex}
+% Mức: NB
+Tìm giá trị lớn nhất của hàm số $y=5-2\cos x$.
+\shortans{7}
+\loigiai{
+$\cos x\ge-1$ nên $y\le5+2=7$, đạt được khi $x=\pi$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Tìm giá trị lớn nhất, giá trị nhỏ nhất}
+\begin{ex}
+% Mức: TH
+Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y=2\sin^2x+3$. Tính $M+m$.
+\shortans{8}
+\loigiai{
+$0\le\sin^2x\le1$ nên $3\le y\le5$. Vậy $M+m=5+3=8$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Tìm giá trị lớn nhất, giá trị nhỏ nhất}
+\begin{ex}
+% Mức: VDC
+Hàm số $y=3\sin x+4\cos x$ nhận bao nhiêu giá trị nguyên?
+\shortans{11}
+\loigiai{
+$y=5\sin(x+\alpha)$ với $\cos\alpha=\dfrac35$, $\sin\alpha=\dfrac45$ nên tập giá trị là $[-5;5]$. Có $11$ số nguyên từ $-5$ đến $5$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Tìm giá trị lớn nhất, giá trị nhỏ nhất}
+\begin{ex}
+% Mức: VD
+Nhiệt độ ngoài trời trong một ngày được mô phỏng bởi $T(t)=25+6\sin\dfrac{\pi(t-9)}{12}$ (độ C), với $t$ là số giờ tính từ $0$ giờ, $0\le t\le24$. Nhiệt độ cao nhất vào lúc mấy giờ?
+\shortans{15}
+\loigiai{
+Nhiệt độ cao nhất khi $\sin\dfrac{\pi(t-9)}{12}=1$ $\Leftrightarrow\dfrac{\pi(t-9)}{12}=\dfrac{\pi}2+k2\pi$ $\Leftrightarrow t=15+24k$. Vì $0\le t\le24$ nên $t=15$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Tìm chu kì}
+\begin{ex}
+% Mức: TH
+Hàm số $y=\sin\dfrac x3$ tuần hoàn với chu kì $T=a\pi$. Tìm $a$.
+\shortans{6}
+\loigiai{
+$T=2\pi:\dfrac13=6\pi$ nên $a=6$.
+}
+\end{ex}

@@ -1,0 +1,62 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 7. Cấp số nhân
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Nhận biết cấp số nhân, tìm công bội}
+\begin{phuongphap}
+Tính $\dfrac{u_{n+1}}{u_n}$. Kết quả là hằng số $q$ thì dãy số là cấp số nhân với công bội $q$. Ba số khác $0$ là $a$, $b$, $c$ lập thành cấp số nhân khi $b^2=ac$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Dãy số $u_n=5\cdot3^n$ có phải cấp số nhân không?
+
+\textit{Lời giải.}
+
+$\dfrac{u_{n+1}}{u_n}=3$ không đổi nên là cấp số nhân có $q=3$, $u_1=15$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Tìm số hạng của cấp số nhân}
+\begin{phuongphap}
+Dùng $u_n=u_1\cdot q^{n-1}$. Nếu biết hai số hạng, lập tỉ số $\dfrac{u_m}{u_k}=q^{m-k}$. Số mũ chẵn thì $q$ có thể có hai giá trị trái dấu.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Cho cấp số nhân có $u_1=3$, $u_4=24$. Tìm $q$.
+
+\textit{Lời giải.}
+
+$q^3=\dfrac{24}3=8$ nên $q=2$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Tính tổng các số hạng đầu của cấp số nhân}
+\begin{phuongphap}
+Với $q\ne1$: $S_n=\dfrac{u_1(1-q^n)}{1-q}$. Với $q=1$: $S_n=n\cdot u_1$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính $1+2+4+\ldots+2^9$.
+
+\textit{Lời giải.}
+
+Tổng có $10$ số hạng: $S=\dfrac{1-2^{10}}{1-2}=1023$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Bài toán thực tế về cấp số nhân}
+\begin{phuongphap}
+\begin{enumerate}
+\item Đại lượng tăng $r\%$ mỗi kì thì nhân với $1+r\%$; giảm $r\%$ thì nhân với $1-r\%$.
+\item Xác định số lần nhân (chú ý khác nhau giữa “sau $n$ kì” và “kì thứ $n$”).
+\item Hỏi giá trị thì tính số hạng; hỏi tổng cộng thì tính $S_n$.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Một chất có khối lượng $80$ gam, cứ sau $1$ ngày còn lại một nửa. Sau $4$ ngày còn lại bao nhiêu gam?
+
+\textit{Lời giải.}
+
+$80\cdot\left(\dfrac12\right)^4=5$ (gam).
+\end{vidumau}

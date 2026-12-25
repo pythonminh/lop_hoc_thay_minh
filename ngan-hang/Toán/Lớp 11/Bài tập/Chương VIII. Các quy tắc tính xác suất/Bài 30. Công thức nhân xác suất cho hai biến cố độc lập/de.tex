@@ -1,0 +1,385 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VIII. Các quy tắc tính xác suất
+% Bài: Bài 30. Công thức nhân xác suất cho hai biến cố độc lập
+% Số câu: 25
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Dùng công thức nhân xác suất}
+\begin{ex}
+% Mức: NB
+Cho $A$ và $B$ là hai biến cố độc lập. Khẳng định nào sau đây đúng?
+\choice
+{$P(AB)=P(A)+P(B)$}
+{\True $P(AB)=P(A)\cdot P(B)$}
+{$P(A\cup B)=P(A)\cdot P(B)$}
+{$P(AB)=P(A)-P(B)$}
+\loigiai{
+Đây là công thức nhân xác suất cho hai biến cố độc lập.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Dùng công thức nhân xác suất}
+\begin{ex}
+% Mức: NB
+Cho hai biến cố độc lập $A$, $B$ có $P(A)=0{,}3$ và $P(B)=0{,}6$. Khi đó $P(AB)$ bằng
+\choice
+{\True $0{,}18$}
+{$0{,}9$}
+{$0{,}3$}
+{$0{,}5$}
+\loigiai{
+$P(AB)=0{,}3\cdot0{,}6=0{,}18$.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Dùng công thức nhân xác suất}
+\begin{ex}
+% Mức: TH
+Cho hai biến cố độc lập $A$, $B$ có $P(A)=0{,}4$ và $P(AB)=0{,}1$. Khi đó $P(B)$ bằng
+\choice
+{$0{,}3$}
+{\True $0{,}25$}
+{$0{,}04$}
+{$0{,}5$}
+\loigiai{
+$P(B)=\dfrac{P(AB)}{P(A)}=\dfrac{0{,}1}{0{,}4}=0{,}25$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Dùng công thức nhân xác suất}
+\begin{ex}
+% Mức: TH
+Cho hai biến cố độc lập $A$, $B$ có $P(A)=0{,}5$ và $P(B)=0{,}3$. Khi đó $P\left(A\overline B\right)$ bằng
+\choice
+{$0{,}15$}
+{$0{,}2$}
+{$0{,}8$}
+{\True $0{,}35$}
+\loigiai{
+$A$ và $\overline B$ cũng độc lập nên $P\left(A\overline B\right)=0{,}5\cdot(1-0{,}3)=0{,}35$.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Dùng công thức nhân xác suất}
+\begin{ex}
+% Mức: TH
+Gieo đồng thời một đồng xu và một con xúc xắc, cả hai đều cân đối. Xác suất để đồng xu xuất hiện mặt ngửa và xúc xắc xuất hiện mặt $6$ chấm bằng
+\choice
+{$\dfrac23$}
+{\True $\dfrac1{12}$}
+{$\dfrac16$}
+{$\dfrac18$}
+\loigiai{
+Hai biến cố độc lập nên $P=\dfrac12\cdot\dfrac16=\dfrac1{12}$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Kiểm tra hai biến cố độc lập}
+\begin{ex}
+% Mức: NB
+Nếu hai biến cố $A$, $B$ thoả mãn $P(AB)\ne P(A)\cdot P(B)$ thì
+\choice
+{$A$ và $B$ độc lập}
+{$A$ và $B$ xung khắc}
+{$A$ và $B$ là hai biến cố đối}
+{\True $A$ và $B$ không độc lập}
+\loigiai{
+Nếu $A$, $B$ độc lập thì $P(AB)=P(A)\cdot P(B)$. Đẳng thức này không đúng nên $A$, $B$ không độc lập.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Kiểm tra hai biến cố độc lập}
+\begin{ex}
+% Mức: NB
+Cho $A$ và $B$ là hai biến cố độc lập với $0\lt P(A)\lt 1$, $0\lt P(B)\lt 1$. Cặp biến cố nào sau đây cũng độc lập?
+\choice
+{$A$ và $\overline A$}
+{$B$ và $\overline B$}
+{$A$ và $A\cup B$}
+{\True $\overline A$ và $B$}
+\loigiai{
+Nếu $A$, $B$ độc lập thì $\overline A$ và $B$ cũng độc lập.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Kiểm tra hai biến cố độc lập}
+\begin{ex}
+% Mức: VD
+Cho $P(A)=0{,}5$; $P(B)=0{,}4$ và $P(A\cup B)=0{,}7$. Khẳng định nào sau đây đúng?
+\choice
+{\True $P(AB)=P(A)\cdot P(B)$}
+{$A$ và $B$ xung khắc}
+{$P(AB)=0{,}9$}
+{$A$ và $B$ là hai biến cố đối}
+\loigiai{
+$P(AB)=0{,}5+0{,}4-0{,}7=0{,}2$ và $P(A)\cdot P(B)=0{,}5\cdot0{,}4=0{,}2$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Dùng sơ đồ hình cây}
+\begin{ex}
+% Mức: NB
+Trên sơ đồ hình cây, xác suất của một kết quả ứng với một đường đi từ gốc đến ngọn bằng
+\choice
+{\True tích các xác suất ghi trên các nhánh của đường đi đó}
+{tổng các xác suất ghi trên các nhánh của đường đi đó}
+{xác suất ghi trên nhánh cuối cùng}
+{xác suất lớn nhất ghi trên các nhánh của đường đi đó}
+\loigiai{
+Đi dọc theo một đường thì nhân các xác suất; gộp nhiều đường thì cộng các kết quả.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Dùng sơ đồ hình cây}
+\begin{ex}
+% Mức: TH
+Hộp có $3$ viên bi đỏ và $2$ viên bi xanh. Lấy ngẫu nhiên một viên, trả lại hộp rồi lấy ngẫu nhiên một viên nữa. Xác suất để cả hai lần đều lấy được bi đỏ bằng
+\choice
+{$\dfrac3{10}$}
+{$\dfrac6{25}$}
+{\True $\dfrac9{25}$}
+{$\dfrac35$}
+\loigiai{
+Vì có trả lại nên hai lần lấy độc lập. $P=\dfrac35\cdot\dfrac35=\dfrac9{25}$.
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\dangbt{Dùng sơ đồ hình cây}
+\begin{ex}
+% Mức: VD
+Hộp có $3$ viên bi đỏ và $2$ viên bi xanh. Lấy lần lượt hai viên, không trả lại. Xác suất để hai viên khác màu bằng
+\choice
+{\True $\dfrac35$}
+{$\dfrac3{10}$}
+{$\dfrac{12}{25}$}
+{$\dfrac25$}
+\loigiai{
+Sơ đồ hình cây có hai đường: đỏ rồi xanh, xanh rồi đỏ. $P=\dfrac35\cdot\dfrac24+\dfrac25\cdot\dfrac34=\dfrac35$.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\dangbt{Xác suất có ít nhất một, có đúng một biến cố xảy ra}
+\begin{ex}
+% Mức: TH
+Cho hai biến cố độc lập $A$, $B$ có $P(A)=0{,}6$ và $P(B)=0{,}5$. Khi đó $P(A\cup B)$ bằng
+\choice
+{$0{,}55$}
+{$0{,}3$}
+{\True $0{,}8$}
+{$0{,}5$}
+\loigiai{
+$P(A\cup B)=0{,}6+0{,}5-0{,}6\cdot0{,}5=0{,}8$.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\dangbt{Xác suất có ít nhất một, có đúng một biến cố xảy ra}
+\begin{ex}
+% Mức: TH
+Hai xạ thủ bắn độc lập vào một tấm bia, xác suất bắn trúng lần lượt là $0{,}9$ và $0{,}8$. Xác suất để cả hai cùng bắn trượt bằng
+\choice
+{$0{,}28$}
+{$0{,}72$}
+{\True $0{,}02$}
+{$0{,}98$}
+\loigiai{
+$P=(1-0{,}9)\cdot(1-0{,}8)$ $=0{,}1\cdot0{,}2=0{,}02$.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\dangbt{Xác suất có ít nhất một, có đúng một biến cố xảy ra}
+\begin{ex}
+% Mức: VD
+Hai học sinh cùng giải một bài toán một cách độc lập, xác suất giải được lần lượt là $0{,}7$ và $0{,}6$. Xác suất để có đúng một học sinh giải được bằng
+\choice
+{$0{,}42$}
+{\True $0{,}46$}
+{$0{,}88$}
+{$0{,}54$}
+\loigiai{
+$P=0{,}7\cdot0{,}4+0{,}3\cdot0{,}6=0{,}46$.
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\dangbt{Xác suất có ít nhất một, có đúng một biến cố xảy ra}
+\begin{ex}
+% Mức: VD
+Một phòng có hai bóng đèn mắc song song, trong một năm hai bóng hỏng độc lập với xác suất lần lượt là $0{,}1$ và $0{,}2$. Phòng còn sáng nếu có ít nhất một bóng không hỏng. Xác suất để sau một năm phòng vẫn sáng bằng
+\choice
+{$0{,}72$}
+{$0{,}02$}
+{\True $0{,}98$}
+{$0{,}9$}
+\loigiai{
+Phòng tối khi cả hai bóng cùng hỏng, xác suất bằng $0{,}1\cdot0{,}2=0{,}02$. Xác suất phòng sáng là $1-0{,}02=0{,}98$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 16 ===%
+\dangbt{Dùng công thức nhân xác suất}
+\begin{ex}
+% Mức: TH
+Cho hai biến cố độc lập $A$, $B$ có $P(A)=0{,}6$ và $P(B)=0{,}3$.
+\choiceTF
+{\True $P(AB)=0{,}18$.}
+{\True $P\left(\overline A\right)=0{,}4$.}
+{\True $P\left(\overline AB\right)=0{,}12$.}
+{$P(A\cup B)=0{,}9$.}
+\loigiai{
+\begin{itemchoice}
+\item $P(AB)=0{,}6\cdot0{,}3=0{,}18$.
+\item $1-0{,}6=0{,}4$.
+\item $\overline A$ và $B$ độc lập nên $P\left(\overline AB\right)=0{,}4\cdot0{,}3=0{,}12$.
+\item $P(A\cup B)=0{,}6+0{,}3-0{,}18=0{,}72$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\dangbt{Kiểm tra hai biến cố độc lập}
+\begin{ex}
+% Mức: VD
+Gieo lần lượt hai con xúc xắc cân đối. Gọi $A$: “Con thứ nhất xuất hiện mặt chẵn chấm”, $B$: “Tổng số chấm của hai con bằng $7$”.
+\choiceTF
+{\True $P(A)=\dfrac12$.}
+{\True $P(B)=\dfrac16$.}
+{$P(AB)=\dfrac16$.}
+{\True $A$ và $B$ là hai biến cố độc lập.}
+\loigiai{
+\begin{itemchoice}
+\item Con thứ nhất có $3$ mặt chẵn trong $6$ mặt.
+\item Có $6$ kết quả có tổng bằng $7$ trong $36$ kết quả.
+\item $AB$ gồm $(2;5)$, $(4;3)$, $(6;1)$ nên $P(AB)=\dfrac3{36}=\dfrac1{12}$.
+\item Con thứ nhất ra mặt nào thì xác suất để tổng bằng $7$ cũng là $\dfrac16$. Kiểm tra lại: $P(A)\cdot P(B)=\dfrac1{12}=P(AB)$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 18 ===%
+\dangbt{Dùng sơ đồ hình cây}
+\begin{ex}
+% Mức: VD
+Hộp I có $4$ viên bi trắng, $6$ viên bi đen. Hộp II có $3$ viên bi trắng, $2$ viên bi đen. Lấy ngẫu nhiên từ mỗi hộp một viên bi.
+\choiceTF
+{\True Xác suất để cả hai viên màu trắng bằng $0{,}24$.}
+{\True Xác suất để cả hai viên màu đen bằng $0{,}24$.}
+{\True Xác suất để hai viên cùng màu bằng $0{,}48$.}
+{Xác suất để hai viên khác màu bằng $0{,}5$.}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac4{10}\cdot\dfrac35=0{,}24$.
+\item $\dfrac6{10}\cdot\dfrac25=0{,}24$.
+\item $0{,}24+0{,}24=0{,}48$.
+\item $1-0{,}48=0{,}52$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 19 ===%
+\dangbt{Xác suất có ít nhất một, có đúng một biến cố xảy ra}
+\begin{ex}
+% Mức: VD
+Một xưởng có hai máy hoạt động độc lập. Trong một ca, xác suất để máy I hỏng là $0{,}1$, xác suất để máy II hỏng là $0{,}05$.
+\choiceTF
+{\True Xác suất để cả hai máy cùng hỏng bằng $0{,}005$.}
+{\True Xác suất để cả hai máy đều hoạt động tốt bằng $0{,}855$.}
+{\True Xác suất để có đúng một máy hỏng bằng $0{,}14$.}
+{Xác suất để có ít nhất một máy hỏng bằng $0{,}15$.}
+\loigiai{
+\begin{itemchoice}
+\item $0{,}1\cdot0{,}05=0{,}005$.
+\item $0{,}9\cdot0{,}95=0{,}855$.
+\item $0{,}1\cdot0{,}95+0{,}9\cdot0{,}05=0{,}14$.
+\item $1-0{,}855=0{,}145$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 20 ===%
+\dangbt{Dùng công thức nhân xác suất}
+\begin{ex}
+% Mức: NB
+Cho hai biến cố độc lập $A$, $B$ có $P(A)=0{,}5$ và $P(B)=0{,}7$. Tính $P(AB)$.
+\shortans{0{,}35}
+\loigiai{
+$P(AB)=0{,}5\cdot0{,}7=0{,}35$.
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\dangbt{Dùng công thức nhân xác suất}
+\begin{ex}
+% Mức: TH
+Một thiết bị gồm ba bộ phận hoạt động độc lập, xác suất hoạt động tốt lần lượt là $0{,}9$; $0{,}8$ và $0{,}5$. Tính xác suất để cả ba bộ phận đều hoạt động tốt.
+\shortans{0{,}36}
+\loigiai{
+$0{,}9\cdot0{,}8\cdot0{,}5=0{,}36$.
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\dangbt{Dùng sơ đồ hình cây}
+\begin{ex}
+% Mức: VD
+Hộp có $6$ sản phẩm tốt và $4$ phế phẩm. Lấy lần lượt hai sản phẩm, không trả lại. Tính xác suất để lần thứ hai lấy được sản phẩm tốt.
+\shortans{0{,}6}
+\loigiai{
+Sơ đồ hình cây có hai đường: tốt rồi tốt, phế phẩm rồi tốt. $P=\dfrac6{10}\cdot\dfrac59+\dfrac4{10}\cdot\dfrac69$ $=\dfrac{30+24}{90}=0{,}6$.
+}
+\end{ex}
+
+%=== Câu 23 ===%
+\dangbt{Xác suất có ít nhất một, có đúng một biến cố xảy ra}
+\begin{ex}
+% Mức: TH
+Một cầu thủ sút phạt đền thành công với xác suất $0{,}8$. Cầu thủ đó sút hai quả độc lập. Tính xác suất để có ít nhất một quả thành công.
+\shortans{0{,}96}
+\loigiai{
+$1-0{,}2\cdot0{,}2=0{,}96$.
+}
+\end{ex}
+
+%=== Câu 24 ===%
+\dangbt{Xác suất có ít nhất một, có đúng một biến cố xảy ra}
+\begin{ex}
+% Mức: VD
+Một bài kiểm tra có $3$ câu trắc nghiệm, mỗi câu có $4$ phương án và chỉ một phương án đúng. Một học sinh chọn ngẫu nhiên cả ba câu. Tính xác suất để học sinh đó đúng ít nhất một câu (làm tròn kết quả đến hàng phần trăm).
+\shortans{0{,}58}
+\loigiai{
+Xác suất sai cả ba câu là $\left(\dfrac34\right)^3=\dfrac{27}{64}$. Xác suất đúng ít nhất một câu là $1-\dfrac{27}{64}=\dfrac{37}{64}\approx0{,}58$.
+}
+\end{ex}
+
+%=== Câu 25 ===%
+\dangbt{Xác suất có ít nhất một, có đúng một biến cố xảy ra}
+\begin{ex}
+% Mức: VDC
+Một xạ thủ bắn trúng đích với xác suất $0{,}4$ ở mỗi phát, các phát bắn độc lập. Xạ thủ phải bắn ít nhất bao nhiêu phát để xác suất có ít nhất một phát trúng không nhỏ hơn $0{,}9$?
+\shortans{5}
+\loigiai{
+Xác suất có ít nhất một phát trúng trong $n$ phát là $1-0{,}6^n\ge0{,}9$ $\Leftrightarrow0{,}6^n\le0{,}1$. $0{,}6^4\approx0{,}13$ và $0{,}6^5\approx0{,}08$ nên $n=5$.
+}
+\end{ex}

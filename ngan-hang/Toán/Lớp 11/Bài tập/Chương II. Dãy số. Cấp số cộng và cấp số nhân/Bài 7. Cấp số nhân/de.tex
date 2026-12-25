@@ -1,0 +1,158 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 7. Cấp số nhân
+% Số câu: 10
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 1 ===%
+\dangbt{Nhận biết cấp số nhân, tìm công bội}
+\begin{ex}
+% Mức: NB
+Cho dãy số $(u_n)$ với $u_n=3\cdot2^n$.
+\choiceTF
+{\True $(u_n)$ là cấp số nhân.}
+{Số hạng đầu $u_1=3$.}
+{\True Công bội $q=2$.}
+{\True $u_5=96$.}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac{u_{n+1}}{u_n}=\dfrac{3\cdot2^{n+1}}{3\cdot2^n}=2$ không đổi.
+\item $u_1=3\cdot2=6$.
+\item $q=\dfrac{u_{n+1}}{u_n}=2$.
+\item $u_5=3\cdot2^5=96$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Tìm số hạng của cấp số nhân}
+\begin{ex}
+% Mức: TH
+Cho cấp số nhân $(u_n)$ có $u_1=2$ và công bội $q=-3$.
+\choiceTF
+{\True $u_2=-6$.}
+{$u_4=54$.}
+{\True Số $162$ là số hạng thứ $5$ của cấp số nhân.}
+{\True Tổng $5$ số hạng đầu bằng $122$.}
+\loigiai{
+\begin{itemchoice}
+\item $u_2=2\cdot(-3)=-6$.
+\item $u_4=2\cdot(-3)^3=-54$.
+\item $u_5=2\cdot(-3)^4=162$.
+\item $S_5=\dfrac{2(1-(-3)^5)}{1-(-3)}=\dfrac{2\cdot244}4=122$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Tính tổng các số hạng đầu của cấp số nhân}
+\begin{ex}
+% Mức: VD
+Cho cấp số nhân $(u_n)$ có $u_2=6$ và $u_5=48$.
+\choiceTF
+{\True Công bội $q=2$.}
+{\True Số hạng đầu $u_1=3$.}
+{\True Tổng $6$ số hạng đầu bằng $189$.}
+{$u_8=768$.}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac{u_5}{u_2}=q^3=8$ nên $q=2$.
+\item $u_1=\dfrac{u_2}q=3$.
+\item $S_6=\dfrac{3(1-2^6)}{1-2}=189$.
+\item $u_8=3\cdot2^7=384$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Bài toán thực tế về cấp số nhân}
+\begin{ex}
+% Mức: VD
+Một mẻ cấy ban đầu có $500$ con vi khuẩn, cứ sau $20$ phút số vi khuẩn tăng gấp đôi.
+\choiceTF
+{\True Sau $20$ phút có $1000$ con vi khuẩn.}
+{Sau $1$ giờ có $3000$ con vi khuẩn.}
+{\True Sau $2$ giờ có $32\,000$ con vi khuẩn.}
+{\True Sau $160$ phút, số vi khuẩn vượt quá $100\,000$ con.}
+\loigiai{
+\begin{itemchoice}
+\item $500\cdot2=1000$.
+\item $1$ giờ có $3$ lần nhân đôi nên có $500\cdot2^3=4000$ con.
+\item $2$ giờ có $6$ lần nhân đôi nên có $500\cdot2^6=32\,000$ con.
+\item $160$ phút có $8$ lần nhân đôi nên có $500\cdot2^8=128\,000$ con.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 5 ===%
+\dangbt{Nhận biết cấp số nhân, tìm công bội}
+\begin{ex}
+% Mức: NB
+Cho cấp số nhân $(u_n)$ có $u_1=5$ và $u_4=40$. Tìm công bội của cấp số nhân.
+\shortans{2}
+\loigiai{
+$u_4=u_1q^3$ nên $q^3=8$, suy ra $q=2$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Nhận biết cấp số nhân, tìm công bội}
+\begin{ex}
+% Mức: TH
+Tìm số dương $x$ để ba số $4$; $x$; $25$ theo thứ tự lập thành cấp số nhân.
+\shortans{10}
+\loigiai{
+$x^2=4\cdot25=100$ và $x\gt 0$ nên $x=10$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Tìm số hạng của cấp số nhân}
+\begin{ex}
+% Mức: NB
+Cho cấp số nhân $(u_n)$ có $u_1=\dfrac12$ và công bội $q=2$. Tính $u_8$.
+\shortans{64}
+\loigiai{
+$u_8=\dfrac12\cdot2^7=64$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Tính tổng các số hạng đầu của cấp số nhân}
+\begin{ex}
+% Mức: TH
+Cho cấp số nhân $(u_n)$ có $u_1=3$ và công bội $q=2$. Tính tổng $8$ số hạng đầu.
+\shortans{765}
+\loigiai{
+$S_8=\dfrac{3(1-2^8)}{1-2}=765$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Bài toán thực tế về cấp số nhân}
+\begin{ex}
+% Mức: VD
+Một ô tô mới có giá $800$ triệu đồng, mỗi năm giá trị giảm $10\%$ so với năm trước. Sau $3$ năm, giá trị của ô tô là bao nhiêu triệu đồng (làm tròn đến hàng đơn vị)?
+\shortans{583}
+\loigiai{
+Giá trị sau $n$ năm là $800\cdot0{,}9^n$. Sau $3$ năm: $800\cdot0{,}9^3=583{,}2\approx583$ (triệu đồng).
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Bài toán thực tế về cấp số nhân}
+\begin{ex}
+% Mức: VD
+Bạn Hoa bỏ ống heo: ngày đầu $1$ nghìn đồng, mỗi ngày sau bỏ gấp đôi ngày liền trước. Sau ít nhất bao nhiêu ngày thì tổng số tiền vượt quá $1$ triệu đồng?
+\shortans{10}
+\loigiai{
+Tổng số tiền sau $n$ ngày là $\dfrac{1-2^n}{1-2}=2^n-1$ (nghìn đồng). $2^9-1=511$ và $2^{10}-1=1023\gt 1000$ nên $n=10$.
+}
+\end{ex}

@@ -1,0 +1,158 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 5. Dãy số
+% Số câu: 10
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 1 ===%
+\dangbt{Tìm số hạng của dãy số}
+\begin{ex}
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_1=2$ và $u_{n+1}=2u_n-1$ với mọi $n\ge1$.
+\choiceTF
+{\True $u_2=3$.}
+{$u_3=6$.}
+{\True $u_n=2^{n-1}+1$ với mọi $n\ge1$.}
+{\True $u_{10}=513$.}
+\loigiai{
+\begin{itemchoice}
+\item $u_2=2u_1-1=2\cdot2-1=3$.
+\item $u_3=2u_2-1=2\cdot3-1=5$.
+\item $u_{n+1}-1=2(u_n-1)$ và $u_1-1=1$ nên $u_n-1=2^{n-1}$.
+\item $u_{10}=2^9+1=513$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Xét tính tăng, giảm của dãy số}
+\begin{ex}
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_n=\dfrac{2n+1}{n+2}$.
+\choiceTF
+{\True $u_1=1$.}
+{\True $u_3=\dfrac75$.}
+{Dãy số $(u_n)$ là dãy số giảm.}
+{\True Dãy số $(u_n)$ bị chặn trên bởi $2$.}
+\loigiai{
+\begin{itemchoice}
+\item $u_1=\dfrac{2+1}{1+2}=1$.
+\item $u_3=\dfrac{6+1}{3+2}=\dfrac75$.
+\item $u_n=2-\dfrac3{n+2}$. Khi $n$ tăng thì $\dfrac3{n+2}$ giảm nên $u_n$ tăng.
+\item $u_n=2-\dfrac3{n+2}\lt 2$ với mọi $n\ge1$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Xét tính bị chặn của dãy số}
+\begin{ex}
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_n=\dfrac{(-1)^n}n$.
+\choiceTF
+{\True $u_2=\dfrac12$.}
+{Dãy số $(u_n)$ là dãy số giảm.}
+{\True Dãy số $(u_n)$ bị chặn.}
+{Mọi số hạng của dãy số đều dương.}
+\loigiai{
+\begin{itemchoice}
+\item $u_2=\dfrac{(-1)^2}2=\dfrac12$.
+\item $u_1=-1\lt u_2=\dfrac12$ nên dãy số không giảm.
+\item $-1\le u_n\le\dfrac12$ với mọi $n\ge1$.
+\item Các số hạng có chỉ số lẻ đều âm, chẳng hạn $u_1=-1$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Bài toán thực tế về dãy số}
+\begin{ex}
+% Mức: VD
+Ông An gửi $100$ triệu đồng vào ngân hàng với lãi suất $6\%$ một năm theo hình thức lãi kép (lãi hằng năm nhập vào vốn). Gọi $A_n$ (triệu đồng) là số tiền cả vốn và lãi sau $n$ năm.
+\choiceTF
+{\True $A_1=106$.}
+{$A_2=112$.}
+{\True $A_{n+1}=1{,}06\cdot A_n$ với mọi $n\ge1$.}
+{\True Phải gửi ít nhất $12$ năm thì số tiền mới gấp đôi số tiền ban đầu.}
+\loigiai{
+\begin{itemchoice}
+\item $A_1=100+100\cdot0{,}06=106$.
+\item $A_2=106\cdot1{,}06=112{,}36$.
+\item Sau mỗi năm số tiền tăng thêm $6\%$ nên $A_{n+1}=A_n+0{,}06A_n=1{,}06A_n$.
+\item $A_n=100\cdot1{,}06^n$. $1{,}06^{11}\approx1{,}90$ và $1{,}06^{12}\approx2{,}01$ nên $n=12$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 5 ===%
+\dangbt{Tìm số hạng của dãy số}
+\begin{ex}
+% Mức: NB
+Cho dãy số $(u_n)$ với $u_n=n^2-3n+5$. Tính $u_6$.
+\shortans{23}
+\loigiai{
+$u_6=36-18+5=23$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Tìm số hạng của dãy số}
+\begin{ex}
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_n=\dfrac{3n+2}{n+1}$. Số $\dfrac{35}{12}$ là số hạng thứ mấy của dãy số?
+\shortans{11}
+\loigiai{
+$\dfrac{3n+2}{n+1}=\dfrac{35}{12}$ $\Leftrightarrow36n+24=35n+35$ $\Leftrightarrow n=11$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Tìm số hạng của dãy số}
+\begin{ex}
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_1=u_2=1$ và $u_{n+2}=u_{n+1}+u_n$ với mọi $n\ge1$. Tính $u_8$.
+\shortans{21}
+\loigiai{
+Các số hạng lần lượt là $1;1;2;3;5;8;13;21$ nên $u_8=21$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Xét tính bị chặn của dãy số}
+\begin{ex}
+% Mức: VD
+Tìm giá trị nhỏ nhất trong các số hạng của dãy số $(u_n)$ với $u_n=n^2-8n+20$.
+\shortans{4}
+\loigiai{
+$u_n=(n-4)^2+4\ge4$. Dấu bằng xảy ra khi $n=4$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Xét tính bị chặn của dãy số}
+\begin{ex}
+% Mức: VD
+Cho $S_n=\dfrac1{1\cdot2}+\dfrac1{2\cdot3}+\ldots+\dfrac1{n(n+1)}$. Tính $S_9$.
+\shortans{0{,}9}
+\loigiai{
+$\dfrac1{k(k+1)}=\dfrac1k-\dfrac1{k+1}$ nên $S_n=1-\dfrac1{n+1}$. Vậy $S_9=1-\dfrac1{10}=0{,}9$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Bài toán thực tế về dãy số}
+\begin{ex}
+% Mức: VD
+Một loại bèo phủ $3$ mét vuông mặt hồ, cứ sau mỗi ngày diện tích phủ tăng gấp đôi. Sau ít nhất bao nhiêu ngày thì bèo phủ được từ $200$ mét vuông trở lên?
+\shortans{7}
+\loigiai{
+Sau $n$ ngày bèo phủ $3\cdot2^n$ mét vuông. $3\cdot2^6=192\lt 200$ và $3\cdot2^7=384\gt 200$ nên $n=7$.
+}
+\end{ex}

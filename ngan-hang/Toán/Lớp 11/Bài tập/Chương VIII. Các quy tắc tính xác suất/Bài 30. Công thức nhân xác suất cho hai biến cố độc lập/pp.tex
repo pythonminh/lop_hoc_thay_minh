@@ -1,0 +1,69 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VIII. Các quy tắc tính xác suất
+% Bài: Bài 30. Công thức nhân xác suất cho hai biến cố độc lập
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Dùng công thức nhân xác suất}
+\begin{phuongphap}
+\begin{enumerate}
+\item Khẳng định $A$, $B$ độc lập (hai hộp khác nhau, có trả lại, hai người làm riêng).
+\item Dùng $P(AB)=P(A)\cdot P(B)$. Với biến cố đối: $P\left(A\overline B\right)=P(A)\cdot\left(1-P(B)\right)$.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Cho $A$, $B$ độc lập, $P(A)=0{,}2$; $P(B)=0{,}5$. Tính $P(AB)$.
+
+\textit{Lời giải.}
+
+$P(AB)=0{,}2\cdot0{,}5=0{,}1$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Kiểm tra hai biến cố độc lập}
+\begin{phuongphap}
+Tính $P(A)$, $P(B)$, $P(AB)$. Nếu $P(AB)\ne P(A)\cdot P(B)$ thì $A$, $B$ không độc lập. Muốn khẳng định độc lập thì chỉ ra việc $A$ xảy ra hay không cũng không làm thay đổi xác suất của $B$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Rút lần lượt hai thẻ, không trả lại, từ $5$ thẻ số $1$ đến $5$. $A$: “Thẻ thứ nhất là số chẵn”, $B$: “Thẻ thứ hai là số chẵn”. $A$ và $B$ có độc lập không?
+
+\textit{Lời giải.}
+
+$P(A)=P(B)=\dfrac25$, $P(AB)=\dfrac25\cdot\dfrac14=\dfrac1{10}$ khác $\dfrac4{25}$ nên $A$, $B$ không độc lập.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Dùng sơ đồ hình cây}
+\begin{phuongphap}
+\begin{enumerate}
+\item Vẽ nhánh cho từng lần thực hiện, ghi xác suất lên mỗi nhánh.
+\item Nhân dọc theo mỗi đường đi.
+\item Cộng kết quả của các đường ứng với biến cố cần tính.
+\end{enumerate}
+Khi lấy không trả lại, xác suất ở lần sau thay đổi theo kết quả lần trước.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Hộp có $2$ bi đỏ, $3$ bi xanh. Lấy lần lượt hai viên, không trả lại. Tính xác suất để hai viên cùng đỏ.
+
+\textit{Lời giải.}
+
+$\dfrac25\cdot\dfrac14=\dfrac1{10}$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Xác suất có ít nhất một, có đúng một biến cố xảy ra}
+\begin{phuongphap}
+\begin{itemize}
+\item \textbf{Ít nhất một} biến cố xảy ra: $1-P\left(\overline A\right)\cdot P\left(\overline B\right)$.
+\item \textbf{Đúng một} biến cố xảy ra: $P(A)\cdot P\left(\overline B\right)+P\left(\overline A\right)\cdot P(B)$.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Hai người bắn độc lập, xác suất trúng lần lượt là $0{,}5$ và $0{,}6$. Tính xác suất để có ít nhất một người trúng.
+
+\textit{Lời giải.}
+
+$1-0{,}5\cdot0{,}4=0{,}8$.
+\end{vidumau}

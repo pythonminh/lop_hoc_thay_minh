@@ -1,0 +1,62 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 5. Dãy số
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Tìm số hạng của dãy số}
+\begin{phuongphap}
+\begin{enumerate}
+\item Cho công thức $u_n$: thay $n$ bằng chỉ số cần tìm.
+\item Cho hệ thức truy hồi: tính lần lượt từ số hạng đầu.
+\item Hỏi một số là số hạng thứ mấy: giải phương trình $u_n=a$ và chỉ nhận $n$ nguyên dương.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Cho $u_n=2n^2-1$. Số $49$ là số hạng thứ mấy?
+
+\textit{Lời giải.}
+
+$2n^2-1=49$ $\Leftrightarrow n^2=25$ $\Leftrightarrow n=5$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Xét tính tăng, giảm của dãy số}
+\begin{phuongphap}
+Xét hiệu $u_{n+1}-u_n$: luôn dương thì dãy tăng, luôn âm thì dãy giảm. Khi mọi số hạng đều dương, có thể so sánh $\dfrac{u_{n+1}}{u_n}$ với $1$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Xét tính tăng, giảm của dãy số $u_n=\dfrac1{n+1}$.
+
+\textit{Lời giải.}
+
+$u_{n+1}-u_n=\dfrac1{n+2}-\dfrac1{n+1}\lt 0$ nên dãy số giảm.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Xét tính bị chặn của dãy số}
+\begin{phuongphap}
+Tìm số $M$ để $u_n\le M$ (bị chặn trên) và số $m$ để $u_n\ge m$ (bị chặn dưới) với mọi $n$. Với phân thức, nên tách phần nguyên; với tam thức bậc hai, nên viết về dạng bình phương.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Chứng minh dãy số $u_n=\dfrac n{n+1}$ bị chặn.
+
+\textit{Lời giải.}
+
+$u_n=1-\dfrac1{n+1}$ nên $0\lt u_n\lt 1$ với mọi $n\ge1$. Dãy số bị chặn.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Bài toán thực tế về dãy số}
+\begin{phuongphap}
+Đặt $u_n$ là đại lượng ở lần (năm, ngày) thứ $n$, viết liên hệ giữa $u_{n+1}$ và $u_n$, tìm công thức $u_n$ rồi trả lời câu hỏi.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Dân số một xã là $8000$ người, mỗi năm tăng $1\%$. Tính dân số sau $2$ năm.
+
+\textit{Lời giải.}
+
+$u_2=8000\cdot1{,}01^2\approx8161$ (người).
+\end{vidumau}

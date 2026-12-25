@@ -1,0 +1,62 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 6. Cấp số cộng
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Nhận biết cấp số cộng, tìm công sai}
+\begin{phuongphap}
+Tính $u_{n+1}-u_n$. Kết quả là hằng số $d$ thì dãy số là cấp số cộng với công sai $d$. Ba số $a$, $b$, $c$ lập thành cấp số cộng khi $2b=a+c$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tìm $x$ để $2$; $x$; $10$ lập thành cấp số cộng.
+
+\textit{Lời giải.}
+
+$2x=2+10$ nên $x=6$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Tìm số hạng của cấp số cộng}
+\begin{phuongphap}
+Dùng $u_n=u_1+(n-1)d$. Nếu biết hai số hạng, dùng $u_m-u_k=(m-k)d$ để tìm $d$ trước rồi tìm $u_1$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Cho cấp số cộng có $u_2=5$, $u_5=14$. Tìm $u_1$ và $d$.
+
+\textit{Lời giải.}
+
+$3d=14-5=9$ nên $d=3$, $u_1=5-3=2$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Tính tổng các số hạng đầu của cấp số cộng}
+\begin{phuongphap}
+Dùng $S_n=\dfrac{n(u_1+u_n)}2$ khi biết số hạng cuối, hoặc $S_n=\dfrac{n\left(2u_1+(n-1)d\right)}2$ khi biết công sai.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính $1+2+3+\ldots+100$.
+
+\textit{Lời giải.}
+
+$S=\dfrac{100(1+100)}2=5050$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Bài toán thực tế về cấp số cộng}
+\begin{phuongphap}
+\begin{enumerate}
+\item Đại lượng tăng (giảm) một lượng không đổi thì lập thành cấp số cộng.
+\item Xác định $u_1$, $d$, $n$.
+\item Hỏi giá trị ở lần thứ $n$ thì tính $u_n$; hỏi tổng cộng thì tính $S_n$.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tháng đầu An để dành $100$ nghìn đồng, mỗi tháng sau nhiều hơn tháng trước $20$ nghìn đồng. Sau $12$ tháng An có bao nhiêu tiền?
+
+\textit{Lời giải.}
+
+$S_{12}=\dfrac{12(2\cdot100+11\cdot20)}2=2520$ (nghìn đồng).
+\end{vidumau}

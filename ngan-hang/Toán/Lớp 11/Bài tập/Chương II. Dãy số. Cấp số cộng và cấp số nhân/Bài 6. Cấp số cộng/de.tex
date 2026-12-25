@@ -1,0 +1,158 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 6. Cấp số cộng
+% Số câu: 10
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 1 ===%
+\dangbt{Nhận biết cấp số cộng, tìm công sai}
+\begin{ex}
+% Mức: NB
+Cho dãy số $(u_n)$ với $u_n=5-3n$.
+\choiceTF
+{\True $(u_n)$ là cấp số cộng.}
+{Công sai của cấp số cộng là $d=3$.}
+{\True Số hạng đầu là $u_1=2$.}
+{\True $(u_n)$ là dãy số giảm.}
+\loigiai{
+\begin{itemchoice}
+\item $u_{n+1}-u_n=5-3(n+1)-(5-3n)$ $=-3$ không đổi.
+\item Công sai $d=u_{n+1}-u_n=-3$.
+\item $u_1=5-3=2$.
+\item $d=-3\lt 0$ nên dãy số giảm.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Tìm số hạng của cấp số cộng}
+\begin{ex}
+% Mức: TH
+Cho cấp số cộng $(u_n)$ có $u_3=8$ và $u_7=20$.
+\choiceTF
+{\True Công sai $d=3$.}
+{\True Số hạng đầu $u_1=2$.}
+{$u_{10}=32$.}
+{\True Tổng $20$ số hạng đầu bằng $610$.}
+\loigiai{
+\begin{itemchoice}
+\item $u_7-u_3=4d=12$ nên $d=3$.
+\item $u_1=u_3-2d=8-6=2$.
+\item $u_{10}=2+9\cdot3=29$.
+\item $S_{20}=\dfrac{20(2\cdot2+19\cdot3)}2=610$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Tính tổng các số hạng đầu của cấp số cộng}
+\begin{ex}
+% Mức: TH
+Cho cấp số cộng $(u_n)$ có $u_1=-3$ và công sai $d=4$.
+\choiceTF
+{\True $u_5=13$.}
+{\True Số $37$ là số hạng thứ $11$ của cấp số cộng.}
+{Tổng $10$ số hạng đầu bằng $160$.}
+{\True Tổng $n$ số hạng đầu là $S_n=2n^2-5n$.}
+\loigiai{
+\begin{itemchoice}
+\item $u_5=-3+4\cdot4=13$.
+\item $-3+4(n-1)=37$ $\Leftrightarrow n=11$.
+\item $S_{10}=\dfrac{10(2\cdot(-3)+9\cdot4)}2=150$.
+\item $S_n=\dfrac{n(-6+4(n-1))}2$ $=n(2n-5)=2n^2-5n$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Bài toán thực tế về cấp số cộng}
+\begin{ex}
+% Mức: VD
+Một rạp hát có $20$ hàng ghế. Hàng đầu có $15$ ghế, mỗi hàng sau nhiều hơn hàng liền trước $2$ ghế.
+\choiceTF
+{\True Hàng thứ hai có $17$ ghế.}
+{Hàng cuối cùng có $55$ ghế.}
+{\True Rạp hát có tất cả $680$ ghế.}
+{\True Hàng có $35$ ghế là hàng thứ $11$.}
+\loigiai{
+\begin{itemchoice}
+\item $15+2=17$.
+\item $u_{20}=15+19\cdot2=53$.
+\item $S_{20}=\dfrac{20(15+53)}2=680$.
+\item $15+2(n-1)=35$ $\Leftrightarrow n=11$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 5 ===%
+\dangbt{Nhận biết cấp số cộng, tìm công sai}
+\begin{ex}
+% Mức: NB
+Cho cấp số cộng $(u_n)$ có $u_1=4$ và $u_6=19$. Tìm công sai của cấp số cộng.
+\shortans{3}
+\loigiai{
+$u_6=u_1+5d$ nên $d=\dfrac{19-4}5=3$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Nhận biết cấp số cộng, tìm công sai}
+\begin{ex}
+% Mức: VD
+Tìm $x$ để ba số $x-1$; $2x+1$; $5x-3$ theo thứ tự lập thành cấp số cộng.
+\shortans{3}
+\loigiai{
+Ba số lập thành cấp số cộng khi $2(2x+1)=(x-1)+(5x-3)$ $\Leftrightarrow4x+2=6x-4$ $\Leftrightarrow x=3$. Khi đó ba số là $2;7;12$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Tìm số hạng của cấp số cộng}
+\begin{ex}
+% Mức: NB
+Cho cấp số cộng $(u_n)$ có $u_1=5$ và công sai $d=-2$. Tính $u_{15}$.
+\shortans{-23}
+\loigiai{
+$u_{15}=5+14\cdot(-2)=-23$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Tính tổng các số hạng đầu của cấp số cộng}
+\begin{ex}
+% Mức: TH
+Tính tổng tất cả các số tự nhiên lẻ nhỏ hơn $100$.
+\shortans{2500}
+\loigiai{
+Các số $1;3;5;\ldots;99$ lập thành cấp số cộng có $50$ số hạng. $S=\dfrac{50(1+99)}2=2500$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Bài toán thực tế về cấp số cộng}
+\begin{ex}
+% Mức: VD
+Người ta trồng $465$ cây theo hình tam giác: hàng thứ nhất có $1$ cây, hàng thứ hai có $2$ cây, hàng thứ ba có $3$ cây và cứ thế tiếp tục cho đến hết số cây. Có bao nhiêu hàng cây?
+\shortans{30}
+\loigiai{
+Tổng số cây của $n$ hàng là $\dfrac{n(n+1)}2=465$ $\Leftrightarrow n^2+n-930=0$ $\Leftrightarrow n=30$ (loại $n=-31$).
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Bài toán thực tế về cấp số cộng}
+\begin{ex}
+% Mức: VD
+Giá khoan giếng của một cơ sở được tính như sau: mét đầu tiên $80$ nghìn đồng, từ mét thứ hai trở đi, giá mỗi mét tăng thêm $5$ nghìn đồng so với mét liền trước. Khoan một giếng sâu $20$ mét hết bao nhiêu triệu đồng?
+\shortans{2{,}55}
+\loigiai{
+Giá các mét khoan lập thành cấp số cộng có $u_1=80$, $d=5$. $S_{20}=\dfrac{20(2\cdot80+19\cdot5)}2=2550$ (nghìn đồng), tức là $2{,}55$ triệu đồng.
+}
+\end{ex}

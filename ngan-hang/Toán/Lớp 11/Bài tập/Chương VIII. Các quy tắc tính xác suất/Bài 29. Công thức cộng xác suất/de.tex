@@ -1,0 +1,355 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VIII. Các quy tắc tính xác suất
+% Bài: Bài 29. Công thức cộng xác suất
+% Số câu: 23
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Công thức cộng cho hai biến cố xung khắc}
+\begin{ex}
+% Mức: NB
+Hai biến cố $A$ và $B$ được gọi là xung khắc nếu
+\choice
+{\True $A$ và $B$ không đồng thời xảy ra}
+{$A$ và $B$ luôn đồng thời xảy ra}
+{việc xảy ra của $A$ không ảnh hưởng đến xác suất của $B$}
+{$A$ xảy ra thì $B$ cũng xảy ra}
+\loigiai{
+Hai biến cố xung khắc là hai biến cố không đồng thời xảy ra, tức là $A\cap B=\varnothing$.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Công thức cộng cho hai biến cố xung khắc}
+\begin{ex}
+% Mức: NB
+Cho $A$ và $B$ là hai biến cố xung khắc. Khẳng định nào sau đây đúng?
+\choice
+{$P(A\cup B)=P(A)\cdot P(B)$}
+{$P(A\cup B)=P(A)-P(B)$}
+{$P(A\cup B)=1-P(A)-P(B)$}
+{\True $P(A\cup B)=P(A)+P(B)$}
+\loigiai{
+Đây là công thức cộng xác suất cho hai biến cố xung khắc.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Công thức cộng cho hai biến cố xung khắc}
+\begin{ex}
+% Mức: NB
+Gieo một con xúc xắc cân đối. Biến cố nào sau đây xung khắc với biến cố $A$: “Số chấm xuất hiện là số chẵn”?
+\choice
+{“Số chấm xuất hiện lớn hơn $3$”}
+{\True “Số chấm xuất hiện bằng $3$”}
+{“Số chấm xuất hiện chia hết cho $3$”}
+{“Số chấm xuất hiện nhỏ hơn $3$”}
+\loigiai{
+$A=\{2;4;6\}$. Biến cố “Số chấm bằng $3$” không có kết quả chung với $A$. Ba biến cố còn lại lần lượt có kết quả chung là $4$ và $6$; $6$; $2$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Công thức cộng cho hai biến cố xung khắc}
+\begin{ex}
+% Mức: TH
+Cho hai biến cố xung khắc $A$, $B$ có $P(A)=0{,}3$ và $P(B)=0{,}45$. Khi đó $P(A\cup B)$ bằng
+\choice
+{\True $0{,}75$}
+{$0{,}135$}
+{$0{,}15$}
+{$0{,}25$}
+\loigiai{
+$P(A\cup B)=0{,}3+0{,}45=0{,}75$.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Công thức cộng cho hai biến cố bất kì}
+\begin{ex}
+% Mức: NB
+Với hai biến cố $A$ và $B$ bất kì, công thức cộng xác suất là
+\choice
+{$P(A\cup B)=P(A)+P(B)+P(AB)$}
+{$P(A\cup B)=P(A)\cdot P(B)$}
+{\True $P(A\cup B)=P(A)+P(B)-P(AB)$}
+{$P(AB)=P(A)+P(B)$}
+\loigiai{
+Phần chung $AB$ được tính hai lần trong $P(A)+P(B)$ nên phải trừ đi một lần.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Công thức cộng cho hai biến cố bất kì}
+\begin{ex}
+% Mức: TH
+Cho $P(A)=0{,}5$; $P(B)=0{,}4$ và $P(AB)=0{,}2$. Khi đó $P(A\cup B)$ bằng
+\choice
+{$0{,}9$}
+{\True $0{,}7$}
+{$0{,}3$}
+{$0{,}2$}
+\loigiai{
+$P(A\cup B)=0{,}5+0{,}4-0{,}2=0{,}7$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Công thức cộng cho hai biến cố bất kì}
+\begin{ex}
+% Mức: TH
+Cho $P(A)=0{,}6$; $P(B)=0{,}5$ và $P(A\cup B)=0{,}8$. Khi đó $P(AB)$ bằng
+\choice
+{$0{,}1$}
+{$0{,}2$}
+{$0{,}4$}
+{\True $0{,}3$}
+\loigiai{
+$P(AB)=P(A)+P(B)-P(A\cup B)$ $=0{,}6+0{,}5-0{,}8=0{,}3$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Kết hợp công thức cộng với phép đếm}
+\begin{ex}
+% Mức: TH
+Gieo một con xúc xắc cân đối. Xác suất để số chấm xuất hiện là số chẵn hoặc lớn hơn $4$ bằng
+\choice
+{\True $\dfrac23$}
+{$\dfrac56$}
+{$\dfrac12$}
+{$\dfrac13$}
+\loigiai{
+$P=\dfrac36+\dfrac26-\dfrac16=\dfrac23$ (mặt $6$ chấm thuộc cả hai biến cố).
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Kết hợp công thức cộng với phép đếm}
+\begin{ex}
+% Mức: TH
+Chọn ngẫu nhiên một số tự nhiên từ $1$ đến $30$. Xác suất để số được chọn chia hết cho $3$ hoặc chia hết cho $5$ bằng
+\choice
+{$\dfrac8{15}$}
+{$\dfrac12$}
+{\True $\dfrac7{15}$}
+{$\dfrac1{15}$}
+\loigiai{
+Có $10$ số chia hết cho $3$, $6$ số chia hết cho $5$, $2$ số chia hết cho cả hai ($15$ và $30$). $P=\dfrac{10+6-2}{30}=\dfrac7{15}$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Kết hợp công thức cộng với phép đếm}
+\begin{ex}
+% Mức: VD
+Một tổ có $6$ nam và $4$ nữ. Chọn ngẫu nhiên $2$ bạn. Xác suất để hai bạn được chọn cùng giới tính bằng
+\choice
+{\True $\dfrac7{15}$}
+{$\dfrac8{15}$}
+{$\dfrac13$}
+{$\dfrac2{15}$}
+\loigiai{
+$P=\dfrac{C_6^2}{C_{10}^2}+\dfrac{C_4^2}{C_{10}^2}$ $=\dfrac{15}{45}+\dfrac6{45}=\dfrac7{15}$.
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\dangbt{Kết hợp công thức cộng với phép đếm}
+\begin{ex}
+% Mức: VD
+Rút ngẫu nhiên một lá bài từ bộ bài tây $52$ lá. Xác suất để rút được lá át hoặc lá cơ bằng
+\choice
+{$\dfrac{17}{52}$}
+{\True $\dfrac4{13}$}
+{$\dfrac14$}
+{$\dfrac1{13}$}
+\loigiai{
+Có $4$ lá át, $13$ lá cơ, $1$ lá vừa là át vừa là cơ. $P=\dfrac{4+13-1}{52}=\dfrac4{13}$.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\dangbt{Kết hợp công thức cộng với phép đếm}
+\begin{ex}
+% Mức: VD
+Hộp có $3$ viên bi đỏ, $4$ viên bi xanh và $5$ viên bi vàng. Lấy ngẫu nhiên đồng thời $2$ viên. Xác suất để hai viên cùng màu bằng
+\choice
+{$\dfrac{47}{66}$}
+{$\dfrac16$}
+{\True $\dfrac{19}{66}$}
+{$\dfrac{10}{33}$}
+\loigiai{
+Ba biến cố cùng đỏ, cùng xanh, cùng vàng đôi một xung khắc. $P=\dfrac{C_3^2+C_4^2+C_5^2}{C_{12}^2}$ $=\dfrac{3+6+10}{66}=\dfrac{19}{66}$.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\dangbt{Bài toán thực tế về công thức cộng}
+\begin{ex}
+% Mức: VD
+Khảo sát $100$ người, có $60$ người thường xem ti vi, $45$ người thường đọc báo, $25$ người thường làm cả hai việc. Chọn ngẫu nhiên một người. Xác suất để người đó không thường xem ti vi và cũng không thường đọc báo bằng
+\choice
+{$0{,}8$}
+{$0{,}05$}
+{$0{,}25$}
+{\True $0{,}2$}
+\loigiai{
+Xác suất người đó làm ít nhất một việc là $0{,}6+0{,}45-0{,}25=0{,}8$. Xác suất cần tìm là $1-0{,}8=0{,}2$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 14 ===%
+\dangbt{Công thức cộng cho hai biến cố bất kì}
+\begin{ex}
+% Mức: TH
+Cho hai biến cố $A$, $B$ có $P(A)=0{,}4$; $P(B)=0{,}5$ và $P(A\cup B)=0{,}7$.
+\choiceTF
+{\True $P(\overline A)=0{,}6$.}
+{\True $P(AB)=0{,}2$.}
+{$A$ và $B$ là hai biến cố xung khắc.}
+{\True Xác suất để cả $A$ và $B$ đều không xảy ra bằng $0{,}3$.}
+\loigiai{
+\begin{itemchoice}
+\item $P(\overline A)=1-0{,}4=0{,}6$.
+\item $P(AB)=0{,}4+0{,}5-0{,}7=0{,}2$.
+\item $P(AB)=0{,}2\ne0$ nên $A$ và $B$ không xung khắc.
+\item $1-P(A\cup B)=1-0{,}7=0{,}3$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\dangbt{Công thức cộng cho hai biến cố bất kì}
+\begin{ex}
+% Mức: TH
+Rút ngẫu nhiên một thẻ từ hộp có $20$ thẻ đánh số từ $1$ đến $20$. Gọi $A$: “Số ghi trên thẻ chia hết cho $4$”, $B$: “Số ghi trên thẻ chia hết cho $6$”.
+\choiceTF
+{\True $P(A)=\dfrac14$.}
+{\True $P(AB)=\dfrac1{20}$.}
+{$A$ và $B$ là hai biến cố xung khắc.}
+{$P(A\cup B)=\dfrac25$.}
+\loigiai{
+\begin{itemchoice}
+\item Có $5$ số chia hết cho $4$: $4;8;12;16;20$.
+\item Chỉ có số $12$ chia hết cho cả $4$ và $6$.
+\item Khi rút được thẻ số $12$ thì cả $A$ và $B$ cùng xảy ra.
+\item $P(A\cup B)=\dfrac5{20}+\dfrac3{20}-\dfrac1{20}=\dfrac7{20}$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 16 ===%
+\dangbt{Kết hợp công thức cộng với phép đếm}
+\begin{ex}
+% Mức: VD
+Hộp có $5$ viên bi đỏ và $4$ viên bi xanh. Lấy ngẫu nhiên đồng thời $3$ viên. Gọi $A$: “Ba viên cùng màu đỏ”, $B$: “Ba viên cùng màu xanh”.
+\choiceTF
+{\True $P(A)=\dfrac5{42}$.}
+{\True $P(B)=\dfrac1{21}$.}
+{$A$ và $B$ là hai biến cố đối.}
+{\True Xác suất để ba viên cùng màu bằng $\dfrac16$.}
+\loigiai{
+\begin{itemchoice}
+\item $P(A)=\dfrac{C_5^3}{C_9^3}=\dfrac{10}{84}=\dfrac5{42}$.
+\item $P(B)=\dfrac{C_4^3}{C_9^3}=\dfrac4{84}=\dfrac1{21}$.
+\item $A$ và $B$ xung khắc nhưng có thể cùng không xảy ra, khi ba viên có cả hai màu.
+\item $P(A\cup B)=\dfrac{10}{84}+\dfrac4{84}=\dfrac16$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\dangbt{Bài toán thực tế về công thức cộng}
+\begin{ex}
+% Mức: VD
+Một lớp có $40$ học sinh, trong đó $22$ em học tiếng Anh, $16$ em học tiếng Nhật và $6$ em học cả hai thứ tiếng. Chọn ngẫu nhiên một học sinh.
+\choiceTF
+{\True Xác suất để em đó học tiếng Anh bằng $0{,}55$.}
+{Xác suất để em đó học ít nhất một thứ tiếng bằng $0{,}95$.}
+{\True Xác suất để em đó không học thứ tiếng nào trong hai thứ tiếng bằng $0{,}2$.}
+{\True Xác suất để em đó chỉ học tiếng Anh bằng $0{,}4$.}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac{22}{40}=0{,}55$.
+\item $\dfrac{22+16-6}{40}=\dfrac{32}{40}=0{,}8$.
+\item $1-0{,}8=0{,}2$.
+\item $\dfrac{22-6}{40}=0{,}4$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 18 ===%
+\dangbt{Công thức cộng cho hai biến cố xung khắc}
+\begin{ex}
+% Mức: NB
+Cho hai biến cố xung khắc $A$, $B$ có $P(A)=0{,}25$ và $P(B)=0{,}35$. Tính $P(A\cup B)$.
+\shortans{0{,}6}
+\loigiai{
+$P(A\cup B)=0{,}25+0{,}35=0{,}6$.
+}
+\end{ex}
+
+%=== Câu 19 ===%
+\dangbt{Công thức cộng cho hai biến cố bất kì}
+\begin{ex}
+% Mức: TH
+Cho $P(A)=0{,}7$; $P(B)=0{,}4$ và $P(AB)=0{,}3$. Tính $P(A\cup B)$.
+\shortans{0{,}8}
+\loigiai{
+$P(A\cup B)=0{,}7+0{,}4-0{,}3=0{,}8$.
+}
+\end{ex}
+
+%=== Câu 20 ===%
+\dangbt{Kết hợp công thức cộng với phép đếm}
+\begin{ex}
+% Mức: TH
+Chọn ngẫu nhiên một số tự nhiên từ $1$ đến $100$. Tính xác suất để số được chọn chia hết cho $4$ hoặc chia hết cho $5$.
+\shortans{0{,}4}
+\loigiai{
+Có $25$ số chia hết cho $4$, $20$ số chia hết cho $5$, $5$ số chia hết cho $20$. $P=\dfrac{25+20-5}{100}=0{,}4$.
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\dangbt{Kết hợp công thức cộng với phép đếm}
+\begin{ex}
+% Mức: VD
+Một nhóm có $7$ nam và $3$ nữ. Chọn ngẫu nhiên $3$ bạn. Tính xác suất để có ít nhất $2$ bạn nữ (làm tròn kết quả đến hàng phần trăm).
+\shortans{0{,}18}
+\loigiai{
+Hai trường hợp xung khắc: $2$ nữ $1$ nam, hoặc $3$ nữ. $P=\dfrac{C_3^2\cdot C_7^1+C_3^3}{C_{10}^3}$ $=\dfrac{22}{120}\approx0{,}18$.
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\dangbt{Kết hợp công thức cộng với phép đếm}
+\begin{ex}
+% Mức: VDC
+Gieo đồng thời hai con xúc xắc cân đối. Tính xác suất để tổng số chấm bằng $7$ hoặc có ít nhất một con xuất hiện mặt $6$ chấm (làm tròn kết quả đến hàng phần trăm).
+\shortans{0{,}42}
+\loigiai{
+Tổng bằng $7$ có $6$ kết quả, có mặt $6$ chấm có $11$ kết quả, thoả mãn cả hai có $2$ kết quả: $(1;6)$ và $(6;1)$. $P=\dfrac{6+11-2}{36}=\dfrac{15}{36}\approx0{,}42$.
+}
+\end{ex}
+
+%=== Câu 23 ===%
+\dangbt{Bài toán thực tế về công thức cộng}
+\begin{ex}
+% Mức: VD
+Trong $50$ học sinh có $28$ em giỏi Toán, $20$ em giỏi Văn và $10$ em không giỏi môn nào trong hai môn đó. Chọn ngẫu nhiên một em. Tính xác suất để em đó giỏi cả hai môn.
+\shortans{0{,}16}
+\loigiai{
+$P(A\cup B)=1-\dfrac{10}{50}=0{,}8$. $P(AB)=0{,}56+0{,}4-0{,}8=0{,}16$.
+}
+\end{ex}
