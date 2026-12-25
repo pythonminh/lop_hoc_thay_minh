@@ -546,7 +546,8 @@
 					
 					
 					% Sử dụng vòng lặp để vẽ các tia lệch với độ dày giảm dần
-					\foreach \i [count=\n from 2] in {,-50-10, 20, 30, 50,140,180,210} {
+					\foreach \i [count=
+ from 2] in {,-50-10, 20, 30, 50,140,180,210} {
 						% Giảm bán kính và độ dày
 						\pgfmathsetmacro{\length}{3.8 - 0.3*\n}
 						\pgfmathsetmacro{\linewidth}{2 -0.3*\n}
