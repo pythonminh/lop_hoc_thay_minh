@@ -3,19 +3,44 @@
 % Chương: Chương IV. Dòng điện. Mạch điện
 % Bài: L11C4 Bài 24. Nguồn điện
 % Loại: Dạng mẫu · phương pháp giải
-% File riêng pp.tex, không trộn vào de.tex
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
 \input{../../../../_lenh/lythuyet.tex}
 
-\subsection{Dạng bài tập mẫu}
-\subsubsection{Dạng 1. Chưa có dạng}
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Suất điện động và công của nguồn điện}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+Suất điện động $\mathcal{E}=\dfrac Aq$, suy ra công của nguồn $A=q\mathcal{E}=\mathcal{E}It$.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
+\textbf{Ví dụ.} Nguồn có suất điện động $6$ V chuyển điện lượng $5$ C trong mạch. Tính công của nguồn.
+
+\textit{Lời giải.}
+
+$A=5\cdot6=30$ J.
 \end{vidumau}
 
+\subsubsection{Dạng 2. Định luật Ohm cho toàn mạch, hiệu điện thế mạch ngoài}
+\begin{phuongphap}
+Mạch kín: $I=\dfrac{\mathcal{E}}{R_N+r}$. Hiệu điện thế hai cực nguồn khi phát điện: $U=\mathcal{E}-Ir=IR_N$. Mạch hở thì $U=\mathcal{E}$; đoản mạch thì $I=\dfrac{\mathcal{E}}r$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Nguồn $\mathcal{E}=12$ V, $r=1\ \Omega$ nối với $R=5\ \Omega$. Tính $I$ và $U$.
+
+\textit{Lời giải.}
+
+$I=\dfrac{12}6=2$ A; $U=2\cdot5=10$ V.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Ghép nguồn điện}
+\begin{phuongphap}
+Ghép $n$ nguồn giống nhau nối tiếp: $\mathcal{E}_b=n\mathcal{E}$, $r_b=nr$. Ghép song song: $\mathcal{E}_b=\mathcal{E}$, $r_b=\dfrac rn$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Bộ gồm $4$ pin $1{,}5$ V, $0{,}5\ \Omega$ nối tiếp. Tìm suất điện động và điện trở trong của bộ.
+
+\textit{Lời giải.}
+
+$\mathcal{E}_b=6$ V; $r_b=2\ \Omega$.
+\end{vidumau}

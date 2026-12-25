@@ -293,6 +293,7 @@
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
   const NEWS = [
+    ["168", "26/12/2026", ["Vật lý 11: Bài 4, 18, 22, 23, 24, 25 có đủ phương pháp theo dạng và câu đúng sai, trả lời ngắn"]],
     ["167", "26/12/2026", ["Toán 12: bổ sung câu cho Bài 3, 4, 5, 7, 9, 10 và thêm mục Bài tập cuối chương I đến VI, mỗi mục có đề ôn 18 câu trắc nghiệm, 4 câu đúng sai, 6 câu trả lời ngắn"]],
     ["166", "26/12/2026", ["Rà toàn bộ kho câu: sửa hơn 100 câu Vật lý và Toán có đáp án sai, mất đề, thiếu mệnh đề; đáp số trả lời ngắn bị đổi thành ngày tháng đã trả về đúng số; các câu tự luận không còn hiện nhầm là câu Đúng/Sai"]],
     ["165", "26/12/2026", ["Toán 10, Toán 11: các mục Bài tập cuối chương, cuối chuyên đề, Ôn tập cuối năm đều có đề ôn 18 câu trắc nghiệm, 4 câu đúng sai, 6 câu trả lời ngắn (tuyển chọn từ các bài trong chương).", "Sửa 15 câu Toán 10, 11, 12 có đề hoặc lời giải viết hỏng"]],
