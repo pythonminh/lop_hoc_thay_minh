@@ -30,7 +30,11 @@
 	{\True $B$ âm, $C$ dương, $D$ âm}
 	{$B$ dương, $C$ âm, $D$ dương}
 	\loigiai{
-		Vì vật $A$ nhiễm điện dương mà $A$ hút $B$ nên $B$ nhiễm điện âm, $A$ đẩy $C$ nên $C$ nhiễm điện dương, C hút $D$ nên $D$ nhiễm điện âm.
+		Theo lý thuyết tương tác giữa các điện tích: các điện tích cùng dấu thì đẩy nhau, trái dấu thì hút nhau.\\
+		- Vật $A$ nhiễm điện dương và hút vật $B \implies B$ nhiễm điện âm.\\
+		- Vật $A$ nhiễm điện dương và đẩy vật $C \implies C$ nhiễm điện dương.\\
+		- Vật $C$ nhiễm điện dương và hút vật $D \implies D$ nhiễm điện âm.\\
+		Vậy $B$ âm, $C$ dương, $D$ âm.
 	}
 \end{ex}
 
@@ -290,7 +294,57 @@
 	% ID: L11C3B16-LT020-TN
 	% Mức: TH
 	Vật $A$ được treo lơ lửng gần một bức tường trung hòa thì bị hút vào tường. Nếu đưa vật $A$ lại gần vật $B$ mang điện dương thì vật A bị vật $B$ hút. Phát biểu nào sau đây là \textbf{đúng} về vật $A$?
-	\begin{center}\includegraphics[width=0.22\textwidth]{images/l11c3-image857.png}\end{center}
+	\begin{center}
+	\begin{tikzpicture}[scale=1, transform shape, font=\small, >=Stealth, 
+	    declare function={
+	        % Định nghĩa hàm nếu cần
+	    }]
+	    
+	    % Định nghĩa màu sắc cho tường gạch
+	    \colorlet{brickcolor}{blue!60!black}
+	    
+	    % Vẽ trần nhà (giá đỡ phía trên)
+	    \draw[thick] (-0.8, 3.5) -- (0.2, 3.5);
+	    \foreach \x in {-0.7, -0.5, -0.3, -0.1, 0.1} {
+	        \draw[thick] (\x, 3.5) -- (\x+0.2, 3.7);
+	    }
+	    
+	    % Điểm treo dây
+	    \coordinate (O) at (-0.3, 3.5);
+	    
+	    % Trục thẳng đứng nét đứt
+	    \draw[dashed, thick] (O) -- (-0.3, 0);
+	    
+	    % Vị trí quả cầu A
+	    \coordinate (A) at (2.0, 0.8);
+	    
+	    % Dây treo
+	    \draw[very thick] (O) -- (A);
+	    
+	    % Quả cầu A
+	    \node[circle, fill=black, inner sep=3.5pt, text=white] (nodeA) at (A) {\textbf{A}};
+	    
+	    % Tường (vật thể có hoa văn gạch/lưới)
+	    \begin{scope}
+	        % Khung tường
+	        \draw[thick, brickcolor, fill=blue!10] (3.2, 3.6) rectangle (3.7, 0);
+	        % Tạo hoa văn gạch bằng các đường kẻ ngang dọc
+	        \foreach \y in {0.2, 0.4, ..., 3.6} {
+	            \draw[brickcolor, thin] (3.2, \y) -- (3.7, \y);
+	        }
+	        \foreach \y in {0.3, 0.7, ..., 3.5} {
+	            \draw[brickcolor, thin] (3.2, \y) -- (3.2+0.25, \y);
+	        }
+	        \foreach \y in {0.1, 0.5, ..., 3.3} {
+	            \draw[brickcolor, thin] (3.45, \y) -- (3.7, \y);
+	        }
+	    \end{scope}
+	    
+	    % Nhãn chữ "Tường"
+	    \node[above, font=\bfseries] at (3.45, 3.6) {Tường};
+	
+	\end{tikzpicture}
+	\end{center}
 	\choice
 	{vật $A$ không mang điện}
 	{\True vật $A$ mang điện âm}
@@ -305,7 +359,33 @@
 	% ID: L11C3B16-LT021-TN
 	% Mức: TH
 	Hai quả cầu $A$ và $B$ có khối lượng $m_{1}$ và $m_{2}$ được treo vào điểm $O$ bằng hai đoạn dây cách điện $OA$ và $AB$ như hình dưới đây. Khi tích điện cho hai quả cầu thì lực căng $T$ của đoạn dây $OA$ so với trước khi tích điện sẽ
-	\begin{center}\includegraphics[width=0.22\textwidth]{images/l11c3-image871.png}\end{center}
+	\begin{center}
+	\begin{tikzpicture}[scale=1, thick, >=Stealth]
+	    % Trần (giá treo)
+	    \fill[gray!60] (-1, 3.2) rectangle (1, 3.5);
+	    \draw (-1, 3.5) -- (1, 3.5);
+	    \foreach \x in {-0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9}
+	        \draw[gray!80, thin] (\x, 3.2) -- (\x-0.2, 3.5);
+	
+	    % Điểm treo O và các điểm quả cầu A, B
+	    \coordinate (O) at (0, 3.2);
+	    \coordinate (A) at (0, 1.6);
+	    \coordinate (B) at (0, 0);
+	
+	    % Dây treo
+	    \draw (O) -- (A);
+	    \draw (A) -- (B);
+	
+	    % Quả cầu A và B
+	    \fill[black] (A) circle (3pt);
+	    \fill[black] (B) circle (3pt);
+	
+	    % Nhãn
+	    \node[right] at (O) {\small $O$};
+	    \node[left] at (A) {\small $A$};
+	    \node[left] at (B) {\small $B$};
+	\end{tikzpicture}
+	\end{center}
 	\choice
 	{tăng nếu hai quả cầu tích điện cùng loại}
 	{giảm nêu hai quả cầu tích điện cùng loại}
@@ -320,15 +400,57 @@
 	% ID: L11C3B16-LT022-TN
 	% Mức: TH
 	Hai điện tích điểm $\text{+2Q và -Q}$ được đặt cố định tại hai điểm như hình 11.1. Phải đặt điện tích $q_{0}$ ở vị trí nào thì lực điện do $\text{+2Q và -Q}$ tác dụng lên điện tích $q_{0}$ có thể bằng nhau?
-	\begin{center}\includegraphics[width=0.72\textwidth]{images/l11c3-image876.png}\end{center}
+	\begin{center}
+	\begin{tikzpicture}[scale=1, transform shape, font=\small, >=Stealth]
+	    % Định nghĩa màu sắc
+	    \definecolor{orangeLine}{RGB}{220,130,20}
+	    \definecolor{chargeCircle}{RGB}{120,195,195}
+	    \definecolor{chargeBorder}{RGB}{230,40,40}
+	
+	    % Đường ngang nét đứt màu cam
+	    \draw[orangeLine, dashed, thick] (-1, 0) -- (9, 0);
+	
+	    % Các đường gióng thẳng đứng nét đứt từ các vị trí (1), (2), (3), (4) lên trục
+	    \draw[orangeLine, dashed, thick] (0, 0) -- (0, -1.5);
+	    \draw[orangeLine, dashed, thick] (3, 0) -- (3, -1.5);
+	    \draw[orangeLine, dashed, thick] (5.5, 0) -- (5.5, -1.5);
+	    \draw[orangeLine, dashed, thick] (8, 0) -- (8, -1.5);
+	
+	    % Nhãn các vị trí ở phía dưới
+	    \node at (0, -1.8) {$(1)$};
+	    \node at (3, -1.8) {$(2)$};
+	    \node at (5.5, -1.8) {$(3)$};
+	    \node at (8, -1.8) {$(4)$};
+	
+	    % Điện tích +2Q tại vị trí 1.5
+	    \begin{scope}[shift={(1.5, 0)}]
+	        \fill[chargeCircle] (0,0) circle (0.35cm);
+	        \draw[chargeBorder, thick] (0,0) circle (0.35cm);
+	        \node[chargeBorder, thick] at (0,0) {\bfseries $+$};
+	        \node[above=0.4cm, black, font=\small\bfseries] at (0,0) {$+2Q$};
+	    \end{scope}
+	
+	    % Điện tích -Q tại vị trí 4.25
+	    \begin{scope}[shift={(4.25, 0)}]
+	        \fill[chargeCircle] (0,0) circle (0.35cm);
+	        \draw[chargeBorder, thick] (0,0) circle (0.35cm);
+	        \node[chargeBorder, thick] at (0,0) {\bfseries $-$};
+	        \node[above=0.4cm, black, font=\small\bfseries] at (0,0) {$-Q$};
+	    \end{scope}
+	
+	\end{tikzpicture}
+	\end{center}
 	\choice
 	{Vị trí $(1)$}
 	{\True Vị trí $(2)$}
 	{Vị trí $(3)$}
 	{Vị trí $(4)$}
 	\loigiai{
-		Lực do +2Q và -Q tác dụng lên $q_{0}$ cùng chiều khi $q_{0}$ nằm giữa hai điện tích.\\
-		Hai lực có độ lớn bằng nhau khi $\dfrac{2Q}{r_{1}^{2}}=\dfrac{Q}{r_{2}^{2}}\Rightarrow r_{1}=\sqrt{2}r_{2}$, tức là $q_{0}$ ở giữa và gần -Q hơn: vị trí (2).
+		Gọi khoảng cách từ điện tích $q_0$ đến điện tích $+2Q$ là $r_1$, đến điện tích $-Q$ là $r_2$.\\
+		Để lực điện do hai điện tích tác dụng lên $q_0$ có độ lớn bằng nhau ($F_1 = F_2$) thì:
+		\[k\dfrac{|2Q \cdot q_0|}{r_1^2} = k\dfrac{|-Q \cdot q_0|}{r_2^2} \Rightarrow \dfrac{2}{r_1^2} = \dfrac{1}{r_2^2} \Rightarrow r_1 = \sqrt{2}r_2 \approx 1{,}41r_2.\]
+		Vì hai điện tích thành phần trái dấu ($+2Q$ và $-Q$), để hai lực điện có thể ngược hướng và cân bằng nhau (hoặc cùng độ lớn), điện tích $q_0$ phải đặt ở ngoài đoạn nối hai điện tích và ở phía điện tích có độ lớn nhỏ hơn ($(-Q$), tức là nằm ở bên phải điện tích $-Q$.\\
+		Dựa vào hình vẽ, vị trí $(2)$ nằm ở bên phải điện tích $-Q$ và thỏa mãn khoảng cách $r_1 > r_2$. Vậy ta chọn vị trí $(2)$.
 	}
 \end{ex}
 
