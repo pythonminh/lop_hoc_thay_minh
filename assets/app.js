@@ -86,6 +86,18 @@
   const warm = e => { const a = e.target.closest?.('a[href^="#/f/"]'); if (!a) return; const f = S.byId.get(a.getAttribute("href").slice(4)); if (f && f.kind !== "kh" && !S.docs.has(f.id)) loadDoc(f).catch(() => {}); };
   document.addEventListener("pointerover", warm, { passive: true }); document.addEventListener("touchstart", warm, { passive: true });
 
+  // ---- dạng bài: \dangbt{...} đứng riêng hoặc gắn trong câu, hoặc môi trường dang ----
+  const DB = /\\dangbt\s*\{([^{}]*)\}/g;
+  const DENV = /\\begin\{dang\}[ \t]*\n?[ \t]*(?:\{([^{}]*)\}|([^\n\\$%{}]{2,90}?)[ \t]*\n)/g;
+  const dangTitle = t => t.trim().replace(/[:;]$/, "").replace(/^Dạng\s*\d*\s*[:.\-–]?\s*/i, "");
+  function dangsIn(src) { // các tên dạng mở ra trong một đoạn văn bản, theo thứ tự
+    const ms = [...src.matchAll(DB)].map(m => [m.index, m[1]]);
+    for (const m of src.matchAll(DENV)) { const pre = src.slice(src.lastIndexOf("\n", m.index) + 1, m.index); if (!pre.includes("%") && !(m[2] && /[:;]\s*$/.test(m[2]))) ms.push([m.index, dangTitle(m[1] || m[2] || "")]); }
+    return ms.sort((a, b) => a[0] - b[0]).map(m => m[1]);
+  }
+  function tagDang(nodes) { // q.dg: dạng mà câu thuộc về
+    let cur = ""; for (const n of nodes) { if (n.t === "text") for (const t of dangsIn(n.src)) cur = t.trim() || cur; if (n.t === "q") { cur = (n.q.dang || "").trim() || cur; n.q.dg = cur; } }
+  }
   async function loadDoc(f) {
     if (S.docs.has(f.id)) return S.docs.get(f.id);
     let text = null; // bản ADMIN vừa lưu: dùng ngay trong ~10 phút chờ GitHub Pages cập nhật
@@ -96,7 +108,7 @@
       text = await r.text();
     }
     const nodes = markClusters(LX.parseDoc(text));
-    numberDoc(nodes, f.kind === "exam");
+    numberDoc(nodes, f.kind === "exam"); tagDang(nodes);
     const doc = { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q), exam: f.kind === "exam" };
     S.docs.set(f.id, doc); return doc;
   }
@@ -1344,21 +1356,17 @@
     const tools = doc.qs.length ? `<div class="tools">
         <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() || isLeaderUser() ? '<button class="btn" id="liveBtn" title="Chiếu từng câu kèm mã QR, học sinh quét để làm đúng câu đang chiếu">📡 Chiếu trực tiếp</button>' : ""}${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button>' : ""}${isAdmin() || isLeaderUser() ? '<button class="btn" id="rwBtn" title="Cho AI viết lại câu trong đề này (xem trước, không xóa câu)">✨ AI viết lại</button>' : ""}${isAdmin() ? `<a class="btn" href="#/admin?p=${encodeURIComponent(f.path)}" title="Chụp ảnh, gửi PDF hoặc ra lệnh cho Gemini/Claude, rồi đưa thêm câu vào đề này (ADMIN)">🤖 Thêm bằng ảnh / AI</a>` : ""}${isAdmin() ? '<button class="btn" id="ddBtn" title="AI/máy tìm câu gần giống nhau trong đề và xóa bớt (ADMIN)">🧹 Lọc câu trùng</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn moreB" type="button" aria-expanded="false">⋯ Thêm</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span><span id="pgState"></span>${seeKey(f) ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vipFor(f) ? "" : `<button class="btn ghost" id="vipHint">${student() ? "🔒 Lời giải ngoài gói" : "⭐ VIP: lời giải"}</button>`}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
-    const DB = /\\dangbt\s*\{([^{}]*)\}/g;
-    const DENV = /\\begin\{dang\}[ \t]*\n?[ \t]*(?:\{([^{}]*)\}|([^\n\\$%{}]{2,90}?)[ \t]*\n)/g;
-    const dangTitle = t => t.trim().replace(/[:;]$/, "").replace(/^Dạng\s*\d*\s*[:.\-–]?\s*/i, "");
     const groups = []; let cur = null;
     const openDang = name => { name = name.trim(); if (!name || (cur && cur.name === name)) return; cur = groups.find(g => g.name === name) || (groups.push({ name, n: 0, no: groups.length + 1 }), groups[groups.length - 1]); };
     const plan = doc.nodes.map(n => {
       if (n.t === "text") {
-        const ms = [...n.src.matchAll(DB)].map(m => [m.index, m[1]]);
-        for (const m of n.src.matchAll(DENV)) { const pre = n.src.slice(n.src.lastIndexOf("\n", m.index) + 1, m.index); if (!pre.includes("%") && !(m[2] && /[:;]\s*$/.test(m[2]))) ms.push([m.index, dangTitle(m[1] || m[2] || "")]); }
-        ms.sort((a, b) => a[0] - b[0]).forEach(m => openDang(m[1]));
+        const ms = dangsIn(n.src); ms.forEach(openDang);
         return { n, src: n.src.replace(DB, "").replace(DENV, (x, a, b) => a === undefined && /[:;]\s*$/.test(b) ? x : "\\begin{dang}{}" + (a === undefined ? "\n" : "")), g: ms.length ? cur : null };
       }
       if (n.t === "q") { if (n.q.dang) openDang(n.q.dang); if (cur) cur.n++; return { n, g: cur }; }
       return { n };
     });
+    { let k = 0, z = 0; for (const g of groups) g.no = g.n ? ++k : "x" + ++z; } // dạng chưa có câu không chiếm số thứ tự
     const multi = groups.length >= 2;
     let body = "", shown = null; const seenH = new Set();
     for (const [k, it] of plan.entries()) {
@@ -1377,7 +1385,7 @@
     for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
     drawFigures(view(), ctx);
     bindPractice(view(), doc, f);
-    let fType = "", fDang = "", fLv = null;
+    let fType = "", fDang = "", fLv = null; S.dangOn = "";
     const applyFilter = () => {
       for (const q of view().querySelectorAll(".doc .q")) q.hidden = (fType === "mark" ? !q.classList.contains("marked") : fType && q.dataset.type !== fType) || (fDang && q.dataset.d !== fDang) || (fLv !== null && q.dataset.lv !== fLv);
       const lb = view().querySelector(".lvFilt"); if (lb) { lb.hidden = fLv === null; lb.querySelector("b").textContent = fLv ? LEVEL_NAME[fLv] : "Chưa phân mức"; }
@@ -1389,6 +1397,7 @@
       let em = view().querySelector(".noQ"); if (!em) { em = document.createElement("p"); em.className = "muted noQ"; view().querySelector(".doc")?.before(em); }
       em.hidden = [...view().querySelectorAll(".doc .q")].some(q => !q.hidden); em.textContent = "Không có câu nào khớp bộ lọc. Chọn « Tất cả » để xem lại các câu.";
       for (const d of view().querySelectorAll(".dangNav .dchip")) d.classList.toggle("on", d.dataset.d === fDang);
+      S.dangOn = listD.find(g => String(g.no) === fDang)?.name || "";
       const db = view().querySelector(".dangB"), at = listD.findIndex(g => String(g.no) === fDang); if (db) { db.classList.toggle("on", at >= 0); db.querySelector("span").textContent = at < 0 ? `Dạng bài (${listD.length})` : `Dạng ${fDang}: ${listD[at].name}`; }
       const nx = view().querySelector(".dangNext"); if (nx) { nx.hidden = at < 0; const g = listD[at + 1]; nx.querySelector(".btn.primary").hidden = !g; if (g) { nx.querySelector(".btn.primary").dataset.d = g.no; nx.querySelector(".btn.primary").textContent = `Dạng tiếp theo: ${g.name} ▶`; } }
     };
@@ -1908,14 +1917,14 @@
       const T = cnt(rows), rem = T.n - T.done, wrong = rows.filter(x => x.r === false), marked = marks.size;
       const tbl = (head, groups) => `<table class="sumT"><tr><th>${head}</th><th>Đã làm</th><th>Đúng</th><th>Cần ôn</th></tr>${groups.map(([name, a]) => { const c = cnt(a); return `<tr><td>${name}</td><td>${c.done}/${c.n}</td><td>${c.ok}</td><td>${c.bad}</td></tr>`; }).join("")}</table>`;
       const types = [...new Set(qs.map(q => q.type))], lvs = ["NB", "TH", "VD", "VDC"].filter(l => qs.some(q => q.level === l));
-      const dangs = [...new Set(qs.map(q => q.dang || "").filter(Boolean))];
+      const dangs = [...new Set(qs.map(q => q.dg || "").filter(Boolean))];
       const d = document.createElement("dialog"); d.className = "examDlg sumDlg";
       d.innerHTML = `<form method="dialog"><h3>📊 Tổng kết luyện tập</h3>
         <p class="sumLine">${T.done === 0 ? "Em chưa kiểm tra câu nào." : `Em đã làm <b>${T.done}/${T.n}</b> câu, đúng <b>${T.ok}</b>, cần ôn <b>${T.bad}</b>${rem ? `, còn <b>${rem}</b> câu chưa làm` : ""}.`}</p>
         <div class="sumCards"><div><b>${T.done}/${T.n}</b><span>Đã làm</span></div><div class="g"><b>${T.ok}</b><span>Đúng</span></div><div class="r"><b>${T.bad}</b><span>Cần làm lại</span></div><div><b>${rem}</b><span>Chưa làm</span></div></div>
         <h4>Theo loại câu</h4>${tbl("Loại câu", types.map(t => [TYPE_NAME[t], rows.filter(x => x.q.type === t)]))}
         ${lvs.length ? `<h4>Theo mức độ</h4>${tbl("Mức độ", lvs.map(l => [LEVEL_NAME[l], rows.filter(x => x.q.level === l)]))}` : ""}
-        ${dangs.length >= 2 ? `<h4>Theo dạng</h4>${tbl("Dạng", dangs.map(g => [esc(g), rows.filter(x => x.q.dang === g)]))}` : ""}
+        ${dangs.length >= 2 ? `<h4>Theo dạng</h4>${tbl("Dạng", dangs.map(g => [esc(g), rows.filter(x => x.q.dg === g)]))}` : ""}
         <p class="muted sm">Đ/S chỉ tính đúng khi đúng đủ 4 ý. Tiến độ lưu trên trình duyệt này; mở lại bài sẽ làm tiếp được.</p>
         <div class="row end wrap"><button value="cancel" class="btn">Đóng</button><button type="button" class="btn" id="sumMark" ${marked ? "" : "disabled"}>🔖 Xem câu cần ôn (${marked})</button><button type="button" class="btn" id="sumRedo" ${wrong.length ? "" : "disabled"}>↻ Làm lại câu sai (${wrong.length})</button><button type="button" class="btn" id="sumClear" ${T.done ? "" : "disabled"}>🗑 Xóa tiến độ</button></div></form>`;
       document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
@@ -1941,10 +1950,10 @@
   }
   function parseToken(tok) {
     tok = tok.split("/")[0]; // phần sau dấu / chỉ là tên đề cho dễ đọc
-    const m = /^([0-9a-f]{6,12})-(\d{1,3})-([ep])(?:-([0-9a-z.]+))?(?:@([0-9a-z]+))?(?:~([^!]+))?(?:!(.+))?$/.exec(tok);
+    const m = /^([0-9a-f]{6,12})-(\d{1,3})-([epEP])(?:-([0-9a-z.]+))?(?:@([0-9a-z]+))?(?:~([^!]+))?(?:!(.+))?$/.exec(tok);
     if (!m) return JSON.parse(b64.dec(tok));
     let d = null; if (m[7]) try { d = JSON.parse(b64.dec(m[7])); } catch {}
-    return { f: m[1], m: Math.max(1, Math.min(180, +m[2])), r: m[3], q: m[4] ? m[4].split(".").map(x => parseInt(x, 36)) : 0, s: m[5] ? parseInt(m[5], 36) * 60e3 : 0, t: m[6] ? b64.dec(m[6]) : "", d };
+    return { f: m[1], m: Math.max(1, Math.min(180, +m[2])), r: m[3].toLowerCase(), by: /[EP]/.test(m[3]), q: m[4] ? m[4].split(".").map(x => parseInt(x, 36)) : 0, s: m[5] ? parseInt(m[5], 36) * 60e3 : 0, t: m[6] ? b64.dec(m[6]) : "", d };
   }
   const mmssOf = sec => `${Math.floor(sec / 60)} phút ${String(sec % 60).padStart(2, "0")} giây`;
   const hhmm = ms => { const x = new Date(ms); return `${String(x.getHours()).padStart(2, "0")}:${String(x.getMinutes()).padStart(2, "0")}`; };
@@ -2908,7 +2917,7 @@ ${items}`;
     const n = doc.qs.length, def = f.kind === "exam" ? (f.term === "THPT" ? (f.subject === "Toán" ? 90 : 50) : 45) : Math.min(90, Math.max(10, Math.round(n * 1.5 / 5) * 5));
     const TYPES = ["TN", "DS", "TLN", "TL"].filter(t => doc.qs.some(q => q.type === t)), QUOTA = { TN: 18, DS: 4, TLN: 6, TL: 4 };
     const LV = ["NB", "TH", "VD", "VDC", ""].filter(l => doc.qs.some(q => (q.level || "") === l)), hasLv = LV.length >= 2;
-    const DANGS = [...new Set(doc.qs.map(q => q.dang || "").filter(Boolean))], hasDang = DANGS.length >= 2;
+    const DANGS = [...new Set(doc.qs.map(q => q.dg || "").filter(Boolean))], hasDang = DANGS.length >= 2;
     const cntOf = pred => doc.qs.filter(pred).length, hasThpt = cntOf(q => q.type === "TN") > 0 && (cntOf(q => q.type === "DS") > 0 || cntOf(q => q.type === "TLN") > 0);
     const LVA = ["NB", "TH", "VD", "VDC", ""].filter(l => doc.qs.some(q => (q.level || "") === l));
     let myName = ""; try { myName = localStorage.getItem("lhm-duel-name") || ""; } catch {}
@@ -2917,12 +2926,13 @@ ${items}`;
       <label>Tên bài<input name="t" value="${esc(defTitle(f))}"></label>
       <div class="row"><label>Thời gian (phút)<input name="m" type="number" min="1" max="180" value="${def}"></label>
       </div>
-      <label>Chọn câu<select name="pick"><option value="all">Tất cả ${n} câu</option>${n > 10 ? `<option value="10">Ngẫu nhiên 10 câu</option>` : ""}${n > 20 ? `<option value="20">Ngẫu nhiên 20 câu</option>` : ""}${n > 28 ? `<option value="28">Ngẫu nhiên 28 câu</option>` : ""}<option value="custom">Chọn đúng số câu + mức độ</option><option value="part">Theo số câu từng phần</option>${hasLv ? '<option value="matrix">Theo ma trận (phần × mức độ)</option>' : ""}${hasDang ? '<option value="dang">Theo dạng bài</option>' : ""}</select></label>
+      <label>Chọn câu<select name="pick"><option value="all">Tất cả ${n} câu</option>${hasDang ? `<option value="dang">Chọn dạng bài (${DANGS.length} dạng)</option>` : ""}${n > 10 ? `<option value="10">Ngẫu nhiên 10 câu</option>` : ""}${n > 20 ? `<option value="20">Ngẫu nhiên 20 câu</option>` : ""}${n > 28 ? `<option value="28">Ngẫu nhiên 28 câu</option>` : ""}<option value="custom">Chọn đúng số câu + mức độ</option><option value="part">Theo số câu từng phần</option>${hasLv ? '<option value="matrix">Theo ma trận (phần × mức độ)</option>' : ""}</select></label>
       <div class="pickBox" data-m="part" hidden>${hasThpt ? '<button type="button" class="btn sm" data-preset="thpt">Cấu trúc THPT 2025: 18 TN · 4 Đ/S · 6 TLN</button>' : ""}
         <table class="pickT"><tr><th>Phần</th><th>Có</th><th>Lấy</th></tr>${TYPES.map(t => { const a = cntOf(q => q.type === t); return `<tr><td>${TYPE_NAME[t]}</td><td>${a}</td><td><input class="pk" type="number" min="0" max="${a}" data-t="${t}" value="${Math.min(a, QUOTA[t] || a)}"></td></tr>`; }).join("")}</table></div>
       ${hasLv ? `<div class="pickBox" data-m="matrix" hidden><p class="muted sm">Nhập số câu cần lấy ở mỗi ô (phần × mức độ). Ô gạch là không có câu.</p>
         <table class="pickT"><tr><th></th>${LV.map(l => `<th>${l ? LEVEL_NAME[l] : "Chưa phân mức"}</th>`).join("")}</tr>${TYPES.map(t => `<tr><td>${TYPE_NAME[t]}</td>${LV.map(l => { const a = cntOf(q => q.type === t && (q.level || "") === l); return a ? `<td><input class="pk" type="number" min="0" max="${a}" data-t="${t}" data-l="${l}" value="${Math.round(a / 2)}" title="Có ${a} câu"><small>/${a}</small></td>` : "<td>–</td>"; }).join("")}</tr>`).join("")}</table></div>` : ""}
-      ${hasDang ? `<div class="pickBox" data-m="dang" hidden><table class="pickT"><tr><th>Dạng bài</th><th>Có</th><th>Lấy</th></tr>${DANGS.map(g => { const a = cntOf(q => q.dang === g); return `<tr><td>${esc(g)}</td><td>${a}</td><td><input class="pk" type="number" min="0" max="${a}" data-d="${esc(g)}" value="${Math.min(a, 3)}"></td></tr>`; }).join("")}</table></div>` : ""}
+      ${hasDang ? `<div class="pickBox pickD" data-m="dang" hidden><div class="row"><button type="button" class="btn sm" data-all="1">Chọn hết</button><button type="button" class="btn sm" data-all="0">Bỏ hết</button><span class="muted sm">Chọn dạng, sửa được số câu.</span></div>
+        <div class="pdL">${DANGS.map((g, i) => { const a = cntOf(q => q.dg === g); return `<div class="pdR"><label class="chk"><input type="checkbox" class="pkD"> <span>${i + 1}. ${esc(g)}</span></label><input class="pk" type="number" min="0" max="${a}" data-d="${esc(g)}" value="0" aria-label="Số câu lấy ở dạng ${esc(g)}"><small>/${a}</small></div>`; }).join("")}</div></div>` : ""}
       <div class="pickBox" data-m="custom" hidden>
         <label>Số câu<input class="pkN" type="number" min="1" max="${n}" value="${Math.min(10, n)}"></label>
         <p class="muted sm" style="margin:6px 0 2px">Mức độ${LVA.length < 2 ? " (đề này chưa phân mức độ)" : ""}:</p><div class="chkRow">${LVA.map(l => `<label class="chk"><input type="checkbox" class="pkL" value="${l}" checked> ${l ? LEVEL_NAME[l] : "Chưa phân mức"} <small class="muted">(${cntOf(q => (q.level || "") === l)})</small></label>`).join("")}</div>
@@ -2930,6 +2940,7 @@ ${items}`;
       </div>
       <p class="muted sm" id="pickTotal"></p>
       <label>Sau khi nộp<select name="r"><option value="e">Chỉ xem điểm và câu đúng/sai</option><option value="p">Xem cả đáp án (lời giải vẫn cần VIP)</option></select></label>
+      ${hasDang ? '<label class="chk pickBy"><input type="checkbox" name="by" checked> Cho học sinh chọn dạng để làm riêng</label>' : ""}
       ${assign && !duel ? `<div class="row"><label>Bắt đầu<select name="sm"><option value="self">Mỗi em tự bấm bắt đầu</option><option value="all">Cả lớp làm chung, bắt đầu cùng lúc</option></select></label>
       <label class="startAt" hidden>Giờ bắt đầu<input name="at" type="time"></label></div>` : ""}
       <div class="expBox"${duel ? " hidden" : ""}><label class="chk"><input type="checkbox" name="xk"> Kèm đáp án và lời giải (cuối đề)</label>
@@ -2940,7 +2951,7 @@ ${items}`;
     if (assign && !duel) {
       const sm = d.querySelector('[name="sm"]'), at = d.querySelector('[name="at"]');
       const soon = new Date(Date.now() + 5 * 60e3); at.value = `${String(soon.getHours()).padStart(2, "0")}:${String(soon.getMinutes()).padStart(2, "0")}`;
-      sm.onchange = () => { d.querySelector(".startAt").hidden = sm.value !== "all"; };
+      sm.onchange = () => { d.querySelector(".startAt").hidden = sm.value !== "all"; refresh(); };
     }
     const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     const take = (pred, k) => shuffle(doc.qs.filter(pred)).slice(0, k).map(q => q.no);
@@ -2952,7 +2963,7 @@ ${items}`;
       else if (mode === "part") r = [...box("part").querySelectorAll(".pk")].flatMap(i => take(q => q.type === i.dataset.t, val(i)));
       else if (mode === "matrix") r = [...box("matrix").querySelectorAll(".pk")].flatMap(i => take(q => q.type === i.dataset.t && (q.level || "") === i.dataset.l, val(i)));
       else if (mode === "custom") r = take(customPred(), Math.max(1, Math.floor(+d.querySelector(".pkN").value || 1)));
-      else if (mode === "dang") r = [...box("dang").querySelectorAll(".pk")].flatMap(i => take(q => q.dang === i.dataset.d, val(i)));
+      else if (mode === "dang") r = [...box("dang").querySelectorAll(".pk")].flatMap(i => take(q => q.dg === i.dataset.d, val(i)));
       else r = take(() => true, +mode);
       return r.sort((a, b) => a - b);
     }
@@ -2961,18 +2972,28 @@ ${items}`;
       return q => L.has(q.level || "") && T.has(q.type);
     }
     const sel = d.querySelector('[name="pick"]'), tot = d.querySelector("#pickTotal"), minI = d.querySelector('[name="m"]');
+    let titleTouched = false; d.querySelector('[name="t"]').addEventListener("input", () => { titleTouched = true; });
+    d.addEventListener("change", e => { if (e.target.matches(".pkD")) { const i = e.target.closest(".pdR").querySelector(".pk"); i.value = e.target.checked ? i.max : 0; refresh(); } });
+    for (const b of d.querySelectorAll("[data-all]")) b.onclick = () => { d.querySelectorAll(".pickD .pk").forEach(i => { i.value = b.dataset.all === "1" ? i.max : 0; }); refresh(); };
     let minTouched = false; minI.addEventListener("input", () => { minTouched = true; });
     const refresh = () => {
+      const by = d.querySelector(".pickBy"); if (by) by.hidden = !assign || duel || d.querySelector('[name="sm"]')?.value === "all" || (sel.value === "dang" && [...d.querySelectorAll(".pickD .pk")].filter(i => val(i)).length < 2);
       d.querySelectorAll(".pickBox").forEach(b => { b.hidden = b.dataset.m !== sel.value; });
       const b = box(sel.value);
       if (sel.value === "custom") {
         const av = doc.qs.filter(customPred()).length, want = Math.max(1, Math.floor(+d.querySelector(".pkN").value || 1)), got = Math.min(av, want);
         tot.innerHTML = av ? `Sẽ lấy ngẫu nhiên <b>${got}</b> câu trong ${av} câu phù hợp.${want > av ? " (Không đủ câu, đã lấy tối đa.)" : ""}` : "⚠️ Không có câu nào phù hợp: hãy chọn thêm mức độ hoặc loại câu.";
         if (!minTouched) minI.value = Math.max(5, Math.round(got * 1.5));
+      } else if (sel.value === "dang") {
+        const on = [...b.querySelectorAll(".pk")].filter(i => val(i)), k = on.reduce((x, i) => x + val(i), 0); tot.innerHTML = k ? `Đã chọn <b>${on.length}</b> dạng, <b>${k}</b> câu.` : "⚠️ Hãy chọn ít nhất một dạng.";
+        b.querySelectorAll(".pdR").forEach(r => { r.querySelector(".pkD").checked = !!val(r.querySelector(".pk")); });
+        if (!minTouched && k) minI.value = Math.max(5, Math.round(k * 1.5));
+        const ti = d.querySelector('[name="t"]'); if (!titleTouched) ti.value = on.length === 1 ? `${defTitle(f)} – ${on[0].dataset.d}`.slice(0, 120) : defTitle(f);
       } else tot.textContent = b ? `Tổng: ${[...b.querySelectorAll(".pk")].reduce((x, i) => x + val(i), 0)} câu (chọn ngẫu nhiên trong từng ô).` : "";
     };
     sel.onchange = refresh; d.addEventListener("input", e => { if (e.target.matches(".pk,.pkN")) refresh(); }); d.addEventListener("change", e => { if (e.target.matches(".pkL,.pkT")) refresh(); });
     if (duel) { sel.value = "custom"; const tl = d.querySelector('.pkT[value="TL"]'); if (tl && TYPES.length > 1) tl.checked = false; } // tự luận không chấm tự động nên bỏ khi thách đấu
+    if (hasDang && !duel && DANGS.includes(S.dangOn)) { sel.value = "dang"; const i = [...d.querySelectorAll(".pickD .pk")].find(x => x.dataset.d === S.dangOn); i.value = i.max; } // đang xem một dạng: chọn sẵn dạng đó
     refresh();
     d.querySelector('[data-preset="thpt"]')?.addEventListener("click", () => {
       d.querySelectorAll('.pickBox[data-m="part"] .pk').forEach(i => { i.value = Math.min(+i.max, { TN: 18, DS: 4, TLN: 6 }[i.dataset.t] ?? 0); }); refresh();
@@ -3006,7 +3027,8 @@ ${items}`;
         if (s.getTime() < Date.now() - 60e3) s.setDate(s.getDate() + 1); // giờ đã qua: hiểu là ngày mai
         startMs = s.getTime();
       }
-      const token = [f.id, m, fd.get("r"), qs.length === n ? "" : qs.map(x => x.toString(36)).join(".")].join("-").replace(/-$/, "")
+      const byEl = d.querySelector(".pickBy"), by = byEl && !byEl.hidden && fd.get("by");
+      const token = [f.id, m, by ? fd.get("r").toUpperCase() : fd.get("r"), qs.length === n ? "" : qs.map(no => doc.qs[no - 1].ono || no).sort((a, b) => a - b).map(x => x.toString(36)).join(".")].join("-").replace(/-$/, "")
         + (startMs ? "@" + Math.round(startMs / 60e3).toString(36) : "")
         + (t && t !== defTitle(f) ? "~" + b64.enc(t) : "");
       const title = t || defTitle(f);
@@ -3042,11 +3064,18 @@ ${items}`;
     const KEY = "lhm-exam-" + fnv(token.split("/")[0]), saved = store.get(KEY);
     const secs = seed => ["TN", "DS", "TLN", "TL"].map(t => [t, mixList(qs.filter(q => q.type === t), seed)]).filter(([, a]) => a.length);
     const sections = secs(0);
+    // đề nhiều dạng: mỗi dạng là một bài con, thời gian chia theo số câu
+    const byD = !cfg.by || cfg.s ? [] : [...new Set(qs.map(q => q.dg).filter(Boolean))].map(name => {
+      const nos = qs.filter(q => q.dg === name).map(q => q.no).sort((a, b) => a - b), m = Math.max(3, Math.ceil(cfg.m * nos.length / qs.length)), t = `${cfg.t.slice(0, 80)} – ${name}`.slice(0, 160);
+      return { name, nos, m, t, tok: `${f.id}-${m}-${cfg.r}-${nos.map(x => x.toString(36)).join(".")}~${b64.enc(t)}` };
+    }); if (byD.length < 2) byD.length = 0;
     const intro = () => {
       const dl = cfg.d && cfg.d.n ? `<div class="duelBan">⚔️ <b>${esc(cfg.d.n)}</b> thách em làm bài này${cfg.d.s != null ? `: đạt <b>${String(cfg.d.s).replace(".", ",")}/10</b>${cfg.d.k != null ? ` (đúng ${cfg.d.k}/${cfg.d.N} câu)` : ""}${cfg.d.sec ? ` trong ${mmssOf(cfg.d.sec)}` : ""}. Em có vượt qua không?` : "!"}</div>` : "";
       view().innerHTML = `<section class="examIntro">${dl}<p class="eyebrow">${esc(monLop(f))}</p><h1>${esc(cfg.t)}</h1>
         <ul class="facts"><li>⏱ <b>${cfg.m} phút</b></li><li>📄 <b>${qs.length} câu</b>: ${sections.map(([t, a]) => a.length + " " + TYPE_NAME[t].toLowerCase()).join(", ")}</li><li>Hết giờ bài tự nộp.</li></ul>
-        <button class="btn primary big" id="go">Bắt đầu làm bài</button></section>`;
+        <button class="btn primary big" id="go">${byD.length ? `Làm cả ${qs.length} câu` : "Bắt đầu làm bài"}</button>
+        ${byD.length ? `<div class="byD"><p><b>Hoặc chọn một dạng để làm riêng:</b></p>${byD.map((g, i) => `<button type="button" class="dchip" data-i="${i}"><span>${store.get("lhm-exam-" + fnv(g.tok))?.done ? "✓" : i + 1}</span><em>${esc(g.name)}</em><small>${g.nos.length} câu · ${g.m} phút</small></button>`).join("")}</div>` : ""}</section>`;
+      for (const b of view().querySelectorAll(".byD .dchip")) b.onclick = () => { const g = byD[b.dataset.i]; (S.parExam ||= {})[g.tok] = location.hash; location.hash = `#/thi/${g.tok}/${slugify(g.t)}`; };
       $("#go").onclick = () => { store.set(KEY, { end: cfg.s ? cfg.s + cfg.m * 60e3 : Date.now() + cfg.m * 60e3, a: {}, seed: newSeed() }); run(); };
       if (cfg.s) {
         const go = $("#go"), end = cfg.s + cfg.m * 60e3;
@@ -3167,7 +3196,7 @@ ${items}`;
         <p>Đúng ${nOk}/${nAuto} câu chấm tự động · ${fmt(got)}/${fmt(max)} điểm thô${usedSec ? " · ⏱ " + mmssOf(usedSec) : ""}</p>${vs}
         ${rows.some(r => r.ok === false) ? `<div class="wrongSum"><b>❌ Các câu sai:</b> ${[...new Set(rows.map(r => r.t))].filter(t => rows.some(r => r.t === t && r.ok === false)).map(t => `<span class="wsPart">${SEC_NAME[t].split(".")[0]}: ${rows.filter(r => r.t === t && r.ok === false).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="wsNo">Câu ${r.dno}</a>`).join("")}</span>`).join("")}</div>` : '<p class="allOk">🎉 Không sai câu nào được chấm tự động!</p>'}
         ${mkd.length ? `<div class="wrongSum mkSum"><b>🔖 Câu em đã đánh dấu:</b> ${[...new Set(mkd.map(r => r.t))].map(t => `<span class="wsPart">${SEC_NAME[t].split(".")[0]}: ${mkd.filter(r => r.t === t).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="wsNo">Câu ${r.dno}</a>`).join("")}</span>`).join("")}<div><button type="button" class="btn sm mark on" id="redoMk">🔁 Làm lại ${mkd.length} câu này</button></div></div>` : ""}
-        <div class="row center"><a class="btn" href="#/f/${f.id}">Xem lại đề</a><button class="btn" id="again">Làm lại</button><button class="btn primary" id="sendRes">📤 Gửi kết quả / thách bạn</button>${show ? "" : '<button class="btn primary" id="k">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn" id="kv">⭐ VIP: lời giải</button>'}</div></section>
+        <div class="row center"><a class="btn" href="#/f/${f.id}">Xem lại đề</a><button class="btn" id="again">Làm lại</button>${byD.length ? '<button class="btn" id="othD">📂 Làm theo dạng</button>' : S.parExam?.[token.split("/")[0]] ? '<button class="btn" id="othD">📂 Chọn dạng khác</button>' : ""}<button class="btn primary" id="sendRes">📤 Gửi kết quả / thách bạn</button>${show ? "" : '<button class="btn primary" id="k">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn" id="kv">⭐ VIP: lời giải</button>'}</div></section>
         <div id="resGrid">${[...new Set(rows.map(r => r.t))].map(t => `<p class="gridH">${SEC_NAME[t]}</p><div class="grid10">${rows.filter(r => r.t === t).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="cell ${r.ok === null ? "na" : r.ok ? "ok" : "bad"}">${r.dno}</a>`).join("")}</div>`).join("")}</div>
         <div class="doc review">${rows.map(r => {
           const q = { ...r.q, no: r.no, dno: r.dno }; let mine = "";
@@ -3199,6 +3228,7 @@ ${items}`;
       view().insertAdjacentHTML("beforeend", '<button type="button" class="btn toGrid" id="toGrid">↑ Bảng kết quả</button>');
       $("#toGrid").onclick = () => $("#resGrid").scrollIntoView({ behavior: "smooth", block: "center" });
       $("#again").onclick = () => { store.del(KEY); intro(); };
+      if ($("#othD")) $("#othD").onclick = () => { if (byD.length) intro(); else location.hash = S.parExam[token.split("/")[0]]; };
       if ($("#redoMk")) $("#redoMk").onclick = () => { // đề con chỉ gồm các câu đã đánh dấu, thời gian chia theo số câu
         const t = cfg.t.replace(/ – câu đánh dấu$/, "") + " – câu đánh dấu", m = Math.max(3, Math.ceil(cfg.m * mkd.length / qs.length));
         const tok = `${f.id}-${m}-${cfg.r}-${mkd.map(r => r.q.no).sort((a, b) => a - b).map(x => x.toString(36)).join(".")}~${b64.enc(t)}`, h = `#/thi/${tok}/${slugify(t)}`;
