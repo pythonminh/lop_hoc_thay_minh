@@ -1,0 +1,906 @@
+% Môn: Vật lý
+% Lớp: 11
+% Chương: Chương IV. Dòng điện. Mạch điện
+% Bài: L11C4 Bài 23. Điện trở. Định luật Ohm
+% Số câu: 55
+
+\section{Luyện tập 3: Tự luận}
+
+\begin{bt}
+	% ID: L11C4B23-LT001-TL
+	% Mức: TH
+	Cường độ dòng điện đi qua một vật dẫn là $6{,}3\ \mathrm{A}$ khi hiệu điện thế giữa hai đầu vật dẫn là $12\ \mathrm{V}$. Tính điện trở của vật dẫn.
+	\loigiai{
+		$R=\dfrac{U}{I}=\dfrac{12}{6{,}3}=1{,}9\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT002-TL
+	% Mức: TH
+	Khi hiệu điện thế giữa hai đầu LED là $2{,}0\ \mathrm{V}$ thì cường độ dòng điện đi qua nó là $20\ \mathrm{mA}$. Tính điện trở của LED.
+	\loigiai{
+		$R=\dfrac{U}{I}=\dfrac{2}{20\cdot 10^{-3}}=100\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT003-TL
+	% Mức: TH
+	Thông tin kĩ thuật của một loại cáp điện được in trên vỏ sản phẩm như sau: Diện tích tiết diện: $1{,}5mm^{2}$, điện trở mỗi km chiều dài: $12{,}1\ \Omega $. Hãy xác định điện trở suất của vật liệu làm cáp điện này.
+	\loigiai{
+		Điện trở suất của vật liệu làm cáp điện này là:\\
+		$R=\rho \dfrac{\ell }{S}\Rightarrow \rho=\dfrac{RS}{\ell }=\dfrac{12{,}1\cdot 1{,}5\cdot 10^{-6}}{1\,000}\approx 1{,}8\cdot 10^{-8}\Omega m$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT004-TL
+	% Mức: TH
+	Một đoạn dây dẫn bằng đồng có điện trở suất $1{,}69\cdot 10^{-8}\Omega m$, dài $2{,}0\ \mathrm{m}$ và đường kính tiết diện là $1{,}0\ \mathrm{mm}$. Cho dòng điện $1{,}5\ \mathrm{A}$ chạy qua đoạn dây.\\
+	a) Tính điện trở của đoạn dây.\\
+	b) Tính hiệu điện thế giữa hai đầu đoạn dây.
+	\loigiai{
+		a) Điện trở của đoạn dây:\\
+		$R=\rho \dfrac{\ell }{S}=\rho \dfrac{4\ell }{\pi d^{2}}=1{,}69\cdot 10^{-8}\cdot \dfrac{4\cdot 2}{\pi (0{,}001)^{2}}\approx 0{,}043\ \Omega $\\
+		b) Hiệu điện thế giữa hai đầu đoạn dây:\\
+		$U=RI=0{,}043\cdot 1{,}5=0{,}065\ \mathrm{V}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT005-TL
+	% Mức: VD
+	Với cùng một khối lượng đồng nguyên chất như nhau, người ta tạo thành hai đoạn dây dẫn hình trụ (1) và (2). Biết đường kính tiết diện của dây (1) bằng một nửa so với dây (2). Tính tỉ số điện trở của hai đoạn dây dẫn (1) và (2).
+	\loigiai{
+		Với m, D, ρ lần lượt là khối lượng, khối lượng riêng và điện trở suất của đồng. Ta có:\\
+		$\heva{&m=DV=D\ell S\\&R=\rho \dfrac{\ell }{S}}\Rightarrow R=\dfrac{\rho m}{DS^{2}}=\dfrac{16\rho m}{D\pi ^{2}d^{4}}$\\
+		Như vậy, điện trở đoạn dây tỉ lệ nghịch với lũy thừa bậc 4 của đường kính tiết diện dây.\\
+		Do đó, điện trở dây (1) lớn gấp $2^{4}=16$ lần so với điện trở dây (2).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT006-TL
+	% Mức: TH
+	Hai dây dẫn đồng chất. Dây thứ nhất dài gấp 5 lần dây thứ hai và có tiết diện gấp 2 lần dây thứ hai. Biết điện trở dây thứ nhất là $20\ \Omega $. Tính điện trở của dây thứ hai.
+	\loigiai{
+		Biết:\\
+		$\ell _{1}=5\ell _{2}$\\
+		$S_{1}=2S_{2}$\\
+		$R_{1}=20\ \Omega $\\
+		Ta có:\\
+		$\dfrac{R_{1}}{R_{2}}=\dfrac{\ell _{1}}{\ell _{2}}\cdot \dfrac{S_{2}}{s_{1}}\Leftrightarrow \dfrac{20}{R_{2}}=5\cdot \dfrac{1}{2}\Rightarrow R_{2}=8\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT007-TL
+	% Mức: VD
+	Một sợi dây làm bằng nhôm có điện trở suất $\rho=2{,}8\cdot 10^{-8}\Omega\cdot\mathrm{m}$, đường kính tiết diện bằng $0{,}2\ \mathrm{mm}$ quấn thành một lớp kín trên một lõi hình trụ dài $20\ \mathrm{cm}$, đường kính tiết diện $4\ \mathrm{cm}$. Các vòng dây quấn sát nhau. Tính điện trở của cuộn dây.
+	\loigiai{
+		Số vòng dây quấn: $N=\dfrac{L}{d}=\dfrac{200}{0{,}2}=1\,000$\\
+		Chiều dài 1 vòng dây: $\ell _{0}=C=\pi D=4\pi \,(\mathrm{cm})$\\
+		Chiều dài sợi dây:\\
+		$\ell=1\,000\cdot 4\pi=4\,000\pi \,(\mathrm{cm})$\\
+		Tiết diện của dây quấn: $S=\dfrac{\pi d^{2}}{4}=\dfrac{\pi (0{,}2\cdot 10^{-3})^{2}}{4}=\pi\cdot 10^{-8}(m^{2})$\\
+		Điện trở của cuộn dây là\\
+		$R=\rho \dfrac{\ell }{S}=2{,}8\cdot 10^{-8}\cdot \dfrac{4\,000\pi\cdot 10^{-2}}{\pi\cdot 10^{-8}}=112\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT008-TL
+	% Mức: VD
+	Một cuộn dây dẫn bằng đồng với khối lượng của dây dẫn là $0{,}5\ \mathrm{kg}$ và dây dẫn có tiết diện $1mm^{2}$\\
+	a) Tính chiều dài dây dẫn, biết khối lượng riêng của đồng là $8\,900\ \mathrm{kg/m^3}$\\
+	b) Tính điện trở của cuộn dây này, biết điện trở suất của đồng là $1{,}7\cdot 10^{-8}\Omega\cdot\mathrm{m}$
+	\loigiai{
+		a) Ta có: $D=\dfrac{m}{V}=\dfrac{m}{\ell\cdot S}\Rightarrow \ell=\dfrac{m}{D\cdot S}=\dfrac{0{,}5}{8\,900\cdot 1\cdot 10^{-6}}\approx 56{,}18\,(m)$\\
+		b) Điện trở của cuộn dây là\\
+		$R=\rho \dfrac{\ell }{S}=1{,}7\cdot 10^{-8}\cdot \dfrac{56{,}18}{10^{-6}}=0{,}955\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT009-TL
+	% Mức: VD
+	Tính điện trở của một dây dẫn hình trụ làm bằng nhôm, cho biết đường kính của dây là $2\ \mathrm{mm}$, khối lượng của dây bằng $10\ \mathrm{kg}$. Khối lượng riêng của nhôm là $D=2{,}7\cdot 10^{3}\ \mathrm{kg/m^3}$ và điện trở suất $2{,}8\cdot 10^{-8}\Omega\cdot\mathrm{m}$.
+	\loigiai{
+		$D=\dfrac{m}{V}=\dfrac{m}{\ell\cdot S}\Rightarrow \ell=\dfrac{m}{D\cdot S}=\dfrac{10}{2{,}7\cdot 10^{3}\cdot \pi \dfrac{(2\cdot 10^{-3})^{2}}{4}}=1\,178{,}9\ \mathrm{m}$\\
+		$R=\rho \dfrac{\ell }{S}=2{,}8\cdot 10^{-8}\cdot \dfrac{1\,178{,}9}{\pi \dfrac{(2\cdot 10^{-3})^{2}}{4}}=10{,}5\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT010-TL
+	% Mức: VD
+	Một dây dẫn đồng chất, tiết diện đều có điện trở $R_{0}$ được uốn và hàn thành vòng tròn kín với A và B là hai đầu của một đường kính vòng tròn đó.\\
+	a) Gọi M và N là hai đầu của một đường kính khác của vòng dây sao cho MN vuông góc với AB. Nối M và N bởi một đoạn dây dẫn có điện trở không đáng kể. Tính điện trở của đoạn mạch AB theo $R_{0}$.\\
+	b) Bây giờ không nối tắt giữa M và N như câu a mà người ta dùng một khung dây dẫn kín có dạng một tam giác đều CDE có điện trở không đáng kể mà ba đỉnh luôn tiếp xúc và có thể xoay trượt trên đường tròn (hình bên). Tính điện trở lớn nhất và nhỏ nhất của đoạn mạch AB theo $R_{0}$.
+	\begin{center}\includegraphics[width=0.44\textwidth]{images/l11b-md-image184.png}\end{center}
+	\loigiai{
+		a) Cấu trúc đoạn mạch AB: $(R_{AM}\parallel R_{AN})\,\text{nt}\,(R_{MB}\parallel R_{NB})$\\
+		Theo đề, ta có: $R_{AM}=R_{AN}=R_{MB}=R_{NB}=\dfrac{R_{0}}{4}$\\
+		Suy ra, điện trở tương đương của đoạn mạch AB: $R_{AB}=\dfrac{R_{0}}{4}$\\
+		b) Điện trở của các cung tròn CD, DE và EC bằng $\dfrac{R_{0}}{3}$\\
+		Gọi $R_{AC}=x,\,R_{DB}=y\Rightarrow \heva{&R_{AE}=\dfrac{R_{0}}{3}-x\\&R_{EB}=\dfrac{R_{0}}{3}-y}$\\
+		Điện trở của đoạn mạch AB:\\
+		$R_{AB}=\dfrac{R_{AE}\cdot R_{AC}}{R_{AE}+R_{AC}}+\dfrac{R_{EB}\cdot R_{DB}}{R_{EB}+R_{DB}}=\dfrac{x\left(\dfrac{R_{0}}{3}-x\right)}{\dfrac{R_{0}}{3}}+\dfrac{y\left(\dfrac{R_{0}}{3}-y\right)}{\dfrac{R_{0}}{3}}=(x+y)-\dfrac{3}{R_{0}}\left[(x+y)^{2}-2xy\right](*)$\\
+		Ta có: $x+y=\dfrac{R_{0}}{2}-\dfrac{R_{0}}{3}=\dfrac{R_{0}}{6}$\\
+		Thay vào phương trình (*), ta được: $R_{AB}=\dfrac{R_{0}}{12}+\dfrac{6xy}{R_{0}}$\\
+		Vì $x+y=\dfrac{R_{0}}{6}$ không đổi nên xy lớn nhất khi $x=y=\dfrac{R_{0}}{12}\Rightarrow R_{AB_{\max}}=\dfrac{R_{0}}{8}$\\
+		$R_{AB_{\min}}=\dfrac{R_{0}}{12}$ khi x hoặc y bằng 0.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT011-TL
+	% Mức: VD
+	Một chiếc vòng làm bằng một dây dẫn có điện trở $R_{0}=12\ \mathrm{\Omega }$. Dòng điện đi vào và đi ra khỏi vòng dây tại hai điểm A và B như hình bên. A và B chia vòng dây thành hai phần có chiều dài lần lượt là $\ell_{1}$ và $\ell_{2}$. Tìm tỉ số $\dfrac{\ell_{1}}{\ell_{2}}$ sao cho điện trở của mạch giữa hai điểm A và B là $R=\dfrac{8}{3}\ \mathrm{\Omega }$.
+	\begin{center}\includegraphics[width=0.43\textwidth]{images/l11b-md-image197.png}\end{center}
+	\loigiai{
+		Gọi $R_{1}$ và $R_{2}$ lần lượt là điện trở mỗi phần.\\
+		Điện trở tương đương giữa A và B:\\
+		$R=\dfrac{R_{1}R_{2}}{R_{1}+R_{2}}=\dfrac{8}{3}\Rightarrow \dfrac{R_{1}R_{2}}{12}=\dfrac{8}{3}\Rightarrow R_{1}R_{2}=32$\\
+		Vậy, $R_{1}$ và $R_{2}$ là nghiệm của phương trình: $x^{2}-12x+32=0$\\
+		$\Rightarrow \heva{&R_{1}=8\ \Omega \\&R_{2}=4\ \Omega }$ hoặc $\heva{&R_{1}=4\ \Omega \\&R_{2}=8\ \Omega }$\\
+		Vậy, tỉ số $\dfrac{\ell _{1}}{\ell _{2}}$ bằng tỉ số các điện trở tương ứng và bằng 2 hoặc $\dfrac{1}{2}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT012-TL
+	% Mức: TH
+	Đặt hiệu điện thế $U=1{,}5\ \mathrm{V}$ vào hai đầu một sợi dây dẫn bằng đồng có điện trở $R=0{,}6\ \Omega $. Tính cường độ dòng điện chạy qua sợi dây đồng.
+	\loigiai{
+		$I=\dfrac{U}{R}=\dfrac{1{,}5}{0{,}6}=2{,}5A$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT013-TL
+	% Mức: TH
+	Khi hiệu điện thế giữa hai đầu của một vật dẫn là $2{,}00\ \mathrm{V}$, cường độ dòng điện qua nó là $10{,}0\ \mathrm{mA}$. Khi hiệu điện thế là $8{,}00\ \mathrm{V}$, cường độ dòng điện là $60{,}0\ \mathrm{mA}$.\\
+	a) Tính điện trở của vật dẫn ứng với hiệu điện thế $2{,}0\ \mathrm{V}$ và $8{,}0\ \mathrm{V}$.\\
+	b) Vật dẫn này có tuân theo định luật Ohm không?
+	\loigiai{
+		a) Khi $U=2{,}00\ \mathrm{V}$ thì $R=\dfrac{U}{I}=\dfrac{2}{10\cdot 10^{-3}}=200\ \Omega $\\
+		Khi $U=8{,}00\ \mathrm{V}$ thì $R=\dfrac{U}{I}=\dfrac{8}{60\cdot 10^{-3}}\approx 133\ \Omega $\\
+		b) Vật dẫn này không tuân theo định luật Ohm.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT014-TL
+	% Mức: VD
+	Với 2 điện trở $3\ \Omega $ và $6\ \Omega $ mắc thành bộ rồi đặt hiệu điện thế U vào hai đầu bộ điện trở. Xét hai trường hợp:\\
+	a) Hai điện trở mắc nối tiếp. Tính U sao cho hiệu điện thế giữa hai đầu điện trở $6\ \Omega $ bằng $4\ \mathrm{V}$.\\
+	b) Hai điện trở mắc song song. Tính U sao cho cường độ dòng điện qua điện trở $3\ \Omega $ là $0{,}5\ \mathrm{A}$.
+	\loigiai{
+		a) Cường độ dòng điện qua đoạn mạch nối tiếp là\\
+		$I=\dfrac{4}{6}=\dfrac{2}{3}A$\\
+		Hiệu điện thế giữa 2 đầu bộ điện trở là\\
+		$U=IR=\dfrac{2}{3}\cdot (3+6)=6\ \mathrm{V}$\\
+		b) Khi mắc song song thì hiệu điện thế trên hai điện trở bằng nhau:\\
+		$U=3\cdot 0{,}5=1{,}5\ \mathrm{V}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT015-TL
+	% Mức: VD
+	Có 3 điện trở $2\ \Omega ;3\ \Omega ;6\ \Omega $ ghép thành bộ. Tìm tất cả các giá trị có thể có của bộ 3 điện trở này.
+	\loigiai{
+		TH 1: $R_{b}=2+3+6=11\ \Omega $
+		\begin{center}\includegraphics[width=0.56\textwidth]{images/l11b-md-image227.png}\end{center}
+		TH 2: $\dfrac{1}{R_{b}}=\dfrac{1}{2}+\dfrac{1}{3}+\dfrac{1}{6}\Rightarrow R_{b}=1\ \Omega $
+		\begin{center}\includegraphics[width=0.49\textwidth]{images/l11b-md-image229.png}\end{center}
+		TH 3: $R_{b}=2+\dfrac{3\cdot 6}{3+6}=4\ \Omega $
+		\begin{center}\includegraphics[width=0.55\textwidth]{images/l11b-md-image231.png}\end{center}
+		TH 4: $R_{b}=3+\dfrac{2\cdot 6}{2+6}=4{,}5\ \Omega $
+		\begin{center}\includegraphics[width=0.52\textwidth]{images/l11b-md-image233.png}\end{center}
+		TH 5: $R_{b}=6+\dfrac{2\cdot 3}{2+3}=7{,}2\ \Omega $
+		\begin{center}\includegraphics[width=0.50\textwidth]{images/l11b-md-image235.png}\end{center}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT016-TL
+	% Mức: VD
+	Có 3 điện trở giống nhau được ghép thành bộ theo tất cả các cách và hai đầu bộ điện trở được đặt vào một hiệu điện thế không đổi. Đo cường độ dòng điện chạy qua mạch chính của bộ điện trở, kết quả cho thấy trường hợp cường độ dòng điện có giá trị nhỏ nhất là $0{,}3\ \mathrm{A}$.\\
+	a) Có bao nhiêu giá trị khác nhau của cường độ dòng điện trên?\\
+	b) Tính các giá trị cường độ dòng điện trong các trường hợp còn lại.
+	\loigiai{
+		a) Với 3 điện trở giống nhau bằng R thì có tất cả 3 cách ghép khác nhau. Do đó, có 3 giá trị khác nhau của cường độ dòng điện.\\
+		b) Trường hợp cường độ dòng điện nhỏ nhất ứng với điện trở của bộ lớn nhất:\\
+		$R_{b}=3R\Rightarrow I_{\min}=\dfrac{U}{3R}=0{,}3\ \mathrm{A}$\\
+		Trường hợp cường độ dòng điện lớn nhất ứng với điện trở của bộ nhỏ nhất:\\
+		$R_{b}=\dfrac{R}{3}\Rightarrow I_{\max}=\dfrac{3U}{R}=\dfrac{9U}{3R}=9\cdot 0{,}3=2{,}7\ \mathrm{A}$\\
+		Trường hợp còn lại:\\
+		$R_{b}=\dfrac{3R}{2}\Rightarrow I=\dfrac{2U}{3R}=2\cdot 0{,}3=0{,}6\ \mathrm{A}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT017-TL
+	% Mức: VD
+	Đặt một hiệu điện thế không đổi vào hai đầu đoạn dây kim loại đồng chất có tiết diện đều thì khoảng thời gian trung bình một hạt tải điện đi hết chiều dài đoạn dây là $5{,}0$ phút. Nếu tăng chiều dài đoạn dây lên gấp 3 lần thì thời gian trung bình mà hạt tải điện đi bằng bao nhiêu?
+	\loigiai{
+		Áp dụng công thức $I=Snev$ và định luật Ohm:\\
+		$I=\dfrac{U}{R}=\dfrac{US}{\rho \ell }=Snev=Sne\cdot \dfrac{\ell }{t}\Rightarrow t=\dfrac{ne\rho \ell ^{2}}{U}$\\
+		Vậy thời gian trung bình mà hạt tải điện di chuyển tăng tỉ lệ với bình phương chiều dài đoạn dây.\\
+		Khi tăng chiều dài đoạn dây lên gấp 3 lần thì thời gian trung bình mà hạt tải điện đi là: $t=5\cdot 3^{2}=45$ phút.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT018-TL
+	% Mức: TH
+	Cho mạch điện như hình vẽ:
+	\begin{center}\includegraphics[width=0.41\textwidth]{images/l11b-md-image242.png}\end{center}
+	$R_{1}=2{,}5\ \Omega ;\,R_{2}=12\ \Omega ;\,R_{3}=5\ \Omega ;\,R_{4}=15\ \Omega $\\
+	Tìm điện trở tương đương của đoạn mạch.
+	\loigiai{
+		Sơ đồ mắc điện trở: $\left[\left(R_{3}\,\text{nt}\,R_{4}\right)\parallel R_{2}\right]\,\text{nt}\,R_{1}$\\
+		$R_{34}=R_{3}+R_{4}=5+15=20\ \Omega $\\
+		$R_{234}=\dfrac{R_{2}\cdot R_{34}}{R_{2}+R_{34}}=\dfrac{12\cdot 20}{12+20}=7{,}5\ \Omega $\\
+		$R_{td}=R_{1}+R_{234}=2{,}5+7{,}5=10\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT019-TL
+	% Mức: VD
+	Cho đoạn mạch như hình vẽ:
+	\begin{center}\includegraphics[width=0.50\textwidth]{images/l11b-md-image248.png}\end{center}
+	$R_{1}=2\ \Omega ,\,R_{2}=3\ \Omega ,\,R_{3}=6\ \Omega, U_{AB}=8\ \mathrm{V}$.\\
+	a) Tính điện trở tương đương của đoạn mạch AB.\\
+	b) Tính cường độ dòng điện qua mạch chính và qua mỗi điện trở.
+	\loigiai{
+		$R_{1}\,\text{nt}\,\left(R_{2}\parallel R_{3}\right)$\\
+		a) $R_{23}=\dfrac{R_{2}R_{3}}{R_{2}+R_{3}}=\dfrac{3\cdot 6}{3+6}=2\ \Omega $\\
+		$R_{td}=R_{1}+R_{23}=2+2=4\ \Omega $\\
+		b) Cường độ dòng điện qua mạch chính:\\
+		$I=\dfrac{U}{R}=\dfrac{8}{4}=2A=I_{1}=I_{23}$\\
+		$\Rightarrow U_{23}=I_{23}R_{23}=2\cdot 2=4\ \mathrm{V}=U_{2}=U_{3}$\\
+		$\Rightarrow I_{2}=\dfrac{U_{2}}{R_{2}}=\dfrac{4}{3}\,A$\\
+		$\Rightarrow I_{3}=I_{23}-I_{2}=2-\dfrac{4}{3}=\dfrac{2}{3}\,A\cdot$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT020-TL
+	% Mức: VD
+	Cho mạch điện như hình vẽ:
+	\begin{center}\includegraphics[width=0.54\textwidth]{images/l11b-md-image255.png}\end{center}
+	$\begin{array}{l}R_{1}=36\ \Omega ;\,R_{2}=12\ \Omega ;\,R_{3}=20\ \Omega ;\,R_{4}=30\ \Omega \\ U=54\ \mathrm{V}\end{array}$\\
+	Tìm cường độ dòng điện qua mỗi điện trở.
+	\loigiai{
+		$\left[R_{2}\,\text{nt}\,\left(R_{3}\parallel R_{4}\right)\right]\parallel R_{1}$\\
+		$R_{3}\parallel R_{4}$ nên $R_{34}=\dfrac{R_{3}R_{4}}{R_{3}+R_{4}}=\dfrac{20\cdot 30}{20+30}=12\ \Omega $\\
+		$R_{2}\,\text{nt}\,R_{34}$ nên $R_{234}=R_{2}+R_{34}=12+12=24\ \Omega $\\
+		Vẽ lại mạch như sau:
+		\begin{center}\includegraphics[width=0.52\textwidth]{images/l11b-md-image262.png}\end{center}
+		Ta có: $U_{1}=U=54\ \mathrm{V}$\\
+		$\Rightarrow I_{1}=\dfrac{U_{1}}{R_{1}}=\dfrac{54}{36}=1{,}5\ \mathrm{A}$\\
+		Do $R_{2}\,\text{nt}\,R_{34}$ nên $I_{2}=I_{34}=I_{234}=\dfrac{U}{R_{234}}=\dfrac{54}{24}=2{,}25\ \mathrm{A}$\\
+		$U_{34}=I_{34}R_{34}=2{,}25\cdot 12=27\ \mathrm{V}$\\
+		Do $R_{3}\parallel R_{4}$ nên $U_{3}=U_{4}=U_{34}=27\ \mathrm{V}$\\
+		$\Rightarrow I_{3}=\dfrac{U_{3}}{R_{3}}=\dfrac{27}{20}=1{,}35\ \mathrm{A}$\\
+		$\Rightarrow I_{4}=\dfrac{U_{4}}{R_{4}}=\dfrac{27}{30}=0{,}9\ \mathrm{A}$ (Hoặc $I_{4}=I_{34}-I_{3}=0{,}9\ \mathrm{A}$)\\
+		Vậy $I_{1}=1{,}5\ \mathrm{A};\,I_{2}=2{,}25\ \mathrm{A};\,I_{3}=1{,}35\ \mathrm{A};\,I_{4}=0{,}9\ \mathrm{A}$\\
+		Nhận xét:\\
+		Do $R_{2}=R_{34}$ nên có thể suy ra $U_{2}=U_{34}=\dfrac{U_{234}}{2}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT021-TL
+	% Mức: VD
+	Cho mạch điện như hình vẽ:
+	\begin{center}\includegraphics[width=0.49\textwidth]{images/l11b-md-image274.png}\end{center}
+	$U_{AB}=18\ \mathrm{V};\,I_{2}=2\ \mathrm{A};\,R_{2}=6\ \Omega ;R_{3}=3\ \Omega $.\\
+	Tìm $R_{1}$
+	\loigiai{
+		Ta có: $R_{1}=\dfrac{U_{1}}{I_{1}}$\\
+		Biết $I_{2}=2\ \mathrm{A}\Rightarrow U_{2}=I_{2}R_{2}=2\cdot 6=12\ \mathrm{V}=U_{3}=U_{23}$\\
+		Suy ra: $I_{3}=\dfrac{U_{3}}{R_{3}}=\dfrac{12}{3}=4\ \mathrm{A}$\\
+		$I_{1}=I_{2}+I_{3}=2+4=6\ \mathrm{A}\quad(2)$\\
+		$U_{1}=U_{AB}-U_{23}=18-12=6\ \mathrm{V}(3)$\\
+		Thế (2), (3) vào (1), ta được: $R_{1}=\dfrac{6}{6}=1\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT022-TL
+	% Mức: VD
+	Cho mạch điện như hình vẽ. Trong đó
+	\begin{center}\includegraphics[width=0.51\textwidth]{images/l11b-md-image282.png}\end{center}
+	$R_{1}=R_{2}=4\ \Omega ;\,R_{3}=6\ \Omega ;\,R_{4}=3\ \Omega ;\,R_{5}=10\ \Omega ;\,U_{AB}=24\ \mathrm{V}$.\\
+	Tính điện trở tương đương của đoạn mạch AB và cường độ dòng điện qua từng điện trở.
+	\loigiai{
+		Sơ đồ mắc: $R_{1}$ nt $[(R_{2}$ nt $R_{3})\parallel R_{5}]$ nt $R_{4}$.\\
+		$R_{23}=4+6=10\ \mathrm{\Omega }$; $R_{235}=\dfrac{10\cdot 10}{10+10}=5\ \mathrm{\Omega }$; $R_{AB}=4+5+3=12\ \mathrm{\Omega }$.\\
+		$I_{1}=I_{4}=I=\dfrac{U_{AB}}{R_{AB}}=\dfrac{24}{12}=2\ \mathrm{A}$.\\
+		$U_{5}=U_{23}=I\cdot R_{235}=2\cdot 5=10\ \mathrm{V}$ $\Rightarrow I_{5}=\dfrac{10}{10}=1\ \mathrm{A}$.\\
+		$I_{2}=I_{3}=I-I_{5}=2-1=1\ \mathrm{A}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT023-TL
+	% Mức: VD
+	Cho mạch điện như hình. Các giá trị điện trở $R_{1}=6\ \Omega ;R_{2}=4\ \Omega ;\,R_{3}=2\ \Omega ;\,R_{4}=3\ \Omega ;\,R_{5}=6\ \Omega $.
+	\begin{center}\includegraphics[width=0.55\textwidth]{images/l11b-md-image291.png}\end{center}
+	a) Tính hiệu điện thế giữa hai đầu điện trở $R_{2}$ nếu cường độ dòng điện qua điện trở $R_{1}$ có giá trị $1\ \mathrm{A}$\\
+	b) Tính hiệu điện thế giữa hai đầu điện trở $R_{2}$ nếu cường độ dòng điện qua điện trở $R_{5}$ có giá trị $1\ \mathrm{A}$
+	\loigiai{
+		a) Vì $R_{345}=R_{2}$ nên ta có\\
+		$I_{2}=I_{345}=\dfrac{I_{1}}{2}=0{,}5\ \mathrm{A}$\\
+		$U_{R_{2}}=I_{2}R_{2}=0{,}5\cdot 4=2\ \mathrm{V}$\\
+		b) Ta có: $\dfrac{I_{4}}{I_{5}}=\dfrac{R_{5}}{R_{4}}\Rightarrow I_{4}=2I_{5}=2\ \mathrm{A}$\\
+		Vì $R_{345}=R_{2}$ nên ta suy ra:\\
+		$I_{3}=I_{2}=I_{4}+I_{5}=3\ \mathrm{A}$\\
+		$U_{R_{2}}=I_{2}R_{2}=3\cdot 4=12\ \mathrm{V}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT024-TL
+	% Mức: VD
+	Cho một đoạn mạch điện như hình. Biết các giá trị điện trở: $R_{1}=1\ \Omega ;R_{2}=20\ \Omega ;\,R_{3}=5\ \Omega ;\,R_{4}=R_{5}=10\ \Omega $.
+	\begin{center}\includegraphics[width=0.48\textwidth]{images/l11b-md-image299.png}\end{center}
+	Hãy tính điện trở của đoạn mạch AB.
+	\loigiai{
+		Cách mắc điện trở: $\left[R_{1}\,\text{nt}\,\left(R_{2}\parallel R_{3}\right)\right]\parallel \left(R_{4}\,\text{nt}\,R_{5}\right)$\\
+		$R_{23}=\dfrac{R_{2}R_{3}}{R_{2}+R_{3}}=\dfrac{20\cdot 5}{20+5}=4\ \Omega $\\
+		$R_{123}=R_{1}+R_{23}=1+4=5\ \Omega $\\
+		$R_{45}=R_{4}+R_{5}=10+10=20\ \Omega $\\
+		$R_{AB}=\dfrac{R_{123}R_{45}}{R_{123}+R_{45}}=\dfrac{5\cdot 20}{5+20}=4\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT025-TL
+	% Mức: VD
+	Cho mạch điện như hình. Các giá trị điện trở:
+	\begin{center}\includegraphics[width=0.51\textwidth]{images/l11b-md-image303.png}\end{center}
+	$R_{1}=2\ \Omega ;R_{2}=3\ \Omega ;\,R_{3}=4\ \Omega ;\,R_{4}=6\ \Omega $. Hiệu điện thế giữa hai đầu đoạn mạch $U_{AB}=18\ \mathrm{V}$.\\
+	a) Tính điện trở của đoạn mạch AB.\\
+	b) Tìm cường độ dòng điện chạy qua các điện trở và hiệu điện thế trên mỗi điện trở.
+	\loigiai{
+		a) Đoạn mạch AB có điện trở $\left(R_{1}\parallel R_{2}\right)\,\text{nt}\,\left(R_{3}\parallel R_{4}\right)$\\
+		$R_{AB}=\dfrac{R_{1}R_{2}}{R_{1}+R_{2}}+\dfrac{R_{3}R_{4}}{R_{3}+R_{4}}=3{,}6\ \Omega $\\
+		b) Cường độ dòng điện chạy trong mạch chính: $I=\dfrac{U_{AB}}{R_{AB}}=\dfrac{18}{3{,}6}=5\ \mathrm{A}$\\
+		Cường độ dòng điện chạy qua điện trở $R_{1}$ là\\
+		$I_{1}=\dfrac{U_{1}}{R_{1}}=\dfrac{U_{12}}{R_{1}}=\dfrac{IR_{12}}{R_{1}}=\dfrac{I}{R_{1}}\cdot \dfrac{R_{1}R_{2}}{R_{1}+R_{2}}=\dfrac{5}{2}\cdot \dfrac{2\cdot 3}{2+3}=3\ \mathrm{A}$\\
+		Cường độ dòng điện chạy qua điện trở $R_{2}$ là\\
+		$I_{2}=I-I_{1}=5-3=2\ \mathrm{A}$\\
+		Cường độ dòng điện chạy qua điện trở $R_{3}$ là\\
+		$I_{3}=\dfrac{U_{3}}{R_{3}}=\dfrac{U_{34}}{R_{3}}=\dfrac{IR_{34}}{R_{3}}=\dfrac{I}{R_{3}}\cdot \dfrac{R_{3}R_{4}}{R_{3}+R_{4}}=\dfrac{5}{4}\cdot \dfrac{4\cdot 6}{4+6}=3\ \mathrm{A}$\\
+		Cường độ dòng điện chạy qua điện trở $R_{4}$ là\\
+		$I_{4}=I-I_{3}=5-3=2\ \mathrm{A}$\\
+		Hiệu điện thế giữa hai đầu điện trở $R_{1}$, $R_{2}$ là $U_{1}=U_{2}=I\cdot R_{12}=5\cdot \dfrac{2\cdot 3}{2+3}=6\ \mathrm{V}$\\
+		Hiệu điện thế giữa hai đầu điện trở $R_{3}$, $R_{4}$ là $U_{3}=U_{4}=I\cdot R_{34}=5\cdot \dfrac{4\cdot 6}{4+6}=12\ \mathrm{V}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT026-TL
+	% Mức: VD
+	Cho mạch điện như hình. Giá trị các điện trở: $R_{1}=5\ \Omega ;R_{2}=7\ \Omega ;\,R_{3}=1\ \Omega ;\,R_{4}=5\ \Omega ;\,R_{5}=3\ \Omega $. Hiệu điện thế giữa hai đầu đoạn mạch $U_{AB}=21\ \mathrm{V}$.
+	\begin{center}\includegraphics[width=0.57\textwidth]{images/l11b-md-image315.png}\end{center}
+	a) Tính điện trở của đoạn mạch AB $(R_{AB})$.\\
+	b) Tính cường độ dòng điện qua các điện trở.
+	\loigiai{
+		a) Ta có:\\
+		$R_{34}=R_{3}+R_{4}=1+5=6\ \Omega $\\
+		$R_{345}=\dfrac{R_{34}\cdot R_{5}}{R_{34}+R_{5}}=\dfrac{6\cdot 3}{6+3}=2\ \Omega $\\
+		$R_{1\,345}=R_{1}+R_{345}=5+2=7\ \Omega $\\
+		$R_{AB}=\dfrac{R_{2}\cdot R_{1\,345}}{R_{2}+R_{1\,345}}=\dfrac{7\cdot 7}{7+7}=3{,}5\ \Omega $\\
+		b) Cường độ dòng điện chạy trong mạch chính: $I=\dfrac{U_{AB}}{R_{AB}}=\dfrac{21}{3{,}5}=6\ \mathrm{A}$\\
+		Cường độ dòng điện chạy qua điện trở $R_{2}$ là $I_{2}=\dfrac{U_{2}}{R_{2}}=\dfrac{U_{AB}}{R_{2}}=\dfrac{21}{7}=3\ \mathrm{A}$\\
+		Cường độ dòng điện chạy qua điện trở $R_{1}$ là $I_{1}=I-I_{2}=6-3=3\ \mathrm{A}$\\
+		Vì $R_{34}=2R_{5}$ nên cường độ dòng điện chạy qua điện trở $R_{5}$ là $I_{5}=2I_{34}=2\cdot \dfrac{U_{34}}{R_{34}}=2\cdot \dfrac{6}{6}=2\ \mathrm{A}$\\
+		$U_{1}=I_{1}R_{1}=15\ \mathrm{V};\,U_{2}=U_{AB}=21\ \mathrm{V};\,U_{3}=I_{34}R_{3}=1\ \mathrm{V};\,U_{4}=I_{34}R_{4}=5\ \mathrm{V};\,U_{5}=I_{5}R_{5}=6\ \mathrm{V}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT027-TL
+	% Mức: VD
+	Cho mạch điện như hình. Cho biết các giá trị điện trở: $R_{1}=4\ \Omega ;R_{2}=R_{5}=20\ \Omega ;\,R_{3}=R_{6}=12\ \Omega ;\,R_{4}=R_{7}=8\ \Omega $. Hiệu điện thế giữa hai đầu đoạn mạch $U_{AB}=48\ \mathrm{V}$.
+	\begin{center}\includegraphics[width=0.61\textwidth]{images/l11b-md-image326.png}\end{center}
+	a) Tính điện trở $R_{AB}$ của đoạn mạch AB.\\
+	b) Tìm cường độ dòng điện và hiệu điện thế của mỗi điện trở.
+	\loigiai{
+		a) $\left\langle \left\{\left[\left(R_{1}\,\text{nt}\,R_{2}\right)\parallel R_{3}\parallel R_{4}\right]\,\text{nt}\,R_{5}\right\}\parallel R_{6}\right\rangle \,\text{nt}\,R_{7}$\\
+		$R_{123}=\dfrac{\left(R_{1}+R_{2}\right)R_{3}}{R_{1}+R_{2}+R_{3}}=\dfrac{(4+20)\cdot 12}{4+20+12}=8\ \Omega $\\
+		$R_{1\,234}=\dfrac{R_{123}R_{4}}{R_{123}+R_{4}}=\dfrac{8\cdot 8}{8+8}=4\ \Omega $\\
+		$R_{12\,345}=R_{1\,234}+R_{5}=4+20=24\ \Omega $\\
+		$R_{123\,456}=\dfrac{R_{12\,345}R_{6}}{R_{12\,345}+R_{6}}=\dfrac{24\cdot 12}{24+12}=8\ \Omega $\\
+		$R_{AB}=R_{123\,456}+R_{7}=8+8=16\ \Omega $\\
+		b) Cường độ dòng điện chạy trong mạch chính:$I=\dfrac{U_{AB}}{R_{AB}}=\dfrac{48}{16}=3A$\\
+		$\dfrac{I_{5}}{I_{6}}=\dfrac{R_{6}}{R_{12\,345}}=\dfrac{12}{24}=\dfrac{1}{2}\Rightarrow I_{6}=2I_{5}$\\
+		$I_{5}+I_{6}=I\Rightarrow I_{5}+2I_{5}=I\Rightarrow I_{5}=\dfrac{I}{3}=\dfrac{3}{3}=1A$\\
+		$\Rightarrow I_{6}=2A$\\
+		$U_{1\,234}=I_{5}\cdot R_{1\,234}=1\cdot 4=4\ \mathrm{V}$\\
+		$I_{1}=I_{2}=\dfrac{U_{1\,234}}{R_{1}+R_{2}}=\dfrac{4}{24}=\dfrac{1}{6}A$\\
+		$I_{3}=\dfrac{U_{1\,234}}{R_{3}}=\dfrac{4}{12}=\dfrac{1}{3}A$\\
+		$I_{4}=\dfrac{U_{1\,234}}{R_{4}}=\dfrac{4}{8}=\dfrac{1}{2}A$\\
+		$I_{7}=I=3A$\\
+		$U_{1}=I_{1}R_{1}=\dfrac{2}{3}V;\,U_{2}=I_{2}R_{2}=\dfrac{10}{3}V;\,U_{3}=U_{4}=U_{1\,234}=4\ \mathrm{V};\,U_{5}=I_{5}R_{5}=20\ \mathrm{V}$\\
+		$U_{6}=U_{1\,234}+U_{5}=24\ \mathrm{V};\,U_{7}=U_{AB}-U_{6}=24\ \mathrm{V}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT028-TL
+	% Mức: VD
+	Cho mạch điện như hình vẽ:
+	\begin{center}\includegraphics[width=0.57\textwidth]{images/l11b-md-image334.png}\end{center}
+	$R_{1}=15\ \Omega ;\,R_{2}=R_{3}=R_{4}=10\ \Omega $.\\
+	Dòng điện qua dây CB là $3\ \mathrm{A}$.\\
+	Tìm $U_{AB}$.
+	\loigiai{
+		Chập C với B (do $V_{C}=V_{B}$), ta vẽ lại mạch như sau
+		\begin{center}\includegraphics[width=0.61\textwidth]{images/l11b-md-image337.png}\end{center}
+		Từ $I_{CB}=I_{1}+I_{3}=3$\\
+		$\Leftrightarrow \dfrac{U_{AB}}{R_{1}}+\dfrac{U_{DB}}{R_{3}}=3\quad(1)$\\
+		$(U_{DB}=U_{DC})$\\
+		Lại có: $I_{2}=I_{34}=I_{234}$\\
+		$\Leftrightarrow \dfrac{U_{AD}}{R_{2}}=\dfrac{U_{DB}}{R_{34}}=\dfrac{U_{AB}}{R_{234}}$\\
+		$\Rightarrow U_{DB}=\dfrac{U_{AB}\cdot R_{34}}{R_{234}}(2)$\\
+		Thế (2) vào (1), ta được:\\
+		$\dfrac{U_{AB}}{R_{1}}+\dfrac{U_{AB}\cdot R_{34}}{R_{3}\cdot R_{234}}=3$ với $\heva{&R_{34}=5\ \Omega \\&R_{234}=15\ \Omega \\&R_{1}=15\ \Omega \\&R_{3}=10\ \Omega }\Rightarrow \dfrac{U_{AB}}{15}+\dfrac{5U_{AB}}{150}=3\Leftrightarrow U_{AB}=30\ \mathrm{V}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT029-TL
+	% Mức: VD
+	Cho mạch điện như hình vẽ. Trong đó
+	\begin{center}\includegraphics[width=0.51\textwidth]{images/l11b-md-image344.png}\end{center}
+	$R_{1}=2{,}4\ \Omega ;\,R_{2}=14\ \Omega ;\,R_{3}=4\ \Omega ;\,R_{4}=R_{5}=6\ \Omega ;\,I_{3}=2A$.\\
+	Tính điện trở tương đương của đoạn mạch AB và hiệu điện thế giữa hai đầu các điện trở.
+	\loigiai{
+		$R_{1}\,\text{nt}\,\left(R_{2}\parallel R_{4}\right)\,\text{nt}\,\left(R_{3}\parallel R_{5}\right)$\\
+		$R_{24}=\dfrac{R_{2}R_{4}}{R_{2}+R_{4}}=4{,}2\ \Omega $\\
+		$R_{35}=\dfrac{R_{3}R_{5}}{R_{3}+R_{5}}=2{,}4\ \Omega $\\
+		$R_{AB}=R_{1}+R_{24}+R_{35}=9\ \Omega $\\
+		$U_{3}=U_{5}=U_{35}=I_{3}R_{3}=8\ \mathrm{V}$\\
+		$I_{35}=I_{24}=I_{1}=I=\dfrac{U_{35}}{R_{35}}=\dfrac{10}{3}A$\\
+		$U_{2}=U_{4}=U_{24}=I_{24}R_{24}=14\ \mathrm{V}$\\
+		$U_{1}=I_{1}R_{1}=8\ \mathrm{V}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT030-TL
+	% Mức: VD
+	Cho mạch điện như hình. Giá trị các điện trở:\\
+	$R_{1}=R_{3}=R_{5}=1\ \Omega ;R_{4}=2\ \Omega ;\,R_{2}=3\ \Omega $. Biết dòng điện chạy qua điện trở $R_{4}$ là $1\ \mathrm{A}$.\\
+	a) Tính điện trở của đoạn mạch AB.
+	\begin{center}\includegraphics[width=0.57\textwidth]{images/l11b-md-image349.png}\end{center}
+	b) Tính cường độ dòng điện qua các điện trở.\\
+	c) Tính hiệu điện thế giữa hai đầu đoạn mạch AB.
+	\loigiai{
+		a) $R_{AB}=\dfrac{R_{1}R_{2}}{R_{1}+R_{2}}+\dfrac{\left(R_{3}+R_{4}\right)R_{5}}{R_{3}+R_{4}+R_{5}}=\dfrac{1\cdot 3}{1+3}+\dfrac{(1+2)\cdot 1}{1+2+1}=1{,}5\ \Omega $\\
+		b) Ta có: $\dfrac{I_{34}}{I_{5}}=\dfrac{R_{5}}{R_{34}}=\dfrac{1}{3}\Rightarrow I_{5}=3I_{34}=3I_{4}=3A$\\
+		$\Rightarrow I_{345}=I_{34}+I_{5}=1+3=4A=I_{12}=I_{1}+I_{2}=I$\\
+		Tương tự ta có: $\dfrac{I_{1}}{I_{2}}=\dfrac{R_{2}}{R_{1}}=3\Rightarrow I_{1}=3A;\,I_{2}=1A$\\
+		c) $U_{AB}=IR_{AB}=4\cdot 1{,}5=6\ \mathrm{V}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT031-TL
+	% Mức: VD
+	Tính giá trị điện trở R ở hình. Bỏ qua điện trở các dây nối. Biết điện trở tương đương giữa hai điểm A và B có giá trị $3\ \mathrm{\Omega }$.
+	\begin{center}\includegraphics[width=0.77\textwidth]{images/l11b-md-image355.png}\end{center}
+	\loigiai{
+		Đặt tên các điểm nút được nối với nhau bằng đoạn dây không điện trở như hình dưới
+		\begin{center}\includegraphics[width=0.69\textwidth]{images/l11b-md-image356.png}\end{center}
+		Sau đó, vẽ lại mạch với các cặp điểm trùng nhau tương ứng như hình dưới.
+		\begin{center}\includegraphics[width=0.52\textwidth]{images/l11b-md-image357.png}\end{center}
+		Ta có:\\
+		$\dfrac{1}{3}=\dfrac{1}{\dfrac{4\cdot 6}{4+6}+\dfrac{8R}{8+R}}+\dfrac{1}{12}$\\
+		$\Rightarrow R=2\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT032-TL
+	% Mức: VD
+	Cho đoạn mạch như hình vẽ.
+	\begin{center}\includegraphics[width=0.55\textwidth]{images/l11b-md-image359.png}\end{center}
+	$R_{2}=10\ \Omega ;\,U_{MN}=30\ \mathrm{V}$.\\
+	Biết khi $K_{1}$ đóng; $K_{2}$ mở ampe kế chỉ $1\ \mathrm{A}$. Khi $K_{1}$ mở; $K_{2}$ đóng thì ampe kế chỉ $2\ \mathrm{A}$.\\
+	Tìm cường độ dòng điện qua mỗi điện trở và số chỉ của ampe kế khi cả 2 khóa K đều đóng.
+	\loigiai{
+		Khi $K_{1}$ đóng còn $K_{2}$ mở thì mạch chỉ có $R_{3}$ $\Rightarrow R_{3}=\dfrac{30}{1}=30\ \Omega $\\
+		Khi $K_{2}$ đóng còn $K_{1}$ mở thì mạch chỉ có $R_{1}$ $\Rightarrow R_{1}=\dfrac{30}{2}=15\ \Omega $\\
+		Khi $K_{1}$ và $K_{2}$ cùng đóng thì: $R_{1}\parallel R_{2}\parallel R_{3}$\\
+		Điện trở tương đương của mạch:\\
+		$\dfrac{1}{R}=\dfrac{1}{R_{1}}+\dfrac{1}{R_{2}}+\dfrac{1}{R_{3}}=\dfrac{1}{15}+\dfrac{1}{10}+\dfrac{1}{30}=\dfrac{1}{5}$\\
+		$\Rightarrow R=5\ \Omega $\\
+		Ta có, số chỉ ampe kế chính là I mạch chính: $I=\dfrac{U_{MN}}{R}=\dfrac{30}{5}=6A$\\
+		Cường độ dòng điện qua mỗi điện trở:\\
+		$I_{1}=\dfrac{U}{R_{1}}=\dfrac{30}{15}=2A$\\
+		$I_{2}=\dfrac{U}{R_{2}}=\dfrac{30}{10}=3A$\\
+		$I_{3}=\dfrac{U}{R_{3}}=\dfrac{30}{30}=1A$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT033-TL
+	% Mức: VD
+	Cho mạch như hình vẽ.
+	\begin{center}\includegraphics[width=0.61\textwidth]{images/l11b-md-image367.png}\end{center}
+	Biết $R_{1}=1\ \Omega ;\,R_{2}=2\ \Omega ;\,R_{3}=3\ \Omega ;\,R_{4}=6\ \Omega $.\\
+	Tìm điện trở của đoạn mạch AB khi:\\
+	a) $K_{1}$ và $K_{2}$ ngắt.\\
+	b) $K_{1}$ ngắt; $K_{2}$ đóng.\\
+	c) $K_{1}$ đóng; $K_{2}$ ngắt.\\
+	d) $K_{1}$ và $K_{2}$ đóng.
+	\loigiai{
+		a) $K_{1}$ và $K_{2}$ ngắt.\\
+		Do A và D nối bằng sợi dây có điện trở không đáng kể nên mạch chỉ có $R_{4}$\\
+		$\Rightarrow R=R_{4}=6\ \Omega $\\
+		b) $K_{1}$ ngắt; $K_{2}$ đóng.\\
+		Mạch có $R_{3}\parallel R_{4}\Rightarrow R=\dfrac{R_{3}R_{4}}{R_{3}+R_{4}}=\dfrac{3\cdot 6}{3+6}=2\ \Omega $\\
+		c) $K_{1}$ đóng; $K_{2}$ ngắt.\\
+		Chập C với B và chập A với D\\
+		$\Rightarrow$ Mạch có $R_{1}\parallel R_{2}\parallel R_{4}$\\
+		Điện trở tương đương của đoạn mạch:\\
+		$\dfrac{1}{R}=\dfrac{1}{R_{1}}+\dfrac{1}{R_{2}}+\dfrac{1}{R_{4}}=\dfrac{1}{1}+\dfrac{1}{2}+\dfrac{1}{6}=\dfrac{10}{6}$\\
+		$\Rightarrow R=0{,}6\ \Omega $\\
+		d) $K_{1}$ và $K_{2}$ đóng.\\
+		Chập C với B và chập A với D\\
+		$\Rightarrow$ Mạch có $R_{1}\parallel R_{2}\parallel R_{3}\parallel R_{4}$\\
+		Điện trở tương đương của đoạn mạch:\\
+		$\dfrac{1}{R}=\dfrac{1}{R_{1}}+\dfrac{1}{R_{2}}+\dfrac{1}{R_{3}}+\dfrac{1}{R_{4}}=\dfrac{1}{1}+\dfrac{1}{2}+\dfrac{1}{3}+\dfrac{1}{6}=\dfrac{12}{6}=2$\\
+		$\Rightarrow R=0{,}5\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT034-TL
+	% Mức: VD
+	Cho mạch điện như hình. Giá trị các điện trở: $R_{1}=R_{3}=3\ \Omega ;R_{2}=2\ \Omega ;\,R_{4}=1\ \Omega ;\,R_{5}=4\ \Omega $. Cường độ dòng điện chạy qua mạch chính là $I=3\ \mathrm{A}$. Tính:
+	\begin{center}\includegraphics[width=0.54\textwidth]{images/l11b-md-image380.png}\end{center}
+	a) Hiệu điện thế giữa hai đầu đoạn mạch $U_{AB}$ và hiệu điện thế của mỗi điện trở.\\
+	b) Hiệu điện thế giữa hai điểm A và D;E và D.
+	\loigiai{
+		a) $R_{13}=R_{1}+R_{3}=6\ \Omega $\\
+		$R_{24}=R_{2}+R_{4}=3\ \Omega $\\
+		$\Rightarrow R_{CB}=\dfrac{R_{13}R_{24}}{R_{13}+R_{24}}=2\ \Omega $\\
+		$\Rightarrow R_{AB}=R_{5}+R_{CB}=6\ \Omega $\\
+		Hiệu điện thế hai đầu mạch: $U_{AB}=I\cdot R_{AB}=3\cdot 6=18\ \mathrm{V}$\\
+		Ta có:\\
+		$I_{5}=I_{CB}=I=3\ \mathrm{A}$\\
+		$\Rightarrow U_{5}=R_{5}I=4\cdot 3=12\ \mathrm{V}$\\
+		$\Rightarrow U_{CB}=U_{AB}-U_{5}=18-12=6\ \mathrm{V}$\\
+		nên $I_{1}=I_{3}=\dfrac{U_{CB}}{R_{13}}=1\ \mathrm{A}$ và $I_{2}=I_{4}=\dfrac{U_{CB}}{R_{24}}=2\ \mathrm{A}$\\
+		$\Rightarrow U_{1}=I_{1}R_{1}=3\ \mathrm{V}$\\
+		$U_{2}=I_{2}R_{2}=4\ \mathrm{V}$\\
+		$U_{3}=I_{3}R_{3}=3\ \mathrm{V}$\\
+		$U_{4}=I_{4}R_{4}=2\ \mathrm{V}$\\
+		b) $U_{AD}=U_{AC}+U_{CD}=U_{5}+U_{1}=15\ \mathrm{V}$\\
+		$U_{ED}=U_{EC}+U_{CD}=-U_{2}+U_{1}=-1\ \mathrm{V}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT035-TL
+	% Mức: VD
+	Cho mạch điện như hình vẽ:
+	\begin{center}\includegraphics[width=0.46\textwidth]{images/l11b-md-image390.png}\end{center}
+	$R_{1}=1\ \Omega ;\,R_{2}=3\ \Omega ;\,U_{AB}=12\ \mathrm{V}$.\\
+	a) Khi K mở, $U_{DC}=2\ \mathrm{V}$. Tìm $R_{3}$.\\
+	b) Khi K đóng, $U_{CD}=1\ \mathrm{V}$. Tìm $R_{4}$.
+	\loigiai{
+		a) Khi K mở, $U_{DC}=2\ \mathrm{V}$:\\
+		Do điện thế tại A bằng điện thế tại D $\left(I_{2}=0\right)$ nên $U_{AC}=U_{DC}=2\ \mathrm{V}$\\
+		$\Rightarrow I=\dfrac{U_{AC}}{R_{1}}=\dfrac{U_{CB}}{R_{3}}=\dfrac{U_{AB}-U_{AC}}{R_{3}}$\\
+		$Leftrightarrow \dfrac{2}{1}=\dfrac{12-2}{R_{3}}\Rightarrow R_{3}=5\ \Omega $\\
+		b) Khi K đóng, $U_{CD}=1\ \mathrm{V}$:\\
+		$I_{13}=\dfrac{U_{AB}}{R_{1}+R_{3}}=\dfrac{12}{6}=2A$\\
+		$\Rightarrow U_{CB}=I_{13}R_{3}=2\cdot 5=10\ \mathrm{V}$\\
+		Từ $U_{CD}=U_{CB}+U_{BD}$\\
+		$\Rightarrow U_{BD}=U_{CD}-U_{CB}=1-10=-9\ \mathrm{V}$\\
+		Hay $U_{DB}=9\ \mathrm{V}$\\
+		Lại có: $U_{AD}=U_{AB}-U_{DB}=12-9=3\ \mathrm{V}$\\
+		$\Rightarrow I_{2}=\dfrac{U_{AD}}{R_{2}}=\dfrac{3}{3}=1\ \mathrm{A}=I_{4}\Rightarrow R_{4}=\dfrac{U_{DB}}{I_{4}}=\dfrac{9}{1}=9\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT036-TL
+	% Mức: VD
+	Cho mạch điện như hình vẽ.
+	\begin{center}\includegraphics[width=0.43\textwidth]{images/l11b-md-image406.png}\end{center}
+	Nếu đặt vào AB hiệu điện thế $100\ \mathrm{V}$ thì người ta có thể lấy ra ở hai đầu CD một hiệu điện thế $U_{CD}=40\ \mathrm{V}$ và ampe kế chỉ $1\ \mathrm{A}$.\\
+	Nếu đặt vào CD hiệu điện thế $60\ \mathrm{V}$ thì người ta có thể lấy ra ở hai đầu AB hiệu điện thế $U_{AB}=15\ \mathrm{V}$. Coi điện trở của ampe kế không đáng kể. Tính giá trị của mỗi điện trở.
+	\loigiai{
+		Đặt vào hai đầu AB hiệu điện thế $100\ \mathrm{V}$ thì đoạn mạch gồm $\left\{R_{3}\,\text{nt}\,R_{2}\right\}\parallel R_{1}$\\
+		$I_{3}=I_{2}=I_{A}=1A$\\
+		$\heva{&R_{2}=\dfrac{U_{CD}}{I_{2}}=40\ \Omega \\&R_{3}=\dfrac{U_{3}}{I_{3}}=\dfrac{U_{AB}-U_{CD}}{I_{3}}=60\ \Omega }$\\
+		Đặt vào hai đầu CD hiệu điện thế $60\ \mathrm{V}$ thì đoạn mạch gồm $\left(R_{3}\,\text{nt}\,R_{1}\right)\parallel R_{2}$\\
+		$\Rightarrow I_{1}=I_{3}=\dfrac{U_{3}}{R_{3}}=\dfrac{U_{CD}-U_{AB}}{R_{3}}=\dfrac{60-15}{60}=0{,}75A$\\
+		$\Rightarrow R_{1}=\dfrac{U_{AB}}{I_{1}}=\dfrac{15}{0{,}75}=20\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT037-TL
+	% Mức: VD
+	Mạch điện trở như hình kéo dài đến vô hạn. Biết $R_{1}=4\ \Omega ;\,R_{2}=3\ \Omega $. Tính điện trở tương đương giữa hai đầu A và B.
+	\begin{center}\includegraphics[width=0.66\textwidth]{images/l11b-md-image412.png}\end{center}
+	\loigiai{
+		Gọi điện trở tương đương giữa hai điểm A và B là R.\\
+		Vì mạch kéo dài vô hạn nên điện trở tương đương giữa hai điểm M và N trở đi về phía bên phải (hình bên) (bỏ qua hai điện trở $R_{1}$ và $R_{2}$ đầu tiên) vẫn bằng R.
+		\begin{center}\includegraphics[width=0.68\textwidth]{images/l11b-md-image413.png}\end{center}
+		Vì vậy, ta có: $\dfrac{RR_{2}}{R+R_{2}}+R_{1}=R\Rightarrow \dfrac{3R}{R+3}+4=R\Rightarrow R=6\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT038-TL
+	% Mức: VD
+	Một mạch đèn trang trí gồm rất nhiều đèn sợi đốt giống nhau (xem như vô hạn). Các đèn được mắc vào mạch như hình. Mỗi đèn coi như một điện trở thuần có giá trị $R=2{,}35\ \Omega $. Tìm điện trở tương đương giữa A và B.
+	\begin{center}\includegraphics[width=0.69\textwidth]{images/l11b-md-image416.png}\end{center}
+	\loigiai{
+		Ta có:\\
+		$y=\left(1+\dfrac{1}{2}+\dfrac{1}{4}+\dfrac{1}{8}+.\cdot \right)\Rightarrow y=1+\dfrac{1}{2}\left(1+\dfrac{1}{2}+\dfrac{1}{4}+\dfrac{1}{8}+.\cdot \right)=1+\dfrac{y}{2}\Rightarrow y=2$\\
+		Vậy:\\
+		$R_{AB}=\left(R+\dfrac{R}{2}+\dfrac{R}{4}+\dfrac{R}{8}+.\cdot \right)=R\left(1+\dfrac{1}{2}+\dfrac{1}{4}+\dfrac{1}{8}+.\cdot \right)=2R=2\cdot 2{,}35=4{,}7\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT039-TL
+	% Mức: VD
+	Mạch điện như hình với hai đầu mạch A, B gọi là mạch cầu. Đặt hai đầu A và B vào một hiệu điện thế không đổi U, nếu không có dòng điện chạy qua điện trở $R_{5}$ thì khi đó mạch cầu này ở trạng thái được gọi là mạch cầu cân bằng. Chứng minh rằng, điều kiện để mạch cầu cân bằng là: $\dfrac{R_{1}}{R_{3}}=\dfrac{R_{2}}{R_{4}}$
+	\begin{center}\includegraphics[width=0.60\textwidth]{images/l11b-md-image420.png}\end{center}
+	\loigiai{
+		Theo đề:\\
+		$I_{5}=0\Rightarrow I_{1}=I_{2}$ và $I_{3}=I_{4}\quad(1)$\\
+		Ta cũng có:\\
+		$U_{MN}=0\Rightarrow U_{AM}=U_{AN}$ và $U_{MB}=U_{NB}$\\
+		$\Rightarrow \heva{&R_{1}I_{1}=R_{3}I_{3}\Rightarrow \dfrac{R_{1}}{R_{3}}=\dfrac{I_{3}}{I_{1}}\quad(2)\\&R_{2}I_{2}=R_{4}I_{4}\Rightarrow \dfrac{R_{2}}{R_{4}}=\dfrac{I_{4}}{I_{2}}\quad(3)}$\\
+		Từ (1), (2) và (3)$\Rightarrow \dfrac{R_{1}}{R_{3}}=\dfrac{R_{2}}{R_{4}}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT040-TL
+	% Mức: VD
+	Các điện trở mắc như hình. Hãy tính điện trở tương đương giữa hai điểm A và B.
+	\begin{center}\includegraphics[width=0.46\textwidth]{images/l11b-md-image427.png}\end{center}
+	\loigiai{
+		Đặt tên các nút như Hình a, sau đó vẽ lại như Hình b.
+		\begin{center}\includegraphics[width=0.95\textwidth]{images/l11b-md-image428.png}\end{center}
+		Ta có: $R_{AM}=\dfrac{30\cdot 6}{30+6}=5\ \Omega $\\
+		Vì $\dfrac{R_{AM}}{R_{AN}}=\dfrac{R_{MB}}{R_{NB}}$ nên mạch cầu là cân bằng.\\
+		Điện trở tương đương của đoạn mạch:\\
+		$R_{AB}=\dfrac{R_{AM}\cdot R_{AN}}{R_{AM}+R_{AN}}+\dfrac{R_{MB}\cdot R_{NB}}{R_{MB}+R_{NB}}=\dfrac{5\cdot 10}{5+10}+\dfrac{4\cdot 8}{4+8}=6\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT041-TL
+	% Mức: VD
+	Cho mạch điện như hình. Hỏi cần phải đặt vào giữa hai điểm A và B một hiệu điện thế bằng bao nhiêu để hiệu điện thế giữa hai điểm M, N là $U_{MN}=6{,}0\ \mathrm{V}$?
+	\begin{center}\includegraphics[width=0.51\textwidth]{images/l11b-md-image433.png}\end{center}
+	\loigiai{
+		Vẽ lại mạch như hình dưới đây.
+		\begin{center}\includegraphics[width=0.95\textwidth]{images/l11b-md-image434.png}\end{center}
+		Ta có: $R_{AM}=\dfrac{4\cdot (1+3)}{4+1+3}=2\ \Omega ;\,R_{MP}=\dfrac{6\cdot (12+6)}{6+12+6}=4{,}5\ \Omega $\\
+		Theo đề: $U_{MN}=6{,}0\ \mathrm{V}\Rightarrow I_{MN}=\dfrac{6}{12}=0{,}5\ \mathrm{A}$\\
+		$\Rightarrow U_{MP}=0{,}5\cdot (12+6)=9{,}0\ \mathrm{V}\Rightarrow I_{MP}=\dfrac{9}{4{,}5}=2A=I_{AM}$\\
+		$\Rightarrow U_{AM}=4\ \mathrm{V};\,U_{PB}=10\ \mathrm{V}$\\
+		Hiệu điện thế giữa hai điểm A, B:\\
+		$U_{AB}=U_{AM}+U_{MP}+U_{PB}=4+9+10=23\ \mathrm{V}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT042-TL
+	% Mức: VD
+	Các điện trở trong mạch điện ở hình giống nhau và có giá trị $R=4\ \Omega $. Đặt vào giữa hai đầu A và B một hiệu điện thế $U_{AB}=10\ \mathrm{V}$. Tính cường độ dòng điện trong mạch chính.
+	\begin{center}\includegraphics[width=0.24\textwidth]{images/l11b-md-image439.png}\end{center}
+	\loigiai{
+		Đặt tên các điểm nút như Hình a rồi vẽ lại mạch như Hình b.
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/l11b-md-image442.png}\quad \includegraphics[width=0.65\textwidth]{images/l11b-md-image443.png}\end{center}
+		Do tính đối xứng, ta thấy $U_{ME}=U_{NF}=0\ \mathrm{V}$\\
+		Do đó, ta có thể bỏ đi hai điện trở nối vào 2 đầu M, E và N, F.\\
+		Điện trở tương đương của đoạn mạch AB:\\
+		$R_{AB}=\dfrac{R\cdot R}{R+R}+\dfrac{\dfrac{R\cdot R}{R+R}\cdot \dfrac{R\cdot R}{R+R}}{\dfrac{R\cdot R}{R+R}+\dfrac{R\cdot R}{R+R}}+\dfrac{R\cdot R}{R+R}=1{,}25R=1{,}25\cdot 4=5\ \Omega $\\
+		Cường độ dòng điện trong mạch chính: $I=\dfrac{U_{AB}}{R_{AB}}=\dfrac{10}{5}=2A$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT043-TL
+	% Mức: TH
+	Cho mạch điện như hình. Hiệu điện thế $U=12\ \mathrm{V}$, điện trở các dây nối không đáng kể. Tìm số chỉ của các vôn kế.
+	\begin{center}\includegraphics[width=0.61\textwidth]{images/l11b-md-image447.png}\end{center}
+	\loigiai{
+		Từ sơ đồ mạch điện ta thấy các điện trở mắc nối tiếp nhau.\\
+		Ta có:\\
+		$U=U_{1}+U_{2}+U_{3}=12\ \mathrm{V}$\\
+		$I=I_{1}=I_{2}=I_{3}$\\
+		$R_{1}=R_{2}=R;\,R_{3}=2R$\\
+		$\Rightarrow U_{1}=U_{2}=3\ \mathrm{V}$\\
+		$U_{3}=2U_{1}=6\ \mathrm{V}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT044-TL
+	% Mức: TH
+	Cho mạch điện như hình.
+	\begin{center}\includegraphics[width=0.28\textwidth]{images/l11b-md-image450.png}\end{center}
+	$U_{1}=10\ \mathrm{V};\,R_{1}=10\ \Omega $ Khi biến trở $R_{2}$ thay đổi giá trị từ 0 $\Omega$ đến 40 $\Omega$, xác định khoảng giá trị của hiệu điện thế $U_{2}$.
+	\loigiai{
+		$I=\dfrac{U_{1}}{R_{1}+R_{2}}$; $U_{2}=IR_{2}=\dfrac{U_{1}R_{2}}{R_{1}+R_{2}}$.\\
+		Khi $R_{2}=0$: $U_{2}=0$.\\
+		Khi $R_{2}=40\ \mathrm{\Omega }$: $U_{2}=\dfrac{10\cdot 40}{10+40}=8\ \mathrm{V}$.\\
+		Vậy $0\le U_{2}\le 8\ \mathrm{V}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT045-TL
+	% Mức: TH
+	Xác định giá trị điện trở của đoạn dây bằng đồng có đường đặc trưng vôn — ampe như hình.
+	\begin{center}\includegraphics[width=0.41\textwidth]{images/l11b-md-image455.png}\end{center}
+	\loigiai{
+		$R=\dfrac{U}{I}=\dfrac{25}{6}\approx 4{,}2\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT046-TL
+	% Mức: VD
+	Đường đặc trưng vôn – ampe của hai điện trở $R_{1}$ và $R_{2}$ được cho bởi hình dưới.
+	\begin{center}\includegraphics[width=0.48\textwidth]{images/l11b-md-image457.png}\end{center}
+	a) Lập luận để xác định điện trở nào có giá trị lớn hơn.\\
+	b) Tính giá trị mỗi điện trở.
+	\loigiai{
+		a) Từ đường đặc trưng vôn – ampe, ta thấy với cùng một giá trị U nhất định thì cường độ dòng điện ứng với $R_{1}$ lớn hơn so với $R_{2}$. Do đó, giá trị điện trở $R_{1}<R_{2}$.\\
+		b) Giá trị từng điện trở:\\
+		$R_{1}=\dfrac{U_{1}}{I_{1}}=\dfrac{10}{1{,}25}=8\ \Omega $\\
+		$R_{2}=\dfrac{U_{2}}{I_{2}}=\dfrac{10}{0{,}5}=20\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT047-TL
+	% Mức: VD
+	Đặt hiệu điện thế U (có thể điều chỉnh được) vào hai đầu của một điện trở là một đoạn dây bằng đồng dài $10\ \mathrm{m}$, đường kính tiết diện $1\ \mathrm{mm}$ và điện trở suất $1{,}69\cdot 10^{-8}$ Ωm ở 20 °C. Dùng ampe kế đo cường độ dòng điện chạy qua đoạn dây đồng, ta thu được các cặp giá trị (U; I): (0; 0), ($0{,}2\ \mathrm{V}$; $0{,}92\ \mathrm{A}$), ($0{,}4\ \mathrm{V}$; $1{,}85\ \mathrm{A}$), ($0{,}6\ \mathrm{V}$; $2{,}77\ \mathrm{A}$), ($0{,}8\ \mathrm{V}$; $3{,}69\ \mathrm{A}$), ($1{,}0\ \mathrm{V}$; $4{,}62\ \mathrm{A})\cdot a$) Dựa vào số liệu trên, hãy vẽ đường đặc trưng vôn – ampe của điện trở. b) Tính điện trở của đoạn dây dẫn. So sánh với giá trị thu được từ đường đặc trưng vôn – ampe.
+	\loigiai{
+		a) Đường đặc trưng vôn – ampe:
+		\begin{center}\includegraphics[width=0.73\textwidth]{images/l11b-md-image461.png}\end{center}
+		b) Giá trị điện trở từ công thức:\\
+		$R=\rho \dfrac{\ell }{S}=\rho \dfrac{4\ell }{\pi d^{2}}=\dfrac{1{,}69\cdot 10^{-8}\cdot 4\cdot 10}{\pi\cdot 0{,}001^{2}}\approx 0{,}22\ \Omega $\\
+		Giá trị điện trở trung bình của đoạn dây từ đường đặc trưng:\\
+		$R=\dfrac{\dfrac{0{,}2}{0{,}92}+\dfrac{0{,}4}{1{,}85}+\dfrac{0{,}6}{2{,}77}+\dfrac{0{,}8}{3{,}69}+\dfrac{1{,}0}{4{,}62}}{5}\approx 0{,}22\ \Omega $\\
+		Giá trị điện trở tính được từ công thức và từ đường đặc trưng vôn – ampe trùng khớp nhau.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT048-TL
+	% Mức: VD
+	Hai đồ thị trong Hình a, b mô tả đường đặc trưng vôn - ampe của một dây kim loại ở hai nhiệt độ khác nhau $t_{1}$ và $t_{2}$.\\
+	a) Tính điện trở của dây kim loại ứng với mỗi nhiệt độ $t_{1}$ và $t_{2}$.\\
+	b) Dây kim loại ở đồ thị nào có nhiệt độ cao hơn?
+	\begin{center}\includegraphics[width=0.77\textwidth]{images/l11b-md-image464.png}\end{center}
+	\loigiai{
+		a) Ở nhiệt độ $t_{1}$: khi $U=30\ \mathrm{V}$ thì $I=1{,}2\ \mathrm{A}$ nên $R_{1}=\dfrac{30}{1{,}2}=25\ \mathrm{\Omega }$.\\
+		Ở nhiệt độ $t_{2}$: khi $U=15\ \mathrm{V}$ thì $I=1{,}5\ \mathrm{A}$ nên $R_{2}=\dfrac{15}{1{,}5}=10\ \mathrm{\Omega }$.\\
+		b) Điện trở của kim loại tăng khi nhiệt độ tăng. Vì $R_{1}>R_{2}$ nên dây kim loại ở đồ thị hình a ($t_{1}$) có nhiệt độ cao hơn.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT049-TL
+	% Mức: VD
+	Đồ thị hình bên thể hiện đường đặc trưng vôn - ampe của hai linh kiện là dây tóc bóng đèn và dây kim loại.\\
+	a) Xác định đường nào là của dây tóc bóng đèn, đường nào là của dây kim loại.\\
+	b) Xác định hiệu điện thế mà tại đó dây tóc bóng đèn và dây kim loại có điện trở như nhau.
+	\begin{center}\includegraphics[width=0.59\textwidth]{images/l11b-md-image465.png}\end{center}
+	c) Xác định điện trở ứng với hiệu điện thế xác định được ở câu b.
+	\loigiai{
+		a) Đường X là đường cong (điện trở tăng khi U tăng) nên là của dây tóc bóng đèn; đường Y là đường thẳng qua gốc toạ độ nên là của dây kim loại.\\
+		b) Hai linh kiện có điện trở như nhau tại điểm hai đường cắt nhau: $U=8\ \mathrm{V}$.\\
+		c) Tại đó $I\approx 3{,}4\ \mathrm{A}$ nên $R=\dfrac{U}{I}=\dfrac{8}{3{,}4}\approx 2{,}4\ \mathrm{\Omega }$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT050-TL
+	% Mức: TH
+	Đồ thị $I - U$ của một vật dẫn được biểu diễn ở hình dưới.
+	\begin{center}\includegraphics[width=0.50\textwidth]{images/l11b-md-image466.png}\end{center}
+	a) Từ đồ thị có thể suy ra định luật nào biểu diễn mối liên hệ giữa I và U?\\
+	b) Tính điện trở của vật dẫn này.
+	\loigiai{
+		a) Định luật Ohm.\\
+		b) $R=\dfrac{U}{I}=\dfrac{6}{3}=2\ \Omega $
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT051-TL
+	% Mức: VD
+	Các giá trị của hiệu điện thế U giữa hai đầu một điện trở và cường độ dòng điện I tương ứng qua nó như sau: ($0{,}19\ \mathrm{V}$; $0{,}20\ \mathrm{A}$), ($0{,}48\ \mathrm{V}$; $0{,}40\ \mathrm{A}$), ($1{,}47\ \mathrm{V}$; $0{,}60\ \mathrm{A}$), ($2{,}92\ \mathrm{V}$; $0{,}80\ \mathrm{A}$), ($4{,}56\ \mathrm{V}$; $1{,}00\ \mathrm{A}$), ($6{,}56\ \mathrm{V}$; $1{,}20\ \mathrm{A}$), ($8{,}70\ \mathrm{V}$; $1{,}40\ \mathrm{A})\cdot a$) Tính giá trị của điện trở ứng với mỗi cặp giá trị. b) Nhận xét sự biến thiên của điện trở theo cường độ dòng điện. Điện trở này có tuân theo định luật Ohm không?
+	\loigiai{
+		a) Áp dụng $R=\dfrac{U}{I}$, lần lượt ta được: $0{,}95\ \mathrm{\Omega }$; $1{,}2\ \mathrm{\Omega }$; $2{,}45\ \mathrm{\Omega }$; $3{,}65\ \mathrm{\Omega }$; $4{,}56\ \mathrm{\Omega }$; $5{,}47\ \mathrm{\Omega }$; $6{,}21\ \mathrm{\Omega }$.\\
+		b) Khi cường độ dòng điện tăng thì điện trở tăng, do đó điện trở này không tuân theo định luật Ohm (đường đặc trưng vôn – ampe không phải là đường thẳng).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT052-TL
+	% Mức: VD
+	Cho mạch điện như hình.
+	\begin{center}\includegraphics[width=0.48\textwidth]{images/l11b-md-image468.png}\end{center}
+	NTC là điện trở nhiệt ngược.\\
+	$R_{1}=5{,}0\ \Omega ;\,R_{2}=6{,}4\ \Omega $. Bỏ qua điện trở của ampe kế và dây nối.\\
+	Khi ngắt công tắc K, ampe kế A chỉ $0{,}48\ \mathrm{A}$.\\
+	Khi đóng công tắc K, ampe kế A chỉ $0{,}72\ \mathrm{A}$.\\
+	a) Tính hiệu điện thế U.\\
+	b) Tính điện trở của điện trở nhiệt.\\
+	c) Khi tăng nhiệt độ của điện trở nhiệt, số chỉ của ampe kế tăng hay giảm? Vì sao?
+	\loigiai{
+		a) Khi ngắt công tắc K mạch chỉ có điện trở $R_{1}$.\\
+		Hiệu điện thế U là $U=IR_{1}=0{,}48\cdot 5{,}0=2{,}4\ \mathrm{V}$\\
+		b) Khi đóng công tắc K lúc này mạch điện trở thành $R_{1}\parallel (R_{NTC}\,\text{nt}\,R_{2})$.\\
+		Ta có: $I=I_{1}+I_{2}=0{,}72\ \mathrm{A}$\\
+		$\Rightarrow I_{2}=0{,}72-0{,}48=0{,}24\ \mathrm{A}$\\
+		$\Rightarrow R_{R_{2}+NTC}=\dfrac{2{,}4}{0{,}24}=10\ \Omega $\\
+		$\Rightarrow R_{NTC}=10-6{,}4=3{,}6\ \Omega $\\
+		c) Khi tăng nhiệt độ của điện trở nhiệt NTC (điện trở nhiệt ngược) thì điện trở giảm.\\
+		$\Rightarrow$ số chỉ của ampe kế tăng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT053-TL
+	% Mức: VD
+	Bạc có khối lượng riêng $10{,}5$ tấn/m³ và điện trở suất $1{,}62\cdot 10^{-8}$ Ωm; nhôm có khối lượng riêng $2{,}7$ tấn/m³ và điện trở suất $2{,}75\cdot 10^{-8}$ Ωm. Xét hai dây dẫn có cùng tiết diện và cùng điện trở, một dây bằng bạc và một dây bằng nhôm. Nếu dây nhôm có khối lượng $200\ \mathrm{kg}$ thì dây bạc có khối lượng bao nhiêu?
+	\loigiai{
+		Cùng điện trở và cùng tiết diện nên $\rho_{Ag}\ell_{Ag}=\rho_{Al}\ell_{Al}\Rightarrow \dfrac{\ell_{Ag}}{\ell_{Al}}=\dfrac{2{,}75}{1{,}62}$.\\
+		Tỉ số khối lượng: $\dfrac{m_{Ag}}{m_{Al}}=\dfrac{D_{Ag}\ell_{Ag}}{D_{Al}\ell_{Al}}=\dfrac{10{,}5}{2{,}7}\cdot \dfrac{2{,}75}{1{,}62}\approx 6{,}6$.\\
+		$m_{Ag}\approx 6{,}6\cdot 200\approx 1\,320\ \mathrm{kg}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT054-TL
+	% Mức: VD
+	Cho mạch điện như hình. Hiệu điện thế giữa hai đầu đoạn mạch AB là $U_{AB}=6\ \mathrm{V}$. Khi K mở, ampe kế $A_{1}$ chỉ $1{,}2\ \mathrm{A}$. Khi K đóng, ampe kế $A_{1}$, $A_{2}$ lần lượt chỉ $1{,}4\ \mathrm{A}$ và $0{,}5\ \mathrm{A}$. Bỏ qua điện trở của các ampe kế. Tính $R_{1}$, $R_{2}$, $R_{3}$.
+	\begin{center}\includegraphics[width=0.41\textwidth]{images/l11b-c4-image244.png}\end{center}
+	\loigiai{
+		Khi K mở: $R_{1}+R_{2}=\dfrac{6}{1{,}2}=5\ \mathrm{\Omega }$.\\
+		Khi K đóng, cường độ dòng điện qua $R_{2}$: $1{,}4-0{,}5=0{,}9\ \mathrm{A}$ nên $1{,}4R_{1}+0{,}9R_{2}=6$.\\
+		Giải hệ: $R_{1}=3\ \mathrm{\Omega }$; $R_{2}=2\ \mathrm{\Omega }$.\\
+		$U_{3}=U_{2}=0{,}9\cdot 2=1{,}8\ \mathrm{V}$ $\Rightarrow R_{3}=\dfrac{1{,}8}{0{,}5}=3{,}6\ \mathrm{\Omega }$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: L11C4B23-LT055-TL
+	% Mức: TH
+	Cho đoạn mạch như hình. Tính điện trở của đoạn mạch AB, biết các điện trở có giá trị bằng nhau và bằng R, dây nối có điện trở không đáng kể.
+	\begin{center}\includegraphics[width=0.41\textwidth]{images/l11b-c4-image246.png}\end{center}
+	\loigiai{
+		Điểm C nối với B bằng dây dẫn nên $V_{C}=V_{B}$. Cấu trúc mạch: $R_{1}\parallel [R_{4}$ nt $(R_{2}\parallel R_{3})]$.\\
+		$R_{23}=\dfrac{R}{2}$; $R_{423}=R+\dfrac{R}{2}=\dfrac{3R}{2}$.\\
+		$R_{AB}=\dfrac{R\cdot \dfrac{3R}{2}}{R+\dfrac{3R}{2}}=\dfrac{3R}{5}$.
+	}
+\end{bt}
