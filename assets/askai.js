@@ -174,6 +174,132 @@
   }
   if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => {};
 
+  /* ---------- Dịch câu / cả đề sang tiếng Anh ----------
+     Công thức, hình, bảng vẽ được thay bằng ⟦n⟧ trước khi gửi AI rồi ghép lại nguyên văn, nên AI không sửa được số liệu.
+     Bản dịch thiếu công thức hoặc lệch con số thì dịch lại một lần; vẫn lệch thì giữ câu tiếng Việt. Không bao giờ gửi đáp án. */
+  const VN = /[À-ỹĐđ]/;
+  const EN_SEC = { TN: "PART I. Multiple-choice questions", DS: "PART II. True / False questions", TLN: "PART III. Short-answer questions", TL: "Written questions" };
+  function enMask(src) {
+    const box = [], words = [], put = x => { x = x.replace(/\\(text|mbox|textrm)\{([^{}]*)\}/g, (m, c, t) => VN.test(t) ? `\\${c}{\u0001${words.push(t.trim()) - 1}\u0002}` : m); return `⟦${box.push(x)}⟧`; };
+    const t = String(src || "").replace(/\\True\s*/g, "").replace(/(^|[^\\])%[^\n]*/g, "$1")
+      .replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, put)
+      .replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$\$[\s\S]*?\$\$|\$(?:\\.|[^$\\])*\$/g, put)
+      .replace(/\\includegraphics(?:\[[^\]]*\])?\{[^}]*\}/g, put)
+      .replace(/\\begin\{(?:tabular|array|longtable|tabularx)\}(?:\[[^\]]*\])?(?:\{(?:[^{}]|\{[^{}]*\})*\}){1,2}/g, put)
+      .replace(/\\(?:begin|end)\{[^}]*\}(?:\[[^\]]*\])?|\\\\|\\hline/g, put).replace(/[ \t]+/g, " ").trim();
+    return { t, box, words };
+  }
+  const enMath = x => x.startsWith("\\includegraphics") ? x : x.replace(/(\d)\{,\}(?=\d)/g, "$1.");
+  const enNums = t => (t.replace(/⟦\d+⟧/g, " ").replace(/(\d)\{,\}(?=\d)/g, "$1,").match(/\d+(?:[.,]\d+)*/g) || []).map(x => x.replace(/,/g, "."));
+  // một câu → các mảnh cần dịch: đề, từng phương án, rồi các chữ tiếng Việt nằm trong công thức
+  function enItem(q) {
+    const m = [q.stem, ...(q.options || []).map(x => x.text)].map(enMask), src = m.map(x => x.t), w = [];
+    for (const x of m) { x.w0 = w.length; w.push(...x.words); }
+    const all = [...src, ...w]; let h = 7; for (const c of all.join("|") + m.map(x => x.box.join("")).join("")) h = (h * 31 + c.charCodeAt(0)) | 0;
+    return { q, m, all, n: src.length, h: h.toString(36), len: all.join("").length };
+  }
+  function enBad(it, out) { // null: đạt
+    for (let k = 0; k < it.all.length; k++) {
+      const a = it.all[k], b = out[k] || ""; if (!/\p{L}/u.test(a.replace(/⟦\d+⟧/g, ""))) { out[k] = a; continue; }
+      if (!b) return "thiếu ý";
+      const tk = s => (s.match(/⟦\d+⟧/g) || []).sort().join(); if (tk(a) !== tk(b)) return "lệch công thức"; if (a.split("&").length !== b.split("&").length) return "lệch bảng";
+      const nb = enNums(b); for (const x of enNums(a)) { const i = nb.indexOf(x); if (i < 0) return "lệch số " + x; nb.splice(i, 1); }
+      let d = 0; for (const c of b.replace(/\\[{}]/g, "")) { if (c === "{") d++; else if (c === "}" && --d < 0) return "lệch ngoặc"; } if (d) return "lệch ngoặc";
+    }
+    return null;
+  }
+  // ghép công thức, hình trở lại
+  const enOut = (it, tr) => it.m.map((x, k) => tr[k].replace(/⟦(\d+)⟧/g, (_, i) => enMath(x.box[i - 1]).replace(/\u0001(\d+)\u0002/g, (_, j) => tr[it.n + x.w0 + +j] || x.words[j])));
+  const enSys = its => `You are a careful translator of Vietnamese high-school exam questions (mathematics, physics) into clear, natural English for Vietnamese students who are learning English.
+RULES
+- Translate only. Never solve, never hint at, mark or comment on any answer.
+- Every ⟦n⟧ is a locked formula, figure or layout mark: copy each one exactly once, unchanged, at the right place. Keep LaTeX commands such as \\textbf{...} and their braces, and every & in tables.
+- Keep every number and unit. Decimal commas in plain text become decimal points (2,5 → 2.5). Never change a value, never convert units, never spell digits as words.
+- Use standard textbook terms (e.g. cảm ứng từ = magnetic flux density, lực từ = magnetic force, đồng biến = increasing, tiệm cận = asymptote).
+- Lines after the marker V are vocabulary for that question: 2 to 4 useful terms, each "English term /IPA/ = nghĩa tiếng Việt", separated by " ; ". Do not use ⟦n⟧ there.
+OUTPUT: repeat every marker line @@i.k@@ followed by its translation, in the same order; after the last part of question i add @@i.V@@ with its vocabulary. Nothing else.
+
+` + its.map(([i, it]) => it.all.map((t, k) => /\p{L}/u.test(t.replace(/⟦\d+⟧/g, "")) ? `@@${i}.${k}@@\n${t}` : "").filter(Boolean).join("\n") + `\n@@${i}.V@@`).join("\n");
+  function enParse(out) {
+    const r = {}, p = String(out || "").replace(/```\w*/g, "").split(/@@\s*(\d+)\s*\.\s*(\d+|V)\s*@@/);
+    for (let k = 1; k + 2 < p.length + 1; k += 3) (r[p[k]] = r[p[k]] || {})[p[k + 1]] = (p[k + 2] || "").trim();
+    return r;
+  }
+  const EKEY = f => "lhm-en-" + ((f && (f.id || f.path)) || "x");
+  const enLoad = f => { try { return JSON.parse(localStorage.getItem(EKEY(f)) || "{}"); } catch { return {}; } };
+  function enSave(f, d) { // nhớ bản dịch trên máy, giữ tối đa 8 đề gần nhất
+    try { const old = Object.keys(localStorage).filter(k => k.startsWith("lhm-en-") && k !== EKEY(f)); const age = k => { try { return JSON.parse(localStorage.getItem(k)).at || 0; } catch { return 0; } };
+      old.sort((a, b) => age(a) - age(b)); while (old.length > 7) localStorage.removeItem(old.shift());
+      const v = JSON.stringify({ ...d, at: Date.now() }); for (;;) { try { localStorage.setItem(EKEY(f), v); break; } catch (e) { if (!old.length) break; localStorage.removeItem(old.shift()); } } } catch {}
+  }
+  // dịch một nhóm câu; trả về Map chỉ số → { t:[…], v:"…" } hoặc { bad:"lí do" }
+  async function enRun(list) {
+    const res = new Map();
+    const go = async (its, last) => {
+      const got = enParse(await ask(enSys(its), [{ role: "user", text: "Translate all parts now." }])), again = [];
+      for (const [i, it] of its) { const g = got[i] || {}, t = it.all.map((_, k) => g[k] || ""), bad = enBad(it, t);
+        if (!bad) res.set(i, { h: it.h, t, v: (g.V || "").replace(/⟦\d+⟧/g, "").replace(/\s*\n\s*/g, " ; ").slice(0, 400) }); else if (last) res.set(i, { bad }); else again.push([i, it]); }
+      if (again.length) await go(again, true);
+    };
+    await go(list, false); return res;
+  }
+  const enVocab = v => String(v || "").split(/\s*;\s*/).map(x => { const k = x.indexOf("="); return k > 0 ? [x.slice(0, k).replace(/[*•]|^\s*-/g, "").trim(), x.slice(k + 1).trim()] : null; }).filter(x => x && x[0] && x[1]);
+  function speakEn(parts, btn) {
+    if (!window.speechSynthesis) return; const was = btn.classList.contains("on"); stopAll(); document.querySelectorAll(".enSpk.on").forEach(x => x.classList.remove("on")); if (was) return;
+    const t = parts.join(". ").replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}|\\includegraphics(\[[^\]]*\])?\{[^}]*\}|\\(begin|end)\{[^}]*\}(\{[^}]*\})?/g, " ")
+      .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "$1 over $2").replace(/\\sqrt\{([^{}]*)\}/g, "square root of $1").replace(/\\(?:vec|overrightarrow|mathrm|text|textbf|mathbf)\{([^{}]*)\}/g, "$1")
+      .replace(/\^\{?\\circ\}?/g, " degrees ").replace(/\^\{?2\}?/g, " squared ").replace(/\^\{?3\}?/g, " cubed ").replace(/\^\{?(-?\d+)\}?/g, " to the power of $1 ").replace(/\\cdot|\\times/g, " times ").replace(/=/g, " equals ")
+      .replace(/\\(alpha|beta|gamma|varphi|omega|lambda|mu|Omega|Delta|pi|theta|Phi|xi)\b/g, (_, a) => " " + a.replace("var", "") + " ").replace(/\\[a-zA-Z]+/g, " ").replace(/[{}$_^\\&]/g, " ").replace(/\s+/g, " ").trim();
+    const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.9; const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)), v = vs.find(x => /natural|google|aria|guy|jenny/i.test(x.name)) || vs[0]; if (v) u.voice = v;
+    btn.classList.add("on"); u.onend = u.onerror = () => btn.classList.remove("on"); speechSynthesis.speak(u);
+  }
+  // thẻ một câu tiếng Anh, kèm nút nghe, bản tiếng Việt và từ vựng
+  async function enCard(o, q, it, tr, mount) { // mount: gắn thẻ vào trang trước, MathJax chỉ vẽ được khi thẻ đã nằm trong trang
+    const d = document.createElement("div"), ok = tr && tr.t, L = q.type === "TN" ? "ABCDEF" : "abcdef", src = ok ? enOut(it, tr.t) : it.m.map((_, k) => clean(k ? q.options[k - 1].text : q.stem)); d.className = "enQ";
+    const fill = async (el, arr) => { const st = document.createElement("div"); el.append(st); await o.render(st, arr[0]);
+      for (let k = 1; k < arr.length; k++) { const r = document.createElement("div"); r.className = "enO"; r.innerHTML = `<b>${L[k - 1]}${q.type === "TN" ? "." : ")"}</b><div></div>`; el.append(r); await o.render(r.children[1], arr[k]); } };
+    d.innerHTML = `<div class="enH"><b>Question ${esc(q.dno || q.no || "")}</b>${ok && window.speechSynthesis ? '<button type="button" class="enSpk" title="Nghe đọc tiếng Anh">🔊 Listen</button>' : ""}</div>${ok ? "" : `<div class="enN">${tr ? "⚠️ Câu này AI dịch chưa khớp công thức hoặc số liệu nên giữ bản tiếng Việt." : ""}</div>`}<div class="enB"></div>`;
+    mount(d); await fill(d.querySelector(".enB"), src);
+    if (ok) {
+      const voc = enVocab(tr.v); if (voc.length) { const v = document.createElement("div"); v.className = "enV"; v.innerHTML = "📚 " + voc.map(([a, b]) => `<span><b>${esc(a)}</b> ${esc(b)}</span>`).join(""); d.append(v); }
+      const vi = document.createElement("details"); vi.className = "enVi"; vi.innerHTML = "<summary>Xem tiếng Việt</summary><div></div>"; d.append(vi);
+      vi.ontoggle = () => { if (vi.open && !vi.dataset.ok) { vi.dataset.ok = 1; fill(vi.lastChild, it.m.map((_, k) => clean(k ? q.options[k - 1].text : q.stem))); } };
+      d.querySelector(".enSpk")?.addEventListener("click", e => speakEn(src.map((x, k) => (k ? L[k - 1] + ". " : "") + x), e.currentTarget));
+    }
+    return d;
+  }
+  // cả đề: dịch từng nhóm câu, câu nào xong hiện ngay; dừng giữa chừng thì lần sau dịch tiếp
+  async function enAll(o) {
+    css(); const items = o.all.map(enItem), db = enLoad(o.f), w = document.createElement("div"); w.className = "askWrap enWrap"; let stop = false, run = false;
+    w.innerHTML = `<div class="enBox"><div class="askTop"><h3>🌐 English version<small>${esc(sourceOf(o).main)}</small></h3><button class="btn sm" data-e="vi">Song ngữ</button><button class="btn sm ghost" data-e="x" aria-label="Đóng">✕</button></div>
+      <div class="enBar"><i></i></div><div class="enSt"><span></span><button class="btn sm" data-e="go" hidden></button></div><div class="enL"></div></div>`;
+    document.body.append(w); const $ = s => w.querySelector(s), L = $(".enL"), slot = []; let sec = "";
+    for (const [i, q] of o.all.entries()) { if (q.type !== sec) { sec = q.type; const h = document.createElement("h4"); h.textContent = EN_SEC[sec] || sec; L.append(h); }
+      const s = document.createElement("div"); s.className = "enS"; s.innerHTML = `<div class="enQ wait">Question ${esc(q.dno || q.no || "")}…</div>`; L.append(s); slot.push(s); }
+    const have = i => db[i] && db[i].h === items[i].h && db[i].t, bad = new Set(), left = () => items.map((_, i) => i).filter(i => !have(i) && !bad.has(i));
+    const show = async (i, tr) => { const c = await enCard(o, o.all[i], items[i], tr, d => slot[i].replaceChildren(d)); if (w.classList.contains("both")) { const v = c.querySelector(".enVi"); if (v) v.open = true; } };
+    const st = (t, btn) => { const n = items.length - left().length; $(".enBar i").style.width = 100 * n / items.length + "%"; $(".enSt span").textContent = t || `Đã dịch ${n}/${items.length} câu`; const b = $('[data-e="go"]'); b.hidden = !btn; b.textContent = btn || ""; };
+    const close = () => { stop = true; stopAll(); w.remove(); };
+    const go = async () => {
+      if (run) return; run = true; stop = false;
+      try {
+        while (!stop && left().length) {
+          const pack = []; let len = 0; for (const i of left()) { if (pack.length && (len + items[i].len > 6000 || pack.length >= 8)) break; pack.push([i, items[i]]); len += items[i].len; }
+          st(`Đang dịch… ${items.length - left().length}/${items.length} câu`, "Dừng");
+          const r = await enRun(pack); if (!w.isConnected && !r.size) return;
+          for (const [i, tr] of r) { if (tr.t) db[i] = tr; else bad.add(i); }
+          enSave(o.f, db); if (!w.isConnected) return; for (const [i, tr] of r) await show(i, tr);
+        }
+        const n = left().length; st(n ? "" : `✅ Đã dịch ${items.length - bad.size}/${items.length} câu. Bản dịch do AI, em đối chiếu tiếng Việt khi cần.`, n ? "▶ Dịch tiếp" : "");
+      } catch (e) { st(`⚠️ ${String(e.message || e).replace(/[.\s]*$/, ".")} Đã dịch ${items.length - left().length}/${items.length} câu, phần đã dịch được lưu trên máy.`, "▶ Dịch tiếp"); }
+      run = false;
+    };
+    w.addEventListener("click", e => { if (e.target === w) return close(); const k = e.target.closest("[data-e]")?.dataset.e; if (k === "x") close();
+      if (k === "go") { if (run) { stop = true; st("Đang dừng sau nhóm câu này…"); } else go(); }
+      if (k === "vi") { const on = w.classList.toggle("both"); e.target.closest("button").textContent = on ? "Chỉ tiếng Anh" : "Song ngữ"; w.querySelectorAll(".enVi").forEach(x => { x.open = on; }); } });
+    st(); go(); for (const i of items.keys()) if (have(i)) await show(i, db[i]);
+  }
+
   function css() {
     if (document.getElementById("askCss")) return;
     const st = document.createElement("style"); st.id = "askCss";
@@ -238,7 +364,20 @@
 .askKey{max-width:100%!important;font-size:14px}.askKey ol{margin:6px 0 6px 18px;padding:0}.askKey a{color:#1d4ed8}
 .askKeyRow{display:flex;gap:6px;margin:6px 0}.askKeyRow input{flex:1;min-width:0;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px}.askKeyMsg{margin-top:4px;font-weight:600}
 .qh .askAI{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
-@media (max-width:640px){.askWrap{align-items:flex-end}.askBox{height:88vh;border-radius:16px 16px 0 0}}`;
+.askChips .enC{background:#ecfdf5;border-color:#6ee7b7;color:#065f46;font-weight:600}
+.enWrap{justify-content:center;z-index:9100}.enBox{width:min(860px,100%);height:100%;background:var(--card,#fff);color:var(--ink,#0f172a);display:flex;flex-direction:column}
+.enBox .askTop h3 small{display:block;font-size:12px;font-weight:400;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.enBox .askTop h3{min-width:0}.enBox .askTop .btn{flex:none;white-space:nowrap}
+.enBar{height:4px;background:#e5e7eb;flex:none}.enBar i{display:block;height:100%;width:0;background:#10b981;transition:width .4s}
+.enSt{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 14px;font-size:13px;color:#475569;min-height:42px;flex:none}
+.enL{flex:1;overflow:auto;padding:4px 14px 40px}.enL h4{margin:14px 0 6px;color:#1e4e8c}
+.enQ{border:1px solid var(--line,#e5e7eb);border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.55;overflow-wrap:anywhere}.enQ.wait{color:#94a3b8;border-style:dashed}
+.enQ img,.enQ svg{max-width:100%;height:auto}.enH{display:flex;align-items:center;justify-content:space-between;color:#1e4e8c;margin-bottom:4px}
+.enSpk{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:3px 11px;font-size:12.5px;cursor:pointer}.enSpk.on{background:#10b981;border-color:#10b981;color:#fff}
+.enO{display:flex;gap:7px;margin-top:4px}.enO>b{flex:none}.enO>div{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;padding:1px 0 3px}.enO p,.enB p{margin:0 0 4px}.enN{font-size:12.5px;color:#92400e}
+.enV{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px;font-size:12.5px}.enV span{background:#ecfdf5;color:#065f46;border-radius:8px;padding:2px 8px}
+.enVi{margin-top:7px;font-size:14px;color:#475569}.enVi summary{cursor:pointer;font-size:12.5px;color:#1d4ed8}.enVi>div{border-left:3px solid #cbd5e1;padding-left:9px;margin-top:4px}
+.askLog .enQ{align-self:stretch;background:#fff;color:#0f172a;margin:2px 0;font-size:14px}
+@media (max-width:640px){.enWrap .enBox{height:100%}.askWrap{align-items:flex-end}.askBox{height:88vh;border-radius:16px 16px 0 0}}`;
     document.head.append(st);
   }
 
@@ -249,7 +388,7 @@
     wrap.innerHTML = `<div class="askBox"><div class="askTop"><h3>${TEACH}Trợ lý Thầy Minh · Câu ${esc(o.q.dno || o.q.no || "")}</h3>
       <a class="btn sm" data-k="gem" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Chép câu hỏi kèm đề, mở Gemini (có trò chuyện bằng giọng nói trên app)">✨ Gemini</a>
       <button class="btn sm ghost" data-k="x">✕</button></div>
-      <div class="askChips">${o.full && o.reveal ? '<button class="fullB" data-full="1">📖 Giải lại cả bài</button>' : ""}${(o.reveal ? QUICK : HINT).map(([k, l]) => `<button data-q="${k}"${k === "sim" ? ' class="simB"' : ""}>${k === "sim" ? "🎯 " : ""}${esc(l)}</button>`).join("")}</div>
+      <div class="askChips">${o.full && o.reveal ? '<button class="fullB" data-full="1">📖 Giải lại cả bài</button>' : ""}<button class="enC" data-en="1">🌐 Dịch câu này</button>${o.all && o.all.length > 1 ? '<button class="enC" data-en="all">🌐 Dịch cả đề</button>' : ""}${(o.reveal ? QUICK : HINT).map(([k, l]) => `<button data-q="${k}"${k === "sim" ? ' class="simB"' : ""}>${k === "sim" ? "🎯 " : ""}${esc(l)}</button>`).join("")}</div>
       <div class="askLog"></div>
       <div class="askIn"><button class="mic" data-k="mic" title="Nói câu hỏi">🎤</button><textarea rows="1" placeholder="Em hỏi gì về câu này? (Enter để gửi)"></textarea><button class="btn primary" data-k="send">Gửi</button></div>
       <div class="askFoot"><label><input type="checkbox" data-k="tts"> 🔊 Tự đọc câu trả lời</label><span class="askMode"></span><button class="askKeyB" data-k="key" title="Dùng key Gemini riêng của em (miễn phí)">🔑 Key của em</button></div></div>`;
@@ -352,6 +491,7 @@
       if (e.target === wrap) { close(); return; }
       const k = e.target.closest("[data-k]")?.dataset.k, qk = e.target.closest("[data-q]")?.dataset.q;
       if (e.target.closest("[data-full]")) { solveAll(); return; }
+      const en = e.target.closest("[data-en]")?.dataset.en; if (en) { toEn(en === "all"); return; }
       if (e.target.closest("[data-src]")) { e.target.closest("[data-src]").remove(); source(); return; }
       const nb = e.target.closest("[data-n]"); if (nb) { send(nb.dataset.n); return; }
       if (qk === "sim" && direct) { similar(); return; }
@@ -375,6 +515,20 @@
       rec.start();
     }
     function close() { try { rec && rec.abort(); } catch {} stopAll(); wrap.remove(); }
+    // dịch câu này ngay trong khung chat, hoặc mở bản tiếng Anh của cả đề
+    async function toEn(all) {
+      if (busy) return;
+      if (!direct) { add("sys", "Muốn dịch sang tiếng Anh thì cần trợ lý trực tiếp. Em thử lại sau, hoặc dùng key Gemini miễn phí của em."); keyPanel(); return; }
+      if (all) { enAll(o); return; }
+      busy = true; await add("me", "🌐 Dịch câu này sang tiếng Anh");
+      const wait = document.createElement("div"); wait.className = "askTyping"; wait.innerHTML = TEACH + "<i></i><i></i><i></i>"; log.append(wait); log.scrollTop = log.scrollHeight;
+      try {
+        const at = o.all ? o.all.findIndex(x => x.type === o.q.type && String(x.stem).endsWith(o.q.stem)) : -1, i = Math.max(0, at), q = at < 0 ? o.q : o.all[at], it = enItem(q), db = enLoad(o.f);
+        let tr = at >= 0 && db[i] && db[i].h === it.h && db[i].t ? db[i] : null; if (!tr) { tr = (await enRun([[i, it]])).get(i); if (at >= 0 && tr && tr.t) { db[i] = tr; enSave(o.f, db); } }
+        const c = await enCard(o, { ...q, dno: o.q.dno || o.q.no }, it, tr || { bad: 1 }, d => { wait.remove(); log.append(d); }); log.scrollTop = c.offsetTop - 8;
+      } catch (e) { wait.remove(); add("sys", "⚠️ " + (e.message || e)); offerKey(e); }
+      busy = false;
+    }
     // VIP, ADMIN: hiện lại nguyên đề (kèm hình, phương án) rồi giải lại toàn bài trong khung chat
     const L0 = o.q.type === "TN" ? "ABCDEF" : "abcdef", opt0 = o.q.options || [];
     async function deCard() {
@@ -484,5 +638,5 @@ Công thức trong $...$, không dùng bảng, không dùng tiêu đề #. Dòng
     if (direct && o.auto) send(o.mine ? "Đọc bài làm của em và phân tích giúp em: đáp án đúng là gì, vì sao, em đúng/sai ở đâu." : "Phân tích giúp em đáp án đúng của câu này và vì sao.");
     setTimeout(() => ta.focus(), 50);
   }
-  window.LHMAsk = { open, ask };
+  window.LHMAsk = { open, ask, en: { enItem, enBad, enOut, enParse, enSys } };
 })();

@@ -1593,6 +1593,9 @@
       window.LHMVideo.open({ q, no: q.dno || q.no, src: doc.text.slice(q.span[0], q.span[1]), info: { subject: f.subject, grade: f.grade, lesson: f.lesson || f.chapter, level: q.level, path: f.path }, renderInto, loadH2I, showResult: showRecResult, gem, toast });
     } catch (e) { if (gem) gem.close(); toast(e.message); }
   }
+  // mọi câu của tệp để trợ lý dịch cả đề; câu đầu của đề chùm mang theo phần thông tin chung
+  const askAll = f => { const doc = S.docs.get(f.id), seen = new Set(); if (!doc) return null;
+    return doc.qs.map(q => { if (!q.cl || seen.has(q.cl)) return q; seen.add(q.cl); const c = doc.nodes.find(n => n.t === "text" && n.cl === q.cl); return c ? { ...q, stem: c.src.trim() + "\n\n" + q.stem } : q; }); };
   // Hỏi AI trên từng câu (sau khi nộp bài, hoặc ADMIN khi xem đề)
   function addAskBtn(card, q, f) {
     const h = card.querySelector(".qh"); if (!h || h.querySelector(".askAI")) return;
@@ -1602,7 +1605,7 @@
       try {
         let hasKey = false; try { hasKey = !!localStorage.getItem("lhm-admin-gemini-key"); } catch {}
         if (isAdmin() || hasKey) await loadAdminJs().catch(() => {}); // máy của Thầy có khóa Gemini: dùng luôn, kể cả khi đang xem như học sinh
-        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=15"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
+        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=16"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
         const rev = card.closest(".revWrap");
         const full = vipFor(f), done = card.classList.contains("checked"); // VIP, ADMIN: được giải lại cả bài sau khi đã chọn đáp án
         let mine = (rev?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim(), pick = null;
@@ -1612,7 +1615,7 @@
         // đã nộp bài / đã kiểm tra mà xem được lời giải → phân tích đáp án; chưa → chỉ nhắc khái niệm, không lộ đáp án
         const reveal = isAdmin() || (full && !rev && done) || (!!rev && !!sol && !sol.hidden && !sol.querySelector(".lock")) || (card.classList.contains("checked") && !!sol && !sol.hidden && !sol.querySelector(".lock"));
         const render = async (el, src) => { const c = { tikz: [] }; el.innerHTML = rich(src, f, c); await drawFigures(el, c); await typeset(el); };
-        window.LHMAsk.open({ q, f, mine, pick, full, reveal, submitted: !!rev, auto: reveal && (!!rev || card.classList.contains("checked")), render });
+        window.LHMAsk.open({ q, f, all: askAll(f), mine, pick, full, reveal, submitted: !!rev, auto: reveal && (!!rev || card.classList.contains("checked")), render });
       } catch (e) { toast(e.message); }
     };
     const anchor = h.querySelector(".draftBtn"); anchor ? anchor.before(b) : h.append(b);
@@ -2662,7 +2665,7 @@ ${items}`;
      KHÔNG BAO GIỜ XÓA CÂU: mỗi câu chỉ được thay bằng đúng MỘT câu mới hợp lệ (cùng loại, cùng số phương án, cùng đáp án, giữ hình);
      không hợp lệ thì giữ nguyên câu cũ; trước khi lưu kiểm tra lại tổng số câu của tệp không đổi. */
   const isLeaderUser = () => !adminSession() && !!leaderGroup();
-  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=15"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
+  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=16"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
   const rwNorm = s => String(s || "").replace(/\\True\s*/g, "").replace(/\s+/g, " ").trim();
   const rwFigs = s => (s.match(/\\includegraphics|\\begin\{tikzpicture\}/g) || []).length;
   const rwOne = src => { const qs = LX.parseDoc(fixTikz(src)).filter(n => n.t === "q").map(n => n.q); return qs.length === 1 ? qs[0] : null; };
