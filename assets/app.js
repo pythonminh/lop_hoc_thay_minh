@@ -113,6 +113,8 @@
   function tagDang(nodes) { // q.dg: dạng mà câu thuộc về
     let cur = ""; for (const n of nodes) { if (n.t === "text") for (const t of dangsIn(n.src)) cur = t.trim() || cur; if (n.t === "q") { cur = (n.q.dang || "").trim() || cur; n.q.dg = cur; } }
   }
+  // đề ôn: không ghi dạng (dạng và phương pháp chỉ có ở bài tập theo bài, theo dạng)
+  function hideDang(nodes) { for (const n of nodes) { if (n.t === "q") n.q.dang = ""; else if (n.t === "text") n.src = n.src.replace(DB, "").replace(DENV, "").replace(/\\(?:begin|end)\{dang\}/g, ""); } }
   async function loadDoc(f) {
     if (S.docs.has(f.id)) return S.docs.get(f.id);
     let text = null; // bản ADMIN vừa lưu: dùng ngay trong ~10 phút chờ GitHub Pages cập nhật
@@ -123,7 +125,7 @@
       text = await r.text();
     }
     const nodes = markClusters(LX.parseDoc(text));
-    numberDoc(nodes, f.kind === "exam"); tagDang(nodes);
+    numberDoc(nodes, f.kind === "exam"); if (f.kind === "exam") hideDang(nodes); tagDang(nodes);
     const doc = { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q), exam: f.kind === "exam" };
     S.docs.set(f.id, doc); return doc;
   }
@@ -291,6 +293,7 @@
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
   const NEWS = [
+    ["143", "25/12/2026", ["Bài tập theo dạng có thêm phần phương pháp và ví dụ mẫu (Thầy bổ sung dần).", "Đề ôn không còn ghi tên dạng.", "Số phiên bản nằm cạnh tên lớp, đầu trang chỉ còn một hàng."]],
     ["142", "25/12/2026", ["Nút loa: bấm ở đâu đọc đúng phần đó, bấm lại để dừng; mỗi lúc chỉ một giọng đọc.", "Thêm loa cho bài tương tự, lời giải và nhận xét.", "Bài tương tự: trang tự tính lại đáp số và soát phép tính trong lời giải của AI."]],
     ["141", "25/12/2026", ["Bài tương tự của trợ lý AI: đánh số bài, chọn mức độ dễ hơn hoặc khó hơn, không ra bài trùng, kết thúc có nhận xét.", "Ghi phiên bản ở đầu trang."]],
     ["139", "25/12/2026", ["Thêm 20 đề thi thử Vật lí 2025 (đề 21–40).", "Trợ lý AI dịch câu hoặc cả đề sang tiếng Anh.", "Vẽ lại hình Bài 15 Lực từ (Vật lí 12)."]],
@@ -301,7 +304,7 @@
     d.innerHTML = `<form method="dialog"><h3>🆕 Có gì mới?</h3><p class="muted sm">Máy này đang dùng phiên bản <b>${esc(VER)}</b>. Nếu thấp hơn bản Thầy báo, em tải lại trang.</p>${NEWS.map(([v, t, a]) => `<h4>Phiên bản ${v} <small class="muted">· ${t}</small></h4><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}<p><button class="btn primary">Đóng</button></p></form>`;
     document.body.append(d); d.addEventListener("close", () => d.remove()); d.onclick = e => { if (e.target === d) d.close(); }; d.showModal();
   }
-  { const b = document.getElementById("verBar"); if (b && VER) { const n = NEWS.find(x => x[0] === VER); b.innerHTML = `Phiên bản ${VER}${n ? " · cập nhật " + n[1] : ""} · <u>Có gì mới?</u>`; b.hidden = false; b.onclick = showVer; } window.LHM_VER = VER; }
+  { const b = document.getElementById("verBar"); if (b && VER) { const n = NEWS.find(x => x[0] === VER); b.innerHTML = `Bản ${VER}<u> · mới?</u>`; b.title = `Phiên bản ${VER}${n ? ", cập nhật " + n[1] : ""}. Bấm để xem có gì mới.`; b.hidden = false; b.onclick = showVer; } window.LHM_VER = VER; }
   let loginMode = "hs";
   function setLoginMode(m) {
     loginMode = m; $("#tabHs").classList.toggle("on", m === "hs"); $("#tabAd").classList.toggle("on", m === "ad"); $("#tabLd").classList.toggle("on", m === "ld"); const pw = $("#admPw"); pw.placeholder = m === "ld" ? "Khóa trưởng nhóm (LK-…)" : "Mật khẩu ADMIN"; pw.setAttribute("aria-label", pw.placeholder);
@@ -1431,6 +1434,13 @@
     for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
     drawFigures(view(), ctx);
     bindPractice(view(), doc, f);
+    if (isAdmin() && (f.kind === "de" || f.kind === "dang")) for (const t of ppTargets(f, doc)) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn sm ppBtn" + (t.pp && t.vd ? "" : " miss");
+      b.textContent = t.pp && t.vd ? "✏️ Sửa phương pháp" : `✨ AI soạn ${[!t.pp && "phương pháp", !t.vd && "ví dụ"].filter(Boolean).join(" + ")}`;
+      b.title = "Chỉ ADMIN thấy nút này"; b.onclick = () => ppDialog(f, doc, t);
+      const h = multi && [...view().querySelectorAll(".doc .dangH[id]")].find(x => x.querySelector(".dt").textContent === t.name);
+      if (h) h.append(b); else if (!multi) { const w = document.createElement("div"); w.className = "ppBar"; w.append(b); view().querySelector(".doc").before(w); }
+    }
     let fType = "", fDang = "", fLv = null; S.dangOn = "";
     const applyFilter = () => {
       for (const q of view().querySelectorAll(".doc .q")) q.hidden = (fType === "mark" ? !q.classList.contains("marked") : fType && q.dataset.type !== fType) || (fDang && q.dataset.d !== fDang) || (fLv !== null && q.dataset.lv !== fLv);
@@ -2879,6 +2889,113 @@ ${items}`;
         catch (e) { st.textContent = "⚠️ " + e.message; b.disabled = false; }
       };
     }
+  }
+  /* ---------- ADMIN: AI soạn phương pháp và ví dụ mẫu cho từng dạng ---------- */
+  const PPB = /\\begin\{(phuongphap|vidumau)\}[\s\S]*?\\end\{\1\}(?:\s*\\begin\{(phuongphap|vidumau)\}[\s\S]*?\\end\{\2\})*/;
+  // các dạng trong tệp: tên, câu thuộc dạng, đã có phương pháp / ví dụ chưa
+  function ppTargets(f, doc) {
+    const G = new Map(); let cur = "", pend = "";
+    const names = new Set(); for (const n of doc.nodes) { if (n.t === "text") dangsIn(n.src).forEach(x => x.trim() && names.add(x.trim())); if (n.t === "q" && n.q.dang) names.add(n.q.dang.trim()); }
+    const multi = names.size >= 2, get = k => G.get(k) || G.set(k, { name: k, qs: [], text: "" }).get(k);
+    for (const n of doc.nodes) {
+      if (n.t === "text") { const ms = dangsIn(n.src).map(x => x.trim()).filter(Boolean); if (ms.length) cur = ms[ms.length - 1]; if (!multi || cur) get(multi ? cur : "").text += "\n" + LX.stripComments(n.src); }
+      else if (n.t === "q" && n.q.span) { cur = (n.q.dang || "").trim() || cur; if (!multi || cur) get(multi ? cur : "").qs.push(n.q); }
+    }
+    return [...G.values()].filter(g => g.qs.length).map(g => Object.assign(g, { multi, title: g.name || [...names][0] || (f.title || "").replace(/^Dạng:\s*/, "") || f.lesson,
+      pp: /\\begin\{phuongphap\}|Phương pháp( giải)?\s*[:.}]/i.test(g.text), vd: /\\begin\{(vidumau|vd)\}|Ví dụ( mẫu)?\s*\d/i.test(g.text) }));
+  }
+  // lỗi cấu trúc làm hỏng trang → không cho lưu
+  function ppBad(t, need) {
+    const c = LX.stripComments(t).replace(/\\[{}$\\]/g, "  "); let d = 0; for (const ch of c) { if (ch === "{") d++; else if (ch === "}" && --d < 0) break; }
+    if (d) return "ngoặc { } chưa khớp"; if ((c.match(/\$/g) || []).length % 2) return "thiếu dấu $";
+    const st = []; for (const m of c.matchAll(/\\(begin|end)\{([^}]*)\}/g)) { if (m[1] === "begin") st.push(m[2]); else if (st.pop() !== m[2]) return `\\end{${m[2]}} không khớp`; } if (st.length) return `chưa đóng \\begin{${st[0]}}`;
+    if (/\\begin\{(ex|bt)\}|\\dangbt|\\(sub)*section/.test(c)) return "không được chứa câu hỏi \\begin{ex}, \\begin{bt} hoặc tên dạng";
+    if (LX.parseDoc(t).some(n => n.t === "q")) return "có câu hỏi lẫn trong phương pháp";
+    if (c.replace(PPB, "").trim()) return "có chữ nằm ngoài khung phuongphap / vidumau";
+    if (need.pp && !/\\begin\{phuongphap\}/.test(c)) return "thiếu khung phuongphap";
+    return "";
+  }
+  async function ppDialog(f, doc, t) {
+    const q0 = t.qs[0], prev = doc.qs.filter(q => q.span && q.span[1] <= q0.span[0]).pop(), from = prev ? prev.span[1] : 0, zone = doc.text.slice(from, q0.span[0]);
+    const hit = PPB.exec(zone), old = hit ? hit[0] : "", need = { pp: !t.pp || /phuongphap/.test(old), vd: !t.vd || /vidumau/.test(old) };
+    if (!old && !need.pp && !need.vd) return toast("Phương pháp của dạng này viết theo kiểu cũ, Thầy sửa ở trang Giáo viên.");
+    const d = document.createElement("dialog"); d.className = "examDlg lvDlg ppDlg";
+    d.innerHTML = `<form method="dialog"><h3>💡 Phương pháp – ${esc(t.title)}</h3>
+      <p class="muted sm">AI đọc ${t.qs.length} câu và lời giải của dạng này rồi viết phương pháp. Ví dụ lấy nguyên đề và lời giải có sẵn trong dạng (AI chỉ chọn câu). Thầy xem, sửa, rồi bấm Lưu; chưa lưu thì học sinh chưa thấy.</p>
+      <div class="row wrap"><input class="ppAsk" type="text" placeholder="Yêu cầu thêm (tuỳ chọn), ví dụ: ngắn hơn, thêm mẹo nhớ, lấy 3 ví dụ"><button type="button" class="btn sm primary ppRun">✨ AI soạn</button><button type="button" class="btn sm ppUndo" hidden>↶ Bản trước</button></div>
+      <p class="sm ppSt" role="status"></p>
+      <div class="ppTwo"><textarea spellcheck="false" aria-label="Nội dung LaTeX"></textarea><div class="prose ppPrev"></div></div>
+      <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary ppSave">💾 Lưu lên trang</button></div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+    const $p = x => d.querySelector(x), ta = $p("textarea"), st = $p(".ppSt"), undo = []; ta.value = old;
+    d.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".ppAsk")) { e.preventDefault(); $p(".ppRun").click(); } });
+    const math = x => window.LHMAsk?.sim?.badMath?.(x) || "";
+    const show = () => { const c = { tikz: [] }, b = $p(".ppPrev"); b.innerHTML = ta.value.trim() ? rich(ta.value, f, c) : '<p class="muted">Bản xem trước hiện ở đây.</p>'; lazyTypeset(b); drawFigures(b, c); $p(".ppSave").disabled = !ta.value.trim(); };
+    const judge = () => { if (!ta.value.trim()) return st.textContent = ""; const b = ppBad(ta.value, need), m = b ? "" : math(ta.value); st.textContent = b ? "⚠️ Chưa lưu được: " + b + "." : m ? "⚠️ Thầy xem lại phép tính: " + m : "✅ Đã soát cấu trúc và phép tính số. Phương pháp do AI viết, Thầy đọc lại trước khi lưu."; };
+    let tm; ta.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { show(); judge(); }, 400); }; show();
+    // câu dùng làm ví dụ được: có lời giải rõ, không phải câu chỉ hỏi "phát biểu nào sau đây"
+    const noId = x => String(x || "").replace(/\{\\color\{red\}[^{}]*\[[^\]{}]*\]\s*\}\s*(?:\\par\b)?[ \t]*(?:%HienID)?/g, "").replace(/^\s*%.*$/gm, "").trim(), CHON = /(?:Vậy\s+)?[Cc]họn\s+(?:đáp án\s+|phương án\s+)?\$?[A-D]\$?\s*\.?/g;
+    const cand = new Map(t.qs.filter(q => q.type !== "DS" && !q.cl && noId(q.stem).length > 25 && noId(q.solution).replace(CHON, "").trim().length > 60).filter(q => q.type !== "TN" || !/sau đây|dưới đây|phát biểu|khẳng định|(^|\s)nào(?=[\s?.]|$)/i.test(q.stem) && !/phương án|đáp án [A-D]/i.test(noId(q.solution).replace(CHON, ""))).map(q => [String(q.no), q]));
+    const example = nos => `\\begin{vidumau}\n${nos.map((no, i) => { const q = cand.get(no); return `\\textbf{Ví dụ ${i + 1}.} ${noId(q.stem)}\n\n\\textit{Lời giải.}\n\n${noId(q.solution).replace(CHON, "").trim()}`; }).join("\n\n")}\n\\end{vidumau}`;
+    // trích câu của dạng cho AI đọc: rải đều, ưu tiên câu làm ví dụ được rồi đến câu có lời giải
+    const pickQ = max => {
+      const a = t.qs.map(q => { const x = LX.stripComments(noId(doc.text.slice(q.span[0], q.span[1]))).replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, "[hình]").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim(); return { ok: cand.has(String(q.no)), sol: /\\loigiai/.test(x), x: `[CÂU ${q.no}${cand.has(String(q.no)) ? " – dùng làm ví dụ được" : ""}]\n` + (x.length > 1300 ? x.slice(0, 1300) + " …" : x) }; });
+      const out = []; let n = 0; const take = (src, lim) => { const step = Math.max(1, src.length / lim); for (let i = 0, k = 0; i < src.length && k < lim; i += step, k++) { const y = src[Math.floor(i)].x; if (n + y.length > max) continue; out.push(y); n += y.length; } };
+      take(a.filter(y => y.ok), 10); take(a.filter(y => !y.ok && y.sol), 14 - Math.min(10, out.length)); if (!out.length) take(a, 10); return out;
+    };
+    const run = async () => {
+      const b = $p(".ppRun"); b.disabled = true; $p(".ppSave").disabled = true; ta.readOnly = true; const extra = $p(".ppAsk").value.trim().slice(0, 500);
+      try {
+        await loadAdminJs(); await loadAskJs();
+        const pick = need.vd && cand.size > 0, want = `${need.pp ? `\\begin{phuongphap}
+(2–4 câu nêu cách nhận ra dạng và kiến thức, công thức cần dùng, giải thích kí hiệu và đơn vị)
+\\begin{enumerate}
+\\item Từng bước giải, 3–5 bước, cụ thể cho dạng này.
+\\end{enumerate}
+\\textbf{Chú ý.} Lỗi hay gặp hoặc điều kiện áp dụng.
+\\end{phuongphap}` : ""}${pick ? "\nVIDU: số của 2 câu tiêu biểu, câu cơ bản trước, câu khó hơn sau (giáo viên yêu cầu nhiều hơn thì tối đa 4)" : ""}`;
+        const sys = `Bạn là giáo viên ${f.subject} ${f.grade} (chương trình Việt Nam 2018), soạn phần phương pháp cho sách bài tập.
+BÀI: ${lessonName(f.lesson || f.chapter)}
+DẠNG: ${t.title}
+Đọc các câu và lời giải của dạng ở dưới, rút ra phương pháp giải CHUNG đúng với những câu đó, rồi trả lời theo đúng khung sau, không thêm gì ngoài khung:
+
+${want}
+
+QUY TẮC:
+- Chỉ dùng kiến thức trong chương trình lớp này, đúng kí hiệu như trong các câu. Câu nào lạc khỏi tên dạng thì bỏ qua.
+- KHÔNG tự đặt ví dụ, không tự giải bài mới. Mỗi ý phải đúng với các lời giải đã cho; không chắc thì không viết.${pick ? " Dòng VIDU chỉ được ghi số của câu có nhãn “dùng làm ví dụ được” và đúng với tên dạng, ví dụ: VIDU: 3, 12." : ""}
+- Công thức trong $...$ hoặc \\[...\\]; số thập phân viết $2{,}5$; nhân dùng \\cdot; đơn vị $5\\ \\mathrm{kg}$, có dấu tiếng Việt thì dùng \\text{}.
+- Không dùng \\begin{ex}, \\section, \\dangbt, hình, Markdown, dấu \`\`\`.${extra ? "\nYÊU CẦU THÊM CỦA GIÁO VIÊN: " + extra : ""}${/phuongphap/.test(ta.value) ? "\n\nPHƯƠNG PHÁP HIỆN CÓ (sửa cho tốt hơn):\n" + ta.value.replace(/\\begin\{vidumau\}[\s\S]*$/, "").slice(0, 3000) : ""}`;
+        const all = sys + "\n\nCÁC CÂU CỦA DẠNG:\n" + pickQ(13500 - sys.length).join("\n---\n"); let why = "", best = "", bad = "";
+        for (let k = 0; k < 3; k++) {
+          st.textContent = k ? `⏳ Bản trước có lỗi (${bad}), AI đang soạn lại…` : "⏳ AI đang đọc dạng này và soạn, khoảng 10–30 giây…";
+          let o = await window.LHMAsk.ask(all, [{ role: "user", text: "Soạn phần trên, chỉ trả lời theo khung." + why }], false);
+          if (!d.isConnected) return; if (o == null) throw Error("Chưa có đường gọi AI. Thầy thêm khóa Gemini trong ⚙ Cài đặt.");
+          o = o.replace(/```(?:latex|tex)?/gi, "").replace(/\*\*([^*\n]+)\*\*/g, "\\textbf{$1}");
+          const m = /\\begin\{phuongphap\}[\s\S]*?\\end\{phuongphap\}/.exec(o), pp = need.pp ? (m ? window.LHMAsk.sim.viUnit(m[0]) : "") : "", so = ((/VIDU\s*:\s*([^\n]*)/i.exec(o) || [])[1] || "").match(/\d+/g) || [];
+          let nos = [...new Set(so)].filter(x => cand.has(x)).slice(0, extra ? 4 : 2); if (pick && !nos.length) nos = [...cand.keys()].slice(0, 2);
+          const cau = need.pp && !pp ? "không đúng khung" : ppBad(pp || "", need); bad = cau || math(pp); o = [pp, pick && example(nos)].filter(Boolean).join("\n\n");
+          if (!cau) best = o; if (!bad) break; why = ` Bản trước bị loại vì: ${bad}. Soạn lại cho đúng.`;
+        }
+        if (need.vd && !pick) toast("Dạng này chưa có câu nào kèm lời giải đủ rõ để làm ví dụ.");
+        if (!best) throw Error("AI soạn chưa đạt (" + bad + "). Thầy bấm lại nhé.");
+        if (ta.value.trim()) { undo.push(ta.value); $p(".ppUndo").hidden = false; } ta.value = best; judge();
+      } catch (e) { st.textContent = "⚠️ " + (e.message || e); }
+      b.disabled = false; b.textContent = "✨ AI soạn lại"; ta.readOnly = false; show();
+    };
+    $p(".ppRun").onclick = run;
+    $p(".ppUndo").onclick = () => { if (undo.length) ta.value = undo.pop(); $p(".ppUndo").hidden = !undo.length; show(); judge(); };
+    $p(".ppSave").onclick = async () => {
+      const nw = ta.value.trim(), bad = ppBad(nw, need), b = $p(".ppSave"); if (bad) return judge(); if (nw === old.trim()) return d.close();
+      const src = doc.text.slice(q0.span[0], q0.span[1]), tag = t.multi && dangsIn(LX.stripComments(zone)).map(x => x.trim()).pop() !== t.name ? `\\dangbt{${t.name}}\n` : "";
+      const e = old ? { old, new: nw, at: from + hit.index } : { old: src, new: tag + nw + "\n\n" + src, at: q0.span[0] };
+      const next = doc.text.slice(0, e.at) + e.new + doc.text.slice(e.at + e.old.length);
+      if (LX.parseDoc(next).filter(n => n.t === "q").length !== LX.parseDoc(doc.text).filter(n => n.t === "q").length) { st.textContent = "⚠️ Số câu của tệp sẽ thay đổi nên đã hủy lưu."; return; }
+      b.disabled = true; st.textContent = "💾 Đang lưu…";
+      try { await loadAdminJs(); await window.LHMAdmin.saveMany(f.path, [e], `Phương pháp dạng ${t.title.slice(0, 60)} – ${f.path}`); toast("Đã lưu. Học sinh thấy sau 1–2 phút."); S.docs.delete(f.id); setTimeout(() => { d.close(); location.reload(); }, 900); }
+      catch (x) { st.textContent = "⚠️ " + x.message; b.disabled = false; }
+    };
+    if (!old) run();
   }
   /* ---------- ADMIN: tìm và xóa câu gần giống nhau trong một đề ---------- */
   function dedupeDialog(f, doc) {
