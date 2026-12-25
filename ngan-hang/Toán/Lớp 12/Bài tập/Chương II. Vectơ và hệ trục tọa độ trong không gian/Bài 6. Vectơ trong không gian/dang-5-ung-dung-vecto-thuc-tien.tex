@@ -1,0 +1,159 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương II. Vectơ và hệ trục tọa độ trong không gian
+% Bài: Bài 6. Vectơ trong không gian · Ứng dụng vectơ giải toán thực tiễn
+% Số câu: 12
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{ex}
+	% ID: T12C2B6-P049-DS
+	% Mức: VDC
+	Trong không gian, cho bốn sợi dây buộc với nhau tại điểm $I$. Hệ được cân bằng bởi bốn lực dọc theo sợi dây thứ nhất, thứ hai, thứ ba, thứ tư lần lượt là $\vec{F_1},\vec{F_2},\vec{F_3},\vec{F_4}$. Biết rằng $\left|\vec{F_2}\right|=200\ \mathrm{N}$, $\left|\vec{F_4}\right|=240\ \mathrm{N}$, $\left(\vec{F_2},\vec{F_4}\right)=60^\circ$, $\left(\vec{F_1},\vec{F_3}\right)=120^\circ$.
+	\begin{center}\includegraphics[width=6.5cm]{images/T12C2B6-pp-069fe012.png}\end{center}
+	\choiceTF
+	{\True $\vec{F_1}+\vec{F_2}+\vec{F_3}+\vec{F_4}=\vec{0}$.}
+	{\True $\left|\vec{F_2}+\vec{F_4}\right|=382\ \mathrm{N}$ (làm tròn kết quả đến hàng đơn vị).}
+	{\True Nếu $\left|\vec{F_1}\right|=190\ \mathrm{N}$ thì $\left|\vec{F_3}\right|=439\ \mathrm{N}$ (làm tròn kết quả đến hàng đơn vị).}
+	{\True $\left|\vec{F_1}\right|$ đạt giá trị lớn nhất bằng $441\ \mathrm{N}$ (làm tròn kết quả đến hàng đơn vị).}
+	\loigiai{
+		\begin{itemchoice}
+			\item Hệ cân bằng nên hợp lực bằng $\vec{0}$.
+			\item $\left|\vec{F_2}+\vec{F_4}\right|^2=200^2+240^2+2\cdot 200\cdot 240\cdot\cos 60^\circ=145\,600$ nên độ dài xấp xỉ $382\ \mathrm{N}$.
+			\item $\left|\vec{F_1}+\vec{F_3}\right|^2=\left|\vec{F_2}+\vec{F_4}\right|^2$. Đặt $x=\left|\vec{F_3}\right|$: $190^2+x^2-190x=145\,600\Leftrightarrow x^2-190x-109\,500=0$, suy ra $x\approx 439\ \mathrm{N}$.
+			\item Đặt $y=\left|\vec{F_1}\right|$, phương trình $x^2-xy+y^2-145\,600=0$ ẩn $x$ có nghiệm khi $\Delta=582\,400-3y^2\ge 0$, suy ra $y\le\sqrt{\dfrac{582\,400}{3}}\approx 441\ \mathrm{N}$. Dấu bằng xảy ra khi $x=\dfrac{y}{2}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P050-TLN
+	% Mức: TH
+	Theo định luật II Newton, $\vec{F}=m\vec{a}$, trong đó $\vec{a}$ là vectơ gia tốc (đơn vị: $\mathrm{m/s^2}$), $\vec{F}$ là vectơ lực (đơn vị: N) tác dụng lên vật, $m$ (kg) là khối lượng của vật. Muốn truyền cho quả bóng có khối lượng $0{,}5\ \mathrm{kg}$ một gia tốc $50\ \mathrm{m/s^2}$ thì cần một lực đá có độ lớn là bao nhiêu niutơn?
+	\begin{center}\includegraphics[width=5cm]{images/T12C2B6-pp-4f050222.png}\end{center}
+	\shortans[oly]{25}
+	\loigiai{
+		Ta có $\left|\vec{F}\right|=m\left|\vec{a}\right|=0{,}5\cdot 50=25\ \mathrm{N}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P051-TLN
+	% Mức: TH
+	Theo định luật II Newton, gia tốc của một vật có cùng hướng với lực tác dụng lên vật: $\vec{F}=m\vec{a}$, trong đó $\vec{a}$ là vectơ gia tốc (đơn vị: $\mathrm{m/s^2}$), $\vec{F}$ là vectơ lực (đơn vị: N) tác dụng lên vật, $m$ (kg) là khối lượng của vật. Muốn truyền cho quả bóng golf có khối lượng $0{,}046\ \mathrm{kg}$ một gia tốc $70\ \mathrm{m/s^2}$ thì cần một lực đánh có độ lớn là bao nhiêu niutơn?
+	\begin{center}\includegraphics[width=5.5cm]{images/T12C2B6-pp-9e24f6d3.png}\end{center}
+	\shortans[oly]{3{,}22}
+	\loigiai{
+		Ta có $\left|\vec{F}\right|=m\left|\vec{a}\right|=0{,}046\cdot 70=3{,}22\ \mathrm{N}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P052-TLN
+	% Mức: TH
+	Một em nhỏ cân nặng $20\ \mathrm{kg}$ trượt trên cầu trượt dài $3\ \mathrm{m}$. Biết rằng cầu trượt có góc nghiêng so với phương nằm ngang là $30^\circ$. Công $A$ (J) sinh bởi một lực $\vec{F}$ có độ dịch chuyển $\vec{d}$ được tính bởi công thức $A=\vec{F}\cdot\vec{d}$. Trọng lực $\vec{P}$ tác động lên em nhỏ được xác định bởi công thức $\vec{P}=m\vec{g}$. Hãy tính công (đơn vị: J) sinh bởi trọng lực $\vec{P}$ khi em nhỏ trượt hết chiều dài cầu trượt, biết gia tốc rơi tự do $g=9{,}8\ \mathrm{m/s^2}$.
+	\begin{center}\includegraphics[width=5.5cm]{images/T12C2B6-pp-775a3350.png}\end{center}
+	\shortans[oly]{294}
+	\loigiai{
+		Góc giữa $\vec{P}$ (thẳng đứng hướng xuống) và $\vec{d}$ bằng $90^\circ-30^\circ=60^\circ$.\\
+		Vậy $A=\left|\vec{P}\right|\cdot\left|\vec{d}\right|\cdot\cos 60^\circ=20\cdot 9{,}8\cdot 3\cdot\dfrac{1}{2}=294\ \mathrm{J}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P053-TLN
+	% Mức: VD
+	Có ba lực cùng tác động vào một cái bàn như hình vẽ. Trong đó hai lực $\vec{F_1},\vec{F_2}$ tạo với nhau một góc $110^\circ$ và có độ lớn lần lượt là $9\ \mathrm{N}$ và $4\ \mathrm{N}$, lực $\vec{F_3}$ vuông góc với mặt phẳng tạo bởi hai lực $\vec{F_1},\vec{F_2}$ và có độ lớn $7\ \mathrm{N}$. Hợp lực của ba lực trên có độ lớn bao nhiêu niutơn (kết quả làm tròn đến hàng đơn vị)?
+	\begin{center}\includegraphics[width=5.5cm]{images/T12C2B6-pp-c52c7c92.png}\end{center}
+	\shortans[oly]{11}
+	\loigiai{
+		Vì $\vec{F_3}\perp\vec{F_1}$, $\vec{F_3}\perp\vec{F_2}$ nên $\left|\vec{F}\right|^2=F_1^2+F_2^2+F_3^2+2F_1F_2\cos 110^\circ=81+16+49+72\cos 110^\circ\approx 121{,}4$.\\
+		Vậy $\left|\vec{F}\right|\approx 11\ \mathrm{N}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P054-TLN
+	% Mức: VDC
+	Một giá treo vật được lắp đặt vào góc tường tại ba điểm $C,\ O$ và $B$ bằng các bản lề cố định. Cấu tạo giá treo gồm ba thanh $AB,\ AC$ và $AO$ hội tụ tại điểm $A$ (khối lượng các thanh không đáng kể). Biết các thanh $AB,\ AC$ nằm ngang, có chiều dài bằng nhau và vuông góc nhau tại $A$. Thanh $OA$ đóng vai trò thanh chống, chịu được lực nén tối đa là $150\ \mathrm{N}$. Khi treo vật có trọng lượng $P$ vào điểm $A$, lực căng trên hai thanh $AC$ và $AB$ có độ lớn luôn bằng một phần ba lực nén trên thanh $OA$. Trọng lượng lớn nhất có thể treo vào đầu $A$ của giá treo bằng bao nhiêu niutơn để hệ thống vẫn an toàn (kết quả làm tròn đến hàng đơn vị)?
+	\begin{center}\includegraphics[width=6cm]{images/T12C2B6-pp-488e0515.png}\end{center}
+	\shortans[oly]{132}
+	\loigiai{
+		Gọi $\vec{N}$ là lực do thanh $OA$ tác dụng lên $A$, $\vec{T_1},\vec{T_2}$ là lực căng của hai thanh $AB,\ AC$. Hệ cân bằng: $\vec{N}+\vec{T_1}+\vec{T_2}+\vec{P}=\vec{0}$, suy ra $\vec{N}=-\left(\vec{T_1}+\vec{T_2}+\vec{P}\right)$.\\
+		Ba lực $\vec{T_1},\vec{T_2},\vec{P}$ đôi một vuông góc nên $N^2=T_1^2+T_2^2+P^2=\dfrac{2N^2}{9}+P^2$, do đó $P=\dfrac{\sqrt{7}}{3}N$.\\
+		Vì $N\le 150$ nên $P\le 50\sqrt{7}\approx 132\ \mathrm{N}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P055-TLN
+	% Mức: VDC
+	Một khinh khí cầu khí nóng ở độ cao $30\ \mathrm{m}$ so với mặt đất được giữ cố định tại điểm $D$ bằng ba sợi cáp kéo dài đến các điểm $A,\ B$ và $C$ như trong hình minh họa. Cho biết khinh khí cầu kéo lên trên với lực $900\ \mathrm{N}$, các đường kẻ lưới trên mặt phẳng $(Oxy)$ (mặt đất) tạo ra các hình vuông cạnh $10\ \mathrm{m}$, $DO\perp(Oxy)$. Gọi độ lớn của các lực căng $\vec{F_1},\vec{F_2},\vec{F_3}$ trong từng sợi cáp (đơn vị: N) lần lượt là $a,\ b,\ c$. Tính $a+b+c$ (làm tròn đến hàng đơn vị).
+	\begin{center}\includegraphics[width=8cm]{images/T12C2B6-pp-f9e66157.png}\end{center}
+	\shortans[oly]{1175}
+	\loigiai{
+		Theo hình vẽ: $A(0;-20;0)$, $B(20;30;0)$, $C(-20;0;0)$, $D(0;0;30)$. Suy ra $\overrightarrow{DA}=(0;-20;-30)$, $\overrightarrow{DB}=(20;30;-30)$, $\overrightarrow{DC}=(-20;0;-30)$.\\
+		Đặt $\vec{F_1}=x\overrightarrow{DA}$, $\vec{F_2}=y\overrightarrow{DB}$, $\vec{F_3}=z\overrightarrow{DC}$. Hệ cân bằng: $\vec{F_1}+\vec{F_2}+\vec{F_3}=(0;0;-900)$, tức là $20y-20z=0$; $-20x+30y=0$; $30(x+y+z)=900$.\\
+		Suy ra $y=z=\dfrac{60}{7}$, $x=\dfrac{90}{7}$. Do đó $a=\dfrac{90}{7}\sqrt{1\,300}$, $b=\dfrac{60}{7}\sqrt{2\,200}$, $c=\dfrac{60}{7}\sqrt{1\,300}$.\\
+		Vậy $a+b+c\approx 1\,175$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P056-TLN
+	% Mức: VD
+	Một chiếc ô tô được đặt trên mặt đáy dưới một khung sắt có dạng hình hộp chữ nhật với đáy trên là hình chữ nhật $ABCD$, mặt phẳng $(ABCD)$ song song với mặt phẳng nằm ngang. Khung sắt đó được buộc vào móc $E$ của chiếc cần cẩu sao cho các đoạn dây cáp $EA,\ EB,\ EC,\ ED$ có độ dài bằng nhau và cùng tạo với mặt phẳng $(ABCD)$ một góc $60^\circ$ (như hình vẽ). Chiếc cần cẩu kéo khung sắt lên theo phương thẳng đứng. Biết lực căng $\vec{F_1},\vec{F_2},\vec{F_3},\vec{F_4}$ đều có cường độ $500\ \mathrm{N}$ và trọng lượng khung sắt là $200\ \mathrm{N}$. Tính trọng lượng của chiếc xe ô tô (đơn vị N), kết quả làm tròn đến hàng đơn vị.
+	\begin{center}\includegraphics[width=5cm]{images/T12C2B6-pp-c0cb8457.png}\end{center}
+	\shortans[oly]{1532}
+	\loigiai{
+		Các thành phần nằm ngang của bốn lực triệt tiêu nhau; thành phần thẳng đứng của mỗi lực bằng $500\cdot\sin 60^\circ=250\sqrt{3}\ \mathrm{N}$.\\
+		Trọng lượng của khung và xe là $4\cdot 250\sqrt{3}=1\,000\sqrt{3}\ \mathrm{N}$. Vậy trọng lượng xe là $1\,000\sqrt{3}-200\approx 1\,532\ \mathrm{N}$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C2B6-P057-TL
+	% Mức: NB
+	Trong hình vẽ, cho biết ba vectơ $\vec{F_1},\vec{F_2},\vec{F_3}$ biểu diễn lực căng của các sợi dây cáp $AB,\ AC,\ AD$ tác dụng lên vật nặng. Giá của ba vectơ này có cùng nằm trên một mặt phẳng không?
+	\begin{center}\includegraphics[width=5.5cm]{images/T12C2B6-pp-6bb255e1.png}\end{center}
+	\loigiai{
+		Giá của ba vectơ là ba đường thẳng $AB,\ AC,\ AD$. Bốn điểm $A,\ B,\ C,\ D$ không đồng phẳng (vì $A$ không thuộc mặt phẳng chứa vật nặng) nên giá của ba vectơ này không cùng nằm trên một mặt phẳng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B6-P058-TL
+	% Mức: TH
+	Một em nhỏ cân nặng $m=25\ \mathrm{kg}$ trượt trên cầu trượt dài $3{,}5\ \mathrm{m}$. Biết rằng cầu trượt có góc nghiêng so với phương nằm ngang là $30^\circ$.
+	\begin{center}\includegraphics[width=9cm]{images/T12C2B6-pp-2d8d790f.png}\end{center}
+	\begin{enumerate}
+	\item Tính độ lớn của trọng lực $\vec{P}=m\vec{g}$ tác dụng lên em nhỏ, cho biết vectơ gia tốc rơi tự do $\vec{g}$ có độ lớn là $g=9{,}8\ \mathrm{m/s^2}$.
+	\item Cho biết công $A$ (J) sinh bởi một lực $\vec{F}$ có độ dịch chuyển $\vec{d}$ được tính bởi công thức $A=\vec{F}\cdot\vec{d}$. Hãy tính công sinh bởi trọng lực $\vec{P}$ khi em nhỏ trượt hết chiều dài cầu trượt.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+		\item $\left|\vec{P}\right|=25\cdot 9{,}8=245\ \mathrm{N}$.
+		\item Góc giữa $\vec{P}$ và $\vec{d}$ bằng $60^\circ$ nên $A=245\cdot 3{,}5\cdot\cos 60^\circ=428{,}75\ \mathrm{J}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B6-P059-TL
+	% Mức: TH
+	Nếu một vật có khối lượng $m$ (kg) thì lực hấp dẫn $\vec{P}$ của Trái Đất tác dụng lên vật được xác định theo công thức $\vec{P}=m\vec{g}$, trong đó $\vec{g}$ là gia tốc rơi tự do có độ lớn $g=9{,}8\ \mathrm{m/s^2}$. Tính độ lớn của lực hấp dẫn của Trái Đất tác dụng lên một quả táo có khối lượng $102$ gam.
+	\begin{center}\includegraphics[width=4.5cm]{images/T12C2B6-pp-4cdafeee.png}\end{center}
+	\loigiai{
+		Đổi $102$ gam $=0{,}102\ \mathrm{kg}$. Ta có $\left|\vec{P}\right|=0{,}102\cdot 9{,}8=0{,}9996\approx 1\ \mathrm{N}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B6-P060-TL
+	% Mức: VD
+	Một lực tĩnh điện $\vec{F}$ tác động lên điện tích điểm $M$ trong điện trường đều làm cho $M$ dịch chuyển theo đường gấp khúc $MPN$ (hình vẽ). Biết $q=2\cdot 10^{-12}\ \mathrm{C}$, vectơ điện trường có độ lớn $E=1{,}8\cdot 10^5\ \mathrm{N/C}$ và $d=MH=5\ \mathrm{mm}$. Tính công $A$ sinh bởi lực tĩnh điện $\vec{F}$.
+	\begin{center}\includegraphics[width=7cm]{images/T12C2B6-pp-c17e8909.png}\end{center}
+	\loigiai{
+		Ta có $\vec{F}=q\vec{E}$, $\left|\vec{F}\right|=2\cdot 10^{-12}\cdot 1{,}8\cdot 10^5=3{,}6\cdot 10^{-7}\ \mathrm{N}$.\\
+		$A=\vec{F}\cdot\overrightarrow{MP}+\vec{F}\cdot\overrightarrow{PN}=\vec{F}\cdot\overrightarrow{MN}=\left|\vec{F}\right|\cdot MH=3{,}6\cdot 10^{-7}\cdot 5\cdot 10^{-3}=1{,}8\cdot 10^{-9}\ \mathrm{J}$.
+	}
+\end{bt}

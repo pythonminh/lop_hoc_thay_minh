@@ -7,5 +7,57 @@
 
 \subsection{Dạng bài tập mẫu}
 \subsubsection{Dạng 1. Tọa độ của các phép toán vec tơ, tọa độ điểm, độ dài đoạn thẳng}
+\begin{phuongphap}
+Trong không gian $Oxyz$, cho $\vec{a}=(a_1;a_2;a_3)$, $\vec{b}=(b_1;b_2;b_3)$ và số thực $k$.
+\begin{itemize}
+	\item $\vec{a}\pm\vec{b}=(a_1\pm b_1;a_2\pm b_2;a_3\pm b_3)$; \quad $k\vec{a}=(ka_1;ka_2;ka_3)$.
+	\item $\vec{a}$ cùng phương với $\vec{b}\ne\vec{0}$ khi và chỉ khi có số $k$ sao cho $a_1=kb_1$, $a_2=kb_2$, $a_3=kb_3$.
+	\item Ba điểm $A$, $B$, $C$ thẳng hàng khi và chỉ khi $\overrightarrow{AB}$ và $\overrightarrow{AC}$ cùng phương.
+	\item $ABCD$ là hình bình hành khi $\overrightarrow{AD}=\overrightarrow{BC}$ ($A$, $B$, $C$ không thẳng hàng).
+	\item Trung điểm $AB$: $\left(\dfrac{x_A+x_B}{2};\dfrac{y_A+y_B}{2};\dfrac{z_A+z_B}{2}\right)$.
+	\item Trọng tâm tam giác $ABC$: $\left(\dfrac{x_A+x_B+x_C}{3};\dfrac{y_A+y_B+y_C}{3};\dfrac{z_A+z_B+z_C}{3}\right)$.
+	\item Trọng tâm tứ diện $ABCD$: $\left(\dfrac{x_A+x_B+x_C+x_D}{4};\dfrac{y_A+y_B+y_C+y_D}{4};\dfrac{z_A+z_B+z_C+z_D}{4}\right)$.
+\end{itemize}
+\end{phuongphap}
+\textbf{Ví dụ.} Cho $A(1;2;3)$, $B(3;2;1)$, $C(2;-1;5)$. Tìm trung điểm $M$ của $AB$ và trọng tâm $G$ của tam giác $ABC$.\\
+\textit{Giải.} $M\left(\dfrac{1+3}{2};\dfrac{2+2}{2};\dfrac{3+1}{2}\right)=(2;2;2)$; $G\left(\dfrac{1+3+2}{3};\dfrac{2+2-1}{3};\dfrac{3+1+5}{3}\right)=(2;1;3)$.
 
 \subsubsection{Dạng 2. Tích vô hướng, tích có hướng hai vec tơ và ứng dụng}
+\begin{phuongphap}
+\begin{itemize}
+	\item $\vec{a}\cdot\vec{b}=a_1b_1+a_2b_2+a_3b_3$; \quad $|\vec{a}|=\sqrt{a_1^2+a_2^2+a_3^2}$.
+	\item $AB=\left|\overrightarrow{AB}\right|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}$.
+	\item $\cos\left(\vec{a},\vec{b}\right)=\dfrac{a_1b_1+a_2b_2+a_3b_3}{\sqrt{a_1^2+a_2^2+a_3^2}\cdot\sqrt{b_1^2+b_2^2+b_3^2}}$.
+	\item $\vec{a}\perp\vec{b}\Leftrightarrow a_1b_1+a_2b_2+a_3b_3=0$.
+\end{itemize}
+\textbf{Tính $\left|\vec{u}\pm\vec{v}\right|$ khi biết độ dài và góc:} bình phương hai vế, $\left|\vec{u}\pm\vec{v}\right|^2=|\vec{u}|^2\pm 2|\vec{u}|\cdot|\vec{v}|\cdot\cos\left(\vec{u},\vec{v}\right)+|\vec{v}|^2$, thay số rồi khai căn.
+\end{phuongphap}
+\luuy{$\vec{a}\cdot\vec{b}>0$ thì góc giữa hai vectơ là góc nhọn (hoặc bằng $0^\circ$); $\vec{a}\cdot\vec{b}<0$ thì góc giữa hai vectơ là góc tù (hoặc bằng $180^\circ$).}
+\textbf{Ví dụ.} Cho $\vec{a}=(1;4;2)$, $\vec{b}=(-4;1;0)$. Tính $\vec{a}\cdot\vec{b}$ và $|\vec{a}|$.\\
+\textit{Giải.} $\vec{a}\cdot\vec{b}=-4+4+0=0$ nên $\vec{a}\perp\vec{b}$; $|\vec{a}|=\sqrt{1+16+4}=\sqrt{21}$.
+
+\subsubsection{Dạng 3. Tâm tỉ cự và bài toán cực trị}
+\begin{phuongphap}
+Cho các điểm $A_1$, $A_2$, \ldots, $A_n$ và các số $k_1$, $k_2$, \ldots, $k_n$ có tổng $k=k_1+k_2+\cdots+k_n\ne 0$. Điểm $M$ di động trên đường thẳng $d$ hoặc mặt phẳng $(P)$.
+\begin{enumerate}
+	\item Tìm điểm $I$ thỏa mãn $k_1\overrightarrow{IA_1}+k_2\overrightarrow{IA_2}+\cdots+k_n\overrightarrow{IA_n}=\vec{0}$, tức là $\overrightarrow{OI}=\dfrac{1}{k}\left(k_1\overrightarrow{OA_1}+k_2\overrightarrow{OA_2}+\cdots+k_n\overrightarrow{OA_n}\right)$.
+	\item Biến đổi theo quy tắc ba điểm:
+	\begin{itemize}
+		\item $\left|k_1\overrightarrow{MA_1}+k_2\overrightarrow{MA_2}+\cdots+k_n\overrightarrow{MA_n}\right|=|k|\cdot MI$;
+		\item $k_1MA_1^2+k_2MA_2^2+\cdots+k_nMA_n^2=k\cdot MI^2+\left(k_1IA_1^2+k_2IA_2^2+\cdots+k_nIA_n^2\right)$.
+	\end{itemize}
+	\item $MI$ nhỏ nhất khi $M$ là hình chiếu vuông góc của $I$ trên $d$ (hoặc $(P)$).
+\end{enumerate}
+\end{phuongphap}
+\luuy{Với tổng bình phương: $k>0$ thì biểu thức có giá trị nhỏ nhất, $k<0$ thì biểu thức có giá trị lớn nhất.}
+
+\subsubsection{Dạng 4. Ứng dụng tọa độ vectơ giải toán thực tiễn}
+\begin{phuongphap}
+\begin{enumerate}
+	\item Chọn (hoặc dùng) hệ trục tọa độ $Oxyz$, xác định tọa độ các điểm theo dữ kiện. Chú ý hướng của các trục và đổi về cùng đơn vị.
+	\item \textbf{Chuyển động thẳng đều:} vật đi từ $M$ đến $N$ trong thời gian $t_1$ rồi giữ nguyên vận tốc và hướng thêm thời gian $t_2$ thì đến $Q$ với $\overrightarrow{NQ}=\dfrac{t_2}{t_1}\overrightarrow{MN}$.
+	\item Khoảng cách, góc, công của lực được tính bằng biểu thức tọa độ của tích vô hướng.
+\end{enumerate}
+\end{phuongphap}
+\textbf{Ví dụ.} Ra đa phát hiện một máy bay di chuyển với vận tốc và hướng không đổi từ $A(800;500;7)$ đến $B(940;550;8)$ trong $10$ phút (đơn vị: kilômét). Tìm vị trí $C$ của máy bay sau $5$ phút tiếp theo.\\
+\textit{Giải.} $\overrightarrow{BC}=\dfrac{1}{2}\overrightarrow{AB}=(70;25;0{,}5)$ nên $C(1\,010;575;8{,}5)$.

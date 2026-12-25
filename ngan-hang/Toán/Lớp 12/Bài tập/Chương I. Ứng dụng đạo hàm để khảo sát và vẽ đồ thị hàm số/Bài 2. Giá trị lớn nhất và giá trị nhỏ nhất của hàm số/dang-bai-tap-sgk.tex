@@ -1,0 +1,88 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số · Bài tập sách giáo khoa (1.10 – 1.14)
+% Số câu: 5
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{bt}
+	% ID: T12C1B2-P077-TL
+	% Mức: NB
+	(Bài 1.10 SGK) Tìm giá trị lớn nhất và giá trị nhỏ nhất (nếu có) của các hàm số sau:
+	\begin{enumerate}
+	\item $y=-x^2+4x+3$;
+	\item $y=x^3-2x^2+1$ trên $[0;+\infty)$;
+	\item $y=\dfrac{x^2-2x+3}{x-1}$ trên $(1;+\infty)$;
+	\item $y=\sqrt{4x-2x^2}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+		\item $y=7-(x-2)^2\le 7$ nên giá trị lớn nhất bằng $7$ khi $x=2$; hàm số không có giá trị nhỏ nhất.
+		\item $y'=3x^2-4x=0\Leftrightarrow x=0$ hoặc $x=\dfrac{4}{3}$; $y(0)=1$, $y\left(\dfrac{4}{3}\right)=-\dfrac{5}{27}$, $\lim\limits_{x\to+\infty}y=+\infty$. Giá trị nhỏ nhất bằng $-\dfrac{5}{27}$; không có giá trị lớn nhất.
+		\item $y=(x-1)+\dfrac{2}{x-1}\ge 2\sqrt{2}$, dấu bằng xảy ra khi $x=1+\sqrt{2}$. Giá trị nhỏ nhất bằng $2\sqrt{2}$; không có giá trị lớn nhất vì $\lim\limits_{x\to+\infty}y=+\infty$.
+		\item Tập xác định $[0;2]$; $y=\sqrt{2-2(x-1)^2}$. Giá trị lớn nhất bằng $\sqrt{2}$ khi $x=1$, giá trị nhỏ nhất bằng $0$ khi $x=0$ hoặc $x=2$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P078-TL
+	% Mức: TH
+	(Bài 1.11 SGK) Tìm giá trị lớn nhất và giá trị nhỏ nhất (nếu có) của các hàm số sau:
+	\begin{enumerate}
+	\item $y=x^4-2x^2+3$;
+	\item $y=xe^{-x}$;
+	\item $y=x\ln x$;
+	\item $y=\sqrt{x-1}+\sqrt{3-x}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+		\item $y=(x^2-1)^2+2\ge 2$. Giá trị nhỏ nhất bằng $2$ khi $x=\pm 1$; không có giá trị lớn nhất.
+		\item $y'=(1-x)e^{-x}=0\Leftrightarrow x=1$; $y'$ đổi dấu từ dương sang âm. Giá trị lớn nhất bằng $\dfrac{1}{e}$ khi $x=1$; $\lim\limits_{x\to-\infty}y=-\infty$ nên không có giá trị nhỏ nhất.
+		\item Tập xác định $(0;+\infty)$; $y'=\ln x+1=0\Leftrightarrow x=\dfrac{1}{e}$; $y'$ đổi dấu từ âm sang dương. Giá trị nhỏ nhất bằng $-\dfrac{1}{e}$; không có giá trị lớn nhất.
+		\item Tập xác định $[1;3]$; $y^2=2+2\sqrt{(x-1)(3-x)}$, trong đó $0\le\sqrt{(x-1)(3-x)}\le 1$. Do đó giá trị lớn nhất bằng $2$ khi $x=2$, giá trị nhỏ nhất bằng $\sqrt{2}$ khi $x=1$ hoặc $x=3$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P079-TL
+	% Mức: TH
+	(Bài 1.12 SGK) Tìm giá trị lớn nhất và giá trị nhỏ nhất của các hàm số sau:
+	\begin{enumerate}
+	\item $y=2x^3-6x+3$ trên đoạn $[-1;2]$;
+	\item $y=x^4-3x^2+2$ trên đoạn $[0;3]$;
+	\item $y=x-\sin 2x$ trên đoạn $[0;\pi]$;
+	\item $y=(x^2-x)e^x$ trên đoạn $[0;1]$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+		\item $y'=6x^2-6=0\Leftrightarrow x=\pm 1$; $y(-1)=7$, $y(1)=-1$, $y(2)=7$. Giá trị lớn nhất bằng $7$, giá trị nhỏ nhất bằng $-1$.
+		\item $y'=4x^3-6x=0\Leftrightarrow x=0$ hoặc $x=\dfrac{\sqrt{6}}{2}$; $y(0)=2$, $y\left(\dfrac{\sqrt{6}}{2}\right)=-\dfrac{1}{4}$, $y(3)=56$. Giá trị lớn nhất bằng $56$, giá trị nhỏ nhất bằng $-\dfrac{1}{4}$.
+		\item $y'=1-2\cos 2x=0\Leftrightarrow x=\dfrac{\pi}{6}$ hoặc $x=\dfrac{5\pi}{6}$; $y(0)=0$, $y\left(\dfrac{\pi}{6}\right)=\dfrac{\pi}{6}-\dfrac{\sqrt{3}}{2}$, $y\left(\dfrac{5\pi}{6}\right)=\dfrac{5\pi}{6}+\dfrac{\sqrt{3}}{2}$, $y(\pi)=\pi$. Giá trị lớn nhất bằng $\dfrac{5\pi}{6}+\dfrac{\sqrt{3}}{2}$, giá trị nhỏ nhất bằng $\dfrac{\pi}{6}-\dfrac{\sqrt{3}}{2}$.
+		\item $y'=(x^2+x-1)e^x=0\Leftrightarrow x=\dfrac{\sqrt{5}-1}{2}$; $y(0)=y(1)=0$, $y\left(\dfrac{\sqrt{5}-1}{2}\right)=\left(2-\sqrt{5}\right)e^{\dfrac{\sqrt{5}-1}{2}}$. Giá trị lớn nhất bằng $0$, giá trị nhỏ nhất bằng $\left(2-\sqrt{5}\right)e^{\dfrac{\sqrt{5}-1}{2}}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P080-TL
+	% Mức: TH
+	(Bài 1.13 SGK) Trong các hình chữ nhật có chu vi là $24\ \mathrm{cm}$, hãy tìm hình chữ nhật có diện tích lớn nhất.
+	\loigiai{
+		Gọi $x$ (cm) là một cạnh, $0<x<12$, cạnh kia là $12-x$. Diện tích $S(x)=x(12-x)=36-(x-6)^2\le 36$, dấu bằng xảy ra khi $x=6$.\\
+		Vậy hình chữ nhật có diện tích lớn nhất là hình vuông cạnh $6\ \mathrm{cm}$, diện tích bằng $36\ \mathrm{cm^2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P081-TL
+	% Mức: VD
+	(Bài 1.14 SGK) Một nhà sản xuất muốn thiết kế một chiếc hộp có dạng hình hộp chữ nhật không có nắp, có đáy là hình vuông và diện tích bề mặt bằng $108\ \mathrm{cm^2}$ như hình vẽ. Tìm các kích thước của chiếc hộp sao cho thể tích của hộp là lớn nhất.
+	\begin{center}\includegraphics[width=5cm]{images/T12C1B2-pp-46370c0d.png}\end{center}
+	\loigiai{
+		Ta có $x^2+4xh=108$ nên $h=\dfrac{108-x^2}{4x}$ với $0<x<6\sqrt{3}$. Thể tích $V(x)=x^2h=\dfrac{108x-x^3}{4}$.\\
+		$V'(x)=\dfrac{108-3x^2}{4}=0\Leftrightarrow x=6$. $V'(x)$ đổi dấu từ dương sang âm khi qua $x=6$.\\
+		Vậy hộp có cạnh đáy $6\ \mathrm{cm}$, chiều cao $3\ \mathrm{cm}$, thể tích lớn nhất $108\ \mathrm{cm^3}$.
+	}
+\end{bt}

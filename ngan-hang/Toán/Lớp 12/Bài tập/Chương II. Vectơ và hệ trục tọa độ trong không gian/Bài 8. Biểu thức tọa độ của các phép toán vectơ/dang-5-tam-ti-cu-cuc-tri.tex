@@ -1,0 +1,102 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương II. Vectơ và hệ trục tọa độ trong không gian
+% Bài: Bài 8. Biểu thức tọa độ của các phép toán vectơ · Tâm tỉ cự và bài toán cực trị
+% Số câu: 8
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{ex}
+	% ID: T12C2B8-P052-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho bốn điểm $A(2;-3;7)$, $B(0;4;1)$, $C(3;0;5)$ và $D(3;3;3)$. Gọi $M(a;b;c)$ là điểm nằm trên mặt phẳng $(Oyz)$ sao cho biểu thức $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}\right|$ đạt giá trị nhỏ nhất. Tính $a+b+c$.
+	\shortans[oly]{5}
+	\loigiai{
+		Gọi $I$ là trọng tâm tứ diện: $I(2;1;4)$. Khi đó $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}\right|=4MI$, nhỏ nhất khi $M$ là hình chiếu vuông góc của $I$ trên $(Oyz)$.\\
+		Vậy $M(0;1;4)$ và $a+b+c=5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P053-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $\overrightarrow{OA}=\vec{i}+\vec{j}-3\vec{k}$, $B(2;2;1)$. Điểm $M$ thuộc trục tung sao cho $MA^2+MB^2$ nhỏ nhất có tung độ bằng bao nhiêu?
+	\shortans[oly]{1{,}5}
+	\loigiai{
+		Ta có $A(1;1;-3)$. Gọi $M(0;m;0)$.\\
+		$MA^2+MB^2=1+(m-1)^2+9+4+(m-2)^2+1=2m^2-6m+20$, nhỏ nhất khi $m=\dfrac{3}{2}=1{,}5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P054-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(-1;2;1)$, $B(2;-1;3)$, $C(3;5;-1)$. Điểm $M(a;b;c)$ trên mặt phẳng $(Oyz)$ sao cho $\left|\overrightarrow{MA}+2\overrightarrow{MB}-\overrightarrow{CM}\right|$ đạt giá trị nhỏ nhất. Khi đó $2b+c$ bằng bao nhiêu?
+	\shortans[oly]{4}
+	\loigiai{
+		Ta có $\overrightarrow{MA}+2\overrightarrow{MB}-\overrightarrow{CM}=\overrightarrow{MA}+2\overrightarrow{MB}+\overrightarrow{MC}$. Gọi $I$ là điểm thỏa mãn $\overrightarrow{IA}+2\overrightarrow{IB}+\overrightarrow{IC}=\vec{0}$ thì $I\left(\dfrac{3}{2};\dfrac{5}{4};\dfrac{3}{2}\right)$ và biểu thức bằng $4MI$.\\
+		$MI$ nhỏ nhất khi $M$ là hình chiếu của $I$ trên $(Oyz)$: $M\left(0;\dfrac{5}{4};\dfrac{3}{2}\right)$. Vậy $2b+c=4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P055-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho các điểm $A(1;-1;2)$, $B(-1;1;1)$, $C(-3;-3;4)$, $D\left(1;\dfrac{1}{2};1\right)$. Điểm $M$ thay đổi trên mặt phẳng $(Oxy)$. Khi biểu thức $T=-3\left(\dfrac{MA}{MD}\right)^2-2\left(\dfrac{MB}{MD}\right)^2+\left(\dfrac{MC}{MD}\right)^2$ đạt giá trị lớn nhất thì hoành độ của điểm $M$ bằng bao nhiêu?
+	\shortans[oly]{1}
+	\loigiai{
+		Ta có $\overrightarrow{DA}=\left(0;-\dfrac{3}{2};1\right)$, $\overrightarrow{DB}=\left(-2;\dfrac{1}{2};0\right)$, $\overrightarrow{DC}=\left(-4;-\dfrac{7}{2};3\right)$ nên $-3\overrightarrow{DA}-2\overrightarrow{DB}+\overrightarrow{DC}=\vec{0}$.\\
+		Suy ra $-3MA^2-2MB^2+MC^2=-4MD^2-3DA^2-2DB^2+DC^2=-4MD^2+19$, do đó $T=-4+\dfrac{19}{MD^2}$.\\
+		$T$ lớn nhất khi $MD$ nhỏ nhất, tức $M$ là hình chiếu của $D$ trên $(Oxy)$: $M\left(1;\dfrac{1}{2};0\right)$. Hoành độ của $M$ bằng $1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P056-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho tam giác $ABC$ biết $A(1;-1;2)$, $B(-2;0;3)$, $C(0;1;-2)$. Gọi $M(a;b;c)$ là điểm thuộc mặt phẳng $(Oxy)$ sao cho biểu thức $S=\overrightarrow{MA}\cdot\overrightarrow{MB}+3\overrightarrow{MB}\cdot\overrightarrow{MC}+4\overrightarrow{MC}\cdot\overrightarrow{MA}$ đạt giá trị nhỏ nhất. Tính giá trị của biểu thức $T=16a+16b+3c$.
+	\shortans[oly]{-1}
+	\loigiai{
+		Với $M(a;b;0)$:\\
+		$\overrightarrow{MA}\cdot\overrightarrow{MB}=(a-1)(a+2)+(b+1)b+6$;\\
+		$\overrightarrow{MB}\cdot\overrightarrow{MC}=(a+2)a+b(b-1)-6$;\\
+		$\overrightarrow{MC}\cdot\overrightarrow{MA}=a(a-1)+(b-1)(b+1)-4$.\\
+		$S=8a^2+3a+8b^2-2b-34$, nhỏ nhất khi $a=-\dfrac{3}{16}$, $b=\dfrac{1}{8}$. Vậy $T=-3+2+0=-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P057-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho hai điểm $A(1;2;3)$, $B(7;10;6)$. Hai điểm $M,\ N$ thay đổi trên mặt phẳng $(Oxy)$ sao cho $MN=4$. Khi $AM+BN$ nhỏ nhất, tính tổng hoành độ của $M$ và tung độ của $N$.
+	\shortans[oly]{9}
+	\loigiai{
+		Gọi $H(1;2;0)$, $K(7;10;0)$ là hình chiếu của $A,\ B$ trên $(Oxy)$: $AH=3$, $BK=6$, $HK=10$.\\
+		$AM+BN=\sqrt{9+HM^2}+\sqrt{36+NK^2}\ge\sqrt{(3+6)^2+(HM+NK)^2}\ge\sqrt{81+(HK-MN)^2}=\sqrt{117}$.\\
+		Dấu bằng xảy ra khi $H,\ M,\ N,\ K$ thẳng hàng theo thứ tự và $\dfrac{HM}{3}=\dfrac{NK}{6}$ với $HM+NK=6$, tức $HM=2$, $NK=4$.\\
+		$\overrightarrow{HK}=(6;8;0)$ nên $M\left(\dfrac{11}{5};\dfrac{18}{5};0\right)$, $N\left(\dfrac{23}{5};\dfrac{34}{5};0\right)$. Tổng cần tìm là $\dfrac{11}{5}+\dfrac{34}{5}=9$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P058-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho điểm $M(0;0;4)$ và $N\left(\dfrac{3}{2};2;6\right)$. Xét điểm $I(a;b;c)$ thay đổi sao cho $IN$ luôn vuông góc với $OM$ và diện tích tam giác $IMO$ bằng $8$. Khi độ dài đoạn thẳng $IN$ đạt giá trị lớn nhất, giá trị $5a+5b+c$ bằng bao nhiêu?
+	\shortans[oly]{-22}
+	\loigiai{
+		$\overrightarrow{IN}\cdot\overrightarrow{OM}=0$ nên $c=6$. Khoảng cách từ $I$ đến $OM$ (trục $Oz$) bằng $\dfrac{2\cdot 8}{4}=4$ nên $a^2+b^2=16$: $I$ thuộc đường tròn tâm $J(0;0;6)$, bán kính $4$ trong mặt phẳng $z=6$.\\
+		$JN=\dfrac{5}{2}$. $IN$ lớn nhất khi $J$ nằm giữa $I$ và $N$: $\overrightarrow{JI}=-\dfrac{8}{5}\overrightarrow{JN}=\left(-\dfrac{12}{5};-\dfrac{16}{5};0\right)$.\\
+		Vậy $5a+5b+c=-12-16+6=-22$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C2B8-P059-TL
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho các điểm $A(3;-2;-1)$, $B(1;4;6)$, $C(3;38;-16)$, $D(2;5;1)$. Điểm $M(a;b;c)$ thay đổi sao cho biểu thức $P=MD^4-\dfrac{16}{3}MD^3-4MA^2-5MB^2-MC^2$ đạt giá trị nhỏ nhất. Tìm giá trị lớn nhất của biểu thức $Q=a+b+c$.
+	\loigiai{
+		Ta có $4\overrightarrow{DA}+5\overrightarrow{DB}+\overrightarrow{DC}=\vec{0}$ nên $4MA^2+5MB^2+MC^2=10MD^2+k$ với $k$ là hằng số.\\
+		Đặt $t=MD\ge 0$: $P=f(t)=t^4-\dfrac{16}{3}t^3-10t^2-k$; $f'(t)=4t(t^2-4t-5)=0\Leftrightarrow t=0$ hoặc $t=5$. $f(t)$ nhỏ nhất khi $t=5$.\\
+		Do đó $(a-2)^2+(b-5)^2+(c-1)^2=25$. Theo bất đẳng thức Bunhiacopxki, $(a-2)+(b-5)+(c-1)\le\sqrt{3\cdot 25}=5\sqrt{3}$.\\
+		Vậy $Q$ lớn nhất bằng $8+5\sqrt{3}$, đạt được khi $a-2=b-5=c-1=\dfrac{5\sqrt{3}}{3}$.
+	}
+\end{bt}

@@ -1,0 +1,170 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn · Ứng dụng đạo hàm trong hóa học, sinh học
+% Số câu: 12
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{ex}
+	% ID: T12C1B5-P015-TN
+	% Mức: TH
+	Khi nuôi cá thí nghiệm trong hồ, một nhà khoa học đã nhận thấy rằng: nếu trên mỗi đơn vị diện tích của mặt hồ có $n$ con cá thì trung bình mỗi con cá sau một vụ cân nặng là $P(n)=480-20n$ (g). Hỏi phải thả bao nhiêu con cá trên một đơn vị diện tích của mặt hồ để sau một vụ thu hoạch được nhiều cá nhất?
+	\choice
+	{$14$}
+	{$13$}
+	{\True $12$}
+	{$11$}
+	\loigiai{
+		Khối lượng cá thu được là $f(n)=n(480-20n)=-20(n-12)^2+2\,880\le 2\,880$, dấu bằng xảy ra khi $n=12$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P016-DS
+	% Mức: TH
+	Trong một phòng thí nghiệm có máy đo nồng độ khí $\mathrm{CO_2}$ cho thấy: nồng độ khí $\mathrm{CO_2}$ trong phòng thay đổi theo thời gian $t$ (tính bằng giờ) và được thể hiện qua hàm số $f(t)=400+\dfrac{2\,000t}{t^2+5}$ (ppm), với $t\ge 0$.
+	\choiceTF
+	{\True Nồng độ khí $\mathrm{CO_2}$ trong phòng tại thời điểm $t=0$ là $400$ (ppm).}
+	{$f'(t)=\dfrac{-2\,000t^2-10\,000}{(t^2+5)^2}$ với $t\ge 0$.}
+	{Nghiệm của phương trình $f'(t)=0$ là $t=2$.}
+	{Nồng độ khí $\mathrm{CO_2}$ cao nhất đo được trong phòng thí nghiệm (làm tròn đến hàng đơn vị) là $947$ (ppm).}
+	\loigiai{
+		\begin{itemchoice}
+			\item $f(0)=400$ (ppm).
+			\item $f'(t)=\dfrac{2\,000(t^2+5)-2\,000t\cdot 2t}{(t^2+5)^2}=\dfrac{-2\,000t^2+10\,000}{(t^2+5)^2}$.
+			\item $f'(t)=0\Leftrightarrow t^2=5\Leftrightarrow t=\sqrt{5}$ (vì $t\ge 0$).
+			\item Nồng độ cao nhất là $f\left(\sqrt{5}\right)=400+\dfrac{2\,000}{2\sqrt{5}}\approx 847$ (ppm).
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P017-DS
+	% Mức: TH
+	Một loại thuốc được dùng cho một bệnh nhân. Biết rằng nồng độ thuốc trong máu của bệnh nhân sau khi tiêm vào cơ thể $t$ giờ được cho bởi hàm số $c(t)=\dfrac{t}{t^2+1}$ (mg/L).
+	\choiceTF
+	{\True Nồng độ thuốc trong máu của bệnh nhân sau $3$ giờ là $c(3)=\dfrac{3}{10}$ (mg/L).}
+	{\True Đạo hàm của hàm số $c(t)$ là $c'(t)=\dfrac{1-t^2}{(t^2+1)^2}$.}
+	{Nồng độ thuốc trong máu của bệnh nhân cao nhất khi $t=\dfrac{1}{2}$.}
+	{Nồng độ thuốc trong máu của bệnh nhân tăng trong khoảng $t\in(0;2)$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $c(3)=\dfrac{3}{9+1}=\dfrac{3}{10}$ (mg/L).
+			\item $c'(t)=\dfrac{(t^2+1)-t\cdot 2t}{(t^2+1)^2}=\dfrac{1-t^2}{(t^2+1)^2}$.
+			\item $c'(t)=0\Leftrightarrow t=1$, đạo hàm đổi dấu từ dương sang âm nên nồng độ cao nhất khi $t=1$.
+			\item $c'(t)>0$ khi $0<t<1$ và $c'(t)<0$ khi $t>1$ nên nồng độ chỉ tăng trong khoảng $(0;1)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P018-TLN
+	% Mức: TH
+	Một cốc chứa $25\ \mathrm{ml}$ dung dịch NaOH với nồng độ $100\ \mathrm{mg/ml}$. Một bình chứa dung dịch NaOH khác với nồng độ $9\ \mathrm{mg/ml}$ được trộn vào cốc. Gọi $C(x)$ là nồng độ của NaOH sau khi trộn $x\ \mathrm{(ml)}$ từ bình chứa. Ta thấy nồng độ của NaOH trong cốc luôn giảm theo $x$ nhưng luôn lớn hơn một số $a$. Tìm giá trị lớn nhất của $a$.
+	\shortans[oly]{9}
+	\loigiai{
+		Ta có $C(x)=\dfrac{2\,500+9x}{25+x}$ với $x\ge 0$; $C'(x)=\dfrac{-2\,275}{(25+x)^2}<0$ nên $C(x)$ luôn giảm.\\
+		$\lim\limits_{x\to+\infty}C(x)=9$ nên $C(x)>9$ với mọi $x\ge 0$. Vậy $a=9$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P019-TLN
+	% Mức: NB
+	Giả sử số lượng của một quần thể nấm $X$ tại môi trường nuôi cấy trong phòng thí nghiệm được mô hình hóa bằng hàm số $P(t)=120e^{0{,}15t}$, trong đó thời gian $t$ được tính bằng giờ. Tại thời điểm ban đầu $t=0$, tốc độ tăng trưởng của quần thể nấm $X$ là bao nhiêu tế bào/giờ?
+	\shortans[oly]{18}
+	\loigiai{
+		Ta có $P'(t)=120\cdot 0{,}15e^{0{,}15t}=18e^{0{,}15t}$. Vậy $P'(0)=18$ (tế bào/giờ).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P020-TLN
+	% Mức: VD
+	Dân số của Việt Nam sau $t$ năm tính từ năm $2023$ được dự đoán theo công thức $N(t)=100e^{0{,}012t}$ (triệu người), $0<t\le 50$. Biết rằng đạo hàm của hàm số $N(t)$ biểu thị tốc độ gia tăng dân số của Việt Nam (đơn vị là triệu người/năm). Kể từ năm nào thì tốc độ gia tăng dân số lớn hơn $2$ triệu người/năm?
+	\shortans[oly]{2066}
+	\loigiai{
+		Ta có $N'(t)=1{,}2e^{0{,}012t}>2\Leftrightarrow t>\dfrac{1}{0{,}012}\ln\dfrac{5}{3}\approx 42{,}57$.\\
+		Số nguyên $t$ nhỏ nhất là $43$, tương ứng với năm $2023+43=2066$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P021-TLN
+	% Mức: TH
+	Khi máu di chuyển từ tim qua các động mạch chính rồi đến các mao mạch và quay trở lại qua các tĩnh mạch, huyết áp tâm thu liên tục giảm xuống. Giả sử một người có huyết áp tâm thu $P$ (tính bằng mmHg) được cho bởi hàm số $P(t)=\dfrac{25t^2+125}{t^2+1}$, $0\le t\le 10$, trong đó $t$ là thời gian được tính bằng giây. Sau $8$ giây kể từ khi máu rời tim, huyết áp đang giảm với tốc độ bao nhiêu mmHg/giây (làm tròn kết quả đến hàng phần trăm)?
+	\shortans[oly]{0{,}38}
+	\loigiai{
+		Ta có $P'(t)=\dfrac{50t(t^2+1)-2t(25t^2+125)}{(t^2+1)^2}=\dfrac{-200t}{(t^2+1)^2}$.\\
+		$P'(8)=-\dfrac{1\,600}{4\,225}\approx -0{,}38$. Vậy huyết áp đang giảm với tốc độ khoảng $0{,}38\ \mathrm{mmHg/giây}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P022-TLN
+	% Mức: VDC
+	Ông Thanh nuôi cá chim ở một cái ao có diện tích là $50\ \mathrm{m^2}$. Vụ trước ông nuôi với mật độ là $20\ \mathrm{con/m^2}$ và thu được $1{,}5$ tấn cá. Theo kinh nghiệm nuôi cá của mình, cứ thả giảm đi $8\ \mathrm{con/m^2}$ thì mỗi con cá khi thu hoạch tăng lên $0{,}5\ \mathrm{kg}$, và ngược lại. Vậy vụ tới ông phải thả bao nhiêu con cá giống để được tổng năng suất khi thu hoạch là cao nhất? Giả sử không có hao hụt khi nuôi.
+	\shortans[oly]{1100}
+	\loigiai{
+		Vụ trước ông thả $50\cdot 20=1\,000$ con, mỗi con nặng $1{,}5\ \mathrm{kg}$. Giảm $8\ \mathrm{con/m^2}$ tức là giảm $400$ con thì mỗi con tăng $0{,}5\ \mathrm{kg}$.\\
+		Gọi $x$ là số cá thả giảm đi ($x<0$ nếu thả thêm). Khối lượng thu được là $f(x)=(1\,000-x)(1{,}5+0{,}00125x)$.\\
+		$f'(x)=-0{,}25-0{,}0025x=0\Leftrightarrow x=-100$. Vậy cần thả $1\,000+100=1\,100$ con.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P023-TLN
+	% Mức: VDC
+	Một hồ nước đã phục hồi sau một vụ tràn axit khiến tất cả cá hồi ở đó chết. Một chương trình tái thả cá đã thả $600$ con cá hồi vào hồ. Ba năm sau, số lượng được ước tính là $4\,500$ con. Sức chứa của hồ được cho là $6\,000$ con. Để đánh giá khả năng tăng trưởng, người ta mô phỏng số lượng cá trong hồ qua từng năm thông qua hàm số $P(t)=\dfrac{c}{1+a\cdot b^{-t}}$ $(a,b,c>0)$ có đồ thị dạng như hình vẽ (trong đó $t$ tính theo năm kể từ lúc bắt đầu thả cá vào hồ). Sử dụng mô hình trên, hãy tính tốc độ tăng trưởng tối đa (đơn vị: con/năm) của đàn cá (kết quả làm tròn đến hàng đơn vị).
+	\begin{center}\includegraphics[width=6cm]{images/T12C1B5-pp-be1838b5.png}\end{center}
+	\shortans[oly]{1648}
+	\loigiai{
+		Sức chứa của hồ là $c=6\,000$. $P(0)=\dfrac{6\,000}{1+a}=600$ nên $a=9$. $P(3)=\dfrac{6\,000}{1+9b^{-3}}=4\,500$ nên $b^3=27$, $b=3$.\\
+		Đặt $u=9\cdot 3^{-t}>0$, ta có $P'(t)=6\,000\ln 3\cdot\dfrac{u}{(1+u)^2}\le 6\,000\ln 3\cdot\dfrac{1}{4}=1\,500\ln 3$, dấu bằng xảy ra khi $u=1\Leftrightarrow t=2$.\\
+		Vậy tốc độ tăng trưởng tối đa là $1\,500\ln 3\approx 1\,648$ con/năm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P024-TLN
+	% Mức: VDC
+	Hệ thống mạch máu gồm động mạch chính, động mạch con, mao mạch và tĩnh mạch giúp đưa máu từ tim đến các cơ quan và ngược lại. Năng lượng mà tim sử dụng để bơm máu giảm khi sức cản của máu giảm. Hình vẽ dưới đây minh hoạ một mạch máu chính có bán kính $r_1$ phân nhánh với một góc $\alpha$ tạo thành một mạch máu nhỏ hơn với bán kính $r_2$.
+	\begin{center}\includegraphics[width=8cm]{images/T12C1B5-pp-3d607acb.png}\end{center}
+	Sử dụng định luật Poiseuille, người ta chứng minh được sức cản của máu theo con đường $ABC$ là $R(\alpha)=C\left(\dfrac{a-b\cot\alpha}{r_1^4}+\dfrac{b}{r_2^4\sin\alpha}\right)$ với $C,a,b$ là các hằng số dương. Biết bán kính mạch máu nhỏ bằng $\dfrac{2}{3}$ bán kính mạch máu chính, góc $\alpha$ bằng bao nhiêu độ để sức cản này là nhỏ nhất (làm tròn kết quả đến hàng đơn vị)?
+	\shortans[oly]{79}
+	\loigiai{
+		Ta có $R'(\alpha)=Cb\left(\dfrac{1}{r_1^4\sin^2\alpha}-\dfrac{\cos\alpha}{r_2^4\sin^2\alpha}\right)$.\\
+		$R'(\alpha)=0\Leftrightarrow\cos\alpha=\left(\dfrac{r_2}{r_1}\right)^4=\left(\dfrac{2}{3}\right)^4=\dfrac{16}{81}$, suy ra $\alpha\approx 79^\circ$; $R'(\alpha)$ đổi dấu từ âm sang dương nên $R(\alpha)$ nhỏ nhất tại đó.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C1B5-P025-TL
+	% Mức: TH
+	Sau khi phát hiện một bệnh dịch, các chuyên gia y tế ước tính số người nhiễm bệnh kể từ ngày xuất hiện bệnh nhân đầu tiên đến ngày thứ $t$ là $f(t)=45t^2-t^3$, $t=0;1;2;\ldots;25$. Nếu coi $f(t)$ là hàm số xác định trên đoạn $[0;25]$ thì đạo hàm $f'(t)$ được xem là tốc độ truyền bệnh (người/ngày) tại thời điểm $t$. Xác định khoảng thời gian mà tốc độ truyền bệnh giảm.
+	\loigiai{
+		Tốc độ truyền bệnh là $g(t)=f'(t)=90t-3t^2$. Ta có $g'(t)=90-6t<0\Leftrightarrow t>15$.\\
+		Vậy tốc độ truyền bệnh giảm trong khoảng thời gian từ ngày thứ $15$ đến ngày thứ $25$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-P026-TL
+	% Mức: TH
+	Giả sử $c(t)=\dfrac{5t}{t^2+1}$ (tính bằng mg) biểu thị nồng độ của một loại thuốc trong máu của bệnh nhân trong thời gian $t>0$ giờ sau khi dùng thuốc.
+	\begin{enumerate}
+	\item Sau $3$ giờ, nồng độ thuốc trong máu của bệnh nhân bằng bao nhiêu mg?
+	\item Nồng độ thuốc trong máu của bệnh nhân tăng trong khoảng thời gian nào sau khi dùng thuốc?
+	\item Nồng độ thuốc trong máu của bệnh nhân cao nhất bằng bao nhiêu mg?
+	\item Đồ thị nào trong các hình A, B, C, D dưới đây biểu diễn nồng độ thuốc trong máu của bệnh nhân sau $t$ giờ?
+	\end{enumerate}
+	\begin{center}\includegraphics[width=12cm]{images/T12C1B5-pp-fbc84054.png}\end{center}
+	\loigiai{
+		\begin{enumerate}
+		\item $c(3)=\dfrac{15}{10}=1{,}5$ mg.
+		\item $c'(t)=\dfrac{5(1-t^2)}{(t^2+1)^2}>0\Leftrightarrow 0<t<1$. Nồng độ tăng trong $1$ giờ đầu tiên.
+		\item Nồng độ cao nhất là $c(1)=2{,}5$ mg.
+		\item Đồ thị đi qua gốc tọa độ và có điểm cao nhất $(1;2{,}5)$ nên là hình A.
+		\end{enumerate}
+	}
+\end{bt}

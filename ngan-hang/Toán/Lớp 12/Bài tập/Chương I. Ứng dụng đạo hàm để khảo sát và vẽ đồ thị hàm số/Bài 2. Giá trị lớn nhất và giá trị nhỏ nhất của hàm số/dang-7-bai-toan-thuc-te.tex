@@ -1,0 +1,430 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số · Bài toán thực tế đưa về tìm giá trị lớn nhất, nhỏ nhất
+% Số câu: 32
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{ex}
+	% ID: T12C1B2-P045-TN
+	% Mức: TH
+	Khi nuôi cá thí nghiệm trong hồ, một nhà sinh học thấy rằng: nếu trên mỗi đơn vị diện tích của mặt hồ có $n$ con cá thì trung bình mỗi con cá sau một vụ cân nặng $P(n)=360-10n$. Hỏi phải thả bao nhiêu con cá trên một đơn vị diện tích để tổng trọng lượng cá thu được sau một vụ là nhiều nhất?
+	\choice
+	{$17$}
+	{$20$}
+	{$15$}
+	{\True $18$}
+	\loigiai{
+		Tổng trọng lượng cá trên một đơn vị diện tích là $f(n)=n(360-10n)=-10n^2+360n$, đạt giá trị lớn nhất khi $n=18$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P046-TN
+	% Mức: TH
+	Một cửa hàng buôn giày nhập một đôi với giá là $40$ đôla. Cửa hàng ước tính rằng nếu đôi giày được bán với giá $x$ đôla thì mỗi tháng khách hàng sẽ mua $(120-x)$ đôi. Hỏi cửa hàng bán một đôi giày giá bao nhiêu thì thu được nhiều lãi nhất?
+	\choice
+	{\True $80$ USD}
+	{$160$ USD}
+	{$40$ USD}
+	{$240$ USD}
+	\loigiai{
+		Tiền lãi mỗi tháng là $f(x)=(x-40)(120-x)=-x^2+160x-4\,800$ với $40\le x\le 120$, đạt giá trị lớn nhất khi $x=80$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P047-TN
+	% Mức: TH
+	Độ giảm huyết áp của một bệnh nhân được cho bởi công thức $G(x)=0{,}035x^2(15-x)$, trong đó $x$ là liều lượng thuốc được tiêm cho bệnh nhân ($x$ được tính bằng miligam). Liều lượng thuốc cần tiêm cho bệnh nhân để huyết áp giảm nhiều nhất là
+	\choice
+	{$x=8$}
+	{\True $x=10$}
+	{$x=15$}
+	{$x=7$}
+	\loigiai{
+		Ta có $G'(x)=0{,}035(30x-3x^2)=0\Leftrightarrow x=10$ (vì $0<x<15$). $G'(x)$ đổi dấu từ dương sang âm khi qua $x=10$ nên $G(x)$ lớn nhất khi $x=10$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P048-TN
+	% Mức: TH
+	Người ta giới thiệu một loại thuốc kích thích sự sinh sản của một loại vi khuẩn. Sau $t$ phút, số vi khuẩn được xác định theo công thức $f(t)=1\,000+30t^2-t^3$ với $0\le t\le 30$. Hỏi sau bao nhiêu phút thì số vi khuẩn lớn nhất?
+	\choice
+	{$10$ phút}
+	{\True $20$ phút}
+	{$30$ phút}
+	{$25$ phút}
+	\loigiai{
+		Ta có $f'(t)=60t-3t^2=0\Leftrightarrow t=0$ hoặc $t=20$; $f(0)=1\,000$, $f(20)=5\,000$, $f(30)=1\,000$. Vậy số vi khuẩn lớn nhất sau $20$ phút.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P049-TN
+	% Mức: VD
+	Mỗi chuyến xe buýt có sức chứa tối đa là $60$ hành khách. Một chuyến xe buýt chở $x$ hành khách thì giá tiền cho mỗi hành khách là $\left(3-\dfrac{x}{40}\right)^2$ (USD). Khẳng định nào sau đây đúng?
+	\choice
+	{\True Số tiền thu được cao nhất của một chuyến xe buýt bằng $160$ USD}
+	{Một chuyến xe buýt thu được nhiều tiền nhất khi có $45$ hành khách}
+	{Một chuyến xe buýt thu được nhiều tiền nhất khi có $60$ hành khách}
+	{Số tiền thu được cao nhất của một chuyến xe buýt bằng $135$ USD}
+	\loigiai{
+		Số tiền thu được là $f(x)=x\left(3-\dfrac{x}{40}\right)^2$, $0\le x\le 60$.\\
+		$f'(x)=\left(3-\dfrac{x}{40}\right)\left(3-\dfrac{3x}{40}\right)=0\Leftrightarrow x=40$ (vì $x\le 60$).\\
+		$f(0)=0$, $f(40)=160$, $f(60)=135$. Vậy số tiền thu được cao nhất là $160$ USD khi có $40$ hành khách.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P050-DS
+	% Mức: VDC
+	Bạn Dũng dùng một miếng bìa hình chữ nhật có kích thước $50\ \mathrm{cm}\times 20\ \mathrm{cm}$ để gấp thành một chiếc hộp có nắp và có cả một thành hộp phụ (dùng để dán). Bạn Dũng cắt bỏ hai hình vuông cạnh bằng $x$ (cm) và cắt bỏ hai hình chữ nhật (là các phần gạch chéo như hình vẽ), rồi gấp theo các đường nét đứt. Chiếc hộp gấp được có chiều cao là $x$. Đơn vị độ dài, diện tích, thể tích tương ứng là $\mathrm{cm}$, $\mathrm{cm^2}$, $\mathrm{cm^3}$.
+	\begin{center}\includegraphics[width=12cm]{images/T12C1B2-pp-f3fc3250.png}\end{center}
+	\choiceTF
+	{\True Để tạo thành chiếc hộp thì điều kiện của biến $x$ là $0<x<10$.}
+	{\True Diện tích phần cắt bỏ là $3x^2+50x$.}
+	{Thể tích của chiếc hộp là $3x^3+50x^2$.}
+	{\True Thể tích chiếc hộp lớn nhất bằng $912$ (làm tròn kết quả đến hàng đơn vị).}
+	\loigiai{
+		Đáy hộp có một cạnh là $20-2x$, cạnh còn lại là $a$ với $2a+3x=50$, tức là $a=\dfrac{50-3x}{2}$.
+		\begin{itemchoice}
+			\item Cần $x>0$, $20-2x>0$ và $50-3x>0$, suy ra $0<x<10$.
+			\item Hai hình vuông có diện tích $2x^2$; hai hình chữ nhật có kích thước $x$ và $a+2x=\dfrac{50+x}{2}$ nên có diện tích $x(50+x)$. Tổng diện tích cắt bỏ là $3x^2+50x$.
+			\item $V=x(20-2x)\cdot\dfrac{50-3x}{2}=x(10-x)(50-3x)=3x^3-80x^2+500x$.
+			\item $V'=9x^2-160x+500=0\Leftrightarrow x=\dfrac{80-10\sqrt{19}}{9}\approx 4{,}05$ (vì $0<x<10$). Khi đó $V\approx 912$ là giá trị lớn nhất.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P051-DS
+	% Mức: TH
+	Khi nuôi tôm trong một hồ tự nhiên, một nhà khoa học đã thống kê được rằng: nếu trên mỗi mét vuông mặt hồ thả $x$ con tôm giống thì cuối vụ mỗi con tôm có cân nặng trung bình là $108-x^2$ (gam).
+	\choiceTF
+	{Điều kiện của $x$ chỉ là $x\ge 0$.}
+	{\True Sau một vụ, lượng tôm trung bình trên mỗi mét vuông mặt hồ nặng $x(108-x^2)$ (gam).}
+	{Để cuối vụ thu hoạch được nhiều tôm nhất trên mỗi mét vuông mặt hồ thì cần thả $16$ con tôm giống.}
+	{\True Lượng tôm nhiều nhất cuối vụ có thể thu hoạch được trên mỗi mét vuông mặt hồ là $432$ (gam).}
+	\loigiai{
+		\begin{itemchoice}
+			\item Cân nặng phải dương nên $108-x^2>0$, do đó $0\le x<6\sqrt{3}$.
+			\item Mỗi mét vuông có $x$ con, mỗi con nặng $108-x^2$ gam nên tổng khối lượng là $x(108-x^2)$ gam.
+			\item Xét $f(x)=108x-x^3$, $f'(x)=108-3x^2=0\Leftrightarrow x=6$. Cần thả $6$ con tôm giống.
+			\item Giá trị lớn nhất là $f(6)=6\cdot 72=432$ gam.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P052-DS
+	% Mức: VD
+	Để làm một cửa sổ có dạng một nửa hình tròn và một hình chữ nhật ghép lại như hình vẽ, người ta dùng $8\ \mathrm{m}$ dây thép để làm các đường viền (gồm cả đoạn ngăn giữa nửa hình tròn và hình chữ nhật). Gọi $x,y$ (m) là độ dài các cạnh của khung hình chữ nhật.
+	\begin{center}\includegraphics[width=7cm]{images/T12C1B2-pp-6c5a7e57.png}\end{center}
+	\choiceTF
+	{\True Chiều dài dây để uốn ra nửa đường tròn là $\dfrac{\pi x}{2}$.}
+	{\True Giá trị của $y$ tính theo $x$ là $4-\dfrac{x(4+\pi)}{4}$.}
+	{Diện tích của cửa sổ là $S=4x-x^2$.}
+	{\True Khi diện tích của cửa sổ lớn nhất thì $y=\dfrac{16}{8+\pi}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Nửa đường tròn có đường kính $x$ nên có độ dài $\dfrac{\pi x}{2}$.
+			\item Tổng độ dài dây: $2x+2y+\dfrac{\pi x}{2}=8$, suy ra $y=4-\dfrac{x(4+\pi)}{4}$.
+			\item $S=xy+\dfrac{\pi x^2}{8}=4x-x^2-\dfrac{\pi x^2}{8}$.
+			\item $S'=4-2x-\dfrac{\pi x}{4}=0\Leftrightarrow x=\dfrac{16}{8+\pi}$. Khi đó $y=4-\dfrac{4(4+\pi)}{8+\pi}=\dfrac{16}{8+\pi}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P053-DS
+	% Mức: VD
+	Có hai cây cột, một cây cao $12\ \mathrm{m}$ và một cây cao $28\ \mathrm{m}$ đứng cách nhau $30\ \mathrm{m}$. Chúng được giữ bằng hai sợi dây, gắn vào một cọc duy nhất nối từ mặt đất đến đỉnh mỗi cột. Gọi $x$ (m) là khoảng cách từ cột cao $12\ \mathrm{m}$ đến cọc.
+	\begin{center}\includegraphics[width=7cm]{images/T12C1B2-pp-aba4e117.png}\end{center}
+	\choiceTF
+	{\True Để tổng chiều dài của dây ngắn nhất thì $x\in(0;30)$.}
+	{Chiều dài sợi dây nối từ cọc đến đỉnh cột cao $28\ \mathrm{m}$ là $\sqrt{1\,684+x^2}$.}
+	{\True Tổng chiều dài của dây là $\sqrt{144+x^2}+\sqrt{1\,684-60x+x^2}$.}
+	{Tổng chiều dài ngắn nhất của dây là $48{,}5\ \mathrm{m}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Cọc phải nằm giữa hai chân cột thì tổng chiều dài dây mới ngắn nhất nên $0<x<30$.
+			\item Cọc cách cột cao $28\ \mathrm{m}$ một khoảng $30-x$ nên sợi dây dài $\sqrt{28^2+(30-x)^2}=\sqrt{1\,684-60x+x^2}$.
+			\item Sợi dây còn lại dài $\sqrt{144+x^2}$, do đó tổng chiều dài đúng như biểu thức đã nêu.
+			\item Lấy điểm đối xứng của đỉnh cột thấp qua mặt đất, tổng ngắn nhất bằng $\sqrt{30^2+(12+28)^2}=50\ \mathrm{m}$ (khi $x=9$).
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P054-DS
+	% Mức: VD
+	Đường dây điện $110\ \mathrm{kV}$ kéo từ trạm phát (điểm $A$) trong đất liền ra đảo (điểm $C$). Biết $BC=60\ \mathrm{km}$, $AB=100\ \mathrm{km}$, $\widehat{ABC}=90^\circ$ như hình vẽ. Mỗi km dây điện dưới nước có chi phí là $5\,000$ USD, mỗi km dây điện trên bờ có chi phí là $3\,000$ USD. Đặt $x=AG$ (km).
+	\begin{center}\includegraphics[width=7cm]{images/T12C1B2-pp-f0a6b654.png}\end{center}
+	\choiceTF
+	{\True Khi $x=20\ \mathrm{km}$ thì đường dây điện nối từ $C$ về $G$ dài $100\ \mathrm{km}$.}
+	{\True Khi $x=20\ \mathrm{km}$ thì tổng chi phí mắc điện là $560\,000$ USD.}
+	{Tổng chi phí mắc điện nhỏ nhất khi $x=50\ \mathrm{km}$.}
+	{\True Tổng chi phí mắc điện nhỏ nhất là $540\,000$ USD.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $BG=80\ \mathrm{km}$ nên $CG=\sqrt{60^2+80^2}=100\ \mathrm{km}$.
+			\item Chi phí là $100\cdot 5\,000+20\cdot 3\,000=560\,000$ USD.
+			\item Chi phí $f(x)=5\,000\sqrt{60^2+(100-x)^2}+3\,000x$. $f'(x)=0\Leftrightarrow\dfrac{100-x}{\sqrt{60^2+(100-x)^2}}=\dfrac{3}{5}\Leftrightarrow 100-x=45\Leftrightarrow x=55$.
+			\item $f(55)=5\,000\cdot 75+3\,000\cdot 55=540\,000$ USD là giá trị nhỏ nhất.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P055-TLN
+	% Mức: TH
+	Từ một tấm bìa hình vuông có cạnh $60\ \mathrm{cm}$, người ta cắt bỏ bốn hình vuông nhỏ bằng nhau ở bốn góc rồi gập lên để được một chiếc hộp chữ nhật không có nắp. Để thể tích của chiếc hộp là lớn nhất thì độ dài cạnh của các hình vuông nhỏ bằng bao nhiêu centimét?
+	\shortans[oly]{10}
+	\loigiai{
+		Gọi $x$ (cm) là độ dài cạnh các hình vuông nhỏ, $0<x<30$. Thể tích hộp là $V(x)=(60-2x)^2x=4x^3-240x^2+3\,600x$.\\
+		$V'(x)=12x^2-480x+3\,600=0\Leftrightarrow x=10$ hoặc $x=30$ (loại).\\
+		$V'(x)$ đổi dấu từ dương sang âm khi qua $x=10$ nên thể tích lớn nhất khi $x=10\ \mathrm{cm}$ (khi đó $V=16\,000\ \mathrm{cm^3}$).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P056-TLN
+	% Mức: NB
+	Một loại thuốc được dùng cho một bệnh nhân. Biết rằng nồng độ thuốc trong máu của bệnh nhân sau khi tiêm vào cơ thể $t$ giờ được tính theo công thức $c(t)=\dfrac{t}{t^2+1}$ (mg/L). Sau khi tiêm thuốc bao nhiêu giờ thì nồng độ thuốc trong máu của bệnh nhân cao nhất?
+	\shortans[oly]{1}
+	\loigiai{
+		Ta có $c'(t)=\dfrac{1-t^2}{(t^2+1)^2}=0\Leftrightarrow t=1$ (vì $t>0$); $c'(t)$ đổi dấu từ dương sang âm khi qua $t=1$. Vậy nồng độ cao nhất sau $1$ giờ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P057-TLN
+	% Mức: TH
+	Một công ty sữa cần sản xuất các hộp đựng sữa dạng hình hộp chữ nhật có đáy là hình vuông, chứa được thể tích thực là $180\ \mathrm{ml}$. Chiều cao của hình hộp bằng bao nhiêu centimét để nguyên liệu sản xuất vỏ hộp là ít nhất (làm tròn kết quả đến hàng phần trăm)?
+	\shortans[oly]{5{,}65}
+	\loigiai{
+		Gọi $x$ (cm) là cạnh đáy, chiều cao là $h=\dfrac{180}{x^2}$. Diện tích toàn phần $S(x)=2x^2+\dfrac{720}{x}$.\\
+		$S'(x)=4x-\dfrac{720}{x^2}=0\Leftrightarrow x=\sqrt[3]{180}$. Khi đó $h=\sqrt[3]{180}\approx 5{,}65\ \mathrm{cm}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P058-TLN
+	% Mức: TH
+	Sau khi phát hiện một bệnh dịch, các chuyên gia y tế ước tính số người nhiễm bệnh kể từ ngày xuất hiện bệnh nhân đầu tiên đến ngày thứ $t$ là $f(t)=45t^2-t^3$. Nếu xem $f'(t)$ là tốc độ truyền bệnh (người/ngày) tại thời điểm $t$ thì tốc độ truyền bệnh lớn nhất vào ngày thứ bao nhiêu?
+	\shortans[oly]{15}
+	\loigiai{
+		Ta có $f'(t)=90t-3t^2=-3(t-15)^2+675\le 675$, dấu bằng xảy ra khi $t=15$. Vậy tốc độ truyền bệnh lớn nhất vào ngày thứ $15$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P059-TLN
+	% Mức: TH
+	Một sợi dây kim loại dài $60\ \mathrm{dm}$ được cắt thành hai đoạn. Đoạn dây thứ nhất uốn thành hình vuông cạnh $a$, đoạn dây thứ hai uốn thành đường tròn bán kính $r$. Để tổng diện tích của hình vuông và hình tròn nhỏ nhất thì tỉ số $\dfrac{a}{r}$ bằng bao nhiêu?
+	\begin{center}\includegraphics[width=6cm]{images/T12C1B2-pp-ffc20995.png}\end{center}
+	\shortans[oly]{2}
+	\loigiai{
+		Ta có $4a+2\pi r=60$ nên $a=\dfrac{30-\pi r}{2}$. Tổng diện tích $S(r)=\dfrac{(30-\pi r)^2}{4}+\pi r^2$.\\
+		$S'(r)=-\dfrac{\pi(30-\pi r)}{2}+2\pi r=0\Leftrightarrow 30-\pi r=4r$. Khi đó $a=\dfrac{4r}{2}=2r$, vậy $\dfrac{a}{r}=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P060-TLN
+	% Mức: VD
+	Cho hai vị trí $A,B$ cách nhau $615\ \mathrm{m}$, cùng nằm về một phía bờ sông như hình vẽ. Khoảng cách từ $A$ và từ $B$ đến bờ sông lần lượt là $118\ \mathrm{m}$ và $487\ \mathrm{m}$. Một người đi từ $A$ đến bờ sông để lấy nước mang về $B$. Đoạn đường ngắn nhất mà người đó có thể đi là bao nhiêu mét (làm tròn kết quả đến hàng đơn vị)?
+	\begin{center}\includegraphics[width=9cm]{images/T12C1B2-pp-4c188934.png}\end{center}
+	\shortans[oly]{780}
+	\loigiai{
+		Ta có $EF=\sqrt{615^2-(487-118)^2}=492\ \mathrm{m}$.\\
+		Gọi $A'$ là điểm đối xứng của $A$ qua bờ sông, $M$ là điểm lấy nước. Khi đó $AM+MB=A'M+MB\ge A'B$.\\
+		$A'B=\sqrt{EF^2+(118+487)^2}=\sqrt{492^2+605^2}\approx 780\ \mathrm{m}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P061-TLN
+	% Mức: TH
+	Mực nước của một hồ thủy điện lên xuống theo lượng nước mưa và các suối nước đổ về hồ. Tính từ thời điểm $8$ giờ sáng, độ sâu của mực nước trong hồ tính theo mét sau $t$ giờ được cho bởi công thức $h(t)=-\dfrac{1}{3}t^3+5t^2+24t$ $(t>0)$. Người ta xả nước khi mực nước trong hồ lên cao nhất và phải thông báo cho các hộ dân di dời trước khi xả nước $5$ giờ. Hỏi cần thông báo cho các hộ dân vào lúc mấy giờ trong ngày?
+	\shortans[oly]{15}
+	\loigiai{
+		Ta có $h'(t)=-t^2+10t+24=0\Leftrightarrow t=12$ (vì $t>0$); $h'(t)$ đổi dấu từ dương sang âm khi qua $t=12$ nên mực nước cao nhất sau $12$ giờ, tức là lúc $20$ giờ.\\
+		Vậy phải thông báo vào lúc $20-5=15$ giờ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P062-TLN
+	% Mức: VD
+	Nhà xe khoán cho hai tài xế An và Bình mỗi người lần lượt nhận $32$ lít và $72$ lít xăng trong một tháng. Biết rằng trong một ngày tổng số xăng cả hai người sử dụng là $10$ lít và số lít xăng mỗi người tiêu thụ trong các ngày là như nhau. Tổng số ngày ít nhất để hai tài xế sử dụng hết số xăng được khoán là bao nhiêu?
+	\shortans[oly]{20}
+	\loigiai{
+		Gọi $x$ (lít) là số xăng An sử dụng mỗi ngày, $0<x<10$. Tổng số ngày là $f(x)=\dfrac{32}{x}+\dfrac{72}{10-x}$.\\
+		$f'(x)=-\dfrac{32}{x^2}+\dfrac{72}{(10-x)^2}=0\Leftrightarrow\dfrac{10-x}{x}=\dfrac{3}{2}\Leftrightarrow x=4$.\\
+		Vậy tổng số ngày ít nhất là $f(4)=8+12=20$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P063-TLN
+	% Mức: NB
+	Độ giảm huyết áp của một bệnh nhân được cho bởi công thức $F(x)=\dfrac{1}{40}x^2(30-x)$, trong đó $x$ là liều lượng thuốc tiêm cho bệnh nhân ($x$ được tính bằng miligam). Liều lượng thuốc cần tiêm cho bệnh nhân để huyết áp giảm nhiều nhất là bao nhiêu miligam?
+	\shortans[oly]{20}
+	\loigiai{
+		Ta có $F'(x)=\dfrac{1}{40}(60x-3x^2)=0\Leftrightarrow x=20$ (vì $0<x<30$). $F'(x)$ đổi dấu từ dương sang âm khi qua $x=20$. Vậy liều lượng cần tiêm là $20$ miligam.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P064-TLN
+	% Mức: NB
+	Sau khi phát hiện ra dịch bệnh vi rút Zika, các chuyên gia y tế ước tính số người nhiễm bệnh kể từ khi xuất hiện bệnh nhân đầu tiên đến ngày thứ $t$ là $f(t)=15t^2-t^3$. Ta xem $f'(t)$ là tốc độ truyền bệnh (người/ngày) tại thời điểm $t$. Tốc độ truyền bệnh lớn nhất vào ngày thứ bao nhiêu?
+	\shortans[oly]{5}
+	\loigiai{
+		Ta có $f'(t)=30t-3t^2=-3(t-5)^2+75\le 75$, dấu bằng xảy ra khi $t=5$. Vậy tốc độ truyền bệnh lớn nhất vào ngày thứ $5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P065-TLN
+	% Mức: VDC
+	Một nhà động vật học nhận thấy sự tăng trưởng chiều dài của một con cá sấu trong $12$ tháng được mô hình hóa bằng hàm số $L(t)=3-a\cdot 3^{-kt}$, trong đó $t$ tính bằng tháng, $L$ tính bằng mét, $0\le t\le 12$. Ban đầu con cá sấu dài $1{,}8\ \mathrm{m}$ và sau $10$ tháng chiều dài của nó đo được là $2{,}6\ \mathrm{m}$. Một con cá sấu thứ hai được quan sát cùng thời điểm và sự tăng trưởng về chiều dài của nó được mô hình hóa bởi hàm số $L_2(t)=2{,}5-3^{-0{,}2t}$. Sự chênh lệch về chiều dài của hai con cá sấu nhỏ nhất bằng bao nhiêu centimét?
+	\shortans[oly]{14}
+	\loigiai{
+		$L(0)=3-a=1{,}8$ nên $a=1{,}2$. $L(10)=3-1{,}2\cdot 3^{-10k}=2{,}6$ nên $3^{-10k}=\dfrac{1}{3}$, suy ra $k=0{,}1$.\\
+		Đặt $u=3^{-0{,}1t}$, $u\in\left[3^{-1{,}2};1\right]$. Khi đó $L(t)-L_2(t)=0{,}5-1{,}2u+u^2=(u-0{,}6)^2+0{,}14\ge 0{,}14$.\\
+		Dấu bằng xảy ra khi $u=0{,}6$ (thỏa mãn vì $3^{-1{,}2}\approx 0{,}27$). Vậy chênh lệch nhỏ nhất là $0{,}14\ \mathrm{m}=14\ \mathrm{cm}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P066-TLN
+	% Mức: TH
+	Một người bán gạo muốn đóng một thùng tôn đựng gạo có thể tích không đổi bằng $8\ \mathrm{m^3}$, thùng tôn hình hộp chữ nhật có đáy là hình vuông, không nắp. Giá tôn làm đáy thùng là $100\,000$ đồng/$\mathrm{m^2}$, giá tôn làm thành xung quanh thùng là $50\,000$ đồng/$\mathrm{m^2}$. Hỏi cần đóng thùng với cạnh đáy bằng bao nhiêu mét để chi phí mua nguyên liệu là nhỏ nhất?
+	\shortans[oly]{2}
+	\loigiai{
+		Gọi $x$ (m) là cạnh đáy, chiều cao là $\dfrac{8}{x^2}$. Chi phí (nghìn đồng) là $f(x)=100x^2+50\cdot 4x\cdot\dfrac{8}{x^2}=100x^2+\dfrac{1\,600}{x}$.\\
+		$f'(x)=200x-\dfrac{1\,600}{x^2}=0\Leftrightarrow x^3=8\Leftrightarrow x=2$. Vậy cạnh đáy bằng $2\ \mathrm{m}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P067-TLN
+	% Mức: VD
+	Giám đốc một nhà hát đang phân vân trong việc xác định mức giá vé xem các chương trình. Theo ghi chép, nếu giá vé vào cửa là $20$ USD/người thì trung bình có $1\,000$ người đến xem. Nếu tăng thêm $1$ USD/người thì sẽ mất $100$ khách hàng, nếu giảm đi $1$ USD/người thì sẽ có thêm $100$ khách hàng. Biết rằng trung bình mỗi khách hàng còn đem lại $2$ USD lợi nhuận cho nhà hát trong các dịch vụ đi kèm. Giá vé vào cửa là bao nhiêu USD để thu nhập của nhà hát lớn nhất?
+	\shortans[oly]{14}
+	\loigiai{
+		Gọi $x$ (USD) là giá vé. Số khách là $1\,000-100(x-20)=3\,000-100x$. Thu nhập là $f(x)=(3\,000-100x)(x+2)=-100x^2+2\,800x+6\,000$.\\
+		$f(x)$ đạt giá trị lớn nhất khi $x=\dfrac{2\,800}{200}=14$. Vậy giá vé là $14$ USD.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P068-TLN
+	% Mức: VD
+	Cho hình thang cân có độ dài đáy nhỏ và hai cạnh bên đều bằng $1$ mét. Diện tích lớn nhất của hình thang đó bằng bao nhiêu mét vuông (làm tròn kết quả đến hàng phần mười)?
+	\shortans[oly]{1{,}3}
+	\loigiai{
+		Gọi $x$ (m) là hình chiếu của cạnh bên trên đáy lớn, $0<x<1$. Đáy lớn bằng $1+2x$, chiều cao bằng $\sqrt{1-x^2}$ nên $S(x)=(1+x)\sqrt{1-x^2}$.\\
+		$S'(x)=\dfrac{1-x-2x^2}{\sqrt{1-x^2}}=0\Leftrightarrow x=\dfrac{1}{2}$. Vậy $\max S=S\left(\dfrac{1}{2}\right)=\dfrac{3\sqrt{3}}{4}\approx 1{,}3\ \mathrm{m^2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P069-TLN
+	% Mức: VD
+	Nhà của ba bạn $A,B,C$ nằm ở ba vị trí tạo thành một tam giác vuông tại $B$ như hình vẽ, biết $AB=10\ \mathrm{km}$, $BC=25\ \mathrm{km}$ và ba bạn tổ chức họp mặt tại nhà bạn $C$. Bạn $B$ hẹn chở bạn $A$ tại vị trí $M$ trên đoạn đường $BC$. Từ nhà, bạn $A$ đi xe buýt thẳng đến điểm hẹn $M$ với tốc độ $30\ \mathrm{km/h}$ và từ $M$ hai bạn $A,B$ di chuyển đến nhà bạn $C$ theo đoạn đường $MC$ bằng xe máy với tốc độ $50\ \mathrm{km/h}$. Hỏi $5MB+3MC$ bằng bao nhiêu kilômét để bạn $A$ đến nhà bạn $C$ nhanh nhất?
+	\begin{center}\includegraphics[width=6cm]{images/T12C1B2-pp-301ebe7d.png}\end{center}
+	\shortans[oly]{90}
+	\loigiai{
+		Đặt $MB=x$ (km), $0\le x\le 25$. Thời gian bạn $A$ đi là $t(x)=\dfrac{\sqrt{100+x^2}}{30}+\dfrac{25-x}{50}$ (giờ).\\
+		$t'(x)=\dfrac{x}{30\sqrt{100+x^2}}-\dfrac{1}{50}=0\Leftrightarrow 5x=3\sqrt{100+x^2}\Leftrightarrow x=7{,}5$.\\
+		Khi đó $MC=17{,}5$ và $5MB+3MC=37{,}5+52{,}5=90\ \mathrm{km}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P070-TLN
+	% Mức: VD
+	Một công ty muốn làm một đường ống dẫn dầu từ một kho $A$ ở trên bờ biển đến một vị trí $B$ trên một hòn đảo. Hòn đảo cách bờ biển $6\ \mathrm{km}$. Gọi $C$ là điểm trên bờ sao cho $BC$ vuông góc với bờ biển. Khoảng cách từ $A$ đến $C$ là $9\ \mathrm{km}$. Người ta cần xác định một vị trí $D$ trên $AC$ để lắp ống dẫn theo đường gấp khúc $ADB$. Biết rằng giá để lắp đặt mỗi km đường ống trên bờ là $100$ triệu đồng và dưới nước là $260$ triệu đồng, tính khoảng cách $AD$ (đơn vị: km) để số tiền chi phí thấp nhất.
+	\shortans[oly]{6{,}5}
+	\loigiai{
+		Đặt $CD=x$ (km), $0\le x\le 9$. Chi phí (triệu đồng) là $f(x)=100(9-x)+260\sqrt{36+x^2}$.\\
+		$f'(x)=-100+\dfrac{260x}{\sqrt{36+x^2}}=0\Leftrightarrow 13x=5\sqrt{36+x^2}\Leftrightarrow x=2{,}5$.\\
+		Vậy $AD=9-2{,}5=6{,}5\ \mathrm{km}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P071-TLN
+	% Mức: VD
+	Anh Ba đang trên chiếc thuyền tại vị trí $A$ cách bờ sông $2\ \mathrm{km}$, anh dự định chèo thuyền vào bờ và tiếp tục chạy bộ theo một đường thẳng để đến một địa điểm $B$ nằm ven bờ sông, $B$ cách vị trí $O$ trên bờ gần với thuyền nhất là $4\ \mathrm{km}$ (hình vẽ). Biết rằng anh Ba chèo thuyền với vận tốc $6\ \mathrm{km/h}$ và chạy bộ trên bờ với vận tốc $10\ \mathrm{km/h}$. Khoảng thời gian ngắn nhất để anh Ba đi từ vị trí xuất phát đến được điểm $B$ là bao nhiêu phút?
+	\begin{center}\includegraphics[width=8cm]{images/T12C1B2-pp-c1da7b15.png}\end{center}
+	\shortans[oly]{40}
+	\loigiai{
+		Đặt $OP=x$ (km), $0\le x\le 4$. Thời gian đi là $t(x)=\dfrac{\sqrt{4+x^2}}{6}+\dfrac{4-x}{10}$ (giờ).\\
+		$t'(x)=\dfrac{x}{6\sqrt{4+x^2}}-\dfrac{1}{10}=0\Leftrightarrow 5x=3\sqrt{4+x^2}\Leftrightarrow x=1{,}5$.\\
+		$t(0)=\dfrac{11}{15}$, $t(1{,}5)=\dfrac{2}{3}$, $t(4)=\dfrac{\sqrt{5}}{3}$. Thời gian ngắn nhất là $\dfrac{2}{3}$ giờ, tức $40$ phút.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P072-TLN
+	% Mức: VD
+	Từ một miếng tôn dạng nửa hình tròn có bán kính $R=4\ \mathrm{dm}$, người ta muốn cắt ra một hình chữ nhật có một cạnh nằm trên đường kính. Hỏi diện tích lớn nhất của hình chữ nhật có thể cắt được là bao nhiêu đề-xi-mét vuông?
+	\shortans[oly]{16}
+	\loigiai{
+		Gọi $2x$ (dm) là cạnh nằm trên đường kính, $0<x<4$. Cạnh còn lại bằng $\sqrt{16-x^2}$ nên $S=2x\sqrt{16-x^2}\le x^2+(16-x^2)=16$.\\
+		Dấu bằng xảy ra khi $x=2\sqrt{2}$. Vậy diện tích lớn nhất là $16\ \mathrm{dm^2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P073-TLN
+	% Mức: VDC
+	Hai thành phố $A$ và $B$ cách nhau một con sông. Người ta xây dựng một cây cầu $EF$ bắc qua sông, biết rằng thành phố $A$ cách con sông một khoảng là $4\ \mathrm{km}$ và thành phố $B$ cách con sông một khoảng là $6\ \mathrm{km}$ (hình vẽ), $HE+KF=20\ \mathrm{km}$ và độ dài $EF$ không đổi. Hỏi phải xây cầu cách thành phố $A$ (độ dài $AE$) bao nhiêu kilômét để đường đi từ thành phố $A$ đến thành phố $B$ theo đường $AEFB$ là ngắn nhất (làm tròn kết quả đến hàng phần mười)?
+	\begin{center}\includegraphics[width=7cm]{images/T12C1B2-pp-1aa20058.png}\end{center}
+	\shortans[oly]{8{,}9}
+	\loigiai{
+		Đặt $HE=x$ (km), $0\le x\le 20$, khi đó $KF=20-x$. Vì $EF$ không đổi nên cần tìm giá trị nhỏ nhất của $f(x)=\sqrt{16+x^2}+\sqrt{36+(20-x)^2}$.\\
+		$f'(x)=0\Leftrightarrow\dfrac{x}{\sqrt{16+x^2}}=\dfrac{20-x}{\sqrt{36+(20-x)^2}}\Leftrightarrow\dfrac{x}{4}=\dfrac{20-x}{6}\Leftrightarrow x=8$.\\
+		Khi đó $AE=\sqrt{16+64}=4\sqrt{5}\approx 8{,}9\ \mathrm{km}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P074-TLN
+	% Mức: VDC
+	Bác nông dân có ba tấm lưới thép B40, mỗi tấm dài $\sqrt{\dfrac{700}{\sqrt{3}}}$ (m) và muốn rào một khu vườn có dạng hình thang cân $ABCD$ như trong hình vẽ. Khu vườn có $3$ mặt rào, mặt còn lại tiếp giáp với bờ sông nên không cần rào. Hỏi diện tích lớn nhất mà bác nông dân có thể rào được là bao nhiêu mét vuông?
+	\begin{center}\includegraphics[width=8cm]{images/T12C1B2-pp-e003cca9.png}\end{center}
+	\shortans[oly]{525}
+	\loigiai{
+		Đặt $a=AB=BC=AD$ và $x$ là độ dài hình chiếu của $AD$ trên $CD$, $0<x<a$. Diện tích hình thang là $S(x)=(a+x)\sqrt{a^2-x^2}$.\\
+		$S'(x)=\dfrac{a^2-ax-2x^2}{\sqrt{a^2-x^2}}=0\Leftrightarrow x=\dfrac{a}{2}$.\\
+		Vậy $\max S=\dfrac{3\sqrt{3}}{4}a^2=\dfrac{3\sqrt{3}}{4}\cdot\dfrac{700}{\sqrt{3}}=525\ \mathrm{m^2}$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C1B2-P075-TL
+	% Mức: TH
+	Ho ép khí quản co lại, ảnh hưởng đến tốc độ không khí đi vào khí quản. Tốc độ của không khí đi vào khí quản khi ho được cho bởi công thức $V=k(R-r)r^2$ với $0\le r<R$, trong đó $k$ là hằng số dương, $R$ là bán kính bình thường của khí quản, $r$ là bán kính khí quản khi ho. Hỏi bán kính khí quản khi ho bằng bao nhiêu thì tốc độ của không khí đi vào khí quản là lớn nhất?
+	\loigiai{
+		Ta có $V'(r)=k(2Rr-3r^2)=0\Leftrightarrow r=0$ hoặc $r=\dfrac{2R}{3}$.\\
+		$V'(r)>0$ trên $\left(0;\dfrac{2R}{3}\right)$ và $V'(r)<0$ trên $\left(\dfrac{2R}{3};R\right)$. Vậy tốc độ lớn nhất khi $r=\dfrac{2R}{3}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P076-TL
+	% Mức: TH
+	Người ta muốn mạ vàng cho một cái hộp có đáy hình vuông, không nắp, có thể tích là $4$ lít. Tìm kích thước của hộp đó để lượng vàng dùng mạ là ít nhất. Giả sử độ dày của lớp mạ tại mọi nơi trên mặt ngoài hộp là như nhau.
+	\loigiai{
+		Gọi $x$ (dm) là cạnh đáy, chiều cao là $h=\dfrac{4}{x^2}$ (dm). Diện tích cần mạ là $S(x)=x^2+4xh=x^2+\dfrac{16}{x}$.\\
+		$S'(x)=2x-\dfrac{16}{x^2}=0\Leftrightarrow x=2$. $S'(x)$ đổi dấu từ âm sang dương khi qua $x=2$.\\
+		Vậy hộp có cạnh đáy $2\ \mathrm{dm}$, chiều cao $1\ \mathrm{dm}$.
+	}
+\end{bt}

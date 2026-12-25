@@ -1,0 +1,127 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số · Tìm giá trị lớn nhất, nhỏ nhất của hàm số trên một khoảng
+% Số câu: 10
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{ex}
+	% ID: T12C1B2-P035-TN
+	% Mức: TH
+	Giá trị lớn nhất của hàm số $f(x)=\dfrac{1}{40}x^2(30-x)$ trên khoảng $(0;+\infty)$ bằng
+	\choice
+	{$20$}
+	{$24$}
+	{\True $100$}
+	{$30$}
+	\loigiai{
+		Ta có $f'(x)=\dfrac{1}{40}(60x-3x^2)=0\Leftrightarrow x=20$ (vì $x>0$). Dấu của $f'(x)$ đổi từ dương sang âm khi qua $x=20$ nên $\max\limits_{(0;+\infty)}f(x)=f(20)=100$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P036-TN
+	% Mức: TH
+	Giá trị nhỏ nhất của hàm số $y=x^3-6x^2+9x-1$ trên nửa khoảng $[-1;+\infty)$ bằng
+	\choice
+	{$1$}
+	{\True $-17$}
+	{$3$}
+	{$11$}
+	\loigiai{
+		Ta có $y'=3x^2-12x+9=0\Leftrightarrow x=1$ hoặc $x=3$; $y(-1)=-17$, $y(1)=3$, $y(3)=-1$ và $\lim\limits_{x\to+\infty}y=+\infty$. Vậy giá trị nhỏ nhất bằng $-17$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P037-TN
+	% Mức: TH
+	Giá trị nhỏ nhất của hàm số $y=x^2+\dfrac{2}{x}$ trên khoảng $(0;+\infty)$ bằng
+	\choice
+	{$2$}
+	{$5$}
+	{\True $3$}
+	{$4$}
+	\loigiai{
+		Theo bất đẳng thức Cauchy, $x^2+\dfrac{1}{x}+\dfrac{1}{x}\ge 3\sqrt[3]{x^2\cdot\dfrac{1}{x}\cdot\dfrac{1}{x}}=3$, dấu bằng xảy ra khi $x=1$. Vậy giá trị nhỏ nhất bằng $3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P038-TN
+	% Mức: TH
+	Giá trị nhỏ nhất của hàm số $f(x)=x^2+\dfrac{2\,000}{x}$ trên khoảng $\left(0;10\sqrt{5}\right)$ bằng
+	\choice
+	{$310$}
+	{$250$}
+	{$320$}
+	{\True $300$}
+	\loigiai{
+		Ta có $f'(x)=2x-\dfrac{2\,000}{x^2}=0\Leftrightarrow x=10$. $f'(x)$ đổi dấu từ âm sang dương khi qua $x=10$ nên giá trị nhỏ nhất là $f(10)=300$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P039-TN
+	% Mức: TH
+	Giá trị lớn nhất của hàm số $f(x)=\dfrac{x}{x^2+1}$ trên khoảng $(0;+\infty)$ bằng
+	\choice
+	{$2$}
+	{\True $\dfrac{1}{2}$}
+	{$\dfrac{1}{4}$}
+	{$4$}
+	\loigiai{
+		Với $x>0$ ta có $x^2+1\ge 2x$ nên $f(x)\le\dfrac{1}{2}$, dấu bằng xảy ra khi $x=1$. Vậy giá trị lớn nhất bằng $\dfrac{1}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P040-TLN
+	% Mức: TH
+	Tìm giá trị nhỏ nhất của hàm số $y=-x+3-\dfrac{1}{x+2}$ trên nửa khoảng $[-4;-2)$.
+	\shortans[oly]{7}
+	\loigiai{
+		Ta có $y=5+\left[-(x+2)\right]+\dfrac{1}{-(x+2)}$. Vì $x<-2$ nên $-(x+2)>0$, theo bất đẳng thức Cauchy $y\ge 5+2=7$.\\
+		Dấu bằng xảy ra khi $-(x+2)=1\Leftrightarrow x=-3\in[-4;-2)$. Vậy giá trị nhỏ nhất bằng $7$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P041-TLN
+	% Mức: TH
+	Tìm giá trị nhỏ nhất $m$ của hàm số $f(x)=\sqrt{x+\dfrac{1}{x}}$ trên khoảng $(0;+\infty)$ (làm tròn kết quả đến chữ số thập phân thứ hai).
+	\shortans[oly]{1{,}41}
+	\loigiai{
+		Với $x>0$ ta có $x+\dfrac{1}{x}\ge 2$, dấu bằng xảy ra khi $x=1$. Vậy $m=\sqrt{2}\approx 1{,}41$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C1B2-P042-TL
+	% Mức: TH
+	Tìm giá trị lớn nhất và giá trị nhỏ nhất (nếu có) của hàm số $y=x-2+\dfrac{1}{x}$ trên khoảng $(0;+\infty)$.
+	\loigiai{
+		Ta có $y'=1-\dfrac{1}{x^2}=0\Leftrightarrow x=1$ (vì $x>0$).\\
+		$\lim\limits_{x\to 0^+}y=+\infty$, $\lim\limits_{x\to+\infty}y=+\infty$. Hàm số nghịch biến trên $(0;1)$ và đồng biến trên $(1;+\infty)$.\\
+		Vậy $\min\limits_{(0;+\infty)}y=y(1)=0$; hàm số không có giá trị lớn nhất trên khoảng $(0;+\infty)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P043-TL
+	% Mức: TH
+	Tìm giá trị nhỏ nhất của hàm số $y=3x+\dfrac{4}{x^2}$ trên khoảng $(0;+\infty)$.
+	\loigiai{
+		Theo bất đẳng thức Cauchy, $y=\dfrac{3x}{2}+\dfrac{3x}{2}+\dfrac{4}{x^2}\ge 3\sqrt[3]{\dfrac{3x}{2}\cdot\dfrac{3x}{2}\cdot\dfrac{4}{x^2}}=3\sqrt[3]{9}$.\\
+		Dấu bằng xảy ra khi $\dfrac{3x}{2}=\dfrac{4}{x^2}\Leftrightarrow x=\dfrac{2}{\sqrt[3]{3}}$. Vậy giá trị nhỏ nhất bằng $3\sqrt[3]{9}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P044-TL
+	% Mức: NB
+	Tìm giá trị lớn nhất của hàm số $y=x-\dfrac{1}{x}$ trên nửa khoảng $(0;3]$.
+	\loigiai{
+		Ta có $y'=1+\dfrac{1}{x^2}>0$ nên hàm số đồng biến trên $(0;3]$. Vậy $\max\limits_{(0;3]}y=y(3)=\dfrac{8}{3}$.
+	}
+\end{bt}

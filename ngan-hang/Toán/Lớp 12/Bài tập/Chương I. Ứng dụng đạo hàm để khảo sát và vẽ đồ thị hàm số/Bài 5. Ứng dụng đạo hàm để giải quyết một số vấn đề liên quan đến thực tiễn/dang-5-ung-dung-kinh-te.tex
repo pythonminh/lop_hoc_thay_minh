@@ -1,0 +1,290 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn · Ứng dụng đạo hàm trong kinh tế
+% Số câu: 21
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{ex}
+	% ID: T12C1B5-P027-TN
+	% Mức: VD
+	Một xe khách chở tối đa được $60$ hành khách một chuyến. Nếu một chuyến chở được $m$ hành khách thì giá tiền cho mỗi hành khách được tính là $\left(300-\dfrac{5m}{2}\right)^2$ (đồng). Số hành khách trên mỗi chuyến xe để nhà xe thu được nhiều tiền nhất là
+	\choice
+	{$30$}
+	{\True $40$}
+	{$50$}
+	{$60$}
+	\loigiai{
+		Số tiền thu được là $f(m)=m\left(300-\dfrac{5m}{2}\right)^2$, $0\le m\le 60$.\\
+		$f'(m)=\left(300-\dfrac{5m}{2}\right)\left(300-\dfrac{15m}{2}\right)=0\Leftrightarrow m=40$ (vì $m\le 60$).\\
+		$f(40)=1\,600\,000>f(60)=1\,350\,000$. Vậy cần chở $40$ hành khách.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P028-TN
+	% Mức: VD
+	Một doanh nghiệp bán xe gắn máy, trong đó có loại xe A bán ế nhất với giá mua vào mỗi chiếc xe là $26$ triệu đồng và bán ra $30$ triệu đồng, với giá bán này thì số lượng bán một năm là $600$ chiếc. Theo tính toán, nếu giảm $1$ triệu đồng mỗi chiếc thì số lượng xe bán ra trong một năm sẽ tăng thêm $200$ chiếc. Hỏi cửa hàng định giá bán loại xe đó bao nhiêu thì lợi nhuận thu được là lớn nhất?
+	\choice
+	{$29$ triệu đồng}
+	{$27{,}5$ triệu đồng}
+	{\True $29{,}5$ triệu đồng}
+	{$27$ triệu đồng}
+	\loigiai{
+		Gọi $x$ (triệu đồng) là số tiền giảm, $0\le x\le 4$. Lợi nhuận là $f(x)=(4-x)(600+200x)=-200x^2+200x+2\,400$, lớn nhất khi $x=0{,}5$. Vậy giá bán là $29{,}5$ triệu đồng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P029-TN
+	% Mức: VD
+	Một công ty du lịch dự định tổ chức một tua xuyên Việt. Nếu giá tua là $2$ triệu đồng thì sẽ có khoảng $150$ người tham gia. Để kích thích mọi người tham gia, công ty quyết định giảm giá và cứ mỗi lần giảm giá tua $100$ nghìn đồng thì sẽ có thêm $20$ người tham gia. Hỏi công ty phải bán giá tua là bao nhiêu để doanh thu từ tua là lớn nhất?
+	\choice
+	{\True $1\,375\,000$ đồng}
+	{$3\,781\,250$ đồng}
+	{$2\,500\,000$ đồng}
+	{$3\,000\,000$ đồng}
+	\loigiai{
+		Gọi $x$ (triệu đồng) là giá tua. Số người tham gia là $150+20\cdot\dfrac{2-x}{0{,}1}=550-200x$. Doanh thu là $f(x)=x(550-200x)=-200x^2+550x$, lớn nhất khi $x=\dfrac{550}{400}=1{,}375$. Vậy giá tua là $1\,375\,000$ đồng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P030-DS
+	% Mức: VD
+	Giả sử chi phí tiền xăng $C$ (nghìn đồng) khi xe đi được $100\ \mathrm{km}$ phụ thuộc vào tốc độ trung bình $v\ \mathrm{(km/h)}$ trên cả đoạn đường theo công thức $C(v)=\dfrac{16\,000}{v}+\dfrac{5}{2}v$ $(0<v\le 120)$. Biển báo trong hình vẽ là biển báo tốc độ tối đa cho phép $50\ \mathrm{km/h}$.
+	\begin{center}\includegraphics[width=3cm]{images/T12C1B5-pp-3c6f610d.png}\end{center}
+	\choiceTF
+	{\True Nếu tài xế lái xe với tốc độ trung bình là $40\ \mathrm{km/h}$ thì chi phí tiền xăng là $500$ nghìn đồng.}
+	{$C'(v)=\dfrac{16\,000}{v^2}+\dfrac{5}{2}$ (với $0<v<120$).}
+	{Nếu tài xế lái xe với tốc độ càng lớn thì chi phí tiền xăng càng giảm.}
+	{\True Nếu xe đi trên đường có biển báo như hình vẽ và tài xế tuân thủ luật giao thông thì chi phí tiền xăng tối thiểu khi đi hết $100\ \mathrm{km}$ trên đoạn đường này là $445$ nghìn đồng.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $C(40)=400+100=500$ (nghìn đồng).
+			\item $C'(v)=-\dfrac{16\,000}{v^2}+\dfrac{5}{2}$.
+			\item $C'(v)=0\Leftrightarrow v=80$. Khi $v>80$ thì $C'(v)>0$ nên chi phí tăng theo tốc độ.
+			\item Trên $(0;50]$ có $C'(v)<0$ nên chi phí nhỏ nhất là $C(50)=320+125=445$ (nghìn đồng).
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P031-DS
+	% Mức: VD
+	Chi phí nhiên liệu của một chiếc tàu chạy trên sông được chia làm hai phần. Phần thứ nhất không phụ thuộc vào vận tốc và bằng $480$ nghìn đồng trên $1$ giờ. Phần thứ hai tỉ lệ thuận với lập phương của vận tốc, khi $v=10\ \mathrm{km/h}$ thì phần thứ hai bằng $30$ nghìn đồng/giờ.
+	\choiceTF
+	{\True Khi vận tốc $v=10\ \mathrm{km/h}$ thì chi phí nhiên liệu cho phần thứ nhất trên $1\ \mathrm{km}$ đường sông là $48\,000$ đồng.}
+	{Hàm số xác định tổng chi phí nhiên liệu (nghìn đồng) trên $1\ \mathrm{km}$ đường sông với vận tốc $x\ \mathrm{(km/h)}$ là $f(x)=\dfrac{480}{x}+0{,}03x^3$.}
+	{\True Khi vận tốc $v=30\ \mathrm{km/h}$ thì tổng chi phí nhiên liệu trên $1\ \mathrm{km}$ đường sông là $43\,000$ đồng.}
+	{\True Vận tốc của tàu để tổng chi phí nhiên liệu trên $1\ \mathrm{km}$ đường sông nhỏ nhất là $v=20\ \mathrm{km/h}$.}
+	\loigiai{
+		Phần thứ hai trên $1$ giờ là $kx^3$ với $k\cdot 10^3=30$ nên $k=0{,}03$. Thời gian đi $1\ \mathrm{km}$ là $\dfrac{1}{x}$ giờ.
+		\begin{itemchoice}
+			\item $\dfrac{480}{10}=48$ (nghìn đồng).
+			\item $f(x)=\dfrac{1}{x}\left(480+0{,}03x^3\right)=\dfrac{480}{x}+0{,}03x^2$.
+			\item $f(30)=16+27=43$ (nghìn đồng).
+			\item $f'(x)=-\dfrac{480}{x^2}+0{,}06x=0\Leftrightarrow x^3=8\,000\Leftrightarrow x=20$; $f'(x)$ đổi dấu từ âm sang dương khi qua $x=20$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P032-DS
+	% Mức: VD
+	Tại một cơ sở sản xuất nước tinh khiết, nếu mỗi ngày cơ sở này sản xuất $x\ \mathrm{(m^3)}$ nước tinh khiết thì phải chi phí các khoản sau: $5$ triệu đồng chi phí cố định; $0{,}15$ triệu đồng cho mỗi mét khối sản phẩm; $0{,}0005x^2$ triệu đồng chi phí bảo dưỡng máy móc. Biết công suất tối đa mỗi ngày của cơ sở này là $200\ \mathrm{m^3}$. Gọi $C(x)$ là chi phí sản xuất $x\ \mathrm{(m^3)}$ sản phẩm mỗi ngày và $\overline{c}(x)$ là chi phí trung bình mỗi mét khối sản phẩm.
+	\choiceTF
+	{\True $C(x)=0{,}0005x^2+0{,}15x+5$.}
+	{\True $\overline{c}(x)=0{,}0005x+0{,}15+\dfrac{5}{x}$.}
+	{Chi phí sản xuất $100\ \mathrm{m^3}$ nước tinh khiết là $20$ triệu đồng.}
+	{\True Chi phí trung bình giảm dần khi sản lượng nước tinh khiết trong ngày tăng nhưng không vượt quá $100\ \mathrm{m^3}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Tổng ba khoản chi phí là $5+0{,}15x+0{,}0005x^2$.
+			\item $\overline{c}(x)=\dfrac{C(x)}{x}=0{,}0005x+0{,}15+\dfrac{5}{x}$.
+			\item $C(100)=5+15+5=25$ (triệu đồng).
+			\item $\overline{c}'(x)=0{,}0005-\dfrac{5}{x^2}<0\Leftrightarrow 0<x<100$ nên chi phí trung bình giảm trên $(0;100)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P033-TLN
+	% Mức: TH
+	Một ban tổ chức nhận thấy: nếu giá mỗi vé xem bóng đá là $100$ nghìn đồng thì trung bình có $27\,000$ khán giả; nếu giảm giá vé $10$ nghìn đồng thì có thêm $3\,000$ khán giả. Giả sử số khán giả là hàm số bậc nhất của giá vé. Hỏi giá vé là bao nhiêu nghìn đồng thì doanh thu bán vé lớn nhất?
+	\shortans[oly]{95}
+	\loigiai{
+		Gọi $p$ (nghìn đồng) là giá vé. Số khán giả là $x=27\,000+300(100-p)=57\,000-300p$.\\
+		Doanh thu là $R(p)=p(57\,000-300p)=-300p^2+57\,000p$; $R'(p)=-600p+57\,000=0\Leftrightarrow p=95$. Vậy giá vé là $95$ nghìn đồng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P034-TLN
+	% Mức: TH
+	Giả sử chi phí tiền xăng $C$ (đồng) phụ thuộc tốc độ trung bình $v\ \mathrm{(km/h)}$ theo công thức $C(v)=\dfrac{5\,400}{v}+\dfrac{3}{2}v$ $(0<v\le 120)$. Tài xế xe tải lái xe với tốc độ trung bình là bao nhiêu km/h để tiết kiệm tiền xăng nhất?
+	\shortans[oly]{60}
+	\loigiai{
+		Ta có $C'(v)=-\dfrac{5\,400}{v^2}+\dfrac{3}{2}=0\Leftrightarrow v^2=3\,600\Leftrightarrow v=60$; $C'(v)$ đổi dấu từ âm sang dương khi qua $v=60$. Vậy tốc độ cần tìm là $60\ \mathrm{km/h}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P035-TLN
+	% Mức: TH
+	Giả sử một công ty du lịch bán tour với giá là $x$ (triệu đồng)/khách thì doanh thu sẽ được biểu diễn qua hàm số $f(x)=-200x^2+550x$. Công ty phải bán giá tour cho một khách là bao nhiêu triệu đồng để doanh thu là lớn nhất (làm tròn kết quả đến hàng phần trăm)?
+	\shortans[oly]{1{,}38}
+	\loigiai{
+		Ta có $f'(x)=-400x+550=0\Leftrightarrow x=1{,}375$. Vậy giá tour khoảng $1{,}38$ triệu đồng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P036-TLN
+	% Mức: TH
+	Một công ty bất động sản có $50$ căn hộ cho thuê. Biết rằng nếu cho thuê mỗi căn hộ với giá $x$ đồng mỗi tháng thì lợi nhuận của công ty được biểu diễn bởi hàm số $F(x)=-\dfrac{x^2}{50\,000}+90x$ (đồng). Công ty cần cho thuê mỗi căn hộ với giá bao nhiêu triệu đồng mỗi tháng để lợi nhuận cao nhất?
+	\shortans[oly]{2{,}25}
+	\loigiai{
+		Ta có $F'(x)=-\dfrac{x}{25\,000}+90=0\Leftrightarrow x=2\,250\,000$. Vậy giá thuê là $2{,}25$ triệu đồng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P037-TLN
+	% Mức: TH
+	Bộ phận sản xuất của một công ty xác định chi phí để sản xuất $x$ sản phẩm được cho bởi biểu thức $T(x)=x^2+20x+4\,000$ (nghìn đồng). Nếu $x$ sản phẩm đều được bán hết và giá bán mỗi sản phẩm là $150$ nghìn đồng thì lợi nhuận lớn nhất mà công ty thu được là bao nhiêu nghìn đồng?
+	\shortans[oly]{225}
+	\loigiai{
+		Lợi nhuận là $L(x)=150x-T(x)=-x^2+130x-4\,000=-(x-65)^2+225\le 225$, dấu bằng xảy ra khi $x=65$. Vậy lợi nhuận lớn nhất là $225$ nghìn đồng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P038-TLN
+	% Mức: VD
+	Giả sử doanh số (tính bằng số sản phẩm) của một sản phẩm mới (trong vòng một số năm nhất định) tuân theo quy luật logistic được mô hình hóa bằng hàm số $f(t)=\dfrac{5\,000}{1+5e^{-t}}$, $t\ge 0$, trong đó thời gian $t$ được tính bằng năm, kể từ khi phát hành sản phẩm mới. Khi đó, đạo hàm $f'(t)$ biểu thị tốc độ bán hàng. Hỏi sau khi phát hành bao nhiêu năm thì tốc độ bán hàng là lớn nhất (làm tròn kết quả đến hàng phần mười)?
+	\shortans[oly]{1{,}6}
+	\loigiai{
+		Ta có $f'(t)=\dfrac{25\,000e^{-t}}{(1+5e^{-t})^2}$. Đặt $u=5e^{-t}>0$ thì $f'(t)=5\,000\cdot\dfrac{u}{(1+u)^2}\le 1\,250$, dấu bằng xảy ra khi $u=1$.\\
+		Khi đó $5e^{-t}=1\Leftrightarrow t=\ln 5\approx 1{,}6$ (năm).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P039-TLN
+	% Mức: VDC
+	Một công ty công nghệ cung cấp gói lưu trữ dữ liệu doanh nghiệp với giá niêm yết $200\,000$ đồng/tháng và đang có $400$ khách hàng. Cứ giảm giá $10\,000$ đồng thì sẽ có thêm $50$ khách hàng mới. Chi phí vận hành $C(n)$ (nghìn đồng) phụ thuộc vào số lượng khách hàng $n$ theo công thức $C(n)=28n+0{,}01n^2+15\,000$. Công ty cần chốt giá bán bao nhiêu nghìn đồng để lợi nhuận đạt mức tối đa?
+	\shortans[oly]{160}
+	\loigiai{
+		Gọi $p$ (nghìn đồng) là giá bán, số khách hàng là $n=400+5(200-p)=1\,400-5p$, suy ra $p=280-0{,}2n$.\\
+		Lợi nhuận là $L(n)=n(280-0{,}2n)-28n-0{,}01n^2-15\,000=-0{,}21n^2+252n-15\,000$, lớn nhất khi $n=600$.\\
+		Vậy giá bán là $p=280-120=160$ (nghìn đồng).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P040-TLN
+	% Mức: VDC
+	Một doanh nghiệp sản xuất đồ gỗ nội thất cần mỗi ngày $5$ khối gỗ để làm các sản phẩm. Chi phí một lần vận chuyển gỗ từ cơ sở cung cấp đến nơi sản xuất là $8$ triệu đồng, chi phí lưu kho của $1$ khối gỗ là $200$ nghìn đồng trên $1$ ngày. Mỗi lần vận chuyển, gỗ được đưa đến đầu ngày làm việc và lượng gỗ được vận chuyển vừa đủ cho doanh nghiệp sử dụng từ ngày hôm đó cho đến lần vận chuyển tiếp theo. Hỏi doanh nghiệp cần vận chuyển gỗ mấy ngày một lần để chi phí trung bình trong một ngày là nhỏ nhất?
+	\shortans[oly]{4}
+	\loigiai{
+		Gọi $x$ là số ngày giữa hai lần vận chuyển ($x\in\mathbb{N}^*$). Lượng gỗ trong kho ở đầu các ngày lần lượt là $5x;5(x-1);\ldots;5$ (khối) nên chi phí lưu kho là $0{,}2\cdot 5\cdot\dfrac{x(x+1)}{2}$ (triệu đồng).\\
+		Chi phí trung bình một ngày là $f(x)=\dfrac{8}{x}+\dfrac{x+1}{2}\ge 2\sqrt{\dfrac{8}{x}\cdot\dfrac{x}{2}}+\dfrac{1}{2}=4{,}5$, dấu bằng xảy ra khi $\dfrac{8}{x}=\dfrac{x}{2}\Leftrightarrow x=4$.\\
+		Vậy cần vận chuyển $4$ ngày một lần.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P041-TLN
+	% Mức: VDC
+	Một doanh nghiệp sản xuất độc quyền một loại sản phẩm. Giả sử khi sản xuất và bán hết $x$ sản phẩm $(0<x\le 2\,500)$, tổng số tiền doanh nghiệp thu được là $f(x)=2\,026x-x^2$ và tổng chi phí là $g(x)=x^2+1\,438x-1\,209$ (đơn vị: nghìn đồng). Giả sử mức thuế phụ thu trên một đơn vị sản phẩm bán được là $t$ (nghìn đồng) $(0<t<320)$. Giá trị của $t$ bằng bao nhiêu nghìn đồng để nhà nước nhận được số tiền thuế phụ thu lớn nhất và doanh nghiệp cũng nhận được lợi nhuận lớn nhất theo mức thuế phụ thu đó?
+	\shortans[oly]{294}
+	\loigiai{
+		Lợi nhuận sau thuế là $L(x)=f(x)-g(x)-tx=-2x^2+(588-t)x+1\,209$, lớn nhất khi $x=\dfrac{588-t}{4}$.\\
+		Khi đó tiền thuế là $T(t)=t\cdot\dfrac{588-t}{4}$, lớn nhất khi $t=294$ (thỏa mãn $0<t<320$).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P042-TLN
+	% Mức: VDC
+	Để hạn chế vi phạm thời gian làm việc, giám đốc công ty quyết định xử lí bằng cách phạt tiền. Trong một tháng, tỉ lệ công nhân vi phạm đúng $k$ lần $(1\le k\le 2)$ là $t_k=\dfrac{N_k}{N}$ (trong đó $N_k$ là số công nhân vi phạm đúng $k$ lần, $N$ là tổng số công nhân). Nếu mỗi công nhân nộp phạt $x$ nghìn đồng $(60\le x\le 300)$ khi vi phạm lần thứ nhất và nộp phạt $x-20$ nghìn đồng khi vi phạm lần thứ hai thì $t_1=\dfrac{36}{x+10}$ và $t_2=\dfrac{4}{x-30}$ (không có công nhân nào vi phạm quá hai lần). Biết rằng $N$ không đổi và bằng $2\,400$. Tổng số tiền nộp phạt trong một tháng ít nhất là bao nhiêu triệu đồng (làm tròn kết quả đến hàng đơn vị)?
+	\shortans[oly]{103}
+	\loigiai{
+		Người vi phạm đúng một lần nộp $x$, người vi phạm đúng hai lần nộp $x+(x-20)=2x-20$ (nghìn đồng). Tổng tiền phạt là $T(x)=2\,400\left[\dfrac{36x}{x+10}+\dfrac{8(x-10)}{x-30}\right]$.\\
+		$T'(x)=2\,400\left[\dfrac{360}{(x+10)^2}-\dfrac{160}{(x-30)^2}\right]=0\Leftrightarrow 3(x-30)=2(x+10)\Leftrightarrow x=110$.\\
+		$T(60)\approx 106\,057$; $T(110)=2\,400\cdot 43=103\,200$; $T(300)\approx 104\,241$ (nghìn đồng). Vậy số tiền ít nhất khoảng $103$ triệu đồng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P043-TLN
+	% Mức: VD
+	Một công ty bất động sản có $50$ căn hộ cho thuê. Biết rằng nếu cho thuê mỗi căn hộ với giá $2\,000\,000$ đồng mỗi tháng thì mọi căn hộ đều có người thuê và cứ mỗi lần tăng giá cho thuê mỗi căn hộ $100\,000$ đồng mỗi tháng thì có thêm $2$ căn hộ bị bỏ trống. Muốn có thu nhập cao nhất, công ty phải cho thuê mỗi căn hộ với giá bao nhiêu triệu đồng mỗi tháng?
+	\shortans[oly]{2{,}25}
+	\loigiai{
+		Gọi $x$ là số lần tăng giá $0{,}1$ triệu đồng. Thu nhập là $f(x)=(2+0{,}1x)(50-2x)=-0{,}2x^2+x+100$ (triệu đồng), lớn nhất khi $x=2{,}5$.\\
+		Vậy giá thuê là $2+0{,}25=2{,}25$ triệu đồng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P044-TLN
+	% Mức: VDC
+	Một công ty kinh doanh dịch vụ nghỉ dưỡng nhận thấy rằng: nếu áp dụng mức giá $3$ triệu đồng/người/ngày thì mỗi tháng có $140$ khách đến nghỉ và mỗi khách sẽ nghỉ $12$ ngày. Cứ tăng giá thêm $500$ nghìn đồng/người/ngày thì hằng tháng số khách đến nghỉ sẽ giảm đi $6$ người và thời gian lưu trú của mỗi khách cũng giảm $2$ ngày. Ngược lại, cứ giảm $500$ nghìn đồng/người/ngày thì hằng tháng số khách sẽ tăng thêm $6$ người và thời gian lưu trú của mỗi khách cũng tăng thêm $2$ ngày. Hỏi công ty cần áp dụng mức giá bao nhiêu triệu đồng/người/ngày để lợi nhuận hằng tháng là lớn nhất, biết tổng chi phí công ty phải chi cho một ngày lưu trú của mỗi khách là $2$ triệu đồng và mức giá không được vượt quá $10$ triệu đồng/người/ngày (làm tròn kết quả đến hàng phần trăm)?
+	\shortans[oly]{3{,}82}
+	\loigiai{
+		Gọi $x$ là số lần tăng giá $0{,}5$ triệu đồng ($x<0$ nếu giảm giá), $-2<x<6$. Lợi nhuận là\\
+		$f(x)=(1+0{,}5x)(140-6x)(12-2x)=6x^3-164x^2+488x+1\,680$.\\
+		$f'(x)=18x^2-328x+488=0\Leftrightarrow x=\dfrac{82-\sqrt{4\,528}}{9}\approx 1{,}634$ (vì $-2<x<6$); $f'(x)$ đổi dấu từ dương sang âm.\\
+		Vậy mức giá là $3+0{,}5\cdot 1{,}634\approx 3{,}82$ triệu đồng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P045-TLN
+	% Mức: VD
+	Một công ty chuyên sản xuất dụng cụ thể thao nhận được đơn đặt hàng sản xuất $8\,000$ quả bóng rổ. Công ty có một số máy móc, mỗi máy có khả năng sản xuất $30$ quả bóng rổ trong một giờ. Chi phí thiết lập mỗi máy là $200$ nghìn đồng. Sau khi thiết lập, quá trình sản xuất sẽ diễn ra hoàn toàn tự động và chỉ cần có người giám sát. Chi phí trả cho người giám sát là $192$ nghìn đồng mỗi giờ. Công ty cần sử dụng bao nhiêu máy để chi phí hoạt động đạt mức thấp nhất?
+	\shortans[oly]{16}
+	\loigiai{
+		Gọi $x$ là số máy. Thời gian sản xuất là $\dfrac{8\,000}{30x}$ (giờ). Chi phí (nghìn đồng) là $f(x)=200x+192\cdot\dfrac{8\,000}{30x}=200x+\dfrac{51\,200}{x}$.\\
+		$f'(x)=200-\dfrac{51\,200}{x^2}=0\Leftrightarrow x^2=256\Leftrightarrow x=16$. Vậy cần sử dụng $16$ máy.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C1B5-P046-TL
+	% Mức: VD
+	Một nhà phân tích thị trường làm việc cho một công ty sản xuất thiết bị gia dụng nhận thấy rằng nếu công ty sản xuất và bán $x$ chiếc máy xay sinh tố hằng tháng thì lợi nhuận thu được (nghìn đồng) là $P(x)=-0{,}3x^3+36x^2+1\,800x-48\,000$, $x\ge 0$.
+	\begin{enumerate}
+	\item Khi chỉ sản xuất một vài máy xay sinh tố, công ty sẽ bị lỗ (vì lúc này lợi nhuận âm). Hỏi hằng tháng công ty phải sản xuất ít nhất bao nhiêu chiếc máy xay sinh tố để hoà vốn?
+	\item Lợi nhuận lớn nhất mà công ty có thể đạt được là bao nhiêu? Công ty có nên sản xuất $200$ chiếc máy xay sinh tố hằng tháng hay không?
+	\end{enumerate}
+	\loigiai{
+		Ta có $P'(x)=-0{,}9x^2+72x+1\,800=0\Leftrightarrow x=100$ (vì $x\ge 0$). Hàm số đồng biến trên $(0;100)$ và nghịch biến trên $(100;+\infty)$.
+		\begin{enumerate}
+		\item $P(0)=-48\,000<0$, $P(20)=0$ và $P(x)$ đồng biến trên $(0;100)$. Vậy công ty phải sản xuất ít nhất $20$ chiếc để hoà vốn.
+		\item Lợi nhuận lớn nhất là $P(100)=192\,000$ (nghìn đồng), tức là $192$ triệu đồng, khi sản xuất $100$ chiếc. Vì $P(200)=-648\,000<0$ nên công ty không nên sản xuất $200$ chiếc mỗi tháng.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-P047-TL
+	% Mức: VD
+	Nhà máy $A$ chuyên sản xuất một loại sản phẩm cho nhà máy $B$. Hai nhà máy thỏa thuận rằng, hằng tháng $A$ cung cấp cho $B$ số lượng sản phẩm theo đơn đặt hàng của $B$ (tối đa $100$ tấn sản phẩm). Nếu số lượng đặt hàng là $x$ tấn sản phẩm thì giá bán cho mỗi tấn sản phẩm là $P(x)=45-0{,}001x^2$ (triệu đồng). Chi phí để $A$ sản xuất $x$ tấn sản phẩm trong một tháng là $C(x)=100+30x$ triệu đồng (gồm $100$ triệu đồng chi phí cố định và $30$ triệu đồng cho mỗi tấn sản phẩm).
+	\begin{enumerate}
+	\item Tính chi phí để $A$ sản xuất $10$ tấn sản phẩm trong một tháng.
+	\item Tính số tiền $A$ thu được khi bán $10$ tấn sản phẩm cho $B$.
+	\item Xác định hàm số biểu thị lợi nhuận mà $A$ thu được khi bán $x$ tấn sản phẩm $(0\le x\le 100)$ cho $B$.
+	\item $A$ bán cho $B$ khoảng bao nhiêu tấn sản phẩm mỗi tháng thì thu được lợi nhuận lớn nhất?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+		\item $C(10)=100+300=400$ (triệu đồng).
+		\item Số tiền thu được là $10\cdot P(10)=10\cdot 44{,}9=449$ (triệu đồng).
+		\item $L(x)=x(45-0{,}001x^2)-(100+30x)=-0{,}001x^3+15x-100$ (triệu đồng).
+		\item $L'(x)=-0{,}003x^2+15=0\Leftrightarrow x=50\sqrt{2}\approx 70{,}7$; $L'(x)$ đổi dấu từ dương sang âm. Vậy $A$ bán khoảng $70{,}7$ tấn sản phẩm mỗi tháng thì lợi nhuận lớn nhất.
+		\end{enumerate}
+	}
+\end{bt}

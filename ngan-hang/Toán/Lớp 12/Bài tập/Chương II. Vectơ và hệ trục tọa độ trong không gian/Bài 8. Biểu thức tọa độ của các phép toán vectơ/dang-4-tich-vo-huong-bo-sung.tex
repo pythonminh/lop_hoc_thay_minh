@@ -1,0 +1,394 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương II. Vectơ và hệ trục tọa độ trong không gian
+% Bài: Bài 8. Biểu thức tọa độ của các phép toán vectơ · Tích vô hướng và ứng dụng (bổ sung)
+% Số câu: 28
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{ex}
+	% ID: T12C2B8-P024-TN
+	% Mức: NB
+	Trong không gian $Oxyz$, cho $\vec{u}=\vec{i}+3\vec{j}-2\vec{k}$ và $\vec{v}=(2;-1;1)$. Tính $\vec{u}\cdot\vec{v}$.
+	\choice
+	{\True $\vec{u}\cdot\vec{v}=-3$}
+	{$\vec{u}\cdot\vec{v}=1$}
+	{$\vec{u}\cdot\vec{v}=2$}
+	{$\vec{u}\cdot\vec{v}=5\sqrt{2}$}
+	\loigiai{
+		Ta có $\vec{u}=(1;3;-2)$ nên $\vec{u}\cdot\vec{v}=1\cdot 2+3\cdot(-1)+(-2)\cdot 1=-3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P025-TN
+	% Mức: NB
+	Trong không gian $Oxyz$, cho điểm $A(2;2;1)$. Tính độ dài đoạn thẳng $OA$.
+	\choice
+	{$OA=\sqrt{5}$}
+	{$OA=5$}
+	{\True $OA=3$}
+	{$OA=9$}
+	\loigiai{
+		Ta có $OA=\sqrt{2^2+2^2+1^2}=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P026-TN
+	% Mức: NB
+	Trong không gian $Oxyz$, cho hai điểm $A(1;-3;1)$, $B(3;0;-2)$. Tính độ dài đoạn thẳng $AB$.
+	\choice
+	{$26$}
+	{$22$}
+	{$\sqrt{26}$}
+	{\True $\sqrt{22}$}
+	\loigiai{
+		Ta có $\overrightarrow{AB}=(2;3;-3)$ nên $AB=\sqrt{4+9+9}=\sqrt{22}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P027-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho các vectơ $\vec{u}=2\vec{i}-2\vec{j}+\vec{k}$, $\vec{v}=(m;2;m+1)$ với $m$ là tham số thực. Có bao nhiêu giá trị của $m$ để $\left|\vec{u}\right|=\left|\vec{v}\right|$?
+	\choice
+	{$0$}
+	{$1$}
+	{\True $2$}
+	{$3$}
+	\loigiai{
+		$\left|\vec{u}\right|=\left|\vec{v}\right|\Leftrightarrow 9=m^2+4+(m+1)^2\Leftrightarrow 2m^2+2m-4=0\Leftrightarrow m=1$ hoặc $m=-2$. Vậy có $2$ giá trị.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P028-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho hai vectơ $\vec{a}=(2;1;0)$ và $\vec{b}=(-1;0;-2)$. Tính $\cos\left(\vec{a},\vec{b}\right)$.
+	\choice
+	{$\cos\left(\vec{a},\vec{b}\right)=-\dfrac{2}{25}$}
+	{\True $\cos\left(\vec{a},\vec{b}\right)=-\dfrac{2}{5}$}
+	{$\cos\left(\vec{a},\vec{b}\right)=\dfrac{2}{25}$}
+	{$\cos\left(\vec{a},\vec{b}\right)=\dfrac{2}{5}$}
+	\loigiai{
+		Ta có $\cos\left(\vec{a},\vec{b}\right)=\dfrac{2\cdot(-1)+1\cdot 0+0\cdot(-2)}{\sqrt{5}\cdot\sqrt{5}}=-\dfrac{2}{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P029-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho tam giác $ABC$ biết $A(1;3;0)$, $B(-2;-2;0)$, $C(3;1;0)$. Tính côsin góc $A$ của tam giác.
+	\choice
+	{$\cos A=\dfrac{2}{\sqrt{17}}$}
+	{\True $\cos A=\dfrac{1}{\sqrt{17}}$}
+	{$\cos A=-\dfrac{2}{\sqrt{17}}$}
+	{$\cos A=-\dfrac{1}{\sqrt{17}}$}
+	\loigiai{
+		Ta có $\overrightarrow{AB}=(-3;-5;0)$, $\overrightarrow{AC}=(2;-2;0)$ nên $\cos A=\dfrac{-6+10}{\sqrt{34}\cdot\sqrt{8}}=\dfrac{4}{4\sqrt{17}}=\dfrac{1}{\sqrt{17}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P030-TN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho các điểm $A(5;1;5)$, $B(4;3;2)$, $C(-3;-2;1)$. Điểm $I(a;b;c)$ là tâm đường tròn ngoại tiếp tam giác $ABC$. Tính $a+2b+c$.
+	\choice
+	{$1$}
+	{\True $3$}
+	{$6$}
+	{$-9$}
+	\loigiai{
+		Ta có $\overrightarrow{BA}=(1;-2;3)$, $\overrightarrow{BC}=(-7;-5;-1)$, $\overrightarrow{BA}\cdot\overrightarrow{BC}=-7+10-3=0$ nên tam giác $ABC$ vuông tại $B$.\\
+		Tâm $I$ là trung điểm $AC$: $I\left(1;-\dfrac{1}{2};3\right)$. Vậy $a+2b+c=1-1+3=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P031-DS
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(0;-1;1)$, $B(-2;1;-1)$, $C(-1;3;2)$.
+	\choiceTF
+	{$\overrightarrow{AB}=(-2;2;0)$.}
+	{\True $ABCD$ là hình bình hành khi $D(1;1;4)$.}
+	{\True $I(-1;0;0)$ là trung điểm của đoạn thẳng $AB$.}
+	{Tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{AC}=4$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\overrightarrow{AB}=(-2;2;-2)$.
+			\item $\overrightarrow{AD}=\overrightarrow{BC}=(1;2;3)$ nên $D(1;1;4)$.
+			\item $I\left(\dfrac{0-2}{2};\dfrac{-1+1}{2};\dfrac{1-1}{2}\right)=(-1;0;0)$.
+			\item $\overrightarrow{AC}=(-1;4;1)$ nên $\overrightarrow{AB}\cdot\overrightarrow{AC}=2+8-2=8$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P032-DS
+	% Mức: TH
+	Trong không gian $Oxyz$, cho ba vectơ $\vec{a}=(2;1;0)$, $\vec{b}=(-1;0;-2)$, $\vec{c}=(1;7;2)$.
+	\choiceTF
+	{\True $2\vec{a}=(4;2;0)$.}
+	{$\cos\left(\vec{a},\vec{b}\right)=\dfrac{2}{5}$.}
+	{\True $\vec{a}+\vec{b}-\vec{c}=(0;-6;-4)$.}
+	{$\vec{a}$ cùng phương với $\vec{c}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $2\vec{a}=(2\cdot 2;2\cdot 1;2\cdot 0)=(4;2;0)$.
+			\item $\cos\left(\vec{a},\vec{b}\right)=\dfrac{-2}{\sqrt{5}\cdot\sqrt{5}}=-\dfrac{2}{5}$.
+			\item $\vec{a}+\vec{b}-\vec{c}=(2-1-1;1+0-7;0-2-2)=(0;-6;-4)$.
+			\item $\dfrac{1}{2}\ne\dfrac{7}{1}$ nên hai vectơ không cùng phương.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P033-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho ba điểm $A(3;5;-1)$, $B(7;x;1)$, $C(9;2;y)$.
+	\choiceTF
+	{\True Nếu ba điểm $A,\ B,\ C$ thẳng hàng thì $x+y=5$.}
+	{Nếu $G\left(\dfrac{19}{3};\dfrac{8}{3};3\right)$ là trọng tâm tam giác $ABC$ thì $x=1;\ y=3$.}
+	{\True Nếu $x=13,\ y=-1$ thì tam giác $ABC$ vuông tại $A$.}
+	{\True Tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{AC}=-3x+2y+41$.}
+	\loigiai{
+		Ta có $\overrightarrow{AB}=(4;x-5;2)$, $\overrightarrow{AC}=(6;-3;y+1)$.
+		\begin{itemchoice}
+			\item Ba điểm thẳng hàng khi $\overrightarrow{AC}=\dfrac{3}{2}\overrightarrow{AB}$, suy ra $x-5=-2$, $y+1=3$. Do đó $x=3$, $y=2$ và $x+y=5$.
+			\item $\dfrac{5+x+2}{3}=\dfrac{8}{3}$ và $\dfrac{-1+1+y}{3}=3$ nên $x=1$, $y=9$.
+			\item Khi đó $\overrightarrow{AB}\cdot\overrightarrow{AC}=-39-2+41=0$ nên tam giác $ABC$ vuông tại $A$.
+			\item $\overrightarrow{AB}\cdot\overrightarrow{AC}=24-3(x-5)+2(y+1)=-3x+2y+41$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P034-DS
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho tứ diện $ABCD$ biết $A(2;3;2)$, $B(6;-1;-2)$, $C(-1;-4;3)$, $D(1;6;-5)$.
+	\choiceTF
+	{$\overrightarrow{AB}=(1;-1;-1)$.}
+	{$\overrightarrow{AB}\cdot\overrightarrow{AC}=-4$.}
+	{\True Tổng chu vi các mặt của tứ diện xấp xỉ $106{,}95$.}
+	{\True Điểm $M$ trên cạnh $CD$ sao cho tam giác $AMB$ có chu vi nhỏ nhất là $M(0;1;-1)$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\overrightarrow{AB}=(4;-4;-4)$.
+			\item $\overrightarrow{AC}=(-3;-7;1)$ nên $\overrightarrow{AB}\cdot\overrightarrow{AC}=-12+28-4=12$.
+			\item $AB=\sqrt{48}$, $AC=\sqrt{59}$, $AD=\sqrt{59}$, $BC=\sqrt{83}$, $BD=\sqrt{83}$, $CD=\sqrt{168}$. Mỗi cạnh thuộc hai mặt nên tổng chu vi bằng $2\left(\sqrt{48}+2\sqrt{59}+2\sqrt{83}+\sqrt{168}\right)\approx 106{,}95$.
+			\item $\overrightarrow{CD}=(2;10;-8)$, $\overrightarrow{AB}\cdot\overrightarrow{CD}=8-40+32=0$ nên $AB\perp CD$. Mặt phẳng qua $AB$ vuông góc với $CD$ cắt $CD$ tại $M$; khi đó $MA,\ MB$ cùng ngắn nhất. Từ $\overrightarrow{AM}\cdot\overrightarrow{CD}=0$ với $\overrightarrow{CM}=t\overrightarrow{CD}$ ta được $t=\dfrac{1}{2}$, $M(0;1;-1)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P035-DS
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho hình vuông $ABCD$ có $B(3;0;8)$, $D(-5;-4;0)$.
+	\choiceTF
+	{Tâm $I$ của hình vuông $ABCD$ có tọa độ là $I(-1;-2;-4)$.}
+	{\True Biết $\overrightarrow{BA}+\overrightarrow{BC}=(a;b;c)$. Khi đó $a+b-c$ bằng $-4$.}
+	{Diện tích của hình vuông $ABCD$ bằng $144$ (đơn vị diện tích).}
+	{\True Biết đỉnh $A(m;n;0)$ với $m,\ n\in\mathbb{Z}$. Khi đó $\left|\overrightarrow{CA}+\overrightarrow{CB}\right|$ bằng $6\sqrt{10}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $I$ là trung điểm $BD$ nên $I(-1;-2;4)$.
+			\item $\overrightarrow{BA}+\overrightarrow{BC}=\overrightarrow{BD}=(-8;-4;-8)$ nên $a+b-c=-8-4+8=-4$.
+			\item $BD=\sqrt{64+16+64}=12$ nên diện tích bằng $\dfrac{BD^2}{2}=72$.
+			\item $\overrightarrow{IA}=(m+1;n+2;-4)$, $\overrightarrow{IA}\cdot\overrightarrow{BD}=0$ và $IA=6$ cho $n+2=8-2(m+1)$ và $(m+1)^2+(n+2)^2=20$. Vì $m,\ n\in\mathbb{Z}$ nên $m=1$, $n=2$: $A(1;2;0)$, $C(-3;-6;8)$. $\overrightarrow{CA}+\overrightarrow{CB}=(10;14;-8)$ có độ dài $\sqrt{360}=6\sqrt{10}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P036-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho tam giác $ABC$, biết $A(5;3;-1)$, $B(2;3;-4)$, $C(3;1;-2)$.
+	\choiceTF
+	{\True Trung điểm của đoạn $AB$ là $I\left(\dfrac{7}{2};3;-\dfrac{5}{2}\right)$.}
+	{\True Tam giác $ABC$ vuông cân tại $C$.}
+	{\True Bán kính đường tròn ngoại tiếp tam giác $ABC$ là $\dfrac{3\sqrt{2}}{2}$.}
+	{Bán kính đường tròn nội tiếp tam giác $ABC$ bằng $9+2\sqrt{6}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $I\left(\dfrac{5+2}{2};\dfrac{3+3}{2};\dfrac{-1-4}{2}\right)=\left(\dfrac{7}{2};3;-\dfrac{5}{2}\right)$.
+			\item $\overrightarrow{CA}=(2;2;1)$, $\overrightarrow{CB}=(-1;2;-2)$: $CA=CB=3$ và $\overrightarrow{CA}\cdot\overrightarrow{CB}=-2+4-2=0$.
+			\item $AB=3\sqrt{2}$ là cạnh huyền nên $R=\dfrac{AB}{2}=\dfrac{3\sqrt{2}}{2}$.
+			\item $r=\dfrac{CA+CB-AB}{2}=\dfrac{6-3\sqrt{2}}{2}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P037-TLN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho tam giác $ABC$ có $A(1;0;0)$, $B(0;0;1)$, $C(2;1;1)$. Diện tích của tam giác $ABC$ bằng bao nhiêu (kết quả làm tròn đến hàng phần trăm)?
+	\shortans[oly]{1{,}22}
+	\loigiai{
+		Ta có $\overrightarrow{AB}=(-1;0;1)$, $\overrightarrow{AC}=(1;1;1)$, $\overrightarrow{AB}\cdot\overrightarrow{AC}=0$ nên tam giác $ABC$ vuông tại $A$.\\
+		$S=\dfrac{1}{2}AB\cdot AC=\dfrac{1}{2}\sqrt{2}\cdot\sqrt{3}=\dfrac{\sqrt{6}}{2}\approx 1{,}22$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P038-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho ba vectơ $\vec{a}=(1;m;2)$, $\vec{b}=(m+1;2;1)$, $\vec{c}=(0;m-2;2)$. Tính tổng các giá trị thực của tham số $m$ để $\left|\vec{a}+\vec{b}\right|=\left|\vec{c}\right|$.
+	\shortans[oly]{-12}
+	\loigiai{
+		Ta có $\vec{a}+\vec{b}=(m+2;m+2;3)$. Do đó $2(m+2)^2+9=(m-2)^2+4\Leftrightarrow m^2+12m+9=0$.\\
+		Phương trình có $\Delta'=27>0$ nên có hai nghiệm với tổng bằng $-12$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P039-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho hai điểm $A(0;2;-2)$, $B(2;2;-4)$. Giả sử $I(a;b;c)$ là tâm đường tròn ngoại tiếp tam giác $OAB$. Tính $T=a^2+b^2+c^2$.
+	\shortans[oly]{8}
+	\loigiai{
+		Vì $I\in(OAB)$ nên $\overrightarrow{OI}=x\overrightarrow{OA}+y\overrightarrow{OB}=(2y;2x+2y;-2x-4y)$.\\
+		$IO=IA\Leftrightarrow\overrightarrow{OI}\cdot\overrightarrow{OA}=\dfrac{OA^2}{2}=4$ và $IO=IB\Leftrightarrow\overrightarrow{OI}\cdot\overrightarrow{OB}=\dfrac{OB^2}{2}=12$. Với $\overrightarrow{OA}\cdot\overrightarrow{OB}=12$ ta có hệ $8x+12y=4$, $12x+24y=12$, suy ra $x=-1$, $y=1$.\\
+		Vậy $I(2;0;-2)$ và $T=8$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P040-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho hình thang $ABCD$ vuông tại $A$ và $B$. Ba đỉnh $A(1;2;1)$, $B(2;0;-1)$, $C(6;1;0)$. Hình thang có diện tích bằng $6\sqrt{2}$. Giả sử đỉnh $D(a;b;c)$. Tính $a+b+c$.
+	\shortans[oly]{6}
+	\loigiai{
+		Ta có $\overrightarrow{AB}=(1;-2;-2)$, $AB=3$; $\overrightarrow{BC}=(4;1;1)$, $BC=3\sqrt{2}$.\\
+		$\dfrac{(AD+BC)\cdot AB}{2}=6\sqrt{2}$ nên $AD=4\sqrt{2}-3\sqrt{2}=\sqrt{2}=\dfrac{1}{3}BC$. Do đó $\overrightarrow{AD}=\dfrac{1}{3}\overrightarrow{BC}=\left(\dfrac{4}{3};\dfrac{1}{3};\dfrac{1}{3}\right)$.\\
+		$D\left(\dfrac{7}{3};\dfrac{7}{3};\dfrac{4}{3}\right)$, vậy $a+b+c=6$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P041-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho hai điểm $A(2;2;1)$, $B\left(-\dfrac{8}{3};\dfrac{4}{3};\dfrac{8}{3}\right)$. Biết $I(a;b;c)$ là tâm đường tròn nội tiếp của tam giác $OAB$. Tính $S=a+b+c$.
+	\shortans[oly]{2}
+	\loigiai{
+		Ta có $OA=3$, $OB=4$, $AB=5$.\\
+		$I$ là tâm đường tròn nội tiếp nên $AB\cdot\overrightarrow{IO}+OB\cdot\overrightarrow{IA}+OA\cdot\overrightarrow{IB}=\vec{0}$, suy ra $\overrightarrow{OI}=\dfrac{4\overrightarrow{OA}+3\overrightarrow{OB}}{12}=(0;1;1)$. Vậy $S=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P042-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho hai điểm $A(5;0;0)$, $B(3;4;0)$ và điểm $C$ nằm trên trục $Oz$. Gọi $H$ là trực tâm tam giác $ABC$. Khi $C$ di chuyển trên trục $Oz$ thì $H$ luôn thuộc một đường tròn cố định. Tính bán kính của đường tròn đó, kết quả làm tròn đến hàng phần trăm.
+	\shortans[oly]{0{,}56}
+	\loigiai{
+		Vì $OA=OB=5$ nên $CA=CB$. Gọi $K(4;2;0)$ là trung điểm $AB$ thì $CK\perp AB$, $OK\perp AB$, do đó $AB\perp(OCK)$ và $H\in CK$.\\
+		Gọi $E$ là trực tâm tam giác $OAB$, $E\in OK$. Ta có $AE\perp OB$, $AE\perp OC$ nên $AE\perp(OBC)$, suy ra $AE\perp BC$. Kết hợp $AH\perp BC$ được $BC\perp(AEH)$ nên $BC\perp EH$. Mặt khác $AB\perp EH$ (vì $EH\subset(OCK)$) nên $EH\perp(ABC)$, suy ra $EH\perp HK$.\\
+		Vậy $H$ thuộc đường tròn đường kính $EK$ trong mặt phẳng $(OCK)$. Với $E(4t;2t;0)$: $\overrightarrow{AE}\cdot\overrightarrow{OB}=3(4t-5)+8t=0$ nên $t=\dfrac{3}{4}$, $E\left(3;\dfrac{3}{2};0\right)$.\\
+		$R=\dfrac{EK}{2}=\dfrac{\sqrt{5}}{4}\approx 0{,}56$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P043-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho tam giác $ABC$ có $I$ là tâm đường tròn ngoại tiếp. Tính giá trị $OI^2$ biết $A(2;2;-2)$, $B(6;-4;2)$, $C(8;-2;0)$.
+	\shortans[oly]{17}
+	\loigiai{
+		Ta có $\overrightarrow{CA}=(-6;4;-2)$, $\overrightarrow{CB}=(-2;-2;2)$. $\overrightarrow{CA}\cdot\overrightarrow{CB}=12-8-4=0$ nên tam giác $ABC$ vuông tại $C$.\\
+		$I$ là trung điểm $AB$: $I(4;-1;0)$. Vậy $OI^2=16+1=17$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P044-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho bốn điểm $A(4;1;0)$, $B(4;6;6)$, $C(5;6;2)$, $D(7;2;14)$ và điểm $M(a;b;c)$ thỏa mãn $MA=3$, $MB=6$, $MC=5$, $MD=13$. Khoảng cách từ điểm $M$ đến điểm $O$ bằng bao nhiêu (kết quả làm tròn đến hàng phần trăm)?
+	\shortans[oly]{3{,}46}
+	\loigiai{
+		$MA^2=9$, $MB^2=36$, $MC^2=25$, $MD^2=169$. Lấy $MB^2,\ MC^2,\ MD^2$ trừ $MA^2$:\\
+		$5b+6c=22$; $a+5b+2c=16$; $3a+b+14c=36$.\\
+		Giải hệ được $a=b=c=2$ (thỏa mãn $MA=3$). Vậy $OM=2\sqrt{3}\approx 3{,}46$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C2B8-P045-TL
+	% Mức: TH
+	Trong không gian $Oxyz$, cho tam giác $ABC$ biết $A(1;0;-2)$, $B(2;1;-1)$, $C(1;-2;2)$. Tìm chu vi của tam giác $ABC$.
+	\loigiai{
+		$AB=\sqrt{1+1+1}=\sqrt{3}$; $BC=\sqrt{1+9+9}=\sqrt{19}$; $CA=\sqrt{0+4+16}=2\sqrt{5}$.\\
+		Chu vi bằng $\sqrt{3}+\sqrt{19}+2\sqrt{5}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-P046-TL
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật và $SA$ vuông góc với $(ABCD)$. Giả sử $SA=2$, $AB=3$, $AD=4$. Xét hệ tọa độ $Oxyz$ với $O$ trùng $A$ và các tia $Ox,\ Oy,\ Oz$ lần lượt trùng với các tia $AB,\ AD,\ AS$.
+	\begin{center}\includegraphics[width=6cm]{images/T12C2B8-pp-0e034bf7.png}\end{center}
+	\begin{enumerate}
+	\item Xác định tọa độ của các điểm $S,\ A,\ B,\ C,\ D$.
+	\item Tính $BD$ và $SC$.
+	\item Tính $\left(\overrightarrow{BD},\overrightarrow{SC}\right)$ (làm tròn đến hàng phần mười của độ).
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+		\item $A(0;0;0)$, $B(3;0;0)$, $D(0;4;0)$, $C(3;4;0)$, $S(0;0;2)$.
+		\item $\overrightarrow{BD}=(-3;4;0)$ nên $BD=5$; $\overrightarrow{SC}=(3;4;-2)$ nên $SC=\sqrt{29}$.
+		\item $\cos\left(\overrightarrow{BD},\overrightarrow{SC}\right)=\dfrac{-9+16}{5\sqrt{29}}=\dfrac{7}{5\sqrt{29}}$, suy ra $\left(\overrightarrow{BD},\overrightarrow{SC}\right)\approx 74{,}9^\circ$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-P047-TL
+	% Mức: VD
+	Trong không gian $Oxyz$, cho hai điểm $A(1;2;-1)$ và $B(0;-2;3)$. Tìm tọa độ chân đường cao kẻ từ đỉnh $O$ của tam giác $OAB$.
+	\loigiai{
+		Gọi $H$ là chân đường cao. $\overrightarrow{AB}=(-1;-4;4)$, $\overrightarrow{AH}=t\overrightarrow{AB}$ nên $H(1-t;2-4t;-1+4t)$.\\
+		$\overrightarrow{OH}\cdot\overrightarrow{AB}=0\Leftrightarrow -(1-t)-4(2-4t)+4(-1+4t)=0\Leftrightarrow 33t=13\Leftrightarrow t=\dfrac{13}{33}$.\\
+		Vậy $H\left(\dfrac{20}{33};\dfrac{14}{33};\dfrac{19}{33}\right)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-P048-TL
+	% Mức: VD
+	Trong không gian $Oxyz$, cho hai vectơ $\vec{a}=(2;1;-2)$, $\vec{b}=\left(0;-\sqrt{2};\sqrt{2}\right)$. Tìm tất cả giá trị của $m$ để hai vectơ $\vec{u}=2\vec{a}+3m\vec{b}$ và $\vec{v}=m\vec{a}-\vec{b}$ vuông góc với nhau.
+	\loigiai{
+		Ta có $\vec{a}^2=9$, $\vec{b}^2=4$, $\vec{a}\cdot\vec{b}=-3\sqrt{2}$.\\
+		$\vec{u}\cdot\vec{v}=2m\vec{a}^2+(3m^2-2)\vec{a}\cdot\vec{b}-3m\vec{b}^2=6m-3\sqrt{2}(3m^2-2)$.\\
+		$\vec{u}\cdot\vec{v}=0\Leftrightarrow 3\sqrt{2}m^2-2m-2\sqrt{2}=0\Leftrightarrow m=\dfrac{\sqrt{2}\pm\sqrt{26}}{6}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-P049-TL
+	% Mức: VD
+	Trong không gian $Oxyz$, cho vectơ $\vec{u}=(1;1;-2)$, $\vec{v}=(1;0;m)$. Tìm $m$ để góc giữa hai vectơ $\vec{u},\vec{v}$ bằng $45^\circ$.
+	\loigiai{
+		Ta có $\dfrac{1-2m}{\sqrt{6}\cdot\sqrt{1+m^2}}=\dfrac{\sqrt{2}}{2}\Leftrightarrow 1-2m=\sqrt{3(1+m^2)}$.\\
+		Điều kiện $m\le\dfrac{1}{2}$, bình phương hai vế: $m^2-4m-2=0\Leftrightarrow m=2\pm\sqrt{6}$. Đối chiếu điều kiện, $m=2-\sqrt{6}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-P050-TL
+	% Mức: TH
+	Trong không gian $Oxyz$, cho các điểm $A(2;-5;0)$, $B(-1;1;3)$, $C(3;3;0)$. Tìm tọa độ điểm $D$ trên trục hoành sao cho $AD=BC$.
+	\loigiai{
+		Gọi $D(x;0;0)$. $BC=\sqrt{16+4+9}=\sqrt{29}$; $AD=\sqrt{(x-2)^2+25}$.\\
+		$AD=BC\Leftrightarrow (x-2)^2=4\Leftrightarrow x=4$ hoặc $x=0$. Vậy $D(4;0;0)$ hoặc $D(0;0;0)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-P051-TL
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;-1)$, $B(0;3;1)$, $C(3;2;0)$. Tính diện tích tam giác $ABC$.
+	\loigiai{
+		Ta có $\overrightarrow{AB}=(-1;1;2)$, $\overrightarrow{AC}=(2;0;1)$; $AB^2=6$, $AC^2=5$, $\overrightarrow{AB}\cdot\overrightarrow{AC}=0$ nên tam giác $ABC$ vuông tại $A$.\\
+		Vậy $S=\dfrac{1}{2}AB\cdot AC=\dfrac{\sqrt{30}}{2}$.
+	}
+\end{bt}

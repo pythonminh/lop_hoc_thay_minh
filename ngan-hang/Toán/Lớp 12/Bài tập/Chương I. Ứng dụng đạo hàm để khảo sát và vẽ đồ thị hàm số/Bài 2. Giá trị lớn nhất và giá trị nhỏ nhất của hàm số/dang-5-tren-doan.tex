@@ -1,0 +1,298 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số · Tìm giá trị lớn nhất, nhỏ nhất của hàm số trên một đoạn
+% Số câu: 22
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{ex}
+	% ID: T12C1B2-P013-TN
+	% Mức: NB
+	Giá trị nhỏ nhất của hàm số $f(x)=x^2-3x$ trên đoạn $[0;2]$ bằng
+	\choice
+	{\True $-\dfrac{9}{4}$}
+	{$-\dfrac{3}{2}$}
+	{$0$}
+	{$5$}
+	\loigiai{
+		Ta có $f'(x)=2x-3=0\Leftrightarrow x=\dfrac{3}{2}\in(0;2)$; $f(0)=0$, $f\left(\dfrac{3}{2}\right)=-\dfrac{9}{4}$, $f(2)=-2$. Vậy $\min\limits_{[0;2]}f(x)=-\dfrac{9}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P014-TN
+	% Mức: NB
+	Giá trị nhỏ nhất của hàm số $f(x)=x^2-7x+3$ trên đoạn $[0;9]$ bằng
+	\choice
+	{$3$}
+	{\True $-\dfrac{37}{4}$}
+	{$21$}
+	{$-\dfrac{37}{2}$}
+	\loigiai{
+		Ta có $f'(x)=2x-7=0\Leftrightarrow x=\dfrac{7}{2}$; $f(0)=3$, $f\left(\dfrac{7}{2}\right)=-\dfrac{37}{4}$, $f(9)=21$. Vậy $\min\limits_{[0;9]}f(x)=-\dfrac{37}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P015-TN
+	% Mức: NB
+	Giá trị lớn nhất của hàm số $f(x)=-x^2-4x+3$ trên đoạn $[0;4]$ bằng
+	\choice
+	{\True $3$}
+	{$-\dfrac{37}{4}$}
+	{$21$}
+	{$-\dfrac{37}{2}$}
+	\loigiai{
+		Ta có $f'(x)=-2x-4<0$ với mọi $x\in[0;4]$ nên hàm số nghịch biến trên $[0;4]$. Vậy $\max\limits_{[0;4]}f(x)=f(0)=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P016-TN
+	% Mức: TH
+	Giá trị lớn nhất của hàm số $y=x(30-2x)(80-2x)$ trên đoạn $[5;10]$ bằng
+	\choice
+	{\True $\dfrac{200\,000}{27}$}
+	{$\dfrac{20\,000}{27}$}
+	{$6\,000$}
+	{$7\,000$}
+	\loigiai{
+		Ta có $y=4x^3-220x^2+2\,400x$, $y'=12x^2-440x+2\,400=0\Leftrightarrow x=\dfrac{20}{3}$ hoặc $x=30$ (loại).\\
+		$y(5)=7\,000$, $y\left(\dfrac{20}{3}\right)=\dfrac{200\,000}{27}\approx 7\,407$, $y(10)=6\,000$. Vậy giá trị lớn nhất bằng $\dfrac{200\,000}{27}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P017-DS
+	% Mức: TH
+	Cho hàm số $y=f(x)=x^4-2x^2-2$.
+	\choiceTF
+	{Giá trị lớn nhất của hàm số trên $\mathbb{R}$ là $-2$.}
+	{\True Giá trị nhỏ nhất của hàm số trên $\mathbb{R}$ là $-3$.}
+	{\True Tập giá trị của hàm số là $[-3;+\infty)$.}
+	{\True Trên đoạn $[0;1]$, $\max y=f(x_A)=y_A$ và $\min y=f(x_B)=y_B$. Độ dài $AB=\sqrt{2}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Vì $\lim\limits_{x\to+\infty}y=+\infty$ nên hàm số không có giá trị lớn nhất trên $\mathbb{R}$.
+			\item Ta có $y=(x^2-1)^2-3\ge -3$, dấu bằng xảy ra khi $x=\pm 1$.
+			\item Hàm số liên tục, có giá trị nhỏ nhất bằng $-3$ và tiến tới $+\infty$ nên tập giá trị là $[-3;+\infty)$.
+			\item Trên $[0;1]$ hàm số nghịch biến nên $A(0;-2)$, $B(1;-3)$. Do đó $AB=\sqrt{1^2+(-1)^2}=\sqrt{2}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P018-DS
+	% Mức: VD
+	Cho hàm số $y=f(x)=(x^2-3x+1)e^x$.
+	\choiceTF
+	{\True Giá trị lớn nhất của hàm số trên đoạn $[1;4]$ là $5e^4$.}
+	{Giá trị nhỏ nhất của hàm số trên đoạn $[1;4]$ là $-e$.}
+	{Giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[3;5]$ lần lượt là $e^3$ và $11e^5$.}
+	{Giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[-2;0]$ lần lượt là $\dfrac{11}{e^2}$ và $1$.}
+	\loigiai{
+		Ta có $f'(x)=(x^2-x-2)e^x$; $f'(x)=0\Leftrightarrow x=-1$ hoặc $x=2$.
+		\begin{itemchoice}
+			\item $f(1)=-e$, $f(2)=-e^2$, $f(4)=5e^4$ nên $\max\limits_{[1;4]}f(x)=5e^4$.
+			\item Từ các giá trị trên, $\min\limits_{[1;4]}f(x)=f(2)=-e^2$.
+			\item Trên $[3;5]$ hàm số đồng biến nên giá trị lớn nhất là $f(5)=11e^5$, giá trị nhỏ nhất là $f(3)=e^3$. Mệnh đề đã nêu ngược thứ tự.
+			\item $f(-2)=\dfrac{11}{e^2}\approx 1{,}49$; $f(-1)=\dfrac{5}{e}\approx 1{,}84$; $f(0)=1$. Giá trị lớn nhất là $\dfrac{5}{e}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P019-DS
+	% Mức: TH
+	Cho hàm số $f(x)=e^x+x$.
+	\choiceTF
+	{\True $f(0)=1$ và $f(\ln 2)=2+\ln 2$.}
+	{\True Đạo hàm của hàm số đã cho là $f'(x)=e^x+1$.}
+	{Nghiệm của phương trình $f'(x)=0$ trên đoạn $[0;1]$ là $2$.}
+	{\True Giá trị lớn nhất của $f(x)$ trên đoạn $[0;\ln 2]$ là $2+\ln 2$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $f(0)=e^0+0=1$ và $f(\ln 2)=e^{\ln 2}+\ln 2=2+\ln 2$.
+			\item $f'(x)=(e^x)'+(x)'=e^x+1$.
+			\item Vì $e^x+1>0$ với mọi $x$ nên phương trình $f'(x)=0$ vô nghiệm.
+			\item Hàm số đồng biến nên $\max\limits_{[0;\ln 2]}f(x)=f(\ln 2)=2+\ln 2$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P020-DS
+	% Mức: VD
+	Cho hàm số $f(x)=2\cos x+x\sqrt{2}$.
+	\choiceTF
+	{\True $f(0)=2$ và $f(\pi)=-2+\pi\sqrt{2}$.}
+	{Đạo hàm của hàm số đã cho là $f'(x)=2\sin x+\sqrt{2}$.}
+	{\True Phương trình $f'(x)=0$ có đúng $2$ nghiệm trên đoạn $[0;\pi]$.}
+	{\True Tổng giá trị lớn nhất và giá trị nhỏ nhất của $f(x)$ trên đoạn $[0;\pi]$ là $\pi\sqrt{2}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $f(0)=2\cos 0=2$; $f(\pi)=2\cos\pi+\pi\sqrt{2}=-2+\pi\sqrt{2}$.
+			\item $f'(x)=-2\sin x+\sqrt{2}$.
+			\item $f'(x)=0\Leftrightarrow\sin x=\dfrac{\sqrt{2}}{2}$; trên $[0;\pi]$ có hai nghiệm $x=\dfrac{\pi}{4}$ và $x=\dfrac{3\pi}{4}$.
+			\item $f(0)=2$; $f\left(\dfrac{\pi}{4}\right)=\sqrt{2}+\dfrac{\pi\sqrt{2}}{4}\approx 2{,}52$; $f\left(\dfrac{3\pi}{4}\right)=-\sqrt{2}+\dfrac{3\pi\sqrt{2}}{4}\approx 1{,}92$; $f(\pi)\approx 2{,}44$. Tổng giá trị lớn nhất và nhỏ nhất bằng $\dfrac{\pi\sqrt{2}}{4}+\dfrac{3\pi\sqrt{2}}{4}=\pi\sqrt{2}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P021-DS
+	% Mức: VD
+	Cho hàm số $f(x)=\sqrt{2}\cos x-x$.
+	\choiceTF
+	{\True $f\left(-\dfrac{\pi}{2}\right)=\dfrac{\pi}{2}$.}
+	{Đạo hàm của hàm số đã cho là $f'(x)=\sqrt{2}\sin x-1$.}
+	{\True Trên đoạn $\left[0;\dfrac{3\pi}{2}\right]$ phương trình $f'(x)=0$ có đúng một nghiệm.}
+	{Giá trị lớn nhất của $f(x)$ trên đoạn $\left[\dfrac{\pi}{4};\dfrac{5\pi}{6}\right]$ là $1-\dfrac{\pi}{2}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $f\left(-\dfrac{\pi}{2}\right)=\sqrt{2}\cdot 0+\dfrac{\pi}{2}=\dfrac{\pi}{2}$.
+			\item $f'(x)=-\sqrt{2}\sin x-1$.
+			\item $f'(x)=0\Leftrightarrow\sin x=-\dfrac{\sqrt{2}}{2}$; trên $\left[0;\dfrac{3\pi}{2}\right]$ chỉ có nghiệm $x=\dfrac{5\pi}{4}$.
+			\item Trên $\left[\dfrac{\pi}{4};\dfrac{5\pi}{6}\right]$ có $\sin x>0$ nên $f'(x)<0$, hàm số nghịch biến. Giá trị lớn nhất là $f\left(\dfrac{\pi}{4}\right)=1-\dfrac{\pi}{4}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P022-TLN
+	% Mức: NB
+	Tìm giá trị lớn nhất của hàm số $y=x^4-4x^2+9$ trên đoạn $[-2;3]$.
+	\shortans[oly]{54}
+	\loigiai{
+		Ta có $y'=4x^3-8x=0\Leftrightarrow x=0$ hoặc $x=\pm\sqrt{2}$.\\
+		$y(-2)=9$, $y(0)=9$, $y\left(\pm\sqrt{2}\right)=5$, $y(3)=54$. Vậy giá trị lớn nhất bằng $54$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P023-TLN
+	% Mức: TH
+	Cho hàm số $y=\dfrac{3x-1}{x+2}$. Gọi $M,m$ lần lượt là giá trị lớn nhất, giá trị nhỏ nhất của hàm số đã cho trên đoạn $[0;2]$. Tính $4M-2m$.
+	\shortans[oly]{6}
+	\loigiai{
+		Ta có $y'=\dfrac{7}{(x+2)^2}>0$ nên hàm số đồng biến trên $[0;2]$. Suy ra $M=y(2)=\dfrac{5}{4}$, $m=y(0)=-\dfrac{1}{2}$.\\
+		Vậy $4M-2m=5+1=6$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P024-TLN
+	% Mức: NB
+	Tìm giá trị nhỏ nhất của hàm số $f(x)=\dfrac{-2x+3}{x+1}$ trên đoạn $[1;4]$.
+	\shortans[oly]{-1}
+	\loigiai{
+		Ta có $f'(x)=\dfrac{-5}{(x+1)^2}<0$ nên hàm số nghịch biến trên $[1;4]$. Vậy $\min\limits_{[1;4]}f(x)=f(4)=-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P025-TLN
+	% Mức: TH
+	Tìm giá trị nhỏ nhất $m$ của hàm số $y=x^2+\dfrac{2}{x}$ trên đoạn $\left[\dfrac{1}{2};2\right]$.
+	\shortans[oly]{3}
+	\loigiai{
+		Ta có $y'=2x-\dfrac{2}{x^2}=0\Leftrightarrow x=1$; $y\left(\dfrac{1}{2}\right)=\dfrac{17}{4}$, $y(1)=3$, $y(2)=5$. Vậy $m=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-P026-TLN
+	% Mức: TH
+	Tìm giá trị nhỏ nhất của hàm số $y=\dfrac{x^2+3}{x-1}$ trên đoạn $[2;4]$.
+	\shortans[oly]{6}
+	\loigiai{
+		Ta có $y'=\dfrac{x^2-2x-3}{(x-1)^2}=0\Leftrightarrow x=3$ (vì $x\in[2;4]$); $y(2)=7$, $y(3)=6$, $y(4)=\dfrac{19}{3}$. Vậy giá trị nhỏ nhất bằng $6$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C1B2-P027-TL
+	% Mức: NB
+	Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y=f(x)=\sqrt{1-x^2}$.
+	\loigiai{
+		Tập xác định của hàm số là $[-1;1]$.\\
+		$f(x)\ge 0$, dấu bằng xảy ra khi $x=\pm 1$, do đó $\min\limits_{[-1;1]}f(x)=f(-1)=f(1)=0$.\\
+		$f(x)\le 1$, dấu bằng xảy ra khi $x=0$, do đó $\max\limits_{[-1;1]}f(x)=f(0)=1$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P028-TL
+	% Mức: TH
+	Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y=x^4-4x^2+3$ trên đoạn $[0;4]$.
+	\loigiai{
+		Ta có $y'=4x(x^2-2)=0\Leftrightarrow x=0$ hoặc $x=\sqrt{2}$ (vì $x\in[0;4]$).\\
+		$y(0)=3$, $y\left(\sqrt{2}\right)=-1$, $y(4)=195$.\\
+		Do đó $\max\limits_{[0;4]}y=y(4)=195$ và $\min\limits_{[0;4]}y=y\left(\sqrt{2}\right)=-1$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P029-TL
+	% Mức: TH
+	Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y=\sin x+\cos x$ trên đoạn $[0;2\pi]$.
+	\loigiai{
+		Ta có $y'=\cos x-\sin x=0\Leftrightarrow x=\dfrac{\pi}{4}$ hoặc $x=\dfrac{5\pi}{4}$ (vì $x\in[0;2\pi]$).\\
+		$y(0)=y(2\pi)=1$, $y\left(\dfrac{\pi}{4}\right)=\sqrt{2}$, $y\left(\dfrac{5\pi}{4}\right)=-\sqrt{2}$.\\
+		Do đó $\max\limits_{[0;2\pi]}y=\sqrt{2}$ và $\min\limits_{[0;2\pi]}y=-\sqrt{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P030-TL
+	% Mức: TH
+	Tìm giá trị nhỏ nhất của hàm số $y=x^3-24x$ trên đoạn $[2;19]$.
+	\loigiai{
+		Ta có $y'=3x^2-24=0\Leftrightarrow x=2\sqrt{2}$ (vì $x\in[2;19]$).\\
+		$y(2)=-40$, $y\left(2\sqrt{2}\right)=-32\sqrt{2}\approx -45{,}3$, $y(19)=6\,403$.\\
+		Vậy $\min\limits_{[2;19]}y=-32\sqrt{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P031-TL
+	% Mức: NB
+	Hàm số $y=\sqrt{4-x^2}$ đạt giá trị nhỏ nhất tại điểm $x$ bằng bao nhiêu?
+	\loigiai{
+		Tập xác định $[-2;2]$. Vì $y\ge 0$ và dấu bằng xảy ra khi $4-x^2=0$ nên hàm số đạt giá trị nhỏ nhất tại $x=-2$ và $x=2$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P032-TL
+	% Mức: VD
+	Tìm giá trị lớn nhất $M$ của hàm số $y=2x+\sqrt{8-2x^2}$ trên tập xác định của nó.
+	\loigiai{
+		Tập xác định $[-2;2]$. Ta có $y'=2-\dfrac{2x}{\sqrt{8-2x^2}}$.\\
+		$y'=0\Leftrightarrow\sqrt{8-2x^2}=x\Leftrightarrow\heva{&x\ge 0\\&3x^2=8}\Leftrightarrow x=\dfrac{2\sqrt{6}}{3}$.\\
+		$y(-2)=-4$, $y\left(\dfrac{2\sqrt{6}}{3}\right)=2\sqrt{6}$, $y(2)=4$. Vậy $M=2\sqrt{6}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P033-TL
+	% Mức: VD
+	Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y=\sin^3x-\cos 2x+\sin x+2$. Tính $M+m$.
+	\loigiai{
+		Đặt $t=\sin x$, $t\in[-1;1]$. Vì $\cos 2x=1-2t^2$ nên $y=g(t)=t^3+2t^2+t+1$.\\
+		$g'(t)=3t^2+4t+1=0\Leftrightarrow t=-1$ hoặc $t=-\dfrac{1}{3}$.\\
+		$g(-1)=1$, $g\left(-\dfrac{1}{3}\right)=\dfrac{23}{27}$, $g(1)=5$.\\
+		Suy ra $M=5$, $m=\dfrac{23}{27}$ và $M+m=\dfrac{158}{27}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-P034-TL
+	% Mức: TH
+	Tìm giá trị lớn nhất của hàm số $f(x)=\sin x+\cos 2x$ trên đoạn $[0;\pi]$.
+	\loigiai{
+		Đặt $t=\sin x$, $t\in[0;1]$, ta có $f(x)=g(t)=-2t^2+t+1$.\\
+		$g'(t)=-4t+1=0\Leftrightarrow t=\dfrac{1}{4}$; $g(0)=1$, $g\left(\dfrac{1}{4}\right)=\dfrac{9}{8}$, $g(1)=0$.\\
+		Vậy giá trị lớn nhất của hàm số bằng $\dfrac{9}{8}$.
+	}
+\end{bt}

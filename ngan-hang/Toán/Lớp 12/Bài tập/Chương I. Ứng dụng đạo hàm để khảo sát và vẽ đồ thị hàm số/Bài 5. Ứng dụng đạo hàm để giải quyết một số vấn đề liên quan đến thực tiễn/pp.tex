@@ -7,5 +7,35 @@
 
 \subsection{Dạng bài tập mẫu}
 \subsubsection{Dạng 1. Bài toán về tốc độ thay đổi của một đại lượng}
+\begin{phuongphap}
+\begin{enumerate}
+	\item \textbf{Trong vật lí:} Vật chuyển động thẳng có phương trình tọa độ $s=s(t)$ thì
+	\begin{itemize}
+		\item vận tốc tức thời là $v(t)=s'(t)$, tốc độ là $|v(t)|$;
+		\item gia tốc tức thời là $a(t)=v'(t)=s''(t)$;
+		\item vật đứng yên khi $v(t)=0$; vật tăng tốc khi $v(t)$ và $a(t)$ cùng dấu, giảm tốc khi $v(t)$ và $a(t)$ trái dấu.
+	\end{itemize}
+	\item \textbf{Trong hóa học:} Nếu $C(t)$ là nồng độ của một chất tại thời điểm $t$ thì $C'(t)$ là tốc độ thay đổi nồng độ của chất đó (tốc độ phản ứng) tại thời điểm $t$.
+	\item \textbf{Trong sinh học:} Nếu $P(t)$ là số lượng cá thể của một quần thể tại thời điểm $t$ thì $P'(t)$ là tốc độ tăng trưởng của quần thể tại thời điểm $t$.
+	\item \textbf{Trong kinh tế:} Nếu $C(x)$ là chi phí sản xuất $x$ đơn vị hàng hoá thì $C'(x)$ là chi phí biên. $C'(n)$ xấp xỉ chi phí để sản xuất thêm một đơn vị hàng hoá, từ $n$ lên $n+1$ đơn vị.
+\end{enumerate}
+\end{phuongphap}
+\luuy{Muốn tìm thời điểm tốc độ thay đổi lớn nhất hoặc nhỏ nhất của $f(t)$, ta khảo sát hàm số $g(t)=f'(t)$.}
+\textbf{Ví dụ.} Một chất điểm chuyển động có phương trình $s=t^3-3t^2-9t+2$ ($t$ tính bằng giây, $s$ tính bằng mét). Tính gia tốc tại thời điểm vận tốc triệt tiêu.\\
+\textit{Giải.} $v(t)=3t^2-6t-9=0\Leftrightarrow t=3$ (vì $t\ge 0$). $a(t)=6t-6$ nên $a(3)=12\ \mathrm{m/s^2}$.
 
 \subsubsection{Dạng 2. Bài toán tối ưu hoá đơn giản}
+\begin{phuongphap}
+\begin{enumerate}
+	\item Xác định đại lượng $Q$ cần làm cho lớn nhất hoặc nhỏ nhất và biểu diễn $Q$ qua các đại lượng trong bài toán.
+	\item Chọn một đại lượng làm ẩn $x$, biểu diễn các đại lượng khác theo $x$ để được $Q=Q(x)$. Tìm tập xác định của $Q(x)$ theo điều kiện thực tế.
+	\item Dùng đạo hàm tìm giá trị lớn nhất hoặc nhỏ nhất của $Q(x)$ rồi trả lời bài toán.
+\end{enumerate}
+\end{phuongphap}
+\luuy{Các mô hình thường gặp trong kinh tế:
+\begin{itemize}
+	\item Doanh thu $=$ giá bán $\times$ số lượng bán; lợi nhuận $=$ doanh thu $-$ chi phí.
+	\item Giá tăng $a$ (đồng) thì lượng bán giảm $b$ (đơn vị): gọi $x$ là số lần tăng giá, khi đó giá mới là $p_0+ax$, lượng bán là $n_0-bx$ và doanh thu là $(p_0+ax)(n_0-bx)$.
+\end{itemize}}
+\textbf{Ví dụ.} Khu chung cư có $100$ căn hộ, giá thuê $8$ triệu đồng một tháng thì kín phòng; mỗi lần tăng giá $0{,}1$ triệu đồng thì thêm một căn bị trống. Nên đặt giá bao nhiêu để doanh thu lớn nhất?\\
+\textit{Giải.} Gọi $x$ là số lần tăng giá, $0\le x\le 100$. Doanh thu $R(x)=(8+0{,}1x)(100-x)=-0{,}1x^2+2x+800$ lớn nhất khi $x=10$. Vậy giá thuê là $9$ triệu đồng một tháng.

@@ -1,0 +1,423 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương II. Vectơ và hệ trục tọa độ trong không gian
+% Bài: Bài 6. Vectơ trong không gian · Chứng minh đẳng thức vectơ, phân tích vectơ
+% Số câu: 30
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{ex}
+	% ID: T12C2B6-P001-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$. Đặt $\overrightarrow{AB}=\vec{a}$, $\overrightarrow{AC}=\vec{b}$, $\overrightarrow{AD}=\vec{c}$. Gọi $G$ là trọng tâm tam giác $BCD$. Đẳng thức nào sau đây đúng?
+	\choice
+	{$\overrightarrow{AG}=\vec{a}+\vec{b}+\vec{c}$}
+	{\True $\overrightarrow{AG}=\dfrac{1}{3}\left(\vec{a}+\vec{b}+\vec{c}\right)$}
+	{$\overrightarrow{AG}=\dfrac{1}{2}\left(\vec{a}+\vec{b}+\vec{c}\right)$}
+	{$\overrightarrow{AG}=\dfrac{1}{4}\left(\vec{a}+\vec{b}+\vec{c}\right)$}
+	\loigiai{
+		Vì $G$ là trọng tâm tam giác $BCD$ nên $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}=3\overrightarrow{AG}$. Suy ra $\overrightarrow{AG}=\dfrac{1}{3}\left(\vec{a}+\vec{b}+\vec{c}\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P002-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$. Gọi $M$ và $P$ lần lượt là trung điểm của các cạnh $AB$ và $CD$. Đặt $\overrightarrow{AB}=\vec{b}$, $\overrightarrow{AC}=\vec{c}$, $\overrightarrow{AD}=\vec{d}$. Khẳng định nào sau đây đúng?
+	\choice
+	{$\overrightarrow{MP}=\dfrac{1}{2}\left(\vec{c}+\vec{d}+\vec{b}\right)$}
+	{$\overrightarrow{MP}=\dfrac{1}{2}\left(\vec{d}+\vec{b}-\vec{c}\right)$}
+	{$\overrightarrow{MP}=\dfrac{1}{2}\left(\vec{c}+\vec{b}-\vec{d}\right)$}
+	{\True $\overrightarrow{MP}=\dfrac{1}{2}\left(\vec{c}+\vec{d}-\vec{b}\right)$}
+	\loigiai{
+		Ta có $\overrightarrow{MP}=\overrightarrow{AP}-\overrightarrow{AM}=\dfrac{1}{2}\left(\overrightarrow{AC}+\overrightarrow{AD}\right)-\dfrac{1}{2}\overrightarrow{AB}=\dfrac{1}{2}\left(\vec{c}+\vec{d}-\vec{b}\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P003-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$ và điểm $G$ thỏa mãn $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\vec{0}$ ($G$ là trọng tâm của tứ diện). Gọi $G_0$ là giao điểm của $GA$ và mặt phẳng $(BCD)$. Khẳng định nào dưới đây đúng?
+	\choice
+	{$\overrightarrow{GA}=-2\overrightarrow{G_0G}$}
+	{$\overrightarrow{GA}=4\overrightarrow{G_0G}$}
+	{\True $\overrightarrow{GA}=3\overrightarrow{G_0G}$}
+	{$\overrightarrow{GA}=2\overrightarrow{G_0G}$}
+	\loigiai{
+		$G_0$ là trọng tâm tam giác $BCD$ nên $\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=3\overrightarrow{GG_0}$. Suy ra $\overrightarrow{GA}=-3\overrightarrow{GG_0}=3\overrightarrow{G_0G}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P004-TN
+	% Mức: TH
+	Cho hình lăng trụ $ABC.A'B'C'$. Đặt $\overrightarrow{AA'}=\vec{a}$, $\overrightarrow{AB}=\vec{b}$, $\overrightarrow{AC}=\vec{c}$. Hãy biểu diễn vectơ $\overrightarrow{B'C}$ theo $\vec{a},\vec{b},\vec{c}$.
+	\choice
+	{$\overrightarrow{B'C}=\vec{a}+\vec{b}-\vec{c}$}
+	{$\overrightarrow{B'C}=-\vec{a}+\vec{b}-\vec{c}$}
+	{$\overrightarrow{B'C}=\vec{a}+\vec{b}+\vec{c}$}
+	{\True $\overrightarrow{B'C}=-\vec{a}-\vec{b}+\vec{c}$}
+	\loigiai{
+		Ta có $\overrightarrow{B'C}=\overrightarrow{B'B}+\overrightarrow{BC}=-\overrightarrow{AA'}+\overrightarrow{AC}-\overrightarrow{AB}=-\vec{a}-\vec{b}+\vec{c}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P005-TN
+	% Mức: TH
+	Cho hình lăng trụ $ABC.A'B'C'$. Gọi $M$ là trung điểm của cạnh $BB'$. Đặt $\overrightarrow{CA}=\vec{a}$, $\overrightarrow{CB}=\vec{b}$, $\overrightarrow{AA'}=\vec{c}$. Khẳng định nào sau đây đúng?
+	\choice
+	{$\overrightarrow{AM}=\vec{a}+\vec{c}-\dfrac{1}{2}\vec{b}$}
+	{$\overrightarrow{AM}=\vec{b}+\vec{c}-\dfrac{1}{2}\vec{a}$}
+	{\True $\overrightarrow{AM}=\vec{b}-\vec{a}+\dfrac{1}{2}\vec{c}$}
+	{$\overrightarrow{AM}=\vec{a}-\vec{c}+\dfrac{1}{2}\vec{b}$}
+	\loigiai{
+		Ta có $\overrightarrow{AM}=\overrightarrow{AB}+\overrightarrow{BM}=\overrightarrow{CB}-\overrightarrow{CA}+\dfrac{1}{2}\overrightarrow{BB'}=\vec{b}-\vec{a}+\dfrac{1}{2}\vec{c}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P006-TN
+	% Mức: TH
+	Cho hình lăng trụ tam giác $ABC.A'B'C'$. Đặt $\overrightarrow{AA'}=\vec{a}$, $\overrightarrow{AB}=\vec{b}$, $\overrightarrow{AC}=\vec{c}$, $\overrightarrow{BC}=\vec{d}$. Khẳng định nào sau đây là đúng?
+	\choice
+	{$\vec{a}=\vec{b}+\vec{c}$}
+	{$\vec{a}+\vec{b}+\vec{c}+\vec{d}=\vec{0}$}
+	{\True $\vec{b}-\vec{c}+\vec{d}=\vec{0}$}
+	{$\vec{a}+\vec{b}+\vec{c}=\vec{d}$}
+	\loigiai{
+		Ta có $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$ nên $\vec{b}+\vec{d}=\vec{c}$, hay $\vec{b}-\vec{c}+\vec{d}=\vec{0}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P007-TN
+	% Mức: NB
+	Cho hình hộp $ABCD.A'B'C'D'$. Đặt $\overrightarrow{AB}=\vec{a}$, $\overrightarrow{AD}=\vec{b}$, $\overrightarrow{AA'}=\vec{c}$. Phân tích vectơ $\overrightarrow{AC'}$ theo $\vec{a},\vec{b},\vec{c}$ ta được
+	\choice
+	{$\overrightarrow{AC'}=-\vec{a}+\vec{b}+\vec{c}$}
+	{$\overrightarrow{AC'}=\vec{a}+\vec{b}-\vec{c}$}
+	{\True $\overrightarrow{AC'}=\vec{a}+\vec{b}+\vec{c}$}
+	{$\overrightarrow{AC'}=\vec{a}-\vec{b}+\vec{c}$}
+	\loigiai{
+		Theo quy tắc hình hộp, $\overrightarrow{AC'}=\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}=\vec{a}+\vec{b}+\vec{c}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P008-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$. Điểm $N$ xác định bởi đẳng thức $\overrightarrow{AN}=\overrightarrow{AB}+\overrightarrow{AC}-\overrightarrow{AD}$. Mệnh đề nào sau đây đúng?
+	\choice
+	{$N$ là trung điểm $BD$}
+	{$N$ là đỉnh của hình bình hành $BCDN$}
+	{\True $N$ là đỉnh của hình bình hành $CDBN$}
+	{$N$ trùng với $A$}
+	\loigiai{
+		Từ giả thiết, $\overrightarrow{AN}-\overrightarrow{AB}=\overrightarrow{AC}-\overrightarrow{AD}$ hay $\overrightarrow{BN}=\overrightarrow{DC}$. Do đó tứ giác $CDBN$ là hình bình hành.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P009-TN
+	% Mức: VD
+	Cho hình hộp $ABCD.A'B'C'D'$ có tâm $O$. Đặt $\overrightarrow{AB}=\vec{a}$, $\overrightarrow{BC}=\vec{b}$. Điểm $M$ xác định bởi đẳng thức $\overrightarrow{OM}=\dfrac{1}{2}\left(\vec{a}-\vec{b}\right)$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $M$ là trung điểm $BB'$}
+	{$M$ là tâm hình bình hành $BCC'B'$}
+	{$M$ là trung điểm $CC'$}
+	{$M$ là tâm hình bình hành $ABB'A'$}
+	\loigiai{
+		Ta có $\overrightarrow{OM}=\dfrac{1}{2}\left(\overrightarrow{AB}-\overrightarrow{AD}\right)=\dfrac{1}{2}\overrightarrow{DB}$. Gọi $I$ là trung điểm $BB'$ và $J$ là trung điểm $DD'$ thì $O$ là trung điểm $IJ$ và $\overrightarrow{JI}=\overrightarrow{DB}$ nên $\overrightarrow{OI}=\dfrac{1}{2}\overrightarrow{DB}$. Vậy $M$ trùng $I$, là trung điểm $BB'$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P010-TN
+	% Mức: TH
+	Cho ba vectơ $\vec{a},\vec{b},\vec{c}$. Điều kiện nào dưới đây khẳng định $\vec{a},\vec{b},\vec{c}$ đồng phẳng?
+	\choice
+	{Tồn tại ba số thực $m,\ n,\ p$ thỏa mãn $m+n+p=0$ và $m\vec{a}+n\vec{b}+p\vec{c}=\vec{0}$}
+	{\True Tồn tại ba số thực $m,\ n,\ p$ thỏa mãn $m+n+p\ne 0$ và $m\vec{a}+n\vec{b}+p\vec{c}=\vec{0}$}
+	{Tồn tại ba số thực $m,\ n,\ p$ sao cho $m\vec{a}+n\vec{b}+p\vec{c}=\vec{0}$}
+	{Giá của $\vec{a},\vec{b},\vec{c}$ đồng quy}
+	\loigiai{
+		Nếu $m+n+p\ne 0$ thì có ít nhất một số khác $0$, chẳng hạn $m\ne 0$. Khi đó $\vec{a}=-\dfrac{n}{m}\vec{b}-\dfrac{p}{m}\vec{c}$ nên ba vectơ đồng phẳng.\\
+		Nếu không có điều kiện này thì có thể xảy ra trường hợp $m=n=p=0$ nên không khẳng định được.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P011-TN
+	% Mức: VD
+	Cho ba vectơ $\vec{a},\vec{b},\vec{c}$ không đồng phẳng. Xét các vectơ $\vec{x}=2\vec{a}+\vec{b}$, $\vec{y}=\vec{a}-\vec{b}-\vec{c}$ và $\vec{z}=-3\vec{b}-2\vec{c}$. Khẳng định nào dưới đây là đúng?
+	\choice
+	{\True $\vec{x},\vec{y},\vec{z}$ đồng phẳng}
+	{$\vec{x},\vec{a}$ cùng phương}
+	{$\vec{x},\vec{b}$ cùng phương}
+	{$\vec{x},\vec{y},\vec{z}$ đôi một cùng phương}
+	\loigiai{
+		Ta có $2\vec{y}-\vec{x}=2\vec{a}-2\vec{b}-2\vec{c}-2\vec{a}-\vec{b}=-3\vec{b}-2\vec{c}=\vec{z}$ nên $\vec{x},\vec{y},\vec{z}$ đồng phẳng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P012-TN
+	% Mức: TH
+	Mệnh đề nào sau đây là \textbf{sai}?
+	\choice
+	{$\vec{a},\vec{b},\vec{c}$ đồng phẳng nếu một trong ba vectơ đó bằng $\vec{0}$}
+	{$\vec{a},\vec{b},\vec{c}$ đồng phẳng nếu có hai trong ba vectơ đó cùng phương}
+	{Trong hình hộp $ABCD.A'B'C'D'$, ba vectơ $\overrightarrow{AB'},\overrightarrow{C'A'},\overrightarrow{DA'}$ đồng phẳng}
+	{\True $\vec{x}=\vec{a}+\vec{b}+\vec{c}$ luôn đồng phẳng với hai vectơ $\vec{a}$ và $\vec{b}$}
+	\loigiai{
+		Nếu $\vec{a},\vec{b},\vec{c}$ không đồng phẳng thì $\vec{x}=\vec{a}+\vec{b}+\vec{c}$ không đồng phẳng với $\vec{a},\vec{b}$. Vậy mệnh đề “$\vec{x}$ luôn đồng phẳng với $\vec{a}$ và $\vec{b}$” sai.\\
+		Với hình hộp, $\overrightarrow{AB'}+\overrightarrow{C'A'}=\overrightarrow{AB'}-\overrightarrow{AC}=\overrightarrow{AA'}-\overrightarrow{AD}=\overrightarrow{DA'}$ nên ba vectơ đó đồng phẳng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P013-DS
+	% Mức: TH
+	Trong không gian, cho tứ diện $ABCD$ có trọng tâm $G$ và $O$ là một điểm tùy ý.
+	\choiceTF
+	{\True $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\vec{0}$.}
+	{\True $\overrightarrow{OG}=\dfrac{1}{4}\left(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}\right)$.}
+	{\True $\overrightarrow{BG}=\overrightarrow{GA}+\overrightarrow{GC}+\overrightarrow{GD}$.}
+	{$\overrightarrow{AG}=\dfrac{2}{3}\left(\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}\right)$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Đây là tính chất của trọng tâm tứ diện.
+			\item $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=4\overrightarrow{OG}+\left(\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}\right)=4\overrightarrow{OG}$.
+			\item Từ ý đầu, $\overrightarrow{GA}+\overrightarrow{GC}+\overrightarrow{GD}=-\overrightarrow{GB}=\overrightarrow{BG}$.
+			\item Cho $O$ trùng $A$ ở ý thứ hai, ta được $\overrightarrow{AG}=\dfrac{1}{4}\left(\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}\right)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P014-DS
+	% Mức: TH
+	Trong không gian, cho hình hộp $ABCD.A'B'C'D'$ tâm $O$.
+	\choiceTF
+	{\True $\overrightarrow{AC'}=\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}$.}
+	{\True $\overrightarrow{AB}+\overrightarrow{BC'}+\overrightarrow{CD}+\overrightarrow{D'A}=\vec{0}$.}
+	{$\overrightarrow{AB}+\overrightarrow{AA'}=\overrightarrow{AD}+\overrightarrow{DD'}$.}
+	{\True $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CC'}=\overrightarrow{AD'}+\overrightarrow{D'O}+\overrightarrow{OC'}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Đây là quy tắc hình hộp.
+			\item $\overrightarrow{AB}+\overrightarrow{CD}=\vec{0}$ và $\overrightarrow{BC'}+\overrightarrow{D'A}=\overrightarrow{AD'}+\overrightarrow{D'A}=\vec{0}$ nên tổng bằng $\vec{0}$.
+			\item $\overrightarrow{AB}+\overrightarrow{AA'}=\overrightarrow{AB'}$ còn $\overrightarrow{AD}+\overrightarrow{DD'}=\overrightarrow{AD'}$. Hai vectơ này không bằng nhau.
+			\item Cả hai vế đều bằng $\overrightarrow{AC'}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P015-DS
+	% Mức: TH
+	Trong không gian, cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $G$ là điểm thỏa mãn $\overrightarrow{GS}+\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\vec{0}$.
+	\choiceTF
+	{$\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}+\overrightarrow{DA}=\overrightarrow{SO}$.}
+	{\True $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\vec{0}$.}
+	{\True $\overrightarrow{SB}+\overrightarrow{SD}=\overrightarrow{SA}+\overrightarrow{SC}$.}
+	{$\overrightarrow{GS}=3\overrightarrow{OG}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}+\overrightarrow{DA}=\vec{0}\ne\overrightarrow{SO}$.
+			\item $O$ là trung điểm của $AC$ và $BD$ nên $\overrightarrow{OA}+\overrightarrow{OC}=\overrightarrow{OB}+\overrightarrow{OD}=\vec{0}$.
+			\item Cả hai vế đều bằng $2\overrightarrow{SO}$.
+			\item $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=4\overrightarrow{GO}$ nên $\overrightarrow{GS}=-4\overrightarrow{GO}=4\overrightarrow{OG}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P016-DS
+	% Mức: VD
+	Trong không gian, cho tứ diện $ABCD$. Gọi $M,\ N$ lần lượt là trung điểm của $AD,\ BC$.
+	\choiceTF
+	{\True $\overrightarrow{AB},\overrightarrow{DC},\overrightarrow{MN}$ đồng phẳng.}
+	{\True $\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{MN}$ không đồng phẳng.}
+	{$\overrightarrow{AN},\overrightarrow{CM},\overrightarrow{MN}$ đồng phẳng.}
+	{\True $\overrightarrow{BD},\overrightarrow{AC},\overrightarrow{MN}$ đồng phẳng.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\overrightarrow{MN}=\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{DC}\right)$ nên ba vectơ đồng phẳng.
+			\item $\overrightarrow{MN}=\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{AC}-\overrightarrow{AD}\right)$ mà $\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}$ không đồng phẳng nên $\overrightarrow{MN}$ không biểu diễn được theo $\overrightarrow{AB},\overrightarrow{AC}$.
+			\item $\overrightarrow{AN}$ và $\overrightarrow{MN}$ có giá nằm trong mặt phẳng $(AND)$, còn đường thẳng $CM$ cắt $(AND)$ tại $M$ và không nằm trong $(AND)$ nên $\overrightarrow{CM}$ không song song với $(AND)$. Ba vectơ không đồng phẳng.
+			\item $\overrightarrow{MN}=\dfrac{1}{2}\left(\overrightarrow{DB}+\overrightarrow{AC}\right)=-\dfrac{1}{2}\overrightarrow{BD}+\dfrac{1}{2}\overrightarrow{AC}$ nên ba vectơ đồng phẳng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P017-TLN
+	% Mức: VDC
+	Cho hình hộp $ABCD.A'B'C'D'$. Gọi $M,\ N$ lần lượt là các điểm thỏa mãn $\overrightarrow{MA}=k\cdot\overrightarrow{MC}$, $\overrightarrow{NC'}=l\cdot\overrightarrow{ND}$. Khi $MN$ song song với $BD'$ thì $k+l$ có giá trị là bao nhiêu?
+	\shortans[oly]{-4}
+	\loigiai{
+		Đặt $\overrightarrow{BA}=\vec{a}$, $\overrightarrow{BB'}=\vec{b}$, $\overrightarrow{BC}=\vec{c}$. Ta có $\overrightarrow{BM}=\dfrac{\vec{a}-k\vec{c}}{1-k}$, $\overrightarrow{BN}=\dfrac{\vec{b}+\vec{c}-l\left(\vec{a}+\vec{c}\right)}{1-l}$.\\
+		$\overrightarrow{MN}=\left(\dfrac{-l}{1-l}-\dfrac{1}{1-k}\right)\vec{a}+\dfrac{1}{1-l}\vec{b}+\dfrac{1}{1-k}\vec{c}$ và $\overrightarrow{BD'}=\vec{a}+\vec{b}+\vec{c}$.\\
+		$MN\parallel BD'$ khi ba hệ số bằng nhau: $k=l$ và $\dfrac{-l-1}{1-l}=\dfrac{1}{1-l}$, suy ra $k=l=-2$. Vậy $k+l=-4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P018-TLN
+	% Mức: VD
+	Cho hình hộp $ABCD.A'B'C'D'$. Gọi $M$ là điểm trên đoạn $AC$ sao cho $AC=3MC$. Lấy điểm $N$ trên đoạn $C'D$ sao cho $C'N=x\cdot C'D$. Với giá trị nào của $x$ thì $MN$ song song với $BD'$ (kết quả làm tròn đến hàng phần trăm)?
+	\shortans[oly]{0{,}67}
+	\loigiai{
+		Đặt $\overrightarrow{BA}=\vec{a}$, $\overrightarrow{BB'}=\vec{b}$, $\overrightarrow{BC}=\vec{c}$. Ta có $\overrightarrow{BM}=\dfrac{1}{3}\vec{a}+\dfrac{2}{3}\vec{c}$ và $\overrightarrow{BN}=\overrightarrow{BC'}+x\overrightarrow{C'D}=\vec{b}+\vec{c}+x\left(\vec{a}-\vec{b}\right)$.\\
+		$\overrightarrow{MN}=\left(x-\dfrac{1}{3}\right)\vec{a}+(1-x)\vec{b}+\dfrac{1}{3}\vec{c}$, $\overrightarrow{BD'}=\vec{a}+\vec{b}+\vec{c}$.\\
+		$MN\parallel BD'\Leftrightarrow x-\dfrac{1}{3}=1-x=\dfrac{1}{3}\Leftrightarrow x=\dfrac{2}{3}\approx 0{,}67$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P019-TLN
+	% Mức: TH
+	Cho tứ diện $ABCD$, gọi $M,\ N$ lần lượt là trung điểm các cạnh $AC,\ BD$. Gọi $I$ là trung điểm đoạn $MN$. Tìm giá trị thực của $k$ thỏa mãn đẳng thức $\overrightarrow{IA}+(2k-1)\overrightarrow{IB}+k\overrightarrow{IC}+\overrightarrow{ID}=\vec{0}$.
+	\shortans[oly]{1}
+	\loigiai{
+		Ta có $\overrightarrow{IA}+\overrightarrow{IC}=2\overrightarrow{IM}$, $\overrightarrow{IB}+\overrightarrow{ID}=2\overrightarrow{IN}$ nên $\overrightarrow{IA}+\overrightarrow{IB}+\overrightarrow{IC}+\overrightarrow{ID}=\vec{0}$.\\
+		Trừ hai đẳng thức: $(2k-2)\overrightarrow{IB}+(k-1)\overrightarrow{IC}=\vec{0}$. Vì $\overrightarrow{IB},\overrightarrow{IC}$ không cùng phương nên $k=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P020-TLN
+	% Mức: VDC
+	Cho hình hộp $ABCD.A'B'C'D'$. Một đường thẳng $\Delta$ cắt các đường thẳng $AA',\ BC,\ C'D'$ lần lượt tại $M,\ N,\ P$ sao cho $\overrightarrow{NM}=2\overrightarrow{NP}$. Tính $\dfrac{MA}{MA'}$.
+	\shortans[oly]{2}
+	\loigiai{
+		Đặt $\overrightarrow{AB}=\vec{u}$, $\overrightarrow{AD}=\vec{v}$, $\overrightarrow{AA'}=\vec{w}$. Khi đó $\overrightarrow{AM}=m\vec{w}$, $\overrightarrow{AN}=\vec{u}+n\vec{v}$, $\overrightarrow{AP}=\vec{w}+\vec{v}+p\vec{u}$.\\
+		$\overrightarrow{NM}=-\vec{u}-n\vec{v}+m\vec{w}$; $\overrightarrow{NP}=(p-1)\vec{u}+(1-n)\vec{v}+\vec{w}$.\\
+		$\overrightarrow{NM}=2\overrightarrow{NP}$ suy ra $-1=2(p-1)$, $-n=2(1-n)$, $m=2$. Do đó $\overrightarrow{AM}=2\overrightarrow{AA'}$, tức $A'$ là trung điểm $AM$. Vậy $\dfrac{MA}{MA'}=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P021-TLN
+	% Mức: VD
+	Cho hình chóp $S.ABC$. Lấy các điểm $A',\ B',\ C'$ lần lượt thuộc các tia $SA,\ SB,\ SC$ sao cho $\dfrac{SA}{SA'}=a$, $\dfrac{SB}{SB'}=b$, $\dfrac{SC}{SC'}=c$, trong đó $a,\ b,\ c$ là các số thay đổi. Để mặt phẳng $(A'B'C')$ đi qua trọng tâm của tam giác $ABC$ thì $a+b+c$ bằng bao nhiêu?
+	\shortans[oly]{3}
+	\loigiai{
+		Gọi $G$ là trọng tâm tam giác $ABC$: $\overrightarrow{SG}=\dfrac{1}{3}\left(\overrightarrow{SA}+\overrightarrow{SB}+\overrightarrow{SC}\right)=\dfrac{a}{3}\overrightarrow{SA'}+\dfrac{b}{3}\overrightarrow{SB'}+\dfrac{c}{3}\overrightarrow{SC'}$.\\
+		$G\in(A'B'C')$ khi và chỉ khi $\dfrac{a}{3}+\dfrac{b}{3}+\dfrac{c}{3}=1$. Vậy $a+b+c=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P022-TLN
+	% Mức: VDC
+	Cho tứ diện $ABCD$ có các điểm $M,\ N,\ P$ lần lượt thuộc các cạnh $BC,\ BD$ và $AC$ sao cho $BC=4BM$, $AC=3AP$, $BD=2BN$. Mặt phẳng $(MNP)$ cắt đường thẳng $AD$ tại điểm $Q$. Tính tỉ số $\dfrac{AQ}{AD}$.
+	\shortans[oly]{0{,}6}
+	\loigiai{
+		Đặt $\overrightarrow{AB}=\vec{b}$, $\overrightarrow{AC}=\vec{c}$, $\overrightarrow{AD}=\vec{d}$, $\overrightarrow{AQ}=x\vec{d}$. Ta có $\overrightarrow{AP}=\dfrac{1}{3}\vec{c}$, $\overrightarrow{AM}=\dfrac{3}{4}\vec{b}+\dfrac{1}{4}\vec{c}$, $\overrightarrow{AN}=\dfrac{1}{2}\vec{b}+\dfrac{1}{2}\vec{d}$.\\
+		$Q\in(MNP)$ nên $\overrightarrow{AQ}=\alpha\overrightarrow{AM}+\beta\overrightarrow{AN}+\gamma\overrightarrow{AP}$ với $\alpha+\beta+\gamma=1$. So sánh hệ số: $\dfrac{3}{4}\alpha+\dfrac{1}{2}\beta=0$; $\dfrac{1}{4}\alpha+\dfrac{1}{3}\gamma=0$; $x=\dfrac{1}{2}\beta$.\\
+		Suy ra $\beta=-\dfrac{3}{2}\alpha$, $\gamma=-\dfrac{3}{4}\alpha$ nên $-\dfrac{5}{4}\alpha=1$, $\alpha=-\dfrac{4}{5}$, $\beta=\dfrac{6}{5}$. Vậy $\dfrac{AQ}{AD}=x=\dfrac{3}{5}=0{,}6$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B6-P023-TLN
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$, $M$ là điểm thay đổi trên đoạn $SO$. Tỉ số $\dfrac{SM}{SO}$ bằng bao nhiêu để $P=MS^2+MA^2+MB^2+MC^2+MD^2$ nhỏ nhất?
+	\shortans[oly]{0{,}8}
+	\loigiai{
+		Vì $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\vec{0}$ nên $MA^2+MB^2+MC^2+MD^2=4MO^2+OA^2+OB^2+OC^2+OD^2$.\\
+		Đặt $SM=x\cdot SO$ $(0\le x\le 1)$, ta cần $x^2+4(1-x)^2=5x^2-8x+4$ nhỏ nhất, xảy ra khi $x=\dfrac{4}{5}=0{,}8$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C2B6-P024-TL
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$. Đặt $\overrightarrow{SA}=\vec{a}$, $\overrightarrow{SB}=\vec{b}$, $\overrightarrow{SC}=\vec{c}$, $\overrightarrow{SD}=\vec{d}$. Chứng minh rằng $\vec{a}+\vec{c}=\vec{b}+\vec{d}$.
+	\begin{center}\includegraphics[width=5cm]{images/T12C2B6-pp-88ecd38c.png}\end{center}
+	\loigiai{
+		Vì $O$ là trung điểm của $AC$ và $BD$ nên $\overrightarrow{SA}+\overrightarrow{SC}=2\overrightarrow{SO}$ và $\overrightarrow{SB}+\overrightarrow{SD}=2\overrightarrow{SO}$.\\
+		Vậy $\vec{a}+\vec{c}=\vec{b}+\vec{d}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B6-P025-TL
+	% Mức: TH
+	Cho tứ diện $ABCD$. Gọi $G$ là trọng tâm của tứ diện, $M$ là một điểm trong không gian. Chứng minh rằng $\overrightarrow{MG}=\dfrac{1}{4}\left(\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}\right)$.
+	\loigiai{
+		Ta có $\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}=4\overrightarrow{MG}+\left(\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}\right)=4\overrightarrow{MG}$ (vì $G$ là trọng tâm tứ diện).\\
+		Suy ra điều phải chứng minh.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B6-P026-TL
+	% Mức: VD
+	Cho hình hộp $ABCD.A'B'C'D'$ tâm $O$. Gọi $I$ là tâm của hình bình hành $ABCD$. Chứng minh rằng $\overrightarrow{OI}=-\dfrac{1}{8}\left(\overrightarrow{AC'}+\overrightarrow{CA'}+\overrightarrow{BD'}+\overrightarrow{DB'}\right)$.
+	\loigiai{
+		Ta có $\overrightarrow{AC'}+\overrightarrow{CA'}=\left(\overrightarrow{AC}+\overrightarrow{CC'}\right)+\left(\overrightarrow{CA}+\overrightarrow{AA'}\right)=2\overrightarrow{AA'}$. Tương tự $\overrightarrow{BD'}+\overrightarrow{DB'}=2\overrightarrow{AA'}$.\\
+		Do đó vế phải bằng $-\dfrac{1}{8}\cdot 4\overrightarrow{AA'}=-\dfrac{1}{2}\overrightarrow{AA'}$. Mà $\overrightarrow{OI}=\dfrac{1}{2}\overrightarrow{A'A}=-\dfrac{1}{2}\overrightarrow{AA'}$ nên có điều phải chứng minh.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B6-P027-TL
+	% Mức: TH
+	Cho tứ diện $ABCD$. Gọi $M,\ N$ lần lượt là trung điểm của các cạnh $AD,\ BC$ và $G$ là trọng tâm của tam giác $BCD$. Chứng minh rằng:
+	\begin{enumerate}
+	\item $\overrightarrow{MN}=\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{DC}\right)$;
+	\item $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}=3\overrightarrow{AG}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+		\item $\overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{AB}+\overrightarrow{BN}$ và $\overrightarrow{MN}=\overrightarrow{MD}+\overrightarrow{DC}+\overrightarrow{CN}$. Cộng vế với vế, vì $\overrightarrow{MA}+\overrightarrow{MD}=\vec{0}$ và $\overrightarrow{BN}+\overrightarrow{CN}=\vec{0}$ nên $2\overrightarrow{MN}=\overrightarrow{AB}+\overrightarrow{DC}$.
+		\item $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}=3\overrightarrow{AG}+\left(\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}\right)=3\overrightarrow{AG}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B6-P028-TL
+	% Mức: TH
+	Cho hình hộp $ABCD.EFGH$. Chứng minh rằng:
+	\begin{enumerate}
+	\item $\overrightarrow{AB}+\overrightarrow{AH}+\overrightarrow{GC}+\overrightarrow{FE}=\overrightarrow{AD}$;
+	\item $\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AE}+\overrightarrow{GH}+\overrightarrow{GB}=\vec{0}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+		\item $\overrightarrow{AB}+\overrightarrow{FE}=\vec{0}$ và $\overrightarrow{GC}=\overrightarrow{HD}$ nên vế trái bằng $\overrightarrow{AH}+\overrightarrow{HD}=\overrightarrow{AD}$.
+		\item $\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AE}=\overrightarrow{AG}$; $\overrightarrow{GH}=\overrightarrow{BA}$ nên vế trái bằng $\overrightarrow{AG}+\overrightarrow{GB}+\overrightarrow{BA}=\vec{0}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B6-P029-TL
+	% Mức: TH
+	Cho tứ diện $ABCD$. Gọi $I$ và $J$ lần lượt là trung điểm của $AB$ và $CD$.
+	\begin{enumerate}
+	\item Hãy biểu diễn vectơ $\overrightarrow{IJ}$ theo ba vectơ $\overrightarrow{AB},\overrightarrow{AC}$ và $\overrightarrow{AD}$.
+	\item Gọi $G$ là trọng tâm tam giác $BCD$. Hãy biểu diễn vectơ $\overrightarrow{AG}$ theo ba vectơ $\overrightarrow{AB},\overrightarrow{AC}$ và $\overrightarrow{AD}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+		\item $\overrightarrow{IJ}=\overrightarrow{AJ}-\overrightarrow{AI}=\dfrac{1}{2}\left(\overrightarrow{AC}+\overrightarrow{AD}\right)-\dfrac{1}{2}\overrightarrow{AB}=-\dfrac{1}{2}\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AC}+\dfrac{1}{2}\overrightarrow{AD}$.
+		\item $\overrightarrow{AG}=\dfrac{1}{3}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}+\dfrac{1}{3}\overrightarrow{AD}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B6-P030-TL
+	% Mức: VD
+	Cho tứ diện $ABCD$. Lấy các điểm $M$ và $N$ lần lượt thuộc $AD$ và $BC$ sao cho $\overrightarrow{AM}=3\overrightarrow{MD}$, $\overrightarrow{NB}=-3\overrightarrow{NC}$. Biết $\overrightarrow{AB}=\vec{a}$ và $\overrightarrow{CD}=\vec{b}$. Hãy biểu diễn vectơ $\overrightarrow{MN}$ theo $\vec{a}$ và $\vec{b}$.
+	\loigiai{
+		Ta có $\overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{AB}+\overrightarrow{BN}$ (1) và $\overrightarrow{MN}=\overrightarrow{MD}+\overrightarrow{DC}+\overrightarrow{CN}$, suy ra $3\overrightarrow{MN}=3\overrightarrow{MD}+3\overrightarrow{DC}+3\overrightarrow{CN}$ (2).\\
+		Vì $\overrightarrow{MA}=-3\overrightarrow{MD}$ và $\overrightarrow{BN}=3\overrightarrow{NC}=-3\overrightarrow{CN}$ nên cộng (1) và (2) ta được $4\overrightarrow{MN}=\overrightarrow{AB}+3\overrightarrow{DC}=\vec{a}-3\vec{b}$.\\
+		Vậy $\overrightarrow{MN}=\dfrac{1}{4}\vec{a}-\dfrac{3}{4}\vec{b}$.
+	}
+\end{bt}

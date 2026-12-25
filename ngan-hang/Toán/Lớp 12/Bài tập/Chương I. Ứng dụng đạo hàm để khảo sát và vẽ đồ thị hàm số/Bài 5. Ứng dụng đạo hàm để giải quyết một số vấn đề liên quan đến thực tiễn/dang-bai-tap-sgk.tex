@@ -1,0 +1,73 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn · Bài tập sách giáo khoa (1.26 – 1.29)
+% Số câu: 4
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{bt}
+	% ID: T12C1B5-P056-TL
+	% Mức: VD
+	(Bài 1.26 SGK) Giả sử một hạt chuyển động trên một trục thẳng đứng chiều dương hướng lên trên sao cho toạ độ của hạt (đơn vị: mét) tại thời điểm $t$ (giây) là $y=t^3-12t+3$, $t\ge 0$.
+	\begin{enumerate}
+	\item Tìm các hàm vận tốc và gia tốc.
+	\item Khi nào thì hạt chuyển động lên trên và khi nào thì hạt chuyển động xuống dưới?
+	\item Tìm quãng đường hạt đi được trong khoảng thời gian $0\le t\le 3$.
+	\item Khi nào hạt tăng tốc? Khi nào hạt giảm tốc?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+		\item $v(t)=y'=3t^2-12$, $a(t)=v'(t)=6t$ với $t\ge 0$.
+		\item Hạt chuyển động lên trên khi $v(t)>0\Leftrightarrow t>2$; hạt chuyển động xuống dưới khi $v(t)<0\Leftrightarrow 0\le t<2$.
+		\item $y(0)=3$, $y(2)=-13$, $y(3)=-6$. Quãng đường hạt đi được là $|y(2)-y(0)|+|y(3)-y(2)|=16+7=23\ \mathrm{m}$.
+		\item Hạt tăng tốc khi $v(t)$ và $a(t)$ cùng dấu, tức là $t>2$; hạt giảm tốc khi $v(t)$ và $a(t)$ trái dấu, tức là $0<t<2$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-P057-TL
+	% Mức: TH
+	(Bài 1.27 SGK) Giả sử chi phí (tính bằng trăm nghìn đồng) để sản xuất $x$ đơn vị hàng hoá nào đó là $C(x)=23\,000+50x-0{,}5x^2+0{,}00175x^3$.
+	\begin{enumerate}
+	\item Tìm hàm chi phí biên.
+	\item Tìm $C'(100)$ và giải thích ý nghĩa của nó.
+	\item So sánh $C'(100)$ với chi phí sản xuất đơn vị hàng hoá thứ $101$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+		\item Hàm chi phí biên là $C'(x)=50-x+0{,}00525x^2$.
+		\item $C'(100)=50-100+52{,}5=2{,}5$ (trăm nghìn đồng). Nghĩa là chi phí để sản xuất thêm một đơn vị hàng hoá tiếp theo (đơn vị thứ $101$) khoảng $250$ nghìn đồng.
+		\item $C(101)-C(100)=50-0{,}5\cdot 201+0{,}00175\cdot 30\,301\approx 2{,}527$ (trăm nghìn đồng). Giá trị này xấp xỉ với $C'(100)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-P058-TL
+	% Mức: VD
+	(Bài 1.28 SGK) Người quản lí của một khu chung cư có $100$ căn hộ cho thuê nhận thấy rằng tất cả các căn hộ sẽ có người thuê nếu giá thuê một căn hộ là $8$ triệu đồng một tháng. Một cuộc khảo sát thị trường cho thấy rằng, trung bình cứ mỗi lần tăng giá thuê căn hộ thêm $100$ nghìn đồng thì sẽ có thêm một căn hộ bị bỏ trống. Người quản lí nên đặt giá thuê mỗi căn hộ là bao nhiêu để doanh thu là lớn nhất?
+	\loigiai{
+		Gọi $x$ là số lần tăng giá, $0\le x\le 100$. Giá thuê là $8+0{,}1x$ (triệu đồng), số căn hộ được thuê là $100-x$.\\
+		Doanh thu là $R(x)=(8+0{,}1x)(100-x)=-0{,}1x^2+2x+800$; $R'(x)=-0{,}2x+2=0\Leftrightarrow x=10$.\\
+		Vậy nên đặt giá thuê $9$ triệu đồng một tháng, doanh thu lớn nhất là $810$ triệu đồng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-P059-TL
+	% Mức: VD
+	(Bài 1.29 SGK) Giả sử hàm cầu đối với một loại hàng hoá được cho bởi công thức $p=\dfrac{354}{1+0{,}01x}$, $x\ge 0$, trong đó $p$ là giá bán (nghìn đồng) của mỗi đơn vị sản phẩm và $x$ là số lượng đơn vị sản phẩm đã bán.
+	\begin{enumerate}
+	\item Tìm công thức tính $x$ như là hàm số của $p$. Tìm tập xác định của hàm số này. Tính số đơn vị sản phẩm đã bán khi giá bán của mỗi đơn vị sản phẩm là $240$ nghìn đồng.
+	\item Xét sự biến thiên của hàm số $x=x(p)$. Từ đó cho biết số lượng đơn vị sản phẩm bán được sẽ thay đổi thế nào khi giá bán $p$ tăng và nêu ý nghĩa thực tiễn của giới hạn $\lim\limits_{p\to 0^+}x(p)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+		\item Từ $p(1+0{,}01x)=354$ suy ra $x=\dfrac{35\,400}{p}-100$. Vì $x\ge 0$ nên $0<p\le 354$; tập xác định là $(0;354]$.\\
+		Khi $p=240$ thì $x=147{,}5-100=47{,}5$, tức là bán được khoảng $47$ đơn vị sản phẩm.
+		\item $x'(p)=-\dfrac{35\,400}{p^2}<0$ nên hàm số nghịch biến trên $(0;354]$: khi giá bán tăng thì số lượng sản phẩm bán được giảm.\\
+		$\lim\limits_{p\to 0^+}x(p)=+\infty$: khi giá bán càng gần $0$ thì số lượng sản phẩm bán được càng lớn (không bị giới hạn).
+		\end{enumerate}
+	}
+\end{bt}

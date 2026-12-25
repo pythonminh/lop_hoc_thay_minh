@@ -1,0 +1,220 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn · Ứng dụng đạo hàm trong vật lí
+% Số câu: 14
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{ex}
+	% ID: T12C1B5-P001-TN
+	% Mức: TH
+	Công suất $P$ (đơn vị W) của một mạch điện được cung cấp bởi một nguồn pin $12\ \mathrm{V}$ được cho bởi công thức $P=12I-0{,}5I^2$ với $I$ (đơn vị A) là cường độ dòng điện. Công suất tối đa của mạch điện bằng
+	\choice
+	{\True $72\ \mathrm{W}$}
+	{$12\ \mathrm{W}$}
+	{$\dfrac{1}{192}\ \mathrm{W}$}
+	{$\dfrac{23}{2}\ \mathrm{W}$}
+	\loigiai{
+		Ta có $P'(I)=12-I=0\Leftrightarrow I=12$; $P'(I)$ đổi dấu từ dương sang âm khi qua $I=12$. Vậy $P_{\max}=P(12)=72\ \mathrm{W}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P002-TN
+	% Mức: TH
+	Để giảm nhiệt độ trong phòng từ $28^\circ\mathrm{C}$, một hệ thống làm mát được phép hoạt động trong $10$ phút. Gọi $T$ (đơn vị $^\circ\mathrm{C}$) là nhiệt độ phòng ở phút thứ $t$, được cho bởi công thức $T=-0{,}008t^3-0{,}16t+28$ với $t\in[1;10]$. Nhiệt độ thấp nhất trong phòng đạt được trong thời gian $10$ phút kể từ khi hệ thống làm mát bắt đầu hoạt động là
+	\choice
+	{$27{,}832^\circ\mathrm{C}$}
+	{\True $18{,}4^\circ\mathrm{C}$}
+	{$26{,}2^\circ\mathrm{C}$}
+	{$25{,}312^\circ\mathrm{C}$}
+	\loigiai{
+		Ta có $T'(t)=-0{,}024t^2-0{,}16<0$ nên $T(t)$ nghịch biến trên $[1;10]$. Nhiệt độ thấp nhất là $T(10)=-8-1{,}6+28=18{,}4^\circ\mathrm{C}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P003-TN
+	% Mức: TH
+	Thể tích nước của một bể bơi sau $t$ phút bơm tính theo công thức $V(t)=\dfrac{1}{100}\left(30t^3-\dfrac{t^4}{4}\right)$ $(0\le t\le 90)$. Tốc độ bơm nước tại thời điểm $t$ được tính bởi $v(t)=V'(t)$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True Tốc độ bơm giảm từ phút thứ $60$ đến phút thứ $90$}
+	{Tốc độ bơm luôn giảm}
+	{Tốc độ bơm tăng từ phút thứ $0$ đến phút thứ $75$}
+	{Tốc độ bơm luôn tăng}
+	\loigiai{
+		Ta có $v(t)=\dfrac{1}{100}(90t^2-t^3)$, $v'(t)=\dfrac{1}{100}(180t-3t^2)=0\Leftrightarrow t=0$ hoặc $t=60$.\\
+		$v'(t)>0$ trên $(0;60)$ và $v'(t)<0$ trên $(60;90)$ nên tốc độ bơm tăng đến phút thứ $60$ rồi giảm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P004-TN
+	% Mức: TH
+	Một vật chuyển động theo quy luật $s=-\dfrac{1}{2}t^3+9t^2$ với $t$ (giây) là khoảng thời gian tính từ lúc bắt đầu chuyển động và $s$ (mét) là quãng đường vật đi được trong khoảng thời gian đó. Trong khoảng thời gian $10$ giây kể từ lúc bắt đầu chuyển động, vận tốc lớn nhất của vật đạt được bằng
+	\choice
+	{$216\ \mathrm{m/s}$}
+	{$30\ \mathrm{m/s}$}
+	{$400\ \mathrm{m/s}$}
+	{\True $54\ \mathrm{m/s}$}
+	\loigiai{
+		Ta có $v(t)=-\dfrac{3}{2}t^2+18t=-\dfrac{3}{2}(t-6)^2+54\le 54$, dấu bằng xảy ra khi $t=6\in[0;10]$. Vậy vận tốc lớn nhất là $54\ \mathrm{m/s}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P005-TN
+	% Mức: TH
+	Một vật chuyển động theo quy luật $s=-\dfrac{1}{2}t^3+6t^2$ với $t$ (giây) là khoảng thời gian tính từ khi vật bắt đầu chuyển động và $s$ (mét) là quãng đường vật di chuyển được trong khoảng thời gian đó. Trong khoảng thời gian $6$ giây kể từ khi bắt đầu chuyển động, vận tốc lớn nhất của vật đạt được bằng
+	\choice
+	{\True $24\ \mathrm{m/s}$}
+	{$108\ \mathrm{m/s}$}
+	{$18\ \mathrm{m/s}$}
+	{$64\ \mathrm{m/s}$}
+	\loigiai{
+		Ta có $v(t)=-\dfrac{3}{2}t^2+12t=-\dfrac{3}{2}(t-4)^2+24\le 24$, dấu bằng xảy ra khi $t=4\in[0;6]$. Vậy vận tốc lớn nhất là $24\ \mathrm{m/s}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P006-DS
+	% Mức: VD
+	Vào lúc $12$ giờ trưa, tàu $B$ đang nằm ở vị trí $O$, tàu $A$ cách tàu $B$ $12\ \mathrm{km}$. Tàu $A$ đang di chuyển về phía $O$ với vận tốc $12\ \mathrm{km/h}$ và tiếp tục di chuyển như vậy cả ngày. Tàu $B$ có vận tốc $8\ \mathrm{km/h}$, di chuyển theo hướng vuông góc với hướng đi của tàu $A$ và tiếp tục di chuyển như vậy cả ngày. Quãng đường tàu $A$ và tàu $B$ di chuyển được sau $t$ (giờ) (tính từ lúc $12$ giờ trưa) lần lượt là $S_A$ và $S_B$.
+	\choiceTF
+	{\True $S_A=12t\ \mathrm{(km)}$ và $S_B=8t\ \mathrm{(km)}$.}
+	{Khoảng cách giữa hai tàu được xác định bởi công thức $S=\sqrt{S_A^2+S_B^2}\ \mathrm{(km)}$.}
+	{Lúc $13$ giờ, khoảng cách giữa hai tàu bằng $8\sqrt{10}\ \mathrm{km}$.}
+	{Lúc $13$ giờ, tốc độ thay đổi khoảng cách giữa hai tàu bằng $\dfrac{22\sqrt{10}}{5}\ \mathrm{km/h}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Quãng đường bằng vận tốc nhân thời gian nên $S_A=12t$, $S_B=8t$.
+			\item Sau $t$ giờ, tàu $A$ cách $O$ một khoảng $|12-12t|$, tàu $B$ cách $O$ một khoảng $8t$. Do đó $S=\sqrt{(12-S_A)^2+S_B^2}=\sqrt{(12-12t)^2+64t^2}$.
+			\item Lúc $13$ giờ thì $t=1$, tàu $A$ ở đúng vị trí $O$ nên $S(1)=8\ \mathrm{km}$.
+			\item $S'(t)=\dfrac{-12(12-12t)+64t}{S(t)}$ nên $S'(1)=\dfrac{64}{8}=8\ \mathrm{km/h}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P007-DS
+	% Mức: VD
+	Khi bỏ qua sức cản của không khí, độ cao (mét) sau $t$ giây của một vật được phóng thẳng đứng lên trên từ điểm cách mặt đất $5$ mét với tốc độ ban đầu $39{,}2\ \mathrm{m/s}$ là $h(t)=5+39{,}2t-4{,}9t^2$, chọn chiều dương là chiều hướng từ dưới lên.
+	\choiceTF
+	{Vận tốc của vật sau $3$ giây là $4{,}6\ \mathrm{m/s}$.}
+	{\True Vật đạt độ cao lớn nhất bằng $83{,}4$ mét tại thời điểm $t=4$ giây.}
+	{\True Khoảng thời gian vật ở độ cao trên $10$ mét dài hơn $7$ giây.}
+	{\True Vận tốc của vật lúc chạm đất xấp xỉ $-40{,}43\ \mathrm{m/s}$.}
+	\loigiai{
+		Ta có $v(t)=h'(t)=39{,}2-9{,}8t$.
+		\begin{itemchoice}
+			\item $v(3)=39{,}2-29{,}4=9{,}8\ \mathrm{m/s}$.
+			\item $v(t)=0\Leftrightarrow t=4$; $h(4)=5+156{,}8-78{,}4=83{,}4\ \mathrm{m}$.
+			\item $h(t)>10\Leftrightarrow 4{,}9t^2-39{,}2t+5<0\Leftrightarrow 0{,}13<t<7{,}87$ (xấp xỉ). Khoảng thời gian này dài khoảng $7{,}74$ giây.
+			\item $h(t)=0\Leftrightarrow t=\dfrac{39{,}2+\sqrt{1\,634{,}64}}{9{,}8}\approx 8{,}13$. Khi đó $v=-\sqrt{1\,634{,}64}\approx -40{,}43\ \mathrm{m/s}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P008-DS
+	% Mức: TH
+	Một vật chuyển động thẳng được cho bởi phương trình $s(t)=-\dfrac{1}{3}t^3+4t^2+9t$, trong đó $t$ tính bằng giây và $s$ tính bằng mét.
+	\choiceTF
+	{Vận tốc của vật tại thời điểm $t=3$ giây là $v(3)=1\ \mathrm{m/s}$.}
+	{\True Quãng đường vật đi được từ lúc bắt đầu chuyển động đến khi vật đứng yên là $162\ \mathrm{m}$.}
+	{\True Gia tốc của vật tại thời điểm $t=3$ giây là $a(3)=2\ \mathrm{m/s^2}$.}
+	{\True Trong $9$ giây đầu tiên, vật tăng tốc khi $t\in[0;4]$.}
+	\loigiai{
+		Ta có $v(t)=-t^2+8t+9$ và $a(t)=-2t+8$.
+		\begin{itemchoice}
+			\item $v(3)=-9+24+9=24\ \mathrm{m/s}$.
+			\item $v(t)=0\Leftrightarrow t=9$ (vì $t\ge 0$). Trên $[0;9]$ có $v(t)\ge 0$ nên quãng đường là $s(9)-s(0)=162\ \mathrm{m}$.
+			\item $a(3)=-6+8=2\ \mathrm{m/s^2}$.
+			\item Trên $[0;9]$ có $v(t)\ge 0$ và $v(t)$ đồng biến khi $0\le t\le 4$ nên vật tăng tốc trên đoạn này.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P009-DS
+	% Mức: TH
+	Một vật chuyển động theo hàm số $s(t)=t^3-3t^2+9t\ \mathrm{(m)}$, với $t\ge 0$ (giây) là khoảng thời gian tính từ khi vật bắt đầu chuyển động và $s(t)$ là vị trí của vật tại thời điểm $t$.
+	\choiceTF
+	{\True Quãng đường mà vật đi được từ khi bắt đầu chuyển động đến thời điểm $t=3$ (s) là $27\ \mathrm{m}$.}
+	{Tại thời điểm vật đạt vận tốc $18\ \mathrm{m/s}$ thì quãng đường đi được từ khi bắt đầu chuyển động là $6\ \mathrm{m}$.}
+	{\True Vận tốc của vật tại thời điểm $t=1$ (s) là $6\ \mathrm{m/s}$.}
+	{Vận tốc của vật tăng trong thời gian từ $t=0$ (s) đến $t=1$ (s).}
+	\loigiai{
+		Ta có $v(t)=3t^2-6t+9=3(t-1)^2+6>0$ nên vật không đổi chiều chuyển động.
+		\begin{itemchoice}
+			\item Quãng đường là $s(3)-s(0)=27-27+27=27\ \mathrm{m}$.
+			\item $v(t)=18\Leftrightarrow t^2-2t-3=0\Leftrightarrow t=3$ (vì $t\ge 0$). Khi đó quãng đường là $27\ \mathrm{m}$.
+			\item $v(1)=6\ \mathrm{m/s}$.
+			\item $v'(t)=6t-6<0$ khi $0\le t<1$ nên vận tốc giảm trong khoảng thời gian này.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P010-DS
+	% Mức: VDC
+	Một bình nước rỗng có dạng hình nón ngược, chiều cao $100\ \mathrm{cm}$, bán kính đáy $50\ \mathrm{cm}$ như hình vẽ. Nước được chảy vào bình với tốc độ $2$ lít/phút. Gọi $V(t)\ \mathrm{(cm^3)}$ và $h(t)\ \mathrm{(cm)}$ lần lượt là thể tích và chiều cao của mực nước trong bình sau $t$ (phút) tính từ lúc nước chảy vào.
+	\begin{center}\includegraphics[width=7cm]{images/T12C1B5-pp-05f07e11.png}\end{center}
+	\choiceTF
+	{Bình sẽ đầy nước sau $121$ phút (kết quả làm tròn đến hàng đơn vị của phút).}
+	{Mối quan hệ giữa $V(t)$ và $h(t)$ là $V(t)=\dfrac{\pi}{6}\cdot[h(t)]^3$.}
+	{Hàm số biểu thị chiều cao mực nước theo thời gian $t$ phút (tính từ khi bơm nước cho đến khi bình đầy) là $h(t)=\sqrt[3]{\dfrac{12\,000t}{\pi}}\ \mathrm{(cm)}$.}
+	{Sau $20$ phút, mực nước đang dâng lên với tốc độ lớn hơn $1\ \mathrm{cm/phút}$.}
+	\loigiai{
+		Đổi $2$ lít/phút $=2\,000\ \mathrm{cm^3}$/phút.
+		\begin{itemchoice}
+			\item Thể tích bình là $\dfrac{1}{3}\pi\cdot 50^2\cdot 100\approx 261\,799\ \mathrm{cm^3}$ nên bình đầy sau khoảng $\dfrac{261\,799}{2\,000}\approx 131$ phút.
+			\item Bán kính mặt nước là $r=\dfrac{h}{2}$ nên $V=\dfrac{1}{3}\pi\left(\dfrac{h}{2}\right)^2h=\dfrac{\pi}{12}h^3$.
+			\item Từ $V=2\,000t$ suy ra $h(t)=\sqrt[3]{\dfrac{24\,000t}{\pi}}$.
+			\item $V'=\dfrac{\pi}{4}h^2h'$ nên $h'=\dfrac{8\,000}{\pi h^2}$. Với $t=20$ thì $h\approx 53{,}46$ và $h'\approx 0{,}89\ \mathrm{cm/phút}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P011-TLN
+	% Mức: NB
+	Một vật được phóng thẳng đứng lên trên từ mặt đất với tốc độ ban đầu là $32{,}5\ \mathrm{m/s}$ (bỏ qua sức cản của không khí), độ cao (tính bằng mét) của vật sau $t$ giây được cho bởi công thức $h(t)=32{,}5t-4{,}9t^2$. Tính vận tốc (đơn vị: m/s) của vật tại thời điểm $3$ giây.
+	\shortans[oly]{3{,}1}
+	\loigiai{
+		Ta có $v(t)=h'(t)=32{,}5-9{,}8t$. Vậy $v(3)=32{,}5-29{,}4=3{,}1\ \mathrm{m/s}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P012-TLN
+	% Mức: TH
+	Một chất điểm chuyển động có phương trình $S=t^3-3t^2-9t+2$, trong đó $t$ được tính bằng giây và $S$ được tính bằng mét. Tính gia tốc (đơn vị: $\mathrm{m/s^2}$) của chất điểm tại thời điểm vận tốc bị triệt tiêu.
+	\shortans[oly]{12}
+	\loigiai{
+		Ta có $v(t)=3t^2-6t-9=0\Leftrightarrow t=3$ (vì $t\ge 0$); $a(t)=6t-6$. Vậy $a(3)=12\ \mathrm{m/s^2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P013-TLN
+	% Mức: TH
+	Một chất điểm chuyển động với quy luật $s(t)=6t^2-t^3$ ($s$ tính bằng mét, $t$ tính bằng giây). Vận tốc lớn nhất của chuyển động bằng bao nhiêu mét trên giây?
+	\shortans[oly]{12}
+	\loigiai{
+		Ta có $v(t)=12t-3t^2=-3(t-2)^2+12\le 12$, dấu bằng xảy ra khi $t=2$. Vậy vận tốc lớn nhất bằng $12\ \mathrm{m/s}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P014-TLN
+	% Mức: VDC
+	Khi một nguồn sáng chiếu lên một mặt phẳng, độ chiếu sáng từ nguồn sáng $A$ đến một điểm $B$ được cho bởi công thức $T=\dfrac{i\cos\alpha}{AB^2}$, trong đó $i$ là độ phát sáng của nguồn $A$, $\alpha$ là góc phản xạ của ánh sáng lên người quan sát (coi rằng người quan sát nhìn thẳng xuống mặt bàn, xem hình vẽ). Một đồng xu được đặt cách ngọn nến một khoảng $BC=20\ \mathrm{cm}$. Hỏi ngọn lửa của cây nến nên đặt ở độ cao $h$ bằng bao nhiêu centimét để chiếu sáng rõ nhất đồng xu nằm trên bàn (kết quả làm tròn đến hàng phần mười)?
+	\begin{center}\includegraphics[width=7cm]{images/T12C1B5-pp-5c13011e.png}\end{center}
+	\shortans[oly]{14{,}1}
+	\loigiai{
+		Ta có $AB=\sqrt{h^2+400}$, $\cos\alpha=\dfrac{h}{AB}$ nên $T(h)=\dfrac{ih}{\left(h^2+400\right)\sqrt{h^2+400}}$ với $h>0$.\\
+		$T'(h)=0\Leftrightarrow h^2+400=3h^2\Leftrightarrow h=10\sqrt{2}$; $T'(h)$ đổi dấu từ dương sang âm.\\
+		Vậy $h=10\sqrt{2}\approx 14{,}1\ \mathrm{cm}$.
+	}
+\end{ex}

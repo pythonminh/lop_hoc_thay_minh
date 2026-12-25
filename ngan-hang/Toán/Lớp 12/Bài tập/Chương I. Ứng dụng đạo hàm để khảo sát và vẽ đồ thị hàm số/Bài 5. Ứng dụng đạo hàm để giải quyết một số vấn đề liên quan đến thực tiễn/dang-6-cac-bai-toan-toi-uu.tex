@@ -1,0 +1,105 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn · Các bài toán tối ưu trong hình học và thực tiễn
+% Số câu: 8
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{ex}
+	% ID: T12C1B5-P048-DS
+	% Mức: VD
+	Ông M đã mua tặng vợ một món quà và đặt nó trong một chiếc hộp dạng hình hộp chữ nhật có thể tích là $32$ (đvtt), có đáy là hình vuông và không nắp. Ông quyết định mạ vàng chiếc hộp cả bên trong và bên ngoài, biết rằng độ dày của lớp mạ trên mọi điểm của chiếc hộp là không đổi và như nhau. Gọi chiều cao và cạnh đáy của chiếc hộp lần lượt là $h$ và $x$.
+	\choiceTF
+	{\True Công thức tính thể tích chiếc hộp là $V=x^2h$.}
+	{Diện tích tất cả các mặt được mạ vàng là $S_{MV}=2x^2+4xh$.}
+	{Diện tích các mặt ngoài của chiếc hộp là $S=2x^2+4xh$.}
+	{\True Để lượng vàng là nhỏ nhất thì cạnh đáy chiếc hộp là $x=4$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Đáy là hình vuông cạnh $x$, chiều cao $h$ nên $V=x^2h$.
+			\item Mạ cả trong và ngoài (bỏ qua độ dày thành hộp) nên $S_{MV}=2(x^2+4xh)=2x^2+8xh$.
+			\item Hộp không nắp nên diện tích các mặt ngoài là $x^2+4xh$.
+			\item Với $h=\dfrac{32}{x^2}$ ta có $S_{MV}=2x^2+\dfrac{256}{x}$, $S'_{MV}=4x-\dfrac{256}{x^2}=0\Leftrightarrow x=4$; đạo hàm đổi dấu từ âm sang dương.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P049-TLN
+	% Mức: TH
+	Một cửa hàng nhận làm những chiếc xô bằng nhôm hình trụ không có nắp để chứa nước. Gọi $x\ \mathrm{(cm)}$ là bán kính đáy của chiếc xô và $S(x)=\pi x^2+\dfrac{20\,000}{x}\ \mathrm{(cm^2)}$ là diện tích toàn phần của chiếc xô. Khi đó $x$ bằng bao nhiêu để cửa hàng tốn ít nguyên vật liệu nhất (kết quả làm tròn tới hàng phần mười)?
+	\shortans[oly]{14{,}7}
+	\loigiai{
+		Ta có $S'(x)=2\pi x-\dfrac{20\,000}{x^2}=0\Leftrightarrow x=\sqrt[3]{\dfrac{10\,000}{\pi}}\approx 14{,}7$; $S'(x)$ đổi dấu từ âm sang dương. Vậy $x\approx 14{,}7\ \mathrm{cm}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P050-TLN
+	% Mức: VD
+	Một sợi dây có chiều dài $28\ \mathrm{m}$ được cắt thành hai đoạn để làm thành một hình vuông và một hình tròn. Tính chiều dài (theo đơn vị mét) của đoạn dây làm thành hình vuông sao cho tổng diện tích của hình vuông và hình tròn là nhỏ nhất (kết quả làm tròn đến hàng phần mười).
+	\shortans[oly]{15{,}7}
+	\loigiai{
+		Gọi $x\ \mathrm{(m)}$ là độ dài đoạn dây làm hình vuông, $0<x<28$. Tổng diện tích là $S(x)=\dfrac{x^2}{16}+\dfrac{(28-x)^2}{4\pi}$.\\
+		$S'(x)=\dfrac{x}{8}-\dfrac{28-x}{2\pi}=0\Leftrightarrow x=\dfrac{112}{4+\pi}\approx 15{,}7$. Vậy đoạn dây làm hình vuông dài khoảng $15{,}7\ \mathrm{m}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P051-TLN
+	% Mức: TH
+	Bác An có một mảnh đất rộng và muốn dành ra một khu đất hình chữ nhật có diện tích $242\ \mathrm{m^2}$ để trồng cây thuốc. Bác dự kiến rào quanh ba cạnh của khu đất hình chữ nhật này bằng lưới thép, cạnh còn lại (là chiều dài) sẽ tận dụng bức tường có sẵn. Biết chiều rộng khu đất không vượt quá $15\ \mathrm{m}$. Hỏi chiều rộng của khu đất bằng bao nhiêu mét để tổng chiều dài lưới thép cần dùng là ngắn nhất?
+	\shortans[oly]{11}
+	\loigiai{
+		Gọi $x\ \mathrm{(m)}$ là chiều rộng, $0<x\le 15$. Chiều dài là $\dfrac{242}{x}$ nên tổng chiều dài lưới thép là $f(x)=2x+\dfrac{242}{x}$.\\
+		$f'(x)=2-\dfrac{242}{x^2}=0\Leftrightarrow x=11$; $f'(x)$ đổi dấu từ âm sang dương. Vậy chiều rộng bằng $11\ \mathrm{m}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B5-P052-TLN
+	% Mức: VD
+	Cho một tấm nhôm hình chữ nhật $ABCD$ có $AD=60\ \mathrm{cm}$. Ta gấp tấm nhôm theo hai cạnh $MN$ và $PQ$ vào phía trong đến khi $AB$ và $DC$ trùng nhau như hình vẽ để được một hình lăng trụ khuyết hai đáy. Tìm $x$ (đơn vị: cm) để thể tích khối lăng trụ lớn nhất.
+	\begin{center}\includegraphics[width=11cm]{images/T12C1B5-pp-0c494887.png}\end{center}
+	\shortans[oly]{20}
+	\loigiai{
+		Đáy của lăng trụ là tam giác cân có hai cạnh bên $x$, cạnh đáy $60-2x$ với $15<x<30$. Chiều cao lăng trụ không đổi nên thể tích lớn nhất khi diện tích đáy lớn nhất.\\
+		$S(x)=\dfrac{1}{2}(60-2x)\sqrt{x^2-(30-x)^2}=(30-x)\sqrt{60x-900}$.\\
+		$S'(x)=\dfrac{1\,800-90x}{\sqrt{60x-900}}=0\Leftrightarrow x=20$; $S'(x)$ đổi dấu từ dương sang âm. Vậy $x=20\ \mathrm{cm}$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C1B5-P053-TL
+	% Mức: VD
+	Từ một tấm tôn có kích thước $90\ \mathrm{cm}\times 300\ \mathrm{cm}$, người ta làm một máng thoát nước, mặt cắt ngang của máng là hình thang cân $ABCD$ có đáy lớn $AD$, $AB=BC=CD=30\ \mathrm{cm}$ như hình vẽ. Tính thể tích lớn nhất của máng.
+	\begin{center}\includegraphics[width=6cm]{images/T12C1B5-pp-ad2d3b13.png}\end{center}
+	\loigiai{
+		Gọi $x\ \mathrm{(cm)}$ là độ dài hình chiếu của $AB$ trên $AD$, $0<x<30$. Diện tích mặt cắt là $S(x)=(30+x)\sqrt{900-x^2}$.\\
+		$S'(x)=\dfrac{900-30x-2x^2}{\sqrt{900-x^2}}=0\Leftrightarrow x=15$. Khi đó $\max S=45\cdot 15\sqrt{3}=675\sqrt{3}\ \mathrm{cm^2}$.\\
+		Thể tích lớn nhất của máng là $675\sqrt{3}\cdot 300=202\,500\sqrt{3}\ \mathrm{cm^3}$ (khoảng $0{,}35\ \mathrm{m^3}$).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-P054-TL
+	% Mức: VDC
+	Một người có một dây ruy băng dài $130\ \mathrm{cm}$, người đó cần bọc dải ruy băng này quanh một hộp quà hình trụ. Khi bọc quà, người này dùng $10\ \mathrm{cm}$ của dải ruy băng để thắt nơ ở trên nắp hộp (như hình vẽ minh họa). Hỏi dải ruy băng có thể bọc được hộp quà có thể tích lớn nhất là bao nhiêu?
+	\begin{center}\includegraphics[width=4.5cm]{images/T12C1B5-pp-1c9d4261.png}\end{center}
+	\loigiai{
+		Gọi $r,h\ \mathrm{(cm)}$ là bán kính đáy và chiều cao của hộp. Ruy băng tạo thành hai vòng vuông góc với nhau, mỗi vòng dài $4r+2h$ nên $2(4r+2h)=130-10=120$, suy ra $h=30-2r$ với $0<r<15$.\\
+		$V(r)=\pi r^2(30-2r)$, $V'(r)=\pi(60r-6r^2)=0\Leftrightarrow r=10$.\\
+		Vậy thể tích lớn nhất là $V(10)=1\,000\pi\ \mathrm{cm^3}$ (khi $r=h=10\ \mathrm{cm}$).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-P055-TL
+	% Mức: VD
+	Người ta cần làm một hộp dạng khối lăng trụ tứ giác đều không nắp với thể tích lớn nhất từ một miếng tôn hình vuông có cạnh là $1$ mét bằng cách cắt bỏ bốn hình vuông bằng nhau ở bốn góc rồi gập lên. Tính thể tích của hộp cần làm.
+	\loigiai{
+		Gọi $x\ \mathrm{(m)}$ là cạnh hình vuông bị cắt, $0<x<\dfrac{1}{2}$. Thể tích hộp là $V(x)=x(1-2x)^2$.\\
+		$V'(x)=(1-2x)(1-6x)=0\Leftrightarrow x=\dfrac{1}{6}$ (vì $0<x<\dfrac{1}{2}$); $V'(x)$ đổi dấu từ dương sang âm.\\
+		Vậy thể tích lớn nhất là $V\left(\dfrac{1}{6}\right)=\dfrac{2}{27}\ \mathrm{m^3}$.
+	}
+\end{bt}

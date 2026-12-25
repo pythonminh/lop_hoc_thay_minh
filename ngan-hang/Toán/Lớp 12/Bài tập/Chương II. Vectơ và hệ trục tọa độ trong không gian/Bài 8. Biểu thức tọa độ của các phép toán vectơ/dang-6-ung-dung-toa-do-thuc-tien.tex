@@ -1,0 +1,247 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương II. Vectơ và hệ trục tọa độ trong không gian
+% Bài: Bài 8. Biểu thức tọa độ của các phép toán vectơ · Ứng dụng tọa độ vectơ giải toán thực tiễn
+% Số câu: 17
+% Nguồn: Phương pháp Toán 12 KNTT (đã chuẩn hóa, lời giải soạn mới)
+
+\begin{ex}
+	% ID: T12C2B8-P060-DS
+	% Mức: VDC
+	Một chiếc máy bay đang bay trên không trung. Xét hệ trục tọa độ $Oxyz$ được gắn như hình vẽ, trong đó gốc $O$ là vị trí của trạm kiểm soát không lưu và $M(x;y;z)$ (km) biểu thị vị trí máy bay trên không trung. Tại thời điểm $8$ giờ, máy bay đang ở vị trí $(50;120;4)$ và chuyển động với vận tốc $\vec{v}=(300;400;3)$ (km/h).
+	\begin{center}\includegraphics[width=9cm]{images/T12C2B8-pp-6f9b3243.png}\end{center}
+	\choiceTF
+	{\True Tại thời điểm $8$ giờ, khoảng cách giữa máy bay và trạm kiểm soát không lưu nói trên xấp xỉ $130\ \mathrm{km}$ (sai số không quá $1\ \mathrm{km}$).}
+	{Tại thời điểm $10$ giờ, khoảng cách giữa máy bay và một tháp truyền hình $F$ có tọa độ $(1250;1020;0)$ xấp xỉ $700\ \mathrm{km}$ (sai số không quá $10\ \mathrm{km}$).}
+	{\True Khi đạt độ cao $10\ \mathrm{km}$, máy bay đổi vận tốc mới là $\vec{v_2}=(400;300;-5)$ để hướng đến sân bay $B$. Tọa độ của máy bay khi vừa đáp xuống sân bay $B$ là $(1450;1520;0)$.}
+	{Tại thời điểm $9$ giờ, độ cao của máy bay so với mặt đất là $8\ \mathrm{km}$.}
+	\loigiai{
+		Sau $t$ giờ kể từ $8$ giờ, máy bay ở vị trí $(50+300t;120+400t;4+3t)$.
+		\begin{itemchoice}
+			\item $\sqrt{50^2+120^2+4^2}\approx 130{,}06\ \mathrm{km}$.
+			\item Lúc $10$ giờ máy bay ở $(650;920;10)$, cách $F$ một khoảng $\sqrt{600^2+100^2+10^2}\approx 608\ \mathrm{km}$.
+			\item Độ cao $10\ \mathrm{km}$ đạt được khi $t=2$, tại $(650;920;10)$. Máy bay đáp xuống sau $\dfrac{10}{5}=2$ giờ, tại $(650+800;920+600;0)=(1450;1520;0)$.
+			\item Khi $t=1$ thì $z=7$, độ cao là $7\ \mathrm{km}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P061-DS
+	% Mức: VD
+	Một tháp trung tâm kiểm soát không lưu ở sân bay cao $80\ \mathrm{m}$ sử dụng ra đa có phạm vi theo dõi $500\ \mathrm{km}$ được đặt trên đỉnh tháp. Chọn hệ trục tọa độ $Oxyz$ có gốc $O$ trùng với vị trí chân tháp, mặt phẳng $(Oxy)$ trùng với mặt đất sao cho trục $Ox$ hướng về phía tây, trục $Oy$ hướng về phía nam, trục $Oz$ hướng thẳng đứng lên phía trên (đơn vị trên mỗi trục tính theo kilômét). Một máy bay tại vị trí $A$ cách mặt đất $10\ \mathrm{km}$, cách $300\ \mathrm{km}$ về phía đông và $200\ \mathrm{km}$ về phía bắc so với tháp trung tâm kiểm soát không lưu.
+	\begin{center}\includegraphics[width=7cm]{images/T12C2B8-pp-1c53ceeb.png}\end{center}
+	\choiceTF
+	{Vị trí $A$ có tọa độ $(300;200;10)$.}
+	{Ra đa ở vị trí có tọa độ $(0;0;0)$.}
+	{\True Khoảng cách từ máy bay đến ra đa khoảng $360{,}69\ \mathrm{km}$ (làm tròn kết quả đến hàng phần trăm).}
+	{Ra đa của trung tâm kiểm soát không lưu không phát hiện được máy bay tại vị trí $A$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Phía đông ngược hướng $Ox$, phía bắc ngược hướng $Oy$ nên $A(-300;-200;10)$.
+			\item Ra đa ở đỉnh tháp cao $80\ \mathrm{m}=0{,}08\ \mathrm{km}$ nên có tọa độ $(0;0;0{,}08)$.
+			\item $\sqrt{300^2+200^2+(10-0{,}08)^2}\approx 360{,}69\ \mathrm{km}$.
+			\item $360{,}69<500$ nên ra đa phát hiện được máy bay.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P062-DS
+	% Mức: VD
+	Một ống dẫn nước $OAB$ được cố định vào một bức tường, đồng thời được đặt trong hệ tọa độ $Oxyz$ và có các kích thước như hình vẽ. Đoạn ống $OA$ nằm trên tia $Oy$ (vuông góc với tường), có chiều dài $OA=10\ \mathrm{dm}$. Đoạn ống $AB$ nối tiếp với $OA$, có chiều dài $AB=6\ \mathrm{dm}$. Ống $AB$ vuông góc với $OA$ và hướng xuống dưới, tạo với mặt phẳng nằm ngang $(Oxy)$ một góc $60^\circ$. Đầu $B$ của ống được giữ cố định bởi một thanh sắt nối với điểm $C$ trên tường. Biết điểm $C(4;0;5)$ (đơn vị trên các trục là dm).
+	\begin{center}\includegraphics[width=8cm]{images/T12C2B8-pp-0f8f3bb9.png}\end{center}
+	\choiceTF
+	{\True Hình chiếu vuông góc của điểm $B$ lên mặt phẳng $(Oyz)$ là điểm $H\left(0;10;-3\sqrt{3}\right)$.}
+	{\True Tọa độ của điểm $A$ là $(0;10;0)$.}
+	{Cao độ của điểm $B$ là $-3$.}
+	{Độ dài thanh sắt $BC$ là $14{,}1\ \mathrm{dm}$ (làm tròn kết quả đến hàng phần mười).}
+	\loigiai{
+		$AB\perp OA$ nên $B$ thuộc mặt phẳng $y=10$. Theo hình vẽ, $x_B=6\cos 60^\circ=3$, $z_B=-6\sin 60^\circ=-3\sqrt{3}$, vậy $B\left(3;10;-3\sqrt{3}\right)$.
+		\begin{itemchoice}
+			\item Hình chiếu của $B$ lên $(Oyz)$ là $H\left(0;10;-3\sqrt{3}\right)$.
+			\item $A$ thuộc tia $Oy$ và $OA=10$ nên $A(0;10;0)$.
+			\item Cao độ của $B$ là $-3\sqrt{3}$.
+			\item $BC=\sqrt{1^2+10^2+\left(5+3\sqrt{3}\right)^2}\approx 14{,}3\ \mathrm{dm}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P063-DS
+	% Mức: VDC
+	Một kho chứa hàng có dạng hình lăng trụ đứng $OAFPE.CBGQH$ với $OAFE$ là hình chữ nhật, $EFP$ là tam giác cân tại $P$. Biết $OA=4\ \mathrm{m}$, $AB=6\ \mathrm{m}$, $HC=5\ \mathrm{m}$; độ dốc của mái nhà, tức là số đo góc nhị diện $[Q,FG,H]$ bằng $45^\circ$. Người ta mô hình hóa nhà kho bằng cách chọn hệ trục tọa độ như hình vẽ dưới đây (đơn vị trên mỗi trục là $1\ \mathrm{m}$).
+	\begin{center}\includegraphics[width=7cm]{images/T12C2B8-pp-e71005a8.png}\end{center}
+	\choiceTF
+	{Tọa độ của điểm $G$ là $(6;4;5)$.}
+	{\True Người ta muốn lắp camera quan sát trong nhà kho tại trung điểm $M$ của đoạn thẳng $GQ$ và đầu thu dữ liệu tại vị trí $O$. Người ta thiết kế đường dây cáp nối từ $O$ đến camera, đi qua điểm $E$ và điểm $H$. Độ dài đoạn cáp nối tối thiểu bằng $11+\sqrt{10}\ \mathrm{m}$.}
+	{\True Chiều cao kho hàng, tức là khoảng cách từ nóc nhà (điểm cao nhất của nóc nhà) đến sàn nhà, bằng $7\ \mathrm{m}$.}
+	{\True Tọa độ của $\overrightarrow{PQ}$ là $(0;6;0)$.}
+	\loigiai{
+		Ta có $A(4;0;0)$, $C(0;6;0)$, $B(4;6;0)$, $E(0;0;5)$, $F(4;0;5)$, $H(0;6;5)$. Mái dốc $45^\circ$ nên $P,\ Q$ cao hơn $EF,\ HG$ một đoạn $\dfrac{4}{2}\tan 45^\circ=2\ \mathrm{m}$: $P(2;0;7)$, $Q(2;6;7)$.
+		\begin{itemchoice}
+			\item $G(4;6;5)$.
+			\item $M(3;6;6)$. Độ dài cáp là $OE+EH+HM=5+6+\sqrt{3^2+0^2+1^2}=11+\sqrt{10}\ \mathrm{m}$.
+			\item Nóc nhà có cao độ $7$ nên chiều cao kho hàng là $7\ \mathrm{m}$.
+			\item $\overrightarrow{PQ}=(2-2;6-0;7-7)=(0;6;0)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P064-TLN
+	% Mức: TH
+	Công sinh bởi một lực $\vec{F}$ có độ dịch chuyển $\vec{d}$ được tính bởi công thức $A=\vec{F}\cdot\vec{d}$. Tính công (đơn vị J) sinh bởi lực $\vec{F}=(6;8;-10)$ (đơn vị N) tạo bởi một drone giao hàng khi thực hiện một độ dịch chuyển $\vec{d}=(100;200;200)$ (đơn vị m).
+	\begin{center}\includegraphics[width=6cm]{images/T12C2B8-pp-b5af9ce1.png}\end{center}
+	\shortans[oly]{200}
+	\loigiai{
+		Ta có $A=\vec{F}\cdot\vec{d}=6\cdot 100+8\cdot 200-10\cdot 200=200\ \mathrm{J}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P065-TLN
+	% Mức: VDC
+	Một chiếc điện thoại được đặt trên một giá đỡ có ba chân với điểm đặt $S(0;0;20)$ và các điểm chạm mặt đất của ba chân lần lượt là $A(0;-6;0)$, $B\left(3\sqrt{3};3;0\right)$, $C\left(-3\sqrt{3};3;0\right)$ (đơn vị cm). Cho biết điện thoại có trọng lượng là $2\ \mathrm{N}$ và ba lực tác dụng lên giá đỡ được phân bố như hình vẽ là ba lực $\vec{F_1},\vec{F_2},\vec{F_3}$ có độ lớn bằng nhau. Biết tọa độ của lực $\vec{F_1}=(a;b;c)$, khi đó $T=2a+5b+6c$ bằng bao nhiêu?
+	\begin{center}\includegraphics[width=6.5cm]{images/T12C2B8-pp-fd1e08d4.png}\end{center}
+	\shortans[oly]{-5}
+	\loigiai{
+		$SA=SB=SC$ và ba lực có độ lớn bằng nhau nên $\vec{F_1}=k\overrightarrow{SA}$, $\vec{F_2}=k\overrightarrow{SB}$, $\vec{F_3}=k\overrightarrow{SC}$.\\
+		$\vec{F_1}+\vec{F_2}+\vec{F_3}=k\left(\overrightarrow{SA}+\overrightarrow{SB}+\overrightarrow{SC}\right)=k(0;0;-60)=(0;0;-2)$ nên $k=\dfrac{1}{30}$.\\
+		$\vec{F_1}=\dfrac{1}{30}(0;-6;-20)=\left(0;-\dfrac{1}{5};-\dfrac{2}{3}\right)$. Vậy $T=0-1-4=-5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P066-TLN
+	% Mức: TH
+	Ba chiếc flycam cùng bay lên tại một địa điểm. Sau một thời gian bay, chiếc flycam thứ nhất cách điểm xuất phát về phía bắc $100\ \mathrm{m}$, phía tây $200\ \mathrm{m}$ và cách mặt đất $50\ \mathrm{m}$. Chiếc flycam thứ hai cách điểm xuất phát về phía bắc $300\ \mathrm{m}$, phía tây $200\ \mathrm{m}$ và cách mặt đất $100\ \mathrm{m}$. Chiếc flycam thứ ba bay lên vị trí chính giữa của hai chiếc flycam thứ nhất và thứ hai, ba chiếc này thẳng hàng. Hỏi chiếc flycam thứ ba cách mặt đất bao nhiêu mét?
+	\shortans[oly]{75}
+	\loigiai{
+		Chọn hệ tọa độ gốc tại điểm xuất phát, $Ox$ hướng bắc, $Oy$ hướng tây, $Oz$ hướng lên. Hai flycam đầu ở $(100;200;50)$ và $(300;200;100)$. Flycam thứ ba ở trung điểm $(200;200;75)$ nên cách mặt đất $75\ \mathrm{m}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P067-TLN
+	% Mức: VDC
+	Một phòng khách có thiết kế dạng hình hộp chữ nhật với chiều dài $8\ \mathrm{m}$, chiều rộng $6\ \mathrm{m}$, chiều cao $3\ \mathrm{m}$. Một chiếc đèn thả được treo tại chính giữa trần nhà của phòng khách. Xét hệ trục tọa độ $Oxyz$ có gốc $O$ trùng với góc phòng $A$ và mặt phẳng $(Oxy)$ trùng với mặt sàn nhà, đơn vị đo được lấy theo mét. Tọa độ của điểm thấp nhất của đèn là điểm $M(a;b;c)$, đèn có chiều dài là $85\ \mathrm{cm}$ và điểm $M$ cách đường thẳng đi qua điểm chính giữa trần nhà và vuông góc với mặt sàn nhà $20\ \mathrm{cm}$. Hình chiếu $K$ của điểm $M$ xuống sàn nhà nằm trên đường chéo $AC$ của sàn nhà, nằm giữa tâm sàn nhà và $C$ như hình vẽ. Tính $T=a+b+c$.
+	\begin{center}\includegraphics[width=7cm]{images/T12C2B8-pp-52b55784.png}\end{center}
+	\shortans[oly]{9{,}43}
+	\loigiai{
+		Tâm sàn nhà là $I(4;3;0)$, $C(8;6;0)$, $IC=5$. Vì $IK=0{,}2$ nên $\overrightarrow{IK}=\dfrac{0{,}2}{5}\overrightarrow{IC}=(0{,}16;0{,}12;0)$, suy ra $K(4{,}16;3{,}12;0)$.\\
+		$c=3-0{,}85=2{,}15$. Vậy $T=4{,}16+3{,}12+2{,}15=9{,}43$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P068-TLN
+	% Mức: VD
+	Những căn lều gỗ trong Hình 1 được phác thảo dưới dạng một hình lăng trụ đứng tam giác $OAB.O'A'B'$ như trong Hình 2. Với hệ trục tọa độ $Oxyz$ thể hiện như Hình 2 (đơn vị đo lấy theo centimét), hai điểm $A'$ và $B'$ có tọa độ lần lượt là $(240;450;0)$ và $(120;450;300)$. Mỗi căn nhà gỗ có chiều dài là $a\ \mathrm{cm}$, chiều rộng là $b\ \mathrm{cm}$, mỗi cạnh bên của mặt tiền có độ dài là $c\ \mathrm{cm}$. Tính $a+b+c$ (làm tròn đến hàng đơn vị).
+	\begin{center}\includegraphics[width=11cm]{images/T12C2B8-pp-79e073ed.png}\end{center}
+	\shortans[oly]{1013}
+	\loigiai{
+		Từ $A'(240;450;0)$ suy ra chiều dài $a=OO'=450$, chiều rộng $b=O'A'=240$.\\
+		$\overrightarrow{A'B'}=(-120;0;300)$ nên $c=A'B'=\sqrt{120^2+300^2}=60\sqrt{29}\approx 323{,}1$.\\
+		Vậy $a+b+c\approx 1\,013$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P069-TLN
+	% Mức: VD
+	Một chiếc đèn được treo cách trần nhà $0{,}5\ \mathrm{m}$, cách hai bức tường lần lượt là $1{,}2\ \mathrm{m}$ và $1{,}6\ \mathrm{m}$. Hai bức tường vuông góc với nhau và cùng vuông góc với trần nhà như hình vẽ. Người ta di chuyển chiếc đèn đó đến vị trí mới cách trần nhà là $0{,}3\ \mathrm{m}$ và cách đều hai bức tường là $\sqrt{2}\ \mathrm{m}$. Vị trí mới của bóng đèn cách vị trí ban đầu là bao nhiêu mét (làm tròn kết quả đến hàng phần trăm)?
+	\begin{center}\includegraphics[width=5cm]{images/T12C2B8-pp-d42a08b9.png}\end{center}
+	\shortans[oly]{0{,}35}
+	\loigiai{
+		Chọn hệ tọa độ có gốc tại góc trần nhà, hai trục $Ox,\ Oy$ vuông góc với hai bức tường, trục $Oz$ hướng xuống. Vị trí ban đầu là $(1{,}2;1{,}6;0{,}5)$, vị trí mới là $\left(\sqrt{2};\sqrt{2};0{,}3\right)$.\\
+		Khoảng cách bằng $\sqrt{\left(\sqrt{2}-1{,}2\right)^2+\left(\sqrt{2}-1{,}6\right)^2+0{,}2^2}\approx 0{,}35\ \mathrm{m}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P070-TLN
+	% Mức: TH
+	Một thiết bị thăm dò đáy biển đang lặn với vectơ vận tốc của thiết bị khi biển đứng yên là $\vec{v}=(11;7;-4)$ (đơn vị: km/h). Cho biết vectơ vận tốc của dòng hải lưu của vùng biển là $\vec{w}=(4;2;0)$ (đơn vị: km/h). Tính tốc độ của thiết bị trong điều kiện có dòng hải lưu, các yếu tố khác không đáng kể (đơn vị km/h, làm tròn đến hàng phần mười).
+	\begin{center}\includegraphics[width=7cm]{images/T12C2B8-pp-3579ff74.png}\end{center}
+	\shortans[oly]{17{,}9}
+	\loigiai{
+		Vận tốc thực của thiết bị là $\vec{v}+\vec{w}=(15;9;-4)$. Tốc độ là $\sqrt{225+81+16}=\sqrt{322}\approx 17{,}9\ \mathrm{km/h}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-P071-TLN
+	% Mức: VDC
+	Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $20\ \mathrm{cm}$. Giả sử hai chú kiến vàng và đen xuất phát cùng một lúc tại các vị trí $A$ và $D$, kiến vàng đi thẳng từ $A$ đến $D'$ với vận tốc $2\ \mathrm{cm/s}$ và kiến đen đi thẳng từ $D$ đến $B$ với vận tốc $3\ \mathrm{cm/s}$. Hỏi khoảng cách ngắn nhất giữa hai chú kiến là bao nhiêu centimét (kết quả làm tròn đến hàng phần mười)?
+	\shortans[oly]{11{,}7}
+	\loigiai{
+		Chọn hệ tọa độ gốc $A$, $B(20;0;0)$, $D(0;20;0)$, $D'(0;20;20)$. Sau $t$ giây, kiến vàng ở $M\left(0;t\sqrt{2};t\sqrt{2}\right)$, kiến đen ở $N\left(\dfrac{3t}{\sqrt{2}};20-\dfrac{3t}{\sqrt{2}};0\right)$ với $0\le t\le\dfrac{20\sqrt{2}}{3}$.\\
+		$MN^2=\dfrac{9t^2}{2}+\left(20-\dfrac{5t}{\sqrt{2}}\right)^2+2t^2=19t^2-100\sqrt{2}t+400$, nhỏ nhất khi $t=\dfrac{50\sqrt{2}}{19}\approx 3{,}72$ (thỏa mãn).\\
+		Khi đó $MN^2=400-\dfrac{5\,000}{19}=\dfrac{2\,600}{19}$ nên $MN\approx 11{,}7\ \mathrm{cm}$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C2B8-P072-TL
+	% Mức: VD
+	Trong không gian với hệ trục tọa độ cho trước, đơn vị đo lấy theo kilômét, ra đa phát hiện một máy bay di chuyển với vận tốc và hướng không đổi từ điểm $M(500;200;8)$ đến điểm $N(800;300;10)$ trong $20$ phút. Nếu máy bay tiếp tục giữ nguyên vận tốc và hướng bay thì tọa độ của máy bay sau $5$ phút tiếp theo bằng bao nhiêu?
+	\loigiai{
+		Gọi $Q$ là vị trí của máy bay sau $5$ phút tiếp theo. Vì vận tốc và hướng bay không đổi nên $\overrightarrow{NQ}=\dfrac{5}{20}\overrightarrow{MN}=\dfrac{1}{4}(300;100;2)=(75;25;0{,}5)$.\\
+		Vậy $Q(875;325;10{,}5)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-P073-TL
+	% Mức: VD
+	Trong không gian với hệ trục tọa độ cho trước, đơn vị đo lấy theo kilômét, ra đa phát hiện một máy bay di chuyển với vận tốc và hướng không đổi từ điểm $M(1000;600;14)$ đến điểm $N$ trong $30$ phút. Nếu máy bay tiếp tục giữ nguyên vận tốc và hướng bay thì tọa độ của máy bay sau $10$ phút tiếp theo bằng $Q(1400;800;16)$. Xác định tọa độ vị trí điểm $N$.
+	\loigiai{
+		Máy bay đi từ $M$ đến $Q$ trong $40$ phút nên $\overrightarrow{MN}=\dfrac{30}{40}\overrightarrow{MQ}=\dfrac{3}{4}(400;200;2)=(300;150;1{,}5)$.\\
+		Vậy $N(1300;750;15{,}5)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-P074-TL
+	% Mức: TH
+	Một chiếc khinh khí cầu bay lên từ một địa điểm. Sau một thời gian bay, chiếc khinh khí cầu cách điểm xuất phát về phía đông $10\ \mathrm{km}$ và về phía nam $5\ \mathrm{km}$, đồng thời cách mặt đất $400\ \mathrm{m}$. Chọn hệ trục tọa độ $Oxyz$ với gốc đặt tại điểm xuất phát của khinh khí cầu, mặt phẳng $(Oxy)$ trùng với mặt đất, trục $Ox$ hướng về phía nam, trục $Oy$ hướng về phía đông, trục $Oz$ hướng thẳng đứng lên trời, đơn vị đo lấy theo kilômét (xem hình vẽ).
+	\begin{center}\includegraphics[width=6.5cm]{images/T12C2B8-pp-80fa8314.png}\end{center}
+	\begin{enumerate}
+	\item Tìm tọa độ của chiếc khinh khí cầu đối với hệ trục tọa độ đã chọn.
+	\item Xác định khoảng cách của chiếc khinh khí cầu với điểm xuất phát (làm tròn đến hàng phần trăm).
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+		\item Đổi $400\ \mathrm{m}=0{,}4\ \mathrm{km}$. Tọa độ của khinh khí cầu là $(5;10;0{,}4)$.
+		\item Khoảng cách là $\sqrt{5^2+10^2+0{,}4^2}\approx 11{,}19\ \mathrm{km}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-P075-TL
+	% Mức: VD
+	Hai chiếc máy bay không người lái cùng bay lên tại một địa điểm. Sau một thời gian bay, chiếc máy bay thứ nhất cách điểm xuất phát về phía bắc $20\ \mathrm{km}$ và về phía tây $10\ \mathrm{km}$, đồng thời cách mặt đất $0{,}7\ \mathrm{km}$. Chiếc máy bay thứ hai cách điểm xuất phát về phía đông $30\ \mathrm{km}$ và về phía nam $25\ \mathrm{km}$, đồng thời cách mặt đất $1\ \mathrm{km}$. Xác định khoảng cách giữa hai chiếc máy bay (làm tròn đến hàng phần trăm).
+	\loigiai{
+		Chọn hệ trục $Oxyz$ có gốc tại điểm xuất phát, $Ox$ hướng về phía bắc, $Oy$ hướng về phía tây, $Oz$ hướng thẳng đứng lên trời. Vị trí hai máy bay là $A(20;10;0{,}7)$ và $B(-25;-30;1)$.\\
+		$AB=\sqrt{45^2+40^2+0{,}3^2}\approx 60{,}21\ \mathrm{km}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-P076-TL
+	% Mức: VD
+	Ba chiếc máy bay không người lái cùng bay lên tại một địa điểm. Sau một thời gian bay, chiếc máy bay thứ nhất cách điểm xuất phát về phía đông $60\ \mathrm{km}$ và về phía nam $40\ \mathrm{km}$, đồng thời cách mặt đất $2\ \mathrm{km}$. Chiếc máy bay thứ hai cách điểm xuất phát về phía bắc $80\ \mathrm{km}$ và về phía tây $50\ \mathrm{km}$, đồng thời cách mặt đất $4\ \mathrm{km}$. Chiếc máy bay thứ ba nằm chính giữa của chiếc máy bay thứ nhất và thứ hai, đồng thời ba chiếc máy bay này thẳng hàng.
+	\begin{enumerate}
+	\item Xác định khoảng cách giữa chiếc máy bay thứ nhất và chiếc máy bay thứ hai (làm tròn đến hàng phần trăm).
+	\item Xác định khoảng cách của chiếc máy bay thứ ba với điểm xuất phát (làm tròn đến hàng phần trăm).
+	\end{enumerate}
+	\loigiai{
+		Chọn hệ trục $Oxyz$ có gốc tại điểm xuất phát, $Ox$ hướng về phía nam, $Oy$ hướng về phía đông, $Oz$ hướng thẳng đứng lên trời. Hai máy bay đầu ở $A(40;60;2)$ và $B(-80;-50;4)$.
+		\begin{enumerate}
+		\item $AB=\sqrt{120^2+110^2+2^2}\approx 162{,}80\ \mathrm{km}$.
+		\item Máy bay thứ ba ở trung điểm $M(-20;5;3)$ của $AB$ nên $OM=\sqrt{20^2+5^2+3^2}\approx 20{,}83\ \mathrm{km}$.
+		\end{enumerate}
+	}
+\end{bt}
