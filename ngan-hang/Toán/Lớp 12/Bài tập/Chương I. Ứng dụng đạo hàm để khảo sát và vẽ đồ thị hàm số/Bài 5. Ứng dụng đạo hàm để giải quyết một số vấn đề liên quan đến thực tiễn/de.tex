@@ -1,0 +1,145 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+% Số câu: 9
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Tốc độ thay đổi của một đại lượng}
+\begin{ex}
+% Mức: NB
+Nếu đại lượng $y$ phụ thuộc đại lượng $x$ theo hàm số $y=f(x)$ thì tốc độ thay đổi tức thời của $y$ theo $x$ tại $x=a$ là
+\choice
+{$f(a)$}
+{\True $f'(a)$}
+{$\dfrac{f(a)}a$}
+{$f''(a)$}
+\loigiai{
+Tốc độ thay đổi tức thời của $y$ theo $x$ tại $x=a$ là đạo hàm $f'(a)$.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Tốc độ thay đổi của một đại lượng}
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với quãng đường $s(t)=t^3-3t^2+5t$ ($s$ tính bằng mét, $t$ tính bằng giây). Vận tốc của vật tại thời điểm $t=2$ giây là
+\choice
+{$6$ m/s}
+{$2$ m/s}
+{$17$ m/s}
+{\True $5$ m/s}
+\loigiai{
+$v(t)=s'(t)=3t^2-6t+5$ nên $v(2)=12-12+5=5$ (m/s).
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Tốc độ thay đổi của một đại lượng}
+\begin{ex}
+% Mức: TH
+Thể tích khối cầu bán kính $r$ là $V=\dfrac43\pi r^3$. Tốc độ thay đổi của thể tích theo bán kính khi $r=3$ cm là
+\choice
+{$12\pi\ \mathrm{cm^3/cm}$}
+{$27\pi\ \mathrm{cm^3/cm}$}
+{\True $36\pi\ \mathrm{cm^3/cm}$}
+{$108\pi\ \mathrm{cm^3/cm}$}
+\loigiai{
+$V'(r)=4\pi r^2$ nên $V'(3)=36\pi$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Tốc độ thay đổi của một đại lượng}
+\begin{ex}
+% Mức: VD
+Số lượng vi khuẩn trong một mẻ nuôi cấy sau $t$ giờ là $N(t)=500+80t^2-5t^3$ (con), $0\le t\le10$. Tốc độ tăng của vi khuẩn lớn nhất tại thời điểm
+\choice
+{\True $t=\dfrac{16}3$ giờ}
+{$t=\dfrac{32}3$ giờ}
+{$t=8$ giờ}
+{$t=10$ giờ}
+\loigiai{
+Tốc độ tăng là $N'(t)=160t-15t^2$. Có $N''(t)=160-30t=0$ khi $t=\dfrac{16}3$, thuộc $[0;10]$. Đây là đỉnh của parabol quay bề lõm xuống nên $N'(t)$ lớn nhất tại đó.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Tốc độ thay đổi của một đại lượng}
+\begin{ex}
+% Mức: VD
+Một viên đá rơi xuống mặt hồ tạo ra gợn sóng hình tròn có bán kính tăng đều $0{,}5$ m mỗi giây. Khi bán kính bằng $4$ m, diện tích hình tròn tăng với tốc độ
+\choice
+{\True $4\pi\ \mathrm{m^2/s}$}
+{$8\pi\ \mathrm{m^2/s}$}
+{$2\pi\ \mathrm{m^2/s}$}
+{$16\pi\ \mathrm{m^2/s}$}
+\loigiai{
+$S=\pi r^2$ nên $S'(t)=2\pi r\cdot r'(t)=2\pi\cdot4\cdot0{,}5=4\pi$ ($\mathrm{m^2/s}$).
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Bài toán tối ưu hoá đơn giản}
+\begin{ex}
+% Mức: TH
+Hai số dương có tổng bằng $20$. Tích của hai số đó lớn nhất bằng
+\choice
+{\True $100$}
+{$96$}
+{$200$}
+{$400$}
+\loigiai{
+Gọi một số là $x$, tích là $f(x)=x(20-x)$, $0\lt x\lt 20$. $f'(x)=20-2x=0$ khi $x=10$. Giá trị lớn nhất là $f(10)=100$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Bài toán tối ưu hoá đơn giản}
+\begin{ex}
+% Mức: VD
+Người ta dùng $40$ m lưới để rào một mảnh vườn hình chữ nhật có một cạnh giáp tường (cạnh giáp tường không cần rào). Diện tích lớn nhất của mảnh vườn là
+\choice
+{$100\ \mathrm{m^2}$}
+{\True $200\ \mathrm{m^2}$}
+{$400\ \mathrm{m^2}$}
+{$150\ \mathrm{m^2}$}
+\loigiai{
+Gọi cạnh vuông góc với tường là $x$ (m), cạnh kia là $40-2x$. $S=x(40-2x)$, $S'=40-4x=0$ khi $x=10$. Diện tích lớn nhất là $10\cdot20=200$ ($\mathrm{m^2}$).
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Bài toán tối ưu hoá đơn giản}
+\begin{ex}
+% Mức: VD
+Từ một tấm bìa hình vuông cạnh $12$ cm, người ta cắt ở bốn góc bốn hình vuông bằng nhau cạnh $x$ cm rồi gập thành hộp không nắp. Thể tích hộp lớn nhất khi $x$ bằng
+\choice
+{$3$}
+{$4$}
+{\True $2$}
+{$1$}
+\loigiai{
+$V=x(12-2x)^2$ với $0\lt x\lt 6$. $V'=(12-2x)(12-6x)=0$ khi $x=2$ (loại $x=6$). $V$ tăng trên $(0;2)$, giảm trên $(2;6)$ nên lớn nhất khi $x=2$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Bài toán tối ưu hoá đơn giản}
+\begin{ex}
+% Mức: VDC
+Một cửa hàng bán $100$ sản phẩm mỗi ngày với giá $50$ nghìn đồng một sản phẩm. Cứ tăng giá thêm $1$ nghìn đồng thì số sản phẩm bán được giảm $1$. Để doanh thu mỗi ngày lớn nhất, giá bán một sản phẩm là
+\choice
+{$60$ nghìn đồng}
+{$100$ nghìn đồng}
+{$80$ nghìn đồng}
+{\True $75$ nghìn đồng}
+\loigiai{
+Tăng giá thêm $x$ nghìn đồng thì doanh thu là $R(x)=(50+x)(100-x)$. $R'(x)=50-2x=0$ khi $x=25$. Giá bán là $75$ nghìn đồng.
+}
+\end{ex}

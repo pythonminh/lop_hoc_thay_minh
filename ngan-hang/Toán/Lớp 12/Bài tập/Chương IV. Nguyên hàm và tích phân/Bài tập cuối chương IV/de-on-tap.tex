@@ -1,0 +1,470 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương IV. Nguyên hàm và tích phân
+% Bài: Bài tập cuối chương IV
+% Số câu: 28
+% Nguồn: tuyển chọn từ bài tập của các bài trong chương
+
+\section{Đề ôn tập chương IV}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\begin{ex}
+% Mức: NB
+Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=x^2$, trục hoành và hai đường thẳng $x=0$, $x=3$ bằng
+\choice
+{\True $9$}
+{$27$}
+{$3$}
+{$9\pi$}
+\loigiai{
+$S=\int_0^3x^2\,dx=\dfrac{x^3}{3}\Big|_0^3=9$.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\begin{ex}
+% Mức: NB
+Với $f(x)$ liên tục trên $\mathbb{R}$ và $a\in\mathbb{R}$, giá trị của $\int_a^a f(x)\,dx$ bằng
+\choice
+{\True $0$}
+{$a$}
+{$f(a)$}
+{$1$}
+\loigiai{
+$\int_a^a f(x)\,dx=F(a)-F(a)=0$.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\begin{ex}
+% Mức: NB
+Cho hàm số $f(x)$ liên tục trên đoạn $[a;b]$ và $F(x)$ là một nguyên hàm của $f(x)$ trên đoạn đó. Tích phân của $f(x)$ từ $a$ đến $b$ là
+\choice
+{$\int_a^b f(x)\,dx=F(b)\cdot F(a)$}
+{$\int_a^b f(x)\,dx=F(a)-F(b)$}
+{\True $\int_a^b f(x)\,dx=F(b)-F(a)$}
+{$\int_a^b f(x)\,dx=F(b)+F(a)$}
+\loigiai{
+Theo định nghĩa, $\int_a^b f(x)\,dx=F(b)-F(a)$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\begin{ex}
+% Mức: NB
+Biết $\int_a^b f(x)\,dx=F(b)-F(a)$ với $F$ là nguyên hàm của $f$. Khi đó kí hiệu $F(x)\Big|_a^b$ có nghĩa là
+\choice
+{\True $F(b)-F(a)$}
+{$F(b)+F(a)$}
+{$F(b-a)$}
+{$F(a)-F(b)$}
+\loigiai{
+Kí hiệu $F(x)\Big|_a^b=F(b)-F(a)$.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\begin{ex}
+% Mức: NB
+Với $f(x)$ liên tục trên đoạn $[a;b]$, khẳng định nào sau đây đúng?
+\choice
+{$\int_a^b f(x)\,dx=\dfrac{1}{\int_b^a f(x)\,dx}$}
+{\True $\int_a^b f(x)\,dx=-\int_b^a f(x)\,dx$}
+{$\int_a^b f(x)\,dx=0$}
+{$\int_a^b f(x)\,dx=\int_b^a f(x)\,dx$}
+\loigiai{
+Tính chất đổi cận: $\int_a^b f(x)\,dx=-\int_b^a f(x)\,dx$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\begin{ex}
+% Mức: NB
+Cho hai hàm số $y=f(x)$ và $y=g(x)$ liên tục trên $[a;b]$. Diện tích hình phẳng giới hạn bởi hai đồ thị và hai đường thẳng $x=a$, $x=b$ là
+\choice
+{$S=\int_a^b\left[f(x)-g(x)\right]dx$}
+{$S=\int_a^b|f(x)+g(x)|\,dx$}
+{\True $S=\int_a^b|f(x)-g(x)|\,dx$}
+{$S=\pi\int_a^b\left[f(x)-g(x)\right]^2dx$}
+\loigiai{
+Đây là công thức tính diện tích hình phẳng giới hạn bởi hai đồ thị.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với vận tốc $v(t)=4t + 1$ (m/s), trong đó $t$ là thời gian tính bằng giây; biết lúc bắt đầu chuyển động vật ở gốc tọa độ (tức $s(0)=0$). Hàm số $s(t)$ biểu thị vị trí của vật (tính bằng mét) tại thời điểm $t$ là
+\choice
+{\True $s(t)=2t^2 + t$}
+{$s(t)=2t^2 - t$}
+{$s(t)=3t$}
+{$s(t)=4t^2 + t$}
+\loigiai{
+Vị trí $s(t)$ là một nguyên hàm của $v(t)$: $s(t)=\int\left(4t + 1\right)dt$ $=2t^2 + t+C$.
+
+Với điều kiện $s(0)=0$ ta được $C=0$. Vậy $s(t)=2t^2 + t$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\begin{ex}
+% Mức: TH
+Tìm $\displaystyle\int x\left(2x^2 - 2\right)\,\mathrm{d}x$.
+\choice
+{$\dfrac{1}{2}x^4 - 2x^2+C$}
+{$\dfrac{1}{2}x^4 + x^2+C$}
+{\True $\dfrac{1}{2}x^4 - x^2+C$}
+{$\dfrac{1}{2}x^3 - x^2+C$}
+\loigiai{
+Biến đổi biểu thức dưới dấu tích phân về dạng tổng các hàm số có công thức nguyên hàm:
+
+\[x\left(2x^2 - 2\right)=2x^3 - 2x.\]
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Do đó:
+\[\int x\left(2x^2 - 2\right)\,dx=\int\left(2x^3 - 2x\right)dx=\dfrac{1}{2}x^4 - x^2+C.\]
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\begin{ex}
+% Mức: TH
+Tìm $\displaystyle\int \cot^2 x\,\mathrm{d}x$.
+\choice
+{$x - \cot x+C$}
+{$-x - \tan x+C$}
+{\True $-x - \cot x+C$}
+{$-x - \dfrac{1}{\sin^2 x}+C$}
+\loigiai{
+Vì $\cot^2x=\dfrac{1}{\sin^2x}-1$ nên 
+\[\cot^2 x=\dfrac{1}{\sin^2 x} - 1.\]
+
+\[\int k\,dx=kx+C.\]
+
+\[\int \dfrac{1}{\sin^2x}\,dx=-\cot x+C.\]
+
+Do đó:
+\[\int \cot^2 x\,dx=\int\left(\dfrac{1}{\sin^2 x} - 1\right)dx=-x - \cot x+C.\]
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\begin{ex}
+% Mức: TH
+Một chất điểm chuyển động thẳng với gia tốc $a(t)=2t + 1$ (m/s$^2$) và vận tốc ban đầu $v(0)=0$ m/s. Vận tốc của chất điểm tại thời điểm $t=4$ giây là
+\choice
+{$18$ m/s}
+{$23$ m/s}
+{$9$ m/s}
+{\True $20$ m/s}
+\loigiai{
+$v(t)=\int a(t)\,dt=t^2 + t+C$. Vì $v(0)=0$ nên $C=0$.
+
+Do đó $v(t)=t^2 + t$ và $v(4)=20$ (m/s).
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\begin{ex}
+% Mức: TH
+Cho hình phẳng giới hạn bởi đồ thị $y=\sqrt x$, trục hoành và đường thẳng $x=4$. Quay hình phẳng quanh trục $Ox$, khối tròn xoay có thể tích bằng
+\choice
+{$8$}
+{$16\pi$}
+{$\dfrac{16\pi}{3}$}
+{\True $8\pi$}
+\loigiai{
+$V=\pi\int_0^4x\,dx=8\pi$.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\begin{ex}
+% Mức: TH
+Một cánh cửa có mép trên là một phần parabol. Trong hệ trục toạ độ đơn vị mét, cửa là hình phẳng giới hạn bởi đồ thị $y=3-\dfrac{x^2}{3}$, trục hoành và hai đường thẳng $x=-1$, $x=1$. Diện tích cánh cửa bằng
+\choice
+{$\dfrac{50}{9}\ \mathrm{m^2}$}
+{\True $\dfrac{52}{9}\ \mathrm{m^2}$}
+{$6\ \mathrm{m^2}$}
+{$\dfrac{26}{9}\ \mathrm{m^2}$}
+\loigiai{
+$S=\int_{-1}^1\left(3-\dfrac{x^2}{3}\right)dx=6-\dfrac29$ $=\dfrac{52}{9}\ (\mathrm{m^2})$.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\begin{ex}
+% Mức: TH
+Cho $\int_{0}^{2}f(x)\,dx=4$ và $\int_{2}^{5}f(x)\,dx=3$. Tính $\int_{0}^{5}f(x)\,dx$.
+\choice
+{$12$}
+{\True $7$}
+{$1$}
+{$-1$}
+\loigiai{
+Theo tính chất $\int_a^c f=\int_a^b f+\int_b^c f$ nên $\int_{0}^{5}f(x)\,dx=4+(3)=7$.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\begin{ex}
+% Mức: VD
+Tính tích phân $I=\int\limits_{-1}^{4}|x-3|\,dx$.
+\choice
+{$- \dfrac{17}{2}$}
+{$- \dfrac{15}{2}$}
+{\True $\dfrac{17}{2}$}
+{$\dfrac{19}{2}$}
+\loigiai{
+Vì $x-3=0\Leftrightarrow x=3\in(-1;4)$ nên
+
+$I=\int_{-1}^{3}(3-x)\,dx+\int_{3}^{4}(x-3)\,dx$
+
+$=8+\dfrac{1}{2}=\dfrac{17}{2}$.
+
+Vậy $I=\dfrac{17}{2}$.
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\begin{ex}
+% Mức: VD
+Một chiếc bát có mặt trong là mặt tròn xoay tạo bởi đường cong $y=\sqrt{6x}$ ($0\le x\le6$, đơn vị cm) quay quanh trục $Ox$. Bát chứa đầy được bao nhiêu nước?
+\choice
+{$36\pi\ \mathrm{cm^3}$}
+{$216\pi\ \mathrm{cm^3}$}
+{$108\ \mathrm{cm^3}$}
+{\True $108\pi\ \mathrm{cm^3}$}
+\loigiai{
+$V=\pi\int_0^66x\,dx=\pi\cdot3x^2\Big|_0^6$ $=108\pi\ (\mathrm{cm^3})$.
+}
+\end{ex}
+
+%=== Câu 16 ===%
+\begin{ex}
+% Mức: VD
+Cho hình phẳng giới hạn bởi hai đồ thị $y=x^2$ và $y=x$. Quay hình phẳng quanh trục $Ox$, khối tròn xoay có thể tích bằng
+\choice
+{$\dfrac{\pi}{30}$}
+{\True $\dfrac{2\pi}{15}$}
+{$\dfrac{\pi}{6}$}
+{$\dfrac{8\pi}{15}$}
+\loigiai{
+Trên $[0;1]$ có $x\ge x^2\ge0$. $V=\pi\int_0^1\left(x^2-x^4\right)dx=\pi\left(\dfrac13-\dfrac15\right)$ $=\dfrac{2\pi}{15}$.
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\begin{ex}
+% Mức: VD
+Kết quả của $\displaystyle\int 2\tan^2 x\,\mathrm{d}x$ là
+\choice
+{$2x + 2\tan x+C$}
+{$-2 + 2\tan x+C$}
+{$-2x + 2\cot x+C$}
+{\True $-2x + 2\tan x+C$}
+\loigiai{
+Vì $\tan^2x=\dfrac{1}{\cos^2x}-1$ nên 
+\[2\tan^2 x=\dfrac{2}{\cos^2 x} - 2.\]
+
+\[\int k\,dx=kx+C.\]
+
+\[\int \dfrac{1}{\cos^2x}\,dx=\tan x+C.\]
+
+Do đó:
+\[\int 2\tan^2 x\,dx=\int\left(\dfrac{2}{\cos^2 x} - 2\right)dx=-2x + 2\tan x+C.\]
+}
+\end{ex}
+
+%=== Câu 18 ===%
+\begin{ex}
+% Mức: VD
+Tìm $\displaystyle\int \frac{(x+3)^2}{x}\,\mathrm{d}x$.
+\choice
+{$-\dfrac{1}{2}x^2 + 6x + 9\ln|x|+C$}
+{\True $\dfrac{1}{2}x^2 + 6x + 9\ln|x|+C$}
+{$6x + 1 + 9\ln|x|+C$}
+{$\dfrac{1}{2}x^2 - 6x + 9\ln|x|+C$}
+\loigiai{
+Biến đổi biểu thức dưới dấu tích phân về dạng tổng các hàm số có công thức nguyên hàm:
+
+\[\frac{(x+3)^2}{x}=x + 6 + \dfrac{9}{x}.\]
+
+\[\int k\,dx=kx+C.\]
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+\[\int \dfrac{1}{x}\,dx=\ln|x|+C.\]
+
+Do đó:
+\[\int \frac{(x+3)^2}{x}\,dx=\int\left(x + 6 + \dfrac{9}{x}\right)dx=\dfrac{1}{2}x^2 + 6x + 9\ln|x|+C.\]
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 19 ===%
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với vận tốc $v(t)=6t + 4$ (m/s), $t$ tính bằng giây. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Vị trí của vật tại thời điểm $t$ (khi $s(0)=0$) là $s(t)=3t^2 + 4t$}
+{\True Quãng đường vật đi được trong $5$ giây đầu bằng tổng quãng đường trong hai khoảng $[0;2]$ và $[2;5]$, tức là $95$ m}
+{Quãng đường vật đi được trong $2$ giây đầu tiên là $22$ m}
+{Quãng đường vật đi được từ giây thứ $2$ đến giây thứ $5$ là $72$ m}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) $s(t)=\int v(t)\,dt=3t^2 + 4t$.
+\item (Đúng) $\int_0^5=\int_0^2+\int_2^5=20+75=95$ (m).
+\item (Sai) $\int_0^2 v(t)\,dt=20$ (m).
+\item (Sai) $\int_2^5 v(t)\,dt=75$ (m).
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 20 ===%
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=x^2-4x+3$ có đồ thị $(C)$.
+\choiceTF
+{\True $(C)$ cắt trục hoành tại hai điểm có hoành độ $1$ và $3$}
+{Trên khoảng $(1;3)$, đồ thị $(C)$ nằm phía trên trục hoành}
+{\True Diện tích hình phẳng giới hạn bởi $(C)$ và trục hoành bằng $\dfrac43$}
+{Diện tích hình phẳng giới hạn bởi $(C)$, trục hoành và hai đường thẳng $x=0$, $x=3$ bằng $0$}
+\loigiai{
+\begin{itemchoice}
+\item $x^2-4x+3=0\Leftrightarrow x=1$ hoặc $x=3$.
+\item Hệ số $a=1>0$ nên $y<0$ khi $1<x<3$, đồ thị nằm phía dưới trục hoành.
+\item $S=-\int_1^3\left(x^2-4x+3\right)dx=\dfrac43$.
+\item $\int_0^3\left(x^2-4x+3\right)dx=0$ nhưng diện tích là $\int_0^1y\,dx-\int_1^3y\,dx=\dfrac43+\dfrac43$ $=\dfrac83$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=-3^x + 4e^x + 4x$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Hai nguyên hàm bất kì của $f(x)$ hơn kém nhau một hằng số}
+{$\displaystyle\int f(x)\,dx=2x^2 - 3^x + 4e^x+C$}
+{Nguyên hàm của tích hai hàm số bằng tích các nguyên hàm của từng hàm số}
+{Hàm số $G(x)=2x^2 - \dfrac{3^x}{\ln 3} - 4e^x$ là một nguyên hàm của $f(x)$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Nếu $F_1,F_2$ là nguyên hàm của $f$ thì $(F_1-F_2)'=0$ nên $F_1-F_2$ là hằng số.
+\item (Sai) Đúng phải là $\int f(x)\,dx=2x^2 - \dfrac{3^x}{\ln 3} + 4e^x+C$.
+\item (Sai) Không có tính chất này; chỉ có $\int [f(x)\pm g(x)]dx=\int f(x)dx\pm\int g(x)dx$.
+\item (Sai) Ta có $G'(x)=4x - 3^x - 4e^x\ne f(x)$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\begin{ex}
+% Mức: VD
+Chi phí biên để sản xuất thêm một sản phẩm khi đã sản xuất $x$ sản phẩm là $C'(x)=2x + 30$ (nghìn đồng). Biết chi phí cố định là $200$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Chi phí để sản xuất thêm một sản phẩm khi đã sản xuất $5$ sản phẩm là $40$ nghìn đồng}
+{Chi phí sản xuất $20$ sản phẩm là $1000$ nghìn đồng}
+{\True Hàm chi phí là $C(x)=x^2 + 30x + 200$ (nghìn đồng)}
+{Chi phí cố định luôn bằng $0$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Chi phí biên $C'(5)=40$ (nghìn đồng).
+\item (Sai) $C(20)=1200$ (nghìn đồng), không phải 1000.
+\item (Đúng) $C(x)=\int C'(x)\,dx$ $=x^2 + 30x+K$ và $C(0)=200$ nên $C(x)=x^2 + 30x + 200$.
+\item (Sai) Chi phí cố định là $C(0)=200$ nghìn đồng, khác $0$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 23 ===%
+\begin{ex}
+% Mức: NB
+Tính diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=2x+1$, trục hoành và hai đường thẳng $x=0$, $x=2$.
+\shortans{6}
+\loigiai{
+$S=\int_0^2(2x+1)\,dx=\left(x^2+x\right)\Big|_0^2$ $=6$.
+}
+\end{ex}
+
+%=== Câu 24 ===%
+\begin{ex}
+% Mức: TH
+Chi phí biên để sản xuất thêm một đơn vị sản phẩm khi đã sản xuất được $x$ đơn vị là $C'(x)=2x + 40$ (nghìn đồng). Biết chi phí cố định (khi $x=0$) là $1000$ nghìn đồng. Tính chi phí (nghìn đồng) để sản xuất $20$ đơn vị sản phẩm.
+\shortans[4]{2200}
+\loigiai{
+Hàm chi phí $C(x)$ là một nguyên hàm của $C'(x)$.
+
+Ta có $C(x)=\int\left(2x + 40\right)dx$ $=x^2 + 40x+K$.
+
+Vì $C(0)=1000$ nên $K=1000$, suy ra $C(x)=x^2 + 40x+1000$.
+
+Chi phí sản xuất $20$ đơn vị là $C(20)=2200$ (nghìn đồng).
+
+Vậy đáp số là $2200$.
+}
+\end{ex}
+
+%=== Câu 25 ===%
+\begin{ex}
+% Mức: TH
+Biết hàm số $F(x)=x^3+ax^2+bx-1$ là một nguyên hàm của hàm số $f(x)=3x^2 - 2x - 3$. Tính $a+b$.
+\shortans[4]{-4}
+\loigiai{
+Vì $F(x)$ là một nguyên hàm của $f(x)$ nên $F'(x)=f(x)$.
+
+Ta có $F'(x)=3x^2+2ax+b$.
+
+Đồng nhất với $f(x)=3x^2 - 2x - 3$ ta được $2a=-2$ và $b=-3$, suy ra $a=-1$, $b=-3$.
+
+Vậy $a+b=-4$.
+
+Vậy đáp số là $-4$.
+}
+\end{ex}
+
+%=== Câu 26 ===%
+\begin{ex}
+% Mức: TH
+Tốc độ tăng dân số của một thị trấn là $P'(t)=4t + 10$ (người/năm), $t$ là số năm. Tính số dân tăng thêm của thị trấn từ năm thứ $1$ đến năm thứ $5$.
+\shortans[4]{88}
+\loigiai{
+Đại lượng cần tìm là $\int_{1}^{5}P'(t)\,dt$ $=\int_{1}^{5}\left(4t + 10\right)dt=\left(2t^2 + 10t\right)\Big|_{1}^{5}$ $=88$ (người).
+
+Vậy đáp số là $88$.
+}
+\end{ex}
+
+%=== Câu 27 ===%
+\begin{ex}
+% Mức: VD
+Biết $\int\limits_{0}^{a}\left(2x - 2\right)dx=15$ với $a>0$. Tìm $a$.
+\shortans[4]{5}
+\loigiai{
+Ta có $\int_0^a (2x - 2)\,dx=\left(x^2 - 2x\right)\Big|_0^a$ $=a \left(a - 2\right)$.
+
+Theo giả thiết $a \left(a - 2\right)=15\Leftrightarrow a^{2} - 2 a - 15=0$. Với $a>0$ ta được $a=5$.
+
+Vậy $a=5$.
+
+Vậy đáp số là $5$.
+}
+\end{ex}
+
+%=== Câu 28 ===%
+\begin{ex}
+% Mức: VD
+Diện tích hình phẳng giới hạn bởi hai đồ thị $y=x^2$ và $y=2x+3$ bằng bao nhiêu (làm tròn đến hàng phần mười)?
+\shortans{10{,}7}
+\loigiai{
+$x^2=2x+3\Leftrightarrow x=-1$ hoặc $x=3$. $S=\int_{-1}^3\left(2x+3-x^2\right)dx=\dfrac{32}{3}\approx10{,}7$.
+}
+\end{ex}

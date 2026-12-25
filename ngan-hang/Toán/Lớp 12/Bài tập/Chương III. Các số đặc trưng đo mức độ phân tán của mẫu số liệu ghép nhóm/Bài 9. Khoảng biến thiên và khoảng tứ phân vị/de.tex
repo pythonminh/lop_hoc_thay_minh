@@ -1,0 +1,304 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm
+% Bài: Bài 9. Khoảng biến thiên và khoảng tứ phân vị
+% Số câu: 15
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Tìm khoảng biến thiên của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: NB
+Khoảng biến thiên của mẫu số liệu ghép nhóm có nhóm đầu tiên $[a_1;a_2)$ và nhóm cuối cùng $[a_k;a_{k+1})$ (cả hai nhóm đều có tần số khác $0$) là
+\choice
+{$a_k-a_1$}
+{\True $a_{k+1}-a_1$}
+{$a_{k+1}-a_2$}
+{$a_2-a_1$}
+\loigiai{
+Khoảng biến thiên bằng hiệu giữa đầu mút phải của nhóm cuối và đầu mút trái của nhóm đầu.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Tìm khoảng biến thiên của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: NB
+Thời gian tập thể dục trong ngày của $30$ học sinh được cho trong bảng sau.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Thời gian (phút) & $[0;20)$ & $[20;40)$ & $[40;60)$ & $[60;80)$ \\ \hline
+Số học sinh & $5$ & $9$ & $12$ & $4$ \\ \hline
+\end{tabular}
+\end{center}
+Khoảng biến thiên của mẫu số liệu này là
+\choice
+{\True $80$ phút}
+{$60$ phút}
+{$20$ phút}
+{$40$ phút}
+\loigiai{
+$R=80-0=80$ (phút).
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Tìm khoảng biến thiên của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: TH
+Cân một số quả dâu tây, kết quả được cho trong bảng sau.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Khối lượng (g) & $[10;15)$ & $[15;20)$ & $[20;25)$ & $[25;30)$ \\ \hline
+Số quả & $0$ & $8$ & $12$ & $4$ \\ \hline
+\end{tabular}
+\end{center}
+Khoảng biến thiên của mẫu số liệu này là
+\choice
+{$20$ g}
+{$10$ g}
+{$5$ g}
+{\True $15$ g}
+\loigiai{
+Nhóm $[10;15)$ có tần số $0$ nên nhóm đầu tiên có số liệu là $[15;20)$. Vậy $R=30-15=15$ (g).
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Tìm tứ phân vị của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: NB
+Khoảng tứ phân vị của mẫu số liệu ghép nhóm được tính theo công thức
+\choice
+{\True $\Delta_Q=Q_3-Q_1$}
+{$\Delta_Q=Q_3-Q_2$}
+{$\Delta_Q=Q_2-Q_1$}
+{$\Delta_Q=Q_3+Q_1$}
+\loigiai{
+Khoảng tứ phân vị là hiệu của tứ phân vị thứ ba và tứ phân vị thứ nhất.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Tìm tứ phân vị của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: TH
+Chiều cao của $40$ học sinh được cho trong bảng sau.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Chiều cao (cm) & $[150;155)$ & $[155;160)$ & $[160;165)$ & $[165;170)$ \\ \hline
+Số học sinh & $4$ & $10$ & $16$ & $10$ \\ \hline
+\end{tabular}
+\end{center}
+Tứ phân vị thứ nhất của mẫu số liệu này là
+\choice
+{$157$ cm}
+{$160$ cm}
+{\True $158$ cm}
+{$155$ cm}
+\loigiai{
+Cỡ mẫu $n=40$, $\dfrac n4=10$. Nhóm chứa $Q_1$ là $[155;160)$. $Q_1=155+\dfrac{10-4}{10}\cdot5=158$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Tìm tứ phân vị của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: TH
+Chiều cao của $40$ học sinh được cho trong bảng sau.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Chiều cao (cm) & $[150;155)$ & $[155;160)$ & $[160;165)$ & $[165;170)$ \\ \hline
+Số học sinh & $4$ & $10$ & $16$ & $10$ \\ \hline
+\end{tabular}
+\end{center}
+Tứ phân vị thứ ba của mẫu số liệu này là
+\choice
+{$166$ cm}
+{\True $165$ cm}
+{$167{,}5$ cm}
+{$163$ cm}
+\loigiai{
+$\dfrac{3n}4=30$. Cộng dồn hai nhóm đầu được $14$, ba nhóm đầu được $30$ nên nhóm chứa $Q_3$ là $[160;165)$. $Q_3=160+\dfrac{30-14}{16}\cdot5=165$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Tìm tứ phân vị của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: VD
+Hai lớp $12A$, $12B$ có cùng sĩ số, điểm kiểm tra của hai lớp có khoảng tứ phân vị lần lượt là $\Delta_Q=1{,}2$ và $\Delta_Q^{*}=2{,}5$. Nhận xét nào sau đây đúng?
+\choice
+{Điểm trung bình lớp $12A$ thấp hơn lớp $12B$}
+{Nửa giữa của mẫu điểm lớp $12A$ phân tán hơn lớp $12B$}
+{\True Nửa giữa của mẫu điểm lớp $12A$ ít phân tán hơn lớp $12B$}
+{Điểm cao nhất của lớp $12B$ cao hơn lớp $12A$}
+\loigiai{
+Khoảng tứ phân vị đo độ phân tán của nửa giữa mẫu số liệu; giá trị nhỏ hơn thì ít phân tán hơn. Nó không cho biết điểm trung bình hay điểm cao nhất.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 8 ===%
+\dangbt{Tìm tứ phân vị của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: TH
+Quãng đường đi làm của $40$ người được cho trong bảng sau.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Quãng đường (km) & $[0;10)$ & $[10;20)$ & $[20;30)$ & $[30;40)$ \\ \hline
+Số người & $6$ & $10$ & $20$ & $4$ \\ \hline
+\end{tabular}
+\end{center}
+\choiceTF
+{\True Khoảng biến thiên của mẫu số liệu là $40$ km.}
+{Nhóm chứa tứ phân vị thứ nhất là $[0;10)$.}
+{\True Tứ phân vị thứ ba của mẫu số liệu là $27$ km.}
+{Khoảng tứ phân vị của mẫu số liệu là $20$ km.}
+\loigiai{
+\begin{itemchoice}
+\item $R=40-0=40$ (km). Mệnh đề đúng.
+\item $\dfrac n4=10$; tần số tích luỹ của nhóm đầu là $6\lt 10$, của hai nhóm đầu là $16\ge10$ nên nhóm chứa $Q_1$ là $[10;20)$. Mệnh đề sai.
+\item $Q_3=20+\dfrac{30-16}{20}\cdot10=27$. Mệnh đề đúng.
+\item $Q_1=14$ nên $\Delta_Q=27-14=13$. Mệnh đề sai.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Tìm khoảng biến thiên của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: VD
+Nhiệt độ lúc $12$ giờ trưa của hai địa phương trong $20$ ngày được cho trong bảng sau.
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Nhiệt độ & $[26;28)$ & $[28;30)$ & $[30;32)$ \\ \hline
+Nơi A & $4$ & $12$ & $4$ \\ \hline
+Nơi B & $10$ & $10$ & $0$ \\ \hline
+\end{tabular}
+\end{center}
+\choiceTF
+{\True Khoảng biến thiên của mẫu số liệu ở nơi A là $6$ độ.}
+{Khoảng biến thiên của mẫu số liệu ở nơi B là $6$ độ.}
+{\True Tứ phân vị thứ nhất của mẫu số liệu ở nơi B là $27$ độ.}
+{Khoảng tứ phân vị ở nơi A lớn hơn ở nơi B.}
+\loigiai{
+\begin{itemchoice}
+\item $R_A=32-26=6$. Mệnh đề đúng.
+\item Nhóm $[30;32)$ của nơi B có tần số $0$ nên $R_B=30-26=4$. Mệnh đề sai.
+\item $\dfrac n4=5$, $Q_1=26+\dfrac5{10}\cdot2=27$. Mệnh đề đúng.
+\item Nơi A: $Q_1=28+\dfrac{5-4}{12}\cdot2=\dfrac{169}6$, $Q_3=28+\dfrac{15-4}{12}\cdot2=\dfrac{179}6$, $\Delta_Q=\dfrac53$. Nơi B: $Q_3=28+\dfrac{15-10}{10}\cdot2=29$, $\Delta_Q=2$. Mệnh đề sai.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 10 ===%
+\dangbt{Tìm khoảng biến thiên của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: NB
+Nhiệt độ cao nhất trong ngày ở một địa phương được ghép thành các nhóm $[24;27)$, $[27;30)$, $[30;33)$, $[33;36)$, mỗi nhóm đều có số liệu. Khoảng biến thiên của mẫu số liệu là bao nhiêu độ C?
+\shortans{12}
+\loigiai{
+$R=36-24=12$.
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\dangbt{Tìm tứ phân vị của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: TH
+Chiều cao của $40$ học sinh được cho trong bảng sau.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Chiều cao (cm) & $[150;155)$ & $[155;160)$ & $[160;165)$ & $[165;170)$ \\ \hline
+Số học sinh & $4$ & $10$ & $16$ & $10$ \\ \hline
+\end{tabular}
+\end{center}
+Tính khoảng tứ phân vị của mẫu số liệu (đơn vị cm).
+\shortans{7}
+\loigiai{
+$Q_1=155+\dfrac{10-4}{10}\cdot5=158$; $Q_3=160+\dfrac{30-14}{16}\cdot5=165$. Vậy $\Delta_Q=7$.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\dangbt{Tìm tứ phân vị của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: TH
+Quãng đường đi làm của $40$ người được cho trong bảng sau.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Quãng đường (km) & $[0;10)$ & $[10;20)$ & $[20;30)$ & $[30;40)$ \\ \hline
+Số người & $6$ & $10$ & $20$ & $4$ \\ \hline
+\end{tabular}
+\end{center}
+Tìm tứ phân vị thứ nhất của mẫu số liệu.
+\shortans{14}
+\loigiai{
+$\dfrac n4=10$, nhóm chứa $Q_1$ là $[10;20)$. $Q_1=10+\dfrac{10-6}{10}\cdot10=14$.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\dangbt{Tìm tứ phân vị của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: VD
+Quãng đường đi làm của $40$ người được cho trong bảng sau.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Quãng đường (km) & $[0;10)$ & $[10;20)$ & $[20;30)$ & $[30;40)$ \\ \hline
+Số người & $6$ & $10$ & $20$ & $4$ \\ \hline
+\end{tabular}
+\end{center}
+Tìm khoảng tứ phân vị của mẫu số liệu.
+\shortans{13}
+\loigiai{
+$Q_1=10+\dfrac{10-6}{10}\cdot10=14$. $\dfrac{3n}4=30$, nhóm chứa $Q_3$ là $[20;30)$: $Q_3=20+\dfrac{30-16}{20}\cdot10=27$. Vậy $\Delta_Q=13$.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\dangbt{Tìm tứ phân vị của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: VD
+Thời gian chiếu sáng thêm của $40$ bóng đèn được cho trong bảng sau.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Số giờ & $[2;4)$ & $[4;6)$ & $[6;8)$ & $[8;10)$ \\ \hline
+Số bóng đèn & $8$ & $12$ & $12$ & $8$ \\ \hline
+\end{tabular}
+\end{center}
+Tìm khoảng tứ phân vị của mẫu số liệu (làm tròn đến hàng phần mười).
+\shortans{3{,}3}
+\loigiai{
+$Q_1=4+\dfrac{10-8}{12}\cdot2=\dfrac{13}3$; $Q_3=6+\dfrac{30-20}{12}\cdot2=\dfrac{23}3$. $\Delta_Q=\dfrac{10}3\approx3{,}3$.
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\dangbt{Tìm tứ phân vị của mẫu số liệu ghép nhóm}
+\begin{ex}
+% Mức: VDC
+Một mẫu số liệu ghép nhóm có $Q_1=12$ và $Q_3=20$. Giá trị $x$ được coi là giá trị ngoại lệ nếu $x\gt Q_3+1{,}5\Delta_Q$ hoặc $x\lt Q_1-1{,}5\Delta_Q$. Số nguyên nhỏ nhất lớn hơn $Q_3$ và là giá trị ngoại lệ bằng bao nhiêu?
+\shortans{33}
+\loigiai{
+$\Delta_Q=8$ nên $Q_3+1{,}5\Delta_Q=32$. Số nguyên nhỏ nhất lớn hơn $32$ là $33$.
+}
+\end{ex}

@@ -1,0 +1,76 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 3. Đường tiệm cận của đồ thị hàm số
+% Số câu: 6
+% Nguồn: AI soạn theo yêu cầu cần đạt của chương trình, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 1 ===%
+\dangbt{Tìm tiệm cận đứng và tiệm cận ngang}
+\begin{ex}
+% Mức: NB
+Đồ thị hàm số $y=\dfrac{6x-1}{2x+5}$ có tiệm cận ngang là đường thẳng $y=a$. Tìm $a$.
+\shortans{3}
+\loigiai{
+$\lim\limits_{x\to\pm\infty}y=\dfrac62=3$ nên tiệm cận ngang là $y=3$.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Tìm tiệm cận đứng và tiệm cận ngang}
+\begin{ex}
+% Mức: TH
+Đồ thị hàm số $y=\dfrac{x-2}{x^2-5x+6}$ có tất cả bao nhiêu đường tiệm cận đứng và tiệm cận ngang?
+\shortans{2}
+\loigiai{
+Với $x\ne2$, $x\ne3$ thì $y=\dfrac1{x-3}$. Đồ thị có tiệm cận đứng $x=3$ và tiệm cận ngang $y=0$. Đường thẳng $x=2$ không là tiệm cận đứng vì $\lim\limits_{x\to2}y=-1$.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Tìm tiệm cận đứng và tiệm cận xiên}
+\begin{ex}
+% Mức: TH
+Đồ thị hàm số $y=\dfrac{2x^2-3x+5}{x-1}$ có tiệm cận xiên $y=ax+b$. Tính $a+b$.
+\shortans{1}
+\loigiai{
+Chia tử cho mẫu: $y=2x-1+\dfrac4{x-1}$. Tiệm cận xiên là $y=2x-1$ nên $a+b=1$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Tìm tiệm cận đứng và tiệm cận xiên}
+\begin{ex}
+% Mức: VD
+Hai đường tiệm cận của đồ thị hàm số $y=\dfrac{x^2+3x-1}{x-2}$ cắt nhau tại điểm $I(a;b)$. Tính $b$.
+\shortans{7}
+\loigiai{
+Ta có $y=x+5+\dfrac9{x-2}$. Tiệm cận đứng $x=2$, tiệm cận xiên $y=x+5$. Giao điểm là $I(2;7)$.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Đường tiệm cận có chứa tham số}
+\begin{ex}
+% Mức: VD
+Tìm giá trị của tham số $m$ để đồ thị hàm số $y=\dfrac{mx+1}{2x-3}$ có tiệm cận ngang đi qua điểm $A(1;4)$.
+\shortans{8}
+\loigiai{
+Tiệm cận ngang là $y=\dfrac m2$ (với $m\ne-\dfrac23$). Đường này đi qua $A(1;4)$ khi $\dfrac m2=4$, suy ra $m=8$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Đường tiệm cận có chứa tham số}
+\begin{ex}
+% Mức: VDC
+Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-5;5]$ để đồ thị hàm số $y=\dfrac{x-1}{x^2-4x+m}$ có đúng hai đường tiệm cận đứng?
+\shortans{8}
+\loigiai{
+Cần $x^2-4x+m=0$ có hai nghiệm phân biệt khác $1$: $4-m\gt 0$ và $1-4+m\ne0$. Suy ra $m\lt 4$ và $m\ne3$. Các giá trị nguyên trong $[-5;5]$ là $-5;-4;\ldots;2$, có $8$ giá trị.
+}
+\end{ex}
