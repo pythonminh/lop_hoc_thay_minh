@@ -1,0 +1,545 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 6. Cấp số cộng · Tìm số hạng đầu tiên, công sai, số hạng thứ k, tính tổng của cấp số cộng
+% Số câu: 35
+
+\section{Tìm số hạng đầu tiên, công sai, số hạng thứ k, tính tổng của cấp số cộng}
+
+\begin{ex}
+	% ID: T11C2B6-D2-01-TN
+	% Mức: NB
+	Số hạng đầu $u_{1}$ và công sai $d$ của cấp số cộng $\left(u_{n}\right)$ có $u_{2}=7;u_{3}=4$ là
+	\choice
+	{$u_{1}=1;d=3$}
+	{\True $u_{1}=10;d=-3$}
+	{$u_1=4;d=3$}
+	{$u_{1}=4;d=-3$}
+	\loigiai{
+		Ta có $u_{2}=7;u_{3}=4$ suy ra $d=-3$. từ đó $u_{1}=7-(-3)=10$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-02-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$ với số hạng đầu là $u_{1}=15$ và công sai $d=-2$.Số hạng thứ 8 của cấp số cộng là
+	\choice
+	{\True $u_{8}=1$}
+	{$u_{8}=-1$}
+	{$u_{8}=103$}
+	{$u_{8}=64$}
+	\loigiai{
+		Ta có $u_{n}=u_{1}+(n-1)d\Rightarrow u_{8}=u_{1}+7d=15+7\cdot(-2)=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-03-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$ có $u_{1}=-1;d=2;S_{n}=483$. Giá trị của $n$ là
+	\choice
+	{$n=20$}
+	{$n=21$}
+	{$n=22$}
+	{\True $n=23$}
+	\loigiai{
+		Ta có $S_{n}=\dfrac{n\left[2u_{1}+(n-1)d\right]}{2}\Leftrightarrow2\cdot483=n\cdot(2.-1+(n-1)\cdot2)\Leftrightarrow n^{2}-2n-483=0\Leftrightarrow\hoac{&n=23\\&n=-21}$.
+
+		Do $n\in\mathbb{N}^{*}$ nên $n=23$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-04-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$ xác định bởi $\heva{&u_{1}=-2\\&u_{n+1}=u_{n}+3}$. Số 70 là số hạng thứ bao nhiêu của cấp số cộng?
+	\choice
+	{15}
+	{23}
+	{\True 25}
+	{205}
+	\loigiai{
+		Ta có $\heva{&u_{1}=-2\\&u_{n+1}=u_{n}+3}\Rightarrow u_{1}=-2;d=3$.Suy ra $u_{n}=-2+3(n-1)=3n-5$.
+
+		Từ đó $70=3n-5\Rightarrow n=25$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-05-TN
+	% Mức: NB
+	Cho một cấp số cộng $\left(u_{n}\right)$ có $u_{1}=5$ và tổng của 50 số hạng đầu bằng 5150. Công thức của số hạng tổng quát $u_{n}$ là
+	\choice
+	{\True $u_{n}=1+4n$}
+	{$u_{n}=5n$}
+	{$u_{n}=3+2n$}
+	{$u_{n}=2+3n$}
+	\loigiai{
+		Ta có $S_{50}=\dfrac{50}{2}\left(2u_{1}+49d\right)=5\,150\Rightarrow d=4$.
+
+		Số hạng tổng quát của cấp số cộng bằng $u_{n}=u_{1}+(n-1)d=1+4n$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-06-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$ có $u_{n}=2n+3$. Biết $S_{n}=320$, giá trị của $n$ là
+	\choice
+	{$n=16$ hoặc $n=-20$}
+	{$n=15$}
+	{$n=20$}
+	{\True $n=16$}
+	\loigiai{
+		Ta có $u_{1}=5$ suy ra $S_{n}=\dfrac{n(5+2n+3)}{2}=n^{2}+4n$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-07-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ biết $u_{n}=2n-5$. Chọn khẳng định đúng.
+	\choice
+	{\True $\left(u_{n}\right)$ là một cấp số cộng với công sai $d=2$}
+	{$\left(u_{n}\right)$ là một cấp số cộng với công sai $d=-2$}
+	{$\left(u_{n}\right)$ là một cấp số cộng với công sai $d=5$}
+	{$\left(u_{n}\right)$ là một cấp số cộng với công sai $d=-5$}
+	\loigiai{
+		$u_{n}=2n-5\Rightarrow\heva{&u_{1}=-3\\&u_{2}=-1}\Rightarrow d=u_{2}-u_{1}=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-08-TN
+	% Mức: TH
+	Cho cấp số cộng $\left(u_{n}\right)$ biết $u_{1}=7$ và $d=4$. Lựa chọn kết quả đúng trong các kết quả sau
+	\choice
+	{$u_{15}-u_{3}=46$}
+	{\True $u_{29}-u_{22}=28$}
+	{$u_{17}-u_{13}=18$}
+	{$u_{1000}-u_{100}=350$}
+	\loigiai{
+		$u_{15}-u_{3}=u_{1}+14d-\left(u_{1}+2d\right)=12d=48\ne46$ loại $A$;
+
+		$u_{29}-u_{22}=u_{1}+28d-\left(u_{1}+21d\right)=7d=28$ chọn $B$;
+
+		$u_{17}-u_{13}=u_{1}+16d-\left(u_{1}+12d\right)=4d=16\ne18$ loại $C$;
+
+		$u_{1000}-u_{100}=900d\ne350$ loại $D$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-09-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ là một cấp số cộng có công sai $d=3$.Chọn khẳng định đúng trong các khẳng định sau
+	\choice
+	{Dãy số $u_{10};u_{20};u_{30};...;u_{10n},\forall n\ge1$ theo thứ tự lập thành một cấp số cộng với công sai là 10}
+	{Dãy số $u_{10};u_{20};u_{30};...;u_{10n},\forall n\ge1$ theo thứ tự lập thành một cấp số cộng với công sai là 20}
+	{\True Dãy số $u_{10};u_{20};u_{30};...;u_{10n},\forall n\ge1$ theo thứ tự lập thành một cấp số cộng với công sai là 30}
+	{Dãy số $u_{10};u_{20};u_{30};...;u_{10n},\forall n\ge1$ theo thứ tự lập thành một cấp số cộng với công sai là 15}
+	\loigiai{
+		Gọi $\left(a_{n}\right)$ là cấp số cộng theo thứ tự $u_{10};u_{20};u_{30};...;u_{10n},\forall n\ge1$, lúc đó ta có
+
+		$\heva{&a_{1}=u_{10}=u_{1}+9d\\&a_{2}=u_{20}=u_{1}+19d}\Rightarrow d'=a_{2}-a_{1}=10d=30$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-10-TN
+	% Mức: TH
+	Cho cấp số cộng $\left(u_{n}\right)$ có công sai $d$. Gọi $S_{n}$ là tổng của $n$ số hạng đầu tiên. Hãy chỉ ra hệ thức \textbf{sai} trong các hệ thức sau.
+	\choice
+	{$u_{3}+u_{8}=u_{5}+u_{6}$}
+	{$u_{5}+u_{9}=2u_{7}$}
+	{\True $u_{4}\cdot u_{9}=u_{6}^{2}$}
+	{$S_{3}+S_{5}=2S_{4}+d$}
+	\loigiai{
+		Ta có $u_{4}\cdot u_{9}=\left(u_{1}+3d\right)\left(u_{1}+8d\right)=u_{1}^{2}=24d^{2}+11u_{1}d$.
+
+		$u_{6}^{2}=\left(u_{1}+5d\right)^{2}=u_{1}^{2}+25d^{2}+10u_{1}d$. Suy ra $u_{4}\cdot u_{9}\ne u_{6}^{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-11-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$, biết $\heva{&u_{1}+2u_{5}=0\\&S_{4}=14}$. Số hạng đầu $u_{1}$ và công sai $d$ là
+	\choice
+	{\True $u_{1}=8;d=-3$}
+	{$u_{1}=8;d=2$}
+	{$u_{1}=-8;d=-3$}
+	{$u_{1}=-8;d=2$}
+	\loigiai{
+		Ta có $\heva{&u_{1}+2u_{5}=0\\&S_{4}=14}\Leftrightarrow\heva{&u_{1}+2\left(u_{1}+4d\right)=0\\&2\left(2u_{1}+3d\right)=14}\Leftrightarrow\heva{&3u_{1}+8d=0\\&2u_{1}+3d=7}\Leftrightarrow\heva{&u_{1}=8\\&d=-3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-12-TN
+	% Mức: TH
+	Số hạng đầu $u_{1}$ và công sai $d$ của cấp số cộng $\left(u_{n}\right)$ có $\heva{&u_{1}+u_{5}-u_{3}=10\\&u_{1}+u_{6}=7}$ là
+	\choice
+	{$u_{1}=33;d=12$}
+	{\True $u_{1}=36;d=-13$}
+	{$u_{1}=35;d=13$}
+	{$u_{1}=34;d=-13$}
+	\loigiai{
+		Ta có $\heva{&u_{1}+u_{5}-u_{3}=10\\&u_{1}+u_{6}=7}\Leftrightarrow\heva{&u_{1}+\left(u_{1}+4d\right)-\left(u_{1}+2d\right)=10\\&u_{1}+\left(u_{1}+5d\right)=7}\Leftrightarrow\heva{&u_{1}+2d=10\\&2u_{1}+5d=7}\Leftrightarrow\heva{&u_{1}=36\\&d=-13}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-13-TN
+	% Mức: TH
+	Cấp số cộng $\left(u_{n}\right)$ có $S_{6}=18,S_{10}=110$ thì tổng 20 số hạng đầu tiên là
+	\choice
+	{\True 620}
+	{280}
+	{360}
+	{153}
+	\loigiai{
+		Ta có $\heva{&S_{6}=18\\&S_{10}=110}\Leftrightarrow\heva{&3\left(2u_{1}+5d\right)=18\\&5\left(2u_{1}+9d\right)=110}\Leftrightarrow\heva{&2u_{1}+5d=6\\&2u_{1}+9d=22}\Leftrightarrow\heva{&u_{1}=-7\\&d=4}$.
+
+		Từ đó mà $S_{20}=10\left(2u_{1}+19d\right)=10(2\cdot(-7)+19\cdot4)=620$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-14-TN
+	% Mức: TH
+	Cho cấp số cộng $u_{n}=5n-2$. Biết $S_{n}=16\,040$, số số hạng của cấp số cộng là
+	\choice
+	{79}
+	{3024}
+	{\True 80}
+	{100}
+	\loigiai{
+		Ta có cấp số cộng: $u_{n}=5n-2$ nên $u_{1}=3,u_{2}=8,...\Rightarrow d=5$.
+
+		$\begin{array}{l}S_{n}=16\,040\Leftrightarrow\dfrac{n}{2}\left[2u_{1}+(n-1)d\right]=16\,040\Leftrightarrow\dfrac{n}{2}[2\cdot3+(n-1)\cdot5]=16\,040\\\Leftrightarrow5n^{2}+n-32\,080=0\Leftrightarrow\hoac{&n=80\\&n=-\dfrac{401}{5}\text{ (loai})}\Rightarrow n=80.\end{array}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-15-TN
+	% Mức: TH
+	Chọn khẳng định đúng trong các khẳng định sau. Nếu 3 số $a, b, c$ khác 0 lập thành cấp số cộng thì
+	\choice
+	{nghịch đảo của chúng cũng lập thành một cấp số cộng}
+	{bình phương của chúng cũng lập thành cấp số cộng}
+	{\True $c$, $b$, $a$ theo thứ tự đó cũng lập thành cấp số cộng}
+	{Tất cả các khẳng định trên đều sai}
+	\loigiai{
+		Không mất tổng quát giả sử $a<b<c\Rightarrow c-b=b-a=d$ với $d$ là công sai.
+
+		Khi đó $\dfrac{1}{a}-\dfrac{1}{b}=\dfrac{1}{a}-\dfrac{1}{a+d}=\dfrac{d}{a(a+d)}\ne\dfrac{1}{b}-\dfrac{1}{c}=\dfrac{d}{(a+d)(a+2d)}$ nên loại $A$.
+
+		$\left(b^{2}-a^{2}=2ad+d^{2}\right)\ne\left(c^{2}-b^{2}=2ad+3d^{2}\right)$ nên loại $B$.
+
+		Nếu $a, b, c$ lập thành cấp số cộng với công sai $d$ thì $c, b, a$ cũng lập thành cấp số cộng với công sai $-d$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-16-TN
+	% Mức: NB
+	Cho cấp số cộng có $S_{10}=-85,S_{15}=-240$, khi đó $S_{20}$ bằng
+	\choice
+	{$-325$}
+	{$-170$}
+	{\True $-395$}
+	{$-470$}
+	\loigiai{
+		$\heva{&S_{10}=S_{1}+9d=-85\\&S_{15}=S_{1}+14d=-240}\Rightarrow\heva{&S_{1}=194\\&d=-31}\Rightarrow S_{20}=S_{1}+19d=-395$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-17-TN
+	% Mức: NB
+	Tổng tất cả các số tự nhiên chẵn nhỏ hơn 555 là
+	\choice
+	{77145}
+	{77284}
+	{76450}
+	{\True 77006}
+	\loigiai{
+		Theo giả thiết $2+4+...+552+554=\dfrac{278\cdot554}{2}=77\,006$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-18-TN
+	% Mức: NB
+	Cho cấp số cộng có $u_{1}=\dfrac{1}{4},d=-\dfrac{1}{4}$. Chọn khẳng định đúng trong các khẳng định sau đây?
+	\choice
+	{$S_{5}=\dfrac{5}{4}$}
+	{$S_{5}=\dfrac{4}{5}$}
+	{\True $S_{5}=-\dfrac{5}{4}$}
+	{$S_{5}=-\dfrac{4}{5}$}
+	\loigiai{
+		Theo giả thiết $S_{5}=5u_{1}+10d=5\cdot\dfrac{1}{4}+10\cdot\left(-\dfrac{1}{4}\right)=-\dfrac{5}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-19-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$, với $u_{1}=2,d=-3$. Kết quả nào sau đây đúng?
+	\choice
+	{$u_{3}=-1$}
+	{$u_{3}=-7$}
+	{\True $u_{4}=-7$}
+	{$u_{6}=0$}
+	\loigiai{
+		Ta có $u_{4}=u_{1}+3d=2+3\cdot(-3)=-7,u_{6}=u_{1}+5d=2+5\cdot(-3)=-13$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-20-TN
+	% Mức: NB
+	Cho cấp số cộng có $u_{2}+u_{22}=60$. Tổng của 23 số hạng đầu là
+	\choice
+	{\True 690}
+	{680}
+	{600}
+	{500}
+	\loigiai{
+		$u_{2}+u_{22}=60\Leftrightarrow2u_{1}+22d=60\Rightarrow S_{23}=\dfrac{23}{2}\left(2u_{1}+22d\right)=\dfrac{23\cdot60}{2}=690$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-21-TN
+	% Mức: NB
+	Công sai $d$ của một cấp số cộng hữu hạn có số hạng đầu $u_{1}=10$ và số hạng cuối $u_{21}=50$ là
+	\choice
+	{$d=4$}
+	{$d=3$}
+	{\True $d=2$}
+	{$d=-2$}
+	\loigiai{
+		Ta có $\heva{&u_{1}=10\\&u_{21}=50}\Leftrightarrow\heva{&u_{1}=10\\&u_{1}+20d=50}\Leftrightarrow\heva{&u_{1}=10\\&d=2.}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-22-TN
+	% Mức: NB
+	Tổng 10 số hạng đầu của cấp số cộng có $u_{1}=8,u_{10}=62$ là
+	\choice
+	{$S_{10}=175$}
+	{\True $S_{10}=350$}
+	{$S_{10}=700$}
+	{$S_{10}=1\,400$}
+	\loigiai{
+		Ta có $\heva{&u_{1}=8\\&u_{10}=62}\Leftrightarrow\heva{&u_{1}=8\\&u_{1}+9d=62}\Leftrightarrow\heva{&u_{1}=8\\&d=6.}$
+
+		Suy ra $S_{10}=5\left(2u_{1}+9d\right)=5(2\cdot8+9\cdot6)=350$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-23-TN
+	% Mức: NB
+	Cho cấp số cộng có $u_{1}=-1,d=2,S_{n}=483$. Số các số hạng của cấp số cộng đó là
+	\choice
+	{$n=20$}
+	{$n=21$}
+	{$n=22$}
+	{\True $n=23$}
+	\loigiai{
+		$\begin{array}{l}S_{n}=483\Leftrightarrow\dfrac{n}{2}\left(2u_{1}+(n-1)d\right)=483\Leftrightarrow\dfrac{n}{2}[2\cdot(-1)+(n-1)\cdot2]=483\\\Leftrightarrow n^{2}-2n-483=0\Leftrightarrow\hoac{&n=23\\&n=-21(loai)}\Rightarrow n=23.\end{array}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-24-TN
+	% Mức: TH
+	Cho cấp số cộng có tổng 4 số hạng bằng 22, tổng bình phương của chúng bằng 166. Bốn số hạng của cấp số cộng này là
+	\choice
+	{\True 1; 4; 7; 10}
+	{1; 4; 5; 10}
+	{2; 3; 5; 10}
+	{2; 3; 4; 5}
+	\loigiai{
+		$\heva{&u_{1}+u_{2}+u_{3}+u_{4}=22\\&u_{1}^{2}+u_{2}^{2}+u_{3}^{2}+u_{4}^{2}=166}\Leftrightarrow\heva{&4u_{1}+6d=22\\&4u_{1}^{2}+12u_{1}d+14d^{2}=166}\Leftrightarrow\heva{&u_{1}=1\\&d=3}$ hoặc $\heva{&u_{1}=10\\&d=-3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-25-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$ thỏa mãn $\heva{&u_{2}+u_{5}=42\\&u_{3}+u_{10}=66}$. Tổng của 346 số hạng đầu là
+	\choice
+	{\True 242546}
+	{242000}
+	{241000}
+	{240000}
+	\loigiai{
+		$\heva{&u_{2}+u_{5}=42\\&u_{3}+u_{10}=66}\Leftrightarrow\heva{&2u_{1}+5d=42\\&2u_{1}+11d=66}\Leftrightarrow\heva{&u_{1}=11\\&d=4}\Rightarrow S_{346}=\dfrac{346}{2}(2\cdot11+345\cdot4)=242\,546$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-26-TN
+	% Mức: TH
+	Cho cấp số cộng $\left(u_{n}\right)$ có $u_{5}=18$ và $4S_{n}=S_{2n}$. Số hạng đầu tiên $u_{1}$ và công sai $d$ của cấp số cộng là
+	\choice
+	{\True $u_{1}=2;d=4$}
+	{$u_{1}=2;d=3$}
+	{$u_{1}=2;d=2$}
+	{$u_{1}=3;d=2$}
+	\loigiai{
+		Ta có $u_{5}=18\Leftrightarrow u_{1}+4d=18(1)$.
+
+		$\begin{aligned}&4S_{n}=S_{2n}\Leftrightarrow4\left[nu_{1}+\dfrac{n(n-1)d}{2}\right]=\left[2nu_{1}+\dfrac{2n(2n-1)d}{2}\right]\\&\Leftrightarrow4u_{1}+2nd-2d=2u_{1}+2nd-d\Leftrightarrow2u_{1}-d=0 (2).\end{aligned}$
+
+		Từ (1) và (2) suy ra $u_{1}=2;d=4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-27-TN
+	% Mức: NB
+	Cho cấp số cộng gồm 4 số hạng $-1,a,7,b$. Giá trị của $a, b$ là
+	\choice
+	{\True $a=3,b=11$}
+	{$a=2,b=9$}
+	{$a=4,b=12$}
+	{$a=7,b=-1$}
+	\loigiai{
+		Ta có $a+1=7-a\Rightarrow a=3;7-a=b-7\Rightarrow b=14-3=11$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-28-TN
+	% Mức: TH
+	Cho dãy số $\left(a_{n}\right)$ có tổng $n$ số hạng đầu tiên là $S_{n}=2n^{2}+3n$. Khi đó
+	\choice
+	{\True $\left(a_{n}\right)$ là một cấp số cộng với công sai bằng 4}
+	{$\left(a_{n}\right)$ là một cấp số cộng với công sai bằng 2}
+	{$\left(a_{n}\right)$ là một cấp số cộng với công sai bằng 1}
+	{$\left(a_{n}\right)$ là một cấp số cộng với công sai bằng 8}
+	\loigiai{
+		Ta có số hạng thứ $n$ của dãy là $a_{n}=S_{n}-S_{n-1}=2n^{2}+3n-2(n-1)^{2}-3(n-1)=4n+1$.
+
+		Suy ra $a_{n+1}=4n+5$.
+
+		Khi đó $a_{n+1}-a_{n}=4\Leftrightarrow\left(a_{n}\right)$ là một cấp số cộng với công sai là 4.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-29-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$ với số hạng đầu là $u_{1}=-6$ và công sai $d=4$. Tổng 14 số hạng đầu tiên của cấp số cộng đó bằng
+	\choice
+	{\True 280}
+	{308}
+	{644}
+	{46}
+	\loigiai{
+		Ta có $S_{14}=\dfrac{n}{2}\left[2u_{1}+(n-1)d\right]=280$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-30-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$ gồm 4 số hạng $2,a,6,b$.Tích $a\cdot b$ bằng
+	\choice
+	{12}
+	{\True 32}
+	{40}
+	{22}
+	\loigiai{
+		Ta có $a-2=6-a\Rightarrow a=4;6-a=b-6\Rightarrow b=8\Rightarrow a\cdot b=32$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-31-TN
+	% Mức: TH
+	Cho cấp số cộng có tổng $n$ số hạng đầu là $S_{n}=3n^{2}+4n, n\in\mathbb{N}^{*}$. Giá trị số hạng thứ 10 của cấp số cộng là
+	\choice
+	{$u_{10}=55$}
+	{$u_{10}=67$}
+	{\True $u_{10}=61$}
+	{$u_{10}=59$}
+	\loigiai{
+		Từ giả thiết ta có $S_{1}=u_{1}=3\cdot1^{2}+4\cdot1=7$.
+
+		Ta có $S_{n}=3n^{2}+4n=\dfrac{n(8+6n)}{2}=\dfrac{n(7+6n+1)}{2}\Rightarrow u_{n}=6n+1\Rightarrow u_{10}=61$.
+
+		Cách khác $u_{n}=S_{n}-S_{n-1}\Rightarrow u_{10}=S_{10}-S_{9}=3\cdot10^{2}+4\cdot10-\left(3\cdot9^{2}+4\cdot9\right)=61$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-32-TN
+	% Mức: NB
+	Thêm 6 số xen giữa hai số 3 và 24 ta được một cấp số cộng có 8 số hạng. Khi đó tổng các số hạng là
+	\choice
+	{110}
+	{107}
+	{106}
+	{\True 108}
+	\loigiai{
+		Xen giữa hai số 3 và 24 thêm 6 số để được cấp số cộng có 8 số hạng thì $S_{8}=\dfrac{\left(u_{1}+u_{8}\right)8}{2}=\dfrac{(3+24)8}{2}=108$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-33-TN
+	% Mức: NB
+	Thêm 5 số xen giữa hai số 25 và 1 ta được một cấp số cộng có 7 số hạng. Số hạng thứ 50 là
+	\choice
+	{$-169$}
+	{169}
+	{\True $-171$}
+	{171}
+	\loigiai{
+		Ta có $d=\dfrac{1-25}{6}=-4$.Do đó $u_{50}=u_{1}+49d=25-49\cdot4=-171$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-34-TN
+	% Mức: TH
+	Cho một cấp số cộng $\left(u_{n}\right)$ có $u_{1}=1$ và tổng 100 số hạng đầu bằng 24850. Giá trị biểu thức $S=\dfrac{1}{u_{1}u_{2}}+\dfrac{1}{u_{2}u_{3}}+...+\dfrac{1}{u_{49}u_{50}}$ là
+	\choice
+	{$S=\dfrac{9}{246}$}
+	{$S=\dfrac{4}{23}$}
+	{$S=123$}
+	{\True $S=\dfrac{49}{246}$}
+	\loigiai{
+		Gọi $d$ là công sai của cấp số đã cho.
+
+		Ta có $S_{100}=50\left(2u_{1}+99d\right)=24\,850\Rightarrow d=\dfrac{497-2u_{1}}{99}=5$
+
+		$\Rightarrow5S=\dfrac{5}{u_{1}u_{2}}+\dfrac{5}{u_{2}u_{3}}+...+\dfrac{5}{u_{49}u_{50}}$
+
+		$\begin{aligned}&=\dfrac{u_{2}-u_{1}}{u_{1}u_{2}}+\dfrac{u_{3}-u_{2}}{u_{2}u_{3}}+...+\dfrac{u_{50}-u_{49}}{u_{49}u_{50}}\\&=\dfrac{1}{u_{1}}-\dfrac{1}{u_{2}}+\dfrac{1}{u_{2}}-\dfrac{1}{u_{3}}+...+\dfrac{1}{u_{48}}-\dfrac{1}{u_{49}}+\dfrac{1}{u_{49}}-\dfrac{1}{u_{50}}\\&=\dfrac{1}{u_{1}}-\dfrac{1}{u_{50}}=\dfrac{1}{u_{1}}-\dfrac{1}{u_{1}+49d}=\dfrac{245}{246}\Rightarrow S=\dfrac{49}{246}.\end{aligned}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D2-35-TN
+	% Mức: TH
+	Cho cấp số cộng $\left(u_{n}\right)$ thỏa mãn $\heva{&u_{5}+3u_{3}-u_{2}=-21\\&3u_{7}-2u_{4}=-34}$. Giá trị của biểu thức $S=u_{4}+u_{5}+...+u_{30}$ là
+	\choice
+	{\True $-1242$}
+	{$-1222$}
+	{$-1276$}
+	{$-1286$}
+	\loigiai{
+		Ta có $\heva{&u_{5}+3u_{3}-u_{2}=-21\\&3u_{7}-2u_{4}=-34}\Leftrightarrow\heva{&u_{1}+4d+3\left(u_{1}+2d\right)-\left(u_{1}+d\right)=-21\\&3\left(u_{1}+6d\right)-2\left(u_{1}+3d\right)=-34}\Leftrightarrow\heva{&3u_{1}+9d=-21\\&u_{1}+12d=-34}\Leftrightarrow\heva{&u_{1}=2\\&d=-3}$.
+
+		$S=u_{4}+u_{5}+...+u_{30}=S_{30}-S_{3}=\dfrac{30}{2}(2\cdot2+29\cdot(-3))-\dfrac{3}{2}(2\cdot2-2\cdot3)=-1\,242$.
+	}
+\end{ex}

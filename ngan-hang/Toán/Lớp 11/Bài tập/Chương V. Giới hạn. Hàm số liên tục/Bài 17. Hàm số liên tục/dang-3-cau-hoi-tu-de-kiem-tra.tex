@@ -1,0 +1,227 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 17. Hàm số liên tục · Câu hỏi từ đề kiểm tra
+% Số câu: 11
+
+\section{Câu hỏi từ đề kiểm tra}
+
+\begin{ex}
+	% ID: T11C5B17-D3-01-TN
+	% Mức: NB
+	Giá trị của tham số $m$ để hàm số $f(x)=\heva{&\dfrac{x^{2}+3x+2}{x^{2}-1} \text{ khi }x<-1\\&mx+2 \text{ khi }x\ge-1}$ liên tục tại $x=-1$ là
+	\choice
+	{$m=\dfrac{-3}{2}$}
+	{$m=\dfrac{-5}{2}$}
+	{$m=\dfrac{3}{2}$}
+	{\True $m=\dfrac{5}{2}$}
+	\loigiai{
+		$\lim\limits_{x\to-1^-}f(x)=\lim\limits_{x\to-1^-}\dfrac{(x+1)(x+2)}{(x+1)(x-1)}=-\dfrac12$; $\lim\limits_{x\to-1^+}f(x)=f(-1)=-m+2$.
+
+		Hàm số liên tục tại $x=-1$ khi $-m+2=-\dfrac12\Leftrightarrow m=\dfrac52$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D3-02-TN
+	% Mức: TH
+	Cho ba số thực $a$, $b$, $c$ thỏa mãn $\heva{&-8+4a-2b+c>0\\&8+4a+2b+c<0}$. Số giao điểm của đồ thị hàm số $y=x^{3}+ax^{2}+bx+c$ với trục $Ox$ là
+	\choice
+	{2}
+	{0}
+	{\True 3}
+	{1}
+	\loigiai{
+		Xét $f(x)=x^3+ax^2+bx+c$ liên tục trên $\mathbb{R}$, có $f(-2)=-8+4a-2b+c>0$ và $f(2)=8+4a+2b+c<0$.
+
+		Lại có $\lim\limits_{x\to-\infty}f(x)=-\infty$, $\lim\limits_{x\to+\infty}f(x)=+\infty$ nên phương trình $f(x)=0$ có nghiệm trong mỗi khoảng $(-\infty;-2)$, $(-2;2)$, $(2;+\infty)$.
+
+		Phương trình bậc ba có tối đa 3 nghiệm nên đồ thị cắt trục $Ox$ tại đúng 3 điểm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D3-03-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\dfrac{\sqrt{ax^{2}+1}-bx-2}{4x^{3}-3x+1} \text{ khi }x\ne\dfrac{1}{2}\\&\dfrac{c}{2} \text{ khi }x=\dfrac{1}{2}}(a, b, c\in\mathbb{R})$. Biết hàm số liên tục tại $x=\dfrac{1}{2}$. Giá trị biểu thức $S=abc$ là
+	\choice
+	{\True $S=-36$}
+	{$S=18$}
+	{$S=36$}
+	{$S=-18$}
+	\loigiai{
+		Ta có $4x^3-3x+1=(x+1)(2x-1)^2$. Để giới hạn tại $x=\dfrac12$ hữu hạn thì $x=\dfrac12$ phải là nghiệm kép của $ax^2+1-(bx+2)^2=(a-b^2)x^2-4bx-3$, đồng thời $\sqrt{\dfrac a4+1}=\dfrac b2+2$.
+
+		Suy ra $(a-b^2)x^2-4bx-3=-3(2x-1)^2$, do đó $b=-3$, $a=-3$ (thoả mãn điều kiện).
+
+		Khi đó $\lim\limits_{x\to\dfrac12}f(x)=\lim\limits_{x\to\dfrac12}\dfrac{-3}{(x+1)\left(\sqrt{1-3x^2}+2-3x\right)}=\dfrac{-3}{\dfrac32\cdot1}=-2$.
+
+		Vậy $\dfrac c2=-2\Leftrightarrow c=-4$ và $S=abc=-36$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D3-04-TN
+	% Mức: NB
+	Giá trị thực của tham số $m$ để hàm số $f(x)=\heva{&\dfrac{x^{2}-x-2}{x-2} \text{ khi }x\ne2\\&m \text{ khi }x=2}$ liên tục tại $x=2$ là
+	\choice
+	{\True $m=3$}
+	{$m=1$}
+	{$m=2$}
+	{$m=0$}
+	\loigiai{
+		$\lim\limits_{x\to2}\dfrac{(x-2)(x+1)}{x-2}=3$. Hàm số liên tục tại $x=2$ khi $m=f(2)=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D3-05-TN
+	% Mức: NB
+	Hàm số nào sau đây không liên tục tại $x=2$?
+	\choice
+	{$y=\dfrac{2x+6}{x^{2}-2}$}
+	{\True $y=\dfrac{1}{x-2}$}
+	{$y=\dfrac{x}{x+2}$}
+	{$y=\dfrac{3x-1}{x-22}$}
+	\loigiai{
+		Hàm số $y=\dfrac{1}{x-2}$ không xác định tại $x=2$ nên không liên tục tại $x=2$.
+
+		Các hàm số còn lại đều xác định tại $x=2$ nên liên tục tại điểm này.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D3-06-TN
+	% Mức: TH
+	Xét các khẳng định sau
+
+	(1) Nếu hàm số $y=f(x)$ xác định trên $\mathbb{R}$ thỏa mãn $f(-1)\cdot f(0)<0$ thì đồ thị của hàm số $y=f(x)$ và trục hoành có ít nhất 1 điểm chung.
+
+	(2) Nếu hàm số $y=f(x)$ xác định trên $\mathbb{R}$ thỏa mãn $f(-1)\cdot f(0)<0$ và $f(0)\cdot f(1)<0$ thì đồ thị của hàm số $y=f(x)$ và trục hoành có ít nhất 2 điểm chung.
+
+	Phát biểu nào sau đây \textbf{đúng}?
+	\choice
+	{Khẳng định (1) đúng và khẳng định (2) sai}
+	{Khẳng định (1) sai và khẳng định (2) đúng}
+	{\True Khẳng định (1) sai và khẳng định (2) sai}
+	{Khẳng định (1) đúng và khẳng định (2) đúng}
+	\loigiai{
+		Cả hai khẳng định đều thiếu giả thiết hàm số liên tục nên đều sai.
+
+		Chẳng hạn hàm số $f(x)=1$ khi $x\ne0$ và $f(0)=-1$ có $f(-1)f(0)<0$, $f(0)f(1)<0$ nhưng đồ thị không cắt trục hoành.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D3-07-TN
+	% Mức: NB
+	Cho hàm số $f(x)=\heva{&\dfrac{\sqrt{x+4}-2}{x} \text{ khi }x>0\\&mx^{2}+2m+\dfrac{1}{4} \text{ khi }x\le0}$. $m$ là tham số. Giá trị của $m$ để hàm số liên tục tại $x=0$ là
+	\choice
+	{$m=\dfrac{1}{2}$}
+	{\True $m=0$}
+	{$m=1$}
+	{$m=-\dfrac{1}{2}$}
+	\loigiai{
+		$\lim\limits_{x\to0^+}\dfrac{\sqrt{x+4}-2}{x}=\lim\limits_{x\to0^+}\dfrac{1}{\sqrt{x+4}+2}=\dfrac14$; $\lim\limits_{x\to0^-}f(x)=f(0)=2m+\dfrac14$.
+
+		Hàm số liên tục tại $x=0$ khi $2m+\dfrac14=\dfrac14\Leftrightarrow m=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D3-08-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\dfrac{x^{2}-3}{x-\sqrt{3}}, x\ne\sqrt{3}\\&2\sqrt{3}, x=\sqrt{3}}$ và các khẳng định
+
+	$(I)$ $f(x)$ liên tục tại $x=\sqrt{3}$.
+
+	$(II)$ $f(x)$ gián đoạn tại $x=\sqrt{3}$.
+
+	$(III)$ $f(x)$ liên tục trên $\mathbb{R}$.
+
+	Khẳng định đúng là
+	\choice
+	{Chỉ $(I)$ và $(II)$}
+	{Chỉ $(II)$ và $(III)$}
+	{\True Chỉ $(I)$ và $(III)$}
+	{Cả $(I)$, $(II)$, $(III)$ đều đúng}
+	\loigiai{
+		$\lim\limits_{x\to\sqrt3}\dfrac{x^2-3}{x-\sqrt3}=\lim\limits_{x\to\sqrt3}(x+\sqrt3)=2\sqrt3=f(\sqrt3)$ nên $f(x)$ liên tục tại $x=\sqrt3$.
+
+		Với $x\ne\sqrt3$, $f(x)$ là hàm phân thức xác định nên liên tục. Vậy (I) và (III) đúng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D3-09-TN
+	% Mức: NB
+	Cho hàm số $f(x)=\heva{&\dfrac{\sin5x}{5x}\text{ khi }x\ne0\\&a+2\text{ khi }x=0}$. Giá trị của $a$ để hàm số $f(x)$ liên tục tại $x=0$ là
+	\choice
+	{$a=1$}
+	{\True $a=-1$}
+	{$a=-2$}
+	{$a=2$}
+	\loigiai{
+		$\lim\limits_{x\to0}f(x)=\lim\limits_{x\to0}\dfrac{\sin5x}{5x}=1$; $f(0)=a+2$.
+
+		Hàm số liên tục tại $x=0$ khi $a+2=1\Leftrightarrow a=-1$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T11C5B17-D3-10-TL
+	% Mức: VD
+	Cho hàm số $f(x)=\heva{&\dfrac{\sqrt{5x-1}-2}{x-1},x>1\\&mx+m+\dfrac{1}{4},x\le1}$ ($m$ là tham số). Tìm giá trị của $m$ để hàm số liên tục trên $\mathbb{R}$.
+	\loigiai{
+		Tập xác định $D=\mathbb{R}$.
+
+		Hàm số liên tục trên $(-\infty;1)$ và $(1;+\infty)$.
+
+		$f(1)=2m+\dfrac{1}{4}$ và $\lim\limits_{x\to1^{-}} f(x)=\lim\limits_{x\to1^{-}} \left(mx+m+\dfrac{1}{4}\right)=2m+\dfrac{1}{4}$.
+
+		Ta có
+
+		$\lim\limits_{x\to1^{+}} f(x)=\lim\limits_{x\to1^{+}} \dfrac{\sqrt{5x-1}-2}{x-1}=\lim\limits_{x\to1^{+}} \dfrac{5x-1-4}{(x-1)\left(\sqrt{5x-1}+2\right)}=\lim\limits_{x\to1^{+}} \dfrac{5}{\sqrt{5x-1}+2}=\dfrac{5}{4}$
+
+		Hàm số liên tục trên $\mathbb{R}$ khi và chỉ khi hàm số liên tục tại điểm $x=1$
+
+		$\Leftrightarrow2m+\dfrac{1}{4}=\dfrac{5}{4}\Leftrightarrow m=\dfrac{1}{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C5B17-D3-11-TL
+	% Mức: VD
+	Cho phương trình $\left(2m^{2}-5m+2\right)(x-1)^{2019}\left(x^{2020}-2\right)+7x^{2}+1=0$ (với $m$ là tham số)
+
+	Tìm tất cả các giá trị của tham số $m$ để phương trình có nghiệm.
+	\loigiai{
+		Xét hàm số $f(x)=\left(2m^{2}-5m+2\right)(x-1)^{2019}\left(x^{2020}-2\right)+7x^{2}+1$.
+
+		Hàm số có tập xác định $D=\mathbb{R}$ nên liên tục trên $\mathbb{R}$.
+
+		Trường hợp 1: Nếu $2m^{2}-5m+2=0\Leftrightarrow\hoac{&m=2\\&m=\dfrac{1}{2}}$
+
+		Khi đó ta được $f(x)=7x^{2}+1$. Dễ thấy phương trình $f(x)=0$ vô nghiệm.
+
+		Trường hợp 2: Nếu $2m^{2}-5m+2\ne0\Leftrightarrow\heva{&m\ne2\\&m\ne\dfrac{1}{2}}$.
+
+		Khi đó đa thức $f(x)$ có bậc 4039 (bậc lẻ)
+
+		Ta có $f(0)=1>0$
+
+		* Nếu $2m^{2}-5m+2>0\Leftrightarrow\hoac{&m>2\\&m<\dfrac{1}{2}}$
+
+		Khi đó $\lim\limits_{x\to-\infty} f(x)=-\infty$ nên tồn tại số thực $a<0$ sao cho $f(a)<0$
+
+		Từ đó ta được $f(a)\cdot f(0)<0$ nên phương trình có nghiệm trong khoảng $(a;0)$ do đó phương trình có nghiệm.
+
+		* Nếu $2m^{2}-5m+2<0\Leftrightarrow\dfrac{1}{2}<m<2$.
+
+		Khi đó $\lim\limits_{x\to+\infty} f(x)=-\infty$ nên tồn tại số thực $b>0$ sao cho $f(b)<0$.
+
+		Từ đó ta được $f(0)\cdot f(b)<0$ nên phương trình có nghiệm trong khoảng $(0;b)$ do đó phương trình có nghiệm.
+
+		Vậy phương trình có nghiệm khi $m\in\left(-\infty;\dfrac{1}{2}\right)\cup\left(\dfrac{1}{2};2\right)\cup(2;+\infty)$
+	}
+\end{bt}

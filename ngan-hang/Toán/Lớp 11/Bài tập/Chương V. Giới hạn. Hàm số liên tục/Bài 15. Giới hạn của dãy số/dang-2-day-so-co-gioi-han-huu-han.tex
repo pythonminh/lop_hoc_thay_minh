@@ -1,0 +1,351 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 15. Giới hạn của dãy số · Dãy số có giới hạn hữu hạn
+% Số câu: 20
+
+\section{Dãy số có giới hạn hữu hạn}
+
+\begin{bt}
+	% ID: T11C5B15-D2-01-TL
+	% Mức: TH
+	Chứng minh rằng $\lim\dfrac{n^{2}+n}{n^{2}+1}=1$.
+	\loigiai{
+		Đặt $u_{n}=\dfrac{n^{2}+n}{n^{2}+1}$, ta có thể nhận xét $\lim\left(u_{n}-1\right)=\lim\left(\dfrac{n^{2}+n}{n^{2}+1}-1\right)=\lim\left(\dfrac{n-1}{n^{2}+1}\right)=0$.
+
+		Do đó $\lim u_{n}=1$. Ta được điều phải chứng minh.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C5B15-D2-02-TL
+	% Mức: TH
+	Chứng minh có giới hạn: $\lim\left(\dfrac{3\cdot3^{n}-\sin3n}{3^{n}}\right)=3$.
+	\loigiai{
+		Ta có $\lim\left(\dfrac{3\cdot3^{n}-\sin3n}{3^{n}}-3\right)=\lim\left(\dfrac{-\sin3n}{3^{n}}\right)$.
+
+		Ta lại có $\dfrac{|\sin3n|}{3^{n}}\le\dfrac{1}{3^{n}}=\left(\dfrac{1}{3}\right)^{n}\forall n$ và $\lim\left(\dfrac{1}{3}\right)^{n}=0$, nên $\lim\left(\dfrac{-\sin3n}{3^{n}}\right)=0$.
+
+		Do đó $\lim\left(\dfrac{3\cdot3^{n}-\sin3n}{3^{n}}\right)=3$. Ta được điều cần phải chứng minh.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C5B15-D2-03-TL
+	% Mức: VD
+	Tìm các giới hạn sau:
+
+	a) $\lim\dfrac{\sqrt{9n^{2}+2n}-3n}{4n+3}$.
+
+	b) $\lim\dfrac{3\sqrt[4]{n^{5}}+4n-2}{2\sqrt[4]{n^{5}}-3n}$.
+	\loigiai{
+		a) $\lim\dfrac{\sqrt{9n^{2}+2n}-3n}{4n+3}=\lim\dfrac{n\sqrt{9+\dfrac{2}{n^{2}}}-3n}{4n+3}=\lim\dfrac{\sqrt{9+\dfrac{2}{n^{2}}}-3}{4+\dfrac{3}{n}}=\dfrac{\sqrt{9+0}-3}{4+0}=\dfrac{0}{4}=0$.
+
+		b) $\lim\dfrac{3\sqrt[4]{n^{5}}+4n-2}{2\sqrt[4]{n^{5}}-3n}=\lim\dfrac{3+\dfrac{4}{\sqrt[4]{n}}-\dfrac{2}{\sqrt[4]{n^{5}}}}{2-\dfrac{3}{\sqrt[4]{n}}}=\dfrac{3+0-0}{2-0}=\dfrac{3}{2}$.
+
+		ví dụ 2: Tìm các giới hạn sau:
+
+		a) $\lim\left(\sqrt{4n^{2}+2n}-2n\right)$.
+
+		b) $\lim\left(\sqrt{n^{2}+2n+3}-\sqrt[3]{n^{2}+n^{3}}\right)$.
+
+		a) $\lim\left(\sqrt{4n^{2}+2n}-2n\right)=\lim\dfrac{4n^{2}+2n-4n^{2}}{\sqrt{4n^{2}+2n}+2n}=\lim\dfrac{2n}{2n\left(\sqrt{1+\dfrac{1}{2n}}+1\right)}$
+
+		$=\lim\dfrac{1}{\sqrt{1+\dfrac{1}{2n}}+1}=\dfrac{1}{\sqrt{1+0}+1}=\dfrac{1}{2}$.
+
+		b) $\lim\left(\sqrt{n^{2}+2n+3}-\sqrt[3]{n^{2}+n^{3}}\right)=\lim\left(\sqrt{n^{2}+2n+3}-n\right)+\lim\left(n-\sqrt[3]{n^{2}+n^{3}}\right)$.
+
+		Mà
+
+		$\lim\left(\sqrt{n^{2}+2n+3}-n\right)=\lim\dfrac{n^{2}+2n+3-n^{2}}{\sqrt{n^{2}+2n+3}+n}=\lim\dfrac{2+\dfrac{3}{n}}{\sqrt{1+\dfrac{2}{n}+\dfrac{3}{n^{2}}}+1}=\dfrac{2}{1+1}=1$.
+
+		$\lim\left(n-\sqrt[3]{n^{2}+n^{3}}\right)=\lim\dfrac{n^{3}-\left(n^{2}+n^{3}\right)}{n^{2}+n\cdot\sqrt[3]{n^{2}+n^{3}}+\left(\sqrt[3]{n^{2}+n^{3}}\right)^{2}}$
+
+		$=\lim\dfrac{-1}{1+\sqrt[3]{\dfrac{1}{n}+1}+\left(\sqrt[3]{\dfrac{1}{n}+1}\right)^{2}}=\dfrac{-1}{1+1+1}=-\dfrac{1}{3}$.
+
+		Vậy $\lim\left(\sqrt{n^{2}+2n+3}-\sqrt[3]{n^{2}+n^{3}}\right)=1-\dfrac{1}{3}=\dfrac{2}{3}$.
+
+		Chú ý: Để tính các giới hạn trên trước tiên chúng ta cần sử dụng phép nhân liên hợp để khử dạng $\infty-\infty$ và $\dfrac{k}{\infty-\infty}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C5B15-D2-04-TL
+	% Mức: VD
+	Tìm các giới hạn sau:
+
+	a) $\lim\dfrac{3^{n}-2\cdot5^{n}}{7+3\cdot5^{n}}$.
+
+	b) $\lim\dfrac{1+2+2^{2}+...+2^{n}}{1+3+3^{2}+...+3^{n}}$.
+	\loigiai{
+		a) $\lim\dfrac{3^{n}-2\cdot5^{n}}{7+3\cdot5^{n}}=\lim\dfrac{\left(\dfrac{3}{5}\right)^{n}-2}{7\cdot\left(\dfrac{1}{5}\right)^{n}+3}=\dfrac{0-2}{7\cdot0+3}=-\dfrac{2}{3}$
+
+		b) $\lim\dfrac{1+2+2^{2}+...+2^{n}}{1+3+3^{2}+...+3^{n}}=\lim\dfrac{2^{n+1}-1}{\dfrac{3^{n+1}-1}{2}}=\lim2\cdot\dfrac{\left(\dfrac{2}{3}\right)^{n+1}-\left(\dfrac{1}{3}\right)^{n+1}}{1-\left(\dfrac{1}{3}\right)^{n+1}}=0$.
+
+		Chú ý: Để tính các giới hạn trên chúng ta đã thực hiện phép chia cả tử và mẫu cho cơ số cao nhất và sử dụng kết quả $\lim q^{n}=0$ với $|q|<1$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C5B15-D2-05-TL
+	% Mức: VD
+	Tìm các giới hạn sau:
+
+	a) $\lim\left(\dfrac{1}{1\cdot3}+\dfrac{1}{3\cdot5}+...+\dfrac{1}{(2n-1)(2n+1)}\right)$.
+
+	b) $\lim\left(1-\dfrac{1}{2^{2}}\right)\left(1-\dfrac{1}{3^{2}}\right)...\left(1-\dfrac{1}{n^{2}}\right)$.
+	\loigiai{
+		a) Do $\dfrac{1}{(2k-1)(2k+1)}=\dfrac{1}{2}\cdot\dfrac{2k+1-(2k-1)}{(2k-1)(2k+1)}=\dfrac{1}{2}\left(\dfrac{1}{2k-1}-\dfrac{1}{2k+1}\right)$
+
+		Suy ra $\lim\left(\dfrac{1}{1\cdot3}+\dfrac{1}{3\cdot5}+...+\dfrac{1}{(2k-1)(2k+1)}\right)$
+
+		$=\lim\dfrac{1}{2}\left(\dfrac{1}{1}-\dfrac{1}{3}+\dfrac{1}{3}-\dfrac{1}{5}+...+\dfrac{1}{2n-1}-\dfrac{1}{2n+1}\right)=\lim\dfrac{1}{2}\left(1-\dfrac{1}{2n+1}\right)=\dfrac{1}{2}$.
+
+		b) Ta có $\left(1-\dfrac{1}{2^{2}}\right)\left(1-\dfrac{1}{3^{2}}\right)\left(1-\dfrac{1}{4^{2}}\right)...\left(1-\dfrac{1}{(n-1)^{2}}\right)\left(1-\dfrac{1}{n^{2}}\right)$
+
+		$=\dfrac{1}{2}\cdot\dfrac{3}{2}\cdot\dfrac{2}{3}\cdot\dfrac{4}{3}\cdot\dfrac{3}{4}\cdot\dfrac{5}{4}...\dfrac{n-2}{n-1}\cdot\dfrac{n}{n-1}\cdot\dfrac{n-1}{n}\cdot\dfrac{n+1}{n}=\dfrac{n+1}{2n}$.
+
+		Suy ra $\lim\left(1-\dfrac{1}{2^{2}}\right)\left(1-\dfrac{1}{3^{2}}\right)...\left(1-\dfrac{1}{n^{2}}\right)=\lim\dfrac{n+1}{2n}=\lim\dfrac{1+\dfrac{1}{n}}{2}=\dfrac{1}{2}$.
+
+		Chú ý: Ta thường gặp giới hạn của một số dãy số sau:
+
+		Dạng 1: Nếu dãy số $\left(u_{n}\right)$ có $u_{n}=\dfrac{P(n)}{Q(n)}$ (trong đó $P(n),Q(n)$ là các đa thức của $n$), thì chia tử và mẫu cho $n^{k}$, với $n^{k}$ là lũy thừa có số mũ cao nhất của $n$ trong các đa thức $P(n)$ và $Q(n)$, sau đó áp dụng các định lí về giới hạn hữu hạn.
+
+		Dạng 2: Nếu dãy số $\left(u_{n}\right)$ có $u_{n}$ là biểu thức chứa $n$ dưới dấu căn, thì đưa $n^{k}$ ra ngoài dấu căn (với $k$ là số cao nhất của $n$ trong dấu căn) rồi áp dụng các định lí. Nếu gặp dạng (vô định) $n^{k}\cdot n_{u}$ với $\lim u_{n}=0$, thì phải nhân và chia với biểu thức liên hợp của biểu thức chứa căn tiến về 0. Cần chú ý các hằng đẳng thức:
+
+		$\left(\sqrt{a}-\sqrt{b}\right)\left(\sqrt{a}+\sqrt{b}\right)=a-b;\left(\sqrt[3]{a}\pm\sqrt[3]{b}\right)\left(\sqrt[3]{a^{2}}\mp\sqrt[3]{ab}+\sqrt[3]{b^{2}}\right)=a\pm b$.
+
+		Dạng 3: Nếu dãy số $\left(u_{n}\right)$ có $u_{n}$ là một phân thức mà tử và mẫu là các biểu thức của các lũy thừa có dạng $a^{n},b^{n},...(n\in\mathbb{N})$ trong đó $a, b$,... là các hằng số, thì chia cả tử và mẫu cho lũy thừa có cơ số có trị tuyệt đối lớn nhất trong các lũy thừa ở tử và mẫu, rồi áp dụng các định lí.
+
+		Dạng 4: Nếu dãy số $\left(u_{n}\right)$ trong đó $u_{n}$ là một tổng hoặc một tích của $n$ số hạng (hoặc $n$ thừa số), thì phải rút gọn $u_{n}$ rồi tìm $\lim u_{n}$ theo định lí.
+
+		Dạng 5: Nếu dãy số $\left(u_{n}\right)$ trong đó $u_{n}$ được cho bởi một hệ thức truy hồi, thì ta tìm công thức tổng quát của $\left(u_{n}\right)$ rồi tìm $\lim u_{n}$ theo định lí.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C5B15-D2-06-TL
+	% Mức: VD
+	Hãy biểu diễn các số thập phân vô hạn tuần hoàn sau dưới dạng phân số:
+
+	a) $\alpha=0{,}353535$...
+
+	b) $\beta=5{,}231231$...
+	\loigiai{
+		a) $\alpha=0{,}353535...=0{,}35+0{,}0035+...=\dfrac{35}{10^{2}}+\dfrac{35}{10^{4}}+...=\dfrac{\dfrac{35}{10^{2}}}{1-\dfrac{1}{10^{2}}}=\dfrac{35}{99}$.
+
+		b) $\beta=5{,}231231...=5+0{,}231+0{,}000231+...=5+\dfrac{231}{10^{3}}+\dfrac{231}{10^{6}}+$...
+
+		$=5+\dfrac{\dfrac{231}{10^{3}}}{1-\dfrac{1}{10^{3}}}=5+\dfrac{231}{999}=\dfrac{1742}{333}$.
+
+		Để biểu diễn một số thập phân vô hạn tuần hoàn thành phân số, ta biểu diễn số đó thành tổng của một cấp số nhân lùi vô hạn và suy ra kết quả.
+
+		Cách bấm máy:
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C5B15-D2-07-TL
+	% Mức: TH
+	Tính giới hạn sau: $\lim\dfrac{n^{2}+4n}{n^{2}+4n+5}$.
+	\loigiai{
+		Nhập vào máy tính biểu thức sau:
+		\begin{center}\includegraphics[width=0.48\textwidth]{images/t11-d1-image13.png}\end{center}
+		Sau đó bấm $CALC$.
+		\begin{center}\includegraphics[width=0.46\textwidth]{images/t11-d1-image14.png}\end{center}
+		Nhập $x=9\,999\,999\,999$, sau đó bấm “=”, ta được kết quả:
+		\begin{center}\includegraphics[width=0.46\textwidth]{images/t11-d1-image15.png}\end{center}
+		Kết quả: Vậy giới hạn của dãy số bằng 1.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C5B15-D2-08-TL
+	% Mức: VD
+	Tính giới hạn sau $\lim\left(\sqrt{4n^{2}-5n}-2n\right)$.
+	\loigiai{
+		Nhập vào máy tính biểu thức sau:
+		\begin{center}\includegraphics[width=0.46\textwidth]{images/t11-d1-image16.png}\end{center}
+		Sau đó bấm $CACL$.
+		\begin{center}\includegraphics[width=0.45\textwidth]{images/t11-d1-image17.png}\end{center}
+		Nhập: $x=9\,999\,999\,999$, sau đó bấm “=”, ta được kết quả:
+		\begin{center}\includegraphics[width=0.48\textwidth]{images/t11-d1-image18.png}\end{center}
+		Kết quả: Vậy giới hạn của dãy số bằng $-1{,}25=-\dfrac{5}{4}$.
+
+		NHẬN XÉT: Qua 2 ví dụ trên, phần nào bạn đọc đã hiểu cách sử dụng $MTCT$ để tính toán các bài toán liên quan đến giới hạn của dãy số (giới hạn là số thực). Tuy nhiên, $MTCT$ không hẳn là một công cụ vạn năng để chúng ta giải quyết các bài toán phức tạp hay những bài toán hay và khó. Vì vậy, chúng ta cần phải hiểu sâu bản chất của vấn đề và rèn luyện nhiều dạng bài tập để thao tác nhanh và tập được cách xử lí khi gặp một bài toán lạ hay không sử dụng được $MTCT$. Chúng ta cùng nhau sang các bài tập rèn luyện dưới đây.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C5B15-D2-09-TN
+	% Mức: NB
+	Giới hạn $\lim\dfrac{2n+1}{n+2}$ bằng
+	\choice
+	{\True 2}
+	{$\dfrac{3}{2}$}
+	{$-\dfrac{1}{2}$}
+	{$\dfrac{1}{2}$}
+	\loigiai{
+		Ta có $\lim\dfrac{2n+1}{n+2}=\lim\dfrac{2+\dfrac{1}{n}}{1+\dfrac{2}{n}}=\dfrac{2}{1}=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D2-10-TN
+	% Mức: NB
+	Giới hạn $\lim\dfrac{n+1}{n^{2}+2}$ bằng
+	\choice
+	{2}
+	{$\dfrac{1}{2}$}
+	{\True 0}
+	{$\dfrac{1}{6}$}
+	\loigiai{
+		Ta có $\lim\dfrac{n+1}{n^{2}+2}=\lim\dfrac{\dfrac{1}{n}+\dfrac{1}{n^{2}}}{1+\dfrac{2}{n^{2}}}=\dfrac{0}{1}=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D2-11-TN
+	% Mức: NB
+	Giới hạn $\lim\dfrac{\sqrt{n^{2}+1}}{2n+3}$ bằng
+	\choice
+	{0}
+	{\True $\dfrac{1}{2}$}
+	{$\dfrac{\sqrt{2}}{3}$}
+	{$\dfrac{\sqrt{2}}{5}$}
+	\loigiai{
+		Ta có $\lim\dfrac{\sqrt{n^{2}+1}}{2n+3}=\lim\dfrac{\sqrt{1+\dfrac{1}{n^{2}}}}{2+\dfrac{3}{n}}=\dfrac{\sqrt{1}}{2}=\dfrac{1}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D2-12-TN
+	% Mức: TH
+	Giới hạn $\lim\dfrac{n^{2}+\sqrt[3]{n^{3}+1}+n\sqrt{n}}{n\sqrt{n^{2}+1}+3}$ bằng
+	\choice
+	{$\dfrac{1}{2}$}
+	{$\dfrac{1}{3}$}
+	{$\dfrac{2}{3}$}
+	{\True 1}
+	\loigiai{
+		Ta có $\lim\dfrac{n^{2}+\sqrt[3]{n^{3}+1}+n\sqrt{n}}{n\sqrt{n^{2}+1}+3}=\lim\dfrac{1+\sqrt[3]{\dfrac{1}{n^{3}}+\dfrac{1}{n^{6}}}+\sqrt{\dfrac{1}{n}}}{\sqrt{1+\dfrac{1}{n^{2}}}+\dfrac{3}{n^{2}}}=\dfrac{1}{\sqrt{1}}=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D2-13-TN
+	% Mức: NB
+	Giới hạn $\left(\sqrt{9n^{2}+2n}-\sqrt[3]{8n^{3}+6n+1}-n\right)$ là
+	\choice
+	{$-\dfrac{1}{6}$}
+	{$\dfrac{1}{6}$}
+	{\True $\dfrac{1}{3}$}
+	{$-\dfrac{1}{3}$}
+	\loigiai{
+		Ta có $\lim\left(\sqrt{9n^{2}+2n}-\sqrt[3]{8n^{3}+6n+1}-n\right)=\lim\left(\sqrt{9n^{2}+2n}-3n\right)-\lim\left(\sqrt[3]{8n^{3}+6n+1}-2n\right)=\dfrac{1}{3}-0=\dfrac{1}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D2-14-TN
+	% Mức: NB
+	Giới hạn $\lim\dfrac{\left(n-\sqrt{n^{2}-1}\right)^{2}+\left(n+\sqrt{n^{2}-1}\right)^{5}}{n^{5}}$ bằng
+	\choice
+	{64}
+	{\True 32}
+	{16}
+	{128}
+	\loigiai{
+		Ta có $\lim\dfrac{\left(n-\sqrt{n^{2}-1}\right)^{5}+\left(n+\sqrt{n^{2}-1}\right)^{5}}{n^{5}}=\lim\dfrac{\left(1-\sqrt{1-\dfrac{1}{n^{2}}}\right)^{5}+\left(1+\sqrt{1-\dfrac{1}{n^{2}}}\right)^{5}}{1}=2^{5}=32$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D2-15-TN
+	% Mức: NB
+	Giới hạn $\lim\dfrac{1-4^{n}}{1+4^{n}}$ là
+	\choice
+	{1}
+	{\True $-1$}
+	{0}
+	{$-\dfrac{1}{3}$}
+	\loigiai{
+		Ta có $\lim\dfrac{1-4^{n}}{1+4^{n}}=\lim\dfrac{\left(\dfrac{1}{4}\right)^{n}-1}{\left(\dfrac{1}{4}\right)^{n}+1}=\dfrac{-1}{1}=-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D2-16-TN
+	% Mức: NB
+	Giới hạn $\lim\dfrac{4\cdot3^{n}+7^{n+1}}{2\cdot5^{n}+7^{n}}$ là
+	\choice
+	{4}
+	{2}
+	{\True 7}
+	{$-6$}
+	\loigiai{
+		Ta có $\lim\dfrac{4\cdot3^{n}+7^{n+1}}{2\cdot5^{n}+7^{n}}=\lim\dfrac{4\cdot\left(\dfrac{3}{7}\right)^{n}+7}{2\cdot\left(\dfrac{5}{7}\right)^{n}+1}=\dfrac{7}{1}=7$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D2-17-TN
+	% Mức: TH
+	Giới hạn $\lim\left(\dfrac{1}{2\cdot4}+\dfrac{1}{4\cdot6}+...+\dfrac{1}{2n(2n+2)}\right)$ bằng
+	\choice
+	{$\dfrac{1}{3}$}
+	{$-\dfrac{1}{2}$}
+	{2}
+	{\True $\dfrac{1}{4}$}
+	\loigiai{
+		Ta có
+
+		$\lim\left(\dfrac{1}{2\cdot4}+\dfrac{1}{4\cdot6}+...+\dfrac{1}{2n(2n+2)}\right)=\lim\dfrac{1}{2}\left(\dfrac{1}{2}-\dfrac{1}{4}+\dfrac{1}{4}-\dfrac{1}{6}+...+\dfrac{1}{2n}-\dfrac{1}{2n+3}\right)=\lim\dfrac{1}{2}\left(\dfrac{1}{2}-\dfrac{1}{2n+2}\right)=\dfrac{1}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D2-18-TN
+	% Mức: TH
+	Giới hạn $\lim\left[\dfrac{1}{1\sqrt{2}+2\sqrt{1}}+\dfrac{1}{2\sqrt{3}+3\sqrt{2}}+...+\dfrac{1}{n\sqrt{n+1}+(n+1)\sqrt{n}}\right]$ là
+	\choice
+	{$-2$}
+	{\True $1$}
+	{$\dfrac{3}{2}$}
+	{$-\dfrac{5}{2}$}
+	\loigiai{
+		Ta có $\dfrac{1}{k\sqrt{k+1}+(k+1)\sqrt{k}}=\dfrac{k\sqrt{k+1}-(k+1)\sqrt{k}}{-k(k+1)}=\dfrac{1}{\sqrt{k}}-\dfrac{1}{\sqrt{k+1}}$.
+
+		Suy ra $u_{n}=\dfrac{1}{\sqrt{1}}-\dfrac{1}{\sqrt{n+1}}\Rightarrow\lim u_{n}=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D2-19-TN
+	% Mức: TH
+	Tổng $S=8+88+888+...+\underbrace{888...8}_{n\ ch\text{ö}\text{õ}\ so\text{á}\ 8}$ bằng
+	\choice
+	{$10^{n+1}-10-36n$}
+	{$10^{n+1}+10+54n$}
+	{\True $\dfrac{8}{81}\left(10^{n+1}-10-9n\right)$}
+	{$\dfrac{1}{81}\left(10^{n+1}-10-72n\right)$}
+	\loigiai{
+		Ta viết lại $S=\dfrac{8}{9}\left(9+99+999+...+\underbrace{99...9}_{n\text{ số }9}\right)=\dfrac{8}{9}\left(10-1+100-1+...+\underbrace{100...0}_{n\text{ số }0}-1\right)$
+
+		$\Rightarrow S=\dfrac{8}{9}\left[\left(10+100+...+\underbrace{100...0}_{n\text{ số }0}\right)-n\right]\Leftrightarrow S=\dfrac{8}{9}\left[\dfrac{10\cdot\left(10^{n}-1\right)}{10-1}-n\right]=\dfrac{8}{9}\left(\dfrac{10^{n+1}-10}{9}-n\right)=\dfrac{8}{81}\left(10^{n+1}-10-9n\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D2-20-TN
+	% Mức: NB
+	Tổng $S=5-\sqrt{5}+1-\dfrac{1}{\sqrt{5}}+\dfrac{1}{5}-$... bằng
+	\choice
+	{\True $\dfrac{25-5\sqrt{5}}{4}$}
+	{$\dfrac{25-3\sqrt{5}}{4}$}
+	{$\dfrac{25+3\sqrt{5}}{4}$}
+	{$\dfrac{5+3\sqrt{5}}{4}$}
+	\loigiai{
+		Ta có $S=5-\sqrt{5}+1-\dfrac{1}{\sqrt{5}}+\dfrac{1}{5}-...=\dfrac{5}{1+\dfrac{1}{\sqrt{5}}}=\dfrac{5\sqrt{5}}{1+\sqrt{5}}=\dfrac{25-5\sqrt{5}}{4}$.
+	}
+\end{ex}

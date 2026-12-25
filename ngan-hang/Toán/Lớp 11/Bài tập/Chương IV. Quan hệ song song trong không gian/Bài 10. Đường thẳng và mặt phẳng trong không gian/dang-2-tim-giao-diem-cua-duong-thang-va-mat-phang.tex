@@ -1,0 +1,254 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IV. Quan hệ song song trong không gian
+% Bài: Bài 10. Đường thẳng và mặt phẳng trong không gian · Tìm giao điểm của đường thẳng và mặt phẳng
+% Số câu: 11
+
+\section{Tìm giao điểm của đường thẳng và mặt phẳng}
+
+\begin{bt}
+	% ID: T11C4B10-D2-01-TL
+	% Mức: TH
+	Cho tam giác $BCD$ và điểm $A$ không thuộc $(BCD)$. Gọi $K$ là trung điểm của $AD$ và $G$ là trọng tâm tam giác $ABC$. Tìm giao điểm của đường thẳng $GK$ và $(BCD)$
+	\loigiai{
+		\begin{center}\includegraphics[width=0.53\textwidth]{images/t11-q1-image13.png}\end{center}
+		Trong tam giác $\Delta AMD$ có $\heva{&\dfrac{AG}{AM}=\dfrac{2}{3}\\&\dfrac{AK}{AD}=\dfrac{1}{2}}\Rightarrow\dfrac{AG}{AM}\ne\dfrac{AK}{AD}$
+
+		Nên $GK$ và $MD$ không song song theo định lý Ta-lét.
+
+		Ta có: $GK\subset(AMD)$ và $(AMD)\cap(BCD)=MD$, suy ra trong $(AMD):\{H\}=MD\cap GK$
+
+		Vậy $GK\cap(BCD)=\{H\}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B10-D2-02-TL
+	% Mức: VD
+	Cho bốn điểm $A$, $B$, $C$, $D$ không đồng phẳng. Gọi $M$, $N$ lần lượt là trung điểm $AC$, $BC$. Trên đoạn $BD$ lấy điểm $P$ sao cho $BP=2PD$.
+
+	a) Tìm giao điểm của $CD$ và $(MNP)$
+
+	b) Tìm giao tuyến của hai mặt phẳng $(MNP)$ và $(ACD)$
+	\loigiai{
+		\begin{center}\includegraphics[width=0.47\textwidth]{images/t11-q1-image14.png}\end{center}
+		a) Trong $\Delta BCD$ có $\heva{&\dfrac{BN}{NC}=1\\&\dfrac{BP}{PD}=2}\Rightarrow\dfrac{BN}{NC}\ne\dfrac{BP}{PD}$
+
+		Do đó $NP$ và $CD$ không song song theo định lý Ta-lét.
+
+		Ta có $CD\subset(BCD)$ và $(BCD)\cap(MNP)=NP$
+
+		Trong $(BCD):CD\cap NP=\{H\}$
+
+		Vậy $CD\cap(MNP)=\{H\}$
+
+		b) Xét hai mặt phẳng $(MNP)$ và $(ACD)$ có $M\in(MNP)\cap(ACD) (1)$
+
+		Lại có $\heva{&H\in NP\subset(MNP)\Rightarrow H\in(MNP)\\&H\in CD\subset(ACD)\Rightarrow H\in(ACD)}\Rightarrow H\in(MNP)\cap(ACD) (2)$
+
+		Từ (1) và (2) suy ra $MH=(MNP)\cap(ACD)$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B10-D2-03-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Gọi $M$ là trung điểm của $SC$.
+
+	a) Tìm giao điểm I của $AM$ với $(SBD)$. Chứng minh $IA=2\cdot IM$
+
+	b) Tìm giao điểm $F$ của $SD$ với $(ABM)$. Chứng minh $F$ là trung điểm của $SD$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.56\textwidth]{images/t11-q1-image15.png}\end{center}
+		a) Trong mặt phẳng $(ABCD)$ gọi $AC\cap BD=\{O\}$
+
+		Ta có $AM\subset(SAC)$; $(SAC)$ và $(SBD)$ có $S$ chung
+
+		Lại có $\heva{&O\in AC\subset(SAC)\Rightarrow O\in(SAC)\\&O\in BD\subset(SBD)\Rightarrow O\in(SBD)}\Rightarrow O\in(SAC)\cap(SBD)$
+
+		Nên $SO=(SAC)\cap(SBD)$
+
+		Trong mặt phẳng $(SAC):\{I\}=AM\cap SO$
+
+		Vậy $AM\cap(SBD)=\{I\}$
+
+		Xét $\Delta SAC$ có $AM$, $SO$ là hai đường trung tuyến nên I là trọng tâm $\Delta SAC$, suy ra theo tính chất trọng tâm ta có $AI=2IM$
+
+		b) Ta có $(SBD)$ và $(ABM)$ có $B$ chung
+
+		Lại có $\heva{&I\in SO\subset(SBD)\Rightarrow I\in(SBD)\\&I\in AM\subset(ABM)\Rightarrow I\in(ABM)}\Rightarrow I\in(SBD)\cap(ABM)$
+
+		Nên $BI=(SBD)\cap(ABM)$
+
+		Trong mặt phẳng $(SBD):\{F\}=BI\cap SD$
+
+		Vậy $\{F\}\in(ABM)\cap(SBD)$
+
+		Xét $\Delta SBD$ có $SI=2\cdot OI$ và $O$ là trung điểm $BD$ nên I là trọng tâm $\Delta SBD$.
+
+		Suy ra $BF$ là trung tuyến $\Delta SBD$
+
+		Vậy $F$ là trung điểm $SD$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B10-D2-04-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$, $N$ lần lượt là trung điểm của $SA$, $SB$. Điểm $H$ thuộc đoạn $SD$ thỏa mãn $\dfrac{SH}{SD}=\dfrac{3}{4}$
+
+	a) Tìm giao điểm của $NH$ và $(ABCD)$
+
+	b) Tìm giao điểm của đường thẳng $SC$ và mặt phẳng $(HMN)$
+	\loigiai{
+		\begin{center}\includegraphics[width=0.86\textwidth]{images/t11-q1-image16.png}\end{center}
+		a) Trong $\Delta SBD$ có $\heva{&\dfrac{SH}{SD}=\dfrac{3}{4}\\&\dfrac{SN}{SB}=\dfrac{1}{2}}\Rightarrow\dfrac{SH}{SD}\ne\dfrac{SN}{SB}$
+
+		Do đó $NH$ và $BD$ không song song theo định lý Ta-lét
+
+		Ta có $NH\subset(SBD)$ và $(SBD)\cap(ABCD)=BD$
+
+		Trong mặt phẳng $(SBD):\{I\}=NH\cap BD$
+
+		Vậy $NH\cap(ABCD)=\{I\}$
+
+		b) Trong mặt phẳng $(ABCD)$ có $AC\cap BD=\{O\}$
+
+		Trong mặt phẳng $(SBD)$ có $SO\cap NH=\{P\}$
+
+		Ta có $SC\subset(SAC)$; $(SAC)$ và $(HMN)$ có $M$ chung
+
+		Lại có $\heva{&P\in NH\subset(HNM)\Rightarrow P\in(HNM)\\&P\in SO\subset(SAC)\Rightarrow P\in(SAC)}\Rightarrow P\in(HNM)\cap(SAC)$
+
+		Nên $MP=(SAC)\cap(HNM)$
+
+		Trong $(SAC)$ gọi $\{R\}=MP\cap SC$. Vậy $SC\cap(HNM)=\{R\}$
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C4B10-D2-05-TN
+	% Mức: NB
+	Cho tứ diện $ABCD$ có $M$, $N$ lần lượt là các điểm thuộc cạnh $BC$ và $BD$ sao cho $MN$ không song song $CD$. Gọi $K$ là giao điểm của $MN$ và $(ACD)$. Khẳng định nào sau đây đúng?
+	\choice
+	{$K$ là giao của $CM$ và $DN$}
+	{$K$ là giao $MN$ và $AC$}
+	{$K$ là giao của $MN$ và $AD$}
+	{\True $K$ là giao của $MN$ và $CD$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.63\textwidth]{images/t11-q1-image40.png}\end{center}
+		Trong $(BCD)$ có $MN\cap CD=\{K\}\Rightarrow$ $K$ là giao điểm của $MN$ và $(ACD)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D2-06-TN
+	% Mức: NB
+	Cho hình chóp $S.ABC$. Gọi $M$, $N$ lần lượt là hai điểm thuộc các cạnh $AC$, $BC$ sao cho $MN$ không song song với $AB$. Gọi $K$ là giao điểm của đường thẳng $MN$ và $(SAB)$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $K$ là giao điểm của hai đường thẳng $MN$ với $AB$}
+	{$K$ là giao điểm của hai đường thẳng $AM$ với $BN$}
+	{$K$ là giao điểm của hai đường thẳng $BN$ với $AM$}
+	{$K$ là giao điểm của hai đường thẳng $AN$ với $BM$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.64\textwidth]{images/t11-q1-image41.png}\end{center}
+		Ta có $MN$, $AB$ đồng phẳng nên gọi $\{K\}=MN\cap AB$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D2-07-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$. Gọi $M$ là điểm trên cạnh $AB$ ($M$ khác $A$, $B$), $N$ là điểm trên cạnh $SC$ ($N$ khác $S$, $C$). Giao điểm của $MN$ và $(SBD)$ là
+	\choice
+	{giao điểm của đường thẳng $MN$ với $SB$}
+	{giao điểm của đường thẳng $MN$ với $SD$}
+	{giao điểm của đường thẳng $MN$ với $BD$}
+	{\True giao điểm của đường thẳng $MN$ với đường thẳng $SI$ với I là giao điểm của $BD$ và $CM$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.55\textwidth]{images/t11-q1-image42.png}\end{center}
+		Gọi I là giao điểm của $BD$ và $CM$.
+
+		Ta có $MN$, $SI\subset(SMC)$, gọi $\{K\}=MN\cap SI$
+
+		Suy ra giao điểm của $MN$ và $(SBD)$ là giao điểm của đường thẳng $MN$ với đường thẳng $SI$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D2-08-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$, $N$, $K$ lần lượt là trung điểm của $CD$, $CB$, $SA$. Cặp đường thẳng nào sau đây cắt nhau?
+	\choice
+	{\True $SO$ và $KC$}
+	{$MN$ và $SB$}
+	{$KM$ và $SC$}
+	{$MN$ và $SA$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.56\textwidth]{images/t11-q1-image43.png}\end{center}
+		$SO$ và $KC$ cắt nhau vì cùng nằm trong mặt phẳng $(SAC)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D2-09-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$. Gọi $M$, $N$ lần lượt là hai điểm thuộc vào các cạnh $AC$, $BC$ sao cho $MN$ không song song $AB$. Gọi $Z$ là giao điểm đường $AN$ và $(SBM)$. Khẳng định nào sau đây đúng?
+	\choice
+	{$Z$ là giao điểm của hai đường thẳng $AM$ với $BN$}
+	{$Z$ là giao điểm của hai đường thẳng $SN$ với $AM$}
+	{$Z$ là giao điểm của hai đường thẳng $MN$ với $AB$}
+	{\True $Z$ là giao điểm của hai đường thẳng $AN$ với $BM$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.63\textwidth]{images/t11-q1-image44.png}\end{center}
+		Ta có $(ABC)\cap(SMB)=BM$
+
+		Do $Z$ là giao điểm đường $AN$ và $(SBM)$
+
+		$\Rightarrow\heva{&Z\in(SBM)\\&Z\in AN} (1)$
+
+		Mà $AN\subset(ABC)\Rightarrow Z\in(ABC)$
+
+		Suy ra $Z\in(ABC)\cap(SBM)=BM (2)$
+
+		Từ (1) và (2) suy ra $Z$ là giao điểm của hai đường thẳng $AN$ và $BM$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D2-10-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là một tứ giác ($AB$ không song song với $CD$). Gọi $M$ là trung điểm của $SD$, $N$ là điểm nằm trên cạnh $SB$ sao cho $SN=2NB$. Giao điểm của $MN$ với $(ABCD)$ là điểm $K$. Cách xác định điểm $K$ nào đúng nhất trong bốn phương án sau?
+	\choice
+	{$K$ là giao điểm của $MN$ với $SD$}
+	{$K$ là giao điểm của $MN$ với $BC$}
+	{$K$ là giao điểm của $MN$ với $AB$}
+	{\True $K$ là giao điểm của $MN$ với $BD$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.67\textwidth]{images/t11-q1-image45.png}\end{center}
+		Đường thẳng $MN$ và $BD$ cùng nằm trong mặt phẳng $(SBD)$
+
+		Theo giả thiết thì $MN$ và $BD$ không song song.
+
+		Gọi $\{K\}=MN\cap BD$ mà $BD\subset(ABCD)\Rightarrow\{K\}=MN\cap(ABCD)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D2-11-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$, đáy là hình thang có đáy lớn $AB$. Gọi $O$ là giao của $AC$ với $BD$, $M$ là trung điểm $SC$. Giao điểm của đường thẳng $AM$ và mp $(SBD)$ là
+	\choice
+	{I, với $\{I\}=AM\cap BC$}
+	{\True I, với $\{I\}=AM\cap SO$}
+	{I, với $\{I\}=AM\cap SB$}
+	{I, với $\{I\}=AM\cap SC$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.61\textwidth]{images/t11-q1-image46.png}\end{center}
+		Do Am, $SO$ cùng nằm trong mặt phẳng $(SAC)$
+
+		Gọi $\{I\}=AM\cap SO$
+
+		Mà $SO\subset(SBD)$ nên $\{I\}=AM\cap(SBD)$
+	}
+\end{ex}

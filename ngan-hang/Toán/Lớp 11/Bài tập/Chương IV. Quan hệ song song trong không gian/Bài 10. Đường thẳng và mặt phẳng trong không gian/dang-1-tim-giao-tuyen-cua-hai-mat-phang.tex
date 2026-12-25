@@ -1,0 +1,442 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IV. Quan hệ song song trong không gian
+% Bài: Bài 10. Đường thẳng và mặt phẳng trong không gian · Tìm giao tuyến của hai mặt phẳng
+% Số câu: 22
+
+\section{Tìm giao tuyến của hai mặt phẳng}
+
+\begin{bt}
+	% ID: T11C4B10-D1-01-TL
+	% Mức: VD
+	Trong mặt phẳng $(\alpha)$ cho tứ giác $ABCD$ có các cặp cạnh đối không song song và $S\notin(\alpha)$. Xác định giao tuyến của các cặp mặt phẳng sau đây:
+
+	a) $(SAC)$ và $(SBD)$
+
+	b) $(SAB)$ và $(SCD)$
+
+	c) $(SAD)$ và $(SBC)$
+	\loigiai{
+		\begin{center}\includegraphics[width=0.60\textwidth]{images/t11-q1-image7.png}\end{center}
+		a) Trong mặt phẳng $(ABCD)$ gọi $\{O\}=AC\cap DB$
+
+		Ta có $S\in(SAC)\cap(SBD) (1)$
+
+		Lại có $\heva{&O\in AC\subset(SAC)\Rightarrow O\in(SAC)\\&O\in BD\subset(SBD)\Rightarrow O\in(SBD)}\Rightarrow O\in(SAC)\cap(SBD) (2)$
+
+		Từ (1) và (2) suy ra $SO=(SAC)\cap(SBD)$
+
+		b) Trong mặt phẳng $(ABCD)$ gọi $\{H\}=AB\cap CD$
+
+		Ta có $S\in(SAB)\cap(SCD)$
+
+		Lại có $\heva{&H\in AB\subset(SAB)\Rightarrow H\in(SAB)\\&H\in CD\subset(SCD)\Rightarrow H\in(SCD)}\Rightarrow H\in(SAB)\cap(SCD) (4)$
+
+		Từ (3) và (4) suy ra $SH=(SAB)\cap(SCD)$
+
+		c) Trong mặt phẳng $(ABCD)$ gọi $\{F\}=AD\cap CB$
+
+		Ta có $S\in(SAD)\cap(SBC) (5)$
+
+		Lại có $\heva{&F\in AD\subset(SAD)\Rightarrow F\in(SAD)\\&F\in CB\subset(SBC)\Rightarrow F\in(SBC)}\Rightarrow F\in(SAD)\cap(SBC) (6)$
+
+		Từ (5) và (6) suy ra $SF=(SAD)\cap(SBC)$
+
+		Chú ý: Đối với dạng tứ giác (hình bình hành, vuông)… ta xác định giao của hai đường chéo sẽ là điểm thứ hai của giao tuyến.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B10-D1-02-TL
+	% Mức: VD
+	Cho bốn điểm $A$, $B$, $C$, $D$ không cùng thuộc một mặt phẳng. Trên các đoạn thẳng $AB$, $AC$, $BD$ lần lượt lấy các điểm $M$, $N$, $P$ sao cho $MN$ không song song với $BC$. Tìm giao tuyến của $(BCD)$ và $(MNP)$
+	\loigiai{
+		\begin{center}\includegraphics[width=0.48\textwidth]{images/t11-q1-image8.png}\end{center}
+		Trong mặt phẳng $(ABC)$ gọi $\{E\}=MN\cap BC$
+
+		Ta thấy $P\in(BCD)\cap(MNP) (1)$
+
+		Lại có $\heva{&E\in MN\subset(MNP)\Rightarrow E\in(MNP)\\&E\in BC\subset(BCD)\Rightarrow E\in(BCD)}\Rightarrow E\in(MNP)\cap(BCD) (2)$
+
+		Từ (1) và (2) suy ra $PE=(MNP)\cap(BCD)$
+
+		Chú ý: $A$, $B$, $C$, $D$ không cùng thuộc một mặt phẳng nghĩa là $A$, $B$, $C$, $D$ là bốn đỉnh của tứ diện. Vì giả thiết cho $MN$ không song song với $BC$, nên việc tìm điểm thứ hai của giao tuyến chỉ cần tìm giao điểm $MN$ và $BC$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B10-D1-03-TL
+	% Mức: VD
+	Cho bốn điểm $A$, $B$, $C$, $D$ không đồng phẳng. Trên hai đoạn thẳng $AB$, $AC$ lần lượt lấy các điểm $M$, $N$ sao cho $\dfrac{AM}{BM}=1$ và $\dfrac{AN}{NC}=2$. Tìm giao tuyến của $(DMN)$ và $(BCD)$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.43\textwidth]{images/t11-q1-image9.png}\end{center}
+		Trong tam giác $\Delta ABC$ có
+
+		$\heva{&\dfrac{AM}{BM}=1\\&\dfrac{AN}{NC}=2}\Rightarrow\dfrac{AM}{BM}\ne\dfrac{AN}{NC}$
+
+		Nên $MN$ và $BC$ không song song theo định lý Ta-lét.
+
+		Trong mặt phẳng $(ABC)$ gọi $\{H\}=MN\cap BC$
+
+		Ta thấy $D\in(BCD)\cap(DMN)$ (1)
+
+		Lại có $\heva{&H\in MN\subset(DMN)\Rightarrow H\in(DMN)\\&H\in BC\subset(BCD)\Rightarrow H\in(BCD)}$
+
+		$\Rightarrow H\in(DMN)\cap(BCD) (2)$
+
+		Từ (1) và (2) suy ra $DH=(DMN)\cap(BCD)$
+
+		Chú ý: Vì đề bài không đưa ra giả thiết là không song song mà lại cho tỉ lệ độ dài nên ta cần chứng minh $MN$ và $BC$ không song song theo định lý Ta-lét.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B10-D1-04-TL
+	% Mức: TH
+	Cho tứ diện $ABCD$. Gọi $G$ là trọng tâm của tam giác $BCD$. Tìm giao tuyến của mặt phẳng $(ACD)$ và $(GAB)$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.51\textwidth]{images/t11-q1-image10.png}\end{center}
+		Ta có $\{A\}\in(GAB)\cap(ACD)$
+
+		Xét trong mặt phẳng $(BCD)$ gọi $\{N\}=BG\cap CD$
+
+		$\Rightarrow\heva{&N\in BG\subset(ABG)\Rightarrow N\in(ABG)\\&N\in CD\subset(ACD)\Rightarrow N\in(ACD)}\Rightarrow N\in(ABG)\cap(ACD)$
+
+		Vậy $(ABG)\cap(ACD)=AN$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B10-D1-05-TL
+	% Mức: TH
+	Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của $AC$, $CD$. Tìm giao tuyến của hai mặt phẳng $(MBD)$ và $(ABN)$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.50\textwidth]{images/t11-q1-image11.png}\end{center}
+		Ta có $\{B\}\in(ABN)\cap(MBD)$
+
+		Vì $M$, $N$ lần lượt là trung điểm của $AC$, $CD$ nên $AN$, $DM$ là hai trung tuyến của tam giác $ACD$.
+
+		Gọi $\{G\}=AN\cap DM$
+
+		$\Rightarrow\heva{&G\in AN\subset(ABN)\Rightarrow G\in(ABN)\\&G\in DM\subset(MBD)\Rightarrow G\in(MBD)}\Rightarrow G\in(ABN)\cap(MBD)$. Vậy $(ABN)\cap(MBD)=BG$
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C4B10-D1-06-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$. Giao tuyến của hai mặt phẳng $(SAB)$ và $(SBC)$ là đường thẳng
+	\choice
+	{$SA$}
+	{$SD$}
+	{\True $SB$}
+	{$AC$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.59\textwidth]{images/t11-q1-image23.png}\end{center}
+		Ta có điểm $S$, $B$ là hai điểm chung của hai mặt phẳng $(SAB)$ và $(SBC)$ nên $SB=(SAB)\cap(SBC)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-07-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$, gọi $O$ là giao điểm của $AC$ và $BD$. Giao tuyến của hai mặt phẳng $(SAD)$ và $(SBC)$ là đường thẳng
+	\choice
+	{$SA$}
+	{$SB$}
+	{\True $SC$}
+	{$SO$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.51\textwidth]{images/t11-q1-image24.png}\end{center}
+		Ta có điểm $S$, $C$ là hai điểm chung của hai mặt phẳng $(SAO)$ và $(SBC)$ nên $SC=(SAO)\cap(SBC)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-08-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$, gọi $O$ là giao điểm của $AC$ và $BD$. Giao tuyến của hai mặt phẳng $(SAD)$ và $(SBD)$ là đường thẳng
+	\choice
+	{$SA$}
+	{$SB$}
+	{$BD$}
+	{\True $SO$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.51\textwidth]{images/t11-q1-image25.png}\end{center}
+		Ta có điểm $S$, $O$ là hai điểm chung của hai mặt phẳng $(SAO)$ và $(SBD)$ nên $SO=(SAO)\cap(SBD)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-09-TN
+	% Mức: NB
+	Cho hình chóp $S.ABC$, gọi $G$ là trọng tâm của tam giác $ABC$; $M$, $N$ lần lượt là trung điểm $BC$, $AC$. Giao tuyến của $(SAM)$ và $(SBN)$ là
+	\choice
+	{\True $SG$}
+	{$SN$}
+	{$SM$}
+	{$Sx\parallel AM\parallel BN$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.55\textwidth]{images/t11-q1-image26.png}\end{center}
+		Ta có điểm $S$, $G$ là hai điểm chung của hai mặt phẳng $(SAM)$ và $(SBN)$ nên $SG=(SAM)\cap(SBN)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-10-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ đáy $ABCD$ là hình bình hành tâm $O$, giao tuyến của mặt $(SAC)$ và $(SBD)$ là
+	\choice
+	{$SC$}
+	{$SA$}
+	{$SB$}
+	{\True $SO$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.64\textwidth]{images/t11-q1-image27.png}\end{center}
+		Ta có điểm $S$, $O$ là hai điểm chung của hai mặt phẳng $(SAC)$ và $(SBD)$ nên $SO=(SAC)\cap(SBD)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-11-TN
+	% Mức: NB
+	Cho tứ diện $ABCD$, gọi $M$, $N$ lần lượt là trung điểm của $CD$ và $AD$, $G$ là trọng tâm tam giác $ACD$. $BG$ là giao tuyến của hai mặt phẳng nào?
+	\choice
+	{\True $(ABM)$ và $(BCN)$}
+	{$(ABM)$ và $(BDM)$}
+	{$(BCN)$ và $(ABC)$}
+	{$(BMN)$ và $(ABD)$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.51\textwidth]{images/t11-q1-image28.png}\end{center}
+		Ta có điểm $B$, $G$ là hai điểm chung của hai mặt phẳng $(ABM)$ và $(BCN)$ nên $BG=(AMB)\cap BCN$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-12-TN
+	% Mức: NB
+	Cho tứ diện $ABCD$, gọi $N$ và $K$ lần lượt là trung điểm của $AD$ và $BC$. $NK$ là giao tuyến của mặt phẳng $(BCN)$ với mặt phẳng nào sau đây?
+	\choice
+	{$(ABC)$}
+	{$(ABD)$}
+	{\True $(AKD)$}
+	{$(AKB)$}
+	\loigiai{
+		$N\in AD\subset(AKD)$, $K$ thuộc $(AKD)$ nên $NK\subset(AKD)$.
+
+		$N$ và $K\in BC$ cùng thuộc $(BCN)$ nên $NK\subset(BCN)$.
+
+		Vậy $NK=(BCN)\cap(AKD)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-13-TN
+	% Mức: NB
+	Cho tứ diện $ABCD$, gọi $M$, $N$ lần lượt là trung điểm của $AD$ và $BC$. $MN$ là giao tuyến của hai mặt phẳng nào?
+	\choice
+	{\True $(BMC)$ và $(AND)$}
+	{$(ABD)$ và $(ADN)$}
+	{$(BMC)$ và $(ACD)$}
+	{$(BMN)$ và $(ACD)$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.51\textwidth]{images/t11-q1-image30.png}\end{center}
+		Ta có điểm $M$, $N$ là hai điểm chung của hai mặt phẳng $(BCM)$ và $(AND)$ nên $MN=(BCM)\cap(AND)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-14-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành. $M$, $N$ lần lượt là trung điểm của $BC$ và $SD$. Giao tuyến của hai mặt phẳng $(AMN)$ và $(SCD)$ là
+	\choice
+	{đường thẳng $NI$ với I là giao điểm giữa $SC$ và $MN$}
+	{đường thẳng $NI$ với I là giao điểm giữa $SC$ và $AM$}
+	{\True đường thẳng $NI$ với I là giao điểm giữa $CD$ và $AM$}
+	{đường thẳng $NI$ với I là giao điểm giữa $CD$ và $MN$}
+	\loigiai{
+		Trong $(ABCD)$ gọi $I=AM\cap CD$.
+
+		$I\in AM\subset(AMN)$ và $I\in CD\subset(SCD)$ nên $I$ là điểm chung thứ nhất.
+
+		$N\in(AMN)$ và $N\in SD\subset(SCD)$ nên $N$ là điểm chung thứ hai.
+
+		Vậy $(AMN)\cap(SCD)=NI$.
+		\begin{center}\includegraphics[width=0.61\textwidth]{images/t11-q1-image31.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-15-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ với $AC$ và $BD$ giao nhau tại $M$, $AB$ và $CD$ giao nhau tại $N$. Hai mặt phẳng $(SAB)$ và $(SCD)$ có giao tuyến là
+	\choice
+	{$SA$}
+	{$SM$}
+	{\True $SN$}
+	{$MN$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.58\textwidth]{images/t11-q1-image32.png}\end{center}
+		Ta có điểm $S$, $N$ là hai điểm chung của hai mặt phẳng $(SAB)$ và $(SCO)$ nên $SN=(SAB)\cap(SCD)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-16-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$ có I, $J$ lần lượt là trung điểm $AC$, $BC$. Gọi $K$ thuộc $BD$ sao cho $KD<KB$. Gọi $E$ là giao điểm của $JK$ và $CD$, $F$ là giao điểm của $AD$ và $IE$. Giao tuyến của $(IJK)$ và $(ACD)$ là
+	\choice
+	{đường thẳng $AI$}
+	{đường thẳng $IF$}
+	{đường thẳng $JE$}
+	{\True đường thẳng $IE$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.51\textwidth]{images/t11-q1-image33.png}\end{center}
+		Gọi $E$ là giao điểm của $JK$ và $CD$
+
+		$\Rightarrow\heva{&E\in JK\subset(IJK)\\&E\in CD\subset(ACD)}\Rightarrow$ $E$ là điểm chung thứ nhất
+
+		Lại có $\heva{&I\in IE\subset(IJK)\\&I\in AC\subset(ACD)}\Rightarrow$ I là điểm chung thứ hai
+
+		Vậy $(ACD)\cap(IJK)=IE$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-17-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$. $M$, $N$ là hai điểm lần lượt thuộc hai cạnh $AB$, $AC$ sao cho $MN$ cắt $BC$ tại I. Khẳng định nào sau đây là đúng
+	\choice
+	{Đường thẳng $MN$ cắt đường thẳng $CD$}
+	{Đường thẳng $DN$ cắt đường thẳng $AB$}
+	{$(AMN)$ không có điểm chung với $(DBC)$}
+	{\True $(DMN)\cap(DBC)=DI$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.50\textwidth]{images/t11-q1-image34.png}\end{center}
+		Ta có:
+
+		$\left.\begin{array}{l}D\in(DMN)\\D\in(BCD)\end{array}\right\}\Rightarrow$ $D$ là điểm chung của $(DMN)$, $(DBC)$
+
+		$BC\cap MN=\{I\}\Rightarrow\left.\begin{array}{l}I\in MN\subset(DMN)\\I\in BC\subset(BCD)\end{array}\right\}\Rightarrow$ I là điểm chung của $(DMN)$, $(DBC)$
+
+		Vậy $(DMN)\cap(DBC)=DI$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-18-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có $ABCD$ là tứ giác lồi với $AB$ và $CD$ không song song. Gọi I là giao điểm của hai đường thẳng $AB$ và $CD$. Gọi $d$ là giao tuyến của các mặt phẳng $(SAB)$ và $(SCD)$. Tìm $d$?
+	\choice
+	{\True $d\equiv SI$}
+	{$d\equiv AC$}
+	{$d\equiv BD$}
+	{$d\equiv SO$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.54\textwidth]{images/t11-q1-image35.png}\end{center}
+		Vì $AB$, $CD$ đồng phẳng nên gọi $\{I\}=AB\cap CD$
+
+		Ta có $I\in AB;AB\subset(SAB)\Rightarrow I\in(SAB) (1)$
+
+		Lại có $I\in CD;CD\subset(SCD)\Rightarrow I\in(SCD) (2)$
+
+		Từ (1) và (2) suy ra $I\in(SAB)\cap(SCD)$
+
+		(3)
+
+		Mặt khác $S\in(SAB)\cap(SCD)$
+
+		(4)
+
+		Từ (3) và (4) suy ra $SI=(SAB)\cap(SCD)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-19-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang ($AD$ là đáy lớn). Gọi $O$ là giao điểm của $AC$ và $BD$, I là giao điểm của $AB$ và $CD$. Giao tuyến của $(SAB)$ và $(SCO)$ là
+	\choice
+	{\True $SI$}
+	{$SO$}
+	{Sx $\parallel$ $AB$}
+	{Sy $\parallel$ $AD$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.64\textwidth]{images/t11-q1-image36.png}\end{center}
+		Ta có $AB$, $CD$ đồng phẳng nên gọi $\{I\}=AB\cap CD$
+
+		Ta có $I\in AB;AB\subset(SAB)\Rightarrow I\in(SAB) (1)$
+
+		Lại có $I\in CD;CD\subset(SCD)\Rightarrow I\in(SCD) (2)$
+
+		Từ (1) và (2) suy ra $I\in(SAB)\cap(SCD)$
+
+		(3)
+
+		Mặt khác $S\in(SAB)\cap(SCD)$
+
+		(4)
+
+		Từ (3) và (4) suy ra $SI=(SAB)\cap(SCD)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-20-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$. Gọi I, $J$ và $K$ lần lượt là trung điểm của $AC$, $BC$ và $BD$. Giao tuyến của hai mặt phẳng $(ABD)$ và $(IJK)$ là
+	\choice
+	{không có}
+	{$KI$}
+	{\True đường thẳng qua $K$ và song song với $AB$}
+	{$KD$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.58\textwidth]{images/t11-q1-image37.png}\end{center}
+		Ta có $K$ là điểm chung của hai mặt phẳng $(ABD)$ và $(JJK)$
+
+		Mặt phẳng $(ABD)$ chứa $AB$, mặt phẳng $(JJK)$ chứa $IJ$ mà $AB \parallel IJ$
+
+		Từ đó suy ra giao tuyến của hai mặt phẳng $(ABD)$ và $(IJK)$ là đường thẳng qua $K$ và song song với $AB$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-21-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có $ABCD$ là tứ giác lồi. Gọi $O$ là giao điểm của $AC$ và $BD$. Gọi $c$ là giao tuyến của các mặt phẳng $(SAC)$ và $(SBD)$. Tìm $c$?
+	\choice
+	{$c\equiv BD$}
+	{\True $c\equiv SO$}
+	{$c\equiv AC$}
+	{$c\equiv SA$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.50\textwidth]{images/t11-q1-image38.png}\end{center}
+		Ta có $\heva{&S\in(SAC)\\&S\in(SBD)}\Rightarrow S\in c$
+
+		Gọi $O$ là giao điểm của $AC$ và $BD$
+
+		Suy ra $\heva{&O\in AC\subset(SAC)\\&O\in BD\subset(SBD)}\Rightarrow O\in c$
+
+		Vậy $(SAC)\cap(SBD)=SO\equiv c$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B10-D1-22-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$. Gọi $M$, $N$ lần lượt là hai điểm thuộc vào các cạnh $AC$ và $BC$, sao cho $MN$ không song song $AB$. Gọi đường thẳng $a$ là giao tuyến của các mặt phẳng $(SMN)$ và $(SAB)$. Tìm $a$?
+	\choice
+	{$a\equiv SO$, với $O$ là giao điểm của hai đường thẳng $AM$ với $BN$}
+	{$a\equiv MI$, với I là giao điểm của hai đường thẳng $MN$ với $AB$}
+	{$a\equiv SQ$, với $Q$ là giao điểm của hai đường thẳng $BM$ với $AN$}
+	{\True $a\equiv SI$, với I là giao điểm của hai đường thẳng $MN$ với $AB$}
+	\loigiai{
+		$S$ là điểm chung thứ nhất của $(SMN)$ và $(SAB)$.
+
+		Trong $(ABC)$, $MN$ không song song với $AB$ nên gọi $I=MN\cap AB$.
+
+		$I\in MN\subset(SMN)$, $I\in AB\subset(SAB)$ nên $I$ là điểm chung thứ hai.
+
+		Vậy $a\equiv SI$.
+	}
+\end{ex}

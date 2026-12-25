@@ -1,0 +1,95 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VII. Quan hệ vuông góc trong không gian
+% Bài: Bài 25. Hai mặt phẳng vuông góc · Câu hỏi từ đề kiểm tra
+% Số câu: 4
+
+\section{Câu hỏi từ đề kiểm tra}
+
+\begin{ex}
+	% ID: T11C7B25-D4-01-TN
+	% Mức: NB
+	Cho $a$, $b$, $c$ là các đường thẳng. Mệnh đề nào sau đây đúng?
+	\choice
+	{Cho $a \parallel b$. Mọi mặt phẳng $(\alpha)$ chứa $c$ trong đó $c\perp a$ và $c\perp b$ thì đều vuông góc với mặt phẳng $(a, b)$}
+	{Cho $a\perp b$. Mọi mặt phẳng chứa $b$ đều vuông góc với $a$}
+	{Cho $a\perp b$ và mặt phẳng $(\alpha)$ chứa $a$; mặt phẳng $(\beta)$ chứa $b$ thì $(\alpha)\perp(\beta)$}
+	{\True Cho $a\perp b$ nằm trong mặt phẳng $(\alpha)$. Mọi mặt phẳng $(\beta)$ chứa $a$ và vuông góc với $b$ thì $(\beta)\perp(\alpha)$}
+	\loigiai{
+		Đường thẳng $b\subset(\alpha)$ và $b\perp(\beta)$ nên $(\alpha)\perp(\beta)$. Vậy mệnh đề cuối đúng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D4-02-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA\perp(ABC)$ và đáy $ABC$ vuông ở $A$. Mệnh đề nào sau đây \textbf{sai}?
+	\choice
+	{$(SAB)\perp(ABC)$}
+	{$(SAB)\perp(SAC)$}
+	{Vẽ $AH\perp BC$, $H\in BC\Rightarrow$ góc $\widehat{AHS}$ là góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$}
+	{\True Góc giữa hai mặt phẳng $(SBC)$ và $(SAC)$ là góc $\widehat{SCB}$}
+	\loigiai{
+		$SA\perp(ABC)$ nên $(SAB)\perp(ABC)$; $\widehat{BAC}=90^\circ$ là góc giữa $(SAB)$ và $(SAC)$ nên $(SAB)\perp(SAC)$.
+
+		$BC\perp AH$, $BC\perp SA$ nên $BC\perp SH$, góc giữa $(SBC)$ và $(ABC)$ là $\widehat{AHS}$.
+
+		$CB$ không vuông góc với giao tuyến $SC$ nên $\widehat{SCB}$ không phải là góc giữa $(SBC)$ và $(SAC)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D4-03-TN
+	% Mức: TH
+	Giá trị cosin của góc giữa hai mặt của một tứ diện đều bằng
+	\choice
+	{$\dfrac{\sqrt{3}}{2}$}
+	{$\dfrac{\sqrt{2}}{3}$}
+	{$\dfrac{1}{2}$}
+	{\True $\dfrac{1}{3}$}
+	\loigiai{
+		Xét tứ diện đều $ABCD$ cạnh $a$, $M$ là trung điểm $CD$. Góc giữa $(ACD)$ và $(BCD)$ là $\widehat{AMB}$ với $AM=BM=\dfrac{a\sqrt3}{2}$.
+
+		$\cos\widehat{AMB}=\dfrac{AM^2+BM^2-AB^2}{2AM.BM}=\dfrac{\dfrac{3a^2}{4}+\dfrac{3a^2}{4}-a^2}{2\cdot\dfrac{3a^2}{4}}=\dfrac13$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T11C7B25-D4-04-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ đáy là hình vuông cạnh $a$, mặt bên $(SAB)$, $(SAD)$ vuông góc với đáy, các mặt bên $(SBC)$, $(SCD)$ cùng tạo với đáy góc $60^\circ$
+
+	a) Chứng minh rằng $\widehat{SBA}=\widehat{SDA}=60^\circ$
+
+	b) Chứng minh rằng $(SAC)\perp(SBD)$
+
+	c) Gọi $M$, $N$ là trung điểm $BC$, $CD$. Xác định thiết diện của hình chóp đi qua $M$, $N$ và song song với $SC$. Tính diện tích thiết diện.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.45\textwidth]{images/t11-uo3-image1.png}\end{center}
+		Hai mặt phẳng $(SAB)$, $(SAD)$ cùng vuông góc với đáy nên giao tuyến $SA\perp(ABCD)$.
+
+		$BC\perp SA$, $BC\perp AB$ nên $BC\perp(SAB)\Rightarrow BC\perp SB$. Tương tự $CD\perp(SAD)\Rightarrow CD\perp SD$.
+
+		a) $(SBC)\cap(ABCD)=BC$, $SB\perp BC$, $AB\perp BC$ nên góc giữa $(SBC)$ và đáy là $\widehat{SBA}=60^\circ$.
+
+		Tương tự góc giữa $(SCD)$ và đáy là $\widehat{SDA}=60^\circ$.
+
+		b) $BD\perp SA$ và $BD\perp AC$ nên $BD\perp(SAC)$. Mà $BD\subset(SBD)$ nên $(SAC)\perp(SBD)$.
+
+		c) Gọi $(P)$ là mặt phẳng cần dựng, $I=MN\cap AC$. Qua $I$ kẻ đường thẳng song song với $SC$, cắt $SA$ tại $Q$. Gọi $O$ là tâm đáy, $K=SO\cap QI$.
+
+		Qua $K$ kẻ đường thẳng song song với $BD$, cắt $SB$, $SD$ tại $R$, $P$. Thiết diện là ngũ giác $MNPQR$.
+
+		$RM\parallel SC$, $NP\parallel SC$ và $MN\parallel BD$, $BD\perp SC$ nên $MNPR$ là hình chữ nhật.
+
+		$SA=AB\tan60^\circ=a\sqrt3$, $AC=a\sqrt2$, $SC=a\sqrt5$.
+
+		$S_{MNPR}=MN\cdot NP=\dfrac{BD}{2}\cdot\dfrac{SC}{2}=\dfrac{a\sqrt2}{2}\cdot\dfrac{a\sqrt5}{2}=\dfrac{a^2\sqrt{10}}{4}$.
+
+		$\dfrac{AI}{AC}=\dfrac34$ nên $QI=\dfrac34SC=\dfrac{3a\sqrt5}{4}$; $KI=\dfrac{SC}{2}=\dfrac{a\sqrt5}{2}$; $QK=QI-KI=\dfrac{a\sqrt5}{4}$.
+
+		$QK\perp PR$ nên $S_{PQR}=\dfrac12PR\cdot QK=\dfrac12\cdot\dfrac{a\sqrt2}{2}\cdot\dfrac{a\sqrt5}{4}=\dfrac{a^2\sqrt{10}}{16}$.
+
+		Vậy $S_{MNPQR}=\dfrac{a^2\sqrt{10}}{4}+\dfrac{a^2\sqrt{10}}{16}=\dfrac{5a^2\sqrt{10}}{16}$.
+	}
+\end{bt}

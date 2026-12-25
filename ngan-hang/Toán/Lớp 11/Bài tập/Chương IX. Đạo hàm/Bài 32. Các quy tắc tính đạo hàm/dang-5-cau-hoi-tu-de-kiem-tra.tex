@@ -1,0 +1,317 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 32. Các quy tắc tính đạo hàm · Câu hỏi từ đề kiểm tra
+% Số câu: 18
+
+\section{Câu hỏi từ đề kiểm tra}
+
+\begin{ex}
+	% ID: T11C9B32-D5-01-TN
+	% Mức: NB
+	Hàm số $y=\dfrac{\sin x}{x}$ có đạo hàm là
+	\choice
+	{$y'=\dfrac{x\cos x+\sin x}{x^{2}}$}
+	{\True $y'=\dfrac{x\cos x-\sin x}{x^{2}}$}
+	{$y'=\dfrac{x\sin x+\cos x}{x^{2}}$}
+	{$y'=\dfrac{x\sin x-\cos x}{x^{2}}$}
+	\loigiai{
+		Áp dụng quy tắc đạo hàm của thương: $y'=\dfrac{(\sin x)'\cdot x-\sin x\cdot(x)'}{x^2}=\dfrac{x\cos x-\sin x}{x^2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-02-TN
+	% Mức: NB
+	Hệ số góc của tiếp tuyến đồ thị hàm số $y=\tan x$ tại điểm có hoành độ $x=\dfrac{\pi}{4}$ là
+	\choice
+	{$k=1$}
+	{$k=\dfrac{1}{2}$}
+	{$k=\dfrac{\sqrt{2}}{2}$}
+	{\True $k=2$}
+	\loigiai{
+		$y'=\dfrac{1}{\cos^2x}$ nên hệ số góc $k=y'\left(\dfrac{\pi}{4}\right)=\dfrac{1}{\cos^2\dfrac{\pi}{4}}=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-03-TN
+	% Mức: TH
+	Cho hàm số $y=\dfrac{x+2}{x-2}$, tiếp tuyến của đồ thị hàm số đi qua điểm $(-6;5)$ có phương trình là
+	\choice
+	{$y=-x-1;y=\dfrac{1}{4}x+\dfrac{7}{2}$}
+	{\True $y=-x-1;y=-\dfrac{1}{4}x+\dfrac{7}{2}$}
+	{$y=-x+1;y=-\dfrac{1}{4}x+\dfrac{7}{2}$}
+	{$y=-x+1;y=-\dfrac{1}{4}x-\dfrac{7}{2}$}
+	\loigiai{
+		$y'=\dfrac{-4}{(x-2)^2}$. Tiếp tuyến tại điểm có hoành độ $x_0\ne2$: $y=\dfrac{-4}{(x_0-2)^2}(x-x_0)+\dfrac{x_0+2}{x_0-2}$.
+
+		Tiếp tuyến đi qua $(-6;5)$ nên $5=\dfrac{4(6+x_0)}{(x_0-2)^2}+\dfrac{x_0+2}{x_0-2}\Leftrightarrow4x_0^2-24x_0=0\Leftrightarrow\hoac{&x_0=0\\&x_0=6}$.
+
+		Với $x_0=0$: $y=-x-1$. Với $x_0=6$: $y=-\dfrac14(x-6)+2=-\dfrac14x+\dfrac72$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-04-TN
+	% Mức: NB
+	Hàm số $f(x)=-2x^{2}+3x$ có đạo hàm $f'(x)$ bằng
+	\choice
+	{$-4x-3$}
+	{\True $-4x+3$}
+	{$4x+3$}
+	{$4x-3$}
+	\loigiai{
+		$f'(x)=(-2x^2)'+(3x)'=-4x+3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-05-TN
+	% Mức: NB
+	Hàm số $y=\left(1-x^{3}\right)^{5}$ có đạo hàm là
+	\choice
+	{$y'=5\left(1-x^{3}\right)^{4}$}
+	{\True $y'=-15x^{2}\left(1-x^{3}\right)^{4}$}
+	{$y'=-3\left(1-x^{3}\right)^{4}$}
+	{$y'=-5x^{2}\left(1-x^{3}\right)^{4}$}
+	\loigiai{
+		$y'=5(1-x^3)^4\cdot(1-x^3)'=-15x^2(1-x^3)^4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-06-TN
+	% Mức: NB
+	Hàm số $y=\sin x$ có đạo hàm là
+	\choice
+	{\True $y'=\cos x$}
+	{$y'=-\cos x$}
+	{$y'=-\sin x$}
+	{$y'=\dfrac{1}{\cos x}$}
+	\loigiai{
+		Theo công thức đạo hàm của hàm số lượng giác: $(\sin x)'=\cos x$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-07-TN
+	% Mức: NB
+	Hàm số $y=\sin^{2}x\cdot\cos x$ có đạo hàm là
+	\choice
+	{\True $y'=\sin x\left(3\cos^{2}x-1\right)$}
+	{$y'=\sin x\left(3\cos^{2}x+1\right)$}
+	{$y'=\sin x\left(\cos^{2}x+1\right)$}
+	{$y'=\sin x\left(\cos^{2}x-1\right)$}
+	\loigiai{
+		$y'=2\sin x\cos x\cdot\cos x+\sin^2x\cdot(-\sin x)=\sin x(2\cos^2x-\sin^2x)=\sin x(3\cos^2x-1)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-08-TN
+	% Mức: NB
+	Phương trình tiếp tuyến của đồ thị của hàm số $y=x(3-x)^{2}$ tại điểm có hoành độ $x=2$ là
+	\choice
+	{\True $y=-3x+8$}
+	{$y=-3x+6$}
+	{$y=3x-8$}
+	{$y=3x-6$}
+	\loigiai{
+		$y=x^3-6x^2+9x$, $y'=3x^2-12x+9$.
+
+		Với $x=2$: $y(2)=2$, $y'(2)=-3$.
+
+		Tiếp tuyến: $y=-3(x-2)+2=-3x+8$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-09-TN
+	% Mức: NB
+	Đạo hàm của hàm số $f(x)=\dfrac{-3x+4}{2x+1}$ tại $x=-1$ bằng
+	\choice
+	{$\dfrac{1}{5}$}
+	{\True $-11$}
+	{$-\dfrac{11}{9}$}
+	{$-\dfrac{11}{3}$}
+	\loigiai{
+		$f'(x)=\dfrac{-3\cdot1-2\cdot4}{(2x+1)^2}=\dfrac{-11}{(2x+1)^2}$. Vậy $f'(-1)=-11$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-10-TN
+	% Mức: NB
+	Phương trình tiếp tuyến của đồ thị $(C):y=3x-4x^{3}$ tại điểm có hoành độ $x_{0}=0$ là
+	\choice
+	{$y=-12x$}
+	{\True $y=3x$}
+	{$y=0$}
+	{$y=3x-2$}
+	\loigiai{
+		$y'=3-12x^2$; $y(0)=0$, $y'(0)=3$.
+
+		Tiếp tuyến: $y=3x$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-11-TN
+	% Mức: NB
+	Hệ số góc của tiếp tuyến với đồ thị hàm số $y=2x^{3}-3x^{2}+5$ tại điểm có hoành độ $-2$ là
+	\choice
+	{\True 36}
+	{12}
+	{$-12$}
+	{38}
+	\loigiai{
+		$y'=6x^2-6x$. Hệ số góc $k=y'(-2)=24+12=36$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-12-TN
+	% Mức: NB
+	Cho hàm số $f(x)=\sqrt{1-x^{2}}$. Khi đó $f'\left(\dfrac{1}{2}\right)$ bằng
+	\choice
+	{\True $-\dfrac{\sqrt{3}}{3}$}
+	{$\dfrac{\sqrt{3}}{3}$}
+	{$-\dfrac{\sqrt{3}}{2}$}
+	{$\dfrac{\sqrt{3}}{2}$}
+	\loigiai{
+		$f'(x)=\dfrac{-x}{\sqrt{1-x^2}}$.
+
+		$f'\left(\dfrac12\right)=\dfrac{-\dfrac12}{\dfrac{\sqrt3}{2}}=-\dfrac{\sqrt3}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-13-TN
+	% Mức: NB
+	Cho hàm số $y=\dfrac{2x+1}{2x-1}$ có đồ thị $(C)$. Hệ số góc của tiếp tuyến với $(C)$ tại điểm có hoành độ bằng 0 là
+	\choice
+	{0}
+	{4}
+	{\True $-4$}
+	{1}
+	\loigiai{
+		$y'=\dfrac{-4}{(2x-1)^2}$. Hệ số góc $k=y'(0)=-4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-14-TN
+	% Mức: NB
+	Phương trình tiếp tuyến của đồ thị hàm số $y=x^{4}+2x^{2}-1$ tại tiếp điểm có hoành độ bằng $-1$ là
+	\choice
+	{$y=8x+10$}
+	{$y=8x-6$}
+	{$y=-8x+10$}
+	{\True $y=-8x-6$}
+	\loigiai{
+		$y'=4x^3+4x$; $y(-1)=2$, $y'(-1)=-8$.
+
+		Tiếp tuyến: $y=-8(x+1)+2=-8x-6$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-15-TN
+	% Mức: NB
+	Cho hàm số $f(x)=\dfrac{4}{5}x^{5}-6$. Số nghiệm của phương trình $f'(x)=4$ là
+	\choice
+	{0}
+	{1}
+	{\True 2}
+	{3}
+	\loigiai{
+		$f'(x)=4x^4$.
+
+		$4x^4=4\Leftrightarrow x=\pm1$. Vậy có 2 nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D5-16-TN
+	% Mức: NB
+	Cho $f(x)=\sqrt{1+3x}-\sqrt[3]{1+2x},g(x)=\sin x$. Giá trị $\dfrac{f'(0)}{g'(0)}$ bằng
+	\choice
+	{\True $\dfrac{5}{6}$}
+	{$-\dfrac{5}{6}$}
+	{0}
+	{1}
+	\loigiai{
+		$f'(x)=\dfrac{3}{2\sqrt{1+3x}}-\dfrac{2}{3\sqrt[3]{(1+2x)^2}}$ nên $f'(0)=\dfrac32-\dfrac23=\dfrac56$.
+
+		$g'(x)=\cos x$ nên $g'(0)=1$.
+
+		Vậy $\dfrac{f'(0)}{g'(0)}=\dfrac56$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T11C9B32-D5-17-TL
+	% Mức: VD
+	a) Tìm giá trị thực của tham số $m$ để hàm số $f(x)=\heva{&m^{2}x^{2} \text{ khi }x\le2\\&(1-m)x \text{ khi }x>2}$ liên tục trên $\mathbb{R}$.
+
+	b) Viết phương trình tiếp tuyến của đồ thị hàm số $y=x^{3}-2x+3$ tại điểm $M(1;2)$
+
+	c) Viết phương trình tiếp tuyến song song với trục hoành của đồ thị hàm số $y=x^{4}-2x^{2}+10$
+	\loigiai{
+		a) Tập xác định $D=\mathbb{R}$. Hàm số liên tục trên mỗi khoảng $(-\infty;2);(2;+\infty)$.
+
+		Khi đó $f(x)$ liên tục trên $\mathbb{R}\Leftrightarrow f(x)$ liên tục tại $x=2$.
+
+		$\Leftrightarrow\lim\limits_{x\to2} f(x)=f(2)\Leftrightarrow\lim\limits_{x\to2^{+}} f(x)=\lim\limits_{x\to2^{-}} f(x)=f(2)$ (*)
+
+		Ta có
+
+		$\heva{&f(2)=4m^{2}\\&\lim\limits_{x\to2^{+}} f(x)=\lim\limits_{x\to2^{+}} [(1-m)x]=2(1-m)\\&\lim\limits_{x\to2^{-}} f(x)=\lim\limits_{x\to2^{-}} m^{2}x^{2}=4m^{2}}\Rightarrow(*)\Leftrightarrow4m^{2}=2(1-m)\Leftrightarrow\hoac{&m=-1\\&m=\dfrac{1}{2}}$
+
+		b) Đạo hàm $y'=3x^{2}-2\Rightarrow$ hệ số góc $k=y'(1)=1$.
+
+		Ta có $\heva{&x_{0}=1\\&y_{0}=2\\&k=1}\Rightarrow$ phương trình tiếp tuyến $y=(x-1)+2\Leftrightarrow y=x+1$.
+
+		c) Xét $y'=4x^{3}-4x$. Vì tiếp tuyến song song với trục hoành nên
+
+		$k=y'\left(x_{0}\right)=0\Leftrightarrow4x_{0}^{3}-4x_{0}=0\Leftrightarrow\hoac{&x_{0}=0\\&x_{0}=1\\&x_{0}=-1}$
+
+		Với $x_{0}=0\Rightarrow y_{0}=10$. Phương trình tiếp tuyến $y=0(x-0)+10\Leftrightarrow y=10$.
+
+		Với $x_{0}=1\Rightarrow y_{0}=9$. Phương trình tiếp tuyến $y=0(x-1)+9\Leftrightarrow y=9$.
+
+		Với $x_{0}=-1\Rightarrow y_{0}=9$. Phương trình tiếp tuyến $y=0(x+1)+9\Leftrightarrow y=9$.
+
+		Vậy có hai tiếp tuyến cần tìm là $y=9,y=10$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D5-18-TL
+	% Mức: VD
+	a) Cho hàm số $f(x)=\heva{&\dfrac{x^{2}+3x-4}{x-1} \text{ khi }x>1\\&-2ax+1 \text{ khi }x\le1}$. Xác định $a$ để hàm số liên tục tại điểm $x=1$.
+
+	b) Viết phương trình tiếp tuyến của đường cong $y=x^{3}$ tại điểm có tung độ bằng 8.
+
+	c) Cho hàm số $y=-x^{3}+3x^{2}-3$ có đồ thị $(C)$. Viết phương trình tiếp tuyến của $(C)$ vuông góc với đường thẳng $y=\dfrac{1}{9}x+2019$.
+	\loigiai{
+		a) Hàm số liên tục tại điểm $x=1$ khi $-2a\cdot1+1=\lim\limits_{x\to1^{+}} \dfrac{(x-1)(x+4)}{(x-1)}$
+
+		$\Leftrightarrow-2a+1=\lim\limits_{x\to1^{+}} (x+4)\Leftrightarrow-2a+1=5\Leftrightarrow a=-2$.
+
+		b) Với $y_{0}=8\Rightarrow x_{0}=2$. Ta tính được $k=y'(2)=12$.
+
+		Ta có $\heva{&x_{0}=2\\&y_{0}=8\\&k=12}\Rightarrow$ Phương trình tiếp tuyến $y-8=12(x-2)\Leftrightarrow y=12x-16$.
+
+		c) Phương trình tiếp tuyến có dạng $y=y'\left(x_{0}\right)\left(x-x_{0}\right)+y_{0}$.
+
+		Trong đó $y'=-3x^{2}+6x$.
+
+		Theo đề ta có $y'\left(x_{0}\right)=-9\Leftrightarrow-3x_{0}^{2}+6x_{0}=-9\Leftrightarrow-3x_{0}^{2}+6x_{0}+9=0$
+
+		$\Leftrightarrow\hoac{&x_{0}=-1\Rightarrow y_{0}=1\\&x_{0}=3\Rightarrow y_{0}=-3}$
+
+		Vậy có 2 phương trình tiếp tuyến cần tìm là $y=-9x-8;y=-9x+24$.
+	}
+\end{bt}

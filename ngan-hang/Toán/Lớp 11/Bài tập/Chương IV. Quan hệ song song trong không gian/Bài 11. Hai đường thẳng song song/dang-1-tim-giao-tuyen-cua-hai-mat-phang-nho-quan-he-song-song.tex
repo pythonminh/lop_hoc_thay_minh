@@ -1,0 +1,199 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IV. Quan hệ song song trong không gian
+% Bài: Bài 11. Hai đường thẳng song song · Tìm giao tuyến của hai mặt phẳng nhờ quan hệ song song
+% Số câu: 10
+
+\section{Tìm giao tuyến của hai mặt phẳng nhờ quan hệ song song}
+
+\begin{bt}
+	% ID: T11C4B11-D1-01-TL
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang ($AB \parallel CD$), đáy lớn $AB$. Cho $M$ là điểm bất kì thuộc cạnh $SC$. Tìm giao tuyến của các mặt phẳng:
+
+	a) $(SAB)\cap(SCD)$
+
+	b) $(SCD)\cap(MAB)$
+	\loigiai{
+		\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-q2-image10.png}\end{center}
+		a) Ta có $(SAB)\cap(SCD)=S$, mà $AB \parallel CD$
+
+		Suy ra $(SAB)\cap(SCD)=Sx$, trong đó $Sx\parallel AB\parallel CD$
+
+		b) Do $M\in SC$ nên $(SCD)\cap(MAB)=M$, mặt khác $AB \parallel CD$
+
+		$\Rightarrow(SCD)\cap(MAB)=My$, trong đó My $\parallel$ $AB \parallel CD$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B11-D1-02-TL
+	% Mức: TH
+	Cho tứ diện $SABC$. Gọi $G$, I lần lượt là trọng tâm của tam giác $ABC$ và $SAB$. Tìm giao tuyến của mặt phẳng $(AIG)$ và mặt phẳng $(SAC)$
+	\loigiai{
+		\begin{center}\includegraphics[width=0.45\textwidth]{images/t11-q2-image11.png}\end{center}
+		Gọi $M$ là trung điểm của $AB$.
+
+		Do I là trọng tâm của tam giác $SAB$ suy ra $\dfrac{MI}{MS}=\dfrac{1}{3}$.
+
+		Tương tự ta có $\dfrac{MG}{MC}=\dfrac{1}{3}$
+
+		Suy ra $\dfrac{MI}{MS}=\dfrac{MG}{MB}\Rightarrow GI\parallel SC$
+
+		Từ đó ta có $(SAC)\cap(AIG)=Ax$, trong đó Ax $\parallel$ $SC \parallel GI$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B11-D1-03-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành.
+
+	a) Tìm giao tuyến của các cặp mặt phẳng $(SAB)$ và $(SCD)$; $(SAC)$ và $(SBD)$
+
+	b) Gọi $M$ là trung điểm $BC$, đường thẳng $d$ qua $M$ và song song $SD$.
+
+	Tìm giao điểm của $d$ và mặt phẳng $(SAB)$
+	\loigiai{
+		\begin{center}\includegraphics[width=0.49\textwidth]{images/t11-q2-image12.png}\end{center}
+		a) Ta có $\heva{&S\in(SAB)\cap(SCD)\\&AB\subset(SAB);CD\subset(SCD)\\&AB\parallel CD}$
+
+		$\Rightarrow(SAB)\cap(SCD)=Sx$, trong đó Sx $\parallel$ $AB \parallel CD$
+
+		Trong $(ABCD)$ gọi $\{O\}=AC\cap BD$, suy ra $O\in(SAC)\cap(SBD) (1)$
+
+		Lại có $S\in(SAC)\cap(SBD) (2)$
+
+		Từ (1) và (2), suy ra $SO=(SAC)\cap(SBD)$
+
+		b) Vì $d$ qua $M$ và song song $SD$ nên $d\subset(SDM)$
+
+		Lại có $S\in(SDM)\cap(SAB)$
+
+		Trong $(ABCD)$ có $\{I\}=AB\cap DM$ suy ra $I\in(SDM)\cap(SAB)$
+
+		Khi đó $(SDM)\cap(SAB)=SI$
+
+		Trong $(SDM)$ có $\{N\}=SI\cap d$ suy ra $N=d\cap(SAB)$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B11-D1-04-TL
+	% Mức: TH
+	Cho tứ diện $ABCD$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AB$, $BC$, $CD$. Tìm giao tuyến của hai mặt phẳng $(ABD)$ và $(MNP)$
+	\loigiai{
+		\begin{center}\includegraphics[width=0.46\textwidth]{images/t11-q2-image13.png}\end{center}
+		Ta có $M\in AB$ nên $M\in(ABD)\cap(MNP)$
+
+		Xét $\Delta BCD$, có $NP$ là đường trung bình => $NP \parallel BD$
+
+		Từ đó suy ra $(ABD)\cap(MNP)=Mx$, trong đó Mx $\parallel$ $NP \parallel BD$
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C4B11-D1-05-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy là hình thang ($AB \parallel CD$). Gọi I, $J$ lần lượt là trung điểm của $AD$ và $BC$, $G$ là trọng tâm tam giác $SAB$. Giao tuyến của $(SAB)$ và $(IJG)$ là
+	\choice
+	{$SC$}
+	{đường thẳng qua $S$ và song song với $AB$}
+	{\True đường thẳng qua $G$ và song song với $CD$}
+	{đường thẳng qua $G$ và cắt $BC$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.66\textwidth]{images/t11-q2-image19.png}\end{center}
+		Ta có $\heva{&G\in(GAB)\cap(GIJ)\\&AB\parallel IJ}\Rightarrow(GAB)\cap(GIJ)=Gx$ sao cho Gx $\parallel$ $AB \parallel IJ$.
+
+		Mà $AB \parallel CD$ $\Rightarrow$ Gx $\parallel$ $AB \parallel IJ \parallel CD$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B11-D1-06-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$, gọi I;,$J$ và $K$ lần lượt là trung điểm của $AB$, $BC$ và $BD$. Giao tuyến của hai mặt phẳng $(ABD)$ và $(IJK)$ là
+	\choice
+	{$KD$}
+	{\True $KI$}
+	{đường thẳng đi qua $K$ và song song với $AB$}
+	{không có}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.56\textwidth]{images/t11-q2-image20.png}\end{center}
+		Ta có $I\in AB\subset(ABD)$ nên I là điểm chung của hai mặt phẳng $(ABD)$ và $(IJK)$
+
+		Tương tự có $K$ là điểm chung của hai mặt phẳng $(ABD)$ và $(IJK)$. Vậy giao tuyến là $KI$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B11-D1-07-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy là $ABCD$ hình thang ($AB \parallel CD$). Giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là
+	\choice
+	{\True đường thẳng qua $S$ và song song với $AB$ và $CD$}
+	{đường thẳng qua $S$ và song song với $AD$ và $BC$}
+	{đường thẳng qua $S$ và giao điểm của $AD$ và $CD$}
+	{đường thẳng qua $S$ và giao điểm của $AC$ và $BD$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.73\textwidth]{images/t11-q2-image21.png}\end{center}
+		Ta có $\heva{&S\in(SAB),S\in(SCD)\\&AB\parallel CD}\Rightarrow$ giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là đường thẳng đi qua $S$ và song song với $AB$; $CD$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B11-D1-08-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi I, $J$ lần lượt là trung điểm của $AB$ và $CD$. Giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là đường thẳng song song với
+	\choice
+	{$AD$}
+	{$BJ$}
+	{$BI$}
+	{\True $IJ$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.68\textwidth]{images/t11-q2-image22.png}\end{center}
+		Ta có: $\heva{&S\in(SAB)\cap(SCD)\\&AB\parallel CD}\Rightarrow$ giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là đường thẳng đi qua $S$ và song song với $AB$. Mà I, $J$ lần lượt là trung điểm của $AB$ và $CD$ nên $IJ \parallel AB$.
+
+		Vậy giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là đường thẳng qua $S$ và song song với $IJ$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B11-D1-09-TN
+	% Mức: NB
+	Cho tứ diện $ABCD$, gọi $M\in AB$ ($M$ không trùng với $A$, $B$). $N$ và $K$ lần lượt là trung điểm $BC$, $CD$. Giao tuyến của $(ABD)$ và $(MNK)$ là
+	\choice
+	{$MN$}
+	{$MD$}
+	{$MC$}
+	{\True Mx song song với $BD$ và $NK$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.57\textwidth]{images/t11-q2-image23.png}\end{center}
+		Ta có $M\in(ABD)\cap(MNK)$ và $CD \parallel NK$
+
+		Nên $(ABD)\cap(MNK)=Mx$ sao cho Mx $\parallel$ $DB \parallel NK$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B11-D1-10-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$, gọi $M$ và $N$ lần lượt là trung điểm của $AB$ và $AC$. $E$ là điểm trên cạnh $CD$ với $ED=3EC$. Thiết diện tạo bởi mặt phẳng $(MNE)$ và tứ diện $ABCD$ là
+	\choice
+	{tam giác $MNE$}
+	{tứ giác $MNEF$ với $F$ là điểm bất kì trên cạnh $BD$}
+	{hình bình hành $MNEF$ với $F$ là điểm bất kì trên cạnh $BD$ mà $EF$ song song với $BC$}
+	{\True hình thang $MNEF$ với $F$ là điểm trên cạnh $BD$ mà $EF$ song song với $BC$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.55\textwidth]{images/t11-q2-image24.png}\end{center}
+		Ta có $(MNE)\cap(ABC)=MN,(MNE)\cap(ACD)=NE$
+
+		Vì hai mặt phẳng $(MNE)$ và $(BCD)$ lần lượt chứa hai đường thẳng song song là $MN$ và $BC$ nên $(MNE)\cap(BCD)=Ex$ sao cho Ex $\parallel$ $BC$.
+
+		Gọi $\{F\}=Ex\cap BD$, khi đó
+
+		$(MNE)\cap(BCD)=EF$ và $(MNE)\cap(ABD)=FM$ và $MN=\dfrac{1}{2}BC;EF=\dfrac{3}{4}BC$
+
+		Vậy thiết diện là hình thang $MNEF$ với $F$ là điểm trên cạnh $BD$ mà $EF$ song song với $BC$.
+	}
+\end{ex}

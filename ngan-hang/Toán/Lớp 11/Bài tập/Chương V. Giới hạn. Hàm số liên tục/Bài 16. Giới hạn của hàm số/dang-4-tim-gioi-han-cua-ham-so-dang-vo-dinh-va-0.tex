@@ -1,0 +1,277 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 16. Giới hạn của hàm số · Tìm giới hạn của hàm số dạng vô định ∞ – ∞ và 0 × ∞
+% Số câu: 16
+
+\section{Tìm giới hạn của hàm số dạng vô định ∞ – ∞ và 0 × ∞}
+
+\begin{ex}
+	% ID: T11C5B16-D4-01-TN
+	% Mức: TH
+	Tìm giới hạn $A=\lim\limits_{x\to+\infty} \left(\sqrt{x^{2}-3x+1}-x\right)$ được kết quả là
+	\choice
+	{$+\infty$}
+	{\True $-\dfrac{3}{2}$}
+	{$-\dfrac{1}{2}$}
+	{$\dfrac{3}{2}$}
+	\loigiai{
+		Ta có $A=\lim\limits_{x\to+\infty} \left(\sqrt{x^{2}-3x+1}-x\right)\Leftrightarrow A=\lim\limits_{x\to+\infty} \dfrac{-3x+1}{\sqrt{x^{2}-3x+1}+x}\Leftrightarrow A=-\dfrac{3}{2}$.
+
+		Vậy $A=\lim\limits_{x\to+\infty} \left(\sqrt{x^{2}-3x+1}-x\right)=\dfrac{-3}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-02-TN
+	% Mức: TH
+	Tìm giới hạn $B=\lim\limits_{x\to-\infty} \left(2x+\sqrt{4x^{2}-x+1}\right)$ được kết quả là
+	\choice
+	{\True $\dfrac{1}{4}$}
+	{$\dfrac{1}{2}$}
+	{$-\dfrac{1}{4}$}
+	{$-\dfrac{1}{2}$}
+	\loigiai{
+		Ta có $B=\lim\limits_{x\to-\infty} \left(2x+\sqrt{4x^{2}-x+1}\right)\Leftrightarrow B=\lim\limits_{x\to-\infty} \dfrac{-x+1}{\sqrt{4x^{2}-x+1}-2x}\Leftrightarrow B=\dfrac{1}{4}$.
+
+		Vậy $B=\lim\limits_{x\to-\infty} \left(2x+\sqrt{4x^{2}-x+1}\right)=\dfrac{1}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-03-TN
+	% Mức: TH
+	Tìm giới hạn $C=\lim\limits_{x\to+\infty} \left(\sqrt[n]{\left(x+a_{1}\right)\left(x+a_{2}\right)...\left(x+a_{n}\right)}-x\right)$ được kết quả là
+	\choice
+	{$n\left(a_{1}+a_{2}+...+a_{n}\right)$}
+	{$\dfrac{a_{1}a_{2}...a_{n}}{n}$}
+	{$\dfrac{a_{1}+a_{2}+...+a_{n}}{2n}$}
+	{\True $\dfrac{a_{1}+a_{2}+...+a_{n}}{n}$}
+	\loigiai{
+		Sử dụng công thức $a^{n}-b^{n}=(a-b)\left(a^{n-1}+a^{n-2}b+...+ab^{n-2}+b^{n-1}\right)$.
+
+		Ta có $C=\lim\limits_{x\to+\infty} \left(\sqrt[n]{\left(x+a_{1}\right)\left(x+a_{2}\right)...\left(x+a_{n}\right)}-x\right)\Leftrightarrow C=\lim\limits_{x\to+\infty} \dfrac{\left(x+a_{1}\right)\left(x+a_{2}\right)...\left(x+a_{n}\right)-x^{n}}{\sqrt[n]{\left(x+a_{1}\right)\left(x+a_{2}\right)...\left(x+a_{n}\right)}^{n-1}+...+x^{n-1}}$
+
+		$\Leftrightarrow C=\dfrac{a_{1}+a_{2}+...+a_{n}}{n}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-04-TN
+	% Mức: NB
+	Tìm giới hạn $D=\lim\limits_{x\to+\infty} x\left(\sqrt{9x^{2}+1}-3x\right)$ được kết quả là
+	\choice
+	{$-\dfrac{1}{6}$}
+	{\True $\dfrac{1}{6}$}
+	{$-\dfrac{1}{3}$}
+	{$\dfrac{1}{3}$}
+	\loigiai{
+		Ta có $D=\lim\limits_{x\to+\infty} x\left(\sqrt{9x^{2}+1}-3x\right)=\lim\limits_{x\to+\infty} \dfrac{x}{\sqrt{9x^{2}+1}+3}=\dfrac{1}{6}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-05-TN
+	% Mức: NB
+	Tìm giới hạn $E=\lim\limits_{x\to-\infty} x^{2}\left(\sqrt[3]{x^{3}+2}-x\right)$ được kết quả là
+	\choice
+	{$-\dfrac{1}{6}$}
+	{$-\dfrac{2}{3}$}
+	{\True $\dfrac{2}{3}$}
+	{$-\dfrac{1}{3}$}
+	\loigiai{
+		Ta có $E=\lim\limits_{x\to-\infty} x^{2}\left(\sqrt[3]{x^{3}+2}-x\right)=\lim\limits_{x\to-\infty} \dfrac{2x^{2}}{\sqrt[3]{\left(x^{3}+2\right)^{2}}+x\sqrt[3]{x^{3}+2}+x^{2}}=\dfrac{2}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-06-TN
+	% Mức: NB
+	Tìm giới hạn $F=\lim\limits_{x\to-\infty} \left(x-\sqrt[3]{1-x^{3}}\right)$ được kết quả là
+	\choice
+	{$+\infty$}
+	{\True $-\infty$}
+	{$\dfrac{1}{4}$}
+	{0}
+	\loigiai{
+		Ta có $E=\lim\limits_{x\to-\infty} \left(x-\sqrt[3]{1-x^{3}}\right)=\lim\limits_{x\to-\infty} x\left(1-\sqrt[3]{\dfrac{1}{x^{3}}-1}\right)=-\infty$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-07-TN
+	% Mức: TH
+	Tìm giới hạn $G=\lim\limits_{x\to-\infty} \left(\sqrt[3]{x^{3}-3x^{2}}+\sqrt{x^{2}-2x}\right)$ được kết quả là
+	\choice
+	{\True 0}
+	{1}
+	{$-\dfrac{5}{2}$}
+	{$-2$}
+	\loigiai{
+		Ta có $G=\lim\limits_{x\to-\infty} \left(\sqrt[3]{x^{3}-3x^{2}}+\sqrt{x^{2}-2x}\right)\Leftrightarrow G=\lim\limits_{x\to-\infty} \left(\sqrt[3]{x^{3}-3x^{2}}-x\right)+\lim\limits_{x\to-\infty} \left(x+\sqrt{x^{2}-2x}\right)$
+
+		$\Leftrightarrow G=\lim\limits_{x\to-\infty} \dfrac{-3x^{2}}{\sqrt[3]{\left(x^{3}-3x^{2}\right)^{2}}+x\sqrt[3]{x^{3}-3x}+x^{2}}+\lim\limits_{x\to-\infty} \dfrac{2x}{x-\sqrt{x^{2}-2x}}\Leftrightarrow G=-1+1=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-08-TN
+	% Mức: TH
+	Tìm giới hạn $H=\lim\limits_{x\to+\infty} \left(\sqrt[4]{16x^{4}+3x+1}-\sqrt{4x^{2}+2}\right)$ được kết quả là
+	\choice
+	{$+\infty$}
+	{$-\infty$}
+	{$\dfrac{4}{3}$}
+	{\True 0}
+	\loigiai{
+		Ta có $H=\lim\limits_{x\to+\infty} \left(\sqrt[4]{16x^{4}+3x+1}-\sqrt{4x^{2}+2}\right)$
+
+		$\Leftrightarrow H=\lim\limits_{x\to+\infty} \left(\sqrt[4]{16x^{4}+3x+1}-2x\right)+\lim\limits_{x\to+\infty} \left(2x-\sqrt{4x^{2}+2}\right)$
+
+		$=\lim\limits_{x\to+\infty} \dfrac{3x+1}{\sqrt[4]{\left(16x^{4}+3x+1\right)^{3}}+2x\cdot\sqrt[4]{\left(16x^{4}+3x+1\right)^{2}}+4x^{2}\sqrt[4]{16x^{4}+3x+1}+8x^{3}}+\lim\limits_{x\to+\infty} \dfrac{-2}{2x+\sqrt{4x^{2}+2}}\Leftrightarrow H=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-09-TN
+	% Mức: TH
+	Kết quả giới hạn $I=\lim\limits_{x\to+\infty} \dfrac{\sqrt[3]{x^{6}+x+1}-4\sqrt{x^{4}+2x-1}}{(2x+3)^{2}}=-\dfrac{a}{b}$, với $\dfrac{a}{b}$ là phân số tối giản $(a;b>0)$. Tổng $a+b$ bằng
+	\choice
+	{\True 7}
+	{5}
+	{6}
+	{8}
+	\loigiai{
+		Ta có $I=\lim\limits_{x\to+\infty} \dfrac{\sqrt[3]{x^{6}+x+1}-4\sqrt{x^{4}+2x-1}}{(2x+3)^{2}}=\lim\limits_{x\to+\infty} \dfrac{\sqrt[3]{1+\dfrac{1}{x^{5}}+\dfrac{1}{x^{6}}}-4\sqrt{1+\dfrac{2}{x^{3}}-\dfrac{1}{x^{4}}}}{\left(2+\dfrac{3}{x}\right)^{2}}=-\dfrac{3}{4}$.
+
+		Suy ra $a+b=7$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-10-TN
+	% Mức: TH
+	Kết quả giới hạn $J=\lim\limits_{x\to+\infty} \left(\sqrt{x^{2}+x+1}-2\sqrt[3]{x^{3}+x^{2}-1}+x\right)=-\dfrac{a}{b}$, với $\dfrac{a}{b}$ là phân số tối giản $(a;b>0)$. Tổng $a+b$ bằng
+	\choice
+	{\True 7}
+	{5}
+	{6}
+	{8}
+	\loigiai{
+		Ta có $J=\lim\limits_{x\to+\infty} \left(\sqrt{x^{2}+x+1}-2\sqrt[3]{x^{3}+x^{2}-1}+x\right)=\lim\limits_{x\to+\infty} \left(\sqrt{x^{2}+x+1}-x\right)+\lim\limits_{x\to+\infty} 2\left(x-\sqrt[3]{x^{3}+x^{2}-1}\right)$
+
+		$=\lim\limits_{x\to+\infty} \dfrac{x+1}{\sqrt{x^{2}+x+1}+x}+\lim\limits_{x\to+\infty} 2\dfrac{-x^{2}+1}{x^{2}+x\sqrt[3]{x^{3}+x^{2}-1}+\sqrt[3]{\left(x^{3}+x^{2}-1\right)^{2}}}=\dfrac{1}{2}-\dfrac{2}{3}=-\dfrac{1}{6}$.
+
+		Suy ra $a+b=7$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-11-TN
+	% Mức: TH
+	Kết quả giới hạn $K=\lim\limits_{x\to+\infty} x\left(\sqrt{x^{2}+2x}-\sqrt[3]{x^{3}+3x^{2}}\right)=\dfrac{a}{b}$, với $\dfrac{a}{b}$ là phân số tối giản $(a;b>0)$.
+
+	Tổng $a+b$ bằng
+	\choice
+	{\True 3}
+	{5}
+	{4}
+	{2}
+	\loigiai{
+		Ta có $K=\lim\limits_{x\to+\infty} x\left(\sqrt{x^{2}+2x}-\sqrt[3]{x^{3}+3x^{2}}\right)=\lim\limits_{x\to+\infty} x\left(\sqrt{x^{2}+2x}-x-1\right)+\lim\limits_{x\to+\infty} x\left(x+1-\sqrt[3]{x^{3}+3x^{2}}\right)$
+
+		$=\lim\limits_{x\to+\infty} \dfrac{-x}{\sqrt{x^{2}+2x}+(x+1)}+\lim\limits_{x\to+\infty} \dfrac{3x^{2}+x}{(x+1)^{2}+(x+1)\sqrt[3]{x^{3}+3x}+\sqrt[3]{\left(x^{3}+3x\right)^{2}}}=-\dfrac{1}{2}+1=\dfrac{1}{2}$.
+
+		Suy ra $a+b=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-12-TN
+	% Mức: NB
+	Cho $L=\lim\limits_{x\to-\infty} \left(\sqrt{4x^{2}+ax+12}+2x\right)=5$. Giá trị của $a$ là
+	\choice
+	{10}
+	{$-6$}
+	{6}
+	{\True $-20$}
+	\loigiai{
+		Ta có $L=\lim\limits_{x\to-\infty} \left(\sqrt{4x^{2}+ax+12}+2x\right)=\lim\limits_{x\to-\infty} \dfrac{ax+12}{\sqrt{4x^{2}+ax+12}-2x}=-\dfrac{a}{4}$.
+
+		Suy ra $-\dfrac{a}{4}=5\Leftrightarrow a=-20$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-13-TN
+	% Mức: TH
+	Cho $a$, $b$ là các số dương. Biết $M=\lim\limits_{x\to-\infty} \left(\sqrt{4x^{2}-ax}+\sqrt[3]{8x^{3}+bx^{2}+5}\right)=\dfrac{3}{2}$. Tìm giá trị lớn nhất của ab.
+	\choice
+	{$\dfrac{8}{9}$}
+	{\True $\dfrac{16}{3}$}
+	{$\dfrac{3}{8}$}
+	{$\dfrac{8}{3}$}
+	\loigiai{
+		Ta có $\lim\limits_{x\to-\infty} \left(\sqrt{4x^{2}-ax}+\sqrt[3]{8x^{3}+bx^{2}+5}\right)=\lim\limits_{x\to-\infty} \left(\sqrt{4x^{2}-ax}+2x\right)+\lim\limits_{x\to-\infty} \left(\sqrt[3]{8x^{3}+bx^{2}+5}-2x\right)$
+
+		$=\lim\limits_{x\to-\infty} \dfrac{-ax}{\sqrt{4x^{2}-ax}-2x}+\lim\limits_{x\to-\infty} \dfrac{bx^{2}+5}{\sqrt[3]{\left(8x^{3}+bx^{2}+5\right)^{2}}+2x\sqrt[3]{8x^{3}+bx^{2}+5}+4x^{2}}=\dfrac{a}{4}+\dfrac{b}{12}$.
+
+		Ta có $\dfrac{2}{3}=\dfrac{a}{4}+\dfrac{b}{12}\ge2\sqrt{\dfrac{a}{4}\cdot\dfrac{b}{12}}\Leftrightarrow ab\le\dfrac{16}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-14-TN
+	% Mức: NB
+	Biết rằng $L=\lim\limits_{x\to-\infty} \left(\sqrt{2x^{2}-3x+1}+x\sqrt{2}\right)=\dfrac{a}{b}\sqrt{2}$ ($a$ là số nguyên, $b$ là số nguyên dương, $\dfrac{a}{b}$ tối giản). Tổng $a+b$ có giá trị là
+	\choice
+	{1}
+	{5}
+	{4}
+	{\True 7}
+	\loigiai{
+		Ta có $\lim\limits_{x\to-\infty} \left(\sqrt{2x^{2}-3x+1}+x\sqrt{2}\right)=\lim\limits_{x\to-\infty} \dfrac{-3x+1}{\sqrt{2x^{2}-3x+1}-x\sqrt{2}}=\dfrac{3}{4}\sqrt{2}$.
+
+		Suy ra $a+b=7$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-15-TN
+	% Mức: TH
+	Biết rằng $b>0,a+3b=9$ và $\lim\limits_{x\to0} \dfrac{\sqrt[3]{ax+1}-\sqrt{1-bx}}{x}=2$. Khẳng định nào dưới đây \textbf{sai}?
+	\choice
+	{\True $1<a<3$}
+	{$b>1$}
+	{$a^{2}+b^{2}>12$}
+	{$b-a<0$}
+	\loigiai{
+		$\lim\limits_{x\to0} \dfrac{\sqrt[3]{ax+1}-\sqrt{1-bx}}{x}=\lim\limits_{x\to0} \left[\dfrac{\sqrt[3]{ax+1}-1}{x}+\dfrac{1-\sqrt{1-bx}}{x}\right]$
+
+		$=\lim\limits_{x\to0} \left[\dfrac{ax}{x\left(\sqrt[3]{(ax+1)^{2}}+\sqrt[3]{ax+1}+1\right)}+\dfrac{bx}{x\left(1+\sqrt{1-bx}\right)}\right]$
+
+		$=\lim\limits_{x\to0} \left[\dfrac{a}{\sqrt[3]{(ax+1)^{2}}+\sqrt[3]{ax+1}+1}+\dfrac{b}{1+\sqrt{1-bx}}\right]=\dfrac{a}{3}+\dfrac{b}{2}$
+
+		Theo bài ra ta có $\dfrac{a}{3}+\dfrac{b}{2}=2\Leftrightarrow2a+3b=12$. Từ giả thiết $a+3b=9$ suy ra $a=3;b=2$, vậy $A$ sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D4-16-TN
+	% Mức: TH
+	Cho các số thực $a$, $b$, $c$ thỏa mãn $c^{2}+a=18$ và $\lim\limits_{x\to+\infty} \left(\sqrt{ax^{2}+bx}-cx\right)=-2$. Tính $P=a+b+5c$.
+	\choice
+	{$P=18$}
+	{\True $P=12$}
+	{$P=9$}
+	{$P=5$}
+	\loigiai{
+		Ta có $\lim\limits_{x\to+\infty} \left(\sqrt{ax^{2}+bx}-cx\right)=\lim\limits_{x\to+\infty} \dfrac{(a-c)^{2}x^{2}+bx}{\sqrt{ax^{2}+bx}+cx}$.
+
+		Để giới hạn $\lim\limits_{x\to+\infty} \dfrac{\left(a-c^{2}\right)x^{2}+bx}{\sqrt{ax^{2}+bx}+cx}=-2$ thì $\heva{&a-c^{2}=0\\&\dfrac{b}{\sqrt{a}+c}=-2}$.
+
+		Theo đầu bài ta có hệ $\heva{&a-c^{2}=0\\&a+c^{2}=18\\&\dfrac{b}{\sqrt{a}+c}=-2}\Leftrightarrow\heva{&a=9\\&c=3\\&b=-12}$ (nếu $c=-3$ thì $\sqrt{a}+c=0$).
+
+		Suy ra $P=a+b+5c=9-12+15=12$.
+	}
+\end{ex}

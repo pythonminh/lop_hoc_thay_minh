@@ -1,0 +1,511 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 31. Định nghĩa và ý nghĩa của đạo hàm · Dùng định nghĩa tính đạo hàm
+% Số câu: 28
+
+\section{Dùng định nghĩa tính đạo hàm}
+
+\begin{bt}
+	% ID: T11C9B31-D1-01-TL
+	% Mức: VD
+	Dùng định nghĩa tính đạo hàm của hàm số $y=\dfrac{2x-1}{x+1}$ tại $x_{0}=3$.
+	\loigiai{
+		Giả sử $\Delta x$ là số gia của đối số tại $x_{0}=3$.
+
+		Ta có: $\Delta y=f(3+\Delta x)-f(3)=\dfrac{2(3+\Delta x)-1}{3+\Delta x+1}-\dfrac{5}{4}=\dfrac{5+2\Delta x}{4+\Delta x}-\dfrac{5}{4}=\dfrac{3\Delta x}{4(4+\Delta x)}$;
+
+		$\dfrac{\Delta y}{\Delta x}=\dfrac{3\Delta x}{\Delta x\cdot4(4+\Delta x)}=\dfrac{3}{4(4+\Delta x)}$.
+
+		Do đó $\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{3\Delta x}{\Delta x\cdot4(4+\Delta x)}=\lim\limits_{\Delta x\to0} \dfrac{3}{4(4+\Delta x)}=\dfrac{3}{16}$.
+
+		Vậy $f'(3)=\dfrac{3}{16}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D1-02-TL
+	% Mức: TH
+	Dùng định nghĩa tính đạo hàm của hàm số $y=\sqrt{2x-1}$ tại $x_{0}=1$.
+	\loigiai{
+		Giả sử $\Delta x$ là số gia của đối số tại $x_{0}=1$.
+
+		Ta có: $\Delta y=f(1+\Delta x)-f(1)=\sqrt{2(1+\Delta x)-1}-1=\dfrac{2\Delta x}{\sqrt{2\Delta x+1}+1}$;
+
+		$\dfrac{\Delta y}{\Delta x}=\dfrac{2\Delta x}{\Delta x\left(\sqrt{2\Delta x+1}+1\right)}=\dfrac{2}{\sqrt{2\Delta x+1}+1}$;
+
+		$\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{2}{\sqrt{2\Delta x+1}+1}=1$.
+
+		Vậy $f'(1)=1$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D1-03-TL
+	% Mức: VD
+	Dùng định nghĩa tính đạo hàm của hàm số $y=\sin x$ tại $x_{0}=\dfrac{\pi}{3}$.
+	\loigiai{
+		Giả sử $\Delta x$ là số gia của đối số $x_{0}=\dfrac{\pi}{3}$.
+
+		Ta có: $\Delta y=f\left(\dfrac{\pi}{3}+\Delta x\right)-f\left(\dfrac{\pi}{3}\right)=\sin\left(\dfrac{\pi}{3}+\Delta x\right)-\sin\dfrac{\pi}{3}=2\cos\left(\dfrac{\pi}{3}+\dfrac{\Delta x}{2}\right)\sin\dfrac{\Delta x}{2}$;
+
+		$\dfrac{\Delta y}{\Delta x}=\cos\left(\dfrac{\pi}{3}+\dfrac{\Delta x}{2}\right)\dfrac{\sin\dfrac{\Delta x}{2}}{\dfrac{\Delta x}{2}}$.
+
+		Do đó $\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \cos\left(\dfrac{\pi}{3}+\dfrac{\Delta x}{2}\right)\dfrac{\sin\dfrac{\Delta x}{2}}{\dfrac{\Delta x}{2}}$.
+
+		Vì $\lim\limits_{\Delta x\to0} \dfrac{\sin\dfrac{\Delta x}{2}}{\dfrac{\Delta x}{2}}=1$ nên $\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \cos\left(\dfrac{\pi}{3}+\dfrac{\Delta x}{2}\right)=\cos\dfrac{\pi}{3}=\dfrac{1}{2}$.
+
+		Vậy $f'\left(\dfrac{\pi}{3}\right)=\dfrac{1}{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D1-04-TL
+	% Mức: VD
+	Chứng minh rằng hàm số $f(x)=\heva{&(x-1)^{2},x\ge0\\&-x^{2},x<0}$ không có đạo hàm tại $x=0$ nhưng có đạo
+
+	hàm tại $x=2$.
+	\loigiai{
+		Ta có
+
+		$\lim\limits_{x\to0^{+}} f(x)=\lim\limits_{x\to0^{+}} (x-1)^{2}=1;\lim\limits_{x\to0^{-}} f(x)=\lim\limits_{x\to0^{-}} \left(-x^{2}\right)=0\Rightarrow\lim\limits_{x\to0^{+}} f(x)\ne\lim\limits_{x\to0^{-}} f(x)$.
+
+		Suy ra hàm số gián đoạn tại $x=0$ nên không có đạo hàm tại đó.
+
+		$\lim\limits_{\Delta x\to0} \dfrac{f(2+\Delta x)-f(2)}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{(1+\Delta x)^{2}-1^{2}}{\Delta x}=\lim\limits_{\Delta x\to0} (2+\Delta x)=2$.
+
+		Vậy hàm số $y=f(x)$ có đạo hàm tại $x=2$ và $f'(2)=2$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D1-05-TL
+	% Mức: TH
+	Chứng minh rằng hàm số $f(x)=\dfrac{2x^{2}+|x+1|}{x-1}$ liên tục tại $x=-1$ nhưng không có đạo hàm tại điểm đó.
+	\loigiai{
+		Vì $f(x)$ là hàm số sơ cấp xác định tại $x=-1$ nên nó liên tục tại đó.
+
+		Ta có: $f'\left[(-1)^{+}\right]=\lim\limits_{x\to(-1)^{+}} \dfrac{f(x)-f(-1)}{x+1}=\lim\limits_{x\to(-1)^{+}} \dfrac{2x}{x-1}=1$;
+
+		$f'\left[(-1)^{-}\right]=\lim\limits_{x\to(-1)^{-}} \dfrac{f(x)-f(-1)}{x+1}=\lim\limits_{x\to(-1)^{-}} 2=2$.
+
+		Do đó $f'\left[(-1)^{+}\right]\ne f'\left[(-1)^{-}\right]$ nên $f(x)$ không có đạo hàm tại $x=-1$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D1-06-TL
+	% Mức: TH
+	Dùng định nghĩa tính đạo hàm của hàm số $y=\dfrac{x}{x-1}$ trên các khoảng $(-\infty;1)$ và $(-1;+\infty)$?
+	\loigiai{
+		Giả sử $\Delta x$ là số gia của đối số $x$.
+
+		Ta có $\Delta y=f(x+\Delta x)-f(x)=\dfrac{x+\Delta x}{x+\Delta x-1}-\dfrac{x}{x-1}=\dfrac{-\Delta x}{(x+\Delta x-1)(x-1)}$
+
+		$\dfrac{\Delta y}{\Delta x}=\dfrac{-\Delta x}{\Delta x\cdot(x+\Delta x-1)(x-1)}=\dfrac{-1}{(x+\Delta x-1)(x-1)}$
+
+		$\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{-1}{(x+\Delta x-1)(x-1)}=\dfrac{-1}{(x-1)^{2}}$.
+
+		Vậy $f'(x)=\dfrac{-1}{(x-1)^{2}}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D1-07-TL
+	% Mức: VD
+	Tính đạo hàm của hàm số $y=\cos x$ trên khoảng $(-\infty;+\infty)$?
+	\loigiai{
+		Giả sử $\Delta x$ là số gia của đối số $x$.
+
+		Ta có: $\Delta y=f(x+\Delta x)-f(x)=\cos(x+\Delta x)-\cos x=-2\sin\left(x+\dfrac{\Delta x}{2}\right)\cdot\sin\dfrac{\Delta x}{2}$
+
+		$\dfrac{\Delta y}{\Delta x}=\dfrac{-2\sin\left(x+\dfrac{\Delta x}{2}\right)\cdot\sin\dfrac{\Delta x}{2}}{\Delta x}=-\dfrac{\sin\left(x+\dfrac{\Delta x}{2}\right)\cdot\sin\dfrac{\Delta x}{2}}{\dfrac{\Delta x}{2}}$
+
+		$\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} -\dfrac{\sin\left(x+\dfrac{\Delta x}{2}\right)\cdot\sin\dfrac{\Delta x}{2}}{\dfrac{\Delta x}{2}}=-\sin x$.
+
+		Vậy $f'(x)=-\sin x$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D1-08-TL
+	% Mức: VD
+	Tìm $a$, $b$ để hàm số $f(x)=\heva{&x^{2}-3x\text{ khi }x\ge2\\&ax+b\text{ khi }x<2}$ có đạo hàm tại $x=2$
+	\loigiai{
+		Ta có $\lim\limits_{x\to2^{+}} f(x)=\lim\limits_{x\to2^{+}} \left(x^{2}-3x\right)=-2;\lim\limits_{x\to2^{-}} f(x)=\lim\limits_{x\to2^{-}} (ax+b)=2a+b$
+
+		Để hàm số có đạo hàm tại $x=2$ thì hàm số liên tục tại $x=2$.
+
+		Do đó $2a+b=-2\Rightarrow b=-2a-2$. Ta lại có:
+
+		$\lim\limits_{x\to2^{+}} \dfrac{f(x)-f(2)}{x-2}=\lim\limits_{x\to2^{+}} \dfrac{x^{2}-3x+2}{x-2}=\lim\limits_{x\to2^{+}} (x-1)=1$;
+
+		$\lim\limits_{x\to2^{-}} \dfrac{f(x)-f(2)}{x-2}=\lim\limits_{x\to2^{-}} \dfrac{ax+b-(-2)}{x-2}=\lim\limits_{x\to2^{-}} \dfrac{ax+b+2}{x-2}$.
+
+		Do $b=-2a-2$ nên $\lim\limits_{x\to2^{-}} \dfrac{ax+b+2}{x-2}=\lim\limits_{x\to2^{-}} \dfrac{ax-2a-2+2}{x-2}=\lim\limits_{x\to2^{-}} \dfrac{ax-2a}{x-2}=a$
+
+		Để hàm số có đạo hàm tại $x=2$ thì
+
+		$\lim\limits_{x\to2^{+}} \dfrac{f(x)-f(2)}{x-2}=\lim\limits_{x\to2^{-}} \dfrac{f(x)-f(2)}{x-2}\Leftrightarrow\heva{&a=1\\&b=-2a-2}\Leftrightarrow\heva{&a=1\\&b=-4}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D1-09-TL
+	% Mức: TH
+	Chứng minh rằng hàm số $f(x)=\heva{&\cos x, x\ge0\\&-\sin x, x<0\ }$ không có đạo hàm tại $x=0$.
+	\loigiai{
+		Ta có:
+
+		$\lim\limits_{x\to0^{+}} f(x)=\underset{x\to0^{+}}{\lim\ }\cos x=1;\lim\limits_{x\to0^{-}} f(x)=\lim\limits_{x\to0^{-}} (-\sin x)=0\Rightarrow\lim\limits_{x\to0^{+}} f(x)\ne\lim\limits_{x\to0^{-}} f(x)$.
+
+		Suy ra hàm số gián đoạn tại $x=0$ nên không có đạo hàm tại đó.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D1-10-TL
+	% Mức: VD
+	Tìm $a, b$ để hàm số $f(x)=\heva{&\dfrac{x^{3}}{3}\text{ khi }x>1\\&ax+b\text{ khi }x\le1}$ có đạo hàm tại $x=1$.
+	\loigiai{
+		Điều kiện cần
+
+		Ta có $f(1)=\dfrac{1}{3};\lim\limits_{x\to1^{+}} f(x)=\lim\limits_{x\to1^{+}} \left(\dfrac{x^{3}}{3}\right)=\dfrac{1}{3}$ và $\lim\limits_{x\to1^{-}} f(x)=\lim\limits_{x\to1^{-}} (ax+b)=a+b$.
+
+		Để hàm số $f(x)$ có đạo hàm tại $x=1$ thì $f(x)$ liên tục tại $x=1$.
+
+		Do đó $\lim\limits_{x\to1^{+}} f(x)=\lim\limits_{x\to1^{-}} f(x)=f(1)\Leftrightarrow a+b=\dfrac{1}{3}$.
+
+		Điều kiện đủ:
+
+		$f'\left(1^{+}\right)=\lim\limits_{x\to1^{+}} \dfrac{f(x)-f(1)}{x-1}=\lim\limits_{x\to1^{+}} \dfrac{\dfrac{x^{3}}{3}-\dfrac{1}{3}}{x-1}=\lim\limits_{x\to1^{+}} \dfrac{x^{2}+x+1}{3}=1$.
+
+		$f'\left(1^{-}\right)=\lim\limits_{x\to1^{-}} \dfrac{f(x)-f(1)}{x-1}=\lim\limits_{x\to1^{+}} \dfrac{f(x)-f(1)}{x-1}=\lim\limits_{x\to1^{-}} \dfrac{ax+b-(a+b)}{x-1}=\lim\limits_{x\to1^{+}} \dfrac{ax-a}{x-1}=a$.
+
+		Để hàm số $f(x)$ có đạo hàm tại $x=1$ thì $f'\left(1^{+}\right)=f'\left(1^{-}\right)\Leftrightarrow a=1\Rightarrow b=-\dfrac{2}{3}$.
+
+		Vậy $a=1;b=-\dfrac{2}{\begin{array}{l}3\\\end{array}}$ thỏa mãn yêu cầu của bài toán.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C9B31-D1-11-TN
+	% Mức: NB
+	Số gia của hàm số $f(x)=x^{3}$ tại điểm $x_{0}=1$ ứng với $\Delta x=1$ là
+	\choice
+	{0}
+	{1}
+	{\True 7}
+	{9}
+	\loigiai{
+		Ta có $\Delta y=f(2)-f(1)=2^{3}-1^{3}=7$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-12-TN
+	% Mức: NB
+	Biểu thức $\Delta y$ và $\dfrac{\Delta y}{\Delta x}$ của hàm số $y=x^{2}-1$ tính theo $x$ và $\Delta x$ là
+	\choice
+	{$\Delta y=0,\dfrac{\Delta y}{\Delta x}=0$}
+	{\True $\Delta y=(\Delta x)^{2}+2x\cdot\Delta x,\dfrac{\Delta y}{\Delta x}=\Delta x+2x$}
+	{$\Delta y=2x\cdot\Delta x+(\Delta x)^{2}-2,\dfrac{\Delta y}{\Delta x}=2x+\Delta x$}
+	{$\Delta y=(\Delta x)^{2},\dfrac{\Delta y}{\Delta x}=\Delta x$}
+	\loigiai{
+		Ta có $\Delta y=f(x+\Delta x)-f(x)=(x+\Delta x)^{2}-1-\left(x^{2}-1\right)=2x\Delta x+(\Delta x)^{2};\dfrac{\Delta y}{\Delta x}=2x+\Delta x$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-13-TN
+	% Mức: TH
+	Đạo hàm của hàm số $y=2x+1$ tại điểm $x_{0}=-1$ là
+	\choice
+	{$-1$}
+	{0}
+	{1}
+	{\True 2}
+	\loigiai{
+		Ta có $\Delta y=2(-1+\Delta x)+1-(2(-1)+1)=2\Delta x\Rightarrow\dfrac{\Delta y}{\Delta x}=2$.Suy ra $\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} 2=2$.
+
+		Vậy $y'(-1)=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-14-TN
+	% Mức: TH
+	Đạo hàm của hàm số $y=x^{2}-x$ tại điểm $x_{0}$ là
+	\choice
+	{$f'\left(x_{0}\right)=\lim\limits_{\Delta x\to0} \left[(\Delta x)^{2}-\Delta x\right]$}
+	{$f'\left(x_{0}\right)=\lim\limits_{\Delta x\to0} \left[(\Delta x)^{2}-\Delta x-x_{0}^{2}+x_{0}\right]$}
+	{$f'\left(x_{0}\right)=\lim\limits_{\Delta x\to0} \left[2x_{0}\Delta x+(\Delta x)^{2}-\Delta x\right]$}
+	{\True $f'\left(x_{0}\right)=\lim\limits_{\Delta x\to0} \left[\Delta x+2x_{0}-1\right]$}
+	\loigiai{
+		Xét hàm số $y=f(x)=x^{2}-x$. Gọi $\Delta x$ là số gia của đối số tại $x_{0}$.
+
+		Ta có $\Delta y=f\left(x_{0}+\Delta x\right)-f\left(x_{0}\right)=\left[\left(x_{0}+\Delta x\right)^{2}-\left(x_{0}+\Delta x\right)\right]-\left[x_{0}^{2}-x_{0}\right]=(\Delta x)^{2}+2x_{0}\Delta x-\Delta x$.
+
+		Suy ra $\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \left(\Delta x+2x_{0}-1\right)$.
+
+		Vậy $f'\left(x_{0}\right)=\lim\limits_{\Delta x\to0} \left(\Delta x+2x_{0}-1\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-15-TN
+	% Mức: TH
+	Đạo hàm của hàm số $y=x^{2}+x$ tại điểm $x_{0}=1$ là
+	\choice
+	{2}
+	{\True 3}
+	{1}
+	{4}
+	\loigiai{
+		Ta có $\Delta y=f(1+\Delta x)-f(1)=(1+\Delta x)^{2}+(1+\Delta x)-\left(1^{2}+1\right)=3\Delta x+\Delta x^{2}$; suy ra
+
+		$\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} (3+\Delta x)=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-16-TN
+	% Mức: TH
+	Cho hàm số $y=\dfrac{1}{x}$. Giá trị của $y'(2)$ bằng
+	\choice
+	{\True $-\dfrac{1}{4}$}
+	{$-\dfrac{1}{x^{2}}$}
+	{$\dfrac{1}{2}$}
+	{$2$}
+	\loigiai{
+		Ta có $\Delta y=\dfrac{1}{2+\Delta x}-\dfrac{1}{2}=\dfrac{-\Delta x}{(2+\Delta x)2}\Rightarrow\dfrac{\Delta y}{\Delta x}=\dfrac{-1}{(2+\Delta x)2}$. Suy ra $\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{-1}{(2+\Delta x)2}=-\dfrac{1}{4}$.
+
+		Vậy $y'(2)=-\dfrac{1}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-17-TN
+	% Mức: TH
+	Giá trị đạo hàm của hàm số $y=\sqrt{2x-1}$ tại điểm $x_{0}=5$ là
+	\choice
+	{9}
+	{6}
+	{\True $\dfrac{1}{3}$}
+	{$\dfrac{1}{6}$}
+	\loigiai{
+		Ta có $\Delta y=f(5+\Delta x)-f(5)=\sqrt{9+2\Delta x}-3$; suy ra $\dfrac{\Delta y}{\Delta x}=\dfrac{\sqrt{9+2\Delta x}-3}{\Delta x}$.
+
+		Do đó $\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{9+2\Delta x-3^{2}}{\Delta x\left(\sqrt{9+2\Delta x}+3\right)}=\lim\limits_{\Delta x\to0} \dfrac{2}{\sqrt{9+2\Delta x}+3}=\dfrac{1}{3}$
+
+		Vậy $y'(5)=\dfrac{1}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-18-TN
+	% Mức: TH
+	Cho hàm số $y=f(x)=x+|x|$. Giá trị $f'(0)$ bằng
+	\choice
+	{2}
+	{0}
+	{$-1$}
+	{\True Không tồn tại}
+	\loigiai{
+		Ta có:
+
+		$\lim\limits_{x\to0^{+}} \dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0^{+}} \dfrac{x+|x|}{x}=\lim\limits_{x\to0^{+}} \dfrac{x+x}{x}=2,\lim\limits_{x\to0^{-}} \dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0^{-}} \dfrac{x+|x|}{x}=\lim\limits_{x\to0^{-}} \dfrac{x-x}{x}=0$.
+
+		Vậy hàm số không tồn tại đạo hàm tại $x_{0}=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-19-TN
+	% Mức: NB
+	Cho hàm số $f(x)$ xác định bởi $f(x)=\heva{&\dfrac{\sqrt{x^{2}+1}-1}{x}\text{ khi }x\ne0\\&0\text{ khi }x=0}$. Giá trị $f'(0)$ bằng
+	\choice
+	{0}
+	{1}
+	{\True $\dfrac{1}{2}$}
+	{Không tồn tại}
+	\loigiai{
+		Ta có: $f'(0)=\lim\limits_{x\to0} \dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0} \dfrac{\sqrt{x^{2}+1}-1}{x^{2}}=\lim\limits_{x\to0} \dfrac{1}{\sqrt{x^{2}+1}+1}=\dfrac{1}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-20-TN
+	% Mức: TH
+	Đạo hàm của hàm số $f(x)=\heva{&\dfrac{\sin^{2}x}{x}\text{ khi }x>0\\&x+x^{2}\text{ khi }x\le0}$ tại $x_{0}=0$ bằng
+	\choice
+	{\True 1}
+	{2}
+	{3}
+	{5}
+	\loigiai{
+		Ta có $\lim\limits_{x\to0^{+}} f(x)=\lim\limits_{x\to0^{+}} \dfrac{\sin^{2}x}{x}=\lim\limits_{x\to0^{+}} \left(\dfrac{\sin x}{x}\cdot\sin x\right)=0;\lim\limits_{x\to0^{-}} f(x)=\lim\limits_{x\to0^{-}} \left(x+x^{2}\right)=0$ nên hàm số liên tục tại $x=0$.
+
+		Ta lại có: $\lim\limits_{x\to0^{+}} \dfrac{f(x)-f(0)}{x}=\lim\limits_{x\to0^{+}} \dfrac{\sin^{2}x}{x^{2}}=1$ và $\lim\limits_{x\to0^{-}} \dfrac{f(x)-f(0)}{x}=\lim\limits_{x\to0^{-}} \dfrac{x+x^{2}}{x}=1$.
+
+		Vậy $f'(0)=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-21-TN
+	% Mức: VD
+	Cho hàm số $y=f(x)=\dfrac{2x^{2}+|x+1|}{x-1}$. Khẳng định nào sau đây đúng?
+	\choice
+	{Hàm số $f(x)$ liên tục và có đạo hàm tại $x=-1$}
+	{\True Hàm số $f(x)$ liên tục tại $x=-1$ nhưng không có đạo hàm tại $x=-1$}
+	{Hàm số $f(x)$ không liên tục tại $x=-1$}
+	{Hàm số $f(x)$ có tập xác định là $\mathbb{R}$}
+	\loigiai{
+		Hàm số $y=f(x)=\dfrac{2x^{2}+|x+1|}{x-1}$ có tập xác định là $D=\mathbb{R}\setminus\{1\}$.
+
+		Ta có $\lim\limits_{x\to-1} f(x)=\lim\limits_{x\to-1} \dfrac{2x^{2}+|x+1|}{x-1}=-1=f(-1)$ nên hàm số liên tục tại $x=-1$.
+
+		Ta có $y=f(x)=\dfrac{2x^{2}+|x+1|}{x-1}=\heva{&2x+1\text{ khi }x\le-1\\&\dfrac{2x^{2}+x+1}{x-1}\text{ khi }x>-1,x\ne1}$ nên
+
+		$\lim\limits_{x\to(-1)^{-}} \dfrac{f(x)-f(-1)}{x-(-1)}=\lim\limits_{x\to(-1)^{-}} \dfrac{2x+1-(-1)}{x+1}=2$ và
+
+		$\lim\limits_{x\to(-1)^{+}} \dfrac{f(x)-f(-1)}{x-(-1)}=\lim\limits_{x\to(-1)^{-}} \dfrac{\dfrac{2x^{2}+x+1}{x-1}-(-1)}{x+1}=\lim\limits_{x\to(-1)^{-}} \dfrac{2x}{x-1}=1$.
+
+		Vậy không tồn tại $\lim\limits_{x\to-1} \dfrac{f(x)-f(-1)}{x-(-1)}$. Do đó hàm số không có đạo hàm tại $x=-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-22-TN
+	% Mức: TH
+	Đạo hàm của hàm số $f(x)=\heva{&2x+3\text{ khi }x\ge1\\&\dfrac{x^{3}+2x^{2}-7x+4}{x-1}\text{ khi }x<1}$ tại $x_{0}=1$ bằng
+	\choice
+	{0}
+	{4}
+	{5}
+	{\True Không tồn tại}
+	\loigiai{
+		Ta có $\lim\limits_{x\to1^{+}} f(x)=\lim\limits_{x\to1^{+}} (2x+3)=5$
+
+		$\lim\limits_{x\to1^{-}} f(x)=\lim\limits_{x\to1^{-}} \dfrac{x^{3}+2x^{2}-7x+4}{x-1}=\lim\limits_{x\to1^{-}} \left(x^{2}+3x-4\right)=0$
+
+		Suy ra $\lim\limits_{x\to1^{+}} f(x)\ne\lim\limits_{x\to1^{-}} f(x) \Rightarrow$ hàm số không liên tục tại $x=1$ nên hàm số không có đạo hàm tại $x_{0}=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-23-TN
+	% Mức: NB
+	Đạo hàm của hàm số $y=c$ ($c$ là hằng số) trên khoảng $(-\infty;+\infty)$ bằng
+	\choice
+	{\True $y'=0$}
+	{$y'=c$}
+	{$y'=1$}
+	{$y'=x$}
+	\loigiai{
+		Ta có $\lim\limits_{\Delta x\to0} \dfrac{f(x+\Delta x)-f(x)}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{c-c}{\Delta x}=\lim\limits_{\Delta x\to0} 0=0\Rightarrow f'(x)=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-24-TN
+	% Mức: TH
+	Đạo hàm của hàm số $y=f(x)=\dfrac{1}{x}$ trên các khoảng $(-\infty;0)$ và $(0;+\infty)$ bằng
+	\choice
+	{$y'=\dfrac{1}{x}$}
+	{$y'=0$}
+	{$y'=x$}
+	{\True $y'=-\dfrac{1}{x^{2}}$}
+	\loigiai{
+		Ta có $\lim\limits_{\Delta x\to0} \dfrac{f(x+\Delta x)-f(x)}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{\dfrac{1}{x+\Delta x}-\dfrac{1}{x}}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{-1}{(x+\Delta x)x}=-\dfrac{1}{x^{2}}$.Vậy $f'(x)=-\dfrac{1}{x^{2}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-25-TN
+	% Mức: TH
+	Đạo hàm của hàm số $y=f(x)=\sqrt{x}$ trên khoảng $(0;+\infty)$ bằng
+	\choice
+	{$y'=\dfrac{1}{\sqrt{x}}$}
+	{\True $y'=\dfrac{1}{2\sqrt{x}}$}
+	{$y'=\sqrt{x}$}
+	{$y'=0$}
+	\loigiai{
+		Ta có
+
+		$\lim\limits_{\Delta x\to0} \dfrac{f(x+\Delta x)-f(x)}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{\sqrt{x+\Delta x}-\sqrt{x}}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{1}{\sqrt{x+\Delta x}+\sqrt{x}}=\dfrac{1}{2\sqrt{x}}\Rightarrow f'(x)=\dfrac{1}{2\sqrt{x}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-26-TN
+	% Mức: TH
+	Giá trị của $m$ để hàm số $f(x)=\heva{&\dfrac{x^{2}-4}{x-2},\text{ khi }x\ne2\\&m\text{ khi }x=2}$ có đạo hàm tại $x=2$ bằng
+	\choice
+	{$m=3$}
+	{\True $m=4$}
+	{$m=1$}
+	{$m=2$}
+	\loigiai{
+		Ta dễ dàng chứng minh được $\lim\limits_{x\to2} \dfrac{x^{2}-4}{x-2}=4$.
+
+		Để hàm số liên tục tại $x=2$ thì $\lim\limits_{x\to2} f(x)=f(2)=4\Leftrightarrow m=4$.
+
+		Mặt khác $\lim\limits_{x\to2} \dfrac{f(x)-f(2)}{x-2}=\lim\limits_{x\to2} \dfrac{\dfrac{x^{2}-4}{x-2}-4}{x-2}=1$.
+
+		Vậy với $m=4$ thì hàm số đã cho có đạo hàm tại $x=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-27-TN
+	% Mức: TH
+	Cho hàm số $y=\heva{&x^{2}+ax+b\text{ khi }x\ge2\\&x^{3}-x^{2}-8x+10\text{ khi }x<2}$, biết hàm số có đạo hàm tại điểm $x=2$.
+
+	Giá trị của $ab$ bằng
+	\choice
+	{2}
+	{4}
+	{1}
+	{\True $-8$}
+	\loigiai{
+		Để hàm số có đạo hàm tại $x=2$ thì hàm số phải liên tục tại $x=2$.
+
+		Do đó $\lim\limits_{x\to2^{-}} \left(x^{3}-x^{2}-8x+10\right)=\lim\limits_{x\to2^{+}} \left(x^{2}+ax+b\right)\Leftrightarrow-2=4+2a+b\Leftrightarrow2a+b=-6$.
+
+		Hàm số có đạo hàm tại điểm $x=2$ nên
+
+		$\lim\limits_{x\to2^{-}} \dfrac{f(x)-f(2)}{x-2}=\lim\limits_{x\to2^{+}} \dfrac{f(x)-f(2)}{x-2}\Leftrightarrow4+a=0\Leftrightarrow a=-4$.
+
+		Suy ra $a=2$. Vậy $ab=-8$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D1-28-TN
+	% Mức: VD
+	Nếu hàm số $f(x)=\heva{&\dfrac{x^{4}-2x^{2}+1}{x+1}\text{ khi }x\ge-1\\&ax^{2}+ax+b\text{ khi }x<-1}$ có đạo hàm trên $\mathbb{R}$ thì giá trị $a+b$ là
+	\choice
+	{$-1$}
+	{\True 4}
+	{1}
+	{$-4$}
+	\loigiai{
+		Với $x\ne-1$ hàm số luôn có đạo hàm nên để hàm số có đạo hàm với mọi $x\in\mathbb{R}$ thì hàm số phải có đạo hàm tại $x=-1$.
+
+		Ta có: $\lim\limits_{x\to-1^{+}} \dfrac{x^{4}-2x^{2}+1}{x+1}=0;\lim\limits_{x\to-1^{-}} \left(ax^{2}+ax+b\right)=b$. Để hàm số liên tục tại $x=-1$ thì
+
+		$\lim\limits_{x\to1^{+}} f(x)=\lim\limits_{x\to1^{-}} f(x)=f(-1)=0\Leftrightarrow b=0$
+
+		Với $b=0;a\in\mathbb{R}$, ta có:
+
+		$\lim\limits_{x\to-1^{+}} \dfrac{f(x)-f(-1)}{x-(-1)}=\lim\limits_{x\to-1^{+}} \dfrac{\dfrac{x^{4}-2x^{2}+1}{x+1}-0}{x+1}=4;\lim\limits_{x\to-1^{-}} \dfrac{f(x)-f(-1)}{x-(-1)}=\lim\limits_{x\to-1^{-}} \dfrac{ax^{2}+ax-0}{x+1}=-a$.
+
+		Hàm số có đạo hàm tại điểm $x=0$ khi và chỉ khi:
+
+		$\lim\limits_{x\to-1^{+}} \dfrac{f(x)-f(0)}{x-(-1)}=\lim\limits_{x\to-1^{-}} \dfrac{f(x)-f(-1)}{x-(-1)}=4\Rightarrow a=-4$.
+
+		Vậy $a=-4,b=0\Rightarrow a+b=-4$.
+	}
+\end{ex}

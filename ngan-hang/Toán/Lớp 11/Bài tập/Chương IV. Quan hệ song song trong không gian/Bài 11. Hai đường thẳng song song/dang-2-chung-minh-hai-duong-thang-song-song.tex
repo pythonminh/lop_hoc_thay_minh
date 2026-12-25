@@ -1,0 +1,205 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IV. Quan hệ song song trong không gian
+% Bài: Bài 11. Hai đường thẳng song song · Chứng minh hai đường thẳng song song
+% Số câu: 10
+
+\section{Chứng minh hai đường thẳng song song}
+
+\begin{bt}
+	% ID: T11C4B11-D2-01-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ đáy $ABCD$ là hình thang với cạnh đáy $AB$ và $CD$ $(AB>CD)$. Gọi $M$, $N$ lần lượt là trung điểm của $SA$, $SB$.
+
+	a) Chứng minh $MN \parallel CD$
+
+	b) Tìm giao điểm $P$ của $SC$ và mặt phẳng $(AND)$. Kéo dài $AN$ và $DP$ cắt nhau tại I.
+
+	Chứng minh $SI \parallel AB \parallel CD$
+	\loigiai{
+		\begin{center}\includegraphics[width=0.71\textwidth]{images/t11-q2-image15.png}\end{center}
+		a) Ta có $MN$ là đường trung bình của tam giác $SAB$ suy ra $MN \parallel AB$. Mà $AB \parallel CD$ nên $MN \parallel CD$
+
+		b) Gọi $\{O\}=AC\cap BD,\{G\}=SO\cap DN$ và $\{P\}=AG\cap SC$
+
+		suy ra $\{P\}=SC\cap(ADN)$.
+
+		Ta có $AB \parallel CD$ nên $(SAB)\cap(SCD)=Sx$ sao cho Sx $\parallel$ $AB \parallel CD$
+
+		Theo đầu bài $\{I\}=AN\cap DP$ nên $I\in(SAB)$ và $I\in(SCD)\Rightarrow I\in Sx$
+
+		Từ đó ta có $SI \parallel AB \parallel CD$
+
+		Chú ý: Ta thấy $I=AN\cap DP$, nên I là điểm chung của hai mặt phẳng $(SAB)$ và $(SCD)$. Để chứng minh $SI \parallel AB \parallel CD$ ta sử dụng phương pháp chứng minh giao tuyến của hai mặt phẳng chứa hai đường thẳng song song và giao tuyến đó sẽ song song với hai đường thẳng đó.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B11-D2-02-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ đáy $ABCD$ là hình bình hành. Gọi $M$, $N$, $P$, $Q$ là các điểm lần lượt trên $BC$, $SC$, $SD$, $AD$ sao cho $MN \parallel BS$, $NP \parallel CD$, $MQ \parallel CD$
+
+	a) Chứng minh $PQ \parallel SA$
+
+	b) Gọi $K$ là giao điểm của $MN$ và $PQ$. Chứng minh $SK \parallel SD \parallel BC$
+	\loigiai{
+		\begin{center}\includegraphics[width=0.49\textwidth]{images/t11-q2-image16.png}\end{center}
+		a) Ta có $MN \parallel BS$ áp dụng định lý Ta-lét ta được $\dfrac{SN}{SC}=\dfrac{BM}{BC}$
+
+		Tương tự $\dfrac{SN}{SC}=\dfrac{SP}{SD}$ và $\dfrac{BM}{BC}=\dfrac{AQ}{AD}$
+
+		Từ đó ta có $\dfrac{AQ}{AD}=\dfrac{SP}{SD}\Rightarrow PQ\parallel SA$
+
+		b) Do $AD \parallel BC$ nên $(SAD)\cap(SBC)=Sx$ trong đó Sx $\parallel$ $AD \parallel BC$
+
+		Mặt khác $\{K\}=MN\cap QP$ nên $K$ là điểm chung của hai mặt phẳng $(SAD)$ và $(SBC)$ suy ra $K\in Sx$.
+
+		Vậy Sx $\parallel$ $AD \parallel BC$
+
+		Chú ý: Do $MN \parallel BS$, $NP \parallel CD$, $MQ \parallel CD$ ta có thể suy ra các tỉ số bằng nhau từ đó có thể suy ra được $PQ \parallel SA$ theo định lý Ta-lét đảo.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B11-D2-03-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật.
+
+	$SA=SB=a, SC=SD=a\sqrt{3}$. Gọi $E$, $G$ lần lượt là trung điểm của $SA$ và $SB$. $M$ là điểm tùy ý trên cạnh $BC$ (không trùng với $B$, $C$).
+
+	a) Xác định giao tuyến của các mặt phẳng $(SAB)$ và $(SCD)$; $(SAD)$ và $(SBC)$
+
+	b) Xác định giao tuyến của các mặt phẳng $(MEF)$ và $(ABCD)$
+	\loigiai{
+		\begin{center}\includegraphics[width=0.49\textwidth]{images/t11-q2-image17.png}\end{center}
+		a) Ta có
+
+		$\heva{&S\in(SAD)\cap(SCD)\\&AB\parallel CD,AB\subset(SAB),CD\subset(SCD)}$
+
+		$\Rightarrow(SAB)\cap(SCD)=Sx$, trong đó Sx $\parallel$ $AB \parallel CD$
+
+		Tương tự
+
+		$\heva{&S\in(SAD)\cap(SBC)\\&AD\parallel BC,AD\subset(SAD),BC\subset(SBC)}$
+
+		$\Rightarrow(SAD)\cap(SBC)=Sy$, trong đó Sy $\parallel$ $AD \parallel BC$.
+
+		b) Do $E$, $F$ lần lượt là trung điểm của $SA$, $SB$ nên $EF$ là đường trung bình của $\Delta SAB$
+
+		Do đó $EF \parallel AB$ và $EF=\dfrac{1}{2}AB$
+
+		Ta có $\heva{&M\in(MEF)\cap(ABCD)\\&EF\parallel AB\\&EF\subset(MEF),AB\subset(ABCD)}$
+
+		$\Rightarrow(MEF)\cap(ABCD)=Mt$ trong đó Mt $\parallel$ $AB \parallel CD$ hay $(MEF)\cap(ABCD)=MN$
+
+		(với $AD\cap Mt=\{N\}$ và $MN \parallel AB \parallel CD$).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B11-D2-04-TL
+	% Mức: TH
+	Cho hình chóp $S.ABC$. Gọi $G$ và $G'$ lần lượt là trọng tâm của tam giác $ABC$ và tam giác $SBC$. Chứng minh $GG'$ song song với $SA$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.47\textwidth]{images/t11-q2-image18.png}\end{center}
+		Gọi $M$ là trung điểm của $BC$ nên $\dfrac{MG}{MA}=\dfrac{1}{3};\dfrac{MG'}{MS}=\dfrac{1}{3}$ (tính chất của trọng tâm).
+
+		Xét $\Delta SAM$, có $\dfrac{MG}{MA}=\dfrac{MG'}{MS}$ theo định lí Ta-lét đảo suy ra $GG' \parallel SA$
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C4B11-D2-05-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Giao tuyến của mặt phẳng $(SAD)$ và mặt phẳng $(SBC)$ là đường thẳng song song với đường thẳng nào sau đây
+	\choice
+	{\True $AD$}
+	{$BD$}
+	{$AC$}
+	{$SC$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.61\textwidth]{images/t11-q2-image25.png}\end{center}
+		Ta có $\heva{&S\in(SAD)\cap(SBC)\\&AD\parallel BC}$
+
+		$\Rightarrow(SAD)\cap(SBC)=Sx$ sao cho Sx $\parallel$ $AD \parallel BC$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B11-D2-06-TN
+	% Mức: NB
+	Trong các mệnh đề sau, mệnh đề nào đúng?
+	\choice
+	{Hai đường thẳng lần lượt nằm trên hai mặt phẳng phân biệt thì chéo nhau}
+	{Hai đường thẳng không có điểm chung thì chéo nhau}
+	{\True Hai đường thẳng chéo nhau thì không có điểm chung}
+	{Hai đường thẳng phân biệt không song song thì chéo nhau}
+	\loigiai{
+		Vị trí tương đối giữa hai đường thẳng chéo nhau thì không có điểm chung
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B11-D2-07-TN
+	% Mức: NB
+	Cho tứ diện $ABCD$, gọi $G$ và $E$ lần lượt là trọng tâm của tam giác $ABD$ và $ABC$. Mệnh đề nào dưới đây đúng?
+	\choice
+	{$GE$ và $CD$ chéo nhau}
+	{\True $GE \parallel CD$}
+	{$GE$ cắt $AD$}
+	{$GE$ cắt $CD$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.53\textwidth]{images/t11-q2-image26.png}\end{center}
+		Gọi $F$ là trung điểm của $AB$.
+
+		Xét tam giác $FDC$ vì $\dfrac{FE}{FC}=\dfrac{FG}{FD}=\dfrac{1}{3}$ nên $EG \parallel CD$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B11-D2-08-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang, đáy lớn là $CD$. Gọi $M$ là trung điểm của $SA$, $N$ là giao điểm của cạnh $SB$ và mặt phẳng $(MCD)$. Mệnh đề nào sau đây đúng?
+	\choice
+	{$MN$ và $SD$ cắt nhau}
+	{\True $MN \parallel CD$}
+	{$MN$ và $SC$ cắt nhau}
+	{$MN$ và $CD$ chéo nhau}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.60\textwidth]{images/t11-q2-image27.png}\end{center}
+		Ta có:
+
+		$\left.\begin{array}{l}MN=(MCD)\cap(SAB)\\AB\subset(SAB)\\CD\subset(MCD)\\AB\parallel CD\end{array}\right\}\Rightarrow MN\parallel CD$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B11-D2-09-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$. Gọi I, $J$ lần lượt là trung điểm của $AB$ và $BC$. Giao tuyến của hai mặt phẳng $(SAC)$ và $(SIJ)$ là một đường thẳng song song với
+	\choice
+	{đường thẳng $AD$}
+	{đường thẳng $AB$}
+	{\True đường thẳng $AC$}
+	{đường thẳng $BD$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.67\textwidth]{images/t11-q2-image28.png}\end{center}
+		Xét hai mặt phẳng $(SAC)$ và $(SIJ)$ ta có $S$ là điểm chung $IJ \parallel AC$ (đường trung bình trong tam giác).
+
+		Suy ra giao tuyến của hai mặt phẳng $(SAC)$ và $(SIJ)$ là một đường thẳng qua $S$ song song với $AC$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B11-D2-10-TN
+	% Mức: NB
+	Cho tứ diện $ABCD$. Có bao nhiêu cặp đường thẳng chéo nhau?
+	\choice
+	{\True 3}
+	{4}
+	{5}
+	{2}
+	\loigiai{
+		Các cặp đường thẳng chéo nhau trong tứ diện $ABCD$ là: $AB$ và $CD$; $AD$ và $BC$; $AC$ và $BD$
+	}
+\end{ex}

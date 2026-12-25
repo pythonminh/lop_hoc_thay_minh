@@ -1,0 +1,224 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chuyên đề 1. Phép biến hình phẳng
+% Bài: Bài 7. Phép đồng dạng · Tìm ảnh của một điểm, một hình qua phép đồng dạng
+% Số câu: 12
+
+\section{Tìm ảnh của một điểm, một hình qua phép đồng dạng}
+
+\begin{bt}
+	% ID: T11CD1B7-D1-01-TL
+	% Mức: VD
+	Trong mặt phẳng $Oxy$ cho đường thẳng $d$ có phương trình $x+y-2=0$. Viết phương trình đường thẳng $d'$ là ảnh của $d$ qua phép đồng dạng có được bằng cách thực hiện liên tiếp phép vị tự tâm $I(-1;-1)$, tỉ số $k=\dfrac{1}{2}$ và phép quay tâm $O$ góc.
+	\loigiai{
+		Gọi $d_{1}$ là ảnh của $d$ qua phép vị tự tâm $I(-1;-1)$, tỉ số $k=\dfrac{1}{2}$.
+
+		Vì $d_{1}$ song song hoặc trùng với $d$ nên phương trình của $d_{1}$ có dạng: $x+y+c=0$
+
+		Lấy $M(1;1)$ thuộc $d$ thì ảnh của nó qua phép vị tự nói trên là $M'(x';y')\in d_{1}$
+
+		Ta có: $\heva{&x'=kx+(1-k)x_{0}\\&y'=ky+(1-k)y_{0}}\Leftrightarrow\heva{&x'=\dfrac{1}{2}\cdot1+\left(1-\dfrac{1}{2}\right)\cdot(-1)\\&y'=\dfrac{1}{2}\cdot1+\left(1-\dfrac{1}{2}\right)\cdot(-1)}\Rightarrow\heva{&x'=0\\&y'=0}\Rightarrow M'\equiv O$.
+
+		Vậy phương trình của $d_{1}:x+y=0$.
+
+		Ảnh của $d_{1}$ qua phép quay tâm $O$ góc $-45^\circ$ là đường thẳng $Oy$.
+
+		Vậy phương trình của $d'$ là $x=0$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11CD1B7-D1-02-TN
+	% Mức: TH
+	Trong mặt phẳng tọa độ $Oxy$ cho đường tròn $(C)$ có phương trình $(x-2)^{2}+(y-2)^{2}=4$. Phép đồng dạng có được bằng cách thực hiện liên tiếp các phép vị tự tâm $O$ tỉ số $k=\dfrac{1}{2}$ và phép quay tâm $O$ góc $90^\circ$ sẽ biến $(C)$ thành đường tròn nào trong các đường tròn sau?
+	\choice
+	{$(x-2)^{2}+(y-2)^{2}=1$}
+	{$(x-1)^{2}+(y-1)^{2}=1$}
+	{$(x+2)^{2}+(y-1)^{2}=1$}
+	{\True $(x+1)^{2}+(y-1)^{2}=1$}
+	\loigiai{
+		Đường tròn $(C)$ có tâm $I(2;2)$, bán kính $R=2$
+
+		Suy ra phép vị $V_{\left(O;\frac{1}{2}\right)}$ tự biến $(C)$ thành $(C')$ tâm $I'(1;1)$, bán kính $R'=1$
+
+		Phép quay $Q_{\left(O;90^\circ\right)}$ biến $(C')$ thành $(C'')$ có tâm $I''(-1;1)$, bán kính $R''=R'=1$
+
+		Vậy phương trình đường tròn $(C'')$ là $(x+1)^{2}+(y-1)^{2}=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B7-D1-03-TN
+	% Mức: TH
+	Trong các mệnh đề sau, mệnh đề nào \textbf{sai}?
+	\choice
+	{Phép dời hình là một phép đồng dạng}
+	{Phép vị tự là một phép đồng dạng}
+	{Phép quay là một phép đồng dạng}
+	{\True Phép đồng dạng là phép dời hình}
+	\loigiai{
+		Phép đồng dạng tỉ số $k\ne1$ không bảo toàn khoảng cách nên không là phép dời hình.
+
+		Phép dời hình (trong đó có phép quay) là phép đồng dạng tỉ số $1$; phép vị tự tỉ số $k$ là phép đồng dạng tỉ số $|k|$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B7-D1-04-TN
+	% Mức: NB
+	Trong các mệnh đề sau, mệnh đề nào sai?
+	\choice
+	{Phép vị tự là phép đồng dạng}
+	{Phép dời hình là phép đồng dạng tỉ số 1}
+	{\True Phép dời hình là phép vị tự}
+	{Phép quay là phép dời hình}
+	\loigiai{
+		Phép dời hình nói chung không phải là phép vị tự, chẳng hạn phép tịnh tiến theo vectơ khác $\overrightarrow0$ không có điểm bất động nào nên không là phép vị tự.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B7-D1-05-TN
+	% Mức: NB
+	Phép vị tự tỉ số $k=-2$ là phép đồng dạng tỉ số bằng bao nhiêu?
+	\choice
+	{1}
+	{$-1$}
+	{\True 2}
+	{$-2$}
+	\loigiai{
+		Phép vị tự tỉ số $k$ là phép đồng dạng tỉ số $|k|$. Với $k=-2$, tỉ số đồng dạng là $2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B7-D1-06-TN
+	% Mức: NB
+	Trong hệ tọa độ $Oxy$ cho điểm $A(4;3)$. Ảnh của $A$ có được bằng cách thực hiện liên tiếp qua phép vị tự tâm $O$ tỉ số 2 và phép tịnh tiến theo vectơ $\overrightarrow{v}(-3;2)$ là:
+	\choice
+	{$(1;5)$}
+	{$(8;5)$}
+	{\True $(5;8)$}
+	{$(8;6)$}
+	\loigiai{
+		Phép vị tự tâm $O$ tỉ số $2$ biến $A(4;3)$ thành $A_1(8;6)$.
+
+		Phép tịnh tiến theo $\overrightarrow v(-3;2)$ biến $A_1$ thành $A_2(5;8)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B7-D1-07-TN
+	% Mức: TH
+	Trong mặt phẳng $Oxy$ cho đường thẳng $d$ có phương trình $2x-y=0$. Phép đồng dạng có được bằng cách thực hiện liên tiếp vị tự tâm $O$ tỉ số $k=-2$ và phép đối xứng qua trục $Oy$ sẽ biến $d$ thành đường thẳng nào trong các đường thẳng sau?
+	\choice
+	{$2x-y=0$}
+	{\True $2x+y=0$}
+	{$4x-y=0$}
+	{$2x+y-2=0$}
+	\loigiai{
+		Tâm vị tự $O$ thuộc đường thẳng $d$ nên $d=V_{(O;-2)}(d)$.
+
+		$d'=\text{Đ}_{Oy}(d)$ có phương trình là: $\heva{&x'=-x\\&y'=y}\Leftrightarrow\heva{&x=-x'\\&y=y'}$.
+
+		Mà $2x-y=0$ nên $2(-x')-y'=0\Leftrightarrow2x'+y'=0$
+
+		Vậy qua phép đồng dạng đường thẳng $d$ biến thành đường thẳng $(d')$ có phương trình $2x+y=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B7-D1-08-TN
+	% Mức: TH
+	Trong mặt phẳng với hệ trục tọa độ $Oxy$, cho hai đường tròn $(C)$ và $(C')$ có phương trình lần lượt là $x^{2}+y^{2}-4y-5=0$ và $x^{2}+y^{2}-2x+2y-14=0$. Biết $(C')$ là ảnh của $(C)$ qua phép đồng dạng tỉ số $k$, khi đó giá trị $k$ bằng:
+	\choice
+	{\True $\dfrac{4}{3}$}
+	{$\dfrac{3}{4}$}
+	{$\dfrac{9}{16}$}
+	{$\dfrac{16}{9}$}
+	\loigiai{
+		$(C)$ có tâm $I(0;2)$, bán kính $R=3$.
+
+		$(C')$ có tâm $I(-1;-1)$, bán kính $R=4$.
+
+		Ta có $(C')$ là ảnh của $(C)$ qua phép đồng dạng tỉ số $k$ thì $4=k\cdot3\Leftrightarrow k=\dfrac{4}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B7-D1-09-TN
+	% Mức: TH
+	Trong mặt phẳng $Oxy$ cho đường tròn $(C):x^{2}+y^{2}-6x+4y-23=0$. Phương trình đường tròn $(C')$ là ảnh của đường tròn $(C)$ qua phép đồng dạng có được bằng cách thực hiện liên tiếp phép tịnh tiến theo vectơ $\overrightarrow{v}(3;5)$ và phép vị tự $V_{\left(O;\frac{1}{3}\right)}$ là:
+	\choice
+	{\True $(C'):(x+2)^{2}+(y+1)^{2}=4$}
+	{$(C'):(x+2)^{2}+(y+1)^{2}=36$}
+	{$(C'):(x+2)^{2}+(y+1)^{2}=6$}
+	{$(C'):(x-2)^{2}+(y-1)^{2}=2$}
+	\loigiai{
+		Đường tròn $(C)$ có tâm $I(3;-2)$ và bán kính $R=\sqrt{9+4+23}=6$.
+
+		$T_{\overrightarrow{v}}(I(3;-2))=I'(x';y')$ với $\overrightarrow{v}=(3;5)$
+
+		Dựa vào biểu thức tọa độ của phép tịnh tiến ta có $\heva{&x'=3+3=6\\&y'=-2+5=3}\Rightarrow I'(6;3)$.
+
+		Ta có: $R'=\dfrac{1}{3}R=2$
+
+		Vậy phương trình đường tròn $(C'):(x+2)^{2}+(y+1)^{2}=4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B7-D1-10-TN
+	% Mức: TH
+	Trong mặt phẳng $Oxy$ cho điểm $M(0;3)$. Tìm tọa độ điểm $M'$ là ảnh của $M$ qua phép đồng dạng có được bằng cách thực hiện liên tiếp phép quay tâm $O$ góc quay $-90^\circ$ và phép vị tự tâm $O$, tỉ số $k=5$.
+	\choice
+	{\True $M'(15;0)$}
+	{$M'(0;15)$}
+	{$M'(0;-15)$}
+	{$M'(-15;0)$}
+	\loigiai{
+		$Q_{\left(O;-90^\circ\right)}(M(x;y))=M_{1}\left(x_{1};y_{1}\right);V_{(O;5)}\left(M_{1}\right)=M'(x';y')$
+
+		Ta có $Q_{\left(O;-90^\circ\right)}(M)=M_{1}\Leftrightarrow\heva{&OM=OM_{1}\\&\left(OM,OM_{1}\right)=-90^\circ}\Leftrightarrow\heva{&x_{1}=3\\&y_{1}=0}\Rightarrow M_{1}(3;0)$.
+
+		Lại có $V_{(O;5)}\left(M_{1}\right)=M'\Leftrightarrow\overrightarrow{OM'}=5\overrightarrow{OM_{1}}\Leftrightarrow\heva{&x'=15\\&y'=0}\Rightarrow M'(15;0)$
+
+		Vậy ảnh của $M$ qua phép đồng dạng là $M'(15;0)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B7-D1-11-TN
+	% Mức: TH
+	Trong mặt phẳng $Oxy$ cho điểm $N(-6;0)$. Ảnh của $N$ qua phép đồng dạng có được bằng cách thực hiện liên tiếp phép quay tâm $O$ góc quay $90^\circ$ và phép vị tự tâm $O$, tỉ số $k=-3$ là:
+	\choice
+	{$N'(-18;0)$}
+	{\True $N'(0;18)$}
+	{$N'(0;-18)$}
+	{$N'(0;-6)$}
+	\loigiai{
+		$Q_{\left(O;90^\circ\right)}(N(x;y))=N_{1}\left(x_{1};y_{1}\right);V_{(O;-3)}\left(N_{1}\right)=N'(x';y')$.
+
+		Ta có $Q_{\left(O;90^\circ\right)}\ (N)=N_{1}\Leftrightarrow\heva{&ON=ON_{1}\\&\left(ON,ON_{1}\right)=90^\circ}\Leftrightarrow\heva{&x_{1}=0\\&y_{1}=-6}\Rightarrow N_{1}(0;-6)$.
+
+		Lại có $V_{(O;-3)}\left(N_{1}\right)=N'\Leftrightarrow\overrightarrow{ON'}=5\overrightarrow{ON_{1}}\Leftrightarrow\heva{&x'=0\\&y'=18}\Rightarrow N'(0;18)$.
+
+		Vậy ảnh của $N$ qua phép đồng dạng là $N'(0;18)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B7-D1-12-TN
+	% Mức: TH
+	Cho $\Delta ABC$ đều cạnh 2. Qua ba phép đồng dạng liên tiếp: Phép tịnh tiến $T_{\overrightarrow{BC}}$, phép quay $Q\left(B;60^\circ\right)$, phép vị tự $V_{(A;3)}$ thì $\Delta ABC$ biến thành $\Delta A_{1}B_{1}C_{1}$. Diện tích $\Delta A_{1}B_{1}C_{1}$ là:
+	\choice
+	{$5\sqrt{2}$}
+	{\True $9\sqrt{3}$}
+	{$9\sqrt{2}$}
+	{$5\sqrt{3}$}
+	\loigiai{
+		Do phép tịnh tiến và phép quay bảo toàn khoảng cách giữa các điểm nên qua liên tiếp các phép tịnh tiến $T_{\overrightarrow{BC}}$, phép quay $Q\left(B;60^\circ\right)$, phép vị tự $V_{(A;3)},\Delta ABC$ biến thành $\Delta A_{1}B_{1}C_{1}$ thì $A_{1}B_{1}=3AB=6$
+
+		Vì $\Delta A_{1}B_{1}C_{1}$ có cạnh bằng 6 nên $S_{\Delta A_{1}B_{1}C_{1}}=\dfrac{6^{2}\sqrt{3}}{4}=9\sqrt{3}$ (đơn vị diện tích).
+	}
+\end{ex}

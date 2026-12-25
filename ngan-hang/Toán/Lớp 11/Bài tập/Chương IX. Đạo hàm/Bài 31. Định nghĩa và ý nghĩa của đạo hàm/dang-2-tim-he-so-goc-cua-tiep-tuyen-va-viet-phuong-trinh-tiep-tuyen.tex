@@ -1,0 +1,263 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 31. Định nghĩa và ý nghĩa của đạo hàm · Tìm hệ số góc của tiếp tuyến và viết phương trình tiếp tuyến tại một điểm
+% Số câu: 14
+
+\section{Tìm hệ số góc của tiếp tuyến và viết phương trình tiếp tuyến tại một điểm}
+
+\begin{bt}
+	% ID: T11C9B31-D2-01-TL
+	% Mức: TH
+	Tìm hệ số góc của tiếp tuyến của parabol $y=x^{2}$ tại $x=1$.
+	\loigiai{
+		Ta có $\lim\limits_{\Delta x\to0} \dfrac{(1+\Delta x)^{2}-(1)^{2}}{\Delta x}=\lim\limits_{\Delta x\to0} (2+\Delta x)=2$.
+
+		Vậy hệ số góc là $k=y'(1)=2$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D2-02-TL
+	% Mức: VD
+	Cho hàm số $y=x^{3}$. Tìm hệ số góc của tiếp tuyến tại giao điểm của đồ thị với đường thẳng
+
+	$y=3x-2$.
+	\loigiai{
+		Phương trình hoành độ giao điểm của đồ thị hàm số $y=x^{3}$ và đường thẳng $y=3x-2$ là
+
+		$x^{3}-3x+2=0\Leftrightarrow\hoac{&x=1\\&x=-2}$.
+
+		Tại $x=1$ ta có $\lim\limits_{\Delta x\to0} \dfrac{(1+\Delta x)^{3}-(1)^{3}}{\Delta x}=\lim\limits_{\Delta x\to0} \left((\Delta x)^{2}+3\Delta x+3\right)=3$.
+
+		Hệ số góc $k_{1}=y'(1)=3$.
+
+		Tại $x=-2$ ta có $\lim\limits_{\Delta x\to0} \dfrac{(-2+\Delta x)^{3}-(-2)^{3}}{\Delta x}=\lim\limits_{\Delta x\to0} \left((\Delta x)^{2}-6\Delta x+12\right)=12$.
+
+		Hệ số góc $k_{2}=y'(-2)=12$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D2-03-TL
+	% Mức: TH
+	Viết phương trình tiếp tuyến của đồ thị hàm số $y=-x^{3}$ tại điểm có tung độ bằng 27.
+	\loigiai{
+		Ta có: $y=27\Rightarrow x=-3$.
+
+		$\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{-(-3+\Delta x)^{3}+27}{\Delta x}=\lim\limits_{\Delta x\to0} \left(-(\Delta x)^{2}+9\Delta x-27\right)=-27$
+
+		$\Rightarrow k=y'(-3)=-27$
+
+		Phương trình tiếp tuyến $y-27=-27(x+3)\Leftrightarrow y=-27x-54$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D2-04-TL
+	% Mức: VD
+	Viết phương trình tiếp tuyến của đồ thị hàm số $y=\dfrac{x}{x-1}$, biết hệ số góc của tiếp tuyến bằng $-\dfrac{1}{9}$.
+	\loigiai{
+		Gọi $M\left(x_{0};y_{0}\right)$ là tọa độ tiếp điểm. Ta có:
+
+		$f'\left(x_{0}\right)=\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{-1}{\left(x_{0}+\Delta x-1\right)\left(x_{0}-1\right)}=\dfrac{-1}{\left(x_{0}-1\right)^{2}}$
+
+		$f'\left(x_{0}\right)=k=-\dfrac{1}{9}\Leftrightarrow-\dfrac{1}{\left(x_{0}-1\right)^{2}}=-\dfrac{1}{9}\Leftrightarrow\left(x_{0}-1\right)^{2}=9\Leftrightarrow\hoac{&x_{0}=4\\&x_{0}=-2}$.
+
+		Với $x_{0}=4$ ta có $y_{0}=\dfrac{4}{3}$, phương trình tiếp tuyến tại $\left(4;\dfrac{4}{3}\right)$ là
+
+		$y=-\dfrac{1}{9}(x-4)+\dfrac{4}{3}\Leftrightarrow y=-\dfrac{1}{9}x+\dfrac{16}{9}$.
+
+		Với $x_{0}=-2$ ta có $y_{0}=\dfrac{2}{3}$, phương trình tiếp tuyến tại $\left(-2;\dfrac{2}{3}\right)$ là
+
+		$y=-\dfrac{1}{9}(x+2)+\dfrac{2}{3}\Leftrightarrow y=-\dfrac{1}{9}x+\dfrac{4}{9}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D2-05-TL
+	% Mức: TH
+	Chứng minh rằng để đường thẳng $(d):y=ax+b$ là tiếp tuyến của đồ thị hàm số $(G):y=f(x)$ tại điểm $\left(x_{0};f\left(x_{0}\right)\right)$ thì điều kiện cần và đủ là $\heva{&a=f'\left(x_{0}\right)\\&ax_{0}+b=f\left(x_{0}\right)}$.
+	\loigiai{
+		Đường thẳng $y=ax+b$ là tiếp tuyến của đồ thị $(G):y=f(x)$ tại điểm $\left(x_{0};f\left(x_{0}\right)\right)$ khi và chỉ khi đồng thời xảy ra
+
+		$(d)$ và $(G)$ cùng đi qua điểm $\left(x_{0};f\left(x_{0}\right)\right)$ tức là $ax_{0}+b=f\left(x_{0}\right)$.
+
+		Hệ số góc của $(d)$ bằng đạo hàm của $f$ tại $x_{0}$, tức là $a=f'\left(x_{0}\right)$.
+
+		Từ đó suy ra điều cần chứng minh.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C9B31-D2-06-TN
+	% Mức: VD
+	Cho đồ thị của hàm số $f(x)$ trên khoảng $(a;b)$. Biết rằng tại các điểm $M_{1};M_{2};M_{3}$, đồ thị hàm số có tiếp tuyến được thể hiện như hình vẽ. Dựa vào hình vẽ hãy xét dấu của $f'\left(x_{1}\right),f'\left(x_{2}\right),f'\left(x_{3}\right)$.
+	\begin{center}\includegraphics[width=0.55\textwidth]{images/t11-e1-image2.png}\end{center}
+	\choice
+	{$f'\left(x_{1}\right)<0,f'\left(x_{2}\right)=0,f'\left(x_{3}\right)>0$}
+	{$f'\left(x_{1}\right)>0,f'\left(x_{2}\right)=0,f'\left(x_{3}\right)<0$}
+	{\True $f'\left(x_{1}\right)=0,f'\left(x_{2}\right)>0,f'\left(x_{3}\right)<0$}
+	{$f'\left(x_{1}\right)<0,f'\left(x_{2}\right)>0,f'\left(x_{3}\right)=0$}
+	\loigiai{
+		Đồ thị hàm số có tiếp tuyến tại các điểm $M_{1};M_{2};M_{3}$ nên hàm số $f(x)$ có đạo hàm tại các điểm $x_{1},x_{2},x_{3}$.
+
+		Dựa vào đồ thị ta thấy:
+
+		+) Tiếp tuyến tại điểm $M_{1}$ là một đường thẳng song song với trục hoành nên hệ số góc của tiếp tuyến bằng 0. Suy ra $f'\left(x_{1}\right)=0$.
+
+		+) Tiếp tuyến tại điểm $M_{2}$ là một đường thẳng đi từ trái sang phải nên hệ số góc của tiếp tuyến là một số dương. Suy ra $f'\left(x_{2}\right)>0$.
+
+		+) Tiếp tuyến tại điểm $M_{3}$ là một đường thẳng đi xuống từ trái sang phải nên hệ số góc của tiếp tuyến là một số âm. Suy ra $f'\left(x_{3}\right)<0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D2-07-TN
+	% Mức: TH
+	Viết phương trình tiếp tuyến của đồ thị hàm số $y=\dfrac{1}{x}$ tại điểm có hoành độ là $-1$.
+	\choice
+	{\True $x+y+2=0$}
+	{$y=x+2$}
+	{$y=x-2$}
+	{$y=-x+2$}
+	\loigiai{
+		Ta có $x=-1\Rightarrow y=-1$. Khi đó $\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{1}{-1+\Delta x}=-1\Rightarrow k=y'(-1)=-1$.
+
+		Phương trình tiếp tuyến: $y=-x-2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D2-08-TN
+	% Mức: TH
+	Tiếp tuyến của đồ thị hàm số $y=-x^{3}+3x-2$ tại điểm có hoành độ bằng 2 song song với đường thẳng $y=ax+b$. Giá trị $a+b$ bằng
+	\choice
+	{\True 5}
+	{6}
+	{4}
+	{$-1$}
+	\loigiai{
+		Ta có $y_{0}=y(2)=-4$. Hệ số góc của tiếp tuyến là
+
+		$y'(2)=\lim\limits_{x\to2} \dfrac{f(x)-f(2)}{x-2}=\lim\limits_{x\to2} \dfrac{-x^{3}+3x-2+4}{x-2}=\lim\limits_{x\to2} \left(-x^{2}-2x-1\right)=-9$.
+
+		Phương trình tiếp tuyến tại điểm có hoành độ bằng 2 là $y=-9x+14$. Vậy $a=-9;b=14\Rightarrow a+b=5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D2-09-TN
+	% Mức: TH
+	Viết phương trình tiếp tuyến của đồ thị hàm số $y=\dfrac{1}{x}$ biết hệ số góc của tiếp tuyến bằng $-\dfrac{1}{4}$.
+	\choice
+	{$x+4y-1=0$ và $x+4y+1=0$}
+	{\True $x+4y-4=0$ và $x+4y+4=0$}
+	{$y=-\dfrac{1}{4}x-4$ và $y=-\dfrac{1}{4}x+4$}
+	{$y=-\dfrac{1}{4}x$}
+	\loigiai{
+		Gọi $M\left(x_{0};y_{0}\right)$ là tọa độ tiếp điểm
+
+		$\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{-1}{\left(x_{0}+\Delta x\right)x_{0}}=-\dfrac{1}{x_{0}^{2}}$;
+
+		$f'\left(x_{0}\right)=k\Leftrightarrow-\dfrac{1}{x_{0}^{2}}=-\dfrac{1}{4}\Leftrightarrow x_{0}^{2}=4\Leftrightarrow x=\pm2$.
+
+		Với $x_{0}=2\Rightarrow y_{0}=\dfrac{1}{2}$, phương trình tiếp tuyến tại $\left(2;\dfrac{1}{2}\right)$ là $y=-\dfrac{1}{4}x+1\Leftrightarrow x+4y-4=0$.
+
+		Với $x_{0}=-2\Rightarrow y_{0}=-\dfrac{1}{2}$, phương trình tiếp tuyến tại $\left(-2;-\dfrac{1}{2}\right)$ là
+
+		$y=-\dfrac{1}{4}x-1\Leftrightarrow x+4y+4=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D2-10-TN
+	% Mức: NB
+	Hệ số góc của tiếp tuyến của parabol $y=x^{2}$ tại $x=\dfrac{1}{2}$ là
+	\choice
+	{0}
+	{\True 1}
+	{$\dfrac{1}{4}$}
+	{$-\dfrac{1}{2}$}
+	\loigiai{
+		Ta có $\lim\limits_{\Delta x\to0} \dfrac{\left(\dfrac{1}{2}+\Delta x\right)^{2}-\left(\dfrac{1}{2}\right)^{2}}{\Delta x}=\lim\limits_{\Delta x\to0} (1+\Delta x)=1$.
+
+		Hệ số góc $k=y'\left(\dfrac{1}{2}\right)=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D2-11-TN
+	% Mức: TH
+	Hệ số góc của tiếp tuyến của parabol $y=x^{2}$ tại giao điểm của parabol với đường thẳng $y=3x-2$ bằng
+	\choice
+	{1 và 2}
+	{1 và 4}
+	{\True 2 và 4}
+	{1 và 3}
+	\loigiai{
+		Phương trình hoành độ giao điểm: $x^{2}-3x+2=0\Leftrightarrow\heva{&x=1\\&x=2}$.
+
+		Tại $x=1:\lim\limits_{\Delta x\to0} \dfrac{(1+\Delta x)^{2}-(1)^{2}}{\Delta x}=\lim\limits_{\Delta x\to0} (2+\Delta x)=2$.
+
+		Hệ số góc $k_{1}=y'(1)=2$.
+
+		Tại $x=2:\lim\limits_{\Delta x\to0} \dfrac{(2+\Delta x)^{2}-(2)^{2}}{\Delta x}=\lim\limits_{\Delta x\to0} (4+\Delta x)=4$.
+
+		Hệ số góc $k_{2}=y'(2)=4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D2-12-TN
+	% Mức: TH
+	Phương trình tiếp tuyến của đường cong $y=x^{3}$ tại điểm $(-1;-1)$ là
+	\choice
+	{$y=-3x-4$}
+	{$y=-1$}
+	{$y=3x-2$}
+	{\True $y=3x+2$}
+	\loigiai{
+		$\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \left(3-3\Delta x+(\Delta x)^{2}\right)=3\Rightarrow k=y'(-1)=3$.
+
+		Phương trình tiếp tuyến: $y+1=3(x+1)\Leftrightarrow y=3x+2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D2-13-TN
+	% Mức: TH
+	Phương trình tiếp tuyến của đường cong $y=x^{3}$ tại điểm có tung độ bằng 8 là
+	\choice
+	{$y=-12x+16$}
+	{$y=8$}
+	{$y=12x-24$}
+	{\True $y=12x-16$}
+	\loigiai{
+		$y=8\Rightarrow x=2$
+
+		$\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \left(12+6\Delta x+(\Delta x)^{2}\right)=12$
+
+		$\Rightarrow k=y'(2)=12$
+
+		Phương trình tiếp tuyến: $y-8=12(x-2)\Leftrightarrow y=12x-16$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D2-14-TN
+	% Mức: NB
+	Phương trình tiếp tuyến của đường cong $y=\dfrac{1}{x}$ tại điểm có hoành độ bằng $-1$ là
+	\choice
+	{\True $x+y+2=0$}
+	{$y=x+2$}
+	{$y=x-2$}
+	{$y=-x+2$}
+	\loigiai{
+		Ta có $x=-1\Rightarrow y=-1$.
+
+		$\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{1}{-1+\Delta x}=-1\Rightarrow k=y'(-1)=-1$.
+
+		Phương trình tiếp tuyến: $y=-x-2$.
+	}
+\end{ex}

@@ -1,0 +1,319 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 7. Cấp số nhân · Chứng minh một dãy số là cấp số nhân
+% Số câu: 19
+
+\section{Chứng minh một dãy số là cấp số nhân}
+
+\begin{bt}
+	% ID: T11C2B7-D1-01-TL
+	% Mức: TH
+	Xét trong các dãy số sau, dãy số nào là cấp số nhân? Tìm công bội của cấp số nhân đó
+
+	a) $u_{n}=(-4)^{2n+1}$
+
+	b) $u_{n}=(-7)^{n}\cdot5^{3n-1}$
+	\loigiai{
+		a) Ta có $\dfrac{u_{n+1}}{u_{n}}=\dfrac{(-4)^{2n+3}}{(-4)^{2n+1}}=(-4)^{2}=16$ là số không đổi nên $\left(u_{n}\right)$ là cấp số nhân với công bội $q=16$
+
+		b) Ta có $\dfrac{u_{n+1}}{u_{n}}=\dfrac{(-7)^{n+1}\cdot5^{3(n+1)-1}}{(-7)^{n}\cdot5^{3n-1}}=-7\cdot5^{3}=-875$ không đổi nên $\left(u_{n}\right)$ là cấp số nhân với công bội $q=-875$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B7-D1-02-TL
+	% Mức: VD
+	Xét trong các dãy số sau, dãy số nào là cấp số nhân? Tìm công bội của cấp số nhân đó
+
+	a) $\heva{&u_{1}=3\\&u_{n+1}=\dfrac{9}{u_{n}}}$
+
+	b) $\heva{&u_{1}=2\\&u_{n+1}=u_{n}^{2}}$
+	\loigiai{
+		Ta có $\dfrac{u_{n+1}}{u_{n}}=\dfrac{\dfrac{9}{u_{n}}}{\dfrac{9}{u_{n-1}}}=\dfrac{u_{n-1}}{u_{n}}\Rightarrow u_{n+1}=u_{n-1},\forall n\ge2$
+
+		Do đó có $\heva{&u_{1}=u_{3}=u_{5}=...=u_{2n+1}...\\&u_{2}=u_{4}=u_{6}=...=u_{2n}=...}$
+
+		$\begin{array}{c}(1)\\(2)\end{array}$
+
+		Theo đề bài ta có $u_{1}=3\Rightarrow u_{2}=\dfrac{9}{u_{1}}=3$
+
+		(3)
+
+		Từ (1), (2), (3) suy ra $u_{1}=u_{2}=u_{3}=u_{4}=u_{5}=...=u_{2n}=u_{2n+1}$...
+
+		Do đó $\left(u_{n}\right)$ là cấp số nhân với công bội $q=1$
+
+		b) Ta có $u_{2}=u_{1}^{2}=4,u_{3}=u_{2}^{2}=16,u_{4}=u_{3}^{2}=256$
+
+		suy ra $\dfrac{u_{2}}{u_{1}}=\dfrac{4}{2}=2$ và $\dfrac{u_{4}}{u_{3}}=\dfrac{256}{16}=16\Rightarrow\dfrac{u_{2}}{u_{1}}\ne\dfrac{u_{4}}{u_{3}}$
+
+		Do đó $\left(u_{n}\right)$ không là cấp số nhân
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B7-D1-03-TL
+	% Mức: TH
+	Cho $\left(u_{n}\right)$ là cấp số nhân có công bội $q\ne0;u_{1}\ne0$. Chứng minh rằng dãy số $\left(v_{n}\right)$ với $v_{n}=u_{n}\cdot u_{2n}$ cũng là một cấp số nhân
+	\loigiai{
+		Ta có $\dfrac{v_{n}}{v_{n-1}}=\dfrac{u_{n}\cdot u_{2n}}{u_{n-1}\cdot u_{2(n-1)}}=\dfrac{u_{1}\cdot q^{n-1}\cdot u_{1}\cdot q^{2n-1}}{u_{1}\cdot q^{n-2}\cdot u_{1}\cdot q^{2n-3}}=q^{3}$ nên $\left(v_{n}\right)$ là cấp số nhân với công bội là $q^{3}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B7-D1-04-TL
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ được xác định bởi $\heva{&u_{1}=2\\&u_{n+1}=4u_{n}+9},\forall n\ge1$. Chứng minh rằng dãy số $\left(v_{n}\right)$ xác định bởi $v_{n}=u_{n}+3,\forall n\ge1$ là một cấp số nhân. Hãy xác định số hạng đầu và công bội của cấp số nhân đó
+	\loigiai{
+		Ta có $v_{n}=u_{n}+3$
+
+		(1) $\Rightarrow v_{n+1}=u_{n+1}+3$
+
+		(2)
+
+		Theo đề ra $u_{n+1}=4u_{n}+9\Rightarrow u_{n+1}+3=4\left(u_{n}+3\right)$
+
+		(3)
+
+		Thay (1) và (2) vào (3) ta được $v_{n+1}=4v_{n},\forall n\ge1\Rightarrow\dfrac{v_{n+1}}{v_{n}}=4$ (không đổi)
+
+		Suy ra $\left(v_{n}\right)$ là cấp số nhân với công bội $q=4$ và số hạng đầu $v_{1}=u_{1}+3=5$
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C2B7-D1-05-TN
+	% Mức: NB
+	Trong các dãy số sau, dãy số nào là cấp số nhân?
+	\choice
+	{$\heva{&u_{1}=\dfrac{1}{2}\\&u_{n+1}=u_{n}^{2}}$}
+	{$u_{n+1}=nu_{n}$}
+	{\True $\heva{&u_{1}=2\\&u_{n+1}=-5u_{n}}$}
+	{$u_{n+1}=u_{n+1}-3$}
+	\loigiai{
+		Ta có $\heva{&u_{1}=2\\&u_{n+1}=-5u_{n}}\Rightarrow\dfrac{u_{n+1}}{u_{n}}=-5\Rightarrow\left(u_{n}\right)$ là cấp số nhân có số hạng đầu $u_{1}=2$ và công bội $q=-5$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-06-TN
+	% Mức: TH
+	Trong các dãy số sau, dãy số nào là cấp số nhân?
+	\choice
+	{$u_{n}=\dfrac{1}{3^{n}}-1$}
+	{\True $u_{n}=\dfrac{1}{3^{n-2}}$}
+	{$u_{n}=n+\dfrac{1}{3}$}
+	{$u_{n}=n^{2}-\dfrac{1}{3}$}
+	\loigiai{
+		Xét $u_{n}=\dfrac{1}{3^{n-2}}\Rightarrow u_{n+1}=\dfrac{1}{3^{n-1}}$
+
+		Ta có $\dfrac{u_{n+1}}{u_{n}}=\dfrac{1}{3^{n-1}}:\dfrac{1}{3^{n-2}}=\dfrac{1}{3},\forall\in\mathbb{N}^{*}$
+
+		Vậy $\left(u_{n}\right)$ là cấp số nhân có công bội $q=\dfrac{1}{3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-07-TN
+	% Mức: NB
+	Trong các dãy số sau, dãy số nào là cấp số nhân?
+	\choice
+	{$\heva{&u_{1}=3\\&u_{n+1}=u_{n}^{3}}$}
+	{$u_{n+1}=\sqrt{u_{n}}$}
+	{\True $\heva{&u_{1}=1\\&u_{n+1}=6u_{n}}$}
+	{$u_{n+1}=2u_{n}+3$}
+	\loigiai{
+		Xét $\dfrac{u_{n+1}}{u_{n}}=6$ nên $\left(u_{n}\right)$ là cấp số nhân có công bội $q=6$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-08-TN
+	% Mức: NB
+	Dãy số nào sau đây là cấp số nhân?
+	\choice
+	{$u_{n}=\dfrac{1}{3}n+2$}
+	{$u_{n}=n^{2}+2$}
+	{\True $u_{n}=3^{2n}$}
+	{$u_{n}=n^{2}+1$}
+	\loigiai{
+		Vì $\dfrac{u_{n}}{u_{n-1}}=\dfrac{3^{2n}}{3^{2n-2}}=3^{2}=9$ nên $u_{n}=3^{2n}$ là cấp số nhân có công bội $q=9$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-09-TN
+	% Mức: NB
+	Trong các dãy số sau, dãy nào là cấp số nhân?
+	\choice
+	{$u_{n}=\dfrac{1}{3^{n}}+4$}
+	{\True $u_{n}=\dfrac{1}{5^{n-2}}$}
+	{$u_{n}=2n+\dfrac{1}{3}$}
+	{$u_{n}=n^{2}-\dfrac{1}{3}$}
+	\loigiai{
+		Vì $\dfrac{u_{n}}{u_{n-1}}=\dfrac{\dfrac{1}{5^{n-2}}}{\dfrac{1}{5^{n-3}}}=\dfrac{1}{5}$ nên $u_{n}=\dfrac{1}{5^{n-2}}$ là cấp số nhân có công bội $q=\dfrac{1}{5}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-10-TN
+	% Mức: NB
+	Dãy số nào trong các dãy số sau vừa là một cấp số cộng, vừa là một cấp số nhân?
+	\choice
+	{$1;-1;-1;-1;-1$;}
+	{$1;0;0;0;0$;}
+	{$3;2;1;0;-1$;}
+	{\True $1;1;1;1;1$;}
+	\loigiai{
+		Dãy số 1; 1; 1; 1; 1;… vừa là cấp số cộng công sai là 0, số hạng đầu là 1 vừa là cấp số nhân số hạng đầu là 1, công bội là 1
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-11-TN
+	% Mức: NB
+	Cho cấp số nhân có $u_{1}<0$ và công bội $q<0$. Trong các nhận xét sau, nhận xét nào đúng?
+	\choice
+	{$u_{n}<0$ với mọi $n$}
+	{\True $u_{n}<0$ với mọi $n$ lẻ và $u_{n}>0$ với mọi $n$ chẵn}
+	{$u_{n}>0$ với mọi $n$}
+	{$u_{n}<0$ với mọi $n$ chẵn và $u_{n}>0$ với mọi $n$ lẻ}
+	\loigiai{
+		Vì $u_{1}<0;q<0\Rightarrow u_{2}=u_{1}\cdot q>0;u_{3}=u_{1}\cdot q^{2}<0$
+
+		Hay $u_{2n}=u_{1}\cdot q^{2n-1}>0;u_{2n+1}=u_{1}\cdot q^{2n}<0$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-12-TN
+	% Mức: NB
+	Hỏi $\dfrac{1}{2}$, $\dfrac{1}{4}$, $\dfrac{1}{8}$, $\dfrac{1}{32}$ là bốn số hạng đầu của dãy số nào sau đây?
+	\choice
+	{$u_{n}=\dfrac{1}{2n}$}
+	{$u_{n}=\dfrac{1}{2n+1}$}
+	{\True $u_{n}=\dfrac{1}{2^{n}}$}
+	{$u_{n}=\dfrac{1}{n^{2}}$}
+	\loigiai{
+		Xét cấp số nhân $\left(u_{n}\right)$ với $u_{1}=\dfrac{1}{2},q=\dfrac{1}{2}$
+
+		Ta có $u_{n}=u_{1}\cdot q^{n-1}=\dfrac{1}{2}\cdot\left(\dfrac{1}{2}\right)^{n-1}=\dfrac{1}{2^{n}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-13-TN
+	% Mức: NB
+	Dãy số nào dưới đây \textbf{không} là cấp số nhân?
+	\choice
+	{$-1;-\dfrac{1}{5};-\dfrac{1}{25};-\dfrac{1}{125}$}
+	{\True $-\dfrac{1}{8};-\dfrac{1}{4};-\dfrac{1}{2};1$}
+	{$\sqrt[4]{2};2\sqrt[4]{2};4\sqrt[4]{2};8\sqrt[4]{2}$}
+	{$1;\dfrac{1}{3};\dfrac{1}{9};\dfrac{1}{27}$}
+	\loigiai{
+		Dãy $-\dfrac{1}{8};-\dfrac{1}{4};-\dfrac{1}{2};1$ có $\left(-\dfrac{1}{2}\right)^{2}\ne-\dfrac{1}{4}\cdot1$ nên không là cấp số nhân
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-14-TN
+	% Mức: NB
+	Trong các dãy số sau, dãy nào là cấp số nhân?
+	\choice
+	{$u_{n}=2^{n}+1$}
+	{\True $\heva{&u_{1}=2\\&u_{n+1}=\dfrac{1}{3}u_{n}}$}
+	{$u_{n}=\dfrac{2n-3}{5}$}
+	{$u_{n}=\dfrac{n-1}{n+1}$}
+	\loigiai{
+		Dãy số $\heva{&u_{1}=2\\&u_{n+1}=\dfrac{1}{3}u_{n}}\Rightarrow\dfrac{u_{n+1}}{u_{n}}=\dfrac{1}{3}$ là cấp số nhân với $u_{1}=2,q=\dfrac{1}{3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-15-TN
+	% Mức: TH
+	Trong các dãy số sau, dãy nào là cấp số nhân?
+	\choice
+	{$\heva{&u_{1}=\dfrac{1}{\sqrt{2}}\\&u_{n+1}=u_{n}^{2}}$}
+	{\True $\heva{&u_{1}=\dfrac{1}{\sqrt{2}}\\&u_{n+1}=-\sqrt{2}\cdot u_{n}}$}
+	{$u_{n}=n^{2}+1$}
+	{$\heva{&u_{1}=1;u_{2}=\sqrt{2}\\&u_{n+1}=u_{n-1}\cdot u_{n}}$}
+	\loigiai{
+		Dãy số $\heva{&u_{1}=\dfrac{1}{\sqrt{2}}\\&u_{n+1}=-\sqrt{2}\cdot u_{n}}$ có $\dfrac{u_{n+1}}{u_{n}}=-\sqrt{2}$ nên là một cấp số nhân với công bội là $q=-\sqrt{2}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-16-TN
+	% Mức: TH
+	Trong các dãy số sau, dãy nào là cấp số nhân?
+	\choice
+	{$u_{n}=\dfrac{1}{3^{n}+1}$}
+	{\True $u_{n}=-\dfrac{1}{3^{n-2}}$}
+	{$u_{n}=\dfrac{1}{3}-2n$}
+	{$u_{n}=n^{3}+1$}
+	\loigiai{
+		Ta có $u_{n}=-\dfrac{1}{3^{n-2}}\Rightarrow\dfrac{u_{n}}{u_{n-1}}=\left(-\dfrac{1}{3^{n-2}}\right):\left(-\dfrac{1}{3^{n-3}}\right)=\dfrac{1}{3}$
+
+		Suy ra $u_{n}=-\dfrac{1}{3^{n-2}}$ là một cấp số nhân với công bội là $q=\dfrac{1}{3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-17-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ là một cấp số nhân với $u_{n}\ne0,n\in\mathbb{N}^{*}$. Dãy số nào sau đây không phải là cấp số nhân?
+	\choice
+	{$u_{1};u_{3};u_{5}$;}
+	{$3u_{1};3u_{2};3u_{3}$;}
+	{$\dfrac{1}{u_{1}};\dfrac{1}{u_{2}};\dfrac{1}{u_{3}}$;}
+	{\True $u_{1}+1;u_{2}+1;u_{3}+1$;}
+	\loigiai{
+		Dãy $u_{1};u_{3};u_{5}$;... là cấp số nhân công bội $q^{2}$
+
+		Dãy $3u_{1};3u_{2};3u_{3}$;... là cấp số nhân công bội $3q$
+
+		Dãy $\dfrac{1}{u_{1}};\dfrac{1}{u_{2}};\dfrac{1}{u_{3}}$;... là cấp số nhân công bội $\dfrac{1}{q}$
+
+		Dãy $u_{1}+1;u_{2}+1;u_{3}+1$;... không phải là cấp số nhân
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-18-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ được xác định bởi $u_{1}=2;u_{n}=2u_{n-1}+3n-1$. Công thức số hạng tổng quát của dãy số đã cho là biểu thức có dạng $a\cdot2^{n}+bn+c$, với $a$, $b$, $c$ là các số nguyên với $n\ge2;n\in\mathbb{N}$. Khi đó tổng $a+b+c$ có giá trị bằng
+	\choice
+	{$-4$}
+	{4}
+	{\True $-3$}
+	{3}
+	\loigiai{
+		Ta có $u_{n}=2u_{n-1}+3n-1\Leftrightarrow u_{n}+3n+5=2\left[u_{n-1}+3(n-1)+5\right]$ với $n\ge2;n\in\mathbb{N}$
+
+		Đặt $v_{n}=u_{n}+3n+5$, ta có $v_{n}=2v_{n-1}$ với $n\ge2;n\in\mathbb{N}$
+
+		Như vậy $\left(v_{n}\right)$ là cấp số nhân với công bội $q=2$ và $v_{1}=10$
+
+		Do đó $v_{n}=10\cdot2^{n-1}=5\cdot2^{n}$
+
+		Suy ra $u_{n}+3n+5=5\cdot2^{n}$ hay $u_{n}=5\cdot2^{n}-3n-5$ với $n\ge2;n\in\mathbb{N}$
+
+		Vậy $a=5,b=-3,c=-5$ nên $a+b+c=5+(-3)+(-5)=-3$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D1-19-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ có các số hạng đầu là 5, 10, 15, 20, 25,… Số hạng tổng quát của dãy là
+	\choice
+	{$u_{n}=5(n-1)$}
+	{\True $u_{n}=5n$}
+	{$u_{n}=5+n$}
+	{$u_{n}=5n+1$}
+	\loigiai{
+		Ta có $u_{1}=5;u_{2}=10=5\cdot2;u_{3}=15=5\cdot3;...\Rightarrow u_{n}=5\cdot n$
+	}
+\end{ex}

@@ -1,0 +1,50 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VIII. Các quy tắc tính xác suất
+% Bài: Bài 30. Công thức nhân xác suất cho hai biến cố độc lập · Bài tập sử dụng quy tắc tính xác suất
+% Số câu: 2
+
+\section{Bài tập sử dụng quy tắc tính xác suất}
+
+\begin{ex}
+	% ID: T11C8B30-D1-01-TN
+	% Mức: VD
+	Túi I chứa 3 bi trắng, 7 bi đỏ, 15 bi xanh. Túi II chứa 10 bi trắng, 6 bi đỏ, 9 bi xanh. Từ mỗi túi lấy ngẫu nhiên 1 viên bi. Xác suất để lấy được hai viên cùng màu bằng
+	\choice
+	{\True $\dfrac{207}{625}$}
+	{$\dfrac{72}{625}$}
+	{$\dfrac{418}{625}$}
+	{$\dfrac{553}{625}$}
+	\loigiai{
+		Gọi $A_{t},A_{d},A_{x}$ lần lượt là biến cố bi rút được từ túi I là trắng, đỏ, xanh.
+
+		Gọi $B_{t},B_{d},B_{x}$ lần lượt là biến cố bi rút được từ túi II là trắng, đỏ, xanh.
+
+		Các biến cố $A_{t},A_{d},A_{x}$ độc lập với $B_{t},B_{d},B_{x}$.
+
+		Ta có $P\left(A_{t}\right)=\dfrac{3}{25};P\left(A_{d}\right)=\dfrac{7}{25};P\left(A_{x}\right)=\dfrac{15}{25}=\dfrac{3}{5}$.
+
+		$P\left(B_{t}\right)=\dfrac{10}{25}=\dfrac{2}{5};P\left(B_{d}\right)=\dfrac{6}{25};P\left(B_{x}\right)=\dfrac{9}{25}$.
+
+		Vậy xác suất để lấy được hai bi cùng màu là
+		\begin{center}\begin{tabular}{|c|c|}\hline $P\left(A_{t}B_{t}\cup A_{d}B_{d}\cup A_{x}B_{x}\right)$ & $=P\left(A_{t}B_{t}\right)+P\left(A_{d}B_{d}\right)+P\left(A_{x}B_{x}\right)$ $=P\left(A_{t}\right)\cdot P\left(B_{t}\right)+P\left(A_{d}\right)\cdot P\left(B_{d}\right)+P\left(A_{x}\right)\cdot P\left(B_{x}\right)$ $=\dfrac{3}{25}\cdot\dfrac{2}{5}+\dfrac{7}{25}\cdot\dfrac{6}{25}+\dfrac{3}{5}\cdot\dfrac{9}{25}=\dfrac{207}{625}$. \\ \hline\end{tabular}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C8B30-D1-02-TN
+	% Mức: TH
+	Xác suất bắn trúng mục tiêu của một vận động viên khi bắn một viên đạn là $0{,}6$. Người đó bắn hai viên đạn một cách độc lập. Xác suất để một viên trúng mục tiêu và một viên trượt mục tiêu là
+	\choice
+	{$0{,}45$}
+	{$0{,}4$}
+	{\True $0{,}48$}
+	{$0{,}24$}
+	\loigiai{
+		Gọi $A_{1},A_{2},X$ lần lượt là biến cố bắn trúng mục tiêu của viên đạn thứ nhất, viên đạn thứ hai, một viên đạn trúng mục tiêu và một viên trượt mục tiêu.
+
+		Khi đó $X=A_{1}\overline{A_{2}}+\overline{A_{1}}.A_{2}$.
+
+		Xác suất cần tìm là $P(X)=P\left(A_{1}\overline{A_{2}}\right)+P\left(\overline{A_{1}}.A_{2}\right)=0{,}6\cdot0{,}4+0{,}4\cdot0{,}6=0{,}48$.
+	}
+\end{ex}

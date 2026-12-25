@@ -1,0 +1,882 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VII. Quan hệ vuông góc trong không gian
+% Bài: Bài 22. Hai đường thẳng vuông góc · Hai đường thẳng vuông góc
+% Số câu: 46
+
+\section{Hai đường thẳng vuông góc}
+
+\begin{bt}
+	% ID: T11C7B22-D1-01-TL
+	% Mức: TH
+	Cho hình lập phương $ABCD.A'B'C'D'$. Tính góc giữa 2 đường thẳng
+
+	$AB$ và $B'C'$
+
+	$AC$ và $B'C'$
+
+	$A'C'$ và $B'C$
+	\loigiai{
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-r1-image15.png}\end{center}
+		Ta có $AB\parallel A'B'$ mà $\widehat{(A'B',B'C')}=90^\circ$ nên $\widehat{(AB,B'C')}=90^\circ$
+
+		Vì tứ giác $ABCD$ là hình vuông nên $\widehat{(AC,BC)}=45^\circ$.
+
+		Ta có $BC\parallel B'C'$ nên $\widehat{(AC,B'C')}=45^\circ$
+
+		Ta có $AC\parallel A'C'$ và $\Delta ACB'$ là tam giác đều vì có các cạnh đều bằng đường chéo của các hình vuông bằng nhau. Do đó $\widehat{(A'C',B'C)}=\widehat{(AC,B'C)}=60^\circ$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B22-D1-02-TL
+	% Mức: TH
+	Cho hình hộp thoi $ABCD.A'B'C'D'$ có tất cả các cạnh bằng $a$ và $\widehat{ABC}=\widehat{B'BA}=\widehat{B'BC}=60^\circ$. Chứng minh tứ giác $A'B'CD$ là hình vuông.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.41\textwidth]{images/t11-r1-image16.png}\end{center}
+		Ta có tứ giác $A'B'CD$ là hình bình hành (tính chất hình hộp).
+
+		Do $\widehat{B'BC}=60^\circ$ nên $\Delta BB'C$ đều. Suy ra $B'C=a$.
+
+		Do đó $CD=B'C=a$ nên $A'B'CD$ là hình thoi.
+
+		Ta có $\overrightarrow{CB'}\cdot\overrightarrow{CD}=\left(\overrightarrow{CB}+\overrightarrow{BB'}\right)\cdot\overrightarrow{BA}=\overrightarrow{CB}\cdot\overrightarrow{BA}+\overrightarrow{BB'}\cdot\overrightarrow{BA}=-\dfrac{a^{2}}{2}+\dfrac{a^{2}}{2}=0$.
+
+		Suy ra $CB'\perp CD$. Vậy tứ giác $A'B'CD$ là hình vuông.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B22-D1-03-TL
+	% Mức: VD
+	Cho hình hộp $ABCD.A'B'C'D'$ có độ dài tất cả các cạnh bằng $a$ và các góc $BAD,DAA',A'AB$ đều bằng $60^\circ$. Gọi $M$, $N$ lần lượt là trung điểm của $AA',CD$. Gọi $\alpha$ là góc tạo bởi hai đường thẳng $MN$ và $B'C$, tính giá trị của $\cos\alpha$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-r1-image17.png}\end{center}
+		Ta có $\heva{&A'D\parallel B'C\\&MN\parallel A'P}$ với $P$ là trung điểm của $DC'$.
+
+		Suy ra $\widehat{(MN,B'C)}=\widehat{(A'P,A'D)}=\widehat{DA'P}$
+
+		Vì $\widehat{BAD}=\widehat{DAA'}=\widehat{A'AB}=60^\circ$ và các cạnh của hình hộp bằng $a$.
+
+		Do đó $A'D=a, C'D=C'A'=a\sqrt{3}$.
+
+		Suy ra $A'P=\dfrac{A'D^{2}+A'C'^{2}}{2}-\dfrac{DC'^{2}}{4}\Rightarrow A'P=\dfrac{\sqrt{5}a}{2}$.
+
+		Áp dụng định lý cosin cho tam giác $A'DP$, ta có
+
+		$\cos\alpha=\dfrac{A'D^{2}+A'P^{2}-DP^{2}}{2A'D.A'P}=\dfrac{3\sqrt{5}}{10}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B22-D1-04-TL
+	% Mức: VD
+	Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Trên các cạnh $CD$ và $BB'$ ta lần lượt lấy các điểm $M$ và $N$ sao cho $DM=BN=x$ với $0\le x\le a$. Chứng minh rằng $AC'\perp MN$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.48\textwidth]{images/t11-r1-image18.png}\end{center}
+		Ta đặt $\overrightarrow{AA'}=\overrightarrow{a},\overrightarrow{AB'}=\overrightarrow{b},\overrightarrow{AD}=\overrightarrow{c}$. Ta có $\left|\overrightarrow{a}\right|=\left|\overrightarrow{b}\right|=\left|\overrightarrow{c}\right|=a$
+
+		$\overrightarrow{AC'}=\overrightarrow{AA'}+\overrightarrow{AB}+\overrightarrow{AD}$ hay $\overrightarrow{AC'}=\overrightarrow{a}+\overrightarrow{b}+\overrightarrow{c}$
+
+		Mặt khác
+
+		$\overrightarrow{MN}=\overrightarrow{AN}-\overrightarrow{AM}=\left(\overrightarrow{AB}+\overrightarrow{BN}\right)-\left(\overrightarrow{AD}+\overrightarrow{DM}\right)$ với $\overrightarrow{BN}=\dfrac{x}{a}\cdot\overrightarrow{a}$ và $\overrightarrow{DM}=\dfrac{x}{a}\cdot\overrightarrow{b}$
+
+		Do đó $\overrightarrow{MN}=\left(\overrightarrow{b}+\dfrac{x}{a}\overrightarrow{a}\right)-\left(\overrightarrow{c}+\dfrac{x}{a}\overrightarrow{b}\right)=\dfrac{x}{a}\overrightarrow{a}+\left(a-\dfrac{x}{a}\right)\overrightarrow{b}-\overrightarrow{c}$
+
+		Ta có $\overrightarrow{AC'}\cdot\overrightarrow{MN}=\left(\overrightarrow{a}+\overrightarrow{b}+\overrightarrow{c}\right)\left[\dfrac{x}{a}\overrightarrow{a}+\left(a-\dfrac{x}{a}\right)\overrightarrow{b}-\overrightarrow{c}\right]$
+
+		Vì $\overrightarrow{a}\cdot\overrightarrow{b}=0,\overrightarrow{a}\cdot\overrightarrow{c}=0,\overrightarrow{b}\cdot\overrightarrow{c}=0$ nên ta có
+
+		$\overrightarrow{AC'}\cdot\overrightarrow{MN}=\dfrac{x}{a}\overrightarrow{a}^{2}+\left(1-\dfrac{x}{a}\right)\overrightarrow{b}^{2}-\overrightarrow{c}^{2}=x\cdot a+\left(1-\dfrac{x}{a}\right)a^{2}-a^{2}=0$
+
+		Vậy $AC'\perp MN$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B22-D1-05-TL
+	% Mức: VD
+	Cho hình chóp $S.ABC$ có $SA=SB=SC=AB=AC=a$ và $BC=a\sqrt{2}$.
+
+	Tính góc giữa hai đường thẳng $AB$ và $SC$.
+	\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-r1-image19.png}\end{center}
+	\loigiai{
+		Ta có $\cos\left(\overrightarrow{SC};\overrightarrow{AB}\right)=\dfrac{\overrightarrow{SC}\cdot\overrightarrow{AB}}{\left|\overrightarrow{SC}\right|\cdot\left|\overrightarrow{AB}\right|}$
+
+		$=\dfrac{\left(\overrightarrow{SA}+\overrightarrow{AC}\right)\cdot\overrightarrow{AB}}{\left|\overrightarrow{SC}\right|\cdot\left|\overrightarrow{AB}\right|}=\dfrac{\overrightarrow{SA}\cdot\overrightarrow{AB}+\overrightarrow{AC}\cdot\overrightarrow{AB}}{a\cdot a}$
+
+		Vì $BC^{2}=2a^{2}=a^{2}+a^{2}=AC^{2}+AB^{2}$
+
+		Nên $\Delta ABC$ vuông tại $A$.
+
+		Do đó $\overrightarrow{AB}\cdot\overrightarrow{AC}=0$
+
+		Mặt khác tam giác $SAB$ đều nên $\widehat{\left(\overrightarrow{SA};\overrightarrow{AB}\right)}=120^\circ$.
+
+		Do đó ta có $\overrightarrow{SA}\cdot\overrightarrow{AB}=SA\cdot AB\cdot\cos120^\circ=-\dfrac{a^{2}}{2}$.
+
+		Vậy $\cos\left(\overrightarrow{SC};\overrightarrow{AB}\right)=\dfrac{-\dfrac{a^{2}}{2}}{a^{2}}=-\dfrac{1}{2}$.
+
+		Do đó $\widehat{\left(\overrightarrow{SC};\overrightarrow{AB}\right)}=120^\circ$
+
+		Suy ra góc $\widehat{(SC;AB)}=180^\circ-120^\circ=60^\circ$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B22-D1-06-TL
+	% Mức: TH
+	Cho tứ diện đều $ABCD$ cạnh $a$. Tính góc giữa hai đường thẳng $AB$ và $CD$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-r1-image20.png}\end{center}
+		Đặt $\overrightarrow{AB}=\overrightarrow{a},\overrightarrow{AC}=\overrightarrow{b},\overrightarrow{AD}=\overrightarrow{c}$.
+
+		Ta có $\overrightarrow{CD}=\overrightarrow{AD}-\overrightarrow{AC}=\overrightarrow{c}-\overrightarrow{b}$
+
+		$\cos\left(\overrightarrow{AB},\overrightarrow{CD}\right)=\dfrac{\overrightarrow{AB}\cdot\overrightarrow{CD}}{\left|\overrightarrow{AB}\right|\cdot\left|\overrightarrow{CD}\right|}=\dfrac{\overrightarrow{a}\cdot\left(\overrightarrow{c}-\overrightarrow{b}\right)}{\left|\overrightarrow{a}\right|\cdot\left|\overrightarrow{c}-\overrightarrow{b}\right|}$
+
+		$=\dfrac{\overrightarrow{a}\cdot\overrightarrow{c}-\overrightarrow{a}\cdot\overrightarrow{b}}{a\cdot a}=\dfrac{a\cdot a\cdot\dfrac{1}{2}-a\cdot a\cdot\dfrac{1}{2}}{a^{2}}=0$
+
+		Vậy $\widehat{\left(\overrightarrow{AB},\overrightarrow{CD}\right)}=90^\circ$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B22-D1-07-TL
+	% Mức: TH
+	Cho tứ diện $ABCD$ có $AB\perp AC$ và $AB\perp BD$. Gọi $P$ và $Q$ lần lượt là trung điểm của $AB$ và $CD$. Chứng minh rằng $AB\perp PQ$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.42\textwidth]{images/t11-r1-image21.png}\end{center}
+		Vì $AB\perp AC$ và $AB\perp BD$ nên $\overrightarrow{AC}\cdot\overrightarrow{AB}=0;\overrightarrow{BD}\cdot\overrightarrow{AB}=0$.
+
+		Ta có $\overrightarrow{PQ}=\overrightarrow{PA}+\overrightarrow{AC}+\overrightarrow{CQ}$ và $\overrightarrow{PQ}=\overrightarrow{PB}+\overrightarrow{BD}+\overrightarrow{DQ}$
+
+		Do đó $2\overrightarrow{PQ}=\overrightarrow{AC}+\overrightarrow{BD}\Rightarrow2\overrightarrow{PQ}\cdot\overrightarrow{AB}=\left(\overrightarrow{AC}+\overrightarrow{BD}\right)\cdot\overrightarrow{AB}=\overrightarrow{AC}\cdot\overrightarrow{AB}+\overrightarrow{BD}\cdot\overrightarrow{AB}=0$
+
+		Hay $\overrightarrow{PQ}\cdot\overrightarrow{AB}=0$.
+
+		Vậy $AB\perp PQ$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B22-D1-08-TL
+	% Mức: TH
+	Cho tứ diện đều $ABCD$ cạnh $a$, $M$ là trung điểm của cạnh $BC$. Tính góc giữa hai đường thẳng $AB$ và $DM$.
+	\begin{center}\includegraphics[width=0.44\textwidth]{images/t11-r1-image22.png}\end{center}
+	\loigiai{
+		Gọi $N$ là trung điểm $AC$ thì $MN\parallel AB$.
+
+		Suy ra $\widehat{(AB,DM)}=\widehat{(MN,DM)}$.
+
+		Ta có $\cos\widehat{DMN}=\dfrac{MN^{2}+DM^{2}-DN^{2}}{2\cdot MN.DM}$
+
+		$=\dfrac{\left(\dfrac{a}{2}\right)^{2}+\left(\dfrac{a\sqrt{3}}{2}\right)^{2}-\left(\dfrac{a\sqrt{3}}{2}\right)^{2}}{2\cdot\dfrac{a}{2}\cdot\dfrac{a\sqrt{3}}{2}}=\dfrac{\sqrt{3}}{6}$
+
+		Suy ra $\widehat{DMN}=\arccos\dfrac{\sqrt{3}}{6}$.
+
+		Vậy $\widehat{(AB,DM)}=\arccos\dfrac{\sqrt{3}}{6}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B22-D1-09-TL
+	% Mức: VD
+	Cho tứ diện $ABCD$ có các cạnh đối bằng nhau từng đôi một,
+
+	$AC=BD=a, AB=CD=2a, AD=BC=a\sqrt{6}$.
+
+	Tính góc giữa hai đường thẳng $AD$ và $BC$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-r1-image23.png}\end{center}
+		$\overrightarrow{AD}\cdot\overrightarrow{BC}=\overrightarrow{AD}\cdot\left(\overrightarrow{AC}-\overrightarrow{AB}\right)=\overrightarrow{AD}\cdot\overrightarrow{AC}-\overrightarrow{AD}\cdot\overrightarrow{AB}=AD\cdot AC\cdot\cos\widehat{CAD}-AD\cdot AB\cdot\cos\widehat{BAD}$
+
+		$=AD\cdot AC\cdot\dfrac{AC^{2}+AD^{2}-CD^{2}}{2\cdot AC.AD}-AD\cdot AB\cdot\dfrac{AB^{2}+AD^{2}-BD^{2}}{2\cdot AB.AD}$
+
+		$=a\sqrt{6}\cdot a\cdot\dfrac{a^{2}+\left(a\sqrt{6}\right)^{2}-(2a)^{2}}{2\cdot a\cdot a\sqrt{6}}-a\sqrt{6}\cdot2a\cdot\dfrac{(2a)^{2}+\left(a\sqrt{6}\right)^{2}-a^{2}}{2\cdot2a\cdot a\sqrt{6}}$
+
+		$=-3a^{2}$
+
+		Suy ra $\cos\left(\overrightarrow{AD},\overrightarrow{BC}\right)=\dfrac{\overrightarrow{AD}\cdot\overrightarrow{BC}}{AD.BC}=\dfrac{-3a^{2}}{a\sqrt{6}\cdot a\sqrt{6}}=-\dfrac{1}{2}\Rightarrow\widehat{\left(\overrightarrow{AD},\overrightarrow{BC}\right)}=120^\circ$
+
+		Vậy $\widehat{(AD;BC)}=60^\circ$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B22-D1-10-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$, có đáy $ABCD$ là hình thang vuông tại $A$ và $D$, cạnh
+
+	$AB=2a, AD=DC=a;SA\perp AB,SA\perp AD$ và $SA=\dfrac{2a\sqrt{3}}{3}$.
+
+	Tính góc giữa đường thẳng $SB$ và $DC$.
+
+	Gọi $\alpha$ là góc giữa $SD$ và $BC$. Tính $\cos\alpha$.
+	\loigiai{
+		Vì $DC\parallel AB\Rightarrow\widehat{(SB,DC)}=\widehat{(SB,AB)}=\widehat{SBA}$
+
+		(vì $\Delta SAB$ vuông tại $A$ nên $\widehat{SBA}<90^\circ$).
+
+		Xét $\Delta SAB$ vuông tại $A$, ta có $\tan\widehat{SBA}=\dfrac{SA}{AB}=\dfrac{\dfrac{2a\sqrt{3}}{3}}{2a}=\dfrac{\sqrt{3}}{3}\Rightarrow\widehat{SBA}=30^\circ$
+
+		Vậy $\widehat{(SB,DC)}=\widehat{SBA}=30^\circ$.
+
+		Gọi $E$ là trung điểm của $AB$.
+
+		Khi đó, $BCDE$ là hình bình hành nên $DE\parallel BC\Rightarrow\widehat{(SD,BC)}=\widehat{(SD,DE)}=\alpha$
+
+		Ta có $\heva{&SE^{2}=SD^{2}=SA^{2}+AD^{2}=\dfrac{4a^{2}}{3}+a^{2}=\dfrac{7a^{2}}{3}\\&DE^{2}=2a^{2}}\Rightarrow\heva{&SE=SD=a\dfrac{\sqrt{7}}{\sqrt{3}}\\&DE=a\sqrt{2}}$
+
+		Áp dụng định lí cosin trong tam giác $SDE$, ta được
+
+		$\cos\widehat{SDE}=\dfrac{SD^{2}+DE^{2}-SE^{2}}{2SD.DE}=\dfrac{2a^{2}}{2\cdot a\dfrac{\sqrt{7}}{\sqrt{3}}\cdot a\sqrt{2}}=\dfrac{\sqrt{42}}{14}>0\Rightarrow\widehat{SDE}<90^\circ$
+
+		Vậy $\widehat{(SD,BC)}=\widehat{(SD,DE)}=\widehat{SDE}=\alpha\Rightarrow\cos\alpha=\cos\widehat{SDE}=\dfrac{\sqrt{42}}{14}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B22-D1-11-TL
+	% Mức: TH
+	Cho tứ diện $ABCD$ có $CD=\dfrac{4}{3}AB$. Gọi $G,E,F$ lần lượt là trung điểm của $BC,AC,DB$, biết $EF=\dfrac{5}{6}AB$. Tính góc giữa $CD$ và $AB$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.42\textwidth]{images/t11-r1-image24.png}\end{center}
+		Gọi $G$ là trung điểm của $BC$.
+
+		Đặt $AB=a$. Ta có $GE=\dfrac{AB}{2}=\dfrac{a}{2}$.
+
+		$GF=\dfrac{CD}{2}=\dfrac{2}{3}AB=\dfrac{2a}{3};EF=\dfrac{5}{6}AB=\dfrac{5a}{6}$.
+
+		Từ đó $GE^{2}+GF^{2}=\dfrac{a^{2}}{4}+\dfrac{4a^{2}}{9}=\dfrac{25a^{2}}{36}=EF^{2}$
+
+		$\Rightarrow\Delta GEF$ vuông tại $G$.
+
+		Vì $GE\parallel AB,GF\parallel CD$ nên $\widehat{(AB,CD)}=\widehat{(GE,GF)}=\widehat{EGF}=90^\circ$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B22-D1-12-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$, có đáy $ABCD$ là hình vuông tâm $O$, cạnh bằng $a$; $SA$ vuông góc với đáy và $SA=a\sqrt{3}$. Tính côsin góc giữa $SB$ và $AC$.
+	\begin{center}\includegraphics[width=0.47\textwidth]{images/t11-r1-image25.png}\end{center}
+	\loigiai{
+		Gọi I là trung điểm của $SD$
+
+		$\Rightarrow OI$ là đường trung bình của $\Delta SBD$. Suy ra
+
+		$\heva{&OI\parallel SB\\&OI=\dfrac{SB}{2}=\dfrac{\sqrt{SA^{2}+AB^{2}}}{2}=\dfrac{\sqrt{3a^{2}+a^{2}}}{2}=a}$
+
+		Vì $OI\parallel SB\Rightarrow\widehat{(SB,AC)}=\widehat{(OI,AC)}=\widehat{AOI}$
+
+		Ta có $AI=\dfrac{SD}{2}=\dfrac{\sqrt{SA^{2}+AD^{2}}}{2}=\dfrac{\sqrt{3a^{2}+a^{2}}}{2}=a$
+
+		$\Rightarrow AI=OI\Rightarrow\Delta AOI$ cân tại I.
+
+		Gọi $H$ là trung điểm của $OA\Rightarrow IH\perp OA$ và $OH=\dfrac{OA}{2}=\dfrac{AC}{4}=\dfrac{a\sqrt{2}}{4}$
+
+		Xét $\Delta OHI$ có $\cos\widehat{HOI}=\dfrac{OH}{OI}=\dfrac{\dfrac{a\sqrt{2}}{4}}{a}=\dfrac{\sqrt{2}}{4}$
+
+		Vậy $\cos\widehat{(SB,AC)}=\cos\widehat{HOI}=\dfrac{\sqrt{2}}{4}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B22-D1-13-TL
+	% Mức: TH
+	Cho hình chóp tứ diện $OABC$ có $OA,OB,OC$ đôi một vuông góc và $OA=OB=a, OC=2a$. Gọi $M$ là trung điểm của $BC$. Tính côsin góc giữa hai đường thẳng $AB$ và $OM$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.42\textwidth]{images/t11-r1-image26.png}\end{center}
+		Ta có $\heva{&AB=a\sqrt{2},BC=a\sqrt{5}\\&OM=\dfrac{BC}{2}=\dfrac{a\sqrt{5}}{2}}$
+
+		$\overrightarrow{AB}\cdot\overrightarrow{OM}=\left(\overrightarrow{OB}-\overrightarrow{OA}\right)\cdot\dfrac{1}{2}\left(\overrightarrow{OB}+\overrightarrow{OC}\right)=\dfrac{1}{2}\left(OB^{2}+\overrightarrow{OB}\cdot\overrightarrow{OC}-\overrightarrow{OA}\cdot\overrightarrow{OB}-\overrightarrow{OA}\cdot\overrightarrow{OC}\right)$
+
+		$=\dfrac{1}{2}\left(a^{2}+0-0-0\right)=\dfrac{a^{2}}{2}$.
+
+		Vậy $\cos\widehat{(AB,OM)}=\left|\cos\widehat{\left(\overrightarrow{AB},\overrightarrow{OM}\right)}\right|=\dfrac{\left|\overrightarrow{AB}\cdot\overrightarrow{OM}\right|}{AB.OM}=\dfrac{\dfrac{a^{2}}{2}}{a\sqrt{2}\cdot\dfrac{a\sqrt{5}}{2}}=\dfrac{\sqrt{10}}{10}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B22-D1-14-TL
+	% Mức: VD
+	Cho tứ diện $ABCD$ có $AB=AD=a$ và $\widehat{BAC}=\widehat{BAD}=60^\circ,\widehat{CAD}=90^\circ$. Gọi $M$ là trung điểm của cạnh $CD$. Tính độ dài cạnh $AC$ để côsin góc giữa hai đường thẳng $AC$ và $BM$ bằng $\dfrac{1}{\sqrt{3}}$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.37\textwidth]{images/t11-r1-image27.png}\end{center}
+		Gọi $N$ là trung điểm của $AD$. Ta có $\widehat{(BM,AC)}=\widehat{(BM,MN)}=\alpha$
+
+		Đặt $AC=2x\Rightarrow MN=x>0$
+
+		Theo bài ra ta có tam giác $ABD$ đều cạnh $a$ nên $BD=a, BN=\dfrac{a\sqrt{3}}{2}$.
+
+		Tam giác $ACD$ vuông tại $A$ nên $DC^{2}=AD^{2}+AC^{2}=a^{2}+4x^{2}$
+
+		Xét tam giác $ABC$ ta có $BC^{2}=a^{2}+4x^{2}-2ax$
+
+		Do đó $BM^{2}=\dfrac{a^{2}+a^{2}+4x^{2}-2ax}{2}-\dfrac{a^{2}+4x^{2}}{4}=\dfrac{3a^{2}+4x^{2}-4ax}{4}$
+
+		Ta tính $\cos\widehat{BMN}=\dfrac{BM^{2}+MN^{2}-BN^{2}}{2BM.MN}=\dfrac{\dfrac{3a^{2}+4x^{2}-4ax}{4}+x^{2}-\dfrac{3a^{2}}{4}}{2\cdot\dfrac{\sqrt{3a^{2}+4x^{2}-4ax}}{2}\cdot x}$
+
+		$=\dfrac{8x^{2}-4ax}{4x\cdot\sqrt{3a^{2}+4x^{2}-4ax}}=\dfrac{2x-a}{\sqrt{3a^{2}+4x^{2}-4ax}}$
+
+		Theo giả thiết ta có
+
+		$\cos\alpha=\left|\dfrac{2x-a}{\sqrt{3a^{2}+4x^{2}-4ax}}\right|=\dfrac{1}{\sqrt{3}}\Leftrightarrow8x^{2}-8ax=0\Leftrightarrow\hoac{&x=0\\&x=a}$
+
+		Do $x>0$ nên $x=a\Rightarrow AC=2x=2a$
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C7B22-D1-15-TN
+	% Mức: TH
+	Mệnh đề nào sau đây đúng?
+	\choice
+	{Hai đường thẳng cùng vuông góc với một đường thẳng thì song song với nhau}
+	{Hai đường thẳng cùng vuông góc với một đường thẳng thì vuông góc với nhau}
+	{Một đường thẳng vuông góc với một trong hai đường thẳng vuông góc với nhau thì song song với đường thẳng còn lại}
+	{\True Một đường thẳng vuông góc với một trong hai đường thẳng song song thì vuông góc với đường thẳng còn lại}
+	\loigiai{
+		Theo tính chất: nếu $a\parallel b$ và $c\perp a$ thì $c\perp b$.
+
+		Trong không gian, hai đường thẳng cùng vuông góc với đường thẳng thứ ba có thể song song, cắt nhau hoặc chéo nhau nên các mệnh đề còn lại sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-16-TN
+	% Mức: TH
+	Cho hai đường thẳng $a, b$ lần lượt có vectơ chỉ phương $\overrightarrow{u},\overrightarrow{v}$. Mệnh đề nào sau đây \textbf{sai}?
+	\choice
+	{Nếu $a\perp b$ thì $\overrightarrow{u}\cdot\overrightarrow{v}=0$}
+	{Nếu $\overrightarrow{u}\cdot\overrightarrow{v}=0$ thì $a\perp b$}
+	{$\cos(a, b)=\dfrac{\left|\overrightarrow{u}\cdot\overrightarrow{v}\right|}{\left|\overrightarrow{u}\right|\cdot\left|\overrightarrow{v}\right|}$}
+	{\True $\cos(a, b)=\dfrac{\overrightarrow{u}\cdot\overrightarrow{v}}{\left|\overrightarrow{u}\right|\cdot\left|\overrightarrow{v}\right|}$}
+	\loigiai{
+		Góc giữa hai đường thẳng thuộc $[0^\circ;90^\circ]$ nên $\cos(a,b)\ge0$, do đó phải lấy trị tuyệt đối của tích vô hướng: $\cos(a,b)=\dfrac{|\overrightarrow u\cdot\overrightarrow v|}{|\overrightarrow u|\cdot|\overrightarrow v|}$.
+
+		Công thức không có trị tuyệt đối là sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-17-TN
+	% Mức: TH
+	Cho ba đường thẳng $a, b, c$. Mệnh đề nào sau đây \textbf{sai}?
+	\choice
+	{Nếu $a\parallel b$ thì $\widehat{(a, c)}=\widehat{(c, b)}$}
+	{Nếu $c\parallel b$ thì $\widehat{(a, b)}=\widehat{(a, c)}$}
+	{Nếu $a\parallel c$ thì $\widehat{(a, c)}=0^\circ$}
+	{\True Nếu $a\perp b$ thì $\widehat{(a, c)}=\widehat{(c, b)}$}
+	\loigiai{
+		Khi $a\perp b$, góc giữa $a$ và $c$ có thể khác góc giữa $c$ và $b$; chẳng hạn $c\parallel a$ thì $\widehat{(a,c)}=0^\circ$ còn $\widehat{(c,b)}=90^\circ$.
+
+		Vậy mệnh đề cuối sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-18-TN
+	% Mức: NB
+	Cho ba đường thẳng $a, b, c$. Khẳng định nào sau đây đúng?
+	\choice
+	{Nếu $a\perp b$ và $b\perp c$ thì $a\parallel b$}
+	{Nếu $a\perp b$ và $b\perp c$ thì $a\perp c$}
+	{Nếu $a\perp c$ và $b\perp c$ thì $a\perp b$}
+	{\True Nếu $a\parallel b$ và $c\perp b$ thì $c\perp a$}
+	\loigiai{
+		$a\parallel b$ và $c\perp b$ thì $c\perp a$ nên khẳng định cuối đúng.
+
+		Ba khẳng định còn lại chỉ đúng trong một số trường hợp đặc biệt.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-19-TN
+	% Mức: NB
+	Cho hình lập phương $ABCD.EFGH$. Góc giữa hai đường thẳng $AB$ và $DH$ là
+	\choice
+	{$45^\circ$}
+	{\True $90^\circ$}
+	{$120^\circ$}
+	{$60^\circ$}
+	\loigiai{
+		$DH\parallel AE$ mà $AE\perp AB$ nên $AB\perp DH$.
+
+		Vậy góc giữa hai đường thẳng bằng $90^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-20-TN
+	% Mức: NB
+	Cho hình lập phương $ABCD.A'B'C'D'$. Chọn khẳng định \textbf{sai}?
+	\choice
+	{Góc giữa $AC$ và $B'D'$ bằng $90^\circ$}
+	{\True Góc giữa $B'D'$ và $AA'$ bằng $60^\circ$}
+	{Góc giữa $AD$ và $B'C$ bằng $45^\circ$}
+	{Góc giữa $BD$ và $A'C'$ bằng $90^\circ$}
+	\loigiai{
+		$AA'\perp(A'B'C'D')$ nên $AA'\perp B'D'$, góc giữa $B'D'$ và $AA'$ bằng $90^\circ$.
+
+		Vậy khẳng định góc này bằng $60^\circ$ là sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-21-TN
+	% Mức: NB
+	Cho hình lập phương $ABCD.EFGH$. Góc giữa hai đường thẳng $AB$ và $EG$ bằng
+	\choice
+	{$90^\circ$}
+	{$60^\circ$}
+	{\True $45^\circ$}
+	{$120^\circ$}
+	\loigiai{
+		$EG\parallel AC$ nên góc giữa $AB$ và $EG$ bằng góc giữa $AB$ và $AC$.
+
+		$ABCD$ là hình vuông nên góc này là $\widehat{BAC}=45^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-22-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$ đều cạnh bằng $a$. Gọi $O$ là tâm đường tròn ngoại tiếp tam giác $BCD$. Góc giữa $AO$ và $CD$ bằng bao nhiêu?
+	\choice
+	{$0^\circ$}
+	{$30^\circ$}
+	{\True $90^\circ$}
+	{$60^\circ$}
+	\loigiai{
+		Gọi $M$ là trung điểm $CD$. Tam giác $ACD$ và $BCD$ đều nên $CD\perp AM$, $CD\perp BM$, suy ra $CD\perp(ABM)$.
+
+		$O\in BM$ nên $AO\subset(ABM)$, do đó $CD\perp AO$. Góc cần tìm bằng $90^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-23-TN
+	% Mức: TH
+	Cho tứ diện đều $ABCD$, $M$ là trung điểm của cạnh $BC$. Khi đó $\cos(AB,DM)$ bằng.
+	\choice
+	{$\dfrac{\sqrt{2}}{2}$}
+	{\True $\dfrac{\sqrt{3}}{6}$}
+	{$\dfrac{1}{2}$}
+	{$\dfrac{\sqrt{3}}{2}$}
+	\loigiai{
+		Gọi cạnh tứ diện là $a$, $N$ là trung điểm $AC$. $MN\parallel AB$ nên $(AB,DM)=(MN,DM)$.
+
+		$MN=\dfrac a2$, $DM=DN=\dfrac{a\sqrt3}{2}$.
+
+		$\cos\widehat{DMN}=\dfrac{MN^2+DM^2-DN^2}{2MN.DM}=\dfrac{\dfrac{a^2}{4}}{2\cdot\dfrac a2\cdot\dfrac{a\sqrt3}{2}}=\dfrac{\sqrt3}{6}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-24-TN
+	% Mức: TH
+	Cho hình hộp $ABCD.A'B'C'D'$ có tất cả các mặt là hình thoi và các góc đỉnh $A$ bằng $60^\circ$. Góc giữa hai đường thẳng $BD$ và $AC'$ bằng
+	\choice
+	{\True $90^\circ$}
+	{$30^\circ$}
+	{$45^\circ$}
+	{$60^\circ$}
+	\loigiai{
+		Vì các mặt là hình thoi bằng nhau có góc $60^\circ$ tại $A$ nên tam giác $A'AB$ và $A'AD$ đều, suy ra $A'B=A'D$.
+
+		Gọi $O=AC\cap BD$. $BD\perp A'O$ và $BD\perp AC$ nên $BD\perp(ACC'A')$.
+
+		Vậy $BD\perp AC'$, góc cần tìm bằng $90^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-25-TN
+	% Mức: NB
+	Cho tứ diện $ABCD$ có $AC=\dfrac{3}{2}AD,\widehat{CAB}=\widehat{DAB}=60^\circ, CD=AD$. Gọi $\varphi$ là góc giữa $AB$ và $CD$. Chọn khẳng định đúng.
+	\choice
+	{$\cos\varphi=\dfrac{3}{4}$}
+	{$\varphi=60^\circ$}
+	{$\varphi=30^\circ$}
+	{\True $\cos\varphi=\dfrac{1}{4}$}
+	\loigiai{
+		$\overrightarrow{AB}\cdot\overrightarrow{CD}=\overrightarrow{AB}\cdot\overrightarrow{AD}-\overrightarrow{AB}\cdot\overrightarrow{AC}=\dfrac12AB\cdot AD-\dfrac12AB\cdot\dfrac32AD=-\dfrac14AB\cdot AD$.
+
+		Vì $CD=AD$ nên $\cos\varphi=\dfrac{|\overrightarrow{AB}\cdot\overrightarrow{CD}|}{AB.CD}=\dfrac14$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-26-TN
+	% Mức: NB
+	Cho hình chóp tứ giác đều $S.ABCD$ có tất cả các cạnh bằng $a$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $SA\perp SC$}
+	{$SA\perp SB$}
+	{$SA\perp SD$}
+	{$SA\perp CD$}
+	\loigiai{
+		$ABCD$ là hình vuông cạnh $a$ nên $AC=a\sqrt2$.
+
+		$SA^2+SC^2=2a^2=AC^2$ nên tam giác $SAC$ vuông tại $S$. Vậy $SA\perp SC$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-27-TN
+	% Mức: NB
+	Cho tứ diện $ABCD$ có $AB=AC=AD$ và $\widehat{BAC}=\widehat{BAD}=60^\circ$. Góc giữa hai đường thẳng $AB$ và $CD$ bằng
+	\choice
+	{$60^\circ$}
+	{$45^\circ$}
+	{$120^\circ$}
+	{\True $90^\circ$}
+	\loigiai{
+		$\overrightarrow{AB}\cdot\overrightarrow{CD}=\overrightarrow{AB}\cdot\overrightarrow{AD}-\overrightarrow{AB}\cdot\overrightarrow{AC}=AB\cdot AD\cos60^\circ-AB\cdot AC\cos60^\circ=0$.
+
+		Vậy góc cần tìm bằng $90^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-28-TN
+	% Mức: NB
+	Cho hình chóp tứ giác đều $S.ABCD$ có tất cả các cạnh đều bằng $a$. Gọi $M$ là điểm bất kỳ trên đường thẳng $AC$. Số đo góc giữa hai đường thẳng $BD$, $SM$ bằng
+	\choice
+	{\True $90^\circ$}
+	{$120^\circ$}
+	{$60^\circ$}
+	{$45^\circ$}
+	\loigiai{
+		Gọi $O=AC\cap BD$. $BD\perp AC$ và $BD\perp SO$ (tam giác $SBD$ cân tại $S$) nên $BD\perp(SAC)$.
+
+		$SM\subset(SAC)$ nên $BD\perp SM$. Góc cần tìm bằng $90^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-29-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$ có $AB=AC=AD$ và $\widehat{BAC}=\widehat{BAD}=60^\circ,\widehat{CAD}=90^\circ$. Gọi I và $J$ lần lượt là trung điểm của $AB$ và $CD$. Góc giữa hai đường thẳng $AB$ và $IJ$ bằng
+	\choice
+	{$120^\circ$}
+	{\True $90^\circ$}
+	{$60^\circ$}
+	{$45^\circ$}
+	\loigiai{
+		Đặt $AB=a$. Tam giác $ABC$, $ABD$ đều cạnh $a$ nên $CI=DI=\dfrac{a\sqrt3}{2}$, $CI\perp AB$, $DI\perp AB$.
+
+		Suy ra $AB\perp(CID)$, mà $IJ\subset(CID)$ nên $AB\perp IJ$. Góc cần tìm bằng $90^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-30-TN
+	% Mức: NB
+	Cho hình chóp tứ giác đều $S.ABCD$ có tất cả các cạnh đều bằng $a$. Số đo góc giữa hai đường thẳng $BC$ và $SA$ bằng
+	\choice
+	{$45^\circ$}
+	{$120^\circ$}
+	{$90^\circ$}
+	{\True $60^\circ$}
+	\loigiai{
+		$BC\parallel AD$ nên góc giữa $BC$ và $SA$ bằng góc giữa $AD$ và $SA$.
+
+		Tam giác $SAD$ đều nên $\widehat{SAD}=60^\circ$. Vậy góc cần tìm bằng $60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-31-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a, SA=\sqrt{3}a$ và vuông góc với mặt đáy. Gọi $M$ là trung điểm cạnh $SB$. Côsin góc giữa hai đường thẳng $AM$ và $SC$ bằng
+	\choice
+	{$\dfrac{5}{16}$}
+	{$\dfrac{11}{16}$}
+	{\True $\dfrac{5}{8}$}
+	{$\dfrac{3}{8}$}
+	\loigiai{
+		Gọi $N$ là trung điểm $BC$ thì $MN\parallel SC$, góc cần tìm là góc giữa $AM$ và $MN$.
+
+		$SB=SC=\sqrt{3a^2+a^2}=2a$ nên $AM=\dfrac{SB}{2}=a$, $MN=\dfrac{SC}{2}=a$; $AN=\dfrac{a\sqrt3}{2}$.
+
+		$\cos\widehat{AMN}=\dfrac{a^2+a^2-\dfrac{3a^2}{4}}{2a^2}=\dfrac58$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-32-TN
+	% Mức: NB
+	Cho hình chóp $S.ABC$ có $AB=AC$ và $\widehat{SAC}=\widehat{SAB}$. Khi đó góc $\widehat{\left(\overrightarrow{SA},\overrightarrow{BC}\right)}$ bằng
+	\choice
+	{$30^\circ$}
+	{$45^\circ$}
+	{$60^\circ$}
+	{\True $90^\circ$}
+	\loigiai{
+		$\Delta SAB=\Delta SAC$ (c.g.c) nên $SB=SC$. Gọi $M$ là trung điểm $BC$: $BC\perp AM$, $BC\perp SM$.
+
+		Suy ra $BC\perp(SAM)$ nên $BC\perp SA$. Góc cần tìm bằng $90^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-33-TN
+	% Mức: NB
+	Cho hình chóp $S.ABC$ có $SA=SB=SC$ và $\widehat{ASB}=\widehat{BSC}=\widehat{CSA}$. Góc $\left(\overrightarrow{SC},\overrightarrow{AB}\right)$ bằng
+	\choice
+	{$120^\circ$}
+	{$45^\circ$}
+	{$60^\circ$}
+	{\True $90^\circ$}
+	\loigiai{
+		$\overrightarrow{SC}\cdot\overrightarrow{AB}=\overrightarrow{SC}\cdot\overrightarrow{SB}-\overrightarrow{SC}\cdot\overrightarrow{SA}=SC\cdot SB\cos\widehat{BSC}-SC\cdot SA\cos\widehat{CSA}=0$.
+
+		Vậy góc cần tìm bằng $90^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-34-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy là hình vuông $ABCD$ cạnh bằng $a$ và các cạnh bên đều bằng $a$. Gọi $M$ và $N$ lần lượt là trung điểm của $AD$ và $SD$. Số đo của góc $\widehat{(MN,SC)}$ bằng
+	\choice
+	{$45^\circ$}
+	{$30^\circ$}
+	{\True $90^\circ$}
+	{$60^\circ$}
+	\loigiai{
+		$MN$ là đường trung bình của tam giác $SAD$ nên $MN\parallel SA$.
+
+		$AC=a\sqrt2$, $SA=SC=a$ nên $SA^2+SC^2=AC^2$, suy ra $SA\perp SC$.
+
+		Vậy $\widehat{(MN,SC)}=90^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-35-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ có tất cả các cạnh đều bằng $a$. Gọi I và $J$ lần lượt là trung điểm của $SC$ và $BC$. Số đo của góc $\widehat{(IJ,CD)}$ bằng
+	\choice
+	{$90^\circ$}
+	{$45^\circ$}
+	{$30^\circ$}
+	{\True $60^\circ$}
+	\loigiai{
+		$IJ\parallel SB$ và $CD\parallel AB$ nên $\widehat{(IJ,CD)}=\widehat{(SB,AB)}$.
+
+		Tam giác $SAB$ đều nên góc cần tìm bằng $60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-36-TN
+	% Mức: TH
+	Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Gọi $M$, $N$ lần lượt là trung điểm của $AC$ và $B'C'$. Côsin góc giữa hai đường thẳng $MN$ và $B'D'$ bằng
+	\choice
+	{\True $\dfrac{\sqrt{10}}{10}$}
+	{$\dfrac{4}{5}$}
+	{$\dfrac{3}{5}$}
+	{$\dfrac{\sqrt{10}}{5}$}
+	\loigiai{
+		$M$ cũng là trung điểm $BD$. Gọi $P$ là trung điểm $C'D'$ thì $NP\parallel B'D'$ và $NP=\dfrac{B'D'}{2}=\dfrac{a\sqrt2}{2}$.
+
+		Gọi $K$ là tâm $A'B'C'D'$: $MK=a$, $KN=KP=\dfrac a2$ nên $MN=MP=\dfrac{a\sqrt5}{2}$.
+
+		$\cos\widehat{MNP}=\dfrac{\dfrac{NP}{2}}{MN}=\dfrac{\dfrac{a\sqrt2}{4}}{\dfrac{a\sqrt5}{2}}=\dfrac{\sqrt{10}}{10}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-37-TN
+	% Mức: TH
+	Cho hình lăng trụ đứng tam giác $ABC.A'B'C'$ có đáy $ABC$ là tam giác cân $AB=AC=a,\widehat{BAC}=120^\circ$, cạnh bên $AA'=a\sqrt{2}$. Góc giữa hai đường thẳng $AB'$ và $BC$ bằng
+	\choice
+	{$90^\circ$}
+	{$30^\circ$}
+	{$45^\circ$}
+	{\True $60^\circ$}
+	\loigiai{
+		$\overrightarrow{AB'}\cdot\overrightarrow{BC}=(\overrightarrow{AB}+\overrightarrow{BB'})\cdot(\overrightarrow{AC}-\overrightarrow{AB})=\overrightarrow{AB}\cdot\overrightarrow{AC}-AB^2=-\dfrac{a^2}{2}-a^2=-\dfrac{3a^2}{2}$ (vì $BB'\perp BC$).
+
+		$AB'=\sqrt{a^2+2a^2}=a\sqrt3$; $BC=a\sqrt3$.
+
+		$\cos(AB',BC)=\dfrac{\dfrac{3a^2}{2}}{3a^2}=\dfrac12$ nên góc cần tìm bằng $60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-38-TN
+	% Mức: TH
+	Cho hình lăng trụ tam giác đều $ABC.A'B'C'$ có tất cả các cạnh bằng $a$. Gọi $M$, $N$ lần lượt là trung điểm các cạnh $AB,B'C'$. Côsin góc giữa hai đường thẳng $MN$ và $AC$ bằng
+	\choice
+	{$\dfrac{1}{3}$}
+	{$\dfrac{\sqrt{5}}{3}$}
+	{$\dfrac{2}{3}$}
+	{\True $\dfrac{\sqrt{5}}{5}$}
+	\loigiai{
+		Gọi $P$ là trung điểm $BC$. $MP\parallel AC$ nên $(MN,AC)=(MN,MP)$.
+
+		$NP\parallel BB'$ nên $NP\perp(ABC)$, tam giác $MNP$ vuông tại $P$ với $MP=\dfrac a2$, $NP=a$, $MN=\dfrac{a\sqrt5}{2}$.
+
+		$\cos\widehat{NMP}=\dfrac{MP}{MN}=\dfrac{\sqrt5}{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-39-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA,SB,SC$ đôi một vuông góc với nhau và $SA=SB=SC=a$. Gọi $M$ là trung điểm của $AB$. Góc giữa hai đường thẳng $SM$ và $BC$ bằng
+	\choice
+	{$30^\circ$}
+	{\True $60^\circ$}
+	{$90^\circ$}
+	{$120^\circ$}
+	\loigiai{
+		Gọi $N$ là trung điểm $AC$ thì $MN\parallel BC$ nên $(SM,BC)=(SM,MN)$.
+
+		$SM=\dfrac{AB}{2}=\dfrac{a\sqrt2}{2}$, $SN=\dfrac{AC}{2}=\dfrac{a\sqrt2}{2}$, $MN=\dfrac{BC}{2}=\dfrac{a\sqrt2}{2}$.
+
+		Tam giác $SMN$ đều nên góc cần tìm bằng $60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-40-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật. Các tam giác $SAB,SAD,SAC$ là các tam giác vuông tại $A$. Côsin góc giữa hai đường thẳng $SC$ và $BD$ bằng bao nhiêu, biết $SA=a\sqrt{3},AB=a, AD=3a$?
+	\choice
+	{$\dfrac{1}{2}$}
+	{$\dfrac{\sqrt{3}}{2}$}
+	{$\dfrac{2\sqrt{130}}{65}$}
+	{\True $\dfrac{4\sqrt{130}}{65}$}
+	\loigiai{
+		$SA\perp AB$, $SA\perp AD$ nên $SA\perp(ABCD)$. $AC=BD=\sqrt{a^2+9a^2}=a\sqrt{10}$, $SC=\sqrt{3a^2+10a^2}=a\sqrt{13}$.
+
+		$\overrightarrow{SC}\cdot\overrightarrow{BD}=(\overrightarrow{AC}-\overrightarrow{AS})\cdot\overrightarrow{BD}=\overrightarrow{AC}\cdot\overrightarrow{BD}=(\overrightarrow{AB}+\overrightarrow{AD})\cdot(\overrightarrow{AD}-\overrightarrow{AB})=AD^2-AB^2=8a^2$.
+
+		$\cos(SC,BD)=\dfrac{8a^2}{a\sqrt{13}\cdot a\sqrt{10}}=\dfrac{4\sqrt{130}}{65}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-41-TN
+	% Mức: NB
+	Cho hình lăng trụ tam giác đều $ABC.A'B'C'$ có tất cả các cạnh đều bằng $a$. Côsin góc giữa hai đường thẳng $A'C$ và $B'C'$ bằng
+	\choice
+	{$\dfrac{\sqrt{2}}{2}$}
+	{$\dfrac{1}{4}$}
+	{$\dfrac{3}{4}$}
+	{\True $\dfrac{\sqrt{2}}{4}$}
+	\loigiai{
+		$B'C'\parallel BC$ nên $(A'C,B'C')=(A'C,BC)$.
+
+		$A'B=A'C=a\sqrt2$, $BC=a$.
+
+		$\cos\widehat{A'CB}=\dfrac{\dfrac{BC}{2}}{A'C}=\dfrac{\dfrac a2}{a\sqrt2}=\dfrac{\sqrt2}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-42-TN
+	% Mức: TH
+	Cho hình lăng trụ tam giác $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông tại $A,AB=a, AC=a\sqrt{3}$. Hình chiếu vuông góc của $A'$ lên mặt phẳng $(ABC)$ là trung điểm $H$ của $BC,A'H=a\sqrt{3}$. Gọi $\varphi$ là góc giữa hai đường thẳng $A'B$ và $B'C$. Tính $\cos\varphi$.
+	\choice
+	{$\cos\varphi=\dfrac{1}{2}$}
+	{$\cos\varphi=\dfrac{\sqrt{6}}{4}$}
+	{\True $\cos\varphi=\dfrac{\sqrt{6}}{8}$}
+	{$\cos\varphi=\dfrac{\sqrt{3}}{2}$}
+	\loigiai{
+		$BC=2a$, $AH=BH=a$ nên $A'A=A'B=\sqrt{3a^2+a^2}=2a$.
+
+		$\overrightarrow{A'B}\cdot\overrightarrow{B'C}=\overrightarrow{A'B}\cdot(\overrightarrow{BC}-\overrightarrow{BB'})=(\overrightarrow{HB}-\overrightarrow{HA'})\cdot\overrightarrow{BC}-\overrightarrow{A'B}\cdot\overrightarrow{AA'}$.
+
+		$(\overrightarrow{HB}-\overrightarrow{HA'})\cdot\overrightarrow{BC}=\overrightarrow{HB}\cdot\overrightarrow{BC}=-2a^2$; $\overrightarrow{A'B}\cdot\overrightarrow{AA'}=-\overrightarrow{A'B}\cdot\overrightarrow{A'A}=-\dfrac{A'B^2+A'A^2-AB^2}{2}=-\dfrac{7a^2}{2}$.
+
+		Do đó $\overrightarrow{A'B}\cdot\overrightarrow{B'C}=\dfrac{3a^2}{2}$.
+
+		Vì $A'H\perp B'A'$ nên $B'H=\sqrt{A'H^2+A'B'^2}=2a$; $H$ là trung điểm $BC$ nên $B'H^2=\dfrac{B'B^2+B'C^2}{2}-\dfrac{BC^2}{4}\Rightarrow B'C^2=2(4a^2+a^2)-4a^2=6a^2$.
+
+		$\cos\varphi=\dfrac{\dfrac{3a^2}{2}}{2a\cdot a\sqrt6}=\dfrac{\sqrt6}{8}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-43-TN
+	% Mức: TH
+	Cho hình lập phương $ABCD.EFGH$. Góc giữa cặp vectơ $\overrightarrow{AF}$ và $\overrightarrow{EG}$ bằng
+	\choice
+	{$90^\circ$}
+	{\True $60^\circ$}
+	{$45^\circ$}
+	{$120^\circ$}
+	\loigiai{
+		Vì $\overrightarrow{EG}=\overrightarrow{AC}$ nên $(\overrightarrow{AF},\overrightarrow{EG})=(\overrightarrow{AF},\overrightarrow{AC})=\widehat{FAC}$.
+
+		Tam giác $AFC$ có $AF=FC=CA$ (các đường chéo của những hình vuông bằng nhau) nên là tam giác đều.
+
+		Vậy góc cần tìm bằng $60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-44-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$, gọi $M$, $N$ lần lượt là trung điểm của $BC$, $AD$ biết $AB=CD=a, MN=\dfrac{a\sqrt{3}}{2}$. Côsin góc giữa hai đường thẳng $AB$ và $CD$ bằng
+	\choice
+	{$\dfrac{\sqrt{3}}{2}$}
+	{$\dfrac{\sqrt{2}}{2}$}
+	{$\dfrac{1}{4}$}
+	{\True $\dfrac{1}{2}$}
+	\loigiai{
+		Gọi $P$ là trung điểm $AC$: $PM\parallel AB$, $PN\parallel CD$, $PM=PN=\dfrac a2$.
+
+		$\cos\widehat{MPN}=\dfrac{\dfrac{a^2}{4}+\dfrac{a^2}{4}-\dfrac{3a^2}{4}}{2\cdot\dfrac{a^2}{4}}=-\dfrac12$.
+
+		Vậy côsin góc giữa $AB$ và $CD$ bằng $\dfrac12$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-45-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có tam giác $SAB$ vuông cân tại $S$, có $SA=a$, tam giác $ABC$ vuông cân tại $C$ và $\widehat{BSC}=60^\circ$. Gọi $M$ là trung điểm của $SB$. Côsin góc giữa hai đường thẳng $AB$ và $CM$ bằng
+	\choice
+	{\True $\dfrac{\sqrt{6}}{6}$}
+	{$\dfrac{\sqrt{30}}{6}$}
+	{$\dfrac{\sqrt{6}}{3}$}
+	{$\dfrac{\sqrt{3}}{3}$}
+	\loigiai{
+		$AB=a\sqrt2$, $CA=CB=a$. Tam giác $SBC$ có $SB=BC=a$, $\widehat{BSC}=60^\circ$ nên là tam giác đều, $CM=\dfrac{a\sqrt3}{2}$.
+
+		Gọi $N$ là trung điểm $SA$ thì $MN\parallel AB$, $MN=\dfrac{a\sqrt2}{2}$. Tam giác $SAC$ đều cạnh $a$ nên $CN=\dfrac{a\sqrt3}{2}$.
+
+		$\cos\widehat{CMN}=\dfrac{\dfrac{MN}{2}}{CM}=\dfrac{\dfrac{a\sqrt2}{4}}{\dfrac{a\sqrt3}{2}}=\dfrac{\sqrt6}{6}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B22-D1-46-TN
+	% Mức: TH
+	Cho hình hộp chữ nhật $ABCD.A'B'C'D',AB=6\ \mathrm{cm},BC=BB'=2\ \mathrm{cm}$. Điểm $E$ là trung điểm cạnh $BC$. Một tứ diện đều $MNPQ$ có hai đỉnh $M$ và $N$ nằm trên đường thẳng $C'E$, hai đỉnh $P$, $Q$ nằm trên đường thẳng đi qua điểm $B'$ và cắt đường thẳng $AD$ tại điểm $F$. Độ lớn $DF$ bằng
+	\choice
+	{$1\ \mathrm{cm}$}
+	{\True $2\ \mathrm{cm}$}
+	{$3\ \mathrm{cm}$}
+	{$6\ \mathrm{cm}$}
+	\loigiai{
+		Tứ diện đều có hai cạnh đối vuông góc nên $C'E\perp B'F$.
+
+		Đặt hình hộp với $BA$, $BC$, $BB'$ đôi một vuông góc và $AF=x$ (chiều từ $A$ đến $D$).
+
+		$\overrightarrow{C'E}=-\dfrac12\overrightarrow{BC}-\overrightarrow{BB'}$; $\overrightarrow{B'F}=\overrightarrow{BA}+\overrightarrow{AF}-\overrightarrow{BB'}$ với $\overrightarrow{AF}$ cùng hướng $\overrightarrow{BC}$.
+
+		$\overrightarrow{C'E}\cdot\overrightarrow{B'F}=-\dfrac12\cdot2\cdot x+BB'^2=-x+4=0\Leftrightarrow x=4$ cm.
+
+		Vậy $DF=AF-AD=4-2=2$ cm.
+	}
+\end{ex}

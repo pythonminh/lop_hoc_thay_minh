@@ -1,0 +1,221 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 5. Dãy số · Tính tổng của dãy số
+% Số câu: 13
+
+\section{Tính tổng của dãy số}
+
+\begin{bt}
+	% ID: T11C2B5-D3-01-TL
+	% Mức: TH
+	Cho tổng $S_{n}=\dfrac{1}{1\cdot2\cdot3}+\dfrac{1}{2\cdot3\cdot4}+\dfrac{1}{3\cdot4\cdot5}+...+\dfrac{1}{n(n+1)(n+2)}$. Tính $S_{100}$
+	\loigiai{
+		Ta có $\dfrac{2\cdot1}{1\cdot2\cdot3}=\dfrac{1}{1\cdot2}-\dfrac{1}{2\cdot3};\dfrac{2\cdot1}{2\cdot3\cdot4}=\dfrac{1}{2\cdot3}-\dfrac{1}{3\cdot4}$;...
+
+		Suy ra $2S_{n}=\dfrac{1}{1\cdot2}-\dfrac{1}{2\cdot3}+\dfrac{1}{2\cdot3}-\dfrac{1}{3\cdot4}+...+\dfrac{1}{n(n+1)}-\dfrac{1}{(n+1)(n+2)}$
+
+		$=\dfrac{1}{1\cdot2}-\dfrac{1}{(n+1)(n+2)}=\dfrac{n(n+3)}{2(n+1)(n+2)}$
+
+		Vậy $S_{n}=\dfrac{n(n+3)}{4(n+1)(n+2)}\Rightarrow S_{100}=\dfrac{2575}{10302}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B5-D3-02-TL
+	% Mức: TH
+	Cho $S_{n}=1\cdot2+3\cdot4+5\cdot6+...+(2n-1)\cdot2n$. Tính $S_{100}$ biết rằng
+
+	$\sum_{i=1}^{n}2i=2+4+6+...2n=n(n+1);\sum_{i=1}^{n}i^{2}=1+2^{2}+3^{2}+...+n^{2}=\dfrac{n(n+1)(2n+1)}{6}$
+	\loigiai{
+		Ta có $S_{n}=\sum_{i=1}^{n}2i(2i-1)=\sum_{i=1}^{n}\left(4i^{2}-2i\right)=4\sum_{i=1}^{n}i^{2}-\sum_{i=1}^{n}2i$
+
+		$=\dfrac{4n(n+1)(2n+1)}{6}-n(n+1)=\dfrac{n(n+1)(4n-1)}{3}\Rightarrow S_{100}=\dfrac{100\cdot(100+1)(4\cdot100-1)}{3}=1\,343\,300$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B5-D3-03-TL
+	% Mức: TH
+	Cho tổng $S_{n}=1\cdot4+2\cdot7+3\cdot10+...+n(3n+1)$ với $n\in \mathbb{N}^{*}$. Biết $S_{k}=294$ và
+
+	$\sum_{i=1}^{n}i=1+2+3+...+n=\dfrac{n(n+1)}{2};\sum_{i=1}^{n}i^{2}=1+2^{2}+3^{2}+...+n^{2}=\dfrac{n(n+1)(2n+1)}{6}$
+
+	Tính giá trị của $k$.
+	\loigiai{
+		Ta có $S_{n}=\sum_{i=1}^{n}i(3i+1)=\sum_{i=1}^{n}\left(3i^{2}+1\right)=3\sum_{i=1}^{n}i^{2}+\sum_{i=1}^{n}i$
+
+		$=\dfrac{3n(n+1)(2n+1)}{6}+\dfrac{n(n+1)}{2}=n(n+1)^{2}\Rightarrow S_{k}=k(k+1)^{2}=294\Leftrightarrow k^{3}+2k^{2}+k=294\Leftrightarrow(k-6)\left(k^{2}+8k+49\right)=0\Leftrightarrow k=6$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B5-D3-04-TL
+	% Mức: TH
+	Cho $S_{n}=\left(1-\dfrac{1}{2}\right)+\left(1-\dfrac{1}{4}\right)+\left(1-\dfrac{1}{8}\right)+...+\left(1-\dfrac{1}{2^{n}}\right)$. Tính $S_{10}$.
+	\loigiai{
+		Ta có $S_{n}=n-\left(\dfrac{1}{2}+\dfrac{1}{2^{2}}+\dfrac{1}{2^{3}}+...+\dfrac{1}{2^{n}}\right)$
+
+		Đặt $M=\dfrac{1}{2}+\dfrac{1}{2^{2}}+\dfrac{1}{2^{3}}+...+\dfrac{1}{2^{n}}\Rightarrow2M=1+\dfrac{1}{2}+\dfrac{1}{2^{2}}+...+\dfrac{1}{2^{n-1}}$
+
+		$\Rightarrow2M-M=M=\left(1+\dfrac{1}{2}+\dfrac{1}{2^{2}}+...+\dfrac{1}{2^{n-1}}\right)-\left(\dfrac{1}{2}+\dfrac{1}{2^{2}}+\dfrac{1}{2^{3}}...+\dfrac{1}{2^{n}}\right)=1-\dfrac{1}{2^{n}}\Rightarrow S_{n}=n-1+\dfrac{1}{2^{n}}\Rightarrow S_{10}=10-1+\dfrac{1}{2^{10}}=9+\dfrac{1}{2^{10}}$
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C2B5-D3-05-TN
+	% Mức: NB
+	Cho tổng $S(n)=2+4+6+...+2n$. Khi đó $S_{30}$ bằng
+	\choice
+	{900}
+	{\True 930}
+	{901}
+	{830}
+	\loigiai{
+		Ta có $S_{30}=2+4+6+...+60$
+
+		$\Rightarrow2S_{30}=(2+60)+(4+58)+(6+56)+...+(60+2)$ (có 30 ngoặc đơn)
+
+		$\Rightarrow S_{30}=\dfrac{(2+60)\cdot30}{2}=930$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D3-06-TN
+	% Mức: NB
+	Cho tổng $S(n)=\dfrac{1}{1\cdot2}+\dfrac{1}{2\cdot3}+\dfrac{1}{3\cdot4}+...+\dfrac{1}{n(n+1)}$. Khi đó công thức tính tổng $S$($n$) là
+	\choice
+	{$S(n)=\dfrac{n}{n+2}$}
+	{\True $S(n)=\dfrac{n}{n+1}$}
+	{$S(n)=\dfrac{2n}{n+1}$}
+	{$S(n)=\dfrac{n}{2^{n}}$}
+	\loigiai{
+		$S(n)=\dfrac{1}{1\cdot2}+\dfrac{1}{2\cdot3}+\dfrac{1}{3\cdot4}+...+\dfrac{1}{n(n+1)}=\dfrac{1}{1}-\dfrac{1}{2}+\dfrac{1}{3}-\dfrac{1}{4}+...+\dfrac{1}{n-1}-\dfrac{1}{n}+\dfrac{1}{n}-\dfrac{1}{n+1}=1-\dfrac{1}{n+1}=\dfrac{n}{n+1}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D3-07-TN
+	% Mức: TH
+	Cho tổng $S_{n}=\dfrac{3}{(1\cdot2)^{2}}+\dfrac{5}{(2\cdot3)^{2}}+\dfrac{7}{(3\cdot4)^{2}}+...+\dfrac{2n+1}{[n(n+1)]^{2}}$. Giá trị $S_{10}$ là
+	\choice
+	{1}
+	{$\dfrac{121}{120}$}
+	{$\dfrac{119}{121}$}
+	{\True $\dfrac{120}{121}$}
+	\loigiai{
+		Cách 1:
+
+		Ta có $\dfrac{3}{(1\cdot2)^{2}}=\dfrac{1}{1}-\dfrac{1}{4};\dfrac{5}{(2\cdot3)^{2}}=\dfrac{1}{4}-\dfrac{1}{9}$;...
+
+		Suy ra $S_{n}=\dfrac{1}{1}-\dfrac{1}{4}+\dfrac{1}{4}-\dfrac{1}{9}+...+\dfrac{1}{n^{2}}-\dfrac{1}{(n+1)^{2}}=\dfrac{n(n+2)}{(n+1)^{2}}$
+
+		Vậy $S_{10}=\dfrac{10(10+2)}{(10+1)^{2}}=\dfrac{120}{121}$.
+
+		Cách 2:
+
+		Ta có $S_{10}=\dfrac{3}{(1\cdot2)^{2}}+\dfrac{5}{(2\cdot3)^{2}}+\dfrac{7}{(3\cdot4)^{2}}+...+\dfrac{21}{(10\cdot11)^{2}}$
+
+		Suy ra $S_{10}=\dfrac{1}{1}-\dfrac{1}{4}+\dfrac{1}{4}-\dfrac{1}{9}+...+\dfrac{1}{10^{2}}-\dfrac{1}{11^{2}}=\dfrac{1}{1}-\dfrac{1}{11^{2}}=\dfrac{120}{121}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D3-08-TN
+	% Mức: TH
+	Tổng $S=\sin x+\sin2x+...+\sin nx$ (với $x\ne k\pi)$ có công thức thu gọn là
+	\choice
+	{\True $S=\dfrac{\cos\dfrac{x}{2}-\cos\dfrac{2n+1}{2}x}{2\sin\ \dfrac{x}{2}}$}
+	{$S=\dfrac{\cos\dfrac{x}{2}-\cos\dfrac{2n-1}{2}x}{2\sin\ \dfrac{x}{2}}$}
+	{$S=\dfrac{\cos\dfrac{x}{2}-\cos\dfrac{2n+1}{2}x}{2\cos\ \dfrac{x}{2}}$}
+	{$S=\dfrac{\cos\dfrac{x}{2}-\cos\dfrac{2n-1}{2}x}{2\cos\ \dfrac{x}{2}}$}
+	\loigiai{
+		Ta có $2\sin\dfrac{x}{2}\cdot S=2\sin x\cdot\sin\dfrac{x}{2}+2\sin2x\cdot\sin\dfrac{x}{2}+.+2\sin nx\cdot\sin\dfrac{x}{2}$
+
+		$=\cos\dfrac{x}{2}-\cos\dfrac{3x}{2}+\cos\dfrac{3x}{2}-\cos x\dfrac{5x}{2}+...+\cos x\dfrac{2n-1}{2}x-\cos\dfrac{2n+1}{2}x=\cos\dfrac{x}{2}-\cos\dfrac{2n+1}{2}x$
+
+		Vậy $S=\dfrac{\cos\dfrac{x}{2}-\cos\dfrac{2n+1}{2}x}{2\sin\dfrac{x}{2}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D3-09-TN
+	% Mức: NB
+	Tổng $S_{n}=\dfrac{1}{1\cdot4}+\dfrac{1}{4\cdot7}+\dfrac{1}{7\cdot10}+...+\dfrac{1}{(3n-2)(3n+1)},n\in \mathbb{N}^{*}$ có công thức thu gọn là
+	\choice
+	{$S_{n}=\dfrac{3n}{3n+1}$}
+	{$S_{n}=\dfrac{n}{3n-1}$}
+	{\True $S_{n}=\dfrac{n}{3n+1}$}
+	{$S_{n}=\dfrac{n}{3n-2}$}
+	\loigiai{
+		$S_{n}=\dfrac{1}{3}\left[\left(1-\dfrac{1}{4}\right)+\left(\dfrac{1}{4}-\dfrac{1}{7}\right)+\left(\dfrac{1}{7}-\dfrac{1}{10}\right)+\left(\dfrac{1}{10}-\dfrac{1}{13}\right)+...+\left(\dfrac{1}{3n-2}-\dfrac{1}{3n+1}\right)\right]=\dfrac{1}{3}\left(1-\dfrac{1}{3n+1}\right)=\dfrac{n}{3n+1}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D3-10-TN
+	% Mức: TH
+	Tổng $S_{n}=1\cdot3+2\cdot5+3\cdot7+...+n(2n+1)$ có công thức thu gọn là
+	\choice
+	{$\dfrac{n(n+1)(4n+1)}{4}$}
+	{\True $\dfrac{n(n+1)(4n+5)}{6}$}
+	{$\dfrac{n(n+1)(4n+5)}{4}$}
+	{$\dfrac{n(n+1)(4n+1)}{6}$}
+	\loigiai{
+		$S_{n}=\sum\limits_{i=1}^{n}i(2i+1)=2\sum\limits_{i=1}^{n}i^{2}+\sum\limits_{i=1}^{n}i=\dfrac{2n(n+1)(2n+1)}{6}+\dfrac{n(n+1)}{2}=\dfrac{n(n+1)(4n+5)}{6}$.
+
+		Thử lại: với $n=1$ thì $S_{1}=3=\dfrac{1\cdot2\cdot9}{6}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D3-11-TN
+	% Mức: TH
+	Tổng $S=4\cdot5^{100}\cdot\left(\dfrac{1}{5}+\dfrac{1}{5^{2}}+\dfrac{1}{5^{3}}+...+\dfrac{1}{5^{100}}\right)+1$ có kết quả bằng
+	\choice
+	{$5^{100}-1$}
+	{\True $5^{100}$}
+	{$5^{101}-1$}
+	{$5^{101}$}
+	\loigiai{
+		Đặt $M=\dfrac{1}{5}+\dfrac{1}{5^{2}}+\dfrac{1}{5^{3}}+...+\dfrac{1}{5^{100}}$
+
+		Ta có $5M=1+\dfrac{1}{5}+\dfrac{1}{5^{2}}+...+\dfrac{1}{5^{99}}$
+
+		$\Rightarrow5M-M=\left(1+\dfrac{1}{5}+\dfrac{1}{5^{2}}+...+\dfrac{1}{5^{99}}\right)-\left(\dfrac{1}{5}+\dfrac{1}{5^{2}}+\dfrac{1}{5^{3}}...+\dfrac{1}{5^{100}}\right)=1-\dfrac{1}{5^{100}}$
+
+		$\Rightarrow4M=1-\dfrac{1}{5^{100}}\Rightarrow M=\dfrac{5^{100}-1}{4\cdot5^{100}}\Rightarrow S=4\cdot5^{100}\cdot\dfrac{5^{100}-1}{4\cdot5^{100}}+1=5^{100}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D3-12-TN
+	% Mức: NB
+	Tổng $S=\dfrac{2}{1\cdot3}+\dfrac{2}{3\cdot5}+\dfrac{2}{5\cdot7}+...+\dfrac{2}{97\cdot99}$ có kết quả bằng
+	\choice
+	{$\dfrac{99}{98}$}
+	{$\dfrac{90}{99}$}
+	{\True $\dfrac{98}{99}$}
+	{1}
+	\loigiai{
+		Ta có $\dfrac{2}{1\cdot3}=\dfrac{1}{1}-\dfrac{1}{3};\dfrac{2}{3\cdot5}=\dfrac{1}{3}-\dfrac{1}{5}$;...
+
+		Do đó $S=\dfrac{1}{1}-\dfrac{1}{3}+\dfrac{1}{3}-\dfrac{1}{5}+...+\dfrac{1}{97}-\dfrac{1}{99}=1-\dfrac{1}{99}=\dfrac{98}{99}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D3-13-TN
+	% Mức: TH
+	Cho $S_{n}=1+2\cdot3+3\cdot3^{2}+...+n\cdot3^{n-1}$. Khẳng định nào sau đây đúng với mọi $n$ nguyên dương?
+	\choice
+	{$S_{n}=-\dfrac{3^{n}-1}{4}+\dfrac{1}{2}3^{n}$}
+	{\True $S_{n}=-\dfrac{3^{n}-1}{4}+\dfrac{n}{2}3^{n}$}
+	{$S_{n}=\dfrac{3^{n}-1}{4}+\dfrac{n}{2}3^{n}$}
+	{$S_{n}=-\dfrac{3^{n}+1}{4}+\dfrac{n}{2}3^{n}$}
+	\loigiai{
+		Ta có $3S_{n}=3+2\cdot3^{2}+3\cdot3^{3}+...+n\cdot3^{n}$
+
+		Từ đó $2S_{n}=-1-3-3^{2}-...-3^{n-1}+n\cdot3^{n}\Leftrightarrow2S_{n}=-\dfrac{3^{n}-1}{2}+n\cdot3^{n}\Leftrightarrow S_{n}=-\dfrac{3^{n}-1}{4}+\dfrac{n}{2}\cdot3^{n}$
+	}
+\end{ex}

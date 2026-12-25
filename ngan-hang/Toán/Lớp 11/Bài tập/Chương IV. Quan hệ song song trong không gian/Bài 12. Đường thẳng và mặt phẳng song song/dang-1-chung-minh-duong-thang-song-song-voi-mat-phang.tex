@@ -1,0 +1,354 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IV. Quan hệ song song trong không gian
+% Bài: Bài 12. Đường thẳng và mặt phẳng song song · Chứng minh đường thẳng song song với mặt phẳng
+% Số câu: 18
+
+\section{Chứng minh đường thẳng song song với mặt phẳng}
+
+\begin{bt}
+	% ID: T11C4B12-D1-01-TL
+	% Mức: VD
+	Cho tứ diện $ABCD$, gọi $M$ là trung điểm của $CD$, $E$ là trung điểm của $AM$ và $F$ là trung điểm của $BM$.
+
+	a) Chứng minh rằng $EF$ song song với các mặt phẳng $(ABC)$ và $(ABD)$.
+
+	b) Lấy điểm $N$ trên cạnh $AC$. Xác định thiết diện của hình chóp với mặt phẳng $(NEF)$. Thiết diện là hình gì?
+	\loigiai{
+		\begin{center}\includegraphics[width=0.45\textwidth]{images/t11-q3-image10.png}\end{center}
+		a) Ta có $EF$ là đường trung bình của tam giác $ABM$ suy ra $EF\parallel AB$.
+
+		Do $AB\subset(ABC)$ nên $EF\parallel (ABC)$ và $AB\subset(ABD)$ nên $EF\parallel (ABD)$.
+
+		b) Kéo dài $NE$ cắt $AD$ tại $P$.
+
+		Do $EF\parallel (ABD)$ nên kẻ $Px\parallel AB$ và cắt $BD$ tại $Q$.
+
+		Kẻ $QF$ cắt $BC$ tại $R$.
+
+		Khi đó hình thang $NPQR$ là thiết diện của mặt phẳng $(NEF)$ với tứ diện $ABCD$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B12-D1-02-TL
+	% Mức: TH
+	Cho tứ diện $ABCD$, $G$ là trọng tâm $\Delta ABD$ và $M$ là điểm trên cạnh $BC$ sao cho $BM=2MC$. Chứng minh đường thẳng $MG$ song song với mặt phẳng $(ACD)$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q3-image11.png}\end{center}
+		Gọi I là trung điểm của $AD$.
+
+		Ta có $G$ là trọng tâm $\Delta ABD$ khi đó $\dfrac{BG}{BI}=\dfrac{2}{3}$.
+
+		Mặt khác, $M\in BC$ và $BM=2MC\Rightarrow\dfrac{BM}{BC}=\dfrac{2}{3}$.
+
+		Từ đó suy ra $\dfrac{BG}{BI}=\dfrac{BM}{BC}$.
+
+		Áp dụng định lý Ta-lét đảo suy ra $GM\parallel CI$.
+
+		Mà $CI\subset(ACD)$ nên $GM\parallel (ACD)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B12-D1-03-TL
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$, I là trung điểm cạnh $SC$. Chứng minh đường thẳng $OI$ song song với mặt phẳng $(SAB)$ và mặt phẳng $(SAD)$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q3-image12.png}\end{center}
+		Ta có $IO$ là đường trung bình của tam giác $SAC$ suy ra $IO\parallel SA$.
+
+		Do $SA\subset(SAB)$ và $SA\subset(SAD)$ từ đó suy ra $IO\parallel (SAB)$ và $IO\parallel (SAD)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B12-D1-04-TL
+	% Mức: VD
+	Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của $BC$, $BD$.
+
+	a) Chứng minh đường thẳng $MN$ song song với mặt phẳng $(ACD)$.
+
+	b) $E$ là điểm nằm ở miền trong của tam giác $ACD$. Tìm giao điểm của đường thẳng $BE$ và mặt phẳng $(AMN)$.
+	\loigiai{
+		a) Vì $M$, $N$ lần lượt là trung điểm của $BC$, $BD$ nên $MN\parallel CD$.
+
+		Ta có $\heva{&CD\subset(ACD)\\&MN\not\subset(ACD)}$. Do đó $MN$ $\parallel$ $(ACD)$.
+		\begin{center}\includegraphics[width=0.46\textwidth]{images/t11-q3-image13.png}\end{center}
+		b) Trong $(ACD)$ gọi $\{F\}=AE\cap CD$.
+
+		Ta có $\mathrm{BE}\subset(ABF)$.
+
+		Xét $(ABF)$ và $(AMN)$, có $A\in(ABF)\cap(AMN)$.
+
+		Trong $(BCD)$ có $\{I\}=BF\cap MN$.
+
+		$\Rightarrow I\in(ABF)\cap(AMN)$
+
+		Suy ra $AI=(ABF)\cap(AMN)$.
+
+		Trong $(ABF)$ gọi $\{H\}=BE\cap AI$. Suy ra $\{H\}=BE\cap(AMN)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B12-D1-05-TL
+	% Mức: TH
+	Cho tứ diện $ABCD$ có I, $J$ là trọng tâm các tam giác $ABC$, $ABD$. Chứng minh $IJ\parallel (BCD)$.
+	\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-q3-image14.png}\end{center}
+	\loigiai{
+		Gọi $M$, $N$ lần lượt là trung điểm của $BC$ và $BD$.
+
+		Khi đó $\dfrac{AI}{AM}=\dfrac{AJ}{AN}=\dfrac{2}{3}$.
+
+		Suy ra $IJ\parallel MN$.
+
+		Mà $MN\subset(BCD)$ $\Rightarrow$ $IJ\parallel (BCD)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B12-D1-06-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ đáy $ABCD$ là hình bình hành. Gọi $M$, $N$ lần lượt là trung điểm $AB$, $CD$.
+
+	a) Chứng minh: $MN\parallel (SBC)$ và $MN\parallel (SAD)$.
+
+	b) Gọi $P$ là trung điểm của $SA$. Chứng minh $SB$, $SC$ đều song song với $(MNP)$.
+
+	c) Gọi $K$, $L$ lần lượt là trọng tâm của tam giác $ABC$ và $SBC$.
+
+	Chứng minh $KL\parallel (SAC)$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/t11-q3-image15.png}\end{center}
+		a) Do $M$, $N$ lần lượt là trung điểm của $AB$ và $CD$ nên $MN$ là đường trung bình của hình bình hành $ABCD$ nên $MN\parallel AD\parallel BC$.
+
+		Từ đó suy ra $MN\parallel (SAD)$ và $MN\parallel (SBC)$.
+
+		b) Gọi $O$ là tâm hình bình hành $ABCD$. Ta có $PM$ là đường trung bình của tam giác $SAB$ suy ra $PM\parallel SB$ nên $SB\parallel (MNP)$.
+
+		Do $MN$ là đường trung bình của hình bình hành $ABCD$ suy ra $O\in MN$.
+
+		Xét tam giác $SAC$ có $P$, $O$ lần lượt là trung điểm của $SA$ và $AC$ nên $PO$ là đường trung bình của tam giác $SAC$ suy ra $PO\parallel SC$.
+
+		Từ đó suy ra $SC\parallel (MNP)$ do $\mathrm{PO}\subset(MNP)$.
+
+		c) Gọi I là trung điểm của $BC$.
+
+		Do $K$ là trọng tâm của tam giác $ABC$ $\Rightarrow\dfrac{IK}{IA}=\dfrac{1}{3}$.
+
+		Tương tự $L$ là trọng tâm của tam giác $SBC$ $\Rightarrow\dfrac{IL}{IS}=\dfrac{1}{3}$.
+
+		Từ đó ta có $\dfrac{IK}{IA}=\dfrac{IL}{IS}\Rightarrow$ $KL\parallel SA$ nên $KL\parallel (SAC)$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C4B12-D1-07-TN
+	% Mức: TH
+	Chọn khẳng định đúng trong các khẳng định sau.
+	\choice
+	{Hai đường thẳng phân biệt cùng song song với một mặt phẳng thì song song với nhau}
+	{\True Nếu $a\parallel (P)$ thì tồn tại trong $(P)$ đường thẳng $b$ để $b\parallel a$}
+	{Nếu $\heva{&a\parallel (P)\\&b\subset(P)}$ thì $a\parallel b$}
+	{Nếu $a\parallel (P)$ và đường thẳng $b$ cắt mặt phẳng $(P)$ thì hai đường thẳng $a$ và $b$ cắt nhau}
+	\loigiai{
+		Nếu $a\parallel(P)$ thì mặt phẳng bất kì chứa $a$ và cắt $(P)$ sẽ cắt $(P)$ theo giao tuyến $b\parallel a$.
+
+		Vậy tồn tại đường thẳng $b$ trong $(P)$ song song với $a$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B12-D1-08-TN
+	% Mức: NB
+	Cho mặt phẳng $(\alpha)$ và đường thẳng $d\not\subset(\alpha)$. Khẳng định nào sau đây \textbf{sai}?
+	\choice
+	{Nếu $d\parallel (\alpha)$ thì trong $(\alpha)$ tồn tại đường thẳng $\Delta$ sao cho $\Delta\parallel d$}
+	{\True Nếu $d\parallel (\alpha)$ và $b\subset(\alpha)$ thì $b\parallel d$}
+	{Nếu $d\cap(\alpha)=\{A\}$ và $d'\subset(\alpha)$ thì $d$ và $d'$ hoặc cắt nhau hoặc chéo nhau}
+	{Nếu $d\parallel c$; $c\subset(\alpha)$ thì $d\parallel (\alpha)$}
+	\loigiai{
+		Mệnh đề $B$ sai vì $b$ và $d$ có thể chéo nhau.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B12-D1-09-TN
+	% Mức: NB
+	Cho các mệnh đề:
+
+	1. $a\parallel b, b\subset(P)\Rightarrow a\parallel (P)$.
+
+	2. $a\parallel (P),a\subset(Q)$ với $\forall(Q)$ và $(Q)\cap(P)=b\Rightarrow b\parallel a$.
+
+	3. Nếu hai mặt phẳng cắt nhau cùng song song với một đường thẳng thì giao tuyến của chúng cũng song song với đường thẳng đó.
+
+	4. Nếu $a$, $b$ là hai đường thẳng chéo nhau thì có vô số mặt phẳng chứa $a$ và song song với $b$.
+
+	Số mệnh đề đúng là:
+	\choice
+	{\True 3}
+	{1}
+	{2}
+	{4}
+	\loigiai{
+		Nếu $a$, $b$ là hai đường thẳng chéo nhau thì chỉ có một mặt phẳng chứa $a$ và song song với $b$ nên mệnh đề 4 sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B12-D1-10-TN
+	% Mức: NB
+	Cho hai đường thẳng $a$ và $b$ chéo nhau. Có bao nhiêu mặt phẳng chứa $a$ và song song với $b$?
+	\choice
+	{3}
+	{\True 1}
+	{2}
+	{4}
+	\loigiai{
+		Nếu $a$, $b$ là hai đường thẳng chéo nhau thì chỉ có một mặt phẳng chứa $a$ và song song với $b$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B12-D1-11-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật. Gọi $M$, $N$ theo thứ tự là trọng tâm $\Delta SAB;\Delta SCD$. Khi đó $MN$ song song với mặt phẳng
+	\choice
+	{$(SAC)$}
+	{$(SBD)$}
+	{$(SAB)$}
+	{\True $(ABCD)$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q3-image22.png}\end{center}
+		Gọi $E$ và $F$ lần lượt là trung điểm của $AB$ và $CD$.
+
+		Do $M$; $N$ là trọng tâm tam giác $SAB$, $SCD$ nên $S$, $M$, $E$ thẳng hàng;
+
+		$S$, $N$, $F$ thẳng hàng.
+
+		Xét $\Delta SEF$ có $\dfrac{SM}{SE}=\dfrac{2}{3}=\dfrac{SN}{SF}$ nên theo định lý Ta-lét ta có $MN\parallel EF$.
+
+		Mà $EF\subset(ABCD)$ nên $MN\parallel (ABCD)$.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q3-image23.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B12-D1-12-TN
+	% Mức: NB
+	Cho tứ diện $ABCD$, $G$ là trọng tâm $\Delta ABD$ và $M$ là điểm trên cạnh $BC$, sao cho $BM=2MC$. Đường thẳng $MG$ song song với
+	\choice
+	{$(ABD)$}
+	{$(ABC)$}
+	{\True $(ACD)$}
+	{$(BCD)$}
+	\loigiai{
+		Gọi $P$ là trung điểm của $AD$.
+
+		Ta có $\dfrac{BG}{BP}=\dfrac{BM}{BC}=\dfrac{2}{3}$ nên $GM\parallel PC$ mà $PC\subset(ACD)$.
+
+		Vậy $GM\parallel (ACD)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B12-D1-13-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ đáy $ABCD$ là hình bình hành. Gọi I, $J$ lần lượt là trọng tâm các tam giác $SAB$ và $SAD$. $E$, $F$ lần lượt là trung điểm của $AB$ và $AD$. Chọn khẳng định đúng trong các khẳng định sau.
+	\choice
+	{$IJ\parallel (SAD)$}
+	{\True $IJ\parallel (ABD)$}
+	{$IJ\parallel (SAB)$}
+	{$IJ\parallel (SDB)$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q3-image24.png}\end{center}
+		Vì I; $J$ lần lượt là trọng tâm các tam giác $SAD$ và $SAB$ nên $\dfrac{SI}{SE}=\dfrac{SJ}{SF}=\dfrac{2}{3}\Rightarrow IJ\parallel EF$.
+
+		Do $EF\subset(ABD)$ nên $IJ\parallel (ABD)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B12-D1-14-TN
+	% Mức: TH
+	Đường thẳng $a\parallel (P)$ nếu
+	\choice
+	{$a\parallel b$ và $b\parallel (P)$}
+	{$a\cap(P)=a$}
+	{$a\cap(P)=b$}
+	{\True $a\parallel b, b\subset(P)$ và $a\not\subset(P)$}
+	\loigiai{
+		Câu $A$ sai vì $a$ có thể nằm trong $(P)$. Câu $B$ vì đường thẳng song song với mặt phẳng khi đường thẳng và mặt phẳng không có điểm chung. Câu $C$ sai vì $a$ và $(P)$ không có điểm chung.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q3-image25.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B12-D1-15-TN
+	% Mức: NB
+	Cho tứ diện $ABCD$ có $M$, $N$ lần lượt là trung điểm của các cạnh $AB$, $AC$. Xét vị trí tương đối của $MN$ và mp $(BCD)$. Khẳng định nào đúng?
+	\choice
+	{\True $MN$ song song với $(BCD)$}
+	{$MN$ cắt $(BCD)$}
+	{$MN$ chứa trong $(BCD)$}
+	{Không xác định được vị trí tương đối}
+	\loigiai{
+		$MN\parallel BC\subset(BCD)\Rightarrow MN\parallel (BCD)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B12-D1-16-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$, gọi $G_{1},G_{2}$ lần lượt là trọng tâm tam giác $BCD$ và $ACD$. Mệnh đề nào sau đây \textbf{sai}?
+	\choice
+	{$G_{1}G_{2}\parallel (ABD)$}
+	{Ba đường thẳng $\mathrm{BG}_{1},AG_{2}$ và $CD$ đồng quy}
+	{$G_{1}G_{2}\parallel (ABC)$}
+	{\True $G_{1}G_{2}=\dfrac{2}{3}AB$}
+	\loigiai{
+		Gọi $M$ là trung điểm của $CD$. Xét $\Delta ABM$ ta có
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q3-image26.png}\end{center}
+		$\dfrac{MG_{1}}{MB}=\dfrac{MG_{2}}{MA}=\dfrac{1}{3}\Rightarrow\heva{&G_{1}G_{2}\parallel AB\\&G_{1}G_{2}=\dfrac{1}{3}AB}\Rightarrow$ $D$ sai.
+
+		Vì $G_{1}G_{2}\parallel AB\Rightarrow G_{1}G_{2}\parallel (ABD)\Rightarrow$ $A$ đúng.
+
+		Vì $G_{1}G_{2}\parallel AB\Rightarrow G_{1}G_{2}\parallel (ABC)\Rightarrow$ $C$ đúng.
+
+		Ba đường $BG_{1},AG_{2},CD$ đồng quy tại $M$ $\Rightarrow$ $B$ đúng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B12-D1-17-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang. Gọi $P$, $Q$ lần lượt là hai điểm nằm trên cạnh $SA$ và $SB$ sao cho $\dfrac{SP}{SA}=\dfrac{SQ}{SB}=\dfrac{1}{3}$. Khẳng định nào sau đây đúng?
+	\choice
+	{$PQ$ cắt $(ABCD)$}
+	{$PQ\subset(ABCD)$}
+	{\True $PQ\parallel (ABCD)$}
+	{$PQ$ và $CD$ chéo nhau}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q3-image27.png}\end{center}
+		$\heva{&PQ\parallel AB\\&AB\subset(ABCD)\Rightarrow PQ\parallel (ABCD).\\&PQ\not\subset(ABCD)}$
+		\begin{center}\includegraphics[width=0.58\textwidth]{images/t11-q3-image28.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B12-D1-18-TN
+	% Mức: NB
+	Cho hai hình bình hành $ABCD$ và $ABEF$ không cùng nằm trong một mặt phẳng, có tâm lần lượt là $O$ và $O'$. Chọn khẳng định đúng trong các khẳng định sau.
+	\choice
+	{$OO'\parallel (ABEF)$}
+	{\True $OO'\parallel (ADF)$}
+	{$OO'\parallel (BDF)$}
+	{$OO'\parallel (ABCD)$}
+	\loigiai{
+		Có $O$ là trung điểm của $BD$; $O'$ là trung điểm của $BF$ nên $OO'\parallel DF$.
+
+		Vì $DF\subset(ADF)$ nên $OO'\parallel (ADF)$.
+	}
+\end{ex}

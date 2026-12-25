@@ -1,0 +1,852 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VII. Quan hệ vuông góc trong không gian
+% Bài: Bài 26. Khoảng cách · Khoảng cách từ một điểm tới một mặt phẳng
+% Số câu: 32
+
+\section{Khoảng cách từ một điểm tới một mặt phẳng}
+
+\begin{bt}
+	% ID: T11C7B26-D1-01-TL
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$, cạnh bên $SA$ vuông góc với đáy. Biết khối chóp $S.ABC$ có thể tích bằng $a^{3}$. Tính khoảng cách từ điểm $A$ đến mặt phẳng $(SBC)$.
+	\loigiai{
+		Gọi I, $K$ lần lượt là hình chiếu vuông góc của $A$ trên $BC$ và $SI$.
+		\begin{center}\includegraphics[width=0.48\textwidth]{images/t11-r4-image7.png}\end{center}
+		Ta có $AI\perp BC;SA\perp BC\Rightarrow AK\perp(SBC)$
+
+		$\Rightarrow AK=d(A,(SBC))$.
+
+		Ta có $V=a^{3};S_{\Delta ABC}=\dfrac{a^{2}\sqrt{3}}{4}\Rightarrow SA=4a\sqrt{3}$.
+
+		Trong tam giác vuông $SAI$, ta có
+
+		$\dfrac{1}{AK^{2}}=\dfrac{1}{SA^{2}}+\dfrac{1}{AI^{2}}\Rightarrow AK=\dfrac{4a\sqrt{195}}{65}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B26-D1-02-TL
+	% Mức: TH
+	Cho hình lăng trụ $ABCD.A'B'C'D'$ có đáy là hình chữ nhật với $AD=a\sqrt{3}$. Tam giác $A'AC$ vuông cân tại $A'$ và thuộc mặt phẳng vuông góc với đáy. Biết rằng $A'A=a\sqrt{2}$. Tính khoảng cách từ $D'$ đến mặt phẳng $(A'ACC')$
+	\begin{center}\includegraphics[width=0.44\textwidth]{images/t11-r4-image8.png}\end{center}
+	\loigiai{
+		Trong $(A'AC)$, kẻ $A'I\perp AC$.
+
+		Vì $(A'AC)\perp(ABCD)$ và $(A'AC)\cap(ABCD)=AC$ nên $A'I\perp(ABCD)$.
+
+		Vì $DD'\parallel AA'$ nên $DD'\parallel (A'ACC')\Rightarrow d(D',(A'AC))=d(D,(A'AC))$
+
+		Kẻ $DH\perp AC$.
+
+		Ta có $AC=A'A\sqrt{2}=2a\Rightarrow CD=a$.
+
+		Suy ra $d(D,(A'AC))=DH=\dfrac{a\sqrt{3}}{2}$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C7B26-D1-03-TN
+	% Mức: NB
+	Mệnh đề nào sau đây đúng?
+	\choice
+	{Khoảng cách từ một điểm $A$ bất kì đến mặt phẳng $(P)$ bằng độ dài đoạn $AH$ với $H$ là một điểm bất kì trên mặt phẳng $(P)$}
+	{Khoảng cách từ một điểm $A$ bất kì đến mặt phẳng $(P)$ bằng độ dài đoạn $AH$ với $AH\perp(P)$}
+	{Khoảng cách từ một điểm $A$ bất kì đến mặt phẳng $(P)$ là độ dài nhỏ nhất của đoạn $AH$}
+	{\True Khoảng cách từ một điểm $A$ bất kì đến mặt phẳng $(P)$ bằng độ dài đoạn $AH$ với $H$ là hình chiếu vuông góc của $A$ trên $(P)$}
+	\loigiai{
+		Theo định nghĩa, khoảng cách từ $A$ đến $(P)$ là độ dài $AH$ với $H$ là hình chiếu vuông góc của $A$ trên $(P)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-04-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA$ vuông góc với mặt phẳng $(ABC)$, $\Delta ABC$ là tam giác đều cạnh $a$, $SA=2a$. Khoảng cách từ $A$ đến mặt phẳng $(SBC)$ bằng
+	\choice
+	{$\dfrac{\sqrt{57}a}{3}$}
+	{\True $\dfrac{2\sqrt{57}a}{19}$}
+	{$\dfrac{2\sqrt{57}a}{3}$}
+	{$\dfrac{\sqrt{57}a}{12}$}
+	\loigiai{
+		Gọi $M$ là trung điểm $BC$, $H$ là hình chiếu vuông góc của $A$ trên $SM$
+		\begin{center}\includegraphics[width=0.41\textwidth]{images/t11-r4-image9.png}\end{center}
+		Ta có: $\heva{&BC\perp AM\\&BC\perp SA}\Rightarrow BC\perp(SAM)\Rightarrow(SBC)\perp(SAM)$.
+
+		$\Rightarrow AH\perp(SBC)\Rightarrow d(A;(SBC))=AH$.
+
+		Ta có $AM=\dfrac{a\sqrt{3}}{2}$.
+
+		Xét $\Delta SAM$ vuông tại $A$ có
+
+		$\dfrac{1}{AH^{2}}=\dfrac{1}{AS^{2}}+\dfrac{1}{AM^{2}}=\dfrac{1}{4a^{2}}+\dfrac{4}{3a^{2}}=\dfrac{19}{12a^{2}}\Rightarrow AH=\dfrac{2a\sqrt{57}}{19}$.
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/t11-r4-image10.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-05-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA$ vuông góc với mặt phẳng $(ABC),\Delta ABC$ là tam giác đều cạnh bằng $a$, $SA=2a$. Khoảng cách từ $C$ đến mặt phẳng $(SAB)$ bằng
+	\choice
+	{$a$}
+	{$2a$}
+	{$\dfrac{\sqrt{3}a}{3}$}
+	{\True $\dfrac{\sqrt{3}a}{2}$}
+	\loigiai{
+		Do $SA\perp(ABC)\Rightarrow(SAB)\perp(ABC)$.
+
+		Dựng $CN\perp AB\Rightarrow CN\perp(SAB)\Rightarrow d(C;(SAB))=CN$.
+
+		Do $\Delta ABC$ đều cạnh $a$ nên $CN=\dfrac{a\sqrt{3}}{2}$.
+
+		Vậy $d(C;(SAB))=\dfrac{a\sqrt{3}}{2}$.
+		\begin{center}\includegraphics[width=0.47\textwidth]{images/t11-r4-image11.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-06-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA$ vuông góc với mặt phẳng $(ABC),\Delta ABC$ là tam giác đều cạnh bằng $a$, $SA=2a$. Gọi $M$ là trung điểm $BC$. Khoảng cách từ $M$ đến mặt phẳng $(SAB)$ bằng
+	\choice
+	{$\dfrac{a}{2}$}
+	{$a$}
+	{\True $\dfrac{\sqrt{3}a}{4}$}
+	{$\dfrac{\sqrt{3}a}{2}$}
+	\loigiai{
+		Do $SA\perp(ABC)\Rightarrow(SAB)\perp(ABC)$.
+
+		Dựng $CN\perp AB\Rightarrow CN\perp(SAB)\Rightarrow d(C;(SAB))=CN$.
+
+		Do $\Delta ABC$ đều cạnh bằng $a$ nên $CN=\dfrac{a\sqrt{3}}{2}$.
+
+		Do $M$ là trung điểm $BC$ nên
+
+		$d(M;(SAB))=\dfrac{1}{2}d(C;(SAB))=\dfrac{a\sqrt{3}}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-07-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang, $\widehat{ABC}=\widehat{BAD}=90^\circ, BA=BC=a;AD=2a$. Cạnh bên $SA$ vuông góc với đáy. Góc tạo bởi giữa $SC$ và $(SAD)$ bằng $30^\circ$. Khoảng cách từ $A$ đến $(SCD)$ bằng
+	\choice
+	{\True $a$}
+	{$a\sqrt{2}$}
+	{$\dfrac{a}{2}$}
+	{$a\sqrt{3}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.43\textwidth]{images/t11-r4-image12.png}\end{center}
+		Gọi $E$ là trung điểm $AD$.
+
+		Khi đó $ABCE$ là hình vuông cạnh $a$. Suy ra $CE\perp AD$.
+
+		Lại có $CE\perp SA$.
+
+		Do đó $CE\perp(SAD)\Rightarrow\widehat{CSE}=\widehat{(SC,(SAD))}=30^\circ$.
+
+		Lại có: $SC\cdot\sin30^\circ=CE=a\Rightarrow SC=2a$.
+
+		$\Delta ABC$ vuông cân tại $B$ nên $AC=a\sqrt{2}$.
+
+		Ta có $SA=\sqrt{SC^{2}-AC^{2}}=a\sqrt{2}$.
+
+		Do $CE=\dfrac{1}{2}AD$ nên $\Delta ACD$ vuông tại $C\Rightarrow AC\perp CD$.
+
+		Dựng $AF\perp SC$.
+
+		Ta có: $d(A,(SCD))=AF=\dfrac{SA.AC}{SC}=\dfrac{a\sqrt{2}\cdot a\sqrt{2}}{2a}=a$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-08-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA$ vuông góc với mặt phẳng $(ABC),\Delta ABC$ là tam giác đều cạnh bằng $a$, $SA=2a$. Gọi $G$ là trọng tâm $\Delta ABC$. Khoảng cách từ $G$ đến mặt phẳng $(SBC)$ bằng
+	\choice
+	{$\dfrac{\sqrt{57}a}{3}$}
+	{$\dfrac{\sqrt{57}a}{6}$}
+	{$\dfrac{2\sqrt{57}a}{9}$}
+	{\True $\dfrac{2\sqrt{57}a}{57}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.52\textwidth]{images/t11-r4-image13.png}\end{center}
+		Gọi $M$ là trung điểm $BC$, $H$ là hình chiếu vuông góc của $A$ trên $SM$.
+
+		Ta có: $\heva{&BC\perp AM\\&BC\perp SA}\Rightarrow BC\perp(SAM)\Rightarrow(SBC)\perp(SAM)$.
+
+		$\Rightarrow AH\perp(SBC)\Rightarrow d(A;(SBC))=AH$.
+
+		Xét $\Delta SAM$ vuông tại $A$ có
+
+		$\dfrac{1}{AH^{2}}=\dfrac{1}{AS^{2}}+\dfrac{1}{AM^{2}}\Rightarrow AH=\dfrac{2a\sqrt{57}}{19}$.
+
+		Do $G$ là trọng tâm $\Delta ABC$ nên $\dfrac{GM}{MA}=\dfrac{1}{3}$.
+
+		Suy ra $d(G;(SBC))=\dfrac{1}{3}d(A;(SBC))=\dfrac{2\sqrt{57}a}{57}$.
+		\begin{center}\includegraphics[width=0.40\textwidth]{images/t11-r4-image14.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-09-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành với $BC=a\sqrt{2},\widehat{ABC}=60^\circ$. Tam giác $SAB$ nằm trong mặt phẳng vuông góc với mặt phẳng đáy. Khoảng cách từ điểm $D$ đến mặt phẳng $(SAB)$ bằng
+	\choice
+	{\True $\dfrac{a\sqrt{6}}{2}$}
+	{$\dfrac{a\sqrt{2}}{2}$}
+	{$a\sqrt{2}$}
+	{$\dfrac{2a\sqrt{6}}{3}$}
+	\loigiai{
+		Dựng $SH\perp AB$.
+
+		Do $(SAB)\perp(ABCD)$ nên $SH\perp(ABCD)$.
+
+		Dựng $CK\perp AB$. Vì $CK\perp SH$ nên $CK\perp(SAB)$.
+
+		Do $CD\parallel AB$ nên $d(D,(SAB))=d(C,(SAB))=CK$
+
+		$=BC\sin60^\circ=a\sqrt{2}\cdot\dfrac{\sqrt{3}}{2}=\dfrac{a\sqrt{6}}{2}$.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-r4-image15.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-10-TN
+	% Mức: NB
+	Cho hình chóp $S.ABC$ có $SA$ vuông góc với mặt phẳng $(ABC),\Delta ABC$ là tam giác vuông tại $B$, $BC=2a$. Khoảng cách từ $C$ đến mặt phẳng $(SAB)$ bằng
+	\choice
+	{$a$}
+	{$\dfrac{3a}{2}$}
+	{\True $2a$}
+	{$\dfrac{3a}{4}$}
+	\loigiai{
+		Do $SA\perp(ABC)$ nên $(SAB)\perp(ABC)$.
+
+		Mặt khác do $BC\perp AB\Rightarrow BC\perp(SAB)$.
+
+		Suy ra $d(C;(SAB))=CB=2a$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-11-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA$ vuông góc với mặt phẳng $(ABC),\Delta ABC$ là tam giác vuông tại $B$, $AB=a, BC=2a$. Biết góc giữa đường thẳng $SB$ và mặt phẳng $(ABC)$ bằng $45^\circ$. Khoảng cách từ $A$ đến mặt phẳng $(SBC)$ bằng
+	\choice
+	{\True $\dfrac{a\sqrt{2}}{2}$}
+	{$\dfrac{a\sqrt{3}}{2}$}
+	{$\dfrac{a\sqrt{3}}{3}$}
+	{$\dfrac{a\sqrt{6}}{3}$}
+	\loigiai{
+		Do $SA\perp(ABC)$ nên $AB$ là hình chiếu vuông góc của $SB$ trên $(ABC)\Rightarrow(SB;(ABC))=\widehat{SBA}=45^\circ$.
+		\begin{center}\includegraphics[width=0.50\textwidth]{images/t11-r4-image16.png}\end{center}
+		Vậy $\Delta SAB$ vuông cân tại $A\Rightarrow SA=AB=a$.
+
+		Dựng $AH\perp SB$, ta có:
+
+		$(SAB)\perp(SBC)\Rightarrow AH\perp(SBC)\Rightarrow d(A;(SBC))=AH$.
+
+		Xét $\Delta SAB$ vuông tại $A$ nên
+
+		$\dfrac{1}{AH^{2}}=\dfrac{1}{AS^{2}}+\dfrac{1}{AB^{2}}\Rightarrow AH=\dfrac{a\sqrt{2}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-12-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA$ vuông góc với mặt phẳng $(ABC),\Delta ABC$ là tam giác vuông tại $B$, $AB=a, BC=2a, SA=a$. Gọi $G$ là trọng tâm tam giác $SAB$. Khoảng cách từ $G$ đến mặt phẳng $(SAC)$ bằng
+	\choice
+	{$\dfrac{2\sqrt{5}a}{5}$}
+	{\True $\dfrac{2\sqrt{5}a}{15}$}
+	{$\dfrac{4\sqrt{5}a}{15}$}
+	{$\dfrac{6\sqrt{5}a}{5}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.40\textwidth]{images/t11-r4-image17.png}\end{center}
+		Do $SA\perp(ABC)$ nên $(SAC)\perp(ABC)$.
+
+		Trong mặt phẳng $(ABC)$, dựng $BH\perp AC$.
+
+		Ta có $BH\perp(SAC)$. Suy ra $d(B;(SAC))=BH$.
+
+		Xét $\Delta ABC$ vuông tại $B$ nên
+
+		$\dfrac{1}{BH^{2}}=\dfrac{1}{BA^{2}}+\dfrac{1}{BC^{2}}\Rightarrow BH=\dfrac{2\sqrt{5}a}{5}$.
+
+		Do $G$ là trọng tâm $\Delta SAB$ nên $\dfrac{NG}{NB}=\dfrac{1}{3}$.
+
+		Suy ra $d(G;(SAC))=\dfrac{1}{3}d(B;(SAC))=\dfrac{2\sqrt{5}a}{15}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-13-TN
+	% Mức: VD
+	Cho tứ diện đều $ABCD$ có cạnh bằng $a$. Khoảng cách từ $A$ đến mặt phẳng $(BCD)$ bằng
+	\choice
+	{$\dfrac{a\sqrt{6}}{2}$}
+	{$\dfrac{a\sqrt{3}}{3}$}
+	{$\dfrac{2a\sqrt{6}}{3}$}
+	{\True $\dfrac{a\sqrt{6}}{3}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.42\textwidth]{images/t11-r4-image18.png}\end{center}
+		Gọi $M$ là trung điểm $CD$ và $H$ là hình chiếu vuông góc của $A$ trên $BM$.
+
+		Ta có: $\heva{&CD\perp AM\\&CD\perp BM}\Rightarrow CD\perp(ABM)\Rightarrow CD\perp AH(1)$.
+
+		Tương tự, ta chứng minh được $BC\perp AH(2)$.
+
+		Tự $(1)$ và $(2)$ suy ra $AH\perp(BCD)$.
+
+		Suy ra $d(A;(BCD))=AH$ và $H$ là trọng tâm $\Delta BCD$.
+
+		Xét $\Delta ABH$ vuông tại $H$ có
+
+		$AH=\sqrt{AB^{2}-BH^{2}}=\dfrac{a\sqrt{6}}{3}$.
+
+		Nhận xét: Trong tứ diện đều, hình chiếu vuông góc của một đỉnh trên mặt phẳng đối diện là trực tâm (trọng tâm) của mặt đó.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-14-TN
+	% Mức: TH
+	Cho tứ diện đều $ABCD$, biết khoảng cách $A$ đến mặt phẳng $(BCD)$ bằng $a\sqrt{6}$. Diện tích tam giác $ABC$ bằng
+	\choice
+	{\True $\dfrac{9\sqrt{3}a^{2}}{4}$}
+	{$\dfrac{3\sqrt{3}a^{2}}{4}$}
+	{$\dfrac{7\sqrt{3}a^{2}}{4}$}
+	{$\dfrac{9\sqrt{3}a^{2}}{2}$}
+	\loigiai{
+		Gọi $M$ là trung điểm $CD$ và $H$ là hình chiếu vuông góc của $A$ trên $BM$.
+		\begin{center}\includegraphics[width=0.44\textwidth]{images/t11-r4-image19.png}\end{center}
+		Trong tứ diện đều, ta có
+
+		$d(A;(BCD))=AH$ và $H$ là trọng tâm $\Delta BCD$.
+
+		Xét $\Delta ABH$ vuông tại $H$: $AH^{2}=AB^{2}-BH^{2}$
+
+		$\Leftrightarrow AH^{2}=AB^{2}-\left(\dfrac{2}{3}\cdot\dfrac{\sqrt{3}}{2}AB\right)^{2}$
+
+		$\Leftrightarrow6a^{2}=\dfrac{2}{3}AB^{2}\Rightarrow AB=3a$.
+
+		Vậy $S_{\Delta ABC}=\dfrac{\sqrt{3}(3a)^{2}}{4}=\dfrac{9\sqrt{3}a^{2}}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-15-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có $SA$ vuông góc với mặt phẳng $(ABCD)$, $ABCD$ là hình vuông cạnh $a$. Biết góc giữa đường thẳng $SB$ và mặt phẳng $(ABCD)$ bằng $60^\circ$. Khoảng cách từ $B$ đến mặt phẳng $(SCD)$ bằng
+	\choice
+	{$\dfrac{\sqrt{3}a}{4}$}
+	{\True $\dfrac{\sqrt{3}a}{2}$}
+	{$a$}
+	{$\dfrac{\sqrt{3}a}{6}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.55\textwidth]{images/t11-r4-image20.png}\end{center}
+		Do $SA\perp(ABCD)$ nên $AB$ là hình chiếu vuông góc của $SB$ trên mặt phẳng $(ABCD)\Rightarrow\widehat{(SB;(ABCD))}=\widehat{SBA}$.
+
+		Ta có: $\heva{&BC\perp SA\\&BC\perp AB}\Rightarrow BC\perp(SAB)\Rightarrow(SAB)\perp(SBC)$.
+
+		Xét $\Delta SAB$ vuông tại $A:SA=AB\tan\widehat{SBA}=a\sqrt{3}$.
+
+		Dựng $AH\perp SD\Rightarrow AH\perp(SCD)\Rightarrow d(A;(SCD))=AH$.
+
+		Xét $\Delta SAD$ vuông tại $A:\dfrac{1}{AH^{2}}=\dfrac{1}{AS^{2}}+\dfrac{1}{AD^{2}}\Rightarrow AH=\dfrac{\sqrt{3}a}{2}$.
+
+		Do $AB\parallel CD$ nên $d(B;(SCD))=d(A;(SCD))=\dfrac{a\sqrt{3}}{2}$.
+		\begin{center}\includegraphics[width=0.54\textwidth]{images/t11-r4-image21.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-16-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có $SA$ vuông góc với mặt phẳng $(ABCD)$, $ABCD$ là hình vuông cạnh $a$, $SA=a\sqrt{3}$. Khoảng cách từ $A$ đến mặt phẳng $(SBD)$ bằng
+	\choice
+	{$\dfrac{\sqrt{3}a}{4}$}
+	{$\dfrac{\sqrt{2}a}{2}$}
+	{$\dfrac{\sqrt{21}a}{3}$}
+	{\True $\dfrac{\sqrt{21}a}{7}$}
+	\loigiai{
+		Gọi $O$ là tâm hình vuông $ABCD\Rightarrow\heva{&BD\perp OA\\&BD\perp SA}$
+
+		$\Rightarrow BD\perp(SAO)\Rightarrow(SBD)\perp(SAO)$.
+
+		Dựng $AK\perp SO\Rightarrow AK\perp(SBD)$.
+
+		Suy ra $d(A;(SBD))=AK$.
+
+		Xét $\Delta SAO$ vuông tại $A:\dfrac{1}{AK^{2}}=\dfrac{1}{AS^{2}}+\dfrac{1}{AO^{2}}\Rightarrow AK=\dfrac{\sqrt{21}a}{7}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-17-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có $SA$ vuông góc với mặt phẳng $(ABCD)$, $ABCD$ là hình chữ nhật với $AB=a$, $BC=2a$, $SA=3a$. Khoảng cách từ $A$ đến mặt phẳng $(SBD)$ bằng
+	\choice
+	{\True $\dfrac{6a}{7}$}
+	{$\dfrac{3\sqrt{21}a}{7}$}
+	{$\dfrac{5a}{7}$}
+	{$\dfrac{\sqrt{21}a}{7}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.46\textwidth]{images/t11-r4-image22.png}\end{center}
+		Gọi $H$ là hình chiếu vuông góc của $A$ trên $BD$.
+
+		Ta có: $\heva{&BD\perp SA\\&BD\perp AH}\Rightarrow BD\perp(SAH)\Rightarrow(SBD)\perp(SAH)$.
+
+		Dựng $AK\perp SH\Rightarrow AK\perp(SBD)$.
+
+		Suy ra $d(A;(SBD))=AK$.
+
+		Xét $\Delta SAH$ vuông tại $A:\dfrac{1}{AK^{2}}=\dfrac{1}{AS^{2}}+\dfrac{1}{AH^{2}}$
+
+		$=\dfrac{1}{AS^{2}}+\left(\dfrac{1}{AB^{2}}+\dfrac{1}{AD^{2}}\right)\Rightarrow AK=\dfrac{6a}{7}$.
+		\begin{center}\includegraphics[width=0.54\textwidth]{images/t11-r4-image23.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-18-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có $(SAB)$ và $(SAD)$ cùng vuông góc với mặt phẳng $(ABCD)$, $ABCD$ là hình vuông cạnh $a$, $SA=a\sqrt{3}$. Khoảng cách từ $C$ đến mặt phẳng $(SBD)$ bằng
+	\choice
+	{$\dfrac{\sqrt{3}a}{4}$}
+	{$\dfrac{\sqrt{2}a}{2}$}
+	{$\dfrac{\sqrt{21}a}{3}$}
+	{\True $\dfrac{\sqrt{21}a}{7}$}
+	\loigiai{
+		Ta có: $\heva{&(SAB)\perp(ABCD)\\&(SAD)\perp(ABCD)\\&(SAB)\cap(SAD)=SA}\Rightarrow SA\perp(ABCD)$.
+
+		Gọi $O$ là tâm hình vuông $ABCD\Rightarrow\heva{&BD\perp OA\\&BD\perp SA}$
+
+		$\Rightarrow BD\perp(SAO)\Rightarrow(SBD)\perp(SAO)$.
+
+		Dựng $AK\perp SO\Rightarrow AK\perp(SBD)$.
+
+		Suy ra $d(A;(SBD))=AK$.
+
+		Xét $\Delta SAO$ vuông tại $A$ có $\dfrac{1}{AK^{2}}=\dfrac{1}{AS^{2}}+\dfrac{1}{AO^{2}}\Rightarrow AK=\dfrac{\sqrt{21}a}{7}$.
+
+		Do $O\in(SBD)$ và $O$ là trung điểm $AC$ nên
+
+		$d(C;(SBD))=d(A;(SBD))=\dfrac{\sqrt{21}a}{7}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-19-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có $SA$ vuông góc với mặt phẳng $(ABCD)$, $ABCD$ là hình vuông tâm $O$ có cạnh $a$. Biết góc giữa hai mặt phẳng $(SBC)$ và $(ABCD)$ bằng $60^\circ$. Khoảng cách từ $O$ đến mặt phẳng $(SBC)$ bằng
+	\choice
+	{\True $\dfrac{\sqrt{3}a}{4}$}
+	{$\dfrac{\sqrt{3}a}{2}$}
+	{$a$}
+	{$\dfrac{\sqrt{3}a}{6}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.60\textwidth]{images/t11-r4-image24.png}\end{center}
+		Ta có: $\heva{&BC\perp AB\\&BC\perp SA}\Rightarrow BC\perp(SAB)\Rightarrow BC\perp SB$.
+
+		Suy ra $((SBC);(ABCD))=\widehat{SBA}$.
+
+		Xét $\Delta SAB$ vuông tại $A:SA=AB\tan\widehat{SBA}=a\sqrt{3}$.
+
+		Vì $BC\perp(SAB)$ nên $(SAB)\perp(SBC)$.
+
+		Dựng $AH\perp SB\Rightarrow AH\perp(SBC)\Rightarrow d(A;(SBC))=AH$.
+
+		Xét $\Delta SAB$ vuông tại $A$ nên
+
+		$\dfrac{1}{AH^{2}}=\dfrac{1}{AS^{2}}+\dfrac{1}{AB^{2}}\Rightarrow AH=\dfrac{\sqrt{3}a}{2}$.
+
+		Do $C\in(SBC)$ và $O$ là trung điểm $AC$ nên
+
+		$d(O;(SBC))=\dfrac{1}{2}d(A;(SBC))=\dfrac{\sqrt{3}a}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-20-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có $(SAB)$ và $(SAD)$ cùng vuông góc với mặt phẳng $(ABCD)$, $ABCD$ là hình thoi cạnh $a$, $\widehat{BAD}=120^\circ$, biết $SC$ hợp với đáy một góc $45^\circ$. Khoảng cách từ $B$ đến mặt phẳng $(SCD)$ bằng
+	\choice
+	{$\dfrac{\sqrt{3}a}{4}$}
+	{$\dfrac{\sqrt{2}a}{2}$}
+	{$\dfrac{\sqrt{21}a}{3}$}
+	{\True $\dfrac{\sqrt{21}a}{7}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.51\textwidth]{images/t11-r4-image25.png}\end{center}
+		Ta có: $\heva{&(SAB)\perp(ABCD)\\&(SAD)\perp(ABCD)\\&(SAB)\cap(SAD)=SA}\Rightarrow SA\perp(ABCD)$.
+
+		Tam giác $ABC$ cân tại $B$ và $\widehat{BAC}=60^\circ$.
+
+		Suy ra $\Delta ABC,\Delta ACD$ đều.
+
+		Vậy $\widehat{(SC;(ABCD))}=\widehat{SCA}=45^\circ\Rightarrow SA=AC=a$.
+
+		Gọi $M$ là trung điểm của $CD\Rightarrow\heva{&CD\perp AM\\&CD\perp SA}\Rightarrow CD\perp(SAM)$.
+
+		Dựng $AH\perp SM\Rightarrow AH\perp(SCD)\Rightarrow d(A;(SCD))=AH$.
+
+		Xét $\Delta SAM$ vuông tại $A$:
+
+		$\dfrac{1}{AH^{2}}=\dfrac{1}{AS^{2}}+\dfrac{1}{AM^{2}}\Rightarrow AH=\dfrac{\sqrt{21}a}{7}$.
+
+		Do $AB\parallel (SCD)$ nên $d(B;(SCD))=d(A;(SCD))=\dfrac{\sqrt{21}a}{7}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-21-TN
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có $SA$ vuông góc với mặt phẳng $(ABCD),SA=a, ABCD$ là hình thoi cạnh $a$, $\widehat{ABC}=60^\circ$. Gọi $G$ là trọng tâm tam giác $SBC$. Khoảng cách từ $G$ đến mặt phẳng $(SCD)$ bằng
+	\choice
+	{$\dfrac{3\sqrt{21}a}{7}$}
+	{$\dfrac{2\sqrt{21}a}{7}$}
+	{\True $\dfrac{\sqrt{21}a}{21}$}
+	{$\dfrac{\sqrt{21}a}{7}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.49\textwidth]{images/t11-r4-image26.png}\end{center}
+		$\Delta ABC$ cân tại $B$ và $\widehat{ABC}=60^\circ\Rightarrow\Delta ABC,\Delta ACD$ đều.
+
+		Gọi $M$ là trung điểm $CD\Rightarrow CD\perp AM$.
+
+		Mà $CD\perp SA$ nên $CD\perp(SAM)$.
+
+		Dựng $AH\perp SM\Rightarrow AH\perp(SCD)\Rightarrow d(A;(SCD))=AH$.
+
+		Xét $\Delta SAM$ vuông tại $A$:
+
+		$\dfrac{1}{AH^{2}}=\dfrac{1}{AS^{2}}+\dfrac{1}{AM^{2}}\Rightarrow AH=\dfrac{\sqrt{21}a}{7}$.
+
+		Do $AB\parallel (SCD)\Rightarrow d(B;(SCD))=d(A;(SCD))=\dfrac{\sqrt{21}a}{7}$.
+
+		Gọi $N$ là trung điểm $BC$ nên $\dfrac{GS}{NS}=\dfrac{2}{3}$.
+
+		Suy ra $d(G;(SCD))=\dfrac{2}{3}d(N;(SCD))$
+
+		$=\dfrac{2}{3}\cdot\dfrac{1}{2}d(B;(SCD))=\dfrac{1}{3}d(A;(SCD))=\dfrac{\sqrt{21}a}{21}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-22-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, cạnh bằng $a$, $SA\perp(ABCD)$ và $SA=a\sqrt{3}$. Khoảng cách từ điểm $O$ đến mặt phẳng $(SBC)$ bằng
+	\choice
+	{$\dfrac{a\sqrt{3}}{2}$}
+	{\True $\dfrac{a\sqrt{3}}{4}$}
+	{$\dfrac{a\sqrt{2}}{2}$}
+	{$a$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.41\textwidth]{images/t11-r4-image27.png}\end{center}
+		Ta có $(SAB)\perp BC\Rightarrow(SAB)\perp(SBC)$ theo giao tuyến $SB$.
+
+		Kẻ $AH\perp SB$ nên $d(A,(SBC))=AH$.
+
+		Vì $OA\cap(SBC)=\{C\}$ nên
+
+		$\dfrac{d(O,(SBC))}{d(A,(SBC))}=\dfrac{CO}{CA}=\dfrac{1}{2}$
+
+		$\Rightarrow d(O,(SBC))=\dfrac{1}{2}d(A,(SBC))$
+
+		$\Rightarrow d(O,(SBC))=\dfrac{1}{2}AH=\dfrac{a\sqrt{3}}{4}$.
+		\begin{center}\includegraphics[width=0.41\textwidth]{images/t11-r4-image28.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-23-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, cạnh bằng $a$, $SA\perp(ABCD)$ và $SA=a\sqrt{3}$. Khoảng cách từ trọng tâm $G$ của $\Delta SAB$ đến mặt phẳng $(SAC)$ bằng
+	\choice
+	{$\dfrac{a}{2}$}
+	{$\dfrac{a\sqrt{2}}{4}$}
+	{\True $\dfrac{a\sqrt{2}}{6}$}
+	{$\dfrac{a\sqrt{2}}{3}$}
+	\loigiai{
+		Gọi $M$ là trung điểm của $AB$.
+
+		Vì $MG\cap(SAC)=\{S\}$ nên $\dfrac{d(G,(SAC))}{d(M,(SAC))}=\dfrac{GS}{MS}=\dfrac{2}{3}$
+
+		$\Rightarrow d(G,(SAC))=\dfrac{2}{3}d(M,(SAC))$.
+
+		Ta có: $BO\perp AC$ và $BO\perp SA\Rightarrow BO\perp(SAC)$.
+
+		Mặt khác: $BM\cap(SAC)=\{A\}$.
+
+		Suy ra:
+
+		$d(M,(SAC))=\dfrac{1}{2}d(B,(SAC))=\dfrac{1}{2}BO=\dfrac{a\sqrt{2}}{4}$
+
+		$\Rightarrow d(G,(SAC))=\dfrac{2}{3}\cdot\dfrac{a\sqrt{2}}{4}=\dfrac{a\sqrt{2}}{6}$.
+		\begin{center}\includegraphics[width=0.45\textwidth]{images/t11-r4-image29.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-24-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $C$, $SA\perp(ABC),AC=a$ và $AB=a\sqrt{3}$. Khoảng cách từ điểm $C$ đến mặt phẳng $(SAB)$ bằng
+	\choice
+	{$a\sqrt{2}$}
+	{$a$}
+	{$\dfrac{a\sqrt{3}}{2}$}
+	{\True $\dfrac{a\sqrt{6}}{3}$}
+	\loigiai{
+		Kẻ $CH\perp AB(H\in AB)$.
+
+		Do $CH\perp SA(SA\perp(ABC))$ nên $CH\perp(SAB)$.
+
+		Suy ra $d(C,(SAB))=CH$.
+
+		Xét $\Delta ABC$ vuông tại $C$ có:
+
+		$BC=\sqrt{AB^{2}-AC^{2}}=a\sqrt{2}$;
+
+		$\dfrac{1}{CH^{2}}=\dfrac{1}{AC^{2}}+\dfrac{1}{BC^{2}}=\dfrac{3}{2a^{2}}$.
+
+		Vậy $d(C,(SAB))=CH=\dfrac{a\sqrt{6}}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-25-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$ có $AB$, $AC$, $AD$ đôi một vuông góc với nhau, $AB=a, AC=b, AD=c$. Khoảng cách từ điểm $A$ đến mặt phẳng $(BCD)$ bằng
+	\choice
+	{\True $\dfrac{1}{\sqrt{\dfrac{1}{a^{2}}+\dfrac{1}{b^{2}}+\dfrac{1}{c^{2}}}}$}
+	{$\sqrt{\dfrac{1}{a^{2}}+\dfrac{1}{b^{2}}+\dfrac{1}{c^{2}}}$}
+	{$\sqrt{a^{2}+b^{2}+c^{2}}$}
+	{$\dfrac{1}{\sqrt{a^{2}+b^{2}+c^{2}}}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.52\textwidth]{images/t11-r4-image30.png}\end{center}
+		Kẻ $AK\perp BC(K\in BC)$ và $AH\perp DK(H\in DK)$.
+
+		Do $BC\perp DA(\text{ do }AD\perp(ABC))$ nên $BC\perp(DAK)$.
+
+		Suy ra $AH\perp BC$. Do $AH\perp DK$ nên
+
+		$AH\perp(BCD)\Rightarrow d(A,(BCD))=AH$.
+
+		Xét $\Delta ABC$ vuông tại $A$ có:
+
+		$\dfrac{1}{AK^{2}}=\dfrac{1}{AB^{2}}+\dfrac{1}{AC^{2}}=\dfrac{1}{a^{2}}+\dfrac{1}{b^{2}}$.
+
+		Xét $\Delta ADK$ vuông tại $A$ có:
+
+		$\dfrac{1}{AH^{2}}=\dfrac{1}{AK^{2}}+\dfrac{1}{AD^{2}}=\dfrac{1}{a^{2}}+\dfrac{1}{b^{2}}+\dfrac{1}{c^{2}}$.
+
+		Vậy $d(A,(BCD))=AH=\dfrac{1}{\sqrt{\dfrac{1}{a^{2}}+\dfrac{1}{b^{2}}+\dfrac{1}{c^{2}}}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-26-TN
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $AB=a, BC=a\sqrt{3},SA\perp(ABCD)$. Góc giữa $SC$ và mặt đáy bằng $45^\circ$. Khoảng cách từ điểm $A$ đến mặt phẳng $(SCD)$ bằng
+	\choice
+	{$a\sqrt{2}$}
+	{$\dfrac{a\sqrt{21}}{6}$}
+	{\True $\dfrac{2a\sqrt{21}}{7}$}
+	{$a\sqrt{3}$}
+	\loigiai{
+		Vì $SA\perp(ABCD)$ nên $\widehat{(SC;(ABCD))}=\widehat{SCA}=45^\circ$.
+
+		Kẻ $AH\perp SD(H\in SD)(1)$.
+
+		Ta có: $CD\perp AD$ và $CD\perp SA$.
+		\begin{center}\includegraphics[width=0.59\textwidth]{images/t11-r4-image31.png}\end{center}
+		Suy ra $CD\perp(SAD)\Rightarrow CD\perp AH(2)$.
+
+		Từ (1) và (2) suy ra $AH\perp(SCD)$.
+
+		Do đó $d(A,(SCD))=AH$.
+
+		Xét $\Delta ABC$ vuông tại $B$ có:
+
+		$AC=\sqrt{AB^{2}+BC^{2}}=2a$.
+
+		Xét $\Delta SAC$ vuông tại $A$ có:
+
+		$SA=AC\cdot\tan45^\circ=2a$.
+
+		Xét $\Delta SAD$ vuông tại $A$ có:
+
+		$\dfrac{1}{AH^{2}}=\dfrac{1}{SA^{2}}+\dfrac{1}{AD^{2}}=\dfrac{7}{12a^{2}}\Leftrightarrow AH=\dfrac{2a\sqrt{21}}{7}$.
+
+		Vậy $d(A,(SCD))=AH=\dfrac{2a\sqrt{21}}{7}$.
+		\begin{center}\includegraphics[width=0.48\textwidth]{images/t11-r4-image32.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-27-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$. Cạnh bên $SB$ vuông góc mặt phẳng $(ABC)$ và $SB=2a$. Gọi $M$ là trung điểm của cạnh $BC$. Khoảng cách từ điểm $B$ đến mặt phẳng $(SAM)$ bằng
+	\choice
+	{$\dfrac{a\sqrt{5}}{5}$}
+	{$\dfrac{a}{2}$}
+	{$a\sqrt{5}$}
+	{\True $\dfrac{2a\sqrt{17}}{17}$}
+	\loigiai{
+		Ta có: $AM\perp BC$ ($\Delta ABC$ đều); $AM\perp SB(do\ SB\perp(ABC))$
+
+		Do đó $AM\perp(SBC)$.
+
+		Trong mặt phẳng $(SBM)$, kẻ $BH\perp SM$.
+
+		Mà $BH\perp AM$ nên $BH\perp(SAM)$.
+
+		Suy ra $d(B,(SAM))=BH$.
+
+		Xét $\Delta SBM$ vuông tại $B$ có:
+
+		$\dfrac{1}{BH^{2}}=\dfrac{1}{SB^{2}}+\dfrac{1}{BM^{2}}=\dfrac{1}{4a^{2}}+\dfrac{4}{a^{2}}=\dfrac{17}{4a^{2}}\Rightarrow BH=\dfrac{2a\sqrt{17}}{17}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-28-TN
+	% Mức: TH
+	Cho lăng trụ $ABC.A'B'C'$ có đáy là tam giác vuông cân tại $A$ với $AB=AC=3a$. Hình chiếu vuông góc của $B'$ lên mặt đáy là điểm $H$ thuộc $BC$ sao cho $HC=2HB$. Biết cạnh bên của lăng trụ bằng $2a$. Khoảng cách từ $B$ đến mặt phẳng $(B'AC)$ bằng
+	\choice
+	{$\dfrac{2a}{\sqrt{3}}$}
+	{\True $a\sqrt{3}$}
+	{$\dfrac{3a\sqrt{3}}{2}$}
+	{$\dfrac{a}{2}$}
+	\loigiai{
+		Ta có: $BC=3a\sqrt{2}\Rightarrow HB=a\sqrt{2}$.
+		\begin{center}\includegraphics[width=0.48\textwidth]{images/t11-r4-image33.png}\end{center}
+		Lại có $B'H=\sqrt{BB^{'2}-HB^{2}}=a\sqrt{2}$.
+
+		Dựng $HE\perp AC;HF\perp B'E$.
+
+		Suy ra $HF\perp(B'AC)\Rightarrow d(H,(B'AC))=HF$.
+
+		Ta có $\dfrac{HE}{AB}=\dfrac{CH}{BC}=\dfrac{2}{3}\Rightarrow HE=2a$.
+
+		Suy ra $\dfrac{1}{HF^{2}}=\dfrac{1}{HE^{2}}+\dfrac{1}{B'H^{2}}\Rightarrow HF=\dfrac{HE.B'H}{\sqrt{HE^{2}+B'H^{2}}}=\dfrac{2a}{\sqrt{3}}$.
+
+		Mặt khác $\dfrac{d(B,(B'AC))}{d(H,(B'AC))}=\dfrac{BC}{HC}=\dfrac{3}{2}$.
+
+		Do đó $d(B,(B'AC))=\dfrac{3}{2}\cdot HF=a\sqrt{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-29-TN
+	% Mức: TH
+	Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Khoảng cách từ điểm $B$ đến mặt phẳng $(A'CD)$ bằng
+	\choice
+	{$a\sqrt{2}$}
+	{$\dfrac{a\sqrt{3}}{2}$}
+	{$\dfrac{a}{2}$}
+	{\True $\dfrac{a\sqrt{2}}{2}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.56\textwidth]{images/t11-r4-image34.png}\end{center}
+		Ta có: $AB\parallel CD\Rightarrow AB\parallel (A'CD)$
+
+		Khi đó: $d(B,(A'CD))=d(A,(A'CD))$
+
+		Gọi $O$ là tâm hình vuông $ADD'A'$.
+
+		Vì $CD\perp AA'$ và $CD\perp AD$ nên $CD\perp(ADD'A')$.
+
+		Suy ra $CD\perp AO$. Mà $AO\perp A'D$ nên $AO\perp(A'CD)$.
+
+		Suy ra $d(A,(A'CD))=AO=\dfrac{AD'}{2}=\dfrac{a\sqrt{2}}{2}$.
+
+		Vậy $d(B,(A'CD))=\dfrac{a\sqrt{2}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-30-TN
+	% Mức: TH
+	Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=a, BC=2a, BB'=a\sqrt{3}$. Khoảng cách từ điểm $B$ đến mặt phẳng $(ACC'A')$ bằng
+	\choice
+	{$\dfrac{a\sqrt{5}}{2}$}
+	{$a$}
+	{\True $\dfrac{2a\sqrt{5}}{5}$}
+	{$2a$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.51\textwidth]{images/t11-r4-image35.png}\end{center}
+		Kẻ $BH\perp AC(H\in AC)$.
+
+		Lại có $BH\perp AA'(\text{do }AA'\perp(ABCD))$.
+
+		Suy ra $BH\perp(ACC'A')\Rightarrow d(B;(ACC'A'))=BH$.
+
+		Xét $\Delta ABC$ vuông tại $B$ có:
+
+		$\dfrac{1}{BH^{2}}=\dfrac{1}{AB^{2}}+\dfrac{1}{BC^{2}}=\dfrac{5}{4a^{2}}\Rightarrow BH=\dfrac{2a\sqrt{5}}{5}$.
+
+		Vậy $d(B;(ACC'A'))=\dfrac{2a\sqrt{5}}{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-31-TN
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$, cạnh bằng $a,\widehat{BAD}=60^\circ, SO\perp(ABCD),SO=a$. Khoảng cách từ điểm $O$ đến mặt phẳng $(SBC)$ bằng
+	\choice
+	{$\dfrac{a}{2}$}
+	{\True $\dfrac{a\sqrt{3}}{4}$}
+	{$\dfrac{a\sqrt{3}}{2}$}
+	{$\dfrac{a\sqrt{39}}{13}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.47\textwidth]{images/t11-r4-image36.png}\end{center}
+		Kẻ $OK\perp BC\Rightarrow BC\perp(SOK)$.
+
+		Trong mặt phẳng $(SOK)$:
+
+		Kẻ $OH\perp SK\Rightarrow OH\perp(SBC)\Rightarrow d(O,(SBC))=OH$.
+
+		Vì $\Delta ABD$ có $AB=AD,\widehat{BAD}=60^\circ$ nên $\Delta ABD$ đều.
+
+		Suy ra $BD=a\Rightarrow BO=\dfrac{a}{2}$.
+
+		Suy ra $AO=\sqrt{AB^{2}-BO^{2}}=\sqrt{a^{2}-\dfrac{a^{2}}{4}}=\dfrac{a\sqrt{3}}{2}$.
+
+		Trong $\Delta OBC$ vuông tại $O$ có:
+
+		$\dfrac{1}{OK^{2}}=\dfrac{1}{OB^{2}}+\dfrac{1}{OC^{2}}=\dfrac{13}{3a^{2}}\Rightarrow OK=\dfrac{a\sqrt{39}}{13}$.
+
+		Trong $\Delta SOK$ vuông tại $O$ có:
+
+		$\dfrac{1}{OH^{2}}=\dfrac{1}{OS^{2}}+\dfrac{1}{OK^{2}}=\dfrac{16}{3a^{2}}\Rightarrow OH=\dfrac{a\sqrt{3}}{4}$.
+
+		Vậy $d(O,(SBC))=OH=\dfrac{a\sqrt{3}}{4}$.
+		\begin{center}\includegraphics[width=0.45\textwidth]{images/t11-r4-image37.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B26-D1-32-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$, cạnh bằng $a,\widehat{BAD}=60^\circ, SO\perp(ABCD),SO=a$. Khoảng cách từ đường thẳng $AD$ đến mặt phẳng $(SBC)$ bằng
+	\choice
+	{$\dfrac{a}{2}$}
+	{$\dfrac{a\sqrt{3}}{4}$}
+	{\True $\dfrac{a\sqrt{3}}{2}$}
+	{$\dfrac{a\sqrt{39}}{13}$}
+	\loigiai{
+		Kẻ $OK\perp BC(K\in BC),OH\perp SK(H\in SK)$.
+
+		Ta có: $AD\parallel BC\Rightarrow AD\parallel (SBC)$.
+
+		Khi đó $d(AD,(SBC))=d(M,(SBC))$ (với $M$ là giao điểm của $AD$ và $OK$).
+
+		Kẻ $MN\parallel OH(N\in SK)$.
+
+		Ta có $(SOK)\perp(SBC)$ theo giao tuyến $SK$ nên $OH\perp(SBC)$.
+
+		Suy ra $MN\perp(SBC)$.
+
+		Suy ra $d(AD,(SBC))=d(M,(SBC))=MN=2OH=\dfrac{a\sqrt{3}}{2}$.
+	}
+\end{ex}

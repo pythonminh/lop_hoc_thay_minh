@@ -1,0 +1,492 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
+% Bài: Bài 3. Hàm số lượng giác · Tính chẵn – lẻ của hàm số lượng giác
+% Số câu: 25
+
+\section{Tính chẵn – lẻ của hàm số lượng giác}
+
+\begin{bt}
+	% ID: T11C1B3-D2-01-TL
+	% Mức: TH
+	Xét tính chẵn – lẻ của hàm số $y=f(x)=\tan x+\cot x$.
+	\loigiai{
+		Hàm số có nghĩa khi $\heva{&\cos x\ne0\\&\sin x\ne0}$ $\Leftrightarrow$ $\heva{&x\ne\dfrac{\pi}{2}+k\pi\\&x\ne l\pi}$ (với $k, l\in\mathbb{Z}$).
+
+		Tập xác định $D=\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi, l\pi|k, l\in\mathbb{Z}\right\}$ là tập đối xứng.
+
+		Do đó $\forall x\in D$ thì $-x\in D$.
+
+		Ta có $f(-x)=\tan(-x)+\cot(-x)=-\tan x-\cot x=-(\tan x+\cot x)=-f(x)$.
+
+		Vậy $f(x)$ là hàm số lẻ. Đồ thị hàm số nhận gốc tọa độ làm tâm đối xứng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B3-D2-02-TL
+	% Mức: TH
+	Xét tính chẵn – lẻ của hàm số $y=\sin\sqrt{x^{2}-4}$.
+	\loigiai{
+		Hàm số có nghĩa khi $x^{2}-4\ge0\Leftrightarrow x\in(-\infty;-2]\cup[2;+\infty)$.
+
+		Tập xác định $D=(-\infty;-2]\cup[2;+\infty)$ là tập đối xứng.
+
+		Do đó $\forall x\in D$ thì $-x\in D$
+
+		Ta có $f(-x)=\sin\sqrt{(-x)^{2}-4}=\sin\sqrt{x^{2}-4}=f(x)$.
+
+		Vậy $f(x)$ là hàm số chẵn. Đồ thị hàm số nhận trục $Oy$ làm trục đối xứng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B3-D2-03-TL
+	% Mức: TH
+	Xét tính chẵn – lẻ của hàm số $y=\sin^{2018}2x+\cos2019x$.
+	\loigiai{
+		Tập xác định $D=\mathbb{R}$ là tập đối xứng.
+
+		Do đó $\forall x\in D$ thì $-x\in D$.
+
+		Ta có $f=(-x)=\sin^{2018}(-2x)+\cos(-2019x)=\sin^{2018}2x+\cos2019x=f(x)$.
+
+		Vậy $f(x)$ là hàm số chẵn. Đồ thị hàm số nhận trục $Oy$ làm trục đối xứng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B3-D2-04-TL
+	% Mức: TH
+	Xét tính chẵn – lẻ của hàm số $y=f(x)=\sin\left(5x+\dfrac{2017\pi}{2}\right)$.
+	\loigiai{
+		Tập xác định $D=\mathbb{R}$ là tập đối xứng.
+
+		Do đó $\forall x\in D$ thì $-x\in D$.
+
+		Ta có $f(x)=\sin\left(5x+\dfrac{2017\pi}{2}\right)=\sin\left(5x+\dfrac{\pi}{2}+1\,008\pi\right)=\sin\left(5x+\dfrac{\pi}{2}\right)=\cos5x$.
+
+		Lại có $f(-x)=\cos(-5x)=\cos5x=f(x)$.
+
+		Vậy $f(x)$ là hàm số chẵn. Đồ thị hàm số nhận trục $Oy$ làm trục đối xứng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B3-D2-05-TL
+	% Mức: VD
+	Xét tính chẵn – lẻ của hàm số
+
+	$y=f(x)=\sin^{3}(4x+9\pi)+\cot(11x-2018\pi)$.
+	\loigiai{
+		Ta có $y=f(x)=\sin^{3}(4x+9\pi)+\cot(11x-2018\pi)=-\sin^{3}4x+\cot11x$.
+
+		Hàm số có nghĩa khi $\sin11x\ne0\Leftrightarrow11x\ne k\pi\Leftrightarrow x\ne\dfrac{k\pi}{11},k\in\mathbb{Z}$.
+
+		Tập xác định $D=\mathbb{R}\setminus\left\{\dfrac{k\pi}{11},k\in\mathbb{Z}\right\}$ là tập đối xứng.
+
+		Do đó $\forall x\in D$ thì $-x\in D$.
+
+		Lại có $f(-x)=-\sin^{3}(-4x)+\cot(-11x)=\sin^{3}4x-\cot11x$
+
+		$=-\left(-\sin^{3}4x+\cot11x\right)=-f(x)$.
+
+		Vậy $f(x)$ là hàm số lẻ. Đồ thị hàm số nhận gốc tọa độ $O(0;0)$ làm tâm đối xứng.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C1B3-D2-06-TN
+	% Mức: TH
+	Hàm số $y=\sin x\cdot\cos x$ là
+	\choice
+	{hàm số không lẻ}
+	{hàm số chẵn}
+	{hàm số không chẵn}
+	{\True hàm số lẻ}
+	\loigiai{
+		Hàm số $y=\sin x\cdot\cos x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $f(-x)=\sin(-x)\cdot\cos(-x)=-\sin x\cdot\cos x=-f(x)$.
+
+		Vậy hàm số $y=\sin x\cdot\cos x$ là hàm số lẻ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-07-TN
+	% Mức: TH
+	Hàm số $y=\sin x+\tan2x$ là
+	\choice
+	{\True hàm số lẻ}
+	{hàm số chẵn}
+	{hàm số vừa chẵn, vừa lẻ}
+	{hàm số không chẵn, không lẻ}
+	\loigiai{
+		Hàm số $y=\sin x+\tan2x$ có nghĩa $\Leftrightarrow\cos2x\ne0\Leftrightarrow2x\ne\dfrac{\pi}{2}+k\pi\Leftrightarrow x\ne\dfrac{\pi}{4}+\dfrac{k\pi}{2}\Leftrightarrow D=\mathbb{R}\setminus\left\{\dfrac{\pi}{4}+\dfrac{k\pi}{2}\right\}$.
+
+		Ta có $f(-x)=\sin(-x)+\tan(-2x)=-\sin x-\tan2x=-(\sin x+\tan2x)=-f(x)$.
+
+		Vậy hàm số $y=\sin x+\tan2x$ là hàm số lẻ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-08-TN
+	% Mức: TH
+	Hàm số $y=\sin x+\cos x$ là
+	\choice
+	{hàm số lẻ}
+	{hàm số chẵn}
+	{hàm số vừa chẵn, vừa lẻ}
+	{\True hàm số không chẵn, không lẻ}
+	\loigiai{
+		Hàm số $y=\sin x+\cos x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $f(-x)=\sin(-x)+\cos(-x)=-\sin x+\cos x\Rightarrow\heva{&f(-x)\ne f(x)\\&f(-x)\ne-f(x)}$
+
+		Vậy hàm số $y=\sin x+\cos x$ là hàm số không chẵn, không lẻ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-09-TN
+	% Mức: TH
+	Hàm số $y=2x-\sin3x$ là
+	\choice
+	{hàm số vừa chẵn, vừa lẻ}
+	{hàm số không chẵn, không lẻ}
+	{hàm số chẵn}
+	{\True hàm số lẻ}
+	\loigiai{
+		Hàm số $y=2x-\sin3x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$
+
+		Ta có $f(-x)=-2x-\sin(-3x)=-2x+\sin3x=-(2x-\sin3x)=-f(x)$.
+
+		Vậy hàm số $y=2x-\sin3x$ là hàm số lẻ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-10-TN
+	% Mức: TH
+	Hàm số $y=1+2x^{2}-\cos3x$ là
+	\choice
+	{hàm số lẻ}
+	{\True hàm số chẵn}
+	{hàm số không chẵn, không lẻ}
+	{hàm số vừa chẵn, vừa lẻ}
+	\loigiai{
+		Hàm số $y=1+2x^{2}-\cos3x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $f(-x)=1+2(-x)^{2}-\cos(-3x)=1+2x^{2}-\cos(3x)=f(x)$.
+
+		Vậy hàm số $y=1+2x^{2}-\cos3x$ là hàm số chẵn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-11-TN
+	% Mức: TH
+	Hàm số nào là hàm số lẻ trong các hàm số sau?
+	\choice
+	{$y=\sqrt{\sin x}$}
+	{\True $y=\dfrac{\cot x}{\cos x}$}
+	{$y=\sin^{2}x$}
+	{$y=\dfrac{\tan x}{\sin x}$}
+	\loigiai{
+		Hàm số $y=\dfrac{\cot x}{\cos x}$ có nghĩa $\Leftrightarrow\heva{&\cos x\ne0\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi\\&\sin x\ne0\Leftrightarrow x\ne k\pi}\Leftrightarrow x\ne\dfrac{k\pi}{2}\Leftrightarrow D=\mathbb{R}\setminus\left\{\dfrac{k\pi}{2}\right\}$.
+
+		Ta có $f(-x)=\dfrac{\cot(-x)}{\cos(-x)}=\dfrac{-\cot x}{\cos x}=-f(x)$.
+
+		Vậy hàm số $y=\dfrac{\cot x}{\cos x}$ là hàm số lẻ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-12-TN
+	% Mức: NB
+	Hàm số $y=|x|\cos2x$ là
+	\choice
+	{hàm số vừa chẵn, vừa lẻ}
+	{hàm số không chẵn, không lẻ}
+	{\True hàm số chẵn}
+	{hàm số lẻ}
+	\loigiai{
+		Hàm số $y=|x|\cos2x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $f(-x)=|-x|\cos(-2x)=|x|\cos2x=f(x)$.
+
+		Vậy hàm số $y=|x|\cos2x$ là hàm số chẵn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-13-TN
+	% Mức: TH
+	Mệnh đề nào sau đây là mệnh đề đúng?
+	\choice
+	{\True Hàm số $y=\sin x\cdot\cos3x$ là hàm số lẻ}
+	{Hàm số $y=\cos x-\sqrt{2}\sin x$ là hàm số chẵn}
+	{Hàm số $y=3\left(\cot^{2}x+\cos x\right)$ là hàm số lẻ}
+	{Cả 3 mệnh đề trên đều sai}
+	\loigiai{
+		Hàm số $y=\sin x\cdot\cos3x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $f(-x)=\sin(-x)\cdot\cos(-3x)=-\sin x\cdot\cos3x=-f(x)$.
+
+		Vậy hàm số $y=\sin x\cdot\cos3x$ là hàm số lẻ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-14-TN
+	% Mức: TH
+	Hàm số $y=\dfrac{2\sin x-4\tan x}{5+\cos x}$ là
+	\choice
+	{hàm số vừa chẵn, vừa lẻ}
+	{hàm số chẵn}
+	{\True hàm số lẻ}
+	{hàm số không chẵn, không lẻ}
+	\loigiai{
+		Hàm số $y=\dfrac{2\sin x-4\tan x}{5+\cos x}$ có nghĩa $\Leftrightarrow\cos x\ne0\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi\Leftrightarrow D=\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi\right\}(k\in\mathbb{Z})$.
+
+		Ta có $f(-x)=\dfrac{2\sin(-x)-4\tan(-x)}{5+\cos(-x)}=\dfrac{-2\sin x+4\tan x}{5+\cos x}=-f(x)$.
+
+		Vậy hàm số $y=\dfrac{2\sin x-4\tan x}{5+\cos x}$ là hàm số lẻ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-15-TN
+	% Mức: TH
+	Xét hai mệnh đề
+
+	Hàm số $y=\tan x+\cos x$ là hàm số lẻ.
+
+	Hàm số $y=\tan x+\sin x$ là hàm số lẻ.
+
+	Mệnh đề nào \textbf{sai}?
+	\choice
+	{\True Chỉ $(I)$ sai}
+	{Chỉ $(II)$ sai}
+	{Cả 2 sai}
+	{Không có mệnh đề sai}
+	\loigiai{
+		Hàm số $y=\tan x+\cos x$ có nghĩa $\Leftrightarrow\cos x\ne0\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi\Leftrightarrow D=\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi\right\}(k\in\mathbb{Z})$.
+
+		Ta có $f(-x)=\tan(-x)+\cos(-x)=-\tan x+\cos x=\heva{&f(-x)\ne f(x)\\&f(-x)\ne-f(x)}$.
+
+		Vậy hàm số $y=\tan x+\cos x$ là hàm số không chẵn, không lẻ.
+
+		Hàm số $y=\tan x+\sin x$ có nghĩa $\Leftrightarrow\cos x\ne0\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi\Leftrightarrow D=\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi\right\}(k\in\mathbb{Z})$.
+
+		Ta có $f(-x)=\tan(-x)+\sin(-x)=-\tan x-\sin x=-f(x)$.
+
+		Vậy hàm số $y=\tan x+\sin x$ là hàm số lẻ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-16-TN
+	% Mức: TH
+	Hàm số $y=\sin x\cos^{2}x+\tan x$ là
+	\choice
+	{hàm số vừa chẵn, vừa lẻ}
+	{hàm số chẵn}
+	{hàm số không chẵn, không lẻ}
+	{\True hàm số lẻ}
+	\loigiai{
+		Hàm số $y=\sin x\cos^{2}x+\tan x$ có nghĩa $\Leftrightarrow\cos x\ne0\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi\Leftrightarrow D=\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi\right\}(k\in\mathbb{Z})$.
+
+		Ta có $f(-x)=\sin(-x)\cos^{2}(-x)+\tan(-x)=-\sin x\cos^{2}x-\tan x=-f(x)$.
+
+		Vậy hàm số $y=\sin x\cos^{2}x+\tan x$ là hàm số lẻ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-17-TN
+	% Mức: TH
+	Hàm số $y=x^{2}\tan2x-\cot x$ là
+	\choice
+	{hàm số không chẵn – lẻ}
+	{hàm số chẵn}
+	{hàm số không lẻ}
+	{\True hàm số lẻ}
+	\loigiai{
+		Hàm số $y=x^{2}\tan2x-\cot x$ có nghĩa
+
+		$\Leftrightarrow\heva{&\cos2x\ne0\Leftrightarrow2x\ne\dfrac{\pi}{2}+k\pi\\&\sin x\ne0\Leftrightarrow x\ne k\pi}\Leftrightarrow\heva{&x\ne\dfrac{\pi}{4}+\dfrac{k\pi}{2}\\&x\ne k\pi}\Leftrightarrow D=\mathbb{R}\setminus\left\{\dfrac{\pi}{4}+\dfrac{k\pi}{2},k\pi\right\}(k\in\mathbb{Z})$.
+
+		Ta có $f(-x)=(-x)^{2}\tan(-2x)-\cot(-x)=-x^{2}\tan2x+\cot x=-f(x)$.
+
+		Vậy hàm số $y=x^{2}\tan2x-\cot x$ là hàm số lẻ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-18-TN
+	% Mức: TH
+	Hàm số $y=2-\sin x\cos\left(\dfrac{5\pi}{2}-2x\right)$ là
+	\choice
+	{hàm số vừa chẵn, vừa lẻ}
+	{hàm số không chẵn, không lẻ}
+	{\True hàm số chẵn}
+	{hàm số lẻ}
+	\loigiai{
+		Hàm số $y=2-\sin x\cos\left(\dfrac{5\pi}{2}-2x\right)$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $f(-x)=2-\sin(-x)\cos\left(\dfrac{5\pi}{2}+2x\right)=2-\sin x\cos\left(\pi-\dfrac{5\pi}{2}-2x\right)$
+
+		$=2-\sin x\cos\left(-\dfrac{3\pi}{2}-2x\right)=2-\sin x\cos\left(-\dfrac{3\pi}{2}-2x+4\pi\right)=2-\sin x\cos\left(\dfrac{5\pi}{2}-2x\right)=f(x)$.
+
+		Vậy hàm số $y=2-\sin x\cos\left(\dfrac{5\pi}{2}-2x\right)$ là hàm số chẵn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-19-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\sin2x$ và $g(x)=\tan^{2}x$. Chọn mệnh đề đúng trong các mệnh đề sau:
+	\choice
+	{$f(x)$ là hàm số chẵn, $g(x)$ là hàm số lẻ}
+	{\True $f(x)$ là hàm số lẻ, $g(x)$ là hàm số chẵn}
+	{$f(x)$ là hàm số chẵn, $g(x)$ là hàm số chẵn}
+	{$f(x)$ và $g(x)$ đều là hàm số lẻ}
+	\loigiai{
+		Hàm số $f(x)=\sin2x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $f(-x)=\sin(-2x)=-\sin2x=-f(x)$.
+
+		Vậy hàm số $f(x)=\sin2x$ là hàm số lẻ.
+
+		Hàm số $g(x)=\tan^{2}x$ có nghĩa $\Leftrightarrow\cos x\ne0\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi\Leftrightarrow D=\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi\right\}(k\in\mathbb{Z})$.
+
+		Ta có $g(-x)=\tan^{2}(-x)=\tan^{2}x=g(x)$.
+
+		Vậy hàm số $g(x)=\tan^{2}x$ là hàm số chẵn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-20-TN
+	% Mức: TH
+	Hàm số $y=\dfrac{|x|\sin2x}{\cos^{3}2x}$ là
+	\choice
+	{\True hàm số lẻ}
+	{hàm số chẵn}
+	{hàm số vừa chẵn, vừa lẻ}
+	{hàm số không chẵn, không lẻ}
+	\loigiai{
+		Hàm số $y=\dfrac{|x|\sin2x}{\cos^{3}2x}$ có nghĩa $\Leftrightarrow\cos2x\ne0\Leftrightarrow2x\ne\dfrac{\pi}{2}+k\pi\Leftrightarrow x\ne\dfrac{\pi}{4}+\dfrac{k\pi}{2}\Leftrightarrow D=\mathbb{R}\setminus\left\{\dfrac{\pi}{4}+\dfrac{k\pi}{2}\right\}(k\in\mathbb{Z})$
+
+		Ta có $f(-x)=\dfrac{|-x|\sin(-2x)}{\cos^{3}(-2x)}=\dfrac{-|x|\sin2x}{\cos^{3}2x}=-f(x)$.
+
+		Vậy hàm số $y=\dfrac{|x|\sin2x}{\cos^{3}2x}$ là hàm số lẻ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-21-TN
+	% Mức: TH
+	Trong các hàm số sau, hàm số nào là hàm số lẻ?
+	\choice
+	{$y=1-\sin^{2}x$}
+	{$y=|\cot x|\cdot\sin^{2}x$}
+	{\True $y=x^{2}\tan2x-\cot x$}
+	{$y=1+|\cot x+\tan x|$}
+	\loigiai{
+		Hàm số $y=x^{2}\tan2x-\cot x$ có nghĩa
+
+		$\Leftrightarrow\heva{&\cos2x\ne0\Leftrightarrow2x\ne\dfrac{\pi}{2}+k\pi\\&\sin x\ne0\Leftrightarrow x\ne k\pi}\Leftrightarrow\heva{&x\ne\dfrac{\pi}{4}+\dfrac{k\pi}{2}\\&x\ne k\pi}\Leftrightarrow D=\mathbb{R}\setminus\left\{\dfrac{\pi}{4}+\dfrac{k\pi}{2},k\pi\right\}(k\in\mathbb{Z})$.
+
+		Ta có $f(-x)=(-x)^{2}\tan(-2x)-\cot(-x)=-x^{2}\tan2x+\cot x=-f(x)$.
+
+		Vậy hàm số $y=x^{2}\tan2x-\cot x$ là hàm số lẻ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-22-TN
+	% Mức: TH
+	Hàm số $y=\tan x-2\cos3x$ là
+	\choice
+	{hàm số lẻ}
+	{hàm số chẵn}
+	{hàm số vừa chẵn, vừa lẻ}
+	{\True hàm số không chẵn, không lẻ}
+	\loigiai{
+		Hàm số $y=\tan x-2\cos3x$ có nghĩa $\Leftrightarrow\cos x\ne0\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi\Leftrightarrow D=\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi\right\}$.
+
+		Ta có $f(-x)=\tan(-x)-2\cos(-3x)=-\tan x-2\cos3x\Rightarrow\heva{&f(-x)\ne f(x)\\&f(-x)\ne-f(x)}$.
+
+		Vậy hàm số $y=\tan x-2\cos3x$ là hàm số không chẵn, không lẻ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-23-TN
+	% Mức: TH
+	Hàm số $y=1+\cos x\sin\left(\dfrac{3\pi}{2}-3x\right)$ là
+	\choice
+	{hàm số vừa chẵn, vừa lẻ}
+	{\True hàm số chẵn}
+	{hàm số không chẵn, không lẻ}
+	{hàm số lẻ}
+	\loigiai{
+		Hàm số $y=1+\cos x\sin\left(\dfrac{3\pi}{2}-3x\right)$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $f(-x)=1+\cos(-x)\sin\left(\dfrac{3\pi}{2}-3(-x)\right)=1+\cos x\sin\left(\dfrac{3\pi}{2}+3x\right)=1+\cos x\sin\left(\pi-\dfrac{3\pi}{2}-3x\right)$
+
+		$=1+\cos x\sin\left(-\dfrac{\pi}{2}-3x+2\pi\right)=1+\cos x\sin\left(\dfrac{3\pi}{2}-3x\right)=f(x)$.
+
+		Vậy hàm số $y=1+\cos x\sin\left(\dfrac{3\pi}{2}-3x\right)$ là hàm số chẵn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-24-TN
+	% Mức: TH
+	Cho hai hàm số $f(x)=\dfrac{\cos2x}{1+\sin^{2}3x}$ và $g(x)=\dfrac{|\sin2x|-\cos3x}{2+\tan^{2}x}$.
+
+	Mệnh đề nào sau đây đúng?
+	\choice
+	{$f(x)$ lẻ và $g(x)$ chẵn}
+	{\True $f(x)$ và $g(x)$ chẵn}
+	{$f(x)$ chẵn và $g(x)$ lẻ}
+	{$f(x)$ và $g(x)$ lẻ}
+	\loigiai{
+		Hàm số $f(x)=\dfrac{\cos2x}{1+\sin^{2}3x}$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $f(-x)=\dfrac{\cos(-2x)}{1+\sin^{2}(-3x)}=\dfrac{\cos2x}{1+\sin^{2}3x}=f(x)$.
+
+		Vậy hàm số $f(x)=\dfrac{\cos2x}{1+\sin^{2}3x}$ là hàm số chẵn.
+
+		Hàm số $g(x)=\dfrac{|\sin2x|-\cos3x}{2+\tan^{2}x}$ có nghĩa $\Leftrightarrow\cos x\ne0\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi\Leftrightarrow D=\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi\right\}$.
+
+		Ta có $g(-x)=\dfrac{|\sin(-2x)|-\cos(-3x)}{2+\tan^{2}(-x)}=\dfrac{|\sin2x|-\cos3x}{2+\tan^{2}x}=g(x)$.
+
+		Vậy hàm số $g(x)=\dfrac{|\sin2x|-\cos3x}{2+\tan^{2}x}$ là hàm số chẵn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D2-25-TN
+	% Mức: TH
+	Trong các hàm số sau, hàm số nào là hàm số lẻ?
+	\choice
+	{$y=x^{4}+\cos\left(x-\dfrac{\pi}{3}\right)$}
+	{\True $y=x^{2017}+\cos\left(x-\dfrac{\pi}{2}\right)$}
+	{$y=2015+\cos x+\sin^{2018}x$}
+	{$y=\tan^{2017}x+\sin^{2018}x$}
+	\loigiai{
+		Hàm số $y=x^{2017}+\cos\left(x-\dfrac{\pi}{2}\right)$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $f(-x)=(-x)^{2017}+\cos\left(-x-\dfrac{\pi}{2}\right)=-x^{2017}+\cos\left(x+\dfrac{\pi}{2}\right)$
+
+		$=-x^{2017}+\cos\left(x-\dfrac{\pi}{2}+\pi\right)=-x^{2017}-\cos\left(x-\dfrac{\pi}{2}\right)=-f(x)$.
+
+		Vậy hàm số $y=x^{2017}+\cos\left(x-\dfrac{\pi}{2}\right)$ là hàm số lẻ.
+	}
+\end{ex}

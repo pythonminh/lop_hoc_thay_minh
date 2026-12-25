@@ -1,0 +1,671 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 6. Cấp số cộng · Dựa vào tính chất của cấp số cộng: chứng minh đẳng thức, giải phương trình và các bài toán thực tế
+% Số câu: 33
+
+\section{Dựa vào tính chất của cấp số cộng: chứng minh đẳng thức, giải phương trình và các bài toán thực tế}
+
+\begin{bt}
+	% ID: T11C2B6-D3-01-TL
+	% Mức: TH
+	Cho $a, b, c$ là ba số hạng liên tiếp của một cấp số cộng, chứng minh rằng
+
+	a) $a^{2}+2bc=c^{2}+2ab$.
+
+	b) $a^{2}+8bc=(2b+c)^{2}$.
+	\loigiai{
+		Vì $a, b, c$ là ba số hạng liên tiếp của một cấp số cộng nên $a+c=2b\Leftrightarrow a=2b-c$.
+
+		a) Ta có $a^{2}-2ab=(2b-c)^{2}-2(2b-c)\cdot b=4b^{2}-4bc+c^{2}-4b^{2}+2bc$
+
+		$\text{ = c}^{2}-2bc$.
+
+		Vậy $a^{2}-2ab=c^{2}-2bc\Leftrightarrow a^{2}+2bc=c^{2}+2ab$.
+
+		b) Ta có $a^{2}+8bc=(2b-c)^{2}+8bc=4b^{2}-4bc+c^{2}+8bc$
+
+		$=4b^{2}+4bc+c^{2}=(2b+c)^{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D3-02-TL
+	% Mức: VD
+	Một tam giác vuông có chu vi bằng $3a$ và ba cạnh lập thành một cấp số cộng. Tính độ dài ba cạnh của tam giác theo $a$.
+	\loigiai{
+		Gọi $x, y, z$ theo thứ tự là độ dài ba cạnh của tam giác $(x<y<z)$.
+
+		Chu vi của tam giác là $x+y+z=3a\cdot(1)$
+
+		Theo tính chất của cấp số cộng, ta có $x+z=2y\cdot(2)$
+
+		Tam giác đã cho vuông nên $x^{2}+y^{2}=z^{2}\cdot(3)$
+
+		Thay (2) và (1), ta được $3y=3a\Leftrightarrow y=a$.
+
+		Thay $y=a$ vào (2), ta được $x+z=2a\Rightarrow x=2a-z$.
+
+		Thay $x=2a-z$ và $y=a$ vào (3), ta được
+
+		$(2a-z)^{2}+a^{2}=z^{2}\Leftrightarrow5a^{2}-4az=0\Leftrightarrow z=\dfrac{5a}{4}\Rightarrow x=\dfrac{3a}{4}$.
+
+		Vậy độ dài ba cạnh của tam giác là $\dfrac{3a}{4},a,\dfrac{5a}{4}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D3-03-TL
+	% Mức: VD
+	Tìm giá trị của $m$ để phương trình $\left(x^{2}+2x-3\right)(x-2m)=0$ có 3 nghiệm phân biệt lập thành một cấp số cộng có công sai lớn hơn 2.
+	\loigiai{
+		Ta có $\left(x^{2}+2x-3\right)(x-2m)=0\Leftrightarrow\hoac{&x=1\\&x=-3\\&x=2m}$.
+
+		Ba nghiệm này lập thành một cấp số cộng có công sai lớn hơn 2 nên có 3 trường hợp.
+
+		Trường hợp 1: Ba nghiệm thứ tự là $-3;1;2m$.
+
+		Suy ra $d=4;m=\dfrac{5}{2}$ (thỏa mãn).
+
+		Trường hợp 2: Ba nghiệm thứ tự $-3;2m;1$.Suy ra $d=2;m=-\dfrac{1}{2}$ (loại).
+
+		Trường hợp 3: Ba nghiệm thứ tự $2m;-3;1$.
+
+		Suy ra $d=4;m=-\dfrac{7}{2}$ (thỏa mãn).
+
+		Vậy các giá trị $m$ cần tìm là $m\in\left\{-\dfrac{7}{2};\dfrac{5}{2}\right\}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D3-04-TL
+	% Mức: VD
+	Tìm $m$ để phương trình $x^{4}-20x^{2}+(m-1)^{2}=0$ có bốn nghiệm phân biệt lập thành cấp số cộng.
+	\loigiai{
+		Đặt $t=x^{2},t\ge0$. Phương trình trở thành $t^{2}-20t+(m-1)^{2}=0 (1)$.
+
+		Phương trình đã cho có bốn nghiệm phân biệt khi và chỉ khi phương trình (1) có hai nghiệm dương $t_{1},t_{2}$ phân biệt $\left(0<t_{1}<t_{2}\right)$
+
+		$\Leftrightarrow\heva{&\Delta'>0\\&S>0\\&P>0}\Leftrightarrow\heva{&-m^{2}+2m+99>0\\&20>0\\&(m-1)^{2}>0}\Leftrightarrow\heva{&-9<m<11\\&m\ne1}\cdot(*)$
+
+		Bốn nghiệm của phương trình lập thành cấp số cộng là $-\sqrt{t_{2}},-\sqrt{t_{1}},\sqrt{t_{1}},\sqrt{t_{2}}$.
+
+		Ta có $\heva{&-\sqrt{t_{2}}+\sqrt{t_{1}}=-2\sqrt{t_{1}}\\&-\sqrt{t_{1}}+\sqrt{t_{2}}=2\sqrt{t_{1}}}\Leftrightarrow3\sqrt{t_{1}}=\sqrt{t_{2}}\Leftrightarrow t_{2}=9t_{1}$.
+
+		Theo Định lí Vi-ét, ta có $\heva{&t_{2}=9t_{1}\\&t_{1}+t_{2}=20\\&t_{1}\cdot t_{2}=(m-1)^{2}}\Leftrightarrow\heva{&t_{1}=2\\&t_{2}=18\\&(m-1)^{2}=36}$.
+
+		Suy ra $m=7$ hoặc $m=-5$ (thỏa mãn (*)).
+
+		Vậy các giá trị $m$ cần tìm là $m\in\{-5;7\}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D3-05-TL
+	% Mức: VD
+	Chứng minh rằng: Nếu phương trình $x^{3}-ax^{2}+bx-c=0$ có ba nghiệm lập thành cấp số cộng thì $9ab=2a^{3}+27c$.
+	\loigiai{
+		Giả sử phương trình có ba nghiệm $x_{1},x_{2},x_{3}$ lập thành cấp số cộng.
+
+		Suy ra $x_{1}+x_{3}=2x_{2}\cdot(1)$
+
+		Mặt khác $x^{3}-ax^{2}+bx-c=\left(x-x_{1}\right)\left(x-x_{2}\right)\left(x-x_{3}\right)$
+
+		$=x^{3}-\left(x_{1}+x_{2}+x_{3}\right)x^{2}+\left(x_{1}x_{2}+x_{2}x_{3}+x_{3}x_{1}\right)x-x_{1}x_{2}x_{3}$
+
+		Suy ra $x_{1}+x_{2}+x_{3}=a\cdot(2)$
+
+		Từ (1) và (2), suy ra $3x_{2}=a$ hay $x_{2}=\dfrac{a}{3}$.
+
+		Phương trình đã cho có nghiệm $x_{2}=\dfrac{a}{3}$, tức là $\left(\dfrac{a}{3}\right)^{3}-a\left(\dfrac{a}{3}\right)^{2}+b\left(\dfrac{a}{3}\right)-c=0$
+
+		$\Leftrightarrow-\dfrac{2a^{3}}{27}+\dfrac{ba}{3}-c=0\Leftrightarrow9ab=2a^{3}+27c$ (điều phải chứng minh).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D3-06-TL
+	% Mức: VD
+	Cho $x^{2};\dfrac{1}{2};y^{2}$ theo thứ tự lập thành một cấp số cộng.
+
+	Tìm giá trị lớn nhất và giá trị nhỏ nhất của biểu thức $P=\sqrt{3}xy+y^{2}$.
+	\loigiai{
+		Ta có $x^{2};\dfrac{1}{2};y^{2}$ theo thứ tự lập thành một cấp số cộng nên $x^{2}+y^{2}=1$.
+
+		Đặt $x=\sin\alpha, y=\cos\alpha$. Ta có
+
+		$P=\sqrt{3}xy+y^{2}=\sqrt{3}\sin\alpha\cdot\cos\alpha+\cos^{2}\alpha=\dfrac{\sqrt{3}}{2}\sin2\alpha+\dfrac{1+\cos2\alpha}{2}$
+
+		$\Rightarrow2P-1=\sqrt{3}\sin2\alpha+\cos2\alpha$.
+
+		Phương trình $2P-1=\sqrt{3}\sin2\alpha+\cos2\alpha$ theo biến $\alpha$ có nghiệm
+
+		$\Leftrightarrow(2P-1)^{2}\le\left(\sqrt{3}\right)^{2}+1^{2}\Leftrightarrow-\dfrac{1}{2}\le P\le\dfrac{3}{2}$.
+
+		Vậy $\max P=\dfrac{3}{2}$. Đẳng thức khi và chỉ khi $\sqrt{3}\sin2\alpha+\cos2\alpha=2$
+
+		$\Leftrightarrow\sin\left(2\alpha+\dfrac{\pi}{6}\right)=1\Leftrightarrow\alpha=\dfrac{\pi}{6}+k\pi(k\in\mathbb{Z})$.
+
+		$MinP=-\dfrac{1}{2}$. Đẳng thức khi và chỉ khi $\sqrt{3}\sin2\alpha+\cos2\alpha=-2$
+
+		$\Leftrightarrow\sin\left(2\alpha+\dfrac{\pi}{6}\right)=-1\Leftrightarrow\alpha=-\dfrac{\pi}{3}+k\pi(k\in\mathbb{Z})$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C2B6-D3-07-TN
+	% Mức: TH
+	Cho tổng $1+6+11+16+...+x=970$. Giá trị của $x$ là
+	\choice
+	{\True 96}
+	{69}
+	{97}
+	{7}
+	\loigiai{
+		Giả sử $x=u_{n}$. Khi đó cấp số cộng có công sai $d=5$.
+
+		Do đó $1+6+11+...+x=\dfrac{2u_{1}+(n-1)d}{2}\cdot n\Rightarrow\dfrac{2+(n-1)5}{2}\cdot n=970$
+
+		$\Rightarrow5n^{2}-3n-1940=0\Rightarrow\hoac{&n=20\\&n=-\dfrac{97}{5}}$. Ta có $x=u_{20}=u_{1}+19d=1+19\cdot5=96$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-08-TN
+	% Mức: NB
+	Biết $(x+1)+(x+4)+(x+7)+...+(x+28)=155$. Giá trị của $x$ là
+	\choice
+	{\True $x=1$}
+	{$x=-1$}
+	{$x=2$}
+	{$x=-3$}
+	\loigiai{
+		Ta có $(x+1)+(x+4)+(x+7)+...+(x+28)=155$.
+
+		Do đó $\dfrac{x+1+x+28}{2}\cdot10=155\Rightarrow2x+29=31\Rightarrow x=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-09-TN
+	% Mức: TH
+	Với giá trị nào của $x$ thì $1+3x;x^{2}+5;1-x$ lập thành cấp số cộng?
+	\choice
+	{$x=0$}
+	{$x=\pm1$}
+	{$x=\pm\sqrt{2}$}
+	{\True $x\in\varnothing$}
+	\loigiai{
+		Để 3 số $1+3x;x^{2}+5;1-x$ lập thành cấp số cộng thì $2\cdot\left(x^{2}+5\right)=(1+3x)+(1-x)$
+
+		$\Leftrightarrow2x^{2}-2x+8=0$ (phương trình vô nghiệm)
+
+		$\Rightarrow$ Không tìm được $x$ thỏa yêu cầu.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-10-TN
+	% Mức: NB
+	Chu vi của một đa giác là $158\ \mathrm{cm}$, số đo các cạnh lập thành một cấp số cộng với công sai $d=3$ cm. Biết cạnh lớn nhất là $44\ \mathrm{cm}$. Số cạnh của đa giác đó là
+	\choice
+	{6}
+	{3}
+	{5}
+	{\True 4}
+	\loigiai{
+		Ta có $158=44+41+38+35$ nên đa giác có 4 cạnh.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-11-TN
+	% Mức: VD
+	Phương trình $x^{4}-10x^{2}+m=0$ có 4 nghiệm phân biệt lập thành một cấp số cộng. Khi đó $m$ thuộc khoảng nào sau đây?
+	\choice
+	{$m\in(0;5)$}
+	{\True $m\in(5;15)$}
+	{$m\in(-25;0)$}
+	{$m\in(15;25)$}
+	\loigiai{
+		$x^{4}-10x^{2}+m=0\cdot(1)$
+
+		Đặt $t=x^{2},t\ge0$, phương trình (1) trở thành $t^{2}-10t+m=0\cdot(2)$
+
+		Phương trình (1) có 4 nghiệm là 4 số hạng liên tiếp của một cấp số cộng khi và chỉ khi phương trình (2) có 2 nghiệm dương phân biệt thỏa mãn $t_{2}=9t_{1}\left({}^{*}\right),\left(t_{2}>t_{1}\right)$.
+
+		Điều kiện phương trình (2) có 2 nghiệm dương phân biệt $\heva{&\Delta'=25-m>0\\&P=m>0\\&S=10>0}\Leftrightarrow0<m<25$.
+
+		Theo định lý Vi-ét $\heva{&t_{2}+t_{1}=10 \left({}^{**}\right)\\&t_{2}\cdot t_{1}=m \left({}^{***}\right)}$.
+
+		Từ $\left({}^{*}\right)$ và $\left({}^{**}\right)$ suy ra $t_{1}=1,t_{2}=9$ thế vào $\left({}^{***}\right)$ ta được $m=9$ (nhận).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-12-TN
+	% Mức: TH
+	Cho tam giác $ABC$ có ba góc $A,B,C$ theo thứ tự đó lập thành cấp số cộng và $\widehat{C}=5\widehat{A}$. Số đo các góc $A,B,C$ lần lượt là
+	\choice
+	{$10^\circ,120^\circ,50^\circ$}
+	{$15^\circ,105^\circ,60^\circ$}
+	{$5^\circ,60^\circ,25^\circ$}
+	{\True $20^\circ,60^\circ,100^\circ$}
+	\loigiai{
+		$A$, $B$, $C$ theo thứ tự lập thành cấp số cộng nên $\widehat{A}+\widehat{C}=2\widehat{B}$.
+
+		Mà $\widehat{A}+\widehat{B}+\widehat{C}=180^\circ$ nên $\widehat{B}=60^\circ$ và $\widehat{A}+\widehat{C}=120^\circ$.
+
+		Với $\widehat{C}=5\widehat{A}$ ta được $6\widehat{A}=120^\circ\Rightarrow\widehat{A}=20^\circ,\widehat{C}=100^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-13-TN
+	% Mức: TH
+	Một công ty thực hiện việc trả lương cho các kĩ sư theo phương thức như sau: Mức lương của quý làm việc đầu tiên cho công ty là 15 triệu đồng/quý và kể từ quý làm việc thứ hai mức lương sẽ được tăng thêm $1{,}5$ triệu đồng mỗi quý. Tổng số tiền lương một kĩ sư được nhận sau 3 năm làm việc cho công ty là
+	\choice
+	{495 triệu đồng}
+	{\True 279 triệu đồng}
+	{384 triệu đồng}
+	{558 triệu đồng}
+	\loigiai{
+		Gọi $u_{n}$ (triệu đồng) $\left(n\in \mathbb{N}^{*}\right)$ là mức lương của kỹ sư ở quý làm việc thứ $n$.
+
+		Ta có $u_{1}=15;d=1{,}5$. Đến quý thứ 12 mức lương của kỹ sư là $u_{12}=u_{1}+11d=31{,}5$ (triệu đồng).
+
+		Vậy tổng số tiền nhận được của kỹ sư sau 3 năm là
+
+		$S_{12}=u_{1}+u_{2}+...+u_{12}=\dfrac{12(15+31{,}5)}{2}=279$ (triệu đồng).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-14-TN
+	% Mức: TH
+	Cho tam giác vuông có độ dài ba cạnh lập thành một cấp số cộng với công sai $d=2$. Bán kính đường tròn ngoại tiếp $R$ của tam giác đó là
+	\choice
+	{$R=3$}
+	{$R=4$}
+	{$R=-1$}
+	{\True $R=5$}
+	\loigiai{
+		Gọi độ dài 3 cạnh của tam giác cần tìm là $a, a+2,a+4(a>0)$.
+
+		Theo bài ra, ta có $a^{2}+(a+2)^{2}=(a+4)^{2}\Leftrightarrow a^{2}-4a-12=0\Leftrightarrow\hoac{&a=6\\&a=-2}$.
+
+		Suy ra độ dài cạnh huyền là $6+4=10$.
+
+		Vậy $R=5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-15-TN
+	% Mức: NB
+	Độ dài ba cạnh của một tam giác vuông lập thành một cấp số cộng. Nếu cạnh trung bình bằng 6 thì công sai của cấp số cộng này là
+	\choice
+	{$7{,}5$}
+	{$4{,}5$}
+	{$0{,}5$}
+	{\True $1{,}5$}
+	\loigiai{
+		Theo giả thiết $(6-d)^{2}+6^{2}=(6+d)^{2}\Leftrightarrow36-12d=12d\Rightarrow d=\dfrac{36}{24}=\dfrac{3}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-16-TN
+	% Mức: VD
+	Giá trị $a, b$ để phương trình $x^{3}+ax+b=0$ có ba nghiệm phân biệt lập thành cấp số cộng là
+	\choice
+	{$b=0,a>0$}
+	{$b>0,a<0$}
+	{\True $b=0,a<0$}
+	{$b=0,a=1$}
+	\loigiai{
+		Giả sử phương trình đã cho có ba nghiệm phân biệt là $x_{1},x_{2},x_{3}$ theo thứ tự đó lập thành một cấp số cộng.
+
+		Suy ra $2x_{2}=x_{1}+x_{3}$.
+
+		Mặt khác $\left(x-x_{1}\right)\left(x-x_{2}\right)\left(x-x_{3}\right)=0\Leftrightarrow x^{3}-\left(x_{1}+x_{2}+x_{3}\right)x^{2}+\left(x_{1}x_{2}+x_{2}x_{3}+x_{3}x_{1}\right)x-x_{1}x_{2}x_{3}=0$.
+
+		Đồng nhất với phương trình $x^{3}+ax+b=0$.
+
+		Suy ra $x_{1}+x_{2}+x_{3}=0\Rightarrow x_{2}=0$.
+
+		Thay $x_{2}=0$ vào phương trình đã cho, ta được $b=0$.
+
+		Phương trình đã cho trở thành $x^{3}+ax=0\Leftrightarrow\hoac{&x=0\\&x^{2}+a=0 (1)}$.
+
+		Để phương trình đã cho có 3 nghiệm phân biệt thì phương trình (1) có hai nghiệm phân biệt
+
+		$\Rightarrow a<0$. Vậy $b=0,\mathrm{a}<0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-17-TN
+	% Mức: TH
+	Một em học sinh dùng các que diêm để xếp thành hình tháp có quy luật được thể hiện như trong hình dưới.
+	\begin{center}\includegraphics[width=0.95\textwidth]{images/t11-c2-image482.png}\end{center}
+	Số que diêm để xếp thành hình tháp 10 tầng là
+	\choice
+	{69 que}
+	{39 que}
+	{420 que}
+	{\True 210 que}
+	\loigiai{
+		Ta có số que diêm để xếp được tầng đế của tháp là một cấp số cộng với $u_{1}=3;d=4$.
+
+		Suy ra số que diêm để xếp được tầng đế của tháp 10 là $u_{10}=u_{1}+9d=39$.
+
+		Từ đó số que diêm để xếp được hình tháp 10 tầng là
+
+		$S_{10}=u_{1}+u_{2}+...+u_{10}=\dfrac{10(3+39)}{2}=210$ que
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-18-TN
+	% Mức: TH
+	Tam giác $ABC$ có ba cạnh $a, b, c$ thỏa mãn $a^{2},b^{2},c^{2}$ theo thứ tự đó lập thành một cấp số cộng. Chọn khẳng định đúng trong các khẳng định sau
+	\choice
+	{$\tan^{2}A,\tan^{2}B,\tan^{2}C$ theo thứ tự đó lập thành một cấp số cộng}
+	{$\cot^{2}A,\cot^{2}B,\cot^{2}C$ theo thứ tự đó lập thành một cấp số cộng}
+	{$\cos A,\cos B,\cos C$ theo thứ tự đó lập thành một cấp số cộng}
+	{\True $\sin^{2}A,\sin^{2}B,\sin^{2}C$ theo thứ tự đó lập thành một cấp số cộng}
+	\loigiai{
+		Áp dụng định lý sin trong tam giác $ABC$ ta có $a=2R\sin A,b=2R\sin B,c=2R\sin C$.
+
+		Theo giả thiết $a^{2},b^{2},c^{2}$ theo thứ tự đó lập thành cấp số cộng nên $a^{2}+c^{2}=2b^{2}$
+
+		$\Leftrightarrow4R^{2}\cdot\sin^{2}A+4R^{2}\cdot\sin^{2}C=2\cdot4R^{2}\cdot\sin^{2}B\Leftrightarrow\sin^{2}A+\sin^{2}C=2\cdot\sin^{2}B$.
+
+		Vậy $\sin^{2}A,\sin^{2}B,\sin^{2}C$ theo thứ tự đó lập thành cấp số cộng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-19-TN
+	% Mức: TH
+	Số đo các góc của một tứ giác lồi lập thành một cấp số cộng và góc lớn nhất gấp 5 lần góc nhỏ nhất. Số đo góc nhỏ nhất bằng
+	\choice
+	{$25^\circ$}
+	{\True $30^\circ$}
+	{$45^\circ$}
+	{$35^\circ$}
+	\loigiai{
+		Gọi góc nhỏ nhất là $x$, ta có bốn góc là $x, x+d, x+2d, x+3d$ (với $d$ là công sai).
+
+		Ta có hệ $\heva{&x+(x+d)+(x+2d)+(x+3d)=360^\circ\\&x+3d=5x}$
+
+		Giải hệ ta tìm được $x=30^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-20-TN
+	% Mức: TH
+	Người ta trồng 3420 cây theo một hình tam giác như sau: hàng thứ nhất trồng 1 cây, kể từ hàng thứ 2 trở đi số cây trồng mỗi hàng nhiều hơn 1 cây so với hàng liền trước nó. Hỏi có tất cả bao nhiêu hàng cây?
+	\choice
+	{81}
+	{82}
+	{\True 80}
+	{79}
+	\loigiai{
+		Giả sử trồng được $n$ hàng cây $(n\ge1,n\in\mathbb{N})$.
+
+		Số cây ở mỗi hàng lập thành cấp số cộng có $u_{1}=1$ và công sai $d=1$.
+
+		Theo giả thiết
+
+		$S_{n}=3\,240\Leftrightarrow\dfrac{n}{2}\left[2u_{1}+(n-1)d\right]=3\,240\Leftrightarrow n(n+1)=6\,480\Leftrightarrow n^{2}+n-6\,480=0\Leftrightarrow\hoac{&n=80\\&n=-81}$.
+
+		Kết hợp với điều kiện, ta được $n=80$.
+
+		Vậy có tất cả 80 hàng cây.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-21-TN
+	% Mức: TH
+	Chu vi một đa giác là $158\ \mathrm{cm}$, các cạnh của đa giác này lập thành một cấp số cộng với công sai $d=3\ \mathrm{cm}$.Biết cạnh lớn nhất có độ dài là $44\ \mathrm{cm}$, độ dài cạnh nhỏ nhất của đa giác là
+	\choice
+	{$32\ \mathrm{cm}$}
+	{$33\ \mathrm{cm}$}
+	{$38\ \mathrm{cm}$}
+	{\True $35\ \mathrm{cm}$}
+	\loigiai{
+		Giả sử đa giác có $n$ cạnh; độ dài các cạnh thứ tự lập thành cấp số cộng với công sai $d=3\ \mathrm{cm}$ là $u_{1};u_{2};...;u_{n}$.
+
+		Từ giả thiết ta có
+
+		$\heva{&u_{n}=44\\&S_{n}=158}\Leftrightarrow\heva{&u_{n}=44\\&\dfrac{\left(u_{1}+u_{n}\right)n}{2}=158}\Leftrightarrow\heva{&u_{1}+3n=47\\&n\left(u_{1}+44\right)=316}\Leftrightarrow\heva{&u_{1}=47-3n\\&3n^{2}-91n+316=0}\Leftrightarrow\heva{&u_{1}=35\\&n=4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-22-TN
+	% Mức: NB
+	Giá trị của $n$ để $C_{n}^{1},C_{n}^{2},C_{n}^{3}$ theo thứ tự lập thành một cấp số cộng là
+	\choice
+	{$n=9$}
+	{$n=6$}
+	{$n=2$}
+	{\True $n=7$}
+	\loigiai{
+		Ta có $C_{n}^{1}+C_{n}^{3}=2C_{n}^{2} (n\ge3)$
+
+		$\Leftrightarrow\dfrac{n!}{(n-1)!}+\dfrac{n!}{3!.(n-3)!}=\dfrac{n!}{2!.(n-2)!}\Leftrightarrow n^{2}-9n+14=0\Leftrightarrow\hoac{&n=7\\&n=2}\Leftrightarrow n=7\ (do\ n\ge3)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-23-TN
+	% Mức: NB
+	Giá trị của $x$ để $-2;2x+1;5$ theo thứ tự lập thành một cấp số cộng là
+	\choice
+	{$x=-\dfrac{1}{4}$}
+	{$x=-\dfrac{1}{3}$}
+	{\True $x=\dfrac{1}{4}$}
+	{$x=1$}
+	\loigiai{
+		Ta có $-2;2x+1;5$ theo thứ tự lập thành một cấp số cộng nên $2x+1-(-2)=5-(2x+1)\Rightarrow x=\dfrac{1}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-24-TN
+	% Mức: NB
+	Cho $A,B,C,D$ là bốn số thực dương lập thành một cấp số cộng. Giá trị biểu thức $\dfrac{D^{2}-A^{2}}{C^{2}-B^{2}}$ bằng
+	\choice
+	{1}
+	{0}
+	{\True 3}
+	{$-1$}
+	\loigiai{
+		Ta có $B=A+d, C=A+2d, D=A+3d$.
+
+		Khi đó $\dfrac{D^{2}-A^{2}}{C^{2}-B^{2}}=\dfrac{(A+3d)^{2}-A^{2}}{(A+2d)^{2}-(A+d)^{2}}=\dfrac{6Ad+9d^{2}}{2Ad+3d^{2}}=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-25-TN
+	% Mức: VD
+	Cho $x_{1},x_{2}$ là nghiệm của phương trình $x^{2}-3x+a=0$ và $y_{1},y_{2}$ là nghiệm của phương trình $x^{2}-11x-b=0$. Nếu $x_{1},x_{2},y_{1},y_{2}$ theo thứ tự lập thành một cấp số cộng thì tích ab có giá trị là
+	\choice
+	{$ab=-1$}
+	{\True $ab=-\dfrac{585}{8}$}
+	{$ab=\dfrac{585}{8}$}
+	{$ab=54$}
+	\loigiai{
+		Phương trình $x^{2}-3x+a=0$ (có 2 nghiệm khi $a\ge\dfrac{9}{4}$).
+
+		Theo định lý Vi-ét, ta có $\heva{&x_{1}+x_{2}=3\\&x_{1}\cdot x_{2}=a}$.
+
+		Phương trình $x^{2}-11x-b=0$ (có 2 nghiệm khi $b\le\dfrac{-121}{4}$).
+
+		Theo định lý Vi-ét, ta có $\heva{&y_{1}+y_{2}=11\\&y_{1}\cdot y_{2}=-b}$.
+
+		Theo bài ra $x_{1},x_{2},y_{1},y_{2}$ theo thứ tự lập thành một cấp số cộng với công sai là $d$ nên
+
+		$\heva{&2x_{1}+d=3\\&2x_{1}+5d=11}\Leftrightarrow\heva{&x_{1}=\dfrac{1}{2}\\&d=2}$.
+
+		Suy ra $a\cdot b=-\dfrac{1}{2}\cdot\dfrac{5}{9}\cdot\dfrac{9}{2}\cdot\dfrac{13}{2}=-\dfrac{585}{8}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-26-TN
+	% Mức: TH
+	Tìm $m$ để phương trình $x^{3}-(2m+1)x^{2}-9x=0$ có ba nghiệm phân biệt lập thành một cấp số cộng, ta được $m=\dfrac{a}{b}$, với $a, b\in\mathbb{Z}$, phân số $\dfrac{a}{b}$ tối giản. Giá trị biểu thức $P=a^{2}+b^{2}$ là
+	\choice
+	{$P=13$}
+	{$P=20$}
+	{\True $P=5$}
+	{$P=10$}
+	\loigiai{
+		Ta có $x^{3}-(2m+1)x^{2}-9x=0\ (1)\Leftrightarrow\hoac{&x=0\\&x^{2}-(2m+1)x-9=0\ (2)}$.
+
+		Phương trình (2) luôn có hai nghiệm trái dấu $x_{1},x_{2}$ do $ac=1\cdot(-9)=-9<0$.
+
+		Do đó phương trình (1) luôn có ba nghiệm phân biệt $x_{1}<0<x_{2}$.
+
+		Để ba nghiệm trên lập thành một cấp số cộng thì $x_{1}+x_{2}=2\cdot0\Leftrightarrow2m+1=0\Leftrightarrow m=-\dfrac{1}{2}$.
+
+		Vậy $P=5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-27-TN
+	% Mức: TH
+	Cho tam giác đều $A_{1}B_{1}C_{1}$ có độ dài cạnh bằng 4. Trung điểm các cạnh của tam giác $A_{1}B_{1}C_{1}$ tạo thành tam giác $A_{2}B_{2}C_{2}$, trung điểm các cạnh của tam giác $A_{2}B_{2}C_{2}$ tạo thành tam giác $A_{3}B_{3}C_{3}$,... Gọi $P_{1},P_{2},P_{3}$,... lần lượt là chu vi của tam giác $A_{1}B_{1}C_{1},A_{2}B_{2}C_{2},A_{3}B_{3}C_{3}$,... Giá trị biểu thức $P=P_{1}+P_{2}+P_{3}+$... là
+	\choice
+	{$P=8$}
+	{\True $P=24$}
+	{$P=6$}
+	{$P=18$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.51\textwidth]{images/t11-c2-image741.png}\end{center}
+		Ta có $P_{2}=\dfrac{1}{2}P_{1};P_{3}=\dfrac{1}{2}P_{2}=\dfrac{1}{4}P_{1};P_{4}=\dfrac{1}{2}P_{3}=\dfrac{1}{8}P_{1}...;P_{n}=\dfrac{1}{2^{n-1}}P_{1}$.
+
+		Vậy $P=P_{1}+P_{2}+P_{3}+...=P_{1}+\dfrac{1}{2}P_{1}+\dfrac{1}{4}P_{1}+\dfrac{1}{8}P_{1}+...=\dfrac{P_{1}}{1-\dfrac{1}{2}}=2P_{1}=24$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-28-TN
+	% Mức: TH
+	Cửa hàng xếp 1089 hộp sơn theo số lượng 1; 3; 5; … (hộp) từ trên xuống dưới (số hộp sơn trên mỗi hàng xếp từ trên xuống dưới là các số lẻ liên tiếp như hình bên dưới). Hàng cuối cùng có bao nhiêu hộp sơn?
+	\begin{center}\includegraphics[width=0.41\textwidth]{images/t11-c2-image537.png}\end{center}
+	\choice
+	{63}
+	{\True 65}
+	{67}
+	{69}
+	\loigiai{
+		Giả sử 1089 được xếp thành $n$ hàng. Từ giả thiết ta có số hộp sơn trên mỗi hàng là số hạng của một cấp số cộng $\left(u_{n}\right)$ với số hạng đầu $u_{1}=1$ công sai $d=2$.
+
+		Do đó $S_{n}=1\,089\Leftrightarrow n+n(n-1)=1\,089\Leftrightarrow n=33$.
+
+		Vậy số hộp sơn ở hàng cuối cùng là $u_{33}=1+32\cdot2=65$ (hộp sơn).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-29-TN
+	% Mức: TH
+	Một đội công nhân trồng cây xanh từ kilômet số 6 đến kilômet số 8. Cứ $20\ \mathrm{m}$ trồng một cây. Hỏi có bao nhiêu cây được trồng?
+	\choice
+	{100}
+	{200}
+	{250}
+	{\True 101}
+	\loigiai{
+		Khoảng cách từ các cây đến mốc 6 ki-lô-mét tạo thành cấp số cộng có công sai $d=20m$.
+
+		Ta có $u_{n}=u_{1}+(n-1)d=6\,000+(n-1)20$.
+
+		Cây cuối cùng ở vị trí 8 ki-lô-mét nên ta có $8\,000=6\,000+(n-1)20\Leftrightarrow n=101$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-30-TN
+	% Mức: TH
+	An từ thành phố về quê thăm ông bà trên quãng đường $54\ \mathrm{km}$. Biết giờ đầu tiên An đi được $15\ \mathrm{km}$ và mỗi giờ sau An đi kém hơn giờ trước $1\ \mathrm{km}$. Thời gian An đi từ nhà về quê là
+	\choice
+	{27 giờ}
+	{\True 4 giờ}
+	{3 giờ}
+	{15 giờ}
+	\loigiai{
+		Quãng đường An đi được trong mỗi giờ là một cấp số cộng.
+
+		Ta có $S_{n}=\dfrac{n}{2}\left[2u_{1}+(n-1)d\right]\Leftrightarrow54=\dfrac{n}{2}[30+(n-1)\cdot(-1)]\Leftrightarrow-n^{2}+31n-108=0\Leftrightarrow\hoac{&n=4\\&n=27}$.
+
+		Với $n=27$ thì $u_{27}=u_{1}+(27-1)d=-11$ nên vô lý.
+
+		Vậy An đi từ nhà về quê hết 4 giờ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-31-TN
+	% Mức: TH
+	Ngày thứ nhất cửa hàng bán được 10 cốc nước mía, ngày sau bán nhiều hơn ngày hôm trước đó 1 cốc nước mía. Hỏi ngày thứ 10 cửa hàng sẽ bán được bao nhiêu cốc nước mía?
+	\choice
+	{15 cốc}
+	{17 cốc}
+	{\True 19 cốc}
+	{21 cốc}
+	\loigiai{
+		Số cốc nước bán được trong các ngày lập thành một cấp số cộng với công sai $d=1$.
+
+		Số cốc nước bán trong ngày thứ 10 là $u_{10}=u_{1}+9d=10+9\cdot1=19$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-32-TN
+	% Mức: NB
+	Một nhóm gồm 3003 người xếp thành hình tam giác như sau: hàng thứ nhất có 1 người, hàng thứ hai có 2 người, hàng thứ ba có 3 người,… Hỏi có bao nhiêu hàng?
+	\choice
+	{75}
+	{76}
+	{\True 77}
+	{78}
+	\loigiai{
+		Gọi $n$ là số hàng cần tìm, ta có
+
+		$1+2+3+...+n=3\,003\Leftrightarrow\dfrac{n(n+1)}{2}=3\,003\Leftrightarrow\hoac{&n=77\\&n=-78}\Rightarrow n=77$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D3-33-TN
+	% Mức: VD
+	Tổng tất cả các giá trị $m$ để phương trình $x^{4}-2(m+1)x^{2}+2m+1=0$ có bốn nghiệm phân biệt lập thành một cấp số cộng là
+	\choice
+	{$-\dfrac{40}{9}$}
+	{$\dfrac{40}{9}$}
+	{$-\dfrac{32}{9}$}
+	{\True $\dfrac{32}{9}$}
+	\loigiai{
+		Đặt $t=x^{2},t\ge0$, ta thu được phương trình $t^{2}-2(m+1)t+2m+1=0\cdot(2)$
+
+		Điều kiện để phương trình ban đầu có bốn nghiệm phân biệt là phương trình (2) có hai nghiệm dương $t_{1},t_{2} \left(t_{1}<t_{2}\right)$ hay $\heva{&m\ne0\\&m>-\dfrac{1}{2}}$.
+
+		Khi đó bốn nghiệm là $-\sqrt{t_{2}},-\sqrt{t_{1}},\sqrt{t_{1}},\sqrt{t_{2}}$.
+
+		Điều kiện để bốn nghiệm trên lập thành cấp số cộng là $\sqrt{t_{2}}-\sqrt{t_{1}}=2\sqrt{t_{1}}$ hay $t_{2}=9t_{1}$.
+
+		Kết hợp định lý Vi-ét tìm được $m=4,m=-\dfrac{4}{9}$.
+
+		Từ đó suy ra tổng các giá trị của $m$ bằng $\dfrac{32}{9}$.
+	}
+\end{ex}

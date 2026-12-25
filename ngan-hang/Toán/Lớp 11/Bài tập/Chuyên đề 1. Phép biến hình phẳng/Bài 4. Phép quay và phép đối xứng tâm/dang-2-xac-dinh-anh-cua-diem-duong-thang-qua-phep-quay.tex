@@ -1,0 +1,216 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chuyên đề 1. Phép biến hình phẳng
+% Bài: Bài 4. Phép quay và phép đối xứng tâm · Xác định ảnh của điểm, đường thẳng qua phép quay
+% Số câu: 11
+
+\section{Xác định ảnh của điểm, đường thẳng qua phép quay}
+
+\begin{ex}
+	% ID: T11CD1B4-D2-01-TN
+	% Mức: TH
+	Trong mặt phẳng tọa độ $Oxy$, phép quay tâm $O$ góc quay $90^\circ$ biến điểm $M(-3;5)$ thành điểm nào?
+	\choice
+	{$(3;4)$}
+	{\True $(-5;-3)$}
+	{$(5;-3)$}
+	{$(-3;-5)$}
+	\loigiai{
+		Biểu thức tọa độ của phép quay $Q_{\left(O;90^\circ\right)}:M(x;y)\to M'(x';y')\Rightarrow\heva{&x'=-y=-5\\&y'=x=-3}$
+
+		Suy ra $M':\heva{&x'=-5\\&y'=3}$. Vậy $M'(-5;-3)$.
+
+		Cách 2: Biểu diễn tọa độ của điểm $M$ trên hệ trục tọa độ $Oxy$, ta tìm được ảnh của $M$ qua phép quay là $M'(-5;-3)$.
+
+		Cách 3: Gọi $M'(x';y')$.
+
+		$Q_{(O;\alpha)}(M)=M'\Leftrightarrow\heva{&OM=OM'\\&\overrightarrow{OM}\cdot\overrightarrow{OM'}=0}\Leftrightarrow\heva{&\sqrt{34}=\sqrt{x'^{2}+y'^{2}}\\&-3x'+5y'=0}\Rightarrow\heva{&x'=-5\\&y'=-3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B4-D2-02-TN
+	% Mức: TH
+	Trong mặt phẳng tọa độ $Oxy$, cho điểm $M(1;1)$. Hỏi điểm nào sau đây là ảnh của điểm $M$ qua phép quay tâm $O(0;0)$, góc quay $45^\circ$?
+	\choice
+	{$M'\left(\sqrt{2};0\right)$}
+	{\True $M'\left(0;\sqrt{2}\right)$}
+	{$M'(0;1)$}
+	{$M'(1;-1)$}
+	\loigiai{
+		Xét $Q_{\left(O;90^\circ\right)}:M(x;y)\to M'(x';y')$
+
+		Biểu thức tọa độ: $\heva{&x'=x\cos\varphi-y\sin\varphi=\dfrac{\sqrt{2}}{2}x-\dfrac{\sqrt{2}}{2}y\\&y'=x\sin\varphi+y\cos\varphi=\dfrac{\sqrt{2}}{2}x+\dfrac{\sqrt{2}}{2}y}$
+
+		Với $M(1;1)$, ta có: $\heva{&x'=0\\&y'=\sqrt{2}}\Rightarrow M'\left(0;\sqrt{2}\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B4-D2-03-TN
+	% Mức: NB
+	Trong mặt phẳng tọa độ $Oxy$, cho điểm $A(x;y)$. Biểu thức tọa độ của điểm $A'=Q_{\left(O;90^\circ\right)}(A)$ là:
+	\choice
+	{$\heva{&x'=y\\&y'=-x}$}
+	{\True $\heva{&x'=-y\\&y'=x}$}
+	{$\heva{&x'=-y\\&y'=-x}$}
+	{$\heva{&x'=y\\&y'=x}$}
+	\loigiai{
+		Ta có $Q_{\left(O;90^\circ\right)}(A(x;y))=A'(x';y')\Rightarrow\heva{&x'=-y\\&y'=x}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B4-D2-04-TN
+	% Mức: NB
+	Trong mặt phẳng tọa độ $Oxy$, cho điểm $A(4;1)$. Tọa độ của điểm $A'=Q_{\left(O;-90^\circ\right)}(A)$ là:
+	\choice
+	{$A'(-1;4)$}
+	{\True $A'(1;-4)$}
+	{$A'(4;-1)$}
+	{$A'(-4;-1)$}
+	\loigiai{
+		Ta có $Q_{\left(O;-90^\circ\right)}(M(x;y))=M'(x';y')\Rightarrow\heva{&x'=y=1\\&y'=-x=-4}$
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-p2-image10.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B4-D2-05-TN
+	% Mức: TH
+	Trong mặt phẳng tọa độ $Oxy$, cho hình vuông $ABCD$ tâm $I(1;2)$, biết điểm $A(4;5)$. Khi đó với $B\left(x_{B};y_{B}\right),C\left(x_{C};y_{C}\right),D\left(x_{D};y_{D}\right)$ thì $x_{B}\cdot x_{C}\cdot x_{D}$ bằng:
+	\choice
+	{12}
+	{8}
+	{\True 16}
+	{32}
+	\loigiai{
+		Dựa vào hình vẽ, ta có:
+
+		$\heva{&Q_{\left(I;90^\circ\right)}(A)=B(-2;5)\\&Q_{\left(I;180^\circ\right)}(A)=C(-2;-1)\\&Q_{\left(I;-90^\circ\right)}(A)=D(4;-1)}\Rightarrow x_{B}\cdot x_{C}\cdot x_{D}=(-2)\cdot(-2)\cdot4=16$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B4-D2-06-TN
+	% Mức: TH
+	Trong mặt phẳng tọa độ $Oxy$, cho đường thẳng $d:x+y+1=0$, điểm $I(1;-2)$, phép quay $Q_{\left(O;90^\circ\right)}(d)=d'$. Phương trình đường thẳng $d'$ là:
+	\choice
+	{$-x+y-2=0$}
+	{\True $x-y-1=0$}
+	{$x-y+3=0$}
+	{$x-y-3=0$}
+	\loigiai{
+		Với mọi điểm $I(1;-2)\in d:Q_{\left(O;90^\circ\right)}(I)=I'(2;1)\in d'$
+
+		Phép quay $Q_{\left(O;90^\circ\right)}(d)=d'\Rightarrow d\perp d'$.
+
+		Do đó $d:x-y+c=0$. Mà $I'(2;1)\in d'$ nên $c=-1$
+
+		Vậy $d':x-y-1=0$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B4-D2-07-TN
+	% Mức: TH
+	Trong mặt phẳng tọa độ $Oxy$, cho điểm $A(0;3)$. Ảnh của $A$ qua phép quay $A'=Q_{\left(O;-45^\circ\right)}$ là:
+	\choice
+	{$A'\left(\dfrac{1}{\sqrt{2}};\dfrac{3}{\sqrt{2}}\right)$}
+	{$A'\left(\dfrac{3}{4};\dfrac{1}{4}\right)$}
+	{$A'\left(\dfrac{-3}{\sqrt{2}};\dfrac{1}{\sqrt{2}}\right)$}
+	{\True $A'(\dfrac{3}{\sqrt{2}};\dfrac{3}{\sqrt{2}})$}
+	\loigiai{
+		Ta có $Q_{\left(O;-45^\circ\right)}(A(x;y))=A'(x';y')$.
+
+		Suy ra $\heva{&x'=0\cdot\cos\left(-45^\circ\right)-3\sin\left(-45^\circ\right)\\&y'=0\cdot\sin\left(-45^\circ\right)+3\cos\left(-45^\circ\right)}\Rightarrow\heva{&x'=\dfrac{3}{\sqrt{2}}\\&y'=\dfrac{3}{\sqrt{2}}}\Rightarrow A'\left(\dfrac{3}{\sqrt{2}};\dfrac{3}{\sqrt{2}}\right)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B4-D2-08-TN
+	% Mức: VD
+	Trong mặt phẳng tọa độ $Oxy$, cho $I(2;1)$ và đường thẳng $d:2x+3y+4=0$. Ảnh của $d$ qua $Q_{\left(I;45^\circ\right)}$ là:
+	\choice
+	{$-x+5y-2+3\sqrt{2}=0$}
+	{$-x+5y-3+10\sqrt{2}=0$}
+	{$x-5y+3+\sqrt{2}=0$}
+	{\True $-x+5y-3+11\sqrt{2}=0$}
+	\loigiai{
+		Với mọi điểm $M(x;y)\in d$ ta có $Q_{\left(I;45^\circ\right)}(M)=M'(x';y')\in d'$.
+
+		Với $I(2;1)$, ta có biểu thức tọa độ $\heva{&x'-2=(x-2)\cdot\cos45^\circ-(y-1)\sin45^\circ=(x-2)\dfrac{\sqrt{2}}{2}-(y-1)\dfrac{\sqrt{2}}{2}\\&y'-1=(x-2)\cdot\sin45^\circ+(y-1)\cos45^\circ=(x-2)\dfrac{\sqrt{2}}{2}+(y-1)\dfrac{\sqrt{2}}{2}}$
+
+		$\Rightarrow\heva{&x-y=1-2\sqrt{2}+\sqrt{2}x'\\&x+y=3-\sqrt{2}+\sqrt{2}y'}\Rightarrow\heva{&x=2-\dfrac{3}{\sqrt{2}}+\dfrac{1}{\sqrt{2}}x'+\dfrac{1}{\sqrt{2}}y'\\&x=1+\dfrac{1}{\sqrt{2}}-\dfrac{1}{\sqrt{2}}x'+\dfrac{1}{\sqrt{2}}y'}$
+
+		Thay $x$ và $y$ vào phương trình đường thẳng $d$ ta được $d':-x+5y-3+11\sqrt{2}=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B4-D2-09-TN
+	% Mức: TH
+	Trong mặt phẳng tọa độ $Oxy$, cho đường tròn $(C):x^{2}+y^{2}+6x+5=0$. Ảnh đường tròn $(C')$ của $(C)$ qua $Q_{\left(O;90^\circ\right)}$ là:
+	\choice
+	{$x^{2}+(y-3)^{2}=4$}
+	{$x^{2}+y^{2}+6y-6=0$}
+	{\True $x^{2}+(y+3)^{2}=4$}
+	{$x^{2}+y^{2}+6y-5=0$}
+	\loigiai{
+		Đường tròn $(C)$ có tâm $I(-3;0)$ và bán kính $R=2$.
+
+		$Q_{\left(O;90^\circ\right)}(I(x;y))=I'(x';y')\Rightarrow\heva{&x'=0\\&y'=3}\Rightarrow I'(0;-3)$.
+
+		Đường tròn $(C')$ có tâm $I'(0;-3)$ và bán kính $R'=R=2$ nên có phương trình $x^{2}+(y+3)^{2}=4$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B4-D2-10-TN
+	% Mức: TH
+	Trong mặt phẳng tọa độ $Oxy$, cho phép quay tâm $O$ góc quay $45^\circ$. Ảnh của đường tròn $(C):(x-1)^{2}+y^{2}=4$ là:
+	\choice
+	{\True $\left(x-\dfrac{\sqrt{2}}{2}\right)^{2}+\left(y-\dfrac{\sqrt{2}}{2}\right)^{2}=4$}
+	{$\left(x+\dfrac{\sqrt{2}}{2}\right)^{2}+\left(y+\dfrac{\sqrt{2}}{2}\right)^{2}=4$}
+	{$\left(x-\dfrac{\sqrt{2}}{2}\right)^{2}+\left(y+\dfrac{\sqrt{2}}{2}\right)^{2}=4$}
+	{$x^{2}+y^{2}+\sqrt{2}x+\sqrt{2}y-2=0$}
+	\loigiai{
+		Đường tròn $(C)$ có tâm $I(1;0)$ và bán kính $R=2$
+
+		Ta có: $Q_{\left(O;45^\circ\right)}(I(x;y))=I'(x';y')\Rightarrow\heva{&x'=1\cdot\cos45^\circ-0\sin45^\circ\\&y'=1\cdot\sin45^\circ+0\cos45^\circ}\Rightarrow\heva{&x'=\dfrac{\sqrt{2}}{2}\\&y'=\dfrac{\sqrt{2}}{2}}\Rightarrow I'\left(\dfrac{\sqrt{2}}{2};\dfrac{\sqrt{2}}{2}\right)$
+
+		Đường tròn $(C')$ có tâm $I'\left(\dfrac{\sqrt{2}}{2};\dfrac{\sqrt{2}}{2}\right)$ và bán kính $R'=R=2$ nên có phương trình là: $\left(x-\dfrac{\sqrt{2}}{2}\right)^{2}+\left(y-\dfrac{\sqrt{2}}{2}\right)^{2}=4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B4-D2-11-TN
+	% Mức: VD
+	Trong mặt phẳng tọa độ $Oxy$, viết phương trình các cạnh $AC$, $BC$ của $\Delta ABC$ biết $A(1;2),B(3;4)$ và $\cos A=\dfrac{2}{\sqrt{5}},\cos B=\dfrac{3}{\sqrt{10}}$
+	\choice
+	{$AC:x-y-1=0;BC=x-y+5=0$}
+	{$AC:3x-y-2=0;BC=x-2y+3=0$}
+	{\True $AC:3x-y-1=0;BC=x-2y+5=0$}
+	{$AC:3x-y-4=0;BC=x-2y+2=0$}
+	\loigiai{
+		Đặt $\widehat{BAC}=\alpha$. Khi đó $\sin\alpha=\sqrt{1-\cos^{2}\alpha}=\dfrac{1}{\sqrt{5}}$.
+
+		Xét phép quay $Q_{(A;\alpha)}(B)=B'(x';y')\in AC$.
+		\begin{center}\includegraphics[width=0.47\textwidth]{images/t11-p2-image11.png}\end{center}
+		Ta có biểu thức tọa độ $\heva{&x'-1=2\cdot\cos\alpha-2\cdot\sin\alpha=2\cdot\dfrac{2}{\sqrt{5}}-2\cdot\dfrac{1}{\sqrt{5}}\\&y'-2=2\cdot\sin\alpha+2\cos\alpha=2\cdot\dfrac{2}{\sqrt{5}}+2\cdot\dfrac{1}{\sqrt{5}}}$
+
+		Suy ra $\heva{&x'=1+\dfrac{2}{\sqrt{5}}\\&y'=2+\dfrac{6}{\sqrt{5}}}\Rightarrow B'\left(1+\dfrac{2}{\sqrt{5}};2+\dfrac{6}{\sqrt{5}}\right)$
+
+		Đường thẳng $AC$ qua $A$ và $B'$ có phương trình là $3x-y-1=0$
+
+		Tương tự. Đặt $\widehat{ABC}=\beta$. Khi đó $\sin\beta=\sqrt{1-\cos^{2}\beta}=\dfrac{1}{\sqrt{10}}$.
+
+		Xét phép quay $Q_{(B;\beta)}(A)=A'(x';y')\in BC$
+
+		Ta có biểu thức tọa độ $\heva{&x'-3=-2\cdot\cos\beta+2\cdot\sin\beta=-2\cdot\dfrac{3}{\sqrt{10}}+2\cdot\dfrac{1}{\sqrt{10}}\\&y'-4=-2\cdot\sin\beta-2\cos\beta=-2\cdot\dfrac{1}{\sqrt{10}}-2\cdot\dfrac{3}{\sqrt{10}}}$
+
+		Suy ra $\heva{&x'=3-\dfrac{4}{\sqrt{10}}\\&y'=4-\dfrac{8}{\sqrt{10}}}\Rightarrow B'\left(3-\dfrac{4}{\sqrt{10}};4-\dfrac{8}{\sqrt{10}}\right)$.
+
+		Đường thẳng $BC$ qua $B$ và $A'$ có phương trình là $x-2y+5=0$.
+	}
+\end{ex}

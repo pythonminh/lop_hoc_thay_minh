@@ -1,0 +1,99 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VIII. Các quy tắc tính xác suất
+% Bài: Bài 29. Công thức cộng xác suất · Bài tập sử dụng quy tắc tính xác suất
+% Số câu: 4
+
+\section{Bài tập sử dụng quy tắc tính xác suất}
+
+\begin{ex}
+	% ID: T11C8B29-D1-01-TN
+	% Mức: TH
+	Việt và Nam chơi cờ. Trong một ván cờ, xác suất Việt thắng Nam là $0{,}3$ và Nam thắng Việt là $0{,}4$. Hai bạn dừng chơi khi có người thắng, người thua. Xác suất để hai bạn dừng chơi sau hai ván cờ bằng
+	\choice
+	{$0{,}12$}
+	{$0{,}7$}
+	{$0{,}9$}
+	{\True $0{,}21$}
+	\loigiai{
+		Ván 1: Xác suất Việt và Nam hòa là $1-(0{,}3+0{,}4)=0{,}3$.
+
+		Ván 2: Xác suất Việt thắng hoặc Nam thắng là $0{,}3+0{,}4=0{,}7$.
+
+		Xác suất để hai bạn dừng chơi sau hai ván cờ là: $P=0{,}3\cdot0{,}7=0{,}21$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C8B29-D1-02-TN
+	% Mức: VD
+	Ba xạ thủ cùng bắn vào một tấm bia, xác suất trúng đích lần lượt là $0{,}5$; $0{,}6$ và $0{,}7$. Xác suất để có đúng 2 người bắn trúng bia là
+	\choice
+	{$0{,}29$}
+	{\True $0{,}44$}
+	{$0{,}21$}
+	{$0{,}79$}
+	\loigiai{
+		Gọi $A$ là biến có người thứ nhất bắn trúng thì $\overline{A}$ là biến cố người thứ nhất bắn trượt.
+
+		Vậy $P(A)=0{,}5$; $P\left(\overline{A}\right)=0{,}5$.
+
+		Gọi $B$ là biến cố người thứ hai bắn trúng và $C$ là biến cố người thứ ba bắn trúng.
+
+		Tương tự ta có $P(B)=0{,}6$; $P\left(\overline{B}\right)=0{,}4$; $P(C)=0{,}7$; $P\left(\overline{C}\right)=0{,}3$.
+
+		Để hai người bắn trúng bia có các khả năng sau xảy ra:
+
+		Trường hợp 1: Người thứ nhất và thứ hai bắn trúng, người thứ ba bắn trượt.
+
+		Xác suất xảy ra là: $P(A)\cdot P(B)\cdot P\left(\overline{C}\right)=0{,}5\cdot0{,}6\cdot0{,}3=0{,}09$.
+
+		Trường hợp 2: Người thứ nhất và thứ ba bắn trúng, người thứ hai bắn trượt.
+
+		Xác suất xảy ra là: $P(A)\cdot P\left(\overline{B}\right)\cdot P(C)=0{,}5\cdot0{,}4\cdot0{,}7=0{,}14$.
+
+		Trường hợp 3: Người thứ hai và thứ ba bắn trúng, người thứ nhất bắn trượt.
+
+		Xác suất xảy ra là: $P\left(\overline{A}\right)\cdot P(B)\cdot P(C)=0{,}5\cdot0{,}6\cdot0{,}7=0{,}21$.
+
+		Vậy xác suất để hai người bắn trúng bia là: $0{,}09+0{,}14+0{,}21=0{,}44$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C8B29-D1-03-TN
+	% Mức: TH
+	Một đề thi trắc nghiệm gồm 50 câu, mỗi câu có 4 phương án trả lời trong đó chỉ có 1 phương án đúng, mỗi câu trả lời đúng được $0{,}2$ điểm. Một thí sinh làm bài bằng cách chọn ngẫu nhiên 1 trong 4 phương án ở mỗi câu. Xác suất để thí sinh đó được 6 điểm là
+	\choice
+	{$0{,}25^{30}\cdot0{,}75^{20}$}
+	{$0{,}25^{20}\cdot0{,}75^{30}$}
+	{\True $0{,}25^{30}\cdot0{,}75^{20}\cdot C_{50}^{20}$}
+	{$1-0{,}25^{20}\cdot0{,}75^{30}$}
+	\loigiai{
+		Xác suất để chọn được câu trả lời đúng là $\dfrac{1}{4}$, xác suất để chọn được câu trả lời sai là $\dfrac{3}{4}$.
+
+		Để được 6 điểm thì thí sinh đó phải trả lời đúng 30 câu và trả lời sai 20 câu.
+
+		Xác suất để thí sinh đó được 6 điểm là $C_{50}^{20}\left(\dfrac{3}{4}\right)^{20}\left(\dfrac{1}{4}\right)^{30}=0{,}25^{30}\cdot0{,}75^{20}\cdot C_{50}^{20}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C8B29-D1-04-TN
+	% Mức: TH
+	Trong một cuộc thi có 10 câu hỏi trắc nghiệm, mỗi câu có 4 phương án trả lời, trong đó chỉ có một phương án đúng. Với mỗi câu, nếu chọn phương án trả lời đúng thì thí sinh được cộng 5 điểm, nếu chọn phương án trả lời sai sẽ bị trừ 1 điểm. Tính xác suất để một thí sinh làm bài bằng cách lựa chọn ngẫu nhiên phương án được 26 điểm, biết thí sinh phải làm hết các câu hỏi và mỗi câu hỏi chỉ chọn được duy nhất một phương án trả lời (chọn giá trị gần đúng nhất).
+	\choice
+	{\True $P=0{,}016222$}
+	{$P=0{,}0162227$}
+	{$P=0{,}028222$}
+	{$P=0{,}282227$}
+	\loigiai{
+		Gọi $A$: “Thí sinh đó được 26 điểm”. Ta có $A$: “Thí sinh đó trả lời đúng 6 câu hỏi và trả lời sai 4 câu hỏi”.
+
+		Xác suất trả lời đúng một câu hỏi là $\dfrac{1}{4}$.
+
+		Xác suất trả lời sai một câu hỏi là $\dfrac{3}{4}$.
+
+		Xác suất của biến cố $A$ là: $P(A)=C_{10}^{4}\left(\dfrac{1}{4}\right)^{6}\cdot\left(\dfrac{3}{4}\right)^{4}=0{,}016222$.
+	}
+\end{ex}

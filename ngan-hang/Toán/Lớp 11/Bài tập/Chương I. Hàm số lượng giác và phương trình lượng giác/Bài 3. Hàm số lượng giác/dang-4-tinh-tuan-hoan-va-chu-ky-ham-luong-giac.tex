@@ -1,0 +1,373 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
+% Bài: Bài 3. Hàm số lượng giác · Tính tuần hoàn và chu kỳ hàm lượng giác
+% Số câu: 22
+
+\section{Tính tuần hoàn và chu kỳ hàm lượng giác}
+
+\begin{bt}
+	% ID: T11C1B3-D4-01-TL
+	% Mức: TH
+	Tìm chu kì cơ sở của hàm số $y=2\sin2x+3\cos3x$.
+	\loigiai{
+		Tập xác định $D=\mathbb{R}$.
+
+		Chu kì hàm số $T=\dfrac{2\pi}{|(2{,}3)|}=2\pi$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B3-D4-02-TL
+	% Mức: TH
+	Xét tính tuần hoàn và tìm chu kì của hàm số
+
+	$f(x)=\cos x+\cos\left(\sqrt{3}x\right)$.
+	\loigiai{
+		Giả sử hàm số đã cho tuần hoàn. Suy ra tồn tại số thực dương $T$ thỏa mãn
+
+		$f(x+T)=f(x)\Leftrightarrow\cos(x+T)+\cos\left[\sqrt{3}(x+T)\right]=\cos x+\cos\left(\sqrt{3}x\right)$.
+
+		Chọn $x=0$ ta được $\cos T+\cos\left(\sqrt{3}T\right)=2\Leftrightarrow\heva{&\cos T=1\\&\cos\left(\sqrt{3}T\right)=1}$
+
+		$\Rightarrow\heva{&T=2n\pi\\&\sqrt{3}T=2m\pi}\Rightarrow\sqrt{3}=\dfrac{m}{n}$ (vô lí do $m, n\in\mathbb{Z}$ nên $\dfrac{m}{n}$ là số hữu tỉ).
+
+		Vậy hàm số đã cho không tuần hoàn.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C1B3-D4-03-TN
+	% Mức: NB
+	Chu kì của hàm số $y=\sin\left(\dfrac{x}{3}+\dfrac{\pi}{6}\right)$ là
+	\choice
+	{$\dfrac{1}{2}$}
+	{$\dfrac{\pi}{3}$}
+	{$\dfrac{2\pi}{3}$}
+	{\True $6\pi$}
+	\loigiai{
+		Hàm số $y=\sin\left(\dfrac{x}{3}+\dfrac{\pi}{6}\right)$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Chu kì của hàm số $T=\dfrac{2\pi}{\left|\dfrac{1}{3}\right|}=6\pi$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-04-TN
+	% Mức: NB
+	Đồ thị trong hình vẽ dưới đây là của hàm số nào?
+	\begin{center}\includegraphics[width=0.82\textwidth]{images/t11-a1-image7.png}\end{center}
+	\choice
+	{$y=\cos3x$}
+	{$y=3\cos3x$}
+	{$y=-3\cos6x$}
+	{\True $y=-3\cos3x$}
+	\loigiai{
+		Tại $x=0\Rightarrow y=-3\Rightarrow$ Loại đáp án $A$, $B$.
+
+		Tại $x=\pi\Rightarrow y=3\Rightarrow$ Loại
+
+		Vậy đồ thị đã cho là của hàm số $y=-3\cos3x$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-05-TN
+	% Mức: NB
+	Hàm số $y=2\sin\left(\dfrac{x}{2}-\dfrac{\pi}{3}\right)$ là hàm số tuần hoàn với chu kì
+	\choice
+	{$T=6\pi$}
+	{\True $T=4\pi$}
+	{$T=6$}
+	{$T=2\pi$}
+	\loigiai{
+		Hàm số $y=2\sin\left(\dfrac{x}{2}-\dfrac{\pi}{3}\right)$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Chu kì của hàm số $T=\dfrac{2\pi}{\left|\dfrac{1}{2}\right|}=4\pi$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-06-TN
+	% Mức: TH
+	Khẳng định nào sau đây \textbf{sai} về hàm số $y=2+\sin x$?
+	\choice
+	{Đồ thị hàm số không đi qua gốc tọa độ}
+	{Đồ thị hàm số nằm ở phía trên trục hoành}
+	{\True Giá trị cực đại của $y$ là 2}
+	{Giá trị cực tiểu của $y$ là 1}
+	\loigiai{
+		Vì $-1\le\sin x\le1$ nên $1\le y\le3$.
+
+		Giá trị lớn nhất của $y$ là $3$ nên khẳng định "giá trị cực đại của $y$ là 2" sai.
+
+		Do $1\le y\le3$ nên đồ thị nằm phía trên trục hoành và không đi qua gốc toạ độ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-07-TN
+	% Mức: NB
+	Nếu chu kì tuần hoàn của hàm số $y=\sin\dfrac{\pi x}{a}$ là 4 thì
+	\choice
+	{\True $a=\pm2$}
+	{$a=\pm4$}
+	{$a=2$}
+	{$a=\pm1$}
+	\loigiai{
+		Hàm số $y=2\sin\dfrac{\pi x}{a}$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Chu kì của hàm số $T=\dfrac{2\pi}{\left|\dfrac{\pi}{a}\right|}=4\Leftrightarrow a=\pm2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-08-TN
+	% Mức: NB
+	Hàm số $y=\tan x^{2}$ tuần hoàn với chu kì
+	\choice
+	{$T=\pi^{2}$}
+	{$T=\sqrt{\pi}$}
+	{$T=\pi$}
+	{\True Hàm số không có chu kì}
+	\loigiai{
+		Hàm số không có chu kì cơ sở.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-09-TN
+	% Mức: NB
+	Khẳng định nào sau đây đúng với hàm số $y=2\cos\dfrac{x}{2}$?
+	\choice
+	{Biên độ là 2, chu kì là $\pi$}
+	{Biên độ là $-2$, chu kì là $180^\circ$}
+	{Biên độ là 2, chu kì là $2\pi$}
+	{\True Biên độ là 2, chu kì là $4\pi$}
+	\loigiai{
+		Chu kì của hàm số $T=\dfrac{2\pi}{\dfrac{1}{2}}=4\pi$. Loại đáp án $A$, $B$. Biên độ của hàm số $A=|2|=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-10-TN
+	% Mức: NB
+	Đồ thị trong hình vẽ dưới đây là của hàm số nào?
+	\begin{center}\includegraphics[width=0.86\textwidth]{images/t11-a1-image8.png}\end{center}
+	\choice
+	{$y=\sin2x$}
+	{\True $y=\sin3x$}
+	{$y=\cos2x$}
+	{$y=\cos3x$}
+	\loigiai{
+		Tại $x=0\Rightarrow y=0\Rightarrow$ Loại đáp án $C$, $D$.
+
+		Chu kì của hàm số $T=\dfrac{2\pi}{3}$.
+
+		Vậy đồ thị đã cho là của hàm số $y=\sin3x$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-11-TN
+	% Mức: TH
+	Chu kì của hàm số sau $y=\sin3x+2\cos2x$ là
+	\choice
+	{\True $T_{0}=2\pi$}
+	{$T_{0}=\dfrac{\pi}{2}$}
+	{$T_{0}=\pi$}
+	{$T_{0}=\dfrac{\pi}{4}$}
+	\loigiai{
+		Hàm số $f(x)=a\sin ux+b\cos vx+c$ (với $u, v\in\mathbb{Z}$) là hàm số tuần hoàn với chu kì $T=\dfrac{2\pi}{|(u, v)|}$
+
+		Hàm số $y=\sin3x+2\cos2x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Chu kì của hàm số $T=\dfrac{2\pi}{|1|}=2\pi$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-12-TN
+	% Mức: NB
+	Với $0\le x\le\dfrac{\pi}{2}$ thì hàm số $f(x)=\sin\dfrac{x}{3}$ có giá trị cực đại là
+	\choice
+	{0}
+	{1}
+	{$\dfrac{1}{3}$}
+	{\True $\dfrac{1}{2}$}
+	\loigiai{
+		Ta có với $0\le x\le\dfrac{\pi}{2}$ thì hàm số $f(x)=\sin\dfrac{x}{3}$ luôn đồng biến.
+
+		Khi đó giá trị lớn nhất của hàm số là $y_{\max}=\dfrac{1}{2}$ tại $x=\dfrac{\pi}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-13-TN
+	% Mức: NB
+	Hàm số $y=3\cos\left(\dfrac{\pi}{4}-mx\right)$ tuần hoàn có chu kì $T=3\pi$ khi
+	\choice
+	{$m=\pm\dfrac{3}{2}$}
+	{$m=\pm1$}
+	{\True $m=\pm\dfrac{2}{3}$}
+	{$m=\pm2$}
+	\loigiai{
+		Hàm số $y=3\cos\left(\dfrac{\pi}{4}-mx\right)$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Chu kì của hàm số $T=\dfrac{2\pi}{|-m|}=3\pi\Leftrightarrow m=\pm\dfrac{2}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-14-TN
+	% Mức: TH
+	Xét đồ thị hàm số $y=\sin x$ với $x\in[\pi,2\pi]$. Khẳng định nào sau đây đúng?
+	\choice
+	{Đồ thị hàm số có một cực đại tại $x=\pi$}
+	{Đồ thị hàm số có một cực tiểu tại $x=2\pi$}
+	{\True Đồ thị hàm số có một cực tiểu tại $x=\dfrac{3\pi}{2}$}
+	{Hàm số đồng biến trên $[\pi,2\pi]$}
+	\loigiai{
+		Hàm số $y=\sin x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Hàm số nghịch biến trên $\left[\pi,\dfrac{3\pi}{2}\right]$. Hàm số đồng biến trên $\left[\dfrac{3\pi}{2},2\pi\right]$.
+
+		$\Rightarrow$ Đồ thị hàm số có một cực tiểu tại $x=\dfrac{3\pi}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-15-TN
+	% Mức: NB
+	Đồ thị trong hình vẽ dưới đây là của hàm số nào?
+	\begin{center}\includegraphics[width=0.87\textwidth]{images/t11-a1-image9.png}\end{center}
+	\choice
+	{$y=\sin2x$}
+	{$y=\cos2x$}
+	{\True $y=\cos\dfrac{x}{2}$}
+	{$y=\cos3x$}
+	\loigiai{
+		Tại $x=0\Rightarrow y=1\Rightarrow$ Loại đáp án $A$. Chu kì của hàm số $T=2\cdot2\pi=4\pi$.
+
+		Vậy đồ thị đã cho là của hàm số $y=\cos\dfrac{x}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-16-TN
+	% Mức: TH
+	Chu kì của hàm số $y=\sin2x+\sin x$ là
+	\choice
+	{\True $T=2\pi$}
+	{$T_{0}=\dfrac{\pi}{2}$}
+	{$T_{0}=\pi$}
+	{$T_{0}=\dfrac{\pi}{4}$}
+	\loigiai{
+		Hàm số $f(x)=a\sin ux+b\sin vx+c$ (với $u, v\in\mathbb{Z}$) là hàm số tuần hoàn với chu kì $T=\dfrac{2\pi}{|(u, v)|}$.
+
+		Hàm số $y=\sin2x+\sin x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Chu kì của hàm số $T=\dfrac{2\pi}{|1|}=2\pi$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-17-TN
+	% Mức: NB
+	Chọn mệnh đề đúng trong các mệnh đề sau
+	\choice
+	{Hàm số $y=\cot x$ đồng biến trên khoảng $\left(\dfrac{\pi}{2};\pi\right)$}
+	{\True Hàm số $y=\sin x$ nghịch biến trên khoảng $\left(\dfrac{\pi}{2};\pi\right)$}
+	{Hàm số $y=\tan x$ đồng biến trên $\left(-\dfrac{\pi}{2};\dfrac{\pi}{2}\right)$ và $y=\cot x$ nghịch biến trên khoảng $\left(-\dfrac{\pi}{2};\dfrac{\pi}{2}\right)$}
+	{Hàm số $y=\sin x$ và $y=\cos x$ cùng đồng biến trên khoảng $\left(0;\dfrac{\pi}{2}\right)$}
+	\loigiai{
+		Ta có hàm số $y=\sin x$ nghịch biến trên khoảng $\left(\dfrac{\pi}{2};\pi\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-18-TN
+	% Mức: TH
+	Chu kì của hàm số $y=\tan x+\tan3x$ là
+	\choice
+	{$T=2\pi$}
+	{\True $T=\pi$}
+	{$T=\dfrac{\pi}{4}$}
+	{$T=\dfrac{\pi}{2}$}
+	\loigiai{
+		Hàm số $f(x)=a\cdot\tan ux+b\cdot\tan vx+c$ (với $u, v\in\mathbb{Z}$) là hàm số tuần hoàn với chu kì $T=\dfrac{\pi}{|(u, v)|}$.
+
+		Hàm số $y=\tan x+\tan3x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Chu kì của hàm số $T=\dfrac{\pi}{|1|}=\pi$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-19-TN
+	% Mức: NB
+	Khẳng định nào sau đây đúng về hàm số $y=2\sin\left(\dfrac{x}{2}-2017\pi\right)$?
+	\choice
+	{Chu kì $2\pi$, biên độ 2}
+	{\True Chu kì $4\pi$, biên độ 2}
+	{Chu kì $2\pi$, biên độ 1}
+	{Chu kì $4\pi$, biên độ 1}
+	\loigiai{
+		Hàm số $y=2\sin\left(\dfrac{x}{2}-2017\pi\right)$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Chu kì của hàm số $T=\dfrac{2\pi}{\left|\dfrac{1}{2}\right|}=4\pi$.
+
+		Biên độ của hàm số $A=|2|=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-20-TN
+	% Mức: NB
+	Chu kì của hàm số $y=\sin3x+2017\cos2x$ là
+	\choice
+	{$T=\pi$}
+	{$T=\dfrac{\pi}{2}$}
+	{\True $T=2\pi$}
+	{$T=\dfrac{\pi}{4}$}
+	\loigiai{
+		Hàm số $y=\sin3x+2017\cos2x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Chu kì của hàm số $T=\dfrac{2\pi}{|1|}=2\pi$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-21-TN
+	% Mức: TH
+	Hình vẽ sau là đồ thị của hàm số $y=\sin(ax+\pi b)$. Biết $a\ge0$ và $b$ nhỏ nhất, giá trị của biểu thức $P=a+b$ là
+	\begin{center}\includegraphics[width=0.91\textwidth]{images/t11-a1-image10.png}\end{center}
+	\choice
+	{0}
+	{\True 1}
+	{2}
+	{3}
+	\loigiai{
+		Hàm số $y=\sin(ax+\pi b)$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Với $a\ge0$ chu kì của hàm số $T=\dfrac{2\pi}{a}=4\pi\Leftrightarrow a=\dfrac{1}{2}$.
+
+		Tại $x=0\Rightarrow y=1\Rightarrow\sin(\pi b)=1\Rightarrow b=\dfrac{1}{2}$.
+
+		Vậy $a+b=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D4-22-TN
+	% Mức: NB
+	Chu kì cơ sở (nếu có) của hàm số $y=\sin\sqrt{x}$ là
+	\choice
+	{\True hàm số không có chu kì cơ sở}
+	{$T_{0}=\dfrac{\pi}{2}$}
+	{$T_{0}=\pi$}
+	{$T_{0}=\dfrac{\pi}{4}$}
+	\loigiai{
+		Hàm số không có chu kì cơ sở.
+	}
+\end{ex}

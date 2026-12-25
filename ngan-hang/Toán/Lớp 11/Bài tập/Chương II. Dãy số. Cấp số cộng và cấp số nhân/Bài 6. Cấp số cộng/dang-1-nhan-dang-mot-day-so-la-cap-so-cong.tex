@@ -1,0 +1,371 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 6. Cấp số cộng · Nhận dạng một dãy số là cấp số cộng
+% Số câu: 22
+
+\section{Nhận dạng một dãy số là cấp số cộng}
+
+\begin{bt}
+	% ID: T11C2B6-D1-01-TL
+	% Mức: TH
+	Chứng minh các dãy số sau là cấp số cộng.
+
+	a) Dãy số $\left(u_{n}\right)$ với $u_{n}=2020n-2021$.
+
+	b) Dãy số $\left(u_{n}\right)$ với $u_{n}=-2n+5$.
+	\loigiai{
+		a) Dãy số $\left(u_{n}\right)$ với $u_{n}=2020n-2021$.
+
+		Ta có $u_{n+1}-u_{n}=2020(n+1)-2021-(2020n-2021)=2020$.
+
+		Vậy $\left(u_{n}\right)$ là một cấp số cộng với công sai $d=2020$.
+
+		b) Dãy số $\left(u_{n}\right)$ với $u_{n}=-2n+5$.
+
+		Ta có $u_{n+1}-u_{n}=-2(n+1)+5-(-2n+5)=-2$.
+
+		Vậy $\left(u_{n}\right)$ là một cấp số cộng với công sai $d=-2$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D1-02-TL
+	% Mức: TH
+	Chứng minh các dãy số sau không phải là cấp số cộng.
+
+	a) Dãy số $\left(u_{n}\right)$ với $u_{n}=n^{2}+n+1$.
+
+	b) Dãy số $\left(u_{n}\right)$ với $u_{n}=(-1)^{n}+3n$.
+	\loigiai{
+		a) Dãy số $\left(u_{n}\right)$ với $u_{n}=n^{2}+n+1$.
+
+		Ta có $u_{n+1}-u_{n}=(n+1)^{2}+(n+1)+1-\left(n^{2}+n+1\right)=2n+2$ phụ thuộc vào $n$.
+
+		Vậy $\left(u_{n}\right)$ không là cấp số cộng.
+
+		b) Dãy số $\left(u_{n}\right)$ với $u_{n}=(-1)^{n}+3n$.
+
+		Ta có $u_{n+1}-u_{n}=(-1)^{n+1}+3(n+1)-\left[(-1)^{n}+3n\right]=-(-1)^{n}+3-(-1)^{n}=3-2(-1)^{n}$ phụ thuộc vào $n$.
+
+		Vậy $\left(u_{n}\right)$ không là cấp số cộng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D1-03-TL
+	% Mức: VD
+	Tìm số hạng đầu và công sai của cấp số cộng $\heva{&u_{1}+u_{2}+u_{3}=9\\&u_{1}^{2}+u_{2}^{2}+u_{3}^{2}=35}$.
+	\loigiai{
+		Cách 1. Ta có $\heva{&u_{1}+u_{2}+u_{3}=9\\&u_{1}^{2}+u_{2}^{2}+u_{3}^{2}=35}\Leftrightarrow\heva{&u_{1}+u_{1}+d+u_{1}+2d=9\\&u_{1}^{2}+\left(u_{1}+d\right)^{2}+\left(u_{1}+2d\right)^{2}=35}$
+
+		$\Leftrightarrow\heva{&u_{1}=3-d\\&(3-d)^{2}+3^{2}+(3+d)^{2}=35}\Leftrightarrow\heva{&u_{1}=3-d\\&d^{2}=4}\Leftrightarrow\heva{&u_{1}=3-d\\&d=\pm2}$.
+
+		Với $d=2\Rightarrow u_{1}=1$.
+
+		Với $d=-2\Rightarrow u_{1}=5$.
+
+		Cách 2. Đặt $u_{1}=x-d;x_{2}=x;u_{3}=x+d$.
+
+		Ta có $\heva{&u_{1}+u_{2}+u_{3}=9\\&u_{1}^{2}+u_{2}^{2}+u_{3}^{2}=35}\Leftrightarrow\heva{&x-d+x+x+d=9\\&(x-d)^{2}+x^{2}+(x+d)^{2}=35}$
+
+		$\Leftrightarrow\heva{&x=3\\&(3-d)^{2}+3^{2}+(3+d)^{2}=35}\Leftrightarrow\heva{&x=3\\&d^{2}=4}\Leftrightarrow\heva{&x=3\\&d=\pm2}$.
+
+		Với $d=2\Rightarrow u_{1}=1$.
+
+		Với $d=-2\Rightarrow u_{1}=5$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D1-04-TL
+	% Mức: VD
+	Tìm số hạng đầu và công sai của các cấp số cộng
+
+	a) $\heva{&S_{12}=34\\&S_{18}=45}$.
+
+	b) $\heva{&S_{4}=20\\&\dfrac{1}{u_{1}}+\dfrac{1}{u_{2}}+\dfrac{1}{u_{3}}+\dfrac{1}{u_{4}}=\dfrac{25}{24}}$.
+	\loigiai{
+		a) Ta có $\heva{&\dfrac{12(2u_{1}+11d)}{2}=34\\&\dfrac{18(2u_{1}+17d)}{2}=45}\Leftrightarrow\heva{&6u_{1}+33d=17\\&2u_{1}+17d=5}\Leftrightarrow\heva{&u_{1}=\dfrac{31}{9}\\&d=-\dfrac{1}{9}}$.
+
+		b) Từ $S_{4}=2(2u_{1}+3d)=20$ suy ra $u_{1}=5-\dfrac{3d}{2}$, bốn số hạng là $5-\dfrac{3d}{2}$; $5-\dfrac{d}{2}$; $5+\dfrac{d}{2}$; $5+\dfrac{3d}{2}$.
+
+		Đặt $t=\dfrac{d^{2}}{4}\ge0$. Ghép các số hạng đầu và cuối, điều kiện thứ hai trở thành $\dfrac{10}{25-9t}+\dfrac{10}{25-t}=\dfrac{25}{24}$.
+
+		Quy đồng: $24\cdot10(50-10t)=25(25-9t)(25-t)\Leftrightarrow9t^{2}-154t+145=0\Leftrightarrow\hoac{&t=1\\&t=\dfrac{145}{9}}$.
+
+		Với $t=1$: $d=2$, $u_{1}=2$ hoặc $d=-2$, $u_{1}=8$.
+
+		Với $t=\dfrac{145}{9}$: $d=\dfrac{2\sqrt{145}}{3}$, $u_{1}=5-\sqrt{145}$ hoặc $d=-\dfrac{2\sqrt{145}}{3}$, $u_{1}=5+\sqrt{145}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D1-05-TL
+	% Mức: TH
+	Biết $u_{4}+u_{8}+u_{12}+u_{16}=224$. Tính $S_{19}$.
+	\loigiai{
+		Ta có $u_{4}+u_{8}+u_{12}+u_{16}=224$
+
+		$\Leftrightarrow u_{1}+3d+u_{1}+7d+u_{1}+11d+u_{1}+15d=224\Leftrightarrow4u_{1}+36d=224\Leftrightarrow u_{1}+9d=56$.
+
+		Ta có $S_{19}=\dfrac{19}{2}\left(2u_{1}+18d\right)=19\left(u_{1}+9d\right)=19\cdot56=1\,064$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D1-06-TL
+	% Mức: TH
+	Cho cấp số cộng $\left(u_{n}\right)$ biết $u_{n}=9-5n$. Tìm $S_{100}$.
+	\loigiai{
+		Ta có $u_{n+1}-u_{n}=[9-5(n+1)]-(9-5n)=-5,\forall n\in\mathbb{N}^{*}$. Suy ra $d=-5,u_{1}=4$.
+
+		Vậy $S_{100}=\dfrac{n\left(2u_{1}+(n-1)d\right)}{2}=\dfrac{100(2\cdot4+99\cdot(-5))}{2}=-24\,350$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D1-07-TL
+	% Mức: TH
+	Tìm bốn số hạng liên tiếp của một cấp số cộng, biết tổng của chúng bằng $20$ và tổng các bình phương của chúng bằng $120$.
+	\loigiai{
+		Gọi bốn số hạng là $a-3x$; $a-x$; $a+x$; $a+3x$ (công sai $d=2x$).
+
+		Ta có $\heva{&4a=20\\&4a^{2}+20x^{2}=120}\Leftrightarrow\heva{&a=5\\&x=\pm1}$.
+
+		Vậy bốn số cần tìm là $2$; $4$; $6$; $8$ (hoặc viết theo thứ tự ngược lại).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D1-08-TL
+	% Mức: TH
+	Tìm số hạng đầu tiên, công sai, số hạng thứ $50$ và tổng của $50$ số hạng đầu tiên của cấp số cộng $\left(u_{n}\right)$, biết rằng $\heva{&u_{5}=19\\&u_{9}=35}$.
+	\loigiai{
+		Ta có $\heva{&u_{1}+4d=19\\&u_{1}+8d=35}\Leftrightarrow\heva{&u_{1}=3\\&d=4}$.
+
+		Số hạng thứ $50$ là $u_{50}=u_{1}+49d=3+49\cdot4=199$.
+
+		Tổng của $50$ số hạng đầu tiên là $S_{50}=\dfrac{50\left(2u_{1}+49d\right)}{2}=25\cdot(2\cdot3+49\cdot4)=5\,050$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C2B6-D1-09-TN
+	% Mức: NB
+	Dãy số nào sau đây là cấp số cộng?
+	\choice
+	{1; 3; 6; 9; 12}
+	{1; 4; 7; 10; 14}
+	{1; 2; 4; 8; 16}
+	{\True 0; 4; 8; 12; 16}
+	\loigiai{
+		Dãy số 0; 4; 8; 12; 16 là cấp số cộng có số hạng đầu là $u_{1}=0$ và công sai $d=4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D1-10-TN
+	% Mức: NB
+	Trong các dãy sau đây, dãy nào là cấp số cộng?
+	\choice
+	{$u_{n}=3^{n}$}
+	{$u_{n}=(-3)^{n+1}$}
+	{\True $u_{n}=3n+1$}
+	{$u_{n}=5n^{2}+n$}
+	\loigiai{
+		Ta có $u_{n}=3n+1$ là một cấp số cộng vì $u_{n+1}-u_{n}=[3(n+1)+1]-(3n+1)=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D1-11-TN
+	% Mức: NB
+	Một cấp số cộng $\left(u_{n}\right)$ với $u_{1}=-\dfrac{1}{2},d=\dfrac{1}{2}$ có dạng khai triển nào sau đây?
+	\choice
+	{$-\dfrac{1}{2};0;1;\dfrac{1}{2};1$;}
+	{$-\dfrac{1}{2};0;\dfrac{1}{2};0;-\dfrac{1}{2}$;}
+	{$\dfrac{1}{2};1;\dfrac{3}{2};2;\dfrac{5}{2}$;}
+	{\True $-\dfrac{1}{2};0;\dfrac{1}{2};1;\dfrac{3}{2}$;}
+	\loigiai{
+		Ta có $u_{1}=-\dfrac{1}{2},u_{2}=0,u_{3}=\dfrac{1}{2},u_{4}=1,u_{5}=\dfrac{3}{2}$,...
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D1-12-TN
+	% Mức: TH
+	Trong các dãy số sau, dãy số nào là một cấp số cộng
+	\choice
+	{1; $-2$; $-4$; $-6$; $-8$}
+	{1; $-3$; $-6$; $-9$; $-12$}
+	{\True 1; $-3$; $-7$; $-11$; $-15$}
+	{1; $-3$; $-5$; $-7$; $-9$}
+	\loigiai{
+		Dãy số $\left(u_{n}\right)$ có tính chất $u_{n+1}=u_{n}+d$ thì được gọi là một cấp số cộng.
+
+		Ta thấy dãy số 1; $-3$; $-7$; $-11$; $-15$ là một cấp số cộng có số hạng đầu là 1 và công sai bằng $-4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D1-13-TN
+	% Mức: NB
+	Trong các dãy số sau đây dãy số nào là cấp số cộng?
+	\choice
+	{$u_{n}=\sqrt{n+1},n\ge1$}
+	{\True $u_{n}=2n-3,n\ge1$}
+	{$u_{n}=n^{2}+1,n\ge1$}
+	{$u_{n}=(-2)^{n+1},n\ge1$}
+	\loigiai{
+		Ta có $u_{n+1}-u_{n}=2(n+1)-3-2n+3=2,\forall n\ge1$.
+
+		Do đó dãy số trong đáp án $B$ là cấp số cộng theo định nghĩa.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D1-14-TN
+	% Mức: NB
+	Trong các dãy số sau đây, dãy số nào là cấp số cộng?
+	\choice
+	{$u_{n}=3n^{2}+2020$}
+	{\True $u_{n}=3n+2020$}
+	{$u_{n}=3^{n}$}
+	{$u_{n}=(-3)^{n+1}$}
+	\loigiai{
+		Ta có $u_{n+1}-u_{n}=3(n+1)+2020-(3n+2020)=3\Leftrightarrow u_{n+1}=u_{n}+3$.
+
+		Vậy dãy số trên là cấp số cộng có công sai $d=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D1-15-TN
+	% Mức: NB
+	Trong các dãy số $\left(u_{n}\right)$ sau đây, dãy số nào \textbf{không phải} là cấp số cộng?
+	\choice
+	{$u_{n}=3n-1$}
+	{\True $u_{n}=2^{n}+1$}
+	{$u_{n}=(n+1)^{2}-n^{2}$}
+	{$\heva{&u_{1}=3\\&u_{n+1}=u_{n}-1,n\ge1.}$}
+	\loigiai{
+		Ta có $u_{n}=2^{n}+1$ không là cấp số cộng vì $u_{n+1}-u_{n}=2^{n+1}-2^{n}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D1-16-TN
+	% Mức: TH
+	Các dãy số sau có số hạng tổng quát $u_{n}$, dãy số nào \textbf{không phải} là cấp số cộng?
+	\choice
+	{1; 3; 5; 7; 9}
+	{13; 17; 21; 25; 29}
+	{\True $u_{n}=1+3^{n}$}
+	{$u_{n}=(n+3)^{2}-n^{2}$}
+	\loigiai{
+		Xét dãy số $u_{n}=1+3^{n}$, suy ra $u_{n+1}=1+3^{n+1}$. Ta có $u_{n+1}-u_{n}=2\cdot3^{n},\forall n\in\mathbb{N}^{*}$.
+
+		Do đó $u_{n}=1+3^{n}$. không phải là cấp số cộng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D1-17-TN
+	% Mức: NB
+	Trong các dãy số sau đây dãy số nào là cấp số cộng?
+	\choice
+	{$\heva{&u_{1}=-1\\&u_{n+1}=2u_{n}+1}$}
+	{\True $\heva{&u_{1}=-1\\&u_{n+1}=u_{n}+1}$}
+	{$u_{n}=n^{2}$}
+	{$u_{n}=(n+1)^{3}$}
+	\loigiai{
+		Ta có $\heva{&u_{1}=-1\\&u_{n+1}=u_{n}+1}$ là cấp số cộng vì $\heva{&u_{1}=-1\\&u_{n+1}=u_{n}+1}\Rightarrow u_{n+1}-u_{n}=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D1-18-TN
+	% Mức: NB
+	Dãy số nào dưới đây là cấp số cộng?
+	\choice
+	{$u_{n}=n+2^{n},\left(n\in\mathbb{N}^{*}\right)$}
+	{\True $u_{n}=3n+1,\left(n\in\mathbb{N}^{*}\right)$}
+	{$u_{n}=3^{n},\left(n\in\mathbb{N}^{*}\right)$}
+	{$u_{n}=\dfrac{3n+1}{n+2},\left(n\in\mathbb{N}^{*}\right)$}
+	\loigiai{
+		Ta có $u_{n}=3n+1\left(n\in\mathbb{N}^{*}\right)$ là cấp số cộng vì $u_{n+1}-u_{n}=3(n+1)+1-3n-1=3$ là hằng số.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D1-19-TN
+	% Mức: NB
+	Khẳng định nào sau đây \textbf{sai}?
+	\choice
+	{Dãy số $0{,}1$; $0{,}01$; $0{,}001$; $0{,}0001$;… không phải là một cấp số cộng}
+	{Dãy số $-\dfrac{1}{2};0;\dfrac{1}{2};1;\dfrac{3}{2}$;...là một cấp số cộng với $1\heva{&u_{1}=-\dfrac{1}{2}\\&d=\dfrac{1}{2}}$}
+	{\True Dãy số $\dfrac{1}{2};\dfrac{1}{2^{2}};\dfrac{1}{2^{3}}$;...là một cấp số cộng có ba số hạng và $\heva{&u_{1}=\dfrac{1}{2}\\&d=\dfrac{1}{2}}$}
+	{Dãy số $-2$; $-2$; $-2$; $-2$;… là một cấp số cộng $\heva{&u_{1}=-2\\&d=0}$}
+	\loigiai{
+		Xét đáp án $C$. $2\cdot\dfrac{1}{2^{2}}=\dfrac{1}{2}\ne\dfrac{5}{8}=\dfrac{1}{2}+\dfrac{1}{2^{3}}$ nên dãy số $\dfrac{1}{2};\dfrac{1}{2^{2}};\dfrac{1}{2^{3}}$;... không là cấp số cộng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D1-20-TN
+	% Mức: NB
+	Cho dãy số có các số hạng đầu là 8; 15; 22; 29; 36;… Viết công thức số hạng tổng quát?
+	\choice
+	{$u_{n}=7n+7$}
+	{$u_{n}=7n$}
+	{Không viết được dưới dạng công thức}
+	{\True $u_{n}=7n+1$}
+	\loigiai{
+		Dãy số 8; 15; 22; 29; 36; … là một cấp số cộng với $\heva{&u_{1}=8\\&d=7}\Rightarrow$ công thức tổng quát là $u_{n}=7n+1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D1-21-TN
+	% Mức: TH
+	Cho 2 cấp số cộng hữu hạn 4; 7; 10; 13; 16;… và 1; 6; 11; 16; 21;…; mỗi cấp số cộng có 100 số hạng. Hỏi có tất cả bao nhiêu số có mặt trong cả hai cấp số trên?
+	\choice
+	{21}
+	{\True 20}
+	{18}
+	{19}
+	\loigiai{
+		Gọi cấp số cộng thứ nhất là $\left(u_{n}\right)$ và cấp số cộng thứ hai là $\left(v_{n}\right)$.
+
+		Ta có $u_{n}=u_{1}+(n-1)d=4+3(n-1)\Rightarrow u_{n}=3n+1$;
+
+		$v_{k}=v_{1}+(k-1)d=1+5(k-1)\Rightarrow v_{k}=5k-4$.
+
+		Với $k, n\in\mathbb{Z},1\le n\le100{,}1\le k\le100$.
+
+		Ta có $u_{n}=v_{k}\Leftrightarrow3n+1=5k-4\Leftrightarrow3n=5(k-1)$.
+
+		Mà 3 và 5 là hai số nguyên tố cùng nhau nên $n$ chia hết cho 5.
+
+		Đặt $n=5t, t\in\mathbb{Z}\Rightarrow k=3t+1$.
+
+		Do $1\le n\le100{,}1\le k\le100$ nên $t\in\{1;2;3;...;20\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D1-22-TN
+	% Mức: TH
+	Trong các dãy số dưới đây, dãy số nào là cấp số cộng?
+	\choice
+	{\True Dãy số $\left(a_{n}\right)$, với $a_{n}=(2n+5)^{2}-4n^{2},\forall n\in\mathbb{N}^{*}$}
+	{Dãy số $\left(b_{n}\right)$, với $b_{1}=1,b_{n+1}=3b_{n}+4,\forall n\in\mathbb{N}^{*}$}
+	{Dãy số $\left(c_{n}\right)$, với $c_{n}=2019^{n},\forall n\in\mathbb{N}^{*}$}
+	{Dãy số $(d_{n})$, với $d_{1}=1,d_{n+1}=\dfrac{2020}{d_{n}+1},\forall n\in\mathbb{N}^{*}$}
+	\loigiai{
+		Ta có $a_{n}=(2n+5)^{2}-4n^{2},\forall n\in\mathbb{N}^{*}\Leftrightarrow a_{n}=20n+25,\forall n\in\mathbb{N}^{*}$.
+
+		Do đó $a_{n+1}-a_{n}=20,\forall n\in\mathbb{N}^{*}$ nên $\left(a_{n}\right)$ là cấp số cộng với công sai $d=20$.
+	}
+\end{ex}

@@ -1,0 +1,470 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VII. Quan hệ vuông góc trong không gian
+% Bài: Bài 25. Hai mặt phẳng vuông góc · Hai mặt phẳng vuông góc
+% Số câu: 20
+
+\section{Hai mặt phẳng vuông góc}
+
+\begin{bt}
+	% ID: T11C7B25-D2-01-TL
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $C$, $SAC$ là tam giác đều và nằm trong mặt phẳng vuông góc với mặt phẳng $(ABC)$. Chứng minh rằng $(SBC)\perp(SAC)$.
+	\loigiai{
+		Ta có $\heva{&(SAC)\cap(ABC)=AC\\&(SAC)\perp(ABC)\\&BC\subset(ABC),BC\perp AC}\Rightarrow BC\perp(SAC)$
+
+		Mà $BC\subset(SBC)$ nên $(SBC)\perp SAC$.
+		\begin{center}\includegraphics[width=0.30\textwidth]{images/t11-r3-image29.png}\end{center}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B25-D2-02-TL
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có cạnh $SA=a$, các cạnh còn lại bằng $b$. Chứng minh $(SAC)\perp(ABCD)$ và $(SAC)\perp(SBD)$.
+	\loigiai{
+		Gọi $\{O\}=AC\cap BD$. Vì $ABCD$ có tất cả các cạnh đều bằng $b$ nên $ABCD$ là một hình thoi. Suy ra $AC\perp BD$ nên $O$ là trung điểm của $BD$.
+
+		Mặt khác $SB=SD$ nên $\Delta SBD$ cân tại $S$.
+
+		Do đó $SO\perp BD$.
+
+		Vậy $\heva{&BD\perp AC\\&BD\perp SO}\Rightarrow BD\perp(SAC)$
+
+		Suy ra $(SAC)\perp(ABCD)$ và $(SAC)\perp(SBD)$.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-r3-image30.png}\end{center}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B25-D2-03-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật với $AB=a, AD=a\sqrt{2},SA=a$ và $SA\perp(ABCD)$. Gọi $M$ là trung điểm của $AD$. Chứng minh $(SAC)\perp(SMB)$.
+	\loigiai{
+		Gọi I là giao điểm của $AC$ và $MB$.
+
+		Ta có $MA=MD$ và $AD\parallel BC$ nên áp dụng định lý Talet, suy ra $AI=\dfrac{1}{2}IC$.
+
+		$AC^{2}=AD^{2}+DC^{2}=3a^{2},AI^{2}=\dfrac{1}{9}AC^{2}=\dfrac{a^{2}}{3}$.
+
+		$MI^{2}=\dfrac{1}{9}MB^{2}=\dfrac{1}{9}\left[\left(\dfrac{a\sqrt{2}}{2}\right)^{2}+a^{2}\right]=\dfrac{a^{2}}{6}$.
+		\begin{center}\includegraphics[width=0.42\textwidth]{images/t11-r3-image31.png}\end{center}
+		Từ đó suy ra $AI^{2}+MI^{2}=\dfrac{a^{2}}{3}+\dfrac{a^{2}}{6}=\left(\dfrac{a\sqrt{2}}{2}\right)^{2}=MA^{2}$.
+
+		Vậy $\Delta AMI$ là tam giác vuông tại I. Suy ra $MB\perp AC$.(1)
+
+		Mặt khác $SA\perp(ABCD)\Rightarrow SA\perp MB$.
+
+		(2)
+
+		Từ (1), (2) suy ra $MB\perp(SAC)$.
+
+		Do $MB\subset(SMB)$ nên $(SMB)\perp(SAC)$.
+
+		Chú ý:
+
+		Để chứng minh hai mặt phẳng vuông góc, ta có thể xác định góc giữa hai mặt phẳng, rồi tính trực tiếp góc đó bằng $90^\circ$.
+
+		$\widehat{((\alpha),(\beta))}=90^\circ$.
+
+		$\Rightarrow(\alpha)\perp(\beta)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B25-D2-04-TL
+	% Mức: VD
+	Cho hình chóp đều $S.ABC$, có độ dài cạnh đáy bằng $a$. Gọi $M$, $N$ lần lượt là trung điểm của các cạnh $SB$, $SC$. Tính diện tích tam giác $AMN$ biết rằng $(AMN)\perp(SBC)$.
+	\loigiai{
+		Gọi $K$ là trung điểm của $BC$ và $\{I\}=SK\cap MN$.
+
+		Từ giả thiết ta có
+
+		$MN=\dfrac{1}{2}BC=\dfrac{a}{2},MN\parallel BC\Rightarrow I$ là trung điểm của $SK$ và $MN$.
+
+		Ta có $\Delta SAB=\Delta SAC\Rightarrow AM=AN$ (hai trung tuyến tương ứng).
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-r3-image32.png}\end{center}
+		Suy ra $\Delta AMN$ cân tại $A\Rightarrow AI\perp MN$.
+
+		Ta có $\heva{&(SBC)\perp(AMN)\\&(SBC)\cap(AMN)=MN\\&AI\subset(AMN)\\&AI\perp MN}\Rightarrow AI\perp(SBC)$.
+
+		Suy ra $AI\perp SK$ và $\Delta SAK$ cân tại $A$; $SA=AK=\dfrac{a\sqrt{3}}{2}$.
+
+		Ta có $SK^{2}=SB^{2}-BK^{2}=\dfrac{3a^{2}}{4}-\dfrac{a^{2}}{4}=\dfrac{a^{2}}{2}$.
+
+		Suy ra $AI=\sqrt{SA^{2}-SI^{2}}=\sqrt{SA^{2}-\left(\dfrac{SK}{2}\right)^{2}}=\dfrac{a\sqrt{10}}{4}$.
+
+		Vậy $S_{AMN}=\dfrac{1}{2}MN\cdot AI=\dfrac{a^{2}\sqrt{10}}{16}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B25-D2-05-TL
+	% Mức: VD
+	Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=AD=a, AA'=b$. Gọi $M$ là trung điểm của $CC'$. Xác định tỉ số $\dfrac{a}{b}$ để hai mặt phẳng $(A'BD)$ và $(MBD)$ vuông góc với nhau.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.43\textwidth]{images/t11-r3-image33.png}\end{center}
+		Gọi $O$ là tâm của hình vuông $ABCD$.
+
+		Ta có $BD=(A'BD)\cap(MBD)$ mà $\heva{&AC\perp BD\\&AA'\perp BD}$ nên $(ACC'A')\perp BD$.
+
+		Ta có $\heva{&(ACC'A')\perp BD\\&(ACC'A')\cap(A'BD)=OA'\\&(ACC'A')\cap(MBD)=OM}$ nên góc giữa hai đường thẳng $OM$, $OA'$ là góc giữa hai mặt phẳng $(A'BD)$ và $(MBD)$.
+
+		Ta có $OM=\dfrac{AC'}{2}=\dfrac{\sqrt{AB^{2}+AD^{2}+AA'^{2}}}{2}=\dfrac{\sqrt{2a^{2}+b^{2}}}{2}$ và
+
+		$OA'^{2}=AO^{2}+AA'^{2}=\left(\dfrac{a\sqrt{2}}{2}\right)^{2}+b^{2}=\dfrac{a^{2}}{2}+b^{2}$.
+
+		$MA'^{2}=A'C'^{2}+MC'^{2}=a^{2}+b^{2}+\left(\dfrac{b}{2}\right)^{2}=a^{2}+\dfrac{5b^{2}}{4}$.
+
+		Hai mặt phẳng $(A'BD)$ và $(MBD)$ vuông góc với nhau nên $\Delta OMA'$ vuông tại $O\Rightarrow OM^{2}+OA'^{2}=MA'^{2}$
+
+		$\Leftrightarrow\dfrac{2a^{2}+b^{2}}{4}+\left(\dfrac{a^{2}}{2}+b^{2}\right)=\left(a^{2}+\dfrac{5b^{2}}{4}\right)\Leftrightarrow a^{2}=b^{2}\Leftrightarrow\dfrac{a}{b}=1$.
+
+		Vậy $(A'BD)\perp(MBD)$ khi $\dfrac{a}{b}=1$.
+
+		Khi đó $ABCD.A'B'C'D'$ là hình lập phương.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C7B25-D2-06-TN
+	% Mức: NB
+	Cho các đường thẳng $a$; $b$; $c$. Hãy chọn mệnh đề đúng trong các mệnh đề sau đây?
+	\choice
+	{Nếu $a\perp b$ và mặt phẳng $(\alpha)$ chứa $a$, mặt phẳng $(\beta)$ chứa $b$ thì $(\alpha)\perp(\beta)$}
+	{\True Cho $a\perp b, a\subset(\alpha)$. Mọi mặt phẳng $(\beta)$ chứa $b$ và vuông góc với $a$ thì $(\beta)\perp(\alpha)$}
+	{Cho $a\perp b$. Mọi mặt phẳng chứa $b$ đều vuông góc với $a$}
+	{Cho $a$, $b$. Mọi mặt phẳng $(\alpha)$ chứa $c$ trong đó $c\perp a, c\perp b$ thì đều vuông góc với mặt phẳng $(a, b)$}
+	\loigiai{
+		Ta có $\heva{&(\beta)\perp a\\&a\subset(\alpha)}\Rightarrow(\beta)\perp(\alpha)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-07-TN
+	% Mức: TH
+	Trong các mệnh đề sau đây, mệnh đề nào đúng?
+	\choice
+	{\True Một mặt phẳng $(\alpha)$ và một đường thẳng $a$ không thuộc $(\alpha)$ cùng vuông góc với đường thẳng $b$ thì $(\alpha)$ song song với $a$}
+	{Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thì vuông góc với nhau}
+	{Hai mặt phẳng cùng vuông góc với một mặt phẳng thì cắt nhau}
+	{Hai đường thẳng phân biệt cùng song song với một mặt phẳng thì song song với nhau}
+	\loigiai{
+		$A$. luôn đúng.
+
+		$B$. sai vì 2 đường thẳng đó có thể chéo nhau hoặc song song với nhau.
+
+		$C$. sai vì 2 mặt phẳng đó có thể song song với nhau.
+
+		$D$. sai vì 2 đường thẳng phân biệt đó có thể cắt nhau.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-08-TN
+	% Mức: TH
+	Cho $(\alpha)$ và $(\beta)$ là hai mặt phẳng vuông góc với nhau, có giao tuyến $\Delta$ và $a$, $b$, $c$, $d$ là các đường thẳng. Các mệnh đề sau, mệnh đề nào đúng?
+	\choice
+	{Nếu $b\perp\Delta$ thì $b\subset(\alpha)$ hoặc $b\subset(\beta)$}
+	{Nếu $d\perp\Delta$ thì $d\perp(\alpha)$}
+	{\True Nếu $a\subset(\alpha)$ và $a\perp\Delta$ thì $a\perp(\beta)$}
+	{Nếu $c\parallel \Delta$ thì $c\parallel (\alpha)$ hoặc $c\parallel (\beta)$}
+	\loigiai{
+		Hai mặt phẳng vuông góc với nhau thì đường thẳng nằm trong mặt phẳng này và vuông góc với giao tuyến sẽ vuông góc với mặt phẳng kia.
+
+		Vậy nếu $a\subset(\alpha)$ và $a\perp\Delta$ thì $a\perp(\beta)$, do đó C đúng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-09-TN
+	% Mức: NB
+	Trong các mệnh đề sau đây, mệnh đề nào \textbf{sai}?
+	\choice
+	{Có duy nhất một mặt phẳng đi qua một điểm cho trước và vuông góc với một đường thẳng cho trước}
+	{\True Có duy nhất một mặt phẳng đi qua một điểm cho trước và vuông góc với một mặt phẳng cho trước}
+	{Có duy nhất một mặt phẳng đi qua một đường thẳng cho trước và vuông góc với một mặt phẳng cho trước}
+	{Có duy nhất một đường thẳng đi qua một điểm cho trước và vuông góc với một mặt phẳng cho trước}
+	\loigiai{
+		Có vô số mặt phẳng đi qua một điểm cho trước và vuông góc với một mặt phẳng cho trước.
+
+		Do đó mệnh đề $B$ sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-10-TN
+	% Mức: TH
+	Cho các khẳng định sau
+
+	$(I)$ $\heva{&a\parallel b\\&(\alpha)\perp a}\Rightarrow(\alpha)\perp b$;
+
+	$(II)$ $\heva{&(\alpha)\parallel (\beta)\\&a\perp(\alpha)}\Rightarrow a\perp(\beta)$.
+
+	$(III)$ $\heva{&(\alpha)\perp a\\&(\beta)\perp b}\Rightarrow(\alpha)\parallel (\beta)$;
+
+	$(IV)$ $\heva{&a\perp(\alpha)\\&b\perp(\alpha)}\Rightarrow a\parallel b$.
+
+	Những khẳng định nào \textbf{sai}?
+	\choice
+	{$(I)$}
+	{$(II)$}
+	{$(III)$}
+	{\True $(IV)$}
+	\loigiai{
+		Ta có: $(III)$ $\left.\begin{array}{l}(\alpha)\perp a\\(\beta)\perp a\end{array}\right\}\Rightarrow(\alpha)\parallel (\beta)$ sai vì $(\alpha)$ còn có thể trùng $(\beta)$.
+
+		$(IV)$ $\left.\begin{array}{l}a\perp(\alpha)\\b\perp(\alpha)\end{array}\right\}\Rightarrow a\parallel b$ sai vì $a$ có thể trùng với $b$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-11-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi, $SA=SC$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True Mặt phẳng $(SBD)$ vuông góc với mặt phẳng $(ABCD)$}
+	{Mặt phẳng $(SBC)$ vuông góc với mặt phẳng $(ABCD)$}
+	{Mặt phẳng $(SAD)$ vuông góc với mặt phẳng $(ABCD)$}
+	{Mặt phẳng $(SAB)$ vuông góc với mặt phẳng $(ABCD)$}
+	\loigiai{
+		Gọi $O=AC\cap BD$.
+
+		Tứ giác $ABCD$ là hình thoi nên $AC\perp BD$ (1).
+
+		Mặt khác $\Delta SAC$ cân tại $S$ nên $SO\perp AC$ (2).
+
+		Từ (1) và (2) suy ra $AC\perp(SBD)$.
+
+		Do đó $(SBD)\perp(ABCD)$.
+		\begin{center}\includegraphics[width=0.41\textwidth]{images/t11-r3-image60.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-12-TN
+	% Mức: TH
+	Cho các mệnh đề sau:
+
+	1) Hình hộp có các đường chéo bằng nhau là hình lập phương.
+
+	2) Hình hộp có các cạnh bằng nhau là hình lập phương.
+
+	3) Hình hộp đứng có các cạnh bằng nhau là hình lập phương.
+
+	4) Hình hộp chữ nhật có các cạnh bằng nhau là hình lập phương
+
+	Có bao nhiêu mệnh đề đúng trong các mệnh đề trên?
+	\choice
+	{\True 1}
+	{2}
+	{3}
+	{4}
+	\loigiai{
+		Mệnh đề 1 sai: hình hộp có các đường chéo bằng nhau là hình hộp chữ nhật, chưa chắc là hình lập phương.
+
+		Mệnh đề 2 và 3 sai: đáy có thể là hình thoi không vuông.
+
+		Mệnh đề 4 đúng: hình hộp chữ nhật có các cạnh bằng nhau thì sáu mặt đều là hình vuông.
+
+		Vậy có 1 mệnh đề đúng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-13-TN
+	% Mức: TH
+	Khẳng định nào sau đây \textbf{sai}?
+	\choice
+	{Hai mặt phẳng gọi là vuông góc với nhau nếu góc giữa hai mặt phẳng đó là góc vuông}
+	{Hình hộp chữ nhật là hình lăng trụ đứng}
+	{\True Hình chóp đều có các mặt bên là các tam giác đều}
+	{Hình lăng trụ đều có các mặt bên là các hình chữ nhật bằng nhau}
+	\loigiai{
+		Một hình chóp là hình chóp đều khi và chỉ khi đáy của nó là đa giác đều và các cạnh bên bằng nhau.
+
+		Do đó các mặt bên là những tam giác cân có đỉnh là đỉnh của hình chóp.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-14-TN
+	% Mức: TH
+	Cho hình lăng trụ $ABC.A'B'C'$. Hình chiếu vuông góc của $A'$ lên $(ABC)$ trùng với trực tâm $H$ của tam giác $ABC$. Khẳng định nào sau đây \textbf{sai}?
+	\choice
+	{\True $(AA'B'B)\perp(BB'C'C)$}
+	{$(AA'H)\perp(A'B'C')$}
+	{$BB'C'C$ là hình chữ nhật}
+	{$(BB'C'C)\perp(AA'H)$}
+	\loigiai{
+		Gọi $K$ là hình chiếu vuông góc của $A$ lên $BC$.
+
+		$\Rightarrow H\in AK,BC\perp AK,BC\perp A'H\Rightarrow BC\perp(AA'H)$
+
+		$\Rightarrow\heva{&(AA'H)\perp(A'B'C')\\&(BB'C'C)\perp(AA'H)\\&BC\perp BB'}$ nên đáp án $B$, $C$, $D$ đúng.
+		\begin{center}\includegraphics[width=0.37\textwidth]{images/t11-r3-image61.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-15-TN
+	% Mức: TH
+	Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông cân ở $A$. Gọi $H$ là trung điểm $BC$. Khẳng định nào sau đây \textbf{sai}?
+	\choice
+	{Hai mặt phẳng $(AA'B'B)$ và $(AA'C'C)$ vuông góc nhau}
+	{\True Các mặt bên của $ABC.A'B'C'$ là các hình chữ nhật bằng nhau}
+	{Nếu $O$ là hình chiếu vuông góc của $A$ lên $(A'BC)$ thì $O\in A'H$}
+	{$(AA'H)$ là mặt phẳng trung trực của $BC$}
+	\loigiai{
+		$A$ đúng vì $\widehat{((AA'C'C),(AA'B'B))}=\widehat{BAC}=90^\circ$.
+
+		$C$, $D$ đúng vì $BC\perp(AA'H)$ và $H$ là trung điểm $BC$.
+
+		$B$ sai vì chỉ có mặt bên $AA'C'C$ và $AA'B'B$ bằng nhau.
+		\begin{center}\includegraphics[width=0.31\textwidth]{images/t11-r3-image62.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-16-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$ có hai mặt phẳng $(ABC)$ và $(ABD)$ cùng vuông góc với $(DBC)$. Gọi $BE$ và $DF$ là hai đường cao của $\Delta BCD$, $DK$ là đường cao của $\Delta ACD$.
+
+	Khẳng định nào sau đây \textbf{sai}?
+	\choice
+	{$(ABE)\perp(ADC)$}
+	{\True $(ABD)\perp(ADC)$}
+	{$(ABC)\perp(DFK)$}
+	{$(DFK)\perp(ADC)$}
+	\loigiai{
+		Vì hai mặt phẳng $(ABC)$ và $(ABD)$ cùng vuông góc với $(DBC)$ nên $AB\perp(DBC)$.
+
+		Ta có:
+
+		+) $\heva{&CD\perp BE\\&CD\perp AB}\Rightarrow CD\perp(ABE)\Rightarrow(ABE)\perp(ADC)$ nên $A$ đúng.
+
+		+) $\heva{&DF\perp BC\\&DF\perp AB}\Rightarrow DF\perp(ABC)\Rightarrow(ABC)\perp(DFK)$ nên $C$ đúng.
+
+		+) $\heva{&AC\perp DK\\&AC\perp DF}\Rightarrow AC\perp(DFK)\Rightarrow(DFK)\perp(ADC)$ nên $D$ đúng.
+		\begin{center}\includegraphics[width=0.43\textwidth]{images/t11-r3-image63.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-17-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $B$, cạnh bên $SA$ vuông góc với đáy. Gọi I là trung điểm $AC$ và $H$ là hình chiếu của I lên $SC$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $(BIH)\perp(SBC)$}
+	{$(SAC)\perp(SAB)$}
+	{$(SBC)\perp(ABC)$}
+	{$(SAC)\perp(SBC)$}
+	\loigiai{
+		Ta có: $\heva{&BI\perp AC\\&BI\perp SA(do\ SA\perp(ABC))}\Rightarrow BI\perp(SAC)$.
+
+		Suy ra $SC\perp BI$ (1).
+
+		Theo giả thiết: $SC\perp IH$ (2).
+
+		Từ (1) và (2) suy ra: $SC\perp(BIH)$.
+
+		Mà $SC\subset(SBC)$ nên $(BIH)\perp(SBC)$.
+		\begin{center}\includegraphics[width=0.41\textwidth]{images/t11-r3-image64.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-18-TN
+	% Mức: VD
+	Cho hình chóp cụt tứ giác đều $ABCD.A'B'C'D'$. Cạnh của đáy nhỏ $ABCD$ bằng $\dfrac{a}{3}$ và cạnh của đáy lớn $A'B'C'D'$ bằng $a$. Góc giữa cạnh bên và mặt đáy bằng $60^\circ$. Chiều cao $OO'$ của hình chóp cụt là
+	\choice
+	{\True $OO'=\dfrac{a\sqrt{6}}{3}$}
+	{$OO'=\dfrac{a\sqrt{3}}{2}$}
+	{$OO'=\dfrac{2a\sqrt{6}}{3}$}
+	{$OO'=\dfrac{3a\sqrt{2}}{4}$}
+	\loigiai{
+		Ta có $SO'\perp(A'B'C'D')\Rightarrow SO'\perp B'D'\Rightarrow O'D'$ là hình chiếu vuông góc của $SD'$ lên $(A'B'C'D')$.
+
+		$\Rightarrow(SD',(ABCD))=(SD',O'D')=\widehat{SD'O'}=60^\circ$.
+
+		Từ giả thiết dễ dàng chỉ ra được $\dfrac{AA'}{SA'}=\dfrac{OO'}{SO'}=\dfrac{2}{3}$.
+
+		Vì $\Delta A'D'C'$ là tam giác vuông cân tại $D'$ có $D'O'$ là đường cao nên $\dfrac{1}{D'O'^{2}}=\dfrac{1}{A'D'^{2}}+\dfrac{1}{D'C'^{2}}=\dfrac{1}{a^{2}}+\dfrac{1}{a^{2}}=\dfrac{2}{a^{2}}$.
+
+		$\Rightarrow D'O'^{2}=\dfrac{a^{2}}{2}\Rightarrow D'O'=\dfrac{a\sqrt{2}}{2}$.
+
+		Áp dụng hệ thức lượng trong $\Delta SD'O'$ vuông tại $O'$ ta có:
+
+		$\tan60^\circ=\dfrac{SO'}{O'D'}\Rightarrow SO'=O'D'\cdot\tan60^\circ=\dfrac{a\sqrt{2}}{2}\cdot\sqrt{3}=\dfrac{a\sqrt{6}}{2}$
+
+		$\Rightarrow OO'=\dfrac{2}{3}SO'=\dfrac{2}{3}\cdot\dfrac{a\sqrt{6}}{2}=\dfrac{a\sqrt{6}}{3}$.
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/t11-r3-image65.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-19-TN
+	% Mức: VD
+	Cho tứ diện $ABCD$ có $AC=AD=BC=BD=a, CD=2x,(ACD)\perp(BCD)$.
+
+	Giá trị của $x$ để $(ABC)\perp(ABD)$ bằng
+	\choice
+	{$x=a$}
+	{$x=\dfrac{a\sqrt{2}}{2}$}
+	{$x=a\sqrt{2}$}
+	{\True $x=\dfrac{a\sqrt{3}}{3}$}
+	\loigiai{
+		Gọi $E$, $F$ lần lượt là trung điểm $CD$ và $AB\Rightarrow\heva{&AE\perp CD\\&BE\perp CD}$
+
+		Mà $(BCD)\perp(ACD)=CD$ nên $(\widehat{(BCD),(ACD)})=\widehat{BEA}=90^\circ$
+
+		Ta có $\heva{&CF\perp AB\\&DF\perp AB}\Rightarrow AB\perp(CFD)$.
+
+		Suy ra $(\widehat{(ABC),(ABD)})=(\widehat{CF,FD})$.
+
+		Vậy để $(ABC)\perp(ABD)$ thì $(\widehat{CF,FD})=90^\circ=\widehat{CFD}$
+
+		$\Rightarrow FE=\dfrac{1}{2}CD$.
+
+		Ta có $\Delta EAB$ vuông cân tại $E$ nên
+
+		$EF=\dfrac{AE}{\sqrt{2}}=\sqrt{\dfrac{AC^{2}-CE^{2}}{2}}=\sqrt{\dfrac{a^{2}-x^{2}}{2}}$.
+
+		Vậy $x=\sqrt{\dfrac{a^{2}-x^{2}}{2}}\Leftrightarrow x^{2}=\dfrac{a^{2}-x^{2}}{2}\Leftrightarrow x^{2}=\dfrac{a^{2}}{3}\Leftrightarrow x=a\dfrac{\sqrt{3}}{3}$.
+		\begin{center}\includegraphics[width=0.40\textwidth]{images/t11-r3-image66.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D2-20-TN
+	% Mức: VD
+	Một khối lập phương lớn tạo bởi 27 khối lập phương đơn vị. Một mặt phẳng vuông góc với đường chéo của khối lập phương lớn tại trung điểm của nó. Mặt phẳng này cắt ngang (không đi qua đỉnh) bao nhiêu khối lập phương đơn vị?
+	\choice
+	{16}
+	{17}
+	{18}
+	{\True 19}
+	\loigiai{
+		Gọi $ABCD.A'B'C'D'$ là khối lập phương lớn tạo bởi 27 khối lập phương đơn vị và $O$ là tâm hình lập phương đó, khối lập phương $ABCD.A'B'C'D'$ có cạnh bằng 3. Ta xét mặt phẳng $(P)$ đi qua $O$ và vuông góc với $AC'$, cắt $AC$ tại $M$, cắt $A'C'$ tại $M'$.
+
+		Ta có: $\dfrac{AM}{AC'}=\dfrac{AO}{AC}=\dfrac{\dfrac{3\sqrt{3}}{2}}{3\sqrt{2}}$
+
+		$\Rightarrow AM=\dfrac{\sqrt{3}}{2\sqrt{2}}AC'=\dfrac{\sqrt{3}}{2\sqrt{2}}\cdot3\sqrt{3}=\dfrac{9\sqrt{2}}{4}\Rightarrow CM=\dfrac{3\sqrt{2}}{4}$.
+
+		Gọi $A_{1}B_{1}C_{1}D_{1}$ là mặt phẳng chia lớp 9 khối lập phương mặt trên với 9 khối lập phương ở mặt thứ hai, gọi $M_{1}=A_{1}C_{1}\cap MM'$.
+		\begin{center}\includegraphics[width=0.45\textwidth]{images/t11-r3-image67.png}\end{center}
+		Ta có $A_{1}M_{1}=\dfrac{7}{3}CM=\dfrac{7}{3}\cdot\dfrac{3\sqrt{2}}{4}=\dfrac{7\sqrt{2}}{4}\Rightarrow C_{1}M_{1}=A_{1}C_{1}-A_{1}M_{1}=\dfrac{5\sqrt{2}}{4}$.
+
+		Gọi $A_{2}B_{2}C_{2}D_{2}$ là mặt phẳng chia lớp 9 khối lập phương mặt thứ 2 với 9 khối lập phương ở mặt thứ ba, gọi $M_{2}=A_{2}C_{2}\cap MM'$.
+
+		Ta có $A_{2}M_{2}=\dfrac{5}{3}CM=\dfrac{5}{3}\cdot\dfrac{3\sqrt{2}}{4}=\dfrac{5\sqrt{2}}{4}\Rightarrow C_{2}M_{2}=A_{2}C_{2}-A_{2}M_{2}=\dfrac{7\sqrt{2}}{4}$.
+
+		Giao tuyến của mặt phẳng $(P)$ với mặt phẳng $(ABCD)$ cắt các cạnh của 3 hình vuông, giao tuyến của mặt phẳng $(P)$ với mặt phẳng $\left(A_{1}B_{1}C_{1}D_{1}\right)$ cắt các cạnh của 5 hình vuông (hình vẽ bên dưới), trong các hình vuông này có 2 cặp hình vuông cùng chung một hình lập phương đơn vị nên mặt phẳng $(P)$ cắt ngang 6 khối lập phương mặt trên.
+		\begin{center}\includegraphics[width=0.67\textwidth]{images/t11-r3-image68.png}\end{center}
+		Tương tự mặt phẳng $(P)$ cắt ngang 6 khối lập phương mặt dưới cùng.
+
+		Giao tuyến của mặt phẳng $(P)$ với mặt phẳng $\left(A_{1}B_{1}C_{1}D_{1}\right)$ cắt các cạnh của 5 hình vuông, giao tuyến của mặt phẳng $(P)$ với mặt phẳng $\left(A_{2}B_{2}C_{2}D_{2}\right)$ cắt các cạnh của 5 hình vuông (hình vẽ), trong đó có 3 cặp hình vuông cùng chung với một hình lập phương đơn vị, nên suy ra mặt phẳng $(P)$ cắt ngang 7 khối lập phương mặt thứ hai.
+		\begin{center}\includegraphics[width=0.59\textwidth]{images/t11-r3-image69.png}\end{center}
+		Vậy mặt phẳng $(P)$ cắt ngang (không đi qua đỉnh) $6+6+7=19$ khối lập phương đơn vị.
+	}
+\end{ex}

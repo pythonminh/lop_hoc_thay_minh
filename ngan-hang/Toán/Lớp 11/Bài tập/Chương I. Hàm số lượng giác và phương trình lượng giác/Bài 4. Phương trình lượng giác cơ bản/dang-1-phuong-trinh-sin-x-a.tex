@@ -1,0 +1,140 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
+% Bài: Bài 4. Phương trình lượng giác cơ bản · Phương trình sin x = a
+% Số câu: 7
+
+\section{Phương trình sin x = a}
+
+\begin{bt}
+	% ID: T11C1B4-D1-01-TL
+	% Mức: TH
+	Giải phương trình $2\sin\left(3x+\dfrac{\pi}{4}\right)=\sqrt{3}$. $(1)$
+	\loigiai{
+		$(1)\Leftrightarrow\sin\left(3x+\dfrac{\pi}{4}\right)=\dfrac{\sqrt{3}}{2}\Leftrightarrow\sin\left(3x+\dfrac{\pi}{4}\right)=\sin\dfrac{\pi}{3}$
+
+		$\Leftrightarrow\hoac{&3x+\dfrac{\pi}{4}=\dfrac{\pi}{3}+k2\pi\\&3x+\dfrac{\pi}{4}=\pi-\dfrac{\pi}{3}+k2\pi}\Leftrightarrow\hoac{&3x=-\dfrac{\pi}{4}+\dfrac{\pi}{3}+k2\pi\\&3x=\pi-\dfrac{\pi}{3}-\dfrac{\pi}{4}+k2\pi}\Leftrightarrow\hoac{&x=\dfrac{\pi}{36}+k\dfrac{2\pi}{3}\\&x=\dfrac{5\pi}{36}+k\dfrac{2\pi}{3}} (k\in\mathbb{Z})$.
+
+		Vậy phương trình đã cho có nghiệm là $\hoac{&x=\dfrac{\pi}{36}+k\dfrac{2\pi}{3}\\&x=\dfrac{5\pi}{36}+k\dfrac{2\pi}{3}} (k\in\mathbb{Z})$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B4-D1-02-TL
+	% Mức: TH
+	Giải phương trình $\sin\left(3x+\dfrac{2\pi}{3}\right)+\sin\left(x-\dfrac{7\pi}{5}\right)=0$. $(2)$
+	\loigiai{
+		$(2)\Leftrightarrow\sin\left(3x+\dfrac{2\pi}{3}\right)-\sin\left(x-\dfrac{2\pi}{5}\right)=0\Leftrightarrow\sin\left(3x+\dfrac{2\pi}{3}\right)=\sin\left(x-\dfrac{2\pi}{5}\right)$
+
+		$\Leftrightarrow\hoac{&3x+\dfrac{2\pi}{3}=x-\dfrac{2\pi}{5}+k2\pi\\&3x+\dfrac{2\pi}{3}=\pi-\left(x-\dfrac{2\pi}{5}\right)+k2\pi}\Leftrightarrow\hoac{&x=-\dfrac{8\pi}{15}+k\pi\\&x=\dfrac{11\pi}{60}+\dfrac{k\pi}{2}}$ $(k\in\mathbb{Z})$.
+
+		Vậy phương trình đã cho có nghiệm là $\hoac{&x=-\dfrac{8\pi}{15}+k\pi\\&x=\dfrac{11\pi}{60}+\dfrac{k\pi}{2}} (k\in\mathbb{Z})$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B4-D1-03-TL
+	% Mức: VD
+	Tìm số nghiệm nguyên dương của phương trình $\sin\left[\dfrac{\pi}{4}\left(3x-\sqrt{9x^{2}-16x-80}\right)\right]=0$.
+	\loigiai{
+		Ta có $\sin\left[\dfrac{\pi}{4}\left(3x-\sqrt{9x^{2}-16x-80}\right)\right]=0\Leftrightarrow\dfrac{\pi}{4}\left(3x-\sqrt{9x^{2}-16x-80}\right)=k\pi$
+
+		$\Leftrightarrow3x-\sqrt{9x^{2}-16x-80}=4k\Leftrightarrow\sqrt{9x^{2}-16x-80}=3x-4k$
+
+		$\Leftrightarrow\heva{&3x\ge4k\\&9x^{2}-16x-80=9x^{2}-24kx+16k^{2}}\Leftrightarrow\heva{&3x\ge4k\\&x=\dfrac{2k^{2}+10}{3k-2}}$.
+
+		Xét $x=\dfrac{2k^{2}+10}{3k-2}\Rightarrow9x=\dfrac{18k^{2}+90}{3k-2}=\dfrac{2\left(9k^{2}-4\right)+98}{3k-2}=2(3k+2)+\dfrac{98}{3k-2}$.
+
+		Vì $x\in\mathbb{N}^{*}$ nên $9x\in\mathbb{N}^{*}\Rightarrow3k-2\in$ Ư $(98)$ $=\{\pm1;\pm2;\pm7;\pm14;\pm49;\pm98\}$.
+
+		Lại có $\heva{&x\in\mathbb{N}^{*}\\&2k^{2}+10>0(k\in\mathbb{Z})}\Rightarrow3k-2>0$ $\Rightarrow3k-2\in\{1;2;7;14;49;98\}\Leftrightarrow k\in\{1;3;17\}$.
+
+		Với $k=1$ thì $x=12$ (thỏa mãn $3x\ge4k$).
+
+		Với $k=3$ thì $x=4$ (thỏa mãn $3x\ge4k$).
+
+		Với $k=17$ thì $x=12$ (không thỏa mãn $3x\ge4k$).
+
+		Vậy phương trình đã cho có hai nghiệm nguyên dương là $x\in\{4;12\}$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C1B4-D1-04-TN
+	% Mức: TH
+	Cho phương trình $\sin(x+\pi)=\dfrac{m+2}{m-1}$, $m$ là tham số. Với giá trị nào của $m$ thì phương trình có nghiệm?
+	\choice
+	{$m\le-\dfrac{1}{4}$}
+	{\True $m\le-\dfrac{1}{2}$}
+	{$\forall m\in\mathbb{R}$}
+	{Không tồn tại giá trị của $m$}
+	\loigiai{
+		Phương trình $\sin(x+\pi)=\dfrac{m+2}{m-1}$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$, $m\ne1$.
+
+		Ta có $-1\le\sin(x+\pi)\le1\Leftrightarrow\heva{&-1\le\dfrac{m+2}{m-1}\\&\dfrac{m+2}{m-1}\le1} \begin{array}{l}(1)\\\\(2)\end{array}$.
+
+		Giải $(1)$. Ta có $-1\le\dfrac{m+2}{m-1}\Leftrightarrow\dfrac{2m+1}{m-1}\ge0\Leftrightarrow\hoac{&m>1\\&m\le\dfrac{-1}{2}}$.
+
+		Giải $(2)$. Ta có $\dfrac{m+2}{m-1}\le1\Leftrightarrow\dfrac{3}{m-1}\le0\Leftrightarrow m-1<0\Leftrightarrow m<1$.
+
+		Kết hợp nghiệm ta có $m\le-\dfrac{1}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D1-05-TN
+	% Mức: TH
+	Phương trình $\sin x=\dfrac{1}{2}$ có nghiệm thỏa mãn $\dfrac{-\pi}{2}\le x\le\dfrac{\pi}{2}$ là
+	\choice
+	{$x=\dfrac{5\pi}{6}+k2\pi, k\in\mathbb{Z}$}
+	{\True $x=\dfrac{\pi}{6}$}
+	{$x=\dfrac{\pi}{3}+k2\pi, k\in\mathbb{Z}$}
+	{$x=\dfrac{\pi}{3}$}
+	\loigiai{
+		Phương trình $\sin x=\dfrac{1}{2}$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Do $\sin\dfrac{\pi}{6}=\dfrac{1}{2}$ nên $\sin x=\dfrac{1}{2}\Leftrightarrow\sin x=\sin\dfrac{\pi}{6}\Leftrightarrow\hoac{&x=\dfrac{\pi}{6}+k2\pi\\&x=\pi-\dfrac{\pi}{6}+k2\pi}\Leftrightarrow\hoac{&x=\dfrac{\pi}{6}+k2\pi\\&x=\dfrac{5\pi}{6}+k2\pi} (k\in\mathbb{Z})$.
+
+		Vì $-\dfrac{\pi}{2}\le x\le\dfrac{\pi}{2}$ nên $x=\dfrac{\pi}{6}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D1-06-TN
+	% Mức: TH
+	Số nghiệm của phương trình $\dfrac{\sin2x}{1-\cos x}=0$ trên đoạn $[0;3\pi]$ là
+	\choice
+	{8}
+	{7}
+	{4}
+	{\True 5}
+	\loigiai{
+		Phương trình $\dfrac{\sin2x}{1-\cos x}=0$ có nghĩa $\Leftrightarrow1-\cos x\ne0\Leftrightarrow\cos x\ne1\Leftrightarrow x\ne k2\pi\Leftrightarrow D=\mathbb{R}\setminus\{k2\pi\}$.
+
+		Ta có $\dfrac{\sin2x}{1-\cos x}=0\Leftrightarrow\sin2x=0\Leftrightarrow x=\dfrac{k\pi}{2} (k\in\mathbb{Z})$.
+
+		Kết hợp với điều kiện ta có $\hoac{&x=(2k+1)\pi\\&x=\dfrac{\pi}{2}+k\pi} (k\in\mathbb{Z})$.
+
+		Do $x\in[0;3\pi]\Rightarrow x=\dfrac{\pi}{2}$, $x=\pi$, $x=\dfrac{3\pi}{2}$, $x=\dfrac{5\pi}{2}$, $x=3\pi$.
+
+		Vậy phương trình có 5 nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D1-07-TN
+	% Mức: TH
+	Cho phương trình $\sin\dfrac{x}{3}=m^{2}+9$, $m$ là tham số. Với giá trị nào của $m$ thì phương trình vô nghiệm?
+	\choice
+	{$-3<m<3$}
+	{$m<3$}
+	{\True $\forall m\in\mathbb{R}$}
+	{Không tồn tại giá trị của $m$}
+	\loigiai{
+		Phương trình $\sin\dfrac{x}{3}=m^{2}+9$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $-1\le\sin\dfrac{x}{3}\le1\Leftrightarrow-1\le m^{2}+9\le1\Leftrightarrow-10\le m^{2}\le-8$ (vô lí).
+
+		Vậy phương trình vô nghiệm với $\forall m\in\mathbb{R}$.
+	}
+\end{ex}

@@ -1,0 +1,585 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 32. Các quy tắc tính đạo hàm · Đạo hàm của hàm số lượng giác
+% Số câu: 34
+
+\section{Đạo hàm của hàm số lượng giác}
+
+\begin{bt}
+	% ID: T11C9B32-D2-01-TL
+	% Mức: VD
+	Tìm đạo hàm của hàm số
+
+	a) $y=\sin2x+\cos5x$.
+
+	b) $y=\sin x\cdot\cos4x$.
+
+	c) $y=\cos^{6}x+2\sin^{4}x\cdot\cos^{2}x+3\sin^{2}x\cdot\cos^{4}x+\sin^{4}x$.
+	\loigiai{
+		a) Ta có: $y'=(\sin2x)'+(\cos5x)'=2\cos2x-5\sin5x$.
+
+		b) Ta có: $y'=(\sin x)'\cdot\cos4x+\sin x\cdot(\cos4x)'$
+
+		$=\cos x\cdot\cos4x-4\sin x\cdot\sin4x$
+
+		c) Ta có:
+
+		$y=\sin^{4}x\left(1+2\cos^{2}x\right)+\cos^{4}x\left(3\sin^{2}x+\cos^{2}x\right)$
+
+		$=\sin^{4}x\left(1+2\cos^{2}x\right)+\cos^{4}x\left(1+2\sin^{2}x\right)$
+
+		$=\sin^{4}x+\cos^{4}x+2\sin^{4}x\cos^{2}x+2\sin^{2}x\cos^{4}x$
+
+		$=\left(\cos^{2}x+\sin^{2}x\right)^{2}-2\sin^{2}x\cos^{2}x+2\sin^{2}x\cos^{2}x\left(\cos^{2}x+\sin^{2}x\right)$
+
+		$=1$.
+
+		Vậy $y'=1'=0$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D2-02-TL
+	% Mức: TH
+	Tính đạo hàm của hàm số
+
+	a) $y=\sin\left(x-\dfrac{\pi}{3}\right)+\cos\left(\dfrac{\pi}{6}-2x\right)$ tại $x=\dfrac{\pi}{3}$.
+
+	b) $y=\cos\left(3x-\dfrac{\pi}{6}\right)-\sin\left(\dfrac{2\pi}{3}-2x\right)$ tại $x=\dfrac{\pi}{3}$.
+	\loigiai{
+		a) Ta có $y'=\cos\left(x-\dfrac{\pi}{3}\right)+2\sin\left(\dfrac{\pi}{6}-2x\right)\Rightarrow y'\left(\dfrac{\pi}{3}\right)=\cos(0)+2\sin\left(-\dfrac{\pi}{2}\right)=-1$.
+
+		b) Ta có $y'=-3\sin\left(3x-\dfrac{\pi}{6}\right)+2\cos\left(\dfrac{2\pi}{3}-2x\right)$
+
+		$\Rightarrow y'\left(\dfrac{\pi}{3}\right)=-3\sin\dfrac{5\pi}{6}+2\cos0=\dfrac{1}{2}$.
+
+		Chú ý: Không thay giá trị của biến $x$ trước khi tìm đạo hàm.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D2-03-TL
+	% Mức: TH
+	Tìm đạo hàm của hàm số
+
+	a) $y=\tan(2x+1)$;
+
+	b) $y=\cot\left(3x^{2}-5\right)$.
+	\loigiai{
+		a) Ta có: $y'=(\tan2x+1)'=\dfrac{2}{\cos^{2}(2x+1)}$.
+
+		b) Ta có: $y'=\left[\cot\left(3x^{2}-5\right)\right]'=-\dfrac{6x}{\sin^{2}\left(3x^{2}-5\right)}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D2-04-TL
+	% Mức: TH
+	Tính đạo hàm của hàm số $f(x)=\sqrt{\tan x+\cot x}$ tại điểm $x=\dfrac{\pi}{4}$.
+	\loigiai{
+		Ta có: $f'(x)=\dfrac{(\tan x+\cot x)'}{2\sqrt{\tan x+\cot x}}$
+
+		$=\dfrac{\dfrac{1}{\cos^{2}x}-\dfrac{1}{\sin^{2}x}}{2\sqrt{\tan x+\cot x}}$
+
+		$=\dfrac{\sin^{2}x-\cos^{2}x}{2\sin^{2}x\cos^{2}x\sqrt{\tan x+\cot x}}$
+
+		$=\dfrac{-2\cos2x}{\sin^{2}2x\sqrt{\tan x+\cot x}}$.
+
+		Suy ra $f'\left(\dfrac{\pi}{4}\right)=\dfrac{-2\cos\dfrac{\pi}{2}}{\sin^{2}\left(\dfrac{\pi}{2}\right)\sqrt{\tan\dfrac{\pi}{4}+\cot\dfrac{\pi}{4}}}=0$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D2-05-TL
+	% Mức: TH
+	Tìm đạo hàm của hàm số
+
+	$y=\sqrt{\dfrac{1}{2}+\dfrac{1}{2}\sqrt{\dfrac{1}{2}+\dfrac{1}{2}\sqrt{\dfrac{1}{2}+\dfrac{1}{2}\cos x}}}$ với $x\in(0;\pi)$.
+	\loigiai{
+		Ta có $y=\sqrt{\dfrac{1}{2}+\dfrac{1}{2}\sqrt{\dfrac{1}{2}+\dfrac{1}{2}\sqrt{\dfrac{1}{2}+\dfrac{1}{2}\cos x}}}=\sqrt{\dfrac{1}{2}+\dfrac{1}{2}\sqrt{\dfrac{1}{2}+\dfrac{1}{2}\sqrt{\cos^{2}\dfrac{x}{2}}}}$
+
+		$=\sqrt{\dfrac{1}{2}+\dfrac{1}{2}\sqrt{\dfrac{1}{2}+\dfrac{1}{2}\cos\dfrac{x}{2}}}=\sqrt{\dfrac{1}{2}+\dfrac{1}{2}\sqrt{\cos^{2}\dfrac{x}{4}}}=\sqrt{\dfrac{1}{2}+\dfrac{1}{2}\cos\dfrac{x}{4}}$
+
+		$=\sqrt{\cos^{2}\dfrac{x}{8}}=\cos\dfrac{x}{8}$.
+
+		Do đó $y'=\left(\cos\dfrac{x}{8}\right)'=-\dfrac{1}{8}\sin\dfrac{x}{8}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D2-06-TL
+	% Mức: VD
+	Cho hàm số $y=\dfrac{\sin x-x\cos x}{\cos x+x\sin x}$
+
+	Chứng minh rằng: $y'(\sin x-x\cos x)^{2}-x^{2}y^{2}=0$.
+	\loigiai{
+		Ta có:
+
+		$y'=\dfrac{(\sin x-x\cos x)'(\cos x+x\sin x)-(\sin x-x\cos x)(\cos x+x\sin x)'}{(\cos x+x\sin x)^{2}}$
+
+		Ta có:
+
+		+) $(\sin x-x\cos x)'=\cos x-x'\cos x-x\cdot(\cos x)'=x\sin x$;
+
+		+) $(\cos x+x\sin x)'=-\sin x+x'\sin x+x\cdot(\sin x)'=x\cos x$
+
+		Do đó: $y'=\dfrac{x\sin x\cdot(\cos x+x\sin x)-(\sin x-x\cos x)x\cos x}{(\cos x+x\sin x)^{2}}=\dfrac{x^{2}}{(\cos x+x\sin x)^{2}}$
+
+		Ta có: $VT=y'(\sin x-x\cos x)^{2}-x^{2}y^{2}$
+
+		$=\dfrac{x^{2}}{(\cos x+x\sin x)^{2}}\cdot(\sin x-x\cos x)^{2}-x^{2}\cdot\left(\dfrac{\sin x-x\cos x}{\cos x+x\sin x}\right)^{2}=0=VP$.
+
+		Vậy ta có điều phải chứng minh.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C9B32-D2-07-TN
+	% Mức: NB
+	Tìm đạo hàm của hàm số $y=5\sin x-3\cos x$.
+	\choice
+	{\True $y'=5\cos x+3\sin x$}
+	{$y'=\cos x+3\sin x$}
+	{$y'=\cos x+\sin x$}
+	{$y'=5\cos x-3\sin x$}
+	\loigiai{
+		Ta có $y'=(5\sin x)'-(3\cos x)'=5\cos x+3\sin x$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-08-TN
+	% Mức: NB
+	Tìm đạo hàm hàm số $y=\sqrt{3x+2\tan x}$.
+	\choice
+	{\True $y'=\dfrac{5+2\tan^{2}x}{2\sqrt{3x+2\tan x}}$}
+	{$y'=\dfrac{5-2\tan^{2}x}{2\sqrt{3x+2\tan x}}$}
+	{$y'=\dfrac{-5+2\tan^{2}x}{2\sqrt{3x+2\tan x}}$}
+	{$y'=\dfrac{-5-2\tan^{2}x}{2\sqrt{3x+2\tan x}}$}
+	\loigiai{
+		Ta có $y'=\dfrac{(3x+2\tan x)'}{2\sqrt{3x+2\tan x}}=\dfrac{3+2\left(1+\tan^{2}x\right)}{2\sqrt{3x+2\tan x}}=\dfrac{5+2\tan^{2}x}{2\sqrt{3x+2\tan x}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-09-TN
+	% Mức: TH
+	Cho hàm số $y=\cos3x\cdot\sin2x$. Giá trị của $y'\left(\dfrac{\pi}{3}\right)$ bằng
+	\choice
+	{$\dfrac{1}{2}$}
+	{$-\dfrac{1}{2}$}
+	{$-1$}
+	{\True 1}
+	\loigiai{
+		Ta có $y'=(\cos3x)'\cdot\sin2x+\cos3x\cdot(\sin2x)'=-3\sin3x\cdot\sin2x+2\cos3x\cdot\cos2x$
+
+		Do đó $y'\left(\dfrac{\pi}{3}\right)=-3\sin\pi\cdot\sin\dfrac{2\pi}{3}+2\cos\pi\cdot\cos\dfrac{2\pi}{3}=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-10-TN
+	% Mức: NB
+	Hàm số $y=x^{2}\cos x$ có đạo hàm là
+	\choice
+	{\True $y'=2x\cos x-x^{2}\sin x$}
+	{$y'=2x\cos x+x^{2}\sin x$}
+	{$y'=2x\sin x+x^{2}\cos x$}
+	{$y'=2x\sin x-x^{2}\cos x$}
+	\loigiai{
+		Ta có $y'=2x\cdot\cos x+x^{2}\cdot(-\sin x)=2x\cos x-x^{2}\cdot\sin x$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-11-TN
+	% Mức: TH
+	Đạo hàm của hàm số $y=\sin(\cos x)+\cos(\sin x)$ là
+	\choice
+	{$\cos x\cos(\cos x)+\sin x\sin(\sin x)$}
+	{\True $-[\sin x\cos(\cos x)+\cos x\sin(\sin x)]$}
+	{$-[\cos x\cos(\cos x)+\sin x\sin(\sin x)]$}
+	{$\sin x\cos(\cos x)+\cos x\sin(\sin x)$}
+	\loigiai{
+		Bước đầu tiên sử dụng đạo hàm hàm tổng, sau đó sử dụng $(\sin u)',(\cos u)'$
+
+		$y'=(\sin(\cos x))'+(\cos(\sin x))'=\cos(\cos x)\cdot(\cos x)'-\sin(\sin x)\cdot(\sin x)'$
+
+		$=-\sin x\cdot\cos(\cos x)-\cos x\cdot\sin(\sin x)=-(\sin x\cdot\cos(\cos x)+\cos x\cdot\sin(\sin x))$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-12-TN
+	% Mức: TH
+	Đạo hàm của hàm số $y=\sin^{4}x+\cos^{4}x$ là
+	\choice
+	{$\sin4x$}
+	{$2-\sin4x$}
+	{$\cos4x-\sin4x$}
+	{\True $-\sin4x$}
+	\loigiai{
+		Ta có $y=\sin^{4}x+\cos^{4}x=1-\dfrac{1}{2}\sin^{2}2x=\dfrac{3}{4}+\dfrac{1}{4}\cos4x$
+
+		Do đó $y'=\left(\dfrac{3}{4}+\dfrac{1}{4}\cos4x\right)'=\dfrac{1}{4}(\cos4x)'=\dfrac{1}{4}(-\sin4x)\cdot(4x)'=-\sin4x$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-13-TN
+	% Mức: NB
+	Biết hàm số $y=5\sin2x-4\cos5x$ có đạo hàm là $y'=a\sin5x+b\cos2x$. Giá trị của $a-b$ bằng
+	\choice
+	{$-30$}
+	{\True 10}
+	{$-1$}
+	{$-9$}
+	\loigiai{
+		Ta có: $y'=10\cos2x+20\sin5x$, suy ra $\heva{&a=20\\&b=10}$. Vậy $a-b=10$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-14-TN
+	% Mức: TH
+	Cho hàm số $y=f(x)=\dfrac{2}{\cos(\pi x)}$. Giá trị của $f'(3)$ bằng
+	\choice
+	{$2\pi$}
+	{$\dfrac{8\pi}{3}$}
+	{$\dfrac{4\sqrt{3}}{3}$}
+	{\True 0}
+	\loigiai{
+		Ta có $f'(x)=\dfrac{2}{\cos(\pi x)}=2\cdot(\cos(\pi x))'\cdot\dfrac{-1}{\cos^{2}(\pi x)}=2\cdot\pi\dfrac{\sin(\pi x)}{\cos^{2}(\pi x)}\Rightarrow f'(3)=2\pi\cdot\dfrac{\sin3\pi}{\cos^{2}3\pi}=0$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-15-TN
+	% Mức: TH
+	Cho hàm số $y=f(x)=\sin\sqrt{x}+\cos\sqrt{x}$. Giá trị $f'\left(\dfrac{\pi^{2}}{16}\right)$ bằng
+	\choice
+	{\True 0}
+	{$\sqrt{2}$}
+	{$\dfrac{\pi}{2}$}
+	{$\dfrac{2\sqrt{2}}{\pi}$}
+	\loigiai{
+		Ta có $f'(x)=\dfrac{\cos\sqrt{x}}{2\sqrt{x}}-\dfrac{\sin\sqrt{x}}{2\sqrt{x}}=\dfrac{1}{2\sqrt{x}}\left(\cos\sqrt{x}-\sin\sqrt{x}\right)\Rightarrow f'\left(\dfrac{\pi^{2}}{16}\right)=\dfrac{2}{\pi}\left(\cos\dfrac{\pi}{4}-\sin\dfrac{\pi}{4}\right)=0$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-16-TN
+	% Mức: NB
+	Tìm đạo hàm của hàm số $y=\sin^{2}x\cdot\cos x$.
+	\choice
+	{\True $y'=\sin x\left(3\cos^{2}x-1\right)$}
+	{$y'=\sin x\left(3\cos^{2}x+1\right)$}
+	{$y'=\sin x\left(\cos^{2}x+1\right)$}
+	{$y'=\sin x\left(\cos^{2}x-1\right)$}
+	\loigiai{
+		Ta có $y'=\left(\sin^{2}x\right)'\cdot\cos x+\sin^{2}x\cdot(\cos x)'=2\cos^{2}x\sin x-\sin^{3}x$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-17-TN
+	% Mức: NB
+	Cho hàm số $f(x)=a\cos x+2\sin x-3x+2020$. Tìm $a$ để phương trình $f'(x)=0$ có nghiệm
+	\choice
+	{$|a|<\sqrt{5}$}
+	{\True $|a|\ge\sqrt{5}$}
+	{$|a|>5$}
+	{$|a|<5$}
+	\loigiai{
+		Ta có $f'(x)=2\cos x-a\sin x-3=0$ có nghiệm khi và chỉ khi $4+a^{2}\ge9\Leftrightarrow a^{2}\ge5\Leftrightarrow|a|\ge\sqrt{5}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-18-TN
+	% Mức: NB
+	Cho hàm số $y=f(x)$ được xác định bởi biểu thức $y'=\cos x$ và $f\left(\dfrac{\pi}{2}\right)=1$.
+
+	Hàm số $y=f(x)$ là hàm số nào sau đây?
+	\choice
+	{$y=1+\sin x$}
+	{$y=\cos x$}
+	{$y=1-\cos x$}
+	{\True $y=\sin x$}
+	\loigiai{
+		Ta có $y'=\cos x\Rightarrow y=\sin x+C$ ($C$: hằng số).
+
+		$f\left(\dfrac{\pi}{2}\right)=1\Leftrightarrow\sin\dfrac{\pi}{2}+C=1\Leftrightarrow C=0$. Vậy $y=\sin x$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-19-TN
+	% Mức: TH
+	Hàm số $y=2\sqrt{\sin x}-2\sqrt{\cos x}$ có đạo hàm là
+	\choice
+	{$y'=\dfrac{1}{\sqrt{\sin x}}-\dfrac{1}{\sqrt{\cos x}}$}
+	{$y'=\dfrac{1}{\sqrt{\sin x}}+\dfrac{1}{\sqrt{\cos x}}$}
+	{$y'=\dfrac{\cos x}{\sqrt{\sin x}}-\dfrac{\sin x}{\sqrt{\cos x}}$}
+	{\True $y'=\dfrac{\cos x}{\sqrt{\sin x}}+\dfrac{\sin x}{\sqrt{\cos x}}$}
+	\loigiai{
+		Ta có $y'=2\left(\sqrt{\sin x}\right)'-2\left(\sqrt{\cos x}\right)'=2\cdot\cos x\cdot\dfrac{1}{2\sqrt{\sin x}}+2\sin x\dfrac{1}{2\sqrt{\cos x}}=\dfrac{\cos x}{\sqrt{\sin x}}+\dfrac{\sin x}{\sqrt{\cos x}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-20-TN
+	% Mức: NB
+	Cho $f(x)=\sin^{3}ax, a>0$. Tính $f'(\pi)$.
+	\choice
+	{$f'(\pi)=3\sin^{2}(a\pi)\cdot\cos(a\pi)$}
+	{\True $f'(\pi)=0$}
+	{$f'(\pi)=3a\sin^{2}(a\pi)$}
+	{$f'(\pi)=3a\cdot\sin^{2}(a\pi)\cdot\cos(a\pi)$}
+	\loigiai{
+		Ta có $f(x)=\sin^{3}ax\Rightarrow f'(x)=3a\sin^{2}ax\cos ax\Rightarrow f'(\pi)=3a\sin^{2}a\pi\cdot\cos a\pi=0$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-21-TN
+	% Mức: NB
+	Tìm đạo hàm của hàm số $y=\dfrac{\sin x}{\sin x-\cos x}$.
+	\choice
+	{\True $y'=\dfrac{-1}{(\sin x-\cos x)^{2}}$}
+	{$y'=\dfrac{1}{(\sin x-\cos x)^{2}}$}
+	{$y'=\dfrac{-1}{(\sin x+\cos x)^{2}}$}
+	{$y'=\dfrac{1}{(\sin x+\cos x)^{2}}$}
+	\loigiai{
+		Ta có $y'=\dfrac{\cos x(\sin x-\cos x)-\sin x(\cos x+\sin x)}{(\sin x-\cos x)^{2}}=\dfrac{-1}{(\sin x-\cos x)^{2}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-22-TN
+	% Mức: TH
+	Cho hàm số $y=\dfrac{\cos2x}{1-\sin x}$. Giá trị của $y'\left(\dfrac{\pi}{6}\right)$ bằng
+	\choice
+	{$y'\left(\dfrac{\pi}{6}\right)=1$}
+	{$y'\left(\dfrac{\pi}{6}\right)=-1$}
+	{$y'\left(\dfrac{\pi}{6}\right)=\sqrt{3}$}
+	{\True $y'\left(\dfrac{\pi}{6}\right)=-\sqrt{3}$}
+	\loigiai{
+		Ta có $y'=\dfrac{(\cos2x)'\cdot(1-\sin x)-\cos2x(1-\sin x)'}{(1-\sin x)^{2}}=\dfrac{-2\sin2x(1-\sin x)+\cos2x\cdot\cos x}{(1-\sin x)^{2}}$
+
+		Suy ra $y'\left(\dfrac{\pi}{6}\right)=\dfrac{-2\cdot\dfrac{\sqrt{3}}{2}\left(1-\dfrac{1}{2}\right)+\dfrac{1}{2}\cdot\dfrac{\sqrt{3}}{2}}{\left(1-\dfrac{1}{2}\right)^{2}}=\dfrac{-\dfrac{\sqrt{3}}{2}+\dfrac{\sqrt{3}}{4}}{\dfrac{1}{4}}=4\left(-\dfrac{\sqrt{3}}{2}+\dfrac{\sqrt{3}}{4}\right)=-2\sqrt{3}+\sqrt{3}=-\sqrt{3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-23-TN
+	% Mức: TH
+	Đạo hàm của hàm số $f(x)=\cos^{2}\left(\dfrac{\pi}{3}-x\right)+\cos^{2}\left(\dfrac{\pi}{3}+x\right)+\cos^{2}\left(\dfrac{2\pi}{3}-x\right)+\cos^{2}\left(\dfrac{2\pi}{3}+x\right)-2\sin^{2}x$ là
+	\choice
+	{6}
+	{$2\sin2x$}
+	{\True 0}
+	{$2\cos2x$}
+	\loigiai{
+		Ta có: $f(x)=\dfrac{1+\cos\left(\dfrac{2\pi}{3}-2x\right)}{2}+\dfrac{1+\cos\left(\dfrac{2\pi}{3}+2x\right)}{2}+\dfrac{1+\cos\left(\dfrac{4\pi}{3}-2x\right)}{2}+\dfrac{1+\cos\left(\dfrac{4\pi}{3}+2x\right)}{2}-2\sin^{2}x$
+
+		$\Leftrightarrow f(x)=2+\dfrac{1}{2}\left[\cos\left(\dfrac{2\pi}{3}-2x\right)+\cos\left(\dfrac{4\pi}{3}-2x\right)\right]+\dfrac{1}{2}\left[\cos\left(\dfrac{2\pi}{3}+2x\right)+\cos\left(\dfrac{4\pi}{3}+2x\right)\right]-2\sin^{2}x$
+
+		$\Leftrightarrow f(x)=2+\cos(\pi-2x)\cdot\cos\dfrac{\pi}{3}+\cos(\pi+2x)\cdot\cos\dfrac{\pi}{3}-2\sin^{2}x$
+
+		$\Leftrightarrow f(x)=2+\dfrac{1}{2}[\cos(\pi-2x)+\cos(\pi+2x)]-2\sin^{2}x$
+
+		$\Leftrightarrow f(x)=2-\cos2x-2\sin^{2}x\Leftrightarrow f(x)=1$. Suy ra $f'(x)=0$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-24-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\sin(\pi\sin x)$. Giá trị của $f'\left(\dfrac{\pi}{6}\right)$ bằng
+	\choice
+	{$-\dfrac{\pi}{2}$}
+	{$\dfrac{\pi\sqrt{3}}{2}$}
+	{\True 0}
+	{$\dfrac{\pi}{2}$}
+	\loigiai{
+		Ta có $y'=\cos(\pi\sin x)\cdot(\pi\cdot\sin x)'=\pi\cos x\cdot\cos(\pi\sin x)$
+
+		Suy ra $f'\left(\dfrac{\pi}{6}\right)=\pi\cos\dfrac{\pi}{6}\cdot\cos\left(\pi\sin\dfrac{\pi}{6}\right)=\pi\cdot\dfrac{\sqrt{3}}{2}\cdot\cos\left(\dfrac{\pi}{2}\right)=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-25-TN
+	% Mức: VD
+	Tính đạo hàm của hàm số $y=\sin^{2}\left(\cos\left(\tan^{4}3x\right)\right)$.
+	\choice
+	{$y'=\sin\left(2\cos\left(\tan^{4}3x\right)\right)\cdot\left(\sin\left(\tan^{4}3x\right)\right)\cdot4\tan^{3}3x\cdot\left(1+\tan^{2}3x\right)\cdot3$}
+	{$y'=\sin\left(2\cos\left(\tan^{4}3x\right)\right)\cdot\left(\sin\left(\tan^{4}3x\right)\right)\cdot\tan^{3}3x\cdot\left(1+\tan^{2}3x\right)$}
+	{$y'=\sin\left(2\cos\left(\tan^{4}3x\right)\right)\cdot\left(\sin\left(\tan^{4}3x\right)\right)\cdot4\tan^{3}3x\cdot\left(1+\tan^{2}3x\right)$}
+	{\True $y'=-\sin\left(2\cos\left(\tan^{4}3x\right)\right)\cdot\left(\sin\left(\tan^{4}3x\right)\right)\cdot4\tan^{3}3x\cdot\left(1+\tan^{2}3x\right)\cdot3$}
+	\loigiai{
+		Đầu tiên áp dụng $\left(u^{\alpha}\right)'$, với $u=\sin\left(\cos\left(\tan^{4}3x\right)\right)$ ta có:
+
+		$y'=2\sin\left(\cos\left(\tan^{4}3x\right)\right)\cdot\left[\sin\left(\cos\left(\tan^{4}3x\right)\right)\right]'$
+
+		Sau đó áp dụng $(\sin u)'$; với $u=\cos\left(\tan^{4}3x\right)$ ta có:
+
+		$y'=2\sin\left(\cos\left(\tan^{4}3x\right)\right)\cdot\cos\left(\cos\left(\tan^{4}3x\right)\right)\cdot\left(\cos\left(\tan^{4}3x\right)\right)'$
+
+		Áp dụng $(\cos u)'$, với $u=\tan^{4}3x$
+
+		$y'=-\sin\left(2\cos\left(\tan^{4}3x\right)\right)\cdot\left(\sin\left(\tan^{4}3x\right)\right)\cdot\left(\tan^{4}3x\right)'$
+
+		Áp dụng $\left(u^{\alpha}\right)'$, với $u=\tan3x$
+
+		$y'=-\sin\left(2\cos\left(\tan^{4}3x\right)\right)\cdot\left(\sin\left(\tan^{4}3x\right)\right)\cdot4\tan^{3}3x\cdot(\tan3x)'$
+
+		$\Rightarrow y'=-\sin\left(2\cos\left(\tan^{4}3x\right)\right)\cdot\left(\sin\left(\tan^{4}3x\right)\right)\cdot4\tan^{3}3x\cdot\left(1+\tan^{2}3x\right)\cdot(3x)'$
+
+		$\Rightarrow y'=-\sin\left(2\cos\left(\tan^{4}3x\right)\right)\cdot\left(\sin\left(\tan^{4}3x\right)\right)\cdot4\tan^{3}3x\cdot\left(1+\tan^{2}3x\right)\cdot3$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-26-TN
+	% Mức: NB
+	Hàm số $y=\sqrt{\cot2x}$ có đạo hàm là
+	\choice
+	{$y'=\dfrac{1+\cot^{2}2x}{\sqrt{\cot2x}}$}
+	{\True $y'=\dfrac{-\left(1+\cot^{2}2x\right)}{\sqrt{\cot2x}}$}
+	{$y'=\dfrac{1+\tan^{2}2x}{\sqrt{\cot2x}}$}
+	{$y'=\dfrac{-\left(1+\tan^{2}2x\right)}{\sqrt{\cot2x}}$}
+	\loigiai{
+		Ta có $y'=\dfrac{(\cot2x)'}{2\sqrt{\cot2x}}=\dfrac{-2\left(1+\cot^{2}2x\right)}{2\sqrt{\cot2x}}=\dfrac{-\left(1+\cot^{2}2x\right)}{\sqrt{\cot2x}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-27-TN
+	% Mức: NB
+	Hàm số $y=\tan x-\cot x$ có đạo hàm là
+	\choice
+	{$y'=\dfrac{1}{\sin^{2}2x}$}
+	{$y'=\dfrac{4}{\cos^{2}2x}$}
+	{\True $y'=\dfrac{4}{\sin^{2}2x}$}
+	{$y'=\dfrac{1}{\cos^{2}2x}$}
+	\loigiai{
+		Ta có $y'=(\tan x-\cot x)'=\dfrac{1}{\cos^{2}x}+\dfrac{1}{\sin^{2}x}=\dfrac{1}{\cos^{2}x\cdot\sin^{2}x}=\dfrac{4}{\sin^{2}2x}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-28-TN
+	% Mức: NB
+	Hàm số $y=\tan^{2}\dfrac{x}{2}$ có đạo hàm là
+	\choice
+	{\True $y'=\dfrac{\tan\dfrac{x}{2}}{\cos^{2}\dfrac{x}{2}}$}
+	{$y'=\dfrac{2\sin\dfrac{x}{2}}{\cos^{2}\dfrac{x}{2}}$}
+	{$y'=\dfrac{\sin\dfrac{x}{2}}{2\cos^{3}\dfrac{x}{2}}$}
+	{$y'=\tan^{3}\dfrac{x}{2}$}
+	\loigiai{
+		Ta có $y'=2\tan\dfrac{x}{2}\cdot\left(\tan\dfrac{x}{2}\right)'=\dfrac{\tan\dfrac{x}{2}}{\cos^{2}\dfrac{x}{2}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-29-TN
+	% Mức: TH
+	Cho hàm số $y=\dfrac{\sin x-\cos x}{\sin x+\cos x}$. Trong các khẳng định sau, khẳng định nào đúng?
+	\choice
+	{$y'=\dfrac{\cos x-\sin x}{\cos x+\sin x}$}
+	{$y'=\dfrac{\cos x+\sin x}{\cos x-\sin x}$}
+	{\True $y'=\dfrac{2}{(\sin x+\cos x)^{2}}$}
+	{$y'=\dfrac{\sin x}{(\sin x+\cos x)^{2}}$}
+	\loigiai{
+		Ta có $y'=\dfrac{(\sin x-\cos x)'(\sin x+\cos x)-(\sin x-\cos x)(\sin x+\cos x)'}{(\sin x+\cos x)^{2}}$
+
+		$=\dfrac{(\cos x-(-\sin x))(\sin x+\cos x)-(\sin x-\cos x)(\cos x-\sin x)}{(\sin x+\cos x)^{2}}$
+
+		$=\dfrac{(\sin x+\cos x)^{2}+(\sin x-\cos x)^{2}}{(\sin x+\cos x)^{2}}$
+
+		$=\dfrac{\left(\sin^{2}x+2\sin x\cdot\cos x+\cos^{2}x\right)+\left(\sin^{2}x-2\sin x\cdot\cos x+\cos^{2}x\right)}{(\sin x+\cos x)^{2}}$
+
+		$=\dfrac{2}{(\sin x+\cos x)^{2}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-30-TN
+	% Mức: NB
+	Tính đạo hàm $y=\sqrt{\cos6x}$.
+	\choice
+	{$y'=\dfrac{3\sin6x}{2\sqrt{\cos6x}}$}
+	{$y'=\dfrac{-3\sin6x}{2\sqrt{\cos6x}}$}
+	{$y'=\dfrac{3\sin6x}{\sqrt{\cos6x}}$}
+	{\True $y'=\dfrac{-3\sin6x}{\sqrt{\cos6x}}$}
+	\loigiai{
+		Ta có $y'=\left(\sqrt{\cos6x}\right)'=\dfrac{(\cos6x)'}{2\sqrt{\cos6x}}=\dfrac{-6\sin6x}{2\sqrt{\cos6x}}=\dfrac{-3\sin6x}{\sqrt{\cos6x}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-31-TN
+	% Mức: NB
+	Đạo hàm của hàm số $y=x^{2}\tan x+\sqrt{x}$ là
+	\choice
+	{$y'=2x\tan x+\dfrac{1}{2\sqrt{x}}$}
+	{$\dfrac{2}{3}$}
+	{\True $y'=2x\tan x+\dfrac{x^{2}}{\cos^{2}x}+\dfrac{1}{2\sqrt{x}}$}
+	{$y'=2x\tan x+\dfrac{x^{2}}{\cos^{2}x}+\dfrac{1}{\sqrt{x}}$}
+	\loigiai{
+		Ta có $y'=\left(x^{2}\right)'\tan x+(\tan x)'\cdot x^{2}+\left(\sqrt{x}\right)'=2x\tan x+\dfrac{x^{2}}{\cos^{2}x}+\dfrac{1}{2\sqrt{x}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-32-TN
+	% Mức: TH
+	Cho hàm $f(x)$ thỏa mãn $f(\sin x+1)+f(\cos x)=\cos^{2}\left(x-\dfrac{\pi}{4}\right)$. Giá trị của $f'(1)$ là
+	\choice
+	{$\dfrac{\sqrt{3}}{2}$}
+	{$\dfrac{\sqrt{2}}{2}$}
+	{2}
+	{\True 1}
+	\loigiai{
+		Ta có $f(\sin x+1)+f(\cos x)=\cos^{2}\left(x-\dfrac{\pi}{4}\right)$, đạo hàm 2 vế ta được
+
+		$\cos x\cdot f'(\sin x+1)-\sin xf'(\cos x)=-2\cos\left(x-\dfrac{\pi}{4}\right)\cdot\sin\left(x-\dfrac{\pi}{4}\right)$
+
+		$\Leftrightarrow\cos x\cdot f'(\sin x+1)-\sin xf'(\cos x)=-\sin\left(2x-\dfrac{\pi}{2}\right)(*)$
+
+		Thay $x=0$ vào phương trình (*), ta được $f'(1)=-\sin\left(-\dfrac{\pi}{2}\right)\Leftrightarrow f'(1)=1$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-33-TN
+	% Mức: TH
+	Tìm đạo hàm của hàm số $y=\cos\left(\tan^{2}x\right)$.
+	\choice
+	{$y'=2\tan x\cdot\left(\tan^{2}x+1\right)\cdot\sin\left(\tan^{2}x\right)$}
+	{$y'=2\tan x\cdot\sin\left(\tan^{2}x\right)$}
+	{\True $y'=-2\tan x\cdot\left(\tan^{2}x+1\right)\cdot\sin\left(\tan^{2}x\right)$}
+	{$y'=2\left(\tan^{2}x+1\right)\cdot\sin\left(\tan^{2}x\right)$}
+	\loigiai{
+		$y'=-\left(\tan^{2}x\right)'\cdot\sin\left(\tan^{2}x\right)=-2(\tan x)'\cdot\tan x\cdot\sin\left(\tan^{2}x\right)$
+
+		$=-2\cdot\dfrac{1}{\cos^{2}x}\cdot\tan x\cdot\sin\left(\tan^{2}x\right)=-2\tan x\cdot\left(\tan^{2}x+1\right)\cdot\sin\left(\tan^{2}x\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D2-34-TN
+	% Mức: TH
+	Đạo hàm của hàm số $y=\sqrt{2+\tan\left(x+\dfrac{1}{x}\right)}$ là
+	\choice
+	{$y'=\dfrac{1}{2\sqrt{2+\tan\left(x+\dfrac{1}{x}\right)}}$}
+	{$y'=\dfrac{1+\tan^{2}\left(x+\dfrac{1}{x}\right)}{2\sqrt{2+\tan\left(x+\dfrac{1}{x}\right)}}$}
+	{\True $y'=\dfrac{1+\tan^{2}\left(x+\dfrac{1}{x}\right)}{2\sqrt{2+\tan\left(x+\dfrac{1}{x}\right)}}\cdot\left(1-\dfrac{1}{x^{2}}\right)$}
+	{$y'=\dfrac{1+\tan^{2}\left(x+\dfrac{1}{x}\right)}{2\sqrt{2+\tan\left(x+\dfrac{1}{x}\right)}}\cdot\left(1+\dfrac{1}{x^{2}}\right)$}
+	\loigiai{
+		Ta có $y'=\dfrac{\left[2+\tan\left(x+\dfrac{1}{x}\right)\right]'}{2\sqrt{2+\tan\left(x+\dfrac{1}{x}\right)}}=\dfrac{1+\tan^{2}\left(x+\dfrac{1}{x}\right)}{2\sqrt{2+\tan\left(x+\dfrac{1}{x}\right)}}\cdot\left(x+\dfrac{1}{x}\right)'=\dfrac{1+\tan^{2}\left(x+\dfrac{1}{x}\right)}{2\sqrt{2+\tan\left(x+\dfrac{1}{x}\right)}}\cdot\left(1-\dfrac{1}{x^{2}}\right)$
+	}
+\end{ex}

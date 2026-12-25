@@ -1,0 +1,407 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 16. Giới hạn của hàm số · Tìm giới hạn một bên và giới hạn vô cùng
+% Số câu: 20
+
+\section{Tìm giới hạn một bên và giới hạn vô cùng}
+
+\begin{ex}
+	% ID: T11C5B16-D5-01-TN
+	% Mức: TH
+	Kết quả $\lim\limits_{x\to0^{-}} \left(\dfrac{1}{x^{2}}-\dfrac{2}{x^{3}}\right)$ là
+	\choice
+	{$-\infty$}
+	{0}
+	{\True $+\infty$}
+	{không tồn tại}
+	\loigiai{
+		Cách 1:
+
+		Ta có $\lim\limits_{x\to0^{-}} \left(\dfrac{1}{x^{2}}-\dfrac{2}{x^{3}}\right)=\lim\limits_{x\to0^{-}} \dfrac{1}{x^{2}}-\lim\limits_{x\to0^{-}} \dfrac{2}{x^{3}}=+\infty$.
+
+		Cách 2:
+
+		(Sử dụng $MTCT$)
+
+		Nhập hàm số $f(x)=\left(\dfrac{1}{x^{2}}-\dfrac{2}{x^{3}}\right)$.
+
+		Vì $x\to0^{-}$ nên nhập $CALC\ x=-\dfrac{1}{10^{11}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-02-TN
+	% Mức: TH
+	Kết quả $\lim\limits_{x\to1^{+}} \dfrac{\sqrt{x^{3}-x^{2}}}{\sqrt{x-1}+1-x}$ là
+	\choice
+	{$-1$}
+	{0}
+	{\True 1}
+	{$+\infty$}
+	\loigiai{
+		Cách 1:
+
+		Ta có $\lim\limits_{x\to1^{+}} \dfrac{\sqrt{x^{3}-x^{2}}}{\sqrt{x-1}+1-x}=\lim\limits_{x\to1^{+}} \dfrac{x\sqrt{x-1}}{\sqrt{x-1}+1-x}=\lim\limits_{x\to1^{+}} \dfrac{x}{1-\sqrt{x-1}}=1$.
+
+		Cách 2:
+
+		(Sử dụng $MTCT$)
+
+		Nhập hàm số $f(x)=\dfrac{\sqrt{x^{3}-x^{2}}}{\sqrt{x-1}+1-x}$.
+
+		Vì $x\to1^{+}$ nên nhập $CALC\ x=1+\dfrac{1}{10^{11}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-03-TN
+	% Mức: TH
+	Kết quả đúng của $\lim\limits_{x\to1^{+}} \dfrac{x^{2}-x+1}{x^{2}-1}$ bằng
+	\choice
+	{$-\infty$}
+	{$-1$}
+	{1}
+	{\True $+\infty$}
+	\loigiai{
+		Cách 1:
+
+		Ta có $\lim\limits_{x\to1^{+}} \dfrac{x^{2}-x+1}{x^{2}-1}=+\infty$.
+
+		Cách 2:
+
+		(Sử dụng $MTCT$)
+
+		Nhập hàm số $f(x)=\dfrac{x^{2}-x+1}{x^{2}-1}$.
+
+		Vì $x\to1^{+}$ nên nhập $CALC\ x=1+\dfrac{1}{10^{11}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-04-TN
+	% Mức: TH
+	Giá trị đúng của $\lim\limits_{x\to3} \dfrac{|x-3|}{x-3}$ bằng
+	\choice
+	{\True không tồn tại}
+	{0}
+	{1}
+	{$+\infty$}
+	\loigiai{
+		Cách 1:
+
+		Ta có $\lim\limits_{x\to3^{+}} \dfrac{|x-3|}{x-3}=\lim\limits_{x\to3^{+}} \dfrac{x-3}{x-3}=1$.
+
+		Mặt khác $\lim\limits_{x\to3^{-}} \dfrac{|x-3|}{x-3}=\lim\limits_{x\to3^{-}} \dfrac{3-x}{x-3}=-1$.
+
+		Do $\lim\limits_{x\to3^{+}} \dfrac{|x-3|}{x-3}\ne\lim\limits_{x\to3^{-}} \dfrac{|x-3|}{x-3}$. Nên không tồn tại giới hạn.
+
+		Cách 2:
+
+		(Sử dụng $MTCT$)
+
+		Nhập hàm số $f(x)=\dfrac{|x-3|}{x-3}$.
+
+		Vì $x\to3^{+}$ nên nhập $CALC\ x=3+\dfrac{1}{10^{11}}$.
+
+		Vì $x\to3^{-}$ nên nhập $CALC\ x=3-\dfrac{1}{10^{11}}$.
+
+		Hai giá trị không gần nhau nên không tồn tại giới hạn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-05-TN
+	% Mức: TH
+	Giới hạn $A=\lim\limits_{x\to+\infty} \left(\sqrt{x^{2}-x+1}-2x\right)$ kết quả bằng
+	\choice
+	{$+\infty$}
+	{\True $-\infty$}
+	{$-\dfrac{1}{2}$}
+	{0}
+	\loigiai{
+		Cách 1:
+
+		Ta có $\lim\limits_{x\to+\infty} \left(\sqrt{x^{2}-x+1}-2x\right)=\lim\limits_{x\to+\infty} \dfrac{-3x^{2}-x+1}{\sqrt{x^{2}-x+1}+2x}=\lim\limits_{x\to+\infty} \dfrac{-3-\dfrac{1}{x}+\dfrac{1}{x^{2}}}{\sqrt{\dfrac{1}{x^{2}}-\dfrac{1}{x^{3}}+\dfrac{1}{x^{4}}}+\dfrac{2}{x}}=-\infty$.
+
+		Cách 2:
+
+		(Sử dụng $MTCT$)
+
+		Nhập hàm số $f(x)=\left(\sqrt{x^{2}-x+1}-2x\right)$.
+
+		Vì $x\to+\infty$ nên nhập $CALC\ x=10^{10}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-06-TN
+	% Mức: TH
+	Giới hạn $B=\lim\limits_{x\to-\infty} \left(2x+\sqrt{4x^{4}-x+1}\right)$ có kết quả là
+	\choice
+	{\True $+\infty$}
+	{$-\infty$}
+	{$\dfrac{1}{4}$}
+	{0}
+	\loigiai{
+		Cách 1:
+
+		Ta có $B=\lim\limits_{x\to-\infty} \left(2x+\sqrt{4x^{4}-x+1}\right)=\lim\limits_{x\to-\infty} \dfrac{-4x^{4}+4x^{2}+x-1}{2x-\sqrt{4x^{4}-x+1}}=\lim\limits_{x\to-\infty} \dfrac{-4+\dfrac{1}{x^{2}}+\dfrac{1}{x^{3}}-\dfrac{1}{x^{4}}}{\dfrac{2}{x^{3}}-\sqrt{\dfrac{4}{x^{4}}-\dfrac{1}{x^{7}}+\dfrac{1}{x^{8}}}}=+\infty$.
+
+		Cách 2:
+
+		(Sử dụng $MTCT$)
+
+		Nhập hàm số $f(x)=\left(2x+\sqrt{4x^{4}-x+1}\right)$.
+
+		Vì $x\to-\infty$ nên nhập $CALC\ x=-10^{10}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-07-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\dfrac{1}{x^{3}-1}-\dfrac{1}{x-1}$. Tìm $\lim\limits_{x\to1^{+}} f(x)$.
+	\choice
+	{\True $-\infty$}
+	{$-\dfrac{2}{3}$}
+	{$\dfrac{2}{3}$}
+	{$+\infty$}
+	\loigiai{
+		Cách 1:
+
+		Ta có $\lim\limits_{x\to1^{+}} \left(\dfrac{1}{x^{3}-1}-\dfrac{1}{x-1}\right)=\lim\limits_{x\to1^{+}} \dfrac{1}{x-1}\left(\dfrac{1}{x^{2}+x+1}-1\right)=\lim\limits_{x\to1^{+}} \dfrac{-2}{3(x-1)}=-\infty$.
+
+		Cách 2:
+
+		(Sử dụng $MTCT$)
+
+		Nhập hàm số $f(x)=\dfrac{1}{x^{3}-1}-\dfrac{1}{x-1}$.
+
+		Vì $x\to1^{+}$ nên nhập $CALC\ x=1+\dfrac{1}{10^{10}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-08-TN
+	% Mức: TH
+	Giới hạn $B=\lim\limits_{x\to-\infty} x\left(\sqrt{4x^{2}+1}-x\right)$ bằng
+	\choice
+	{$+\infty$}
+	{\True $-\infty$}
+	{$\dfrac{1}{4}$}
+	{0}
+	\loigiai{
+		Cách 1:
+
+		Ta có $B=\lim\limits_{x\to-\infty} x\left(\sqrt{4x^{2}+1}-x\right)=\lim\limits_{x\to-\infty} \dfrac{x\left(3x^{2}+1\right)}{\sqrt{4x^{2}+1}+x}=\lim\limits_{x\to-\infty} \dfrac{3+\dfrac{1}{x^{2}}}{-\sqrt{\dfrac{4}{x^{4}}+\dfrac{1}{x^{6}}}+\dfrac{1}{x^{2}}}=-\infty$.
+
+		Cách 2:
+
+		(Sử dụng $MTCT$)
+
+		Nhập hàm số $f(x)=x\left(\sqrt{4x^{2}+1}-x\right)$.
+
+		Vì $x\to-\infty$ nên nhập $CALC\ x=-10^{10}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-09-TN
+	% Mức: TH
+	Tìm $\lim\limits_{x\to(-2)^{-}} f(x)$ với $f(x)=\heva{&2x^{2}-3,\text{ khi }|x|<2\\&5,\text{ khi }|x|=2\\&3x-1,\text{ khi }|x|>2}$.
+	\choice
+	{Không tồn tại}
+	{$-\infty$}
+	{5}
+	{\True $-7$}
+	\loigiai{
+		Với $f(x)=\heva{&2x^{2}-3,\text{ khi }|x|<2\\&5,\text{ khi }|x|=2\\&3x-1,\text{ khi }|x|>2}$. Ta có $\lim\limits_{x\to(-2)^{-}} f(x)=\lim\limits_{x\to(-2)^{-}} (3x-1)=-7$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-10-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\dfrac{x^{2}+1}{1-x},\text{ khi }x<1\\&\sqrt{2x-2},\text{ khi }x\ge1}$. Khi đó $\lim\limits_{x\to1^{-}} f(x)$ bằng
+	\choice
+	{0}
+	{2}
+	{$-\infty$}
+	{\True $+\infty$}
+	\loigiai{
+		Với hàm số $f(x)=\heva{&\dfrac{x^{2}+1}{1-x},\text{ khi }x<1\\&\sqrt{2x-2},\text{ khi }x\ge1}$. Khi đó $\lim\limits_{x\to1^{-}} f(x)=\lim\limits_{x\to1^{-}} \dfrac{x^{2}+1}{1-x}=+\infty$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-11-TN
+	% Mức: TH
+	Cho $f(x)=\heva{&\sqrt{4-x^{2}},\text{ khi }-2\le x\le2\\&\dfrac{x^{2}-4}{x-2},\text{ khi }x>2}$. Giá trị của $\lim\limits_{x\to-2^{+}} f(x)$ là
+	\choice
+	{\True 0}
+	{4}
+	{$+\infty$}
+	{không tồn tại}
+	\loigiai{
+		Với hàm số $f(x)=\heva{&\sqrt{4-x^{2}},\text{ khi }-2\le x\le2\\&\dfrac{x^{2}-4}{x-2},\text{ khi }x>2}$. Khi đó $\lim\limits_{x\to-2^{+}} f(x)=\lim\limits_{x\to-2^{+}} \sqrt{4-x^{2}}=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-12-TN
+	% Mức: TH
+	Giá trị thực của tham số $a$ để hàm số $f(x)=\heva{&\sqrt{x-2}+3,\text{ khi }x\ge2\\&ax-1,\text{ khi }x<2}$ tồn tại $\lim\limits_{x\to2} f(x)$ là
+	\choice
+	{\True 2}
+	{3}
+	{4}
+	{1}
+	\loigiai{
+		Ta có $\heva{&\lim\limits_{x\to2^{+}} f(x)=\lim\limits_{x\to2^{+}} \left(\sqrt{x-2}+3\right)=3\\&\lim\limits_{x\to2^{-}} f(x)=\lim\limits_{x\to2^{-}} (ax-1)=2a-1}$
+
+		Vậy để tồn tại $\lim\limits_{x\to2} f(x)$ thì $\lim\limits_{x\to2^{+}} f(x)=\lim\limits_{x\to2^{-}} f(x)$
+
+		$\Leftrightarrow3=2a-1$
+
+		$\Leftrightarrow a=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-13-TN
+	% Mức: TH
+	Giá trị thực của tham số $m$ để hàm số $f(x)=\heva{&m-3\text{ khi }x<1\\&2m-13\text{ khi }x=1\\&1-\sqrt{7x^{2}+2}\text{ khi }x>1}$ tồn tại $\lim\limits_{x\to1} f(x)$ là
+	\choice
+	{\True không tồn tại}
+	{$m=1$}
+	{$m=5$}
+	{$m=\dfrac{11}{2}$}
+	\loigiai{
+		Ta có $\heva{&\lim\limits_{x\to1^{+}} f(x)=\lim\limits_{x\to1^{+}} \left(1-\sqrt{7x^{2}+2}\right)=-2\\&\lim\limits_{x\to1^{-}} f(x)=\lim\limits_{x\to1^{-}} (m-3)=m-3\\&f(1)=2m-13}$
+
+		Để tồn tại $\lim\limits_{x\to1} f(x)$ thì $\lim\limits_{x\to1^{+}} f(x)=\lim\limits_{x\to1^{-}} f(x)=f(1)\Leftrightarrow-2=m-3=2m-13$.
+
+		Vậy không tồn tại $m$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-14-TN
+	% Mức: TH
+	Tìm các giá trị thực của tham số $b$ để hàm số $f(x)=\heva{&\sqrt{\dfrac{x^{2}+1}{x^{3}-x+6}},\text{ khi }x>3\\&b+\sqrt{3},\text{ khi }x\le3}$ có giới hạn tại $x=3$.
+	\choice
+	{$\sqrt{3}$}
+	{$-\sqrt{3}$}
+	{$\dfrac{2\sqrt{3}}{3}$}
+	{\True $-\dfrac{2\sqrt{3}}{3}$}
+	\loigiai{
+		Ta có $\heva{&\lim\limits_{x\to3^{+}} f(x)=\lim\limits_{x\to3^{+}} \sqrt{\dfrac{x^{2}+1}{x^{3}-x+6}}=\sqrt{\dfrac{1}{3}}\\&\lim\limits_{x\to3^{-}} f(x)=\lim\limits_{x\to3^{-}} \left(b+\sqrt{3}\right)=b+\sqrt{3}}$
+
+		Vậy để tồn tại $\lim\limits_{x\to3} f(x)$ thì $\lim\limits_{x\to3^{+}} f(x)=\lim\limits_{x\to3^{-}} f(x)\Leftrightarrow\sqrt{\dfrac{1}{3}}=b+\sqrt{3}\Leftrightarrow b=-\dfrac{2\sqrt{3}}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-15-TN
+	% Mức: TH
+	Các giá trị thực của tham số $m$ để hàm số $h(x)=\heva{&\dfrac{x^{3}+1}{x+1},\text{ khi }x<-1\\&mx^{2}-x+m^{2},\text{ khi }x\ge-1}$ có giới hạn tại $x=-1$ là
+	\choice
+	{$m=-1;m=2$}
+	{$m=-1;m=-2$}
+	{\True $m=1;m=-2$}
+	{$m=1;m=2$}
+	\loigiai{
+		Ta có $\heva{&\lim\limits_{x\to-1^{+}} f(x)=\lim\limits_{x\to-1^{+}} \left(mx^{2}-x+m^{2}\right)=m^{2}+m+1\\&\lim\limits_{x\to-1^{-}} f(x)=\lim\limits_{x\to-1^{-}} \left(\dfrac{x^{3}+1}{x+1}\right)=\lim\limits_{x\to-1^{-}} \left(x^{2}-x+1\right)=3}$
+
+		Vậy để tồn tại $\lim\limits_{x\to-1} f(x)$ thì $\lim\limits_{x\to-1^{+}} f(x)=\lim\limits_{x\to-1^{-}} f(x)$
+
+		$\Leftrightarrow m^{2}+m+1=3\Leftrightarrow m=1;m=-2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-16-TN
+	% Mức: TH
+	Giá trị thực của tham số $m$ để hàm số $f(x)=\heva{&\dfrac{3-x}{\sqrt{x+1}-2},\text{ khi }x>3\\&m\text{ khi }x\le3}$ có giới hạn $\lim\limits_{x\to3} f(x)$ là bao nhiêu?
+	\choice
+	{$m=-1$}
+	{$m=4$}
+	{\True $m=-4$}
+	{$m=1$}
+	\loigiai{
+		Ta có $\heva{&\lim\limits_{x\to3^{+}} f(x)=\lim\limits_{x\to3^{+}} \dfrac{3-x}{\sqrt{x+1}-2}=\lim\limits_{x\to3^{+}} \dfrac{(3-x)\left(\sqrt{x+1}+2\right)}{x-3}=-4\\&\lim\limits_{x\to3^{-}} f(x)=\lim\limits_{x\to3^{-}} m=m}$
+
+		Vậy để tồn tại $\lim\limits_{x\to3} f(x)$ thì $\lim\limits_{x\to3^{+}} f(x)=\lim\limits_{x\to3^{-}} f(x)\Leftrightarrow m=-4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-17-TN
+	% Mức: TH
+	Các giá trị thực của tham số $a$ để hàm số $f(x)=\heva{&\dfrac{\sqrt[3]{3x+2}-2}{x-2}\text{ khi }x>2\\&ax+\dfrac{1}{4}\text{ khi }x\le2}$ có giới hạn $\lim\limits_{x\to2} f(x)$ là bao nhiêu?
+	\choice
+	{\True $a=0$}
+	{$a=3$}
+	{$a=2$}
+	{$a=1$}
+	\loigiai{
+		Ta có $\heva{&\lim\limits_{x\to2^{+}} f(x)=\lim\limits_{x\to2^{+}} \dfrac{\sqrt[3]{3x+2}-2}{x-2}=\lim\limits_{x\to2^{+}} \dfrac{3(x-2)}{(x-2)\left(\sqrt[3]{(3x+2)^{2}}+2\sqrt[3]{3x+2}+4\right)}=\dfrac{1}{4}\\&\lim\limits_{x\to2^{-}} f(x)=\lim\limits_{x\to2^{-}} \left(ax+\dfrac{1}{4}\right)=2a+\dfrac{1}{4}}$
+
+		Vậy để tồn tại $\lim\limits_{x\to2} f(x)$ thì $\lim\limits_{x\to2^{+}} f(x)=\lim\limits_{x\to2^{-}} f(x)$
+
+		$\Leftrightarrow2a+\dfrac{1}{4}=\dfrac{1}{4}\Leftrightarrow a=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-18-TN
+	% Mức: TH
+	Gọi $S$ là tập hợp các giá trị của tham số $a$ để hàm số $f(x)=\heva{&a^{2}x^{2}\text{ khi }x\le\sqrt{2}\\&(2-a)x^{2}\text{ khi }x>\sqrt{2}}$ có giới hạn tại $x=\sqrt{2}$. Tổng các giá trị của $S$ là
+	\choice
+	{3}
+	{0}
+	{1}
+	{\True $-1$}
+	\loigiai{
+		Ta có $\heva{&\lim\limits_{x\to\sqrt{2}^{+}} f(x)=\lim\limits_{x\to\sqrt{2}^{+}} (2-a)x^{2}=4-2a\\&\lim\limits_{x\to\sqrt{2}^{-}} f(x)=\lim\limits_{x\to\sqrt{2}^{-}} a^{2}x^{2}=2a^{2}}$
+
+		Để tồn tại $\lim\limits_{x\to\sqrt{2}} f(x)$ thì $\lim\limits_{x\to\sqrt{2}^{+}} f(x)=\lim\limits_{x\to\sqrt{2}^{-}} f(x)$
+
+		$\Leftrightarrow4-2a=2a^{2}$
+
+		$\Leftrightarrow\hoac{&a=1\\&a=-2}$.
+
+		Vậy tổng các giá trị của $S$ là $-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-19-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&x-2\text{ khi }x\le2\\&ax+b\text{ khi }2<x<6\\&x+4\text{ khi }x\ge6}$. Biết hàm số $f(x)$ có giới hạn tại $x=2$ và $x=6$. Hệ thức nào sau đây đúng?
+	\choice
+	{$2a-b=0$}
+	{\True $2a+b=0$}
+	{$a-2b=0$}
+	{$a+2b=0$}
+	\loigiai{
+		Vì hàm số có giới hạn tại $x=2$ và $x=6$ nên ta có $\heva{&\lim\limits_{x\to2^{+}} f(x)=\lim\limits_{x\to2^{-}} f(x)\\&\lim\limits_{x\to6^{+}} f(x)=\lim\limits_{x\to6^{-}} f(x)}\Leftrightarrow\heva{&2a+b=0\\&6a+b=10}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D5-20-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\dfrac{2\sqrt{x+1}-\sqrt[3]{8-x}}{x}\text{ khi }x\ge0\\&ax+b-1\text{ khi }-2<x<0\\&\dfrac{x^{2}-4}{x+2}\text{ khi }x\le-2}$. Tìm $a$, $b$ để hàm số cùng có giới hạn tại $x=-2$ và $x=0$.
+	\choice
+	{\True $a=\dfrac{61}{24},b=\dfrac{25}{12}$}
+	{$a=\dfrac{37}{24},b=\dfrac{1}{12}$}
+	{$a=\dfrac{61}{24},b=\dfrac{1}{12}$}
+	{$a=\dfrac{85}{24},b=\dfrac{25}{12}$}
+	\loigiai{
+		Để hàm số có giới hạn tại $x=-2$ và $x=0$ thì
+
+		$\heva{&\lim\limits_{x\to-2^{+}} (ax+b-1)=\lim\limits_{x\to-2^{-}} \dfrac{x^{2}-4}{x+2}\Leftrightarrow-2a+b-1=-4(1)\\&\lim\limits_{x\to0^{+}} \dfrac{2\sqrt{x+1}-\sqrt[3]{8-x}}{x}=\lim\limits_{x\to0^{-}} (ax+b-1)\Leftrightarrow b-1=\dfrac{13}{12}(2)}$. Từ (1) và (2) ta có $\heva{&-2a+b=-3\\&b-1=\dfrac{13}{12}}\Leftrightarrow\heva{&a=\dfrac{61}{24}\\&b=\dfrac{25}{12}}$.
+	}
+\end{ex}

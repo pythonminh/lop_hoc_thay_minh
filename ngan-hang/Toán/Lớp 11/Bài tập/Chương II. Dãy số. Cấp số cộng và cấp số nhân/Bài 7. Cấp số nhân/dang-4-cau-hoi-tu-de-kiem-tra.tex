@@ -1,0 +1,251 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 7. Cấp số nhân · Câu hỏi từ đề kiểm tra
+% Số câu: 16
+
+\section{Câu hỏi từ đề kiểm tra}
+
+\begin{ex}
+	% ID: T11C2B7-D4-01-TN
+	% Mức: NB
+	Trong các dãy số dưới đây, dãy số nào là cấp số nhân?
+	\choice
+	{Dãy số $\left(x_{n}\right)$, với $x_{n}=n^{2}$}
+	{\True Dãy số $\left(y_{n}\right)$, với $y_{n}=\left(\sqrt{5}\right)^{2n-3}$}
+	{Dãy số $\left(z_{n}\right)$, với $z_{n}=\dfrac{2}{n}$}
+	{Dãy số $\left(w_{n}\right)$, với $w_{n}=\dfrac{3^{n}+1}{3^{n+1}}$}
+	\loigiai{
+		$\dfrac{y_{n+1}}{y_n}=\dfrac{(\sqrt5)^{2n-1}}{(\sqrt5)^{2n-3}}=(\sqrt5)^2=5$ không đổi nên $(y_n)$ là cấp số nhân với công bội $q=5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D4-02-TN
+	% Mức: NB
+	Cho cấp số nhân có $u_{2}=2,u_{3}=6$. Công bội của cấp số nhân đó là
+	\choice
+	{$q=2$}
+	{$q=\dfrac{1}{2}$}
+	{\True $q=3$}
+	{$q=18$}
+	\loigiai{
+		$q=\dfrac{u_3}{u_2}=\dfrac62=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D4-03-TN
+	% Mức: NB
+	Một cấp số nhân có $n$ số hạng. Biết $u_{1}=7,q=2$ và $u_{n}=1\,792$. Tổng $n$ số hạng đầu tiên bằng
+	\choice
+	{5377}
+	{\True 3577}
+	{5737}
+	{3775}
+	\loigiai{
+		$u_n=7\cdot2^{n-1}=1\,792\Leftrightarrow2^{n-1}=256\Leftrightarrow n=9$.
+
+		$S_9=\dfrac{7(2^9-1)}{2-1}=3577$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D4-04-TN
+	% Mức: TH
+	Một người gửi số tiền 100 triệu đồng vào một ngân hàng với lãi suất 7\%/năm. Biết rằng nếu không rút tiền khỏi ngân hàng thì cứ sau mỗi năm số tiền lãi được nhập vào vốn ban đầu (người ta gọi đó là lãi kép). Giả sử trong khoảng thời gian gửi, người gửi không rút tiền ra và lãi suất không thay đổi, hỏi sau 10 năm thì tổng số tiền cả vốn lẫn lãi mà người gửi nhận được gần nhất với số tiền nào trong các số tiền dưới đây?
+	\choice
+	{\True $196\,715\,000$ đồng}
+	{$196\,716\,000$ đồng}
+	{$183\,845\,000$ đồng}
+	{$183\,846\,000$ đồng}
+	\loigiai{
+		Số tiền cả vốn lẫn lãi sau mỗi năm lập thành cấp số nhân với công bội $1{,}07$.
+
+		Sau 10 năm số tiền là $100\cdot1{,}07^{10}\approx196{,}715$ triệu đồng, gần nhất với $196\,715\,000$ đồng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D4-05-TN
+	% Mức: NB
+	Cho cấp số nhân $\left(u_{n}\right)$ có $u_{1}=3,u_{2}=-6$. Giá trị $u_{3}$ là
+	\choice
+	{\True $u_{3}=12$}
+	{$u_{3}=-12$}
+	{$u_{3}=-18$}
+	{$u_{3}=18$}
+	\loigiai{
+		$q=\dfrac{u_2}{u_1}=-2$ nên $u_3=u_2\cdot q=(-6)\cdot(-2)=12$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D4-06-TN
+	% Mức: NB
+	Cho cấp số nhân $\left(u_{n}\right)$ có $u_{n}=81,u_{n+1}=9$. Công bội của cấp số nhân đó là
+	\choice
+	{$q=-\dfrac{1}{9}$}
+	{$q=9$}
+	{$q=-9$}
+	{\True $q=\dfrac{1}{9}$}
+	\loigiai{
+		$q=\dfrac{u_{n+1}}{u_n}=\dfrac{9}{81}=\dfrac19$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D4-07-TN
+	% Mức: NB
+	Tứ giác $ABCD$ có số đo các góc lập thành một cấp số nhân theo thứ tự $A$, $B$, $C$, $D$. Biết rằng số đo góc $C$ gấp bốn lần số đo góc $A$. Số đo góc $A$ của tứ giác đó bằng
+	\choice
+	{\True $24^\circ$}
+	{$48^\circ$}
+	{$144^\circ$}
+	{$72^\circ$}
+	\loigiai{
+		Gọi số đo góc $A$ là $u_1$ và công bội là $q>0$. Từ $C=4A$ suy ra $q^2=4$, $q=2$.
+
+		Tổng bốn góc: $u_1(1+2+4+8)=360^\circ\Leftrightarrow u_1=24^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D4-08-TN
+	% Mức: NB
+	Cho dãy số $1;\dfrac{1}{2};\dfrac{1}{4};\dfrac{1}{8};\dfrac{1}{16}$;... Khẳng định nào sau đây sai?
+	\choice
+	{Dãy số là cấp số nhân có $u_{1}=1;q=\dfrac{1}{2}$}
+	{Số hạng tổng quát của dãy số là $u_{n}=\dfrac{1}{2^{n-1}}$}
+	{\True Số hạng tổng quát của dãy số là $u_{n}=\dfrac{1}{2^{n}}$}
+	{Dãy số $(u_n)$ là dãy số giảm}
+	\loigiai{
+		Dãy số là cấp số nhân có $u_1=1$, $q=\dfrac12$ nên $u_n=\dfrac{1}{2^{n-1}}$.
+
+		Vậy khẳng định $u_n=\dfrac{1}{2^n}$ là sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D4-09-TN
+	% Mức: NB
+	Cho cấp số nhân $\left(u_{n}\right)$ với $u_{1}=-\dfrac{1}{2};u_{7}=-32$. Công bội $q$ của dãy số là
+	\choice
+	{$q=\pm\dfrac{1}{2}$}
+	{\True $q=\pm2$}
+	{$q=\pm4$}
+	{$q=\pm1$}
+	\loigiai{
+		$u_7=u_1q^6\Leftrightarrow-32=-\dfrac12q^6\Leftrightarrow q^6=64\Leftrightarrow q=\pm2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D4-10-TN
+	% Mức: NB
+	Cho cấp số nhân $\dfrac{-1}{5};a;\dfrac{-1}{125}$. Giá trị của $a$ là
+	\choice
+	{$a=\pm\dfrac{1}{\sqrt{5}}$}
+	{\True $a=\pm\dfrac{1}{25}$}
+	{$a=\pm\dfrac{1}{5}$}
+	{$a=\pm5$}
+	\loigiai{
+		Ba số lập thành cấp số nhân nên $a^2=\dfrac{-1}{5}\cdot\dfrac{-1}{125}=\dfrac{1}{625}\Leftrightarrow a=\pm\dfrac{1}{25}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D4-11-TN
+	% Mức: NB
+	Trong các dãy số sau, dãy số nào là cấp số nhân?
+	\choice
+	{1; 2; 4; 6}
+	{1; 3; 12; 60}
+	{\True $-1;4;-16;64$}
+	{$-1;-5;-25;125$}
+	\loigiai{
+		Dãy $-1;4;-16;64$ có $\dfrac{4}{-1}=\dfrac{-16}{4}=\dfrac{64}{-16}=-4$ nên là cấp số nhân với $q=-4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D4-12-TN
+	% Mức: TH
+	Cho cấp số nhân $\left(u_{n}\right)$ có $u_{1}=2$ và công bội $q=3$. Số nào sau đây không thuộc cấp số nhân $\left(u_{n}\right)$?
+	\choice
+	{6}
+	{18}
+	{\True 152}
+	{486}
+	\loigiai{
+		$u_n=2\cdot3^{n-1}$. Các số $6=u_2$, $18=u_3$, $486=u_6$ thuộc cấp số nhân.
+
+		$2\cdot3^{n-1}=152\Leftrightarrow3^{n-1}=76$ không có nghiệm nguyên dương nên $152$ không thuộc cấp số nhân.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D4-13-TN
+	% Mức: NB
+	Theo thống kê thì dân số Việt Nam vào năm 2017 là khoảng 93 triệu người. Với tỉ lệ tăng dân số hàng năm là $1{,}08\%$ và tỉ lệ này ổn định cho đến năm 2027 thì dân số nước ta lúc đó là khoảng bao nhiêu?
+	\choice
+	{\True $103{,}5$ triệu người}
+	{$102{,}4$ triệu người}
+	{$185{,}9$ triệu người}
+	{$200{,}8$ triệu người}
+	\loigiai{
+		Dân số các năm lập thành cấp số nhân với công bội $1{,}0108$.
+
+		Dân số năm 2027 là $93\cdot1{,}0108^{10}\approx103{,}5$ triệu người.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D4-14-TN
+	% Mức: NB
+	Cho cấp số nhân $\left(u_{n}\right)$ với $u_{1}=3;q=\dfrac{-1}{2}$. Số 222 là số hạng thứ mấy của $\left(u_{n}\right)$?
+	\choice
+	{Số hạng thứ 9}
+	{\True Không thuộc cấp số nhân đã cho}
+	{Số hạng thứ 11}
+	{Số hạng thứ 12}
+	\loigiai{
+		$u_n=3\cdot\left(-\dfrac12\right)^{n-1}=222\Leftrightarrow\left(-\dfrac12\right)^{n-1}=74$.
+
+		Vì $\left|\left(-\dfrac12\right)^{n-1}\right|\le1$ nên phương trình vô nghiệm. Vậy $222$ không thuộc cấp số nhân.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T11C2B7-D4-15-TL
+	% Mức: TH
+	Ba số $\dfrac{\sin\alpha}{6},\cos\alpha,\tan\alpha$ theo thứ tự lập thành một cấp số nhân, với $-\dfrac{\pi}{2}\le\alpha\le0$. Tính giá trị $\cos2\alpha$.
+	\loigiai{
+		Ba số $\dfrac{\sin\alpha}{6},\cos\alpha,\tan\alpha$ theo thứ tự lập thành một cấp số nhân nên
+
+		$\dfrac{\sin\alpha}{6}\cdot\tan\alpha=\cos^{2}\alpha\Leftrightarrow\sin^{2}\alpha=6\cos^{3}\alpha\Leftrightarrow6\cos^{3}\alpha+\cos^{2}\alpha-1=0$
+
+		$\Leftrightarrow\cos\alpha=\dfrac{1}{2}$
+
+		Ta có $\cos2\alpha=2\cos^{2}\alpha-1=-\dfrac{1}{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B7-D4-16-TL
+	% Mức: TH
+	Cho $a$, $b$, $c$ là các số thực theo thứ tự lập thành một cấp số nhân
+
+	Biết $\heva{&a+b+c=26\\&a^{2}+b^{2}+c^{2}=364}$. Tìm $b$.
+	\loigiai{
+		Vì $a$, $b$, $c$ theo thứ tự lập thành cấp số nhân nên $ac=b^2$.
+
+		Từ $a+c=26-b$ và $a^2+c^2=364-b^2$ ta có $(a+c)^2-2ac=364-b^2\Leftrightarrow(26-b)^2-2b^2=364-b^2$.
+
+		$\Leftrightarrow676-52b=364\Leftrightarrow b=6$.
+
+		Khi đó $a+c=20$, $ac=36$ nên $(a;c)=(2;18)$ hoặc $(18;2)$ (thoả mãn).
+
+		Vậy $b=6$.
+	}
+\end{bt}

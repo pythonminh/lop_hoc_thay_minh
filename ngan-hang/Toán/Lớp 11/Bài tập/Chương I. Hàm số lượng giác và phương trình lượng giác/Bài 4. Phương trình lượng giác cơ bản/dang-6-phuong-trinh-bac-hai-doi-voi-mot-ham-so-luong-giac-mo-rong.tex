@@ -1,0 +1,436 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
+% Bài: Bài 4. Phương trình lượng giác cơ bản · Phương trình bậc hai đối với một hàm số lượng giác (mở rộng)
+% Số câu: 21
+
+\section{Phương trình bậc hai đối với một hàm số lượng giác (mở rộng)}
+
+\begin{bt}
+	% ID: T11C1B4-D6-01-TL
+	% Mức: TH
+	Giải phương trình $3\sin^{2}2x+7\cos2x-3=0$.
+	\loigiai{
+		Ta có $3\sin^{2}2x+7\cos2x-3=0\Leftrightarrow3\left(1-\cos^{2}2x\right)+7\cos2x-3=0$
+
+		$\Leftrightarrow3\cos^{2}2x-7\cos2x=0\Leftrightarrow\cos2x(3\cos2x-7)=0\Leftrightarrow\hoac{&\cos2x=0\\&3\cos2x-7=0}$.
+
+		Trường hợp 1: $\cos2x=0\Leftrightarrow2x=\dfrac{\pi}{2}+k\pi\Leftrightarrow x=\dfrac{\pi}{4}+k\dfrac{\pi}{2},(k\in\mathbb{Z})$.
+
+		Trường hợp 2: $3\cos2x-7=0\Leftrightarrow\cos2x=\dfrac{7}{3}>1$ (loại).
+
+		Vậy phương trình đã cho có nghiệm $x=\dfrac{\pi}{4}+k\dfrac{\pi}{2},(k\in\mathbb{Z})$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C1B4-D6-02-TN
+	% Mức: TH
+	Phương trình $2\sin^{2}x+\sin x-3=0$ có nghiệm là
+	\choice
+	{$k\pi(k\in\mathbb{Z})$}
+	{$-\dfrac{\pi}{2}+k\pi(k\in\mathbb{Z})$}
+	{\True $\dfrac{\pi}{2}+k2\pi(k\in\mathbb{Z})$}
+	{$-\dfrac{\pi}{2}+k2\pi(k\in\mathbb{Z})$}
+	\loigiai{
+		Phương trình $2\sin^{2}x+\sin x-3=0$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$.
+
+		Đặt $t=\sin x,|t|\le1$. Ta có $2\sin^{2}x+\sin x-3=0\Leftrightarrow2t^{2}+t-3=0\Leftrightarrow\hoac{&t=1\\&t=\dfrac{-3}{2}}\Leftrightarrow t=1$ (do $|t|\le1$).
+
+		Với $t=1$, ta có $\sin x=1\Leftrightarrow x=\dfrac{\pi}{2}+k2\pi(k\in\mathbb{Z})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-03-TN
+	% Mức: TH
+	Với $k\in\mathbb{Z}$, phương trình $\cos^{2}x+2\cos x-3=0$ có nghiệm là
+	\choice
+	{\True $x=k2\pi$}
+	{$x=0$}
+	{$x=\dfrac{\pi}{2}+k2\pi$}
+	{Vô nghiệm}
+	\loigiai{
+		Phương trình $\cos^{2}x+2\cos x-3=0$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$.
+
+		Đặt $t=\cos x,|t|\le1$. Ta có $\cos^{2}x+2\cos x-3=0\Leftrightarrow t^{2}+2t-3=0\Leftrightarrow\hoac{&t=1\\&t=-3}\Leftrightarrow t=1$ (do $|t|\le1$).
+
+		Với $t=1$, ta có $\cos x=1\Leftrightarrow x=k2\pi(k\in\mathbb{Z})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-04-TN
+	% Mức: TH
+	Nghiệm dương bé nhất của phương trình $2\sin^{2}x+5\sin x-3=0$ là
+	\choice
+	{\True $x=\dfrac{\pi}{6}$}
+	{$x=\dfrac{\pi}{2}$}
+	{$x=\dfrac{3\pi}{2}$}
+	{$x=\dfrac{5\pi}{6}$}
+	\loigiai{
+		Phương trình $2\sin^{2}x+5\sin x-3=0$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$.
+
+		Đặt $t=\sin x,|t|\le1$. Ta có $2\sin^{2}x+5\sin x-3=0\Leftrightarrow2t^{2}+5t-3=0\Leftrightarrow\hoac{&t=\dfrac{1}{2}\\&t=-3}\Leftrightarrow t=\dfrac{1}{2}$ (do $|t|\le1$).
+
+		Với $t=\dfrac{1}{2}$, ta có $\sin x=\dfrac{1}{2}\Leftrightarrow\hoac{&x=\dfrac{\pi}{6}+k2\pi\\&x=\dfrac{5\pi}{6}+k2\pi}(k\in\mathbb{Z})$.
+
+		Vậy nghiệm dương bé nhất của phương trình là $x=\dfrac{\pi}{6}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-05-TN
+	% Mức: VD
+	Xét phương trình $3\cos^{2}x-2\cos x-4=0$ trên đoạn $[0;3\pi]$. Chọn câu trả lời đúng.
+	\choice
+	{\True Phương trình có 3 nghiệm}
+	{Phương trình có 4 nghiệm}
+	{Phương trình có 2 nghiệm}
+	{Phương trình vô nghiệm}
+	\loigiai{
+		Phương trình $3\cos^{2}x-2\cos x-4=0$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$.
+
+		Đặt $t=\cos x,|t|\le1$.
+
+		Ta có $3\cos^{2}x-2\cos x-4=0\Leftrightarrow3t^{2}-2t-4=0\Leftrightarrow\hoac{&t=\dfrac{1-\sqrt{13}}{3}\\&t=\dfrac{1+\sqrt{13}}{3}}\Leftrightarrow t=\dfrac{1-\sqrt{13}}{3}$ (do $|t|\le1$).
+
+		Với $t=\dfrac{1-\sqrt{13}}{3}$, ta có $\cos x=\dfrac{1-\sqrt{13}}{3}\Leftrightarrow\hoac{&x=\arccos\dfrac{1-\sqrt{13}}{3}+k2\pi\\&x=-\arccos\dfrac{1-\sqrt{13}}{3}+k2\pi}(k\in\mathbb{Z})$.
+
+		Vì $x\in[0;3\pi]$ nên phương trình chỉ có 3 nghiệm.
+
+		$x=\arccos\dfrac{1-\sqrt{13}}{3},x=\arccos\dfrac{1-\sqrt{13}}{3}+2\pi, x=-\arccos\dfrac{1-\sqrt{13}}{3}+2\pi$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-06-TN
+	% Mức: TH
+	Nghiệm của phương trình $2\sin^{2}x-3\sin x+1=0$ thỏa mãn điều kiện $0\le x<\dfrac{\pi}{2}$ là
+	\choice
+	{$x=\dfrac{\pi}{3}$}
+	{$x=\dfrac{\pi}{2}$}
+	{\True $x=\dfrac{\pi}{6}$}
+	{$x=\dfrac{5\pi}{6}$}
+	\loigiai{
+		Phương trình $2\sin^{2}x-3\sin x+1=0$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$.
+
+		Đặt $t=\sin x,|t|\le1$.Ta có $2\sin^{2}x-3\sin x+1=0\Leftrightarrow2t^{2}-3t+1=0\Leftrightarrow\hoac{&t=\dfrac{1}{2}\\&t=1}$.
+
+		Với $t=\dfrac{1}{2}$, ta có $\sin x=\dfrac{1}{2}\Leftrightarrow\hoac{&x=\dfrac{\pi}{6}+k2\pi\\&x=\dfrac{5\pi}{6}+k2\pi}(k\in\mathbb{Z})$.
+
+		Với $t=1$, ta có $\sin x=1\Leftrightarrow x=\dfrac{\pi}{2}+k2\pi(k\in\mathbb{Z})$.
+
+		Vì $x\in\left[0;\dfrac{\pi}{2}\right)$ nên $x=\dfrac{\pi}{6}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-07-TN
+	% Mức: TH
+	Nghiệm của phương trình $\tan^{2}x+2\tan x+1=0$ là
+	\choice
+	{$\dfrac{\pi}{4}+k\dfrac{\pi}{2},k\in\mathbb{Z}$}
+	{\True $-\dfrac{\pi}{4}+k\pi, k\in\mathbb{Z}$}
+	{$\dfrac{\pi}{2}+k2\pi, k\in\mathbb{Z}$}
+	{$k\pi, k\in\mathbb{Z}$}
+	\loigiai{
+		Phương trình $\tan^{2}x+2\tan x+1=0$ có nghĩa $\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi$.
+
+		Đặt $t=\tan x$. Ta có $\tan^{2}x+2\tan x+1=0\Leftrightarrow t^{2}+2t+1=0\Leftrightarrow t=-1$.
+
+		Với $t=-1$, ta có $\tan x=-1\Leftrightarrow\tan x=\tan\dfrac{-\pi}{4}\Leftrightarrow x=-\dfrac{\pi}{4}+k\pi(k\in\mathbb{Z})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-08-TN
+	% Mức: TH
+	Với $k\in\mathbb{Z}$, phương trình $\cos^{2}2x+\cos2x-\dfrac{3}{4}=0$ có nghiệm là
+	\choice
+	{$x=k\pi$}
+	{$x=k2\pi$}
+	{\True $x=\pm\dfrac{\pi}{6}+k\pi$}
+	{$x=\pm\dfrac{2\pi}{3}+k2\pi$}
+	\loigiai{
+		Phương trình $\cos^{2}2x+\cos2x-\dfrac{3}{4}=0$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$.
+
+		Đặt $t=\cos2x,|t|\le1$. Ta có $\cos^{2}2x+\cos2x-\dfrac{3}{4}=0\Leftrightarrow t^{2}+t-\dfrac{3}{4}=0\Leftrightarrow\hoac{&t=\dfrac{1}{2}\\&t=\dfrac{-3}{2}}\Leftrightarrow t=\dfrac{1}{2}$ (do $|t|\le1$).
+
+		Với $t=\dfrac{1}{2}$, ta có $\cos2x=\dfrac{1}{2}=\cos\dfrac{\pi}{3}\Leftrightarrow\hoac{&2x=\dfrac{\pi}{3}+k2\pi\\&2x=-\dfrac{\pi}{3}+k2\pi}\Leftrightarrow\hoac{&x=\dfrac{\pi}{6}+k\pi\\&x=-\dfrac{\pi}{6}+k\pi}(k\in\mathbb{Z})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-09-TN
+	% Mức: TH
+	Với $k\in\mathbb{Z}$, phương trình $\sin^{2}x-2\sin x=0$ có nghiệm là
+	\choice
+	{$x=k2\pi$}
+	{\True $x=k\pi$}
+	{$x=\pi+k2\pi$}
+	{$x=-k2\pi$}
+	\loigiai{
+		Phương trình $\sin^{2}x-2\sin x=0$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$.
+
+		Đặt $t=\sin x,|t|\le1$. Ta có $\sin^{2}x-2\sin x=0\Leftrightarrow t^{2}-2t=0\Leftrightarrow\hoac{&t=0\\&t=2}\Leftrightarrow t=0$ (do $|t|\le1$).
+
+		Với $t=0$, ta có $\sin x=0\Leftrightarrow x=k\pi(k\in\mathbb{Z})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-10-TN
+	% Mức: TH
+	Nghiệm của phương trình $\cot^{2}3x-\cot3x-2=0$ là
+	\choice
+	{\True $x=\hoac{&\dfrac{\pi}{4}+k\dfrac{\pi}{3}\\&\dfrac{1}{3}\mathrm{arccot}2+k\dfrac{\pi}{3}},k\in\mathbb{Z}$}
+	{$x=\hoac{&-\dfrac{\pi}{4}+k\dfrac{\pi}{3}\\&-\dfrac{1}{3}\mathrm{arccot}2+k\dfrac{\pi}{3}},k\in\mathbb{Z}$}
+	{$x=\hoac{&\dfrac{\pi}{4}+k\pi\\&\dfrac{1}{3}\mathrm{arccot}2+k\dfrac{\pi}{3}},k\in\mathbb{Z}$}
+	{$x=\hoac{&\dfrac{\pi}{4}+k\pi\\&\dfrac{1}{3}\mathrm{arccot}2+k\pi},k\in\mathbb{Z}$}
+	\loigiai{
+		Phương trình $\cot^{2}3x-\cot3x-2=0$ có nghĩa $\Leftrightarrow x\ne\dfrac{k\pi}{3}$.
+
+		Đặt $t=\cot3x$. Ta có $\cot^{2}3x-\cot3x-2=0\Leftrightarrow t^{2}-t-2=0\Leftrightarrow\hoac{&t=-1\\&t=2}$.
+
+		Với $t=-1$, ta có $\cot3x=-1\Leftrightarrow\cot3x=\cot\dfrac{3\pi}{4}\Leftrightarrow3x=\dfrac{3\pi}{4}+k\pi\Leftrightarrow x=\dfrac{\pi}{4}+\dfrac{k\pi}{3}(k\in\mathbb{Z})$.
+
+		Với $t=2$, ta có $\cot3x=2\Leftrightarrow3x=\mathrm{arccot}2+k\pi\Leftrightarrow x=\dfrac{1}{3}arc\cot2+k\dfrac{\pi}{3}(k\in\mathbb{Z})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-11-TN
+	% Mức: VD
+	Nghiệm âm lớn nhất của phương trình $2\cos2x+2\cos x-\sqrt{2}=0$ là
+	\choice
+	{$x=-\dfrac{5\pi}{6}$}
+	{$x=-\dfrac{7\pi}{6}$}
+	{$x=-\dfrac{\pi}{3}$}
+	{\True $x=-\dfrac{\pi}{4}$}
+	\loigiai{
+		Phương trình $2\cos2x+2\cos x-\sqrt{2}=0$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$.
+
+		Ta có $2\cos2x+2\cos x-\sqrt{2}=0\Leftrightarrow4\cos^{2}x-2+2\cos x-\sqrt{2}=0\Leftrightarrow4\cos^{2}x+2\cos x-2-\sqrt{2}=0$.
+
+		Đặt $t=\cos x,|t|\le1$.
+
+		Ta có $4\cos^{2}x+2\cos x-2-\sqrt{2}=0\Leftrightarrow4t^{2}+2t-2-\sqrt{2}=0\Leftrightarrow\hoac{&t=\dfrac{\sqrt{2}}{2}\\&t=\dfrac{-2-\sqrt{36+16\sqrt{2}}}{8}}\Leftrightarrow t=\dfrac{\sqrt{2}}{2}$ (do $|t|\le1$).
+
+		Với $t=\dfrac{\sqrt{2}}{2}$, ta có $\cos x=\dfrac{\sqrt{2}}{2}=\cos\dfrac{\pi}{4}\Leftrightarrow x=\pm\dfrac{\pi}{4}+k2\pi(k\in\mathbb{Z})$.
+
+		Vậy nghiệm âm lớn nhất của phương trình là $x=-\dfrac{\pi}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-12-TN
+	% Mức: TH
+	Trong các phương trình sau phương trình nào có nghiệm?
+	\choice
+	{$\sqrt{3}\sin x=2$}
+	{$\dfrac{1}{4}\cos4x=\dfrac{1}{2}$}
+	{$2\sin x+3\cos x=5$}
+	{\True $\cot^{2}x-\cot x-5=0$}
+	\loigiai{
+		Ta có $\sqrt{3}\sin x=2\Leftrightarrow\sin x=\dfrac{2}{\sqrt{3}}>1$ (vô nghiệm).
+
+		Ta có $\dfrac{1}{4}\cos4x=\dfrac{1}{2}\Leftrightarrow\cos4x=2>1$ (vô nghiệm).
+
+		Ta có $2^{2}+2^{2}<5^{2}$ nên phương trình $2\sin x+3\cos x=5$ (vô nghiệm)
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-13-TN
+	% Mức: TH
+	Xét phương trình $13\sin^{2}x-78\sin x+15=0$ trên đoạn $[0;2\pi]$. Lựa chọn phương án đúng.
+	\choice
+	{\True Phương trình có 2 nghiệm}
+	{Phương trình có 4 nghiệm}
+	{Phương trình vô nghiệm}
+	{Cả $A$, $B$, $C$ đều sai}
+	\loigiai{
+		Phương trình $13\sin^{2}x-78\sin x+15=0$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$. Đặt $t=\sin x,|t|\le1$.
+
+		Ta có $13\sin^{2}x-78\sin x+15=0\Leftrightarrow13t^{2}-78t+15=0\Leftrightarrow\hoac{&t=0{,}199\\&t=5{,}801}\Leftrightarrow t=0{,}199$ (do $|t|\le1$).
+
+		Với $t=0{,}199$, ta có $\sin x=0{,}199\Leftrightarrow\hoac{&x=\arcsin 0{,}199+k2\pi\\&x=\pi-\arcsin 0{,}199+k2\pi}(k\in\mathbb{Z})$.
+
+		Vì $x\in[0;2\pi]$ nên phương trình có hai nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-14-TN
+	% Mức: TH
+	Phương trình $3\cos x+2|\sin x|=2$ có nghiệm là
+	\choice
+	{$x=\dfrac{\pi}{8}+k\pi(k\in\mathbb{Z})$}
+	{\True $x=\dfrac{\pi}{2}+k\pi(k\in\mathbb{Z})$}
+	{$x=\dfrac{\pi}{4}+k\pi(k\in\mathbb{Z})$}
+	{$x=\dfrac{\pi}{6}+k\pi(k\in\mathbb{Z})$}
+	\loigiai{
+		Phương trình $3\cos x+2|\sin x|=2$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$.
+
+		Ta có $3\cos x+2|\sin x|=2\Leftrightarrow3\cos x+2\sqrt{1-\cos^{2}x}=2$.
+
+		Đặt $t=\cos x,|t|\le1$. Ta có $3\cos x+2|\sin x|=2\Leftrightarrow3t+2\sqrt{1-t^{2}}=2\Leftrightarrow t=0$.
+
+		Với $t=0$, ta có $\cos x=0\Leftrightarrow x=\dfrac{\pi}{2}+k\pi(k\in\mathbb{Z})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-15-TN
+	% Mức: VD
+	Xét phương trình $\tan^{2}x-\dfrac{4\sqrt{3}}{3}\tan x+1=0$ trên đoạn $[0;3\pi]$. Chọn câu trả lời đúng?
+	\choice
+	{Phương trình có 5 nghiệm}
+	{Phương trình có 4 nghiệm}
+	{\True Phương trình có 6 nghiệm}
+	{Phương trình có 3 nghiệm}
+	\loigiai{
+		Phương trình $\tan^{2}x-\dfrac{4\sqrt{3}}{3}\tan x+1=0$ có nghĩa $\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi$.
+
+		Đặt $t=\tan x$. Ta có $\tan^{2}x-\dfrac{4\sqrt{3}}{3}\tan x+1=0\Leftrightarrow t^{2}-\dfrac{4\sqrt{3}}{3}t+1=0\Leftrightarrow\hoac{&t=\dfrac{\sqrt{3}}{3}\\&t=\sqrt{3}}$.
+
+		Với $t=\dfrac{\sqrt{3}}{3}$, ta có $\tan x=\dfrac{\sqrt{3}}{3}\Leftrightarrow\tan x=\tan\dfrac{\pi}{6}\Leftrightarrow x=\dfrac{\pi}{6}+k\pi(k\in\mathbb{Z})$.
+
+		Với $t=\sqrt{3}$, ta có $\tan x=\sqrt{3}\Leftrightarrow\tan x=\tan\dfrac{\pi}{3}\Leftrightarrow x=\dfrac{\pi}{3}+k\pi(k\in\mathbb{Z})$.
+
+		Vì $x\in[0;3\pi]$ nên $x=\dfrac{\pi}{6};x=\dfrac{7\pi}{6};x=\dfrac{13\pi}{6};x=\dfrac{\pi}{3};x=\dfrac{4\pi}{3};x=\dfrac{7\pi}{3}$.
+
+		Vậy phương trình có 6 nghiệm thỏa mãn đề bài.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-16-TN
+	% Mức: TH
+	Xét phương trình $\sin^{2}x-5\sin x+6=0$ trên đoạn $[0;2\pi]$. Chọn câu trả lời đúng?
+	\choice
+	{Phương trình có 2 nghiệm}
+	{Phương trình có 4 nghiệm}
+	{\True Cả $A$, $B$, $D$ đều sai}
+	{Phương trình có 3 nghiệm}
+	\loigiai{
+		Phương trình $\sin^{2}x-5\sin x+6=0$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$.
+
+		Đặt $t=\sin x,|t|\le1$.
+
+		Ta có $\sin^{2}x-5\sin x+6=0\Leftrightarrow t^{2}-5t+6=0\Leftrightarrow\hoac{&t=3\\&t=2}\Leftrightarrow t=\varnothing$ (do $|t|\le1$).
+
+		Vậy phương trình vô nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-17-TN
+	% Mức: TH
+	Cho $x$ thỏa mãn phương trình sau $(\tan x+\cot x)^{2}-(\tan x+\cot x)=2$
+
+	Giá trị của biểu thức $\tan x+\dfrac{1}{\tan x}$ là
+	\choice
+	{0}
+	{\True 2}
+	{3}
+	{$\sqrt{2}$}
+	\loigiai{
+		Phương trình $(\tan x+\cot x)^{2}-(\tan x+\cot x)=2$ có nghĩa $\Leftrightarrow\heva{&\cos x\ne0\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi\\&\sin x\ne0\Leftrightarrow x\ne k\pi}\Leftrightarrow x\ne k\dfrac{\pi}{2}$.
+
+		Đặt $t=\tan x+\cot x$. Ta có $(\tan x+\cot x)^{2}-(\tan x+\cot x)=2\Leftrightarrow t^{2}-t-2=0\Leftrightarrow\hoac{&t=2\\&t=-1}$.
+
+		Với $t=2$, ta có $\heva{&\tan x+\cot x=2\\&\tan x\cot x=1}\Leftrightarrow\heva{&\tan x=1\\&\cot x=1}$.
+
+		Với $t=-1$, ta có $\heva{&\tan x+\cot x=-1\\&\tan x\cot x=1}$ (vô nghiệm).
+
+		Vậy $\tan x+\dfrac{1}{\tan x}=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-18-TN
+	% Mức: TH
+	Cho $x$ thỏa mãn phương trình $\sin x+\sin^{2}\dfrac{x}{2}=0{,}5$. Giá trị của biểu thức $y=\tan x$ là
+	\choice
+	{1}
+	{\True $0{,}5$}
+	{$\sqrt{3}$}
+	{0}
+	\loigiai{
+		Phương trình $\sin x+\sin^{2}\dfrac{x}{2}=\dfrac{1}{2}$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$.
+
+		Ta có $\sin x+\sin^{2}\dfrac{x}{2}=\dfrac{1}{2}\Leftrightarrow\sin x+\dfrac{1-\cos x}{2}=\dfrac{1}{2}\Leftrightarrow2\sin x+1-\cos x=1\Leftrightarrow2\sin x-\cos x=0.\ \ (*)$
+
+		Vì $\cos x=0$ thì (*) vô nghiệm nên $(*)\Rightarrow2\dfrac{\sin x}{\cos x}-1=0\Leftrightarrow2\tan x-1=0\Leftrightarrow\tan x=\dfrac{1}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-19-TN
+	% Mức: VD
+	Cho $x=\arctan\left(\dfrac{-1}{3}\right)+k\pi$ là nghiệm của một trong phương trình sau, hỏi đó là phương trình nào?
+	\choice
+	{\True $3\sin^{2}x-\sin2x-\cos^{2}x=0$}
+	{$3\sin^{2}2x-4\cos^{2}2x=2$}
+	{$\dfrac{1}{\sin2x}+\dfrac{1}{\cos2x}=\dfrac{2}{\sin4x}$}
+	{$\cos x+2\cos^{2}x=0$}
+	\loigiai{
+		Phương trình $3\sin^{2}x-\sin2x-\cos^{2}x=0$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$.
+
+		Ta có $3\sin^{2}x-\sin2x-\cos^{2}x=0\Leftrightarrow3\sin^{2}x-2\sin x\cos x-\cos^{2}x=0.\ (1)$
+
+		Vì $\cos x=0$ không là nghiệm của phương trình (1) nên ta chia cả hai vế của phương trình cho $\cos^{2}x$.
+
+		Ta có $3\sin^{2}x-2\sin x\cos x-\cos^{2}x=0\Rightarrow3\tan^{2}x-2\tan x-1=0$.
+
+		Đặt $t=\tan x$. Ta có $3\tan^{2}x-2\tan x-1=0\Leftrightarrow3t^{2}-2t-1=0\Leftrightarrow\hoac{&t=1\\&t=-\dfrac{1}{3}}$.
+
+		Với $t=1$, ta có $\tan x=1\Leftrightarrow\tan x=\tan\dfrac{\pi}{4}\Leftrightarrow x=\dfrac{\pi}{4}+k\pi(k\in\mathbb{Z})$.
+
+		Với $t=-\dfrac{1}{3}$, ta có $\tan x=-\dfrac{1}{3}\Leftrightarrow x=\arctan\dfrac{-1}{3}+k\pi(k\in\mathbb{Z})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-20-TN
+	% Mức: TH
+	Cho phương trình $\dfrac{\sin^{3}x+\cos^{3}x}{2\cos x-\sin x}=\cos2x$. Nếu giải phương trình bằng cách đặt $\tan\ x=t$ thì phương trình trên sẽ tương đương với phương trình nào dưới đây?
+	\choice
+	{\True $2t^{2}+t-1=0$}
+	{$t^{2}+2t-1=0$}
+	{$t^{2}+t-\dfrac{1}{2}=0$}
+	{$t^{2}+t+1=0$}
+	\loigiai{
+		Ta có $\dfrac{\sin^{3}x+\cos^{3}x}{2\cos x-\sin x}=\cos2x\Leftrightarrow\sin^{3}x+\cos^{3}x=\left(\cos^{2}x-\sin^{2}x\right)(2\cos x-\sin x)$
+
+		$\Leftrightarrow\sin^{3}x+\cos^{3}x=2\cos^{3}x-2\cos x\sin^{2}x-\sin x\cos^{2}x+\sin^{3}x$
+
+		$\Leftrightarrow\cos^{3}x-2\sin^{2}x\cos x-\sin x\cos^{2}x=0\Leftrightarrow\dfrac{\cos^{3}x}{\cos^{3}x}-\dfrac{2\sin^{2}x\cos x}{\cos^{3}x}-\dfrac{\sin x\cos^{2}x}{\cos^{3}x}=0$
+
+		(Điều kiện $\cos x\ne0\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi$).
+
+		$\Leftrightarrow1-2\tan^{2}x-\tan x=0\Leftrightarrow2\tan^{2}x+\tan x-1=0$.
+
+		Đặt $\tan x=t$, ta có $2\tan^{2}x+\tan x-1=0\Leftrightarrow2t^{2}+t-1=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D6-21-TN
+	% Mức: TH
+	Cho phương trình $2\sin x-2\cos x=1-\sqrt{3}$. Nếu giải phương trình bằng cách bình phương hai vế thì ta được phương trình nào sau đây?
+	\choice
+	{$\sin2x=\sin\dfrac{\pi}{4}$}
+	{$\sin2x=\sin\dfrac{\pi}{6}$}
+	{\True $\sin2x=\sin\dfrac{\pi}{3}$}
+	{$\cos2x=\cos\dfrac{\pi}{3}$}
+	\loigiai{
+		Phương trình $2\sin x-2\cos x=1-\sqrt{3}$ có nghĩa $\forall x\in\mathbb{R}\Rightarrow D=\mathbb{R}$.
+
+		Ta có $2\sin x-2\cos x=1-\sqrt{3}\Leftrightarrow(\sin x-\cos x)^{2}=\left(\dfrac{1-\sqrt{3}}{2}\right)^{2}$
+
+		$\Leftrightarrow\sin^{2}x+\cos^{2}x-2\sin x\cos x=1-\dfrac{\sqrt{3}}{2}\Leftrightarrow\sin2x=\dfrac{\sqrt{3}}{2}\Leftrightarrow\sin2x=\sin\dfrac{\pi}{3}$.
+	}
+\end{ex}

@@ -1,0 +1,242 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IV. Quan hệ song song trong không gian
+% Bài: Bài 13. Hai mặt phẳng song song · Chứng minh hai mặt phẳng song song
+% Số câu: 12
+
+\section{Chứng minh hai mặt phẳng song song}
+
+\begin{bt}
+	% ID: T11C4B13-D1-01-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$, $N$, $P$ lần lượt là trung điểm $SA$, $SB$, $SC$.
+
+	a) Chứng minh $(MNP)\parallel (ABCD)$.
+
+	b) Gọi $Q$ là giao điểm của $(MNP)$ và $SD$. Chứng minh tứ giác $MNPQ$ là hình bình hành.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image7.png}\end{center}
+		a) Ta có $MN\parallel AB,AB\subset(ABCD)\Rightarrow MN\parallel (ABCD)$.
+
+		Tương tự $NP\parallel BC,BC\subset(ABCD)\Rightarrow NP\parallel (ABCD)$.
+
+		Ta có $\heva{&MN\parallel (ABCD)\\&NP\parallel (ABCD)\\&MN,NP\subset(MNP),MN\cap NP=\{N\}}\Rightarrow(MNP)\parallel (ABCD)$.
+
+		b) Ta có $SD\subset(SCD)$.
+
+		Xét hai mặt phẳng $(MNP)$ và $(SCD)$ có $P\in(MNP)\cap(SCD)$
+
+		Ta có $\heva{&CD\subset(SCD),MN\subset(MNP)\\&MN\parallel CD}\Rightarrow(MNP)\cap(SCD)=Px$
+
+		sao cho $Px\parallel CD\parallel MN$. (vì $MN\parallel AB$ theo tính chất đường trung bình và $CD\parallel AB$)
+
+		Trong $(SCD)$ gọi $Px\cap CD=\{Q\}$. Suy ra $(MNP)\cap CD=\{Q\}$.
+
+		Ta có $(MNP)\cap(SCD)=PQ$ nên $PQ\parallel CD\parallel MN$ suy ra $Q$ là trung điểm của $SD$ và $MN=\dfrac{1}{2}AB=\dfrac{1}{2}CD=PQ$.
+
+		Vậy tứ giác $MNPQ$ là hình bình hành (cặp cạnh đối song song và bằng nhau).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B13-D1-02-TL
+	% Mức: VD
+	Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M$, $N$ lần lượt là trung điểm của $A'B'$ và $AB$. Chứng minh $(AMC')\parallel (CNB')$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image8.png}\end{center}
+		Ta có $MN\parallel AA',AA'\parallel CC'\Rightarrow MN\parallel CC'$ và theo tính chất hình lăng trụ thì $MN=CC'$ nên tứ giác $MNCC'$ là hình bình hành và $CN\parallel MC'$.
+
+		$\heva{&CN\parallel MC'\\&MC'\subset(AMC')}\Rightarrow CN\parallel (AMC')$.
+
+		Mặt khác $AN\parallel B'M,AN=B'M$ nên tứ giác $ANB'M$ là hình bình hành và $NB'\parallel MA$.
+
+		Ta có $\heva{&NB'\parallel MA\\&MA\subset(AMC')}\Rightarrow NB'\parallel (AMC')$.
+
+		Lại có $\heva{&CN\parallel (AMC')\\&NB'\parallel (AMC')\\&CN,NB'\subset(CNB')\\&CN\cap NB'=\{N\}}\Rightarrow(AMC')\parallel (CNB')$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B13-D1-03-TL
+	% Mức: TH
+	Cho hình lập phương $ABCD.A'B'C'D'$, có $M$, $N$, $P$ lần lượt là trung điểm của các cạnh $AD$, $DC$, $DD'$.Chứng minh rằng $(MNP)$ song song với $(ACD')$.
+	\loigiai{
+		Xét $\Delta ADD'$ có $MP\parallel AD'$, mà $AD'\subset(ACD')\Rightarrow MP\parallel (ACD')$.
+
+		Tương tự trong $\Delta ACD$ có $MN\parallel AC$, mà $AC\subset(ACD')\Rightarrow MN\parallel (ACD')$
+
+		Ta có $\heva{&MP\parallel (ACD')\\&MN\parallel (ACD')\\&MN,MP\subset(MNP)\\&MN\cap MP=\{M\}}$.
+		\begin{center}\includegraphics[width=0.43\textwidth]{images/t11-q4-image9.png}\end{center}
+		Suy ra $(MNP)\parallel (ACD')$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B13-D1-04-TL
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$, $N$ lần lượt là trung điểm của các cạnh $SA$, $SD$.
+
+	a) Chứng minh rằng $(OMN)$ song song với $(SBC)$.
+
+	b) Gọi $K$ là trung điểm $OM$. Chứng minh $NK\parallel (SBC)$.
+	\loigiai{
+		a) Ta có $ON\parallel SB,SB\subset(SBC)\Rightarrow ON\parallel (SBC)$ và $OM\parallel SC,SC\subset(SBC)\Rightarrow OM\parallel (SBC)$.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image10.png}\end{center}
+		Lại có $OM,ON\subset(OMN)$.
+
+		Suy ra $(OMN)\parallel (SBC)$.
+
+		b) Ta có $\heva{&(OMN)\parallel (SBC)\\&NK\subset(OMN)}\Rightarrow NK\parallel (SBC)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B13-D1-05-TL
+	% Mức: VD
+	Cho hai hình vuông $ABCD$ và $ABEF$ ở trong hai mặt phẳng phân biệt. Trên các đường chéo $AC$ và $BF$ lần lượt lấy các điểm $M$, $N$ sao cho $AM=BN$. Các đường thẳng song song với $AB$ vẽ từ $M$, $N$ lần lượt cắt $AD$ và $AF$ tại $M'$ và $N'$.
+
+	Chứng minh:
+
+	a) $(ADF)\parallel (BCE)$.
+
+	b) $(DEF)\parallel (MM'N'N)$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image11.png}\end{center}
+		a) Ta có $\heva{&AD\parallel BC\\&BC\subset(BCE)}\Rightarrow AD\parallel (BCE)$.
+
+		Tương tự $\heva{&AF\parallel BE\\&BE\subset(BCE)}\Rightarrow AF\parallel (BCE)$.
+
+		Mà $\heva{&AD\subset(ADF)\\&AF\subset(ADF)}\Rightarrow(ADF)\parallel (BCE)$.
+
+		b) Vì $ABCD$ và $(ABEF)$ là các hình vuông nên $AC=BF\ (1)$.
+
+		Ta có $MM'\parallel CD\Rightarrow\dfrac{AM'}{AD}=\dfrac{AM}{AC};(2)$
+
+		$NN'\parallel AB\Rightarrow\dfrac{AN'}{AF}=\dfrac{BN}{BF}.\ (3)$
+
+		Từ $(1),(2)$ và $(3)$ ta được $\dfrac{AM'}{AD}=\dfrac{AN'}{AF}\Rightarrow M'N'\parallel DF$
+
+		$\Rightarrow DF\parallel (MM'N'N)$.
+
+		Lại có $NN'\parallel AB\Rightarrow NN'\parallel EF\Rightarrow EF\parallel (MM'N'N)$.
+
+		Vậy $\heva{&DF\parallel (MM'N'N)\\&EF\parallel (MM'N'N)}\Rightarrow(DEF)\parallel (MM'N'N)$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C4B13-D1-06-TN
+	% Mức: NB
+	Tìm mệnh đề đúng trong các mệnh đề sau đây.
+	\choice
+	{\True Nếu hai mặt phẳng $(P)$ và $(Q)$ song song với nhau thì mọi đường thẳng nằm trong mặt phẳng $(P)$ đều song song với mặt phẳng $(Q)$}
+	{Nếu hai mặt phẳng $(P)$ và $(Q)$ song song với nhau thì mọi đường thẳng nằm trong mặt phẳng $(P)$ đều song song với mọi đường thẳng nằm trong mặt phẳng $(Q)$}
+	{Nếu hai đường thẳng song song với nhau lần lượt nằm trong hai mặt phẳng phân biệt $(P)$ và $(Q)$ thì $(P)$ và $(Q)$ song song với nhau}
+	{Qua một điểm nằm ngoài mặt phẳng cho trước ta vẽ được một và chỉ một đường thẳng song song với mặt phẳng cho trước đó}
+	\loigiai{
+		Nếu $(P)\parallel(Q)$ thì mọi đường thẳng nằm trong $(P)$ không có điểm chung với $(Q)$ nên song song với $(Q)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D1-07-TN
+	% Mức: TH
+	Có bao nhiêu mặt phẳng song song với cả hai đường thẳng chéo nhau?
+	\choice
+	{\True vô số}
+	{3}
+	{2}
+	{1}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.49\textwidth]{images/t11-q4-image17.png}\end{center}
+		Gọi hai đường thẳng chéo nhau là $a$ và $b$, $c$ là đường thẳng song song với $a$ và cắt $b$.
+
+		Gọi mặt phẳng $(\alpha)\equiv(b, c)$. Do $a\parallel c\Rightarrow a\parallel (\alpha)$.
+
+		Giả sử mặt phẳng $(\beta)\parallel (\alpha)$ mà $b\subset(\alpha)\Rightarrow b\parallel (\beta)$.
+
+		Mặt khác $a\parallel (\alpha)\Rightarrow a\parallel (\beta)$. Có vô số mặt phẳng $(\beta)\parallel (\alpha)$.
+
+		Nên có vô số mặt phẳng song song với cả hai đường thẳng chéo nhau.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D1-08-TN
+	% Mức: TH
+	Hãy chọn khẳng định sai.
+	\choice
+	{\True Nếu mặt phẳng $(P)$ chứa hai đường thẳng cùng song song với mặt phẳng $(Q)$ thì $(P)$ và $(Q)$ song song với nhau}
+	{Nếu hai mặt phẳng song song thì mọi đường thẳng nằm trên mặt phẳng này đều song song với mặt phẳng kia}
+	{Nếu hai mặt phẳng $(P)$ và $(Q)$ song song nhau thì mặt phẳng $(R)$ đã cắt $(P)$ đều phải cắt $(Q)$ và các giao tuyến của chúng song song nhau}
+	{Nếu một đường thẳng cắt một trong hai mặt phẳng song song thì sẽ cắt mặt phẳng còn lại}
+	\loigiai{
+		Nếu mặt phẳng $(P)$ chứa hai đường thẳng $a$ và $b$ cùng song song với mặt phẳng $(Q)$ và $a\parallel b$ thì $(P)$ và $(Q)$ có thể không song song với nhau.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D1-09-TN
+	% Mức: TH
+	Cho hai hình bình hành $ABCD$ và $ABEF$ nằm trong hai mặt phẳng phân biệt. Kết quả nào sau đây đúng?
+	\choice
+	{$AD\parallel (BEF)$}
+	{\True $(AFD)\parallel (BEC)$}
+	{$(ABD)\parallel (EFC)$}
+	{$EC\parallel (ABF)$}
+	\loigiai{
+		Vì $AD\parallel BC$ và $AF\parallel BE$ nên mặt phẳng $(AFD)$ chứa hai đường thẳng cắt nhau $AD$, $AF$ cùng song song với $(BEC)$.
+
+		Vậy $(AFD)\parallel(BEC)$.
+		\begin{center}\includegraphics[width=0.48\textwidth]{images/t11-q4-image18.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D1-10-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ với đáy $ABCD$ là hình bình hành. Gọi I, $J$, $K$, $L$ lần lượt là trung điểm của $SA$, $SB$, $SC$, $SD$. Mệnh đề nào sau đây đúng?
+	\choice
+	{\True $(IJK)\parallel (BCD)$}
+	{$(IKL)\parallel SA$}
+	{$IK\subset(SBC)$}
+	{$JL\parallel SC$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image19.png}\end{center}
+		Ta có:
+
+		$\heva{&IK\parallel AC,AC\subset(ABCD)\\&IJ\parallel AB,AB\subset(ABCD)}\Rightarrow\heva{&IK\parallel (ABCD)\\&IJ\parallel (ABCD)}\Rightarrow(IJK)\parallel (BCD)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D1-11-TN
+	% Mức: NB
+	Cho lăng trụ $ABC.A'B'C'$ có mặt bên là các hình chữ nhật. Gọi $D'$ là trung điểm của $A'B'$ khi đó $CB'$ song song với
+	\choice
+	{$AD'$}
+	{$C'D'$}
+	{$AC'$}
+	{\True $(AC'D')$}
+	\loigiai{
+		Gọi $M$ là trung điểm của $AB$.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image20.png}\end{center}
+		Ta có $\heva{&B'M\parallel AD'\\&D'C'\parallel CM}\Rightarrow(AC'D')\parallel (B'CM)\Rightarrow CB'\parallel (AD'C')$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D1-12-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$, $N$ lần lượt là trung điểm của $SA$ và $SD$. Trong các khẳng định sau, khẳng định nào \textbf{sai}?
+	\choice
+	{$OM\parallel SC$}
+	{$MN\parallel (SBC)$}
+	{$(OMN)\parallel (SBC)$}
+	{\True $ON\cap CB\ne\varnothing$}
+	\loigiai{
+		Ta có $\heva{&OM\parallel SC\\&ON\parallel SB}\Rightarrow(OMN)\parallel (SBC)$
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image21.png}\end{center}
+		Suy ra $ON$ và $BC$ không thể cắt nhau nên $D$ sai.
+	}
+\end{ex}

@@ -1,0 +1,623 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
+% Bài: Bài 4. Phương trình lượng giác cơ bản · Câu hỏi từ đề kiểm tra
+% Số câu: 35
+
+\section{Câu hỏi từ đề kiểm tra}
+
+\begin{ex}
+	% ID: T11C1B4-D9-01-TN
+	% Mức: TH
+	Cho $k\in\mathbb{Z}$. Chọn khẳng định đúng trong các khẳng định sau
+	\choice
+	{$\sin x=\sin\alpha\Leftrightarrow\hoac{&x=\alpha+k2\pi\\&x=-\alpha+k2\pi}$}
+	{$\cos x=\cos\alpha\Leftrightarrow\hoac{&x=\alpha+k2\pi\\&x=\pi-\alpha+k2\pi}$}
+	{\True $\sin x=\sin\alpha\Leftrightarrow\hoac{&x=\alpha+k2\pi\\&x=-\alpha+\pi+k2\pi}$}
+	{$\tan x=\tan\alpha\Leftrightarrow x=\alpha+k2\pi$}
+	\loigiai{
+		Theo công thức nghiệm cơ bản: $\sin x=\sin\alpha\Leftrightarrow\hoac{&x=\alpha+k2\pi\\&x=\pi-\alpha+k2\pi}$.
+
+		Các công thức còn lại sai vì $\cos x=\cos\alpha\Leftrightarrow x=\pm\alpha+k2\pi$ và $\tan x=\tan\alpha\Leftrightarrow x=\alpha+k\pi$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-02-TN
+	% Mức: TH
+	Tập nghiệm của phương trình $2\sin^{2}x+5\sin x+2=0$ là
+	\choice
+	{$S=\left\{-\dfrac{\pi}{6}+k\pi,\dfrac{7\pi}{6}+k\pi, k\in\mathbb{Z}\right\}$}
+	{\True $S=\left\{-\dfrac{\pi}{6}+k2\pi,\dfrac{7\pi}{6}+k2\pi, k\in\mathbb{Z}\right\}$}
+	{$S=\left\{-\dfrac{\pi}{6}+k3\pi,\dfrac{7\pi}{6}+k3\pi, k\in\mathbb{Z}\right\}$}
+	{$S=\left\{-\dfrac{\pi}{6}+k\dfrac{\pi}{2},\dfrac{7\pi}{6}+k\dfrac{\pi}{2},k\in\mathbb{Z}\right\}$}
+	\loigiai{
+		Đặt $t=\sin x$, $|t|\le1$. Phương trình $2t^2+5t+2=0$ có nghiệm $t=-\dfrac12$ (nhận), $t=-2$ (loại).
+
+		$\sin x=-\dfrac12\Leftrightarrow\hoac{&x=-\dfrac{\pi}{6}+k2\pi\\&x=\dfrac{7\pi}{6}+k2\pi}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-03-TN
+	% Mức: NB
+	Phương trình $4\cos^{2}x-8\sin x-7=0$ tương đương với
+	\choice
+	{$\hoac{&\cos x=-\dfrac{1}{2}\\&\cos x=-\dfrac{3}{2}}$}
+	{$\hoac{&\sin x=-\dfrac{1}{2}\\&\sin x=\dfrac{\sqrt{3}}{2}}$}
+	{\True $\sin x=-\dfrac{1}{2}$}
+	{$\hoac{&\cos x=\dfrac{2+\sqrt{11}}{2}\\&\cos x=\dfrac{2-\sqrt{11}}{2}}$}
+	\loigiai{
+		Ta có $4(1-\sin^2x)-8\sin x-7=0\Leftrightarrow4\sin^2x+8\sin x+3=0\Leftrightarrow\hoac{&\sin x=-\dfrac12\\&\sin x=-\dfrac32\text{ (loại)}}$.
+
+		Vậy phương trình tương đương với $\sin x=-\dfrac12$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-04-TN
+	% Mức: NB
+	Số nghiệm của phương trình $\sin\left(x+\dfrac{\pi}{4}\right)=1$ với $\pi\le x\le5\pi$ là
+	\choice
+	{1}
+	{0}
+	{\True 2}
+	{3}
+	\loigiai{
+		$\sin\left(x+\dfrac{\pi}{4}\right)=1\Leftrightarrow x=\dfrac{\pi}{4}+k2\pi$.
+
+		Với $\pi\le x\le5\pi$ ta được $k=1$, $k=2$, tức là $x=\dfrac{9\pi}{4}$, $x=\dfrac{17\pi}{4}$. Vậy có 2 nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-05-TN
+	% Mức: NB
+	Tất cả các giá trị thực của tham số $m$ để phương trình $\cos x+\sin x=\sqrt{2}\left(m^{2}+1\right)$ vô nghiệm là
+	\choice
+	{$m\in(-\infty;-1)\cup(1;+\infty)$}
+	{$m\in[-1;1]$}
+	{$m\in(-\infty;+\infty)$}
+	{\True $m\in(-\infty;0)\cup(0;+\infty)$}
+	\loigiai{
+		Phương trình tương đương $\sin\left(x+\dfrac{\pi}{4}\right)=m^2+1$.
+
+		Phương trình vô nghiệm khi $m^2+1>1\Leftrightarrow m\ne0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-06-TN
+	% Mức: NB
+	Số nghiệm của phương trình $\sin^{2}x+\sin x=0$ thỏa mãn $-\dfrac{\pi}{2}<x<\dfrac{\pi}{2}$ là
+	\choice
+	{3}
+	{2}
+	{0}
+	{\True 1}
+	\loigiai{
+		$\sin^2x+\sin x=0\Leftrightarrow\hoac{&\sin x=0\\&\sin x=-1}$.
+
+		Trên khoảng $\left(-\dfrac{\pi}{2};\dfrac{\pi}{2}\right)$: $\sin x=0$ cho $x=0$, còn $\sin x=-1$ vô nghiệm. Vậy có 1 nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-07-TN
+	% Mức: TH
+	Tập nghiệm của phương trình $3\sin3x-\sqrt{3}\cos3x=\sqrt{6}$ là
+	\choice
+	{$S=\left\{\dfrac{5\pi}{36}+\dfrac{k\pi}{2},\dfrac{11\pi}{36}+\dfrac{k\pi}{2},k\in\mathbb{Z}\right\}$}
+	{$S=\left\{\dfrac{5\pi}{36}+\dfrac{k\pi}{3},\dfrac{11\pi}{36}+\dfrac{k\pi}{3},k\in\mathbb{Z}\right\}$}
+	{\True $S=\left\{\dfrac{5\pi}{36}+\dfrac{k2\pi}{3},\dfrac{11\pi}{36}+\dfrac{k2\pi}{3},k\in\mathbb{Z}\right\}$}
+	{$S=\left\{\dfrac{5\pi}{36}+k2\pi,\dfrac{11\pi}{36}+k2\pi, k\in\mathbb{Z}\right\}$}
+	\loigiai{
+		Chia hai vế cho $2\sqrt3$: $\dfrac{\sqrt3}{2}\sin3x-\dfrac12\cos3x=\dfrac{\sqrt2}{2}\Leftrightarrow\sin\left(3x-\dfrac{\pi}{6}\right)=\sin\dfrac{\pi}{4}$.
+
+		$\Leftrightarrow\hoac{&3x=\dfrac{5\pi}{12}+k2\pi\\&3x=\dfrac{11\pi}{12}+k2\pi}\Leftrightarrow\hoac{&x=\dfrac{5\pi}{36}+\dfrac{k2\pi}{3}\\&x=\dfrac{11\pi}{36}+\dfrac{k2\pi}{3}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-08-TN
+	% Mức: NB
+	Phương trình $\sin2x=\dfrac{1}{2}$ có tập nghiệm là
+	\choice
+	{\True $S=\left\{\dfrac{\pi}{12}+k\pi,\dfrac{5\pi}{12}+k\pi, k\in\mathbb{Z}\right\}$}
+	{$S=\left\{\dfrac{\pi}{6}+k2\pi, k\in\mathbb{Z}\right\}$}
+	{$S=\left\{\dfrac{\pi}{12}+k\pi, k\in\mathbb{Z}\right\}$}
+	{$S=\left\{\dfrac{\pi}{18}+k\dfrac{\pi}{2},k\in\mathbb{Z}\right\}$}
+	\loigiai{
+		$\sin2x=\sin\dfrac{\pi}{6}\Leftrightarrow\hoac{&2x=\dfrac{\pi}{6}+k2\pi\\&2x=\dfrac{5\pi}{6}+k2\pi}\Leftrightarrow\hoac{&x=\dfrac{\pi}{12}+k\pi\\&x=\dfrac{5\pi}{12}+k\pi}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-09-TN
+	% Mức: NB
+	Nghiệm của phương trình $\cos^{2}x=\dfrac{1}{2}$ là
+	\choice
+	{$x=\pm\dfrac{\pi}{2}+k2\pi, k\in\mathbb{Z}$}
+	{\True $x=\dfrac{\pi}{4}+k\dfrac{\pi}{2},k\in\mathbb{Z}$}
+	{$x=\pm\dfrac{\pi}{3}+k2\pi, k\in\mathbb{Z}$}
+	{$x=\pm\dfrac{\pi}{4}+k2\pi, k\in\mathbb{Z}$}
+	\loigiai{
+		$\cos^2x=\dfrac12\Leftrightarrow\dfrac{1+\cos2x}{2}=\dfrac12\Leftrightarrow\cos2x=0\Leftrightarrow x=\dfrac{\pi}{4}+\dfrac{k\pi}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-10-TN
+	% Mức: NB
+	Số nghiệm thuộc đoạn $[0;\pi]$ của phương trình $\sin\left(2x+\dfrac{\pi}{4}\right)=-1$ là
+	\choice
+	{\True 1}
+	{2}
+	{3}
+	{4}
+	\loigiai{
+		$\sin\left(2x+\dfrac{\pi}{4}\right)=-1\Leftrightarrow2x+\dfrac{\pi}{4}=-\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=-\dfrac{3\pi}{8}+k\pi$.
+
+		Trên đoạn $[0;\pi]$ chỉ có $x=\dfrac{5\pi}{8}$. Vậy có 1 nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-11-TN
+	% Mức: NB
+	Cho phương trình $2+2\sin2x+\sin x-\cos x=0$. Đặt $t=\sin x-\cos x$, ta thu được phương trình
+	\choice
+	{$2t^{2}+t=0$}
+	{$2+2t^{2}+t=0$}
+	{\True $-2t^{2}+t+4=0$}
+	{$-2t^{2}+t+2=0$}
+	\loigiai{
+		Đặt $t=\sin x-\cos x$ thì $t^2=1-\sin2x$, suy ra $\sin2x=1-t^2$.
+
+		Phương trình trở thành $2+2(1-t^2)+t=0\Leftrightarrow-2t^2+t+4=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-12-TN
+	% Mức: NB
+	Giải phương trình $\sin x+\sqrt{3}\cos x=0$ ta được nghiệm là
+	\choice
+	{$x=\dfrac{\pi}{2}+k\pi\ (k\in\mathbb{Z})$}
+	{$x=\dfrac{\pi}{3}+k\pi\ (k\in\mathbb{Z})$}
+	{$x=\dfrac{\pi}{3}+k2\pi\ (k\in\mathbb{Z})$}
+	{\True $x=-\dfrac{\pi}{3}+k\pi\ (k\in\mathbb{Z})$}
+	\loigiai{
+		$\sin x+\sqrt3\cos x=0\Leftrightarrow\sin\left(x+\dfrac{\pi}{3}\right)=0\Leftrightarrow x=-\dfrac{\pi}{3}+k\pi$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-13-TN
+	% Mức: TH
+	Tập nghiệm của phương trình $\sqrt{3}\sin x\cos x-\sin^{2}x=\dfrac{\sqrt{2}-1}{2}$ là
+	\choice
+	{$S=\left\{\dfrac{\pi}{24}+k\dfrac{\pi}{2},\dfrac{7\pi}{24}+k\dfrac{\pi}{2},k\in\mathbb{Z}\right\}$}
+	{\True $S=\left\{\dfrac{\pi}{24}+k\pi,\dfrac{7\pi}{24}+k\pi, k\in\mathbb{Z}\right\}$}
+	{$S=\left\{\dfrac{\pi}{24}+k2\pi,\dfrac{7\pi}{24}+k2\pi, k\in\mathbb{Z}\right\}$}
+	{$S=\left\{\dfrac{\pi}{24}+k\dfrac{\pi}{3},\dfrac{7\pi}{24}+k\dfrac{\pi}{3},k\in\mathbb{Z}\right\}$}
+	\loigiai{
+		Phương trình tương đương $\dfrac{\sqrt3}{2}\sin2x-\dfrac{1-\cos2x}{2}=\dfrac{\sqrt2-1}{2}\Leftrightarrow\sqrt3\sin2x+\cos2x=\sqrt2\Leftrightarrow\sin\left(2x+\dfrac{\pi}{6}\right)=\dfrac{\sqrt2}{2}$.
+
+		$\Leftrightarrow\hoac{&2x+\dfrac{\pi}{6}=\dfrac{\pi}{4}+k2\pi\\&2x+\dfrac{\pi}{6}=\dfrac{3\pi}{4}+k2\pi}\Leftrightarrow\hoac{&x=\dfrac{\pi}{24}+k\pi\\&x=\dfrac{7\pi}{24}+k\pi}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-14-TN
+	% Mức: TH
+	Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-3;3]$ để phương trình $\left(m^{2}+2\right)\cos^{2}x-2m\sin2x+1=0$ có nghiệm?
+	\choice
+	{3}
+	{7}
+	{\True 6}
+	{4}
+	\loigiai{
+		Phương trình tương đương $(m^2+2)\cdot\dfrac{1+\cos2x}{2}-2m\sin2x+1=0\Leftrightarrow4m\sin2x-(m^2+2)\cos2x=m^2+4$.
+
+		Phương trình có nghiệm khi $16m^2+(m^2+2)^2\ge(m^2+4)^2\Leftrightarrow12m^2\ge12\Leftrightarrow|m|\ge1$.
+
+		Trên đoạn $[-3;3]$ có 6 giá trị nguyên: $\pm1$; $\pm2$; $\pm3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-15-TN
+	% Mức: NB
+	Phương trình $7+8\sin x-4\cos^{2}x=0$ tương đương với
+	\choice
+	{$\hoac{&\sin x=-\dfrac{1}{2}\\&\sin x=-\dfrac{\sqrt{3}}{2}}$}
+	{$\hoac{&\sin x=-\dfrac{1}{2}\\&\sin x=\dfrac{\sqrt{3}}{2}}$}
+	{\True $\sin x=-\dfrac{1}{2}$}
+	{$\hoac{&\sin x=\dfrac{1}{2}\\&\sin x=\dfrac{\sqrt{3}}{2}}$}
+	\loigiai{
+		$7+8\sin x-4(1-\sin^2x)=0\Leftrightarrow4\sin^2x+8\sin x+3=0\Leftrightarrow\hoac{&\sin x=-\dfrac12\\&\sin x=-\dfrac32\text{ (loại)}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-16-TN
+	% Mức: NB
+	Số nghiệm thuộc đoạn $[0;\pi]$ của phương trình $\sin\left(x+\dfrac{5\pi}{4}\right)=\dfrac{1}{2}$ là
+	\choice
+	{\True 1}
+	{2}
+	{3}
+	{4}
+	\loigiai{
+		$\sin\left(x+\dfrac{5\pi}{4}\right)=\dfrac12\Leftrightarrow\hoac{&x=-\dfrac{13\pi}{12}+k2\pi\\&x=-\dfrac{5\pi}{12}+k2\pi}$.
+
+		Trên đoạn $[0;\pi]$ chỉ có $x=\dfrac{11\pi}{12}$. Vậy có 1 nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-17-TN
+	% Mức: NB
+	Biết tập nghiệm của phương trình $2\cos2x\cos x=1+2\sin2x\sin x$ có dạng $S=\{\pm a\pi+kb\pi, k\in\mathbb{Z}\}$ với $a, b\in\mathbb{Q}$. Giá trị của $3a+b$ bằng
+	\choice
+	{\True 1}
+	{$\dfrac{5}{3}$}
+	{$-1$}
+	{0}
+	\loigiai{
+		Phương trình tương đương $2(\cos2x\cos x-\sin2x\sin x)=1\Leftrightarrow\cos3x=\dfrac12\Leftrightarrow x=\pm\dfrac{\pi}{9}+\dfrac{k2\pi}{3}$.
+
+		Vậy $a=\dfrac19$, $b=\dfrac23$ và $3a+b=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-18-TN
+	% Mức: NB
+	Nghiệm của phương trình $\sin3x=\sin x$ là
+	\choice
+	{$x=\dfrac{\pi}{2}+k\pi$}
+	{\True $x=k\pi;x=\dfrac{\pi}{4}+k\dfrac{\pi}{2}$}
+	{$x=k2\pi$}
+	{$x=\dfrac{\pi}{2}+k\pi;x=k2\pi$}
+	\loigiai{
+		$\sin3x=\sin x\Leftrightarrow\hoac{&3x=x+k2\pi\\&3x=\pi-x+k2\pi}\Leftrightarrow\hoac{&x=k\pi\\&x=\dfrac{\pi}{4}+\dfrac{k\pi}{2}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-19-TN
+	% Mức: TH
+	Khẳng định nào đúng về phương trình $2\sqrt{2}(\sin x+\cos x)\cos x=3+\cos2x$?
+	\choice
+	{Có một họ nghiệm}
+	{Có hai họ nghiệm}
+	{\True Vô nghiệm}
+	{Có một nghiệm duy nhất}
+	\loigiai{
+		Phương trình tương đương $\sqrt2\sin2x+\sqrt2(1+\cos2x)=3+\cos2x\Leftrightarrow\sqrt2\sin2x+(\sqrt2-1)\cos2x=3-\sqrt2$.
+
+		Ta có $a^2+b^2=2+(\sqrt2-1)^2=5-2\sqrt2\approx2{,}17$ và $c^2=(3-\sqrt2)^2=11-6\sqrt2\approx2{,}51$.
+
+		Vì $a^2+b^2<c^2$ nên phương trình vô nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-20-TN
+	% Mức: TH
+	Số nghiệm của phương trình $\cos^{2}x-3\sin x\cos x+2\sin^{2}x=0$ trên $(-2\pi;2\pi)$ là
+	\choice
+	{2}
+	{4}
+	{6}
+	{\True 8}
+	\loigiai{
+		$\cos x=0$ không thoả mãn. Chia hai vế cho $\cos^2x$: $2\tan^2x-3\tan x+1=0\Leftrightarrow\hoac{&\tan x=1\\&\tan x=\dfrac12}$.
+
+		Trên $(-2\pi;2\pi)$ mỗi phương trình có 4 nghiệm nên có tất cả 8 nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-21-TN
+	% Mức: NB
+	Phương trình $\sin x+\sqrt{3}\cos x=1$ có tập nghiệm là
+	\choice
+	{$\left\{\dfrac{7\pi}{6}+k2\pi;\dfrac{\pi}{2}+k2\pi\right\}$, với $k\in\mathbb{Z}$}
+	{$\left\{-\dfrac{\pi}{6}+k\pi;-\dfrac{\pi}{2}+k\pi\right\}$, với $k\in\mathbb{Z}$}
+	{\True $\left\{-\dfrac{\pi}{6}+k2\pi;\dfrac{\pi}{2}+k2\pi\right\}$, với $k\in\mathbb{Z}$}
+	{$\left\{-\dfrac{\pi}{6}+k2\pi;-\dfrac{\pi}{2}+k2\pi\right\}$, với $k\in\mathbb{Z}$}
+	\loigiai{
+		Chia hai vế cho $2$: $\sin\left(x+\dfrac{\pi}{3}\right)=\dfrac12\Leftrightarrow\hoac{&x+\dfrac{\pi}{3}=\dfrac{\pi}{6}+k2\pi\\&x+\dfrac{\pi}{3}=\dfrac{5\pi}{6}+k2\pi}\Leftrightarrow\hoac{&x=-\dfrac{\pi}{6}+k2\pi\\&x=\dfrac{\pi}{2}+k2\pi}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-22-TN
+	% Mức: NB
+	Tất cả các giá trị thực của tham số $m$ để phương trình $\sin x=m$ có nghiệm là.
+	\choice
+	{\True $-1\le m\le1$}
+	{$m\le-1$}
+	{$m\le1$}
+	{$m\ge-1$}
+	\loigiai{
+		Vì $-1\le\sin x\le1$ với mọi $x$ nên phương trình $\sin x=m$ có nghiệm khi và chỉ khi $-1\le m\le1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-23-TN
+	% Mức: NB
+	Nghiệm của phương trình $\sin^{4}x-\cos^{4}x=0$ là
+	\choice
+	{$x=\dfrac{\pi}{2}+\dfrac{k\pi}{2}(k\in\mathbb{Z})$}
+	{$x=\dfrac{\pi}{3}+\dfrac{k\pi}{2}(k\in\mathbb{Z})$}
+	{$x=\dfrac{\pi}{6}+\dfrac{k\pi}{2}(k\in\mathbb{Z})$}
+	{\True $x=\dfrac{\pi}{4}+\dfrac{k\pi}{2}(k\in\mathbb{Z})$}
+	\loigiai{
+		$\sin^4x-\cos^4x=\sin^2x-\cos^2x=-\cos2x$.
+
+		$\cos2x=0\Leftrightarrow x=\dfrac{\pi}{4}+\dfrac{k\pi}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-24-TN
+	% Mức: NB
+	Có bao nhiêu số nguyên $m$ để phương trình $5\sin x-12\cos x=m$ có nghiệm?
+	\choice
+	{\True 27}
+	{Vô số}
+	{26}
+	{13}
+	\loigiai{
+		Phương trình có nghiệm khi $5^2+(-12)^2\ge m^2\Leftrightarrow-13\le m\le13$.
+
+		Có $27$ giá trị nguyên của $m$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-25-TN
+	% Mức: NB
+	Mệnh đề nào sau đây \textbf{sai}?
+	\choice
+	{\True $\sin x=0\Leftrightarrow x=k2\pi$}
+	{$\sin x=1\Leftrightarrow x=\dfrac{\pi}{2}+k2\pi$}
+	{$\sin x=-1\Leftrightarrow x=-\dfrac{\pi}{2}+k2\pi$}
+	{$\sin x=0\Leftrightarrow x=k\pi$}
+	\loigiai{
+		$\sin x=0\Leftrightarrow x=k\pi$ nên mệnh đề $\sin x=0\Leftrightarrow x=k2\pi$ là sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-26-TN
+	% Mức: TH
+	Gọi $X$ là tập nghiệm phương trình $\cos\left(\dfrac{x}{2}+15^\circ\right)=\sin x$. Mệnh đề nào sau đây là đúng?
+	\choice
+	{$220^\circ\in X$}
+	{$240^\circ\in X$}
+	{\True $290^\circ\in X$}
+	{$20^\circ\in X$}
+	\loigiai{
+		$\cos\left(\dfrac x2+15^\circ\right)=\cos(90^\circ-x)\Leftrightarrow\hoac{&\dfrac x2+15^\circ=90^\circ-x+k360^\circ\\&\dfrac x2+15^\circ=-90^\circ+x+k360^\circ}\Leftrightarrow\hoac{&x=50^\circ+k240^\circ\\&x=210^\circ-k720^\circ}$.
+
+		Với $k=1$ ở họ thứ nhất ta được $x=290^\circ$. Vậy $290^\circ\in X$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D9-27-TN
+	% Mức: TH
+	Số giá trị nguyên của tham số $m$ thuộc đoạn $[-2018;2021]$ để phương trình
+
+	$(m+1)\sin^{2}x-\sin2x+\cos2x=0$ có nghiệm là
+	\choice
+	{4037}
+	{\True 2020}
+	{2019}
+	{4036}
+	\loigiai{
+		$(m+1)\cdot\dfrac{1-\cos2x}{2}-\sin2x+\cos2x=0\Leftrightarrow2\sin2x+(m-1)\cos2x=m+1$.
+
+		Phương trình có nghiệm khi $4+(m-1)^2\ge(m+1)^2\Leftrightarrow m\le1$.
+
+		Trên đoạn $[-2018;2021]$ có các giá trị $-2018\le m\le1$, gồm $2020$ giá trị nguyên.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T11C1B4-D9-28-TL
+	% Mức: TH
+	Giải phương trình $\sin2x=\dfrac{1}{2}$.
+	\loigiai{
+		Ta có $\sin2x=\dfrac{1}{2}\Leftrightarrow\hoac{&2x=\dfrac{\pi}{6}+k2\pi\\&2x=\pi-\dfrac{\pi}{6}+k2\pi}(k\in\mathbb{Z})$
+
+		$\Leftrightarrow\hoac{&x=\dfrac{\pi}{12}+k\pi\\&x=\dfrac{5\pi}{12}+k\pi}(k\in\mathbb{Z})$
+
+		Vậy phương trình đã cho có 2 họ nghiệm $x=\dfrac{\pi}{12}+k\pi;x=\dfrac{5\pi}{12}+k\pi\ (k\in\mathbb{Z})$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B4-D9-29-TL
+	% Mức: TH
+	Giải phương trình $\sqrt{3}\sin x\cos x-\sin^{2}x=\dfrac{\sqrt{2}-1}{2}$.
+	\loigiai{
+		Ta có $\sqrt{3}\sin x\cos x-\sin^{2}x=\dfrac{\sqrt{2}-1}{2}\Leftrightarrow\dfrac{\sqrt{3}}{2}\sin2x-\dfrac{1-\cos2x}{2}=\dfrac{\sqrt{2}-1}{2}$
+
+		$\Leftrightarrow\sqrt{3}\sin2x+\cos2x=\sqrt{2}\Leftrightarrow2\sin\left(2x+\dfrac{\pi}{6}\right)=\sqrt{2}$
+
+		$\Leftrightarrow\hoac{&2x+\dfrac{\pi}{6}=\dfrac{\pi}{4}+k2\pi\\&2x+\dfrac{\pi}{6}=\dfrac{3\pi}{4}+k2\pi}\Leftrightarrow\hoac{&x=\dfrac{\pi}{24}+k\pi\\&x=\dfrac{7\pi}{24}+k\pi}(k\in\mathbb{Z})$
+
+		Vậy phương trình đã cho có 2 họ nghiệm $x=\dfrac{\pi}{24}+k\pi;x=\dfrac{7\pi}{24}+k\pi\ (k\in\mathbb{Z})$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B4-D9-30-TL
+	% Mức: TH
+	Tìm tất cả giá trị của tham số $m$ để phương trình $\left(m^{2}+2\right)\cos^{2}x-2m\sin2x+1=0$ có nghiệm.
+	\loigiai{
+		Ta có
+
+		$\left(m^{2}+2\right)\cos^{2}x-2m\sin2x+1=0\Leftrightarrow\dfrac{\left(m^{2}+2\right)(1+\cos2x)}{2}-2m\sin2x+1=0$
+
+		$\Leftrightarrow4m\sin2x-\left(m^{2}+2\right)\cos2x=m^{2}+4$
+
+		Phương trình có nghiệm khi và chỉ khi $16m^{2}+\left(m^{2}+2\right)^{2}\ge\left(m^{2}+4\right)^{2}$
+
+		$\Leftrightarrow m^{4}+20m^{2}+4\ge m^{4}+8m^{2}+16\Leftrightarrow m^{2}\ge1\Leftrightarrow\hoac{&m\ge1\\&m\le-1}$
+
+		Vậy với $\hoac{&m\ge1\\&m\le-1}$ thì phương trình đã cho có nghiệm.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B4-D9-31-TL
+	% Mức: TH
+	Giải phương trình $\cos^{2}2x+\cos2x-\dfrac{3}{4}=0$.
+	\loigiai{
+		Ta có $\cos^{2}2x+\cos2x-\dfrac{3}{4}=0\Leftrightarrow4\cos^{2}2x+4\cos2x-3=0$
+
+		$\Leftrightarrow(2\cos2x+3)(2\cos2x-1)=0\Leftrightarrow\hoac{&\cos2x=\dfrac{1}{2}\\&\cos2x=-\dfrac{3}{2}}$
+
+		Do $-1\le\cos2x\le1$ nên $\cos2x=\dfrac{1}{2}\Leftrightarrow x=\pm\dfrac{\pi}{6}+k\pi$
+
+		Vậy phương trình đã cho có 2 họ nghiệm $x=\pm\dfrac{\pi}{6}+k\pi$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B4-D9-32-TL
+	% Mức: TH
+	Giải phương trình $3\sin^{2}\dfrac{x}{2}+\sqrt{3}\sin x+\cos^{2}\dfrac{x}{2}=0$.
+	\loigiai{
+		Ta có $3\sin^{2}\dfrac{x}{2}+\sqrt{3}\sin x+\cos^{2}\dfrac{x}{2}=0\Leftrightarrow3\dfrac{1-\cos x}{2}+\sqrt{3}\sin x+\dfrac{1+\cos x}{2}=0$
+
+		$\Leftrightarrow\sqrt{3}\sin x-\cos x+2=0\Leftrightarrow\dfrac{\sqrt{3}}{2}\sin x-\dfrac{1}{2}\cos x=-1\Leftrightarrow\sin\left(x-\dfrac{\pi}{6}\right)=-1$
+
+		$\Leftrightarrow x-\dfrac{\pi}{6}=-\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=-\dfrac{\pi}{3}+k2\pi, k\in\mathbb{Z}$
+
+		Vậy phương trình đã cho có 1 họ nghiệm $x=-\dfrac{\pi}{3}+k2\pi, k\in\mathbb{Z}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B4-D9-33-TL
+	% Mức: VD
+	Giải phương trình $2\sin x+\cot x=2\sin2x+1$
+	\loigiai{
+		Điều kiện $\sin x\ne0$.
+
+		Ta có $2\sin x+\cot x=2\sin2x+1\Rightarrow2\sin^{2}x+\cos x=4\sin^{2}x\cos x+\sin x$
+
+		$\Leftrightarrow\sin x(2\sin x-1)=\cos x\left(4\sin^{2}x-1\right)$
+
+		$\Leftrightarrow(2\sin x-1)[\cos x(2\sin x+1)-\sin x]=0\Leftrightarrow\hoac{&\sin x=\dfrac{1}{2}\\&2\sin x\cos x+\cos x-\sin x=0}$
+
+		Trường hợp 1: $\sin x=\dfrac{1}{2}\Leftrightarrow\hoac{&x=\dfrac{\pi}{6}+k2\pi\\&x=\dfrac{5\pi}{6}+k2\pi}(k\in\mathbb{Z})$ (thỏa mãn điều kiện)
+
+		Trường hợp 2: $2\sin x\cos x-(\sin x-\cos x)=0$ (1)
+
+		Đặt $t=\sin x-\cos x,\left(|t|\le\sqrt{2}\right)\Rightarrow\sin x\cos x=\dfrac{1-t^{2}}{2}$
+
+		Phương trình (1) trở thành $\left(1-t^{2}\right)-t=0\Leftrightarrow t^{2}+t-1=0\Leftrightarrow\hoac{&t=\dfrac{-1+\sqrt{5}}{2}\\&t=\dfrac{-1-\sqrt{5}}{2}}$
+
+		Do $|t|\le\sqrt{2}$ nên $t=\dfrac{-1+\sqrt{5}}{2}\Rightarrow\sin x-\cos x=\dfrac{-1+\sqrt{5}}{2}$
+
+		$\Leftrightarrow\sin\left(x-\dfrac{\pi}{4}\right)=t=\dfrac{-1+\sqrt{5}}{2\sqrt{2}}\Leftrightarrow\hoac{&x=\dfrac{\pi}{4}+\arcsin\left(\dfrac{-1+\sqrt{5}}{2\sqrt{2}}\right)+k2\pi\\&x=\dfrac{5\pi}{4}-\arcsin\left(\dfrac{-1+\sqrt{5}}{2\sqrt{2}}\right)+k2\pi}(k\in\mathbb{Z})$
+
+		Vậy phương trình đã cho có 4 họ nghiệm
+
+		$x=\dfrac{\pi}{6}+k2\pi$; $x=\dfrac{5\pi}{6}+k2\pi$;
+
+		$x=\dfrac{\pi}{4}+\arcsin\left(\dfrac{-1+\sqrt{5}}{2\sqrt{2}}\right)+k2\pi; x=\dfrac{5\pi}{4}-\arcsin\left(\dfrac{-1+\sqrt{5}}{2\sqrt{2}}\right)+k2\pi(k\in\mathbb{Z})$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B4-D9-34-TL
+	% Mức: VD
+	a) Tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y=\cos x+\cos\left(x-\dfrac{\pi}{3}\right)$.
+
+	b) Giải phương trình $\cos3x-\cos4x+\cos5x=0$.
+
+	c) Tìm tất cả các giá trị thực của tham số $m$ để phương trình $\cos2x-(2m+1)\cos x+m+1=0$ có nghiệm
+
+	trên khoảng $\left(\dfrac{\pi}{2};\dfrac{3\pi}{2}\right)$.
+	\loigiai{
+		a) Ta có
+
+		$y=\cos x+\cos\left(x-\dfrac{\pi}{3}\right)=2\cos\left(\dfrac{x+x-\dfrac{\pi}{3}}{2}\right)\cos\left(\dfrac{x-x+\dfrac{\pi}{3}}{2}\right)=\sqrt{3}\cos\left(x-\dfrac{\pi}{6}\right)$
+
+		Vì $-1\le\cos\left(x-\dfrac{\pi}{6}\right)\le1,\forall x\in\mathbb{R}$ nên $-\sqrt{3}\le\sqrt{3}\cos\left(x-\dfrac{\pi}{6}\right)\le\sqrt{3},\forall x\in\mathbb{R}$.
+
+		Vậy $\min y=-\sqrt{3}$ khi $\cos\left(x-\dfrac{\pi}{6}\right)=-1\Leftrightarrow x=\dfrac{7\pi}{6}+k2\pi$.
+
+		$\max y=\sqrt{3}$ khi $\cos\left(x-\dfrac{\pi}{6}\right)=1\Leftrightarrow x=\dfrac{\pi}{6}+k2\pi$.
+
+		b) Ta có $\cos3x-\cos4x+\cos5x=0\Leftrightarrow\cos3x+\cos5x=\cos4x$
+
+		$\Leftrightarrow2\cos4x\cos x=\cos4x\Leftrightarrow\hoac{&\cos4x=0\\&\cos x=\dfrac{1}{2}}\Leftrightarrow\hoac{&x=\dfrac{\pi}{8}+\dfrac{k\pi}{4}\\&x=\pm\dfrac{\pi}{3}+k2\pi}(k\in\mathbb{Z})$.
+
+		c) Ta có $\cos2x-(2m+1)\cos x+m+1=0\Leftrightarrow2\cos^{2}x-(2m+1)\cos x+m=0$
+
+		$\Leftrightarrow\hoac{&\cos x=\dfrac{1}{2}\\&\cos x=m}$
+		\begin{center}\includegraphics[width=0.32\textwidth]{images/t11-uo1-image1.png}\end{center}
+		Từ hình vẽ ta thấy phương trình $\cos x=\dfrac{1}{2}$ không có nghiệm trên khoảng $\left(\dfrac{\pi}{2};\dfrac{3\pi}{2}\right)$.
+
+		Do đó yêu cầu bài toán $\Leftrightarrow\cos x=m$ có nghiệm thuộc khoảng
+
+		$\left(\dfrac{\pi}{2};\dfrac{3\pi}{2}\right)\Leftrightarrow-1\le m<0$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B4-D9-35-TL
+	% Mức: VD
+	a) Tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y=\sin x-\cos x-\sqrt{2}$.
+
+	b) Giải phương trình $2\sin^{2}x-5\sin x\cos x-\cos^{2}x=2$.
+
+	c) Tìm tất cả các giá trị thực của tham số $m$ để phương trình $2\cos^{2}3x+(3-2m)\cos3x+m-2=0$ có đúng 3 nghiệm thuộc khoảng $\left(-\dfrac{\pi}{6};\dfrac{\pi}{3}\right)$.
+	\loigiai{
+		a) Ta có $y=\sin x-\cos x-\sqrt{2}=\sqrt{2}\sin\left(x-\dfrac{\pi}{4}\right)-\sqrt{2}$
+
+		Mà $-1\le\sin\left(x-\dfrac{\pi}{4}\right)\le1$ nên $-2\sqrt{2}\le\sqrt{2}\sin\left(x-\dfrac{\pi}{4}\right)-\sqrt{2}\le0\Leftrightarrow-2\sqrt{2}\le y\le0$
+
+		Vậy $\max y=0$ khi và chỉ khi $\sin\left(x-\dfrac{\pi}{4}\right)=1\Leftrightarrow x=\dfrac{3\pi}{4}+k2\pi(k\in\mathbb{Z})$.
+
+		$\min y=-2\sqrt{2}$ khi và chỉ khi $\sin\left(x-\dfrac{\pi}{4}\right)=-1\Leftrightarrow x=-\dfrac{\pi}{4}+k2\pi(k\in\mathbb{Z})$.
+
+		b) Với $\cos x=0\Rightarrow\sin^{2}x=1$
+
+		Thay vào phương trình ta được $2=2$ (luôn đúng)
+
+		$\Rightarrow\cos x=0\Leftrightarrow x=\dfrac{\pi}{2}+k\pi$ là nghiệm của phương trình đã cho.
+
+		Với $\cos x\ne0$ chia cả hai vế của phương trình cho $\cos^{2}x$, ta được
+
+		$2\tan^{2}x-5\tan x-1=2\cdot\dfrac{1}{\cos^{2}x}\Leftrightarrow2\tan^{2}x-5\tan x-1=2\left(1+\tan^{2}x\right)$
+
+		$\Leftrightarrow\tan x=-\dfrac{3}{5}\Leftrightarrow x=\arctan\left(-\dfrac{3}{5}\right)+k\pi(k\in\mathbb{Z})$.
+
+		Vậy phương trình đã cho có 2 họ nghiệm $\hoac{&x=\dfrac{\pi}{2}+k\pi\\&x=\arctan\left(-\dfrac{3}{5}\right)+k\pi}(k\in\mathbb{Z})$.
+
+		c) Đặt $t=\cos3x(-1\le t\le1)$.
+
+		Phương trình trở thành $2t^{2}+(3-2m)t+m-2=0$
+
+		Ta có $\Delta=(2m-5)^{2}\ge0$. Suy ra phương trình có hai nghiệm $\hoac{&t_{1}=\dfrac{1}{2}\\&t_{2}=m-2}$
+
+		Ta thấy ứng với một nghiệm $t_{1}=\dfrac{1}{2}$ thì cho ta hai nghiệm $x$ thuộc khoảng $\left(-\dfrac{\pi}{6};\dfrac{\pi}{3}\right)$.
+
+		Để phương trình đã cho có đúng 3 nghiệm thuộc khoảng $\left(-\dfrac{\pi}{6};\dfrac{\pi}{3}\right)$ thì phương trình $\cos3x=m-2$ có đúng 1 nghiệm thuộc khoảng $\left(-\dfrac{\pi}{6};\dfrac{\pi}{3}\right)$.
+
+		$\Leftrightarrow-1<m-2\le0\Leftrightarrow1<m\le2$
+	}
+\end{bt}

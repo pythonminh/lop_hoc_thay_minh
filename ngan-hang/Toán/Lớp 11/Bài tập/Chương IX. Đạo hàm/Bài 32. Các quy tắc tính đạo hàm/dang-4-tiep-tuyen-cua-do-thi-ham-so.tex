@@ -1,0 +1,1663 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 32. Các quy tắc tính đạo hàm · Tiếp tuyến của đồ thị hàm số
+% Số câu: 70
+
+\section{Tiếp tuyến của đồ thị hàm số}
+
+\begin{bt}
+	% ID: T11C9B32-D4-01-TL
+	% Mức: TH
+	Cho điểm $M$ thuộc đồ thị $(C):y=\dfrac{2x+1}{x-1}$ và có hoành độ bằng $-1$. Viết phương trình tiếp tuyến của đồ thị $(C)$ tại điểm $M$.
+	\loigiai{
+		Tập xác định $D=\mathbb{R}\setminus\{1\}$.
+
+		Cách 1. Ta có: $x_{0}=-1\Rightarrow y_{0}=y(-1)=\dfrac{1}{2}$ và $y'=\dfrac{-3}{(x-1)^{2}}\Rightarrow k=y'(-1)=\dfrac{-3}{4}$.
+
+		Phương trình tiếp tuyến tại $M$ là $y=-\dfrac{3}{4}(x+1)+\dfrac{1}{2}\Leftrightarrow y=-\dfrac{3x}{4}-\dfrac{1}{4}$.
+
+		Cách 2. Sử dụng máy tính cầm tay
+		\begin{center}\includegraphics[width=0.78\textwidth]{images/t11-e2-image8.png}\end{center}
+		Vậy phương trình tiếp tuyến tại $M$ là: $y=-\dfrac{3x}{4}-\dfrac{1}{4}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D4-02-TL
+	% Mức: TH
+	Viết phương trình tiếp tuyến của đồ thị hàm số $y=\dfrac{2x+1}{x-5}$ tại giao điểm với trục hoành
+	\loigiai{
+		Tập xác định $D=\mathbb{R}\setminus\{5\}$.
+
+		Tọa độ giao điểm với trục hoành $y=0\Leftrightarrow\dfrac{2x+1}{x-5}=0\Leftrightarrow x=-\dfrac{1}{2}$.
+
+		Khi đó phương trình tiếp tuyến tại điểm có hoành độ $x=-\dfrac{1}{2}$ là
+
+		$y=y'\left(-\dfrac{1}{2}\right)\left(x+\dfrac{1}{2}\right)+y\left(-\dfrac{1}{2}\right)=-\dfrac{4}{11}\left(x+\dfrac{1}{2}\right)=-\dfrac{4}{11}x-\dfrac{2}{11}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D4-03-TL
+	% Mức: VD
+	Gọi $M\left(x_{M};y_{M}\right)$ là một điểm thuộc $(C):y=x^{3}-3x^{2}+2$, biết tiếp tuyến của $(C)$ tại $M$ cắt $(C)$ tại điểm $N\left(x_{N};y_{N}\right)$ (khác $M$). Tìm giá trị nhỏ nhất $P=5x_{M}^{2}+x_{N}^{2}$.
+	\loigiai{
+		Tập xác định $D=\mathbb{R}$.
+
+		Ta có $y=x^{3}-3x^{2}+2\Rightarrow y'=3x^{2}-6x$.
+
+		Gọi $M\left(x_{M};y_{M}\right)$ là một điểm thuộc $(C):y=x^{3}-3x^{2}+2$, suy ra tiếp tuyến của $(C)$ tại $M$ có phương trình là $y=\left(3x_{M}^{2}-6x_{M}\right)\left(x-x_{M}\right)+x_{M}^{3}-3x_{M}^{2}+2$.
+
+		Tiếp tuyến của $(C)$ tại $M$ cắt $(C)$ tại điểm $N\left(x_{N};y_{N}\right)$ (khác $M$) nên $x_{M},x_{N}$ là nghiệm của phương trình: $x^{3}-3x^{2}+2=\left(3x_{M}^{2}-6x_{M}\right)\left(x-x_{M}\right)+x_{M}^{3}-3x_{M}^{2}+2$
+
+		$\Leftrightarrow\left(x^{3}-x_{M}^{3}\right)-3\left(x^{2}-x_{M}^{2}\right)-\left(3x_{M}^{2}-6x_{M}\right)\left(x-x_{M}\right)=0$
+
+		$\Leftrightarrow\left(x-x_{M}\right)^{2}\left(x+2x_{M}-3\right)=0$
+
+		$\Leftrightarrow\hoac{&x=x_{M}\\&x=-2x_{M}+3}$
+
+		$\Rightarrow x_{N}=-2x_{M}+3$.
+
+		Khi đó $P=5x_{M}^{2}+x_{N}^{2}=5x_{M}^{2}+\left(-2x_{M}+3\right)^{2}=9x_{M}^{2}-12x_{M}+9\ge9\left(x_{M}-\dfrac{2}{3}\right)^{2}+5$
+
+		Vậy $P$ đạt giá trị nhỏ nhất bằng 5 khi $x_{M}=\dfrac{2}{3}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D4-04-TL
+	% Mức: TH
+	Cho hàm số $y=\dfrac{x+1}{x-2}$ có đồ thị $(C)$. Tiếp tuyến của đồ thị $(C)$ tại điểm $M(1;-2)$ lần lượt cắt hai trục tọa độ tại $A$ và $B$. Tính diện tích tam giác $OAB$.
+	\loigiai{
+		Tập xác định: $D=\mathbb{R}\setminus\{2\}$.
+
+		Ta có: $y'=\dfrac{-3}{(x-2)^{2}}\Rightarrow y'(1)=-3$.
+
+		Phương trình tiếp tuyến của $(C)$ tại điểm $M(1;-2)$ là đường thẳng $(\Delta)$ có dạng:
+
+		$y=y'(1)(x-1)+y(1)=-3(x-1)-2\Leftrightarrow y=-3x+1$
+
+		Suy ra $(\Delta)\cap Ox=A\left(\dfrac{1}{3};0\right);(\Delta)\cap Oy=B(0;1)\Rightarrow S_{\Delta OAB}=\dfrac{1}{2}OA\cdot OB=\dfrac{1}{2}\cdot\dfrac{1}{3}\cdot1=\dfrac{1}{6}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D4-05-TL
+	% Mức: VD
+	Viết phương trình tiếp tuyến của đồ thị $(C):y=\dfrac{2x+1}{x+2}$ song song với đường thẳng $(\Delta):3x-y+2=0$.
+	\loigiai{
+		Tập xác định $D=\mathbb{R}\setminus\{-2\}$
+
+		Ta có: $y'=\dfrac{3}{(x+2)^{2}}$ và $(\Delta):3x-y+2=0\Rightarrow y=3x+2$.
+
+		Gọi tiếp điểm của tiếp tuyến cần tìm là $M\left(x_{0};y_{0}\right)$.
+
+		Vì tiếp tuyến song song với đường thẳng $(\Delta)$ nên
+
+		$k=\dfrac{3}{\left(x_{0}+2\right)^{2}}=3\Leftrightarrow\left(x_{0}+2\right)^{2}=1\Leftrightarrow\hoac{&x_{0}+2=1\\&x_{0}+2=-1}\Leftrightarrow\hoac{&x_{0}=-1\\&x_{0}=-3}$
+
+		Cách 1.
+
+		Với $x_{0}=-1$ suy ra $y_{0}=-1$, suy ra tiếp điểm $M_{1}(-1;-1)$.
+
+		Phương trình tiếp tuyến tại $M_{1}$ là: $d_{1}:y=3(x+1)-1\Rightarrow d_{1}:y=3x+2$.
+
+		Lúc này: $d_{1}\equiv\Delta$ nên không thỏa mãn.
+
+		Với $x_{0}=-3\Rightarrow y_{0}=5$ ta có tiếp điểm $M_{2}(-3;5)$.
+
+		Phương trình tiếp tuyến tại $M_{2}$ là $\left(d_{2}\right):y=3(x+3)+5\Rightarrow\left(d_{2}\right):y=3x+14$.
+
+		Vậy có một tiếp tuyến cần tìm là $d_{2}:y=3x+14$.
+
+		Cách 2. Sử dụng máy tính cầm tay
+
+		Với $x_{0}=-1$ ta nhập:
+
+		$3(-x)+\dfrac{2x+1}{x+2}$ với $x=-1$ rồi bấm
+
+		ta được kết quả là
+		\begin{center}\includegraphics[width=0.34\textwidth]{images/t11-e2-image17.png}\end{center}
+		Suy ra $d_{1}:y=3x+2\Rightarrow d_{1}\equiv\Delta$ (không thỏa mãn).
+
+		Với $x_{0}=-3$ ta nhập:
+
+		$3(-x)+\dfrac{2x+1}{x+2}$ với $x=-3$ rồi bấm
+
+		ta được kết quả là
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/t11-e2-image20.png}\end{center}
+		Suy ra $d_{2}:y=3x+14$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D4-06-TL
+	% Mức: TH
+	Cho hàm số $y=x^{3}-3x^{2}$ có đồ thị $(C)$. Gọi $M$ là điểm thuộc đồ thị $(C)$ có hoành độ bằng 1. Tìm giá trị của tham số $m$ để tiếp tuyến của $(C)$ tại $M$ song song với đường thẳng $d:y=\left(m^{2}-4\right)x+2m-1$.
+	\loigiai{
+		Tập xác định $D=\mathbb{R}$.
+
+		Ta có: $y'=3x^{2}-6x$.
+
+		Phương trình tiếp tuyến của $(C)$ tại $M(1;-2)\in(C)$ là
+
+		$\Delta:y+2=\left(3\cdot1^{2}-6\cdot1\right)(x-1)\Leftrightarrow y=-3x+1$.
+
+		Khi đó: $\Delta\parallel d\Leftrightarrow\heva{&-3=m^{2}-4\\&2m-1\ne1}\Leftrightarrow\heva{&\hoac{&m=1\\&m=-1}\\&m\ne1}\Leftrightarrow m=-1$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D4-07-TL
+	% Mức: TH
+	Cho hàm số $y=x^{4}-2(m+1)x^{2}+m+2$ có đồ thị $(C)$. Gọi $A$ là điểm thuộc đồ thị hàm số có hoành độ bằng 1. Tìm giá trị của tham số $m$ để tiếp tuyến với đồ thị $(C)$ tại $A$ vuông góc với đường thẳng $\Delta:x-4y+1=0$.
+	\loigiai{
+		Tập xác định $D=\mathbb{R}$.
+
+		Ta có: $y'=4x^{3}-4(m+1)x$.
+
+		Gọi $d$ là tiếp tuyến của $(C)$ tại điểm $A$.
+
+		Khi đó tiếp tuyến $d$ có hệ số góc $k=y'(1)=4-4(m+1)=-4m$.
+
+		Do đó: $d\perp\Delta\Leftrightarrow-4m\cdot\dfrac{1}{4}=-1\Leftrightarrow4m=4\Leftrightarrow m=1$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D4-08-TL
+	% Mức: VD
+	Cho hàm số $y=\dfrac{x^{2}-3x+1}{x-2}$ có đồ thị $(C)$. Viết phương trình tiếp tuyến của
+
+	đồ thị $(C)$ tại điểm có hệ số góc $k=2$.
+	\loigiai{
+		Tập xác định: $D=\mathbb{R}\setminus\{2\}$
+
+		Gọi $M\left(x_{0};y_{o}\right)$ là tọa độ tiếp điểm. Ta có $y'=\dfrac{x^{2}-4x+5}{(x-2)^{2}}$.
+
+		Hệ số góc của tiếp tuyến là $k=2$ nên
+
+		$y'\left(x_{0}\right)=2\Leftrightarrow\dfrac{x_{0}^{2}-4x_{0}+5}{\left(x_{0}-2\right)^{2}}=2\Leftrightarrow x_{0}^{2}-4x_{0}+3=0\Leftrightarrow\hoac{&x_{0}=1\\&x_{0}=3}$
+
+		Với $x_{0}=1$ ta có $y_{0}=1$, suy ra phương trình tiếp tuyến
+
+		$y=2(x-1)+1\Leftrightarrow y=2x-1$.
+
+		Với $x_{0}=3$ ta có $y_{0}=1$, suy ra phương trình tiếp tuyến
+
+		$y=2(x-3)+1\Leftrightarrow y=2x-5$.
+
+		Vậy có hai phương trình tiếp tuyến cần tìm là $y=2x-1,y=2x-5$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D4-09-TL
+	% Mức: VD
+	Cho hàm số $y=\dfrac{2x+2}{x-1}$ có đồ thị là $(C)$. Viết phương trình tiếp tuyến của
+
+	$(C)$, biết tiếp tuyến tạo với hai trục tọa độ một tam giác vuông cân.
+	\loigiai{
+		Tập xác định: $D=\mathbb{R}\setminus\{1\}$.
+
+		Ta có: $y'=\dfrac{-4}{(x-1)^{2}}$
+
+		Gọi $M\left(x_{0};y_{0}\right)$ là tiếp điểm, suy ra phương trình tiếp tuyến của $(C)$ là
+
+		$\Delta:y=\dfrac{-4}{\left(x_{0}-1\right)^{2}}\left(x-x_{0}\right)+\dfrac{2x_{0}+2}{x_{0}-1}$
+
+		Vì tiếp tuyến tạo với hai trục tọa độ một tam giác vuông cân nên hệ số góc của tiếp tuyến bằng $\pm1$.
+
+		$\dfrac{-4}{\left(x_{0}-1\right)^{2}}=\pm1\Leftrightarrow x_{0}=-1,x_{0}=3$.
+
+		Với $x_{0}=-1$ ta có $y_{0}=0\Rightarrow\Delta:y=-x-1$.
+
+		Với $x_{0}=3$ ta có $y_{0}=4\Rightarrow\Delta:y=-x+7$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D4-10-TL
+	% Mức: VD
+	Viết phương trình tiếp tuyến của đồ thị $(C):y=\dfrac{2x-1}{x+1}$ đi qua điểm $A(-1;4)$.
+	\loigiai{
+		Tập xác định $D=\mathbb{R}\setminus\{1\}$.
+
+		Ta có: $y'=\dfrac{3}{(x+1)^{2}}$.
+
+		Đường thẳng $d$ đi qua $A(-1;4)$ với hệ số góc $k$ có phương trình $d:y=k(x+1)+4$.
+
+		Đường thẳng $d$ là tiếp tuyến của $(C)$ khi và chỉ khi hệ $\heva{&\dfrac{2x-1}{x+1}=k(x+1)+4(1)\\&k=\dfrac{3}{(x+1)^{2}}(2)}$ có nghiệm.
+
+		Thay $k$ từ (2) vào (1) ta được:
+
+		$\dfrac{2x-1}{x+1}=\dfrac{3}{(x+1)^{2}}(x+1)+4\Leftrightarrow x^{2}+10x+8=0\Leftrightarrow\hoac{&x=-1\\&x=-4}$
+
+		Vì $x\ne-1$ nên $x=-4\Rightarrow k=\dfrac{1}{3}$.
+
+		Phương trình tiếp tuyến là $d:y=\dfrac{1}{3}x+\dfrac{13}{3}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D4-11-TL
+	% Mức: VD
+	Viết phương trình tiếp tuyến của đồ thị $(C):f(x)=\dfrac{x^{2}}{4}-x+1$ đi qua điểm $M(2;-1)$.
+	\loigiai{
+		Tập xác định $D=\mathbb{R}$.
+
+		Gọi $N\left(x_{0};y_{0}\right)$ là tiếp điểm. Khi đó ta có: $y_{0}=\dfrac{x_{0}^{2}}{4}-x_{0}+1;f'\left(x_{0}\right)=\dfrac{x_{0}}{2}-1$.
+
+		Phương trình tiếp tuyến tại $N$ là $y=\left(\dfrac{x_{0}}{2}-1\right)\left(x-x_{0}\right)+\dfrac{x_{0}^{2}}{4}-x_{0}+1$.
+
+		Mà tiếp tuyến đi qua $M(2;-1)$ nên
+
+		$-1=\left(\dfrac{x_{0}}{2}-1\right)\left(2-x_{0}\right)+\dfrac{x_{0}^{2}}{4}-x_{0}+1\Leftrightarrow-\dfrac{x_{0}^{2}}{4}+x_{0}=0\Leftrightarrow\hoac{&x_{0}=0,y_{0}=1,f'(0)=-1\\&x_{0}=4,y_{0}=1,f'(4)=1}$
+
+		Phương trình tiếp tuyến là $y=-x+1$ và $y=x-3$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B32-D4-12-TL
+	% Mức: VD
+	Cho hàm số $y=x^{3}-3x+2$ có đồ thị $(C)$. Tìm các điểm trên đường thẳng $d:y=9x-14$ sao cho từ đó kẻ được hai tiếp tuyến với $(C)$.
+	\loigiai{
+		Tập xác định $D=\mathbb{R}$.
+
+		Ta có $y'=3x^{2}-3$.
+
+		Gọi $x_{0}$ là hoành độ tiếp điểm, phương trình tiếp tuyến có dạng
+
+		$y=\left(3x_{0}^{2}-3\right)\left(x-x_{0}\right)+x_{0}^{3}-3x_{0}+2$.
+
+		Gọi $M(m;9\ \mathrm{m}-14)$ là điểm nằm trên đường thẳng $d:y=9x-14$.
+
+		Tiếp tuyến đi qua điểm $M$ khi và chỉ $9m-14=\left(3x_{0}^{2}-3\right)\left(m-x_{0}\right)+x_{0}^{3}-3x_{0}+2$
+
+		$\Leftrightarrow\left(x_{0}-2\right)\left[2x_{0}^{2}-(3m-4)x_{0}+8-6m\right]=0$
+
+		$\Leftrightarrow\left(x_{0}-2\right)\left[2x_{0}^{2}-(3m-4)x_{0}+8-6m\right]=0$
+
+		$\Leftrightarrow\hoac{&x_{0}=2\\&2x_{0}^{2}-(3m-4)x_{0}+8-6m=0=g\left(x_{0}\right)(1)}$
+
+		Yêu cầu đề bài tương đương với phương trình (1) có hai nghiệm phân biệt, trong đó một nghiệm bằng 2 hoặc phương trình (1) có nghiệm kép khác 2.
+
+		Ta có: $\hoac{&\heva{&\Delta>0\\&g(2)=0}\\&\heva{&\Delta=0\\&g(2)\ne0}}\Leftrightarrow\hoac{&\heva{&9m^{2}+24m-48>0\\&-12m+24=0}\\&\heva{&9m^{2}+24m-48=0\\&-12m+24\ne0}}\Leftrightarrow\hoac{&m=2\\&m=\dfrac{4}{3}\\&m=-4}$
+
+		Vậy có 3 điểm $M$ thỏa đề bài là
+
+		$M_{1}(2;4);M_{2}\left(\dfrac{4}{3};-2\right);M_{3}(-4;-50)$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C9B32-D4-13-TN
+	% Mức: NB
+	Phương trình tiếp tuyến với đồ thị hàm số $y=\dfrac{x+2}{x+1}$ tại điểm có hoành độ $x=0$ là
+	\choice
+	{$y=x+2$}
+	{\True $y=-x+2$}
+	{$y=-x-2$}
+	{$y=-x$}
+	\loigiai{
+		Tập xác định $D=\mathbb{R}\setminus\{-1\}$. Ta có $y'=-\dfrac{1}{(x+1)^{2}}$.
+
+		Phương trình tiếp tuyến cần tìm là $y=y'(0)\cdot x+y(0)\Leftrightarrow y=-x+2$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-14-TN
+	% Mức: TH
+	Phương trình tiếp tuyến của đồ thị hàm số $y=(x+1)^{2}(x-2)$ tại điểm có hoành độ $x=2$ là
+	\choice
+	{$y=-8x+4$}
+	{$y=9x+18$}
+	{$y=-4x+4$}
+	{\True $y=9x-18$}
+	\loigiai{
+		Gọi $M\left(x_{0};y_{0}\right)$ là tọa độ tiếp điểm. Ta có $x_{0}=2\Rightarrow y_{0}=0$
+
+		$y=(x+1)^{2}(x-2)=x^{3}-3x+2\Rightarrow y'=3x^{2}-3\Rightarrow y'(2)=9$.
+
+		Vậy phương trình tiếp tuyến cần tìm là $y=9(x-2)+0\Leftrightarrow y=9x-18$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-15-TN
+	% Mức: TH
+	Phương trình tiếp tuyến của đồ thị hàm số $y=2x^{3}+3x^{2}$ tại điểm $M$ có tung độ bằng 5 là
+	\choice
+	{$y=-12x-7$}
+	{\True $y=12x-7$}
+	{$y=-12x+17$}
+	{$y=12x+17$}
+	\loigiai{
+		Hoành độ tiếp điểm là nghiệm của phương trình: $2x^{3}+3x^{2}=5\Leftrightarrow x=1$
+
+		Ta có: $y'=6x^{2}+6x\Rightarrow y'(1)=12$.
+
+		Vậy phương trình tiếp tuyến cần tìm là: $y=12(x-1)+5=12x-7\Leftrightarrow y=12x-7$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-16-TN
+	% Mức: TH
+	Cho hàm số $y=-x^{3}+3x^{2}+(2m-1)x+2m-3$ có đồ thị ($C_{m}$). Với giá trị nào của tham số $m$ thì tiếp tuyến có hệ số góc lớn nhất của đồ thị ($C_{m}$) vuông góc với đường thẳng $\Delta:x-2y-4=0$?
+	\choice
+	{\True $m=-2$}
+	{$m=-1$}
+	{$m=0$}
+	{$m=4$}
+	\loigiai{
+		Ta có: $y'=-3x^{2}+6x+2m-1=-3\left(x^{2}-2x+1\right)+2m+2=-3(x-1)^{2}+2m+2\le2m+2,\forall x\in\mathbb{R}$
+
+		Do đó giá trị lớn nhất của $y'$ là $2m+2$, đạt tại $x_{0}=1$
+
+		Với $x_{0}=1$ thì $y_{0}=4m-2$
+
+		Phương trình tiếp tuyến của $\left(C_{m}\right)$ tại $M(1;4m-2)$ là
+
+		$d:y-(4m-2)=(2m+2)(x-1)\Leftrightarrow y=(2m+2)x+2m-4$
+
+		Theo đề bài ta có $\Delta:x-2y-4=0$ hay $\Delta:y=\dfrac{1}{2}x-2$
+
+		$d\perp\Delta\Leftrightarrow2m+2=-2\Leftrightarrow m=-2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-17-TN
+	% Mức: TH
+	Cho hàm số $y=\dfrac{ax+b}{x-1}$ có đồ thị cắt trục tung tại $A(0;-1)$, tiếp tuyến tại
+
+	$A$ có hệ số góc $k=-3$. Các giá trị của $a$, $b$ là
+	\choice
+	{$a=1,b=1$}
+	{\True $a=2,b=1$}
+	{$a=1,b=2$}
+	{$a=2,b=2$}
+	\loigiai{
+		$A(0;-1)\in(C):y=\dfrac{ax+b}{x-1}\Rightarrow\dfrac{b}{-1}=-1\Leftrightarrow b=1$. Ta có $y'=\dfrac{-a-b}{(x-1)^{2}}$
+
+		Hệ số góc của tiếp tuyến với đồ thị tại điểm $A$ là $k=y'(0)=-a-b\Leftrightarrow-3=-a-b\Leftrightarrow a=3-b=2$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-18-TN
+	% Mức: NB
+	Tiếp tuyến của đồ thị hàm số $y=-\dfrac{1}{2}x^{3}+9x^{2}$ tại điểm có hoành độ $x=2$ có phương trình là
+	\choice
+	{\True $y=30x-28$}
+	{$y=30x+28$}
+	{$y=42x+52$}
+	{$y=42x-52$}
+	\loigiai{
+		$y'=-\dfrac{3}{2}x^{2}+18x\Rightarrow y'(2)=30;y(2)=32$.
+
+		Tiếp tuyến của đồ thị hàm số tại điểm có hoành độ $x=2$ có phương trình $y=30(x-2)+32$ hay $y=30x-28$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-19-TN
+	% Mức: TH
+	Cho hàm số $y=x^{3}+3mx^{2}+(m+1)x+1$ có đồ thị $(C)$. Biết rằng khi $m=m_{0}$ thì tiếp tuyến với đồ thị $(C)$ tại điểm có hoành độ bằng $x_{0}=-1$ đi qua $A(1;3)$. Khẳng định nào sau đây đúng?
+	\choice
+	{$-1<m_{0}<0$}
+	{\True $0<m_{0}<1$}
+	{$1<m_{0}<2$}
+	{$-2<m_{0}<-1$}
+	\loigiai{
+		Ta có: $y'=3x^{2}+6mx+m+1$
+
+		Với $x_{0}=-1$ thì $y_{0}=2m-1$, gọi $B(-1;2m-1)\Rightarrow\overrightarrow{AB}=(-2;2m-4)$
+
+		Tiếp tuyến tại $B$ đi qua $A$ nên hệ số góc của tiếp tuyến là $k=-m+2$
+
+		Mặt khác hệ số góc của tiếp tuyến là $k=y'\left(x_{0}\right)\Leftrightarrow3\left(x_{0}\right)^{2}+6m_{0}x_{0}+m_{0}+1=-m_{0}+2$
+
+		$\Leftrightarrow3-6m_{0}+m_{0}+1=-m_{0}+2\Leftrightarrow-4m_{0}=-2\Leftrightarrow m_{0}=\dfrac{1}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-20-TN
+	% Mức: NB
+	Phương trình tiếp tuyến của $(C):y=x^{4}-2x^{2}$ tại điểm có hoành độ bằng $-2$ là
+	\choice
+	{\True $y=-24x-40$}
+	{$y=-24x+40$}
+	{$y=24x-40$}
+	{$y=24x+40$}
+	\loigiai{
+		Ta có: $y'=4x^{3}-4x$.
+
+		Với $x_{0}=-2$ thì $y_{0}=8,y'(-2)=-24$.
+
+		Phương trình tiếp tuyến của $(C)$ tại $M(-2;8)$ là $y=-24(x+2)+8\Leftrightarrow y=-24x-40$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-21-TN
+	% Mức: VD
+	Cho hàm số $y=\dfrac{2x-1}{x+1}$ có đồ thị $(C)$. Tiếp tuyến của đồ thị $(C)$ song song với đường thẳng $y=3x-1$ có tọa độ tiếp điểm là
+	\choice
+	{$A(0;-1)$ và $B(-2;5)$}
+	{$A(0;-1)$}
+	{\True $B(-2;5)$}
+	{$A(-1;0)$ và $B(5;-2)$}
+	\loigiai{
+		Ta có $y'=\dfrac{3}{(x+1)^{2}}$.
+
+		Vì tiếp tuyến của đồ thị $(C)$ song song với đường thẳng $y=3x-1$ nên hệ số góc của tiếp tuyến là $k=3$.
+
+		Suy ra hoành độ tiếp điểm là nghiệm của phương trình: $\dfrac{3}{(x+1)^{2}}=3\Leftrightarrow\hoac{&x=0\\&x=-2}$
+
+		Trường hợp 1: $x=0$, suy ra tung độ của tiếp điểm là $y_{0}=-1$.
+
+		Phương trình của tiếp tuyến là: $y+1=3(x-0)\Leftrightarrow y=3x-1$ (không thỏa mãn).
+
+		Trường hợp 2: $x=-2$, suy ra tung độ của tiếp điểm là $y_{0}=5$
+
+		Phương trình của tiếp tuyến là: $y-5=3(x+2)\Leftrightarrow y=3x+11$ (thỏa mãn).
+
+		Vậy tọa độ tiếp điểm của tiếp tuyến là $B(-2;5)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-22-TN
+	% Mức: TH
+	Tiếp tuyến của đồ thị $(C):y=x^{3}+3x^{2}+5$ vuông góc với đường $d:x+9y=0$ có phương trình là
+	\choice
+	{\True $y=9x;y=9x+32$}
+	{$y=9x-22;y=9x+18$}
+	{$y=9x;y=9x-32$}
+	{$y=9x+22;y=9x-18$}
+	\loigiai{
+		Ta có: $y'=3x^{2}+6x;d:x+9y=0$ hay $y=-\dfrac{1}{9}x$.
+
+		Gọi $d'$ là tiếp tuyến của $(C)$ vuông góc với $d$ và có tiếp điểm $M\left(x_{0};y_{0}\right)$
+
+		Do $d'\perp d$ nên $d'$ có hệ số góc $k=9$. Do đó $y'\left(x_{0}\right)=9\Leftrightarrow3x_{0}^{2}+6x_{0}=9\Leftrightarrow\hoac{&x_{0}=1\Rightarrow y_{0}=9\\&x_{0}=-3\Rightarrow y_{0}=5}$
+
+		Phương trình tiếp tuyến tại điểm $M_{1}(1;9)$ là: $y=9(x-1)+9\Leftrightarrow y=9x$.
+
+		Phương trình tiếp tuyến tại điểm $M_{2}(-3;5)$ là: $y=9(x+3)+5\Leftrightarrow y=9x+32$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-23-TN
+	% Mức: VD
+	Cho hàm số $y=\dfrac{x^{2}+3x+3}{x+2}$ tiếp tuyến của đồ thị hàm số vuông góc với đường thẳng $d:3y-x+6=0$ là
+	\choice
+	{\True $y=-3x-3;y=-3x-11$}
+	{$y=-3x-3;y=-3x+11$}
+	{$y=-3x+3;y=-3x-11$}
+	{$y=-3x-3;y=3x-11$}
+	\loigiai{
+		$d:3y-x+6=0\Leftrightarrow y=\dfrac{1}{3}x-2\Rightarrow k_{d}=\dfrac{1}{3}$
+
+		Gọi $M\left(x_{0};y_{0}\right)$ là tọa độ tiếp điểm. Ta có $y'=\dfrac{x^{2}+4x+3}{(x+2)^{2}}$
+
+		Tiếp tuyến vuông góc với $d$ $\Rightarrow k_{tt}\cdot k_{d}=-1\Leftrightarrow k_{tt}=-\dfrac{1}{k_{d}}=-3\Rightarrow y'\left(x_{0}\right)=-3\Leftrightarrow\dfrac{x_{0}^{2}+4x_{0}+3}{\left(x_{0}+2\right)^{2}}=-3$
+
+		$\Leftrightarrow4x_{0}^{2}+16x_{0}+15=0\Leftrightarrow\hoac{&x_{0}=-\dfrac{3}{2}\\&x_{0}=-\dfrac{5}{2}}$
+
+		Với $x_{0}=-\dfrac{3}{2}$ ta có $y_{0}=\dfrac{3}{2}$, suy ra phương trình tiếp tuyến $y=-3\left(x+\dfrac{3}{2}\right)+\dfrac{3}{2}\Leftrightarrow y=-3x-3$
+
+		Với $x_{0}=-\dfrac{5}{2}$ ta có $y_{0}=-\dfrac{7}{2}$, suy ra phương trình tiếp tuyến $y=-3\left(x+\dfrac{5}{2}\right)-\dfrac{7}{2}\Leftrightarrow y=-3x-11$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-24-TN
+	% Mức: TH
+	Tiếp tuyến của đồ thị $(C):y=-x^{4}-x^{2}+6$ vuông góc với đường thẳng $\Delta:y=\dfrac{1}{6}x-1$ có phương trình là
+	\choice
+	{$y=-6x-2$}
+	{$y=-6x+2$}
+	{\True $y=-6x+10$}
+	{$y=-6x-10$}
+	\loigiai{
+		Ta có: $y'=-4x^{3}-2x$
+
+		Gọi $d$ là tiếp tuyến của $(C)$ vuông góc với $\Delta:y=\dfrac{1}{6}x-1$ và có tiếp điểm là $M_{0}\left(x_{0};y_{0}\right)$
+
+		Do $d\perp\Delta$ nên $d$ có hệ số góc $k=-6$
+
+		Khi đó $k=-6\Leftrightarrow y'\left(x_{0}\right)=-6\Leftrightarrow-4x_{0}^{3}-2x_{0}=-6\Leftrightarrow x_{0}=1\Rightarrow y_{0}=4$
+
+		Phương trình tiếp tuyến tại $M(1;4)$ là: $y=-6(x-1)+4\Leftrightarrow y=-6x+10$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-25-TN
+	% Mức: VD
+	Cho hàm số $y=-x^{3}+3x^{2}$ có đồ thị $(C)$ và điểm $M$ có hoành độ $m^{3}+2m^{2}$ thuộc $(C)$. Gọi $S$ là tập hợp các giá trị thực của $m$ để tiếp tuyến của $(C)$ tại $M$ có hệ số góc lớn nhất. Khi đó tổng giá trị các phần tử thuộc $S$ bằng
+	\choice
+	{\True $-2$}
+	{1}
+	{0}
+	{$-1$}
+	\loigiai{
+		Tập xác định của hàm số là $D=\mathbb{R}$
+
+		Ta có $y'=-3x^{2}+6x$
+
+		Đặt $m^{3}+2m^{2}=x_{0}$, hệ số góc của tiếp tuyến của $(C)$ tại điểm $M$ là
+
+		$k=y'\left(x_{0}\right)=-3x_{0}^{2}+6x_{0}=3-3\left(x_{0}-1\right)^{2}\le3$ với mọi $x_{0}\in\mathbb{R}$
+
+		Dấu bằng xảy ra khi và chỉ khi $x_{0}=1$
+
+		Vậy $k_{\max}=3$ khi và chỉ khi $x_{0}=1$, từ đó ta có
+
+		$m^{3}+2m^{2}=1\Leftrightarrow m^{3}+2m^{2}-1=0\Leftrightarrow(m+1)\left(m^{2}+m-1\right)=0\Leftrightarrow\hoac{&m=-1\\&m=\dfrac{-1\pm\sqrt{5}}{2}}$
+
+		Suy ra tập $S=\left\{-1;\dfrac{-1+\sqrt{5}}{2};\dfrac{-1-\sqrt{5}}{2}\right\}$
+
+		Khi đó, tổng giá trị các phần tử thuộc $S$ là $-1+\dfrac{-1+\sqrt{5}}{2}+\dfrac{-1-\sqrt{5}}{2}=-2$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-26-TN
+	% Mức: TH
+	Tập hợp các giá trị thực của tham số $m$ để mọi tiếp tuyến của đồ thị hàm số $y=x^{3}-mx^{2}-2mx+2018$ đều có hệ số góc không âm là
+	\choice
+	{$(-6;0)$}
+	{\True $[-6;0]$}
+	{$(-24;0)$}
+	{$[-24;0]$}
+	\loigiai{
+		$y=x^{3}-mx^{2}-2mx+2018\Rightarrow y'=3x^{2}-2mx-2m$
+
+		Hệ số góc của mỗi tiếp tuyến không âm khi và chỉ khi
+
+		$y'=3x^{2}-2mx-2m\ge0\Leftrightarrow\heva{&a=3>0\\&\Delta'_{y'}=m^{2}+6m\le0}\Leftrightarrow m\in[-6;0]$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-27-TN
+	% Mức: TH
+	Khoảng cách lớn nhất từ điểm $I(1;1)$ đến tiếp tuyến của đồ thị hàm số $y=\dfrac{x+1}{x-1}$ bằng
+	\choice
+	{4 $\sqrt{2}$}
+	{2 $\sqrt{2}$}
+	{$\sqrt{2}$}
+	{\True 2}
+	\loigiai{
+		Phương trình tiếp tuyến của đồ thị hàm số tại điểm có hoành độ $m$ là
+
+		$y=-\dfrac{2}{(m-1)^{2}}(x-m)+\dfrac{m+1}{m-1}\Leftrightarrow2x+(m-1)^{2}y-m^{2}-2m+1=0$
+
+		Do đó $d(I,d)=\dfrac{\left|2\cdot1+(m-1)^{2}\cdot1-m^{2}-2m+1\right|}{\sqrt{2^{2}+(m-1)^{4}}}=\dfrac{4|m-1|}{\sqrt{4+(m-1)^{4}}}\le\dfrac{4|m-1|}{\sqrt{2\sqrt{4(m-1)^{4}}}}=2$
+
+		Dấu bằng xảy ra khi $(m-1)^{4}=4\Leftrightarrow m=1\pm\sqrt{2}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-28-TN
+	% Mức: TH
+	Cho hàm số $y=\dfrac{3-x}{x+2}(C)$. Phương trình tiếp tuyến của $(C)$ biết tiếp tuyến đó cách đều hai điểm $A(-1;-2),B(1;0)$ là
+	\choice
+	{\True $y=-5x-1$}
+	{$y=-5x+1$}
+	{$y=-5x+3$}
+	{$y=-5x-3$}
+	\loigiai{
+		Phương trình tiếp tuyến tại điểm có hoành độ $x=m$ là $y=-\dfrac{5}{(m+2)^{2}}(x-m)+\dfrac{3-m}{m+2}$
+
+		Để tiếp tuyến đó cách đều 2 điểm $A(-1;-2),B(1;0)$ thì có 2 khả năng
+
+		+) Tiếp tuyến đó song song với $AB$ $\Rightarrow k_{TT}=k_{AB}\Leftrightarrow-\dfrac{5}{(m+2)^{2}}=\dfrac{0-(-2)}{1-(-1)}$ (vô nghiệm).
+
+		+) Tiếp tuyến đó đi qua trung điểm của $AB$ $\Rightarrow\dfrac{-2+0}{2}=-\dfrac{5}{(m+2)^{2}}\left(\dfrac{-1+1}{2}-m\right)+\dfrac{3-m}{m+2}\Leftrightarrow m=-1$
+
+		Vậy tiếp tuyến cần tìm là $y=-5x-1$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-29-TN
+	% Mức: TH
+	Tập hợp các giá trị thực của tham số $m$ để trên đồ thị hàm số $y=\dfrac{1}{3}mx^{3}+(m-1)x^{2}+(4-3m)x+1\left(C_{m}\right)$ tồn tại đúng hai điểm có hoành độ dương mà tiếp tuyến tại các điểm đó vuông góc với đường thẳng $d:x+2y-3=0$ là
+	\choice
+	{$\left(0;\dfrac{2}{3}\right)$}
+	{$(-\infty;0)\cup\left(\dfrac{2}{3};+\infty\right)$}
+	{\True $\left(0;\dfrac{1}{2}\right)\cup\left(\dfrac{1}{2};\dfrac{2}{3}\right)$}
+	{$\left(-\infty;\dfrac{1}{2}\right)\cup\left(\dfrac{2}{3};+\infty\right)$}
+	\loigiai{
+		Ta có: $y'=mx^{2}+2(m-1)x+4-3m$
+
+		Yêu cầu bài toán tương đương với phương trình $y'\cdot\dfrac{-1}{2}=-1$ có đúng hai nghiệm dương phân biệt hay phương trình $mx^{2}+2(m-1)x+4-3m=2\Leftrightarrow mx^{2}+2(m-1)x+2-3m=0$ có hai nghiệm dương phân biệt.
+
+		$\heva{&m\ne0\\&\Delta'=4m^{2}-4m+1>0\\&S=\dfrac{2(1-m)}{m}>0\\&P=\dfrac{2-3m}{m}>0}\Leftrightarrow\hoac{&0<m<\dfrac{1}{2}\\&\dfrac{1}{2}<m<\dfrac{2}{3}}$
+
+		Vậy $\left(0;\dfrac{1}{2}\right)\cup\left(\dfrac{1}{2};\dfrac{2}{3}\right)$ là những giá trị cần tìm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-30-TN
+	% Mức: TH
+	Cho hàm số $y=\dfrac{-x+1}{2x-1}$ có đồ thị $(C)$. Với mọi $m$ đường thẳng $y=x+m$ luôn cắt $(C)$ tại hai điểm phân biệt $A$, $B$. Gọi $k_{1},k_{2}$ lần lượt là hệ số góc tiếp tuyến của $(C)$ tại $A$, $B$. Mệnh đề nào sau đây đúng?
+	\choice
+	{$k_{1}\cdot k_{2}=\dfrac{1}{9}$}
+	{$k_{1}\cdot k_{2}=\dfrac{1}{4}$}
+	{$k_{1}\cdot k_{2}=\dfrac{1}{16}$}
+	{\True $k_{1}\cdot k_{2}=1$}
+	\loigiai{
+		Phương trình hoành độ giao điểm: $\dfrac{-x+1}{2x-1}=x+m\Leftrightarrow2x^{2}+2mx-1-m=0$. Theo Vi-ét $\heva{&x_{1}+x_{2}=-m\\&x_{1}x_{2}=\dfrac{-1-m}{2}}$
+
+		$y'=\dfrac{-1}{(2x-1)^{2}}\Rightarrow k_{1}k_{2}=\dfrac{1}{\left(2x_{1}-1\right)^{2}\left(2x_{2}-1\right)^{2}}=\dfrac{1}{\left[4x_{1}x_{2}-2\left(x_{1}+x_{2}\right)+1\right]^{2}}=\dfrac{1}{(-2-2m+2m+1)^{2}}=1$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-31-TN
+	% Mức: VD
+	Cho hàm số $y=\dfrac{2x+1}{x-2}$ có đồ thị $(C)$. Có bao nhiêu điểm thuộc đồ thị $(C)$ mà tiếp tuyến của $(C)$ tại điểm đó tạo với hai trục tọa độ một tam giác có diện tích bằng $\dfrac{2}{5}$?
+	\choice
+	{4 điểm}
+	{1 điểm}
+	{\True 2 điểm}
+	{3 điểm}
+	\loigiai{
+		$y'=-\dfrac{5}{(x-2)^{2}}$
+
+		Gọi $M\left(m;\dfrac{2m+1}{m-2}\right)$. Phương trình tiếp tuyến tại $M$: $y=\dfrac{-5}{(m-2)^{2}}(x-m)+\dfrac{2m+1}{m-2}(d)$
+
+		$\{A\}=(d)\cap Ox\Rightarrow A\left(\dfrac{2m^{2}+2m-2}{5};0\right)$
+
+		$\{B\}=(d)\cap Oy\Rightarrow B\left(0;\dfrac{2m^{2}+2m-2}{(m-2)^{2}}\right)$
+
+		$S_{OAB}=\dfrac{1}{2}OA\cdot OB=\dfrac{1}{2}\left|\dfrac{2m^{2}+2m-2}{5}\right|\left|\dfrac{2m^{2}+2m-2}{(m-2)^{2}}\right|=\dfrac{2}{5}\dfrac{\left(m^{2}+m-1\right)^{2}}{(m-2)^{2}}=\dfrac{2}{5}\left(\dfrac{m^{2}+m-1}{m-2}\right)^{2}$
+
+		$S_{OAB}=\dfrac{2}{5}\Rightarrow\hoac{&\dfrac{m^{2}+m-1}{m-2}=1\\&\dfrac{m^{2}+m-1}{m-2}=-1}\Leftrightarrow\hoac{&m=1\\&m=-3}$
+
+		Vậy tìm được hai điểm $M$ thỏa yêu cầu bài toán.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-32-TN
+	% Mức: TH
+	Cho hàm số $y=f(x)$ có đạo hàm liên tục trên $\mathbb{R}$. Gọi $\Delta_{1},\Delta_{2}$ lần lượt là tiếp tuyến của đồ thị hàm số $y=f(x)$ và $y=x^{2}\cdot f(4x-3)$ tại điểm có hoành độ $x=1$. Biết rằng hai đường thẳng $\Delta_{1},\Delta_{2}$ vuông góc nhau. Mệnh đề nào sau đây đúng?
+	\choice
+	{$\sqrt{3}<|f(1)|<2$}
+	{$|f(1)|<2$}
+	{\True $|f(1)|\ge2$}
+	{$2\le|f(1)|<2\sqrt{3}$}
+	\loigiai{
+		Ta có $y'=\left(x^{2}\cdot f(4x-3)\right)'=2x\cdot f(4x-3)+x^{2}\cdot4\cdot f'(4x-3)$
+
+		Vì $\Delta_{1},\Delta_{2}$ vuông góc nhau nên $f'(1)\cdot(2f(1)+4f'(1))=-1\Leftrightarrow4(f'(1))^{2}+2\cdot f(1)\cdot f'(1)+1=0$
+
+		Để tồn tại $f'(1)\Leftrightarrow\Delta'=f^{2}(1)-4\ge0\Leftrightarrow|f(1)|\ge2$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-33-TN
+	% Mức: VD
+	Cho hàm số $y=x^{3}-6x^{2}+9x$ có đồ thị $(C)$. Tiếp tuyến của $(C)$ tạo với đường thẳng $\Delta:x+y-1=0$ một góc $\alpha$ sao cho $\cos\alpha=\dfrac{4}{\sqrt{41}}$ và tiếp điểm có hoành độ nguyên có phương trình là
+	\choice
+	{\True $y=9x;y=9x-32$}
+	{$y=9x-21;y=9x+7$}
+	{$y=9x;y=9x+32$}
+	{$y=9x+21;y=9x-7$}
+	\loigiai{
+		Đường thẳng $\Delta:x+y-1=0$ có vectơ pháp tuyến là: $\overrightarrow{n_{1}}=(1;1)$
+
+		Gọi $(d):y=kx+m$ là tiếp tuyến cần tìm $\Rightarrow$ $d$ có vectơ pháp tuyến là $\overrightarrow{n_{2}}=(k;-1)$
+
+		Theo giả thiết, ta có: $\cos\alpha=\dfrac{4}{\sqrt{41}}\Leftrightarrow\left|\cos\left(\overrightarrow{n_{1}},\overrightarrow{n_{2}}\right)\right|=\dfrac{4}{\sqrt{41}}\Leftrightarrow\dfrac{\left|\overrightarrow{n_{1}}\cdot\overrightarrow{n_{2}}\right|}{\left|\overrightarrow{n_{1}}\right|\cdot\left|\overrightarrow{n_{2}}\right|}=\dfrac{4}{\sqrt{41}}$
+
+		$\Leftrightarrow\sqrt{41}|k-1|=4\sqrt{2}\cdot\sqrt{k^{2}+1}\Leftrightarrow9k^{2}-82k+9=0\Leftrightarrow\hoac{&k=9\\&k=\dfrac{1}{9}}$
+
+		+) Với $k=9$ thì $d:y=9x+m$
+
+		$d$ tiếp xúc với $(C)$ khi hệ $\heva{&x^{3}-6x^{2}+9x=9x+m\ (1)\\&3x^{2}-12x+9=9\ \ (2)}$ có nghiệm.
+
+		Ta có: $(2)\Leftrightarrow3x^{2}-12x=0\Leftrightarrow\hoac{&x=0\in\mathbb{Z}\Rightarrow m=0\Rightarrow y=9x\\&x=4\in\mathbb{Z}\Rightarrow m=-32\Rightarrow y=9x-32}$
+
+		+) Với $k=\dfrac{1}{9}$ thì $d:y=\dfrac{1}{9}x+m$
+
+		$d$ tiếp xúc với $(C)$ khi hệ $\heva{&x^{3}-6x^{2}+9x=\dfrac{1}{9}x+m(3)\\&3x^{2}-12x+9=\dfrac{1}{9}\ (4)}$ có nghiệm
+
+		Ta có: $(4)\Leftrightarrow27x^{2}-108x+80=0\Leftrightarrow x=\dfrac{-18\pm2\sqrt{21}}{9}\notin\mathbb{Z}$
+
+		Vậy có hai tiếp tuyến thỏa mãn yêu cầu bài toán có phương trình là: $y=9x;y=9x-32$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-34-TN
+	% Mức: TH
+	Tìm $m\in\mathbb{R}$ để tiếp tuyến có hệ số góc nhỏ nhất của đồ thị hàm số $\left(C_{m}\right):y=x^{3}-2x^{2}+(m-1)x+2m$ vuông góc với đường thẳng $y=-x$.
+	\choice
+	{\True $m=\dfrac{10}{3}$}
+	{$m=\dfrac{1}{3}$}
+	{$m=\dfrac{10}{13}$}
+	{$m=1$}
+	\loigiai{
+		$y'=3x^{2}-4x+m-1=3\left(x-\dfrac{2}{3}\right)^{2}+m-\dfrac{7}{3}\ge m-\dfrac{7}{3}\Rightarrow y'\ge m-\dfrac{7}{3}\Rightarrow y'=m-\dfrac{7}{3}$ khi $x=\dfrac{2}{3}$.
+
+		Theo bài toán ta có: $k_{\min}\cdot(-1)=-1\Leftrightarrow\left(m-\dfrac{7}{3}\right)(-1)=-1\Leftrightarrow m=\dfrac{10}{3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-35-TN
+	% Mức: TH
+	Cho hàm số $y=f(x)$ xác định và nhận giá trị dương trên $\mathbb{R}$. Biết tiếp tuyến có hoành độ tại $x_{0}=1$ của hai đồ thị hàm số $y=f(x)$ và $y=\dfrac{f(x)}{f\left(x^{2}\right)}$ có hệ số góc lần lượt là $-10$ và $-3$. Tính giá trị của $f(1)$.
+	\choice
+	{$f(1)=-10$}
+	{\True $f(1)=\dfrac{-10}{3}$}
+	{$f(1)=4$}
+	{$f(1)=-4$}
+	\loigiai{
+		Ta có $y'=\left(\dfrac{f(x)}{f\left(x^{2}\right)}\right)'=\dfrac{f\left(x^{2}\right)\cdot f'(x)-f(x)\cdot2x\cdot f'\left(x^{2}\right)}{f^{2}\left(x^{2}\right)}=T(x)$
+
+		Từ giả thiết ta có $f'(1)=-10$ và $T(1)=-3,f(x)>0,\forall x\in\mathbb{R}$
+
+		Do đó $10f(1)=-3f^{2}(1)\Leftrightarrow f(1)=\dfrac{-10}{3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-36-TN
+	% Mức: VD
+	Cho hàm số $y=x^{3}-3x$ có đồ thị $(C)$. Gọi $S$ là tập hợp tất cả giá trị thực của $k$ để đường thẳng $d:y=k(x+1)+2$ cắt đồ thị $(C)$ tại ba điểm phân biệt $M$, $N$, $P$ sao cho các tiếp tuyến của $(C)$ tại $N$ và $P$ vuông góc với nhau. Biết $M(-1;2)$, tích tất cả các phần tử của tập $S$ bằng
+	\choice
+	{\True $\dfrac{1}{9}$}
+	{$-\dfrac{2}{9}$}
+	{$\dfrac{1}{3}$}
+	{$-1$}
+	\loigiai{
+		Phương trình hoành độ giao điểm của $(C)$ và $d$:
+
+		$x^{3}-3x=k(x+1)+2\Leftrightarrow(x+1)\left(x^{2}-x-2-k\right)=0\Leftrightarrow\hoac{&x=-1\Rightarrow y=2\\&x^{2}-x-2-k=0(1)}$
+
+		$d$ cắt $(C)$ tại ba điểm phân biệt khi và chỉ khi phương trình (1) có hai nghiệm phân biệt khác $-1$.
+
+		$\Leftrightarrow\heva{&\Delta_{(1)}>0\\&g(-1)\ne0}\Leftrightarrow\heva{&k>-\dfrac{9}{4}\\&k\ne0}$
+
+		Khi đó, $d$ cắt $(C)$ tại $M(-1;2),N\left(x_{1};y_{1}\right),P\left(x_{2};y_{2}\right)$ với $x_{1},x_{2}$ là nghiệm của (1).
+
+		Theo định lý Vi-ét: $\heva{&S=x_{1}+x_{2}=1\\&P=x_{1}x_{2}=-k-2}$
+
+		Tiếp tuyến tại $N$ và $P$ vuông góc với nhau $\Leftrightarrow y'\left(x_{1}\right)\cdot y'\left(x_{2}\right)=-1\Leftrightarrow\left(3x_{1}^{2}-3\right)\left(3x_{2}^{2}-3\right)=-1$
+
+		$\Leftrightarrow9x_{1}^{2}x_{2}^{2}-9\left(x_{1}^{2}+x_{2}^{2}\right)+9=-1\Leftrightarrow9P^{2}+18P-9S^{2}+9=-1$
+
+		$\Leftrightarrow9k^{2}+18k+1=0\Leftrightarrow k=\dfrac{-3\pm2\sqrt{3}}{3}$
+
+		Vậy tích các phần tử trong $S$ là $\dfrac{1}{9}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-37-TN
+	% Mức: VD
+	Cho hàm số $y=\dfrac{2x}{x+2}(C)$. Biết trên $(C)$ có hai điểm phân biệt $A$, $B$ sao cho khoảng cách từ điểm $I(-2;2)$ đến tiếp tuyến của $(C)$ tại các điểm $A$, $B$ là lớn nhất. Tính độ dài đoạn thẳng $AB$.
+	\choice
+	{$AB=4$}
+	{$AB=8$}
+	{\True $AB=4\sqrt{2}$}
+	{$AB=2\sqrt{2}$}
+	\loigiai{
+		Giả sử $A\left(a;\dfrac{2a}{a+2}\right)$. Ta có $y'=\dfrac{4}{(x+2)^{2}}$
+
+		Phương trình tiếp tuyến của $(C)$ tại $A$: $\dfrac{4}{(a+2)^{2}}x-y-\dfrac{4a}{(a+2)^{2}}+\dfrac{2a}{a+2}=0\Rightarrow d(A,d)=\dfrac{|8(a+2)|}{\sqrt{(a+2)^{4}+16}}$
+
+		Do tính đối xứng nên $A$, $B$ thuộc hai nhánh khác nhau, không mất tính tổng quát giả sử $x_{A}=a>-2$
+
+		Đặt $t=a+2\Rightarrow t>0$. Khi đó $d(A,d)=\dfrac{8t}{\sqrt{t^{4}+16}}$
+
+		Xét $f(t)=\dfrac{8t}{\sqrt{t^{4}+16}}(t>0)$, từ bảng biến thiên ta có $\max\limits_{t>0} f(t)=f(2)$
+
+		Vậy khoảng cách từ I đến tiếp tuyến tại $A$ lớn nhất khi $a=0$ hay $A(0;0)$
+
+		Do tính đối xứng nên $B(-4;4)$.
+
+		Vậy $AB=4\sqrt{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-38-TN
+	% Mức: TH
+	Hệ số góc của các tiếp tuyến tại điểm có hoành độ $x=1$ của đồ thị hàm số $y=f(x);y=g(x)$ và $y=\dfrac{f(x)+3}{g(x)+3}$ bằng nhau. Mệnh đề nào sau đây đúng?
+	\choice
+	{\True $f(1)\le-\dfrac{11}{4}$}
+	{$f(1)<-\dfrac{11}{4}$}
+	{$f(x)\ge\dfrac{11}{4}$}
+	{$f(1)>\dfrac{11}{4}$}
+	\loigiai{
+		Đặt $h(x)=\dfrac{f(x)+3}{g(x)+3}$. Giả sử $f'(1)=g'(1)=h'(1)=k$.
+
+		Ta có: $h'(x)=\dfrac{f'(x)[g(x)+3]-g'(x)[f(x)+3]}{[g(x)+3]^{2}}\Rightarrow k=\dfrac{k[g(1)-f(1)]}{[g(1)+3]^{2}}\Rightarrow\dfrac{[g(1)-f(1)]}{[g(1)+3]^{2}}=1$
+
+		$\Rightarrow g^{2}(1)+5g(1)+f(1)+9=0$. Tồn tại $g(1)\Rightarrow\Delta=-11-4f(1)\ge0\Rightarrow f(1)\le-\dfrac{11}{4}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-39-TN
+	% Mức: TH
+	Tọa độ điểm thuộc đồ thị của hàm số $y=\dfrac{1}{x-1}$ sao cho tiếp tuyến tại đó cùng với các trục tọa độ tạo thành một tam giác vuông có diện tích bằng 2 là
+	\choice
+	{$\left(-\dfrac{3}{4};-\dfrac{4}{7}\right)$}
+	{$(0;-1)$}
+	{\True $\left(\dfrac{3}{4};-4\right)$}
+	{$B\left(\dfrac{1}{4};-\dfrac{4}{3}\right)$}
+	\loigiai{
+		Phương trình tiếp tuyến tại điểm $x_{0}$ là $y=y'\left(x_{0}\right)\left(x-x_{0}\right)+y\left(x_{0}\right)=-\dfrac{1}{\left(x_{0}-1\right)^{2}}\left(x-x_{0}\right)+\dfrac{1}{x_{0}-1}$
+
+		Tọa độ giao điểm của tiếp tuyến với các trục tọa độ là $A\left(2x_{0}-1;0\right),B\left(0;\dfrac{2x_{0}-1}{\left(x_{0}-1\right)^{2}}\right)$
+
+		Suy ra $S_{OAB}=\dfrac{1}{2}\cdot\dfrac{\left(2x_{0}-1\right)^{2}}{\left(x_{0}-1\right)^{2}}=2\Leftrightarrow x_{0}=\dfrac{3}{4}\Rightarrow\left(\dfrac{3}{4};-4\right)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-40-TN
+	% Mức: TH
+	Tìm $m$ để tiếp tuyến của đồ thị hàm số $y=(2m-1)x^{4}-m+\dfrac{5}{4}$ tại điểm có hoành độ $x=-1$ vuông góc với đường thẳng $d:2x-y-3=0$.
+	\choice
+	{$\dfrac{3}{4}$}
+	{$\dfrac{1}{4}$}
+	{$\dfrac{7}{16}$}
+	{\True $\dfrac{9}{16}$}
+	\loigiai{
+		$d:2x-y-3=0\Leftrightarrow y=2x-3\Rightarrow k_{d}=2,y=(2m-1)x^{4}-m+\dfrac{5}{4}\Rightarrow y'=4(2m-1)x^{3}$
+
+		Hệ số góc của tiếp tuyến với đồ thị hàm số $y=(2m-1)x^{4}-m+\dfrac{5}{4}$ tại điểm có hoành độ $x=-1$ là
+
+		$k_{tt}=y'(-1)=4(2m-1)(-1)^{3}=-4(2m-1)$
+
+		Ta có $k_{tt}\cdot k_{d}=-1\Leftrightarrow-8(2m-1)=-1\Leftrightarrow m=\dfrac{9}{16}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-41-TN
+	% Mức: VD
+	Cho hàm số $y=\dfrac{x+2}{2x+3}$ có đồ thị $(C)$. Giả sử, đường thẳng $d:y=kx+m$ là tiếp tuyến của $(C)$, biết rằng $d$ cắt trục hoành, trục tung lần lượt tại hai điểm phân biệt $A$, $B$ và tam giác $\Delta OAB$ cân tại gốc tọa độ $O$. Tổng $k+m$ có giá trị bằng
+	\choice
+	{1}
+	{3}
+	{$-1$}
+	{\True $-3$}
+	\loigiai{
+		Tập xác định: $D=\mathbb{R}\setminus\left\{-\dfrac{3}{2}\right\}$. Ta có $y'=\dfrac{-1}{(2x+3)^{2}}$
+
+		Tiếp tuyến $d:y=kx+m$ cắt $Ox$, $Oy$ lần lượt tại hai điểm $A$, $B$ nên $m\ne0,k\ne0$
+
+		Do $A\in Ox$ nên $A\left(-\dfrac{m}{k};0\right)$, $B\in Oy$ nên $B(0;m)$.
+
+		Do tam giác $\Delta OAB$ cân tại gốc tọa độ $O$ nên $OA=OB\Leftrightarrow\left|\dfrac{m}{k}\right|=|m|\Leftrightarrow m^{2}\left(\dfrac{1}{k^{2}}-1\right)=0\Leftrightarrow\hoac{&k=-1\\&k=1}$
+
+		Do $k=-\dfrac{1}{\left(2x_{0}+3\right)^{2}}<0$ nên $k=-1$. Suy ra: $\dfrac{-1}{\left(2x_{0}+3\right)^{2}}=-1\Leftrightarrow\left(2x_{0}+3\right)^{2}=1\Leftrightarrow\hoac{&x_{0}=-1\Rightarrow y_{0}=1\\&x_{0}=-2\Rightarrow y_{0}=0}$
+
+		Phương trình tiếp tuyến của $(C)$ tại $M_{1}(-1;1)$ là: $y=-(x+1)+1\Leftrightarrow y=-x$ (loại)
+
+		Phương trình tiếp tuyến của $(C)$ tại $M_{2}(-2;0)$ là: $y=-(x+2)\Leftrightarrow y=-x-2$
+
+		Khi đó: $k+m=-1-2=-3$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-42-TN
+	% Mức: TH
+	Cho các hàm số $y=(x),y=f(f(x)),y=f\left(x^{3}+2\right)$ có đồ thị lần lượt là $\left(C_{1}\right),\left(C_{2}\right),\left(C_{3}\right)$. Đường thẳng $x=2$ cắt $\left(C_{1}\right),\left(C_{2}\right),\left(C_{3}\right)$ lần lượt tại $A$, $B$, $C$. Biết phương trình tiếp tuyến của $\left(C_{1}\right)$ tại $A$ và của $\left(C_{2}\right)$ tại $B$ lần lượt là $y=3x+4$ và $y=6x+13$. Phương trình tiếp tuyến của $\left(C_{3}\right)$ tại $C$
+	\choice
+	{\True $y=24x-23$}
+	{$y=10x-21$}
+	{$y=24x-21$}
+	{$y=10x-5$}
+	\loigiai{
+		Phương trình tiếp tuyến của $\left(C_{1}\right)$ tại $A$ là $y=f'(2)(x-2)+f(2)=3x+4\Rightarrow\heva{&f'(2)=3\\&f(2)=10}$
+
+		Phương trình tiếp tuyến của $\left(C_{1}\right)$ tại $B$ là $y=f'(2)\cdot f'(f(2))(x-2)+f(f(2))=f'(2)\cdot f'(10)(x-2)+f(10)=6x+13\Rightarrow\heva{&f'(10)=2\\&f(10)=25}$
+
+		Phương trình tiếp tuyến của $\left(C_{3}\right)$ tại $C$ là $y=12\cdot f'(10)\cdot(x-2)+f(10)=24\cdot(x-2)+25=24x-23$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-43-TN
+	% Mức: VD
+	Cho hàm số $y=\sqrt{x^{2}-2x+3}$ có đồ thị $(C)$ và điểm $A(1;a)$. Có bao nhiêu giá trị nguyên của $a$ để có đúng hai tiếp tuyến của $(C)$ đi qua $A$?
+	\choice
+	{\True 1}
+	{4}
+	{3}
+	{2}
+	\loigiai{
+		Gọi $M\left(x_{0};\sqrt{x_{0}^{2}-2x_{0}+3}\right)$ là tiếp điểm.
+
+		Phương trình tiếp tuyến của $(C)$ tại $M$ có dạng là: $y-\sqrt{x_{0}^{2}-2x_{0}+3}=\dfrac{x_{0}-1}{\sqrt{x_{0}^{2}-2x_{0}+3}}\left(x-x_{0}\right)$
+
+		$\Leftrightarrow y=\dfrac{x_{0}-1}{\sqrt{x_{0}^{2}-2x_{0}+3}}\cdot x+\dfrac{3-x_{0}}{\sqrt{x_{0}^{2}-2x_{0}+3}}$
+
+		Vì tiếp tuyến của $(C)$ tại $M$ đi qua điểm $A(1;a)$ nên ta có:
+
+		$a=\dfrac{x_{0}-1}{\sqrt{x_{0}^{2}-2x_{0}+3}}+\dfrac{3-x_{0}}{\sqrt{x_{0}^{2}-2x_{0}+3}}=\dfrac{2}{\sqrt{x_{0}^{2}-2x_{0}+3}}\Leftrightarrow a\sqrt{x_{0}^{2}-2x_{0}+3}=2\Leftrightarrow\heva{&a>0\\&a^{2}\left(x_{0}^{2}-2x_{0}+3\right)=4}$
+
+		$\Leftrightarrow\heva{&a>0\\&a^{2}x_{0}^{2}-2ax_{0}+3a^{2}-4=0(*)}$
+
+		Vì qua $A$ kẻ được đúng hai tiếp tuyến đến $(C)$ nên hệ phương trình (*) phải có hai nghiệm phân biệt
+
+		$\Leftrightarrow\heva{&a>0\\&\Delta'=-3a^{4}+5a^{2}>0}\Leftrightarrow\heva{&a>0\\&\Delta'=-3a^{2}+5>0}\Leftrightarrow\heva{&a>0\\&-\dfrac{\sqrt{15}}{3}<a<\dfrac{\sqrt{15}}{3}}\Leftrightarrow0<a<\dfrac{\sqrt{15}}{3}$
+
+		Vì $a\in\mathbb{Z}$ nên $a=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-44-TN
+	% Mức: VD
+	Cho hàm số $y=|x|^{3}-3x^{2}+1$ có đồ thị $(C)$. Hỏi trên trục $Oy$ có bao nhiêu điểm $A$ mà qua $A$ có thể kẻ đến $(C)$ đúng ba tiếp tuyến?
+	\choice
+	{0}
+	{3}
+	{\True 1}
+	{2}
+	\loigiai{
+		Nhận xét: hàm số đã cho là hàm số chẵn và có đạo hàm trên $\mathbb{R}$.
+
+		Việc chứng minh hàm số có đạo hàm trên $\mathbb{R}$, ta chỉ cần chứng minh hàm số có đạo hàm tại $x=0$.
+
+		Thật vậy, ta có:
+
+		$\lim\limits_{x\to0} \dfrac{y(x)-y(0)}{x-0}=\lim\limits_{x\to0} \dfrac{|x|^{3}-3x^{2}}{x}=\lim\limits_{x\to0} \dfrac{x^{2}|x|-3x^{2}}{x}=\lim\limits_{x\to0} (x|x|-3x)=0$ nên hàm số có đạo hàm tại $x=0$
+
+		Vì hàm số đã cho là hàm số chẵn nên đồ thị $(C)$ của nó đối xứng qua $Oy$. Do đó từ điểm $A$ trên trục $Oy$ nếu kẻ được một tiếp tuyến $d$ đến $(C)$ thì ảnh của $d$ qua phép đối xứng trục $Oy$ cũng là một tiếp tuyến của $(C)$. Vậy để qua điểm $A$ trên trục $Oy$ có thể kẻ đến $(C)$ đúng ba tiếp tuyến thì điều kiện cần và đủ là có một tiếp tuyến vuông góc với trục tung và một tiếp tuyến với nhánh phải của đồ thị $(C)$, tức là phần đồ thị của hàm số $y=f(x)=x^{3}-3x^{2}+1$, với $x\ge0$.
+
+		Gọi $M(0;m)$ thuộc $Oy$ và $(\Delta)$ là tiếp tuyến qua $M(0;m)$ có hệ số góc $k$. Ta có: $(\Delta):y=kx+m$
+
+		Điều kiện tiếp xúc là $\heva{&x^{3}-3x^{2}+1=kx+m\\&3x^{2}-6x=k}$
+
+		Suy ra: $x^{3}-3x^{2}+1=x\left(3x^{2}-6x\right)+m\Leftrightarrow m=-2x^{3}+3x^{2}+1(*)$
+
+		Yêu cầu đề bài tương đương phương trình (*) có đúng một nghiệm $x=0$ và một nghiệm $x>0$.
+
+		Phương trình (*) có nghiệm $x=0$ nên $m=1$.
+
+		Thử lại, với $m=1$ thì (*) trở thành: $-2x^{3}+3x^{2}=0\Leftrightarrow\hoac{&x=0\\&x=\dfrac{3}{2}}$ (đúng).
+
+		Vậy $m=1$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-45-TN
+	% Mức: VD
+	Cho hàm số $y=x^{3}-3x^{2}+1$ có đồ thị $(C)$. Biết có hai điểm phân biệt $A$, $B$ thuộc $(C)$ sao cho tiếp tuyến của $(C)$ tại $A$, $B$ song song nhau và $AB=4\sqrt{2}$. Hỏi đường thẳng $AB$ đi qua điểm nào dưới đây?
+	\choice
+	{$M(-1;-2)$}
+	{\True $N(4;2)$}
+	{$P(-1;2)$}
+	{$Q(1;-2)$}
+	\loigiai{
+		Gọi $A\left(x_{1};x_{1}^{3}-3x_{1}^{2}+1\right),B\left(x_{2};x_{2}^{3}-3x_{2}^{2}+1\right)$ với $\left(x_{1}\ne x_{2}\right)$
+
+		Do tiếp tuyến tại $A$, $B$ song song với nhau nên chúng có cùng hệ số góc $k$.
+
+		Khi đó phương trình $3x^{2}-6x-k=0$ có hai nghiệm phân biệt $\Leftrightarrow\Delta'=9+3k>0\Leftrightarrow k>-3(*)$
+
+		$AB^{2}=\left(x_{2}-x_{1}\right)^{2}+\left[x_{2}^{3}-x_{1}^{3}-3\left(x_{2}^{2}-x_{1}^{2}\right)\right]^{2}=\left(x_{2}-x_{1}\right)^{2}\left[1+\left(x_{1}^{2}+x_{1}x_{2}+x_{2}^{2}-3x_{1}-3x_{2}\right)^{2}\right]$
+
+		$\Leftrightarrow32=\left[\left(x_{1}+x_{2}\right)^{2}-4x_{1}x_{2}\right]\left[1+\left[\left(x_{1}+x_{2}\right)^{2}-x_{1}x_{2}-3\left(x_{1}+x_{2}\right)\right]^{2}\right](1)$
+
+		Với $x_{1}+x_{2}=2$ và $x_{1}x_{2}=-\dfrac{k}{3}$ nên $(1)\Leftrightarrow32=\dfrac{4(k+3)}{3}\cdot\dfrac{9+(k-6)^{2}}{9}\Leftrightarrow(k-9)\left(k^{2}+9\right)=0\Rightarrow k=9$ (thỏa mãn (*))
+
+		Khi đó $3x^{2}-6x-9=0\Leftrightarrow\hoac{&x=-1\Rightarrow A(-1;-3)\\&x=3\Rightarrow B(3;1)}\Rightarrow AB:x-y-2=0$
+
+		Do đó đường thẳng $AB$ đi qua điểm $N(4;2)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-46-TN
+	% Mức: VD
+	Phương trình tiếp tuyến của elip $\dfrac{x^{2}}{a^{2}}+\dfrac{y^{2}}{b^{2}}=1$ tại điểm $\left(x_{0};y_{0}\right)$ là
+	\choice
+	{\True $\dfrac{x_{0}x}{a^{2}}+\dfrac{y_{0}y}{b^{2}}=1$}
+	{$\dfrac{x_{0}x}{a^{2}}-\dfrac{y_{0}y}{b^{2}}=1$}
+	{$\dfrac{x_{0}x}{a^{2}}+\dfrac{y_{0}y}{b^{2}}=-1$}
+	{$\dfrac{x_{0}x}{a^{2}}-\dfrac{y_{0}y}{b^{2}}=-1$}
+	\loigiai{
+		Phương trình tiếp tuyến của elip tại điểm $\left(x_{0};y_{0}\right)$ là $y=y'\left(x_{0}\right)\cdot\left(x-x_{0}\right)+y_{0}(1)$
+
+		Từ phương trình elip $\dfrac{x^{2}}{a^{2}}+\dfrac{y^{2}}{b^{2}}=1$, đạo hàm hai vế ta được $\dfrac{2x}{a^{2}}+\dfrac{2y\cdot y'}{b^{2}}=0\Rightarrow y'=-\dfrac{b^{2}x}{a^{2}y}$
+
+		$\Rightarrow y'\left(x_{0}\right)=-\dfrac{b^{2}x_{0}}{a^{2}y_{0}}(*)$
+
+		Khi đó thế (*) vào (1) ta được phương trình tiếp tuyến như sau:
+
+		$y=-\dfrac{b^{2}x_{0}}{a^{2}y_{0}}\left(x-x_{0}\right)+y_{0}\Rightarrow a^{2}y_{0}^{2}+b^{2}x_{0}^{2}-b^{2}x\cdot x_{0}=a^{2}y\cdot y_{0}\Rightarrow\dfrac{x\cdot x_{0}}{a^{2}}+\dfrac{y\cdot y_{0}}{b^{2}}=\dfrac{x_{0}^{2}}{a^{2}}+\dfrac{y_{0}^{2}}{b^{2}}\Rightarrow\dfrac{x\cdot x_{0}}{a^{2}}+\dfrac{y\cdot y_{0}}{b^{2}}=1$
+
+		Do $\left(x_{0};y_{0}\right)$ thuộc elip nên $\dfrac{x_{0}^{2}}{a^{2}}+\dfrac{y_{0}^{2}}{b^{2}}=1$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-47-TN
+	% Mức: NB
+	Giá trị nguyên nhỏ nhất của tham số $m$ để đồ thị hàm số $(P):y=x^{2}-(2m+1)x+m^{2}+m-2$ cắt trục hoành tại hai điểm $x_{1}<x_{2}$ sao cho phần phía trên $Ox$ của tiếp tuyến với $(P)$ tại mọi điểm có hoành độ $x_{0}\in(-\infty;3)$ và tung độ không âm hợp với tia $Ox$ một góc tù là
+	\choice
+	{$-4$}
+	{\True 4}
+	{3}
+	{$-3$}
+	\loigiai{
+		Dễ thấy đồ thị hàm số $(P)$ có hệ số $a=1>0$ và $(P)$ cắt $Ox$ tại các điểm có hoành độ $x_{1}=m-1<m+2=x_{2}$
+
+		Do đó yêu cầu đề bài $\Leftrightarrow3\le m-1\Leftrightarrow m\ge4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-48-TN
+	% Mức: VD
+	Cho hàm số $y=\dfrac{x+1}{2x-1}$. Giá trị nhỏ nhất của $m$ sao cho tồn tại ít nhất một điểm $M\in(C)$ mà tiếp tuyến của $(C)$ tại $M$ tạo với hai trục tọa độ một tam giác có trọng tâm nằm trên đường thẳng $d:y=2m-1$ là
+	\choice
+	{\True $\dfrac{1}{3}$}
+	{$\dfrac{\sqrt{3}}{3}$}
+	{$\dfrac{\sqrt{2}}{3}$}
+	{$\dfrac{2}{3}$}
+	\loigiai{
+		Gọi $M\left(x_{0};y_{0}\right)\in(C)$. Phương trình tiếp tuyến tại $M$: $y=\dfrac{-3}{\left(2x_{0}-1\right)^{2}}\left(x-x_{0}\right)+y_{0}$
+
+		Gọi $A$, $B$ là giao điểm của tiếp tuyến với trục hoành và trục tung $\Rightarrow y_{B}=\dfrac{2x_{0}^{2}+4x_{0}-1}{\left(2x_{0}-1\right)^{2}}$
+
+		Từ đó trọng tâm $G$ của $\Delta OAB$ có tung độ $y_{G}=\dfrac{y_{B}}{3}=\dfrac{2n_{0}^{2}+4n_{0}-1}{3\left(2n_{0}-1\right)^{2}}$
+
+		Vì $G\in d$ nên $\dfrac{2x_{0}^{2}+4x_{0}-1}{3\left(2x_{0}-1\right)^{2}}=2m-1$
+
+		Mặt khác: $\dfrac{2x_{0}^{2}+4x_{0}-1}{\left(2x_{0}-1\right)^{2}}=\dfrac{6x_{0}^{2}-\left(2x_{0}-1\right)^{2}}{\left(2x_{0}-1\right)^{2}}=\dfrac{6x_{0}^{2}}{\left(2x_{0}-1\right)^{2}}-1\ge-1$
+
+		Do đó để tồn tại ít nhất một điểm $M$ thỏa mãn bài toán thì $2m-1\ge-\dfrac{1}{3}\Leftrightarrow m\ge\dfrac{1}{3}$
+
+		Vậy giá trị nhỏ nhất của $m$ là $\dfrac{1}{3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-49-TN
+	% Mức: VD
+	Cho hàm số $y=x^{3}-\dfrac{m}{2}x^{2}-m+1$ có đồ thị là $\left(C_{m}\right)$. Có bao nhiêu giá trị $m$ để tiếp tuyến của $\left(C_{m}\right)$ tại giao điểm của nó với trục tung tạo với hai trục tọa độ một tam giác có diện tích bằng 8?
+	\choice
+	{1}
+	{2}
+	{3}
+	{\True 4}
+	\loigiai{
+		Ta có $M(0;1-m)$ là giao điểm của $\left(C_{m}\right)$ với trục tung $y'=3x^{2}-m\Rightarrow y'(0)=-m$
+
+		Phương trình tiếp tuyến với $\left(C_{m}\right)$ tại điểm $M$ là $y=-mx+1-m$
+
+		Gọi $A$, $B$ lần lượt là giao điểm của tiếp tuyến này với trục hoành và trục tung, ta có tọa độ $A\left(\dfrac{1-m}{m};0\right)$ và $B(0;1-m)$.
+
+		Nếu $m=0$ thì tiếp tuyến song song với $Ox$ nên loại khả năng này.
+
+		Nếu $m\ne0$ ta có:
+
+		$S_{OAB}=8\Leftrightarrow\dfrac{1}{2}OA\cdot OB=8\Leftrightarrow\dfrac{1}{2}\left|\dfrac{1-m}{m}\right||1-m|=8\Leftrightarrow\dfrac{(1-m)^{2}}{|m|}=16\Leftrightarrow\hoac{&m=9\pm4\sqrt{5}\\&m=-7\pm4\sqrt{3}}$
+
+		Vậy có 4 giá trị cần tìm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-50-TN
+	% Mức: VD
+	Cho hàm số $y=\dfrac{2x-1}{x-1}$ có đồ thị là $(C)$. Phương trình tiếp tuyến của đồ thị $(C)$ sao cho tiếp tuyến này cắt các trục $Ox$, $Oy$ lần lượt tại các điểm $A$, $B$ thỏa mãn $OA=4OB$ là
+	\choice
+	{\True $\hoac{&y=-\dfrac{1}{4}x+\dfrac{5}{4}\\&y=-\dfrac{1}{4}x+\dfrac{13}{4}}$}
+	{$\hoac{&y=-\dfrac{1}{4}x-\dfrac{5}{4}\\&y=-\dfrac{1}{4}x+\dfrac{13}{4}}$}
+	{$\hoac{&y=-\dfrac{1}{4}x+\dfrac{5}{4}\\&y=-\dfrac{1}{4}x-\dfrac{13}{4}}$}
+	{$\hoac{&y=-\dfrac{1}{4}x-\dfrac{5}{4}\\&y=-\dfrac{1}{4}x-\dfrac{13}{4}}$}
+	\loigiai{
+		Giả sử tiếp tuyến $(d)$ của $(C)$ tại $M\left(x_{0};y_{0}\right)\in(C)$ cắt $Ox$ tại $A$, $Oy$ tại $B$ sao cho $OA=4OB$
+
+		Do $\Delta OAB$ vuông tại $O$ nên $\tan A=\dfrac{OB}{OA}=\dfrac{1}{4}\Rightarrow$ Hệ số góc của $(d)$ bằng $\dfrac{1}{4}$ hoặc $-\dfrac{1}{4}$
+
+		Hệ số góc của $(d)$ là $y'\left(x_{0}\right)=-\dfrac{1}{\left(x_{0}-1\right)^{2}}<0\Rightarrow-\dfrac{1}{\left(x_{0}-1\right)^{2}}=-\dfrac{1}{4}\Leftrightarrow\hoac{&x_{0}=-1\left(y_{0}=\dfrac{3}{2}\right)\\&x_{0}=3\ \left(y_{0}=\dfrac{5}{2}\right)}$
+
+		Khi đó có 2 tiếp tuyến thỏa mãn là: $\hoac{&y=-\dfrac{1}{4}(x+1)+\dfrac{3}{2}\\&y=-\dfrac{1}{4}(x-3)+\dfrac{5}{2}}\Leftrightarrow\hoac{&y=-\dfrac{1}{4}x+\dfrac{5}{4}\\&y=-\dfrac{1}{4}x+\dfrac{13}{4}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-51-TN
+	% Mức: VD
+	Cho hàm số $y=f(x)$ có đạo hàm trên $\mathbb{R}$ và thỏa mãn $f^{2}(1+3x)=9x-f^{3}(1-x)$ với $\forall x\in\mathbb{R}$. Phương trình tiếp tuyến của đồ thị hàm số $y=f(x)$ tại điểm có hoành độ $x=1$ là
+	\choice
+	{$y=x-2$}
+	{\True $y=-x$}
+	{$y=-x-2$}
+	{$y=x$}
+	\loigiai{
+		Phương trình tiếp tuyến của đồ thị hàm số $y=f(x)$ tại điểm có hoành độ $x=1$ là: $y=f'(1)(x-1)+f(1)$
+
+		Từ giả thiết ta có: $f^{2}(1+3x)=9x-f^{3}(1-x)(1)$
+
+		Với $x=0$ thay vào (1) ta được: $f^{2}(1)=-f^{3}(1)\Leftrightarrow\hoac{&f(1)=0\\&f(1)=-1}$
+
+		Lấy đạo hàm theo $x$ hai vế của (1) ta được $6f(1+3x)\cdot f'(1+3x)=9+3f^{2}(1-x)\cdot f'(1-x)$ (2)
+
+		Với $x=0$ thay vào (2) ta được: $6f(1)\cdot f'(1)=9+3f^{2}(1)\cdot f'(1)$ (3)
+
+		Trường hợp 1: Với $f(1)=0$ thay vào (3) ta được: $9=0$ (vô lý).
+
+		Trường hợp 2: Với $f(1)=-1$ thay vào (3) ta được: $-6f'(1)=9+3f'(1)\Leftrightarrow f'(1)=-1$
+
+		Suy ra phương trình tiếp tuyến của đồ thị hàm số $y=f(x)$ tại điểm có hoành độ $x=1$ là
+
+		$y=f'(1)(x-1)+f(1)=-(x-1)-1=-x$
+
+		Vậy $y=-x$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-52-TN
+	% Mức: VD
+	Cho hàm số $y=\dfrac{2x-1}{x-1}$ có đồ thị $(C)$ và điểm $I(1;2)$. Điểm $M(a;b),a>0$ thuộc $(C)$ sao cho tiếp tuyến tại $M$ của $(C)$ vuông góc với đường thẳng $IM$. Giá trị $a+b$ bằng
+	\choice
+	{1}
+	{2}
+	{4}
+	{\True 5}
+	\loigiai{
+		Ta có $M(a;b)\in(C)\Rightarrow b=\dfrac{2a-1}{a-1}$. Lại có $y'=\dfrac{-1}{(x-1)^{2}}$ nên tiếp tuyến $d$ tại $M$ có hệ số góc là $k=\dfrac{-1}{(a-1)^{2}}$.
+
+		Đường thẳng $IM$ có một vectơ chỉ phương là $\overrightarrow{IM}=\left(a-1;\dfrac{1}{a-1}\right)$ nên có một vectơ pháp tuyến là $\overrightarrow{n}=\left(-1;(a-1)^{2}\right)$
+
+		Do đó đường thẳng $IM$ có hệ số góc là $k'=\dfrac{-(-1)}{(a-1)^{2}}=\dfrac{1}{(a-1)^{2}}$
+
+		Để $d\perp IM$ thì $k\cdot k'=-1\Leftrightarrow\dfrac{-1}{(a-1)^{2}}\cdot\dfrac{1}{(a-1)^{2}}=-1\Leftrightarrow(a-1)^{4}=1\Leftrightarrow\hoac{&a-1=1\\&a-1=-1}\Leftrightarrow\hoac{&a=2\\&a=0}$
+
+		Mà $a>0$, nên $a=2$ và $b=3$. Do đó $a+b=5$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-53-TN
+	% Mức: TH
+	Có bao nhiêu giá trị nguyên dương của tham số $m$ để trên đồ thị hàm số $\left(C_{m}\right):y=\dfrac{1}{3}x^{3}+mx^{2}+(2m-3)x+2019$ có hai điểm nằm về hai phía của trục tung mà tiếp tuyến của đồ thị tại hai điểm đó cùng vuông góc với đường thẳng $(d):x+2y+6=0$?
+	\choice
+	{3}
+	{0}
+	{\True 2}
+	{1}
+	\loigiai{
+		Ta có $y'=x^{2}+2mx+2m-3$
+
+		Đường thẳng $(d):x+2y+6=0\Rightarrow(d):y=-\dfrac{1}{2}x-3$ có hệ số góc $k=-\dfrac{1}{2}$
+
+		Gọi $M\left(x_{0};y_{0}\right)\in(C)$. Tiếp tuyến của $(C)$ tại $M$ vuông góc với $d$ nên $y'_{\left(x_{0}\right)}\cdot k=-1\Rightarrow y'_{\left(x_{0}\right)}=2$
+
+		$\Rightarrow x_{0}^{2}+2mx_{0}+2m-3=2\Leftrightarrow x_{0}^{2}+2mx_{0}+2m-5=0(*)$
+
+		Yêu cầu bài toán $\Leftrightarrow$ (*) có hai nghiệm trái dấu $\Leftrightarrow2m-5<0\Leftrightarrow m<\dfrac{5}{2}$
+
+		Vì $m$ nguyên dương nên $m\in\{1;2\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-54-TN
+	% Mức: TH
+	Gọi $k_{1},k_{2},k_{3}$ lần lượt là hệ số góc của tiếp tuyến của đồ thị các hàm số $y=f(x),y=g(x),y=\dfrac{f(x)}{g(x)}$ tại $x=2$ và thỏa mãn $k_{1}=k_{2}=2k_{3}\ne0$ khi đó
+	\choice
+	{$f(2)<\dfrac{1}{2}$}
+	{\True $f(2)\le\dfrac{1}{2}$}
+	{$f(2)\ge\dfrac{1}{2}$}
+	{$f(2)>\dfrac{1}{2}$}
+	\loigiai{
+		Theo đề bài ta có $k_{1}=k_{2}=f'(2)=g'(2)\cdot k_{3}=\dfrac{f'(2)g(2)-g'(2)f(2)}{g^{2}(2)}$
+
+		Theo đề bài ta có $k_{1}=k_{2}=2k_{3}\ne0$ nên ta có phương trình
+
+		$\dfrac{f'(2)[g(2)-f(2)]}{g^{2}(2)}=\dfrac{1}{2}f'(2)\Leftrightarrow g^{2}(2)-2g(2)+2f(2)=0$
+
+		Do $g(2)$ là một giá trị thuộc tập giá trị của hàm số nên phương trình $g^{2}(2)-2g(2)+2f(2)=0$ có nghiệm $\Leftrightarrow\Delta'\ge0\Leftrightarrow1-2f(2)\ge0\Leftrightarrow f(2)\le\dfrac{1}{2}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-55-TN
+	% Mức: VD
+	Cho hàm số $y=\dfrac{2x+2}{x-1}(C)$. Phương trình tiếp tuyến của $(C)$, biết tiếp tuyến tạo với hai trục tọa độ một tam giác vuông cân là
+	\choice
+	{$\hoac{&y=-x-11\\&y=-x+7}$}
+	{$\hoac{&y=-x-11\\&y=-x+17}$}
+	{$\hoac{&y=-x-1\\&y=-x+17}$}
+	{\True $\hoac{&y=-x-1\\&y=-x+7}$}
+	\loigiai{
+		Hàm số xác định với mọi $x\ne1$. Ta có: $y'=\dfrac{-4}{(x-1)^{2}}$
+
+		Gọi $M\left(x_{0};y_{0}\right)$ là tiếp điểm, suy ra phương trình tiếp tuyến của $(C):y=y'\left(x_{0}\right)\left(x-x_{0}\right)+y_{0}$
+
+		Vì tiếp tuyến tạo với hai trục tọa độ một tam giác vuông cân nên tiếp tuyến phải vuông góc với một trong hai đường phân giác $y=\pm x$, do đó hệ số góc của tiếp tuyến bằng $\pm1$ hay $y'\left(x_{0}\right)=\pm1$.
+
+		Mà $y'<0,\forall x\ne1$ nên ta có
+
+		$y'\left(x_{0}\right)=-1\Leftrightarrow\dfrac{-4}{\left(x_{0}-1\right)^{2}}=-1\Leftrightarrow x_{0}=-1,x_{0}=3$
+
+		$x_{0}=-1\Rightarrow y_{0}=0\Rightarrow\Delta:y=-x-1$
+
+		$x_{0}=3\Rightarrow y_{0}=4\Rightarrow\Delta:y=-x+7$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-56-TN
+	% Mức: TH
+	Cho hàm số $f(x),g(x)$ xác định và liên tục trên $\mathbb{R}$ thoả mãn $f'(x)=(10+x)(3-x)g(x),\forall x$ và hàm số $g(x)<0,\forall x$. Xét hàm số $h(x)=f(2-x)+2020$. Gọi $\alpha_{0}$ là góc tạo bởi phần phía trên $Ox$ của tiếp tuyến của đồ thị hàm số $h(x)$ tại điểm $x_{0}$ và tia $Ox$. Mệnh đề nào sau đây đúng?
+	\choice
+	{\True $90^\circ<\alpha_{0}<180^\circ$ khi $x_{0}\in(-1;12)$}
+	{$90^\circ<\alpha_{0}<180^\circ$ khi $x_{0}\in(-1;+\infty)$}
+	{$0^\circ<\alpha_{0}<90^\circ$ khi $x_{0}\in(-\infty;12)$}
+	{$0^\circ<\alpha_{0}<90^\circ$ khi $x_{0}\in(-\infty;+\infty)$}
+	\loigiai{
+		Ta có $h'(x)=-f'(2-x)$ và $h'(x)=0\Leftrightarrow f'(2-x)=0$
+
+		$\Leftrightarrow(12-x)(1+x)g(2-x)=0\Leftrightarrow\hoac{&x=12\\&x=-1}$ (Vì $g(x)<0,\forall x$)
+
+		Từ đó ta có bảng xét dấu của $h'(x)$
+		\begin{center}\includegraphics[width=0.61\textwidth]{images/t11-e2-image21.png}\end{center}
+		Chú ý rằng đạo hàm của hàm số $h(x)$ tại điểm $x_{0}$ là hệ số góc của tiếp tuyến với đồ thị tại đó và chính bằng $\tan\alpha_{0}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-57-TN
+	% Mức: VD
+	Cho hàm số $y=\dfrac{x+3}{x-1}$ có đồ thị $(C)$. Nếu điểm $M$ thuộc $d:2x-y+1=0$ có hoành độ âm và từ điểm $M$ kẻ được duy nhất một tiếp tuyến tới $(C)$ thì tọa độ điểm $M$ là
+	\choice
+	{\True $M(-1;-1)$}
+	{$M(-2;-3)$}
+	{$M(-3;-5)$}
+	{$M(-4;-7)$}
+	\loigiai{
+		Vì $M\in d:2x-y+1=0$ nên $M(m;2m+1)$.
+
+		Tiếp tuyến của $(C)$ qua $M$ có phương trình dạng $y=k(x-m)+2m+1$.
+
+		Từ điểm $M$ kẻ được duy nhất một tiếp tuyến tới $(C)$ khi và chỉ khi hệ $\heva{&\dfrac{x+3}{x-1}=k(x-m)+2m+1(1)\\&\dfrac{-4}{(x-1)^{2}}=k(2)}$ có nghiệm duy nhất.
+
+		Thay (2) vào (1), ta được:
+
+		$\dfrac{x+3}{x-1}=\dfrac{-4}{(x-1)^{2}}(x-m)+2m+1\Leftrightarrow(x+3)(x-1)=-4(x-m)+(2m+1)(x-1)^{2},(x\ne1)$
+
+		Lần lượt thử từng phương án:
+
+		Với $m=-1$ thì phương trình trên trở thành $2x^{2}+4x+2=0$ có nghiệm duy nhất là $x=-1$.
+
+		Vậy $m=-1\Rightarrow M(-1;-1)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-58-TN
+	% Mức: VD
+	Cho hàm số $y=\dfrac{2x+1}{x-1}(C)$. Phương trình tiếp tuyến của $(C)$ biết tiếp tuyến cắt $Ox$, $Oy$ lần lượt tại $A$, $B$ sao cho tam giác $OAB$ có diện tích bằng $\dfrac{1}{6}$ là
+	\choice
+	{$y=-3x+1,y=-3x+11,y=-12x+2,y=-\dfrac{4}{3}x-\dfrac{1}{3}$}
+	{$y=-3x+1,y=-3x-11,y=-12x-2,y=-\dfrac{4}{3}x+\dfrac{2}{3}$}
+	{$y=-3x+11,y=-3x-11,y=-12x, y=-\dfrac{4}{3}x-\dfrac{3}{4}$}
+	{\True $y=-3x+1,y=-3x+11,y=-12x+2,y=-\dfrac{4}{3}x-\dfrac{2}{3}$}
+	\loigiai{
+		Ta có $y'=\dfrac{-3}{(x-1)^{2}}$. Gọi $M\left(x_{0};y_{0}\right)$ là tiếp điểm.
+
+		Phương trình tiếp tuyến $\Delta$ có dạng: $y=\dfrac{-3}{\left(x_{0}-1\right)^{2}}\left(x-x_{0}\right)+\dfrac{2x_{0}+1}{x_{0}-1}$
+
+		$\Delta\cap Ox=A:\heva{&y=0\\&\dfrac{-3}{\left(x_{0}-1\right)^{2}}\left(x-x_{0}\right)+\dfrac{2x_{0}+1}{x_{0}-1}=0}$
+
+		Suy ra $A\left(\dfrac{2x_{0}^{2}+2x_{0}-1}{3};0\right)$
+
+		$\Delta\cap Oy=B:\heva{&x=0\\&y=\dfrac{3x_{0}}{\left(x_{0}-1\right)^{2}}+\dfrac{2x_{0}+1}{x_{0}-1}}$
+
+		Suy ra: $B\left(0;\dfrac{2x_{0}^{2}+2x_{0}-1}{\left(x_{0}-1\right)^{2}}\right)$
+
+		Diện tích tam giác $OAB$: $S=\dfrac{1}{2}OA\cdot OB=\dfrac{1}{6}\left(\dfrac{2x_{0}^{2}+2x_{0}-1}{x_{0}-1}\right)^{2}$
+
+		Suy ra $S_{OAB}=\dfrac{1}{6}\Leftrightarrow\left(\dfrac{2x_{0}^{2}+2x_{0}-1}{x_{0}-1}\right)^{2}=1$
+
+		$\Leftrightarrow\hoac{&2x_{0}^{2}+2x_{0}-1=x_{0}-1\\&2x_{0}^{2}+2x_{0}-1=-x_{0}+1}\Leftrightarrow\hoac{&2x_{0}^{2}+x_{0}=0\\&2x_{0}^{2}+3x_{0}-2=0}\Leftrightarrow\hoac{&x_{0}=0,x_{0}=-\dfrac{1}{2}\\&x_{0}=\dfrac{1}{2},x_{0}=-2}$
+
+		Từ đó ta tìm được các tiếp tuyến là: $y=-3x+1,y=-3x+11,y=-12x+2,y=-\dfrac{4}{3}x-\dfrac{2}{3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-59-TN
+	% Mức: TH
+	Cho hàm số $y=f(x)$ có đạo hàm và liên tục trên $\mathbb{R}$. Gọi $d_{1},d_{2}$ lần lượt là tiếp tuyến của đồ thị hàm số $y=f(x)$ và $y=g(x)=xf(2x-1)$ tại điểm có hoành độ $x=1$. Biết rằng hai đường thẳng $d_{1},d_{2}$ vuông góc với nhau, khẳng định nào sau đây đúng?
+	\choice
+	{$\sqrt{2}<|f(1)|<2$}
+	{$|f(1)|\le\sqrt{2}$}
+	{\True $|f(1)|\ge2\sqrt{2}$}
+	{$2\le|f(1)|<2\sqrt{2}$}
+	\loigiai{
+		Ta có: $g'(x)=f(2x-1)+2x\cdot f'(2x-1)\Rightarrow g'(1)=f(1)+2f'(1)$
+
+		$d_{1}$ có hệ số góc là $f'(1)$
+
+		$d_{2}$ có hệ số góc là $g'(1)=f(1)+2f'(1)$
+
+		Mà $d_{1}\perp d_{2}\Rightarrow f'(1)\cdot g'(1)=-1\Leftrightarrow f'(1)\cdot[f(1)+2f'(1)]=-1\Leftrightarrow2[f'(1)]^{2}+f(1)\cdot f'(1)+1=0$
+
+		Để tồn tại $f'(1)\Leftrightarrow\Delta=f^{2}(1)-8\ge0\Leftrightarrow|f(1)|\ge2\sqrt{2}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-60-TN
+	% Mức: TH
+	Cho hàm số $y=f(x);y=g(x);y=\dfrac{f(x)}{g(x)}$ liên tục và có đạo hàm trên $\mathbb{R}$. Gọi $k_{1},k_{2},k_{3}$ lần lượt là hệ số góc của tiếp tuyến đồ thị các hàm số trên tại $x=2$ và thỏa mãn $k_{1}=k_{2}=2k_{3}\ne0$. Khẳng định nào sau đây đúng?
+	\choice
+	{$f(2)\ge\dfrac{1}{2}$}
+	{$f(2)>\dfrac{1}{2}$}
+	{$f(2)<\dfrac{1}{2}$}
+	{\True $f(2)\le\dfrac{1}{2}$}
+	\loigiai{
+		Ta có: $k_{1}=f'(2),k_{2}=g'(2);k_{3}=\dfrac{f'(2)\cdot g(2)-f(2)\cdot g'(2)}{g^{2}(2)}=\dfrac{k_{1}\cdot g(2)-k_{2}\cdot f(2)}{g^{2}(2)}$
+
+		Mà $k_{1}=k_{2}=2k_{3}\ne0$ nên ta có:
+
+		$k_{3}=\dfrac{2k_{3}\cdot g(2)-2k_{3}\cdot f(2)}{g^{2}(2)}\Leftrightarrow f(2)=-\dfrac{1}{2}g^{2}(2)+g(2)=-\dfrac{1}{2}\cdot[g(2)-1]^{2}+\dfrac{1}{2}\le\dfrac{1}{2}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-61-TN
+	% Mức: VD
+	Cho hàm số $y=x^{3}-(m+1)x^{2}+2m+1$ có đồ thị $(C)$ ($m$ là tham số thực). Gọi $m_{1},m_{2}$ là các giá trị của $m$ để đường thẳng $d:y=x+m+1$ cắt $(C)$ tại ba điểm phân biệt $A$, $B$, $C$ sao cho tổng hệ số góc của các tiếp tuyến với $(C)$ tại $A$, $B$, $C$ bằng 19. Khi đó $m_{1}+m_{2}$ bằng
+	\choice
+	{$-4$}
+	{2}
+	{0}
+	{\True $-2$}
+	\loigiai{
+		Ta có: $y'=3x^{2}-2(m+1)x$
+
+		Xét phương trình hoành độ giao điểm giữa $(C)$ và $d$ là $x^{3}-(m+1)x^{2}+2m+1=x+m+1$
+
+		$\Leftrightarrow x^{3}-(m+1)x^{2}-x+m=0(*)$
+
+		Gọi $\heva{&A(a;a+m+1)\\&B(b;b+m+1)\\&C(c;c+m+1)}$ là tọa độ giao điểm giữa $(C)$, $d$ trong đó $a$, $b$, $c$ đôi một khác nhau.
+
+		Theo đề bài ta có $f'(a)+f'(b)+f'(c)=19\Leftrightarrow3\left(a^{2}+b^{2}+c^{2}\right)-2(m+1)(a+b+c)=19$
+
+		$\Leftrightarrow3\left[(a+b+c)^{2}-2(ab+bc+ca)\right]-2(m+1)(a+b+c)=19$
+
+		Mặt khác từ (*) $\Rightarrow\heva{&a+b+c=m+1\\&ab+bc+ca=-1}$
+
+		Do đó ta có $3\left[(m+1)^{2}+2\right]-2(m+1)^{2}=19\Leftrightarrow(m+1)^{2}=13\Rightarrow m=\pm\sqrt{13}-1$
+
+		Vậy tổng giá trị $m_{1}+m_{2}=-2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-62-TN
+	% Mức: TH
+	Cho hàm số $y=x^{3}-mx^{2}-mx+2m-3$ có đồ thị là $(C)$, với $m$ là tham số thực. Gọi $T$ là tập tất cả các giá trị nguyên của $m$ để mọi đường thẳng tiếp xúc với $(C)$ đều có hệ số góc dương. Tổng các phần tử của $T$ bằng
+	\choice
+	{3}
+	{6}
+	{$-6$}
+	{\True $-3$}
+	\loigiai{
+		Ta có: $y'=3x^{2}-2mx-m$. Gọi $M\left(x_{0};y_{0}\right)\in(C)$ suy ra hệ số góc của tiếp tuyến của $(C)$ tại $M$ có hệ số góc là $k=y'\left(x_{0}\right)=3x_{0}^{2}-2mx_{0}-m=3\left(x_{0}-\dfrac{m}{3}\right)^{2}-\left(\dfrac{m^{2}}{3}+m\right)\ge-\left(\dfrac{m^{2}+3m}{3}\right)$
+
+		Để mọi đường thẳng tiếp xúc với $(C)$ đều có hệ số góc dương thì:
+
+		$-\left(\dfrac{m^{2}+3m}{3}\right)>0\Leftrightarrow\left(\dfrac{m^{2}+3m}{3}\right)<0\Leftrightarrow-3<m<0$
+
+		$\Rightarrow$ Tập các giá trị nguyên của $m$ là: $T=\{-2;-1\}$.
+
+		Vậy tổng các phần tử của $T$ là: $-3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-63-TN
+	% Mức: VD
+	Cho hàm số $y=\dfrac{x^{2}-2mx+m}{x+m}$. Giá trị $m$ để đồ thị hàm số cắt trục $Ox$ tại hai điểm và tiếp tuyến của đồ thị tại hai điểm đó vuông góc là
+	\choice
+	{3}
+	{4}
+	{\True 5}
+	{7}
+	\loigiai{
+		Phương trình hoành độ giao điểm của đồ thị hàm số $(C):y=\dfrac{x^{2}-2mx+m}{x+m}$ và trục hoành là $\dfrac{x^{2}-2mx+m}{x+m}=0\Leftrightarrow\heva{&x^{2}-2mx+m=0(*)\\&x\ne-m}$
+
+		Đồ thị hàm số $y=\dfrac{x^{2}-2mx+m}{x+m}$ cắt trục $Ox$ tại hai điểm phân biệt $\Leftrightarrow$ phương trình (*) có hai nghiệm phân biệt khác $-m\Leftrightarrow\heva{&\Delta'=m^{2}-m>0\\&3m^{2}+m\ne0}\Leftrightarrow\heva{&\hoac{&m<0\\&m>1}\\&m\ne-\dfrac{1}{3}}$
+
+		Gọi $M\left(x_{0};y_{0}\right)$ là giao điểm của đồ thị $(C)$ với trục hoành thì $y_{0}=x_{0}^{2}-2mx_{0}+m=0$ và hệ số góc của tiếp tuyến với $(C)$ tại $M$ là:
+
+		$k=y'\left(x_{0}\right)=\dfrac{\left(2x_{0}-2m\right)\left(x_{0}-1\right)-\left(x_{0}^{2}-2mx_{0}+m\right)}{\left(x_{0}+m\right)^{2}}=\dfrac{2x_{0}-2m}{x_{0}+m}$
+
+		Vậy hệ số góc của hai tiếp tuyến với $(C)$ tại hai giao điểm với trục hoành là $k_{1}=\dfrac{2x_{1}-2m}{x_{1}+m},k_{2}=\dfrac{2x_{2}-2m}{x_{2}+m}$
+
+		Hai tiếp tuyến này vuông góc $\Leftrightarrow k_{1}\cdot k_{2}=-1\Leftrightarrow\left(\dfrac{2x_{1}-2m}{x_{1}+m}\right)\left(\dfrac{2x_{2}-2m}{x_{2}+m}\right)=-1$
+
+		$\Leftrightarrow4\left[x_{1}x_{2}-m\left(x_{1}+x_{2}\right)+m^{2}\right]=-\left[x_{1}x_{2}+m\left(x_{1}+x_{2}\right)+m^{2}\right](**)$
+
+		Ta lại có $\heva{&x_{1}x_{2}=m\\&x_{1}+x_{2}=2m}$, do đó (**) $\Leftrightarrow m^{2}-5m=0\Leftrightarrow\hoac{&m=0\\&m=5}$. Nhận $m=5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-64-TN
+	% Mức: VD
+	Cho hàm số $y=f(x)=ax^{4}+bx^{3}+cx^{2}+dx+e(a\ne0)$ có đồ thị $(C)$ cắt trục hoành tại bốn điểm phân biệt là $A\left(x_{1};0\right),B\left(x_{2};0\right),C\left(x_{3};0\right),D\left(x_{4};0\right)$, với $x_{1},x_{2},x_{3},x_{4}$ theo thứ tự lập thành cấp số cộng và hai tiếp tuyến của $(C)$ tại $A$, $B$ vuông góc với nhau. Tính giá trị của biểu thức $S=3\left[f'\left(x_{3}\right)\right]^{2}+\left[f'\left(x_{4}\right)\right]^{2}$.
+	\choice
+	{$S=9$}
+	{$S=3$}
+	{\True $S=4$}
+	{$S=2$}
+	\loigiai{
+		Do $y=f(x)$ có đồ thị cắt trục hoành tại bốn điểm phân biệt có hoành độ $x_{1},x_{2},x_{3},x_{4}$ nên $f(x)=a\left(x-x_{1}\right)\left(x-x_{2}\right)\left(x-x_{3}\right)\left(x-x_{4}\right),a\ne0$
+
+		$\Rightarrow f'(x)=a\left(x-x_{2}\right)\left(x-x_{3}\right)\left(x-x_{4}\right)+a\left(x-x_{1}\right)\left(x-x_{3}\right)\left(x-x_{4}\right)$
+
+		$+a\left(x-x_{1}\right)\left(x-x_{2}\right)\left(x-x_{4}\right)+a\left(x-x_{1}\right)\left(x-x_{2}\right)\left(x-x_{3}\right)$
+
+		Hệ số góc tiếp tuyến của đồ thị $(C)$ tại $A$ là $k_{1}=f'\left(x_{1}\right)=a\left(x_{1}-x_{2}\right)\left(x_{1}-x_{3}\right)\left(x_{1}-x_{4}\right)(1)$
+
+		Ta có $y'=f'(x)=4ax^{3}+3bx^{2}+2cx+d\Leftrightarrow f'\left(x_{1}\right)=4ax_{1}^{3}+3bx_{1}^{2}+2cx_{1}+d\ (2)$
+
+		Từ (1) và (2) ta suy ra $k_{1}=f'\left(x_{1}\right)=4ax_{1}^{3}+3bx_{1}^{2}+2cx_{1}+d$
+
+		Hệ số góc tiếp tuyến của đồ thị $(C)$ tại $B$ là $k_{2}=f'\left(x_{2}\right)=a\left(x_{2}-x_{1}\right)\left(x_{2}-x_{3}\right)\left(x_{2}-x_{4}\right)=2ad^{3}$
+
+		Do hai tiếp tuyến của $(C)$ tại $A$, $B$ vuông góc với nhau nên
+
+		$k_{1}\cdot k_{2}=-1\Leftrightarrow-12\left(ad^{3}\right)^{2}=-1\Leftrightarrow a^{2}d^{6}=\dfrac{1}{12}$
+
+		Ta có: $f'\left(x_{3}\right)=a\left(x_{3}-x_{1}\right)\left(x_{3}-x_{2}\right)\left(x_{3}-x_{4}\right)=-2ad^{3}\Rightarrow\left[f'\left(x_{3}\right)\right]^{2}=4a^{2}d^{6}=\dfrac{1}{3}$
+
+		$f'\left(x_{4}\right)=a\left(x_{4}-x_{1}\right)\left(x_{4}-x_{2}\right)\left(x_{4}-x_{3}\right)=6ad^{3}\Rightarrow\left[f'\left(x_{4}\right)\right]^{2}=36a^{2}d^{6}=3$
+
+		Vậy $S=3\left[f'\left(x_{3}\right)\right]^{2}+\left[f'\left(x_{4}\right)\right]^{2}=4$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-65-TN
+	% Mức: TH
+	Cho hàm số $y=f(x)$ xác định và có đạo hàm trên $\mathbb{R}$ thỏa mãn $[f(1+2x)]^{2}=x-[f(1-x)]^{3},\forall x\in\mathbb{R}$. Phương trình tiếp tuyến của đồ thị hàm số $y=f(x)$ tại điểm có hoành độ bằng 1 là
+	\choice
+	{$y=-x+\dfrac{6}{7}$}
+	{$y=-\dfrac{1}{7}x+\dfrac{8}{7}$}
+	{\True $y=-\dfrac{1}{7}x-\dfrac{6}{7}$}
+	{$y=\dfrac{1}{7}x-\dfrac{8}{7}$}
+	\loigiai{
+		Ta có: $[f(1+2x)]^{2}=x-[f(1-x)]^{3}\ (1)$
+
+		$\Rightarrow4[f(1+2x)]\cdot f'(1+2x)=1+3[f(1-x)]^{2}\cdot f'(1-x)(2)$
+
+		Cho $x=0$
+
+		$(1)\Rightarrow[f(1)]^{2}+[f(1)]^{3}=0\Leftrightarrow\hoac{&f(1)=0\\&f(1)=-1}$
+
+		$(2)\Rightarrow4\cdot f(1)\cdot f'(1)=1+3[f(1)]^{2}\cdot f'(1)$
+
+		Ta thấy $f(1)=0$ không thỏa mãn, với $f(1)=-1\Rightarrow f'(1)=-\dfrac{1}{7}$
+
+		Phương trình tiếp tuyến là: $y=-\dfrac{1}{7}x-\dfrac{6}{7}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-66-TN
+	% Mức: TH
+	Cho hàm số $y=f(x)$ có đạo hàm liên tục trên $\mathbb{R}$, thỏa mãn $2f(2x)+f(1-2x)=12x^{2},\forall x\in\mathbb{R}$. Phương trình tiếp tuyến của đồ thị hàm số $y=f(x)$ tại điểm có hoành độ bằng 1 là
+	\choice
+	{$y=2x+2$}
+	{$y=4x-6$}
+	{$y=2x-6$}
+	{\True $y=4x-2$}
+	\loigiai{
+		Từ giả thiết $2f(2x)+f(1-2x)=12x^{2},\forall x\in\mathbb{R}(*)$
+
+		Chọn $x=0,x=\dfrac{1}{2}$ ta được $\heva{&2f(0)+f(1)=0\\&2f(1)+f(0)=3}\Leftrightarrow\heva{&f(0)=-1\\&f(1)=2}$
+
+		Lấy đạo hàm hai vế (*) ta được $4\cdot f'(2x)-2\cdot f'(1-2x)=24x,\forall x\in\mathbb{R}$
+
+		Chọn $x=0,x=\dfrac{1}{2}$ ta được $\heva{&4f'(0)-2f'(1)=0\\&4f'(1)-2f'(0)=12}\Leftrightarrow\heva{&f'(0)=2\\&f'(1)=4}$
+
+		Phương trình tiếp tuyến cần tìm là $y=4(x-1)+2=4x-2$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-67-TN
+	% Mức: TH
+	Cho hàm số $y=f(x)$ có đạo hàm $f'(x)$ trên $\mathbb{R}$ thỏa mãn $[f(1+2x)]^{2}=x-[f(1-3x)]^{3},\forall x\in\mathbb{R}$. Tiếp tuyến của đồ thị hàm số $y=f(x)$ tại điểm có hoành độ $x=1$ là
+	\choice
+	{$y=x-2$}
+	{$y=-\dfrac{x}{13}+2$}
+	{$y=-\dfrac{x}{13}+\dfrac{1}{13}$}
+	{\True $y=-\dfrac{x}{13}-\dfrac{12}{13}$}
+	\loigiai{
+		Từ giả thiết $[f(1+2x)]^{2}=x-[f(1-3x)]^{3},\forall x\in\mathbb{R}(*)$
+
+		Chọn $x=0$ ta được $f^{2}(1)=-f^{3}(1)\Leftrightarrow\hoac{&f(1)=0\\&f(1)=-1}$
+
+		Lấy đạo hàm hai vế (*) ta được
+
+		$2\cdot f(1+2x)\cdot2\cdot f'(1+2x)=1-3\cdot f^{2}(1-3x).-3\cdot f'(1-3x),\forall x\in\mathbb{R}$
+
+		Chọn $x=0$ ta được $4\cdot f(1)\cdot f'(1)=1+9f^{2}(1)\cdot f'(1)$.
+
+		$f(1)=0\Rightarrow$ vô lý.
+
+		Suy ra $f(1)=-1$ và $f'(1)=-\dfrac{1}{13}$.
+
+		Phương trình tiếp tuyến cần tìm là $y=-\dfrac{1}{13}(x-1)-1=\dfrac{-x}{13}-\dfrac{12}{13}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-68-TN
+	% Mức: TH
+	Cho hàm số $y=f(x)$ xác định, có đạo hàm trên $\mathbb{R}$ và thỏa mãn $[f(-x+2)]^{2}+[f(x+2)]^{3}=10x$. Phương trình tiếp tuyến của đồ thị hàm số $y=f(x)$ tại điểm có hoành độ bằng 2 là
+	\choice
+	{\True $y=2x-5$}
+	{$y=2x-3$}
+	{$y=-2x+5$}
+	{$y=-2x+3$}
+	\loigiai{
+		Từ $[f(-x+2)]^{2}+[f(x+2)]^{3}=10x$ (*), cho $x=0$ ta có $[f(2)]^{2}+[f(2)]^{3}=0\Leftrightarrow\hoac{&f(2)=0\\&f(2)=-1}$
+
+		Đạo hàm hai vế của (*) ta được $-2f(-x+2)\cdot f'(-x+2)+3[f(x+2)]^{2}\cdot f'(x+2)=10$
+
+		Cho $x=0$ ta được $-2f(2)\cdot f'(2)+3\cdot[f(2)]^{2}\cdot f'(2)=10$
+
+		$\Leftrightarrow f(2)\cdot f'(2)\cdot[3f(2)-2]=10$ (**).
+
+		Nếu $f(2)=0$ thì (**) vô lý.
+
+		Nếu $f(2)=-1$, khi đó (**) trở thành $-f'(2)\cdot[-3-2]=10\Leftrightarrow f'(2)=2$
+
+		Phương trình tiếp tuyến $y=2(x-2)-1\Leftrightarrow y=2x-5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-69-TN
+	% Mức: VD
+	Cho hàm số $y=x^{4}-2mx^{2}+m$, có đồ thị $(C)$ với $m$ là tham số thực. Gọi $A$ là điểm thuộc đồ thị $(C)$ có hoành độ bằng 1. Giá trị của $m$ để tiếp tuyến $A$ với đồ thị $(C)$ tại $A$ cắt đường tròn $(\gamma):x^{2}+(y-1)^{2}=4$ tạo thành một dây cung có độ dài nhỏ nhất bằng
+	\choice
+	{$\dfrac{16}{13}$}
+	{$-\dfrac{13}{16}$}
+	{\True $\dfrac{13}{16}$}
+	{$-\dfrac{16}{13}$}
+	\loigiai{
+		Đường tròn $(\gamma):x^{2}+(y-1)^{2}=4$ có tâm $I(0;1)$, bán kính $R=2$.
+
+		Ta có $A(1;1-m);y'=4x^{3}-4mx\Rightarrow y'(1)=4-4m$
+
+		Suy ra phương trình $\Delta:y=(4-4m)(x-1)+1-m$
+
+		Dễ thấy $\Delta$ luôn đi qua điểm cố định $F\left(\dfrac{3}{4};0\right)$ và điểm $F$ nằm trong đường tròn $(\gamma)$
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/t11-e2-image22.png}\end{center}
+		Giả sử $\Delta$ cắt $(\gamma)$ tại $M$, $N$. Thế thì ta có: $MN=2\sqrt{R^{2}-d^{2}(I;\Delta)}=2\sqrt{4-d^{2}(I;\Delta)}$
+
+		Do đó $MN$ nhỏ nhất $\Leftrightarrow d(I;\Delta)$ lớn nhất $\Leftrightarrow d(I;\Delta)=IF\Rightarrow\Delta\perp IF$.
+
+		Khi đó đường $\Delta$ có 1 vectơ chỉ phương $\overrightarrow{u}\perp\overrightarrow{IF}=\left(\dfrac{3}{4};-1\right);\overrightarrow{u}=(1;4-4m)$ nên ta có:
+
+		$\overrightarrow{u}\cdot\overrightarrow{n}=0\Leftrightarrow1\cdot\dfrac{3}{4}-(4-4m)=0\Leftrightarrow m=\dfrac{13}{16}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B32-D4-70-TN
+	% Mức: VD
+	Cho hàm số $y=f(x)$ có đạo hàm liên tục trên $\mathbb{R}$, thỏa mãn $2f(2x)+f(1-2x)=4x^{3}-x^{2},\forall x\in\mathbb{R}$. Phương trình tiếp tuyến của đồ thị hàm số $y=f(x)$ tại điểm có hoành độ bằng 1 và bằng 0 lần lượt có dạng $y=ax+b$ và $a_{1}x+b_{1}$. Giá trị của $\dfrac{2a-5b}{3b_{1}+2a_{1}}$ bằng
+	\choice
+	{$\dfrac{5}{46}$}
+	{$\dfrac{46}{3}$}
+	{$\dfrac{3}{46}$}
+	{\True $\dfrac{46}{5}$}
+	\loigiai{
+		Từ giả thiết $2f(2x)+f(1-2x)=4x^{3}-x^{2},\forall x\in\mathbb{R}(*)$.
+
+		Chọn $x=0,x=\dfrac{1}{2}$ ta được $\heva{&2f(0)+f(1)=0\\&2f(1)+f(0)=\dfrac{1}{4}}\Leftrightarrow\heva{&f(0)=-\dfrac{1}{12}\\&f(1)=\dfrac{1}{6}}$
+
+		Lấy đạo hàm hai vế (*) ta được $4\cdot f'(2x)-2\cdot f'(1-2x)=12x^{2}-2x,\forall x\in\mathbb{R}$
+
+		Chọn $x=0,x=\dfrac{1}{2}$ ta được $\heva{&4f'(0)-2f'(1)=0\\&4f'(1)-2f'(0)=2}\Leftrightarrow\heva{&f'(0)=\dfrac{1}{3}\\&f'(1)=\dfrac{2}{3}}$
+
+		Suy ra phương trình tiếp tuyến của đồ thị hàm số $y=f(x)$ tại điểm có hoành độ bằng 1 và bằng 0 lần lượt là $y=\dfrac{2}{3}x-\dfrac{1}{2}$ và $y=\dfrac{1}{3}x-\dfrac{1}{12}$.
+
+		Do đó $a=\dfrac{2}{3};b=\dfrac{-1}{2};a_{1}=\dfrac{1}{3};b_{1}=\dfrac{-1}{12}$.
+
+		Vậy $\dfrac{2a-5b}{3b_{1}+2a_{1}}=\dfrac{46}{5}$.
+	}
+\end{ex}

@@ -1,0 +1,359 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
+% Bài: Bài 3. Hàm số lượng giác · Câu hỏi từ đề kiểm tra
+% Số câu: 22
+
+\section{Câu hỏi từ đề kiểm tra}
+
+\begin{ex}
+	% ID: T11C1B3-D5-01-TN
+	% Mức: NB
+	Tập xác định của hàm số $y=\dfrac{\sin2x}{1-\cos x}$ là
+	\choice
+	{\True $D=\mathbb{R}\setminus\{k2\pi, k\in\mathbb{Z}\}$}
+	{$D=\mathbb{R}\setminus\{\pi+k2\pi, k\in\mathbb{Z}\}$}
+	{$D=\mathbb{R}\setminus\left\{k\dfrac{\pi}{2},k\in\mathbb{Z}\right\}$}
+	{$D=\mathbb{R}\setminus\{1\}$}
+	\loigiai{
+		Hàm số xác định khi $\cos x\ne1\Leftrightarrow x\ne k2\pi$. Vậy $D=\mathbb{R}\setminus\{k2\pi, k\in\mathbb{Z}\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-02-TN
+	% Mức: TH
+	Hàm số $y=\sin\dfrac{x}{2}+\cos\dfrac{2x}{3}$ tuần hoàn với chu kì là
+	\choice
+	{$T=3\pi$}
+	{$T=6\pi$}
+	{$T=9\pi$}
+	{\True $T=12\pi$}
+	\loigiai{
+		Hàm số $y=\sin\dfrac{x}{2}$ có chu kì $T_1=4\pi$, hàm số $y=\cos\dfrac{2x}{3}$ có chu kì $T_2=3\pi$.
+
+		Số dương nhỏ nhất vừa là bội của $4\pi$ vừa là bội của $3\pi$ là $12\pi$ nên $T=12\pi$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-03-TN
+	% Mức: TH
+	Giả sử đoạn $[m;M]$ là tập giá trị của hàm số $y=\dfrac{\sin x+\cos x-1}{\cos x-\sin x+2}$. Giá trị của biểu thức $S=M^{2}+m^{2}$ là
+	\choice
+	{\True $S=5$}
+	{$S=4$}
+	{$S=6$}
+	{$S=\dfrac{11}{2}$}
+	\loigiai{
+		Vì $\cos x-\sin x+2>0$ nên $y(\cos x-\sin x+2)=\sin x+\cos x-1\Leftrightarrow(y+1)\sin x+(1-y)\cos x=2y+1$.
+
+		Phương trình có nghiệm khi $(y+1)^2+(1-y)^2\ge(2y+1)^2\Leftrightarrow2y^2+4y-1\le0$.
+
+		$m$, $M$ là hai nghiệm của $2y^2+4y-1=0$ nên $M+m=-2$, $Mm=-\dfrac12$.
+
+		Vậy $S=(M+m)^2-2Mm=4+1=5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-04-TN
+	% Mức: TH
+	Tập giá trị của hàm số $y=3\sin^{2}x+4\sin x\cos x-\cos^{2}x+1$ là
+	\choice
+	{$[0;2]$}
+	{$\left[-\sqrt{2}-1;\sqrt{2}-1\right]$}
+	{\True $\left[-2\sqrt{2}+2;2\sqrt{2}+2\right]$}
+	{$\left[-\sqrt{2};\sqrt{2}+1\right]$}
+	\loigiai{
+		$y=\dfrac{3(1-\cos2x)}{2}+2\sin2x-\dfrac{1+\cos2x}{2}+1=2\sin2x-2\cos2x+2=2\sqrt2\sin\left(2x-\dfrac{\pi}{4}\right)+2$.
+
+		Vì $-1\le\sin\left(2x-\dfrac{\pi}{4}\right)\le1$ nên tập giá trị là $[-2\sqrt2+2;2\sqrt2+2]$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-05-TN
+	% Mức: NB
+	Giá trị lớn nhất của hàm số $y=2\sin^{2}x-8\cos x-\cos2x$ là
+	\choice
+	{$4\sqrt{2}$}
+	{6}
+	{$6\sqrt{2}$}
+	{\True 7}
+	\loigiai{
+		$y=2(1-\cos^2x)-8\cos x-(2\cos^2x-1)=-4\cos^2x-8\cos x+3=7-4(\cos x+1)^2\le7$.
+
+		Dấu bằng xảy ra khi $\cos x=-1$. Vậy giá trị lớn nhất là $7$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-06-TN
+	% Mức: NB
+	Đồ thị trong hình vẽ là đồ thị của hàm số nào trong các hàm số sau?
+	\begin{center}\includegraphics[width=0.75\textwidth]{images/t11-un1-image1.png}\end{center}
+	\choice
+	{\True $y=2\sin x$}
+	{$y=2\cos x$}
+	{$y=\sin2x$}
+	{$y=\cos2x$}
+	\loigiai{
+		Đồ thị đi qua gốc toạ độ $O$, có chu kì $2\pi$ và giá trị lớn nhất bằng $2$ nên là đồ thị của hàm số $y=2\sin x$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-07-TN
+	% Mức: NB
+	Chu kỳ của hàm số $y=\sin\left(\dfrac{x}{3}+\dfrac{\pi}{6}\right)$ là
+	\choice
+	{$T=\dfrac{1}{2}$}
+	{$T=\dfrac{\pi}{3}$}
+	{$T=\dfrac{2\pi}{3}$}
+	{\True $T=6\pi$}
+	\loigiai{
+		$T=\dfrac{2\pi}{\dfrac13}=6\pi$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-08-TN
+	% Mức: NB
+	Tập xác định $D$ của hàm số $y=\tan x+\dfrac{1}{\sin x}$ là
+	\choice
+	{$D=\mathbb{R}\setminus\{k\pi|k\in\mathbb{Z}\}$}
+	{$D=\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi|k\in\mathbb{Z}\right\}$}
+	{\True $D=\mathbb{R}\setminus\left\{\dfrac{k\pi}{2}|k\in\mathbb{Z}\right\}$}
+	{$D=\mathbb{R}\setminus\{k2\pi|k\in\mathbb{Z}\}$}
+	\loigiai{
+		Điều kiện: $\heva{&\cos x\ne0\\&\sin x\ne0}\Leftrightarrow\sin2x\ne0\Leftrightarrow x\ne\dfrac{k\pi}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-09-TN
+	% Mức: NB
+	Giá trị nhỏ nhất $m$ của hàm số $y=3\sin^{2}x-2\cos^{2}x$ là
+	\choice
+	{$m=-5$}
+	{$m=1$}
+	{$m=3$}
+	{\True $m=-2$}
+	\loigiai{
+		$y=3\sin^2x-2(1-\sin^2x)=5\sin^2x-2\ge-2$. Dấu bằng xảy ra khi $\sin x=0$. Vậy $m=-2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-10-TN
+	% Mức: NB
+	Tập xác định của hàm số $y=\sqrt{2-\sqrt{3}\sin x}$ là
+	\choice
+	{$(0;+\infty)$}
+	{$[0;+\infty)$}
+	{\True $\mathbb{R}$}
+	{$\mathbb{R}\setminus\{0\}$}
+	\loigiai{
+		Vì $\sqrt3\sin x\le\sqrt3<2$ nên $2-\sqrt3\sin x>0$ với mọi $x$. Vậy tập xác định là $\mathbb{R}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-11-TN
+	% Mức: NB
+	Khẳng định đúng khi nói về đồ thị hàm số $y=f(x)=\tan x+\cot x$ là
+	\choice
+	{Đồ thị nhận trục hoành là trục đối xứng}
+	{Đồ thị nhận trục tung là trục đối xứng}
+	{\True Đồ thị nhận gốc tọa độ $O$ làm tâm đối xứng}
+	{Đồ thị nhận $I(1;2)$ làm tâm đối xứng}
+	\loigiai{
+		Tập xác định $\mathbb{R}\setminus\left\{\dfrac{k\pi}{2}\right\}$ đối xứng qua $0$ và $f(-x)=-\tan x-\cot x=-f(x)$.
+
+		Hàm số lẻ nên đồ thị nhận gốc toạ độ $O$ làm tâm đối xứng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-12-TN
+	% Mức: NB
+	Hàm số $y=3\cos\left(\dfrac{\pi}{4}-mx\right)$ là hàm số tuần hoàn với chu kỳ $T=3\pi$ khi
+	\choice
+	{$m=\pm\dfrac{3}{2}$}
+	{$m=\pm1$}
+	{\True $m=\pm\dfrac{2}{3}$}
+	{$m=\pm2$}
+	\loigiai{
+		Chu kì của hàm số là $T=\dfrac{2\pi}{|m|}$.
+
+		$\dfrac{2\pi}{|m|}=3\pi\Leftrightarrow|m|=\dfrac23\Leftrightarrow m=\pm\dfrac23$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-13-TN
+	% Mức: NB
+	Đường cong trong hình vẽ dưới đây là đồ thị của hàm số nào?
+	\begin{center}\includegraphics[width=0.79\textwidth]{images/t11-un2-image1.png}\end{center}
+	\choice
+	{$y=\sin\pi x$}
+	{$y=2\sin x$}
+	{\True $y=2\sin\pi x$}
+	{$y=2\sin2x$}
+	\loigiai{
+		Đồ thị đi qua $O$, có giá trị lớn nhất bằng $2$ và chu kì bằng $2$.
+
+		Trong các hàm số đã cho chỉ có $y=2\sin\pi x$ thoả mãn (chu kì $\dfrac{2\pi}{\pi}=2$).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-14-TN
+	% Mức: NB
+	Điều kiện xác định của hàm số $y=\tan x+\cot x$ là
+	\choice
+	{\True $x\ne\dfrac{k\pi}{2},k\in\mathbb{Z}$}
+	{$x\ne\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}$}
+	{$x\in\mathbb{R}$}
+	{$x\ne k\pi, k\in\mathbb{Z}$}
+	\loigiai{
+		Điều kiện: $\heva{&\cos x\ne0\\&\sin x\ne0}\Leftrightarrow\sin2x\ne0\Leftrightarrow x\ne\dfrac{k\pi}{2}, k\in\mathbb{Z}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-15-TN
+	% Mức: NB
+	Hàm số $y=\sin2x$ nghịch biến trên các khoảng nào sau đây $(k\in\mathbb{Z})$?
+	\choice
+	{$\left(\dfrac{\pi}{2}+k2\pi;\dfrac{3\pi}{2}+k2\pi\right)$}
+	{$\left(-\dfrac{\pi}{4}+k\pi;\dfrac{\pi}{4}+k\pi\right)$}
+	{$(k2\pi;\pi+k2\pi)$}
+	{\True $\left(\dfrac{\pi}{4}+k\pi;\dfrac{3\pi}{4}+k\pi\right)$}
+	\loigiai{
+		Hàm số $y=\sin2x$ nghịch biến khi $\dfrac{\pi}{2}+k2\pi<2x<\dfrac{3\pi}{2}+k2\pi\Leftrightarrow\dfrac{\pi}{4}+k\pi<x<\dfrac{3\pi}{4}+k\pi$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-16-TN
+	% Mức: NB
+	Giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y=2\cos^{2}x-2\sqrt{3}\sin x\cos x+1$ là
+	\choice
+	{$\min y=-1+\sqrt{3};\max y=3+\sqrt{3}$}
+	{\True $\min y=0;\max y=4$}
+	{$\min y=1-\sqrt{3};\max y=3+\sqrt{3}$}
+	{$\min y=-4;\max y=0$}
+	\loigiai{
+		$y=1+\cos2x-\sqrt3\sin2x+1=2+2\cos\left(2x+\dfrac{\pi}{3}\right)$.
+
+		Vì $-1\le\cos\left(2x+\dfrac{\pi}{3}\right)\le1$ nên $\min y=0$, $\max y=4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-17-TN
+	% Mức: TH
+	Giá trị nhỏ nhất $m$ và giá trị lớn nhất $M$ của hàm số $y=\dfrac{\sin x+\cos x}{2\sin x-\cos x+3}$ lần lượt là
+	\choice
+	{$m=1;M=2$}
+	{\True $m=-1;M=\dfrac{1}{2}$}
+	{$m=-1;M=2$}
+	{$m=-\dfrac{1}{2};M=1$}
+	\loigiai{
+		Vì $2\sin x-\cos x+3>0$ nên $y(2\sin x-\cos x+3)=\sin x+\cos x\Leftrightarrow(2y-1)\sin x-(y+1)\cos x=-3y$.
+
+		Phương trình có nghiệm khi $(2y-1)^2+(y+1)^2\ge9y^2\Leftrightarrow2y^2+y-1\le0\Leftrightarrow-1\le y\le\dfrac12$.
+
+		Vậy $m=-1$; $M=\dfrac12$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-18-TN
+	% Mức: NB
+	Tập xác định của hàm số $y=\tan3x$ là
+	\choice
+	{$D=\mathbb{R}\setminus\left\{k\dfrac{2\pi}{3},k\in\mathbb{Z}\right\}$}
+	{\True $D=\mathbb{R}\setminus\left\{\dfrac{\pi}{6}+k\dfrac{\pi}{3},k\in\mathbb{Z}\right\}$}
+	{$D=\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}\right\}$}
+	{$D=\mathbb{R}\setminus\{\pi+k\pi, k\in\mathbb{Z}\}$}
+	\loigiai{
+		Điều kiện: $\cos3x\ne0\Leftrightarrow3x\ne\dfrac{\pi}{2}+k\pi\Leftrightarrow x\ne\dfrac{\pi}{6}+\dfrac{k\pi}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-19-TN
+	% Mức: TH
+	Với $k\in\mathbb{Z}$, kết luận nào sau đây về hàm số $y=\tan2x$ là sai?
+	\choice
+	{Hàm số $y=\tan2x$ tuần hoàn với chu kỳ $T=\dfrac{\pi}{2}$}
+	{\True Hàm số $y=\tan2x$ luôn đồng biến trên mỗi khoảng $\left(-\dfrac{\pi}{2}+\dfrac{k\pi}{2};\dfrac{\pi}{2}+\dfrac{k\pi}{2}\right)$}
+	{Hàm số $y=\tan2x$ nhận đường thẳng $x=\dfrac{\pi}{4}+\dfrac{k\pi}{2}$ là một đường tiệm cận}
+	{Hàm số $y=\tan2x$ là hàm số lẻ}
+	\loigiai{
+		Hàm số $y=\tan2x$ đồng biến khi $-\dfrac{\pi}{2}+k\pi<2x<\dfrac{\pi}{2}+k\pi\Leftrightarrow-\dfrac{\pi}{4}+\dfrac{k\pi}{2}<x<\dfrac{\pi}{4}+\dfrac{k\pi}{2}$.
+
+		Trên khoảng $\left(-\dfrac{\pi}{2}+\dfrac{k\pi}{2};\dfrac{\pi}{2}+\dfrac{k\pi}{2}\right)$ hàm số không xác định tại mọi điểm nên kết luận này sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B3-D5-20-TN
+	% Mức: NB
+	Giá trị nhỏ nhất của hàm số $y=\dfrac{\sin x+1}{\cos x+2}$ là
+	\choice
+	{$\dfrac{-\sqrt{2}}{2}$}
+	{$-\dfrac12$}
+	{\True 0}
+	{$\dfrac{1}{2}$}
+	\loigiai{
+		Vì $\sin x+1\ge0$ và $\cos x+2>0$ nên $y\ge0$. Dấu bằng xảy ra khi $\sin x=-1$.
+
+		Vậy giá trị nhỏ nhất của hàm số là $0$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T11C1B3-D5-21-TL
+	% Mức: TH
+	Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y=3\sin^{4}x+\cos4x$
+	\loigiai{
+		Ta có $y=3\left(\dfrac{1-\cos2x}{2}\right)^{2}+2\cos^{2}2x-1=\dfrac{11}{4}\cos^{2}2x-\dfrac{3}{2}\cos2x-\dfrac{1}{4}$
+
+		Đặt $t=\cos2x\ (-1\le t\le1)$. Ta có hàm số $y=f(t)=\dfrac{11}{4}t^{2}-\dfrac{3}{2}t-\dfrac{1}{4}$
+
+		Bảng biến thiên
+		\begin{center}\includegraphics[width=0.45\textwidth]{images/t11-un1-image2.png}\end{center}
+		Vậy $\max y=4$ khi $\cos2x=-1\Leftrightarrow x=\dfrac{\pi}{2}+k\pi$;
+
+		$\min y=-\dfrac{5}{11}$ khi $\cos2x=\dfrac{3}{11}\Leftrightarrow x=\pm\dfrac{1}{2}\arccos\dfrac{3}{11}+k\pi$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B3-D5-22-TL
+	% Mức: VD
+	Tìm tất cả giá trị của tham số $m$ để các bất phương trình $\dfrac{3\sin2x+\cos2x}{\sin2x+4\cos^{2}x+1}\le m+1$ đúng với mọi $x\in\mathbb{R}$.
+	\loigiai{
+		Ta có $\dfrac{3\sin2x+\cos2x}{\sin2x+4\cos^{2}x+1}\le m+1\Leftrightarrow\dfrac{3\sin2x+\cos2x}{\sin2x+2\cos2x+3}\le m+1$
+
+		Do $\sin2x+2\cos2x+1>0\ \forall x\Rightarrow$ hàm số có tập xác định $D=\mathbb{R}$
+
+		Đặt $y=\dfrac{3\sin2x+\cos2x}{\sin2x+2\cos2x+3}\Leftrightarrow(3-y)\sin2x+(1-2y)\cos2x=3y$ (1)
+
+		Phương trình (1) có nghiệm khi và chỉ khi $(3-y)^{2}+(1-2y)^{2}\ge9y^{2}$
+
+		$\Leftrightarrow2y^{2}+5y-5\le0\Leftrightarrow\dfrac{-5-\sqrt{65}}{4}\le y\le\dfrac{-5+\sqrt{65}}{4}$
+
+		Suy ra $\max y=\dfrac{-5+\sqrt{65}}{4}$
+
+		Để bất phương trình $\dfrac{3\sin2x+\cos2x}{\sin2x+4\cos^{2}x+1}\le m+1$ đúng với mọi $x\in\mathbb{R}$ thì
+
+		$\dfrac{-5+\sqrt{65}}{4}\le m+1\Leftrightarrow m\ge\dfrac{\sqrt{65}-9}{4}$
+
+		Vậy $m\ge\dfrac{\sqrt{65}-9}{4}$ là các giá trị cần tìm
+	}
+\end{bt}

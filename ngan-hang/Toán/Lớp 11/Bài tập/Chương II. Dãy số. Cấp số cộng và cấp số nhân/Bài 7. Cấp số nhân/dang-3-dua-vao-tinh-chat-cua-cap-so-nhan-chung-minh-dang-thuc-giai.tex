@@ -1,0 +1,816 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 7. Cấp số nhân · Dựa vào tính chất của cấp số nhân, chứng minh đẳng thức, giải phương trình và ứng dụng bài toán thực tế
+% Số câu: 38
+
+\section{Dựa vào tính chất của cấp số nhân, chứng minh đẳng thức, giải phương trình và ứng dụng bài toán thực tế}
+
+\begin{bt}
+	% ID: T11C2B7-D3-01-TL
+	% Mức: VD
+	Tìm $x$, $y$ biết $5x-y;2x+3y;x+2y$ theo thứ tự lập thành cấp số cộng và các số $(y+1)^{2};xy+1;(x-1)^{2}$ theo thứ tự lập thành cấp số nhân
+	\loigiai{
+		Ba số $5x-y;2x+3y;x+2y$ theo thứ tự lập thành cấp số cộng nên $2(2x+3y)=(5x-y)+(x+2y)\Leftrightarrow y=\dfrac{2}{5}x$
+
+		(*)
+
+		Ba số $(y+1)^{2};xy+1;(x-1)^{2}$ theo thứ tự lập thành cấp số nhân nên
+
+		$(xy+1)^{2}=(y+1)^{2}(x-1)^{2}\Leftrightarrow(xy+1)^{2}=(xy+x-y-1)^{2}$
+
+		Trường hợp 1. $xy+1=xy+x-y-1\Leftrightarrow x-y=2$
+
+		(**)
+
+		Từ (*) và (**) suy ra $x=\dfrac{10}{3};y=\dfrac{4}{3}$
+
+		Trường hợp 2. $xy+1=-xy-x+y+1\Leftrightarrow2xy+x-y=0$
+
+		(***)
+
+		Từ (*) và (***) suy ra $\dfrac{4}{5}x^{2}+\dfrac{3}{5}x=0\Rightarrow\hoac{&x=0;y=0\\&x=-\dfrac{3}{4};y=-\dfrac{3}{10}}$
+
+		Vậy các cặp số $(x;y)$ cần tìm là $(x;y)\in\left\{\left(-\dfrac{3}{4};-\dfrac{3}{10}\right);(0;0);\left(\dfrac{10}{3};\dfrac{4}{3}\right)\right\}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B7-D3-02-TL
+	% Mức: VD
+	Cho $a$, $b$, $c$ là ba số hạng liên tiếp của một cấp số nhân. Chứng minh
+
+	a) $(ab+bc+ca)^{3}=abc(a+b+c)^{3}$
+
+	b) $\left(a^{2}+b^{2}\right)\left(b^{2}+c^{2}\right)=(ab+bc)^{2}$
+
+	c) $(a+b+c)(a-b+c)=a^{2}+b^{2}+c^{2}$
+	\loigiai{
+		Vì $a$, $b$, $c$ là ba số hạng liên tiếp của một cấp số nhân nên $b^{2}=ac$
+
+		a) Ta có $abc(a+b+c)^{3}=b^{3}(a+b+c)^{3}=\left(ab+b^{2}+bc\right)^{3}=(ab+bc+ca)^{3}$ (điều phải chứng minh)
+
+		b) Ta có $\left(a^{2}+b^{2}\right)\left(b^{2}+c^{2}\right)=a^{2}b^{2}+a^{2}c^{2}+b^{4}+b^{2}c^{2}=a^{2}b^{2}+2b^{4}+b^{2}c^{2}$
+
+		$=a^{2}b^{2}+2ab\cdot bc+b^{2}c^{2}=(ab+bc)^{2}$ (điều phải chứng minh)
+
+		c) Ta có $(a+b+c)(a-b+c)=[(a+c)+b][(a+c)-b]=(a+c)^{2}-b^{2}$
+
+		$=a^{2}+2ac+c^{2}-b^{2}=a^{2}+2b^{2}+c^{2}-b^{2}=a^{2}+b^{2}+c^{2}$ (điều phải chứng minh)
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B7-D3-03-TL
+	% Mức: TH
+	Số đo bốn góc của một tứ giác lập thành cấp số nhân và góc cuối gấp 9 lần góc thứ hai. Tìm số đo của góc thứ nhất
+	\loigiai{
+		Gọi $A$, $B$, $C$, $D$ theo thứ tự đó là bốn đỉnh của tứ giác thỏa mãn đề bài
+
+		Theo bài ra ta có $\widehat{B}=\widehat{A}q;\widehat{C}=\widehat{A}q^{2};\widehat{D}=\widehat{A}q^{3}$
+
+		Mặt khác $\widehat{D}=9\widehat{B}\Leftrightarrow\widehat{A}q^{3}=9\widehat{A}q\Leftrightarrow q^{2}=9\Leftrightarrow q=\pm3$
+
+		Với $q=-3\Rightarrow B=-3A<0$ (loại)
+
+		Với $q=3$ ta có $\widehat{A}+\widehat{B}+\widehat{C}+\widehat{D}=360^{0}\Leftrightarrow\widehat{A}+3\widehat{A}+9\widehat{A}+27\widehat{A}=360^{0}\Leftrightarrow\widehat{A}=9^{0}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B7-D3-04-TL
+	% Mức: VD
+	Cho $a$, $b$, $c$ là các số nguyên dương thỏa mãn $\dfrac{b}{a}$ là một số nguyên. Các số $a$, $b$, $c$ theo thứ tự lập thành một cấp số nhân và $\dfrac{a+b+c}{3}=b+2$. Tìm $a$
+	\loigiai{
+		Vì $a$, $b$, $c$ theo thứ tự lập thành một cấp số nhân nên $b=a\cdot q;c=a\cdot q^{2}$
+
+		Vì $\dfrac{b}{a}$ là một số nguyên mà $a$, $b$ là số nguyên dương nên $q$ là số nguyên dương
+
+		Ta có $\dfrac{a+b+c}{3}=b+2\Rightarrow a+aq+aq^{2}=3aq+6\Leftrightarrow a(q-1)^{2}=6$
+
+		Vì $a$, $q$ nguyên dương nên ta có bảng sau
+		\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline $a$ & 1 & 2 & 3 & 6 \\ \hline $(q-1)^{2}$ & 6 & 3 & 2 & 1 \\ \hline $q$ & $\sqrt{6}+1$ & $\sqrt{3}+1$ & $\sqrt{2}+1$ & 2 \\ \hline Kết luận & Loại & Loại & Loại & Thỏa mãn \\ \hline\end{tabular}\end{center}
+		Vậy $a=6$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B7-D3-05-TL
+	% Mức: VD
+	Tìm $m$ để phương trình $x^{3}-(3m+1)x^{2}+(5m+4)x-8=0$ (1) có 3 nghiệm lập thành một cấp số nhân
+	\loigiai{
+		Giả sử $x_{1};x_{2};x_{3}$ là ba nghiệm của phương trình (1)
+
+		$\left(x-x_{1}\right)\left(x-x_{2}\right)\left(x-x_{3}\right)=0$
+
+		$x^{3}-\left(x_{1}+x_{2}+x_{3}\right)x^{2}+\left(x_{1}x_{2}+x_{2}x_{3}+x_{3}x_{1}\right)x-x_{1}x_{2}x_{3}=0$
+
+		Suy ra $x_{1}x_{2}x_{3}=8$
+
+		Lại có ba nghiệm $x_{1};x_{2};x_{3}$ lập thành một cấp số nhân nên
+
+		$x_{2}^{2}=x_{1}x_{3}\Rightarrow x_{2}^{3}=x_{1}x_{2}x_{3}=8\Rightarrow x_{2}=-2$
+
+		Mà $x_{2}$ là nghiệm của phương trình (1) nên
+
+		$2^{3}-(3m+1)\cdot2^{2}+(5m+4)\cdot2-8=0\Leftrightarrow m=2$
+
+		Thử lại với $m=2$ thì phương trình (1) trở thành
+
+		$x^{3}-7x^{2}+14x-8=0\Leftrightarrow\hoac{&x=1\\&x=2\\&x=4}$ (thỏa mãn)
+
+		Vậy $m=2$ là giá trị cần tìm
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B7-D3-06-TL
+	% Mức: VD
+	Cho 3 số dương có tổng là 65 lập thành một cấp số nhân tăng. Nếu bớt một đơn vị ở số hạng thứ nhất và 19 đơn vị ở số hạng thứ ba ta được một cấp số cộng. Tìm 3 số đó
+	\loigiai{
+		Gọi $u_{1},u_{2},u_{3}$ theo thứ tự đó lập thành một cấp số nhân
+
+		Theo đề bài $u_{1}-1,u_{2},u_{3}-19$ theo thứ tự đó lập thành một cấp số cộng
+
+		Ta có $\heva{&u_{1}+u_{2}+u_{3}=65\\&u_{1}-1+u_{3}-19=2u_{2}}\Leftrightarrow\heva{&u_{1}+u_{2}+u_{3}=65\\&u_{1}-2u_{2}+u_{3}=20}$
+
+		$\Leftrightarrow\heva{&u_{1}-u_{1}\cdot q+u_{1}\cdot q^{2}=65\\&u_{1}-2u_{1}\cdot q+u_{1}q^{2}=20}\Leftrightarrow\heva{&u_{1}\left(1+q+q^{2}\right)=65\\&u_{1}\left(1-2q+q^{2}\right)=20} \begin{array}{c}(1)\\(2)\end{array}$
+
+		Chia vế với vế của (1) cho (2), ta được $\dfrac{1+q+q^{2}}{1-2q+q^{2}}=\dfrac{65}{20}=\dfrac{13}{4}$
+
+		$\Leftrightarrow4\left(1+q+q^{2}\right)=13\left(1-2q+q^{2}\right)\Leftrightarrow9q^{2}-30q+9=0\Leftrightarrow\hoac{&q=3\\&q=\dfrac{1}{3}}$
+
+		Vì $u_{1},u_{2},u_{3}$ theo thứ tự lập thành một cấp số nhân tăng dần nên $q=3\Rightarrow u_{1}=5$
+
+		Vậy 3 số cần tìm là 5; 15; 45
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B7-D3-07-TL
+	% Mức: VD
+	Cho tam giác $ABC$ vuông tại $A$ có ba cạnh $CA$, $AB$, $BC$ theo thứ tự lập thành một cấp số nhân có công bội là $q$. Tìm $q$
+	\loigiai{
+		Vì tam giác $ABC$ vuông tại $A$ nên $BC^{2}=AB^{2}+AC^{2}$
+
+		Theo giả thiết ta có ba cạnh $CA$, $AB$, $BC$ theo thứ tự lập thành một cấp số nhân có công bội là $q$ nên
+
+		$BC=q^{2}\cdot AC$ và $AB=q\cdot AC$
+
+		Do đó $BC^{2}=AB^{2}+AC^{2}\Leftrightarrow q^{4}\cdot AC^{2}=q^{2}\cdot AC^{2}+AC^{2}\Leftrightarrow q^{4}-q^{2}-1=0$
+
+		$\Leftrightarrow\hoac{&q^{2}=\dfrac{1+\sqrt{5}}{2}\\&q^{2}=\dfrac{1-\sqrt{5}}{2}}\Leftrightarrow q^{2}=\dfrac{1+\sqrt{5}}{2}$ (do $q^{2}\ge0)\Leftrightarrow q=\pm\dfrac{\sqrt{2+2\sqrt{5}}}{2}$
+
+		Vì $q>0$ nên $q=\dfrac{\sqrt{2+2\sqrt{5}}}{2}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B7-D3-08-TL
+	% Mức: VD
+	Cho hình vuông $C_{1}$ có cạnh bằng 1, $C_{2}$ là hình vuông có các đỉnh là các trung điểm của cạnh hình vuông $C_{1}$. Tương tự, gọi $C_{3}$ là hình vuông có các đỉnh là trung điểm của các cạnh hình vuông $C_{2}$. Tiếp tục như vậy ta được một dãy các hình vuông $C_{1},C_{2},C_{3},...,C_{n}$,...Tính tổng diện tích của 10 hình vuông đầu tiên của dãy
+	\loigiai{
+		\begin{center}\includegraphics[width=0.46\textwidth]{images/t11-c3-image1.png}\end{center}
+		Diện tích của hình vuông $C_{1}$ là 1
+
+		Độ dài đường chéo hình vuông $C_{1}$ là $\sqrt{2}$
+
+		Hình vuông $C_{2}$ có cạnh bằng $\dfrac{1}{2}$ đường chéo hình vuông $C_{1}$
+
+		$\Rightarrow$ Diện tích của hình vuông $C_{2}$ là $\left(\dfrac{\sqrt{2}}{2}\right)^{2}$
+
+		Hình vuông $C_{3}$ có cạnh bằng $\dfrac{1}{2}$ đường chéo hình vuông $C_{2}$
+
+		$\Rightarrow$ Diện tích của hình vuông $C_{3}$ là $\left(\dfrac{\sqrt{2}}{2}\right)^{4}$
+
+		Hình vuông $C_{n}$ có cạnh bằng $\dfrac{1}{2}$ đường chéo hình vuông $C_{n-1}$
+
+		$\Rightarrow$ Diện tích của hình vuông $C_{n}$ là $\left(\dfrac{\sqrt{2}}{2}\right)^{2(n-1)}$
+
+		Do đó, dãy diện tích các hình vuông $C_{1},C_{2},C_{3},...,C_{n}$,...lập thành cấp số nhân với số hạng đầu $u_{1}=1,q=\left(\dfrac{\sqrt{2}}{2}\right)^{2}=\dfrac{1}{2}\Rightarrow S_{10}=u_{1}\cdot\dfrac{q^{10}-1}{q-1}=\dfrac{1023}{512}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B7-D3-09-TL
+	% Mức: VD
+	Để tiết kiệm năng lượng, một công ty điện lực đề xuất bán điện sinh hoạt cho người dân theo hình thức lũy tiến (bậc thang) như sau: Mỗi bậc gồm 10 số; bậc 1 từ số thứ 1 đến số thứ 10, bậc 2 từ số 11 đến số 20, bậc 3 từ số thứ 21 đến số thứ 30,…Bậc 1 có giá là 1500 đồng/1 số, giá của mỗi số ở bậc thứ $n+1$ tăng so với giá của mỗi số ở bậc thứ $n$ là $2{,}5$\%. Gia đình ông An sử dụng hết 345 số trong tháng 1, hỏi tháng 1 ông An phải đóng bao nhiêu tiền?
+	\loigiai{
+		Gọi $u_{1}$ là số tiền phải trả cho 10 số điện đầu tiên
+
+		Suy ra $u_{1}=10\cdot1\,500=15\,000$ (đồng)
+
+		$u_{2}$ là số tiền phải trả cho các số điện từ 11 đến 20
+
+		Suy ra $u_{2}=u_{1}(1+0{,}025)$
+
+		$u_{34}$ là số tiền phải trả cho các số điện từ 331 đến 340
+
+		Suy ra $u_{34}=u_{1}(1+0{,}025)^{33}$
+
+		Số tiền phải trả cho 340 số điện đầu tiên là
+
+		$S_{1}=u_{1}\cdot\dfrac{1-(1+0{,}025)^{34}}{1-(1+0{,}025)}\Rightarrow S_{1}=15\,000\cdot\dfrac{1-(1+0{,}025)^{34}}{1-(1+0{,}025)}=789\,193{,}28$
+
+		Số tiền ông An phải trả cho các số điện từ 341 đến 345 là
+
+		$S_{2}=5\cdot1\,500(1+0{,}025)^{34}=17\,364{,}92$
+
+		Vậy tháng 1 gia đình ông An phải trả số tiền là: $S=S_{1}+S_{2}\approx806\,558$ (đồng)
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B7-D3-10-TL
+	% Mức: VD
+	Từ độ cao $55{,}8\ \mathrm{m}$ của tháp nghiêng Pisa nước Italia, người ta thả một quả bóng cao su chạm xuống đất. Giả sử mỗi lần chạm đất quả bóng lại nảy lên độ cao bằng $\dfrac{1}{10}$ độ cao mà quả bóng đạt trước đó. Tính tổng độ dài hành trình của quả bóng được thả từ lúc ban đầu cho đến khi nó nằm yên trên mặt đất
+	\loigiai{
+		Gọi $h_{n}$ là độ dài đường đi của quả bóng ở lần rơi xuống thứ $n$ $\left(n\in\mathbb{N}^{*}\right)$
+
+		Gọi $l_{n}$ là độ dài đường đi của quả bóng ở lần nảy lên thứ $n$ $\left(n\in\mathbb{N}^{*}\right)$
+
+		Theo bài ra ta có $h_{1}=55{,}8,l_{1}=\dfrac{1}{10}\cdot55{,}8=5{,}58$ và các dãy số $\left(h_{n}\right)$, $l_{n}$ là các cấp số nhân lùi vô hạn với công bội $q=\dfrac{1}{10}$
+
+		Suy ra tổng độ dài đường đi của quả bóng là
+
+		$S=\dfrac{h_{1}}{1-\dfrac{1}{10}}+\dfrac{l_{1}}{1-\dfrac{1}{10}}=\dfrac{10}{9}\left(h_{1}+l_{1}\right)=68{,}2\ (m)$
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C2B7-D3-11-TN
+	% Mức: TH
+	Ba số $2x,3x+3{,}5x+5$ theo thứ tự là ba số hạng liên tiếp của một cấp số nhân. Biết $x\ne-1$, số hạng tiếp theo của cấp số nhân đó là
+	\choice
+	{$-\dfrac{250}{3}$}
+	{\True $\dfrac{250}{3}$}
+	{$250$}
+	{$-250$}
+	\loigiai{
+		Ba số $2x;3x+3;5x+5$ theo thứ tự là ba số hạng liên tiếp của một cấp số nhân nên
+
+		$2x(5x+5)=(3x+3)^{2}\Leftrightarrow x^{2}-8x-9=0\Leftrightarrow\hoac{&x=-1\\&x=9}\Leftrightarrow x=9$ (do $x\ne1)$
+
+		Với $x=9$, suy ra $q=\dfrac{3\cdot9+3}{2\cdot9}=\dfrac{30}{18}=\dfrac{5}{3}$
+
+		Số hạng tiếp theo của cấp số nhân đó là $(5\cdot9+5)\cdot\dfrac{5}{3}=\dfrac{250}{3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-12-TN
+	% Mức: NB
+	Cho cấp số nhân $-4;x;-9$ thì giá trị $x$ là
+	\choice
+	{$\pm5$}
+	{$-6{,}5$}
+	{\True $\pm6$}
+	{$\pm36$}
+	\loigiai{
+		Ta có $x^{2}=(-4)(-9)=36\Rightarrow x=\pm6$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-13-TN
+	% Mức: NB
+	Cho cấp số nhân có bốn số hạng $-2;x;-18;y$. Hãy chọn kết quả đúng
+	\choice
+	{$x=-6;y=54$}
+	{$x=6;y=-54$}
+	{\True $x=-6;y=-54$}
+	{$x=-10;y=-26$}
+	\loigiai{
+		Ta có $\heva{&x^{2}=(-2)(-18)=36\Rightarrow x=\pm6\\&xy=(-18)^{2}=324}\Rightarrow\hoac{&\heva{&x=6\\&y=54}\\&\heva{&x=-6\\&y=-54}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-14-TN
+	% Mức: NB
+	Giá trị của $x$ để 3 số $2x-1;x;2x+1$ theo thứ tự lập thành cấp số nhân là
+	\choice
+	{$x=\pm\dfrac{1}{3}$}
+	{$x=\pm\sqrt{3}$}
+	{\True $x=\pm\dfrac{1}{\sqrt{3}}$}
+	{$x=\pm1$}
+	\loigiai{
+		Ta có $x^{2}=4x^{2}-1\Leftrightarrow3x^{2}=1\Leftrightarrow x=\pm\dfrac{1}{\sqrt{3}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-15-TN
+	% Mức: TH
+	Ba số $x$, $y$, $z$ theo thứ tự lập thành một cấp số nhân với công bội $q$ khác 1 đồng thời các số
+
+	$x$; $2y$; $3z$ theo thứ tự lập thành một cấp số cộng với công sai khác 0. Giá trị của $q$ là
+	\choice
+	{\True $q=\dfrac{1}{3}$}
+	{$q=\dfrac{1}{9}$}
+	{$q=-\dfrac{1}{3}$}
+	{$q=-3$}
+	\loigiai{
+		Vì $x$, $y$, $z$ theo thứ tự lập thành một cấp số nhân với công bội $q$ khác 1 nên $y=x\cdot q;z=x\cdot q^{2}$ (1)
+
+		Các số $x$, $2y$, $3z$ theo thứ tự lập thành một cấp số nhân nên $x+3z=4y$
+
+		(2)
+
+		Thay (1) vào (2) được $x+3xq^{2}=4xq\Leftrightarrow x\left(3q^{2}-4q+1\right)=0\Rightarrow3q^{2}-4q+1=0\Leftrightarrow\hoac{&q=1\\&q=\dfrac{1}{3}}$
+
+		Vì $q\ne1$ nên $q=\dfrac{1}{3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-16-TN
+	% Mức: TH
+	Nếu ba số $x+a;x+b;x+c$ theo thứ tự lập thành một cấp số nhân thì giá trị của $x$ tính theo $a$, $b$, $c$ là
+	\choice
+	{$x=\dfrac{a^{2}-bc}{2a-b-c}$}
+	{$x=\dfrac{c^{2}-ab}{a+b-2c}$}
+	{\True $x=\dfrac{b^{2}-ac}{a-2b+c}$}
+	{$x=\dfrac{a^{2}+b^{2}+c^{2}}{a+b+c}$}
+	\loigiai{
+		Để ba số $x+a;x+b;x+c$ theo thứ tự lập thành cấp số nhân thì
+
+		$(x+b)^{2}=(x+a)(x+c)\Leftrightarrow x^{2}+2bx+b^{2}=x^{2}+(a+c)x+ac\Leftrightarrow(2b-a-c)x=ac-b^{2}\Rightarrow x=\dfrac{b^{2}-ac}{a-2b+c}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-17-TN
+	% Mức: NB
+	Cho cấp số nhân $\dfrac{-1}{5},x,\dfrac{-1}{125}$. Giá trị của $x$ là
+	\choice
+	{$\pm\dfrac{1}{\sqrt{5}}$}
+	{\True $\pm\dfrac{1}{25}$}
+	{$\pm\dfrac{1}{5}$}
+	{$\pm5$}
+	\loigiai{
+		$\dfrac{-1}{5};x;\dfrac{-1}{125}$ là cấp số nhân khi và chỉ khi $x^{2}=\dfrac{1}{5}\cdot\dfrac{1}{125}\Leftrightarrow x=\pm\dfrac{1}{25}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-18-TN
+	% Mức: TH
+	Với giá trị nào của $x$ thì 3 số $x-2;x+1;3-x$ lập thành cấp số nhân?
+	\choice
+	{$\pm1$}
+	{2}
+	{$-3$}
+	{\True Không có giá trị nào}
+	\loigiai{
+		3 số $x-2;x+1;3-x$ là cấp số nhân khi và chỉ khi $(x+1)^{2}=(x-2)(3-x)$
+
+		$\Leftrightarrow x^{2}+2x+1=-x^{2}+5x-6\Leftrightarrow2x^{2}-3x+7=0$ (vô nghiệm)
+
+		Vậy không có giá trị $x$ thỏa mãn đề bài
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-19-TN
+	% Mức: TH
+	Bốn số $a$, $b$, $c$, $d$ theo thứ tự lập thành một cấp số cộng và bốn số $a+1,b+1,c+3,d+9$ theo thứ tự lập thành một cấp số nhân. Tổng $a+d$ bằng
+	\choice
+	{6}
+	{\True 8}
+	{10}
+	{12}
+	\loigiai{
+		Gọi $m$ là công sai của cấp số cộng
+
+		Khi đó $b=a+m;c=a+2m, d=a+3m$
+
+		Do $a+1,b+1,c+3,d+9$ theo thứ tự lập thành một cấp số nhân nên $\heva{&(a+1)(c+3)=(b+1)^{2}\\&(b+1)(d+9)=(c+3)^{2}}$
+
+		Thay $b=a+m;c=a+2m, d=a+3m$ vào hệ trên và rút gọn ta được $\heva{&2a+2=m^{2}\\&4a=m^{2}}\Leftrightarrow\heva{&a=1\\&\hoac{&m=2\\&m=-2}}$
+
+		Thử lại ta thấy chỉ có trường hợp $a=1,m=2$ thỏa mãn
+
+		Vậy $a+d=2a+3m=8$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-20-TN
+	% Mức: TH
+	Có bao nhiêu cấp số nhân gồm bốn phần tử mà tổng của chúng bằng 45 và số hạng thứ tư bằng bốn lần số hạng thứ 2?
+	\choice
+	{1}
+	{2}
+	{\True 3}
+	{4}
+	\loigiai{
+		Ta có $\heva{&S_{4}=45\\&u_{4}=4u_{2}}\Leftrightarrow\heva{&u_{1}\cdot\dfrac{q^{4}-1}{q-1}=45\\&u_{1}\cdot q^{3}=4u_{1}\cdot q\Rightarrow\hoac{&q=0\\&q^{2}=4}}\Rightarrow\hoac{&q=0;u_{1}=45\\&q=2;u_{1}=3\\&q=-2;u_{1}=-95}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-21-TN
+	% Mức: TH
+	Trong một cấp số nhân có các số hạng đều dương, hiệu của số hạng thứ năm và thứ tư là 576, hiệu của số hạng thứ hai và số hạng đầu là 9. Tổng 5 số hạng đầu tiên của cấp số nhân đó bằng
+	\choice
+	{768}
+	{1024}
+	{\True 1023}
+	{1061}
+	\loigiai{
+		$\heva{&u_{5}-u_{4}=576\\&u_{2}-u_{1}=9}\Leftrightarrow\heva{&u_{1}\cdot q^{4}-u_{1}\cdot q^{3}=576\\&u_{1}\cdot q-u_{1}=9}\Rightarrow\dfrac{q^{4}-q^{3}}{q-1}=\dfrac{576}{9}\Rightarrow q^{3}=64\Leftrightarrow q=4\Rightarrow u_{1}=3$
+
+		Vậy tổng 5 số hạng đầu là $S_{5}=u_{1}\dfrac{q^{5}-1}{q-1}=1\,023$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-22-TN
+	% Mức: TH
+	Ba số $-x;3;y$ theo thứ tự lập thành cấp số cộng, ba số $1,x, y$ theo thứ tự lập thành một cấp số nhân. Biết rằng $x<0$, khi đó tích $x\cdot y$ bằng
+	\choice
+	{8}
+	{$-27$}
+	{\True $-8$}
+	{5}
+	\loigiai{
+		Ba số $-x,3,y$ theo thứ tự lập thành cấp số cộng nên $-x+y=6$
+
+		(1)
+
+		Ba số $1,x, y$ theo thứ tự lập thành cấp số nhân nên $x^{2}=y$
+
+		(2)
+
+		Từ (1), (2) và $x<0$ suy ra $\heva{&x=-2\\&y=4}\Rightarrow x\cdot y=-8$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-23-TN
+	% Mức: TH
+	Cho bộ số $x_{0},y_{0},z_{0}$ là nghiệm của hệ phương trình $\heva{&x+y+z=a+4\\&2x-y+2z=2a+2\\&3x+2y-3z=1-2a}$. Các giá trị dương của $a$ để $x_{0},y_{0},z_{0}$ lập thành một cấp số nhân là
+	\choice
+	{$a=1$}
+	{$a=2$}
+	{\True $a=3$}
+	{$a=4$}
+	\loigiai{
+		Giải hệ phương trình ta được $x_{0}=\dfrac{a+3}{6};y_{0}=2;z_{0}=\dfrac{5a+9}{6}$
+
+		Để $x_{0},y_{0},z_{0}$ theo thứ tự lập thành một cấp số nhân thì $x_{0}\cdot z_{0}=y_{0}^{2}$
+
+		$\Leftrightarrow\dfrac{a+3}{6}\cdot\dfrac{5a+9}{6}=4\Leftrightarrow5a^{2}+24a-117=0\Leftrightarrow\hoac{&a=3\\&a=-\dfrac{39}{5}}$
+
+		Do $a>0$ nên $a=3$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-24-TN
+	% Mức: TH
+	Tất cả các giá trị thực của tham số $m$ để phương trình $x^{3}-3mx^{2}-(m+1)x-2=0$ có ba nghiệm phân biệt lập thành một cấp số nhân là
+	\choice
+	{$m=-\dfrac{5}{\sqrt[3]{2}+1}$}
+	{\True $m=-\dfrac{5}{3\sqrt[3]{2}+1}$}
+	{$m=\dfrac{5}{3\sqrt[3]{2}+1}$}
+	{$m=\dfrac{5}{3\sqrt[3]{2}-1}$}
+	\loigiai{
+		Giả sử phương trình đã cho có ba nghiệm phân biệt $x_{1},x_{2},x_{3}$
+
+		Khi đó $x_{1}x_{2}x_{3}=2$. Mà $x_{1}x_{3}=x_{2}^{2}$ nên $x_{2}=\sqrt[3]{2}$
+
+		Do đó ta có $-m-1=4\sqrt[3]{2}\cdot3m\Leftrightarrow m=-\dfrac{5}{3\sqrt[3]{2}+1}$
+
+		Thử lại với $m=-\dfrac{5}{3\sqrt[3]{2}+1}$ thấy thỏa mãn
+
+		Vậy $m=-\dfrac{5}{3\sqrt[3]{2}+1}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-25-TN
+	% Mức: TH
+	Ba số $a$, $b$, $c$ theo thứ tự là số hạng thứ nhất, số hạng thứ hai và số hạng thứ ba của một cấp số nhân, đồng thời cũng lần lượt là số hạng thứ nhất, số hạng thứ hai và số hạng thứ tư của một cấp số cộng có công sai bằng 10. Giá trị của $a$ là
+	\choice
+	{$a=5$}
+	{$a=\dfrac{10}{3}$}
+	{\True $a=10$}
+	{$a=-\dfrac{10}{3}$}
+	\loigiai{
+		Theo đề bài ta có $a=u_{1};b=u_{2}=u_{1}+10;c=u_{4}=u_{1}+30$
+
+		Theo tính chất cấp số nhân, ta có $b^{2}=a\cdot c\Leftrightarrow\left(u_{1}+10\right)^{2}=u_{1}\left(u_{1}+30\right)\Leftrightarrow u_{1}=10\Rightarrow a=10$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-26-TN
+	% Mức: TH
+	Cho ba số $\dfrac{\sin\alpha}{6},\cos\alpha,\tan\alpha$ theo thứ tự lập thành một cấp số nhân, với $-\dfrac{\pi}{2}\le\alpha\le0$. Khi đó giá trị $\cos2\alpha$ bằng
+	\choice
+	{$\dfrac{1}{2}$}
+	{$\dfrac{\sqrt{3}}{2}$}
+	{$-\dfrac{\sqrt{3}}{2}$}
+	{\True $-\dfrac{1}{2}$}
+	\loigiai{
+		Theo giả thiết ta có $\dfrac{\sin\alpha}{6}\cdot\tan\alpha=(\cos\alpha)^{2}\Leftrightarrow\dfrac{(\sin\alpha)^{2}}{6\cdot\cos\alpha}=(\cos\alpha)^{2}\Leftrightarrow6\cdot(\cos\alpha)^{3}+(\cos\alpha)^{2}-1=0\Leftrightarrow\cos\alpha=\dfrac{1}{2}$
+
+		Từ đó $\cos2\alpha=2(\cos\alpha)^{2}-1=-\dfrac{1}{2}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-27-TN
+	% Mức: VD
+	Cho hình vuông $\left(C_{1}\right)$ có cạnh bằng $a$. Người ta chia mỗi
+	\begin{center}\includegraphics[width=0.46\textwidth]{images/t11-c3-image2.png}\end{center}
+	cạnh của hình vuông thành bốn phần bằng nhau và nối các điểm
+
+	chia một cách thích hợp để có hình vuông $\left(C_{2}\right)$ như hình vẽ
+
+	Từ hình vuông $\left(C_{2}\right)$ lại tiếp tục làm như trên ta nhận được dãy
+
+	các hình vuông $C_{1},C_{2},C_{3},...,C_{n}$. Gọi $S_{i}$ là diện tích của hình vuông $C_{i}(i\in\{1, 2, 3,...\})$. Đặt $T=S_{1}+S_{2}+S_{3}+...+S_{n}+$...
+
+	Biết $T=\dfrac{32}{3}$
+
+	Giá trị của $a$ là
+	\choice
+	{\True $a=2$}
+	{$a=\dfrac{5}{2}$}
+	{$a=\sqrt{2}$}
+	{$a=2\sqrt{2}$}
+	\loigiai{
+		Cạnh của hình vuông $\left(C_{2}\right)$ là $a_{2}=\sqrt{\left(\dfrac{3}{4}a\right)^{2}+\left(\dfrac{1}{4}a\right)^{2}}=\dfrac{a\sqrt{10}}{4}$
+
+		Do đó diện tích $S_{2}=\dfrac{5}{8}a^{2}=\dfrac{5}{8}S_{1}$
+
+		Cạnh của hình vuông $\left(C_{3}\right)$ là $a_{3}=\sqrt{\left(\dfrac{3}{4}a_{2}\right)^{2}+\left(\dfrac{1}{4}a_{2}\right)^{2}}=\dfrac{a_{2}\sqrt{10}}{4}=a_{2}\left(\dfrac{\sqrt{10}}{4}\right)^{2}$
+
+		Do đó diện tích $S_{3}=\left(\dfrac{5}{8}\right)^{2}a^{2}=\dfrac{5}{8}S_{2}$
+
+		Lý luận tương tự ta có các $S_{1};S_{2};S_{3};...;S_{n}$... tạo thành một dãy cấp số nhân lùi vô hạn có $u_{1}=S_{1}$ và công bội $q=\dfrac{5}{8}$
+
+		Vậy $T=\dfrac{S_{1}}{1-q}=\dfrac{8a^{2}}{3}=\dfrac{32}{3}\Leftrightarrow a^{2}=4\Leftrightarrow a=2$ (do $a>0)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-28-TN
+	% Mức: TH
+	Người ta thiết kế một cái tháp gồm 11 tầng. Diện tích bề mặt trên của mỗi tầng bằng nửa diện tích mặt trên của tầng ngay bên dưới và diện tích mặt trên của tầng 1 bằng nửa diện tích đế tháp. Biết diện tích đáy tháp là $12\,288m^{2}$, diện tích mặt trên cùng bằng
+	\choice
+	{$8m^{2}$}
+	{\True $6m^{2}$}
+	{$12m^{2}$}
+	{$10m^{2}$}
+	\loigiai{
+		Ta nhận thấy diện tích các mặt trên của mỗi tầng lập thành 1 cấp số nhân với công bội $q=\dfrac{1}{2}$
+
+		Số hạng đầu $u_{1}=12\,288$. Khi đó mặt trên cùng tầng 11 ứng với $u_{12}$
+
+		Do đó $u_{12}=u_{1}\cdot q^{11}=12\,288\cdot\left(\dfrac{1}{2}\right)^{11}=6$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-29-TN
+	% Mức: TH
+	Một khu rừng có trữ lượng gỗ là $6\cdot10^{5}\ (m^{3})$. Biết tốc độ sinh trưởng của các cây trong rừng là $4{,}5$\% mỗi năm. Hỏi sau 10 năm, khu rừng đó sẽ có bao nhiêu $m^{3}$ gỗ (làm tròn đến hàng đơn vị)?
+	\choice
+	{\True $931\,782m^{3}$}
+	{$931\,781m^{3}$}
+	{$891\,657m^{3}$}
+	{$891\,658m^{3}$}
+	\loigiai{
+		Đặt $u_{0}=6\cdot10^{5}$ và $r=4{,}5\%=0{,}045$
+
+		Gọi $u_{n}$ là trữ lượng gỗ của khu rừng sau năm thứ $n$. Khi đó ta có $u_{n+1}=u_{n}(1+r),n\in\mathbb{N}$
+
+		Suy ra $\left(u_{n}\right)$ là cấp số nhân với số hạng đầu $u_{0}$ và công bội $q=1+r$
+
+		Do đó số hạng tổng quát của cấp số nhân $\left(u_{n}\right)$ là $u_{n}=u_{0}(1+r)^{n}$
+
+		Sau 10 năm, khu rừng đó sẽ có $u_{10}=u_{0}\cdot q^{10}=6\cdot10^{5}\cdot(1+0{,}045)^{10}=931\,781{,}653\ (m^{3})\approx931\,782\ (m^{3})$ gỗ
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-30-TN
+	% Mức: TH
+	Bạn An thả quả bóng cao su từ độ cao $10\ \mathrm{m}$ theo phương thẳng đứng. Mỗi khi chạm đất nó lại nảy lên theo phương thẳng đứng với độ cao bằng $\dfrac{3}{4}$ độ cao trước đó. Tổng quãng đường bóng đi được đến khi bóng dừng hẳn là
+	\choice
+	{$40\ \mathrm{m}$}
+	{\True $70\ \mathrm{m}$}
+	{$50\ \mathrm{m}$}
+	{$80\ \mathrm{m}$}
+	\loigiai{
+		Các quãng đường khi bóng đi xuống tạo thành một cấp số nhân lùi vô hạn có $u_{1}=10$ và $q=\dfrac{3}{4}$
+
+		Tổng các quãng đường khi bóng đi xuống là $S=\dfrac{u_{1}}{1-q}=\dfrac{10}{1-\dfrac{3}{4}}=40$
+
+		Tổng quãng đường bóng đi được (cả lên và xuống) đến khi bóng dừng hẳn là $2S-10=80-10=70\ (m)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-31-TN
+	% Mức: TH
+	Cho ba số thực dương $a$, $b$, $c$ là ba số hạng liên tiếp của một cấp số nhân đồng thời thỏa mãn điều kiện $\dfrac{a^{2}b^{2}c^{2}}{a^{3}+b^{3}+c^{3}}=4$. Giá trị của biểu thức $P=\dfrac{1}{a^{3}}+\dfrac{1}{b^{3}}+\dfrac{1}{c^{3}}$ là
+	\choice
+	{$P=4$}
+	{$P=2$}
+	{$P=\dfrac{1}{2}$}
+	{\True $P=\dfrac{1}{4}$}
+	\loigiai{
+		Ta có $\dfrac{a^{2}b^{2}c^{2}}{a^{3}+b^{3}+c^{3}}=4\Leftrightarrow\dfrac{1}{4}=\dfrac{a^{3}+b^{3}+c^{3}}{a^{2}b^{2}c^{2}}=\dfrac{a}{b^{2}c^{2}}+\dfrac{b}{c^{2}a^{2}}+\dfrac{c}{a^{2}b^{2}}$
+
+		Mặt khác $a$, $b$, $c$ là ba số hạng liên tiếp của một cấp số nhân nên $ac=b^{2}$
+
+		Do đó $\dfrac{1}{4}=\dfrac{a}{b^{2}c^{2}}+\dfrac{b}{c^{2}a^{2}}+\dfrac{c}{a^{2}b^{2}}=\dfrac{a}{ac^{3}}+\dfrac{b}{b^{4}}+\dfrac{c}{a^{3}c}=\dfrac{1}{a^{3}}+\dfrac{1}{b^{3}}+\dfrac{1}{c^{3}}\Rightarrow P=\dfrac{1}{4}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-32-TN
+	% Mức: TH
+	Cho tam giác $ABC$ cân tại đỉnh $A$, biết độ dài cạnh đáy $BC$, đường cao $AH$ và cạnh bên $AB$ theo thứ tự lập thành cấp số nhân với công bội $a$. Giá trị của $q^{2}$ bằng
+	\choice
+	{$\dfrac{2+\sqrt{2}}{2}$}
+	{$\dfrac{2-\sqrt{2}}{2}$}
+	{\True $\dfrac{\sqrt{2}+1}{2}$}
+	{$\dfrac{\sqrt{2}-1}{2}$}
+	\loigiai{
+		Đặt $BC=a;AB=AC=b;AH=h$. Theo giả thiết ta có $a$, $h$, $b$ lập thành cấp số nhân, suy ra $h^{2}=ab$
+
+		Mặt khác, tam giác $ABC$ cân tại đỉnh $A$ nên $h^{2}=m_{a}^{2}=\dfrac{b^{2}+b^{2}}{2}-\dfrac{a^{2}}{4}$
+
+		Do đó $\dfrac{b^{2}+b^{2}}{2}-\dfrac{a^{2}}{4}=ab\Leftrightarrow a^{2}+4ab-4b^{2}=0\Leftrightarrow a=\left(2\sqrt{2}-2\right)b$
+
+		Lại có $b=q^{2}a$ nên $q^{2}=\dfrac{b}{a}=\dfrac{1}{2\sqrt{2}-2}=\dfrac{2\sqrt{2}+2}{4}=\dfrac{\sqrt{2}+1}{2}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-33-TN
+	% Mức: TH
+	Cho bốn số $a$, $b$, $c$, $d$ theo thứ tự đó tạo thành cấp số nhân với công bội khác 1. Biết tổng ba số hạng đầu bằng $\dfrac{148}{9}$, đồng thời theo thứ tự đó chúng lần lượt là số hạng thứ nhất, thứ tư và thứ tám của một cấp số cộng. Giá trị biểu thức $T=a-b+c-d$ là
+	\choice
+	{$T=\dfrac{101}{27}$}
+	{$T=\dfrac{100}{27}$}
+	{\True $T=-\dfrac{100}{27}$}
+	{$T=-\dfrac{101}{27}$}
+	\loigiai{
+		Ta có $\heva{&ac=b^{2}\\&bd=c^{2}\\&a+b+c=\dfrac{148}{9}}$
+
+		$\begin{array}{c}(1)\\(2)\\(3)\end{array}$
+
+		Cấp số cộng có $u_{1}=a, u_{4}=b, u_{8}=c$. Gọi $x$ là công sai của cấp số cộng. Vì cấp số nhân có công bội khác 1 nên $x\ne0$
+
+		Ta có $\heva{&b=a+3x\\&c=a+7x}$
+
+		(4)
+
+		Từ (1) và (4) suy ra $a(a+7x)=(a+3x)^{2}\Leftrightarrow ax-9x^{2}=0$
+
+		Do $x\ne0$ nên $a=9x$
+
+		Từ (3) và (4), suy ra $3a+10x=\dfrac{148}{9}$
+
+		Do đó $\heva{&a=4\\&x=\dfrac{4}{9}}\Rightarrow\heva{&b=\dfrac{16}{3}\\&c=\dfrac{64}{9}\\&d=\dfrac{256}{27}}$
+
+		Vậy $T=a-b+c-d=\dfrac{-100}{27}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-34-TN
+	% Mức: VD
+	Tam giác mà ba đỉnh của nó là ba trung điểm ba cạnh của tam giác $ABC$ được gọi là tam giác trung bình của tam giác $ABC$. Ta xây dựng dãy các tam giác $A_{1}B_{1}C_{1},A_{2}B_{2}C_{2},A_{3}B_{3}C_{3}$,... sao cho $A_{1}B_{1}C_{1}$ là một tam giác đều cạnh bằng 3 và với mỗi số nguyên dương $n\ge2$, tam giác $A_{n}B_{n}C_{n}$ là tam giác trung bình của tam giác $A_{n-1}B_{n-1}C_{n-1}$. Với mỗi số nguyên dương $n$, kí hiệu $S_{n}$ tương ứng là diện tích hình tròn ngoại tiếp tam giác $A_{n}B_{n}C_{n}$. Giá trị tổng $S=S_{1}+S_{2}+...+S_{n}$
+	\choice
+	{$S=\dfrac{15\pi}{4}$}
+	{\True $S=4\pi$}
+	{$S=\dfrac{9\pi}{2}$}
+	{$S=5\pi$}
+	\loigiai{
+		Vì dãy các tam giác $A_{1}B_{1}C_{1},A_{2}B_{2}C_{2},A_{3}B_{3}C_{3}$,...là các tam giác đều nên bán kính đường tròn ngoại tiếp các tam giác bằng cạnh nhân $\dfrac{\sqrt{3}}{3}$
+
+		Với $n=1$ thì tam giác đều $A_{1}B_{1}C_{1}$ có cạnh bằng 3 nên đường tròn ngoại tiếp tam giác $A_{1}B_{1}C_{1}$ có bán kính $R_{1}=3\cdot\dfrac{\sqrt{3}}{3}\Rightarrow S_{1}=\pi\cdot\left(3\cdot\dfrac{\sqrt{3}}{3}\right)^{2}$
+
+		Với $n=2$ thì tam giác đều $A_{2}B_{2}C_{2}$ có cạnh bằng $\dfrac{3}{2}$ nên đường tròn ngoại tiếp tam giác $A_{2}B_{2}C_{2}$ có bán kính $R_{2}=3\cdot\dfrac{1}{2}\cdot\dfrac{\sqrt{3}}{3}\Rightarrow S_{2}=\pi\cdot\left(3\cdot\dfrac{1}{2}\cdot\dfrac{\sqrt{3}}{3}\right)^{2}$
+
+		Với $n=3$ thì tam giác đều $A_{3}B_{3}C_{3}$ có cạnh bằng $\dfrac{3}{4}$ nên đường tròn ngoại tiếp tam giác $A_{3}B_{3}C_{3}$ có bán kính $R_{3}=3\cdot\dfrac{1}{4}\cdot\dfrac{\sqrt{3}}{3}\Rightarrow S_{3}=\pi\cdot\left(3\cdot\dfrac{1}{4}\cdot\dfrac{\sqrt{3}}{3}\right)^{2}$
+
+		Như vậy tam giác đều $A_{n}B_{n}C_{n}$ có cạnh bằng $3\cdot\left(\dfrac{1}{2}\right)^{n-1}$ nên đường tròn ngoại tiếp tam giác $A_{n}B_{n}C_{n}$ có bán kính $R_{n}=3\cdot\left(\dfrac{1}{2}\right)^{n-1}\cdot\dfrac{\sqrt{3}}{3}\Rightarrow S_{n}=\pi\cdot\left(3\cdot\left(\dfrac{1}{2}\right)^{n-1}\cdot\dfrac{\sqrt{3}}{3}\right)^{2}$
+
+		Khi đó ta được dãy $S_{1};S_{2};S_{3};...;S_{n}$... là một cấp số nhân lùi vô hạn với số hạng đầu $u_{1}=S_{1}=3\pi$ và công bội $q=\dfrac{1}{4}$
+
+		Do đó tổng $S=S_{1}+S_{2}+...+S_{n}...=\dfrac{u_{1}}{1-q}=4\pi$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-35-TN
+	% Mức: TH
+	Cho hình vuông $ABCD$ có các cạnh bằng $a$ và có diện tích $S_{1}$
+
+	Nối 4 trung điểm $A_{1},B_{1},C_{1},D_{1}$ theo thứ tự của 4 cạnh $AB$, $BC$, $CD$, $DA$
+
+	ta được hình vuông thứ hai có diện tích $S_{2}$. Tiếp tục làm như thế,
+
+	ta được hình vuông thứ ba là $A_{2},B_{2},C_{2},D_{2}$ có diện tích $S_{3}$,...
+
+	và cứ tiếp tục làm như thế, ta tính được các hình vuông lần lượt
+	\begin{center}\includegraphics[width=0.47\textwidth]{images/t11-c3-image3.png}\end{center}
+	có diện tích có diện tích $S_{4},S_{5},...,S_{100}$ (tham khảo hình vẽ bên).
+
+	Giá trị tổng có diện tích $S=S_{1}+S_{2}+S_{3}+...+S_{100}$ là
+	\choice
+	{$S=\dfrac{a^{2}\left(2^{100}-1\right)}{2^{100}}$}
+	{\True $S=\dfrac{a^{2}\left(2^{100}-1\right)}{2^{99}}$}
+	{$S=\dfrac{a^{2}}{2^{100}}$}
+	{$S=\dfrac{a^{2}\left(2^{99}-1\right)}{2^{98}}$}
+	\loigiai{
+		Ta có $S_{1}=a^{2};S_{2}=\dfrac{1}{2}a^{2};S_{3}=\dfrac{1}{4}a^{2}$,...
+
+		Do đó $S_{1},S_{2},S_{3},...,S_{100}$ là cấp số nhân với số hạng đầu $u_{1}=S_{1}=a^{2}$ và công bội $q=\dfrac{1}{2}$
+
+		Suy ra $S=S_{1}+S_{2}+S_{3}+...+S_{100}=S_{1}\cdot\dfrac{1-q^{n}}{1-q}=\dfrac{a^{2}\left(2^{100}-1\right)}{2^{99}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-36-TN
+	% Mức: VD
+	Tổng cấp số nhân lùi vô hạn $\left(u_{n}\right)$ có $u_{1}=1$ và $u_{1},u_{3},u_{4}$ theo thứ tự là ba số hạng liên tiếp trong một cấp số cộng là
+	\choice
+	{$\dfrac{\sqrt{5}+1}{2}$}
+	{\True $\dfrac{\sqrt{5}-1}{2}$}
+	{$\dfrac{1}{\sqrt{5}-1}$}
+	{$2$}
+	\loigiai{
+		$\left(u_{n}\right)$ là cấp số nhân lùi vô hạn có công bội $q$, suy ra $|q|<1$ và $u_{3}=u_{1}\cdot q^{2}=q^{2};u_{4}=u_{1}\cdot q^{3}=q^{3}$
+
+		Mà và $u_{1},u_{3},u_{4}$ theo thứ tự là ba số hạng liên tiếp trong một cấp số cộng nên $u_{1}+u_{4}=2\cdot u_{3}$
+
+		Từ đó ta có $1+q^{3}=2\cdot q^{2}\Leftrightarrow q^{3}-2\cdot q^{2}+1=0\Leftrightarrow(q-1)\left(q^{2}-q-1\right)=0\Leftrightarrow q^{2}-q-1=0$
+
+		$\Leftrightarrow\hoac{&q=\dfrac{1+\sqrt{5}}{2}\\&q=\dfrac{1-\sqrt{5}}{2}}\Rightarrow q=\dfrac{1-\sqrt{5}}{2}$ (vì $|q|<1$)
+
+		Vậy $S=\dfrac{u_{1}}{1-q}=\dfrac{1}{1-\dfrac{1-\sqrt{5}}{2}}=\dfrac{2}{1+\sqrt{5}}=\dfrac{\sqrt{5}-1}{2}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-37-TN
+	% Mức: VD
+	Với giá trị nào của tham số $m$ thì phương trình $x^{3}-mx^{2}-6x-8=0$ có ba nghiệm thực lập thành một cấp số nhân?
+	\choice
+	{$m=1$}
+	{\True $m=-3$}
+	{$m=3$}
+	{$m=-4$}
+	\loigiai{
+		Ta chứng minh nếu $x_{1};x_{2};x_{3}$ là nghiệm của phương trình $x^{3}-mx^{2}-6x-8=0$ thì $\heva{&x_{1}+x_{2}+x_{3}=m\\&x_{1}x_{2}x_{3}=8}$
+
+		Thật vậy $x^{3}-mx^{2}-6x-8=\left(x-x_{1}\right)\left(x-x_{2}\right)\left(x-x_{3}\right)$
+
+		$\Leftrightarrow x^{3}-mx^{2}-6x-8=x^{3}-\left(x_{1}+x_{2}+x_{3}\right)x^{2}+\left(x_{1}x_{2}+x_{2}x_{3}+x_{3}x_{1}\right)x-x_{1}x_{2}x_{3}\Leftrightarrow\heva{&x_{1}+x_{2}+x_{3}=m\\&x_{1}x_{2}x_{3}=8}$
+
+		Điều kiện cần: Phương trình $x^{3}-mx^{2}-6x-8=0$ có ba nghiệm thực $x_{1}<x_{2}<x_{3}$ lập thành một cấp số nhân $\Leftrightarrow x_{1}\cdot x_{3}=x_{2}^{2}\Leftrightarrow x_{1}\cdot x_{2}\cdot x_{3}=x_{2}^{3}\Leftrightarrow8=x_{2}^{3}\Leftrightarrow x_{2}=2$
+
+		Vậy phương trình $x^{3}-mx^{2}-6x-8=0$ phải có nghiệm bằng 2
+
+		Thay $x=2$ vào phương trình ta có $m=-3$
+
+		Điều kiện đủ: Thử lại với $m=-3$ ta có $x^{3}-3x^{2}-6x-8=0\Leftrightarrow\hoac{&x=-4\\&x=2\\&x=-1}$ (thỏa yêu cầu bài toán)
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B7-D3-38-TN
+	% Mức: VD
+	Các giá trị $m$ để phương trình $x^{3}+2x^{2}+(m+1)x+2(m+1)=0$ có ba nghiệm phân biệt lập thành một cấp số nhân là
+	\choice
+	{$m=-1,m=-3,m=-4$}
+	{$m=-1,m=13,m=-4$}
+	{$m=1,m=3,m=4$}
+	{\True Không có giá trị của $m$}
+	\loigiai{
+		Giả sử phương trình có ba nghiệm phân biệt $x_{1},x_{2},x_{3}$ lập thành cấp số nhân, khi đó $x_{1}x_{3}=x_{2}^{2}$.
+
+		Theo Vi-ét: $x_{1}+x_{2}+x_{3}=-2$; $x_{1}x_{2}+x_{2}x_{3}+x_{3}x_{1}=m+1$; $x_{1}x_{2}x_{3}=-2(m+1)$.
+
+		Ta có $m+1=x_{2}(x_{1}+x_{3})+x_{2}^{2}=x_{2}(x_{1}+x_{2}+x_{3})=-2x_{2}$ và $x_{2}^{3}=-2(m+1)=4x_{2}$, suy ra $x_{2}\in\{0;2;-2\}$, tức $m\in\{-1;-5;3\}$.
+
+		Với $m=-1$: $x^{3}+2x^{2}=0$ có nghiệm kép $x=0$ (loại).
+
+		Với $m=-5$: $(x+2)^{2}(x-2)=0$ có nghiệm kép $x=-2$ (loại).
+
+		Với $m=3$: $(x+2)(x^{2}+4)=0$ chỉ có một nghiệm (loại).
+
+		Vậy không có giá trị nào của $m$.
+	}
+\end{ex}

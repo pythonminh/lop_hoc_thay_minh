@@ -1,0 +1,248 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 31. Định nghĩa và ý nghĩa của đạo hàm · Ứng dụng đạo hàm trong vật lý
+% Số câu: 13
+
+\section{Ứng dụng đạo hàm trong vật lý}
+
+\begin{bt}
+	% ID: T11C9B31-D3-01-TL
+	% Mức: TH
+	Một chất điểm có phương trình chuyển động là $s=f(t)=t^{2}+t+6$ ($t$ được tính bằng giây, $s$ được tính bằng mét). Tính vận tốc tức thời của chuyển động tại thời điểm $t=2$.
+	\loigiai{
+		Ta có: $\lim\limits_{t\to t_{0}} \dfrac{f(t)-f\left(t_{0}\right)}{t-t_{0}}=\lim\limits_{t\to t_{0}} \dfrac{t^{3}+t+6-\left(t_{0}^{2}+t_{0}+6\right)}{t-t_{0}}=\lim\limits_{t\to t_{0}} \left(t+t_{0}+1\right)=2t_{0}+1$.
+
+		Vậy $f'\left(t_{0}\right)=2t_{0}+1$.
+
+		Vận tốc tức thời của chuyển động tại thời điểm $t=2$ là
+
+		$v_{tt}=f'(2)=2\cdot2+1=5(\text{m/s})$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D3-02-TL
+	% Mức: VD
+	Cho chuyển động xác định bởi phương trình $S=t^{3}-3t^{2}-9t+1$, trong đó $t$ được
+
+	tính bằng giây và $S$ được tính bằng mét. Tính gia tốc tại thời điểm vận tốc triệt tiêu.
+	\loigiai{
+		Ta có
+
+		$v\left(t_{0}\right)=\lim\limits_{t\to t_{0}} \dfrac{f(t)-f\left(t_{0}\right)}{t-t_{0}}=\lim\limits_{t\to t_{0}} \dfrac{t^{3}-3t^{2}-9t+6-\left(t_{0}^{3}-3t_{0}^{2}-9t_{0}+6\right)}{t-t_{0}}=3t_{0}^{2}-6t_{0}-9$;
+
+		$a\left(t_{0}\right)=\lim\limits_{t\to t_{0}} \dfrac{v(t)-v\left(t_{0}\right)}{t-t_{0}}=\lim\limits_{t\to t_{0}} \dfrac{\left(3t^{2}-6t-9\right)-\left(3t_{0}^{2}-6t_{0}-9\right)}{t-t_{0}}=6t_{0}-6$.
+
+		Do đó $a=v'=-6t_{0}+6$.
+
+		Khi vận tốc triệt tiêu ta có $v(t)=0\Leftrightarrow3t^{2}-6t-9=0\Leftrightarrow t=3$.
+
+		Khi đó gia tốc là $a(3)=6\cdot3-6=12\ \mathrm{m/s}^{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C9B31-D3-03-TL
+	% Mức: TH
+	Cho biết điện lượng trong một dây dẫn theo thời gian biểu thị bởi hàm số $Q=3t^{2}+8t+2$ ($t$ được tính bằng giây, $Q$ được tính bằng Coulomb). Tính thời điểm cường độ của dòng điện trong dây dẫn $I=50A$.
+	\loigiai{
+		Ta có:
+
+		$\lim\limits_{t\to t_{0}} \dfrac{f(t)-f\left(t_{0}\right)}{t-t_{0}}=\lim\limits_{t\to t_{0}} \dfrac{3t^{2}+8t+2-\left(3t_{0}^{2}+8t_{0}+2\right)}{t-t_{0}}=\lim\limits_{t\to t_{0}} \left(3t+3t_{0}+8\right)=6t_{0}+8$.
+
+		Vậy $Q'(t)=6t+8$. Do đó ta có phương trình
+
+		$I=Q'(t)=6\cdot t+8=50\ (A)\Rightarrow t=7\ (s)$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C9B31-D3-04-TN
+	% Mức: TH
+	Một chuyển động có phương trình $s(t)=t^{2}-2t+4$ (trong đó $s$ tính bằng mét, $t$ tính bằng giây).Vận tốc tức thời của chuyển động tại $t=1{,}5$ (giây) là
+	\choice
+	{$6\ \mathrm{m}$/$s$}
+	{\True $1\ \mathrm{m}$/$s$}
+	{$8\ \mathrm{m}$/$s$}
+	{$2\ \mathrm{m}$/$s$}
+	\loigiai{
+		Bằng định nghĩa tính được $s'(t)=2t-2$. Vận tốc tức thời của chuyển động tại thời điểm
+
+		$t=1{,}5$ (giây) là $v(1{,}5)=s'(1{,}5)=2\cdot1{,}5-2=1(m\text{/s})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D3-05-TN
+	% Mức: NB
+	Xét chuyển động có phương trình $s(t)=6\sin\left(3t+\dfrac{\pi}{4}\right)$ trong đó $t$ được tính bằng giây, và $s$ được tính bằng mét. Vận tốc tức thời tại thời điểm $t$ của chuyển động là
+	\choice
+	{\True $v(t)=18\cos\left(3t+\dfrac{\pi}{4}\right)$}
+	{$v(t)=-18\cos\left(3t+\dfrac{\pi}{4}\right)$}
+	{$v(t)=6\cos\left(3t+\dfrac{\pi}{4}\right)$}
+	{$v(t)=-6\cos\left(3t+\dfrac{\pi}{4}\right)$}
+	\loigiai{
+		Bằng định nghĩa tính được $s'(t)=18\cos\left(3t+\dfrac{\pi}{4}\right)$.
+
+		Vận tốc tức thời tại thời điểm $t$ của chuyển động là $v(t)=s'(t)=18\cos\left(3t+\dfrac{\pi}{4}\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D3-06-TN
+	% Mức: TH
+	Một chất điểm chuyển động có quãng đường được cho bởi phương trình $s(t)=\dfrac{1}{4}t^{4}-t^{3}+\dfrac{5}{2}t^{2}+10t$, trong đó $t>0$ với $t$ được tính bằng giây $(s)$ và $s$ được tính bằng mét $(m)$. Hỏi tại thời điểm gia tốc của vật đạt giá trị nhỏ nhất thì vận tốc của vật bằng bao nhiêu?
+	\choice
+	{$1\ \mathrm{m}$/$s$}
+	{$3\ \mathrm{m}$/$s$}
+	{$16\ \mathrm{m}$/$s$}
+	{\True $13\ \mathrm{m}$/$s$}
+	\loigiai{
+		Vận tốc của chuyển động chính là đạo hàm của một quãng đường:
+
+		Bằng định nghĩa tính được $v(t)=t^{3}-3t^{2}+5t+10$.
+
+		Gia tốc của chuyển động chính là đạo hàm cấp hai của quãng đường:
+
+		Bằng định nghĩa tính được $a(t)=3t^{2}-6t+5$
+
+		Ta có $a(t)=3t^{2}-6t+5=3(t-1)^{2}+2\ge2$ với mọi $t$. Dấu “=” xảy ra khi $t=1$.
+
+		Khi đó, vận tốc của chuyển động là $v(1)=13(m\text{/s})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D3-07-TN
+	% Mức: TH
+	Một chất điểm chuyển động có phương trình $s(t)=t^{3}+\dfrac{9}{2}t^{2}-6t$, trong đó $t$ được tính bằng giây, $s$ được tính bằng mét. Gia tốc của chất điểm tại thời điểm vận tốc bằng $24\ \mathrm{m}$/$s$ là
+	\choice
+	{20 $m/s^{2}$}
+	{12 $m/s^{2}$}
+	{39 $m/s^{2}$}
+	{\True 21 $m/s^{2}$}
+	\loigiai{
+		Vận tốc của chuyển động chính là đạo hàm cấp một của quãng đường:
+
+		Bằng định nghĩa tính được $v(t)=s'(t)=3t^{2}+9t-6=24\Rightarrow t=2(s)$.
+
+		Gia tốc của chuyển động chính là đạo hàm cấp hai của quãng đường:
+
+		Bằng định nghĩa tính được $a(t)=s''(t)=6t+9\Rightarrow a(2)=21\left(m/s^{2}\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D3-08-TN
+	% Mức: TH
+	Cho chuyển động thẳng xác định bởi phương trình $S=-t^{3}+3t^{2}+9t$, trong đó $t$ được tính bằng giây và $S$ được tính bằng mét. Tính vận tốc tại thời điểm gia tốc bị triệt tiêu.
+	\choice
+	{$11\ \mathrm{m}$/$s$}
+	{$0\ \mathrm{m}$/$s$}
+	{\True $12\ \mathrm{m}$/$s$}
+	{$6\ \mathrm{m}$/$s$}
+	\loigiai{
+		Vận tốc của chuyển động chính là đạo hàm cấp một của quãng đường:
+
+		Bằng định nghĩa tính được $v=S'=-3t^{2}+6t+9$.
+
+		Gia tốc của chuyển động chính là đạo hàm cấp hai của quãng đường:
+
+		Bằng định nghĩa tính được $a=v'=S''=-6t+6$
+
+		Gia tốc triệt tiêu khi $S''=0\Leftrightarrow t=1$.
+
+		Khi đó vận tốc của chuyển động là $S'(1)=12$ $m$/$s$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D3-09-TN
+	% Mức: TH
+	Một chất điểm chuyển động theo quy luật $s(t)=-t^{3}+6t^{2}$ với $t$ là thời gian tính từ lúc bắt đầu chuyển động, $s(t)$ là quãng đường đi được trong khoảng thời gian $t$. Thời điểm $t$ tại đó đạt giá trị lớn nhất bằng
+	\choice
+	{$t=3$}
+	{$t=4$}
+	{$t=1$}
+	{\True $t=2$}
+	\loigiai{
+		Vận tốc của chuyển động chính là đạo hàm cấp một của quãng đường:
+
+		Bằng định nghĩa tính được $v(t)=s'(t)=-3t^{2}+12t=-3(t-2)^{2}+12\le12$.
+
+		Dấu bằng xảy ra khi $t=2$. Vậy $v(t)_{\max}\Leftrightarrow t=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D3-10-TN
+	% Mức: TH
+	Một vật dao động điều hòa có phương trình quãng đường phụ thuộc thời gian $s=A\sin(\omega t+\varphi)$, trong đó $A$, $\omega$, $\varphi$ là hằng số, $t$ là thời gian. Khi đó biểu thức vận tốc của vật là
+	\choice
+	{$v=A\cos(\omega t+\varphi)$}
+	{$v=-A\omega\cos(\omega t+\varphi)$}
+	{\True $v=A\omega\cos(\omega t+\varphi)$}
+	{$v=-A\cos(\omega t+\varphi)$}
+	\loigiai{
+		Vận tốc của chuyển động chính là đạo hàm cấp một của quãng đường:
+
+		Bằng định nghĩa tính được $v=s'=(A\sin(\omega t+\varphi))'=A(\omega t+\varphi)'\cos(\omega t+\varphi)=A\omega\cos(\omega t+\varphi)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D3-11-TN
+	% Mức: NB
+	Cho biết điện lượng của một dây dẫn theo thời gian biểu thị bởi hàm số $Q=3t^{2}+6t+5$ ($t$ được tính bằng giây, $Q$ được tính bằng Coulomb). Cường độ của dòng điện trong dây dẫn tại thời điểm $t=2$ bằng
+	\choice
+	{16 $A$}
+	{\True 18 $A$}
+	{7 $A$}
+	{4 $A$}
+	\loigiai{
+		Bằng định nghĩa tính được $Q'(t)=6t+6$.
+
+		Cường độ của dòng điện trong dây dẫn tại thời điểm $t=2$ là $I=Q'(2)=6\cdot2+6=18(A)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D3-12-TN
+	% Mức: TH
+	Tomahawk là tên lửa hành trình có khả năng mang đầu đạn hạt nhân, được phóng đi từ các hệ thống phóng mặt đất. Giả sử rằng Tomahawk (không gắn với động cơ) được bắn lên cao theo phương trình $s(t)=196t-4{,}9t^{2}$ trong đó $t$ là thời gian ($t>0$, đơn vị giây) và $s(t)$ là khoảng cách của tên lửa so với mặt đất được tính bằng kilomet. Khoảng cách của tên lửa so với mặt đất tại thời điểm vận tốc bằng 0 bằng bao nhiêu?
+	\choice
+	{1069}
+	{\True 1960}
+	{1690}
+	{1906}
+	\loigiai{
+		Vận tốc của chuyển động chính là đạo hàm cấp một của quãng đường:
+
+		Bằng định nghĩa tính được $v(t)=s'(t)=196-9{,}8t\Rightarrow v(t)=0\Leftrightarrow t=20(s)$.
+
+		$s(20)=196\cdot20-4{,}9\cdot20^{2}=1960$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D3-13-TN
+	% Mức: TH
+	Một chất điểm chuyển động có phương trình $S=2t^{4}+6t^{2}-3t+1$ với $t$ tính bằng giây $(s)$ và $S$ tính bằng mét $(m)$. Hỏi gia tốc của chuyển động tại thời điểm $t=3$ $(s)$ bằng bao nhiêu?
+	\choice
+	{\True 228 $m/s^{2}$}
+	{64 $m/s^{2}$}
+	{88 $m/s^{2}$}
+	{76 $m/s^{2}$}
+	\loigiai{
+		Vận tốc của chuyển động chính là đạo hàm cấp một của quãng đường:
+
+		Bằng định nghĩa tính được $v(t)=(S(t))'=8t^{3}+12t-3$.
+
+		Gia tốc của chuyển động chính là đạo hàm cấp 2 của quãng đường:
+
+		Bằng định nghĩa tính được $a(t)=S''(t)=24t^{2}+12\Rightarrow a(3)=24\cdot3^{2}+12=228\left(\text{m/s}^{2}\right)$.
+
+		Vậy gia tốc của chuyển động tại thời điểm $t=3(s)$ là $228\ \mathrm{m/s}^{2}$.
+	}
+\end{ex}

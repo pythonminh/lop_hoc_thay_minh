@@ -1,0 +1,549 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 5. Dãy số · Tìm số hạng và xác định công thức số hạng tổng quát của dãy số
+% Số câu: 31
+
+\section{Tìm số hạng và xác định công thức số hạng tổng quát của dãy số}
+
+\begin{bt}
+	% ID: T11C2B5-D1-01-TL
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ được xác định như sau $\heva{&u_{1}=1\\&u_{n+1}=u_{n}+2}$. Tìm số hạng $u_{50}$.
+	\loigiai{
+		Từ giả thiết ta có
+
+		$u_{1}=1;u_{2}=u_{1}+2;u_{3}=u_{2}+2;...u_{50}=u_{49}+2$.
+
+		Cộng theo vế các đẳng thức trên, ta được $u_{50}=1+2\cdot49=99$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B5-D1-02-TL
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ được xác định như sau $\heva{&u_{1}=1;u_{2}=2\\&u_{n+2}=2u_{n+1}+3u_{n}+5}$. Tìm số hạng $u_{7}$.
+	\loigiai{
+		Ta có
+
+		$u_{3}=2u_{2}+u_{1}+5=12;u_{4}=2u_{3}+3u_{2}+5=35$;
+
+		$u_{5}=2u_{4}+3u_{3}+5=111;u_{6}=2u_{5}+3u_{4}+5=332$;
+
+		Vậy $u_{7}=2u_{6}+3u_{5}+5=1\,002$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B5-D1-03-TL
+	% Mức: VD
+	Cho dãy số $\left(u_{n}\right)$ xác định bởi $\heva{&u_{1}=1\\&u_{n+1}=\dfrac{u_{n}+2}{u_{n}+1}}$. Tìm số hạng $u_{8}$.
+	\loigiai{
+		Ta có $u_{2}=\dfrac{u_{1}+2}{u_{1}+1}=\dfrac{1+2}{1+1}=\dfrac{3}{2};u_{3}=\dfrac{u_{2}+2}{u_{2}+1}=\dfrac{\dfrac{3}{2}+2}{\dfrac{3}{2}+1}=\dfrac{7}{5}$;
+
+		$u_{4}=\dfrac{u_{3}+2}{u_{3}+1}=\dfrac{\dfrac{7}{5}+2}{\dfrac{7}{5}+1}=\dfrac{17}{12};u_{5}=\dfrac{u_{4}+2}{u_{4}+1}=\dfrac{\dfrac{17}{12}+2}{\dfrac{17}{12}+1}=\dfrac{41}{29}$;
+
+		$u_{6}=\dfrac{u_{5}+2}{u_{5}+1}=\dfrac{\dfrac{41}{29}+2}{\dfrac{41}{29}+1}=\dfrac{99}{70};u_{7}=\dfrac{u_{6}+2}{u_{6}+1}=\dfrac{\dfrac{99}{70}+2}{\dfrac{99}{70}+1}=\dfrac{239}{169}$;
+
+		Vậy $u_{8}=\dfrac{u_{7}+2}{u_{7}+1}=\dfrac{\dfrac{239}{169}+2}{\dfrac{239}{169}+1}=\dfrac{577}{408}$;
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B5-D1-04-TL
+	% Mức: VD
+	Cho dãy số $\left(u_{n}\right)$ với $\heva{&u_{1}=-1\\&u_{n+1}=\dfrac{u_{n}}{2}}$
+
+	a) Tìm công thức của số hạng tổng quát.
+
+	b) Tính số hạng thứ 10 của dãy số.
+	\loigiai{
+		a) Ta có $\heva{&u_{1}=-1\\&u_{2}=\dfrac{u_{1}}{2}\\&...\\&u_{n}=\dfrac{u_{n-1}}{2}}$
+
+		Nhân vế với vế của các đẳng thức trên, ta được
+
+		$u_{1}\cdot u_{2}\cdot u_{3}...u_{n}=(-1)\cdot\dfrac{u_{1}\cdot u_{2}\cdot u_{3}...u_{n-1}}{\underbrace{2\cdot2\cdot2...2}_{n-1\ \text{sè 2}}}\Leftrightarrow u_{n}=(-1)\cdot\dfrac{1}{2^{n-1}}=(-1)\cdot\left(\dfrac{1}{2}\right)^{n-1}$
+
+		Vậy $u_{n}=(-1)\cdot\left(\dfrac{1}{2}\right)^{n-}$.
+
+		b) Số hạng thức 10 của dãy là $u_{10}=(-1)\cdot\left(\dfrac{1}{2}\right)^{9}=-\dfrac{1}{512}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B5-D1-05-TL
+	% Mức: VD
+	Dãy số $\left(u_{n}\right)$ được xác định bằng công thức $\heva{&u_{1}=1\\&u_{n+1}=u_{n}+n^{3'}}n\ge1$
+
+	a) Tìm công thức của số hạng tổng quát.
+
+	b) Tính số hạng thứ 30 của dãy số.
+	\loigiai{
+		a) Ta có $u_{n+1}=u_{n}+n^{3}\Rightarrow u_{n+1}-u_{n}=n^{3}$. Từ đó suy ra
+
+		$u_{1}=1;u_{2}-u_{1}=1^{3};u_{3}-u_{2}=2^{3};...u_{n-1}-u_{n-2}=(n-2)^{3};u_{n}-u_{n-1}=(n-1)^{3}$.
+
+		Cộng từng vế các đẳng thức trên ta được
+
+		$u_{1}+u_{2}-u_{1}+u_{1}-u_{2}+...+u_{n-1}-u_{n-2}+u_{n}-u_{n-1}=1+1^{3}+2^{3}+3^{3}+...+(n-2)^{3}+(n-1)^{3}\Leftrightarrow u_{n}=1+1^{3}+2^{3}+3^{3}+...+(n-2)^{3}+(n-1)^{3}$
+
+		Bằng phương pháp quy nạp ta chứng minh được
+
+		$1^{3}+2^{3}+3^{3}+...+(n-1)^{3}=\dfrac{(n-1)^{2}\cdot n^{2}}{4}$
+
+		Vậy $u_{n}=1+\dfrac{n^{2}(n-1)^{2}}{4}$
+
+		b) Số hạng thứ 30 của dãy số là $u_{30}=1+\dfrac{30^{2}\cdot29^{2}}{4}=189\,226$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B5-D1-06-TL
+	% Mức: VD
+	Cho dãy số $\left(u_{n}\right)$, biết $u_{1}=3;u_{n+1}=\sqrt{1+u_{n}^{2}}$ với $n\ge1$
+
+	a) Viết năm số hạng đầu tiên của dãy số.
+
+	b) Dự đoán công thức số hạng tổng quát $u_{n}$ và chứng minh bằng phương pháp quy nạp.
+	\loigiai{
+		a) Ta có
+
+		$u_{2}=\sqrt{1+u_{1}^{2}}=\sqrt{10};u_{3}=\sqrt{1+u_{2}^{2}}=\sqrt{11};u_{4}=\sqrt{1+u_{3}^{2}}=\sqrt{12};u_{5}=\sqrt{1+u_{4}^{2}}=\sqrt{13}$;
+
+		b) Ta có $u_{1}=\sqrt{1+8},u_{2}=\sqrt{2+8},u_{3}=\sqrt{3+8},u_{4}=\sqrt{4+8},u_{5}=\sqrt{5+8}$
+
+		Ta dự đoán $u_{n}=\sqrt{n+8}(1)$
+
+		Với $n=1$, ta có $u_{1}=\sqrt{1+8}=3$ (đúng). Vậy (1) đúng với $n=1$
+
+		Giả sử (1) đúng với $n=k$, có nghĩa ta có $u_{k}=\sqrt{k+8}(2)$
+
+		Ta cần chứng minh (1) đúng với $n=k+1$
+
+		Thật vậy từ hệ thức xác định dãy số và theo (2) ta có
+
+		$u_{k+1}=\sqrt{1+u_{k}^{2}}=\sqrt{1+\left(\sqrt{k+8}\right)^{2}}=\sqrt{k+9}$
+
+		Do đó (1) đúng với $n=k+1$
+
+		Vậy công thức số hạng tổng quát của dãy số là $u_{n}=\sqrt{n+8},n\ge1$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C2B5-D1-07-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ có $u_{1}=7;u_{n+1}=2u_{n}+3$. Khi đó $u_{3}$ bằng
+	\choice
+	{17}
+	{77}
+	{\True 37}
+	{9}
+	\loigiai{
+		Ta có $u_{3}=2u_{2}+3=2\cdot\left(2u_{1}+3\right)+3=4u_{1}+9-4\cdot7+9=37$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-08-TN
+	% Mức: NB
+	Số 7922 là số hạng thứ bao nhiêu của dãy số $u_{n}=n^{2}+1?$
+	\choice
+	{79}
+	{\True 89}
+	{69}
+	{99}
+	\loigiai{
+		Ta có $7\,922=7\,921+1=89^{2}+1\Rightarrow n=89$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-09-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ có $u_{n}=-n^{2}+n+1$. Số $-19$ là số hạng thứ mấy của dãy?
+	\choice
+	{\True 5}
+	{7}
+	{6}
+	{4}
+	\loigiai{
+		Giả sử $u_{n}=-19\left(n\in \mathbb{N}^{*}\right)$
+
+		Suy ra $-n^{2}+n+1=-19\Leftrightarrow-n^{2}+n+20=0\Leftrightarrow\hoac{&n=5\\&n=-4}\Leftrightarrow n=5$ (do $n\in \mathbb{N}^{*}$).
+
+		Vậy số $-19$ là số hạng thứ 5 của dãy.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-10-TN
+	% Mức: NB
+	Cho dãy số $u_{n}=\dfrac{n^{2}+2n-1}{n+1}$. Giá trị $u_{11}$ là
+	\choice
+	{$u_{11}=\dfrac{182}{12}$}
+	{$u_{11}=\dfrac{1142}{12}$}
+	{$u_{11}=\dfrac{1422}{12}$}
+	{\True $u_{11}=\dfrac{71}{6}$}
+	\loigiai{
+		Ta có $u_{11}=\dfrac{11^{2}+2\cdot11-1}{11+1}=\dfrac{71}{6}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-11-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ xác định bởi $\heva{&u_{1}=2\\&u_{n+1}=u_{n}+5,n\in \mathbb{N}^{*}}$. Giá trị $u_{10}$ là
+	\choice
+	{57}
+	{62}
+	{\True 47}
+	{52}
+	\loigiai{
+		Từ $\heva{&u_{1}=2\\&u_{n+1}=u_{n}+5,n\in \mathbb{N}^{*}}$, ta có $u_{n+1}-u_{n}=5$
+
+		$\Rightarrow$ dãy $\left(u_{n}\right)$ là một cấp số cộng với công sai $d=5$ nên $u_{10}=u_{1}+9d=2+45=47$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-12-TN
+	% Mức: NB
+	Cho dãy số có các số hạng đầu là 8, 15, 22, 29, 36,… Số hạng tổng quát của dãy số này là
+	\choice
+	{$u_{n}=7n+7$}
+	{$u_{n}=7\cdot n$}
+	{\True $u_{n}=7\cdot n+1$}
+	{$u_{n}=n+7$}
+	\loigiai{
+		Ta có $8=7\cdot1+1;15=7\cdot2+1;22=7\cdot3+1;29=7\cdot4+1;36=7\cdot5+1$
+
+		Suy ra số hạng tổng quát $u_{n}=7n+1$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-13-TN
+	% Mức: NB
+	Cho dãy số có các số hạng đầu là $0;\dfrac{1}{2};\dfrac{2}{3};\dfrac{3}{4};\dfrac{4}{5}$;... Số hạng tổng quát của dãy số này là
+	\choice
+	{$u_{n}=\dfrac{n+1}{n}$}
+	{\True $u_{n}=\dfrac{n}{n+1}$}
+	{$u_{n}=\dfrac{n-1}{n}$}
+	{$u_{n}=\dfrac{n^{2}-n}{n+1}$}
+	\loigiai{
+		Ta có $0=\dfrac{0}{0+1};\dfrac{1}{2}=\dfrac{1}{1+1};\dfrac{2}{3}=\dfrac{2}{2+1};\dfrac{3}{4}=\dfrac{3}{3+1};\dfrac{4}{5}=\dfrac{4}{4+1}$
+
+		Suy ra $u_{n}=\dfrac{n}{n+1}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-14-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ với $u_{n}=2n+1$. Số hạng thứ 2019 của dãy là
+	\choice
+	{\True 4039}
+	{4390}
+	{4930}
+	{4093}
+	\loigiai{
+		Ta có $u_{2019}=2\cdot2019+1=4\,039$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-15-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ có số hạng tổng quát $u_{n}=\dfrac{2n+1}{n+2}$. Số $\dfrac{167}{84}$ là số hạng thứ mấy của dãy?
+	\choice
+	{300}
+	{212}
+	{\True 250}
+	{249}
+	\loigiai{
+		Ta có $u_{n}=\dfrac{167}{84}\Leftrightarrow\dfrac{2n+1}{n+2}=\dfrac{167}{84}\Leftrightarrow84(2+1)=167(n+2)\Leftrightarrow n=250$
+
+		Vậy $\dfrac{167}{84}$ là số hạng thứ 250 của dãy số $\left(u_{n}\right)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-16-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ với $u_{n}=\dfrac{an^{2}}{n+1}$ ($a$ là hằng số). Hỏi $u_{n+1}$ là số hạng nào sau đây?
+	\choice
+	{\True $u_{n+1}=\dfrac{a\cdot(n+1)^{2}}{n+2}$}
+	{$u_{n+1}=\dfrac{a\cdot(n+1)^{2}}{n+1}$}
+	{$u_{n+1}=\dfrac{a\cdot n^{2}+1}{n+1}$}
+	{$u_{n+1}=\dfrac{a\cdot n^{2}}{n+2}$}
+	\loigiai{
+		Ta có $u_{n+1}=\dfrac{a\cdot(n+1)^{2}}{(n+1)+1}=\dfrac{a(n+1)^{2}}{n+2}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-17-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ với $\heva{&u_{1}=5\\&u_{n+1}=u_{n}+n}$. Số hạng tổng quát $u_{n}$ của dãy số là số hạng nào dưới đây?
+	\choice
+	{$u_{n}=\dfrac{(n-1)n}{2}$}
+	{\True $u_{n}=5+\dfrac{(n-1)n}{2}$}
+	{$u_{n}=5+\dfrac{(n+1)n}{2}$}
+	{$u_{n}=5+\dfrac{(n+1)(n+2)}{2}$}
+	\loigiai{
+		Ta có $u_{n}=5+1+2+3+...+n-1=5+\dfrac{n(n-1)}{2}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-18-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ được xác định như sau $\heva{&u_{1}=0\\&u_{n+1}=\dfrac{n}{n+1}\left(u_{n}+1\right)}$. Số hạng $u_{11}$ là
+	\choice
+	{$u_{11}=\dfrac{11}{2}$}
+	{$u_{11}=4$}
+	{$u_{11}=\dfrac{9}{2}$}
+	{\True $u_{11}=5$}
+	\loigiai{
+		$u_{2}=\dfrac{1}{2}\left(u_{1}+1\right)=\dfrac{1}{2};u_{3}=\dfrac{2}{3}\left(u_{2}+1\right)=1;u_{4}=\dfrac{3}{4}\left(u_{3}+1\right)=\dfrac{3}{2};u_{5}=\dfrac{4}{5}\left(u_{4}+1\right)=2;u_{6}=\dfrac{5}{6}\left(u_{5}+1\right)=\dfrac{5}{2};u_{7}=\dfrac{6}{7}\left(u_{6}+1\right)=3;u_{8}=\dfrac{7}{8}\left(u_{7}+1\right)=\dfrac{7}{2};u_{9}=\dfrac{8}{9}\left(u_{8}+1\right)=4;u_{10}=\dfrac{1}{2}\left(u_{9}+1\right)=\dfrac{9}{2};u_{11}=\dfrac{10}{11}\left(u_{10}+1\right)=5$;
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-19-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ với $\heva{&u_{1}=1\\&u_{n+1}=u_{n}+2n+1,n\in \mathbb{N}^{*}}$. Số hạng tổng quát $u_{n}$ là
+	\choice
+	{\True $u_{n}=n^{2}$}
+	{$u_{n}=2n^{2}$}
+	{$u_{n}=n^{2}+1$}
+	{$u_{n}=3n^{2}-1$}
+	\loigiai{
+		Ta có $u_{1}=1;u_{2}=u_{1}+3;u_{3}=u_{2}+5;u_{4}=u_{3}+7;...;u_{n}=u_{n-1}+(2n-1)$
+
+		Cộng từng vế với vế của các đẳng thức trên và rút gọn ta được $u_{n}=1+3+5+7+...+(2n-1)=n^{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-20-TN
+	% Mức: NB
+	Dãy số $\left(u_{n}\right)$ được cho bởi $\heva{&u_{1}=1\\&u_{n+1}=u_{n}+2}$. Hãy tìm khẳng định \textbf{sai} trong các khẳng định sau.
+	\choice
+	{$\forall n, u_{n}$ là số lẻ}
+	{$u_{1}+u_{2}+...+u_{n}=n^{2}$}
+	{\True $\forall n, u_{n}=2n-1$}
+	{$u_{n}+u_{n+1}=4n$}
+	\loigiai{
+		$u_{1}=1;u_{2}=1+2=1+1\cdot2;u_{3}=1+2+2=1+2\cdot2;u_{4}=1+2+2+2=1+3\cdot2;...u_{n}=1+2+...+2=1+(n-1)\cdot2$
+
+		Chứng minh quy nạp ta được $u_{n}=2n-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-21-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ với $\heva{&u_{1}=\dfrac{1}{2}\\&u_{n+1}=2u_{n}}$. Công thức số hạng tổng quát của dãy số là
+	\choice
+	{$u_{n}=-2^{n-1}$}
+	{$u_{n}=\dfrac{-1}{2^{n-1}}$}
+	{$u_{n}=\dfrac{-1}{2^{n}}$}
+	{\True $u_{n}=2^{n-2}$}
+	\loigiai{
+		Ta có $\heva{&u_{1}=\dfrac{1}{2}\\&u_{2}=2u_{1}\\&u_{3}=2u_{2}\\&...\\&u_{n}=2u_{n-1}}$.
+
+		Nhân vế với vế của các đẳng thức trên, ta được $u_{1}\cdot u_{2}\cdot u_{3}...u_{n}=\dfrac{1}{2}\cdot2^{n-1}\cdot u_{1}\cdot u_{2}...u_{n-1}\Leftrightarrow u_{n}=2^{n-2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-22-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ với $\heva{&u_{n}=-2\\&u_{n+1}=-2-\dfrac{1}{u_{n}}}$. Công thức số hạng tổng quát của dãy số là
+	\choice
+	{$u_{n}=-\dfrac{n-1}{n}$}
+	{$u_{n}=\dfrac{n+1}{n}$}
+	{\True $u_{n}=-\dfrac{n+1}{n}$}
+	{$u_{n}=-\dfrac{n}{n+1}$}
+	\loigiai{
+		Ta có $u_{1}=-\dfrac{3}{2};u_{2}=-\dfrac{4}{3};u_{3}=-\dfrac{5}{4}$; … suy ra được $u_{n}=-\dfrac{n+1}{n}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-23-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ với $\heva{&u_{1}=1\\&u_{n+1}=u_{n}+n^{2}}$ Số hạng tổng quát $u_{n}$ của dãy số là số hạng nào dưới đây?
+	\choice
+	{$u_{n}=1+\dfrac{n(n+1)(2n+1)}{6}$}
+	{$u_{n}=1+\dfrac{n(n-1)(2n+2)}{6}$}
+	{\True $u_{n}=1+\dfrac{n(n-1)(2n-1)}{6}$}
+	{$u_{n}=1+\dfrac{n(n+1)(2n-2)}{6}$}
+	\loigiai{
+		Ta có $\heva{&u_{1}=1\\&u_{2}=u_{1}+1^{2}\\&u_{3}=u_{2}+2^{2}\\&...\\&u_{n}=u_{n-1}+(n-1)^{2}}$
+
+		Cộng vế với vế của các đẳng thức trên, ta được $u_{n}=1+1^{2}+2^{2}+...+(n-1)^{2}=1+\dfrac{n(n-1)(2n-1)}{6}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-24-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ với $u_{n}=\dfrac{n-1}{n^{2}+1}$, biết $u_{k}=\dfrac{2}{13}$. Hỏi $u_{k}$ là số hạng thứ mấy của dãy số đã cho?
+	\choice
+	{\True Thứ năm}
+	{Thứ sáu}
+	{Thứ ba}
+	{Thứ tư}
+	\loigiai{
+		$u_{k}=\dfrac{k-1}{k^{2}+1}\Rightarrow\dfrac{k-1}{k^{2}+1}=\dfrac{2}{13}\Rightarrow k=5$ (do $k\in \mathbb{N}^{*}$).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-25-TN
+	% Mức: TH
+	Cho dãy $\left(u_{n}\right)$ xác định bởi $u_{1}=\dfrac{1}{2}$ và $u_{n}=u_{n-1}+2n$ với mọi $n\ge2$. Số hạng $u_{50}$ bằng
+	\choice
+	{$1274{,}5$}
+	{\True $2548{,}5$}
+	{$5096{,}5$}
+	{$2550{,}5$}
+	\loigiai{
+		Ta có $\heva{&u_{1}=\dfrac{1}{2}\\&u_{2}=u_{1}+2\\&u_{3}=u_{2}+4\\&...\\&u_{49}=u_{48}+2\cdot49\\&u_{50}=u_{49}+2\cdot50}$
+
+		Cộng vế với vế các đẳng thức trên, ta được $u_{50}=\dfrac{1}{2}+2(2+3+...+50)=\dfrac{1}{2}+2(25\cdot51-1)=2\,548{,}5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-26-TN
+	% Mức: TH
+	Cho dãy số có các số hạng đầu là $0{,}1$; $0{,}001$; $0{,}001$; $0{,}0001$;… Số hạng tổng quát của dãy số có dạng
+	\choice
+	{\True $u_{n}=\underbrace{0{,}00...01}_{n\ \text{ch÷ sè 0}}$}
+	{$u_{n}=\underbrace{0{,}00...01}_{n-1\ \text{ch÷ sè 0}}$}
+	{$u_{n}=\dfrac{1}{10^{n-1}}$}
+	{$u_{n}=\dfrac{1}{10^{n+1}}$}
+	\loigiai{
+		Ta có
+
+		Số hạng thứ 1 có 1 chữ số 0;
+
+		Số hạng thứ 2 có 2 chữ số 0;
+
+		Số hạng thứ 3 có 3 chữ số 0;
+
+		…
+
+		Suy ra $u_{n}$ có $n$ chữ số 0.
+
+		Công thức số hạng tổng quát của dãy số là $u_{n}=\dfrac{1}{10^{n}}=\underbrace{0{,}00...01}_{n\text{ ch÷ sè 0}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-27-TN
+	% Mức: TH
+	Số hạng âm trong dãy số $x_{1};x_{2};x_{3};...;x_{n}$ với $x_{n}=C_{n+5}^{4}-\dfrac{143P_{n+5}}{96P_{n+3}}$ là
+	\choice
+	{$x_{1};x_{2}$}
+	{\True $x_{1};x_{2};x_{3}$}
+	{$x_{1};x_{2};x_{3}...x_{n}$}
+	{$x_{1};x_{2};x_{3};x_{4}$}
+	\loigiai{
+		Ta có $c_{n+5}^{4}=\dfrac{(n+5)(n+4)(n+3)(n+2)}{24},\dfrac{143P_{n+5}}{96P_{n+3}}=\dfrac{143(n+5)(n+4)}{96}$
+
+		$x_{n}=C_{n+5}^{4}-\dfrac{143P_{n+5}}{96P_{n+3}}=\dfrac{(n+5)(n+4)(2n+17)(2n-7)}{96}>0,\forall n\ge4,n\in \mathbb{N}^{*}$
+
+		Vậy các số hạng âm là $x_{1};x_{2};x_{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-28-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ được xác định bởi $\heva{&u_{1}=2\\&u_{n+1}-u_{n}=2n-1}$. Số hạng tổng quát $u_{n}$ của dãy số là
+	\choice
+	{\True $u_{n}=n^{2}+1$}
+	{$u_{n}=2+n^{2}$}
+	{$u_{n}=2+(n+1)^{2}$}
+	{$u_{n}=2-(n-1)^{2}$}
+	\loigiai{
+		Ta có $\heva{&u_{1}=2\\&u_{2}=u_{1}+2\cdot2-1;\\&u_{3}=u_{2}+2\cdot3-1;\\&...\\&u_{n}=u_{n-1}+2\cdot n-1}$
+
+		Cộng vế với vế của các đẳng thức trên rồi rút gọn, ta được
+
+		$u_{n}=2+2\cdot(2+3+...+n)-(n-1)=2+(n-1)(n+2)-n+1=n^{2}+1$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-29-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ với $\heva{&u_{1}=1\\&u_{n+1}=u_{n}+(-1)^{2n+1}}$. Số hạng tổng quát $u_{n}$ của dãy số là số hạng nào dưới đây?
+	\choice
+	{\True $u_{n}=2-n$}
+	{không xác định}
+	{$u_{n}=1-n$}
+	{$u_{n}=-n$ với mọi $n$}
+	\loigiai{
+		Ta có $u_{n+1}=u_{n}+(-1)^{2n+1}=u_{n}-1$
+
+		$u_{1}=1;u_{2}=u_{1}-1;u_{3}=u_{2}-1;...;u_{n}=u_{n-1}-1$
+
+		Cộng vế với vế của các đẳng thức trên, ta được $u_{n}=1-(n-1)=2-n$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-30-TN
+	% Mức: VD
+	Cho dãy số $\left(u_{n}\right)$ thỏa mãn $u_{1}=\sqrt{2}$ và $u_{n+1}=\sqrt{2+u_{n}}$ với mọi $n\ge1$. Số hạng $u_{2018}$ là
+	\choice
+	{$u_{2018}=\sqrt{2}\cos\dfrac{\pi}{2^{2017}}$}
+	{\True $u_{2018}=2\cos\dfrac{\pi}{2^{2019}}$}
+	{$u_{2018}=\sqrt{2}\cos\dfrac{\pi}{2^{2018}}$}
+	{$u_{2018}=2$}
+	\loigiai{
+		Ta có $u_{1}=\sqrt{2}=2\cos\dfrac{\pi}{4}=2\cos\dfrac{\pi}{2^{2}};u_{2}=\sqrt{2+\sqrt{2}}=2\cos\dfrac{\pi}{8}=2\cos\dfrac{\pi}{2^{3}}$
+
+		Dự đoán $u_{n}=2\cos\dfrac{\pi}{2^{n+1}}$
+
+		Chứng minh theo quy nạp ta có: $u_{1}=2\cos\dfrac{\pi}{4}=\sqrt{2}$, công thức (1) đúng với $n=1$.
+
+		Giả sử công thức (1) đúng với $n=k, k\ge1$ ta có $u_{k}=2\cos\dfrac{\pi}{2^{k+1}}$
+
+		Ta có $u_{k+1}=\sqrt{2+u_{k}}=\sqrt{2+2\cos\dfrac{\pi}{2^{k+1}}}=\sqrt{2\left(1+\cos\dfrac{\pi}{2^{k+2}}\right)}=\sqrt{4\cos^{2}\left(\dfrac{\pi}{2^{k+2}}\right)}=2\cos\dfrac{\pi}{2^{k+2}}$
+
+		(vì $0<\dfrac{\pi}{2^{k+2}}<\dfrac{\pi}{2}$ với mọi $k\ge1$).
+
+		Suy ra công thức (1) đúng với $n=k+1$
+
+		Vậy $u_{n}=2\cos\dfrac{\pi}{2^{n+1}},\forall n\in\mathbb{N}^{*}$. Suy ra $u_{2018}=2\cos\dfrac{\pi}{2^{2019}}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D1-31-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ xác định bởi $\heva{&u_{1}=1\\&u_{n+1}=u_{n}+n^{3},\forall n\in \mathbb{N}^{*}}$. Số nguyên dương $n$ nhỏ nhất sao cho $\sqrt{u_{n}-1}\ge2\,039\,190$ là
+	\choice
+	{$n=2017$}
+	{$n=2019$}
+	{\True $n=2020$}
+	{$n=2018$}
+	\loigiai{
+		Ta có $\heva{&u_{1}=1\\&u_{2}=u_{1}+1^{3}\\&u_{3}=u_{2}+2^{3}\\&...\\&u_{n+1}=u_{n}+n^{3}}\Rightarrow u_{n}=1+1^{3}+2^{3}+...+(n-1)^{3}$
+
+		Ta lại có $1^{3}+2^{3}+...+(n-1)^{3}=(1+2+3+...+n-1)^{2}=\left(\dfrac{n(n-1)}{2}\right)^{2}$
+
+		Suy ra $u_{n}=1+\left(\dfrac{n(n-1)}{2}\right)^{2}$
+
+		Theo giả thiết ta có $\sqrt{u_{n}-1}\ge2\,039\,190\Leftrightarrow\dfrac{n(n-1)}{2}\ge2\,039\,190\Leftrightarrow n(n-1)\ge4\,078\,380\Leftrightarrow\hoac{&n\ge2020\\&n\le-2019}$
+
+		Mà $n$ là số nguyên dương nhỏ nhất nên $n=2020$.
+	}
+\end{ex}

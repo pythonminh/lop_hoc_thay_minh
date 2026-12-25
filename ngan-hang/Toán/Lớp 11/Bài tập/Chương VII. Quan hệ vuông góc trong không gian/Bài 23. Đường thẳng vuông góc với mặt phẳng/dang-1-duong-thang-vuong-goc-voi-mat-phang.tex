@@ -1,0 +1,612 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VII. Quan hệ vuông góc trong không gian
+% Bài: Bài 23. Đường thẳng vuông góc với mặt phẳng · Đường thẳng vuông góc với mặt phẳng
+% Số câu: 28
+
+\section{Đường thẳng vuông góc với mặt phẳng}
+
+\begin{bt}
+	% ID: T11C7B23-D1-01-TL
+	% Mức: TH
+	Cho tứ diện $OABC$ có $OA,OB,OC$ đôi một vuông góc với nhau. Gọi $H$ là hình chiếu vuông góc của $O$ trên mặt phẳng $(ABC)$. Chứng minh
+
+	a) $BC\perp(OAH)$.
+
+	b) $H$ là trực tâm của $\Delta ABC$.
+	\loigiai{
+		a) Ta có $\heva{&OA\perp OB\\&OA\perp OC}\Rightarrow OA\perp(OBC)\Rightarrow OA\perp BC$.
+
+		Mà $\heva{&OH\perp(ABC)\\&BC\subset(ABC)}$ nên $OH\perp BC$.
+
+		Vậy $BC\perp(OAH)$.
+		\begin{center}\includegraphics[width=0.37\textwidth]{images/t11-r3-image19.png}\end{center}
+		b) Do $OH\perp(ABC)$ nên $OH\perp AC(1)$.
+
+		Ta có $\heva{&OB\perp OA\\&OB\perp OC}$ nên $OB\perp(OAC)\Rightarrow OB\perp AC(2)$.
+
+		Từ $(1)$ và $(2)$ suy ra $AC\perp(OBH)\Rightarrow AC\perp BH$.
+
+		Mặt khác $BC\perp(OAH)\Rightarrow AH\perp BC$.
+
+		Vậy $H$ là trực tâm của tam giác $ABC$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B23-D1-02-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, cạnh bên $SA$ vuông góc với mặt đáy. Gọi $H,K$ lần lượt là hình chiếu của $A$ lên $SB,SD$.
+
+	a) Chứng minh $AK\perp(SCD)$.
+
+	b) Chứng minh $AH\perp(SBC)$.
+
+	c) Chứng minh $SC\perp(AHK)$.
+	\loigiai{
+		a) Ta có $SA\perp(ABCD)\Rightarrow CD\perp SA$.
+		\begin{center}\includegraphics[width=0.49\textwidth]{images/t11-r3-image20.png}\end{center}
+		$ABCD$ là hình chữ nhật nên $CD\perp AD$.
+
+		Suy ra $CD\perp(SAD)\Rightarrow CD\perp AK$.
+
+		Ta lại có $AK\perp SD$. Suy ra $AK\perp(SCD)$.
+
+		b) Ta có $CB\perp SA$ (do $SA$ vuông góc với đáy)
+
+		$CB\perp AB$ (do $ABCD$ là hình chữ nhật).
+
+		Suy ra $CB\perp(SAB)$.
+
+		Mà $AH\subset(SAB)$ nên $CB\perp AH$.
+
+		Ta lại có $AH\perp SB$. Suy ra $AH\perp(SBC)$.
+
+		c) Ta có $AK\perp(SCD)$ suy ra $AK\perp SC$.
+
+		$AH\perp(SCB)$ suy ra $AH\perp SC$.
+
+		Suy ra $SC\perp(AHK)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B23-D1-03-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy là hình thoi, có $SA$ vuông góc $(ABCD)$. Gọi $H$ và $K$ lần lượt là hình chiếu vuông góc của $A$ lên cạnh $SB$ và $SD$. Chứng minh rằng $HK\perp(SAC)$.
+	\loigiai{
+		Xét $\Delta SAB$ vuông tại $A$, đường cao $AH$.
+
+		Ta có $SA^{2}=SH\cdot SB\Rightarrow\dfrac{SH}{SB}=\dfrac{SA^{2}}{SB^{2}}(1)$.
+		\begin{center}\includegraphics[width=0.52\textwidth]{images/t11-r3-image21.png}\end{center}
+		Xét $\Delta SAD$ vuông tại $A$, đường cao $AK$.
+
+		Ta có $SA^{2}=SK\cdot SD\Rightarrow\dfrac{SK}{SD}=\dfrac{SA^{2}}{SD^{2}}(2)$.
+
+		Mà $\heva{&SB^{2}=SA^{2}+AB^{2}\\&SD^{2}=SA^{2}+AD^{2}\\&AB=AD}\Rightarrow SB=SD(3)$.
+
+		Từ $(1),(2)$ và $(3)$ suy ra $\dfrac{SH}{SB}=\dfrac{SK}{SD}\Rightarrow HK\parallel BD$.
+
+		Lại có $BD\perp AC$ (tính chất hình thoi)
+
+		mà $SA\perp(ABCD),BD\subset(ABCD)\Rightarrow BD\perp SA$.
+
+		Suy ra $BD\perp(SAC)$ mà $HK\parallel BD$ nên $HK\perp(SAC)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C7B23-D1-04-TL
+	% Mức: TH
+	Cho hình lập phương $ABCD.A'B'C'D'$.
+
+	a) Chứng minh $AC'\perp(A'BD)$.
+
+	b) Chứng minh $AC'\perp(CB'D')$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.50\textwidth]{images/t11-r3-image22.png}\end{center}
+		a) Gọi $O,I$ lần lượt là tâm của các hình vuông $ABCD,AA'B'B$.
+
+		Ta có $\heva{&BD\perp AC\\&BD\perp AA'}\Rightarrow BD\perp(ACC'A')\Rightarrow BD\perp AC'(1)$.
+
+		$\heva{&BA'\perp AB'\\&BA'\perp B'C'}\Rightarrow BA'\perp(AB'C'D)\Rightarrow BA'\perp AC'(2)$.
+
+		Từ $(1)$ và $(2)$, ta có $AC'\perp(A'BD)$.
+
+		b) Ta có $\heva{&BD\parallel B'D'\\&A'B\parallel CD'}\Rightarrow\heva{&BD\parallel (CB'D')\\&A'B\parallel (CB'D')}\Rightarrow(A'BD)\parallel (CB'D')$.
+
+		Mà $AC'\perp(A'BD)$ nên $AC'\perp(CB'D')$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C7B23-D1-05-TN
+	% Mức: TH
+	Khẳng định nào sau đây là đúng?
+	\choice
+	{Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thì song song với nhau}
+	{Hai đường thẳng phân biệt cùng song song với một mặt phẳng thì song song với nhau}
+	{Hai mặt phẳng phân biệt cùng vuông góc với một mặt phẳng thì song song với nhau}
+	{\True Hai mặt phẳng phân biệt cùng vuông góc với một đường thẳng thì song song với nhau}
+	\loigiai{
+		Câu $A$ sai vì hai đường thẳng có thể chéo nhau.
+
+		Câu $B$ sai vì hai đường thẳng có thể chéo nhau khi không đồng phẳng hoặc cắt nhau nếu chúng đồng phẳng.
+
+		Câu $C$ sai vì hai mặt phẳng có thể cắt nhau theo một giao tuyến vuông góc với mặt phẳng đã cho.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-06-TN
+	% Mức: NB
+	Cho mặt phẳng $(\alpha)$ chứa hai đường thẳng phân biệt $a$ và $b$. Đường thẳng $c$ vuông góc với $(\alpha)$. Mệnh đề nào sau đây đúng?
+	\choice
+	{$c$ và $a$ cắt nhau}
+	{$c$ và $b$ chéo nhau}
+	{\True $c$ vuông góc với $a$ và $c$ vuông góc với $b$}
+	{$a,b, c$ đồng phẳng}
+	\loigiai{
+		Ta có $\heva{&c\perp(\alpha)\\&a\subset(\alpha)\\&b\subset(\alpha)}\Rightarrow\heva{&c\perp a\\&c\perp b}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-07-TN
+	% Mức: NB
+	Cho hai đường thẳng $a,b$ và mặt phẳng $(P)$. Mệnh đề nào đúng trong các mệnh đề sau?
+	\choice
+	{Nếu $a\parallel (P)$ và $b\perp a$ thì $b\parallel (P)$}
+	{\True Nếu $a\parallel (P)$ và $b\perp(P)$ thì $a\perp b$}
+	{Nếu $a\parallel (P)$ và $b\perp a$ thì $b\perp(P)$}
+	{Nếu $a\perp(P)$ và $b\perp a$ thì $b\parallel (P)$}
+	\loigiai{
+		$a\parallel(P)$ nên trong $(P)$ có đường thẳng $a'\parallel a$.
+
+		$b\perp(P)$ nên $b\perp a'$, suy ra $b\perp a$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-08-TN
+	% Mức: NB
+	Trong không gian cho đường thẳng $\Delta$ và điểm $I$. Có bao nhiêu mặt phẳng chứa điểm $I$ và vuông góc với đường thẳng $\Delta?$
+	\choice
+	{2}
+	{Vô số}
+	{Không có}
+	{\True 1}
+	\loigiai{
+		Có duy nhất một mặt phẳng đi qua một điểm và vuông góc với một đường thẳng đã cho.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-09-TN
+	% Mức: TH
+	Trong không gian cho đường thẳng $\Delta$ và điểm $O$. Qua $O$ có bao nhiêu đường thẳng vuông góc với $\Delta?$
+	\choice
+	{1}
+	{2}
+	{3}
+	{\True Vô số}
+	\loigiai{
+		Dựng một mặt phẳng $(\alpha)$ đi qua điểm $O$ và vuông góc với đường thẳng $\Delta$.
+
+		Khi đó đường thẳng $\Delta$ vuông góc với vô số đường thẳng đi qua điểm $O$ và nằm trong mặt phẳng $(\alpha)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-10-TN
+	% Mức: VD
+	Cho tứ diện $ABCD$ có $AB$ vuông góc với $BD$. Gọi $H,K$ lần lượt là hình chiếu vuông góc của $A,D$ lên các mặt phẳng $(BCD)$ và $(ABC)$. Khẳng định nào sau đây đúng?
+	\choice
+	{$H$ là trực tâm tam giác $BCD$}
+	{$AD$ vuông góc với $BC$}
+	{$AH$ và $DK$ không chéo nhau}
+	{\True Cả ba câu đều sai}
+	\loigiai{
+		Phương án $A$ sai vì
+
+		Ta có: $\heva{&BD\perp AB\\&BD\perp AH}\Rightarrow BD\perp(ABH)\Rightarrow BD\perp BH$.
+
+		Suy ra $BH$ và $CD$ không vuông góc (vì nếu $BH\perp CD$ thì $BD$ song song hoặc trùng $CD$).
+
+		Suy ra $H$ không là trực tâm tam giác $BCD$.
+
+		Phương án $B$ sai vì
+
+		Giả sử $BC\perp AD$ mà $BC\perp AH$ nên $BC\perp(ADH)$
+		\begin{center}\includegraphics[width=0.43\textwidth]{images/t11-r3-image41.png}\end{center}
+		Suy ra $BC\perp DH$ (mâu thuẫn vì $H$ không là trực tâm tam giác $BCD$).
+
+		Suy ra $BC$ và $AD$ không vuông góc. Phương án $C$ sai vì. Giả sử $AH$ và $DK$ cắt nhau.
+
+		Khi đó $\heva{&BC\perp AH\\&BC\perp DK}\Rightarrow BC\perp AD$ (mâu thuẫn). Suy ra $AH$ và $DK$ chéo nhau.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-11-TN
+	% Mức: NB
+	Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B$, cạnh bên $SA$ vuông góc với đáy, $M$ là trung điểm $BC,J$ là trung điểm $BM$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $BC\perp(SAB)$}
+	{$BC\perp(SAJ)$}
+	{$BC\perp(SAC)$}
+	{$BC\perp(SAM)$}
+	\loigiai{
+		Ta có $SA\perp(ABC)\Rightarrow BC\perp SA$.
+
+		Tam giác $ABC$ vuông tại $B\Rightarrow BC\perp AB$
+
+		Suy ra $BC\perp(SAB)$.
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/t11-r3-image42.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-12-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông và $SA$ vuông góc với mặt phẳng $(ABCD)$. Khẳng định nào sau đây đúng?
+	\choice
+	{$BA\perp(SAC)$}
+	{$BA\perp(SBC)$}
+	{\True $BA\perp(SAD)$}
+	{$BA\perp(SCD)$}
+	\loigiai{
+		Ta có $SA\perp(ABCD)\Rightarrow SA\perp AB$
+
+		Mà $ABCD$ là hình vuông nên $AB\perp AD$.
+
+		Từ đó suy ra $AB\perp(SAD)$.
+		\begin{center}\includegraphics[width=0.35\textwidth]{images/t11-r3-image43.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-13-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ có tất cả các cạnh bên và cạnh đáy đều bằng nhau và $ABCD$ là hình vuông. Khẳng định nào sau đây đúng?
+	\choice
+	{$SA\perp(ABCD)$}
+	{$AC\perp(SBC)$}
+	{\True $AC\perp(SBD)$}
+	{$AC\perp(SCD)$}
+	\loigiai{
+		Gọi $O=AC\cap BD$.
+
+		Do $SA=SC$ nên $\Delta SAC$ cân $\Rightarrow AC\perp SO$.
+
+		Tứ giác $ABCD$ là hình vuông nên $AC\perp BD\Rightarrow AC\perp(SBD)$.
+		\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-r3-image44.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-14-TN
+	% Mức: TH
+	Cho hình lập phương $ABCD.A'B'C'D'$. Đường thẳng $AC'$ vuông góc với mặt phẳng nào sau đây?
+	\choice
+	{\True $(A'BD)$}
+	{$(A'DC')$}
+	{$(A'CD')$}
+	{$(A'B'CD)$}
+	\loigiai{
+		Ta có $\heva{&A'D\perp AD'\\&A'D\perp C'D'(do\ C'D'\perp(A'D'DA))}$.
+
+		Suy ra $A'D\perp(AC'D')\Rightarrow A'D\perp AC'$ (1)
+
+		Ta có $\heva{&A'B\perp AB'\\&A'B\perp B'C'(do\ B'C'\perp(A'D'DA))}$
+
+		Suy ra $A'B\perp(AB'C')\Rightarrow A'B\perp AC'$ (2)
+
+		Từ (1) và (2) ta có $AC'\perp(A'BD)$
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/t11-r3-image45.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-15-TN
+	% Mức: TH
+	Tứ diện $ABCD$ có cạnh $AB$ vuông góc với mặt phẳng $(BCD)$. Trong tam giác $BCD$ vẽ các đường cao $BE$ và $DF$ cắt nhau tại $O$. Trong tam giác $ACD$ vẽ $DK\perp AC$ tại $K$. Khẳng định nào sau đây đúng?
+	\choice
+	{$(ABC)\perp(ABD)$}
+	{\True $(ADC)\perp(DFK)$}
+	{$(ABD)\perp(ACD)$}
+	{$(ACD)\perp(BCD)$}
+	\loigiai{
+		Ta có $\heva{&DF\perp BC\\&DF\perp AB}\Rightarrow DF\perp(ABC)\Rightarrow DF\perp AC$ và $DK\perp AC$ (giả thiết).
+
+		Do đó $AC\perp(DFK)$
+
+		Ta có $\heva{&AC\perp(DFK)\\&AC\subset(ACD)}\Rightarrow(ACD)\perp(DFK)$.
+		\begin{center}\includegraphics[width=0.35\textwidth]{images/t11-r3-image46.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-16-TN
+	% Mức: NB
+	Cho hình chóp $S.ABC$ có cạnh $SA\perp(ABC)$ và đáy $ABC$ là tam giác cân đỉnh $C$. Gọi $H$ và $K$ lần lượt là trung điểm của $AB$ và $SB$. Khẳng định nào sau đây \textbf{sai}?
+	\choice
+	{$CH\perp SA$}
+	{$CH\perp SB$}
+	{$CH\perp AK$}
+	{\True $AK\perp SB$}
+	\loigiai{
+		Do $\Delta ABC$ cân tại $C$ nên $CH\perp AB$. Lại có $SA\perp CH$.
+
+		Suy ra $CH\perp(SAB)$. Vậy các câu $A$, $B$, $C$ đúng.
+
+		Đáp án $D$ sai.
+		\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-r3-image47.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-17-TN
+	% Mức: NB
+	Cho hai hình chữ nhật $ABCD$ và $ABEF$ chứa trong hai mặt phẳng vuông góc. Gọi $O,I,J$ lần lượt là trung điểm của $CD,AB,EF$. Khẳng định nào sau đây \textbf{sai}?
+	\choice
+	{$OI\perp(ABEF)$}
+	{$IJ\perp(ABCD)$}
+	{\True $OJ\perp(ABCD)$}
+	{$AB\perp OJ$}
+	\loigiai{
+		Ta có $\heva{&(ABEF)\cap(ABCD)=AB\\&IJ\perp AB}\Rightarrow IJ\perp(ABCD)$.
+
+		Do đó khẳng định $OJ\perp(ABCD)$ là sai.
+		\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-r3-image48.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-18-TN
+	% Mức: TH
+	Hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B,SA$ vuông góc với mặt phẳng đáy. Số các mặt của tứ diện $SABC$ là tam giác vuông là
+	\choice
+	{2}
+	{3}
+	{\True 4}
+	{1}
+	\loigiai{
+		Ta có: $SA\perp(ABC)\Rightarrow SA$ vuông góc với $AC$, $AB$
+
+		Suy ra $\Delta SAC$ và $\Delta SAB$ vuông tại $A$.
+
+		Mặt khác: $\heva{&BC\perp AB\\&BC\perp SA}\Rightarrow BC\perp(SAB)\Rightarrow BC\perp SB$.
+
+		Suy ra $\Delta SBC$ vuông tại $B$.
+
+		Theo giả thiết $\Delta ABC$ là tam giác vuông tại $B$.
+
+		Vậy tứ diện $SABC$ có 4 mặt là tam giác vuông.
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/t11-r3-image49.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-19-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có $SA\perp(ABCD)$ và đáy $ABCD$ là hình chữ nhật. Gọi $O$ là tâm của $ABCD$ và $I$ là trung điểm của $SC$. Khẳng định nào sau đây \textbf{sai}?
+	\choice
+	{$IO\perp(ABCD)$}
+	{$BC\perp SB$}
+	{\True $(SAC)$ là mặt phẳng trung trực của đoạn $BD$}
+	{Tam giác $SCD$ vuông ở $D$}
+	\loigiai{
+		Có $IO$ là đường trung bình tam giác $SAC$ nên $IO\parallel SA\Rightarrow IO\perp(ABCD)$ ($A$ đúng).
+
+		Ta có $\heva{&BC\perp AB\\&BC\perp SA}\Rightarrow BC\perp SB$ ($B$ đúng).
+
+		$\heva{&CD\perp AD\\&CD\perp SA}\Rightarrow CD\perp SD$ ($D$ đúng).
+
+		Nếu $(SAC)$ là mặt phẳng trung trực của $BD\Rightarrow BD\perp AC$ (chỉ xảy ra khi $ABCD$ là hình vuông) nên đáp án $C$ sai.
+		\begin{center}\includegraphics[width=0.41\textwidth]{images/t11-r3-image50.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-20-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang vuông tại $A$ và $D$, có $AD=CD=a,AB=2a,SA\perp(ABCD),E$ là trung điểm của $AB$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $CE\perp(SAB)$}
+	{$CB\perp(SAB)$}
+	{$\Delta SDC$ vuông tại $C$}
+	{$CE\perp(SDC)$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.43\textwidth]{images/t11-r3-image51.png}\end{center}
+		Ta có $ABCD$ là hình thang vuông.
+
+		Suy ra $\heva{&CE\perp AE\\&CE\perp SA}\Rightarrow CE\perp(SAB)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-21-TN
+	% Mức: NB
+	Cho hình chóp tam giác $S.ABC$ có $SA\perp(ABC)$, tam giác $ABC$ vuông tại $B$. Gọi $H$ là hình chiếu của $A$ trên $SB$. Xét các khẳng định sau
+
+	$(1):AH\perp SC$;
+
+	$(2):BC\perp(SAB)$;
+
+	$(3):SC\perp AB$.
+
+	Có bao nhiêu khẳng định đúng?
+	\choice
+	{1}
+	{\True 2}
+	{3}
+	{0}
+	\loigiai{
+		Ta có $BC\perp SA,BC\perp AB$ nên $BC\perp(SAB)$ ((2) đúng).
+
+		Khi đó $(SBC)\perp(SAB)$, $AH\perp SB\Rightarrow AH\perp SC$ ((1) đúng).
+
+		Vậy có hai khẳng định đúng.
+		\begin{center}\includegraphics[width=0.31\textwidth]{images/t11-r3-image52.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-22-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông và $SA$ vuông góc đáy.
+
+	Khẳng định nào sau đây \textbf{sai}?
+	\choice
+	{$BC\perp(SAB)$}
+	{\True $AC\perp(SBD)$}
+	{$BD\perp(SAC)$}
+	{$CD\perp(SAD)$}
+	\loigiai{
+		Ta có:
+
+		+) $\heva{&BC\perp AB\\&BC\perp SA}\Rightarrow BC\perp(SAB)$ ($A$ đúng).
+
+		+) $\heva{&CD\perp AD\\&CD\perp SA}\Rightarrow CD\perp(SAD)$ ($D$ đúng)
+
+		+) $\heva{&BD\perp AC\\&BD\perp SA}\Rightarrow BD\perp(SAC)$ ($C$ đúng)
+
+		Suy ra đáp án $B$ sai.
+		\begin{center}\includegraphics[width=0.43\textwidth]{images/t11-r3-image53.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-23-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $SA\perp(ABCD)$. Gọi $AE;AF$ lần lượt là các đường cao của tam giác $SAB$ và tam giác $SAD$. Khẳng định nào sau đây đúng?
+	\choice
+	{$SC\perp(AFB)$}
+	{$SC\perp(AEC)$}
+	{$SC\perp(AED)$}
+	{\True $SC\perp(AEF)$}
+	\loigiai{
+		Ta có: $\heva{&AB\perp BC\\&SA\perp BC}\Rightarrow BC\perp(SAB)\Rightarrow BC\perp AE$.
+
+		Do đó $\heva{&AE\perp SB\\&AE\perp BC}\Rightarrow AE\perp SC$ (1).
+
+		Tương tự, ta có $AF\perp SC$ (2).
+
+		Từ (1), (2) ta có $SC\perp(AEF)$.
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/t11-r3-image54.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-24-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA\perp(ABC)$ và đáy $ABC$ là tam giác cân ở $A$. Gọi $H$ là hình chiếu vuông góc của $A$ lên $(SBC)$. Khẳng định nào sau đây đúng?
+	\choice
+	{$H\in SB$}
+	{$H$ trùng với trọng tâm tam giác $SBC$}
+	{$H\in SC$}
+	{\True $H\in SI$ ($I$ là trung điểm của $BC$)}
+	\loigiai{
+		Gọi I là trung điểm của $BC\Rightarrow AI\perp BC$ mà $BC\perp SA$ $\Rightarrow BC\perp(SAI)$.
+
+		Khi đó $H$ là hình chiếu vuông góc của $A$ lên $(SBC)$.
+
+		Suy ra $H\in SI$.
+		\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-r3-image55.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-25-TN
+	% Mức: TH
+	Cho hình tứ diện $ABCD$ có $AB,BC,CD$ đôi một vuông góc nhau. Hãy chỉ ra điểm $I$ cách đều bốn điểm $A,B,C,D$.
+	\choice
+	{I là tâm đường tròn ngoại tiếp tam giác $ABC$}
+	{$I$ là trọng tâm tam giác $ACD$}
+	{$I$ là trung điểm cạnh $BD$}
+	{\True $I$ là trung điểm cạnh $AD$}
+	\loigiai{
+		Gọi $O$ là trung điểm của $AD$.
+
+		Từ giả thiết, ta có $\heva{&AB\perp CD\\&BC\perp CD}\Rightarrow CD\perp(ABC)\Rightarrow CD\perp AC$.
+
+		Vậy $\Delta ACD$ vuông tại $C$.
+
+		Do đó $OA=OC=OD$ (1)
+
+		Mặt khác $\heva{&AB\perp CD\\&AB\perp BC}\Rightarrow AB\perp(BCD)$
+
+		Suy ra $AB\perp BD\Rightarrow\Delta ABD$ vuông tại $B$.
+
+		Do đó $OA=OB=OD$ (2)
+
+		Từ (1) và (2) ta có $OA=OB=OC=OD$ suy ra $I\equiv O$.
+
+		Vậy I là trung điểm cạnh $AD$.
+		\begin{center}\includegraphics[width=0.42\textwidth]{images/t11-r3-image56.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-26-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA=SB=SC$ và $\Delta ABC$ vuông tại $C$. Gọi $H$ là hình chiếu vuông góc của $S$ lên $(ABC)$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $H$ là trung điểm của cạnh $AB$}
+	{$H$ là trọng tâm của $\Delta ABC$}
+	{$H$ là trực tâm của $\Delta ABC$}
+	{$H$ là trung điểm của cạnh $AC$}
+	\loigiai{
+		Vì $SA=SB=SC$ nên $HA=HB=HC$ do đó $H$ là tâm đường tròn ngoại tiếp tam giác $ABC$.
+
+		Mà $ABC$ là tam giác vuông tại $C$ nên $H$ là trung điểm của cạnh huyền $AB$.
+		\begin{center}\includegraphics[width=0.40\textwidth]{images/t11-r3-image57.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-27-TN
+	% Mức: TH
+	Cho tứ diện $SABC$ có các góc phẳng tại đỉnh $S$ đều vuông. Hình chiếu vuông góc của $S$ xuống mặt phẳng $(ABC)$ là
+	\choice
+	{\True trực tâm của $\Delta ABC$}
+	{trọng tâm của $\Delta ABC$}
+	{tâm đường tròn nội tiếp của $\Delta ABC$}
+	{tâm đường tròn ngoại tiếp của $\Delta ABC$}
+	\loigiai{
+		Ta có:
+
+		$\heva{&SA\perp SB\\&SA\perp SC}\Rightarrow SA\perp(SBC);\heva{&BC\perp SA\\&BC\perp SH}\Rightarrow BC\perp(SAH)$
+
+		$\Rightarrow BC\perp AH$ (1).
+
+		Tương tự, ta có:
+
+		$\heva{&SC\perp SA\\&SC\perp SB}\Rightarrow SC\perp(SAB);\heva{&AB\perp SC\\&AB\perp SH}\Rightarrow AB\perp(SCH)$
+
+		$\Rightarrow AB\perp CH$ (2).
+
+		Từ (1) và (2) suy ra $H$ là trực tâm tam giác $ABC$.
+		\begin{center}\includegraphics[width=0.43\textwidth]{images/t11-r3-image58.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B23-D1-28-TN
+	% Mức: NB
+	Cho lăng trụ đứng $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình vuông. Khẳng định nào sau đây đúng?
+	\choice
+	{$A'C\perp(B'BD)$}
+	{$A'C\perp(B'C'D)$}
+	{\True $AC\perp(B'BD')$}
+	{$AC\perp(B'CD')$}
+	\loigiai{
+		Ta có $AC\perp BD$ (do $ABCD$ là hình vuông).
+
+		$AC\perp BB'$ (do $BB'\perp(ABCD)$).
+
+		Suy ra $AC\perp(BB'D)$.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-r3-image59.png}\end{center}
+	}
+\end{ex}

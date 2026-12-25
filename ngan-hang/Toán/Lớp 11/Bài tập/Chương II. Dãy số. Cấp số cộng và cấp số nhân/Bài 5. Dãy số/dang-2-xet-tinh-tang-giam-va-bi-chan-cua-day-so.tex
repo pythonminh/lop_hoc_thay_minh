@@ -1,0 +1,678 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 5. Dãy số · Xét tính tăng, giảm và bị chặn của dãy số
+% Số câu: 35
+
+\section{Xét tính tăng, giảm và bị chặn của dãy số}
+
+\begin{bt}
+	% ID: T11C2B5-D2-01-TL
+	% Mức: VD
+	Cho dãy số $\left(u_{n}\right):\heva{&u_{1}=2\\&u_{n}=\dfrac{3u_{n-1}+1}{4},\forall n\ge2}$. Xét tính tăng, giảm của dãy số $\left(u_{n}\right)$.
+	\loigiai{
+		Dãy số này cho bởi công thức truy hồi.
+
+		Ta dự đoán dãy số giảm dựa trên việc thử giá trị ban đầu $u_{k}>1$
+
+		Ta có $u_{n}-u_{n-1}=\dfrac{3u_{n-1}+1}{4}-u_{n-1}=\dfrac{1-u_{n-1}}{4}$
+
+		Để chứng minh dãy $\left(u_{n}\right)$ giảm, ta chứng minh $u_{n}>1,\forall n\ge1$ bằng phương pháp quy nạp.
+
+		Thật vậy.
+
+		Với $n=1\Rightarrow u_{1}=2>1$ (đúng).
+
+		Giả sử $u_{k}>1\Rightarrow u_{k+1}=\dfrac{3u_{k}+1}{4}>\dfrac{3+1}{4}=1$
+
+		Theo nguyên lí quy nạp ta có $u_{n}>1,\forall n\ge1$.
+
+		Suy ra $u_{n}-u_{n-1}<0\Leftrightarrow u_{n}<u_{n-1},\forall n\ge2$ hay dãy $\left(u_{n}\right)$ là dãy số giảm.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B5-D2-02-TL
+	% Mức: VD
+	Cho dãy $\left(a_{n}\right)$ được xác định bởi $\heva{&a_{1}=1\\&a_{n+1}a_{n}-a_{n}^{2}=1}$. Xét tính tăng giảm của dãy số $\left(a_{n}\right)$.
+	\loigiai{
+		Ta có $a_{n+1}\cdot a_{n}-a_{n}^{2}=1\Rightarrow a_{n+1}-a_{n}=\dfrac{1}{a_{n}.}$ Ta đi chứng minh $a_{n}>0$ với mọi $n\in \mathbb{N}^{*}$
+
+		Thật vậy.
+
+		Với $n=1$ thì $a_{n}=1>0$ (đúng).
+
+		Với $n=2$ thì $a_{2}=a_{1}+\dfrac{1}{2}=2>0$ (đúng).
+
+		Giả sử $a_{n}>0$ đúng với $n=k$ ta chứng minh nó cũng đúng với $n=k+1$
+
+		Ta có $a_{k+1}=a_{k}+\dfrac{1}{a_{k}}$ là tổng của hai số dương nên nó cũng dương.
+
+		Do đó $a_{n}>0$ đúng với $n=k+1$.
+
+		Suy ra $a_{n}>0$ với mọi $n\in \mathbb{N}^{*}$.
+
+		Vậy $a_{n+1}-a_{n}>0\Leftrightarrow a_{n+1}>a_{n}$. Do đó dãy $\left(a_{n}\right)$ là một dãy tăng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B5-D2-03-TL
+	% Mức: TH
+	Xét tính tăng, giảm của dãy số $u_{n}=\dfrac{n+(-1)^{n}}{n^{2}}$
+	\loigiai{
+		Ta có $u_{1}=0;u_{2}=\dfrac{1}{2};u_{3}=\dfrac{2}{9}\Rightarrow\heva{&u_{2}>u_{1}\\&u_{3}<u_{2}}$
+
+		$\Rightarrow$ Dãy số không tăng, không giảm.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B5-D2-04-TL
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ biết $u_{n}=\dfrac{1\cdot3\cdot5...(2n-1)}{2\cdot4\cdot6\cdot2n}$. Xét tính bị chặn dãy số $\left(u_{n}\right)$.
+	\loigiai{
+		Xét $\dfrac{2k-1}{2k}<\dfrac{2k-1}{\sqrt{4k^{2}-1}}=\dfrac{\sqrt{(2k-1)^{2}}}{\sqrt{(2k-1)(2k+1)}}=\dfrac{\sqrt{2k-1}}{\sqrt{2k+1}},\forall k\ge1$.
+
+		$\Rightarrow u_{n}<\dfrac{\sqrt{1}}{\sqrt{3}}\cdot\dfrac{\sqrt{3}}{\sqrt{5}}\cdot\dfrac{\sqrt{5}}{\sqrt{7}}...\dfrac{\sqrt{2-1}}{\sqrt{2n+1}}=\dfrac{1}{\sqrt{2n+1}}\le\dfrac{1}{\sqrt{3}},\forall n\in \mathbb{N}^{*}\Rightarrow0<u_{n}<\dfrac{1}{\sqrt{3}},\forall n\in \mathbb{N}^{*}$
+
+		Vậy dãy số $\left(u_{n}\right)$ bị chặn.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B5-D2-05-TL
+	% Mức: TH
+	Xét tính tăng, giảm và bị chặn của dãy số $\left(u_{n}\right)$, biết $u_{n}=\dfrac{n^{2}+3n+1}{n+1}$
+	\loigiai{
+		Ta có $u_{n+1}-u_{n}=\dfrac{(n+1)^{2}+3(n+1)+1}{n+2}-\dfrac{n^{2}+3n+1}{n+1}=\dfrac{n^{2}+5n+5}{n+2}-\dfrac{n^{2}+3n+1}{n1}$
+
+		$=\dfrac{\left(n^{2}+5n+5\right)(n+1)-\left(n^{2}+3n+1\right)(n+2)}{(n+1)(n+2)}=\dfrac{n^{2}+3n+3}{(n+1)(n+2)}>0,\forall n\ge1$
+
+		$\Rightarrow u_{n+1}>u_{n},\forall n\ge1\Rightarrow$ dãy $\left(u_{n}\right)$ là dãy số tăng.
+
+		Lại có $u_{n}>\dfrac{n^{2}+2n+1}{n+1}=n+1\ge2\Rightarrow$ dãy $\left(u_{n}\right)$ bị chặn dưới. Dãy $U_{n}$ không bị chặn trên nên nó không bị chặn.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C2B5-D2-06-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right):u_{n}=\sin\dfrac{\pi}{n}$. Chọn khẳng định \textbf{sai} trong các khẳng định sau đây.
+	\choice
+	{\True Dãy số $\left(u_{n}\right)$ tăng}
+	{$u_{n+1}=\sin\dfrac{\pi}{n+1}$}
+	{Dãy số $\left(u_{n}\right)$ bị chặn}
+	{Dãy số $\left(u_{n}\right)$ không tăng, không giảm}
+	\loigiai{
+		$u_{n+1}=\sin\dfrac{\pi}{n+1}$ nên $B$ đúng.
+
+		Do $-1\le\sin\dfrac{\pi}{n}\le1$ nên dãy số bị chặn, do đó $C$ đúng.
+
+		$u_{1}=\sin\pi=0,u_{2}=\sin\dfrac{\pi}{2}=1,u_{3}=\sin\dfrac{\pi}{3}=\dfrac{\sqrt{3}}{2}$. Do $\heva{&u_{1}<u_{2}\\&u_{2}>u_{3}}$ nên dãy số không tăng, không giảm.
+
+		Vậy $D$ đúng. Do đó $A$ sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-07-TN
+	% Mức: TH
+	Trong các dãy số $\left(u_{n}\right)$ cho bởi số hạng tổng quát $u_{n}$ sau, dãy số nào tăng?
+	\choice
+	{$u_{n}=\dfrac{n}{2^{n}}$}
+	{$u_{n}=\dfrac{n}{2n^{2}+1}$}
+	{\True $u_{n}=\dfrac{n^{2}+1}{3n+2}$}
+	{$u_{n}=\left(-\sqrt{2}\right)^{n}\sqrt{n^{2}-1}$}
+	\loigiai{
+		Dãy $u_n=\dfrac{n}{2^n}$ có $u_1=u_2=\dfrac12$ nên không tăng.
+
+		Dãy $u_n=\dfrac{n}{2n^2+1}$ có $u_1=\dfrac13>u_2=\dfrac29$ nên không tăng.
+
+		Dãy $u_n=(-\sqrt2)^n\sqrt{n^2-1}$ có $u_2=2\sqrt3>u_3=-8$ nên không tăng.
+
+		Dãy $u_n=\dfrac{n^2+1}{3n+2}$ có $u_{n+1}-u_n=\dfrac{(n+1)^2+1}{3n+5}-\dfrac{n^2+1}{3n+2}=\dfrac{3n^2+7n-1}{(3n+5)(3n+2)}>0$ với mọi $n\ge1$ nên là dãy tăng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-08-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ biết $u_{n}=\dfrac{5^{n}}{n^{2}}$. Mệnh đề nào sau đây đúng?
+	\choice
+	{\True Dãy số $\left(u_{n}\right)$ tăng}
+	{Dãy $\left(u_{n}\right)$ giảm}
+	{Dãy $\left(u_{n}\right)$ không tăng, không giảm}
+	{Dãy số $\left(u_{n}\right)$ là dãy hữu hạn}
+	\loigiai{
+		Ta có $u_{n}=\dfrac{5^{n}}{n^{2}}>0,\forall n\in \mathbb{N}^{*}\Rightarrow u_{n+1}=\dfrac{5^{n+1}}{(n+1)^{2}}$
+
+		Xét tỉ số $\dfrac{u_{n+1}}{u_{n}}=\dfrac{5^{n+1}}{(n+1)^{2}}\cdot\dfrac{n^{2}}{5^{n}}=\dfrac{5n^{2}}{n^{2}+2n+1}=\dfrac{n^{2}+2n+1+4n^{2}-2n-1}{n^{2}+2n+1}=1+\dfrac{2n(n-1)+2n^{2}-1}{n^{2}+2n+1}>1,\forall n\in \mathbb{N}^{*}$
+
+		Vậy $\left(u_{n}\right)$ là dãy số tăng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-09-TN
+	% Mức: VD
+	Trong các dãy số sau, dãy số nào là dãy số giảm?
+	\choice
+	{$u_{n}=\dfrac{n-3}{n+1}$}
+	{$u_{n}=\dfrac{n}{2}$}
+	{\True $u_{n}=\dfrac{2}{n^{2}}$}
+	{$u_{n}=\dfrac{(-1)^{n}}{3^{n}}$}
+	\loigiai{
+		Xét đáp án $A$:
+
+		Ta có $u_{n}=\dfrac{n-3}{n+1};u_{n+1}=\dfrac{n-2}{n+2}$. Khi đó $u_{n+1}-u_{n}=\dfrac{n-2}{n+2}-\dfrac{n-3}{n+1}=\dfrac{4}{(n+1)(n+1)}>0,\forall n\in \mathbb{N}^{*}$
+
+		Vậy $\left(u_{n}\right)$ là dãy số tăng.
+
+		Xét đáp án $B$:
+
+		Ta có $u_{n}=\dfrac{n}{2};u_{n+1}=\dfrac{n+1}{2}$. Khi đó $u_{n+1}-u_{n}=\dfrac{n+1}{2}-\dfrac{n}{2}=\dfrac{1}{2}>0,\forall n\in \mathbb{N}^{*}$
+
+		Vậy $\left(u_{n}\right)$ là dãy số tăng.
+
+		Xét đáp án $C$:
+
+		Ta có $u_{n}=\dfrac{2}{n^{2}};u_{n+1}=\dfrac{2}{(n+1)^{2}}\Rightarrow\dfrac{u_{n+1}}{u_{n}}=\dfrac{n^{2}}{(n+1)^{2}}<\dfrac{n^{2}}{n^{2}}=1,\forall n\in \mathbb{N}^{*}$
+
+		Vậy $\left(u_{n}\right)$ là dãy số giảm.
+
+		Xét đáp án $D$:
+
+		Ta có $u_{1}=\dfrac{-1}{3};u_{2}=\dfrac{1}{9};u_{3}=\dfrac{-1}{27}$
+
+		Vậy $\left(u_{n}\right)$ là dãy số không tăng, không giảm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-10-TN
+	% Mức: NB
+	Trong các dãy $\left(u_{n}\right)$ sau đây, dãy nào là dãy số bị chặn?
+	\choice
+	{\True $u_{n}=\dfrac{n^{2}-n+1}{n^{2}+2n+2}$}
+	{$u_{n}=\dfrac{3n^{2}-1}{n-5}$}
+	{$u_{n}=-n^{2}-n+1$}
+	{$u_{n}=n^{3}$}
+	\loigiai{
+		$n^{2}-n+1<n^{2}+2n+2(don>0)$
+
+		Suy ra $u_{n}=\dfrac{n^{2}-n+1}{n^{2}+2n+2}<1$, với mọi $n$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-11-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ biết $u_{n}=3n+6$. Mệnh đề nào sau đây đúng?
+	\choice
+	{\True Dãy số $\left(u_{n}\right)$ tăng}
+	{Dãy số $\left(u_{n}\right)$ giảm}
+	{Dãy số $\left(u_{n}\right)$ không tăng, không giảm}
+	{Cả $A$, $B$, $C$ đều sai}
+	\loigiai{
+		Ta có $u_{n}=3n+6\Rightarrow u_{n+1}=3(n+1)+6=3n+9$
+
+		Xét hiệu $u_{n+1}-u_{n}=(3n+9)-(3n+6)=3>0,\forall n\in \mathbb{N}^{*}$
+
+		Vậy $\left(u_{n}\right)$ là dãy số tăng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-12-TN
+	% Mức: NB
+	Xét tính tăng, giảm của dãy số $u_{n}=\dfrac{3^{n}-1}{2^{n},}$ ta được kết quả
+	\choice
+	{\True Dãy số $\left(u_{n}\right)$ tăng}
+	{Dãy số $\left(u_{n}\right)$ giảm}
+	{Dãy số $\left(u_{n}\right)$ không tăng, không giảm}
+	{Dãy số $\left(u_{n}\right)$ khi tăng khi giảm}
+	\loigiai{
+		Ta có $u_{n+1}-u_{n}=\dfrac{3^{n+1}-1}{2^{n+1}}-\dfrac{3^{n}-1}{2^{n}}=\dfrac{3^{n+1}-1-2\cdot3^{n}+2}{2^{n+1}}=\dfrac{3^{n}+1}{2^{n+1}}>0\Rightarrow$ dãy $\left(u_{n}\right)$ là dãy số tăng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-13-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ với $u_{n}=(-1)^{n}\sqrt{n}$. Mệnh đề nào sau đây đúng?
+	\choice
+	{Dãy số $\left(u_{n}\right)$ là dãy số bị chặn}
+	{Dãy số $\left(u_{n}\right)$ là dãy số giảm}
+	{Dãy số $\left(u_{n}\right)$ là dãy số tăng}
+	{\True Dãy số $\left(u_{n}\right)$ là dãy số không bị chặn}
+	\loigiai{
+		Dãy số $u_{n}=(-1)^{n}\sqrt{n}$ là dãy số không bị chặn vì $\lim\left|u_{n}\right|=\lim\sqrt{n}=+\infty$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-14-TN
+	% Mức: TH
+	Cho dãy số $\left(a_{n}\right)$ được xác định bởi $\heva{&a_{1}=1;a_{2}=2\\&a_{n+2}-a_{n+1}-a_{n}=0}$. Phát biểu nào dưới đây về dãy số $\left(a_{n}\right)$ là đúng?
+	\choice
+	{Dãy số $\left(a_{n}\right)$ không tăng, không giảm}
+	{Dãy số $\left(a_{n}\right)$ là một dãy giảm}
+	{\True Dãy số $\left(a_{n}\right)$ là một dãy tăng}
+	{Dãy số $\left(a_{n}\right)$ là một dãy không tăng}
+	\loigiai{
+		Nhận xét: Mỗi số hạng thứ ba trở đi luôn bằng tổng của hai số đứng ngay trước nó. Đồng thời số hạng đầu tiên và số hạng thứ hai của dãy là các số dương nên dễ thấy dãy số là một dãy tăng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-15-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ biết $\heva{&u_{1}=1\\&u_{n+1}=au_{n}+1,\forall n\in \mathbb{N}^{*}}$. Tất cả các giá trị của $a$ để $\left(u_{n}\right)$ là dãy số tăng là
+	\choice
+	{$a<0$}
+	{$a\le0$}
+	{\True $a>0$}
+	{$a>1$}
+	\loigiai{
+		Xét hiệu $u_{n+1}-u_{n}=\left(au_{n}+1\right)-\left(au_{n-1}+1\right)=a\left(u_{n}-u_{n-1}\right)$
+
+		Áp dụng, ta có $u_{2}=au_{1}+1=a+1\Rightarrow u_{2}-1=a\Rightarrow u_{2}-u_{1}=a$
+
+		$\Rightarrow u_{3}-u_{2}=a\left(u_{2}-u_{1}\right)=a^{2};\Rightarrow u_{4}-u_{3}=a\left(u_{3}-u_{2}\right)=a^{3};...\Rightarrow u_{n+1}-u_{n}=a^{n}>0$
+
+		Để dãy số $\left(u_{n}\right)$ tăng thì $u_{n}>u_{n-1}>...>u_{2}>u_{1}\Rightarrow a>0$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-16-TN
+	% Mức: TH
+	Trong các dãy số sau, dãy nào là dãy số tăng?
+	\choice
+	{$u_{n}=\sin n$}
+	{\True $v_{n}=\dfrac{n-1}{n+1}$}
+	{$I_{n}=(-1)^{n}\cdot n$}
+	{$h_{n}=\sqrt{n}-\sqrt{n-1}$}
+	\loigiai{
+		$v_n=\dfrac{n-1}{n+1}=1-\dfrac{2}{n+1}$ nên $v_{n+1}-v_n=\dfrac{2}{n+1}-\dfrac{2}{n+2}>0$. Vậy $(v_n)$ là dãy số tăng.
+
+		$\sin n$ và $(-1)^n\cdot n$ không tăng không giảm; $h_n=\dfrac{1}{\sqrt n+\sqrt{n-1}}$ là dãy giảm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-17-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$, biết $u_{n}=n\cdot\cos n$. Trong các phát biểu sau, có bao nhiêu phát biểu đúng?
+
+	(1). $\left(u_{n}\right)$ là dãy số tăng.
+
+	(2). $\left(u_{n}\right)$ là dãy số bị chặn dưới.
+
+	(3) $\forall n\in \mathbb{N}^{*}:u_{n}\le n$.
+	\choice
+	{0}
+	{\True 1}
+	{2}
+	{3}
+	\loigiai{
+		Vì $\cos n\le1$ nên $u_{n}<n$. Phát biểu (3) đúng.
+
+		Dãy không tăng, không giảm và không bị chặn dưới.
+
+		Vậy có 1 phát biểu đúng trong 3 phát biểu đã cho.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-18-TN
+	% Mức: VD
+	Cho dãy số $\left(u_{n}\right)$ có $u_{1}=1$ và $u_{n+1}=u_{n}=\dfrac{1}{(1+n)^{2}},\forall n\in \mathbb{N}^{*}$. Trong các phát biểu sau, có bao nhiêu phát biểu đúng?
+
+	(1). $\left(u_{n}\right)$ là dãy số tăng.
+
+	(2). $\left(u_{n}\right)$ là dãy số bị chặn dưới.
+
+	(3). $\left(u_{n}\right)$ là dãy số bị chặn trên.
+	\choice
+	{0}
+	{1}
+	{2}
+	{\True 3}
+	\loigiai{
+		Ta có $\forall n\in \mathbb{N}^{*},u_{n+1}-u_{n}=\dfrac{1}{(1+n)^{2}>0}$ nên dãy số tăng. Phát biểu (1) đúng.
+
+		Vì dãy số tăng nên dãy số bị chặn dưới bởi $u_{1}$. Phát biểu (2) đúng.
+
+		Ta lại có $u_{1}=1;u_{2}=u_{1}+\dfrac{1}{2^{2}};u_{3}=u_{2}+\dfrac{1}{3^{2}};u_{n}=u_{n-1}+\dfrac{1}{n^{2}}$
+
+		Cộng các đẳng thức trên theo từng vế, ta được $u_{n}=u_{1}+\dfrac{1}{2^{2}}+\dfrac{1}{3^{2}}+...+\dfrac{1}{n^{2}}(*)$
+
+		Mặt khác $\dfrac{1}{n^{2}}<\dfrac{1}{n(n-1)}=\dfrac{1}{n-1}-\dfrac{1}{n}\Rightarrow(*)\Leftrightarrow u_{n}=1+\dfrac{1}{1}-\dfrac{1}{2}+\dfrac{1}{2}-\dfrac{1}{3}+...+\dfrac{1}{n-1}-\dfrac{1}{n}$
+
+		$\Leftrightarrow u_{n}=1+\dfrac{1}{1}-\dfrac{1}{n}<2,\forall n\in \mathbb{N}^{*}$
+
+		Vậy dãy số bị chặn trên bởi 2 nên phát biểu (3) đúng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-19-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ có $u_{n}=\dfrac{an+b}{cn+d}$ và $c>d>0$. Dãy số $\left(u_{n}\right)$ là dãy số tăng với điều kiện.
+	\choice
+	{$a<0,b<0$}
+	{$b>a>0$}
+	{\True $a>0,b<0$}
+	{$a<0,b>0$}
+	\loigiai{
+		Xét hiệu $u_{n+1}-u_{n}=\dfrac{ad-bc}{[c(n+1)+d(cn+d)]}$. Dãy số $\left(u_{n}\right)$ là dãy số tăng khi $ad-bc>0$
+
+		Mà $c>d>0$ nên chỉ có điều kiện ở đáp án $C$ để $ad-bc>0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-20-TN
+	% Mức: NB
+	Phát biểu nào dưới đây về dãy số $\left(a_{n}\right)$ được cho bởi $a_{n}=2^{n}+n$ là đúng?
+	\choice
+	{Dãy số $\left(a_{n}\right)$ là dãy số giảm}
+	{\True Dãy số $\left(a_{n}\right)$ là dãy số tăng}
+	{Dãy số $\left(a_{n}\right)$ là dãy không tăng}
+	{Dãy số $\left(a_{n}\right)$ là dãy không tăng và không giảm}
+	\loigiai{
+		Ta có $a_{n+1}-a_{n}=2^{n+1}+n+1-2^{n}-n=2\cdot2^{n}-2^{n}+1=2^{n}+1>0,\forall n\in \mathbb{N}^{*}$
+
+		Vậy $\left(a_{n}\right)$ là dãy số tăng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-21-TN
+	% Mức: TH
+	Trong các phát biểu sau, có bao nhiêu phát biểu đúng?
+
+	(1) Dãy số được xác định bởi $a_{n}=1+\dfrac{1}{n}$ là một dãy bị chặn.
+
+	(2) Dãy số được xác định bởi $a_{n}=n^{2}$ là một dãy giảm.
+
+	(3) Dãy số được xác định bởi $a_{n}=1-n^{2}$ là một dãy số giảm và không bị chặn dưới.
+
+	(4) Dãy số được xác định bởi $a_{n}=(-1)^{n}n^{2}$ là một dãy không tăng, không giảm.
+	\choice
+	{1}
+	{2}
+	{\True 3}
+	{4}
+	\loigiai{
+		$0<1+\dfrac{1}{n}<2,\forall n\in \mathbb{N}^{*}$ nên dãy số xác định bởi $a_{n}=1+\dfrac{1}{n}$ là một dãy bị chặn.
+
+		$a_{n+1}-a_{n}=(n+1)^{2}-n^{2}=2n+1>0,\forall n\in \mathbb{N}^{*}$ nên dãy số xác định bởi $a_{n}=n^{2}$ là dãy tăng.
+
+		$a_{n+1}-a_{n}=\left(1-(n+1)^{2}\right)-\left(1-n^{2}\right)=2n-1>0,\forall n\in \mathbb{N}^{*}$ nên dãy số xác định bởi $a_{n}=1-n^{2}$ là dãy số giảm và không bị chặn dưới.
+
+		$a_{1}=-1<a_{2}=4>a_{3}=-9$ nên dãy số xác định bởi $a_{n}=(-1)^{n}n^{2}$ là dãy không tăng không giảm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-22-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ biết $\heva{&u_{1}=1;u_{2}=2\\&u_{n+2}=au_{n+1}+(1-a)u_{n},\forall n\in \mathbb{N}^{*}}$. Các giá trị của $a$ để dãy số $\left(u_{n}\right)$ tăng là
+	\choice
+	{$a>0$}
+	{$0<a<1$}
+	{$a<1$}
+	{\True $a>1$}
+	\loigiai{
+		Xét hiệu $u_{n+2}-u_{n+1}=au_{n+1}+(1-a)u_{n}-u_{n+1}=(a-1)\left(u_{n+1}-u_{n}\right)$
+
+		$\Rightarrow u_{3}-u_{2}=(a-1)\left(u_{2}-u_{1}\right)=(a-1);\Rightarrow u_{4}-u_{3}=(a-1)\left(u_{3}-u_{2}\right)=(a-1)^{2};...u_{n+1}-u_{n}=(a-1)^{n-1}>0$
+
+		Để dãy số $\left(u_{n}\right)$ tăng suy ra $a-1>0\Leftrightarrow a>1$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-23-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ có $u_{1}=\dfrac{1}{5}$ và $u_{n+1}=\dfrac{n+1}{5n}u_{n},\forall n\ge1$. Tất cả các giá trị $n$ để $S=\sum_{k=1}^{n}\dfrac{u_{k}}{k}<\dfrac{5^{2018}-1}{4\cdot5^{2018}}$ là
+	\choice
+	{$n>2019$}
+	{\True $n<2018$}
+	{$n<2020$}
+	{$n>2017$}
+	\loigiai{
+		Ta có $u_{n+1}=\dfrac{n+1}{5n}u_{n}\Leftrightarrow\dfrac{u_{n+1}}{n+1}=\dfrac{1}{5}\cdot\dfrac{u_{n}}{n}$
+
+		Đặt $v_{n}=\dfrac{u_{n}}{n},\forall n\ge1$. Suy ra $\left(v_{n}\right)$ là cấp số nhận có công bội $q=\dfrac{1}{5}$ và $v=\dfrac{1}{5}$.
+
+		Ta có $S=\sum_{k=1}^{n}\dfrac{u_{k}}{k}=\sum_{k=1}^{n}v_{k}=v_{1}\dfrac{1-q^{n}}{1-q}=\dfrac{1}{5}\cdot\dfrac{1-\left(\dfrac{1}{5}\right)^{n}}{1-\dfrac{1}{5}}=\dfrac{1}{4}\cdot\dfrac{5^{n}-1}{5^{n}}=T_{n}$
+
+		Do $v_{n}>0,\forall n\ge1$ nên $(T_{n})$ là dãy tăng. Suy ra $T_{n}<\dfrac{5^{2018}-1}{4\cdot5^{2018}}=T_{2018}\Leftrightarrow n<2018$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-24-TN
+	% Mức: NB
+	Xét tính tăng giảm của dãy số $u_{n}=n-\sqrt{n^{2}-1}$, ta thu được kết quả
+	\choice
+	{Dãy số $\left(u_{n}\right)$ tăng}
+	{\True Dãy số $\left(u_{n}\right)$ giảm}
+	{Dãy số $\left(u_{n}\right)$ không tăng, không giảm}
+	{Dãy số $\left(u_{n}\right)$ khi tăng, khi giảm}
+	\loigiai{
+		Ta có $u_{n+1}-u_{n}=\dfrac{1}{(n+1)+\sqrt{(n+1)^{2}-1}}-\dfrac{1}{n+\sqrt{n^{2}-1}}<0$
+
+		Vậy dãy $\left(u_{n}\right)$ là dãy số giảm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-25-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ biết $\heva{&u_{1}=2\\&u_{n+1}=\dfrac{u_{n}^{2}+1}{4},\forall n\in \mathbb{N}^{*}}$. Mệnh đề nào sau đây đúng?
+	\choice
+	{$\left(u_{n}\right)$ là dãy số tăng}
+	{\True $\left(u_{n}\right)$ là dãy số giảm}
+	{$\left(u_{n}\right)$ là dãy số không tăng, không giảm}
+	{$\left(u_{n}\right)$ là dãy số không đổi}
+	\loigiai{
+		Dự đoán dãy giảm sau đó chứng minh $u_{n+1}-u_{n}<0$ bằng quy nạp toán học.
+
+		Từ giả thiết suy ra $u_{n}>0,\forall n\in \mathbb{N}^{*}$.
+
+		Ta có $u_{2}-u_{1}=\dfrac{5}{4}-2=\dfrac{-3}{4}<0$
+
+		Giả sử: $u_{k+1}-u_{k}<0,\forall k\ge1$
+
+		Xét hiệu $u_{k+2}-u_{k+1}=\dfrac{u_{k+1}^{2}+1}{4}-\dfrac{u_{k}^{2}+1}{4}=\dfrac{1}{4}\left(u_{k+1}+u_{k}\right)\left(u_{k+1}-u_{k}\right)<0$
+
+		Theo nguyên lí quy nạp suy ra $u_{n+1}-u_{n}<0,\forall n\in \mathbb{N}^{*}$
+
+		Vậy dãy số $\left(u_{n}\right)$ là dãy số giảm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-26-TN
+	% Mức: NB
+	Xét tính bị chặn của dãy số $u_{n}=3n-1$, ta thu được kết quả
+	\choice
+	{Dãy số bị chặn}
+	{Dãy số không bị chặn}
+	{Dãy số bị chặn trên}
+	{\True Dãy số bị chặn dưới}
+	\loigiai{
+		Ta có $u_{n}\ge2,\forall n\Rightarrow\left(u_{n}\right)$ bị chặn dưới; dãy $\left(u_{n}\right)$ không bị chặn trên.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-27-TN
+	% Mức: TH
+	Xét tính tăng, giảm và bị chặn của dãy số $\left(u_{n}\right)$, biết $u_{n}=\dfrac{2^{n}}{n!}$, ta thu được kết quả
+	\choice
+	{Dãy số tăng, bị chặn trên}
+	{Dãy số tăng, bị chặn dưới}
+	{\True Dãy số giảm, bị chặn}
+	{Cả $A$, $B$, $C$ đều sai}
+	\loigiai{
+		Ta có $\dfrac{u_{n+1}}{u_{n}}=\dfrac{2^{n+1}}{(n+1)!}:\dfrac{2^{n}}{n!}=\dfrac{2^{n+1}}{(n+1)!}\cdot\dfrac{n!}{2^{n}}=\dfrac{2}{n+1}<1,\forall n\ge1$
+
+		Mà $u_{n}>0,\forall n$ nên $u_{n+1}<u_{n},\forall n\ge1\Rightarrow$ dãy $\left(u_{n}\right)$ là dãy số giảm.
+
+		Vì $0<u_{n}\le u_{1}=2,\forall n\ge1$ nên dãy $\left(u_{n}\right)$ là dãy bị chặn trên.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-28-TN
+	% Mức: TH
+	Xét tính tăng, giảm và bị chặn của dãy số $\left(u_{n}\right)$, biết $u_{n}=\dfrac{1}{\sqrt{1+n+n^{2}}}$, ta thu được kết quả
+	\choice
+	{Dãy số tăng, bị chặn trên}
+	{Dãy số tăng, bị chặn dưới}
+	{\True Dãy số giảm, bị chặn}
+	{Cả $A$, $B$, $C$ đều sai}
+	\loigiai{
+		Ta có $u_{n}>0,\forall n\ge1$
+
+		$\dfrac{u_{n+1}}{u_{n}}=\dfrac{\sqrt{n^{2}+n+1}}{\sqrt{(n+1)^{2}+(n+1)+1}}=\sqrt{\dfrac{n^{2}+n+1}{n^{2}+3n+3}}<1,\forall n\in \mathbb{N}^{*}\Rightarrow u_{n+1}<u_{n},\forall n\ge1\Rightarrow$ dãy $\left(u_{n}\right)$ là dãy số giảm.
+
+		Mặt khác $0<u_{n}<1\Rightarrow$ dãy $\left(u_{n}\right)$ là dãy bị chặn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-29-TN
+	% Mức: NB
+	Xét tính bị chặn của dãy số $u_{n}=\dfrac{1}{1\cdot3}+\dfrac{1}{2\cdot4}+...+\dfrac{1}{n(n+2)}$, ta thu được kết quả
+	\choice
+	{\True Dãy số bị chặn}
+	{Dãy số không bị chặn}
+	{Dãy số bị chặn trên}
+	{Dãy số bị chặn dưới}
+	\loigiai{
+		Ta có $0<u_{n}<\dfrac{1}{1\cdot2}+\dfrac{1}{2\cdot3}+...+\dfrac{1}{n\cdot(n+1)}=1-\dfrac{1}{n+1}<1$
+
+		Dãy $\left(u_{n}\right)$ bị chặn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-30-TN
+	% Mức: NB
+	Xét tính tăng, giảm của dãy số $\heva{&u_{1}=1\\&u_{n+1}=\sqrt[3]{u_{n}^{3}+1},n\ge1}$, ta thu được kết quả
+	\choice
+	{\True Dãy số tăng}
+	{Dãy số giảm}
+	{Dãy số không tăng, không giảm}
+	{Cả $A$, $B$, $c$ đều sai}
+	\loigiai{
+		Ta có $u_{n+1}=\sqrt[3]{u_{n}^{3}+1}\Rightarrow u_{n+1}>\sqrt[3]{u_{n}^{3}}=u_{n},\forall n\in \mathbb{N}^{*}\Rightarrow\left(u_{n}\right)$ là dãy số tăng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-31-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ biết $\heva{&u_{1}=1\\&u_{n+1}=\dfrac{1}{2}u_{n}-1}$. Mệnh đề nào sau đây đúng?
+	\choice
+	{\True Dãy số $\left(u_{n}\right)$ bị chặn}
+	{Dãy số $\left(u_{n}\right)$ bị chặn trên}
+	{Dãy số $\left(u_{n}\right)$ bị chặn dưới}
+	{Dãy số $\left(u_{n}\right)$ không bị chặn}
+	\loigiai{
+		Ta dự đoán dãy số này bị chặn.
+
+		Ta sẽ chứng minh bằng quy nạp $-2\le u_{n}\le1,\forall n\in \mathbb{N}^{*}$
+
+		Với $n=1$ ta có $-2\le u_{1}\le1$ (đúng).
+
+		Giả sử mệnh đề trên đúng với $n=k\ge1$. Tức là $-2\le u_{k}\le1$
+
+		$\Rightarrow-1\le\dfrac{1}{2}u_{k}\le\dfrac{1}{2}\Rightarrow-2\le\dfrac{1}{2}u_{k}-1\le-\dfrac{1}{2}\Rightarrow-2\le u_{k+1}\le1$
+
+		Theo nguyên lí quy nạp ta đã chứng minh được $-2\le u_{n}\le1,\forall n\in \mathbb{N}^{*}$
+
+		Vậy $\left(u_{n}\right)$ là dãy số bị chặn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-32-TN
+	% Mức: TH
+	Trong các dãy số sau dãy số nào bị chặn?
+	\choice
+	{Dãy $\left(a_{n}\right)$, với $a_{n}=\sqrt{n^{3}+n},\forall n\in \mathbb{N}^{*}$}
+	{Dãy $\left(b_{n}\right)$, với $b_{n}=n^{2}+\dfrac{1}{2}n,\forall n\in \mathbb{N}^{*}$}
+	{Dãy $\left(c_{n}\right)$, với $c_{n}=(-2)^{n}+3,\forall n\in \mathbb{N}^{*}$}
+	{\True Dãy $\left(d_{n}\right)$, với $d_{n}=\dfrac{3n}{n^{3}+2},\forall n\in \mathbb{N}^{*}$}
+	\loigiai{
+		Xét dãy $\left(a_{n}\right)$ có $a_{n}=\sqrt{n^{3}+n}>0,\forall n\in \mathbb{N}^{*}$ nên dãy số $\left(a_{n}\right)$ bị chặn dưới.
+
+		Xét dãy $\left(b_{n}\right)$ có $b_{n}=n^{2}+\dfrac{1}{2n}>0,\forall n\in \mathbb{N}^{*}$ nên dãy số $\left(b_{n}\right)$ bị chặn dưới.
+
+		Xét dãy $\left(c_{n}\right)$ có $c_{n}=(-2)^{n}+3,\forall n\in \mathbb{N}^{*}$ nên dãy số $\left(c_{n}\right)$ không bị chặn.
+
+		Xét dãy $\left(d_{n}\right)$ có $d_{n}=\dfrac{3n}{n^{3}+2},\forall n\in \mathbb{N}^{*}$.
+
+		Ta có $n^{3}-3n+2=(n-1)^{2}(n+2)\ge0,\forall n\in \mathbb{N}^{*}\Rightarrow n^{3}+2\ge3n\Rightarrow0<\dfrac{3n}{n^{3}+2}\le1\Rightarrow\left(d_{n}\right)$ bị chặn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-33-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ biết $u_{n}=\dfrac{1}{2}+\dfrac{1}{2^{2}}+\dfrac{1}{3^{2}}+...+\dfrac{1}{n^{2}}$. Mệnh đề nào sau đây đúng?
+	\choice
+	{Dãy số $\left(u_{n}\right)$ bị chặn dưới}
+	{Dãy số $\left(u_{n}\right)$ bị chặn trên}
+	{\True Dãy số $\left(u_{n}\right)$ bị chặn}
+	{Dãy số $\left(u_{n}\right)$ không bị chặn}
+	\loigiai{
+		Xét $\dfrac{1}{k^{2}}<\dfrac{1}{(k-1)k}=\dfrac{1}{k-1}-\dfrac{1}{k},\forall\ge2$
+
+		Suy ra $u_{n}<\dfrac{1}{2}+\left(1-\dfrac{1}{2}\right)+\left(\dfrac{1}{2}-\dfrac{1}{3}\right)+\left(\dfrac{1}{3}-\dfrac{1}{4}\right)+\left(\dfrac{1}{5}-\dfrac{1}{6}\right)+...+\left(\dfrac{1}{n-1}-\dfrac{1}{n}\right)=\dfrac{3}{2}-\dfrac{1}{n}<\dfrac{3}{2}\Rightarrow0<u_{n}<\dfrac{3}{2},\forall n\in \mathbb{N}^{*}$
+
+		Vậy dãy số $\left(u_{n}\right)$ bị chặn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-34-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ biết $u_{n}=a\sin n+b\cos n$. Mệnh đề nào sau đây đúng?
+	\choice
+	{Dãy số $\left(u_{n}\right)$ không bị chặn}
+	{\True Dãy số $\left(u_{n}\right)$ bị chặn}
+	{Dãy số $\left(u_{n}\right)$ bị chặn dưới}
+	{Dãy số $\left(u_{n}\right)$ bị chặn trên}
+	\loigiai{
+		Xét $\left|u_{n}\right|=|a\sin n+b\cos n|\le|a|+|b|\Rightarrow-(|a|+|b|)\le u_{n}\le|a|+|b|$
+
+		Vậy dãy số $\left(u_{n}\right)$ bị chặn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B5-D2-35-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$, biết $\heva{&u=\sqrt{2}\\&u_{n+1}=\sqrt{2+u_{n}},n\in \mathbb{N}^{*}}$. Khẳng định nào sau đây đúng về dãy số $\left(u_{n}\right)$?
+	\choice
+	{Dãy số $\left(u_{n}\right)$ giảm và bị chặn}
+	{Dãy số $\left(u_{n}\right)$ giảm và không bị chặn}
+	{\True Dãy số $\left(u_{n}\right)$ tăng và bị chặn}
+	{Dãy số $\left(u_{n}\right)$ tăng và không bị chặn}
+	\loigiai{
+		Ta có $u_{1}=\sqrt{2};u_{2}=\sqrt{2+\sqrt{2}};u_{3}=\sqrt{2+\sqrt{2+\sqrt{2}}};...;u_{n}=\sqrt{2+\sqrt{2}+\sqrt{2+...+\sqrt{2}}}$
+
+		Do $u_{n+1}-u_{n}>0$ nên $\left(u_{n}\right)$ là dãy số tăng.
+
+		Lại có $\sqrt{2}<u_{n}\le2$ suy ra dãy số bị chặn.
+	}
+\end{ex}

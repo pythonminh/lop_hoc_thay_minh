@@ -1,0 +1,257 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 16. Giới hạn của hàm số · Tìm giới hạn hàm lượng giác
+% Số câu: 15
+
+\section{Tìm giới hạn hàm lượng giác}
+
+\begin{ex}
+	% ID: T11C5B16-D6-01-TN
+	% Mức: NB
+	Tìm giới hạn $B=\lim\limits_{x\to1} \dfrac{\tan(x-1)}{x-1}$ được kết quả là
+	\choice
+	{$+\infty$}
+	{0}
+	{$\dfrac{5}{2}$}
+	{\True 1}
+	\loigiai{
+		Ta có $B=\lim\limits_{x\to1} \dfrac{\tan(x-1)}{x-1}=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-02-TN
+	% Mức: NB
+	Tìm giới hạn $C=\lim\limits_{x\to0} \dfrac{\tan2x\cdot\sin5x}{x^{2}}$ được kết quả là
+	\choice
+	{\True 10}
+	{7}
+	{$\dfrac{5}{2}$}
+	{3}
+	\loigiai{
+		Ta có $C=\lim\limits_{x\to0} \dfrac{2\tan2x}{2x}\cdot\dfrac{5\sin5x}{5x}=10$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-03-TN
+	% Mức: TH
+	Tìm giới hạn $D=\lim\limits_{x\to0} \dfrac{\sin x-\tan x}{x^{3}}$ được kết quả là
+	\choice
+	{$+\infty$}
+	{\True $-\dfrac{1}{2}$}
+	{$\dfrac{5}{2}$}
+	{0}
+	\loigiai{
+		Ta có $D=\lim\limits_{x\to0} \dfrac{\sin x(\cos x-1)}{x^{3}\cos x}=-\lim\limits_{x\to0} \dfrac{2\sin x\cdot\sin^{2}\dfrac{x}{2}}{x^{3}\cos x}=-\dfrac{1}{2}\lim\limits_{x\to0} \dfrac{\sin x}{x}\left(\dfrac{\sin\dfrac{x}{2}}{\dfrac{x}{2}}\right)^{2}=-\dfrac{1}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-04-TN
+	% Mức: TH
+	Tìm giới hạn $A=\lim\limits_{x\to0} \dfrac{\cos3x-\cos4x}{\cos5x-\cos6x}$ được kết quả là
+	\choice
+	{$+\infty$}
+	{$-\infty$}
+	{\True $\dfrac{7}{11}$}
+	{0}
+	\loigiai{
+		Ta có $A=\lim\limits_{x\to0} \dfrac{\cos3x-\cos4x}{\cos5x-\cos6x}=\lim\limits_{x\to0} \dfrac{\sin\dfrac{7x}{2}\cdot\sin\dfrac{x}{2}}{\sin\dfrac{11x}{2}\cdot\sin\dfrac{x}{2}}=\lim\limits_{x\to0} \dfrac{\sin\dfrac{7x}{2}}{\sin\dfrac{11x}{2}}=\dfrac{7}{11}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-05-TN
+	% Mức: NB
+	Tìm giới hạn $B=\lim\limits_{x\to0} \dfrac{1-\sqrt[3]{1+2\sin2x}}{\sin3x}$ được kết quả là
+	\choice
+	{$+\infty$}
+	{$-\infty$}
+	{\True $-\dfrac{4}{9}$}
+	{0}
+	\loigiai{
+		Ta có $B=\lim\limits_{x\to0} \dfrac{1-\sqrt[3]{1+2\sin2x}}{\sin3x}=\lim\limits_{x\to0} \dfrac{-2\sin2x}{\sin3x\left(1+\sqrt[3]{1+2\sin2x}+\sqrt[3]{(1+2\sin2x)^{2}}\right)}=-\dfrac{4}{9}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-06-TN
+	% Mức: VD
+	Tìm giới hạn $C=\lim\limits_{x\to0} \dfrac{\sin^{2}2x}{\sqrt[3]{\cos x}-\sqrt[4]{\cos x}}$ được kết quả là
+	\choice
+	{$+\infty$}
+	{$-\infty$}
+	{\True $-96$}
+	{0}
+	\loigiai{
+		Ta có $C=\lim\limits_{x\to0} \dfrac{\sin^{2}2x}{\sqrt[3]{\cos x}-\sqrt[4]{\cos x}}=\lim\limits_{x\to0} \dfrac{\dfrac{\sin^{2}2x}{x^{2}}}{\dfrac{\sqrt[3]{\cos x}-1}{x^{2}}+\dfrac{1-\sqrt[4]{\cos x}}{x^{2}}}$;
+
+		$\lim\limits_{x\to0} \dfrac{1-\sqrt[3]{\cos x}}{x^{2}}=\lim\limits_{x\to0} \dfrac{1-\cos x}{x^{2}\left(1+\sqrt[3]{\cos2x}+\sqrt[3]{\cos^{2}2x}\right)}=\lim\limits_{x\to0} \dfrac{2\sin^{2}\dfrac{x}{2}}{x^{2}\left(1+\sqrt[3]{\cos2x}+\sqrt[3]{\cos^{2}2x}\right)}=\dfrac{1}{6}$;
+
+		$\lim\limits_{x\to0} \dfrac{1-\sqrt[4]{\cos x}}{x^{2}}=\lim\limits_{x\to0} \dfrac{(1-\cos x)}{x^{2}\left(1+\sqrt[4]{\cos x}\right)\left(1+\sqrt{\cos x}\right)}=\dfrac{1}{8}$;
+
+		$\lim\limits_{x\to0} \dfrac{\sin^{2}2x}{x^{2}}=4$.
+
+		Vậy $C=\dfrac{4}{-\dfrac{1}{6}+\dfrac{1}{8}}=-96$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-07-TN
+	% Mức: NB
+	Tìm giới hạn $D=\lim\limits_{x\to0} \dfrac{\sin^{4}2x}{\sin^{4}3x}$ được kết quả chính xác là
+	\choice
+	{$+\infty$}
+	{$-\infty$}
+	{\True $\dfrac{16}{81}$}
+	{0}
+	\loigiai{
+		Ta có $D=\lim\limits_{x\to0} \dfrac{\sin^{4}2x}{\sin^{4}3x}=\lim\limits_{x\to0} \dfrac{\dfrac{\sin^{4}2x}{x^{4}}}{\dfrac{\sin^{4}3x}{x^{2}}}=\dfrac{16}{81}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-08-TN
+	% Mức: TH
+	Tìm giới hạn $E=\lim\limits_{x\to0} \dfrac{1-\sin\left(\dfrac{\pi}{2}\cos x\right)}{\sin(\tan x)}$ được kết quả là
+	\choice
+	{$+\infty$}
+	{$-\infty$}
+	{$\dfrac{5}{2}$}
+	{\True 0}
+	\loigiai{
+		Ta có $E=\lim\limits_{x\to0} \dfrac{\dfrac{1-\sin\left(\dfrac{\pi}{2}\cos x\right)}{\tan x}}{\dfrac{\sin(\tan x)}{\tan x}}$ mà $\lim\limits_{x\to0} \dfrac{\sin(\tan x)}{\tan x}=1$.
+
+		Lại có $\lim\limits_{x\to0} \dfrac{1-\sin\left(\dfrac{\pi}{2}\cos x\right)}{\tan x}=\lim\limits_{x\to0} \dfrac{1-\cos\left[\dfrac{\pi}{2}(1-\cos x)\right]}{\tan x}=\lim\limits_{x\to0} \dfrac{2\sin^{2}\left(\dfrac{\pi\sin^{2}\dfrac{x}{2}}{2}\right)}{\tan x}$
+
+		$=\dfrac{\pi}{4}\lim\limits_{x\to0} \dfrac{\sin^{2}\left(\dfrac{\pi\sin^{2}\dfrac{x}{2}}{2}\right)}{\dfrac{\pi\sin^{2}\dfrac{x}{2}}{2}}\cdot\dfrac{\sin^{2}\dfrac{x}{2}}{\left(\dfrac{x}{2}\right)^{2}}\cdot x\cdot\dfrac{x}{\tan x}=0$.
+
+		Do đó $E=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-09-TN
+	% Mức: NB
+	Kết quả đúng của $\lim\limits_{x\to0} x^{2}\cos\dfrac{2}{nx}$ là
+	\choice
+	{không tồn tại}
+	{\True 0}
+	{1}
+	{$+\infty$}
+	\loigiai{
+		Ta có $0\le\left|\cos\dfrac{2}{nx}\right|\le1\Leftrightarrow0\le\left|x^{2}\cos\dfrac{2}{nx}\right|\le x^{2}$ mà $\lim\limits_{x\to0} x^{2}=0$ nên $\lim\limits_{x\to0} x^{2}\cos\dfrac{2}{nx}=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-10-TN
+	% Mức: VD
+	Kết quả đúng của $\lim\limits_{x\to+\infty} \dfrac{3x-5\sin2x+\cos^{2}x}{x^{2}+2}$ là
+	\choice
+	{1}
+	{\True 0}
+	{3}
+	{$-1$}
+	\loigiai{
+		Ta có $\lim\limits_{x\to+\infty} \dfrac{3x-5\sin2x+\cos^{2}x}{x^{2}+2}=\lim\limits_{x\to+\infty} \dfrac{6x-10\sin2x+\cos2x+1}{2x^{2}+4}$
+
+		$=\lim\limits_{x\to+\infty} \dfrac{6x+1}{2x^{2}+4}+\lim\limits_{x\to+\infty} \dfrac{-10\sin2x+\cos2x}{2x^{2}+4}=\lim\limits_{x\to+\infty} \dfrac{-10\sin2x+\cos2x}{2x^{2}+4}$.
+
+		Vì $-10\sin2x+\cos2x\le\sqrt{\left(10^{2}+1^{2}\right)\left(\sin^{2}2x+\cos^{2}2x\right)}=\sqrt{101}$ nên $0\le\left|\dfrac{-10\sin2x+\cos2x}{2x^{2}+4}\right|\le\dfrac{\sqrt{101}}{2x^{2}+4}$.
+
+		Lại có $\lim\limits_{x\to+\infty} \dfrac{\sqrt{101}}{2x^{2}+4}=0$ suy ra $\lim\limits_{x\to+\infty} \dfrac{-10\sin2x+\cos2x}{2x^{2}+4}=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-11-TN
+	% Mức: NB
+	Tìm giới hạn $L=\lim\limits_{x\to\frac{\pi}{2}} \dfrac{\cos x}{x-\dfrac{\pi}{2}}$ kết quả là
+	\choice
+	{$L=1$}
+	{\True $L=-1$}
+	{$L=0$}
+	{$L=\dfrac{\pi}{2}$}
+	\loigiai{
+		Ta có $L=\lim\limits_{x\to\frac{\pi}{2}} \dfrac{\cos x}{x-\dfrac{\pi}{2}}=\lim\limits_{x\to\frac{\pi}{2}} \dfrac{\sin\left(\dfrac{\pi}{2}-x\right)}{x-\dfrac{\pi}{2}}=-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-12-TN
+	% Mức: VD
+	Tìm giới hạn $H=\lim\limits_{x\to0} \dfrac{\sqrt[m]{\cos ax}-\sqrt[m]{\cos bx}}{\sin^{2}x}$ có kết quả là
+	\choice
+	{$+\infty$}
+	{$-\infty$}
+	{\True $\dfrac{b^{2}-a^{2}}{2m}$}
+	{0}
+	\loigiai{
+		$H=\lim\limits_{x\to0} \dfrac{\sqrt[m]{\cos ax}-\sqrt[m]{\cos bx}}{\sin^{2}x}=\lim\limits_{x\to0} \dfrac{\sqrt[m]{\cos ax}-1+1-\sqrt[m]{\cos bx}}{\sin^{2}x}$
+
+		$=\lim\limits_{x\to0} \dfrac{\cos ax-1}{\left[\left(\sqrt[m]{\cos ax}\right)^{m-1}+\left(\sqrt[m]{\cos ax}\right)^{m-2}+...+1\right]\sin^{2}x}-\lim\limits_{x\to0} \dfrac{\cos bx-1}{\left[\left(\sqrt[m]{\cos bx}\right)^{m-1}+\left(\sqrt[m]{\cos bx}\right)^{m-2}+...+1\right]\sin^{2}x}$
+
+		$=\lim\limits_{x\to0} \dfrac{2\sin^{2}\dfrac{bx}{2}}{\left[\left(\sqrt[m]{\cos bx}\right)^{m-1}+\left(\sqrt[m]{\cos bx}\right)^{m-2}+...+1\right]\sin^{2}x}-\lim\limits_{x\to0} \dfrac{2\sin^{2}\dfrac{ax}{2}}{\left[\left(\sqrt[m]{\cos ax}\right)^{m-1}+\left(\sqrt[m]{\cos ax}\right)^{m-2}+...+1\right]\sin^{2}x}$
+
+		$=\lim\limits_{x\to0} \dfrac{\dfrac{b^{2}}{2}\cdot\dfrac{\sin^{2}\dfrac{bx}{2}}{\dfrac{b^{2}x^{2}}{4}}}{\left[\left(\sqrt[m]{\cos bx}\right)^{m-1}+\left(\sqrt[m]{\cos bx}\right)^{m-2}+...+1\right]\dfrac{\sin^{2}x}{x^{2}}}-\lim\limits_{x\to0} \dfrac{\dfrac{a^{2}}{2}\cdot\dfrac{\sin^{2}\dfrac{ax}{2}}{\dfrac{a^{2}x^{2}}{4}}}{\left[\left(\sqrt[m]{\cos ax}\right)^{m-1}+\left(\sqrt[m]{\cos ax}\right)^{m-2}+...+1\right]\dfrac{\sin^{2}x}{x^{2}}}$
+
+		$=\dfrac{b^{2}-a^{2}}{2m}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-13-TN
+	% Mức: TH
+	Tìm giới hạn $M=\lim\limits_{x\to0} \dfrac{1-\sqrt[n]{\cos ax}}{x^{2}}$ có kết quả là
+	\choice
+	{$+\infty$}
+	{$-\infty$}
+	{\True $\dfrac{a^{2}}{2n}$}
+	{0}
+	\loigiai{
+		Ta có $M=\lim\limits_{x\to0} \dfrac{1-\sqrt[n]{\cos ax}}{x^{2}}=\lim\limits_{x\to0} \dfrac{1-\cos ax}{\left[\left(\sqrt[n]{\cos ax}\right)^{n-1}+\left(\sqrt[n]{\cos ax}\right)^{n-2}+...+1\right]x^{2}}$
+
+		$=\lim\limits_{x\to0} \dfrac{\dfrac{a^{2}}{2}\sin^{2}\dfrac{ax}{2}}{\left[\left(\sqrt[n]{\cos ax}\right)^{n-1}+\left(\sqrt[n]{\cos ax}\right)^{n-2}+...+1\right]\dfrac{a^{2}x^{2}}{4}}=\dfrac{a^{2}}{2n}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-14-TN
+	% Mức: VD
+	Kết quả giới hạn $M=\lim\limits_{x\to0} \dfrac{\sqrt[3]{1+3x}-\sqrt{1+2x}}{1-\cos2x}=-\dfrac{a}{b}$ trong đó $\dfrac{a}{b}$ là phân số tối giản $a;b>0$. Tổng $a+b$ bằng
+	\choice
+	{3}
+	{2}
+	{6}
+	{\True 5}
+	\loigiai{
+		Ta có $M=\lim\limits_{x\to0} \dfrac{\dfrac{\sqrt[3]{3x+1}-\sqrt{2x+1}}{x^{2}}}{\dfrac{1-\cos2x}{x^{2}}}=\lim\limits_{x\to0} \dfrac{\dfrac{\sqrt[3]{3x+1}-(x+1)+(x+1)-\sqrt{2x+1}}{x^{2}}}{\dfrac{2\sin^{2}x}{x^{2}}}$
+
+		$=\lim\limits_{x\to0} \dfrac{\dfrac{\sqrt[3]{3x+1}-x-1}{x^{2}}}{\dfrac{2\sin^{2}x}{x^{2}}}+\lim\limits_{x\to0} \dfrac{\dfrac{x+1-\sqrt{2x+1}}{x^{2}}}{\dfrac{2\sin^{2}x}{x^{2}}}$
+
+		$=\lim\limits_{x\to0} \dfrac{\dfrac{-x^{3}-3x^{2}}{x^{2}\left(\left(\sqrt[3]{3x+1}\right)^{2}+(x+1)\sqrt[3]{3x+1}+(x+1)^{2}\right)}}{\dfrac{2\sin^{2}x}{x^{2}}}+\lim\limits_{x\to0} \dfrac{\dfrac{x^{2}}{x^{2}\left(x+1+\sqrt{2x+1}\right)}}{\dfrac{2\sin^{2}x}{x^{2}}}$
+
+		$=\dfrac{-1}{2}+\dfrac{1}{4}=-\dfrac{1}{4}\Rightarrow a=1;b=4\Rightarrow a+b=5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B16-D6-15-TN
+	% Mức: TH
+	Cho hàm số $y=f(x)=\dfrac{2\sqrt{1+x}-\sqrt[3]{8-x}}{\sin3x}$. Kết quả giới hạn $\lim\limits_{x\to0} f(x)=\dfrac{a}{b}$, trong đó $\dfrac{a}{b}$ là phân số tối giản $a;b>0$. Tổng $a+b$ bằng
+	\choice
+	{\True 49}
+	{48}
+	{21}
+	{35}
+	\loigiai{
+		Ta có $\lim\limits_{x\to0} \dfrac{2\sqrt{1+x}-\sqrt[3]{8-x}}{\sin3x}=\lim\limits_{x\to0} \dfrac{2\sqrt{1+x}-2+2-\sqrt[3]{8-x}}{\sin3x}=\lim\limits_{x\to0} \dfrac{2\sqrt{1+x}-2}{\sin3x}+\lim\limits_{x\to0} \dfrac{2-\sqrt[3]{8-x}}{\sin3x}$
+
+		$=\lim\limits_{x\to0} \dfrac{\dfrac{2x}{1+\sqrt{1+x}}}{3x\dfrac{\sin3x}{3x}}+\lim\limits_{x\to0} \dfrac{\dfrac{x}{4+2\sqrt[3]{8-x}+\left(\sqrt[3]{8-x}\right)^{2}}}{3x\dfrac{\sin3x}{3x}}=\lim\limits_{x\to0} \dfrac{\dfrac{2}{1+\sqrt{1+x}}}{3\dfrac{\sin3x}{3x}}+\lim\limits_{x\to0} \dfrac{\dfrac{1}{4+2\sqrt[3]{8-x}+\left(\sqrt[3]{8-x}\right)^{2}}}{3\dfrac{\sin3x}{3x}}$
+
+		$=\dfrac{1}{3}+\dfrac{1}{36}=\dfrac{13}{36}=\dfrac{a}{b}\Rightarrow a+b=49$.
+	}
+\end{ex}

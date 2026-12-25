@@ -1,0 +1,141 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chuyên đề 1. Phép biến hình phẳng
+% Bài: Bài 5. Phép dời hình · Phân biệt phép biến hình, phép dời hình
+% Số câu: 6
+
+\section{Phân biệt phép biến hình, phép dời hình}
+
+\begin{bt}
+	% ID: T11CD1B5-D1-01-TL
+	% Mức: VD
+	Trong mặt phẳng tọa độ $Oxy$, phép biến hình nào sau đây là phép dời hình?
+
+	Phép biến hình $F_{1}$ biến mỗi điểm $M(x;y)$ thành điểm $M'(y;-x)$.
+
+	Phép biến hình $F_{2}$ biến mỗi điểm $M(x;y)$ thành điểm $M'(2x;y)$
+
+	Phép biến hình $F_{3}$ biến mỗi điểm $M(x;y)$ thành điểm $M'(3x+1;y-1)$
+	\loigiai{
+		Lấy hai điểm $M\left(x_{1};y_{1}\right),N\left(x_{2};y_{2}\right)$, ta có $MN=\sqrt{\left(x_{2}-x_{1}\right)^{2}+\left(y_{2}-y_{1}\right)^{2}}$.
+
+		a) Ảnh của $M$, $N$ qua phép biến hình $F_{1}$ lần lượt được $M'\left(y_{1};-x_{1}\right),N'\left(y_{2};-x_{2}\right)$.
+
+		Ta có $M'N'=\sqrt{\left(y_{2}-y_{1}\right)^{2}+\left(x_{1}-x_{2}\right)^{2}}=MN$.
+
+		Vậy phép biến hình $F_{1}$ là phép dời hình.
+
+		b) Xét ảnh của $M$, $N$ qua phép biến hình $F_{2}$ lần lượt là $M'\left(2x_{1};y_{1}\right),N'\left(2x_{2};y_{2}\right)$.
+
+		Ta có $M'N'=\sqrt{4\left(x_{2}-x_{1}\right)^{2}+\left(y_{2}-y_{1}\right)^{2}}$.
+
+		Để ý rằng, nếu $x_{1}\ne x_{2}$ thì $M'N'\ne MN$.
+
+		Vậy phép biến hình $F_{2}$ không là phép dời hình (vì có một số điểm không bảo toàn khoảng cách).
+
+		c) Xét ảnh của $M$, $N$ qua phép biến hình $F_{3}$ lần lượt được $M'\left(3x_{1}+1;y_{1}-1\right),N'\left(3x_{2}+1;y_{2}-1\right)$
+
+		Ta có $M'N'=\sqrt{9\left(x_{2}-x_{1}\right)^{2}+\left(y_{1}-y_{2}\right)^{2}}$
+
+		Nếu $x_{1}\ne x_{2}$ thì $M'N'\ne MN$.
+
+		Vậy phép biến hình $F_{3}$ không là phép dời hình (vì có một số điểm không bảo toàn khoảng cách).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11CD1B5-D1-02-TL
+	% Mức: VD
+	Trong mặt phẳng tọa độ $Oxy$, xét phép biến hình $F$ biến mỗi điểm $M(x;y)$ thành điểm $M'(x';y')$, trong đó $\heva{&x'=x\cos\alpha-y\sin\alpha+a\\&y'=x\sin\alpha+y\cos\alpha+b}$, với $\alpha, a, b$ là những số cho trước. Chứng minh $F$ là phép dời hình.
+	\loigiai{
+		Phép biến hình $F$ biến $M\left(x_{1};y_{1}\right)$ tương ứng thành $M'\left(x_{1}';y_{1}'\right)$, với $\heva{&x_{1}'=x_{1}\cos\alpha-y_{1}\sin\alpha+a\\&y_{1}'=x_{1}\sin\alpha+y_{1}\cos\alpha+b}$
+
+		Phép biến hình $F$ biến $N\left(x_{2};y_{2}\right)$ tương ứng thành $N'\left(x_{2}';y_{2}'\right)$, với $\heva{&x_{2}'=x_{2}\cos\alpha-y_{2}\sin\alpha+a\\&y_{2}'=x_{2}\sin\alpha+y_{2}\cos\alpha+b}$
+
+		Ta có: $MN=\sqrt{\left(x_{2}-x_{1}\right)^{2}+\left(y_{2}-y_{1}\right)^{2}}$.
+
+		$\begin{aligned}&M'N'=\sqrt{\left(x_{2}'-x_{1}'\right)^{2}+\left(y_{2}'-y_{1}'\right)^{2}}\\&=\sqrt{\left[\left(x_{2}-x_{1}\right)\cos\alpha-\left(y_{2}-y_{1}\right)\sin\alpha\right]^{2}+\left[\left(x_{2}-x_{1}\right)\sin\alpha+\left(y_{2}-y_{1}\right)\cos\alpha\right]^{2}}\\&=\sqrt{\left(x_{2}-x_{1}\right)^{2}\cos^{2}\alpha+\left(y_{2}-y_{1}\right)^{2}\sin^{2}\alpha+\left(x_{2}-x_{1}\right)^{2}\sin^{2}\alpha+\left(y_{2}-y_{1}\right)^{2}\cos^{2}\alpha}\\&=\sqrt{\left(x_{2}-x_{1}\right)^{2}\left(\cos^{2}\alpha+\sin^{2}\alpha\right)+\left(y_{2}-y_{1}\right)^{2}\left(\cos^{2}\alpha+\sin^{2}\alpha\right)}\\&=\sqrt{\left(x_{2}-x_{1}\right)^{2}+\left(y_{2}-y_{1}\right)^{2}}=MN\end{aligned}$
+
+		Vậy phép biến hình $F$ là phép dời hình.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11CD1B5-D1-03-TN
+	% Mức: NB
+	Phép biến hình $F$ là phép dời hình thì:
+	\choice
+	{$F$ biến đường thẳng thành đường thẳng song song với nó}
+	{$F$ biến đường thẳng thành chính nó}
+	{$F$ biến đường thẳng thành đường thẳng cắt nó}
+	{\True $F$ biến tam giác thành tam giác bằng nó}
+	\loigiai{
+		Phép dời hình bảo toàn khoảng cách nên biến tam giác thành tam giác bằng nó.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B5-D1-04-TN
+	% Mức: TH
+	Giả sử phép dời hình $F$ biến $\Delta ABC$ thành $\Delta A'B'C'$. Xét các mệnh đề sau:
+
+	Trọng tâm $\Delta ABC$ biến thành trọng tâm $\Delta A'B'C'$.
+
+	Trực tâm $\Delta ABC$ biến thành trực tâm $\Delta A'B'C'$.
+
+	Tâm đường tròn ngoại tiếp, nội tiếp $\Delta ABC$ lần lượt biến thành tâm đường tròn ngoại tiếp, nội tiếp $\Delta A'B'C'$.
+
+	Số mệnh đề đúng trong 3 mệnh đề trên là:
+	\choice
+	{0}
+	{1}
+	{2}
+	{\True 3}
+	\loigiai{
+		Phép dời hình biến tam giác thành tam giác bằng nó, bảo toàn quan hệ vuông góc, trung điểm và độ dài.
+
+		Do đó trọng tâm, trực tâm, tâm đường tròn ngoại tiếp, nội tiếp lần lượt biến thành các điểm tương ứng. Cả 3 mệnh đề đều đúng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B5-D1-05-TN
+	% Mức: NB
+	Hãy tìm khẳng định \textbf{sai} trong các khẳng định sau:
+	\choice
+	{Phép tịnh tiến là phép dời hình}
+	{Phép đồng nhất là phép dời hình}
+	{Phép quay là phép dời hình}
+	{\True Phép vị tự là phép dời hình}
+	\loigiai{
+		Phép vị tự tỉ số $k$ với $|k|\ne1$ làm thay đổi khoảng cách nên không phải là phép dời hình.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11CD1B5-D1-06-TN
+	% Mức: VD
+	Xét hai phép biến hình sau:
+
+	(1) Phép biến hình $F_{1}$ biến mỗi điểm $M(x;y)$ thành điểm $M'(-y;x)$.
+
+	Phép biến hình $F_{2}$ biến mỗi điểm $M(x;y)$ thành điểm $M'(2x;2y)$
+
+	Phép biến hình nào trong hai phép biến hình trên là phép dời hình?
+	\choice
+	{\True Chỉ phép biến hình (1)}
+	{Chỉ phép biến hình (2)}
+	{Cả hai phép biến hình (1) và (2)}
+	{Cả hai phép biến hình (1) và (2) đều không là phép dời hình}
+	\loigiai{
+		Lấy hai điểm $A\left(x_{1};y_{1}\right),B\left(x_{2};y_{2}\right)$ bất kì trong mặt phẳng.
+
+		Xét $\heva{&F_{1}(A)=A_{1}\left(-y_{1};x_{1}\right)\\&F_{1}(B)=B_{1}\left(-y_{2};x_{2}\right)}\Rightarrow\heva{&\overrightarrow{AB}=\left(x_{2}-x_{1};y_{2}-y_{1}\right)\\&\overrightarrow{A_{1}B_{1}}=\left(y_{1}-y_{2};x_{2}-x_{1}\right)}\Rightarrow\heva{&AB=\sqrt{\left(x_{2}-x_{1}\right)^{2}+\left(y_{2}-y_{1}\right)^{2}}\\&A_{1}B_{1}=\sqrt{\left(y_{1}-y_{2}\right)^{2}+\left(x_{2}-x_{1}\right)^{2}}}$
+
+		Suy ra $A_{1}B_{1}=AB\Rightarrow F_{1}$ là phép dời hình.
+
+		Xét $\heva{&F_{2}(A)=A_{2}\left(2x_{1};2y_{1}\right)\\&F_{2}(B)=B_{2}\left(2x_{2};2y_{2}\right)}\Rightarrow\heva{&\overrightarrow{AB}=\left(x_{2}-x_{1};y_{2}-y_{1}\right)\\&\overrightarrow{A_{2}B_{2}}=\left(2x_{2}-2x_{1};2y_{2}-2y_{1}\right)}\Rightarrow\heva{&AB=\sqrt{\left(x_{2}-x_{1}\right)^{2}+\left(y_{2}-y_{1}\right)^{2}}\\&A_{2}B_{2}=\sqrt{4\left(x_{2}-x_{1}\right)^{2}+4\left(y_{2}-y_{1}\right)^{2}}}$
+
+		Khi $x_{1}\ne x_{2}$ hoặc $y_{1}\ne y_{2}$ thì $F_{2}$ không là phép dời hình.
+	}
+\end{ex}

@@ -1,0 +1,261 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 15. Giới hạn của dãy số · Câu hỏi từ đề kiểm tra
+% Số câu: 17
+
+\section{Câu hỏi từ đề kiểm tra}
+
+\begin{ex}
+	% ID: T11C5B15-D4-01-TN
+	% Mức: NB
+	Giá trị $\lim\dfrac{1+19n}{18n+19}=\dfrac{a}{b}$ với $a;b\in\mathbb{Z}$ và $\dfrac{a}{b}$ tối giản. Khi đó $a+b$ bằng
+	\choice
+	{\True 37}
+	{12}
+	{1}
+	{27}
+	\loigiai{
+		$\lim\dfrac{1+19n}{18n+19}=\lim\dfrac{\dfrac1n+19}{18+\dfrac{19}{n}}=\dfrac{19}{18}$. Vậy $a+b=37$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-02-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$ có số hạng đầu $u_{1}=2$ và công sai $d=3$. Giá trị $\lim\dfrac{n}{u_{n}}$ bằng
+	\choice
+	{2}
+	{$\dfrac{1}{2}$}
+	{3}
+	{\True $\dfrac{1}{3}$}
+	\loigiai{
+		$u_n=2+3(n-1)=3n-1$.
+
+		$\lim\dfrac{n}{u_n}=\lim\dfrac{n}{3n-1}=\dfrac13$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-03-TN
+	% Mức: NB
+	Giá trị của $\lim\dfrac{2n^{2}-3}{1-2n^{2}}$ bằng
+	\choice
+	{1}
+	{2}
+	{\True $-1$}
+	{0}
+	\loigiai{
+		$\lim\dfrac{2n^2-3}{1-2n^2}=\lim\dfrac{2-\dfrac{3}{n^2}}{\dfrac{1}{n^2}-2}=-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-04-TN
+	% Mức: NB
+	Giá trị $\lim\dfrac{n\sqrt{1+3+5+...+(2n-1)}}{2n^{2}+1}$ bằng
+	\choice
+	{\True $\dfrac{1}{2}$}
+	{$+\infty$}
+	{1}
+	{$-\infty$}
+	\loigiai{
+		$1+3+5+\ldots+(2n-1)=\dfrac{n(1+2n-1)}{2}=n^2$.
+
+		Giới hạn cần tính là $\lim\dfrac{n\cdot n}{2n^2+1}=\dfrac12$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-05-TN
+	% Mức: TH
+	Có tất cả bao nhiêu giá trị nguyên của tham số $a$ thuộc khoảng (0; 2019) để $\lim\sqrt{\dfrac{9^{n}+3^{n+1}}{5^{n}+9^{n+a}}}\le\dfrac{1}{2187}$?
+	\choice
+	{2018}
+	{\True 2012}
+	{2019}
+	{2011}
+	\loigiai{
+		$\lim\sqrt{\dfrac{9^n+3^{n+1}}{5^n+9^{n+a}}}=\lim\sqrt{\dfrac{1+3\cdot\left(\dfrac13\right)^n}{\left(\dfrac59\right)^n+9^a}}=\dfrac{1}{3^a}$.
+
+		$\dfrac{1}{3^a}\le\dfrac{1}{2187}=\dfrac{1}{3^7}\Leftrightarrow a\ge7$.
+
+		Với $a$ nguyên thuộc $(0;2019)$ ta có $7\le a\le2018$, gồm $2012$ giá trị.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-06-TN
+	% Mức: TH
+	Khẳng định nào sau đây là \textbf{đúng}?
+	\choice
+	{\True $\lim\dfrac{2n^{2}+n-1}{3-2n}=-\infty$}
+	{$\lim\left(3n^{2}-n^{3}+1\right)=+\infty$}
+	{$\lim\dfrac{1-3n}{2n+5}=\dfrac{1}{2}$}
+	{$\lim2^{n}=0$}
+	\loigiai{
+		$\lim\dfrac{2n^2+n-1}{3-2n}=\lim n\cdot\dfrac{2+\dfrac1n-\dfrac{1}{n^2}}{\dfrac3n-2}=-\infty$ nên khẳng định đầu tiên đúng.
+
+		Các kết quả đúng của ba giới hạn còn lại: $\lim(3n^2-n^3+1)=-\infty$; $\lim\dfrac{1-3n}{2n+5}=-\dfrac32$; $\lim2^n=+\infty$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-07-TN
+	% Mức: NB
+	Giá trị của $a$ để $\lim\left(\sqrt{n^{2}-4n+7}+a-n\right)=0$ là
+	\choice
+	{$a=3$}
+	{$a=1$}
+	{\True $a=2$}
+	{$a=0$}
+	\loigiai{
+		$\lim\left(\sqrt{n^2-4n+7}-n\right)=\lim\dfrac{-4n+7}{\sqrt{n^2-4n+7}+n}=-2$.
+
+		Do đó $-2+a=0\Leftrightarrow a=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-08-TN
+	% Mức: NB
+	Giá trị tổng $P=1+\dfrac{1}{2}+\dfrac{1}{4}+...+\dfrac{1}{2^{n}}+$... bằng
+	\choice
+	{$+\infty$}
+	{1}
+	{$\dfrac{1}{2}$}
+	{\True 2}
+	\loigiai{
+		Đây là tổng của cấp số nhân lùi vô hạn với $u_1=1$, $q=\dfrac12$: $P=\dfrac{1}{1-\dfrac12}=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-09-TN
+	% Mức: NB
+	Giá trị $\lim\dfrac{\sqrt{4n^{2}+1}-\sqrt{n+2}}{2n-3}$ bằng
+	\choice
+	{$\dfrac{3}{2}$}
+	{2}
+	{\True 1}
+	{$+\infty$}
+	\loigiai{
+		$\lim\dfrac{\sqrt{4n^2+1}-\sqrt{n+2}}{2n-3}=\lim\dfrac{\sqrt{4+\dfrac{1}{n^2}}-\sqrt{\dfrac1n+\dfrac{2}{n^2}}}{2-\dfrac3n}=\dfrac22=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-10-TN
+	% Mức: NB
+	Khẳng định nào sau đây sai?
+	\choice
+	{$\lim\dfrac{3}{n+1}=0$}
+	{\True $\lim(-2)^{n}=+\infty$}
+	{$\lim\left(\sqrt{n^{2}+2n+3}-n\right)=1$}
+	{$\lim\dfrac{1}{2^{n}}=0$}
+	\loigiai{
+		Dãy số $(-2)^n$ có các số hạng đổi dấu liên tiếp và trị tuyệt đối tăng vô hạn nên không có giới hạn. Khẳng định $\lim(-2)^n=+\infty$ là sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-11-TN
+	% Mức: NB
+	Biết $\lim\dfrac{(1-2n)^{3}}{an^{3}+2}=4$ với $a$ là tham số. Khi đó $a$ bằng
+	\choice
+	{$-4$}
+	{$-6$}
+	{\True $-2$}
+	{0}
+	\loigiai{
+		$\lim\dfrac{(1-2n)^3}{an^3+2}=\lim\dfrac{\left(\dfrac1n-2\right)^3}{a+\dfrac{2}{n^3}}=\dfrac{-8}{a}=4\Leftrightarrow a=-2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-12-TN
+	% Mức: NB
+	Giá trị $\lim\dfrac{2n(3-n)+1}{1+3+5+...+(2n-1)}$ bằng
+	\choice
+	{2}
+	{1}
+	{\True $-2$}
+	{$-3$}
+	\loigiai{
+		$1+3+5+\ldots+(2n-1)=n^2$.
+
+		$\lim\dfrac{2n(3-n)+1}{n^2}=\lim\left(-2+\dfrac6n+\dfrac{1}{n^2}\right)=-2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-13-TN
+	% Mức: TH
+	Một hình gồm các khối cầu xếp chồng lên nhau tạo thành một cột thẳng đứng. Biết rằng mỗi khối cầu có bán kính gấp đôi bán kính của khối cầu nằm ngay trên nó và bán kính khối cầu dưới cùng là $50\ \mathrm{cm}$. Hỏi mệnh đề nào sau đây là đúng?
+	\choice
+	{Chiều cao của mô hình không quá $1{,}5$ mét}
+	{Chiều cao của mô hình tối đa là 2 mét}
+	{\True Chiều cao của mô hình dưới 2 mét}
+	{Mô hình có thể đạt được chiều cao tùy ý}
+	\loigiai{
+		Đường kính các khối cầu tính từ dưới lên là $100$; $50$; $25$; … (cm), lập thành cấp số nhân lùi vô hạn với $u_1=100$, $q=\dfrac12$.
+
+		Chiều cao của mô hình luôn nhỏ hơn $\dfrac{100}{1-\dfrac12}=200$ cm $=2$ m.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-14-TN
+	% Mức: NB
+	Cho dãy số $u_{n}=n\left(\sqrt{n^{2}+1}-n\right)$. Khi đó $\lim u_{n}$ bằng
+	\choice
+	{\True $\dfrac{1}{2}$}
+	{0}
+	{1}
+	{$+\infty$}
+	\loigiai{
+		$u_n=\dfrac{n}{\sqrt{n^2+1}+n}=\dfrac{1}{\sqrt{1+\dfrac{1}{n^2}}+1}\to\dfrac12$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-15-TN
+	% Mức: NB
+	Giá trị của $\lim\left(\sqrt{n^{2}+6n}-n\right)$ bằng
+	\choice
+	{1}
+	{$+\infty$}
+	{$-\infty$}
+	{\True 3}
+	\loigiai{
+		$\lim\left(\sqrt{n^2+6n}-n\right)=\lim\dfrac{6n}{\sqrt{n^2+6n}+n}=\lim\dfrac{6}{\sqrt{1+\dfrac6n}+1}=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-16-TN
+	% Mức: NB
+	Giá trị $\lim\dfrac{n-2}{3n+1}$ bằng
+	\choice
+	{$-2$}
+	{1}
+	{\True $\dfrac{1}{3}$}
+	{$-\dfrac{1}{3}$}
+	\loigiai{
+		$\lim\dfrac{n-2}{3n+1}=\lim\dfrac{1-\dfrac2n}{3+\dfrac1n}=\dfrac13$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B15-D4-17-TN
+	% Mức: NB
+	Giá trị $\lim\left[\sqrt{n}\left(\sqrt{n+1}-\sqrt{n-1}\right)\right]$ bằng
+	\choice
+	{$-1$}
+	{0}
+	{\True 1}
+	{$+\infty$}
+	\loigiai{
+		$\sqrt n\left(\sqrt{n+1}-\sqrt{n-1}\right)=\dfrac{2\sqrt n}{\sqrt{n+1}+\sqrt{n-1}}=\dfrac{2}{\sqrt{1+\dfrac1n}+\sqrt{1-\dfrac1n}}\to1$.
+	}
+\end{ex}

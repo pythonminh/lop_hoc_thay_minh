@@ -1,0 +1,644 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 17. Hàm số liên tục · Hàm số liên tục tại một điểm, trên một tập
+% Số câu: 33
+
+\section{Hàm số liên tục tại một điểm, trên một tập}
+
+\begin{bt}
+	% ID: T11C5B17-D1-01-TL
+	% Mức: TH
+	Cho hàm số $f(x)-\heva{&\dfrac{x-3}{\sqrt{2x+3}-3} \text{ khi }x<3\\&(x-1)^{2} \text{ khi }x\ge3}$. Xét tính liên tục của hàm số tại điểm $x=3$
+	\loigiai{
+		Ta có $\lim\limits_{x\to3^{+}} f(x)=\lim\limits_{x\to3^{+}} (x-1)^{2}=4$
+
+		$\lim\limits_{x\to3^{-}} =\lim\limits_{x\to3^{-}} \dfrac{x-3}{\sqrt{2x+3}-3}=\lim\limits_{x\to3^{-}} \dfrac{\sqrt{2x+3}+3}{2}=3$
+
+		Do đó $\lim\limits_{x\to3^{-}} f(x)\ne\lim\limits_{x\to3^{+}} f(x)$
+
+		Vậy hàm số gián đoạn tại $x=3$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C5B17-D1-02-TL
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\dfrac{\sqrt[3]{4x}-2}{x-2}, \text{ khi }x\ne2\\&a, \text{ khi }x=2}$. Tìm $a$ để hàm số liên tục tại điểm $x=2$
+	\loigiai{
+		Hàm số xác định trên $\mathbb{R}$
+
+		Ta có $f(2)=a$ và $\lim\limits_{x\to2} f(x)=\lim\limits_{x\to2} \dfrac{\sqrt[3]{4x}-2}{x-2}=\lim\limits_{x\to2} \dfrac{4}{\sqrt[3]{(4x)^{2}}+2\sqrt[3]{4x}+4}=\dfrac{1}{3}$
+
+		Vậy để hàm số liên tục tại điểm $x=2$ thì $\lim\limits_{x\to2} f(x)=f(2)\Leftrightarrow a=\dfrac{1}{3}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C5B17-D1-03-TL
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\dfrac{x^{4}-5x^{2}+4}{x^{3}+1} \text{ khi }x<-1\\&m^{2}x^{2}+2mx-5 \text{ khi }x\ge-1}$
+
+	Tìm $m$ để hàm số liên tục tại điểm $x=-1$
+	\loigiai{
+		Hàm số xác định trên $\mathbb{R}$
+
+		Ta có: $\lim\limits_{x\to-1^{-}} f(x)=\lim\limits_{x\to-1^{-}} \dfrac{x^{4}-5x^{2}+4}{x^{3}+1}=\lim\limits_{x\to-1^{-}} \dfrac{(x-1)\left(x^{2}-4\right)}{x^{2}-x+1}=2$
+
+		$\lim\limits_{x\to-1^{+}} f(x)=\lim\limits_{x\to-1^{+}} \left(m^{2}x^{2}+2mx-5\right)=m^{2}-2m-5=f(-1)$
+
+		Hàm số liên tục tại $x=-1$ khi và chỉ khi
+
+		$\lim\limits_{x\to-1^{+}} f(x)=\lim\limits_{x\to-1^{-}} f(x)=f(-1)$ $\Leftrightarrow m^{2}-2m-5=2\Rightarrow m=1\pm\sqrt{2}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C5B17-D1-04-TL
+	% Mức: VD
+	Cho hàm số $f(x)=\heva{&\dfrac{x^{2}-1}{x+1}, \text{ khi }x\ne-1\\&2, \text{ khi }x=-1}$
+
+	Xét tính liên tục của hàm số trên toàn bộ tập xác định
+	\loigiai{
+		Hàm số xác định trên $D=\mathbb{R}$
+
+		Với $x\ne-1$ thì $f(x)=\dfrac{x^{2}-1}{x+1}=x-1$ là hàm số liên tục trên tập xác định.
+
+		Do đó hàm số liên tục trên $(-\infty;-1)$ và $(-1;+\infty)$
+
+		Với $x=-1$ ta có $\lim\limits_{x\to-1} f(x)=\lim\limits_{x\to-1} \dfrac{x^{2}-1}{x+1}=\lim\limits_{x\to-1} (x-1)=-2$
+
+		Vì $f(-1)=2\ne\lim\limits_{x\to-1} f(x)$
+
+		Vậy hàm số liên tục trên các khoảng $(-\infty;-1)$ và $(-1;+\infty)$; hàm số không liên tục tại điểm $x=-1$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C5B17-D1-05-TL
+	% Mức: VD
+	Cho hàm số $f(x)=\heva{&\dfrac{a^{2}(x-2)}{\sqrt{x+2}-2} \text{ khi }x>2\\&(1-a)x \text{ khi }x\le2}$
+
+	Tìm $a$ để hàm số liên tục trên tập xác định.
+	\loigiai{
+		Hàm số xác định trên $\mathbb{R}$
+
+		Với $x>2$ ta có $f(x)=\dfrac{a^{2}(x-2)}{\sqrt{x+2}-2}$ là hàm số liên tục trên từng khoảng xác định.
+
+		Do đó hàm số $f(x)$ liên tục trên $(2;+\infty)$
+
+		Với $x<2$ ta có $f(x)=(1-a)x$ là hàm số liên tục trên tập xác định. Do đó hàm số $f(x)$ liên tục trên $(-\infty;2)$
+
+		Với $x=2$ ta có $\lim\limits_{x\to2^{-}} f(x)=\lim\limits_{x\to2^{-}} (1-a)x=2(1-a)=f(2)$
+
+		$\lim\limits_{x\to2^{+}} f(x)=\lim\limits_{x\to2^{+}} \dfrac{a^{2}(x-2)}{\sqrt{x+2}-2}=\lim\limits_{x\to2^{+}} a^{2}\left(\sqrt{x+2}+2\right)=4a^{2}$
+
+		Hàm số liên tục trên $\mathbb{R}$ khi và chỉ khi hàm số liên tục tại $x=2$, nên
+
+		$\lim\limits_{x\to2^{-}} f(x)=\lim\limits_{x\to2^{+}} f(x)\Leftrightarrow4a^{2}=2(1-a)\Leftrightarrow\hoac{&a=-1\\&a=\dfrac{1}{2}}$
+
+		Vậy $a=-1;a=\dfrac{1}{2}$ là những giá trị cần tìm.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C5B17-D1-06-TN
+	% Mức: NB
+	Hàm số có đồ thị như hình bên gián đoạn tại điểm có hoành độ bằng bao nhiêu?
+	\begin{center}\includegraphics[width=0.40\textwidth]{images/t11-d3-image3.png}\end{center}
+	\choice
+	{0}
+	{\True 1}
+	{2}
+	{3}
+	\loigiai{
+		Dựa vào hình vẽ đồ thị ta thấy hàm số gián đoạn tại điểm $x=1$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-07-TN
+	% Mức: NB
+	Cho hàm số $y=f(x)$ có đồ thị như hình bên. Chọn khẳng định đúng.
+	\begin{center}\includegraphics[width=0.41\textwidth]{images/t11-d3-image4.png}\end{center}
+	\choice
+	{Hàm số liên tục trên $\mathbb{R}$}
+	{Hàm số liên tục trên $(-\infty;4)$}
+	{Hàm số liên tục trên $(1;+\infty)$}
+	{\True Hàm số liên tục trên $(1;4)$}
+	\loigiai{
+		Dựa vào hình vẽ đồ thị ta thấy hàm số liên tục trên $(1;4)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-08-TN
+	% Mức: NB
+	Hàm số $f(x)=\dfrac{x^{2}+1}{x^{2}+5x+6}$ liên tục trên khoảng nào sau đây?
+	\choice
+	{$(-\infty;3)$}
+	{\True $(2;2019)$}
+	{$(-3;2)$}
+	{$(-3;+\infty)$}
+	\loigiai{
+		Điều kiện xác định của hàm số $x^{2}+5x+6\ne0\Leftrightarrow\heva{&x\ne-2\\&x\ne-3}$
+
+		Do đó hàm số đã cho gián đoạn tại điểm có hoành độ bằng $-2$ và $-3$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-09-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&3x+2 \text{ khi }x<-1\\&x^{2}-1 \text{ khi }x\ge-1}$. Khẳng định nào sau đây đúng?
+	\choice
+	{$f(x)$ liên tục trên $\mathbb{R}$}
+	{$f(x)$ liên tục trên $(-\infty;-1]$}
+	{\True $f(x)$ liên tục trên $[-1;+\infty)$}
+	{$f(x)$ liên tục tại $x=-1$}
+	\loigiai{
+		Hàm số xác định trên $\mathbb{R}$
+
+		Ta có: $f(-1)=0;\lim\limits_{x\to-1^{+}} f(x)=\lim\limits_{x\to-1^{+}} \left(x^{2}-1\right)=0,\lim\limits_{x\to-1^{-}} f(x)=\lim\limits_{x\to-1^{-}} (3x+2)=-1$
+
+		Suy ra $f(-1)=\lim\limits_{x\to-1^{+}} f(x)\ne\lim\limits_{x\to-1^{-}} f(x)$
+
+		Vậy hàm số đã cho liên tục trên nửa khoảng $[-1;+\infty)$ và khoảng $(-\infty;-1)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-10-TN
+	% Mức: TH
+	Giá trị của $a$ để các hàm số $f(x)=\heva{&x+2a \text{ khi }x<0\\&x^{2}+x+1 \text{ khi }x\ge0}$ liên tục tại $x=0$ bằng
+	\choice
+	{\True $\dfrac{1}{2}$}
+	{$\dfrac{1}{4}$}
+	{0}
+	{1}
+	\loigiai{
+		Hàm số xác định trên $\mathbb{R}$
+
+		Ta có: $f(0)=1,\lim\limits_{x\to0^{+}} f(x)=\lim\limits_{x\to0^{+}} \left(x^{2}+x+1\right)=1$
+
+		Hàm số đã cho liên tục tại điểm $x=0$ khi và chỉ khi $\lim\limits_{x\to0^{-}} f(x)=\lim\limits_{x\to0^{-}} (x+2a)=1\Leftrightarrow a=\dfrac{1}{2}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-11-TN
+	% Mức: TH
+	Cho hàm số $y=f(x)=\heva{&2x^{2}-2 \text{ khi }x\ge1\\&\dfrac{2x-a}{x^{2}+1} \text{ khi }x<1}$. Giá trị của $a$ để hàm số liên tục tại $x_{0}=1$ là
+	\choice
+	{1}
+	{\True 2}
+	{3}
+	{4}
+	\loigiai{
+		Hàm số xác định trên $\mathbb{R}$
+
+		Ta có: $f(1)=0,\lim\limits_{x\to1^{+}} f(x)=\lim\limits_{x\to1^{+}} \left(2x^{2}-2\right)=0$
+
+		Hàm số đã cho liên tục tại điểm $x_{0}=1$ khi và chỉ khi $\lim\limits_{x\to1^{-}} f(x)=\lim\limits_{x\to1^{-}} \left(\dfrac{2x-a}{x^{2}+1}\right)=0\Leftrightarrow a=2$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-12-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&(x+1)^{2}, x>1\\&x^{2}+3, x<1\\&k^{2}, x=1}$. Tìm $k$ để $f(x)$ gián đoạn tại $x=1$
+	\choice
+	{\True $k\ne\pm2$}
+	{$k\ne2$}
+	{$k\ne-2$}
+	{$k\ne\pm1$}
+	\loigiai{
+		Hàm số xác định trên $\mathbb{R}$
+
+		Ta có: $\lim\limits_{x\to1^{+}} f(x)=\lim\limits_{x\to1^{+}} (x+1)^{2}=4,\lim\limits_{x\to1^{-}} f(x)=\lim\limits_{x\to1^{-}} \left(x^{2}+3\right)=4$
+
+		Vậy hàm số đã cho gián đoạn tại $x=1$ khi và chỉ khi $f(1)\ne4\Leftrightarrow k^{2}\ne4\Leftrightarrow k\ne\pm2$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-13-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\sqrt{x^{4}-4}$. Tìm khẳng định đúng trong các khẳng định sau:
+
+	$(I)$ $f(x)$ liên tục tại $x=2$
+
+	$(II)$ $f(x)$ gián đoạn tại $x=2$
+
+	$(III)$ $f(x)$ liên tục trên đoạn $[-2;2]$
+	\choice
+	{Chỉ $(I)$ và $(III)$}
+	{\True Chỉ $(I)$}
+	{Chỉ $(II)$}
+	{Chỉ $(II)$ và $(III)$}
+	\loigiai{
+		Điều kiện xác định: $x^{4}-4\ge0\Leftrightarrow x^{2}\ge2\Leftrightarrow\hoac{&x\ge\sqrt{2}\\&x\le-\sqrt{2}}$.
+
+		Vì $2>\sqrt{2}$ và $\lim\limits_{x\to2} f(x)=\lim\limits_{x\to2} \sqrt{x^{4}-4}=\sqrt{12}=f(2)$ nên hàm số liên tục tại $x=2$. Do đó (I) đúng, (II) sai.
+
+		Hàm số không xác định trên khoảng $(-\sqrt{2};\sqrt{2})\subset[-2;2]$ nên (III) sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-14-TN
+	% Mức: TH
+	Tìm khẳng định đúng trong các khẳng định sau
+
+	$(I)$ $f(x)=x^{5}-3x^{2}+1$ liên tục trên $\mathbb{R}$
+
+	$(II)$ $f(x)=\dfrac{1}{\sqrt{x^{2}-1}}$ liên tục trên $(-1;1)$
+
+	$(III)$ $f(x)=\sqrt{x-2}$ liên tục trên $[2;+\infty)$
+	\choice
+	{\True Chỉ $(I)$ và $(III)$}
+	{Chỉ $(I)$}
+	{Chỉ $(II)$}
+	{Chỉ $(II)$ và $(III)$}
+	\loigiai{
+		$(I)$ $f(x)=x^{5}-3x^{2}+1$ là hàm số có tập xác định trên $\mathbb{R}$. Do đó hàm số $f(x)$ liên tục trên $\mathbb{R}$
+
+		$(II)$ $f(x)=\dfrac{1}{\sqrt{x^{2}-1}}$ có tập xác định $D=(-\infty;-1)\cup(1;+\infty)$.
+
+		Do đó $f(x)$ gián đoạn trên khoảng $(-1;1)$
+
+		$(III)$ Hàm số $f(x)=\sqrt{x-2}$ có tập xác định $D=[2;+\infty)$
+
+		Ta có: $f(2)=\lim\limits_{x\to2^{+}} f(x)=\lim\limits_{x\to2^{+}} \sqrt{x-2}=0$. Do đó hàm số liên tục trên $[2;+\infty)$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-15-TN
+	% Mức: TH
+	Tìm khẳng định đúng trong các khẳng định sau:
+
+	$(I)$ $f(x)=\dfrac{\sqrt{x+1}}{x-1}$ liên tục với mọi $x\ne1$
+
+	$(II)$ $f(x)=\sin x$ liên tục trên $\mathbb{R}$
+
+	$(III)$ $f(x)=\dfrac{|x|}{x}$ liên tục tại $x=1$
+	\choice
+	{Chỉ $(I)$ đúng}
+	{Chỉ $(I)$ và $(II)$}
+	{Chỉ $(I)$ và $(III)$}
+	{\True Chỉ $(II)$ và $(III)$}
+	\loigiai{
+		$(I)$ $f(x)=\dfrac{\sqrt{x+1}}{x-1}$ có tập xác định $D=(-1;+\infty)$. Do đó $(I)$ sai
+
+		$(II)$ $f(x)=\sin x$ có tập xác định $D=\mathbb{R}$. Do đó $f(x)$ liên tục trên $\mathbb{R}$
+
+		$(III)$ $f(x)=\dfrac{|x|}{x}$ có tập xác định $D=\mathbb{R}\setminus\{0\}$. Do đó $f(x)$ liên tục tại $x=1$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-16-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\cos\dfrac{\pi x}{2} \text{ khi }|x|\le1\\&|x-1| \text{ khi }|x|>1}$. Khẳng định nào sau đây đúng nhất?
+	\choice
+	{\True Hàm số liên tục tại $x=1$ và $x=-1$}
+	{Hàm số liên tục tại $x=1$, không liên tục tại $x=-1$}
+	{Hàm số không liên tục tại $x=1$ và $x=-1$}
+	{Hàm số liên tục tại $x=-1$, không liên tục tại $x=1$}
+	\loigiai{
+		$f(x)=\heva{&\cos\dfrac{\pi x}{2} \text{ khi }|x|\le1\\&|x-1| \text{ khi }|x|>1}\Leftrightarrow f(x)=\heva{&1-x \text{ khi }x<-1\\&\cos\dfrac{\pi x}{2} \text{ khi }-1\le x\le1\\&x-1 \text{ khi }x>1}$. Khi đó ta có:
+
+		+) $f(-1)=\cos\left(-\dfrac{\pi}{2}\right)=0,\lim\limits_{x\to1^{-}} f(x)=\lim\limits_{x\to1^{-}} (1-x)=0$. Suy ra $f(1)=\lim\limits_{x\to1^{-}} f(x)$
+
+		Do đó hàm số liên tục tại $x=-1$
+
+		+) $f(1)=\cos\left(\dfrac{\pi}{2}\right)=0,\lim\limits_{x\to1^{+}} f(x)=\lim\limits_{x\to1^{+}} (x-1)=0$. Suy ra $f(1)=\lim\limits_{x\to1^{+}}$. Do đó hàm số liên tục tại $x=1$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-17-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\dfrac{x^{2}-3}{x-\sqrt{3}} \text{ khi }x\ne\sqrt{3}\\&2\sqrt{3} \text{ khi }x=\sqrt{3}}$. Tìm khẳng định đúng trong các khẳng định sau:
+
+	$(I)$ $f(x)$ liên tục tại $x=\sqrt{3}$
+
+	$(II)$ $f(x)$ gián đoạn tại $x=\sqrt{3}$
+
+	$(III)$ $f(x)$ liên tục trên $\mathbb{R}$
+	\choice
+	{Chỉ $(I)$ và $(II)$}
+	{Chỉ $(II)$ và $(III)$}
+	{\True Chỉ $(I)$ và $(III)$}
+	{Cả $(I)$, $(II)$, $(III)$ đều đúng}
+	\loigiai{
+		Tập xác định: $D=\mathbb{R}$
+
+		Ta có: $f\left(\sqrt{3}\right)=2\sqrt{3},\lim\limits_{x\to\sqrt{3}} f(x)=\lim\limits_{x\to\sqrt{3}} \left(\dfrac{x^{2}-3}{x-\sqrt{3}}\right)=\lim\limits_{x\to\sqrt{3}} \left(\dfrac{\left(x-\sqrt{3}\right)\left(x+\sqrt{3}\right)}{x-\sqrt{3}}\right)=\lim\limits_{x\to\sqrt{3}} \left(x+\sqrt{3}\right)=2\sqrt{3}$
+
+		Do đó hàm số liên tục tại $x=\sqrt{3}$. Vậy hàm số liên tục trên $\mathbb{R}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-18-TN
+	% Mức: TH
+	Hàm số nào sau đây không liên tục tại $x=1$
+	\choice
+	{$f(x)=\heva{&\dfrac{x^{2}-1}{x-1} \text{ khi }x\ne1\\&3x-1 \text{ khi }x=1}$}
+	{$f(x)=\heva{&x^{2}-2 \text{ khi }x\ne1\\&2-3x \text{ khi }x=1}$}
+	{\True $f(x)=\heva{&\dfrac{2x^{2}-x-1}{x-1} \text{ khi }x\ne1\\&2x-1 \text{ khi }x=1}$}
+	{$f(x)=\heva{&-\dfrac{1}{x} \text{ khi }x>1\\&2x-3 \text{ khi }x\le1}$}
+	\loigiai{
+		Xét $f(x)=\heva{&\dfrac{2x^{2}-x+1}{x-1} \text{ khi }x\ne1\\&2x-1 \text{ khi }x=1}$ có tập xác định $D=\mathbb{R}$
+
+		Ta có: $f(1)=1,\lim\limits_{x\to1} f(x)=\lim\limits_{x\to1} \dfrac{2x^{2}-x-1}{x-1}=\lim\limits_{x\to1} \dfrac{2(x-1)\left(x+\dfrac{1}{2}\right)}{x-1}=\lim\limits_{x\to1} 2\left(x+\dfrac{1}{2}\right)=3$
+
+		Suy ra $f(1)\ne\lim\limits_{x\to1} f(x)$. Do đó hàm số gián đoạn tại điểm $x=1$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-19-TN
+	% Mức: TH
+	Cho $a$ và $b$ là các số thực khác 0. Tìm hệ thức liên hệ giữa $a$ và $b$ để hàm số
+
+	$f(x)=\heva{&\dfrac{\sqrt{ax+1}-1}{x}, \text{ khi }x\ne0\\&4x^{2}+5b, \text{ khi }x=0}$ liên tục tại $x=0$
+	\choice
+	{$a=5b$}
+	{\True $a=10b$}
+	{$a=b$}
+	{$a=2b$}
+	\loigiai{
+		Ta có $f(0)=5b$
+
+		$\lim\limits_{x\to0} f(x)=\lim\limits_{x\to0} \dfrac{\sqrt{ax+1}-1}{x}=\lim\limits_{x\to0} \dfrac{ax}{\left(\sqrt{ax+1}+1\right)}=\lim\limits_{x\to0} \dfrac{a}{\sqrt{ax+1}+1}=\dfrac{a}{2}$
+
+		Hàm số liên tục tại $x=0$ khi và chỉ khi $f(0)=\lim\limits_{x\to0} f(x)\Leftrightarrow5b=\dfrac{a}{2}\Leftrightarrow a=10b$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-20-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\sqrt{2x-4}+3 \text{ khi }x\ge2\\&\dfrac{x+1}{x^{2}-2mx+3m+2} \text{ khi }x<2}$
+
+	Tìm các giá trị của tham số thực $m$ để hàm số liên tục trên $\mathbb{R}$
+	\choice
+	{$m=3$}
+	{$m=4$}
+	{\True $m=5$}
+	{$m=6$}
+	\loigiai{
+		Ta có: $f(2)=3,\lim\limits_{x\to2^{+}} f(x)=\lim\limits_{x\to2^{+}} \left(\sqrt{2x-4}+3\right),\lim\limits_{x\to2^{-}} f(x)=\lim\limits_{x\to2^{-}} \dfrac{x+1}{x^{2}-2mx+3m+2}$
+
+		Hàm số $f(x)$ liên tục trên $\mathbb{R}$ khi và chỉ khi hàm số $f(x)$ liên tục tại $x=2$
+
+		$\Leftrightarrow\lim\limits_{x\to2^{-}} \dfrac{x+1}{x^{2}-2mx+3m+2}=3\Leftrightarrow\dfrac{3}{6-m}=3\Leftrightarrow m=5$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-21-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&x^{2}, x\ge1\\&\dfrac{2x^{3}}{1+x}, 0\le x\le1\\&x\sin x, x<0}$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $f(x)$ liên tục trên $\mathbb{R}$}
+	{$f(x)$ liên tục trên $\mathbb{R}\setminus\{0\}$}
+	{$f(x)$ liên tục trên $\mathbb{R}\setminus\{1\}$}
+	{$f(x)$ liên tục trên $\mathbb{R}\setminus\{0;1\}$}
+	\loigiai{
+		Ta có $\lim\limits_{x\to1^{-}} x^{2}=\lim\limits_{x\to1^{-}} \dfrac{2x^{3}}{1+x}=1\Leftrightarrow\lim\limits_{x\to1^{+}} f(x)=\lim\limits_{x\to1^{-}} f(x)=f(1)$ nên hàm số liên tục tại $x=1$
+
+		Ta cũng có $\lim\limits_{x\to0^{+}} \dfrac{2x^{3}}{1+x}=\lim\limits_{x\to0^{-}} x\sin x=0\Leftrightarrow\lim\limits_{x\to0^{+}} f(x)=\lim\limits_{x\to0^{-}} f(x)=f(0)$ nên hàm số liên tục tại $x=0$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-22-TN
+	% Mức: NB
+	Giá trị $a$ để các hàm số $f(x)=\heva{&\dfrac{\sqrt{2x+1}-1}{x(x+1)}, \text{ khi }x\ne0\\&a, \text{ khi }x=0}$ liên tục tại điểm $x=0$ là
+	\choice
+	{\True 1}
+	{2}
+	{3}
+	{4}
+	\loigiai{
+		Ta có $\lim\limits_{x\to0} \dfrac{\sqrt{2x+1}-1}{x(x+1)}=\lim\limits_{x\to0} \dfrac{2}{(x+1)\left(\sqrt{2x+1}+1\right)}=1$
+
+		Suy ra $a=f(0)=1$ thì hàm số liên tục tại điểm $x=0$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-23-TN
+	% Mức: TH
+	Giá trị của $a$ để các hàm số $f(x)=\heva{&f(x)=\dfrac{\sqrt[3]{2x+6}-2}{\sqrt{3x+1}-2}, \text{ khi }x\ne1\\&a, \text{ khi }x=1}$ liên tục tại điểm $x=1$ là
+	\choice
+	{1}
+	{2}
+	{\True $\dfrac{2}{9}$}
+	{$\dfrac{1}{9}$}
+	\loigiai{
+		Ta có $\lim\limits_{x\to1} \dfrac{\sqrt[3]{2x+6}-2}{\sqrt{3x+1}-2}=\lim\limits_{x\to1} \dfrac{2\left(\sqrt{3x+1}+2\right)}{3\left(\sqrt[3]{(2x+6)^{2}}+2\sqrt[3]{2x+6}+4\right)}=\dfrac{2}{9}$
+
+		Vậy $f(1)=\dfrac{2}{9}$ thì hàm số liên tục tại $x=1$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-24-TN
+	% Mức: TH
+	Giá trị của $a$ để hàm số $f(x)=\heva{&\dfrac{\sqrt{4x+1}-1}{ax^{2}+(2a+1)x}, \text{ khi }x\ne0\\&3, \text{ khi }x=0}$ liên tục tại điểm $x=0$ là
+	\choice
+	{$\dfrac{1}{2}$}
+	{$\dfrac{1}{4}$}
+	{\True $-\dfrac{1}{6}$}
+	{1}
+	\loigiai{
+		Ta có $\lim\limits_{x\to0} \dfrac{\sqrt{4x+1}-1}{ax^{2}+(2a+1)x}=\lim\limits_{x\to0} \dfrac{4}{(ax+2a+1)\left(\sqrt{4x+1}+1\right)}=\dfrac{2}{2a+1}$
+
+		Hàm số liên tục tại $x=0$ thì $\dfrac{2}{2a+1}=3\Leftrightarrow a=-\dfrac{1}{6}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-25-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\dfrac{\sqrt{3x+1}-2}{x^{2}-1}, \text{ khi }x>1\\&\dfrac{a\left(x^{2}-2\right)}{x-3}, \text{ khi }x\le1}$ liên tục tại điểm $x=1$ là
+	\choice
+	{$\dfrac{1}{2}$}
+	{$\dfrac{1}{4}$}
+	{1}
+	{\True $\dfrac{3}{4}$}
+	\loigiai{
+		Ta có $\lim\limits_{x\to1^{-}} \dfrac{a\left(x^{2}-2\right)}{x-3}=\dfrac{a}{2},\lim\limits_{x\to1^{+}} \dfrac{\sqrt{3x+1}-2}{x^{2}-1}=\lim\limits_{x\to1^{+}} \dfrac{3}{(x+1)\left(\sqrt{3x+1}+2\right)}=\dfrac{3}{8}$
+
+		Để hàm số liên tục tại $x=1$ thì $\dfrac{a}{2}=\dfrac{3}{8}\Leftrightarrow a=\dfrac{3}{4}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-26-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\dfrac{\sqrt{x+4}-2}{x}, \text{ khi }x>0\\&mx^{2}+2x+\dfrac{1}{4}, \text{ khi }x\le0}$ $m$ là tham số
+
+	Tìm $m$ để hàm số liên tục tại $x=0$
+	\choice
+	{$m=\dfrac{1}{2}$}
+	{\True $m=0$}
+	{$m=1$}
+	{$m=-\dfrac{1}{2}$}
+	\loigiai{
+		Ta có $\lim\limits_{x\to0^{+}} \dfrac{\sqrt{x+4}-2}{x}=\lim\limits_{x\to0^{+}} \dfrac{1}{\sqrt{x+4}+2}=\dfrac{1}{4};\lim\limits_{x\to0^{-}} \left(mx^{2}+2x+\dfrac{1}{4}\right)=2x+\dfrac{1}{4}$
+
+		Để hàm số liên tục tại $x=0$ thì $2m+\dfrac{1}{4}=\dfrac{1}{4}\Leftrightarrow m=0$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-27-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\dfrac{\sqrt[3]{4x}-2}{x-2}, \text{ khi }x\ne2\\&ax+3, \text{ khi }x=2}$. Tìm $a$ để hàm số liên tục trên $\mathbb{R}$
+	\choice
+	{$a=-1$}
+	{$a=\dfrac{1}{6}$}
+	{$a=\dfrac{4}{3}$}
+	{\True $a=-\dfrac{4}{3}$}
+	\loigiai{
+		Ta có $\lim\limits_{x\to2} \dfrac{\sqrt[3]{4x}-2}{x-2}=\lim\limits_{x\to2} \dfrac{4}{\sqrt[3]{16x^{2}}+2\sqrt[3]{4x}+4}=\dfrac{1}{3};f(2)=2a+3$
+
+		Để hàm số liên tục trên $\mathbb{R}$ thì $2a+3=\dfrac{1}{3}\Leftrightarrow a=-\dfrac{4}{3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-28-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\dfrac{3-\sqrt{9-x}}{x}, 0<x<9\\&m, x=0\\&\dfrac{3}{x}, x\ge9}$. Giá trị của $m$ để $f(x)$ liên tục trên $[0;+\infty)$ là
+	\choice
+	{$\dfrac{1}{3}$}
+	{$\dfrac{1}{2}$}
+	{\True $\dfrac{1}{6}$}
+	{1}
+	\loigiai{
+		Ta có $\lim\limits_{x\to9^{-}} \dfrac{3-\sqrt{9-x}}{x}=\dfrac{1}{3};\lim\limits_{x\to9^{+}} \dfrac{3}{x}=\dfrac{1}{3}$ và $f(9)=\dfrac{1}{3}$ nên hàm số liên tục tại $x=9$
+
+		Ta cũng có $\lim\limits_{x\to0^{+}} \dfrac{3-\sqrt{9-x}}{x}=\lim\limits_{x\to0^{+}} \dfrac{1}{3+\sqrt{9-x}}=\dfrac{1}{6}$ và $f(0)=m$
+
+		Vậy để hàm số liên tục trên $[0;+\infty)$ thì $m=\dfrac{1}{6}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-29-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\sin x, \text{ khi }|x|\le\dfrac{\pi}{2}\\&ax+b, \text{ khi }|x|>\dfrac{\pi}{2}}$. Tìm giá trị của $a$, $b$ để hàm số liên tục trên $\mathbb{R}$
+	\choice
+	{$\heva{&a=\dfrac{2}{\pi}\\&b=1}$}
+	{$\heva{&a=\dfrac{2}{\pi}\\&b=2}$}
+	{$\heva{&a=\dfrac{1}{\pi}\\&b=0}$}
+	{\True $\heva{&a=\dfrac{2}{\pi}\\&b=0}$}
+	\loigiai{
+		Ta có $\lim\limits_{x\to\frac{\pi}{2}^{-}} \sin x=1;\lim\limits_{x\to\frac{\pi}{2}^{+}} \sin x=-1;\lim\limits_{x\to\frac{\pi}{2}^{+}} ax+b=\dfrac{a\pi}{2}+b;\lim\limits_{x\to\frac{\pi}{2}^{-}} ax+b=-\dfrac{a\pi}{2}+b$
+
+		Để hàm số liên tục trên $\mathbb{R}$ thì $\heva{&\dfrac{a\pi}{2}+b=1\\&-\dfrac{a\pi}{2}+b=-1}\Leftrightarrow\heva{&a=\dfrac{2}{\pi}\\&b=0}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-30-TN
+	% Mức: NB
+	Cho hàm số $f(x)=\heva{&\sqrt{\dfrac{x^{2}+1}{x^{3}-x+6}} \text{ khi }x\ne3;x\ne2\\&b+\sqrt{3} \text{ khi }x=3;b\in\mathbb{R}}$. Giá trị của $b$ để $f(x)$ liên tục tại $x=3$ là
+	\choice
+	{$\sqrt{3}$}
+	{$-\sqrt{3}$}
+	{$\dfrac{2\sqrt{3}}{3}$}
+	{\True $-\dfrac{2\sqrt{3}}{3}$}
+	\loigiai{
+		Ta có $\lim\limits_{x\to3} \sqrt{\dfrac{x^{2}+1}{x^{3}-x+6}}=\dfrac{\sqrt{3}}{3}$. Để hàm số liên tục tại $x=3$ thì $b+\sqrt{3}=\dfrac{\sqrt{3}}{3}\Leftrightarrow b=-\dfrac{2\sqrt{3}}{3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-31-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\dfrac{\sqrt[3]{x+7}-\sqrt{3x+1}}{x-1}, \text{ khi }x\ne1\\&ax, \text{ khi }x=1}$. Giá trị của $a$ để hàm số liên tục tại $x_{0}=1$ là
+	\choice
+	{$-3$}
+	{2}
+	{\True $\dfrac{-2}{3}$}
+	{$-2$}
+	\loigiai{
+		Ta có $\lim\limits_{x\to1} \dfrac{\sqrt[3]{x+7}-\sqrt{3x+1}}{x-1}=\lim\limits_{x\to1} \dfrac{\sqrt[3]{x+7}-2}{x-1}+\lim\limits_{x\to1} \dfrac{2-\sqrt{3x+1}}{x-1}$
+
+		$=\lim\limits_{x\to1} \dfrac{1}{\sqrt[3]{(x+7)^{2}}+2\sqrt[3]{x+7}+4}+\lim\limits_{x\to1} \dfrac{-3}{2+\sqrt{3x+1}}$
+
+		$=\dfrac{1}{12}-\dfrac{3}{4}$
+
+		$=-\dfrac{2}{3}$
+
+		$f(1)=a$
+
+		Để hàm số liên tục tại $x=1$ thì $a=-\dfrac{2}{3}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-32-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\heva{&\dfrac{x^{2017}+x-2}{\sqrt{2019x+1}-\sqrt{x+2019}} \text{ khi }x\ne1\\&k \text{ khi }x=1}$. Tim $k$ để hàm số $f(x)$ liên tục tại $x=1$
+	\choice
+	{\True $k=2\sqrt{2020}$}
+	{$k=\dfrac{2019\cdot\sqrt{2020}}{2}$}
+	{$k=1$}
+	{$k=\dfrac{20018}{2019}\sqrt{2020}$}
+	\loigiai{
+		Ta có $\lim\limits_{x\to1} \dfrac{x^{2017}+x-2}{\sqrt{2019x+1}-\sqrt{x+2019}}=\lim\limits_{x\to1} \dfrac{x^{2017}-1}{\sqrt{2019x+1}-\sqrt{x+2019}}+\lim\limits_{x\to1} \dfrac{x-1}{\sqrt{2019x+1}-\sqrt{x+2019}}$
+
+		$=\lim\limits_{x\to1} \dfrac{\left(x^{2016}+x^{2015}+...+x+1\right)\left(\sqrt{2019x+1}+\sqrt{x+2019}\right)}{2018}+\lim\limits_{x\to1} \dfrac{\sqrt{2019x+1}+\sqrt{x+2019}}{2018}$
+
+		$=\dfrac{2017\sqrt{2020}}{1009}+\dfrac{\sqrt{2020}}{1009}=2\sqrt{2020}$
+
+		Để hàm số liên tục tại $x=1$ thì $k=2\sqrt{2020}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C5B17-D1-33-TN
+	% Mức: VD
+	Cho hàm số $f(x)=\heva{&\sin x, \text{ khi }\cos x\ge0\\&1+\cos x, \text{ khi }\cos x<0}$. Hàm số $f$ có bao nhiêu điểm gián đoạn trên khoảng $(0;2019)$?
+	\choice
+	{2018}
+	{1009}
+	{542}
+	{\True 321}
+	\loigiai{
+		Xét hàm số $f(x)$ trên đoạn $[0;2\pi]$, khi đó $f(x)=\heva{&\sin x, \text{ khi }x\in\left[0;\dfrac{\pi}{2}\right]\cup\left[\dfrac{3\pi}{2};2\pi\right]\\&1+\cos x, \text{ khi }x\in\left(\dfrac{\pi}{2};\dfrac{3\pi}{2}\right)}$
+
+		Ta có $\lim\limits_{x\to0^{+}} f(x)=0=f(0);\lim\limits_{x\to2\pi^{-}} f(x)=0=f(2\pi)$
+
+		Hàm số rõ ràng liên tục trên các khoảng $\left[0;\dfrac{\pi}{2}\right);\left(\dfrac{\pi}{2};\dfrac{3\pi}{2}\right)$ và $\left(\dfrac{3\pi}{2};2\pi\right]$
+
+		Ta xét tại $x=\dfrac{\pi}{2}$
+
+		$\lim\limits_{x\to\left(\frac{\pi}{2}\right)^{+}} f(x)=\lim\limits_{x\to\left(\frac{\pi}{2}\right)^{+}} (1+\cos x)=1;\lim\limits_{x\to\left(\frac{\pi}{2}\right)^{-}} f(x)=\lim\limits_{x\to\left(\frac{\pi}{2}\right)^{-}} \sin x=1;f\left(\dfrac{\pi}{2}\right)=1$
+
+		Như vậy $\lim\limits_{x\to\left(\frac{\pi}{2}\right)^{-}} f(x)=\lim\limits_{x\to\left(\frac{\pi}{2}\right)^{+}} f(x=f\left(\dfrac{\pi}{2}\right)$ nên hàm số $f(x)$ liên tục tại điểm $x=\dfrac{\pi}{2}$
+
+		Ta xét tại $x=\dfrac{3\pi}{2}$
+
+		$\lim\limits_{x\to\left(\frac{3\pi}{2}\right)^{-}} f(x)=\lim\limits_{x\to\left(\frac{3\pi}{2}\right)^{+}} \sin x=-1;\lim\limits_{x\to\left(\frac{3\pi}{2}\right)^{-}} f(x)=\lim\limits_{x\to\left(\frac{3\pi}{2}\right)^{-}} (1+\cos x)=1$
+
+		Vì $\lim\limits_{x\to\left(\frac{3\pi}{2}\right)^{-}} f(x)\ne\lim\limits_{x\to\left(\frac{3\pi}{2}\right)^{+}} f(x)$ nên hàm số $f(x)$ gián đoạn tại điểm $x=\dfrac{3\pi}{2}$
+
+		Do đó, trên đoạn $[0;2\pi]$ hàm số chỉ gián đoạn tại điểm $x=\dfrac{3\pi}{2}$.
+
+		Do tính chất tuần hoàn của hàm số $y=\cos x$ và $y=\sin x$ suy ra hàm số gián đoạn tại các điểm $x=\dfrac{3\pi}{2}+k2\pi, k\in\mathbb{Z}$
+
+		Ta có $x\in(0;2018)\Leftrightarrow0<\dfrac{3\pi}{2}+k2\pi<2018\Leftrightarrow-\dfrac{3}{4}<k<\dfrac{1009}{\pi}-\dfrac{3}{4}\approx320{,}42$
+
+		Vì $k\in\mathbb{Z}$ nên $k\in\{0, 1, 2,...,320\}$. Vậy hàm số $f$ có 321 điểm gián đoạn trên khoảng $(0;2018)$
+	}
+\end{ex}

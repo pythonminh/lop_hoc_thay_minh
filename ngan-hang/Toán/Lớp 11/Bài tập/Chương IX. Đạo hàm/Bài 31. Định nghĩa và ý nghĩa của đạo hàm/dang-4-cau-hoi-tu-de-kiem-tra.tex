@@ -1,0 +1,77 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 31. Định nghĩa và ý nghĩa của đạo hàm · Câu hỏi từ đề kiểm tra
+% Số câu: 4
+
+\section{Câu hỏi từ đề kiểm tra}
+
+\begin{ex}
+	% ID: T11C9B31-D4-01-TN
+	% Mức: NB
+	Cho chuyển động thẳng xác định bởi phương trình $S=t^{2}-2t+3$, trong đó $t$ được tính bằng giây và $s$ được tính bằng mét. Vận tốc của chuyển động tại thời điểm $t=2s$ là
+	\choice
+	{\True $2\ \mathrm{m}$/$s$}
+	{$5\ \mathrm{m}$/$s$}
+	{$1\ \mathrm{m}$/$s$}
+	{$3\ \mathrm{m}$/$s$}
+	\loigiai{
+		$v(t)=S'(t)=2t-2$. Tại $t=2$ s: $v=2\ \mathrm{m/s}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D4-02-TN
+	% Mức: TH
+	Xét hai khẳng định
+
+	(1) Hàm số $y=\dfrac{|x|}{x+1}$ liên tục tại $x=0$.
+
+	(2) Hàm số $y=\dfrac{|x|}{x+1}$ có đạo hàm tại $x=0$.
+
+	Trong hai khẳng định trên
+	\choice
+	{Cả hai đều đúng}
+	{Cả hai đều sai}
+	{Chỉ có (2) đúng}
+	{\True Chỉ có (1) đúng}
+	\loigiai{
+		$\lim\limits_{x\to0}\dfrac{|x|}{x+1}=0=y(0)$ nên hàm số liên tục tại $x=0$.
+
+		$\lim\limits_{x\to0^+}\dfrac{y(x)-y(0)}{x}=\lim\limits_{x\to0^+}\dfrac{1}{x+1}=1$; $\lim\limits_{x\to0^-}\dfrac{y(x)-y(0)}{x}=\lim\limits_{x\to0^-}\dfrac{-1}{x+1}=-1$ nên hàm số không có đạo hàm tại $x=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D4-03-TN
+	% Mức: TH
+	Đạo hàm của hàm số $f(x)=\dfrac{x^{2}+x+|x+1|}{x}$ tại $x_{0}=-1$ bằng
+	\choice
+	{2}
+	{0}
+	{3}
+	{\True không tồn tại đạo hàm tại $x_{0}=-1$}
+	\loigiai{
+		$f(-1)=0$.
+
+		Với $x>-1$: $f(x)=\dfrac{(x+1)^2}{x}$ nên $\lim\limits_{x\to-1^+}\dfrac{f(x)-f(-1)}{x+1}=\lim\limits_{x\to-1^+}\dfrac{x+1}{x}=0$.
+
+		Với $x<-1$: $f(x)=\dfrac{x^2-1}{x}$ nên $\lim\limits_{x\to-1^-}\dfrac{f(x)-f(-1)}{x+1}=\lim\limits_{x\to-1^-}\dfrac{x-1}{x}=2$.
+
+		Hai giới hạn khác nhau nên hàm số không có đạo hàm tại $x_0=-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C9B31-D4-04-TN
+	% Mức: NB
+	Giới hạn $\lim\limits_{x\to0} \dfrac{\sqrt{1+x}-1}{x}$ bằng
+	\choice
+	{đạo hàm tại $x=-1$ của hàm số $y=\sqrt{x+1}$}
+	{\True đạo hàm tại $x=0$ của hàm số $y=\sqrt{x+1}$}
+	{đạo hàm tại $x=0$ của hàm số $y=\sqrt{x}$}
+	{đạo hàm tại $x=1$ của hàm số $y=\sqrt{x+1}$}
+	\loigiai{
+		Với $y=f(x)=\sqrt{x+1}$, ta có $\lim\limits_{x\to0}\dfrac{\sqrt{1+x}-1}{x}=\lim\limits_{x\to0}\dfrac{f(x)-f(0)}{x-0}=f'(0)$.
+	}
+\end{ex}

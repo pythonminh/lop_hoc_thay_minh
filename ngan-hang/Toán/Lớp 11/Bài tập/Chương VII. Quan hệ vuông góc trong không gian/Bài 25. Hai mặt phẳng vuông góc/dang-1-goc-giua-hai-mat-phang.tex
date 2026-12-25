@@ -1,0 +1,560 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VII. Quan hệ vuông góc trong không gian
+% Bài: Bài 25. Hai mặt phẳng vuông góc · Góc giữa hai mặt phẳng
+% Số câu: 24
+
+\section{Góc giữa hai mặt phẳng}
+
+\begin{ex}
+	% ID: T11C7B25-D1-01-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA\perp(ABC)$ và $AB\perp BC$, gọi I là trung điểm $BC$. Góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$ là góc nào sau đây?
+	\choice
+	{\True $\widehat{SBA}$}
+	{$\widehat{SCA}$}
+	{$\widehat{SCB}$}
+	{$\widehat{SIA}$}
+	\loigiai{
+		Ta có: $BC\perp SA,BC\perp AB\Rightarrow BC\perp SB$.
+		\begin{center}\includegraphics[width=0.27\textwidth]{images/t11-r2-image29.png}\end{center}
+		Suy ra $\heva{&(SBC)\cap(ABC)=BC\\&AB\perp BC,AB\subset(ABC)\\&SB\perp BC,SB\subset(SBC)}$
+
+		$\Rightarrow\widehat{((SBC),(ABC))}=\widehat{(AB,SB)}=\widehat{SBA}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-02-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông và $SA\perp(ABCD)$. Gọi $O$ là tâm hình vuông $ABCD$. Khẳng định nào sau đây sai?
+	\choice
+	{Góc giữa hai mặt phẳng $(SBC)$ và $(ABCD)$ là góc $\widehat{ABS}$}
+	{Góc giữa hai mặt phẳng $(SBD)$ và $(ABCD)$ là góc $\widehat{SOA}$}
+	{\True Góc giữa hai mặt phẳng $(SAD)$ và $(ABCD)$ là góc $\widehat{SDA}$}
+	{$(SAC)\perp(SBD)$}
+	\loigiai{
+		Ta có $\heva{&(SAD)\cap(ABCD)=AD\\&AB\perp AD,AB\subset(ABCD)\\&SA\perp AD,SA\subset(SAD)}$
+		\begin{center}\includegraphics[width=0.33\textwidth]{images/t11-r2-image30.png}\end{center}
+		$\Rightarrow\widehat{((SAD),(ABCD))}=\widehat{(SA,AB)}=\widehat{SAB}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-03-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA\perp(ABC)$ và đáy $ABC$ vuông ở $A$. Khẳng định nào sau đây sai?
+	\choice
+	{$(SAB)\perp(ABC)$}
+	{$(SAB)\perp(SAC)$}
+	{Vẽ $AH\perp BC,H\in BC$ thì $\widehat{AHS}=\widehat{((SBC),(ABC))}$}
+	{\True Góc giữa hai mặt phẳng $(SBC)$ và $(SAC)$ là góc $\widehat{SCB}$}
+	\loigiai{
+		+) $SA\perp(ABC)\Rightarrow(SAB)\perp(ABC)$ nên đáp án $A$ đúng.
+		\begin{center}\includegraphics[width=0.35\textwidth]{images/t11-r2-image31.png}\end{center}
+		+) $AB\perp AC,AB\perp SA\Rightarrow AB\perp(SAC)$
+
+		$\Rightarrow(SAB)\perp(SAC)$ nên đáp án $B$ đúng.
+
+		+) $AH\perp BC;BC\perp SA\Rightarrow BC\perp(SAH)$
+
+		$\Rightarrow SH\perp BC\Rightarrow\widehat{((SBC),(ABC))}=\widehat{SHA}$.
+
+		Vậy đáp án $C$ đúng.
+
+		+) $(SBC)\cap(SAC)=SC$ nhưng $BC\not\perp SC$ nên đáp án $D$ sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-04-TN
+	% Mức: NB
+	Cho tứ diện $ABCD$ có $AC=AD$ và $BC=BD$. Gọi I là trung điểm của $CD$. Khẳng định nào sau đây sai?
+	\choice
+	{Góc giữa hai mặt phẳng $(ACD)$ và $(BCD)$ là góc $\widehat{AIB}$}
+	{$(BCD)\perp(AIB)$}
+	{\True Góc giữa hai mặt phẳng $(ABC)$ và $(ABD)$ là góc $\widehat{CBD}$}
+	{$(ACD)\perp(AIB)$}
+	\loigiai{
+		Ta có: $\heva{&(ABC)\cap(ABD)=AB\\&BC\not\perp AB\\&BD\not\perp AB}$
+		\begin{center}\includegraphics[width=0.32\textwidth]{images/t11-r2-image32.png}\end{center}
+		$\Rightarrow\widehat{((ABD),(ABC))}\ne\widehat{CBD}$. Đáp án $C$ sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-05-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh bằng $a$, $SA$ vuông góc với mặt phẳng $(ABCD)$ và $SA=a$, góc giữa hai mặt phẳng $(SAD)$ và $(SBC)$ bằng
+	\choice
+	{$30^\circ$}
+	{$90^\circ$}
+	{$0^\circ$}
+	{\True $45^\circ$}
+	\loigiai{
+		Ta có $\heva{&AB\perp AD\\&AB\perp SA}\Rightarrow AB\perp(SAD)$.
+		\begin{center}\includegraphics[width=0.33\textwidth]{images/t11-r2-image33.png}\end{center}
+		Gọi $E$ là hình chiếu của $A$ lên $SB$, dễ thấy $AE\perp(SBC)$.
+
+		Vậy góc giữa $(SAD)$ và $(SBC)$ là góc giữa $AB$ và $AE$.
+
+		Ta có $\Delta SAB$ vuông cân tại $A$ nên $\widehat{SBA}=45^\circ$.
+
+		Suy ra $\widehat{BAE}=45^\circ$ là góc giữa $AB$ và $AE$.
+
+		Vậy góc giữa hai mặt phẳng $(SAD)$ và $(SBC)$ bằng $45^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-06-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với đáy. Côsin của góc hợp bởi hai mặt phẳng $(SAB)$ và $(SCD)$ bằng
+	\choice
+	{\True $\dfrac{\sqrt{3}}{\sqrt{7}}$}
+	{$\dfrac{2}{\sqrt{7}}$}
+	{$\dfrac{\sqrt{2}}{3}$}
+	{$\dfrac{\sqrt{3}}{2}$}
+	\loigiai{
+		Gọi $H$, $K$ là trung điểm của $AB$, $CD$.
+
+		Do $(SAB)\perp(ABCD)$ nên $SH$ là đường cao của hình chóp.
+
+		Ta có $HK\perp AB,HK\perp SH\Rightarrow HK\perp(SAB) (1)$
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/t11-r2-image34.png}\end{center}
+		Dựng $HI\perp SK\Rightarrow HI\perp(SCD) (2)$.
+
+		Từ (1) và (2) ta có góc hợp bởi hai mặt phẳng $(SAB)$ và $(SCD)$ là $(HK,HI)=\widehat{IHK}$.
+
+		Ta có $SH=\dfrac{a\sqrt{3}}{2};HK=a$.
+
+		$\dfrac{1}{HI^{2}}=\dfrac{1}{SH^{2}}+\dfrac{1}{HK^{2}}\Rightarrow HI=\dfrac{\dfrac{a\sqrt{3}}{2}\cdot a}{\sqrt{\dfrac{3}{4}a^{2}+a^{2}}}=\dfrac{\sqrt{21}}{7}$.
+
+		Vậy $\cos\widehat{IHK}=\dfrac{HI}{HK}=\dfrac{\sqrt{21}}{7}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-07-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật $AB=a$, cạnh bên $SA$ vuông góc với đáy và $SA=a$. Góc giữa hai mặt phẳng $(SBC)$ và $(SAD)$ bằng
+	\choice
+	{$30^\circ$}
+	{$60^\circ$}
+	{$90^\circ$}
+	{\True $45^\circ$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-r2-image36.png}\end{center}
+		Mặt phẳng $(SBC)$ và mặt phẳng $(SAD)$ cắt nhau theo giao tuyến là đường thẳng $d\parallel BC\parallel AD$.
+
+		Vì $SA\perp d, SB\perp d$ nên $\widehat{((SBC),(SAD))}=\widehat{(SA,SB)}=\widehat{ASB}$.
+
+		Vậy $\Delta ASB$ vuông cân tại $A$ nên $\widehat{ASB}=45^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-08-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, cạnh $a$. Đường thẳng $SO$ vuông góc với mặt phẳng đáy $(ABCD)$ và $SO=\dfrac{a\sqrt{3}}{2}$. Góc giữa hai mặt phẳng $(SBC)$ và $(ABCD)$ bằng
+	\choice
+	{$30^\circ$}
+	{$45^\circ$}
+	{\True $60^\circ$}
+	{$90^\circ$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-r2-image37.png}\end{center}
+		Gọi $Q$ là trung điểm $BC$, suy ra $OQ\perp BC$.
+
+		Ta có $\heva{&BC\perp OQ\\&BC\perp SO}\Rightarrow\widehat{((SBC),(ABCD))}=\widehat{(SQ,OQ)}=\widehat{SQO}$.
+
+		Tam giác vuông $SOQ$ có $\tan\widehat{SQO}=\dfrac{SO}{OQ}=\dfrac{\dfrac{a\sqrt{3}}{2}}{\dfrac{a}{2}}=\sqrt{3}\Rightarrow\widehat{SQO}=60^\circ$.
+
+		Vậy mặt phẳng $(SBC)$ hợp với mặt đáy $(ABCD)$ một góc $60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-09-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có đáy là tam giác vuông tại $B,SA\perp(ABC),SA=\sqrt{3}\ \mathrm{cm}, AB=1\ \mathrm{cm}$. Mặt bên $(SBC)$ hợp với mặt đáy góc bằng
+	\choice
+	{$90^\circ$}
+	{\True $60^\circ$}
+	{$45^\circ$}
+	{$30^\circ$}
+	\loigiai{
+		$SA\perp(ABC)$ nên $SA\perp BC$, mà $AB\perp BC$. Suy ra $BC\perp(SAB)\Rightarrow SB\perp BC$.
+
+		$(SBC)\cap(ABC)=BC$, $AB\perp BC$, $SB\perp BC$ nên góc giữa hai mặt phẳng là $\widehat{SBA}$.
+
+		$\tan\widehat{SBA}=\dfrac{SA}{AB}=\sqrt3\Rightarrow\widehat{SBA}=60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-10-TN
+	% Mức: TH
+	Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông, $BA=BC=a$, cạnh bên $AA'=a\sqrt{2}$. Gọi $\varphi$ là góc hợp bởi hai mặt phẳng ($A$'$BC$) và $(ABC)$. Khi đó
+	\choice
+	{$\tan\varphi=\dfrac{1}{\sqrt{2}}$}
+	{$\tan\varphi=\dfrac{1}{\sqrt{3}}$}
+	{\True $\tan\varphi=\sqrt{2}$}
+	{$\tan\varphi=\dfrac{\sqrt{6}}{3}$}
+	\loigiai{
+		Ta có: $\heva{&BC\perp BA\\&BC\perp AA'}\Rightarrow BC\perp(AA'B'B)\Rightarrow BC\perp A'B$.
+
+		Do $\heva{&(A'BC)\cap(ABC)=BC\\&A'B\subset(A'BC);A'B\perp BC\\&AB\subset(ABC);AB\perp BC}$ nên $\widehat{A'BA}=\varphi$ là góc hợp bởi hai mặt phẳng ($A$'$BC$) và $(ABC)$.
+		\begin{center}\includegraphics[width=0.27\textwidth]{images/t11-r2-image39.png}\end{center}
+		Xét $\Delta A'BC$ vuông tại $A$ ta có $\tan\varphi=\dfrac{A'A}{BA}=\dfrac{a\sqrt{2}}{a}=\sqrt{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-11-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông cân tại $B,SA=a$ và $SA\perp(ABC),AB=BC=a$. Góc giữa hai mặt phẳng $(SAC)$ và $(SBC)$ bằng
+	\choice
+	{$45^\circ$}
+	{$30^\circ$}
+	{\True $60^\circ$}
+	{$90^\circ$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.31\textwidth]{images/t11-r2-image40.png}\end{center}
+		Ta có $(SAC)\cap(SBC)=SC$.
+
+		Gọi $F$ là trung điểm $AC$ thì $BF\perp(SAC)$.
+
+		Dựng $BK\perp SC$ tại $K\Rightarrow SC\perp(BKF)\Rightarrow\widehat{((SAC),(SBC))}=\widehat{(KB,KF)}=\widehat{BKF}$.
+
+		Dễ thấy $\Delta CFK\sim \Delta CSA\Rightarrow\dfrac{FK}{FC}=\dfrac{SA}{SC}\Rightarrow FK=\dfrac{FC.SA}{SC}=\dfrac{\dfrac{a\sqrt{2}}{2}\cdot a}{a\sqrt{3}}=\dfrac{a}{\sqrt{6}}$.
+
+		$\Delta BFK$ vuông tại $F$ có $\tan\widehat{BKF}=\dfrac{FB}{FK}=\dfrac{\dfrac{a\sqrt{2}}{2}}{\dfrac{a}{\sqrt{6}}}=\sqrt{3}\Rightarrow\widehat{BKF}=60^\circ$.
+
+		Vậy góc giữa hai mặt phẳng $(SAC)$ và $(SBC)$ bằng $60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-12-TN
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông có độ dài đường chéo bằng $a\sqrt{2}$ và $SA$ vuông góc với mặt phẳng $(ABCD)$. Gọi $\alpha$ là góc giữa hai mặt phẳng $(SBD)$ và $(ABCD)$. Nếu $\tan\alpha=\sqrt{2}$ thì góc giữa $(SAC)$ và $(SBC)$ bằng
+	\choice
+	{$30^\circ$}
+	{$90^\circ$}
+	{\True $60^\circ$}
+	{$45^\circ$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.37\textwidth]{images/t11-r2-image41.png}\end{center}
+		Gọi $O$ là tâm đáy và $K$ là hình chiếu vuông góc của $O$ trên $SC$.
+
+		Do $\heva{&BD\perp AC\\&BD\perp SA}$ nên $BD\perp(SAC)\Rightarrow BD\perp SO$.
+
+		Suy ra góc giữa hai mặt phẳng $(SBD)$ và $(ABCD)$ là góc $\widehat{SOA}=\alpha$.
+
+		Ta có $\tan\alpha=\dfrac{SA}{OA}=\sqrt{2}\Rightarrow SA=OA\cdot\sqrt{2}=a$.
+
+		Do $\heva{&SC\perp BD\\&SC\perp OK}$ nên $SC\perp BK$.
+
+		Suy ra góc giữa hai mặt phẳng $(SAC)$ và $(SBC)$ là $\widehat{BKO}$.
+
+		Ta có $\tan\widehat{BKO}=\dfrac{BO}{OK}=\dfrac{BO}{\dfrac{1}{2}d(A,SC)}=\dfrac{2BO}{\dfrac{SA.AC}{\sqrt{SA^{2}+AC^{2}}}}=\dfrac{2\cdot\dfrac{\sqrt{2}}{2}\cdot\sqrt{1^{2}+\sqrt{2}^{2}}}{1\cdot\sqrt{2}}=\sqrt{3}$.
+
+		Suy ra $\widehat{BKO}=60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-13-TN
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $\Delta SAB$ là tam giác đều và $(SAB)$ vuông góc với $(ABCD)$. Gọi $\varphi$ là góc tạo bởi $(SAC)$ và $(SCD)$. Giá trị của $\cos\varphi$ bằng
+	\choice
+	{$\dfrac{\sqrt{3}}{7}$}
+	{$\dfrac{\sqrt{6}}{7}$}
+	{\True $\dfrac{5}{7}$}
+	{$\dfrac{\sqrt{2}}{7}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.37\textwidth]{images/t11-r2-image42.png}\end{center}
+		Gọi $H$, $M$ lần lượt là trung điểm của $AB$, $CD$. Vì $\Delta SAB$ là tam giác đều và $(SAB)$ vuông góc với $(ABCD)$ nên $SH\perp(ABCD)$.
+
+		Kẻ $AK\perp SC(K\in SC),DI\perp SC(I\in SC),IP\parallel AK(P\in AC)$.
+
+		Suy ra $\varphi=\widehat{(IP,ID)}$.
+
+		Ta có $HC=HD=\dfrac{a\sqrt{5}}{2},SC=SD=a\sqrt{2},SM=\dfrac{a\sqrt{7}}{2}\Rightarrow DI=\dfrac{SM.CD}{SD}=\dfrac{a\sqrt{14}}{4}$.
+
+		$\begin{aligned}&\Delta CSA=\Delta SCD\Rightarrow AK=DI=\dfrac{a\sqrt{14}}{4}.\\&CI=SK=\sqrt{CD^{2}-DI^{2}}=\dfrac{a\sqrt{2}}{4}\Rightarrow CK=\dfrac{3a\sqrt{2}}{4}.\\&\Delta CPI\sim \Delta CAK\Rightarrow IP=\dfrac{CI}{CK}\cdot AK=\dfrac{a\sqrt{14}}{12},AP=\dfrac{KI}{CK}\cdot AC=\dfrac{2a\sqrt{2}}{3}.\end{aligned}$
+
+		Áp dụng định lí côsin, ta có
+
+		$\Delta APD$ có $PD=\sqrt{AP^{2}+AD^{2}-2AP\cdot AD\cdot\cos45^\circ}=\dfrac{a\sqrt{5}}{3}$.
+
+		$\Delta IPD$ có $\cos\widehat{PID}=\dfrac{IP^{2}+ID^{2}-DP^{2}}{2\cdot IP.ID}=\dfrac{5}{7}$.
+
+		Vậy $\cos\varphi=\dfrac{5}{7}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-14-TN
+	% Mức: TH
+	Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Các điểm $M$, $N$, $P$ lần lượt thuộc các đường thẳng $AA'$, $BB'$, $CC'$ thỏa mãn diện tích của tam giác $MNP$ bằng $a^{2}$. Góc giữa hai mặt phẳng $(MNP)$ và $(ABCD)$ là
+	\choice
+	{\True $60^\circ$}
+	{$30^\circ$}
+	{$45^\circ$}
+	{$120^\circ$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.34\textwidth]{images/t11-r2-image43.png}\end{center}
+		Gọi $\alpha$ là số đo góc của hai mặt phẳng $(MNP)$ và $(ABCD)$.
+
+		Ta có hình chiếu vuông góc của tam giác $MNP$ lên $(ABCD)$ là $\Delta ABC$.
+
+		Áp dụng công thức hình chiếu về diện tích ta có
+
+		$S'_{\Delta ABC}=S_{\Delta MNP}\cdot\cos\alpha\Leftrightarrow\dfrac{1}{2}AB\cdot BC=a^{2}\cdot\cos\alpha\Rightarrow\cos\alpha=\dfrac{1}{2}\Rightarrow\alpha=60^\circ$.
+
+		Vậy góc của hai mặt phẳng $(MNP)$ và $(ABCD)$ bằng $60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-15-TN
+	% Mức: TH
+	Cho tam giác $ABC$ vuông cân tại $A$ có $AB=a$, trên đường thẳng $d$ vuông góc với $(ABC)$ tại điểm $A$ ta lấy một điểm $D$. Góc giữa hai mặt phẳng $(ABC)$ và $(DBC)$ trong trường hợp $\Delta DBC$ là tam giác đều là
+	\choice
+	{$\arccos\dfrac{1}{3}$}
+	{\True $\arccos\dfrac{\sqrt{3}}{3}$}
+	{$\arccos\dfrac{\sqrt{3}}{4}$}
+	{$\arccos\dfrac{\sqrt{3}}{6}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/t11-r2-image44.png}\end{center}
+		Gọi $\varphi$ là góc giữa hai mặt phẳng $(ABC)$ và $(DBC)$.
+
+		Theo công thức diện tích hình chiếu của đa giác, ta có: $S_{\Delta ABC}=S_{\Delta DBC}\cdot\cos\varphi$.
+
+		Mà $S_{\Delta DBC}=\dfrac{1}{2}DB\cdot DC\cdot\sin60^\circ=\dfrac{1}{2}a\sqrt{2}\cdot a\sqrt{2}\cdot\dfrac{\sqrt{3}}{2}=\dfrac{a^{2}\sqrt{3}}{2}$.
+
+		Mặt khác $S_{\Delta ABC}=\dfrac{1}{2}AB\cdot AC=\dfrac{1}{2}a^{2}$.
+
+		Suy ra $\cos\varphi=\dfrac{S_{\Delta ABC}}{S_{\Delta DBC}}=\dfrac{\sqrt{3}}{3}\Rightarrow\varphi=\arccos\dfrac{\sqrt{3}}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-16-TN
+	% Mức: VD
+	Cho lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là một tam giác cân với $AB=AC=a,\widehat{BAC}=120^\circ$, cạnh bên $BB'=a$. Gọi I là trung điểm $CC'$. Chứng minh rằng tam giác $AB$'I vuông ở $A$. Côsin của góc giữa hai mặt phẳng $(ABC)$ và ($AB$'I) bằng
+	\choice
+	{$\dfrac{\sqrt{15}}{10}$}
+	{\True $\dfrac{\sqrt{30}}{10}$}
+	{$\dfrac{10}{\sqrt{30}}$}
+	{$\dfrac{\sqrt{15}}{\sqrt{30}}$}
+	\loigiai{
+		Áp dụng định lý Côsin cho $\Delta ABC$ ta có:
+
+		$BC^{2}=AB^{2}+AC^{2}-2AB\cdot AC\cdot\cos A=a^{2}+a^{2}-2a^{2}\cos120^\circ=3a^{2}$.
+		\begin{center}\includegraphics[width=0.34\textwidth]{images/t11-r2-image45.png}\end{center}
+		Áp dụng định lý Py-ta-go, ta có:
+
+		$B'A^{2}=2a^{2};AI^{2}=a^{2}+\left(\dfrac{a}{2}\right)^{2}=\dfrac{5a^{2}}{4};B'I^{2}=3a^{2}+\dfrac{a^{2}}{4}=\dfrac{13a^{2}}{4}$.
+
+		Ta có: $B'A^{2}+AI^{2}=2a^{2}+\dfrac{5a^{2}}{4}=\dfrac{13a^{2}}{4}=B'I^{2}\Rightarrow\Delta AB'I$ vuông ở $A$.
+
+		Ta có: $S_{\Delta AB'I}=\dfrac{1}{2}AI.AB'=\dfrac{1}{2}\cdot\dfrac{a\sqrt{5}}{2}\cdot a\sqrt{2}=\dfrac{a^{2}\sqrt{10}}{4}$.
+
+		$S_{\Delta ABC}=\dfrac{1}{2}a^{2}\sin120^\circ=\dfrac{a^{2}\sqrt{3}}{4}$.
+
+		Gọi $\varphi$ là góc giữa hai mặt phẳng $(ABC)$ và ($AB$'I).
+
+		Ta có $\cos\varphi=\dfrac{S_{\Delta ABC}}{S_{\Delta ABI'}}=\dfrac{\dfrac{a^{2}\sqrt{3}}{4}}{\dfrac{a^{2}\sqrt{10}}{4}}=\dfrac{\sqrt{3}}{\sqrt{10}}=\dfrac{\sqrt{30}}{10}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-17-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có hai mặt bên $(SAB)$ và $(SAC)$ vuông góc với đáy $(ABC)$, tam giác $ABC$ vuông cân ở $A$ và có đường cao $AH(H\in BC)$. Gọi $O$ là hình chiếu vuông góc của $A$ lên $(SBC)$. Khẳng định nào sau đây đúng?
+	\choice
+	{$SA\perp(ABC)$}
+	{\True $(SAH)\perp(SBC)$}
+	{$O\in SC$}
+	{Góc giữa $(SBC)$ và $(ABC)$ là $\widehat{SBA}$}
+	\loigiai{
+		Ta có $\heva{&(SAB)\cap(SAC)=SA\\&(SAC)\perp(ABC)\\&(SAB)\perp(ABC)}\Rightarrow SA\perp(ABC)$.
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/t11-r2-image68.png}\end{center}
+		Gọi $H$ là trung điểm của $BC\Rightarrow AH\perp BC$ mà $BC\perp SA$
+
+		$\Rightarrow BC\perp(SAH)\Rightarrow(SBC)\perp(SAH)$.
+
+		Khi đó $O$ là hình chiếu vuông góc của $A$ lên $(SBC)$.
+
+		Suy ra $O\in SH$ và $\widehat{((SBC),(ABC))}=\widehat{SHA}\Rightarrow$ $D$ sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-18-TN
+	% Mức: TH
+	Cho lăng trụ đứng $ABC.A'B'C'$ có diện tích tam giác $ABC$ bằng 5. Gọi $M$, $N$, $P$ lần lượt thuộc các cạnh $AA'$, $BB'$, $CC'$ và diện tích tam giác $MNP$ bằng 10. Góc giữa hai mặt phẳng $(ABC)$ và $(MNP)$ bằng
+	\choice
+	{\True $60^\circ$}
+	{$30^\circ$}
+	{$90^\circ$}
+	{$45^\circ$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.31\textwidth]{images/t11-r2-image69.png}\end{center}
+		Có $\Delta ABC$ là hình chiếu của $\Delta$ $MNP$ lên mặt phẳng $(ABC)$.
+
+		Theo công thức diện tích hình chiếu có $S'=S\cos\varphi$ với
+
+		$S'=S_{ABC};S=S_{MNP}$ và $\varphi=\widehat{((ABC);(MNP))}$.
+
+		Suy ra $\cos\varphi=\dfrac{S'}{S}=\dfrac{5}{10}=\dfrac{1}{2}$. Suy ra $\varphi=60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-19-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang vuông tại $A$ và $D;AB=2a, AD=DC=a$ và $SA\perp(ABCD)$. Tan của góc giữa hai mặt phẳng $(SBC)$ và $(ABCD)$ bằng
+	\choice
+	{\True $\dfrac{1}{\sqrt{2}}$}
+	{$\dfrac{1}{\sqrt{3}}$}
+	{$\sqrt{3}$}
+	{$\sqrt{2}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-r2-image70.png}\end{center}
+		Ta có $(SBC)\cap(ABCD)=BC$.
+
+		Dễ dàng chứng minh được: $AC\perp BC$.
+
+		$\begin{aligned}&\Rightarrow BC\perp(SAC)\Rightarrow BC\perp SC\Rightarrow\widehat{((SBC),(ABCD))}=\widehat{SCA}.\\&\tan\widehat{SCA}=\dfrac{SA}{AC}=\dfrac{a}{a\sqrt{2}}=\dfrac{1}{\sqrt{2}}.\end{aligned}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-20-TN
+	% Mức: TH
+	Lăng trụ tam giác đều $ABC.A'B'C'$ có cạnh đáy bằng $a$. Gọi $M$ là điểm trên cạnh $AA'$ sao cho $AM=\dfrac{3a}{4}$. Tan của góc hợp bởi hai mặt phẳng $(MBC)$ và $(ABC)$ là
+	\choice
+	{2}
+	{$\dfrac{1}{2}$}
+	{\True $\dfrac{\sqrt{3}}{2}$}
+	{$\dfrac{\sqrt{2}}{2}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.29\textwidth]{images/t11-r2-image71.png}\end{center}
+		Gọi $D$ là trung điểm của $BC$.
+
+		Ta có $(MBC)\cap(ABC)=BC$;
+
+		$BC\perp AD;BC\perp AM\Rightarrow BC\perp(AMD)$.
+
+		Do đó $\alpha=\widehat{((MBC),(ABC))}=\widehat{(DM,AD)}=\widehat{MDA}$.
+
+		Vì tam giác $MAD$ vuông tại $A$ nên $\tan\alpha=\dfrac{AM}{AD}=\dfrac{3a}{4}\cdot\dfrac{2}{a\sqrt{3}}=\dfrac{\sqrt{3}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-21-TN
+	% Mức: VD
+	Cho hình chóp đều $S.ABC$ có chiều cao bằng $a$, thể tích bằng $\sqrt{3}a^{3}$. Góc tạo bởi mặt bên và mặt đáy bằng
+	\choice
+	{$75^\circ$}
+	{$60^\circ$}
+	{\True $45^\circ$}
+	{$30^\circ$}
+	\loigiai{
+		Gọi $M$ là trung điểm của $BC$, suy ra $AM\perp BC$ (vì $\Delta ABC$ đều).
+		\begin{center}\includegraphics[width=0.41\textwidth]{images/t11-r2-image72.png}\end{center}
+		Gọi $O$ là tâm đường tròn ngoại tiếp của tam
+
+		giác $ABC$, suy ra $SO\perp(ABC)$ và $SO=a$.
+
+		Khi đó góc giữa mặt bên $(SBC)$ và mặt đáy $(ABC)$ là góc $\widehat{SMO}$.
+
+		Ta có $V_{S.ABC}=\dfrac{1}{3}SO.S_{\Delta ABC}\Rightarrow S_{\Delta ABC}=\dfrac{3V_{S.ABC}}{SO}=\dfrac{3\sqrt{3}a^{3}}{a}=3\sqrt{3}a^{2}$.
+
+		Mặt khác $S_{\Delta ABC}=\dfrac{\sqrt{3}}{4}\cdot AB^{2}=3\sqrt{3}a^{2}\Rightarrow AB=2\sqrt{3}a$.
+
+		Xét $\Delta ABC$ có $OM=\dfrac{1}{3}AM=\dfrac{1}{3}\cdot\dfrac{\sqrt{3}}{2}\cdot2\sqrt{3}a=a$.
+
+		Xét $\Delta SOM$ vuông tại $O$ nên $\tan\widehat{SMO}=\dfrac{SO}{OM}=\dfrac{a}{a}=1\Rightarrow\widehat{SMO}=45^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-22-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang vuông tại $A$. Cạnh bên $SA$ vuông góc mặt phẳng đáy và $SA=a\sqrt{2}$. Biết $AB=2AD=2DC=2a$. Góc giữa hai mặt phẳng $(SAB)$ và $(SBC)$ là
+	\choice
+	{\True $\dfrac{\pi}{3}$}
+	{$\dfrac{\pi}{4}$}
+	{$\dfrac{\pi}{6}$}
+	{$\dfrac{\pi}{12}$}
+	\loigiai{
+		Gọi $M$ là trung điểm của $AB$.
+		\begin{center}\includegraphics[width=0.39\textwidth]{images/t11-r2-image73.png}\end{center}
+		Ta có tứ giác $ADCM$ là hình vuông và $CM\perp(SAB)$. Trong $(SAB)$ kẻ $MK\perp SB$ tại $K$.
+
+		Khi đó, ta có $SB\perp(CMK)$ nên $\widehat{((SAB);(SBC))}=\widehat{MKC}$.
+
+		Từ $\Delta BMK\sim \Delta BSA$ ta suy ra $MK=\dfrac{SA.BM}{SB}\Leftrightarrow MK=\dfrac{1}{\sqrt{3}}$
+
+		Trong $\Delta MKC$ vuông tại $M$ có $\tan\widehat{MKC}=\dfrac{MC}{MK}=\sqrt{3}$.
+
+		Suy ra $\widehat{MKC}=\dfrac{\pi}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-23-TN
+	% Mức: TH
+	Cho hình chóp đều $S.ABCD$ có cạnh đáy bằng $a\sqrt{2}$, cạnh bên bằng $2a$. Gọi $\alpha$ là góc tạo bởi hai mặt phẳng ($SAC$)và $(SCD)$. Giá trị của $\cos\alpha$ bằng
+	\choice
+	{$\dfrac{\sqrt{21}}{2}$}
+	{$\dfrac{\sqrt{21}}{14}$}
+	{$\dfrac{\sqrt{21}}{3}$}
+	{\True $\dfrac{\sqrt{21}}{7}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.35\textwidth]{images/t11-r2-image74.png}\end{center}
+		Gọi $H$ là hình chiếu của $O$ trên cạnh $SC$ ta có
+
+		$\widehat{((SDC),(SAC))}=\widehat{OHD}=\alpha$.
+
+		$\Delta OHD$ vuông tại $O$ và $OD=a;OH=\dfrac{a\sqrt{3}}{2}$ nên $DH=\dfrac{\sqrt{7}a}{2}$.
+
+		Vậy $\cos\alpha=\dfrac{OH}{DH}=\dfrac{\sqrt{21}}{7}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C7B25-D1-24-TN
+	% Mức: VD
+	Cho lăng trụ đứng $OAB.O'A'B'$ có các đáy là các tam giác vuông cân $OA=OB=a, AA'=a\sqrt{2}$. Gọi $M$, $P$ lần lượt là trung điểm các cạnh $OA$, $AA'$. Diện tích thiết diện khi cắt lăng trụ bởi ($B$'$MP$) bằng
+	\choice
+	{$\dfrac{a^{2}\sqrt{15}}{12\sqrt{2}}$}
+	{\True $\dfrac{5a^{2}\sqrt{15}}{12\sqrt{2}}$}
+	{$\dfrac{5a^{2}\sqrt{15}}{6\sqrt{2}}$}
+	{$\dfrac{a^{2}\sqrt{15}}{6\sqrt{2}}$}
+	\loigiai{
+		Gọi $R$ là giao điểm của $MP$ và $OO'$, $Q$ là giao điểm của $B$'$R$ với $OB$
+
+		Thiết diện là tứ giác $MPB$'$Q$, ta có $\dfrac{OQ}{O'B'}=\dfrac{RO}{RO'}=\dfrac{1}{3}\Rightarrow OQ=\dfrac{a}{3}$.
+
+		Tứ giác $AMQB$ là hình chiếu vuông góc của tứ giác $PMQB'$ trên mặt phẳng $(OAB)$ nên $S_{PMQB'}=\dfrac{S_{AMQB}}{\cos\varphi}$ với $\varphi$ là góc tạo bởi hai mặt phẳng $(OAB)$ và ($MPB$'$Q$).
+		\begin{center}\includegraphics[width=0.34\textwidth]{images/t11-r2-image75.png}\end{center}
+		Ta có: $S_{AMQB}=S_{OAB}-S_{OMQ}=\dfrac{1}{2}a^{2}-\dfrac{1}{12}a^{2}=\dfrac{5}{12}a^{2}$.
+
+		Hạ $OH\perp MQ$, ta có: $\heva{&MQ\perp OH\\&MQ\perp OR}\Rightarrow MQ\perp(OHR)\Rightarrow MQ\perp HR$.
+
+		Vậy $\varphi=\widehat{OHR}$ ($\widehat{OHR}$ nhọn).
+
+		Ta có: $\cos\varphi=\cos\widehat{OHR}=\dfrac{OH}{RH}=\dfrac{OH}{\sqrt{OH^{2}+OR^{2}}}$
+
+		$=\dfrac{\dfrac{a}{\sqrt{13}}}{\sqrt{\dfrac{a^{2}}{13}+\dfrac{a^{2}}{2}}}=\dfrac{\sqrt{2}}{\sqrt{15}}$.
+
+		Vậy $S_{PMQB'}=\dfrac{5a^{2}\sqrt{15}}{12\sqrt{2}}$.
+	}
+\end{ex}

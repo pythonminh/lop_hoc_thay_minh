@@ -1,0 +1,432 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IV. Quan hệ song song trong không gian
+% Bài: Bài 13. Hai mặt phẳng song song · Tìm thiết diện nhờ quan hệ song song
+% Số câu: 20
+
+\section{Tìm thiết diện nhờ quan hệ song song}
+
+\begin{bt}
+	% ID: T11C4B13-D2-01-TL
+	% Mức: TH
+	Cho hình lăng trụ $ABC.A'B'C'$. Gọi I, $J$, $K$ lần lượt là trọng tâm tam giác $ABC,ACC',AB'C'$. Chứng minh $(IJK)\parallel (BB'C)$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.48\textwidth]{images/t11-q4-image13.png}\end{center}
+		Gọi $M$, $N$, $P$ lần lượt là trung điểm $BC;CC';B'C'$.
+
+		Do I, $J$, $K$ lần lượt là trọng tâm tam giác $ABC,ACC'$ nên $\dfrac{AI}{AM}=\dfrac{AJ}{AN}=\dfrac{2}{3}$ nên $IJ\parallel MN\Rightarrow IJ\parallel (BCC'B')$.
+
+		Tương tự $IK\parallel (BCC'B')\Rightarrow(IJK)\parallel (BCC'B')$.
+
+		Hay $(IJK)\parallel (BB'C)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B13-D2-02-TL
+	% Mức: TH
+	Cho hình chóp cụt tam giác $ABC.A'B'C'$ có hai đáy là hai tam giác vuông tại $A$ và $A'$ và có $\dfrac{AB}{A'B'}=\dfrac{1}{2}$. Khi đó tỉ số diện tích $\dfrac{S_{\Delta ABC}}{S_{\Delta A'B'C'}}$ bằng bao nhiêu?
+	\loigiai{
+		\begin{center}\includegraphics[width=0.50\textwidth]{images/t11-q4-image14.png}\end{center}
+		Hai tam giác $ABC$ và $A'B'C'$ đồng dạng $\dfrac{AB}{A'B'}=\dfrac{BC}{B'C'}=\dfrac{CA}{C'A'}=\dfrac{1}{2}$ nên $\dfrac{S_{\Delta ABC}}{S_{\Delta A'B'C'}}=\dfrac{\dfrac{1}{2}AB\cdot AC\cdot\sin A}{\dfrac{1}{2}A'B'.A'C'\cdot\sin A'}=\dfrac{1}{4}$.
+
+		Cách khác: Tỉ số diện tích hai tam giác đồng dạng bằng bình phương tỉ số đồng dạng nên $\dfrac{S_{\Delta ABC}}{S_{\Delta A'B'C'}}=\left(\dfrac{1}{2}\right)^{2}=\dfrac{1}{4}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B13-D2-03-TL
+	% Mức: VD
+	Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng 10. Gọi $M$ là điểm trên $SA$ sao cho $\dfrac{SM}{SA}=\dfrac{2}{3}$. Một mặt phẳng $(\alpha)$ đi qua $M$ song song với $AB$ và $CD$, cắt hình chóp theo một tứ giác. Tính diện tích tứ giác đó.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.44\textwidth]{images/t11-q4-image15.png}\end{center}
+		Qua $M$ dựng đường thẳng song song $AB$ cắt $SB$ tại $N$.
+
+		Qua $M$ dựng đường thẳng song song $AD$ cắt $SD$ tại $Q$.
+
+		Qua $N$ dựng đường thẳng song song $BC$ cắt $SC$ tại $P$.
+
+		Ta có $\heva{&MN\parallel AB\Rightarrow MN\parallel (ABCD)\\&NP\parallel BC\Rightarrow NP\parallel (ABCD)}\Rightarrow(MNPQ)\parallel (ABCD)$.
+
+		Ta có tỉ lệ diện tích $\dfrac{S_{MNPQ}}{S_{ABCD}}=\left(\dfrac{MN}{AB}\right)^{2}=\left(\dfrac{SM}{SA}\right)^{2}=\dfrac{4}{9}$.
+
+		Lại có $S_{ABCD}=10\cdot10=100\Leftrightarrow S_{MNPQ}=100\cdot\dfrac{4}{9}=\dfrac{400}{9}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C4B13-D2-04-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ với $ABCD$ là hình thoi cạnh $a$, $\Delta SAD$ là tam giác đều. Gọi $M$ là một điểm thuộc cạnh $AB$, $AM=x$, $(P)$ là mặt phẳng qua $M$ song song với $(SAD)$. Tính diện tích thiết diện của hình chóp cắt bởi mặt phẳng $(P)$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.42\textwidth]{images/t11-q4-image16.png}\end{center}
+		Do $(P)$ đi qua $M$ và song song với $(SAD)$ nên cắt các mặt của hình chóp bằng các giao tuyến đi qua $M$ và song song với $(SAD)$. Do $ABCD$ là hình thoi và tam giác $SAD$ đều. Nên thiết diện thu được là hình thang cân $MNEF$ $(MN\parallel EF;MF=EN)$.
+
+		Ta có $MN=a,\dfrac{EF}{BC}=\dfrac{SF}{SB}=\dfrac{MA}{AB}=\dfrac{x}{a}\Rightarrow EF=x;MF=a-x$.
+
+		Đường cao $FH$ của hình thang cân bằng $FH=\sqrt{MF^{2}-\left(\dfrac{MN-EF}{2}\right)^{2}}=\dfrac{\sqrt{3}}{2}(a-x)$.
+
+		Khi đó diện tích hình thang cân là $S=\dfrac{\sqrt{3}}{4}\left(a^{2}-x^{2}\right)$
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C4B13-D2-05-TN
+	% Mức: NB
+	Cho hình hộp $ABCD.A'B'C'D'$. Mệnh đề nào sau đây \textbf{sai}?
+	\choice
+	{$(ABB'A')\parallel (CDD'C')$}
+	{$(BDA')\parallel (D'B'C)$}
+	{\True $(BA'D')\parallel (ADC)$}
+	{$(ACD')\parallel (A'C'B)$}
+	\loigiai{
+		Ta có $(BA'D')\equiv(BCD'A')$ và $(ADC)\equiv(ABCD)$.
+
+		Mà $(BCA'D')\cap(ABCD)=BC$, suy ra $(BA'D')\parallel (ADC)$ sai
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-06-TN
+	% Mức: TH
+	Mệnh đề nào sau đây \textbf{sai}?
+	\choice
+	{$(BA'C')\parallel (ACD')$}
+	{$(ADD'A')\parallel (BCC'B')$}
+	{$(BA'D)\parallel (CB'D')$}
+	{\True $(ABA')\parallel (CB'D')$}
+	\loigiai{
+		Ta có $\heva{&BA'\parallel CD'\\&A'C'\parallel AC}\Rightarrow(BA'C')\parallel (ACD')$.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image23.png}\end{center}
+		$\heva{&AD\parallel BC\\&AA'\parallel BB'}\Rightarrow(ADD'A')\parallel (BCC'B')$.
+
+		$\heva{&BD\parallel B'D'\\&A'D\parallel B'C}\Rightarrow(BA'D)\parallel (CB'D')$
+
+		Mặt khác $B'\in(ABA')\cap(CB'D')\Rightarrow$ $D$ sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-07-TN
+	% Mức: NB
+	Đặc điểm nào sau đây đúng với hình lăng trụ?
+	\choice
+	{Hình lăng trụ có tất cả các mặt bên bằng nhau}
+	{Đáy của hình lăng trụ là hình bình hành}
+	{\True Hình lăng trụ có tất cả các mặt bên là hình bình hành}
+	{Hình lăng trụ có tất cả các mặt là hình bình hành}
+	\loigiai{
+		Ta có thể lấy hình lăng trụ có đáy là tam giác thường sẽ thấy các câu còn lại sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-08-TN
+	% Mức: TH
+	Trong hình hộp (hoặc lăng trụ, hoặc hình chóp cụt) đoạn thẳng nối hai đỉnh mà hai đỉnh đó không cùng nằm trên một mặt nào của hình hộp (hoặc hình lăng trụ, hoặc hình chóp cụt), được gọi là đường chéo của nó. Tìm mệnh đề đúng.
+	\choice
+	{Hình lăng trụ tứ giác có các đường chéo đồng quy}
+	{Hình lăng trụ có các đường chéo đồng quy}
+	{Hình chóp cụt có các đường chéo đồng quy}
+	{\True Hình hộp có các đường chéo đồng quy}
+	\loigiai{
+		Vì trong hình hộp cứ hai đường chéo đồng phẳng tạo nên hình bình hành, nên chúng luôn cắt nhau tại trung điểm của mỗi đường.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image24.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-09-TN
+	% Mức: NB
+	Cho hình hộp $ABCD.A'B'C'D'$ (các đỉnh lấy theo thứ tự đó), $AC$ cắt $BD$ tại $O$ còn $A'C'$ cắt $B'D'$ tại $O'$. Khi đó $(AB'D')$ sẽ song song với mặt phẳng nào dưới đây?
+	\choice
+	{$(A'OC')$}
+	{$(BDA')$}
+	{\True $(BDC')$}
+	{$(BCD)$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image25.png}\end{center}
+		Ta có $\heva{&BD\parallel B'D'\subset(AB'D')\\&DC'\parallel AB'\subset(AB'D')\\&BD\cap DC'=\{D\}}$ nên $(AB'D')\parallel (BDC')$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-10-TN
+	% Mức: TH
+	Cho hình lập phương $ABCD.A'B'C'D'$, gọi I là trung điểm của $A'B'$. Mặt phẳng $(IBD)$ cắt hình hộp theo thiết diện là hình gì?
+	\choice
+	{Hình chữ nhật}
+	{\True Hình thang}
+	{Hình bình hành}
+	{Tam giác}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image26.png}\end{center}
+		Gọi $\{J\}=A'D'\cap(IBD)$.
+
+		Ta có thiết diện của mặt phẳng $(IBD)$ và hình hộp là tứ giác $IJDB$.
+
+		Mặt khác $\heva{&(ABCD)\parallel (A'B'C'D')\\&(IBD)\cap(A'B'C'D')=IJ\Rightarrow IJ\parallel BD\\&(IBD)\cap(ABCD)=BD}$
+
+		$\Rightarrow$ $IJDB$ là hình thang.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image27.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-11-TN
+	% Mức: NB
+	Cho hình hộp $ABCD.EFGH$, gọi I, $J$ lần lượt là tâm của hình bình hành $ABCD$ và $EFGH$. Khẳng định nào sau đây là \textbf{sai}?
+	\choice
+	{$(ABCD)\parallel (EFGH)$}
+	{$(ABFE)\parallel (DCGH)$}
+	{\True $(ACGE)\parallel (BDHF)$}
+	{$(ABJ)\parallel (GHI)$}
+	\loigiai{
+		Ta có $AC\cap BD=\{I\}$ và $EG\cap HF=\{J\}$ nên $(ACGE)\cap(BDHF)=IJ$.
+
+		Nên $C$ sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-12-TN
+	% Mức: NB
+	Phát biểu nào dưới đây là định lý Ta-lét trong không gian?
+	\choice
+	{Ba mặt phẳng song song chắn trên hai cát tuyến song song các đoạn thẳng tương ứng tỉ lệ}
+	{Ba mặt phẳng song song chắn trên hai cát tuyến bất kì các đoạn thẳng tương ứng bằng nhau}
+	{\True Ba mặt phẳng song song chắn trên hai cát tuyến bất kì các đoạn thẳng tương ứng tỉ lệ}
+	{Ba mặt phẳng song song chắn trên hai cát tuyến song song các đoạn thẳng tương ứng bằng nhau}
+	\loigiai{
+		Ba mặt phẳng đôi một song song chắn trên hai cát tuyến bất kì những đoạn thẳng tương ứng tỉ lệ.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image28.png}\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-13-TN
+	% Mức: VD
+	Cho hình lăng trụ $ABC.A'B'C'$, gọi $M$, $N$ theo thứ tự là trọng tâm của các tam giác $ABC$ và $A'B'C'$. Thiết diện tạo bởi mặt phẳng $(AMN)$ với hình lăng trụ đã cho là
+	\choice
+	{\True hình bình hành}
+	{hình tam giác vuông}
+	{hình thang}
+	{hình tam giác cân}
+	\loigiai{
+		Ta có $N\in A'I'$ và $M\in AI$ ($A'I'$ là trung tuyến của $\Delta A'B'C'$ và $AI$ là trung tuyến của $\Delta ABC$)
+
+		Do đó mp $(AMN)$ cũng chính là mp $(A'I'IA)$.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image29.png}\end{center}
+		Ta có $(AA'I'I)\cap(A'B'C')=A'I';(AA'I'I)\cap(ABC)=AI$;
+
+		$(AA'I'I)\cap(BCC'B')=II'$.
+
+		Vậy thiết diện tạo với mp $(A'I'IA)$ và hình lăng trụ $ABC.A'B'C'$ là tứ giác $AA'I'I$.
+
+		Mặt khác $II'\parallel CC'$ (đường trung bình trong hình bình hành $CC'B'B$) và $CC'\parallel AA'$ (tính chất hình lăng trụ).
+
+		Do đó $II'\parallel AA'$.
+
+		$II'=CC'$ (đường trung bình trong hình bình hành $CC'B'B$)
+
+		và $CC'=AA'$ (tính chất lăng trụ). Do đó $II'=AA'$.
+
+		Vậy tứ giác $AA'I'I$ là hình bình hành.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-14-TN
+	% Mức: TH
+	Cho hình lập phương $ABCD.A'B'C'D'$, gọi $M$, $N$, $P$ lần lượt là trung điểm của các cạnh $AB,B'C',DD'$. Khẳng định nào sau đây \textbf{sai}?
+	\choice
+	{\True mp $(MNP)$ không song song với mp $(BDC')$}
+	{mp $(MNP)$ cắt lập phương theo thiết diện là một lục giác}
+	{mp $(MNP)$ đi qua tâm của hình lập phương $ABCD.A'B'C'D'$}
+	{mp $(MNP)$ đi qua trung điểm của cạnh $BB'$}
+	\loigiai{
+		Gọi $S$, $R$, $Q$ lần lượt là trung điểm của $AD$, $C'D',BB'$.
+		\begin{center}\includegraphics[width=0.46\textwidth]{images/t11-q4-image30.png}\end{center}
+		Dễ thấy, $MS\parallel NR$;
+
+		$PS\parallel QN$;
+
+		$MQ\parallel PR$.
+
+		$\Rightarrow$ $M$, $S$, $P$, $R$, $N$, $Q$ đồng phẳng.
+
+		Lại có $MS\parallel BD\Rightarrow MS\parallel (BDC')$;
+
+		$PS\parallel NQ\parallel BC'\Rightarrow PS\parallel (BDC')$.
+
+		Vậy $(MNP)\parallel (BDC')$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-15-TN
+	% Mức: TH
+	Cho hình vuông $ABCD$ và tam giác đều $SAB$ nằm trong hai mặt phẳng khác nhau. Gọi $M$ là điểm di động trên đoạn $AB$. Mặt phẳng $(\alpha)$ đi qua $M$ song song với $(SBC)$ cắt hình chóp $S.ABCD$ theo thiết diện là
+	\choice
+	{hình bình hành}
+	{hình vuông}
+	{hình tam giác}
+	{\True hình thang}
+	\loigiai{
+		Gọi $MN=(\alpha)\cap(ABCD)$ với $N\in CD$, ta có
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image31.png}\end{center}
+		$\heva{&(\alpha)\parallel (SBC)\\&(SBC)\cap(ABCD)=BC}\Rightarrow MN\parallel BC$.
+
+		Gọi $NK=(\alpha)\cap(SCD)$ với $K\in SD$, ta có
+
+		$\heva{&(\alpha)\parallel (SBC)\\&(SBC)\cap(SCD)=SC}\Rightarrow KN\parallel SC$.
+
+		Do $MN\parallel BC\parallel AD$ nên $MN\parallel (SAD)$.
+
+		Gọi $KQ=(\alpha)\cap(SAB)$ với $Q\in SA$, ta có $KQ\parallel AD$.
+
+		Vậy thiết diện của hình chóp $S.ABCD$ cắt bởi mặt phẳng $(\alpha)$ là hình thang $MNKQ$ có đáy $MN$ và $QK$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-16-TN
+	% Mức: VD
+	Cho hình chóp $S.ABC$ có đáy $ABC$ thỏa mãn $AB=AC=4$, $\widehat{BAC}=30^\circ$. Mặt phẳng $(P)$ song song với $(ABC)$ cắt $SA$ tại $M$ sao cho $SM=2MA$. Diện tích thiết diện của $(P)$ và hình chóp $S.ABC$ bằng bao nhiêu?
+	\choice
+	{\True $\dfrac{16}{9}$}
+	{$\dfrac{25}{9}$}
+	{$\dfrac{14}{9}$}
+	{1}
+	\loigiai{
+		Đường thẳng qua $M$ song song với $AB$ cắt $SB$ tại $N$.
+
+		Đường thẳng qua $N$ song song với $BC$ cắt $SC$ tại $P$.
+
+		Ta có $\heva{&MN\parallel AB\Rightarrow MN\parallel (ABC)\\&MP\parallel AC\Rightarrow MP\parallel (ABC)}\Rightarrow(MNP)\parallel (ABC)$.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image32.png}\end{center}
+		Gọi $h_{1}$ là đường cao của $\Delta MNP$ ứng với đáy $MN$.
+
+		Gọi $h_{2}$ là đường cao của $\Delta ABC$ ứng với đáy $AB$.
+
+		Dễ thấy $\Delta MNP$ đồng dạng $\Delta ABC$ ta có $\dfrac{MN}{AB}=\dfrac{h_{1}}{h_{2}}=\dfrac{SM}{SA}=\dfrac{2}{3}$.
+
+		Ta có $\dfrac{S_{\Delta MNP}}{S_{\Delta ABC}}=\dfrac{\dfrac{1}{2}h_{1}\cdot MN}{\dfrac{1}{2}h_{2}\cdot AB}=\dfrac{2}{3}\cdot\dfrac{2}{3}=\dfrac{4}{9}$.
+
+		Lại có $S_{\Delta ABC}=\dfrac{1}{2}AB\cdot AC\cdot\sin\widehat{BAC}=\dfrac{1}{2}\cdot4\cdot4\cdot\sin30^\circ=4$
+
+		$\Rightarrow S_{\Delta MNP}=S_{\Delta ABC}\cdot\dfrac{4}{9}=4\cdot\dfrac{4}{9}=\dfrac{16}{9}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-17-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $C$ là hình thang cân với cạnh bên $BC=2$, hai đáy $AB=6,CD=4$. Mặt phẳng $(P)$ song song với $(ABCD)$ và cắt cạnh $SA$ tại $M$ sao cho $SA=3SM$. Diện tích thiết diện của $(P)$ và hình chóp $S.ABCD$ bằng bao nhiêu?
+	\choice
+	{$\dfrac{2\sqrt{3}}{3}$}
+	{$\dfrac{7\sqrt{3}}{9}$}
+	{2}
+	{\True $\dfrac{5\sqrt{3}}{9}$}
+	\loigiai{
+		Trong mặt phẳng $(SAD)$ kẻ $MN\parallel AD$, $(SDC)$ kẻ $NP\parallel DC$, $(SBC)$ kẻ $PQ\parallel BC$.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image33.png}\end{center}
+		Suy ra thiết diện của $(P)$ và hình chóp $S.ABCD$ là tứ giác $MNPQ$.
+
+		Gọi $CH$ là đường cao trong hình thang $ABCD$ ta có $CH=\sqrt{2^{2}-1^{2}}=\sqrt{3}$.
+
+		Suy ra $S_{ABCD}=\dfrac{(AB+DC)}{2}CH=\dfrac{(4+6)}{2}\cdot\sqrt{3}=5\sqrt{3}$.
+
+		Do $MNPQ$ đồng dạng với $ABCD$ theo tỷ số $k=\dfrac{1}{3}$ nên $S_{MNPQ}=\dfrac{5\sqrt{3}}{3^{2}}=\dfrac{5\sqrt{3}}{9}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-18-TN
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$, $AB=8,SA=SB=6$. Gọi $(P)$ là mặt phẳng đi qua $O$ và song song với $(SAB)$. Tính diện tích thiết diện của $(P)$ và hình chóp $S.ABCD$.
+	\choice
+	{12}
+	{\True $6\sqrt{5}$}
+	{$5\sqrt{5}$}
+	{13}
+	\loigiai{
+		Qua $O$ dựng đường thẳng $PQ\parallel AB$.
+		\begin{center}\includegraphics[width=0.40\textwidth]{images/t11-q4-image34.png}\end{center}
+		Vậy $P$, $Q$ lần lượt là trung điểm của $AD$ và $BC$.
+
+		Qua $P$ dựng đường thẳng $PN\parallel SA$.
+
+		Vậy $N$ là trung điểm của $SD$.
+
+		Qua $Q$ dựng đường thẳng $QM\parallel SB$.
+
+		Vậy $M$ là trung điểm của $SC$. Nối $M$ và $N$
+
+		$\Rightarrow$ thiết diện của $(P)$ và hình chóp $S.ABCD$ là tứ giác $MNPQ$.
+
+		Vì $PQ\parallel CD;MN\parallel CD\Rightarrow PQ\parallel MN$.
+
+		Vậy tứ giác $MNPQ$ là hình thang.
+
+		Ta có $PQ=AB=8;MN=\dfrac{1}{2}AB=4;MQ=NP=\dfrac{1}{2}SA=3$.
+
+		Vậy $MNPQ$ là hình thang cân.
+
+		Gọi $H$ là chân đường cao hạ từ đỉnh $M$ của hình thang $MNPQ$.
+
+		Khi đó ta có $HQ=\dfrac{1}{4}PQ=2\Rightarrow MH=\sqrt{MQ^{2}-HQ^{2}}=\sqrt{5}$.
+
+		Vậy diện tích của thiết diện cần tìm là $S=\dfrac{(MN+PQ)\cdot MH}{2}=6\sqrt{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-19-TN
+	% Mức: VD
+	Cho hình chóp $S.ABC$ có $M$ là điểm di động trên cạnh $SA$ sao cho $\dfrac{SM}{SA}=k(k\in\mathbb{R},0<k<1)$. Gọi $(\alpha)$ là mặt phẳng đi qua $M$ và song song với mặt phẳng $(ABC)$. Tìm $k$ để mặt phẳng $(\alpha)$ cắt hình chóp $S.ABC$ theo một thiết diện có diện tích bằng một nửa diện tích tam giác $ABC$.
+	\choice
+	{\True $k=\dfrac{\sqrt{2}}{2}$}
+	{$k=\dfrac{1}{3}$}
+	{$k=\dfrac{\sqrt{3}}{2}$}
+	{$k=\dfrac{1}{2}$}
+	\loigiai{
+		Gọi $N$, $P$ là hai điểm lần lượt thuộc $SB$, $SC$ thỏa mãn $MN\parallel AB,MP\parallel AC$.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image35.png}\end{center}
+		Ta có $\heva{&MN\parallel AB\Rightarrow MN\parallel (ABC)\\&MP\parallel AC\Rightarrow MP\parallel (ABC)}\Rightarrow(MNP)\parallel (ABC)$.
+
+		Gọi $h_{1}$ là đường cao của $\Delta MNP$ ứng với đáy $MN$.
+
+		Gọi $h_{2}$ là đường cao của $\Delta ABC$ ứng với đáy $AB$.
+
+		Dễ thấy $\Delta MNP$ đồng dạng $\Delta ABC$ ta có $\dfrac{MN}{AB}=\dfrac{h_{1}}{h_{2}}=k$.
+
+		Vậy để thỏa mãn yêu cầu bài toán
+
+		$\dfrac{S_{\Delta MNP}}{S_{\Delta ABC}}=\dfrac{\dfrac{1}{2}h_{1}\cdot MN}{\dfrac{1}{2}h_{2}\cdot AB}=\dfrac{1}{2}\Leftrightarrow k\cdot k=\dfrac{1}{2}\Leftrightarrow k=\dfrac{\sqrt{2}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C4B13-D2-20-TN
+	% Mức: VD
+	Cho hình hộp $ABCD.A'B'C'D'$ có tất cả các mặt bên đều là hình vuông cạnh $a$. Các điểm $M$, $N$ lần lượt trên $AD'$, $BD$ sao cho $AM=DN=x\left(0<x<a\sqrt{2}\right)$. Khi đó với mọi giá trị $x$ thì đường thẳng $MN$ song song với mặt phẳng nào sau đây?
+	\choice
+	{$(AD'C'B)$}
+	{$(A'DC'B)$}
+	{\True $(A'D'CB)$}
+	{$(ADC'B')$. $THAM$ KHẢO ĐỀ KIỂM $TRA$ 15 PHÚT SỐ 3 VÀ SỐ 4 $THAM$ KHẢO ĐỀ KIỂM $TRA$ 45 PHÚT SỐ 3 VÀ SỐ 4 $THAM$ KHẢO ĐỀ KIỂM $TRA$ HỌC KÌ SỐ 1 VÀ SỐ 2}
+	\loigiai{
+		Do tất cả các mặt bên đều là hình vuông cạnh $a$ nên theo tính chất hình hộp ta có $ABCD$ cũng là hình vuông cạnh $a$. Suy ra $BD=AD'=a\sqrt{2}$.
+		\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q4-image36.png}\end{center}
+		Qua $N$ kẻ $NK\parallel AD$ với $K\in AB$. Qua $M$ kẻ $MI\parallel A'D'$ với $I\in AA'$.
+
+		Ta có $\dfrac{BK}{BA}=\dfrac{BN}{BD}\Leftrightarrow\dfrac{BA-KA}{BA}=\dfrac{BD-ND}{BD}\Leftrightarrow\dfrac{KA}{BA}=\dfrac{ND}{BD}$.
+
+		Mà $\dfrac{ND}{BD}=\dfrac{AM}{AD'}=\dfrac{AI}{AA'}$. Do đó $\dfrac{AI}{AA'}=\dfrac{AK}{AB}\Rightarrow IK\parallel A'B$.
+
+		Ta có $I\in(MNK)$ do $IM\parallel KN\parallel AD$. Suy ra $MN\subset(MNIK)\parallel (A'D'CB)$.
+
+		Vậy $MN$ song song với mặt phẳng $(A'D'CB)$ với mọi $0<x<a\sqrt{2}$.
+	}
+\end{ex}

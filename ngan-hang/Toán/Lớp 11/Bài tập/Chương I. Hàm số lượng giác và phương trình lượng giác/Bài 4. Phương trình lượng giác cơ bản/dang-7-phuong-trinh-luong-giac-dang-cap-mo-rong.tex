@@ -1,0 +1,504 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
+% Bài: Bài 4. Phương trình lượng giác cơ bản · Phương trình lượng giác đẳng cấp (mở rộng)
+% Số câu: 21
+
+\section{Phương trình lượng giác đẳng cấp (mở rộng)}
+
+\begin{bt}
+	% ID: T11C1B4-D7-01-TL
+	% Mức: VD
+	Cho phương trình $2\sin^{2}x-\sin x\cos x-\cos^{2}x=m$. Tìm $m$ để phương trình có nghiệm.
+	\loigiai{
+		Nếu $\cos x=0\Rightarrow$ Phương trình có dạng $2\sin^{2}x=m$
+
+		Để phương trình có nghiệm thì $m=2.\ \ \ (*)$
+
+		Nếu $\cos x\ne0\Leftrightarrow m\ne2$ thì ta chia cả hai vế của phương trình cho $\cos^{2}x$.
+
+		Phương trình đã cho trở thành $2\tan^{2}x-\tan x-1-\dfrac{m}{\cos^{2}x}=0$
+
+		$\Leftrightarrow(2-m)\tan^{2}x-\tan x-m-1=0.\ \ (1)$
+
+		Với $m\ne2$ thì phương trình (1) là phương trình bậc hai ẩn $t=\tan x$.
+
+		Xét $\Delta=-4m^{2}+4m+9$.
+
+		Để phương trình đã cho có nghiệm thì $\heva{&\Delta\ge0\\&m\ne2}\Leftrightarrow\heva{&\dfrac{1-\sqrt{10}}{2}\le m\le\dfrac{1+\sqrt{10}}{2}\\&m\ne2}.\ (**)$
+
+		Kết hợp (*) và (**), ta được $\dfrac{1-\sqrt{10}}{2}\le m\le\dfrac{1+\sqrt{0}}{2}$ là những giá trị cần tìm.
+
+		Vậy với $\dfrac{1-\sqrt{10}}{2}\le m\le\dfrac{1+\sqrt{0}}{2}$ thì phương trình đã cho có nghiệm.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C1B4-D7-02-TN
+	% Mức: TH
+	Phương trình $\cos^{2}x-3\sin x\cos x-2\sin^{2}x=1$ có nghiệm là
+	\choice
+	{$\hoac{&x=k2\pi\\&x=\dfrac{-\pi}{4}+k\pi}(k\in\mathbb{Z})$}
+	{$\hoac{&x=k2\pi\\&x=\dfrac{-\pi}{4}+k2\pi}(k\in\mathbb{Z})$}
+	{$\hoac{&x=k\pi\\&x=\dfrac{-\pi}{3}+k2\pi}(k\in\mathbb{Z})$}
+	{\True $\hoac{&x=k\pi\\&x=\dfrac{-\pi}{4}+k\pi}(k\in\mathbb{Z})$}
+	\loigiai{
+		Phương trình $\cos^{2}x-3\sin x\cos x-2\sin^{2}x=1$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Với $\cos x=0\Leftrightarrow x=\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}\Rightarrow$ phương trình vô nghiệm.
+
+		Với $\cos x\ne0$. Chia cả hai vế của phương trình cho $\cos^{2}x$ ta được
+
+		$\cos^{2}x-3\sin x\cos x-2\sin^{2}x=1\Leftrightarrow1-3\tan x-2\tan^{2}x=1+\tan^{2}x$
+
+		$\Leftrightarrow\tan^{2}x+\tan x=0\Leftrightarrow\hoac{&\tan x=-1\Leftrightarrow x=-\dfrac{\pi}{4}+k\pi\\&\tan x=0\Leftrightarrow x=k\pi}(k\in\mathbb{Z})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-03-TN
+	% Mức: TH
+	Phương trình $\sqrt{3}\sin x+\cos x=\dfrac{1}{\cos x}$ có nghiệm là
+	\choice
+	{\True $\hoac{&x=k\pi\\&x=\dfrac{\pi}{3}+k\pi}(k\in\mathbb{Z})$}
+	{$\hoac{&x=k2\pi\\&x=\dfrac{\pi}{3}+k2\pi}(k\in\mathbb{Z})$}
+	{$\hoac{&x=\dfrac{k\pi}{2}\\&x=\dfrac{\pi}{3}+k\pi}(k\in\mathbb{Z})$}
+	{$x=k\pi(k\in\mathbb{Z})$}
+	\loigiai{
+		Phương trình $\sqrt{3}\sin x+\cos x=\dfrac{1}{\cos x}$ có nghĩa khi $\cos x\ne0\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}$.
+
+		Chia cả 2 vế của phương trình cho $\cos x$ ta được
+
+		$\sqrt{3}\sin x+\cos x=\dfrac{1}{\cos x}\Leftrightarrow\sqrt{3}\tan x+1=1+\tan^{2}x$
+
+		$\Leftrightarrow\tan^{2}x-\sqrt{3}\tan x=0\Leftrightarrow\hoac{&\tan x=\sqrt{3}\Leftrightarrow x=\dfrac{\pi}{3}+k\pi\\&\tan x=0\Leftrightarrow x=k\pi}(k\in\mathbb{Z})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-04-TN
+	% Mức: TH
+	Phương trình $3\cos^{2}4x+5\sin^{2}4x=2-2\sqrt{3}\sin4x\cdot\cos4x$ có nghiệm là
+	\choice
+	{$x=\dfrac{-\pi}{6}+k\pi, k\in\mathbb{Z}$}
+	{$x=\dfrac{-\pi}{12}+k\dfrac{\pi}{2},k\in\mathbb{Z}$}
+	{$x=\dfrac{-\pi}{18}+k\dfrac{\pi}{3},k\in\mathbb{Z}$}
+	{\True $x=\dfrac{-\pi}{24}+k\dfrac{\pi}{4},k\in\mathbb{Z}$}
+	\loigiai{
+		Phương trình $3\cos^{2}4x+5\sin^{2}4x=2-2\sqrt{3}\sin4x\cdot\cos4x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Với $\cos4x=0\Leftrightarrow x=\dfrac{\pi}{8}+\dfrac{k\pi}{4},k\in\mathbb{Z}\Rightarrow$ phương trình vô nghiệm.
+
+		Với $\cos4x\ne0$. Chia cả hai vế của phương trình cho $\cos^{2}4x$ ta được
+
+		$3\cos^{2}4x+5\sin^{2}4x=2-2\sqrt{3}\sin4x\cdot\cos4x\Leftrightarrow3+5\tan^{2}4x=2\left(1+\tan^{2}4x\right)-2\sqrt{3}\tan4x$
+
+		$\Leftrightarrow3\tan^{2}4x+2\sqrt{3}\tan4x+1=0\Leftrightarrow\tan4x=-\dfrac{\sqrt{3}}{3}\Leftrightarrow4x=-\dfrac{\pi}{6}+k\pi\Leftrightarrow x=-\dfrac{\pi}{24}+k\dfrac{\pi}{4}(k\in\mathbb{Z})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-05-TN
+	% Mức: VD
+	Cho $x$ thỏa mãn phương trình $\sin^{2}x+\dfrac{1-\sqrt{3}}{2}\sin2x-\sqrt{3}\cos^{2}x=0$. Giá trị nguyên của $\tan x$ là
+	\choice
+	{1}
+	{\True $-1$}
+	{3}
+	{2}
+	\loigiai{
+		Phương trình $\sin^{2}x+\dfrac{1-\sqrt{3}}{2}\sin2x-\sqrt{3}\cos^{2}x=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $\sin^{2}x+\dfrac{1-\sqrt{3}}{2}\sin2x-\sqrt{3}\cos^{2}x=0\Leftrightarrow\sin^{2}x+\left(1-\sqrt{3}\right)\sin x\cos x-\sqrt{3}\cos^{2}x=0$.
+
+		Với $\cos x=0\Leftrightarrow x=\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}\Rightarrow$ phương trình vô nghiệm.
+
+		Với $\cos x\ne0$. Chia cả hai vế của phương trình cho $\cos^{2}x$ ta được
+
+		$\sin^{2}x+\left(1-\sqrt{3}\right)\sin x\cos x-\sqrt{3}\cos^{2}x=0\Leftrightarrow\tan^{2}x+\left(1-\sqrt{3}\right)\tan x-\sqrt{3}=0\Leftrightarrow\hoac{&\tan x=-1\\&\tan x=\sqrt{3}}$.
+
+		Vậy giá trị nguyên của $\tan x$ là $-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-06-TN
+	% Mức: TH
+	Phương trình $2\sin^{2}x-\sin2x+\cos^{2}x=1$ có nghiệm là
+	\choice
+	{$\hoac{&x=-\dfrac{\pi}{4}+k2\pi\\&x=\arctan2+k\pi},k\in\mathbb{Z}$}
+	{$\hoac{&x=\dfrac{\pi}{4}+k\pi\\&x=\arctan2+k\pi},k\in\mathbb{Z}$}
+	{\True $\hoac{&x=k\pi\\&x=\arctan2+k\pi},k\in\mathbb{Z}$}
+	{$\hoac{&x=-\dfrac{\pi}{4}+k\pi\\&x=\arctan2+k\pi},k\in\mathbb{Z}$}
+	\loigiai{
+		Phương trình $2\sin^{2}x-\sin2x+\cos^{2}x=1$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $2\sin^{2}x-\sin2x+\cos^{2}x=1\Leftrightarrow2\sin^{2}x-2\sin x\cos x+\cos^{2}x=1$.
+
+		Với $\cos x=0\Leftrightarrow x=\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}\Rightarrow$ phương trình vô nghiệm.
+
+		Với $\cos x\ne0$. Chia cả hai vế của phương trình cho $\cos^{2}x$ ta được
+
+		$2\sin^{2}x-2\sin x\cos x+\cos^{2}x=1\Leftrightarrow2\tan^{2}x-2\tan x+1=1+\tan^{2}x$
+
+		$\Leftrightarrow\tan^{2}x-2\tan x=0\Leftrightarrow\hoac{&\tan x=0\Leftrightarrow x=k\pi\\&\tan x=2\Leftrightarrow x=\arctan2+k\pi},k\in\mathbb{Z}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-07-TN
+	% Mức: TH
+	Giải phương trình $-\sin^{2}x+2\sqrt{3}\sin x\cos x+1=2$ ta được nghiệm là
+	\choice
+	{$x=\dfrac{-\pi}{6}+k\pi, k\in\mathbb{Z}$}
+	{$x=\dfrac{\pi}{3}+k\pi, k\in\mathbb{Z}$}
+	{\True $\hoac{&x=\arctan\dfrac{1+\sqrt{3}}{2}+k\pi\\&x=\arctan\dfrac{-1+\sqrt{3}}{2}+k\pi},k\in\mathbb{Z}$}
+	{$x=\dfrac{-\pi}{3}+k\pi, k\in\mathbb{Z}$}
+	\loigiai{
+		Phương trình $-\sin^{2}x+2\sqrt{3}\sin x\cos x+1=2$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Với $\cos x=0\Leftrightarrow x=\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}\Rightarrow$ phương trình vô nghiệm.
+
+		Với $\cos x\ne0$. Chia cả hai vế của phương trình cho $\cos^{2}x$ ta được
+
+		$-\sin^{2}x+2\sqrt{3}\sin x\cos x+1=2\Leftrightarrow-\tan^{2}x+2\sqrt{3}\tan x=1+\tan^{2}x$
+
+		$\Leftrightarrow2\tan^{2}x-2\sqrt{3}\tan x+1=0\Leftrightarrow\hoac{&\tan x=\dfrac{1+\sqrt{3}}{2}\Leftrightarrow x=\arctan\dfrac{1+\sqrt{3}}{2}+k\pi\\&\tan x=\dfrac{-1+\sqrt{3}}{2}\Leftrightarrow x=\arctan\dfrac{-1+\sqrt{3}}{2}+k\pi},k\in\mathbb{Z}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-08-TN
+	% Mức: VD
+	Cho $x$ thỏa mãn phương trình $\sin^{3}x-\sqrt{3}\cos^{3}x=\sin x\cdot\cos^{2}x-\sqrt{3}\sin^{2}x\cdot\cos x$. Giá trị của $\tan x$ là
+	\choice
+	{1}
+	{$\pm1$}
+	{$\sqrt{3}$}
+	{\True $\hoac{&\tan x=-\sqrt{3}\\&\tan x=\pm1}$}
+	\loigiai{
+		Phương trình $\sin^{3}x-\sqrt{3}\cos^{3}x=\sin x\cdot\cos^{2}x-\sqrt{3}\sin^{2}x\cdot\cos x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Với $\cos x=0\Leftrightarrow x=\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}\Rightarrow$ phương trình vô nghiệm.
+
+		Với $\cos x\ne0$. Chia cả hai vế của phương trình cho $\cos^{3}x$ ta được
+
+		$\sin^{3}x-\sqrt{3}\cos^{3}x=\sin x\cdot\cos^{2}x-\sqrt{3}\sin^{2}x\cdot\cos x\Leftrightarrow\tan^{3}x-\sqrt{3}=\tan x-\sqrt{3}\tan^{2}x$
+
+		$\Leftrightarrow\tan^{3}x+\sqrt{3}\tan^{2}x-\tan x-\sqrt{3}=0\Leftrightarrow\hoac{&\tan x=1\\&\tan x=-1\\&\tan x=-\sqrt{3}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-09-TN
+	% Mức: TH
+	Phương trình $2\sin^{2}x-5\sin x\cos x-\cos^{2}x=-2$ có thể được đưa về phương trình nào trong các phương trình sau
+	\choice
+	{$4\sin^{2}x+5\sin2x-\cos^{2}x=0$}
+	{\True $5\sin2x+3\cos2x=5$}
+	{$4\sin^{2}x+5\sin x\cos x+\cos^{2}x=0$}
+	{Một phương trình khác}
+	\loigiai{
+		Phương trình $2\sin^{2}x-5\sin x\cos x-\cos^{2}x=-2$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $2\sin^{2}x-5\sin x\cos x-\cos^{2}x=-2\Leftrightarrow4\sin^{2}x-5\cdot2\sin x\cos x-2\cos^{2}x=-4$
+
+		$\Leftrightarrow5\sin2x+2\cos^{2}x-4\sin^{2}x-4=0\Leftrightarrow5\sin2x+3\left(\cos^{2}x-\sin^{2}x\right)-\left(\cos^{2}x+\sin^{2}x\right)-4=0$
+
+		$\Leftrightarrow5\sin2x+3\cos2x=5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-10-TN
+	% Mức: TH
+	Kết quả nào cho dưới đây là đúng? Phương trình $\sin^{2}\dfrac{x}{2}-\sin x+3\cos^{2}\dfrac{x}{2}=0$ có tập nghiệm là
+	\choice
+	{\True $S=\varnothing$}
+	{$S=\{-\pi+k2\pi, k\in\mathbb{Z}\}$}
+	{$S=\left\{\dfrac{\pi}{2}+k2\pi, k\in\mathbb{Z}\right\}$}
+	{Đáp án khác}
+	\loigiai{
+		Phương trình $\sin^{2}\dfrac{x}{2}-\sin x+3\cos^{2}\dfrac{x}{2}=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $\sin^{2}\dfrac{x}{2}-\sin x+3\cos^{2}\dfrac{x}{2}=0\Leftrightarrow\dfrac{1-\cos x}{2}-\sin x+\dfrac{3(1+\cos x)}{3}=0\Leftrightarrow\sin x-\cos x-2=0$
+
+		$\Leftrightarrow\dfrac{1}{\sqrt{2}}\sin x-\dfrac{1}{\sqrt{2}}\cos x=\dfrac{2}{\sqrt{2}}\Leftrightarrow\sin\left(x-\dfrac{\pi}{4}\right)=\sqrt{2}$.
+
+		Có $\sqrt{2}>1\Rightarrow$ phương trình vô nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-11-TN
+	% Mức: VD
+	Khi $m=2$ thì phương trình
+
+	$(4-6m)\sin^{3}x+3(2m-1)\sin x+2(m-2)\sin^{2}x\cdot\cos x-(4m-3)\cos x=0$ có bao nhiêu họ nghiệm?
+	\choice
+	{0}
+	{2}
+	{\True 1}
+	{3}
+	\loigiai{
+		Phương trình $(4-6m)\sin^{3}x+3(2m-1)\sin x+2(m-2)\sin^{2}x\cdot\cos x-(4m-3)\cos x=0(1)$ có nghĩa
+
+		$\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Với $m=2\Rightarrow(1)\Leftrightarrow-8\sin^{3}x+9\sin x-5\cos x=0$.
+
+		Với $\cos x=0\Rightarrow-8\sin^{3}x+9\sin x-5\cos x=0\Leftrightarrow-8\sin^{3}x+9\sin x=0\Leftrightarrow\hoac{&\sin x=\dfrac{3\sqrt{2}}{4}\\&\sin x=-\dfrac{3\sqrt{2}}{4}}$ (loại).
+
+		Với $\cos x=0\Leftrightarrow x=\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}\Rightarrow$ phương trình vô nghiệm.
+
+		Với $\cos x\ne0$. Chia cả hai vế của phương trình cho $\cos^{3}x$ ta có
+
+		$-8\sin^{3}x+9\sin x-5\cos x=0\Leftrightarrow-8\tan^{3}x+9\tan x\left(1+\tan^{2}x\right)-5\left(1+\tan^{2}x\right)=0$
+
+		$\tan^{3}x-5\tan^{2}x+9\tan x-5=0\Leftrightarrow\tan x=1\Leftrightarrow x=\dfrac{\pi}{4}+k\pi, k\in\mathbb{Z}$.
+
+		Vậy phương trình có 1 họ nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-12-TN
+	% Mức: VD
+	Cho phương trình $\sin^{3}x-\sqrt{3}\cos^{3}x=\sin x\cdot\cos^{2}x-\sqrt{3}\sin^{2}x\cdot\cos x$. Nghiệm của phương trình là
+	\choice
+	{$x=\dfrac{-\pi}{3}+k\pi$}
+	{$x=\dfrac{\pi}{4}+k\pi, k\in\mathbb{Z}$}
+	{\True $\hoac{&x=\dfrac{\pi}{4}+k\dfrac{\pi}{2}\\&x=-\dfrac{\pi}{3}+k\pi},k\in\mathbb{Z}$}
+	{$\hoac{&x=\dfrac{\pi}{4}+k\dfrac{\pi}{2}\\&x=\dfrac{\pi}{3}+k\pi},k\in\mathbb{Z}$}
+	\loigiai{
+		Phương trình $\sin^{3}x-\sqrt{3}\cos^{3}x=\sin x\cdot\cos^{2}x-\sqrt{3}\sin^{2}x\cos x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Với $\cos x=0\Leftrightarrow x=\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}\Rightarrow$ phương trình vô nghiệm.
+
+		Với $\cos x\ne0$. Chia cả hai vế của phương trình cho $\cos^{3}x$ ta có
+
+		$\sin^{3}x-\sqrt{3}\cos^{3}x=\sin x\cdot\cos^{2}x-\sqrt{3}\sin^{2}x\cos x\Leftrightarrow\tan^{3}x-\sqrt{3}=\tan x-\sqrt{3}\tan^{2}x$
+
+		$\tan^{3}x+\sqrt{3}\tan^{2}x-\tan x-\sqrt{3}=0\Leftrightarrow\hoac{&\tan x=1\Leftrightarrow x=\dfrac{\pi}{4}+k\pi\\&\tan x=-1\Leftrightarrow x=-\dfrac{\pi}{4}+k\pi\\&\tan x=-\sqrt{3}\Leftrightarrow x=-\dfrac{\pi}{3}+k\pi},k\in\mathbb{Z}$.
+
+		Kết hợp nghiệm ta được $\hoac{&x=\dfrac{\pi}{4}+k\dfrac{\pi}{2}\\&x=-\dfrac{\pi}{3}+k\pi}(k\in\mathbb{Z})$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-13-TN
+	% Mức: TH
+	Phương trình $2\sin^{2}x+\sin2x+1=0$ có tập nghiệm là
+	\choice
+	{\True $S=\varnothing$}
+	{$S=\{k\pi, k\in\mathbb{Z}\}$}
+	{Phương trình vô số nghiệm}
+	{Đáp án khác}
+	\loigiai{
+		Phương trình $2\sin^{2}x+\sin2x+1=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $2\sin^{2}x+\sin2x+1=0\Leftrightarrow2\sin^{2}x+2\sin x\cos x+1=0$
+
+		Với $\cos x=0\Leftrightarrow x=\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}\Rightarrow$ phương trình vô nghiệm.
+
+		Với $\cos x\ne0$. Chia cả hai vế của phương trình cho $\cos^{2}x$ ta có
+
+		$2\sin^{2}x+2\sin x\cos x+1=0\Leftrightarrow2\tan^{2}x+2\tan x+1+\tan^{2}x=0\Leftrightarrow3\tan^{2}x+2\tan x+1=0$ (vô nghiệm).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-14-TN
+	% Mức: TH
+	Phương trình $\sin^{2}2x+\sqrt{3}\sin4x+3\cos^{2}2x=0$ có nghiệm là
+	\choice
+	{$x=\dfrac{-\pi}{3}+k\pi(k\in\mathbb{Z})$}
+	{$x=\dfrac{\pi}{4}+k\pi(k\in\mathbb{Z})$}
+	{\True $x=\dfrac{-\pi}{6}+k\dfrac{\pi}{2}(k\in\mathbb{Z})$}
+	{$x=\dfrac{\pi}{4}+k\dfrac{\pi}{2},x=\dfrac{\pi}{3}+k\pi(k\in\mathbb{Z})$}
+	\loigiai{
+		Phương trình $\sin^{2}2x+\sqrt{3}\sin4x+3\cos^{2}2x=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $\sin^{2}2x+\sqrt{3}\sin4x+3\cos^{2}2x=0\Leftrightarrow\sin^{2}2x+2\sqrt{3}\sin2x\cos2x+3\cos^{2}2x=0$.
+
+		Với $\cos2x=0\Leftrightarrow x=\dfrac{\pi}{4}+\dfrac{k\pi}{2},k\in\mathbb{Z}\Rightarrow$ phương trình vô nghiệm.
+
+		Với $\cos2x\ne0$. Chia cả hai vế của phương trình cho $\cos^{2}2x$ ta có
+
+		$\sin^{2}2x+2\sqrt{3}\sin2x\cos2x+3\cos^{2}2x=0\Leftrightarrow\tan^{2}2x+2\sqrt{3}\tan2x+3=0$
+
+		$\Leftrightarrow\tan2x=-\sqrt{3}\Leftrightarrow x=-\dfrac{\pi}{6}+\dfrac{k\pi}{2},k\in\mathbb{Z}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-15-TN
+	% Mức: TH
+	Phương trình $\sin^{2}4x+3\cos^{2}4x=0$ có tập nghiệm là
+	\choice
+	{\True $S=\varnothing$}
+	{$S=\{k\pi, k\in\mathbb{Z}\}$}
+	{Phương trình vô số nghiệm}
+	{Đáp án khác}
+	\loigiai{
+		Phương trình $\sin^{2}4x+3\cos^{2}4x=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Với $\cos4x=0\Leftrightarrow x=\dfrac{\pi}{8}+\dfrac{k\pi}{4},k\in\mathbb{Z}\Rightarrow$ phương trình vô nghiệm.
+
+		Với $\cos4x\ne0$. Chia cả hai vế của phương trình cho $\cos^{2}4x$ ta có
+
+		$\sin^{2}4x+3\cos^{2}4x=0\Leftrightarrow\tan^{2}4x+3=0$ (Vô lí).
+
+		Vậy phương trình vô nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-16-TN
+	% Mức: TH
+	Cho $x$ thỏa mãn phương trình $\sin2x+2\tan x=3$. Giá trị của biểu thức
+
+	$(\tan x-1)\left(2\tan^{2}x-\tan x+3\right)$ là
+	\choice
+	{1}
+	{\True 0}
+	{3}
+	{2}
+	\loigiai{
+		Phương trình $\sin2x+2\tan x=3$ có nghĩa $\cos x\ne0\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}$.
+
+		Ta có $\sin2x+2\tan x=3\Leftrightarrow2\sin x\cos x+2\tan x=3$.
+
+		Với $\cos x\ne0$. Chia cả hai vế của phương trình cho $\cos^{2}x$ ta có
+
+		$2\sin x\cos x+2\tan x=3\Leftrightarrow2\tan x+2\tan x\left(\tan^{2}x+1\right)=3\left(\tan^{2}x+1\right)$
+
+		$\Leftrightarrow2\tan^{3}x-3\tan^{2}x+4\tan x-3=0\Leftrightarrow(\tan x-1)\left(2\tan^{2}x-\tan x+3\right)=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-17-TN
+	% Mức: TH
+	Cho phương trình $3\sin^{2}\dfrac{x}{2}+\sqrt{3}\sin x+\cos^{2}\dfrac{x}{2}=0$. Số nghiệm của phương trình đã cho trong khoảng $(0;2\pi)$ là
+	\choice
+	{2}
+	{3}
+	{0}
+	{\True 1}
+	\loigiai{
+		Phương trình $3\sin^{2}\dfrac{x}{2}+\sqrt{3}\sin x+\cos^{2}\dfrac{x}{2}=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $3\sin^{2}\dfrac{x}{2}+\sqrt{3}\sin x+\cos^{2}\dfrac{x}{2}=0\Leftrightarrow3\dfrac{1-\cos x}{2}+\sqrt{3}\sin x+\dfrac{1+\cos x}{2}=0$
+
+		$\Leftrightarrow2\sqrt{3}\sin x-2\cos x+4=0\Leftrightarrow\dfrac{\sqrt{3}}{2}\sin x-\dfrac{1}{2}\cos x=-1\Leftrightarrow\sin\left(x-\dfrac{\pi}{6}\right)=-1$
+
+		$\Leftrightarrow x-\dfrac{\pi}{6}=-\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=-\dfrac{\pi}{3}+k2\pi, k\in\mathbb{Z}$.
+
+		Vì $x\in(0;2\pi)$ nên $x=\dfrac{5\pi}{3}$ với $k=1$.
+
+		Phương trình có 1 nghiệm thỏa mãn đề bài.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-18-TN
+	% Mức: TH
+	Cho phương trình $2\sqrt{3}\cos^{2}x-\sin2x=0$, khẳng định đúng là
+	\choice
+	{Phương trình có 1 họ nghiệm}
+	{Phương trình vô nghiệm}
+	{\True Phương trình có 2 họ nghiệm}
+	{Cả $A$, $B$, $C$ đều sai}
+	\loigiai{
+		Phương trình $2\sqrt{3}\cos^{2}x-\sin2x=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $2\sqrt{3}\cos^{2}x-\sin2x=0\Leftrightarrow\sqrt{3}(1+\cos2x)-\sin2x=0\Leftrightarrow\sin2x-\sqrt{3}\cos2x-\sqrt{3}=0$
+
+		$\Leftrightarrow\dfrac{1}{2}\sin2x-\dfrac{\sqrt{3}}{2}\cos2x=\dfrac{\sqrt{3}}{2}\Leftrightarrow\sin\left(2x-\dfrac{\pi}{3}\right)=\dfrac{\sqrt{3}}{2}=\sin\dfrac{\pi}{3}\Leftrightarrow\hoac{&2x-\dfrac{\pi}{3}=\dfrac{\pi}{3}+k2\pi\Leftrightarrow x=\dfrac{\pi}{3}+k\pi\\&2x-\dfrac{\pi}{3}=\dfrac{2\pi}{3}+k2\pi\Leftrightarrow x=\dfrac{\pi}{2}+k\pi},k\in\mathbb{Z}$.
+
+		Vậy phương trình có 2 họ nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-19-TN
+	% Mức: VD
+	Cho $x$ thỏa mãn phương trình $\sin^{3}\left(x-\dfrac{\pi}{4}\right)=\sqrt{2}\sin x$. Giá trị của biểu thức $\left(2\tan^{2}x-\tan x+3\right)\tan x$ là
+	\choice
+	{1}
+	{\True $-6$}
+	{3}
+	{2}
+	\loigiai{
+		Phương trình $\sin^{3}\left(x-\dfrac{\pi}{4}\right)=\sqrt{2}\sin x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $\sin^{3}\left(x-\dfrac{\pi}{4}\right)=\sqrt{2}\sin x\Leftrightarrow\left(\dfrac{\sin x-\cos x}{\sqrt{2}}\right)^{3}=\sqrt{2}\sin x$
+
+		$\Leftrightarrow\sin^{3}x-3\sin^{2}x\cos x+3\sin x\cos^{2}x-\cos^{3}x=4\sin x$. (1)
+
+		Với $\cos x=0\Leftrightarrow x=\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}$.
+
+		$(1)\Leftrightarrow\sin^{3}x-4\sin x=0\Leftrightarrow\hoac{&\sin x=\pm2\\&\sin x=0\Leftrightarrow x=k\pi}$ (loại).
+
+		Với $\cos x\ne0$. Chia cả hai vế của phương trình cho $\cos^{3}x$ ta có
+
+		$(1)\Leftrightarrow\tan^{3}x-3\tan^{2}x+3\tan x-1=4\tan x\left(1+\tan^{2}x\right)$
+
+		$\Leftrightarrow3\tan^{3}x+3\tan^{2}x+\tan x+1=0\Leftrightarrow\tan x=-1$.
+
+		Vậy $\left(2\tan^{2}x-\tan x+3\right)\tan x=-6$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-20-TN
+	% Mức: VD
+	Cho phương trình $\dfrac{1-\tan x}{1+\tan x}=1+\sin2x$, khẳng định đúng là
+	\choice
+	{Phương trình có 2 họ nghiệm}
+	{Phương trình vô nghiệm}
+	{\True Phương trình có 1 họ nghiệm}
+	{Cả $A$, $B$, $C$ đều sai}
+	\loigiai{
+		Phương trình $\dfrac{1-\tan x}{1+\tan x}=1+\sin2x$ có nghĩa $\Leftrightarrow\heva{&\cos x\ne0\\&\tan x=-1}\Leftrightarrow\heva{&x\ne\dfrac{\pi}{2}+k\pi\\&x\ne-\dfrac{\pi}{4}+k\pi}(k\in\mathbb{Z})$.
+
+		Ta có $\dfrac{1-\tan x}{1+\tan x}=1+\sin2x\Leftrightarrow\dfrac{1-\dfrac{\sin x}{\cos x}}{1+\dfrac{\sin x}{\cos x}}=\sin^{2}x+2\sin x\cos x+\cos^{2}x$
+
+		$\Leftrightarrow\dfrac{\cos x-\sin x}{\cos x+\sin x}=(\cos x+\sin x)^{2}\Leftrightarrow\cos x-\sin x=(\cos x+\sin x)^{3}.\ \ (3)$
+
+		Chia cả hai vế của phương trình (3) cho $\cos^{3}x\ne0$ ta được
+
+		$1+\tan^{2}x-\left(1+\tan^{2}x\right)\tan x=(1+\tan x)^{3}$
+
+		$\Leftrightarrow\tan^{3}x+\tan^{2}x+2\tan x=0\Leftrightarrow\left(\tan^{2}x+\tan x+2\right)\tan x=0.\ (*)$
+
+		Do $\tan^{2}x+\tan x+2=0$ vô nghiệm nên $(*)\Leftrightarrow\tan x=0\Leftrightarrow x=k\pi(k\in\mathbb{Z})$.
+
+		Vậy phương trình có 1 họ nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D7-21-TN
+	% Mức: TH
+	Cho phương trình $\sin^{2}x+(2m-2)\sin x\cdot\cos x-(m+1)\cos^{2}x-m=0$. Giá trị của $m$ để phương trình có nghiệm là
+	\choice
+	{\True $-2\le m\le1$}
+	{$0\le m\le1$}
+	{$0\le m$}
+	{$m\ge-2$}
+	\loigiai{
+		Phương trình $\sin^{2}x+(2m-2)\sin x\cdot\cos x-(m+1)\cos^{2}x-m=0(1)$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Với $\cos x=0\Leftrightarrow x=\dfrac{\pi}{2}+k\pi, k\in\mathbb{Z}$.
+
+		Ta có $(1)\Leftrightarrow1-m=0$. Để phương trình có nghiệm thì $m=1$.
+
+		Với $\cos x\ne0$. Chia cả hai vế của phương trình cho $\cos^{2}x$ ta có
+
+		$(1)\Leftrightarrow\tan^{2}x+(2m-2)\tan x-(m+1)-m\left(1+\tan^{2}x\right)=0\Leftrightarrow(1-m)\tan^{2}x+2(m-1)\tan x-(2m+1)=0$.
+
+		Để phương trình có nghiệm thì $(m-1)^{2}-(1-m)(-2m-1)\ge0\Leftrightarrow-m^{2}-m+2\ge0\Leftrightarrow-2\le m\le1$.
+	}
+\end{ex}

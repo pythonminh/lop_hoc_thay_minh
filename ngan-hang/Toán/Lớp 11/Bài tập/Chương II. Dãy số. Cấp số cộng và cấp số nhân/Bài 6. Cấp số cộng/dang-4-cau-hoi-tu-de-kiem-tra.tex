@@ -1,0 +1,384 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 6. Cấp số cộng · Câu hỏi từ đề kiểm tra
+% Số câu: 26
+
+\section{Câu hỏi từ đề kiểm tra}
+
+\begin{ex}
+	% ID: T11C2B6-D4-01-TN
+	% Mức: NB
+	Trong các dãy số dưới đây, dãy số nào là cấp số cộng?
+	\choice
+	{Dãy số $\left(a_{n}\right)$, với $a_{n}=3^{n},\forall n\in\mathbb{N}^{*}$}
+	{Dãy số $\left(b_{n}\right)$, với $b_{1}=1,b_{n+1}=2b_{n}+1,\forall n\in\mathbb{N}^{*}$}
+	{\True Dãy số $\left(c_{n}\right)$, với $c_{n}=(2n+1)^{2}-4n^{2},\forall n\in\mathbb{N}^{*}$}
+	{Dãy số $\left(d_{n}\right)$, với $d_{1}=1,d_{n+1}=\dfrac{2020}{d_{n}+1},\forall n\in\mathbb{N}^{*}$}
+	\loigiai{
+		Ta có $c_n=(2n+1)^2-4n^2=4n+1$ nên $c_{n+1}-c_n=4$ không đổi. Vậy $(c_n)$ là cấp số cộng với công sai $d=4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-02-TN
+	% Mức: NB
+	Cho cấp số cộng có số hạng đầu $u_{1}=-1$ và công sai $d=4$. Khi đó số hạng thứ 5 là
+	\choice
+	{$u_{5}=7$}
+	{$u_{5}=16$}
+	{$u_{5}=23$}
+	{\True $u_{5}=15$}
+	\loigiai{
+		$u_5=u_1+4d=-1+4\cdot4=15$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-03-TN
+	% Mức: NB
+	Dãy số $\left(u_{n}\right)$ là cấp số cộng thỏa mãn $\heva{&u_{2}+u_{5}-u_{3}=10\\&u_{1}+u_{6}=18}$. Số hạng đầu và công sai của cấp số cộng là
+	\choice
+	{$u_{1}=3,d=2$}
+	{\True $u_{1}=4,d=2$}
+	{$u_{1}=2,d=4$}
+	{$u_{1}=1,d=2$}
+	\loigiai{
+		Hệ đã cho tương đương $\heva{&u_1+3d=10\\&2u_1+5d=18}\Leftrightarrow\heva{&u_1=4\\&d=2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-04-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ xác định bởi $u_{1}=321$ và $u_{n+1}=u_{n}-3$ với mọi $n\in\mathbb{N}^{*}$. Tổng 125 số hạng đầu tiên của dãy số đó là
+	\choice
+	{\True $S_{125}=16\,875$}
+	{$S_{125}=63\,375$}
+	{$S_{125}=63\,562{,}5$}
+	{$S_{125}=16\,687{,}5$}
+	\loigiai{
+		Dãy số là cấp số cộng có $u_1=321$, $d=-3$.
+
+		$S_{125}=\dfrac{125}{2}\left[2\cdot321+124\cdot(-3)\right]=16\,875$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-05-TN
+	% Mức: NB
+	Một cấp số cộng có $u_{3}=19$ và công sai $d=5$. Số 2019 là số hạng thứ bao nhiêu của cấp số cộng đó?
+	\choice
+	{401}
+	{404}
+	{402}
+	{\True 403}
+	\loigiai{
+		$u_1=u_3-2d=19-10=9$.
+
+		$u_n=9+(n-1)\cdot5=2019\Leftrightarrow n=403$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-06-TN
+	% Mức: NB
+	Một cấp số cộng có $u_{n}=3n+1$. Công sai của cấp số cộng đó là
+	\choice
+	{$d=1$}
+	{$d=2$}
+	{\True $d=3$}
+	{$d=4$}
+	\loigiai{
+		$d=u_{n+1}-u_n=3(n+1)+1-(3n+1)=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-07-TN
+	% Mức: NB
+	Một cấp số cộng có $u_{1}=-2,d=3$. Số hạng tổng quát $u_{n}$ của cấp số cộng đó là
+	\choice
+	{\True $u_{n}=3n-5$}
+	{$u_{n}=3n+1$}
+	{$u_{n}=3n-2$}
+	{$u_{n}=n-3$}
+	\loigiai{
+		$u_n=u_1+(n-1)d=-2+3(n-1)=3n-5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-08-TN
+	% Mức: NB
+	Cho cấp số cộng có $u_{2}=6,d=-2$. Số hạng thứ 13 của cấp số cộng đó là
+	\choice
+	{$u_{13}=-12$}
+	{$u_{13}=12$}
+	{\True $u_{13}=-16$}
+	{$u_{13}=16$}
+	\loigiai{
+		$u_{13}=u_2+11d=6+11\cdot(-2)=-16$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-09-TN
+	% Mức: NB
+	Dãy số $\left(u_{n}\right)$ là cấp số cộng thỏa mãn $\heva{&u_{2}+u_{6}-u_{1}=10\\&u_{3}+u_{5}=14}$. Số hạng đầu và công sai của cấp số cộng đó là
+	\choice
+	{$u_{1}=4,d=-1$}
+	{$u_{1}=1,d=1$}
+	{$u_{1}=1,d=2$}
+	{\True $u_{1}=4,d=1$}
+	\loigiai{
+		Hệ đã cho tương đương $\heva{&u_1+6d=10\\&2u_1+6d=14}\Leftrightarrow\heva{&u_1=4\\&d=1}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-10-TN
+	% Mức: NB
+	Cho ba số $x^{2}+1;x-2;1-3x$ theo thứ tự lập thành cấp số cộng. Giá trị của $x$ là
+	\choice
+	{$x=4,x=3$}
+	{\True $x=2,x=3$}
+	{$x=2,x=5$}
+	{$x=2,x=1$}
+	\loigiai{
+		Ba số lập thành cấp số cộng khi $(x^2+1)+(1-3x)=2(x-2)\Leftrightarrow x^2-5x+6=0\Leftrightarrow\hoac{&x=2\\&x=3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-11-TN
+	% Mức: NB
+	Cho một cấp số cộng có $u_{1}=-\dfrac{1}{2};d=\dfrac{1}{2}$. Khẳng định nào sau đây đúng với dãy $\left(u_{n}\right)$?
+	\choice
+	{Dạng khai triển $-\dfrac{1}{2};0;1;\dfrac{1}{2};1$}
+	{Dạng khai triển $-\dfrac{1}{2};0;\dfrac{1}{2};0;\dfrac{1}{2}$}
+	{Dạng khai triển $\dfrac{1}{2};1;\dfrac{3}{2};2;\dfrac{5}{2}$}
+	{\True Dạng khai triển $-\dfrac{1}{2};0;\dfrac{1}{2};1;\dfrac{3}{2}$}
+	\loigiai{
+		Các số hạng của cấp số cộng: $u_1=-\dfrac12$, $u_2=0$, $u_3=\dfrac12$, $u_4=1$, $u_5=\dfrac32$, …
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-12-TN
+	% Mức: NB
+	Cho một cấp số cộng có $u_{1}=-3;u_{6}=27$. Công sai $d$ của cấp số cộng đó là
+	\choice
+	{$d=5$}
+	{$d=7$}
+	{\True $d=6$}
+	{$d=8$}
+	\loigiai{
+		$u_6=u_1+5d\Leftrightarrow27=-3+5d\Leftrightarrow d=6$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-13-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$ có $u_{1}=-0{,}1;d=0{,}1$. Số hạng thứ 7 của cấp số cộng này là
+	\choice
+	{$u_{7}=1{,}6$}
+	{$u_{7}=6$}
+	{\True $u_{7}=0{,}5$}
+	{$u_{7}=0{,}6$}
+	\loigiai{
+		$u_7=u_1+6d=-0{,}1+6\cdot0{,}1=0{,}5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-14-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$ có $d=0{,}1;S_{5}=-0{,}5$. Giá trị $u_{1}$ là
+	\choice
+	{$u_{1}=0{,}3$}
+	{$u_{1}=\dfrac{10}{3}$}
+	{$u_{1}=-\dfrac{10}{3}$}
+	{\True $u_{1}=-0{,}3$}
+	\loigiai{
+		$S_5=5u_1+\dfrac{5\cdot4}{2}d\Leftrightarrow-0{,}5=5u_1+10\cdot0{,}1\Leftrightarrow u_1=-0{,}3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-15-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ có $u_{n}=\dfrac{2n^{2}-1}{3}$. Khẳng định nào sau đây \textbf{sai} với dãy $\left(u_{n}\right)$?
+	\choice
+	{\True Dãy số là cấp số cộng có $u_{1}=\dfrac{1}{3};d=\dfrac{2}{3}$}
+	{Số hạng thứ $n+1$ của dãy số là $u_{n+1}=\dfrac{2(n+1)^{2}-1}{3}$}
+	{Hiệu $u_{n+1}-u_{n}=\dfrac{2(2n+1)}{3}$}
+	{Dãy số không phải là một cấp số cộng}
+	\loigiai{
+		$u_{n+1}-u_n=\dfrac{2(n+1)^2-1}{3}-\dfrac{2n^2-1}{3}=\dfrac{2(2n+1)}{3}$ phụ thuộc $n$ nên dãy số không phải là cấp số cộng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-16-TN
+	% Mức: NB
+	Cho cấp số cộng có $u_{1}=1,u_{2}=3$. Công sai $d$ của cấp số cộng đó là
+	\choice
+	{\True $d=2$}
+	{$d=-2$}
+	{$d=3$}
+	{$d=4$}
+	\loigiai{
+		$d=u_2-u_1=3-1=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-17-TN
+	% Mức: TH
+	An đi đoạn đường từ $A$ đến $B$ dài $54\ \mathrm{km}$. Biết giờ đầu tiên An đi được $15\ \mathrm{km}$ và mỗi giờ sau An đi kém hơn giờ trước $1\ \mathrm{km}$. Thời gian An đi hết quãng đường $AB$ là
+	\choice
+	{27 giờ}
+	{\True 4 giờ}
+	{3 giờ}
+	{15 giờ}
+	\loigiai{
+		Quãng đường đi được trong mỗi giờ lập thành cấp số cộng có $u_1=15$, $d=-1$.
+
+		$S_n=\dfrac{n\left[2\cdot15-(n-1)\right]}{2}=54\Leftrightarrow n^2-31n+108=0\Leftrightarrow\hoac{&n=4\\&n=27}$.
+
+		Vì $u_n>0$ nên $n<16$, do đó $n=4$ giờ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-18-TN
+	% Mức: NB
+	Cho $x$, 10, $y$, $z$ theo thứ tự đó lập thành một cấp số cộng. Giá trị biểu thức $M=x-y+z$ là
+	\choice
+	{\True $M=10$}
+	{$M=5$}
+	{$M=20$}
+	{$M=15$}
+	\loigiai{
+		Theo tính chất cấp số cộng: $x+y=20$ và $10+z=2y$.
+
+		Suy ra $M=x-y+z=(20-y)-y+(2y-10)=10$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-19-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$ có tổng 5 số hạng đầu tiên bằng 10. Giá trị $u_{3}$ là
+	\choice
+	{4}
+	{\True 2}
+	{3}
+	{5}
+	\loigiai{
+		$S_5=\dfrac{5(u_1+u_5)}{2}=\dfrac{5\cdot2u_3}{2}=5u_3=10\Leftrightarrow u_3=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-20-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$ có $u_{2}=3$ và $u_{4}=7$. Giá trị của $u_{15}$ bằng
+	\choice
+	{31}
+	{35}
+	{\True 29}
+	{27}
+	\loigiai{
+		$2d=u_4-u_2=4\Rightarrow d=2$.
+
+		$u_{15}=u_2+13d=3+26=29$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-21-TN
+	% Mức: NB
+	Cho cấp số cộng $\left(u_{n}\right)$ có $u_{4}=-12,u_{14}=18$. Tổng 16 số hạng đầu tiên của cấp số cộng là
+	\choice
+	{$S_{16}=-25$}
+	{\True $S_{16}=24$}
+	{$S_{16}=-24$}
+	{$S_{16}=26$}
+	\loigiai{
+		$10d=u_{14}-u_4=30\Rightarrow d=3$; $u_1=u_4-3d=-21$.
+
+		$S_{16}=\dfrac{16}{2}\left[2\cdot(-21)+15\cdot3\right]=24$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-22-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ với $u_{n}=\dfrac{1}{2}n+1$. Khẳng định nào sau đây là đúng?
+	\choice
+	{\True Hiệu $u_{n+1}-u_{n}=\dfrac{1}{2}$}
+	{Tổng của 5 số hạng đầu tiên là $S_{5}=12$}
+	{Dãy số này không phải là cấp số cộng}
+	{Số hạng thứ $n+1$ là $u_{n+1}=\dfrac{1}{2}n$}
+	\loigiai{
+		$u_{n+1}-u_n=\left[\dfrac12(n+1)+1\right]-\left(\dfrac12n+1\right)=\dfrac12$.
+
+		Dãy số là cấp số cộng với $u_1=\dfrac32$, $d=\dfrac12$ và $S_5=\dfrac{25}{2}$ nên các khẳng định còn lại sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C2B6-D4-23-TN
+	% Mức: NB
+	Cho $a$, $b$, $c$ theo thứ tự lập thành cấp số cộng, đẳng thức nào sau đây là đúng?
+	\choice
+	{\True $a^{2}-c^{2}=2ab-2bc$}
+	{$a^{2}+c^{2}=2ab-2bc$}
+	{$a^{2}-c^{2}=ab-bc$}
+	{$a^{2}+c^{2}=2ab+2bc$}
+	\loigiai{
+		$a+c=2b$ nên $a^2-c^2=(a-c)(a+c)=2b(a-c)=2ab-2bc$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T11C2B6-D4-24-TL
+	% Mức: TH
+	Tìm tập tất cả các giá trị $x$ để ba số $10-3x,2x^{2}+3{,}7-4x$ theo thứ tự lập thành một cấp số cộng.
+	\loigiai{
+		Để ba số $10-3x,2x^{2}+3{,}7-4x$ theo thứ tự lập thành một cấp số cộng thì
+
+		$10-3x+(7-4x)=2\left(2x^{2}+3\right)\Leftrightarrow4x^{2}+7x-11=0$
+
+		$\Leftrightarrow\hoac{&x=1\\&x=-\dfrac{11}{4}}$
+
+		Vậy Các giá trị $x$ thỏa mãn yêu cầu đề bài là $x\in\left\{-\dfrac{11}{4};1\right\}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D4-25-TL
+	% Mức: TH
+	Tìm $x$ để 3 số $-2;2x+1;5$ theo thứ tự lập thành một cấp số cộng.
+	\loigiai{
+		Để 3 số $-2;2x+1;5$ theo thứ tự lập thành một cấp số cộng thì
+
+		$-2+5=2(2x+1)\Leftrightarrow x=\dfrac{1}{4}$
+
+		Vậy giá trị $x$ thỏa mãn yêu cầu bài toán là $x=\dfrac{1}{4}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C2B6-D4-26-TL
+	% Mức: TH
+	Tìm số hạng tổng quát $u_{n}$ của dãy số $\left(u_{n}\right)$ biết $\heva{&u_{1}=-2\\&u_{n}=u_{n-1}+3,n\in\mathbb{N}^{*},n\ge2}$
+	\loigiai{
+		Ta có $u_n-u_{n-1}=3$ với mọi $n\ge2$ nên $(u_n)$ là cấp số cộng có $u_1=-2$, công sai $d=3$.
+
+		Vậy $u_n=-2+3(n-1)=3n-5$.
+	}
+\end{bt}

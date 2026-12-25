@@ -1,0 +1,525 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
+% Bài: Bài 4. Phương trình lượng giác cơ bản · Phương trình lượng giác đối xứng (mở rộng)
+% Số câu: 22
+
+\section{Phương trình lượng giác đối xứng (mở rộng)}
+
+\begin{bt}
+	% ID: T11C1B4-D8-01-TL
+	% Mức: VD
+	Giải phương trình $\sin x-\cos x+14\sin x\cos x=1.\ \ \ (1)$
+	\loigiai{
+		Đặt $t=\sin x-\cos x\left(-\sqrt{2}\le t\le\sqrt{2}\right)\Rightarrow\sin x\cos x=\dfrac{1-t^{2}}{2}$.
+
+		Khi đó phương trình (1) trở thành $t+7\left(1-t^{2}\right)=1\Leftrightarrow7t^{2}-t-6=0\Leftrightarrow\hoac{&t=1\\&t=-\dfrac{6}{7}}$.
+
+		Nếu $t=1$ thì $\sin x-\cos x=1\Leftrightarrow\sin\left(x-\dfrac{\pi}{4}\right)=\sin\dfrac{\pi}{4}\Leftrightarrow\hoac{&x=\dfrac{\pi}{2}+k2\pi\\&x=\pi+k2\pi}(k\in\mathbb{Z})$.
+
+		Nếu $t=-\dfrac{6}{7}$ thì $\sin x-\cos x=\dfrac{-6}{7}$
+
+		$\Leftrightarrow\sin\left(x-\dfrac{\pi}{4}\right)=\dfrac{-3\sqrt{2}}{7}\Leftrightarrow\hoac{&x=\dfrac{\pi}{4}+\arcsin\dfrac{-3\sqrt{2}}{7}+k2\pi\\&x=\dfrac{5\pi}{4}-\arcsin\dfrac{-3\sqrt{2}}{7}+k2\pi}(k\in\mathbb{Z})$.
+
+		Vậy phương trình đã cho có 4 họ nghiệm $x=\dfrac{\pi}{2}+k2\pi;x=\pi+k2\pi$
+
+		$x=\dfrac{\pi}{4}+\arcsin\dfrac{-3\sqrt{2}}{7}+k2\pi;x=\dfrac{5\pi}{4}-\arcsin\dfrac{-3\sqrt{2}}{7}+k2\pi(k\in\mathbb{Z})$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T11C1B4-D8-02-TL
+	% Mức: VD
+	Giải phương trình $\sin^{3}x+\cos^{3}x+1=\dfrac{3}{2}\sin2x.\ \ (2)$
+	\loigiai{
+		$(2)\Leftrightarrow1+(\sin x+\cos x)\left(\sin^{2}x-\sin x\cos x+\cos^{2}x\right)=3\sin x\cos x$
+
+		$\Leftrightarrow1+(\sin x+\cos x)(1-\sin x\cos x)=3\sin x\cos x.\ \ (*)$
+
+		Đặt $t=\sin x+\cos x\left(-\sqrt{2}\le t\le\sqrt{2}\right)\Rightarrow\sin x\cos x=\dfrac{t^{2}-1}{2}$.
+
+		Khi đó phương trình (*) trở thành $1+t\left(1-\dfrac{t^{2}-1}{2}\right)=3\cdot\dfrac{t^{2}-1}{2}$
+
+		$\Leftrightarrow t^{3}+3t^{2}-3t-5=0\Leftrightarrow(t+1)\left(t^{2}+2t-5\right)=0\Leftrightarrow\hoac{&t=-1\\&t=-1-\sqrt{6}<-\sqrt{2}\\&t=-1+\sqrt{6}>\sqrt{2}}\Rightarrow t=-1$.
+
+		Suy ra $\sin x+\cos x=-1\Leftrightarrow\sqrt{2}\cos\left(x-\dfrac{\pi}{4}\right)=-1$
+
+		$\Leftrightarrow\cos\left(x-\dfrac{\pi}{4}\right)=\cos\dfrac{3\pi}{4}\Leftrightarrow\hoac{&x=\pi+k2\pi\\&x=\dfrac{-\pi}{2}+k2\pi}(k\in\mathbb{Z})$.
+
+		Vậy phương trình đã cho có 2 họ nghiệm $x=\pi+k2\pi;x=\dfrac{-\pi}{2}+k2\pi(k\in\mathbb{Z})$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T11C1B4-D8-03-TN
+	% Mức: TH
+	Cho phương trình $-\sqrt{2}(\sin x+\cos x)+2\sin x\cos x+1=0$. Đặt $t=\sin x+\cos x$, ta được phương trình nào dưới đây?
+	\choice
+	{$t^{2}+\sqrt{2}t=0$}
+	{$t^{2}+\sqrt{2}t+2=0$}
+	{\True $t^{2}-\sqrt{2}t=0$}
+	{$t^{2}-\sqrt{2}t-2=0$}
+	\loigiai{
+		Phương trình $-\sqrt{2}(\sin x+\cos x)+2\sin x\cos x+1=0(1)$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Đặt $t=\sin x+\cos x,\left(|t|\le\sqrt{2}\right)$.
+
+		Ta có $\sin x\cos x=\dfrac{t^{2}-1}{2}\Rightarrow(1)\Leftrightarrow t^{2}-\sqrt{2}t=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-04-TN
+	% Mức: TH
+	Nếu $(1+\sin x)(1+\cos x)=2$ thì $\cos\left(x-\dfrac{\pi}{4}\right)$ nhận giá trị là
+	\choice
+	{$-1$}
+	{1}
+	{$-\dfrac{\sqrt{2}}{2}$}
+	{\True $\dfrac{\sqrt{2}}{2}$}
+	\loigiai{
+		Phương trình $(1+\sin x)(1+\cos x)=2$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $(1+\sin x)(1+\cos x)=2\Leftrightarrow\cos x+\sin x+\sin x\cos x=1$.
+
+		Đặt $t=\sin x+\cos x,\left(|t|\le\sqrt{2}\right)$.
+
+		Ta có $\sin x\cos x=\dfrac{t^{2}-1}{2}(1)\Rightarrow t^{2}+2t-3=0\Leftrightarrow\hoac{&t=1\\&t=-3}$.
+
+		Do $|t|\le\sqrt{2}$ nên $t=1$.
+
+		Với $t=1$, ta có $t=\sin x+\cos x=\sqrt{2}\cos\left(x-\dfrac{\pi}{4}\right)=1\Leftrightarrow\cos\left(x-\dfrac{\pi}{4}\right)=\dfrac{\sqrt{2}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-05-TN
+	% Mức: VD
+	Phương trình $\sin x-\cos x+2\sin2x+1=0$ có nghiệm là
+	\choice
+	{\True $\hoac{&x=k2\pi\\&x=\dfrac{3\pi}{2}+k2\pi},k\in\mathbb{Z}$}
+	{$\hoac{&x=k\pi\\&x=\dfrac{3\pi}{2}+k\pi},k\in\mathbb{Z}$}
+	{$x=\dfrac{3\pi}{2}+k2\pi, k\in\mathbb{Z}$}
+	{Vô nghiệm}
+	\loigiai{
+		Phương trình $\sin x-\cos x+2\sin2x+1=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $\sin x-\cos x+2\sin2x+1=0\Leftrightarrow\sin x-\cos x+4\sin x\cos x+1=0.\ \ \ (1)$
+
+		Đặt $t=\sin x-\cos x,\left(|t|\le\sqrt{2}\right)$.
+
+		Ta có $\sin x\cos x=\dfrac{1-t^{2}}{2}\Rightarrow(1)\Leftrightarrow t+2\left(1-t^{2}\right)+1=0\Leftrightarrow2t^{2}-t-3=0\Leftrightarrow\hoac{&t=-1\\&t=\dfrac{3}{2}}$.
+
+		Do $|t|\le\sqrt{2}$ nên $t=-1$.
+
+		Với $t=-1$, ta có $t=\sin x-\cos x=\sqrt{2}\sin\left(x-\dfrac{\pi}{4}\right)=-1\Leftrightarrow\sin\left(x-\dfrac{\pi}{4}\right)=-\dfrac{1}{\sqrt{2}}=\sin\dfrac{-\pi}{4}$
+
+		$\Leftrightarrow\hoac{&x-\dfrac{\pi}{4}=-\dfrac{\pi}{4}+k2\pi\Leftrightarrow x=k2\pi\\&x-\dfrac{\pi}{4}=\pi-\dfrac{-\pi}{4}+k2\pi\Leftrightarrow x=\dfrac{3\pi}{2}+k2\pi},k\in\mathbb{Z}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-06-TN
+	% Mức: VD
+	Cho phương trình $\sin2x-2(\sin x-\cos x)-2=0$. Nghiệm dương nhỏ nhất của phương trình là
+	\choice
+	{$x=\dfrac{\pi}{2}$}
+	{$x=0$}
+	{\True $x=\dfrac{3\pi}{2}$}
+	{$x=\dfrac{5\pi}{6}$}
+	\loigiai{
+		Phương trình $\sin2x-2(\sin x-\cos x)-2=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $\sin2x-2(\sin x-\cos x)-2=0\Leftrightarrow2(\sin x-\cos x)-2\sin x\cos x+2=0.\ \ (1)$
+
+		Đặt $t=\sin x-\cos x,\left(|t|\le\sqrt{2}\right)$. Ta có $\sin x\cos x=\dfrac{1-t^{2}}{2}$
+
+		$\Rightarrow(1)\Leftrightarrow2t-\left(1-t^{2}\right)+2=0\Leftrightarrow t^{2}+2t+1=0\Leftrightarrow t=-1$.
+
+		Với $t=-1$, ta có $t=\sin x-\cos x=\sqrt{2}\sin\left(x-\dfrac{\pi}{4}\right)=-1\Leftrightarrow\sin\left(x-\dfrac{\pi}{4}\right)=-\dfrac{1}{\sqrt{2}}=\sin\dfrac{-\pi}{4}$
+
+		$\Leftrightarrow\hoac{&x-\dfrac{\pi}{4}=-\dfrac{\pi}{4}+k2\pi\Leftrightarrow x=k2\pi\\&x-\dfrac{\pi}{4}=\pi-\dfrac{-\pi}{4}+k2\pi\Leftrightarrow x=\dfrac{3\pi}{2}+k2\pi},k\in\mathbb{Z}$.
+
+		Vậy nghiệm dương nhỏ nhất của phương trình là $x=\dfrac{3\pi}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-07-TN
+	% Mức: TH
+	Phương trình $\sin2x+2(\cos x-\sin x)-1=0$ có nghiệm là
+	\choice
+	{\True $x=\dfrac{\pi}{4}+k\pi, k\in\mathbb{Z}$}
+	{$x=\dfrac{\pi}{4}+k2\pi, k\in\mathbb{Z}$}
+	{$x=-\dfrac{\pi}{4}+k\pi, k\in\mathbb{Z}$}
+	{Vô nghiệm}
+	\loigiai{
+		Phương trình $\sin2x+2(\cos x-\sin x)-1=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $\sin2x+2(\cos x-\sin x)-1=0\Leftrightarrow2\sin x\cos x-2(\sin x-\cos x)-1=0.\ \ (1)$
+
+		Đặt $t=\sin x-\cos x,\left(|t|\le\sqrt{2}\right)$.Ta có $\sin x\cos x=\dfrac{1-t^{2}}{2}$
+
+		$\Rightarrow(1)\Leftrightarrow1-t^{2}-2t-1=0\Leftrightarrow t^{2}+2t=0\Leftrightarrow\hoac{&t=0\\&t=-2}$.
+
+		Do $|t|\le\sqrt{2}$ nên $t=0$.
+
+		Với $t=0$, ta có $t=\sin x-\cos x=\sqrt{2}\sin\left(x-\dfrac{\pi}{4}\right)=0\Leftrightarrow\sin\left(x-\dfrac{\pi}{4}\right)=0\Leftrightarrow x-\dfrac{\pi}{4}=k\pi\Leftrightarrow x=\dfrac{\pi}{4}+k\pi, k\in\mathbb{Z}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-08-TN
+	% Mức: TH
+	Cho phương trình $\sqrt{2}(\sin x+\cos x)=\tan x+\cot x$. Nếu $t=\sin x+\cos x$ thì giá trị của $t$ thỏa mãn $|t|\le\sqrt{2}$ là
+	\choice
+	{$-1$}
+	{\True $\sqrt{2}$}
+	{$-\sqrt{2}$}
+	{$-\dfrac{\sqrt{2}}{2}$}
+	\loigiai{
+		Phương trình $\sqrt{2}(\sin x+\cos x)=\tan x+\cot x$ có nghĩa $\Leftrightarrow\heva{&\cos x\ne0\Leftrightarrow x\ne\dfrac{\pi}{2}+k\pi\\&\sin x\ne0\Leftrightarrow x\ne k\pi}\Leftrightarrow x\ne k\dfrac{\pi}{2}$.
+
+		Ta có $\sqrt{2}(\sin x+\cos x)=\tan x+\cot x$
+
+		$\Leftrightarrow\sqrt{2}(\sin x+\cos x)=\dfrac{\sin x}{\cos x}+\dfrac{\cos x}{\sin x}\Leftrightarrow\sqrt{2}(\sin x+\cos x)=\dfrac{1}{\sin x\cos x}.\ \ \ \ (1)$
+
+		Đặt $t=\sin x+\cos x,\left(|t|\le\sqrt{2}\right)$. Ta có $\sin x\cos x=\dfrac{t^{2}-1}{2}$
+
+		$\Rightarrow(1)\Leftrightarrow\sqrt{2}t=\dfrac{2}{t^{2}-1}\Leftrightarrow\sqrt{2}t^{3}-\sqrt{2}t-2=0(t\ne1)\Leftrightarrow t=\sqrt{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-09-TN
+	% Mức: TH
+	Cho phương trình $\sin2x+4(\sin x-\cos x)-5=0$. Số nghiệm của phương trình thỏa mãn $0<x<\pi$ là
+	\choice
+	{1}
+	{\True 0}
+	{2}
+	{4}
+	\loigiai{
+		Phương trình $\sin2x+4(\sin x-\cos x)-5=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $\sin2x+4(\sin x-\cos x)-5=0\Leftrightarrow4(\sin x-\cos x)+2\sin x\cos x-5=0.\ \ \ (1)$
+
+		Đặt $t=\sin x-\cos x,\left(|t|\le\sqrt{2}\right)$.Ta có $\sin x\cos x=\dfrac{1-t^{2}}{2}$
+
+		$\Rightarrow(1)\Leftrightarrow4t+1-t^{2}-5=0\Leftrightarrow t^{2}-4t+4=0\Leftrightarrow t=2$ (loại).
+
+		Vậy phương trình vô nghiệm hay không có nghiệm thỏa mãn $0<x<\pi$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-10-TN
+	% Mức: NB
+	Phương trình nào sau đây vô nghiệm?
+	\choice
+	{$\sqrt{3}\sin2x-\cos2x=2$}
+	{$\sin2x-\sin x+\cos x=1$}
+	{$\sin x=\cos\dfrac{\pi}{4}$}
+	{\True $\sqrt{3}\sin x-\cos x=-3$}
+	\loigiai{
+		Phương trình $\sqrt{3}\sin x-\cos x=-3$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $\left(\sqrt{3}\right)^{2}+(-1)^{2}<\left(-3^{2}\right)$.
+
+		Vậy phương trình vô nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-11-TN
+	% Mức: VD
+	Cho $x$ thỏa mãn phương trình $\sin2x+\sin x-\cos x=1$. Giá trị lớn nhất tìm được của $\sin\left(x-\dfrac{\pi}{4}\right)$ là
+	\choice
+	{0}
+	{\True $\dfrac{\sqrt{2}}{2}$}
+	{$\dfrac{1}{2}$}
+	{1}
+	\loigiai{
+		Phương trình $\sin2x+\sin x-\cos x=1$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $\sin2x+\sin x-\cos x=1\Leftrightarrow\sin x-\cos x+2\sin x\cos x-1=0.\ \ (1)$
+
+		Đặt $t=\sin x-\cos x,\left(|t|\le\sqrt{2}\right)$.Ta có $\sin x\cos x=\dfrac{1-t^{2}}{2}$
+
+		$\Rightarrow(1)\Leftrightarrow t+1-t^{2}-1=0\Leftrightarrow t^{2}-t=0\Leftrightarrow\hoac{&t=1\\&t=0}$.
+
+		Với $t=1$, ta có $t=\sin x-\cos x=\sqrt{2}\sin\left(x-\dfrac{\pi}{4}\right)=1\Leftrightarrow\sin\left(x-\dfrac{\pi}{4}\right)=\dfrac{\sqrt{2}}{2}$.
+
+		Với $t=0$, ta có $t=\sin x-\cos x=\sqrt{2}\sin\left(x-\dfrac{\pi}{4}\right)=0\Leftrightarrow\sin\left(x-\dfrac{\pi}{4}\right)=0$.
+
+		Vậy giá trị lớn nhất của $\sin\left(x-\dfrac{\pi}{4}\right)=\dfrac{\sqrt{2}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-12-TN
+	% Mức: VD
+	Số họ nghiệm của phương trình $\sin2x-\sin x+\cos x-1=0$ là
+	\choice
+	{4}
+	{\True 3}
+	{2}
+	{1}
+	\loigiai{
+		Phương trình $\sin2x-\sin x+\cos x-1=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $\sin2x-\sin x+\cos x-1=0\Leftrightarrow\sin x-\cos x-2\sin x\cos x+1=0.\ \ \ (1)$
+
+		Đặt $t=\sin x-\cos x,\left(|t|\le\sqrt{2}\right)$.Ta có $\sin x\cos x=\dfrac{1-t^{2}}{2}$
+
+		$\Rightarrow(1)\Leftrightarrow t-\left(1-t^{2}\right)+1=0\Leftrightarrow t^{2}+t=0\Leftrightarrow\hoac{&t=-1\\&t=0}$.
+
+		Với $t=-1$, ta có $t=\sin x-\cos x=\sqrt{2}\sin\left(x-\dfrac{\pi}{4}\right)=-1\Leftrightarrow\sin\left(x-\dfrac{\pi}{4}\right)=-\dfrac{1}{\sqrt{2}}=\sin\dfrac{-\pi}{4}$
+
+		$\Leftrightarrow\hoac{&x-\dfrac{\pi}{4}=-\dfrac{\pi}{4}+k2\pi\Leftrightarrow x=k2\pi\\&x-\dfrac{\pi}{4}=\pi-\dfrac{-\pi}{4}+k2\pi\Leftrightarrow x=\dfrac{3\pi}{2}+k2\pi},k\in\mathbb{Z}$.
+
+		Với $t=0$, ta có $t=\sin x-\cos x=\sqrt{2}\sin\left(x-\dfrac{\pi}{4}\right)=0\Leftrightarrow\sin\left(x-\dfrac{\pi}{4}\right)=0\Leftrightarrow x-\dfrac{\pi}{4}=k\pi\Leftrightarrow x=\dfrac{\pi}{4}+k\pi, k\in\mathbb{Z}$.
+
+		Vậy phương trình có 3 họ nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-13-TN
+	% Mức: TH
+	Phương trình nào sau đây vô nghiệm?
+	\choice
+	{\True $4(\sin x-\cos x)+\sin2x-5=0$}
+	{$2\cos^{2}x-\cos x-1=0$}
+	{$2(\sin x-\cos x)-\sin2x+2=0$}
+	{$3\sin x-2=0$}
+	\loigiai{
+		Phương trình $4(\sin x-\cos x)+\sin2x-5=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $4(\sin x-\cos x)+\sin2x-5=0\Leftrightarrow4(\sin x-\cos x)+2\sin x\cos x-5=0$. (1)
+
+		Đặt $t=\sin x-\cos x,\left(|t|\le\sqrt{2}\right)$.Ta có $\sin x\cos x=\dfrac{1-t^{2}}{2}$
+
+		$\Rightarrow(1)\Leftrightarrow4t+1-t^{2}-5=0\Leftrightarrow t^{2}-4t+4=0\Leftrightarrow t=2$ (loại).
+
+		Vậy phương trình vô nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-14-TN
+	% Mức: VD
+	Nghiệm âm lớn nhất của phương trình $\sin x+\cos x=1-\dfrac{1}{2}\sin2x$ là
+	\choice
+	{$x=-\dfrac{\pi}{6}$}
+	{$x=-\dfrac{\pi}{2}$}
+	{\True $x=-\dfrac{3\pi}{2}$}
+	{$x=-\dfrac{5\pi}{6}$}
+	\loigiai{
+		Phương trình $\sin x+\cos x=1-\dfrac{1}{2}\sin2x$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $\sin x+\cos x=1-\dfrac{1}{2}\sin2x\Leftrightarrow\sin x+\cos x+\sin x\cos x-1=0.\ \ (1)$
+
+		Đặt $t=\sin x+\cos x,\left(|t|\le\sqrt{2}\right)$. Ta có $\sin x\cos x=\dfrac{t^{2}-1}{2}$
+
+		$\Rightarrow(1)\Leftrightarrow t+\dfrac{t^{2}-1}{2}-1=0\Leftrightarrow t^{2}+2t-3=0\Leftrightarrow\hoac{&t=1\\&t=-3}$.
+
+		Do $|t|\le\sqrt{2}$ nên $t=1$.
+
+		Với $t=1$, ta có $t=\sin x+\cos x=\sqrt{2}\sin\left(x+\dfrac{\pi}{4}\right)=1\Leftrightarrow\sin\left(x+\dfrac{\pi}{4}\right)=\dfrac{\sqrt{2}}{2}=\sin\dfrac{\pi}{4}$
+
+		$\Leftrightarrow\hoac{&x+\dfrac{\pi}{4}=\dfrac{\pi}{4}+k2\pi\Leftrightarrow x=k2\pi\\&x+\dfrac{\pi}{4}=\dfrac{3\pi}{4}+k2\pi\Leftrightarrow x=\dfrac{\pi}{2}+k2\pi},k\in\mathbb{Z}$.
+
+		Vậy nghiệm âm lớn nhất của phương trình là $x=-\dfrac{3\pi}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-15-TN
+	% Mức: VD
+	Số nghiệm của phương trình $2\sqrt{2}(\sin x+\cos x)-\sin2x-3=0$ thỏa mãn điều kiện $\pi<x<5\pi$ là
+	\choice
+	{1}
+	{0}
+	{3}
+	{\True 2}
+	\loigiai{
+		Phương trình $2\sqrt{2}(\sin x+\cos x)-\sin2x-3=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $2\sqrt{2}(\sin x+\cos x)-\sin2x-3=0\Leftrightarrow2\sqrt{2}(\sin x+\cos x)-2\sin x\cos x-3=0.\ \ \ (1)$
+
+		Đặt $t=\sin x+\cos x,\left(|t|\le\sqrt{2}\right)$. Ta có $\sin x\cos x=\dfrac{t^{2}-1}{2}$
+
+		$\Rightarrow(1)\Leftrightarrow2\sqrt{2}t-\left(t^{2}-1\right)-3=0\Leftrightarrow t^{2}-2\sqrt{2}t+2=0\Leftrightarrow t=\sqrt{2}$.
+
+		Với $t=\sqrt{2}$, ta có $t=\sin x+\cos x=\sqrt{2}\sin(x+\dfrac{\pi}{4})=\sqrt{2}\Leftrightarrow\sin\left(x+\dfrac{\pi}{4}\right)=1\Leftrightarrow x=\dfrac{\pi}{4}+k2\pi, k\in\mathbb{Z}$.
+
+		Do $x\in[\pi;5\pi]$ nên $x=\dfrac{9\pi}{4};x=\dfrac{17\pi}{4}$.
+
+		Vậy có 2 nghiệm thỏa mãn đề bài.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-16-TN
+	% Mức: TH
+	Trong các phương trình sau phương trình nào có nghiệm?
+	\choice
+	{$\sqrt{3}\sin x=2$}
+	{$\dfrac{1}{4}\cos4x=\dfrac{1}{2}$}
+	{\True $2\sqrt{2}(\sin x+\cos x)+\sin2x+3=0$}
+	{$\cot^{2}x-\cot x+5=0$}
+	\loigiai{
+		Ta có $\sqrt{3}\sin x=2\Leftrightarrow\sin x=\dfrac{2}{\sqrt{3}}>1\Rightarrow$ Phương trình vô nghiệm.
+
+		Ta có $\dfrac{1}{4}\cos4x=\dfrac{1}{2}\Leftrightarrow\cos4x=2>1\Rightarrow$ Phương trình vô nghiệm.
+
+		Ta có $\Delta=(-1)^{2}-4\cdot1\cdot5=-19<0\Rightarrow$ Phương trình $\cot^{2}x-\cot x+5=0$ vô nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-17-TN
+	% Mức: TH
+	Điều kiện để phương trình $\sqrt{2}(\sin x+\cos x)+m-2=0$ có nghiệm là
+	\choice
+	{$m\le0$}
+	{Không có giá trị nào của $m$}
+	{$m\ge4$}
+	{\True $0\le m\le4$}
+	\loigiai{
+		Phương trình $\sqrt{2}(\sin x+\cos x)+m-2=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $\sqrt{2}(\sin x+\cos x)+m-2=0\Leftrightarrow m=-\sqrt{2}(\sin x+\cos x)+2$.
+
+		Có $-\sqrt{2}\le\sin x+\cos x\le\sqrt{2}\Leftrightarrow-2\le\sqrt{2}(\sin x+\cos x)\le2$
+
+		$\Leftrightarrow-2\le-\sqrt{2}(\sin x+\cos x)\le2\Leftrightarrow0\le-\sqrt{2}(\sin x+\cos x)+2\le4\Leftrightarrow0\le m\le4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-18-TN
+	% Mức: VD
+	Phương trình $3(\sin x+\cos x)+\dfrac{1}{2}\sin2x=-3$ có nghiệm là
+	\choice
+	{$x=-\dfrac{\pi}{4}+k\pi, k\in\mathbb{Z}$}
+	{\True $\hoac{&x=-\dfrac{\pi}{2}+k2\pi\\&x=\pi+k2\pi},k\in\mathbb{Z}$}
+	{$x=-\dfrac{\pi}{2}+k2\pi, k\in\mathbb{Z}$}
+	{Vô nghiệm}
+	\loigiai{
+		Phương trình $3(\sin x+\cos x)+\dfrac{1}{2}\sin2x=-3$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $3(\sin x+\cos x)+\dfrac{1}{2}\sin2x=-3\Leftrightarrow3(\sin x+\cos x)+\sin x\cos x+3=0.\ \ (1)$
+
+		Đặt $t=\sin x+\cos x,\left(|t|\le\sqrt{2}\right)$.
+
+		Ta có $\sin x\cos x=\dfrac{t^{2}-1}{2}\Rightarrow(1)\Leftrightarrow3t+\dfrac{t^{2}-1}{2}+3=0\Leftrightarrow t^{2}+6t+5=0\Leftrightarrow\hoac{&t=-1\\&t=-5}$.
+
+		Do $|t|\le\sqrt{2}$ nên $t=-1$.
+
+		Với $t=-1$, ta có $t=\sin x+\cos x=\sqrt{2}\sin\left(x+\dfrac{\pi}{4}\right)=-1\Leftrightarrow\sin\left(x+\dfrac{\pi}{4}\right)=-\dfrac{\sqrt{2}}{2}=\sin\dfrac{-\pi}{4}$
+
+		$\Leftrightarrow\hoac{&x+\dfrac{\pi}{4}=-\dfrac{\pi}{4}+k2\pi\Leftrightarrow x=-\dfrac{\pi}{2}+k2\pi\\&x+\dfrac{\pi}{4}=\pi-\dfrac{-\pi}{4}+k2\pi\Leftrightarrow x=\pi+k2\pi},k\in\mathbb{Z}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-19-TN
+	% Mức: TH
+	Nghiệm của phương trình $2(\sin x+\cos x)+\sin2x+1=0$ thỏa mãn điều kiện $0<x<\pi$ là
+	\choice
+	{\True $x=\dfrac{3\pi}{4}$}
+	{$x=\dfrac{-\pi}{2}$}
+	{$x=\pi$}
+	{$x=\dfrac{-\pi}{4}$}
+	\loigiai{
+		Phương trình $2(\sin x+\cos x)+\sin2x+1=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $2(\sin x+\cos x)+\sin2x+1=0\Leftrightarrow2(\sin x+\cos x)+2\sin x\cos x+1=0.\ \ (1)$
+
+		Đặt $t=\sin x+\cos x,\left(|t|\le\sqrt{2}\right)$.
+
+		Ta có $\sin x\cos x=\dfrac{t^{2}-1}{2}\Rightarrow(1)\Leftrightarrow2t+t^{2}-1+1=0\Leftrightarrow t^{2}+2t=0\Leftrightarrow\hoac{&t=0\\&t=-2}$.
+
+		Do $|t|\le\sqrt{2}$ nên $t=0$.
+
+		Với $t=0$, ta có $t=\sin x+\cos x=\sqrt{2}\sin\left(x+\dfrac{\pi}{4}\right)=0\Leftrightarrow\sin\left(x+\dfrac{\pi}{4}\right)=0$
+
+		$\Leftrightarrow x+\dfrac{\pi}{4}=k\pi\Leftrightarrow x=-\dfrac{\pi}{4}+k\pi, k\in\mathbb{Z}$.
+
+		Do $x\in(0;\pi)$ nên $x=\dfrac{3\pi}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-20-TN
+	% Mức: TH
+	Từ phương trình $\sin^{3}x+\cos^{3}x+1=\dfrac{3}{2}\sin2x$ ta tìm được $\cos\left(x+\dfrac{\pi}{4}\right)$ có giá trị bằng
+	\choice
+	{$-1$}
+	{\True $\pm\dfrac{\sqrt{2}}{2}$}
+	{$-\dfrac{\sqrt{2}}{2}$}
+	{$\dfrac{\sqrt{2}}{2}$}
+	\loigiai{
+		Đặt $t=\sin x+\cos x$ $(|t|\le\sqrt{2})$, khi đó $\sin x\cos x=\dfrac{t^{2}-1}{2}$.
+
+		$\sin^{3}x+\cos^{3}x+1=3\sin x\cos x\Leftrightarrow t(1-\dfrac{t^{2}-1}{2})+1=\dfrac{3(t^{2}-1)}{2}$
+
+		$\Leftrightarrow t^{3}+3t^{2}-3t-5=0\Leftrightarrow(t+1)(t^{2}+2t-5)=0\Leftrightarrow t=-1$ (do $|t|\le\sqrt{2}$).
+
+		Suy ra $\sqrt{2}\sin(x+\dfrac{\pi}{4})=-1\Leftrightarrow\sin(x+\dfrac{\pi}{4})=-\dfrac{\sqrt{2}}{2}$, do đó $\cos(x+\dfrac{\pi}{4})=\pm\dfrac{\sqrt{2}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-21-TN
+	% Mức: TH
+	Có bao nhiêu giá trị nguyên của tham số $m$ để phương trình $\sin x\cos x-\sin x-\cos x+m=0$ có nghiệm?
+	\choice
+	{1}
+	{2}
+	{\True 3}
+	{4}
+	\loigiai{
+		Phương trình $\sin x\cos x-\sin x-\cos x+m=0(1)$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Đặt $t=\sin x+\cos x,\left(|t|\le\sqrt{2}\right)$.
+
+		Ta có $\sin x\cos x=\dfrac{t^{2}-1}{2}\Rightarrow(1)\Leftrightarrow\dfrac{t^{2}-1}{2}-t+m=0\Leftrightarrow-2m=t^{2}-2t-1\Leftrightarrow(t-1)^{2}=-2m+2$.
+
+		Do $-\sqrt{2}\le t\le\sqrt{2}\Rightarrow-\sqrt{2}-1\le t-1\le\sqrt{2}-1\Rightarrow0\le(t-1)^{2}\le3+2\sqrt{2}$.
+
+		Để phương trình có nghiệm thì $0\le-2m+2\le3+2\sqrt{2}\Leftrightarrow-\dfrac{1+2\sqrt{2}}{2}\le m\le1$.
+
+		Vì $m\in\mathbb{Z}$ nên $m\in\{-1;0;1\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T11C1B4-D8-22-TN
+	% Mức: TH
+	Giá trị của $m$ để phương trình $m(\sin x+\cos x)+\sin2x=0$ có nghiệm là
+	\choice
+	{Không có giá trị nào của $m$}
+	{\True $\forall m$}
+	{$m=-1$}
+	{Cả $A$, $B$, $C$ đều sai}
+	\loigiai{
+		Phương trình $m(\sin x+\cos x)+\sin2x=0$ có nghĩa $\forall x\in\mathbb{R}\Leftrightarrow D=\mathbb{R}$.
+
+		Ta có $m(\sin x+\cos x)+\sin2x=0\Leftrightarrow m(\sin x+\cos x)+2\sin x\cos x=0$. (1)
+
+		Đặt $t=\sin x+\cos x\left(-\sqrt{2}\le t\le\sqrt{2}\right)$.
+
+		Ta có $\sin x\cos x=\dfrac{t^{2}-1}{2}\Rightarrow(1)\Leftrightarrow t^{2}+mt-1=0$.
+
+		$\Delta=m^{2}+4>0\Rightarrow$ Phương trình luôn có hai nghiệm phân biệt $t_{1};t_{2}$.
+
+		Theo Vi-ét ta có $t_{1}\cdot t_{2}=-1$.
+
+		Suy ra luôn có ít nhất một nghiệm thỏa mãn $-\sqrt{2}\le t\le\sqrt{2}$.
+
+		Vậy phương trình luôn có nghiệm.
+	}
+\end{ex}
