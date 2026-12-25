@@ -462,16 +462,26 @@
 \end{ex}
 
 %%----------Câu 24----------%%
-\begin{ex}
-	Một máy phát điện xoay chiều ba pha đang hoạt động ổn định. Suất điện động trong ba cuộn dây của phần ứng có giá trị và Ở thời điểm mà thì Giá trị cực đại của là \includegraphics[width=2cm]{images/cd8-24.png}\includegraphics[width=2cm]{images/cd8-25.png}\includegraphics[width=2cm]{images/cd8-26.png}\includegraphics[width=2.6cm]{images/cd8-27.png}\includegraphics[width=2cm]{images/cd8-28.png}
+\begin{ex}%[0V5H2-3]%[Dự án đề kiểm tra Vật lí 12 GS tổ Toán - Vật Lý]%[THPT Chuyên KHTN]
+Một máy phát điện xoay chiều ba pha đang hoạt động ổn định, tạo ra dòng điện xoay chiều tần số $50 \mathrm{\ Hz}$. Suất điện động trong ba cuộn dây của phần ứng có giá trị tức thời tương ứng là $e_1$, $e_2$ và $e_3$. Ở thời điểm mà $e_1 = 100 \mathrm{\ V}$ và đang tăng, thì $e_2 = -200 \mathrm{\ V}$. Giá trị cực đại của suất điện động mỗi pha là
 	\choice
-	{\includegraphics[width=2cm]{images/cd8-29.png}}
-	{\includegraphics[width=2cm]{images/cd8-30.png}}
-	{\True \includegraphics[width=2cm]{images/cd8-31.png}}
-	{\includegraphics[width=2cm]{images/cd8-32.png}}
-	\loigiai{
-		
-\begin{center}\includegraphics[width=12cm]{images/cd8-33.png}\end{center}
-
+	{$200 \mathrm{\ V}$}
+	{\True $200\sqrt{3} \mathrm{\ V}$}
+	{$100\sqrt{3} \mathrm{\ V}$}
+	{$400 \mathrm{\ V}$}
+	{\loigiai{
+		Ba suất điện động của máy phát điện xoay chiều ba pha dao động điều hòa cùng tần số, cùng biên độ $E_0$ và lệch pha nhau góc $\frac{2\pi}{3}$.\\
+		Tại thời điểm $t$, ta có:
+		\[e_1 = E_0 \cos(\omega t) = 100 \mathrm{\ V} \quad (\text{đang tăng nên } \sin(\omega t) < 0)\]
+		\[e_2 = E_0 \cos\left(\omega t - \frac{2\pi}{3}\right) = -200 \mathrm{\ V}\]
+		Sử dụng công thức khai triển lượng giác cho $e_2$:
+		\[e_2 = E_0 \left(\cos(\omega t)\cos\frac{2\pi}{3} + \sin(\omega t)\sin\frac{2\pi}{3}\right) = -200\]
+		Thay $E_0 \cos(\omega t) = 100$ và $\cos\frac{2\pi}{3} = -\frac{1}{2}, \sin\frac{2\pi}{3} = \frac{\sqrt{3}}{2}$:
+		\[100 \left(-\frac{1}{2}\right) + E_0 \sin(\omega t) \frac{\sqrt{3}}{2} = -200\]
+		\[-50 + E_0 \sin(\omega t) \frac{\sqrt{3}}{2} = -200 \implies E_0 \sin(\omega t) \frac{\sqrt{3}}{2} = -150 \implies E_0 \sin(\omega t) = -100\sqrt{3}\]
+		Mặt khác, ta có hệ thức:
+		\[E_0^2 = [E_0 \cos(\omega t)]^2 + [E_0 \sin(\omega t)]^2 = 100^2 + (-100\sqrt{3})^2 = 10000 + 30000 = 40000\]
+		Suy ra giá trị cực đại của suất điện động là:
+		\[E_0 = \sqrt{40000} = 200\sqrt{3} \mathrm{\ V}.\]
 	}
 \end{ex}
