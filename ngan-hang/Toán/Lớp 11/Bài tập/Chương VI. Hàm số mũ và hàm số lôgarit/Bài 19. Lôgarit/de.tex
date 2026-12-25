@@ -1,0 +1,430 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VI. Hàm số mũ và hàm số lôgarit
+% Bài: Bài 19. Lôgarit
+% Số câu: 28
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập (18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn)}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Khái niệm lôgarit}
+\begin{ex}
+% Mức: NB
+Với $a>0$, $a\ne 1$ và $M>0$, $\alpha=\log_aM$ khi và chỉ khi
+\choice
+{$M^{\alpha}=a$}
+{\True $a^{\alpha}=M$}
+{$\alpha^{a}=M$}
+{$a^{M}=\alpha$}
+\loigiai{
+Theo định nghĩa, $\alpha=\log_aM\Leftrightarrow a^\alpha=M$.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Khái niệm lôgarit}
+\begin{ex}
+% Mức: NB
+Biểu thức $\log_2(x-3)$ có nghĩa khi
+\choice
+{\True $x>3$}
+{$x\ge 3$}
+{$x\ne 3$}
+{$x>0$}
+\loigiai{
+Biểu thức dưới dấu lôgarit phải dương: $x-3>0\Leftrightarrow x>3$.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Khái niệm lôgarit}
+\begin{ex}
+% Mức: NB
+Với $a>0$, $a\ne 1$, giá trị của $\log_a1+\log_aa$ là
+\choice
+{$0$}
+{$2$}
+{\True $1$}
+{$a$}
+\loigiai{
+$\log_a1=0$ và $\log_aa=1$ nên tổng bằng $1$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Khái niệm lôgarit}
+\begin{ex}
+% Mức: NB
+Giá trị của $\log_2 8$ là
+\choice
+{\True $3$}
+{$4$}
+{$2$}
+{$\dfrac13$}
+\loigiai{
+Vì $2^3=8$ nên $\log_28=3$.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Khái niệm lôgarit}
+\begin{ex}
+% Mức: TH
+Giá trị của $5^{\log_5 7}$ là
+\choice
+{$5$}
+{$35$}
+{$\log_57$}
+{\True $7$}
+\loigiai{
+Theo tính chất $a^{\log_aM}=M$ ta có $5^{\log_57}=7$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Tính giá trị biểu thức chứa lôgarit}
+\begin{ex}
+% Mức: NB
+Giá trị của $\log_3\dfrac19$ là
+\choice
+{$2$}
+{\True $-2$}
+{$\dfrac12$}
+{$-3$}
+\loigiai{
+$\dfrac19=3^{-2}$ nên $\log_3\dfrac19=-2$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Tính giá trị biểu thức chứa lôgarit}
+\begin{ex}
+% Mức: NB
+Giá trị của $\log 1\,000$ là
+\choice
+{$10$}
+{$100$}
+{\True $3$}
+{$2$}
+\loigiai{
+$\log1\,000=\log_{10}10^3=3$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Tính giá trị biểu thức chứa lôgarit}
+\begin{ex}
+% Mức: TH
+Giá trị của $\log_6 4+\log_6 9$ là
+\choice
+{$\log_613$}
+{\True $2$}
+{$6$}
+{$1$}
+\loigiai{
+$\log_64+\log_69=\log_6(4\cdot 9)=\log_636=2$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Tính giá trị biểu thức chứa lôgarit}
+\begin{ex}
+% Mức: TH
+Giá trị của $\log_2 48-\log_2 3$ là
+\choice
+{\True $4$}
+{$16$}
+{$\log_245$}
+{$3$}
+\loigiai{
+$\log_248-\log_23=\log_2\dfrac{48}{3}=\log_216=4$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Tính giá trị biểu thức chứa lôgarit}
+\begin{ex}
+% Mức: TH
+Giá trị của $\log_4 8$ là
+\choice
+{$2$}
+{$\dfrac23$}
+{$\dfrac12$}
+{\True $\dfrac32$}
+\loigiai{
+$\log_48=\dfrac{\log_28}{\log_24}=\dfrac32$.
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\dangbt{Tính giá trị biểu thức chứa lôgarit}
+\begin{ex}
+% Mức: VD
+Giá trị của $\log_2 3\cdot\log_3 5\cdot\log_5 16$ là
+\choice
+{$16$}
+{\True $4$}
+{$8$}
+{$\log_216+1$}
+\loigiai{
+Dùng công thức đổi cơ số: $\log_23\cdot\log_35=\log_25$, $\log_25\cdot\log_516=\log_216=4$.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\dangbt{Biến đổi, biểu diễn lôgarit}
+\begin{ex}
+% Mức: NB
+Với $a>0$, $a\ne1$, $M>0$, $N>0$, khẳng định nào sau đây đúng?
+\choice
+{$\log_a(M+N)=\log_aM\cdot\log_aN$}
+{$\log_a(MN)=\log_aM\cdot\log_aN$}
+{\True $\log_a(MN)=\log_aM+\log_aN$}
+{$\log_a\dfrac MN=\dfrac{\log_aM}{\log_aN}$}
+\loigiai{
+Lôgarit của một tích bằng tổng các lôgarit.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\dangbt{Biến đổi, biểu diễn lôgarit}
+\begin{ex}
+% Mức: NB
+Với $b>0$, biểu thức $\log_5 b^3$ bằng
+\choice
+{\True $3\log_5b$}
+{$\dfrac13\log_5b$}
+{$3+\log_5b$}
+{$\left(\log_5b\right)^3$}
+\loigiai{
+$\log_ab^\alpha=\alpha\log_ab$ nên $\log_5b^3=3\log_5b$.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\dangbt{Biến đổi, biểu diễn lôgarit}
+\begin{ex}
+% Mức: TH
+Với $a>0$, biểu thức $\log_3(9a)$ bằng
+\choice
+{$9+\log_3a$}
+{$2\log_3a$}
+{\True $2+\log_3a$}
+{$3+\log_3a$}
+\loigiai{
+$\log_3(9a)=\log_39+\log_3a=2+\log_3a$.
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\dangbt{Biến đổi, biểu diễn lôgarit}
+\begin{ex}
+% Mức: TH
+Đặt $a=\log_2 5$. Khi đó $\log_2 20$ bằng
+\choice
+{$2a$}
+{\True $a+2$}
+{$4a$}
+{$a+4$}
+\loigiai{
+$\log_220=\log_2(4\cdot5)=2+\log_25=2+a$.
+}
+\end{ex}
+
+%=== Câu 16 ===%
+\dangbt{Biến đổi, biểu diễn lôgarit}
+\begin{ex}
+% Mức: VD
+Đặt $a=\log_2 3$. Khi đó $\log_6 12$ bằng
+\choice
+{$\dfrac{a+1}{a+2}$}
+{$\dfrac{2a+1}{a+1}$}
+{$\dfrac{a+2}{a}$}
+{\True $\dfrac{a+2}{a+1}$}
+\loigiai{
+$\log_612=\dfrac{\log_212}{\log_26}=\dfrac{2+\log_23}{1+\log_23}=\dfrac{a+2}{a+1}$.
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\dangbt{Biến đổi, biểu diễn lôgarit}
+\begin{ex}
+% Mức: VD
+Cho $\log_ab=3$ với $a$, $b$ dương, $a\ne1$. Giá trị của $\log_a\left(a^2\sqrt b\right)$ là
+\choice
+{\True $\dfrac72$}
+{$5$}
+{$8$}
+{$\dfrac52$}
+\loigiai{
+$\log_a(a^2\sqrt b)=2+\dfrac12\log_ab=2+\dfrac32=\dfrac72$.
+}
+\end{ex}
+
+%=== Câu 18 ===%
+\dangbt{Bài toán thực tế về lôgarit}
+\begin{ex}
+% Mức: VD
+Độ pH của một dung dịch là $\mathrm{pH}=-\log[\mathrm{H}^+]$, với $[\mathrm{H}^+]$ tính bằng mol/L. Dung dịch có $[\mathrm{H}^+]=10^{-4}$ mol/L thì có độ pH bằng
+\choice
+{$-4$}
+{$10$}
+{$0{,}4$}
+{\True $4$}
+\loigiai{
+$\mathrm{pH}=-\log10^{-4}=4$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 19 ===%
+\dangbt{Tính giá trị biểu thức chứa lôgarit}
+\begin{ex}
+% Mức: TH
+Xét các đẳng thức sau.
+\choiceTF
+{\True $\log_7 49=2$}
+{\True $\log_{\frac12}8=-3$}
+{$\log_2 6=\log_22\cdot\log_23$}
+{\True $\ln \mathrm{e}^5=5$}
+\loigiai{
+\begin{itemchoice}
+\item $49=7^2$.
+\item $\left(\dfrac12\right)^{-3}=8$.
+\item $\log_26=\log_22+\log_23=1+\log_23\approx2{,}58$, còn vế phải bằng $\log_23\approx1{,}58$.
+\item $\ln \mathrm{e}^5=5\ln \mathrm{e}=5$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 20 ===%
+\dangbt{Biến đổi, biểu diễn lôgarit}
+\begin{ex}
+% Mức: TH
+Cho $x$, $y$ là các số thực dương thoả mãn $\log_2x=3$ và $\log_2y=5$.
+\choiceTF
+{\True $x=8$}
+{$\log_2(xy)=15$}
+{\True $\log_2\dfrac{y}{x}=2$}
+{$\log_2(x+y)=8$}
+\loigiai{
+\begin{itemchoice}
+\item $x=2^3=8$.
+\item $\log_2(xy)=3+5=8$.
+\item $\log_2\dfrac yx=5-3=2$.
+\item $x+y=8+32=40$ nên $\log_2(x+y)=\log_240\approx5{,}32$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\dangbt{Biến đổi, biểu diễn lôgarit}
+\begin{ex}
+% Mức: VD
+Đặt $a=\log 2$ và $b=\log 3$.
+\choiceTF
+{\True $\log 6=a+b$}
+{$\log 5=1+a$}
+{\True $\log 12=2a+b$}
+{\True $\log_3 8=\dfrac{3a}{b}$}
+\loigiai{
+\begin{itemchoice}
+\item $\log6=\log2+\log3=a+b$.
+\item $\log5=\log\dfrac{10}{2}=1-a$.
+\item $\log12=\log(2^2\cdot3)=2a+b$.
+\item $\log_38=\dfrac{\log8}{\log3}=\dfrac{3a}{b}$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\dangbt{Bài toán thực tế về lôgarit}
+\begin{ex}
+% Mức: VD
+Mức cường độ âm $L$ (dB) được tính theo công thức $L=10\log\dfrac{I}{I_0}$, trong đó $I$ (W/m$^2$) là cường độ âm và $I_0=10^{-12}$ W/m$^2$.
+\choiceTF
+{\True Âm có $I=10^{-6}$ W/m$^2$ thì $L=60$ dB}
+{\True Âm có $I=I_0$ thì $L=0$ dB}
+{Cường độ âm tăng $10$ lần thì mức cường độ âm tăng $10$ lần}
+{Âm có $L=80$ dB thì $I=10^{-8}$ W/m$^2$}
+\loigiai{
+\begin{itemchoice}
+\item $L=10\log\dfrac{10^{-6}}{10^{-12}}=10\log10^6=60$ (dB).
+\item $L=10\log1=0$.
+\item $10\log\dfrac{10I}{I_0}=10+10\log\dfrac{I}{I_0}$: mức cường độ âm tăng thêm $10$ dB.
+\item $\dfrac{I}{I_0}=10^8$ nên $I=10^8\cdot10^{-12}=10^{-4}$ (W/m$^2$).
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 23 ===%
+\dangbt{Tính giá trị biểu thức chứa lôgarit}
+\begin{ex}
+% Mức: NB
+Tính giá trị của $\log_5 625$.
+\shortans{4}
+\loigiai{
+$625=5^4$ nên $\log_5625=4$.
+}
+\end{ex}
+
+%=== Câu 24 ===%
+\dangbt{Tính giá trị biểu thức chứa lôgarit}
+\begin{ex}
+% Mức: TH
+Tính giá trị của biểu thức $\log_3 54-\log_3 2+2^{\log_2 5}$.
+\shortans{8}
+\loigiai{
+$\log_3\dfrac{54}{2}+5=\log_327+5=3+5=8$.
+}
+\end{ex}
+
+%=== Câu 25 ===%
+\dangbt{Biến đổi, biểu diễn lôgarit}
+\begin{ex}
+% Mức: TH
+Cho $\log_ab=2$ với $a$, $b$ dương, $a\ne1$. Tính $\log_a\left(a^3b^4\right)$.
+\shortans{11}
+\loigiai{
+$\log_a(a^3b^4)=3+4\log_ab=3+8=11$.
+}
+\end{ex}
+
+%=== Câu 26 ===%
+\dangbt{Biến đổi, biểu diễn lôgarit}
+\begin{ex}
+% Mức: VD
+Cho $a$, $b$ là các số dương thoả mãn $a^2b^3=64$. Tính giá trị của $2\log_2a+3\log_2b$.
+\shortans{6}
+\loigiai{
+$2\log_2a+3\log_2b=\log_2(a^2b^3)=\log_264=6$.
+}
+\end{ex}
+
+%=== Câu 27 ===%
+\dangbt{Bài toán thực tế về lôgarit}
+\begin{ex}
+% Mức: VD
+Độ pH của dung dịch là $\mathrm{pH}=-\log[\mathrm{H}^+]$. Một loại nước chanh có $[\mathrm{H}^+]=5\cdot10^{-3}$ mol/L. Tính độ pH (làm tròn đến hàng phần mười).
+\shortans{2{,}3}
+\loigiai{
+$\mathrm{pH}=-\log(5\cdot10^{-3})=3-\log5\approx2{,}3$.
+}
+\end{ex}
+
+%=== Câu 28 ===%
+\dangbt{Bài toán thực tế về lôgarit}
+\begin{ex}
+% Mức: VD
+Gửi tiết kiệm với lãi suất $7\%$ một năm theo thể thức lãi kép (lãi nhập gốc cuối mỗi năm). Sau ít nhất bao nhiêu năm (số nguyên) thì số tiền ít nhất gấp đôi ban đầu?
+\shortans{11}
+\loigiai{
+Cần $1{,}07^n\ge2\Leftrightarrow n\ge\log_{1{,}07}2\approx10{,}24$. Số nguyên nhỏ nhất là $n=11$.
+}
+\end{ex}

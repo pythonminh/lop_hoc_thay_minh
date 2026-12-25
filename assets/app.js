@@ -293,6 +293,7 @@
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
   const NEWS = [
+    ["146", "25/12/2026", ["Toán 11 Chương VI (lũy thừa, lôgarit, hàm số mũ, phương trình): thêm lý thuyết, phương pháp và 28 câu cho mỗi bài từ Bài 18 đến Bài 21."]],
     ["145", "25/12/2026", ["Có nút ← Quay lại và ↑ lên mục trên (bài → chương → lớp).", "Đầu mỗi bài có sẵn đường sang lý thuyết, phương pháp, bài tập của bài đó.", "Thêm lý thuyết, phương pháp và 28 câu cho mỗi bài: Toán 10 Bài 15, 16; Toán 11 Bài 8, 9."]],
     ["144", "25/12/2026", ["Làm xong một câu, em chấm 1–5 sao và cho biết câu dễ, vừa hay khó.", "Thấy khó hoặc dễ quá thì bấm một nút để AI ra bài dễ hơn, khó hơn.", "Câu được nhiều bạn chấm cao có nhãn 🔥 Câu hay.", "Gặp câu sai hoặc lỗi, em bấm 🚩 để báo trưởng nhóm và Thầy."]],
     ["143", "25/12/2026", ["Bài tập theo dạng có thêm phần phương pháp và ví dụ mẫu (Thầy bổ sung dần).", "Đề ôn không còn ghi tên dạng.", "Số phiên bản nằm cạnh tên lớp, đầu trang chỉ còn một hàng."]],

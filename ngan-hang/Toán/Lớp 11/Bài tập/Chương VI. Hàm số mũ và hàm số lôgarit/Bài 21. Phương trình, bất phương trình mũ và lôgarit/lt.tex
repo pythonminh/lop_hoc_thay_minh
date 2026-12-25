@@ -1,0 +1,101 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VI. Hàm số mũ và hàm số lôgarit
+% Bài: Bài 21. Phương trình, bất phương trình mũ và lôgarit
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+
+\subsection{Lý thuyết trọng tâm}
+\subsubsection{1. Phương trình mũ}
+\begin{kienthuc}
+Phương trình mũ cơ bản $a^x=b$ ($0<a\ne1$).
+\begin{itemize}
+\item $b>0$: phương trình có nghiệm duy nhất $x=\log_ab$.
+\item $b\le0$: phương trình vô nghiệm.
+\end{itemize}
+Đưa về cùng cơ số: $a^{u(x)}=a^{v(x)}\Leftrightarrow u(x)=v(x)$.
+\end{kienthuc}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Giải phương trình $3^{2x-1}=27$.
+
+\textit{Lời giải.}
+
+$3^{2x-1}=3^3\Leftrightarrow2x-1=3\Leftrightarrow x=2$.
+\end{vidumau}
+
+\subsubsection{2. Phương trình lôgarit}
+\begin{kienthuc}
+Phương trình lôgarit cơ bản $\log_ax=b$ ($0<a\ne1$) có nghiệm duy nhất $x=a^b$.
+
+Đưa về cùng cơ số:
+\[ \log_au(x)=\log_av(x)\Leftrightarrow\begin{cases}u(x)>0\\u(x)=v(x).\end{cases} \]
+Có thể thay điều kiện $u(x)>0$ bằng $v(x)>0$.
+\end{kienthuc}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Giải phương trình $\log_5(2x+1)=\log_5(x^2-2)$.
+
+\textit{Lời giải.}
+
+Điều kiện $2x+1>0\Leftrightarrow x>-\dfrac12$.
+
+$2x+1=x^2-2\Leftrightarrow x^2-2x-3=0\Leftrightarrow x=-1$ (loại) hoặc $x=3$ (nhận).
+
+Vậy phương trình có nghiệm $x=3$.
+\end{vidumau}
+
+\subsubsection{3. Bất phương trình mũ}
+\begin{kienthuc}
+Bất phương trình $a^x>b$:
+\begin{itemize}
+\item $b\le0$: tập nghiệm là $\mathbb{R}$.
+\item $b>0$, $a>1$: nghiệm là $x>\log_ab$.
+\item $b>0$, $0<a<1$: nghiệm là $x<\log_ab$.
+\end{itemize}
+Các bất phương trình $a^x\ge b$, $a^x<b$, $a^x\le b$ giải tương tự.
+\end{kienthuc}
+\begin{vidumau}
+\textbf{Ví dụ 3.} Giải bất phương trình $\left(\dfrac13\right)^{x-1}>\dfrac19$.
+
+\textit{Lời giải.}
+
+$\dfrac19=\left(\dfrac13\right)^2$, cơ số $\dfrac13<1$ nên $x-1<2\Leftrightarrow x<3$. Tập nghiệm là $(-\infty;3)$.
+\end{vidumau}
+
+\subsubsection{4. Bất phương trình lôgarit}
+\begin{kienthuc}
+Bất phương trình $\log_ax>b$ có điều kiện $x>0$:
+\begin{itemize}
+\item $a>1$: nghiệm là $x>a^b$.
+\item $0<a<1$: nghiệm là $0<x<a^b$.
+\end{itemize}
+\end{kienthuc}
+\begin{chuy}
+Hai lỗi thường gặp: quên điều kiện của biểu thức dưới dấu lôgarit và quên đổi chiều khi cơ số thuộc khoảng $(0;1)$.
+\end{chuy}
+\begin{vidumau}
+\textbf{Ví dụ 4.} Giải bất phương trình $\log_2(x-3)\le2$.
+
+\textit{Lời giải.}
+
+Điều kiện $x>3$. Ta có $x-3\le2^2\Leftrightarrow x\le7$. Tập nghiệm là $(3;7]$.
+\end{vidumau}
+\begin{emdahoc}
+\begin{itemize}
+\item Cách giải phương trình, bất phương trình mũ và lôgarit dạng đơn giản.
+\end{itemize}
+\end{emdahoc}
+\begin{emcothe}
+\begin{itemize}
+\item Tìm thời gian gửi tiết kiệm, thời gian vi khuẩn sinh sôi; tính nồng độ khi biết độ pH; so sánh các trận động đất.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Đối chiếu sách giáo khoa và câu luyện tập}
+\begin{chuy}
+Theo SGK Toán 11, tập hai (Kết nối tri thức), trang 21–24.
+\begin{itemize}
+\item Giải phương trình mũ, phương trình lôgarit dạng đơn giản: SGK Ví dụ 1, 2, trang 21; Ví dụ 3, 4, trang 22; Bài 6.20, 6.21, trang 24. Luyện tập: \href{#/f/f74c8d4e?c=1}{câu 1}, \href{#/f/f74c8d4e?c=3}{câu 3}, \href{#/f/f74c8d4e?c=4}{câu 4}, \href{#/f/f74c8d4e?c=5}{câu 5}, \href{#/f/f74c8d4e?c=6}{câu 6}, \href{#/f/f74c8d4e?c=7}{câu 7}, \href{#/f/f74c8d4e?c=9}{câu 9}, \href{#/f/f74c8d4e?c=10}{câu 10}, \href{#/f/f74c8d4e?c=19}{câu 19}, \href{#/f/f74c8d4e?c=20}{câu 20}, \href{#/f/f74c8d4e?c=23}{câu 23}, \href{#/f/f74c8d4e?c=24}{câu 24}.
+\item Giải bất phương trình mũ, bất phương trình lôgarit dạng đơn giản: SGK Ví dụ 5, 6, 7, trang 23; Bài 6.22, trang 24. Luyện tập: \href{#/f/f74c8d4e?c=11}{câu 11}, \href{#/f/f74c8d4e?c=13}{câu 13}, \href{#/f/f74c8d4e?c=14}{câu 14}, \href{#/f/f74c8d4e?c=15}{câu 15}, \href{#/f/f74c8d4e?c=16}{câu 16}, \href{#/f/f74c8d4e?c=17}{câu 17}, \href{#/f/f74c8d4e?c=21}{câu 21}, \href{#/f/f74c8d4e?c=25}{câu 25}, \href{#/f/f74c8d4e?c=26}{câu 26}.
+\item Vận dụng vào bài toán thực tiễn (độ pH, độ rung chấn, lãi suất): SGK Bài toán Vận dụng về áp suất khí quyển trong bài. Luyện tập: \href{#/f/f74c8d4e?c=18}{câu 18}, \href{#/f/f74c8d4e?c=22}{câu 22}, \href{#/f/f74c8d4e?c=27}{câu 27}, \href{#/f/f74c8d4e?c=28}{câu 28}.
+\end{itemize}
+\end{chuy}
