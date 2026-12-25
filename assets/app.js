@@ -1398,6 +1398,14 @@
       fDang = fDang === d.dataset.d ? "" : d.dataset.d; applyFilter();
       const h = $("#dang-" + d.dataset.d); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
     };
+    if (doc.qs.length) bindQNav({
+      state: c => {
+        const t = c.dataset.type, r = c.querySelector(".res"), v = ansOf(c); if (t === "TL") return { s: "", v: "" };
+        if (!c.classList.contains("checked")) return { s: v ? "half" : "", v };
+        return { s: /chưa có đáp/.test(r?.textContent || "") ? "na" : r?.classList.contains("ok") ? "ok" : "bad", v };
+      },
+      reveal: () => { fType = ""; fDang = ""; fLv = null; for (const x of view().querySelectorAll(".filters .chip[data-t]")) x.classList.toggle("on", !x.dataset.t); applyFilter(); }
+    });
     if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); const rwb = $("#rwBtn"); if (rwb) rwb.onclick = () => rewriteDialog(f, doc); const ddb = $("#ddBtn"); if (ddb) ddb.onclick = () => dedupeDialog(f, doc); }
     if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
     // mở từ trang tiến trình: tới đúng câu đã đánh dấu, hoặc chỉ hiện các câu đã đánh dấu
@@ -1474,6 +1482,14 @@
   }
   function bindLocks(box) { for (const b of box.querySelectorAll("[data-a]")) b.onclick = b.dataset.a === "vip" ? openVip : openUnlock; }
 
+  // câu trả lời rút gọn của một câu đang làm (cho bảng câu hỏi)
+  const ansOf = c => {
+    const t = c.dataset.type;
+    if (t === "TN") { const p = c.querySelector(".opt.picked"); return p ? LETTERS[p.dataset.i] : ""; }
+    if (t === "DS") { const a = [...c.querySelectorAll(".tfrow")].map(r => r.dataset.v); return a.some(x => x != null) ? a.map(x => x == null ? "–" : x === "1" ? "Đ" : "S").join("") : ""; }
+    if (t === "TLN") return c.querySelector(".tlnReal")?.value.trim() || "";
+    return c.querySelector(".tlAns")?.value.trim() ? "✎" : "";
+  };
   // Mục lục: ngăn kéo bên trái, liệt kê các dạng / phần của tệp.
   function bindToc(f, doc, setLv) {
     const btn = view().querySelector(".tocBtn"); if (!btn) return;
@@ -1921,6 +1937,134 @@
     return q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
   }
   const loadQr = () => window.qrcode ? Promise.resolve() : new Promise(res => { const s = document.createElement("script"); s.src = "vendor/qrcode.min.js"; s.onload = res; s.onerror = res; document.head.append(s); });
+  /* ---------- thẻ mời làm bài / thách đấu: ảnh có mã QR để gửi Zalo, Messenger ---------- */
+  // o = { duel, title, facts: [..], who, score, when, url } → canvas 1080×1440
+  function qrCard(o) {
+    const W = 1080, H = 1440, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d"), F = '"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+    const A = o.duel ? ["#7c1d4a", "#d9480f"] : ["#12355b", "#1f7fd6"];
+    const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+    const text = (s, y, size, weight, color, max = W - 140) => { g.font = `${weight} ${size}px ${F}`; g.fillStyle = color; while (g.measureText(s).width > max && size > 20) g.font = `${weight} ${--size}px ${F}`; g.fillText(s, W / 2, y); };
+    const wrap = (s, size, max, lines) => { // cỡ chữ lớn nhất mà tên đề vừa số dòng cho phép
+      for (; ; size -= 3) {
+        g.font = `800 ${size}px ${F}`; const out = []; let cur = "";
+        for (const w of s.split(/\s+/)) { const t = cur ? cur + " " + w : w; if (cur && g.measureText(t).width > max) { out.push(cur); cur = w; } else cur = t; }
+        out.push(cur); if (out.length <= lines && out.every(l => g.measureText(l).width <= max) || size <= 26) return { size, out: out.slice(0, lines) };
+      }
+    };
+    const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, A[0]); bg.addColorStop(1, A[1]); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#ffffff12"; for (const [x, y, r] of [[60, 210, 230], [1040, 90, 260], [1010, 1330, 300], [40, 1240, 190]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+    g.textAlign = "center"; g.textBaseline = "alphabetic";
+    text("LỚP HỌC THẦY MINH", 92, 36, 800, "#ffffffd9");
+    text(o.duel ? "⚔️ THÁCH ĐẤU" : "📝 MỜI EM LÀM BÀI", 180, 70, 900, "#ffd85e");
+    const t = wrap(o.title, 52, W - 130, 3), lh = t.size * 1.24; let y = 252 + (3 - t.out.length) * lh / 2;
+    g.fillStyle = "#fff"; g.font = `800 ${t.size}px ${F}`; for (const l of t.out) { g.fillText(l, W / 2, y); y += lh; }
+    text(o.facts.join("   ·   "), 440, 38, 700, "#ffffff");
+    const sub = o.duel ? `${o.who || "Bạn em"} thách bạn${o.score ? ": đạt " + o.score + " điểm" : "!"}` : o.when || "";
+    if (sub) text(sub, 498, 36, 700, "#ffd85e");
+    // khung trắng + mã QR (mức sửa lỗi Q nên che được logo nhỏ ở giữa)
+    const B = 740, bx = (W - B) / 2, by = 535;
+    g.save(); g.shadowColor = "#0006"; g.shadowBlur = 44; g.shadowOffsetY = 14; g.fillStyle = "#fff"; rr(bx, by, B, B, 44); g.fill(); g.restore();
+    const q = qrcode(0, "Q"); q.addData(o.url); q.make();
+    const n = q.getModuleCount(), s = Math.floor((B - 60) / (n + 4)), off = Math.round((B - s * n) / 2);
+    g.fillStyle = "#0b1f38"; for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(bx + off + k * s, by + off + r * s, s, s);
+    const L = Math.round(s * n * .15), lx = (W - L) / 2, ly = by + (B - L) / 2;
+    g.fillStyle = "#fff"; rr(lx - 9, ly - 9, L + 18, L + 18, 22); g.fill(); g.fillStyle = A[0]; rr(lx, ly, L, L, 16); g.fill();
+    g.fillStyle = "#fff"; g.font = `900 ${Math.round(L * .7)}px ${F}`; g.textBaseline = "middle"; g.fillText(o.duel ? "VS" : "M", W / 2, ly + L * .54, L * .82); g.textBaseline = "alphabetic";
+    text("📱 Mở camera hoặc Zalo, quét mã để vào làm bài", 1344, 36, 700, "#fff");
+    text("Zalo 0946 111 107", 1398, 30, 600, "#ffffffcc");
+    return c;
+  }
+  // Khung gửi link dùng chung cho giao đề, thách đấu và gửi kết quả. box: phần tử chứa; o.card như qrCard; o.extra: nút thêm (HTML)
+  function sharePanel(box, o) {
+    let blob = null, src = ""; const name = slugify(o.card.title) + "-qr.png";
+    try { src = qrCard(o.card).toDataURL("image/png"); const b = atob(src.split(",")[1]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); blob = new Blob([u], { type: "image/png" }); } catch (e) { console.warn(e); }
+    const file = blob && new File([blob], name, { type: "image/png" }), canFile = !!(file && navigator.share && navigator.canShare?.({ files: [file] })), canImg = !!(blob && window.ClipboardItem && navigator.clipboard?.write);
+    box.innerHTML = `<h3>${o.h}</h3><p class="muted">${o.intro}</p>
+      ${src ? `<button type="button" class="qrCardB" data-s="zoom" title="Bấm để phóng to cho bạn bên cạnh quét"><img src="${src}" alt="Thẻ mời có mã QR"><span>🔍 Bấm để phóng to</span></button>` : '<p class="muted sm">Không tạo được ảnh mã QR. Vẫn gửi được link bên dưới.</p>'}
+      <textarea readonly rows="4">${esc(o.msg)}</textarea>
+      <div class="shareG">${src ? `<button type="button" class="btn primary" data-s="send">📤 ${canFile ? "Gửi ảnh QR + link" : "Gửi link"}</button>${canImg ? '<button type="button" class="btn" data-s="img">🖼 Chép ảnh QR</button>' : ""}<button type="button" class="btn" data-s="dl">⬇ Tải ảnh QR</button>` : `<button type="button" class="btn primary" data-s="send">📤 Gửi link</button>`}<button type="button" class="btn" data-s="msg">📋 Chép lời nhắn + link</button><button type="button" class="btn" data-s="url">🔗 Chỉ chép link</button></div>
+      <div class="row end wrap"><button value="cancel" class="btn">Đóng</button>${o.extra || ""}</div>`;
+    const copy = async (t, ok) => { try { await navigator.clipboard.writeText(t); toast(ok); } catch { box.querySelector("textarea").select(); } };
+    const act = {
+      zoom: () => { const z = document.createElement("dialog"); z.className = "qrZoom"; z.innerHTML = `<img src="${src}" alt="Mã QR"><button type="button" class="btn">✕ Đóng</button>`; document.body.append(z); z.onclick = () => z.close(); z.addEventListener("close", () => z.remove()); z.showModal(); },
+      send: async () => {
+        if (!canFile) return shareText(o.card.title, o.msg);
+        try { navigator.clipboard?.writeText(o.msg).catch(() => {}); } catch {} // có ứng dụng chỉ nhận ảnh, bỏ lời nhắn: chép sẵn để dán thêm
+        try { await navigator.share({ files: [file], title: o.card.title, text: o.msg }); toast("Nếu tin nhắn chỉ có ảnh, hãy dán thêm: lời nhắn + link đã chép sẵn."); } catch (e) { if (e.name !== "AbortError") shareText(o.card.title, o.msg); }
+      },
+      img: async () => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); toast("Đã chép ảnh QR. Mở Zalo rồi dán (Ctrl+V)."); } catch { act.dl(); } },
+      dl: () => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("Đã tải ảnh QR."); },
+      msg: () => copy(o.msg, "Đã chép lời nhắn và link."), url: () => copy(o.card.url, "Đã chép link.")
+    };
+    for (const b of box.querySelectorAll("[data-s]")) b.onclick = () => act[b.dataset.s]();
+  }
+
+  /* ---------- bảng câu hỏi khi làm bài: nằm cạnh phải (máy tính) hoặc cạnh dưới (điện thoại), trang tự chừa chỗ ---------- */
+  // state(card) → { s: "" | "half" | "done" | "ok" | "bad" | "na", v: câu trả lời rút gọn }; reveal(): bỏ lọc để câu cần tới hiện ra
+  function bindQNav({ state, reveal }) {
+    const cards = [...view().querySelectorAll(".doc .q")]; if (!cards.length) return;
+    const wide = matchMedia("(min-width:1000px)"), SK = () => "lhm-qnav-" + (wide.matches ? "d" : "m"), SZ = ["sm", "md", "lg"];
+    const el = document.createElement("aside"); el.className = "qnav"; el.setAttribute("aria-label", "Bảng câu hỏi");
+    const types = ["TN", "DS", "TLN", "TL"].filter(t => cards.some(c => c.dataset.type === t));
+    const label = c => c.querySelector(".qno")?.textContent.replace(/\D+/g, "") || c.dataset.no;
+    el.innerHTML = `<header><button type="button" class="qnT" data-z="t"><b>☰<span> Câu hỏi</span></b><span class="qnSum"></span></button><button type="button" data-z="-" title="Thu nhỏ bảng" aria-label="Thu nhỏ bảng">−</button><button type="button" data-z="+" title="Mở to bảng" aria-label="Mở to bảng">＋</button></header>
+      <div class="qnF" role="group" aria-label="Lọc câu">${[["", "Tất cả"], ["todo", "Chưa làm"], ["done", "Đã làm"], ["mark", "🔖"]].map(([k, t]) => `<button type="button" data-k="${k}"${k === "mark" ? ' title="Câu đã đánh dấu" aria-label="Câu đã đánh dấu"' : ""}>${t} <small></small></button>`).join("")}</div>
+      <div class="qnB">${types.map(t => `<section class="qnS n-${t}"><h4><span>${SEC_NAME[t].split(".")[0]}</span> ${TYPE_NAME[t]}<small></small></h4><div class="qnG">${cards.map((c, i) => c.dataset.type === t ? `<button type="button" data-i="${i}"><b>${label(c)}</b><i></i></button>` : "").join("")}</div></section>`).join("")}<p class="qnE" hidden>Không có câu nào.</p></div>
+      <footer><button type="button" class="btn sm" data-go="mark"></button><button type="button" class="btn sm primary" data-go="next">Câu chưa làm ▶</button></footer>`;
+    view().append(el);
+    const cells = [...el.querySelectorAll(".qnG button")].sort((a, b) => a.dataset.i - b.dataset.i); let filt = "", cur = 0, size = "md";
+    const setSize = (z, keep) => { size = SZ.includes(z) ? z : "md"; el.classList.remove(...SZ); el.classList.add(size); el.querySelector('[data-z="-"]').disabled = size === "sm"; el.querySelector('[data-z="+"]').disabled = size === "lg"; if (keep) store.set(SK(), size); };
+    const setText = (n, t) => { if (n && n.textContent !== t) n.textContent = t; };
+    const tab = f => { cards.forEach((c, i) => { if (f === undefined) return; cells[i].hidden = f === "todo" ? cells[i].dataset.d === "1" : f === "done" ? cells[i].dataset.d !== "1" : f === "mark" ? !c.classList.contains("marked") : false; }); };
+    const paint = () => {
+      const n = { "": cards.length, todo: 0, done: 0, mark: 0 };
+      cards.forEach((c, i) => {
+        const st = state(c), b = cells[i], done = !["", "half"].includes(st.s), mk = c.classList.contains("marked");
+        n[done ? "done" : "todo"]++; if (mk) n.mark++; b.dataset.d = done ? "1" : "";
+        const k = `${st.s ? "s-" + st.s : ""}${mk ? " mk" : ""}${i === cur ? " cur" : ""}`.trim(); if (b.className !== k) b.className = k;
+        setText(b.lastElementChild, st.v || "");
+        b.title = `${TYPE_NAME[c.dataset.type]} câu ${label(c)}: ${{ "": "chưa làm", half: "làm dở", done: "đã làm", ok: "đúng", bad: "chưa đúng", na: "đã làm" }[st.s]}${mk ? ", đã đánh dấu" : ""}`;
+      });
+      tab(filt);
+      for (const b of el.querySelectorAll(".qnF button")) { b.classList.toggle("on", b.dataset.k === filt); setText(b.querySelector("small"), String(n[b.dataset.k])); }
+      for (const s of el.querySelectorAll(".qnS")) { const a = [...s.querySelectorAll(".qnG button")]; s.hidden = a.every(b => b.hidden); setText(s.querySelector("h4 small"), `${a.filter(b => b.dataset.d).length}/${a.length}`); }
+      el.querySelector(".qnE").hidden = cells.some(b => !b.hidden);
+      el.querySelector(".qnSum").innerHTML = `<b>${n.done}/${cards.length}</b><em>${n.mark ? "🔖" + n.mark : ""}</em>`;
+      const c = cards[cur], m = el.querySelector('[data-go="mark"]'); setText(m, `🔖 ${c.classList.contains("marked") ? "Bỏ dấu" : "Đánh dấu"} câu ${label(c)}`); m.hidden = !c.querySelector(".mark");
+      el.querySelector('[data-go="next"]').disabled = !n.todo;
+    };
+    const topOf = () => { const b = view().querySelector(".examBar") || view().querySelector(".tools"); if (!b) return 70; const cs = getComputedStyle(b); return ["sticky", "fixed"].includes(cs.position) ? (parseFloat(cs.top) || 0) + b.offsetHeight + 10 : 70; };
+    let hold = 0;
+    const jump = i => {
+      const c = cards[i]; if (c.hidden) reveal?.();
+      cur = i; hold = Date.now() + 1100; if (!wide.matches && size === "lg") setSize("md", false); paint();
+      const go = smooth => window.scrollTo({ top: c.getBoundingClientRect().top + scrollY - topOf(), behavior: smooth ? "smooth" : "auto" });
+      go(true); let stop = false; const halt = () => { stop = true; }; for (const t of ["wheel", "touchstart", "keydown"]) addEventListener(t, halt, { once: true, passive: true });
+      for (const ms of [700, 1100, 1600, 2300]) setTimeout(() => { if (!stop && cur === i && c.isConnected && Math.abs(c.getBoundingClientRect().top - topOf()) > 4) { hold = Date.now() + 500; go(false); } }, ms); // chỉnh lại khi công thức phía trên vẽ xong; học sinh tự cuộn thì thôi
+      c.classList.remove("qnHit"); void c.offsetWidth; c.classList.add("qnHit");
+    };
+    el.onclick = e => {
+      const b = e.target.closest("button"); if (!b) return; const { z, k, i, go } = b.dataset;
+      if (z === "t") setSize(size === "sm" ? "md" : "sm", true); else if (z) setSize(SZ[SZ.indexOf(size) + (z === "+" ? 1 : -1)], true);
+      else if (i !== undefined) jump(+i);
+      else if (k !== undefined) { filt = k; paint(); }
+      else if (go === "mark") cards[cur].querySelector(".mark")?.click();
+      else if (go === "next") { const o = cards.map((_, j) => (cur + 1 + j) % cards.length).find(j => cells[j].dataset.d !== "1"); if (o !== undefined) jump(o); }
+    };
+    let raf = 0; const later = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (el.isConnected) paint(); }); };
+    const host = view().querySelector(".doc");
+    new MutationObserver(later).observe(host, { subtree: true, attributes: true, attributeFilter: ["class", "data-v"] }); host.addEventListener("input", later);
+    const resize = () => { if (!el.isConnected) return wide.removeEventListener("change", resize); setSize(store.get(SK(), wide.matches ? "md" : "sm")); };
+    wide.addEventListener("change", resize); resize();
+    let tm = 0; const onScroll = () => { // tô viền câu đang xem
+      if (!el.isConnected) return removeEventListener("scroll", onScroll); if (tm || Date.now() < hold) return;
+      tm = setTimeout(() => { tm = 0; if (Date.now() < hold) return; const y = topOf() + 60; let j = cards.findIndex(c => !c.hidden && c.getBoundingClientRect().bottom > y); if (j < 0) j = cards.length - 1; if (j !== cur) { cur = j; paint(); if (size !== "sm") cells[j].scrollIntoView({ block: "nearest" }); } }, 120);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    paint();
+  }
+
   // Màn hình chiếu lên máy chiếu/TV: mã QR lớn + đồng hồ chung.
   function projectExam(url, title, nq, m, startMs) {
     const o = document.createElement("div"); o.className = "project";
@@ -2853,25 +2997,18 @@ ${items}`;
         const dtok = token + "!" + b64.enc(JSON.stringify({ n: who }));
         const durl = location.origin + location.pathname + "#/thi/" + dtok + "/" + slugify(title);
         const dmsg = `⚔️ ${who} thách bạn: ${title}\n${qs.length} câu · ${m} phút. Làm xong gửi lại kết quả so điểm nhé!\n👉 ${durl}`;
-        d.querySelector("form").innerHTML = `<h3>⚔️ Link thách đấu</h3><p class="muted">${qs.length} câu · ${m} phút. Gửi cho bạn qua Zalo/Messenger hoặc cho quét mã QR. Em cũng nên tự làm trước để gửi điểm thách bạn.</p>
-          <div class="qrBox">${qrSvg(durl)}</div><textarea readonly rows="4">${esc(dmsg)}</textarea>
-          <div class="row end wrap"><button value="cancel" class="btn">Đóng</button><button type="button" class="btn sm" id="dcp">📋 Chép lời thách + link</button><button type="button" class="btn sm" id="dsh">📤 Gửi</button><a class="btn primary" href="#/thi/${dtok}/${slugify(title)}" id="dgo">Tự làm trước</a></div>`;
+        sharePanel(d.querySelector("form"), { h: "⚔️ Link thách đấu", intro: "Gửi thẻ mời có mã QR cho bạn, hoặc cho bạn quét ngay trên màn hình này. Em cũng nên tự làm trước để gửi điểm thách bạn.", msg: dmsg,
+          card: { duel: true, who, title, facts: [`${qs.length} câu`, `${m} phút`], url: durl }, extra: `<a class="btn primary" href="#/thi/${dtok}/${slugify(title)}" id="dgo">Tự làm trước</a>` });
         d.querySelector("#dgo").onclick = () => d.close();
-        d.querySelector("#dcp").onclick = async () => { try { await navigator.clipboard.writeText(dmsg); toast("Đã chép. Dán vào Zalo để gửi bạn."); } catch { d.querySelector("textarea").select(); } };
-        d.querySelector("#dsh").onclick = () => shareText(title, dmsg);
         return;
       }
       const url = location.origin + location.pathname + "#/thi/" + token + "/" + slugify(title);
       if (!assign) { d.close(); location.hash = "#/thi/" + token + "/" + slugify(title); return; }
       const when = startMs ? `\n🕒 Bắt đầu lúc ${hhmm(startMs)}` : "";
       const msg = `📘 ${title}\n${qs.length} câu · ${m} phút${when}\n👉 ${url}`;
-      d.querySelector("form").innerHTML = `<h3>Link giao đề</h3><p class="muted">${qs.length} câu · ${m} phút${startMs ? ` · cả lớp bắt đầu lúc <b>${hhmm(startMs)}</b>` : ""}. Cho học sinh quét mã QR hoặc gửi link qua Zalo.</p>
-        <div class="qrBox">${qrSvg(url)}</div>
-        <textarea readonly rows="4">${esc(msg)}</textarea><div class="row end wrap"><button value="cancel" class="btn">Đóng</button><button type="button" class="btn sm" id="cpl">Chỉ chép link</button><button type="button" class="btn sm" id="cp">Sao chép tên đề + link</button><button type="button" class="btn primary" id="show">📺 Chiếu cho cả lớp</button></div>`;
+      sharePanel(d.querySelector("form"), { h: "🔗 Link giao đề", intro: `Gửi thẻ mời có mã QR vào nhóm lớp, hoặc cho học sinh quét ngay trên màn hình.${startMs ? ` Cả lớp bắt đầu lúc <b>${hhmm(startMs)}</b>.` : ""}`, msg,
+        card: { title, facts: [`${qs.length} câu`, `${m} phút`], when: startMs ? `🕒 Bắt đầu lúc ${hhmm(startMs)}` : "", url }, extra: '<button type="button" class="btn primary" id="show">📺 Chiếu cho cả lớp</button>' });
       d.querySelector("#show").onclick = () => { d.close(); projectExam(url, title, qs.length, m, startMs); };
-      const copy = async (txt, ok) => { try { await navigator.clipboard.writeText(txt); toast(ok); } catch { d.querySelector("textarea").select(); } };
-      d.querySelector("#cp").onclick = () => copy(msg, "Đã sao chép tên đề và link.");
-      d.querySelector("#cpl").onclick = () => copy(url, "Đã sao chép link.");
     });
   }
 
@@ -2929,6 +3066,14 @@ ${items}`;
         if (t === "TLN") { const inp = c.querySelector("input"); inp.value = v || ""; tlnPaint(inp); inp.oninput = save; }
         if (t === "TL") { c.querySelector(".stem").insertAdjacentHTML("afterend", '<textarea class="tlAns" rows="4" placeholder="Ghi tóm tắt bài làm (không chấm tự động)"></textarea>'); const ta = c.querySelector("textarea"); ta.value = v || ""; ta.oninput = save; }
       }
+      // đánh dấu câu cần xem / làm lại: lưu cùng bài đang làm
+      const mks = new Set((st.mk || []).map(String));
+      for (const c of cards) {
+        const b = document.createElement("button"), k = c.dataset.key; b.type = "button"; b.className = "btn sm mark"; c.querySelector(".qh").append(b);
+        const pm = () => { const on = mks.has(k); c.classList.toggle("marked", on); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.title = on ? "Bỏ đánh dấu" : "Đánh dấu để làm lại câu này"; b.innerHTML = `🔖<span class="lg2"> ${on ? "Đã đánh dấu" : "Đánh dấu"}</span>`; };
+        b.onclick = () => { mks.has(k) ? mks.delete(k) : mks.add(k); const s = store.get(KEY); if (s) { s.mk = [...mks]; store.set(KEY, s); } pm(); }; pm();
+      }
+      bindQNav({ state: c => { const v = ansOf(c); return { s: !v ? "" : c.dataset.type === "DS" && v.includes("–") ? "half" : "done", v }; } });
       // Hẹn giờ nhắc: nhắc khi còn X phút hoặc sau N phút; kêu bíp, rung và hiện thông báo; lưu để tải lại trang không mất
       const RK = KEY + "-rm"; let rms = store.get(RK, []).filter(r => r.at > Date.now()); let actx = null;
       const beep = () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); [0, .35, .7].forEach(t => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; g.gain.value = .15; o.connect(g); g.connect(actx.destination); o.start(actx.currentTime + t); o.stop(actx.currentTime + t + .2); }); } catch {} };
@@ -2995,6 +3140,7 @@ ${items}`;
       const score10 = max ? Math.round(got / max * 100) / 10 : 0;
       if (student() && qs.length === doc.qs.length && max) { const p = PG.all[f.id] || {}; if (!(p.x && p.s >= score10)) setProg(f, { t: autoN(f), s: Math.max(p.s || 0, score10), x: p.x || Date.now() }); } // chỉ tính khi làm trọn đề
       const fmt = x => String(Math.round(x * 100) / 100).replace(".", ",");
+      const mkd = rows.filter(r => (st.mk || []).map(String).includes(String(r.q.no)));
       const usedSec = st.done && st.end ? Math.max(0, Math.round((st.done - (st.end - cfg.m * 60e3)) / 1000)) : 0;
       const nOk = rows.filter(r => r.ok).length, nAuto = rows.filter(r => r.ok !== null).length;
       let vs = "";
@@ -3002,6 +3148,7 @@ ${items}`;
       view().innerHTML = `<section class="scoreBox"><p class="eyebrow">${esc(cfg.t)}</p><div class="score">${fmt(score10)}<small>/10</small></div>
         <p>Đúng ${nOk}/${nAuto} câu chấm tự động · ${fmt(got)}/${fmt(max)} điểm thô${usedSec ? " · ⏱ " + mmssOf(usedSec) : ""}</p>${vs}
         ${rows.some(r => r.ok === false) ? `<div class="wrongSum"><b>❌ Các câu sai:</b> ${[...new Set(rows.map(r => r.t))].filter(t => rows.some(r => r.t === t && r.ok === false)).map(t => `<span class="wsPart">${SEC_NAME[t].split(".")[0]}: ${rows.filter(r => r.t === t && r.ok === false).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="wsNo">Câu ${r.dno}</a>`).join("")}</span>`).join("")}</div>` : '<p class="allOk">🎉 Không sai câu nào được chấm tự động!</p>'}
+        ${mkd.length ? `<div class="wrongSum mkSum"><b>🔖 Câu em đã đánh dấu:</b> ${[...new Set(mkd.map(r => r.t))].map(t => `<span class="wsPart">${SEC_NAME[t].split(".")[0]}: ${mkd.filter(r => r.t === t).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="wsNo">Câu ${r.dno}</a>`).join("")}</span>`).join("")}<div><button type="button" class="btn sm mark on" id="redoMk">🔁 Làm lại ${mkd.length} câu này</button></div></div>` : ""}
         <div class="row center"><a class="btn" href="#/f/${f.id}">Xem lại đề</a><button class="btn" id="again">Làm lại</button><button class="btn primary" id="sendRes">📤 Gửi kết quả / thách bạn</button>${show ? "" : '<button class="btn primary" id="k">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn" id="kv">⭐ VIP: lời giải</button>'}</div></section>
         <div id="resGrid">${[...new Set(rows.map(r => r.t))].map(t => `<p class="gridH">${SEC_NAME[t]}</p><div class="grid10">${rows.filter(r => r.t === t).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="cell ${r.ok === null ? "na" : r.ok ? "ok" : "bad"}">${r.dno}</a>`).join("")}</div>`).join("")}</div>
         <div class="doc review">${rows.map(r => {
@@ -3034,7 +3181,12 @@ ${items}`;
       view().insertAdjacentHTML("beforeend", '<button type="button" class="btn toGrid" id="toGrid">↑ Bảng kết quả</button>');
       $("#toGrid").onclick = () => $("#resGrid").scrollIntoView({ behavior: "smooth", block: "center" });
       $("#again").onclick = () => { store.del(KEY); intro(); };
-      $("#sendRes").onclick = () => {
+      if ($("#redoMk")) $("#redoMk").onclick = () => { // đề con chỉ gồm các câu đã đánh dấu, thời gian chia theo số câu
+        const t = cfg.t.replace(/ – câu đánh dấu$/, "") + " – câu đánh dấu", m = Math.max(3, Math.ceil(cfg.m * mkd.length / qs.length));
+        const tok = `${f.id}-${m}-${cfg.r}-${mkd.map(r => r.q.no).sort((a, b) => a - b).map(x => x.toString(36)).join(".")}~${b64.enc(t)}`, h = `#/thi/${tok}/${slugify(t)}`;
+        store.del("lhm-exam-" + fnv(tok)); if (location.hash === h) route(); else location.hash = h;
+      };
+      $("#sendRes").onclick = async () => {
         let who = ""; try { who = localStorage.getItem("lhm-duel-name") || ""; } catch {}
         who = (prompt("Tên của em (để bạn biết ai thách):", who) || "").trim().slice(0, 30); if (!who) return;
         try { localStorage.setItem("lhm-duel-name", who); } catch {}
@@ -3047,7 +3199,11 @@ ${items}`;
           part ? "📌 Theo phần: " + part : "", lv ? "📊 Theo mức độ: " + lv : "", wrong ? "❌ Câu sai: " + wrong : "🎯 Không sai câu nào!",
           cfg.d && cfg.d.n && cfg.d.s != null ? `${score10 > +cfg.d.s ? "🏆 Thắng" : score10 === +cfg.d.s ? "🤝 Hòa" : "😅 Thua"} ${cfg.d.n} (${fmt(+cfg.d.s)} điểm)` : "",
           `🔥 Bạn có vượt qua mình không? Làm cùng đề tại 👉 ${link}`, "— Lớp học Thầy Minh · Zalo 0946111107"].filter(Boolean).join("\n");
-        shareText(cfg.t, txt);
+        await loadQr();
+        const d = document.createElement("dialog"); d.className = "examDlg"; d.innerHTML = '<form method="dialog"></form>'; document.body.append(d); d.addEventListener("close", () => d.remove());
+        sharePanel(d.firstChild, { h: "📤 Gửi kết quả / thách bạn", intro: "Bạn quét mã QR hoặc bấm link là vào làm đúng đề này và so điểm với em.", msg: txt,
+          card: { duel: true, who, score: fmt(score10) + "/10", title: cfg.t, facts: [`${qs.length} câu`, `${cfg.m} phút`], url: link } });
+        d.showModal();
       };
       if ($("#k")) $("#k").onclick = openUnlock;
       if ($("#kv")) $("#kv").onclick = openVip;

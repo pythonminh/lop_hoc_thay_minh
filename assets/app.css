@@ -785,3 +785,56 @@ details.thptGrp>summary{cursor:pointer;list-style:none}details.thptGrp>summary::
 .pkDlg{width:min(94vw,640px)}.pkG{border:0;padding:0;margin:12px 0 0}.pkG legend{font-weight:700;font-size:14px;color:var(--mute);padding:0}.pkL{display:flex;align-items:center;gap:10px;min-height:40px;border-bottom:1px solid var(--line)}.pkL .chk{flex:1;margin:0}.pkL input[type=date]{width:auto}.pkL.off input[type=date]{visibility:hidden}
 .pkTags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.vPk{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:0 12px 8px;margin:6px 0 10px;background:#fff}
 @media (max-width:600px){.dePick .seg,.meT{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.dePick .seg>*,.meT>*{flex:none}.dePick .seg::-webkit-scrollbar,.meT::-webkit-scrollbar{display:none}}
+
+/* thẻ mời có mã QR (giao đề, thách đấu, gửi kết quả) */
+.qrCardB{align-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;cursor:zoom-in;color:var(--mute);font-size:13px}
+.qrCardB img{width:min(100%,250px);border-radius:16px;box-shadow:0 8px 26px #0003;display:block}
+.shareG{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.shareG .btn{justify-content:center}.shareG .primary{grid-column:1/-1}
+dialog.qrZoom{max-width:none;width:auto;max-height:none;margin:auto;padding:0;background:none;box-shadow:none;text-align:center;overflow:visible}
+.qrZoom img{display:block;max-width:94vw;max-height:calc(100dvh - 76px);border-radius:18px;margin:0 auto 10px}.qrZoom::backdrop{background:#0b1a2cdd}
+
+/* bảng câu hỏi khi làm bài: main tự chừa chỗ nên không che đề */
+.qnav{--c:#1f63b0;position:fixed;z-index:40;background:#fff;display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:0 6px 24px #12355b26;overflow:hidden}
+.qnav [hidden]{display:none!important}
+.qnav header{display:flex;align-items:stretch;background:var(--navy);color:#fff;flex:none}
+.qnav header button{border:0;background:none;color:#fff;font:inherit;font-weight:700;min-width:42px;min-height:44px;cursor:pointer;font-size:19px}
+.qnav header button:disabled{opacity:.3;cursor:default}.qnav header button:not(:disabled):hover{background:#ffffff1f}
+.qnav .qnT{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:15px;text-align:left;white-space:nowrap}
+.qnSum{margin-left:auto;display:flex;gap:7px;font-weight:600}.qnSum em{font-style:normal}
+.qnF{display:flex;gap:4px;padding:8px 8px 4px;flex:none}
+.qnF button{flex:1 1 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 4px;font-size:12.5px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.qnF button small{color:var(--mute);font-weight:700}.qnF button.on{background:var(--navy);border-color:var(--navy);color:#fff}.qnF button.on small{color:#cfe0f5}
+.qnB{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 8px 8px}
+.qnS{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;margin-top:8px;overflow:hidden}
+.qnS.n-DS{--c:#b45309}.qnS.n-TLN{--c:#7c3aed}.qnS.n-TL{--c:#0f766e}
+.qnS h4{margin:0;padding:7px 10px;font-size:13px;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);display:flex;gap:6px;align-items:baseline}
+.qnS h4 span{font-weight:800;white-space:nowrap}.qnS h4 small{margin-left:auto;font-size:13px}
+.qnG{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;padding:8px}
+.qnG button{position:relative;min-height:38px;border:1.5px solid #c3cfdc;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:14.5px}
+.qnG i{display:none;font-style:normal;font-size:12px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.qnG .s-half{border-style:dashed;border-color:var(--blue);background:var(--blueBg)}
+.qnG .s-done,.qnG .s-na{background:var(--blue);border-color:var(--blue);color:#fff}
+.qnG .s-ok{background:var(--green);border-color:var(--green);color:#fff}.qnG .s-bad{background:var(--red);border-color:var(--red);color:#fff}
+.qnG .mk::after{content:"";position:absolute;top:-2px;right:3px;width:10px;height:14px;background:#f59e0b;clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%);filter:drop-shadow(0 0 1px #fff)}
+.qnG .cur{outline:2.5px solid #f59e0b;outline-offset:1px}
+.qnav.lg .qnG{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}.qnav.lg .qnG button{min-height:50px}.qnav.lg .qnG i:not(:empty){display:block}
+.qnE{text-align:center;color:var(--mute);font-size:14px}
+.qnav footer{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line);flex:none}.qnav footer .btn{flex:1 1 auto;justify-content:center;padding:8px 6px;font-size:12.5px;white-space:nowrap}
+.qnav.sm>:not(header){display:none}
+.q.qnHit{animation:flash 1.6s ease}
+.mkSum{margin-bottom:12px;background:var(--amberBg);border-color:#f3c48b;color:#8a5200}.mkSum .wsNo{border-color:#f3c48b;color:#8a5200}.mkSum .btn{margin-top:8px}
+@media (min-width:1000px){
+  .qnav{top:72px;right:12px;bottom:12px;border-radius:14px;width:264px}
+  .qnav.lg{width:400px}
+  .qnav.sm{width:60px;bottom:auto}
+  .qnav.sm header{flex-direction:column}.qnav.sm .qnT{flex-direction:column;padding:10px 0 4px;gap:4px}.qnav.sm .qnT span,.qnav.sm [data-z="-"]{display:none}.qnav.sm .qnT .qnSum{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;font-size:13px}
+  body:has(.qnav.md) main{padding-right:290px}body:has(.qnav.lg) main{padding-right:426px}body:has(.qnav.sm) main{padding-right:84px}
+}
+@media (max-width:999.98px){
+  .qnav{left:0;right:0;bottom:0;border-width:1px 0 0;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px #12355b2b}
+  .qnav.md{height:min(40dvh,330px)}.qnav.lg{height:72dvh}
+  body:has(.qnav.sm){padding-bottom:calc(46px + env(safe-area-inset-bottom))}body:has(.qnav.md){padding-bottom:min(40dvh,330px)}body:has(.qnav.lg){padding-bottom:72dvh}
+  body:has(.qnav.sm) :is(#toast,.recPill){margin-bottom:46px}body:has(.qnav.md) :is(#toast,.recPill){margin-bottom:min(40dvh,330px)}
+}
+body:is(.splitOn,.focusOn,.studioOn) .qnav{display:none}
+@media print{.qnav{display:none}body:has(.qnav) main{padding:0}}
