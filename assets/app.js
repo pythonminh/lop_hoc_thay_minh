@@ -1340,10 +1340,9 @@
     }
     const ctx = { tikz: [] };
     const types = [...new Set(doc.qs.map(q => q.type))].sort((a, b) => Object.keys(TYPE_NAME).indexOf(a) - Object.keys(TYPE_NAME).indexOf(b));
+    const fbar = doc.qs.length ? `<div class="fbar"><div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div><div class="pbar"><span id="pbarFill"></span></div></div>` : "";
     const tools = doc.qs.length ? `<div class="tools">
-        <div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div>
-        <div class="pbar"><span id="pbarFill"></span></div>
-        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() || isLeaderUser() ? '<button class="btn" id="liveBtn" title="Chiếu từng câu kèm mã QR, học sinh quét để làm đúng câu đang chiếu">📡 Chiếu trực tiếp</button>' : ""}${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button>' : ""}${isAdmin() || isLeaderUser() ? '<button class="btn" id="rwBtn" title="Cho AI viết lại câu trong đề này (xem trước, không xóa câu)">✨ AI viết lại</button>' : ""}${isAdmin() ? `<a class="btn" href="#/admin?p=${encodeURIComponent(f.path)}" title="Chụp ảnh, gửi PDF hoặc ra lệnh cho Gemini/Claude, rồi đưa thêm câu vào đề này (ADMIN)">🤖 Thêm bằng ảnh / AI</a>` : ""}${isAdmin() ? '<button class="btn" id="ddBtn" title="AI/máy tìm câu gần giống nhau trong đề và xóa bớt (ADMIN)">🧹 Lọc câu trùng</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span><span id="pgState"></span>${seeKey(f) ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vipFor(f) ? "" : `<button class="btn ghost" id="vipHint">${student() ? "🔒 Lời giải ngoài gói" : "⭐ VIP: lời giải"}</button>`}</div></div>` : "";
+        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() || isLeaderUser() ? '<button class="btn" id="liveBtn" title="Chiếu từng câu kèm mã QR, học sinh quét để làm đúng câu đang chiếu">📡 Chiếu trực tiếp</button>' : ""}${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button>' : ""}${isAdmin() || isLeaderUser() ? '<button class="btn" id="rwBtn" title="Cho AI viết lại câu trong đề này (xem trước, không xóa câu)">✨ AI viết lại</button>' : ""}${isAdmin() ? `<a class="btn" href="#/admin?p=${encodeURIComponent(f.path)}" title="Chụp ảnh, gửi PDF hoặc ra lệnh cho Gemini/Claude, rồi đưa thêm câu vào đề này (ADMIN)">🤖 Thêm bằng ảnh / AI</a>` : ""}${isAdmin() ? '<button class="btn" id="ddBtn" title="AI/máy tìm câu gần giống nhau trong đề và xóa bớt (ADMIN)">🧹 Lọc câu trùng</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn moreB" type="button" aria-expanded="false">⋯ Thêm</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span><span id="pgState"></span>${seeKey(f) ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vipFor(f) ? "" : `<button class="btn ghost" id="vipHint">${student() ? "🔒 Lời giải ngoài gói" : "⭐ VIP: lời giải"}</button>`}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const DB = /\\dangbt\s*\{([^{}]*)\}/g;
     const DENV = /\\begin\{dang\}[ \t]*\n?[ \t]*(?:\{([^{}]*)\}|([^\n\\$%{}]{2,90}?)[ \t]*\n)/g;
@@ -1371,9 +1370,10 @@
       else if (n.t === "text") { const h = rich(multi ? it.src : n.src, f, ctx); if (h.replace(/<[^>]+>|\s|&nbsp;/g, "")) body += `<div class="prose"${multi && shown ? ` data-d="${shown.no}"` : ""}>${h}</div>`; }
       else body += questionHTML(multi ? { ...n.q, dang: "" } : n.q, f, ctx, "practice").replace('<article class="q"', `<article data-d="${multi && it.g ? it.g.no : ""}" class="q"`);
     }
-    const dangNav = multi ? `<nav class="dangNav"><b>Dạng bài</b>${groups.map(g => `<button class="dchip" data-d="${g.no}"><span>${g.no}</span>${esc(g.name)} <small>${g.n}</small></button>`).join("")}</nav>` : "";
+    const listD = groups.filter(g => g.n); // dạng chưa có câu nào thì không đưa vào danh sách chọn
+    const dangNav = multi && listD.length ? `<nav class="dangNav" hidden><div class="dnBox"><header><b>📂 Chọn dạng bài</b><button type="button" class="dnX" aria-label="Đóng">✕</button></header><div class="dnL"><button type="button" class="dchip all" data-d=""><span>☰</span><em>Tất cả các dạng</em><small>${doc.qs.length} câu</small></button>${listD.map(g => `<button type="button" class="dchip" data-d="${g.no}"><span>${g.no}</span><em>${esc(g.name)}</em><small>${g.n} câu</small></button>`).join("")}</div></div></nav>` : "";
     $(".loading").remove();
-    view().insertAdjacentHTML("beforeend", tools + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
+    view().insertAdjacentHTML("beforeend", tools + fbar + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
     for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
     drawFigures(view(), ctx);
     bindPractice(view(), doc, f);
@@ -1385,19 +1385,36 @@
       for (const p of view().querySelectorAll(".doc .prose,.doc .dh"))
         p.hidden = fDang ? p.dataset.d !== fDang : (fType ? !(p.classList.contains("prose") && p.dataset.d && vis(p.dataset.d)) : false);
       for (const h of view().querySelectorAll(".doc .dangH")) h.hidden = ![...view().querySelectorAll(`.doc .q[data-d="${h.dataset.d}"]`)].some(q => !q.hidden);
+      if (fDang) [...view().querySelectorAll(".doc .dangH")].filter(h => !h.hidden).slice(1).forEach(h => { h.hidden = true; }); // đang xem một dạng: chỉ cần một tiêu đề
+      let em = view().querySelector(".noQ"); if (!em) { em = document.createElement("p"); em.className = "muted noQ"; view().querySelector(".doc")?.before(em); }
+      em.hidden = [...view().querySelectorAll(".doc .q")].some(q => !q.hidden); em.textContent = "Không có câu nào khớp bộ lọc. Chọn « Tất cả » để xem lại các câu.";
       for (const d of view().querySelectorAll(".dangNav .dchip")) d.classList.toggle("on", d.dataset.d === fDang);
+      const db = view().querySelector(".dangB"), at = listD.findIndex(g => String(g.no) === fDang); if (db) { db.classList.toggle("on", at >= 0); db.querySelector("span").textContent = at < 0 ? `Dạng bài (${listD.length})` : `Dạng ${fDang}: ${listD[at].name}`; }
+      const nx = view().querySelector(".dangNext"); if (nx) { nx.hidden = at < 0; const g = listD[at + 1]; nx.querySelector(".btn.primary").hidden = !g; if (g) { nx.querySelector(".btn.primary").dataset.d = g.no; nx.querySelector(".btn.primary").textContent = `Dạng tiếp theo: ${g.name} ▶`; } }
     };
     view().querySelector(".filters")?.insertAdjacentHTML("beforeend", '<button class="chip on lvFilt" type="button" hidden title="Bỏ lọc mức độ">Mức: <b></b> ✕</button>');
     view().querySelector(".lvFilt")?.addEventListener("click", e => { e.stopPropagation(); fLv = null; applyFilter(); });
     bindToc(f, doc, v => { fLv = v; applyFilter(); view().querySelector(".doc")?.scrollIntoView({ behavior: "smooth", block: "start" }); });
-    for (const c of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.lvFilt)")) c.onclick = () => {
-      for (const x of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.lvFilt)")) x.classList.toggle("on", x === c);
+    for (const c of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.dangB):not(.lvFilt)")) c.onclick = () => {
+      for (const x of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.dangB):not(.lvFilt)")) x.classList.toggle("on", x === c);
       fType = c.dataset.t; applyFilter();
     };
-    for (const d of view().querySelectorAll(".dangNav .dchip")) d.onclick = () => {
-      fDang = fDang === d.dataset.d ? "" : d.dataset.d; applyFilter();
-      const h = $("#dang-" + d.dataset.d); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
+    const dNav = view().querySelector(".dangNav");
+    if (dNav) {
+      view().querySelector(".filters .tocBtn").insertAdjacentHTML("afterend", '<button type="button" class="chip dangB" title="Chọn dạng bài">📂 <span></span> ▾</button>');
+      view().querySelector(".doc").insertAdjacentHTML("afterend", '<div class="dangNext row center" hidden><button type="button" class="btn" data-d="">☰ Tất cả các dạng</button><button type="button" class="btn primary"></button></div>');
+      const db = view().querySelector(".dangB"), shut = () => { dNav.hidden = true; db.focus({ preventScroll: true }); };
+      const pick = no => {
+        fDang = no; applyFilter(); const bar = view().querySelector(".fbar"), first = view().querySelector(no ? `.doc .dangH[data-d="${no}"]` : ".doc");
+        const go = () => window.scrollTo({ top: first.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(bar).top) || 0) - bar.offsetHeight - 8 }); if (first) { go(); setTimeout(go, 500); } // chỉnh lại sau khi công thức vẽ xong
+      };
+      db.onclick = () => { dNav.hidden = false; (dNav.querySelector(".dchip.on") || dNav.querySelector(".dchip")).focus(); };
+      dNav.onclick = e => { const d = e.target.closest(".dchip"); if (d) { shut(); pick(d.dataset.d); } else if (e.target === dNav || e.target.closest(".dnX")) shut(); };
+      dNav.onkeydown = e => { if (e.key === "Escape") shut(); };
+      for (const b of view().querySelectorAll(".dangNext .btn")) b.onclick = () => pick(b.dataset.d);
+      applyFilter();
+    }
+    const mb = view().querySelector(".moreB"); if (mb) mb.onclick = () => { const on = mb.closest(".tools").classList.toggle("more"); mb.setAttribute("aria-expanded", on); mb.textContent = on ? "▴ Thu gọn" : "⋯ Thêm"; };
     if (doc.qs.length) bindQNav({
       state: c => {
         const t = c.dataset.type, r = c.querySelector(".res"), v = ansOf(c); if (t === "TL") return { s: "", v: "" };
@@ -2016,25 +2033,26 @@
     const cells = [...el.querySelectorAll(".qnG button")].sort((a, b) => a.dataset.i - b.dataset.i); let filt = "", cur = 0, size = "md";
     const setSize = (z, keep) => { size = SZ.includes(z) ? z : "md"; el.classList.remove(...SZ); el.classList.add(size); el.querySelector('[data-z="-"]').disabled = size === "sm"; el.querySelector('[data-z="+"]').disabled = size === "lg"; if (keep) store.set(SK(), size); };
     const setText = (n, t) => { if (n && n.textContent !== t) n.textContent = t; };
-    const tab = f => { cards.forEach((c, i) => { if (f === undefined) return; cells[i].hidden = f === "todo" ? cells[i].dataset.d === "1" : f === "done" ? cells[i].dataset.d !== "1" : f === "mark" ? !c.classList.contains("marked") : false; }); };
+    const tab = f => { cards.forEach((c, i) => { if (f === undefined) return; cells[i].hidden = c.hidden || (f === "todo" ? cells[i].dataset.d === "1" : f === "done" ? cells[i].dataset.d !== "1" : f === "mark" ? !c.classList.contains("marked") : false); }); };
     const paint = () => {
-      const n = { "": cards.length, todo: 0, done: 0, mark: 0 };
+      if (cards[cur].hidden) { const j = cards.findIndex(c => !c.hidden); if (j >= 0) cur = j; }
+      const all = cards.filter(c => !c.hidden).length, n = { "": all, todo: 0, done: 0, mark: 0 };
       cards.forEach((c, i) => {
         const st = state(c), b = cells[i], done = !["", "half"].includes(st.s), mk = c.classList.contains("marked");
-        n[done ? "done" : "todo"]++; if (mk) n.mark++; b.dataset.d = done ? "1" : "";
+        b.dataset.d = done ? "1" : ""; if (!c.hidden) { n[done ? "done" : "todo"]++; if (mk) n.mark++; }
         const k = `${st.s ? "s-" + st.s : ""}${mk ? " mk" : ""}${i === cur ? " cur" : ""}`.trim(); if (b.className !== k) b.className = k;
         setText(b.lastElementChild, st.v || "");
         b.title = `${TYPE_NAME[c.dataset.type]} câu ${label(c)}: ${{ "": "chưa làm", half: "làm dở", done: "đã làm", ok: "đúng", bad: "chưa đúng", na: "đã làm" }[st.s]}${mk ? ", đã đánh dấu" : ""}`;
       });
       tab(filt);
       for (const b of el.querySelectorAll(".qnF button")) { b.classList.toggle("on", b.dataset.k === filt); setText(b.querySelector("small"), String(n[b.dataset.k])); }
-      for (const s of el.querySelectorAll(".qnS")) { const a = [...s.querySelectorAll(".qnG button")]; s.hidden = a.every(b => b.hidden); setText(s.querySelector("h4 small"), `${a.filter(b => b.dataset.d).length}/${a.length}`); }
+      for (const s of el.querySelectorAll(".qnS")) { const a = [...s.querySelectorAll(".qnG button")].filter(b => !cards[b.dataset.i].hidden); s.hidden = a.every(b => b.hidden); setText(s.querySelector("h4 small"), `${a.filter(b => b.dataset.d).length}/${a.length}`); }
       el.querySelector(".qnE").hidden = cells.some(b => !b.hidden);
-      el.querySelector(".qnSum").innerHTML = `<b>${n.done}/${cards.length}</b><em>${n.mark ? "🔖" + n.mark : ""}</em>`;
+      el.querySelector(".qnSum").innerHTML = `<b>${n.done}/${all}</b><em>${n.mark ? "🔖" + n.mark : ""}</em>`;
       const c = cards[cur], m = el.querySelector('[data-go="mark"]'); setText(m, `🔖 ${c.classList.contains("marked") ? "Bỏ dấu" : "Đánh dấu"} câu ${label(c)}`); m.hidden = !c.querySelector(".mark");
       el.querySelector('[data-go="next"]').disabled = !n.todo;
     };
-    const topOf = () => { const b = view().querySelector(".examBar") || view().querySelector(".tools"); if (!b) return 70; const cs = getComputedStyle(b); return ["sticky", "fixed"].includes(cs.position) ? (parseFloat(cs.top) || 0) + b.offsetHeight + 10 : 70; };
+    const topOf = () => { const b = view().querySelector(".examBar") || view().querySelector(".fbar"); if (!b) return 70; const cs = getComputedStyle(b); return ["sticky", "fixed"].includes(cs.position) ? (parseFloat(cs.top) || 0) + b.offsetHeight + 10 : 70; };
     let hold = 0;
     const jump = i => {
       const c = cards[i]; if (c.hidden) reveal?.();
@@ -2050,11 +2068,11 @@
       else if (i !== undefined) jump(+i);
       else if (k !== undefined) { filt = k; paint(); }
       else if (go === "mark") cards[cur].querySelector(".mark")?.click();
-      else if (go === "next") { const o = cards.map((_, j) => (cur + 1 + j) % cards.length).find(j => cells[j].dataset.d !== "1"); if (o !== undefined) jump(o); }
+      else if (go === "next") { const o = cards.map((_, j) => (cur + 1 + j) % cards.length).find(j => cells[j].dataset.d !== "1" && !cards[j].hidden); if (o !== undefined) jump(o); }
     };
     let raf = 0; const later = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (el.isConnected) paint(); }); };
     const host = view().querySelector(".doc");
-    new MutationObserver(later).observe(host, { subtree: true, attributes: true, attributeFilter: ["class", "data-v"] }); host.addEventListener("input", later);
+    new MutationObserver(later).observe(host, { subtree: true, attributes: true, attributeFilter: ["class", "data-v", "hidden"] }); host.addEventListener("input", later);
     const resize = () => { if (!el.isConnected) return wide.removeEventListener("change", resize); setSize(store.get(SK(), wide.matches ? "md" : "sm")); };
     wide.addEventListener("change", resize); resize();
     let tm = 0; const onScroll = () => { // tô viền câu đang xem
