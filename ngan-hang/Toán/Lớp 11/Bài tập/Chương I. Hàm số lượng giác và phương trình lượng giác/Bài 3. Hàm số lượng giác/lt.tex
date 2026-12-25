@@ -3,18 +3,121 @@
 % Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
 % Bài: Bài 3. Hàm số lượng giác
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Hàm số chẵn, lẻ, tuần hoàn}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+Cho hàm số $y=f(x)$ có tập xác định $D$.
+\begin{itemize}
+\item \textbf{Hàm số chẵn}: với mọi $x\in D$ thì $-x\in D$ và $f(-x)=f(x)$. Đồ thị nhận \textbf{trục tung} làm trục đối xứng.
+\item \textbf{Hàm số lẻ}: với mọi $x\in D$ thì $-x\in D$ và $f(-x)=-f(x)$. Đồ thị nhận \textbf{gốc toạ độ} làm tâm đối xứng.
+\item \textbf{Hàm số tuần hoàn}: tồn tại số $T\ne0$ sao cho với mọi $x\in D$ thì $x\pm T\in D$ và $f(x+T)=f(x)$. Số $T$ dương nhỏ nhất (nếu có) gọi là \textbf{chu kì}.
+\end{itemize}
 \end{kienthuc}
+
+\subsubsection{2. Bốn hàm số lượng giác}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Tính chất & $y=\sin x$ & $y=\cos x$ \\ \hline
+Tập xác định & $\mathbb R$ & $\mathbb R$ \\ \hline
+Tập giá trị & $[-1;1]$ & $[-1;1]$ \\ \hline
+Chẵn, lẻ & Lẻ & Chẵn \\ \hline
+Chu kì & $2\pi$ & $2\pi$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Tính chất & $y=\tan x$ & $y=\cot x$ \\ \hline
+Tập xác định & $x\ne\dfrac\pi2+k\pi$ & $x\ne k\pi$ \\ \hline
+Tập giá trị & $\mathbb R$ & $\mathbb R$ \\ \hline
+Chẵn, lẻ & Lẻ & Lẻ \\ \hline
+Chu kì & $\pi$ & $\pi$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{kienthuc}
+Sự biến thiên $(k\in\mathbb Z)$:
+\begin{itemize}
+\item $y=\sin x$ đồng biến trên $\left(-\dfrac\pi2+k2\pi;\dfrac\pi2+k2\pi\right)$, nghịch biến trên $\left(\dfrac\pi2+k2\pi;\dfrac{3\pi}2+k2\pi\right)$.
+\item $y=\cos x$ đồng biến trên $(-\pi+k2\pi;k2\pi)$, nghịch biến trên $(k2\pi;\pi+k2\pi)$.
+\item $y=\tan x$ đồng biến trên mỗi khoảng $\left(-\dfrac\pi2+k\pi;\dfrac\pi2+k\pi\right)$.
+\item $y=\cot x$ nghịch biến trên mỗi khoảng $(k\pi;\pi+k\pi)$.
+\end{itemize}
+\end{kienthuc}
+
+\subsubsection{3. Bảng giá trị và đồ thị}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-\pi$ & $-\dfrac\pi2$ & $0$ & $\dfrac\pi2$ & $\pi$ \\ \hline
+$\sin x$ & $0$ & $-1$ & $0$ & $1$ & $0$ \\ \hline
+$\cos x$ & $-1$ & $0$ & $1$ & $0$ & $-1$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{kienthuc}
+Đồ thị $y=\sin x$ và $y=\cos x$ là các đường hình sin, nằm giữa hai đường thẳng $y=-1$ và $y=1$. Đồ thị $y=\cos x$ có được khi tịnh tiến đồ thị $y=\sin x$ sang trái $\dfrac\pi2$ đơn vị. Để vẽ, ta vẽ trên một chu kì rồi tịnh tiến song song với trục hoành.
+\end{kienthuc}
+
+\begin{chuy}
+Hàm số $y=A\sin(\omega x+\varphi)$ và $y=A\cos(\omega x+\varphi)$ với $A\omega\ne0$ có chu kì $T=\dfrac{2\pi}{\left\lvert \omega\right\rvert}$. Hàm số $y=\tan(\omega x+\varphi)$ có chu kì $\dfrac{\pi}{\left\lvert \omega\right\rvert}$.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Tìm tập xác định của hàm số $y=\tan\left(2x-\dfrac\pi3\right)$.
+
+\textit{Lời giải.} Điều kiện: $2x-\dfrac\pi3\ne\dfrac\pi2+k\pi$, tức là $x\ne\dfrac{5\pi}{12}+k\dfrac\pi2$ $(k\in\mathbb Z)$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Tìm giá trị lớn nhất, giá trị nhỏ nhất của $y=3-2\sin x$.
+
+\textit{Lời giải.} $-1\le\sin x\le1$ nên $1\le3-2\sin x\le5$. Giá trị lớn nhất là $5$ khi $\sin x=-1$; giá trị nhỏ nhất là $1$ khi $\sin x=1$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Độ sâu của nước ở một cảng (mét) sau $t$ giờ là $h(t)=3\cos\dfrac{\pi t}6+12$. Tìm chu kì và độ sâu lớn nhất.
+
+\textit{Lời giải.} $T=2\pi:\dfrac\pi6=12$ giờ. $\cos\dfrac{\pi t}6\le1$ nên độ sâu lớn nhất là $15$ mét, đạt được lúc $t=0$; $12$; $24$ giờ.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Tập xác định, tập giá trị, tính chẵn lẻ, chu kì của bốn hàm số lượng giác.
+\item Dạng đồ thị và khoảng đồng biến, nghịch biến.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Tìm tập xác định, giá trị lớn nhất, nhỏ nhất, chu kì của hàm số lượng giác.
+\item Dùng hàm số lượng giác mô tả hiện tượng lặp lại: thuỷ triều, dao động, huyết áp.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/55bec738}{Dạng: Tìm tập xác định của hàm lượng giác} (21 câu).
+\item \href{#/f/27b5096f}{Dạng: Tính chẵn – lẻ của hàm số lượng giác} (25 câu).
+\item \href{#/f/050a4076}{Dạng: Tìm giá trị lớn nhất – giá trị nhỏ nhất của hàm số lượng giác} (22 câu).
+\item \href{#/f/3167c9ff}{Dạng: Tính tuần hoàn và chu kỳ hàm lượng giác} (22 câu).
+\item \href{#/f/3b488440}{Dạng: Câu hỏi từ đề kiểm tra} (22 câu).
+\item \href{#/f/57f6685e}{Bài tập} (17 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/57f6685e?c=1}{Sử dụng công thức cộng và trừ của tang}
+\item \href{#/f/57f6685e?c=2}{Sử dụng công thức lượng giác trong tam giác}
+\item \href{#/f/57f6685e?c=10}{Tìm giá trị lớn nhất của biểu thức lượng giác}
+\item \href{#/f/57f6685e?c=11}{Tính toán giá trị của tang tổng hai góc}
+\end{itemize}
+\end{itemize}
+\end{chuy}

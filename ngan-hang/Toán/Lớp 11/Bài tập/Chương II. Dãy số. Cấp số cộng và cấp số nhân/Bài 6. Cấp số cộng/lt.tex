@@ -1,0 +1,78 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 6. Cấp số cộng
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Định nghĩa}
+
+\begin{kienthuc}
+\textbf{Cấp số cộng} là dãy số (hữu hạn hoặc vô hạn) mà kể từ số hạng thứ hai, mỗi số hạng bằng số hạng đứng ngay trước nó cộng với một số không đổi $d$:
+\[u_n=u_{n-1}+d\quad(n\ge2).\]
+Số $d$ gọi là \textbf{công sai}. Khi $d=0$ thì mọi số hạng bằng nhau.
+\end{kienthuc}
+
+\begin{chuy}
+Để chứng minh $(u_n)$ là cấp số cộng, ta chứng minh hiệu $u_{n+1}-u_n$ là \textbf{hằng số} không phụ thuộc $n$. Để chứng tỏ không phải cấp số cộng, chỉ cần chỉ ra $u_3-u_2\ne u_2-u_1$ hoặc một cặp hiệu khác nhau.
+\end{chuy}
+
+\subsubsection{2. Số hạng tổng quát và tính chất}
+
+\begin{kienthuc}
+\[u_n=u_1+(n-1)d.\]
+\begin{itemize}
+\item Suy ra $d=\dfrac{u_m-u_k}{m-k}$ với $m\ne k$.
+\item Ba số hạng liên tiếp: $u_k=\dfrac{u_{k-1}+u_{k+1}}2$ với $k\ge2$.
+\item $d>0$: dãy số tăng; $d<0$: dãy số giảm.
+\end{itemize}
+\end{kienthuc}
+
+\subsubsection{3. Tổng của n số hạng đầu}
+
+\begin{kienthuc}
+\[S_n=\dfrac{n(u_1+u_n)}2=\dfrac n2\left[2u_1+(n-1)d\right].\]
+\end{kienthuc}
+
+\begin{chuy}
+Khi cần gọi ba số lập thành cấp số cộng mà biết tổng của chúng, đặt là $a-d;\ a;\ a+d$ thì tính nhanh hơn.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Cấp số cộng $(u_n)$ có $u_3=8$ và $u_7=20$. Tìm $u_1$, $d$ và $S_{20}$.
+
+\textit{Lời giải.} $d=\dfrac{20-8}{7-3}=3$. $u_1=u_3-2d=2$. $S_{20}=\dfrac{20}2(2\cdot2+19\cdot3)=610$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Một rạp chiếu phim có $15$ hàng ghế, hàng đầu có $20$ ghế, mỗi hàng sau nhiều hơn hàng ngay trước $2$ ghế. Tính tổng số ghế.
+
+\textit{Lời giải.} Số ghế các hàng lập thành cấp số cộng với $u_1=20$, $d=2$. $S_{15}=\dfrac{15}2(2\cdot20+14\cdot2)=510$ ghế.
+\end{vidumau}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Cấp số cộng có hiệu hai số hạng liên tiếp không đổi, $u_n=u_1+(n-1)d$.
+\item Công thức tính tổng $n$ số hạng đầu.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Nhận biết đại lượng tăng, giảm đều trong thực tế.
+\item Giải bài toán xếp ghế, trả góp đều, lương tăng đều hằng năm.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/51a83066}{Dạng: Nhận dạng một dãy số là cấp số cộng} (22 câu).
+\item \href{#/f/fecbefca}{Dạng: Tìm số hạng đầu tiên, công sai, số hạng thứ k, tính tổng của cấp số cộng} (35 câu).
+\item \href{#/f/6fede11f}{Dạng: Dựa vào tính chất của cấp số cộng: chứng minh đẳng thức, giải phương trình và các bài toán thực tế} (33 câu).
+\item \href{#/f/2d815649}{Dạng: Câu hỏi từ đề kiểm tra} (26 câu).
+\end{itemize}
+\end{chuy}

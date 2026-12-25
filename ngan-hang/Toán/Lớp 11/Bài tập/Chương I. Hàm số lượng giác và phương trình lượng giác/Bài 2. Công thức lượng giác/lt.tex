@@ -3,18 +3,91 @@
 % Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
 % Bài: Bài 2. Công thức lượng giác
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Công thức cộng}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+\[\cos(a-b)=\cos a\cos b+\sin a\sin b\]\[\cos(a+b)=\cos a\cos b-\sin a\sin b\]\[\sin(a-b)=\sin a\cos b-\cos a\sin b\]\[\sin(a+b)=\sin a\cos b+\cos a\sin b\]\[\tan(a-b)=\dfrac{\tan a-\tan b}{1+\tan a\tan b}\]\[\tan(a+b)=\dfrac{\tan a+\tan b}{1-\tan a\tan b}\]
+(khi các biểu thức đều có nghĩa).
 \end{kienthuc}
+
+\subsubsection{2. Công thức nhân đôi}
+
+\begin{kienthuc}
+\[\sin2a=2\sin a\cos a\]\[\cos2a=\cos^2a-\sin^2a\]\[\cos2a=2\cos^2a-1=1-2\sin^2a\]\[\tan2a=\dfrac{2\tan a}{1-\tan^2a}\]
+\textbf{Công thức hạ bậc} (suy ra từ công thức nhân đôi):
+\[\cos^2a=\dfrac{1+\cos2a}{2},\quad\sin^2a=\dfrac{1-\cos2a}{2}.\]
+\end{kienthuc}
+
+\subsubsection{3. Công thức biến đổi tích thành tổng}
+
+\begin{kienthuc}
+\[\cos a\cos b=\dfrac12\left[\cos(a-b)+\cos(a+b)\right]\]\[\sin a\sin b=\dfrac12\left[\cos(a-b)-\cos(a+b)\right]\]\[\sin a\cos b=\dfrac12\left[\sin(a-b)+\sin(a+b)\right]\]
+\end{kienthuc}
+
+\subsubsection{4. Công thức biến đổi tổng thành tích}
+
+\begin{kienthuc}
+\[\cos u+\cos v=2\cos\dfrac{u+v}2\cos\dfrac{u-v}2\]\[\cos u-\cos v=-2\sin\dfrac{u+v}2\sin\dfrac{u-v}2\]\[\sin u+\sin v=2\sin\dfrac{u+v}2\cos\dfrac{u-v}2\]\[\sin u-\sin v=2\cos\dfrac{u+v}2\sin\dfrac{u-v}2\]
+\end{kienthuc}
+
+\begin{chuy}
+$\cos(a+b)$ đổi dấu thành trừ, $\sin(a+b)$ giữ dấu cộng. Không được viết $\sin2a=2\sin a$ hay $\cos(a+b)=\cos a+\cos b$. Khi tính $\sin a$ từ $\cos a$ phải xét dấu theo khoảng chứa góc $a$.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Không dùng máy tính, tính $\cos75^\circ$.
+
+\textit{Lời giải.} $\cos75^\circ=\cos(45^\circ+30^\circ)$ $=\cos45^\circ\cos30^\circ-\sin45^\circ\sin30^\circ$ $=\dfrac{\sqrt6-\sqrt2}4$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Cho $\sin a=\dfrac35$ và $\dfrac\pi2<a<\pi$. Tính $\sin2a$ và $\cos2a$.
+
+\textit{Lời giải.} Vì $\dfrac\pi2<a<\pi$ nên $\cos a<0$, do đó $\cos a=-\sqrt{1-\dfrac9{25}}=-\dfrac45$. $\sin2a=2\cdot\dfrac35\cdot\left(-\dfrac45\right)=-\dfrac{24}{25}$. $\cos2a=1-2\cdot\dfrac9{25}=\dfrac7{25}$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Rút gọn $A=\dfrac{\sin3x+\sin x}{\cos3x+\cos x}$ (khi biểu thức có nghĩa).
+
+\textit{Lời giải.} $A=\dfrac{2\sin2x\cos x}{2\cos2x\cos x}=\tan2x$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 4.} Tầm xa của vật ném xiên với tốc độ $v_0$, góc ném $\alpha$ là $R=\dfrac{2v_0^2\sin\alpha\cos\alpha}g$. Với góc ném nào thì vật bay xa nhất?
+
+\textit{Lời giải.} $R=\dfrac{v_0^2\sin2\alpha}g$ lớn nhất khi $\sin2\alpha=1$, với $0^\circ<\alpha<90^\circ$ thì $\alpha=45^\circ$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Bốn nhóm công thức: cộng, nhân đôi, tích thành tổng, tổng thành tích.
+\item Công thức nhân đôi là trường hợp riêng của công thức cộng khi $a=b$.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Tính giá trị lượng giác của góc không đặc biệt.
+\item Rút gọn biểu thức, chứng minh đẳng thức lượng giác và giải bài toán thực tế.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/cdec76f6}{Bài tập} (25 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/cdec76f6?c=1}{Xác định tính khả nghiệm của phương trình lượng giác}
+\item \href{#/f/cdec76f6?c=2}{Tìm giá trị lớn nhất của biểu thức lượng giác}
+\item \href{#/f/cdec76f6?c=5}{Tính giá trị cot từ giá trị tan đã cho}
+\item \href{#/f/cdec76f6?c=9}{Xác định tính đúng sai của các hệ thức lượng giác từ tổng sin cos}
+\item \href{#/f/cdec76f6?c=14}{Tính tổng các bình phương của sin với các góc cách đều}
+\item \href{#/f/cdec76f6?c=16}{Xác định giá trị sin, cos từ cot đã cho và khoảng góc}
+\end{itemize}
+\end{itemize}
+\end{chuy}

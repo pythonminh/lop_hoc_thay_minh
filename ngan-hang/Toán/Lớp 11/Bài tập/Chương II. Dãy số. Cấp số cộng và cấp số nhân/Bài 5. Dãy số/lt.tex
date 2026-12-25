@@ -1,0 +1,98 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 5. Dãy số
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Khái niệm dãy số}
+
+\begin{kienthuc}
+\begin{itemize}
+\item \textbf{Dãy số vô hạn} (gọi tắt là dãy số): hàm số $u$ xác định trên tập các số nguyên dương $\mathbb N^*$. Kí hiệu $(u_n)$, viết khai triển $u_1;\ u_2;\ \ldots;\ u_n;\ \ldots$
+\item $u_1$ là \textbf{số hạng đầu}, $u_n$ là số hạng thứ $n$, gọi là \textbf{số hạng tổng quát}.
+\item \textbf{Dãy số hữu hạn}: hàm số xác định trên tập $\{1;\ 2;\ \ldots;\ m\}$; $u_1$ là số hạng đầu, $u_m$ là số hạng cuối.
+\end{itemize}
+\end{kienthuc}
+
+\subsubsection{2. Các cách cho một dãy số}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Cách cho & Ví dụ \\ \hline
+Liệt kê (dãy hữu hạn, ít số hạng) & $1;\ 4;\ 9;\ 16;\ 25$ \\ \hline
+Công thức số hạng tổng quát & $u_n=n^2$ \\ \hline
+Hệ thức truy hồi & $u_1=2$, $u_{n+1}=2u_n-1$ \\ \hline
+Mô tả & $u_n$ là số nguyên tố thứ $n$ \\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection{3. Dãy số tăng, dãy số giảm}
+
+\begin{kienthuc}
+\begin{itemize}
+\item $(u_n)$ là \textbf{dãy số tăng} nếu $u_{n+1}>u_n$ với mọi $n\in\mathbb N^*$.
+\item $(u_n)$ là \textbf{dãy số giảm} nếu $u_{n+1}<u_n$ với mọi $n\in\mathbb N^*$.
+\end{itemize}
+\end{kienthuc}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item Cách 1: xét dấu của hiệu $H=u_{n+1}-u_n$. $H>0$ với mọi $n$ thì dãy tăng, $H<0$ với mọi $n$ thì dãy giảm.
+\item Cách 2: nếu mọi $u_n>0$, so sánh tỉ số $\dfrac{u_{n+1}}{u_n}$ với $1$.
+\end{enumerate}
+\end{phuongphap}
+
+\subsubsection{4. Dãy số bị chặn}
+
+\begin{kienthuc}
+\begin{itemize}
+\item \textbf{Bị chặn trên}: tồn tại số $M$ sao cho $u_n\le M$ với mọi $n$.
+\item \textbf{Bị chặn dưới}: tồn tại số $m$ sao cho $u_n\ge m$ với mọi $n$.
+\item \textbf{Bị chặn}: vừa bị chặn trên vừa bị chặn dưới.
+\end{itemize}
+\end{kienthuc}
+
+\begin{chuy}
+Có dãy số không tăng cũng không giảm, ví dụ $u_n=(-1)^n$. Dãy số tăng luôn bị chặn dưới bởi $u_1$; dãy số giảm luôn bị chặn trên bởi $u_1$. Chỉ thử vài số hạng đầu thì chưa đủ để kết luận dãy tăng hay giảm.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Cho dãy số $u_1=2$, $u_{n+1}=2u_n-1$. Viết năm số hạng đầu và dự đoán công thức số hạng tổng quát.
+
+\textit{Lời giải.} $2;\ 3;\ 5;\ 9;\ 17$. Nhận xét $u_n-1$ lần lượt là $1;\ 2;\ 4;\ 8;\ 16$ nên dự đoán $u_n=2^{n-1}+1$. Thử lại: $2u_n-1=2^n+1=u_{n+1}$, đúng.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Xét tính tăng, giảm và bị chặn của dãy số $u_n=\dfrac{2n+1}{n+1}$.
+
+\textit{Lời giải.} $u_n=2-\dfrac1{n+1}$. $u_{n+1}-u_n=\dfrac1{n+1}-\dfrac1{n+2}>0$ nên dãy số tăng. $\dfrac32\le u_n<2$ với mọi $n$ nên dãy số bị chặn.
+\end{vidumau}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Khái niệm dãy số hữu hạn, vô hạn và bốn cách cho dãy số.
+\item Định nghĩa dãy số tăng, giảm, bị chặn.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Tìm số hạng của dãy số cho bằng hệ thức truy hồi.
+\item Mô tả sự thay đổi dân số, tiền gửi, số lượng vi khuẩn bằng dãy số.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/f11f7179}{Dạng: Tìm số hạng và xác định công thức số hạng tổng quát của dãy số} (31 câu).
+\item \href{#/f/99e24d9a}{Dạng: Xét tính tăng, giảm và bị chặn của dãy số} (35 câu).
+\item \href{#/f/7f7c82d9}{Dạng: Tính tổng của dãy số} (13 câu).
+\item \href{#/f/15a3cee9}{Dạng: Câu hỏi từ đề kiểm tra} (10 câu).
+\end{itemize}
+\end{chuy}
