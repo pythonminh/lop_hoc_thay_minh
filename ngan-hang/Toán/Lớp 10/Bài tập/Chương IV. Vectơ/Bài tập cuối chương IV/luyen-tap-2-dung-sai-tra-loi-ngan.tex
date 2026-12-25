@@ -1,0 +1,284 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài tập cuối chương IV · Luyện tập 2 – Đúng sai và trả lời ngắn
+% Số câu: 16
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+\section{Luyện tập 2 – Đúng sai và trả lời ngắn}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%%% CuoiChuong4-050
+\begin{ex}
+	Cho lục giác đều $ABCDEF$ có tâm $O$. Khi đó:
+	\choiceTF
+	{\True vectơ $\overrightarrow{OA}$ cùng phương với $\overrightarrow{OD}$}
+	{\True Có 9 vectơ khác vectơ không và cùng phương với vectơ $\overrightarrow{OA}$}
+	{vectơ $\overrightarrow{AB}$ ngược hướng $\overrightarrow{OC}$}
+	{Có 3 vectơ khác vectơ không và cùng hướng với vectơ $\overrightarrow{AB}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Vectơ $\overrightarrow{OA}$ cùng phương với $\overrightarrow{OD}$. Mệnh đề đúng.
+			\item Có 9 vectơ khác vectơ không và cùng phương với vectơ $\overrightarrow{OA}$: $\overrightarrow{AO},\overrightarrow{OD},\overrightarrow{DO},\overrightarrow{AD},\overrightarrow{DA},\overrightarrow{BC},\overrightarrow{CB},\overrightarrow{EF},\overrightarrow{FE}$. Mệnh đề đúng.
+			\item Vectơ $\overrightarrow{AB}$ cùng hướng $\overrightarrow{OC}$. Mệnh đề sai.
+			\item Có 4 vectơ khác vectơ không và cùng hướng với vectơ $\overrightarrow{AB}$ là: $\overrightarrow{FO},\overrightarrow{OC},\overrightarrow{FC},\overrightarrow{ED}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% CuoiChuong4-051
+\begin{ex}
+	Cho tam giác $ABC$ vuông tại $A$ có $AB=\sqrt{3},AC=2\sqrt{3}$. Gọi $M$ là trung điểm $BC$ và $H$ là hình chiếu vuông góc của $A$ lên $BC$. Khi đó:
+	\choiceTF
+	{\True $BC^{2}=AB^{2}+AC^{2}$}
+	{$|\overrightarrow{AM}|=\dfrac{\sqrt{15}}{4}$}
+	{\True $AB\cdot AC=AH\cdot BC$}
+	{$|\overrightarrow{AH}|=\dfrac{\sqrt{15}}{5}$}
+	\loigiai{
+		Áp dụng định lí Py-ta-go trong $\Delta ABC$ vuông tại $A$, ta có:
+		\[BC^{2}=AB^{2}+AC^{2}=\sqrt{3}^{2}+(2\sqrt{3})^{2}=15\Rightarrow|\overrightarrow{BC}|=BC=\sqrt{15}\cdot\]
+		Ta có: $AM$ là trung tuyến ứng với cạnh huyền $BC$ $\Rightarrow|\overrightarrow{AM}|=AM=\dfrac{BC}{2}=\dfrac{\sqrt{15}}{2}$.\\
+		Ta có: $AB\cdot AC=AH\cdot BC$ (hệ thức lượng trong tam giác vuông) $\Rightarrow|\overrightarrow{AH}|=AH=\dfrac{AB\cdot AC}{BC}=\dfrac{\sqrt{3}\cdot2\sqrt{3}}{\sqrt{15}}=\dfrac{2\sqrt{15}}{5}$.
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Mệnh đề sai.
+			\item Mệnh đề đúng.
+			\item Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% CuoiChuong4-052
+\begin{ex}
+	Cho tam giác $ABC$ có trọng tâm $G$ và $N$ là điểm thỏa mãn $\overrightarrow{AN}=\overrightarrow{GC}$.
+	\choiceTF
+	{\True Từ $5$ điểm $A,B,C,G,N$ có $5$ vectơ có điểm cuối là $G$}
+	{\True Tứ giác $AGCN$ là hình bình hành}
+	{\True Gọi $M$ là trung điểm của đoạn thẳng $AC$. Khi đó, hai điểm $G$ và $N$ đối xứng nhau qua $M$}
+	{Cho $AB=6,AC=12,BC=10$. Độ dài vectơ $\overrightarrow{BN}$ là $4\sqrt{2}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.1cm]{images/C4_CC_image701.png}
+		\end{center}
+		\begin{itemchoice}
+			\item Từ $5$ điểm $A,B,C,G,N$ có $5$ vectơ có điểm cuối là $G$ là: $\overrightarrow{AG},\overrightarrow{BG},\overrightarrow{CG},\overrightarrow{GG},\overrightarrow{NG}$. Mệnh đề đúng.
+			\item Ta có: $\overrightarrow{AN}=\overrightarrow{GC}\Rightarrow AN=GC$ và $AN$ // $GC$. Khi đó, tứ giác $AGCN$ là hình bình hành. Mệnh đề đúng.
+			\item Ta có: Tứ giác $AGCN$ là hình bình hành, $M$ là trung điểm của đoạn thẳng $AC$\\
+				$\Rightarrow M$ là tâm của hình bình hành $AGCN$ $\Rightarrow M$ là trung điểm của $AC$.\\
+				$\Rightarrow$ $G$ và $N$ đối xứng nhau qua $M$. Mệnh đề đúng.
+			\item $\Delta ABC$ có $G$ là trọng tâm, $M$ là trung điểm của đoạn thẳng $AC$.\\
+				$\Rightarrow$ Ba điểm $B,G,M$ thẳng hàng và $BM=3GM\Rightarrow GM=\dfrac{1}{3}BM$.\\
+				Mà $G$ và $N$ đối xứng nhau qua $M$ $\Rightarrow G,M,N$ thẳng hàng và $GM=MN$.\\
+				Suy ra bốn điểm $B,G,M,N$ thẳng hàng và $BN=BM+MN=\dfrac{4}{3}BM$.\\
+				Trong $\Delta ABC$ có $BM$ là đường trung tuyến.
+				\[BM^{2}=\dfrac{AB^{2}+BC^{2}}{2}-\dfrac{AC^{2}}{4}=\dfrac{6^{2}+10^{2}}{2}-\dfrac{12^{2}}{4}=32\Rightarrow BM=4\sqrt{2}\Rightarrow BN=\dfrac{4}{3}BM=\dfrac{16\sqrt{2}}{3}.\]
+				Vậy $\left|\overrightarrow{BN}\right|=BN=\dfrac{16\sqrt{2}}{3}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% CuoiChuong4-053
+\begin{ex}
+	Cho $\Delta ABC$. Khi đó:
+	\choiceTF
+	{\True $\overrightarrow{MA}-\overrightarrow{MB}+\overrightarrow{MC}=\overrightarrow{0}$ khi điểm $M$ là một đỉnh của hình bình hành $ABCM$}
+	{$\overrightarrow{NA}+\overrightarrow{NC}+\overrightarrow{AB}=\overrightarrow{NB}$ khi điểm $N$ trùng với điểm $A$}
+	{\True $\overrightarrow{MA}+\overrightarrow{BC}-\overrightarrow{BM}-\overrightarrow{AB}=\overrightarrow{BA}$ khi $M$ là trung điểm của đoạn $AC$}
+	{$\overrightarrow{NA}-\overrightarrow{NB}+\overrightarrow{AC}+\overrightarrow{ND}=\overrightarrow{CD}$ khi $N$ là điểm đối xứng với $B$ qua $A$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có: $\overrightarrow{MA}-\overrightarrow{MB}+\overrightarrow{MC}=\overrightarrow{0}$
+				\[\Leftrightarrow\overrightarrow{BA}+\overrightarrow{MC}=\overrightarrow{0}\Leftrightarrow\overrightarrow{BA}=\overrightarrow{CM}\]
+				Vậy điểm $M$ là một đỉnh của hình bình hành $ABCM$. Mệnh đề đúng.
+			\item Ta có: $\overrightarrow{NA}+\overrightarrow{NC}+\overrightarrow{AB}=\overrightarrow{NB}\Leftrightarrow(\overrightarrow{NA}+\overrightarrow{AB})+\overrightarrow{NC}=\overrightarrow{NB}\Leftrightarrow\overrightarrow{NB}+\overrightarrow{NC}=\overrightarrow{NB}$ $\Leftrightarrow\overrightarrow{NC}=\overrightarrow{0}$. Vậy điểm $N$ trùng với điểm $C$. Mệnh đề sai.
+			\item Ta có: $\overrightarrow{MA}+\overrightarrow{BC}-\overrightarrow{BM}-\overrightarrow{AB}=\overrightarrow{BA}\Leftrightarrow\overrightarrow{MA}+(\overrightarrow{BC}+\overrightarrow{MB})=\overrightarrow{AB}+\overrightarrow{BA}$ $\Leftrightarrow\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{0}$. Vậy $M$ là trung điểm của đoạn $AC$. Mệnh đề đúng.
+			\item Xét $\overrightarrow{NA}-\overrightarrow{NB}+\overrightarrow{AC}+\overrightarrow{ND}=\overrightarrow{CD}\Leftrightarrow(\overrightarrow{NA}+\overrightarrow{BN})+\overrightarrow{AC}=\overrightarrow{CD}+\overrightarrow{DN}$ $\Leftrightarrow\overrightarrow{BA}+\overrightarrow{AC}=\overrightarrow{CN}\Leftrightarrow\overrightarrow{BC}=\overrightarrow{CN}$.\\
+				Vậy $N$ là điểm đối xứng với $B$ qua $C$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% CuoiChuong4-054
+\begin{ex}
+	Cho 5 điểm $A,B,C,D,E$. Khi đó:
+	\choiceTF
+	{$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{CA}$}
+	{$\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}+\overrightarrow{DE}=\overrightarrow{CE}+\overrightarrow{AE}$}
+	{$\overrightarrow{AC}+\overrightarrow{BD}=\overrightarrow{AD}$}
+	{\True $\overrightarrow{AB}-\overrightarrow{CD}=\overrightarrow{AC}-\overrightarrow{BD}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$. Mệnh đề sai.
+			\item $\overrightarrow{u}=(\overrightarrow{AB}+\overrightarrow{BC})+(\overrightarrow{CD}+\overrightarrow{DE})=\overrightarrow{AC}+\overrightarrow{CE}+\overrightarrow{AE}$. Mệnh đề sai.
+			\item $VT:\overrightarrow{AC}+\overrightarrow{BD}=\overrightarrow{AD}+\overrightarrow{DC}+\overrightarrow{BC}+\overrightarrow{CD}$
+				\[=\overrightarrow{AD}+\overrightarrow{BC}+(\overrightarrow{DC}+\overrightarrow{CD})=\overrightarrow{AD}+\overrightarrow{BC}:VP\]
+				Mệnh đề sai.
+			\item $VT:\overrightarrow{AB}-\overrightarrow{CD}=\overrightarrow{AC}+\overrightarrow{CB}-(\overrightarrow{CB}+\overrightarrow{BD})$
+				\[=\overrightarrow{AC}+\overrightarrow{CB}-\overrightarrow{CB}-\overrightarrow{BD}=\overrightarrow{AC}-\overrightarrow{BD}+\overrightarrow{CB}-\overrightarrow{CB}=\overrightarrow{AC}-\overrightarrow{BD}\]
+				Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% CuoiChuong4-055
+\begin{ex}
+	Cho tam giác $ABC$ có $G$ là trọng tâm. Gọi $D$ là điểm đối xứng của $B$ qua $G$, $M$ là trung điểm của $BC$. Khi đó:
+	\choiceTF
+	{\True $\overrightarrow{MD}=\overrightarrow{MG}+\overrightarrow{GD}$}
+	{$\overrightarrow{AG}=2\overrightarrow{AB}+\dfrac{\overrightarrow{1}}{3}\overrightarrow{AC}$}
+	{\True $\overrightarrow{CD}=\overrightarrow{AB}-\overrightarrow{AC}+\dfrac{4}{3}\overrightarrow{BN}$ với $G$ là trọng tâm tam giác $ABC$}
+	{$\overrightarrow{MD}=\dfrac{5}{6}\overrightarrow{AB}+\dfrac{1}{6}\overrightarrow{AC}\cdot$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.0cm]{images/C4_CC_image788.png}
+		\end{center}
+		Ta có: $\overrightarrow{MD}=\overrightarrow{MG}+\overrightarrow{GD}$ (quy tắc ba điểm)\\
+		Ta có: $\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AM}=\dfrac{2}{3}\cdot\dfrac{1}{2}(\overrightarrow{AB}+\overrightarrow{AC})=\dfrac{1}{3}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}$.\\
+		Ta có: $\overrightarrow{CD}=\overrightarrow{CB}+\overrightarrow{BD}=\overrightarrow{AB}-\overrightarrow{AC}+\dfrac{4}{3}\overrightarrow{BN}$\\
+		Ta có: $\overrightarrow{MD}=\overrightarrow{MG}+\overrightarrow{GD}=-\dfrac{1}{3}\overrightarrow{AM}+\dfrac{2}{3}\overrightarrow{BN}=-\dfrac{1}{3}\cdot\dfrac{1}{2}(\overrightarrow{AB}+\overrightarrow{AC})+\dfrac{2}{3}(\overrightarrow{BA}+\overrightarrow{AN})$
+		\[=-\dfrac{1}{6}\overrightarrow{AB}-\dfrac{1}{6}\overrightarrow{AC}-\dfrac{2}{3}\overrightarrow{AB}+\dfrac{2}{3}\cdot\dfrac{1}{2}\overrightarrow{AC}=-\dfrac{5}{6}\overrightarrow{AB}+\dfrac{1}{6}\overrightarrow{AC}\cdot\]
+		\begin{itemchoice}
+			\item $\overrightarrow{MD}=\overrightarrow{MG}+\overrightarrow{GD}$. Mệnh đề đúng.
+			\item $\overrightarrow{AG}=\dfrac{1}{3}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}$. Mệnh đề sai.
+			\item $\overrightarrow{CD}=\overrightarrow{AB}-\overrightarrow{AC}+\dfrac{4}{3}\overrightarrow{BN}$. Mệnh đề đúng.
+			\item $\overrightarrow{MD}=-\dfrac{5}{6}\overrightarrow{AB}+\dfrac{1}{6}\overrightarrow{AC}\cdot$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% CuoiChuong4-056
+\begin{ex}
+	\nguon{THPT GIAO THỦY- NĂM 25-26-HK 1}
+	Cho hình chữ nhật $ABCD$ tâm $O$. Gọi $I,J$ lần lượt là trung điểm của $OC$ và $BI$.\\
+	7
+	\begin{center}
+	\includegraphics[width=7.2cm]{images/C4_CC_image803.png}
+	\end{center}
+	\choiceTF
+	{\True $\overrightarrow{CJ}=\dfrac{5}{8}\overrightarrow{CB}+\dfrac{1}{8}\overrightarrow{CD}$}
+	{\True Biết $BC=3$, $CD=4$. Khi đó $\overrightarrow{CJ}\cdot\overrightarrow{DI}=-\dfrac{3}{32}$}
+	{$\overrightarrow{DO}+\overrightarrow{BC}=2\overrightarrow{IO}$}
+	{\True $\overrightarrow{DI}=2\overrightarrow{OJ}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\overrightarrow{CJ}=\dfrac{1}{2}\left(\overrightarrow{CI}+\overrightarrow{CB}\right)=\dfrac{1}{2}\overrightarrow{CI}+\dfrac{1}{2}\overrightarrow{CB}=\dfrac{1}{4}\overrightarrow{CO}+\dfrac{1}{2}\overrightarrow{CB}=\dfrac{1}{8}\overrightarrow{CA}+\dfrac{1}{2}\overrightarrow{CB}$.
+				\[=\dfrac{1}{8}\left(\overrightarrow{CD}+\overrightarrow{CB}\right)+\dfrac{1}{2}\overrightarrow{CB}=\dfrac{5}{8}\overrightarrow{CB}+\dfrac{1}{8}\overrightarrow{CD}.\]
+				Mệnh đề đúng.
+			\item $\overrightarrow{DI}=\dfrac{1}{2}\left(\overrightarrow{DC}+\overrightarrow{DO}\right)=\dfrac{1}{2}\overrightarrow{DC}+\dfrac{1}{2}\overrightarrow{DO}$ $=\dfrac{1}{2}\overrightarrow{DC}+\dfrac{1}{4}\overrightarrow{DB}=\dfrac{1}{2}\overrightarrow{DC}+\dfrac{1}{4}\overrightarrow{DC}+\dfrac{1}{4}\overrightarrow{DA}=\dfrac{3}{4}\overrightarrow{DC}+\dfrac{1}{4}\overrightarrow{DA}=-\dfrac{3}{4}\overrightarrow{CD}+\dfrac{1}{4}\overrightarrow{CB}$.
+				\[\overrightarrow{CJ}\cdot\overrightarrow{DI}=\left(\dfrac{5}{8}\overrightarrow{CB}+\dfrac{1}{8}\overrightarrow{CD}\right)\left(-\dfrac{3}{4}\overrightarrow{CD}+\dfrac{1}{4}\overrightarrow{CB}\right)\]
+				\[=\dfrac{5}{32}CB^{2}-\dfrac{3}{32}CD^{2}=\dfrac{5}{32}\cdot3^{2}-\dfrac{3}{32}\cdot4^{2}=-\dfrac{3}{32}.\]
+				Mệnh đề đúng.
+			\item $\overrightarrow{DO}+\overrightarrow{BC}=\overrightarrow{OB}+\overrightarrow{BC}=\overrightarrow{OC}=-2\overrightarrow{IO}$. Mệnh đề sai.
+			\item $\Delta DIB$ có $OJ$ là đường trung bình nên $2\overrightarrow{OJ}=\overrightarrow{DI}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Trả lời ngắn}
+
+%%% CuoiChuong4-057
+\begin{bt}
+	Cho tam giác vuông cân $ABC$ tại $A$ có $AB=1$. Tính $|\overrightarrow{AB}+\overrightarrow{AC}|$.
+	\shortans[oly]{1{,}41}
+	\loigiai{
+		Gọi $D$ là điểm thỏa mãn tứ giác $ABDC$ là hình vuông.
+		\[\Rightarrow|\overrightarrow{AB}+\overrightarrow{AC}|=|\overrightarrow{AD}|=AD=AB\sqrt{2}=\sqrt{2}\cdot\]
+	}
+\end{bt}
+
+%%% CuoiChuong4-058
+\begin{bt}
+	Cho hình chữ nhật $ABCD,AB=3,AD=4$. Tính $|\overrightarrow{AB}+\overrightarrow{AD}|$.
+	\shortans[oly]{5}
+	\loigiai{
+		Ta có: $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$ $\Rightarrow|\overrightarrow{AB}+\overrightarrow{AD}|=|\overrightarrow{AC}|=AC=\sqrt{AB^{2}+BC^{2}}=5$
+	}
+\end{bt}
+
+%%% CuoiChuong4-059
+\begin{bt}
+	Cho tam giác $ABC$ vuông tại $A$, biết $AB=1$ và $\widehat{B}=60^\circ$. Tính $|\overrightarrow{AB}-\overrightarrow{AC}|$.
+	\shortans[oly]{2}
+	\loigiai{
+		\[|\overrightarrow{AB}-\overrightarrow{AC}|=|\overrightarrow{CB}|=CB=\dfrac{1}{\cos60^\circ}=2\]
+	}
+\end{bt}
+
+%%% CuoiChuong4-060
+\begin{bt}
+	Cho hình vuông $ABCD$ cạnh $1$, tâm $O$ và $M$ là trung điểm $AB$. Tính độ dài của vectơ $\overrightarrow{OA}+\overrightarrow{OB}$.
+	\shortans[oly]{1}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.3cm]{images/C4_CC_image844.png}
+		\end{center}
+		Gọi $E$ là điểm sao cho tứ giác $OBEA$ là hình bình hành khi đó nó cũng là hình vuông\\
+		Ta có $\overrightarrow{OA}+\overrightarrow{OB}=\overrightarrow{OE}\Rightarrow|\overrightarrow{OA}+\overrightarrow{OB}|=OE=AB=1$
+	}
+\end{bt}
+
+%%% CuoiChuong4-061
+\begin{bt}
+	Cho ba lực $\overrightarrow{F_{1}}=\overrightarrow{MA},\overrightarrow{F_{2}}=\overrightarrow{MB},\overrightarrow{F_{3}}=\overrightarrow{MC}$ cùng tác động vào một ô tô tại điểm $M$ và ô tô đứng yên. Cho biết cường độ hai lực $\overrightarrow{F_{1}},\overrightarrow{F_{2}}$ đều bằng $25N$ và góc $\widehat{AMB}=60^\circ$. Khi đó tính cường độ $\overrightarrow{F_{3}}$. (làm tròn kết quả đến chữ số thập phân thứ hai)
+	\begin{center}
+	\includegraphics[width=6.1cm]{images/C4_CC_image854.png}
+	\end{center}
+	\shortans[oly]{43{,}3}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.9cm]{images/C4_CC_image856.png}
+		\end{center}
+		\begin{itemize}
+			\item Ta có: $\overrightarrow{F_{1}}+\overrightarrow{F_{2}}=\overrightarrow{MA}+\overrightarrow{MB}=\overrightarrow{MD}$ (với $D$ là điểm sao cho $AMBD$ là hình bình hành)
+			\item Ta có: $MA=|\overrightarrow{MA}|=\left|\overrightarrow{F}_{1}\right|=25N$ và $MB=|\overrightarrow{MB}|=\left|\overrightarrow{F}_{2}\right|=25N$
+			\item Do $\widehat{AMB}=60^\circ$ nên $\Delta MAB$ là tam giác đều. Khi đó: $MD=2\cdot\dfrac{25\sqrt{3}}{2}=25\sqrt{3}\ (\mathrm{N})$
+			\item Do ô tô đứng yên nên cường độ lực tác dụng lên ô tô bằng 0 hay $\overrightarrow{F}_{1}+\overrightarrow{F}_{2}+\overrightarrow{F}_{3}=\overrightarrow{0}$
+		\end{itemize}
+		Suy ra: $\overrightarrow{F}_{3}=-\left(\overrightarrow{F}_{1}+\overrightarrow{F}_{2}\right)\Rightarrow\left|\overrightarrow{F}_{3}\right|=\left|-\left(\overrightarrow{F}_{1}+\overrightarrow{F}_{2}\right)\right|=|\overrightarrow{DM}|=MD=25\sqrt{3}\ (\mathrm{N})$\\
+		Vậy cường độ của $\overrightarrow{F}_{3}$ là $25\sqrt{3}\ (\mathrm{N})$
+	}
+\end{bt}
+
+%%% CuoiChuong4-063
+\begin{bt}
+	Cho tứ giác $ABCD$. Gọi $I,J$ theo thứ tự là trung điểm của $AB,CD$ và $IJ=\dfrac{5}{4}$.\\
+	Gọi $M,N$ theo thứ tự là trung điểm của $BC,AC$. Tính $|\overrightarrow{AM}+\overrightarrow{BN}+\overrightarrow{CI}|$?
+	\shortans[oly]{0}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.6cm]{images/C4_CC_image891.png}
+		\end{center}
+		Ta có: $2\overrightarrow{AM}=\overrightarrow{AB}+\overrightarrow{AC}$ (1), $2\overrightarrow{BN}=\overrightarrow{BA}+\overrightarrow{BC}$ (2), $2\overrightarrow{CI}=\overrightarrow{CA}+\overrightarrow{CB}$ (3). Cộng theo vế (1), (2), (3): $2(\overrightarrow{AM}+\overrightarrow{BN}+\overrightarrow{CI})=(\overrightarrow{AB}+\overrightarrow{BA})+(\overrightarrow{AC}+\overrightarrow{CA})+(\overrightarrow{BC}+\overrightarrow{CB})=\overrightarrow{0}\cdot$\\
+		Suy ra: $\overrightarrow{AM}+\overrightarrow{BN}+\overrightarrow{CI}=\overrightarrow{0}$. Do vậy $|\overrightarrow{AM}+\overrightarrow{BN}+\overrightarrow{CI}|=0$.
+	}
+\end{bt}
+
+%%% CuoiChuong4-064
+\begin{bt}
+	Nếu $G$ và $G'$ lần lượt là trọng tâm tam giác $ABC$ và $A'B'C'$ thì $k\overrightarrow{GG'}=\overrightarrow{AA'}+\overrightarrow{BB'}+\overrightarrow{CC'}$, khi đó $k=$?
+	\shortans[oly]{3}
+	\loigiai{
+		Ta có
+		\[\begin{aligned}&\overrightarrow{AA'}+\overrightarrow{BB'}+\overrightarrow{CC'}=\overrightarrow{AG}+\overrightarrow{GG'}+\overrightarrow{G'A'}+\overrightarrow{BG}+\overrightarrow{GG'}+\overrightarrow{G'B'}+\overrightarrow{CG}+\overrightarrow{GG'}+\overrightarrow{G'C'}\\&=3\overrightarrow{GG'}+(\overrightarrow{AG}+\overrightarrow{BG}+\overrightarrow{CG})+\left(\overrightarrow{G'A'}+\overrightarrow{G'B'}+\overrightarrow{G'C'}\right)=3\overrightarrow{GG'}+\overrightarrow{0}+\overrightarrow{0}=3\overrightarrow{GG'}.\end{aligned}\]
+		Suy ra $k=3$
+	}
+\end{bt}
+
+%%% CuoiChuong4-065
+\begin{bt}
+	Cho $\overrightarrow{a}=(-5;0),\overrightarrow{b}=(4;x)$. Tìm $x$ để hai vectơ $\overrightarrow{a},\overrightarrow{b}$ cùng phương.
+	\shortans[oly]{0}
+	\loigiai{
+		Hai vectơ $\overrightarrow{a},\overrightarrow{b}$ cùng phương $\Leftrightarrow-5\cdot x=0\cdot4\Rightarrow x=0$.
+	}
+\end{bt}
+
+%%% CuoiChuong4-066
+\begin{bt}
+	Cho các vectơ $\overrightarrow{a}=\dfrac{1}{2}\overrightarrow{i}-5\overrightarrow{j},\overrightarrow{b}=x\overrightarrow{i}-4\overrightarrow{j}$. Tìm $x$ để: $\overrightarrow{a},\overrightarrow{b}$ cùng phương với nhau.
+	\shortans[oly]{0{,}4}
+	\loigiai{
+		Ta có: $\overrightarrow{a},\overrightarrow{b}$ cùng phương khi và chỉ khi $\dfrac{x}{\dfrac{1}{2}}=\dfrac{-4}{-5}\Leftrightarrow x=\dfrac{2}{5}$.
+	}
+\end{bt}

@@ -1,0 +1,111 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài 2. Tập hợp và các phép toán trên tập hợp · Toán thực tế
+% Số câu: 5
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai02-024
+\begin{bt}
+	Trong đợt văn nghệ chào mừng ngày 20/11, lớp $10\ A$ đăng kí tham gia hai tiết mục, đó là hát tốp ca và múa. Gọi $A$ là tập hợp các học sinh tham gia hát tốp ca, $B$ là tập hợp các học sinh tham gia múa, $E$ là tập hợp các học sinh của lớp. Mô tả các tập hợp sau đây:
+	\begin{enumerate}[a)]
+		\item $A\cap B$
+		\item $A\cup B$;
+		\item $A\setminus B$;
+		\item $E\setminus A$; g) $E\setminus(A\cup B)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A\cap B$ là tập hợp các học sinh tham gia cả hai tiết mục là hát tốp ca và múa.
+			\item $A\cup B$ là tập hợp các học sinh tham gia ít nhất một trong hai tiết mục là hát tốp ca hoặc múa.
+			\item $A\setminus B$ là tập hợp các học sinh tham gia hát tốp ca nhưng không tham gia múa.
+			\item $E\setminus A$ là tập hợp các học sinh của lớp $10\ A$ không tham gia hát tốp ca.\\
+				g) $E\setminus(A\cup B)$ là tập hợp các học sinh của lớp $10\ A$ không tham gia tiết mục nào trong hai tiết mục hát tốp ca và múa.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-025
+\begin{bt}
+	Lớp 10B có 28 học sinh tham gia câu lạc bộ thể thao và 19 học sinh tham gia câu lạc bộ âm nhạc. Biết rằng có 10 học sinh tham gia cả hai câu lạc bộ trên.
+	\begin{enumerate}[a)]
+		\item Có bao nhiêu học sinh tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc?
+		\item Có bao nhiêu học sinh tham gia ít nhất một trong hai câu lạc bộ trên?
+		\item Biết lớp 10B có 40 học sinh. Có bao nhiêu học sinh không tham gia câu lạc bộ thể thao? Có bao nhiêu học sinh không tham gia cả hai câu lạc bộ?
+	\end{enumerate}
+	\loigiai{
+		Kí hiệu $A$ là tập hợp học sinh tham gia câu lạc bộ thể thao, $B$ là tập hợp học sinh tham gia câu lạc bộ âm nhạc, $E$ là tập hợp học sinh của lớp $10\ B$. Ta có thể biểu diễn ba tập hợp trên bằng biểu đồ Ven.
+		\begin{center}
+		\includegraphics[width=5.6cm]{images/C1B2_image357.png}
+		\end{center}
+		Khi đó, $A\cap B$ là tập hợp học sinh tham gia cả hai câu lạc bộ trên. Số phần tử của $A$ là 28, số phần tử của $B$ là 19, số phần tử của tập hợp $A\cap B$ là 10.
+		\begin{enumerate}[a)]
+			\item Tập hợp các học sinh tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc là tập hợp $A\setminus B$. Số phần tử của $A\setminus B$ chính là số phần tử của $A$ trừ đi số phần tử của $A\cap B$. Vậy số học sinh tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc là: $28-10=18$ (học sinh).
+			\item Tập hợp các học sinh tham gia ít nhất một trong hai câu lạc bộ trên chính là tập hợp $A\cup B$. Do khi đếm số học sinh tham gia câu lạc bộ thể thao là 28, số học sinh tham gia câu lạc bộ âm nhạc là 19 thì số học sinh tham gia cả hai câu lạc bộ là 10 được tính hai lần. Vậy số học sinh tham gia ít nhất một trong hai câu lạc bộ trên là: $28+19-10=37$ (học sinh).
+			\item Số phần tử của $E$ là 40. Tập hợp các học sinh không tham gia câu lạc bộ thể thao là phần bù của $A$ trong $E$. Vậy số học sinh không tham gia câu lạc bộ thể thao là: $40-28=12$ (học sinh).\\
+				Tập hợp các học sinh không tham gia cả hai câu lạc bộ là phần bù của $A\cup B$ trong $E$. Vậy số học sinh không tham gia cả hai câu lạc bộ là: $40-37=3$ (học sinh).
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-029
+\begin{bt}
+	Lớp $10\ A$ có 27 học sinh tham gia ít nhất một trong hai câu lạc bộ bóng đá và cờ vua, trong đó có 19 học sinh tham gia câu lạc bộ bóng đá, 15 học sinh tham gia câu lạc bộ cờ vua.
+	\begin{enumerate}[a)]
+		\item Có bao nhiêu học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua?
+		\item Có bao nhiêu học sinh tham gia cả hai câu lạc bộ?
+		\item Biết trong lớp có 8 học sinh không tham gia câu lạc bộ nào trong hai câu lạc bộ trên. Lớp 10 A có bao nhiêu học sinh?
+	\end{enumerate}
+	\loigiai{
+		Gọi $A$ là tập hợp các học sinh tham gia câu lạc bộ bóng đá, $B$ là tập hợp các học sinh tham gia câu lạc bộ cờ vua.
+		\begin{center}
+		\includegraphics[width=3.6cm]{images/C1B2_image396.png}
+		\end{center}
+		Khi đó, $A\cup B$ là tập hợp các học sinh tham gia ít nhất một trong hai câu lạc bộ bóng đá và cờ vua. Ta có số phần tử của $A$ là 19, số phần tử của $B$ là 15, số phần tử của $A\cup B$ là 27.
+		\begin{enumerate}[a)]
+			\item Tập hợp các học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua chính là $A\setminus B$ và cũng là tập hợp $(A\cup B)\setminus B$.\\
+				Số phần tử của tập hợp $(A\cup B)\setminus B$ chính là số phần tử của $A\cup B$ trừ đi số phần tử của $B$.\\
+				Vậy số học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua là: $27-15=12$ (học sinh).
+			\item Tập hợp các học sinh tham gia cả hai câu lạc bộ chính là tập hợp $A\cap B$.\\
+				Số phần tử của $A\cap B$ bằng số phần tử của tập hợp $A$ trừ đi số phần tử của tập hợp các học sinh chỉ tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua.\\
+				Số học sinh tham gia cả hai câu lạc bộ là: $19-12=7$ (học sinh).
+			\item Số học sinh của lớp $10\ A$ là $:27+8=35$ (học sinh).
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-030
+\begin{bt}
+	Mỗi học sinh của lớp $10A_{1}$ đều biết chơi đá cầu hoặc cầu lông, biết rằng có 25 em biết chơi đá cầu, 30 em biết chơi cầu lông, 15 em biết chơi cả hai. Hỏi lớp $10A_{1}$có bao nhiêu em chỉ biết đá cầu? bao nhiêu em chỉ biết đánh cầu lông? Sĩ số lớp là bao nhiêu?
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=3.6cm]{images/C1B2_image413.png}
+		\end{center}
+		Dựa vào biểu đồ ven ta suy ra số học sinh chỉ biết đá cầu là $25-15=10$\\
+		Số học sinh chỉ biết đánh cầu lông là $30-15=15$\\
+		Do đó ta có sĩ số học sinh của lớp $10A_{1}$là $10+15+15=40$
+	}
+\end{bt}
+
+%%% Bai02-031
+\begin{bt}
+	Trong lớp 10C có 45 học sinh trong đó có 25 em thích môn Văn, 20 em thích môn Toán, 18 em thích môn Sử, 6 em không thích môn nào, 5 em thích cả ba môn. Hỏi số em thích chỉ một môn trong ba môn trên.
+	\loigiai{
+		Gọi $a,b,c$ theo thứ tự là số học sinh chỉ thích môn Văn, Sử, Toán;\\
+		$x$ là số học sịnh chỉ thích hai môn là văn và toán
+		\begin{center}
+		\includegraphics[width=6.6cm]{images/C1B2_image419_v.png}
+		\end{center}
+		$y$ là số học sịnh chỉ thích hai môn là Sử và toán\\
+		$z$ là số học sịnh chỉ thích hai môn là văn và Sử\\
+		Ta có số em thích ít nhất một môn là $45-6=39$\\
+		Sựa vào biểu đồ ven ta có hệ phương trình
+		\[\heva{&a+x+z+5=25\ (1)\\&b+y+z+5=18\ (2)\\&c+x+y+5=20\ (3)\\&x+y+z+a+b+c+5=39\ (4)}\]
+		Cộng vế với vế (1), (2), (3) ta có\\
+		$a+b+c+2(x+y+z)+15=63$ (5)\\
+		Từ (4) và (5) ta có
+		\[a+b+c+2(39-5-a-b-c)+15=63\]
+		\[\Leftrightarrow a+b+c=20\]
+		Vậy chỉ có 20 em thích chỉ một môn trong ba môn trên.
+	}
+\end{bt}

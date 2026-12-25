@@ -1,0 +1,142 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài tập cuối chương I · Luyện tập 1 – Trắc nghiệm
+% Số câu: 9
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+\section{Luyện tập 1 – Trắc nghiệm}
+
+%%% CuoiChuong1-004
+\begin{ex}
+	Cho tập hợp $A=\{a;b;c\}$. Tập $A$ có bao nhiêu tập con?
+	\choice
+	{$4$}
+	{$6$}
+	{\True $8$}
+	{$10$}
+	\loigiai{
+		Tập A có các tập con là:\\
+		+) tập hợp rỗng.\\
+		+) tập con có 1 phần tử: $\{a\},\{b\}$,\{c\}\\
+		+) tập con có 2 phần tử: $\{a;b\},\{b;c\},\{c;a\}$\\
+		+) tập con có 3 phần tử: $\{a;b;c\}$ (là tập $A$)\\
+		Vậy tập $A$ có 8 tập hợp con.
+	}
+\end{ex}
+
+%%% CuoiChuong1-005
+\begin{ex}
+	Cho các tập hợp $A,B$ được minh hoạ bằng biểu đồ\\
+	Ven như hình bên. Phần tô màu xám trong hinh là biểu diễn của tập hợp nào sau đây?
+	\begin{center}
+	\includegraphics[width=4.5cm]{images/C1_CC_image48.png}
+	\end{center}
+	\choice
+	{\True $A\cap B$}
+	{$A\setminus B$}
+	{$A\cup B$}
+	{$B\setminus A$}
+	\loigiai{
+		Phần màu xám là phần giao nhau giữa tập hợp $A$ và tập hợp $B$: vừa thuộc $A$, vừa thuộc $B$.\\
+		Do đó phần màu xám là $A\cap B$
+	}
+\end{ex}
+
+%%% CuoiChuong1-012
+\begin{ex}
+	Tập hợp $X=\{2;5\}$ có bao nhiêu phần tử?
+	\choice
+	{$4$}
+	{Vô số}
+	{\True $2$}
+	{$3$}
+	\loigiai{
+		Đáp án đúng là C.
+	}
+\end{ex}
+
+%%% CuoiChuong1-013
+\begin{ex}
+	Liệt kê phân tử của tập hợp $B=\left\{x\in\mathbb{N}|(2x^{2}-x)(x^{2}-3x-4)=0\right\}$.
+	\choice
+	{$B=\{-1;0;4\}$}
+	{\True $B=\{0;4\}$}
+	{$B=\left\{-1;\dfrac{1}{2};0;4\right\}$}
+	{$B=\{0;1;4\}$}
+	\loigiai{
+		Ta có: $\left(2x^{2}-x\right)\left(x^{2}-3x-4\right)=0\Rightarrow\hoac{&2x^{2}-x=0\\&x^{2}-3x-4=0}\Leftrightarrow\hoac{&x=0\\&x=\dfrac{1}{2}\\&x=-1\\&x=4}$\\
+		Mà $x\in\mathbb{N}\Rightarrow\hoac{&x=0\\&x=4}$
+	}
+\end{ex}
+
+%%% CuoiChuong1-016
+\begin{ex}
+	Cho $A=\{x\in\mathbb{N}|x\le3\}$, $B=\{0;1;2;3\}$. Tập $A\cap B$ bằng
+	\choice
+	{$\{1;2;3\}$}
+	{$\{-3;-2;-1;0;1;2;3\}$}
+	{$\{0;1;2\}$}
+	{\True $\{0;1;2;3\}$}
+	\loigiai{
+		$A=\{x\in\mathbb{N}|x\le3\}=\{0;1;2;3\}$ $\Rightarrow A\cap B=\{0;1;2;3\}$.
+	}
+\end{ex}
+
+%%% CuoiChuong1-018
+\begin{ex}
+	Cho hai tập hợp $M$, $N$ thỏa mãn $M\subset N$. Mệnh đề nào sau đây đúng?
+	\choice
+	{$M\cap N=N$}
+	{$M\setminus N=N$}
+	{\True $M\cap N=M$}
+	{$M\setminus N=M$}
+	\loigiai{
+		Theo giả thiết ta có $M\subset N$. Ta có sơ đồ Ven
+		\begin{center}
+		\includegraphics[width=6.3cm]{images/C1_CC_image144.png}
+		\end{center}
+	}
+\end{ex}
+
+%%% CuoiChuong1-019
+\begin{ex}
+	Kết quả của $[-4;1)\cup(-2;3]$ là
+	\choice
+	{$(-2;1)$}
+	{\True $[-4;3]$}
+	{$(-4;2]$}
+	{$(1;3]$}
+	\loigiai{
+		Cách 1: Gọi $x\in$ $[-4;1)\cup(-2;3]$, ta có: $\hoac{&-4\le x<1\\&-2<x\le3}\Leftrightarrow-4\le x\le3$ $\Rightarrow$ Chọn B\\
+		Cách 2: Biểu diễn hai tập hợp $[-4;1)$ và $(-2;3]$ trên trục số rồi tìm hợp của hai tập hợp, Chọn B.
+	}
+\end{ex}
+
+%%% CuoiChuong1-020
+\begin{ex}
+	Cho các tập hợp $M=[-3;6]$ và $N=(-\infty;-2)\cup(3;+\infty)$. Khi đó $M\cap N$ là
+	\choice
+	{$(-\infty;-2)\cup[3;6]$}
+	{$(-\infty;-2)\cup[3;+\infty)$}
+	{\True $[-3;-2)\cup(3;6]$}
+	{$(-3;-2)\cup(3;6)$}
+	\loigiai{
+		Biểu diễn trục số: $-3$ $-2$ $3$ $6$ $[$ $]$ $)$ $($\\
+		$M=[-3;6]$ và $N=(-\infty;-2)\cup(3;+\infty)$.\\
+		Khi đó: $M\cap N=[-3;-2)\cup(3;6]$.
+	}
+\end{ex}
+
+%%% CuoiChuong1-021
+\begin{ex}
+	Kết quả của phép toán $(-\infty;1)\cap[-1;2)$ là
+	\choice
+	{$(1;2)$}
+	{$(-\infty;2)$}
+	{\True $[-1;1)$}
+	{$(-1;1)$}
+	\loigiai{
+		Ta có $(-\infty;1)\cap[-1;2)=[-1;1)$.
+	}
+\end{ex}

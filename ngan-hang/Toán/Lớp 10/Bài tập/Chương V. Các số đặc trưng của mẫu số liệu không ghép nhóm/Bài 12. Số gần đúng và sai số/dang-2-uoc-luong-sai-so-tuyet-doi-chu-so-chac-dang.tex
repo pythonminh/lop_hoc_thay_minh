@@ -1,0 +1,57 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+% Bài: Bài 12. Số gần đúng và sai số · Ước lượng sai số tuyệt đối, chữ số chắc, dạng chuẩn khi biết sai số tương đối
+% Số câu: 3
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai12-016
+\begin{bt}
+	Biết số gần đúng $327{,}5864$ có sai số tương đối không vượt quá $\dfrac{1}{10000}$. Ước lượng sai số tuyệt đối của số đó
+	\loigiai{
+		Ước lượng sai số tuyệt đối: $\Delta_{a'}=|a'|\cdot\delta_{a}\le327{,}5864\cdot\dfrac{1}{10000}=0{,}032$
+	}
+\end{bt}
+
+%%% Bai12-017
+\begin{bt}
+	Hãy xác định sai số tuyệt đối của các số gần đúng $a,b$ biết sai số tương đối của chúng.
+	\begin{enumerate}[a)]
+		\item $a=123\,456,\delta_{a}=0{,}2\%$
+		\item $a=1{,}24358,\delta_{a}=0{,}5\%$
+	\end{enumerate}
+	\loigiai{
+		Ta có $\delta_{a}=\dfrac{\Delta_{a}}{|a|}\Leftrightarrow\Delta_{a}=|a|\delta_{a}$
+		\begin{enumerate}[a)]
+			\item Với $a=123\,456,\delta_{a}=0{,}2\%$ ta có sai số tuyệt đối là
+				\[\Delta_{a}=123\,456\cdot0{,}2\%=146{,}912\]
+			\item Với $a=1{,}24358,\delta_{a}=0{,}5\%$ ta có sai số tuyệt đối là
+				\[\Delta_{a}=1{,}24358\cdot0{,}5\%=0{,}0062179.\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai12-018
+\begin{bt}
+	\begin{enumerate}[a)]
+		\item Hãy viết giá trị gần đúng của $\sqrt{8}$ chính xác đến hàng phần trăm và hàng phần nghìn biết $\sqrt{8}=2{,}8284$\ldots . Ước lượng sai số tuyệt đối trong mỗi trường hợp.
+		\item Hãy viết giá trị gần đúng của $\sqrt[3]{2015^{4}}$ chính xác đến hàng chục và hàng trăm biết $\sqrt[3]{2015^{4}}=25\,450{,}71$\ldots . Ước lượng sai số tuyệt đối trong mỗi trường hợp.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\sqrt{8}=2{,}8284$\ldots  do đó giá trị gần đúng của $\sqrt{8}$ đến hàng phần trăm là $2{,}83$\\
+				Ta có $\left|\sqrt{8}-2{,}83\right|=2{,}83-\sqrt{8}\le2{,}83-2{,}8284=0{,}0016$\\
+				Suy ra sai số tuyệt đối của số gần đúng $2{,}83$ không vượt quá $0{,}0016$.\\
+				Giá trị gần đúng của $\sqrt{8}$ đến hàng phần nghìn là $2{,}828$\\
+				Ta có $\left|\sqrt{8}-2{,}828\right|=\sqrt{8}-2{,}828\le2{,}8284-2{,}828=0{,}0004$\\
+				Suy ra sai số tuyệt đối của số gần đúng $2{,}828$ không vượt quá $0{,}0004$.
+			\item Sử dụng máy tính bỏ túi ta có $\sqrt[3]{2015^{4}}=25\,450{,}71966$\ldots\\
+				Do đó giá trị gần đúng của $\sqrt[3]{2015^{4}}$ đến hàng chục là $25\,450$\\
+				Ta có $\left|\sqrt[3]{2015^{4}}-25\,450\right|=\sqrt[3]{2015^{4}}-25\,450\le25\,450{,}72-25\,450=0{,}72$\\
+				Suy ra sai số tuyệt đối của số gần đúng $25\,450$ không vượt quá $0{,}72$.\\
+				Giá trị gần đúng của $\sqrt[3]{2015^{4}}$ đến hàng trăm là $25\,500$.\\
+				Ta có $\left|\sqrt[3]{2015^{4}}-25\,500\right|=25\,500-\sqrt[3]{2015^{4}}\le25\,500-25\,450{,}71=49{,}29$\\
+				Suy ra sai số tuyệt đối của số gần đúng $25\,500$ không vượt quá $49{,}29$.
+		\end{enumerate}
+	}
+\end{bt}

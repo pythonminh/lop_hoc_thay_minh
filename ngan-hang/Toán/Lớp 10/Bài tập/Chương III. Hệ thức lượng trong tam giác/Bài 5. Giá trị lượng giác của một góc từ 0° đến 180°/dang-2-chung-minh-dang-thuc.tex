@@ -1,0 +1,63 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương III. Hệ thức lượng trong tam giác
+% Bài: Bài 5. Giá trị lượng giác của một góc từ 0° đến 180° · Chứng minh đẳng thức
+% Số câu: 3
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai05-008
+\begin{bt}
+	Cho $A,B,C$ là các góc của tam giác $ABC$. Chứng minh:
+	\begin{enumerate}[a)]
+		\item $\sin A=\sin(B+C)$;
+		\item $\cos A+\cos(B+C)=0$;
+		\item $\tan A+\tan(B+C)=0\left(A\ne90^\circ\right)$;
+		\item $\cot A+\cot(B+C)=0$.
+	\end{enumerate}
+	\loigiai{
+		Ta có: $A+B+C=180^\circ\Rightarrow B+C=180^\circ-A$. Do đó:
+		\begin{enumerate}[a)]
+			\item $\sin(B+C)=\sin\left(180^\circ-A\right)=\sin A$.
+			\item $\cos(B+C)=\cos\left(180^\circ-A\right)=-\cos A\Rightarrow\cos A+\cos(B+C)=0$.
+			\item $\tan(B+C)=\tan\left(180^\circ-A\right)=-\tan A\Rightarrow\tan A+\tan(B+C)=0$.
+			\item $\cot(B+C)=\cot\left(180^\circ-A\right)=-\cot A\Rightarrow\cot A+\cot(B+C)=0$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai05-009
+\begin{bt}
+	Chứng minh rằng với mọi góc $x\left(0^\circ\le x\le90^\circ\right)$, ta đều có:
+	\begin{enumerate}[a)]
+		\item $\sin x=\sqrt{1-\cos^{2}x}$;
+		\item $\cos x=\sqrt{1-\sin^{2}x}$;
+		\item $\tan^{2}x=\dfrac{\sin^{2}x}{\cos^{2}x}\left(x\ne90^\circ\right)$
+		\item $\cot^{2}x=\dfrac{\cos^{2}x}{\sin^{2}x}\left(x\ne0^\circ\right)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có: $\sin^{2}x+\cos^{2}x=1;\sin x\ge0\Rightarrow\sin x=\sqrt{1-\cos^{2}x}$;
+			\item Ta có: $\sin^{2}x+\cos^{2}x=1;\cos x\ge0\Rightarrow\cos x=\sqrt{1-\sin^{2}x}$;
+			\item Ta có: $\tan x=\dfrac{\sin x}{\cos x}\Rightarrow\tan^{2}x=\dfrac{\sin^{2}x}{\cos^{2}x}\left(x\ne90^\circ\right)$;
+			\item Ta có: $\cot x=\dfrac{\cos x}{\sin x}\Rightarrow\cot^{2}x=\dfrac{\cos^{2}x}{\sin^{2}x}\left(x\ne0^\circ\right)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai05-010
+\begin{bt}
+	Chứng minh rằng:
+	\begin{enumerate}[a)]
+		\item $\sin^{4}\alpha+\cos^{4}\alpha=1-2\sin^{2}\alpha\cdot\cos^{2}\alpha$;
+		\item $\sin^{6}\alpha+\cos^{6}\alpha=1-3\sin^{2}\alpha\cdot\cos^{2}\alpha$;\\
+			c*) $\sqrt{\sin^{4}\alpha+6\cos^{2}\alpha+3}+\sqrt{\cos^{4}\alpha+4\sin^{2}\alpha}=4$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item HD. Sử dụng hằng đẳng thức $(a+b)^{2}=a^{2}+b^{2}+2ab$ và hệ thức cơ bản.
+			\item HD. Sử dụng hằng đẳng thức $(a+b)^{3}=a^{3}+b^{3}+3ab(a+b)$ và hệ thức cơ bản.
+			\item Sử dụng hệ thức cơ bản $\sin^{2}\alpha+\cos^{2}\alpha=1$ ta được
+				\[\begin{aligned}&\sqrt{\sin^{4}\alpha+6\cos^{2}\alpha+3}+\sqrt{\cos^{4}\alpha+4\sin^{2}\alpha}\\&=\sqrt{\left(1-\cos^{2}\alpha\right)^{2}+6\cos^{2}\alpha+3}+\sqrt{\left(1-\sin^{2}\alpha\right)^{2}+4\sin^{2}\alpha}\\&=\sqrt{4+4\cos^{2}\alpha+\cos^{4}\alpha}+\sqrt{1+2\sin^{2}\alpha+\sin^{4}\alpha}=\left(2+\cos^{2}\alpha\right)+\left(1+\sin^{2}\alpha\right)=4.\end{aligned}\]
+		\end{enumerate}
+	}
+\end{bt}

@@ -1,0 +1,103 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+% Bài: Bài 14. Các số đặc trưng đo độ phân tán · Tìm phương sai và độ lệch chuẩn
+% Số câu: 3
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai14-012
+\begin{bt}
+	Người ta tiến hành phỏng vấn một số người về chất lượng của một loại sản phẩm mới. người điều tra yêu cầu cho điểm sản phẩm (thang điểm 100) kết quả như sau:\\
+	80 65 51 48 45 61 30 35 84 83 60 58 75 72\\
+	68 39 41 54 61 72 75 72 61 58 65\\
+	Tìm phương sai và độ lệch chuẩn. Nhận xét gì về các kết quả nhận được.
+	\loigiai{
+		Ta lập bảng phân bố tần số như sau:
+		\begin{center}
+				\begin{tabular}{|c|c|}
+		\hline
+		Điểm & 30 35 39 41 45 48 50 51 54 58 60 61 65 68 72 75 80 83 84 \\ \hline
+		Tần số & 1 1 1 1 1 1 1 1 1 1 1 3 2 1 3 2 1 1 1 \\ \hline
+		\end{tabular}
+		\end{center}
+		Ta có: $\begin{aligned}&\overline{x}=\dfrac{1}{n}\left(n_{1}x_{1}+n_{2}x_{2}+\ldots +n_{k}x_{k}\right)\\&=\dfrac{1}{25}(1\cdot30+1\cdot35+1\cdot39+1\cdot41+1\cdot45+1\cdot48+1\cdot50+1\cdot51+1\cdot54+1\cdot58+1\cdot60+3\cdot61+2\cdot65+1\cdot68+3\cdot72+2\cdot75+1\cdot80+1\cdot83+1\cdot84)=60{,}2\end{aligned}$ Phương sai: $s_{x}^{2}=\dfrac{1}{n}\left[n_{1}(x_{1}-\overline{x})^{2}+n_{2}(x_{2}-\overline{x})^{2}+\ldots +n_{k}(x_{k}-\overline{x})^{2}\right]=216{,}8$\\
+		Độ lệch chuẩn $s_{x}=\sqrt{s_{x}^{2}}=\sqrt{216{,}8}=14{,}724$\\
+		Nhận xét: mức độ chênh lệch điểm giữa các giá trị là khá lớn
+	}
+\end{bt}
+
+%%% Bai14-013
+\begin{bt}
+	sản lượng lúa (đv tạ) của 40 thửa ruộng thí nghệm có cùng diện tích được trình bày trong bảng tần số sau đây:
+	\begin{center}
+		\begin{tabular}{|c|c|}
+	\hline
+	Sản lượng & 20 21 22 23 24 \\ \hline
+	Tần số & 5 8 11 10 6 \\ \hline
+	\end{tabular}
+	\end{center}
+	\begin{enumerate}[a)]
+		\item Tìm sản lượng trung bình của 40 thửa ruộng
+		\item Tìm phương sai và độ lệch chuẩn.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Sản lượng trung bình của 40 thửa ruộng là:\\
+				$\overline{x}=\dfrac{1}{40}(5\cdot20+8\cdot21+11\cdot22+10\cdot23+6\cdot24)=22{,}1$ (tạ)
+			\item Phương sai:
+				\[s_{x}^{2}=\dfrac{1}{n}\left[n_{1}(x_{1}-\overline{x})^{2}+n_{2}(x_{2}-\overline{x})^{2}+...+n_{k}(x_{k}-\overline{x})^{2}\right]=1{,}54\]
+			\item Độ lệch chuẩn:
+				\[s_{x}=\sqrt{s_{x}^{2}}=\sqrt{1{,}54}=1{,}24(ta)\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai14-014
+\begin{bt}
+	trên 2 con đường A và B, trạm kiểm soát đã ghi lại tần số của 30 chiếc xe ô tô trên mỗi con đường như sau:\\
+	Con đường A:\\
+	60 65 70 68 62 75 80 83 82 69 73 75 85 72\\
+	67 88 90 85 72 63 75 76 85 84 70 61 60 65\\
+	73 76\\
+	Con đường B:\\
+	76 64 58 82 72 70 68 75 63 67 74 70 79 80\\
+	73 75 71 68 72 73 79 80 63 62 71 70 74 69\\
+	60 60
+	\begin{enumerate}[a)]
+		\item tìm số trung bình, số trung vị, phương sai, độ lệch chuẩn của tốc độ trên mỗi con đường A, B
+		\item theo em thì xe chạy trên con đường nào thì an toàn hơn.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Số trung bình:
+				\[\overline{x_{A}}=\dfrac{60+65+70+...+65+73+76}{30}=73{,}63\]
+				\[\overline{x_{B}}=\dfrac{76+64+58+...+69+60+63}{30}=70{,}7\]
+				sắp xếp theo thứ tự tăng dần:
+				\begin{center}
+								\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+				\hline
+				Giá trị & 60 & 61 & 62 & 63 & 65 & 67 & 68 & 69 & 70 & 72 & 73 & 75 & 76 & 80 & 83 & 82 & 84 & 85 & 88 & 90 \\ \hline
+				Tần số & 2 & 1 & 1 & 1 & 2 & 1 & 1 & 1 & 2 & 2 & 2 & 3 & 2 & 1 & 1 & 1 & 1 & 3 & 1 & 1 \\ \hline
+				\end{tabular}
+				\end{center}
+				con đường A:\\
+				con đường B:
+				\begin{center}
+								\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+				\hline
+				Giá trị & 58 & 60 & 62 & 63 & 64 & 67 & 68 & 69 & 70 & 71 & 72 & 73 & 74 & 75 & 76 & 79 & 80 & 81 \\ \hline
+				Tần số & 1 & 1 & 1 & 3 & 1 & 1 & 2 & 1 & 3 & 2 & 2 & 2 & 2 & 2 & 1 & 2 & 2 & 1 \\ \hline
+				\end{tabular}
+				\end{center}
+				Số trung vị con đường A: do n=30 chẵn nên $M_{e_{A}}=\dfrac{73+73}{2}=73$\\
+				Số trung vị con đường B: do n=30 chẵn nên $M_{e_{B}}=\dfrac{71+71}{2}=71$\\
+				Phương sai:
+				\[s_{A}^{2}=\dfrac{1}{n}\left[n_{1}(x_{1}-\overline{x})^{2}+n_{2}(x_{2}-\overline{x})^{2}+...+n_{k}(x_{k}-\overline{x})^{2}\right]=77{,}14\]
+				\[s_{B}^{2}=\dfrac{1}{n}\left[n_{1}(x_{1}-\overline{x})^{2}+n_{2}(x_{2}-\overline{x})^{2}+...+n_{k}(x_{k}-\overline{x})^{2}\right]=37{,}73\]
+				Độ lệch chuẩn:
+				\[s_{A}=\sqrt{s_{A}^{2}}=\sqrt{77{,}14}=8{,}78\]
+				\[s_{B}=\sqrt{s_{B}^{2}}=\sqrt{37{,}73}=6{,}11\]
+			\item Nhận xét: chạy trên đường B an toàn hơn.
+		\end{enumerate}
+	}
+\end{bt}

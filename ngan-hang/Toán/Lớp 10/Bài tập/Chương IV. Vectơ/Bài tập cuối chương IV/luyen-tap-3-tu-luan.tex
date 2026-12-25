@@ -1,0 +1,499 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài tập cuối chương IV · Luyện tập 3 – Tự luận
+% Số câu: 26
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+\section{Luyện tập 3 – Tự luận}
+
+%%% CuoiChuong4-007
+\begin{bt}
+	Trên cạnh $BC$ của tam giác $ABC$ lấy điểm $M$ sao cho $MB=3MC$.
+	\begin{enumerate}[a)]
+		\item Tìm mối liên hệ giữa hai vectơ $\overrightarrow{MB}$ và $\overrightarrow{MC}$
+		\item Biểu thị vectơ $\overrightarrow{AM}$ theo hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{AC}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=9.4cm]{images/C4_CC_image97.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item M thuộc cạnh $BC$ nên vectơ $\overrightarrow{MB}$ và $\overrightarrow{MC}$ ngược hướng với nhau.\\
+				Lại có: $MB=3MC\Rightarrow\overrightarrow{MB}=-3\cdot\overrightarrow{MC}$
+			\item Ta có: $\overrightarrow{AM}=\overrightarrow{AB}+\overrightarrow{BM}$\\
+				Mà $BM=\dfrac{3}{4}BC$ nên $\overrightarrow{BM}=\dfrac{3}{4}\overrightarrow{BC}$
+				\[\Rightarrow\overrightarrow{AM}=\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{BC}\]
+				Lại có: $\overrightarrow{BC}=\overrightarrow{AC}-\overrightarrow{AB}$ (quy tắc hiệu)
+				\[\Rightarrow\overrightarrow{AM}=\overrightarrow{AB}+\dfrac{3}{4}(\overrightarrow{AC}-\overrightarrow{AB})=\dfrac{1}{4}\cdot\overrightarrow{AB}+\dfrac{3}{4}\cdot\overrightarrow{AC}\]
+				Vậy $\overrightarrow{AM}=\dfrac{1}{4}\cdot\overrightarrow{AB}+\dfrac{3}{4}\cdot\overrightarrow{AC}$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% CuoiChuong4-008
+\begin{bt}
+	Cho hình bình hành $ABCD$. Chứng minh rằng với mọi điểm $M$, ta có:
+	\[\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{MB}+\overrightarrow{MD}\]
+	\loigiai{
+		Do $ABCD$ là hình bình hành nên $\overrightarrow{AB}=\overrightarrow{DC}$
+		\[\Rightarrow\overrightarrow{AM}+\overrightarrow{MB}=\overrightarrow{DM}+\overrightarrow{MC}\Leftrightarrow-\overrightarrow{MA}+\overrightarrow{MB}=-\overrightarrow{MD}+\overrightarrow{MC}\Leftrightarrow\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{MB}+\overrightarrow{MD}\]
+		Cách 2:\\
+		Ta có: $\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{MB}+\overrightarrow{MD}\Leftrightarrow\overrightarrow{MA}-\overrightarrow{MB}=\overrightarrow{MD}-\overrightarrow{MC}$ (*)\\
+		Áp dụng quy tắc hiệu ta có: $\overrightarrow{MA}-\overrightarrow{MB}=\overrightarrow{BA};\overrightarrow{MD}-\overrightarrow{MC}=\overrightarrow{CD}$\\
+		Do đó $(*)\Leftrightarrow\overrightarrow{BA}=\overrightarrow{CD}$ (luôn đúng do $ABCD$ là hình bình hành)\\
+		Cách 3:\\
+		Ta có:
+		\[\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{MB}+\overrightarrow{BA}+\overrightarrow{MD}+\overrightarrow{DC}=\overrightarrow{MB}+\overrightarrow{MD}+(\overrightarrow{BA}+\overrightarrow{DC})\]
+		Vì ABCD là hình bình hành nên $\overrightarrow{AB}=\overrightarrow{DC}\Rightarrow-\overrightarrow{BA}=\overrightarrow{DC}$ hay
+		\[\overrightarrow{BA}+\overrightarrow{DC}=\overrightarrow{0}\]
+		$\Rightarrow\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{MB}+\overrightarrow{MD}$ (đpcm)
+	}
+\end{bt}
+
+%%% CuoiChuong4-009
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho $A(2;1),B(-2;5)$ và $C(-5;2)$.
+	\begin{enumerate}[a)]
+		\item Tìm tọa độ của các vectơ $\overrightarrow{BA}$ và $\overrightarrow{BC}$
+		\item Chứng minh rằng A, B, C là ba đỉnh của một tam giác vuông. Tính diện tích và chu vi của tam giác đó.
+		\item Tìm tọa độ trọng tâm $G$ của tam giác $ABC$.
+		\item Tìm tọa độ của điểm D sao cho tứ giác BCAD là một hình bình hành.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có: $\overrightarrow{BA}=(2-(-2);1-5)=(4;-4)$ và
+				\[\overrightarrow{BC}=(-5-(-2);2-5)=(-3;-3)\]
+			\item Ta có: $\overrightarrow{BA}\cdot\overrightarrow{BC}=4\cdot(-3)+(-4)\cdot(-3)=0$\\
+				$\Rightarrow\overrightarrow{BA}\perp\overrightarrow{BC}$ hay $\widehat{ABC}=90^\circ$\\
+				Vậy tam giác $ABC$ vuông tại $B$.\\
+				Lại có: $AB=|\overrightarrow{BA}|=\sqrt{4^{2}+(-4)^{2}}=4\sqrt{2}$;
+				\[BC=|\overrightarrow{BC}|=\sqrt{3^{2}+(-3)^{2}}=3\sqrt{2}\]
+				Và $AC=\sqrt{AB^{2}+BC^{2}}=5\sqrt{2}$ (do $\Delta ABC$ vuông tại $B$ ).\\
+				Diện tích tam giác $ABC$ là: $S_{ABC}=\dfrac{1}{2}\cdot AB\cdot BC=\dfrac{1}{2}\cdot4\sqrt{2}\cdot3\sqrt{2}=12$\\
+				Chu vi tam giác $ABC$ là: $AB+BC+AC=4\sqrt{2}+3\sqrt{2}+5\sqrt{2}=12\sqrt{2}$
+			\item Tọa độ của trọng tâm $G$ là $\left(\dfrac{2+(-2)+(-5)}{3};\dfrac{1+5+2}{3}\right)=\left(\dfrac{-5}{3};\dfrac{8}{3}\right)$
+			\item Giả sử điểm $D$ thỏa mãn BCAD là một hình bình hành có tọa độ là (a; b).\\
+				Ta có: $\overrightarrow{BC}=(-3;-3)$ và $\overrightarrow{AD}=(a-2;b-1)$\\
+				Vì BCAD là một hình bình hành nên $\overrightarrow{AD}=\overrightarrow{BC}$
+				\[\Leftrightarrow(a-2;b-1)=(-3;-3)\Leftrightarrow\heva{&a-2=-3\\&b-1=-3}\Leftrightarrow\heva{&a=-1\\&b=-2}\]
+				Vậy D có tọa độ $(-1$; -2)
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% CuoiChuong4-010
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho $A(1;2),B(3;4),C(-1;-2)$ và $D(6;5)$.
+	\begin{enumerate}[a)]
+		\item Hãy tìm tọa độ của các vectơ $\overrightarrow{AB}$ và $\overrightarrow{CD}$
+		\item Hãy giải thích tại sao các vectơ $\overrightarrow{AB}$ và $\overrightarrow{CD}$ cùng phương.
+		\item Giả sử $E$ là điểm có tọa độ $(a;1)$. Tìm a để các vectơ $\overrightarrow{AC}$ và $\overrightarrow{BE}$ cùng phương.
+		\item Với a tìm được, hãy biểu thị vectơ $\overrightarrow{AE}$ theo các vectơ $\overrightarrow{AB}$ và $\overrightarrow{AC}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có: $\overrightarrow{AB}=(3-1;4-2)=(2;2)$ và
+				\[\overrightarrow{CD}=(6-(-1);5-(-2))=(7;7)\]
+			\item Dễ thấy: $(2;2)=\dfrac{2}{7}\cdot(7;7)\Rightarrow\overrightarrow{AB}=\dfrac{2}{7}\cdot\overrightarrow{CD}$\\
+				Vậy hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{CD}$ cùng phương.
+			\item Ta có: $\overrightarrow{AC}=(-1-1;-2-2)=(-2;-4)$ và
+				\[\overrightarrow{BE}=(a-3;1-4)=(a-3;-3)\]
+				Để $\overrightarrow{AC}$ và $\overrightarrow{BE}$ cùng phương thì $\dfrac{a-3}{-2}=\dfrac{-3}{-4}\Leftrightarrow a-3=-\dfrac{3}{2}\Leftrightarrow a=\dfrac{3}{2}$\\
+				Vậy $a=\dfrac{3}{2}$ hay $E\left(\dfrac{3}{2};1\right)$ thì hai vectơ $\overrightarrow{AC}$ và $\overrightarrow{BE}$ cùng phương
+			\item Cách 1:
+				\[\begin{aligned}&\text{ Ta có: }\overrightarrow{BE}=\left(\dfrac{3}{2}-3;-3\right)=\left(-\dfrac{3}{2};-3\right);\overrightarrow{AC}=(-2;-4)\\&\Rightarrow\overrightarrow{BE}=\dfrac{3}{4}\cdot\overrightarrow{AC}\text{ Mà }\overrightarrow{AE}=\overrightarrow{AB}+\overrightarrow{BE}\text{ (quy tắc cộng) }\\&\Rightarrow\overrightarrow{AE}=\overrightarrow{AB}+\dfrac{3}{4}\cdot\overrightarrow{AC}\end{aligned}\]
+				Cách 2:\\
+				Giả sử $\overrightarrow{AE}=m\cdot\overrightarrow{AB}+n\cdot\overrightarrow{AC}(*)$\\
+				Ta có: $\overrightarrow{AE}=\left(\dfrac{1}{2};-1\right),m,\overrightarrow{AB}=m(2;2)=(2m;2m)$,
+				\[n\cdot\overrightarrow{AC}=n(-2;-4)=(-2n;-4n)\]
+				Do đó (*) $\Leftrightarrow\left(\dfrac{1}{2};-1\right)=(2m;2m)+(-2n;-4n)$
+				\[\Leftrightarrow\left(\dfrac{1}{2};-1\right)=(2m-2n;2m-4n)\]
+				\[\Leftrightarrow\heva{&\dfrac{1}{2}=2m-2n\\&-1=2m-4n}\Leftrightarrow\heva{&m=1\\&n=\dfrac{3}{4}}\]
+				Vậy $\overrightarrow{AE}=\overrightarrow{AB}+\dfrac{3}{4}\cdot\overrightarrow{AC}$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% CuoiChuong4-011
+\begin{bt}
+	Cho vectơ $\overrightarrow{a}\ne\overrightarrow{0}$. Chứng minh rằng $\dfrac{1}{|\overrightarrow{a}|}\overrightarrow{a}$ (hay còn được viết là $\dfrac{\overrightarrow{a}}{|\overrightarrow{a}|}$) là một vectơ đơn vị, cùng hướng với vectơ $\overrightarrow{a}$.
+	\loigiai{
+		Cách 1:\\
+		Gọi tọa độ của vectơ $\overrightarrow{a}$ là $(x;y)$.\\
+		Ta có: $|\overrightarrow{a}|=\sqrt{x^{2}+y^{2}}$.\\
+		Đặt $\overrightarrow{i}=\dfrac{1}{|\overrightarrow{a}|}\cdot\overrightarrow{a}$
+		\[\begin{aligned}&\Rightarrow\overrightarrow{i}=\dfrac{1}{\sqrt{x^{2}+y^{2}}}\cdot(x;y)=\left(\dfrac{x}{\sqrt{x^{2}+y^{2}}};\dfrac{y}{\sqrt{x^{2}+y^{2}}}\right)\\&\Rightarrow|\overrightarrow{i}|=\sqrt{\left(\dfrac{x}{\sqrt{x^{2}+y^{2}}}\right)^{2}+\left(\dfrac{y}{\sqrt{x^{2}+y^{2}}}\right)^{2}}=\sqrt{\dfrac{x^{2}}{x^{2}+y^{2}}+\dfrac{y^{2}}{x^{2}+y^{2}}}=1\end{aligned}\]
+		Mặt khác:\\
+		$\overrightarrow{i}=\dfrac{1}{|\overrightarrow{a}|}\cdot\overrightarrow{a}=\dfrac{1}{\sqrt{x^{2}+y^{2}}}\cdot\overrightarrow{a}$ và $\dfrac{1}{\sqrt{x^{2}+y^{2}}}>0$ với mọi $x,y\ne0$\\
+		Do đó vectơ $\overrightarrow{i}$ và $\overrightarrow{a}$ cùng hướng.\\
+		Vậy $\dfrac{1}{|\overrightarrow{d}|}\overrightarrow{a}$ (hay $\dfrac{\overrightarrow{a}}{|\overrightarrow{a}|}$) là một vectơ đơn vị, cùng hướng với vectơ $\overrightarrow{a}$.\\
+		Cách 2:\\
+		Với mọi vectơ $\overrightarrow{a}\ne\overrightarrow{0}$, ta có: $|\overrightarrow{a}|>0\Rightarrow k=\dfrac{1}{|\overrightarrow{a}|}>0$. Đặt $\overrightarrow{i}=\dfrac{1}{|\overrightarrow{a}|}\cdot\overrightarrow{a}=k\cdot\overrightarrow{a}$
+		\[\Rightarrow|\overrightarrow{i}|=|k\cdot\overrightarrow{a}|=|k|\cdot|\overrightarrow{a}|\Leftrightarrow|\overrightarrow{i}|=k\cdot|\overrightarrow{a}|=\dfrac{1}{|\overrightarrow{a}|}\cdot|\overrightarrow{a}|=1\]
+		Mặt khác: $\overrightarrow{i}=\dfrac{1}{|\overrightarrow{a}|}\cdot\overrightarrow{a}=k\cdot\overrightarrow{a}$ và $k>0$\\
+		Do đó vectơ $\overrightarrow{i}$ và $\overrightarrow{a}$ cùng hướng.\\
+		Vậy $\dfrac{1}{|\overrightarrow{a}|}\overrightarrow{a}$ (hay $\dfrac{\overrightarrow{a}}{|\overrightarrow{a}|}$) là một vectơ đơn vị, cùng hướng với vectơ $\overrightarrow{a}$.
+	}
+\end{bt}
+
+%%% CuoiChuong4-012
+\begin{bt}
+	Cho ba vectơ $\overrightarrow{a},\overrightarrow{b},\overrightarrow{u}$ với $|\overrightarrow{a}|=|\overrightarrow{b}|=1$ và $\overrightarrow{a}\perp\overrightarrow{b}$. Xét một hệ trục Oxy với các vectơ đơn vị $\overrightarrow{i}=\overrightarrow{a},\overrightarrow{j}=\overrightarrow{b}$. Chứng minh rằng:
+	\begin{enumerate}[a)]
+		\item Vectơ $\overrightarrow{u}$ có tọa độ là $(\overrightarrow{u}\cdot\overrightarrow{a};\overrightarrow{u}\cdot\overrightarrow{b})$
+		\item $\overrightarrow{u}=(\overrightarrow{u}\cdot\overrightarrow{a})\cdot\overrightarrow{a}+(\overrightarrow{u}\cdot\overrightarrow{b})\cdot\overrightarrow{b}$
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=8.6cm]{images/C4_CC_image225.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Trên mặt phẳng tọa độ, lấy các điểm A, B, C sao cho $\overrightarrow{OA}=\overrightarrow{a};\overrightarrow{OB}=\overrightarrow{b};\overrightarrow{OC}=\overrightarrow{u}$\\
+				Trên hệ trục Oxy với các vectơ đơn vị $\overrightarrow{i}=\overrightarrow{a},\overrightarrow{j}=\overrightarrow{b}$, lấy $M,N$ là hình chiếu của C trên Ox, Oy.\\
+				Gọi tọa độ của $\overrightarrow{u}$ là $(x;y)$. Đặt $\alpha=(\overrightarrow{u},\overrightarrow{a})$.\\
+				+) Nếu $0^\circ<\alpha<90^\circ$:
+				\[x=OM=|\overrightarrow{u}|\cdot\cos\alpha=|\overrightarrow{u}|\cdot\cos\alpha\cdot|\overrightarrow{a}|=\overrightarrow{u}\cdot\overrightarrow{a}\]
+				\begin{center}
+				\includegraphics[width=8.7cm]{images/C4_CC_image234.png}
+				\end{center}
+				+) Nếu $90^\circ<\alpha<180^\circ$:
+				\[x=-OM=-|\overrightarrow{u}|\cdot\cos\left(180^\circ-\alpha\right)=|\overrightarrow{u}|\cdot\cos\alpha=\overrightarrow{u}\cdot\overrightarrow{a}\]
+				\begin{center}
+				\includegraphics[width=9.8cm]{images/C4_CC_image237.png}
+				\end{center}
+				Như vậy ta luôn có: $x=\overrightarrow{u}\cdot\overrightarrow{a}$\\
+				Chứng minh tương tự, ta có: $y=\overrightarrow{u}\cdot\overrightarrow{b}$\\
+				Vậy vectơ $\overrightarrow{u}$ có tọa độ là $(\overrightarrow{u}\cdot\overrightarrow{a};\overrightarrow{u}\cdot\overrightarrow{b})$
+			\item Trong hệ trục Oxy với các vectơ vectơ đơn vị $\overrightarrow{i}=\overrightarrow{a},\overrightarrow{j}=\overrightarrow{b}$, vectơ $\overrightarrow{u}$ có tọa độ là $(\overrightarrow{u}\cdot\overrightarrow{a};\overrightarrow{u}\cdot\overrightarrow{b})$
+				\[\Rightarrow\overrightarrow{u}=(\overrightarrow{u}\cdot\overrightarrow{a})\cdot\overrightarrow{i}+(\overrightarrow{u}\cdot\overrightarrow{b})\cdot\overrightarrow{j}\Leftrightarrow\overrightarrow{u}=(\overrightarrow{u}\cdot\overrightarrow{a})\cdot\overrightarrow{a}+(\overrightarrow{u}\cdot\overrightarrow{b})\cdot\overrightarrow{b}\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% CuoiChuong4-062
+\begin{bt}
+	Cho $2$ vectơ $\overrightarrow{a}$ và $\overrightarrow{b}$ tạo với nhau góc $60^\circ$. Biết $\left|\overrightarrow{a}\right|=6;\left|\overrightarrow{b}\right|=3$. Tính $\left|\overrightarrow{a}+\overrightarrow{b}\right|+\left|\overrightarrow{a}-\overrightarrow{b}\right|$
+	\loigiai{
+		Dựng hình bình hành $ABCD$, với $\overrightarrow{a}=\overrightarrow{DA}$, $\overrightarrow{b}=\overrightarrow{DC}$.
+		\begin{center}
+		\includegraphics[width=6.3cm]{images/C4_CC_image878.png}
+		\end{center}
+		Ta có: $AC^{2}=DA^{2}+DC^{2}-2\cdot DA\cdot DC\cdot\cos60^\circ=6^{2}+3^{2}-2\cdot6\cdot3\cdot\dfrac{1}{2}=27$.
+		\[DO^{2}=\dfrac{AD^{2}+DC^{2}}{2}-\dfrac{AC^{2}}{4}=\dfrac{6^{2}+3^{2}}{2}-\dfrac{27}{4}=\dfrac{63}{4}.\]
+		$\left|\overrightarrow{a}+\overrightarrow{b}\right|=\left|\overrightarrow{DA}+\overrightarrow{DC}\right|=\left|\overrightarrow{DB}\right|=2DO=3\sqrt{7}$; $\left|\overrightarrow{a}-\overrightarrow{b}\right|=\left|\overrightarrow{DA}-\overrightarrow{DC}\right|=\left|\overrightarrow{CA}\right|=CA=3\sqrt{3}$.\\
+		Do đó: $\left|\overrightarrow{a}+\overrightarrow{b}\right|+\left|\overrightarrow{a}-\overrightarrow{b}\right|=3\left(\sqrt{7}+\sqrt{3}\right)$.
+	}
+\end{bt}
+
+%%% CuoiChuong4-067
+\begin{bt}
+	Cho tam giác $ABC$ đều cạnh $a$ và $G$ là trọng tâm. Gọi $I$ là trung điểm của $AG$.\\
+	Tính độ dài của các vectơ $\overrightarrow{AB},\overrightarrow{AG},\overrightarrow{BI}$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=3.7cm]{images/C4_CC_image924_v.png}
+		\end{center}
+		Ta có $\left|\overrightarrow{AB}\right|=AB=a$\\
+		Gọi M là trung điểm của $BC$\\
+		Ta có $\left|\overrightarrow{AG}\right|=AG=\dfrac{2}{3}AM=\dfrac{2}{3}\sqrt{AB^{2}-BM^{2}}=\dfrac{2}{3}\sqrt{a^{2}-\dfrac{a^{2}}{4}}=\dfrac{a\sqrt{3}}{3}$
+		\[\left|\overrightarrow{BI}\right|=BI=\sqrt{BM^{2}+MI^{2}}=\sqrt{\dfrac{a^{2}}{4}+\dfrac{a^{2}}{3}}=\dfrac{a\sqrt{21}}{6}\]
+	}
+\end{bt}
+
+%%% CuoiChuong4-068
+\begin{bt}
+	Cho tam giác $ABC$ đều cạnh $a$. Tính độ dài của các vectơ sau $\overrightarrow{AB}-\overrightarrow{AC},\overrightarrow{AB}+\overrightarrow{AC}$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.3cm]{images/C4_CC_image933_v.png}
+		\end{center}
+		Theo quy tắc trừ ta có $\overrightarrow{AB}-\overrightarrow{AC}=\overrightarrow{CB}\Rightarrow\left|\overrightarrow{AB}-\overrightarrow{AC}\right|=BC=a$\\
+		Gọi $A'$ là đỉnh của hình bình hành $ABA'C$ và $O$ là tâm hình nình hành đó. Khi đó ta có $\overrightarrow{AB}+\overrightarrow{AC}=\overrightarrow{AA'}$.\\
+		Ta có $AO=\sqrt{AB^{2}-OB^{2}}=\sqrt{a^{2}-\dfrac{a^{2}}{4}}=\dfrac{a\sqrt{3}}{2}$\\
+		Suy ra $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=AA'=2AO=a\sqrt{3}$
+	}
+\end{bt}
+
+%%% CuoiChuong4-069
+\begin{bt}
+	Cho hình vuông $ABCD$ có tâm là $O$ và cạnh $a$. $M$ là một điểm bất kỳ.
+	\begin{enumerate}[a)]
+		\item Tính $\left|\overrightarrow{AB}+\overrightarrow{OD}\right|,\left|\overrightarrow{AB}-\overrightarrow{OC}+\overrightarrow{OD}\right|$
+		\item Tính độ dài vectơ $\overrightarrow{MA}-\overrightarrow{MB}-\overrightarrow{MC}+\overrightarrow{MD}$
+	\end{enumerate}
+	\loigiai{
+				\begin{center}
+		\includegraphics[width=5.0cm]{images/C4_CC_image948_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Ta có $\overrightarrow{OD}=\overrightarrow{BO}\Rightarrow\overrightarrow{AB}+\overrightarrow{OD}=\overrightarrow{AB}+\overrightarrow{BO}=\overrightarrow{AO}$
+				\[\left|\overrightarrow{AB}+\overrightarrow{OD}\right|=AO=\dfrac{AC}{2}=\dfrac{a\sqrt{2}}{2}\]
+				Ta có $\overrightarrow{OC}=\overrightarrow{AO}$ suy ra
+				\[\overrightarrow{AB}-\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{AB}-\overrightarrow{AO}+\overrightarrow{OD}=\overrightarrow{OB}+\overrightarrow{OD}=\overrightarrow{0}\]
+				\[\Rightarrow\left|\overrightarrow{AB}-\overrightarrow{OC}+\overrightarrow{OD}\right|=0\]
+			\item Áp dụng quy tắc trừ ta có
+				\[\overrightarrow{MA}-\overrightarrow{MB}-\overrightarrow{MC}+\overrightarrow{MD}=\left(\overrightarrow{MA}-\overrightarrow{MB}\right)-\left(\overrightarrow{MC}-\overrightarrow{MD}\right)=\overrightarrow{BA}-\overrightarrow{DC}=\overrightarrow{BA}-\overrightarrow{DC}\]
+				Lấy $B'$ là điểm đối xứng của $B$ qua $A$\\
+				Khi đó $-\overrightarrow{DC}=\overrightarrow{AB'}\Rightarrow\overrightarrow{BA}-\overrightarrow{DC}=\overrightarrow{BA}+\overrightarrow{AB'}=\overrightarrow{BB'}$\\
+				Suy ra $\left|\overrightarrow{MA}-\overrightarrow{MB}-\overrightarrow{MC}+\overrightarrow{MD}\right|=\left|\overrightarrow{BB'}\right|=BB'=2a$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% CuoiChuong4-070
+\begin{bt}
+	Cho hình thoi $ABCD$ cạnh a và $\widehat{BCD}=60^\circ$. Gọi O là tâm hình thoi.\\
+	Tính $\left|\overrightarrow{AB}+\overrightarrow{AD}\right|,\left|\overrightarrow{OB}-\overrightarrow{DC}\right|$.
+	\loigiai{
+		Ta có $\left|\overrightarrow{AB}+\overrightarrow{AD}\right|=\left|\overrightarrow{AD}\right|=2a\cos30^\circ=a\sqrt{3}$,
+		\[\left|\overrightarrow{OB}-\overrightarrow{DC}\right|=\left|\overrightarrow{CO}\right|=a\cos60^\circ=\dfrac{a\sqrt{3}}{2}\]
+	}
+\end{bt}
+
+%%% CuoiChuong4-071
+\begin{bt}
+	Cho tam giác ABC. Lấy các điểm M,N,P sao cho $\overrightarrow{MB}=3\overrightarrow{MC}$, $\overrightarrow{NA}+3\overrightarrow{NC}=\overrightarrow{0}$, $\overrightarrow{PA}+\overrightarrow{PB}=\overrightarrow{0}$
+	\begin{enumerate}[a)]
+		\item Biểu diễn các vectơ $\overrightarrow{AP},\overrightarrow{AN},\overrightarrow{AM}$ theo các vectơ $\overrightarrow{AB}$ và $\overrightarrow{AC}$
+		\item Biểu diễn các vectơ $\overrightarrow{MP}$, $\overrightarrow{MN}$ theo các vectơ $\overrightarrow{AB}$ và $\overrightarrow{AC}$\\
+			Có nhận xét gì về ba điểm M, N, P thẳng hàng?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\overrightarrow{AP}=\dfrac{1}{2}\overrightarrow{AB},\overrightarrow{AN}=\dfrac{3}{2}\overrightarrow{AC},\overrightarrow{AM}=\dfrac{3}{2}\overrightarrow{AC}-\dfrac{1}{2}\overrightarrow{AB}$
+			\item $\overrightarrow{MP}=\overrightarrow{AB}-\dfrac{3}{2}\overrightarrow{AC},\overrightarrow{MN}=\dfrac{1}{2}\overrightarrow{AB}-\dfrac{3}{4}\overrightarrow{AC}$\\
+				$\overrightarrow{MP}=2\overrightarrow{MN}\Rightarrow$ M, N, P thẳng hàng
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% CuoiChuong4-072
+\begin{bt}
+	Cho tam giác ABC. Gọi I, J là hai điểm xác định bởi $\overrightarrow{IA}=2\overrightarrow{IB},3\overrightarrow{JA}+2\overrightarrow{JC}=\overrightarrow{0}$
+	\begin{enumerate}[a)]
+		\item Tính $\overrightarrow{IJ}$ theo $\overrightarrow{AB}$ và $\overrightarrow{AC}$.
+		\item Đường thẳng IJ đi qua trọng tâm G của tam giác $ABC$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\overrightarrow{IJ}=-2\overrightarrow{AB}+\dfrac{2}{5}\overrightarrow{AC}$
+			\item $\overrightarrow{IG}=-\dfrac{5}{3}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}\Rightarrow5\overrightarrow{IJ}=6\overrightarrow{IG}$ suy ra IJ đi qua trọng tâm G của tam giác ABC.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% CuoiChuong4-073
+\begin{bt}
+	Cho tam giác $ABC$ có trọng tâm G. Gọi I là điểm trên cạnh BC sao cho $2CI=3BI$ và J là điểm trên BC kéo dài sao cho $5JB=2JC$.
+	\begin{enumerate}[a)]
+		\item Hãy phân tích $\overrightarrow{AI},\overrightarrow{AJ}$ theo $\overrightarrow{AB}$ và $\overrightarrow{AC}$.
+		\item Hãy phân tích $\overrightarrow{AG}$ theo $\overrightarrow{AI}$ và $\overrightarrow{AJ}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có: $2\overrightarrow{IC}=-3\overrightarrow{IB}\Leftrightarrow\overrightarrow{AI}=\dfrac{3}{5}\overrightarrow{AB}+\dfrac{2}{5}\overrightarrow{AC}$.
+				\[5\overrightarrow{JB}=2\overrightarrow{JC}\Leftrightarrow5(\overrightarrow{AB}-\overrightarrow{AJ})=2(\overrightarrow{AC}-\overrightarrow{AJ})\Leftrightarrow\overrightarrow{AJ}=\dfrac{5}{3}\overrightarrow{AB}-\dfrac{2}{3}\overrightarrow{AC}\]
+			\item Gọi M là trung điểm BC, ta có:
+				\[\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AM}=\dfrac{2}{3}\cdot\dfrac{1}{2}(\overrightarrow{AB}+\overrightarrow{AC})=\dfrac{1}{3}(\overrightarrow{AB}+\overrightarrow{AC}).\]
+				\[\Rightarrow\overrightarrow{AG}=\dfrac{35}{48}\overrightarrow{AI}-\dfrac{1}{16}\overrightarrow{AJ}.\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% CuoiChuong4-074
+\begin{bt}
+	Cho ba điểm $A(3;4),B(2;1),C(-1;-2)$
+	\begin{enumerate}[a)]
+		\item Tìm tọa độ trung điểm cạnh BC và tọa độ trọng tâm của tam giác $ABC$
+		\item Tìm tọa độ điểm D sao cho $ABCD$ là hình bình hành
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Trung điểm BC là $I\left(\dfrac{1}{2};-\dfrac{1}{2}\right)$, trọng tâm của tam giác $ABC$ là $G\left(\dfrac{4}{3};1\right)$
+			\item Tứ giác $ABCD$ là hình bình hành $\Leftrightarrow\overrightarrow{AB}=\overrightarrow{DC}\Leftrightarrow\heva{&x=0\\&y=1}\Rightarrow D(0;1)$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% CuoiChuong4-075
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$ cho $A(3;4),B(-1;2),I(4;1)$. Xác định tọa độ các điểm C, D sao cho tứ giác $ABCD$ là hình bình hành và I là trung điểm cạnh CD. Tìm tọa tâm O của hình bình hành $ABCD$.
+	\loigiai{
+		Do $I(4;-1)$ là trung điểm của CD nên đặt $C(4-x;-1-y),D(4+x;-1+y)\Rightarrow\overrightarrow{CD}(2x;2y)$\\
+		Tứ giác $ABCD$ là hình bình hành $\Leftrightarrow\overrightarrow{CD}=\overrightarrow{BA}\Leftrightarrow\heva{&x=2\\&y=1}$\\
+		Vậy $C(2;-2),D(6;0),O\left(\dfrac{9}{2};2\right)$
+	}
+\end{bt}
+
+%%% CuoiChuong4-076
+\begin{bt}
+	Cho tam giác $ABC$ có $A(3;1),B(1;-3)$, đỉnh C nằm trên $Oy$ và trọng tâm G nằm trên trục $Ox$. Tìm tọa độ đỉnh C
+	\loigiai{
+		Từ giả thiết ta có $C(0;y),G(x;0)$\\
+		G là trọng tâm tam giác nên $\heva{&x_{A}+x_{B}+x_{C}=3x_{G}\\&y_{A}+y_{B}+y_{C}=3y_{G}}\Leftrightarrow\heva{&x=\dfrac{4}{3}\\&y=2}$\\
+		Vậy $C(0;2)$
+	}
+\end{bt}
+
+%%% CuoiChuong4-077
+\begin{bt}
+	Cho tam giác $ABC$ có $M,N,P$ lần lượt là trung điểm của $BC,CA,AB$. Biết $M(1;1),N(-2;-3),P(2;-1)$. Tìm tọa độ các đỉnh của tam giác $ABC$.
+	\loigiai{
+		Ta có $\overrightarrow{MN}(-3;-4),\overrightarrow{PA}\left(x_{A}-2;y_{A}+1\right),\overrightarrow{MN}=\overrightarrow{PA}\Rightarrow A(-1;-5)$\\
+		N là trung điểm AC suy ra $C(-3;-1)$\\
+		M là trung điểm BC suy ra $B(5;3)$
+	}
+\end{bt}
+
+%%% CuoiChuong4-078
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho tam giác $OAB$ với $A(1;3)$ và $B(4;2)$. Tìm tọa độ điểm $E$ là chân đường phân giác trong góc $O$ của tam giác $OAB$.
+	\loigiai{
+		Theo tính chất đường phân giác của tam giác ta có $\dfrac{EA}{EB}=\dfrac{OA}{OB}=\dfrac{\sqrt{2}}{2}$.\\
+		Vì $E$ nằm giữa hai điểm $A,B$ nên $\overrightarrow{EA}=-\dfrac{\sqrt{2}}{2}\overrightarrow{EB}$. $(*)$\\
+		Gọi $E(x;y)$. Ta có $\heva{&\overrightarrow{EA}=(1-x;3-y)\\&\overrightarrow{EB}=(4-x;2-y)}$.\\
+		Từ $(*)$, suy ra $\heva{&1-x=-\dfrac{\sqrt{2}}{2}(4-x)\\&3-y=-\dfrac{\sqrt{2}}{2}(2-y)}\Leftrightarrow\heva{&x=-2+3\sqrt{2}\\&y=4-\sqrt{2}}$.
+	}
+\end{bt}
+
+%%% CuoiChuong4-079
+\begin{bt}
+	Trong mặt phẳng toạ độ $Oxy$ cho ba điểm $A(-2;1),B(1;4)$ và $C(5;-2)$.
+	\begin{enumerate}[a)]
+		\item Chứng minh rằng $A,B,C$ là ba đỉnh của một tam giác. Tìm toạ độ trọng tâm $G$ của tam giác $ABC$.
+		\item Tìm toạ độ trực tâm $H$ và tâm đường tròn ngoại tiếp I của tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		. a) Do $A(-2;1),B(1;4),C(5;-2)$ nên $\overrightarrow{AB}=(3;3),\overrightarrow{AC}=(7;-3)$. Do $\dfrac{7}{3}\ne\dfrac{-3}{3}$ nên $\overrightarrow{AB}$ và $\overrightarrow{AC}$ không cùng phương, suy ra $A,B,C$ là ba đỉnh của một tam giác.\\
+		Gọi $G(x;y)$ là trọng tâm của tam giác. Thế thì $\heva{&x=\dfrac{-2+1+5}{3}=\dfrac{4}{3}\\&y=\dfrac{1+4+(-2)}{3}=1}$.\\
+		Vậy trọng tâm của tam giác là $G\left(\dfrac{4}{3};1\right)$.\\
+		b) Gọi $H(x;y)$ là trực tâm của tam giác $ABC$.\\
+		Khi đó $\overrightarrow{CH}=(x-5;y+2),\overrightarrow{BH}=(x-1;y-4)$.\\
+		Do $H$ là trực tâm, nên $\overrightarrow{CH}\perp\overrightarrow{AB},\overrightarrow{BH}\perp\overrightarrow{AC}$. Từ đó thu được
+		\[\heva{&3(x-5)+3(y+2)=0\\&7(x-1)-3(y-4)=0}\Leftrightarrow\heva{&x=\dfrac{2}{5}\\&y=\dfrac{13}{5}}\]
+		Vậy $H\left(\dfrac{2}{5};\dfrac{13}{5}\right)$.\\
+		Gọi I là tâm đường tròn ngoại tiếp tam giác $ABC$. Theo kết quả bài tập 4.15, ta có
+		\[\overrightarrow{IA}+\overrightarrow{IB}+\overrightarrow{IC}=\overrightarrow{IH}.\]
+		Từ đó suy ra $\overrightarrow{OI}=\dfrac{3}{2}\overrightarrow{OG}-\dfrac{1}{2}\overrightarrow{OH}$ và do đó $I\left(\dfrac{9}{5};\dfrac{1}{5}\right)$.\\
+		Nhận xét
+		\begin{itemize}
+			\item Ta có thể tìm tọa độ điểm I nhờ vào dấu hiệu $IA=IB=IC$.
+			\item Việc sử dụng đẳng thức $\overrightarrow{IA}+\overrightarrow{IB}+\overrightarrow{IC}=\overrightarrow{IH}$ hay $\overrightarrow{IH}=3\overrightarrow{IG}$ cho phép ta thu được toạ độ của điểm còn lại khi biết toạ độ của hai trong ba điểm $G,H$, I.
+		\end{itemize}
+	}
+\end{bt}
+
+%%% CuoiChuong4-080
+\begin{bt}
+	Trong mặt phẳng toạ độ $Oxy$ cho ba điểm $A(2;-1),B(5;3)$ và $C(-2;9)$.
+	\begin{enumerate}[a)]
+		\item Tìm điểm $D$ thuộc trục hoành sao cho $B,C,D$ thẳng hàng.
+		\item Tìm điểm $E$ thuộc trục hoành sao cho $EA+EB$ nhỏ nhất.
+		\item Tìm điểm $F$ thuộc trục tung sao cho vectơ $\overrightarrow{FA}+\overrightarrow{FB}+\overrightarrow{FC}$ có độ dài ngắn nhất.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Xét điểm $D(d;0)\in Ox$. Ta có $\overrightarrow{BD}=(d-5;-3),\overrightarrow{CD}=(d+2;-9)$. Từ đó $B,C,D$ thẳng hàng khi và chỉ khi hai vectơ $\overrightarrow{BD},\overrightarrow{CD}$ củng phương, tức là $(d-5):(-3)=(d+2):(-9)$. Từ đó tìm được $d=\dfrac{17}{2}$. Vậy $D\left(\dfrac{17}{2};0\right)$ là điểm cần tìm.
+			\item Từ giả thiết suy ra $A$ và $B$ nằm về hai phía của trục hoành. Bởi vậy, với mỗi điểm $E\in Ox$ ta có $EA+EB\ge AB$, đẳng thức xảy ra khi và chỉ khi $E$ là giao điểm của $AB$ với $Ox$. Bằng lập luận như ở phần a), tìm được $E\left(\dfrac{11}{4};0\right)$.
+				\begin{center}
+				\includegraphics[width=8.7cm]{images/C4_CC_image1096.png}
+				\end{center}
+			\item Giả sử tìm được điểm $F$ thoả mãn yêu cầu bải toán. Gọi $G$ là trọng tâm của tam giác $ABC$. Khi đó $G\left(\dfrac{5}{3};\dfrac{11}{3}\right)$. (1)\\
+				Do $\overrightarrow{FA}+\overrightarrow{FB}+\overrightarrow{FC}=3\overrightarrow{FG}$ nên $|\overrightarrow{FA}+\overrightarrow{FB}+\overrightarrow{FC}|$ nhỏ nhất khi và chỉ khi $\overrightarrow{FG}$ có độ dài nhỏ nhất. Điều này xảy ra khi và chỉ khi $F$ là hình chiếu vuông góc của $G$ trên $Oy$. Từ đó và (1) suy ra $F\left(0;\dfrac{11}{3}\right)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% CuoiChuong4-081
+\begin{bt}
+	Một ô tô có khối lượng $2{,}5$ tấn chạy từ chân lên đỉnh một con dốc thẳng. Tính công của trọng lực tác động lên xe, biết dốc dài $50\ \mathrm{m}$ và nghiêng $15^\circ$ so với phương nằm ngang (trong tính toán, lấy gia tốc trọng trường bằng $\left.10\ \mathrm{m/s}^{2}\right)$
+	\loigiai{
+		Trọng lực của ô tô có độ lớn bằng $|\overrightarrow{P}|=2\,500\cdot10=25\,000\ (\mathrm{N})$.\\
+		Trọng lực $\overrightarrow{P}$ của ô tô hợp với hướng chuyển dời $\overrightarrow{MN}$ một góc $\alpha=90^\circ+15^\circ=105^\circ$. Trọng lực $\overrightarrow{P}$ được phân tích thành hai thành phần $\overrightarrow{P_{1}}$ và $\overrightarrow{P_{2}}:\overrightarrow{P}=\overrightarrow{P_{1}}+\overrightarrow{P_{2}}$, trong đó $\overrightarrow{P_{1}}$ có phương vuông góc với mặt dốc, $\overrightarrow{P_{2}}$ có phương song song với mặt dốc
+		\begin{center}
+		\includegraphics[width=10.4cm]{images/C4_CC_image1119.png}
+		\end{center}
+		Ta nhận thấy rằng, $\overrightarrow{P_{1}}$ không có tác dụng đối với chuyển dời $\overrightarrow{MN}$ của xe, còn $\overrightarrow{P_{2}}$ ngược hướng với $\overrightarrow{MN}$. Do đó, công của trọng lực tác động lên xe bằng
+		\[A=\overrightarrow{P}\cdot\overrightarrow{MN}=|\overrightarrow{P}|\cdot|\overrightarrow{MN}|\cdot\cos(\overrightarrow{P}\cdot\overrightarrow{MN})=25\,000\cdot50\cdot\cos105^\circ\approx-323\,524\ (\mathrm{J})\]
+		Nhận xét. Cũng có thể tính công $A$ nhờ định lí chiếu (xem mục Nhận xét sau Ví dụ 2, Bài 11) như sau:
+		\[A=\overrightarrow{P}\cdot\overrightarrow{MN}=\overrightarrow{P_{2}}\cdot\overrightarrow{MN}=\left|\overrightarrow{P_{2}}\right|\cdot|\overrightarrow{MN}|\cdot\cos180^\circ=-\left(|\overrightarrow{P}|\cdot\sin15^\circ\right)\cdot50\approx-323\,524\ (\mathrm{J})\]
+	}
+\end{bt}
+
+%%% CuoiChuong4-082
+\begin{bt}
+	\nguon{THPT ĐÔNG HÀ-QUẢNG TRỊ- NĂM 25-26-HK1}
+	\begin{enumerate}[a)]
+		\item Cho hình bình hành $ABCD$. Gọi $M,N$ lần lượt là trung điểm của đoạn thẳng $BC,AD$. Chứng minh $\overrightarrow{NC}+\overrightarrow{MC}=\overrightarrow{AC}$.
+		\item Cho tam giác $ABC$ với $H,O,G$ lần lượt là trực tâm, tâm đường tròn ngoại tiếp và trọng tâm của tam giác. Chứng minh $\overrightarrow{OH}=3\ \overrightarrow{OG\ }$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item ABCD là hình bình hành $\heva{&AN//CM\\&AN=CM=\dfrac{1}{2}AD}\Rightarrow\overrightarrow{AN}=\overrightarrow{MC}$
+				\[VT=\overrightarrow{NC}+\overrightarrow{MC}=\overrightarrow{NC}+\overrightarrow{AN}=\overrightarrow{AN}+\overrightarrow{NC}=\overrightarrow{AC}=VP(dpcm)\]
+			\item \begin{center}
+				\includegraphics[width=6.1cm]{images/C4_CC_image1136.png}
+				\end{center}
+				Gọi D là điểm đối xứng của A qua O, M là trung điểm BC ta có\\
+				BH song song với DC (cùng vuông góc với AC) (1)\\
+				CH song song với BD (cùng vuông góc với AB) (2)\\
+				Từ (1) và (2) suy ra tứ giác BHCD là hình bình hành, suy ra 3 điểm H, M, D thẳng hàng $\Rightarrow\overrightarrow{AH}=\overrightarrow{2OM}$\\
+				Ta có $\overrightarrow{OH}=\overrightarrow{OA}+\overrightarrow{AH}=\overrightarrow{OA}+\overrightarrow{2OM}=\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}$\\
+				Do G là trọng tâm tam gí ABC nên $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=3\overrightarrow{OG}\Rightarrow\overrightarrow{OH}=3\overrightarrow{OG}$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% CuoiChuong4-083
+\begin{bt}
+	\nguon{THPT HỒ THỊ BI -HCM – HK 1-NĂM 25-26}
+	Cho tam giác $ABC$ vuông cân tại $A$ có $AB=2a$. Gọi $M$ là trung điểm của đoạn $BC$.
+	\begin{enumerate}[a)]
+		\item Tính $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|$.
+		\item Gọi $K$ là điểm trên đoạn $AC$ sao cho $AK=\dfrac{1}{3}AC$ và $I$ là trung điểm của đoạn $AM$. Chứng minh ba điểm $B$, $I$, $K$ thẳng hàng.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=\left|2\overrightarrow{AM}\right|=2AM=BC=2a\sqrt{2}$.
+			\item $\overrightarrow{BI}=\dfrac{1}{2}\left(\overrightarrow{BA}+\overrightarrow{BM}\right)=\dfrac{1}{2}\overrightarrow{BA}+\dfrac{1}{4}\overrightarrow{BC}$
+				\[\overrightarrow{BK}=\overrightarrow{BA}+\overrightarrow{AK}=\overrightarrow{BA}+\dfrac{1}{3}\overrightarrow{AC}=\overrightarrow{BA}+\dfrac{1}{3}\left(\overrightarrow{BC}-\overrightarrow{BA}\right)=\dfrac{2}{3}\overrightarrow{BA}+\dfrac{1}{3}\overrightarrow{BC}\]
+				$\Rightarrow\overrightarrow{BI}=\dfrac{3}{4}\overrightarrow{BK}$. Vậy $B,I,K$ thẳng hàng.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% CuoiChuong4-084
+\begin{bt}
+	\nguon{THPT BÙI THỊ XUÂN – HUẾ - NĂM 25-26-HK1}
+	Cho hình thang $ABCD$ vuông tại $A$ và $B$ với $BC=1,AB=3$ và $AD=4$. Gọi $M$ là điểm thuộc cạnh $CD$ sao cho $5MC=4MD$. Biết độ dài đoạn $AM=\dfrac{\sqrt{a}}{b}$ với $a,b\in\mathbb{N}^{*}$. Khi đó $a-8b$ bằng bao nhiêu?
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.4cm]{images/C4_CC_image1170.png}
+		\end{center}
+		Kẻ $CH\perp AD$, khi đó tứ giác $BCHA$ là hình chữ nhật $\Rightarrow HD=HC=3$ $\Rightarrow\Delta CHD$ vuông cân tại $H$ $\Rightarrow\widehat{CDH}=45^\circ$ và $CD=3\sqrt{2}$.\\
+		Vì $5MC=4MD$ nên $MD=\dfrac{5}{9}CD=\dfrac{5\sqrt{2}}{3}$.\\
+		Xét $\Delta ADM$, ta có
+		\[AM=\sqrt{AD^{2}+DM^{2}-2AD\cdot DM\cdot\cos45^\circ}=\sqrt{4^{2}+\left(\dfrac{5\sqrt{2}}{3}\right)^{2}-2\cdot4\cdot\dfrac{5\sqrt{2}}{3}\cdot\cos45^\circ}=\dfrac{\sqrt{74}}{3}.\]
+		Khi đó: $a=74;b=3$. Vậy $a-8b=50$.
+	}
+\end{bt}
+
+%%% CuoiChuong4-085
+\begin{bt}
+	\nguon{TRƯỜNG THPT THANH THỦY- HK 1-NĂM 25-26}
+	Trong mặt phẳng tọa độ $Oxy$ (với 1 đơn vị đo trên trục tọa độ ứng với $100\ \mathrm{km}$ trên thực tế), ba trạm tiếp sóng truyền hình được đặt tại ba vị trí $M(2;4)$, $N(-1;3)$, $P(-2;2)$.
+	\begin{enumerate}[a)]
+		\item Tính khoảng cách giữa hai trạm tiếp sóng $M$ và $N$. (Đơn vị tính là $\text{ km}$. Kết quả làm tròn đến hàng đơn vị).
+		\item Một trạm phát sóng được xây dựng sao cho khi tín hiệu phát đi, cả ba trạm tại $M,N,P$ đều nhận được tín hiệu cùng một thời điểm (thiết bị nhận tín hiệu ở ba trạm được trang bị như nhau). Tìm tọa độ điểm xây dựng trạm phát sóng.\\
+			a) Tính khoảng cách giữa hai trạm tiếp sóng $M$ và $N$. (Đơn vị tính là $\text{km}$, Kết quả làm tròn đến hàng đơn vị)
+	\end{enumerate}
+	\loigiai{
+		Ta có: $\overrightarrow{MN}=(-3;-1)$ suy ra $\left|\overrightarrow{MN}\right|=\sqrt{(-3)^{2}+(-1)^{2}}=\sqrt{10}$.\\
+		Vậy khoảng cách giữa hai trạm tiếp sóng $M$ và $N$ là $MN=\sqrt{10}\cdot100=316\ (\text{km})$ b) Một trạm phát sóng được xây dựng sao cho khi tín hiệu phát đi, cả ba trạm tại $M,N,P$ đều nhận được tín hiệu cùng một thời điểm (thiết bị nhận tín hiệu ở ba trạm được trang bị như nhau). Tìm tọa độ điểm xây dựng trạm phát sóng.\\
+		Gọi tọa độ điểm xây dựng trạm phát sóng là $I(a;b)$, theo đề bài ta có $IM=IN=IP$.\\
+		Với $IM=\sqrt{(2-a)^{2}+(4-b)^{2}}$; $IN=\sqrt{(-1-a)^{2}+(3-b)^{2}}$; $IP=\sqrt{(-2-a)^{2}+(2-b)^{2}}$\\
+		Do $IM=IN=IP$ nên ta có hệ phương trình $\heva{&\sqrt{(2-a)^{2}+(4-b)^{2}}=\sqrt{(-1-a)^{2}+(3-b)^{2}}\\&\sqrt{(2-a)^{2}+(4-b)^{2}}=I\sqrt{(-2-a)^{2}+(2-b)^{2}}}\Leftrightarrow\heva{&6a+2b=10\\&8a+4b=12}\Leftrightarrow\heva{&a=2\\&b=-1}$.\\
+		Vậy tọa độ xây dựng điểm phát sóng là $I(2;-1)$
+	}
+\end{bt}

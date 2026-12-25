@@ -1,0 +1,62 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 7. Các khái niệm mở đầu · Xác định một vectơ; phương, hướng của vectơ; độ dài của vectơ
+% Số câu: 4
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai07-001
+\begin{bt}
+	Cho tứ giác $ABCD$. Có bao nhiêu vectơ khác vectơ-không có điểm đầu và điểm cuối là đỉnh của tứ giác.
+	\loigiai{
+		Hai điểm phân biệt, chẳng hạn $A,B$ ta xác định được hai vectơ khác vectơ-không là $\overrightarrow{AB},\overrightarrow{BA}$. Mà từ bốn đỉnh $A,B,C,D$ của tứ giác ta có 6 cặp điểm phân biệt do đó có 12 vectơ thỏa mãn yêu cầu bài toán.
+	}
+\end{bt}
+
+%%% Bai07-002
+\begin{bt}
+	Chứng minh rằng ba điểm $A,B,C$ phân biệt thẳng hàng khi và chỉ khi $\overrightarrow{AB},\overrightarrow{AC}$ cùng phương.
+	\loigiai{
+		Nếu $A,B,C$ thẳng hàng suy ra giá của $\overrightarrow{AB},\overrightarrow{AC}$ đều là đường thẳng đi qua ba điểm $A,B,C$ nên $\overrightarrow{AB},\overrightarrow{AC}$ cùng phương.\\
+		Ngược lại nếu $\overrightarrow{AB},\overrightarrow{AC}$ cùng phương khi đó đường thẳng $AB$ và $AC$ song song hoặc trùng nhau. Nhưng hai đường thẳng này cùng đi qua điểm $A$ nên hai đường thẳng $AB$ và $AC$ trùng nhau hay ba điểm $A,B,C$ thẳng hàng.
+	}
+\end{bt}
+
+%%% Bai07-003
+\begin{bt}
+	Cho tam giác $ABC$. Gọi $M,N,P$ lần lượt là trung điểm của $BC,CA,AB$.
+	\begin{enumerate}[a)]
+		\item Xác định các vectơ khác vectơ - không cùng phương với $\overrightarrow{MN}$ có điểm đầu và điểm cuối lấy trong các điểm đã cho.
+		\item Xác định các vectơ khác vectơ - không cùng hướng với $\overrightarrow{AB}$ có điểm đầu và điểm cuối lấy trong điểm đã cho.
+		\item Vẽ các vectơ bằng vectơ $\overrightarrow{NP}$ mà có điểm đầu $A,B$.
+	\end{enumerate}
+	\loigiai{
+		a) Các vectơ khác vectơ không cùng phương với $\overrightarrow{MN}$ là $\overrightarrow{NM},\overrightarrow{AB},\overrightarrow{BA},\overrightarrow{AP},\overrightarrow{PA},\overrightarrow{BP},\overrightarrow{PB}$.
+		\begin{center}
+		\includegraphics[width=7.1cm]{images/C4B7_image49_v.png}
+		\end{center}
+		b) Các vectơ khác vectơ - không cùng hướng với $\overrightarrow{AB}$ là $\overrightarrow{AP},\overrightarrow{PB},\overrightarrow{NM}$.\\
+		c) Trên tia $CB$ lấy điểm $B'$ sao cho $BB'=NP$\\
+		Khi đó ta có $\overrightarrow{BB'}$ là vectơ có điểm đầu là $B$ và bằng vectơ $\overrightarrow{NP}$.\\
+		Qua $A$ dựng đường thẳng song song với đường thẳng $NP$. Trên đường thẳng đó lấy điểm $A'$ sao cho $\overrightarrow{AA'}$ cùng hướng với $\overrightarrow{NP}$ và $AA'=NP$.\\
+		Khi đó ta có $\overrightarrow{AA'}$ là vectơ có điểm đầu là $A$ và bằng vectơ $\overrightarrow{NP}$.
+	}
+\end{bt}
+
+%%% Bai07-004
+\begin{bt}
+	Cho hình vuông $ABCD$ tâm $O$ cạnh $a$. Gọi $M$ là trung điểm của $AB$, $N$ là điểm đối xứng với $C$ qua $D$. Hãy tính độ dài của vectơ sau $\overrightarrow{MD}$, $\overrightarrow{MN}$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.8cm]{images/C4B7_image78_v.png}
+		\end{center}
+		Áp dụng định lý Pitago trong tam giác vuông $MAD$ ta có\\
+		$DM^{2}=AM^{2}+AD^{2}=\left(\dfrac{a}{2}\right)^{2}+a^{2}=\dfrac{5a^{2}}{4}$ $\Rightarrow DM=\dfrac{a\sqrt{5}}{2}$\\
+		Suy ra $\left|\overrightarrow{MD}\right|=MD=\dfrac{a\sqrt{5}}{2}$.\\
+		Qua N kẻ đường thẳng song song với $AD$ cắt $AB$ tại $P$.\\
+		Khi đó tứ giác $ADNP$ là hình vuông và $PM=PA+AM=a+\dfrac{a}{2}=\dfrac{3a}{2}$.\\
+		Áp dụng định lý Pitago trong tam giác vuông $NPM$ ta có\\
+		$MN^{2}=NP^{2}+PM^{2}=a^{2}+\left(\dfrac{3a}{2}\right)^{2}=\dfrac{13a^{2}}{4}$ $\Rightarrow DM=\dfrac{a\sqrt{13}}{2}$\\
+		Suy ra $\left|\overrightarrow{MN}\right|=MN=\dfrac{a\sqrt{13}}{2}$.
+	}
+\end{bt}

@@ -1,0 +1,52 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài 2. Tập hợp và các phép toán trên tập hợp · Giao và hợp của hai tập hợp
+% Số câu: 4
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai02-008
+\begin{bt}
+	Cho các tập hợp: $A=\{1;2;3;4\}$, $C=\{3;4;5;6\}$\\
+	Tìm: $A\cup B,A\cup C,B\cup C,A\cap B,A\cap C,B\cap C,(A\cup B)\cap C,A\cup(B\cup C)$.
+	\loigiai{
+		Ta có: $A\cup B=\{1;2;3;4;6;8\}\ A\cup C=\{1;2;3;4;5;6\}\ B\cup C=\{2;3;4;5;6;8\}$
+		\[A\cap B=\{2;4\}\ A\cap C=\{3;4\}\ B\cap C=\{4;6\}\]
+		\[(A\cup B)\cap C=\{3;4;6\}\ A\cup(B\cup C)=\{1;2;3;4;6\}\]
+	}
+\end{bt}
+
+%%% Bai02-009
+\begin{bt}
+	Cho $A=\{1;2;3;4\};B=\{2;4;6\};C=\{1;3;5\}$. Xác định các tập hợp sau:
+	\begin{enumerate}[a)]
+		\item $A\cap B;A\cup B$.
+		\item $A\cap C;A\cup C$.
+		\item $B\cap C;B\cup C$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A\cap B=\{2;4\};A\cup B=\{1;2;3;4;6\}$.
+			\item $A\cap C=\{1;3\};A\cup C=\{1;2;3;5\}$.
+			\item $B\cap C=\varnothing;B\cup C=\{1;2;3;4;5;6\}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-010
+\begin{bt}
+	Cho $E=\{a,b,c,d\};F=\{b,c,e,g\};G=\{c,d,e,f\}$. Chứng minh rằng:
+	\[E\cap(F\cup G)=(E\cap F)\cup(E\cap G).\]
+	\loigiai{
+		Ta có: $\heva{&F\cup G=\{b,c,d,e,f,g\}\Rightarrow E\cup(F\cup G)=\{b,c,d\}\\&E\cap F=\{b,c\};E\cap G=\{c;d\}\Rightarrow(E\cap F)\cup(E\cap G)=\{b,c,d\}}$
+		\[\Rightarrow E\cap(F\cup G)=(E\cap F)\cup(E\cap G).\]
+	}
+\end{bt}
+
+%%% Bai02-011
+\begin{bt}
+	Cho các tập hợp sau $A=\left\{x\in\mathbb{R}|\left(x-2x^{2}\right)\left(x^{2}-3x+2\right)=0\right\}$ và $B=\{n\in\mathbb{N}|3<n(n+1)<31\}$. Tìm $A\cap B$
+	\loigiai{
+		Ta có: $A=\{0;1;2\}$ và $B=\{2;3;4;5\}$. Vậy: $A\cap B=\{2\}$.
+	}
+\end{bt}

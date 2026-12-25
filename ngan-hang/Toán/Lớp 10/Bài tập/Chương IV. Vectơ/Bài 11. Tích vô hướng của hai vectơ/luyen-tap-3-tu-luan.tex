@@ -1,0 +1,415 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 11. Tích vô hướng của hai vectơ · Luyện tập 3 – Tự luận và bài tập SGK
+% Số câu: 26
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+\section{Luyện tập 3 – Tự luận và bài tập SGK}
+
+%%% Bai11-019
+\begin{bt}
+	Trong mặt phẳng tọa độ Oxy, hãy tính góc giữa hai vectơ $\overrightarrow{a}$ và $\overrightarrow{b}$ trong mỗi trường hợp sau:
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{a}=(-3;1),\overrightarrow{b}=(2;6)$
+		\item $\overrightarrow{a}=(3;1),\overrightarrow{b}=(2;4)$
+		\item $\overrightarrow{a}=(-\sqrt{2};1),\overrightarrow{b}=(2;-\sqrt{2})$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\overrightarrow{a}\cdot\overrightarrow{b}=(-3)\cdot2+1\cdot6=0\Rightarrow\overrightarrow{a}\perp\overrightarrow{b}\text{ hay }(\overrightarrow{a},\overrightarrow{b})=90^\circ$
+			\item $\heva{&\overrightarrow{a}\cdot\overrightarrow{b}=3\cdot2+1\cdot4=10\\&|\overrightarrow{a}|=\sqrt{3^{2}+1^{2}}=\sqrt{10};|\overrightarrow{b}|}$
+				\[\Rightarrow\cos(\overrightarrow{a},\overrightarrow{b})=\dfrac{10}{\sqrt{10}\cdot2\sqrt{5}}=\dfrac{\sqrt{2}}{2}\]
+				\[\Rightarrow(\overrightarrow{a},\overrightarrow{b})=45^\circ\]
+			\item Dễ thấy: $\overrightarrow{a}$ và $\overrightarrow{b}$ cùng phương do $\dfrac{-\sqrt{2}}{2}=\dfrac{1}{-\sqrt{2}}$\\
+				Hơn nữa: $\overrightarrow{b}=(2;-\sqrt{2})=-\sqrt{2}\cdot(-\sqrt{2};1)=-\sqrt{2}\cdot\overrightarrow{a};-\sqrt{2}<0$\\
+				Do đó: $\overrightarrow{a}$ và $\overrightarrow{b}$ ngược hướng.
+				\[\Rightarrow(\overrightarrow{a},\overrightarrow{b})=180^\circ\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai11-020
+\begin{bt}
+	Tìm điều kiện của $\overrightarrow{u},\overrightarrow{v}$ để:
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{u}\cdot\overrightarrow{v}=|\overrightarrow{u}|\cdot|\overrightarrow{v}|$
+		\item $\overrightarrow{u}\cdot\overrightarrow{v}=-|\overrightarrow{u}|\cdot|\overrightarrow{v}|$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có: $\overrightarrow{u}\cdot\overrightarrow{v}=|\overrightarrow{u}|\cdot|\overrightarrow{v}|\cdot\cos(\overrightarrow{u},\overrightarrow{v})=|\overrightarrow{u}|\cdot|\overrightarrow{v}|$
+				\[\Rightarrow\cos(\overrightarrow{u},\overrightarrow{v})=1\Leftrightarrow(\overrightarrow{u},\overrightarrow{v})=0^\circ\]
+				Nói cách khác: $\overrightarrow{u},\overrightarrow{v}$ cùng hướng.
+			\item Ta có: $\overrightarrow{u}\cdot\overrightarrow{v}=|\overrightarrow{u}|\cdot|\overrightarrow{v}|\cdot\cos(\overrightarrow{u},\overrightarrow{v})=-|\overrightarrow{u}|\cdot|\overrightarrow{v}|$
+				\[\Rightarrow\cos(\overrightarrow{u},\overrightarrow{v})=-1\Leftrightarrow(\overrightarrow{u},\overrightarrow{v})=180^\circ\]
+				Nói cách khác: $\overrightarrow{u},\overrightarrow{v}$ ngược hướng.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai11-021
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(1;2),B(-4;3)$. Gọi $M(t;0)$ là một điểm thuộc trục hoành.
+	\begin{enumerate}[a)]
+		\item Tính $\overrightarrow{AM}\cdot\overrightarrow{BM}$ theo t.
+		\item Tính t để $\widehat{AMB}=90^\circ$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item \begin{center}
+				\includegraphics[width=12.2cm]{images/C4B11_image325.png}
+				\end{center}
+				Ta có: $A(1;2),B(-4;3)$ và $M(t;0)$
+				\[\begin{aligned}&\Rightarrow\overrightarrow{AM}=(t-1;-2),\overrightarrow{BM}=(t+4;-3)\\&\Rightarrow\overrightarrow{AM}\cdot\overrightarrow{BM}=(t-1)(t+4)+(-2)(-3)=t^{2}+3t+2\end{aligned}\]
+			\item Để $\widehat{AMB}=90^\circ$ hay $AM\perp BM$ thì $\overrightarrow{AM}\cdot\overrightarrow{BM}=0$
+				\[\Leftrightarrow t^{2}+3t+2=0\Leftrightarrow\hoac{&t=-1\\&t=-2}\]
+				Vậy $t=-1$ hoặc $t=-2$ thì $\widehat{AMB}=90^\circ$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai11-022
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho ba điểm không thẳng hàng $A(-4;1),B(2;4)$, $C(2;-2)$
+	\begin{enumerate}[a)]
+		\item Giải tam giác
+		\item Tìm tọa độ trực tâm $H$ của tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có:
+				\[
+				\begin{aligned}
+					&\heva{&\overrightarrow{AB}=(2-(-4);4-1)=(6;3)\\&\overrightarrow{BC}=(2-2;-2-4)=(0;-6)\\&\overrightarrow{AC}=(2-(-4);-2-1)=(6;-3)}\\
+					&\Rightarrow\heva{&AB=|\overrightarrow{AB}|=\sqrt{6^{2}+3^{2}}=3\sqrt{5}\\&BC=|\overrightarrow{BC}|=\sqrt{0^{2}+(-6)^{2}}=6\\&AC=|\overrightarrow{CA}|=\sqrt{6^{2}+(-3)^{2}}=3\sqrt{5}}
+				\end{aligned}
+				\]
+				Áp dụng định lí cosin cho tam giác $ABC$, ta có:
+				\[\begin{aligned}&\cos\hat{A}=\dfrac{b^{2}+c^{2}-a^{2}}{2bc}=\dfrac{(3\sqrt{5})^{2}+(3\sqrt{5})^{2}-(6)^{2}}{2\cdot3\sqrt{5}\cdot3\sqrt{5}}=\dfrac{3}{5}\Rightarrow\hat{A}\approx53{,}13^\circ\\&\cos\hat{B}=\dfrac{a^{2}+c^{2}-b^{2}}{2ac}=\dfrac{(6)^{2}+(3\sqrt{5})^{2}-(3\sqrt{5})^{2}}{2\cdot6\cdot3\sqrt{5}}=\dfrac{\sqrt{5}}{5}\Rightarrow\hat{B}\approx63{,}435^\circ\\&\Rightarrow\hat{C}\approx63{,}435^\circ\end{aligned}\]
+				Vậy tam giác $ABC$ có: $a=6;b=3\sqrt{5};c=3\sqrt{5}$;
+				\[\hat{A}\approx53{,}13^\circ;\hat{B}=\hat{C}\approx63{,}435^\circ\cdot\]
+			\item Gọi H có tọa độ (x; y)
+				\[\Rightarrow\heva{&\overrightarrow{AH}=(x-(-4);y-1)=(x+4;y-1)\\&\overrightarrow{BH}=(x-2;y-4)}\]
+				Lại có: $H$ là trực tâm tam giác $ABC$\\
+				$\Rightarrow AH\perp BC$ và $BH\perp AC$
+				\[\begin{aligned}&\Rightarrow(\overrightarrow{AH},\overrightarrow{BC})=90^\circ\Leftrightarrow\cos(\overrightarrow{AH},\overrightarrow{BC})=0\\&\text{và }(\overrightarrow{BH},\overrightarrow{AC})=90^\circ\Leftrightarrow\cos(\overrightarrow{BH},\overrightarrow{AC})=0\end{aligned}\]
+				Do đó $\overrightarrow{AH}\cdot\overrightarrow{BC}=\overrightarrow{0}$ và $\overrightarrow{BH}\cdot\overrightarrow{AC}=\overrightarrow{0}$\\
+				Mà: $\overrightarrow{BC}=(0;-6)$
+				\[\begin{aligned}&\Rightarrow(x+4)\cdot0+(y-1)\cdot(-6)=0\Leftrightarrow-6\cdot(y-1)=0\Leftrightarrow y=1.\\&\text{Và }\overrightarrow{AC}=(6;-3)\Rightarrow(x-2)\cdot6+(y-4)\cdot(-3)=0\\&\Leftrightarrow6x-12+(-3)\cdot(-3)=0\\&\Leftrightarrow6x-3=0\Leftrightarrow x=\dfrac{1}{2}.\text{ Vậy H có tọa độ }\left(1;\dfrac{1}{2}\right)\end{aligned}\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai11-023
+\begin{bt}
+	Chứng minh rằng với mọi tam giác $ABC$, ta có:
+	\[S_{ABC}=\dfrac{1}{2}\sqrt{\overrightarrow{AB}^{2}\cdot\overrightarrow{AC}^{2}-(\overrightarrow{AB}\cdot\overrightarrow{AC})^{2}}\cdot\]
+	\loigiai{
+		Đặt $A=\dfrac{1}{2}\sqrt{\overrightarrow{AB}^{2}\cdot\overrightarrow{AC}^{2}-(\overrightarrow{AB}\cdot\overrightarrow{AC})^{2}}$
+		\[\Rightarrow A=\dfrac{1}{2}\sqrt{AB^{2}\cdot AC^{2}-(AB\cdot AC\cdot\cos A)^{2}}\]
+		\[\Leftrightarrow A=\dfrac{1}{2}\sqrt{AB^{2}\cdot AC^{2}\left(1-\cos^{2}A\right)}\]
+		Mà $1-\cos^{2}A=\sin^{2}A$
+		\[\Rightarrow A=\dfrac{1}{2}\sqrt{AB^{2}\cdot AC^{2}\cdot\sin^{2}A}\]
+		$\Leftrightarrow A=\dfrac{1}{2}\cdot AB\cdot AC\cdot\sin A\left(Vi0^\circ<\hat{A}<180^\circ\right.$ nên $\left.\sin A>0\right)$\\
+		Do đó $A=S_{ABC}$ hay $S_{ABC}=\dfrac{1}{2}\sqrt{\overrightarrow{AB}^{2}\cdot\overrightarrow{AC}^{2}-(\overrightarrow{AB}\cdot\overrightarrow{AC})^{2}}\cdot$ (đpcm)
+	}
+\end{bt}
+
+%%% Bai11-024
+\begin{bt}
+	Cho tam giác $ABC$ có trọng tâm $G$. Chứng minh rằng với mọi điểm $M$, ta có: $MA^{2}+MB^{2}+MC^{2}=3MG^{2}+GA^{2}+GB^{2}+GC^{2}$
+	\loigiai{
+		Ta có:
+		\[MA^{2}+MB^{2}+MC^{2}=\overrightarrow{MA}^{2}+\overrightarrow{MB}^{2}+\overrightarrow{MC}^{2}\]
+		\[=(\overrightarrow{MG}+\overrightarrow{GA})^{2}+(\overrightarrow{MG}+\overrightarrow{GB})^{2}+(\overrightarrow{MG}+\overrightarrow{GC})^{2}\]
+		$=\overrightarrow{MG}^{2}+2\overrightarrow{MG}\cdot\overrightarrow{GA}+\overrightarrow{GA}^{2}+\overrightarrow{MG}^{2}+2\overrightarrow{MG}\cdot\overrightarrow{GB}+\overrightarrow{GB}^{2}+\overrightarrow{MG}^{2}$ $+2\overrightarrow{MG}\cdot\overrightarrow{GC}+\overrightarrow{GC}^{2}$
+		\[=3\overrightarrow{MG}^{2}+2\overrightarrow{MG}\cdot(\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC})+\overrightarrow{GA}^{2}+\overrightarrow{GB}^{2}+\overrightarrow{GC}^{2}\]
+		\[=3\overrightarrow{MG}^{2}+2\overrightarrow{MG}\cdot\overrightarrow{0}+\overrightarrow{GA}^{2}+\overrightarrow{GB}^{2}+\overrightarrow{GC}^{2}\]
+		(do G là trọng tâm tam giác $ABC$)
+		\[=3\overrightarrow{MG}^{2}+\overrightarrow{GA}^{2}+\overrightarrow{GB}^{2}+\overrightarrow{GC}^{2}\]
+		$=3MG^{2}+GA^{2}+GB^{2}+GC^{2}\quad$ (đpcm).
+	}
+\end{bt}
+
+%%% Bai11-083
+\begin{bt}
+	Cho tam giác $ABC$ có $BC=a,CA=b,AB=c$. Gọi $M$ là trung điểm cạnh $BC$. Tính $\overrightarrow{AM}\cdot\overrightarrow{BC}$.
+	\loigiai{
+		Vì $M$ là trung điểm của $BC$ suy ra $\overrightarrow{AB}+\overrightarrow{AC}=2\ \overrightarrow{AM}$.\\
+		Khi đó $\overrightarrow{AM}\cdot\overrightarrow{BC}=\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)\cdot\overrightarrow{BC}=\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)\cdot\left(\overrightarrow{BA}+\overrightarrow{AC}\right)$
+		\[=\dfrac{1}{2}\left(\overrightarrow{AC}+\overrightarrow{AB}\right)\cdot\left(\overrightarrow{AC}-\overrightarrow{AB}\right)=\dfrac{1}{2}\left(\overrightarrow{AC}^{2}-\overrightarrow{AB}^{2}\right)=\dfrac{1}{2}\left(AC^{2}-AB^{2}\right)=\dfrac{b^{2}-c^{2}}{2}.\]
+	}
+\end{bt}
+
+%%% Bai11-084
+\begin{bt}
+	Cho hình vuông $ABCD$ cạnh $a$. Tính $P=\left(\overrightarrow{AB}+\overrightarrow{AC}\right)\cdot\left(\overrightarrow{BC}+\overrightarrow{BD}+\overrightarrow{BA}\right)$.
+	\loigiai{
+		Ta có $\heva{&BD=a\sqrt{2}\\&\overrightarrow{BC}+\overrightarrow{BD}+\overrightarrow{BA}=\left(\overrightarrow{BC}+\overrightarrow{BA}\right)+\overrightarrow{BD}=\overrightarrow{BD}+\overrightarrow{BD}=2\overrightarrow{BD}}$.\\
+		Khi đó $P=\left(\overrightarrow{AB}+\overrightarrow{AC}\right)\cdot2\overrightarrow{BD}=2\overrightarrow{AB}\cdot\overrightarrow{BD}+2\overrightarrow{AC}\cdot\overrightarrow{BD}=-2\overrightarrow{BA}\cdot\overrightarrow{BD}+0$
+		\[=-2\cdot BA\cdot BD\cos\left(\overrightarrow{BA},\overrightarrow{BD}\right)=-2\cdot a\cdot a\sqrt{2}\cdot\dfrac{\sqrt{2}}{2}=-2a^{2}.\]
+	}
+\end{bt}
+
+%%% Bai11-085
+\begin{bt}
+	Cho hình vuông $ABCD$ cạnh $a$. Gọi $E$ là điểm đối xứng của $D$ qua $C$. Tính $\overrightarrow{AE}\cdot\overrightarrow{AB}$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=3.5cm]{images/C4B11_image1162.png}
+		\end{center}
+		Ta có $C$ là trung điểm của $DE$ nên $DE=2a$.\\
+		Khi đó $\overrightarrow{AE}\cdot\overrightarrow{AB}=\left(\overrightarrow{AD}+\overrightarrow{DE}\right)\cdot\overrightarrow{AB}=\underbrace{\overrightarrow{AD}\cdot\overrightarrow{AB}}_{0}+\overrightarrow{DE}\cdot\overrightarrow{AB}$
+		\[=DE\cdot AB\cdot\cos\left(\overrightarrow{DE},\overrightarrow{AB}\right)=DE\cdot AB\cdot\cos0^\circ=2a^{2}.\]
+	}
+\end{bt}
+
+%%% Bai11-086
+\begin{bt}
+	Cho hình bình hành $ABCD$ có $AB=8\ \text{cm, }AD=12\ \mathrm{cm}$, góc $\widehat{ABC}$ nhọn và diện tích bằng $54\ \mathrm{cm}^{2}$. Tính $\cos\left(\overrightarrow{AB},\overrightarrow{BC}\right)$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.0cm]{images/C4B11_image1172.png}
+		\end{center}
+		Ta có $S_{ABCD}=2\cdot S_{\Delta ABC}=54\Leftrightarrow S_{\Delta ABC}=27\ \mathrm{cm}^{2}$. Diện tích tam giác $ABC$ là:
+		\[S_{\Delta ABC}=\dfrac{1}{2}\cdot AB\cdot BC\cdot\sin\widehat{ABC}=\dfrac{1}{2}\cdot AB\cdot AD\cdot\sin\widehat{ABC}.\]
+		\[\Rightarrow\sin\widehat{ABC}=\dfrac{2\cdot S_{\Delta ABC}}{AB\cdot AD}=\dfrac{2\cdot27}{8\cdot12}=\dfrac{9}{16}\]
+		$\Rightarrow\ \cos\widehat{ABC}=\sqrt{1-\sin^{2}\widehat{ABC}}=\dfrac{5\sqrt{7}}{16}$ (vì $\widehat{ABC}$ nhọn).\\
+		Mặt khác góc giữa hai vectơ $\overrightarrow{AB},\overrightarrow{BC}$ là góc ngoài của góc $\widehat{ABC}$\\
+		Suy ra $\cos\left(\overrightarrow{AB},\overrightarrow{BC}\right)=\cos\left(180^\circ-\widehat{ABC}\right)=-\cos\widehat{ABC}=-\dfrac{5\sqrt{7}}{16}$.
+	}
+\end{bt}
+
+%%% Bai11-087
+\begin{bt}
+	Cho hình chữ nhật $ABCD$ có $AB=a$ và $AD=a\sqrt{2}$. Gọi $K$ là trung điểm của cạnh $AD$. Tính $\overrightarrow{BK}\cdot\overrightarrow{AC}$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=2.6cm]{images/C4B11_image1187.png}
+		\end{center}
+		Ta có $AC=BD=\sqrt{AB^{2}+AD^{2}}=\sqrt{2a^{2}+a^{2}}=a\sqrt{3}$.\\
+		Ta có $\heva{&\overrightarrow{BK}=\overrightarrow{BA}+\overrightarrow{AK}=\overrightarrow{BA}+\dfrac{1}{2}\overrightarrow{AD}\\&\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AD}}$
+		\[\Rightarrow\overrightarrow{BK}\cdot\overrightarrow{AC}=\left(\overrightarrow{BA}+\dfrac{1}{2}\overrightarrow{AD}\right)\left(\overrightarrow{AB}+\overrightarrow{AD}\right)\]
+		\[=\overrightarrow{BA}\cdot\overrightarrow{AB}+\overrightarrow{BA}\cdot\overrightarrow{AD}+\dfrac{1}{2}\overrightarrow{AD}\cdot\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AD}\cdot\overrightarrow{AD}=-a^{2}+0+0+\dfrac{1}{2}\left(a\sqrt{2}\right)^{2}=0.\]
+	}
+\end{bt}
+
+%%% Bai11-088
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(-2;4)$ và $B(8;4)$. Tìm tọa độ điểm $C$ thuộc trục hoành sao cho tam giác $ABC$ vuông tại $C$.
+	\loigiai{
+		Ta có $C\in Ox$ nên $C(c;0)$ và $\heva{&\overrightarrow{CA}=(-2-c;4)\\&\overrightarrow{CB}=(8-c;4)}$.\\
+		Tam giác $ABC$ vuông tại $C$ nên $\overrightarrow{CA}\cdot\overrightarrow{CB}=0\Leftrightarrow(-2-c)\cdot(8-c)+4\cdot4=0$
+		\[\Leftrightarrow c^{2}-6c=0\Leftrightarrow\hoac{&c=6\to C(6;0)\\&c=0\to C(0;0)}.\]
+	}
+\end{bt}
+
+%%% Bai11-089
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(1;2)$ và $B(-3;1)$. Tìm tọa độ điểm $C$ thuộc trục tung sao cho tam giác $ABC$ vuông tại $A$.
+	\loigiai{
+		Ta có $C\in Oy$ nên $C(0;c)$ và $\heva{&\overrightarrow{AB}=(-4;-1)\\&\overrightarrow{AC}=(-1;c-2)}$.\\
+		Tam giác $ABC$ vuông tại $A$ nên $\overrightarrow{AB}\cdot\overrightarrow{AC}=0\Leftrightarrow(-4)\cdot(-1)+(-1)(c-2)=0\Leftrightarrow c=6$.\\
+		Vậy $C(0;6)$.
+	}
+\end{bt}
+
+%%% Bai11-090
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(2;2),B(5;-2)$. Tìm điểm $M$ thuộc trục hoàng sao cho $\widehat{AMB}=90^\circ$?
+	\loigiai{
+		Ta có $M\in Ox$ nên $M(m;0)$ và $\heva{&\overrightarrow{AM}=(m-2;-2)\\&\overrightarrow{BM}=(m-5;2)}$.\\
+		Vì $\widehat{AMB}=90^\circ$ suy ra $\overrightarrow{AM}\cdot\overrightarrow{BM}=0$ nên $(m-2)(m-5)+(-2)\cdot2=0$.
+		\[\Leftrightarrow m^{2}-7m+6=0\Leftrightarrow\hoac{&m=1\\&m=6}\ \Rightarrow\ \hoac{&M(1;0)\\&M(6;0)}.\]
+	}
+\end{bt}
+
+%%% Bai11-091
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(4;3),B(2;7)$ và $C(-3;-8)$. Tìm toạ độ chân đường cao $A'$ kẻ từ đỉnh $A$ xuống cạnh $BC$.
+	\loigiai{
+		Gọi $A'(x;y)$. Ta có $\heva{&\overrightarrow{AA'}=(x-4;y-3)\\&\overrightarrow{BC}=(-5;-15)\\&\overrightarrow{BA'}=(x-2;y-7)}$.\\
+		Từ giả thiết, ta có $\heva{&AA'\perp BC\\&B,A',C\text{ thang hang}}\Leftrightarrow\left\{\begin{array}{cc}\overrightarrow{AA'}\cdot\overrightarrow{BC}=0 & (1)\\\overrightarrow{BA'}=k\overrightarrow{BC} & (2)\end{array}\right.$.\\
+		$\bullet$ $(1)\Leftrightarrow-5(x-4)-15(y-3)=0\Leftrightarrow x+3y=13$.\\
+		$\bullet$ $(2)\Leftrightarrow\dfrac{x-2}{-5}=\dfrac{y-7}{-15}\Leftrightarrow3x-y=-1$.\\
+		Giải hệ $\heva{&x+3y=13\\&3x-y=-1}\Leftrightarrow\heva{&x=1\\&y=4}\ \Rightarrow\ A'(1;4)$.
+	}
+\end{bt}
+
+%%% Bai11-092
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(2;4),B(-3;1)$, $C(3;-1)$. Tìm tọa độ chân đường cao $A'$ vẽ từ đỉnh $A$ của tam giác đã cho.
+	\loigiai{
+		Gọi $A'(x;y)$. Ta có $\heva{&\overrightarrow{AA'}=(x-2;y-4)\\&\overrightarrow{BC}=(6;-2)\\&\overrightarrow{BA'}=(x+3;y-1)}$.\\
+		Vì $A'$ là chân đường cao vẽ từ đỉnh $A$ của tam giác $ABC$ nên
+		\[\heva{&AA'\perp BC\\&B,C,A'\ tha\text{ú}ng ha\text{ø}ng}\]
+		\[\Leftrightarrow\heva{&\overrightarrow{AA'}\cdot\overrightarrow{BC}=0\\&\overrightarrow{BA'}=k\overrightarrow{BC}}\Leftrightarrow\heva{&(x-2)\cdot6+(y-4)\cdot(-2)=0\\&\dfrac{x+3}{6}=\dfrac{y-1}{-2}}\Leftrightarrow\heva{&6x-2y=4\\&-2x-6y=0}\Leftrightarrow\heva{&x=\dfrac{3}{5}\\&y=-\dfrac{1}{5}}.\]
+	}
+\end{bt}
+
+%%% Bai11-093
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A(-3;-2),B(3;6)$ và $C(11;0)$. Tìm tọa độ điểm $D$ để tứ giác $ABCD$ là hình vuông.
+	\loigiai{
+		Dễ dàng kiểm tra $\overrightarrow{BA}\cdot\overrightarrow{BC}=0\Rightarrow\widehat{ABC}=90^\circ$.\\
+		Gọi $I$ là tâm của hình vuông $ABCD$. Suy ra $I$ là trung điểm của $AC\Rightarrow I(4;-1)$.\\
+		Gọi $D(x;y)$, do $I$ cũng là trung điểm của $BD\Rightarrow\heva{&\dfrac{x+3}{2}=4\\&\dfrac{y+6}{2}=-1}\Leftrightarrow\heva{&x=5\\&y=-8}\Rightarrow D(5;-8)$.
+	}
+\end{bt}
+
+%%% Bai11-094
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(2;4)$ và $B(1;1)$. Tìm tọa độ điểm $C$ sao cho tam giác $ABC$ vuông cân tại $B$.
+	\loigiai{
+		Gọi $C(x;y)$. Ta có $\heva{&\overrightarrow{BA}=(1;3)\\&\overrightarrow{BC}=(x-1;y-1)}$.\\
+		Tam giác $ABC$ vuông cân tại $B$ $\Leftrightarrow\heva{&\overrightarrow{BA}\cdot\overrightarrow{BC}=0\\&BA=BC}$ $\Leftrightarrow\heva{&1\cdot(x-1)+3\cdot(y-1)=0\\&1^{2}+3^{2}=(x-1)^{2}+(y-1)^{2}}$
+		\[\Leftrightarrow\heva{&x=4-3y\\&10y^{2}-20y=0}\Leftrightarrow\heva{&y=0\\&x=4}{}\text{hay}\heva{&y=2\\&x=-2}.\]
+	}
+\end{bt}
+
+%%% Bai11-095
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho hình vuông $ABCD$ có $A(1;-1)$ và $B(3;0)$. Tìm tọa độ điểm $D$, biết $D$ có tung độ âm.
+	\loigiai{
+		Gọi $C$ $=(x;y)$. Ta có $\heva{&\overrightarrow{AB}=(2;1)\\&\overrightarrow{BC}=(x-3;y)}$.\\
+		Vì $ABCD$ là hình vuông nên ta có $\heva{&\overrightarrow{AB}\perp\overrightarrow{BC}\\&AB=BC}$\\
+		$\Leftrightarrow\heva{&2(x-3)+1\cdot y=0\\&(x-3)^{2}+y^{2}=5}\Leftrightarrow\heva{&y=2(3-x)\\&5(x-3)^{2}=5}\Leftrightarrow\heva{&y=2(3-x)\\&(x-3)^{2}=1}\Leftrightarrow\heva{&x=4\\&y=-2}$ hoặc $\heva{&x=2\\&y=2}$.\\
+		Với $C_{1}(4;-2)$ ta tính được đỉnh $D_{1}(2;-3)$: thỏa mãn.\\
+		Với $C_{2}(2;2)$ ta tính được đỉnh $D_{2}(0;1)$: không thỏa mãn.
+	}
+\end{bt}
+
+%%% Bai11-096
+\begin{bt}
+	Cho đoạn thẳng $BC$ cố định có độ dài bằng $4$. Gọi $M,N$ lần lượt là trung điểm của các đoạn thẳng $BC,BM$. Trên đường thẳng vuông góc $BC$ tại $N$ lấy điểm $A$ bất kì. Gọi $H$ là trực tâm tam giác $ABC$ và $BH\cap AC=K$. Chứng minh $\overrightarrow{MH}\cdot\overrightarrow{MA}=MH\cdot BK$
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.7cm]{images/C4B11_image1304.png}
+		\end{center}
+		Theo giả thiết tam giác $AMB$ cân tại $A$ nên $AB=AM$, $\widehat{AMH}=\widehat{ABH}$\\
+		Ta có: $\overrightarrow{MH}\cdot\overrightarrow{MA}=\overrightarrow{MA}\left(\overrightarrow{MA}+\overrightarrow{AH}\right)=\overrightarrow{MA}\left(\overrightarrow{MA}+\overrightarrow{AH}\right)=\overrightarrow{MA}^{2}+\overrightarrow{MA}\cdot\overrightarrow{AH}$
+		\[\begin{aligned}&=\left(\overrightarrow{MB}+\overrightarrow{BA}\right)^{2}+\left(\overrightarrow{MB}+\overrightarrow{BA}\right)\overrightarrow{AH}=\overrightarrow{MB}^{2}+2\overrightarrow{MB}\cdot\overrightarrow{BA}+\overrightarrow{BA}^{2}+\overrightarrow{BA}\cdot\overrightarrow{AH}\\&=\overrightarrow{MB}^{2}+\overrightarrow{BA}\left(2\overrightarrow{MB}+\overrightarrow{BA}+\overrightarrow{AH}\right)=\overrightarrow{MB}^{2}+\overrightarrow{BA}\left(\overrightarrow{CB}+\overrightarrow{BH}\right)\\&=\overrightarrow{MB}^{2}+\overrightarrow{BA}\cdot\overrightarrow{CH}=\dfrac{1}{4}BC^{2}=4\ (1)\end{aligned}\]
+		Mặt khác:\\
+		$\overrightarrow{MH}\cdot\overrightarrow{MA}=MH\cdot MA\cdot\cos AMH=MH\cdot AB\cdot\cos ABH$ $=MH\cdot AB\cdot\dfrac{BK}{AB}=MH\cdot BK\ (2)$
+	}
+\end{bt}
+
+%%% Bai11-097
+\begin{bt}
+	Trong mặt phẳng $Oxy$ cho $A(1;1),B(2;4),C(10;-2)$
+	\begin{enumerate}[a)]
+		\item . Chứng minh rằng $ABC$ là tam giác vuông.
+		\item . Tính $\overrightarrow{BA}\cdot\overrightarrow{BC}$ suy ra $\mathrm{\cos B}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item . $\left|\overrightarrow{AB}\right|=AB=\sqrt{10}$, $\left|\overrightarrow{AC}\right|=AC=\sqrt{90}$, $\left|\overrightarrow{BC}\right|=BC=\sqrt{100}$\\
+				Có $BC^{2}=AB^{2}+AC^{2}=100\Rightarrow\Delta ABC$ vuông tại $A$.
+			\item . Có $\overrightarrow{BA}=(-1;-3)$, $\overrightarrow{BC}=(8;-6)$ $\Rightarrow\overrightarrow{BA}\cdot\overrightarrow{BC}=(-1)\cdot8+(-3)(-6)=10$\\
+				Ngoài ra $\overrightarrow{BA}\cdot\overrightarrow{BC}=\left|\overrightarrow{BA}\right|\cdot\left|\overrightarrow{BC}\right|\cos\left(\overrightarrow{BA},\overrightarrow{BC}\right)$
+				\[\Rightarrow\cos\left(\overrightarrow{BA},\overrightarrow{BC}\right)=\dfrac{\overrightarrow{BA}\cdot\overrightarrow{BC}}{\left|\overrightarrow{BA}\right|\cdot\left|\overrightarrow{BC}\right|}=\dfrac{10}{\sqrt{10}\cdot\sqrt{100}}=\dfrac{1}{\sqrt{10}}.\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai11-098
+\begin{bt}
+	Cho ba điểm $A(3;4),B(2;1)$ và $C(-1;-2)$. Tìm điểm M trên đường thẳng BC để góc $\widehat{AMB}=45^\circ$
+	\loigiai{
+		Giả sử $M(x;y)$ suy ra $\overrightarrow{MA}(3-x;4-y),\overrightarrow{MB}(2-x;1-y),\overrightarrow{BC}(-3;-3)$\\
+		Vì $\widehat{AMB}=45^\circ$ suy ra $|\cos\widehat{AMB}|=\left|\cos\left(\overrightarrow{MA};\overrightarrow{BC}\right)\right|$
+		\[\Leftrightarrow\cos45^\circ=\dfrac{\left|\overrightarrow{MA}\cdot\overrightarrow{BC}\right|}{\left|\overrightarrow{MA}\right|\cdot\left|\overrightarrow{BC}\right|}\Leftrightarrow\dfrac{\sqrt{2}}{2}=\dfrac{|-3(3-x)-3(4-y)|}{\sqrt{(3-x)^{2}+(4-y)^{2}}\sqrt{9+9}}\]
+		$\Leftrightarrow\sqrt{(3-x)^{2}+(4-y)^{2}}=|x+y-7|$ (*)\\
+		Mặt khác M thuộc đường thẳng BC nên hai vectơ $\overrightarrow{MB},\overrightarrow{BC}$ cùng phương\\
+		Suy ra $\dfrac{2-x}{-3}=\dfrac{1-y}{-3}\Leftrightarrow x=y+1$ thế vào (*) ta được\\
+		$\sqrt{(2-y)^{2}+(4-y)^{2}}=|2y-6|\Leftrightarrow y^{2}-6y+8=0\Leftrightarrow y=2$ hoặc $y=4$\\
+		Với $y=2\Rightarrow x=3$, ta có $\overrightarrow{MA}(0;2),\overrightarrow{MB}(-1;-1)\Rightarrow\cos\widehat{AMB}=\cos\left(\overrightarrow{MA};\overrightarrow{MB}\right)=-\dfrac{1}{\sqrt{2}}$\\
+		Khi đó $\widehat{AMB}=135^\circ$ (không thỏa mãn)\\
+		Với $y=4\Rightarrow x=5$, $\overrightarrow{MA}(-2;0),\overrightarrow{MB}(-3;-3)\Rightarrow\cos\widehat{AMB}=\cos\left(\overrightarrow{MA};\overrightarrow{MB}\right)=\dfrac{1}{\sqrt{2}}$\\
+		Khi đó $\widehat{AMB}=45^\circ$\\
+		Vậy $M(5;4)$. là điểm cần tìm.
+	}
+\end{bt}
+
+%%% Bai11-101
+\begin{bt}
+	Cho ba điểm $A(3;4),B(2;1)$ và $C(-1;-2)$. Tìm điểm $M$ nằm trên đường thẳng $BC$ sao cho góc $\widehat{AMB}=45^\circ$
+	\loigiai{
+		Giả sử $M(x;y)$ suy ra $\overrightarrow{MA}(3-x;4-y),\overrightarrow{MB}(2-x;1-y),\overrightarrow{BC}(-3;-3)$\\
+		Vì $\widehat{AMB}=45^\circ$ suy ra $|\cos\widehat{AMB}|=\left|\cos\left(\overrightarrow{MA};\overrightarrow{BC}\right)\right|$
+		\[\Leftrightarrow\cos45^\circ=\dfrac{\left|\overrightarrow{MA}\cdot\overrightarrow{BC}\right|}{\left|\overrightarrow{MA}\right|\cdot\left|\overrightarrow{BC}\right|}\Leftrightarrow\dfrac{\sqrt{2}}{2}=\dfrac{|-3(3-x)-3(4-y)|}{\sqrt{(3-x)^{2}+(4-y)^{2}}\sqrt{9+9}}\]
+		$\Leftrightarrow\sqrt{(3-x)^{2}+(4-y)^{2}}=|x+y-7|$ $(*)$\\
+		Mặt khác $M$ thuộc đường thẳng $BC$ nên hai vectơ $\overrightarrow{MB},\overrightarrow{BC}$ cùng phương\\
+		Suy ra $\dfrac{2-x}{-3}=\dfrac{1-y}{-3}\Leftrightarrow x=y+1$ thế vào $(*)$ ta được\\
+		$\sqrt{(2-y)^{2}+(4-y)^{2}}=|2y-6|\Leftrightarrow y^{2}-6y+8=0\Leftrightarrow y=2$ hoặc $y=4$\\
+		Với $y=2\Rightarrow x=3$ ta có $\overrightarrow{MA}(0;2),\overrightarrow{MB}(-1;-1)\Rightarrow\cos\widehat{AMB}=\cos\left(\overrightarrow{MA};\overrightarrow{MB}\right)=-\dfrac{1}{\sqrt{2}}$\\
+		Khi đó $\widehat{AMB}=135^\circ$ (không thỏa mãn)\\
+		Với $y=4\Rightarrow x=5$, $\overrightarrow{MA}(-2;0),\overrightarrow{MB}(-3;-3)\Rightarrow\cos\widehat{AMB}=\cos\left(\overrightarrow{MA};\overrightarrow{MB}\right)=\dfrac{1}{\sqrt{2}}$\\
+		Khi đó $\widehat{AMB}=45^\circ$. Vậy $M(5;4)$ là điểm cần tìm.
+	}
+\end{bt}
+
+%%% Bai11-102
+\begin{bt}
+	Cho $3$ điểm $A(1;3),B(2;4),C(-3;5)$.
+	\begin{enumerate}[a)]
+		\item Xác định toạ độ điểm $M$ trên trục hoành sao cho $P=\left|\overrightarrow{MA}+3\overrightarrow{MB}-5\overrightarrow{MC}\right|$ nhỏ nhất.
+		\item Xác định toạ độ điểm $N$ trên trục tung sao cho $Q=2\left|\overrightarrow{NA}+2\overrightarrow{NB}\right|+3\left|\overrightarrow{NA}+\overrightarrow{NC}\right|$ nhỏ nhất.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Gọi $M\in Ox\Rightarrow M\left(x_{M};0\right)$. Ta có $\heva{&\overrightarrow{MA}=\left(1-x_{M};3\right)\\&\overrightarrow{MB}=\left(2-x_{M};4\right)\\&\overrightarrow{MC}=\left(-3-x_{M};5\right)}\Rightarrow\overrightarrow{MA}+3\overrightarrow{MB}-5\overrightarrow{MC}=\left(22+x_{M};-10\right)$\\
+				Biểu thức $P=\left|\overrightarrow{MA}+3\overrightarrow{MB}-5\overrightarrow{MC}\right|=\sqrt{\left(22+x_{M}\right)^{2}+10^{2}}\ge10$.\\
+				Dấu “$=$” xảy ra $22+x_{M}=0\Leftrightarrow x_{M}=-22\Rightarrow M(-22;0)$.
+			\item Gọi $N\left(x_{N};y_{N}\right)$\\
+				Ta có $\overrightarrow{NA}=\left(1-x_{N};3-y_{N}\right)$; $\overrightarrow{NB}=\left(2-x_{N};4-y_{N}\right)$; $\overrightarrow{NC}=\left(-3-x_{N};5-y_{N}\right)$.\\
+				$\Rightarrow\overrightarrow{NA}+2\overrightarrow{NB}=\left(5-3x_{N};11-3y_{N}\right)$; $\overrightarrow{NA}+\overrightarrow{NC}=\left(-2-2x_{N};8-2y_{N}\right)$.\\
+				Biểu thức $Q=2\left|\overrightarrow{NA}+2\overrightarrow{NB}\right|+3\left|\overrightarrow{NA}+\overrightarrow{NC}\right|$\\
+				$=2\sqrt{\left(5-3x_{N}\right)^{2}+\left(11-3y_{N}\right)^{2}}+3\sqrt{\left(-2-2x_{N}\right)^{2}+\left(8-2y_{N}\right)^{2}}$ $=6\left[\sqrt{\left(\dfrac{5}{3}-x_{N}\right)^{2}+\left(\dfrac{11}{3}-y_{N}\right)^{2}}+\sqrt{\left(-1-x_{N}\right)^{2}+\left(4-y_{N}\right)^{2}}\right]$\\
+				$=6(KN+HN)$ $\ge6HK$ $,H\left(\dfrac{5}{3};\dfrac{11}{3}\right),K(-1;4)$.\\
+				Nhận xét: $H,K$ nằm về hai phía so với trục $Oy$ nên dấu “$=$” xảy ra $\Leftrightarrow N$ nằm giữa $H,K$\\
+				Gọi $N(0;y)$ $\overrightarrow{KH}=\left(\dfrac{8}{3};-\dfrac{1}{3}\right);\overrightarrow{KN}=(1;y-4)$ cùng phương $\dfrac{-\dfrac{1}{3}}{\dfrac{8}{3}}=\dfrac{y-4}{1}\Rightarrow y=\dfrac{31}{8}\Rightarrow N\left(0;\dfrac{31}{8}\right)$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai11-103
+\begin{bt}
+	\nguon{THPT CHUYÊN SƠN LA-HK 1- NĂM 25-26}
+	Cho đoạn thẳng $AB=20\ \mathrm{cm}$ và điểm $M$ bất kỳ. Hãy xác định vị trí điểm $M$ để biểu thức $T=3MA^{2}+2MB^{2}$ đạt giá trị nhỏ nhất.
+	\loigiai{
+		Gọi điểm $I$ thỏa mãn $3\overrightarrow{IA}+2\overrightarrow{IB}=\overrightarrow{0}$
+		\[\Leftrightarrow3\overrightarrow{IA}+2(\overrightarrow{IA}+\overrightarrow{AB})=\overrightarrow{0}\Leftrightarrow5\overrightarrow{IA}+2\overrightarrow{AB}=\overrightarrow{0}\Leftrightarrow\overrightarrow{AI}=\dfrac{2}{5}\overrightarrow{AB}.\]
+		Vậy điểm $I$ thuộc đoạn $AB$ và $IA=\dfrac{2}{5}\cdot AB=\dfrac{2}{5}\cdot20=8,IB=12$.\\
+		Ta có $:T=3MA^{2}+2MB^{2}=3\overrightarrow{MA}^{2}+2\overrightarrow{MB}^{2}=3(\overrightarrow{MI}+\overrightarrow{IA})^{2}+2(\overrightarrow{MI}+\overrightarrow{IB})^{2}$
+		\[\begin{aligned}&=3\overrightarrow{MI}^{2}+6\overrightarrow{MI}\cdot\overrightarrow{IA}+3\overrightarrow{IA}^{2}+2\overrightarrow{MI}^{2}+4\overrightarrow{MI}\cdot\overrightarrow{IB}+2\overrightarrow{IB}^{2}\\&=5MI^{2}+3IA^{2}+2IB^{2}+2\overrightarrow{MI}(\underbrace{3\overrightarrow{IA}+2\overrightarrow{IB}}_{\overrightarrow{0}})=5MI^{2}+3IA^{2}+2IB^{2}.\end{aligned}\]
+		Ta có $\left(3IA^{2}+2IB^{2}\right)$ là hằng số do ba điểm $A,B,I$ cố định.\\
+		Do đó: $T$ đạt giá trị nhỏ nhất $\Leftrightarrow5MI^{2}$ nhỏ nhất $\Leftrightarrow MI$ bé nhất $\Leftrightarrow$ Điểm $M$ trùng với điểm $I$.\\
+		Khi đó giá trị $T$ nhỏ nhất là $:T_{\min}=3IA^{2}+2IB^{2}=3\cdot8^{2}+2\cdot12^{2}=480$.
+	}
+\end{bt}
+
+%%% Bai11-104
+\begin{bt}
+	\nguon{THPT ĐÔNG HÀ-QUẢNG TRỊ- NĂM 25-26-HK1}
+	Tại một xã miền núi, có ba ngôi làng $A,B,C$. Nhằm tạo điều kiện cho những trẻ em ở cả ba ngôi làng đều được đi học, nên người ta dự định xây dựng một trường học $X$ ở một vị trí thuận lợi nằm trên trục đường nối giữa hai ngôi làng $A$ và $B$ và cách ngôi làng $C$ một khoảng ngắn nhất. Đặt hệ trục tọa độ $Oxy$ người ta xác định tọa độ của hai ngôi làng $A,B$ lần lượt tương ứng với hai điểm $A(4;1),B(1;6)$ (đơn vị trên mỗi trục là 1 kilomet).
+	\begin{enumerate}[a)]
+		\item Xác định tọa độ vị trí của ngôi làng $C$ biết $C$ nằm trên tia $Oy$ và cách ngôi làng A $5\ \mathrm{km}$.
+		\item Xác định tọa độ vị trí trường học cần xây dựng.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $C\in Oy:C(0;y)\Rightarrow\ \overrightarrow{AC}=(-4;y-1)$ ta có $\left|\overrightarrow{AC}\right|=5$
+				\[\Leftrightarrow16+(y-1)^{2}=25\Leftrightarrow\hoac{&y=4\\&y=-2}\]
+				Vì C nằm trên tia $Oy$ nên $y=4$\\
+				Vậy ngôi làng C ở vị trí có tọa độ $(0;4)$
+			\item Để ngôi trường $X$ ở trục đường nối giữa hai ngôi làng $A$ và $B$ và cách ngôi làng $C$ một khoảng ngắn nhất thì X nằm ở chân đường cao hạ từ C của tam giác ABC\\
+				Ta có $\overrightarrow{CX}=(x;y-4)\ \overrightarrow{AX}=(x-4;y-1)\ \overrightarrow{AB}=(-3;5)$
+				\[\begin{aligned}&+\overrightarrow{CX}\perp\overrightarrow{AB}\Leftrightarrow\overrightarrow{CX}\cdot\overrightarrow{AB}=0\Leftrightarrow-3x+5\cdot(y-4)=0\\&\Leftrightarrow3x-5y=-20\ (1)\end{aligned}\]
+				\[+\overrightarrow{AX}\ cp\overrightarrow{AB}\Leftrightarrow\dfrac{x-4}{-3}=\dfrac{y-1}{5}\Leftrightarrow5x+3y=23\ (2)\]
+				Từ (1) và (2) $\heva{&x=\dfrac{55}{34}\\&y=\dfrac{169}{34}}$\\
+				Vậy trường X cần xây dựng ở vị trí có tọa độ $\left(\dfrac{55}{34};\dfrac{169}{34}\right)$
+		\end{enumerate}
+	}
+\end{bt}

@@ -1,0 +1,43 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 10. Vectơ trong mặt phẳng tọa độ · Xác định tọa độ các điểm của một hình
+% Số câu: 2
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai10-010
+\begin{bt}
+	Cho tam giác $ABC$ có $A(2;1),B(-1;-2),C(-3;2)$.
+	\begin{enumerate}[a)]
+		\item Tìm tọa độ trung điểm M sao cho C là trung điểm của đoạn MB
+		\item Xác định trọng tâm tam giác $ABC$ b) Tìm điểm D sao cho $ABCD$ là hình bình hành
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item C là trung điểm của MB suy ra $x_{C}=\dfrac{x_{M}+x_{B}}{2}\Rightarrow x_{M}=2x_{C}-x_{B}=-5$ và $y_{C}=\dfrac{y_{M}+y_{B}}{2}\Rightarrow y_{M}=2y_{C}-y_{B}=6$\\
+				Vậy $M(-5;6)$
+			\item G là trọng tâm tam giác suy ra\\
+				$x_{G}=\dfrac{x_{A}+x_{B}+x_{C}}{3}=\dfrac{2-1-3}{3}=-\dfrac{2}{3}$ và $y_{G}=\dfrac{y_{A}+y_{B}+y_{C}}{3}=\dfrac{1-2+2}{3}=\dfrac{1}{3}$\\
+				Vậy $G\left(-\dfrac{2}{3};\dfrac{1}{3}\right)$
+			\item Gọi $D(x;y)\Rightarrow\overrightarrow{DC}=(-3-x;2-y)$\\
+				Ta có: $ABCD$ là hình bình hành suy ra
+				\[\overrightarrow{AB}=\overrightarrow{DC}\Leftrightarrow\heva{&-3-x=-3\\&2-y=-3}\Leftrightarrow\heva{&x=0\\&y=5}\Rightarrow D(0;5).\]
+				Vậy $D(0;5)$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai10-011
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$ cho $A(3;-1),B(-1;2)$ và $I(1;-1)$. Xác định tọa độ các điểm C, D sao cho tứ giác $ABCD$ là hình bình hành biết I là trọng tâm tam giác $ABC$. Tìm tọa tâm O của hình bình hành $ABCD$.
+	\loigiai{
+		Vì I là trọng tâm tam giác $ABC$ nên
+		\[x_{I}=\dfrac{x_{A}+x_{B}+x_{C}}{3}\Rightarrow x_{C}=3x_{I}-x_{A}-x_{B}=1\]
+		\[y_{I}=\dfrac{y_{A}+y_{B}+y_{C}}{3}\Rightarrow y_{C}=3y_{I}-y_{A}-y_{B}=-4\]
+		suy ra $C(1;-4)$\\
+		Tứ giác $ABCD$ là hình bình hành suy ra
+		\[\overrightarrow{AB}=\overrightarrow{DC}\Leftrightarrow\heva{&-1-3=1-x_{D}\\&2+1=-4-y_{D}}\Leftrightarrow\heva{&x_{D}=5\\&y_{D}=-7}\Rightarrow D(5;-7)\]
+		Điểm O của hình bình hành $ABCD$ suy ra O là trung điểm AC do đó
+		\[x_{O}=\dfrac{x_{A}+x_{C}}{2}=2,y_{O}=\dfrac{y_{A}+y_{C}}{2}=-\dfrac{5}{2}\Rightarrow O\left(2;-\dfrac{5}{2}\right)\]
+	}
+\end{bt}

@@ -1,0 +1,73 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương III. Hệ thức lượng trong tam giác
+% Bài: Bài 5. Giá trị lượng giác của một góc từ 0° đến 180° · Xác định giá trị lượng giác của góc đặc biệt
+% Số câu: 3
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai05-005
+\begin{bt}
+	Tính giá trị của các biểu thức:
+	\begin{enumerate}[a)]
+		\item $A=\sin45^\circ+2\sin60^\circ+\tan120^\circ+\cos135^\circ$
+		\item $B=\tan45^\circ\cdot\cot135^\circ-\sin30^\circ\cdot\cos120^\circ-\sin60^\circ\cdot\cos150^\circ$
+		\item $C=\cos^{2}5^\circ+\cos^{2}25^\circ+\cos^{2}45^\circ+\cos^{2}65^\circ+\cos^{2}85^\circ$
+		\item $D=\dfrac{12}{1+\tan^{2}73^\circ}-4\tan75^\circ\cdot\cot105^\circ+12\sin^{2}107^\circ$ $-2\tan40^\circ\cdot\cos60^\circ\cdot\tan50^\circ$
+		\item $E=4\tan32^\circ\cdot\cos60^\circ\cdot\cot148^\circ+\dfrac{5\cot^{2}108^\circ}{1+\tan^{2}18^\circ}+5\sin^{2}72^\circ$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=0$.
+			\item $B=0$.
+			\item Do $5^\circ=90^\circ-85^\circ,25^\circ=90^\circ-65^\circ$, nên theo tính chất 4-a), ta có $\cos5^\circ=\sin85^\circ,\cos25^\circ=\sin65^\circ$.\\
+				Từ đó, theo tính chất 4-c), ta được $C=\left(\sin^{2}85^\circ+\cos^{2}85^\circ\right)+\left(\sin^{2}65^\circ+\cos^{2}65^\circ\right)+\cos^{2}45^\circ=1+1+\dfrac{1}{2}=\dfrac{5}{2}$.
+			\item Do $73^\circ+107^\circ=75^\circ+105^\circ=180^\circ$ nên theo hệ thức cơ bản, ta có:\\
+				$\dfrac{12}{1+\tan^{2}73^\circ}+12\sin^{2}107^\circ=12\left(\cos^{2}73^\circ+\sin^{2}73^\circ\right)=12$. (1)\\
+				$\tan75^\circ\cdot\cot105^\circ=\tan75^\circ\cdot\left(-\cot75^\circ\right)=-1$. (2)\\
+				Do $40^\circ+50^\circ=90^\circ$ nên theo hệ thức cơ bản, ta có\\
+				$\tan40^\circ\cdot\tan50^\circ=\tan40^\circ\cdot\cot40^\circ=1$. (3)\\
+				Từ (1), (2) và (3) suy ra $D=12-4\cdot(-1)-2\cdot1\cdot\dfrac{1}{2}=15$
+			\item Do $148^\circ+32^\circ=108^\circ+72^\circ=180^\circ$ và $72^\circ+18^\circ=90^\circ$ nên
+				\[E=4\tan32^\circ\cdot\left(-\cot32^\circ\right)\cdot\cos60^\circ+5\left(-\cot72^\circ\right)^{2}\cdot\cos^{2}18^\circ+5\cos^{2}18^\circ\]
+				\[=4\cdot(-1)\cdot\dfrac{1}{2}+5\cdot1=3.\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai05-006
+\begin{bt}
+	Tính giá trị các biểu thức sau:
+	\begin{enumerate}[a)]
+		\item $A=a^{2}\sin90^\circ+b^{2}\cos90^\circ+c^{2}\cos180^\circ$
+		\item $B=3-\sin^{2}90^\circ+2\cos^{2}60^\circ-3\tan^{2}45^\circ$
+		\item $C=\sin^{2}45^\circ-2\sin^{2}50^\circ+3\cos^{2}45^\circ-2\sin^{2}40^\circ+4\tan55^\circ\cdot\tan35^\circ$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=a^{2}\cdot1+b^{2}\cdot0+c^{2}\cdot(-1)=a^{2}-c^{2}$
+			\item $B=3-(1)^{2}+2\left(\dfrac{1}{2}\right)^{2}-3\left(\dfrac{\sqrt{2}}{2}\right)^{2}=1$
+			\item $C=\sin^{2}45^\circ+3\cos^{2}45^\circ-2\left(\sin^{2}50^\circ+\sin^{2}40^\circ\right)+4\tan55^\circ\cdot\cot55^\circ$
+				\[C=\left(\dfrac{\sqrt{2}}{2}\right)^{2}+3\left(\dfrac{\sqrt{2}}{2}\right)^{2}-2\left(\sin^{2}50^\circ+\cos^{2}40^\circ\right)+4=\dfrac{1}{2}+\dfrac{3}{2}-2+4=4\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai05-007
+\begin{bt}
+	Tính giá trị các biểu thức sau:
+	\begin{enumerate}[a)]
+		\item $A=\sin^{2}3^\circ+\sin^{2}15^\circ+\sin^{2}75^\circ+\sin^{2}87^\circ$
+		\item $B=\cos0^\circ+\cos20^\circ+\cos40^\circ+\ldots +\cos160^\circ+\cos180^\circ$
+		\item $C=\tan5^\circ\tan10^\circ\tan15^\circ\ldots \tan80^\circ\tan85^\circ$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=\left(\sin^{2}3^\circ+\sin^{2}87^\circ\right)+\left(\sin^{2}15^\circ+\sin^{2}75^\circ\right)$
+				\[\begin{aligned}&=\left(\sin^{2}3^\circ+\cos^{2}3^\circ\right)+\left(\sin^{2}15^\circ+\cos^{2}15^\circ\right)\\&=1+1=2\end{aligned}\]
+			\item $B=\left(\cos0^\circ+\cos180^\circ\right)+\left(\cos20^\circ+\cos160^\circ\right)+\ldots +\left(\cos80^\circ+\cos100^\circ\right)$
+				\[\begin{aligned}&=\left(\cos0^\circ-\cos0^\circ\right)+\left(\cos20^\circ-\cos20^\circ\right)+...+\left(\cos80^\circ-\cos80^\circ\right)\\&=0\end{aligned}\]
+			\item $C=\left(\tan5^\circ\tan85^\circ\right)\left(\tan15^\circ\tan75^\circ\right)\ldots \left(\tan45^\circ\tan45^\circ\right)$
+				\[\begin{aligned}&=\left(\tan5^\circ\cot5^\circ\right)\left(\tan15^\circ\cot5^\circ\right)...\left(\tan45^\circ\cot5^\circ\right)\\&=1\end{aligned}\]
+		\end{enumerate}
+	}
+\end{bt}

@@ -1,0 +1,50 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương III. Hệ thức lượng trong tam giác
+% Bài: Bài 6. Hệ thức lượng trong tam giác · Nhận dạng tam giác
+% Số câu: 3
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai06-011
+\begin{bt}
+	Cho tam giác $ABC$ thoả mãn $\sin C=2\sin B\cos A$. Chứng minh minh rằng tam giác $ABC$ cân.
+	\loigiai{
+		Áp dụng định lí côsin và sin ta có:
+		\[\sin C=2\sin B\cos A\Leftrightarrow\dfrac{c}{2R}=2\cdot\dfrac{b}{2R}\cdot\dfrac{b^{2}+c^{2}-a^{2}}{2bc}\]
+		\[c^{2}=b^{2}+c^{2}-a^{2}\Leftrightarrow a=b\]
+		Suy ra tam giác $ABC$ cân tại đỉnh C.
+	}
+\end{bt}
+
+%%% Bai06-012
+\begin{bt}
+	Cho tam giác $ABC$ thoả mãn $\sin A=\dfrac{\sin B+\sin C}{\cos B+\cos C}$. Chứng minh rằng tam giác $ABC$ vuông.
+	\loigiai{
+		Ta có: $\sin A=\dfrac{\sin B+\sin C}{\cos B+\cos C}\Leftrightarrow\sin A(\cos B+\cos C)=\sin B+\sin C$
+		\[\Leftrightarrow\dfrac{a}{2R}(\dfrac{c^{2}+a^{2}-b^{2}}{2ca}+\dfrac{a^{2}+b^{2}-c^{2}}{2ab})=\dfrac{b+c}{2R}\]
+		\[\Leftrightarrow b(c^{2}+a^{2}-b^{2})+c(a^{2}+b^{2}-c^{2})=2b^{2}c+2c^{2}b\]
+		$\Leftrightarrow b^{3}+c^{3}+b^{2}c+bc^{2}-a^{2}b-a^{2}c=0\Leftrightarrow(b+c)(b^{2}+c^{2})-a^{2}(b+c)=0$ $b^{2}+c^{2}=a^{2}\Leftrightarrow\Delta ABC$ vuông tại A.
+	}
+\end{bt}
+
+%%% Bai06-013
+\begin{bt}
+	Nhận dạng tam giác $ABC$ trong các trường hợp sau:
+	\begin{enumerate}[a)]
+		\item $a\cdot\sin A+b\sin B+c\sin C=h_{a}+h_{b}+h_{c}$
+		\item $\dfrac{\cos^{2}A+\cos^{2}B}{\sin^{2}A+\sin^{2}B}=\dfrac{1}{2}(\cot^{2}A+\cot^{2}B)$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Áp dụng công thức diện tích ta có $S=\dfrac{1}{2}bc\sin A=\dfrac{1}{2}ah_{a}$ suy ra\\
+				$a\cdot\sin A+b\sin B+c\sin C=h_{a}+h_{b}+h_{c}\Leftrightarrow$ $a\cdot\dfrac{2S}{bc}+b\cdot\dfrac{2S}{ca}+c\cdot\dfrac{2S}{ab}=\dfrac{2S}{a}+\dfrac{2S}{b}+\dfrac{2S}{c}$
+				\[\Leftrightarrow a^{2}+b^{2}+c^{2}=ab+bc+ca\Leftrightarrow(a-b)^{2}+(b-c)^{2}+(c-a)^{2}=0\]
+				\[\Leftrightarrow a=b=c\]
+				Vậy tam giác $ABC$ đều
+			\item Ta có: $\dfrac{\cos^{2}A+\cos^{2}B}{\sin^{2}A+\sin^{2}B}=\dfrac{1}{2}(\cot^{2}A+\cot^{2}B)$
+				\[\Leftrightarrow\dfrac{\cos^{2}A+\cos^{2}B+\sin^{2}A+\sin^{2}B}{\sin^{2}A+\sin^{2}B}=\dfrac{1}{2}(\cot^{2}A+1+\cot^{2}B+1)\]
+				\[\Leftrightarrow\dfrac{2}{\sin^{2}A+\sin^{2}B}=\dfrac{1}{2}(\dfrac{1}{\sin^{2}A}+\dfrac{1}{\sin^{2}B})\Leftrightarrow(\sin^{2}A+\sin^{2}B)^{2}=4\sin^{2}A\sin^{2}B\]
+				$\Leftrightarrow\sin^{2}A=\sin^{2}B\Leftrightarrow\left(\dfrac{a}{2R}\right)^{2}=\left(\dfrac{b}{2R}\right)^{2}\Leftrightarrow a=b\Leftrightarrow\Delta ABC$ cân tại C.
+		\end{enumerate}
+	}
+\end{bt}

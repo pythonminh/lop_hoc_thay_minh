@@ -1,0 +1,104 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+% Bài: Bài 14. Các số đặc trưng đo độ phân tán · Tìm khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu
+% Số câu: 4
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai14-006
+\begin{bt}
+	Hãy tìm khoảng biến thiên và khoảng tứ phân vị của các mẫu số liệu sau:
+	\begin{enumerate}[a)]
+		\item $10;13;15;2;10;19;2;5;7$.
+		\item $15;19;10;5;9;10;1;2;5;15$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Sắp xếp mẫu số liệu theo thứ tự không giảm, ta được:\\
+				$2;2;5;7;10;10;13;15;19$.\\
+				Khoảng biến thiên của mẫu số liệu là: $R=19-2=17$\\
+				Cỡ mẫu là $n=9$ là số lẻ nên giá trị tứ phân vị thứ hai là: $Q_{2}=10$\\
+				Tứ phân vị thứ nhất là trung vị của mẫu: $2;2;5;7$. Do đó $Q_{1}=\dfrac{2+5}{2}=3{,}5$\\
+				Tứ phân vị thứ ba là trung vị của mẫu: $10;13;15;19$. Do đó $Q_{3}=\dfrac{13+15}{2}=14$\\
+				Khoảng tứ phân vị của mẫu là: $\Delta Q=Q_{3}-Q_{1}=14-3{,}5=10{,}5$.
+			\item Sắp xếp mẫu số liệu theo thứ tự không giảm, ta được:
+				\[1;2;5;5;9;10;10;15;15;19.\]
+				Khoảng biến thiên của mẫu số liệu là: $R=19-1=18$\\
+				Cỡ mẫu là $n=10$ là số chẵn nên giá trị tứ phân vị thứ hai là: $Q_{2}=\dfrac{9+10}{2}=9{,}5$\\
+				Tứ phân vị thứ nhất là trung vị của mẫu: $1;2;5;5;9$. Do đó $Q_{1}=5$\\
+				Tứ phân vị thứ ba là trung vị của mẫu: $10;10;15;15;19$. Do đó $Q_{3}=15$\\
+				Khoảng tứ phân vị của mẫu là: $\Delta Q=Q_{3}-Q_{1}=15-5=10$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai14-007
+\begin{bt}
+	Mẫu số liệu sau đây cho biết cân nặng của 10 trẻ sơ sinh (đơn vị kg):
+	\[\begin{aligned}&2{,}977;\ 3{,}155;\ 3{,}920;\ 3{,}412;\ 4{,}236\\&2{,}593;\ 3{,}270;\ 3{,}813;\ 4{,}042;\ 3{,}387\end{aligned}\]
+	Hãy tính khoảng biến thiên, khoảng tứ phân vị cho mẫu số liệu này.
+	\loigiai{
+		Trước hết, ta sẽ sắp xếp mẫu số liệu theo thứ tự không giảm:
+		\[2{,}593;\ 2{,}977;\ 3{,}155;\ 3{,}270;\ 3{,}387;\ 3{,}412;\ 3{,}813;\ 3{,}920;\ 4{,}042;\ 4{,}236\]
+		Khoảng biến thiên là $R=4{,}236-2{,}593=1{,}643$.\\
+		Ta có: $Q_{2}=3{,}3995$; $Q_{1}=3{,}155$; $Q_{3}=3{,}920$\\
+		Khoảng tứ phân vị là $\Delta_{Q}=Q_{3}-Q_{1}=0{,}765$.
+	}
+\end{bt}
+
+%%% Bai14-008
+\begin{bt}
+	Từ mẫu số liệu về thuế thuốc lá của $55$ thành phố tại một quốc gia, người ta tính được:\\
+	Giá trị nhỏ nhất bằng $2{,}3$, $Q_{1}=38,Q_{2}=70,Q_{3}=100$; giá trị lớn nhất bằng $205$. (Giả sử không có số liệu nào có giá trị bằng nhau)
+	\begin{enumerate}[a)]
+		\item Tỉ lệ thành phố có thuế thuốc lá lớn hơn $38$ là bao nhiêu?
+		\item Chỉ ra hai giá trị sao cho có $50\%$ giá trị của mẫu số liệu nằm giữa hai giá trị này?
+		\item Tìm khoảng tứ phân vị của mẫu số liệu.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Giả sử mẫu số liệu có thứ tự không giảm là $x_{1},x_{2},\ldots ,x_{55}$\\
+				Vì số các giá trị của số liệu $n=55$ là số lẻ nên trung vị của số liệu là giá trị thứ $\dfrac{55+1}{2}=28$
+				\[Q_{2}=x_{28}=70\]
+				Nửa bên trái số trung vị gồm $27$ số liệu là số lẻ nên tứ phân vị thứ nhất là giá trị thứ $\dfrac{27+1}{2}=14$
+				\[Q_{1}=x_{14}=38\]
+				Mà $x_{14}=38<x_{15}<\ldots <x_{55}$\\
+				Do đó có $55-14=41$ thành phố có thuế thuốc lá hơn 38.\\
+				Suy ra tỉ lệ các thành phố có thuế thuốc lá lớn hơn 38 là: $\dfrac{41}{55}\simeq74{,}5\%$\\
+				Vậy tỉ lệ các thành phố có thuế thuốc là lớn hơn 36 là: $74{,}5$\%.
+			\item Ta có $Q_{1}=x_{14}=38$
+				\[\begin{aligned}&Q_{1}=x_{14}=38\\&Q_{3}=x_{42}=100\end{aligned}\]
+				Từ $x_{14}$ dến $x_{42}$ có 42-14+1=29 số\\
+				Mà $\dfrac{29}{55}\simeq52{,}7\%$\\
+				Vậy giữa hai giá trị $Q_{1}=38$ và $Q_{3}=100$ có 50\% giá trị của mẫu số liệu nằm giữa hai giá trị này.\\
+				Chú ý: Bài toán có nhiều phương án.\\
+				d) Khoảng tứ phân vị của mẫu số liệu này là: $\Delta Q=Q_{3}-Q_{1}=100-38=62$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai14-009
+\begin{bt}
+	Biểu đồ đoạn thẳng ở hình vẽ biểu diễn tốc độ tăng trưởng GDP của Việt Nam giai đoạn 2012 – 2019.
+	\begin{enumerate}[a)]
+		\item Viết mẫu số liệu thống kê tốc độ tăng trưởng GDP nhận được từ biểu đồ ở Hình 3.
+		\item Tìm khoảng biến thiên của mẫu số liệu đó.
+		\item Tìm khoảng tứ phân vị của mẫu số liệu đó.
+			\begin{center}
+			\includegraphics[width=9.0cm]{images/C5B14_image96.png}
+			\end{center}
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Dựa vào biểu đồ, ta có mẫu số liệu là:
+				\[5{,}25;\ 5{,}42;\ 5{,}98;\ 6{,}68;\ 6{,}21;\ 6{,}81;\ 7{,}08;\ 7{,}02\]
+			\item Sắp xếp mẫu số liệu theo thứ tự không giảm, ta có:
+				\[5{,}25;\ 5{,}42;\ 5{,}98;\ 6{,}21;\ 6{,}68;\ 6{,}81;\ 7{,}02;\ 7{,}08\]
+				Khoảng biến thiên của mẫu số liệu đó là: $R=7{,}08-5{,}25=1{,}83$
+			\item Cỡ mẫu là $n=8$ là số chẵn nên giá trị tứ phân vị thứ hai là: $Q_{2}=\dfrac{6{,}21+6{,}68}{2}=6{,}445$\\
+				Tứ phân vị thứ nhất là trung vị của mẫu: $5{,}25;\ 5{,}42;\ 5{,}98;\ 6{,}21$. Do đó $Q_{1}=\dfrac{5{,}42+5{,}98}{2}=5{,}7$\\
+				Tứ phân vị thứ ba là trung vị của mẫu: $6{,}68;\ 6{,}81;\ 7{,}02;\ 7{,}08$. Do đó $Q_{3}=\dfrac{6{,}81+7{,}02}{2}=6{,}915$\\
+				Khoảng tứ phân vị của mẫu là: $\Delta Q=Q_{3}-Q_{1}=6{,}915-5{,}7=1{,}215$.
+		\end{enumerate}
+	}
+\end{bt}

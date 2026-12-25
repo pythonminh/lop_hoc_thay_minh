@@ -1,0 +1,66 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài 2. Tập hợp và các phép toán trên tập hợp · Hiệu và phần bù của hai tập hợp
+% Số câu: 5
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai02-012
+\begin{bt}
+	Cho $A=\{2;4;6;9\}$ và $B=\{1;2;3;4\}$. Tìm $A\setminus\ B$
+	\loigiai{
+		\[A\setminus\ B=\{6;9\}\]
+	}
+\end{bt}
+
+%%% Bai02-013
+\begin{bt}
+	Cho hai tập hợp $A=\{1;2;4;6\},B=\{1;2;3;4;5;6;7;8\}$. Tìm khi $C_{B}A$
+	\loigiai{
+		$20$.
+	}
+\end{bt}
+
+%%% Bai02-014
+\begin{bt}
+	Cho các tập hợp: $A=\{a;b;c;d\}$ $B=\{b;d;e\}$ $C=\{a;b;e\}$\\
+	Chứng minh:
+	\begin{enumerate}[a)]
+		\item $A\cap(B\setminus C)=(A\cap B)\setminus(A\cap C)$
+		\item $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A\cap(B\setminus C)=\{a;b;c;d\}\cap\{d\}=\{d\}$
+				\[(A\cap B)\setminus(A\cap C)=\{b;d\}\cap\{a;b\}=\{d\}\]
+				Vậy $A\cap(B\setminus C)=(A\cap B)\setminus(A\cap C)$.
+			\item $A\setminus(B\cap C)=\{a;b;c;d\}\setminus\{b;e\}=\{a;c;d\}$
+				\[(A\setminus B)\cup(A\setminus C)=\{a;c\}\cup\{c;d\}=\{a;c;d\}\]
+				Vậy $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-015
+\begin{bt}
+	Cho $A=\{0;1;2;3;4\},B=\{2;3;4;5;6\}$.
+	\begin{enumerate}[a)]
+		\item Tìm các tập $A\setminus B,B\setminus A,A\cup B,A\cap B$.
+		\item Tìm các tập $(A\setminus B)\cup(B\setminus A),(A\setminus B)\cap(B\setminus A)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A\setminus B=\{0;1\}$; $B\setminus A=\{5;6\}$; $A\cup B=\{0;1;2;3;4;5;6\}$; $A\cap B=\{2;3;4\}$
+			\item $(A\setminus B)\cup(B\setminus A)=\{0;1;5;6\}$; $(A\setminus B)\cap(B\setminus A)=\varnothing$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-016
+\begin{bt}
+	Cho $A$ là tập hợp các số tự nhiên chẵn không lớn hơn 10. $B=\{n\in\mathbb{N}|n\le6\}$ $C=\{n\in\mathbb{N}|4\le n\le10\}$\\
+	Tìm: a) $A\cap(B\cup C)$ b) $(A\setminus B)\cup(A\setminus C)\cup(B\setminus C)$.
+	\loigiai{
+		Ta có: $A=\{2;4;6;8;10\}$, $B=\{0;1;2;3;5;6\}$, $C=\{4;5;6;7;8;9;10\}$ a/ $B\cup C=\{0;1;2;3;4;5;6;7;8;9;10\}$ nên $A\cap(B\cup C)=\{2;4;6;8;10\}=A$ b/$A\setminus B=\{8;10\}$, $A\setminus C=\{2\}$, $B\setminus C=\{0;1;2;3\}$ nên $(A\setminus B)\cup(A\setminus C)\cup(B\setminus C)=\{0;1;2;3;8;10\}$.
+	}
+\end{bt}

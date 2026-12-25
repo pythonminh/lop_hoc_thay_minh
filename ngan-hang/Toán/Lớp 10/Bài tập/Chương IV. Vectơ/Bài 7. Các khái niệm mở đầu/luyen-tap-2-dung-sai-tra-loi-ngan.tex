@@ -1,0 +1,358 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 7. Các khái niệm mở đầu · Luyện tập 2 – Đúng sai và trả lời ngắn
+% Số câu: 19
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+\section{Luyện tập 2 – Đúng sai và trả lời ngắn}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%%% Bai07-032
+\begin{ex}
+	Cho hình thang $ABCD$ với hai đáy là $AB$ và $CD$. Biết rằng nếu $|\overrightarrow{AC}|=|\overrightarrow{BD}|$ thì $|\overrightarrow{BC}|=|\overrightarrow{AD}|$. Khi đó:
+	\choiceTF
+	{\True Hai đường chéo $AC$ và $BD$ có độ dài bằng nhau}
+	{\True Hình thang $ABCD$ là hình thang cân}
+	{Hai cạnh bên $AD$ và $BC$ có độ dài không bằng nhau}
+	{Nếu $|\overrightarrow{BC}|=|\overrightarrow{AD}|$ thì $|\overrightarrow{AC}|=|\overrightarrow{BD}|$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $|\overrightarrow{AC}|=|\overrightarrow{BD}|$ nên hai đường chéo $AC$ và $BD$ có độ dài bằng nhau,. Mệnh đề đúng.
+			\item Hình thang có hai đường chéo bằng nhau suy ra hình thang $ABCD$ cân. Mệnh đề đúng.
+			\item Đó hai cạnh bên $AD$ và $BC$ có độ dài bằng nhau hay $|\overrightarrow{AD}|=|\overrightarrow{BC}|$. Mệnh đề sai.
+			\item Điều ngược lại không đúng, xét hình bình hành $ABCD$ (cũng là hình thang có hai đáy $AB$ và $CD$) có $|\overrightarrow{AD}|=|\overrightarrow{BC}|$ nhưng $|\overrightarrow{AC}|=|\overrightarrow{BD}|$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai07-033
+\begin{ex}
+	Cho tam giác $ABC$ có $M$ và $N$ lần lượt là trung điểm của $AB$ và $AC$. Lấy điểm $P$ đối xứng với điểm $M$ qua $N$. Khi đó:
+	\choiceTF
+	{$MN=BC$}
+	{\True $|\overrightarrow{MP}|=|\overrightarrow{BC}|$}
+	{$\overrightarrow{MN}$ và $\overrightarrow{BC}$ ngược hướng}
+	{\True $\overrightarrow{MP}=\overrightarrow{BC}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.8cm]{images/C4B7_image460.png}
+		\end{center}
+		\begin{itemchoice}
+			\item $MN$ là đường trung bình của tam giác $ABC$ nên $MN=\dfrac{1}{2}BC$. Mệnh đề sai.
+			\item Điểm $P$ đối xứng với điểm $M$ qua $N$ nên $MP=2MN=BC$, do đó $|\overrightarrow{MP}|=|\overrightarrow{BC}|$. (1). Mệnh đề đúng.
+			\item Xét nửa mặt phẳng bờ $AB$ chứa $C$, ta có $N$ là trung điểm $AC$ nên $N$ và $C$ cùng phía $AB$ hay cùng phía $MB$ do đó $\overrightarrow{MN}$ và $\overrightarrow{BC}$ cùng hướng. Lại có $P$ đối xứng $M$ qua $N$ nên $MP$ và $MN$ cùng hướng, dễ thấy $\overrightarrow{MN}\ne\overrightarrow{0}$ nên $MP$ và $BC$ cùng hướng. (2). Mệnh đề sai.
+			\item Từ $(1)$ và $(2)$, suy ra $\overrightarrow{MP}=\overrightarrow{BC}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai07-034
+\begin{ex}
+	Cho hình thang $ABCD$ với hai đáy là $AB$ và $CD$, $AB<CD$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $\left|\overrightarrow{AB}\right|<\left|\overrightarrow{CD}\right|$}
+	{$\overrightarrow{AD}=\overrightarrow{BC}$}
+	{\True $\overrightarrow{AB},\overrightarrow{DC}$ cùng hướng}
+	{\True Nếu $\left|\overrightarrow{BC}\right|=\left|\overrightarrow{AD}\right|$ thì $\left|\overrightarrow{AC}\right|=\left|\overrightarrow{BD}\right|$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có: $\left|\overrightarrow{AB}\right|<\left|\overrightarrow{CD}\right|$. Mệnh đề đúng.
+			\item Ta có: $\overrightarrow{AD},\overrightarrow{BC}$ không cùng hướng nên $\overrightarrow{AD}\ne\overrightarrow{BC}$. Mệnh đề sai.
+			\item $\overrightarrow{AB},\overrightarrow{DC}$ cùng hướng. Mệnh đề đúng.
+			\item Ta có: $\left|\overrightarrow{BC}\right|=\left|\overrightarrow{AD}\right|$ nên hình thang $ABCD$ là hình thang cân $\Rightarrow$ $\left|\overrightarrow{AC}\right|=\left|\overrightarrow{BD}\right|$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai07-035
+\begin{ex}
+	Cho tam giác $ABC$. Hãy dựng các điểm $M,N$ sao cho $\overrightarrow{AM}=\overrightarrow{BC}$, $\overrightarrow{AN}=\overrightarrow{CB}$. Khi đó:
+	\choiceTF
+	{$\overrightarrow{AM}$ ngược hướng với $\overrightarrow{BC}$}
+	{\True $ABCM$ là hình bình hành}
+	{$ACBN$ là hình bình hành}
+	{\True $\overrightarrow{AM},\overrightarrow{AN}$ là hai vectơ đối nhau}
+	\loigiai{
+		Ta có $\overrightarrow{AM}=\overrightarrow{BC}$ nên $\overrightarrow{AM}$ cùng hướng với $\overrightarrow{BC}$ và $|\overrightarrow{AM}|=|\overrightarrow{BC}|$, vì vậy $ABCM$ là hình bình hành (xem hình vẽ). Tương tự, $\overrightarrow{AN}=\overrightarrow{CB}$ nên $\overrightarrow{AN}$ cùng hướng với $\overrightarrow{CB}$ và $|\overrightarrow{AN}|=|\overrightarrow{CB}|$, vì vậy $ACBN$ là hình bình hành (xem hình vẽ).
+		\begin{center}
+		\includegraphics[width=6.9cm]{images/C4B7_image519.png}
+		\end{center}
+		Từ hình vẽ, ta nhận thấy $\overrightarrow{AM},\overrightarrow{AN}$ là hai vectơ đối nhau ($A$ là trung điểm của đoạn thẳng $MN$).
+		\begin{itemchoice}
+			\item Mệnh đề sai.
+			\item Mệnh đề đúng.
+			\item Mệnh đề sai.
+			\item Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai07-036
+\begin{ex}
+	Cho $\Delta ABC$ đều cạnh $a$, trực tâm $H$. Khi đó:
+	\choiceTF
+	{\True $AH\perp BC$}
+	{$AH=\dfrac{a\sqrt{3}}{2}$}
+	{$\overrightarrow{HA}=\overrightarrow{HB}=\overrightarrow{HC}$}
+	{\True $|\overrightarrow{HA}|=|\overrightarrow{HB}|=|\overrightarrow{HC}|=\dfrac{a\sqrt{3}}{3}\cdot$}
+	\loigiai{
+		Gọi $M,N$ lần lượt là trung điểm cạnh $BC,AB$.
+		\begin{center}
+		\includegraphics[width=4.9cm]{images/C4B7_image531.png}
+		\end{center}
+		Do tam giác $ABC$ đều nên $AM,BN$ cũng là các đường cao của tam giác $ABC$; vì vậy $H$ vừa là trực tâm vừa là trọng tâm tam giác này.\\
+		Áp dụng định lí Py-tha-go cho $\Delta ABM$, ta có: $AM^{2}=AB^{2}-BM^{2}=a^{2}-\left(\dfrac{a}{2}\right)^{2}=\dfrac{3a^{2}}{4}$
+		\[\Rightarrow AM=\dfrac{a\sqrt{3}}{2}\cdot\]
+		Theo tính chất trọng tâm, ta có: $AH=\dfrac{2}{3}AM=\dfrac{2}{3}\cdot\dfrac{a\sqrt{3}}{2}=\dfrac{a\sqrt{3}}{3}$.\\
+		Dễ thấy ba vectơ $\overrightarrow{HA},\overrightarrow{HB},\overrightarrow{HC}$ có độ dài bằng nhau:
+		\[|\overrightarrow{HA}|=|\overrightarrow{HB}|=|\overrightarrow{HC}|=AH=\dfrac{a\sqrt{3}}{3}\cdot\]
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Mệnh đề sai.
+			\item Mệnh đề sai.
+			\item Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai07-037
+\begin{ex}
+	Cho hình vuông $ABCD$ cạnh $a$. Gọi $M$ là trung điểm $AB,N$ là điểm đối xứng với $C$ qua $D$. Khi đó:
+	\choiceTF
+	{\True $MD^{2}=AD^{2}+AM^{2}$}
+	{\True $MN=\dfrac{a\sqrt{13}}{2}$}
+	{$MD=\dfrac{a\sqrt{3}}{2}$}
+	{$\left|\overrightarrow{MN}\right|=\dfrac{a\sqrt{3}}{12}$}
+	\loigiai{
+		Xét $\Delta MAD$ vuông tại $A$, ta có:
+		\[\begin{array}{cc}MD^{2} & =AD^{2}+AM^{2}\\& =a^{2}+\left(\dfrac{a}{2}\right)^{2}=\dfrac{5a^{2}}{4}\Rightarrow MD=\dfrac{a\sqrt{5}}{2}.\end{array}\]
+		Qua $N$ kẻ đường thẳng song song với $AD$ cắt $AB$ tại $P$.
+		\begin{center}
+		\includegraphics[width=6.3cm]{images/C4B7_image559.png}
+		\end{center}
+		Khi đó tứ giác $ADNP$ là hình vuông và $PM=PA+AM=a+\dfrac{a}{2}=\dfrac{3a}{2}$.\\
+		Xét tam giác $NPM$ vuông tại $P$, ta có: $MN^{2}=PM^{2}+PN^{2}=\left(\dfrac{3a}{2}\right)^{2}+a^{2}=\dfrac{13a^{2}}{4}\Rightarrow MN=\dfrac{a\sqrt{13}}{2}$.\\
+		Vậy các độ dài vectơ cần tìm là: $|\overrightarrow{MD}|=MD=\dfrac{a\sqrt{5}}{2},|\overrightarrow{MN}|=MN=\dfrac{a\sqrt{13}}{2}$.
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Mệnh đề đúng.
+			\item Mệnh đề sai.
+			\item Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai07-038
+\begin{ex}
+	Cho tam giác $ABC$. Gọi $M,N,P$ lần lượt là trung điểm của các cạnh $BC,CA$ và $AB$. Khi đó:
+	\choiceTF
+	{\True $PN$ là đường trung bình của tam giác $ABC$}
+	{\True $\overrightarrow{PN},\overrightarrow{MC}$ cùng hướng với vectơ $\overrightarrow{BM}$}
+	{$\overrightarrow{BM}=\overrightarrow{NP}$}
+	{\True $\overrightarrow{BM}$ có các vectơ đối là $\overrightarrow{NP},\overrightarrow{CM},\overrightarrow{MB}$}
+	\loigiai{
+		Vì $PN$ là đường trung bình của tam giác $ABC$ nên ta có $\heva{&PN=\dfrac{1}{2}BC=BM=MC\\&PN\parallel BC}$
+		\begin{center}
+		\includegraphics[width=4.8cm]{images/C4B7_image578.png}
+		\end{center}
+		Suy ra: Các vectơ $\overrightarrow{PN},\overrightarrow{MC}$ cùng hướng với Vectơ $\overrightarrow{BM}$ và $|\overrightarrow{PN}|=|\overrightarrow{MC}|=|\overrightarrow{BM}|$\\
+		Do đó: $\overrightarrow{BM}=\overrightarrow{PN}=\overrightarrow{MC}$.\\
+		Mặt khác các vectơ $\overrightarrow{NP},\overrightarrow{CM},\overrightarrow{MB}$ ngược hướng và có cùng độ dài với vectơ $\overrightarrow{BM}$.\\
+		Vectơ $\overrightarrow{BM}$ có các vectơ đối là $\overrightarrow{NP},\overrightarrow{CM},\overrightarrow{MB}$.
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Mệnh đề đúng.
+			\item Mệnh đề sai.
+			\item Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai07-039
+\begin{ex}
+	Cho hình thang $ABCD$ vuông tại $A$ và có $AB=AD=\dfrac{1}{2}DC=a$. Gọi $BF$ là đường phân giác trong của tam giác $ABD(F\in AD)$. Khi đó:
+	\choiceTF
+	{\True $CA^{2}=DA^{2}+DC^{2}$}
+	{$|\overrightarrow{CA}|=a\sqrt{3}$}
+	{$\widehat{ABF}=45^\circ$}
+	{$|\overrightarrow{BF}|\approx2\cdot08a$}
+	\loigiai{
+		Ta có: $CA^{2}=DA^{2}+DC^{2}=a^{2}+(2a)^{2}=5a^{2}$ (Theo định lí Py-ta-go)\\
+		$\Rightarrow|\overrightarrow{CA}|=CA=a\sqrt{5}$. Tương tự: $|\overrightarrow{BD}|=BD=\sqrt{AB^{2}+AD^{2}}=\sqrt{a^{2}+a^{2}}=a\sqrt{2}$.\\
+		Dễ thấy $\Delta ABD$ vuông cân tại $A$, do đó: $\widehat{ABD}=45^\circ\Rightarrow\widehat{ABF}=22\cdot5^\circ$.\\
+		Xét $\Delta ABF$ vuông tại $A$, ta có: $|\overrightarrow{BF}|=BF=\dfrac{AB}{\cos ABF}=\dfrac{a}{\cos22\cdot5^\circ}\approx1\cdot08a$.
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Mệnh đề sai.
+			\item Mệnh đề sai.
+			\item Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai07-040
+\begin{ex}
+	Cho tam giác $ABC$. Gọi $M,N$ lần lượt là trung điểm các cạnh $AB,AC$ và $P$ là điểm thỏa mãn $\overrightarrow{MB}=\overrightarrow{NP}$. Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{Từ $6$ điểm $A,B,C,M,N,P$ có $5$ vectơ bằng vectơ $\overrightarrow{NP}$}
+	{\True Tứ giác $MNPB$ là hình bình hành}
+	{\True $P$ là trung điểm của đoạn thẳng $BC$}
+	{Cho $AB=8,AC=10,BC=14$. Bán kính đường tròn ngoại tiếp tam giác $MNP$ là $\dfrac{35\sqrt{6}}{6}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.5cm]{images/C4B7_image616.png}
+		\end{center}
+		\begin{itemchoice}
+			\item $M$ là trung điểm của $AB$ nên $\overrightarrow{AM}=\overrightarrow{MB}$ và $\overrightarrow{MB}=\overrightarrow{NP}$.\\
+				Vậy có $2$ vectơ bằng vectơ $\overrightarrow{NP}$ là $\overrightarrow{AM},\overrightarrow{MB}$. Mệnh đề sai.
+			\item Ta có: $\overrightarrow{MB}=\overrightarrow{NP}\Rightarrow MB=NP$ và $MB$ // $NP$. Khi đó, tứ giác $MNPB$ là hình bình hành. Mệnh đề đúng.
+			\item Gọi $P'$ là trung điểm của đoạn thẳng $BC$.\\
+				$\Delta ABC$ có $N,P'$ lần lượt là trung điểm của $AC,BC$ $\Rightarrow NP'$ là đường trung bình.\\
+				$\Rightarrow NP'=\dfrac{1}{2}AB=MB,NP'$// $MB$.\\
+				$\Rightarrow\overrightarrow{NP'}=\overrightarrow{MB}$ mà $\overrightarrow{MB}=\overrightarrow{NP}$ $\Rightarrow P\equiv P'$. Suy ra $P$ là trung điểm của đoạn thẳng $BC$. Mệnh đề đúng.
+			\item $\Delta ABC$ có $M,N,P$ lần lượt là trung điểm các cạnh $AB,AC,BC$.\\
+				$\Rightarrow MN,NP,MP$ là 3 đường trung bình của $\Delta ABC$.
+				\[\Rightarrow MN=\dfrac{BC}{2}=7,NP=\dfrac{AB}{2}=4,MP=\dfrac{AC}{2}=5.\]
+				Nửa chu vi tam giác $MNP$ là: $p=\dfrac{MN+NP+MP}{2}=\dfrac{7+4+5}{2}=8$.\\
+				Diện tích của tam giác $MNP$ là: $S=\sqrt{p\cdot(p-MN)\cdot(p-NP)\cdot(p-MP)}=\sqrt{8\cdot(8-7)\cdot(8-4)\cdot(8-5)}=4\sqrt{6}$.\\
+				Gọi $R$ là tâm đường tròn ngoại tiếp tam giác $MNP$.\\
+				Ta có: $S=\dfrac{MN\cdot NP\cdot MP}{4R}\Rightarrow R=\dfrac{MN\cdot NP\cdot MP}{4S}=\dfrac{7\cdot4\cdot5}{4\cdot4\sqrt{6}}=\dfrac{35\sqrt{6}}{24}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai07-041
+\begin{ex}
+	Cho hình thang $ABCD$ có hai cạnh đáy là $AD$ và $BC$ $(AD<BC)$, biết $AB=4$, $\widehat{BAD}=120^\circ$ và tam giác $ABC$ có diện tích $S=7\sqrt{3}$. Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{\True $\overrightarrow{AD}$ là vectơ có điểm đầu $A$, điểm cuối $D$}
+	{\True $\overrightarrow{AD}$ cùng hướng với vectơ $\overrightarrow{BC}$}
+	{\True Có 2 vectơ (khác $\overrightarrow{0}$) cùng phương với vectơ $\overrightarrow{AD}$ sao cho giá của vectơ đó không trùng với giá của $\overrightarrow{AD}$}
+	{\True $\left|\overrightarrow{BC}\right|=7$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=10.0cm]{images/C4B7_image671.png}
+		\end{center}
+		\begin{itemchoice}
+			\item Thấy $\overrightarrow{AD}$ là vectơ có điểm đầu $A$, điểm cuối $D$. Mệnh đề đúng.
+			\item $ABCD$ là hình thang nên $AD//BC$, suy ra $\overrightarrow{AD}$ và $\overrightarrow{BC}$ có giá song song nhau.\\
+				Do đó $\overrightarrow{AD}$ và $\overrightarrow{BC}$ cùng phương, cho nên chúng cùng hướng. Mệnh đề đúng.
+			\item Có 2 vectơ $\overrightarrow{BC},\overrightarrow{CB}$ cùng phương với $\overrightarrow{AD}$ và giá không trùng với giá của $\overrightarrow{AD}$. Mệnh đề đúng.
+			\item $ABCD$ là hình thang nên ta có $\widehat{ABC}=180^\circ-\widehat{BAD}=180^\circ-120^\circ=60^\circ$.\\
+				Xét tam giác $ABC$ có: $S=\dfrac{1}{2}\cdot BA\cdot BC\cdot\sin60^\circ\Leftrightarrow BC=\dfrac{2S}{BA\cdot\dfrac{\sqrt{3}}{2}}=\dfrac{2\cdot7\sqrt{3}}{4\cdot\dfrac{\sqrt{3}}{2}}=7$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Trả lời ngắn}
+
+%%% Bai07-043
+\begin{bt}
+	Cho tứ giác $ABCD$. Có bao nhiêu vectơ khác vectơ - không có điểm đầu và cuối là các đỉnh của tứ giác?
+	\shortans[oly]{12}
+	\loigiai{
+		Xét các vectơ có điểm $A$ là điểm đầu thì có các vectơ thỏa mãn bài toán là $\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}\Rightarrow$ có 3 vectơ.\\
+		Tương tự cho các điểm còn lại $B,C,D$.
+	}
+\end{bt}
+
+%%% Bai07-044
+\begin{bt}
+	Cho lục giác đều $ABCDEF$ tâm $O$. Số các vectơ khác vectơ - không, cùng phương với $\overrightarrow{OC}$ có điểm đầu và điểm cuối là các đỉnh của lục giác là
+	\shortans[oly]{6}
+	\loigiai{
+		Đó là các vectơ: $\overrightarrow{AB},\overrightarrow{BA},\overrightarrow{DE},\overrightarrow{ED},\overrightarrow{FC},\overrightarrow{CF}$.
+		\begin{center}
+		\includegraphics[width=3.7cm]{images/C4B7_image699.png}
+		\end{center}
+	}
+\end{bt}
+
+%%% Bai07-045
+\begin{bt}
+	Cho hình thoi $ABCD$ cạnh $2$ và $\widehat{BAD}=60^\circ$. Tính độ dài $BD$
+	\shortans[oly]{2}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.9cm]{images/C4B7_image704.png}
+		\end{center}
+		Từ giả thiết suy ra tam giác $ABD$ đều cạnh $2$ nên $BD=2\Rightarrow\left|\overrightarrow{BD}\right|=2$.
+	}
+\end{bt}
+
+%%% Bai07-046
+\begin{bt}
+	Cho lục giác đều $ABCDEF$ tâm $O$. Số các vectơ bằng $\overrightarrow{OC}$ có điểm đầu và điểm cuối là các đỉnh của lục giác là
+	\shortans[oly]{2}
+	\loigiai{
+		Đó là các vectơ: $\overrightarrow{AB},\overrightarrow{ED}$.
+		\begin{center}
+		\includegraphics[width=3.4cm]{images/C4B7_image712.png}
+		\end{center}
+	}
+\end{bt}
+
+%%% Bai07-047
+\begin{bt}
+	Cho hình chữ nhật $ABCD$ tâm $O$ có cạnh $AB=\sqrt{3},AD=1$. Tìm vectơ $\overrightarrow{u}$ khác vectơ không và cùng hướng với vectơ $\overrightarrow{BD}$ (khác $\overrightarrow{BD}$), tính độ dài vectơ $\overrightarrow{u}$ đó?
+	\shortans[oly]{1}
+	\loigiai{
+		Ta có $\overrightarrow{u}$ khác vectơ không và cùng hướng với vectơ $\overrightarrow{BD}$ nên $\overrightarrow{u}$ là một trong hai vectơ $\overrightarrow{BO},\overrightarrow{OD}$.\\
+		Áp dụng định lí Py-ta-go cho tam giác $ABD$: $BD^{2}=AB^{2}+AD^{2}=3\cdot1^{2}+1^{2}=4\Rightarrow BD=2$.\\
+		Vì vậy: $|\overrightarrow{u}|=|\overrightarrow{BO}|=|\overrightarrow{OD}|=\dfrac{BD}{2}=1$.
+	}
+\end{bt}
+
+%%% Bai07-048
+\begin{bt}
+	Cho hình chữ nhật $ABCD$. Có bao nhiêu vectơ được tạo thành mà điểm đầu và điểm cuối lấy từ các đỉnh của hình chữ nhật?
+	\shortans[oly]{16}
+	\loigiai{
+		Dễ thấy có 4 Vectơ-không là: $\overrightarrow{AA},\overrightarrow{BB},\overrightarrow{CC},\overrightarrow{DD}$.
+		\begin{center}
+		\includegraphics[width=3.5cm]{images/C4B7_image729.png}
+		\end{center}
+		Từ mỗi đỉnh của hình chữ nhật, ta lập được 3 vectơ khác vectơ-không nhận đỉnh đó làm điểm đầu và điểm cuối là các đỉnh còn lại. Chẳng hạn với đỉnh $A$ ta có: $\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}$.\\
+		Suy ra có 12 vectơ khác $\overrightarrow{0}$. Như vậy có tất cả 16 vectơ thỏa mãn.
+	}
+\end{bt}
+
+%%% Bai07-049
+\begin{bt}
+	Cho tam giác $ABC$ đều cạnh $6$ và $G$ là trọng tâm. Gọi $I$ là trung điểm của $AG$. Tính độ dài của các vectơ $\overrightarrow{BI}$. (làm tròn kết quả đến chữ số thập phân thứ hai)
+	\shortans[oly]{4{,}58}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.3cm]{images/C4B7_image740.png}
+		\end{center}
+		Ta có $|\overrightarrow{AB}|=AB=6$\\
+		Gọi $M$ là trung điểm của $BC$, Ta có
+		\[\begin{aligned}&|\overrightarrow{AG}|=AG=\dfrac{2}{3}AM=\dfrac{2}{3}\sqrt{AB^{2}-BM^{2}}=\dfrac{2}{3}\sqrt{6^{2}-\dfrac{6^{2}}{4}}=\dfrac{6\sqrt{3}}{3}\\&|\overrightarrow{BI}|=BI=\sqrt{BM^{2}+MI^{2}}=\sqrt{\dfrac{6^{2}}{4}+\dfrac{6^{2}}{3}}=\dfrac{6\sqrt{21}}{6}=\sqrt{21}\end{aligned}\]
+	}
+\end{bt}
+
+%%% Bai07-050
+\begin{bt}
+	Cho hình thoi $ABCD$ cạnh $2$ và $\widehat{BAD}=60^\circ$. Tìm độ dài véc tơ $\overrightarrow{AC}$
+	\shortans[oly]{3{,}46}
+	\loigiai{
+		Theo qui tắc hình bình hành: $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$\\
+		Tam giác $ABD$ đều canh $a$, nên $AO=\dfrac{2\sqrt{3}}{2}=\sqrt{3}$\\
+		Vậy $|\overrightarrow{AB}+\overrightarrow{AD}|=|\overrightarrow{AC}|=AC=2AO=2\sqrt{3}\approx3{,}46$
+	}
+\end{bt}
+
+%%% Bai07-051
+\begin{bt}
+	Trên biển Đông, một tàu chuyển động đều từ vị trí $A$ theo hướng $N20^\circ E$ với vận tốc $20$ (km/h). Sau 2 giờ, tàu đến được vị trí $B$. Hỏi $A$ cách $B$ bao nhiêu kilômét?
+	\shortans[oly]{40}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.4cm]{images/C4B7_image761.png}
+		\end{center}
+		Ta sử dụng vectơ $\overrightarrow{v}$ có độ dài $\left|\overrightarrow{v}\right|=20$ để biểu thị cho vận tốc của tàu. Vectơ $\overrightarrow{AB}$ để biểu thị cho quãng đường và hướng chuyển động của tàu từ $A$ tới $B$. Do tàu chuyển động đều từ $A$, với vận tốc $20$ (km/h) và trong 2 giờ tới $B$ nên $AB=\left|\overrightarrow{AB}\right|=2\left|\overrightarrow{v}\right|=40$ (km).\\
+		Vậy $A$ cách $B$ khoảng $40$ (km).
+	}
+\end{bt}

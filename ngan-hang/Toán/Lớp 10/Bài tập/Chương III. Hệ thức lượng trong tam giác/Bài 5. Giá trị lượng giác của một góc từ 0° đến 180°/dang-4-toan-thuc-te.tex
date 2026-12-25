@@ -1,0 +1,48 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương III. Hệ thức lượng trong tam giác
+% Bài: Bài 5. Giá trị lượng giác của một góc từ 0° đến 180° · Toán thực tế
+% Số câu: 2
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai05-014
+\begin{bt}
+	Góc nghiêng của Mặt Trời tại một vị trí trên Trái Đất là góc nghiêng giữa tia nắng lúc giữa trưa với mặt đất. Trong thực tế, để đo trực tiếp góc này, vào giữa trưa (khoảng 12 giờ), em có thể dựng một thước thẳng vuông góc với mặt đất, đo độ dài của bóng thước trên mặt đất. Khi đó, tang của góc nghiêng Mặt Trời tại vị trí đặt thước bằng tỉ số giữa độ dài của thước và độ dài của bóng thước. Góc nghiêng của Mặt Trời phụ thuộc vào vĩ độ của vị trí đo và phụ thuộc vào thời gian đo trong năm (ngày thứ mấy trong năm). Tại vị trí có vĩ độ $\varphi$ và ngày thứ $N$ trong năm, góc nghiêng của Mặt Trời $\alpha$ còn được tính theo công thức sau:
+	\[\alpha=90^\circ-\varphi-\left|\cos\left(\left(\dfrac{2(N+10)}{365}-m\right)180^\circ\right)\right|\cdot23{,}5^\circ\]
+	trong đó $m=0$ nếu $1\le N\le172,m=1$ nếu $173\le N\le355,m=2$ nếu $356\le N\le365$.
+	\begin{enumerate}[a)]
+		\item Hãy áp dụng công thức trên đề tinh góc nghiêng của Mặt Trời vào ngày $10/10$ trong năm không nhuận (năm mà tháng 2 có 28 ngày) tại vị trí có vĩ độ $\varphi=20^\circ$.
+		\item Hãy xác định vĩ độ tại nơi em sinh sống và tính góc nghiêng của Mặt Trời tại đó theo hai cách đã được đề cập trong bài toán (đo trực tiếp và tính theo công thức) và so sánh hai kết quả thu được.\\
+			Chú ý. Công thức tính toán nói trên chính xác tới $\pm0{,}5^\circ$.\\
+			Góc nghiêng của Mặt Trời có ảnh hưởng tới sự hấp thụ nhiệt từ Mặt Trời của Trái Đất, tạo nên các mùa trong năm trên Trái Đất, chẳng hạn, vào mùa hè, góc nghiêng lớn nên nhiệt độ cao.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ngày $10/10$ là ngày thứ 283 của năm không nhuận. Do đó, góc nghiêng của Mặt Trời vào ngày này tại vĩ độ $\varphi=20^\circ$ bằng
+				\[\begin{aligned}&\alpha=90^\circ-20^\circ-\left|\cos\left(\left(\dfrac{2(283+10)}{365}-1\right)\cdot180^\circ\right)\right|\cdot23{,}5^\circ\\&=70^\circ-\left|\cos\dfrac{221}{365}\cdot180^\circ\right|\cdot23{,}5^\circ\approx62{,}35^\circ\end{aligned}\]
+			\item Chú ý. Vĩ độ của nơi có góc nghiêng Mặt Trời $\alpha$ vào ngày thứ $N$ trong năm bằng $\varphi=90^\circ-\alpha-\left|\cos\left(\dfrac{2(N+10)}{365}-1\right)\cdot180^\circ\right|\cdot23{,}5^\circ$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai05-015
+\begin{bt}
+	Một chiếc đu quay có bán kính $75\ \mathrm{m}$, tâm của vòng quay ở độ cao $90\ \mathrm{m}$ như hình vẽ dưới đây. Thời gian thực hiện mỗi vòng quay là $30$ phút. Nếu một người vào cabin tại vị trí thấp nhất của vòng quay thì sau $20$ phút quay người đó ở độ cao bao nhiêu mét?
+	\begin{center}
+	\includegraphics[width=6.6cm]{images/C3B5_image305.png}
+	\end{center}
+	\loigiai{
+		Giả sử chiếc đu quay quay theo chiều kim đồng hồ.\\
+		Gọi $M$ là vị trí thấp nhất của cabin, $M'$ là vị trí của cabin sau $20$ phút và các điểm $A,A',B,H$ (như hình vẽ).
+		\begin{center}
+		\includegraphics[width=6.6cm]{images/C3B5_image310.png}
+		\end{center}
+		Vì đi cả vòng quay mất 30 phút nên sau 20 phút, cabin sẽ đi quãng đường bằng chu vi đường tròn.\\
+		Sau $15$ phút, cabin di chuyển từ điểm $M$ đến điểm $B$, đi được chu vi đường tròn.\\
+		Trong $5$ phút tiếp theo, cabin đi chuyển từ điểm $B$ đến điểm $M'$ tương ứng chu vi đường tròn hay cung tròn.\\
+		Do đó $\widehat{BOM'}=\dfrac{1}{3}\cdot180^\circ=60^\circ\Rightarrow\widehat{AOM'}=90^\circ-60^\circ=30^\circ$\\
+		Ta có: $M'H=\sin30^\circ\cdot OM'=\dfrac{1}{2}\cdot75=37{,}5$ (mét)\\
+		Do đó độ cao của người đó là: $37{,}5+90=127{,}5$ (m)\\
+		Vậy sau 20 phút quay người đó ở độ cao $127{,}5\ \mathrm{m}$.
+	}
+\end{bt}

@@ -1,0 +1,81 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài 2. Tập hợp và các phép toán trên tập hợp · Xác định hiệu và phần bù các khoảng, đoạn, nửa khoảng
+% Số câu: 3
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai02-021
+\begin{bt}
+	Cho các tập hợp:
+	\[A=\{x\in\mathbb{R}|x<3\}\ B=\{x\in\mathbb{R}|1<x\le5\}\ C=\{x\in\mathbb{R}|-2\le x\le4\}\]
+	\begin{enumerate}[a)]
+		\item Hãy viết lại các tập hợp $A,B,C$ dưới kí hiệu khoảng, nửa khoảng, đoạn.
+		\item Tìm $A\cup B,A\cap B,A\setminus B$.
+		\item Tìm $(B\cup C)\setminus(A\cap C)$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có: $A=(-\infty;3)\ B=(1;5]\ C=[-2;4]$.
+			\item $\bullet$ Biểu diễn trên trục số\\
+				Suy ra $A\cup B=(-\infty;5]$\\
+				$\bullet$ Biểu diễn trên trục số\\
+				Suy ra $A\cap B=(1;3)$\\
+				$\bullet$ Biễu diễn trên trục số\\
+				Suy ra $A\setminus B=(-\infty;1]$
+			\item Bằng cách biểu diễn trên trục số ta có\\
+				$A\cap C=[-2;3)$ và $B\cup C=[-2;5]$\\
+				Suy ra ta có $(B\cup C)\setminus(A\cap C)=[3;5]$\\
+				Nhận xét: Việc biểu diễn trên trục số để tìm các phép toán tập hợp ta làm trên giấy nháp và trình bày kết quả vào.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-022
+\begin{bt}
+	Xác định các tập số sau và biểu diễn trên trục số:
+	\begin{enumerate}[a)]
+		\item $(-4;2]\cap[0;4)$
+		\item $(0;3)\cup[1;4]$
+		\item $[-4;3]\setminus[-2;1]$
+		\item $\mathbb{R}\setminus[1;3]$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $(-4;2]\cap[0;4)=[0;2]$\\
+				Biểu diễn tập đó trên trục số là
+			\item Ta có $(0;3)\cup[1;4]=(0;4]$\\
+				Biểu diễn tập đó trên trục số là
+			\item Ta có $[-4;3]\setminus[-2;1]=[-4;-2)\cup(1;3]$\\
+				Biểu diễn tập đó trên trục số là
+			\item Ta có $\mathbb{R}\setminus[1;3]=(-\infty;1)\cup(3;+\infty)$\\
+				Biểu diễn tập đó trên trục số là
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-023
+\begin{bt}
+	Cho các tập hợp $A=(-\infty;m)$ và $B=[3m-1;3m+3]$. Tìm $m$ để
+	\begin{enumerate}[a)]
+		\item $A\cap B=\varnothing$
+		\item $B\subset A$
+		\item $A\subset C_{\mathbb{R}}B$
+		\item $C_{\mathbb{R}}A\cap B\ne\varnothing$
+	\end{enumerate}
+	\loigiai{
+		Ta có biểu diễn trên trục số các tập $A$ và $B$ trên hình vẽ
+		\begin{enumerate}[a)]
+			\item Ta có $A\cap B=\varnothing$
+				\[\Leftrightarrow m\le3m-1\Leftrightarrow m\ge\dfrac{1}{2}\]
+				Vậy $m\ge\dfrac{1}{2}$ là giá trị cần tìm.
+			\item Ta có $B\subset A\Leftrightarrow3m+3<m\Leftrightarrow m<-\dfrac{3}{2}$\\
+				Vậy $m<-\dfrac{3}{2}$ là giá trị cần tìm.
+			\item Ta có $C_{\mathbb{R}}B=(-\infty;3m-1)\cup(3m+3;+\infty)$\\
+				Suy ra $A\subset C_{\mathbb{R}}B\Leftrightarrow m\le3m-1\Leftrightarrow m\ge\dfrac{1}{2}$\\
+				Vậy $m\ge\dfrac{1}{2}$ là giá trị cần tìm.
+			\item Ta có $C_{\mathbb{R}}A=[m;+\infty)$ suy ra $C_{\mathbb{R}}A\cap B\ne\varnothing\Leftrightarrow m\le3m+3\Leftrightarrow m\ge-\dfrac{3}{2}$\\
+				Vậy $m\ge-\dfrac{3}{2}$ là giá trị cần tìm.
+		\end{enumerate}
+	}
+\end{bt}

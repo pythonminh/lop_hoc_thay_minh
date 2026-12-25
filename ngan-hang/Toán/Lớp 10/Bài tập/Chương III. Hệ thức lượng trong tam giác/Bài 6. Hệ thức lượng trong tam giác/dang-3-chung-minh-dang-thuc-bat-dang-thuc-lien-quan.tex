@@ -1,0 +1,43 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương III. Hệ thức lượng trong tam giác
+% Bài: Bài 6. Hệ thức lượng trong tam giác · Chứng minh đẳng thức, bất đẳng thức liên quan đến các yếu tố của tam giác, tứ giác
+% Số câu: 3
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai06-008
+\begin{bt}
+	Cho tam giác $ABC$ thỏa mãn $\sin^{2}A=\sin B\cdot\sin C$. Chứng minh rằng
+	\begin{enumerate}[a)]
+		\item $a^{2}=bc$
+		\item $\cos A\ge\dfrac{1}{2}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Áp dụng định lí sin ta có $\sin A=\dfrac{a}{2R},\sin B=\dfrac{b}{2R},\sin C=\dfrac{c}{2R}$\\
+				Suy ra $\sin^{2}A=\sin B\cdot\sin C\Leftrightarrow\left(\dfrac{a}{2R}\right)^{2}=\dfrac{b}{2R}\cdot\dfrac{c}{2R}\Leftrightarrow a^{2}=bc$ đpcm
+			\item Áp dụng định lí côsin và câu a) ta có\\
+				$\cos A=\dfrac{b^{2}+c^{2}-a^{2}}{2bc}=\dfrac{b^{2}+c^{2}-bc}{2bc}\ge\dfrac{2bc-bc}{2bc}=\dfrac{1}{2}$ đpcm
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai06-009
+\begin{bt}
+	Cho tam giác $ABC$, chứng minh rằng: $\cot A=\dfrac{b^{2}+c^{2}-a^{2}}{4S}$
+	\loigiai{
+		Áp dụng định lí côsin và công thức $S=\dfrac{1}{2}bc\sin A$ ta có:\\
+		$\cot A=\dfrac{\cos A}{\sin A}=\dfrac{b^{2}+c^{2}-a^{2}}{2bc\sin A}=\dfrac{b^{2}+c^{2}-a^{2}}{4S}$ đpcm
+	}
+\end{bt}
+
+%%% Bai06-010
+\begin{bt}
+	Cho tam giác $ABC$ có $S=2R^{2}\sin A\sin B$. Chứng minh rằng tam giác $ABC$ là một tam giác vuông.
+	\loigiai{
+		Từ định lí sin và công thức tính diện tích, suy ra diện tích của tam giác bằng
+		\[S=\dfrac{abc}{4R}=\dfrac{(2R\sin A)(2R\sin B)(2R\sin C)}{4R}=2R^{2}\sin A\sin B\sin C.\]
+		Từ đó, do $S=2R^{2}\sin A\sin B$, suy ra $\sin C=1$ và do đó $\hat{C}=90^\circ$.\\
+		Suy ra điều phải chứng minh.
+	}
+\end{bt}

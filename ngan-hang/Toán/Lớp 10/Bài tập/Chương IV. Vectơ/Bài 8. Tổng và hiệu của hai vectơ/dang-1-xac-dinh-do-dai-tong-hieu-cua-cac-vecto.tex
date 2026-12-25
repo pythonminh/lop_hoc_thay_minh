@@ -1,0 +1,59 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 8. Tổng và hiệu của hai vectơ · Xác định độ dài tổng, hiệu của các vectơ
+% Số câu: 2
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai08-001
+\begin{bt}
+	Cho tam giác $ABC$ vuông tại $A$ có $\widehat{ABC}=30^\circ$ và $BC=a\sqrt{5}$.\\
+	Tính độ dài của các vectơ $\overrightarrow{AB}+\overrightarrow{BC}$, $\overrightarrow{AC}-\overrightarrow{BC}$ và $\overrightarrow{AB}+\overrightarrow{AC}$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=3.4cm]{images/C4B8_image35_v.png}
+		\end{center}
+		Theo quy tắc ba điểm ta có\\
+		$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$ Mà $\sin\widehat{ABC}=\dfrac{AC}{BC}$
+		\[\Rightarrow AC=BC\cdot\sin\widehat{ABC}=a\sqrt{5}\cdot\sin30^\circ=\dfrac{a\sqrt{5}}{2}\]
+		Do đó $\left|\overrightarrow{AB}+\overrightarrow{BC}\right|=\left|\overrightarrow{AC}\right|=AC=\dfrac{a\sqrt{5}}{2}$\\
+		$\overrightarrow{AC}-\overrightarrow{BC}=\overrightarrow{AC}+\overrightarrow{CB}=\overrightarrow{AB}$\\
+		Ta có $AC^{2}+AB^{2}=BC^{2}\Rightarrow AB=\sqrt{BC^{2}-AC^{2}}=\sqrt{5a^{2}-\dfrac{5a^{2}}{4}}=\dfrac{a\sqrt{15}}{2}$\\
+		Vì vậy $\left|\overrightarrow{AC}-\overrightarrow{BC}\right|=\left|\overrightarrow{AB}\right|=AB=\dfrac{a\sqrt{15}}{2}$\\
+		Gọi $D$ là điểm sao cho tứ giác $ABDC$ là hình bình hành.\\
+		Khi đó theo quy tắc hình bình hành ta có $\overrightarrow{AB}+\overrightarrow{AC}=\overrightarrow{AD}$\\
+		Vì tam giác $ABC$ vuông ở $A$ nên tứ giác $ABDC$ là hình chữ nhật suy ra $AD=BC=a\sqrt{5}$\\
+		Vậy $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=\left|\overrightarrow{AD}\right|=AD=a\sqrt{5}$
+	}
+\end{bt}
+
+%%% Bai08-002
+\begin{bt}
+	Cho hình vuông $ABCD$ có tâm là $O$ và cạnh $a$. $M$ là một điểm bất kỳ.
+	\begin{enumerate}[a)]
+		\item Tính $\left|\overrightarrow{AB}+\overrightarrow{AD}\right|,\left|\overrightarrow{OA}-\overrightarrow{CB}\right|,\left|\overrightarrow{CD}-\overrightarrow{DA}\right|$
+		\item Chứng minh rằng $\overrightarrow{u}=\overrightarrow{MA}+\overrightarrow{MB}-\overrightarrow{MC}-\overrightarrow{MD}$ không phụ thuộc vị trí điểm $M$. Tính độ dài vectơ $\overrightarrow{u}$
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.0cm]{images/C4B8_image60_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Theo quy tắc hình bình hành ta có $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$\\
+				Suy ra $\left|\overrightarrow{AB}+\overrightarrow{AD}\right|=\left|\overrightarrow{AC}\right|=AC$.\\
+				Áp dụng định lí Pitago ta có $AC^{2}=AB^{2}+BC^{2}=2a^{2}\Rightarrow AC=\sqrt{2}a$\\
+				Vậy $\left|\overrightarrow{AB}+\overrightarrow{AD}\right|=a\sqrt{2}$\\
+				Vì O là tâm của hình vuông nên $\overrightarrow{OA}=\overrightarrow{CO}$ suy ra $\overrightarrow{OA}-\overrightarrow{CB}=\overrightarrow{CO}-\overrightarrow{CB}=\overrightarrow{BC}$\\
+				Vậy $\left|\overrightarrow{OA}-\overrightarrow{CB}\right|=\overrightarrow{|BC|}=a$\\
+				Do $ABCD$ là hình vuông nên $\overrightarrow{CD}=\overrightarrow{BA}$ suy ra $\overrightarrow{CD}-\overrightarrow{DA}=\overrightarrow{BA}+\overrightarrow{AD}=\overrightarrow{BD}$\\
+				Mà $\left|\overrightarrow{BD}\right|=BD=\sqrt{AB^{2}+AD^{2}}=a\sqrt{2}$ suy ra $\left|\overrightarrow{CD}-\overrightarrow{DA}\right|=a\sqrt{2}$
+			\item Theo quy tắc phép trừ ta có
+				\[\overrightarrow{u}=\left(\overrightarrow{MA}-\overrightarrow{MC}\right)+\left(\overrightarrow{MB}-\overrightarrow{MD}\right)=\overrightarrow{CA}+\overrightarrow{DB}\]
+				Suy ra $\overrightarrow{u}$ không phụ thuộc vị trí điểm $M$.\\
+				Qua $A$ kẻ đường thẳng song song với $DB$ cắt $BC$ tại $C'$.\\
+				Khi đó tứ giác $ADBC'$ là hình bình hành (vì có cặp cạnh đối song song) suy ra $\overrightarrow{DB}=\overrightarrow{AC'}$\\
+				Do đó $\overrightarrow{u}=\overrightarrow{CA}+\overrightarrow{AC'}=\overrightarrow{CC'}$\\
+				Vì vậy $\left|\overrightarrow{u}\right|=\left|\overrightarrow{CC'}\right|=BC+BC'=a+a=2a$
+		\end{enumerate}
+	}
+\end{bt}

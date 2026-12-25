@@ -1,0 +1,68 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 9. Tích của một vectơ với một số · Phân tích một vectơ theo hai vectơ không cùng phương
+% Số câu: 3
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai09-008
+\begin{bt}
+	Cho tam giác $ABC$. Đặt $\overrightarrow{a}=\overrightarrow{AB},\overrightarrow{b}=\overrightarrow{AC}$.
+	\begin{enumerate}[a)]
+		\item Hãy dựng các điểm M, N thỏa mãn: $\overrightarrow{AM}=\dfrac{1}{3}\overrightarrow{AB},\overrightarrow{CN}=2\overrightarrow{BC}$
+		\item Hãy phân tích $\overrightarrow{CM},\overrightarrow{AN},\overrightarrow{MN}$ qua các véc tơ $\overrightarrow{a}$ và $\overrightarrow{b}$.
+		\item Gọi I là điểm thỏa: $\overrightarrow{MI}=\overrightarrow{CM}$. Chứng minh $I,A,N$ thẳng hàng
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.2cm]{images/C4B9_image241_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Vì $\overrightarrow{AM}=\dfrac{1}{3}\overrightarrow{AB}$ suy ra M thuộc cạnh AB và $AM=\dfrac{1}{3}AB$; $\overrightarrow{CN}=2\overrightarrow{BC}$, suy ra N thuộc tia BC và $CN=2BC$.
+			\item Ta có: $\overrightarrow{CM}=\overrightarrow{CA}+\overrightarrow{AM}=-\overrightarrow{AC}+\dfrac{1}{3}\overrightarrow{AB}=\dfrac{1}{3}\overrightarrow{a}-\overrightarrow{b}$
+				\[\overrightarrow{AN}=\overrightarrow{AB}+\overrightarrow{BN}=\overrightarrow{AB}+3\overrightarrow{BC}=\overrightarrow{AB}+3(\overrightarrow{AC}-\overrightarrow{AB})=-2\overrightarrow{a}+3\overrightarrow{b}\]
+				\[\overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{AN}=-\dfrac{1}{3}\overrightarrow{a}-2\overrightarrow{a}+3\overrightarrow{b}=-\dfrac{7}{3}\overrightarrow{a}+3\overrightarrow{b}.\]
+			\item Ta có: $\overrightarrow{AI}=\overrightarrow{AM}+\overrightarrow{MI}=\dfrac{1}{3}\overrightarrow{AB}+\overrightarrow{CM}=\dfrac{1}{3}\overrightarrow{a}+\dfrac{1}{3}\overrightarrow{a}-\overrightarrow{b}=-\dfrac{1}{3}(-2\overrightarrow{a}+3\overrightarrow{b})$\\
+				$\Rightarrow\overrightarrow{AI}=-\dfrac{1}{3}\overrightarrow{AN}\Rightarrow$ A, I, N thẳng hàng.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai09-009
+\begin{bt}
+	Cho tam giác $ABC$, trên cạnh BC lấy M sao cho $BM=3CM$, trên đoạn AM lấy N sao cho $2AN=5MN$. G là trọng tâm tam giác $ABC$.
+	\begin{enumerate}[a)]
+		\item Phân tích các vectơ $\overrightarrow{AM},\overrightarrow{BN}$ qua các véc tơ $\overrightarrow{AB}$ và $\overrightarrow{AC}$
+		\item Phân tích các vectơ $\overrightarrow{GC},\overrightarrow{MN}$ qua các véc tơ $\overrightarrow{GA}$ và $\overrightarrow{GB}$
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.4cm]{images/C4B9_image262_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Theo giả thiết ta có: $\overrightarrow{BM}=\dfrac{3}{4}\overrightarrow{BC}$ và $\overrightarrow{AN}=\dfrac{5}{7}\overrightarrow{AM}$ suy ra $\overrightarrow{AM}=\overrightarrow{AB}+\overrightarrow{BM}=\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{BC}$
+				\[=\overrightarrow{AB}+\dfrac{3}{4}\left(\overrightarrow{AC}-\overrightarrow{AB}\right)=\dfrac{1}{4}\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{AC}\]
+				\[\overrightarrow{BN}=\overrightarrow{BA}+\overrightarrow{AN}=-\overrightarrow{AB}+\dfrac{5}{7}\overrightarrow{AM}\]
+				\[=-\overrightarrow{AB}+\dfrac{5}{7}\left(\dfrac{1}{4}\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{AC}\right)=-\dfrac{23}{28}\overrightarrow{AB}+\dfrac{15}{28}\overrightarrow{AC}\]
+			\item Vì G là trọng tâm tam giác $ABC$ nên $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{0}$ suy ra $\overrightarrow{GC}=-\overrightarrow{GA}-\overrightarrow{GB}$\\
+				Ta có $\overrightarrow{MN}=-\dfrac{2}{7}\overrightarrow{AM}=-\dfrac{2}{7}\left(\dfrac{1}{4}\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{AC}\right)$
+				\[=-\dfrac{1}{14}\left(\overrightarrow{GB}-\overrightarrow{GA}\right)-\dfrac{3}{14}\left(\overrightarrow{GC}-\overrightarrow{GA}\right)\]
+				\[\begin{aligned}&=-\dfrac{1}{14}\left(\overrightarrow{GB}-\overrightarrow{GA}\right)-\dfrac{3}{14}\left(-\overrightarrow{GA}-\overrightarrow{GB}-\overrightarrow{GA}\right)\\&=\dfrac{1}{2}\overrightarrow{GA}+\dfrac{1}{7}\overrightarrow{GB}\end{aligned}\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai09-010
+\begin{bt}
+	Cho hình bình hành $ABCD$. Gọi M, N lần lượt là hai điểm nằm trên hai cạnh AB và CD sao cho $AB=3AM,CD=2CN$ và G là trọng tâm tam giác $MNB$. Phân tích các vectơ $\overrightarrow{AN},\overrightarrow{MN},\overrightarrow{AG}$ qua các véc tơ $\overrightarrow{AB}$ và $\overrightarrow{AC}$
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.7cm]{images/C4B9_image282_v.png}
+		\end{center}
+		Ta có: $\overrightarrow{AN}=\overrightarrow{AC}+\overrightarrow{CN}=\overrightarrow{AC}-\dfrac{1}{2}\overrightarrow{AB}$
+		\[\begin{aligned}&\overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{AN}=-\dfrac{1}{3}\overrightarrow{AB}+\overrightarrow{AC}-\dfrac{1}{2}\overrightarrow{AB}\\&=-\dfrac{5}{6}\overrightarrow{AB}+\overrightarrow{AC}\end{aligned}\]
+		Vì G là trọng tâm tam giác $MNB$ nên
+		\[3\overrightarrow{AG}=\overrightarrow{AM}+\overrightarrow{AN}+\overrightarrow{AB}=\dfrac{1}{3}\overrightarrow{AB}+\left(\overrightarrow{AC}-\dfrac{1}{2}\overrightarrow{AB}\right)+\overrightarrow{AB}=\dfrac{5}{6}\overrightarrow{AB}+\overrightarrow{AC}\]
+		Suy ra $\overrightarrow{AG}=\dfrac{5}{18}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}$
+	}
+\end{bt}

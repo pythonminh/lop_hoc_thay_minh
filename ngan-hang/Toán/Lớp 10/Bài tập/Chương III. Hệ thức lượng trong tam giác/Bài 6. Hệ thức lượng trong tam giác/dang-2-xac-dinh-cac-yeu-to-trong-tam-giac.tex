@@ -1,0 +1,46 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương III. Hệ thức lượng trong tam giác
+% Bài: Bài 6. Hệ thức lượng trong tam giác · Xác định các yếu tố trong tam giác
+% Số câu: 3
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai06-005
+\begin{bt}
+	Cho tam giác $ABC$ có $AB=4,AC=5$ và $\cos A=\dfrac{3}{5}$.\\
+	Tính cạnh BC, và độ dài đường cao kẻ từ A.
+	\loigiai{
+		Áp dụng định lí côsin ta có $BC^{2}=AB^{2}+AC^{2}-2AB\cdot AC\cdot\cos A=4^{2}+5^{2}-2\cdot4\cdot5\cdot\dfrac{3}{5}=29$\\
+		Suy ra $BC=\sqrt{29}$\\
+		Vì $\sin^{2}A+\cos^{2}A=1$ nên $\sin A=\sqrt{1-\cos^{2}A}=\sqrt{1-\dfrac{9}{25}}=\dfrac{4}{5}$\\
+		Theo công thức tính diện tích ta có $S_{ABC}=\dfrac{1}{2}AB\cdot AC\cdot\sin A=\dfrac{1}{2}\cdot4\cdot5\cdot\dfrac{4}{5}=8$ (1)\\
+		Mặt khác $S_{ABC}=\dfrac{1}{2}a\cdot h_{a}=\dfrac{1}{2}\cdot\sqrt{29}\cdot h_{a}$ (2)\\
+		Từ (1) và (2) suy ra $\dfrac{1}{2}\cdot\sqrt{29}\cdot h_{a}=8\Rightarrow h_{a}=\dfrac{16\sqrt{29}}{29}$\\
+		Vậy độ dài đường cao kẻ từ A là $h_{a}=\dfrac{16\sqrt{29}}{29}$
+	}
+\end{bt}
+
+%%% Bai06-006
+\begin{bt}
+	Cho tam giác $ABC$ nội tiếp đường tròn bán kính bằng 3, biết $\widehat{A}=30^\circ,\widehat{B}=45^\circ$. Tính độ dài trung tuyến kẻ từ A và bán kính đường tròn nội tiếp tam giác.
+	\loigiai{
+		Ta có $\widehat{C}=180^\circ-\widehat{A}-\widehat{B}=180^\circ-30^\circ-45^\circ=105^\circ$\\
+		Theo định lí sin ta có $a=2R\sin A=2\cdot3\cdot\sin30^\circ=3$, $b=2R\sin B=2\cdot3\cdot\sin45^\circ=6\cdot\dfrac{\sqrt{2}}{2}=3\sqrt{2}$
+		\[c=2R\sin C=2\cdot3\cdot\sin105^\circ\approx5{,}796\]
+		Theo công thức đường trung tuyến ta có $m_{a}^{2}=\dfrac{2\left(b^{2}+c^{2}\right)-a^{2}}{4}\approx\dfrac{2\left(18+5{,}796^{2}\right)-9}{4}=23{,}547$\\
+		Theo công thức tính diện tích tam giác ta có
+		\[S_{ABC}=pr=\dfrac{1}{2}bc\sin A\Rightarrow r=\dfrac{bc\sin A}{2p}\approx\dfrac{3\sqrt{2}\cdot5{,}796\sin30^\circ}{3+3\sqrt{2}+5{,}796}\approx0{,}943\]
+	}
+\end{bt}
+
+%%% Bai06-007
+\begin{bt}
+	Cho tam giác $ABC$ biết $a=2\sqrt{3},b=2\sqrt{2},c=\sqrt{6}-\sqrt{2}$. Tính góc lớn nhất của tam giác.
+	\loigiai{
+		Theo giải thiết ta có $c<b<a$ suy ra $\widehat{C}<\widehat{B}<\widehat{A}$ do đó góc A là lớn nhất.\\
+		Theo định lí côsin ta có
+		\[\cos A=\dfrac{b^{2}+c^{2}-a^{2}}{2bc}=\dfrac{8+\left(\sqrt{6}-\sqrt{2}\right)^{2}-12^{2}}{2\cdot2\sqrt{2}\cdot\left(\sqrt{6}-\sqrt{2}\right)}=\dfrac{4-4\sqrt{3}}{8\sqrt{3}-8}=-\dfrac{1}{2}\]
+		Suy ra $\widehat{A}=120^\circ$\\
+		Vậy góc lớn nhất là góc A có số đo là $120^\circ$.
+	}
+\end{bt}

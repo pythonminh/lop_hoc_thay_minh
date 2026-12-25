@@ -1,0 +1,82 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 8. Tổng và hiệu của hai vectơ · Chứng minh đẳng thức vectơ
+% Số câu: 3
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai08-003
+\begin{bt}
+	Cho năm điểm $A,B,C,D,E$. Chứng minh rằng
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{AB}+\overrightarrow{CD}+\overrightarrow{EA}=\overrightarrow{CB}+\overrightarrow{ED}$
+		\item $\overrightarrow{AC}+\overrightarrow{CD}-\overrightarrow{EC}=\overrightarrow{AE}-\overrightarrow{DB}+\overrightarrow{CB}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Biến đổi vế trái ta có
+				\[\begin{aligned}&VT=\left(\overrightarrow{AC}+\overrightarrow{CB}\right)+\overrightarrow{CD}+\left(\overrightarrow{ED}+\overrightarrow{DA}\right)\\&=\left(\overrightarrow{CB}+\overrightarrow{ED}\right)+\left(\overrightarrow{AC}+\overrightarrow{CD}\right)+\overrightarrow{DA}\\&=\left(\overrightarrow{CB}+\overrightarrow{ED}\right)+\overrightarrow{AD}+\overrightarrow{DA}\end{aligned}\]
+				$=\overrightarrow{CB}+\overrightarrow{ED}=VP$ ĐPCM
+			\item Đẳng thức tương đương với
+				\[\begin{aligned}&\left(\overrightarrow{AC}-\overrightarrow{AE}\right)+\left(\overrightarrow{CD}-\overrightarrow{CB}\right)-\overrightarrow{EC}+\overrightarrow{DB}=\overrightarrow{0}\\&\Leftrightarrow\overrightarrow{EC}+\overrightarrow{BD}-\overrightarrow{EC}+\overrightarrow{DB}=\overrightarrow{0}\end{aligned}\]
+				$\overrightarrow{BD}+\overrightarrow{DB}=\overrightarrow{0}$ (đúng) ĐPCM.
+				\begin{center}
+				\includegraphics[width=5.6cm]{images/C4B8_image92_v.png}
+				\end{center}
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai08-004
+\begin{bt}
+	Cho hình bình hành $ABCD$ tâm $O$. M là một điểm bất kì trong mặt phẳng. Chứng minh rằng
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{BA}+\overrightarrow{DA}+\overrightarrow{AC}=\overrightarrow{0}$
+		\item $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{0}$
+		\item $\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{MB}+\overrightarrow{MD}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\overrightarrow{BA}+\overrightarrow{DA}+\overrightarrow{AC}=-\overrightarrow{AB}-\overrightarrow{AD}+\overrightarrow{AC}$
+				\[=-\left(\overrightarrow{AB}+\overrightarrow{AD}\right)+\overrightarrow{AC}\]
+				Theo quy tắc hình bình hành ta có $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$ suy ra
+				\[\overrightarrow{BA}+\overrightarrow{DA}+\overrightarrow{AC}=-\overrightarrow{AC}+\overrightarrow{AC}=\overrightarrow{0}\]
+			\item Vì ABCD là hình bình hành nên ta có: $\overrightarrow{OA}=\overrightarrow{CO}\Rightarrow\overrightarrow{OA}+\overrightarrow{OC}=\overrightarrow{OA}+\overrightarrow{AO}=\overrightarrow{0}$\\
+				Tương tự: $\overrightarrow{OB}+\overrightarrow{OD}=\overrightarrow{0}\Rightarrow\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{0}$.
+			\item Cách 1: Vì ABCD là hình bình hành nên $\overrightarrow{AB}=\overrightarrow{DC}\Rightarrow\overrightarrow{BA}+\overrightarrow{DC}=\overrightarrow{BA}+\overrightarrow{AB}=\overrightarrow{0}$
+				\[\begin{aligned}&\Rightarrow\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{MB}+\overrightarrow{BA}+\overrightarrow{MD}+\overrightarrow{DC}\\&=\overrightarrow{MB}+\overrightarrow{MD}+\overrightarrow{BA}+\overrightarrow{DC}=\overrightarrow{MB}+\overrightarrow{MD}\end{aligned}\]
+				Cách 2: Đẳng thức tương đương với\\
+				$\overrightarrow{MA}-\overrightarrow{MB}=\overrightarrow{MD}-\overrightarrow{MC}\Leftrightarrow\overrightarrow{BA}=\overrightarrow{CD}$ (đúng do $ABCD$ là hình bình hành)
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai08-005
+\begin{bt}
+	Cho tam giác $ABC$. Gọi M, N, P lần lượt là trung điểm của $BC,CA,AB$. Chứng minh rằng
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{BM}+\overrightarrow{CN}+\overrightarrow{AP}=\overrightarrow{0}$
+		\item $\overrightarrow{AP}+\overrightarrow{AN}-\overrightarrow{AC}+\overrightarrow{BM}=\overrightarrow{0}$
+		\item $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{OM}+\overrightarrow{ON}+\overrightarrow{OP}$ với $O$ là điểm bất kì.
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.4cm]{images/C4B8_image115_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Vì $PN,MN$ là đường trung bình của tam giác $ABC$ nên\\
+				$PN//BM,MN//BP$ suy ra tứ giác $BMNP$ là hình bình hành
+				\[\Rightarrow\overrightarrow{BM}=\overrightarrow{PN}\]
+				$N$ là trung điểm của $AC\Rightarrow\overrightarrow{CN}=\overrightarrow{NA}$\\
+				Do đó theo quy tắc ba điểm ta có
+				\[\begin{aligned}&\overrightarrow{BM}+\overrightarrow{CN}+\overrightarrow{AP}=\left(\overrightarrow{PN}+\overrightarrow{NA}\right)+\overrightarrow{AP}\\&=\overrightarrow{PA}+\overrightarrow{AP}=\overrightarrow{0}\end{aligned}\]
+			\item Vì tứ giác $APMN$ là hình bình hành nên theo quy tắc hình bình hành ta có $\overrightarrow{AP}+\overrightarrow{AN}=\overrightarrow{AM}$, kết hợp với quy tắc trừ
+				\[\Rightarrow\overrightarrow{AP}+\overrightarrow{AN}-\overrightarrow{AC}+\overrightarrow{BM}=\overrightarrow{AM}-\overrightarrow{AC}+\overrightarrow{BM}=\overrightarrow{CM}+\overrightarrow{BM}\]
+				Mà $\overrightarrow{CM}+\overrightarrow{BM}=\overrightarrow{0}$ do $M$ là trung điểm của $BC$.\\
+				Vậy $\overrightarrow{AP}+\overrightarrow{AN}-\overrightarrow{AC}+\overrightarrow{BM}=\overrightarrow{0}$.
+			\item Theo quy tắc ba điểm ta có
+				\[\begin{aligned}&\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\left(\overrightarrow{OP}+\overrightarrow{PA}\right)+\left(\overrightarrow{OM}+\overrightarrow{MB}\right)+\left(\overrightarrow{ON}+\overrightarrow{NC}\right)\\&=\left(\overrightarrow{OM}+\overrightarrow{ON}+\overrightarrow{OP}\right)+\overrightarrow{PA}+\overrightarrow{MB}+\overrightarrow{NC}\\&=\left(\overrightarrow{OM}+\overrightarrow{ON}+\overrightarrow{OP}\right)-\left(\overrightarrow{BM}+\overrightarrow{CN}+\overrightarrow{AP}\right)\end{aligned}\]
+				Theo câu a) ta có $\overrightarrow{BM}+\overrightarrow{CN}+\overrightarrow{AP}=\overrightarrow{0}$ suy ra $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{OM}+\overrightarrow{ON}+\overrightarrow{OP}$.
+		\end{enumerate}
+	}
+\end{bt}

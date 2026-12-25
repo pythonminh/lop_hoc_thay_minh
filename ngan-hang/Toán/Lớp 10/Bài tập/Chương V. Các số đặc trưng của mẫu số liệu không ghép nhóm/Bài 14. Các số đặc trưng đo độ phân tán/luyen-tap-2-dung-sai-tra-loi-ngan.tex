@@ -1,0 +1,423 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+% Bài: Bài 14. Các số đặc trưng đo độ phân tán · Luyện tập 2 – Đúng sai và trả lời ngắn
+% Số câu: 16
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+\section{Luyện tập 2 – Đúng sai và trả lời ngắn}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%%% Bai14-038
+\begin{ex}
+	\nguon{TRƯỜNG THPT CHU VĂN AN-HK1-NĂM 25-26}
+	Mẫu số liệu sau đây cho biết chiều cao của 10 học sinh (đơn vị: cm)
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+	\hline
+	165 & 155 & 160 & 145 & 157 & 162 & 148 & 170 & 172 & 152 \\ \hline
+	\end{tabular}
+	\end{center}
+	Khẳng định sau đây đúng hay sai.
+	\choiceTF
+	{Chiều cao trung bình của 10 học sinh là $157{,}6$}
+	{\True Khoảng tứ phân vị của mẫu số liệu là $13$}
+	{\True Khoảng biến thiên của mẫu số liệu là $27$}
+	{Phương sai của mẫu số liệu trên nhỏ hơn $64$}
+	\loigiai{
+		Sắp xếp mẫu số liệu theo thứ tự không giảm, ta được:
+		\[145, 148, 152, 155, 157, 160, 162, 165, 170, 172.\]
+		\begin{itemchoice}
+			\item Chiều cao trung bình của $10$ học sinh là:
+				\[\overline{x}=\dfrac{145+148+152+155+157+160+162+165+170+172}{10}=\dfrac{1586}{10}=158{,}6\ \mathrm{cm}.\]
+				Mệnh đề sai.
+			\item Tìm khoảng tứ phân vị:
+				\begin{itemize}
+					\item Vì cỡ mẫu $n=10$ là số chẵn nên trung vị là trung bình cộng của hai giá trị chính giữa (vị trí thứ $5$ và thứ $6$): $Q_{2}=\dfrac{157+160}{2}=158{,}5$.
+					\item Nửa dưới của mẫu số liệu gồm $5$ giá trị: $145, 148, 152, 155, 157$. Trung vị của nửa này là tứ phân vị thứ nhất: $Q_{1}=152$.
+					\item Nửa trên của mẫu số liệu gồm $5$ giá trị: $160, 162, 165, 170, 172$. Trung vị của nửa này là tứ phân vị thứ ba: $Q_{3}=165$.
+					\item Khoảng tứ phân vị của mẫu số liệu là: $\Delta_{Q}=Q_{3}-Q_{1}=165-152=13$.
+				\end{itemize}
+				Mệnh đề đúng.
+			\item Khoảng biến thiên của mẫu số liệu là: $R=x_{\max}-x_{\min}=172-145=27$. Mệnh đề đúng.
+			\item Phương sai của mẫu số liệu:\\
+				Áp dụng công thức tính phương sai mẫu: $s^{2}=\dfrac{1}{10}\sum\limits_{i=1}^{10} \left(x_{i}-\overline{x}\right)^{2}$
+				\[s^{2}=\dfrac{(145-158{,}6)^{2}+(148-158{,}6)^{2}+\ldots+(172-158{,}6)^{2}}{10}\]
+				\[s^{2}=\dfrac{184{,}96+112{,}36+43{,}56+12{,}96+2{,}56+1{,}96+11{,}56+40{,}96+129{,}96+179{,}56}{10}\]
+				\[s^{2}=\dfrac{720{,}4}{10}=72{,}04.\]
+				Nếu tính theo phương sai mẫu hiệu chỉnh: $s^{2}=\dfrac{720{,}4}{9}\approx80{,}04$.\\
+				Cả hai cách tính đều cho kết quả phương sai lớn hơn $64$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai14-039
+\begin{ex}
+	Nhiệt độ trung bình $\left(^\circ C\right)$ mỗi tháng trong năm tại một trạm quan trắc được thống kê như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+	\hline
+	1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\ \hline
+	$19{,}6$ & $19{,}6$ & $23{,}2$ & $22{,}3$ & $29{,}9$ & $32{,}1$ & $31{,}6$ & $29{,}3$ & $29{,}2$ & $24{,}8$ & $23{,}9$ & $18{,}6$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Khi đó:
+	\choiceTF
+	{\True Nhiệt độ trung bình trong năm: $25{,}34^\circ C$}
+	{Tháng 7 có nhiệt độ cao nhất}
+	{\True Phương sai $s^{2}=21{,}98$}
+	{Độ lệch chuẩn $s=3{,}69$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Nhiệt độ trung bình trong năm: $25{,}34^\circ C$. Mệnh đề đúng.
+			\item Tháng 6 nhiệt độ cao nhất. Mệnh đề sai.
+			\item Phương sai $s^{2}=21{,}98$,. Mệnh đề đúng.
+			\item Độ lệch chuẩn $s=4{,}69$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai14-040
+\begin{ex}
+	Số liệu thống kê tỉ lệ (\%) tốt nghiệp THPT của một địa phương từ năm học 2001- 2002 đến năm học 2016 - 2017 được cho như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|}
+	\hline
+	$98{,}82$ & $97{,}46$ & $99{,}19$ & $98{,}90$ & $98{,}65$ & $79{,}51$ & $85{,}06$ & $86{,}18$ \\ \hline
+	$98{,}68$ & $99{,}23$ & $99{,}93$ & $99{,}34$ & $99{,}74$ & $93{,}08$ & $97{,}34$ & $97{,}82$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Khi đó:
+	\choiceTF
+	{\True Tỉ lệ tốt nghiệm trung bình: $95{,}56$\%}
+	{$99{,}19$ là tỉ lệ (\%) tốt nghiệp THPT cao nhất}
+	{Phương sai: $s^{2}=36{,}03$}
+	{\True Độ lệch chuẩn: $s=6{,}09$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Tỉ lệ tốt nghiệm trung bình: $95{,}56$ \%. Mệnh đề đúng.
+			\item Mệnh đề sai.
+			\item Phương sai: $s^{2}=37{,}03$,. Mệnh đề sai.
+			\item Độ lệch chuẩn: $s=6{,}09$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai14-041
+\begin{ex}
+	Một cơ sở chăn nuôi gia câm tiến hành nuôi thử nghiệm giống gà đẻ trứng mới. Khi gà đã cho trứng họ tiến hành khảo sát với 20 quả được cân nặng (gam) như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+	\hline
+	40 & 42 & 36 & 38 & 40 & 42 & 29 & 48 & 43 & 43 \\ \hline
+	41 & 41 & 39 & 44 & 45 & 41 & 40 & 39 & 42 & 41 \\ \hline
+	\end{tabular}
+	\end{center}
+	Khi đó:
+	\choiceTF
+	{\True Giá trị nhỏ nhất của mẫu là 29}
+	{\True Giá trị lớn nhất của mẫu là $48$}
+	{Khoảng tứ phân vị: $\Delta_{Q}=2$}
+	{\True Các giá trị bất thường là 29 và 48}
+	\loigiai{
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Sắp xếp mẫu theo thứ tự tăng dần, ta tìm được giá trị nhỏ nhất của mẫu là 29, giá trị lớn nhất của mẫu là 48. Mệnh đề đúng.
+			\item Ta có: $Q_{1}=39{,}5;Q_{2}=41$ và $Q_{3}=42{,}5$. Khoảng tứ phân vị: $\Delta_{Q}=42{,}5-39{,}5=3$. Mệnh đề sai.
+			\item $Q_{1}-1{,}5\cdot\Delta_{Q}=35$ và $Q_{3}+1{,}5\cdot\Delta_{Q}=47$.\\
+				Các giá trị bất thường là 29 và 48. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai14-042
+\begin{ex}
+	Mẫu số liệu dưới đây thống kê thời gian chờ xe bus (đơn vi: phút) của 10 học sinh ở cùng một bến:
+	\[1;\ 4;\ 5;\ 6;\ 6;\ 8;\ 10;\ 11;\ 12;\ 25\]
+	Khi đó:
+	\choiceTF
+	{\True Số trung bình cộng của mẫu số liệu là: $\overline{x}=8{,}8$ (phút)}
+	{Khoảng tứ phân vị của mẫu số liệu là: $\Delta_{Q}=5$ (phút)}
+	{Độ lệch chuẩn của mẫu số liệu là: $s\approx5{,}27$ (phút)}
+	{\True 25 là giá trị bất thường của mẫu số liệu}
+	\loigiai{
+		\begin{itemchoice}
+			\item Số trung bình cộng của mẫu số liệu là:\\
+				$\overline{x}=\dfrac{1+4+5+6+6+8+10+11+12+25}{10}=8{,}8$ (phút). Mệnh đề đúng.
+			\item Mẫu số liệu đã sắp xếp theo thứ tự không giảm.\\
+				Trung vị của mẫu số liệu là: $\dfrac{6+8}{2}=7$ (phút).\\
+				Trung vị của dãy $1, 4, 5, 6, 6$ là 5. Trung vị của dãy $8, 10, 11, 12, 25$ là 11.\\
+				Vậy tứ phân vị của mẫu số liệu là: $Q_{1}=5$ (phút), $Q_{2}=7$ (phút), $Q_{3}=11$ (phút).\\
+				Khoảng tứ phân vị của mẫu số liệu là: $\Delta_{Q}=11-5=6$ (phút). Mệnh đề sai.
+			\item Ta có: $(1-8{,}8)^{2}+(4-8{,}8)^{2}+(5-8{,}8)^{2}+(6-8{,}8)^{2}\cdot2+(8-8{,}8)^{2}$ $+(10-8{,}8)^{2}+(11-8{,}8)^{2}+(12-8{,}8)^{2}+(25-8{,}8)^{2}=393{,}6$.\\
+				Suy ra phương sai của mẫu số liệu là: $s^{2}=\dfrac{393{,}6}{10}=39{,}36$.\\
+				Độ lệch chuẩn của mẫu số liệu là: $s=\sqrt{39{,}36}\approx6{,}27$ (phút). Mệnh đề sai.
+			\item Khoảng biến thiên của mẫu số liệu là: $R=25-1=24$ (phút).\\
+				Ta có: $Q_{1}-\dfrac{3}{2}\Delta_{Q}=5-\dfrac{3}{2}\cdot6=-4,Q_{3}+\dfrac{3}{2}\cdot\Delta_{Q}=11+\dfrac{3}{2}\cdot6=20$. Vì $25>20$ nên 25 là giá trị bất thường của mẫu số liệu. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai14-043
+\begin{ex}
+	Bạn Hưng và bạn Thịnh thống kê kết quả chiều cao (đơn vị: xăng-ti-mét) của 5 cây nguyệt quế mà mỗi người trồng sau một thời gian như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+	\hline
+	Cây của bạn Hưng & 35 & 36 & 38 & 36 & 37 \\ \hline
+	Cây của bạn Thịhh & 30 & 35 & 38 & 41 & 30 \\ \hline
+	\end{tabular}
+	\end{center}
+	Khi đó:
+	\choiceTF
+	{\True Số trung bình cộng của mẫu số liệu cây của bạn Hưng là: $\overline{x}_{H}=36{,}4\ (\mathrm{cm})$}
+	{Số trung bình cộng của mẫu số liệu cây của bạn Thịnh là: $\overline{x}_{T}=32{,}4\ (\mathrm{cm})\cdot$}
+	{Phương sai của mẫu số liệu cây của bạn Hưng lớn hơn Phương sai của mẫu số liệu cây của bạn Thịnh}
+	{\True Các cây nguyệt quế của bạn Hưng phát triển chiều cao đồng đều hơn}
+	\loigiai{
+		Mẫu số liệu chiều cao 5 cây do bạn Hưng trồng là: $\begin{array}{c}35	36;\ 38;\ 36;\ 37(1)\end{array}$\\
+		Mẫu số liệu chiều cao 5 cây do bạn Thịnh trồng là: $\begin{array}{c}30	35;\ 38;\ 41;\ 33(2)\end{array}$
+		\begin{itemchoice}
+			\item Số trung bình cộng của mẫu số liệu (1) là: $\overline{x}_{H}=\dfrac{35+36+38+36+37}{5}=36{,}4\ (\mathrm{cm})$. Mệnh đề đúng.
+			\item Số trung bình cộng của mẫu số liệu (2) là: $\overline{x}_{T}=\dfrac{30+35+38+41+33}{5}=35{,}4\ (\mathrm{cm})\cdot$. Mệnh đề sai.
+			\item Phương sai của mẫu số liệu (1) là: $s_{H}^{2}=1{,}04$.\\
+				Phương sai của mẫu số liệu (2) là: $s_{T}^{2}=14{,}64$. Mệnh đề sai.
+			\item $s_{H}^{2}<s_{T}^{2}$ nên các cây nguyệt quế của bạn Hưng phát triển chiều cao đồng đều hơn. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai14-044
+\begin{ex}
+	Điểm kiểm tra học kì môn toán của các bạn tổ 1 và tổ 2 lớp $10\ A$ được cho như sau:\\
+	Tổ $1:7;\ 8;\ 8;\ 8;\ 9;\ 8;\ 8;\ 8$;\\
+	Tổ $2:10;\ 6;\ 8;\ 9;\ 9;\ 7;\ 8;\ 7;\ 8$.\\
+	Khi đó:
+	\choiceTF
+	{\True Điểm trung bình kiểm tra hai tổ có như nhau}
+	{Khoảng biến thiên tổ 1 là $R_{1}=3$}
+	{\True Khoảng biến thiên tổ 2 là $R_{2}=4$}
+	{Các bạn tổ 2 học toán đồng đều hơn các bạn tổ 1}
+	\loigiai{
+		\begin{itemchoice}
+			\item Điểm trung bình môn toán hai tổ bằng nhau và bằng 8. Mệnh đề đúng.
+			\item Đối với tổ 1, điểm kiểm tra cao nhất và thấp nhất lần lượt là $9;7$. Vì vậy khoảng biến thiên là $R_{1}=9-7=2$. Mệnh đề sai.
+			\item Đối với tổ 2, điểm kiểm tra cao nhất và thấp nhất lần lượt là 10; 6. Vì vậy khoảng biến thiên là $R_{2}=10-6=4$. Mệnh đề đúng.
+			\item Ta thấy $R_{1}=2$ nên mẫu số liệu ghi chép điểm số tổ 1 có tính phân tán thấp. Ngược lại $R_{2}=4$ nên mẫu số liệu ghi chép điểm số của tổ 2 có tính phân tán cao hơn của tổ 1.\\
+				Vậy các bạn tổ 1 học toán đồng đều hơn các bạn tổ 2 (vì $R_{1}<R_{2}$ ). Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai14-045
+\begin{ex}
+	Mỗi mẫu số liệu sau ghi rõ số bàn thắng của hai đội tuyển Việt Nam và Thái Lan trong một năm dương lịch khi thi đấu với các đội bóng khác ở khu vực.\\
+	Số bàn thắng đội tuyển Việt Nam: $4;\ 3;\ 2;\ 1;\ 6;\ 2;\ 3;\ 3;\ 2;\ 2;\ 3;\ 5$.\\
+	Số bàn thắng đội tuyển Thái Lan: $6;\ 8;\ 0;\ 0;\ 3;\ 4;\ 3;\ 2;\ 3;\ 1;\ 1;\ 5$.\\
+	Khi đó:
+	\choiceTF
+	{Số bàn thắng trung bình của đội tuyển Việt Nam và đội tuyển Thái Lan là không bằng nhau}
+	{\True Xét mẫu số liệu về số bàn thắng của đội tuyển Việt Nam có độ lệch chuẩn là: $s_{1}\approx1{,}354$ (bàn)}
+	{\True Xét mẫu số liệu về số bàn thắng của đội tuyển Thái Lan có phương sai là: $s_{2}^{2}=5{,}5$}
+	{Khả năng ghi bàn của đội tuyển Thái Lan có tính ổn định hơn so với đội tuyển Việt Nam}
+	\loigiai{
+		\begin{itemchoice}
+			\item Số bàn thắng trung bình của đội tuyển Việt Nam và đội tuyển Thái Lan là bằng nhau và bằng 3 (bàn). Mệnh đề sai.
+			\item Xét mẫu số liệu về số bàn thắng của đội tuyển Việt Nam:\\
+				Phương sai là: $s_{1}^{2}\approx1{,}833$; độ lệch chuẩn là: $s_{1}=\sqrt{s_{1}^{2}}\approx1{,}354$ (bàn). Mệnh đề đúng.
+			\item Xét mẫu số liệu về số bàn thắng của đội tuyển Thái Lan:\\
+				Phương sai là: $s_{2}^{2}=5{,}5$; độ lệch chuẩn là: $s_{2}=\sqrt{s_{2}^{2}}\approx2{,}345$ (bàn). Mệnh đề đúng.
+			\item Số lượng bàn thắng trung bình của hai đội là ngang nhau mà $s_{1}<s_{2}$ nên khả năng ghi bàn của đội tuyển Việt Nam có tính ổn định hơn so với đội tuyển Thái Lan. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai14-046
+\begin{ex}
+	Trong một tuần, nhiệt độ cao nhất trong ngày (đơn vị ${}^{0}C$) tại hai thành phố Hà Nội và Điện Biên như sau:\\
+	Hà Nội: $23;\ 25;\ 28;\ 28;\ 32;\ 33;\ 35$\\
+	Điện Biên: $16;\ 24;\ 26;\ 26;\ 26;\ 27;\ 28$\\
+	Khi đó:
+	\choiceTF
+	{\True Khoảng biến thiên nhiệt độ cao nhất trong ngày của Hà Nội và Điện Biên là giống nhau}
+	{\True Nếu bỏ đi giá trị 16 thì khoảng biến thiên của Điện Biên chỉ bằng 4}
+	{Khoảng tứ phân vị của mẫu Hà Nội là: $\Delta_{Q}=3$}
+	{Khoảng tứ phân vị của mẫu Điện Biên là: $\Delta_{Q}=8$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Khoảng biến thiên của hai mẫu số liệu:
+				\begin{itemize}
+					\item Hà Nội: $R_{1}=35-23=12$
+					\item Điện Biên: $R_{2}=28-16=12$
+				\end{itemize}
+				Khoảng biến thiên nhiệt độ cao nhất trong ngày của Hà Nội và Điện Biên là giống nhau. Mệnh đề đúng.
+			\item Giá trị 16 làm cho khoảng biến thiên của mẫu số liệu về nhiệt độ cao nhất trong ngày tại Điện Biên bị ảnh hưởng lớn.\\
+				Nếu bỏ đi giá trị 16 thì khoảng biến thiên của Điện Biên chỉ bằng 4. Mệnh đề đúng.
+			\item Hà Nội: $23;\ 25;\ 28;\ 28;\ 32;\ 33;\ 35$.\\
+				Sắp xếp lại mẫu số liệu: $23;\ 25;\ 28;\ 28;\ 32;\ 33;\ 35$\\
+				Cỡ mẫu là $n=7$, là số lẻ nên giá trị tứ phân vị thứ hai là: $Q_{2}=28$.\\
+				Tứ phân vị thứ nhất là trung vị của mẫu: $23;25;28$. Do đó $Q_{1}=25$.\\
+				Tứ phân vị thứ ba là trung vị của mâu: $32;33;35$. Do đó $Q_{3}=33$.\\
+				Khoảng tứ phân vị của mẫu là: $\Delta_{Q}=Q_{3}-Q_{1}=33-25=8$. Mệnh đề sai.
+			\item Điện Biên: $16;\ 24;\ 26;\ 26;\ 26;\ 27;\ 28$.\\
+				Sắp xếp lại mẫu số liệu: $16;\ 24;\ 26;\ 26;\ 26;\ 27;\ 28$\\
+				Cỡ mẫu là $n=7$, là số lẻ nên giá trị tứ phân vị thứ hai là: $Q_{2}=26$.\\
+				Tứ phân vị thứ nhất là trung vị của mẫu: $16;24;26$. Do đó $Q_{1}=24$.\\
+				Tứ phân vị thứ ba là trung vị của mẫu: $26;27;28$. Do đó $Q_{3}=27$.\\
+				Khoảng tứ phân vị của mẫu là: $\Delta_{Q}=Q_{3}-Q_{1}=27-24=3$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%% Bai14-047
+\begin{ex}
+	\nguon{TRƯỜNG THPT ĐÔNG HÀ-CK 1-NĂM 25-26}
+	Cho bảng số liệu ghi lại điểm của học sinh hai lớp 10A và 10B trong bài kiểm tra cuối kì môn toán.
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+	\hline
+	Điểm & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & Cộng \\ \hline
+	Lớp 10 A & 1 & 0 & 4 & 2 & 7 & 13 & 8 & 4 & 1 & 40 \\ \hline
+	Lớp 10 B & 2 & 2 & 4 & 6 & 8 & 10 & 12 & 3 & 1 & 48 \\ \hline
+	\end{tabular}
+	\end{center}
+	\choiceTF
+	{Điểm trung bình môn toán (làm tròn đến hàng phần chục) của các bạn học sinh lớp 10A là $6{,}7$}
+	{\True Khoảng biến thiên của điểm môn toán lớp 10B là $8$}
+	{\True Dựa vào phương sai của mẫu số liệu hai lớp ta thấy học sinh lớp 10A học toán đều hơn học sinh lớp 10B}
+	{Minh là một học sinh đạt điểm 7 của lớp 10A. Minh nằm trong nhóm 25\% bạn có điểm toán cao nhất lớp}
+	\loigiai{
+		\begin{itemchoice}
+			\item Tổng số học sinh lớp $10A$ là $N_{A}=40$.\\
+				Điểm trung bình môn toán của lớp $10A$ là:
+				\[\overline{x}_{A}=\dfrac{2\cdot1+3\cdot0+4\cdot4+5\cdot2+6\cdot7+7\cdot13+8\cdot8+9\cdot4+10\cdot1}{40}=\dfrac{271}{40}=6{,}775.\]
+				Làm tròn đến hàng phần chục ta được $6{,}8$. Mệnh đề sai.
+			\item Đối với lớp $10B$, điểm cao nhất là $10$ (tần số $1>0$) và điểm thấp nhất là $2$ (tần số $2>0$).\\
+				Khoảng biến thiên của điểm môn toán lớp $10B$ là:
+				\[R_{B}=10-2=8.\]
+				Mệnh đề đúng.
+			\item Phương sai của mẫu số liệu lớp $10A$ là:
+				\[s_{A}^{2}=\dfrac{1}{40}\left[1\cdot(2-6{,}775)^{2}+4\cdot(4-6{,}775)^{2}+2\cdot(5-6{,}775)^{2}+7\cdot(6-6{,}775)^{2}+13\cdot(7-6{,}775)^{2}+8\cdot(8-6{,}775)^{2}+4\cdot(9-6{,}775)^{2}+1\cdot(10-6{,}775)^{2}\right]\]
+				\[s_{A}^{2}=\dfrac{106{,}975}{40}=2{,}674375\approx2{,}67.\]
+				Tổng số học sinh lớp $10B$ là $N_{B}=48$.\\
+				Điểm trung bình môn toán của lớp $10B$ là:
+				\[\overline{x}_{B}=\dfrac{2\cdot2+3\cdot2+4\cdot4+5\cdot6+6\cdot8+7\cdot10+8\cdot12+9\cdot3+10\cdot1}{48}=\dfrac{307}{48}\approx6{,}396.\]
+				Phương sai của mẫu số liệu lớp $10B$ là:
+				\[s_{B}^{2}=\dfrac{1}{48}\left[\begin{array}{l}2\cdot(2-6{,}396)^{2}+2\cdot(3-6{,}396)^{2}+4\cdot(4-6{,}396)^{2}+6\cdot(5-6{,}396)^{2}+8\cdot(6-6{,}396)^{2}\\+10\cdot(7-6{,}396)^{2}+12\cdot(8-6{,}396)^{2}+3\cdot(9-6{,}396)^{2}+1\cdot(10-6{,}396)^{2}\end{array}\right]\]
+				\[s_{B}^{2}\approx\dfrac{165{,}479}{48}\approx3{,}45.\]
+				Vì $s_{A}^{2}<s_{B}^{2}$ ($2{,}67<3{,}45$) nên điểm số của học sinh lớp $10A$ có độ phân tán thấp hơn, nghĩa là học sinh lớp $10A$ học toán đều hơn học sinh lớp $10B$. Mệnh đề đúng.
+			\item Nhóm $25\%$ học sinh có điểm cao nhất lớp $10A$ tương ứng với số lượng học sinh là:\\
+				$40\cdot25\%=10$ học sinh.\\
+				Đếm số lượng học sinh lớp $10A$ từ mức điểm cao nhất trở xuống:
+				\begin{itemize}
+					\item Đạt điểm $10$: $1$ học sinh.
+					\item Đạt điểm $9$: $4$ học sinh.
+					\item Đạt điểm $8$: $8$ học sinh.
+				\end{itemize}
+				Tổng số học sinh đạt từ $8$ điểm trở lên là $1+4+8=13$ học sinh.\\
+				Như vậy, nhóm $10$ học sinh có điểm cao nhất lớp chỉ gồm những học sinh đạt từ $8$ điểm trở lên.\\
+				Vì Minh đạt điểm $7$ (nhỏ hơn $8$) nên Minh không nằm trong nhóm $25\%$ học sinh có điểm cao nhất lớp. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Trả lời ngắn}
+
+%%% Bai14-048
+\begin{bt}
+	Số điểm của năm vận động viên bóng rổ ghi được trong một trận đấu như sau\\
+	9 8 15 8 20\\
+	Tính phương sai của mẫu số liệu trên.
+	\shortans[oly]{22{,}8}
+	\loigiai{
+		Số trung bình: $\overline{x}=12$. Phương sai: $S^{2}=22{,}8$.
+	}
+\end{bt}
+
+%%% Bai14-050
+\begin{bt}
+	Người ta tiến hành phỏng vấn một số người về chất lượng của một loại sản phẩm mới. Người điều tra yêu cầu cho điểm sản phẩm (thang điểm 100) và thu được kết quả như sau:
+	\[\begin{aligned}&80;\ 65;\ 51;\ 48;\ 45;\ 61;\ 30;\ 35;\ 84;\ 83;\ 60;\ 58;\ 75\\&72;\ 68;\ 39;\ 41;\ 54;\ 61;\ 72;\ 75;\ 72;\ 61;\ 58;\ 65\end{aligned}\]
+	Tìm độ lệch chuẩn.
+	\shortans[oly]{14{,}6}
+	\loigiai{
+		Ta có: $\overline{x}=\dfrac{80+65+\ldots+65}{25}=60{,}52$ (điểm).\\
+		Phương sai: $s^{2}=\dfrac{1}{25}\left[\left(x_{1}-\overline{x}\right)^{2}+\left(x_{2}-\overline{x}\right)^{2}+\ldots+\left(x_{25}-\overline{x}\right)^{2}\right]\approx212{,}73$.\\
+		Độ lệch chuẩn $s=\sqrt{s^{2}}\approx14{,}6$ (điểm).
+	}
+\end{bt}
+
+%%% Bai14-051
+\begin{bt}
+	Mẫu số liệu sau cho biết số ghế trống tại một rạp chiếu phim trong 9 ngày.
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+	\hline
+	7 & 8 & 22 & 20 & 15 & 18 & 19 & 13 & 11 \\ \hline
+	\end{tabular}
+	\end{center}
+	Tìm khoảng tứ phân vị của mẫu số liệu này
+	\shortans[oly]{10}
+	\loigiai{
+		Trước hết ta sắp xếp mẫu số liệu theo thứ tự không giảm như sau
+		\begin{center}
+				\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+		\hline
+		7 & 8 & 11 & 13 & 15 & 18 & 19 & 29 & 22 \\ \hline
+		\end{tabular}
+		\end{center}
+		Mẫu số liệu này gồm 9 giá trị nên trung vị là số chính giữa $Q_{2}=15$.\\
+		Nửa số liệu bên trái là 7;8;11;13 gồm 4 giá trị, hai phần tử chính giữa là 8;11.\\
+		Do đó $Q_{1}=\dfrac{8+11}{2}=9{,}5$.\\
+		Nửa số liệu bên phải là 18;19;20;22 gồm 4 giá trị, hai phần tử chính giữa là $19;20$.\\
+		Do đó $Q_{3}=\dfrac{19+20}{2}=19{,}5$.\\
+		Vậy khoảng tứ phân vị của mẫu số liệu này là $\Delta_{Q}=Q_{3}-Q_{1}=10$.
+	}
+\end{bt}
+
+%%% Bai14-053
+\begin{bt}
+	Kết quả điều tra mức lương hằng tháng của $8$ công nhân của nhà máy A được cho ở mẫu số liệu sau (đơn vị: triệu đồng): $4;\ 5;\ 5;\ 47;\ 5;\ 6;\ 4;\ 4$\\
+	Giá trị ngoại lệ trong mỗi mẫu số liệu trên là bao nhiêu?
+	\shortans[oly]{47}
+	\loigiai{
+		Sắp xếp các số liệu theo thứ tự không giảm, ta được:\\
+		4; 4; 4; 5; 5; 5; 6; 47.\\
+		Vì cỡ mẫu là 8 là số chẵn nên tứ phân vị thứ hai là $Q_{2}$ = 5.\\
+		Tứ phân vị thứ nhất là trung vị của mẫu: 4; 4; 4; 5. Do đó $Q_{1}$ = 4.\\
+		Tứ phân vị thứ ba là trung vị của mẫu: 5; 5; 6; 47. Do đó $Q_{3}$ = $5{,}5$.\\
+		Khoảng tứ phân vị của mẫu số liệu ở nhà máy A là: $\Delta$ $QA$ = $5{,}5$ – 4 = $1{,}5$.\\
+		Ta có: $Q_{3A}$ + $1{,}5$ $\Delta$ $QA$ = $5{,}5$ + $1{,}5$. $1{,}5$ = $7{,}75$ và $Q_{1A}$ – $1{,}5$ $\Delta$ $QA$ = 4 – $1{,}5$. $1{,}5$ = $1{,}75$.\\
+		Do đó giá trị ngoại lệ trong mẫu số liệu ở nhà máy A là 47.
+	}
+\end{bt}
+
+%%% Bai14-054
+\begin{bt}
+	Cho mẫu số liệu sau: $2;\ 9;\ 9;\ 8;\ 10;\ 9;\ 9;\ 11;\ 9$\\
+	Khoảng tứ phân vị của mẫu số liệu là bao nhiêu?
+	\shortans[oly]{1}
+	\loigiai{
+		Sắp xếp các số liệu theo thứ tự không giảm, ta được:\\
+		$2;8;9;9;9;9;9;10;11$.\\
+		Vì cỡ mẫu là 9 là số lẻ nên tứ phân vị thứ hai là $Q_{2}$ = 9.\\
+		Tứ phân vị thứ nhất là trung vị của mẫu: $2;8;9;9$. Do đó $Q_{1}$ = $8{,}5$.\\
+		Tứ phân vị thứ ba là trung vị của mẫu: $9;9;10;11$. Do đó $Q_{3}$ = $9{,}5$.\\
+		Khoảng tứ phân vị của mẫu số liệu là: $\Delta$Q = $9{,}5$ – $8{,}5$ = 1.
+	}
+\end{bt}
+
+%%% Bai14-055
+\begin{bt}
+	Mẫu số liệu thống kê chiều cao (đơn vị: mét) của 12 cây thông là: $30{,}5;\ 31;\ 30{,}1;\ 33{,}2;\ 30{,}7;\ 34{,}8;\ 35;\ 34{,}5;\ 31{,}6;\ 32{,}8;\ 31{,}5;\ 34{,}9$\\
+	Tìm khoảng tứ phân vị của mẫu số liệu trên.
+	\shortans[oly]{3{,}8}
+	\loigiai{
+		Sắp xếp mẫu số liệu trên theo thứ tự không giảm, ta được: $30{,}1;\ 30{,}5;\ 30{,}7;\ 31;\ 31{,}5;\ 31{,}6;\ 32{,}8;\ 33{,}2;\ 34{,}5;\ 34{,}8;\ 34{,}9;\ 35$\\
+		Trung vị của mẫu số liệu trên là: $\dfrac{31{,}6+32{,}8}{2}=32{,}2$.\\
+		Trung vị của dãy 30, $1;30{,}5;30{,}7;31;31{,}5;31{,}6$ là: $\dfrac{30{,}7+31}{2}=30{,}85$.\\
+		Trung vị của dãy 32, $8;33{,}2;34{,}5;34{,}8;34{,}9;35$ là: $\dfrac{34{,}5+34{,}8}{2}=34{,}65$.\\
+		Vậy $Q_{1}=30{,}85,Q_{2}=32{,}2,Q_{3}=34{,}65$. Do đó khoảng tứ phân vị của mẫu số liệu trên là: $\Delta_{Q}=Q_{3}-Q_{1}=34{,}65-30{,}85=3{,}8\ (\mathrm{m})$.
+	}
+\end{bt}

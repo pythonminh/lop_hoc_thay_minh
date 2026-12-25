@@ -1,0 +1,484 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+% Bài: Bài 14. Các số đặc trưng đo độ phân tán · Luyện tập 3 – Tự luận và bài tập SGK
+% Số câu: 16
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+\section{Luyện tập 3 – Tự luận và bài tập SGK}
+
+%%% Bai14-001
+\begin{bt}
+	Điểm kiểm tra học kì môn Toán của các bạn Tổ 1, Tổ 2 lớp 10A được cho như sau:\\
+	Tổ 1: 7 8 8 9 8 8 8\\
+	Tổ 2: 10 6 8 9 9 7 8 7 8.
+	\begin{enumerate}[a)]
+		\item Điểm kiểm tra trung bình của hai tổ có như nhau không?
+		\item Tính các khoảng biến thiên của hai mẫu số liệu. Căn cứ trên chỉ số này, các bạn tổ nào học đồng đều hơn?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Điểm kiểm tra trung bình của hai tổ đều bằng 8.
+			\item Đối với Tổ 1: Điểm kiểm tra thấp nhất, cao nhất tương ứng là 7;9. Do đó, khoảng biến thiên là: $R_{1}=9-7=2$.\\
+				Đối với Tổ 2: Điểm kiểm tra thấp nhất, cao nhất tương ứng là 6;10. Do đó, khoảng biến thiên là: $R_{2}=10-6=4$.\\
+				Do $R_{2}>R_{1}$ nên ta nói các bạn Tổ 1 học đều hơn các bạn Tổ 2.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai14-002
+\begin{bt}
+	Mẫu số liệu sau cho biết chiều cao (đơn vị cm) của các bạn trong tổ:\\
+	163 159 172 167 165 168 170 161\\
+	Tính khoảng biến thiên của mẫu số liệu này.
+	\loigiai{
+		Chiều cao thấp nhất, cao nhất tương ứng là 159; 172. Do đó, khoảng biến thiên là: $R=172-159=13$.\\
+		Nhận xét. Sử dụng khoảng biến thiên có ưu điểm là đơn giản, dễ tính toán song khoảng biến thiên chỉ sử dụng thông tin của giá trị lớn nhất và giá trị nhỏ nhất mà bỏ qua thông tin từ tất cả các giá trị khác. Do đó, khoảng biến thiên rất dễ bị ảnh hưởng bởi các giá trị bất thường.\\
+		Khoảng tứ phân vị, kí hiệu $\Delta_{Q}$, là hiệu số giữa tứ phân vị thứ ba và tứ phân vị thứ nhất, túc là:
+		\[\Delta_{Q}=Q_{3}-Q_{1}\]
+		Ý nghĩa. Khoảng tứ phân vị cũng là một số đo độ phân tán của mẫu số liệu. Khoảng tứ phân vị càng lớn thì mẫu số liệu càng phân tán.\\
+		Chú ý. Một số tài liệu gọi khoảng biến thiên là biên độ và khoảng tứ phân vị là độ trải giữa.
+	}
+\end{bt}
+
+%%% Bai14-003
+\begin{bt}
+	Mẫu số liệu sau cho biết số ghế trống tại một rạp chiếu phim trong 9 ngày:\\
+	7 8 22 20 15 18 19 13 11.\\
+	Tìm khoảng tứ phân vị cho mẫu số liệu này.
+	\loigiai{
+		Trước hết, ta sắp xếp mẫu số liệu theo thứ tự không giảm:\\
+		7 8 11 13 15 18 19 20 22.\\
+		Mẫu số liệu gồm 9 giá trị nên trung vị là số ở vị trí chính giữa $Q_{2}=15$.\\
+		Nửa số liệu bên trái là 7, 8, 11, 13 gồm 4 giá trị, hai phần tử chính giữa là 8, 11.\\
+		Do đó, $Q_{1}=(8+11):2=9{,}5$.\\
+		Nửa số liệu bên phải là 18, 19, 20, 22 gồm 4 giá trị, hai phần tử chính giữa là 19, 20.\\
+		Do đó, $Q_{3}=(19+20):2=19{,}5$.\\
+		Vậy khoảng tứ phân vị cho mẫu số liệu là: $\Delta_{Q}=19{,}5-9{,}5=10$.\\
+		2. Phương sai và độ lệch chuẩn\\
+		Khoảng biến thiên chỉ sử dụng thông tin của giá trị lớn nhất và nhỏ nhất của mẫu số liệu (bỏ qua thông tin của tất cả các giá trị khác), còn khoảng tứ phân vị chỉ sử dụng thông tin của 50\% số liệu chính giữa. Có một vài số đặc trưng khác đo độ phân tán sử dụng thông tin của tất cả các giá trị trong mẫu số liệu. Hai trong số đó là phương sai và độ lệch chuẩn.\\
+		Cụ thể là với mẫu số liệu $x_{1},x_{2},\ldots ,x_{n}$, nếu gọi số trung bình là $\overline{x}$ thì với mỗi giá trị $x_{i}$, độ lệch của nó so với giá trị trung bình là $x_{i}-\overline{x}$.
+		\begin{enumerate}[a)]
+			\item Phương sai: Kí hiệu $s_{x}^{2}$\\
+				Trường hợp bảng phân bố tần số, tần suất
+				\[s_{x}^{2}=\dfrac{1}{n}\left[n_{1}(x_{1}-\overline{x})^{2}+n_{2}(x_{2}-\overline{x})^{2}+...+n_{k}(x_{k}-\overline{x})^{2}\right]\]
+				\[=f_{1}(x_{1}-\overline{x})^{2}+f_{2}(x_{2}-\overline{x})^{2}+...+f_{k}(x_{k}-\overline{x})^{2}.\]
+				Trường hợp bảng phân bố tần số, tần suất ghép lớp
+				\[s_{x}^{2}=\dfrac{1}{n}\left[n_{1}(c_{1}-\overline{x})^{2}+n_{2}(c_{2}-\overline{x})^{2}+...+n_{k}(c_{k}-\overline{x})^{2}\right]\]
+				\[=f_{1}(c_{1}-\overline{x})^{2}+f_{2}(c_{2}-\overline{x})^{2}+...+f_{k}(c_{k}-\overline{x})^{2}.\]
+				Trong đó $n_{i},f_{i},c_{i}$ lần lượt là tần số, tần suất, giái trị đại diện của lớp thứ i; n là số các số liệu thống kê; $\overline{x}$ là số trung bình cộng của các số liệu thống kê đã cho\\
+				Chú ý: Có thể tính theo công thức sau: $s_{x}^{2}=\overline{x^{2}}-\left(\overline{x}\right)^{2}$\\
+				Trong đó $\overline{x^{2}}$=$\dfrac{1}{n}\left[n_{1}x_{1}^{2}+n_{2}x_{2}^{2}+\ldots +n_{k}x_{k}^{2}\right]=f_{1}x_{1}^{2}+f_{2}x_{2}^{2}+\ldots +f_{k}x_{k}^{2}$\\
+				(đối với bảng phân bố tần số, tần suất) hoặc $\overline{x^{2}}$=$\dfrac{1}{n}\left[n_{1}c_{1}^{2}+n_{2}c_{2}^{2}+\ldots +n_{k}c_{k}^{2}\right]=f_{1}c_{1}^{2}+f_{2}c_{2}^{2}+\ldots +f_{k}c_{k}^{2}$\\
+				(đối với bảng phân bố tần số, tần suất ghép lớp)\\
+				Ý nghĩa phương sai\\
+				Phương sai được sử dụng để đánh giá mức độ phân tán của các số liệu thống kê (so với số trung bình).\\
+				Khi hai dãy số liệu thống kê có cùng đơn vị đo và có số trung bình bằng nhau hoặc xấp xỉ nhau, dãy có phương sai càng nhỏ thì mức độ phân tán (so với số trung bình) của các số liệu thống kê càng bé.
+			\item Độ lệch chuẩn:\\
+				Khi chú ý đơn vị đo ta thấy phương sai $s_{x}^{2}$ có đơn vị đo là bình phương của đơn vị đo được nghiên cứu (đơn vị đo nghiên cứu là $cm$ thì $s_{x}^{2}$ là $cm^{2}$), để tránh tình trạng này ta dùng căn bậc hai của phương sai gọi là độ lệch chuẩn.\\
+				Độ lệch chuẩn, kí hiệu là $s_{x}$
+				\[s_{x}=\sqrt{s_{x}^{2}}\]
+				Ý nghĩa độ lệch chuẩn: Độ lệch chuẩn cũng dùng đánh giá mức độ phân tán của các số liệu thống kê (so với số trung bình). Khi cần chú ý đến đơn vị đo ta dùng độ lệch chuẩn để đánh giá vì độ lệch chuẩn có cùng đơn vị đó với dấu hiệu X được nghiên cứu.\\
+				Chú ý. Người ta còn sử dụng đại lượng để đo độ phân tán của mẫu số liệu:
+				\[\widehat{s}^{2}=\dfrac{\left(x_{1}-\overline{x}\right)^{2}+\left(x_{2}-\overline{x}\right)^{2}+...+\left(x_{n}-\overline{x}\right)^{2}}{n-1}.\]
+				Ý nghĩa. Nếu số liệu càng phân tán thì phương sai và độ lệch chuẩn càng lớn.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai14-004
+\begin{bt}
+	Mẫu số liệu sau đây cho biết sĩ số của 5 lớp khối 10 tại một trường Trung học:\\
+	43 45 46 41 40\\
+	Tìm phương sai và độ lệch chuẩn cho mẫu số liệu này.
+	\loigiai{
+		Số trung bình của mẫu số liệu là $\overline{x}=\dfrac{43+45+46+41+40}{5}=43$.\\
+		Ta có bảng sau:
+		\begin{center}
+				\begin{tabular}{|c|c|c|}
+		\hline
+		Giá trị & Độ lệch & Bình phương độ lệch \\ \hline
+		43 & 43 – 43 = 0 & 0 \\ \hline
+		45 & 45 – 43 = 2 & 4 \\ \hline
+		46 & 46 – 43 = 3 & 9 \\ \hline
+		41 & 41 – 43 = - 2 & 4 \\ \hline
+		40 & 40 – 43 = - 3 & 9 \\ \hline
+		Tổng & & 26 \\ \hline
+		\end{tabular}
+		\end{center}
+		Mẫu số liệu gồm 5 giá trị nên $n=5$. Do đó phương sai là $s^{2}=\dfrac{26}{5}=5{,}2$.\\
+		Độ lệch chuẩn là: $s=\sqrt{5{,}2}\approx2{,}28$.
+	}
+\end{bt}
+
+%%% Bai14-005
+\begin{bt}
+	Hàm lượng Natri (đơn vị mg) trong $100\ \mathrm{g}$ một số loại ngũ cốc được cho như sau:
+	\[\begin{aligned}&0;\ 340;\ 70;\ 140;\ 200;\ 180;\ 210;\ 150;\ 100;\ 130\\&140;\ 180;\ 190;\ 160;\ 290;\ 50;\ 220;\ 180;\ 200;\ 210.\end{aligned}\]
+	Tìm giá trị bất thường trong mẫu số liệu trên bằng cách sử dụng biểu đồ hộp.
+	\loigiai{
+		Từ mẫu số liệu ta tính được $Q_{1}=135$ và $Q_{3}=205$. Do đó, khoảng tứ phân vị là:
+		\[\Delta_{Q}=205-135=70\]
+		Biểu đồ hộp cho mẫu số liệu này là:
+		\begin{center}
+		\includegraphics[width=15.0cm]{images/C5B14_image43.png}
+		\end{center}
+		Ta có $Q_{1}-1{,}5\cdot\Delta_{Q}=30$ và $Q_{3}+1{,}5\cdot\Delta_{Q}=310$ nên trong mẫu số liệu có hai giá trị được xem là bất thường là 340 mg (lớn hơn 310 mg) và 0 mg (bé hơn 30 mg).
+	}
+\end{bt}
+
+%%% Bai14-056
+\begin{bt}
+	\nguon{TRƯỜNG THCS VÀ THPT HÒA BÌNH-CK1-NĂM 25-26}
+	Kết quả học tập của hai học sinh An và Bình ở một số môn như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|}
+	\hline
+	Môn & Điểm trung bình của An & Điểm trung bình của Bình \\ \hline
+	Văn & $8{,}9$ & $7{,}9$ \\ \hline
+	Sử & $9{,}4$ & $7{,}7$ \\ \hline
+	Địa & $9{,}6$ & $8{,}2$ \\ \hline
+	Ngoại ngữ 1 & $8{,}5$ & $8{,}0$ \\ \hline
+	Toán & $8{,}6$ & $9{,}5$ \\ \hline
+	Lý & $8{,}2$ & $9{,}2$ \\ \hline
+	Hóa & $8{,}0$ & $9{,}4$ \\ \hline
+	Sinh & ${7{,}9}$ & ${9{,}6}$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Gọi $S_{A},S_{B}$ lần lượt là độ lệch chuẩn điểm số của hai bạn An và Bình. Tính $S_{B}-S_{A}$. (kết quả làm tròn đến hàng phần trăm).
+	\loigiai{
+		Tính số trung bình và độ lệch chuẩn điểm số của bạn An:
+		\begin{itemize}
+			\item Số môn học là $n=8$.
+			\item Điểm trung bình của An là:
+		\end{itemize}
+		\[\overline{x}_{A}=\dfrac{8{,}9+9{,}4+9{,}6+8{,}5+8{,}6+8{,}2+8{,}0+7{,}9}{8}=\dfrac{69{,}1}{8}=8{,}6375.\]
+		Phương sai điểm số của An là:
+		\[s_{A}^{2}=\dfrac{1}{8}\sum\limits_{i=1}^{8} x_{i}^{2}-(\overline{x}_{A})^{2}=\dfrac{599{,}59}{8}-8{,}6375^{2}=74{,}94875-74{,}60640625=0{,}34234375.\]
+		Độ lệch chuẩn điểm số của An là: $S_{A}=\sqrt{s_{A}^{2}}=\sqrt{0{,}34234375}\approx0{,}585101$.\\
+		Tính số trung bình và độ lệch chuẩn điểm số của bạn Bình:\\
+		Điểm trung bình của Bình là:
+		\[\overline{x}_{B}=\dfrac{7{,}9+7{,}7+8{,}2+8{,}0+9{,}5+9{,}2+9{,}4+9{,}6}{8}=\dfrac{69{,}5}{8}=8{,}6875.\]
+		Phương sai điểm số của Bình là:
+		\[s_{B}^{2}=\dfrac{1}{8}\sum\limits_{i=1}^{8} y_{i}^{2}-(\overline{x}_{B})^{2}=\dfrac{608{,}35}{8}-8{,}6875^{2}=76{,}04375-75{,}47265625=0{,}57109375.\]
+		Độ lệch chuẩn điểm số của Bình là: $S_{B}=\sqrt{s_{B}^{2}}=\sqrt{0{,}57109375}\approx0{,}755707$.\\
+		3. Tính hiệu độ lệch chuẩn:
+		\begin{itemize}
+			\item Ta có: $S_{B}-S_{A}\approx0{,}755707-0{,}585101=0{,}170606$.
+			\item Làm tròn đến hàng phần trăm, ta được: $S_{B}-S_{A}\approx0{,}17$.
+		\end{itemize}
+	}
+\end{bt}
+
+%%% Bai14-057
+\begin{bt}
+	\nguon{TRƯỜNG THPT CHU VĂN AN-HK1-NĂM 25-26}
+	Hàm lượng Natri (đơn vị mg) trong $100\ \mathrm{g}$ một số loại ngũ cốc được cho như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+	\hline
+	0 & 340 & 70 & 140 & 200 & 180 & 210 & 150 & 100 & 130 \\ \hline
+	140 & 180 & 190 & 160 & 290 & 50 & 220 & 180 & 200 & 210 \\ \hline
+	\end{tabular}
+	\end{center}
+	Tìm giá trị ngoại lệ của mẫu số liệu trên.
+	\loigiai{
+		1. Sắp xếp mẫu số liệu theo thứ tự không giảm:
+		\[0, 50, 70, 100, 130, 140, 140, 150, 160, 180, 180, 180, 190, 200, 200, 210, 210, 220, 290, 340.\]
+		2. Tìm các tứ phân vị:\\
+		Cỡ mẫu $n=20$ là số chẵn. Trung vị $Q_{2}$ là trung bình cộng của giá trị thứ $10$ và thứ $11$:
+		\[Q_{2}=\dfrac{180+180}{2}=180.\]
+		Nửa dưới gồm $10$ giá trị đầu tiên: $0, 50, 70, 100, 130, 140, 140, 150, 160, 180$.\\
+		Tứ phân vị thứ nhất $Q_{1}$ là trung vị của nửa dưới này: $Q_{1}=\dfrac{130+140}{2}=135$.\\
+		Nửa trên gồm $10$ giá trị cuối cùng:
+		\[180, 180, 190, 200, 200, 210, 210, 220, 290, 340.\]
+		Tứ phân vị thứ ba $Q_{3}$ là trung vị của nửa trên này: $Q_{3}=\dfrac{200+210}{2}=205$.\\
+		3. Tính khoảng tứ phân vị: $\Delta_{Q}=Q_{3}-Q_{1}=205-135=70$.\\
+		4. Xác định các ngưỡng ngoại lệ:\\
+		Ngưỡng dưới:
+		\[T_{L}=Q_{1}-1{,}5\cdot\Delta_{Q}=135-1{,}5\cdot70=135-105=30.\]
+		Ngưỡng trên:
+		\[T_{U}=Q_{3}+1{,}5\cdot\Delta_{Q}=205+1{,}5\cdot70=205+105=310.\]
+		5. Đối chiếu với mẫu số liệu:
+		\begin{itemize}
+			\item Giá trị nhỏ hơn $30$: Có giá trị $0$ (vì $0<30$).
+			\item Giá trị lớn hơn $310$: Có giá trị $340$ (vì $340>310$).
+		\end{itemize}
+		Vậy các giá trị ngoại lệ của mẫu số liệu là $0$ và $340$.
+	}
+\end{bt}
+
+%%% Bai14-058
+\begin{bt}
+	Một cổ động viên đã thống kê số điểm mà hai câu lạc bộ Manchester Utd và Liverpool đạt được trong sáu mùa giải gần đây, từ 2015 đến 2020 như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+	\hline
+	 &  &  &  &  &  &  \\ \hline
+	Manchester UTD & 72 & 66 & 69 & 81 & 66 & 66 \\ \hline
+	Liverpool & 61 & 60 & 76 & 75 & 97 & 99 \\ \hline
+	\end{tabular}
+	\end{center}
+	Theo em, đội nào thi đấu ổn định hơn, vì sao?
+	\loigiai{
+		Điểm trung bình của Manchester Utd là: $\overline{x_{1}}=\dfrac{72+66\cdot3+69+81}{6}=70$, do đó phương sai của bảng số liệu là:
+		\[s_{1}^{2}=\dfrac{(72-70)^{2}+3\cdot(66-70)^{2}+(69-70)^{2}+(81-70)^{2}}{6}=29\]
+		Điểm trung bình của Liverpool là: $\overline{x_{2}}=\dfrac{61+60+76+75+97+99}{6}=78$, do đó phương sai của bảng số liệu là:
+		\[s_{2}^{2}=\dfrac{(61-78)^{2}+(60-78)^{2}+(76-78)^{2}+(75-78)^{2}+(97-78)^{2}+(99-78)^{2}}{6}=238.\]
+		Ta thấy, $s_{1}^{2}<s_{2}^{2}$ nên đội thi đấu “ổn định’’ hơn là Manchester Utd.
+	}
+\end{bt}
+
+%%% Bai14-059
+\begin{bt}
+	\nguon{TRƯỜNG THPT ĐÔNG HÀ-CK 1-NĂM 25-26}
+	Điểm trung bình các môn trong kỳ thi tốt nghiệp trung học phổ thông năm 2025 được thống kê trong bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+	\hline
+	Môn & Toán & Văn & Vật lí & Hóa học & Sinh học & Lịch sử & Địa lí & GDKT \&PL & Tiếng anh & Tin học \\ \hline
+	Điểm & $4{,}78$ & $7{,}00$ & $6{,}99$ & $6{,}06$ & $5{,}78$ & $6{,}52$ & $6{,}63$ & $7{,}69$ & $5{,}38$ & $6{,}78$ \\ \hline
+	\end{tabular}
+	\end{center}
+	\begin{enumerate}[a)]
+		\item Tính số trung bình của mẫu số liệu trên.
+		\item Tìm giá trị bất thường của mẫu số liệu trên.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Tính số trung bình của mẫu số liệu:\\
+				Mẫu số liệu gồm $10$ giá trị điểm số của các môn học.\\
+				Tổng điểm của các môn học là:
+				\[S=4{,}78+7{,}00+6{,}99+6{,}06+5{,}78+6{,}52+6{,}63+7{,}69+5{,}38+6{,}78=63{,}61.\]
+				Số trung bình của mẫu số liệu là: $\overline{x}=\dfrac{63{,}61}{10}=6{,}361$.
+			\item Tìm giá trị bất thường của mẫu số liệu:\\
+				Sắp xếp mẫu số liệu theo thứ tự không giảm:
+				\[4{,}78;5{,}38;5{,}78;6{,}06;6{,}52;6{,}63;6{,}78;6{,}99;7{,}00;7{,}69.\]
+				Vì cỡ mẫu $N=10$ là số chẵn nên trung vị $Q_{2}$ là trung bình cộng của hai giá trị đứng thứ $5$ và thứ $6$: $Q_{2}=\dfrac{6{,}52+6{,}63}{2}=6{,}575$.\\
+				Nửa dưới của mẫu số liệu gồm $5$ giá trị: $4{,}78;5{,}38;5{,}78;6{,}06;6{,}52$.\\
+				Tứ phân vị thứ nhất $Q_{1}$ là trung vị của nửa dưới này: $Q_{1}=5{,}78$.\\
+				Nửa trên của mẫu số liệu gồm $5$ giá trị: $6{,}63;6{,}78;6{,}99;7{,}00;7{,}69$.\\
+				Tứ phân vị thứ ba $Q_{3}$ là trung vị của nửa trên này: $Q_{3}=6{,}99$.\\
+				Khoảng tứ phân vị của mẫu số liệu là:
+				\[\Delta_{Q}=Q_{3}-Q_{1}=6{,}99-5{,}78=1{,}21.\]
+				Một giá trị $x$ trong mẫu số liệu được coi là giá trị bất thường nếu thỏa mãn một trong hai điều kiện sau: $x<Q_{1}-1{,}5\Delta_{Q}$ hoặc $x>Q_{3}+1{,}5\Delta_{Q}$.\\
+				Ta tính các ngưỡng giới hạn:
+				\[Q_{1}-1{,}5\Delta_{Q}=5{,}78-1{,}5\cdot1{,}21=3{,}965.\]
+				\[Q_{3}+1{,}5\Delta_{Q}=6{,}99+1{,}5\cdot1{,}21=8{,}805.\]
+				So sánh các giá trị trong mẫu số liệu với đoạn $[3{,}965;8{,}805]$:\\
+				Ta thấy tất cả các giá trị điểm số đều nằm trong đoạn này (giá trị nhỏ nhất là $4{,}78>3{,}965$ và giá trị lớn nhất là $7{,}69<8{,}805$).\\
+				Vậy mẫu số liệu trên không có giá trị bất thường.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai14-060
+\begin{bt}
+	Điểm kiểm tra chất lượng đầu năm thang điểm 10 môn Toán của một lớp có 40 học sinh có kết quả cho bởi bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+	\hline
+	Điểm & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+	Tần số & 2 & 3 & 9 & 4 & 8 & 10 & 3 & 1 \\ \hline
+	\end{tabular}
+	\end{center}
+	Tính độ lệch chuẩn của bảng phân bố tần số đã cho (chính xác đến hàng phần trăm)?
+	\loigiai{
+		Giá trị trung bình của mẫu số liệu trên là: $\overline{x}=\dfrac{3\cdot2+4\cdot3+5\cdot9+6\cdot4+7\cdot8+8\cdot10+9\cdot3+10\cdot1}{40}=6{,}5$.\\
+		Các độ lệch: $3-6{,}5=-3{,}5$; $4-6{,}5=-2{,}5$; $5-6{,}5=-1{,}5$; $6-6{,}5=-0{,}5$; $7-6{,}5=0{,}5$;\\
+		$8-6{,}5=1{,}5$; $9-6{,}5=2{,}5$; $10-6{,}5=3{,}5$.\\
+		Phương sai của mẫu số liệu là:
+		\[
+		\begin{aligned}
+			s^{2}&=\dfrac{2(-3{,}5)^{2}+3(-2{,}5)^{2}+9(-1{,}5)^{2}+4(-0{,}5)^{2}+8(0{,}5)^{2}+10(1{,}5)^{2}+3(2{,}5)^{2}+(3{,}5)^{2}}{40}\\
+			&=3.
+		\end{aligned}
+		\]
+		Vậy độ lệch chuẩn của mẫu số liệu là: $s=\sqrt{3}\approx1{,}73$.
+	}
+\end{bt}
+
+%%% Bai14-061
+\begin{bt}
+	Trong 5 lần nhảy cao, hai bạn Hà và Mai có kết quả (đơn vị cm) lần lượt là:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+	\hline
+	Hà & 85 & 90 & 85 & 100 & 90 \\ \hline
+	Mai & 85 & 90 & 90 & 90 & 95 \\ \hline
+	\end{tabular}
+	\end{center}
+	Hãy cho biết kết quả nhảy cao của bạn nào ổn định hơn?
+	\loigiai{
+		Trung bình cộng kết quả nhảy cao của bạn Hà là: $\overline{x}_{1}=\dfrac{85+90+85+100+90}{5}=90$.\\
+		Trung bình cộng kết quả nhảy cao của bạn Mai là: $\overline{x}_{2}=\dfrac{85+90+90+90+95}{5}=90$.\\
+		Phương sai của số liệu nhảy cao của bạn Hà là:
+		\[s_{H}^{2}=\dfrac{(85-90)^{2}+(90-90)^{2}+(85-90)^{2}+(100-90)^{2}+(90-90)^{2}}{5}=30.\]
+		Phương sai của số liệu nhảy cao của bạn Mai là:
+		\[s_{M}^{2}=\dfrac{(85-90)^{2}+(90-90)^{2}+(90-90)^{2}+(90-90)^{2}+(95-90)^{2}}{5}=10.\]
+		Do $\overline{x}_{1}=\overline{x}_{2};s_{M}^{2}=10<s_{H}^{2}=30$ nên bạn Mai có kết quả nhảy cao ổn định hơn bạn Hà.
+	}
+\end{bt}
+
+%%% Bai14-062
+\begin{bt}
+	Kết quả 5 bài kiểm tra môn Toán thang điểm 10 của hai bạn Lan và Hoa cho bởi bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+	\hline
+	Lan & 4 & 7 & 6 & 8 & 9 \\ \hline
+	Hoa & 7 & 6 & 8 & 7 & 6 \\ \hline
+	\end{tabular}
+	\end{center}
+	Hãy cho biết bạn nào có kết quả kiểm tra môn Toán đồng đều hơn?
+	\loigiai{
+		Điểm trung bình 5 bài kiểm tra môn Toán của bạn Lan là: $\overline{x}_{1}=\dfrac{4+7+6+8+9}{5}=6{,}8$.\\
+		Điểm trung bình 5 bài kiểm tra môn Toán của bạn Hoa là: $\overline{x}_{2}=\dfrac{7+6+8+7+6}{5}=6{,}8$.\\
+		Phương sai điểm 5 bài kiểm tra môn Toán của Lan là:
+		\[s_{L}^{2}=\dfrac{(4-6{,}8)^{2}+(7-6{,}8)^{2}+(6-6{,}8)^{2}+(8-6{,}8)^{2}+(9-6{,}8)^{2}}{5}=2{,}96.\]
+		Phương sai điểm 5 bài kiểm tra môn Toán của Hoa là:
+		\[s_{H}^{2}=\dfrac{(7-6{,}8)^{2}+(6-6{,}8)^{2}+(8-6{,}8)^{2}+(7-6{,}8)^{2}+(6-6{,}8)^{2}}{5}=0{,}56.\]
+		Do $\overline{x}_{1}=\overline{x}_{2};s_{H}^{2}=0{,}56<s_{L}^{2}=2{,}96$ nên bạn Hoa có kết quả kiểm tra môn Toán đồng đều hơn bạn Lan.
+	}
+\end{bt}
+
+%%% Bai14-063
+\begin{bt}
+	Ba bạn An, Bình, Cường có bảng điểm như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+	\hline
+	 & Toán & Lý & Hóa & Sinh & Sử & Địa & Ngoại ngữ & GDCD & Văn \\ \hline
+	An & 95 & 85 & 88 & 75 & 92 & 85 & 93 & 98 & 78 \\ \hline
+	Bình & 92 & 89 & 85 & 85 & 88 & 94 & 94 & 90 & 85 \\ \hline
+	Cường & 93 & 82 & 95 & 88 & 83 & 91 & 91 & 92 & 80 \\ \hline
+	\end{tabular}
+	\end{center}
+	\begin{enumerate}[a)]
+		\item Hãy tính điểm trung bình mỗi bạn (vai trò của từng môn học là như nhau).
+		\item Lớp cần đề cử 1 trong 3 bạn đi thi kiến thức tổng hợp thì em đề cử bạn nào? Vì sao?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Hãy tính điểm trung bình mỗi bạn (vai trò của từng môn học là như nhau).\\
+				Điểm trung bình của bạn An: $\overline{x}=\dfrac{95+85\cdot2+88+75+92+93+98+78}{9}=87{,}67$.\\
+				Điểm trung bình của bạn Bình: $\overline{x}=\dfrac{92+89+85\cdot3+88+81+94+90}{9}=87{,}67$.\\
+				Điểm trung bình của bạn Cường: $\overline{x}=\dfrac{93+82+95+88+83+85+91+92+80}{9}=87{,}67$.
+			\item Lớp cần đề cử 1 trong 3 bạn đi thi kiến thức tổng hợp thì em đề cử bạn nào? Vì sao?\\
+				Mức độ đồng đều giữa các môn học:\\
+				An:
+				\[s^{2}=\dfrac{(95-87{,}67)^{2}+2(85-87{,}67)^{2}+(88-87{,}67)^{2}+(75-87{,}67)^{2}+(92-87{,}67)^{2}}{9-1}\]
+				\[+\dfrac{+(93-87{,}67)^{2}+(98-87{,}67)^{2}+(78-87{,}67)^{2}}{9-1}=59{,}5\]
+				Bình:
+				\[s^{2}=\dfrac{(92-87{,}67)^{2}+(89-87{,}67)^{2}+3(85-87{,}67)^{2}+(88-87{,}67)^{2}}{9-1}\]
+				\[+\dfrac{(81-87{,}67)^{2}+(94-87{,}67)^{2}+(90-87{,}67)^{2}}{9-1}=16{,}5\]
+				Cường:
+				\[s^{2}=\dfrac{(93-87{,}67)^{2}+(82-87{,}67)^{2}+(95-87{,}67)^{2}+(88-87{,}67)^{2}+(83-87{,}67)^{2}+(85-87{,}67)^{2}}{9-1}\]
+				\[+\dfrac{+(91-87{,}67)^{2}+(92-87{,}67)^{2}+(80-87{,}67)^{2}}{9-1}=29\]
+				Mức độ phân tán về điểm các môn của Bình là ít nhất, tức là Bình học đều các môn nhất nên cử Bình đi thi.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai14-064
+\begin{bt}
+	Kết quả điều tra mức lương hằng tháng của một số công nhân của hai nhà máy A và B được cho ở bảng sau (đơn vị: triệu đồng):
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+	\hline
+	Công nhân nhà máy A & 4 & 5 & 5 & 47 & 5 & 6 & 4 & 4 &  \\ \hline
+	Công nhân nhà máy B & 2 & 9 & 9 & 8 & 10 & 9 & 9 & 11 & 9 \\ \hline
+	\end{tabular}
+	\end{center}
+	\begin{enumerate}[a)]
+		\item Hãy tìm số trung bình, mốt, tứ phân vị và độ lệch chuẩn của hai mẫu số liệu lấy từ nhà máy A và nhà máy B.
+		\item Hãy tìm các giá trị ngoại lệ trong mỗi mấu số liệu trên. Công nhân nhà máy nào có mức lương cao hơn? Tại sao?
+		\item Hãy tìm số trung bình, mốt, tứ phân vị và độ lệch chuẩn của hai mẫu số liệu lấy từ nhà máy A và nhà máy B.
+	\end{enumerate}
+	\loigiai{
+		Nhà máy A:\\
+		Số trung bình mức lương hàng tháng: $\overline{x}=\dfrac{4+5+5+47+5+6+4+4}{8}=10$\\
+		Giá trị 4 và 5 có tần số lớn nhất nên mốt của mẫu số liệu ở nhà máy A là 4 và 5.\\
+		Sắp xếp các số liệu theo thứ tự không giảm, ta được:\\
+		$4;4;4;5;5;5;6;47$.\\
+		Vì số mẫu là 8 là số chẵn nên tứ phân vị thứ hai là $Q_{2A}=5$.\\
+		Tứ phân vị thứ nhất là trung vị của mẫu: 4; 4; 4; 5. Do đó $Q_{1A}=4$.\\
+		Tứ phân vị thứ ba là trung vị của mẫu: 5; 5; 6; 47. Do đó $Q_{3A}=5{,}5$.\\
+		Phương sai mẫu: $S^{2}=\dfrac{1}{8}\left(4^{2}+5^{2}+5^{2}+47^{2}+5^{2}+6^{2}+4^{2}+4^{2}\right)-10^{2}=196$.\\
+		Độ lệch chuẩn: $S_{A}=\sqrt{S_{A}^{2}}=14$.\\
+		Nhà máy B:\\
+		Số trung bình mức lương hàng tháng: $\overline{x}=\dfrac{2+9+9+8+10+9+9+11+9}{9}=8{,}4$.\\
+		Giá trị 9 có tần số lớn nhất nên mốt của mẫu số liệu ở nhà máy B là 9.\\
+		Sắp xếp các số liệu theo thứ tự không giảm, ta được:\\
+		$2;8;9;9;9;9;9;10;11$.\\
+		Vì cỡ mẫu là 9 là số lẻ nên tứ phân vị thứ hai là $Q_{2B}=9$.\\
+		Tứ phân vị thứ nhất là trung vị của mẫu: $2;8;9;9$. Do đó $Q_{1B}=8{,}5$.\\
+		Tứ phân vị thứ ba là trung vị của mẫu: $9;9;10;11$. Do đó $Q_{3B}=9{,}5$.\\
+		Phương sai mẫu: $S^{2}=\dfrac{1}{9}\left(2^{2\ }+8^{2\ }+9^{2\ }+9^{2\ }+9^{2\ }+9^{2\ }+9^{2\ }+10^{2\ }+11^{2\ }\right)-8{,}4^{2\ }=6{,}55$.\\
+		Độ lệch chuẩn: $S_{B}=\sqrt{S^{2}}=2{,}6$.\\
+		b) Hãy tìm các giá trị ngoại lệ trong mỗi mấu số liệu trên. Công nhân nhà máy nào có mức lương cao hơn? Tại sao?\\
+		Khoảng tứ phân vị của mẫu số liệu ở nhà máy A là: $\Delta Q_{A}=5{,}5-4=1{,}5$.\\
+		Ta có: $Q_{3A}+1{,}5\Delta Q_{A}=5{,}5+1{,}5.\ 1{,}5=7{,}75$ và $Q_{1A}-1{,}5\Delta Q_{A}=4-1{,}5.\ 1{,}5=1{,}75$.\\
+		Do đó giá trị ngoại lệ trong mẫu số liệu ở nhà máy A là 47.\\
+		Khoảng tứ phân vị của mẫu số liệu ở nhà máy B là: $\Delta Q_{B}=9{,}5-8{,}5=1$.\\
+		Ta có: $Q_{3B}+1{,}5\Delta Q_{B}=9{,}5+1{,}5.\ 1=11$ và $Q_{1B}-1{,}5\Delta Q_{B}=8{,}5-1{,}5.\ 1=7$.\\
+		Do đó giá trị ngoại lệ trong mẫu số liệu ở nhà máy B là 2.\\
+		Quan sát các số liệu tính được ở câu a, ta thấy\\
+		Số trung bình mức lương hàng tháng của công nhân ở nhà máy A cao hơn nhà máy B.\\
+		Phương sai mẫu và độ lệch chuẩn mẫu số liệu ở nhà máy A cao hơn nhà máy B\\
+		Nên mức lương hằng tháng của công nhân nhà máy A có độ phân tán cao hơn nhà máy B\\
+		Do đó mức lương của công nhân nhà máy B ổn định hơn nhà máy A.\\
+		Mức lương xuất hiện nhiều nhất trong mẫu A là 4 và 5 triệu đồng, nhà máy B là 9 triệu đồng.\\
+		Do đó, ta có thể khẳng định công nhân nhà máy A có mức lương cao hơn (đều và ổn định hơn).
+	}
+\end{bt}
+
+%%% Bai14-065
+\begin{bt}
+	Mẫu số liệu thống kê chiều cao (đơn vị: mét) của 15 cây bạch đàn là:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+	\hline
+	$6{,}3$ & $6{,}6$ & $7{,}5$ & $8{,}2$ & $8{,}3$ & $7{,}8$ & $7{,}9$ & $9{,}0$ & $8{,}9$ & $7{,}2$ & $7{,}5$ & $8{,}7$ & $7{,}7$ & $8{,}8$ & $7{,}6$ \\ \hline
+	\end{tabular}
+	\end{center}
+	\begin{enumerate}[a)]
+		\item Tìm khoảng biến thiên của mẫu số liệu trên.
+		\item Tìm khoảng tứ phân vị của mẫu số liệu trên.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Trong mẫu số liệu trên, số lớn nhất là $9{,}0$ và số bé nhất là $6{,}3$. Vậy khoảng biến thiên của mẫu số liệu trên là: $R=x_{\max}-x_{\min}=9{,}0-6{,}3=2{,}7\ (\text{m})$
+			\item Sắp xếp các số liệu của mẫu trên theo thứ tự tăng dần, ta được:
+				\begin{center}
+								\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+				\hline
+				$6{,}3$ & $6{,}6$ & $7{,}2$ & $7{,}5$ & $7{,}5$ & $7{,}6$ & $7{,}7$ & $7{,}8$ & $7{,}9$ & $8{,}2$ & $8{,}3$ & $8{,}7$ & $8{,}8$ & $8{,}9$ & $9{,}0$ \\ \hline
+				\end{tabular}
+				\end{center}
+				Do đó $Q_{1}=7{,}5\ (\text{m});Q_{2}=7{,}8\ (\text{m});Q_{3}=8{,}7\ (\text{m})$.\\
+				Vậy khoảng tứ phân vị của mẫu số liệu trên là: $\Delta_{Q}=Q_{3}-Q_{1}=8{,}7-7{,}5=1{,}2\ (\text{m})$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai14-066
+\begin{bt}
+	Số lượng tiêu thụ muối của một cửa hàng qua các tháng được biểu thị qua biểu đồ sau:
+	\begin{center}
+	\includegraphics[width=7.9cm]{images/C5B14_image597.png}
+	\end{center}
+	Tính khoảng biến thiên và khoảng phân tứ vị của mẫu số liệu đã cho?
+	\loigiai{
+		Từ đồ thị ta có bảng số liệu sau:
+		\begin{center}
+		\includegraphics[width=15.0cm]{images/C5B14_image598.png}
+		\end{center}
+		Khoảng biến thiên của mẫu số liệu là: $\Delta=5\,000-1\,000=4\,000$.\\
+		Sắp xếp số liệu theo thứ tự không giảm ta được:
+		\begin{center}
+		\includegraphics[width=13.7cm]{images/C5B14_image600.png}
+		\end{center}
+		Do đó $Q_{1}=1\,500;Q_{2}=\dfrac{2000+3\,000}{2}=2\,500;Q_{3}=\dfrac{3000+4\,000}{2}=3\,750$ suy ra khoảng phân tứ vị là: $\Delta_{Q}=Q_{3}-Q_{1}=3\,750-1\,500=2\,250$.
+	}
+\end{bt}

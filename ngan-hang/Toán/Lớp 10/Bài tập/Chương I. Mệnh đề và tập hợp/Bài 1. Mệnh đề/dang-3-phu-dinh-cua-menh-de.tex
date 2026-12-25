@@ -1,0 +1,88 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài 1. Mệnh đề · Phủ định của mệnh đề
+% Số câu: 4
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai01-005
+\begin{bt}
+	Nêu mệnh đề phủ định của các mệnh đề sau, cho biết mệnh đề này đúng hay sai?\\
+	$P$: “Hình thoi có hai đường chéo vuông góc với nhau”\\
+	$Q$: “6 là số nguyên tố”\\
+	$R$: “Tổng hai cạnh của một tam giác lớn hơn cạnh còn lại”\\
+	$S$: “$5>-3$”\\
+	$K$: “Phương trình $x^{4}-2x^{2}+2=0$ có nghiệm”\\
+	$H$: “$\left(\sqrt{3}-\sqrt{12}\right)^{2}=3$”
+	\loigiai{
+		Ta có các mệnh đề phủ định là\\
+		$\overline{P}$: “Hai đường chéo của hình thoi không vuông góc với nhau”, mệnh đề này sai\\
+		$\overline{Q}$: “6 không phải là số nguyên tố”, mệnh đề này đúng\\
+		$\overline{R}$: “Tổng hai cạnh của một tam giác nhỏ hơn hoặc bằng cạnh còn lại”, mệnh đề này sai\\
+		$\overline{S}$: “$5\le-3$”, mệnh đề này sai\\
+		$\overline{K}$: “Phương trình $x^{4}-2x^{2}+2=0$ vô nghiệm nghiệm” mệnh đề này sai\\
+		$\overline{H}$: “$\left(\sqrt{3}-\sqrt{12}\right)^{2}\ne3$”
+	}
+\end{bt}
+
+%%% Bai01-006
+\begin{bt}
+	Cho mệnh đề chứa biến “$P(x):x>x^{3}$”, xét tính đúng sai của các mệnh đề sau:
+	\begin{enumerate}[a)]
+		\item $P(1)$
+		\item $P\left(\dfrac{1}{3}\right)$
+		\item $\forall x\in\mathbb{N},P(x)$
+		\item $\exists x\in\mathbb{N},\overline{P(x)}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $P(1):1>1^{3}$ đây là mệnh đề sai
+			\item Ta có $P\left(\dfrac{1}{3}\right):\dfrac{1}{3}>\left(\dfrac{1}{3}\right)^{3}$ đây là mệnh đề đúng
+			\item Ta có $\forall x\in\mathbb{N},x>x^{3}$ là mệnh đề sai vì $P(1)$ là mệnh đề sai
+			\item Ta có $\exists x\in\mathbb{N},x\le x^{3}$ là mệnh đề đúng vì $x-x^{3}=x(1-x)(1+x)\le0$ với mọi số tự nhiên.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai01-007
+\begin{bt}
+	Dùng các kí hiệu để viết các câu sau và viết mệnh đề phủ định của nó.
+	\begin{enumerate}[a)]
+		\item Tích của ba số tự nhiên liên tiếp chia hết cho sáu
+		\item Với mọi số thực bình phương của nó là một số không âm.
+		\item Có một số nguyên mà bình phương của nó bằng chính nó.
+		\item Có một số hữu tỉ mà nghịch đảo của nó lớn hơn chính nó.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $P:\forall n\in\mathbb{N},n(n+1)(n+2)\vdots6$, mệnh đề phủ định là $\overline{P}:\exists n\in\mathbb{N},n(n+1)(n+2)\not\vdots6$.
+			\item Ta có $Q:\forall x\in\mathbb{R},x^{2}\ge0$, mệnh đề phủ định là $\overline{Q}:\exists x\in\mathbb{R},x^{2}<0$
+			\item Ta có $R:\exists n\in\mathbb{Z},n^{2}=n$, mệnh đề phủ định là $\overline{R}:\forall n\in\mathbb{Z},n^{2}\ne n$.
+			\item $\exists\ q\in\mathbb{Q},\dfrac{1}{q}>q$, mệnh đề phủ định là $\forall\ q\in\mathbb{Q},\dfrac{1}{q}\le q$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai01-008
+\begin{bt}
+	Xác định tính đúng sai của mệnh đề sau và tìm phủ định của nó:
+	\begin{enumerate}[a)]
+		\item A: “$\forall x\in\mathbb{R},x^{2}\ge0$”
+		\item B: “Tồn tại số tự nhiên đều là số nguyên tố”.
+		\item C: “$\exists x\in\mathbb{N}$, $x$ chia hết cho $x+1$”
+		\item D: “$\forall n\in\mathbb{N},n^{4}-n^{2}+1$ là hợp số”
+		\item E: “Tồn tại hình thang là hình vuông”.
+		\item F: “Tồn tại số thực $a$ sao cho $a+1+\dfrac{1}{a+1}\le2$”
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Mệnh đề A đúng và $\overline{A}:\exists x\in\mathbb{R},x^{2}<0$
+			\item Mệnh đề B đúng và $\overline{B}$: “Với mọi số tự nhiêu đều không phải là số nguyên tố”
+			\item Mệnh đề C đúng vì cho $x=0$ và $\overline{C}$: “$\forall x\in\mathbb{N},x\not\vdots\ (x+1)$”
+			\item Mệnh đề D sai vì với $n=2$ ta có $n^{4}-n^{2}+1=13$ không phải là hợp số\\
+				Mệnh đề phủ định là $\overline{D}$: “$\exists n\in\mathbb{N},n^{4}-n^{2}+1$ là số số nguyên tố”
+			\item Mệnh đề E đúng và $\overline{E}$: “Với mọi hình thang đều không là hình vuông”.
+			\item Mệnh đề F đúng và mệnh đề phủ định là $\overline{F}$: “Với mọi số thực $a$ thì $a+1+\dfrac{1}{a+1}>2$”
+		\end{enumerate}
+	}
+\end{bt}

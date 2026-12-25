@@ -1,0 +1,151 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn
+% Bài: Bài 4. Hệ bất phương trình bậc nhất hai ẩn · Bài toán tối ưu
+% Số câu: 6
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai04-011
+\begin{bt}
+	Bác Năm dự định trồng ngô và đậu xanh trên một mảnh đất có diện tích 8 ha. Nếu trồng 1 ha ngô thì cần 20 ngày công và thu được 40 triệu đồng. Nếu trồng 1 ha đậu xanh thì cần 30 ngày công và thu được 50 triệu đồng. Bác Năm cần trồng bao nhiêu hecta cho mỗi loại cây để thu được nhiều tiền nhất? Biết rằng, bác Năm chỉ có thể sử dụng không quá 180 ngày công cho việc trồng ngô và đậu xanh
+	\loigiai{
+		Gọi x là số hecta đất trồng ngô và y là số hecta đất trồng đậu xanh.\\
+		Ta có các điều kiện ràng buộc đối với x, y như sau:\\
+		Hiển nhiên x $\ge$ 0, y $\ge$ 0.\\
+		Diện tích canh tác không vượt quá 8 ha nên x + y $\le$ 8.\\
+		Số ngày công sử dụng không vượt quá 180 nên 20x + 30y $\le$ 180.\\
+		Từ đó, ta có hệ bất phương trình mô tả các điều kiện ràng buộc: $\heva{&x+y\le8\\&20x+30y\le180\\&x\ge0\\&y\ge0}$
+		\begin{center}
+		\includegraphics[width=5.7cm]{images/C2B4_image127.png}
+		\end{center}
+		Biểu diễn miền nghiệm của hệ bất phương trình này trên hệ trục toạ độ Oxy, ta được miền tứ giác OABC.\\
+		Toạ độ các đỉnh của tứ giác đó là: O(0; 0); A(0; 6); B(6; 2); C(8; 0).\\
+		Gọi F là số tiền (đơn vị: triệu đồng) bác Năm thu được, ta có: F = 40x + 50y.\\
+		Ta phải tìm x, y thoả mãn hệ bất phương trình sao cho F đạt giá trị lớn nhất, nghĩa là tìm giá trị lớn nhất của biểu thức F = 40x +50y trên miền tứ giác OABC.\\
+		Tính các giá trị của biểu thức F tại các đỉnh của đa giác, ta có:\\
+		Tại O(0; 0): F = 40.0 +50.0 = 0; Tại A(0; 6): F = 40.0 + 50.6 = 300;\\
+		Tại B(6; 2): F = 40.6 + 50.2 = 340; Tại C(8; 0): F = 40.8 + 50.0 = 320.\\
+		F đạt giá trị lớn nhất bằng 340 tại B(6; 2).\\
+		Vậy để thu được nhiều tiền nhất, bác Năm cần trồng 6 ha ngô và 2 ha đậu xanh.
+	}
+\end{bt}
+
+%%% Bai04-012
+\begin{bt}
+	Một người dùng ba loại nguyên liệu A, B, C để sản xuất ra hai loại sản phẩm P và Q. Để sản xuất $1\ \mathrm{kg}$ mỗi loại sản phẩm P hoặc Q phải dùng một số kilôgam nguyên liệu khác nhau. Tổng số kilôgam nguyên liệu mỗi loại mà người đó có và số kilôgam từng loại nguyên liệu cần thiết để sản xuất ra $1\ \mathrm{kg}$ sản phẩm mỗi loại được cho trong bảng sau:
+	\begin{center}
+	\includegraphics[width=9.8cm]{images/C2B4_image128.png}
+	\end{center}
+	Biết $1\ \mathrm{kg}$ sản phẩm P có lợi nhuận 3 triệu đồng và $1\ \mathrm{kg}$ sản phẩm Q có lợi nhuận 5 triệu đồng. Hãy lập phương án sản xuất hai loại sản phẩm trên sao cho có lãi cao nhất.
+	\loigiai{
+		Gọi x là số kilôgam sản phẩm P, y là số kilôgam sản phẩm Q cần sản xuất.\\
+		Ta có hệ bất phương trình: $\heva{&2x+2y\le10\\&2y\le4\\&2x+4y\le12\\&x\ge0\\&y\ge0}$
+		\begin{center}
+		\includegraphics[width=6.6cm]{images/C2B4_image130.png}
+		\end{center}
+		Biểu diễn miền nghiệm của hệ bất phương trình trên hệ trục toạ độ Oxy, ta được như Hình 5.\\
+		Miền nghiệm là miền ngũ giác OCBAD với các đỉnh: O(0; 0); C(0; 2); B(2; 2); A(4; 1); D(5; 0).\\
+		Gọi F là số tiền lãi (đơn vị: triệu đồng) thu được, ta có: F = 3x + 5y.\\
+		Tính giá trị của F tại các đỉnh của ngũ giác:\\
+		Tại O(0; 0): F = 3.0 + 5.0 = 0;\\
+		Tại C(0; 2): F = 3.0 + 5.2 = 10;\\
+		Tại B(2; 2): F = 3.2 + 5.2 = 16;\\
+		Tại A(4, 1): F = 3.4 + 5.1 = 17;\\
+		Tại D(5; 0): F = 3.5 + 5.0 = 15.\\
+		F đạt giá trị lớn nhất bằng 17 tại A(4; 1).\\
+		Vậy người đó cần sản xuất $4\ \mathrm{kg}$ sản phẩm P và $1\ \mathrm{kg}$ sản phẩm Q để có lãi cao nhất là 17 triệu đồng.
+	}
+\end{bt}
+
+%%% Bai04-013
+\begin{bt}
+	Một người bán nước giải khát đang có $24\ \mathrm{g}$ bột cam, 9 l nước và $210\ \mathrm{g}$ đường để pha chế hai loại nước cam A và B. Để pha chế 1 l nước cam loại A cần $30\ \mathrm{g}$ đường, 1 l nước và $1\ \mathrm{g}$ bột cam, để pha chế 1 l nước cam loại B cần $10\ \mathrm{g}$ đường, 1 l nước và $4\ \mathrm{g}$ bột cam. Mỗi lít nước cam loại A bán được 60 nghìn đồng, mỗi lít nước cam loại B bán được 80 nghìn đồng. Người đó nên pha chế bao nhiêu lít nước cam mỗi loại để có doanh thu cao nhất?
+	\loigiai{
+		Gọi x là số lít nước cam loại $A,y$ là là số lít nước cam loại $B$ nên pha.\\
+		Ta có hệ bất phương trình: $\heva{&30x+10y\le210\\&x+4y\le24\\&x+y\le9\\&x\ge0\\&y\ge0}$\\
+		Biểu diễn từng miền nghiệm của hệ bất phương trình trên hệ trục tọa độ Oxy, ta được như hình dưới.
+		\begin{center}
+		\includegraphics[width=10.1cm]{images/C2B4_image134.png}
+		\end{center}
+		Miền nghiệm là miền không gạch chéo (miền ngũ giác $\text{OABCD}$) với các đỉnh $\text{O}(0;0),\text{A}(0;6),\text{B}(4;5),\text{C}(6;3),\text{D}(7;0)$
+	}
+\end{bt}
+
+%%% Bai04-014
+\begin{bt}
+	Một gia đình cần ít nhất 900 đơn vị protein và 400 đơn vị lipit trong thức ăn mỗi ngày. Mỗi kg thịt bò chứa 800 đơn vị protein và 200 đơn vị lipit. Mỗi kg thịt lợn chứa 600 đơn vị protein và 400 đơn vị lipit. Biết rằng mỗi ngày gia đình này chỉ mua tối đa 1.5kg thịt bò và $1\ \mathrm{kg}$ thịt lợn, giá tiền $1\ \mathrm{kg}$ thịt bò là 200 nghìn đồng, $1\ \mathrm{kg}$ thịt lợn là 100 nghìn đồng. Hỏi gia đình đó phải mua bao nhiêu kg thịt mỗi loại để số tiền bỏ ra là ít nhất.
+	\loigiai{
+		Gọi số kg thịt bò cần mua là: $x$ (kg); số kg thịt lợn cần mua là: $y$ (kg). Đk: $0\le x\le1, 5, 0\le y\le1$.\\
+		Khi đó số đơn vị protein là: $800x+600y$.\\
+		Số đơn vị lipit là: $200x+400y$.\\
+		Ta có hệ bất phương trình: $\heva{&0\le x\le1{,}5\\&0\le y\le1\\&800x+600y\ge900\\&200x+400y\ge200}$ $\Leftrightarrow$ $\heva{&0\le x\le1{,}5\\&0\le y\le1\\&8x+6y\ge9\\&x+2y\ge2}$.\\
+		Vẽ các đường thẳng: $\left(d_{1}\right):x=1{,}5$, $\left(d_{2}\right):\mathrm{y}=1$, $\left(d_{3}\right):8x+6y=9$, $\left(d_{4}\right):x+2y=2$. Ta được miền nghiệm của hệ bất phương trình là phần tô đậm trong hình vẽ.
+		\begin{center}
+		\includegraphics[width=7.2cm]{images/C2B4_image149.png}
+		\end{center}
+		$A\left(\dfrac{3}{8};1\right)=\left(d_{3}\right)\cap\left(d_{2}\right)$, $B(1{,}5;1)=\left(d_{1}\right)\cap\left(d_{2}\right)$, $C(1{,}5;0{,}25)=\left(d_{1}\right)\cap\left(d_{4}\right)$ $D\left(\dfrac{3}{5};\dfrac{7}{10}\right)=\left(d_{3}\right)\cap\left(d_{4}\right)$.\\
+		Số tiền bỏ ra là: $f(x;y)=200x+100y$ (nghìn đồng ).
+		\begin{center}
+				\begin{tabular}{|c|c|c|c|c|}
+		\hline
+		$M(x;y)$ & $A$ & $B$ & $C$ & $D$ \\ \hline
+		$f(x;y)=200x+100y$ & $175$ & $400$ & $325$ & $190$ \\ \hline
+		\end{tabular}
+		\end{center}
+		Do đó $f(x;y)$ đạt giá trị nhỏ nhất tại $A\left(\dfrac{3}{8};1\right)$.\\
+		Vậy để số tiền bỏ ra nhỏ nhất thì cần mua $\dfrac{3}{8}kg$ và $1\ \mathrm{kg}$ thịt lợn.
+	}
+\end{bt}
+
+%%% Bai04-015
+\begin{bt}
+	Một hộ nông dân dự định trồng đậu và cà trên diện tích 8 ha. Nếu trồng đậu thì cần 20 công và thu 3 triệu đồng trên diện tích mỗi ha, nếu trồng cà thì cần 30 công và thu 4 triệu đồng trên diện tích mỗi ha. Hỏi cần trồng mỗi loại cây trên với diện tích là bao nhiêu để thu về được nhiều tiền nhất, biết rằng tổng số công không quá 180.
+	\loigiai{
+		Gọi diện tích để trồng đậu là: $x$ (ha); diện tích để trồng cà là: $y$ (ha). (Đk: $0\le x,y\le8$)\\
+		Tổng số diện tích sử dụng là: $x+y$.\\
+		Tổng số công cần sử dụng là: $20x+30y$\\
+		Ta có hệ bất phương trình: $\heva{&0\le x\le8\\&0\le y\le8\\&x+y\le8\\&20x+30y\le180}$ $\Leftrightarrow$ $\heva{&0\le x\le8\\&0\le y\le8\\&x+y\le8\\&2x+3y\le18}$\\
+		Vẽ các đường thẳng $\left(d_{1}\right):x+y=8,\left(d_{2}\right):2\text{x}+3y=18$, $\left(d_{3}\right):x=8,\left(d_{4}\right):y=8$ ta được miền nghiệm của hệ bất phương trình là phần tô đậm như hình vẽ
+		\begin{center}
+		\includegraphics[width=7.2cm]{images/C2B4_image177.png}
+		\end{center}
+		\[\begin{aligned}&A(0;6)=\left(d_{2}\right)\cap Oy,B(6;2)=\left(d_{1}\right)\cap\left(d_{2}\right)\\&C(8;0)=\left(d_{1}\right)\cap Ox,D\equiv O(0;0)\end{aligned}\]
+		Số tiền thu về là: $f(x;y)=3x+4y$ (triệu đồng)
+		\begin{center}
+				\begin{tabular}{|c|c|c|c|c|}
+		\hline
+		$M(x;y)$ & $A$ & $B$ & $C$ & $D$ \\ \hline
+		$f(x,y)=3x+4y$ & $24$ & $26$ & $24$ & $0$ \\ \hline
+		\end{tabular}
+		\end{center}
+		Do đó $f(x;y)$ đạt giá trị lớn nhất tại $B(6;2)$.\\
+		Vậy để thu được nhiều tiền nhất thì cần trồng 6 ha đậu và 2 ha cà.
+	}
+\end{bt}
+
+%%% Bai04-016
+\begin{bt}
+	Người ta dự định dùng hai loại nguyên liệu để chiết xuất ít nhất $140\ \mathrm{kg}$ chất $A$ và $9\ \mathrm{kg}$ chất $B$.\\
+	Từ mỗi tấn nguyên liệu loại $I$ giá 4 triệu đồng, có thể chiết xuất được $20\ \mathrm{kg}$ chất $A$ và $0{,}6\ \mathrm{kg}$ chất $B$. Từ mỗi tấn nguyên liệu loại $II$ giá $3$ triệu đồng, có thể chiết xuất được $10\ \mathrm{kg}$ chất $A$ và $1{,}5\ \mathrm{kg}$ chất $B$. Hỏi phải dùng bao nhiêu tấn nguyên liệu mỗi loại để chỉ phí mua nguyên liệu là ít nhất? Biết rằng cơ sở cung cấp nguyên liệu chỉ có thể cung cấp không quá $10$ tấn nguyên liệu loại I và không quá $9$ tấn nguyên liệu loại II.
+	\loigiai{
+		Gọi $x,y$ lần lượt là số tấn nguyên liệu loại I, loại II cần sử dụng.\\
+		Khi đó, ta chiết xuất được $20x+10y$ (kg) chất $A$ và $0{,}6x+1{,}5y$ (kg) chất $B$.\\
+		Theo giả thiết, $x$ và $y$ phải thoả mãn các điều kiện:
+		\begin{center}
+		\includegraphics[width=7.3cm]{images/C2B4_image205.png}
+		\end{center}
+		\[0\le x\le10{,}0\le y\le9;\]
+		$20x+10y\ge140$ hay $2x+y\ge14$;\\
+		$0{,}6x+1{,}5y\ge9$ hay $2x+5y\ge30$.\\
+		Tổng số tiền cần mua nguyên liệu là
+		\[T=4x+3y.\]
+		Bài toán đưa về: Tìm $x,y$ là nghiệm của hệ bất phương trình
+		\[\heva{&0\le x\le10\\&0\le y\le9\\&2x+y\ge14\\&2x+5y\ge30}\ (II)\]
+		sao cho $T=4x+3y$ có giá trị nhỏ nhất.\\
+		Trước hết, ta xác định miền nghiệm của hệ bất phương trình (II).\\
+		Miền nghiệm của hệ bất phương trình (II) là miền tứ giác $ABCD$ với $A(5;4),B(10;2),C(10;9),D\left(\dfrac{5}{2};9\right)$.\\
+		Người ta chứng minh được: Biểu thức $T=4x+3y$ có giá trị nhỏ nhất tại một trong các đỉnh của tứ giác $ABCD$.\\
+		Tính giá trị của biểu thức $T=4x+3y$ tại cặp số $(x;y)$ là tọa độ các đỉnh của tứ giác $ABCD$ rồi so sánh các giá trị đó. Ta được $T$ đạt giá trị nhỏ nhất bằng 32 khi $x=5,y=4$ ứng với tọa độ đỉnh $A$.\\
+		Vậy để chi phí nguyên liệu là ít nhất, cần sử dụng 5 tấn nguyên liệu loại I và 4 tấn nguyên liệu loại II; khi đó chi phí là 32 triệu đồng.
+	}
+\end{bt}

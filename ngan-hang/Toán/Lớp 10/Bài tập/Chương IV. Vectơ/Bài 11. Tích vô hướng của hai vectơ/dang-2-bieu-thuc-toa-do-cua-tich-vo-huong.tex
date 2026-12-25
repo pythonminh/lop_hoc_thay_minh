@@ -1,0 +1,96 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 11. Tích vô hướng của hai vectơ · Biểu thức tọa độ của tích vô hướng
+% Số câu: 5
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai11-009
+\begin{bt}
+	Cho tam giác $ABC$ có $A(1;2),B(-2;6),C(9;8)$.
+	\begin{enumerate}[a)]
+		\item Chứng minh tam giác $ABC$ vuông tại A.
+		\item Tính góc B của tam giác $ABC$
+		\item Xác định hình chiếu của A lên cạnh BC
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\overrightarrow{AB}(-3;4),\overrightarrow{AC}(8;6)\Rightarrow\overrightarrow{AB}.\ \overrightarrow{AC}=-3\cdot8+4\cdot6=0$\\
+				Do đó $\overrightarrow{AB}\perp\overrightarrow{AC}$ hay tam giác $ABC$ vuông tại A.
+			\item Ta có $\overrightarrow{BC}(11;2),\overrightarrow{BA}(3;-4)$\\
+				Suy ra $\cos B=\cos\left(\overrightarrow{BC},\overrightarrow{BA}\right)=\dfrac{11\cdot3+2\cdot(-4)}{\sqrt{11^{2}+2^{2}}\sqrt{3^{2}+(-4)^{2}}}=\dfrac{1}{\sqrt{5}}$
+			\item Gọi $H(x;y)$ là hình chiếu của A lên BC.\\
+				Ta có $\overrightarrow{AH}(x-1;y-2),\overrightarrow{BH}(x+2;y-6),\overrightarrow{BC}(11;2)$
+				\[AH\perp BC\Leftrightarrow\overrightarrow{AH}\cdot\overrightarrow{BC}=0\Leftrightarrow11(x-1)+2(y-2)=0\]
+				Hay $11x+2y-15=0$ (1)\\
+				Mặt khác $\overrightarrow{BH},\overrightarrow{BC}$ cùng phương nên $\dfrac{x+2}{11}=\dfrac{y-6}{2}\Leftrightarrow2x-11y+70=0$ (2)\\
+				Từ (1) và (2) suy ra $x=\dfrac{1}{5},y=\dfrac{32}{5}$\\
+				Vậy hình chiếu của A lên BC là $H\left(\dfrac{1}{5};\dfrac{32}{5}\right)$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai11-010
+\begin{bt}
+	Cho các điểm $A\left(4\sqrt{3};-1\right)$, $B(0;3)$, $C\left(8\sqrt{3};3\right)$.
+	\begin{enumerate}[a)]
+		\item Tính các cạnh của tam giác $ABC$.
+		\item Tính các góc của tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\overrightarrow{AB}=\left(-4\sqrt{3};4\right)\Rightarrow AB=\sqrt{48+16}=8$.
+				\[\overrightarrow{BC}=\left(8\sqrt{3};0\right)\Rightarrow BC=8\sqrt{3}\]
+				\[\overrightarrow{CA}=\left(-4\sqrt{3};-4\right)\Rightarrow AB=8\]
+			\item Ta có $\cos A=\dfrac{AB^{2}+AC^{2}-BC^{2}}{2\cdot AB\cdot AC}=\dfrac{128-192}{128}=-\dfrac{1}{2}$.\\
+				Suy ra $\widehat{A}=120^\circ$ và vì tam giác cân tại $A$ nên $\widehat{B}=\widehat{C}=30^\circ$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai11-011
+\begin{bt}
+	Cho các điểm $A(-1;-1)$, $B(3;1)$, $C(6;0)$.
+	\begin{enumerate}[a)]
+		\item Chứng minh ba điểm $A,B,C$ không thẳng hàng.
+		\item Tính góc $B$ và diện tích tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\overrightarrow{AB}=(4;2)$, $\overrightarrow{AC}=(7;1)$. Vì $\dfrac{4}{7}\ne\dfrac{2}{1}$ nên ba điểm $A,B,C$ không thẳng hàng.
+			\item Ta có $\overrightarrow{BA}=(-4;-2)$, $\overrightarrow{BC}=(3;-1)$.\\
+				Do đó $\cos B=\cos\left(\overrightarrow{BA},\overrightarrow{BC}\right)=\dfrac{(-4)\cdot3+(-2)\cdot(-1)}{\sqrt{16+4}\cdot\sqrt{9+1}}=\dfrac{-10}{\sqrt{200}}=-\dfrac{\sqrt{2}}{2}$.\\
+				Vậy $\widehat{B}=135^\circ$.\\
+				Hạ đường cao $AH$ ta có $S=\dfrac{1}{2}BC\cdot AB\cdot\sin45^\circ=\dfrac{1}{2}\sqrt{9+1}\cdot\sqrt{16+4}\cdot\dfrac{\sqrt{2}}{2}=5$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai11-012
+\begin{bt}
+	Cho các điểm $A(1;3)$, $B(4;2)$.
+	\begin{enumerate}[a)]
+		\item Tìm tọa độ điểm $D$ nằm trên trục $Ox$ và cách đều hai điểm $A$ và $B$.
+		\item Tính chu vi và điện tích tam giác $OAB$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Vì $D$ nằm trên trục $Ox$ nên $D(x;0)$. Ta có\\
+				$DA=DB\Leftrightarrow DA^{2}=DB^{2}\Leftrightarrow(x-1)^{2}+3^{2}=(x-4)^{2}+2^{2}$ $\Leftrightarrow x^{2}+1-2x+9=x^{2}+16-8x+4\Leftrightarrow x=\dfrac{5}{3}$.\\
+				Vậy $D\left(\dfrac{5}{3};0\right)$.
+			\item Chu vi tam giác là $OA+OB+OC=\sqrt{1^{2}+3^{2}}+\sqrt{4^{2}+2^{2}}+\sqrt{3^{2}+1^{2}}=2\sqrt{10}+\sqrt{20}=2\left(\sqrt{10}+\sqrt{5}\right)$\\
+				Ta có $OA=AB=\sqrt{10}$ và $OB=\sqrt{20}=AC\cdot\sqrt{2}$ nên tam giác $OAB$ là tam giác vuông cân tại $A$. Vậy diện tích tam giác $OAB$ là $S=\dfrac{OA\cdot OB}{2}=5$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai11-013
+\begin{bt}
+	Cho tam giác $ABC$ có ba đỉnh $A(-3;0)$, $B(3;0)$, $C(2;6)$. Tìm tọa độ trọng tâm $G$ và trực tâm $H$ của tam giác.
+	\loigiai{
+		Trọng tâm $G$ có tọa độ $\heva{&x_{G}=\dfrac{x_{A}+x_{B}+x_{C}}{3}=\dfrac{2}{3}\\&y_{G}=\dfrac{y_{A}+y_{B}+y_{C}}{3}=2}$. Vậy $G\left(\dfrac{2}{3};2\right)$.\\
+		Gọi $H(x;y)$ là trực tâm ta có\\
+		$\heva{&\overrightarrow{AH}\cdot\overrightarrow{BC}=0\\&\overrightarrow{BH}\cdot\overrightarrow{AC}=0}$ $\Leftrightarrow\heva{&(x+3)(2-3)+(y-0)(6-0)=0\\&(x-3)(-3-2)+(y-0)(0-6)=0}\Leftrightarrow\heva{&-x+6y=3\\&-5x-6y=-15}\Leftrightarrow\heva{&x=2\\&y=\dfrac{5}{6}}$.\\
+		Vậy $H\left(2;\dfrac{5}{6}\right)$.
+	}
+\end{bt}

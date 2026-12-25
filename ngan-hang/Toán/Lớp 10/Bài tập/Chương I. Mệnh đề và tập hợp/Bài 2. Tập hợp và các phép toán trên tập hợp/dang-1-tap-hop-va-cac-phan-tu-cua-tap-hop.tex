@@ -1,0 +1,89 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài 2. Tập hợp và các phép toán trên tập hợp · Tập hợp và các phần tử của tập hợp
+% Số câu: 4
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai02-001
+\begin{bt}
+	Viết mỗi tập hợp sau bằng cách liệt kê các phần tử
+	\begin{enumerate}[a)]
+		\item $A=\left\{x\in\mathbb{R}\mid\left(2x-x^{2}\right)\left(2x^{2}-3x-2\right)=0\right\}$
+		\item $B=\left\{x\in\mathbb{Z}\mid2x^{3}-3x^{2}-5x=0\right\}$
+		\item $C=\left\{x\in\mathbb{Z}\mid2x^{2}-75x-77=0\right\}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=\left\{x\in\mathbb{R}\mid\left(2x-x^{2}\right)\left(2x^{2}-3x-2\right)=0\right\}$.\\
+				Ta giải phương trình $\left(2x-x^{2}\right)\left(2x^{2}-3x-2\right)=0\Leftrightarrow\hoac{&2x-x^{2}=0\\&2x^{2}-3x-2=0}\Leftrightarrow\hoac{&x=0\vee x=2\\&x=-\dfrac{1}{2}\vee x=2}$\\
+				Do $x\in\mathbb{R}$ nên $A=\left\{-\dfrac{1}{2};0;2\right\}$.
+			\item $B=\left\{x\in\mathbb{Z}\mid2x^{3}-3x^{2}-5x=0\right\}$.\\
+				Ta giải phương trình $2x^{3}-3x^{2}-5x=0\Leftrightarrow x\left(2x^{2}-3x-5\right)=0\Leftrightarrow x=0$; $x=-1$ hoặc $x=\dfrac{5}{3}$\\
+				Do $x\in\mathbb{Z}$ nên $B=\{0;-1\}$.
+			\item $C=\left\{x\in\mathbb{Z}\mid2x^{2}-75x-77=0\right\}$.\\
+				Ta giải phương trình $2x^{2}-75x-77=0\Leftrightarrow x=-1$ hoặc $x=\dfrac{77}{2}$.\\
+				Do $x\in\mathbb{Z}$ nên $C=\{-1\}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-002
+\begin{bt}
+	Viết mỗi tập hợp sau bằng cách liệt kê các phần tử
+	\begin{enumerate}[a)]
+		\item $A=\left\{n\in\mathbb{N}^{*}\mid3<n^{2}<30\right\}$
+		\item $B=\{x\in\mathbb{Z}\mid|x|<3\}$
+		\item $C=$\{$x\mid x=3k$ với $k\in\mathbb{Z}$ và $-4<x<12$\}.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=\left\{n\in\mathbb{N}^{*}\mid3<n^{2}<30\right\}$.\\
+				Với $3<n^{2}<30$ và $n\in\mathbb{N}^{*}$ nên chọn $n=2;3;4;5$. Vậy $A=\{2;3;4;5\}$.
+			\item $B=\{x\in\mathbb{Z}\mid|x|<3\}$.
+				\begin{itemize}
+					\item Vì $x<|3|\Leftrightarrow-3<x<3$.
+					\item Do $x\in\mathbb{Z}$ nên $B=\{-2;-1;0;1;2\}$.
+				\end{itemize}
+			\item $C=$\{$x\mid x=3k$ với $k\in\mathbb{Z}$ và $-4<x<12$\}.
+				\begin{itemize}
+					\item Ta có $-4<x<12\Leftrightarrow-4<3k<12\Leftrightarrow-\dfrac{4}{3}<k<4$.
+					\item Do $k\in\mathbb{Z}$ nên ta chọn $k\in\{-1;0;1;2;3\}$ suy ra $x=3k\in\{-3;0;3;6;9\}$.
+					\item Vậy $C=\{-3;0;3;6;9\}$.
+				\end{itemize}
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-003
+\begin{bt}
+	Xác định các tập hợp sau bằng cách nêu tính chất đặc trưng
+	\[A=\{0;1;2;3;4\}\]
+	\[B=\{0;4;8;12;16\}\]
+	\[C=\{1;2;4;8;16\}\]
+	\loigiai{
+		Ta có các tập hợp $A,B,C$ được viết dưới dạng nêu các tính chất đặc trưng là
+		\[A=\{x\in\mathbb{N}|x\le4\}\]
+		$B=\{x\in\mathbb{N}|x\vdots4$ và $x\le16\}$\\
+		$C=\{2^{n}|n\le4$ và $n\in\mathbb{N}\}$
+	}
+\end{bt}
+
+%%% Bai02-004
+\begin{bt}
+	Cho tập hợp $A=\left\{x\in\mathbb{Z}|\dfrac{x^{2}+2}{x}\in\mathbb{Z}\right\}$
+	\begin{enumerate}[a)]
+		\item Hãy xác định tập $A$ bằng cách liệt kê các phần tử
+		\item Tìm tất cả các tập con của tập hợp $A$ mà số phần tử của nó nhỏ hơn 3.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\dfrac{x^{2}+2}{x}=x+\dfrac{2}{x}\in\mathbb{Z}$ với $x\in\mathbb{Z}$ khi và chỉ khi $x$ là ước của $2$ hay $x\in\{-2;-1;1;2\}$\\
+				Vậy $A=\{-2;-1;1;2\}$
+			\item Tất cả các tập con của tập hợp $A$ mà số phần tử của nó nhỏ hơn 3 là\\
+				Tập không có phần tử nào: $\varnothing$\\
+				Tập có một phần tử: $\{-2\},\{-1\},\{1\},\{2\}$\\
+				Tập có hai phần thử: $\{-2;-1\},\{-2;1\},\{-2;2\},$ $\{-1;1\},\{-1;2\},\{1;2\}$.
+		\end{enumerate}
+	}
+\end{bt}

@@ -1,0 +1,64 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 10. Vectơ trong mặt phẳng tọa độ · Hai vectơ cùng phương. Phân tích một vectơ theo hai vectơ không cùng phương
+% Số câu: 3
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai10-004
+\begin{bt}
+	Cho $\overrightarrow{a}=(1;2),\overrightarrow{b}=(-3;0);\overrightarrow{c}=(-1;3)$
+	\begin{enumerate}[a)]
+		\item Chứng minh hai vectơ $\overrightarrow{a};\overrightarrow{b}$ không cùng phương
+		\item Phân tích vectơ $\overrightarrow{c}$ qua $\overrightarrow{a};\overrightarrow{b}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\dfrac{-3}{1}\ne\dfrac{0}{2}\Rightarrow\overrightarrow{a}$ và $\overrightarrow{b}$ không cùng phương
+			\item Giả sử $\overrightarrow{c}=x\overrightarrow{a}+y\overrightarrow{b}$. Ta có $x\overrightarrow{a}+y\overrightarrow{b}=(x-3y;2x)$\\
+				Suy ra $\heva{&x-3y=-1\\&2x=3}\Leftrightarrow\heva{&x=\dfrac{2}{3}\\&y=\dfrac{5}{9}}\Rightarrow\overrightarrow{c}=\dfrac{2}{3}\overrightarrow{a}+\dfrac{5}{9}\overrightarrow{b}$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai10-005
+\begin{bt}
+	Cho $\overrightarrow{u\ }=\left(m^{2}+m-2;4\right)$ và $\overrightarrow{v}=(m;2)$. Tìm m để hai vecto $\overrightarrow{u},\overrightarrow{v}$ cùng phương.
+	\loigiai{
+		Với $m=0$: Ta có $\overrightarrow{u\ }=(-2;4);\overrightarrow{v\ }=(0;2)$\\
+		Vì $\dfrac{0}{-2}\ne\dfrac{2}{4}$ nên hai vectơ $\overrightarrow{u\ };\overrightarrow{v\ }$ không cùng phương\\
+		Với $m\ne0$: Ta có $\overrightarrow{u\ };\overrightarrow{v\ }$ cùng phương khi và chỉ khi
+		\[\dfrac{\text{m}^{2}+m-2}{m}=\dfrac{4}{2}\Leftrightarrow m^{2}-m-2=0\Leftrightarrow\hoac{&m=-1\\&m=2}\]
+		Vậy với $m=-1$ và $m=2$ là các giá trị cần tìm.
+	}
+\end{bt}
+
+%%% Bai10-006
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A(6;3),B(-3;6),C(1;-2)$.
+	\begin{enumerate}[a)]
+		\item Chứng minh A, B, C là ba đỉnh một tam giác.
+		\item Xác định điểm D trên trục hoành sao cho ba điểm A, B, D thẳng hàng.
+		\item Xác định điểm E trên cạnh BC sao cho $BE=2EC$
+		\item Xác định giao điểm hai đường thẳng DE và AC
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\overrightarrow{AB}(-9;3),\overrightarrow{AC}(-5;-5)$. Vì $\dfrac{-9}{-5}\ne\dfrac{3}{-5}$ suy ra $\overrightarrow{AB}$ và $\overrightarrow{AC}$ không cùng phương\\
+				Hay A, B, C là ba đỉnh một tam giác.
+			\item D trên trục hoành $\Rightarrow D(x;0)$\\
+				Ba điểm A, B, D thẳng hàng suy ra $\overrightarrow{AB}$ và $\overrightarrow{AD}$ không cùng phương\\
+				Mặt khác $\overrightarrow{AD}(x-6;-3)$ do đó $\dfrac{x-6}{-9}=\dfrac{-3}{3}\Rightarrow x=15$\\
+				Vậy $D(15;0)$
+			\item Vì E thuộc đoạn BC và $BE=2EC$ suy ra $\overrightarrow{BE}=2\overrightarrow{EC}$\\
+				Gọi $E(x;y)$ khi đó $\overrightarrow{BE}(x+3;y-6),\overrightarrow{EC}(1-x;-2-y)$\\
+				Do đó $\heva{&x+3=2(1-x)\\&y-6=2(-2-y)}\Leftrightarrow\heva{&x=-\dfrac{1}{3}\\&y=\dfrac{2}{3}}$\\
+				Vậy $E\left(-\dfrac{1}{3};\dfrac{2}{3}\right)$
+			\item Gọi $I(x;y)$ là giao điểm của DE và AC.\\
+				Do đó $\overrightarrow{DI}(x-15;y),\overrightarrow{DE}\left(-\dfrac{46}{3};\dfrac{2}{3}\right)$ cùng phương suy ra $\dfrac{3(x-15)}{-46}=\dfrac{3y}{2}\Rightarrow x+23y-15=0$ (1)\\
+				$\overrightarrow{AI}(x-6;y-3),\overrightarrow{AC}(-5;-5)$ cùng phương suy ra $\dfrac{x-6}{-5}=\dfrac{y-3}{-5}\Rightarrow x-y-3=0$ (2)\\
+				Từ (1) và (2) suy ra $x=\dfrac{7}{2}$ và $y=\dfrac{1}{2}$\\
+				Vậy giao điểm hai đường thẳng DE và AC là $I\left(\dfrac{7}{2};\dfrac{1}{2}\right)$
+		\end{enumerate}
+	}
+\end{bt}

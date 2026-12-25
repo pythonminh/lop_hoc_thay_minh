@@ -1,0 +1,75 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 9. Tích của một vectơ với một số · Chứng minh đẳng thức vectơ
+% Số câu: 3
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai09-005
+\begin{bt}
+	Cho tam giác $ABC$. Gọi $M$ là một điểm trên cạnh $BC$ sao cho $MB=2MC$. Chứng minh rằng: $\overrightarrow{AM}=\dfrac{1}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.4cm]{images/C4B9_image175.png}
+		\end{center}
+		Ta có: $\overrightarrow{AM}=\overrightarrow{AC}+\overrightarrow{CM}=\overrightarrow{AC}-\dfrac{1}{3}\overrightarrow{BC}=\overrightarrow{AC}-\dfrac{1}{3}\left(\overrightarrow{AC}-\overrightarrow{AB}\right)=\dfrac{1}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}$ (đpcm).
+	}
+\end{bt}
+
+%%% Bai09-006
+\begin{bt}
+	Cho tứ giác $ABCD$. Gọi I, J lần lượt là trung điểm của AB và CD, O là trung điểm của IJ .Chứng minh rằng:
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{AC}+\overrightarrow{BD}=2\overrightarrow{IJ}$
+		\item $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{0}$
+		\item $\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}=4\overrightarrow{MO}$ với M là điểm bất kì
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.4cm]{images/C4B9_image181_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Theo quy tắc ba điểm ta có
+				\[\overrightarrow{AC}=\overrightarrow{AI}+\overrightarrow{IJ}=\overrightarrow{AI}+\overrightarrow{IJ}+\overrightarrow{JC}\]
+				Tương tự $\overrightarrow{BD}=\overrightarrow{BI}+\overrightarrow{IJ}+\overrightarrow{JD}$\\
+				Mà I, J lần lượt là trung điểm của AB và CD nên $\overrightarrow{AI}+\overrightarrow{BI}=\overrightarrow{0},\overrightarrow{JC}+\overrightarrow{JD}=\overrightarrow{0}$\\
+				Vậy $\overrightarrow{AC}+\overrightarrow{BD}=\left(\overrightarrow{AI}+\overrightarrow{BI}\right)+\left(\overrightarrow{JC}+\overrightarrow{JD}\right)+2\overrightarrow{IJ}=2\overrightarrow{IJ}$ đpcm
+			\item Theo hệ thức trung điểm ta có $\overrightarrow{OA}+\overrightarrow{OB}=2\overrightarrow{OI},\overrightarrow{OC}+\overrightarrow{OD}=2\overrightarrow{OJ}$\\
+				Mặt khác O là trung điểm IJ nên $\overrightarrow{OI}+\overrightarrow{OJ}=\overrightarrow{0}$\\
+				Suy ra $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=2\left(\overrightarrow{OI}+\overrightarrow{OJ}\right)=\overrightarrow{0}$ đpcm
+			\item Theo câu b ta có $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{0}$ do đó với mọi điểm M thì
+				\[\begin{aligned}&\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{0}\\&\Leftrightarrow\left(\overrightarrow{OM}+\overrightarrow{MA}\right)+\left(\overrightarrow{OM}+\overrightarrow{MA}\right)+\left(\overrightarrow{OM}+\overrightarrow{MA}\right)+\left(\overrightarrow{OM}+\overrightarrow{MA}\right)=\overrightarrow{0}\end{aligned}\]
+				$\Leftrightarrow\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}=4\overrightarrow{MO}$ đpcm
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai09-007
+\begin{bt}
+	Cho tam giác $ABC$ có trực tâm H, trọng tâm G và tâm đường tròn ngoại tiếp O. Chứng minh rằng
+	\begin{center}
+	\includegraphics[width=5.6cm]{images/C4B9_image194_v.png}
+	\end{center}
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{HA}+\overrightarrow{HB}+\overrightarrow{HC}=2\overrightarrow{HO}$
+		\item $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{OH}$
+		\item $\overrightarrow{GH}+2\overrightarrow{GO}=\overrightarrow{0}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Dễ thấy $\overrightarrow{HA}+\overrightarrow{HB}+\overrightarrow{HC}=2\overrightarrow{HO}$ nếu tam giác $ABC$ vuông\\
+				Nếu tam giác $ABC$ không vuông gọi D là điểm đối xứng của A qua O khi đó\\
+				$BH//DC$ (vì cùng vuông góc với AC)\\
+				$BD//CH$ (vì cùng vuông góc với AB)\\
+				Suy ra $BDCH$ là hình bình hành, do đó theo quy tắc hình bình hành thì $\overrightarrow{HB}+\overrightarrow{HC}=\overrightarrow{HD}$ (1)\\
+				Mặt khác vì O là trung điểm của AD nên $\overrightarrow{HA}+\overrightarrow{HD}=2\overrightarrow{HO}$ (2)\\
+				Từ (1) và (2) suy ra $\overrightarrow{HA}+\overrightarrow{HB}+\overrightarrow{HC}=2\overrightarrow{HO}$
+			\item Theo câu a) ta có
+				\[\begin{aligned}&\overrightarrow{HA}+\overrightarrow{HB}+\overrightarrow{HC}=2\overrightarrow{HO}\\&\Leftrightarrow\left(\overrightarrow{HO}+\overrightarrow{OA}\right)+\left(\overrightarrow{HO}+\overrightarrow{OB}\right)+\left(\overrightarrow{HO}+\overrightarrow{OC}\right)=2\overrightarrow{HO}\end{aligned}\]
+				$\Leftrightarrow\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{OH}$ đpcm
+			\item Vì G là trọng tâm tam giác $ABC$ nên $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=3\overrightarrow{OG}$\\
+				Mặt khác theo câu b) ta có $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{OH}$\\
+				Suy ra $\overrightarrow{OH}=3\overrightarrow{OG}\Leftrightarrow\left(\overrightarrow{OG}+\overrightarrow{GH}\right)-3\overrightarrow{OG}=\overrightarrow{0}\Leftrightarrow\overrightarrow{GH}+2\overrightarrow{GO}=\overrightarrow{0}$
+		\end{enumerate}
+	}
+\end{bt}

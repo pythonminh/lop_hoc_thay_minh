@@ -1,0 +1,69 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 9. Tích của một vectơ với một số · Tìm tập hợp điểm thỏa mãn điều kiện vectơ cho trước
+% Số câu: 3
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai09-011
+\begin{bt}
+	Cho tam giác $ABC$
+	\begin{enumerate}[a)]
+		\item Chứng minh rằng tồn tại duy nhất điểm I thỏa mãn: $2\overrightarrow{IA}+3\overrightarrow{IB}+4\overrightarrow{IC}=\overrightarrow{0}$.
+		\item Tìm quỹ tích điểm M thỏa mãn: $\left|2\overrightarrow{MA}+3\overrightarrow{MB}+4\overrightarrow{MC}\right|=\left|\overrightarrow{MB}-\overrightarrow{MA}\right|$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có: $2\overrightarrow{IA}+3\overrightarrow{IB}+4\overrightarrow{IC}=\overrightarrow{0}\Leftrightarrow2\overrightarrow{IA}+3(\overrightarrow{IA}+\overrightarrow{AB})+4(\overrightarrow{IA}+\overrightarrow{AC})=\overrightarrow{0}$\\
+				$\Leftrightarrow9\overrightarrow{IA}=-3\overrightarrow{AB}-4\overrightarrow{AC}\Leftrightarrow\overrightarrow{IA}=-\dfrac{3\overrightarrow{AB}+4\overrightarrow{AC}}{9}\Rightarrow$ I tồn tại và duy nhất.
+			\item Với I là điểm được xác định ở câu a, ta có:\\
+				$2\overrightarrow{MA}+3\overrightarrow{MB}+4\overrightarrow{MC}=9\overrightarrow{MI}+(2\overrightarrow{IA}+3\overrightarrow{IB}+4\overrightarrow{IC})=9\overrightarrow{MI}$ và $\overrightarrow{MB}-\overrightarrow{MA}=\overrightarrow{AB}$ nên
+				\[|2\overrightarrow{MA}+3\overrightarrow{MB}+4\overrightarrow{MC}|=|\overrightarrow{MB}-\overrightarrow{MA}|\Leftrightarrow|9\overrightarrow{MI}|=|\overrightarrow{AB}|\Leftrightarrow MI=\dfrac{AB}{9}\]
+				Vậy quỹ tích của M là đường tròn tâm I bán kính $\dfrac{AB}{9}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai09-012
+\begin{bt}
+	Cho tam giác $ABC$. Tìm tập hợp các điểm M thoả mãn điều kiện sau:
+	\begin{enumerate}[a)]
+		\item $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|=\left|\overrightarrow{MA}+\overrightarrow{MC}\right|$
+		\item $\overrightarrow{MA}+\overrightarrow{MB}=k\left(\overrightarrow{MA}+2\overrightarrow{MB}-3\overrightarrow{MC}\right)$ với k là số thực thay đổi
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.6cm]{images/C4B9_image311_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Gọi E, F lần lượt là trung điểm của AB, AC suy ra\\
+				$\overrightarrow{MA}+\overrightarrow{MB}=2\overrightarrow{ME}$ và $\overrightarrow{MA}+\overrightarrow{MC}=2\overrightarrow{MF}$\\
+				Khi đó $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|=\left|\overrightarrow{MA}+\overrightarrow{MC}\right|$
+				\[\Leftrightarrow\left|2\overrightarrow{ME}\right|=\left|2\overrightarrow{MF}\right|\Leftrightarrow ME=MF\]
+				Vậy tập hợp các điểm M là đường trung trực của EF
+			\item Ta có $\overrightarrow{MA}+2\overrightarrow{MB}-3\overrightarrow{MC}=\overrightarrow{MA}+2\left(\overrightarrow{MA}+\overrightarrow{AB}\right)-3\left(\overrightarrow{MA}+\overrightarrow{AC}\right)$
+				\[=2\overrightarrow{AB}-3\overrightarrow{AC}=2\overrightarrow{AB}-2\overrightarrow{AH}=2\overrightarrow{HB}\]
+				Với H là điểm thỏa mãn $\overrightarrow{AH}=\dfrac{3}{2}\overrightarrow{AC}$\\
+				Suy ra $\overrightarrow{MA}+\overrightarrow{MB}=k\left(\overrightarrow{MA}+2\overrightarrow{MB}-3\overrightarrow{MC}\right)$
+				\[\Leftrightarrow2\overrightarrow{ME}=2k\overrightarrow{HB}\Leftrightarrow\overrightarrow{ME}=k\overrightarrow{HB}\]
+				Vậy tập hợp điểm M là đường thẳng đi qua E và song song với HB
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai09-013
+\begin{bt}
+	Cho tứ giác $ABCD$. Với số k tùy ý, lấy các điểm M và N sao cho $\overrightarrow{AM}=k\overrightarrow{AB},\overrightarrow{DN}=k\overrightarrow{DC}$. Tìm tập hợp các trung điểm I của đoạn thẳng MN khi k thay đổi.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=3.6cm]{images/C4B9_image324_v.png}
+		\end{center}
+		Gọi O, O' lần lượt là trung điểm của AD và BC, ta có\\
+		$\overrightarrow{AB}=\overrightarrow{AO}+\overrightarrow{OO'}+\overrightarrow{O'B}$ và $\overrightarrow{DC}=\overrightarrow{DO}+\overrightarrow{OO'}+\overrightarrow{O'C}$\\
+		Suy ra $\overrightarrow{AB}+\overrightarrow{DC}=2\overrightarrow{OO'}$\\
+		Tương tự vì O, I lần lượt là trung điểm của AD và MN nên
+		\[\overrightarrow{AM}+\overrightarrow{DN}=2\overrightarrow{OI}\]
+		Do đó $\overrightarrow{OI}=\dfrac{1}{2}\left(k\overrightarrow{AB}+k\overrightarrow{DC}\right)=k\overrightarrow{OO'}$\\
+		Vậy khi k thay đổi, tập hợp điểm I là đường thẳng OO'
+	}
+\end{bt}

@@ -1,0 +1,291 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài 2. Tập hợp và các phép toán trên tập hợp · Luyện tập 3 – Tự luận và bài tập SGK
+% Số câu: 19
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+\section{Luyện tập 3 – Tự luận và bài tập SGK}
+
+%%% Bai02-032
+\begin{bt}
+	Gọi X là tập hợp các quốc gia tiếp giáp với Việt Nam. Hãy liệt kê các phần tử của tập hợp $X$ và biểu diễn tập $X$ bằng biểu đồ Ven.
+	\loigiai{
+		X = \{Lào; Campuchia; Trung quốc; Thái Lan $\}$\\
+		Biểu đồ Ven:
+		\begin{center}
+		\includegraphics[width=4.9cm]{images/C1B2_image430.png}
+		\end{center}
+	}
+\end{bt}
+
+%%% Bai02-033
+\begin{bt}
+	Kí hiệu E là tập hợp các quốc gia tại khu vực Đông Nam Á.
+	\begin{enumerate}[a)]
+		\item Nêu ít nhất hai phần tử thuộc tập hợp $E$.
+		\item Nêu ít nhất hai phần tử không thuộc tập hợp E.
+		\item Liệt kê các phần tử thuộc tập hợp E. Tập hợp E có bao nhiêu phần tử?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Việt Nam $\in E$; Thái Lan $\in E$; Lào $\in E$.
+			\item Nhật Bản $\notin E$; Hàn Quốc $\notin E$.
+			\item E = \{Việt Nam; Lào; Campuchia; Thái Lan; Myanmar; Malaysia; Singapore; Indonesia; Brunei; Philippines; Đông Timor\}\\
+				Có 11 nước thuộc khu vực Đông Nam Á. Hay tập hợp E có 11 phần tử $(n(E)=11)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-034
+\begin{bt}
+	Hãy viết tập hợp sau bằng cách nêu tính chất đặc trưng cho các phần tử của tập hợp: $A=\{0;4;8;12;16\}$
+	\loigiai{
+		$0;4;8;12;16$ là các bội của 4 và nhỏ hơn $17$.\\
+		$A=\{n\in\mathbb{N}\mid n\in B(4)$ và $n<17\}$\\
+		Hoặc:
+		\[A=\{n=4\cdot k\mid k\in\mathbb{N}\ v\text{à}\ k\le4\}\]
+	}
+\end{bt}
+
+%%% Bai02-035
+\begin{bt}
+	Trong các tập hợp sau, tập hợp nào là tập hợp rỗng?
+	\[\begin{aligned}&A=\left\{x\in\mathbb{R}\mid x^{2}-6=0\right\}\\&B=\left\{x\in\mathbb{Z}\mid x^{2}-6=0\right\}\end{aligned}\]
+	\loigiai{
+		Ta có: $x^{2}-6=0\Leftrightarrow x=\pm\sqrt{6}\in\mathbb{R}$
+		\[\Rightarrow A=\{\pm\sqrt{6}\}\]
+		Nhưng $\pm\sqrt{6}\notin\mathbb{Z}$ nên không tồn tại $x\in\mathbb{Z}$ để $x^{2}-6=0$\\
+		Hay $B=\varnothing$.
+	}
+\end{bt}
+
+%%% Bai02-036
+\begin{bt}
+	Cho $X=\{a;b\}$. Các cách viết sau đúng hay sai? Giải thích kết luận đưa ra.
+	\begin{enumerate}[a)]
+		\item $a\subset X$
+		\item $\{a\}\subset X$;
+		\item $\varnothing\in X$;
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Cách viết: $a\subset X$ Sai vì $a$ (là một phần tử của $A$) không phải là một tập hợp.\\
+				Hoặc $a$ là một phần tử của $A$, nên ta phải dùng kí hiệu “$\in$” thay vì “$\subset$”.\\
+				Cách viết đúng: $a\in X$
+			\item Cách viết $\{a\}\subset X$ đúng, vì $\{a\}$ là một tập hợp, có duy nhất một phần tử là $a$ và $a\in X$\\
+				Thế nên tập hợp $\{a\}$ là một tập con của $X$.
+			\item Cách viết $\varnothing\in X$ sai vì:\\
+				Ø là một tập hợp (tập hợp rỗng), không phải là một phần tử.\\
+				Cách viết đúng: $\varnothing\subset X$ (Tập hợp rỗng là tập con của mọi tập hợp).
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-037
+\begin{bt}
+	Cho $A=\{2;5\},B=\{5;x\},C=\{2;y\}$. Tìm $x,y$ để $A=B=C$.
+	\loigiai{
+		Để $A=B$ $\Rightarrow B\subset A$\\
+		$\Leftrightarrow\{5;x\}\subset\{2;5\}$ $\Leftrightarrow\heva{&x\ne5\\&x\in\{2;5\}}$ $\Leftrightarrow x=2$\\
+		Tương tự, ta có:
+		\[\begin{array}{l}A=C\Rightarrow C\subset A\\\Leftrightarrow\{2;y\}\subset\{2;5\}\Leftrightarrow\heva{&y\ne2\\&y\in\{2;5\}}\Leftrightarrow y=5\end{array}\]
+		Vậy $x=2;y=5$ thì $A=B=C$.
+	}
+\end{bt}
+
+%%% Bai02-038
+\begin{bt}
+	Cho $A=\{x\in\mathbb{Z}\mid x<4\},B=\left\{x\in\mathbb{Z}\mid\left(5x-3x^{2}\right)\left(x^{2}+2x-3\right)=0\right\}$
+	\begin{enumerate}[a)]
+		\item Liệt kê các phần tử của hai tập hợp $A$ và $B$.
+		\item Hãy xác định các tập hợp $A\cap B,A\cup B$ và $A\setminus B$
+	\end{enumerate}
+	\loigiai{
+		a) $A=\{3;2;1;0;-1;-2;-3;\ldots\}$\\
+		Tập hợp B là tập các nghiệm nguyên của phương trình $\left(5x-3x^{2}\right)\left(x^{2}+2x-3\right)=0$\\
+		Ta có:
+		\[\begin{array}{l}\left(5x-3x^{2}\right)\left(x^{2}+2x-3\right)=0\\\Leftrightarrow\hoac{&5x-3x^{2}=0\\&x^{2}+2x-3=0}\Leftrightarrow\hoac{&\hoac{&x=0\\&x=\dfrac{5}{3}}\\&\hoac{&x=1\\&x=-3}}\end{array}\]
+		Vậy $B=\{-3;0;1\}$.
+		\[
+		\begin{aligned}
+			\begin{aligned}&\text{ b) }A\cap B&=\{x\in A\mid x\in B\}=\{-3;0;1\}=B\\&A\cup B=\{x\in A\text{ hoặc }x\in B\}\\
+			&=\{3;2;1;0;-1;-2;-3;\ldots\}=A\\&A\setminus B=\{x\in A\mid x\notin B\}\\
+			&=\{3;2;1;0;-1;-2;-3;\ldots\}\setminus\{-3;0;1\}=\{3;2;-1;-2;-4;-5;-6;\ldots\}\end{aligned}
+		\end{aligned}
+		\]
+	}
+\end{bt}
+
+%%% Bai02-039
+\begin{bt}
+	Xác định các tập hợp sau và biểu diễn chúng trên trục số.
+	\begin{enumerate}[a)]
+		\item $(-4;1]\cap[0;3)$
+		\item $(0;2]\cup[-3;1)$
+		\item $(-2;1)\cap(-\infty;1]$
+		\item $\mathbb{R}\setminus(-\infty;3]$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Giao của hai tập hợp là $(-4;1]\cap[0;3)=[0;1]$
+			\item Hợp của hai tập hợp là $(0;2]\cup(-3;1]=(-3;2]$
+			\item Giao của hai tập hợp là $(-2;1)\cap(-\infty;1]=(-2;1)$
+			\item Phần bù của tập hợp $(-\infty;3]$ trong $\mathbb{R}$ là $\mathbb{R}\setminus(-\infty;3]=(3;+\infty)$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-040
+\begin{bt}
+	Để phục vụ cho một hội nghị quốc tế, ban tổ chức huy động 35 người phiên dịch tiếng Anh, 30 người phiên dịch tiếng Pháp, trong đó có 16 người phiên dịch được cả hai thứ tiếng Anh và Pháp. Hãy trả lời các câu hỏi sau:
+	\begin{enumerate}[a)]
+		\item Ban tổ chức đã huy động bao nhiêu người phiên dịch cho hội nghị đó?
+		\item Có bao nhiêu người chỉ phiên dịch được tiếng Anh?
+		\item Có bao nhiêu người chỉ phiên dịch được tiếng Pháp?
+	\end{enumerate}
+	\loigiai{
+		Gọi A là tập hợp những người phiên dịch tiếng Anh, $B$ là tập hợp những người phiên dịch tiếng Pháp.\\
+		Ta có: $n(A)=35,n(B)=30$.\\
+		Biểu đồ Ven
+		\begin{center}
+		\includegraphics[width=5.1cm]{images/C1B2_image505.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item $n(A\cup B)=n(A)+n(B)-n(A\cap B)=35+30-16=49$\\
+				Vậy ban tổ chức đã huy động 49 người phiên dịch cho hội nghị đó
+			\item $n(A\setminus B)=n(A)-n(A\cap B)=35-16=19$\\
+				Vậy có 19 người chỉ phiên dịch được tiếng Anh
+			\item $n(B\setminus A)=n(B)-n(B\cap A)=30-16=14$\\
+				Vậy có 14 người chỉ phiên dịch được tiếng Pháp
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-116
+\begin{bt}
+	Viết lại các tập hợp sau bằng cách liệt kê các phần tử của nó:
+	\begin{enumerate}[a)]
+		\item $A=\left\{x\in\mathbb{R}\left|\left(2x^{2}-5x+3\right)\left(x^{2}-4x+3\right)=0\right.\right\}$
+		\item $B=\left\{x\in\mathbb{N}\left|\left(2x^{2}-5x+3\right)\left(x^{2}-4x+3\right)=0\right.\right\}$
+		\item $C=\{x\in\mathbb{N}\left|x<5\right.\}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\left(2x^{2}-5x+3\right)\left(x^{2}-4x+3\right)=0\Leftrightarrow\hoac{&2x^{2}-5x+3=0\\&x^{2}-4x+3=0}\Leftrightarrow\hoac{&x=1\\&x=\dfrac{3}{2}\\&x=1\\&x=3}$.\\
+				Vì $x\in\mathbb{R}$ nên $A=\left\{1;\dfrac{3}{2};3\right\}$.
+			\item Ta có $\left(2x^{2}-5x+3\right)\left(x^{2}-4x+3\right)=0\Leftrightarrow\hoac{&2x^{2}-5x+3=0\\&x^{2}-4x+3=0}\Leftrightarrow\hoac{&x=1\\&x=\dfrac{3}{2}\\&x=1\\&x=3}$. Vì $x\in\mathbb{N}$ nên $B=\{1;3\}$
+			\item Ta có $x<5$ và $x\in\mathbb{N}$ nên $x\in\{0;1;2;3;4\}$. Vậy $C=\{0;1;2;3;4\}$
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-117
+\begin{bt}
+	Viết lại các tập hợp sau bằng cách chỉ rõ tính chất đặc trưng cho các phần tử của nó
+	\begin{enumerate}[a)]
+		\item $A=\{0;1;2;3;4\}$
+		\item $B=\{9;36;81;144\}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta nhận thấy các phần tử của tập hợp $A$ là các số tự nhiên và nhỏ hơn 5.\\
+				Do đó $A=\{x\in\mathbb{N}\left|x<5\right.\}$.
+			\item Ta có $9=3^{2}$, $36=6^{2}$, $81=9^{2}$, $144=12^{2}$ và các số $3, 6, 9, 12$ đều là bội của 3.\\
+				Do đó ta viết lại tập hợp $A$ bằng cách chỉ ra tính chất đặc trưng là $B=\left\{(3k)^{2}\mid k\in\mathbb{N}^{*},k\le4\right\}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-119
+\begin{bt}
+	Cho hai tập hợp $A=[1;3]$ và $B=[m;m+1]$. Tìm tất cả giá trị của tham số $m$ để $B\subset A$.
+	\loigiai{
+		Ta có: $B\subset A\Leftrightarrow\heva{&m\ge1\\&m+1\le3}\Leftrightarrow\heva{&m\ge1\\&m\le2}$. Vậy $1\le m\le2$.
+	}
+\end{bt}
+
+%%% Bai02-120
+\begin{bt}
+	Xác định các tập hợp sau và biểu diễn chúng trên trục số.
+	\begin{enumerate}[a)]
+		\item $(-4;1]\cap[0;3)$
+		\item $(0;2]\cup(-3;1]$
+		\item $(-2;1)\cap(-\infty;1]$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $(-4;1]\cap[0;3)=[0;1]$.
+				\begin{center}
+				\includegraphics[width=5.9cm]{images/C1B2_image1234.png}
+				\end{center}
+			\item $(0;2]\cup(-3;1]=(-3;2]$.
+				\begin{center}
+				\includegraphics[width=5.6cm]{images/C1B2_image1236.png}
+				\end{center}
+			\item $(-2;1)\cap(-\infty;1]=(-2;1)$.
+				\begin{center}
+				\includegraphics[width=6.0cm]{images/C1B2_image1238.png}
+				\end{center}
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai02-124
+\begin{bt}
+	Cho các tập hợp khác rỗng $\left[m-1;\dfrac{m+3}{2}\right]$ và $B=(-\infty;-3)\cup[3;+\infty)$. Tập hợp các giá trị thực của $m$ để $A\cap B\ne\varnothing$
+	\loigiai{
+		Để $A\cap B\ne\varnothing$ thì điều kiện là $\heva{&m-1<\dfrac{m+3}{2}\\&\hoac{&m-1<-3\\&\dfrac{m+3}{2}\ge3}}$ $\Leftrightarrow\heva{&m<5\\&\hoac{&m<-2\\&m\ge3}}$.\\
+		Vậy $m\in(-\infty-2)\cup[3;5)$.
+	}
+\end{bt}
+
+%%% Bai02-125
+\begin{bt}
+	Cho $m$ là một tham số thực và hai tập hợp $A=[1-2m;m+3]$, $B=\{x\in\mathbb{R}|x\ge8-5m\}$. Tìm tất cả các giá trị $m$ để $A\cap B=\varnothing$
+	\loigiai{
+		Ta có $A=[1-2m;m+3]$, $B=[8-5m;+\infty)$.\\
+		$A\cap B=\varnothing$ $\Leftrightarrow$ $\heva{&m+3<8-5m\\&1-2m\le m+3}$ $\Leftrightarrow$ $\heva{&6m<5\\&3m\ge-2}$ $\Leftrightarrow$ $\heva{&m<\dfrac{5}{6}\\&m\ge-\dfrac{2}{3}}$ $\Leftrightarrow$ $-\dfrac{2}{3}\le m<\dfrac{5}{6}$.
+	}
+\end{bt}
+
+%%% Bai02-126
+\begin{bt}
+	Cho hai tập $A=[0;5]$; $B=(2a;3a+1]$, với $a>-1$. Tìm tất cả các giá trị của $a$ để $\text{A}\cap B\ne\varnothing$.
+	\loigiai{
+		$\text{A}\cap B\ne\varnothing$ $\Leftrightarrow\heva{&2a<3a+1\\&\hoac{&3a+1\ge0\\&2a<5}}$ $\Leftrightarrow\heva{&a>-1\\&\hoac{&a\ge-\dfrac{1}{3}\\&a<\dfrac{5}{2}}}$ $\Leftrightarrow\heva{&a\ge-\dfrac{1}{3}\\&-1<a<\dfrac{5}{2}}$ $\Leftrightarrow-\dfrac{1}{3}\le a<\dfrac{5}{2}$.
+	}
+\end{bt}
+
+%%% Bai02-127
+\begin{bt}
+	Cho $A=\{x\in\mathbb{R}\ \left||mx-3|=mx-3\right.\}$, $B=\left\{x\in\mathbb{R}\ \left|x^{2}-4=0\right.\right\}$. Tìm $m$ để $B\setminus A=B$.
+	\loigiai{
+		Ta có: $x\in A\Leftrightarrow mx-3\ge0$.
+		\[x\in B\Leftrightarrow\hoac{&x=2\\&x=-2}.\]
+	}
+\end{bt}
+
+%%% Bai02-129
+\begin{bt}
+	\nguon{TRƯỜNG THPT TỰ LẬP-GK1-NĂM 25-26}
+	Cho hai tập hợp $E=(-\infty;3]$ và $F=[-9;6]$. Hãy xác định các tập hợp $E\cap F;E\cup F;E\setminus F$.
+	\loigiai{
+		\[E\cap F=[-9;3]\]
+		\[E\cup F=(-\infty;6]\]
+		\[E\setminus F=(-\infty;-9)\]
+	}
+\end{bt}
+
+%%% Bai02-130
+\begin{bt}
+	\nguon{TRƯỜNG THPT TỰ LẬP-GK1-NĂM 25-26}
+	Học sinh lớp 10A trường THPT Hồ Thị Kỷ có 25 em thích chơi bóng chuyền, 30 em thích chơi bóng đá, 15 em thích cả hai môn và 5 không thích cả hai môn. Hỏi lớp 10A có bao nhiêu học sinh?
+	\loigiai{
+		Gọi tập hợp học sinh thích chơi bóng chuyền là $M$.\\
+		Gọi tập hợp học sinh thích chơi bóng đá là $N$.\\
+		Theo bài ra ta có $n(M)=25,n(N)=30,n(M\cap N)=15$.\\
+		Số học sinh hoặc thích chơi bóng đá hoặc thích chơi bóng chuyền là $n(M\cup N)=n(M)+n(N)-n(M\cap N)=25+30-15=40$.\\
+		Vậy số học sinh lớp 10A là $40+5=45$.
+	}
+\end{bt}

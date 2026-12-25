@@ -1,0 +1,156 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 11. Tích vô hướng của hai vectơ · Tính tích vô hướng và xác định góc của hai vectơ
+% Số câu: 8
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai11-001
+\begin{bt}
+	Cho tam giác $ABC$ đều cạnh $a$, tâm $O$. Hãy tính:
+	\begin{enumerate}[a)]
+		\item . $\overrightarrow{AB}\cdot\overrightarrow{AC}$
+		\item . $\overrightarrow{AB}\cdot\overrightarrow{BC}$
+		\item . $\left(\overrightarrow{OB}+\overrightarrow{OC}\right)\left(\overrightarrow{AB}-\overrightarrow{AC}\right)$
+		\item .$\left(\overrightarrow{AB}+2\overrightarrow{AC}\right)\left(\overrightarrow{AB}-3\overrightarrow{BC}\right)$
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=3.8cm]{images/C4B11_image52_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item . $\overrightarrow{AB}\cdot\overrightarrow{AC}=\left|\overrightarrow{AB}\right|\cdot\left|\overrightarrow{AC}\right|\cos\left(\overrightarrow{AB},\overrightarrow{AC}\right)=AB\cdot AC\cdot\cos60^\circ=a\cdot a\cdot\dfrac{1}{2}=\dfrac{a^{2}}{2}$
+			\item . $\overrightarrow{AB}\cdot\overrightarrow{BC}=-\overrightarrow{BA}\cdot\overrightarrow{BC}=-\left|\overrightarrow{BA}\right|\cdot\left|\overrightarrow{BC}\right|\cos\left(\overrightarrow{BA},\overrightarrow{BC}\right)$
+				\[=-BA\cdot BC\cdot\cos60^\circ=-a\cdot a\cdot\dfrac{1}{2}=-\dfrac{a^{2}}{2}\]
+			\item . Gọi $E$ là trung điểm của $BC$ có $\overrightarrow{OB}+\overrightarrow{OC}=2\overrightarrow{OE}$, $\overrightarrow{AB}-\overrightarrow{AC}=\overrightarrow{CB}$;\\
+				Do đó $\left(\overrightarrow{OB}+\overrightarrow{OC}\right)\left(\overrightarrow{AB}-\overrightarrow{AC}\right)=2\overrightarrow{OE}\cdot\overrightarrow{CB}=2\left|\overrightarrow{OE}\right|\cdot\left|\overrightarrow{CB}\right|\cdot\cos\left(\overrightarrow{OE},\overrightarrow{CB}\right)$
+				\[=2\cdot\mathrm{OE}\cdot\mathrm{CBcos}90^\circ=0.\]
+			\item . Khai triển biểu thức, ta được
+				\[D=\left(\overrightarrow{AB}+2\overrightarrow{AC}\right)\left(\overrightarrow{AB}-3\overrightarrow{BC}\right)=\overrightarrow{AB}^{2}-3\overrightarrow{AB}\cdot\overrightarrow{BC}+2\overrightarrow{AB}\cdot\overrightarrow{AC}-6\overrightarrow{AC}\cdot\overrightarrow{BC}\]
+				Chú ý rằng: $\overrightarrow{AB}\cdot\overrightarrow{BC}=-\dfrac{a^{2}}{2};\overrightarrow{AB}\cdot\overrightarrow{AC}=\dfrac{a^{2}}{2};\overrightarrow{AC}\cdot\overrightarrow{BC}=\dfrac{a^{2}}{2}$\\
+				Từ đó $D=a^{2}+\dfrac{3\text{a}^{2}}{2}+a^{2}-3\text{a}^{2}=\dfrac{a^{2}}{2}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai11-002
+\begin{bt}
+	Cho hình vuông $ABCD$ cạnh $a$, tâm $O$. Hãy tính:
+	\begin{enumerate}[a)]
+		\item . $\overrightarrow{AB}\cdot\overrightarrow{BC};\overrightarrow{AB}\cdot\overrightarrow{BD};\left(\overrightarrow{AB}+\overrightarrow{AD}\right)\left(\overrightarrow{BD}+\overrightarrow{BC}\right);\left(\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}\right)\left(\overrightarrow{DA}+\overrightarrow{DB}+\overrightarrow{DC}\right)$
+		\item . $\overrightarrow{ON}\cdot\overrightarrow{AB};\overrightarrow{NA}\cdot\overrightarrow{AB}$ với $N$ là điểm trên cạnh $BC$.
+		\item . $\overrightarrow{MA}\cdot\overrightarrow{MB}+\overrightarrow{MC}\cdot\overrightarrow{MD}$ với $M$ nằm trên đường tròn nội tiếp hình vuông.
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.3cm]{images/C4B11_image74_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item .\\
+				$\bullet$ $\overrightarrow{AB}\cdot\overrightarrow{BC}=-\overrightarrow{BA}\cdot\overrightarrow{BC}=-\left|\overrightarrow{BA}\right|\cdot\left|\overrightarrow{BC}\right|\cdot\cos\left(\overrightarrow{AB},\overrightarrow{BC}\right)=-BA\cdot BC\cdot\cos90^\circ=0$\\
+				$\bullet$ $\overrightarrow{AB}\cdot\overrightarrow{BD}=-\overrightarrow{BA}\cdot\overrightarrow{BD}=-\left|\overrightarrow{BA}\right|\cdot\left|\overrightarrow{BD}\right|\cos\left(\overrightarrow{BA},\overrightarrow{BD}\right)=-BA\cdot BD\cdot\cos45^\circ=-a\cdot a\sqrt{2}\cdot\dfrac{\sqrt{2}}{2}=-a^{2}$\\
+				$\bullet$ $\left(\overrightarrow{AB}+\overrightarrow{AD}\right)\left(\overrightarrow{BD}+\overrightarrow{BC}\right)=\overrightarrow{AC}\left(\overrightarrow{BD}+\overrightarrow{BC}\right)=\overrightarrow{AC}\cdot\overrightarrow{BD}+\overrightarrow{AC}\cdot\overrightarrow{BC}$
+				\[=0+\left|\overrightarrow{AC}\right|\cdot\left|\overrightarrow{BC}\right|\cos\left(\overrightarrow{AC},\overrightarrow{BC}\right)=AC\cdot BC\cdot\cos45^\circ=a^{2}\]
+			\item .\\
+				$\bullet$ $\overrightarrow{ON}\cdot\overrightarrow{AB}=\left(\overrightarrow{BN}-\overrightarrow{BO}\right)\cdot\overrightarrow{AB}=\overrightarrow{BN}\cdot\overrightarrow{AB}-\overrightarrow{BO}\cdot\overrightarrow{AB}=-\overrightarrow{BO}\cdot\overrightarrow{AB}$ (do $\overrightarrow{BN}\perp\overrightarrow{AB}\Rightarrow\overrightarrow{BN}\cdot\overrightarrow{AB}=0$)
+				\[=\overrightarrow{BO}\cdot\overrightarrow{BA}=\left|\overrightarrow{BO}\right|\cdot\left|\overrightarrow{BA}\right|\cdot\cos\left(\overrightarrow{BO},\overrightarrow{BA}\right)=\dfrac{a\sqrt{2}}{2}\cdot a\dfrac{\sqrt{2}}{2}=\dfrac{a^{2}}{2}\]
+				$\bullet$ $\overrightarrow{NA}\cdot\overrightarrow{AB}=\left(\overrightarrow{BA}-\overrightarrow{BN}\right)\overrightarrow{AB}=\overrightarrow{BA}\cdot\overrightarrow{AB}-\overrightarrow{BN}\cdot\overrightarrow{AB}=-\overrightarrow{AB}^{2}=-a^{2}$
+			\item .
+				\[\overrightarrow{MA}\cdot\overrightarrow{MB}+\overrightarrow{MC}\cdot\overrightarrow{MD}=\left(\overrightarrow{MH}+\overrightarrow{HA}\right)\left(\overrightarrow{MH}+\overrightarrow{HB}\right)\]
+				\[=\left(\overrightarrow{MH}+\overrightarrow{HA}\right)\left(\overrightarrow{MH}-\overrightarrow{HA}\right)=MH^{2}-HA^{2}\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai11-003
+\begin{bt}
+	Cho hình thang $ABCD$ có đáy lớn $BC=3a$, đáy nhỏ $AD=a$, đường cao $AB=2a$
+	\begin{enumerate}[a)]
+		\item . Tính $\overrightarrow{AB}\cdot\overrightarrow{CD};\overrightarrow{BC}\cdot\overrightarrow{BD};\overrightarrow{AC}\cdot\overrightarrow{BD}$
+		\item . Gọi $I$ là trung điểm của $CD$. Hãy tính góc giữa $AI$ và $BD$.
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.6cm]{images/C4B11_image99_v.png}
+		\end{center}
+		$-$ Dựng $DE\perp BC,E\in BC\Rightarrow ABED$ là hình chữ nhật. Do đó $\overrightarrow{AB}\cdot\overrightarrow{CD}=\overrightarrow{DE}\cdot\overrightarrow{CD}$
+		\[=-\overrightarrow{DE}\cdot\overrightarrow{DC}=-\left|\overrightarrow{DE}\right|\cdot\left|\overrightarrow{DC}\right|\cdot\cos\left(\overrightarrow{DE},\overrightarrow{DC}\right)=-DE\cdot DC\cdot\cos45^\circ=-2a\cdot2a\sqrt{2}\cdot\dfrac{\sqrt{2}}{2}=-4a^{2}\]
+		$-$ $\overrightarrow{BC}\cdot\overrightarrow{BD}=3\overrightarrow{BE}\cdot\overrightarrow{BD}=3\cdot\left|\overrightarrow{BE}\right|\cdot\left|\overrightarrow{BD}\right|\cdot\cos\widehat{DBE}=3BE\cdot BD\cdot\dfrac{BE}{BD}=3\cdot a^{2}$\\
+		$-$ $\overrightarrow{AC}\cdot\overrightarrow{BD}=\left(\overrightarrow{BC}-\overrightarrow{BA}\right)\left(\overrightarrow{AD}-\overrightarrow{AB}\right)=\overrightarrow{BC}\cdot\overrightarrow{AD}-\underbrace{\overrightarrow{BC}\cdot\overrightarrow{AB}}_{0}-\underbrace{\overrightarrow{BA}\cdot\overrightarrow{AD}}_{0}+\overrightarrow{BA}\cdot\overrightarrow{AB}$
+		\[=\left|\overrightarrow{BC}\right|\cdot\left|\overrightarrow{AD}\right|\cdot\cos0^\circ-\overrightarrow{AB}^{2}=BC\cdot AD-AB^{2}=3a\cdot a-4a^{2}=-a^{2}\]
+		(Vì $\overrightarrow{BC}\perp\overrightarrow{AB}\Rightarrow\overrightarrow{BC}\cdot\overrightarrow{AB}=0;\overrightarrow{BA}\perp\overrightarrow{AD}\Rightarrow\overrightarrow{BA}\cdot\overrightarrow{AD}=0$).\\
+		b). Gọi H trung điểm của AB, suy ra HI là đường trung bình của hình thang ABCD, do đó $HI=\dfrac{AD+BC}{2}=2a$\\
+		Có $\overrightarrow{AI}\cdot\overrightarrow{BD}=\left(\overrightarrow{HI}-\overrightarrow{HA}\right)\left(\overrightarrow{AD}-\overrightarrow{AB}\right)=\overrightarrow{HI}\cdot\overrightarrow{AD}-\underbrace{\overrightarrow{HI}\cdot\overrightarrow{AB}}_{0}-\underbrace{\overrightarrow{HA}\cdot\overrightarrow{AD}}_{0}+\overrightarrow{HA}\cdot\overrightarrow{AB}$\\
+		Mà $\overrightarrow{HI}\cdot\overrightarrow{AD}=HI\cdot AD\cdot\cos0^\circ=2a\cdot a=2a^{2}$\\
+		$\overrightarrow{HI}\cdot\overrightarrow{AB}=0\left(do\overrightarrow{HI}\perp\overrightarrow{AB}\right)$; $\overrightarrow{HA}\cdot\overrightarrow{AD}=0\left(do\overrightarrow{HA}\perp\overrightarrow{AD}\right)$.
+		\[\overrightarrow{HA}\cdot\overrightarrow{AB}=\dfrac{1}{2}\overrightarrow{BA}\cdot\overrightarrow{AB}=-\dfrac{1}{2}\overrightarrow{AB}^{2}=-2a^{2}\]
+		Vậy $\overrightarrow{AI}\cdot\overrightarrow{BD}=0\Rightarrow\overrightarrow{AI}\perp\overrightarrow{BD}\Rightarrow$ góc giữa AI và BD bằng $90^\circ$.
+	}
+\end{bt}
+
+%%% Bai11-004
+\begin{bt}
+	Cho tam giác $ABC$ đều cạnh $a$, đường cao $AH$. Tính:
+	\begin{enumerate}[a)]
+		\item . $\overrightarrow{AB}\cdot\overrightarrow{AC};\overrightarrow{BA}\cdot\overrightarrow{AH}$.
+		\item . $\left(\overrightarrow{CB}-\overrightarrow{CA}\right)\left(2\overrightarrow{CA}-3\overrightarrow{AH}\right)$
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.1cm]{images/C4B11_image123_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item .\\
+				$-$ $\overrightarrow{AB}\cdot\overrightarrow{AC}=AB\cdot AC\cdot\cos\widehat{BAC}=a\cdot a\cdot\cos60^\circ=\dfrac{a^{2}}{2}$\\
+				$-$ $\overrightarrow{BA}\cdot\overrightarrow{AH}=-\overrightarrow{AB}\cdot\overrightarrow{AH}=-AB\cdot AH\cdot\cos\widehat{BAH}=-a\cdot\dfrac{a\sqrt{3}}{2}\cdot\cos30^\circ=-\dfrac{3a^{2}}{4}$
+			\item . $\left(\overrightarrow{CB}-\overrightarrow{CA}\right)\left(2\overrightarrow{CA}-3\overrightarrow{AH}\right)=\overrightarrow{AB}\left(2\overrightarrow{CA}-3\overrightarrow{AH}\right)=2\overrightarrow{AB}\cdot\overrightarrow{CA}-3\overrightarrow{AB}\cdot\overrightarrow{AH}$
+				\[=-2\overrightarrow{AB}\cdot\overrightarrow{AC}-3\overrightarrow{AB}\cdot\overrightarrow{AH}=-2\cdot\dfrac{a^{2}}{2}-3\cdot\dfrac{3a^{2}}{4}=-\dfrac{13a^{2}}{4}\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai11-005
+\begin{bt}
+	Cho hình thoi $ABCD$ tâm $O$ cạnh bằng $7$, góc $\widehat{BAC}=60^\circ$. Tính:
+	\[\overrightarrow{AB}\cdot\overrightarrow{AC};\overrightarrow{AB}\cdot\overrightarrow{OA};\overrightarrow{AC}\cdot\overrightarrow{BD};\overrightarrow{AB}\cdot\overrightarrow{OB}\]
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.6cm]{images/C4B11_image135_v.png}
+		\end{center}
+		Do $\widehat{BAC}=60^\circ\Rightarrow\Delta ABC$ đều $\Rightarrow AC=7,BO=\dfrac{7\sqrt{3}}{2}$ (đường cao tam giác đều $=\dfrac{canh\cdot\sqrt{3}}{2}$)\\
+		$-$ $\overrightarrow{AB}\cdot\overrightarrow{AC}=AB\cdot AC\cdot\cos\widehat{BAC}=7\cdot7\cdot\cos60^\circ=\dfrac{49}{2}$.\\
+		$-$ $\overrightarrow{AB}\cdot\overrightarrow{OA}=-\overrightarrow{AB}\cdot\overrightarrow{AO}=-AB\cdot AO\cdot\cos60^\circ=-7\cdot\dfrac{7}{2}\cdot\dfrac{1}{2}=-\dfrac{49}{4}$\\
+		$-$ $\overrightarrow{AC}\cdot\overrightarrow{BD}=0\left(do\overrightarrow{AC}\perp\overrightarrow{BD}\right)$\\
+		$-$ $\overrightarrow{AB}\cdot\overrightarrow{OB}=\overrightarrow{BA}\cdot\overrightarrow{BO}=BA\cdot BO\cdot\cos\widehat{ABO}=a\cdot\dfrac{a\sqrt{3}}{2}\cdot\cos30^\circ=\dfrac{3a^{2}}{4}$
+	}
+\end{bt}
+
+%%% Bai11-006
+\begin{bt}
+	Cho các vectơ $\overrightarrow{a},\overrightarrow{b}$ có độ dài bằng 1 và thỏa mãn điều kiện $\left|2\overrightarrow{a}-3\overrightarrow{b}\right|=3$. Tính $\cos\left(\overrightarrow{a},\overrightarrow{b}\right)$.
+	\loigiai{
+		Ta có $\left|2\overrightarrow{a}-3\overrightarrow{b}\right|=4\Leftrightarrow\left(2\overrightarrow{a}-3\overrightarrow{b}\right)^{2}=16\Leftrightarrow4\overrightarrow{a}^{2}-12\overrightarrow{a}\cdot\overrightarrow{b}+9\overrightarrow{b}^{2}=16$
+		\[\Leftrightarrow4a^{2}-12\cdot\left|\overrightarrow{a}\right|\cdot\left|\overrightarrow{b}\right|\cdot\cos\left(\overrightarrow{a},\overrightarrow{b}\right)+9b^{2}=16\]
+		\[\Leftrightarrow4-12\cos\left(\overrightarrow{a},\overrightarrow{b}\right)+9=16\Rightarrow\cos\left(\overrightarrow{a},\overrightarrow{b}\right)=-\dfrac{1}{4}.\]
+	}
+\end{bt}
+
+%%% Bai11-007
+\begin{bt}
+	Cho các vectơ $\overrightarrow{a},\overrightarrow{b}$ có độ dài bằng 1 và góc tạo bởi hai vectơ bằng $60^\circ$. Xác định cosin góc giữa hai vec tơ $\overrightarrow{u}$ và $\overrightarrow{v}$ với $\overrightarrow{u}=\overrightarrow{a}+2\overrightarrow{b},\overrightarrow{v}=\overrightarrow{a}-\overrightarrow{b}$.
+	\loigiai{
+		Ta có $\overrightarrow{u}\cdot\overrightarrow{v}=\left(\overrightarrow{a}+2\overrightarrow{b}\right)\left(\overrightarrow{a}-\overrightarrow{b}\right)=\overrightarrow{a}^{2}+\overrightarrow{a}\cdot\overrightarrow{b}-2\overrightarrow{b}^{2}=a^{2}+\left|\overrightarrow{a}\right|\left|\overrightarrow{b}\right|\cos\left(\overrightarrow{a},\overrightarrow{b}\right)-2b^{2}=-\dfrac{1}{2}$.\\
+		$\bullet$ $\overrightarrow{u}^{2}=\left(\overrightarrow{a}+2\overrightarrow{b}\right)^{2}=\overrightarrow{a}^{2}+4\overrightarrow{a}\cdot\overrightarrow{b}+4\overrightarrow{b}^{2}=1+4\cdot1\cdot1\cdot\cos60^\circ+4\cdot1=7\Rightarrow\left|\overrightarrow{u}\right|=\sqrt{7}$\\
+		$\bullet$ $\overrightarrow{v}^{2}=\left(\overrightarrow{a}-\overrightarrow{b}\right)^{2}=\overrightarrow{a}^{2}-2\cdot\overrightarrow{a}\cdot\overrightarrow{b}+\overrightarrow{b}^{2}=1-2\cdot1\cdot1\cos60^\circ+1=1\Rightarrow\left|\overrightarrow{v}\right|=1$
+		\[\overrightarrow{u}\cdot\overrightarrow{v}=\left|\overrightarrow{u}\right|\cdot\left|\overrightarrow{v}\right|\cdot\cos\left(\overrightarrow{u},\overrightarrow{v}\right)\Rightarrow\cos\left(\overrightarrow{u},\overrightarrow{v}\right)=\dfrac{\overrightarrow{u}\cdot\overrightarrow{v}}{\left|\overrightarrow{u}\right|\cdot\left|\overrightarrow{v}\right|}=\dfrac{-\dfrac{1}{2}}{.\sqrt{7}\cdot1}=-\dfrac{\sqrt{7}}{14}.\]
+	}
+\end{bt}
+
+%%% Bai11-008
+\begin{bt}
+	Cho hai vectơ đơn vị $\overrightarrow{a},\overrightarrow{b}$ thỏa mãn điều kiện $\left|2\overrightarrow{a}-\overrightarrow{b}\right|=\sqrt{3}$. Tính $\overrightarrow{a}\cdot\overrightarrow{b};\left|\overrightarrow{a}+\overrightarrow{b}\right|$
+	\loigiai{
+		\[\left|2\overrightarrow{a}-\overrightarrow{b}\right|=\sqrt{3}\Rightarrow\left(2\overrightarrow{a}-\overrightarrow{b}\right)^{2}=3\Leftrightarrow4\overrightarrow{a}^{2}-4\overrightarrow{a}\cdot\overrightarrow{b}+\overrightarrow{b}^{2}=3\Rightarrow\overrightarrow{a}\cdot\overrightarrow{b}=\dfrac{3-4-1}{4}=-\dfrac{1}{2}\]
+		Có $\left(\overrightarrow{a}+\overrightarrow{b}\right)^{2}=\overrightarrow{a}^{2}+2\overrightarrow{a}\cdot\overrightarrow{b}+\overrightarrow{b}^{2}=1+2\cdot\left(-\dfrac{1}{2}\right)+1=1\Rightarrow\left|\overrightarrow{a}+\overrightarrow{b}\right|=1$
+	}
+\end{bt}

@@ -1,0 +1,297 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 10. Vectơ trong mặt phẳng tọa độ · Luyện tập 3 – Tự luận và bài tập SGK
+% Số câu: 14
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+\section{Luyện tập 3 – Tự luận và bài tập SGK}
+
+%%% Bai10-014
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho các điểm $M(1;3),N(4;2)$
+	\begin{enumerate}[a)]
+		\item Tính độ dài các đoạn thẳng $OM,ON,MN$.
+		\item Chứng minh rằng tam giác OMN vuông cân.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có: $M(1;3)$ và $N(4;2)$
+				\[\Rightarrow\overrightarrow{OM}(1;3),\overrightarrow{ON}(4;2),\overrightarrow{MN}=(4-1;2-3)=(3;-1)\]
+				\[\Rightarrow OM=|\overrightarrow{OM}|=\sqrt{1^{2}+3^{2}}=\sqrt{10},\]
+				\[ON=|\overrightarrow{ON}|=\sqrt{4^{2}+2^{2}}=2\sqrt{5}\]
+				\[MN=|\overrightarrow{MN}|=\sqrt{3^{2}+(-1)^{2}}=\sqrt{10}\]
+			\item Dễ thấy: $OM=\sqrt{10}=MN\Rightarrow\Delta OMN$ cân tại $M$.\\
+				Lại có: $OM^{2}+MN^{2}=10+10=20=ON^{2}$\\
+				$\Rightarrow$ Theo định lí Pythagore đảo, ta có $\Delta OMN$ vuông tại $M$.\\
+				Vậy $\Delta OMN$ vuông cân tại $M$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai10-015
+\begin{bt}
+	Trong mặt phẳng tọa độ Oxy, cho các vectơ $\overrightarrow{a}=3\cdot\overrightarrow{i}-2\cdot\overrightarrow{j},\overrightarrow{b}=(4;-1)$ và các điểm $M(-3;6),N(3;-3)$.
+	\begin{enumerate}[a)]
+		\item Tìm mối liên hệ giữra các vectơ $\overrightarrow{MN}$ và $2\overrightarrow{a}-\overrightarrow{b}$.
+		\item Các điểm O, M, N có thẳng hàng hay không?
+		\item Tìm điểm $P(x;y)$ để OMNP là một hình bình hành.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có: $\overrightarrow{b}=(4;-1)$ và $\overrightarrow{a}=3\cdot\overrightarrow{i}-2\cdot\overrightarrow{j}\Rightarrow\overrightarrow{a}(3;-2)$
+				\[\Rightarrow2\overrightarrow{a}-\overrightarrow{b}=(2\cdot3-4;2\cdot(-2)-(-1))=(2;-3)\]
+				Lại có: $M(-3;6),N(3;-3)$
+				\[\Rightarrow\overrightarrow{MN}=(3-(-3);-3-6)=(6;-9)\]
+				Dễ thấy: $(6;-9)=3\cdot(2;-3)\Rightarrow\overrightarrow{MN}=3(2\overrightarrow{a}-\overrightarrow{b})$
+			\item Ta có: $\overrightarrow{OM}=(-3;6)$ (do $M(-3;6))$ và $\overrightarrow{ON}=(3;-3)$ (do $N(3;-3))$.\\
+				Hai vectơ này không cùng phương (vì $\dfrac{-3}{3}\ne\dfrac{6}{-3}$ ).\\
+				Do đó các điểm $O,M,N$ không cùng nằm trên một đường thẳng.\\
+				Vậy chúng không thẳng hàng.
+			\item Các điểm $O,M,N$ không thẳng hàng nên OMNP là một hình hành khi và chỉ khi $\overrightarrow{OM}=\overrightarrow{PN}$.
+				\begin{center}
+				\includegraphics[width=8.6cm]{images/C4B10_image324.png}
+				\end{center}
+				Do $\overrightarrow{OM}=(-3;6),\overrightarrow{PN}=(3-x;-3-y)$ nên
+				\[\overrightarrow{OM}=\overrightarrow{PN}\Leftrightarrow\heva{&-3=3-x\\&6=-3-y}\Leftrightarrow\heva{&x=6\\&y=-9}\]
+				Vậy điểm cần tìm là $P(6;-9)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai10-016
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho các điểm $A(1;3),B(2;4),C(-3;2)$.
+	\begin{enumerate}[a)]
+		\item Hãy giải thích vì sao các điểm $A,B,C$ không thẳng hàng.
+		\item Tìm tọa độ trung điểm $M$ của đoạn thẳng $AB$.
+		\item Tìm tọa độ trọng tâm $G$ của tam giác $ABC$.
+		\item Tìm điểm $D(x;y)$ để $O(0;0)$ là trọng tâm của tam giác $ABD$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có:
+				\[\overrightarrow{AB}=(2-1;4-3)=(1;1),\overrightarrow{AC}=(-3-1;2-3)=(-4;-1)\]
+				Hai vectơ này không cùng phương (vì $\dfrac{1}{-4}\ne\dfrac{1}{-1}$ ).\\
+				Do đó các điểm $A,B,C$ không cùng nằm trên một đường thẳng.\\
+				Vậy chúng không thẳng hàng.
+			\item Trung điểm $M$ của đoạn thẳng $AB$ có tọa độ là $\left(\dfrac{1+2}{2};\dfrac{3+4}{2}\right)=\left(\dfrac{3}{2};\dfrac{7}{2}\right)$
+			\item Trọng tâm $G$ của tam giác $ABC$ có tọa độ là $\left(\dfrac{1+2+(-3)}{3};\dfrac{3+4+2}{3}\right)=(0;3)$
+			\item Để $O(0;0)$ là trọng tâm của tam giác $ABD$ thì
+				\[(0;0)=\left(\dfrac{x_{A}+x_{B}+x_{D}}{3};\dfrac{y_{A}+y_{B}+y_{D}}{3}\right)\]
+				\[\Leftrightarrow(0;0)=\left(\dfrac{1+2+x}{3};\dfrac{3+4+y}{3}\right)\]
+				\[\Leftrightarrow(0;0)=(1+2+x;3+4+y)\]
+				\[\Leftrightarrow(0;0)=(x+3;y+7)\]
+				\[\Leftrightarrow\heva{&0=x+3\\&0=y+7}\Leftrightarrow\heva{&x=-3\\&y=-7}\]
+				Vậy tọa độ điểm D là $(-3;-7)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai10-017
+\begin{bt}
+	Sự chuyển động của một tàu thủy được thể hiện trên một mặt phẳng tọa độ như sau:\\
+	Tàu khởi hành từ vị trí $A(1;2)$ chuyển động thẳng đều với vận tốc (tính theo giờ) được biểu thị bởi vectơ $\overrightarrow{v}=(3;4)$. Xác định vị trí của tàu (trên mặt phẳng tọa độ) tại thời điểm sau khi khởi hành $1{,}5$ giờ.
+	\loigiai{
+		Gọi $B(x;y)$ là vị trí của tàu (trên mặt phẳng tọa độ) tại thời điểm sau khi khởi hành $1{,}5$ giờ.\\
+		Do tàu khởi hành từ $A$ đi chuyển với vận tốc được biểu thị bởi vectơ $\overrightarrow{v}=(3;4)$ nên cứ sau mỗi giờ, tàu đi chuyển được một quãng bằng $|\overrightarrow{v}|$.\\
+		Vậy sau $1{,}5$ giờ tàu di chuyển tới $B$, ta được: $\overrightarrow{AB}=1{,}5\cdot\overrightarrow{v}$
+		\[\begin{array}{l}\Leftrightarrow(x-1;y-2)=1{,}5\cdot(3;4)\\\Leftrightarrow\heva{&x-1=4{,}5\\&y-2=6}\Leftrightarrow\heva{&x=5{,}5\\&y=8}\end{array}\]
+		Vậy sau $1{,}5$ tàu ở vị trí (trên mặt phẳng tọa độ) là $B(5{,}5;8)$.
+	}
+\end{bt}
+
+%%% Bai10-069
+\begin{bt}
+	Trên trục $x'\text{Ox}$ cho 2 điểm A, B có tọa độ lần lượt là -3 và 1.
+	\begin{enumerate}[a)]
+		\item Tìm tọa độ của điểm M sao cho $3\overline{MA}-2\overline{MB}=1$.
+		\item Tìm tọa độ điểm N sao cho $\overline{NA}+3\overline{NB}=\overline{AB}$.
+	\end{enumerate}
+	\loigiai{
+		Trên trục $x'\text{Ox}$ cho 2 điểm A, B có tọa độ lần lượt là -3 và 1$\Rightarrow A(-3);B(1)\Rightarrow\overline{AB}=4$
+		\begin{enumerate}[a)]
+			\item Tọa độ điểm M sao cho $3\overline{MA}-2\overline{MB}=1\Leftrightarrow\overline{MA}+2\left(\overline{MA}-\overline{MB}\right)=1$
+				\[\Leftrightarrow\overline{MA}=1+2\overline{AB}=9\Leftrightarrow-3-m=9\Rightarrow m=-12\Rightarrow M(-12)\]
+			\item Tọa độ điểm N sao cho $\overline{NA}+3\overline{NB}=\overline{AB}\Leftrightarrow\overline{NA}-\overline{NB}+4\overline{NB}=4$
+				\[\Leftrightarrow4\overline{NB}=4+\overline{AB}=8\Leftrightarrow\overline{NB}=2\Leftrightarrow1-n=2\Rightarrow n=-1\Rightarrow N(-1)\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai10-070
+\begin{bt}
+	\nguon{TRƯỜNG THPT XUÂN HÒA- HK 1-NĂM 25-26}
+	Trong mặt phẳng $Oxy$, cho $A(-2;3),B(3;4),C(-5;-1)$.
+	\begin{enumerate}[a)]
+		\item Chứng minh $A,B,C$ không thẳng hàng.
+		\item Tìm tọa độ điểm $D$ sao cho tứ giác $ABCD$ là hình bình hành.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\overrightarrow{AB}=(5;1),\overrightarrow{AC}=(-3;-4)$\\
+				Do $\dfrac{-3}{5}\ne\dfrac{-4}{1}$ nên $\overrightarrow{AB},\overrightarrow{AC}$ không cùng phương, hay A, B, C không thẳng hàng.
+			\item Ta có $\overrightarrow{AD}=(x+2;y-3),\overrightarrow{BC}=(-8;-5)$. Do ABCD là hình bình hành nên ta có\\
+				$\overrightarrow{AD}=\overrightarrow{BC}\Rightarrow x=-10;y=-2$. Vậy D(-10;-2)
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai10-071
+\begin{bt}
+	Cho ba điểm $A(1;-2)$, $B(2;3)$, $C(-1;-2)$.
+	\begin{enumerate}[a)]
+		\item Tìm tọa độ điểm $D$ đối xứng với $A$ qua $C$.
+		\item Tìm tọa độ điểm $E$ là đỉnh thứ tư của hình bình hành có $3$ đỉnh là $A,B,C$.
+		\item Tìm tọa độ trọng tâm $G$ của tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $D$ đối xứng với $A$ qua $C$ hay $C$ là trung điểm của $AD$\\
+				$\Rightarrow\heva{&x_{D}=2x_{C}-x_{A}=-3\\&y_{D}=2y_{C}-y_{A}=-2}$ $\Rightarrow D(-3;-2)$.
+			\item $ABCE$ là hình bình hành $\Rightarrow\overrightarrow{AE}=\overrightarrow{BC}$ $\Leftrightarrow\left(x_{E}-1;y_{E}+2\right)=(-3;-5)$ $\Leftrightarrow\heva{&x_{E}-1=-3\\&y_{E}+2=-5}$\\
+				$\Leftrightarrow\heva{&x_{E}=-2\\&y_{E}=-7}$ $\Rightarrow E(-2;-7)$.
+			\item $G$ là trọng tâm tam giác $ABC$ $\Leftrightarrow\heva{&x_{G}=\dfrac{x_{A}+x_{B}+x_{C}}{3}=\dfrac{2}{3}\\&y_{G}=\dfrac{y_{A}+y_{B}+y_{C}}{3}=-\dfrac{1}{3}}$ $\Rightarrow G\left(\dfrac{2}{3};-\dfrac{1}{3}\right)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai10-072
+\begin{bt}
+	Cho ba điểm $A(-1;1)$, $B(2;1)$, $C(-1;-3)$.
+	\begin{enumerate}[a)]
+		\item CMR: Tồn tại tam giác $ABC$.
+		\item Tính chu vi tam giác.
+		\item Tìm tọa độ trọng tâm $G$ của tam giác $ABC$.
+		\item Xác định điểm $D$ sao cho tứ giác $ABCD$ là hình bình hành.
+		\item Tìm điểm $M$ thuộc trục $Ox$ sao cho $M$ cách đều $A,B$.
+		\item Tìm điểm $N$ thuộc trục $Oy$ sao cho $N$ cách đều $B,C$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có phương trình đường thẳng $AB$: $y=ax+b$\\
+				$\heva{&A\in d\\&B\in d}$ $\Leftrightarrow\heva{&1=-a+b\\&1=2a+b}$ $\Leftrightarrow\heva{&a=0\\&b=1}\Rightarrow d:y=1$\\
+				Do $C$ không thuộc $d$ nên ba điểm $A,B,\mathrm{C}$ không thẳng hàng, tức là tam giác tồn tại.
+			\item Ta có $\overrightarrow{AB}=(3;0)$, $\overrightarrow{BC}=(-3;-4)$, $\overrightarrow{AC}=(0;-4)$\\
+				$\Rightarrow AB=3$; $BC=\sqrt{3^{2}+4^{2}}=5;$ $AC=4$ $\Rightarrow P_{ABC}=3+5+4=12$.
+			\item Tọa độ trọng tâm $G$: $\heva{&x_{G}=\dfrac{x_{A}+x_{B}+x_{C}}{3}=0\\&y_{G}=\dfrac{y_{A}+y_{B}+y_{C}}{3}=-\dfrac{1}{3}}$ $\Rightarrow G\left(0;-\dfrac{1}{3}\right)$.
+			\item Gọi $D(x;y)$, $ABCD$ là hình bình hành thì $\overrightarrow{AB}=\overrightarrow{DC}$ $\Leftrightarrow\heva{&-1-x=3\\&-3-y=0}$ $\Leftrightarrow\heva{&x=-4\\&y=-3}$ $\Rightarrow D(-4;-3)$.
+			\item Phương trình trung trực của đoạn thẳng $AB$ là $x=\dfrac{1}{2}$. $M$ là giao của trung trực này với trục $Ox$ hay $M\left(\dfrac{1}{2};0\right)$.
+			\item Gọi $N(0;x)$ $\Rightarrow\heva{&CN^{2}=1+(x+3)^{2}\\&BN^{2}=2^{2}+(1-x)^{2}}$.\\
+				$N$ cách đều $B$ và $C$ khi $CN^{2}=BN^{2}$ $\Leftrightarrow1+(x+3)^{2}=2^{2}+(1-x)^{2}$\\
+				$\Leftrightarrow x^{2}+6x+10=x^{2}-2x+5\Leftrightarrow x=-\dfrac{5}{8}$ $\Rightarrow N\left(0;-\dfrac{5}{8}\right)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai10-073
+\begin{bt}
+	Cho tam giác $ABC$ có $A(4;1)$, $B(2;4)$, $C(2;-2)$.
+	\begin{enumerate}[a)]
+		\item Tính chu vi tam giác.
+		\item Xác định điểm $D$ sao cho tứ giác $ABCD$ là hình bình hành.
+		\item Xác định tọa độ trọng tâm $G$ của tam giác $ABC$.
+		\item Xác định tọa độ trực tâm $H$ của tam giác.
+		\item Xác định tâm đường tròn ngoại tiếp tam giác.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\overrightarrow{AB}=(-2;3)$, $\overrightarrow{BC}=(0;-6)$, $\overrightarrow{AC}=(-2;-3)$\\
+				$\Rightarrow AB=\sqrt{2^{2}+3^{2}}=\sqrt{13}$; $BC=6$, $AC=\sqrt{2^{2}+3^{2}}=\sqrt{13}$ $\Rightarrow P_{ABC}=2\sqrt{13}$
+			\item Gọi $D(x;y)$, $ABCD$ là hình bình hành thì $\overrightarrow{AB}=\overrightarrow{DC}$ $\Leftrightarrow\heva{&2-x=-2\\&-2-y=3}$ $\Leftrightarrow\heva{&x=4\\&y=-5}$ $\Rightarrow D(4;-5)$.
+			\item Tọa độ trọng tâm $G$ của tam giác $x_{G}=\dfrac{4+2+2}{3}=\dfrac{8}{3}$; $y_{G}=\dfrac{1+4-2}{3}=1$ $\Rightarrow G\left(\dfrac{8}{3};1\right)$.
+			\item Ta có phương trình đường thẳng $AC$: $y=\dfrac{3}{2}x-5$. Suy ra đường cao $BF$ qua $B$ và vuông góc với $AC$ là $y=\dfrac{-2}{3}(x-2)+4$ $\Leftrightarrow y=-\dfrac{2}{3}x+\dfrac{16}{3}$.\\
+				Phương trình đường thẳng $AB$ là $y=-\dfrac{3}{2}x+7$ suy ra đường cao $CK$ đi qua $C$ và vuông góc với $AB$ là $y=\dfrac{2}{3}(x-2)-2$ $\Leftrightarrow y=\dfrac{2}{3}x-\dfrac{10}{3}$.\\
+				Tọa độ trực tâm $H$ là giao điểm của $BF$ và $CK$ nên $\heva{&y=\dfrac{2}{3}x-\dfrac{10}{3}\\&y=-\dfrac{2}{3}x+\dfrac{16}{3}}$ $\Leftrightarrow$ $\heva{&x=\dfrac{13}{2}\\&y=1}$ $\Rightarrow H\left(\dfrac{13}{2};1\right)$.
+			\item Trung điểm đoạn $AB$ và $BC$ lần lượt là $M\left(3;\dfrac{5}{2}\right)$, $N(2;1)$\\
+				Phương trình trung trực của $AB$ đi qua $M$ và vuông góc với $AB$ là: $y=\dfrac{2}{3}(x-3)+\dfrac{5}{2}$.\\
+				Phương trình trung trực của $BC$ là $y=1$\\
+				Tâm đường tròn ngoại tiếp $I$ là giao điểm của hai trung trực nên $I\left(\dfrac{3}{4};1\right)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai10-074
+\begin{bt}
+	Cho $A(1;3)$, $B(2;5)$ và $C(4;-1)$.
+	\begin{enumerate}[a)]
+		\item Tìm chu vi của tam giác $ABC$.
+		\item Tìm tọa độ trung điểm của các đoạn thẳng $AB,AC$.
+		\item Tìm tọa độ trọng tâm $G$ của tam giác $ABC$.
+		\item Tìm tọa độ điểm $D$ để tứ giác $ABCD$ là hình bình hành.
+		\item Tìm tọa độ trực tâm $H$ của tam giác.
+		\item Tìm tọa độ tâm đường tròn ngoại tiếp tam giác.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\overrightarrow{AB}=(1;2)$, $\overrightarrow{BC}=(2;-6)$, $\overrightarrow{AC}=(3;-4)$\\
+				$\Rightarrow AB=\sqrt{1^{2}+2^{2}}=\sqrt{5}$; $BC=\sqrt{2^{2}+6^{2}}=\sqrt{40};$ $AC=\sqrt{3^{2}+4^{2}}=5$ $\Rightarrow P_{ABC}=\sqrt{5}+5+\sqrt{40}$.
+			\item Tọa độ trung điểm $M$ của đoạn $AB$: $x_{M}=\dfrac{1+2}{2}=\dfrac{3}{2}$; $y_{M}=\dfrac{3+5}{2}=4$ $\Rightarrow M\left(\dfrac{3}{2};4\right)$\\
+				Trung điểm của $N$ của đoạn $AC$: $x_{n}=\dfrac{1+4}{2}=\dfrac{5}{2}$; $y_{N}=\dfrac{3-1}{2}=1$ $\Rightarrow N\left(\dfrac{5}{2};1\right)$
+			\item Tọa độ trọng tâm $G$ tương tự như các bài toán trước $G\left(\dfrac{7}{3};\dfrac{7}{3}\right)$.
+			\item Gọi $D(x;y)$, $ABCD$ là hình bình hành thì $\overrightarrow{AB}=\overrightarrow{DC}$ $\Leftrightarrow\heva{&4-x=1\\&-1-y=2}$ $\Leftrightarrow\heva{&x=3\\&y=-3}$ $\Rightarrow D(3;-3)$.
+			\item Ta có phương trình đường thẳng $AB$: $y=2x+1$. Suy ra đường cao $CH$ là $y=-\dfrac{1}{2}(x-4)-1$.\\
+				Phương trình đường thẳng $AC$ là $y=-\dfrac{4}{3}x+\dfrac{13}{3}$. Suy ra đường cao $BE$ là $y=\dfrac{3}{4}(x-2)+5$\\
+				Tọa độ trực tâm $H$ thỏa mãn $\heva{&y=-\dfrac{1}{2}(x-4)-1.\\&y=\dfrac{3}{4}(x-2)+5}$ $\Leftrightarrow$ $\heva{&x=-2\\&y=2}$ $\Rightarrow H(-2;2)$.
+			\item Phương trình trung trực của $AB$ đi qua $M$ và vuông góc với $AB$ là: $y=-\dfrac{1}{2}\left(x-\dfrac{3}{2}\right)+4$.\\
+				Phương trình trung trực của $BC$ là: $y=\dfrac{3}{4}\left(x-\dfrac{5}{2}\right)+1$\\
+				Tọa độ tâm đường tròn ngoại tiếp $I$ là giao điểm của hai trung trực nên thỏa mãn $\heva{&y=-\dfrac{1}{2}\left(x-\dfrac{3}{2}\right)+4.\\&y=\dfrac{3}{4}\left(x-\dfrac{5}{2}\right)+1}$ $\Leftrightarrow\heva{&x=\dfrac{9}{2}\\&y=\dfrac{5}{2}}$ $\Rightarrow I\left(\dfrac{9}{2};\dfrac{5}{2}\right)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai10-075
+\begin{bt}
+	Trong hệ trục tọa độ $Oxy$, cho hình vuông $ABCD$ tâm $I$ và có $A(1;3)$. Biết điểm $B$ thuộc trục $Ox$ và $\overrightarrow{BC}$ cùng hướng với $\overrightarrow{i}$. Tìm tọa độ các vectơ $\overrightarrow{AC}$?
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.0cm]{images/C4B10_image1316.png}
+		\end{center}
+		Từ giả thiết ta xác định được hình vuông trên mặt phẳng tọa độ $Oxy$ như hình vẽ bên.\\
+		Vì điểm $A(1;3)$ suy ra $AB=3,OB=1$. Do đó $B(1;0),C(4;0),D(4;3)$.
+	}
+\end{bt}
+
+%%% Bai10-076
+\begin{bt}
+	Trong hệ tọa độ $Oxy$, cho ba điểm $A(1;0),B(0;3)$ và $C(-3;-5)$. Tìm điểm $M$ thuộc trục hoành sao cho biểu thức $P=\left|2\overrightarrow{MA}-3\overrightarrow{MB}+2\overrightarrow{MC}\right|$ đạt giá trị nhỏ nhất.
+	\loigiai{
+		Ta có $2\overrightarrow{MA}-3\overrightarrow{MB}+2\overrightarrow{MC}=2\left(\overrightarrow{MI}+\overrightarrow{IA}\right)-3\left(\overrightarrow{MI}+\overrightarrow{IB}\right)+2\left(\overrightarrow{MI}+\overrightarrow{IC}\right),\forall I$
+		\[=\overrightarrow{MI}+2\left(\overrightarrow{IA}-3\overrightarrow{IB}+2\overrightarrow{IC}\right),\forall I.\]
+		Chọn điểm $I$ sao cho $2\overrightarrow{IA}-3\overrightarrow{IB}+2\overrightarrow{IC}=\overrightarrow{0}$. $(*)$\\
+		Gọi $I(x;y)$, từ $(*)$ ta có
+		\[\heva{&2(1-x)-3(0-x)+2(-3-x)=0\\&2(0-y)-3(2-y)+2(-5-y)=0}\Leftrightarrow\heva{&x=-4\\&y=-16}\Rightarrow I(-4;-16).\]
+		Khi đó $P=\left|2\overrightarrow{MA}-3\overrightarrow{MB}+2\overrightarrow{MC}\right|=\left|\overrightarrow{MI}\right|=MI$.\\
+		Để $P$ nhỏ nhất $\Leftrightarrow MI$ nhỏ nhất. Mà $M$ thuộc trục hoành nên $MI$ nhỏ nhất khi $M$ là hình chiếu vuông góc của $I$ lên trục hoành $\Rightarrow M(-4;0)$.
+	}
+\end{bt}
+
+%%% Bai10-077
+\begin{bt}
+	Trong hệ tọa độ Oxy, cho 3 điểm $A(-1;-1),B(0;1),C(3;0)$. Xác định tọa độ giao điểm I của AD và BG với D thuộc BC và $2BD=5DC$, G là trọng tâm $\Delta ABC$
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.8cm]{images/C4B10_image1345.png}
+		\end{center}
+		Ta có $\overrightarrow{AB}=(1;2),\overrightarrow{AC}=(4;1)\Rightarrow\overrightarrow{AB},\overrightarrow{AC}$ không cùng phương.\\
+		Ta có $2\overrightarrow{BD}=5\overrightarrow{DC}\Leftrightarrow\heva{&2x_{D}=5\left(3-x_{D}\right)\\&2\left(y_{D}-1\right)=5\left(-y_{D}\right)}\Rightarrow\heva{&x_{D}=\dfrac{15}{7}\\&y_{D}=\dfrac{2}{7}}\Rightarrow D\left(\dfrac{15}{7};\dfrac{2}{7}\right)$\\
+		Trọng tâm $G\left(\dfrac{2}{3};0\right)$. Gọi $I(x;y)$ là giao điểm của AD và BG\\
+		Ta có:\\
+		$\overrightarrow{AI}=(x+1;y+1),\overrightarrow{AD}=\left(\dfrac{22}{7};\dfrac{9}{7}\right)$ cùng phương $\Rightarrow\dfrac{7(x+1)}{22}=\dfrac{7(y+1)}{9}\Leftrightarrow9x-22y-13=0$\\
+		Ta lại có $\overrightarrow{BI}=(x;y-1),\overrightarrow{BG}=\left(-\dfrac{1}{3};0\right)$ cùng phương $\Rightarrow$ tồn tại số $k\in\mathbb{R}$
+		\[\overrightarrow{BI}=k\overrightarrow{BG}\Rightarrow y=1\Rightarrow I\left(\dfrac{35}{9};1\right)\]
+	}
+\end{bt}
+
+%%% Bai10-078
+\begin{bt}
+	Tam giác $ABC$ có đỉnh $A(-1;2)$, trực tâm $H(3;0)$, trung điểm của $BC$ là $M(6;1)$. Bán kính đường tròn ngoại tiếp tam giác $ABC$ là
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.3cm]{images/C4B10_image1361.png}
+		\end{center}
+		Gọi $O$ là tâm đường tròn ngoại tiếp tam giác $ABC$. Kẻ đường kính $AA'$ của đường tròn khi đó ta có $\widehat{ABA'}=\widehat{ACA'}=90^\circ$ hay $A'B\perp AB$ và $A'C\perp AC$.\\
+		Vì $H$ là trực tâm của tam giác $ABC$ nên $BH\perp AC$ và $CH\perp AB$ $\Rightarrow BH\parallel A'C$ và $CH\parallel A'B$, do đó $A'BHC$ là hình bình hành. Mà điểm $M$ là trung điểm của đường chéo $BC$ nên nó cũng là trung điểm của $A'H$. Từ đó suy ra $OM$ là đường trung bình của tam giác $AHA'$ nên: $\overrightarrow{AH}=2\overrightarrow{OM}\Leftrightarrow\heva{&4=2\left(6-x_{O}\right)\\&-2=2\left(1-y_{O}\right)}\Leftrightarrow\heva{&x_{O}=4\\&y_{O}=2}$ $\Leftrightarrow O(4;2)$.\\
+		Bán kính đường tròn ngoại tiếp tam giác $ABC$ có độ dài bằng $OA=\sqrt{(-1-4)^{2}+(2-2)^{2}}=5$.
+	}
+\end{bt}

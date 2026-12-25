@@ -1,0 +1,43 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 10. Vectơ trong mặt phẳng tọa độ · Toán thực tế
+% Số câu: 2
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai10-012
+\begin{bt}
+	Để kéo đường dây điện băng qua một hồ hình chữ nhật $ABCD$ với độ dài $AB=200\ \mathrm{m},AD=180\ \mathrm{m}$, người ta dự định làm 4 cột điện liên tiếp cách đều, cột thứ nhất nằm trên bờ $AB$ và cách đỉnh $A$ khoảng cách $20\ \mathrm{m}$, cột thứ tư nằm trên bờ $CD$ và cách đỉnh $C$ khoảng cách $30\ \mathrm{m}$. Tính các khoảng cách từ vị tri các cột thứ hai, thứ ba đến các bờ $AB,AD$.
+	\loigiai{
+		Chọn hệ tọa độ Oxy sao cho $A(0;0),B(200;0),C(200;180),D(0;180)$. Gọi vị trí các cột điện được trồng là $C_{1},C_{2},C_{3},C_{4}$.
+		\begin{center}
+		\includegraphics[width=7.1cm]{images/C4B10_image247.png}
+		\end{center}
+		Do $C_{1}$ thuộc cạnh $AB$ và $AC_{1}=20$ nên $C_{1}(20;0)$, do $C_{4}$ thuộc cạnh $CD$ và $C_{4}C=30$ nên $C_{4}(170;180)$.\\
+		Suy ra $\overrightarrow{C_{1}C_{4}}=(150;180)$. (1)\\
+		Do bốn cột điện $C_{1},C_{2},C_{3},C_{4}$ được trồng liên tiếp, cách đều trên một đường thằng, nên $\overrightarrow{C_{1}C_{2}}=\dfrac{1}{3}\overrightarrow{C_{1}C_{4}}$ và $\overrightarrow{C_{1}C_{3}}=\dfrac{2}{3}\overrightarrow{C_{1}C_{4}}$.\\
+		Gọi toạ độ của $C_{2}$ đối với hệ trục đang xét là $(x;y)$. Khi đó $\overrightarrow{C_{1}C_{2}}=(x-20;y)$.\\
+		Từ đó và (1), do $\overrightarrow{C_{1}C_{2}}=\dfrac{1}{3}\overrightarrow{C_{1}C_{4}}$ nên $\heva{&x-20=\dfrac{150}{3}=50\\&y=\dfrac{180}{3}=60.}$\\
+		Sury ra $x=70,y=60$, tức là $C_{2}(70;60)$.\\
+		Khi đó $d\left(C_{2};AB\right)=d\left(C_{2};Ox\right)=60\ (\mathrm{m})$ và $d\left(C_{2};AD\right)=d\left(C_{2};Oy\right)=70\ (\mathrm{m})$.\\
+		Hoàn toàn tương tự, cŭng được $d\left(C_{3};AB\right)=120\ (\mathrm{m}),d\left(C_{3};AD\right)=120\ (\mathrm{m})$.
+	}
+\end{bt}
+
+%%% Bai10-013
+\begin{bt}
+	Trong hình bàn cờ vu dưới đây, quân mã đang ở vị trí có tọa độ $(1;2)$. Hỏi sau một nước đi, quân mã có thể đến những vị trí nào?
+	\begin{center}
+	\includegraphics[width=7.1cm]{images/C4B10_image272.png}
+	\end{center}
+	\loigiai{
+		Quân mã đi theo đường chéo hình chữ nhật có chiều dài 3 ô, chiều rộng 2 ô.\\
+		Do đó từ vị trí hiện tại, quân mã có thể đi đến các vị trí $A,B,C,D,E,F$ như dưới đây:
+		\begin{center}
+		\includegraphics[width=7.4cm]{images/C4B10_image274.png}
+		\end{center}
+		Điểm $A$ có tọa độ $(3;3)$, $B$ có tọa độ $(3;1)$, $C$ có tọa độ $(2;0)$, $D$ có tọa độ $(0;0)$\\
+		$E$ có tọa độ $(0;4)$, $F$ có tọa độ $(2;4)$\\
+		Vậy quân mã có thể đi đến các vị trí $A(3;3),B(3;1),C(2;0),D(0;0),E(0;4),F(2;4)$.
+	}
+\end{bt}

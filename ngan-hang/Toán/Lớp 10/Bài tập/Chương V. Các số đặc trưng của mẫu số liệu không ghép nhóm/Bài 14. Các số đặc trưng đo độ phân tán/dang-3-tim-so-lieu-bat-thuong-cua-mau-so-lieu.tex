@@ -1,0 +1,120 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+% Bài: Bài 14. Các số đặc trưng đo độ phân tán · Tìm số liệu bất thường của mẫu số liệu
+% Số câu: 4
+% Nguồn: bộ tài liệu Toán 10 của Thầy (đã chuẩn hóa)
+
+%%% Bai14-015
+\begin{bt}
+	Hãy tìm giá trị ngoại lệ của mẫu số liệu: $37;12;3;9;10;9;12;3;10$.
+	\loigiai{
+		Sắp xếp các số liệu theo thứ tự không giảm, ta được:\\
+		$3;3;9;9;10;10;12;12;37$.
+		\begin{itemize}
+			\item Vì cỡ mẫu là $n=9$ là số lẻ nên giá trị tứ phân vị thứ hai là $Q_{2}=10$
+			\item Tứ phân vị thứ nhất là trung vị của mẫu: $3;3;9;9$.3; 3; 9; 9. Do đó $Q_{1}=6$
+			\item Tứ phân vị thứ ba là trung vị của mẫu: $10;12;12;37$. Do đó $Q_{3}=12$
+			\item Khoảng tứ phân vị của mẫu là: $\Delta Q=Q_{3}-Q_{1}=12-6=6$
+		\end{itemize}
+		Ta có: $Q_{3}+1{,}5\Delta Q=12+1{,}5\cdot6=21$. $Q_{1}-1{,}5\Delta Q=6-1{,}5\cdot6=-3$.\\
+		Do đó mẫu có một giá trị ngoại lệ là $37$.
+	}
+\end{bt}
+
+%%% Bai14-016
+\begin{bt}
+	Tỉ lệ thất nghiệp ở một số quốc gia vào năm 2007 (đơn vị \%) được cho như sau:
+	\[\begin{aligned}&7{,}8;\ 3{,}2;\ 7{,}7;\ 8{,}7;\ 8{,}6;\ 8{,}4;\ 7{,}2;\ 3{,}6\\&5{,}0;\ 4{,}4;\ 6{,}7;\ 7{,}0;\ 4{,}5;\ 6{,}0;\ 5{,}4.\end{aligned}\]
+	Hãy tìm các giá trị bất thường (nếu có) của mẫu số liệu trên.
+	\loigiai{
+		Từ mẫu số liệu ta tính được $Q_{1}=4{,}5$ và $Q_{3}=7{,}8$. Do đó, khoảng tứ phân vị là:
+		\[\Delta_{Q}=7{,}8-4{,}5=3{,}3\]
+		Ta có $Q_{1}-1{,}5\Delta_{Q}=-0{,}45$ và $Q_{3}+1{,}5\Delta_{Q}=12{,}75$ nên trong mẫu số liệu trên không có giá trị bất thường.
+	}
+\end{bt}
+
+%%% Bai14-017
+\begin{bt}
+	Hai mẫu số liệu sau đây cho biết số lượng trường Trung học phổ thông ở mỗi tỉnh thuộc Đồng bằng Bắc Bộ?\\
+	Đồng bằng sông Hồng: $187;\ 34;\ 35;\ 46;\ 54;\ 57;\ 37;\ 39;\ 23;\ 57;\ 27$.\\
+	Đồng bằng sông Cửu Long: $33;\ 34;\ 33;\ 29;\ 24;\ 39;\ 42;\ 24;\ 23;\ 19;\ 24;\ 15;\ 26$.
+	\begin{enumerate}[a)]
+		\item Tính số trung bình, trung vị, các tứ phân vị, mốt, khoảng biến thiên, khoảng tứ phân vị, độ lệch chuẩn cho mỗi mẫu số liệu trên.
+		\item Tại sao số trung bình của hai mẫu số liệu có sự sai khác nhiều trong khi trung vị thì không?
+		\item Tại sao khoảng biến thiên và độ lệch chuẩn của hai mẫu số liệu khác nhau nhiều trong khi khoảng tứ phân vị thì không?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item +) Mẫu số liệu đồng bằng sông Hồng:\\
+				Số trung bình của mẫu số liệu:
+				\[\begin{aligned}&\overline{x}=\dfrac{187+34+35+46+54+57+37+39+23+57+27}{11}\simeq54{,}18\\&s^{2}\simeq\dfrac{(187-54{,}18)^{2}+(34-54{,}18)^{2}+...+(27-54{,}18)^{2}}{11}\simeq1\,885{,}06\\&\Rightarrow s=\sqrt{s^{2}}\simeq43{,}42\end{aligned}\]
+				Sắp xếp số liệu trên theo thứ tự không giảm ta được:
+				\[23;27;34;35;37;39;46;54;57;57;187.\]
+				Vì n = 11 là số lẻ nên trung bị $Q_{2}$ = 39.\\
+				Nửa số liệu bên trái có tứ phân vị thứ nhất là: $Q_{1}$= 34.\\
+				Nửa số liệu bên phải có tứ phân vị thứ ba là: $Q_{3}$ = 57.\\
+				Khoảng tứ phân vị là:\\
+				$\Delta$ $Q$ = $Q_{3}$ – $Q_{1}$ = 57 – 34 = 23.\\
+				Ta có giá trị lớn nhất của số liệu là 187 và giá trị nhỏ nhất là 23. Khi đó khoảng biến thiên là:\\
+				R = 187 – 23 = 164.\\
+				Theo quan sát số liệu, ta thấy giá trị 57 có tần số suất hiện nhiều nhất nên mốt là 57.\\
+				+) Mẫu số liệu đồng bằng sông Cửu Long:\\
+				Số trung bình của mẫu số liệu:
+				\[\begin{aligned}&\overline{x}=\dfrac{33+34+33+29+24+39+42+24+23+19+24+15+26}{13}\simeq28{,}08\\&s^{2}=\dfrac{(33-28{,}08)^{2}+(34-28{,}08)^{2}+...+(26-28{,}08)^{2}}{13}\simeq56{,}22\\&\Rightarrow s=\sqrt{s^{2}}\simeq7{,}5.\end{aligned}\]
+				Sắp xếp số liệu trên theo thứ tự không giảm ta được:
+				\[15;19;23;24;24;24;26;29;33;33;34;39;42.\]
+				Vì n = 13 là số lẻ nên trung vị $Q_{2}$ = 26.\\
+				Nửa số liệu bên trái có tứ phân vị thứ nhất là: $Q_{1}$= (23 + 24):2 = $23{,}5$.\\
+				Nửa số liệu bên phải có tứ phân vị thứ ba là: $Q_{3}$ = (33 + 34):2 = $33{,}5$.\\
+				Khoảng tứ phân vị là:\\
+				$\Delta$ $Q$ = $Q_{3}$ – $Q_{1}$ = $33{,}5$ – $23{,}5$ = 10.\\
+				Ta có giá trị lớn nhất của số liệu là 42 và giá trị nhỏ nhất là 15. Khi đó khoảng biến thiên là:\\
+				R = 42 – 15 = 27.\\
+				Theo quan sát số liệu, ta thấy giá trị 24 có tần số suất hiện nhiều nhất nên mốt là 24.
+			\item Vì trong mẫu số liệu thứ nhất có giá trị bất thường là 187, giá trị này làm ảnh hưởng đến giá trị trung bình của mẫu số liệu một nên có sự sai khác nhiều hai số trung bình của hai mẫu số liệu còn trung vị thì không.
+			\item Vì trong mẫu số liệu thứ nhất có giá trị bất thường là 187, giá trị này là giá trị lớn nhất nên ảnh hưởng đến khoảng biến thiên của mẫu số liệu một. Trong khi đó, các giá trị của mẫu số liệu hai không có giá trị nào bất thường. Do đó khoảng biến thiên của hai mẫu số liệu có sự chênh lệch nhau.\\
+				Độ phân tán của mẫu số liệu một lớn hơn nhiều so với độ phân tán của mẫu số liệu hai. Do đó độ lệch chuẩn của hai số liệu sau có sự khác biệt.\\
+				Khoảng tứ phân vị là khoảng biến thiên của 50\% số liệu chính giữa mà các giá trị chính giữa của hai mẫu số liệu không quá chênh lệch. Do đó khoảng tứ phân vị của hai mẫu số liệu không quá khác biệt.
+		\end{enumerate}
+	}
+\end{bt}
+
+%%% Bai14-018
+\begin{bt}
+	Người ta tiến hành phỏng vấn một số người về chất lượng của một loại sản phẩm mới. người điều tra yêu cầu cho điểm sản phẩm (thang điểm 100) kết quả như sau:\\
+	80 65 51 48 45 61 30 35 84 83 60 58 75\\
+	72 68 39 41 54 61 72 75 72 61 58 65
+	\begin{enumerate}[a)]
+		\item Tìm phương sai và độ lệch chuẩn. Nhận xét gì về các kết quả nhận được.
+		\item Tìm khoảng biến thiên, khoảng tứ phân vị
+		\item Tìm giá trị bất thường
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Tìm phương sai và độ lệch chuẩn. Nhận xét gì về các kết quả nhận được.\\
+				Ta lập bảng phân bố tần số như sau:
+				\begin{center}
+								\begin{tabular}{|c|c|}
+				\hline
+				Điểm & 30 35 39 41 45 48 50 51 54 58 60 61 65 68 72 75 80 83 84 \\ \hline
+				Tần số & 1 1 1 1 1 1 1 1 1 1 1 3 2 1 3 2 1 1 1 \\ \hline
+				\end{tabular}
+				\end{center}
+				Ta có:
+				\[\begin{aligned}&\overline{x}=\dfrac{1}{n}\left(n_{1}x_{1}+n_{2}x_{2}+...+n_{k}x_{k}\right)\\&=\dfrac{1}{25}(1\cdot30+1\cdot35+1\cdot39+1\cdot41+1\cdot45+1\cdot48+....+1\cdot60+3\cdot61+2\cdot65+1\cdot68+3\cdot72+2\cdot75+1\cdot80+1\cdot83+1\cdot84)\\&=60{,}2\end{aligned}\]
+				Phương sai: $s_{x}^{2}=\dfrac{1}{n}\left[n_{1}(x_{1}-\overline{x})^{2}+n_{2}(x_{2}-\overline{x})^{2}+\ldots +n_{k}(x_{k}-\overline{x})^{2}\right]=216{,}8$\\
+				Độ lệch chuẩn $s_{x}=\sqrt{s_{x}^{2}}=\sqrt{216{,}8}=14{,}724$\\
+				Nhận xét: mức độ chênh lệch điểm giữa các giá trị là khá lớn
+			\item Tìm khoảng biến thiên, khoảng tứ phân vị\\
+				Khoảng biến thiên $84-30=54$\\
+				Nửa số liệu bên trái là $30, 35, 39, 41, 45,\boxed{48{,}50},51,54,58,60,61$ gồm 12 giá trị, hai phần tử chính giữa là $48{,}50$.\\
+				Do đó, $Q_{1}=(48+50):2=49$.\\
+				Nửa số liệu bên phải là $61, 65, 65, 68, 72,\boxed{72{,}72},75,75,80,83,84$ gồm 4 giá tri, hai phần tử chính giữa là $72{,}72$.\\
+				Do đó, $Q_{3}=(72+72):2=72$.\\
+				Vậy khoảng tứ phân vị cho mẫu số liệu là $\Delta_{Q}=72-49=23$.
+			\item Tìm giá trị bất thường\\
+				Không có giá trị bất thường
+		\end{enumerate}
+	}
+\end{bt}
