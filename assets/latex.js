@@ -198,7 +198,7 @@
       if (c === "}") { i++; continue; }
       if (c === "&") { out += " "; i++; continue; }
       if (c === "`" && s[i + 1] === "`") { out += "“"; i += 2; continue; }
-      if (c === "'" && s[i + 1] === "'") { out += "”"; i += 2; continue; }
+      if (c === "'" && s[i + 1] === "'") { out += out.lastIndexOf("“") <= out.lastIndexOf("”") && /(^|[\s(>])$/.test(out) ? "“" : "”"; i += 2; continue; }
       if (c === "-" && s.startsWith("---", i)) { out += "—"; i += 3; continue; }
       if (c === "-" && s[i + 1] === "-") { out += "–"; i += 2; continue; }
       if (c !== "\\") { out += esc(c); i++; continue; }
@@ -207,6 +207,9 @@
       if (nx === "\\") { i += 2; const o = opt(s, i); if (o) i = o[1]; out += "<br>"; continue; }
       if (nx && /[%&#_${}]/.test(nx)) { out += esc(nx); i += 2; continue; }
       if (nx === "," || nx === ";" || nx === ":" || nx === " " || nx === "!") { out += nx === "!" ? "" : " "; i += 2; continue; }
+      { const k = /^\\([lr])q\\\1q[ \t]*(\{\})?/.exec(s.slice(i, i + 24)); // ngoặc kép \lq\lq … \rq\rq
+        if (k) { i += k[0].length; const mo = k[1] === "l" || out.lastIndexOf("“") <= out.lastIndexOf("”"); // có tệp ghi \rq\rq cả đầu lẫn cuối
+          if (mo) out += "“"; else out = out.trimEnd() + "”" + (/^[\p{L}\d$]/u.test(s.slice(i, i + 2)) || (!k[2] && / $/.test(k[0])) ? " " : ""); continue; } }
       const m = /^\\([a-zA-Z]+)\*?/.exec(s.slice(i, i + 40));
       if (!m) { i++; continue; }
       const name = m[1]; let p = i + m[0].length;

@@ -1,0 +1,62 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VIII. Các quy tắc tính xác suất
+% Bài: Bài 28. Biến cố hợp, biến cố giao, biến cố độc lập
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Biến cố hợp}
+\begin{phuongphap}
+Viết tập hợp các kết quả thuận lợi cho $A$ và cho $B$, gộp lại và mỗi phần tử chỉ ghi một lần. Đếm nhanh: $n(A\cup B)=n(A)+n(B)-n(AB)$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Gieo xúc xắc, $A$: “Số chấm lớn hơn $4$”, $B$: “Số chấm là số lẻ”. Tìm $A\cup B$.
+
+\textit{Lời giải.}
+
+$A=\{5;6\}$, $B=\{1;3;5\}$ nên $A\cup B=\{1;3;5;6\}$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Biến cố giao}
+\begin{phuongphap}
+Tìm các kết quả thoả mãn \textbf{đồng thời} cả hai điều kiện. Với điều kiện chia hết cho $m$ và $n$, xét số chia hết cho bội chung nhỏ nhất của $m$ và $n$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Chọn số từ $1$ đến $20$, $A$: “chia hết cho $2$”, $B$: “chia hết cho $5$”. Tìm $AB$.
+
+\textit{Lời giải.}
+
+$AB=\{10;20\}$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Biến cố độc lập}
+\begin{phuongphap}
+\begin{enumerate}
+\item Tính xác suất của $B$ khi $A$ xảy ra và khi $A$ không xảy ra.
+\item Hai giá trị bằng nhau thì $A$, $B$ độc lập; khác nhau thì không độc lập.
+\end{enumerate}
+Dấu hiệu thường gặp: có trả lại, hai hộp khác nhau, hai người làm riêng thì độc lập; không trả lại thì không độc lập.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Hai xạ thủ cùng bắn vào một bia, mỗi người bắn một phát. Biến cố “Người thứ nhất bắn trúng” và “Người thứ hai bắn trúng” có độc lập không?
+
+\textit{Lời giải.}
+
+Có, vì kết quả bắn của người này không ảnh hưởng đến xác suất bắn trúng của người kia.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Bài toán thực tế đếm số phần tử, xác suất}
+\begin{phuongphap}
+Vẽ sơ đồ Ven hai vòng tròn, điền phần chung trước, sau đó dùng $n(A\cup B)=n(A)+n(B)-n(AB)$. Số không thuộc nhóm nào bằng tổng trừ đi $n(A\cup B)$. Xác suất bằng số kết quả thuận lợi chia cho số phần tử của không gian mẫu.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Trong $30$ học sinh có $18$ bạn học đàn, $10$ bạn học vẽ, $4$ bạn học cả hai. Tính số bạn học ít nhất một môn.
+
+\textit{Lời giải.}
+
+$18+10-4=24$ (bạn).
+\end{vidumau}

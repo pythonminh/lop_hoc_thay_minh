@@ -911,3 +911,13 @@ dialog label.pickBy[hidden]{display:none}
 .sibBar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.sibBar .fileChip[aria-current]{outline:2px solid currentColor;font-weight:700}
 .lesson.here{outline:2px solid #2563eb;outline-offset:2px}
 @media print{.goBar,.sibBar{display:none}}
+
+/* toàn màn hình ở trang làm câu hỏi (máy tính bảng): bỏ thanh đầu trang, đường dẫn, chân trang */
+.fsChip{display:none}@media (any-pointer:coarse) and (min-width:560px) and (min-height:560px){.fsChip{display:inline-flex}}body.fsOn .fsChip{display:none}
+.fsX{display:none}body.fsOn .fsX{display:block;position:fixed;right:8px;bottom:10px;z-index:40;padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:#fffffff0;color:var(--navy);font:600 13.5px inherit;font-family:inherit;box-shadow:0 2px 10px #12355b33}
+body.fsOn:is(.splitOn,.focusOn,.studioOn,.draftBig) .fsX{display:none}
+body.fsOn :is(.top,.goBar,.foot){display:none}body.fsOn main>:is(.crumbs,.sibBar,.sub,.tools){display:none}
+body.fsOn main{padding-top:0}body.fsOn .fbar{top:0}body.fsOn .pageT{font-size:18px;margin:8px 0 2px}
+@media (min-width:1000px){body.fsOn .qnav{top:10px;bottom:10px}body.fsOn .qnav.sm{bottom:auto}}
+@media (max-width:999.98px){body.fsOn .fsX{bottom:58px}body.fsOn:has(.qnav.md) .fsX{bottom:calc(min(40dvh,330px) + 10px)}}
+@media (min-width:1000px){body.fsOn:has(.examBar) .qnav{top:70px}}

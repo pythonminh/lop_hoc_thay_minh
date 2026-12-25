@@ -1,0 +1,430 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VIII. Các quy tắc tính xác suất
+% Bài: Bài 28. Biến cố hợp, biến cố giao, biến cố độc lập
+% Số câu: 28
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập (18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn)}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Biến cố hợp}
+\begin{ex}
+% Mức: NB
+Cho hai biến cố $A$ và $B$. Biến cố “$A$ hoặc $B$ xảy ra” được gọi là
+\choice
+{biến cố giao của $A$ và $B$}
+{\True biến cố hợp của $A$ và $B$}
+{biến cố đối của $A$}
+{biến cố độc lập với $A$}
+\loigiai{
+Theo định nghĩa, biến cố hợp của $A$ và $B$ là biến cố “$A$ hoặc $B$ xảy ra”, kí hiệu $A\cup B$.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Biến cố hợp}
+\begin{ex}
+% Mức: NB
+Gieo một con xúc xắc cân đối. Xét các biến cố $A$: “Số chấm xuất hiện là số chẵn” và $B$: “Số chấm xuất hiện lớn hơn hoặc bằng $4$”. Tập hợp mô tả biến cố $A\cup B$ là
+\choice
+{$\{4;6\}$}
+{$\{2;4;6\}$}
+{$\{4;5;6\}$}
+{\True $\{2;4;5;6\}$}
+\loigiai{
+$A=\{2;4;6\}$, $B=\{4;5;6\}$ nên $A\cup B=\{2;4;5;6\}$.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Biến cố hợp}
+\begin{ex}
+% Mức: NB
+Một học sinh được chọn ngẫu nhiên. Gọi $A$: “Học sinh đó biết bơi”, $B$: “Học sinh đó biết đá cầu”. Biến cố $A\cup B$ được phát biểu là
+\choice
+{Học sinh đó vừa biết bơi vừa biết đá cầu}
+{Học sinh đó chỉ biết bơi}
+{\True Học sinh đó biết bơi hoặc biết đá cầu}
+{Học sinh đó không biết bơi}
+\loigiai{
+$A\cup B$ là biến cố “$A$ hoặc $B$ xảy ra”, tức là học sinh đó biết ít nhất một trong hai môn.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Biến cố hợp}
+\begin{ex}
+% Mức: TH
+Trong hộp có $20$ thẻ đánh số từ $1$ đến $20$. Rút ngẫu nhiên một thẻ. Gọi $A$: “Số trên thẻ chia hết cho $3$”, $B$: “Số trên thẻ chia hết cho $5$”. Số kết quả thuận lợi cho $A\cup B$ là
+\choice
+{$10$}
+{$1$}
+{\True $9$}
+{$6$}
+\loigiai{
+$A=\{3;6;9;12;15;18\}$, $B=\{5;10;15;20\}$. $A\cup B$ có $6+4-1=9$ phần tử (số $15$ thuộc cả hai).
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Biến cố hợp}
+\begin{ex}
+% Mức: VD
+Gieo một con xúc xắc cân đối hai lần. Gọi $A$: “Lần thứ nhất xuất hiện mặt $6$ chấm”, $B$: “Lần thứ hai xuất hiện mặt $6$ chấm”. Số kết quả thuận lợi cho $A\cup B$ là
+\choice
+{\True $11$}
+{$12$}
+{$1$}
+{$10$}
+\loigiai{
+$A$ có $6$ kết quả, $B$ có $6$ kết quả, kết quả $(6;6)$ thuộc cả hai. Vậy $A\cup B$ có $6+6-1=11$ kết quả.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Biến cố giao}
+\begin{ex}
+% Mức: NB
+Biến cố “Cả $A$ và $B$ đều xảy ra” được kí hiệu là
+\choice
+{$A\cup B$}
+{\True $AB$}
+{$\overline{A}$}
+{$A\setminus B$}
+\loigiai{
+Biến cố giao của $A$ và $B$ được kí hiệu là $A\cap B$ hoặc $AB$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Biến cố giao}
+\begin{ex}
+% Mức: NB
+Gieo một con xúc xắc cân đối. Xét các biến cố $A$: “Số chấm xuất hiện là số chẵn” và $B$: “Số chấm xuất hiện lớn hơn hoặc bằng $4$”. Tập hợp mô tả biến cố $AB$ là
+\choice
+{\True $\{4;6\}$}
+{$\{2;4;5;6\}$}
+{$\{5\}$}
+{$\{2\}$}
+\loigiai{
+$A=\{2;4;6\}$, $B=\{4;5;6\}$ nên $AB=\{4;6\}$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Biến cố giao}
+\begin{ex}
+% Mức: NB
+Một học sinh được chọn ngẫu nhiên. Gọi $A$: “Học sinh đó giỏi Toán”, $B$: “Học sinh đó giỏi Văn”. Biến cố “Học sinh đó giỏi cả Toán và Văn” là
+\choice
+{$A\cup B$}
+{$\overline{A}\cap B$}
+{\True $AB$}
+{$\overline{A}\cup\overline{B}$}
+\loigiai{
+Cả hai biến cố cùng xảy ra nên đó là biến cố giao $AB$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Biến cố giao}
+\begin{ex}
+% Mức: TH
+Trong hộp có $30$ thẻ đánh số từ $1$ đến $30$. Rút ngẫu nhiên một thẻ. Gọi $A$: “Số trên thẻ chia hết cho $2$”, $B$: “Số trên thẻ chia hết cho $3$”. Số kết quả thuận lợi cho $AB$ là
+\choice
+{$20$}
+{\True $5$}
+{$10$}
+{$15$}
+\loigiai{
+$AB$ gồm các số chia hết cho cả $2$ và $3$, tức là chia hết cho $6$: $6;12;18;24;30$. Có $5$ số.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Biến cố giao}
+\begin{ex}
+% Mức: TH
+Gieo một con xúc xắc cân đối hai lần. Gọi $A$: “Tổng số chấm hai lần gieo bằng $8$”, $B$: “Số chấm hai lần gieo bằng nhau”. Biến cố $AB$ gồm kết quả nào?
+\choice
+{$(2;6)$ và $(6;2)$}
+{$(3;5)$, $(4;4)$ và $(5;3)$}
+{\True $(4;4)$}
+{$(2;2)$ và $(4;4)$}
+\loigiai{
+Hai số chấm bằng nhau và có tổng bằng $8$ nên mỗi lần gieo được $4$ chấm: $AB=\{(4;4)\}$.
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\dangbt{Biến cố độc lập}
+\begin{ex}
+% Mức: NB
+Hai biến cố $A$ và $B$ được gọi là độc lập với nhau nếu
+\choice
+{\True việc xảy ra hay không xảy ra của biến cố này không ảnh hưởng tới xác suất xảy ra của biến cố kia}
+{$A$ và $B$ không thể cùng xảy ra}
+{$A$ và $B$ luôn cùng xảy ra}
+{$A$ là biến cố đối của $B$}
+\loigiai{
+Đây là định nghĩa của hai biến cố độc lập.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\dangbt{Biến cố độc lập}
+\begin{ex}
+% Mức: NB
+Gieo đồng thời một đồng xu và một con xúc xắc cân đối. Gọi $A$: “Đồng xu xuất hiện mặt ngửa”, $B$: “Xúc xắc xuất hiện mặt $6$ chấm”. Khẳng định nào sau đây đúng?
+\choice
+{$A$ và $B$ là hai biến cố không độc lập}
+{$A$ và $B$ không thể cùng xảy ra}
+{$B$ là biến cố đối của $A$}
+{\True $A$ và $B$ là hai biến cố độc lập}
+\loigiai{
+Kết quả của đồng xu không ảnh hưởng đến xác suất xuất hiện mặt $6$ chấm và ngược lại nên hai biến cố độc lập.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\dangbt{Biến cố độc lập}
+\begin{ex}
+% Mức: TH
+Một hộp có $4$ bi đỏ và $6$ bi xanh. Lấy lần lượt hai viên bi. Gọi $A$: “Lần một lấy được bi đỏ”, $B$: “Lần hai lấy được bi đỏ”. Trường hợp nào sau đây $A$ và $B$ độc lập?
+\choice
+{\True Lấy viên thứ nhất, trả lại hộp, trộn đều rồi lấy viên thứ hai}
+{Lấy viên thứ nhất, không trả lại rồi lấy viên thứ hai}
+{Lấy viên thứ nhất, bỏ thêm $1$ bi cùng màu với viên vừa lấy vào hộp cùng viên đó rồi lấy viên thứ hai}
+{Lấy cùng lúc hai viên rồi xếp thứ tự ngẫu nhiên}
+\loigiai{
+Khi trả lại bi, lần hai trong hộp luôn có $4$ bi đỏ trong $10$ bi nên xác suất của $B$ luôn bằng $0{,}4$, không phụ thuộc $A$. Ở các cách khác, thành phần bi trong hộp ở lần hai phụ thuộc kết quả lần một.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\dangbt{Biến cố độc lập}
+\begin{ex}
+% Mức: TH
+Cho $A$ và $B$ là hai biến cố độc lập. Cặp biến cố nào sau đây cũng độc lập?
+\choice
+{\True $A$ và $\overline{B}$}
+{$A$ và $\overline{A}$ (với $0<P(A)<1$)}
+{$A$ và $A$ (với $0<P(A)<1$)}
+{$\overline{B}$ và $B$ (với $0<P(B)<1$)}
+\loigiai{
+Nếu $A$ và $B$ độc lập thì các cặp $A$ và $\overline{B}$; $\overline{A}$ và $B$; $\overline{A}$ và $\overline{B}$ cũng độc lập.
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\dangbt{Biến cố độc lập}
+\begin{ex}
+% Mức: VD
+Một hộp có $3$ bi đỏ và $5$ bi trắng. Lấy lần lượt hai viên, không trả lại. Nếu lần một lấy được bi đỏ thì xác suất lần hai lấy được bi đỏ là
+\choice
+{$\dfrac38$}
+{\True $\dfrac27$}
+{$\dfrac28$}
+{$\dfrac37$}
+\loigiai{
+Sau khi lấy một bi đỏ, hộp còn $7$ bi, trong đó có $2$ bi đỏ. Xác suất lần hai lấy được bi đỏ là $\dfrac27$.
+}
+\end{ex}
+
+%=== Câu 16 ===%
+\dangbt{Bài toán thực tế đếm số phần tử, xác suất}
+\begin{ex}
+% Mức: TH
+Lớp 11A có $40$ học sinh, trong đó $22$ bạn thích bóng đá, $15$ bạn thích cầu lông và $7$ bạn thích cả hai môn. Số học sinh thích ít nhất một trong hai môn là
+\choice
+{$37$}
+{$23$}
+{$8$}
+{\True $30$}
+\loigiai{
+$22+15-7=30$ (học sinh).
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\dangbt{Bài toán thực tế đếm số phần tử, xác suất}
+\begin{ex}
+% Mức: VD
+Lớp 11A có $40$ học sinh, trong đó $22$ bạn thích bóng đá, $15$ bạn thích cầu lông và $7$ bạn thích cả hai môn. Chọn ngẫu nhiên một học sinh, xác suất để bạn đó thích ít nhất một trong hai môn là
+\choice
+{$0{,}925$}
+{\True $0{,}75$}
+{$0{,}175$}
+{$0{,}25$}
+\loigiai{
+Có $30$ học sinh thích ít nhất một môn. Xác suất là $\dfrac{30}{40}=0{,}75$.
+}
+\end{ex}
+
+%=== Câu 18 ===%
+\dangbt{Bài toán thực tế đếm số phần tử, xác suất}
+\begin{ex}
+% Mức: VD
+Khảo sát $50$ người, có $30$ người dùng xe buýt, $25$ người dùng xe đạp và $5$ người không dùng cả hai. Số người dùng cả xe buýt và xe đạp là
+\choice
+{$5$}
+{$15$}
+{$20$}
+{\True $10$}
+\loigiai{
+Số người dùng ít nhất một loại là $50-5=45$. Số người dùng cả hai là $30+25-45=10$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 19 ===%
+\dangbt{Biến cố hợp}
+\begin{ex}
+% Mức: TH
+Gieo một con xúc xắc cân đối. Gọi $A$: “Số chấm là số nguyên tố”, $B$: “Số chấm là số lẻ”.
+\choiceTF
+{\True $A=\{2;3;5\}$}
+{$A\cup B=\{2;3;5\}$}
+{\True $AB=\{3;5\}$}
+{\True Xác suất của $A\cup B$ bằng $\dfrac23$}
+\loigiai{
+\begin{itemchoice}
+\item Các số nguyên tố từ $1$ đến $6$ là $2;3;5$.
+\item $B=\{1;3;5\}$ nên $A\cup B=\{1;2;3;5\}$.
+\item Các số vừa nguyên tố vừa lẻ là $3$ và $5$.
+\item $A\cup B$ có $4$ phần tử nên xác suất là $\dfrac46=\dfrac23$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 20 ===%
+\dangbt{Biến cố giao}
+\begin{ex}
+% Mức: TH
+Chọn ngẫu nhiên một số tự nhiên từ $1$ đến $50$. Gọi $A$: “Số được chọn chia hết cho $4$”, $B$: “Số được chọn chia hết cho $6$”.
+\choiceTF
+{\True $A$ có $12$ kết quả thuận lợi}
+{$AB$ là biến cố “Số được chọn chia hết cho $24$”}
+{\True $AB$ có $4$ kết quả thuận lợi}
+{$A\cup B$ có $20$ kết quả thuận lợi}
+\loigiai{
+\begin{itemchoice}
+\item $4;8;\ldots;48$ có $12$ số.
+\item Số chia hết cho cả $4$ và $6$ là số chia hết cho $\mathrm{BCNN}(4,6)=12$.
+\item $12;24;36;48$.
+\item $B$ có $8$ phần tử nên $A\cup B$ có $12+8-4=16$ phần tử.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\dangbt{Biến cố độc lập}
+\begin{ex}
+% Mức: VD
+Hộp I có $3$ bi đỏ, $2$ bi xanh. Hộp II có $4$ bi đỏ, $6$ bi xanh. Lấy ngẫu nhiên từ mỗi hộp một viên bi. Gọi $A$: “Viên bi lấy từ hộp I màu đỏ”, $B$: “Viên bi lấy từ hộp II màu đỏ”.
+\choiceTF
+{\True $A$ và $B$ là hai biến cố độc lập}
+{Xác suất của $B$ phụ thuộc vào việc $A$ có xảy ra hay không}
+{\True $AB$ là biến cố “Lấy được hai viên bi đỏ”}
+{$A\cup B$ là biến cố “Lấy được đúng một viên bi đỏ”}
+\loigiai{
+\begin{itemchoice}
+\item Việc lấy bi ở hộp này không ảnh hưởng đến xác suất lấy bi ở hộp kia.
+\item Dù $A$ xảy ra hay không, xác suất của $B$ vẫn là $\dfrac{4}{10}$.
+\item Cả hai viên đều đỏ khi $A$ và $B$ cùng xảy ra.
+\item $A\cup B$ là biến cố “Lấy được ít nhất một viên bi đỏ”.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\dangbt{Biến cố độc lập}
+\begin{ex}
+% Mức: VD
+Một hộp có $6$ thẻ đánh số từ $1$ đến $6$. Rút lần lượt hai thẻ, thẻ rút trước không trả lại. Gọi $A$: “Thẻ thứ nhất ghi số chẵn”, $B$: “Thẻ thứ hai ghi số chẵn”.
+\choiceTF
+{\True Xác suất của $A$ bằng $\dfrac12$}
+{\True Nếu $A$ xảy ra thì xác suất của $B$ là $\dfrac25$}
+{Nếu $A$ không xảy ra thì xác suất của $B$ là $\dfrac25$}
+{$A$ và $B$ là hai biến cố độc lập}
+\loigiai{
+\begin{itemchoice}
+\item Có $3$ thẻ chẵn trong $6$ thẻ.
+\item Còn $5$ thẻ, trong đó có $2$ thẻ chẵn.
+\item Còn $5$ thẻ, trong đó có $3$ thẻ chẵn nên xác suất của $B$ là $\dfrac35$.
+\item Xác suất của $B$ là $\dfrac25$ hoặc $\dfrac35$, tuỳ $A$ xảy ra hay không, nên $A$ và $B$ không độc lập.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 23 ===%
+\dangbt{Biến cố hợp}
+\begin{ex}
+% Mức: NB
+Gieo một con xúc xắc cân đối. Gọi $A$: “Số chấm nhỏ hơn $3$”, $B$: “Số chấm là số chẵn”. Biến cố $A\cup B$ có bao nhiêu kết quả thuận lợi?
+\shortans{4}
+\loigiai{
+$A=\{1;2\}$, $B=\{2;4;6\}$, $A\cup B=\{1;2;4;6\}$ có $4$ phần tử.
+}
+\end{ex}
+
+%=== Câu 24 ===%
+\dangbt{Biến cố giao}
+\begin{ex}
+% Mức: TH
+Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Gọi $A$: “Số đó chia hết cho $5$”, $B$: “Số đó chia hết cho $3$”. Biến cố $AB$ có bao nhiêu kết quả thuận lợi?
+\shortans{6}
+\loigiai{
+$AB$ gồm các số có hai chữ số chia hết cho $15$: $15;30;45;60;75;90$, có $6$ số.
+}
+\end{ex}
+
+%=== Câu 25 ===%
+\dangbt{Biến cố giao}
+\begin{ex}
+% Mức: TH
+Gieo một con xúc xắc cân đối hai lần. Gọi $A$: “Lần thứ nhất xuất hiện số chẵn”, $B$: “Tổng số chấm bằng $7$”. Biến cố $AB$ có bao nhiêu kết quả thuận lợi?
+\shortans{3}
+\loigiai{
+$AB=\{(2;5);(4;3);(6;1)\}$ có $3$ phần tử.
+}
+\end{ex}
+
+%=== Câu 26 ===%
+\dangbt{Biến cố độc lập}
+\begin{ex}
+% Mức: VD
+Một hộp có $5$ bi đỏ và $5$ bi vàng. Lấy lần lượt hai viên, không trả lại. Nếu lần một lấy được bi vàng thì xác suất lần hai lấy được bi đỏ bằng bao nhiêu (làm tròn đến hàng phần trăm)?
+\shortans{0{,}56}
+\loigiai{
+Sau lần một còn $9$ bi, trong đó có $5$ bi đỏ. Xác suất là $\dfrac59\approx0{,}56$.
+}
+\end{ex}
+
+%=== Câu 27 ===%
+\dangbt{Bài toán thực tế đếm số phần tử, xác suất}
+\begin{ex}
+% Mức: VD
+Trong $60$ học sinh khối 11, có $35$ bạn tham gia câu lạc bộ Toán, $28$ bạn tham gia câu lạc bộ Tiếng Anh và $12$ bạn tham gia cả hai. Có bao nhiêu bạn không tham gia câu lạc bộ nào trong hai câu lạc bộ này?
+\shortans{9}
+\loigiai{
+Số bạn tham gia ít nhất một câu lạc bộ là $35+28-12=51$. Số bạn không tham gia là $60-51=9$.
+}
+\end{ex}
+
+%=== Câu 28 ===%
+\dangbt{Bài toán thực tế đếm số phần tử, xác suất}
+\begin{ex}
+% Mức: VD
+Chọn ngẫu nhiên một số từ $1$ đến $100$. Tính xác suất để số đó chia hết cho $4$ hoặc chia hết cho $10$ (viết dưới dạng số thập phân).
+\shortans{0{,}3}
+\loigiai{
+Có $25$ số chia hết cho $4$, $10$ số chia hết cho $10$, $5$ số chia hết cho $20$. Số kết quả thuận lợi là $25+10-5=30$. Xác suất là $0{,}3$.
+}
+\end{ex}

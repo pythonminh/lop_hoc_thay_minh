@@ -293,6 +293,7 @@
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
   const NEWS = [
+    ["147", "25/12/2026", ["Máy tính bảng: bấm ⛶ Toàn màn hình khi làm trắc nghiệm, phần câu hỏi chiếm hết màn hình; làm bài có tính giờ thì tự bật.", "Toán 11: thêm lý thuyết, phương pháp và 28 câu cho Bài 14 (Phép chiếu song song), Bài 27 (Thể tích), Bài 28 (Biến cố).", "Sửa dấu ngoặc kép bị mất ở một số câu Toán 10 (Mệnh đề, Tập hợp)."]],
     ["146", "25/12/2026", ["Toán 11 Chương VI (lũy thừa, lôgarit, hàm số mũ, phương trình): thêm lý thuyết, phương pháp và 28 câu cho mỗi bài từ Bài 18 đến Bài 21."]],
     ["145", "25/12/2026", ["Có nút ← Quay lại và ↑ lên mục trên (bài → chương → lớp).", "Đầu mỗi bài có sẵn đường sang lý thuyết, phương pháp, bài tập của bài đó.", "Thêm lý thuyết, phương pháp và 28 câu cho mỗi bài: Toán 10 Bài 15, 16; Toán 11 Bài 8, 9."]],
     ["144", "25/12/2026", ["Làm xong một câu, em chấm 1–5 sao và cho biết câu dễ, vừa hay khó.", "Thấy khó hoặc dễ quá thì bấm một nút để AI ra bài dễ hơn, khó hơn.", "Câu được nhiều bạn chấm cao có nhãn 🔥 Câu hay.", "Gặp câu sai hoặc lỗi, em bấm 🚩 để báo trưởng nhóm và Thầy."]],
@@ -470,6 +471,15 @@
       b.onclick = () => { fsEl() ? exitFull() : goFull(); };
       ["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, sync)); sync();
     } }
+  // đang toàn màn hình ở trang làm câu hỏi: giấu thanh đầu trang, chỉ còn câu hỏi và một nút thoát nhỏ
+  function syncFs() {
+    const on = !!fsEl() && /^#\/(f|thi)\//.test(location.hash); document.body.classList.toggle("fsOn", on);
+    let x = document.getElementById("fsX"); if (on && !x) { x = document.createElement("button"); x.type = "button"; x.id = "fsX"; x.className = "fsX"; x.textContent = "Thoát"; x.title = "Thoát toàn màn hình"; x.onclick = exitFull; document.body.append(x); }
+    dispatchEvent(new Event("lhm-fs"));
+  }
+  const canFs = () => !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  const isTablet = () => (matchMedia("(pointer: coarse)").matches || (/Android/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) && Math.min(innerWidth, innerHeight) >= 560;
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, syncFs));
   // thoát toàn màn hình bằng nút Back / vuốt: trả nháp về cỡ thường
   ["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => {
     if (fsEl()) return;
@@ -1427,7 +1437,7 @@
     }
     const ctx = { tikz: [] };
     const types = [...new Set(doc.qs.map(q => q.type))].sort((a, b) => Object.keys(TYPE_NAME).indexOf(a) - Object.keys(TYPE_NAME).indexOf(b));
-    const fbar = doc.qs.length ? `<div class="fbar"><div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div><div class="pbar"><span id="pbarFill"></span></div></div>` : "";
+    const fbar = doc.qs.length ? `<div class="fbar"><div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button>${canFs() ? '<button class="chip fsChip" type="button" title="Phần câu hỏi chiếm hết màn hình">⛶ Toàn màn hình</button>' : ""}<button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div><div class="pbar"><span id="pbarFill"></span></div></div>` : "";
     const tools = doc.qs.length ? `<div class="tools">
         <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() || isLeaderUser() ? '<button class="btn" id="liveBtn" title="Chiếu từng câu kèm mã QR, học sinh quét để làm đúng câu đang chiếu">📡 Chiếu trực tiếp</button>' : ""}${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button><button class="btn" id="rtBtn" title="Học sinh chấm sao từng câu; AI đề xuất đổi mức độ – ADMIN">⭐ Đánh giá</button>' : ""}${isAdmin() || isLeaderUser() ? '<button class="btn" id="rwBtn" title="Cho AI viết lại câu trong đề này (xem trước, không xóa câu)">✨ AI viết lại</button>' : ""}${isAdmin() ? `<a class="btn" href="#/admin?p=${encodeURIComponent(f.path)}" title="Chụp ảnh, gửi PDF hoặc ra lệnh cho Gemini/Claude, rồi đưa thêm câu vào đề này (ADMIN)">🤖 Thêm bằng ảnh / AI</a>` : ""}${isAdmin() ? '<button class="btn" id="ddBtn" title="AI/máy tìm câu gần giống nhau trong đề và xóa bớt (ADMIN)">🧹 Lọc câu trùng</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn moreB" type="button" aria-expanded="false">⋯ Thêm</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span><span id="pgState"></span>${seeKey(f) ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vipFor(f) ? "" : `<button class="btn ghost" id="vipHint">${student() ? "🔒 Lời giải ngoài gói" : "⭐ VIP: lời giải"}</button>`}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
@@ -1486,10 +1496,11 @@
     view().querySelector(".filters")?.insertAdjacentHTML("beforeend", '<button class="chip on lvFilt" type="button" hidden title="Bỏ lọc mức độ">Mức: <b></b> ✕</button>');
     view().querySelector(".lvFilt")?.addEventListener("click", e => { e.stopPropagation(); fLv = null; applyFilter(); });
     bindToc(f, doc, v => { fLv = v; applyFilter(); view().querySelector(".doc")?.scrollIntoView({ behavior: "smooth", block: "start" }); });
-    for (const c of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.dangB):not(.lvFilt)")) c.onclick = () => {
-      for (const x of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.dangB):not(.lvFilt)")) x.classList.toggle("on", x === c);
+    for (const c of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.dangB):not(.lvFilt):not(.fsChip)")) c.onclick = () => {
+      for (const x of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.dangB):not(.lvFilt):not(.fsChip)")) x.classList.toggle("on", x === c);
       fType = c.dataset.t; applyFilter();
     };
+    { const fc = view().querySelector(".fsChip"); if (fc) fc.onclick = goFull; }
     const dNav = view().querySelector(".dangNav");
     if (dNav) {
       view().querySelector(".filters .tocBtn").insertAdjacentHTML("afterend", '<button type="button" class="chip dangB" title="Chọn dạng bài">📂 <span></span> ▾</button>');
@@ -2253,6 +2264,7 @@
     new MutationObserver(later).observe(host, { subtree: true, attributes: true, attributeFilter: ["class", "data-v", "hidden"] }); host.addEventListener("input", later);
     const resize = () => { if (!el.isConnected) return wide.removeEventListener("change", resize); setSize(store.get(SK(), wide.matches ? "md" : "sm")); };
     wide.addEventListener("change", resize); resize();
+    const onFs = () => { if (!el.isConnected) return removeEventListener("lhm-fs", onFs); document.body.classList.contains("fsOn") ? setSize("sm", false) : resize(); }; addEventListener("lhm-fs", onFs); if (document.body.classList.contains("fsOn")) setSize("sm", false);
     let tm = 0; const onScroll = () => { // tô viền câu đang xem
       if (!el.isConnected) return removeEventListener("scroll", onScroll); if (tm || Date.now() < hold) return;
       tm = setTimeout(() => { tm = 0; if (Date.now() < hold) return; const y = topOf() + 60; let j = cards.findIndex(c => !c.hidden && c.getBoundingClientRect().bottom > y); if (j < 0) j = cards.length - 1; if (j !== cur) { cur = j; paint(); if (size !== "sm") cells[j].scrollIntoView({ block: "nearest" }); } }, 120);
@@ -3403,7 +3415,7 @@ QUY TẮC:
         <button class="btn primary big" id="go">${byD.length ? `Làm cả ${qs.length} câu` : "Bắt đầu làm bài"}</button>
         ${byD.length ? `<div class="byD"><p><b>Hoặc chọn một dạng để làm riêng:</b></p>${byD.map((g, i) => `<button type="button" class="dchip" data-i="${i}"><span>${store.get("lhm-exam-" + fnv(g.tok))?.done ? "✓" : i + 1}</span><em>${esc(g.name)}</em><small>${g.nos.length} câu · ${g.m} phút</small></button>`).join("")}</div>` : ""}</section>`;
       for (const b of view().querySelectorAll(".byD .dchip")) b.onclick = () => { const g = byD[b.dataset.i]; (S.parExam ||= {})[g.tok] = location.hash; location.hash = `#/thi/${g.tok}/${slugify(g.t)}`; };
-      $("#go").onclick = () => { store.set(KEY, { end: cfg.s ? cfg.s + cfg.m * 60e3 : Date.now() + cfg.m * 60e3, a: {}, seed: newSeed() }); run(); };
+      $("#go").onclick = () => { if (isTablet()) goFull(); store.set(KEY, { end: cfg.s ? cfg.s + cfg.m * 60e3 : Date.now() + cfg.m * 60e3, a: {}, seed: newSeed() }); run(); };
       if (cfg.s) {
         const go = $("#go"), end = cfg.s + cfg.m * 60e3;
         const wait = () => {
@@ -3664,7 +3676,7 @@ QUY TẮC:
     const h = location.hash.split("?")[0] || "#/";
     window.scrollTo(0, 0);
     try {
-      goBar();
+      goBar(); syncFs();
       if (h === "#/" || h === "#") pageHome();
       else if (h === "#/bai") pageBai();
       else if (h === "#/de") pageDe();
