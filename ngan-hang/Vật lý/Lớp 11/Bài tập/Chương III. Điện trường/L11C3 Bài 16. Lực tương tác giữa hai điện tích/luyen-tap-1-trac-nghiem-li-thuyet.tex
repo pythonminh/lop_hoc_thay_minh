@@ -309,7 +309,33 @@
 	% ID: L11C3B16-LT021-TN
 	% Mức: TH
 	Hai quả cầu $A$ và $B$ có khối lượng $m_{1}$ và $m_{2}$ được treo vào điểm $O$ bằng hai đoạn dây cách điện $OA$ và $AB$ như hình dưới đây. Khi tích điện cho hai quả cầu thì lực căng $T$ của đoạn dây $OA$ so với trước khi tích điện sẽ
-	\begin{center}\includegraphics[width=0.22\textwidth]{images/l11c3-image871.png}\end{center}
+	\begin{center}
+	\begin{tikzpicture}[scale=1, thick, >=Stealth]
+	    % Trần (giá treo)
+	    \fill[gray!60] (-1, 3.2) rectangle (1, 3.5);
+	    \draw (-1, 3.5) -- (1, 3.5);
+	    \foreach \x in {-0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9}
+	        \draw[gray!80, thin] (\x, 3.2) -- (\x-0.2, 3.5);
+	
+	    % Điểm treo O và các điểm quả cầu A, B
+	    \coordinate (O) at (0, 3.2);
+	    \coordinate (A) at (0, 1.6);
+	    \coordinate (B) at (0, 0);
+	
+	    % Dây treo
+	    \draw (O) -- (A);
+	    \draw (A) -- (B);
+	
+	    % Quả cầu A và B
+	    \fill[black] (A) circle (3pt);
+	    \fill[black] (B) circle (3pt);
+	
+	    % Nhãn
+	    \node[right] at (O) {\small $O$};
+	    \node[left] at (A) {\small $A$};
+	    \node[left] at (B) {\small $B$};
+	\end{tikzpicture}
+	\end{center}
 	\choice
 	{tăng nếu hai quả cầu tích điện cùng loại}
 	{giảm nêu hai quả cầu tích điện cùng loại}
