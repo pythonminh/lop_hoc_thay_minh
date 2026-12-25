@@ -294,7 +294,57 @@
 	% ID: L11C3B16-LT020-TN
 	% Mức: TH
 	Vật $A$ được treo lơ lửng gần một bức tường trung hòa thì bị hút vào tường. Nếu đưa vật $A$ lại gần vật $B$ mang điện dương thì vật A bị vật $B$ hút. Phát biểu nào sau đây là \textbf{đúng} về vật $A$?
-	\begin{center}\includegraphics[width=0.22\textwidth]{images/l11c3-image857.png}\end{center}
+	\begin{center}
+	\begin{tikzpicture}[scale=1, transform shape, font=\small, >=Stealth, 
+	    declare function={
+	        % Định nghĩa hàm nếu cần
+	    }]
+	    
+	    % Định nghĩa màu sắc cho tường gạch
+	    \colorlet{brickcolor}{blue!60!black}
+	    
+	    % Vẽ trần nhà (giá đỡ phía trên)
+	    \draw[thick] (-0.8, 3.5) -- (0.2, 3.5);
+	    \foreach \x in {-0.7, -0.5, -0.3, -0.1, 0.1} {
+	        \draw[thick] (\x, 3.5) -- (\x+0.2, 3.7);
+	    }
+	    
+	    % Điểm treo dây
+	    \coordinate (O) at (-0.3, 3.5);
+	    
+	    % Trục thẳng đứng nét đứt
+	    \draw[dashed, thick] (O) -- (-0.3, 0);
+	    
+	    % Vị trí quả cầu A
+	    \coordinate (A) at (2.0, 0.8);
+	    
+	    % Dây treo
+	    \draw[very thick] (O) -- (A);
+	    
+	    % Quả cầu A
+	    \node[circle, fill=black, inner sep=3.5pt, text=white] (nodeA) at (A) {\textbf{A}};
+	    
+	    % Tường (vật thể có hoa văn gạch/lưới)
+	    \begin{scope}
+	        % Khung tường
+	        \draw[thick, brickcolor, fill=blue!10] (3.2, 3.6) rectangle (3.7, 0);
+	        % Tạo hoa văn gạch bằng các đường kẻ ngang dọc
+	        \foreach \y in {0.2, 0.4, ..., 3.6} {
+	            \draw[brickcolor, thin] (3.2, \y) -- (3.7, \y);
+	        }
+	        \foreach \y in {0.3, 0.7, ..., 3.5} {
+	            \draw[brickcolor, thin] (3.2, \y) -- (3.2+0.25, \y);
+	        }
+	        \foreach \y in {0.1, 0.5, ..., 3.3} {
+	            \draw[brickcolor, thin] (3.45, \y) -- (3.7, \y);
+	        }
+	    \end{scope}
+	    
+	    % Nhãn chữ "Tường"
+	    \node[above, font=\bfseries] at (3.45, 3.6) {Tường};
+	
+	\end{tikzpicture}
+	\end{center}
 	\choice
 	{vật $A$ không mang điện}
 	{\True vật $A$ mang điện âm}
