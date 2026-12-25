@@ -1,0 +1,456 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VI. Hàm số, đồ thị và ứng dụng
+% Bài: Bài 15. Hàm số
+% Số câu: 28
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập (18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn)}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\dangbt{Nhận biết hàm số, tính giá trị của hàm số}
+\begin{ex}
+% Mức: NB
+Cho $x$ và $y$ là hai đại lượng, $x$ nhận giá trị thuộc tập số $D$. Đại lượng $y$ là hàm số của $x$ khi
+\choice
+{với mỗi giá trị của $x$ thuộc $D$ có ít nhất hai giá trị tương ứng của $y$}
+{với mỗi giá trị của $y$ có một và chỉ một giá trị tương ứng của $x$}
+{có một giá trị của $x$ thuộc $D$ không có giá trị tương ứng của $y$}
+{\True với mỗi giá trị của $x$ thuộc $D$ có một và chỉ một giá trị tương ứng của $y$}
+\loigiai{
+Theo định nghĩa, $y$ là hàm số của $x$ khi mỗi $x\in D$ ứng với một và chỉ một giá trị của $y$.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Nhận biết hàm số, tính giá trị của hàm số}
+\begin{ex}
+% Mức: NB
+Cho hàm số $f(x)=3x^2-2x+1$. Giá trị $f(-1)$ bằng
+\choice
+{$2$}
+{$0$}
+{\True $6$}
+{$-4$}
+\loigiai{
+$f(-1)=3\cdot(-1)^2-2\cdot(-1)+1=3+2+1=6$.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Nhận biết hàm số, tính giá trị của hàm số}
+\begin{ex}
+% Mức: NB
+Nhiệt độ $y$ ($^\circ\mathrm{C}$) tại một thành phố vào các giờ $x$ trong ngày được cho trong bảng sau.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $1$ & $4$ & $7$ & $10$ & $13$ \\ \hline
+$y$ & $24$ & $22$ & $25$ & $29$ & $33$ \\ \hline
+\end{tabular}
+\end{center}
+Bảng trên cho $y$ là hàm số của $x$. Giá trị của hàm số tại $x=10$ là
+\choice
+{\True $29$}
+{$10$}
+{$25$}
+{$33$}
+\loigiai{
+Trong bảng, cột $x=10$ ứng với $y=29$.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Nhận biết hàm số, tính giá trị của hàm số}
+\begin{ex}
+% Mức: TH
+Trong các hệ thức sau, hệ thức nào \textbf{không} xác định $y$ là hàm số của $x$?
+\choice
+{$y=x^2$}
+{$y=2x-3$}
+{$y=|x|$}
+{\True $y^2=x$}
+\loigiai{
+Với $y^2=x$, khi $x=1$ có hai giá trị $y=1$ và $y=-1$. Vì vậy $y$ không là hàm số của $x$. Ở các hệ thức còn lại, mỗi $x$ chỉ cho một giá trị $y$.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\dangbt{Nhận biết hàm số, tính giá trị của hàm số}
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=\begin{cases}2x+1 & \text{khi } x\ge 0\\ x^2-3 & \text{khi } x<0\end{cases}$. Giá trị $f(-2)+f(3)$ bằng
+\choice
+{$4$}
+{$13$}
+{\True $8$}
+{$-2$}
+\loigiai{
+Vì $-2<0$ nên $f(-2)=(-2)^2-3=1$. Vì $3\ge 0$ nên $f(3)=2\cdot 3+1=7$.
+
+Vậy $f(-2)+f(3)=1+7=8$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Tập xác định và tập giá trị}
+\begin{ex}
+% Mức: NB
+Tập xác định của hàm số $y=\dfrac{x+2}{x-5}$ là
+\choice
+{$\mathbb{R}\setminus\{-2\}$}
+{\True $\mathbb{R}\setminus\{5\}$}
+{$\mathbb{R}$}
+{$(5;+\infty)$}
+\loigiai{
+Biểu thức có nghĩa khi $x-5\ne 0\Leftrightarrow x\ne 5$. Tập xác định là $\mathbb{R}\setminus\{5\}$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Tập xác định và tập giá trị}
+\begin{ex}
+% Mức: NB
+Tập xác định của hàm số $y=\sqrt{x-3}$ là
+\choice
+{\True $[3;+\infty)$}
+{$(3;+\infty)$}
+{$(-\infty;3]$}
+{$\mathbb{R}\setminus\{3\}$}
+\loigiai{
+Biểu thức có nghĩa khi $x-3\ge 0\Leftrightarrow x\ge 3$. Tập xác định là $[3;+\infty)$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Tập xác định và tập giá trị}
+\begin{ex}
+% Mức: TH
+Tập xác định của hàm số $y=\dfrac{1}{\sqrt{8-2x}}$ là
+\choice
+{$(-\infty;4]$}
+{\True $(-\infty;4)$}
+{$(4;+\infty)$}
+{$\mathbb{R}\setminus\{4\}$}
+\loigiai{
+Biểu thức có nghĩa khi $8-2x>0\Leftrightarrow x<4$. Tập xác định là $(-\infty;4)$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Tập xác định và tập giá trị}
+\begin{ex}
+% Mức: TH
+Tập giá trị của hàm số $y=x^2+2$ là
+\choice
+{\True $[2;+\infty)$}
+{$(2;+\infty)$}
+{$\mathbb{R}$}
+{$[0;+\infty)$}
+\loigiai{
+Với mọi $x\in\mathbb{R}$ ta có $x^2\ge 0$ nên $y\ge 2$, dấu bằng khi $x=0$. Mỗi $y\ge 2$ đều đạt được tại $x=\sqrt{y-2}$. Tập giá trị là $[2;+\infty)$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Tập xác định và tập giá trị}
+\begin{ex}
+% Mức: VD
+Có bao nhiêu số nguyên thuộc tập xác định của hàm số $y=\sqrt{x+2}+\dfrac{1}{\sqrt{6-x}}$?
+\choice
+{$9$}
+{$7$}
+{$6$}
+{\True $8$}
+\loigiai{
+Biểu thức có nghĩa khi $x+2\ge 0$ và $6-x>0$, tức là $-2\le x<6$.
+
+Các số nguyên là $-2;-1;0;1;2;3;4;5$, có $8$ số.
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\dangbt{Hàm số đồng biến, nghịch biến}
+\begin{ex}
+% Mức: NB
+Hàm số $y=f(x)$ đồng biến trên khoảng $(a;b)$ khi với mọi $x_1,x_2\in(a;b)$ ta có
+\choice
+{$x_1<x_2\Rightarrow f(x_1)>f(x_2)$}
+{$x_1<x_2\Rightarrow f(x_1)=f(x_2)$}
+{$x_1>x_2\Rightarrow f(x_1)<f(x_2)$}
+{\True $x_1<x_2\Rightarrow f(x_1)<f(x_2)$}
+\loigiai{
+Theo định nghĩa, hàm số đồng biến khi $x$ tăng thì $f(x)$ tăng.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\dangbt{Hàm số đồng biến, nghịch biến}
+\begin{ex}
+% Mức: NB
+Hàm số nào sau đây nghịch biến trên $\mathbb{R}$?
+\choice
+{$y=2x-7$}
+{$y=x+1$}
+{\True $y=-3x+5$}
+{$y=4$}
+\loigiai{
+Hàm số bậc nhất $y=ax+b$ nghịch biến trên $\mathbb{R}$ khi $a<0$. Hàm số $y=-3x+5$ có $a=-3<0$.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\dangbt{Hàm số đồng biến, nghịch biến}
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=\dfrac{4}{x}$. Khẳng định nào sau đây đúng?
+\choice
+{Hàm số đồng biến trên khoảng $(0;+\infty)$}
+{Hàm số đồng biến trên khoảng $(-\infty;0)$}
+{\True Hàm số nghịch biến trên khoảng $(0;+\infty)$}
+{Hàm số có tập xác định là $\mathbb{R}$}
+\loigiai{
+Lấy $0<x_1<x_2$, ta có $f(x_1)-f(x_2)=\dfrac{4}{x_1}-\dfrac{4}{x_2}=\dfrac{4(x_2-x_1)}{x_1x_2}>0$ nên $f(x_1)>f(x_2)$.
+
+Vậy hàm số nghịch biến trên $(0;+\infty)$.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\dangbt{Hàm số đồng biến, nghịch biến}
+\begin{ex}
+% Mức: VD
+Có bao nhiêu số nguyên $m$ thuộc đoạn $[-5;5]$ để hàm số $y=(m-2)x+3$ đồng biến trên $\mathbb{R}$?
+\choice
+{$4$}
+{\True $3$}
+{$7$}
+{$8$}
+\loigiai{
+Hàm số đồng biến trên $\mathbb{R}$ khi $m-2>0\Leftrightarrow m>2$. Các số nguyên thuộc $[-5;5]$ là $3;4;5$, có $3$ số.
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\dangbt{Đồ thị của hàm số}
+\begin{ex}
+% Mức: NB
+Điểm nào sau đây thuộc đồ thị của hàm số $y=2x^2-1$?
+\choice
+{$N(1;3)$}
+{\True $M(1;1)$}
+{$P(0;1)$}
+{$Q(-1;-3)$}
+\loigiai{
+Với $x=1$ ta có $y=2\cdot 1^2-1=1$. Vậy $M(1;1)$ thuộc đồ thị.
+}
+\end{ex}
+
+%=== Câu 16 ===%
+\dangbt{Đồ thị của hàm số}
+\begin{ex}
+% Mức: TH
+Trên khoảng $(1;4)$, đồ thị của hàm số $y=f(x)$ là đường \lq\lq đi xuống\rq\rq{} khi nhìn từ trái sang phải. Khẳng định nào sau đây đúng?
+\choice
+{\True $f(2)>f(3)$}
+{$f(2)<f(3)$}
+{$f(2)=f(3)$}
+{Hàm số đồng biến trên $(1;4)$}
+\loigiai{
+Đồ thị đi xuống từ trái sang phải trên $(1;4)$ nên hàm số nghịch biến trên khoảng này. Vì $2<3$ nên $f(2)>f(3)$.
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\dangbt{Đồ thị của hàm số}
+\begin{ex}
+% Mức: VD
+Đồ thị của hàm số $y=ax+b$ đi qua hai điểm $A(1;5)$ và $B(-2;-4)$. Giá trị $a+2b$ bằng
+\choice
+{$8$}
+{\True $7$}
+{$5$}
+{$1$}
+\loigiai{
+Ta có $\begin{cases}a+b=5\\-2a+b=-4\end{cases}\Leftrightarrow\begin{cases}a=3\\b=2.\end{cases}$
+
+Vậy $a+2b=3+4=7$.
+}
+\end{ex}
+
+%=== Câu 18 ===%
+\dangbt{Bài toán thực tế về hàm số}
+\begin{ex}
+% Mức: VD
+Một cước taxi được tính như sau: $20\,000$ đồng cho $1$ km đầu tiên, mỗi km tiếp theo giá $15\,000$ đồng. Số tiền $y$ (đồng) phải trả khi đi $x$ km ($x\ge 1$) là
+\choice
+{\True $y=15\,000x+5\,000$}
+{$y=15\,000x+20\,000$}
+{$y=20\,000x+15\,000$}
+{$y=35\,000x$}
+\loigiai{
+Số km sau km đầu tiên là $x-1$. Vì vậy
+\[ y=20\,000+15\,000(x-1)=15\,000x+5\,000. \]
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 19 ===%
+\dangbt{Tập xác định và tập giá trị}
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=\sqrt{2x-6}$.
+\choiceTF
+{\True Tập xác định của hàm số là $[3;+\infty)$}
+{$f(5)=4$}
+{\True Tập giá trị của hàm số là $[0;+\infty)$}
+{Phương trình $f(x)=4$ có nghiệm $x=5$}
+\loigiai{
+\begin{itemchoice}
+\item Điều kiện $2x-6\ge 0\Leftrightarrow x\ge 3$, tập xác định là $[3;+\infty)$.
+\item $f(5)=\sqrt{2\cdot 5-6}=\sqrt{4}=2$, không phải $4$.
+\item Căn bậc hai luôn không âm; mỗi $y\ge 0$ đạt được tại $x=\dfrac{y^2+6}{2}\ge 3$. Tập giá trị là $[0;+\infty)$.
+\item $\sqrt{2x-6}=4\Leftrightarrow 2x-6=16\Leftrightarrow x=11$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 20 ===%
+\dangbt{Hàm số đồng biến, nghịch biến}
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=x^2$ xác định trên $\mathbb{R}$.
+\choiceTF
+{\True Hàm số đồng biến trên khoảng $(0;+\infty)$}
+{\True Hàm số nghịch biến trên khoảng $(-\infty;0)$}
+{Hàm số đồng biến trên khoảng $(-1;1)$}
+{$f(-3)<f(2)$}
+\loigiai{
+\begin{itemchoice}
+\item Với $0<x_1<x_2$ thì $x_1^2<x_2^2$ nên hàm số đồng biến trên $(0;+\infty)$.
+\item Với $x_1<x_2<0$ thì $x_1^2>x_2^2$ nên hàm số nghịch biến trên $(-\infty;0)$.
+\item Ta có $-0{,}5<0$ nhưng $f(-0{,}5)=0{,}25>f(0)=0$, nên hàm số không đồng biến trên $(-1;1)$.
+\item $f(-3)=9$ và $f(2)=4$ nên $f(-3)>f(2)$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\dangbt{Đồ thị của hàm số}
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=\begin{cases}-x+1 & \text{khi } x<1\\ 2x-2 & \text{khi } x\ge 1.\end{cases}$
+\choiceTF
+{\True Đồ thị của hàm số đi qua điểm $(0;1)$}
+{$f(3)=-2$}
+{\True Hàm số đồng biến trên khoảng $(1;+\infty)$}
+{\True Đường thẳng $y=2$ cắt đồ thị của hàm số tại hai điểm phân biệt}
+\loigiai{
+\begin{itemchoice}
+\item Vì $0<1$ nên $f(0)=-0+1=1$, đồ thị đi qua $(0;1)$.
+\item Vì $3\ge 1$ nên $f(3)=2\cdot 3-2=4$.
+\item Trên $(1;+\infty)$, $f(x)=2x-2$ có hệ số $2>0$ nên hàm số đồng biến.
+\item Với $x<1$: $-x+1=2\Leftrightarrow x=-1$ (nhận). Với $x\ge 1$: $2x-2=2\Leftrightarrow x=2$ (nhận). Có hai giao điểm.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\dangbt{Bài toán thực tế về hàm số}
+\begin{ex}
+% Mức: VD
+Một gói cước điện thoại tính như sau: phí cố định mỗi tháng là $50\,000$ đồng và được miễn phí $100$ phút gọi đầu tiên; từ phút thứ $101$, mỗi phút gọi tính $800$ đồng. Gọi $y$ (đồng) là số tiền phải trả trong một tháng khi gọi $x$ phút ($x$ là số tự nhiên).
+\choiceTF
+{\True Khi $x\le 100$ thì $y=50\,000$}
+{Khi $x>100$ thì $y=800x+50\,000$}
+{\True Gọi $150$ phút trong tháng thì phải trả $90\,000$ đồng}
+{\True Nếu tháng đó trả $130\,000$ đồng thì đã gọi $200$ phút}
+\loigiai{
+\begin{itemchoice}
+\item Trong $100$ phút đầu không tính phí gọi nên chỉ trả phí cố định $50\,000$ đồng.
+\item Chỉ tính tiền cho $x-100$ phút nên $y=50\,000+800(x-100)=800x-30\,000$.
+\item $y=800\cdot 150-30\,000=90\,000$ đồng.
+\item $800x-30\,000=130\,000\Leftrightarrow x=200$ (thỏa mãn $x>100$).
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 23 ===%
+\dangbt{Nhận biết hàm số, tính giá trị của hàm số}
+\begin{ex}
+% Mức: NB
+Cho hàm số $f(x)=x^2-4x+7$. Tính $f(5)$.
+\shortans{12}
+\loigiai{
+$f(5)=5^2-4\cdot 5+7=25-20+7=12$.
+}
+\end{ex}
+
+%=== Câu 24 ===%
+\dangbt{Tập xác định và tập giá trị}
+\begin{ex}
+% Mức: TH
+Tập xác định của hàm số $y=\sqrt{x+1}+\sqrt{9-x}$ là đoạn $[a;b]$. Tính $b-a$.
+\shortans{10}
+\loigiai{
+Điều kiện $x+1\ge 0$ và $9-x\ge 0$, tức là $-1\le x\le 9$.
+
+Vậy $a=-1$, $b=9$ và $b-a=10$.
+}
+\end{ex}
+
+%=== Câu 25 ===%
+\dangbt{Tập xác định và tập giá trị}
+\begin{ex}
+% Mức: VD
+Tìm số nguyên $m$ nhỏ nhất để hàm số $y=\sqrt{x-1}+\dfrac{1}{x+m}$ xác định với mọi $x\ge 1$.
+\shortans{0}
+\loigiai{
+Với $x\ge 1$ thì $\sqrt{x-1}$ có nghĩa. Hàm số xác định với mọi $x\ge 1$ khi $x=-m$ không thuộc $[1;+\infty)$, tức là $-m<1\Leftrightarrow m>-1$.
+
+Số nguyên $m$ nhỏ nhất là $0$.
+}
+\end{ex}
+
+%=== Câu 26 ===%
+\dangbt{Đồ thị của hàm số}
+\begin{ex}
+% Mức: TH
+Đường thẳng $y=ax+b$ đi qua $A(0;-3)$ và $B(2;5)$. Tính $a-b$.
+\shortans{7}
+\loigiai{
+Đồ thị qua $A(0;-3)$ nên $b=-3$. Qua $B(2;5)$ nên $2a-3=5\Leftrightarrow a=4$.
+
+Vậy $a-b=4-(-3)=7$.
+}
+\end{ex}
+
+%=== Câu 27 ===%
+\dangbt{Bài toán thực tế về hàm số}
+\begin{ex}
+% Mức: VD
+Giá bán lẻ nước sạch cho một hộ dân: $10$ m$^3$ đầu tiên giá $6\,000$ đồng/m$^3$; từ trên $10$ m$^3$ đến $20$ m$^3$ giá $7\,000$ đồng/m$^3$; trên $20$ m$^3$ giá $9\,000$ đồng/m$^3$. Một hộ dùng $24$ m$^3$ thì phải trả bao nhiêu nghìn đồng?
+\shortans{166}
+\loigiai{
+Số tiền gồm ba phần:
+\[ 10\cdot 6+10\cdot 7+4\cdot 9=60+70+36=166\ \text{(nghìn đồng)}. \]
+}
+\end{ex}
+
+%=== Câu 28 ===%
+\dangbt{Bài toán thực tế về hàm số}
+\begin{ex}
+% Mức: VD
+Một cửa hàng cho thuê xe đạp tính tiền: giờ đầu $30$ nghìn đồng, mỗi giờ tiếp theo $20$ nghìn đồng. Bạn An trả $130$ nghìn đồng thì đã thuê xe mấy giờ (thời gian thuê là số nguyên giờ)?
+\shortans{6}
+\loigiai{
+Thuê $x$ giờ ($x\ge 1$) phải trả $y=30+20(x-1)=20x+10$ (nghìn đồng).
+
+$20x+10=130\Leftrightarrow x=6$.
+}
+\end{ex}

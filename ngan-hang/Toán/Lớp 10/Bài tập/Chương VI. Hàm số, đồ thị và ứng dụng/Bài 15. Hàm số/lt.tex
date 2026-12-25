@@ -1,0 +1,105 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VI. Hàm số, đồ thị và ứng dụng
+% Bài: Bài 15. Hàm số
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+
+\subsection{Lý thuyết trọng tâm}
+\subsubsection{1. Khái niệm hàm số}
+\begin{kienthuc}
+Nếu với mỗi giá trị của $x$ thuộc tập hợp số $D$ có \textbf{một và chỉ một} giá trị tương ứng của $y$ thuộc tập số thực $\mathbb{R}$ thì ta có một \textbf{hàm số}.
+\begin{itemize}
+\item $x$ là \textbf{biến số}, $y$ là \textbf{hàm số} của $x$.
+\item $D$ là \textbf{tập xác định} của hàm số.
+\item Tập hợp $T$ gồm tất cả các giá trị $y$ tương ứng với $x\in D$ là \textbf{tập giá trị} của hàm số.
+\end{itemize}
+Kí hiệu: $y=f(x),\ x\in D$.
+\end{kienthuc}
+Một hàm số có thể được cho bằng \textbf{bảng}, bằng \textbf{biểu đồ} hoặc bằng \textbf{công thức}.
+\begin{chuy}
+Khi hàm số cho bằng công thức $y=f(x)$ mà không nói rõ tập xác định, ta quy ước tập xác định là tập hợp tất cả các số thực $x$ sao cho biểu thức $f(x)$ có nghĩa.
+\begin{itemize}
+\item $\dfrac{1}{A(x)}$ có nghĩa khi $A(x)\ne 0$.
+\item $\sqrt{A(x)}$ có nghĩa khi $A(x)\ge 0$.
+\item $\dfrac{1}{\sqrt{A(x)}}$ có nghĩa khi $A(x)>0$.
+\end{itemize}
+\end{chuy}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Tìm tập xác định của các hàm số $y=\dfrac{2x+1}{x-4}$ và $y=\sqrt{10-5x}$.
+
+\textit{Lời giải.}
+
+Hàm số thứ nhất xác định khi $x-4\ne 0\Leftrightarrow x\ne 4$. Tập xác định là $\mathbb{R}\setminus\{4\}$.
+
+Hàm số thứ hai xác định khi $10-5x\ge 0\Leftrightarrow x\le 2$. Tập xác định là $(-\infty;2]$.
+\end{vidumau}
+
+\subsubsection{2. Đồ thị của hàm số}
+\begin{kienthuc}
+Đồ thị của hàm số $y=f(x)$ xác định trên tập $D$ là tập hợp tất cả các điểm $M(x;f(x))$ trên mặt phẳng toạ độ với mọi $x$ thuộc $D$.
+
+Điểm $M(x_0;y_0)$ thuộc đồ thị khi và chỉ khi $x_0\in D$ và $y_0=f(x_0)$.
+\end{kienthuc}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Điểm nào trong hai điểm $A(2;3)$ và $B(-1;4)$ thuộc đồ thị của hàm số $y=x^2-1$?
+
+\textit{Lời giải.}
+
+Với $x=2$: $y=2^2-1=3$ nên $A$ thuộc đồ thị.
+
+Với $x=-1$: $y=(-1)^2-1=0\ne 4$ nên $B$ không thuộc đồ thị.
+\end{vidumau}
+
+\subsubsection{3. Sự đồng biến, nghịch biến của hàm số}
+\begin{kienthuc}
+Cho hàm số $y=f(x)$ xác định trên khoảng $(a;b)$.
+\begin{itemize}
+\item Hàm số \textbf{đồng biến} (tăng) trên $(a;b)$ nếu $\forall x_1,x_2\in(a;b),\ x_1<x_2\Rightarrow f(x_1)<f(x_2)$.
+\item Hàm số \textbf{nghịch biến} (giảm) trên $(a;b)$ nếu $\forall x_1,x_2\in(a;b),\ x_1<x_2\Rightarrow f(x_1)>f(x_2)$.
+\end{itemize}
+Nhìn từ trái sang phải: đồ thị của hàm số đồng biến là đường \textbf{đi lên}, đồ thị của hàm số nghịch biến là đường \textbf{đi xuống}.
+\end{kienthuc}
+\begin{vidumau}
+\textbf{Ví dụ 3.} Xét tính đồng biến, nghịch biến của hàm số $f(x)=\dfrac{2}{x}$ trên khoảng $(0;+\infty)$.
+
+\textit{Lời giải.}
+
+Lấy $x_1,x_2\in(0;+\infty)$ với $x_1<x_2$. Ta có
+\[ f(x_1)-f(x_2)=\dfrac{2}{x_1}-\dfrac{2}{x_2}=\dfrac{2(x_2-x_1)}{x_1x_2}>0. \]
+Suy ra $f(x_1)>f(x_2)$. Hàm số nghịch biến trên $(0;+\infty)$.
+\end{vidumau}
+
+\subsubsection{4. Hàm số trong thực tế}
+\begin{vidumau}
+\textbf{Ví dụ 4.} Một gói cước điện thoại có phí thuê bao $40$ nghìn đồng mỗi tháng, miễn phí $50$ phút gọi đầu tiên, từ phút thứ $51$ tính $1$ nghìn đồng một phút. Viết công thức tính số tiền $y$ (nghìn đồng) theo số phút gọi $x$ (số tự nhiên) và tính tiền khi gọi $80$ phút.
+
+\textit{Lời giải.}
+
+Khi $x\le 50$: $y=40$. Khi $x>50$: $y=40+(x-50)=x-10$. Vậy
+\[ y=\begin{cases}40 & \text{khi } 0\le x\le 50\\ x-10 & \text{khi } x>50.\end{cases} \]
+Gọi $80$ phút phải trả $80-10=70$ (nghìn đồng).
+\end{vidumau}
+\begin{emdahoc}
+\begin{itemize}
+\item Khái niệm hàm số, tập xác định, tập giá trị, đồ thị của hàm số.
+\item Định nghĩa và đặc điểm đồ thị của hàm số đồng biến, nghịch biến.
+\end{itemize}
+\end{emdahoc}
+\begin{emcothe}
+\begin{itemize}
+\item Tìm tập xác định, tính giá trị và xét chiều biến thiên của hàm số đơn giản.
+\item Lập hàm số tính tiền điện, nước, cước điện thoại theo từng mức sử dụng.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Đối chiếu sách giáo khoa và câu luyện tập}
+\begin{chuy}
+Theo SGK Toán 10, tập hai (Kết nối tri thức), trang 5–9.
+\begin{itemize}
+\item Nhận biết mô hình thực tế (bảng, biểu đồ, công thức) dẫn đến khái niệm hàm số: SGK HĐ 1, 2, 3 (bảng 6.2, 6.3, trang 5). Luyện tập: \href{#/f/eba3b3e4?c=3}{câu 3}, \href{#/f/eba3b3e4?c=4}{câu 4}.
+\item Mô tả định nghĩa hàm số, tập xác định, tập giá trị: SGK Ví dụ 1, 2, 3, trang 6; Bài 6.1 đến 6.5, trang 9. Luyện tập: \href{#/f/eba3b3e4?c=1}{câu 1}, \href{#/f/eba3b3e4?c=6}{câu 6}, \href{#/f/eba3b3e4?c=7}{câu 7}, \href{#/f/eba3b3e4?c=8}{câu 8}, \href{#/f/eba3b3e4?c=9}{câu 9}, \href{#/f/eba3b3e4?c=19}{câu 19}.
+\item Mô tả đồ thị, sự đồng biến, nghịch biến và đặc trưng hình học của đồ thị: SGK HĐ 4, Ví dụ 4, trang 7; HĐ 5, 6, Ví dụ 5, trang 8. Luyện tập: \href{#/f/eba3b3e4?c=11}{câu 11}, \href{#/f/eba3b3e4?c=12}{câu 12}, \href{#/f/eba3b3e4?c=16}{câu 16}, \href{#/f/eba3b3e4?c=20}{câu 20}, \href{#/f/eba3b3e4?c=21}{câu 21}.
+\item Vận dụng hàm số vào bài toán thực tiễn (cước điện thoại, tiền điện, tiền nước): SGK Bài 6.6, trang 9; mục Em có biết. Luyện tập: \href{#/f/eba3b3e4?c=18}{câu 18}, \href{#/f/eba3b3e4?c=22}{câu 22}, \href{#/f/eba3b3e4?c=27}{câu 27}, \href{#/f/eba3b3e4?c=28}{câu 28}.
+\end{itemize}
+\end{chuy}

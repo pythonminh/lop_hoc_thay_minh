@@ -293,6 +293,7 @@
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
   const NEWS = [
+    ["145", "25/12/2026", ["Có nút ← Quay lại và ↑ lên mục trên (bài → chương → lớp).", "Đầu mỗi bài có sẵn đường sang lý thuyết, phương pháp, bài tập của bài đó.", "Thêm lý thuyết, phương pháp và 28 câu cho mỗi bài: Toán 10 Bài 15, 16; Toán 11 Bài 8, 9."]],
     ["144", "25/12/2026", ["Làm xong một câu, em chấm 1–5 sao và cho biết câu dễ, vừa hay khó.", "Thấy khó hoặc dễ quá thì bấm một nút để AI ra bài dễ hơn, khó hơn.", "Câu được nhiều bạn chấm cao có nhãn 🔥 Câu hay.", "Gặp câu sai hoặc lỗi, em bấm 🚩 để báo trưởng nhóm và Thầy."]],
     ["143", "25/12/2026", ["Bài tập theo dạng có thêm phần phương pháp và ví dụ mẫu (Thầy bổ sung dần).", "Đề ôn không còn ghi tên dạng.", "Số phiên bản nằm cạnh tên lớp, đầu trang chỉ còn một hàng."]],
     ["142", "25/12/2026", ["Nút loa: bấm ở đâu đọc đúng phần đó, bấm lại để dừng; mỗi lúc chỉ một giọng đọc.", "Thêm loa cho bài tương tự, lời giải và nhận xét.", "Bài tương tự: trang tự tính lại đáp số và soát phép tính trong lời giải của AI."]],
@@ -1137,10 +1138,31 @@
   const fileChips = fs => fs.sort((a, b) => (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9) || coll.compare(a.path, b.path) || coll.compare(a.title, b.title))
     .map(f => `<a class="fileChip k-${f.kind}" href="#/f/${f.id}"><span>${esc(f.title)}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}${countQ(f) ? progBadge(f, true) : ""}</a>`).join("");
 
+  /* ---------- quay lại trang vừa xem, lên mục cao hơn, học liệu cùng bài ---------- */
+  const HIST = [];
+  const lessonOf = f => { for (const c of outline(f.subject, f.grade, files().filter(x => x.kind !== "exam" && x.subject === f.subject && x.grade === f.grade))) { const l = c.lessons.find(x => x.files.some(y => y.id === f.id)); if (l) return { c, l }; if ([...c.extra.values()].flat().some(y => y.id === f.id)) return { c, l: null }; } return null; };
+  function goBar() {
+    let bar = $("#goBar"); if (!bar) { bar = document.createElement("nav"); bar.id = "goBar"; bar.className = "goBar"; bar.setAttribute("aria-label", "Quay lại, lên mục trên"); view().before(bar); }
+    const h = location.hash.split("?")[0] || "#/", p = params(), cur = location.hash;
+    if (HIST.length > 1 && HIST[HIST.length - 2] === cur) { const from = HIST.pop(); S.backFrom = /^#\/f\/([^?]+)/.exec(from)?.[1] || ""; } // vừa quay lại
+    else { S.backFrom = ""; if (HIST[HIST.length - 1] !== cur) HIST.push(cur); }
+    bar.hidden = h === "#/" || h === "#" || h.startsWith("#/thi/") || h.startsWith("#/live/"); if (bar.hidden) return;
+    let up = ["Trang chủ", "#/"]; const f = h.startsWith("#/f/") && S.byId.get(h.slice(4));
+    if (f && f.kind === "exam") up = ["Danh sách đề", hashWith("#/de", { s: mon(f), ...(lop(f) && { g: f.grade }), ...(f.term && f.term !== "THPT" && { k: f.term }) })];
+    else if (f) up = [(lessonOf(f)?.c.name || f.chapter || "Bài tập").replace(/^(Chương\s+[IVX\d]+)\..*$/i, "$1"), hashWith("#/bai", { s: f.subject, g: f.grade, b: f.id })];
+    else if (h === "#/bai" && p.get("b")) up = [p.get("g") || "Tất cả chương", hashWith("#/bai", { s: p.get("s"), g: p.get("g") })];
+    bar.innerHTML = `<button type="button" class="btn sm" ${HIST.length > 1 ? "" : "disabled"}>← Quay lại</button><a class="btn sm" href="${up[1]}">↑ ${esc(up[0])}</a>`;
+    bar.querySelector("button").onclick = () => history.back();
+  }
+  function sibBar(f) {
+    const at = f.kind !== "exam" && lessonOf(f); if (!at || !at.l || at.l.files.length < 2) return "";
+    return `<nav class="sibBar" aria-label="Học liệu của bài này">${fileChips(at.l.files).replace(`href="#/f/${f.id}"`, 'aria-current="page"')}</nav>`;
+  }
+
   function pageBai() {
     setNav("bai");
     const [s, g] = pickSG("#/bai", f => f.kind !== "exam");
-    const q = fold(params().get("q") || "");
+    const q = fold(params().get("q") || ""), goId = params().get("b") || S.backFrom; S.backFrom = ""; // mở sẵn chương của bài vừa xem
     const chs = outline(s, g, files().filter(f => f.kind !== "exam" && f.subject === s && f.grade === g));
     const hit = t => !q || fold(t).includes(q);
     let html = "";
@@ -1150,14 +1172,16 @@
       if (!rows.length && !extras.length) continue;
       const have = c.lessons.filter(l => l.files.length).length;
       const nq = [...c.lessons.flatMap(l => l.files), ...[...c.extra.values()].flat()].reduce((a, f) => a + countQ(f), 0);
-      html += `<details class="chap ${have || c.extra.size ? "" : "empty"}" ${q ? "open" : ""}><summary><b>${esc(c.name)}</b><small>${c.lessons.length ? `${have}/${c.lessons.length} bài có học liệu` : ""}${nq ? ` · ${nq} câu` : ""}</small></summary><div class="lessons">
-        ${rows.map(l => `<div class="lesson ${l.files.length ? "" : "none"}"><h3>${esc(l.name)}</h3>${l.files.length ? `<div class="files">${fileChips(l.files)}</div>` : '<p class="soon">Đang cập nhật</p>'}</div>`).join("")}
+      const at = l => goId && l.files.some(f => f.id === goId), here = rows.some(at) || (goId && extras.some(([, fs]) => at({ files: fs })));
+      html += `<details class="chap ${have || c.extra.size ? "" : "empty"}${here ? " here" : ""}" ${q || here ? "open" : ""}><summary><b>${esc(c.name)}</b><small>${c.lessons.length ? `${have}/${c.lessons.length} bài có học liệu` : ""}${nq ? ` · ${nq} câu` : ""}</small></summary><div class="lessons">
+        ${rows.map(l => `<div class="lesson ${l.files.length ? "" : "none"}${at(l) ? " here" : ""}"><h3>${esc(l.name)}</h3>${l.files.length ? `<div class="files">${fileChips(l.files)}</div>` : '<p class="soon">Đang cập nhật</p>'}</div>`).join("")}
         ${extras.map(([k, fs]) => `<div class="lesson extra"><h3>📎 ${esc(k)}</h3><div class="files">${fileChips(fs)}</div></div>`).join("")}</div></details>`;
     }
     view().innerHTML = `<h1 class="pageT">📘 Bài tập theo chương</h1>${subjGradePicker("#/bai", s, g)}
       <input class="search" type="search" id="baiSearch" placeholder="Tìm bài, chương, dạng…" value="${esc(params().get("q") || "")}">
       <p class="muted sm">Theo SGK ${esc(S.cur?.book || "")} · bài chưa có học liệu sẽ được bổ sung dần.</p>
       <div class="chaps">${html || '<p class="muted">Không tìm thấy bài phù hợp.</p>'}</div>`;
+    const hereEl = !q && (view().querySelector(".lesson.here") || view().querySelector(".chap.here")); if (hereEl) requestAnimationFrame(() => hereEl.scrollIntoView({ block: "center" }));
     const inp = $("#baiSearch"); let t;
     inp.oninput = () => { clearTimeout(t); t = setTimeout(() => { history.replaceState(null, "", hashWith("#/bai", { s, g, q: inp.value })); pageBai(); const i = $("#baiSearch"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); };
   }
@@ -1303,7 +1327,7 @@
       const lv = { section: 2, subsection: 3, subsubsection: 4, paragraph: 4 }[m[1]];
       h = `<h${lv} class="dh">${rich(src.slice(m[0].length, i - 1), f, ctx)}</h${lv}>`; body = src.slice(i);
     }
-    const b = rich(body.replace(/^%.*$/gm, ""), f, ctx);
+    const b = rich(body.replace(/^%.*$/gm, "").replace(/^\\textbf\{Học liệu trên web:\}.*$/gm, ""), f, ctx); // đường tới học liệu đã có ở đầu trang, luôn theo danh sách mới nhất
     return h + (b.replace(/<[^>]+>|\s|&nbsp;/g, "") || /<img/.test(b) ? `<div class="prose">${b}</div>` : "");
   }
   function renderKh(f, doc) {
@@ -1387,8 +1411,8 @@
     if (!f) { view().innerHTML = `<p class="muted">Không tìm thấy tệp. <a href="#/">Về trang chủ</a></p>`; return; }
     setNav(f.kind === "exam" ? "de" : "bai"); remember(id);
     const back = f.kind === "exam" ? [["Đề ôn thi", hashWith("#/de", { s: mon(f), ...(lop(f) && { g: f.grade }) })]] : [["Bài tập", hashWith("#/bai", { s: f.subject, g: f.grade })]];
-    view().innerHTML = crumbs([...back, [monLop(f), null], ...(f.term === "THPT" ? [] : [[f.kind === "exam" ? TERM_NAME[f.term] : f.chapter, null]])]) +
-      `<h1 class="pageT">${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}${countQ(f) ? starBtn(f) : ""}</h1>${f.kind !== "exam" ? `<p class="sub">${esc(f.title)}</p>` : ""}<p class="loading">Đang tải câu hỏi…</p>`;
+    view().innerHTML = crumbs([...back, [monLop(f), null], ...(f.term === "THPT" ? [] : [f.kind === "exam" ? [TERM_NAME[f.term], null] : [f.chapter, hashWith("#/bai", { s: f.subject, g: f.grade, b: f.id })]])]) +
+      `<h1 class="pageT">${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}${countQ(f) ? starBtn(f) : ""}</h1>${f.kind !== "exam" ? `<p class="sub">${esc(f.title)}</p>` : ""}${sibBar(f)}<p class="loading">Đang tải câu hỏi…</p>`;
     // trang có thể bị vẽ lại trong lúc tải (phiên VIP vừa xác nhận, học sinh bấm sang bài khác): lượt cũ dừng, không đụng trang mới
     const ld = view().querySelector(".loading");
     let doc; try { doc = await loadDoc(f); } catch (e) { ld.textContent = e.message; return; }
@@ -1492,7 +1516,7 @@
     if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const liv = $("#liveBtn"); if (liv) liv.onclick = async () => { try { await loadLive(); await window.LHMLive.start(liveApi(), f); } catch (e) { toast("Không mở được: " + (e?.message || e)); } }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); const rtb = $("#rtBtn"); if (rtb) rtb.onclick = () => rateDialog(f, doc); const rwb = $("#rwBtn"); if (rwb) rwb.onclick = () => rewriteDialog(f, doc); const ddb = $("#ddBtn"); if (ddb) ddb.onclick = () => dedupeDialog(f, doc); }
     if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
     // mở từ trang tiến trình: tới đúng câu đã đánh dấu, hoặc chỉ hiện các câu đã đánh dấu
-    const go = view().querySelector(`.doc .q[data-ono="${+params().get("c") || 0}"]`); if (go) { go.classList.add("goto"); setTimeout(() => go.scrollIntoView({ block: "center" }), 350); }
+    const cNo = +params().get("c") || 0, go = cNo && (view().querySelector(`.doc .q[data-ono="${cNo}"]`) || (f.kind !== "exam" && view().querySelector(`.doc .q[data-no="${cNo}"]`))); if (go) { go.classList.add("goto"); setTimeout(() => go.scrollIntoView({ block: "center" }), 350); }
     if (params().get("m")) view().querySelector('.filters .chip[data-t="mark"]')?.click();
     if ($("#vipHint")) $("#vipHint").onclick = openVip;
   }
@@ -3639,6 +3663,7 @@ QUY TẮC:
     const h = location.hash.split("?")[0] || "#/";
     window.scrollTo(0, 0);
     try {
+      goBar();
       if (h === "#/" || h === "#") pageHome();
       else if (h === "#/bai") pageBai();
       else if (h === "#/de") pageDe();

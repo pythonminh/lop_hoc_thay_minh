@@ -1,0 +1,102 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VI. Hàm số, đồ thị và ứng dụng
+% Bài: Bài 16. Hàm số bậc hai
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+
+\subsection{Lý thuyết trọng tâm}
+\subsubsection{1. Khái niệm hàm số bậc hai}
+\begin{kienthuc}
+Hàm số bậc hai là hàm số cho bởi công thức
+\[ y=ax^2+bx+c, \]
+trong đó $x$ là biến số, $a$, $b$, $c$ là các hằng số và $a\ne 0$. Tập xác định của hàm số bậc hai là $\mathbb{R}$.
+\end{kienthuc}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Lập bảng giá trị của hàm số $y=x^2-4x+3$ với $x\in\{0;1;2;3;4\}$.
+
+\textit{Lời giải.}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $0$ & $1$ & $2$ & $3$ & $4$ \\ \hline
+$y$ & $3$ & $0$ & $-1$ & $0$ & $3$ \\ \hline
+\end{tabular}
+\end{center}
+Các giá trị đối xứng nhau qua $x=2$.
+\end{vidumau}
+
+\subsubsection{2. Đồ thị của hàm số bậc hai}
+\begin{kienthuc}
+Đồ thị của hàm số $y=ax^2+bx+c$ ($a\ne 0$) là một đường \textbf{parabol} có
+\begin{itemize}
+\item đỉnh $I\left(-\dfrac{b}{2a};-\dfrac{\Delta}{4a}\right)$ với $\Delta=b^2-4ac$;
+\item trục đối xứng là đường thẳng $x=-\dfrac{b}{2a}$;
+\item bề lõm quay \textbf{lên trên} nếu $a>0$, quay \textbf{xuống dưới} nếu $a<0$.
+\end{itemize}
+\end{kienthuc}
+\begin{phuongphap}
+\textbf{Cách vẽ parabol $y=ax^2+bx+c$}
+\begin{enumerate}
+\item Xác định toạ độ đỉnh $I$.
+\item Vẽ trục đối xứng $x=-\dfrac{b}{2a}$.
+\item Xác định giao điểm với trục tung, với trục hoành (nếu có) và vài điểm đặc biệt, lấy thêm điểm đối xứng qua trục.
+\item Vẽ parabol qua các điểm đó.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Xác định các yếu tố để vẽ parabol $y=-x^2+2x+3$.
+
+\textit{Lời giải.}
+
+$a=-1<0$ nên bề lõm quay xuống dưới. Đỉnh $I(1;4)$, trục đối xứng $x=1$.
+
+Giao với trục tung: $(0;3)$, điểm đối xứng là $(2;3)$. Giao với trục hoành: $(-1;0)$ và $(3;0)$.
+\end{vidumau}
+
+\subsubsection{3. Tính chất của hàm số bậc hai}
+\begin{kienthuc}
+\begin{itemize}
+\item Khi $a>0$: hàm số nghịch biến trên $\left(-\infty;-\dfrac{b}{2a}\right)$, đồng biến trên $\left(-\dfrac{b}{2a};+\infty\right)$ và đạt \textbf{giá trị nhỏ nhất} bằng $-\dfrac{\Delta}{4a}$ tại $x=-\dfrac{b}{2a}$.
+\item Khi $a<0$: hàm số đồng biến trên $\left(-\infty;-\dfrac{b}{2a}\right)$, nghịch biến trên $\left(-\dfrac{b}{2a};+\infty\right)$ và đạt \textbf{giá trị lớn nhất} bằng $-\dfrac{\Delta}{4a}$ tại $x=-\dfrac{b}{2a}$.
+\end{itemize}
+\end{kienthuc}
+\begin{chuy}
+Tìm giá trị lớn nhất, nhỏ nhất trên một đoạn thì phải so sánh giá trị tại hai đầu đoạn và tại đỉnh (nếu hoành độ đỉnh thuộc đoạn đó).
+\end{chuy}
+
+\subsubsection{4. Ứng dụng}
+\begin{vidumau}
+\textbf{Ví dụ 3.} Một vòm cầu dạng parabol có hai chân cách nhau $12$ m, chỗ cao nhất cách mặt đường $9$ m. Tại điểm cách một chân cầu $2$ m, vòm cầu cao bao nhiêu mét?
+
+\textit{Lời giải.}
+
+Chọn hệ trục sao cho hai chân là $O(0;0)$ và $A(12;0)$. Parabol có dạng $y=ax(x-12)$, đi qua đỉnh $(6;9)$ nên $-36a=9\Leftrightarrow a=-\dfrac{1}{4}$.
+
+Khi $x=2$: $y=-\dfrac{1}{4}\cdot 2\cdot(2-12)=5$. Vòm cầu cao $5$ m.
+\end{vidumau}
+\begin{emdahoc}
+\begin{itemize}
+\item Khái niệm hàm số bậc hai, đỉnh, trục đối xứng, bề lõm của parabol.
+\item Khoảng đồng biến, nghịch biến và giá trị lớn nhất, nhỏ nhất của hàm số bậc hai.
+\end{itemize}
+\end{emdahoc}
+\begin{emcothe}
+\begin{itemize}
+\item Vẽ parabol, xác định hàm số bậc hai khi biết một số yếu tố của đồ thị.
+\item Tính độ cao của cổng, cầu hình parabol và giải bài toán tối ưu đơn giản.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Đối chiếu sách giáo khoa và câu luyện tập}
+\begin{chuy}
+Theo SGK Toán 10, tập hai (Kết nối tri thức), trang 12–16.
+\begin{itemize}
+\item Thiết lập bảng giá trị của hàm số bậc hai: SGK Ví dụ 1, trang 12; Luyện tập 1. Luyện tập: \href{#/f/bf4d3aef?c=1}{câu 1}, \href{#/f/bf4d3aef?c=2}{câu 2}, \href{#/f/bf4d3aef?c=3}{câu 3}.
+\item Vẽ parabol là đồ thị của hàm số bậc hai: SGK HĐ 2, 3; Ví dụ 2, trang 15; Luyện tập 2. Luyện tập: \href{#/f/bf4d3aef?c=11}{câu 11}, \href{#/f/bf4d3aef?c=12}{câu 12}, \href{#/f/bf4d3aef?c=20}{câu 20}.
+\item Nhận biết đỉnh, trục đối xứng của parabol: SGK Bảng ở trang 13; Bài 6.7 đến 6.11, trang 16. Luyện tập: \href{#/f/bf4d3aef?c=5}{câu 5}, \href{#/f/bf4d3aef?c=6}{câu 6}, \href{#/f/bf4d3aef?c=7}{câu 7}, \href{#/f/bf4d3aef?c=8}{câu 8}, \href{#/f/bf4d3aef?c=23}{câu 23}.
+\item Giải thích tính chất của hàm số bậc hai qua đồ thị: SGK Ví dụ 2, trang 15; Bài 6.7 đến 6.11, trang 16. Luyện tập: \href{#/f/bf4d3aef?c=9}{câu 9}, \href{#/f/bf4d3aef?c=10}{câu 10}, \href{#/f/bf4d3aef?c=16}{câu 16}, \href{#/f/bf4d3aef?c=17}{câu 17}, \href{#/f/bf4d3aef?c=19}{câu 19}, \href{#/f/bf4d3aef?c=21}{câu 21}.
+\item Vận dụng vào bài toán thực tiễn (độ cao của cầu, cổng dạng parabol): SGK Vận dụng 2; Bài 6.12, 6.13, 6.14, trang 16. Luyện tập: \href{#/f/bf4d3aef?c=18}{câu 18}, \href{#/f/bf4d3aef?c=22}{câu 22}, \href{#/f/bf4d3aef?c=27}{câu 27}, \href{#/f/bf4d3aef?c=28}{câu 28}.
+\end{itemize}
+\end{chuy}

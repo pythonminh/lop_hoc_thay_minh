@@ -1,0 +1,77 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VI. Hàm số, đồ thị và ứng dụng
+% Bài: Bài 15. Hàm số
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Nhận biết hàm số, tính giá trị của hàm số}
+\begin{phuongphap}
+Muốn biết $y$ có là hàm số của $x$ không, kiểm tra xem mỗi $x\in D$ có đúng một giá trị $y$ hay không.
+
+Tính $f(x_0)$: thay $x=x_0$ vào công thức. Nếu hàm số cho bởi nhiều công thức, xem $x_0$ thuộc khoảng nào rồi mới thay.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Cho $f(x)=\begin{cases}x+4 & \text{khi } x<2\\ 3x & \text{khi } x\ge 2.\end{cases}$ Tính $f(-1)$ và $f(2)$.
+
+\textit{Lời giải.}
+
+Vì $-1<2$ nên $f(-1)=-1+4=3$. Vì $2\ge 2$ nên $f(2)=3\cdot 2=6$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Tập xác định và tập giá trị}
+\begin{phuongphap}
+Đặt điều kiện để biểu thức có nghĩa: mẫu khác $0$, biểu thức dưới căn bậc hai không âm, căn ở mẫu thì biểu thức dưới căn dương. Lấy giao của tất cả các điều kiện.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tìm tập xác định của hàm số $y=\sqrt{x-1}+\dfrac{1}{x-3}$.
+
+\textit{Lời giải.}
+
+Điều kiện $x-1\ge 0$ và $x-3\ne 0$, tức là $x\ge 1$ và $x\ne 3$. Tập xác định là $[1;+\infty)\setminus\{3\}$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Hàm số đồng biến, nghịch biến}
+\begin{phuongphap}
+Lấy $x_1<x_2$ tuỳ ý thuộc khoảng đang xét, xét dấu của $f(x_1)-f(x_2)$: âm thì đồng biến, dương thì nghịch biến. Với $y=ax+b$: $a>0$ đồng biến, $a<0$ nghịch biến trên $\mathbb{R}$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tìm $m$ để hàm số $y=(3-m)x+1$ nghịch biến trên $\mathbb{R}$.
+
+\textit{Lời giải.}
+
+Hàm số nghịch biến khi $3-m<0\Leftrightarrow m>3$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Đồ thị của hàm số}
+\begin{phuongphap}
+Điểm $M(x_0;y_0)$ thuộc đồ thị khi $y_0=f(x_0)$. Tìm hàm số đi qua các điểm cho trước: thay toạ độ từng điểm vào công thức rồi giải hệ.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Đường thẳng $y=ax+b$ đi qua $A(1;1)$, $B(3;5)$. Tìm $a$, $b$.
+
+\textit{Lời giải.}
+
+Ta có $\begin{cases}a+b=1\\3a+b=5\end{cases}\Leftrightarrow\begin{cases}a=2\\b=-1.\end{cases}$
+\end{vidumau}
+
+\subsubsection{Dạng 5. Bài toán thực tế về hàm số}
+\begin{phuongphap}
+\begin{enumerate}
+\item Chọn biến $x$ và đại lượng $y$ cần tính, ghi rõ đơn vị.
+\item Chia trường hợp theo từng mức giá hoặc từng khoảng của $x$.
+\item Viết công thức cho từng khoảng, chỉ tính phần vượt mức theo giá mới.
+\item Chọn đúng công thức ứng với giá trị $x$ đề cho rồi tính.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Bãi xe thu $5$ nghìn đồng cho $2$ giờ đầu, mỗi giờ sau thu thêm $3$ nghìn đồng. Gửi $6$ giờ phải trả bao nhiêu?
+
+\textit{Lời giải.}
+
+Khi $x>2$: $y=5+3(x-2)=3x-1$ (nghìn đồng). Với $x=6$: $y=17$ (nghìn đồng).
+\end{vidumau}
