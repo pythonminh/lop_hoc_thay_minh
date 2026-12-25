@@ -1,0 +1,16 @@
+# Máy chủ gom sao và báo lỗi câu hỏi (lhm-sao)
+
+Cloudflare Worker + D1, tách riêng với máy chủ VIP.
+
+- Học sinh chấm sao, báo lỗi: ẩn danh, chỉ giữ mã máy ngẫu nhiên đã băm. Không giữ tên, số điện thoại, IP.
+- Danh sách câu bị báo: chỉ trưởng nhóm và ADMIN xem. Trưởng nhóm tick / bỏ tick chuyển ADMIN, chỉ ADMIN ghi « Đã xử lí ».
+- Quyền do máy chủ VIP xác nhận qua binding `VIP`; máy chủ này không lưu khóa. Máy chủ VIP cũ chỉ có ADMIN, trưởng nhóm cần máy chủ VIP mới (`tools/vip-worker`).
+
+## Cài đặt
+```
+cd tools/rate-worker
+npx wrangler login
+npx wrangler d1 create lhm-sao     # chép database_id vào wrangler.toml
+npx wrangler deploy
+```
+Bảng tự tạo ở lần gọi đầu tiên. Địa chỉ ghi ở `window.LHM_RATE_API` trong `index.html`.

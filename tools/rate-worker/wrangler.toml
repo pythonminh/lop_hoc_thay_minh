@@ -1,0 +1,16 @@
+name = "lhm-sao"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lhm-sao"
+database_id = "DAN-ID-CUA-D1-VAO-DAY"   # npx wrangler d1 create lhm-sao
+
+# hỏi máy chủ VIP xem ai là trưởng nhóm, ADMIN. Khi chuyển sang máy chủ VIP mới thì đổi thành "lop-hocthayminh-vip2"
+[[services]]
+binding = "VIP"
+service = "lop-hocthayminh-vip"
+
+[vars]
+ALLOWED_ORIGINS = "https://pythonminh.github.io"

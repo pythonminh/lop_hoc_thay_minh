@@ -212,6 +212,7 @@
         <label>Model Gemini<input id="aModel" value="${A.esc(get(K.model) || "gemini-2.5-flash")}"></label>
         <div class="row"><button class="btn primary" id="aSave">Lưu cài đặt</button><button class="btn" id="aClear">Xóa khỏi máy này</button></div></details>
       <details class="adm-set" id="aVip"><summary>👥 Quản lí VIP · cấp PIN, gia hạn, khóa, duyệt đổi máy</summary><div id="aVipBody"><p class="muted sm">Đang tải…</p></div></details>
+      <details class="adm-set" id="aErr"><summary>🚩 Học sinh báo đề sai, đề lỗi · trưởng nhóm đã tick, chờ sửa</summary><div id="aErrBody"></div></details>
       <details class="adm-set" id="aAud"><summary>🔎 Rà soát câu hỏi · báo cáo lỗi từ trưởng nhóm</summary><div id="aAudBody"></div></details>
       <details class="adm-set" id="aGrp"><summary>🧑‍🏫 Nhóm và trưởng nhóm · mỗi nhóm có học viên và tài liệu riêng</summary><div id="aGrpBody"><p class="muted sm">Đang tải…</p></div></details>
       <div class="adm-pick row">
@@ -237,6 +238,7 @@
     document.getElementById("aNew").onclick = () => newFile(); soanAI();
     document.getElementById("aVip").addEventListener("toggle", e => { if (e.target.open) vipPanel(); });
     document.getElementById("aAud").addEventListener("toggle", e => { const b = document.getElementById("aAudBody"); if (e.target.open && !b.innerHTML) { b.innerHTML = auditHtml(); auditInit(); } });
+    document.getElementById("aErr").addEventListener("toggle", e => { if (e.target.open) errPanel(); });
     document.getElementById("aGrp").addEventListener("toggle", e => { if (e.target.open) groupsPanel(); });
     const q = new URLSearchParams(location.hash.split("?")[1] || "").get("p"); if (q) openPath(q);
   }
@@ -247,6 +249,7 @@
     A.view().innerHTML = `<h1 class="pageT">Trưởng nhóm · ${A.esc(g.name)} <span class="row" style="display:inline-flex;gap:6px;vertical-align:middle"><button class="btn" id="aOut">Đăng xuất</button></span></h1>
       <p class="muted sm">Bạn chỉ thấy và quản lí học viên, tài liệu của nhóm <b>${A.esc(g.name)}</b>. Tài liệu lưu ở <code>ngan-hang/&lt;Môn&gt;/&lt;Lớp&gt;/Nhóm/${A.esc(g.folder)}/…</code> và chỉ học viên của nhóm xem được.</p>
       <details class="adm-set" id="aVip" open><summary>👥 Học viên của nhóm · cấp PIN, gia hạn, khóa, duyệt đổi máy</summary><div id="aVipBody"><p class="muted sm">Đang tải…</p></div></details>
+      <details class="adm-set" id="aErr"><summary>🚩 Học sinh báo đề sai, đề lỗi · tick để chuyển ADMIN</summary><div id="aErrBody"></div></details>
       <details class="adm-set" id="aAud"><summary>🔎 Rà soát câu hỏi · thiếu đáp án, thiếu lời giải, sai số phương án · báo ADMIN</summary><div id="aAudBody"></div></details>
       <div class="adm-pick row"><input id="aFind" list="aFiles" placeholder="Tìm tài liệu của nhóm…" class="grow">
         <datalist id="aFiles">${files.map(f => `<option value="${A.esc(f.path)}">`).join("")}</datalist><button class="btn" id="aOpen">Mở</button><button class="btn" id="aNew">+ Tài liệu mới</button></div>
@@ -255,6 +258,7 @@
     document.getElementById("aOpen").onclick = () => openPath(aFind.value.trim());
     document.getElementById("aNew").onclick = newGroupFile;
     document.getElementById("aAud").addEventListener("toggle", e => { const b = document.getElementById("aAudBody"); if (e.target.open && !b.innerHTML) { b.innerHTML = auditHtml(); auditInit(); } });
+    document.getElementById("aErr").addEventListener("toggle", e => { if (e.target.open) errPanel(); });
     vipPanel();
   }
   function newGroupFile() {
@@ -266,6 +270,32 @@
     for (const id of ["nS", "nG", "nD"]) document.getElementById(id).addEventListener("input", () => nPath.textContent = "Đường dẫn: " + path());
     nPath.textContent = "Đường dẫn: " + path();
     nGo.onclick = () => { const p = path(); if (p.includes("/?/")) return A.toast("Nhập tên tài liệu."); startEditor(p, "% " + p.split("/").slice(1, -1).join(" · ") + "\n\n\\begin{ex}\n\t\n\t\\choice\n\t{\\True }\n\t{}\n\t{}\n\t{}\n\t\\loigiai{\n\t}\n\\end{ex}\n", null); };
+  }
+
+  /* ---------- câu bị học sinh báo sai / lỗi: trưởng nhóm tick chuyển, chỉ ADMIN sửa ---------- */
+  async function rapi(path, body) {
+    const B = (window.LHM_RATE_API || "").replace(/\/$/, ""); if (!B) throw Error("Chưa có máy chủ gom sao."); if (!vkey()) throw Error("Máy này chưa có khóa ADMIN của máy chủ VIP. Thầy mở mục Quản lí VIP và nhập khóa trước.");
+    let r; try { r = await fetch(B + path, { method: body === undefined ? "GET" : "POST", cache: "no-store", credentials: "omit", headers: { Authorization: "Bearer " + vkey(), "X-VIP-Device": get("lhm-vip-device-v1") || "", "Content-Type": "application/json" }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }); } catch { throw Error("Không nối được máy chủ gom sao."); }
+    const x = await r.json().catch(() => ({})); if (!r.ok) throw Error(x.error || "Lỗi máy chủ gom sao (" + r.status + ")"); return x;
+  }
+  async function errPanel(st) {
+    const box = document.getElementById("aErrBody"), me = leader(); if (!box) return; st = st || (me ? "new" : "send");
+    const TAB = [["new", me ? "Chưa chuyển" : "Trưởng nhóm chưa tick"], ["send", me ? "Đã chuyển ADMIN" : "Chờ sửa"], ["done", "Đã xử lí"]];
+    box.innerHTML = '<p class="muted sm">Đang tải…</p>';
+    try {
+      const all = (await rapi("/errs" + (st === "done" ? "?st=done" : ""))).items, F = new Map(A.S.manifest.files.map(f => [f.id, f])), see = all.filter(x => { const f = F.get(x.f); return f && (!me || !f.group || f.group === me.group.folder); }), rows = see.filter(x => x.st === st);
+      box.innerHTML = `<div class="row wrap" role="group">${TAB.map(([k, t]) => `<button class="btn sm${k === st ? " primary" : ""}" data-t="${k}">${t}${st !== "done" && k !== "done" ? " (" + see.filter(x => x.st === k).length + ")" : ""}</button>`).join("")}<button class="btn sm" data-t="${st}" title="Tải lại">↻</button></div>
+        <p class="muted sm">${me ? "Bạn xem câu, đúng là lỗi thì tick « Chuyển ADMIN ». Chỉ ADMIN sửa được câu." : "Bấm « Mở để sửa » để tới đúng câu, sửa xong bấm « Đã xử lí ». Có học sinh báo lại sau đó thì câu tự hiện lại."}</p>` + (rows.length ? rows.map((x, i) => { const f = F.get(x.f);
+        return `<div class="vRow ${st === "send" ? "s-soon" : st === "new" ? "s-off" : ""}" data-i="${i}"><div class="vInfo"><b>Câu ${A.esc(x.no || "?")}</b> · ${A.esc(f.title || "")} <span class="muted sm">${A.esc([f.subject, f.grade].filter(Boolean).join(" · "))}</span>
+          <div class="sm">${x.n} bạn báo: ${[["de", "đề sai"], ["loi", "lỗi chữ, công thức, hình"], ["da", "đáp án, lời giải sai"]].filter(([k]) => x[k]).map(([k, t]) => `${t} (${x[k]})`).join(", ")} · <span class="muted">${new Date(x.t).toLocaleString("vi-VN")}</span></div>
+          ${x.notes.map(n => `<div class="sm">💬 ${A.esc(n)}</div>`).join("")}${x.who && st === "send" ? `<div class="sm muted">Người chuyển: ${A.esc(x.who)}</div>` : ""}</div>
+          <div class="row wrap vAct"><a class="btn sm" data-go href="#/f/${f.id}">${me ? "👁 Xem câu" : "✏️ Mở để sửa"}</a>${st !== "done" && (me || st === "new") ? `<label class="btn sm errT"><input type="checkbox" data-ck${st === "send" ? " checked" : ""}> ${me ? "Chuyển ADMIN" : "Đưa vào chờ sửa"}</label>` : ""}${me ? "" : `<button class="btn sm" data-d="${st === "done" ? "send" : "done"}">${st === "done" ? "↩ Mở lại" : "✅ Đã xử lí"}</button>`}</div></div>`; }).join("") : '<p class="muted sm">Không có câu nào.</p>');
+      box.querySelectorAll("[data-t]").forEach(b => b.onclick = () => errPanel(b.dataset.t));
+      const X = e => rows[+e.closest(".vRow").dataset.i], put = async (e, s) => { e.disabled = true; try { const x = X(e); await rapi("/err-set", { f: x.f, q: x.q, st: s }); A.toast({ send: "Đã chuyển vào danh sách chờ ADMIN sửa.", "": "Đã bỏ tick.", done: "Đã ghi là xử lí xong." }[s]); errPanel(st); } catch (er) { e.disabled = false; if (e.type === "checkbox") e.checked = !e.checked; alert(er.message); } };
+      box.querySelectorAll("[data-ck]").forEach(c => c.onchange = () => put(c, c.checked ? "send" : ""));
+      box.querySelectorAll("[data-d]").forEach(b => b.onclick = () => put(b, b.dataset.d));
+      box.querySelectorAll("[data-go]").forEach(a => a.onclick = () => { const x = X(a); try { sessionStorage.setItem("lhm-den-cau", JSON.stringify({ f: x.f, q: x.q })); } catch {} });
+    } catch (e) { box.innerHTML = `<p class="err">${A.esc(e.message)}</p><button class="btn sm">↻ Thử lại</button>`; box.querySelector("button").onclick = () => errPanel(st); }
   }
 
   /* ---------- RÀ SOÁT câu hỏi + báo cáo lỗi cho ADMIN ---------- */

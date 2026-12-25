@@ -796,7 +796,8 @@ Công thức viết LaTeX trong $...$. Không ra thêm bài mới, không thêm 
       if (!card.dataset.done) lvBar("Làm xong bài này, hoặc đổi sang bài khác:", null);
       log.scrollTop = log.scrollHeight;
     }
-    if (direct && o.auto) send(o.mine ? "Đọc bài làm của em và phân tích giúp em: đáp án đúng là gì, vì sao, em đúng/sai ở đâu." : "Phân tích giúp em đáp án đúng của câu này và vì sao.");
+    if (o.simD != null) { if (direct) similar("", false, Math.max(0, Math.min(3, base + o.simD))); } // từ phần chấm sao: xin bài khó hơn / dễ hơn
+    else if (direct && o.auto) send(o.mine ? "Đọc bài làm của em và phân tích giúp em: đáp án đúng là gì, vì sao, em đúng/sai ở đâu." : "Phân tích giúp em đáp án đúng của câu này và vì sao.");
     setTimeout(() => ta.focus(), 50);
   }
   window.LHMAsk = { open, ask, en: { enItem, enBad, enOut, enParse, enSys }, sim: { simLike, simDup, simFix, calc, optNum, badMath, viUnit, parseQuiz } };
