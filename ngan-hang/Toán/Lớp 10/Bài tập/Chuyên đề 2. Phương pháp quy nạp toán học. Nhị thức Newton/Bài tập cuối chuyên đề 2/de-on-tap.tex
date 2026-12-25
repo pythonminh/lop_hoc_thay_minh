@@ -1,0 +1,402 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chuyên đề 2. Phương pháp quy nạp toán học. Nhị thức Newton
+% Bài: Bài tập cuối chuyên đề 2
+% Số câu: 28
+% Nguồn: tuyển chọn từ bài tập của các bài trong chương
+
+\section{Đề ôn tập chuyên đề 2}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\begin{ex}
+% Mức: NB
+Khi chứng minh mệnh đề $P(n)$ đúng với mọi $n\ge1$ bằng quy nạp, bước đầu tiên là
+\choice
+{kiểm tra $P(0)$ đúng}
+{giả sử $P(k+1)$ đúng}
+{\True kiểm tra $P(1)$ đúng}
+{chứng minh $P(k)$ đúng với mọi $k$}
+\loigiai{
+Bước cơ sở kiểm tra với giá trị nhỏ nhất $n=1$.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\begin{ex}
+% Mức: NB
+Trong bước quy nạp, ta giả sử $P(k)$ đúng với $k\ge1$ rồi chứng minh
+\choice
+{$P(k-1)$ đúng}
+{\True $P(k+1)$ đúng}
+{$P(1)$ đúng}
+{$P(2k)$ đúng}
+\loigiai{
+Từ $P(k)$ đúng suy ra $P(k+1)$ đúng.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\begin{ex}
+% Mức: NB
+Khai triển $(a+b)^7$ có bao nhiêu số hạng?
+\choice
+{$7$}
+{$6$}
+{\True $8$}
+{$14$}
+\loigiai{
+Khai triển $(a+b)^n$ có $n+1$ số hạng.
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\begin{ex}
+% Mức: NB
+Để chứng minh $2^n\gt n^2$ với mọi số tự nhiên $n\ge5$ bằng quy nạp, bước cơ sở kiểm tra với
+\choice
+{$n=0$}
+{$n=1$}
+{$n=4$}
+{\True $n=5$}
+\loigiai{
+Giá trị nhỏ nhất của $n$ là $5$.
+}
+\end{ex}
+
+%=== Câu 5 ===%
+\begin{ex}
+% Mức: NB
+Các hệ số trong khai triển $(a+b)^4$ lần lượt là
+\choice
+{\True $1;4;6;4;1$}
+{$1;4;4;1$}
+{$1;5;10;5;1$}
+{$1;3;6;3;1$}
+\loigiai{
+Đó là hàng thứ $4$ của tam giác Pascal.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\begin{ex}
+% Mức: NB
+Số hạng tổng quát trong khai triển $(a+b)^n$ là
+\choice
+{\True $C_n^ka^{n-k}b^k$}
+{$C_n^ka^kb^k$}
+{$a^{n-k}b^k$}
+{$C_n^ka^{n+k}b^k$}
+\loigiai{
+Theo công thức nhị thức Newton.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\begin{ex}
+% Mức: TH
+Mệnh đề $P(n)$: “$n^2+n+41$ là số nguyên tố”. Khẳng định nào sau đây đúng?
+\choice
+{$P(n)$ đúng với mọi số tự nhiên $n$}
+{\True $P(n)$ không đúng với mọi số tự nhiên $n$}
+{$P(0)$ sai}
+{$P(1)$ sai}
+\loigiai{
+Với $n=40$: $40^2+40+41=41^2$ không là số nguyên tố.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\begin{ex}
+% Mức: TH
+Khai triển $(x-1)^5$ là
+\choice
+{$x^5+5x^4+10x^3+10x^2+5x+1$}
+{\True $x^5-5x^4+10x^3-10x^2+5x-1$}
+{$x^5-5x^4+10x^3-10x^2+5x+1$}
+{$x^5-1$}
+\loigiai{
+Các hệ số $1;5;10;10;5;1$ với dấu xen kẽ.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\begin{ex}
+% Mức: TH
+Tổng $1^2+2^2+\ldots+10^2$ bằng
+\choice
+{$100$}
+{$3025$}
+{\True $385$}
+{$330$}
+\loigiai{
+$\dfrac{10\cdot11\cdot21}6=385$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\begin{ex}
+% Mức: TH
+Hàng thứ $6$ của tam giác Pascal là $1;6;15;20;15;6;1$. Số thứ tư của hàng thứ $7$ bằng
+\choice
+{$21$}
+{$20$}
+{\True $35$}
+{$40$}
+\loigiai{
+$15+20=35=C_7^3$.
+}
+\end{ex}
+
+%=== Câu 11 ===%
+\begin{ex}
+% Mức: TH
+Đặt $S_n=1+2+\ldots+n$ và xét mệnh đề $P(n)$: “$S_n=\dfrac{n(n+1)}2$”. Mệnh đề $P(k+1)$ là
+\choice
+{“$S_{k+1}=\dfrac{k(k+1)}2$”}
+{“$S_{k+1}=\dfrac{k(k+1)}2+1$”}
+{“$S_{k+1}=\dfrac{(k+1)(k+3)}2$”}
+{\True “$S_{k+1}=\dfrac{(k+1)(k+2)}2$”}
+\loigiai{
+Thay $n$ bởi $k+1$ ở cả hai vế.
+}
+\end{ex}
+
+%=== Câu 12 ===%
+\begin{ex}
+% Mức: TH
+Hệ số của $x^2$ trong khai triển $(3x+1)^5$ là
+\choice
+{\True $90$}
+{$10$}
+{$30$}
+{$270$}
+\loigiai{
+$C_5^2\cdot3^2=90$.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\begin{ex}
+% Mức: TH
+Cho $S_n=\dfrac1{1\cdot2}+\dfrac1{2\cdot3}+\ldots+\dfrac1{n(n+1)}$. Công thức đúng là
+\choice
+{\True $S_n=\dfrac n{n+1}$}
+{$S_n=\dfrac1{n+1}$}
+{$S_n=\dfrac{n+1}{n+2}$}
+{$S_n=\dfrac{n-1}n$}
+\loigiai{
+$S_1=\dfrac12$, $S_2=\dfrac23$. Giả sử $S_k=\dfrac k{k+1}$ thì $S_{k+1}=\dfrac k{k+1}+\dfrac1{(k+1)(k+2)}$ $=\dfrac{k+1}{k+2}$.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\begin{ex}
+% Mức: VD
+Số hạng không chứa $x$ trong khai triển $\left(x+\dfrac2x\right)^6$ là
+\choice
+{$20$}
+{\True $160$}
+{$64$}
+{$240$}
+\loigiai{
+Số hạng tổng quát $C_6^k2^kx^{6-2k}$. $6-2k=0$ nên $k=3$, được $20\cdot8=160$.
+}
+\end{ex}
+
+%=== Câu 15 ===%
+\begin{ex}
+% Mức: VD
+Biết hệ số của $x^2$ trong khai triển $(1+x)^n$ bằng $45$. Giá trị của $n$ là
+\choice
+{$9$}
+{$45$}
+{$8$}
+{\True $10$}
+\loigiai{
+$\dfrac{n(n-1)}2=45$ nên $n=10$.
+}
+\end{ex}
+
+%=== Câu 16 ===%
+\begin{ex}
+% Mức: VD
+Số nguyên dương $n$ nhỏ nhất sao cho $2^n\gt n^2$ đúng với mọi số tự nhiên từ $n$ trở đi là
+\choice
+{$1$}
+{$3$}
+{$4$}
+{\True $5$}
+\loigiai{
+$n=4$: $16\gt16$ sai. $n=5$: $32\gt25$ đúng, từ đó chứng minh được bằng quy nạp.
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\begin{ex}
+% Mức: VD
+Tổng $C_5^0+2C_5^1+2^2C_5^2+\ldots+2^5C_5^5$ bằng
+\choice
+{$32$}
+{\True $243$}
+{$64$}
+{$1024$}
+\loigiai{
+$(1+2)^5=3^5=243$.
+}
+\end{ex}
+
+%=== Câu 18 ===%
+\begin{ex}
+% Mức: VD
+Số đường chéo của đa giác lồi $n$ cạnh $(n\ge4)$ là
+\choice
+{$\dfrac{n(n-1)}2$}
+{$n(n-3)$}
+{\True $\dfrac{n(n-3)}2$}
+{$\dfrac{(n-1)(n-2)}2$}
+\loigiai{
+Kiểm tra $n=4$: $2$ đường chéo. Khi thêm một đỉnh, số đường chéo tăng thêm $k-1$: $\dfrac{k(k-3)}2+k-1=\dfrac{(k+1)(k-2)}2$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 19 ===%
+\begin{ex}
+% Mức: NB
+Xét các phát biểu về phương pháp quy nạp toán học.
+\choiceTF
+{\True Bước cơ sở kiểm tra mệnh đề với giá trị nhỏ nhất của $n$.}
+{Chỉ cần kiểm tra mệnh đề đúng với $100$ giá trị đầu tiên của $n$ là đủ kết luận đúng với mọi $n$.}
+{\True Ở bước quy nạp được dùng giả thiết $P(k)$ đúng.}
+{\True Thiếu bước cơ sở thì chứng minh không có giá trị.}
+\loigiai{
+\begin{itemchoice}
+\item Đây là bước 1.
+\item Kiểm tra hữu hạn giá trị không phải là chứng minh.
+\item Đó là giả thiết quy nạp.
+\item Có mệnh đề sai vẫn thoả mãn bước quy nạp.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 20 ===%
+\begin{ex}
+% Mức: NB
+Xét tam giác Pascal và hệ số tổ hợp.
+\choiceTF
+{\True Hàng ứng với $n=5$ là $1;5;10;10;5;1$.}
+{\True $C_{12}^3=C_{12}^9$.}
+{\True $C_9^4+C_9^5=C_{10}^5$.}
+{Tổng các số ở hàng ứng với $n=5$ bằng $25$.}
+\loigiai{
+\begin{itemchoice}
+\item Các số là $C_5^0,\ldots,C_5^5$.
+\item $C_n^k=C_n^{n-k}$.
+\item Hệ thức Pascal.
+\item Tổng bằng $2^5=32$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\begin{ex}
+% Mức: TH
+Xét khai triển $(2x+1)^6$.
+\choiceTF
+{\True Khai triển có $7$ số hạng.}
+{\True Số hạng tổng quát là $C_6^k(2x)^{6-k}$.}
+{\True Hệ số của $x^2$ bằng $60$.}
+{Tổng các hệ số bằng $64$.}
+\loigiai{
+\begin{itemchoice}
+\item $6+1=7$.
+\item $1^k=1$.
+\item $C_6^2\cdot2^2=60$.
+\item Thay $x=1$: $3^6=729$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\begin{ex}
+% Mức: VD
+Trên mặt phẳng kẻ $n$ đường thẳng, không có hai đường nào song song và không có ba đường nào đồng quy. Gọi $a_n$ là số phần mặt phẳng được chia ra.
+\choiceTF
+{\True $a_1=2$ và $a_2=4$.}
+{\True $a_{k+1}=a_k+(k+1)$.}
+{$a_4=12$.}
+{\True $a_n=1+\dfrac{n(n+1)}2$.}
+\loigiai{
+\begin{itemchoice}
+\item Một đường chia thành $2$ phần, hai đường cắt nhau chia thành $4$ phần.
+\item Đường thứ $k+1$ cắt $k$ đường đã có, đi qua $k+1$ phần và chia đôi mỗi phần.
+\item $a_3=7$, $a_4=11$.
+\item Đúng với $n=1$. $1+\dfrac{k(k+1)}2+(k+1)$ $=1+\dfrac{(k+1)(k+2)}2$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 23 ===%
+\begin{ex}
+% Mức: NB
+Tính tổng $1+3+5+\ldots+39$.
+\shortans{400}
+\loigiai{
+Tổng $20$ số lẻ đầu tiên bằng $20^2=400$.
+}
+\end{ex}
+
+%=== Câu 24 ===%
+\begin{ex}
+% Mức: TH
+Tính tổng $\dfrac1{1\cdot2}+\dfrac1{2\cdot3}+\ldots+\dfrac1{19\cdot20}$.
+\shortans{0{,}95}
+\loigiai{
+$S_n=\dfrac n{n+1}$ với $n=19$: $\dfrac{19}{20}=0{,}95$.
+}
+\end{ex}
+
+%=== Câu 25 ===%
+\begin{ex}
+% Mức: TH
+Tìm $n$ biết $C_n^0+C_n^1+\ldots+C_n^n=512$.
+\shortans{9}
+\loigiai{
+$2^n=512$ nên $n=9$.
+}
+\end{ex}
+
+%=== Câu 26 ===%
+\begin{ex}
+% Mức: VD
+Dùng hai số hạng đầu của khai triển $(1+0{,}02)^5$ để tính gần đúng $1{,}02^5$.
+\shortans{1{,}1}
+\loigiai{
+$1+5\cdot0{,}02=1{,}1$.
+}
+\end{ex}
+
+%=== Câu 27 ===%
+\begin{ex}
+% Mức: VD
+Biết hệ số của $x$ trong khai triển $(1+ax)^6$ bằng $18$. Tìm hệ số của $x^2$.
+\shortans{135}
+\loigiai{
+$6a=18$ nên $a=3$. $C_6^2\cdot9=135$.
+}
+\end{ex}
+
+%=== Câu 28 ===%
+\begin{ex}
+% Mức: VDC
+Trò chơi Tháp Hà Nội: để chuyển $n$ đĩa cần ít nhất $a_n$ bước, với $a_1=1$ và $a_{n+1}=2a_n+1$. Tính số bước ít nhất để chuyển $7$ đĩa.
+\shortans{127}
+\loigiai{
+Chứng minh bằng quy nạp $a_n=2^n-1$: $2(2^k-1)+1=2^{k+1}-1$. $a_7=127$.
+}
+\end{ex}

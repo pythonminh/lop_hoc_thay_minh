@@ -89,7 +89,13 @@ Cho hàm số $y=f(x)$ xác định trên $\mathbb{R}$ và có bảng biến thi
 Tìm giá trị của tham số $m$ để hàm số $f(x)=(m^2-3)x-2m\ln{x}$ đạt cực tiểu tại điểm $x_0=1$.
 \shortans{$3$}
 \loigiai{
-Ta có $f'(x)=m^2-3-2m \cdot \dfrac{1}{x}$ và $f''(x)=2m \cdot \dfrac{1}{x^2}$. Nhận thấy hàm số có đạo hàm tại $x_0=1$. Do đó, hàm số đạt cực trị tại $x_0=1$ khi và chỉ khi $f'(1)=0\Leftrightarrow m^2-3-2m=0\Leftrightarrow hoặc{ &m=-1 &m=3.}$ Khi $m=-1$ ta thấy $f''(1) \lt  0$, do đó hàm số đạt cực đại tại $x_0=1$, loại. Khi $m=3$ ta thấy $f''(1) \gt  0$, do đó hàm số đạt cực tiểu tại $x_0=1$, nhận.
+$f'(x)=m^2-3-\dfrac{2m}x$, $f''(x)=\dfrac{2m}{x^2}$.
+
+$f'(1)=0$ khi $m^2-2m-3=0$, tức là $m=-1$ hoặc $m=3$.
+\begin{itemize}
+\item $m=-1$: $f''(1)=-2<0$, hàm số đạt cực đại tại $x_0=1$, loại.
+\item $m=3$: $f''(1)=6>0$, hàm số đạt cực tiểu tại $x_0=1$, nhận.
+\end{itemize}
 }
 \end{ex}
 
@@ -106,7 +112,9 @@ Các khoảng đồng biến của hàm số $y=x^4-8x^2-4$ là
 {$(-\infty;-2)$ và $(0;2)$}
 {\True $(-2;0)$ và $(2;+\infty)$}
 \loigiai{
-Ta có tập xác định của hàm số là $\mathscr{D}=\mathbb{R}$ và $y'=4x^3-16x$ nên $y'=0\Leftrightarrow hoặc{&x=0 &x=-2 &x=2.}$ Khi đó $y'\ge 0\Leftrightarrow 4x^3-16x\ge 0\Leftrightarrow hoặc{&x\ge 0 &-2\le x\le 0.}$ Vậy hàm số đồng biến trên các khoảng $(-2;0)$ và $(2;+\infty)$.
+Tập xác định $\mathbb{R}$. $y'=4x^3-16x=4x(x^2-4)$, $y'=0$ khi $x=0$, $x=2$, $x=-2$.
+
+$y'>0$ khi $-2<x<0$ hoặc $x>2$. Vậy hàm số đồng biến trên các khoảng $(-2;0)$ và $(2;+\infty)$.
 }
 \end{ex}
 

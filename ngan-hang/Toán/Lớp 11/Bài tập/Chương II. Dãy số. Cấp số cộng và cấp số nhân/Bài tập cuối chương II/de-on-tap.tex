@@ -1,0 +1,500 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài tập cuối chương II
+% Số câu: 28
+% Nguồn: tuyển chọn từ bài tập của các bài trong chương
+
+\section{Đề ôn tập chương II}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\begin{ex}
+	% ID: T11C2B5-D1-17-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ với $\heva{&u_{1}=5\\&u_{n+1}=u_{n}+n}$. Số hạng tổng quát $u_{n}$ của dãy số là số hạng nào dưới đây?
+	\choice
+	{$u_{n}=\dfrac{(n-1)n}{2}$}
+	{\True $u_{n}=5+\dfrac{(n-1)n}{2}$}
+	{$u_{n}=5+\dfrac{(n+1)n}{2}$}
+	{$u_{n}=5+\dfrac{(n+1)(n+2)}{2}$}
+	\loigiai{
+		Ta có $u_{n}=5+1+2+3+...+n-1$ $=5+\dfrac{n(n-1)}{2}$
+	}
+\end{ex}
+
+%=== Câu 2 ===%
+\begin{ex}
+	% ID: T11C2B6-D2-01-TN
+	% Mức: NB
+	Số hạng đầu $u_{1}$ và công sai $d$ của cấp số cộng $\left(u_{n}\right)$ có $u_{2}=7;u_{3}=4$ là
+	\choice
+	{$u_{1}=1;d=3$}
+	{\True $u_{1}=10;d=-3$}
+	{$u_1=4;d=3$}
+	{$u_{1}=4;d=-3$}
+	\loigiai{
+		Ta có $u_{2}=7;u_{3}=4$ suy ra $d=-3$. từ đó $u_{1}=7-(-3)=10$.
+	}
+\end{ex}
+
+%=== Câu 3 ===%
+\begin{ex}
+	% ID: T11C2B5-D1-22-TN
+	% Mức: NB
+	Cho dãy số $\left(u_{n}\right)$ với $\heva{&u_{n}=-2\\&u_{n+1}=-2-\dfrac{1}{u_{n}}}$. Công thức số hạng tổng quát của dãy số là
+	\choice
+	{$u_{n}=-\dfrac{n-1}{n}$}
+	{$u_{n}=\dfrac{n+1}{n}$}
+	{\True $u_{n}=-\dfrac{n+1}{n}$}
+	{$u_{n}=-\dfrac{n}{n+1}$}
+	\loigiai{
+		Ta có $u_{1}=-\dfrac{3}{2};u_{2}=-\dfrac{4}{3};u_{3}=-\dfrac{5}{4}$; … suy ra được $u_{n}=-\dfrac{n+1}{n}$.
+	}
+\end{ex}
+
+%=== Câu 4 ===%
+\begin{ex}
+	% ID: T11C2B5-D2-26-TN
+	% Mức: NB
+	Xét tính bị chặn của dãy số $u_{n}=3n-1$, ta thu được kết quả
+	\choice
+	{Dãy số bị chặn}
+	{Dãy số không bị chặn}
+	{Dãy số bị chặn trên}
+	{\True Dãy số bị chặn dưới}
+	\loigiai{
+		Ta có $u_{n}\ge2,\forall n\Rightarrow\left(u_{n}\right)$ bị chặn dưới; dãy $\left(u_{n}\right)$ không bị chặn trên.
+	}
+\end{ex}
+
+%=== Câu 5 ===%
+\begin{ex}
+	% ID: T11C2B5-D4-08-TN
+	% Mức: NB
+	Dãy số $\left(u_{n}\right)$ được xác định như sau $\heva{&u_{1}=1,u_{2}=2\\&u_{n}=u_{n-1}+2u_{n-2}\ \ (n\ge3)}$. Giá trị $u_{5}$ là
+	\choice
+	{$u_{5}=5$}
+	{\True $u_{5}=16$}
+	{$u_{5}=29$}
+	{$u_{5}=15$}
+	\loigiai{
+		$u_3=2+2\cdot1=4$; $u_4=4+2\cdot2=8$; $u_5=8+2\cdot4=16$.
+	}
+\end{ex}
+
+%=== Câu 6 ===%
+\begin{ex}
+	% ID: T11C2B7-D1-11-TN
+	% Mức: NB
+	Cho cấp số nhân có $u_{1}<0$ và công bội $q<0$. Trong các nhận xét sau, nhận xét nào đúng?
+	\choice
+	{$u_{n}<0$ với mọi $n$}
+	{\True $u_{n}<0$ với mọi $n$ lẻ và $u_{n}>0$ với mọi $n$ chẵn}
+	{$u_{n}>0$ với mọi $n$}
+	{$u_{n}<0$ với mọi $n$ chẵn và $u_{n}>0$ với mọi $n$ lẻ}
+	\loigiai{
+		Vì $u_{1}<0;q<0\Rightarrow u_{2}=u_{1}\cdot q>0;$ $u_{3}=u_{1}\cdot q^{2}<0$
+
+		Hay $u_{2n}=u_{1}\cdot q^{2n-1}>0;$ $u_{2n+1}=u_{1}\cdot q^{2n}<0$
+	}
+\end{ex}
+
+%=== Câu 7 ===%
+\begin{ex}
+	% ID: T11C2B7-D4-01-TN
+	% Mức: NB
+	Trong các dãy số dưới đây, dãy số nào là cấp số nhân?
+	\choice
+	{Dãy số $\left(x_{n}\right)$, với $x_{n}=n^{2}$}
+	{\True Dãy số $\left(y_{n}\right)$, với $y_{n}=\left(\sqrt{5}\right)^{2n-3}$}
+	{Dãy số $\left(z_{n}\right)$, với $z_{n}=\dfrac{2}{n}$}
+	{Dãy số $\left(w_{n}\right)$, với $w_{n}=\dfrac{3^{n}+1}{3^{n+1}}$}
+	\loigiai{
+		$\dfrac{y_{n+1}}{y_n}=\dfrac{(\sqrt5)^{2n-1}}{(\sqrt5)^{2n-3}}$ $=(\sqrt5)^2=5$ không đổi nên $(y_n)$ là cấp số nhân với công bội $q=5$.
+	}
+\end{ex}
+
+%=== Câu 8 ===%
+\begin{ex}
+	% ID: T11C2B7-D3-33-TN
+	% Mức: TH
+	Cho bốn số $a$, $b$, $c$, $d$ theo thứ tự đó tạo thành cấp số nhân với công bội khác 1. Biết tổng ba số hạng đầu bằng $\dfrac{148}{9}$, đồng thời theo thứ tự đó chúng lần lượt là số hạng thứ nhất, thứ tư và thứ tám của một cấp số cộng. Giá trị biểu thức $T=a-b+c-d$ là
+	\choice
+	{$T=\dfrac{101}{27}$}
+	{$T=\dfrac{100}{27}$}
+	{\True $T=-\dfrac{100}{27}$}
+	{$T=-\dfrac{101}{27}$}
+	\loigiai{
+		Ta có $\heva{&ac=b^{2}\\&bd=c^{2}\\&a+b+c=\dfrac{148}{9}}$
+
+		$\begin{array}{c}(1)\\(2)\\(3)\end{array}$
+
+		Cấp số cộng có $u_{1}=a, u_{4}=b, u_{8}=c$. Gọi $x$ là công sai của cấp số cộng. Vì cấp số nhân có công bội khác 1 nên $x\ne0$
+
+		Ta có $\heva{&b=a+3x\\&c=a+7x}$
+
+		(4)
+
+		Từ (1) và (4) suy ra $a(a+7x)=(a+3x)^{2}$ $\Leftrightarrow ax-9x^{2}=0$
+
+		Do $x\ne0$ nên $a=9x$
+
+		Từ (3) và (4), suy ra $3a+10x=\dfrac{148}{9}$
+
+		Do đó $\heva{&a=4\\&x=\dfrac{4}{9}}\Rightarrow\heva{&b=\dfrac{16}{3}\\&c=\dfrac{64}{9}\\&d=\dfrac{256}{27}}$
+
+		Vậy $T=a-b+c-d=\dfrac{-100}{27}$
+	}
+\end{ex}
+
+%=== Câu 9 ===%
+\begin{ex}
+	% ID: T11C2B5-D2-14-TN
+	% Mức: TH
+	Cho dãy số $\left(a_{n}\right)$ được xác định bởi $\heva{&a_{1}=1;a_{2}=2\\&a_{n+2}-a_{n+1}-a_{n}=0}$. Phát biểu nào dưới đây về dãy số $\left(a_{n}\right)$ là đúng?
+	\choice
+	{Dãy số $\left(a_{n}\right)$ không tăng, không giảm}
+	{Dãy số $\left(a_{n}\right)$ là một dãy giảm}
+	{\True Dãy số $\left(a_{n}\right)$ là một dãy tăng}
+	{Dãy số $\left(a_{n}\right)$ là một dãy không tăng}
+	\loigiai{
+		Nhận xét: Mỗi số hạng thứ ba trở đi luôn bằng tổng của hai số đứng ngay trước nó. Đồng thời số hạng đầu tiên và số hạng thứ hai của dãy là các số dương nên dễ thấy dãy số là một dãy tăng.
+	}
+\end{ex}
+
+%=== Câu 10 ===%
+\begin{ex}
+	% ID: T11C2B7-D1-17-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$ là một cấp số nhân với $u_{n}\ne0,n\in\mathbb{N}^{*}$. Dãy số nào sau đây không phải là cấp số nhân?
+	\choice
+	{$u_{1};u_{3};u_{5}$;}
+	{$3u_{1};3u_{2};3u_{3}$;}
+	{$\dfrac{1}{u_{1}};\dfrac{1}{u_{2}};\dfrac{1}{u_{3}}$;}
+	{\True $u_{1}+1;u_{2}+1;u_{3}+1$;}
+	\loigiai{
+		Dãy $u_{1};u_{3};u_{5}$;... là cấp số nhân công bội $q^{2}$
+
+		Dãy $3u_{1};3u_{2};3u_{3}$;... là cấp số nhân công bội $3q$
+
+		Dãy $\dfrac{1}{u_{1}};\dfrac{1}{u_{2}};\dfrac{1}{u_{3}}$;... là cấp số nhân công bội $\dfrac{1}{q}$
+
+		Dãy $u_{1}+1;u_{2}+1;u_{3}+1$;... không phải là cấp số nhân
+	}
+\end{ex}
+
+%=== Câu 11 ===%
+\begin{ex}
+	% ID: T11C2B7-D3-28-TN
+	% Mức: TH
+	Người ta thiết kế một cái tháp gồm 11 tầng. Diện tích bề mặt trên của mỗi tầng bằng nửa diện tích mặt trên của tầng ngay bên dưới và diện tích mặt trên của tầng 1 bằng nửa diện tích đế tháp. Biết diện tích đáy tháp là $12\,288m^{2}$, diện tích mặt trên cùng bằng
+	\choice
+	{$8m^{2}$}
+	{\True $6m^{2}$}
+	{$12m^{2}$}
+	{$10m^{2}$}
+	\loigiai{
+		Ta nhận thấy diện tích các mặt trên của mỗi tầng lập thành 1 cấp số nhân với công bội $q=\dfrac{1}{2}$
+
+		Số hạng đầu $u_{1}=12\,288$. Khi đó mặt trên cùng tầng 11 ứng với $u_{12}$
+
+		Do đó $u_{12}=u_{1}\cdot q^{11}$ $=12\,288\cdot\left(\dfrac{1}{2}\right)^{11}=6$
+	}
+\end{ex}
+
+%=== Câu 12 ===%
+\begin{ex}
+	% ID: T11C2B7-D2-42-TN
+	% Mức: TH
+	Cho cấp số nhân có $u_{1}=-1;u_{6}=0{,}00001$. Khi đó công bội $q$ và số hạng tổng quát là
+	\choice
+	{$q=\dfrac{1}{10},u_{n}=\dfrac{-1}{10^{n-1}}$}
+	{$q=-\dfrac{1}{10},u_{n}=-10^{n-1}$}
+	{$q=-\dfrac{1}{10},u_{n}=\dfrac{1}{10^{n-1}}$}
+	{\True $q=-\dfrac{1}{10},u_{n}=\dfrac{(-1)^{n}}{10^{n-1}}$}
+	\loigiai{
+$u_6=u_1q^5$ nên $q^5=-0{,}00001$, suy ra $q=-\dfrac1{10}$.
+
+$u_n=u_1q^{n-1}=-\left(-\dfrac1{10}\right)^{n-1}$ $=\dfrac{(-1)^n}{10^{n-1}}$.
+}
+\end{ex}
+
+%=== Câu 13 ===%
+\begin{ex}
+	% ID: T11C2B6-D3-31-TN
+	% Mức: TH
+	Ngày thứ nhất cửa hàng bán được 10 cốc nước mía, ngày sau bán nhiều hơn ngày hôm trước đó 1 cốc nước mía. Hỏi ngày thứ 10 cửa hàng sẽ bán được bao nhiêu cốc nước mía?
+	\choice
+	{15 cốc}
+	{17 cốc}
+	{\True 19 cốc}
+	{21 cốc}
+	\loigiai{
+		Số cốc nước bán được trong các ngày lập thành một cấp số cộng với công sai $d=1$.
+
+		Số cốc nước bán trong ngày thứ 10 là $u_{10}=u_{1}+9d=10+9\cdot1=19$.
+	}
+\end{ex}
+
+%=== Câu 14 ===%
+\begin{ex}
+	% ID: T11C2B5-D2-17-TN
+	% Mức: TH
+	Cho dãy số $\left(u_{n}\right)$, biết $u_{n}=n\cdot\cos n$. Trong các phát biểu sau, có bao nhiêu phát biểu đúng?
+
+	(1). $\left(u_{n}\right)$ là dãy số tăng.
+
+	(2). $\left(u_{n}\right)$ là dãy số bị chặn dưới.
+
+	(3) $\forall n\in \mathbb{N}^{*}:u_{n}\le n$.
+	\choice
+	{0}
+	{\True 1}
+	{2}
+	{3}
+	\loigiai{
+		Vì $\cos n\le1$ nên $u_{n}<n$. Phát biểu (3) đúng.
+
+		Dãy không tăng, không giảm và không bị chặn dưới.
+
+		Vậy có 1 phát biểu đúng trong 3 phát biểu đã cho.
+	}
+\end{ex}
+
+%=== Câu 15 ===%
+\begin{ex}
+	% ID: T11C2B6-D3-19-TN
+	% Mức: TH
+	Số đo các góc của một tứ giác lồi lập thành một cấp số cộng và góc lớn nhất gấp 5 lần góc nhỏ nhất. Số đo góc nhỏ nhất bằng
+	\choice
+	{$25^\circ$}
+	{\True $30^\circ$}
+	{$45^\circ$}
+	{$35^\circ$}
+	\loigiai{
+		Gọi góc nhỏ nhất là $x$, ta có bốn góc là $x, x+d, x+2d, x+3d$ (với $d$ là công sai).
+
+		Ta có hệ $\heva{&x+(x+d)+(x+2d)+(x+3d)=360^\circ\\&x+3d=5x}$
+
+		Giải hệ ta tìm được $x=30^\circ$.
+	}
+\end{ex}
+
+%=== Câu 16 ===%
+\begin{ex}
+	% ID: T11C2B6-D3-25-TN
+	% Mức: VD
+	Cho $x_{1},x_{2}$ là nghiệm của phương trình $x^{2}-3x+a=0$ và $y_{1},y_{2}$ là nghiệm của phương trình $x^{2}-11x-b=0$. Nếu $x_{1},x_{2},y_{1},y_{2}$ theo thứ tự lập thành một cấp số cộng thì tích ab có giá trị là
+	\choice
+	{$ab=-1$}
+	{\True $ab=-\dfrac{585}{8}$}
+	{$ab=\dfrac{585}{8}$}
+	{$ab=54$}
+	\loigiai{
+		Phương trình $x^{2}-3x+a=0$ (có 2 nghiệm khi $a\ge\dfrac{9}{4}$).
+
+		Theo định lý Vi-ét, ta có $\heva{&x_{1}+x_{2}=3\\&x_{1}\cdot x_{2}=a}$.
+
+		Phương trình $x^{2}-11x-b=0$ (có 2 nghiệm khi $b\le\dfrac{-121}{4}$).
+
+		Theo định lý Vi-ét, ta có $\heva{&y_{1}+y_{2}=11\\&y_{1}\cdot y_{2}=-b}$.
+
+		Theo bài ra $x_{1},x_{2},y_{1},y_{2}$ theo thứ tự lập thành một cấp số cộng với công sai là $d$ nên
+
+		$\heva{&2x_{1}+d=3\\&2x_{1}+5d=11}\Leftrightarrow\heva{&x_{1}=\dfrac{1}{2}\\&d=2}$.
+
+		Suy ra $a\cdot b=-\dfrac{1}{2}\cdot\dfrac{5}{9}\cdot\dfrac{9}{2}\cdot\dfrac{13}{2}=-\dfrac{585}{8}$.
+	}
+\end{ex}
+
+%=== Câu 17 ===%
+\begin{ex}
+	% ID: T11C2B6-D3-11-TN
+	% Mức: VD
+	Phương trình $x^{4}-10x^{2}+m=0$ có 4 nghiệm phân biệt lập thành một cấp số cộng. Khi đó $m$ thuộc khoảng nào sau đây?
+	\choice
+	{$m\in(0;5)$}
+	{\True $m\in(5;15)$}
+	{$m\in(-25;0)$}
+	{$m\in(15;25)$}
+	\loigiai{
+		$x^{4}-10x^{2}+m=0\cdot(1)$
+
+		Đặt $t=x^{2},t\ge0$, phương trình (1) trở thành $t^{2}-10t+m=0\cdot(2)$
+
+		Phương trình (1) có 4 nghiệm là 4 số hạng liên tiếp của một cấp số cộng khi và chỉ khi phương trình (2) có 2 nghiệm dương phân biệt thỏa mãn $t_{2}=9t_{1}\left({}^{*}\right),\left(t_{2}>t_{1}\right)$.
+
+		Điều kiện phương trình (2) có 2 nghiệm dương phân biệt $\heva{&\Delta'=25-m>0\\&P=m>0\\&S=10>0}\Leftrightarrow0<m<25$.
+
+		Theo định lý Vi-ét $\heva{&t_{2}+t_{1}=10 \left({}^{**}\right)\\&t_{2}\cdot t_{1}=m \left({}^{***}\right)}$.
+
+		Từ $\left({}^{*}\right)$ và $\left({}^{**}\right)$ suy ra $t_{1}=1,t_{2}=9$ thế vào $\left({}^{***}\right)$ ta được $m=9$ (nhận).
+	}
+\end{ex}
+
+%=== Câu 18 ===%
+\begin{ex}
+	% ID: T11C2B6-D3-33-TN
+	% Mức: VD
+	Tổng tất cả các giá trị $m$ để phương trình $x^{4}-2(m+1)x^{2}+2m+1=0$ có bốn nghiệm phân biệt lập thành một cấp số cộng là
+	\choice
+	{$-\dfrac{40}{9}$}
+	{$\dfrac{40}{9}$}
+	{$-\dfrac{32}{9}$}
+	{\True $\dfrac{32}{9}$}
+	\loigiai{
+		Đặt $t=x^{2},t\ge0$, ta thu được phương trình $t^{2}-2(m+1)t+2m+1=0\cdot(2)$
+
+		Điều kiện để phương trình ban đầu có bốn nghiệm phân biệt là phương trình (2) có hai nghiệm dương $t_{1},t_{2} \left(t_{1}<t_{2}\right)$ hay $\heva{&m\ne0\\&m>-\dfrac{1}{2}}$.
+
+		Khi đó bốn nghiệm là $-\sqrt{t_{2}},-\sqrt{t_{1}},\sqrt{t_{1}},\sqrt{t_{2}}$.
+
+		Điều kiện để bốn nghiệm trên lập thành cấp số cộng là $\sqrt{t_{2}}-\sqrt{t_{1}}=2\sqrt{t_{1}}$ hay $t_{2}=9t_{1}$.
+
+		Kết hợp định lý Vi-ét tìm được $m=4,m=-\dfrac{4}{9}$.
+
+		Từ đó suy ra tổng các giá trị của $m$ bằng $\dfrac{32}{9}$.
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 19 ===%
+\begin{ex}
+% Mức: NB
+Cho dãy số $(u_n)$ với $u_n=3\cdot2^n$.
+\choiceTF
+{\True $(u_n)$ là cấp số nhân.}
+{Số hạng đầu $u_1=3$.}
+{\True Công bội $q=2$.}
+{\True $u_5=96$.}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac{u_{n+1}}{u_n}=\dfrac{3\cdot2^{n+1}}{3\cdot2^n}=2$ không đổi.
+\item $u_1=3\cdot2=6$.
+\item $q=\dfrac{u_{n+1}}{u_n}=2$.
+\item $u_5=3\cdot2^5=96$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 20 ===%
+\begin{ex}
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_1=2$ và $u_{n+1}=2u_n-1$ với mọi $n\ge1$.
+\choiceTF
+{\True $u_2=3$.}
+{$u_3=6$.}
+{\True $u_n=2^{n-1}+1$ với mọi $n\ge1$.}
+{\True $u_{10}=513$.}
+\loigiai{
+\begin{itemchoice}
+\item $u_2=2u_1-1=2\cdot2-1=3$.
+\item $u_3=2u_2-1=2\cdot3-1=5$.
+\item $u_{n+1}-1=2(u_n-1)$ và $u_1-1=1$ nên $u_n-1=2^{n-1}$.
+\item $u_{10}=2^9+1=513$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 21 ===%
+\begin{ex}
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_n=\dfrac{2n+1}{n+2}$.
+\choiceTF
+{\True $u_1=1$.}
+{\True $u_3=\dfrac75$.}
+{Dãy số $(u_n)$ là dãy số giảm.}
+{\True Dãy số $(u_n)$ bị chặn trên bởi $2$.}
+\loigiai{
+\begin{itemchoice}
+\item $u_1=\dfrac{2+1}{1+2}=1$.
+\item $u_3=\dfrac{6+1}{3+2}=\dfrac75$.
+\item $u_n=2-\dfrac3{n+2}$. Khi $n$ tăng thì $\dfrac3{n+2}$ giảm nên $u_n$ tăng.
+\item $u_n=2-\dfrac3{n+2}\lt 2$ với mọi $n\ge1$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\begin{ex}
+% Mức: VD
+Một rạp hát có $20$ hàng ghế. Hàng đầu có $15$ ghế, mỗi hàng sau nhiều hơn hàng liền trước $2$ ghế.
+\choiceTF
+{\True Hàng thứ hai có $17$ ghế.}
+{Hàng cuối cùng có $55$ ghế.}
+{\True Rạp hát có tất cả $680$ ghế.}
+{\True Hàng có $35$ ghế là hàng thứ $11$.}
+\loigiai{
+\begin{itemchoice}
+\item $15+2=17$.
+\item $u_{20}=15+19\cdot2=53$.
+\item $S_{20}=\dfrac{20(15+53)}2=680$.
+\item $15+2(n-1)=35$ $\Leftrightarrow n=11$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 23 ===%
+\begin{ex}
+% Mức: NB
+Cho cấp số cộng $(u_n)$ có $u_1=5$ và công sai $d=-2$. Tính $u_{15}$.
+\shortans{-23}
+\loigiai{
+$u_{15}=5+14\cdot(-2)=-23$.
+}
+\end{ex}
+
+%=== Câu 24 ===%
+\begin{ex}
+% Mức: NB
+Cho cấp số cộng $(u_n)$ có $u_1=4$ và $u_6=19$. Tìm công sai của cấp số cộng.
+\shortans{3}
+\loigiai{
+$u_6=u_1+5d$ nên $d=\dfrac{19-4}5=3$.
+}
+\end{ex}
+
+%=== Câu 25 ===%
+\begin{ex}
+% Mức: TH
+Tìm số dương $x$ để ba số $4$; $x$; $25$ theo thứ tự lập thành cấp số nhân.
+\shortans{10}
+\loigiai{
+$x^2=4\cdot25=100$ và $x\gt 0$ nên $x=10$.
+}
+\end{ex}
+
+%=== Câu 26 ===%
+\begin{ex}
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_n=\dfrac{3n+2}{n+1}$. Số $\dfrac{35}{12}$ là số hạng thứ mấy của dãy số?
+\shortans{11}
+\loigiai{
+$\dfrac{3n+2}{n+1}=\dfrac{35}{12}$ $\Leftrightarrow36n+24=35n+35$ $\Leftrightarrow n=11$.
+}
+\end{ex}
+
+%=== Câu 27 ===%
+\begin{ex}
+% Mức: VD
+Tìm giá trị nhỏ nhất trong các số hạng của dãy số $(u_n)$ với $u_n=n^2-8n+20$.
+\shortans{4}
+\loigiai{
+$u_n=(n-4)^2+4\ge4$. Dấu bằng xảy ra khi $n=4$.
+}
+\end{ex}
+
+%=== Câu 28 ===%
+\begin{ex}
+% Mức: VD
+Một ô tô mới có giá $800$ triệu đồng, mỗi năm giá trị giảm $10\%$ so với năm trước. Sau $3$ năm, giá trị của ô tô là bao nhiêu triệu đồng (làm tròn đến hàng đơn vị)?
+\shortans{583}
+\loigiai{
+Giá trị sau $n$ năm là $800\cdot0{,}9^n$. Sau $3$ năm: $800\cdot0{,}9^3=583{,}2\approx583$ (triệu đồng).
+}
+\end{ex}

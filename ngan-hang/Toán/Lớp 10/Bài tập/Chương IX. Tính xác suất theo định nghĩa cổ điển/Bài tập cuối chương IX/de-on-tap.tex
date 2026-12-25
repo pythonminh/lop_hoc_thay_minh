@@ -1,0 +1,427 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IX. Tính xác suất theo định nghĩa cổ điển
+% Bài: Bài tập cuối chương IX
+% Số câu: 28
+% Nguồn: tuyển chọn từ bài tập của các bài trong chương
+
+\section{Đề ôn tập chương IX}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+%=== Câu 1 ===%
+\begin{ex}
+% Mức: NB
+Gieo một con xúc xắc. Biến cố $A$: “Số chấm nhỏ hơn $3$”. Tập hợp mô tả $A$ là
+\choice
+{$\{1;2;3\}$}
+{$\{3\}$}
+{\True $\{1;2\}$}
+{$\{4;5;6\}$}
+\loigiai{
+Các số chấm nhỏ hơn $3$ là $1$ và $2$.
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\begin{ex}
+% Mức: NB
+Biến cố đối của biến cố $A$ là $\overline A$. Công thức nào sau đây đúng?
+\choice
+{\True $P(\overline A)=1-P(A)$}
+{$P(\overline A)=P(A)$}
+{$P(\overline A)=1+P(A)$}
+{$P(\overline A)=-P(A)$}
+\loigiai{
+Tổng xác suất của hai biến cố đối nhau bằng $1$.
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\begin{ex}%[0D0H1-3]
+	Gieo ngẫu nhiên một con súc sắc $6$ mặt cân đối và đồng chất liên tiếp $3$ lần thì số phần tử của không gian mẫu là
+	\choice
+	{$6$}
+	{\True $216$}
+	{$18$}
+	{$36$}
+	\loigiai{Số cách thỏa mãn bài toán là $6^3=216$ cách.}
+\end{ex}
+
+%=== Câu 4 ===%
+\begin{ex}%[0D0N2-5]
+	Từ một hộp chứa $11$ quả cầu màu đỏ và $4$ quả cầu màu xanh, lấy ngẫu nhiên đồng thời $3$ quả cầu. Xác suất để lấy được $3$ quả cầu màu xanh bằng
+	\choice
+	{$\dfrac{4}{165}$}
+	{\True $\dfrac{4}{455}$}
+	{$\dfrac{33}{91}$}
+	{$\dfrac{24}{455}$}
+	\loigiai{Gọi $\Omega$ là không gian mẫu.\\
+		Số phần tử của không gian mẫu là $n(\Omega)=\mathrm{C}_{15}^3=455$.\\
+		Gọi $A$ là biến cố “lấy được 3 quả cầu màu xanh”.\\ Số phần tử của biến cố $A$ là $n(A)=\mathrm{C}_4^3=4$.\\
+		Vây xác suất của biến cố $A$ là $\mathrm{P}(A)=\dfrac{4}{455}$.
+	}
+\end{ex}
+
+%=== Câu 5 ===%
+\begin{ex}%[0D0N2-5]
+	Gieo một đồng xu cân đối và đồng chất liên tiếp hai lần. Tính xác suất để cả hai lần gieo đều được mặt sấp.
+	\choice
+	{\True $\dfrac{1}{4}$}
+	{$\dfrac{1}{6}$}
+	{$\dfrac{1}{8}$}
+	{$\dfrac{1}{2}$}
+	\loigiai{Gọi $\Omega$ là không gian mẫu.\\
+		Số phần tử của không gian mẫu là $n(\Omega)=2\cdot2=4$.\\
+		Gọi $A$ là biến cố “cả hai lần gieo đều mặt sấp”. 
+		\\Số phần tử của biến cố $A$ là $n(A)=1$.\\
+		Vậy xác suất của biến cố $A$ là $\mathrm{P}(A)=\dfrac{n(A)}{n(\Omega)}=\frac{1}{4}$.}
+\end{ex}
+
+%=== Câu 6 ===%
+\begin{ex}
+% Mức: TH
+Gia đình có $3$ người con. Giả sử khả năng sinh con trai, con gái như nhau. Xác suất để có đúng $2$ con gái là
+\choice
+{$\dfrac14$}
+{\True $\dfrac38$}
+{$\dfrac12$}
+{$\dfrac23$}
+\loigiai{
+Sơ đồ hình cây có $8$ kết quả, trong đó $3$ kết quả có đúng $2$ con gái.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\begin{ex}%[0D0N2-1]
+	Trong một phép thử ngẫu nhiên, xác suất của biến cố chắc chắn bằng
+	\choice
+	{$\dfrac{1}{3}$}
+	{$0$}
+	{$\dfrac{1}{2}$}
+	{\True $1$}
+	\loigiai{
+	Biến cố chắc chắn là biến cố $\Omega$ có $P(\Omega)=1$.
+	}
+\end{ex}
+
+%=== Câu 8 ===%
+\begin{ex}
+% Mức: TH
+Một hộp có $5$ bi xanh và $3$ bi đỏ. Lấy ngẫu nhiên $2$ bi. Xác suất để hai bi khác màu là
+\choice
+{$\dfrac{13}{28}$}
+{$\dfrac{15}{56}$}
+{\True $\dfrac{15}{28}$}
+{$\dfrac38$}
+\loigiai{
+$\dfrac{5\cdot3}{C_8^2}=\dfrac{15}{28}$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\begin{ex}%[0D0N1-3]
+		Xét phép thử tung con súc sắc $6$ mặt hai lần. Số phần tử của biến cố $C\colon$ “Số chấm xuất hiện ở lần một lớn hơn số chấm xuất hiện ở lần hai ” là
+		\choice
+		{$14$}
+		{\True $15$}
+		{$16$}
+		{$17$}
+		\loigiai{
+			Các cặp $(i,j);i>j$ là 
+			$(2,1)$; $(3,1)$; $(3,2)$; $(4,1)$; $(4,2)$; $(4,3)$; $(5,1)$; $(5,2)$; $(5,3)$; $(5,4)$; $(6,1)$; $(6,2)$; $(6,3)$; $(6,4)$; $(6,5)$.\\
+			Vậy $n(C)=15$.
+		}
+\end{ex}
+
+%=== Câu 10 ===%
+\begin{ex}%[0D0N2-5]
+	Một đoàn đại biểu gồm $5$ người được chọn ra từ một tổ gồm $8$ nam và $7$ nữ để tham dự hội nghị. Xác suất để chọn được đoàn đại biểu có đúng $2$ người nữ là
+	\choice
+	{\True $\dfrac{56}{143}$}
+	{$\dfrac{140}{429}$}
+	{$\dfrac{1}{143}$}
+	{$\dfrac{28}{715}$}
+	\loigiai{Gọi $\Omega$ là không gian mẫu.\\
+		Số phần tử của không gian mẫu là $n(\Omega)=\mathrm{C}_{15}^5$.\\
+		Gọi $A$ là biến cố “Chọn được đoàn đại biểu có đúng 2 người nữ”. \\
+		Số phần tử của biến cố $A$ là $n(A)=\mathrm{C}_7^2 \cdot \mathrm{C}_8^3 $.\\
+		Vậy xác suất cần tìm là $\mathrm{P}(A)=\dfrac{n(A)}{n(\Omega)}=\dfrac{56}{143}$.}
+\end{ex}
+
+%=== Câu 11 ===%
+\begin{ex}%[0D0N1-1]
+	Hai người độc lập nhau ném bóng vào rổ (biết rằng mỗi người ném bóng vào rổ của mình). Gọi $A$ là biến cố “Cả hai người không ném trúng bóng vào rổ”. Gọi $B$ là biến cố “Có ít nhất một người ném trúng bóng vào rổ”. Khẳng định nào sau đây đúng?
+	\choice
+	{$A$ và $B$ là hai biến cố chắc chắn}
+	{$A$ và $B$ là hai biến cố không thể}
+	{\True $A$ và $B$ là hai biến cố đối nhau}
+	{$A$ và $B$ là hai biến cố xung khắc và không phải đối nhau}
+	\loigiai{
+	Ta thấy $A$ và $B$ là hai biến cố đối nhau.
+	}
+\end{ex}
+
+%=== Câu 12 ===%
+\begin{ex}%[0D0N2-5]
+	Lấy ngẫu nhiên $3$ bi từ một hộp chứa $4$ bi đỏ và $5$ bi vàng. Tính xác suất để $3$ bi lấy ra có ít nhất một bi đỏ.
+	\choice
+	{$\dfrac{3}{4}$}
+	{$\dfrac{10}{21}$}
+	{$\dfrac{2}{7}$}
+	{\True $\dfrac{37}{42}$}				
+	\loigiai{Gọi $\Omega$ là không gian mẫu.\\				
+		Số phần tử của không gian mẫu là $n(\Omega)=\mathrm{C}_9^3=84$.\\
+		Số phần tử của biến cố $A$ là $n(A)=\mathrm{C}_4^3+\mathrm{C}_4^2 \mathrm{C}_5^1+\mathrm{C}_4^1 \mathrm{C}_5^2$ $=74$. 
+		\\Xác suất để 3 bi được chọn có ít nhất 1 bi đỏ là $\mathrm{P}(A)=\dfrac{n(A)}{n(\Omega)}=\dfrac{74}{84}=\dfrac{37}{42}$.}
+\end{ex}
+
+%=== Câu 13 ===%
+\begin{ex}
+% Mức: TH
+Rút ngẫu nhiên một lá bài từ bộ bài $52$ lá. Xác suất rút được lá át là
+\choice
+{$\dfrac1{52}$}
+{\True $\dfrac1{13}$}
+{$\dfrac14$}
+{$\dfrac1{12}$}
+\loigiai{
+Có $4$ lá át: $\dfrac4{52}=\dfrac1{13}$.
+}
+\end{ex}
+
+%=== Câu 14 ===%
+\begin{ex}%[0D0N2-5]
+	Trong trò chơi “Hãy chọn giá đúng”\,chiếc kim của bánh xe có thể dừng lại ở $1$ trong $20$ nấc điểm với khả năng như nhau. Tính xác xuất để trong hai lần quay, chiếc kim của bánh xe đó dừng lại ở hai nấc điểm khác nhau.
+	\choice
+	{$\dfrac{1}{20}$}
+	{\True $\dfrac{19}{20}$}
+	{$\dfrac{1}{10}$}
+	{$\dfrac{9}{10}$}
+	\loigiai{Gọi $\Omega$ là không gian mẫu.\\
+		Số phần tử của không gian mẫu là $n(\Omega)=20^2=400$.\\
+		Gọi $A$ là biến cố “trong hai lần quay, chiếc kim của bánh xe đó dừng lại ở hai nấc điểm khác nhau”. \\
+		Số phần tử của biến cố $A$ là $n(A)=\mathrm{A}_{20}^2=380$.\\Vậy xác suất của biến cố $A$ là $\mathrm{P}(A)=\dfrac{n(A)}{n(\Omega)}=\dfrac{380}{400}=\dfrac{19}{20}$.}
+\end{ex}
+
+%=== Câu 15 ===%
+\begin{ex}
+% Mức: TH
+Gieo một con xúc xắc hai lần. Biến cố đối của biến cố “Có ít nhất một lần xuất hiện mặt $6$ chấm” là
+\choice
+{\True “Không lần nào xuất hiện mặt $6$ chấm”}
+{“Cả hai lần xuất hiện mặt $6$ chấm”}
+{“Có đúng một lần xuất hiện mặt $6$ chấm”}
+{“Có nhiều nhất một lần xuất hiện mặt $6$ chấm”}
+\loigiai{
+Phủ định của “có ít nhất một” là “không có”.
+}
+\end{ex}
+
+%=== Câu 16 ===%
+\begin{ex}
+% Mức: TH
+Có hai túi: túi I đựng thẻ số $1$, $2$; túi II đựng thẻ số $1$, $2$, $3$. Rút ngẫu nhiên từ mỗi túi một thẻ. Xác suất để tổng hai số bằng $4$ là
+\choice
+{$\dfrac16$}
+{\True $\dfrac13$}
+{$\dfrac12$}
+{$\dfrac23$}
+\loigiai{
+Có $6$ kết quả, thuận lợi: $(1;3)$, $(2;2)$.
+}
+\end{ex}
+
+%=== Câu 17 ===%
+\begin{ex}
+% Mức: VD
+Một lô hàng có $12$ sản phẩm, trong đó $2$ phế phẩm. Lấy ngẫu nhiên $3$ sản phẩm. Xác suất để có ít nhất một phế phẩm là
+\choice
+{$\dfrac6{11}$}
+{$\dfrac12$}
+{$\dfrac1{22}$}
+{\True $\dfrac5{11}$}
+\loigiai{
+$1-\dfrac{C_{10}^3}{C_{12}^3}=1-\dfrac{120}{220}=\dfrac5{11}$.
+}
+\end{ex}
+
+%=== Câu 18 ===%
+\begin{ex}
+% Mức: VD
+Gieo hai con xúc xắc cân đối. Xác suất để tích số chấm bằng $12$ là
+\choice
+{$\dfrac1{12}$}
+{\True $\dfrac19$}
+{$\dfrac1{18}$}
+{$\dfrac16$}
+\loigiai{
+Có $4$ kết quả: $(2;6)$, $(6;2)$, $(3;4)$, $(4;3)$. Xác suất $\dfrac4{36}=\dfrac19$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 19 ===%
+\begin{ex}%[0D0H1-3]
+	Gọi $S$ là tập hợp các số tự nhiên có ba chữ số. Chọn ngẫu nhiên một số từ tập $S$.
+	\choiceTF
+	{$n\left(\Omega\right)=1000$}
+	{Gọi $A$ là biến cố “Chọn được số tự nhiên có các chữ số đôi một khác nhau”. Khi đó $n\left(A\right)=648$}
+	{Gọi $B$ là biến cố “Chọn được số tự nhiên chia hết cho $5$”. Khi đó $n\left(B\right)=180$}
+	{Gọi $C$ là biến cố “Chọn được số tự nhiên chẵn”. Khi đó $n\left(C\right)=500$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Tập các số tự nhiên có ba chữ số là $\{100; 101; 102; \ldots; 999\}$.\\
+			Số các số tự nhiên có ba chữ số là $n=\dfrac{999-100}{1}+1=900$ (số).\\
+			Vậy $n\left(\Omega\right)=900$.
+			\itemch Gọi số tự nhiên có ba chữ số có dạng $\overline{abc} (a\neq0)$.\\
+			Khi đó 
+			\begin{itemize}
+				\item Chữ số $a$ có $9$ cách chọn.
+				\item Chữ số $b$ có $9$ cách chọn.
+				\item Chữ số $c$ có $9$ cách chọn.
+			\end{itemize}
+			Số các số tự nhiên có ba chữ số khác nhau là \[9\cdot9\cdot8=648 (\text{số}).\]
+			\itemch Tập hợp các số tự nhiên có ba chữ số chia hết cho $5$ là $\{100; 105; 110; \ldots995\}$.\\
+			Khi đó, số các số tự nhiên chia hết cho $5$ là \[n\left(B\right)=\dfrac{995-100}{5}+1=180 (\text{số}).\]
+			\itemch Giả sử số được chọn có dạng $\overrightarrow{abc}$, với $a\neq0$, $c\in\{0; 2; 4; 6; 8\}$.\\
+			Ta có 
+			\begin{itemize}
+				\item Chữ số $a$ có $9$ cách chọn.
+				\item Chữ số $b$ có $10$ cách chọn.
+				\item Chữ số $c$ có $5$ cách chọn.
+			\end{itemize}
+			Khi đó, số các số tự nhiên chẵn có ba chữ số là \[n\left(C\right)=9\cdot10\cdot5=450 (\text{số}).\]
+		\end{itemchoice}
+	}
+\end{ex}
+
+%=== Câu 20 ===%
+\begin{ex}%[0D0H1-2]
+	Xét phép thử $T\colon$ “Gieo một đồng xu cân đối và đồng chất ba lần liên tiếp”.
+	\choiceTF
+	{\True $n\left(\Omega\right)=8$}
+	{\True Gọi $A$ là biến cố “Cả ba lần đều gieo được mặt sấp”. Khi đó $n(A)=1$}
+	{Gọi $B$ là biến cố “Có ít nhất một lần ngửa”. Khi đó $n\left(\overline{B}\right)=4$}
+	{Gọi $C$ là biến cố “Kết quả gieo lần hai và lần ba khác nhau”. Khi đó $n\left(C\right)=4$}
+	\loigiai{
+			\begin{itemchoice}
+					\itemch Ta có $n(\Omega)=2^3=8$.
+					\itemch Ta có $A=\{SSS\}$ nên suy ra $n(A)=1$.
+					\itemch Xét biến cố $\overline{B}\colon$ “Không có lần nào ngửa”. Suy ra $\overline{B}=\{SSS\}$\\
+					Suy ra $n(\overline{B})=1$.
+					\itemch Ta có $C=\{SSN; SNS; NNS; NSN\}$ nên suy ra $n(C)=4$.
+			\end{itemchoice}
+	}
+\end{ex}
+
+%=== Câu 21 ===%
+\begin{ex}
+% Mức: TH
+Một đội văn nghệ có $6$ nam và $5$ nữ. Chọn ngẫu nhiên $4$ bạn đi biểu diễn.
+\choiceTF
+{\True Số cách chọn là $330$.}
+{\True Xác suất chọn được $2$ nam và $2$ nữ là $\dfrac5{11}$.}
+{Xác suất chọn được toàn nam là $\dfrac1{66}$.}
+{\True Xác suất chọn được ít nhất một nữ là $\dfrac{21}{22}$.}
+\loigiai{
+\begin{itemchoice}
+\item $C_{11}^4=330$.
+\item $\dfrac{15\cdot10}{330}=\dfrac5{11}$.
+\item $\dfrac{C_6^4}{330}=\dfrac{15}{330}=\dfrac1{22}$.
+\item $1-\dfrac1{22}$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 22 ===%
+\begin{ex}
+% Mức: VD
+Bạn Hà có $3$ áo (trắng, xanh, vàng), $2$ quần (đen, xanh) và $2$ đôi giày (trắng, đen). Hà chọn ngẫu nhiên một bộ gồm một áo, một quần, một đôi giày.
+\choiceTF
+{\True Có $12$ bộ khác nhau.}
+{\True Xác suất chọn được áo trắng là $\dfrac13$.}
+{\True Xác suất để áo và quần cùng màu xanh là $\dfrac16$.}
+{Xác suất để bộ đồ không có vật nào màu đen là $\dfrac13$.}
+\loigiai{
+\begin{itemchoice}
+\item $3\cdot2\cdot2=12$.
+\item $\dfrac4{12}$.
+\item Có $2$ bộ (giày trắng hoặc đen).
+\item Quần xanh, giày trắng, áo tuỳ ý: $3$ bộ, xác suất $\dfrac14$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 23 ===%
+\begin{ex}%[0D0H1-3]
+	Một hộp chứa $10$ quả bóng được đánh số từ $1$ đến $10$. Hai bạn Bình và An mỗi người lấy ngẫu nhiên một quả từ trong hộp. Số kết quả có lợi cho biến cố $A\colon$ “Tích hai số ghi trên hai quả bóng chia hết cho $3$” là bao nhiêu?
+	\shortans{48}
+	\loigiai{
+		Số kết quả có thể xảy ra của phép thử là $n\left(\Omega\right)=10\cdot9=90$.\\
+		Tập hợp các số chia hết cho $3$ từ $1$ đến $10$ là $\{3; 6; 9\}$
+		Xét biến cố $\overline{A}\colon$ “Tích hai số trên hai quả bóng không chia hết cho $3$”.\\
+		Khi đó $n\left(\overline{A}\right)=7\cdot6=42$.\\
+		Suy ra $n\left(A\right)=n\left(\Omega\right)-n\left(\overline{A}\right)$ $=90-42=48$.
+	}
+\end{ex}
+
+%=== Câu 24 ===%
+\begin{ex}%[0D0V1-3]
+	Một nhóm gồm $4$ bạn Mạnh, Dũng, Hoa và Lan được xếp ngẫu nhiên vào một hàng ghế dài. Kí hiệu $MDHL$ là cách sắp xếp các bạn theo thứ tự Mạnh, Dũng, Hoa, Lan. Số phần kết quả có lợi của biến cố $A\colon$ “Xếp hai nam ngồi cạnh nhau là
+	\shortans{50}
+	\loigiai{
+		Ta đánh số ghế theo tứ tự $1$, $2$, $3$, $4$.\\
+		Khi đó, hai bạn ngồi cạnh nhau sẽ tương ứng với các vị trí $(1; 2)$ hoặc $(2; 3)$ hoặc $(3; 4)$.\\
+		Coi hai bạn nam ngồi cạnh nhau là một vị trí, khi đó số cách sắp xếp vị trí cho hai bạn nam là $3!=6$.\\
+		Số cách sắp xếp hai bạn nam vào hai vị trí cạnh nhau là $2!=2$.\\
+		Khi đó số cách sắp xếp thỏa mãn đề bài là $2\cdot6=12$ (cách).
+	}
+\end{ex}
+
+%=== Câu 25 ===%
+\begin{ex}%[0D0H2-7]
+	Chọn ngẫu nhiên $2$ số trong tập hợp $X=\{1 ; 2 ; 3 ; \ldots ; 50\}$. Tính xác suất để hai số được chọn là số chẵn.(kết quả làm tròn đến hàng phần trăm)
+	\par\shortans[oly]{$0{,}24$}
+	\loigiai{Gọi $\Omega$ là không gian mẫu.\\
+		Số phần tử của không gian mẫu là $n(\Omega)=\mathrm{C}_{50}^2=1\,225$.\\
+		Gọi biến cố $A\colon$ “Hai số được chọn là số chẵn”.\\
+		Trong tập hợp $X$ có $25$ số chẵn $\{2 ; 4 ; 6 \ldots ; 50\}$, nên số cách lấy ra $2$ số chẵn là $\mathrm{C}_{25}^2=300$ (cách). Do đó, $n(A)=300$.\\
+		Xác suất của biến cố $A$ là $\mathrm{P}(A)=\dfrac{n(A)}{n(\Omega)}$ $=\dfrac{300}{1\,225}=\dfrac{12}{49}\approx0{,}24$.\\
+	}
+\end{ex}
+
+%=== Câu 26 ===%
+\begin{ex}%[0D0V2-2]
+	Gieo đồng thời hai viên xúc xắc cân đối và đồng chất. Tính xác suất để tổng số chấm xuất hiện trên hai viên xúc xắc bằng $9$. (kết quả làm tròn đến hàng phần trăm)
+	\par\shortans[oly]{$0{,}11$}
+	\loigiai{Gọi $\Omega$ là không gian mẫu.\\
+		Số phần tử của không gian mẫu là $n(\Omega)=36$.\\
+		Gọi $A$ là biến cố tổng số chấm trên hai viên xúc xắc bằng $9$.\\
+		$A=\{(3 ; 6),(4 ; 5) ;(5 ; 4) ;(6 ; 3)\}$. Do đó, ta có $n(A)=4$.\\
+		Vậy xác suất của biến cố $A$ là $\mathrm{P}(A)=\dfrac{n(A)}{n(\Omega)}=\dfrac{4}{36}=\dfrac{1}{9}\approx0{,}11$.
+	}
+\end{ex}
+
+%=== Câu 27 ===%
+\begin{ex}
+% Mức: VD
+Bốn bạn độc lập chọn ngẫu nhiên mỗi người một trong các số $1;2;3;4;5$. Tính xác suất để có ít nhất hai bạn chọn cùng số. Kết quả làm tròn đến hàng phần trăm.
+\shortans{0{,}81}
+\loigiai{
+$1-\dfrac{5\cdot4\cdot3\cdot2}{5^4}=1-0{,}192$ $=0{,}808\approx0{,}81$.
+}
+\end{ex}
+
+%=== Câu 28 ===%
+\begin{ex}
+% Mức: VD
+Xếp ngẫu nhiên $4$ bạn, trong đó có An và Bình, thành một hàng ngang. Tính xác suất để An và Bình \textbf{không} đứng cạnh nhau.
+\shortans{0{,}5}
+\loigiai{
+Số cách xếp để hai bạn đứng cạnh nhau là $2\cdot3!=12$, xác suất $\dfrac{12}{24}=0{,}5$. Xác suất cần tìm $1-0{,}5=0{,}5$.
+}
+\end{ex}

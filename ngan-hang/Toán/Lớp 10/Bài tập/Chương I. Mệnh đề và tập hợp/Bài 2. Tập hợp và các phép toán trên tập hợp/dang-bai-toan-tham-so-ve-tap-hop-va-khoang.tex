@@ -18,29 +18,11 @@
 % Mức: VD
 Cho $2$ tập khác rỗng $A=(m-1 ; 4]$; $B=(-2 ; 2 m+2)$, $m \in \mathbb{R}$. Tìm $m$ nguyên dương để $A \subset B$.
 \loigiai{
-Để $A \subset B$, ta cần có:
-[LG-ONLY]
-[HINH]
-$m-1 \ge -2$ và $4 \le 2m+2$.
-$m \ge -1$ và $2m \ge 2$.
-$m \ge -1$ và $m \ge 1$.
-Suy ra $m \ge 1$.
-Vì $m$ là số nguyên dương, nên $m \in \{1, 2, 3, 4\}$.
-Tuy nhiên, đề bài cho $A=(m-1; 4]$ và $B=(-2; 2m+2)$.
-Để $A \subset B$, ta cần:
-$m-1 \ge -2 \implies m \ge -1$.
-$4 \le 2m+2 \implies 2m \ge 2 \implies m \ge 1$.
-Kết hợp hai điều kiện, ta có $m \ge 1$.
-Do $m$ là số nguyên dương, các giá trị của $m$ là $1, 2, 3, 4$.
-Kiểm tra lại điều kiện $A$ và $B$ khác rỗng:
-$m-1 \lt  4 \implies m \lt  5$.
-$-2 \lt  2m+2 \implies 2m \gt  -4 \implies m \gt  -2$.
-Vậy điều kiện để $A$ và $B$ khác rỗng là $-2 \lt  m \lt  5$.
-Kết hợp với điều kiện $m \ge 1$, ta có $1 \le m \lt  5$.
-Do $m$ là số nguyên dương, các giá trị của $m$ là $1, 2, 3, 4$.
-Có 4 giá trị nguyên dương của $m$ thỏa mãn.
-
-$m \in \{1, 2, 3, 4\}$.
+\begin{itemize}
+\item $A\ne\varnothing$ khi $m-1<4$, tức là $m<5$. $B\ne\varnothing$ khi $-2<2m+2$, tức là $m>-2$.
+\item $A\subset B$ khi $m-1\ge-2$ và $4<2m+2$ (vì $4\in A$ mà $B$ không chứa đầu mút $2m+2$), tức là $m\ge-1$ và $m>1$.
+\end{itemize}
+Kết hợp được $1<m<5$. Vì $m$ nguyên dương nên $m\in\{2;3;4\}$.
 }
 \end{bt}
 
@@ -52,34 +34,12 @@ $m \in \{1, 2, 3, 4\}$.
 % Mức: VDC
 Cho $A=\left[m-3 ; \dfrac{m+2}{4}\right)$, $B=(-\infty ;-1) \cup [2 ;+\infty)$. Xác định $m$ để $(A \cap B=\varnothing)$.
 \loigiai{
-$A \cap B = \varnothing \Leftrightarrow \left[ \begin{array}{l} \dfrac{m+2}{4} \leq m-3 \\,\text{m}-3 \geq -1 \text{ và } \dfrac{m+2}{4} \leq 2 \end{array} \right.\Leftrightarrow \left[ \begin{array}{l} m+2 \leq 4m-12 \\,\text{m} \geq 2 \text{ và } m+2 \leq 8 \end{array} \right.\Leftrightarrow \left[ \begin{array}{l} 14 \leq 3m \\,\text{m} \geq 2 \text{ và } m \leq 6 \end{array} \right.\Leftrightarrow \left[ \begin{array}{l} m \geq \dfrac{14}{3} \\ 2 \leq m \leq 6 \end{array} \right.\Leftrightarrow m \in \left[2; 6\right] \cup \left[\dfrac{14}{3}; +\infty\right)$.
-
-Kiểm tra lại đề bài: $A \cap B = \varnothing$.
-Điều kiện để $A \cap B = \varnothing$ là khoảng $A$ nằm hoàn toàn bên trái hoặc hoàn toàn bên phải khoảng $B$.
-Trường hợp 1: Khoảng $A$ nằm hoàn toàn bên trái khoảng $B$.
-Điều này xảy ra khi phần tử cuối của $A$ nhỏ hơn phần tử đầu của phần bên trái của $B$.
-$\dfrac{m+2}{4} \lt  -1 \Leftrightarrow m+2 \lt  -4 \Leftrightarrow m \lt  -6$.
-Trường hợp 2: Khoảng $A$ nằm hoàn toàn bên phải khoảng $B$.
-Điều này xảy ra khi phần tử đầu của $A$ lớn hơn hoặc bằng phần tử cuối của phần bên phải của $B$.
-$m-3 \geq 2 \Leftrightarrow m \geq 5$.
-
-Vậy $m \lt  -6$ hoặc $m \geq 5$.
-
-Lời giải gốc có vẻ đã hiểu sai điều kiện giao rỗng.
-Ta có $A \cap B = \varnothing$ khi:
-1. Khoảng $A$ nằm hoàn toàn bên trái của $(-\infty; -1)$.
-   $\dfrac{m+2}{4} \lt  -1 \Leftrightarrow m+2 \lt  -4 \Leftrightarrow m \lt  -6$.
-2. Khoảng $A$ nằm hoàn toàn bên phải của $[2; +\infty)$.
-   $m-3 \geq 2 \Leftrightarrow m \geq 5$.
-
-Vậy $m \lt  -6$ hoặc $m \geq 5$.
-
-Lời giải gốc:
-$A\cap B=\varnothing \Leftrightarrow \left\{ \begin{aligned} \dfrac{m+2}{4} \leq m-3 \\,\text{m}-3 \geq -1 \text{ và } \dfrac{m+2}{4} \leq 2 \end{aligned} \right.$
-Điều kiện này là để $A$ nằm trong $B$, không phải giao rỗng.
-
-Chỉnh lại theo đúng yêu cầu:
-$A \cap B = \varnothing \Leftrightarrow \left[ \begin{array}{l} \dfrac{m+2}{4} \lt  -1 \\,\text{m}-3 \geq 2 \end{array} \right.\Leftrightarrow \left[ \begin{array}{l} m+2 \lt  -4 \\,\text{m} \geq 5 \end{array} \right.\Leftrightarrow \left[ \begin{array}{l} m \lt  -6 \\,\text{m} \geq 5 \end{array} \right.m \in (-\infty; -6) \cup [5; +\infty)$.
+Phần bù của $B$ trong $\mathbb{R}$ là $[-1;2)$ nên $A\cap B=\varnothing$ khi $A=\varnothing$ hoặc $A\subset[-1;2)$.
+\begin{itemize}
+\item $A=\varnothing$ khi $m-3\ge\dfrac{m+2}4$, tức là $m\ge\dfrac{14}3$.
+\item $A\subset[-1;2)$ khi $m-3\ge-1$ và $\dfrac{m+2}4\le2$, tức là $2\le m\le6$.
+\end{itemize}
+Vậy $m\ge2$.
 }
 \end{bt}
 
