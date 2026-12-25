@@ -1,0 +1,83 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VIII. Các quy tắc tính xác suất
+% Bài: Bài 30. Công thức nhân xác suất cho hai biến cố độc lập
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Biến cố độc lập}
+
+\begin{kienthuc}
+Hai biến cố $A$ và $B$ \textbf{độc lập} nếu việc xảy ra hay không xảy ra của biến cố này không ảnh hưởng đến xác suất xảy ra của biến cố kia.
+
+Nếu $A$ và $B$ độc lập thì các cặp $A$ và $\overline B$, $\overline A$ và $B$, $\overline A$ và $\overline B$ cũng độc lập.
+\end{kienthuc}
+
+\subsubsection{2. Công thức nhân xác suất}
+
+\begin{kienthuc}
+Nếu $A$ và $B$ độc lập thì
+\[P(AB)=P(A)\cdot P(B).\]
+Nếu $P(AB)\ne P(A)\cdot P(B)$ thì $A$ và $B$ không độc lập.
+\end{kienthuc}
+
+\begin{chuy}
+\textbf{Độc lập} khác \textbf{xung khắc}. Xung khắc: không thể cùng xảy ra, dùng công thức cộng. Độc lập: không ảnh hưởng đến nhau, dùng công thức nhân.
+\end{chuy}
+
+\subsubsection{3. Sơ đồ hình cây}
+
+\begin{kienthuc}
+\begin{itemize}
+\item Mỗi nhánh ghi xác suất của một kết quả; tổng xác suất các nhánh xuất phát từ cùng một nút bằng 1.
+\item Đi dọc theo một đường: \textbf{nhân} các xác suất.
+\item Gộp nhiều đường cho cùng một biến cố: \textbf{cộng} các kết quả.
+\end{itemize}
+\end{kienthuc}
+
+\subsubsection{4. Phương pháp giải}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item Gọi tên các biến cố và khẳng định chúng độc lập (dựa vào đề bài hoặc cách thực hiện phép thử).
+\item Viết biến cố cần tính qua $A$, $B$, $\overline A$, $\overline B$.
+\item Với yêu cầu “ít nhất một”, dùng biến cố đối: $P=1-P(\overline A)\cdot P(\overline B)$.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Hai xạ thủ bắn độc lập vào một mục tiêu, xác suất bắn trúng lần lượt là $0{,}8$ và $0{,}7$. Tính xác suất để cả hai cùng trúng, có đúng một người trúng, có ít nhất một người trúng.
+
+\textit{Lời giải.} Cả hai trúng: $0{,}8\cdot0{,}7=0{,}56$. Đúng một người trúng: $0{,}8\cdot0{,}3+0{,}2\cdot0{,}7=0{,}38$. Ít nhất một người trúng: $1-0{,}2\cdot0{,}3=0{,}94$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Gieo một con xúc xắc cân đối. $A$: số chấm là số chẵn, $B$: số chấm lớn hơn $4$. Hai biến cố $A$, $B$ có độc lập không?
+
+\textit{Lời giải.} $P(A)=\dfrac12$, $P(B)=\dfrac13$. $AB$: xuất hiện mặt $6$ chấm, $P(AB)=\dfrac16=P(A)\cdot P(B)$. Biết $B$ xảy ra (mặt $5$ hoặc $6$) thì xác suất của $A$ vẫn bằng $\dfrac12$, nên $A$ và $B$ độc lập.
+\end{vidumau}
+
+\begin{emdahoc}
+\begin{itemize}
+\item $P(AB)=P(A)\cdot P(B)$ khi $A$, $B$ độc lập.
+\item Phân biệt biến cố độc lập với biến cố xung khắc.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Tính xác suất của biến cố giao, dùng sơ đồ hình cây.
+\item Đánh giá độ tin cậy của hệ thống có hai thiết bị hoạt động độc lập.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/23db3be4}{Dạng: Bài tập sử dụng quy tắc tính xác suất} (2 câu).
+\item \href{#/f/4bec71ce}{Dạng: Câu hỏi từ đề kiểm tra} (1 câu).
+\end{itemize}
+\end{chuy}

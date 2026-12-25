@@ -1,0 +1,89 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Bài toán dẫn đến đạo hàm}
+
+\begin{kienthuc}
+Vật chuyển động thẳng với quãng đường $s=s(t)$. Vận tốc trung bình từ $t_0$ đến $t$ là $\dfrac{s(t)-s(t_0)}{t-t_0}$. Khi $t$ dần tới $t_0$ ta được \textbf{vận tốc tức thời} tại $t_0$:
+\[v(t_0)=\lim\limits_{t\to t_0}\dfrac{s(t)-s(t_0)}{t-t_0}.\]
+\end{kienthuc}
+
+\subsubsection{2. Định nghĩa đạo hàm}
+
+\begin{kienthuc}
+Cho hàm số $y=f(x)$ xác định trên khoảng $(a;b)$ và $x_0\in(a;b)$. Nếu tồn tại giới hạn hữu hạn
+\[f'(x_0)=\lim\limits_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}\]
+thì giới hạn đó gọi là \textbf{đạo hàm} của hàm số tại $x_0$.
+
+Đặt $h=x-x_0$ thì $f'(x_0)=\lim\limits_{h\to0}\dfrac{f(x_0+h)-f(x_0)}h$. Hàm số có đạo hàm tại mọi điểm của khoảng thì có đạo hàm trên khoảng đó, kí hiệu $f'(x)$ hoặc $y'$.
+\end{kienthuc}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item Lập tỉ số $\dfrac{f(x)-f(x_0)}{x-x_0}$ và rút gọn nhân tử $x-x_0$.
+\item Tính giới hạn của tỉ số khi $x\to x_0$. Kết quả là $f'(x_0)$.
+\end{enumerate}
+\end{phuongphap}
+
+\subsubsection{3. Ý nghĩa của đạo hàm}
+
+\begin{kienthuc}
+\begin{itemize}
+\item \textbf{Hình học}: $f'(x_0)$ là hệ số góc của tiếp tuyến của đồ thị $y=f(x)$ tại điểm $M(x_0;f(x_0))$.
+\item \textbf{Phương trình tiếp tuyến} tại $M$: $y=f'(x_0)(x-x_0)+f(x_0)$.
+\item \textbf{Vật lí}: vận tốc tức thời $v(t_0)=s'(t_0)$. Nói chung, đạo hàm là tốc độ thay đổi tức thời của một đại lượng.
+\end{itemize}
+\end{kienthuc}
+
+\begin{chuy}
+Đọc kĩ đề: tiếp tuyến \textbf{tại} điểm thuộc đồ thị khác với tiếp tuyến \textbf{đi qua} một điểm. Hàm số có đạo hàm tại $x_0$ thì liên tục tại $x_0$, nhưng điều ngược lại chưa chắc đúng.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Dùng định nghĩa tính đạo hàm của $f(x)=x^2$ tại $x_0=3$.
+
+\textit{Lời giải.} $\dfrac{f(x)-f(3)}{x-3}=\dfrac{x^2-9}{x-3}=x+3$ với $x\ne3$. Khi $x\to3$ giới hạn bằng $6$ nên $f'(3)=6$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Viết phương trình tiếp tuyến của đồ thị $y=x^2$ tại điểm có hoành độ $1$. Biết $y'=2x$.
+
+\textit{Lời giải.} $y(1)=1$, $y'(1)=2$. Tiếp tuyến: $y=2(x-1)+1$, tức là $y=2x-1$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Một vật rơi tự do có $s(t)=4{,}9t^2$ ($s$ tính bằng mét, $t$ tính bằng giây). Tính vận tốc tức thời tại $t=2$ giây.
+
+\textit{Lời giải.} $\dfrac{s(t)-s(2)}{t-2}=\dfrac{4{,}9(t^2-4)}{t-2}=4{,}9(t+2)$. Khi $t\to2$ ta được $v(2)=4{,}9\cdot4=19{,}6$ mét trên giây.
+\end{vidumau}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Đạo hàm là giới hạn của tỉ số giữa số gia của hàm số và số gia của biến số.
+\item Tiếp tuyến tại $x_0$: $y=f'(x_0)(x-x_0)+f(x_0)$.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Tính đạo hàm bằng định nghĩa, viết phương trình tiếp tuyến tại một điểm.
+\item Tính vận tốc tức thời, tốc độ thay đổi nhiệt độ.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/1c65cf0e}{Dạng: Dùng định nghĩa tính đạo hàm} (28 câu).
+\item \href{#/f/f0c2bbef}{Dạng: Tìm hệ số góc của tiếp tuyến và viết phương trình tiếp tuyến tại một điểm} (14 câu).
+\item \href{#/f/794cc40c}{Dạng: Ứng dụng đạo hàm trong vật lý} (13 câu).
+\item \href{#/f/c40ff7f4}{Dạng: Câu hỏi từ đề kiểm tra} (4 câu).
+\end{itemize}
+\end{chuy}

@@ -1,0 +1,82 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VII. Quan hệ vuông góc trong không gian
+% Bài: Bài 26. Khoảng cách
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Các loại khoảng cách}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Khoảng cách & Cách xác định \\ \hline
+Điểm $M$ đến đường thẳng $a$ & Độ dài $MH$, $H$ là hình chiếu của $M$ trên $a$ \\ \hline
+Điểm $M$ đến mặt phẳng $(P)$ & Độ dài $MH$, $H$ là hình chiếu của $M$ trên $(P)$ \\ \hline
+Hai đường thẳng song song & Khoảng cách từ một điểm của đường này đến đường kia \\ \hline
+Đường thẳng $a$ và $(P)$ song song & Khoảng cách từ một điểm bất kì của $a$ đến $(P)$ \\ \hline
+Hai mặt phẳng song song & Khoảng cách từ một điểm bất kì của mặt này đến mặt kia \\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection{2. Khoảng cách giữa hai đường thẳng chéo nhau}
+
+\begin{kienthuc}
+Đường thẳng $\Delta$ cắt cả hai đường thẳng chéo nhau $a$, $b$ và vuông góc với cả hai gọi là \textbf{đường vuông góc chung}. Nếu $\Delta$ cắt $a$, $b$ tại $M$, $N$ thì $MN$ là \textbf{đoạn vuông góc chung} và $d(a,b)=MN$.
+\begin{itemize}
+\item $d(a,b)=d(a,(Q))$ với $(Q)$ là mặt phẳng chứa $b$ và song song với $a$.
+\item $d(a,b)=d((P),(Q))$ với $(P)$, $(Q)$ song song và lần lượt chứa $a$, $b$.
+\end{itemize}
+\end{kienthuc}
+
+\subsubsection{3. Phương pháp giải}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item \textbf{Từ điểm $A$ đến $(P)$}: tìm mặt phẳng $(Q)$ qua $A$ và vuông góc với $(P)$, tìm giao tuyến $d$, kẻ $AH\perp d$. Khi đó $AH\perp(P)$ và $d(A,(P))=AH$.
+\item \textbf{Đổi điểm}: nếu $AB\parallel(P)$ thì $d(A,(P))=d(B,(P))$. Nếu $AB$ cắt $(P)$ tại $I$ thì $\dfrac{d(A,(P))}{d(B,(P))}=\dfrac{AI}{BI}$.
+\item \textbf{Hai đường chéo nhau mà $a\perp(P)$, $b\subset(P)$}: gọi $I$ là giao điểm của $a$ và $(P)$, kẻ $IK\perp b$. Khi đó $d(a,b)=IK$.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{chuy}
+Trong tam giác vuông tại $A$ có đường cao $AH$: $\dfrac1{AH^2}=\dfrac1{AB^2}+\dfrac1{AC^2}$. Hệ thức này dùng rất nhiều khi tính khoảng cách.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA\perp(ABCD)$, $SA=a\sqrt3$. Tính khoảng cách từ $A$ đến $(SBC)$.
+
+\textit{Lời giải.} Kẻ $AH\perp SB$. Vì $BC\perp(SAB)$ nên $BC\perp AH$, do đó $AH\perp(SBC)$. $\dfrac1{AH^2}=\dfrac1{3a^2}+\dfrac1{a^2}=\dfrac4{3a^2}$ nên $AH=\dfrac{a\sqrt3}2$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tính khoảng cách giữa $AA'$ và $BD$.
+
+\textit{Lời giải.} $AA'\perp(ABCD)$ và $BD\subset(ABCD)$. Gọi $O$ là tâm hình vuông $ABCD$ thì $AO\perp BD$ và $AO\perp AA'$ nên $AO$ là đoạn vuông góc chung. $d(AA',BD)=AO=\dfrac{a\sqrt2}2$.
+\end{vidumau}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Mọi khoảng cách đều đưa về khoảng cách từ một điểm đến hình chiếu của nó.
+\item Đoạn vuông góc chung của hai đường thẳng chéo nhau.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Tính khoảng cách từ điểm đến mặt phẳng, giữa hai đường thẳng chéo nhau trong trường hợp đơn giản.
+\item Giải bài toán thực tế: chiều cao trần nhà, khoảng cách giữa hai tuyến ống.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/683260f3}{Dạng: Khoảng cách từ một điểm tới một mặt phẳng} (32 câu).
+\item \href{#/f/c115bba3}{Dạng: Khoảng cách giữa hai đường thẳng chéo nhau} (24 câu).
+\item \href{#/f/df63f0f7}{Dạng: Câu hỏi từ đề kiểm tra} (8 câu).
+\end{itemize}
+\end{chuy}

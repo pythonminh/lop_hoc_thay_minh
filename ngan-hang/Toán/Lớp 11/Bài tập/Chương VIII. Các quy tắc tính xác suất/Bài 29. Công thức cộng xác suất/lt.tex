@@ -1,0 +1,73 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VIII. Các quy tắc tính xác suất
+% Bài: Bài 29. Công thức cộng xác suất
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Biến cố xung khắc}
+
+\begin{kienthuc}
+Hai biến cố $A$ và $B$ \textbf{xung khắc} nếu chúng không đồng thời xảy ra, tức là $A\cap B=\varnothing$.
+
+Nếu $A$ và $B$ xung khắc thì
+\[P(A\cup B)=P(A)+P(B).\]
+\end{kienthuc}
+
+\subsubsection{2. Công thức cộng xác suất}
+
+\begin{kienthuc}
+Với hai biến cố $A$, $B$ bất kì:
+\[P(A\cup B)=P(A)+P(B)-P(AB),\]
+trong đó $AB$ là biến cố giao: cả $A$ và $B$ cùng xảy ra.
+\end{kienthuc}
+
+\begin{chuy}
+Biến cố đối $\overline A$ luôn xung khắc với $A$ và $P(\overline A)=1-P(A)$. Hai biến cố xung khắc chưa chắc là hai biến cố đối.
+\end{chuy}
+
+\subsubsection{3. Phương pháp giải}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item Gọi tên các biến cố bằng chữ, viết biến cố cần tính dưới dạng hợp $A\cup B$.
+\item Kiểm tra $A$ và $B$ có thể cùng xảy ra hay không để chọn công thức.
+\item Tính $P(A)$, $P(B)$ và $P(AB)$ (nếu có) bằng cách đếm hoặc dùng tổ hợp, rồi thay vào công thức.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Một hộp có $5$ viên bi đỏ và $3$ viên bi xanh. Lấy ngẫu nhiên đồng thời $2$ viên. Tính xác suất để hai viên cùng màu.
+
+\textit{Lời giải.} Gọi $A$: hai viên cùng đỏ, $B$: hai viên cùng xanh. $A$ và $B$ xung khắc. $P(A\cup B)=\dfrac{C_5^2}{C_8^2}+\dfrac{C_3^2}{C_8^2}$ $=\dfrac{10}{28}+\dfrac3{28}=\dfrac{13}{28}$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Lớp có $40$ học sinh, trong đó $18$ em thích bóng đá, $15$ em thích cầu lông, $7$ em thích cả hai môn. Chọn ngẫu nhiên một em. Tính xác suất để em đó thích ít nhất một trong hai môn.
+
+\textit{Lời giải.} Gọi $A$: thích bóng đá, $B$: thích cầu lông. $P(A\cup B)=\dfrac{18}{40}+\dfrac{15}{40}-\dfrac7{40}$ $=\dfrac{26}{40}=\dfrac{13}{20}$.
+\end{vidumau}
+
+\begin{emdahoc}
+\begin{itemize}
+\item $P(A\cup B)=P(A)+P(B)-P(AB)$; nếu xung khắc thì $P(AB)=0$.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Tính xác suất của biến cố hợp, kết hợp với phương pháp tổ hợp.
+\item Đọc và xử lí số liệu khảo sát có phần trùng nhau.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/3c6c2f63}{Dạng: Bài tập sử dụng quy tắc tính xác suất} (4 câu).
+\item \href{#/f/bd0ade97}{Dạng: Câu hỏi từ đề kiểm tra} (1 câu).
+\end{itemize}
+\end{chuy}

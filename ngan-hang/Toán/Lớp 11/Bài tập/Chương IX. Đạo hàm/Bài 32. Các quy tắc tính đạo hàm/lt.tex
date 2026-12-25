@@ -1,0 +1,98 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 32. Các quy tắc tính đạo hàm
+% Loại: Lý thuyết
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Quy tắc tính đạo hàm}
+
+\begin{kienthuc}
+Với $u=u(x)$, $v=v(x)$ có đạo hàm và $k$ là hằng số:
+\begin{itemize}
+\item $(u\pm v)'=u'\pm v'$; $(ku)'=ku'$.
+\item $(uv)'=u'v+uv'$.
+\item $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$ với $v\ne0$; $\left(\dfrac1v\right)'=-\dfrac{v'}{v^2}$.
+\end{itemize}
+\textbf{Hàm hợp}: nếu $y=f(u)$ với $u=g(x)$ thì $y'_x=y'_u\cdot u'_x$.
+\end{kienthuc}
+
+\subsubsection{2. Bảng đạo hàm}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Hàm số cơ bản & Hàm hợp \\ \hline
+$(x^n)'=nx^{n-1}$ & $(u^n)'=nu^{n-1}u'$ \\ \hline
+$\left(\dfrac1x\right)'=-\dfrac1{x^2}$ & $\left(\dfrac1u\right)'=-\dfrac{u'}{u^2}$ \\ \hline
+$(\sqrt x)'=\dfrac1{2\sqrt x}$ & $(\sqrt u)'=\dfrac{u'}{2\sqrt u}$ \\ \hline
+$(\sin x)'=\cos x$ & $(\sin u)'=u'\cos u$ \\ \hline
+$(\cos x)'=-\sin x$ & $(\cos u)'=-u'\sin u$ \\ \hline
+$(\tan x)'=\dfrac1{\cos^2x}$ & $(\tan u)'=\dfrac{u'}{\cos^2u}$ \\ \hline
+$(\cot x)'=-\dfrac1{\sin^2x}$ & $(\cot u)'=-\dfrac{u'}{\sin^2u}$ \\ \hline
+$(e^x)'=e^x$ & $(e^u)'=u'e^u$ \\ \hline
+$(a^x)'=a^x\ln a$ & $(a^u)'=u'a^u\ln a$ \\ \hline
+$(\ln x)'=\dfrac1x$ & $(\ln u)'=\dfrac{u'}u$ \\ \hline
+$(\log_ax)'=\dfrac1{x\ln a}$ & $(\log_au)'=\dfrac{u'}{u\ln a}$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{chuy}
+Lỗi hay gặp: quên nhân $u'$ khi tính đạo hàm hàm hợp; viết nhầm $(uv)'=u'v'$; sai dấu ở đạo hàm của $\cos x$ và $\cot x$.
+\end{chuy}
+
+\subsubsection{3. Phương pháp giải}
+
+\begin{phuongphap}
+\begin{enumerate}
+\item Xác định hàm số là tổng, tích, thương hay hàm hợp để chọn quy tắc.
+\item Tính đạo hàm từng phần rồi ghép lại; với hàm hợp, tính từ ngoài vào trong.
+\item Rút gọn kết quả. Khi cần giá trị tại một điểm thì thay số ở bước cuối.
+\end{enumerate}
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Tính đạo hàm của $y=(x^2+1)^3$ và $y=\dfrac{2x-1}{x+1}$.
+
+\textit{Lời giải.} $y'=3(x^2+1)^2\cdot2x=6x(x^2+1)^2$. $y'=\dfrac{2(x+1)-(2x-1)}{(x+1)^2}=\dfrac3{(x+1)^2}$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 2.} Tính đạo hàm của $y=x\sin2x$ và $y=\ln(x^2+1)$.
+
+\textit{Lời giải.} $y'=\sin2x+x\cdot2\cos2x=\sin2x+2x\cos2x$. $y'=\dfrac{2x}{x^2+1}$.
+\end{vidumau}
+
+\begin{vidumau}
+\textbf{Ví dụ 3.} Một chất điểm chuyển động thẳng với $s(t)=t^3-6t^2+9t$ ($t\ge0$, $t$ tính bằng giây). Tìm thời điểm vận tốc bằng $0$.
+
+\textit{Lời giải.} $v(t)=s'(t)=3t^2-12t+9$. $v(t)=0$ khi $t=1$ hoặc $t=3$ (giây).
+\end{vidumau}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Quy tắc đạo hàm của tổng, hiệu, tích, thương và hàm hợp.
+\item Bảng đạo hàm của các hàm số sơ cấp cơ bản.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Tính đạo hàm của các hàm số thường gặp.
+\item Dùng đạo hàm để tìm vận tốc, tốc độ thay đổi trong bài toán thực tế.
+\end{itemize}
+\end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/da36fbc2}{Dạng: Các quy tắc và công thức tính đạo hàm} (35 câu).
+\item \href{#/f/219433c2}{Dạng: Đạo hàm của hàm số lượng giác} (34 câu).
+\item \href{#/f/cd2cf6b8}{Dạng: Chứng minh đẳng thức đạo hàm, tìm giới hạn, giải phương trình và bất phương trình chứa đạo hàm} (31 câu).
+\item \href{#/f/034fe352}{Dạng: Tiếp tuyến của đồ thị hàm số} (70 câu).
+\item \href{#/f/1eadaa28}{Dạng: Câu hỏi từ đề kiểm tra} (18 câu).
+\end{itemize}
+\end{chuy}
