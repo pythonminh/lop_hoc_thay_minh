@@ -1,0 +1,158 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+% Số câu: 10
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 1 ===%
+\dangbt{Tính đạo hàm bằng định nghĩa}
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=x^2+2x$ và điểm $x_0=1$.
+\choiceTF
+{\True $f(1)=3$.}
+{\True Với $x\ne1$ thì $\dfrac{f(x)-f(1)}{x-1}=x+3$.}
+{\True $f'(1)=4$.}
+{$f'(x)=2x$ với mọi $x$.}
+\loigiai{
+\begin{itemchoice}
+\item $f(1)=1+2=3$.
+\item $x^2+2x-3=(x-1)(x+3)$.
+\item $f'(1)=\lim\limits_{x\to 1}(x+3)=4$.
+\item $f'(x)=2x+2$. Kiểm tra lại: $f'(1)=4$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Hệ số góc và phương trình tiếp tuyến}
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=f(x)$ có $f(2)=5$ và $f'(2)=3$.
+\choiceTF
+{\True Tiếp tuyến của đồ thị tại điểm có hoành độ $2$ có hệ số góc bằng $3$.}
+{\True Phương trình tiếp tuyến tại điểm có hoành độ $2$ là $y=3x-1$.}
+{Tiếp tuyến đó đi qua điểm $A(0;1)$.}
+{\True $\lim\limits_{x\to 2}\dfrac{f(x)-5}{x-2}=3$.}
+\loigiai{
+\begin{itemchoice}
+\item Hệ số góc của tiếp tuyến là $f'(2)=3$.
+\item $y=3(x-2)+5=3x-1$.
+\item Thay $x=0$ được $y=-1\ne1$.
+\item Đây là định nghĩa của $f'(2)$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Hệ số góc và phương trình tiếp tuyến}
+\begin{ex}
+% Mức: VD
+Cho parabol $(P)$: $y=x^2$. Biết $y'=2x$.
+\choiceTF
+{\True Tiếp tuyến của $(P)$ tại gốc toạ độ là trục $Ox$.}
+{\True Tiếp tuyến của $(P)$ tại điểm $(2;4)$ là $y=4x-4$.}
+{\True Tiếp tuyến của $(P)$ song song với đường thẳng $y=6x+1$ có tiếp điểm $(3;9)$.}
+{Có hai điểm khác nhau của $(P)$ mà tiếp tuyến tại hai điểm đó song song với nhau.}
+\loigiai{
+\begin{itemchoice}
+\item $y'(0)=0$ nên tiếp tuyến là $y=0$.
+\item $y=4(x-2)+4=4x-4$.
+\item $2x_0=6$ nên $x_0=3$. Tiếp tuyến $y=6x-9$ song song với $y=6x+1$.
+\item Hai tiếp tuyến song song thì $2x_1=2x_2$, suy ra $x_1=x_2$: hai điểm trùng nhau.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Vận tốc tức thời, tốc độ thay đổi}
+\begin{ex}
+% Mức: VD
+Một vật chuyển động thẳng với quãng đường $s(t)=t^2+3t$ (mét), $t$ tính bằng giây.
+\choiceTF
+{\True Sau $2$ giây vật đi được $10$ mét.}
+{\True Vận tốc trung bình từ $t=2$ đến $t=4$ là $9$ m/s.}
+{\True Vận tốc tức thời tại $t=2$ là $7$ m/s.}
+{Vật chuyển động với vận tốc không đổi.}
+\loigiai{
+\begin{itemchoice}
+\item $s(2)=4+6=10$.
+\item $\dfrac{s(4)-s(2)}{4-2}=\dfrac{28-10}2=9$.
+\item $\dfrac{s(t)-s(2)}{t-2}=\dfrac{(t-2)(t+5)}{t-2}=t+5$, có giới hạn bằng $7$ khi $t\to2$.
+\item $v(t)=2t+3$ thay đổi theo thời gian.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 5 ===%
+\dangbt{Tính đạo hàm bằng định nghĩa}
+\begin{ex}
+% Mức: NB
+Cho hàm số $f(x)=5x-2$. Tính $f'(3)$.
+\shortans{5}
+\loigiai{
+$\dfrac{f(x)-f(3)}{x-3}=\dfrac{5x-15}{x-3}=5$ nên $f'(3)=5$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Tính đạo hàm bằng định nghĩa}
+\begin{ex}
+% Mức: TH
+Dùng định nghĩa, tính đạo hàm của hàm số $f(x)=x^3$ tại $x_0=2$.
+\shortans{12}
+\loigiai{
+$\dfrac{x^3-8}{x-2}=x^2+2x+4$ với $x\ne2$. Khi $x\to2$ giới hạn bằng $12$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Tính đạo hàm bằng định nghĩa}
+\begin{ex}
+% Mức: VD
+Cho hàm số $y=f(x)$ có $f'(3)=4$. Tính $\lim\limits_{h\to0}\dfrac{f(3+2h)-f(3)}h$.
+\shortans{8}
+\loigiai{
+Đặt $k=2h$. Giới hạn bằng $2\cdot\lim\limits_{k\to0}\dfrac{f(3+k)-f(3)}k=2f'(3)=8$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Hệ số góc và phương trình tiếp tuyến}
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=\dfrac1x$ có $y'=-\dfrac1{x^2}$. Tính hệ số góc của tiếp tuyến của đồ thị tại điểm có hoành độ $\dfrac12$.
+\shortans{-4}
+\loigiai{
+$y'\left(\dfrac12\right)=-\dfrac1{\frac14}=-4$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Hệ số góc và phương trình tiếp tuyến}
+\begin{ex}
+% Mức: VD
+Tiếp tuyến của parabol $y=x^2$ tại điểm có hoành độ $3$ cắt trục tung tại điểm có tung độ bằng bao nhiêu? Biết $y'=2x$.
+\shortans{-9}
+\loigiai{
+$y(3)=9$, $y'(3)=6$. Tiếp tuyến: $y=6(x-3)+9=6x-9$. Thay $x=0$ được $y=-9$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Vận tốc tức thời, tốc độ thay đổi}
+\begin{ex}
+% Mức: VD
+Một vật rơi tự do từ độ cao $44{,}1$ mét, quãng đường rơi sau $t$ giây là $s(t)=4{,}9t^2$ (mét). Biết $s'(t)=9{,}8t$. Tính vận tốc của vật khi chạm đất (đơn vị m/s).
+\shortans{29{,}4}
+\loigiai{
+$4{,}9t^2=44{,}1$ $\Leftrightarrow t^2=9$ nên $t=3$. $v(3)=9{,}8\cdot3=29{,}4$ (m/s).
+}
+\end{ex}

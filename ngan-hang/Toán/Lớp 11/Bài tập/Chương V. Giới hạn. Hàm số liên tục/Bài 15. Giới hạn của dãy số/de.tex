@@ -1,0 +1,158 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 15. Giới hạn của dãy số
+% Số câu: 10
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 1 ===%
+\dangbt{Giới hạn hữu hạn của dãy số}
+\begin{ex}
+% Mức: TH
+Cho hai dãy số $(u_n)$, $(v_n)$ với $u_n=\dfrac{3n+1}{n+2}$ và $v_n=\dfrac1n$.
+\choiceTF
+{\True $\lim v_n=0$.}
+{\True $\lim u_n=3$.}
+{$\lim(u_n+v_n)=4$.}
+{\True $\lim(u_nv_n)=0$.}
+\loigiai{
+\begin{itemchoice}
+\item Đây là giới hạn cơ bản.
+\item $\lim\dfrac{3n+1}{n+2}=\lim\dfrac{3+\frac1n}{1+\frac2n}=3$.
+\item $\lim(u_n+v_n)=3+0=3$.
+\item $\lim(u_nv_n)=3\cdot0=0$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Giới hạn vô cực của dãy số}
+\begin{ex}
+% Mức: TH
+Xét các giới hạn sau.
+\choiceTF
+{\True $\lim3^n=+\infty$.}
+{\True $\lim\left(\dfrac23\right)^n=0$.}
+{\True $\lim\dfrac{2^n+3^n}{3^n}=1$.}
+{$\lim(3^n-2^n)=0$.}
+\loigiai{
+\begin{itemchoice}
+\item $\lim q^n=+\infty$ khi $q\gt 1$.
+\item $\lim q^n=0$ khi $\left\lvert q\right\rvert\lt 1$.
+\item $\dfrac{2^n+3^n}{3^n}=\left(\dfrac23\right)^n+1$ có giới hạn bằng $1$.
+\item $3^n-2^n=3^n\left(1-\left(\dfrac23\right)^n\right)$ có giới hạn bằng $+\infty$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Tổng của cấp số nhân lùi vô hạn}
+\begin{ex}
+% Mức: TH
+Cho cấp số nhân vô hạn $(u_n)$ có $u_1=6$ và công bội $q=\dfrac13$.
+\choiceTF
+{\True $(u_n)$ là cấp số nhân lùi vô hạn.}
+{\True $u_3=\dfrac23$.}
+{\True Tổng tất cả các số hạng của cấp số nhân bằng $9$.}
+{Tổng tất cả các số hạng kể từ số hạng thứ hai bằng $4$.}
+\loigiai{
+\begin{itemchoice}
+\item $\left\lvert q\right\rvert=\dfrac13\lt 1$.
+\item $u_3=6\cdot\left(\dfrac13\right)^2=\dfrac23$.
+\item $S=\dfrac6{1-\frac13}=9$.
+\item Tổng đó bằng $S-u_1=9-6=3$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Bài toán thực tế về giới hạn của dãy số}
+\begin{ex}
+% Mức: VD
+Mỗi ngày một bệnh nhân uống một viên thuốc chứa $100$ mg hoạt chất vào cùng một giờ. Sau mỗi ngày, trong cơ thể còn lại $20\%$ lượng hoạt chất. Gọi $u_n$ (mg) là lượng hoạt chất trong cơ thể ngay sau khi uống viên thứ $n$.
+\choiceTF
+{\True $u_2=120$.}
+{\True $u_3=124$.}
+{\True $u_n=125\left(1-0{,}2^n\right)$.}
+{Nếu uống thuốc lâu dài thì $u_n$ tiến dần tới $150$ mg.}
+\loigiai{
+\begin{itemchoice}
+\item $u_2=0{,}2\cdot100+100=120$.
+\item $u_3=0{,}2\cdot120+100=124$.
+\item $u_n=100+100\cdot0{,}2+\ldots+100\cdot0{,}2^{n-1}$ $=\dfrac{100(1-0{,}2^n)}{1-0{,}2}=125\left(1-0{,}2^n\right)$.
+\item $\lim u_n=125(1-0)=125$ (mg).
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 5 ===%
+\dangbt{Giới hạn hữu hạn của dãy số}
+\begin{ex}
+% Mức: NB
+Tính $\lim\dfrac{6n-1}{2n+5}$.
+\shortans{3}
+\loigiai{
+Chia cả tử và mẫu cho $n$: $\lim\dfrac{6-\frac1n}{2+\frac5n}=\dfrac62=3$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Giới hạn hữu hạn của dãy số}
+\begin{ex}
+% Mức: TH
+Tính $\lim\dfrac{\sqrt{9n^2+1}}{2n-1}$.
+\shortans{1{,}5}
+\loigiai{
+Chia cả tử và mẫu cho $n$: $\lim\dfrac{\sqrt{9+\frac1{n^2}}}{2-\frac1n}=\dfrac32=1{,}5$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Giới hạn hữu hạn của dãy số}
+\begin{ex}
+% Mức: VD
+Tính $\lim\left(\sqrt{n^2+6n}-n\right)$.
+\shortans{3}
+\loigiai{
+Nhân với biểu thức liên hợp: $\sqrt{n^2+6n}-n=\dfrac{6n}{\sqrt{n^2+6n}+n}$ $=\dfrac6{\sqrt{1+\frac6n}+1}$, có giới hạn bằng $3$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Tổng của cấp số nhân lùi vô hạn}
+\begin{ex}
+% Mức: TH
+Tính tổng $S=3+\dfrac34+\dfrac3{16}+\dfrac3{64}+\ldots$
+\shortans{4}
+\loigiai{
+Đây là tổng của cấp số nhân lùi vô hạn có $u_1=3$, $q=\dfrac14$. $S=\dfrac3{1-\frac14}=4$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Tổng của cấp số nhân lùi vô hạn}
+\begin{ex}
+% Mức: VD
+Viết số thập phân vô hạn tuần hoàn $0,(36)$ dưới dạng phân số tối giản $\dfrac ab$ với $a$, $b$ là các số nguyên dương. Tính $a+b$.
+\shortans{15}
+\loigiai{
+$0,(36)=\dfrac{36}{100}+\dfrac{36}{100^2}+\ldots$ $=\dfrac{36}{100}:\left(1-\dfrac1{100}\right)=\dfrac{36}{99}=\dfrac4{11}$. Vậy $a+b=15$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Bài toán thực tế về giới hạn của dãy số}
+\begin{ex}
+% Mức: VD
+Cho hình vuông thứ nhất có cạnh bằng $4$. Nối trung điểm các cạnh của hình vuông thứ nhất được hình vuông thứ hai, nối trung điểm các cạnh của hình vuông thứ hai được hình vuông thứ ba, và cứ thế tiếp tục mãi. Tính tổng diện tích của tất cả các hình vuông.
+\shortans{32}
+\loigiai{
+Mỗi hình vuông có diện tích bằng một nửa hình liền trước. Diện tích các hình lập thành cấp số nhân lùi vô hạn có $u_1=16$, $q=\dfrac12$. $S=\dfrac{16}{1-\frac12}=32$.
+}
+\end{ex}

@@ -1,0 +1,158 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 32. Các quy tắc tính đạo hàm
+% Số câu: 10
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 1 ===%
+\dangbt{Đạo hàm của tổng, tích, thương}
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=x^3-3x^2+2$.
+\choiceTF
+{\True $f'(x)=3x^2-6x$.}
+{\True $f'(1)=-3$.}
+{\True Phương trình $f'(x)=0$ có hai nghiệm $x=0$ và $x=2$.}
+{$f'(x)\gt 0$ với mọi $x\in(0;2)$.}
+\loigiai{
+\begin{itemchoice}
+\item $(x^3)'=3x^2$, $(3x^2)'=6x$, $(2)'=0$.
+\item $f'(1)=3-6=-3$.
+\item $3x^2-6x=3x(x-2)$.
+\item $3x(x-2)\lt 0$ với mọi $x\in(0;2)$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Đạo hàm của hàm hợp}
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=\sqrt{x^2+3}$.
+\choiceTF
+{\True Hàm số có tập xác định $\mathbb R$.}
+{$y'=\dfrac1{2\sqrt{x^2+3}}$.}
+{\True $y'(1)=\dfrac12$.}
+{\True $y'(0)=0$.}
+\loigiai{
+\begin{itemchoice}
+\item $x^2+3\gt 0$ với mọi $x$.
+\item Thiếu nhân đạo hàm của $x^2+3$. Đúng ra $y'=\dfrac{2x}{2\sqrt{x^2+3}}=\dfrac x{\sqrt{x^2+3}}$.
+\item $y'(1)=\dfrac1{\sqrt4}=\dfrac12$.
+\item $y'(0)=\dfrac0{\sqrt3}=0$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Đạo hàm của hàm số lượng giác, mũ, lôgarit}
+\begin{ex}
+% Mức: TH
+Cho các hàm số $f(x)=e^{2x}$, $g(x)=\ln x$, $h(x)=\sin3x$.
+\choiceTF
+{\True $f'(x)=2e^{2x}$.}
+{\True $g'(2)=\dfrac12$.}
+{$h'(x)=\cos3x$.}
+{\True $f'(0)+h'(0)=5$.}
+\loigiai{
+\begin{itemchoice}
+\item $(e^u)'=u'e^u$ với $u=2x$.
+\item $g'(x)=\dfrac1x$.
+\item $h'(x)=3\cos3x$.
+\item $f'(0)=2$, $h'(0)=3$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Ứng dụng của đạo hàm}
+\begin{ex}
+% Mức: VD
+Một chất điểm chuyển động thẳng với phương trình $s(t)=t^3-9t^2+24t$ ($s$ tính bằng mét, $t\ge0$ tính bằng giây).
+\choiceTF
+{\True Vận tốc tại thời điểm $t$ là $v(t)=3t^2-18t+24$.}
+{\True Vận tốc tại $t=0$ là $24$ m/s.}
+{\True Vận tốc bằng $0$ tại $t=2$ và $t=4$.}
+{Giá trị nhỏ nhất của $v(t)$ bằng $0$.}
+\loigiai{
+\begin{itemchoice}
+\item $v(t)=s'(t)$.
+\item $v(0)=24$.
+\item $3t^2-18t+24=3(t-2)(t-4)$.
+\item $v(t)=3(t-3)^2-3$ có giá trị nhỏ nhất bằng $-3$, đạt được khi $t=3$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 5 ===%
+\dangbt{Đạo hàm của tổng, tích, thương}
+\begin{ex}
+% Mức: NB
+Cho hàm số $y=x^4-2x^2$. Tính $y'(2)$.
+\shortans{24}
+\loigiai{
+$y'=4x^3-4x$ nên $y'(2)=32-8=24$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Đạo hàm của tổng, tích, thương}
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=\dfrac{3x+1}{x-1}$. Tính $y'(3)$.
+\shortans{-1}
+\loigiai{
+$y'=\dfrac{3(x-1)-(3x+1)}{(x-1)^2}=\dfrac{-4}{(x-1)^2}$ nên $y'(3)=-1$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Đạo hàm của hàm hợp}
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=(2x-1)^5$. Tính $y'(1)$.
+\shortans{10}
+\loigiai{
+$y'=5(2x-1)^4\cdot2=10(2x-1)^4$ nên $y'(1)=10$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Đạo hàm của hàm số lượng giác, mũ, lôgarit}
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=x\ln x$. Tính $y'(e)$.
+\shortans{2}
+\loigiai{
+$y'=\ln x+x\cdot\dfrac1x=\ln x+1$ nên $y'(e)=2$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Ứng dụng của đạo hàm}
+\begin{ex}
+% Mức: VD
+Tiếp tuyến của đồ thị hàm số $y=x^3-3x+1$ tại điểm có hoành độ $2$ cắt trục tung tại điểm có tung độ bằng bao nhiêu?
+\shortans{-15}
+\loigiai{
+$y(2)=3$, $y'=3x^2-3$ nên $y'(2)=9$. Tiếp tuyến: $y=9(x-2)+3=9x-15$, cắt trục tung tại điểm có tung độ $-15$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Ứng dụng của đạo hàm}
+\begin{ex}
+% Mức: VD
+Chi phí sản xuất $x$ sản phẩm là $C(x)=0{,}01x^2+20x+500$ (nghìn đồng). Chi phí biên $C'(x)$ xấp xỉ chi phí để làm thêm một sản phẩm khi đã làm $x$ sản phẩm. Tính $C'(100)$ (nghìn đồng).
+\shortans{22}
+\loigiai{
+$C'(x)=0{,}02x+20$ nên $C'(100)=2+20=22$ (nghìn đồng).
+}
+\end{ex}

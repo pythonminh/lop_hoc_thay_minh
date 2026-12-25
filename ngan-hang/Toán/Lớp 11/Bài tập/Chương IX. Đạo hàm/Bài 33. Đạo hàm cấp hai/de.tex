@@ -1,0 +1,158 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 33. Đạo hàm cấp hai
+% Số câu: 10
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 1 ===%
+\dangbt{Tính đạo hàm cấp hai}
+\begin{ex}
+% Mức: NB
+Cho hàm số $f(x)=x^4-2x^3+x$.
+\choiceTF
+{\True $f'(x)=4x^3-6x^2+1$.}
+{\True $f''(x)=12x^2-12x$.}
+{\True $f''(1)=0$.}
+{$f''(-1)=0$.}
+\loigiai{
+\begin{itemchoice}
+\item Lấy đạo hàm từng số hạng.
+\item Lấy đạo hàm của $f'(x)$.
+\item $f''(1)=12-12=0$.
+\item $f''(-1)=12+12=24$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Tính đạo hàm cấp hai}
+\begin{ex}
+% Mức: TH
+Cho hai hàm số $f(x)=e^{3x}$ và $g(x)=\cos2x$.
+\choiceTF
+{\True $f''(x)=9e^{3x}$.}
+{\True $f''(0)=9$.}
+{$g''(x)=4\cos2x$.}
+{\True $g''\left(\dfrac{\pi}2\right)=4$.}
+\loigiai{
+\begin{itemchoice}
+\item $f'(x)=3e^{3x}$, $f''(x)=9e^{3x}$.
+\item $f''(0)=9e^0=9$.
+\item $g'(x)=-2\sin2x$ nên $g''(x)=-4\cos2x$.
+\item $g''\left(\dfrac{\pi}2\right)=-4\cos\pi=4$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Phương trình, đẳng thức chứa đạo hàm cấp hai}
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=\sin x$.
+\choiceTF
+{\True $y''=-\sin x$.}
+{\True $y''+y=0$ với mọi $x$.}
+{$y''\left(\dfrac{\pi}2\right)=1$.}
+{\True $y''=0$ khi $x=k\pi$ $(k\in\mathbb Z)$.}
+\loigiai{
+\begin{itemchoice}
+\item $y'=\cos x$ nên $y''=-\sin x$.
+\item $-\sin x+\sin x=0$.
+\item $y''\left(\dfrac{\pi}2\right)=-\sin\dfrac{\pi}2=-1$.
+\item $\sin x=0\Leftrightarrow x=k\pi$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Gia tốc của chuyển động}
+\begin{ex}
+% Mức: VD
+Một chất điểm chuyển động thẳng với phương trình $s(t)=-t^3+6t^2+2t$ ($s$ tính bằng mét, $0\le t\le4$ tính bằng giây).
+\choiceTF
+{\True Vận tốc của chất điểm là $v(t)=-3t^2+12t+2$.}
+{\True Gia tốc tại $t=1$ là $6$ $\mathrm{m/s^2}$.}
+{\True Gia tốc bằng $0$ tại $t=2$.}
+{Vận tốc lớn nhất của chất điểm là $12$ m/s.}
+\loigiai{
+\begin{itemchoice}
+\item $v(t)=s'(t)$.
+\item $a(t)=s''(t)=-6t+12$ nên $a(1)=6$.
+\item $-6t+12=0\Leftrightarrow t=2$.
+\item $v(t)=-3(t-2)^2+14$ nên vận tốc lớn nhất là $14$ m/s, đạt được khi $t=2$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 5 ===%
+\dangbt{Tính đạo hàm cấp hai}
+\begin{ex}
+% Mức: NB
+Cho hàm số $y=x^3$. Tính $y''(2)$.
+\shortans{12}
+\loigiai{
+$y'=3x^2$, $y''=6x$ nên $y''(2)=12$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Tính đạo hàm cấp hai}
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=\dfrac1x$. Tính $y''(1)$.
+\shortans{2}
+\loigiai{
+$y'=-\dfrac1{x^2}$, $y''=\dfrac2{x^3}$ nên $y''(1)=2$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Tính đạo hàm cấp hai}
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=(x+1)^4$. Tính $y''(1)$.
+\shortans{48}
+\loigiai{
+$y'=4(x+1)^3$, $y''=12(x+1)^2$ nên $y''(1)=48$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Phương trình, đẳng thức chứa đạo hàm cấp hai}
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=x^3-6x^2+1$. Tìm nghiệm của phương trình $y''=0$.
+\shortans{2}
+\loigiai{
+$y'=3x^2-12x$, $y''=6x-12=0\Leftrightarrow x=2$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Phương trình, đẳng thức chứa đạo hàm cấp hai}
+\begin{ex}
+% Mức: VD
+Cho hàm số $y=e^{2x}$. Tìm $m$ để $y''-5y'+my=0$ với mọi $x$.
+\shortans{6}
+\loigiai{
+$y'=2e^{2x}$, $y''=4e^{2x}$. $y''-5y'+my=(4-10+m)e^{2x}=0$ với mọi $x$ nên $m=6$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Gia tốc của chuyển động}
+\begin{ex}
+% Mức: VD
+Một xe chuyển động thẳng với vận tốc $v(t)=2t^2-8t+10$ (m/s), $t\ge0$ tính bằng giây. Tính gia tốc của xe (đơn vị $\mathrm{m/s^2}$) tại thời điểm $t\gt 0$ mà vận tốc bằng $10$ m/s.
+\shortans{8}
+\loigiai{
+$2t^2-8t+10=10\Leftrightarrow t=0$ hoặc $t=4$. Lấy $t=4$. $a(t)=v'(t)=4t-8$ nên $a(4)=8$.
+}
+\end{ex}

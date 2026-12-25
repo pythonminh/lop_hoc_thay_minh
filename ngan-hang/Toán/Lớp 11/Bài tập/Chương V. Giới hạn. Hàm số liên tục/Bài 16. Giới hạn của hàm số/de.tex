@@ -1,0 +1,158 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 16. Giới hạn của hàm số
+% Số câu: 10
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 1 ===%
+\dangbt{Giới hạn tại một điểm}
+\begin{ex}
+% Mức: NB
+Cho $\lim\limits_{x\to 2}f(x)=3$ và $\lim\limits_{x\to 2}g(x)=-1$.
+\choiceTF
+{\True $\lim\limits_{x\to 2}\left(f(x)+g(x)\right)=2$.}
+{\True $\lim\limits_{x\to 2}\left(f(x)\cdot g(x)\right)=-3$.}
+{$\lim\limits_{x\to 2}\dfrac{f(x)}{g(x)}=3$.}
+{\True $\lim\limits_{x\to 2}\sqrt{f(x)+1}=2$.}
+\loigiai{
+\begin{itemchoice}
+\item $3+(-1)=2$.
+\item $3\cdot(-1)=-3$.
+\item $\dfrac3{-1}=-3$.
+\item $\sqrt{3+1}=2$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Khử dạng vô định 0/0}
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=\dfrac{x^2-5x+6}{x-2}$.
+\choiceTF
+{\True Hàm số không xác định tại $x=2$.}
+{\True Với $x\ne2$ thì $f(x)=x-3$.}
+{\True $\lim\limits_{x\to 2}f(x)=-1$.}
+{Vì $f(x)$ không xác định tại $x=2$ nên hàm số không có giới hạn khi $x\to2$.}
+\loigiai{
+\begin{itemchoice}
+\item Mẫu bằng $0$ khi $x=2$.
+\item $x^2-5x+6=(x-2)(x-3)$.
+\item $\lim\limits_{x\to 2}(x-3)=-1$.
+\item Giới hạn khi $x\to2$ không phụ thuộc giá trị của hàm số tại $x=2$; ở đây giới hạn bằng $-1$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Giới hạn một bên, giới hạn vô cực}
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=\begin{cases}x+1&\text{khi }x\lt 1\\4-x^2&\text{khi }x\ge1.\end{cases}$
+\choiceTF
+{\True $\lim\limits_{x\to 1^-}f(x)=2$.}
+{\True $\lim\limits_{x\to 1^+}f(x)=3$.}
+{\True $f(1)=3$.}
+{$\lim\limits_{x\to 1}f(x)=3$.}
+\loigiai{
+\begin{itemchoice}
+\item Khi $x\lt 1$: $f(x)=x+1\to2$.
+\item Khi $x\gt 1$: $f(x)=4-x^2\to3$.
+\item $f(1)=4-1^2=3$.
+\item Giới hạn trái bằng $2$, giới hạn phải bằng $3$ nên không tồn tại giới hạn khi $x\to1$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Giới hạn tại vô cực và bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Chi phí sản xuất $x$ sản phẩm ($x\ge1$) của một xưởng là $C(x)=2000+50x$ (nghìn đồng). Gọi $c(x)=\dfrac{C(x)}x$ là chi phí trung bình cho mỗi sản phẩm.
+\choiceTF
+{\True Khi sản xuất $100$ sản phẩm, chi phí trung bình là $70$ nghìn đồng.}
+{\True $c(x)=50+\dfrac{2000}x$.}
+{\True $\lim\limits_{x\to +\infty}c(x)=50$.}
+{Khi sản xuất đủ nhiều sản phẩm, chi phí trung bình nhỏ hơn $50$ nghìn đồng.}
+\loigiai{
+\begin{itemchoice}
+\item $c(100)=\dfrac{2000+5000}{100}=70$.
+\item Chia từng số hạng của tử cho $x$.
+\item $\lim\limits_{x\to +\infty}\dfrac{2000}x=0$.
+\item $c(x)=50+\dfrac{2000}x\gt 50$ với mọi $x$, chỉ tiến gần tới $50$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 5 ===%
+\dangbt{Giới hạn tại một điểm}
+\begin{ex}
+% Mức: NB
+Tính $\lim\limits_{x\to 3}(x^2-2x+4)$.
+\shortans{7}
+\loigiai{
+Thay $x=3$: $9-6+4=7$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Khử dạng vô định 0/0}
+\begin{ex}
+% Mức: TH
+Tính $\lim\limits_{x\to 3}\dfrac{x^2-9}{x-3}$.
+\shortans{6}
+\loigiai{
+$\dfrac{x^2-9}{x-3}=x+3$ với $x\ne3$ nên giới hạn bằng $6$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Khử dạng vô định 0/0}
+\begin{ex}
+% Mức: VD
+Tính $\lim\limits_{x\to 4}\dfrac{\sqrt x-2}{x-4}$.
+\shortans{0{,}25}
+\loigiai{
+$x-4=(\sqrt x-2)(\sqrt x+2)$ nên $\dfrac{\sqrt x-2}{x-4}=\dfrac1{\sqrt x+2}$, có giới hạn bằng $\dfrac14=0{,}25$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Giới hạn một bên, giới hạn vô cực}
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=\begin{cases}ax+1&\text{khi }x\le2\\x^2+3&\text{khi }x\gt 2.\end{cases}$ Tìm $a$ để tồn tại $\lim\limits_{x\to 2}f(x)$.
+\shortans{3}
+\loigiai{
+Giới hạn trái bằng $2a+1$, giới hạn phải bằng $7$. Cần $2a+1=7$ nên $a=3$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Giới hạn tại vô cực và bài toán thực tế}
+\begin{ex}
+% Mức: TH
+Tính $\lim\limits_{x\to -\infty}\dfrac{\sqrt{4x^2+1}}{x-3}$.
+\shortans{-2}
+\loigiai{
+Khi $x\lt 0$: $\sqrt{4x^2+1}=-x\sqrt{4+\dfrac1{x^2}}$. Do đó giới hạn bằng $\lim\limits_{x\to -\infty}\dfrac{-\sqrt{4+\frac1{x^2}}}{1-\frac3x}=-2$.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Giới hạn tại vô cực và bài toán thực tế}
+\begin{ex}
+% Mức: VD
+Một bể chứa $500$ lít nước ngọt. Người ta bơm vào bể nước muối có nồng độ $30$ gam/lít với tốc độ $10$ lít/phút. Nồng độ muối trong bể sau $t$ phút là $C(t)=\dfrac{30t}{50+t}$ (gam/lít). Khi $t$ rất lớn thì nồng độ muối tiến gần tới bao nhiêu gam/lít?
+\shortans{30}
+\loigiai{
+$\lim\limits_{t\to+\infty}\dfrac{30t}{50+t}=\lim\limits_{t\to+\infty}\dfrac{30}{\frac{50}t+1}=30$ (gam/lít).
+}
+\end{ex}

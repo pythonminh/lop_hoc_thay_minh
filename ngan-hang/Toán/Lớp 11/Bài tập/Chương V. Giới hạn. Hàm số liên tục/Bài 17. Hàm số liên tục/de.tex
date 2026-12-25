@@ -1,0 +1,158 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 17. Hàm số liên tục
+% Số câu: 10
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy, đáp số đã tính lại bằng máy
+
+\section{Bài luyện tập}
+
+\subsection{Trắc nghiệm đúng sai}
+
+%=== Câu 1 ===%
+\dangbt{Xét tính liên tục tại một điểm}
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=\begin{cases}\dfrac{x^2-4}{x-2}&\text{khi }x\ne2\\5&\text{khi }x=2.\end{cases}$
+\choiceTF
+{\True $\lim\limits_{x\to 2}f(x)=4$.}
+{Hàm số liên tục tại $x=2$.}
+{\True Hàm số liên tục tại $x=3$.}
+{\True Nếu thay $f(2)=5$ bởi $f(2)=4$ thì hàm số liên tục trên $\mathbb R$.}
+\loigiai{
+\begin{itemchoice}
+\item $\lim\limits_{x\to 2}\dfrac{x^2-4}{x-2}=\lim\limits_{x\to 2}(x+2)=4$.
+\item $\lim\limits_{x\to 2}f(x)=4$ khác $f(2)=5$ nên hàm số gián đoạn tại $x=2$.
+\item Quanh $x=3$ thì $f(x)=x+2$ nên $\lim\limits_{x\to 3}f(x)=5=f(3)$.
+\item Khi đó $f(x)=x+2$ với mọi $x$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 2 ===%
+\dangbt{Tìm tham số để hàm số liên tục}
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=\begin{cases}2x+1&\text{khi }x\le1\\x^2+m&\text{khi }x\gt 1\end{cases}$ với $m$ là tham số.
+\choiceTF
+{\True $f(1)=3$.}
+{\True $\lim\limits_{x\to 1^+}f(x)=1+m$.}
+{Hàm số liên tục tại $x=1$ khi $m=3$.}
+{\True Với $m=2$, hàm số liên tục trên $\mathbb R$.}
+\loigiai{
+\begin{itemchoice}
+\item $f(1)=2\cdot1+1=3$.
+\item Khi $x\gt 1$: $f(x)=x^2+m\to1+m$.
+\item Cần $1+m=3$ nên $m=2$.
+\item Hàm số liên tục trên từng khoảng và liên tục tại $x=1$ khi $m=2$.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 3 ===%
+\dangbt{Hàm số liên tục trên một khoảng, một đoạn}
+\begin{ex}
+% Mức: NB
+Xét tính liên tục của các hàm số sau.
+\choiceTF
+{\True Hàm số $y=x^3-2x$ liên tục trên $\mathbb R$.}
+{Hàm số $y=\dfrac1{x-1}$ liên tục trên khoảng $(0;2)$.}
+{\True Hàm số $y=\sqrt{x+2}$ liên tục trên nửa khoảng $[-2;+\infty)$.}
+{\True Hàm số $y=\tan x$ liên tục trên khoảng $\left(-\dfrac{\pi}2;\dfrac{\pi}2\right)$.}
+\loigiai{
+\begin{itemchoice}
+\item Hàm đa thức liên tục trên $\mathbb R$.
+\item Hàm số không xác định tại $x=1\in(0;2)$.
+\item Hàm căn thức liên tục trên tập xác định $[-2;+\infty)$.
+\item $\cos x\ne0$ với mọi $x$ thuộc khoảng này.
+\end{itemchoice}
+}
+\end{ex}
+
+%=== Câu 4 ===%
+\dangbt{Chứng minh phương trình có nghiệm}
+\begin{ex}
+% Mức: VD
+Cho hàm số $f(x)=x^3-4x+1$.
+\choiceTF
+{\True Hàm số liên tục trên $\mathbb R$.}
+{\True $f(0)\cdot f(1)\lt 0$.}
+{\True Phương trình $f(x)=0$ có nghiệm thuộc khoảng $(0;1)$.}
+{Phương trình $f(x)=0$ chỉ có một nghiệm thực.}
+\loigiai{
+\begin{itemchoice}
+\item $f(x)$ là hàm đa thức.
+\item $f(0)=1$, $f(1)=-2$ nên tích bằng $-2$.
+\item Hàm số liên tục trên $[0;1]$ và $f(0)\cdot f(1)\lt 0$.
+\item $f(-3)=-14$, $f(-2)=1$, $f(0)=1$, $f(1)=-2$, $f(2)=1$. Phương trình có nghiệm trong mỗi khoảng $(-3;-2)$, $(0;1)$, $(1;2)$ nên có ba nghiệm.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+%=== Câu 5 ===%
+\dangbt{Xét tính liên tục tại một điểm}
+\begin{ex}
+% Mức: NB
+Cho hàm số $f(x)$ liên tục tại $x=2$ và $\lim\limits_{x\to 2}f(x)=8$. Tính $f(2)$.
+\shortans{8}
+\loigiai{
+Hàm số liên tục tại $x=2$ nên $f(2)=\lim\limits_{x\to 2}f(x)=8$.
+}
+\end{ex}
+
+%=== Câu 6 ===%
+\dangbt{Tìm tham số để hàm số liên tục}
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=\begin{cases}\dfrac{x^2-9}{x-3}&\text{khi }x\ne3\\m&\text{khi }x=3.\end{cases}$ Tìm $m$ để hàm số liên tục tại $x=3$.
+\shortans{6}
+\loigiai{
+$\lim\limits_{x\to 3}f(x)=\lim\limits_{x\to 3}(x+3)=6$. Hàm số liên tục tại $x=3$ khi $m=6$.
+}
+\end{ex}
+
+%=== Câu 7 ===%
+\dangbt{Tìm tham số để hàm số liên tục}
+\begin{ex}
+% Mức: VDC
+Cho hàm số $f(x)=\begin{cases}x^2&\text{khi }x\le1\\ax+b&\text{khi }1\lt x\lt 3\\4x-1&\text{khi }x\ge3.\end{cases}$ Biết hàm số liên tục trên $\mathbb R$, tính $a-b$.
+\shortans{9}
+\loigiai{
+Liên tục tại $x=1$: $a+b=1$. Liên tục tại $x=3$: $3a+b=11$. Suy ra $a=5$, $b=-4$ và $a-b=9$.
+}
+\end{ex}
+
+%=== Câu 8 ===%
+\dangbt{Tìm tham số để hàm số liên tục}
+\begin{ex}
+% Mức: VD
+Giá cước một hãng xe là $T(x)=\begin{cases}15x&\text{khi }0\lt x\le10\\12x+a&\text{khi }x\gt 10\end{cases}$ (nghìn đồng), với $x$ là số kilômét. Tìm $a$ để hàm số $T(x)$ liên tục tại $x=10$.
+\shortans{30}
+\loigiai{
+Cần $12\cdot10+a=15\cdot10$ nên $a=30$.
+}
+\end{ex}
+
+%=== Câu 9 ===%
+\dangbt{Hàm số liên tục trên một khoảng, một đoạn}
+\begin{ex}
+% Mức: TH
+Hàm số $y=\dfrac{x+1}{x^3-4x}$ gián đoạn tại bao nhiêu điểm?
+\shortans{3}
+\loigiai{
+Mẫu $x(x-2)(x+2)=0$ khi $x=0$, $x=2$, $x=-2$. Hàm số không xác định tại ba điểm này nên gián đoạn tại $3$ điểm.
+}
+\end{ex}
+
+%=== Câu 10 ===%
+\dangbt{Chứng minh phương trình có nghiệm}
+\begin{ex}
+% Mức: VD
+Phương trình $2x^3-6x+1=0$ có bao nhiêu nghiệm thuộc khoảng $(-2;2)$?
+\shortans{3}
+\loigiai{
+$f(x)=2x^3-6x+1$ liên tục trên $\mathbb R$; $f(-2)=-3$, $f(0)=1$, $f(1)=-3$, $f(2)=5$. Có nghiệm trong mỗi khoảng $(-2;0)$, $(0;1)$, $(1;2)$. Phương trình bậc ba có tối đa ba nghiệm nên có đúng $3$ nghiệm.
+}
+\end{ex}

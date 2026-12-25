@@ -1,0 +1,66 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 15. Giới hạn của dãy số
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Giới hạn hữu hạn của dãy số}
+\begin{phuongphap}
+\begin{enumerate}
+\item Phân thức: chia cả tử và mẫu cho luỹ thừa bậc cao nhất của $n$ ở mẫu.
+\item Có $a^n$: chia cho luỹ thừa có cơ số lớn nhất.
+\item Hiệu chứa căn dạng $\infty-\infty$: nhân với biểu thức liên hợp.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính $\lim\dfrac{4n^2+n}{2n^2-3}$.
+
+\textit{Lời giải.}
+
+$\lim\dfrac{4+\frac1n}{2-\frac3{n^2}}=2$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Giới hạn vô cực của dãy số}
+\begin{phuongphap}
+Đặt luỹ thừa bậc cao nhất (hoặc luỹ thừa có cơ số lớn nhất) làm nhân tử chung, rồi dùng: $\lim u_n=+\infty$, $\lim v_n=a\gt 0$ thì $\lim(u_nv_n)=+\infty$; nếu $a\lt 0$ thì $\lim(u_nv_n)=-\infty$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính $\lim(n^2-5n)$.
+
+\textit{Lời giải.}
+
+$n^2-5n=n^2\left(1-\dfrac5n\right)$ có giới hạn bằng $+\infty$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Tổng của cấp số nhân lùi vô hạn}
+\begin{phuongphap}
+\begin{enumerate}
+\item Xác định $u_1$, $q$ và kiểm tra $\left\lvert q\right\rvert\lt 1$.
+\item Dùng $S=\dfrac{u_1}{1-q}$.
+\end{enumerate}
+Với số thập phân vô hạn tuần hoàn, tách phần tuần hoàn thành cấp số nhân lùi vô hạn.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính $1+\dfrac13+\dfrac19+\ldots$
+
+\textit{Lời giải.}
+
+$S=\dfrac1{1-\frac13}=\dfrac32$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Bài toán thực tế về giới hạn của dãy số}
+\begin{phuongphap}
+Lập công thức $u_n$ của đại lượng sau $n$ bước, thường là tổng của một cấp số nhân. Hỏi “về lâu dài” hoặc “lặp lại mãi” thì tính $\lim u_n$ hoặc tổng của cấp số nhân lùi vô hạn.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Một con lắc lần đầu đi được $20$ cm, mỗi lần sau đi được $90\%$ quãng đường của lần trước. Tính tổng quãng đường con lắc đi được đến khi dừng.
+
+\textit{Lời giải.}
+
+$S=\dfrac{20}{1-0{,}9}=200$ (cm).
+\end{vidumau}
