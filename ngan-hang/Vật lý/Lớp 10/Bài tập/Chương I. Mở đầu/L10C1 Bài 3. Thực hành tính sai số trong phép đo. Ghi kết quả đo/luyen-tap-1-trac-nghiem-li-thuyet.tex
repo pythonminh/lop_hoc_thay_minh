@@ -1,0 +1,544 @@
+% Môn: Vật lý
+% Lớp: 10
+% Chương: Chương I. Mở đầu
+% Bài: L10C1 Bài 3. Thực hành tính sai số trong phép đo. Ghi kết quả đo
+% Số câu: 38
+
+\section{Luyện tập 1: Trắc nghiệm lí thuyết}
+
+\begin{ex}
+	% ID: L10C1B3-LT001-TN
+	% Mức: TH
+	Gọi $\overline{A}$ là giá trị trung bình, $\Delta A'$ là sai số dụng cụ, $\overline{\Delta A}$ là sai số ngẫu nhiên, $\Delta A$ là sai số tuyệt đối. Sai số tỉ đối của phép đo là
+	\choice
+	{$\delta A=\dfrac{\overline{\Delta A}}{\overline{A}}\cdot 100\%$}
+	{$\delta A=\dfrac{\Delta A'}{\overline{A}}\cdot 100\%$}
+	{$\delta A=\dfrac{\overline{A}}{\overline{\Delta A}}\cdot 100\%$}
+	{\True $\delta A=\dfrac{\Delta A}{\overline{A}}\cdot 100\%$}
+	\loigiai{
+		Sai số tỉ đối là tỉ số phần trăm giữa sai số tuyệt đối và giá trị trung bình: $\delta A=\dfrac{\Delta A}{\overline{A}}\cdot 100\%$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT002-TN
+	% Mức: TH
+	Sai số tuyệt đối trung bình của n lần đo được tính theo công thức
+	\choice
+	{$A=\overline{A}\pm \Delta A$}
+	{\True $\overline{\Delta A}=\dfrac{\Delta A_{1}+\Delta A_{2}+\ldots+\Delta A_{n}}{n}$}
+	{$\Delta A=\overline{\Delta A}+\Delta A_{dc}$}
+	{$\delta A=\dfrac{\Delta A}{\overline{A}}\cdot 100\%$}
+	\loigiai{
+		Sai số tuyệt đối trung bình là trung bình cộng các sai số tuyệt đối của $n$ lần đo.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT003-TN
+	% Mức: TH
+	Với $\overline{\Delta A}$ là sai số ngẫu nhiên và ΔA' là sai số dụng cụ, sai số tuyệt đối của phép đo được xác định theo biểu thức
+	\choice
+	{ΔA=$\overline{\Delta A}$−ΔA'}
+	{\True ΔA=$\overline{\Delta A}$+ΔA'}
+	{ΔA=$\overline{\Delta A}/$ ΔA'}
+	{ΔA=$\overline{\Delta A}$.ΔA'}
+	\loigiai{
+		Sai số tuyệt đối của phép đo bằng tổng sai số ngẫu nhiên và sai số dụng cụ: $\Delta A=\overline{\Delta A}+\Delta A'$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT004-TN
+	% Mức: TH
+	Phép đo đại lượng Vật lý A với đại lượng B và C thông qua công thức liên hệ $A=\dfrac{B}{C^{2}}$. Theo đó sai số của phép đo gián tiếp của đại lượng A được tính theo công thức
+	\choice
+	{$\delta A=\delta B+\delta C$}
+	{\True $\delta A=\delta B+2\delta C$}
+	{$\delta A=\delta B-\delta C$}
+	{$\delta A=\delta B-2\delta C$}
+	\loigiai{
+		Sai số tỉ đối của một tích hay thương bằng tổng các sai số tỉ đối của các thừa số, luỹ thừa bậc 2 ứng với hệ số 2: $\delta A=\delta B+2\delta C$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT005-TN
+	% Mức: TH
+	Trong bài thực hành đo tốc độ của vật chuyển động, tốc độ trung bình của vật được tính bằng biểu thức $v=\dfrac{s}{t}$. Khi đó
+	\choice
+	{$\Delta v=\Delta s-\Delta t$}
+	{$\Delta v=\Delta s+\Delta t$}
+	{\True $\delta v=\delta s+\delta t$}
+	{$\delta v=\delta s-\delta t$}
+	\loigiai{
+		Sai số tỉ đối của một thương bằng tổng các sai số tỉ đối: $\delta v=\delta s+\delta t$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT006-TN
+	% Mức: TH
+	Sai số phép đo bao gồm
+	\choice
+	{sai số hệ thống và sai số đơn vị}
+	{\True sai số ngẫu nhiên và sai số hệ thống}
+	{sai số đơn vị và sai số dụng cụ}
+	{sai số ngẫu nhiên và sai số đơn vị}
+	\loigiai{
+		Sai số của phép đo gồm sai số ngẫu nhiên và sai số hệ thống.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT007-TN
+	% Mức: NB
+	Kết quả đo đại lượng $A$ được viết dưới dạng $A=\overline{A}\pm \Delta A$. Giá trị thực của đại lượng cần đo $A$ nằm trong khoảng
+	\choice
+	{từ $-\Delta A$ đến $+\Delta A$}
+	{\True từ $\overline{A}-\Delta A$ đến $\overline{A}+\Delta A$}
+	{từ $-\overline{A}-\Delta A$ đến $\overline{A}+\Delta A$}
+	{từ $\overline{A}-\ 2\Delta A$ đến $\overline{A}+2\Delta A$}
+	\loigiai{
+		Từ $A=\overline{A}\pm \Delta A$ suy ra $\overline{A}-\Delta A\le A\le \overline{A}+\Delta A$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT008-TN
+	% Mức: NB
+	Trong khoa học có rất nhiều hệ đơn vị được sử dụng, trong đó thông dụng nhất là hệ đơn vị
+	\choice
+	{\True đo lường quốc tế SI}
+	{đo lường cơ bản}
+	{dẫn xuất}
+	{đo lường Metric}
+	\loigiai{
+		Hệ đơn vị thông dụng nhất trong khoa học là hệ đơn vị đo lường quốc tế SI.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT009-TN
+	% Mức: NB
+	Hệ đơn vị đo lường quốc tế SI (System International) được xây dựng trên cơ sở của mấy đơn vị cơ bản?
+	\choice
+	{5}
+	{\True 7}
+	{6}
+	{8}
+	\loigiai{
+		Hệ SI có 7 đơn vị cơ bản: m, kg, s, A, K, mol, cd.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT010-TN
+	% Mức: NB
+	Đơn vị nào sau đây là đơn vị cơ bản trong hệ SI?
+	\choice
+	{\True m (mét)}
+	{h (giờ)}
+	{°C (độ C)}
+	{g (gam)}
+	\loigiai{
+		Mét là đơn vị cơ bản của độ dài. Đơn vị cơ bản của thời gian là giây, của nhiệt độ là kelvin, của khối lượng là kilôgam.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT011-TN
+	% Mức: NB
+	Trong hệ SI, đơn vị đo thời gian là
+	\choice
+	{giờ (h)}
+	{\True giây (s)}
+	{phút (min)}
+	{ngày}
+	\loigiai{
+		Đơn vị đo thời gian trong hệ SI là giây (s).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT012-TN
+	% Mức: NB
+	Trong hệ SI, đơn vị đo cường độ dòng điện là
+	\choice
+	{Volt (V)}
+	{Ohm (Ω)}
+	{\True Ampere (A)}
+	{Kelvin (K)}
+	\loigiai{
+		Đơn vị đo cường độ dòng điện trong hệ SI là ampe (A).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT013-TN
+	% Mức: NB
+	Đơn vị nào sau đây là đơn vị dẫn xuất thuộc hệ SI?
+	\choice
+	{°C}
+	{\True m/s}
+	{min (phút)}
+	{Cal (Calo)}
+	\loigiai{
+		Đơn vị m/s được suy ra từ hai đơn vị cơ bản là mét và giây.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT014-TN
+	% Mức: NB
+	Các đơn vị được suy ra từ 7 đơn vị cơ bản trong hệ SI được gọi là … của hệ SI.\\
+	Chọn cụm từ thích hợp sau đây điền vào dấu “…” trong câu trên:
+	\choice
+	{\True đơn vị dẫn xuất}
+	{thứ nguyên}
+	{đơn vị cơ bản}
+	{hệ đơn vị}
+	\loigiai{
+		Đơn vị được suy ra từ các đơn vị cơ bản gọi là đơn vị dẫn xuất.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT015-TN
+	% Mức: NB
+	Đại lượng nào là đại lượng cơ bản của hệ SI?
+	\choice
+	{Công suất}
+	{Hiệu điện thế}
+	{\True Cường độ dòng điện}
+	{Điện trở}
+	\loigiai{
+		Cường độ dòng điện là một trong bảy đại lượng cơ bản của hệ SI, có đơn vị là ampe.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT016-TN
+	% Mức: NB
+	Thứ nguyên của thời gian trong hệ SI kí hiệu là
+	\choice
+	{t}
+	{s}
+	{\True T}
+	{S}
+	\loigiai{
+		Thứ nguyên của thời gian được kí hiệu là T.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT017-TN
+	% Mức: NB
+	Thứ nguyên của chiều dài trong hệ SI kí hiệu là
+	\choice
+	{M}
+	{\True L}
+	{ℓ}
+	{m}
+	\loigiai{
+		Thứ nguyên của chiều dài được kí hiệu là L (M là thứ nguyên của khối lượng).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT018-TN
+	% Mức: NB
+	Trong các biểu thức Vật lí, hai vế của một biểu thức Vật lí phải có cùng
+	\choice
+	{\True thứ nguyên}
+	{đơn vị cơ bản}
+	{đơn vị dẫn xuất}
+	{đơn vị}
+	\loigiai{
+		Hai vế của một biểu thức vật lí luôn phải có cùng thứ nguyên.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT019-TN
+	% Mức: NB
+	Khi gia tốc trọng trường g được biểu diễn bằng đơn vị là m/s$^2$, thứ nguyên của gia tốc trọng trường g (trong hệ SI) là
+	\choice
+	{\True $L\cdot T^{-2}$}
+	{$L\cdot T^{-1}$}
+	{$M\cdot L\cdot T^{-2}$}
+	{$M\cdot L^{2}\cdot T^{-2}$}
+	\loigiai{
+		Đơn vị $\mathrm{m/s^2}$ ứng với thứ nguyên $L\cdot T^{-2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT020-TN
+	% Mức: NB
+	Trong hệ SI, thứ nguyên của khối lượng riêng (ρ) là
+	\choice
+	{$M⋅L$}
+	{$M⋅L^{-1}$}
+	{$M⋅L^{3}$}
+	{\True $M⋅L^{-3}$}
+	\loigiai{
+		Từ $\rho=\dfrac{m}{V}$ suy ra thứ nguyên của khối lượng riêng là $\dfrac{M}{L^{3}}=M\cdot L^{-3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT021-TN
+	% Mức: NB
+	Phân tích thứ nguyên của khối lượng riêng ρ theo thứ nguyên của các đại lượng cơ bản trong hệ SI, ta có đơn vị của khối lượng riêng ρ trong hệ SI là
+	\choice
+	{$\mathrm{kg\cdot m^3}$}
+	{\True $\mathrm{kg\cdot m^{-3}}$}
+	{$\mathrm{kg\cdot m^2}$}
+	{$\mathrm{kg\cdot m^{-2}}$}
+	\loigiai{
+		Thứ nguyên của khối lượng riêng là $M\cdot L^{-3}$ nên đơn vị trong hệ SI là $\mathrm{kg\cdot m^{-3}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT022-TN
+	% Mức: NB
+	Chọn câu đúng. Phép đo trực tiếp là:
+	\choice
+	{phép so sánh trực tiếp đại lượng vật lí cần đo với đại lượng khác loại thông qua dụng cụ đo}
+	{\True phép so sánh trực tiếp đại lượng vật lí cần đo với đại lượng cùng loại thông qua dụng cụ đo}
+	{phép đo mà giá trị của đại lượng cần đo được xác định thông qua các đại lượng đo trực tiếp}
+	{phép đo mà giá trị của đại lượng cần đo được xác định thông qua công thức toán}
+	\loigiai{
+		Phép đo trực tiếp là phép so sánh trực tiếp đại lượng cần đo với đại lượng cùng loại (được chọn làm đơn vị) thông qua dụng cụ đo.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT023-TN
+	% Mức: TH
+	Cách ghi kết quả đo của một đại lượng vật lí
+	\choice
+	{\True $x=\overline{x}\pm \Delta x$}
+	{$x=\dfrac{x_{1}+x_{2}+\ldots+x_{n}}{n}$}
+	{$x=\dfrac{\Delta x}{\overline{x}}$}
+	{$x=\Delta x\cdot \overline{x}$}
+	\loigiai{
+		Kết quả đo gồm giá trị trung bình kèm theo sai số tuyệt đối: $x=\overline{x}\pm \Delta x$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT024-TN
+	% Mức: TH
+	Chọn đáp án \textbf{sai}.
+	\choice
+	{Sai số hệ thống là sai số có tính qui luật và được lặp lại ở tất cả các lần đo làm cho giá trị đo tăng hoặc giảm một lượng nhất định so với giá trị thực}
+	{Sai số ngẫu nhiên là sai số xuất phát từ sai sót, phản xạ của người làm thí nghiệm hoặc từ những yếu tố ngẫu nhiên bên ngoài, thường có nguyên nhân không rõ ràng và dẫn đến sự phân tán của các kết quả đo xung quanh một giá trị trung bình}
+	{Sai số hệ thống thường xuất phát từ dụng cụ đo, ngoài ra sai số hệ thống còn xuất phát từ độ chia nhỏ nhất của dụng cụ đo}
+	{\True Sai số hệ thống xuất phát từ các nguyên nhân chủ quan (đến từ người đo) và các nguyên nhân khách quan (do điều kiện môi trường thay đổi) gây ra}
+	\loigiai{
+		Sai số do nguyên nhân chủ quan của người đo và do điều kiện môi trường thay đổi là sai số ngẫu nhiên.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT025-TN
+	% Mức: TH
+	Chọn phát biểu \textbf{sai}.
+	\choice
+	{Phép đo trực tiếp là phép so sánh trực tiếp qua dụng cụ đo}
+	{\True Mọi đại lượng vật lý đều có thể đo trực tiếp}
+	{Phép đo gián tiếp là phép đo có giá trị của đại lượng cần đo được xác định thông qua các đại lượng được đo trực tiếp}
+	{Phép đo gián tiếp thông qua một công thức liên hệ với các đại lượng đo trực tiếp}
+	\loigiai{
+		Nhiều đại lượng như khối lượng riêng, gia tốc rơi tự do, … phải đo gián tiếp qua các đại lượng khác.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT026-TN
+	% Mức: TH
+	Nguyên nhân nào sau đây \textbf{không phải} là nguyên nhân gây ra sai số khi đo thời gian của một hoạt động?
+	\choice
+	{Không hiệu chỉnh đồng hồ}
+	{Đặt mắt nhìn lệch}
+	{Đọc kết quả chậm}
+	{\True Hoạt động diễn ra chậm}
+	\loigiai{
+		Hoạt động diễn ra chậm hay nhanh không gây ra sai số; ba nguyên nhân còn lại đều làm số đo thời gian bị lệch.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT027-TN
+	% Mức: TH
+	Chọn phát biểu \textbf{sai}. Sai số ngẫu nhiên
+	\choice
+	{không có nguyên nhân rõ ràng}
+	{\True do sai sót của dụng cụ đo}
+	{do giác quan của con người bị hạn chế}
+	{chịu tác động của điều kiện làm việc}
+	\loigiai{
+		Sai sót do dụng cụ đo gây ra sai số hệ thống, không phải sai số ngẫu nhiên.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT028-TN
+	% Mức: NB
+	Trong các phép đo dưới đây, đâu là phép đo trực tiếp?\\
+	(1) Dùng thước đo chiều cao.\\
+	(2) Dùng cân đo cân nặng.\\
+	(3) Dùng cân và ca đong đo khối lượng riêng của nước.\\
+	(4) Dùng đồng hồ và cột cây số đo tốc độ của người lái xe.
+	\choice
+	{\True (1), (2)}
+	{(1), (2), (4)}
+	{(2), (3), (4)}
+	{(2), (4)}
+	\loigiai{
+		Phép đo (1) và (2) đọc ngay kết quả trên dụng cụ. Khối lượng riêng ở (3) và tốc độ ở (4) phải tính qua công thức nên là phép đo gián tiếp.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT029-TN
+	% Mức: NB
+	Sai số nào có thể loại trừ trước khi đo?
+	\choice
+	{\True Sai số hệ thống}
+	{Sai số ngẫu nhiên}
+	{Sai số tương đối}
+	{Sai số tuyệt đối}
+	\loigiai{
+		Sai số hệ thống có thể loại trừ trước khi đo bằng cách hiệu chỉnh dụng cụ, ví dụ chỉnh kim về vạch số 0.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT030-TN
+	% Mức: TH
+	Sai số hệ thống
+	\choice
+	{do sử dụng dụng cụ không đúng cách gây ra}
+	{\True đến từ dụng cụ đo}
+	{không thể tránh khỏi khi đo}
+	{do điều kiện bên ngoài gây ra khi đo đạc}
+	\loigiai{
+		Sai số hệ thống là sai số có tính quy luật, xuất phát từ dụng cụ đo.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT031-TN
+	% Mức: TH
+	Để khắc phục sai số ngẫu nhiên, ta thường làm gì?
+	\choice
+	{Xem và điều chỉnh lại thao tác đo}
+	{\True Tiến hành thí nghiệm nhiều lần và tính sai số}
+	{Khởi động lại thiết bị thí nghiệm}
+	{Sử dụng nhiều dụng cụ cùng loại để đo}
+	\loigiai{
+		Lặp lại phép đo nhiều lần rồi lấy giá trị trung bình và tính sai số giúp hạn chế sai số ngẫu nhiên.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT032-TN
+	% Mức: TH
+	Sai số tuyệt đối của một phép đo:
+	\choice
+	{được xác định bằng hiệu số giữa giá trị trung bình các lần đo và giá trị của mỗi lần đo}
+	{\True bằng tổng sai số dụng cụ và sai số tuyệt đối trung bình của các lần đo}
+	{là tỉ số giữa sai số tuyệt đối và giá trị trung bình của đại lượng đó}
+	{là sai số xuất phát từ sai sót, phản xạ của người làm thí nghiệm hoặc từ những yếu tố bên ngoài}
+	\loigiai{
+		Sai số tuyệt đối của phép đo $\Delta x=\overline{\Delta x}+\Delta x_{dc}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT033-TN
+	% Mức: TH
+	Khi đo n lần cùng một đại lượng x, ta nhận được các giá trị tương ứng với n lần do là: $x_{1}, x_{2},\ldots,x_{n}$. Giá trị trung bình của đại lượng x qua n lần đo này được tính theo công thức nào dưới đây?
+	\choice
+	{$\overline{x}=x_{1}+x_{2}+\ldots+x_{n}$}
+	{\True $\overline{x}=\dfrac{x_{1}+x_{2}+\ldots+x_{n}}{n}$}
+	{$\overline{x}=\dfrac{x_{1}+x_{2}+\ldots+x_{n}}{2}$}
+	{$\overline{x}=\dfrac{x_{1}\cdot x_{2}\ldots x_{n}}{n}$}
+	\loigiai{
+		Giá trị trung bình là trung bình cộng của $n$ lần đo.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT034-TN
+	% Mức: TH
+	Khi đo $n$ lần cùng một đại lượng $x$, ta nhận được các giá trị $x_{1}, x_{2}, \ldots, x_{n}$ có giá trị trung bình là $\overline{x}$. Sai số tuyệt đối ứng với lần đo thứ $i$ được tính bằng công thức
+	\choice
+	{$\Delta x_{i}=\dfrac{|\overline{x}-x_{i}|}{2}$}
+	{$\Delta x_{i}=\dfrac{|\overline{x}+x_{i}|}{2}$}
+	{\True $\Delta x_{i}=|\overline{x}-x_{i}|$}
+	{$\Delta x_{i}=|\overline{x}+x_{i}|$}
+	\loigiai{
+		Sai số tuyệt đối ứng với lần đo thứ $i$ bằng trị tuyệt đối của hiệu giữa giá trị trung bình và giá trị của lần đo đó.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT035-TN
+	% Mức: TH
+	Nguyên nhân của sai số hệ thống
+	\choice
+	{xuất phát từ những sai sót, phản xạ của người làm thí nghiệm}
+	{thường không có nguyên nhân rõ ràng}
+	{xuất phát từ các yếu tố ngẫu nhiên bên ngoài}
+	{\True xuất phát từ dụng cụ đo}
+	\loigiai{
+		Sai số hệ thống có tính quy luật, xuất phát từ dụng cụ đo. Ba nguyên nhân còn lại gây ra sai số ngẫu nhiên.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT036-TN
+	% Mức: TH
+	Sai số hệ thống xuất phát từ độ chia nhỏ nhất của dụng cụ đo gọi là
+	\choice
+	{\True sai số dụng cụ}
+	{sai số ngẫu nhiên}
+	{sai số tỉ đối}
+	{sai số tuyệt đối}
+	\loigiai{
+		Sai số xuất phát từ độ chia nhỏ nhất của dụng cụ đo gọi là sai số dụng cụ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT037-TN
+	% Mức: TH
+	Sai số dụng cụ thường lấy bằng
+	\choice
+	{\True một nửa độ chia nhỏ nhất trên dụng cụ đo}
+	{một phần tư độ chia nhỏ nhất trên dụng cụ đo}
+	{một nửa giới hạn đo của dụng cụ đo}
+	{hai lần độ chia nhỏ nhất của dụng cụ đo}
+	\loigiai{
+		Sai số dụng cụ thường lấy bằng một nửa độ chia nhỏ nhất (hoặc bằng một độ chia nhỏ nhất, tuỳ dụng cụ).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: L10C1B3-LT038-TN
+	% Mức: TH
+	Một phép đo thể tích (V) có giá trị trung bình của các lần đo là 20 ml, sai số tuyệt đối của phép đo là 1 ml. Kết quả của phép đo được trình bày như thế nào?
+	\choice
+	{$V=20$ ml}
+	{$V=21$ ml}
+	{$V=19$ ml}
+	{\True $V=20 \pm 1$ (ml)}
+	\loigiai{
+		Kết quả đo được viết $V=\overline{V}\pm \Delta V=20\pm 1$ (ml).
+	}
+\end{ex}
