@@ -267,7 +267,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=47"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=48"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -895,8 +895,12 @@
 
   /* ================= gói học: mỗi học viên chỉ mở lời giải thuộc gói đã đăng ký =================
      Phạm vi gói: "all" · "thpt|<Môn>" · "lop|<Lớp>" · "mon|<Môn>|<Lớp>" (máy chủ VIP giữ danh sách, xem tools/vip-worker) */
+  const qgName = sub => "THPTQG " + (sub === "Vật lý" ? "Vật Lý" : sub);
+  // đề ôn thi tốt nghiệp là mục riêng theo môn, không tính vào Lớp 12
+  const mon = f => f.term === "THPT" ? qgName(f.subject) : f.subject, lop = f => f.term === "THPT" ? "" : f.grade, monLop = f => [mon(f), lop(f)].filter(Boolean).join(" · ");
+  const monOrder = (a, b) => a.startsWith("THPTQG ") - b.startsWith("THPTQG ") || subjOrder(a.replace("THPTQG ", "").replace("Vật Lý", "Vật lý")) - subjOrder(b.replace("THPTQG ", "").replace("Vật Lý", "Vật lý")) || coll.compare(a, b);
   const packHas = (scope, f) => { const [k, a, b] = scope.split("|"); return k === "all" || (k === "thpt" ? f.term === "THPT" && f.subject === a : f.term !== "THPT" && (k === "lop" ? f.grade === a : k === "mon" && f.subject === a && f.grade === b)); };
-  const packName = scope => { const [k, a, b] = scope.split("|"); return k === "all" ? "Toàn bộ" : k === "thpt" ? "Ôn thi TN THPT – " + a : k === "lop" ? a + " – tất cả các môn" : `${a} – ${b}`; };
+  const packName = scope => { const [k, a, b] = scope.split("|"); return k === "all" ? "Toàn bộ" : k === "thpt" ? qgName(a) : k === "lop" ? a + " – tất cả các môn" : `${a} – ${b}`; };
   const livePacks = () => (vipState.packs || []).filter(p => p.expires > Date.now());
   // vipState.packs = null: máy chủ chưa có gói học hoặc hồ sơ cũ chưa gán gói → xem toàn bộ như trước
   const vipFor = f => vip() && (adminSession() || !!leaderGroup() || !vipState.packs || (!!f.group && f.group === vipState.group) || livePacks().some(p => packHas(p.scope, f)));
@@ -967,7 +971,7 @@
     const by = fn => all.filter(fn).sort((a, b) => (progOf(b).u || 0) - (progOf(a).u || 0));
     const L = { dang: ["Đang làm", by(f => progOf(f).st === "dang")], xong: ["Hoàn thành", by(f => progOf(f).st === "xong")], sao: ["★ Đề đánh dấu", by(f => progOf(f).star)], cau: ["🔖 Câu đánh dấu", by(f => progOf(f).m?.length)] };
     const cur = L[tab] ? tab : "dang", cnt = k => k === "cau" ? L.cau[1].reduce((a, f) => a + progOf(f).m.length, 0) : L[k][1].length;
-    const where = f => `${f.subject} · ${f.grade} · ${f.kind === "exam" ? TERM_NAME[f.term] : lessonName(f.lesson || f.chapter)}`;
+    const where = f => [monLop(f), f.term === "THPT" ? "" : f.kind === "exam" ? TERM_NAME[f.term] : lessonName(f.lesson || f.chapter)].filter(Boolean).join(" · ");
     const EMPTY = { dang: "Chưa có đề đang làm dở.", xong: "Chưa hoàn thành đề nào. Kiểm tra hết các câu hoặc nộp bài tính giờ thì đề được ghi là hoàn thành.", sao: "Chưa đánh dấu đề nào. Bấm ☆ bên cạnh đề để lưu lại.", cau: "Chưa đánh dấu câu nào. Trong đề, bấm « Đánh dấu ôn lại » dưới câu cần xem lại." };
     view().innerHTML = `<div class="meH"><h1 class="pageT">📈 Tiến trình của ${esc(vipState.name)}</h1><button type="button" class="btn sm" id="meOut">Đăng xuất</button></div>
       <h2 class="h2">Gói của em</h2><div class="meG">${!vipState.packs ? card("Toàn bộ nội dung", all, vipState.expires) : live.map(p => card(packName(p.scope), all.filter(f => packHas(p.scope, f)), p.expires)).join("") || '<p class="muted">Tài khoản chưa có gói nào. Nhắn thầy qua Zalo 0946 111 107 để đăng ký.</p>'}</div>
@@ -993,10 +997,10 @@
     const COL = ["#7c3aed", "#2563eb", "#0f9d8a", "#d97706", "#db2777", "#4f46e5", "#0891b2", "#16a34a"];
     const rows = (list, max) => list.map(([name, nf, nq], i) => `<div class="stRow"><i style="background:${COL[i % COL.length]}"></i><span class="stN">${esc(name)}<em style="width:${Math.max(3, Math.round(100 * nf / max))}%;background:${COL[i % COL.length]}"></em></span><b style="color:${COL[i % COL.length]}">${nf.toLocaleString("vi")} tệp</b><small>${nq.toLocaleString("vi")} câu</small></div>`).join("");
     const grp = (keyf) => { const m = new Map(); for (const f of fs) { const k = keyf(f); if (!k) continue; const e = m.get(k) || [k, 0, 0]; e[1]++; e[2] += n(f); m.set(k, e); } return [...m.values()].sort((a, b) => b[2] - a[2]); };
-    const byKind = grp(f => KIND[f.kind]), bySG = grp(f => f.subject + " · " + f.grade).sort((a, b) => { const [sa, ga] = a[0].split(" · "), [sb, gb] = b[0].split(" · "); return subjOrder(sa) - subjOrder(sb) || coll.compare(ga, gb); });
+    const byKind = grp(f => KIND[f.kind]), bySG = grp(monLop).sort((a, b) => { const [sa, ga = ""] = a[0].split(" · "), [sb, gb = ""] = b[0].split(" · "); return monOrder(sa, sb) || coll.compare(ga, gb); });
     const T = ["TN", "DS", "TLN", "TL"], TN = { TN: "Trắc nghiệm", DS: "Đúng – Sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
     const types = T.map(t => `<span class="stChip"><b>${fs.reduce((a, f) => a + (f.counts?.[t] || 0), 0).toLocaleString("vi")}</b> ${TN[t]}</span>`).join("");
-    const grades = [...new Set(fs.map(f => f.grade))].sort(coll.compare).map(g => `${esc(g)}: <b>${fs.filter(f => f.grade === g).length}</b> tệp`).join(" · ");
+    const lg = f => lop(f) || "Ôn thi THPTQG", grades = [...new Set(fs.map(lg))].sort(coll.compare).map(g => `${esc(g)}: <b>${fs.filter(f => lg(f) === g).length}</b> tệp`).join(" · ");
     return `<section class="stats2"><h2 class="h2">📊 Thống kê kho đề</h2>
       <div class="stBig"><span>TỔNG NGÂN HÀNG CÂU HỎI</span><b>${total.toLocaleString("vi")}</b><small>câu hỏi · ${sol.toLocaleString("vi")} câu có lời giải chi tiết</small></div>
       <div class="stTri"><div><b>${ex.length.toLocaleString("vi")}</b><span>đề ôn thi, kiểm tra</span></div><div><b>${sum(ex).toLocaleString("vi")}</b><span>câu nằm trong các đề</span></div><div><b>${fs.filter(f => f.kind !== "exam" && n(f) > 0).length.toLocaleString("vi")}</b><span>bộ bài luyện theo bài, dạng</span></div></div>
@@ -1020,11 +1024,11 @@
       <section class="big3">
         <a class="bigcard blue" href="#/bai"><span class="ic">📘</span><b>Bài tập theo chương</b><span>Chọn môn, lớp, chương rồi luyện từng bài, từng dạng.</span></a>
         <a class="bigcard amber" href="#/de"><span class="ic">📝</span><b>Đề ôn thi – kiểm tra</b><span>Đề giữa kì, cuối kì I và II. Làm có tính giờ.</span></a>
-        ${files().some(f => f.term === "THPT") ? `<a class="bigcard red" href="${esc(hashWith("#/de", { s: files().find(f => f.term === "THPT").subject, g: "Lớp 12", k: "THPT" }))}"><span class="ic">🎯</span><b>Ôn thi THPT QG</b><span>${files().filter(f => f.term === "THPT").length} đề theo cấu trúc mới (Toán, Vật lí), làm có tính giờ.</span></a>` : ""}
+        ${[...new Set(files().filter(f => f.term === "THPT").map(mon))].sort(monOrder).map(x => `<a class="bigcard red" href="${esc(hashWith("#/de", { s: x }))}"><span class="ic">🎯</span><b>${esc(x)}</b><span>${files().filter(f => f.term === "THPT" && mon(f) === x).length} đề ôn thi tốt nghiệp theo cấu trúc mới, làm có tính giờ.</span></a>`).join("")}
         <div class="bigcard green"><span class="ic">🔑</span><b>Đáp án &amp; lời giải</b><span><b>Đáp án:</b> nhập mã thầy gửi qua Zalo.<br><b>Lời giải:</b> dành cho học viên VIP.</span>
           <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${isAdmin() ? "👑 ADMIN" : previewVip() ? "👀 VIP (thầy)" : vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập HS / ADMIN"}</button></span></div>
       </section>
-      ${last.length ? `<section><h2 class="h2">Mở gần đây</h2><div class="recent">${last.map(f => `<a href="#/f/${f.id}"><b>${esc(f.title)}</b><span>${esc([f.subject, f.grade, f.kind === "exam" ? TERM_NAME[f.term] : lessonName(f.lesson || f.chapter)].join(" · "))}</span></a>`).join("")}</div></section>` : ""}`;
+      ${last.length ? `<section><h2 class="h2">Mở gần đây</h2><div class="recent">${last.map(f => `<a href="#/f/${f.id}"><b>${esc(f.title)}</b><span>${esc([monLop(f), f.term === "THPT" ? "" : f.kind === "exam" ? TERM_NAME[f.term] : lessonName(f.lesson || f.chapter)].filter(Boolean).join(" · "))}</span></a>`).join("")}</div></section>` : ""}`;
     $("#homeKey").onclick = openUnlock; $("#homeVip").onclick = openVip;
   }
 
@@ -1127,40 +1131,42 @@
     setNav("de");
     const ex = files().filter(f => f.kind === "exam"), KEY = "lhm-de-sel";
     if (!ex.length) { view().innerHTML = `<h1 class="pageT">📝 Đề ôn thi – kiểm tra</h1><p class="muted">Chưa có đề.</p>`; return; }
-    const p = params(), old = store.get(KEY, {}), num = (s, g, k) => ex.filter(f => (!s || f.subject === s) && (!g || f.grade === g) && (!k || f.term === k)).length;
-    const ss = [...new Set(ex.map(f => f.subject))].sort((a, b) => subjOrder(a) - subjOrder(b) || coll.compare(a, b));
-    let s = p.get("s") || old.s; if (!ss.includes(s)) s = ss.includes("Toán") ? "Toán" : ss[0];
-    const gs = [...new Set(ex.filter(f => f.subject === s).map(f => f.grade))].sort(coll.compare);
+    const p = params(), old = store.get(KEY, {}), num = (s, g, k) => ex.filter(f => (!s || mon(f) === s) && (!g || lop(f) === g) && (!k || f.term === k)).length;
+    const ss = [...new Set(ex.map(mon))].sort(monOrder);
+    let s = p.get("s") || old.s; if ((p.has("s") ? p.get("k") : old.k) === "THPT" && ss.includes(qgName(s))) s = qgName(s); // link cũ: Toán, Lớp 12, THPT
+    if (!ss.includes(s)) s = ss.includes("Toán") ? "Toán" : ss[0];
+    const gs = [...new Set(ex.filter(f => mon(f) === s).map(lop))].sort(coll.compare), qg = s.startsWith("THPTQG ");
     let g = p.get("g") || old.g; if (!gs.includes(g)) g = gs[gs.length - 1];
-    let k = p.has("s") || p.has("k") ? p.get("k") || "" : old.k || ""; if (k && !num(s, g, k)) k = "";
-    store.set(KEY, { s, g, k });
+    let k = p.has("s") || p.has("k") ? p.get("k") || "" : old.k || ""; if (qg || (k && !num(s, g, k))) k = "";
+    store.set(KEY, { s, g: g || old.g, k });
     const ST = { chua: "Chưa làm", dang: "Đang làm", xong: "Hoàn thành", sao: "★ Đánh dấu" }, st = student() && ST[p.get("st")] ? p.get("st") : "", isSt = (f, x) => x === "sao" ? !!progOf(f).star : progOf(f).st === x;
     const q0 = p.get("q") || "", btn = (o, on, label, n) => `<a class="${on ? "on" : ""}${n ? "" : " off"}" ${n ? `href="${hashWith("#/de", o)}"` : 'aria-disabled="true"'}${on ? ' aria-current="true"' : ""}>${label}<small>${n}</small></a>`;
-    const cur0 = ex.filter(f => f.subject === s && f.grade === g && (!k || f.term === k)), cur = ex.filter(f => f.subject === s && f.grade === g && (!st || isSt(f, st)));
+    const cur0 = ex.filter(f => mon(f) === s && lop(f) === g && (!k || f.term === k)), cur = ex.filter(f => mon(f) === s && lop(f) === g && (!st || isSt(f, st)));
     const section = t => {
       const list = cur.filter(f => f.term === t); if (!list.length) return "";
       const by = new Map(); for (const f of list) { const y = examInfo(f).type; if (!by.has(y)) by.set(y, []); by.get(y).push(f); }
       return `<section class="deSec t-${t}"><h2><span>${t === "THPT" ? "TN" : t}</span>${TERM_FULL[t]}<small>${list.length} đề</small></h2>${[...by.keys()].sort(coll.compare).map(y =>
         `<div class="deType"><h3>${esc(y)} <small>${by.get(y).length} đề</small></h3><div class="deList">${by.get(y).sort((a, b) => (examInfo(a).no ? 0 : 1) - (examInfo(b).no ? 0 : 1) || coll.compare(examInfo(a).note, examInfo(b).note) * (t === "THPT" ? 0 : 1) || examInfo(a).no - examInfo(b).no || coll.compare(a.title, b.title)).map(f => examRow(f)).join("")}</div></div>`).join("")}</section>`;
     };
-    const none = TERMS.filter(t => t !== "THPT" && !num(s, g, t)).map(t => TERM_FULL[t].toLowerCase());
+    const none = qg ? [] : TERMS.filter(t => t !== "THPT" && !num(s, g, t)).map(t => TERM_FULL[t].toLowerCase());
     view().innerHTML = `<h1 class="pageT">📝 Đề ôn thi – kiểm tra</h1>
       <p class="muted">Chọn môn, lớp, kì rồi mở đề. Trong đề, bấm <b>Làm bài có tính giờ</b> hoặc luyện từng câu.</p>
       <input class="search" type="search" id="deSearch" placeholder="Tìm trong tất cả ${ex.length} đề (tên, trường, lớp, số đề…)" aria-label="Tìm đề" value="${esc(q0)}">
       <div id="deMain"><div class="dePick">
-        <div><b>Môn</b><nav class="seg" aria-label="Môn">${ss.map(x => btn({ s: x, g, k }, x === s, esc(x), num(x))).join("")}</nav></div>
-        <div><b>Lớp</b><nav class="seg" aria-label="Lớp">${gs.map(x => btn({ s, g: x, k }, x === g, esc(x), num(s, x))).join("")}</nav></div>
-        <div><b>Kì</b><nav class="seg" aria-label="Kì">${btn({ s, g }, !k, "Tất cả", num(s, g))}${TERMS.filter(t => t !== "THPT" || num(s, g, t)).map(t => btn({ s, g, k: t }, k === t, t === "THPT" ? "Tốt nghiệp THPT" : TERM_FULL[t], num(s, g, t))).join("")}</nav></div>
+        <div><b>Môn</b><nav class="seg" aria-label="Môn">${ss.map(x => btn({ s: x, ...(x.startsWith("THPTQG ") ? {} : { g: g || old.g || "", k }) }, x === s, esc(x), num(x))).join("")}</nav></div>
+        ${qg ? "" : `<div><b>Lớp</b><nav class="seg" aria-label="Lớp">${gs.map(x => btn({ s, g: x, k }, x === g, esc(x), num(s, x))).join("")}</nav></div>
+        <div><b>Kì</b><nav class="seg" aria-label="Kì">${btn({ s, g }, !k, "Tất cả", num(s, g))}${TERMS.filter(t => t !== "THPT").map(t => btn({ s, g, k: t }, k === t, TERM_FULL[t], num(s, g, t))).join("")}</nav></div>`}
         ${student() ? `<div><b>Của em</b><nav class="seg" aria-label="Tiến trình">${btn({ s, g, k }, !st, "Tất cả", cur0.length)}${Object.keys(ST).map(x => btn({ s, g, k, st: x }, st === x, ST[x], cur0.filter(f => isSt(f, x)).length)).join("")}</nav></div>` : ""}
       </div>
       ${(k ? [k] : TERMS).map(section).join("") || '<p class="muted">Không có đề nào trong mục này.</p>'}
       ${!k && !st && none.length ? `<p class="muted sm">Chưa có đề: ${none.join(", ")}.</p>` : ""}</div>
       <div id="deFound" hidden></div>`;
+    for (const n of view().querySelectorAll(".dePick nav")) { const on = n.querySelector(".on"); if (on) n.scrollLeft = on.offsetLeft - n.offsetLeft - (n.clientWidth - on.offsetWidth) / 2; } // điện thoại: cuộn ngang tới mục đang chọn
     const inp = $("#deSearch"), find = () => {
       const q = fold(inp.value), box = $("#deFound"), main = $("#deMain"); main.hidden = !!q; box.hidden = !q; if (!q) return;
-      const ws = q.split(" "), hit = ex.filter(f => { const t = " " + fold([f.title, f.subject, f.grade, f.term, TERM_FULL[f.term]].join(" ")); return ws.every(w => t.includes(/^\d+$/.test(w) ? " " + w : w)); })
-        .sort((a, b) => subjOrder(a.subject) - subjOrder(b.subject) || coll.compare(a.grade, b.grade) || TERMS.indexOf(a.term) - TERMS.indexOf(b.term) || coll.compare(a.title, b.title));
-      box.innerHTML = `<p class="muted" role="status">${hit.length ? `Tìm thấy ${hit.length} đề` : "Không tìm thấy đề phù hợp. Thử tên trường hoặc số đề khác."}</p><div class="deList">${hit.map(f => examRow(f, `${f.subject} · ${f.grade} · ${TERM_FULL[f.term] || f.term}`)).join("")}</div>`;
+      const ws = q.split(" "), hit = ex.filter(f => { const t = " " + fold([f.title, monLop(f), f.term, TERM_FULL[f.term]].join(" ")); return ws.every(w => t.includes(/^\d+$/.test(w) ? " " + w : w)); })
+        .sort((a, b) => monOrder(mon(a), mon(b)) || coll.compare(lop(a), lop(b)) || TERMS.indexOf(a.term) - TERMS.indexOf(b.term) || coll.compare(a.title, b.title));
+      box.innerHTML = `<p class="muted" role="status">${hit.length ? `Tìm thấy ${hit.length} đề` : "Không tìm thấy đề phù hợp. Thử tên trường hoặc số đề khác."}</p><div class="deList">${hit.map(f => examRow(f, f.term === "THPT" ? mon(f) : `${monLop(f)} · ${TERM_FULL[f.term] || f.term}`)).join("")}</div>`;
     };
     inp.oninput = () => { history.replaceState(null, "", hashWith("#/de", { s, g, ...(k && { k }), ...(st && { st }), ...(inp.value && { q: inp.value }) })); find(); };
     if (q0) find();
@@ -1307,8 +1313,8 @@
     if (f && f.group && !seeGroup(f)) { view().innerHTML = `<p class="muted">Tài liệu riêng của nhóm <b>${esc(f.group)}</b>. Đăng nhập VIP của nhóm để xem. <a href="#/">Về trang chủ</a></p>`; return; }
     if (!f) { view().innerHTML = `<p class="muted">Không tìm thấy tệp. <a href="#/">Về trang chủ</a></p>`; return; }
     setNav(f.kind === "exam" ? "de" : "bai"); remember(id);
-    const back = f.kind === "exam" ? [["Đề ôn thi", "#/de"]] : [["Bài tập", hashWith("#/bai", { s: f.subject, g: f.grade })]];
-    view().innerHTML = crumbs([...back, [f.subject + " · " + f.grade, null], [f.kind === "exam" ? TERM_NAME[f.term] : f.chapter, null]]) +
+    const back = f.kind === "exam" ? [["Đề ôn thi", hashWith("#/de", { s: mon(f), ...(lop(f) && { g: f.grade }) })]] : [["Bài tập", hashWith("#/bai", { s: f.subject, g: f.grade })]];
+    view().innerHTML = crumbs([...back, [monLop(f), null], ...(f.term === "THPT" ? [] : [[f.kind === "exam" ? TERM_NAME[f.term] : f.chapter, null]])]) +
       `<h1 class="pageT">${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}${countQ(f) ? starBtn(f) : ""}</h1>${f.kind !== "exam" ? `<p class="sub">${esc(f.title)}</p>` : ""}<p class="loading">Đang tải câu hỏi…</p>`;
     // trang có thể bị vẽ lại trong lúc tải (phiên VIP vừa xác nhận, học sinh bấm sang bài khác): lượt cũ dừng, không đụng trang mới
     const ld = view().querySelector(".loading");
@@ -2872,7 +2878,7 @@ ${items}`;
     const sections = secs(0);
     const intro = () => {
       const dl = cfg.d && cfg.d.n ? `<div class="duelBan">⚔️ <b>${esc(cfg.d.n)}</b> thách em làm bài này${cfg.d.s != null ? `: đạt <b>${String(cfg.d.s).replace(".", ",")}/10</b>${cfg.d.k != null ? ` (đúng ${cfg.d.k}/${cfg.d.N} câu)` : ""}${cfg.d.sec ? ` trong ${mmssOf(cfg.d.sec)}` : ""}. Em có vượt qua không?` : "!"}</div>` : "";
-      view().innerHTML = `<section class="examIntro">${dl}<p class="eyebrow">${esc(f.subject + " · " + f.grade)}</p><h1>${esc(cfg.t)}</h1>
+      view().innerHTML = `<section class="examIntro">${dl}<p class="eyebrow">${esc(monLop(f))}</p><h1>${esc(cfg.t)}</h1>
         <ul class="facts"><li>⏱ <b>${cfg.m} phút</b></li><li>📄 <b>${qs.length} câu</b>: ${sections.map(([t, a]) => a.length + " " + TYPE_NAME[t].toLowerCase()).join(", ")}</li><li>Hết giờ bài tự nộp.</li></ul>
         <button class="btn primary big" id="go">Bắt đầu làm bài</button></section>`;
       $("#go").onclick = () => { store.set(KEY, { end: cfg.s ? cfg.s + cfg.m * 60e3 : Date.now() + cfg.m * 60e3, a: {}, seed: newSeed() }); run(); };
@@ -3161,6 +3167,6 @@ ${items}`;
     route();
     vipRestore();
   }
-  window.LHM = { S, unlocked, vip, packCatalog, packName, countQ, loadDoc, describe, REPO, BRANCH };
+  window.LHM = { S, unlocked, vip, packCatalog, packName, monLop, countQ, loadDoc, describe, REPO, BRANCH };
   boot();
 })();
