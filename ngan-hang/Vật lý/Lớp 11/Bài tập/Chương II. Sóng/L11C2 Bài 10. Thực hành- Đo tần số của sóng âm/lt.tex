@@ -1,20 +1,71 @@
 % Môn: Vật lý
 % Lớp: 11
 % Chương: Chương II. Sóng
-% Bài: L11C2 Bài 10. Thực hành: Đo tần số của sóng âm
+% Bài: L11C2 Bài 10. Thực hành- Đo tần số của sóng âm
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Mục đích và dụng cụ}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+\textbf{Mục đích:} đo tần số của sóng âm.
+\begin{itemize}
+\item Nguồn âm: âm thoa và búa cao su, hoặc loa nối máy phát tần số.
+\item Micro chuyển dao động âm thành dao động điện cùng tần số, bộ khuếch đại tín hiệu.
+\item \textbf{Dao động kí điện tử} hiển thị đồ thị điện áp theo thời gian; hoặc máy tính có phần mềm hiển thị sóng âm.
+\end{itemize}
 \end{kienthuc}
+
+\subsubsection{2. Cách tiến hành}
+
+\begin{kienthuc}
+\begin{enumerate}
+\item Nối micro với dao động kí, bật dao động kí, đặt micro gần nguồn âm.
+\item Gõ âm thoa (hoặc bật loa), chỉnh núm biên độ và thang thời gian để thấy vài chu kì ổn định trên màn hình.
+\item Đếm số độ chia trục ngang ứng với một hoặc nhiều chu kì.
+\item Tính $T=\dfrac{\text{số độ chia}\cdot\text{thời gian mỗi độ chia}}{\text{số chu kì}}$, rồi $f=\dfrac1T$.
+\item Lặp lại nhiều lần, tính giá trị trung bình và sai số.
+\end{enumerate}
+\end{kienthuc}
+
+\begin{chuy}
+Đo trên \textbf{nhiều chu kì} thì sai số nhỏ hơn đo trên một chu kì. Sai số tỉ đối của tần số bằng sai số tỉ đối của chu kì: $\delta f=\delta T$. Giữ yên lặng để tránh tạp âm.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trên màn hình dao động kí, $2$ chu kì chiếm $9{,}0$ độ chia, thang thời gian là $0{,}50\ \mathrm{ms}$ mỗi độ chia. Tính tần số âm.
+
+\textit{Lời giải.} $2T=9{,}0\cdot0{,}50=4{,}5\ \mathrm{ms}$ nên $T=2{,}25\ \mathrm{ms}$. $f=\dfrac{1}{2{,}25\cdot10^{-3}}\approx444\ \mathrm{Hz}$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Công dụng của dao động kí và cách đọc chu kì trên màn hình.
+\item Tần số âm $f=\dfrac1T$.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Đo tần số nốt nhạc bằng ứng dụng trên điện thoại rồi so với giá trị chuẩn.
+\item Đánh giá sai số và đề xuất cách giảm sai số.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/8039cbdb}{Bài tập} (162 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/8039cbdb?c=1}{Nhận biết dụng cụ và bố trí thí nghiệm đo tần số âm}
+\item \href{#/f/8039cbdb?c=21}{Phân tích tín hiệu âm bằng dao động kí và phần mềm}
+\item \href{#/f/8039cbdb?c=41}{Thiết kế phương án thí nghiệm đo tần số của nguồn âm}
+\item \href{#/f/8039cbdb?c=61}{Xử lí số liệu nhiều lần đo và báo cáo kết quả tần số}
+\item \href{#/f/8039cbdb?c=81}{Xử lí đồ thị dao động âm để xác định chu kì và tần số}
+\item \href{#/f/8039cbdb?c=101}{Đánh giá kết quả và sai số phép đo tần số âm}
+\end{itemize}
+\end{itemize}
+\end{chuy}

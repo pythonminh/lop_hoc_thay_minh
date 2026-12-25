@@ -3,18 +3,74 @@
 % Chương: Chương IV. Dòng điện. Mạch điện
 % Bài: L11C4 Bài 23. Điện trở. Định luật Ohm
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Điện trở}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+\textbf{Điện trở} đặc trưng cho mức độ cản trở dòng điện của vật dẫn:
+\[R=\dfrac UI,\]
+đơn vị ôm ($\mathrm{\Omega}$). Dây dẫn đồng tính: $R=\rho\dfrac lS$ với $\rho$ là điện trở suất ($\mathrm{\Omega\cdot m}$).
 \end{kienthuc}
+
+\subsubsection{2. Định luật Ohm}
+
+\begin{kienthuc}
+Cường độ dòng điện chạy qua vật dẫn kim loại ở nhiệt độ không đổi tỉ lệ thuận với hiệu điện thế giữa hai đầu vật dẫn, tỉ lệ nghịch với điện trở:
+\[I=\dfrac UR.\]
+Đường đặc trưng vôn – ampe của vật dẫn kim loại ở nhiệt độ xác định là đoạn thẳng qua gốc toạ độ; đường càng dốc (trục đứng là $I$) thì điện trở càng nhỏ.
+\end{kienthuc}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & Ghép nối tiếp & Ghép song song \\ \hline
+Dòng điện & $I=I_1=I_2$ & $I=I_1+I_2$ \\ \hline
+Hiệu điện thế & $U=U_1+U_2$ & $U=U_1=U_2$ \\ \hline
+Điện trở & $R=R_1+R_2$ & $\dfrac1R=\dfrac1{R_1}+\dfrac1{R_2}$ \\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection{3. Nguyên nhân gây ra điện trở, ảnh hưởng của nhiệt độ}
+
+\begin{kienthuc}
+\begin{itemize}
+\item Electron chuyển động có hướng va chạm với các ion dương dao động ở nút mạng tinh thể kim loại nên bị cản trở.
+\item \textbf{Kim loại (đèn sợi đốt)}: nhiệt độ tăng, ion dao động mạnh hơn, điện trở \textbf{tăng}. Đường đặc trưng của đèn sợi đốt là đường cong.
+\item \textbf{Điện trở nhiệt NTC}: nhiệt độ tăng, điện trở \textbf{giảm} mạnh. \textbf{Điện trở nhiệt PTC}: nhiệt độ tăng, điện trở tăng. Dùng làm cảm biến nhiệt độ.
+\end{itemize}
+\end{kienthuc}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Đặt $6{,}0\ \mathrm{V}$ vào hai đầu dây dẫn thì dòng điện là $0{,}30\ \mathrm{A}$. Tính điện trở và dòng điện khi hiệu điện thế là $10\ \mathrm{V}$ (nhiệt độ không đổi).
+
+\textit{Lời giải.} $R=\dfrac{6{,}0}{0{,}30}=20\ \mathrm{\Omega}$. $I=\dfrac{10}{20}=0{,}50\ \mathrm{A}$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Định luật Ohm $I=\dfrac UR$ cho vật dẫn kim loại ở nhiệt độ không đổi.
+\item Ảnh hưởng của nhiệt độ lên điện trở kim loại và điện trở nhiệt.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Vẽ và đọc đường đặc trưng vôn – ampe.
+\item Giải thích vì sao đèn sợi đốt thường cháy lúc vừa bật.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/04d084bb}{Bài tập} (16 câu).
+\item \href{#/f/0a19b1a4}{Luyện tập 1: Trắc nghiệm lí thuyết} (13 câu).
+\item \href{#/f/1a6b7b52}{Luyện tập 2: Trắc nghiệm tính toán} (25 câu).
+\item \href{#/f/411f2fc3}{Luyện tập 3: Tự luận} (55 câu).
+\item \href{#/f/e476fbe4}{Phiếu 10 phút: Tự luận ngắn} (5 câu).
+\end{itemize}
+\end{chuy}

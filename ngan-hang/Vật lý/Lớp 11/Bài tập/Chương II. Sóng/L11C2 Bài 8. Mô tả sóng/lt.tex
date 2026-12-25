@@ -3,18 +3,81 @@
 % Chương: Chương II. Sóng
 % Bài: L11C2 Bài 8. Mô tả sóng
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Sự tạo thành sóng}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+\textbf{Sóng cơ} là dao động lan truyền trong một môi trường. Khi sóng truyền, các phần tử môi trường chỉ dao động quanh vị trí cân bằng của chúng, \textbf{không bị cuốn theo sóng}.
 \end{kienthuc}
+
+\subsubsection{2. Các đại lượng đặc trưng}
+
+\begin{kienthuc}
+\begin{itemize}
+\item \textbf{Biên độ sóng} $A$: độ lệch lớn nhất của phần tử sóng khỏi vị trí cân bằng.
+\item \textbf{Chu kì} $T$, \textbf{tần số} $f=\dfrac1T$: bằng chu kì, tần số dao động của phần tử môi trường, và bằng của nguồn.
+\item \textbf{Bước sóng} $\lambda$: quãng đường sóng truyền được trong một chu kì; cũng là khoảng cách giữa hai đỉnh sóng liên tiếp.
+\item \textbf{Tốc độ truyền sóng}: $v=\dfrac{\lambda}{T}=\lambda f$, phụ thuộc môi trường.
+\item \textbf{Cường độ sóng}: năng lượng sóng truyền qua một đơn vị diện tích vuông góc với phương truyền trong một đơn vị thời gian: $I=\dfrac{E}{S\cdot\Delta t}$, đơn vị $\ \mathrm{W/m^2}$.
+\end{itemize}
+\end{kienthuc}
+
+\begin{chuy}
+Khi sóng truyền từ môi trường này sang môi trường khác: \textbf{tần số không đổi}, tốc độ và bước sóng thay đổi.
+\end{chuy}
+
+\subsubsection{3. Phương trình sóng, độ lệch pha}
+
+\begin{kienthuc}
+Nguồn O dao động $u_O=A\cos\omega t$. Điểm M cách O đoạn $x$ theo chiều truyền sóng:
+\[u_M=A\cos\left(\omega t-\dfrac{2\pi x}{\lambda}\right).\]
+Hai điểm trên một phương truyền cách nhau $d$ lệch pha $\Delta\varphi=\dfrac{2\pi d}{\lambda}$: cùng pha khi $d=k\lambda$, ngược pha khi $d=\left(k+\dfrac12\right)\lambda$.
+\end{kienthuc}
+
+\begin{chuy}
+Phân biệt hai đồ thị: \textbf{độ dịch chuyển – khoảng cách} (hình dạng sóng tại một thời điểm) cho biết $\lambda$; \textbf{độ dịch chuyển – thời gian} (dao động của một phần tử) cho biết $T$.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Sóng nước có $5$ đỉnh liên tiếp trải dài $8{,}0\ \mathrm{m}$, một chiếc phao nhô lên $10$ lần trong $18\ \mathrm{s}$. Tính tốc độ truyền sóng.
+
+\textit{Lời giải.} $5$ đỉnh ứng với $4$ bước sóng: $\lambda=2{,}0\ \mathrm{m}$. $10$ lần nhô ứng với $9$ chu kì: $T=2{,}0\ \mathrm{s}$. $v=\dfrac{\lambda}{T}=1{,}0\ \mathrm{m/s}$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Sóng truyền dao động và năng lượng, không truyền phần tử môi trường; $v=\lambda f$.
+\item Các đại lượng đặc trưng của sóng: biên độ, chu kì, tần số, bước sóng, tốc độ, cường độ.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Đọc bước sóng, chu kì từ hai loại đồ thị.
+\item Ước lượng tốc độ sóng nước từ quan sát thực tế.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/e08cfce1}{Bài tập} (169 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/e08cfce1?c=1}{Bài toán tổng hợp về các đại lượng đặc trưng của sóng}
+\item \href{#/f/e08cfce1?c=20}{Khai thác đồ thị sóng và quan hệ pha giữa các điểm}
+\item \href{#/f/e08cfce1?c=40}{Nhận biết bản chất và sự truyền sóng cơ}
+\item \href{#/f/e08cfce1?c=60}{Phân tích trạng thái và chiều truyền sóng từ dữ kiện quan sát}
+\item \href{#/f/e08cfce1?c=80}{Vận dụng khái niệm sóng cơ trong các hiện tượng thực tế}
+\item \href{#/f/e08cfce1?c=100}{Xác định bước sóng, chu kì, tần số và tốc độ truyền sóng}
+\end{itemize}
+\item \href{#/f/1fc3b97a}{Luyện tập 1: Trắc nghiệm lí thuyết} (20 câu).
+\item \href{#/f/211ff148}{Luyện tập 2: Trắc nghiệm tính toán} (85 câu).
+\item \href{#/f/522a8a05}{Luyện tập 3: Đúng sai} (7 câu).
+\item \href{#/f/a6abe00f}{Luyện tập 4: Trả lời ngắn} (22 câu).
+\item \href{#/f/e40e6ae6}{Phiếu 10 phút: Tự luận ngắn} (15 câu).
+\end{itemize}
+\end{chuy}

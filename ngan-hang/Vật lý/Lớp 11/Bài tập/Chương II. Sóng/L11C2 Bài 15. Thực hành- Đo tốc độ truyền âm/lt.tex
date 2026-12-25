@@ -1,20 +1,79 @@
 % Môn: Vật lý
 % Lớp: 11
 % Chương: Chương II. Sóng
-% Bài: L11C2 Bài 15. Thực hành: Đo tốc độ truyền âm
+% Bài: L11C2 Bài 15. Thực hành- Đo tốc độ truyền âm
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Cơ sở của phép đo}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+Đặt loa phát âm tần số $f$ ở miệng ống có pit-tông. Dịch pit-tông để thay đổi chiều dài cột không khí. Khi trong ống có \textbf{sóng dừng}, âm nghe to nhất. Hai vị trí liên tiếp của pit-tông cho âm to nhất ứng với chiều dài $l_1$, $l_2$ thoả mãn
+\[l_2-l_1=\dfrac\lambda2\ \Rightarrow\ v=\lambda f=2(l_2-l_1)f.\]
 \end{kienthuc}
+
+\begin{chuy}
+Dùng hiệu $l_2-l_1$ thay cho riêng $l_1$ vì bụng sóng ở miệng ống nằm hơi nhô ra ngoài miệng ống, lấy hiệu thì loại được sai lệch này.
+\end{chuy}
+
+\subsubsection{2. Dụng cụ và các bước}
+
+\begin{kienthuc}
+\begin{itemize}
+\item Ống trụ trong suốt có pit-tông và thước đo, loa nhỏ, máy phát tần số, giá đỡ.
+\end{itemize}
+\begin{enumerate}
+\item Chỉnh máy phát ở tần số đã chọn, ví dụ $500\ \mathrm{Hz}$, đặt loa gần miệng ống.
+\item Kéo pit-tông từ từ ra xa miệng ống đến khi nghe âm to nhất lần thứ nhất, đọc $l_1$.
+\item Kéo tiếp đến khi nghe âm to nhất lần thứ hai, đọc $l_2$.
+\item Lặp lại ít nhất ba lần, rồi làm với tần số khác.
+\end{enumerate}
+\end{kienthuc}
+
+\subsubsection{3. Xử lí kết quả}
+
+\begin{kienthuc}
+Tính $\overline v=2\,\overline{(l_2-l_1)}\,f$. Đặt $d=l_2-l_1$, sai số tỉ đối: $\delta v=\delta d+\delta f$. Ghi kết quả $v=\overline v\pm\Delta v$.
+\end{kienthuc}
+
+\begin{chuy}
+Tốc độ truyền âm trong không khí tăng theo nhiệt độ, nên cần ghi nhiệt độ phòng. Ở $20^\circ\mathrm{C}$ tốc độ này khoảng $343\ \mathrm{m/s}$.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Với $f=500\ \mathrm{Hz}$ đo được $l_1=16{,}0\ \mathrm{cm}$, $l_2=50{,}2\ \mathrm{cm}$. Tính tốc độ truyền âm.
+
+\textit{Lời giải.} $\lambda=2(50{,}2-16{,}0)=68{,}4\ \mathrm{cm}=0{,}684\ \mathrm{m}$. $v=0{,}684\cdot500=342\ \mathrm{m/s}$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Đo tốc độ truyền âm bằng sóng dừng: $v=2(l_2-l_1)f$.
+\item Cách giảm sai số khi xác định vị trí âm to nhất.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Tự bố trí phép đo với ống nhựa và ứng dụng phát âm trên điện thoại.
+\item So sánh kết quả đo với giá trị tra cứu theo nhiệt độ.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/a1b11de0}{Bài tập} (162 câu), theo dạng:
+\begin{itemize}
+\item \href{#/f/a1b11de0?c=1}{Lắp đặt và sử dụng ống cộng hưởng}
+\item \href{#/f/a1b11de0?c=21}{Nhận biết mục đích và dụng cụ thí nghiệm đo tốc độ truyền âm}
+\item \href{#/f/a1b11de0?c=41}{Tính tốc độ truyền âm từ số liệu thí nghiệm}
+\item \href{#/f/a1b11de0?c=61}{Xác định các vị trí cộng hưởng liên tiếp}
+\item \href{#/f/a1b11de0?c=81}{Xử lí số liệu và đánh giá sai số phép đo}
+\item \href{#/f/a1b11de0?c=101}{Đề xuất cải tiến và vận dụng thí nghiệm đo tốc độ truyền âm}
+\end{itemize}
+\end{itemize}
+\end{chuy}

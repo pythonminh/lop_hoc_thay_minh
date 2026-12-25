@@ -3,18 +3,84 @@
 % Chương: Chương I. Dao động
 % Bài: L11C1 Bài 2. Mô tả dao động điều hòa
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Các đại lượng đặc trưng}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+\begin{itemize}
+\item \textbf{Biên độ} $A$: độ lớn cực đại của li độ.
+\item \textbf{Chu kì} $T$: thời gian vật thực hiện một dao động toàn phần, đơn vị $\ \mathrm{s}$.
+\item \textbf{Tần số} $f$: số dao động toàn phần trong một giây, $f=\dfrac1T$, đơn vị $\ \mathrm{Hz}$.
+\item \textbf{Tần số góc}: $\omega=\dfrac{2\pi}{T}=2\pi f$, đơn vị $\ \mathrm{rad/s}$.
+\end{itemize}
 \end{kienthuc}
+
+\subsubsection{2. Độ lệch pha giữa hai dao động cùng chu kì}
+
+\begin{kienthuc}
+\[\Delta\varphi=\varphi_1-\varphi_2.\]
+\begin{itemize}
+\item $\Delta\varphi>0$: dao động 1 sớm pha hơn dao động 2.
+\item $\Delta\varphi=0$ (hoặc $2k\pi$): hai dao động \textbf{cùng pha}.
+\item $\Delta\varphi=\pm\pi$: hai dao động \textbf{ngược pha}.
+\item Đọc từ đồ thị: hai dao động lệch nhau khoảng thời gian $\Delta t$ thì $\Delta\varphi=\dfrac{2\pi}{T}\Delta t$.
+\end{itemize}
+\end{kienthuc}
+
+\subsubsection{3. Trạng thái ban đầu của vật}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Lúc $t=0$ & Pha ban đầu \\ \hline
+Ở biên dương ($x=A$) & $\varphi=0$ \\ \hline
+Qua vị trí cân bằng theo chiều dương & $\varphi=-\dfrac\pi2$ \\ \hline
+Qua vị trí cân bằng theo chiều âm & $\varphi=\dfrac\pi2$ \\ \hline
+Ở biên âm ($x=-A$) & $\varphi=\pi$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{chuy}
+Vật đi theo chiều dương khi pha nằm trong khoảng từ $-\pi$ đến $0$, đi theo chiều âm khi pha nằm trong khoảng từ $0$ đến $\pi$. Trong một chu kì vật đi được quãng đường $4A$.
+\end{chuy}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Từ đồ thị li độ – thời gian đọc được: li độ lớn nhất $6{,}0\ \mathrm{cm}$, hai đỉnh dương liên tiếp cách nhau $0{,}50\ \mathrm{s}$, lúc $t=0$ vật qua vị trí cân bằng theo chiều dương. Viết phương trình dao động.
+
+\textit{Lời giải.} $A=6{,}0\ \mathrm{cm}$, $T=0{,}50\ \mathrm{s}$, $\omega=\dfrac{2\pi}{0{,}50}=4\pi\ \mathrm{rad/s}$, $\varphi=-\dfrac\pi2$. Vậy $x=6{,}0\cos\left(4\pi t-\dfrac\pi2\right)\ \mathrm{cm}$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Các đại lượng $A$, $T$, $f$, $\omega$, $\varphi$ và mối liên hệ giữa chúng.
+\item Độ lệch pha cho biết hai dao động sớm, trễ pha so với nhau.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Đọc đồ thị li độ – thời gian để viết phương trình dao động.
+\item Mô tả trạng thái của vật tại một thời điểm bất kì.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/7cc1e70d}{Bài tập đề cương} (6 câu).
+\item \href{#/f/018718d3}{Dạng: Xác định các đại lượng đặc trưng của dao động dựa vào số dao động toàn phần và thời gian} (13 câu).
+\item \href{#/f/31c2234d}{Dạng: Xác định các đại lượng đặc trưng từ phương trình li độ} (17 câu).
+\item \href{#/f/99da109c}{Dạng: Xác định pha ban đầu, pha dao động và trạng thái li độ tại thời điểm t} (8 câu).
+\item \href{#/f/acf46b6b}{Dạng: Xác định trạng thái của vật tại một thời điểm xác định} (20 câu).
+\item \href{#/f/0d0d3372}{Bài tập} (31 câu).
+\item \href{#/f/5b7f9f77}{Luyện tập 1: Trắc nghiệm lí thuyết} (17 câu).
+\item \href{#/f/19c872b1}{Luyện tập 2: Trắc nghiệm tính toán} (11 câu).
+\item \href{#/f/1809741e}{Luyện tập 3: Đúng sai} (12 câu).
+\item \href{#/f/b6385204}{Luyện tập 4: Trả lời ngắn} (7 câu).
+\item \href{#/f/0a53ae7f}{Phiếu 10 phút: Tự luận ngắn} (5 câu).
+\end{itemize}
+\end{chuy}

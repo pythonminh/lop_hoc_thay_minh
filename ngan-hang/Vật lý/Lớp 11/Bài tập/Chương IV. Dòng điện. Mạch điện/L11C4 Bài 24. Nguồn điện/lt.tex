@@ -3,18 +3,85 @@
 % Chương: Chương IV. Dòng điện. Mạch điện
 % Bài: L11C4 Bài 24. Nguồn điện
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
-\subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsection{Lý thuyết trọng tâm}
+
+\subsubsection{1. Nguồn điện}
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+Điều kiện để có dòng điện là phải có hiệu điện thế giữa hai đầu vật dẫn. \textbf{Nguồn điện} là thiết bị tạo ra và duy trì hiệu điện thế giữa hai cực, nhờ đó duy trì dòng điện trong mạch.
 \end{kienthuc}
+
+\begin{kienthuc}
+Bên trong nguồn, \textbf{lực lạ} (không phải lực điện trường tĩnh) tách các điện tích trái dấu, đưa điện tích dương về cực dương, electron về cực âm. Ở pin và acquy, lực lạ có bản chất hoá học.
+\end{kienthuc}
+
+\subsubsection{2. Suất điện động}
+
+\begin{kienthuc}
+\textbf{Suất điện động} đặc trưng cho khả năng thực hiện công của nguồn điện, bằng công của lực lạ khi dịch chuyển một đơn vị điện tích dương theo vòng kín:
+\[\mathcal E=\dfrac Aq.\]
+Đơn vị: vôn ($\mathrm{V}$).
+\end{kienthuc}
+
+\subsubsection{3. Ảnh hưởng của điện trở trong}
+
+\begin{kienthuc}
+Nguồn điện có \textbf{điện trở trong} $r$. Khi phát dòng điện $I$:
+\[U=\mathcal E-Ir,\qquad I=\dfrac{\mathcal E}{R+r}.\]
+\begin{itemize}
+\item Mạch hở ($I=0$): $U=\mathcal E$.
+\item Mạch kín: $U<\mathcal E$; $I$ càng lớn thì $U$ càng nhỏ.
+\item Đoản mạch ($R\approx0$): $I=\dfrac{\mathcal E}{r}$ rất lớn, nguy hiểm.
+\end{itemize}
+\end{kienthuc}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & Suất điện động & Hiệu điện thế \\ \hline
+Đặc trưng cho & Khả năng sinh công của nguồn & Khả năng sinh công của điện trường trên đoạn mạch \\ \hline
+Phụ thuộc mạch ngoài & Không & Có \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Ghép $n$ nguồn giống nhau & Suất điện động & Điện trở trong \\ \hline
+Nối tiếp & $n\mathcal E$ & $nr$ \\ \hline
+Song song & $\mathcal E$ & $\dfrac rn$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Acquy có $\mathcal E=12\ \mathrm{V}$, $r=0{,}50\ \mathrm{\Omega}$ nối với điện trở $R=5{,}5\ \mathrm{\Omega}$. Tính cường độ dòng điện và hiệu điện thế giữa hai cực.
+
+\textit{Lời giải.} $I=\dfrac{12}{5{,}5+0{,}50}=2{,}0\ \mathrm{A}$. $U=12-2{,}0\cdot0{,}50=11\ \mathrm{V}$.
+\end{vidumau}
+
 \begin{emdahoc}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Suất điện động $\mathcal E=\dfrac Aq$ và vai trò của lực lạ.
+\item Hiệu điện thế giữa hai cực nguồn $U=\mathcal E-Ir$.
+\end{itemize}
 \end{emdahoc}
+
 \begin{emcothe}
-\begin{itemize}\item \end{itemize}
+\begin{itemize}
+\item Giải thích vì sao đèn xe mờ đi khi khởi động động cơ.
+\item Nêu cách phòng tránh đoản mạch.
+\end{itemize}
 \end{emcothe}
+
+\subsubsection{Luyện tập theo bài}
+\begin{chuy}
+Học xong lý thuyết, bấm vào từng mục để làm bài.
+\begin{itemize}
+\item \href{#/f/18b09e46}{Bài tập} (25 câu).
+\item \href{#/f/3beb2f25}{Luyện tập 1: Trắc nghiệm} (44 câu).
+\item \href{#/f/50095e11}{Luyện tập 2: Tự luận} (33 câu).
+\item \href{#/f/beec5401}{Phiếu 10 phút: Tự luận ngắn} (5 câu).
+\end{itemize}
+\end{chuy}
