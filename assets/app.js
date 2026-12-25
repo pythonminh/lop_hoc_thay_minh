@@ -230,7 +230,7 @@
 
   /* ================= VIP (lời giải) — dùng máy chủ VIP sẵn có ================= */
   const VIP_API = window.LHM_VIP_API || "https://lop-hocthayminh-vip.lienminh102.workers.dev", VIP_SESSION = "lhm-vip-pin-session-v1", VIP_DEVICE = "lhm-vip-device-v1";
-  const vipState = { name: "", expires: 0, token: "", group: "" };
+  const vipState = { name: "", expires: 0, token: "", group: "", packs: null };
   const leaderGroup = () => { try { return JSON.parse(localStorage.getItem("lhm-leader") || "null")?.group?.folder || ""; } catch { return ""; } };
   const seeGroup = f => !f.group || adminSession() || f.group === (vipState.group || leaderGroup()); // nhóm riêng: chỉ ADMIN, trưởng nhóm và học viên nhóm đó
   const ADMIN_SES = "lhm-admin-session";
@@ -267,7 +267,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=46"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=47"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -285,7 +285,8 @@
   async function vipCheck(token) {
     const r = await vipApi("/api/vip/status", null, token);
     if (r.vip !== true || r.deviceBound !== true || !(Number(r.expires) > Date.now())) throw Error("Phiên VIP không hợp lệ hoặc đã hết hạn.");
-    Object.assign(vipState, { name: r.name || "VIP", expires: Number(r.expires), token, group: r.group || "" });
+    Object.assign(vipState, { name: r.name || "VIP", expires: Number(r.expires), token, group: r.group || "", packs: Array.isArray(r.packs) ? r.packs : null });
+    await loadProg(r);
     try { // học viên đồng thời là trưởng nhóm: dùng chính phiên VIP làm khóa trưởng nhóm
       if (r.leader && r.group_info) localStorage.setItem("lhm-leader", JSON.stringify({ key: token, group: r.group_info, via: "vip" }));
       else if (JSON.parse(localStorage.getItem("lhm-leader") || "null")?.via === "vip") localStorage.removeItem("lhm-leader");
@@ -304,15 +305,20 @@
     if (adminSession()) return adminMenu();
     if (vip()) {
       if (leaderGroup() && !adminSession() && !vipState.name) { location.hash = "#/admin"; return; }
-      if (leaderGroup() && vipState.name && confirm(`${vipState.name} là trưởng nhóm. Bấm OK để mở trang trưởng nhóm, Hủy để xem tùy chọn đăng xuất.`)) { location.hash = "#/admin"; return; }
-      if (confirm(`Đang đăng nhập VIP: ${vipState.name}. Bấm OK để đăng xuất trên máy này.`)) {
-        vipApi("/api/vip/logout", {}, vipState.token).catch(() => {});
-        Object.assign(vipState, { name: "", expires: 0, token: "", group: "" }); try { if (JSON.parse(localStorage.getItem("lhm-leader") || "null")?.via === "vip") localStorage.removeItem("lhm-leader"); } catch {}
+      if (leaderGroup() && vipState.name && confirm(`${vipState.name} là trưởng nhóm. Bấm OK để mở trang trưởng nhóm, Hủy để xem tiến trình của mình.`)) { location.hash = "#/admin"; return; }
+      location.hash = "#/toi"; return;
+    }
+    openLogin();
+  }
+  async function vipLogout() {
+      if (confirm(`Đăng xuất ${vipState.name} trên máy này?`)) {
+        await pushProg(); clearTimeout(PG.t); vipApi("/api/vip/logout", {}, vipState.token).catch(() => {});
+        Object.assign(vipState, { name: "", expires: 0, token: "", group: "", packs: null }); Object.assign(PG, { key: "", all: {}, dirty: new Set(), sync: false }); try { if (JSON.parse(localStorage.getItem("lhm-leader") || "null")?.via === "vip") localStorage.removeItem("lhm-leader"); } catch {}
         try { localStorage.removeItem(VIP_SESSION); sessionStorage.removeItem("lhm-online-vip-token"); } catch {}
         syncUnlock(); route();
       }
-      return;
-    }
+  }
+  function openLogin() {
     const d = $("#vipDlg"); $("#vipMsg").textContent = ""; $("#vipMove").hidden = true; $("#vipMoveOut").textContent = ""; $("#vipPin").value = ""; $("#admPw").value = ""; try { if (!$("#vipPhone").value) $("#vipPhone").value = localStorage.getItem("lhm-vip-phone") || ""; } catch {} d.showModal(); setLoginMode(loginMode); if (loginMode === "hs" && $("#vipPhone").value) $("#vipPin").focus();
   }
 
@@ -322,14 +328,14 @@
     const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(t || "").replace(/\s+/g, "").toLowerCase()));
     return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("") === UNLOCK_HASH;
   }
-  const seeKey = () => unlocked() || vip() || !!S.forceKey;
+  const seeKey = f => unlocked() || (f ? vipFor(f) : vip()) || !!S.forceKey;
   function syncUnlock() {
     const b = $("#unlockBtn"); b.textContent = unlocked() ? "✓ Đáp án" : "🔑 Mã đáp án"; b.classList.toggle("on", unlocked());
     const v = $("#vipBtn"); v.textContent = isAdmin() ? "👑 ADMIN" : previewVip() ? "👀 VIP (thầy)" : vip() ? "⭐ " + vipState.name : "⭐ Đăng nhập"; v.classList.toggle("on", vip());
     let bar = $("#pvBar");
     if (previewVip() && !bar) { bar = document.createElement("div"); bar.id = "pvBar"; bar.innerHTML = '👀 Đang xem như học sinh VIP <button type="button" class="btn sm">👑 Quay lại ADMIN</button>'; bar.querySelector("button").onclick = () => setPreview(false); document.body.append(bar); }
     if (!previewVip() && bar) bar.remove();
-    document.body.classList.toggle("unlocked", seeKey()); const so = $("#soanNav"); if (so) so.hidden = !vip();
+    document.body.classList.toggle("unlocked", seeKey()); const so = $("#soanNav"); if (so) so.hidden = !vip(); const me = $("#meNav"); if (me) me.hidden = !student();
   }
   function openUnlock() {
     if (unlocked()) { if (confirm("Máy này đã mở đáp án. Bấm OK để khóa lại.")) { store.del(UNLOCK_KEY); syncUnlock(); route(); } return; }
@@ -867,7 +873,7 @@
         if (r.deviceBound !== true || !/^[a-f0-9]{48}$/.test(r.token || "")) throw Error("Phiên VIP không hợp lệ.");
         await vipCheck(r.token);
         try { sessionStorage.setItem("lhm-online-vip-token", r.token); localStorage.setItem("lhm-vip-phone", phone); if ($("#vipRemember").checked) localStorage.setItem(VIP_SESSION, JSON.stringify({ token: r.token, expires: vipState.expires })); } catch {}
-        $("#vipDlg").close(); syncUnlock(); toast("Đã đăng nhập VIP: xem được lời giải."); route();
+        $("#vipDlg").close(); syncUnlock(); toast("Đã đăng nhập. Bấm vào tên em để xem gói và tiến trình."); route();
       } catch (err) { msg.textContent = err.status === 404 ? "Máy chủ chưa hỗ trợ PIN. Liên hệ thầy." : err.message; $("#vipMove").hidden = err.status !== 403; }
       finally { btn.disabled = false; }
     });
@@ -886,6 +892,92 @@
   const grades = s => [...new Set([...files().filter(f => f.subject === s).map(f => f.grade), ...Object.keys(S.cur?.subjects?.[s] || {})])].sort(coll.compare);
   const countQ = f => Object.values(f.counts || {}).reduce((a, b) => a + b, 0);
   const lessonName = l => l.replace(/^L\d+C\d+\s+/, "");
+
+  /* ================= gói học: mỗi học viên chỉ mở lời giải thuộc gói đã đăng ký =================
+     Phạm vi gói: "all" · "thpt|<Môn>" · "lop|<Lớp>" · "mon|<Môn>|<Lớp>" (máy chủ VIP giữ danh sách, xem tools/vip-worker) */
+  const packHas = (scope, f) => { const [k, a, b] = scope.split("|"); return k === "all" || (k === "thpt" ? f.term === "THPT" && f.subject === a : f.term !== "THPT" && (k === "lop" ? f.grade === a : k === "mon" && f.subject === a && f.grade === b)); };
+  const packName = scope => { const [k, a, b] = scope.split("|"); return k === "all" ? "Toàn bộ" : k === "thpt" ? "Ôn thi TN THPT – " + a : k === "lop" ? a + " – tất cả các môn" : `${a} – ${b}`; };
+  const livePacks = () => (vipState.packs || []).filter(p => p.expires > Date.now());
+  // vipState.packs = null: máy chủ chưa có gói học hoặc hồ sơ cũ chưa gán gói → xem toàn bộ như trước
+  const vipFor = f => vip() && (adminSession() || !!leaderGroup() || !vipState.packs || (!!f.group && f.group === vipState.group) || livePacks().some(p => packHas(p.scope, f)));
+  // các gói có thể bán, tự sinh theo môn và lớp đang có trong ngân hàng
+  function packCatalog() {
+    const fs = S.manifest.files.filter(f => f.kind !== "kh" && !f.group), uniq = a => [...new Set(a)].sort((x, y) => { const [, a1, b1] = x.split("|"), [, a2, b2] = y.split("|"); return subjOrder(a1) - subjOrder(a2) || coll.compare(a1, a2) || coll.compare(b1 || "", b2 || ""); });
+    return [["Ôn thi tốt nghiệp THPT", uniq(fs.filter(f => f.term === "THPT").map(f => "thpt|" + f.subject))], ["Môn theo khối lớp", uniq(fs.filter(f => f.term !== "THPT").map(f => `mon|${f.subject}|${f.grade}`))],
+      ["Theo khối lớp (tất cả các môn)", uniq(fs.filter(f => f.term !== "THPT").map(f => "lop|" + f.grade))], ["Toàn bộ", ["all"]]];
+  }
+
+  /* ================= tiến trình của học viên (lưu trên máy, đồng bộ lên máy chủ VIP khi có) =================
+     d: câu đã kiểm tra · t: tổng câu chấm được · c: câu đúng · s: điểm thi cao nhất · x: lúc hoàn thành · star: đánh dấu đề · m: câu đánh dấu · u: lúc sửa */
+  const student = () => !adminSession() && !!vipState.name;
+  const PG = { key: "", all: {}, dirty: new Set(), t: 0, sync: false };
+  const autoN = f => ["TN", "DS", "TLN"].reduce((a, k) => a + (f.counts?.[k] || 0), 0);
+  const pgSave = () => { store.set(PG.key, PG.all); store.set(PG.key + ":cho", [...PG.dirty]); };
+  function setProg(f, patch) {
+    if (!student()) return;
+    const o = { ...(PG.all[f.id] || {}), ...patch, u: Date.now() }; for (const k of Object.keys(o)) if (o[k] == null || o[k] === false) delete o[k];
+    PG.all[f.id] = o; PG.dirty.add(f.id); pgSave(); clearTimeout(PG.t); PG.t = setTimeout(pushProg, 2500);
+  }
+  async function pushProg() {
+    if (!PG.sync || !PG.dirty.size || !vipState.token) return;
+    const ids = [...PG.dirty].slice(0, 100), at = Object.fromEntries(ids.map(id => [id, PG.all[id]?.u]));
+    try { await vipApi("/api/vip/progress", { items: Object.fromEntries(ids.filter(id => PG.all[id]).map(id => [id, PG.all[id]])) }, vipState.token); ids.forEach(id => { if (PG.all[id]?.u === at[id]) PG.dirty.delete(id); }); pgSave(); if (PG.dirty.size) PG.t = setTimeout(pushProg, 1500); } catch {} // mất mạng: giữ lại, lần sau gửi tiếp
+  }
+  async function loadProg(r) {
+    PG.key = "lhm-prog:" + (r.id || fnv(vipState.name + (localStorage.getItem("lhm-vip-phone") || ""))); PG.all = store.get(PG.key, null); PG.dirty = new Set(store.get(PG.key + ":cho", [])); PG.sync = r.packs !== undefined;
+    if (!PG.all) { // lần đầu trên máy này: lấy lại phần đã làm và câu đã đánh dấu trước đây (chỉ khi máy chưa có học viên nào khác)
+      PG.all = {};
+      if (!store.get("lhm-prog-owner")) for (const f of S.manifest.files) {
+        const n = Object.keys(store.get("lhm-practice-" + f.id, {})).length, m = f.kind === "exam" ? [] : store.get("lhm-mark-" + f.id, []).map(Number).filter(Boolean), t = autoN(f);
+        if (n || m.length) { PG.all[f.id] = { d: Math.min(n, t), t, ...(t && n >= t ? { x: Date.now() } : {}), ...(m.length ? { m } : {}), u: Date.now() }; PG.dirty.add(f.id); }
+      }
+      store.set("lhm-prog-owner", PG.key); pgSave();
+    }
+    if (PG.sync) try {
+      const srv = (await vipApi("/api/vip/progress", null, vipState.token)).items || {};
+      for (const [id, x] of Object.entries(srv)) if (!PG.all[id] || !((PG.all[id].u || 0) > x.u)) { PG.all[id] = x; PG.dirty.delete(id); }
+      pgSave(); pushProg();
+    } catch {}
+  }
+  addEventListener("online", () => pushProg());
+  const progOf = f => { const p = PG.all[f.id] || {}, t = autoN(f); return { ...p, t, d: Math.min(p.d || 0, t || p.d || 0), st: p.x ? "xong" : p.d ? "dang" : "chua" }; };
+  const soVN = x => String(Math.round(x * 100) / 100).replace(".", ",");
+  function progBadge(f, short) {
+    if (!student()) return "";
+    const p = progOf(f);
+    if (p.st === "xong") return `<span class="pgB xong">✓${short ? "" : " Hoàn thành"}${p.s != null ? " · " + soVN(p.s) + "đ" : ""}</span>`;
+    if (p.st === "dang") return `<span class="pgB dang">${short ? "" : "Đang làm "}${p.d}/${p.t}</span>`;
+    return short ? "" : '<span class="pgB">Chưa làm</span>';
+  }
+  const lockBadge = f => student() && !vipFor(f) ? '<span class="pgB khoa" title="Lời giải đề này thuộc gói khác">🔒 Ngoài gói</span>' : "";
+  const starBtn = f => { if (!student()) return ""; const on = !!progOf(f).star; return `<button type="button" class="starB${on ? " on" : ""}" data-star="${f.id}" aria-pressed="${on}" title="${on ? "Bỏ đánh dấu đề" : "Đánh dấu đề"}" aria-label="${on ? "Bỏ đánh dấu" : "Đánh dấu"} ${esc(f.title)}">${on ? "★" : "☆"}</button>`; };
+  document.addEventListener("click", e => {
+    const b = e.target.closest?.("[data-star]"); if (!b) return; const f = S.byId.get(b.dataset.star); if (!f) return;
+    const on = !progOf(f).star; setProg(f, { star: on ? 1 : null }); b.outerHTML = starBtn(f); toast(on ? "Đã đánh dấu đề. Xem lại ở trang « Tiến trình »." : "Đã bỏ đánh dấu đề.");
+  });
+
+  // Trang của học viên: gói đang có, tiến trình theo gói, đề và câu đã đánh dấu
+  function pageMe() {
+    setNav("me");
+    if (!student()) { view().innerHTML = `<h1 class="pageT">📈 Tiến trình học tập</h1><p class="muted">Đăng nhập bằng số điện thoại và PIN để xem tiến trình của em.</p><button class="btn primary" id="meIn">⭐ Đăng nhập</button>`; $("#meIn").onclick = openVip; return; }
+    const day = ms => new Date(ms).toLocaleDateString("vi-VN"), all = files().filter(f => f.kind !== "kh" && countQ(f)), tab = params().get("t") || "dang";
+    const live = livePacks(), old = (vipState.packs || []).filter(p => p.expires <= Date.now());
+    const card = (name, fs, exp) => { const n = fs.length, x = fs.filter(f => progOf(f).st === "xong").length, sc = fs.map(f => progOf(f).s).filter(s => s != null), left = Math.ceil((exp - Date.now()) / 864e5);
+      return `<div class="meP"><b>${esc(name)}</b><div class="pbar"><span style="width:${n ? Math.round(x / n * 100) : 0}%"></span></div><p>Hoàn thành <b>${x}/${n}</b> đề, bài${sc.length ? ` · điểm thi trung bình <b>${soVN(sc.reduce((a, b) => a + b, 0) / sc.length)}</b>` : ""}</p><p class="muted sm${left <= 7 ? " err" : ""}">Hạn ${day(exp)}${left <= 7 ? ` · còn ${left} ngày` : ""}</p></div>`; };
+    const by = fn => all.filter(fn).sort((a, b) => (progOf(b).u || 0) - (progOf(a).u || 0));
+    const L = { dang: ["Đang làm", by(f => progOf(f).st === "dang")], xong: ["Hoàn thành", by(f => progOf(f).st === "xong")], sao: ["★ Đề đánh dấu", by(f => progOf(f).star)], cau: ["🔖 Câu đánh dấu", by(f => progOf(f).m?.length)] };
+    const cur = L[tab] ? tab : "dang", cnt = k => k === "cau" ? L.cau[1].reduce((a, f) => a + progOf(f).m.length, 0) : L[k][1].length;
+    const where = f => `${f.subject} · ${f.grade} · ${f.kind === "exam" ? TERM_NAME[f.term] : lessonName(f.lesson || f.chapter)}`;
+    const EMPTY = { dang: "Chưa có đề đang làm dở.", xong: "Chưa hoàn thành đề nào. Kiểm tra hết các câu hoặc nộp bài tính giờ thì đề được ghi là hoàn thành.", sao: "Chưa đánh dấu đề nào. Bấm ☆ bên cạnh đề để lưu lại.", cau: "Chưa đánh dấu câu nào. Trong đề, bấm « Đánh dấu ôn lại » dưới câu cần xem lại." };
+    view().innerHTML = `<div class="meH"><h1 class="pageT">📈 Tiến trình của ${esc(vipState.name)}</h1><button type="button" class="btn sm" id="meOut">Đăng xuất</button></div>
+      <h2 class="h2">Gói của em</h2><div class="meG">${!vipState.packs ? card("Toàn bộ nội dung", all, vipState.expires) : live.map(p => card(packName(p.scope), all.filter(f => packHas(p.scope, f)), p.expires)).join("") || '<p class="muted">Tài khoản chưa có gói nào. Nhắn thầy qua Zalo 0946 111 107 để đăng ký.</p>'}</div>
+      ${old.length ? `<p class="muted sm">Gói đã hết hạn: ${old.map(p => `${esc(packName(p.scope))} (${day(p.expires)})`).join(", ")}.</p>` : ""}
+      <nav class="seg meT" aria-label="Danh sách">${Object.keys(L).map(k => `<a class="${k === cur ? "on" : ""}" href="#/toi?t=${k}">${L[k][0]} <small>${cnt(k)}</small></a>`).join("")}</nav>
+      ${L[cur][1].length ? cur === "cau" ? L.cau[1].map(f => `<div class="meC"><a href="#/f/${f.id}?m=1"><b>${esc(f.title)}</b><small>${esc(where(f))}</small></a><div>${progOf(f).m.slice().sort((a, b) => a - b).map(n => `<a class="wsNo" href="#/f/${f.id}?c=${n}">Câu ${n}</a>`).join("")}</div></div>`).join("")
+        : `<div class="deList">${L[cur][1].slice(0, 200).map(f => f.kind === "exam" ? examRow(f, where(f)) : `<div class="deItem"><a class="deRow" href="#/f/${f.id}"><span class="deN"><b>${esc(f.title)}</b><em>${esc(where(f))}</em></span><span class="deC">${progBadge(f)}</span></a>${starBtn(f)}</div>`).join("")}</div>` : `<p class="muted">${EMPTY[cur]}</p>`}
+      ${PG.sync ? "" : '<p class="muted sm">Tiến trình đang lưu trên máy này.</p>'}`;
+    $("#meOut").onclick = vipLogout;
+  }
 
   /* ================= trang ================= */
   function setNav(k) { for (const a of document.querySelectorAll("[data-nav]")) a.classList.toggle("on", a.dataset.nav === k); }
@@ -977,7 +1069,7 @@
     return [...ds.filter(c => /^Kế hoạch/i.test(c.name)), ...chs, ...ds.filter(c => !/^Kế hoạch/i.test(c.name))];
   }
   const fileChips = fs => fs.sort((a, b) => (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9) || coll.compare(a.path, b.path) || coll.compare(a.title, b.title))
-    .map(f => `<a class="fileChip k-${f.kind}" href="#/f/${f.id}"><span>${esc(f.title)}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}</a>`).join("");
+    .map(f => `<a class="fileChip k-${f.kind}" href="#/f/${f.id}"><span>${esc(f.title)}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}${countQ(f) ? progBadge(f, true) : ""}</a>`).join("");
 
   function pageBai() {
     setNav("bai");
@@ -1029,7 +1121,7 @@
   function examRow(f, where) {
     const i = examInfo(f), c = f.counts || {}, L = { TN: "TN", DS: "Đ/S", TLN: "TLN", TL: "TL" };
     const parts = Object.keys(L).filter(k => c[k]).map(k => `${c[k]} ${L[k]}`).join(" · ");
-    return `<a class="deRow" href="#/f/${f.id}" title="${esc(f.title)}"><span class="deN"><b>${esc(i.name)}</b>${i.note ? `<em>${esc(i.note)}</em>` : ""}${where ? `<em>${esc(where)}</em>` : ""}</span>${countQ(f) ? `<span class="deC"><b>${countQ(f)} câu</b><small>${parts}</small></span>` : ""}</a>`;
+    return `<div class="deItem"><a class="deRow" href="#/f/${f.id}" title="${esc(f.title)}"><span class="deN"><b>${esc(i.name)}</b>${i.note ? `<em>${esc(i.note)}</em>` : ""}${where ? `<em>${esc(where)}</em>` : ""}${student() ? `<span class="pgR">${progBadge(f)}${lockBadge(f)}</span>` : ""}</span>${countQ(f) ? `<span class="deC"><b>${countQ(f)} câu</b><small>${parts}</small></span>` : ""}</a>${starBtn(f)}</div>`;
   }
   function pageDe() {
     setNav("de");
@@ -1042,8 +1134,9 @@
     let g = p.get("g") || old.g; if (!gs.includes(g)) g = gs[gs.length - 1];
     let k = p.has("s") || p.has("k") ? p.get("k") || "" : old.k || ""; if (k && !num(s, g, k)) k = "";
     store.set(KEY, { s, g, k });
+    const ST = { chua: "Chưa làm", dang: "Đang làm", xong: "Hoàn thành", sao: "★ Đánh dấu" }, st = student() && ST[p.get("st")] ? p.get("st") : "", isSt = (f, x) => x === "sao" ? !!progOf(f).star : progOf(f).st === x;
     const q0 = p.get("q") || "", btn = (o, on, label, n) => `<a class="${on ? "on" : ""}${n ? "" : " off"}" ${n ? `href="${hashWith("#/de", o)}"` : 'aria-disabled="true"'}${on ? ' aria-current="true"' : ""}>${label}<small>${n}</small></a>`;
-    const cur = ex.filter(f => f.subject === s && f.grade === g);
+    const cur0 = ex.filter(f => f.subject === s && f.grade === g && (!k || f.term === k)), cur = ex.filter(f => f.subject === s && f.grade === g && (!st || isSt(f, st)));
     const section = t => {
       const list = cur.filter(f => f.term === t); if (!list.length) return "";
       const by = new Map(); for (const f of list) { const y = examInfo(f).type; if (!by.has(y)) by.set(y, []); by.get(y).push(f); }
@@ -1057,10 +1150,11 @@
       <div id="deMain"><div class="dePick">
         <div><b>Môn</b><nav class="seg" aria-label="Môn">${ss.map(x => btn({ s: x, g, k }, x === s, esc(x), num(x))).join("")}</nav></div>
         <div><b>Lớp</b><nav class="seg" aria-label="Lớp">${gs.map(x => btn({ s, g: x, k }, x === g, esc(x), num(s, x))).join("")}</nav></div>
-        <div><b>Kì</b><nav class="seg" aria-label="Kì">${btn({ s, g }, !k, "Tất cả", cur.length)}${TERMS.filter(t => t !== "THPT" || num(s, g, t)).map(t => btn({ s, g, k: t }, k === t, t === "THPT" ? "Tốt nghiệp THPT" : TERM_FULL[t], num(s, g, t))).join("")}</nav></div>
+        <div><b>Kì</b><nav class="seg" aria-label="Kì">${btn({ s, g }, !k, "Tất cả", num(s, g))}${TERMS.filter(t => t !== "THPT" || num(s, g, t)).map(t => btn({ s, g, k: t }, k === t, t === "THPT" ? "Tốt nghiệp THPT" : TERM_FULL[t], num(s, g, t))).join("")}</nav></div>
+        ${student() ? `<div><b>Của em</b><nav class="seg" aria-label="Tiến trình">${btn({ s, g, k }, !st, "Tất cả", cur0.length)}${Object.keys(ST).map(x => btn({ s, g, k, st: x }, st === x, ST[x], cur0.filter(f => isSt(f, x)).length)).join("")}</nav></div>` : ""}
       </div>
-      ${(k ? [k] : TERMS).map(section).join("")}
-      ${!k && none.length ? `<p class="muted sm">Chưa có đề: ${none.join(", ")}.</p>` : ""}</div>
+      ${(k ? [k] : TERMS).map(section).join("") || '<p class="muted">Không có đề nào trong mục này.</p>'}
+      ${!k && !st && none.length ? `<p class="muted sm">Chưa có đề: ${none.join(", ")}.</p>` : ""}</div>
       <div id="deFound" hidden></div>`;
     const inp = $("#deSearch"), find = () => {
       const q = fold(inp.value), box = $("#deFound"), main = $("#deMain"); main.hidden = !!q; box.hidden = !q; if (!q) return;
@@ -1068,7 +1162,7 @@
         .sort((a, b) => subjOrder(a.subject) - subjOrder(b.subject) || coll.compare(a.grade, b.grade) || TERMS.indexOf(a.term) - TERMS.indexOf(b.term) || coll.compare(a.title, b.title));
       box.innerHTML = `<p class="muted" role="status">${hit.length ? `Tìm thấy ${hit.length} đề` : "Không tìm thấy đề phù hợp. Thử tên trường hoặc số đề khác."}</p><div class="deList">${hit.map(f => examRow(f, `${f.subject} · ${f.grade} · ${TERM_FULL[f.term] || f.term}`)).join("")}</div>`;
     };
-    inp.oninput = () => { history.replaceState(null, "", hashWith("#/de", { s, g, ...(k && { k }), ...(inp.value && { q: inp.value }) })); find(); };
+    inp.oninput = () => { history.replaceState(null, "", hashWith("#/de", { s, g, ...(k && { k }), ...(st && { st }), ...(inp.value && { q: inp.value }) })); find(); };
     if (q0) find();
   }
 
@@ -1108,7 +1202,7 @@
       if (n.t === "q" && (!run.length || run[0].q.type === n.q.type)) run.push(n); else { flush(); if (n.t === "q") run.push(n); else nodes.push(n); }
     }
     flush();
-    let no = 0; for (const n of nodes) if (n.t === "q") n.q.no = ++no;
+    let no = 0; for (const n of nodes) if (n.t === "q") { n.q.ono = n.q.no; n.q.no = ++no; } // ono: số câu gốc, dùng cho đánh dấu
     numberDoc(nodes, true);
     return { ...doc, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q) };
   }
@@ -1215,7 +1309,7 @@
     setNav(f.kind === "exam" ? "de" : "bai"); remember(id);
     const back = f.kind === "exam" ? [["Đề ôn thi", "#/de"]] : [["Bài tập", hashWith("#/bai", { s: f.subject, g: f.grade })]];
     view().innerHTML = crumbs([...back, [f.subject + " · " + f.grade, null], [f.kind === "exam" ? TERM_NAME[f.term] : f.chapter, null]]) +
-      `<h1 class="pageT">${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}</h1>${f.kind !== "exam" ? `<p class="sub">${esc(f.title)}</p>` : ""}<p class="loading">Đang tải câu hỏi…</p>`;
+      `<h1 class="pageT">${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}${countQ(f) ? starBtn(f) : ""}</h1>${f.kind !== "exam" ? `<p class="sub">${esc(f.title)}</p>` : ""}<p class="loading">Đang tải câu hỏi…</p>`;
     // trang có thể bị vẽ lại trong lúc tải (phiên VIP vừa xác nhận, học sinh bấm sang bài khác): lượt cũ dừng, không đụng trang mới
     const ld = view().querySelector(".loading");
     let doc; try { doc = await loadDoc(f); } catch (e) { ld.textContent = e.message; return; }
@@ -1232,7 +1326,7 @@
     const tools = doc.qs.length ? `<div class="tools">
         <div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button><button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div>
         <div class="pbar"><span id="pbarFill"></span></div>
-        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button>' : ""}${isAdmin() || isLeaderUser() ? '<button class="btn" id="rwBtn" title="Cho AI viết lại câu trong đề này (xem trước, không xóa câu)">✨ AI viết lại</button>' : ""}${isAdmin() ? `<a class="btn" href="#/admin?p=${encodeURIComponent(f.path)}" title="Chụp ảnh, gửi PDF hoặc ra lệnh cho Gemini/Claude, rồi đưa thêm câu vào đề này (ADMIN)">🤖 Thêm bằng ảnh / AI</a>` : ""}${isAdmin() ? '<button class="btn" id="ddBtn" title="AI/máy tìm câu gần giống nhau trong đề và xóa bớt (ADMIN)">🧹 Lọc câu trùng</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span>${seeKey() ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vip() ? "" : '<button class="btn ghost" id="vipHint">⭐ VIP: lời giải</button>'}</div></div>` : "";
+        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button>' : ""}${isAdmin() || isLeaderUser() ? '<button class="btn" id="rwBtn" title="Cho AI viết lại câu trong đề này (xem trước, không xóa câu)">✨ AI viết lại</button>' : ""}${isAdmin() ? `<a class="btn" href="#/admin?p=${encodeURIComponent(f.path)}" title="Chụp ảnh, gửi PDF hoặc ra lệnh cho Gemini/Claude, rồi đưa thêm câu vào đề này (ADMIN)">🤖 Thêm bằng ảnh / AI</a>` : ""}${isAdmin() ? '<button class="btn" id="ddBtn" title="AI/máy tìm câu gần giống nhau trong đề và xóa bớt (ADMIN)">🧹 Lọc câu trùng</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span><span id="pgState"></span>${seeKey(f) ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vipFor(f) ? "" : `<button class="btn ghost" id="vipHint">${student() ? "🔒 Lời giải ngoài gói" : "⭐ VIP: lời giải"}</button>`}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const DB = /\\dangbt\s*\{([^{}]*)\}/g;
     const DENV = /\\begin\{dang\}[ \t]*\n?[ \t]*(?:\{([^{}]*)\}|([^\n\\$%{}]{2,90}?)[ \t]*\n)/g;
@@ -1289,6 +1383,9 @@
     };
     if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); const rwb = $("#rwBtn"); if (rwb) rwb.onclick = () => rewriteDialog(f, doc); const ddb = $("#ddBtn"); if (ddb) ddb.onclick = () => dedupeDialog(f, doc); }
     if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
+    // mở từ trang tiến trình: tới đúng câu đã đánh dấu, hoặc chỉ hiện các câu đã đánh dấu
+    const go = view().querySelector(`.doc .q[data-ono="${+params().get("c") || 0}"]`); if (go) { go.classList.add("goto"); setTimeout(() => go.scrollIntoView({ block: "center" }), 350); }
+    if (params().get("m")) view().querySelector('.filters .chip[data-t="mark"]')?.click();
     if ($("#vipHint")) $("#vipHint").onclick = openVip;
   }
 
@@ -1343,14 +1440,14 @@
   function showSolution(card, q, f) {
     const box = card.querySelector(".solution"); box.hidden = false;
     const lockKey = `<span>🔑 Nhập mã để xem <b>đáp án</b>.</span><button type="button" class="btn sm primary" data-a="key">Nhập mã</button>`;
-    const lockVip = `<span>⭐ <b>Lời giải</b> dành cho học viên VIP.</span><button type="button" class="btn sm vipb" data-a="vip">Đăng nhập VIP</button>`;
-    if (!seeKey()) { box.innerHTML = `<p class="lock">${lockKey}</p><p class="lock">${lockVip}</p>`; bindLocks(box); return; }
+    const lockVip = student() ? `<span>🔒 <b>Lời giải</b> này nằm ngoài gói của em. Nhắn thầy qua Zalo 0946 111 107 để đăng ký thêm.</span><button type="button" class="btn sm vipb" data-a="vip">Xem gói của em</button>` : `<span>⭐ <b>Lời giải</b> dành cho học viên VIP.</span><button type="button" class="btn sm vipb" data-a="vip">Đăng nhập VIP</button>`;
+    if (!seeKey(f)) { box.innerHTML = `<p class="lock">${lockKey}</p><p class="lock">${lockVip}</p>`; bindLocks(box); return; }
     const ctx = { tikz: [] }; let key = "";
     if (q.type === "TN" && q.answer != null) key = `Đáp án: <b>${LETTERS[q.answer]}</b>`;
     if (q.type === "DS" && q.answer) key = "Đáp án: " + q.answer.map((v, i) => `<b>${SUBS[i]})</b> ${v ? "Đúng" : "Sai"}`).join(" · ");
     if (q.type === "TLN" && q.answer != null) key = `Đáp số: <b>${esc(q.answer)}</b>`;
     let sol = "";
-    if (q.solution) sol = vip() ? `<div class="lg"><b>Lời giải</b>${rich(q.solution, f, ctx)}</div>` : `<p class="lock">${lockVip}</p>`;
+    if (q.solution) sol = vipFor(f) ? `<div class="lg"><b>Lời giải</b>${rich(q.solution, f, ctx)}</div>` : `<p class="lock">${lockVip}</p>`;
     else if (!key) sol = '<p class="muted">Câu này chưa có lời giải.</p>';
     box.innerHTML = (key ? `<p class="key">${key}</p>` : "") + sol;
     bindLocks(box);
@@ -1417,7 +1514,7 @@
         if (isAdmin() || hasKey) await loadAdminJs().catch(() => {}); // máy của Thầy có khóa Gemini: dùng luôn, kể cả khi đang xem như học sinh
         if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=14"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
         const rev = card.closest(".revWrap");
-        const full = vip(), done = card.classList.contains("checked"); // VIP, ADMIN: được giải lại cả bài sau khi đã chọn đáp án
+        const full = vipFor(f), done = card.classList.contains("checked"); // VIP, ADMIN: được giải lại cả bài sau khi đã chọn đáp án
         let mine = (rev?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim(), pick = null;
         if (!rev && done) { const pi = card.querySelector(".opt.picked")?.dataset.i, tf = [...card.querySelectorAll(".tfrow")].map(r => r.dataset.v), sv = card.querySelector(".short input")?.value;
           if (pi != null) { pick = { i: +pi }; mine = "chọn " + "ABCDEF"[+pi]; } else if (tf.length && tf.every(v => v != null)) { pick = { v: tf }; mine = tf.map((v, i) => "abcdef"[i] + ") " + (v === "1" ? "Đúng" : "Sai")).join("; "); } else if (sv) mine = "điền " + sv; }
@@ -1686,7 +1783,7 @@
           if (v == null) return;
           const b = card.querySelectorAll(".opt")[+v]; card.querySelectorAll(".opt").forEach(x => x.classList.toggle("picked", x === b));
           if (q.answer == null) say(false, "Câu này chưa có đáp án.");
-          else { const ok = +v === q.answer; b.classList.add(ok ? "right" : "wrong"); say(ok, ok ? "Chính xác!" : "Chưa đúng."); if (seeKey() && !ok) showSolution(card, q, f); }
+          else { const ok = +v === q.answer; b.classList.add(ok ? "right" : "wrong"); say(ok, ok ? "Chính xác!" : "Chưa đúng."); if (seeKey(f) && !ok) showSolution(card, q, f); }
           lock(); return +v;
         };
       }
@@ -1698,7 +1795,7 @@
           rows.forEach((r, i) => { r.dataset.v = v[i]; r.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.v === v[i])); });
           if (!q.answer || q.answer.length !== 4) say(false, "Câu này chưa có đáp án.");
           else { const k = rows.filter((r, i) => (v[i] === "1") === q.answer[i]).length;
-            if (seeKey()) rows.forEach((r, i) => r.classList.add((v[i] === "1") === q.answer[i] ? "good" : "badr"));
+            if (seeKey(f)) rows.forEach((r, i) => r.classList.add((v[i] === "1") === q.answer[i] ? "good" : "badr"));
             say(k === 4, `Đúng ${k}/4 ý · ${String(dsScore(k)).replace(".", ",")} điểm`); }
           lock(); return v;
         };
@@ -1716,21 +1813,32 @@
       }
       if (check && chk) chk.onclick = () => { const v = check(); if (v !== undefined) { record(q.no, v); updateProgress(); } };
       if (check && saved[q.no] !== undefined) { check(saved[q.no]); done++; }
-      const sol = card.querySelector(".sol"); if (sol) sol.onclick = () => { const box = card.querySelector(".solution"); if (!box.hidden && seeKey()) { box.hidden = true; return; } showSolution(card, q, f); };
+      const sol = card.querySelector(".sol"); if (sol) sol.onclick = () => { const box = card.querySelector(".solution"); if (!box.hidden && seeKey(f)) { box.hidden = true; return; } showSolution(card, q, f); };
+    }
+    // nhãn trạng thái + nút tự đánh dấu hoàn thành (đề tự luận không chấm máy được)
+    function paintState() {
+      const el = $("#pgState"); if (!el || !student()) return; const x = progOf(f).st === "xong";
+      el.innerHTML = `${progBadge(f)}<button type="button" class="btn sm" id="pgDone">${x ? "Bỏ hoàn thành" : "✓ Đánh dấu hoàn thành"}</button>`;
+      $("#pgDone").onclick = () => { setProg(f, { x: x ? null : Date.now() }); paintState(); };
     }
     function updateProgress() {
       const n = doc.qs.filter(q => q.type !== "TL").length, d = Object.keys(store.get(KEY, {})).length, el = $("#progress");
       if (el) el.innerHTML = n ? `Đã kiểm tra <b>${d}/${n}</b> câu` : "";
       const pf = $("#pbarFill"); if (pf) pf.style.width = (n ? Math.round(d / n * 100) : 0) + "%";
       const r = $("#resetPractice"); if (r) r.hidden = !d;
+      if (student() && n) { // chỉ ghi khi làm thêm câu: mở đề trên máy khác (chưa có bài làm) không xóa tiến trình cũ
+        const a = store.get(KEY, {}), c = doc.qs.filter(q => q.type !== "TL" && verdict(q, a[q.no]) === true).length, p = PG.all[f.id] || {};
+        if (d > (p.d || 0) || (d && d === p.d && p.c !== c)) setProg(f, { d, c, t: n, ...(d >= n && !p.x ? { x: Date.now() } : {}) });
+        paintState();
+      }
     }
     // đánh dấu ôn lại (lưu trên máy)
-    const MK = "lhm-mark-" + f.id, marks = new Set(store.get(MK, []));
+    const MK = "lhm-mark-" + f.id, ono = no => doc.qs[+no - 1]?.ono || +no, marks = new Set((student() ? progOf(f).m || [] : store.get(MK, [])).map(Number)); // theo số câu gốc vì đề được xáo mỗi lần mở
     const syncMarks = () => { const n = $("#markN"); if (n) n.textContent = marks.size; };
     for (const card of root.querySelectorAll(".q")) {
-      const b = card.querySelector(".mark"); if (!b) continue; const no = card.dataset.no;
+      const b = card.querySelector(".mark"); if (!b) continue; const no = ono(card.dataset.no); card.dataset.ono = no;
       const paint = () => { const on = marks.has(no); card.classList.toggle("marked", on); b.classList.toggle("on", on); b.textContent = on ? "🔖 Đã đánh dấu ôn lại" : "🔖 Đánh dấu ôn lại"; };
-      b.onclick = () => { marks.has(no) ? marks.delete(no) : marks.add(no); store.set(MK, [...marks]); paint(); syncMarks(); };
+      b.onclick = () => { marks.has(no) ? marks.delete(no) : marks.add(no); student() ? setProg(f, { m: marks.size ? [...marks] : null }) : store.set(MK, [...marks]); paint(); syncMarks(); };
       paint();
     }
     syncMarks();
@@ -1763,11 +1871,11 @@
       document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
       d.querySelector("#sumMark").onclick = () => { d.close(); view().querySelector('.filters .chip[data-t="mark"]')?.click(); window.scrollTo({ top: 0, behavior: "smooth" }); };
       d.querySelector("#sumRedo").onclick = () => { const cur = store.get(KEY, {}); wrong.forEach(x => delete cur[x.q.no]); store.set(KEY, cur); d.close(); toast("Đã mở lại " + wrong.length + " câu sai để làm lại."); route(); };
-      d.querySelector("#sumClear").onclick = () => { if (confirm("Xóa toàn bộ tiến độ luyện tập của đề này?")) { store.del(KEY); store.del("lhm-mix-" + f.id); d.close(); route(); } };
+      d.querySelector("#sumClear").onclick = () => { if (confirm("Xóa toàn bộ tiến độ luyện tập của đề này?")) { store.del(KEY); store.del("lhm-mix-" + f.id); setProg(f, { d: null, c: null }); d.close(); route(); } };
     };
     const reset = $("#resetPractice");
-    if (reset) reset.onclick = () => { if (confirm("Làm lại bài: xóa các câu đã kiểm tra để làm lại từ đầu (đề sẽ được xáo lại)?")) { store.del(KEY); store.del("lhm-mix-" + f.id); route(); } };
-    updateProgress();
+    if (reset) reset.onclick = () => { if (confirm("Làm lại bài: xóa các câu đã kiểm tra để làm lại từ đầu (đề sẽ được xáo lại)?")) { store.del(KEY); store.del("lhm-mix-" + f.id); setProg(f, { d: null, c: null }); route(); } };
+    updateProgress(); paintState();
   }
 
   /* ================= thi có giờ ================= */
@@ -2646,7 +2754,7 @@ ${items}`;
       ${assign && !duel ? `<div class="row"><label>Bắt đầu<select name="sm"><option value="self">Mỗi em tự bấm bắt đầu</option><option value="all">Cả lớp làm chung, bắt đầu cùng lúc</option></select></label>
       <label class="startAt" hidden>Giờ bắt đầu<input name="at" type="time"></label></div>` : ""}
       <div class="expBox"${duel ? " hidden" : ""}><label class="chk"><input type="checkbox" name="xk"> Kèm đáp án và lời giải (cuối đề)</label>
-        <div class="row"><button type="button" class="btn sm" data-x="pdf">📄 Xuất PDF</button><button type="button" class="btn sm" data-x="word">📝 Word</button><button type="button" class="btn sm" data-x="zip" title="2 file Word: đề cho học sinh và bản có đáp án, lời giải">📦 Word ZIP (đề + đáp án)</button>${vip() ? '<button type="button" class="btn sm primary" data-x="slide">🖥 Slide</button>' : ""}</div></div>
+        <div class="row"><button type="button" class="btn sm" data-x="pdf">📄 Xuất PDF</button><button type="button" class="btn sm" data-x="word">📝 Word</button><button type="button" class="btn sm" data-x="zip" title="2 file Word: đề cho học sinh và bản có đáp án, lời giải">📦 Word ZIP (đề + đáp án)</button>${vipFor(f) ? '<button type="button" class="btn sm primary" data-x="slide">🖥 Slide</button>' : ""}</div></div>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">${duel ? "⚔️ Tạo link thách đấu" : assign ? "Tạo link + mã QR" : "Bắt đầu"}</button></div></form>`;
     document.body.append(d); d.showModal();
     d.addEventListener("close", () => d.remove());
@@ -2694,6 +2802,7 @@ ${items}`;
       const fd = new FormData(d.querySelector("form")), nos = new Set(choose(fd.get("pick")));
       if (!nos.size) { toast("Chưa chọn câu nào: hãy nhập số câu cần lấy."); return; }
       const qs = doc.qs.filter(q => nos.has(q.no)), title = String(fd.get("t")).trim().slice(0, 120) || defTitle(f), fmt = b.dataset.x;
+      if ((fd.get("xk") || fmt === "zip") && !vipFor(f)) { toast(student() ? "Bản kèm lời giải của đề này nằm ngoài gói của em." : "Bản kèm lời giải dành cho học viên VIP. Hãy đăng nhập, hoặc bỏ chọn « Kèm đáp án và lời giải »."); return; }
       if (fmt === "slide") { try { await loadSlide(); window.LHMSlide.openFor(slideApi(), f, qs, title); } catch (e) { toast(e.message); } return; }
       const w = fmt === "pdf" ? window.open("about:blank", "_blank") : null;
       if (fmt === "pdf" && !w) { toast("Trình duyệt chặn cửa sổ mới. Hãy cho phép cửa sổ bật lên rồi bấm lại."); return; }
@@ -2857,7 +2966,7 @@ ${items}`;
     };
     const result = () => {
       let lastT = null;
-      const st = store.get(KEY), show = cfg.r === "p" || seeKey(); const ctx = { tikz: [] }; const sections = secs(st.seed || 0);
+      const st = store.get(KEY), show = cfg.r === "p" || seeKey(f); const ctx = { tikz: [] }; const sections = secs(st.seed || 0);
       let got = 0, max = 0, no = 0; const rows = [];
       for (const [t, a] of sections) for (const q of a) {
         no++; const v = st.a[String(q.no)]; let pts = 0, mx = 0, ok = null;
@@ -2867,6 +2976,7 @@ ${items}`;
         got += pts; max += mx; rows.push({ q, no, dno: rows.filter(x => x.t === t).length + 1, t, v, ok, pts, mx });
       }
       const score10 = max ? Math.round(got / max * 100) / 10 : 0;
+      if (student() && qs.length === doc.qs.length && max) { const p = PG.all[f.id] || {}; if (!(p.x && p.s >= score10)) setProg(f, { t: autoN(f), s: Math.max(p.s || 0, score10), x: p.x || Date.now() }); } // chỉ tính khi làm trọn đề
       const fmt = x => String(Math.round(x * 100) / 100).replace(".", ",");
       const usedSec = st.done && st.end ? Math.max(0, Math.round((st.done - (st.end - cfg.m * 60e3)) / 1000)) : 0;
       const nOk = rows.filter(r => r.ok).length, nAuto = rows.filter(r => r.ok !== null).length;
@@ -2894,7 +3004,7 @@ ${items}`;
         if (r.t === "TN" && r.v != null) c.querySelectorAll(".opt")[r.v]?.classList.add("picked", r.ok ? "right" : "wrong");
         if (r.t === "DS") c.querySelectorAll(".tfrow").forEach((row, j) => { const x = (r.v || [])[j]; if (x != null) row.querySelector(`[data-v="${x}"]`)?.classList.add("on"); });
         c.querySelectorAll("button:not(.draftBtn):not(.recQ):not(.askAI)").forEach(b => b.disabled = true);
-        if (show) { if (cfg.r === "p" && !seeKey()) S.forceKey = true; showSolution(c, r.q, f); S.forceKey = false; }
+        if (show) { if (cfg.r === "p" && !seeKey(f)) S.forceKey = true; showSolution(c, r.q, f); S.forceKey = false; }
         addAskBtn(c, { ...r.q, no: r.no, dno: r.dno }, f);
       });
       // bấm số câu trong bảng: cuộn tới câu đó (không đổi địa chỉ trang)
@@ -2991,7 +3101,7 @@ ${items}`;
   /* ---------- Soạn đề & Slide (ADMIN, VIP) ---------- */
   const loadExport = () => window.LHMExport ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=5"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ xuất đề.")); document.head.append(s); });
   const loadSlide = () => window.LHMSlide ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/slide.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ làm slide.")); document.head.append(s); });
-  const slideApi = () => ({ files, countQ, lessonName, loadDoc, rich, clusterBox, typeset, drawFigures, resolveImg, refUrl, loadH2I, loadExport, slugify, toast, parseTex: t => markClusters(LX.parseDoc(t)).filter(n => n.t === "q").map((n, i) => (n.q.no ??= i + 1, n.q)) });
+  const slideApi = () => ({ files: () => files().filter(vipFor), countQ, lessonName, loadDoc, rich, clusterBox, typeset, drawFigures, resolveImg, refUrl, loadH2I, loadExport, slugify, toast, parseTex: t => markClusters(LX.parseDoc(t)).filter(n => n.t === "q").map((n, i) => (n.q.no ??= i + 1, n.q)) });
   async function pageSoan() {
     setNav("soan");
     if (!vip()) { view().innerHTML = `<h1 class="pageT">🧰 Soạn đề & Slide</h1><p class="muted">Mục này dành cho ADMIN và học viên VIP.</p><button class="btn primary" id="soVip">⭐ Đăng nhập VIP</button>`; $("#soVip").onclick = () => openVip(); return; }
@@ -3006,6 +3116,7 @@ ${items}`;
       else if (h === "#/de") pageDe();
       else if (h.startsWith("#/f/")) await pageFile(h.slice(4));
       else if (h.startsWith("#/thi/")) await pageExam(h.slice(6));
+      else if (h === "#/toi") pageMe();
       else if (h === "#/so") pageNote();
       else if (h === "#/soan") await pageSoan();
       else if (h === "#/admin") await pageAdmin();
@@ -3050,6 +3161,6 @@ ${items}`;
     route();
     vipRestore();
   }
-  window.LHM = { S, unlocked, vip, loadDoc, describe, REPO, BRANCH };
+  window.LHM = { S, unlocked, vip, packCatalog, packName, countQ, loadDoc, describe, REPO, BRANCH };
   boot();
 })();

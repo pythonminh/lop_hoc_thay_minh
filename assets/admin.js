@@ -602,6 +602,44 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     const br = /Zalo/i.test(ua) ? "Zalo" : /FBAN|FBAV/.test(ua) ? "Facebook" : /Edg\//.test(ua) ? "Edge" : /OPR\/|Opera/.test(ua) ? "Opera" : /CocCoc|coc_coc/i.test(ua) ? "Cốc Cốc" : /SamsungBrowser/.test(ua) ? "Samsung" : /CriOS|Chrome\//.test(ua) ? "Chrome" : /FxiOS|Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "Trình duyệt";
     return br + " · " + os;
   }
+  /* ---------- gói học: chỉ ADMIN cấp ---------- */
+  const PK = { all: () => window.LHM.packCatalog(), name: s => window.LHM.packName(s) };
+  const packsReady = () => !leader() && (!vipRows.length || vipRows.some(x => x.packs !== undefined)); // máy chủ cũ không trả packs
+  const pkTags = x => { if (x.packs === undefined) return ""; if (!x.packs) return '<div class="pkTags"><span class="pgB dang">Hồ sơ cũ · đang xem toàn bộ</span></div>';
+    const t = Date.now(); return `<div class="pkTags">${x.packs.map(p => { const d = Math.ceil((p.expires - t) / 864e5); return `<span class="pgB ${d <= 0 ? "" : d <= 7 ? "dang" : "xong"}">${A.esc(PK.name(p.scope))} · ${d <= 0 ? "đã hết" : "đến " + vDate(p.expires)}</span>`; }).join("") || '<span class="pgB khoa">Chưa có gói</span>'}</div>`; };
+  const ymd = ms => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const pkGroups = row => { const cat = PK.all(); return cat.filter(([, l]) => l.length).map(([n, l]) => `<fieldset class="pkG"><legend>${A.esc(n)}</legend>${l.map(row).join("")}</fieldset>`).join(""); };
+  function packDialog(x) {
+    const now = Date.now(), have = new Map((x.packs || []).map(p => [p.scope, p.expires])), d = document.createElement("dialog"); d.className = "examDlg pkDlg";
+    const known = new Set(PK.all().flatMap(c => c[1])), extra = [...have.keys()].filter(s => !known.has(s));
+    const row = s => { const e = have.get(s), on = e > now; return `<div class="pkL${on ? "" : " off"}"><label class="chk"><input type="checkbox" value="${A.esc(s)}"${on ? " checked" : ""}> ${A.esc(PK.name(s))}</label><input type="date" value="${ymd(on ? e : now + 30 * 864e5)}" min="${ymd(now)}" aria-label="Hạn gói ${A.esc(PK.name(s))}"></div>`; };
+    d.innerHTML = `<form method="dialog"><h3>📦 Gói học của ${A.esc(x.name)}</h3><p class="muted sm">${x.packs === null ? "Hồ sơ này có từ trước nên đang xem toàn bộ. Sau khi lưu, học viên chỉ xem được các gói đã chọn." : "Chọn gói và ngày hết hạn. Bỏ chọn thì gói kết thúc ngay."}</p>
+      <div class="row wrap"><span class="sm">Đặt hạn các gói đang chọn:</span>${[30, 90, 180, 365].map(n => `<button type="button" class="btn sm" data-n="${n}">${n} ngày</button>`).join("")}</div>
+      ${pkGroups(row)}${extra.length ? `<fieldset class="pkG"><legend>Gói khác đang có</legend>${extra.map(row).join("")}</fieldset>` : ""}
+      <details class="pkLog"><summary>📜 Lịch sử cấp gói</summary><div class="sm">Đang tải…</div></details>
+      <p class="err sm" role="alert"></p><div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">Lưu gói</button></div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+    d.addEventListener("change", e => { if (e.target.type === "checkbox") e.target.closest(".pkL").classList.toggle("off", !e.target.checked); });
+    d.querySelectorAll("[data-n]").forEach(b => b.onclick = () => d.querySelectorAll(".pkL:not(.off) input[type=date]").forEach(i => { i.value = ymd(Date.now() + b.dataset.n * 864e5); }));
+    d.querySelector(".pkLog").addEventListener("toggle", async e => { const o = e.target.querySelector("div"); if (!e.target.open) return;
+      try { const l = (await vapi("/api/admin/packs-log?id=" + encodeURIComponent(x.id))).log; o.innerHTML = l.map(r => `<div>${new Date(r.at).toLocaleString("vi-VN")}: ${r.action === "cap" ? "cấp" : "kết thúc"} <b>${A.esc(PK.name(r.scope))}</b>${r.action === "cap" ? ", hạn " + vDate(r.expires) : ""}</div>`).join("") || "Chưa có lượt nào."; } catch (er) { o.textContent = er.message; } });
+    d.querySelector("form").addEventListener("submit", async e => {
+      if (e.submitter?.value !== "ok") return; e.preventDefault(); const er = d.querySelector(".err"); er.textContent = "";
+      const packs = [...d.querySelectorAll(".pkL:not(.off)")].map(l => { const s = l.querySelector("[type=checkbox]").value, v = l.querySelector("[type=date]").value, old = have.get(s); return { scope: s, expires: old > now && ymd(old) === v ? old : new Date(v + "T23:59:00").getTime() }; });
+      if (packs.some(p => !(p.expires > now))) { er.textContent = "Có gói chưa đặt ngày hết hạn hợp lệ."; return; }
+      if (!packs.length && !x.packs) { er.textContent = "Hãy chọn ít nhất một gói."; return; }
+      if (!packs.length && !confirm(`Kết thúc mọi gói của ${x.name}? Học viên sẽ không đăng nhập được nữa.`)) return;
+      e.submitter.disabled = true;
+      try { await vapi("/api/admin/packs-set", { id: x.id, packs }); d.close(); A.toast("Đã lưu gói của " + x.name + "."); await loadList(); } catch (x2) { er.textContent = x2.message; e.submitter.disabled = false; }
+    });
+  }
+  async function progDialog(x) {
+    const d = document.createElement("dialog"); d.className = "examDlg pkDlg"; d.innerHTML = `<form method="dialog"><h3>📈 Tiến trình của ${A.esc(x.name)}</h3><div class="pkBody">Đang tải…</div><div class="row end"><button class="btn">Đóng</button></div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+    try { const it = (await vapi("/api/admin/progress?id=" + encodeURIComponent(x.id))).items, rows = Object.entries(it).map(([id, p]) => [window.LHM.S.byId.get(id), p]).filter(r => r[0]);
+      d.querySelector(".pkBody").innerHTML = rows.length ? `<p>Hoàn thành <b>${rows.filter(r => r[1].x).length}</b> · đang làm <b>${rows.filter(r => !r[1].x && r[1].d).length}</b></p><div style="overflow-x:auto"><table class="sumT"><tr><th>Đề, bài</th><th>Đã làm</th><th>Đúng</th><th>Điểm thi</th><th>Lần cuối</th></tr>${rows.map(([f, p]) => `<tr><td>${p.x ? "✓ " : ""}${A.esc(f.title)}<br><small class="muted">${A.esc(f.subject + " · " + f.grade)}</small></td><td>${p.d || 0}/${p.t || 0}</td><td>${p.c || 0}</td><td>${p.s != null ? String(p.s).replace(".", ",") : "–"}</td><td>${vDate(p.u)}</td></tr>`).join("")}</table></div>` : '<p class="muted">Học viên chưa làm đề nào.</p>';
+    } catch (e) { d.querySelector(".pkBody").textContent = e.message; }
+  }
   async function loadHist() {
     const [a, b] = await Promise.all([vapi("/api/admin/reset-history").catch(() => ({ history: [] })), vapi("/api/admin/recovery-history").catch(() => ({ history: [] }))]);
     vipHist = [...(a.history || []), ...(b.history || [])].sort((x, y) => y.approved_at - x.approved_at);
@@ -637,12 +675,13 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     box.innerHTML = `<div class="card vNew"><b>➕ Thêm học viên VIP và cấp PIN</b>
         <div class="row wrap"><label class="grow">Họ tên<input id="vName" maxlength="100"></label><label>Số điện thoại<input id="vPhone" type="tel" placeholder="09xxxxxxxx"></label>
         <label>Số ngày<input id="vDays" type="number" min="1" max="366" value="30" style="width:90px"></label>${leader() ? "" : '<label>Nhóm<select id="vGrp"><option value="">(không nhóm)</option></select></label>'}</div>
+        <div id="vPkBox" hidden><p class="sm"><b>Gói đăng ký</b> (chọn một hoặc nhiều, cùng hạn theo số ngày ở trên)</p><div class="vPk"></div></div>
         <button class="btn primary" id="vCreate">Tạo và cấp PIN</button></div>
       <div id="vOut" class="card vOut" hidden></div>
       <div class="card"><b>🔄 Duyệt học sinh đổi máy</b><p class="muted sm">Dán link học sinh gửi qua Zalo (dạng …/admin#reset=…). Chỉ duyệt khi đã xác minh đúng học sinh.</p>
         <div class="row"><input id="vReset" class="grow" placeholder="https://lop-hocthayminh-vip…/admin#reset=…"><button class="btn" id="vResetChk">Kiểm tra</button></div><pre id="vResetInfo" class="sm"></pre>
         <button class="btn primary" id="vResetOk" hidden>Đã xác minh · Duyệt đổi sang máy mới</button></div>
-      <div class="row"><input id="vFind" class="grow" placeholder="Tìm tên, số điện thoại…"><select id="vFilter"><option value="">Tất cả</option><option value="on">Đang hoạt động</option><option value="soon">Sắp hết hạn (≤ 7 ngày)</option><option value="off">Hết hạn / đã khóa</option></select><button class="btn sm" id="vReload">↻</button><button class="btn sm" id="vHist">📜 Lịch sử đổi máy</button><button class="btn sm ghost" id="vForget" title="Xóa khóa VIP khỏi máy này">Đổi khóa</button></div>
+      <div class="row"><input id="vFind" class="grow" placeholder="Tìm tên, số điện thoại…"><select id="vFilter"><option value="">Tất cả</option><option value="on">Đang hoạt động</option><option value="soon">Sắp hết hạn (≤ 7 ngày)</option><option value="off">Hết hạn / đã khóa</option></select><select id="vPack" aria-label="Lọc theo gói" hidden></select><button class="btn sm" id="vReload">↻</button><button class="btn sm" id="vHist">📜 Lịch sử đổi máy</button><button class="btn sm ghost" id="vForget" title="Xóa khóa VIP khỏi máy này">Đổi khóa</button></div>
       <div id="vHistBox" class="card" hidden></div>
       <p class="muted sm" id="vCount"></p><div id="vList" class="vList"></div>`;
     const $v = id => document.getElementById(id);
@@ -657,11 +696,13 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     $v("vCreate").onclick = async () => {
       const name = vName.value.trim(), phone = vPhone.value.trim(), days = Math.round(+vDays.value);
       if (!name || !phone || !(days >= 1 && days <= 366)) return alert("Nhập họ tên, số điện thoại và số ngày (1–366).");
+      const useP = !$v("vPkBox").hidden, scopes = [...document.querySelectorAll("#vPkBox input:checked")].map(i => i.value);
+      if (useP && !scopes.length) return alert("Hãy chọn ít nhất một gói cho học viên.");
       $v("vCreate").disabled = true;
       try {
-        const c = await vapi("/api/admin/create", { name, phone, days, group_id: document.getElementById("vGrp")?.value || undefined });
+        const c = await vapi("/api/admin/create", { name, phone, days, ...(useP ? { scopes } : {}), group_id: document.getElementById("vGrp")?.value || undefined });
         const p = await vapi("/api/admin/pin-issue", { id: c.id });
-        showPin(name, p.phone, p.pin); vName.value = ""; vPhone.value = ""; await loadList();
+        showPin(name, p.phone, p.pin); vName.value = ""; vPhone.value = ""; document.querySelectorAll("#vPkBox input:checked").forEach(i => { i.checked = false; }); await loadList();
       } catch (e) { alert(e.message); } finally { $v("vCreate").disabled = false; }
     };
     let resetChecked = null;
@@ -683,7 +724,7 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
       try { await vapi("/api/admin/reset-approve", { link, confirm: "VERIFIED_PHONE_RESET", vipId: r.vip_id, oldRef: r.old_ref, newRef: r.new_ref }); $v("vResetInfo").textContent = "✅ Đã duyệt. Học sinh đăng nhập bằng SĐT và PIN cũ trên máy mới."; $v("vResetOk").hidden = true; resetChecked = null; vReset.value = ""; await loadList(); }
       catch (e) { $v("vResetInfo").textContent = e.message; }
     };
-    $v("vFind").oninput = renderList; $v("vFilter").onchange = renderList;
+    $v("vFind").oninput = renderList; $v("vFilter").onchange = renderList; $v("vPack").onchange = renderList;
     if (!leader()) { try { grpRows = (await vapi("/api/admin/groups")).groups || []; $v("vGrp").innerHTML += grpRows.filter(g => !g.disabled).map(g => `<option value="${g.id}">${A.esc(g.name)}</option>`).join(""); } catch {} }
     else $v("vForget").hidden = true;
     await loadList();
@@ -692,23 +733,31 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     const L = document.getElementById("vList"); if (!L) return;
     try { vipRows = (await vapi("/api/admin/list")).codes || []; if (!vipHist) await loadHist().catch(() => {}); }
     catch (e) { if (/quyền/i.test(e.message)) { set(K.vk, ""); return vipSecretForm(document.getElementById("aVipBody"), e.message); } L.innerHTML = `<p class="err">${A.esc(e.message)}</p>`; return; }
+    const ok = packsReady(), box = document.getElementById("vPkBox"), sel = document.getElementById("vPack"); box.hidden = sel.hidden = !ok;
+    if (ok) {
+      if (!box.querySelector("input")) box.querySelector(".vPk").innerHTML = pkGroups(s => `<label class="chk pkL"><input type="checkbox" value="${A.esc(s)}"> ${A.esc(PK.name(s))}</label>`);
+      const now = Date.now(), n = new Map(); for (const x of vipRows) for (const p of x.packs || []) if (p.expires > now && !x.revoked) n.set(p.scope, (n.get(p.scope) || 0) + 1);
+      const keep = sel.value; sel.innerHTML = `<option value="">Mọi gói</option>${[...n].sort((a, b) => b[1] - a[1]).map(([s, k]) => `<option value="${A.esc(s)}">${A.esc(PK.name(s))} (${k})</option>`).join("")}<option value="-">Chưa có gói (${vipRows.filter(x => x.packs && !x.packs.length).length})</option><option value="cu">Hồ sơ cũ, xem toàn bộ (${vipRows.filter(x => x.packs === null).length})</option>`; sel.value = keep; if (sel.selectedIndex < 0) sel.value = "";
+    }
     renderList();
   }
   function renderList() {
     const L = document.getElementById("vList"); if (!L) return;
-    const q = (document.getElementById("vFind").value || "").toLowerCase(), fl = document.getElementById("vFilter").value, now = Date.now();
+    const q = (document.getElementById("vFind").value || "").toLowerCase(), fl = document.getElementById("vFilter").value, pk = document.getElementById("vPack").value, now = Date.now();
     const state = x => x.revoked ? "off" : x.expires <= now ? "off" : x.expires - now <= 7 * 864e5 ? "soon" : "on";
-    const rows = vipRows.filter(x => (x.name + " " + (x.phone || "")).toLowerCase().includes(q) && (!fl || state(x) === fl || (fl === "on" && state(x) === "soon")));
+    const rows = vipRows.filter(x => (x.name + " " + (x.phone || "")).toLowerCase().includes(q) && (!fl || state(x) === fl || (fl === "on" && state(x) === "soon")) && (!pk || (pk === "-" ? x.packs && !x.packs.length : pk === "cu" ? x.packs === null : (x.packs || []).some(p => p.scope === pk && p.expires > now))));
     const act = vipRows.filter(x => state(x) !== "off").length;
     document.getElementById("vCount").textContent = `${vipRows.length} hồ sơ · ${act} đang hoạt động · đang hiện ${rows.length}`;
     L.innerHTML = rows.map(x => { const s = state(x), left = Math.ceil((x.expires - now) / 864e5);
       return `<div class="vRow s-${s}" data-id="${x.id}"><div class="vInfo"><b>${A.esc(x.name)}</b> <span class="muted">${A.esc(x.phone || "chưa có SĐT")}</span>${x.group_name ? ` <span class="vTag">👥 ${A.esc(x.group_name)}${x.is_leader ? " ⭐ trưởng nhóm" : ""}</span>` : ""}
         <span class="vTag">${x.revoked ? "🔒 Đã khóa" : s === "off" ? "Hết hạn" : s === "soon" ? `⚠️ Còn ${left} ngày` : `Còn ${left} ngày`}</span>
-        <div class="muted sm">Hạn: ${vDate(x.expires)} · ${x.device_ref ? `📱 <b>${A.esc(devName(x.device_label))}</b> <code>${x.device_ref.toUpperCase()}</code> · gắn từ ${vDate(x.bound_at)} · dùng gần nhất ${vDate(x.last_seen)}` : "Chưa đăng nhập máy nào"}${x.session_active ? " · 🟢 đang đăng nhập" : ""}${(() => { const n = (vipHist || []).filter(h => h.phone && h.phone === x.phone).length; return n ? ` · <span class="vChg">🔄 đã đổi máy ${n} lần</span>` : ""; })()}</div></div>
-        <div class="row wrap vAct"><button class="btn sm" data-a="pin">🔑 Cấp PIN</button><button class="btn sm" data-a="d30">+30 ngày</button><button class="btn sm" data-a="d90">+90 ngày</button><button class="btn sm" data-a="date">📅 Đặt hạn</button><button class="btn sm" data-a="edit">✏️ Tên/SĐT</button>${leader() ? "" : '<button class="btn sm" data-a="grp">👥 Nhóm</button>'}${!leader() && x.group_id ? `<button class="btn sm ${x.is_leader ? "" : "ghost"}" data-a="ld">${x.is_leader ? "⭐ Bỏ trưởng nhóm" : "⭐ Đặt trưởng nhóm"}</button>` : ""}<button class="btn sm ${x.revoked ? "" : "ghost"}" data-a="lock">${x.revoked ? "🔓 Mở khóa" : "🔒 Khóa"}</button></div></div>`; }).join("") || '<p class="muted">Không có hồ sơ phù hợp.</p>';
+        <div class="muted sm">Hạn: ${vDate(x.expires)} · ${x.device_ref ? `📱 <b>${A.esc(devName(x.device_label))}</b> <code>${x.device_ref.toUpperCase()}</code> · gắn từ ${vDate(x.bound_at)} · dùng gần nhất ${vDate(x.last_seen)}` : "Chưa đăng nhập máy nào"}${x.session_active ? " · 🟢 đang đăng nhập" : ""}${(() => { const n = (vipHist || []).filter(h => h.phone && h.phone === x.phone).length; return n ? ` · <span class="vChg">🔄 đã đổi máy ${n} lần</span>` : ""; })()}${x.progress ? ` · 📈 hoàn thành ${x.progress.done}/${x.progress.files} đề đã mở` : ""}</div>${pkTags(x)}</div>
+        <div class="row wrap vAct"><button class="btn sm" data-a="pin">🔑 Cấp PIN</button>${x.packs !== undefined && !leader() ? '<button class="btn sm primary" data-a="pk">📦 Gói học</button>' : ""}${x.progress ? '<button class="btn sm" data-a="pg">📈 Tiến trình</button>' : ""}${x.packs?.length ? "" : '<button class="btn sm" data-a="d30">+30 ngày</button><button class="btn sm" data-a="d90">+90 ngày</button><button class="btn sm" data-a="date">📅 Đặt hạn</button>'}<button class="btn sm" data-a="edit">✏️ Tên/SĐT</button>${leader() ? "" : '<button class="btn sm" data-a="grp">👥 Nhóm</button>'}${!leader() && x.group_id ? `<button class="btn sm ${x.is_leader ? "" : "ghost"}" data-a="ld">${x.is_leader ? "⭐ Bỏ trưởng nhóm" : "⭐ Đặt trưởng nhóm"}</button>` : ""}<button class="btn sm ${x.revoked ? "" : "ghost"}" data-a="lock">${x.revoked ? "🔓 Mở khóa" : "🔒 Khóa"}</button></div></div>`; }).join("") || '<p class="muted">Không có hồ sơ phù hợp.</p>';
     for (const b of L.querySelectorAll("[data-a]")) b.onclick = async () => {
       const x = vipRows.find(v => v.id === b.closest(".vRow").dataset.id); if (!x) return;
       const ext = async days => { const base = Math.max(Date.now(), x.expires); await vapi("/api/admin/edit", { id: x.id, name: x.name, expires: base + days * 864e5 }); A.toast(`Đã gia hạn ${x.name} thêm ${days} ngày.`); };
+      if (b.dataset.a === "pk") return packDialog(x);
+      if (b.dataset.a === "pg") return progDialog(x);
       b.disabled = true;
       try {
         if (b.dataset.a === "pin") { if (!confirm(`Cấp PIN mới cho ${x.name}? PIN cũ và phiên đăng nhập cũ hết hiệu lực.`)) return; const p = await vapi("/api/admin/pin-issue", { id: x.id }); showPin(x.name, p.phone, p.pin); }

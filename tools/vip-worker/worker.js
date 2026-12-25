@@ -15,6 +15,13 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS rep_group ON reports(group_id, status)`,
   `CREATE TABLE IF NOT EXISTS fails (k TEXT NOT NULL, t INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS fails_k ON fails(k, t)`,
+  // gói học: mỗi dòng là một gói của một học viên (kết thúc sớm thì đặt lại expires, không xóa, để còn dấu vết)
+  `CREATE TABLE IF NOT EXISTS packs (vip_id TEXT NOT NULL, scope TEXT NOT NULL, expires INTEGER NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (vip_id, scope))`,
+  `CREATE TABLE IF NOT EXISTS pack_log (id INTEGER PRIMARY KEY AUTOINCREMENT, vip_id TEXT NOT NULL, name TEXT, phone TEXT, scope TEXT NOT NULL, action TEXT NOT NULL, expires INTEGER, at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS progress (vip_id TEXT NOT NULL, file_id TEXT NOT NULL, data TEXT NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (vip_id, file_id))`,
+  `CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)`,
+  // hồ sơ có TRƯỚC khi bật gói học vẫn xem toàn bộ cho tới khi ADMIN gán gói; hồ sơ tạo SAU mà chưa có gói thì không mở lời giải nào
+  `INSERT OR IGNORE INTO meta(k, v) VALUES('packs_since', CAST(strftime('%s','now') AS INTEGER) * 1000)`,
 ];
 let ready = null;
 const ensure = env => ready ||= env.DB.batch(SCHEMA.map(s => env.DB.prepare(s))).catch(e => { ready = null; throw e; });
@@ -81,6 +88,37 @@ async function ownVip(env, w, id) {
 const pub = (v, groups, sess) => ({ id: v.id, is_leader: !!v.is_leader, name: v.name, phone: v.phone, expires: v.expires, revoked: !!v.revoked, group_id: v.group_id || null, group_name: v.group_id ? (groups.get(v.group_id)?.name || "") : "",
   device_ref: v.device_ref || null, device_label: v.device_label || null, bound_at: v.bound_at || null, last_seen: v.last_seen || null, created_at: v.created_at, session_active: sess.has(v.id) });
 
+/* ---------- gói học ----------
+   scope: "all" · "thpt|<Môn>" (đề ôn thi tốt nghiệp) · "lop|<Lớp>" (mọi môn của lớp) · "mon|<Môn>|<Lớp>" */
+const SCOPE = /^(all|thpt\|[^|]{1,30}|lop\|[^|]{1,20}|mon\|[^|]{1,30}\|[^|]{1,20})$/;
+const scopeOf = x => { const s = String(x || "").normalize("NFC").trim(); if (!SCOPE.test(s)) throw bad(400, "Gói học không hợp lệ."); return s; };
+const packsSince = async env => Number((await env.DB.prepare("SELECT v FROM meta WHERE k='packs_since'").first())?.v || 0);
+// null = hồ sơ cũ chưa gán gói (xem toàn bộ); [] = chưa có gói; còn lại là danh sách gói
+async function packsOf(env, v) {
+  const rs = (await env.DB.prepare("SELECT scope, expires FROM packs WHERE vip_id=? ORDER BY scope").bind(v.id).all()).results;
+  return rs.length || v.created_at >= await packsSince(env) ? rs.map(x => ({ scope: x.scope, expires: x.expires })) : null;
+}
+const packSql = (env, v, scope, expires, now) => [
+  env.DB.prepare("INSERT INTO packs(vip_id,scope,expires,created_at) VALUES(?,?,?,?) ON CONFLICT(vip_id,scope) DO UPDATE SET expires=excluded.expires").bind(v.id, scope, expires, now),
+  env.DB.prepare("INSERT INTO pack_log(vip_id,name,phone,scope,action,expires,at) VALUES(?,?,?,?,?,?,?)").bind(v.id, v.name, v.phone, scope, expires > now ? "cap" : "ket-thuc", expires, now)];
+// hạn tài khoản luôn bằng hạn của gói dài nhất
+const syncExpires = (env, id) => env.DB.prepare("UPDATE vips SET expires=(SELECT MAX(expires) FROM packs WHERE vip_id=?) WHERE id=?").bind(id, id);
+
+/* ---------- tiến trình ---------- */
+// d: số câu đã kiểm tra, t: tổng câu chấm được, c: số câu đúng, s: điểm thi cao nhất (thang 10), x: lúc hoàn thành, star: đánh dấu đề, m: câu đánh dấu
+function cleanProg(p) {
+  const n = (x, max) => { x = Number(x); return Number.isFinite(x) ? Math.max(0, Math.min(max, x)) : 0; }, o = { d: Math.round(n(p.d, 2000)), t: Math.round(n(p.t, 2000)), c: Math.round(n(p.c, 2000)) };
+  if (p.s != null) o.s = Math.round(n(p.s, 10) * 100) / 100;
+  if (p.x) o.x = n(p.x, Date.now() + DAY);
+  if (p.star) o.star = 1;
+  if (Array.isArray(p.m)) o.m = [...new Set(p.m.map(x => Math.round(n(x, 2000))).filter(Boolean))].slice(0, 300);
+  return o;
+}
+async function progOf(env, id) {
+  const out = {}; for (const r of (await env.DB.prepare("SELECT file_id, data, updated_at FROM progress WHERE vip_id=? ORDER BY updated_at DESC LIMIT 2000").bind(id).all()).results) { try { out[r.file_id] = { ...JSON.parse(r.data), u: r.updated_at }; } catch {} }
+  return out;
+}
+
 async function body(req) { try { return await req.json(); } catch { return {}; } }
 function resetToken(link) { const m = /reset=([a-f0-9]{16,64})/i.exec(String(link || "")) || /^([a-f0-9]{16,64})$/i.exec(String(link || "").trim()); if (!m) throw bad(400, "Link đổi máy không đúng."); return m[1].toLowerCase(); }
 
@@ -126,8 +164,22 @@ async function handle(req, env, url) {
   if (p === "/api/vip/status" && m === "GET") {
     const { v, s } = await studentSession(req, env); await env.DB.prepare("UPDATE vips SET last_seen=? WHERE id=?").bind(Date.now(), v.id).run();
     const g = v.group_id ? await env.DB.prepare("SELECT id,name,folder,disabled FROM groups WHERE id=?").bind(v.group_id).first() : null;
-    return json({ vip: true, deviceBound: true, name: v.name, expires: v.expires, group: g?.folder || null,
+    return json({ vip: true, deviceBound: true, id: v.id, packs: await packsOf(env, v), name: v.name, expires: v.expires, group: g?.folder || null,
       leader: !!(v.is_leader && g && !g.disabled), group_info: g ? { id: g.id, name: g.name, folder: g.folder } : null });
+  }
+  if (p === "/api/vip/progress") {
+    const { v } = await studentSession(req, env);
+    if (m === "GET") return json({ items: await progOf(env, v.id) });
+    if (m === "POST") {
+      const items = (await body(req)).items, now = Date.now();
+      if (!items || typeof items !== "object" || Array.isArray(items)) throw bad(400, "Dữ liệu tiến trình không hợp lệ.");
+      const es = Object.entries(items).filter(([k, x]) => /^[\w-]{4,40}$/.test(k) && x && typeof x === "object").slice(0, 100);
+      // bản sửa sau thắng: máy gửi lại dữ liệu cũ (mất mạng rồi có lại) không đè bản mới hơn
+      if (es.length) await env.DB.batch(es.map(([k, x]) => env.DB.prepare("INSERT INTO progress(vip_id,file_id,data,updated_at) VALUES(?,?,?,?) ON CONFLICT(vip_id,file_id) DO UPDATE SET data=excluded.data, updated_at=excluded.updated_at WHERE excluded.updated_at>=progress.updated_at")
+        .bind(v.id, k, JSON.stringify(cleanProg(x)), Math.min(now, Number(x.u) || now))));
+      return json({ ok: true, saved: es.length });
+    }
+    throw bad(405, "Phương thức không hỗ trợ.");
   }
   if (p === "/api/vip/logout" && m === "POST") {
     const tok = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
@@ -156,11 +208,15 @@ async function handle(req, env, url) {
     if (a === "whoami") return json({ role: w.role, group: w.group ? { id: w.group.id, name: w.group.name, folder: w.group.folder } : null });
 
     if (a === "list" && m === "GET") {
-      const [vs, gs, ss] = await Promise.all([
+      const [vs, gs, ss, ps, pg, since] = await Promise.all([
         (w.role === "admin" ? env.DB.prepare("SELECT * FROM vips ORDER BY created_at DESC") : env.DB.prepare("SELECT * FROM vips WHERE group_id=? ORDER BY created_at DESC").bind(w.group.id)).all(),
-        env.DB.prepare("SELECT * FROM groups").all(), env.DB.prepare("SELECT DISTINCT vip_id FROM sessions WHERE expires_at>?").bind(Date.now()).all()]);
+        env.DB.prepare("SELECT * FROM groups").all(), env.DB.prepare("SELECT DISTINCT vip_id FROM sessions WHERE expires_at>?").bind(Date.now()).all(),
+        env.DB.prepare("SELECT vip_id, scope, expires FROM packs ORDER BY scope").all(),
+        env.DB.prepare("SELECT vip_id, COUNT(*) n, SUM(CASE WHEN json_extract(data,'$.x') IS NOT NULL THEN 1 ELSE 0 END) xong, MAX(updated_at) u FROM progress GROUP BY vip_id").all(), packsSince(env)]);
+      const PK = new Map(); for (const x of ps.results) { if (!PK.has(x.vip_id)) PK.set(x.vip_id, []); PK.get(x.vip_id).push({ scope: x.scope, expires: x.expires }); }
+      const PG = new Map(pg.results.map(x => [x.vip_id, { files: x.n, done: x.xong, last: x.u }]));
       const G = new Map(gs.results.map(g => [g.id, g])), S = new Set(ss.results.map(r => r.vip_id));
-      return json({ codes: vs.results.map(v => pub(v, G, S)) });
+      return json({ codes: vs.results.map(v => ({ ...pub(v, G, S), packs: PK.get(v.id) || (v.created_at >= since ? [] : null), progress: PG.get(v.id) || null })) });
     }
     if (a === "create" && m === "POST") {
       const b = await body(req), name = String(b.name || "").trim().slice(0, 100), phone = normPhone(b.phone), days = Math.round(+b.days);
@@ -168,8 +224,10 @@ async function handle(req, env, url) {
       let gid = null;
       if (w.role === "leader") gid = w.group.id; else if (b.group_id) { const g = await env.DB.prepare("SELECT id FROM groups WHERE id=?").bind(String(b.group_id)).first(); if (!g) throw bad(404, "Không thấy nhóm."); gid = g.id; }
       if (await env.DB.prepare("SELECT id FROM vips WHERE phone=?").bind(phone).first()) throw bad(409, "Số điện thoại này đã có hồ sơ.");
-      const id = rnd(8), now = Date.now();
-      await env.DB.prepare("INSERT INTO vips(id,name,phone,expires,group_id,created_at) VALUES(?,?,?,?,?,?)").bind(id, name, phone, now + days * DAY, gid, now).run();
+      const id = rnd(8), now = Date.now(), scopes = [...new Set((Array.isArray(b.scopes) ? b.scopes : []).slice(0, 40).map(scopeOf))];
+      if (scopes.length) needAdmin(w); // chỉ ADMIN cấp gói; trưởng nhóm tạo hồ sơ rồi ADMIN gán gói
+      const exp = now + days * DAY, nv = { id, name, phone };
+      await env.DB.batch([env.DB.prepare("INSERT INTO vips(id,name,phone,expires,group_id,created_at) VALUES(?,?,?,?,?,?)").bind(id, name, phone, exp, gid, now), ...scopes.flatMap(s => packSql(env, nv, s, exp, now))]);
       return json({ ok: true, id });
     }
     if (a === "pin-issue" && m === "POST") {
@@ -178,7 +236,8 @@ async function handle(req, env, url) {
       return json({ ok: true, phone: v.phone, pin });
     }
     if (a === "edit" && m === "POST") {
-      const b = await body(req), v = await ownVip(env, w, b.id), name = String(b.name || v.name).trim().slice(0, 100), exp = Math.round(+b.expires);
+      const b = await body(req), v = await ownVip(env, w, b.id), name = String(b.name || v.name).trim().slice(0, 100);
+      const scoped = await env.DB.prepare("SELECT 1 x FROM packs WHERE vip_id=? LIMIT 1").bind(v.id).first(), exp = scoped ? v.expires : Math.round(+b.expires); // đã có gói: hạn theo gói
       if (!name || !(exp > 0)) throw bad(400, "Dữ liệu không hợp lệ.");
       await env.DB.prepare("UPDATE vips SET name=?, expires=? WHERE id=?").bind(name, exp, v.id).run(); return json({ ok: true });
     }
@@ -194,7 +253,23 @@ async function handle(req, env, url) {
       await env.DB.batch([env.DB.prepare("UPDATE vips SET revoked=? WHERE id=?").bind(b.revoked ? 1 : 0, v.id), ...(b.revoked ? [env.DB.prepare("DELETE FROM sessions WHERE vip_id=?").bind(v.id)] : [])]);
       return json({ ok: true });
     }
-    if (a === "delete" && m === "POST") { const v = await ownVip(env, w, (await body(req)).id); await env.DB.batch([env.DB.prepare("DELETE FROM sessions WHERE vip_id=?").bind(v.id), env.DB.prepare("DELETE FROM vips WHERE id=?").bind(v.id)]); return json({ ok: true }); }
+    if (a === "delete" && m === "POST") { const v = await ownVip(env, w, (await body(req)).id); await env.DB.batch([env.DB.prepare("DELETE FROM sessions WHERE vip_id=?").bind(v.id), env.DB.prepare("DELETE FROM packs WHERE vip_id=?").bind(v.id), env.DB.prepare("DELETE FROM progress WHERE vip_id=?").bind(v.id), env.DB.prepare("DELETE FROM vips WHERE id=?").bind(v.id)]); return json({ ok: true }); }
+    /* gói học: chỉ ADMIN cấp, đổi hạn, kết thúc */
+    if (a === "packs-set" && m === "POST") {
+      needAdmin(w); const b = await body(req), v = await ownVip(env, w, b.id), now = Date.now(), old = new Map((await env.DB.prepare("SELECT scope, expires FROM packs WHERE vip_id=?").bind(v.id).all()).results.map(x => [x.scope, x.expires]));
+      if (!Array.isArray(b.packs) || b.packs.length > 60) throw bad(400, "Danh sách gói không hợp lệ.");
+      const want = new Map(b.packs.map(x => { const e = Math.round(+x.expires); if (!(e > 0 && e < now + 3 * 366 * DAY)) throw bad(400, "Hạn của gói không hợp lệ (tối đa 3 năm)."); return [scopeOf(x.scope), e]; }));
+      const qs = []; for (const [s, e] of want) if (old.get(s) !== e) qs.push(...packSql(env, v, s, e, now));
+      for (const [s, e] of old) if (!want.has(s) && e > now) qs.push(...packSql(env, v, s, now, now)); // bỏ chọn = kết thúc ngay
+      if (!old.size && !want.size) throw bad(400, "Hãy chọn ít nhất một gói.");
+      if (qs.length) await env.DB.batch([...qs, syncExpires(env, v.id)]);
+      return json({ ok: true, changed: qs.length / 2 });
+    }
+    if (a === "packs-log" && m === "GET") {
+      needAdmin(w); const id = url.searchParams.get("id");
+      return json({ log: (await (id ? env.DB.prepare("SELECT * FROM pack_log WHERE vip_id=? ORDER BY id DESC LIMIT 200").bind(id) : env.DB.prepare("SELECT * FROM pack_log ORDER BY id DESC LIMIT 300")).all()).results });
+    }
+    if (a === "progress" && m === "GET") { const v = await ownVip(env, w, url.searchParams.get("id")); return json({ items: await progOf(env, v.id) }); }
     if (a === "leader-set" && m === "POST") {
       needAdmin(w); const b = await body(req), v = await ownVip(env, w, b.id);
       if (b.leader && !v.group_id) throw bad(400, "Hãy chuyển học viên vào một nhóm trước.");
@@ -288,6 +363,7 @@ async function handle(req, env, url) {
         if (await env.DB.prepare("SELECT id FROM vips WHERE phone=?").bind(phone).first()) { skipped.push({ name, phone, why: "đã có" }); continue; }
         const id = rnd(8), pin = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0"), salt = rnd(16);
         await env.DB.prepare("INSERT INTO vips(id,name,phone,expires,revoked,group_id,pin_salt,pin_hash,created_at) VALUES(?,?,?,?,?,?,?,?,?)").bind(id, name, phone, exp, r.revoked ? 1 : 0, r.group_id || null, salt, await pbk(pin, salt), now).run();
+        await env.DB.batch(packSql(env, { id, name, phone }, "all", exp, now)); // hồ sơ chuyển từ máy chủ cũ: giữ quyền xem toàn bộ tới hết hạn cũ
         created.push({ id, name, phone, pin });
       }
       return json({ ok: true, created, skipped });
