@@ -3,79 +3,78 @@
 % Chương: Chương III. Động lực học
 % Bài: L10C3 Bài 20. Một số ví dụ về cách giải các bài toán thuộc phần động lực học
 % Loại: Dạng mẫu · phương pháp giải
-% File riêng pp.tex, không trộn vào de.tex
+% Nguồn: AI soạn phương pháp theo đúng tên dạng của bài
 \input{../../../../_lenh/lythuyet.tex}
 
 \subsection{Dạng bài tập mẫu}
 \subsubsection{Dạng 1. Phân tích lực và lập phương trình định luật II Newton}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+Bốn bước: (1) chọn vật khảo sát, vẽ đủ các lực; (2) chọn hệ trục toạ độ; (3) viết $\vec F_1+\vec F_2+\dots=m\vec a$ và chiếu lên hai trục; (4) giải phương trình, kiểm tra đơn vị và dấu.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
+\textbf{Ví dụ.} Vật $2$ kg chịu lực kéo ngang $10$ N, ma sát $4$ N. Viết phương trình và tính gia tốc.
+
+\textit{Lời giải.}
+
+$10-4=2a$ nên $a=3\ \mathrm{m/s^2}$.
 \end{vidumau}
 
 \subsubsection{Dạng 2. Chuyển động của vật trên mặt phẳng ngang có ma sát}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+$N=mg$ (lực kéo nằm ngang), $F_{ms}=\mu mg$, $a=\dfrac{F-\mu mg}m$. Sau đó dùng công thức chuyển động thẳng biến đổi đều.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
+\textbf{Ví dụ.} Kéo vật $5$ kg bằng lực ngang $20$ N, $\mu=0{,}2$, $g=10\ \mathrm{m/s^2}$, từ nghỉ. Tính quãng đường trong $3$ s.
+
+\textit{Lời giải.}
+
+$a=\dfrac{20-10}5=2\ \mathrm{m/s^2}$; $s=\dfrac12\cdot2\cdot9=9$ m.
 \end{vidumau}
 
 \subsubsection{Dạng 3. Chuyển động của vật trên mặt phẳng nghiêng}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+Chọn $Ox$ theo mặt nghiêng. Trượt xuống: $a=g(\sin\alpha-\mu\cos\alpha)$. Đi lên chậm dần: $a=-g(\sin\alpha+\mu\cos\alpha)$.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
+\textbf{Ví dụ.} Vật trượt không vận tốc đầu trên dốc nhẵn dài $10$ m, nghiêng $30^\circ$, $g=10\ \mathrm{m/s^2}$. Tính tốc độ ở chân dốc.
+
+\textit{Lời giải.}
+
+$a=5\ \mathrm{m/s^2}$; $v=\sqrt{2\cdot5\cdot10}=10$ m/s.
 \end{vidumau}
 
 \subsubsection{Dạng 4. Hệ hai vật nối với nhau bằng dây không dãn}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+Hai vật có cùng gia tốc, dây nhẹ nên lực căng như nhau. Viết phương trình cho từng vật rồi cộng lại để tìm $a$; thay vào một phương trình để tìm $T$.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
+\textbf{Ví dụ.} Kéo $m_1=3$ kg bằng lực $15$ N, sau nó nối $m_2=2$ kg, mặt ngang nhẵn. Tính $a$ và $T$.
+
+\textit{Lời giải.}
+
+$a=\dfrac{15}5=3\ \mathrm{m/s^2}$; $T=2\cdot3=6$ N.
 \end{vidumau}
 
 \subsubsection{Dạng 5. Chuyển động của vật chịu lực kéo xiên}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+Phân tích lực kéo thành $F\cos\alpha$ và $F\sin\alpha$. Kéo xiên lên: $N=mg-F\sin\alpha$; đẩy xiên xuống: $N=mg+F\sin\alpha$. Phương ngang: $F\cos\alpha-\mu N=ma$.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
+\textbf{Ví dụ.} Kéo vật $4$ kg bằng lực $20$ N xiên lên góc $\alpha$ ($\cos\alpha=0{,}8$, $\sin\alpha=0{,}6$), mặt nhẵn. Tính $a$.
+
+\textit{Lời giải.}
+
+$a=\dfrac{20\cdot0{,}8}4=4\ \mathrm{m/s^2}$.
 \end{vidumau}
 
 \subsubsection{Dạng 6. Bài toán động lực học tổng hợp và ứng dụng thực tiễn}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+Chia chuyển động thành từng giai đoạn, mỗi giai đoạn có hợp lực không đổi. Vận tốc cuối giai đoạn trước là vận tốc đầu giai đoạn sau.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
-\end{vidumau}
+\textbf{Ví dụ.} Xe $1\,000$ kg tăng tốc từ nghỉ với hợp lực $2\,000$ N trong $5$ s rồi hãm với lực $4\,000$ N. Tính quãng đường hãm.
 
+\textit{Lời giải.}
+
+$v=2\cdot5=10$ m/s; $a=-4\ \mathrm{m/s^2}$; $s=\dfrac{100}{8}=12{,}5$ m.
+\end{vidumau}

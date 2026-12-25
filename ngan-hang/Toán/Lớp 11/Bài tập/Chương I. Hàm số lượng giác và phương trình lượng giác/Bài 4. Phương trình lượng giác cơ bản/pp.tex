@@ -7,15 +7,62 @@
 \input{../../../../_lenh/lythuyet.tex}
 
 \subsection{Dạng bài tập mẫu}
-\subsubsection{Dạng 1. Chưa phân dạng}
+\subsubsection{Dạng 1. Phương trình $\sin x=a$}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+Nếu $|a|\gt 1$: vô nghiệm. Nếu $|a|\le1$: chọn $\alpha$ sao cho $\sin\alpha=a$, khi đó $x=\alpha+k2\pi$ hoặc $x=\pi-\alpha+k2\pi$ ($k\in\mathbb{Z}$). Đặc biệt: $\sin x=0$ thì $x=k\pi$; $\sin x=1$ thì $x=\dfrac{\pi}2+k2\pi$; $\sin x=-1$ thì $x=-\dfrac{\pi}2+k2\pi$.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
+\textbf{Ví dụ.} Giải phương trình $\sin x=\dfrac12$.
+
+\textit{Lời giải.}
+
+Vì $\sin\dfrac{\pi}6=\dfrac12$ nên $x=\dfrac{\pi}6+k2\pi$ hoặc $x=\dfrac{5\pi}6+k2\pi$ ($k\in\mathbb{Z}$).
 \end{vidumau}
 
+\subsubsection{Dạng 2. Phương trình $\cos x=a$}
+\begin{phuongphap}
+Nếu $|a|\gt 1$: vô nghiệm. Nếu $|a|\le1$: chọn $\alpha$ sao cho $\cos\alpha=a$, khi đó $x=\pm\alpha+k2\pi$ ($k\in\mathbb{Z}$). Đặc biệt: $\cos x=0$ thì $x=\dfrac{\pi}2+k\pi$; $\cos x=1$ thì $x=k2\pi$; $\cos x=-1$ thì $x=\pi+k2\pi$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Giải phương trình $\cos2x=\dfrac12$.
+
+\textit{Lời giải.}
+
+$2x=\pm\dfrac{\pi}3+k2\pi$ nên $x=\pm\dfrac{\pi}6+k\pi$ ($k\in\mathbb{Z}$).
+\end{vidumau}
+
+\subsubsection{Dạng 3. Phương trình $\tan x=a$}
+\begin{phuongphap}
+Luôn có nghiệm với mọi $a$. Chọn $\alpha$ sao cho $\tan\alpha=a$, khi đó $x=\alpha+k\pi$ ($k\in\mathbb{Z}$). Điều kiện: $\cos x\ne0$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Giải phương trình $\tan x=\sqrt3$.
+
+\textit{Lời giải.}
+
+$x=\dfrac{\pi}3+k\pi$ ($k\in\mathbb{Z}$).
+\end{vidumau}
+
+\subsubsection{Dạng 4. Phương trình $\cot x=a$}
+\begin{phuongphap}
+Luôn có nghiệm với mọi $a$. Chọn $\alpha$ sao cho $\cot\alpha=a$, khi đó $x=\alpha+k\pi$ ($k\in\mathbb{Z}$). Điều kiện: $\sin x\ne0$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Giải phương trình $\cot x=1$.
+
+\textit{Lời giải.}
+
+$x=\dfrac{\pi}4+k\pi$ ($k\in\mathbb{Z}$).
+\end{vidumau}
+
+\subsubsection{Dạng 5. Tìm nghiệm trên một khoảng, đếm số nghiệm}
+\begin{phuongphap}
+Giải ra họ nghiệm, cho nghiệm nằm trong khoảng đã cho để được bất phương trình theo $k$, tìm các giá trị $k$ nguyên rồi thay lại.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tìm số nghiệm của $\sin x=0$ trên $[0;3\pi]$.
+
+\textit{Lời giải.}
+
+$x=k\pi$, $0\le k\le3$ nên có $4$ nghiệm.
+\end{vidumau}

@@ -3,79 +3,78 @@
 % Chương: Chương II. Sóng
 % Bài: L11C2 Bài 10. Thực hành: Đo tần số của sóng âm
 % Loại: Dạng mẫu · phương pháp giải
-% File riêng pp.tex, không trộn vào de.tex
+% Nguồn: AI soạn phương pháp theo đúng tên dạng của bài
 \input{../../../../_lenh/lythuyet.tex}
 
 \subsection{Dạng bài tập mẫu}
 \subsubsection{Dạng 1. Nhận biết dụng cụ và bố trí thí nghiệm đo tần số âm}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+Dụng cụ: nguồn âm (âm thoa, loa nối máy phát tần số), micro, bộ khuếch đại, dao động kí điện tử hoặc máy tính có phần mềm ghi âm. Micro biến dao động âm thành tín hiệu điện để hiển thị.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
+\textbf{Ví dụ.} Trong thí nghiệm, bộ phận nào biến dao động âm thành dao động điện?
+
+\textit{Lời giải.}
+
+Micro.
 \end{vidumau}
 
 \subsubsection{Dạng 2. Phân tích tín hiệu âm bằng dao động kí và phần mềm}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+Đọc số ô của một chu kì trên màn hình rồi nhân với thời gian mỗi ô: $T=n\cdot(\text{thời gian/ô})$, sau đó $f=\dfrac1T$. Đo nhiều chu kì liền nhau để giảm sai số.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
+\textbf{Ví dụ.} Một chu kì chiếm $4$ ô, mỗi ô $0{,}5$ ms. Tính tần số.
+
+\textit{Lời giải.}
+
+$T=2$ ms nên $f=\dfrac1{0{,}002}=500$ Hz.
 \end{vidumau}
 
 \subsubsection{Dạng 3. Thiết kế phương án thí nghiệm đo tần số của nguồn âm}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+Nêu lần lượt: đại lượng cần đo ($T$), dụng cụ, sơ đồ bố trí, các bước (gõ âm thoa, chỉnh núm thời gian để thấy ổn định, đọc số ô), bảng ghi số liệu và công thức tính $f$.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
+\textbf{Ví dụ.} Vì sao nên chỉnh để màn hình hiện từ hai chu kì trở lên?
+
+\textit{Lời giải.}
+
+Để đo được nhiều chu kì liền nhau, sai số khi đọc vị trí chia cho số chu kì nên nhỏ hơn.
 \end{vidumau}
 
 \subsubsection{Dạng 4. Xử lí số liệu nhiều lần đo và báo cáo kết quả tần số}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+Tính $f_i=\dfrac1{T_i}$ cho từng lần đo, lấy trung bình $\overline f$, sai số $\Delta f_i=|f_i-\overline f|$ rồi trung bình. Viết kết quả $f=\overline f\pm\Delta f$.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
+\textbf{Ví dụ.} Ba lần đo: $498$ Hz; $500$ Hz; $502$ Hz. Viết kết quả.
+
+\textit{Lời giải.}
+
+$\overline f=500$ Hz; $\Delta f=\dfrac{2+0+2}3\approx1$ Hz; $f=500\pm1$ Hz.
 \end{vidumau}
 
 \subsubsection{Dạng 5. Xử lí đồ thị dao động âm để xác định chu kì và tần số}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+Trên đồ thị, chu kì là khoảng cách theo trục thời gian giữa hai đỉnh liên tiếp. Nếu đo khoảng qua $n$ đỉnh liên tiếp là $t$ thì $T=\dfrac t{n-1}$.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
+\textbf{Ví dụ.} Năm đỉnh liên tiếp cách nhau tổng cộng $8$ ms. Tính tần số.
+
+\textit{Lời giải.}
+
+$T=\dfrac84=2$ ms; $f=500$ Hz.
 \end{vidumau}
 
 \subsubsection{Dạng 6. Đánh giá kết quả và sai số phép đo tần số âm}
 \begin{phuongphap}
-\begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
-\end{enumerate}
+Sai số tỉ đối của tần số bằng sai số tỉ đối của chu kì: $\dfrac{\Delta f}f=\dfrac{\Delta T}T$. So sánh với tần số ghi trên âm thoa; nêu nguyên nhân: đọc ô, tạp âm, chỉnh thang chưa hợp lí.
 \end{phuongphap}
 \begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
-\end{vidumau}
+\textbf{Ví dụ.} Âm thoa ghi $440$ Hz, đo được $435$ Hz. Tính độ lệch tỉ đối.
 
+\textit{Lời giải.}
+
+$\dfrac5{440}\approx0{,}011$, khoảng $1{,}1$ phần trăm.
+\end{vidumau}

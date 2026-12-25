@@ -293,6 +293,7 @@
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
   const NEWS = [
+    ["170", "26/12/2026", ["Phương pháp giải: soạn đủ cách làm, ví dụ mẫu cho hơn 270 dạng Vật lý 10, 11, 12 trước đây chỉ là khung trống"]],
     ["169", "26/12/2026", ["Vật lý 10: Bài 27, 33 đủ câu; thêm phương pháp Bài 4, 5, 8, 24, 25, 26. Vật lý 12: Bài 14 có câu trả lời ngắn"]],
     ["168", "26/12/2026", ["Vật lý 11: Bài 4, 18, 22, 23, 24, 25 có đủ phương pháp theo dạng và câu đúng sai, trả lời ngắn"]],
     ["167", "26/12/2026", ["Toán 12: bổ sung câu cho Bài 3, 4, 5, 7, 9, 10 và thêm mục Bài tập cuối chương I đến VI, mỗi mục có đề ôn 18 câu trắc nghiệm, 4 câu đúng sai, 6 câu trả lời ngắn"]],
