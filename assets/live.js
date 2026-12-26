@@ -23,14 +23,20 @@
 
   /* ---------- kết nối, tự nối lại ---------- */
   function link(path, on, state) {
-    let ws, dead = false, wait = 800, ping;
+    let ws, dead = false, wait = 800, ping, timer, heard = 0;
+    const again = () => { clearInterval(ping); clearTimeout(timer); if (ws) { ws.onopen = ws.onmessage = ws.onclose = null; try { ws.close(); } catch {} } wait = 800; go(); };
+    // máy vừa mở khóa màn hình hoặc có mạng lại: thử đường nối, im lặng 3 giây thì nối lại ngay
+    const wake = () => { if (dead || document.hidden) return; if (!ws || ws.readyState !== 1) return again(); const t = Date.now(), w = ws; try { ws.send("ping"); } catch {} setTimeout(() => { if (!dead && w === ws && heard < t) { state("off"); again(); } }, 3000); };
+    const lost = () => { if (!dead) state("off"); };
+    document.addEventListener("visibilitychange", wake); addEventListener("online", wake); addEventListener("offline", lost);
+    const bye = () => { dead = true; clearInterval(ping); clearTimeout(timer); document.removeEventListener("visibilitychange", wake); removeEventListener("online", wake); removeEventListener("offline", lost); };
     const go = () => {
       ws = new WebSocket(API().replace(/^http/, "ws") + path()); state("wait");
       ws.onopen = () => { wait = 800; state("on"); clearInterval(ping); ping = setInterval(() => { try { ws.send("ping"); } catch {} }, 25000); };
-      ws.onmessage = e => { if (e.data !== "pong") on(JSON.parse(e.data)); };
-      ws.onclose = e => { clearInterval(ping); if (dead) return; if (e.code >= 4400) { dead = true; return state("end", e.code); } state("off"); setTimeout(go, wait + Math.random() * 600); wait = Math.min(wait * 1.7, 10000); };
+      ws.onmessage = e => { heard = Date.now(); if (e.data !== "pong") on(JSON.parse(e.data)); };
+      ws.onclose = e => { clearInterval(ping); if (dead) return; if (e.code >= 4400) { bye(); return state("end", e.code); } state("off"); timer = setTimeout(go, wait + Math.random() * 600); wait = Math.min(wait * 1.7, 10000); };
     };
-    go(); return { send: d => { if (ws.readyState !== 1) return false; ws.send(JSON.stringify(d)); return true; }, stop: () => { dead = true; clearInterval(ping); ws.close(1000); } };
+    go(); return { send: d => { if (ws.readyState !== 1) return false; ws.send(JSON.stringify(d)); return true; }, stop: () => { bye(); ws.close(1000); } };
   }
 
   /* ---------- vẽ một câu ---------- */
@@ -42,7 +48,7 @@
   function putAnswer(c, q, v) {
     if (v == null || v === SKIP) return;
     if (q.type === "TN") c.querySelectorAll(".opt")[+v]?.classList.add("picked");
-    if (q.type === "DS") c.querySelectorAll(".tfrow").forEach((r, i) => { r.dataset.v = v[i]; r.querySelector(`[data-v="${v[i]}"]`)?.classList.add("on"); });
+    if (q.type === "DS") c.querySelectorAll(".tfrow").forEach((r, i) => { if (v[i] !== "0" && v[i] !== "1") return; r.dataset.v = v[i]; r.querySelector(`[data-v="${v[i]}"]`)?.classList.add("on"); });
     if (q.type === "TLN") { const n = $(".tlnReal", c); n.value = v; A.tlnPaint(n); }
   }
   function solve(c, q, f, st) { // hiện hoặc thu lại đáp án / lời giải theo quyền hiện tại
@@ -199,16 +205,17 @@
     const load = async () => { f = A.byId(st.f); if (!f) throw Error("Đề này không còn trên hệ thống."); const doc = await A.loadDoc(f); qs = st.q.map(n => doc.qs[n - 1]).filter(Boolean); if (qs.length !== st.q.length) throw Error("Đề vừa được cập nhật. Hãy tải lại trang."); };
     const lay = () => { V.innerHTML = `<div class="lvStu"><div class="lvTop"><b>${esc(st.t || A.defTitle(f))}</b><span class="lvNet" title="Kết nối"></span></div><div class="lvCells"></div><button type="button" class="btn primary lvBackB" hidden>↩ Về câu đang chiếu</button><div class="lvBox"></div><div class="lvAct"></div><div class="lvEndB"></div></div>`; $(".lvBackB", V).onclick = () => { follow = true; at = st.c; draw(); }; drawn = -1; };
     const free = () => !!x || !!st.g, last = () => free() || st.e ? qs.length - 1 : st.x, open = i => free() || st.e || i === st.c; // bám câu chiếu: chỉ mở câu đang chiếu
-    const lockIn = v => { const q = qs[at]; if (me.a[q.no] !== undefined) return; me.a[q.no] = v; if (!x) { sending.add(q.no); net.send({ t: "a", q: q.no, v }); } save(); draw(); };
+    const keep = () => { const q = qs[at]; if (me.a[q.no] !== undefined) return; const v = q.type === "DS" ? [...card.querySelectorAll(".tfrow")].map(r => r.dataset.v ?? "-").join("") : read(); (me.d ||= {})[q.no] = v; save(); }; // câu chọn dở chưa chốt
+    const lockIn = v => { const q = qs[at]; if (me.a[q.no] !== undefined) return; me.a[q.no] = v; if (me.d) delete me.d[q.no]; if (!x) { sending.add(q.no); net.send({ t: "a", q: q.no, v }); } save(); draw(); };
     const read = () => { const q = qs[at]; if (q.type === "TN") return $(".opt.picked", card)?.dataset.i; if (q.type === "DS") { const a = [...card.querySelectorAll(".tfrow")].map(r => r.dataset.v); return a.every(z => z != null) ? a.join("") : undefined; } if (q.type === "TLN") return $(".tlnReal", card).value.trim().slice(0, 20) || undefined; };
     const draw = () => {
       if (!qs || !$(".lvStu", V)) return; if (!free() && !st.e) follow = true; if (follow) at = Math.min(st.c, qs.length - 1); at = Math.min(at, last());
       if (!x && told !== at && net.send({ t: "p", i: at })) { told = me.i = at; save(); }
       const q = qs[at], v = me.a[q.no], done = v !== undefined, can = !done && !st.l && !st.e && q.type !== "TL";
-      if (drawn !== at) { drawn = at; card = drawQ($(".lvBox", V), qs, at, f); putAnswer(card, q, v);
-        card.querySelectorAll(".opt").forEach(b => b.onclick = () => { if (card.dataset.lock) return; card.querySelectorAll(".opt").forEach(z => z.classList.toggle("picked", z === b)); act(); });
-        card.querySelectorAll(".tfrow").forEach(r => r.querySelectorAll("button").forEach(b => b.onclick = () => { if (card.dataset.lock) return; r.querySelectorAll("button").forEach(z => z.classList.toggle("on", z === b)); r.dataset.v = b.dataset.v; act(); }));
-        const n = $(".tlnReal", card); if (n) n.oninput = act; }
+      if (drawn !== at) { drawn = at; card = drawQ($(".lvBox", V), qs, at, f); putAnswer(card, q, v ?? me.d?.[q.no]);
+        card.querySelectorAll(".opt").forEach(b => b.onclick = () => { if (card.dataset.lock) return; card.querySelectorAll(".opt").forEach(z => z.classList.toggle("picked", z === b)); keep(); act(); });
+        card.querySelectorAll(".tfrow").forEach(r => r.querySelectorAll("button").forEach(b => b.onclick = () => { if (card.dataset.lock) return; r.querySelectorAll("button").forEach(z => z.classList.toggle("on", z === b)); r.dataset.v = b.dataset.v; keep(); act(); }));
+        const n = $(".tlnReal", card); if (n) n.oninput = () => { keep(); act(); }; }
       if (can) delete card.dataset.lock; else card.dataset.lock = 1; card.querySelectorAll(".opt,.tfb button,.short input").forEach(z => z.disabled = !can);
       const r = mark(q, v, f), judge = done && v !== SKIP && r.ok !== null && (st.k || st.a || st.s);
       card.classList.toggle("lvOk", !!judge && r.ok); card.classList.toggle("lvBad", !!judge && !r.ok);
@@ -241,12 +248,12 @@
     net = link(() => `/ws/${code}?s=${me.s}&n=${encodeURIComponent(me.n)}`, async d => {
       if (d.t === "ok") { sending.delete(d.q); if (d.v == null) { delete me.a[d.q]; A.toast("Câu này đang khóa nên chưa nhận câu trả lời."); } else me.a[d.q] = d.v; save(); drawn = -1; return draw(); }
       if (d.st) { const c = st?.c, g = st?.g; st = d.st; if (g !== undefined && g !== st.g && !st.e) { follow = !st.g; A.toast(st.g ? "🗺 Thầy cho tự làm: em chọn câu bất kì trong đề." : "🎯 Thầy đưa cả lớp về câu đang chiếu."); } else if (c !== undefined && c !== st.c && st.g && st.c !== at) A.toast(`Thầy đang chiếu câu ${st.c + 1}.`); if (c === undefined && st.g) { follow = false; at = me.i ?? st.c; } }
-      if (d.t === "hi") told = -1;
+      if (d.t === "hi") { told = -1; st.e ? A.jobDel(K) : A.jobAdd({ k: K, h: "#/live/" + code, t: `${code} · ${st.t || "đang chiếu"}`, live: 1 }); } else if (st.e) A.jobDel(K);
       if (d.t === "hi") { for (const [q, v] of Object.entries(me.a)) if (d.mine[q] === undefined) { sending.add(+q); net.send({ t: "a", q: +q, v }); } Object.assign(me.a, d.mine); save(); }
       if (!qs) { if (busy) return; busy = true; try { await load(); lay(); } catch (e) { net.stop(); return fail(esc(e.message)); } busy = false; }
       if (st.e && !ended) { ended = true; setTimeout(() => $(".lvEndB", V)?.scrollIntoView({ behavior: "smooth" }), 300); } if (!st.e) ended = false;
       draw(); net_("on");
-    }, (s, c) => { if (s === "end") return c === 4404 && !qs ? fail("Phòng này đã đóng hoặc hết hạn.") : c === 4404 ? A.toast("Phòng đã đóng.") : fail(c === 4429 ? "Phòng đã đủ người." : "Không vào được phòng này."); net_(s); });
+    }, (s, c) => { if (s === "end") A.jobDel(K); if (s === "end") return c === 4404 && !qs ? fail("Phòng này đã đóng hoặc hết hạn.") : c === 4404 ? A.toast("Phòng đã đóng.") : fail(c === 4429 ? "Phòng đã đủ người." : "Không vào được phòng này."); net_(s); });
     function net_(s) { const n = $(".lvNet", V); if (n) { n.className = "lvNet " + s; n.textContent = s !== "on" ? "○ Đang nối lại…" : st?.g ? "● Tự làm trong đề" : "● Đang theo thầy"; } }
   }
   window.LHMLive = { start, student, scoreSheet: (a, ...x) => { A = a; return scoreSheet(...x); } };

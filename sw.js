@@ -2,9 +2,10 @@
    trang + danh mục (manifest, data/*.json) luôn ưu tiên mạng, mất mạng hoặc mạng chậm thì dùng bản đã lưu. */
 const CACHE = "lhm-v3";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "index.html"]).catch(() => {}))); });
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => caches.open(CACHE)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => /\.json\?|\/(index\.html)?\?/.test(k.url)).map(k => c.delete(k))))).then(() => self.clients.claim())));
 const STATIC = /\.(css|js|png|svg|tex|jpg|jpeg|webp|gif|woff2?)$/i;
 const put = (r, res) => { if (res && res.ok && res.type === "basic") { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); } return res; };
+const bare = r => { const u = new URL(r.url); return u.origin + u.pathname; }; // danh mục gọi kèm ?t=phút: lưu một bản theo tên tệp, mất mạng vẫn tìm thấy
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return; // API VIP, Gemini, GitHub: không can thiệp
@@ -17,9 +18,9 @@ self.addEventListener("fetch", e => {
   }
   // trang, manifest, JSON: mạng trước (tối đa 4 giây), rồi mới tới bản lưu
   e.respondWith(new Promise(res => {
-    let done = false; const fall = () => caches.match(r).then(m => m || (r.mode === "navigate" ? caches.match("index.html") : null));
+    let done = false; const k = bare(r), fall = () => caches.match(k).then(m => m || (r.mode === "navigate" ? caches.match("index.html") : null));
     const t = setTimeout(() => fall().then(m => { if (m && !done) { done = true; res(m); } }), 4000);
-    fetch(r, { cache: "no-cache" }).then(x => { clearTimeout(t); if (!done) { done = true; res(put(r, x)); } else put(r, x); })
+    fetch(r, { cache: "no-cache" }).then(x => { clearTimeout(t); if (!done) { done = true; res(put(k, x)); } else put(k, x); })
       .catch(() => { clearTimeout(t); fall().then(m => { if (!done) { done = true; res(m || Response.error()); } }); });
   }));
 });

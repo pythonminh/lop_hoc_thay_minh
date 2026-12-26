@@ -319,6 +319,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["186", "26/12/2026", ["Rớt mạng, văng ra vẫn làm tiếp: có dòng Làm tiếp ở trang chủ, mở lại được khi mất mạng, phòng chiếu tự nối lại và giữ câu chọn dở"]],
     ["185", "26/12/2026", ["Bảng điểm phòng chiếu tải về là tệp Excel có cột, màu đúng sai, đáp án và tỉ lệ đúng từng câu"]],
     ["184", "26/12/2026", ["Đề vừa đưa lên mở được ngay, không còn báo không tải được tệp trong lúc web cập nhật"]],
     ["183", "26/12/2026", ["Vật lí 12: thêm 8 đề kiểm tra học kì 1 năm học 2026–2027 của các trường, sở, đủ đáp án và lời giải. ADMIN: nút Thêm đề ở trang Đề thi nhận tệp Word, .tex, PDF, ảnh rồi AI chuẩn hóa thành đề"]],
@@ -1145,6 +1146,17 @@
       <div class="stChips">${types}</div>
       <div class="stCols"><div><h3>Theo loại tài liệu</h3>${rows(byKind, Math.max(1, ...byKind.map(x => x[1])))}</div><div><h3>Theo môn và lớp</h3>${rows(bySG, Math.max(1, ...bySG.map(x => x[1])))}</div></div>
       <p class="muted sm stFoot">${grades}</p></section>`;
+  }
+
+  /* ---------- bài đang làm dở (đề tính giờ, phòng chiếu): văng ra, mất mạng, lỡ bấm lùi vẫn quay lại làm tiếp ---------- */
+  const OPENJ = "lhm-dang-lam";
+  const jobs = () => store.get(OPENJ, []).filter(j => { const r = store.get(j.k); return r && !r.done && Date.now() - j.at < (j.live ? 8 : 24) * 3600e3; });
+  function jobAdd(j) { store.set(OPENJ, [{ ...j, at: Date.now() }, ...jobs().filter(x => x.k !== j.k)].slice(0, 5)); }
+  function jobDel(k) { store.set(OPENJ, jobs().filter(x => x.k !== k)); }
+  function jobBar() {
+    const j = jobs()[0]; if (!j) return; const e = document.createElement("div"), r = store.get(j.k), m = j.live ? 0 : Math.ceil((r.end - Date.now()) / 60e3); e.className = "jobBar";
+    e.innerHTML = `<span>${j.live ? "📡" : "✍️"} <b>${j.live ? "Phòng" : "Đang làm dở:"}</b> ${esc(j.t)}</span>${j.live ? "" : `<small>${m > 0 ? `còn ${m} phút` : "hết giờ"}</small>`}<a class="btn primary sm" href="${esc(j.h)}">${j.live ? "Vào lại" : m > 0 ? "Làm tiếp" : "Xem điểm"}</a><button type="button" class="btn sm" aria-label="Ẩn dòng này" title="Ẩn dòng này">✕</button>`;
+    e.querySelector("button").onclick = () => { jobDel(j.k); e.remove(); jobBar(); }; view().prepend(e);
   }
 
   function pageHome() {
@@ -3655,12 +3667,14 @@ QUY TẮC:
     };
     const run = () => {
       const st = store.get(KEY); const ctx = { tikz: [] }; const sections = secs(st.seed || 0);
+      jobAdd({ k: KEY, h: "#/thi/" + token, t: cfg.t });
       let no = 0, html = "";
       const renum = sections.map(([t, a]) => { const head = `<h2 class="secH">${SEC_NAME[t]}</h2>`; return head + withClusters(a, f, ctx, (q, d) => questionHTML({ ...q, no: ++no, dno: d }, f, ctx, "exam", String(q.no))); });
       html = renum.join("");
       view().innerHTML = `<div class="examBar"><b>${esc(cfg.t)}</b><span id="clock">--:--</span><button class="btn sm" data-rec type="button" title="Quay màn hình / ghi âm">⏺</button><button class="btn sm" id="rmBtn" type="button" title="Hẹn giờ nhắc trong lúc làm bài">⏰ Nhắc <small id="rmN"></small></button><button class="btn primary sm" id="submit">Nộp bài</button><div class="rmPanel" id="rmPanel" hidden></div></div><div class="examSpace"></div><div class="doc exam">${html}</div><div class="row center"><button class="btn primary big" id="submit2">Nộp bài</button></div>`;
       for (const el of view().querySelectorAll(".q,.secH,.prose")) lazyTypeset(el);
       drawFigures(view(), ctx);
+      setTimeout(() => { for (const i of view().querySelectorAll("img[loading=lazy]")) i.loading = "eager"; }, 1500); // tải sẵn hình mọi câu, mất mạng giữa chừng vẫn đủ hình
       const cards = [...view().querySelectorAll(".q")];
       const save = () => { const s = store.get(KEY); if (s && !s.done) { s.a = collect(); store.set(KEY, s); } };
       const collect = () => { const a = {}; for (const c of cards) { const k = c.dataset.key, t = c.dataset.type;
@@ -3887,8 +3901,8 @@ QUY TẮC:
   const loadExport = () => window.LHMExport ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=5"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ xuất đề.")); document.head.append(s); });
   const loadSlide = () => window.LHMSlide ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/slide.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ làm slide.")); document.head.append(s); });
   /* chiếu trực tiếp (assets/live.js) */
-  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=3"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
-  const liveApi = () => ({ view, esc, toast, store, fnv, coll, loadDoc, defTitle, byId: id => S.byId.get(id), myName: () => student() ? vipState.name : "", TYPE_NAME, SEC_NAME, questionHTML, clusterBox, typeset, drawFigures, tlnOk, tlnPaint, dsScore, qrSvg, loadQr, loadExport,
+  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=4"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
+  const liveApi = () => ({ view, esc, toast, store, fnv, coll, loadDoc, defTitle, byId: id => S.byId.get(id), myName: () => student() ? vipState.name : "", TYPE_NAME, SEC_NAME, questionHTML, clusterBox, typeset, drawFigures, tlnOk, tlnPaint, dsScore, qrSvg, loadQr, loadExport, jobAdd, jobDel,
     reveal: (c, q, f) => { S.forceKey = S.forceSol = true; try { showSolution(c, q, f); } finally { S.forceKey = S.forceSol = false; } } });
   async function pageLive(token) { setNav("de"); await loadLive(); await window.LHMLive.student(liveApi(), token.split("/")[0]); }
   const slideApi = () => ({ files: () => files().filter(vipFor), countQ, lessonName, loadDoc, rich, clusterBox, typeset, drawFigures, resolveImg, refUrl, loadH2I, loadExport, slugify, toast, parseTex: t => markClusters(LX.parseDoc(t)).filter(n => n.t === "q").map((n, i) => (n.q.no ??= i + 1, n.q)) });
@@ -3913,6 +3927,7 @@ QUY TẮC:
       else if (h === "#/soan") await pageSoan();
       else if (h === "#/admin") await pageAdmin();
       else pageHome();
+      if (["#/", "#", "#/de"].includes(h)) jobBar();
       setTimeout(() => markDrafts(view()), 300);
     } catch (e) { console.error(e); view().innerHTML = `<p class="err">Có lỗi: ${esc(e.message)}</p>`; }
   }
@@ -3921,7 +3936,14 @@ QUY TẮC:
   function initInstall() {
     const b = $("#installBtn"); if (!b) return;
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    if ("serviceWorker" in navigator) {
+      const first = !navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").catch(() => {});
+      // lần đầu vào web: tệp tải trước khi sw.js chạy chưa được lưu, lưu bù để mất mạng vẫn mở lại được bài đang làm
+      if (first && window.caches) navigator.serviceWorker.ready.then(() => setTimeout(async () => { try {
+        const c = await caches.open("lhm-v3");
+        for (const u of new Set(performance.getEntriesByType("resource").map(e => e.name))) { const x = new URL(u); if (x.origin !== location.origin || !/\.(css|js|json|tex|png|svg|jpe?g|webp|woff2?)$/i.test(x.pathname)) continue; const k = /\.json$/.test(x.pathname) ? x.origin + x.pathname : u; if (!await c.match(k)) { const r = await fetch(u); if (r.ok) await c.put(k, r); } }
+      } catch {} }, 2500));
+    }
     if (standalone) return;
     let ev = null;
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -3947,7 +3969,7 @@ QUY TẮC:
     const p = new URLSearchParams(location.search);
     if (!location.hash && p.get("tab") === "de") location.hash = "#/de";
     else if (!location.hash && p.get("view") === "bank") location.hash = "#/bai";
-    try { await loadData(); } catch (e) { view().innerHTML = `<p class="err">Không tải được ngân hàng đề. Kiểm tra mạng rồi tải lại trang.</p>`; return; }
+    try { await loadData(); } catch (e) { view().innerHTML = `<p class="err">Không tải được ngân hàng đề. Kiểm tra mạng; có mạng lại trang sẽ tự mở tiếp.</p>`; addEventListener("online", () => location.reload(), { once: true }); return; }
     if (p.get("unlock") === "1") openUnlock();
     window.addEventListener("hashchange", route);
     route();
