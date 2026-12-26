@@ -485,7 +485,39 @@
 	% ID: L11C1B1-LT031-TN
 	% Mức: TH
 	Một vật dao động điều hòa có đồ thị gia tốc theo thời gian như hình bên. Tại thời điểm
-	\begin{center}\includegraphics[width=0.38\textwidth]{images/l11b-d1-image124.png}\end{center}
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1,
+    line cap=round,line join=round]
+
+    % Các đường gióng
+    \draw[densely dotted,thick]
+        (0,-1.8)--(5.5,-1.8);
+    \draw[densely dotted,thick]
+        (1.3,0)--(1.3,-1.8);
+    \draw[densely dotted,thick]
+        (3.1,0)--(3.1,-1.8);
+    \draw[densely dotted,thick]
+        (4.5,{1.8*sin(100*4.5+50)})--(4.5,-1.8);
+
+    % Đường hình sin chuẩn
+    \draw[black,very thick,smooth,
+        samples=400,domain=0:5.15]
+        plot (\x,{1.8*sin(100*\x+50)});
+
+    % Trục tọa độ
+    \draw[->,very thick] (0,-2.1)--(0,2.3)
+        node[right] {$a\,(\mathrm{cm/s^2})$};
+    \draw[->,very thick] (0,0)--(6,0)
+        node[below] {$t\,(\mathrm{s})$};
+
+    \node[left] at (0,0) {$O$};
+    \node[below] at (1.3,-1.8) {$t_1$};
+    \node[below] at (2.2,-1.8) {$t_2$};
+    \node[below] at (3.1,-1.8) {$t_3$};
+    \node[below] at (4.5,-1.8) {$t_4$};
+
+\end{tikzpicture}
+\end{center}
 	\choice
 	{\True $t_{1}$ chất điểm bắt đầu chuyển động chậm dần}
 	{$t_{2}$ vận tốc chất điểm cực đại}
