@@ -309,6 +309,7 @@
     prose.append(out);
   }
   const NEWS = [
+    ["177", "26/12/2026", ["Hai nút Quay lại và lên Chương luôn bám theo màn hình khi cuộn"]],
     ["176", "26/12/2026", ["Toán: định nghĩa, định lí, tính chất, công thức nằm trong khung màu riêng; vẽ lại đồ thị, hình vectơ rõ nét và xếp cạnh nhau"]],
     ["175", "26/12/2026", ["Nút Bài tập đổi thành Bài Học; ADMIN có nút lấy mã LaTeX, mở đúng dòng trên GitHub và sửa ngay ở từng phần lý thuyết, phương pháp, ví dụ, câu hỏi"]],
     ["174", "26/12/2026", ["Viết lời giải cho 371 câu Toán 10, Toán 12, Vật lí 10, 11, 12 trước đây chưa có; sửa đáp án và hình một số câu"]],
@@ -1209,6 +1210,7 @@
     else if (h === "#/bai" && p.get("b")) up = [p.get("g") || "Tất cả chương", hashWith("#/bai", { s: p.get("s"), g: p.get("g") })];
     bar.innerHTML = `<button type="button" class="btn sm" ${HIST.length > 1 ? "" : "disabled"}>← Quay lại</button><a class="btn sm" href="${up[1]}">↑ ${esc(up[0])}</a>`;
     bar.querySelector("button").onclick = () => history.back();
+    if (!goBar.io && "IntersectionObserver" in window) { goBar.io = new IntersectionObserver(es => document.body.classList.toggle("goOff", !es[es.length - 1].isIntersecting)); const m = document.createElement("i"); m.className = "goTop"; bar.before(m); goBar.io.observe(m); } // cuộn qua thì hai nút bám theo
   }
   function sibBar(f) {
     const at = f.kind !== "exam" && lessonOf(f); if (!at || !at.l || at.l.files.length < 2) return "";
@@ -1482,7 +1484,7 @@
     }
     const ctx = { tikz: [] };
     const types = [...new Set(doc.qs.map(q => q.type))].sort((a, b) => Object.keys(TYPE_NAME).indexOf(a) - Object.keys(TYPE_NAME).indexOf(b));
-    const fbar = doc.qs.length ? `<div class="fbar"><div class="filters"><button class="chip tocBtn" type="button">☰ Mục lục</button>${canFs() ? '<button class="chip fsChip" type="button" title="Phần câu hỏi chiếm hết màn hình">⛶ Toàn màn hình</button>' : ""}<button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div><div class="pbar"><span id="pbarFill"></span></div></div>` : "";
+    const fbar = doc.qs.length ? `<div class="fbar"><div class="filters"><button class="chip goC" type="button" data-back title="Quay lại trang vừa xem" aria-label="Quay lại"${HIST.length > 1 ? "" : " disabled"}>← Quay lại</button><a class="chip goC" href="${esc($("#goBar a")?.getAttribute("href") || "#/")}">${esc($("#goBar a")?.textContent || "↑")}</a><button class="chip tocBtn" type="button">☰ Mục lục</button>${canFs() ? '<button class="chip fsChip" type="button" title="Phần câu hỏi chiếm hết màn hình">⛶ Toàn màn hình</button>' : ""}<button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div><div class="pbar"><span id="pbarFill"></span></div></div>` : "";
     const tools = doc.qs.length ? `<div class="tools">
         <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${isAdmin() || isLeaderUser() ? '<button class="btn" id="liveBtn" title="Chiếu từng câu kèm mã QR, học sinh quét để làm đúng câu đang chiếu">📡 Chiếu trực tiếp</button>' : ""}${isAdmin() ? '<button class="btn" id="lvBtn" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button><button class="btn" id="rtBtn" title="Học sinh chấm sao từng câu; AI đề xuất đổi mức độ – ADMIN">⭐ Đánh giá</button>' : ""}${isAdmin() || isLeaderUser() ? '<button class="btn" id="rwBtn" title="Cho AI viết lại câu trong đề này (xem trước, không xóa câu)">✨ AI viết lại</button>' : ""}${isAdmin() ? `<a class="btn" href="#/admin?p=${encodeURIComponent(f.path)}" title="Chụp ảnh, gửi PDF hoặc ra lệnh cho Gemini/Claude, rồi đưa thêm câu vào đề này (ADMIN)">🤖 Thêm bằng ảnh / AI</a>` : ""}${isAdmin() ? '<button class="btn" id="ddBtn" title="AI/máy tìm câu gần giống nhau trong đề và xóa bớt (ADMIN)">🧹 Lọc câu trùng</button>' : ""}<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button><button class="btn moreB" type="button" aria-expanded="false">⋯ Thêm</button><button class="btn" id="summaryBtn">📊 Tổng kết</button><button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span><span id="pgState"></span>${seeKey(f) ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vipFor(f) ? "" : `<button class="btn ghost" id="vipHint">${student() ? "🔒 Lời giải ngoài gói" : "⭐ VIP: lời giải"}</button>`}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
@@ -1512,6 +1514,7 @@
     const dangNav = multi && listD.length ? `<nav class="dangNav" hidden><div class="dnBox"><header><b>📂 Chọn dạng bài</b><button type="button" class="dnX" aria-label="Đóng">✕</button></header><div class="dnL"><button type="button" class="dchip all" data-d=""><span>☰</span><em>Tất cả các dạng</em><small>${doc.qs.length} câu</small></button>${listD.map(g => `<button type="button" class="dchip" data-d="${g.no}"><span>${g.no}</span><em>${esc(g.name)}</em><small>${g.n} câu</small></button>`).join("")}</div></div></nav>` : "";
     $(".loading").remove();
     view().insertAdjacentHTML("beforeend", tools + fbar + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
+    view().querySelector(".fbar [data-back]")?.addEventListener("click", () => history.back());
     if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); }
     for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
     drawFigures(view(), ctx);
@@ -1543,8 +1546,8 @@
     view().querySelector(".filters")?.insertAdjacentHTML("beforeend", '<button class="chip on lvFilt" type="button" hidden title="Bỏ lọc mức độ">Mức: <b></b> ✕</button>');
     view().querySelector(".lvFilt")?.addEventListener("click", e => { e.stopPropagation(); fLv = null; applyFilter(); });
     bindToc(f, doc, v => { fLv = v; applyFilter(); view().querySelector(".doc")?.scrollIntoView({ behavior: "smooth", block: "start" }); });
-    for (const c of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.dangB):not(.lvFilt):not(.fsChip)")) c.onclick = () => {
-      for (const x of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.dangB):not(.lvFilt):not(.fsChip)")) x.classList.toggle("on", x === c);
+    for (const c of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.dangB):not(.lvFilt):not(.fsChip):not(.goC)")) c.onclick = () => {
+      for (const x of view().querySelectorAll(".filters .chip:not(.tocBtn):not(.dangB):not(.lvFilt):not(.fsChip):not(.goC)")) x.classList.toggle("on", x === c);
       fType = c.dataset.t; applyFilter();
     };
     { const fc = view().querySelector(".fsChip"); if (fc) fc.onclick = goFull; }

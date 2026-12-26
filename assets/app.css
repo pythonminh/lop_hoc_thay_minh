@@ -906,7 +906,11 @@ dialog label.pickBy[hidden]{display:none}
 #aErrBody .errT{display:inline-flex;flex-direction:row;align-items:center;gap:6px;cursor:pointer}#aErrBody .errT input{width:auto;margin:0}#aErrBody{display:grid;gap:8px}
 
 /* quay lại, lên mục trên, học liệu cùng bài */
-.goBar{display:flex;gap:8px;padding:10px clamp(12px,2vw,32px) 0}.goBar[hidden]{display:none}.goBar+main{padding-top:10px}
+.goBar{display:flex;gap:8px;padding:10px clamp(12px,2vw,32px) 6px;position:sticky;top:50px;z-index:15;pointer-events:none}.goBar .btn{pointer-events:auto}.goTop{display:block;height:1px;margin-bottom:-1px}
+.goOff .goBar{background:var(--bg);box-shadow:0 4px 12px #12355b1f}.goOff .goBar .btn:disabled{display:none}.goOff:has(.fbar) .goBar{visibility:hidden}
+.goC{display:none}.goOff .goC{display:inline-flex;align-items:center;font-weight:700;color:var(--navy);text-decoration:none;white-space:nowrap;border-color:#9db7d5}.goOff .goC:disabled{display:none}
+@media(max-width:760px){.goBar{top:-2px}}
+.goBar[hidden]{display:none}.goBar+main{padding-top:4px}
 .goBar .btn{min-height:36px;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.goBar .btn:disabled{opacity:.45;cursor:default}
 .sibBar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.sibBar .fileChip[aria-current]{outline:2px solid currentColor;font-weight:700}
 .lesson.here{outline:2px solid #2563eb;outline-offset:2px}
