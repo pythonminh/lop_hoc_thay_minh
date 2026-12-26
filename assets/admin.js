@@ -22,7 +22,18 @@
     const d = await q.json().catch(() => ({})); if (!q.ok) return reply(q.status, { error: { message: "Claude: " + (d.error?.message || q.status) } });
     aiUsed = "Claude"; return reply(200, { candidates: [{ content: { parts: [{ text: (d.content || []).filter(x => x.type === "text").map(x => x.text).join("") }] }, finishReason: d.stop_reason === "max_tokens" ? "MAX_TOKENS" : "STOP" }] });
   }
+  // Gemini báo quá tải (lỗi 5xx): chờ rồi gọi lại, vẫn đông thì đổi sang model khác; chỉ áp dụng cho yêu cầu viết chữ
+  const nap = ms => new Promise(r => setTimeout(r, ms));
   async function gfetch(path, o) {
+    let r = await gfetch1(path, o); const m = /^models\/([^:]+):generateContent$/.exec(path);
+    if (!m || r.status < 500 || (JSON.parse(o.body).generationConfig?.responseModalities || []).some(x => x !== "TEXT")) return r;
+    for (const [ms, md] of [[2500, m[1]], [6000, m[1]], [0, "gemini-flash-latest"], [0, "gemini-2.5-flash-lite"]]) {
+      if (ms) await nap(ms); else if (md === m[1]) continue;
+      const q = await gfetch1(`models/${md}:generateContent`, o); if (q.ok) return q; if (md === m[1]) { r = q; if (q.status < 500) return q; }
+    }
+    return r.status < 500 ? r : reply(r.status, { error: { message: "Máy chủ AI Gemini đang quá tải, đã tự thử lại nhiều lần. Thầy chờ vài phút rồi bấm lại, hoặc bấm 🔑 thêm khóa Claude để máy tự chuyển sang." } });
+  }
+  async function gfetch1(path, o) {
     const G = o.engine === "claude" ? [] : gKeys(), ck = o.engine === "gemini" ? "" : cKey(), body = JSON.parse(o.body), gen = /generateContent/.test(path), text = gen && !(body.generationConfig?.responseModalities || []).some(m => m !== "TEXT"), tag = (gen ? path : path + body.model) + "|", now = Date.now();
     if (!G.length && !(text && ck)) return reply(400, { error: { message: ck ? "Phần này cần khoá Gemini (Claude không tạo được giọng đọc, ảnh, clip)." : o.engine === "claude" ? "Chưa có khoá Claude." : "Chưa có khoá Gemini." } });
     const ready = G.filter(k => !(rest[tag + k] > now)), list = ready.length || text && ck ? ready : G; let last = null, thrown = null;

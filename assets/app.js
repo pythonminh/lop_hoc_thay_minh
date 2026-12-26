@@ -310,6 +310,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["182", "26/12/2026", ["AI viết lại lời giải: máy chủ đông thì tự gọi lại, đổi model; Thầy yêu cầu có hình thì AI vẽ thêm hình TikZ"]],
     ["181", "26/12/2026", ["Mỗi bài chỉ còn một hàng nút: Lý thuyết, Phương pháp, Bài tập, Theo dạng, Đề ôn; bấm vào nhóm để mở danh sách"]],
     ["180", "26/12/2026", ["Bỏ khung quanh lời giải; ADMIN có nút AI viết lại lời giải ở từng ví dụ và từng câu, xem trước rồi mới lưu"]],
     ["179", "26/12/2026", ["Ví dụ mẫu nổi bật: mỗi ví dụ một khối, nhãn Ví dụ và Lời giải tô màu, cả trong trang dạng bài"]],
@@ -367,7 +368,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=52"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=53"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -2970,12 +2971,12 @@ ${items}`;
     const ra = rwSol(ai); if (!ra) return null; const blk = ai.slice(ra[0], ra[1]), ro = rwSol(old);
     return ro ? old.slice(0, ro[0]) + blk + old.slice(ro[1]) : old.slice(0, po.end) + blk + "\n" + old.slice(po.end);
   }
-  function rwCheck(old, nw, mode) {
+  function rwCheck(old, nw, mode, more) { // more: giáo viên xin thêm hình thì được nhiều hình hơn, không được ít hơn
     const a = rwOne(old), b = rwOne(nw);
     if (!a || !b) return "AI không trả về đúng một câu";
     if (a.type !== b.type) return "AI đổi loại câu";
     if ((a.options || []).length !== (b.options || []).length) return "AI đổi số phương án";
-    if (rwFigs(old) !== rwFigs(nw)) return "AI làm mất hoặc thêm hình";
+    if (more ? rwFigs(nw) < rwFigs(old) : rwFigs(old) !== rwFigs(nw)) return "AI làm mất hoặc thêm hình";
     const key = q => q.type === "TN" ? String((q.options || []).findIndex(o => o.ok)) : q.type === "DS" ? (q.options || []).map(o => o.ok ? 1 : 0).join("") : rwNorm(q.answer);
     if (key(a) !== key(b)) return "AI đổi đáp án";
     const opts = q => (q.options || []).map(o => rwNorm(o.text)).join("¦");
@@ -3236,13 +3237,16 @@ ${items}`;
     return out;
   }
   // AI viết lại lời giải: chỉ đổi lời giải; đề, phương án, đáp án, hình giữ nguyên, không đạt thì báo và giữ bản cũ
+  const wantFig = x => /tikz|(?<!\p{L})(hình|ảnh(?! hưởng)|vẽ|sơ đồ|đồ thị|minh h[oọ]a)/iu.test(x) && !/(không|bỏ|khỏi)\s+(cần\s+|vẽ\s+|thêm\s+|có\s+)*(hình|ảnh|tikz|vẽ|sơ đồ|đồ thị)|hình thức/i.test(x);
+  const FIG = `\nVẼ HÌNH: thêm đúng MỘT hình minh họa bằng \\begin{tikzpicture}...\\end{tikzpicture} đặt TRONG \\loigiai, ở dòng riêng. Hình phải đúng số liệu của bài, rộng 7–9 cm, nét thick. Chỉ dùng TikZ lõi và thư viện arrows.meta, calc, positioning, angles, quotes, patterns, intersections, decorations.markings; KHÔNG dùng pgfplots, tkz-euclide, circuitikz, \\usetikzlibrary, \\includegraphics. Hàm lượng giác dùng radian, ví dụ plot (\\x, {sin(\\x r)}). Nhãn trên hình dùng kí hiệu trong $...$, không viết chữ tiếng Việt có dấu trong hình. Hình có sẵn giữ nguyên.`;
+  const figEx = x => wantFig(x) ? x + FIG : x;
   const aiSolQ = async (cur, extra) => {
-    const ai = await window.LHMAdmin.aiQuestion("vietloigiai", cur, extra), nw = rwBuild(cur, ai, "sol"), why = nw ? rwCheck(cur, nw, "sol") : "AI trả về sai định dạng"; if (why) throw Error(why); return nw;
+    const ai = fixTikz(await window.LHMAdmin.aiQuestion("vietloigiai", cur, figEx(extra))), nw = rwBuild(cur, ai, "sol"), why = nw ? rwCheck(cur, nw, "sol", wantFig(extra)) : "AI trả về sai định dạng"; if (why) throw Error(why); return nw;
   };
   const aiSolV = stem => async (cur, extra) => {
-    const ai = await window.LHMAdmin.aiQuestion("vietloigiai", `\\begin{bt}\n${stem}\n\\loigiai{\n${cur}\n}\n\\end{bt}`, extra), s = rwSol(ai); if (!s) throw Error("AI trả về sai định dạng");
+    const ai = fixTikz(await window.LHMAdmin.aiQuestion("vietloigiai", `\\begin{bt}\n${stem}\n\\loigiai{\n${cur}\n}\n\\end{bt}`, figEx(extra))), s = rwSol(ai); if (!s) throw Error("AI trả về sai định dạng");
     const blk = ai.slice(s[0], s[1]), nw = blk.slice(blk.indexOf("{") + 1, -1).trim();
-    if (nw.length < 10) throw Error("AI trả về lời giải trống"); if (rwFigs(cur) !== rwFigs(nw)) throw Error("AI làm mất hoặc thêm hình"); return nw;
+    if (nw.length < 10) throw Error("AI trả về lời giải trống"); if (wantFig(extra) ? rwFigs(nw) < rwFigs(cur) : rwFigs(cur) !== rwFigs(nw)) throw Error("AI làm mất hoặc thêm hình"); return nw;
   };
   // lỗi cấu trúc hay gặp khi sửa tay: báo trước khi lưu
   function secBad(v) {
@@ -3275,14 +3279,14 @@ ${items}`;
       un.onclick = () => { ta.value = undo.pop(); un.hidden = !undo.length; show(); };
       run.onclick = async () => {
         clearTimeout(tm); const cur = ta.value; run.disabled = un.disabled = sv.disabled = true; ta.readOnly = true; let msg = "";
-        st.textContent = "⏳ AI đang viết lời giải, khoảng 10–30 giây…";
+        st.textContent = "⏳ AI đang viết lời giải, khoảng 10–30 giây (máy chủ đông thì lâu hơn, máy tự gọi lại)…";
         try {
-          await loadAdminJs(); await loadAskJs(); const nw = await ai(cur, ask.value.trim().slice(0, 500)), bad = secBad(nw);
+          await loadAdminJs(); await loadAskJs(); const ex = ask.value.trim().slice(0, 500), nw = await ai(cur, ex), bad = secBad(nw);
           if (bad && bad !== secBad(cur)) throw Error("mã AI viết bị lỗi: " + bad);
           if (nw.replace(/\s+/g, "") === cur.replace(/\s+/g, "")) msg = "AI thấy lời giải đã ổn, không đổi gì. Thầy ghi yêu cầu thêm nếu muốn viết khác.";
           else {
             undo.push(cur); un.hidden = false; ta.value = nw; const m = window.LHMAsk?.sim?.badMath?.(nw) || "";
-            msg = /CẦN KIỂM TRA ĐÁP ÁN/.test(nw) ? "⚠️ AI nghi đáp án đang sai, Thầy kiểm tra lại." : m ? "⚠️ Thầy xem lại phép tính: " + m : "✅ AI viết xong, chưa lưu. Thầy đọc lại, sửa mã nếu cần rồi bấm Lưu.";
+            msg = /CẦN KIỂM TRA ĐÁP ÁN/.test(nw) ? "⚠️ AI nghi đáp án đang sai, Thầy kiểm tra lại." : m ? "⚠️ Thầy xem lại phép tính: " + m : wantFig(ex) && rwFigs(nw) <= rwFigs(cur) ? "⚠️ AI viết xong nhưng chưa vẽ thêm hình. Thầy bấm lại lần nữa." : "✅ AI viết xong, chưa lưu. Thầy đọc lại, sửa mã nếu cần rồi bấm Lưu.";
           }
         } catch (e) { msg = "⚠️ Giữ nguyên bản đang có: " + (e.message || e); }
         run.disabled = un.disabled = false; ta.readOnly = false; show(); st.textContent = msg;
