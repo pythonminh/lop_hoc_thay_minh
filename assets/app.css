@@ -906,15 +906,16 @@ dialog label.pickBy[hidden]{display:none}
 #aErrBody .errT{display:inline-flex;flex-direction:row;align-items:center;gap:6px;cursor:pointer}#aErrBody .errT input{width:auto;margin:0}#aErrBody{display:grid;gap:8px}
 
 /* quay lại, lên mục trên, học liệu cùng bài */
-.goBar{display:flex;gap:8px;padding:10px clamp(12px,2vw,32px) 6px;position:sticky;top:50px;z-index:15;pointer-events:none}.goBar .btn{pointer-events:auto}.goTop{display:block;height:1px;margin-bottom:-1px}
-.goOff .goBar{background:var(--bg);box-shadow:0 4px 12px #12355b1f}.goOff .goBar .btn:disabled{display:none}.goOff:has(.fbar) .goBar{visibility:hidden}
-.goC{display:none}.goOff .goC{display:inline-flex;align-items:center;font-weight:700;color:var(--navy);text-decoration:none;white-space:nowrap;border-color:#9db7d5}.goOff .goC:disabled{display:none}
-@media(max-width:760px){.goBar{top:-2px}}
-.goBar[hidden]{display:none}.goBar+main{padding-top:4px}
+.goBar{display:flex;gap:8px;padding:10px clamp(12px,2vw,32px) 0}.goBar[hidden]{display:none}.goBar+main{padding-top:10px}
+#goFloat{display:none;position:fixed;z-index:21;left:10px;bottom:calc(12px + env(safe-area-inset-bottom));border-radius:999px;overflow:hidden;background:#fffffff0;border:1px solid #9db7d5;box-shadow:0 4px 14px #12355b33}
+#goFloat :is(a,button){border:0;background:none;color:var(--navy);font:600 14px/1 inherit;font-family:inherit;padding:0 13px;height:38px;display:flex;align-items:center;cursor:pointer;text-decoration:none;white-space:nowrap;max-width:52vw}#goFloat button{border-right:1px solid #c9d8ea;font-size:17px}#goFloat span{display:none}
+.goOff #goFloat{display:flex}.goOff:not(.goHead):has(.fbar) #goFloat,.goNo #goFloat,.fsOn #goFloat,.splitOn #goFloat,.focusOn #goFloat,.studioOn #goFloat{display:none}
+.goHead #goFloat{top:11px;bottom:auto;background:#ffffff1a;border-color:#ffffff40;box-shadow:none}.goHead #goFloat :is(a,button){color:#fff;height:34px;font-size:14px;max-width:150px;overflow:hidden}.goHead #goFloat button{border-color:#ffffff40}.goHead #goFloat span{display:inline;white-space:pre}.goHead #goFloat :is(a,button):hover{background:#ffffff26}
+.goC{display:none}.goOff:not(.goHead) .goC,.goOff.fsOn .goC{display:inline-flex;align-items:center;font-weight:700;color:var(--navy);text-decoration:none;white-space:nowrap;border-color:#9db7d5}.goC:disabled{display:none!important}
 .goBar .btn{min-height:36px;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.goBar .btn:disabled{opacity:.45;cursor:default}
 .sibBar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.sibBar .fileChip[aria-current]{outline:2px solid currentColor;font-weight:700}
 .lesson.here{outline:2px solid #2563eb;outline-offset:2px}
-@media print{.goBar,.sibBar{display:none}}
+@media print{#goFloat,.goBar,.sibBar{display:none}}
 
 /* toàn màn hình ở trang làm câu hỏi (máy tính bảng): bỏ thanh đầu trang, đường dẫn, chân trang */
 .fsChip{display:none}@media (any-pointer:coarse) and (min-width:560px) and (min-height:560px){.fsChip{display:inline-flex}}body.fsOn .fsChip{display:none}

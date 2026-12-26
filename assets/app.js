@@ -309,6 +309,7 @@
     prose.append(out);
   }
   const NEWS = [
+    ["178", "26/12/2026", ["Hai nút Quay lại, lên Chương gọn hơn: nằm trong thanh đầu trang (máy tính) hoặc nút nhỏ góc dưới (điện thoại), không che bài"]],
     ["177", "26/12/2026", ["Hai nút Quay lại và lên Chương luôn bám theo màn hình khi cuộn"]],
     ["176", "26/12/2026", ["Toán: định nghĩa, định lí, tính chất, công thức nằm trong khung màu riêng; vẽ lại đồ thị, hình vectơ rõ nét và xếp cạnh nhau"]],
     ["175", "26/12/2026", ["Nút Bài tập đổi thành Bài Học; ADMIN có nút lấy mã LaTeX, mở đúng dòng trên GitHub và sửa ngay ở từng phần lý thuyết, phương pháp, ví dụ, câu hỏi"]],
@@ -1198,19 +1199,27 @@
   /* ---------- quay lại trang vừa xem, lên mục cao hơn, học liệu cùng bài ---------- */
   const HIST = [];
   const lessonOf = f => { for (const c of outline(f.subject, f.grade, files().filter(x => x.kind !== "exam" && x.subject === f.subject && x.grade === f.grade))) { const l = c.lessons.find(x => x.files.some(y => y.id === f.id)); if (l) return { c, l }; if ([...c.extra.values()].flat().some(y => y.id === f.id)) return { c, l: null }; } return null; };
+  function goFit() { // đủ chỗ thì đặt hai nút trong thanh đầu trang, không thì thu gọn ở góc dưới
+    const fl = $("#goFloat"), b = $(".top .brand"), n = $(".top .nav"); if (!fl || !b || !n) return;
+    const x = (b.querySelector("b") || b).getBoundingClientRect().right + 18, ok = getComputedStyle($(".top")).position === "sticky" && n.getBoundingClientRect().left - x > 270;
+    document.body.classList.toggle("goHead", ok); fl.style.left = ok ? x + "px" : "";
+  }
   function goBar() {
     let bar = $("#goBar"); if (!bar) { bar = document.createElement("nav"); bar.id = "goBar"; bar.className = "goBar"; bar.setAttribute("aria-label", "Quay lại, lên mục trên"); view().before(bar); }
     const h = location.hash.split("?")[0] || "#/", p = params(), cur = location.hash;
     if (HIST.length > 1 && HIST[HIST.length - 2] === cur) { const from = HIST.pop(); S.backFrom = /^#\/f\/([^?]+)/.exec(from)?.[1] || ""; } // vừa quay lại
     else { S.backFrom = ""; if (HIST[HIST.length - 1] !== cur) HIST.push(cur); }
-    bar.hidden = h === "#/" || h === "#" || h.startsWith("#/thi/") || h.startsWith("#/live/"); if (bar.hidden) return;
+    document.body.classList.toggle("goNo", h === "#/" || h === "#" || h.startsWith("#/thi/") || h.startsWith("#/live/")); bar.hidden = h === "#/" || h === "#" || h.startsWith("#/thi/") || h.startsWith("#/live/"); if (bar.hidden) return;
     let up = ["Trang chủ", "#/"]; const f = h.startsWith("#/f/") && S.byId.get(h.slice(4));
     if (f && f.kind === "exam") up = ["Danh sách đề", hashWith("#/de", { s: mon(f), ...(lop(f) && { g: f.grade }), ...(f.term && f.term !== "THPT" && { k: f.term }) })];
     else if (f) up = [(lessonOf(f)?.c.name || f.chapter || "Bài Học").replace(/^(Chương\s+[IVX\d]+)\..*$/i, "$1"), hashWith("#/bai", { s: f.subject, g: f.grade, b: f.id })];
     else if (h === "#/bai" && p.get("b")) up = [p.get("g") || "Tất cả chương", hashWith("#/bai", { s: p.get("s"), g: p.get("g") })];
     bar.innerHTML = `<button type="button" class="btn sm" ${HIST.length > 1 ? "" : "disabled"}>← Quay lại</button><a class="btn sm" href="${up[1]}">↑ ${esc(up[0])}</a>`;
     bar.querySelector("button").onclick = () => history.back();
-    if (!goBar.io && "IntersectionObserver" in window) { goBar.io = new IntersectionObserver(es => document.body.classList.toggle("goOff", !es[es.length - 1].isIntersecting)); const m = document.createElement("i"); m.className = "goTop"; bar.before(m); goBar.io.observe(m); } // cuộn qua thì hai nút bám theo
+    if (!goBar.io && "IntersectionObserver" in window) { goBar.io = new IntersectionObserver(es => { document.body.classList.toggle("goOff", !es[es.length - 1].isIntersecting); goFit(); }); goBar.io.observe(bar); addEventListener("resize", goFit); }
+    let fl = $("#goFloat"); if (!fl) { fl = document.createElement("nav"); fl.id = "goFloat"; fl.setAttribute("aria-label", "Quay lại, lên mục trên"); document.body.append(fl); }
+    fl.innerHTML = `${HIST.length > 1 ? '<button type="button" title="Quay lại trang vừa xem" aria-label="Quay lại">←<span> Quay lại</span></button>' : ""}<a href="${up[1]}" title="Lên ${esc(up[0])}">↑ ${esc(up[0])}</a>`;
+    fl.querySelector("button")?.addEventListener("click", () => history.back()); goFit();
   }
   function sibBar(f) {
     const at = f.kind !== "exam" && lessonOf(f); if (!at || !at.l || at.l.files.length < 2) return "";
