@@ -6,52 +6,57 @@
 \input{../../../../_lenh/lythuyet.tex}
 
 \subsection{Lý thuyết}
-\subsubsection{Đường tiệm cận ngang (TCN):}
-\begin{enumerate}
-	\item \textbf{Định nghĩa:} Đường thẳng $y=m$ được gọi là một \textbf{đường tiệm cận ngang} (hay \textbf{tiệm cận ngang}) của đồ thị hàm số $y=f(x)$ nếu
-	\[\lim\limits_{x \rightarrow-\infty} f(x)=m \text{ hoặc }\lim\limits_{x \rightarrow+\infty} f(x)=m.\]
-Đường thẳng $y=m$ là tiệm cận ngang của đồ thị hàm số $y=f(x)$ được minh hoạ như hình bên dưới\\
-	\includegraphics{images/T12C1B3-3107b9b019.png}
-	\includegraphics{images/T12C1B3-4301771d7a.png}
-	\item \textbf{Các bước tìm TCN:}
 
-		\begin{itemize}
-			\item [①] Tính $\lim \limits_{x \to +\infty} f(x)$ và $\lim \limits_{x \to -\infty} f(x)$.
-			\item [②] Xem ở "vị trí" nào ra kết quả hữu hạn thì ta kết luận có tiệm cận ngang ở "vị trí" đó.
-		\end{itemize}
+\subsubsection{Đường tiệm cận ngang (TCN)}
 
-\end{enumerate}
+\begin{dinhnghia}[Tiệm cận ngang]
+Đường thẳng $y=m$ được gọi là một \textbf{đường tiệm cận ngang} (hay \textbf{tiệm cận ngang}) của đồ thị hàm số $y=f(x)$ nếu \[\lim\limits_{x \to -\infty} f(x)=m \text{ hoặc }\lim\limits_{x \to +\infty} f(x)=m.\]
+\begin{cachinh}
+	\hinh{images/ve-tcn-1.png}{$\lim\limits_{x \to -\infty} f(x)=m$}
+	\hinh{images/ve-tcn-2.png}{$\lim\limits_{x \to +\infty} f(x)=m$}
+\end{cachinh}
+\end{dinhnghia}
+
+\begin{cacbuoc}[Tìm tiệm cận ngang]
+\begin{itemize}
+	\item \textbf{Bước 1.} Tính $\lim \limits_{x \to +\infty} f(x)$ và $\lim \limits_{x \to -\infty} f(x)$.
+	\item \textbf{Bước 2.} Xem ở "vị trí" nào ra kết quả hữu hạn thì ta kết luận có tiệm cận ngang ở "vị trí" đó.
+\end{itemize}
+\end{cacbuoc}
+
 \subsubsection{Đường tiệm cận đứng (TCĐ)}
-\begin{enumerate}
-	\item \textbf{Định nghĩa:}	Đường thẳng $x=a$ được gọi là một \textbf{đường tiệm cận đứng} (hay \textbf{tiệm cận đứng}) của đồ thị hàm số $y=f(x)$ nếu ít nhất một trong các điều kiện sau thoả mãn:
-	\[\lim\limits_{x \rightarrow a^{-}} f(x)=+\infty,\,\, \lim\limits_{x \rightarrow a^{+}} f(x)=+\infty,\,\, \lim\limits_{x \rightarrow a^{-}} f(x)=-\infty,\,\, \lim\limits_{x \rightarrow a^{+}} f(x)=-\infty \text {. }\]
-		Đường thẳng $x=a$ là tiệm cận đứng của đồ thị hàm số $y=f(x)$ được minh hoạ như hình bên dưới.\\
-		\includegraphics{images/T12C1B3-ca7c0624b9.png}
-		\includegraphics{images/T12C1B3-b2c04722a9.png}
-		\includegraphics{images/T12C1B3-f840ab3140.png}
-		\includegraphics{images/T12C1B3-001765ffe5.png}
-	\item \textbf{Các bước tìm TCĐ:}
 
-		\begin{itemize}
-			\item [①] Tìm nghiệm của mẫu, giả sử nghiệm đó là $x=x_0$.
-			\item [②] Tính giới hạn một bên tại $x_0$. Nếu xảy ra $\lim \limits_{x \to x_0^{-}} f(x) =\infty \text{ hoặc} \lim \limits_{x \to x_0^{+}} f(x) =\infty$
-			thì ta kết luận $x=x_0$ là đường tiệm cận đứng.
-		\end{itemize}
+\begin{dinhnghia}[Tiệm cận đứng]
+Đường thẳng $x=a$ được gọi là một \textbf{đường tiệm cận đứng} (hay \textbf{tiệm cận đứng}) của đồ thị hàm số $y=f(x)$ nếu ít nhất một trong các điều kiện sau thoả mãn:
+\begin{cachinh}
+	\hinh{images/ve-tcd-1.png}{$\lim\limits_{x \to a^-} f(x)=+\infty$}
+	\hinh{images/ve-tcd-2.png}{$\lim\limits_{x \to a^+} f(x)=+\infty$}
+	\hinh{images/ve-tcd-3.png}{$\lim\limits_{x \to a^-} f(x)=-\infty$}
+	\hinh{images/ve-tcd-4.png}{$\lim\limits_{x \to a^+} f(x)=-\infty$}
+\end{cachinh}
+\end{dinhnghia}
 
-\end{enumerate}
-\subsubsection{Đường tiệm cận xiên}
-\begin{enumerate}
-	\item \textbf{Định nghĩa:} Đường thẳng $y=ax+b$, $a \neq 0$, được gọi là \textbf{đường tiệm cận xiên} (hay \textbf{tiệm cận xiên}) của đồ thị hàm số $y=f(x)$ nếu
-	\[\lim\limits_{x \rightarrow-\infty}[f(x)-(ax+b)]=0 \text{ hoặc }\lim\limits_{x \rightarrow+\infty}[f(x)-(ax+b)]=0.\]
-	Đường thẳng $y=ax+b$ là tiệm cận xiên của đồ thị hàm số $y=f(x)$ được minh hoạ như hình bên dưới:\\
-		\includegraphics{images/T12C1B3-41a89dd94b.png}
-		\includegraphics{images/T12C1B3-df765efcd0.png}
-	\item \textbf{Các bước tìm TCX y = ax + b:}
-	Ta xác định hệ số của $a$ và $b$ trong 2 trường hợp sau:
+\begin{cacbuoc}[Tìm tiệm cận đứng]
+\begin{itemize}
+	\item \textbf{Bước 1.} Tìm nghiệm của mẫu, giả sử nghiệm đó là $x=x_0$.
+	\item \textbf{Bước 2.} Tính giới hạn một bên tại $x_0$. Nếu $\lim \limits_{x \to x_0^{-}} f(x) =\pm\infty$ hoặc $\lim \limits_{x \to x_0^{+}} f(x) =\pm\infty$ thì ta kết luận $x=x_0$ là đường tiệm cận đứng.
+\end{itemize}
+\end{cacbuoc}
 
-		\begin{itemize}
-			\item [①] Tính $a=\lim\limits_{x \rightarrow+\infty} \dfrac{f(x)}{x}$, $b=\lim\limits_{x \rightarrow+\infty}[f(x)-ax]$.
-			\item [②] Tính $a=\lim\limits_{x \rightarrow-\infty} \dfrac{f(x)}{x}$, $b=\lim\limits_{x \rightarrow-\infty}[f(x)-ax]$.
-		\end{itemize}
+\subsubsection{Đường tiệm cận xiên (TCX)}
 
-\end{enumerate}
+\begin{dinhnghia}[Tiệm cận xiên]
+Đường thẳng $y=ax+b$, $a \neq 0$, được gọi là \textbf{đường tiệm cận xiên} (hay \textbf{tiệm cận xiên}) của đồ thị hàm số $y=f(x)$ nếu \[\lim\limits_{x \to -\infty}[f(x)-(ax+b)]=0 \text{ hoặc }\lim\limits_{x \to +\infty}[f(x)-(ax+b)]=0.\]
+\begin{cachinh}
+	\hinh{images/ve-tcx-1.png}{$\lim\limits_{x \to -\infty}[f(x)-(ax+b)]=0$}
+	\hinh{images/ve-tcx-2.png}{$\lim\limits_{x \to +\infty}[f(x)-(ax+b)]=0$}
+\end{cachinh}
+\end{dinhnghia}
+
+\begin{cacbuoc}[Tìm tiệm cận xiên $y=ax+b$]
+Xác định hệ số $a$ và $b$ trong hai trường hợp:
+\begin{itemize}
+	\item Khi $x \to +\infty$: $a=\lim\limits_{x \to +\infty} \dfrac{f(x)}{x}$, $b=\lim\limits_{x \to +\infty}[f(x)-ax]$.
+	\item Khi $x \to -\infty$: $a=\lim\limits_{x \to -\infty} \dfrac{f(x)}{x}$, $b=\lim\limits_{x \to -\infty}[f(x)-ax]$.
+\end{itemize}
+\end{cacbuoc}

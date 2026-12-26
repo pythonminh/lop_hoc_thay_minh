@@ -9,29 +9,41 @@
 
 \subsubsection{Bất phương trình bậc nhất hai ẩn}
 
-Bất phương trình bậc nhất hai ẩn $x,y$ có dạng tổng quát là:
-\[ax+by\le c\ (ax+by\ge c,ax+by<c,ax+by>c)\]
-trong đó $a,b,c$ là những số thực đã cho $a$ và $b$ không đồng thời bằng $0$, $x$ và $y$ là các ẩn số.\\
-Cặp số $\left(x_{0};y_{0}\right)$ được gọi là một nghiệm của bất phương trình bậc nhất hai ẩn $ax+by\le c$ nếu bất đẳng thức $ax_{0}+by_{0}\le c$ đúng.\\
-Nhận xét. Bất phương trình bậc nhất hai ẩn luôn có vô số nghiệm.
+\begin{dinhnghia}[Bất phương trình bậc nhất hai ẩn]
+\textbf{Bất phương trình bậc nhất hai ẩn} $x$, $y$ có dạng tổng quát là \[ax+by\le c\quad (ax+by\ge c,\ ax+by<c,\ ax+by>c),\] trong đó $a$, $b$, $c$ là những số thực đã cho, $a$ và $b$ không đồng thời bằng $0$, $x$ và $y$ là các ẩn số.
 
-\subsubsection{Biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn trên mặt phẳng tọa độ}
+Cặp số $(x_0;y_0)$ được gọi là một \textbf{nghiệm} của bất phương trình bậc nhất hai ẩn $ax+by\le c$ nếu bất đẳng thức $ax_0+by_0\le c$ đúng.
+\end{dinhnghia}
 
+\begin{nhanxet}
+Bất phương trình bậc nhất hai ẩn luôn có vô số nghiệm.
+\end{nhanxet}
+
+\subsubsection{Biểu diễn miền nghiệm trên mặt phẳng tọa độ}
+
+\begin{dinhnghia}[Miền nghiệm]
+\immini{Trong mặt phẳng tọa độ $Oxy$, tập hợp các điểm có tọa độ là nghiệm của bất phương trình $ax+by\le c$ được gọi là \textbf{miền nghiệm} của bất phương trình đó.
+
+Đường thẳng $d\colon ax+by=c$ chia mặt phẳng tọa độ $Oxy$ thành hai nửa mặt phẳng bờ $d$:
 \begin{itemize}
-	\item Trong mặt phẳng tọa độ $Oxy$, tập hợp các điểm có tọa độ là nghiệm của bất phương trình $ax+by\le c$ được gọi là miền nghiệm của bất phương trình đó.
-	\item Người ta chứng minh được rằng đường thẳng $d$ có phương trình $ax+by=c$ chia mặt phẳng tọa độ $Oxy$ thành hai nửa mặt phẳng bờ $d$:
 	\item Một nửa mặt phẳng (không kể bờ $d$) gồm các điểm có tọa độ $(x;y)$ thỏa mãn $ax+by>c$;
-	\item Nửa mặt phẳng còn lại (không kể bờ $d$) gồm các điểm có tọa độ $(x;y)$ thỏa mãn $ax+by<c$.
-\end{itemize}
-\begin{center}
-\includegraphics[width=4.4cm]{images/C2B3_image24.png}
-\end{center}
-Bờ $d$ gồm các điểm có tọa độ $(x;y)$ thỏa mãn $ax+by=c$.\\
-Cách biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn $ax+by\le c$.
+	\item Nửa mặt phẳng còn lại (không kể bờ $d$) gồm các điểm có tọa độ $(x;y)$ thỏa mãn $ax+by<c$;
+	\item Bờ $d$ gồm các điểm có tọa độ $(x;y)$ thỏa mãn $ax+by=c$.
+\end{itemize}}{\includegraphics{images/ve-nua-mp.png}}
+\end{dinhnghia}
+
+\begin{cacbuoc}[Biểu diễn miền nghiệm của $ax+by\le c$]
 \begin{itemize}
-	\item Vẽ đường thẳng $d:ax+by=c$ trên mặt phẳng tọa độ $Oxy$.
-	\item Lấy một điểm $M_{0}\left(x_{0};y_{0}\right)$ không thuộc $d$.
-	\item Tính $ax_{0}+by_{0}$ và so sánh với $c$.
+	\item \textbf{Bước 1.} Vẽ đường thẳng $d\colon ax+by=c$ trên mặt phẳng tọa độ $Oxy$.
+	\item \textbf{Bước 2.} Lấy một điểm $M_0(x_0;y_0)$ không thuộc $d$. Nếu $c\ne 0$, ta thường chọn $M_0$ chính là gốc tọa độ; nếu $c=0$, ta thường chọn $M_0$ có tọa độ $(1;0)$ hoặc $(0;1)$.
+	\item \textbf{Bước 3.} Tính $ax_0+by_0$ và so sánh với $c$:
+\begin{itemize}
+	\item Nếu $ax_0+by_0<c$ thì nửa mặt phẳng bờ $d$ \textbf{chứa} $M_0$ là miền nghiệm của bất phương trình.
+	\item Nếu $ax_0+by_0>c$ thì nửa mặt phẳng bờ $d$ \textbf{không chứa} $M_0$ là miền nghiệm của bất phương trình.
 \end{itemize}
-Nếu $ax_{0}+by_{0}<c$ thì nửa mặt phẳng bờ $d$ chứa $M_{0}$ là miền nghiệm của bất phương trình. Nếu $ax_{0}+by_{0}>c$ thì nửa mặt phẳng bờ $d$ không chứa $M_{0}$ là miền nghiệm của bất phương trình.\\
-Chú ý. Miền nghiệm của bất phương trình $ax+by<c$ là miền nghiệm của bất phương trình $ax+by\le c$ bỏ đi đường thẳng $ax+by=c$ và biểu diễn đường thẳng bằng nét đứt.
+\end{itemize}
+\end{cacbuoc}
+
+\begin{chuy}
+Miền nghiệm của bất phương trình $ax+by<c$ là miền nghiệm của bất phương trình $ax+by\le c$ bỏ đi đường thẳng $ax+by=c$ và biểu diễn đường thẳng bằng nét đứt.
+\end{chuy}

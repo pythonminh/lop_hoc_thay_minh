@@ -309,6 +309,7 @@
     prose.append(out);
   }
   const NEWS = [
+    ["176", "26/12/2026", ["Toán: định nghĩa, định lí, tính chất, công thức nằm trong khung màu riêng; vẽ lại đồ thị, hình vectơ rõ nét và xếp cạnh nhau"]],
     ["175", "26/12/2026", ["Nút Bài tập đổi thành Bài Học; ADMIN có nút lấy mã LaTeX, mở đúng dòng trên GitHub và sửa ngay ở từng phần lý thuyết, phương pháp, ví dụ, câu hỏi"]],
     ["174", "26/12/2026", ["Viết lời giải cho 371 câu Toán 10, Toán 12, Vật lí 10, 11, 12 trước đây chưa có; sửa đáp án và hình một số câu"]],
     ["173", "26/12/2026", ["Trang lý thuyết, phương pháp trình bày lại: chữ to, mỗi ví dụ một khối, lời giải tách riêng; soạn lại lý thuyết Vật lý 10 Bài 23 đến 27. Bỏ 1086 câu trùng, viết lại 433 lời giải chung chung"]],
@@ -3137,7 +3138,7 @@ ${items}`;
     return "";
   }
   /* ---------- ADMIN: mã LaTeX, đường dẫn GitHub của từng phần (lý thuyết, phương pháp, ví dụ, câu) ---------- */
-  const SEC = { kienthuc: "Kiến thức", phuongphap: "Phương pháp", vidumau: "Ví dụ mẫu", vd: "Ví dụ", chuy: "Chú ý", emcobiet: "Em có biết", emdahoc: "Em đã học", emcothe: "Em có thể", hoatdong: "Hoạt động", dang: "Dạng" };
+  const SEC = { kienthuc: "Kiến thức", dinhnghia: "Định nghĩa", dinhli: "Định lí", tinhchat: "Tính chất", congthuc: "Công thức", nhanxet: "Nhận xét", cacbuoc: "Các bước thực hiện", phuongphap: "Phương pháp", vidumau: "Ví dụ mẫu", vd: "Ví dụ", chuy: "Chú ý", emcobiet: "Em có biết", emdahoc: "Em đã học", emcothe: "Em có thể", hoatdong: "Hoạt động", dang: "Dạng" };
   const ghUrl = (f, doc, a, b) => { const ln = i => doc.text.slice(0, i).split("\n").length; return `https://github.com/${REPO}/blob/${BRANCH}/${f.path.split("/").map(encodeURIComponent).join("/")}?plain=1` + (a == null ? "" : `#L${ln(a)}-L${ln(b)}`); };
   // các khung \begin{phuongphap}… trong một đoạn: [{ env, a, b }] theo thứ tự xuất hiện
   function secBlocks(src) {

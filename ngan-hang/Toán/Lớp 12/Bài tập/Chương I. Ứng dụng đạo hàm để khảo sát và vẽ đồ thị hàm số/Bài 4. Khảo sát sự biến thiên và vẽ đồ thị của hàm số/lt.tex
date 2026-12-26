@@ -6,78 +6,87 @@
 \input{../../../../_lenh/lythuyet.tex}
 
 \subsection{Lý thuyết}
-\subsubsection{Sơ đồ khảo sát hàm số y= f(x)}
 
-		\begin{itemize}
-		\item \textbf{Bước 1.} Tìm tập xác định của hàm số.
-		\item \textbf{Bước 2.} Khảo sát sự biến thiên của hàm số
-		\begin{itemize}
-			\item Tính đạo hàm $y'$. Tìm các điểm mà tại đó $y'$ bằng $0$ hoặc đạo hàm không tồn tại.
-			\item Tìm các giới hạn tại vô cực, giới hạn vô cực và tìm tiệm cận của đồ thị hàm số.
-			\item Lập bảng biến thiên; xác định chiều biến thiên và cực trị của hàm số.
-		\end{itemize}
-		\item \textbf{Bước 3.} Cho thêm điểm và vẽ đồ thị của hàm số dựa vào bảng biến thiên.
-	\end{itemize}
+\subsubsection{Sơ đồ khảo sát hàm số $y=f(x)$}
 
-\subsubsection{Hàm số bậc ba $\mathbf{y=ax^3+bx^2+cx+d}$}
-\	
-		\begin{enumerate}
-			\item \textbf{TH1.} $y'=0$ có hai nghiệm phân biệt $x_1$ và $x_2$. Khi đó, hàm số có hai điểm cực trị $x=x_1$ và $x=x_2$.\\
-			\includegraphics{images/T12C1B4-3e92449039.png}
+\begin{cacbuoc}[Khảo sát và vẽ đồ thị]
+\begin{itemize}
+	\item \textbf{Bước 1.} Tìm tập xác định của hàm số.
+	\item \textbf{Bước 2.} Khảo sát sự biến thiên của hàm số:
+\begin{itemize}
+	\item Tính đạo hàm $y'$. Tìm các điểm mà tại đó $y'$ bằng $0$ hoặc đạo hàm không tồn tại.
+	\item Tìm các giới hạn tại vô cực, giới hạn vô cực và tìm tiệm cận của đồ thị hàm số.
+	\item Lập bảng biến thiên; xác định chiều biến thiên và cực trị của hàm số.
+\end{itemize}
+	\item \textbf{Bước 3.} Cho thêm điểm và vẽ đồ thị của hàm số dựa vào bảng biến thiên.
+\end{itemize}
+\end{cacbuoc}
 
-			\includegraphics{images/T12C1B4-ae1c339e33.png}
-			\item \textbf{TH2.} $y'=0$ có nghiệm kép $x_0$. Khi đó, hàm số không có cực trị.\\
-			\includegraphics{images/T12C1B4-173588315f.png}
+\subsubsection{Hàm số bậc ba $y=ax^3+bx^2+cx+d$ ($a \ne 0$)}
 
-			\includegraphics{images/T12C1B4-2a7abdaf73.png}
-			\item \textbf{TH3.} $y'=0$ vô nghiệm. Khi đó, hàm số không có cực trị.\\
-			\includegraphics{images/T12C1B4-6fa15025b5.png}
+\begin{kienthuc}
+\textbf{Trường hợp 1.} $y'=0$ có hai nghiệm phân biệt $x_1$ và $x_2$: hàm số có hai điểm cực trị $x=x_1$ và $x=x_2$.
+\begin{cachinh}
+	\hinh{images/ve-b3-1.png}{$a>0$}
+	\hinh{images/ve-b3-2.png}{$a<0$}
+\end{cachinh}
 
-			\includegraphics{images/T12C1B4-1b69540a21.png}
-		\end{enumerate}
+\textbf{Trường hợp 2.} $y'=0$ có nghiệm kép $x_0$: hàm số không có cực trị.
+\begin{cachinh}
+	\hinh{images/ve-b3-3.png}{$a>0$}
+	\hinh{images/ve-b3-4.png}{$a<0$}
+\end{cachinh}
 
-		\begin{kienthuc}
-\textbf{GHI NHỚ.} 
-			① Hàm số không có điểm cực trị
-			\[b^2-3ac\le 0 \text{ hoặc } \left\{\begin{aligned}&a=0 \\&b=0.\end{aligned}\right.\]
-			② Hàm số có hai điểm cực trị
-			\[\left\{\begin{aligned}&a \ne 0\\&b^2-3ac >0.\end{aligned}\right.\]
-			③ Liên hệ tổng tích hai nghiệm
-			\[\left\{\begin{aligned}&x_1+x_2=-\dfrac{2b}{3a}\\&x_1x_2=\dfrac{c}{3a}\end{aligned}\right.\]
-			④ Tọa độ tâm đối xứng của đồ thị, nó chính là trung điểm của đoạn nối 2 điểm cực trị. Hoành độ tâm đối xứng là nghiệm phương trình $y''=0 \Leftrightarrow x=-\dfrac{b}{3a}$.
-			⑤ Tiếp tuyến tại tâm đối xứng sẽ có hệ số góc nhỏ nhất nếu $a>0$ và lớn nhất nếu $a<0$.
-		\end{kienthuc}
+\textbf{Trường hợp 3.} $y'=0$ vô nghiệm: hàm số không có cực trị.
+\begin{cachinh}
+	\hinh{images/ve-b3-5.png}{$a>0$}
+	\hinh{images/ve-b3-6.png}{$a<0$}
+\end{cachinh}
+\end{kienthuc}
 
-\subsubsection{Hàm số $\mathbf{y = \dfrac{{ax + b}}{{cx + d}}\left( {c \ne 0,ad - bc \ne 0} \right)}$}
+\begin{nhanxet}[Ghi nhớ]
+\begin{itemize}
+	\item Hàm số không có điểm cực trị: \[b^2-3ac\le 0 \text{ hoặc } \left\{\begin{aligned}&a=0 \\&b=0.\end{aligned}\right.\]
+	\item Hàm số có hai điểm cực trị: \[\left\{\begin{aligned}&a \ne 0\\&b^2-3ac >0.\end{aligned}\right.\]
+	\item Tổng và tích hai nghiệm: $x_1+x_2=-\dfrac{2b}{3a}$; $x_1x_2=\dfrac{c}{3a}$.
+	\item \textbf{Tâm đối xứng} $I$ của đồ thị là trung điểm của đoạn nối hai điểm cực trị (nếu có). Hoành độ của $I$ là nghiệm phương trình $y''=0 \Leftrightarrow x=-\dfrac{b}{3a}$.
+	\item Tiếp tuyến tại tâm đối xứng có hệ số góc \textbf{nhỏ nhất} nếu $a>0$ và \textbf{lớn nhất} nếu $a<0$.
+\end{itemize}
+\end{nhanxet}
 
-	\begin{enumerate}
-		\item Tập xác định $D=\mathbb{R}\setminus \left\{-\dfrac{d}{c}\right\}$; Đạo hàm $y'=\dfrac{ad-cb}{(cx+d)^2}$.
-		\item Đồ thị nhận giao điểm của hai đường tiệm cận làm tâm đối xứng.
-		\item Hình dạng đồ thị:\\
-		\includegraphics{images/T12C1B4-815dacc142.png}
+\subsubsection{Hàm số $y=\dfrac{ax+b}{cx+d}$ ($c \ne 0$, $ad-bc \ne 0$)}
 
-		\includegraphics{images/T12C1B4-67e9c88220.png}
-	\end{enumerate}
+\begin{kienthuc}
+\begin{itemize}
+	\item Tập xác định $D=\mathbb{R}\setminus \left\{-\dfrac{d}{c}\right\}$; đạo hàm $y'=\dfrac{ad-bc}{(cx+d)^2}$.
+	\item Đồ thị nhận giao điểm $I$ của hai đường tiệm cận làm \textbf{tâm đối xứng}.
+\end{itemize}
+\begin{cachinh}
+	\hinh{images/ve-nb-1.png}{$y'>0$}
+	\hinh{images/ve-nb-2.png}{$y'<0$}
+\end{cachinh}
+\end{kienthuc}
 
-	\begin{kienthuc}
-\textbf{GHI NHỚ.} 
-		① Tiệm cận đứng $x=-\dfrac{d}{c}$.\\
-		② Tiệm cận ngang $y=\dfrac{a}{c}$.\\
-		③ Giao với $Ox$: $y=0 \Rightarrow x=-\dfrac{b}{a}$.\\
-		④ Giao với $Oy$: $x=0 \Rightarrow y=\dfrac{b}{d}$.\\
-	\end{kienthuc}
+\begin{nhanxet}[Ghi nhớ]
+\begin{itemize}
+	\item Tiệm cận đứng $x=-\dfrac{d}{c}$; tiệm cận ngang $y=\dfrac{a}{c}$.
+	\item Giao với $Ox$ (khi $a \ne 0$): $y=0 \Rightarrow x=-\dfrac{b}{a}$.
+	\item Giao với $Oy$ (khi $d \ne 0$): $x=0 \Rightarrow y=\dfrac{b}{d}$.
+\end{itemize}
+\end{nhanxet}
 
-\subsubsection{Hàm số $\mathbf{y = \dfrac{{a{x^2} + bx + c}}{{mx + n}}\left( {a \ne 0,m \ne 0} \right)}$ (đa thức tử không chia hết cho đa thức mẫu)}
-\begin{enumerate}
-	\item Tập xác định $D=\mathbb{R}\setminus \left\{-\dfrac{n}{m}\right\}$; Đạo hàm $y'=\dfrac{am\cdot x^2+2an\cdot x + b.n - m.c}{(mx+n)^2}$.
-	\item Hàm số $2$ điểm cực trị khi $y'=0$ có $2$ nghiệm phân biệt; Hàm số không có cực trị khi $y'=0$ vô nghiệm.
-	\item Đồ thị nhận giao điểm của tiệm cận đứng và tiệm cận xiên làm tâm đối xứng.
-	\item Hình dạng đồ thị:\\
-	\includegraphics{images/T12C1B4-1e2b4d6ab0.png}
+\subsubsection{Hàm số $y=\dfrac{ax^2+bx+c}{mx+n}$ ($a \ne 0$, $m \ne 0$, tử không chia hết cho mẫu)}
 
-	\includegraphics{images/T12C1B4-f699079ec8.png}
-
-	\includegraphics{images/T12C1B4-6abead18c3.png}
-
-	\includegraphics{images/T12C1B4-f9ab4e6def.png}
-\end{enumerate}
+\begin{kienthuc}
+\begin{itemize}
+	\item Tập xác định $D=\mathbb{R}\setminus \left\{-\dfrac{n}{m}\right\}$; đạo hàm $y'=\dfrac{am\cdot x^2+2an\cdot x+bn-cm}{(mx+n)^2}$.
+	\item Hàm số có hai điểm cực trị khi $y'=0$ có hai nghiệm phân biệt; không có cực trị khi $y'=0$ vô nghiệm.
+	\item Đồ thị nhận giao điểm $I$ của tiệm cận đứng và tiệm cận xiên làm \textbf{tâm đối xứng}.
+\end{itemize}
+\begin{cachinh}
+	\hinh{images/ve-hx-1.png}{$am>0$, $y'=0$ có hai nghiệm phân biệt}
+	\hinh{images/ve-hx-2.png}{$am<0$, $y'=0$ có hai nghiệm phân biệt}
+	\hinh{images/ve-hx-3.png}{$am>0$, $y'=0$ vô nghiệm}
+	\hinh{images/ve-hx-4.png}{$am<0$, $y'=0$ vô nghiệm}
+\end{cachinh}
+\end{kienthuc}

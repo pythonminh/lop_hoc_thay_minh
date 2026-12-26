@@ -947,3 +947,15 @@ body.fsOn main{padding-top:0}body.fsOn .fbar{top:0}body.fsOn .pageT{font-size:18
 .secBtn{padding:3px 10px;font-size:12.5px;min-height:0;text-transform:none;letter-spacing:0;font-weight:600}.secBtn.in{margin-left:8px;background:#fff;color:#1e3a5f}
 .secTop{display:flex;justify-content:flex-end;margin-bottom:4px}.secBar{gap:8px}
 @media print{.secBtn,.secBar,.secTop{display:none}}
+
+/* Toán: khung định nghĩa, định lí, tính chất, công thức; lưới đồ thị */
+.box-h.b-dinhnghia{background:linear-gradient(90deg,#1d4ed8,#3b82f6);color:#fff}.box-h.b-dinhli{background:linear-gradient(90deg,#b91c1c,#ef4444);color:#fff}.box-h.b-tinhchat{background:linear-gradient(90deg,#0f766e,#14b8a6);color:#fff}
+.box-h.b-congthuc{background:linear-gradient(90deg,#6d28d9,#8b5cf6);color:#fff}.box-h.b-nhanxet{background:#fef3c7;color:#92400e}.box-h.b-cacbuoc{background:linear-gradient(90deg,#c2410c,#f97316);color:#fff}
+.box-h:is(.b-dinhnghia,.b-dinhli,.b-tinhchat,.b-congthuc,.b-nhanxet,.b-cacbuoc){text-transform:none;letter-spacing:0;font-size:15px;font-weight:700;max-width:100%;border-radius:12px}
+.ltB.b-dinhnghia{border-left-color:#2563eb;background:#f7faff}.ltB.b-dinhli{border-left-color:#dc2626;background:#fffafa}.ltB.b-tinhchat{border-left-color:#0d9488;background:#f6fdfc}.ltB.b-congthuc{border-left-color:#7c3aed;background:#fbf9ff}.ltB.b-nhanxet{border-left-color:#f59e0b;background:#fffdf5}.ltB.b-cacbuoc{border-left-color:#ea580c;background:#fffaf5}
+.hinhs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0 6px}
+.hinh{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.hinh img.fig{max-width:100%;max-height:250px;width:auto;height:auto}.hinh figcaption{text-align:center;font-size:.94em;color:#334155;overflow:auto hidden;padding:3px 0;max-width:100%}
+.box-h .mx{overflow:visible!important}.box-h mjx-container{overflow:visible!important;margin:0!important}.ltB .col-f img.fig{border-radius:12px}
+@media(min-width:640px){.hinhs:has(>.hinh:nth-child(4):last-child){grid-template-columns:1fr 1fr}}
+@media print{.hinh{break-inside:avoid}}

@@ -145,7 +145,7 @@
   }
 
   /* ---------- chữ LaTeX -> HTML ---------- */
-  const BOXES = { kienthuc: "Kiến thức", phuongphap: "Phương pháp", vidumau: "Ví dụ mẫu", emcobiet: "Em có biết",
+  const BOXES = { kienthuc: "Kiến thức", dinhnghia: "Định nghĩa", dinhli: "Định lí", tinhchat: "Tính chất", congthuc: "Công thức", nhanxet: "Nhận xét", cacbuoc: "Các bước thực hiện", phuongphap: "Phương pháp", vidumau: "Ví dụ mẫu", emcobiet: "Em có biết",
     emdahoc: "Em đã học", emcothe: "Em có thể", hoatdong: "Hoạt động", dang: "Dạng", vd: "Ví dụ", chuy: "Chú ý", sanpham: "Sản phẩm dự kiến", mtkt: "Kiến thức", mtnl: "Năng lực", mtpc: "Phẩm chất", mtnlc: "Năng lực chung", mtnlr: "Năng lực đặc thù", mtnls: "Năng lực số", hdmt: "a) Mục tiêu", hdnd: "b) Nội dung", hdsp: "c) Sản phẩm", hdtc: "d) Tổ chức thực hiện", buoc1: "Bước 1 · Chuyển giao nhiệm vụ", buoc2: "Bước 2 · Thực hiện nhiệm vụ", buoc3: "Bước 3 · Báo cáo, thảo luận", buoc4: "Bước 4 · Kết luận, nhận định" };
   const MATH_ENVS = { "equation": 0, "equation*": 0, "align": 1, "align*": 1, "aligned": 1, "eqnarray": 2, "eqnarray*": 2,
     "gather": 0, "gather*": 0, "gathered": 0, "multline*": 0, "cases": 3, "array": 3, "matrix": 3, "pmatrix": 3 };
@@ -225,9 +225,9 @@
             out += !t && /^\s*Phương pháp/i.test(s.slice(p, p + 80)) ? "" : t ? `<div class="dangT"><span class="dn">Dạng</span><span class="dt">${inline(t, ctx)}</span></div>` : `<div class="box-h b-pp">💡 Phương pháp giải</div>`;
             i = p; continue;
           }
-          let title = BOXES[env]; const a = env === "hoatdong" ? group(s, p) : null; if (a) p = a[1];
-          const ic = { phuongphap: "💡 ", kienthuc: "📘 ", vidumau: "✍️ ", vd: "✍️ ", chuy: "⚠️ ", emcobiet: "🌟 ", sanpham: "🎯 ", mtkt: "📚 ", mtnl: "🧠 ", mtpc: "💚 ", mtnlc: "🤝 ", mtnlr: "🔬 ", mtnls: "💻 ", hdmt: "🎯 ", hdnd: "📋 ", hdsp: "📦 ", hdtc: "⚙️ ", buoc1: "1️⃣ ", buoc2: "2️⃣ ", buoc3: "3️⃣ ", buoc4: "4️⃣ " }[env] || "";
-          out += `<div class="box-h b-${env === "phuongphap" ? "pp" : env}">${ic}${esc(title)}${a && a[0].trim() ? ": " + inline(a[0], ctx) : ""}</div>`; i = p; continue;
+          let title = BOXES[env]; const a = env === "hoatdong" ? group(s, p) : /^(dinhnghia|dinhli|tinhchat|congthuc|nhanxet|cacbuoc)$/.test(env) ? opt(s, p) : null; if (a) p = a[1]; // \begin{dinhnghia}[tên gọi]
+          const ic = { dinhnghia: "📘 ", dinhli: "📐 ", tinhchat: "🔷 ", congthuc: "🧮 ", nhanxet: "💬 ", cacbuoc: "📝 ", phuongphap: "💡 ", kienthuc: "📘 ", vidumau: "✍️ ", vd: "✍️ ", chuy: "⚠️ ", emcobiet: "🌟 ", sanpham: "🎯 ", mtkt: "📚 ", mtnl: "🧠 ", mtpc: "💚 ", mtnlc: "🤝 ", mtnlr: "🔬 ", mtnls: "💻 ", hdmt: "🎯 ", hdnd: "📋 ", hdsp: "📦 ", hdtc: "⚙️ ", buoc1: "1️⃣ ", buoc2: "2️⃣ ", buoc3: "3️⃣ ", buoc4: "4️⃣ " }[env] || "";
+          out += `<div class="box-h b-${env === "phuongphap" ? "pp" : env}">${ic}${a && a[0].trim().startsWith(title) ? "" : esc(title) + (a && a[0].trim() ? ": " : "")}${a && a[0].trim() ? inline(a[0], ctx) : ""}</div>`; i = p; continue;
         }
         const [e, after] = findEnd(s, p, env);
         out += environment(env, s.slice(p, e), ctx); i = after; continue;
@@ -334,6 +334,13 @@
         return `<figure class="tikz" data-k="${ctx.tikz.length - 1}"><span class="spin">Đang vẽ hình…</span></figure>`;
       }
       case "scope": case "axis": return "";
+      case "cachinh": { // lưới hình: \\hinh{tệp ảnh}{chú thích}
+        let h = "", k = 0; const re = /\\hinh(?![a-zA-Z])/g; let m;
+        while ((re.lastIndex = k, m = re.exec(body))) { const a = group(body, m.index + m[0].length), b = a && group(body, a[1]); if (!b) break; k = b[1];
+          const url = ctx.resolveImg ? ctx.resolveImg(a[0].trim()) : a[0].trim();
+          h += `<figure class="hinh">${url ? `<img class="fig" loading="lazy" src="${esc(url)}" alt="">` : '<span class="missing">[thiếu hình]</span>'}${b[0].trim() ? `<figcaption>${inline(b[0], ctx)}</figcaption>` : ""}</figure>`; }
+        return `<div class="hinhs">${h}</div>`;
+      }
       case "verbatim": case "lstlisting": return `<pre>${esc(body)}</pre>`;
       default: return paragraphs(inline(body, ctx));
     }
