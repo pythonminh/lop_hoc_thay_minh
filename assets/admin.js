@@ -858,18 +858,19 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     }
     return [...out.replace(/```(?:latex|tex)?/gi, "").matchAll(/\\begin\{(ex|bt)\}[\s\S]*?\\end\{\1\}/g)].map(m => m[0]);
   }
-  async function aiQuestion(mode, src) {
+  async function aiQuestion(mode, src, extra = "") { // extra: yêu cầu thêm của giáo viên
+    const task = AI_TASK[mode] + (extra ? "\nYÊU CẦU THÊM CỦA GIÁO VIÊN: " + extra : "");
     const key = get(K.gm); let out;
     if (!key) { // trưởng nhóm / máy chưa có khóa: dùng máy chủ AI chung (lhm-ai)
       if (!window.LHMAsk?.ask) throw Error("Chưa có khóa Gemini. Vào trang Giáo viên › ⚙ Cài đặt để nhập (lưu một lần, máy khác tự có).");
-      const sys = AI_BASE + "\n\nYÊU CẦU: " + AI_TASK[mode] + "\n\nCÂU GỐC:\n" + src;
+      const sys = AI_BASE + "\n\nYÊU CẦU: " + task + "\n\nCÂU GỐC:\n" + src;
       if (sys.length > 13500) throw Error("Câu quá dài để gửi qua máy chủ AI chung.");
       out = await window.LHMAsk.ask(sys, [{ role: "user", text: "Hãy thực hiện yêu cầu với CÂU GỐC ở trên. Chỉ trả về câu LaTeX." }], false);
       if (out == null) throw Error("Máy chủ AI chung (lhm-ai) chưa hoạt động. Nhờ ADMIN bật hoặc nhập khóa Gemini.");
     } else {
       const r = await gfetch(`models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: AI_BASE + "\n\nYÊU CẦU: " + AI_TASK[mode] + "\n\nCÂU GỐC:\n" + src }] }], generationConfig: { temperature: mode === "tuongtu" || mode === "doiso" ? 0.7 : 0.1 } })
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: AI_BASE + "\n\nYÊU CẦU: " + task + "\n\nCÂU GỐC:\n" + src }] }], generationConfig: { temperature: mode === "tuongtu" || mode === "doiso" ? 0.7 : 0.1 } })
       });
       const d = await r.json(); if (!r.ok) throw Error(d.error?.message || r.status);
       out = (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();

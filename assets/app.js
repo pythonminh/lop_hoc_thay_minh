@@ -310,6 +310,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["180", "26/12/2026", ["Bỏ khung quanh lời giải; ADMIN có nút AI viết lại lời giải ở từng ví dụ và từng câu, xem trước rồi mới lưu"]],
     ["179", "26/12/2026", ["Ví dụ mẫu nổi bật: mỗi ví dụ một khối, nhãn Ví dụ và Lời giải tô màu, cả trong trang dạng bài"]],
     ["178", "26/12/2026", ["Hai nút Quay lại, lên Chương gọn hơn: nằm trong thanh đầu trang (máy tính) hoặc nút nhỏ góc dưới (điện thoại), không che bài"]],
     ["177", "26/12/2026", ["Hai nút Quay lại và lên Chương luôn bám theo màn hình khi cuộn"]],
@@ -365,7 +366,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=51"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=52"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1659,7 +1660,7 @@
     bindLocks(box);
     if (q.type === "TN" && q.answer != null) card.querySelectorAll(".opt").forEach((b, i) => b.classList.toggle("right", i === q.answer));
     if (q.type === "DS" && q.answer) card.querySelectorAll(".tfrow").forEach((r, i) => r.classList.add(q.answer[i] ? "isT" : "isF"));
-    typeset(box); drawFigures(box, ctx);
+    typeset(box); drawFigures(box, ctx); if (card._aiSol && isAdmin()) card._aiSol(box);
   }
   function bindLocks(box) { for (const b of box.querySelectorAll("[data-a]")) b.onclick = b.dataset.a === "vip" ? openVip : openUnlock; }
 
@@ -3184,8 +3185,43 @@ ${items}`;
         const w = document.createElement("div"); w.className = "secTop"; p.prepend(w); secBtn(w, f, doc, i, i + bl[0].a, "Đoạn mở đầu");
       } else { const w = document.createElement("div"); w.className = "secTop"; p.prepend(w); secBtn(w, f, doc, i, i + n.src.length, n.cl ? "Thông tin chung của đề chùm" : "Đoạn này"); }
     }
-    for (const c of root.querySelectorAll(".doc .q")) { const q = doc.qs.find(q => String(q.no) === c.dataset.no), ed = c.querySelector(".qedit"); if (!q?.span || !ed) continue; const x = secBtn(c, f, doc, q.span[0], q.span[1], "Câu " + (q.dno || q.no)); x.textContent = "</> Mã"; ed.after(x); }
+    for (const c of root.querySelectorAll(".doc .q")) { const q = doc.qs.find(q => String(q.no) === c.dataset.no), ed = c.querySelector(".qedit"); if (!q?.span || !ed) continue; const x = secBtn(c, f, doc, q.span[0], q.span[1], "Câu " + (q.dno || q.no)); x.textContent = "</> Mã"; ed.after(x);
+      c._aiSol = box => { if (!box.querySelector(".aiSol")) aiSolBtn(box.querySelector(".lg>b") || box, () => secDialog(f, doc, q.span[0], q.span[1], "Lời giải câu " + (q.dno || q.no), aiSolQ), !!q.solution); };
+      const open = c.querySelector(".solution:not([hidden])"); if (open?.childElementCount) c._aiSol(open); }
+    // ví dụ mẫu: nút AI đặt cạnh từng nhãn "Lời giải"
+    for (const p of root.querySelectorAll(".doc>.prose[data-k]")) {
+      const t = texts[+p.dataset.k], hs = [...p.querySelectorAll(".ltGh")]; if (!t || !hs.length) continue;
+      const rs = solRanges(t.n.src); if (rs.length !== hs.length) continue; // không khớp thì thôi, tránh sửa nhầm chỗ
+      hs.forEach((h, k) => { const { stem, a, b } = rs[k]; aiSolBtn(h, () => secDialog(f, doc, t.i + a, t.i + b, "Lời giải ví dụ", aiSolV(stem)), true, true); });
+    }
   }
+  function aiSolBtn(at, go, has, after) {
+    const x = document.createElement("button"); x.type = "button"; x.className = "btn sm secBtn in aiSol"; x.textContent = has ? "✨ AI viết lại lời giải" : "✨ AI viết lời giải"; x.title = "AI viết, Thầy xem trước và sửa mã rồi mới lưu (chỉ ADMIN thấy)";
+    x.onclick = e => { e.stopPropagation(); go(); }; if (after) at.after(x); else at.append(x);
+  }
+  // vị trí từng lời giải của ví dụ trong mã LaTeX: từ sau nhãn "Lời giải" đến ví dụ, lời giải, khung hoặc mục kế tiếp
+  function solRanges(src) {
+    const t = src.replace(/(^|[^\\])%[^\n]*/g, (m, c) => c + " ".repeat(m.length - c.length)), out = []; let from = 0, cur = null, m;
+    const re = /\\(?:textbf|textit|emph)\{\s*(?:(Ví dụ|Bài mẫu)[^{}]*|(?:Hướng dẫn(?: giải)?|Lời giải|Bài giải|Giải)\s*[.:]?\s*)\}|\\(?:begin|end)\{(\w+)\}|\\(?:sub)*section\*?\s*\{|\\dangbt\b/gi;
+    const close = e => { if (cur) { cur.b = e; out.push(cur); cur = null; } };
+    while ((m = re.exec(t))) {
+      if (m[2] && !SEC[m[2]]) continue;
+      const lg = m[0].startsWith("\\text") || m[0].startsWith("\\emph") ? !m[1] : false; close(m.index);
+      if (lg) cur = { stem: src.slice(from, m.index).trim(), a: re.lastIndex, b: 0 }; else from = re.lastIndex;
+    }
+    close(t.length);
+    for (const o of out) { const s = src.slice(o.a, o.b); o.a += s.length - s.trimStart().length; o.b -= s.length - s.trimEnd().length; if (o.b < o.a) o.b = o.a; }
+    return out;
+  }
+  // AI viết lại lời giải: chỉ đổi lời giải; đề, phương án, đáp án, hình giữ nguyên, không đạt thì báo và giữ bản cũ
+  const aiSolQ = async (cur, extra) => {
+    const ai = await window.LHMAdmin.aiQuestion("vietloigiai", cur, extra), nw = rwBuild(cur, ai, "sol"), why = nw ? rwCheck(cur, nw, "sol") : "AI trả về sai định dạng"; if (why) throw Error(why); return nw;
+  };
+  const aiSolV = stem => async (cur, extra) => {
+    const ai = await window.LHMAdmin.aiQuestion("vietloigiai", `\\begin{bt}\n${stem}\n\\loigiai{\n${cur}\n}\n\\end{bt}`, extra), s = rwSol(ai); if (!s) throw Error("AI trả về sai định dạng");
+    const blk = ai.slice(s[0], s[1]), nw = blk.slice(blk.indexOf("{") + 1, -1).trim();
+    if (nw.length < 10) throw Error("AI trả về lời giải trống"); if (rwFigs(cur) !== rwFigs(nw)) throw Error("AI làm mất hoặc thêm hình"); return nw;
+  };
   // lỗi cấu trúc hay gặp khi sửa tay: báo trước khi lưu
   function secBad(v) {
     const t = LX.stripComments(v), st = []; let d = 0;
@@ -3194,10 +3230,11 @@ ${items}`;
     const u = t.replace(/\\[\\{}$]/g, ""); for (const c of u) { if (c === "{") d++; else if (c === "}" && --d < 0) return "thừa dấu }"; }
     if (d) return "thiếu dấu }"; if ((u.match(/\$/g) || []).length % 2) return "lẻ dấu $"; return "";
   }
-  function secDialog(f, doc, a, b, title) {
+  function secDialog(f, doc, a, b, title, ai) {
     const old = doc.text.slice(a, b), d = document.createElement("dialog"); d.className = "examDlg lvDlg ppDlg";
     d.innerHTML = `<form method="dialog"><h3>✏️ ${esc(title)}</h3><p class="muted sm">${esc(f.path)}</p>
-      <div class="row wrap"><button type="button" class="btn sm secCopy">📋 Chép mã LaTeX</button><a class="btn sm" target="_blank" rel="noopener" href="${ghUrl(f, doc, a, b)}">🐙 Mở đúng dòng trên GitHub</a></div>
+      <div class="row wrap"><button type="button" class="btn sm secCopy">📋 Chép mã LaTeX</button><a class="btn sm" target="_blank" rel="noopener" href="${ghUrl(f, doc, a, b)}">🐙 Mở đúng dòng trên GitHub</a></div>${ai ? `
+      <div class="row wrap"><input class="ppAsk" type="text" placeholder="Yêu cầu thêm (tuỳ chọn), ví dụ: ngắn hơn, giải từng bước, thêm cách 2"><button type="button" class="btn sm primary ppRun">✨ AI viết lại lời giải</button><button type="button" class="btn sm ppUndo" hidden>↶ Bản trước</button><button type="button" class="btn sm ppKey">🔑 Khóa AI</button></div>` : ""}
       <p class="sm ppSt" role="status"></p><div class="ppTwo"><textarea spellcheck="false" aria-label="Mã LaTeX"></textarea><div class="prose ppPrev"></div></div>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary ppSave" disabled>💾 Lưu lên trang</button></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
@@ -3209,6 +3246,26 @@ ${items}`;
     };
     let tm; ta.oninput = () => { clearTimeout(tm); sv.disabled = true; tm = setTimeout(show, 400); }; show();
     $s(".secCopy").onclick = () => copyText(ta.value).then(() => { st.textContent = "✅ Đã chép mã LaTeX."; }, () => { ta.focus(); ta.select(); st.textContent = "Máy chặn sao chép. Thầy bấm Ctrl+C để chép phần đang bôi đen."; });
+    if (ai) {
+      const run = $s(".ppRun"), ask = $s(".ppAsk"), un = $s(".ppUndo"), undo = [];
+      ask.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (!run.disabled) run.click(); } };
+      $s(".ppKey").onclick = () => askAiKey(st);
+      un.onclick = () => { ta.value = undo.pop(); un.hidden = !undo.length; show(); };
+      run.onclick = async () => {
+        clearTimeout(tm); const cur = ta.value; run.disabled = un.disabled = sv.disabled = true; ta.readOnly = true; let msg = "";
+        st.textContent = "⏳ AI đang viết lời giải, khoảng 10–30 giây…";
+        try {
+          await loadAdminJs(); await loadAskJs(); const nw = await ai(cur, ask.value.trim().slice(0, 500)), bad = secBad(nw);
+          if (bad && bad !== secBad(cur)) throw Error("mã AI viết bị lỗi: " + bad);
+          if (nw.replace(/\s+/g, "") === cur.replace(/\s+/g, "")) msg = "AI thấy lời giải đã ổn, không đổi gì. Thầy ghi yêu cầu thêm nếu muốn viết khác.";
+          else {
+            undo.push(cur); un.hidden = false; ta.value = nw; const m = window.LHMAsk?.sim?.badMath?.(nw) || "";
+            msg = /CẦN KIỂM TRA ĐÁP ÁN/.test(nw) ? "⚠️ AI nghi đáp án đang sai, Thầy kiểm tra lại." : m ? "⚠️ Thầy xem lại phép tính: " + m : "✅ AI viết xong, chưa lưu. Thầy đọc lại, sửa mã nếu cần rồi bấm Lưu.";
+          }
+        } catch (e) { msg = "⚠️ Giữ nguyên bản đang có: " + (e.message || e); }
+        run.disabled = un.disabled = false; ta.readOnly = false; show(); st.textContent = msg;
+      };
+    }
     sv.onclick = async () => {
       sv.disabled = true; ta.readOnly = true; st.textContent = "💾 Đang lưu…";
       try { await loadAdminJs(); await window.LHMAdmin.saveMany(f.path, [{ old, new: old.includes("\r\n") ? ta.value.replace(/\n/g, "\r\n") : ta.value, at: a }], `Sửa ${title} – ${f.path}`); toast("Đã lưu. Học sinh thấy sau 1–2 phút."); S.docs.delete(f.id); setTimeout(() => { d.close(); location.reload(); }, 900); }
