@@ -501,7 +501,47 @@
 	% ID: L11C1B1-LT032-TN
 	% Mức: TH
 	Hình vẽ là đồ thị biểu diễn độ dời của dao động x theo thời gian t của 1 vật dao động điều hòa. Phương trình dao động của vật là
-	\begin{center}\includegraphics[width=0.42\textwidth]{images/l11b-d1-image129.png}\end{center}
+	\begin{center}
+\begin{tikzpicture}[
+    >=stealth,
+    x=1cm,y=0.45cm,
+    line cap=round,
+    line join=round
+]
+    % Các đường gióng ngang
+    \draw[dashed,gray] (0,4)--(6.8,4);
+    \draw[dashed,gray] (0,-2)--(6.8,-2);
+    \draw[dashed,gray] (0,-4)--(6.8,-4);
+
+    % Các đường gióng đứng
+    \foreach \t in {2,4.4,6.8}
+        \draw[dashed,gray] (\t,-4)--(\t,4);
+
+    % Đồ thị dao động điều hòa hình sin
+    \draw[blue,very thick,smooth,
+        samples=400,domain=0:6.8]
+        plot (\x,{4*cos(75*\x+120)});
+
+    % Trục tọa độ
+    \draw[->,thick] (0,-5)--(0,5.5)
+        node[right] {$x\,(\mathrm{cm})$};
+    \draw[->,thick] (0,0)--(8.1,0)
+        node[above] {$t\,(\mathrm{s})$};
+
+    % Các giá trị trên trục li độ
+    \node[left] at (0,0) {$O$};
+    \node[left] at (0,4) {$+4$};
+    \node[left] at (0,-2) {$-2$};
+    \node[left] at (0,-4) {$-4$};
+
+    % Các mốc thời gian
+    \node[below=3pt] at (2,-4)
+        {$\dfrac{1}{12}$};
+    \node[below=3pt] at (4.4,-4)
+        {$\dfrac{2{,}2}{12}$};
+
+\end{tikzpicture}
+\end{center}
 	\choice
 	{\True $x=4\cos \left(10\pi t+\dfrac{2\pi }{3}\right)(\mathrm{cm})$}
 	{$x=4\cos \left(20\pi t+\dfrac{2\pi }{3}\right)(\mathrm{cm})$}
