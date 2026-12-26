@@ -95,7 +95,7 @@
     const hit = m.files.find(f => f.path === path);
     const sec = /\\section\*?\s*\{([^}]*)\}/.exec(LX.stripComments(text));
     const entry = Object.assign(hit || e, { counts: counts(text), size: new TextEncoder().encode(text).length });
-    if (!hit) { if (e.kind === "exam" && sec) entry.title = sec[1].trim(); m.files.push(entry); }
+    if (!hit) { if (e.kind === "exam" && sec) entry.title = sec[1].trim().replace(/\\&/g, "&"); m.files.push(entry); }
     m.version = Math.floor(Date.now() / 1000);
     await writeFile("manifest.json", JSON.stringify(m), msha, "Cập nhật manifest: " + path);
   }
@@ -582,7 +582,7 @@
   async function saveExam(o, code, imgs, say) {
     if (!hasTok()) throw Error("Cần nhập token GitHub trong ⚙ Cài đặt."); const { title, path } = examName(o);
     if (A.S.manifest.files.some(f => f.title === title && f.subject === o.s) && !confirm(`Đã có đề tên « ${title} ». Vẫn lưu thêm?`)) throw Error("Chưa lưu.");
-    const text = `\\section{${title}}\n\n${code.replace(/^\s*\\section\*?\s*\{[^}]*\}\s*/, "").trim()}\n`, dir = path.split("/").slice(0, -1).join("/") + "/images/", add = [];
+    const text = `\\section{${title.replace(/&/g, "\\&")}}\n\n${code.replace(/^\s*\\section\*?\s*\{[^}]*\}\s*/, "").trim()}\n`, dir = path.split("/").slice(0, -1).join("/") + "/images/", add = [];
     for (const x of imgs) { say(`Đang tải hình ${add.length + 1}/${imgs.length}…`); await writeFile(dir + x.name, "", null, "Thêm hình " + x.name, x.b64); add.push(dir + x.name); A.S.images.add(dir + x.name); }
     say("Đang lưu đề…"); await writeFile(path, text, null, "Thêm đề: " + title); say("Đang cập nhật danh mục…");
     let er; for (let k = 0; k < 3; k++) { try { await updateManifest(path, text, add); er = null; break; } catch (e) { er = e; await nap(1500); } } if (er) throw Error("Đề đã lưu nhưng chưa ghi được danh mục (" + er.message + "). Đề vẫn tự hiện sau ít phút.");

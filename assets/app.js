@@ -81,11 +81,11 @@
     // tải song song; cây thư mục GitHub (liveTree) chạy nền, không chặn việc hiện trang
     const [r, cur] = await Promise.all([fetch("manifest.json?t=" + mt, { cache: "no-cache" }), fetch("data/chuong-trinh.json?t=" + mt).then(x => x.json()).catch(() => null)]);
     const m = await r.json(); S.cur = cur; S.manifest = m;
-    const add = f => { S.byId.set(f.id, f); };
-    for (const f of m.files) add(f);
+    const add = f => { S.byId.set(f.id, f); }; S.alias = new Map(); // mã tạm (tính theo đường dẫn) → mã chính thức
+    for (const f of m.files) { add(f); if (!f.live) S.alias.set(fnv(f.path), f.id); }
     for (const p of m.images) { S.images.add(p); S.imgByName.set(p.split("/").pop().toLowerCase(), p); }
     for (const f of m.figs || []) S.figs.set(f.slice(0, -4), f);
-    liveTree(m.version).then(paths => {
+    S.treeP = liveTree(m.version).then(paths => {
       if (!paths) return;
       const have = new Set(m.files.map(f => f.path)), imgs = new Set(m.images);
       for (const p of paths) {
@@ -96,6 +96,13 @@
       if (live.size > 20) { m.files = m.files.filter(f => live.has(f.path)); for (const [id, f] of [...S.byId]) if (f.path && !live.has(f.path)) S.byId.delete(id); }
     }).catch(() => {});
   }
+
+  // tệp vừa đưa lên GitHub nhưng web chưa cập nhật xong (1–2 phút): lấy thẳng từ kho; hình cũng vậy, mỗi hình thử một lần
+  const rawUrl = p => `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${urlOf(p)}`;
+  document.addEventListener("error", e => {
+    const i = e.target; if (i?.tagName !== "IMG" || i.dataset.raw) return; const k = i.src.indexOf("/ngan-hang/"); if (k < 0 || i.src.startsWith("https://raw.")) return;
+    i.dataset.raw = "1"; i.src = `https://raw.githubusercontent.com/${REPO}/${BRANCH}${i.src.slice(k).split("?")[0]}`;
+  }, true);
 
   // chạm/rê vào một đề là tải trước nội dung: bấm vào là mở ngay
   const warm = e => { const a = e.target.closest?.('a[href^="#/f/"]'); if (!a) return; const f = S.byId.get(a.getAttribute("href").slice(4)); if (f && f.kind !== "kh" && !S.docs.has(f.id)) loadDoc(f).catch(() => {}); };
@@ -120,9 +127,11 @@
     let text = null; // bản ADMIN vừa lưu: dùng ngay trong ~10 phút chờ GitHub Pages cập nhật
     try { const o = JSON.parse(localStorage.getItem("lhm-ov-" + f.id) || "null"); if (o && Date.now() - o.t < 6e5) text = o.text; else if (o) localStorage.removeItem("lhm-ov-" + f.id); } catch {}
     if (text == null) {
-      const r = await fetch(urlOf(f.path) + "?v=" + (S.manifest.version || 0) + (f.live || isAdmin() ? "&l=" + Date.now() : ""), isAdmin() ? { cache: "no-store" } : {});
-      if (!r.ok) throw Error("Không tải được tệp " + f.path);
+      let r = await fetch(urlOf(f.path) + "?v=" + (S.manifest.version || 0) + (f.live || isAdmin() ? "&l=" + Date.now() : ""), isAdmin() ? { cache: "no-store" } : {});
+      if (!r.ok) r = await fetch(rawUrl(f.path) + "?t=" + Date.now()).catch(() => r);
+      if (!r.ok) throw Error("Đề này vừa đưa lên, web đang cập nhật. Chờ 1–2 phút rồi tải lại trang.");
       text = await r.text();
+      if (f.live && f.kind === "exam") { const h = /\\section\*?\s*\{([^{}]+)\}/.exec(LX.stripComments(text)); if (h) f.title = h[1].trim().replace(/\\&/g, "&"); }
     }
     const nodes = markClusters(LX.parseDoc(text));
     numberDoc(nodes, f.kind === "exam"); if (f.kind === "exam") hideDang(nodes); tagDang(nodes);
@@ -310,6 +319,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["184", "26/12/2026", ["Đề vừa đưa lên mở được ngay, không còn báo không tải được tệp trong lúc web cập nhật"]],
     ["183", "26/12/2026", ["Vật lí 12: thêm 8 đề kiểm tra học kì 1 năm học 2026–2027 của các trường, sở, đủ đáp án và lời giải. ADMIN: nút Thêm đề ở trang Đề thi nhận tệp Word, .tex, PDF, ảnh rồi AI chuẩn hóa thành đề"]],
     ["182", "26/12/2026", ["AI viết lại lời giải: máy chủ đông thì tự gọi lại, đổi model; Thầy yêu cầu có hình thì AI vẽ thêm hình TikZ"]],
     ["181", "26/12/2026", ["Mỗi bài chỉ còn một hàng nút: Lý thuyết, Phương pháp, Bài tập, Theo dạng, Đề ôn; bấm vào nhóm để mở danh sách"]],
@@ -369,7 +379,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=54"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=55"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1499,7 +1509,9 @@
   }
 
   async function pageFile(id) {
-    const f = S.byId.get(id);
+    let f = S.byId.get(id);
+    if (!f && !S.alias?.has(id)) { view().innerHTML = '<p class="loading">Đang tìm tệp…</p>'; await S.treeP; if (location.hash.split("?")[0] !== "#/f/" + id) return; f = S.byId.get(id); }
+    if (!f && S.alias?.has(id)) { location.replace("#/f/" + S.alias.get(id)); return; }
     if (f && f.kind === "kh" && !isAdmin()) { view().innerHTML = `<p class="muted">Kế hoạch bài dạy chỉ dành cho giáo viên. <a href="#/">Về trang chủ</a></p>`; return; }
     if (f && f.group && !seeGroup(f)) { view().innerHTML = `<p class="muted">Tài liệu riêng của nhóm <b>${esc(f.group)}</b>. Đăng nhập VIP của nhóm để xem. <a href="#/">Về trang chủ</a></p>`; return; }
     if (!f) { view().innerHTML = `<p class="muted">Không tìm thấy tệp. <a href="#/">Về trang chủ</a></p>`; return; }
@@ -1512,6 +1524,7 @@
     let doc; try { doc = await loadDoc(f); } catch (e) { ld.textContent = e.message; return; }
     if (!ld.isConnected) return;
     if (location.hash.split("?")[0] !== "#/f/" + id) return;
+    if (f.live && f.kind === "exam") view().querySelector("h1.pageT").firstChild.data = f.title; // tên thật đọc từ nội dung đề
     if (f.kind === "kh") { $(".loading").remove(); renderKh(f, doc); return; }
     if (f.kind === "exam") { // đề: mỗi lần mở (khi chưa làm dở) xáo thứ tự câu trong từng phần và phương án A–D
       const MIX = "lhm-mix-" + f.id, busy = Object.keys(store.get("lhm-practice-" + f.id, {})).length;
