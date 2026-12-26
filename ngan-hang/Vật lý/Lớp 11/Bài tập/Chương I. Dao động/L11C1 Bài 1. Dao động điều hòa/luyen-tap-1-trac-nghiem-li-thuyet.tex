@@ -470,7 +470,38 @@
 	% ID: L11C1B1-LT030-TN
 	% Mức: TH
 	Đồ thị dưới đây biểu diễn sự phụ thuộc của li độ x vào thời gian của một vật dao động điều hoà. Đoạn PR trên trục thời gian t biểu thị
-	\begin{center}\includegraphics[width=0.42\textwidth]{images/l11b-d1-image121.png}\end{center}
+	\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1,
+    line cap=round,line join=round]
+    \def\A{1.5}
+    \def\T{2.8}
+
+    % Đường gióng ngang qua hai biên
+    \draw[dashed] (0,\A)--(5.3,\A);
+    \draw[dashed] (0,-\A)--(5.3,-\A);
+
+    % Đường gióng tại P và R
+    \draw[dashed] ({3*\T/4},0)--({3*\T/4},-\A);
+    \draw[dashed] ({5*\T/4},0)--({5*\T/4},\A);
+
+    % Đồ thị dao động điều hòa x = A.sin(2.pi.t/T)
+    \draw[red,very thick,smooth,
+        samples=300,domain=0:2*\T]
+        plot (\x,{\A*sin(360*\x/\T)});
+
+    % Trục tọa độ
+    \draw[->,very thick] (0,-2)--(0,2.3)
+        node[right] {$x$};
+    \draw[->,very thick] (0,0)--(6.6,0)
+        node[below] {$t$};
+
+    % Gốc tọa độ và các nhãn
+    \fill (0,0) circle (1.5pt);
+    \node[below left] at (0,0) {$O$};
+    \node[above=5pt] at ({3*\T/4},0) {$P$};
+    \node[below=5pt] at ({5*\T/4},0) {$R$};
+\end{tikzpicture}
+\end{center}
 	\choice
 	{\True một phần hai chu kỳ}
 	{hai lần tần số}
