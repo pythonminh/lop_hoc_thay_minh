@@ -309,6 +309,7 @@
     prose.append(out);
   }
   const NEWS = [
+    ["175", "26/12/2026", ["Nút Bài tập đổi thành Bài Học; ADMIN có nút lấy mã LaTeX, mở đúng dòng trên GitHub và sửa ngay ở từng phần lý thuyết, phương pháp, ví dụ, câu hỏi"]],
     ["174", "26/12/2026", ["Viết lời giải cho 371 câu Toán 10, Toán 12, Vật lí 10, 11, 12 trước đây chưa có; sửa đáp án và hình một số câu"]],
     ["173", "26/12/2026", ["Trang lý thuyết, phương pháp trình bày lại: chữ to, mỗi ví dụ một khối, lời giải tách riêng; soạn lại lý thuyết Vật lý 10 Bài 23 đến 27. Bỏ 1086 câu trùng, viết lại 433 lời giải chung chung"]],
     ["172", "26/12/2026", ["Vật lý 11 Bài 8 đến 11: viết lại 144 câu trả lời ngắn bị lặp, có lời giải đầy đủ; sửa 3 đáp án sai"]],
@@ -1139,7 +1140,7 @@
       </section>
       ${statsHtml()}
       <section class="big3">
-        <a class="bigcard blue" href="#/bai"><span class="ic">📘</span><b>Bài tập theo chương</b><span>Chọn môn, lớp, chương rồi luyện từng bài, từng dạng.</span></a>
+        <a class="bigcard blue" href="#/bai"><span class="ic">📘</span><b>Bài Học theo chương</b><span>Chọn môn, lớp, chương rồi luyện từng bài, từng dạng.</span></a>
         <a class="bigcard amber" href="#/de"><span class="ic">📝</span><b>Đề ôn thi – kiểm tra</b><span>Đề giữa kì, cuối kì I và II. Làm có tính giờ.</span></a>
         ${[...new Set(files().filter(f => f.term === "THPT").map(mon))].sort(monOrder).map(x => `<a class="bigcard red" href="${esc(hashWith("#/de", { s: x }))}"><span class="ic">🎯</span><b>${esc(x)}</b><span>${files().filter(f => f.term === "THPT" && mon(f) === x).length} đề ôn thi tốt nghiệp theo cấu trúc mới, làm có tính giờ.</span></a>`).join("")}
         <div class="bigcard green"><span class="ic">🔑</span><b>Đáp án &amp; lời giải</b><span><b>Đáp án:</b> nhập mã thầy gửi qua Zalo.<br><b>Lời giải:</b> dành cho học viên VIP.</span>
@@ -1203,7 +1204,7 @@
     bar.hidden = h === "#/" || h === "#" || h.startsWith("#/thi/") || h.startsWith("#/live/"); if (bar.hidden) return;
     let up = ["Trang chủ", "#/"]; const f = h.startsWith("#/f/") && S.byId.get(h.slice(4));
     if (f && f.kind === "exam") up = ["Danh sách đề", hashWith("#/de", { s: mon(f), ...(lop(f) && { g: f.grade }), ...(f.term && f.term !== "THPT" && { k: f.term }) })];
-    else if (f) up = [(lessonOf(f)?.c.name || f.chapter || "Bài tập").replace(/^(Chương\s+[IVX\d]+)\..*$/i, "$1"), hashWith("#/bai", { s: f.subject, g: f.grade, b: f.id })];
+    else if (f) up = [(lessonOf(f)?.c.name || f.chapter || "Bài Học").replace(/^(Chương\s+[IVX\d]+)\..*$/i, "$1"), hashWith("#/bai", { s: f.subject, g: f.grade, b: f.id })];
     else if (h === "#/bai" && p.get("b")) up = [p.get("g") || "Tất cả chương", hashWith("#/bai", { s: p.get("s"), g: p.get("g") })];
     bar.innerHTML = `<button type="button" class="btn sm" ${HIST.length > 1 ? "" : "disabled"}>← Quay lại</button><a class="btn sm" href="${up[1]}">↑ ${esc(up[0])}</a>`;
     bar.querySelector("button").onclick = () => history.back();
@@ -1231,7 +1232,7 @@
         ${rows.map(l => `<div class="lesson ${l.files.length ? "" : "none"}${at(l) ? " here" : ""}"><h3>${esc(l.name)}</h3>${l.files.length ? `<div class="files">${fileChips(l.files)}</div>` : '<p class="soon">Đang cập nhật</p>'}</div>`).join("")}
         ${extras.map(([k, fs]) => `<div class="lesson extra"><h3>📎 ${esc(k)}</h3><div class="files">${fileChips(fs)}</div></div>`).join("")}</div></details>`;
     }
-    view().innerHTML = `<h1 class="pageT">📘 Bài tập theo chương</h1>${subjGradePicker("#/bai", s, g)}
+    view().innerHTML = `<h1 class="pageT">📘 Bài Học theo chương</h1>${subjGradePicker("#/bai", s, g)}
       <input class="search" type="search" id="baiSearch" placeholder="Tìm bài, chương, dạng…" value="${esc(params().get("q") || "")}">
       <p class="muted sm">Theo SGK ${esc(S.cur?.book || "")} · bài chưa có học liệu sẽ được bổ sung dần.</p>
       <div class="chaps">${html || '<p class="muted">Không tìm thấy bài phù hợp.</p>'}</div>`;
@@ -1464,7 +1465,7 @@
     if (f && f.group && !seeGroup(f)) { view().innerHTML = `<p class="muted">Tài liệu riêng của nhóm <b>${esc(f.group)}</b>. Đăng nhập VIP của nhóm để xem. <a href="#/">Về trang chủ</a></p>`; return; }
     if (!f) { view().innerHTML = `<p class="muted">Không tìm thấy tệp. <a href="#/">Về trang chủ</a></p>`; return; }
     setNav(f.kind === "exam" ? "de" : "bai"); remember(id);
-    const back = f.kind === "exam" ? [["Đề ôn thi", hashWith("#/de", { s: mon(f), ...(lop(f) && { g: f.grade }) })]] : [["Bài tập", hashWith("#/bai", { s: f.subject, g: f.grade })]];
+    const back = f.kind === "exam" ? [["Đề ôn thi", hashWith("#/de", { s: mon(f), ...(lop(f) && { g: f.grade }) })]] : [["Bài Học", hashWith("#/bai", { s: f.subject, g: f.grade })]];
     view().innerHTML = crumbs([...back, [monLop(f), null], ...(f.term === "THPT" ? [] : [f.kind === "exam" ? [TERM_NAME[f.term], null] : [f.chapter, hashWith("#/bai", { s: f.subject, g: f.grade, b: f.id })]])]) +
       `<h1 class="pageT">${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}${countQ(f) ? starBtn(f) : ""}</h1>${f.kind !== "exam" ? `<p class="sub">${esc(f.title)}</p>` : ""}${sibBar(f)}<p class="loading">Đang tải câu hỏi…</p>`;
     // trang có thể bị vẽ lại trong lúc tải (phiên VIP vừa xác nhận, học sinh bấm sang bài khác): lượt cũ dừng, không đụng trang mới
@@ -1496,14 +1497,14 @@
     });
     { let k = 0, z = 0; for (const g of groups) g.no = g.n ? ++k : "x" + ++z; } // dạng chưa có câu không chiếm số thứ tự
     const multi = groups.length >= 2;
-    let body = "", shown = null; const seenH = new Set();
+    let body = "", shown = null, tk = -1; const seenH = new Set();
     for (const [k, it] of plan.entries()) {
-      const n = it.n;
+      const n = it.n; if (n.t === "text") tk++;
       if (multi && it.g && it.g !== shown) { const first = !seenH.has(it.g.no); seenH.add(it.g.no); shown = it.g; body += `<h2 class="dangH" ${first ? `id="dang-${it.g.no}"` : ""} data-d="${it.g.no}"><span class="dn">Dạng ${it.g.no}</span><span class="dt">${esc(it.g.name)}</span><small>${it.g.n} câu</small></h2>`; }
       if (n.t === "h" && k === 0 && f.kind === "exam") continue; // tiêu đề trùng tên đề
       if (n.t === "h") body += `<h${Math.min(n.level + 1, 4)} class="dh">${rich(n.src, f, ctx)}</h${Math.min(n.level + 1, 4)}>`;
-      else if (n.t === "text" && n.cl) { const nos = doc.qs.filter(x => x.cl === n.cl).map(x => x.dno || x.no); body += clusterBox(n.src, nos, f, ctx).replace('<div class="prose cluster"', `<div class="prose cluster"${multi && shown ? ` data-d="${shown.no}"` : ""}`); }
-      else if (n.t === "text") { const h = rich(multi ? it.src : n.src, f, ctx); if (h.replace(/<[^>]+>|\s|&nbsp;/g, "")) body += `<div class="prose"${multi && shown ? ` data-d="${shown.no}"` : ""}>${h}</div>`; }
+      else if (n.t === "text" && n.cl) { const nos = doc.qs.filter(x => x.cl === n.cl).map(x => x.dno || x.no); body += clusterBox(n.src, nos, f, ctx).replace('<div class="prose cluster"', `<div data-k="${tk}" class="prose cluster"${multi && shown ? ` data-d="${shown.no}"` : ""}`); }
+      else if (n.t === "text") { const h = rich(multi ? it.src : n.src, f, ctx); if (h.replace(/<[^>]+>|\s|&nbsp;/g, "")) body += `<div data-k="${tk}" class="prose"${multi && shown ? ` data-d="${shown.no}"` : ""}>${h}</div>`; }
       else body += questionHTML(multi ? { ...n.q, dang: "" } : n.q, f, ctx, "practice").replace('<article class="q"', `<article data-d="${multi && it.g ? it.g.no : ""}" class="q"`);
     }
     const listD = groups.filter(g => g.n); // dạng chưa có câu nào thì không đưa vào danh sách chọn
@@ -1514,6 +1515,7 @@
     for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
     drawFigures(view(), ctx);
     bindPractice(view(), doc, f); if (doc.qs.length) { rateBadges(view(), f); errJump(view(), f); }
+    if (isAdmin()) secTools(view(), f, doc);
     if (isAdmin() && (f.kind === "de" || f.kind === "dang")) for (const t of ppTargets(f, doc)) {
       const b = document.createElement("button"); b.type = "button"; b.className = "btn sm ppBtn" + (t.pp && t.vd ? "" : " miss");
       b.textContent = t.pp && t.vd ? "✏️ Sửa phương pháp" : `✨ AI soạn ${[!t.pp && "phương pháp", !t.vd && "ví dụ"].filter(Boolean).join(" + ")}`;
@@ -3133,6 +3135,69 @@ ${items}`;
     if (c.replace(PPB, "").trim()) return "có chữ nằm ngoài khung phuongphap / vidumau";
     if (need.pp && !/\\begin\{phuongphap\}/.test(c)) return "thiếu khung phuongphap";
     return "";
+  }
+  /* ---------- ADMIN: mã LaTeX, đường dẫn GitHub của từng phần (lý thuyết, phương pháp, ví dụ, câu) ---------- */
+  const SEC = { kienthuc: "Kiến thức", phuongphap: "Phương pháp", vidumau: "Ví dụ mẫu", vd: "Ví dụ", chuy: "Chú ý", emcobiet: "Em có biết", emdahoc: "Em đã học", emcothe: "Em có thể", hoatdong: "Hoạt động", dang: "Dạng" };
+  const ghUrl = (f, doc, a, b) => { const ln = i => doc.text.slice(0, i).split("\n").length; return `https://github.com/${REPO}/blob/${BRANCH}/${f.path.split("/").map(encodeURIComponent).join("/")}?plain=1` + (a == null ? "" : `#L${ln(a)}-L${ln(b)}`); };
+  // các khung \begin{phuongphap}… trong một đoạn: [{ env, a, b }] theo thứ tự xuất hiện
+  function secBlocks(src) {
+    const out = [], re = /\\(begin|end)\{(\w+)\}/g, st = []; let m;
+    while ((m = re.exec(src))) {
+      if (!SEC[m[2]] || /(^|[^\\])%/.test(src.slice(src.lastIndexOf("\n", m.index) + 1, m.index))) continue;
+      if (m[1] === "begin") { const o = { env: m[2], a: m.index, b: 0 }; out.push(o); st.push(o); }
+      else { const o = st.pop(); if (!o || o.env !== m[2]) return []; o.b = re.lastIndex; }
+    }
+    return st.length ? [] : out;
+  }
+  function secBtn(at, f, doc, a, b, title, cls = "") {
+    const x = document.createElement("button"); x.type = "button"; x.className = "btn sm secBtn " + cls; x.textContent = "✏️ Sửa · </> Mã"; x.title = "Lấy mã LaTeX, mở đúng dòng trên GitHub hoặc sửa ngay (chỉ ADMIN thấy)";
+    x.onclick = e => { e.stopPropagation(); secDialog(f, doc, a, b, title); }; at.append(x); return x;
+  }
+  function secTools(root, f, doc) {
+    const bar = document.createElement("div"); bar.className = "ppBar row wrap secBar";
+    bar.innerHTML = `<a class="btn sm" target="_blank" rel="noopener" href="${ghUrl(f, doc)}">🐙 Mở tệp trên GitHub</a><button type="button" class="btn sm">📋 Chép mã cả tệp</button><a class="btn sm" href="#/admin?p=${encodeURIComponent(f.path)}">✏️ Sửa cả tệp</a>`;
+    bar.querySelector("button").onclick = () => copyText(doc.text).then(() => toast("Đã chép mã LaTeX cả tệp."), () => toast("Máy chặn sao chép. Thầy mở tệp trên GitHub để chép."));
+    root.querySelector(".doc").before(bar);
+    let from = 0; const texts = doc.nodes.filter(n => n.t === "text").map(n => { let i = doc.text.indexOf(n.src, from); if (i < 0) i = doc.text.indexOf(n.src); if (i < 0) return null; from = i + n.src.length; return { n, i }; });
+    for (const p of root.querySelectorAll(".doc>.prose[data-k]")) {
+      const t = texts[+p.dataset.k]; if (!t) continue;
+      const { n, i } = t, bl = secBlocks(n.src), hs = [...p.querySelectorAll(".box-h,.dangT")];
+      if (bl.length && bl.length === hs.length) {
+        hs.forEach((h, k) => secBtn(h, f, doc, i + bl[k].a, i + bl[k].b, SEC[bl[k].env], "in"));
+        const lead = n.src.slice(0, bl[0].a); if (lead.replace(/\\\w+|%.*|[{}\s]/g, "").length < 20) continue;
+        const w = document.createElement("div"); w.className = "secTop"; p.prepend(w); secBtn(w, f, doc, i, i + bl[0].a, "Đoạn mở đầu");
+      } else { const w = document.createElement("div"); w.className = "secTop"; p.prepend(w); secBtn(w, f, doc, i, i + n.src.length, n.cl ? "Thông tin chung của đề chùm" : "Đoạn này"); }
+    }
+    for (const c of root.querySelectorAll(".doc .q")) { const q = doc.qs.find(q => String(q.no) === c.dataset.no), ed = c.querySelector(".qedit"); if (!q?.span || !ed) continue; const x = secBtn(c, f, doc, q.span[0], q.span[1], "Câu " + (q.dno || q.no)); x.textContent = "</> Mã"; ed.after(x); }
+  }
+  // lỗi cấu trúc hay gặp khi sửa tay: báo trước khi lưu
+  function secBad(v) {
+    const t = LX.stripComments(v), st = []; let d = 0;
+    for (const m of t.matchAll(/\\(begin|end)\s*\{([^{}]+)\}/g)) if (m[1] === "begin") st.push(m[2]); else if (st.pop() !== m[2]) return `\\end{${m[2]}} không khớp với \\begin`;
+    if (st.length) return `thiếu \\end{${st.pop()}}`;
+    const u = t.replace(/\\[\\{}$]/g, ""); for (const c of u) { if (c === "{") d++; else if (c === "}" && --d < 0) return "thừa dấu }"; }
+    if (d) return "thiếu dấu }"; if ((u.match(/\$/g) || []).length % 2) return "lẻ dấu $"; return "";
+  }
+  function secDialog(f, doc, a, b, title) {
+    const old = doc.text.slice(a, b), d = document.createElement("dialog"); d.className = "examDlg lvDlg ppDlg";
+    d.innerHTML = `<form method="dialog"><h3>✏️ ${esc(title)}</h3><p class="muted sm">${esc(f.path)}</p>
+      <div class="row wrap"><button type="button" class="btn sm secCopy">📋 Chép mã LaTeX</button><a class="btn sm" target="_blank" rel="noopener" href="${ghUrl(f, doc, a, b)}">🐙 Mở đúng dòng trên GitHub</a></div>
+      <p class="sm ppSt" role="status"></p><div class="ppTwo"><textarea spellcheck="false" aria-label="Mã LaTeX"></textarea><div class="prose ppPrev"></div></div>
+      <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary ppSave" disabled>💾 Lưu lên trang</button></div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+    const $s = x => d.querySelector(x), ta = $s("textarea"), st = $s(".ppSt"), sv = $s(".ppSave"); ta.value = old; const base = ta.value; // ô nhập đổi xuống dòng \r\n thành \n
+    const show = () => {
+      const c = { tikz: [] }, box = $s(".ppPrev"), bad = secBad(ta.value), was = secBad(old); // mã cũ vốn đã có lỗi thì không chặn
+      box.innerHTML = LX.parseDoc(ta.value).map(n => n.t === "q" ? questionHTML({ ...n.q, no: "", dno: "" }, f, c, "practice") + (n.q.solution ? `<p><b>Lời giải</b></p><div>${rich(n.q.solution, f, c)}</div>` : "") : n.t === "h" ? `<h3>${rich(n.src, f, c)}</h3>` : rich(n.src, f, c)).join("");
+      lazyTypeset(box); drawFigures(box, c); st.textContent = bad ? "⚠️ Mã có lỗi: " + bad + "." : ""; sv.disabled = !ta.value.trim() || ta.value === base || (!!bad && bad !== was);
+    };
+    let tm; ta.oninput = () => { clearTimeout(tm); sv.disabled = true; tm = setTimeout(show, 400); }; show();
+    $s(".secCopy").onclick = () => copyText(ta.value).then(() => { st.textContent = "✅ Đã chép mã LaTeX."; }, () => { ta.focus(); ta.select(); st.textContent = "Máy chặn sao chép. Thầy bấm Ctrl+C để chép phần đang bôi đen."; });
+    sv.onclick = async () => {
+      sv.disabled = true; ta.readOnly = true; st.textContent = "💾 Đang lưu…";
+      try { await loadAdminJs(); await window.LHMAdmin.saveMany(f.path, [{ old, new: old.includes("\r\n") ? ta.value.replace(/\n/g, "\r\n") : ta.value, at: a }], `Sửa ${title} – ${f.path}`); toast("Đã lưu. Học sinh thấy sau 1–2 phút."); S.docs.delete(f.id); setTimeout(() => { d.close(); location.reload(); }, 900); }
+      catch (e) { st.textContent = "⚠️ Chưa lưu được: " + e.message; sv.disabled = false; ta.readOnly = false; }
+    };
   }
   async function ppDialog(f, doc, t) {
     const q0 = t.qs[0], prev = doc.qs.filter(q => q.span && q.span[1] <= q0.span[0]).pop(), from = prev ? prev.span[1] : 0, zone = doc.text.slice(from, q0.span[0]);
