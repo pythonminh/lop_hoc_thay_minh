@@ -913,7 +913,12 @@ dialog label.pickBy[hidden]{display:none}
 .goHead #goFloat{top:11px;bottom:auto;background:#ffffff1a;border-color:#ffffff40;box-shadow:none}.goHead #goFloat :is(a,button){color:#fff;height:34px;font-size:14px;max-width:150px;overflow:hidden}.goHead #goFloat button{border-color:#ffffff40}.goHead #goFloat span{display:inline;white-space:pre}.goHead #goFloat :is(a,button):hover{background:#ffffff26}
 .goC{display:none}.goOff:not(.goHead) .goC,.goOff.fsOn .goC{display:inline-flex;align-items:center;font-weight:700;color:var(--navy);text-decoration:none;white-space:nowrap;border-color:#9db7d5}.goC:disabled{display:none!important}
 .goBar .btn{min-height:36px;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.goBar .btn:disabled{opacity:.45;cursor:default}
-.sibBar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.sibBar .fileChip[aria-current]{outline:2px solid currentColor;font-weight:700}
+.sibBar{margin:8px 0 12px}.files.grp{display:block}
+.gTab{display:flex;gap:6px;flex-wrap:wrap}.gTab .fileChip{padding:6px 9px;gap:4px;cursor:pointer;font:inherit;flex:none}.gTab em{font-style:normal}.gTab i{font-style:normal;font-size:12px;transition:transform .15s}.gTab [aria-expanded=true] i{transform:rotate(180deg)}
+.gTab .has{outline:2px solid currentColor;font-weight:700}.gTab [aria-expanded=true]{box-shadow:0 0 0 3px #2563eb33}
+.gIt{display:flex;flex-wrap:wrap;gap:8px}.gIt[hidden]{display:none}.gTab~.gIt{margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+@media(max-width:700px){.gTab{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px;gap:6px}.gTab .fileChip{padding:6px 9px;font-size:13.5px;gap:3px}.gTab em,.gTab .fileChip>:not(span,i){display:none}.gTab::-webkit-scrollbar{display:none}.gTab~.gIt{flex-direction:column}}
+.sibBar .fileChip[aria-current]{outline:2px solid currentColor;font-weight:700}
 .lesson.here{outline:2px solid #2563eb;outline-offset:2px}
 @media print{#goFloat,.goBar,.sibBar{display:none}}
 

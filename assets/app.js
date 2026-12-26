@@ -310,6 +310,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["181", "26/12/2026", ["Mỗi bài chỉ còn một hàng nút: Lý thuyết, Phương pháp, Bài tập, Theo dạng, Đề ôn; bấm vào nhóm để mở danh sách"]],
     ["180", "26/12/2026", ["Bỏ khung quanh lời giải; ADMIN có nút AI viết lại lời giải ở từng ví dụ và từng câu, xem trước rồi mới lưu"]],
     ["179", "26/12/2026", ["Ví dụ mẫu nổi bật: mỗi ví dụ một khối, nhãn Ví dụ và Lời giải tô màu, cả trong trang dạng bài"]],
     ["178", "26/12/2026", ["Hai nút Quay lại, lên Chương gọn hơn: nằm trong thanh đầu trang (máy tính) hoặc nút nhỏ góc dưới (điện thoại), không che bài"]],
@@ -1199,6 +1200,27 @@
   const fileChips = fs => fs.sort((a, b) => (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9) || coll.compare(a.path, b.path) || coll.compare(a.title, b.title))
     .map(f => `<a class="fileChip k-${f.kind}" href="#/f/${f.id}"><span>${esc(f.title)}</span>${countQ(f) ? `<small>${countQ(f)} câu</small>` : ""}${countQ(f) ? progBadge(f, true) : ""}</a>`).join("");
 
+  // học liệu của một bài gom thành nhóm trên MỘT hàng; nhóm nhiều mục bấm mới mở danh sách, nhóm một mục thì vào thẳng
+  const GRP = [["lt", "<em>📘 </em>Lý thuyết"], ["pp", "<em>💡 </em>Phương pháp"], ["bt", "<em>✏️ </em>Bài tập"], ["dang", "<em>🧩 </em>Theo dạng"], ["on", "<em>📝 </em>Đề ôn"], ["kh", "Kế hoạch"], ["khac", "Khác"]];
+  const grpOf = f => f.kind === "de" ? (/^\s*(ôn tập|đề)(?=\s|$)/i.test(f.title) ? "on" : "bt") : GRP.some(g => g[0] === f.kind) ? f.kind : "khac";
+  let grpN = 0;
+  function groupChips(fs, cur, q0 = "") { // q0: chữ đang tìm, nhóm có mục khớp thì mở sẵn
+    const m = new Map(); for (const f of fs) { const g = grpOf(f); (m.get(g) || m.set(g, []).get(g)).push(f); }
+    const mark = h => cur ? h.replace(`href="#/f/${cur}"`, `href="#/f/${cur}" aria-current="page"`) : h;
+    if (m.size < 2) return `<div class="gIt">${mark(fileChips(fs))}</div>`;
+    const id = "g" + ++grpN + "-", gs = GRP.filter(g => m.has(g[0])), op = q0 ? gs.map(g => g[0]).find(k => m.get(k).length > 1 && m.get(k).some(f => fold(f.title).includes(q0))) : "";
+    return `<div class="gTab">${gs.map(([k, name]) => {
+      const a = m.get(k), n = a.reduce((s, f) => s + (countQ(f) || 0), 0), on = a.some(f => f.id === cur), q = n ? `<small>${n} câu</small>` : "";
+      return a.length === 1 ? `<a class="fileChip k-${a[0].kind}" href="#/f/${a[0].id}"${on ? ' aria-current="page"' : ""} title="${esc(a[0].title)}"><span>${name}</span>${q}${n ? progBadge(a[0], true) : ""}</a>`
+        : `<button type="button" class="fileChip k-${a[0].kind}${on ? " has" : ""}" data-gt="${id + k}" title="${a.length} mục, bấm để mở danh sách" aria-expanded="${op === k}" aria-controls="${id + k}"><span>${name}</span><small>${n ? n + " câu" : a.length + " mục"}</small><i>▾</i></button>`;
+    }).join("")}</div>${gs.filter(g => m.get(g[0]).length > 1).map(([k]) => `<div class="gIt" id="${id + k}"${op === k ? "" : " hidden"}>${mark(fileChips(m.get(k))).replace(/<span>Dạng:\s*/g, "<span>")}</div>`).join("")}`;
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest?.("[data-gt]"); if (!b) return;
+    const open = b.getAttribute("aria-expanded") !== "true"; // mở nhóm này thì đóng nhóm kia
+    for (const x of b.parentNode.querySelectorAll("[data-gt]")) { const on = open && x === b; x.setAttribute("aria-expanded", on); document.getElementById(x.dataset.gt).hidden = !on; }
+  });
+
   /* ---------- quay lại trang vừa xem, lên mục cao hơn, học liệu cùng bài ---------- */
   const HIST = [];
   const lessonOf = f => { for (const c of outline(f.subject, f.grade, files().filter(x => x.kind !== "exam" && x.subject === f.subject && x.grade === f.grade))) { const l = c.lessons.find(x => x.files.some(y => y.id === f.id)); if (l) return { c, l }; if ([...c.extra.values()].flat().some(y => y.id === f.id)) return { c, l: null }; } return null; };
@@ -1226,7 +1248,7 @@
   }
   function sibBar(f) {
     const at = f.kind !== "exam" && lessonOf(f); if (!at || !at.l || at.l.files.length < 2) return "";
-    return `<nav class="sibBar" aria-label="Học liệu của bài này">${fileChips(at.l.files).replace(`href="#/f/${f.id}"`, 'aria-current="page"')}</nav>`;
+    return `<nav class="sibBar" aria-label="Học liệu của bài này">${groupChips(at.l.files, f.id)}</nav>`;
   }
 
   function pageBai() {
@@ -1244,7 +1266,7 @@
       const nq = [...c.lessons.flatMap(l => l.files), ...[...c.extra.values()].flat()].reduce((a, f) => a + countQ(f), 0);
       const at = l => goId && l.files.some(f => f.id === goId), here = rows.some(at) || (goId && extras.some(([, fs]) => at({ files: fs })));
       html += `<details class="chap ${have || c.extra.size ? "" : "empty"}${here ? " here" : ""}" ${q || here ? "open" : ""}><summary><b>${esc(c.name)}</b><small>${c.lessons.length ? `${have}/${c.lessons.length} bài có học liệu` : ""}${nq ? ` · ${nq} câu` : ""}</small></summary><div class="lessons">
-        ${rows.map(l => `<div class="lesson ${l.files.length ? "" : "none"}${at(l) ? " here" : ""}"><h3>${esc(l.name)}</h3>${l.files.length ? `<div class="files">${fileChips(l.files)}</div>` : '<p class="soon">Đang cập nhật</p>'}</div>`).join("")}
+        ${rows.map(l => `<div class="lesson ${l.files.length ? "" : "none"}${at(l) ? " here" : ""}"><h3>${esc(l.name)}</h3>${l.files.length ? `<div class="files grp">${groupChips(l.files, "", q)}</div>` : '<p class="soon">Đang cập nhật</p>'}</div>`).join("")}
         ${extras.map(([k, fs]) => `<div class="lesson extra"><h3>📎 ${esc(k)}</h3><div class="files">${fileChips(fs)}</div></div>`).join("")}</div></details>`;
     }
     view().innerHTML = `<h1 class="pageT">📘 Bài Học theo chương</h1>${subjGradePicker("#/bai", s, g)}
@@ -1484,7 +1506,7 @@
     view().innerHTML = crumbs([...back, [monLop(f), null], ...(f.term === "THPT" ? [] : [f.kind === "exam" ? [TERM_NAME[f.term], null] : [f.chapter, hashWith("#/bai", { s: f.subject, g: f.grade, b: f.id })]])]) +
       `<h1 class="pageT">${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}${countQ(f) ? starBtn(f) : ""}</h1>${f.kind !== "exam" ? `<p class="sub">${esc(f.title)}</p>` : ""}${sibBar(f)}<p class="loading">Đang tải câu hỏi…</p>`;
     // trang có thể bị vẽ lại trong lúc tải (phiên VIP vừa xác nhận, học sinh bấm sang bài khác): lượt cũ dừng, không đụng trang mới
-    const ld = view().querySelector(".loading");
+    const ld = view().querySelector(".loading"), gt = view().querySelector(".sibBar .gTab"), gc = gt?.querySelector(".has,[aria-current]"); if (gc) gt.scrollLeft = gc.offsetLeft - gt.offsetLeft - 40; // điện thoại: kéo tới nhóm đang xem
     let doc; try { doc = await loadDoc(f); } catch (e) { ld.textContent = e.message; return; }
     if (!ld.isConnected) return;
     if (location.hash.split("?")[0] !== "#/f/" + id) return;
