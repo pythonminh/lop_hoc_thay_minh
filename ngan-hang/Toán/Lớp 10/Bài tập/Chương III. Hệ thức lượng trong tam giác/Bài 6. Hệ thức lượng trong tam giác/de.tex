@@ -10,14 +10,17 @@
 Khi phân tích các tính chất của hàm số, hãy nhận xét các phát biểu sau:
 \choiceTF
 {Hàm số $y = \sin x$ là hàm số chẵn.}
-{Hàm số $y = \sqrt{x}$ đồng biến trên tập xác định của nó.}
-{Nếu hàm số $y=f(x)$ liên tục trên đoạn $[a,b]$ và $f(a)f(b) < 0$ thì phương trình $f(x)=0$ có ít nhất một nghiệm trên khoảng $(a,b)$.}
-{Hàm số $y = \frac{1}{x}$ có tiệm cận đứng là trục $Oy$ và tiệm cận ngang là trục $Ox$.}
-\loigiai
-a) Sai. Hàm số $y = \sin x$ là hàm số lẻ vì $\sin(-x) = -\sin x$ với mọi $x \in \mathbb{R}$.
-b) Đúng. Tập xác định của hàm số $y = \sqrt{x}$ là $[0, +\infty)$. Với mọi $x_1, x_2 \in [0, +\infty)$ mà $x_1 < x_2$, ta có $\sqrt{x_1} < \sqrt{x_2}$, nên hàm số đồng biến.
-c) Đúng. Đây là nội dung của định lý giá trị trung gian (định lý Bolzano) cho hàm số liên tục.
-d) Đúng. Ta có $\lim_{x \to 0^+} \frac{1}{x} = +\infty$ và $\lim_{x \to 0^-} \frac{1}{x} = -\infty$, nên đường thẳng $x=0$ (trục $Oy$) là tiệm cận đứng. Ta có $\lim_{x \to +\infty} \frac{1}{x} = 0$ và $\lim_{x \to -\infty} \frac{1}{x} = 0$, nên đường thẳng $y=0$ (trục $Ox$) là tiệm cận ngang.
+{\True Hàm số $y = \sqrt{x}$ đồng biến trên tập xác định của nó.}
+{\True Nếu hàm số $y=f(x)$ liên tục trên đoạn $[a,b]$ và $f(a)f(b) < 0$ thì phương trình $f(x)=0$ có ít nhất một nghiệm trên khoảng $(a,b)$.}
+{\True Hàm số $y = \frac{1}{x}$ có tiệm cận đứng là trục $Oy$ và tiệm cận ngang là trục $Ox$.}
+\loigiai{
+\begin{itemchoice}
+\item $\sin(-x)=-\sin x$ với mọi $x$ nên $y=\sin x$ là hàm số lẻ. Mệnh đề sai.
+\item Với $0\le x_1\lt x_2$ thì $\sqrt{x_1}\lt \sqrt{x_2}$ nên hàm số đồng biến trên $[0;+\infty)$. Mệnh đề đúng.
+\item Đây là hệ quả của tính chất hàm số liên tục trên đoạn. Mệnh đề đúng.
+\item $\lim\limits_{x\to0^+}\dfrac1x=+\infty$ nên $Oy$ là tiệm cận đứng; $\lim\limits_{x\to\pm\infty}\dfrac1x=0$ nên $Ox$ là tiệm cận ngang. Mệnh đề đúng.
+\end{itemchoice}
+}
 \end{ex}
 
 \dangbt{Chưa phân dạng}

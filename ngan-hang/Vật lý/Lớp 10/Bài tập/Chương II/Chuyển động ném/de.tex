@@ -773,23 +773,37 @@ Chuyển động rơi tự do:Vật chỉ chịu tác dụng của trọng lực
 
 
 \begin{ex}
- Quả bóng A được thả rờ tự do, cùng lúc ném quả bóng B với tốc độ $15 \mathrm{~m} / \mathrm{s}$ theo phương ngang cùng độ cao $h=10 \mathrm{~m}$. Cho $g=10 \mathrm{~m} / \mathrm{s}^2$ thì:
+ Quả bóng A được thả rơi tự do, cùng lúc ném quả bóng B với tốc độ $15 \mathrm{~m} / \mathrm{s}$ theo phương ngang cùng độ cao $h=10 \mathrm{~m}$. Cho $g=10 \mathrm{~m} / \mathrm{s}^2$ thì:
  \choiceTF[t]
 	{ Thời gian rơi theo phương thẳng đứng của quả bóng A nhỏ hơn thời gian của quả bóng B}
 	{Tốc độ chạm đất của hai quả bóng là như nhau}
 	{Thời gian rơi của quả bóng B là 1 s}
 	{\True Tầm ném xa của quả bóng B là $L=15 \sqrt{2} \mathrm{~m}$}
-	\loigiai{}
+	\loigiai{
+\begin{itemchoice}
+\item Thời gian rơi chỉ phụ thuộc $h$ và $g$: $t=\sqrt{\dfrac{2h}{g}}$ $=\sqrt2\ \mathrm{s}$ cho cả hai quả bóng. Mệnh đề sai.
+\item $v_A=\sqrt{2gh}$ $=10\sqrt2$ $\approx14{,}1\ \mathrm{m/s}$; $v_B=\sqrt{v_0^2+2gh}$ $=\sqrt{225+200}$ $\approx20{,}6\ \mathrm{m/s}$. Mệnh đề sai.
+\item $t_B=\sqrt{\dfrac{2\cdot10}{10}}$ $=\sqrt2$ $\approx1{,}41\ \mathrm{s}$. Mệnh đề sai.
+\item $L=v_0t$ $=15\sqrt2\ \mathrm{m}$. Mệnh đề đúng.
+\end{itemchoice}
+}
 	\end{ex}
 	
 \begin{ex}
 Một chiếc máy bay muốn thả hàng tiếp tế cho những người leo núi đang bị cô lập. Máy bay đang bay ở độ cao 235 m so với vị trí đứng của những người leo núi với tốc độ $250 \mathrm{~km} / \mathrm{h}$ theo phương ngang. Lấy $g=$ $9,8 \mathrm{~m} / \mathrm{s}^2$ và bỏ qua lực cản của không khí
 \choiceTF[t]
 	{\True Người quan sát đứng trên núi nhìn thấy quỹ đạo của gói hàng là một phần của Parabol}
-	{Người quan sát đứng trên máy bay nhìn thấy quỹ đạo của vật là một đường thẳng đứng}
+	{\True Người quan sát đứng trên máy bay nhìn thấy quỹ đạo của vật là một đường thẳng đứng}
 	{Thời gian rơi của gói hàng là $4,9 \mathrm{~s}$}
 	{\True Để người nhận được hàng tiếp tế, máy bay phải thả hàng cách người một khoảng 480,9 m}
-	\loigiai{}
+	\loigiai{
+\begin{itemchoice}
+\item So với mặt đất, gói hàng có vận tốc ban đầu theo phương ngang nên quỹ đạo là một nhánh parabol. Mệnh đề đúng.
+\item Gói hàng và máy bay có cùng vận tốc theo phương ngang. Bỏ qua lực cản, người trên máy bay thấy gói hàng rơi thẳng đứng. Mệnh đề đúng.
+\item $t=\sqrt{\dfrac{2h}{g}}=\sqrt{\dfrac{2\cdot235}{9{,}8}}\approx6{,}93\ \mathrm{s}$. Mệnh đề sai.
+\item $250\ \mathrm{km/h}\approx69{,}44\ \mathrm{m/s}$; $L=v_0t\approx69{,}44\cdot6{,}925\approx480{,}9\ \mathrm{m}$. Mệnh đề đúng.
+\end{itemchoice}
+}
 	\end{ex}
 	
 	
@@ -798,10 +812,18 @@ Một chiếc máy bay muốn thả hàng tiếp tế cho những người leo n
 			Một máy bay đang bay theo phương ngang với vận tốc $v_0 = 200 m/s$ ở độ cao $h = 1000 m$ thì thả một gói hàng cứu trợ xuống một vùng bị thiên tai. Lấy $g = 10 m/s^2$. Bỏ qua sức cản của không khí.
 			\choiceTF
 				{\True Thời gian gói hàng rơi là: $t=14,14 s$}
-				{ Tầm bay xa của gói hàng là: $ 1828 m$}
-				{ Vận tốc theo phương ngang: $v_x=200 m/s$}
-				{ Vận tốc khi chạm đất: $v =  300 m/s$	}
-		\end{ex}
+				{Tầm bay xa của gói hàng là: $ 1828 m$}
+				{\True Vận tốc theo phương ngang: $v_x=200 m/s$}
+				{Vận tốc khi chạm đất: $v =  300 m/s$}
+\loigiai{
+\begin{itemchoice}
+\item $t=\sqrt{\dfrac{2h}{g}}$ $=\sqrt{\dfrac{2\cdot1000}{10}}$ $\approx14{,}14\ \mathrm{s}$. Mệnh đề đúng.
+\item $L=v_0t$ $=200\cdot14{,}14$ $\approx2828\ \mathrm{m}$. Mệnh đề sai.
+\item Bỏ qua sức cản không khí nên theo phương ngang vật chuyển động đều: $v_x=v_0$ $=200\ \mathrm{m/s}$. Mệnh đề đúng.
+\item $v=\sqrt{v_0^2+2gh}$ $=\sqrt{200^2+2\cdot10\cdot1000}$ $\approx244{,}9\ \mathrm{m/s}$. Mệnh đề sai.
+\end{itemchoice}
+}
+\end{ex}
 		\loigiai{}
 \Closesolutionfile{ansbook}
 \Closesolutionfile{ans}
@@ -857,7 +879,11 @@ Một chiếc máy bay muốn thả hàng tiếp tế cho những người leo n
 	\begin{bt}[H]
 		Một quả bóng được ném theo phương ngang với vận tốc đầu $v_0=20\mathrm{m} / s$ từ độ cao 45 m và rơi xuống đất sau 3 giây. Hỏi tầm bay xa (theo phương ngang) của quả bóng bằng bao nhiêu? Lấy $g=10\mathrm{m} / s^2$ và bỏ qua sức cản của không khí. 
 		\shortans{ 60} 
-		\loigiai{}
+		\loigiai{
+Thời gian rơi: $t=\sqrt{\dfrac{2h}{g}}=\sqrt{\dfrac{2\cdot45}{10}}=3\ \mathrm{s}$.
+
+Tầm bay xa: $L=v_0t=20\cdot3=60\ \mathrm{m}$.
+}
 	\end{bt}
 	%%%=============================%%%
 	

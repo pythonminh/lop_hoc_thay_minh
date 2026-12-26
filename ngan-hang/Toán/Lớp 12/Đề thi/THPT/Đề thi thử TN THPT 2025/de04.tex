@@ -12,8 +12,8 @@
 	{$(2; +\infty)$}
 	{\True $(-1; 2)$}
 	\loigiai{
-	
-	}
+Theo bảng biến thiên, $f'(x)\gt 0$ trên khoảng $(-1;2)$ nên hàm số đồng biến trên khoảng $(-1;2)$.
+}
 \end{ex}
 \begin{ex}
 % Mức: NB
@@ -332,28 +332,46 @@ Bước thứ năm: Vợ rót 1/6 nước trong ly cho chồng & $\dfrac{3}{5}-\
 \begin{ex}
 % Mức: VDC
 	Cho tập hợp $X=\{3; 4; 5; 6\}$ và Y là tập hợp tất cả số tự nhiên có 2025 chữ số lấy từ X. Chọn ngẫu nhiên một số trong tập Y, biết rằng xác suất để số đó chia hết cho 3 bằng $\dfrac{1}{3}\left(\dfrac{1}{2^{a}}+b \right)$, trong đó $a, b$ là các số nguyên dương. Tính giá trị $a-18b$.
-	Gọi $A_{n}, B_{n}$ là tập con của $Y$ gồm các số có $n$ chữ số với $A_{n}$ là tập các số chia hết cho 3 và $B_{n}$ là tập các số không chia hết cho 3.
-	$\bullet$ Với mỗi số thuộc $A_{n}$ có hai cách thêm vào cuối một chữ số 3 hoặc 6 để được $A_{n+1}$ và hai cách thêm vào cuối chữ số 4 hoặc chữ số 5 để được $B_{n+1}$.
-	$\bullet$ Ví dụ: $36\in A_{2}$, nếu ta thêm 3 hoặc 6 vào sau nó thì được 363 hoặc 366 đều thuộc $A_{3}$.
-	$\bullet$ Ví dụ: $36\in A_{2}$, nếu ta thêm 4 hoặc 5 vào sau nó thì được 364 hoặc 365 đều thuộc $B_{3}$.
-	$\bullet$ Với mỗi số thuộc $B_{n}$ có một cách thêm vào cuối một chữ số 4 (hoặc chữ số 5) để được $A_{n+1}$ và có ba cách thêm một số để được $B_{n+1}$.
-	$\bullet$ Ví dụ: $34\in B_{2}$, nếu ta thêm 5 vào sau nó thì được 345 thuộc $A_{3}$.
-	$\bullet$ Ví dụ: $34\in B_{2}$, nếu ta thêm 3 hoặc 4 hoặc 6 vào sau nó thì được 343 hoặc 344 hoặc 346 đều thuộc $B_{3}$.
-	Do đó ta có: $\left\{\begin{array}{l}|A_{n+1}|=2|A_{n}|+|B_{n}|\\ B_{n+1}|=2|A_{n}|+3|B_{n}|\end{array} \right.\Leftrightarrow \left\{\begin{array}{l}|B_{n}|=|A_{n+1}|-2|A_{n}| (1)\\ B_{n+1}|=2|A_{n}|+3|B_{n}| (2)\end{array} \right.$.
-	Thay (1) vào (2), ta được: $|B_{n+1}|=2|A_{n}|+3(|A_{n+1}|-2|A_{n}|)=3|A_{n+1}|-4|A_{n}| (3)$.
-	Từ (1) suy ra $|B_{n+1}|=|A_{n+2}|-2|A_{n+1}|$ (4).
-	Thay (4) vào (3) suy ra $3|A_{n+1}|-4|A_{n}|$ $=|A_{n+2}|-2|A_{n+1}|\Rightarrow \boxed{|A_{n+2}|=5|A_{n+1}|-4|A_{n}|}$.
-	Do đó $\boxed{|A_{n}|=5|A_{n-1}|-4|A_{n-2}|}$. Xét phương trình đặc trưng $t^{2}=5t-4\Leftrightarrow t=1\vee t=4$.
-	Phương trình (*) có nghiệm dạng $|A_{n}|=a\cdot 1^{n}+b\cdot 4^{n}\Leftrightarrow \boxed{|A_{n}|=a+b\cdot 4^{n}}$ (a, b là các tham số).
-	$\bullet$ $A_{1}=\{3; 6\}\Rightarrow |A_{1}|=2$ $\Rightarrow a+4b=2 (5)$.
-	$\bullet$ $A_{2}=\{36; 63; 33; 66; 45; 54\}\Rightarrow |A_{2}|=6\Rightarrow a+16b=6 (6)$.
-	Từ (5) và (6) ta có $a=\dfrac{2}{3}; b=\dfrac{1}{3}$ hay $|A_{n}|=\dfrac{2}{3}+\dfrac{1}{3}\cdot 4^{n}=\dfrac{2+4^{n}}{3}$. Do đó $\boxed{|A_{2025}|=\dfrac{2+4^{2025}}{3}}$.
-	Xác suất để số đó chia hết cho 3 từ tập Y là: $\dfrac{2+4^{2025}}{3}\times \dfrac{1}{4^{2025}}=\dfrac{1}{3}\times \dfrac{2+4^{2025}}{4^{2025}}=\dfrac{1}{3}\times \left(\dfrac{2}{2^{4050}}+1 \right)=\dfrac{1}{3}\times \left(\dfrac{1}{2^{4049}}+1 \right)=\dfrac{1}{3}\left(\dfrac{1}{2^{a}}+b \right)$.
-	Do đó $a=4 049, b=1\Rightarrow \boxed{a-18b=4 031}$.
-	\shortans[oly]{$4031$}
+\shortans[oly]{$4031$}
 	\loigiai{
-	
-	}
+Gọi $A_{n}, B_{n}$ là tập con của $Y$ gồm các số có $n$ chữ số với $A_{n}$ là tập các số chia hết cho 3 và $B_{n}$ là tập các số không chia hết cho 3.
+
+Với mỗi số thuộc $A_{n}$ có hai cách thêm vào cuối một chữ số 3 hoặc 6 để được $A_{n+1}$ và hai cách thêm vào cuối chữ số 4 hoặc chữ số 5 để được $B_{n+1}$.
+
+Ví dụ: $36\in A_{2}$, nếu ta thêm 3 hoặc 6 vào sau nó thì được 363 hoặc 366 đều thuộc $A_{3}$.
+
+Ví dụ: $36\in A_{2}$, nếu ta thêm 4 hoặc 5 vào sau nó thì được 364 hoặc 365 đều thuộc $B_{3}$.
+
+Với mỗi số thuộc $B_{n}$ có một cách thêm vào cuối một chữ số 4 (hoặc chữ số 5) để được $A_{n+1}$ và có ba cách thêm một số để được $B_{n+1}$.
+
+Ví dụ: $34\in B_{2}$, nếu ta thêm 5 vào sau nó thì được 345 thuộc $A_{3}$.
+
+Ví dụ: $34\in B_{2}$, nếu ta thêm 3 hoặc 4 hoặc 6 vào sau nó thì được 343 hoặc 344 hoặc 346 đều thuộc $B_{3}$.
+
+Do đó ta có: $\left\{\begin{array}{l}|A_{n+1}|=2|A_{n}|+|B_{n}|\\ |B_{n+1}|=2|A_{n}|+3|B_{n}|\end{array} \right.$
+
+$\Leftrightarrow \left\{\begin{array}{l}|B_{n}|=|A_{n+1}|-2|A_{n}| (1)\\ |B_{n+1}|=2|A_{n}|+3|B_{n}| (2)\end{array} \right.$.
+
+Thay (1) vào (2), ta được: $|B_{n+1}|=2|A_{n}|+3(|A_{n+1}|-2|A_{n}|)$ $=3|A_{n+1}|-4|A_{n}| (3)$.
+
+Từ (1) suy ra $|B_{n+1}|=|A_{n+2}|-2|A_{n+1}|$ (4).
+
+Thay (4) vào (3) suy ra $3|A_{n+1}|-4|A_{n}|$ $=|A_{n+2}|-2|A_{n+1}|$ $\Rightarrow \boxed{|A_{n+2}|=5|A_{n+1}|-4|A_{n}|}$.
+
+Do đó $\boxed{|A_{n}|=5|A_{n-1}|-4|A_{n-2}|}$. Xét phương trình đặc trưng $t^{2}=5t-4$ $\Leftrightarrow t=1$ hoặc $t=4$.
+
+Dãy số có công thức dạng $|A_{n}|=a\cdot 1^{n}+b\cdot 4^{n}$, tức $\boxed{|A_{n}|=a+b\cdot 4^{n}}$ (a, b là các tham số).
+
+$A_{1}=\{3; 6\}$ $\Rightarrow |A_{1}|=2$ $\Rightarrow a+4b=2 (5)$.
+
+$A_{2}=\{36; 63; 33; 66; 45; 54\}$ $\Rightarrow |A_{2}|=6$ $\Rightarrow a+16b=6 (6)$.
+
+Từ (5) và (6) ta có $a=\dfrac{2}{3}$; $b=\dfrac{1}{3}$ hay $|A_{n}|=\dfrac{2}{3}+\dfrac{1}{3}\cdot 4^{n}$ $=\dfrac{2+4^{n}}{3}$. Do đó $\boxed{|A_{2025}|=\dfrac{2+4^{2025}}{3}}$.
+
+Xác suất để số đó chia hết cho 3 từ tập Y là: $\dfrac{2+4^{2025}}{3}\times \dfrac{1}{4^{2025}}=\dfrac{1}{3}\times \dfrac{2+4^{2025}}{4^{2025}}$ $=\dfrac{1}{3}\times \left(\dfrac{2}{2^{4050}}+1 \right)$ $=\dfrac{1}{3}\times \left(\dfrac{1}{2^{4049}}+1 \right)$ $=\dfrac{1}{3}\left(\dfrac{1}{2^{a}}+b \right)$.
+
+Do đó $a=4\,049$, $b=1$ $\Rightarrow \boxed{a-18b=4\,031}$.
+}
 \end{ex}
 \begin{ex}
 % Mức: VDC

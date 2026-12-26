@@ -309,6 +309,7 @@
     prose.append(out);
   }
   const NEWS = [
+    ["174", "26/12/2026", ["Viết lời giải cho 371 câu Toán 10, Toán 12, Vật lí 10, 11, 12 trước đây chưa có; sửa đáp án và hình một số câu"]],
     ["173", "26/12/2026", ["Trang lý thuyết, phương pháp trình bày lại: chữ to, mỗi ví dụ một khối, lời giải tách riêng; soạn lại lý thuyết Vật lý 10 Bài 23 đến 27. Bỏ 1086 câu trùng, viết lại 433 lời giải chung chung"]],
     ["172", "26/12/2026", ["Vật lý 11 Bài 8 đến 11: viết lại 144 câu trả lời ngắn bị lặp, có lời giải đầy đủ; sửa 3 đáp án sai"]],
     ["171", "26/12/2026", ["Thêm phương pháp bổ sung: Toán 10 Bài 3, Toán 11 Bài 1, Vật lý 10 Bài 3, Vật lý 11 Bài 3, Vật lý 12 Bài 1, 2, 14"]],
