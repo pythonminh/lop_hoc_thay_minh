@@ -52,6 +52,36 @@
     A.reveal(c, k === 1 ? { ...q, solution: "" } : q, f);
   }
 
+  /* ---------- bảng điểm Excel (.xlsx thật, không phụ thuộc dấu ; hay , của máy) ---------- */
+  function scoreSheet(qs, R, f, o) {
+    const X = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])).replace(/[\u0000-\u001f]/g, " ");
+    const col = n => { let t = ""; for (n++; n; n = (n - 1) / 26 | 0) t = String.fromCharCode(65 + (n - 1) % 26) + t; return t; };
+    const Q = qs.filter(q => q.type !== "TL"), F = 6, L = F + Q.length, SH = { TN: "TN", DS: "ĐS", TLN: "TLN" };
+    const rows = [], put = (h, cells) => rows.push(`<row r="${rows.length + 1}" ht="${h}" customHeight="1">${cells.map(([v, s], i) => { const r = `r="${col(i)}${rows.length + 1}" s="${s}"`; return v === "" || v == null ? `<c ${r}/>` : typeof v === "number" ? `<c ${r}><v>${v}</v></c>` : `<c ${r} t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`; }).join("")}</row>`);
+    // kiểu ô: 1 tiêu đề, 2 ghi chú, 3 đầu cột, 4 số giữa, 5 tên, 6 điểm, 7 đúng, 8 sai, 9 đúng một phần, 10 chưa làm/bỏ qua, 11 đáp án, 12 %, 13 nhãn đáp án/%, 14 đã trả lời, câu không chấm
+    put(26, [[o.t, 1]]);
+    put(18, [[`Phòng ${o.code} · ${new Date().toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" })} · ${R.length} em · Xanh: đúng, vàng: đúng một phần, đỏ: sai, –: bỏ qua, ô trống: chưa làm`, 2]]);
+    put(22, [["Hạng", 3], ["Họ và tên", 3], ["Điểm", 3], ["Đúng", 3], ["Đã làm", 3], ["Tổng câu", 3], ...Q.map(q => [`${SH[q.type]} ${partNo(qs, qs.indexOf(q))}`, 3])]);
+    const key = q => mark(q, SKIP, f).m ? q.type === "TN" ? "ABCD"[q.answer] : q.type === "DS" ? q.answer.map(x => x ? "Đ" : "S").join("") : String(q.answer).replace(/\{,\}/g, ",").replace(/[${}]/g, "") : "";
+    put(20, [["", 13], ["Đáp án", 13], ...Array(4).fill(["", 13]), ...Q.map(q => [key(q), 11])]);
+    R.forEach(r => put(20, [[R.findIndex(z => Math.abs(z.p - r.p) < 1e-9) + 1, 4], [r.who, 5], [r.s, 6], [r.ok, 4], [r.n, 4], [r.auto, 4],
+      ...Q.map(q => { const v = r.a[q.no], m = mark(q, v, f); return v === undefined ? ["", 10] : v === SKIP ? ["–", 10] : [show(q, v), m.ok == null ? 14 : m.ok ? 7 : m.p > 0 ? 9 : 8]; })]));
+    const avg = R.length ? Math.round(R.reduce((a, r) => a + r.s, 0) / R.length * 10) / 10 : "";
+    put(20, [["", 13], ["Cả lớp: điểm TB, % đúng", 13], [avg, 15], ...Array(3).fill(["", 13]), ...Q.map(q => { const v = R.map(r => r.a[q.no]).filter(x => x !== undefined); return [v.length && mark(q, SKIP, f).m ? v.filter(x => mark(q, x, f).ok).length / v.length : "", 12]; })]);
+    const wide = q => q.type === "TLN" ? 8.5 : q.type === "DS" ? 8 : 6.5, W = [7, Math.min(36, Math.max(26, ...R.map(r => r.who.length + 3))), 8, 8, 9, 10, ...Q.map(wide)], end = col(L - 1), N = rows.length;
+    const font = (sz, c, b) => `<font>${b ? "<b/>" : ""}<sz val="${sz}"/><color rgb="FF${c}"/><name val="Calibri"/></font>`, fill = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/></patternFill></fill>`;
+    const xf = (fo, fi, bo, al, nf = 0) => `<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${al}" vertical="center"/></xf>`;
+    const styles = `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.0"/></numFmts><fonts count="9">${font(11, "1F2937")}${font(15, "14365C", 1)}${font(10, "64748B")}${font(11, "FFFFFF", 1)}${font(12, "14365C", 1)}${font(11, "166534", 1)}${font(11, "B42318", 1)}${font(11, "92600A", 1)}${font(11, "14365C", 1)}</fonts><fills count="9"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill("14365C")}${fill("DCFCE7")}${fill("FEE4E2")}${fill("FEF3C7")}${fill("F1F5F9")}${fill("E0ECFA")}${fill("FFF8DB")}</fills><borders count="2"><border/><border>${["left", "right", "top", "bottom"].map(b => `<${b} style="thin"><color rgb="FFCBD5E1"/></${b}>`).join("")}</border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="16"><xf xfId="0"/>${xf(1, 0, 0, "left")}${xf(2, 0, 0, "left")}${xf(3, 2, 1, "center")}${xf(0, 0, 1, "center")}${xf(8, 0, 1, "left")}${xf(4, 8, 1, "center", 164)}${xf(5, 3, 1, "center")}${xf(6, 4, 1, "center")}${xf(7, 5, 1, "center")}${xf(2, 6, 1, "center")}${xf(8, 7, 1, "center")}${xf(8, 7, 1, "center", 9)}${xf(8, 7, 1, "left")}${xf(0, 0, 1, "center")}${xf(8, 7, 1, "center", 164)}</cellXfs></styleSheet>`;
+    const sheet = `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane xSplit="3" ySplit="4" topLeftCell="D5" activePane="bottomRight" state="frozen"/><selection pane="bottomRight" activeCell="D5" sqref="D5"/></sheetView></sheetViews><cols>${W.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rows.join("")}</sheetData><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><ignoredErrors><ignoredError sqref="A1:${end}${N}" numberStoredAsText="1"/></ignoredErrors></worksheet>`;
+    const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', te = new TextEncoder(), T = "http://schemas.openxmlformats.org/", D = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+    const files = { "[Content_Types].xml": `<Types xmlns="${T}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${D}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${D}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${D}styles+xml"/></Types>`,
+      "_rels/.rels": `<Relationships xmlns="${T}package/2006/relationships"><Relationship Id="rId1" Type="${T}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+      "xl/workbook.xml": `<workbook xmlns="${T}spreadsheetml/2006/main" xmlns:r="${T}officeDocument/2006/relationships"><sheets><sheet name="Bảng điểm" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">'Bảng điểm'!$3:$3</definedName></definedNames></workbook>`,
+      "xl/_rels/workbook.xml.rels": `<Relationships xmlns="${T}package/2006/relationships"><Relationship Id="rId1" Type="${T}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${T}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+      "xl/worksheets/sheet1.xml": sheet, "xl/styles.xml": styles };
+    return new Blob([LHMExport.zip(Object.entries(files).map(([n, x]) => [n, te.encode(H + x)]))], { type: D + "sheet" });
+  }
+
   /* ================= ADMIN: chọn câu rồi chiếu ================= */
   const SAVE = "lhm-live-host";
   async function start(api, f) {
@@ -118,12 +148,12 @@
       w.innerHTML = `<form method="dialog"><h3>🏁 Tổng kết · ${R.length} em</h3>${R.length ? `<div class="lvTb"><table class="sumT"><tr><th>#</th><th>Tên</th><th>Điểm</th><th>Đúng</th><th>Đã làm</th></tr>${R.map((r, i) => `<tr><td>${["🥇", "🥈", "🥉"][i] || i + 1}</td><td>${esc(r.who)}</td><td><b>${fmt(r.s)}</b></td><td>${r.ok}/${r.auto}</td><td>${r.n}/${r.auto}</td></tr>`).join("")}</table></div>
         <h4>Tỉ lệ đúng từng câu</h4><div class="lvPc">${auto.map(q => { const v = R.map(r => r.a[q.no]).filter(x => x !== undefined), k = v.filter(x => mark(q, x, f).ok).length, pc = v.length ? Math.round(k / v.length * 100) : null; return `<span class="${pc == null ? "" : pc >= 70 ? "ok" : pc >= 40 ? "mid" : "bad"}"><b>${{ TN: "TN", DS: "ĐS", TLN: "TLN" }[q.type]} ${partNo(qs, qs.indexOf(q))}</b>${pc == null ? "–" : pc + "%"}</span>`; }).join("")}</div>` : '<p class="muted">Chưa có em nào vào phòng.</p>'}
         <p class="muted sm">Điểm quy về thang 10 trên toàn bộ câu chấm tự động; câu chưa làm tính 0. Bấm « Kết thúc » thì học sinh hết trả lời được và thấy bảng tổng kết của mình. Phòng tự xóa sau 8 giờ.</p>
-        <div class="row end wrap"><button value="cancel" class="btn">Chiếu tiếp</button>${R.length ? '<button type="button" class="btn" id="lvCsv">⬇ Tải bảng điểm</button>' : ""}<button type="button" class="btn primary" id="lvEnd">${st.e ? "Mở lại phòng" : "Kết thúc cho cả lớp"}</button></div></form>`;
+        <div class="row end wrap"><button value="cancel" class="btn">Chiếu tiếp</button>${R.length ? '<button type="button" class="btn" id="lvCsv">⬇ Tải bảng điểm Excel</button>' : ""}<button type="button" class="btn primary" id="lvEnd">${st.e ? "Mở lại phòng" : "Kết thúc cho cả lớp"}</button></div></form>`;
       o.append(w); w.showModal(); w.addEventListener("close", () => w.remove());
-      if ($("#lvCsv", w)) $("#lvCsv", w).onclick = () => {
-        const safe = s => { s = String(s); if (/^[=+\-@]/.test(s) && !/^-?\d+(,\d+)?$/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
-        const rows = [["Tên", "Điểm", "Số câu đúng", "Đã làm", ...qs.map((q, i) => `${q.type} ${partNo(qs, i)}`)], ...R.map(r => [r.who, fmt(r.s), r.ok, r.n, ...qs.map(q => r.a[q.no] === undefined ? "" : show(q, r.a[q.no]))])];
-        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(safe).join(";")).join("\r\n")], { type: "text/csv" })); a.download = `bang-diem-${room.code}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      if ($("#lvCsv", w)) $("#lvCsv", w).onclick = async e => {
+        const b = e.currentTarget; b.disabled = true;
+        try { await A.loadExport(); const a = document.createElement("a"); a.href = URL.createObjectURL(scoreSheet(qs, R, f, { t: st.t, code: room.code })); a.download = `bang-diem-${room.code}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+        catch (x) { A.toast("Chưa tải được bảng điểm: " + x.message); } b.disabled = false;
       };
       $("#lvEnd", w).onclick = () => { set({ e: st.e ? 0 : 1 }); w.close(); A.toast(st.e ? "Đã kết thúc. Học sinh đang xem tổng kết." : "Đã mở lại phòng."); };
     };
@@ -219,5 +249,5 @@
     }, (s, c) => { if (s === "end") return c === 4404 && !qs ? fail("Phòng này đã đóng hoặc hết hạn.") : c === 4404 ? A.toast("Phòng đã đóng.") : fail(c === 4429 ? "Phòng đã đủ người." : "Không vào được phòng này."); net_(s); });
     function net_(s) { const n = $(".lvNet", V); if (n) { n.className = "lvNet " + s; n.textContent = s !== "on" ? "○ Đang nối lại…" : st?.g ? "● Tự làm trong đề" : "● Đang theo thầy"; } }
   }
-  window.LHMLive = { start, student };
+  window.LHMLive = { start, student, scoreSheet: (a, ...x) => { A = a; return scoreSheet(...x); } };
 })();
