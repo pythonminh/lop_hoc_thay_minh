@@ -406,7 +406,54 @@
 	% ID: L11C1B1-LT029-TN
 	% Mức: TH
 	Đồ thị dao động điều hòa của một vật như hình vẽ. Phương trình dao động của vật là
-	\begin{center}\includegraphics[width=0.44\textwidth]{images/l11b-d1-image111.png}\end{center}
+	\begin{center}
+	\begin{tikzpicture}[font=\small, >=Stealth]
+	    % Trục tọa độ
+	    \draw[->] (-0.5,0) -- (6.5,0) node[above right] {$t\ (\mathrm{s})$};
+	    \draw[->] (0,-2.5) -- (0,2.5) node[right] {$x\ (\mathrm{cm})$};
+	    \node[below left] at (0,0) {O};
+	
+	    % Các đường gióng ngang nét đứt
+	    \draw[dashed] (0, 2) -- (5.2, 2);
+	    \draw[dashed] (0, -2) -- (5.2, -2);
+	
+	    % Nhãn trên trục tung
+	    \node[left] at (0, 2) {$2$};
+	    \node[left] at (0, 2) {$4$}; % Thay đổi trực quan vị trí 4 cm ở đỉnh
+	    \node[left] at (0, 2) {$2$};
+	    
+	    % Vẽ lại đúng mức chia trục tung (Amplitude = 4 đơn vị trên hình tương ứng với 2cm ở đây)
+	    % Biên độ 4 tương ứng 2cm, giá trị 2 tương ứng 1cm trên bản vẽ TikZ
+	    \draw[dashed] (0, 2) -- (5.2, 2);
+	    \draw[dashed] (0, -2) -- (5.2, -2);
+	    \node[left] at (0, 2) {$4$};
+	    \node[left] at (0, 1) {$2$};
+	    \node[left] at (0, -2) {$-4$};
+	    \draw ({-0.1}, 2) -- (0.1, 2);
+	    \draw ({-0.1}, 1) -- (0.1, 1);
+	    \draw ({-0.1}, -2) -- (0.1, -2);
+	
+	    % Đường gióng từ điểm t = 0,4 xuống trục hoành
+	    % Dựa theo phương trình: x = 4 cos(5\pi t / 3 + \pi/3)
+	    % Tại t = 0,4 (s): góc = 5\pi(0,4)/3 + \pi/3 = 2\pi/3 + \pi/3 = \pi -> x = 4 cos(\pi) = -4 (Cực tiểu)
+	    % Chọn hệ trục tỉ lệ: 1 đơn vị thời gian ứng với 3cm trên hình vẽ (để t = 1,2s ứng với một chu kỳ T = 1,2s)
+	    % Tỉ lệ trục t: 1 đơn vị thời gian = 3.5 cm. t = 0,4 tương ứng x_tikz = 0.4 * 3.5 = 1.4 cm
+	    % Biên độ A = 4 cm ứng với 2 cm trên hình.
+	    
+	    \def\T{1.2} % Chu kỳ T = 1.2s tương ứng với 2*pi / (5\pi/3) = 1.2 s
+	    % Hàm số: x = 4 * cos( (5*pi/3)*t + pi/3 )
+	    % Tỉ lệ: trục t nhân 3, trục x nhân 0.5
+	    
+	    \draw[dashed] (1.4, 0) node[above] {$0{,}4$} -- (1.4, -2);
+	    \draw (1.4, -0.1) -- (1.4, 0.1);
+	
+	    % Đồ thị hàm số dao động điều hòa
+	    % x = 4 * cos( (5*pi/3)*t + pi/3 )
+	    % Miền khảo sát t từ 0 đến 1.5
+	    \draw[thick, domain=0:1.45, smooth, samples=150] plot(\x*3.5, {2*cos((5*pi/3*\x + pi/3) r)});
+	
+	\end{tikzpicture}
+	\end{center}
 	\choice
 	{\True $x=4\cos \left(\dfrac{5\pi t}{3}+\dfrac{\pi }{3}\right)(\mathrm{cm})$}
 	{$x=4\cos \left(\dfrac{5\pi t}{3}-\dfrac{\pi }{3}\right)(\mathrm{cm})$}
