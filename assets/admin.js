@@ -501,7 +501,7 @@
           if (q.type === "TN" && q.answer == null) warn.push(`Câu ${q.no}: chưa có \\True`);
           if (q.type === "DS" && q.options.length !== 4) warn.push(`Câu ${q.no}: Đúng/Sai cần 4 ý`);
           if (q.type === "TN" && q.options.length !== 4) warn.push(`Câu ${q.no}: cần 4 phương án`);
-          html += `<article class="q"><div class="qh"><b>Câu ${q.no}</b><span class="tag t-${q.type}">${q.type}</span>${q.level ? `<span class="tag lv">${q.level}</span>` : ""}</div>
+          html += `<article class="q"><div class="qh"><b>Câu ${q.no}</b><span class="tag t-${q.type}">${q.type}</span>${q.level ? `<span class="tag">${q.level}</span>` : ""}</div>
             <div class="stem">${A.rich(q.stem, f, ctx)}</div>
             ${q.options.length ? `<ol class="abc pv">${q.options.map(o => `<li class="${o.ok ? "okOpt" : ""}">${A.rich(o.text, f, ctx)}</li>`).join("")}</ol>` : ""}
             ${q.type === "TLN" ? `<p class="key">Đáp số: <b>${A.esc(q.answer)}</b></p>` : ""}
@@ -568,7 +568,28 @@
     const d = await r.json().catch(() => ({})); if (!r.ok) throw Error(r.status === 429 ? "AI đang quá tải hoặc hết lượt. Thử lại sau ít phút, hoặc chọn AI khác." : (d.error?.message || "Lỗi " + r.status));
     const c = d.candidates?.[0]; return { text: (c?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim(), cut: c?.finishReason === "MAX_TOKENS", by: aiUsed };
   }
+  // lưu thẳng thành đề mới: đặt tên, chọn thư mục chưa dùng, tải hình, ghi tệp, cập nhật danh mục
+  const TERMN = { GK1: "giữa học kì 1", HK1: "cuối học kì 1", GK2: "giữa học kì 2", HK2: "cuối học kì 2" };
+  function examName(o) {
+    const L = A.S.manifest.files, cl = s => String(s || "").replace(/[()–—{}\\$%\n]/g, " ").replace(/\s+/g, " ").trim(), code = cl(o.code).replace(/^mã( đề)?\s*/i, ""), year = cl(o.year).replace(/\s*-\s*/, "–");
+    let sch = cl(o.school).replace(/^trường\s+(?=THPT|THCS)/i, ""); if (sch && !/^(THPT|THCS|Trường|Cao đẳng|Sở|Phòng)\s/.test(sch)) sch = "THPT " + sch;
+    const sub = o.s === "Vật lý" ? "Vật lí" : o.s.replace(/ THCS$/, ""), g = (/\d+/.exec(o.g) || [""])[0], no = L.filter(f => f.kind === "exam" && f.subject === o.s && f.term === o.t && (o.t === "THPT" || f.grade === o.g)).length + 1;
+    const title = o.t === "THPT" ? `Đề thi thử Tốt nghiệp THPT${year ? " " + year.split("–").pop() : ""} môn ${sub} – Đề số ${String(no).padStart(2, "0")}${sch || code ? ` (${[sch, code && "mã " + code].filter(Boolean).join(", ")})` : ""}`
+      : `Đề kiểm tra ${TERMN[o.t]} ${sub} ${g}${year ? ", năm học " + year : ""}${sch ? ` (${sch})` : ""}${code ? ` – Mã đề ${code}` : sch ? "" : ` – Đề số ${no}`}`;
+    const dir = [sch || "Đề " + no, code && "mã " + code, year.replace("–", "-")].filter(Boolean).join(" ").replace(/[\\/:*?"<>|#%&]/g, " ").replace(/\s+/g, " ").trim(), base = ["ngan-hang", o.s, o.g, "Đề thi", o.t, dir].join("/");
+    let k = 1, path; do { path = `${base}/de${k > 1 ? k : ""}.tex`; k++; } while (L.some(f => f.path === path)); return { title, path };
+  }
+  async function saveExam(o, code, imgs, say) {
+    if (!hasTok()) throw Error("Cần nhập token GitHub trong ⚙ Cài đặt."); const { title, path } = examName(o);
+    if (A.S.manifest.files.some(f => f.title === title && f.subject === o.s) && !confirm(`Đã có đề tên « ${title} ». Vẫn lưu thêm?`)) throw Error("Chưa lưu.");
+    const text = `\\section{${title}}\n\n${code.replace(/^\s*\\section\*?\s*\{[^}]*\}\s*/, "").trim()}\n`, dir = path.split("/").slice(0, -1).join("/") + "/images/", add = [];
+    for (const x of imgs) { say(`Đang tải hình ${add.length + 1}/${imgs.length}…`); await writeFile(dir + x.name, "", null, "Thêm hình " + x.name, x.b64); add.push(dir + x.name); A.S.images.add(dir + x.name); }
+    say("Đang lưu đề…"); await writeFile(path, text, null, "Thêm đề: " + title); say("Đang cập nhật danh mục…");
+    let er; for (let k = 0; k < 3; k++) { try { await updateManifest(path, text, add); er = null; break; } catch (e) { er = e; await nap(1500); } } if (er) throw Error("Đề đã lưu nhưng chưa ghi được danh mục (" + er.message + "). Đề vẫn tự hiện sau ít phút.");
+    const e = Object.assign(A.describe(path), { title, counts: counts(text) }); A.S.manifest.files.push(e); A.S.byId.set(e.id, e); try { localStorage.setItem("lhm-ov-" + e.id, JSON.stringify({ t: Date.now(), text })); } catch {} return e.id;
+  }
   const aiHost = {
+    examName, saveExam, places: () => { const F = A.S.manifest.files, u = k => [...new Set(F.map(f => f[k]))].filter(Boolean).sort((a, b) => a.localeCompare(b, "vi", { numeric: true })); return { subs: u("subject"), grades: u("grade"), terms: [["GK1", "Giữa kì I"], ["HK1", "Cuối kì I"], ["GK2", "Giữa kì II"], ["HK2", "Cuối kì II"], ["THPT", "Thi tốt nghiệp"]] }; },
     keys: () => ({ g: gKeys().length, c: cKey() ? 1 : 0 }), shrink, ask: askAI, docHtml, current: () => document.getElementById("eTxt") ? cur : "",
     selection() { const ta = document.getElementById("eTxt"); if (!ta) return null; const a = ta.selectionStart, b = ta.selectionEnd; return { name: (cur || "").split("/").slice(-2).join("/") + (b > a ? " (đoạn chọn)" : ""), text: b > a ? ta.value.slice(a, b) : ta.value }; },
     async insert(path, code, imgs, pos) {
@@ -588,7 +609,7 @@
   }
   async function soanAI() {
     const box = document.getElementById("aAI"); if (!box) return;
-    try { if (!window.LHMSoanAI) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/soanai.js?v=2"; s.onload = res; s.onerror = () => rej(Error("Không tải được trợ lý soạn đề.")); document.head.append(s); }); window.LHMSoanAI.mount(box, A, aiHost); } catch (e) { box.textContent = e.message; }
+    try { if (!window.LHMSoanAI) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/soanai.js?v=3"; s.onload = res; s.onerror = () => rej(Error("Không tải được trợ lý soạn đề.")); document.head.append(s); }); const p = new URLSearchParams(location.hash.split("?")[1] || ""); if (p.has("them")) window.LHMSoanAI.target({ s: p.get("s") || "", g: p.get("g") || "", t: p.get("k") || "" }); window.LHMSoanAI.mount(box, A, aiHost); if (p.has("them") && !p.get("p")) box.scrollIntoView({ block: "start" }); } catch (e) { box.textContent = e.message; }
   }
 
   const PROMPT = `Bạn là trợ lí chuẩn hóa đề Vật lí/Toán viết bằng LaTeX (gói ex_test). Chuẩn hóa đoạn LaTeX dưới đây, KHÔNG đổi nội dung kiến thức, số liệu, đáp án.
