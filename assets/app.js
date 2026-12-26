@@ -292,7 +292,24 @@
   /* ---------- Phiên bản trang: số lấy từ app.js?v=… trong index.html nên luôn khớp bản đang chạy ----------
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
+  /* Trang lý thuyết, phương pháp: gom mỗi khung (kiến thức, chú ý...), mỗi ví dụ và lời giải thành một khối riêng để dễ đọc */
+  function boxLT(prose) {
+    const VD = /^\s*(Ví dụ|Bài mẫu)(\s*\d+)?\s*[.:]?/i, LG = /^\s*(Hướng dẫn( giải)?|Lời giải|Bài giải|Giải)\s*[.:]?\s*$/i;
+    const mk = (cls, at) => { const d = document.createElement("div"); d.className = cls; at.append(d); return d; };
+    const kids = [...prose.childNodes], out = document.createDocumentFragment(); let box = null, vd = null, lg = null;
+    for (const n of kids) {
+      const el = n.nodeType === 1 ? n : null, first = el && (p1 => p1.tagName === "P" ? [...p1.childNodes].find(x => x.nodeType === 1 || x.textContent.trim()) : p1)(el.classList.contains("cols") && el.querySelector(".col-t>p,.col-t>b") || el);
+      const tag = first && first.nodeType === 1 ? first.tagName : "", txt = tag === "B" || tag === "I" ? first.textContent : "";
+      if (el && el.classList.contains("box-h")) { box = mk("ltB " + [...el.classList].filter(c => c.startsWith("b-")).join(" "), out); vd = lg = null; box.append(el); continue; }
+      if (el && /^H\d$/.test(el.tagName)) vd = lg = null;
+      else if (tag === "B" && VD.test(txt)) { lg = null; vd = mk("ltV", box || out); }
+      else if ((tag === "I" || tag === "B") && LG.test(txt)) { lg = mk("ltG", vd || box || out); first.classList.add("ltGh"); }
+      (lg || vd || box || out).append(n);
+    }
+    prose.append(out);
+  }
   const NEWS = [
+    ["173", "26/12/2026", ["Trang lý thuyết, phương pháp trình bày lại: chữ to, mỗi ví dụ một khối, lời giải tách riêng; soạn lại lý thuyết Vật lý 10 Bài 23 đến 27. Bỏ 1086 câu trùng, viết lại 433 lời giải chung chung"]],
     ["172", "26/12/2026", ["Vật lý 11 Bài 8 đến 11: viết lại 144 câu trả lời ngắn bị lặp, có lời giải đầy đủ; sửa 3 đáp án sai"]],
     ["171", "26/12/2026", ["Thêm phương pháp bổ sung: Toán 10 Bài 3, Toán 11 Bài 1, Vật lý 10 Bài 3, Vật lý 11 Bài 3, Vật lý 12 Bài 1, 2, 14"]],
     ["170", "26/12/2026", ["Phương pháp giải: soạn đủ cách làm, ví dụ mẫu cho hơn 270 dạng Vật lý 10, 11, 12 trước đây chỉ là khung trống"]],
@@ -1492,6 +1509,7 @@
     const dangNav = multi && listD.length ? `<nav class="dangNav" hidden><div class="dnBox"><header><b>📂 Chọn dạng bài</b><button type="button" class="dnX" aria-label="Đóng">✕</button></header><div class="dnL"><button type="button" class="dchip all" data-d=""><span>☰</span><em>Tất cả các dạng</em><small>${doc.qs.length} câu</small></button>${listD.map(g => `<button type="button" class="dchip" data-d="${g.no}"><span>${g.no}</span><em>${esc(g.name)}</em><small>${g.n} câu</small></button>`).join("")}</div></div></nav>` : "";
     $(".loading").remove();
     view().insertAdjacentHTML("beforeend", tools + fbar + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
+    if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); }
     for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
     drawFigures(view(), ctx);
     bindPractice(view(), doc, f); if (doc.qs.length) { rateBadges(view(), f); errJump(view(), f); }
