@@ -215,7 +215,34 @@
 
 \begin{ex}
 	Cho $10$ g khí lí tưởng biến đổi từ trạng thái (1) sang trạng thái (2) như đồ thị hình bên (áp suất không đổi $100$ kPa, thể tích giảm từ $10\ \mathrm{dm^3}$ xuống $6\ \mathrm{dm^3}$). Biết nhiệt độ ở trạng thái 1 là $300$ K và nhiệt dung riêng đẳng áp của khí là $c_p=909\ \mathrm{J/(kg.K)}$.
-	\begin{center}\includegraphics[width=4.5cm]{images/tb-d5-s2.png}\end{center}
+	\begin{center}
+	\begin{tikzpicture}[font=\small, >=Stealth]
+	    % Trục tọa độ
+	    \draw[->, thick] (0,0) -- (5.5,0) node[right] {$V\ (\mathrm{dm^3})$};
+	    \draw[->, thick] (0,0) -- (0,4) node[above right] {$p\ (\mathrm{kPa})$};
+	    \node at (0,0) [below left] {$0$};
+	
+	    % Tọa độ các điểm trên đồ thị (scale: V từ 0 đến 12 ứng với 0 đến 5 cm; p từ 0 đến 150 ứng với 0 đến 3 cm)
+	    % Chọn 6 dm^3 -> x = 2.4 cm, 10 dm^3 -> x = 4.0 cm
+	    % Chọn 100 kPa -> y = 2.5 cm
+	    
+	    \coordinate (O) at (0,0);
+	    \coordinate (1) at (4.0, 2.5);
+	    \coordinate (2) at (2.4, 2.5);
+	
+	    % Đường đẳng áp từ (1) sang (2) có mũi tên chỉ hướng sang trái
+	    \draw[thick, <-] (2) -- (1);
+	
+	    % Các điểm trạng thái
+	    \fill (1) circle (2pt) node[above] {(1)};
+	    \fill (2) circle (2pt) node[above] {(2)};
+	
+	    % Đường gióng nét đứt
+	    \draw[dashed, thin] (1) -- (4.0,0) node[below] {$10$};
+	    \draw[dashed, thin] (2) -- (2.4,0) node[below] {$6$};
+	    \draw[dashed, thin] (1) -- (0,2.5) node[left] {$100$};
+	\end{tikzpicture}
+	\end{center}
 	\choiceTF
 	{Nhiệt độ của chất khí tại trạng thái (2) là $180^\circ\mathrm{C}$.}
 	{\True Chất khí nhận một công có giá trị $400$ J.}
