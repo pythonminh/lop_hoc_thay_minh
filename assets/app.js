@@ -302,13 +302,15 @@
       const tag = first && first.nodeType === 1 ? first.tagName : "", txt = tag === "B" || tag === "I" ? first.textContent : "";
       if (el && el.classList.contains("box-h")) { box = mk("ltB " + [...el.classList].filter(c => c.startsWith("b-")).join(" "), out); vd = lg = null; box.append(el); continue; }
       if (el && /^H\d$/.test(el.tagName)) vd = lg = null;
-      else if (tag === "B" && VD.test(txt)) { lg = null; vd = mk("ltV", box || out); }
+      else if (tag === "B" && VD.test(txt)) { lg = null; vd = mk("ltV", box || out); first.classList.add("ltVh"); }
       else if ((tag === "I" || tag === "B") && LG.test(txt)) { lg = mk("ltG", vd || box || out); first.classList.add("ltGh"); }
       (lg || vd || box || out).append(n);
     }
     prose.append(out);
+    for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["179", "26/12/2026", ["Ví dụ mẫu nổi bật: mỗi ví dụ một khối, nhãn Ví dụ và Lời giải tô màu, cả trong trang dạng bài"]],
     ["178", "26/12/2026", ["Hai nút Quay lại, lên Chương gọn hơn: nằm trong thanh đầu trang (máy tính) hoặc nút nhỏ góc dưới (điện thoại), không che bài"]],
     ["177", "26/12/2026", ["Hai nút Quay lại và lên Chương luôn bám theo màn hình khi cuộn"]],
     ["176", "26/12/2026", ["Toán: định nghĩa, định lí, tính chất, công thức nằm trong khung màu riêng; vẽ lại đồ thị, hình vectơ rõ nét và xếp cạnh nhau"]],
@@ -1525,6 +1527,7 @@
     view().insertAdjacentHTML("beforeend", tools + fbar + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
     view().querySelector(".fbar [data-back]")?.addEventListener("click", () => history.back());
     if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); }
+    else view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(p => { if (p.querySelector(".box-h")) boxLT(p); }); // phương pháp, ví dụ mẫu đặt ngay trong trang dạng bài
     for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
     drawFigures(view(), ctx);
     bindPractice(view(), doc, f); if (doc.qs.length) { rateBadges(view(), f); errJump(view(), f); }
