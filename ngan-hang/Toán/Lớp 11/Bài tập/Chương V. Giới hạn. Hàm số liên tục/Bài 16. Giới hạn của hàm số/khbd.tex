@@ -79,6 +79,16 @@ Hiểu khái niệm; tính được giới hạn, kể cả dạng $\dfrac00$.
 \begin{hdnd}\end{hdnd}
 HĐ1, Ví dụ 1, 2, 3, Luyện tập 1.
 
+\textbf{▸ Đề HĐ1 (SGK tr. 111):} Cho $f(x)=\dfrac{4-x^2}{x-2}$. a) Tìm tập xác định. b) Cho $x_n=\dfrac{2n+1}n$, rút gọn $f(x_n)$ và tính giới hạn của dãy $u_n=f(x_n)$. c) Với dãy bất kì $x_n\ne2$, $x_n\to2$, tính $f(x_n)$ và tìm $\lim\limits_{n\to+\infty}f(x_n)$.
+
+\textbf{▸ Đề Ví dụ 1 (SGK tr. 111):} Cho $f(x)=\dfrac{x-1}{x^2-1}$. Chứng tỏ $\lim\limits_{x\to 1}f(x)=\dfrac12$.
+
+\textbf{▸ Đề Ví dụ 2 (SGK tr. 112):} Cho $f(x)=x-1$, $g(x)=x^3$. Tính: a) $\lim\limits_{x\to 1}[3f(x)-g(x)]$; b) $\lim\limits_{x\to 1}\dfrac{[f(x)]^2}{g(x)}$.
+
+\textbf{▸ Đề Ví dụ 3 (SGK tr. 112):} Tính $\lim\limits_{x\to 0}\dfrac{\sqrt{x+9}-3}x$.
+
+\textbf{▸ Đề Luyện tập 1 (SGK tr. 113):} Tính $\lim\limits_{x\to 1}\dfrac{x-1}{\sqrt x-1}$.
+
 \begin{hdsp}\end{hdsp}
 \textbf{HĐ1.} a) $\mathbb R\setminus\{2\}$. b) $f(x_n)=-(x_n+2)=-\dfrac{4n+1}n\to-4$. c) $f(x_n)=-(x_n+2)\to-4$.
 
@@ -97,15 +107,27 @@ HS trình bày.
 \begin{buoc4}\end{buoc4}
 GV chốt định nghĩa, quy tắc; hai cách khử $\dfrac00$: phân tích nhân tử, nhân liên hợp.
 
-\begin{sanpham}
-\textbf{Giới hạn tại một điểm}
+\textbf{📌 GHI BẢNG – HS ghi vở}
 
-- $\lim\limits_{x\to x_0}f(x)=L$ nếu với mọi dãy $x_n\ne x_0$, $x_n\to x_0$ ta có $f(x_n)\to L$.
+\begin{dinhnghia}[Giới hạn hữu hạn tại một điểm]
+Giả sử $(a;b)$ là một khoảng chứa điểm $x_0$ và hàm số $y=f(x)$ xác định trên $(a;b)$, có thể trừ điểm $x_0$. Hàm số $f(x)$ có giới hạn là số $L$ khi $x$ dần tới $x_0$ nếu với dãy số $(x_n)$ bất kì, $x_n\in(a;b)$, $x_n\ne x_0$ và $x_n\to x_0$, ta có $f(x_n)\to L$. Kí hiệu $\lim\limits_{x\to x_0}f(x)=L$ hay $f(x)\to L$ khi $x\to x_0$.
+\end{dinhnghia}
 
-- Các quy tắc tổng, hiệu, tích, thương (mẫu có giới hạn khác $0$), căn tương tự dãy số.
+\begin{tinhchat}[Quy tắc tính giới hạn]
+a) Nếu $\lim\limits_{x\to x_0}f(x)=L$ và $\lim\limits_{x\to x_0}g(x)=M$ thì:
 
-- Dạng $\dfrac00$: rút gọn nhân tử $x-x_0$ hoặc nhân liên hợp trước khi thay số.
-\end{sanpham}
+- $\lim\limits_{x\to x_0}[f(x)+g(x)]=L+M$; $\lim\limits_{x\to x_0}[f(x)-g(x)]=L-M$;
+
+- $\lim\limits_{x\to x_0}[f(x)\cdot g(x)]=L\cdot M$; $\lim\limits_{x\to x_0}\dfrac{f(x)}{g(x)}=\dfrac LM$ (nếu $M\ne0$).
+
+b) Nếu $f(x)\geq0$ với mọi $x\in(a;b)\setminus\{x_0\}$ và $\lim\limits_{x\to x_0}f(x)=L$ thì $L\geq0$ và $\lim\limits_{x\to x_0}\sqrt{f(x)}=\sqrt L$.
+\end{tinhchat}
+
+\begin{chuy}
+$\lim\limits_{x\to x_0}c=c$ ($c$ là hằng số); $\lim\limits_{x\to x_0}x^n=x_0^n$ ($n\in\mathbb N$). Dạng $\dfrac00$: rút gọn nhân tử $x-x_0$ hoặc nhân với biểu thức liên hợp trước khi thay số.
+\end{chuy}
+
+\textbf{Ví dụ 3.} $\lim\limits_{x\to 0}\dfrac{\sqrt{x+9}-3}x=\lim\limits_{x\to 0}\dfrac x{x(\sqrt{x+9}+3)}=\lim\limits_{x\to 0}\dfrac1{\sqrt{x+9}+3}=\dfrac16$.
 
 \paragraph{Hoạt động 2. Giới hạn một bên (mục 1, SGK tr. 113)}
 \textbf{Thời gian:} 15 phút. \textbf{Phương pháp, kĩ thuật:} khám phá, trực quan.
@@ -115,6 +137,14 @@ Tính được giới hạn một bên; biết điều kiện để có giới h
 
 \begin{hdnd}\end{hdnd}
 HĐ2, Ví dụ 4, Luyện tập 2; bài 5.9 (tr. 118).
+
+\textbf{▸ Đề HĐ2 (SGK tr. 113):} Cho $f(x)=\dfrac{|x-1|}{x-1}$. a) Với $x_n=\dfrac n{n+1}$, $x'_n=\dfrac{n+1}n$, tính $y_n=f(x_n)$, $y'_n=f(x'_n)$. b) Tìm giới hạn của $(y_n)$, $(y'_n)$. c) Với các dãy bất kì $x_n\lt1\lt x'_n$, $x_n\to1$, $x'_n\to1$, tính $\lim f(x_n)$, $\lim f(x'_n)$.
+
+\textbf{▸ Đề Ví dụ 4 (SGK tr. 113):} Cho $f(x)=\begin{cases}x^2&\text{nếu }0\lt x\lt1\\x+1&\text{nếu }1\leq x\lt2\end{cases}$. Tính $\lim\limits_{x\to 1^-}f(x)$ và $\lim\limits_{x\to 1^+}f(x)$.
+
+\textbf{▸ Đề Luyện tập 2 (SGK tr. 113):} Cho $f(x)=\begin{cases}-x&\text{nếu }x\lt0\\\sqrt x&\text{nếu }x\geq0\end{cases}$. Tính $\lim\limits_{x\to 0^+}f(x)$, $\lim\limits_{x\to 0^-}f(x)$, $\lim\limits_{x\to 0}f(x)$.
+
+\textbf{▸ Đề Bài 5.9 (SGK tr. 118):} Cho hàm Heaviside $H(t)=\begin{cases}0&\text{nếu }t\lt0\\1&\text{nếu }t\geq0\end{cases}$. Tính $\lim\limits_{t\to0^+}H(t)$ và $\lim\limits_{t\to0^-}H(t)$.
 
 \begin{hdsp}\end{hdsp}
 \textbf{HĐ2.} $y_n=-1$, $y'_n=1$; giới hạn lần lượt là $-1$ và $1$; với dãy bất kì cũng vậy.
@@ -136,6 +166,20 @@ HS trả lời.
 \begin{buoc4}\end{buoc4}
 GV chốt: $\lim\limits_{x\to x_0}f(x)=L$ khi và chỉ khi hai giới hạn một bên cùng bằng $L$.
 
+\textbf{📌 GHI BẢNG – HS ghi vở}
+
+\begin{dinhnghia}[Giới hạn một bên]
+- \textbf{Giới hạn bên phải}: $f(x)$ xác định trên $(x_0;b)$; $\lim\limits_{x\to x_0^+}f(x)=L$ nếu với dãy số $(x_n)$ bất kì thoả mãn $x_0\lt x_n\lt b$ và $x_n\to x_0$, ta có $f(x_n)\to L$.
+
+- \textbf{Giới hạn bên trái}: $f(x)$ xác định trên $(a;x_0)$; $\lim\limits_{x\to x_0^-}f(x)=L$ nếu với dãy số $(x_n)$ bất kì thoả mãn $a\lt x_n\lt x_0$ và $x_n\to x_0$, ta có $f(x_n)\to L$.
+\end{dinhnghia}
+
+\begin{tinhchat}[Điều kiện tồn tại giới hạn]
+$\lim\limits_{x\to x_0}f(x)=L$ khi và chỉ khi $\lim\limits_{x\to x_0^+}f(x)=\lim\limits_{x\to x_0^-}f(x)=L$.
+\end{tinhchat}
+
+\textbf{Ví dụ 4.} $\lim\limits_{x\to 1^-}f(x)=\lim\limits_{x\to 1^-}x^2=1$; $\lim\limits_{x\to 1^+}f(x)=\lim\limits_{x\to 1^+}(x+1)=2$. Hai giới hạn khác nhau nên không tồn tại $\lim\limits_{x\to 1}f(x)$.
+
 \subsubsection{TIẾT 2}
 \paragraph{Hoạt động 3. Giới hạn hữu hạn tại vô cực (mục 2, SGK tr. 114–115)}
 \textbf{Thời gian:} 20 phút. \textbf{Phương pháp, kĩ thuật:} trực quan, làm mẫu.
@@ -145,6 +189,16 @@ Tính được giới hạn khi $x\to\pm\infty$.
 
 \begin{hdnd}\end{hdnd}
 HĐ3, Ví dụ 5, 6, Luyện tập 3, Vận dụng.
+
+\textbf{▸ Đề HĐ3 (SGK tr. 114):} Cho $f(x)=1+\dfrac2{x-1}$ và dãy $x_n\gt1$, $x_n\to+\infty$. Tính $f(x_n)$ và tìm $\lim\limits_{n\to+\infty}f(x_n)$.
+
+\textbf{▸ Đề Ví dụ 5 (SGK tr. 114):} Cho $f(x)=2+\dfrac4{x-1}$. Dùng định nghĩa, tìm $\lim\limits_{x\to +\infty}f(x)$ và $\lim\limits_{x\to -\infty}f(x)$.
+
+\textbf{▸ Đề Ví dụ 6 (SGK tr. 115):} Tính $\lim\limits_{x\to -\infty}\dfrac{\sqrt{x^2+1}}x$.
+
+\textbf{▸ Đề Luyện tập 3 (SGK tr. 115):} Tính $\lim\limits_{x\to +\infty}\dfrac{\sqrt{x^2+2}}{x+1}$.
+
+\textbf{▸ Đề Vận dụng (SGK tr. 115):} Tam giác vuông $OAB$ có $A(a;0)$, $B(0;1)$, đường cao $OH=h$. a) Tính $h$ theo $a$. b) Khi $A$ dịch chuyển về $O$, điểm $H$ thay đổi thế nào? c) Khi $A$ dịch chuyển ra vô cực theo chiều dương của trục $Ox$, điểm $H$ thay đổi thế nào?
 
 \begin{hdsp}\end{hdsp}
 \textbf{HĐ3.} $f(x)=1+\dfrac2{x-1}$ nên $f(x_n)=1+\dfrac2{x_n-1}\to1$.
@@ -166,6 +220,22 @@ HS trình bày.
 \begin{buoc4}\end{buoc4}
 GV chốt phương pháp chia cho luỹ thừa cao nhất.
 
+\textbf{📌 GHI BẢNG – HS ghi vở}
+
+\begin{dinhnghia}[Giới hạn hữu hạn tại vô cực]
+- $f(x)$ xác định trên $(a;+\infty)$; $\lim\limits_{x\to +\infty}f(x)=L$ nếu với dãy số $(x_n)$ bất kì, $x_n\gt a$ và $x_n\to+\infty$, ta có $f(x_n)\to L$.
+
+- $f(x)$ xác định trên $(-\infty;b)$; $\lim\limits_{x\to -\infty}f(x)=L$ nếu với dãy số $(x_n)$ bất kì, $x_n\lt b$ và $x_n\to-\infty$, ta có $f(x_n)\to L$.
+\end{dinhnghia}
+
+\begin{tinhchat}[Kết quả cần nhớ]
+Các quy tắc tính giới hạn hữu hạn tại một điểm vẫn đúng tại vô cực. $\lim\limits_{x\to \pm\infty}c=c$; $\lim\limits_{x\to \pm\infty}\dfrac c{x^k}=0$ ($k$ nguyên dương).
+\end{tinhchat}
+
+\begin{chuy}
+Khi $x\lt0$ thì $x=-\sqrt{x^2}$. Ví dụ 6: $\lim\limits_{x\to -\infty}\dfrac{\sqrt{x^2+1}}x=-\lim\limits_{x\to -\infty}\sqrt{1+\dfrac1{x^2}}=-1$.
+\end{chuy}
+
 \paragraph{Hoạt động 4. Giới hạn vô cực tại một điểm (mục 3a, SGK tr. 115–116)}
 \textbf{Thời gian:} 15 phút. \textbf{Phương pháp, kĩ thuật:} khám phá, trực quan.
 
@@ -174,6 +244,16 @@ Nhận biết được giới hạn vô cực và giới hạn vô cực một b
 
 \begin{hdnd}\end{hdnd}
 HĐ4, Ví dụ 7, HĐ5, Ví dụ 8, Luyện tập 4.
+
+\textbf{▸ Đề HĐ4 (SGK tr. 115):} Cho $f(x)=\dfrac1{x^2}$ và $x_n=\dfrac1n$. Chứng tỏ $f(x_n)\to+\infty$.
+
+\textbf{▸ Đề Ví dụ 7 (SGK tr. 115):} Tính $\lim\limits_{x\to 1}\dfrac1{|x-1|}$.
+
+\textbf{▸ Đề HĐ5 (SGK tr. 116):} Cho $f(x)=\dfrac1{x-1}$; $x_n=1+\dfrac1n$, $x'_n=1-\dfrac1n$. Tính $\lim f(x_n)$, $\lim f(x'_n)$.
+
+\textbf{▸ Đề Ví dụ 8 (SGK tr. 116):} Giải bài toán mở đầu: khối lượng của vật thế nào khi vận tốc gần với vận tốc ánh sáng?
+
+\textbf{▸ Đề Luyện tập 4 (SGK tr. 116):} Tính: a) $\lim\limits_{x\to 0}\dfrac2{|x|}$; b) $\lim\limits_{x\to 2^-}\dfrac1{\sqrt{2-x}}$.
 
 \begin{hdsp}\end{hdsp}
 \textbf{HĐ4.} $f\left(\dfrac1n\right)=n^2\to+\infty$.
@@ -195,6 +275,22 @@ HS trả lời.
 \begin{buoc4}\end{buoc4}
 GV chốt; các giới hạn đặc biệt của $x^k$ khi $x\to\pm\infty$.
 
+\textbf{📌 GHI BẢNG – HS ghi vở}
+
+\begin{dinhnghia}[Giới hạn vô cực]
+- $\lim\limits_{x\to x_0}f(x)=+\infty$ nếu với dãy số $(x_n)$ bất kì, $x_n\in(a;b)\setminus\{x_0\}$, $x_n\to x_0$, ta có $f(x_n)\to+\infty$.
+
+- $\lim\limits_{x\to x_0}f(x)=-\infty$ nếu $\lim\limits_{x\to x_0}[-f(x)]=+\infty$.
+
+- Giới hạn vô cực một bên $\lim\limits_{x\to x_0^+}f(x)=\pm\infty$, $\lim\limits_{x\to x_0^-}f(x)=\pm\infty$ định nghĩa tương tự với $x_n\gt x_0$, $x_n\lt x_0$.
+\end{dinhnghia}
+
+\begin{tinhchat}[Giới hạn đặc biệt]
+$\lim\limits_{x\to +\infty}x^k=+\infty$ ($k$ nguyên dương); $\lim\limits_{x\to -\infty}x^k=+\infty$ ($k$ chẵn); $\lim\limits_{x\to -\infty}x^k=-\infty$ ($k$ lẻ).
+\end{tinhchat}
+
+\textbf{Ví dụ 7, Ví dụ 8.} $\lim\limits_{x\to 1}\dfrac1{|x-1|}=+\infty$. Khi $v\to c^-$ thì $\sqrt{1-\dfrac{v^2}{c^2}}\to0$ nên $m(v)\to+\infty$: khối lượng trở nên vô cùng lớn.
+
 \paragraph{Luyện tập tiết 2}
 \textbf{Thời gian:} 10 phút. \textbf{Phương pháp, kĩ thuật:} cá nhân.
 
@@ -203,6 +299,10 @@ Củng cố cách tính.
 
 \begin{hdnd}\end{hdnd}
 Bài 5.7, 5.8 (tr. 118).
+
+\textbf{▸ Đề Bài 5.7 (SGK tr. 118):} Cho $f(x)=\dfrac{x^2-1}{x-1}$, $g(x)=x+1$. Khẳng định nào đúng? a) $f(x)=g(x)$; b) $\lim\limits_{x\to 1}f(x)=\lim\limits_{x\to 1}g(x)$.
+
+\textbf{▸ Đề Bài 5.8 (SGK tr. 118):} Tính: a) $\lim\limits_{x\to 0}\dfrac{(x+2)^2-4}x$; b) $\lim\limits_{x\to 0}\dfrac{\sqrt{x^2+9}-3}{x^2}$.
 
 \begin{hdsp}\end{hdsp}
 \textbf{5.7.} b) đúng; a) sai vì hai hàm có tập xác định khác nhau.
@@ -232,6 +332,12 @@ Dùng được bảng quy tắc cho tích và thương.
 \begin{hdnd}\end{hdnd}
 Bảng quy tắc, Ví dụ 9, 10, Luyện tập 5.
 
+\textbf{▸ Đề Ví dụ 9 (SGK tr. 117):} Tính $\lim\limits_{x\to 0}\dfrac{x+1}{x^2}$.
+
+\textbf{▸ Đề Ví dụ 10 (SGK tr. 117):} Tính $\lim\limits_{x\to 1^+}\dfrac1{x(1-x)}$ và $\lim\limits_{x\to 1^-}\dfrac1{x(1-x)}$.
+
+\textbf{▸ Đề Luyện tập 5 (SGK tr. 118):} Tính $\lim\limits_{x\to 2^+}\dfrac{2x-1}{x-2}$ và $\lim\limits_{x\to 2^-}\dfrac{2x-1}{x-2}$.
+
 \begin{hdsp}\end{hdsp}
 \textbf{Luyện tập 5.} Khi $x\to2$ tử dần tới $3\gt0$, mẫu dần tới $0$. $x\to2^+$: $x-2\gt0$ nên giới hạn là $+\infty$; $x\to2^-$: $x-2\lt0$ nên giới hạn là $-\infty$.
 
@@ -248,15 +354,51 @@ HS trình bày.
 \begin{buoc4}\end{buoc4}
 GV chốt.
 
-\begin{sanpham}
-\textbf{Giới hạn vô cực}
+\textbf{📌 GHI BẢNG – HS ghi vở}
 
-Với $\lim f(x)=L\ne0$:
+\begin{tinhchat}[Giới hạn của tích $f(x)g(x)$]
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+$\lim\limits_{x\to x_0}f(x)=L$ & $\lim\limits_{x\to x_0}g(x)$ & $\lim\limits_{x\to x_0}f(x)g(x)$ \\
+\hline
+$L\gt0$ & $+\infty$ & $+\infty$ \\
+\hline
+$L\gt0$ & $-\infty$ & $-\infty$ \\
+\hline
+$L\lt0$ & $+\infty$ & $-\infty$ \\
+\hline
+$L\lt0$ & $-\infty$ & $+\infty$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{tinhchat}
 
-- $\lim g(x)=\pm\infty$: $f(x)g(x)$ có giới hạn vô cực, dấu theo quy tắc nhân dấu; $\dfrac{f(x)}{g(x)}\to0$.
+\begin{tinhchat}[Giới hạn của thương $\dfrac{f(x)}{g(x)}$]
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+$\lim\limits_{x\to x_0}f(x)=L$ & $\lim\limits_{x\to x_0}g(x)$ & Dấu của $g(x)$ & $\lim\limits_{x\to x_0}\dfrac{f(x)}{g(x)}$ \\
+\hline
+$L$ & $\pm\infty$ & Tuỳ ý & $0$ \\
+\hline
+$L\gt0$ & $0$ & $+$ & $+\infty$ \\
+\hline
+$L\gt0$ & $0$ & $-$ & $-\infty$ \\
+\hline
+$L\lt0$ & $0$ & $+$ & $-\infty$ \\
+\hline
+$L\lt0$ & $0$ & $-$ & $+\infty$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{tinhchat}
 
-- $\lim g(x)=0$: $\dfrac{f(x)}{g(x)}$ có giới hạn vô cực, dấu là dấu của $L$ nhân dấu của $g(x)$.
-\end{sanpham}
+\begin{chuy}
+Các quy tắc trên vẫn đúng khi $x\to x_0^+$, $x\to x_0^-$.
+\end{chuy}
+
+\textbf{Ví dụ 9, Ví dụ 10.} $\lim\limits_{x\to 0}\dfrac{x+1}{x^2}=+\infty$; $\lim\limits_{x\to 1^+}\dfrac1{x(1-x)}=-\infty$; $\lim\limits_{x\to 1^-}\dfrac1{x(1-x)}=+\infty$.
 
 \paragraph{LUYỆN TẬP, VẬN DỤNG}
 \textbf{Thời gian:} 28 phút. \textbf{Phương pháp, kĩ thuật:} nhóm, phân hoá.
@@ -266,6 +408,14 @@ Vận dụng tổng hợp các dạng giới hạn.
 
 \begin{hdnd}\end{hdnd}
 Bài 5.10 đến 5.13 (tr. 118); sau đó làm trên web Dạng 2, 3, 5.
+
+\textbf{▸ Đề Bài 5.10 (SGK tr. 118):} Tính: a) $\lim\limits_{x\to 1^+}\dfrac{x-2}{x-1}$; b) $\lim\limits_{x\to 4^-}\dfrac{x^2-x+1}{4-x}$.
+
+\textbf{▸ Đề Bài 5.11 (SGK tr. 118):} Cho $g(x)=\dfrac{x^2-5x+6}{|x-2|}$. Tìm $\lim\limits_{x\to 2^+}g(x)$ và $\lim\limits_{x\to 2^-}g(x)$.
+
+\textbf{▸ Đề Bài 5.12 (SGK tr. 118):} Tính: a) $\lim\limits_{x\to +\infty}\dfrac{1-2x}{\sqrt{x^2+1}}$; b) $\lim\limits_{x\to +\infty}(\sqrt{x^2+x+2}-x)$.
+
+\textbf{▸ Đề Bài 5.13 (SGK tr. 118):} Cho $f(x)=\dfrac2{(x-1)(x-2)}$. Tìm $\lim\limits_{x\to 2^+}f(x)$ và $\lim\limits_{x\to 2^-}f(x)$.
 
 \begin{hdsp}\end{hdsp}
 \textbf{5.10.} a) Tử $\to-1$, mẫu $\to0^+$: $-\infty$. b) $x\to4^-$: tử $\to13$, mẫu $\to0^+$: $+\infty$.
