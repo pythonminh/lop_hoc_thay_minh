@@ -316,17 +316,17 @@
       case "multicols": { const g = group(body, 0); return `<div class="multi">${paragraphs(inline(g ? body.slice(g[1]) : body, ctx))}</div>`; }
       case "tabular": case "tabularx": case "longtable": case "array": {
         let b = body; if (base === "tabularx") { const g = group(b, 0); if (g) b = b.slice(g[1]); }
-        const spec = group(b, 0); if (spec) b = b.slice(spec[1]);
+        const spec = group(b, 0); if (spec) b = b.slice(spec[1]); const wide = !!spec && /p\s*\{/.test(spec[0]) && /hoạt động của/i.test(b); // bảng việc của GV – HS: ô chữ dài, căn trái
         // tách dòng tại \\ ở mức ngoài cùng (bỏ qua \\ nằm trong {...} như \shortstack{a\\b}, \makecell{...})
         const splitRows = t => { const out = []; let d = 0, cur = ""; for (let k = 0; k < t.length; k++) { const ch = t[k];
           if (ch === "\\" && t[k + 1] === "\\" && d === 0) { out.push(cur); cur = ""; k++; const o = /^\s*\[[^\]]*\]/.exec(t.slice(k + 1)); if (o) k += o[0].length; continue; }
           if (ch === "\\") { cur += t.substr(k, 2); k++; continue; } if (ch === "{") d++; if (ch === "}") d--; cur += ch; } out.push(cur); return out; };
         const rows = splitRows(b).map(r => r.replace(/\\(hline|cline\{[^}]*\}|toprule|midrule|bottomrule)/g, "").trim()).filter(r => r);
         const cells = r => { const out = []; let d = 0, cur = ""; for (let k = 0; k < r.length; k++) { const ch = r[k]; if (ch === "\\") { cur += r.substr(k, 2); k++; continue; } if (ch === "{") d++; if (ch === "}") d--; if (ch === "$") { const j = r.indexOf("$", k + 1); if (j > 0) { cur += r.slice(k, j + 1); k = j; continue; } } if (ch === "&" && d === 0) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out; };
-        return `<div class="tblwrap"><table>${rows.map(r => "<tr>" + cells(r).map(c => {
+        return `<div class="tblwrap"><table${wide ? ' class="tw"' : ""}>${rows.map(r => "<tr>" + cells(r).map(c => {
           const mc = /^\s*\\multicolumn\s*\{(\d+)\}\s*\{[^}]*\}\s*\{([\s\S]*)\}\s*$/.exec(c);
           const cell = x => inline(x.replace(/\\(?:shortstack|makecell)\s*(?:\[[^\]]*\])?\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g, (m, t) => t.split(/\\\\/).map(z => z.trim()).join("\u0001")), ctx).replace(/\u0001/g, "<br>");
-          return mc ? `<td colspan="${mc[1]}">${cell(mc[2])}</td>` : `<td>${cell(c)}</td>`; }).join("") + "</tr>").join("")}</table></div>`;
+          return mc ? `<td colspan="${mc[1]}">${cell(mc[2])}</td>` : `<td>${wide ? paragraphs(cell(c)) : cell(c)}</td>`; }).join("") + "</tr>").join("")}</table></div>`;
       }
       case "tikzpicture": case "circuitikz": {
         const src = `\\begin{${env}}${body}\\end{${env}}`;

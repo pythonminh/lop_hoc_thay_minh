@@ -319,6 +319,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["191", "28/12/2026", ["ADMIN: kế hoạch bài dạy có bảng hai cột việc của GV – việc của HS theo từng bước, xem rõ cả trên điện thoại", "Kế hoạch Toán 10, Toán 11 học kì 2 soạn lại theo mẫu mới: đủ thời lượng từng tiết, đồ thị vẽ lại, công thức trình bày rõ"]],
     ["190", "27/12/2026", ["ADMIN: kế hoạch bài dạy tự chuẩn hóa khi mở và khi lưu: đủ và đúng thứ tự I. Mục tiêu, II. Thiết bị, III. Tiến trình; phần soạn trùng chuyển xuống mục Phương án dạy khác", "44 kế hoạch có thêm bài tập ôn ở nhà theo từng tiết, bấm vào là mở đúng câu"]],
     ["189", "27/12/2026", ["Mỗi câu có nút 🔊 Đọc đề: giọng nhẹ, chậm, ngắt từng ý cho cả lớp nghe và ghi; đọc đủ công thức, đơn vị; chỉnh được tốc độ, thời gian nghỉ, số lần đọc. Màn chiếu trực tiếp cũng có"]],
     ["188", "27/12/2026", ["ADMIN có nút Đang làm bài ngay trên đầu trang"]],
