@@ -319,6 +319,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["187", "27/12/2026", ["ADMIN xem được ngay lúc này học sinh nào đang làm đề nào, câu nào đúng, câu nào sai; làm bài có tính giờ thì em ghi họ tên và lớp trước khi bắt đầu"]],
     ["186", "26/12/2026", ["Rớt mạng, văng ra vẫn làm tiếp: có dòng Làm tiếp ở trang chủ, mở lại được khi mất mạng, phòng chiếu tự nối lại và giữ câu chọn dở"]],
     ["185", "26/12/2026", ["Bảng điểm phòng chiếu tải về là tệp Excel có cột, màu đúng sai, đáp án và tỉ lệ đúng từng câu"]],
     ["184", "26/12/2026", ["Đề vừa đưa lên mở được ngay, không còn báo không tải được tệp trong lúc web cập nhật"]],
@@ -381,7 +382,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=55"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=56"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1575,7 +1576,7 @@
     const listD = groups.filter(g => g.n); // dạng chưa có câu nào thì không đưa vào danh sách chọn
     const dangNav = multi && listD.length ? `<nav class="dangNav" hidden><div class="dnBox"><header><b>📂 Chọn dạng bài</b><button type="button" class="dnX" aria-label="Đóng">✕</button></header><div class="dnL"><button type="button" class="dchip all" data-d=""><span>☰</span><em>Tất cả các dạng</em><small>${doc.qs.length} câu</small></button>${listD.map(g => `<button type="button" class="dchip" data-d="${g.no}"><span>${g.no}</span><em>${esc(g.name)}</em><small>${g.n} câu</small></button>`).join("")}</div></div></nav>` : "";
     $(".loading").remove();
-    view().insertAdjacentHTML("beforeend", tools + fbar + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
+    view().insertAdjacentHTML("beforeend", tools + (doc.qs.length && !adminSession() && !leaderGroup() ? watchNote("Thầy xem được em đang làm bài này, câu nào đúng, câu nào sai.") : "") + fbar + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
     view().querySelector(".fbar [data-back]")?.addEventListener("click", () => history.back());
     if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); }
     else view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(p => { if (p.querySelector(".box-h")) boxLT(p); }); // phương pháp, ví dụ mẫu đặt ngay trong trang dạng bài
@@ -1789,6 +1790,34 @@
     } catch {} // mất mạng hoặc máy chủ chưa mở: giữ lại, lần sau gửi tiếp
   }
   addEventListener("online", () => { ratePush(); errPush(); }); setTimeout(() => { ratePush(); errPush(); }, 8000);
+  /* ---------- báo bài đang làm cho Thầy (tools/rate-worker, /watch): đề nào, tên, đã chọn gì, đúng hay sai. Chỉ ADMIN và trưởng nhóm xem, tự xóa sau 24 giờ ---------- */
+  const WT = { cur: null, t: 0, last: 0, fin: false }, WNAME = "lhm-duel-name";
+  const watchName = () => { if (student()) return vipState.name; try { return localStorage.getItem(WNAME) || ""; } catch { return ""; } };
+  const watchNote = t => `<p class="muted sm watchNote">👁 ${t}</p>`;
+  // [loại, số câu trong phần theo đề gốc, số câu gốc, đã chọn (chữ theo đề gốc vì mỗi máy một thứ tự xáo), điểm 0–1 hoặc null]
+  function watchCells(f, qs, val) {
+    const src = S.docs.get(f.id)?.qs || [], out = [];
+    for (const q of qs) {
+      if (q.type === "TL") continue; const no = q.ono || q.no, o = src[no - 1] || q, v = val(q); let t = "", r = null;
+      if (q.type === "TN" && v != null) { const i = o.options.indexOf(q.options[v]); t = LETTERS[i < 0 ? v : i]; if (q.answer != null) r = +v === q.answer ? 1 : 0; }
+      if (q.type === "DS" && Array.isArray(v) && v.some(x => x != null)) { t = v.map(x => x == null ? "–" : x === "1" ? "Đ" : "S").join(""); if (q.answer?.length === 4 && v.length === 4 && v.every(x => x != null)) r = v.filter((x, i) => (x === "1") === q.answer[i]).length / 4; }
+      if (q.type === "TLN" && v != null && String(v).trim()) { t = String(v).trim().slice(0, 20); const k = tlnOk(t, q.answer); if (k != null) r = k ? 1 : 0; }
+      out.push([q.type, src.filter((x, i) => i < no && x.type === q.type).length || 1, no, t, r]);
+    }
+    const O = ["TN", "DS", "TLN"]; return out.sort((a, b) => O.indexOf(a[0]) - O.indexOf(b[0]) || a[2] - b[2]);
+  }
+  function watchOn(cur, now) { if (adminSession() || leaderGroup()) return; WT.cur = cur; if (now) watchPush(); } // giáo viên làm thử thì không báo
+  function watchTouch() { if (!WT.cur) return; WT.cur.on = true; clearTimeout(WT.t); WT.t = setTimeout(watchPush, Math.max(1200, WT.last + 10e3 - Date.now())); }
+  async function watchPush(bye) {
+    const c = WT.cur; if (!c || !RATE_API) return; clearTimeout(WT.t); WT.t = 0; WT.last = Date.now();
+    try {
+      const b = c.data(), body = JSON.stringify({ d: rateDev(), n: watchName(), ...b }); if (b.done) c.on = false; // làm xong thì thôi báo có mặt
+      await fetch(RATE_API + "/watch", { method: "POST", credentials: "omit", keepalive: bye === true, headers: { "Content-Type": "application/json", ...(student() ? { Authorization: "Bearer " + vipState.token, "X-VIP-Device": vipDevice() } : {}) }, body });
+    } catch {} // mất mạng: lượt sau gửi lại toàn bộ bài, không cần giữ
+  }
+  function watchOff() { if (WT.t) watchPush(true); WT.cur = null; clearTimeout(WT.t); WT.t = 0; }
+  setInterval(() => { if (WT.cur?.on && !document.hidden && Date.now() - WT.last > 40e3) watchPush(); }, 5000); // còn mở bài thì báo « đang có mặt »
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { if (WT.t) watchPush(true); } else if (WT.cur?.on) watchTouch(); });
   // học sinh báo đề sai / đề lỗi: trưởng nhóm xem và tick chuyển, ADMIN sửa (danh sách ở trang quản trị, assets/admin.js)
   const ERK = [["de", "Đề sai"], ["loi", "Đề lỗi chữ, công thức, hình"], ["da", "Đáp án, lời giải sai"]];
   async function errPush() { // trả về true khi đã gửi hết
@@ -2118,7 +2147,9 @@
   // Luyện tập: chọn xong mới được kiểm tra; đã kiểm tra thì khóa câu (lưu trên máy) cho tới khi "Làm lại bài".
   function bindPractice(root, doc, f) {
     const KEY = "lhm-practice-" + f.id, saved = store.get(KEY, {});
-    const record = (no, v) => { const d = store.get(KEY, {}); d[no] = v; store.set(KEY, d); };
+    const record = (no, v) => { const d = store.get(KEY, {}); d[no] = v; store.set(KEY, d); watchTouch(); };
+    const t0 = Date.now(); if (doc.qs.some(q => q.type !== "TL")) watchOn({ data: () => { const a = store.get(KEY, {}), qs = doc.qs.filter(q => q.type !== "TL"), all = qs.every(q => a[q.no] !== undefined);
+      return { k: fnv("luyen" + f.id + watchName()), f: f.id, m: "luyen", t: defTitle(f).slice(0, 160), el: Date.now() - t0, a: watchCells(f, qs, q => a[q.no]), done: all ? 1 : 0 }; } });
     let done = 0;
     for (const card of root.querySelectorAll(".q")) {
       const q = doc.qs[+card.dataset.no - 1]; if (!q) continue;
@@ -3645,21 +3676,26 @@ QUY TẮC:
       const nos = qs.filter(q => q.dg === name).map(q => q.no).sort((a, b) => a - b), m = Math.max(3, Math.ceil(cfg.m * nos.length / qs.length)), t = `${cfg.t.slice(0, 80)} – ${name}`.slice(0, 160);
       return { name, nos, m, t, tok: `${f.id}-${m}-${cfg.r}-${nos.map(x => x.toString(36)).join(".")}~${b64.enc(t)}` };
     }); if (byD.length < 2) byD.length = 0;
+    const watched = (sections, s) => ({ on: true, data: () => { const st = store.get(KEY) || s, st0 = st.end - cfg.m * 60e3; return { k: fnv(token.split("/")[0] + st.end), f: f.id, m: "thi", t: cfg.t.slice(0, 160), el: Math.max(0, (st.done || Date.now()) - st0), left: Math.max(0, st.end - Date.now()),
+      a: watchCells(f, sections.flatMap(x => x[1]), q => st.a[String(q.no)]), done: st.done ? 1 : 0, sc: st.done ? s.sc : null }; } });
     const intro = () => {
       const dl = cfg.d && cfg.d.n ? `<div class="duelBan">⚔️ <b>${esc(cfg.d.n)}</b> thách em làm bài này${cfg.d.s != null ? `: đạt <b>${String(cfg.d.s).replace(".", ",")}/10</b>${cfg.d.k != null ? ` (đúng ${cfg.d.k}/${cfg.d.N} câu)` : ""}${cfg.d.sec ? ` trong ${mmssOf(cfg.d.sec)}` : ""}. Em có vượt qua không?` : "!"}</div>` : "";
       view().innerHTML = `<section class="examIntro">${dl}<p class="eyebrow">${esc(monLop(f))}</p><h1>${esc(cfg.t)}</h1>
         <ul class="facts"><li>⏱ <b>${cfg.m} phút</b></li><li>📄 <b>${qs.length} câu</b>: ${sections.map(([t, a]) => a.length + " " + TYPE_NAME[t].toLowerCase()).join(", ")}</li><li>Hết giờ bài tự nộp.</li></ul>
+        ${student() || adminSession() || leaderGroup() ? "" : `<label class="whoIn">Họ tên và lớp của em<input id="exWho" maxlength="40" autocomplete="name" value="${esc(watchName())}" placeholder="VD: Nguyễn Minh Anh 12A1"></label>`}${adminSession() || leaderGroup() ? "" : watchNote("Trong lúc em làm, Thầy xem được em đang làm đề này, câu nào đúng, câu nào sai.")}
         <button class="btn primary big" id="go">${byD.length ? `Làm cả ${qs.length} câu` : "Bắt đầu làm bài"}</button>
         ${byD.length ? `<div class="byD"><p><b>Hoặc chọn một dạng để làm riêng:</b></p>${byD.map((g, i) => `<button type="button" class="dchip" data-i="${i}"><span>${store.get("lhm-exam-" + fnv(g.tok))?.done ? "✓" : i + 1}</span><em>${esc(g.name)}</em><small>${g.nos.length} câu · ${g.m} phút</small></button>`).join("")}</div>` : ""}</section>`;
       for (const b of view().querySelectorAll(".byD .dchip")) b.onclick = () => { const g = byD[b.dataset.i]; (S.parExam ||= {})[g.tok] = location.hash; location.hash = `#/thi/${g.tok}/${slugify(g.t)}`; };
-      $("#go").onclick = () => { if (isTablet()) goFull(); store.set(KEY, { end: cfg.s ? cfg.s + cfg.m * 60e3 : Date.now() + cfg.m * 60e3, a: {}, seed: newSeed() }); run(); };
+      let auto = false; const who = $("#exWho"); if (who) who.oninput = () => { try { localStorage.setItem(WNAME, who.value.trim().slice(0, 40)); } catch {} };
+      $("#go").onclick = () => { if (who?.isConnected && !student() && !who.value.trim() && !auto) { toast("Em ghi họ tên và lớp trước khi bắt đầu."); who.focus(); return; }
+        if (isTablet()) goFull(); store.set(KEY, { end: cfg.s ? cfg.s + cfg.m * 60e3 : Date.now() + cfg.m * 60e3, a: {}, seed: newSeed() }); run(); };
       if (cfg.s) {
         const go = $("#go"), end = cfg.s + cfg.m * 60e3;
         const wait = () => {
           if (!document.body.contains(go)) return clearInterval(w);
           const now = Date.now();
           if (now < cfg.s) { const s = Math.ceil((cfg.s - now) / 1000); go.disabled = true; go.textContent = `Cả lớp bắt đầu lúc ${hhmm(cfg.s)} · còn ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
-          else if (now < end) { clearInterval(w); go.disabled = false; go.textContent = "Bắt đầu làm bài"; go.click(); }
+          else if (now < end) { clearInterval(w); go.disabled = false; go.textContent = "Bắt đầu làm bài"; auto = true; go.click(); } // cả lớp vào giờ: chưa kịp ghi tên vẫn được làm
           else { clearInterval(w); go.disabled = true; go.textContent = "Đã hết giờ làm bài"; }
         };
         const w = setInterval(wait, 500); wait();
@@ -3676,7 +3712,7 @@ QUY TẮC:
       drawFigures(view(), ctx);
       setTimeout(() => { for (const i of view().querySelectorAll("img[loading=lazy]")) i.loading = "eager"; }, 1500); // tải sẵn hình mọi câu, mất mạng giữa chừng vẫn đủ hình
       const cards = [...view().querySelectorAll(".q")];
-      const save = () => { const s = store.get(KEY); if (s && !s.done) { s.a = collect(); store.set(KEY, s); } };
+      const save = () => { const s = store.get(KEY); if (s && !s.done) { s.a = collect(); store.set(KEY, s); watchTouch(); } };
       const collect = () => { const a = {}; for (const c of cards) { const k = c.dataset.key, t = c.dataset.type;
         if (t === "TN") { const p = c.querySelector(".opt.picked"); if (p) a[k] = +p.dataset.i; }
         if (t === "DS") a[k] = [...c.querySelectorAll(".tfrow")].map(r => r.dataset.v ?? null);
@@ -3691,6 +3727,7 @@ QUY TẮC:
         if (t === "TLN") { const inp = c.querySelector("input"); inp.value = v || ""; tlnPaint(inp); inp.oninput = save; }
         if (t === "TL") { c.querySelector(".stem").insertAdjacentHTML("afterend", '<textarea class="tlAns" rows="4" placeholder="Ghi tóm tắt bài làm (không chấm tự động)"></textarea>'); const ta = c.querySelector("textarea"); ta.value = v || ""; ta.oninput = save; }
       }
+      watchOn(watched(sections, st), true);
       // đánh dấu câu cần xem / làm lại: lưu cùng bài đang làm
       const mks = new Set((st.mk || []).map(String));
       for (const c of cards) {
@@ -3746,7 +3783,7 @@ QUY TẮC:
       const finish = auto => {
         if (!auto) { const blank = cards.filter(c => { const a = collect()[c.dataset.key]; return a == null || a === "" || (Array.isArray(a) && a.some(x => x == null)); }).length;
           if (!confirm(blank ? `Còn ${blank} câu chưa làm xong. Nộp bài?` : "Nộp bài?")) return; }
-        clearInterval(timer); const s = store.get(KEY); s.a = collect(); s.done = Math.min(Date.now(), s.end || Infinity); store.set(KEY, s); result();
+        clearInterval(timer); const s = store.get(KEY); s.a = collect(); s.done = Math.min(Date.now(), s.end || Infinity); store.set(KEY, s); WT.fin = true; result();
       };
       $("#submit").onclick = () => finish(false); $("#submit2").onclick = () => finish(false);
       const timer = setInterval(tick, 500); tick(); // sau finish: bài mở lại có thể đã hết giờ
@@ -3763,6 +3800,7 @@ QUY TẮC:
         got += pts; max += mx; rows.push({ q, no, dno: rows.filter(x => x.t === t).length + 1, t, v, ok, pts, mx });
       }
       const score10 = max ? Math.round(got / max * 100) / 10 : 0;
+      if (WT.fin) { WT.fin = false; watchOn({ ...watched(sections, { ...st, sc: score10 }), on: false }, true); }
       if (student() && qs.length === doc.qs.length && max) { const p = PG.all[f.id] || {}; if (!(p.x && p.s >= score10)) setProg(f, { t: autoN(f), s: Math.max(p.s || 0, score10), x: p.x || Date.now() }); } // chỉ tính khi làm trọn đề
       const fmt = x => String(Math.round(x * 100) / 100).replace(".", ",");
       const mkd = rows.filter(r => (st.mk || []).map(String).includes(String(r.q.no)));
@@ -3837,7 +3875,7 @@ QUY TẮC:
     // bài bỏ dở từ trước, nay đã hết giờ: chưa làm câu nào thì cho làm mới, có làm thì nộp phần đã làm
     const late = saved && !saved.done && saved.end <= Date.now(), any = saved && Object.values(saved.a || {}).some(v => Array.isArray(v) ? v.some(x => x != null) : v != null && v !== "");
     if (late && !any) { store.del(KEY); intro(); }
-    else if (late) { saved.done = saved.end; store.set(KEY, saved); result(); toast("Bài lần trước đã hết giờ nên tự nộp. Bấm « Làm lại » để làm mới."); }
+    else if (late) { saved.done = saved.end; store.set(KEY, saved); WT.fin = true; result(); toast("Bài lần trước đã hết giờ nên tự nộp. Bấm « Làm lại » để làm mới."); }
     else if (!saved) intro(); else if (saved.done) result(); else run();
   }
 
@@ -3912,7 +3950,7 @@ QUY TẮC:
     view().innerHTML = '<p class="loading">Đang mở…</p>'; const ld = view().querySelector(".loading"); await loadSlide(); if (ld.isConnected) await window.LHMSlide.page(slideApi(), view());
   }
   async function route() {
-    const h = location.hash.split("?")[0] || "#/";
+    const h = location.hash.split("?")[0] || "#/"; watchOff();
     window.scrollTo(0, 0);
     try {
       goBar(); syncFs();

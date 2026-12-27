@@ -222,6 +222,7 @@
         <label>Khoá AI: mỗi dòng một khoá, Gemini hoặc Claude (sk-ant-…)<textarea id="aGm" rows="3" autocomplete="off" spellcheck="false" style="-webkit-text-security:disc;font:14px/1.5 ui-monospace,Consolas,monospace;padding:9px 12px;border:1px solid var(--line);border-radius:10px">${A.esc(keyList().join("\n"))}</textarea></label>
         <label>Model Gemini<input id="aModel" value="${A.esc(get(K.model) || "gemini-2.5-flash")}"></label>
         <div class="row"><button class="btn primary" id="aSave">Lưu cài đặt</button><button class="btn" id="aClear">Xóa khỏi máy này</button></div></details>
+      <details class="adm-set" id="aWatch"><summary>👁 Đang làm bài · học sinh nào đang làm đề nào, đúng sai từng câu</summary><div id="aWatchBody"></div></details>
       <details class="adm-set" id="aVip"><summary>👥 Quản lí VIP · cấp PIN, gia hạn, khóa, duyệt đổi máy</summary><div id="aVipBody"><p class="muted sm">Đang tải…</p></div></details>
       <details class="adm-set" id="aErr"><summary>🚩 Học sinh báo đề sai, đề lỗi · trưởng nhóm đã tick, chờ sửa</summary><div id="aErrBody"></div></details>
       <details class="adm-set" id="aAud"><summary>🔎 Rà soát câu hỏi · báo cáo lỗi từ trưởng nhóm</summary><div id="aAudBody"></div></details>
@@ -250,6 +251,7 @@
     document.getElementById("aVip").addEventListener("toggle", e => { if (e.target.open) vipPanel(); });
     document.getElementById("aAud").addEventListener("toggle", e => { const b = document.getElementById("aAudBody"); if (e.target.open && !b.innerHTML) { b.innerHTML = auditHtml(); auditInit(); } });
     document.getElementById("aErr").addEventListener("toggle", e => { if (e.target.open) errPanel(); });
+    document.getElementById("aWatch").addEventListener("toggle", e => { if (e.target.open) watchPanel(); });
     document.getElementById("aGrp").addEventListener("toggle", e => { if (e.target.open) groupsPanel(); });
     const q = new URLSearchParams(location.hash.split("?")[1] || "").get("p"); if (q) openPath(q);
   }
@@ -259,6 +261,7 @@
     const L = leader(), g = L.group, files = A.S.manifest.files.filter(f => f.group === g.folder).sort((a, b) => a.path.localeCompare(b.path, "vi"));
     A.view().innerHTML = `<h1 class="pageT">Trưởng nhóm · ${A.esc(g.name)} <span class="row" style="display:inline-flex;gap:6px;vertical-align:middle"><button class="btn" id="aOut">Đăng xuất</button></span></h1>
       <p class="muted sm">Bạn chỉ thấy và quản lí học viên, tài liệu của nhóm <b>${A.esc(g.name)}</b>. Tài liệu lưu ở <code>ngan-hang/&lt;Môn&gt;/&lt;Lớp&gt;/Nhóm/${A.esc(g.folder)}/…</code> và chỉ học viên của nhóm xem được.</p>
+      <details class="adm-set" id="aWatch"><summary>👁 Đang làm bài · học sinh nào đang làm đề nào, đúng sai từng câu</summary><div id="aWatchBody"></div></details>
       <details class="adm-set" id="aVip" open><summary>👥 Học viên của nhóm · cấp PIN, gia hạn, khóa, duyệt đổi máy</summary><div id="aVipBody"><p class="muted sm">Đang tải…</p></div></details>
       <details class="adm-set" id="aErr"><summary>🚩 Học sinh báo đề sai, đề lỗi · tick để chuyển ADMIN</summary><div id="aErrBody"></div></details>
       <details class="adm-set" id="aAud"><summary>🔎 Rà soát câu hỏi · thiếu đáp án, thiếu lời giải, sai số phương án · báo ADMIN</summary><div id="aAudBody"></div></details>
@@ -270,6 +273,7 @@
     document.getElementById("aNew").onclick = newGroupFile;
     document.getElementById("aAud").addEventListener("toggle", e => { const b = document.getElementById("aAudBody"); if (e.target.open && !b.innerHTML) { b.innerHTML = auditHtml(); auditInit(); } });
     document.getElementById("aErr").addEventListener("toggle", e => { if (e.target.open) errPanel(); });
+    document.getElementById("aWatch").addEventListener("toggle", e => { if (e.target.open) watchPanel(); });
     vipPanel();
   }
   function newGroupFile() {
@@ -307,6 +311,45 @@
       box.querySelectorAll("[data-d]").forEach(b => b.onclick = () => put(b, b.dataset.d));
       box.querySelectorAll("[data-go]").forEach(a => a.onclick = () => { const x = X(a); try { sessionStorage.setItem("lhm-den-cau", JSON.stringify({ f: x.f, q: x.q })); } catch {} });
     } catch (e) { box.innerHTML = `<p class="err">${A.esc(e.message)}</p><button class="btn sm">↻ Thử lại</button>`; box.querySelector("button").onclick = () => errPanel(st); }
+  }
+
+  /* ---------- đang làm bài: học sinh nào, đề nào, câu nào đúng, sai; tự tải lại mỗi 10 giây ---------- */
+  const WA = { tab: "on", open: new Set(), t: 0, rows: [], busy: false };
+  const wMin = ms => ms < 60e3 ? "vừa xong" : ms < 3600e3 ? Math.floor(ms / 60e3) + " phút trước" : Math.floor(ms / 3600e3) + " giờ trước", wClk = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  const wCls = c => !c[3] ? "" : c[4] == null ? "na" : c[4] >= 1 ? "ok" : c[0] === "DS" && c[4] > 0 ? "half" : "bad";
+  async function watchPanel(quiet) {
+    const box = document.getElementById("aWatchBody"), det = document.getElementById("aWatch"); clearTimeout(WA.t); if (!box || !det.open) return;
+    if (!quiet) box.innerHTML = '<p class="muted sm">Đang tải…</p>';
+    if (!WA.busy && !(quiet && document.hidden)) {
+      WA.busy = true;
+      try { const r = await rapi("/watch"); WA.rows = r.items; WA.err = ""; WA.at = Date.now(); } catch (e) { WA.err = e.message; }
+      WA.busy = false; if (!box.isConnected) return; watchDraw(box);
+    }
+    clearTimeout(WA.t); WA.t = setTimeout(() => watchPanel(true), 10e3);
+  }
+  function watchDraw(box) {
+    const st = x => x.done ? "done" : x.ago < 130e3 ? "on" : "off", TAB = [["on", "Đang làm"], ["off", "Đã rời trang, chưa nộp"], ["done", "Đã nộp / làm xong"]], F = new Map(A.S.manifest.files.map(f => [f.id, f]));
+    const rows = WA.rows.filter(x => st(x) === WA.tab), G = new Map(); for (const x of rows) { const k = x.f + "|" + x.m + "|" + x.t; if (!G.has(k)) G.set(k, []); G.get(k).push(x); }
+    box.innerHTML = `<div class="row wrap" role="group">${TAB.map(([k, t]) => `<button class="btn sm${k === WA.tab ? " primary" : ""}" data-t="${k}">${t} (${WA.rows.filter(x => st(x) === k).length})</button>`).join("")}<button class="btn sm" data-r title="Tải lại">↻</button></div>
+      ${WA.err ? `<p class="err">${A.esc(WA.err)}</p>` : `<p class="muted sm">Cập nhật lúc ${new Date(WA.at).toLocaleTimeString("vi-VN")}, tự tải lại mỗi 10 giây. Bấm tên để xem từng câu, bấm số câu để xem đề. Dữ liệu tự xóa sau 24 giờ.</p>`}
+      ${[...G.values()].sort((a, b) => b.length - a.length).map(g => { const f = F.get(g[0].f); return `<h4 class="wtH">${g[0].m === "thi" ? "⏱" : "📖"} <a href="#/f/${A.esc(g[0].f)}" target="_blank" rel="noopener">${A.esc(g[0].t || f?.title || "Đề đã xóa")}</a> <small class="muted">${A.esc(f ? [f.subject, f.grade].join(" · ") : "")} · ${g[0].m === "thi" ? "tính giờ" : "luyện tập"} · ${g.length} em</small></h4>` +
+        g.sort((a, b) => a.n.localeCompare(b.n, "vi")).map(x => { const c = x.a, n = k => c.filter(z => wCls(z) === k).length, d = c.filter(z => z[3]).length, id = x.id;
+          return `<details class="wtR" data-id="${A.esc(id)}"${WA.open.has(id) ? " open" : ""}><summary><b>${A.esc(x.n || "Chưa ghi tên")}</b>${x.vip ? ' <span class="vTag">⭐ VIP</span>' : ""}<span class="wtN">làm ${d}/${c.length} · <i class="g">✓ ${n("ok")}</i> · <i class="r">✗ ${n("bad")}</i>${n("half") ? ` · <i class="h">◐ ${n("half")}</i>` : ""}</span>
+            <span class="wtT muted sm">${x.done ? `${x.sc != null ? `<b>${String(x.sc).replace(".", ",")} điểm</b> · ` : ""}${wMin(x.ago)}` : x.left != null ? `⏳ còn ${wClk(x.left)}` : `đã làm ${wClk(x.el)}`}${!x.done && x.idle > 180e3 ? ` · chọn câu gần nhất ${wMin(x.idle)}` : ""}</span></summary>
+            ${["TN", "DS", "TLN"].filter(t => c.some(z => z[0] === t)).map(t => `<p class="wtP">${{ TN: "Trắc nghiệm", DS: "Đúng/Sai", TLN: "Trả lời ngắn" }[t]}</p><div class="wtG">${c.map((z, i) => z[0] === t ? `<button type="button" class="wtC ${wCls(z)}" data-i="${i}" title="Câu ${z[1]}${z[3] ? ": " + A.esc(z[3]) : ": chưa làm"}">${z[1]}<small>${A.esc(z[3] || "·")}</small></button>` : "").join("")}</div>`).join("")}</details>`; }).join(""); }).join("") || (WA.err ? "" : `<p class="muted sm">${{ on: "Lúc này chưa có học sinh nào đang làm bài.", off: "Không có bài nào bỏ dở.", done: "Chưa có bài nộp trong 24 giờ qua." }[WA.tab]}</p>`)}`;
+    box.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { WA.tab = b.dataset.t; watchDraw(box); }); box.querySelector("[data-r]").onclick = () => watchPanel(true);
+    box.querySelectorAll(".wtR").forEach(d => { d.ontoggle = () => d.open ? WA.open.add(d.dataset.id) : WA.open.delete(d.dataset.id); d.querySelectorAll(".wtC").forEach(b => b.onclick = () => { const x = WA.rows.find(r => r.id === d.dataset.id); watchQ(x, x.a[+b.dataset.i], F.get(x.f)); }); });
+  }
+  async function watchQ(x, c, f) { // xem một câu: đề, đáp án đúng, em đã chọn gì
+    if (!f) return A.toast("Đề này không còn trên hệ thống.");
+    let q; try { q = (await A.loadDoc(f)).qs[c[2] - 1]; } catch (e) { return A.toast(e.message); } if (!q || q.type !== c[0]) return A.toast("Đề vừa được sửa, câu này đã đổi chỗ.");
+    const d = document.createElement("dialog"), ctx = { tikz: [] }, me = c[3]; d.className = "examDlg wtDlg";
+    d.innerHTML = `<form method="dialog"><h3>Câu ${c[1]} · ${A.esc(x.n || "Chưa ghi tên")}</h3><div class="stem">${A.rich(q.stem, f, ctx)}</div>
+      ${q.type === "TLN" || !q.options.length ? "" : `<div class="wtO">${q.options.map((o, i) => { const L = q.type === "TN", pick = L ? me === "ABCD"[i] : me[i] && me[i] !== "–", key = L ? (i === q.answer ? "đáp án đúng" : "") : q.answer ? "đáp án: " + (q.answer[i] ? "Đúng" : "Sai") : "", good = L ? i === q.answer : q.answer && (me[i] === "Đ") === q.answer[i];
+        return `<div class="${pick ? good ? "ok" : "bad" : L && i === q.answer ? "key" : ""}"><b>${L ? "ABCD"[i] + "." : "abcd"[i] + ")"}</b><div>${A.rich(o.text, f, ctx)}</div><small>${[pick ? "em chọn" + (L ? "" : " " + (me[i] === "Đ" ? "Đúng" : "Sai")) : "", key].filter(Boolean).join(" · ")}</small></div>`; }).join("")}</div>`}
+      ${q.type === "TLN" ? `<p>Em trả lời: <b>${A.esc(me || "chưa làm")}</b> · Đáp số: <b>${A.esc(String(q.answer ?? "chưa có").replace(/\{([.,])\}/g, "$1"))}</b></p>` : me ? "" : "<p>Em chưa làm câu này.</p>"}
+      ${q.type === "TN" ? '<p class="muted sm">Thứ tự A, B, C, D theo đề gốc; trên máy học sinh đã được xáo.</p>' : ""}<div class="row end"><button class="btn primary">Đóng</button></div></form>`;
+    document.body.append(d); d.addEventListener("close", () => d.remove()); d.showModal(); A.typeset(d); A.drawFigures(d, ctx);
   }
 
   /* ---------- RÀ SOÁT câu hỏi + báo cáo lỗi cho ADMIN ---------- */

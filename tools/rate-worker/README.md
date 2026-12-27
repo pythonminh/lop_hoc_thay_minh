@@ -1,8 +1,9 @@
-# Máy chủ gom sao và báo lỗi câu hỏi (lhm-sao)
+# Máy chủ gom sao, báo lỗi câu hỏi và theo dõi bài đang làm (lhm-sao)
 
 Cloudflare Worker + D1, tách riêng với máy chủ VIP.
 
 - Học sinh chấm sao, báo lỗi: ẩn danh, chỉ giữ mã máy ngẫu nhiên đã băm. Không giữ tên, số điện thoại, IP.
+- Bài đang làm (`/watch`): tên học sinh, đề, từng câu đã chọn, đúng hay sai. Chỉ ADMIN xem tất cả, trưởng nhóm chỉ xem học viên VIP của nhóm mình. Tự xóa sau 24 giờ. Trang có ghi rõ cho học sinh biết. Đúng/sai do máy học sinh tự chấm nên chỉ để theo dõi, không dùng làm điểm chính thức.
 - Danh sách câu bị báo: chỉ trưởng nhóm và ADMIN xem. Trưởng nhóm tick / bỏ tick chuyển ADMIN, chỉ ADMIN ghi « Đã xử lí ».
 - Quyền do máy chủ VIP xác nhận qua binding `VIP`; máy chủ này không lưu khóa. Máy chủ VIP cũ chỉ có ADMIN, trưởng nhóm cần máy chủ VIP mới (`tools/vip-worker`).
 

@@ -1,10 +1,12 @@
 // Máy chủ gom sao đánh giá và báo lỗi câu hỏi — Lớp Học Thầy Minh. Cloudflare Worker + D1.
-// Ẩn danh: chỉ giữ mã máy ngẫu nhiên (đã băm), không giữ tên, số điện thoại hay địa chỉ IP.
+// Sao và báo lỗi: ẩn danh, chỉ giữ mã máy ngẫu nhiên (đã băm). Bài đang làm (watch): có tên học sinh, băm mã máy riêng nên không ghép được với sao; tự xóa sau 24 giờ.
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS rates (f TEXT NOT NULL, q TEXT NOT NULL, d TEXT NOT NULL, s INTEGER NOT NULL, h INTEGER, ok INTEGER, t INTEGER NOT NULL, PRIMARY KEY (f, q, d))`,
   // học sinh báo đề sai / đề lỗi; flags: trưởng nhóm tick chuyển ADMIN (send), ADMIN xử lí xong (done)
   `CREATE TABLE IF NOT EXISTS errs (f TEXT NOT NULL, q TEXT NOT NULL, d TEXT NOT NULL, no INTEGER, k TEXT NOT NULL, note TEXT, t INTEGER NOT NULL, PRIMARY KEY (f, q, d))`,
   `CREATE TABLE IF NOT EXISTS flags (f TEXT NOT NULL, q TEXT NOT NULL, st TEXT NOT NULL, who TEXT, at INTEGER NOT NULL, PRIMARY KEY (f, q))`,
+  // bài đang làm: d máy (băm), k lượt làm, n tên, vip tên do máy chủ VIP xác nhận, g nhóm, m thi / luyen, t tên đề, s bắt đầu, e hết giờ, a từng câu (JSON), done đã nộp, sc điểm, la lúc chọn câu gần nhất, u lúc báo gần nhất
+  `CREATE TABLE IF NOT EXISTS watch (d TEXT NOT NULL, k TEXT NOT NULL, f TEXT NOT NULL, n TEXT, vip INTEGER NOT NULL DEFAULT 0, g TEXT, m TEXT NOT NULL, t TEXT, s INTEGER NOT NULL, e INTEGER, a TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0, sc REAL, la INTEGER NOT NULL, u INTEGER NOT NULL, PRIMARY KEY (d, k))`,
 ];
 const KINDS = ["de", "loi", "da"];
 let ready = null;
@@ -13,6 +15,20 @@ const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", 
 const ID = /^[0-9a-f]{6,12}$/;
 const hits = new Map(), WIN = 10 * 60e3, LIMIT = 600; // cả lớp có thể chung một mạng nên để rộng
 const wrong = new Map(); // khóa sai theo IP
+const KEEP = 24 * 3600e3, wHits = new Map(), WLIM = 6000; // một lớp 40 em chung mạng, mỗi em 10 giây một lượt
+const text = (s, n) => String(s ?? "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+const span = x => Number.isFinite(x) ? Math.max(0, Math.min(KEEP, Math.round(x))) : 0;
+const cell = c => Array.isArray(c) && ["TN", "DS", "TLN"].includes(c[0]) && [c[1], c[2]].every(n => Number.isInteger(n) && n > 0 && n < 5000) ? [c[0], c[1], c[2], text(c[3], 20), typeof c[4] === "number" && c[4] >= 0 && c[4] <= 1 ? c[4] : null] : null;
+const seen = new Map(); // quyền vừa hỏi máy chủ VIP: nhớ 60 giây vì bảng theo dõi tự tải lại liên tục
+async function roleFast(req, env) {
+  const k = await sha((req.headers.get("Authorization") || "") + "|" + (req.headers.get("X-VIP-Device") || "")), c = seen.get(k); if (c && Date.now() - c.t < 60e3) return c.w;
+  const w = await role(req, env); if (seen.size > 200) seen.clear(); seen.set(k, { t: Date.now(), w }); return w;
+}
+// tên học viên VIP lấy từ máy chủ VIP, không tin tên do máy gửi lên
+async function vipName(req, env) {
+  const a = req.headers.get("Authorization") || ""; if (!/^Bearer [a-f0-9]{48}$/.test(a) || !env.VIP) return null;
+  try { const r = await env.VIP.fetch("https://vip/api/vip/status", { headers: { Authorization: a, "X-VIP-Device": req.headers.get("X-VIP-Device") || "", "CF-Connecting-IP": req.headers.get("CF-Connecting-IP") || "local" } }); if (!r.ok) return null; const x = await r.json(); return x.vip === true && x.name ? { n: text(x.name, 40), g: x.group ? text(x.group, 80) : null } : null; } catch { return null; }
+}
 // Hỏi máy chủ VIP xem khóa này là ADMIN hay trưởng nhóm (nối nội bộ qua binding VIP); máy chủ này không giữ khóa nào.
 async function role(req, env) {
   const a = req.headers.get("Authorization") || "", ip = req.headers.get("CF-Connecting-IP") || "local", w = wrong.get(ip), bad = (m, s) => Object.assign(Error(m), { status: s });
@@ -21,7 +37,7 @@ async function role(req, env) {
   if (!env.VIP) throw bad("Máy chủ gom sao chưa nối với máy chủ VIP.", 503);
   const ask = p => env.VIP.fetch("https://vip/api/admin/" + p, { headers: { Authorization: a, "X-VIP-Device": req.headers.get("X-VIP-Device") || "", "CF-Connecting-IP": ip } });
   let r = await ask("whoami");
-  if (r.ok) { const x = await r.json(); if (x.role === "admin") return { role: "admin", name: "ADMIN" }; if (x.role === "leader" && x.group) return { role: "leader", name: String(x.group.name || "").slice(0, 80) }; }
+  if (r.ok) { const x = await r.json(); if (x.role === "admin") return { role: "admin", name: "ADMIN" }; if (x.role === "leader" && x.group) return { role: "leader", name: String(x.group.name || "").slice(0, 80), folder: text(x.group.folder, 80) }; }
   else if (r.status === 404 && (await ask("list")).ok) return { role: "admin", name: "ADMIN" }; // máy chủ VIP cũ: chỉ có ADMIN
   if (r.status >= 500) throw bad("Máy chủ VIP đang bận.", 503);
   if (wrong.size > 5000) wrong.clear(); wrong.set(ip, w && Date.now() - w.t < WIN ? { t: w.t, n: w.n + 1 } : { t: Date.now(), n: 1 });
@@ -37,6 +53,27 @@ export default {
     const url = new URL(req.url), p = url.pathname;
     try {
       if (p === "/ping") return json({ ok: true });
+      if (p === "/watch" && req.method === "POST") { // máy học sinh báo bài đang làm
+        if (!allow.includes(o)) return json({ error: "Không được phép" }, 403);
+        const ip = req.headers.get("CF-Connecting-IP") || "local", now = Date.now(); let h = wHits.get(ip); if (!h || now - h.t > WIN) h = { t: now, n: 0 }; h.n++; if (wHits.size > 5000) wHits.clear(); wHits.set(ip, h);
+        if (h.n > WLIM) return json({ error: "Gửi quá nhiều, thử lại sau." }, 429);
+        const raw = await req.text(); if (raw.length > 40000) return json({ error: "Dữ liệu quá lớn" }, 413);
+        let b; try { b = JSON.parse(raw); } catch { b = null; }
+        if (!b || !/^[0-9a-f]{32}$/.test(b.d) || !ID.test(b.k) || !ID.test(b.f) || !["thi", "luyen"].includes(b.m) || !Array.isArray(b.a) || b.a.length > 600) return json({ error: "Dữ liệu sai" }, 400);
+        const a = JSON.stringify(b.a.map(cell).filter(Boolean)); await ensure(env); const d = await sha("lhm-lam:" + b.d);
+        const old = await env.DB.prepare("SELECT n, vip, g FROM watch WHERE d=? AND k=?").bind(d, b.k).first(), v = old?.vip ? { n: old.n, g: old.g } : await vipName(req, env);
+        // đã nộp rồi thì bản « đang làm » tới muộn không mở lại bài thi; luyện tập làm lại thì được
+        await env.DB.prepare(`INSERT INTO watch(d,k,f,n,vip,g,m,t,s,e,a,done,sc,la,u) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(d,k) DO UPDATE SET n=excluded.n, vip=excluded.vip, g=excluded.g, t=excluded.t, s=excluded.s, e=excluded.e, la=CASE WHEN watch.a<>excluded.a THEN excluded.u ELSE watch.la END, a=excluded.a, done=excluded.done, sc=excluded.sc, u=excluded.u WHERE NOT (watch.m='thi' AND watch.done=1 AND excluded.done=0)`)
+          .bind(d, b.k, b.f, v ? v.n : text(b.n, 40), v ? 1 : 0, v?.g || null, b.m, text(b.t, 160), now - span(b.el), b.m === "thi" && Number.isFinite(b.left) ? now + span(b.left) : null, a, b.done ? 1 : 0, b.done && typeof b.sc === "number" && b.sc >= 0 && b.sc <= 10 ? b.sc : null, now, now).run();
+        if (Math.random() < .01) await env.DB.prepare("DELETE FROM watch WHERE u<?").bind(now - KEEP).run();
+        return json({ ok: true });
+      }
+      if (p === "/watch" && req.method === "GET") { // ADMIN xem tất cả, trưởng nhóm chỉ xem học viên nhóm mình
+        const w = await roleFast(req, env), now = Date.now(); await ensure(env); await env.DB.prepare("DELETE FROM watch WHERE u<?").bind(now - KEEP).run();
+        const q = w.role === "admin" ? env.DB.prepare("SELECT * FROM watch ORDER BY u DESC LIMIT 400") : env.DB.prepare("SELECT * FROM watch WHERE vip=1 AND g=? ORDER BY u DESC LIMIT 400").bind(w.folder);
+        // trả khoảng thời gian thay vì giờ: đồng hồ máy học sinh, máy Thầy lệch nhau cũng không sai
+        return json({ role: w.role, items: (await q.all()).results.map(x => ({ id: x.d.slice(0, 12) + x.k, f: x.f, n: x.n || "", vip: !!x.vip, m: x.m, t: x.t || "", a: JSON.parse(x.a), done: !!x.done, sc: x.sc, el: (x.done ? x.u : now) - x.s, left: x.e == null ? null : Math.max(0, x.e - now), ago: now - x.u, idle: now - x.la })) });
+      }
       if ((p === "/rate" || p === "/err") && req.method === "POST") {
         if (!allow.includes(o)) return json({ error: "Không được phép" }, 403);
         const ip = req.headers.get("CF-Connecting-IP") || "local", now = Date.now(); let h = hits.get(ip);
