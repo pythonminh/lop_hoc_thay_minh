@@ -11,13 +11,22 @@
 	% Mức: TH
 	Cho hàm số $f(x)-\heva{&\dfrac{x-3}{\sqrt{2x+3}-3} \text{ khi }x<3\\&(x-1)^{2} \text{ khi }x\ge3}$. Xét tính liên tục của hàm số tại điểm $x=3$
 	\loigiai{
-		Ta có $\lim\limits_{x\to3^{+}} f(x)=\lim\limits_{x\to3^{+}} (x-1)^{2}=4$
+		Tính giá trị của hàm số tại điểm $x=3$:
+		\[f(3) = (3 - 1)^2 = 4\]
+		
+		Tính giới hạn bên phải của hàm số khi $x \to 3^+$:
+		\[\lim\limits_{x\to3^{+}} f(x) = \lim\limits_{x\to3^{+}} (x-1)^{2} = (3 - 1)^2 = 4\]
 
-		$\lim\limits_{x\to3^{-}} =\lim\limits_{x\to3^{-}} \dfrac{x-3}{\sqrt{2x+3}-3}=\lim\limits_{x\to3^{-}} \dfrac{\sqrt{2x+3}+3}{2}=3$
+		Tính giới hạn bên trái của hàm số khi $x \to 3^-$:
+		\[\lim\limits_{x\to3^{-}} f(x) = \lim\limits_{x\to3^{-}} \dfrac{x-3}{\sqrt{2x+3}-3}\]
+		Nhân cả tử và mẫu với biểu thức liên hợp $\sqrt{2x+3}+3$:
+		\[\lim\limits_{x\to3^{-}} \dfrac{(x-3)(\sqrt{2x+3}+3)}{(2x+3)-9} = \lim\limits_{x\to3^{-}} \dfrac{(x-3)(\sqrt{2x+3}+3)}{2(x-3)}\]
+		\[= \lim\limits_{x\to3^{-}} \dfrac{\sqrt{2x+3}+3}{2} = \dfrac{\sqrt{2(3)+3}+3}{2} = \dfrac{3+3}{2} = 3\]
 
-		Do đó $\lim\limits_{x\to3^{-}} f(x)\ne\lim\limits_{x\to3^{+}} f(x)$
+		So sánh các giá trị giới hạn:
+		Vì $\lim\limits_{x\to3^{-}} f(x) \neq \lim\limits_{x\to3^{+}} f(x)$ ($3 \neq 4$) nên không tồn tại giới hạn $\lim\limits_{x\to3} f(x)$.
 
-		Vậy hàm số gián đoạn tại $x=3$
+		Kết luận: Hàm số gián đoạn tại điểm $x=3$.
 	}
 \end{bt}
 
