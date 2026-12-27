@@ -1,0 +1,297 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 16. Giới hạn của hàm số
+% Loại: Kế hoạch bài dạy (chỉ ADMIN xem)
+
+\section{Kế hoạch bài dạy – Bài 16. Giới hạn của hàm số}
+\href{#/f/5efbedb1}{📅 Kế hoạch giáo dục cả năm (tra theo tuần)}
+
+\textbf{Học liệu trên web:} \href{#/f/c2557bdb}{📘 Lý thuyết} \href{#/f/06d2ecbb}{💡 Phương pháp} \href{#/f/6a44d938}{📝 Bài tập đúng sai, trả lời ngắn (10 câu)} \href{#/f/7f544a9d}{📝 Dạng: Tìm giới hạn của hàm số bằng cách thay trực tiếp (12 câu)} \href{#/f/0ad9b559}{📝 Dạng: Tìm giới hạn của hàm số dạng vô định 0/0 (18 câu)} \href{#/f/11f4786c}{📝 Dạng: Tìm giới hạn của hàm số dạng vô định ∞/∞ (20 câu)} \href{#/f/cf02c8cc}{📝 Dạng: Tìm giới hạn của hàm số dạng vô định ∞ – ∞ và 0 × ∞ (16 câu)} \href{#/f/7bb575e7}{📝 Dạng: Tìm giới hạn một bên và giới hạn vô cùng (20 câu)} \href{#/f/6f1f7c20}{📝 Dạng: Tìm giới hạn hàm lượng giác (15 câu)} \href{#/f/a96b6137}{📝 Dạng: Câu hỏi từ đề kiểm tra (36 câu)}
+
+\begin{kienthuc}
+\textbf{Thời lượng: 3 tiết}; tuần 15 theo kế hoạch giáo dục trên web.
+
+\textbf{Yêu cầu cần đạt:}
+\begin{itemize}
+\item Nhận biết được khái niệm giới hạn hữu hạn của hàm số tại một điểm và tại vô cực, giới hạn một bên, giới hạn vô cực.
+\item Tính được một số dạng giới hạn của hàm số.
+\item Giải quyết được một số vấn đề thực tiễn gắn với giới hạn của hàm số.
+\end{itemize}
+\end{kienthuc}
+
+\textit{(Bản soạn bám SGK Toán 11 tập một – Kết nối tri thức, trang 111–118. Thầy cô đối chiếu, điều chỉnh cho phù hợp lớp.)}
+
+\subsection{I. MỤC TIÊU VỀ NĂNG LỰC, PHẨM CHẤT}
+\begin{mtnlr}\end{mtnlr}
+
+\begin{itemize}
+\item Tư duy và lập luận toán học: chuyển từ giới hạn dãy số sang giới hạn hàm số.
+\item Giải quyết vấn đề toán học: khử dạng vô định.
+\item Sử dụng công cụ: phần mềm vẽ đồ thị để quan sát giới hạn.
+\end{itemize}
+
+\begin{mtpc}\end{mtpc}
+
+Chăm chỉ, trung thực khi tính toán và báo cáo kết quả; có trách nhiệm trong hoạt động nhóm.
+
+\subsection{II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU}
+\begin{itemize}
+\item \textbf{GV:} phần mềm vẽ đồ thị (GeoGebra); bản chiếu hình 5.4, 5.5, 5.6; bảng quy tắc tr. 117.
+\item \textbf{HS:} SGK, máy tính cầm tay; ôn giới hạn dãy số, nhân liên hợp, phân tích thành nhân tử.
+\end{itemize}
+
+\subsection{III. TIẾN TRÌNH DẠY HỌC}
+\subsubsection{TIẾT 1}
+\begin{hoatdong}{MỞ ĐẦU – Khối lượng khi vận tốc gần bằng vận tốc ánh sáng}
+\textbf{Thời gian:} 5 phút. \textbf{Phương pháp, kĩ thuật:} nêu vấn đề.
+
+\begin{hdmt}\end{hdmt}
+Gợi động cơ học giới hạn hàm số.
+
+\begin{hdnd}\end{hdnd}
+Công thức $m=\dfrac{m_0}{\sqrt{1-\frac{v^2}{c^2}}}$ (SGK tr. 111).
+
+\begin{hdsp}\end{hdsp}
+HS dự đoán: $v$ càng gần $c$ thì $m$ càng lớn.
+
+\begin{hdtc}\end{hdtc}
+\begin{buoc1}\end{buoc1}
+GV cho HS bấm máy với $v=0{,}9c$; $0{,}99c$; $0{,}999c$.
+
+\begin{buoc2}\end{buoc2}
+HS tính: $m\approx2{,}3m_0$; $7{,}1m_0$; $22{,}4m_0$.
+
+\begin{buoc3}\end{buoc3}
+HS nêu nhận xét.
+
+\begin{buoc4}\end{buoc4}
+GV dẫn vào bài.
+
+\end{hoatdong}
+
+\paragraph{Hoạt động 1. Giới hạn hữu hạn tại một điểm (mục 1, SGK tr. 111–113)}
+\textbf{Thời gian:} 25 phút. \textbf{Phương pháp, kĩ thuật:} khám phá, làm mẫu.
+
+\begin{hdmt}\end{hdmt}
+Hiểu khái niệm; tính được giới hạn, kể cả dạng $\dfrac00$.
+
+\begin{hdnd}\end{hdnd}
+HĐ1, Ví dụ 1, 2, 3, Luyện tập 1.
+
+\begin{hdsp}\end{hdsp}
+\textbf{HĐ1.} a) $\mathbb R\setminus\{2\}$. b) $f(x_n)=-(x_n+2)=-\dfrac{4n+1}n\to-4$. c) $f(x_n)=-(x_n+2)\to-4$.
+
+\textbf{Luyện tập 1.} $\dfrac{x-1}{\sqrt x-1}=\sqrt x+1\to2$ khi $x\to1$.
+
+\begin{hdtc}\end{hdtc}
+\begin{buoc1}\end{buoc1}
+GV vẽ đồ thị $f$ bằng phần mềm: đường thẳng bị khuyết một điểm. Hỏi: hàm không xác định tại $2$, vì sao vẫn có giới hạn?
+
+\begin{buoc2}\end{buoc2}
+HS làm HĐ1 theo cặp; xem Ví dụ 3, làm Luyện tập 1.
+
+\begin{buoc3}\end{buoc3}
+HS trình bày.
+
+\begin{buoc4}\end{buoc4}
+GV chốt định nghĩa, quy tắc; hai cách khử $\dfrac00$: phân tích nhân tử, nhân liên hợp.
+
+\begin{sanpham}
+\textbf{Giới hạn tại một điểm}
+
+- $\lim\limits_{x\to x_0}f(x)=L$ nếu với mọi dãy $x_n\ne x_0$, $x_n\to x_0$ ta có $f(x_n)\to L$.
+
+- Các quy tắc tổng, hiệu, tích, thương (mẫu có giới hạn khác $0$), căn tương tự dãy số.
+
+- Dạng $\dfrac00$: rút gọn nhân tử $x-x_0$ hoặc nhân liên hợp trước khi thay số.
+\end{sanpham}
+
+\paragraph{Hoạt động 2. Giới hạn một bên (mục 1, SGK tr. 113)}
+\textbf{Thời gian:} 15 phút. \textbf{Phương pháp, kĩ thuật:} khám phá, trực quan.
+
+\begin{hdmt}\end{hdmt}
+Tính được giới hạn một bên; biết điều kiện để có giới hạn.
+
+\begin{hdnd}\end{hdnd}
+HĐ2, Ví dụ 4, Luyện tập 2; bài 5.9 (tr. 118).
+
+\begin{hdsp}\end{hdsp}
+\textbf{HĐ2.} $y_n=-1$, $y'_n=1$; giới hạn lần lượt là $-1$ và $1$; với dãy bất kì cũng vậy.
+
+\textbf{Luyện tập 2.} $\lim\limits_{x\to0^-}f(x)=0$; $\lim\limits_{x\to0^+}f(x)=0$ nên $\lim\limits_{x\to0}f(x)=0$.
+
+\textbf{5.9.} $\lim\limits_{t\to0^+}H(t)=1$; $\lim\limits_{t\to0^-}H(t)=0$.
+
+\begin{hdtc}\end{hdtc}
+\begin{buoc1}\end{buoc1}
+GV chiếu đồ thị $y=\dfrac{|x-1|}{x-1}$.
+
+\begin{buoc2}\end{buoc2}
+HS làm.
+
+\begin{buoc3}\end{buoc3}
+HS trả lời.
+
+\begin{buoc4}\end{buoc4}
+GV chốt: $\lim\limits_{x\to x_0}f(x)=L$ khi và chỉ khi hai giới hạn một bên cùng bằng $L$.
+
+\subsubsection{TIẾT 2}
+\paragraph{Hoạt động 3. Giới hạn hữu hạn tại vô cực (mục 2, SGK tr. 114–115)}
+\textbf{Thời gian:} 20 phút. \textbf{Phương pháp, kĩ thuật:} trực quan, làm mẫu.
+
+\begin{hdmt}\end{hdmt}
+Tính được giới hạn khi $x\to\pm\infty$.
+
+\begin{hdnd}\end{hdnd}
+HĐ3, Ví dụ 5, 6, Luyện tập 3, Vận dụng.
+
+\begin{hdsp}\end{hdsp}
+\textbf{HĐ3.} $f(x)=1+\dfrac2{x-1}$ nên $f(x_n)=1+\dfrac2{x_n-1}\to1$.
+
+\textbf{Luyện tập 3.} $\dfrac{\sqrt{x^2+2}}{x+1}=\dfrac{\sqrt{1+\frac2{x^2}}}{1+\frac1x}\to1$ khi $x\to+\infty$.
+
+\textbf{Vận dụng.} a) $h=\dfrac a{\sqrt{a^2+1}}$. b) $a\to0^+$: $h\to0$ nên $H$ dần về $O$. c) $a\to+\infty$: $h\to1$ nên $H$ dần về $B$.
+
+\begin{hdtc}\end{hdtc}
+\begin{buoc1}\end{buoc1}
+GV nhấn mạnh Ví dụ 6: khi $x\lt0$ thì $x=-\sqrt{x^2}$.
+
+\begin{buoc2}\end{buoc2}
+HS làm Luyện tập 3 cá nhân, Vận dụng theo nhóm (kéo điểm A trên GeoGebra để kiểm tra).
+
+\begin{buoc3}\end{buoc3}
+HS trình bày.
+
+\begin{buoc4}\end{buoc4}
+GV chốt phương pháp chia cho luỹ thừa cao nhất.
+
+\paragraph{Hoạt động 4. Giới hạn vô cực tại một điểm (mục 3a, SGK tr. 115–116)}
+\textbf{Thời gian:} 15 phút. \textbf{Phương pháp, kĩ thuật:} khám phá, trực quan.
+
+\begin{hdmt}\end{hdmt}
+Nhận biết được giới hạn vô cực và giới hạn vô cực một bên.
+
+\begin{hdnd}\end{hdnd}
+HĐ4, Ví dụ 7, HĐ5, Ví dụ 8, Luyện tập 4.
+
+\begin{hdsp}\end{hdsp}
+\textbf{HĐ4.} $f\left(\dfrac1n\right)=n^2\to+\infty$.
+
+\textbf{HĐ5.} $f(x_n)=n\to+\infty$; $f(x'_n)=-n\to-\infty$.
+
+\textbf{Luyện tập 4.} a) $+\infty$; b) $+\infty$.
+
+\begin{hdtc}\end{hdtc}
+\begin{buoc1}\end{buoc1}
+GV chiếu hình 5.6.
+
+\begin{buoc2}\end{buoc2}
+HS làm; giải bài toán mở đầu.
+
+\begin{buoc3}\end{buoc3}
+HS trả lời.
+
+\begin{buoc4}\end{buoc4}
+GV chốt; các giới hạn đặc biệt của $x^k$ khi $x\to\pm\infty$.
+
+\paragraph{Luyện tập tiết 2}
+\textbf{Thời gian:} 10 phút. \textbf{Phương pháp, kĩ thuật:} cá nhân.
+
+\begin{hdmt}\end{hdmt}
+Củng cố cách tính.
+
+\begin{hdnd}\end{hdnd}
+Bài 5.7, 5.8 (tr. 118).
+
+\begin{hdsp}\end{hdsp}
+\textbf{5.7.} b) đúng; a) sai vì hai hàm có tập xác định khác nhau.
+
+\textbf{5.8.} a) $\dfrac{(x+2)^2-4}x=x+4\to4$. b) $\dfrac{\sqrt{x^2+9}-3}{x^2}=\dfrac1{\sqrt{x^2+9}+3}\to\dfrac16$.
+
+\begin{hdtc}\end{hdtc}
+\begin{buoc1}\end{buoc1}
+GV giao bài.
+
+\begin{buoc2}\end{buoc2}
+HS làm.
+
+\begin{buoc3}\end{buoc3}
+2 HS lên bảng.
+
+\begin{buoc4}\end{buoc4}
+GV chữa.
+
+\subsubsection{TIẾT 3}
+\paragraph{Hoạt động 5. Quy tắc tính giới hạn vô cực (mục 3b, SGK tr. 117–118)}
+\textbf{Thời gian:} 17 phút. \textbf{Phương pháp, kĩ thuật:} làm mẫu, thảo luận.
+
+\begin{hdmt}\end{hdmt}
+Dùng được bảng quy tắc cho tích và thương.
+
+\begin{hdnd}\end{hdnd}
+Bảng quy tắc, Ví dụ 9, 10, Luyện tập 5.
+
+\begin{hdsp}\end{hdsp}
+\textbf{Luyện tập 5.} Khi $x\to2$ tử dần tới $3\gt0$, mẫu dần tới $0$. $x\to2^+$: $x-2\gt0$ nên giới hạn là $+\infty$; $x\to2^-$: $x-2\lt0$ nên giới hạn là $-\infty$.
+
+\begin{hdtc}\end{hdtc}
+\begin{buoc1}\end{buoc1}
+GV hướng dẫn 3 bước: giới hạn của tử; giới hạn của mẫu; dấu của mẫu ở phía đang xét.
+
+\begin{buoc2}\end{buoc2}
+HS làm Luyện tập 5.
+
+\begin{buoc3}\end{buoc3}
+HS trình bày.
+
+\begin{buoc4}\end{buoc4}
+GV chốt.
+
+\begin{sanpham}
+\textbf{Giới hạn vô cực}
+
+Với $\lim f(x)=L\ne0$:
+
+- $\lim g(x)=\pm\infty$: $f(x)g(x)$ có giới hạn vô cực, dấu theo quy tắc nhân dấu; $\dfrac{f(x)}{g(x)}\to0$.
+
+- $\lim g(x)=0$: $\dfrac{f(x)}{g(x)}$ có giới hạn vô cực, dấu là dấu của $L$ nhân dấu của $g(x)$.
+\end{sanpham}
+
+\paragraph{LUYỆN TẬP, VẬN DỤNG}
+\textbf{Thời gian:} 28 phút. \textbf{Phương pháp, kĩ thuật:} nhóm, phân hoá.
+
+\begin{hdmt}\end{hdmt}
+Vận dụng tổng hợp các dạng giới hạn.
+
+\begin{hdnd}\end{hdnd}
+Bài 5.10 đến 5.13 (tr. 118); sau đó làm trên web Dạng 2, 3, 5.
+
+\begin{hdsp}\end{hdsp}
+\textbf{5.10.} a) Tử $\to-1$, mẫu $\to0^+$: $-\infty$. b) $x\to4^-$: tử $\to13$, mẫu $\to0^+$: $+\infty$.
+
+\textbf{5.11.} $g(x)=\dfrac{(x-2)(x-3)}{|x-2|}$: $\lim\limits_{x\to2^+}g(x)=-1$; $\lim\limits_{x\to2^-}g(x)=1$.
+
+\textbf{5.12.} a) $-2$; b) $\dfrac{x+2}{\sqrt{x^2+x+2}+x}\to\dfrac12$.
+
+\textbf{5.13.} $x\to2^+$: $+\infty$; $x\to2^-$: $-\infty$.
+
+\begin{hdtc}\end{hdtc}
+\begin{buoc1}\end{buoc1}
+GV giao cả lớp 5.10, 5.13; nhóm khá thêm 5.11, 5.12.
+
+\begin{buoc2}\end{buoc2}
+HS làm, sau đó làm bài trên web; GV theo dõi bảng Đang làm bài.
+
+\begin{buoc3}\end{buoc3}
+4 HS lên bảng.
+
+\begin{buoc4}\end{buoc4}
+GV chữa câu sai nhiều, dặn đọc Bài 17.
+
+\subsection{Lưu ý khi dạy}
+\begin{itemize}
+\item Khi $x\to-\infty$, đưa $x$ vào trong căn phải thêm dấu trừ: $\sqrt{x^2}=-x$. Đây là lỗi nhiều nhất của bài.
+\item Bài tập SGK \textit{không} yêu cầu chứng minh bằng định nghĩa phức tạp; tập trung khử dạng vô định và xét dấu.
+\item Nhóm dạng trên web có “giới hạn hàm lượng giác” không nằm trong bài này của SGK, chỉ dùng làm phần mở rộng.
+\end{itemize}
