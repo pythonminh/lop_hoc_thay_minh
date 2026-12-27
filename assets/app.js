@@ -319,6 +319,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["188", "27/12/2026", ["ADMIN có nút Đang làm bài ngay trên đầu trang"]],
     ["187", "27/12/2026", ["ADMIN xem được ngay lúc này học sinh nào đang làm đề nào, câu nào đúng, câu nào sai; làm bài có tính giờ thì em ghi họ tên và lớp trước khi bắt đầu"]],
     ["186", "26/12/2026", ["Rớt mạng, văng ra vẫn làm tiếp: có dòng Làm tiếp ở trang chủ, mở lại được khi mất mạng, phòng chiếu tự nối lại và giữ câu chọn dở"]],
     ["185", "26/12/2026", ["Bảng điểm phòng chiếu tải về là tệp Excel có cột, màu đúng sai, đáp án và tỉ lệ đúng từng câu"]],
@@ -382,7 +383,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=56"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=57"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -450,7 +451,7 @@
     let bar = $("#pvBar");
     if (previewVip() && !bar) { bar = document.createElement("div"); bar.id = "pvBar"; bar.innerHTML = '👀 Đang xem như học sinh VIP <button type="button" class="btn sm">👑 Quay lại ADMIN</button>'; bar.querySelector("button").onclick = () => setPreview(false); document.body.append(bar); }
     if (!previewVip() && bar) bar.remove();
-    document.body.classList.toggle("unlocked", seeKey()); const so = $("#soanNav"); if (so) so.hidden = !vip(); const me = $("#meNav"); if (me) me.hidden = !student();
+    document.body.classList.toggle("unlocked", seeKey()); const so = $("#soanNav"); if (so) so.hidden = !vip(); const me = $("#meNav"); if (me) me.hidden = !student(); const wn = $("#watchNav"); if (wn) wn.hidden = !(isAdmin() || leaderGroup());
   }
   function openUnlock() {
     if (unlocked()) { if (confirm("Máy này đã mở đáp án. Bấm OK để khóa lại.")) { store.del(UNLOCK_KEY); syncUnlock(); route(); } return; }

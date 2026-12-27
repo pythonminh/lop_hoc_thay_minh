@@ -215,6 +215,7 @@
   function page() {
     const files = [...A.S.manifest.files].sort((a, b) => a.path.localeCompare(b.path, "vi"));
     A.view().innerHTML = `<h1 class="pageT">Giáo viên · Soạn và sửa đề <span class="row" style="display:inline-flex;gap:6px;vertical-align:middle"><button class="btn" id="aPw">🔑 Đổi mật khẩu</button><button class="btn" id="aOut">Đăng xuất</button></span></h1>
+      <details class="adm-set" id="aWatch"><summary>👁 Đang làm bài · học sinh nào đang làm đề nào, đúng sai từng câu</summary><div id="aWatchBody"></div></details>
       <div class="card" id="aAI"></div>
       <details class="adm-set" ${get(K.gh) ? "" : "open"}><summary>⚙ Cài đặt ${get(K.gh) ? "(đã có token GitHub)" : "— cần token GitHub"}</summary>
         <p class="muted sm">Token được mã hóa bằng mật khẩu ADMIN và lưu lên repo: máy khác chỉ cần đăng nhập ADMIN là có token. Tạo tại GitHub → Settings → Developer settings → Fine-grained tokens, chọn repo <b>${A.esc(A.REPO)}</b>, quyền <b>Contents: Read and write</b>.</p>
@@ -222,7 +223,6 @@
         <label>Khoá AI: mỗi dòng một khoá, Gemini hoặc Claude (sk-ant-…)<textarea id="aGm" rows="3" autocomplete="off" spellcheck="false" style="-webkit-text-security:disc;font:14px/1.5 ui-monospace,Consolas,monospace;padding:9px 12px;border:1px solid var(--line);border-radius:10px">${A.esc(keyList().join("\n"))}</textarea></label>
         <label>Model Gemini<input id="aModel" value="${A.esc(get(K.model) || "gemini-2.5-flash")}"></label>
         <div class="row"><button class="btn primary" id="aSave">Lưu cài đặt</button><button class="btn" id="aClear">Xóa khỏi máy này</button></div></details>
-      <details class="adm-set" id="aWatch"><summary>👁 Đang làm bài · học sinh nào đang làm đề nào, đúng sai từng câu</summary><div id="aWatchBody"></div></details>
       <details class="adm-set" id="aVip"><summary>👥 Quản lí VIP · cấp PIN, gia hạn, khóa, duyệt đổi máy</summary><div id="aVipBody"><p class="muted sm">Đang tải…</p></div></details>
       <details class="adm-set" id="aErr"><summary>🚩 Học sinh báo đề sai, đề lỗi · trưởng nhóm đã tick, chờ sửa</summary><div id="aErrBody"></div></details>
       <details class="adm-set" id="aAud"><summary>🔎 Rà soát câu hỏi · báo cáo lỗi từ trưởng nhóm</summary><div id="aAudBody"></div></details>
@@ -251,7 +251,7 @@
     document.getElementById("aVip").addEventListener("toggle", e => { if (e.target.open) vipPanel(); });
     document.getElementById("aAud").addEventListener("toggle", e => { const b = document.getElementById("aAudBody"); if (e.target.open && !b.innerHTML) { b.innerHTML = auditHtml(); auditInit(); } });
     document.getElementById("aErr").addEventListener("toggle", e => { if (e.target.open) errPanel(); });
-    document.getElementById("aWatch").addEventListener("toggle", e => { if (e.target.open) watchPanel(); });
+    document.getElementById("aWatch").addEventListener("toggle", e => { if (e.target.open) watchPanel(); }); if (/[?&]xem=lam/.test(location.hash)) document.getElementById("aWatch").open = true;
     document.getElementById("aGrp").addEventListener("toggle", e => { if (e.target.open) groupsPanel(); });
     const q = new URLSearchParams(location.hash.split("?")[1] || "").get("p"); if (q) openPath(q);
   }
@@ -273,7 +273,7 @@
     document.getElementById("aNew").onclick = newGroupFile;
     document.getElementById("aAud").addEventListener("toggle", e => { const b = document.getElementById("aAudBody"); if (e.target.open && !b.innerHTML) { b.innerHTML = auditHtml(); auditInit(); } });
     document.getElementById("aErr").addEventListener("toggle", e => { if (e.target.open) errPanel(); });
-    document.getElementById("aWatch").addEventListener("toggle", e => { if (e.target.open) watchPanel(); });
+    document.getElementById("aWatch").addEventListener("toggle", e => { if (e.target.open) watchPanel(); }); if (/[?&]xem=lam/.test(location.hash)) document.getElementById("aWatch").open = true;
     vipPanel();
   }
   function newGroupFile() {
