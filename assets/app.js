@@ -319,6 +319,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["189", "27/12/2026", ["Mỗi câu có nút 🔊 Đọc đề: giọng nhẹ, chậm, ngắt từng ý cho cả lớp nghe và ghi; đọc đủ công thức, đơn vị; chỉnh được tốc độ, thời gian nghỉ, số lần đọc. Màn chiếu trực tiếp cũng có"]],
     ["188", "27/12/2026", ["ADMIN có nút Đang làm bài ngay trên đầu trang"]],
     ["187", "27/12/2026", ["ADMIN xem được ngay lúc này học sinh nào đang làm đề nào, câu nào đúng, câu nào sai; làm bài có tính giờ thì em ghi họ tên và lớp trước khi bắt đầu"]],
     ["186", "26/12/2026", ["Rớt mạng, văng ra vẫn làm tiếp: có dòng Làm tiếp ở trang chủ, mở lại được khi mất mạng, phòng chiếu tự nối lại và giữ câu chọn dở"]],
@@ -383,7 +384,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=57"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=58"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1885,6 +1886,14 @@
     box.paint = paint; paint(); (card.querySelector(".qa") || card.querySelector(".solution")).after(box);
   }
   // Hỏi AI trên từng câu (sau khi nộp bài, hoặc ADMIN khi xem đề)
+  // đọc đề thành tiếng (assets/docde.js); máy có khóa Gemini thì nạp thêm bộ AI để có giọng nhẹ, tự nhiên
+  async function readQ(o) {
+    const load = (ok, src) => ok() ? null : new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ đọc đề.")); document.head.append(s); });
+    try { let k = false; try { k = !!localStorage.getItem("lhm-admin-gemini-key"); } catch {}
+      if (isAdmin() || k) await loadAdminJs().catch(() => {}); await loadAskJs(); await load(() => window.LHMDoc, "assets/docde.js?v=1");
+      await window.LHMDoc.read({ ...o, api: { idb, toast, tts: window.LHMAsk.ttsDoc } });
+    } catch (e) { toast(e.message); }
+  }
   function addAskBtn(card, q, f) {
     const h = card.querySelector(".qh"); if (!h || h.querySelector(".askAI")) return;
     const b = document.createElement("button"); b.type = "button"; b.className = "btn sm askAI"; b.title = "Hỏi trợ giảng AI về câu này (gõ hoặc nói)";
@@ -1893,7 +1902,7 @@
       try {
         let hasKey = false; try { hasKey = !!localStorage.getItem("lhm-admin-gemini-key"); } catch {}
         if (isAdmin() || hasKey) await loadAdminJs().catch(() => {}); // máy của Thầy có khóa Gemini: dùng luôn, kể cả khi đang xem như học sinh
-        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=19"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
+        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=20"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
         const rev = card.closest(".revWrap");
         const full = vipFor(f), done = card.classList.contains("checked"); // VIP, ADMIN: được giải lại cả bài sau khi đã chọn đáp án
         let mine = (rev?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim(), pick = null;
@@ -1908,6 +1917,9 @@
     };
     b.onclick = () => b.ask();
     const anchor = h.querySelector(".draftBtn"); anchor ? anchor.before(b) : h.append(b);
+    const rd = document.createElement("button"); rd.type = "button"; rd.className = "btn sm readQ"; rd.title = "Đọc to đề câu này, chậm và ngắt từng ý cho cả lớp nghe, ghi"; rd.innerHTML = '🔊<span class="lg2"> Đọc đề</span>'; b.before(rd);
+    rd.onclick = () => readQ({ q, btn: rd, no: card.querySelector(".qno")?.textContent.replace(/\D+/g, "") || q.dno || q.no, cl: q.cl && [card.previousElementSibling, card.closest(".revWrap")?.previousElementSibling].some(x => x?.classList.contains("cluster")) ? q.clSrc : "",
+      next: () => { const L = [...document.querySelectorAll(".readQ")].filter(x => x.offsetParent), n = L[L.indexOf(rd) + 1]; if (!n) return toast("Đã hết câu."); n.closest(".q").scrollIntoView({ behavior: "smooth", block: "start" }); n.click(); } });
   }
   // ADMIN: hiện ngay đáp án + lời giải mọi câu, có nút sửa trực tiếp.
   function adminCard(card, q, doc, f) {
@@ -3010,7 +3022,7 @@ ${items}`;
      KHÔNG BAO GIỜ XÓA CÂU: mỗi câu chỉ được thay bằng đúng MỘT câu mới hợp lệ (cùng loại, cùng số phương án, cùng đáp án, giữ hình);
      không hợp lệ thì giữ nguyên câu cũ; trước khi lưu kiểm tra lại tổng số câu của tệp không đổi. */
   const isLeaderUser = () => !adminSession() && !!leaderGroup();
-  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=19"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
+  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=20"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
   const rwNorm = s => String(s || "").replace(/\\True\s*/g, "").replace(/\s+/g, " ").trim();
   const rwFigs = s => (s.match(/\\includegraphics|\\begin\{tikzpicture\}/g) || []).length;
   const rwOne = src => { const qs = LX.parseDoc(fixTikz(src)).filter(n => n.t === "q").map(n => n.q); return qs.length === 1 ? qs[0] : null; };
@@ -3721,7 +3733,7 @@ QUY TẮC:
         if (t === "TL") { const ta = c.querySelector("textarea"); if (ta) a[k] = ta.value; } } return a; };
       for (const c of cards) {
         const k = c.dataset.key, t = c.dataset.type, v = st.a[k];
-        { const q0 = qs.find(x => String(x.no) === k); if (q0) addAskBtn(c, { ...q0, dno: c.querySelector(".qno")?.textContent.replace(/\D+/g, "") || q0.no }, f); }
+        { const q0 = sections.flatMap(x => x[1]).find(x => String(x.no) === k); if (q0) addAskBtn(c, { ...q0, dno: c.querySelector(".qno")?.textContent.replace(/\D+/g, "") || q0.no }, f); }
         if (t === "TN") c.querySelectorAll(".opt").forEach(b => { if (v === +b.dataset.i) b.classList.add("picked"); b.onclick = () => { c.querySelectorAll(".opt").forEach(x => x.classList.toggle("picked", x === b)); save(); }; });
         if (t === "DS") c.querySelectorAll(".tfrow").forEach((r, i) => { if (v && v[i] != null) { r.dataset.v = v[i]; r.querySelector(`[data-v="${v[i]}"]`)?.classList.add("on"); }
           r.querySelectorAll("button").forEach(b => b.onclick = () => { r.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); r.dataset.v = b.dataset.v; save(); }); });
@@ -3940,8 +3952,8 @@ QUY TẮC:
   const loadExport = () => window.LHMExport ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=5"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ xuất đề.")); document.head.append(s); });
   const loadSlide = () => window.LHMSlide ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/slide.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ làm slide.")); document.head.append(s); });
   /* chiếu trực tiếp (assets/live.js) */
-  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=4"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
-  const liveApi = () => ({ view, esc, toast, store, fnv, coll, loadDoc, defTitle, byId: id => S.byId.get(id), myName: () => student() ? vipState.name : "", TYPE_NAME, SEC_NAME, questionHTML, clusterBox, typeset, drawFigures, tlnOk, tlnPaint, dsScore, qrSvg, loadQr, loadExport, jobAdd, jobDel,
+  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=5"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
+  const liveApi = () => ({ view, esc, toast, store, fnv, coll, loadDoc, defTitle, byId: id => S.byId.get(id), myName: () => student() ? vipState.name : "", TYPE_NAME, SEC_NAME, questionHTML, clusterBox, typeset, drawFigures, tlnOk, tlnPaint, dsScore, qrSvg, loadQr, loadExport, jobAdd, jobDel, readQ,
     reveal: (c, q, f) => { S.forceKey = S.forceSol = true; try { showSolution(c, q, f); } finally { S.forceKey = S.forceSol = false; } } });
   async function pageLive(token) { setNav("de"); await loadLive(); await window.LHMLive.student(liveApi(), token.split("/")[0]); }
   const slideApi = () => ({ files: () => files().filter(vipFor), countQ, lessonName, loadDoc, rich, clusterBox, typeset, drawFigures, resolveImg, refUrl, loadH2I, loadExport, slugify, toast, parseTex: t => markClusters(LX.parseDoc(t)).filter(n => n.t === "q").map((n, i) => (n.q.no ??= i + 1, n.q)) });
@@ -3951,7 +3963,7 @@ QUY TẮC:
     view().innerHTML = '<p class="loading">Đang mở…</p>'; const ld = view().querySelector(".loading"); await loadSlide(); if (ld.isConnected) await window.LHMSlide.page(slideApi(), view());
   }
   async function route() {
-    const h = location.hash.split("?")[0] || "#/"; watchOff();
+    const h = location.hash.split("?")[0] || "#/"; watchOff(); window.LHMDoc?.stop();
     window.scrollTo(0, 0);
     try {
       goBar(); syncFs();

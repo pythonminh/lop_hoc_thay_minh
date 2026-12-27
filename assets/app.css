@@ -979,3 +979,12 @@ body.fsOn main{padding-top:0}body.fsOn .fbar{top:0}body.fsOn .pageT{font-size:18
 .wtO{display:grid;gap:6px;margin:10px 0}.wtO>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.wtO>div>div{flex:1;min-width:0}.wtO small{color:var(--mute);font-weight:600}.wtO .ok{background:var(--greenBg);border-color:var(--green)}.wtO .bad{background:var(--redBg);border-color:var(--red)}.wtO .key{border-color:var(--green)}
 .nav .watchB{background:#c9f2db;color:#0c5a36;border-color:#c9f2db}.nav .watchB[hidden]{display:none}
 .nav:has(.watchB:not([hidden])){flex-wrap:wrap!important}
+/* đọc đề cho cả lớp */
+.readQ.on,.chip[data-a="read"].on{background:var(--navy);color:#fff}
+.docB{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;width:min(860px,calc(100vw - 16px));background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 34px #12355b40;padding:10px 12px}
+.docT{display:flex;align-items:center;gap:8px}.docT .docS{flex:1;color:var(--mute);font-size:14px}.docB button{border:1px solid var(--line);background:#f4f7fb;color:var(--ink);border-radius:10px;min-height:40px;padding:6px 12px;font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer}.docT button{min-width:40px;padding:4px}
+.docP{margin:8px 0;font-size:clamp(18px,2.4vw,26px);line-height:1.45;font-weight:600;max-height:30vh;overflow:auto}.docP.all{font-size:15px;font-weight:400;max-height:5.8em;color:var(--mute)}
+.docC{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.docC .main{background:var(--navy);color:#fff;border-color:var(--navy);min-width:112px}
+.docO{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.docO[hidden]{display:none}.docO label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600}.docO select{padding:8px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:inherit}.docO .ck{flex-direction:row;align-items:center}
+@media(max-width:420px){.docB button{padding:6px 9px;font-size:14px}.docC .main{min-width:88px}}
+.lvLive .docB{bottom:calc(74px + env(safe-area-inset-bottom))}

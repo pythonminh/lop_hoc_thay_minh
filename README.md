@@ -19,6 +19,7 @@ Bài tập Toán, Vật lí lớp 10–12 theo chương, đề ôn thi giữa k�
 │   ├─ latex.js          Đọc LaTeX → HTML
 │   ├─ export.js         Xuất đề ra PDF / Word
 │   ├─ video.js, askai.js, sim.js, tools.js, live.js, admin.js   Các mô-đun nạp khi cần
+│   ├─ docde.js         Đọc đề thành tiếng cho lớp nghe, ghi (LaTeX → lời tiếng Việt, thanh phát)
 │   └─ app.css, fonts/, icon-*.png
 ├─ vendor/               Thư viện bên thứ ba (MathJax, qrcode, html-to-image, mathml2omml)
 ├─ data/                 chuong-trinh.json (khung SGK), tuan.json (lịch tuần), admin.json

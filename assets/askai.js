@@ -52,9 +52,9 @@
       generationConfig: { maxOutputTokens: 8192, thinkingConfig: { thinkingBudget: json ? 1024 : 256 }, ...(json ? { responseMimeType: "application/json" } : {}) } });
     return parts.map(p => p.text || "").join("").trim();
   }
-  async function myTts(text) {
+  async function myTts(text, voice = "Charon") {
     const parts = await gem("gemini-2.5-flash-preview-tts", { contents: [{ role: "user", parts: [{ text }] }],
-      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Charon" } } } } });
+      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } } });
     const a = parts.find(p => p.inlineData); if (!a) throw Error("TTS");
     return { b64: a.inlineData.data, rate: +((/rate=(\d+)/.exec(a.inlineData.mimeType || "") || [])[1] || 24000) };
   }
@@ -217,7 +217,7 @@
   function stopAll() { TK++; lab(TB); TB = null; UT = null; try { window.speechSynthesis?.cancel(); } catch {} try { SRC && SRC.stop(); } catch {} SRC = null; }
   const quiet = me => document.querySelectorAll("audio,video").forEach(m => { if (m !== me && !m.paused && !m.muted && !m.srcObject) m.pause(); }); // tạm dừng ghi âm, video đang phát trên trang
   // bắt đầu một lượt đọc ở nút btn; bấm lại đúng nút đang đọc thì dừng (trả về 0)
-  function talk(btn) { const same = btn && TB === btn; stopAll(); if (same) return 0; quiet(); TB = btn || null; return TK; }
+  function talk(btn) { window.LHMDoc?.stop?.(); const same = btn && TB === btn; stopAll(); if (same) return 0; quiet(); TB = btn || null; return TK; }
   const talkEnd = my => { if (my === TK) stopAll(); };
   document.addEventListener("play", e => { const m = e.target; if (m.muted || m.srcObject) return; stopAll(); quiet(m); }, true);
   addEventListener("pagehide", stopAll);
@@ -800,5 +800,7 @@ Công thức viết LaTeX trong $...$. Không ra thêm bài mới, không thêm 
     else if (direct && o.auto) send(o.mine ? "Đọc bài làm của em và phân tích giúp em: đáp án đúng là gì, vì sao, em đúng/sai ở đâu." : "Phân tích giúp em đáp án đúng của câu này và vì sao.");
     setTimeout(() => ta.focus(), 50);
   }
-  window.LHMAsk = { open, ask, en: { enItem, enBad, enOut, enParse, enSys }, sim: { simLike, simDup, simFix, calc, optNum, badMath, viUnit, parseQuiz } };
+  window.LHMAsk = { open, ask, stopAll,
+    // đọc đề cho lớp: khóa Gemini của Thầy hoặc của em; học sinh không có khóa thì dùng giọng của máy, máy không có giọng Việt mới nhờ máy chủ
+    ttsDoc: async (text, voice, style) => adminAI() && window.LHMAdmin.aiTts ? window.LHMAdmin.aiTts(text, voice, true, false, style) : myKey() ? myTts(text, voice) : !viVoices().length && text.length <= 1500 && await server() ? geminiVoice(text) : null, en: { enItem, enBad, enOut, enParse, enSys }, sim: { simLike, simDup, simFix, calc, optNum, badMath, viUnit, parseQuiz } };
 })();

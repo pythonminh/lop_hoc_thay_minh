@@ -121,14 +121,14 @@
       <footer><button type="button" class="btn" data-a="prev">◀</button><select aria-label="Chọn câu">${qs.map((q, i) => `<option value="${i}">${A.SEC_NAME[q.type].split(".")[0]} · Câu ${partNo(qs, i)}</option>`).join("")}</select><button type="button" class="btn primary" data-a="next">Câu sau ▶</button>
         ${room ? '<span class="lvG lvMode" role="group" aria-label="Học sinh làm câu nào"><button type="button" class="chip" data-g="0" title="Đưa cả lớp về câu đang chiếu và chuyển câu theo thầy">🎯 Bám câu chiếu</button><button type="button" class="chip" data-g="1" title="Mỗi em tự chọn câu trong đề, không bị kéo theo">🗺 Tự làm trong đề</button></span>' : ""}
         <span class="lvG"><i>Học sinh:</i>${FLAGS.filter(([k]) => room || k !== "l").map(([k, t]) => `<button type="button" class="chip" data-f="${k}">${t}</button>`).join("")}</span>
-        <span class="lvG"><i>Màn chiếu:</i><button type="button" class="chip" data-a="ans">👁 Hiện đáp án</button>${room ? '<button type="button" class="chip" data-a="stat">📊 Thống kê</button><button type="button" class="chip" data-a="who" title="Tên từng em, câu đang xem, số câu đã làm">👥 Theo dõi</button>' : ""}</span>
+        <span class="lvG"><i>Màn chiếu:</i><button type="button" class="chip" data-a="read" title="Đọc to đề câu đang chiếu, chậm và ngắt từng ý cho lớp ghi">🔊 Đọc đề</button><button type="button" class="chip" data-a="ans">👁 Hiện đáp án</button>${room ? '<button type="button" class="chip" data-a="stat">📊 Thống kê</button><button type="button" class="chip" data-a="who" title="Tên từng em, câu đang xem, số câu đã làm">👥 Theo dõi</button>' : ""}</span>
         ${room ? '<button type="button" class="btn" data-a="sum">🏁 Tổng kết</button>' : ""}</footer>`;
     document.body.append(o); document.body.classList.add("lvLive"); try { o.requestFullscreen?.().catch(() => {}); } catch {}
     const url = () => room ? home() + room.code : home() + `x-${f.id}-${st.c}-${(st.k ? 1 : 0) + (st.a ? 2 : 0) + (st.s ? 4 : 0)}-${qs.map(q => q.no.toString(36)).join(".")}`;
     const set = p => { Object.assign(st, p); if (room) net.send({ t: "set", p }) || A.toast("Đang mất mạng: sẽ gửi khi nối lại."); paint(); };
     let qrOf = "";
     const paint = () => {
-      const q = qs[st.c]; if (drawn !== st.c) { drawn = st.c; seeAns = false; card = drawQ($(".lvQ", o), qs, st.c, f); $(".lvQ", o).scrollTop = 0; }
+      const q = qs[st.c]; if (drawn !== st.c) { drawn = st.c; seeAns = false; window.LHMDoc?.stop(); card = drawQ($(".lvQ", o), qs, st.c, f); $(".lvQ", o).scrollTop = 0; }
       $(".lvQ", o).style.zoom = zoom; $("select", o).value = st.c; $(".lvNo", o).textContent = `${st.c + 1}/${qs.length}`;
       $('[data-a="prev"]', o).disabled = !st.c; $('[data-a="next"]', o).disabled = st.c === qs.length - 1;
       for (const b of o.querySelectorAll("[data-f]")) { b.classList.toggle("on", !!st[b.dataset.f]); b.setAttribute("aria-pressed", !!st[b.dataset.f]); }
@@ -163,7 +163,7 @@
       };
       $("#lvEnd", w).onclick = () => { set({ e: st.e ? 0 : 1 }); w.close(); A.toast(st.e ? "Đã kết thúc. Học sinh đang xem tổng kết." : "Đã mở lại phòng."); };
     };
-    const close = () => { if (room && !confirm("Đóng màn chiếu? Phòng vẫn mở, vào lại bằng nút « Chiếu trực tiếp ».")) return; net?.stop(); document.removeEventListener("keydown", key); document.body.classList.remove("lvLive"); try { document.fullscreenElement && document.exitFullscreen(); } catch {} o.remove(); };
+    const close = () => { if (room && !confirm("Đóng màn chiếu? Phòng vẫn mở, vào lại bằng nút « Chiếu trực tiếp ».")) return; net?.stop(); window.LHMDoc?.stop(); document.removeEventListener("keydown", key); document.body.classList.remove("lvLive"); try { document.fullscreenElement && document.exitFullscreen(); } catch {} o.remove(); };
     const step = n => { const c = st.c + n; if (c >= 0 && c < qs.length) set({ c }); };
     const key = e => { if (e.target.closest?.("input,textarea,select,dialog,.draft") || document.querySelector("dialog[open]")) return; if (["ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); step(1); } if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); step(-1); } };
     document.addEventListener("keydown", key); $("select", o).onchange = e => { set({ c: +e.target.value }); e.target.blur(); };
@@ -172,6 +172,7 @@
       if (b.dataset.g) { set({ g: +b.dataset.g }); return A.toast(st.g ? "Học sinh được tự chọn câu trong đề." : "Đã đưa cả lớp về câu đang chiếu."); }
       if (b.dataset.f) return set({ [b.dataset.f]: st[b.dataset.f] ? 0 : 1 });
       if (a === "next") step(1); if (a === "prev") step(-1); if (a === "x") close(); if (a === "sum") summary();
+      if (a === "read") { const i = st.c, q = qs[i]; A.readQ({ q, btn: b, no: partNo(qs, i), cl: q.cl && qs[i - 1]?.cl !== q.cl ? q.clSrc : "", next: i < qs.length - 1 ? () => { step(1); $('[data-a="read"]', o).click(); } : null }); }
       if (a === "ans") { seeAns = !seeAns; paint(); } if (a === "stat") { seeStat = !seeStat; paint(); } if (a === "who") { seeWho = !seeWho; if (seeWho) o.classList.remove("noS"); paint(); }
       if (a === "side") o.classList.toggle("noS"); if (a === "big") o.classList.toggle("bigQr");
       if (a === "z+" || a === "z-") { zoom = Math.max(.8, Math.min(2.6, zoom + (a === "z+" ? .15 : -.15))); A.store.set("lhm-live-zoom", zoom); paint(); }
