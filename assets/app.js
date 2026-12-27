@@ -319,6 +319,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["190", "27/12/2026", ["ADMIN: kế hoạch bài dạy tự chuẩn hóa khi mở và khi lưu: đủ và đúng thứ tự I. Mục tiêu, II. Thiết bị, III. Tiến trình; phần soạn trùng chuyển xuống mục Phương án dạy khác", "44 kế hoạch có thêm bài tập ôn ở nhà theo từng tiết, bấm vào là mở đúng câu"]],
     ["189", "27/12/2026", ["Mỗi câu có nút 🔊 Đọc đề: giọng nhẹ, chậm, ngắt từng ý cho cả lớp nghe và ghi; đọc đủ công thức, đơn vị; chỉnh được tốc độ, thời gian nghỉ, số lần đọc. Màn chiếu trực tiếp cũng có"]],
     ["188", "27/12/2026", ["ADMIN có nút Đang làm bài ngay trên đầu trang"]],
     ["187", "27/12/2026", ["ADMIN xem được ngay lúc này học sinh nào đang làm đề nào, câu nào đúng, câu nào sai; làm bài có tính giờ thì em ghi họ tên và lớp trước khi bắt đầu"]],
@@ -384,7 +385,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=58"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=59"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1451,9 +1452,10 @@
     return h + (b.replace(/<[^>]+>|\s|&nbsp;/g, "") || /<img/.test(b) ? `<div class="prose">${b}</div>` : "");
   }
   function renderKh(f, doc) {
+    if (window.LHMKhChuan) doc.text = window.LHMKhChuan(doc.text, f.path); // tự sắp đúng thứ tự mục, thống nhất tiêu đề (assets/khchuan.js)
     const ctx = { tikz: [] }; const secs = khSections(doc.text);
     const bar = `<div class="khBar"><button class="btn sm" data-k="edit">✏️ Sửa</button><button class="btn sm" data-k="rewrite">✨ Viết lại</button><button class="btn sm" data-k="add">➕ Bổ sung</button><button class="btn sm" data-k="fix">🩹 Sửa lỗi</button><button class="btn sm" data-k="custom">💬 Yêu cầu khác</button></div>`;
-    const html = secs.map((s, i) => `<section class="khSec" data-i="${i}">${bar}<div class="khBody">${khSecHTML(s, f, ctx)}</div></section>`).join("");
+    const html = secs.map((s, i) => !s.replace(/^%.*$/gm, "").trim() ? "" : `<section class="khSec" data-i="${i}">${bar}<div class="khBody">${khSecHTML(s, f, ctx)}</div></section>`).join("");
     view().insertAdjacentHTML("beforeend", `<div class="doc khDoc">${html}<div class="khEnd"><button class="btn" data-k="new">➕ Thêm phần mới bằng AI</button><span class="muted sm"> (ví dụ: “Hoạt động vận dụng”, “Phiếu học tập số 1”, “Câu hỏi trắc nghiệm củng cố”)</span></div></div>`);
     const root = view().querySelector(".khDoc");
     for (const el of root.querySelectorAll(".prose,.dh")) lazyTypeset(el);
@@ -1504,13 +1506,13 @@
       if (m === "cancel") return ed.remove();
       if (m === "undo") { if (undo.length) { ta.value = undo.pop(); prev(); } if (!undo.length) b.hidden = true; return; }
       if (m === "save") {
-        const nv = ta.value.replace(/\s+$/, "") + "\n";
+        let nv = ta.value.replace(/\s+$/, "") + "\n"; if (/^\\section/.test(old) && nv.trim() && !/^\s*\\section/m.test(nv)) nv = old.trimEnd() + "\n\n" + nv; // AI viết lại làm mất tên bài, học liệu: giữ phần đó
         if (nv.trim() === old.trim()) return ed.remove();
         st.textContent = "Đang lưu…";
         try {
           let oldSrc = old, newSrc = nv;
           if (!sec) { oldSrc = secs[idx]; newSrc = secs[idx].replace(/\s+$/, "") + "\n\n" + nv; }
-          const out = await window.LHMAdmin.saveQuestion(f.path, oldSrc, newSrc);
+          const out = await window.LHMAdmin.saveQuestion(f.path, oldSrc, newSrc, [], undefined, t => window.LHMKhChuan ? window.LHMKhChuan(t, f.path) : t);
           doc.text = out || doc.text.replace(oldSrc, newSrc);
           S.docs.set(f.id, doc); toast("Đã lưu. Web cập nhật sau khoảng 1 phút.");
           const box = view().querySelector(".khDoc"); if (box) box.remove(); renderKh(f, doc);

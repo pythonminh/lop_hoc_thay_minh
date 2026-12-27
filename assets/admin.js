@@ -999,19 +999,19 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     try { sessionStorage.setItem(AUTH_SES, auth.hash); if (keep) localStorage.setItem(AUTH_SES, auth.hash); } catch {}
     return true;
   }
-  async function saveQuestion(path, oldSrc, newSrc, imgs = [], at) {
+  async function saveQuestion(path, oldSrc, newSrc, imgs = [], at, fix) { // fix: hàm chuẩn hóa cả tệp trước khi tìm chỗ sửa và trước khi ghi
     if (!hasTok()) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
     if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
     let out;
     for (let k = 0; ; k++) {
-      const { text, sha } = await readFile(path);
+      const { text: raw, sha } = await readFile(path), text = fix ? fix(raw) : raw;
       let i = text.indexOf(oldSrc);
       if (i >= 0 && text.indexOf(oldSrc, i + 1) >= 0) { // câu giống hệt nhau: chọn câu gần vị trí đang sửa nhất
         if (at == null) throw Error("Tệp có nhiều câu giống hệt nhau, không xác định được câu cần sửa.");
         const idxs = []; for (let x = i; x >= 0; x = text.indexOf(oldSrc, x + 1)) idxs.push(x); i = idxs.reduce((a, b) => Math.abs(b - at) < Math.abs(a - at) ? b : a);
       }
       if (i < 0) throw Error("Tệp trên web đã thay đổi. Tải lại trang rồi sửa lại.");
-      out = text.slice(0, i) + newSrc + text.slice(i + oldSrc.length);
+      out = text.slice(0, i) + newSrc + text.slice(i + oldSrc.length); if (fix) out = fix(out);
       try { await writeFile(path, out, sha, "Sửa câu trong " + path); break; }
       catch (e) { if (k < 2 && /GitHub: (409|422)/.test(e.message)) { await new Promise(r => setTimeout(r, 1500)); continue; } throw e; }
     }
@@ -1202,7 +1202,7 @@ NHIỆM VỤ: ${TASK}
 ${extra ? "YÊU CẦU CỦA GIÁO VIÊN: " + extra : ""}
 QUY TẮC:
 - Trả về DUY NHẤT đoạn LaTeX thay thế cho phần trên, không markdown, không giải thích.
-- Nếu phần có dòng tiêu đề (\\subsection{...}, \\subsubsection{...}, \\paragraph{...}) ở đầu thì giữ dòng đó.
+${/^\s*\\section/.test(src || "") ? "- Đây CHỈ là phần đầu kế hoạch (tên bài, học liệu, thời lượng): giữ nguyên dòng \\\\section và mọi \\\\href, KHÔNG viết thêm mục I, II, III vì các mục đó đã có ở dưới.\n" : mode === "new" ? "" : "- Chỉ viết trong phạm vi phần này, KHÔNG viết thêm các mục I, II, III khác của kế hoạch vì đã có sẵn.\n"}- Nếu phần có dòng tiêu đề (\\subsection{...}, \\subsubsection{...}, \\paragraph{...}) ở đầu thì giữ dòng đó.
 - Chỉ dùng: \\subsubsection, \\paragraph, \\textbf, \\textit, itemize/enumerate, tabular đơn giản, công thức trong $...$; các nhãn \\begin{hdmt}\\end{hdmt} (Mục tiêu), \\begin{hdnd}\\end{hdnd} (Nội dung), \\begin{hdsp}\\end{hdsp} (Sản phẩm), \\begin{hdtc}\\end{hdtc} (Tổ chức thực hiện), \\begin{buoc1}\\end{buoc1} … \\begin{buoc4}\\end{buoc4} (4 bước), \\begin{sanpham} … \\end{sanpham}, \\begin{hoatdong}{Tên} … \\end{hoatdong}.
 - Tiếng Việt chuẩn, ngắn gọn, thực tế với lớp học; không bịa tên người, tên trường.`;
     let out = (await gemini(encodeURIComponent(get(K.model) || "gemini-2.5-flash"), { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.4 } })).map(p => p.text || "").join("");
