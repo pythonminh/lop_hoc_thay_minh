@@ -1,0 +1,421 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 5. Dãy số
+% Số câu: 24
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Tìm số hạng của dãy số}
+% ID: T11C2B5-ON1001-TN
+% Mức: NB
+Cho dãy số $\left(u_{n}\right)$ có $u_{1}=7;u_{n+1}=2u_{n}+3$. Khi đó $u_{3}$ bằng
+\choice
+{17}
+{77}
+{\True 37}
+{9}
+\loigiai{
+$u_2=2u_1+3=2\cdot7+3=17$; $u_3=2u_2+3=2\cdot17+3=37$.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Xét tính bị chặn của dãy số}
+% ID: T11C2B5-ON1002-TN
+% Mức: NB
+Xét tính bị chặn của dãy số $u_{n}=3n-1$, ta thu được kết quả
+\choice
+{Dãy số bị chặn}
+{Dãy số không bị chặn dưới}
+{Dãy số bị chặn trên}
+{\True Dãy số bị chặn dưới}
+\loigiai{
+Ta có $u_{n}\ge2,\forall n\Rightarrow\left(u_{n}\right)$ bị chặn dưới; dãy $\left(u_{n}\right)$ không bị chặn trên.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Tìm số hạng của dãy số}
+% ID: T11C2B5-ON1003-TN
+% Mức: NB
+Cho dãy số $\left(u_{n}\right)$ có $u_{n}=-n^{2}+n+1$. Số $-19$ là số hạng thứ mấy của dãy?
+\choice
+{\True 5}
+{7}
+{6}
+{4}
+\loigiai{
+Giả sử $u_{n}=-19\left(n\in \mathbb{N}^{*}\right)$
+
+Suy ra $-n^{2}+n+1=-19$ $\Leftrightarrow-n^{2}+n+20=0$ $\Leftrightarrow\hoac{&n=5\\&n=-4}$ $\Leftrightarrow n=5$ (do $n\in \mathbb{N}^{*}$).
+
+Vậy số $-19$ là số hạng thứ 5 của dãy.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Tìm số hạng của dãy số}
+% ID: T11C2B5-ON1004-TN
+% Mức: NB
+Cho dãy số $\left(u_{n}\right)$ có số hạng tổng quát $u_{n}=\dfrac{2n+1}{n+2}$. Số $\dfrac{167}{84}$ là số hạng thứ mấy của dãy?
+\choice
+{300}
+{212}
+{\True 250}
+{249}
+\loigiai{
+Ta có $u_{n}=\dfrac{167}{84}\Leftrightarrow\dfrac{2n+1}{n+2}=\dfrac{167}{84}$ $\Leftrightarrow84(2n+1)=167(n+2)$ $\Leftrightarrow n=250$
+
+Vậy $\dfrac{167}{84}$ là số hạng thứ 250 của dãy số $\left(u_{n}\right)$
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Xét tính tăng, giảm của dãy số}
+% ID: T11C2B5-ON1005-TN
+% Mức: NB
+Phát biểu nào dưới đây về dãy số $\left(a_{n}\right)$ được cho bởi $a_{n}=2^{n}+n$ là đúng?
+\choice
+{Dãy số $\left(a_{n}\right)$ là dãy số giảm}
+{\True Dãy số $\left(a_{n}\right)$ là dãy số tăng}
+{Dãy số $\left(a_{n}\right)$ là dãy không tăng}
+{Dãy số $\left(a_{n}\right)$ là dãy không tăng và không giảm}
+\loigiai{
+Ta có $a_{n+1}-a_{n}=2^{n+1}+n+1-2^{n}-n$ $=2\cdot2^{n}-2^{n}+1=2^{n}+1>0,\forall n\in \mathbb{N}^{*}$
+
+Vậy $\left(a_{n}\right)$ là dãy số tăng.
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Tính tổng các số hạng của dãy số}
+% ID: T11C2B5-ON1006-TN
+% Mức: NB
+Cho $S_{n}=1^{2}+2^{2}+3^{2}+...+n^{2},n\in\mathbb{N}^{*}$. Mệnh đề nào dưới đây sai?
+\choice
+{$S_{3}=14$}
+{$S_{4}=30$}
+{\True $S_{5}=54$}
+{$S_{6}=91$}
+\loigiai{
+$S_3=14$; $S_4=14+16=30$; $S_5=30+25=55$; $S_6=55+36=91$.
+
+Vậy mệnh đề $S_5=54$ là sai.
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Tìm công thức số hạng tổng quát của dãy số}
+% ID: T11C2B5-ON1007-TN
+% Mức: NB
+Cho dãy số $\left(u_{n}\right)$ với $\heva{&u_{1}=1\\&u_{n+1}=u_{n}+(-1)^{2n}}$. Số hạng tổng quát $u_{n}$ của dãy số là số hạng nào dưới đây?
+\choice
+{$u_{n}=1+n$}
+{$u_{n}=1-n$}
+{$u_{n}=1+(-1)^{2n}$}
+{\True $u_{n}=n$}
+\loigiai{
+Vì $(-1)^{2n}=1$ nên $u_{n+1}=u_n+1$.
+
+Dãy số là $1;2;3;\ldots$ nên $u_n=n$.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Xét tính tăng, giảm của dãy số}
+% ID: T11C2B5-ON1008-TN
+% Mức: NB
+Xét tính tăng, giảm của dãy số $\heva{&u_{1}=1\\&u_{n+1}=\sqrt[3]{u_{n}^{3}+1},n\ge1}$, ta thu được kết quả
+\choice
+{\True Dãy số tăng}
+{Dãy số giảm}
+{Dãy số không tăng, không giảm}
+{Dãy số không đổi}
+\loigiai{
+Ta có $u_{n+1}=\sqrt[3]{u_{n}^{3}+1}$ $\Rightarrow u_{n+1}>\sqrt[3]{u_{n}^{3}}=u_{n},\forall n\in \mathbb{N}^{*}$ $\Rightarrow\left(u_{n}\right)$ là dãy số tăng.
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Xét tính tăng, giảm của dãy số}
+% ID: T11C2B5-ON1009-TN
+% Mức: TH
+Trong các phát biểu sau, có bao nhiêu phát biểu đúng?
+
+(1) Dãy số được xác định bởi $a_{n}=1+\dfrac{1}{n}$ là một dãy bị chặn.
+
+(2) Dãy số được xác định bởi $a_{n}=n^{2}$ là một dãy giảm.
+
+(3) Dãy số được xác định bởi $a_{n}=1-n^{2}$ là một dãy số giảm và không bị chặn dưới.
+
+(4) Dãy số được xác định bởi $a_{n}=(-1)^{n}n^{2}$ là một dãy không tăng, không giảm.
+\choice
+{1}
+{2}
+{\True 3}
+{4}
+\loigiai{
+(1) đúng vì $0<1+\dfrac1n\le2$. (2) sai vì $n^2$ là dãy số tăng.
+
+(3) đúng vì $a_{n+1}-a_n=-(2n+1)<0$ và $1-n^2$ nhỏ tuỳ ý khi $n$ lớn. (4) đúng vì $a_1=-1<a_2=4$ và $a_2=4>a_3=-9$.
+
+Vậy có $3$ phát biểu đúng.
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Tìm công thức số hạng tổng quát của dãy số}
+% ID: T11C2B5-ON1010-TN
+% Mức: TH
+Cho dãy số $\left(u_{n}\right)$ với $\heva{&u_{1}=\dfrac{1}{2}\\&u_{n+1}=2u_{n}}$. Công thức số hạng tổng quát của dãy số là
+\choice
+{$u_{n}=-2^{n-1}$}
+{$u_{n}=\dfrac{-1}{2^{n-1}}$}
+{$u_{n}=\dfrac{-1}{2^{n}}$}
+{\True $u_{n}=2^{n-2}$}
+\loigiai{
+Mỗi số hạng (từ số hạng thứ hai) gấp đôi số hạng đứng trước nên $u_n=\dfrac12\cdot2^{n-1}=2^{n-2}$.
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Tính tổng các số hạng của dãy số}
+% ID: T11C2B5-ON1011-TN
+% Mức: TH
+Cho $S_{n}=1+2\cdot3+3\cdot3^{2}+...+n\cdot3^{n-1}$. Khẳng định nào sau đây đúng với mọi $n$ nguyên dương?
+\choice
+{$S_{n}=-\dfrac{3^{n}-1}{4}+\dfrac{1}{2}3^{n}$}
+{\True $S_{n}=-\dfrac{3^{n}-1}{4}+\dfrac{n}{2}3^{n}$}
+{$S_{n}=\dfrac{3^{n}-1}{4}+\dfrac{n}{2}3^{n}$}
+{$S_{n}=-\dfrac{3^{n}+1}{4}+\dfrac{n}{2}3^{n}$}
+\loigiai{
+Ta có $3S_{n}=3+2\cdot3^{2}+3\cdot3^{3}+...+n\cdot3^{n}$
+
+Từ đó $2S_{n}=-1-3-3^{2}-...-3^{n-1}+n\cdot3^{n}$ $\Leftrightarrow2S_{n}=-\dfrac{3^{n}-1}{2}+n\cdot3^{n}$ $\Leftrightarrow S_{n}=-\dfrac{3^{n}-1}{4}+\dfrac{n}{2}\cdot3^{n}$
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Xét tính bị chặn của dãy số}
+% ID: T11C2B5-ON1012-TN
+% Mức: TH
+Cho dãy số $\left(u_{n}\right)$ biết $u_{n}=\dfrac{1}{2}+\dfrac{1}{2^{2}}+\dfrac{1}{3^{2}}+...+\dfrac{1}{n^{2}}$. Mệnh đề nào sau đây đúng?
+\choice
+{Dãy số $(u_n)$ bị chặn dưới nhưng không bị chặn trên}
+{Dãy số $(u_n)$ bị chặn trên nhưng không bị chặn dưới}
+{\True Dãy số $\left(u_{n}\right)$ bị chặn}
+{Dãy số $(u_n)$ là dãy số giảm}
+\loigiai{
+Các số hạng đều dương nên $u_n>0$.
+
+Với $k\ge2$: $\dfrac1{k^2}<\dfrac1{(k-1)k}=\dfrac1{k-1}-\dfrac1k$. Do đó $u_n\le\dfrac12+\left(1-\dfrac1n\right)<\dfrac32$.
+
+Vậy $0<u_n<\dfrac32$, dãy số bị chặn.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Tìm công thức số hạng tổng quát của dãy số}
+% ID: T11C2B5-ON1013-DS
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_1=2$ và $u_{n+1}=2u_n-1$ với mọi $n\ge1$.
+\choiceTF
+{\True $u_2=3$.}
+{$u_3=6$.}
+{\True $u_n=2^{n-1}+1$ với mọi $n\ge1$.}
+{\True $u_{10}=513$.}
+\loigiai{
+\begin{itemchoice}
+\item $u_2=2u_1-1=2\cdot2-1=3$.
+\item $u_3=2u_2-1=2\cdot3-1=5$.
+\item $u_{n+1}-1=2(u_n-1)$ và $u_1-1=1$ nên $u_n-1=2^{n-1}$.
+\item $u_{10}=2^9+1=513$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Xét tính bị chặn của dãy số}
+% ID: T11C2B5-ON1014-DS
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_n=\dfrac{(-1)^n}n$.
+\choiceTF
+{\True $u_2=\dfrac12$.}
+{Dãy số $(u_n)$ là dãy số giảm.}
+{\True Dãy số $(u_n)$ bị chặn.}
+{Mọi số hạng của dãy số đều dương.}
+\loigiai{
+\begin{itemchoice}
+\item $u_2=\dfrac{(-1)^2}2=\dfrac12$.
+\item $u_1=-1\lt u_2=\dfrac12$ nên dãy số không giảm.
+\item $-1\le u_n\le\dfrac12$ với mọi $n\ge1$.
+\item Các số hạng có chỉ số lẻ đều âm, chẳng hạn $u_1=-1$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Xét tính tăng, giảm của dãy số}
+% ID: T11C2B5-ON1015-DS
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_n=\dfrac{2n+1}{n+2}$.
+\choiceTF
+{\True $u_1=1$.}
+{\True $u_3=\dfrac75$.}
+{Dãy số $(u_n)$ là dãy số giảm.}
+{\True Dãy số $(u_n)$ bị chặn trên bởi $2$.}
+\loigiai{
+\begin{itemchoice}
+\item $u_1=\dfrac{2+1}{1+2}=1$.
+\item $u_3=\dfrac{6+1}{3+2}=\dfrac75$.
+\item $u_n=2-\dfrac3{n+2}$. Khi $n$ tăng thì $\dfrac3{n+2}$ giảm nên $u_n$ tăng.
+\item $u_n=2-\dfrac3{n+2}\lt 2$ với mọi $n\ge1$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Bài toán thực tế về dãy số}
+% ID: T11C2B5-ON1016-DS
+% Mức: VD
+Ông An gửi $100$ triệu đồng vào ngân hàng với lãi suất $6\%$ một năm theo hình thức lãi kép (lãi hằng năm nhập vào vốn). Gọi $A_n$ (triệu đồng) là số tiền cả vốn và lãi sau $n$ năm.
+\choiceTF
+{\True $A_1=106$.}
+{$A_2=112$.}
+{\True $A_{n+1}=1{,}06\cdot A_n$ với mọi $n\ge1$.}
+{\True Phải gửi ít nhất $12$ năm thì số tiền mới gấp đôi số tiền ban đầu.}
+\loigiai{
+\begin{itemchoice}
+\item $A_1=100+100\cdot0{,}06=106$.
+\item $A_2=106\cdot1{,}06=112{,}36$.
+\item Sau mỗi năm số tiền tăng thêm $6\%$ nên $A_{n+1}=A_n+0{,}06A_n=1{,}06A_n$.
+\item $A_n=100\cdot1{,}06^n$. $1{,}06^{11}\approx1{,}90$ và $1{,}06^{12}\approx2{,}01$ nên $n=12$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Tìm số hạng của dãy số}
+% ID: T11C2B5-ON1017-TLN
+% Mức: NB
+Cho dãy số $(u_n)$ với $u_n=n^2-3n+5$. Tính $u_6$.
+\shortans{23}
+\loigiai{
+$u_6=36-18+5=23$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Tìm số hạng của dãy số}
+% ID: T11C2B5-ON1018-TLN
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_n=\dfrac{3n+2}{n+1}$. Số $\dfrac{35}{12}$ là số hạng thứ mấy của dãy số?
+\shortans{11}
+\loigiai{
+$\dfrac{3n+2}{n+1}=\dfrac{35}{12}$ $\Leftrightarrow36n+24=35n+35$ $\Leftrightarrow n=11$.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Tìm số hạng của dãy số}
+% ID: T11C2B5-ON1019-TLN
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_1=u_2=1$ và $u_{n+2}=u_{n+1}+u_n$ với mọi $n\ge1$. Tính $u_8$.
+\shortans{21}
+\loigiai{
+Các số hạng lần lượt là $1;1;2;3;5;8;13;21$ nên $u_8=21$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Bài toán thực tế về dãy số}
+% ID: T11C2B5-ON1020-TLN
+% Mức: VD
+Một loại bèo phủ $3$ mét vuông mặt hồ, cứ sau mỗi ngày diện tích phủ tăng gấp đôi. Sau ít nhất bao nhiêu ngày thì bèo phủ được từ $200$ mét vuông trở lên?
+\shortans{7}
+\loigiai{
+Sau $n$ ngày bèo phủ $3\cdot2^n$ mét vuông. $3\cdot2^6=192\lt 200$ và $3\cdot2^7=384\gt 200$ nên $n=7$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+\dangbt{Xét tính bị chặn của dãy số}
+% ID: T11C2B5-ON1021-TLN
+% Mức: VD
+Tìm giá trị nhỏ nhất trong các số hạng của dãy số $(u_n)$ với $u_n=n^2-8n+20$.
+\shortans{4}
+\loigiai{
+$u_n=(n-4)^2+4\ge4$. Dấu bằng xảy ra khi $n=4$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Tính tổng các số hạng của dãy số}
+% ID: T11C2B5-ON1022-TLN
+% Mức: VD
+Cho $S_n=\dfrac1{1\cdot2}+\dfrac1{2\cdot3}+\ldots+\dfrac1{n(n+1)}$. Tính $S_9$.
+\shortans{0{,}9}
+\loigiai{
+$\dfrac1{k(k+1)}=\dfrac1k-\dfrac1{k+1}$ nên $S_n=1-\dfrac1{n+1}$. Vậy $S_9=1-\dfrac1{10}=0{,}9$.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+\dangbt{Xét tính bị chặn của dãy số}
+% ID: T11C2B5-ON1023-TL
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_n=\dfrac{1\cdot3\cdot5\cdot\ldots\cdot(2n-1)}{2\cdot4\cdot6\cdot\ldots\cdot2n}$. Xét tính bị chặn của dãy số $(u_n)$.
+\loigiai{
+Các thừa số đều dương nên $u_n>0$ với mọi $n$.
+
+Viết $u_n=\dfrac12\cdot\dfrac34\cdot\dfrac56\cdot\ldots\cdot\dfrac{2n-1}{2n}$. Mỗi thừa số đều nhỏ hơn $1$ nên $u_n<1$ với mọi $n$.
+
+Vậy $0<u_n<1$ với mọi $n$, dãy số bị chặn.
+}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+\dangbt{Xét tính tăng, giảm của dãy số}
+% ID: T11C2B5-ON1024-TL
+% Mức: VD
+Cho dãy số $\left(u_{n}\right):\heva{&u_{1}=2\\&u_{n}=\dfrac{3u_{n-1}+1}{4},\forall n\ge2}$. Xét tính tăng, giảm của dãy số $\left(u_{n}\right)$.
+\loigiai{
+Ta có $u_n-u_{n-1}=\dfrac{3u_{n-1}+1}{4}-u_{n-1}=\dfrac{1-u_{n-1}}{4}$.
+
+Ta chứng minh $u_n>1$ với mọi $n$ bằng quy nạp: $u_1=2>1$; nếu $u_k>1$ thì $u_{k+1}=\dfrac{3u_k+1}{4}>\dfrac{3+1}{4}=1$.
+
+Suy ra $u_n-u_{n-1}<0$ với mọi $n\ge2$. Vậy $(u_n)$ là dãy số giảm.
+}
+\end{bt}

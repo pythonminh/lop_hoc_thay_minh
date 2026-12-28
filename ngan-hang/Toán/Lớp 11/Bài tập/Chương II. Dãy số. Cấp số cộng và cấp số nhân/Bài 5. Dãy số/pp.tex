@@ -60,3 +60,34 @@ $u_n=1-\dfrac1{n+1}$ nên $0\lt u_n\lt 1$ với mọi $n\ge1$. Dãy số bị ch
 
 $u_2=8000\cdot1{,}01^2\approx8161$ (người).
 \end{vidumau}
+
+\subsubsection{Dạng 5. Tìm công thức số hạng tổng quát của dãy số}
+\begin{phuongphap}
+\begin{enumerate}
+\item Tính vài số hạng đầu, dự đoán công thức rồi kiểm tra lại bằng hệ thức truy hồi (hoặc quy nạp).
+\item Nếu $u_{n+1}=u_n+f(n)$: cộng vế với vế, được $u_n=u_1+f(1)+f(2)+\ldots+f(n-1)$.
+\item Nếu $u_{n+1}=q\cdot u_n$: nhân vế với vế, được $u_n=u_1\cdot q^{n-1}$.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Cho dãy số $(u_n)$ có $u_1=1$ và $u_{n+1}=u_n+2n$. Tìm $u_n$.
+
+\textit{Lời giải.}
+
+$u_n=1+2\left[1+2+\ldots+(n-1)\right]=1+n(n-1)=n^2-n+1$.
+\end{vidumau}
+
+\subsubsection{Dạng 6. Tính tổng các số hạng của dãy số}
+\begin{phuongphap}
+\begin{enumerate}
+\item Tổng các phân số có mẫu là tích: tách mỗi số hạng thành hiệu, ví dụ $\dfrac1{k(k+1)}=\dfrac1k-\dfrac1{k+1}$, các số hạng ở giữa triệt tiêu.
+\item Dùng $1+2+\ldots+n=\dfrac{n(n+1)}2$ và $1^2+2^2+\ldots+n^2=\dfrac{n(n+1)(2n+1)}6$.
+\end{enumerate}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính $S=\dfrac1{1\cdot2}+\dfrac1{2\cdot3}+\ldots+\dfrac1{19\cdot20}$.
+
+\textit{Lời giải.}
+
+$S=1-\dfrac12+\dfrac12-\dfrac13+\ldots+\dfrac1{19}-\dfrac1{20}=1-\dfrac1{20}=\dfrac{19}{20}$.
+\end{vidumau}

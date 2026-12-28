@@ -1,0 +1,419 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài tập cuối chương II
+% Số câu: 24
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Xét tính bị chặn của dãy số}
+% ID: T11C2C-ON1001-TN
+% Mức: NB
+Xét tính bị chặn của dãy số $u_{n}=3n-1$, ta thu được kết quả
+\choice
+{Dãy số bị chặn}
+{Dãy số không bị chặn dưới}
+{Dãy số bị chặn trên}
+{\True Dãy số bị chặn dưới}
+\loigiai{
+Ta có $u_{n}\ge2,\forall n\Rightarrow\left(u_{n}\right)$ bị chặn dưới; dãy $\left(u_{n}\right)$ không bị chặn trên.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số cộng}
+% ID: T11C2C-ON1002-TN
+% Mức: NB
+Cho dãy số $\left(u_{n}\right)$ với $\heva{&u_{1}=5\\&u_{n+1}=u_{n}+n}$. Số hạng tổng quát $u_{n}$ của dãy số là số hạng nào dưới đây?
+\choice
+{$u_{n}=\dfrac{(n-1)n}{2}$}
+{\True $u_{n}=5+\dfrac{(n-1)n}{2}$}
+{$u_{n}=5+\dfrac{(n+1)n}{2}$}
+{$u_{n}=5+\dfrac{(n+1)(n+2)}{2}$}
+\loigiai{
+Ta có $u_{n}=5+1+2+3+...+n-1$ $=5+\dfrac{n(n-1)}{2}$
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số cộng}
+% ID: T11C2C-ON1003-TN
+% Mức: NB
+Số hạng đầu $u_{1}$ và công sai $d$ của cấp số cộng $\left(u_{n}\right)$ có $u_{2}=7;u_{3}=4$ là
+\choice
+{$u_{1}=1;d=3$}
+{\True $u_{1}=10;d=-3$}
+{$u_1=4;d=3$}
+{$u_{1}=4;d=-3$}
+\loigiai{
+Ta có $u_{2}=7;u_{3}=4$ suy ra $d=-3$. từ đó $u_{1}=7-(-3)=10$.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số nhân}
+% ID: T11C2C-ON1004-TN
+% Mức: NB
+Trong các dãy số dưới đây, dãy số nào là cấp số nhân?
+\choice
+{Dãy số $\left(x_{n}\right)$, với $x_{n}=n^{2}$}
+{\True Dãy số $\left(y_{n}\right)$, với $y_{n}=\left(\sqrt{5}\right)^{2n-3}$}
+{Dãy số $\left(z_{n}\right)$, với $z_{n}=\dfrac{2}{n}$}
+{Dãy số $\left(w_{n}\right)$, với $w_{n}=\dfrac{3^{n}+1}{3^{n+1}}$}
+\loigiai{
+$\dfrac{y_{n+1}}{y_n}=\dfrac{(\sqrt5)^{2n-1}}{(\sqrt5)^{2n-3}}$ $=(\sqrt5)^2=5$ không đổi nên $(y_n)$ là cấp số nhân với công bội $q=5$.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Nhận biết cấp số nhân, tìm công bội}
+% ID: T11C2C-ON1005-TN
+% Mức: NB
+Cho cấp số nhân có $u_{1}<0$ và công bội $q<0$. Trong các nhận xét sau, nhận xét nào đúng?
+\choice
+{$u_{n}<0$ với mọi $n$}
+{\True $u_{n}<0$ với mọi $n$ lẻ và $u_{n}>0$ với mọi $n$ chẵn}
+{$u_{n}>0$ với mọi $n$}
+{$u_{n}<0$ với mọi $n$ chẵn và $u_{n}>0$ với mọi $n$ lẻ}
+\loigiai{
+Vì $u_{1}<0;q<0\Rightarrow u_{2}=u_{1}\cdot q>0;$ $u_{3}=u_{1}\cdot q^{2}<0$
+
+Hay $u_{2n}=u_{1}\cdot q^{2n-1}>0;$ $u_{2n+1}=u_{1}\cdot q^{2n}<0$
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số cộng}
+% ID: T11C2C-ON1006-TN
+% Mức: NB
+Dãy số $\left(u_{n}\right)$ được xác định như sau $\heva{&u_{1}=1,u_{2}=2\\&u_{n}=u_{n-1}+2u_{n-2}\ \ (n\ge3)}$. Giá trị $u_{5}$ là
+\choice
+{$u_{5}=5$}
+{\True $u_{5}=16$}
+{$u_{5}=29$}
+{$u_{5}=15$}
+\loigiai{
+$u_3=2+2\cdot1=4$; $u_4=4+2\cdot2=8$; $u_5=8+2\cdot4=16$.
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số cộng}
+% ID: T11C2C-ON1007-TN
+% Mức: TH
+Cho bốn số $a$, $b$, $c$, $d$ theo thứ tự đó tạo thành cấp số nhân với công bội khác 1. Biết tổng ba số hạng đầu bằng $\dfrac{148}{9}$, đồng thời theo thứ tự đó chúng lần lượt là số hạng thứ nhất, thứ tư và thứ tám của một cấp số cộng. Giá trị biểu thức $T=a-b+c-d$ là
+\choice
+{$T=\dfrac{101}{27}$}
+{$T=\dfrac{100}{27}$}
+{\True $T=-\dfrac{100}{27}$}
+{$T=-\dfrac{101}{27}$}
+\loigiai{
+Gọi $x$ là công sai của cấp số cộng ($x\ne0$ vì công bội khác $1$): $b=a+3x$; $c=a+7x$.
+
+$b^2=ac\Leftrightarrow(a+3x)^2=a(a+7x)\Leftrightarrow9x^2=ax\Leftrightarrow a=9x$.
+
+$a+b+c=3a+10x=37x=\dfrac{148}9\Leftrightarrow x=\dfrac49$. Suy ra $a=4$; $b=\dfrac{16}3$; $c=\dfrac{64}9$.
+
+Công bội $q=\dfrac43$ nên $d=\dfrac{256}{27}$. Vậy $T=4-\dfrac{16}3+\dfrac{64}9-\dfrac{256}{27}=-\dfrac{100}{27}$.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Xét tính tăng, giảm của dãy số}
+% ID: T11C2C-ON1008-TN
+% Mức: TH
+Cho dãy số $\left(a_{n}\right)$ được xác định bởi $\heva{&a_{1}=1;a_{2}=2\\&a_{n+2}-a_{n+1}-a_{n}=0}$. Phát biểu nào dưới đây về dãy số $\left(a_{n}\right)$ là đúng?
+\choice
+{Dãy số $\left(a_{n}\right)$ không tăng, không giảm}
+{Dãy số $\left(a_{n}\right)$ là một dãy giảm}
+{\True Dãy số $\left(a_{n}\right)$ là một dãy tăng}
+{Dãy số $\left(a_{n}\right)$ là một dãy không tăng}
+\loigiai{
+Nhận xét: Mỗi số hạng thứ ba trở đi luôn bằng tổng của hai số đứng ngay trước nó. Đồng thời số hạng đầu tiên và số hạng thứ hai của dãy là các số dương nên dễ thấy dãy số là một dãy tăng.
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số nhân}
+% ID: T11C2C-ON1009-TN
+% Mức: TH
+Người ta thiết kế một cái tháp gồm $11$ tầng. Diện tích mặt trên của mỗi tầng bằng nửa diện tích mặt trên của tầng ngay bên dưới, diện tích mặt trên của tầng $1$ bằng nửa diện tích đế tháp. Biết diện tích đế tháp là $12\,288$ m$^2$, diện tích mặt trên cùng bằng
+\choice
+{$8$ m$^2$}
+{\True $6$ m$^2$}
+{$12$ m$^2$}
+{$10$ m$^2$}
+\loigiai{
+Ta nhận thấy diện tích các mặt trên của mỗi tầng lập thành 1 cấp số nhân với công bội $q=\dfrac{1}{2}$
+
+Số hạng đầu $u_{1}=12\,288$. Khi đó mặt trên cùng tầng 11 ứng với $u_{12}$
+
+Do đó $u_{12}=u_{1}\cdot q^{11}$ $=12\,288\cdot\left(\dfrac{1}{2}\right)^{11}=6$
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Bài toán thực tế về cấp số nhân}
+% ID: T11C2C-ON1010-TN
+% Mức: TH
+Ngày thứ nhất cửa hàng bán được 10 cốc nước mía, ngày sau bán nhiều hơn ngày hôm trước đó 1 cốc nước mía. Hỏi ngày thứ 10 cửa hàng sẽ bán được bao nhiêu cốc nước mía?
+\choice
+{15 cốc}
+{17 cốc}
+{\True 19 cốc}
+{21 cốc}
+\loigiai{
+Số cốc nước bán được trong các ngày lập thành một cấp số cộng với công sai $d=1$.
+
+Số cốc nước bán trong ngày thứ 10 là $u_{10}=u_{1}+9d=10+9\cdot1=19$.
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số cộng}
+% ID: T11C2C-ON1011-TN
+% Mức: TH
+Cho dãy số $(u_n)$, biết $u_n=n\cdot\cos n$. Trong các phát biểu sau, có bao nhiêu phát biểu đúng?
+
+(1) $(u_n)$ là dãy số tăng.
+
+(2) $(u_n)$ là dãy số bị chặn dưới.
+
+(3) $u_n\le n$ với mọi $n\in\mathbb{N}^*$.
+\choice
+{0}
+{\True 1}
+{2}
+{3}
+\loigiai{
+Vì $\cos n\le1$ nên $u_{n}<n$. Phát biểu (3) đúng.
+
+Dãy không tăng, không giảm và không bị chặn dưới.
+
+Vậy có 1 phát biểu đúng trong 3 phát biểu đã cho.
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Nhận biết cấp số nhân, tìm công bội}
+% ID: T11C2C-ON1012-TN
+% Mức: TH
+Cho $(u_n)$ là cấp số nhân có các số hạng khác $0$ và công bội khác $1$. Dãy số nào sau đây \textbf{không phải} là cấp số nhân?
+\choice
+{$u_{1}$; $u_{3}$; $u_{5}$; …}
+{$3u_{1}$; $3u_{2}$; $3u_{3}$; …}
+{$\dfrac{1}{u_{1}}$; $\dfrac{1}{u_{2}}$; $\dfrac{1}{u_{3}}$; …}
+{\True $u_{1}+1$; $u_{2}+1$; $u_{3}+1$; …}
+\loigiai{
+Các dãy $u_1;u_3;u_5;\ldots$, $3u_1;3u_2;3u_3;\ldots$ và $\dfrac1{u_1};\dfrac1{u_2};\dfrac1{u_3};\ldots$ là cấp số nhân với công bội lần lượt là $q^2$, $q$ và $\dfrac1q$.
+
+Với dãy $u_n+1$: $(u_2+1)^2-(u_1+1)(u_3+1)$ $=2u_2-u_1-u_3=-u_1(q-1)^2\ne0$ nên không là cấp số nhân.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số cộng}
+% ID: T11C2C-ON1013-DS
+% Mức: NB
+Cho dãy số $(u_n)$ với $u_n=3\cdot2^n$.
+\choiceTF
+{\True $(u_n)$ là cấp số nhân.}
+{Số hạng đầu $u_1=3$.}
+{\True Công bội $q=2$.}
+{\True $u_5=96$.}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac{u_{n+1}}{u_n}=\dfrac{3\cdot2^{n+1}}{3\cdot2^n}=2$ không đổi.
+\item $u_1=3\cdot2=6$.
+\item $q=\dfrac{u_{n+1}}{u_n}=2$.
+\item $u_5=3\cdot2^5=96$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Xét tính bị chặn của dãy số}
+% ID: T11C2C-ON1014-DS
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_n=\dfrac{2n+1}{n+2}$.
+\choiceTF
+{\True $u_1=1$.}
+{\True $u_3=\dfrac75$.}
+{Dãy số $(u_n)$ là dãy số giảm.}
+{\True Dãy số $(u_n)$ bị chặn trên bởi $2$.}
+\loigiai{
+\begin{itemchoice}
+\item $u_1=\dfrac{2+1}{1+2}=1$.
+\item $u_3=\dfrac{6+1}{3+2}=\dfrac75$.
+\item $u_n=2-\dfrac3{n+2}$. Khi $n$ tăng thì $\dfrac3{n+2}$ giảm nên $u_n$ tăng.
+\item $u_n=2-\dfrac3{n+2}\lt 2$ với mọi $n\ge1$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số cộng}
+% ID: T11C2C-ON1015-DS
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_1=2$ và $u_{n+1}=2u_n-1$ với mọi $n\ge1$.
+\choiceTF
+{\True $u_2=3$.}
+{$u_3=6$.}
+{\True $u_n=2^{n-1}+1$ với mọi $n\ge1$.}
+{\True $u_{10}=513$.}
+\loigiai{
+\begin{itemchoice}
+\item $u_2=2u_1-1=2\cdot2-1=3$.
+\item $u_3=2u_2-1=2\cdot3-1=5$.
+\item $u_{n+1}-1=2(u_n-1)$ và $u_1-1=1$ nên $u_n-1=2^{n-1}$.
+\item $u_{10}=2^9+1=513$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số nhân}
+% ID: T11C2C-ON1016-DS
+% Mức: VD
+Một rạp hát có $20$ hàng ghế. Hàng đầu có $15$ ghế, mỗi hàng sau nhiều hơn hàng liền trước $2$ ghế.
+\choiceTF
+{\True Hàng thứ hai có $17$ ghế.}
+{Hàng cuối cùng có $55$ ghế.}
+{\True Rạp hát có tất cả $680$ ghế.}
+{\True Hàng có $35$ ghế là hàng thứ $11$.}
+\loigiai{
+\begin{itemchoice}
+\item $15+2=17$.
+\item $u_{20}=15+19\cdot2=53$.
+\item $S_{20}=\dfrac{20(15+53)}2=680$.
+\item $15+2(n-1)=35$ $\Leftrightarrow n=11$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số cộng}
+% ID: T11C2C-ON1017-TLN
+% Mức: NB
+Cho cấp số cộng $(u_n)$ có $u_1=4$ và $u_6=19$. Tìm công sai của cấp số cộng.
+\shortans{3}
+\loigiai{
+$u_6=u_1+5d$ nên $d=\dfrac{19-4}5=3$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số cộng}
+% ID: T11C2C-ON1018-TLN
+% Mức: NB
+Cho cấp số cộng $(u_n)$ có $u_1=5$ và công sai $d=-2$. Tính $u_{15}$.
+\shortans{-23}
+\loigiai{
+$u_{15}=5+14\cdot(-2)=-23$.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số cộng}
+% ID: T11C2C-ON1019-TLN
+% Mức: TH
+Tìm số dương $x$ để ba số $4$; $x$; $25$ theo thứ tự lập thành cấp số nhân.
+\shortans{10}
+\loigiai{
+$x^2=4\cdot25=100$ và $x\gt 0$ nên $x=10$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số cộng}
+% ID: T11C2C-ON1020-TLN
+% Mức: TH
+Cho dãy số $(u_n)$ với $u_n=\dfrac{3n+2}{n+1}$. Số $\dfrac{35}{12}$ là số hạng thứ mấy của dãy số?
+\shortans{11}
+\loigiai{
+$\dfrac{3n+2}{n+1}=\dfrac{35}{12}$ $\Leftrightarrow36n+24=35n+35$ $\Leftrightarrow n=11$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số cộng}
+% ID: T11C2C-ON1021-TLN
+% Mức: VD
+Tìm giá trị nhỏ nhất trong các số hạng của dãy số $(u_n)$ với $u_n=n^2-8n+20$.
+\shortans{4}
+\loigiai{
+$u_n=(n-4)^2+4\ge4$. Dấu bằng xảy ra khi $n=4$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số nhân}
+% ID: T11C2C-ON1022-TLN
+% Mức: VD
+Một ô tô mới có giá $800$ triệu đồng, mỗi năm giá trị giảm $10\%$ so với năm trước. Sau $3$ năm, giá trị của ô tô là bao nhiêu triệu đồng (làm tròn đến hàng đơn vị)?
+\shortans{583}
+\loigiai{
+Giá trị sau $n$ năm là $800\cdot0{,}9^n$. Sau $3$ năm: $800\cdot0{,}9^3=583{,}2\approx583$ (triệu đồng).
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+\dangbt{Tìm số hạng của cấp số cộng}
+% ID: T11C2C-ON1023-TL
+% Mức: VD
+Cho cấp số cộng $(u_n)$ có $u_3=11$ và $u_8=36$.|a) Tìm số hạng đầu và công sai.|b) Tổng của bao nhiêu số hạng đầu bằng $970$?
+\loigiai{
+a) $u_8-u_3=5d=25\Rightarrow d=5$; $u_1=u_3-2d=1$.
+
+b) $S_n=\dfrac{n\left[2+5(n-1)\right]}2$ $=\dfrac{n(5n-3)}2=970$ $\Leftrightarrow5n^2-3n-1940=0$ $\Leftrightarrow n=20$ (loại nghiệm âm).
+
+Vậy tổng của $20$ số hạng đầu bằng $970$.
+}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+\dangbt{Tìm số hạng của cấp số nhân}
+% ID: T11C2C-ON1024-TL
+% Mức: VDC
+Một người vay ngân hàng $200$ triệu đồng với lãi suất $0{,}8\%$ mỗi tháng, tính trên số tiền còn nợ. Cuối mỗi tháng người đó trả $10$ triệu đồng. Gọi $u_n$ (triệu đồng) là số tiền còn nợ sau $n$ tháng.|a) Viết hệ thức liên hệ giữa $u_{n+1}$ và $u_n$.|b) Chứng minh dãy số $v_n=u_n-1250$ là cấp số nhân. Tính số tiền còn nợ sau $12$ tháng (làm tròn đến hàng phần mười).
+\loigiai{
+a) Sau mỗi tháng số nợ tăng $0{,}8\%$ rồi giảm $10$ triệu đồng nên $u_{n+1}=1{,}008u_n-10$.
+
+b) $v_{n+1}=u_{n+1}-1250=1{,}008u_n-1260$ $=1{,}008(u_n-1250)=1{,}008v_n$. Vậy $(v_n)$ là cấp số nhân với công bội $1{,}008$.
+
+Số nợ ban đầu là $200$ nên sau $n$ tháng $v_n=(200-1250)\cdot1{,}008^n=-1050\cdot1{,}008^n$.
+
+Suy ra $u_{12}=1250-1050\cdot1{,}008^{12}\approx94{,}6$ (triệu đồng).
+}
+\end{bt}

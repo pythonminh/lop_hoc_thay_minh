@@ -1,0 +1,457 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
+% Bài: Bài 7. Cấp số nhân
+% Số câu: 24
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số nhân}
+% ID: T11C2B7-ON1001-TN
+% Mức: NB
+Dãy số có số hạng tổng quát $u_{n}=\left(\dfrac{1}{\sqrt{3}}\right)^{2n}$ là một cấp số nhân có công bội $q$ bằng
+\choice
+{$\dfrac{1}{\sqrt{3}}$}
+{$\sqrt{3}$}
+{$\dfrac{1}{9}$}
+{\True $\dfrac{1}{3}$}
+\loigiai{
+Ta có $u_{1}=\dfrac{1}{3},u_{2}=\dfrac{1}{9}\Rightarrow q=\dfrac{1}{3}$
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Tính chất và điều kiện để các số lập thành cấp số nhân}
+% ID: T11C2B7-ON1002-TN
+% Mức: NB
+Giá trị của $x$ để 3 số $2x-1;x;2x+1$ theo thứ tự lập thành cấp số nhân là
+\choice
+{$x=\pm\dfrac{1}{3}$}
+{$x=\pm\sqrt{3}$}
+{\True $x=\pm\dfrac{1}{\sqrt{3}}$}
+{$x=\pm1$}
+\loigiai{
+Ta có $x^{2}=4x^{2}-1\Leftrightarrow3x^{2}=1\Leftrightarrow x=\pm\dfrac{1}{\sqrt{3}}$
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Tính chất và điều kiện để các số lập thành cấp số nhân}
+% ID: T11C2B7-ON1003-TN
+% Mức: TH
+Bốn số $a$, $b$, $c$, $d$ theo thứ tự lập thành một cấp số cộng và bốn số $a+1,b+1,c+3,d+9$ theo thứ tự lập thành một cấp số nhân. Tổng $a+d$ bằng
+\choice
+{6}
+{\True 8}
+{10}
+{12}
+\loigiai{
+Gọi $m$ là công sai của cấp số cộng
+
+Khi đó $b=a+m;c=a+2m, d=a+3m$
+
+Do $a+1,b+1,c+3,d+9$ theo thứ tự lập thành một cấp số nhân nên $\heva{&(a+1)(c+3)=(b+1)^{2}\\&(b+1)(d+9)=(c+3)^{2}}$
+
+Thay $b=a+m;c=a+2m, d=a+3m$ vào hệ trên và rút gọn ta được $\heva{&2a+2=m^{2}\\&4a=m^{2}}\Leftrightarrow\heva{&a=1\\&\hoac{&m=2\\&m=-2}}$
+
+Thử lại ta thấy chỉ có trường hợp $a=1,m=2$ thỏa mãn
+
+Vậy $a+d=2a+3m=8$
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Tính tổng các số hạng đầu của cấp số nhân}
+% ID: T11C2B7-ON1004-TN
+% Mức: TH
+Cho cấp số nhân $\left(u_{n}\right)$ có $u_{2}=-2$ và $u_{5}=54$. Khi đó tổng 1000 số hạng đầu tiên của cấp số nhân đó bằng
+\choice
+{$\dfrac{1-3^{1000}}{4}$}
+{$\dfrac{3^{1000}-1}{2}$}
+{$\dfrac{3^{1000}-1}{6}$}
+{\True $\dfrac{1-3^{1000}}{6}$}
+\loigiai{
+$q^3=\dfrac{u_5}{u_2}=-27\Rightarrow q=-3$; $u_1=\dfrac{u_2}q=\dfrac23$.
+
+$S_{1000}=\dfrac23\cdot\dfrac{1-(-3)^{1000}}{1-(-3)}$ $=\dfrac23\cdot\dfrac{1-3^{1000}}4=\dfrac{1-3^{1000}}6$.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Bài toán thực tế về cấp số nhân}
+% ID: T11C2B7-ON1005-TN
+% Mức: TH
+Người ta thiết kế một cái tháp gồm $11$ tầng. Diện tích mặt trên của mỗi tầng bằng nửa diện tích mặt trên của tầng ngay bên dưới, diện tích mặt trên của tầng $1$ bằng nửa diện tích đế tháp. Biết diện tích đế tháp là $12\,288$ m$^2$, diện tích mặt trên cùng bằng
+\choice
+{$8$ m$^2$}
+{\True $6$ m$^2$}
+{$12$ m$^2$}
+{$10$ m$^2$}
+\loigiai{
+Ta nhận thấy diện tích các mặt trên của mỗi tầng lập thành 1 cấp số nhân với công bội $q=\dfrac{1}{2}$
+
+Số hạng đầu $u_{1}=12\,288$. Khi đó mặt trên cùng tầng 11 ứng với $u_{12}$
+
+Do đó $u_{12}=u_{1}\cdot q^{11}=12\,288\cdot\left(\dfrac{1}{2}\right)^{11}=6$
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Bài toán thực tế về cấp số nhân}
+% ID: T11C2B7-ON1006-TN
+% Mức: TH
+Cho hình vuông $ABCD$ có các cạnh bằng $a$ và có diện tích $S_{1}$
+
+Nối 4 trung điểm $A_{1},B_{1},C_{1},D_{1}$ theo thứ tự của 4 cạnh $AB$, $BC$, $CD$, $DA$
+
+ta được hình vuông thứ hai có diện tích $S_{2}$. Tiếp tục làm như thế,
+
+ta được hình vuông thứ ba là $A_{2},B_{2},C_{2},D_{2}$ có diện tích $S_{3}$,...
+
+và cứ tiếp tục làm như thế, ta tính được các hình vuông lần lượt
+\begin{center}\includegraphics[width=0.47\textwidth]{images/t11-c3-image3.png}\end{center}
+có diện tích $S_{4},S_{5},...,S_{100}$ (tham khảo hình vẽ bên).
+
+Giá trị của tổng $S=S_{1}+S_{2}+S_{3}+...+S_{100}$ là
+\choice
+{$S=\dfrac{a^{2}\left(2^{100}-1\right)}{2^{100}}$}
+{\True $S=\dfrac{a^{2}\left(2^{100}-1\right)}{2^{99}}$}
+{$S=\dfrac{a^{2}}{2^{100}}$}
+{$S=\dfrac{a^{2}\left(2^{99}-1\right)}{2^{98}}$}
+\loigiai{
+Ta có $S_{1}=a^{2};S_{2}=\dfrac{1}{2}a^{2};S_{3}=\dfrac{1}{4}a^{2}$,...
+
+Do đó $S_{1},S_{2},S_{3},...,S_{100}$ là cấp số nhân với số hạng đầu $u_{1}=S_{1}=a^{2}$ và công bội $q=\dfrac{1}{2}$
+
+Suy ra $S=S_{1}+S_{2}+S_{3}+...+S_{100}$ $=S_{1}\cdot\dfrac{1-q^{n}}{1-q}=\dfrac{a^{2}\left(2^{100}-1\right)}{2^{99}}$
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Tính tổng các số hạng đầu của cấp số nhân}
+% ID: T11C2B7-ON1007-TN
+% Mức: TH
+Cho cấp số nhân $\left(u_{n}\right)$, biết $u_{2017}=1,u_{2020}=1\,000$. Tổng 10 số hạng đầu tiên của cấp số nhân bằng
+\choice
+{\True $\dfrac{10^{10}-1}{9\cdot10^{2016}}$}
+{$\dfrac{9^{10}-1}{8\cdot9^{2016}}$}
+{$\dfrac{1-10^{10}}{9\cdot10^{2016}}$}
+{$\dfrac{10^{10}-1}{9\cdot10^{2019}}$}
+\loigiai{
+Ta có $u_{2020}=u_{2017}\cdot q^{3}$ $\Rightarrow q^{3}=1\,000$ $\Rightarrow q=10\Rightarrow u_{1}=\dfrac{u_{2017}}{u_{2016}}=\dfrac{1}{10^{2016}}$
+
+$\Rightarrow S_{10}=u_{1}\cdot\dfrac{q^{10}-1}{q-1}=\dfrac{1}{10^{2016}}\cdot\dfrac{10^{10}-1}{9}$ $=\dfrac{10^{10}-1}{9\cdot10^{2016}}$
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Bài toán thực tế về cấp số nhân}
+% ID: T11C2B7-ON1008-TN
+% Mức: TH
+Một người gửi số tiền 100 triệu đồng vào một ngân hàng với lãi suất 7\%/năm. Biết rằng nếu không rút tiền khỏi ngân hàng thì cứ sau mỗi năm số tiền lãi được nhập vào vốn ban đầu (người ta gọi đó là lãi kép). Giả sử trong khoảng thời gian gửi, người gửi không rút tiền ra và lãi suất không thay đổi, hỏi sau 10 năm thì tổng số tiền cả vốn lẫn lãi mà người gửi nhận được gần nhất với số tiền nào trong các số tiền dưới đây?
+\choice
+{\True $196\,715\,000$ đồng}
+{$196\,716\,000$ đồng}
+{$183\,845\,000$ đồng}
+{$183\,846\,000$ đồng}
+\loigiai{
+Số tiền cả vốn lẫn lãi sau mỗi năm lập thành cấp số nhân với công bội $1{,}07$.
+
+Sau 10 năm số tiền là $100\cdot1{,}07^{10}\approx196{,}715$ triệu đồng, gần nhất với $196\,715\,000$ đồng.
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Nhận biết cấp số nhân, tìm công bội}
+% ID: T11C2B7-ON1009-TN
+% Mức: TH
+Trong các dãy số sau, dãy nào là cấp số nhân?
+\choice
+{$u_{n}=\dfrac{1}{3^{n}+1}$}
+{\True $u_{n}=-\dfrac{1}{3^{n-2}}$}
+{$u_{n}=\dfrac{1}{3}-2n$}
+{$u_{n}=n^{3}+1$}
+\loigiai{
+Ta có $u_{n}=-\dfrac{1}{3^{n-2}}\Rightarrow\dfrac{u_{n}}{u_{n-1}}=\left(-\dfrac{1}{3^{n-2}}\right):\left(-\dfrac{1}{3^{n-3}}\right)=\dfrac{1}{3}$
+
+Suy ra $u_{n}=-\dfrac{1}{3^{n-2}}$ là một cấp số nhân với công bội là $q=\dfrac{1}{3}$
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Nhận biết cấp số nhân, tìm công bội}
+% ID: T11C2B7-ON1010-TN
+% Mức: TH
+Trong các dãy số sau, dãy nào là cấp số nhân?
+\choice
+{$\heva{&u_{1}=\dfrac{1}{\sqrt{2}}\\&u_{n+1}=u_{n}^{2}}$}
+{\True $\heva{&u_{1}=\dfrac{1}{\sqrt{2}}\\&u_{n+1}=-\sqrt{2}\cdot u_{n}}$}
+{$u_{n}=n^{2}+1$}
+{$\heva{&u_{1}=1;u_{2}=\sqrt{2}\\&u_{n+1}=u_{n-1}\cdot u_{n}}$}
+\loigiai{
+Dãy số $\heva{&u_{1}=\dfrac{1}{\sqrt{2}}\\&u_{n+1}=-\sqrt{2}\cdot u_{n}}$ có $\dfrac{u_{n+1}}{u_{n}}=-\sqrt{2}$ nên là một cấp số nhân với công bội là $q=-\sqrt{2}$
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Tính chất và điều kiện để các số lập thành cấp số nhân}
+% ID: T11C2B7-ON1011-TN
+% Mức: VD
+Có bao nhiêu cấp số nhân có công bội khác $0$, gồm bốn số hạng, tổng của chúng bằng $45$ và số hạng thứ tư bằng bốn lần số hạng thứ hai?
+\choice
+{$1$}
+{$3$}
+{$4$}
+{\True $2$}
+\loigiai{
+$u_4=4u_2\Leftrightarrow u_1q^3=4u_1q\Leftrightarrow q^2=4\Leftrightarrow q=\pm2$.
+
+Với $q=2$: $u_1(1+2+4+8)=45\Leftrightarrow u_1=3$.
+
+Với $q=-2$: $u_1(1-2+4-8)=45\Leftrightarrow u_1=-9$.
+
+Vậy có $2$ cấp số nhân: $3$; $6$; $12$; $24$ và $-9$; $18$; $-36$; $72$.
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số nhân}
+% ID: T11C2B7-ON1012-TN
+% Mức: VDC
+Cho dãy số xác định bởi $u_{1}=1,u_{n+1}=\dfrac{1}{3}\left(2u_{n}+\dfrac{n-1}{n^{2}+3n+2}\right);n\in\mathbb{N}^{*}$. Khi đó $u_{2018}$ bằng
+\choice
+{\True $u_{2018}=\dfrac{2^{2016}}{3^{2017}}+\dfrac{1}{2019}$}
+{$u_{2018}=\dfrac{2^{2018}}{3^{2017}}+\dfrac{1}{2019}$}
+{$u_{2018}=\dfrac{2^{2016}}{3^{2018}}+\dfrac{1}{2019}$}
+{$u_{2018}=\dfrac{2^{2017}}{3^{2018}}+\dfrac{1}{2019}$}
+\loigiai{
+Ta có $u_{n+1}=\dfrac{1}{3}\left(2u_{n}+\dfrac{n-1}{n^{2}+3n+2}\right)$ $=\dfrac{1}{3}\left(2u_{n}+\dfrac{3}{n+2}-\dfrac{2}{n+1}\right)$ $\Leftrightarrow u_{n+1}-\dfrac{1}{n+2}=\dfrac{2}{3}\left(u_{n}-\dfrac{1}{n+1}\right)$
+
+(1)
+
+Đặt $v_{n}=u_{n}-\dfrac{1}{n+1}$, từ (1) ta suy ra $v_{n+1}=\dfrac{2}{3}v_{n}$
+
+Do đó $\left(v_{n}\right)$ là cấp số nhân với $v_{1}=u_{1}-\dfrac{1}{2}=\dfrac{1}{2}$, công bội $q=\dfrac{2}{3}$
+
+Suy ra $v_{n}=v_{1}q^{n-1}=\dfrac{1}{2}\cdot\left(\dfrac{2}{3}\right)^{n-1}$ $\Leftrightarrow u_{n}-\dfrac{1}{n+1}=\dfrac{1}{2}\cdot\left(\dfrac{2}{3}\right)^{n-1}$ $\Leftrightarrow u_{n}=\dfrac{1}{2}\cdot\left(\dfrac{2}{3}\right)^{n-1}+\dfrac{1}{n+1}$
+
+Vậy $u_{2018}=\dfrac{1}{2}\cdot\left(\dfrac{2}{3}\right)^{2017}+\dfrac{1}{2019}=\dfrac{2^{2016}}{3^{2017}}+\dfrac{1}{2019}$
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Nhận biết cấp số nhân, tìm công bội}
+% ID: T11C2B7-ON1013-DS
+% Mức: NB
+Cho dãy số $(u_n)$ với $u_n=3\cdot2^n$.
+\choiceTF
+{\True $(u_n)$ là cấp số nhân.}
+{Số hạng đầu $u_1=3$.}
+{\True Công bội $q=2$.}
+{\True $u_5=96$.}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac{u_{n+1}}{u_n}=\dfrac{3\cdot2^{n+1}}{3\cdot2^n}=2$ không đổi.
+\item $u_1=3\cdot2=6$.
+\item $q=\dfrac{u_{n+1}}{u_n}=2$.
+\item $u_5=3\cdot2^5=96$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số nhân}
+% ID: T11C2B7-ON1014-DS
+% Mức: TH
+Cho cấp số nhân $(u_n)$ có $u_1=2$ và công bội $q=-3$.
+\choiceTF
+{\True $u_2=-6$.}
+{$u_4=54$.}
+{\True Số $162$ là số hạng thứ $5$ của cấp số nhân.}
+{\True Tổng $5$ số hạng đầu bằng $122$.}
+\loigiai{
+\begin{itemchoice}
+\item $u_2=2\cdot(-3)=-6$.
+\item $u_4=2\cdot(-3)^3=-54$.
+\item $u_5=2\cdot(-3)^4=162$.
+\item $S_5=\dfrac{2(1-(-3)^5)}{1-(-3)}=\dfrac{2\cdot244}4=122$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Bài toán thực tế về cấp số nhân}
+% ID: T11C2B7-ON1015-DS
+% Mức: VD
+Một mẻ cấy ban đầu có $500$ con vi khuẩn, cứ sau $20$ phút số vi khuẩn tăng gấp đôi.
+\choiceTF
+{\True Sau $20$ phút có $1000$ con vi khuẩn.}
+{Sau $1$ giờ có $3000$ con vi khuẩn.}
+{\True Sau $2$ giờ có $32\,000$ con vi khuẩn.}
+{\True Sau $160$ phút, số vi khuẩn vượt quá $100\,000$ con.}
+\loigiai{
+\begin{itemchoice}
+\item $500\cdot2=1000$.
+\item $1$ giờ có $3$ lần nhân đôi nên có $500\cdot2^3=4000$ con.
+\item $2$ giờ có $6$ lần nhân đôi nên có $500\cdot2^6=32\,000$ con.
+\item $160$ phút có $8$ lần nhân đôi nên có $500\cdot2^8=128\,000$ con.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Tính tổng các số hạng đầu của cấp số nhân}
+% ID: T11C2B7-ON1016-DS
+% Mức: VD
+Cho cấp số nhân $(u_n)$ có $u_2=6$ và $u_5=48$.
+\choiceTF
+{\True Công bội $q=2$.}
+{\True Số hạng đầu $u_1=3$.}
+{\True Tổng $6$ số hạng đầu bằng $189$.}
+{$u_8=768$.}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac{u_5}{u_2}=q^3=8$ nên $q=2$.
+\item $u_1=\dfrac{u_2}q=3$.
+\item $S_6=\dfrac{3(1-2^6)}{1-2}=189$.
+\item $u_8=3\cdot2^7=384$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Nhận biết cấp số nhân, tìm công bội}
+% ID: T11C2B7-ON1017-TLN
+% Mức: NB
+Cho cấp số nhân $(u_n)$ có $u_1=5$ và $u_4=40$. Tìm công bội của cấp số nhân.
+\shortans{2}
+\loigiai{
+$u_4=u_1q^3$ nên $q^3=8$, suy ra $q=2$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Tìm số hạng của cấp số nhân}
+% ID: T11C2B7-ON1018-TLN
+% Mức: NB
+Cho cấp số nhân $(u_n)$ có $u_1=\dfrac12$ và công bội $q=2$. Tính $u_8$.
+\shortans{64}
+\loigiai{
+$u_8=\dfrac12\cdot2^7=64$.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Tính chất và điều kiện để các số lập thành cấp số nhân}
+% ID: T11C2B7-ON1019-TLN
+% Mức: TH
+Tìm số dương $x$ để ba số $4$; $x$; $25$ theo thứ tự lập thành cấp số nhân.
+\shortans{10}
+\loigiai{
+$x^2=4\cdot25=100$ và $x\gt 0$ nên $x=10$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Tính tổng các số hạng đầu của cấp số nhân}
+% ID: T11C2B7-ON1020-TLN
+% Mức: TH
+Cho cấp số nhân $(u_n)$ có $u_1=3$ và công bội $q=2$. Tính tổng $8$ số hạng đầu.
+\shortans{765}
+\loigiai{
+$S_8=\dfrac{3(1-2^8)}{1-2}=765$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+\dangbt{Bài toán thực tế về cấp số nhân}
+% ID: T11C2B7-ON1021-TLN
+% Mức: VD
+Một ô tô mới có giá $800$ triệu đồng, mỗi năm giá trị giảm $10\%$ so với năm trước. Sau $3$ năm, giá trị của ô tô là bao nhiêu triệu đồng (làm tròn đến hàng đơn vị)?
+\shortans{583}
+\loigiai{
+Giá trị sau $n$ năm là $800\cdot0{,}9^n$. Sau $3$ năm: $800\cdot0{,}9^3=583{,}2\approx583$ (triệu đồng).
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Bài toán thực tế về cấp số nhân}
+% ID: T11C2B7-ON1022-TLN
+% Mức: VD
+Bạn Hoa bỏ ống heo: ngày đầu $1$ nghìn đồng, mỗi ngày sau bỏ gấp đôi ngày liền trước. Sau ít nhất bao nhiêu ngày thì tổng số tiền vượt quá $1$ triệu đồng?
+\shortans{10}
+\loigiai{
+Tổng số tiền sau $n$ ngày là $\dfrac{1-2^n}{1-2}=2^n-1$ (nghìn đồng). $2^9-1=511$ và $2^{10}-1=1023\gt 1000$ nên $n=10$.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+\dangbt{Tính tổng các số hạng đầu của cấp số nhân}
+% ID: T11C2B7-ON1023-TL
+% Mức: VD
+Tính các tổng sau
+
+a) $S_{n}=\dfrac{1}{2}+\dfrac{1}{2^{2}}+\dfrac{1}{2^{3}}+...+\dfrac{1}{2^{n}}$
+
+b) $S_{n}=\left(3+\dfrac{1}{3}\right)^{2}+\left(9+\dfrac{1}{9}\right)^{2}+...+\left(3^{n}+\dfrac{1}{3^{n}}\right)^{2}$
+\loigiai{
+a) Tổng gồm $n$ số hạng của cấp số nhân có $u_1=\dfrac12$, $q=\dfrac12$ nên $S_n=\dfrac12\cdot\dfrac{1-\left(\frac12\right)^n}{1-\frac12}=1-\dfrac1{2^n}$.
+
+b) Vì $\left(3^k+\dfrac1{3^k}\right)^2=9^k+2+\dfrac1{9^k}$ nên $S_n=\left(9+9^2+\ldots+9^n\right)+\left(\dfrac19+\dfrac1{9^2}+\ldots+\dfrac1{9^n}\right)+2n$.
+
+$9+9^2+\ldots+9^n=9\cdot\dfrac{9^n-1}{9-1}=\dfrac98\left(9^n-1\right)$.
+
+$\dfrac19+\dfrac1{9^2}+\ldots+\dfrac1{9^n}=\dfrac19\cdot\dfrac{1-\frac1{9^n}}{1-\frac19}$ $=\dfrac18\left(1-\dfrac1{9^n}\right)$.
+
+Vậy $S_n=\dfrac98\left(9^n-1\right)+\dfrac18\left(1-\dfrac1{9^n}\right)+2n$.
+}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+\dangbt{Tính chất và điều kiện để các số lập thành cấp số nhân}
+% ID: T11C2B7-ON1024-TL
+% Mức: VD
+Cho $a$, $b$, $c$ là các số nguyên dương thỏa mãn $\dfrac{b}{a}$ là một số nguyên. Các số $a$, $b$, $c$ theo thứ tự lập thành một cấp số nhân và $\dfrac{a+b+c}{3}=b+2$. Tìm $a$
+\loigiai{
+Vì $a$, $b$, $c$ theo thứ tự lập thành một cấp số nhân nên $b=a\cdot q;c=a\cdot q^{2}$
+
+Vì $\dfrac{b}{a}$ là một số nguyên mà $a$, $b$ là số nguyên dương nên $q$ là số nguyên dương
+
+Ta có $\dfrac{a+b+c}{3}=b+2\Rightarrow a+aq+aq^{2}=3aq+6\Leftrightarrow a(q-1)^{2}=6$
+
+Vì $a$, $q$ nguyên dương nên ta có bảng sau
+\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline $a$ & 1 & 2 & 3 & 6 \\ \hline $(q-1)^{2}$ & 6 & 3 & 2 & 1 \\ \hline $q$ & $\sqrt{6}+1$ & $\sqrt{3}+1$ & $\sqrt{2}+1$ & 2 \\ \hline Kết luận & Loại & Loại & Loại & Thỏa mãn \\ \hline\end{tabular}\end{center}
+Vậy $a=6$
+}
+\end{bt}
