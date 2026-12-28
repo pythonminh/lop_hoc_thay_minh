@@ -217,6 +217,7 @@
     const files = [...A.S.manifest.files].sort((a, b) => a.path.localeCompare(b.path, "vi"));
     A.view().innerHTML = `<h1 class="pageT">Giáo viên · Soạn và sửa đề <span class="row" style="display:inline-flex;gap:6px;vertical-align:middle"><button class="btn" id="aPw">🔑 Đổi mật khẩu</button><button class="btn" id="aOut">Đăng xuất</button></span></h1>
       <details class="adm-set" id="aWatch"><summary>👁 Đang làm bài · học sinh nào đang làm đề nào, đúng sai từng câu</summary><div id="aWatchBody"></div></details>
+      <details class="adm-set" id="aTop"><summary>📊 Đề được làm nhiều nhất · số lượt làm, số học sinh, lần gần nhất</summary><div id="aTopBody"></div></details>
       <div class="card" id="aAI"></div>
       <details class="adm-set" ${get(K.gh) ? "" : "open"}><summary>⚙ Cài đặt ${get(K.gh) ? "(đã có token GitHub)" : "— cần token GitHub"}</summary>
         <p class="muted sm">Token được mã hóa bằng mật khẩu ADMIN và lưu lên repo: máy khác chỉ cần đăng nhập ADMIN là có token. Tạo tại GitHub → Settings → Developer settings → Fine-grained tokens, chọn repo <b>${A.esc(A.REPO)}</b>, quyền <b>Contents: Read and write</b>.</p>
@@ -253,6 +254,7 @@
     document.getElementById("aAud").addEventListener("toggle", e => { const b = document.getElementById("aAudBody"); if (e.target.open && !b.innerHTML) { b.innerHTML = auditHtml(); auditInit(); } });
     document.getElementById("aErr").addEventListener("toggle", e => { if (e.target.open) errPanel(); });
     document.getElementById("aWatch").addEventListener("toggle", e => { if (e.target.open) watchPanel(); }); if (/[?&]xem=lam/.test(location.hash)) document.getElementById("aWatch").open = true;
+    document.getElementById("aTop").addEventListener("toggle", e => { if (e.target.open) topPanel(); }); if (/[?&]xem=top/.test(location.hash)) document.getElementById("aTop").open = true;
     document.getElementById("aGrp").addEventListener("toggle", e => { if (e.target.open) groupsPanel(); });
     const q = new URLSearchParams(location.hash.split("?")[1] || "").get("p"); if (q) openPath(q);
   }
@@ -351,6 +353,48 @@
       ${q.type === "TLN" ? `<p>Em trả lời: <b>${A.esc(me || "chưa làm")}</b> · Đáp số: <b>${A.esc(String(q.answer ?? "chưa có").replace(/\{([.,])\}/g, "$1"))}</b></p>` : me ? "" : "<p>Em chưa làm câu này.</p>"}
       ${q.type === "TN" ? '<p class="muted sm">Thứ tự A, B, C, D theo đề gốc; trên máy học sinh đã được xáo.</p>' : ""}<div class="row end"><button class="btn primary">Đóng</button></div></form>`;
     document.body.append(d); d.addEventListener("close", () => d.remove()); d.showModal(); A.typeset(d); A.drawFigures(d, ctx);
+  }
+
+  /* ---------- ĐỀ ĐƯỢC LÀM NHIỀU NHẤT: máy chủ gom sao /lam-top (giữ lâu, không tên); máy chủ cũ chưa có thì tính từ « Đang làm bài » 24 giờ ---------- */
+  const TP = { days: 7, sub: "", gr: "", by: "n", more: false, r: null, fb: false, err: "" };
+  function topFromWatch(items) { // chỉ đếm lượt đã làm ít nhất 1 câu hoặc đã nộp, như máy chủ
+    const G = new Map(); let since = 0;
+    for (const x of items) { if (!x.done && !x.a.some(c => c[3])) continue; let g = G.get(x.f); if (!g) G.set(x.f, g = { f: x.f, n: 0, d: new Set(), thi: 0, done: 0, vip: 0, ago: Infinity }); g.n++; g.d.add(x.id.slice(0, 12)); if (x.m === "thi") g.thi++; if (x.done) g.done++; if (x.vip) g.vip++; g.ago = Math.min(g.ago, x.ago); since = Math.max(since, x.el + (x.done ? x.ago : 0)); }
+    const all = [...G.values()], hs = new Set(all.flatMap(g => [...g.d]));
+    return { days: 1, since: since || null, total: all.reduce((a, g) => a + g.n, 0), hs: hs.size, items: all.map(g => ({ f: g.f, n: g.n, hs: g.d.size, thi: g.thi, done: g.done, vip: g.vip, ago: g.ago })) };
+  }
+  async function topPanel(quiet) {
+    const box = document.getElementById("aTopBody"); if (!box) return; if (!quiet) box.innerHTML = '<p class="muted sm">Đang tải…</p>';
+    try {
+      try { TP.r = await rapi("/lam-top?days=" + TP.days); TP.fb = false; }
+      catch (e) { if (e.message !== "Không có") throw e; TP.r = topFromWatch((await rapi("/watch")).items); TP.fb = true; TP.days = 1; } // máy chủ chưa cập nhật
+      TP.err = "";
+    } catch (e) { TP.err = e.message; }
+    if (box.isConnected) topDraw(box);
+  }
+  function topDraw(box) {
+    const F = new Map(A.S.manifest.files.map(f => [f.id, f])), R = TP.r || { items: [] }, fs = R.items.map(x => ({ ...x, fi: F.get(x.f) }));
+    const subs = [...new Set(fs.map(x => x.fi?.subject).filter(Boolean))].sort((a, b) => a.localeCompare(b, "vi")), grs = [...new Set(fs.filter(x => !TP.sub || x.fi?.subject === TP.sub).map(x => x.fi?.grade).filter(Boolean))].sort((a, b) => a.localeCompare(b, "vi", { numeric: true }));
+    if (!grs.includes(TP.gr)) TP.gr = "";
+    const rows = fs.filter(x => (!TP.sub || x.fi?.subject === TP.sub) && (!TP.gr || x.fi?.grade === TP.gr)).sort((a, b) => TP.by === "hs" ? b.hs - a.hs || b.n - a.n : TP.by === "u" ? a.ago - b.ago : b.n - a.n || b.hs - a.hs || a.ago - b.ago);
+    const show = TP.more ? rows : rows.slice(0, 30), DAYS = TP.fb ? [[1, "24 giờ"]] : [[1, "24 giờ"], [7, "7 ngày"], [30, "30 ngày"], [0, "Tất cả"]];
+    const lesson = f => f.kind === "exam" || !f.lesson ? "" : f.lesson.replace(/^L\d+C\d+\s*/, ""), day = ms => new Date(Date.now() - ms).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" });
+    const sum = rows.reduce((a, x) => a + x.n, 0);
+    box.innerHTML = `<div class="row wrap tpBar" role="group">${DAYS.map(([d, t]) => `<button class="btn sm${d === TP.days ? " primary" : ""}" data-d="${d}">${t}</button>`).join("")}
+        <select id="tpSub" aria-label="Môn"><option value="">Mọi môn</option>${subs.map(x => `<option${x === TP.sub ? " selected" : ""}>${A.esc(x)}</option>`).join("")}</select>
+        <select id="tpGr" aria-label="Khối"><option value="">Mọi khối</option>${grs.map(x => `<option${x === TP.gr ? " selected" : ""}>${A.esc(x)}</option>`).join("")}</select>
+        <select id="tpBy" aria-label="Xếp theo">${[["n", "Xếp theo số lượt"], ["hs", "Xếp theo số học sinh"], ["u", "Mới làm gần đây"]].map(([k, t]) => `<option value="${k}"${k === TP.by ? " selected" : ""}>${t}</option>`).join("")}</select><button class="btn sm" data-r title="Tải lại">↻</button></div>
+      ${TP.err ? `<p class="err">${A.esc(TP.err)}</p>` : `<p class="muted sm">${TP.fb ? "Máy chủ chưa lưu lượt làm lâu dài nên bảng đang tính từ dữ liệu « Đang làm bài » của 24 giờ gần nhất." : R.since != null ? `Bắt đầu đếm từ ${day(R.since)}.` : "Chưa có lượt làm nào trong khoảng này."} ${TP.sub || TP.gr ? `${sum} lượt ở các đề đang lọc.` : `${sum} lượt, ${R.hs || 0} học sinh khác nhau.`} Chỉ tính lượt đã làm ít nhất 1 câu; mở lại đề làm lại tính thêm 1 lượt; học sinh đếm theo máy; ADMIN, trưởng nhóm làm thử không tính.</p>`}
+      ${show.length ? `<div class="tpWrap"><table class="tpT"><thead><tr><th>#</th><th>Đề</th><th>Lượt làm</th><th>Học sinh</th><th>Tính giờ</th><th>Đã nộp, làm xong</th><th>Gần nhất</th></tr></thead><tbody>${show.map((x, i) => { const f = x.fi;
+        return `<tr><td>${i + 1}</td><td>${f ? `<a href="#/f/${A.esc(x.f)}" target="_blank" rel="noopener">${A.esc(f.title || "")}</a>${lesson(f) ? `<div class="muted sm">${A.esc(lesson(f))}</div>` : ""}<div class="muted sm">${A.esc([f.subject, f.grade].filter(Boolean).join(" · "))}</div>` : `<span class="muted">Đề đã xóa hoặc đổi tên (${A.esc(x.f)})</span>`}</td>
+          <td><b>${x.n}</b><span class="tpBarIn" style="width:${Math.max(4, Math.round(x.n / (rows[0]?.n || 1) * 100))}%"></span></td><td>${x.hs}${x.vip ? `<div class="muted sm">⭐ ${x.vip} lượt VIP</div>` : ""}</td><td>${x.thi}</td><td>${x.done}</td><td class="sm">${wMin(x.ago)}</td></tr>`; }).join("")}</tbody></table></div>
+        ${rows.length > show.length ? `<button class="btn sm" data-m>Xem thêm ${rows.length - show.length} đề</button>` : ""}` : TP.err ? "" : '<p class="muted sm">Chưa có đề nào được làm trong khoảng này.</p>'}`;
+    box.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { TP.days = +b.dataset.d; TP.more = false; topPanel(); });
+    box.querySelector("[data-r]").onclick = () => topPanel(true);
+    box.querySelector("#tpSub").onchange = e => { TP.sub = e.target.value; TP.more = false; topDraw(box); };
+    box.querySelector("#tpGr").onchange = e => { TP.gr = e.target.value; TP.more = false; topDraw(box); };
+    box.querySelector("#tpBy").onchange = e => { TP.by = e.target.value; topDraw(box); };
+    const m = box.querySelector("[data-m]"); if (m) m.onclick = () => { TP.more = true; topDraw(box); };
   }
 
   /* ---------- RÀ SOÁT câu hỏi + báo cáo lỗi cho ADMIN ---------- */

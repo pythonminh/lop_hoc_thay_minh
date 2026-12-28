@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["237", "29/12/2026", ["ADMIN có mục 📊 Đề được làm nhiều nhất: số lượt làm, số học sinh, lần gần nhất của từng đề, lọc theo 24 giờ, 7 ngày, 30 ngày, tất cả và theo môn, khối"]],
     ["236", "28/12/2026", ["Trang đề và bài tập: tiêu đề Phần I, II, III, IV (Trắc nghiệm, Đúng sai, Trả lời ngắn, Tự luận) thành dải màu to, mỗi phần một màu, dễ thấy hơn"]],
     ["235", "28/12/2026", ["Vật lí 12 Chương III, IV: bỏ mục Theo dạng vì chỉ là bản chép lại câu của Đề ôn và Luyện thêm; luyện theo dạng ở trang Phương pháp, nút Luyện dạng này mở đúng các câu của dạng đó trong Đề ôn"]],
     ["234", "28/12/2026", ["Trang Phương pháp: nút Luyện dạng này không còn liệt kê cùng một câu hai lần (ở Đề ôn và ở Theo dạng); bài nào có mục Theo dạng thì nút trỏ thẳng tới Theo dạng, số câu luyện đếm đúng"]],
@@ -475,7 +476,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=61"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=62"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
