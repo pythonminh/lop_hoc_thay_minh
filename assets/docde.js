@@ -1,4 +1,4 @@
-/* docde.js — đọc đề thành tiếng cho cả lớp nghe và ghi: giọng nhẹ, chậm, đọc từng ý rồi dừng cho học sinh ghi kịp.
+/* docde.js — đọc đề thành tiếng: mặc định đọc tốc độ bình thường; chọn ⚙ Tốc độ « Chậm / Rất chậm » để đọc từng ý rồi dừng cho học sinh ghi kịp.
    Phần 1: LaTeX → lời tiếng Việt (công thức, đơn vị, kí hiệu đọc đủ). Phần 2: thanh phát ở cuối màn hình.
    Giọng: máy Thầy có khóa Gemini thì dùng giọng Gemini (tạo một lần, lưu trên máy, nghe lại không tốn lượt); không có thì dùng giọng tiếng Việt của máy. */
 (() => {
@@ -221,10 +221,12 @@
   }
 
   /* ================= 2. thanh phát ================= */
-  const PK = "lhm-doc-de", DEF = { v: "nu", sp: "cham", gap: "dai", rep: 1, opts: true }, cfg = () => { try { return { ...DEF, ...JSON.parse(localStorage.getItem(PK) || "{}") }; } catch { return { ...DEF }; } };
+  // ver 2: mặc định đọc tốc độ bình thường; cài đặt cũ (đọc chậm, nghỉ dài, đọc lại) bỏ tốc độ, thời gian nghỉ, số lần đọc; giữ giọng
+  const PK = "lhm-doc-de", DEF = { ver: 2, v: "nu", sp: "bt", gap: "lien", rep: 1, opts: true }, cfg = () => { try { const s = JSON.parse(localStorage.getItem(PK) || "{}"); if (s.ver !== 2) { delete s.sp; delete s.gap; delete s.rep; } return { ...DEF, ...s, ver: 2 }; } catch { return { ...DEF }; } };
   const VOICE = { nu: ["Achernar", "Nữ, nhẹ nhàng"], nu2: ["Sulafat", "Nữ, ấm"], nam: ["Algieba", "Nam, trầm êm"], may: ["", "Giọng của máy"] };
-  const STYLE = "soft, gentle, warm and calm, very slow and clear dictation pace, a kind Vietnamese teacher reading an exam question aloud so students can write it down, long pause after every line";
-  const RATE = { rat: [.75, "Rất chậm"], cham: [.88, "Chậm"], vua: [1, "Vừa"] }, GAP = { ngan: [.3, .6, "Ngắn"], vua: [.9, 1, "Vừa"], dai: [1.8, 1.5, "Dài, đủ để ghi"] };
+  const STYLE = { cham: "soft, gentle, warm and calm, very slow and clear dictation pace, a kind Vietnamese teacher reading an exam question aloud so students can write it down, long pause after every line", bt: "warm, calm and clear voice at a natural, normal reading pace, a kind Vietnamese teacher reading an exam question aloud, short natural pause between lines" };
+  const RATE = { rat: [.75, "Rất chậm (cho lớp chép)"], cham: [.88, "Chậm (cho lớp chép)"], bt: [1, "Bình thường"], nhanh: [1.15, "Nhanh"] }, GAP = { lien: [.05, .3, "Liền, như đọc thường"], ngan: [.3, .6, "Ngắn"], vua: [.9, 1, "Vừa"], dai: [1.8, 1.5, "Dài, đủ để ghi"] };
+  const slow = sp => sp === "rat" || sp === "cham"; // đọc chậm: giọng AI đọc kiểu đọc chép, giọng máy chậm thêm
   let R = null, au = null; // R: lượt đọc hiện tại; au: một thẻ audio dùng lại để điện thoại không chặn phát
   const hash = s => { let h = 5381, g = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h = (h * 33) ^ c; g = (g * 31) ^ c; } return (h >>> 0).toString(36) + (g >>> 0).toString(36); };
   const viVoice = () => { const L = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^vi/i.test(v.lang)); return L.find(v => /HoaiMy|Linh|natural|google/i.test(v.name)) || L[0] || null; };
@@ -243,9 +245,9 @@
   function wav(p, rate) { const h = new DataView(new ArrayBuffer(44)), w = (o, s) => [...s].forEach((c, i) => h.setUint8(o + i, c.charCodeAt(0))); w(0, "RIFF"); h.setUint32(4, 36 + p.byteLength, true); w(8, "WAVEfmt "); h.setUint32(16, 16, true); h.setUint16(20, 1, true); h.setUint16(22, 1, true); h.setUint32(24, rate, true); h.setUint32(28, rate * 2, true); h.setUint16(32, 2, true); h.setUint16(34, 16, true); w(36, "data"); h.setUint32(40, p.byteLength, true); return URL.createObjectURL(new Blob([h, p], { type: "audio/wav" })); }
   const idx = v => { try { if (v) localStorage.setItem(PK + "-ds", JSON.stringify(v)); return JSON.parse(localStorage.getItem(PK + "-ds") || "[]"); } catch { return []; } };
   // xin Gemini đọc (mỗi phần tối đa ~900 chữ cái), lưu lại trên máy
-  async function voiceOf(lines, vo, api) {
-    const K = "doc-" + hash(vo + "|" + lines.join("\n")), old = await api.idb.get(K).catch(() => null); if (old?.pcm) return old;
-    const r = await api.tts(lines.join("\n"), vo, STYLE); if (!r) return null;
+  async function voiceOf(lines, vo, api, sl) {
+    const K = "doc-" + (sl ? "" : "bt-") + hash(vo + "|" + lines.join("\n")), old = await api.idb.get(K).catch(() => null); if (old?.pcm) return old;
+    const r = await api.tts(lines.join("\n"), vo, sl ? STYLE.cham : STYLE.bt); if (!r) return null;
     const s = atob(r.b64), u = new Uint8Array(s.length & ~1); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); const o = { pcm: new Int16Array(u.buffer), rate: r.rate || 24000 };
     try { await api.idb.set(K, o); const L = [K, ...idx().filter(x => x !== K)]; for (const x of L.splice(40)) api.idb.del(x); idx(L); } catch {} return o;
   }
@@ -263,12 +265,12 @@
     o.btn?.classList.add("on"); r.bar.className = "docB"; r.bar.setAttribute("role", "region"); r.bar.setAttribute("aria-label", "Đọc đề");
     const sel = (k, M, f) => `<select data-k="${k}">${Object.entries(M).map(([v, x]) => `<option value="${v}"${String(c[k]) === v ? " selected" : ""}>${f(x)}</option>`).join("")}</select>`;
     r.bar.innerHTML = `<div class="docT"><b></b><span class="docS"></span><button type="button" data-d="set" title="Tốc độ, thời gian nghỉ, giọng" aria-expanded="false">⚙</button><button type="button" data-d="x" title="Tắt" aria-label="Tắt đọc đề">✕</button></div><p class="docP" aria-live="off"></p>
-      <div class="docC"><button type="button" data-d="prev" title="Ý trước">⏮</button><button type="button" data-d="again" title="Đọc lại ý này">🔁 Đọc lại</button><button type="button" class="main" data-d="play" title="Dừng / đọc tiếp">⏸ Dừng</button><button type="button" data-d="next" title="Ý sau">⏭</button>${o.next ? '<button type="button" data-d="nq" title="Đọc câu tiếp theo">Câu sau ▶</button>' : ""}</div>
+      <div class="docC"><button type="button" data-d="prev" title="Ý trước">⏮</button><button type="button" data-d="again" title="Đọc lại ý này">🔁 Đọc lại</button><button type="button" class="main" data-d="play" title="Dừng / đọc tiếp">⏸ Dừng</button><button type="button" data-d="next" title="Ý sau">⏭</button>${slow(c.sp) ? '<button type="button" data-d="sl" title="Đọc tốc độ bình thường, liền mạch">⚡ Bình thường</button>' : '<button type="button" data-d="sl" title="Đọc chậm, nghỉ dài sau mỗi ý cho cả lớp chép">🐢 Đọc chậm</button>'}${o.next ? '<button type="button" data-d="nq" title="Đọc câu tiếp theo">Câu sau ▶</button>' : ""}</div>
       <div class="docO" hidden><label>Tốc độ${sel("sp", RATE, x => x[1])}</label><label>Nghỉ giữa các ý${sel("gap", GAP, x => x[2])}</label><label>Mỗi ý đọc${sel("rep", { 1: "1 lần", 2: "2 lần", 3: "3 lần" }, x => x)}</label><label>Giọng${sel("v", VOICE, x => x[1])}</label><label class="ck"><input type="checkbox" data-k="opts"${c.opts ? " checked" : ""}> Đọc cả các phương án</label></div>`;
     place(r); const $ = s => r.bar.querySelector(s), live = () => R === r, say = (t, s) => { if (t != null) $(".docP").textContent = t; if (s != null) $(".docS").textContent = s; };
     $(".docT b").textContent = "🔊 Câu " + o.no;
     try { r.lock = await navigator.wakeLock?.request("screen"); } catch {} if (!live()) return r.lock?.release?.();
-    const lines = script(o.q, { no: o.no, cl: o.cl, opts: c.opts }), rate = () => RATE[c.sp]?.[0] || .88;
+    const lines = script(o.q, { no: o.no, cl: o.cl, opts: c.opts }), rate = () => RATE[c.sp]?.[0] || 1;
     const paintBtn = () => { const b = $('[data-d="play"]'); b.textContent = r.done ? "▶ Đọc lại từ đầu" : r.paused ? "▶ Đọc tiếp" : "⏸ Dừng"; };
     const total = () => r.more ? "…" : r.items.length;
     const hush = () => { clearTimeout(r.t); r.k = (r.k || 0) + 1; try { au?.pause(); } catch {} try { window.speechSynthesis?.cancel(); } catch {} };
@@ -279,13 +281,14 @@
       hush(); const my = r.k; if (r.i >= r.items.length) { if (r.more) { say(null, "Đang tạo giọng đọc…"); r.wait = true; return; } r.done = true; r.paused = true; r.i = Math.max(0, r.items.length - 1); say(null, "Đã đọc xong"); return paintBtn(); }
       r.done = false; const it = r.items[r.i]; say(it.text ?? lines.join(" "), `Ý ${r.i + 1}/${total()}${+c.rep > 1 && r.n ? ` · lần ${r.n + 1}` : ""}`); $(".docP").classList.toggle("all", it.text == null); paintBtn();
       if (it.url) { au.onended = () => { if (my === r.k) after(it, it.dur / au.playbackRate); }; au.onerror = null; au.src = it.url; au.playbackRate = rate(); au.preservesPitch = au.webkitPreservesPitch = true; try { await au.play(); } catch (e) { if (live() && my === r.k && e.name !== "AbortError") { r.paused = true; paintBtn(); say(null, "Bấm ▶ để nghe"); } } return; }
-      const u = r.utt = new SpeechSynthesisUtterance(it.text), t0 = Date.now(), v = viVoice(); u.lang = "vi-VN"; if (v) u.voice = v; u.rate = rate() * .88; u.pitch = 1; u.volume = 1; u.onend = () => { if (my === r.k) after(it, (Date.now() - t0) / 1000); }; u.onerror = e => { if (my === r.k && live() && !/interrupt|cancel/.test(e.error || "")) { r.paused = true; paintBtn(); say(null, "Máy không đọc được, bấm ▶ thử lại"); } }; speechSynthesis.speak(u);
+      const u = r.utt = new SpeechSynthesisUtterance(it.text), t0 = Date.now(), v = viVoice(); u.lang = "vi-VN"; if (v) u.voice = v; u.rate = rate() * (slow(c.sp) ? .88 : 1); u.pitch = 1; u.volume = 1; u.onend = () => { if (my === r.k) after(it, (Date.now() - t0) / 1000); }; u.onerror = e => { if (my === r.k && live() && !/interrupt|cancel/.test(e.error || "")) { r.paused = true; paintBtn(); say(null, "Máy không đọc được, bấm ▶ thử lại"); } }; speechSynthesis.speak(u);
     }
     const jump = d => { r.i = Math.max(0, Math.min(r.items.length - 1, r.i + d)); r.n = 0; r.paused = false; r.wait = false; go(); };
-    r.bar.onclick = e => { const b = e.target.closest("[data-d]"); if (!b) return; const a = b.dataset.d; if (a === "x") return stop(); if (a === "set") { const p = $(".docO"); p.hidden = !p.hidden; b.setAttribute("aria-expanded", !p.hidden); return; } if (a === "nq") return o.next();
+    r.bar.onclick = e => { const b = e.target.closest("[data-d]"); if (!b) return; const a = b.dataset.d; if (a === "x") return stop(); if (a === "set") { const p = $(".docO"); p.hidden = !p.hidden; b.setAttribute("aria-expanded", !p.hidden); return; } if (a === "nq") return o.next(); if (a === "sl") { const sl = !slow(c.sp); c.sp = sl ? "cham" : "bt"; c.gap = sl ? "dai" : "lien"; save(); return restart(); }
       if (!r.items.length) return; if (a === "prev") jump(-1); if (a === "next") { if (r.i < r.items.length - 1) jump(1); } if (a === "again") jump(0);
       if (a === "play") { if (r.done) { r.i = 0; r.n = 0; r.paused = false; go(); } else if (r.paused) { r.paused = false; go(); } else { r.paused = true; hush(); say(null, `Ý ${r.i + 1}/${total()} · đang dừng`); paintBtn(); } } };
-    r.bar.onchange = e => { const k = e.target.dataset.k; if (!k) return; c[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value; try { localStorage.setItem(PK, JSON.stringify(c)); } catch {} if (k === "v" || k === "opts") { const b = r.btn; stop(); read({ ...o, btn: b }); } else if (k === "sp" && au && r.items[r.i]?.url) au.playbackRate = rate(); };
+    const o0 = c.sp, save = () => { try { localStorage.setItem(PK, JSON.stringify(c)); } catch {} }, restart = () => { const b = r.btn; stop(); read({ ...o, btn: b }); };
+    r.bar.onchange = e => { const k = e.target.dataset.k; if (!k) return; c[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value; if (k === "sp" && slow(c.sp) !== slow(o0)) c.gap = slow(c.sp) ? "dai" : "lien"; save(); if (k === "v" || k === "opts" || (k === "sp" && slow(c.sp) !== slow(o0))) restart(); else if (k === "sp" && au && r.items[r.i]?.url) au.playbackRate = rate(); };
     // mở khóa âm thanh ngay trong lần bấm (điện thoại chỉ cho phát sau khi bấm)
     au ||= new Audio(); if (!au.dataset.ok) { au.src = wav(new Int16Array(240), 24000); au.play().then(() => { au.dataset.ok = 1; }).catch(() => {}); }
     say(lines.slice(1).join(" "), "Đang tạo giọng đọc…"); $(".docP").classList.add("all");
@@ -294,7 +297,7 @@
     if (!live()) return; if (!vo) return byDevice("");
     const P = packs(lines); r.more = true;
     for (let k = 0; k < P.length; k++) {
-      let w; try { w = await voiceOf(P[k], vo, o.api); } catch (e) { if (!live()) return; const why = String(e.message || e).slice(0, 120); if (!k) return byDevice(why); // phần sau hỏng: đọc tiếp bằng giọng máy
+      let w; try { w = await voiceOf(P[k], vo, o.api, slow(c.sp)); } catch (e) { if (!live()) return; const why = String(e.message || e).slice(0, 120); if (!k) return byDevice(why); // phần sau hỏng: đọc tiếp bằng giọng máy
         r.more = false; if (viVoice()) P.slice(k).flat().forEach(text => r.items.push({ text })); o.api.toast("Phần sau dùng giọng của máy: " + why); if (r.wait && !r.paused) { r.wait = false; go(); } return; }
       if (!live()) return; if (!w) return byDevice("");
       const cs = pieces(w.pcm, w.rate, P[k].length), same = cs.length === P[k].length; cs.forEach((p, j) => { const url = wav(p, w.rate); r.urls.push(url); r.items.push({ url, dur: p.length / w.rate, text: same ? P[k][j] : null }); });

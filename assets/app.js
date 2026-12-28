@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["238", "29/12/2026", ["Nút 🔊 Đọc đề đọc ở tốc độ bình thường, liền mạch; khi cần cả lớp chép thì bấm 🐢 Đọc chậm trên thanh đọc (máy nhớ lựa chọn)"]],
     ["237", "29/12/2026", ["ADMIN có mục 📊 Đề được làm nhiều nhất: số lượt làm, số học sinh, lần gần nhất của từng đề, lọc theo 24 giờ, 7 ngày, 30 ngày, tất cả và theo môn, khối"]],
     ["236", "28/12/2026", ["Trang đề và bài tập: tiêu đề Phần I, II, III, IV (Trắc nghiệm, Đúng sai, Trả lời ngắn, Tự luận) thành dải màu to, mỗi phần một màu, dễ thấy hơn"]],
     ["235", "28/12/2026", ["Vật lí 12 Chương III, IV: bỏ mục Theo dạng vì chỉ là bản chép lại câu của Đề ôn và Luyện thêm; luyện theo dạng ở trang Phương pháp, nút Luyện dạng này mở đúng các câu của dạng đó trong Đề ôn"]],
@@ -2032,7 +2033,7 @@
   async function readQ(o) {
     const load = (ok, src) => ok() ? null : new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ đọc đề.")); document.head.append(s); });
     try { let k = false; try { k = !!localStorage.getItem("lhm-admin-gemini-key"); } catch {}
-      if (isAdmin() || k) await loadAdminJs().catch(() => {}); await loadAskJs(); await load(() => window.LHMDoc, "assets/docde.js?v=1");
+      if (isAdmin() || k) await loadAdminJs().catch(() => {}); await loadAskJs(); await load(() => window.LHMDoc, "assets/docde.js?v=2");
       await window.LHMDoc.read({ ...o, api: { idb, toast, tts: window.LHMAsk.ttsDoc } });
     } catch (e) { toast(e.message); }
   }
@@ -2059,7 +2060,7 @@
     };
     b.onclick = () => b.ask();
     const anchor = h.querySelector(".draftBtn"); anchor ? anchor.before(b) : h.append(b);
-    const rd = document.createElement("button"); rd.type = "button"; rd.className = "btn sm readQ"; rd.title = "Đọc to đề câu này, chậm và ngắt từng ý cho cả lớp nghe, ghi"; rd.innerHTML = '🔊<span class="lg2"> Đọc đề</span>'; b.before(rd);
+    const rd = document.createElement("button"); rd.type = "button"; rd.className = "btn sm readQ"; rd.title = "Đọc to đề câu này (tốc độ bình thường; bấm 🐢 Đọc chậm khi cần cả lớp chép)"; rd.innerHTML = '🔊<span class="lg2"> Đọc đề</span>'; b.before(rd);
     rd.onclick = () => readQ({ q, btn: rd, no: card.querySelector(".qno")?.textContent.replace(/\D+/g, "") || q.dno || q.no, cl: q.cl && [card.previousElementSibling, card.closest(".revWrap")?.previousElementSibling].some(x => x?.classList.contains("cluster")) ? q.clSrc : "",
       next: () => { const L = [...document.querySelectorAll(".readQ")].filter(x => x.offsetParent), n = L[L.indexOf(rd) + 1]; if (!n) return toast("Đã hết câu."); n.closest(".q").scrollIntoView({ behavior: "smooth", block: "start" }); n.click(); } });
   }
@@ -4132,7 +4133,7 @@ QUY TẮC:
   const loadExport = () => window.LHMExport ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=5"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ xuất đề.")); document.head.append(s); });
   const loadSlide = () => window.LHMSlide ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/slide.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ làm slide.")); document.head.append(s); });
   /* chiếu trực tiếp (assets/live.js) */
-  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=6"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
+  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=7"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
   const liveApi = () => ({ noOf, byShown, view, esc, toast, store, fnv, coll, loadDoc, defTitle, byId: id => S.byId.get(id), myName: () => student() ? vipState.name : "", TYPE_NAME, SEC_NAME, questionHTML, clusterBox, typeset, drawFigures, tlnOk, tlnPaint, dsScore, qrSvg, loadQr, loadExport, jobAdd, jobDel, readQ,
     reveal: (c, q, f) => { S.forceKey = S.forceSol = true; try { showSolution(c, q, f); } finally { S.forceKey = S.forceSol = false; } } });
   async function pageLive(token) { setNav("de"); await loadLive(); await window.LHMLive.student(liveApi(), token.split("/")[0]); }
