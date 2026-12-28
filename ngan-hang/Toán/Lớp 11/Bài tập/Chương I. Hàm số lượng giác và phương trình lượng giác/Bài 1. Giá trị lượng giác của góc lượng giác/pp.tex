@@ -2,128 +2,95 @@
 % Lớp: 11
 % Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
 % Bài: Bài 1. Giá trị lượng giác của góc lượng giác
-% Loại: Dạng mẫu
-% File riêng, không trộn vào de.tex
+% Loại: Dạng mẫu · phương pháp giải
 \input{../../../../_lenh/lythuyet.tex}
 
-\subsection{Dạng bài tập mẫu}
-\subsubsection{Dạng: Chuyển đổi số đo góc giữa độ và radian}
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Chuyển đổi số đo góc giữa độ và radian}
 \begin{phuongphap}
-Để chuyển đổi số đo góc giữa độ và radian, ta sử dụng các công thức sau:
-\begin{itemize}
-    \item Để chuyển từ độ sang radian: $ \alpha_{rad} = \alpha_{độ} \cdot \frac{\pi}{180^\circ} $.
-    \item Để chuyển từ radian sang độ: $ \alpha_{độ} = \alpha_{rad} \cdot \frac{180^\circ}{\pi} $.
-\end{itemize}
-\textbf{Lưu ý:}
-\begin{itemize}
-    \item Số đo góc theo radian thường không có đơn vị hoặc có đơn vị là "rad".
-    \item Số đo góc theo độ có đơn vị là "$^\circ$".
-\end{itemize}
+Vì $180^\circ=\pi$ rad nên $a^\circ=\dfrac{a\pi}{180}$ rad và $\alpha$ rad $=\left(\dfrac{180\alpha}{\pi}\right)^\circ$.
+
+Khi viết số đo theo radian, người ta thường bỏ chữ rad: góc $\dfrac{\pi}{3}$ nghĩa là $\dfrac{\pi}{3}$ rad.
 \end{phuongphap}
 \begin{vidumau}
-Đổi số đo của góc $120^\circ$ sang radian. Khẳng định sau đây \textbf{ĐÚNG} hay $\textbf{SAI}$?
-\choice
-A. $120^\circ = \frac{2\pi}{3}$ rad \True
-B. $120^\circ = \frac{\pi}{3}$ rad
-C. $120^\circ = \frac{3\pi}{2}$ rad
-D. $120^\circ = \frac{2\pi}{5}$ rad
-\loigiai{
-Để đổi $120^\circ$ sang radian, ta áp dụng công thức: $ \alpha_{rad} = \alpha_{độ} \cdot \frac{\pi}{180^\circ} $.
-Thay $ \alpha_{độ} = 120^\circ $ vào công thức, ta được:
-$ 120^\circ \cdot \frac{\pi}{180^\circ} = \frac{120\pi}{180} = \frac{2\pi}{3} $ rad.
-Vậy, $120^\circ = \frac{2\pi}{3}$ rad.
-Khẳng định A là đúng.
-}
+\textbf{Ví dụ.} Đổi $120^\circ$ sang radian và $\dfrac{5\pi}{6}$ rad sang độ.
+
+\textit{Lời giải.}
+
+$120^\circ=\dfrac{120\pi}{180}=\dfrac{2\pi}{3}$ (rad); $\dfrac{5\pi}{6}$ rad $=\dfrac{5\cdot180^\circ}{6}=150^\circ$.
 \end{vidumau}
 
-\subsubsection{Dạng: Xác định góc có cùng điểm biểu diễn trên đường tròn lượng giác}
+\subsubsection{Dạng 2. Tính độ dài cung tròn khi biết bán kính và số đo góc}
 \begin{phuongphap}
-Hai góc lượng giác $\alpha$ và $\beta$ có cùng điểm biểu diễn trên đường tròn lượng giác khi và chỉ khi hiệu của chúng là một bội số nguyên của $2\pi$ (nếu tính theo radian) hoặc $360^\circ$ (nếu tính theo độ).
-Tức là:
-\begin{itemize}
-    \item Nếu tính theo radian: $ \beta = \alpha + k2\pi $, với $k \in \mathbb{Z}$.
-    \item Nếu tính theo độ: $ \beta = \alpha + k360^\circ $, với $k \in \mathbb{Z}$.
-\end{itemize}
-Để kiểm tra hai góc có cùng điểm biểu diễn hay không, ta thực hiện các bước sau:
-\begin{enumerate}
-    \item Đưa cả hai góc về cùng một đơn vị đo (độ hoặc radian).
-    \item Tính hiệu của hai góc đó.
-    \item Kiểm tra xem hiệu đó có phải là bội số nguyên của $2\pi$ (hoặc $360^\circ$) hay không.
-\end{enumerate}
+Đường tròn bán kính $R$, góc ở tâm $\alpha$ \textbf{tính bằng radian} chắn cung dài $l=R\alpha$. Suy ra $\alpha=\dfrac{l}{R}$.
+
+Nếu góc cho bằng độ thì đổi sang radian trước. Bánh xe quay $n$ vòng thì một điểm trên vành đi được quãng đường $2\pi R\cdot n$.
 \end{phuongphap}
 \begin{vidumau}
-Các cặp góc sau có cùng điểm biểu diễn trên đường tròn lượng giác. Khẳng định sau đây \textbf{ĐÚNG} hay $\textbf{SAI}$?
-Cặp góc $ \frac{\pi}{4} $ và $ \frac{9\pi}{4} $ có cùng điểm biểu diễn trên đường tròn lượng giác.
-\choice
-A. ĐÚNG \True
-B. SAI
-\loigiai{
-Để kiểm tra xem hai góc $ \frac{\pi}{4} $ và $ \frac{9\pi}{4} $ có cùng điểm biểu diễn trên đường tròn lượng giác hay không, ta tính hiệu của chúng:
-$ \frac{9\pi}{4} - \frac{\pi}{4} = \frac{8\pi}{4} = 2\pi $.
-Vì hiệu của hai góc là $2\pi$, tức là $1 \cdot 2\pi$ (với $k=1 \in \mathbb{Z}$), nên hai góc này có cùng điểm biểu diễn trên đường tròn lượng giác.
-Khẳng định A là đúng.
-}
+\textbf{Ví dụ.} Một cung của đường tròn bán kính $9$ cm có độ dài $3\pi$ cm. Tính số đo của cung.
+
+\textit{Lời giải.}
+
+$\alpha=\dfrac{l}{R}=\dfrac{3\pi}{9}=\dfrac{\pi}{3}$ (rad).
 \end{vidumau}
 
-\subsubsection{Dạng: Xác định góc phần tư của góc lượng giác}
+\subsubsection{Dạng 3. Xác định góc có cùng điểm biểu diễn trên đường tròn lượng giác}
 \begin{phuongphap}
-Để xác định góc phần tư của một góc lượng giác $\alpha$, ta thực hiện các bước sau:
-\begin{enumerate}
-    \item Đưa góc $\alpha$ về dạng $ \alpha_0 + k2\pi $ (hoặc $ \alpha_0 + k360^\circ $), trong đó $0 \le \alpha_0 < 2\pi$ (hoặc $0^\circ \le \alpha_0 < 360^\circ$).
-    \item Dựa vào giá trị của $\alpha_0$ để xác định góc phần tư:
-    \begin{itemize}
-        \item Góc phần tư I: $0 < \alpha_0 < \frac{\pi}{2}$ (hoặc $0^\circ < \alpha_0 < 90^\circ$).
-        \item Góc phần tư II: $\frac{\pi}{2} < \alpha_0 < \pi$ (hoặc $90^\circ < \alpha_0 < 180^\circ$).
-        \item Góc phần tư III: $\pi < \alpha_0 < \frac{3\pi}{2}$ (hoặc $180^\circ < \alpha_0 < 270^\circ$).
-        \item Góc phần tư IV: $\frac{3\pi}{2} < \alpha_0 < 2\pi$ (hoặc $270^\circ < \alpha_0 < 360^\circ$).
-    \end{itemize}
-    \textbf{Lưu ý:} Các góc $0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}, 2\pi$ (hoặc $0^\circ, 90^\circ, 180^\circ, 270^\circ, 360^\circ$) nằm trên các trục tọa độ và không thuộc bất kỳ góc phần tư nào.
-\end{enumerate}
+Hai góc $\alpha$ và $\beta$ có cùng điểm biểu diễn khi và chỉ khi $\alpha-\beta=k2\pi$ (hoặc $k360^\circ$) với $k\in\mathbb{Z}$.
+
+Các bước: đưa hai góc về cùng đơn vị đo, tính hiệu, chia hiệu cho $2\pi$ (hoặc $360^\circ$) rồi xem thương có là số nguyên không.
 \end{phuongphap}
 \begin{vidumau}
-Góc $ \frac{7\pi}{3} $ thuộc góc phần tư thứ mấy? Các mệnh đề sau đây \textbf{ĐÚNG} hay $\textbf{SAI}$?
-Góc $ \frac{7\pi}{3} $ thuộc góc phần tư thứ I.
-\choice
-A. ĐÚNG \True
-B. SAI
-\loigiai{
-Để xác định góc phần tư của góc $ \frac{7\pi}{3} $, ta đưa nó về dạng $ \alpha_0 + k2\pi $ với $0 \le \alpha_0 < 2\pi$.
-Ta có: $ \frac{7\pi}{3} = \frac{6\pi + \pi}{3} = \frac{6\pi}{3} + \frac{\pi}{3} = 2\pi + \frac{\pi}{3} $.
-Ở đây, $ \alpha_0 = \frac{\pi}{3} $ và $k=1$.
-Vì $0 < \frac{\pi}{3} < \frac{\pi}{2}$, nên góc $ \frac{7\pi}{3} $ có điểm biểu diễn nằm trong góc phần tư thứ I.
-Khẳng định A là đúng.
-}
+\textbf{Ví dụ.} Góc $\dfrac{9\pi}{4}$ và góc $\dfrac{\pi}{4}$ có cùng điểm biểu diễn không?
+
+\textit{Lời giải.}
+
+$\dfrac{9\pi}{4}-\dfrac{\pi}{4}=2\pi=1\cdot2\pi$ nên hai góc có cùng điểm biểu diễn.
 \end{vidumau}
 
-\subsubsection{Dạng: Tính độ dài cung tròn khi biết bán kính và số đo góc}
+\subsubsection{Dạng 4. Xác định góc phần tư và dấu của các giá trị lượng giác}
 \begin{phuongphap}
-Để tính độ dài cung tròn $l$ khi biết bán kính $R$ và số đo góc ở tâm $\alpha$, ta sử dụng công thức:
-$ l = R \cdot \alpha $
-Trong đó:
-\begin{itemize}
-    \item $l$: độ dài cung tròn.
-    \item $R$: bán kính của đường tròn.
-    \item $\alpha$: số đo góc ở tâm chắn cung đó, \textbf{phải được tính bằng radian}.
-\end{itemize}
-Nếu số đo góc được cho bằng độ, ta phải chuyển đổi sang radian trước khi áp dụng công thức: $ \alpha_{rad} = \alpha_{độ} \cdot \frac{\pi}{180^\circ} $.
+Viết $\alpha=\alpha_0+k2\pi$ với $0\le\alpha_0<2\pi$ rồi xét $\alpha_0$.
+
+Góc phần tư I: $\sin$, $\cos$, $\tan$, $\cot$ đều dương. Góc phần tư II: chỉ $\sin$ dương. Góc phần tư III: chỉ $\tan$, $\cot$ dương. Góc phần tư IV: chỉ $\cos$ dương.
 \end{phuongphap}
 \begin{vidumau}
-Cho đường tròn có bán kính bằng $9$ (cm). Tìm số đo (theo radian) của cung có độ dài $3\pi$ (cm).
-\choice
-A. $ \frac{\pi}{3} $ \True
-B. $ \frac{\pi}{2} $
-C. $ \pi $
-D. $ \frac{2\pi}{3} $
-\loigiai{
-Gọi $R$ là bán kính đường tròn, $l$ là độ dài cung tròn và $\alpha$ là số đo góc ở tâm (theo radian).
-Theo đề bài, ta có:
-$R = 9$ cm
-$l = 3\pi$ cm
-Công thức tính độ dài cung tròn là $l = R \cdot \alpha$.
-Thay các giá trị đã biết vào công thức, ta được:
-$3\pi = 9 \cdot \alpha$
-Để tìm $\alpha$, ta chia cả hai vế cho $9$:
-$ \alpha = \frac{3\pi}{9} = \frac{\pi}{3} $ (radian).
-Vậy, số đo của cung là $ \frac{\pi}{3} $ radian.
-}
+\textbf{Ví dụ.} Góc $\dfrac{7\pi}{3}$ có điểm biểu diễn ở góc phần tư nào?
+
+\textit{Lời giải.}
+
+$\dfrac{7\pi}{3}=\dfrac{\pi}{3}+2\pi$ và $0<\dfrac{\pi}{3}<\dfrac{\pi}{2}$ nên điểm biểu diễn ở góc phần tư thứ I.
+\end{vidumau}
+
+\subsubsection{Dạng 5. Tính giá trị lượng giác và giá trị biểu thức}
+\begin{phuongphap}
+\textbf{Biết một giá trị lượng giác, tìm các giá trị còn lại.} Dùng $\sin^2\alpha+\cos^2\alpha=1$; $1+\tan^2\alpha=\dfrac{1}{\cos^2\alpha}$; $1+\cot^2\alpha=\dfrac{1}{\sin^2\alpha}$; $\tan\alpha\cdot\cot\alpha=1$. Dựa vào góc phần tư để chọn dấu.
+
+\textbf{Biểu thức đẳng cấp} của $\sin\alpha$ và $\cos\alpha$: chia cả tử và mẫu cho $\cos\alpha$ (hoặc $\sin\alpha$) với số mũ bằng bậc của biểu thức để đưa về $\tan\alpha$ (hoặc $\cot\alpha$).
+
+\textbf{Biết tổng} $\sin\alpha+\cos\alpha=t$: bình phương hai vế được $\sin\alpha\cos\alpha=\dfrac{t^2-1}{2}$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Cho $\sin\alpha=\dfrac35$ và $\dfrac{\pi}{2}<\alpha<\pi$. Tính $\cos\alpha$.
+
+\textit{Lời giải.}
+
+$\cos^2\alpha=1-\dfrac{9}{25}=\dfrac{16}{25}$. Vì $\dfrac{\pi}{2}<\alpha<\pi$ nên $\cos\alpha<0$. Vậy $\cos\alpha=-\dfrac45$.
+\end{vidumau}
+
+\subsubsection{Dạng 6. Dùng giá trị lượng giác của các góc có liên quan đặc biệt}
+\begin{phuongphap}
+Hai góc \textbf{đối} nhau: côsin bằng nhau, còn lại đối nhau. Hai góc \textbf{bù} nhau: sin bằng nhau, còn lại đối nhau. Hai góc \textbf{phụ} nhau: sin góc này bằng côsin góc kia, tang góc này bằng côtang góc kia. Hai góc \textbf{hơn kém} $\pi$: tang và côtang bằng nhau, sin và côsin đối nhau.
+
+Trước hết bớt đi bội của $2\pi$ (với $\sin$, $\cos$) hoặc bội của $\pi$ (với $\tan$, $\cot$).
+
+Trong tam giác $ABC$: $A+C=\pi-B$ và $\dfrac{A+C}{2}=\dfrac{\pi}{2}-\dfrac{B}{2}$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Rút gọn $T=2\sin\left(\dfrac{9\pi}{2}-x\right)+3\cos(19\pi-x)$.
+
+\textit{Lời giải.}
+
+$\sin\left(\dfrac{9\pi}{2}-x\right)=\sin\left(\dfrac{\pi}{2}-x\right)=\cos x$; $\cos(19\pi-x)=\cos(\pi-x)=-\cos x$. Vậy $T=2\cos x-3\cos x=-\cos x$.
 \end{vidumau}

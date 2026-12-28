@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["224", "28/12/2026", ["Toán 11 Chương I (Hàm số lượng giác và phương trình lượng giác): các bài đã gom thành Đề ôn, mỗi đề 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu còn lại ở Luyện thêm.", "Đã sửa các đáp án sai và lời giải hỏng của Chương I. Luyện theo từng dạng ở trang Phương pháp."]],
     ["223", "28/12/2026", ["Toán 10 ba chuyên đề học tập: gom thành đề ôn đủ bốn phần (12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận)", "Thêm 22 câu tự luận, bổ sung lời giải còn thiếu; Toán 10 đã gom xong hết các bài"]],
     ["222", "28/12/2026", ["Toán 10 Chương VIII, IX và Ôn tập cuối năm: gom thành đề ôn đủ bốn phần (12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận)", "Đã sửa các đáp án sai và lỗi chữ ở Bài 23–27; câu dư ở phần Luyện thêm"]],
     ["221", "28/12/2026", ["Kế hoạch bài dạy Toán 10, Toán 11: 277 khung vàng trong SGK (định nghĩa, định lí, công thức cần ghi nhớ) đã có trong phần GHI BẢNG của từng hoạt động, kèm số trang SGK"]],
