@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["226", "28/12/2026", ["Toán 11 Chương IV (quan hệ song song trong không gian): mỗi bài một Đề ôn đủ 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu dư vào Luyện thêm", "Sửa lời giải và hình các câu hình học không gian; dạng và phương pháp xem ở trang Phương pháp"]],
     ["225", "28/12/2026", ["Toán 11 Chương II và III: mỗi bài có Đề ôn 1 đủ 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu còn lại ở phần Luyện thêm.", "Sửa 3 đáp án sai ở cấp số cộng, dãy số, cấp số nhân và viết lại hơn 80 lời giải; trang Phương pháp thêm dạng tìm công thức tổng quát, tính tổng, tính chất cấp số."]],
     ["224", "28/12/2026", ["Toán 11 Chương I (Hàm số lượng giác và phương trình lượng giác): các bài đã gom thành Đề ôn, mỗi đề 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu còn lại ở Luyện thêm.", "Đã sửa các đáp án sai và lời giải hỏng của Chương I. Luyện theo từng dạng ở trang Phương pháp."]],
     ["223", "28/12/2026", ["Toán 10 ba chuyên đề học tập: gom thành đề ôn đủ bốn phần (12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận)", "Thêm 22 câu tự luận, bổ sung lời giải còn thiếu; Toán 10 đã gom xong hết các bài"]],
