@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["234", "28/12/2026", ["Trang Phương pháp: nút Luyện dạng này không còn liệt kê cùng một câu hai lần (ở Đề ôn và ở Theo dạng); bài nào có mục Theo dạng thì nút trỏ thẳng tới Theo dạng, số câu luyện đếm đúng"]],
     ["233", "28/12/2026", ["ADMIN › Quản lí VIP: mỗi học sinh hiện môn đăng ký, khối và số lần đổi máy (kể cả 0 lần); nút 📚 Môn/Khối để ghi, lọc theo môn và khối"]],
     ["232", "28/12/2026", ["Vật lí 12 Chương III (Từ trường) và Chương IV (Vật lí hạt nhân): mỗi bài có mục Theo dạng như các chương khác, câu xếp theo dạng bài", "Chương IV: gán dạng cho gần 400 câu trước đây chưa ghi dạng, nút Luyện dạng này ở trang Phương pháp đếm đủ câu hơn"]],
     ["231", "28/12/2026", ["ADMIN: trên trang bài, các nút Làm bài, Giao đề, Chiếu, Thách đấu, Tổng kết, 🛠 Công cụ thành chip nhỏ nằm chung một hàng với hàng lọc; thanh tab học liệu gọn hơn, câu 1 hiện cao hơn"]],
@@ -3360,8 +3361,14 @@ ${items}`;
     const L = src.map((n, i) => ({ h: hs[i], name: n.src.replace(/^\s*Dạng\s*\d+\s*[.:]\s*/i, "").trim(), key: dgKey(n.src), to: [] }));
     const fs = files().filter(x => isBt(x) && x.lesson && x.lesson === f.lesson && x.grade === f.grade && x.subject === f.subject && (!x.group || seeGroup(x)));
     const ds = await Promise.all(fs.map(x => loadDoc(x).catch(() => null))); if (!docE.isConnected) return;
-    fs.forEach((x, i) => { for (const g of L) { const qs = (ds[i]?.qs || []).filter(q => dgKey(q.dg) === g.key); if (qs.length) g.to.push({ x, n: qs.length, dg: qs[0].dg }); } });
-    docE.insertAdjacentHTML("beforebegin", `<section class="dgBox"><b>📂 Bài này có ${L.length} dạng</b>${L.map((g, i) => { const n = g.to.reduce((a, t) => a + t.n, 0); return `<button type="button" class="dgRow" data-i="${i}"><span>${i + 1}</span><em>${rich(g.name, f, { tikz: [] })}</em><small>${n ? n + " câu luyện" : ""}</small></button>`; }).join("")}</section>`);
+    const qk = (d, q) => q.span ? d.text.slice(q.span[0], q.span[1]).replace(/(^|[^\\])%[^\n]*/g, "$1").replace(/\\dangbt\s*\{[^{}]*\}/g, "").replace(/\s+/g, "") : ""; // nội dung câu, bỏ chú thích và tên dạng
+    fs.forEach((x, i) => { const d = ds[i]; for (const g of L) { const qs = (d?.qs || []).filter(q => dgKey(q.dg) === g.key); if (qs.length) g.to.push({ x, n: qs.length, dg: qs[0].dg, ks: qs.map((q, j) => qk(d, q) || x.id + "#" + j) }); } });
+    for (const g of L) { // trang Theo dạng chép lại câu của Đề ôn, Luyện thêm: chỉ trỏ tới Theo dạng, không đếm một câu hai lần
+      const dk = new Set(g.to.filter(t => t.x.kind === "dang").flatMap(t => t.ks));
+      if (dk.size) g.to = g.to.filter(t => t.x.kind === "dang" || !t.ks.every(k => dk.has(k))).sort((a, b) => (b.x.kind === "dang") - (a.x.kind === "dang"));
+      g.n = new Set(g.to.flatMap(t => t.ks)).size;
+    }
+    docE.insertAdjacentHTML("beforebegin", `<section class="dgBox"><b>📂 Bài này có ${L.length} dạng</b>${L.map((g, i) => { const n = g.n; return `<button type="button" class="dgRow" data-i="${i}"><span>${i + 1}</span><em>${rich(g.name, f, { tikz: [] })}</em><small>${n ? n + " câu luyện" : ""}</small></button>`; }).join("")}</section>`);
     const box = docE.previousElementSibling; lazyTypeset(box);
     const toi = h => { let dung = false; const nghi = () => { dung = true; }; for (const ev of ["wheel", "touchstart", "keydown"]) addEventListener(ev, nghi, { once: true, passive: true }); // công thức vẽ dần làm trang dài ra: chỉnh lại vài lần, người đọc tự cuộn thì thôi
       for (const t of [0, 250, 600, 1100]) setTimeout(() => { if (!dung && h.isConnected) scrollTo({ top: h.getBoundingClientRect().top + scrollY - 84, behavior: "instant" }); }, t); };
@@ -3369,7 +3376,7 @@ ${items}`;
     for (const g of L) {
       if (!g.to.length) continue;
       let e = g.h; while (e.nextElementSibling && !e.nextElementSibling.classList.contains("dh")) e = e.nextElementSibling;
-      e.insertAdjacentHTML("afterend", `<div class="dgLuyen"><b>✏️ Luyện dạng này</b>${g.to.map(t => `<a class="btn" href="#/f/${t.x.id}?dg=${encodeURIComponent(t.dg)}">${esc(t.x.title)} · ${t.n} câu</a>`).join("")}</div>`);
+      e.insertAdjacentHTML("afterend", `<div class="dgLuyen"><b>✏️ Luyện dạng này</b>${g.to.map(t => `<a class="btn" href="#/f/${t.x.id}?dg=${encodeURIComponent(t.dg)}">${t.x.kind === "dang" && g.to.filter(u => u.x.kind === "dang").length < 2 ? "🧩 Theo dạng" : esc(t.x.title)} · ${t.n} câu</a>`).join("")}</div>`);
     }
     const ve = dgKey(params().get("dg")), g0 = ve && L.find(g => g.key === ve); if (g0) toi(g0.h); // quay về từ trang luyện dạng
   }
