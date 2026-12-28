@@ -1,0 +1,503 @@
+\section{Đề ôn tập giữa học kì II – Toán 10 – Đề số 01}
+% Phạm vi: Bài 15–21: hàm số, tam thức bậc hai, đường thẳng, đường tròn
+% Nguồn: tuyển chọn từ bài tập trong ngân hàng, xem dòng « Câu gốc » ở từng câu
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+\begin{ex}
+	% ID: T10GK2-D1-01-TN
+	% Câu gốc: eba3b3e4 câu 9 (Bài 15)
+	% Mức: TH
+Tập giá trị của hàm số $y=x^2+2$ là
+\choice
+{\True $[2;+\infty)$}
+{$(2;+\infty)$}
+{$\mathbb{R}$}
+{$[0;+\infty)$}
+\loigiai{
+Với mọi $x\in\mathbb{R}$ ta có $x^2\ge 0$ nên $y\ge 2$, dấu bằng khi $x=0$. Mỗi $y\ge 2$ đều đạt được tại $x=\sqrt{y-2}$. Tập giá trị là $[2;+\infty)$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-02-TN
+	% Câu gốc: eba3b3e4 câu 2 (Bài 15)
+	% Mức: NB
+Cho hàm số $f(x)=3x^2-2x+1$. Giá trị $f(-1)$ bằng
+\choice
+{$2$}
+{$0$}
+{\True $6$}
+{$-4$}
+\loigiai{
+$f(-1)=3\cdot(-1)^2-2\cdot(-1)+1=3+2+1=6$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-03-TN
+	% Câu gốc: bf4d3aef câu 3 (Bài 16)
+	% Mức: TH
+Bảng giá trị của hàm số $y=x^2-2x-3$ như sau.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-1$ & $0$ & $1$ & $2$ & $3$ \\ \hline
+$y$ & $0$ & $-3$ & $m$ & $-3$ & $0$ \\ \hline
+\end{tabular}
+\end{center}
+Giá trị của $m$ là
+\choice
+{$-2$}
+{$-3$}
+{$0$}
+{\True $-4$}
+\loigiai{
+$m=1^2-2\cdot 1-3=-4$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-04-TN
+	% Câu gốc: bf4d3aef câu 10 (Bài 16)
+	% Mức: TH
+Cho hàm số $y=-2x^2+8x+3$. Khẳng định nào sau đây đúng?
+\choice
+{Hàm số đồng biến trên khoảng $(2;+\infty)$}
+{Hàm số nghịch biến trên khoảng $(-\infty;2)$}
+{\True Hàm số nghịch biến trên khoảng $(2;+\infty)$}
+{Hàm số đồng biến trên $\mathbb{R}$}
+\loigiai{
+$a=-2<0$, $-\dfrac{b}{2a}=2$. Hàm số đồng biến trên $(-\infty;2)$ và nghịch biến trên $(2;+\infty)$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-05-TN
+	% Câu gốc: 781aebbb câu 10 (Bài 17)
+	% Mức: TH
+%%[0D7H1-2]
+	Cho tam thức bậc hai $f(x)=2x^2-5x+2$. Có bao nhiêu giá trị nguyên của $x$ để $f(x)<0$?
+	\choice
+	{\True $1$}
+	{$2$}
+	{$3$}
+	{$5$}
+	\loigiai{
+	Xét $2x^2-5x+2=0$ ta được  $x=2$; $x=\dfrac{1}{2}$.\\
+	Bảng xét dấu
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[nocadre=false,lgt=1.2,espcl=2.5,deltacl=0.6]
+			{$x$ /1,$f(x)$ /1}
+			{$-\infty$,$\dfrac{1}{2}$,$2$,$+\infty$}
+			\tkzTabLine{,+,$0$,-,$0$,+,}
+		\end{tikzpicture}
+	\end{center}
+	Suy ra $f(x)<0$ khi và chỉ khi $\dfrac{1}{2}<x<2$.\\
+	Mà $x\in \mathbb{Z}$ nên $x\in \{1\}$.\\
+	Vậy có $1$ giá trị nguyên của $x$ thoả yêu cầu.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-06-TN
+	% Câu gốc: 4783628c câu 2 (Bài 17)
+	% Mức: TH
+%[0D7H1-2]
+	Cho tam thức $f(x)=ax^2+bx+c\left(a\ne 0\right)$, $\Delta=b^2-4ac$. Ta có $f(x)\le 0$ với mọi $x\in\mathbb{R}$ khi và chỉ khi
+	\choice
+	{\True $\heva{&{a < 0} \\
+			&{\Delta \le 0}
+			&}$}
+	{$\heva{&{a < 0} \\
+			&{\Delta \ge 0}
+			&}$}
+	{$\heva{&{a\le 0} \\
+			&{\Delta < 0}
+			&}$}
+	{$\heva{&{a > 0} \\
+			&{\Delta \le 0}
+			&}$}
+	\loigiai{
+		Ta có $f(x)\le 0$ với mọi $x\in\mathbb{R}$ khi và chỉ khi $\heva{&{a < 0} \\
+			&{\Delta \le 0.}
+			&}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-07-TN
+	% Câu gốc: ac56b954 câu 12 (Bài 18)
+	% Mức: TH
+%[0D7H3-2]
+	Tổng các nghiệm của phương trình $\sqrt{x^2-3x+2}=x-1$ là
+	\choice
+	{$0$}
+	{\True $1$}
+	{$2$}
+	{$3$}
+	\loigiai{
+		Bình phương hai vế của phương trình đã cho, ta được
+		\begin{eqnarray*}
+			x^2-3x+2=(x-1)^2\Rightarrow x^2-3x+2=x^2-2x+1\Rightarrow -x+1=0\Rightarrow x=1.
+		\end{eqnarray*}
+		Thay $x=1$ vào phương trình đã cho, ta thấy $x=1$ thỏa mãn.\\
+		Vậy nghiệm của phương trình đã cho là $x=1$.	
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-08-TN
+	% Câu gốc: f8cf6920 câu 9 (Bài 19)
+	% Mức: TH
+%[0H9N3-2]
+	Phương trình tham số của đường thẳng qua $M\left(1;-1\right)$, $N\left(4;3\right)$ là
+\choice
+	{$\heva{&{x=3+t} \\	&{y=4-t}.}$}
+	{$\heva{&{x=1+3t} \\&{y=1+4t}.}$}
+	{$\heva{&{x=3-3t} \\&{y=4-3t}.}$}
+	{\True $\heva{&{x=1+3t} \\&{y=-1+4t}.}$}
+	\loigiai{
+		Đường thẳng đi qua hai điểm $M\left(1;-1\right)$, $N\left(4;3\right)$ có một vectơ chỉ phương $\overrightarrow{MN}=\left(3;\; 4\right)$.\\
+		Phương trình tham số của đường thẳng qua $M\left(1;-1\right)$, $N\left(4;3\right)$ là $\heva{&{x=1+3t} \\&{y=-1+4t}.}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-09-TN
+	% Câu gốc: e2c7be0d câu 4 (Bài 19)
+	% Mức: TH
+%[0H9H3-1]
+	Vectơ nào dưới đây là một vectơ chỉ phương của đường thẳng đi qua hai điểm $A\left(-3;2\right)$ và $B\left(1;4\right)$?
+	\choice
+	{$\overrightarrow{u_1}=\left(-1;2\right)$}
+	{\True $\overrightarrow{u_2}=\left(2;1\right)$}
+	{$\overrightarrow{u_3}=\left(-2;6\right)$}
+	{$\overrightarrow{u_4}=\left(1;1\right)$}
+	\loigiai{
+		Ta có $\overrightarrow{AB}=\left(4;2\right)$ một vectơ chỉ phương của đường thẳng $AB$ cùng phương với $\overrightarrow{AB}=\left(4;2\right)$.\\
+		Ta thấy $\overrightarrow{u_2}=\left(2;1\right)=\dfrac{1}{2} \overrightarrow{AB}$.\\
+		Vậy $\overrightarrow{u_2}=\left(2;1\right)$ là một vectơ chỉ phương của $AB$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-10-TN
+	% Câu gốc: 2f891484 câu 7 (Bài 20)
+	% Mức: TH
+%[0H9V3-3]
+	Trong mặt phẳng với hệ tọa độ $O x y$, cho ba đường thẳng lần lượt có phương trình $d_1 \colon 3 x-4 y+15=0$, $d_2 \colon 5 x+2 y-1=0$ và $d_3 \colon m x-(2 m-1) y+9 m-13=0$. Tìm tất cả các giá trị của tham số $m$ để ba đường thẳng đã cho cùng đi qua một điểm.
+	\choice
+	{$m=\dfrac{1}{5}$}
+	{$m=-5$}
+	{$m=-\dfrac{1}{5}$}
+	{\True $m=5$}
+	\loigiai{
+		Xét hệ phương trình tọa độ giao điểm của $ (d_1) $ và $ (d_2) $
+		\[
+		\heva{&3 x-4 y+15=0 \\&5 x+2 y-1=0}
+		\Leftrightarrow
+		\heva{&x=-1 \\&y=3.}
+		\]
+		Suy ra giao điểm của $ (d_1) $ và $ (d_2) $ là $ A(-1 ; 3) $.
+		Để $ (d_1) $, $ (d_2) $ và $ (d_3) $ cùng đi qua một điểm thì
+		\[
+		A \in (d_3)
+		\Leftrightarrow
+		-m-6 m+3+9 m-13=0
+		\Leftrightarrow
+		m=5.
+		\]
+		Vậy $ m=5 $ thỏa yêu cầu bài toán.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-11-TN
+	% Câu gốc: 852e9c6c câu 2 (Bài 21)
+	% Mức: TH
+%[0H9H4-1]
+	Trong mặt phẳng $Oxy$, cho đường cong $\left(C_m \right) \colon x^2+y^2-8x+10y+m=0$. Với giá trị nào của $m$ thì $\left(C_m \right)$ là đường tròn có bán kính bằng $7$?
+	\choice
+	{$m=4$}
+	{$m=8$}
+	{\True $m=-8$}
+	{$m =-4$}
+	\loigiai{
+		Ta có $R=\sqrt{4^2+5^2-m}=7\Leftrightarrow m=-8$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-12-TN
+	% Câu gốc: c4d2159b câu 4 (Bài 21)
+	% Mức: TH
+%[0H9N4-1]
+Trong mặt phẳng $Oxy$, biết đường tròn $(C)$ có tâm $I(1;2)$ và đi qua điểm $A(5;-1)$. Tính bán kính của đường tròn $(C)$.
+\choice
+{\True $R=5$}
+{$R=\sqrt{5}$}
+{$R=25$}
+{$R=10$}
+\loigiai
+{Bán kính của đường tròn $(C)$ là $R=\sqrt{(5-1)^2+(-1-2)^2}=5$.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+\begin{ex}
+	% ID: T10GK2-D1-01-DS
+	% Câu gốc: bf4d3aef câu 20 (Bài 16)
+	% Mức: VD
+Parabol $(P)\colon y=ax^2+bx+c$ có đỉnh $I(2;1)$ và đi qua điểm $A(0;5)$.
+\choiceTF
+{\True $c=5$}
+{\True $b=-4a$}
+{$a=-1$}
+{\True $(P)$ đi qua điểm $B(4;5)$}
+\loigiai{
+\begin{itemchoice}
+\item $A(0;5)\in(P)$ nên $c=5$.
+\item $-\dfrac{b}{2a}=2\Leftrightarrow b=-4a$.
+\item $I\in(P)$: $4a+2b+5=1$. Thay $b=-4a$ được $-4a=-4\Leftrightarrow a=1$.
+\item Với $a=1$, $b=-4$, $c=5$: $y(4)=16-16+5=5$. Có thể thấy $B$ đối xứng với $A$ qua trục $x=2$.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-02-DS
+	% Câu gốc: 3aaa1914 câu 14 (Bài 17)
+	% Mức: TH
+%[0D7H1-2]%[TL3Khoi-Y-TB]%[Lê Phúc]
+	Cho tam thức bậc hai $f(x)=-2x^2+7x-3$.
+	\choiceTF
+	{\True Tam thức $f(x)$ có hai nghiệm phân biệt $x=\dfrac{1}{2}$ và $x=3$}
+	{$f(x)<0$ khi và chỉ khi $\dfrac{1}{2}<x<3$}
+	{\True $f(x)\ge 0$ có $3$ nghiệm nguyên}
+	{\True $f(x)<0,\forall x\in (-\infty;m+2)$ khi và chỉ khi $m\le-\dfrac{3}{2}$}
+	\loigiai{
+	Ta có $-2x^2+7x-3=0\Leftrightarrow \hoac{&x=\dfrac{1}{2}\\&x=3.}$\\
+	Bảng xét dấu
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[nocadre=false, lgt=2, espcl=2.5]
+			{$x$ /1,$f(x)$ /1}
+			{$-\infty$,$\dfrac{1}{2}$,$3$,$+\infty$}
+			\tkzTabLine{,-,$0$,+,$0$,-,}
+		\end{tikzpicture}
+	\end{center}
+	\begin{itemchoice}
+		\itemch
+		Ta có $f(x)$ có hai nghiệm phân biệt $x=\dfrac{1}{2}$ và $x=3$.
+		\itemch
+		Từ bảng xét dấu, ta có $f(x)<0$ khi và chỉ khi $x\in \left(-\infty;\dfrac{1}{2}\right)\cup (3;+\infty)$.
+		\itemch
+		Từ bảng xét dấu, ta có $f(x)\ge 0$ khi và chỉ khi $x\in \left[\dfrac{1}{2};3\right]$.\\
+		Do đó bất phương trình $f(x)\ge 0$ có $3$ nghiệm nguyên là $\{1; 2; 3\}$.
+		\itemch
+		$f(x)<0\,\forall x\in (-\infty;m+2)$ khi và chỉ khi
+		\[m+2\le \dfrac{1}{2}\Leftrightarrow m\le -\dfrac{3}{2}.\]
+	\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-03-DS
+	% Câu gốc: e2c7be0d câu 13 (Bài 19)
+	% Mức: TH
+%[0H9N3-8]
+	Chuyển động của vật thể $M$ được thể hiện trên mặt phẳng toạ độ $Oxy$. Vật thể $M$ khởi hành từ điểm $A(5; 3)$ và chuyển động thẳng đều với vectơ vận tốc là $\overrightarrow{v}(1; 2)$. Các mệnh đề sau đúng hay sai?
+\choiceTF
+	{\True Vectơ chỉ phương của đường thẳng biểu diễn chuyển động của vật thể là $\overrightarrow{v}(1; 2)$.}
+	{Vật thể $M$ chuyển động trên đường thẳng $2x-3y-1=0$.}
+	{\True Toạ độ của vật thể $M$ tại thời điểm $t$ $(t > 0)$ tính từ khi khởi hành là $\heva{&x=5+t \\&y=3+2t.}$}
+	{\True Khi $t=5$ thì vật thể $M$ chuyển động được quãng đường dài bằng $5\sqrt{5}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch vectơ chỉ phương của đường thẳng biểu diễn chuyển động của vật thể là $\overrightarrow{v}(1; 2)$, do đó đường thẳng này có vectơ pháp tuyến là $\overrightarrow{n}(2;-1)$.
+			\itemch Sai. Đường thẳng
+			này đi qua điểm $A(5; 3)$ nên có phương trình là
+			\[2(x-5)-(y-3)=0\Leftrightarrow 2x-y-7=0.\]
+			\itemch Vật thể khởi hành từ điểm $A(5; 3)$ và chuyển động thẳng đều với vectơ vận tốc
+			là $\overrightarrow{v}=(1; 2)$ nên vị trí của vật thể tại thời điểm $t$ $(t > 0)$ có toạ độ là $\heva{&x=5+t \\&y=3+2t.}$
+			\itemch Gọi $B$ là vị trí của vật thể tại thời điểm $t=5$. Do đó, toạ độ của điểm $B$ là
+			\[\heva{&x_B=5+5=10\\&y_B=3+2\cdot 5=13.}\]
+			Khi đó quãng đường vật thể đi được là $AB=\sqrt{25+100}=5\sqrt{5}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-04-DS
+	% Câu gốc: 852e9c6c câu 13 (Bài 21)
+	% Mức: TH
+%[0H9H4-4]
+	Trong mặt phẳng $Oxy$, cho đường tròn $(C)$ đi qua ba điểm $A(2;0)$, $B(0; -3)$, $C(5;-3)$ tâm $I$.
+	\choiceTF
+	{\True Đường kính của đường tròn $(C)$ bằng $\sqrt{26}$}
+	{\True Tung độ của $I$ là $-\dfrac{5}{2}$}
+	{\True Đường tròn $(C)$ đi qua điểm $N(3;0)$}
+	{$IO=5\sqrt{2}$}
+	\loigiai{
+		Gọi tâm đường tròn là $I (a;b)$. Theo giả thiết $\heva{&AI^2=BI^2\\
+			&AI^2=CI^2}$\\
+		\[\Leftrightarrow \heva{&(a-2)^2+b^2=a^2+(b+3)^2\\
+			&(a-2)^2+b^2=(a-5)^2+(b+3)^2}
+		\Leftrightarrow \heva{&4a+6b=-5\\
+			&6a-6b=30}
+		\Leftrightarrow \heva{&a=\dfrac{5}{2} \\
+			&b=-\dfrac{5}{2}.}
+		\]
+		Bán kính đường tròn là $R=\sqrt{\left(\dfrac{5}{2}-2\right)^2+\left(-\dfrac{5}{2} \right)^2}=\sqrt{\dfrac{13}{2}}$.\\
+		Vậy phương trình đường tròn $(C)\colon \left(x-\dfrac{5}{2} \right)^2+\left(y+\dfrac{5}{2} \right)^2=\dfrac{13}{2}$.\\
+		Khi đó
+		\begin{itemchoice}
+			\itemch Đường kính của đường tròn $(C)$ bằng $\sqrt{26}$.
+			\itemch Tung độ của $I$ là $-\dfrac{5}{2}$.
+			\itemch Đường tròn $(C)$ đi qua điểm $N(3;0)$.
+			\itemch $IO=\dfrac{5\sqrt{2}}{2}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+\begin{ex}
+	% ID: T10GK2-D1-01-TLN
+	% Câu gốc: bf4d3aef câu 28 (Bài 16)
+	% Mức: VD
+Một cửa hàng bán mỗi ngày $60$ hộp bánh với giá $40$ nghìn đồng một hộp. Cứ tăng giá thêm $1$ nghìn đồng thì mỗi ngày bán ít đi $1$ hộp. Cửa hàng nên bán giá bao nhiêu nghìn đồng một hộp để doanh thu trong ngày lớn nhất?
+\shortans{50}
+\loigiai{
+Tăng giá thêm $x$ nghìn đồng ($0\le x\le 60$) thì doanh thu là
+\[ T=(40+x)(60-x)=-x^2+20x+2\,400. \]
+$T$ lớn nhất tại $x=\dfrac{20}{2}=10$. Giá bán là $40+10=50$ (nghìn đồng).
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-02-TLN
+	% Câu gốc: 3a3aa849 câu 16 (Bài 17)
+	% Mức: TH
+%[0D7V2-3]
+	Giải bất phương trình $\left(x^2-3x+2\right)\left(-x^2+5x-6\right)\ge 0$ ta được tập nghiệm $S=[a;b]$. Tính giá trị của biểu thức $a+3b$.
+	\shortans{10}
+	\loigiai{
+		Tam thức bậc hai $f(x)=x^2-3x+2$ có $a=1> 0$ và có hai nghiệm $x_1=1;x_2=2$.\\
+		Tam thức bậc hai $g(x)=-x^2+5x-6$ có $a=-1< 0$ và có hai nghiệm $x_1=2;x_2=3$.
+		Ta có bảng xét dấu sau	
+		\begin{center}
+\begin{tabular}{|c|ccccccccc|}
+\hline
+$x$ & $-\infty$ &  & $1$ &  & $2$ &  & $3$ &  & $+\infty$\\ \hline
+$x^2-3x+2$ &  & $+$ & $0$ & $-$ & $0$ & $+$ &  & $+$ & \\ \hline
+$-x^2+5x-6$ &  & $-$ &  & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+$f(x)\cdot g(x)$ &  & $-$ & $0$ & $+$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}
+\end{center}	
+		Suy ra $f(x)\cdot g(x)\ge 0$ khi $x\in [1;3]$.
+		Vậy  giá trị của biểu thức $a+3b=1+3\cdot 3=10$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-03-TLN
+	% Câu gốc: ac56b954 câu 16 (Bài 18)
+	% Mức: TH
+%[0D7C3-3]
+	Tìm số giá trị nguyên của tham số $m$ thuộc đoạn $[0;2024]$ thoả mãn phương trình $\sqrt{2x^2 - 2x - 2m} = x-2$ có nghiệm.
+	\shortans{2023}
+	\loigiai{
+		Ta có 
+		\[
+		\sqrt{2x^2 - 2x - 2m} = x-2 \Leftrightarrow \heva{&x-2\ge 0\\ &2x^2 - 2x - 2m = (x-2)^2}
+		\Leftrightarrow \heva{&x\ge 2\\ &x^2+2x-4 = 2m.}
+		\]
+		Do đó phương trình $\sqrt{2x^2 - 2x - 2m} = x-2$ có nghiệm khi và chỉ khi phương trình $x^2+2x-4 = 2m$ có nghiệm $x_0\ge 2$.\\
+		Xét tam thức bậc hai $f(x) = x^2+2x-4$ trên $\left[2;+\infty \right)$ có $a = 1>0$ và hoành độ đỉnh $x = -\dfrac{b}{2a} =-1 < 2$ nên ta có 
+		\[
+		f(x) \ge f(2) = 4,\, \forall x\ge 2.
+		\]
+		Suy ra $2m\ge 4 \Leftrightarrow m\ge 2$.\\
+		Kết hợp với $m\in[0;2024]$ ta thấy có $2023$ giá trị nguyên của $m$ thoả mãn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-04-TLN
+	% Câu gốc: f8cf6920 câu 18 (Bài 19)
+	% Mức: TH
+%[0H9H3-2]
+	Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ biết trung điểm các cạnh $AB,BC$, $CA$ lần lượt là $M(-1;-1),N(1;9),P(9;1)$. Phương trình tổng quát của đường trung trực của đoạn thẳng $AB$ có dạng $y=kx+b$. Khi đó $k$ bằng bao nhiêu?
+	\shortans{1}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}
+				\coordinate (A) at (0,3);
+				\coordinate (B) at (-2,0);
+				\coordinate (C) at (3,0);
+				\coordinate [label=left:$M$](M) at ($(A)!0.5!(B)$);
+				\coordinate [label=below:$N$](N) at ($(C)!0.5!(B)$);
+				\coordinate [label=right:$P$](P) at ($(A)!0.5!(C)$);
+				\draw(A)--(B)--(C)--cycle (M)--(N)--(P)--(M);
+				\foreach \i/\g in {A/90,B/-90,C/-90}{\draw[fill=white](\i) circle (1.5pt) ($(\i)+(\g:3mm)$) node[scale=1]{$\i$};}
+			\end{tikzpicture}
+		\end{center}
+		Vì $d$ là đường trung trực cạnh $AB$ nên $d$ vuông góc với $NP$
+		$\Rightarrow$ vectơ pháp tuyến của $d$ là $\overrightarrow{u}=\dfrac{1}{8} \overrightarrow{NP}=(1;-1)$.\\
+		Ta có $d$ qua $M(-1;-1)$ và có vectơ pháp tuyến $\overrightarrow{u}=(1;-1)$.
+		\[\Rightarrow d\colon 1(x+1)-1(y+1)=0\Leftrightarrow d\colon x-y=0.\]
+		Khi đó, $y=x$ suy ra $k=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-05-TLN
+	% Câu gốc: 2f891484 câu 18 (Bài 20)
+	% Mức: TH
+%[0H9H3-3]
+	Tìm tham số $m$ để hai đường thẳng
+	$\Delta_1 \colon 2 x+\left(m^2+1\right) y-3=0$ và
+	$\Delta_2 \colon x+m y-100=0$
+	song song.
+	\shortans{1}
+	\loigiai{
+		Để hai đường $ \Delta_1 $ và $ \Delta_2 $ song song thì
+		\[
+		\dfrac{1}{2} = \dfrac{m}{m^2+1} \ne \dfrac{-100}{-3} \quad (1)
+		\]
+		Giải phương trình
+		\[
+		\dfrac{1}{2} = \dfrac{m}{m^2+1}
+		\Leftrightarrow
+		m^2-2m+1 = 0
+		\Leftrightarrow
+		m=1.
+		\]
+		Thay $ m=1 $ vào biểu thức $ (1) $, ta thấy thỏa mãn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10GK2-D1-06-TLN
+	% Câu gốc: c4d2159b câu 19 (Bài 21)
+	% Mức: TH
+%[0H9H4-3]
+	Trong mặt phẳng $Oxy$, phương trình tiếp tuyến $d$ với đường tròn $(C)\colon (x-1)^2+(y-3)^2=25$ tại điểm $M(5;6)$ có dạng $ax+by-38=0$. Tính $a-b$.
+		\shortans{-1}
+	\loigiai{
+		Ta có $(5-1)^2+(6-3)^2=25$, nên điểm $M$ thuộc đường tròn $(C)$.\\
+		Đường tròn $(C)\colon (x-1)^2+(y-3)^2=25$ có tâm $I(1;3)$.\\
+		Phương trình tiếp tuyến $d$ với $(C)$ tại $M(5;6)$ là\\
+		\[(1-5)(x-5)+(3-6)(y-6)=0\Leftrightarrow 4x+3y-38=0.\]
+		Khi đó $a=4$, $b=3$, khi đó $a-b=-1$.
+	}
+\end{ex}
+
+%=== BẢNG ĐÁP ÁN
+% Phần I: 1-A; 2-C; 3-D; 4-C; 5-A; 6-A; 7-B; 8-D; 9-B; 10-D; 11-C; 12-A
+% Phần II: 1-ĐĐSĐ; 2-ĐSĐĐ; 3-ĐSĐĐ; 4-ĐĐĐS
+% Phần III: 1-50; 2-10; 3-2023; 4-1; 5-1; 6--1

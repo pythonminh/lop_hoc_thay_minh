@@ -1,0 +1,369 @@
+\section{Đề ôn tập giữa học kì II – Toán 12 – Đề số 01}
+% Phạm vi: Bài 11–14: nguyên hàm, tích phân, ứng dụng hình học, phương trình mặt phẳng
+% Nguồn: tuyển chọn từ bài tập trong ngân hàng, xem dòng « Câu gốc » ở từng câu
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+\begin{ex}
+	% ID: T12GK2-D1-01-TN
+	% Câu gốc: 8cd72c13 câu 1 (Bài 11)
+	% Mức: TH
+Một vật chuyển động thẳng với vận tốc $v(t)=3t^2 + 2t + 2$ (m/s), trong đó $t$ là thời gian tính bằng giây; biết $s(0)=6$ m. Hàm số $s(t)$ biểu thị vị trí của vật (tính bằng mét) tại thời điểm $t$ là
+\choice
+{\True $s(t)=t^3 + t^2 + 2t + 6$}
+{$s(t)=t^3 + 3t + 6$}
+{$s(t)=t^3 + 2t + 8$}
+{$s(t)=t^3 + 2t^2 + 2t + 6$}
+\loigiai{
+Vị trí $s(t)$ là một nguyên hàm của $v(t)$: $s(t)=\int\left(3t^2 + 2t + 2\right)dt=t^3 + t^2 + 2t+C$.
+Với điều kiện $s(0)=6$ ta được $C=6$. Vậy $s(t)=t^3 + t^2 + 2t + 6$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-02-TN
+	% Câu gốc: 21b61c3a câu 4 (Bài 11)
+	% Mức: NB
+Họ tất cả các nguyên hàm của hàm số $f(x)=2\cdot 2^x + 5\cdot 3^x$ là
+\choice
+{\True $\dfrac{2\cdot 2^x}{\ln 2} + \dfrac{5\cdot 3^x}{\ln 3}+C$}
+{$\dfrac{2\cdot 2^x}{\ln 2} + 5\cdot \dfrac{3^{x+1}}{x+1}+C$}
+{$2\cdot \dfrac{2^{x+1}}{x+1} + \dfrac{5\cdot 3^x}{\ln 3}+C$}
+{$\dfrac{2\cdot 2^x}{\ln 2} + 5\cdot 3^x\ln 3+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+\[\int a^x\,dx=\dfrac{a^x}{\ln a}+C\ (0<a\ne 1).\]
+Ta có:
+\[\int f(x)\,dx=\int\left(2\cdot 2^x + 5\cdot 3^x\right)dx=\dfrac{2\cdot 2^x}{\ln 2} + \dfrac{5\cdot 3^x}{\ln 3}+C.\]
+Vậy $\int f(x)\,dx=\dfrac{2\cdot 2^x}{\ln 2} + \dfrac{5\cdot 3^x}{\ln 3}+C$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-03-TN
+	% Câu gốc: 1e8216c7 câu 4 (Bài 11)
+	% Mức: VD
+Họ tất cả các nguyên hàm của hàm số $f(x)=-\sin x + 2\cos x + \dfrac{1}{\cos^2 x}$ là
+\choice
+{$\cos x - 2\sin x + \tan x+C$}
+{$\sin x + \tan x+C$}
+{\True $\cos x + 2\sin x + \tan x+C$}
+{$3\cos x + \tan x+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+\[\int \sin x\,dx=-\cos x+C.\]
+\[\int \cos x\,dx=\sin x+C.\]
+\[\int \dfrac{1}{\cos^2x}\,dx=\tan x+C.\]
+Ta có:
+\[\int f(x)\,dx=\int\left(-\sin x + 2\cos x + \dfrac{1}{\cos^2 x}\right)dx=\cos x + 2\sin x + \tan x+C.\]
+Vậy $\int f(x)\,dx=\cos x + 2\sin x + \tan x+C$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-04-TN
+	% Câu gốc: b9ff7182 câu 5 (Bài 11)
+	% Mức: TH
+Hàm số $F(x)=-\dfrac{3}{5}x^5 + \dfrac{3}{4}x^4 + 3x$ là một nguyên hàm của hàm số nào dưới đây trên khoảng $(0;+\infty)$?
+\choice
+{$3x^4 + 3x^3 + 3$}
+{\True $-3x^4 + 3x^3 + 3$}
+{$-\dfrac{3}{5}x^5 + \dfrac{3}{4}x^4 + 3x$}
+{$-12x^3 + 9x^2$}
+\loigiai{
+Hàm số $F(x)$ là một nguyên hàm của $f(x)$ trên khoảng đang xét khi và chỉ khi $F'(x)=f(x)$.
+Ta có:
+\[F'(x)=\left(-\dfrac{3}{5}x^5 + \dfrac{3}{4}x^4 + 3x\right)'=-3x^4 + 3x^3 + 3.\]
+Vậy $F(x)$ là một nguyên hàm của hàm số $f(x)=-3x^4 + 3x^3 + 3$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-05-TN
+	% Câu gốc: c08f03f8 câu 5 (Bài 12)
+	% Mức: VD
+Cho hàm số $f(x)=\begin{cases}2x + 4 & \text{khi } x\le 1\\ x^2 + 5 & \text{khi } x>1\end{cases}$. Tính $I=\int\limits_{0}^{3}f(x)\,dx$.
+\choice
+{$\dfrac{74}{3}$}
+{$21$}
+{\True $\dfrac{71}{3}$}
+{$- \dfrac{41}{3}$}
+\loigiai{
+Tách tích phân tại $x=1$:
+$I=\int_{0}^{1}(2x + 4)\,dx+\int_{1}^{3}(x^2 + 5)\,dx=5+\dfrac{56}{3}=\dfrac{71}{3}$.
+Vậy $I=\dfrac{71}{3}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-06-TN
+	% Câu gốc: be9d179a câu 13 (Bài 12)
+	% Mức: NB
+Tính tích phân $I=\int\limits_{\frac{\pi}{6}}^{\frac{\pi}{2}}\left(-3\sin x\right)\,dx$.
+\choice
+{$- \dfrac{3}{2}$}
+{$\dfrac{3 \sqrt{3}}{2}$}
+{$\dfrac{3}{2}$}
+{\True $- \dfrac{3 \sqrt{3}}{2}$}
+\loigiai{
+Ta có $\int f(x)\,dx=3\cos x+C$ nên
+$I=\left.\left(3\cos x\right)\right|_{\frac{\pi}{6}}^{\frac{\pi}{2}}=F(\frac{\pi}{2})-F(\frac{\pi}{6})=0-\dfrac{3 \sqrt{3}}{2}=- \dfrac{3 \sqrt{3}}{2}$.
+Vậy $I=- \dfrac{3 \sqrt{3}}{2}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-07-TN
+	% Câu gốc: 82960151 câu 5 (Bài 12)
+	% Mức: TH
+Tính tích phân $I=\int\limits_{1}^{4}\left(\sqrt{x} + \dfrac{4}{\sqrt{x}}\right)\,dx$.
+\choice
+{$\dfrac{2}{3}$}
+{$30$}
+{\True $\dfrac{38}{3}$}
+{$- \dfrac{38}{3}$}
+\loigiai{
+Ta có $\int f(x)\,dx=\dfrac{2}{3}x\sqrt{x} + 8\sqrt{x}+C$ nên
+$I=\left.\left(\dfrac{2}{3}x\sqrt{x} + 8\sqrt{x}\right)\right|_{1}^{4}=F(4)-F(1)=\dfrac{64}{3}-\dfrac{26}{3}=\dfrac{38}{3}$.
+Vậy $I=\dfrac{38}{3}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-08-TN
+	% Câu gốc: 06b707db câu 2 (Bài 12)
+	% Mức: NB
+Với $f(x)$ liên tục trên đoạn $[a;b]$, khẳng định nào sau đây đúng?
+\choice
+{$\int_a^b f(x)\,dx=\dfrac{1}{\int_b^a f(x)\,dx}$}
+{\True $\int_a^b f(x)\,dx=-\int_b^a f(x)\,dx$}
+{$\int_a^b f(x)\,dx=0$}
+{$\int_a^b f(x)\,dx=\int_b^a f(x)\,dx$}
+\loigiai{
+Tính chất đổi cận: $\int_a^b f(x)\,dx=-\int_b^a f(x)\,dx$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-09-TN
+	% Câu gốc: d4597a77 câu 4 (Bài 13)
+	% Mức: TH
+Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=e^x$, trục hoành và hai đường thẳng $x=0$, $x=1$ bằng
+\choice
+{$e$}
+{$e+1$}
+{\True $e-1$}
+{$1$}
+\loigiai{
+$S=\int_0^1e^x\,dx=e^x\Big|_0^1=e-1$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-10-TN
+	% Câu gốc: d4597a77 câu 3 (Bài 13)
+	% Mức: TH
+Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=4-x^2$ và trục hoành bằng
+\choice
+{$\dfrac{16}{3}$}
+{\True $\dfrac{32}{3}$}
+{$8$}
+{$16$}
+\loigiai{
+$4-x^2=0\Leftrightarrow x=\pm2$. $S=\int_{-2}^2\left(4-x^2\right)dx=\left(4x-\dfrac{x^3}{3}\right)\Big|_{-2}^2=\dfrac{32}{3}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-11-TN
+	% Câu gốc: 3394628b câu 18 (Bài 14)
+	% Mức: VD
+Mặt phẳng chứa mái nhà là $3y-4z+16=0$ (đơn vị mét). Một bóng đèn đặt tại $D(2;2;3)$. Khoảng cách từ bóng đèn đến mái nhà là
+\choice
+{\True $2$ m}
+{$10$ m}
+{$2{,}5$ m}
+{$1$ m}
+\loigiai{
+$d=\dfrac{|6-12+16|}{\sqrt{9+16}}=\dfrac{10}{5}=2$ (m).
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-12-TN
+	% Câu gốc: 3394628b câu 2 (Bài 14)
+	% Mức: NB
+Trong không gian $Oxyz$, điểm nào sau đây thuộc mặt phẳng $(P)\colon x+2y-z-1=0$?
+\choice
+{$N(1;1;1)$}
+{$P(0;1;0)$}
+{$Q(3;0;1)$}
+{\True $M(2;1;3)$}
+\loigiai{
+Thay toạ độ $M$: $2+2-3-1=0$.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+\begin{ex}
+	% ID: T12GK2-D1-01-DS
+	% Câu gốc: 8cd72c13 câu 8 (Bài 11)
+	% Mức: VD
+Chi phí biên để sản xuất thêm một sản phẩm khi đã sản xuất $x$ sản phẩm là $C'(x)=2x + 30$ (nghìn đồng). Biết chi phí cố định là $200$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Chi phí để sản xuất thêm một sản phẩm khi đã sản xuất $5$ sản phẩm là $40$ nghìn đồng}
+{Chi phí sản xuất $20$ sản phẩm là $1000$ nghìn đồng}
+{\True Hàm chi phí là $C(x)=x^2 + 30x + 200$ (nghìn đồng)}
+{Chi phí cố định luôn bằng $0$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Chi phí biên $C'(5)=40$ (nghìn đồng).
+\item (Sai) $C(20)=1200$ (nghìn đồng), không phải 1000.
+\item (Đúng) $C(x)=\int C'(x)\,dx=x^2 + 30x+K$ và $C(0)=200$ nên $C(x)=x^2 + 30x + 200$.
+\item (Sai) Chi phí cố định là $C(0)=200$ nghìn đồng, khác $0$.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-02-DS
+	% Câu gốc: be9d179a câu 19 (Bài 12)
+	% Mức: TH
+Cho $\int_{0}^{1}f(x)\,dx=8$ và $\int_{1}^{2}f(x)\,dx=-3$ ($0<1<2$). Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True $\int_{0}^{2}f(x)\,dx=5$}
+{$\int_{1}^{0}f(x)\,dx=8$}
+{$\int_{0}^{1}\left[f(x)+1\right]dx=11$}
+{$\int_{0}^{1}3f(x)\,dx=23$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) $\int_{0}^{2}f=\int_{0}^{1}f+\int_{1}^{2}f=8+(-3)=5$.
+\item (Sai) $\int_{1}^{0}f=-\int_{0}^{1}f=-8$.
+\item (Sai) $\int_{0}^{1}[f+1]dx=8+1(1-0)=9$, không phải 11.
+\item (Sai) $\int_{0}^{1}3f=3\cdot8=24$.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-03-DS
+	% Câu gốc: d4597a77 câu 20 (Bài 13)
+	% Mức: VD
+Cho parabol $(P)\colon y=x^2$ và đường thẳng $d\colon y=x+2$.
+\choiceTF
+{\True $(P)$ và $d$ cắt nhau tại hai điểm có hoành độ $-1$ và $2$}
+{\True Trên đoạn $[-1;2]$ có $x+2\ge x^2$}
+{Diện tích hình phẳng giới hạn bởi $(P)$ và $d$ bằng $\dfrac{9}{4}$}
+{\True Phần hình phẳng nằm bên phải trục tung có diện tích $\dfrac{10}{3}$}
+\loigiai{
+\begin{itemchoice}
+\item $x^2-x-2=0\Leftrightarrow x=-1$ hoặc $x=2$.
+\item $x^2-x-2\le0$ khi $-1\le x\le2$.
+\item $S=\int_{-1}^2\left(x+2-x^2\right)dx=\dfrac92$.
+\item $\int_0^2\left(x+2-x^2\right)dx=2+4-\dfrac83=\dfrac{10}{3}$.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-04-DS
+	% Câu gốc: 3394628b câu 21 (Bài 14)
+	% Mức: TH
+Trong không gian $Oxyz$, cho hai mặt phẳng $(P)\colon x+2y-2z+3=0$ và $(Q)\colon2x+my-4z+n=0$.
+\choiceTF
+{\True Nếu $m=4$ và $n\ne6$ thì $(P)\parallel(Q)$}
+{Nếu $m=4$ và $n=6$ thì $(P)\parallel(Q)$}
+{\True $(P)\perp(Q)$ khi $m=-5$}
+{Với $m=4$, $n=0$ thì khoảng cách giữa $(P)$ và $(Q)$ bằng $3$}
+\loigiai{
+\begin{itemchoice}
+\item $(2;4;-4)=2(1;2;-2)$ và $n\ne2\cdot3$.
+\item Khi đó hai mặt phẳng trùng nhau.
+\item $2+2m+8=0\Leftrightarrow m=-5$.
+\item $(Q)\colon x+2y-2z=0$ nên khoảng cách là $\dfrac{|3-0|}{3}=1$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+\begin{ex}
+	% ID: T12GK2-D1-01-TLN
+	% Câu gốc: b9ff7182 câu 10 (Bài 11)
+	% Mức: VD
+Biết $F(x)=(ax+b)e^x$ là một nguyên hàm của hàm số $f(x)=\left(-x\right)e^x$ với $a,b$ là các hằng số. Tính $a\cdot b$.
+\shortans[4]{-1}
+\loigiai{
+Ta có $F'(x)=ae^x+(ax+b)e^x=\left(ax+a+b\right)e^x$.
+Vì $F(x)$ là một nguyên hàm của $f(x)$ nên $F'(x)=f(x)$ với mọi $x$, tức là $ax+a+b=-x$.
+Đồng nhất hệ số: $a=-1$, $a+b=0$ nên $b=1$.
+Vậy $a\cdot b=-1$.
+Vậy đáp số là $-1$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-02-TLN
+	% Câu gốc: be9d179a câu 24 (Bài 12)
+	% Mức: VD
+Tính tích phân $I=\int\limits_{0}^{4}\left(12x^3 - 6x^2 + 4x\right)\,dx$.
+\shortans[4]{672}
+\loigiai{
+Ta có $\int f(x)\,dx=3x^4 - 2x^3 + 2x^2+C$ nên
+$I=\left.\left(3x^4 - 2x^3 + 2x^2\right)\right|_{0}^{4}=F(4)-F(0)=672-0=672$.
+Vậy $I=672$.
+Vậy đáp số là $672$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-03-TLN
+	% Câu gốc: 06b707db câu 12 (Bài 12)
+	% Mức: TH
+Cho $\int_{1}^{4}f(x)\,dx=12$ và $\int_{1}^{2}f(x)\,dx=9$. Tính $\int_{2}^{4}f(x)\,dx$.
+\shortans[4]{3}
+\loigiai{
+Ta có $\int_{1}^{4}f=\int_{1}^{2}f+\int_{2}^{4}f$ nên $\int_{2}^{4}f(x)\,dx=12-9=3$.
+Vậy kết quả là $3$.
+Vậy đáp số là $3$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-04-TLN
+	% Câu gốc: d4597a77 câu 27 (Bài 13)
+	% Mức: VD
+Một mảnh vườn dạng hình phẳng giới hạn bởi parabol $y=\dfrac{x(12-x)}{6}$ và trục $Ox$ (đơn vị mét). Chi phí trồng cỏ là $50$ nghìn đồng mỗi mét vuông. Tính tổng chi phí theo đơn vị triệu đồng.
+\shortans{2{,}4}
+\loigiai{
+$S=\int_0^{12}\dfrac{12x-x^2}{6}\,dx=\dfrac16\left(864-576\right)=48\ (\mathrm{m^2})$. Chi phí $48\cdot50=2\,400$ nghìn đồng, tức là $2{,}4$ triệu đồng.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-05-TLN
+	% Câu gốc: 3394628b câu 27 (Bài 14)
+	% Mức: VD
+Một kho hàng có mái phẳng đi qua ba điểm $A(0;0;6)$, $B(8;0;6)$, $C(0;12;11)$ (đơn vị mét, $(Oxy)$ là mặt sàn). Một camera đặt tại $D(4;6;2)$. Tính khoảng cách từ camera đến mặt phẳng chứa mái theo đơn vị mét.
+\shortans{6}
+\loigiai{
+$\left[\overrightarrow{AB},\overrightarrow{AC}\right]$ với $\overrightarrow{AB}=(8;0;0)$, $\overrightarrow{AC}=(0;12;5)$ bằng $(0;-40;96)$, chọn $\vec n=(0;5;-12)$. Mái: $5y-12z+72=0$. $d=\dfrac{|30-24+72|}{13}=6$ (m).
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D1-06-TLN
+	% Câu gốc: 3394628b câu 24 (Bài 14)
+	% Mức: TH
+Trong không gian $Oxyz$, mặt phẳng đi qua $A(2;1;3)$ và song song với $(Q)\colon x-2y+4z-1=0$ có phương trình $x-2y+4z+D=0$. Tìm $D$.
+\shortans{-12}
+\loigiai{
+$2-2+12+D=0\Leftrightarrow D=-12$.
+}
+\end{ex}
+
+%=== BẢNG ĐÁP ÁN
+% Phần I: 1-A; 2-A; 3-C; 4-B; 5-C; 6-D; 7-C; 8-B; 9-C; 10-B; 11-A; 12-D
+% Phần II: 1-ĐSĐS; 2-ĐSSS; 3-ĐĐSĐ; 4-ĐSĐS
+% Phần III: 1--1; 2-672; 3-3; 4-2,4; 5-6; 6--12

@@ -362,6 +362,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["198", "28/12/2026", ["Thêm 8 đề ôn tập giữa học kì II có lời giải: Toán 10, Toán 11, Toán 12, Vật lí 12, mỗi môn 2 đề"]],
     ["197", "28/12/2026", ["Mạng chập chờn làm công thức chưa hiện thì trang tự tải lại, không cần mở lại trang"]],
     ["196", "28/12/2026", ["Mục Bài Học mở ra là có bài ngay: mặc định Toán lớp 10, nhớ môn và lớp em chọn lần trước, đổi môn vẫn giữ lớp", "Sửa số câu có lời giải ở trang chủ cho đúng"]],
     ["195", "28/12/2026", ["Có app Android cho điện thoại, máy tính bảng: bấm 📲 Cài app trên máy Android, hoặc vào mục 📥 Trên máy để tải tệp cài"]],

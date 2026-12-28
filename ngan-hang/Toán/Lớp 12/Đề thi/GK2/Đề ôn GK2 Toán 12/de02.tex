@@ -1,0 +1,375 @@
+\section{Đề ôn tập giữa học kì II – Toán 12 – Đề số 02}
+% Phạm vi: Bài 11–14: nguyên hàm, tích phân, ứng dụng hình học, phương trình mặt phẳng
+% Nguồn: tuyển chọn từ bài tập trong ngân hàng, xem dòng « Câu gốc » ở từng câu
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+\begin{ex}
+	% ID: T12GK2-D2-01-TN
+	% Câu gốc: 21b61c3a câu 7 (Bài 11)
+	% Mức: NB
+Tìm nguyên hàm của hàm số $f(x)=5\cdot 5^x$.
+\choice
+{\True $\dfrac{5\cdot 5^x}{\ln 5}+C$}
+{$5\cdot \dfrac{5^{x+1}}{x+1}+C$}
+{$5\cdot 5^x+C$}
+{$5\cdot 5^x\ln 5+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+\[\int a^x\,dx=\dfrac{a^x}{\ln a}+C\ (0<a\ne 1).\]
+Ta có:
+\[\int f(x)\,dx=\int\left(5\cdot 5^x\right)dx=\dfrac{5\cdot 5^x}{\ln 5}+C.\]
+Vậy $\int f(x)\,dx=\dfrac{5\cdot 5^x}{\ln 5}+C$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-02-TN
+	% Câu gốc: f08b1a14 câu 5 (Bài 11)
+	% Mức: TH
+Kết quả của $\displaystyle\int\left(4x^4 - 6\right)\mathrm{d}x$ là
+\choice
+{$-\dfrac{4}{5}x^5 - 6x+C$}
+{\True $\dfrac{4}{5}x^5 - 6x+C$}
+{$\dfrac{4}{5}x^4 - 6x+C$}
+{$16x^3 - 6x+C$}
+\loigiai{
+Áp dụng các công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+\[\int k\,dx=kx+C.\]
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+Ta có:
+\[\int f(x)\,dx=\int\left(4x^4 - 6\right)dx=\dfrac{4}{5}x^5 - 6x+C.\]
+Vậy $\int f(x)\,dx=\dfrac{4}{5}x^5 - 6x+C$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-03-TN
+	% Câu gốc: 6da11541 câu 8 (Bài 11)
+	% Mức: TH
+Họ nguyên hàm của hàm số $f(x)=-4x^2 + 3\sqrt[3]{x^2}$ là
+\choice
+{$-\dfrac{4}{3}x^3 + 3x\sqrt[3]{x^2}+C$}
+{$-\dfrac{4}{3}x^3 + \dfrac{9}{2}x\sqrt[3]{x^2}+C$}
+{\True $-\dfrac{4}{3}x^3 + \dfrac{9}{5}x\sqrt[3]{x^2}+C$}
+{$\dfrac{4}{3}x^3 + \dfrac{9}{5}x\sqrt[3]{x^2}+C$}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+Viết lại $f(x)=-4x^{2} + 3x^{\frac{2}{3}}$.
+Ta có:
+\[\int f(x)\,dx=\int\left(-4x^2 + 3\sqrt[3]{x^2}\right)dx=-\dfrac{4}{3}x^3 + \dfrac{9}{5}x\sqrt[3]{x^2}+C.\]
+Vậy $\int f(x)\,dx=-\dfrac{4}{3}x^3 + \dfrac{9}{5}x\sqrt[3]{x^2}+C$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-04-TN
+	% Câu gốc: 977a719f câu 2 (Bài 11)
+	% Mức: VD
+Tìm $\displaystyle\int \sqrt{x}\left(x-3\right)\,\mathrm{d}x$.
+\choice
+{\True $\dfrac{2}{5}x^2\sqrt{x} - 2x\sqrt{x}+C$}
+{$-\dfrac{2}{5}x^2\sqrt{x} - 2x\sqrt{x}+C$}
+{$\dfrac{2}{5}x^2\sqrt{x} - 6x\sqrt{x}+C$}
+{$\dfrac{2}{5}x^2\sqrt{x} - \dfrac{3}{2\sqrt{x}}+C$}
+\loigiai{
+Biến đổi biểu thức dưới dấu tích phân về dạng tổng các hàm số có công thức nguyên hàm:
+\[\sqrt{x}\left(x-3\right)=x\sqrt{x} - 3\sqrt{x}.\]
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+Do đó:
+\[\int \sqrt{x}\left(x-3\right)\,dx=\int\left(x\sqrt{x} - 3\sqrt{x}\right)dx=\dfrac{2}{5}x^2\sqrt{x} - 2x\sqrt{x}+C.\]
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-05-TN
+	% Câu gốc: 4677912d câu 5 (Bài 12)
+	% Mức: NB
+Cho $I=\int\limits_{\frac{\pi}{6}}^{\frac{\pi}{2}}\left(\dfrac{4}{\sin^2 x}\right)\,dx$. Giá trị của $I$ là
+\choice
+{$12$}
+{$- 4 \sqrt{3}$}
+{\True $4 \sqrt{3}$}
+{$-12$}
+\loigiai{
+Ta có $\int f(x)\,dx=-4\cot x+C$ nên
+$I=\left.\left(-4\cot x\right)\right|_{\frac{\pi}{6}}^{\frac{\pi}{2}}=F(\frac{\pi}{2})-F(\frac{\pi}{6})=0-(- 4 \sqrt{3})=4 \sqrt{3}$.
+Vậy $I=4 \sqrt{3}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-06-TN
+	% Câu gốc: 3e2abb19 câu 7 (Bài 12)
+	% Mức: TH
+Giá trị của tích phân $I=\int\limits_{0}^{2}\left(2e^x + 3\right)\,dx$ bằng
+\choice
+{$6 + 4 e$}
+{$- 2 e^{2} - 4$}
+{$8 + 2 e^{2}$}
+{\True $4 + 2 e^{2}$}
+\loigiai{
+Ta có $\int f(x)\,dx=3x + 2e^x+C$ nên
+$I=\left.\left(3x + 2e^x\right)\right|_{0}^{2}=F(2)-F(0)=6 + 2 e^{2}-2=4 + 2 e^{2}$.
+Vậy $I=4 + 2 e^{2}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-07-TN
+	% Câu gốc: be9d179a câu 5 (Bài 12)
+	% Mức: TH
+Cho $F(x)=3x^4 - 3x^3 + x$ là một nguyên hàm của hàm số $f(x)$ trên $\mathbb{R}$. Tính $\int_{-1}^{1}f(x)\,dx$.
+\choice
+{\True $-4$}
+{$6$}
+{$4$}
+{$1$}
+\loigiai{
+Vì $F$ là một nguyên hàm của $f$ nên $\int_{-1}^{1}f(x)\,dx=F(1)-F(-1)=1-(5)=-4$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-08-TN
+	% Câu gốc: be9d179a câu 9 (Bài 12)
+	% Mức: TH
+Tính tích phân $I=\int\limits_{1}^{2}\left(-6x + \dfrac{4}{x^2}\right)\,dx$.
+\choice
+{$-16$}
+{$7$}
+{$-21$}
+{\True $-7$}
+\loigiai{
+Ta có $\int f(x)\,dx=-3x^2 - \dfrac{4}{x}+C$ nên
+$I=\left.\left(-3x^2 - \dfrac{4}{x}\right)\right|_{1}^{2}=F(2)-F(1)=(-14)-(-7)=-7$.
+Vậy $I=-7$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-09-TN
+	% Câu gốc: d4597a77 câu 12 (Bài 13)
+	% Mức: TH
+Cho hình phẳng giới hạn bởi đồ thị $y=\sqrt x$, trục hoành và đường thẳng $x=4$. Quay hình phẳng quanh trục $Ox$, khối tròn xoay có thể tích bằng
+\choice
+{$8$}
+{$16\pi$}
+{$\dfrac{16\pi}{3}$}
+{\True $8\pi$}
+\loigiai{
+$V=\pi\int_0^4x\,dx=8\pi$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-10-TN
+	% Câu gốc: d4597a77 câu 5 (Bài 13)
+	% Mức: VD
+Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=x^3$, trục hoành và hai đường thẳng $x=-1$, $x=2$ bằng
+\choice
+{\True $\dfrac{17}{4}$}
+{$\dfrac{15}{4}$}
+{$4$}
+{$\dfrac{9}{4}$}
+\loigiai{
+$x^3\le0$ trên $[-1;0]$ và $x^3\ge0$ trên $[0;2]$. $S=-\int_{-1}^0x^3\,dx+\int_0^2x^3\,dx=\dfrac14+4=\dfrac{17}{4}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-11-TN
+	% Câu gốc: 3394628b câu 6 (Bài 14)
+	% Mức: NB
+Trong không gian $Oxyz$, mặt phẳng đi qua $A(1;2;-1)$ và có vectơ pháp tuyến $\vec n=(3;-1;2)$ có phương trình là
+\choice
+{\True $3x-y+2z+1=0$}
+{$3x-y+2z-1=0$}
+{$x+2y-z+1=0$}
+{$3x-y+2z=0$}
+\loigiai{
+$3(x-1)-(y-2)+2(z+1)=0\Leftrightarrow3x-y+2z+1=0$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-12-TN
+	% Câu gốc: 3394628b câu 8 (Bài 14)
+	% Mức: TH
+Trong không gian $Oxyz$, mặt phẳng đi qua ba điểm $A(1;0;0)$, $B(0;1;1)$, $C(2;1;0)$ có phương trình là
+\choice
+{$x+y+2z-1=0$}
+{$x-y-2z-1=0$}
+{\True $x-y+2z-1=0$}
+{$x-y+2z+1=0$}
+\loigiai{
+$\overrightarrow{AB}=(-1;1;1)$, $\overrightarrow{AC}=(1;1;0)$, $\left[\overrightarrow{AB},\overrightarrow{AC}\right]=(-1;1;-2)$. Chọn $\vec n=(1;-1;2)$, phương trình $x-y+2z-1=0$.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+\begin{ex}
+	% ID: T12GK2-D2-01-DS
+	% Câu gốc: 977a719f câu 9 (Bài 11)
+	% Mức: TH
+Cho hàm số $f(x)=\left(x + 1\right)^2$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Ta có $\left(x + 1\right)^2=x^2 + 2x + 1$}
+{Nguyên hàm của một tích (hoặc thương) bằng tích (hoặc thương) các nguyên hàm}
+{\True Hàm số $G(x)=\dfrac{1}{3}x^3 + x^2 + x+2026$ cũng là một nguyên hàm của $\left(x + 1\right)^2$}
+{\True $\displaystyle\int \left(x + 1\right)^2\,dx=\dfrac{1}{3}x^3 + x^2 + x+C$}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Biến đổi: $\left(x + 1\right)^2=x^2 + 2x + 1$.
+\item (Sai) Nguyên hàm không có tính chất đó; ta phải biến đổi thành tổng các hàm đơn giản rồi mới lấy nguyên hàm.
+\item (Đúng) Hai nguyên hàm của cùng một hàm số hơn kém nhau một hằng số, và $G'(x)=F'(x)=\left(x + 1\right)^2$.
+\item (Đúng) $\int \left(x + 1\right)^2\,dx=\int\left(x^2 + 2x + 1\right)dx=\dfrac{1}{3}x^3 + x^2 + x+C$.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-02-DS
+	% Câu gốc: 2008f13b câu 20 (Bài 12)
+	% Mức: VD
+Cho hàm số $f(x)=3x^3 - 2x + 3$. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{$\int\limits_{0}^{3}\left(9x^3 - 6x + 9\right)\,dx=\dfrac{267}{4}$}
+{$\int\limits_{3}^{0}\left(3x^3 - 2x + 3\right)\,dx=\dfrac{243}{4}$}
+{\True $\int_{0}^{1}f(x)\,dx+\int_{1}^{3}f(x)\,dx=\dfrac{243}{4}$}
+{\True $\int\limits_{0}^{3}\left(3x^3 - 2x + 3\right)\,dx=\dfrac{243}{4}$}
+\loigiai{
+\begin{itemchoice}
+\item (Sai) $\int k f=k\int f=3\cdot(\dfrac{243}{4})=\dfrac{729}{4}$.
+\item (Sai) Đổi cận thì đổi dấu: $\int_{3}^{0}f(x)\,dx=-\int_{0}^{3}f(x)\,dx=- \dfrac{243}{4}$.
+\item (Đúng) Tính chất cộng cận: $\int_{0}^{1}f+\int_{1}^{3}f=\int_{0}^{3}f=\dfrac{243}{4}$.
+\item (Đúng) $\int\limits_{0}^{3}\left(3x^3 - 2x + 3\right)\,dx=F(3)-F(0)=\dfrac{243}{4}$.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-03-DS
+	% Câu gốc: d4597a77 câu 19 (Bài 13)
+	% Mức: TH
+Cho hàm số $y=x^2-4x+3$ có đồ thị $(C)$.
+\choiceTF
+{\True $(C)$ cắt trục hoành tại hai điểm có hoành độ $1$ và $3$}
+{Trên khoảng $(1;3)$, đồ thị $(C)$ nằm phía trên trục hoành}
+{\True Diện tích hình phẳng giới hạn bởi $(C)$ và trục hoành bằng $\dfrac43$}
+{Diện tích hình phẳng giới hạn bởi $(C)$, trục hoành và hai đường thẳng $x=0$, $x=3$ bằng $0$}
+\loigiai{
+\begin{itemchoice}
+\item $x^2-4x+3=0\Leftrightarrow x=1$ hoặc $x=3$.
+\item Hệ số $a=1>0$ nên $y<0$ khi $1<x<3$, đồ thị nằm phía dưới trục hoành.
+\item $S=-\int_1^3\left(x^2-4x+3\right)dx=\dfrac43$.
+\item $\int_0^3\left(x^2-4x+3\right)dx=0$ nhưng diện tích là $\int_0^1y\,dx-\int_1^3y\,dx=\dfrac43+\dfrac43=\dfrac83$.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-04-DS
+	% Câu gốc: 3394628b câu 22 (Bài 14)
+	% Mức: VD
+Một tấm pin mặt trời phẳng đi qua ba điểm $A(4;0;0)$, $B(0;4;0)$, $C(0;0;2)$ trong hệ trục $Oxyz$ (đơn vị mét, $(Oxy)$ là mặt đất).
+\choiceTF
+{\True Mặt phẳng chứa tấm pin có phương trình $x+y+2z-4=0$}
+{\True Tia sáng có hướng $\vec u=(-1;-1;-2)$ chiếu vuông góc với tấm pin}
+{Điểm $M(1;1;2)$ nằm trên tấm pin}
+{Khoảng cách từ $O$ đến mặt phẳng chứa tấm pin lớn hơn $2$ m}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac x4+\dfrac y4+\dfrac z2=1\Leftrightarrow x+y+2z-4=0$.
+\item $\vec u=-(1;1;2)$ cùng phương với vectơ pháp tuyến.
+\item $1+1+4-4=2\ne0$.
+\item $d=\dfrac{4}{\sqrt6}\approx1{,}63$ (m).
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+\begin{ex}
+	% ID: T12GK2-D2-01-TLN
+	% Câu gốc: 71767243 câu 10 (Bài 11)
+	% Mức: VD
+Biết $F(x)$ là một nguyên hàm của hàm số $f(x)=4x^3 + 9x^2 - 6x$ và $F(1)=-3$. Tính $F(2)$.
+\shortans[4]{24}
+\loigiai{
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+Ta có:
+\[\int f(x)\,dx=\int\left(4x^3 + 9x^2 - 6x\right)dx=x^4 + 3x^3 - 3x^2+C.\]
+Do $F(x)$ là một nguyên hàm của $f(x)$ nên $F(x)=x^4 + 3x^3 - 3x^2+C$.
+Vì $F(1)=-3$ nên $1+C=-3$, suy ra $C=-4$.
+Vậy $F(x)=x^4 + 3x^3 - 3x^2 - 4$, suy ra $F(2)=24$.
+Vậy đáp số là $24$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-02-TLN
+	% Câu gốc: 3e2abb19 câu 10 (Bài 12)
+	% Mức: TH
+Tính $I=\int\limits_{0}^{\ln 4}e^x\,dx$.
+\shortans[4]{3}
+\loigiai{
+$I=e^x\Big|_0^{\ln 4}=(e^{\ln 4}-e^0)=(4-1)=3$.
+Vậy đáp số là $3$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-03-TLN
+	% Câu gốc: 82960151 câu 11 (Bài 12)
+	% Mức: VD
+Tính tích phân $I=\int\limits_{0}^{3}\left(4x^3 - 6x^2 + 2\right)\,dx$.
+\shortans[4]{33}
+\loigiai{
+Ta có $\int f(x)\,dx=x^4 - 2x^3 + 2x+C$ nên
+$I=\left.\left(x^4 - 2x^3 + 2x\right)\right|_{0}^{3}=F(3)-F(0)=33-0=33$.
+Vậy $I=33$.
+Vậy đáp số là $33$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-04-TLN
+	% Câu gốc: d4597a77 câu 25 (Bài 13)
+	% Mức: VD
+Diện tích hình phẳng giới hạn bởi hai đồ thị $y=x^2$ và $y=2x+3$ bằng bao nhiêu (làm tròn đến hàng phần mười)?
+\shortans{10{,}7}
+\loigiai{
+$x^2=2x+3\Leftrightarrow x=-1$ hoặc $x=3$. $S=\int_{-1}^3\left(2x+3-x^2\right)dx=\dfrac{32}{3}\approx10{,}7$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-05-TLN
+	% Câu gốc: 3394628b câu 25 (Bài 14)
+	% Mức: TH
+Trong không gian $Oxyz$, tính khoảng cách từ $M(3;-1;2)$ đến mặt phẳng $(P)\colon4x-3z+9=0$.
+\shortans{3}
+\loigiai{
+$d=\dfrac{|12-6+9|}{5}=3$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T12GK2-D2-06-TLN
+	% Câu gốc: 3394628b câu 28 (Bài 14)
+	% Mức: VD
+Trong không gian $Oxyz$, cho tứ diện $ABCD$ có $A(3;0;0)$, $B(0;3;0)$, $C(0;0;3)$, $D(3;3;3)$. Độ dài đường cao kẻ từ $D$ bằng bao nhiêu (làm tròn đến hàng phần trăm)?
+\shortans{3{,}46}
+\loigiai{
+$(ABC)\colon x+y+z-3=0$. $d(D,(ABC))=\dfrac{6}{\sqrt3}=2\sqrt3\approx3{,}46$.
+}
+\end{ex}
+
+%=== BẢNG ĐÁP ÁN
+% Phần I: 1-A; 2-B; 3-C; 4-A; 5-C; 6-D; 7-A; 8-D; 9-D; 10-A; 11-A; 12-C
+% Phần II: 1-ĐSĐĐ; 2-SSĐĐ; 3-ĐSĐS; 4-ĐĐSS
+% Phần III: 1-24; 2-3; 3-33; 4-10,7; 5-3; 6-3,46
