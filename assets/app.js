@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["213", "28/12/2026", ["Vật lí 10 Bài 21: gom thành 3 đề ôn, mỗi đề 18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu còn lại ở mục Luyện thêm", "Vật lí 10 Bài 21: bỏ câu trùng, sửa câu sai, vẽ lại hình còn thiếu, thêm câu về ngẫu lực; viết lại Phương pháp theo 6 dạng"]],
     ["212", "28/12/2026", ["Vật lí 10 Bài 19: gom thành 3 đề ôn, mỗi đề 18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu còn lại ở mục Luyện thêm", "Vật lí 10 Bài 19: bỏ câu trùng, sửa câu chưa chặt chẽ, thêm câu mới có lời giải"]],
     ["211", "28/12/2026", ["Vật lí 10 Bài 18: gom thành 4 đề ôn, mỗi đề 18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu còn lại ở mục Luyện thêm", "Vật lí 10 Bài 18: bỏ các câu chỉ đổi số, sửa câu sai, thêm câu mới có lời giải; viết lại Phương pháp theo 6 dạng"]],
     ["210", "28/12/2026", ["Vật lí 10 Bài 17: gom thành 4 đề ôn, mỗi đề 18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu còn lại ở mục Luyện thêm", "Vật lí 10 Bài 17: bỏ các câu chỉ đổi số, sửa câu sai, thêm câu mới có lời giải; viết lại Phương pháp theo 6 dạng"]],
