@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["229", "28/12/2026", ["Vật lí 12 Bài 1 (Cấu trúc của chất, sự chuyển thể) có 2 Đề ôn, Bài 6 (Nhiệt hóa hơi riêng) có 1 Đề ôn, mỗi đề 18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn", "Soạn thêm 9 câu trả lời ngắn cho Bài 1 và 9 câu trắc nghiệm cho Bài 6, đủ lời giải; câu còn lại ở mục Luyện thêm"]],
     ["228", "28/12/2026", ["Vật lí 12: mỗi bài gom thành Đề ôn, mỗi đề 18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn (có thêm 2 tự luận ở các bài có câu tự luận); câu còn lại ở mục Luyện thêm", "Vật lí 12 Bài 15 đến Bài 19: phần dạng và bài mẫu trong tệp bài tập chuyển sang trang Phương pháp; kế hoạch bài dạy trỏ tới đúng câu trong đề mới"]],
     ["227", "28/12/2026", ["Toán 11 Chương V (giới hạn, hàm số liên tục) và Chương VI (hàm số mũ, lôgarit): mỗi bài một Đề ôn đủ 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu dư vào Luyện thêm", "Chương V sửa một số đề và đáp án sai; trang Phương pháp thêm dạng cho Bài 15 và Bài 16; Chương VI thêm 2 câu tự luận mỗi bài"]],
     ["226", "28/12/2026", ["Toán 11 Chương IV (quan hệ song song trong không gian): mỗi bài một Đề ôn đủ 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu dư vào Luyện thêm", "Sửa lời giải và hình các câu hình học không gian; dạng và phương pháp xem ở trang Phương pháp"]],
