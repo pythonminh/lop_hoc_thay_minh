@@ -120,6 +120,41 @@
   function tagDang(nodes) { // q.dg: dạng mà câu thuộc về
     let cur = ""; for (const n of nodes) { if (n.t === "text") for (const t of dangsIn(n.src)) cur = t.trim() || cur; if (n.t === "q") { cur = (n.q.dang || "").trim() || cur; n.q.dg = cur; } }
   }
+  // Bài tập: trong mỗi dạng xếp Trắc nghiệm → Đúng sai → Trả lời ngắn → Tự luận; dạng nằm rải rác nhiều chỗ thì gom về một chỗ.
+  // Chỉ đổi thứ tự hiện và số câu hiện (q.dno). q.no là mã câu theo tệp gốc, giữ nguyên để link đã giao, bài làm dở, câu đánh dấu không lệch.
+  const isBt = f => f.kind === "de" || f.kind === "dang";
+  const noOf = (f, q) => isBt(f) && q.dno || q.no, byShown = (f, qs) => isBt(f) ? qs.slice().sort((a, b) => a.dno - b.dno) : qs; // số câu hiện trên trang
+  const T_ORD = { TN: 0, DS: 1, TLN: 2, TL: 3 }, T_HEAD = /trắc nghiệm|đúng\s*(?:[-–\/]+|hoặc)?\s*sai|trả lời ngắn|tự luận/i;
+  function arrangeDang(nodes) {
+    const out = []; let seg = [], cur = "";
+    const flush = () => {
+      if (!seg.some(n => n.t === "q")) { out.push(...seg); seg = []; return; }
+      const G = new Map(), heads = new Map(), get = k => { if (!G.has(k)) G.set(k, { front: [], units: [] }); return G.get(k); };
+      let wait = [], hs = [], cl = 0;
+      seg.forEach(n => {
+        if (n.t === "h") { hs.push(n); return; }
+        if (n.t === "text") {
+          const ds = dangsIn(n.src).map(x => x.trim()).filter(Boolean); if (ds.length) cur = ds[ds.length - 1];
+          if (ds.length || !(G.get(cur)?.units.length)) { get(cur).front.push(...wait, n); wait = []; } else wait.push(n);
+          return;
+        }
+        cur = (n.q.dang || "").trim() || cur; const g = get(cur), last = g.units[g.units.length - 1];
+        for (const h of hs) if (!heads.has(n.q.type)) heads.set(n.q.type, h); hs = [];
+        if (n.q.cl && n.q.cl === cl && last) last.a.push(...wait, n); else g.units.push({ o: T_ORD[n.q.type] ?? 9, a: [...wait, n] }); // đề chùm đi liền một khối
+        wait = []; cl = n.q.cl || 0;
+      });
+      const flat = []; for (const g of G.values()) flat.push(...g.front, ...g.units.sort((a, b) => a.o - b.o).flatMap(u => u.a));
+      flat.push(...wait);
+      const qs = a => a.filter(n => n.t === "q"), was = qs(seg), now = qs(flat);
+      if (was.every((n, i) => n === now[i])) out.push(...seg); // đã đúng thứ tự: giữ nguyên
+      else if (G.size > 1) out.push(...flat); // nhiều dạng: tiêu đề phần (Trắc nghiệm, Đúng sai…) không còn đúng chỗ nên bỏ
+      else for (const n of flat) { const h = n.t === "q" && heads.get(n.q.type); if (h) { out.push(h); heads.delete(n.q.type); } out.push(n); }
+      seg = [];
+    };
+    for (const n of nodes) { if (n.t === "h" && !T_HEAD.test(n.src)) { flush(); out.push(n); } else seg.push(n); }
+    flush(); let d = 0; for (const n of out) if (n.t === "q") n.q.dno = ++d;
+    return out;
+  }
   // đề ôn: không ghi dạng (dạng và phương pháp chỉ có ở bài tập theo bài, theo dạng)
   function hideDang(nodes) { for (const n of nodes) { if (n.t === "q") n.q.dang = ""; else if (n.t === "text") n.src = n.src.replace(DB, "").replace(DENV, "").replace(/\\(?:begin|end)\{dang\}/g, ""); } }
   async function loadDoc(f) {
@@ -134,7 +169,7 @@
       if (f.live && f.kind === "exam") { const h = /\\section\*?\s*\{([^{}]+)\}/.exec(LX.stripComments(text)); if (h) f.title = h[1].trim().replace(/\\&/g, "&"); }
     }
     const nodes = markClusters(LX.parseDoc(text));
-    numberDoc(nodes, f.kind === "exam"); if (f.kind === "exam") hideDang(nodes); tagDang(nodes);
+    numberDoc(nodes, f.kind === "exam"); if (f.kind === "exam") hideDang(nodes); tagDang(nodes); if (isBt(f)) arrangeDang(nodes);
     const doc = { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q), exam: f.kind === "exam" };
     S.docs.set(f.id, doc); return doc;
   }
@@ -319,6 +354,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["192", "28/12/2026", ["Bài tập: trong mỗi dạng, câu xếp theo thứ tự Trắc nghiệm, Đúng sai, Trả lời ngắn, Tự luận; câu cùng dạng gom về một chỗ. Link đã giao và bài làm dở vẫn giữ đúng câu"]],
     ["191", "28/12/2026", ["ADMIN: kế hoạch bài dạy có bảng hai cột việc của GV – việc của HS theo từng bước, xem rõ cả trên điện thoại", "Kế hoạch Toán 10, Toán 11 học kì 2 soạn lại theo mẫu mới: đủ thời lượng từng tiết, đồ thị vẽ lại, công thức trình bày rõ"]],
     ["190", "27/12/2026", ["ADMIN: kế hoạch bài dạy tự chuẩn hóa khi mở và khi lưu: đủ và đúng thứ tự I. Mục tiêu, II. Thiết bị, III. Tiến trình; phần soạn trùng chuyển xuống mục Phương án dạy khác", "44 kế hoạch có thêm bài tập ôn ở nhà theo từng tiết, bấm vào là mở đúng câu"]],
     ["189", "27/12/2026", ["Mỗi câu có nút 🔊 Đọc đề: giọng nhẹ, chậm, ngắt từng ý cho cả lớp nghe và ghi; đọc đủ công thức, đơn vị; chỉnh được tốc độ, thời gian nghỉ, số lần đọc. Màn chiếu trực tiếp cũng có"]],
@@ -1127,6 +1163,15 @@
     $("#meOut").onclick = vipLogout;
   }
 
+  // link tới một câu (#/f/<mã>?c=<số câu gốc>) trong kế hoạch, lý thuyết, trang tiến trình: ghi lại đúng số câu đang hiện trên trang bài tập
+  async function relabelLinks() {
+    for (const a of document.querySelectorAll('#view a[href^="#/f/"][href*="?c="]:not([data-lb])')) {
+      a.dataset.lb = "1"; const m = /^#\/f\/([^?]+)\?c=(\d+)/.exec(a.getAttribute("href")), f = m && S.byId.get(S.alias?.get(m[1]) || m[1]); if (!f || !isBt(f)) continue;
+      try { const d = (await loadDoc(f)).qs[m[2] - 1]?.dno; if (d && d !== +m[2] && !a.children.length) a.textContent = a.textContent.replace(new RegExp("([Cc]âu\\s*)" + m[2] + "(?!\\d)"), (x, c) => c + d); } catch {}
+    }
+  }
+  { let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(relabelLinks, 150); }).observe(document.getElementById("view") || document.body, { childList: true, subtree: true }); }
+
   /* ================= trang ================= */
   function setNav(k) { for (const a of document.querySelectorAll("[data-nav]")) a.classList.toggle("on", a.dataset.nav === k); }
   function crumbs(items) { return `<nav class="crumbs">${items.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join("<i>›</i>")}</nav>`; }
@@ -1558,7 +1603,8 @@
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const groups = []; let cur = null;
     const openDang = name => { name = name.trim(); if (!name || (cur && cur.name === name)) return; cur = groups.find(g => g.name === name) || (groups.push({ name, n: 0, no: groups.length + 1 }), groups[groups.length - 1]); };
-    const plan = doc.nodes.map(n => {
+    const tks = new Map(doc.nodes.filter(n => n.t === "text").map((n, i) => [n, i])); // data-k: thứ tự đoạn chữ trong tệp gốc (secTools dùng)
+    const plan = (isBt(f) ? arrangeDang(doc.nodes) : doc.nodes).map(n => {
       if (n.t === "text") {
         const ms = dangsIn(n.src); ms.forEach(openDang);
         return { n, src: n.src.replace(DB, "").replace(DENV, (x, a, b) => a === undefined && /[:;]\s*$/.test(b) ? x : "\\begin{dang}{}" + (a === undefined ? "\n" : "")), g: ms.length ? cur : null };
@@ -1566,11 +1612,12 @@
       if (n.t === "q") { if (n.q.dang) openDang(n.q.dang); if (cur) cur.n++; return { n, g: cur }; }
       return { n };
     });
+    if (isBt(f)) { const at = new Map(); plan.forEach((x, i) => { if (x.n.t === "q" && x.g && !at.has(x.g)) at.set(x.g, i); }); groups.sort((x, y) => (at.get(x) ?? 1e9) - (at.get(y) ?? 1e9)); } // số dạng theo thứ tự hiện trên trang
     { let k = 0, z = 0; for (const g of groups) g.no = g.n ? ++k : "x" + ++z; } // dạng chưa có câu không chiếm số thứ tự
     const multi = groups.length >= 2;
-    let body = "", shown = null, tk = -1; const seenH = new Set();
+    let body = "", shown = null, tk = 0; const seenH = new Set();
     for (const [k, it] of plan.entries()) {
-      const n = it.n; if (n.t === "text") tk++;
+      const n = it.n; if (n.t === "text") tk = tks.get(n);
       if (multi && it.g && it.g !== shown) { const first = !seenH.has(it.g.no); seenH.add(it.g.no); shown = it.g; body += `<h2 class="dangH" ${first ? `id="dang-${it.g.no}"` : ""} data-d="${it.g.no}"><span class="dn">Dạng ${it.g.no}</span><span class="dt">${esc(it.g.name)}</span><small>${it.g.n} câu</small></h2>`; }
       if (n.t === "h" && k === 0 && f.kind === "exam") continue; // tiêu đề trùng tên đề
       if (n.t === "h") body += `<h${Math.min(n.level + 1, 4)} class="dh">${rich(n.src, f, ctx)}</h${Math.min(n.level + 1, 4)}>`;
@@ -2152,9 +2199,9 @@
         for (const [i, p] of used.entries()) { st.textContent = `Đang tải hình ${i + 1}/${used.length}…`; await window.LHMAdmin.uploadImage(p, pending.get(p)); pending.delete(p); }
         st.textContent = "Đang lưu câu…";
         const text = await window.LHMAdmin.saveQuestion(f.path, src, nsrc, used, q.span[0]);
-        const nodes = LX.parseDoc(text);
+        const nodes = markClusters(LX.parseDoc(text)); if (isBt(f)) { tagDang(nodes); arrangeDang(nodes); }
         Object.assign(doc, { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q) });
-        toast("Đã lưu câu " + q.no + " (web cập nhật sau khoảng 1 phút).");
+        toast("Đã lưu câu " + noOf(f, q) + " (web cập nhật sau khoảng 1 phút).");
         const scroll = window.scrollY; await route(); window.scrollTo(0, scroll);
       } catch (e) { st.textContent = e.message; }
     };
@@ -2956,7 +3003,7 @@ Chỉ trả về một mảng JSON: [{"no": số câu, "act": "giu|muc|sua", "le
         <span class="lvSet">Đặt tất cả: ${LVS.map(l => `<button type="button" class="btn sm" data-all="${l}">${l}</button>`).join("")}</span></div>
       <p class="sm" id="lvSum"></p><p class="muted sm" id="lvSt"></p>
       <div class="lvWrap"><table class="pickT lvT"><tr><th>Câu</th><th>Loại</th><th>Nội dung</th><th>Hiện tại</th><th>Mức độ</th></tr>
-      ${qs.map(q => `<tr data-no="${q.no}"><td>${q.no}</td><td>${TYPE_NAME[q.type] || q.type}</td><td class="lvTx" title="${esc(plain(q.stem).slice(0, 400))}">${esc(plain(q.stem).slice(0, 90))}</td><td>${q.level || "—"}</td>
+      ${byShown(f, qs).map(q => `<tr data-no="${q.no}"><td>${noOf(f, q)}</td><td>${TYPE_NAME[q.type] || q.type}</td><td class="lvTx" title="${esc(plain(q.stem).slice(0, 400))}">${esc(plain(q.stem).slice(0, 90))}</td><td>${q.level || "—"}</td>
         <td><select data-no="${q.no}"><option value="">—</option>${LVS.map(l => `<option value="${l}"${q.level === l ? " selected" : ""}>${l} · ${LEVEL_NAME[l]}</option>`).join("")}</select><div class="lvWhy muted"></div></td></tr>`).join("")}</table></div>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary" id="lvSave">💾 Lưu</button></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
@@ -3098,7 +3145,7 @@ ${items}`;
         ${DANGS.length > 1 ? `<label>Dạng <select id="rwDang"><option value="*">Tất cả dạng (${qs.length} câu)</option>${DANGS.map(([k, n]) => `<option value="${esc(k)}">${esc(k || "(chưa phân dạng)")} (${n})</option>`).join("")}</select></label>` : ""}<button type="button" class="btn sm" id="rwAll">Chọn tất cả</button><button type="button" class="btn sm" id="rwNone">Bỏ chọn</button>${adm ? '<button type="button" class="btn sm" id="rwKey">🔑 Thêm khóa AI</button>' : ""}</div>
       <p class="sm" id="rwSt"></p>
       <div class="lvWrap"><table class="pickT lvT"><tr><th>Câu</th><th>Loại</th><th>Nội dung</th><th>Chọn</th><th>Kết quả</th></tr>
-      ${qs.map(q => `<tr data-no="${q.no}"><td>${q.no}</td><td>${TYPE_NAME[q.type] || q.type}</td><td class="lvTx" title="${esc(plain(q.stem).slice(0, 300))}">${esc(plain(q.stem).slice(0, 90))}</td>
+      ${byShown(f, qs).map(q => `<tr data-no="${q.no}"><td>${noOf(f, q)}</td><td>${TYPE_NAME[q.type] || q.type}</td><td class="lvTx" title="${esc(plain(q.stem).slice(0, 300))}">${esc(plain(q.stem).slice(0, 90))}</td>
         <td><input type="checkbox" data-no="${q.no}"${preNo ? (String(q.no) === preNo ? " checked" : "") : " checked"}></td><td class="rwRes muted">—</td></tr>
         <tr class="rwDet" data-det="${q.no}" hidden><td colspan="5"><div class="rwPrev"></div></td></tr>`).join("")}</table></div>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn" id="rwStop" hidden>⏹ Dừng</button><button type="button" class="btn" id="rwRun">✨ Chạy AI</button>
@@ -3487,7 +3534,7 @@ QUY TẮC:
     }
     function render() {
       $d("#ddList").innerHTML = groups.length ? groups.map((g, gi) => `<div class="card ddG" data-g="${gi}"><b>Nhóm ${gi + 1}</b> · ${g.items.length} câu ${g.dupN ? `<span class="vTag" style="background:#fee2e2">${g.dupN} câu trùng</span>` : '<span class="vTag">chỉ khác số liệu / cách diễn đạt</span>'}${g.ai ? ` <span class="vTag">🤖 ${esc(g.ai)}</span>` : ""}
-        ${g.items.map(x => `<label class="ddRow"><input type="checkbox" data-del="${x.q.no}" data-g="${gi}"${g.del.has(x.q.no) ? " checked" : ""}> <b>Câu ${x.q.no}</b>${x.q.no === g.keep ? ' <span class="muted">(giữ)</span>' : ""} <span class="muted sm">${x.q.solution ? "có lời giải" : "chưa có lời giải"}</span><br><span class="sm">${esc(plain(x.q.stem).slice(0, 220))}</span></label>`).join("")}</div>`).join("") : '<p class="muted">✅ Không thấy câu nào gần giống ở mức này. Kéo thanh độ giống xuống thấp hơn để tìm rộng hơn.</p>';
+        ${g.items.map(x => `<label class="ddRow"><input type="checkbox" data-del="${x.q.no}" data-g="${gi}"${g.del.has(x.q.no) ? " checked" : ""}> <b>Câu ${noOf(f, x.q)}</b>${x.q.no === g.keep ? ' <span class="muted">(giữ)</span>' : ""} <span class="muted sm">${x.q.solution ? "có lời giải" : "chưa có lời giải"}</span><br><span class="sm">${esc(plain(x.q.stem).slice(0, 220))}</span></label>`).join("")}</div>`).join("") : '<p class="muted">✅ Không thấy câu nào gần giống ở mức này. Kéo thanh độ giống xuống thấp hơn để tìm rộng hơn.</p>';
       paint();
     }
     const sel = () => [...d.querySelectorAll("input[data-del]:checked")].map(x => x.dataset.del);
