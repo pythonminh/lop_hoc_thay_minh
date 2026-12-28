@@ -105,7 +105,7 @@
     $("#lvGo", d).onclick = async () => {
       const fd = new FormData($("form", d)), ts = fd.getAll("t"), want = new Set();
       for (const m of String(fd.get("n")).matchAll(/(\d+)(?:\s*[-–]\s*(\d+))?/g)) for (let i = +m[1]; i <= Math.min(+(m[2] || m[1]), doc.qs.length); i++) want.add(i);
-      const qs = T.filter(t => ts.includes(t)).flatMap(t => doc.qs.filter(q => q.type === t)).filter(q => !want.size || want.has(q.no));
+      const qs = T.filter(t => ts.includes(t)).flatMap(t => A.byShown(f, doc.qs).filter(q => q.type === t)).filter(q => !want.size || want.has(+A.noOf(f, q))); // số câu và thứ tự như trên trang bài tập
       if (!qs.length) return A.toast("Chưa có câu nào để chiếu."); if (qs.length > 300) return A.toast("Mỗi lần chiếu tối đa 300 câu.");
       const st = { f: f.id, q: qs.map(q => q.no), t: A.defTitle(f), c: 0, k: fd.get("k") ? 1 : 0, a: fd.get("a") ? 1 : 0, s: fd.get("s") ? 1 : 0, l: 0, g: fd.get("g") ? 1 : 0 }, b = $("#lvGo", d); b.disabled = true; b.textContent = "Đang mở phòng…";
       let room = null; if (API()) try { const r = await fetch(API() + "/new", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(st), signal: AbortSignal.timeout(7000) }); if (r.ok) room = await r.json(); } catch (e) { console.warn(e); }
@@ -118,11 +118,12 @@
     const o = document.createElement("div"); o.className = "lv";
     o.innerHTML = `<header><b class="lvTi">${esc(st.t)}</b><span class="lvNo"></span><span class="lvOn" ${room ? "" : "hidden"}></span><button type="button" class="btn sm" data-a="z-" title="Chữ nhỏ lại">A−</button><button type="button" class="btn sm" data-a="z+" title="Chữ to lên">A＋</button><button type="button" class="btn sm" data-a="side" title="Ẩn/hiện cột mã QR">▣ QR</button><button type="button" class="btn sm" data-a="x" title="Đóng màn chiếu">✕</button></header>
       <div class="lvM"><div class="lvQ"></div><aside class="lvS"><button type="button" class="lvQr" data-a="big" title="Phóng to mã QR"></button><p class="lvSt">Quét mã để làm bài</p>${room ? `<p class="lvCode">${esc(room.code)}</p>` : '<p class="lvWarn">Chế độ đơn giản: mã QR đổi theo từng câu, điện thoại không tự chuyển câu.</p>'}<div class="lvStat"></div></aside></div>
-      <footer><button type="button" class="btn" data-a="prev">◀</button><select aria-label="Chọn câu">${qs.map((q, i) => `<option value="${i}">${A.SEC_NAME[q.type].split(".")[0]} · Câu ${partNo(qs, i)}</option>`).join("")}</select><button type="button" class="btn primary" data-a="next">Câu sau ▶</button>
-        ${room ? '<span class="lvG lvMode" role="group" aria-label="Học sinh làm câu nào"><button type="button" class="chip" data-g="0" title="Đưa cả lớp về câu đang chiếu và chuyển câu theo thầy">🎯 Bám câu chiếu</button><button type="button" class="chip" data-g="1" title="Mỗi em tự chọn câu trong đề, không bị kéo theo">🗺 Tự làm trong đề</button></span>' : ""}
-        <span class="lvG"><i>Học sinh:</i>${FLAGS.filter(([k]) => room || k !== "l").map(([k, t]) => `<button type="button" class="chip" data-f="${k}">${t}</button>`).join("")}</span>
-        <span class="lvG"><i>Màn chiếu:</i><button type="button" class="chip" data-a="read" title="Đọc to đề câu đang chiếu, chậm và ngắt từng ý cho lớp ghi">🔊 Đọc đề</button><button type="button" class="chip" data-a="ans">👁 Hiện đáp án</button>${room ? '<button type="button" class="chip" data-a="stat">📊 Thống kê</button><button type="button" class="chip" data-a="who" title="Tên từng em, câu đang xem, số câu đã làm">👥 Theo dõi</button>' : ""}</span>
-        ${room ? '<button type="button" class="btn" data-a="sum">🏁 Tổng kết</button>' : ""}</footer>`;
+      <footer><button type="button" class="btn" data-a="prev">◀</button><select aria-label="Chọn câu">${qs.map((q, i) => `<option value="${i}">${A.SEC_NAME[q.type].split(".")[0]} · Câu ${partNo(qs, i)}</option>`).join("")}</select><button type="button" class="btn primary" data-a="next" aria-label="Câu sau"><u>Câu sau</u> ▶</button>
+        <span class="lvG"><button type="button" class="chip" data-a="ans" title="Hiện đáp án, lời giải trên màn chiếu">👁 <u>Đáp án</u></button>${room ? '<button type="button" class="chip" data-a="stat" title="Số em chọn từng phương án">📊 <u>Thống kê</u></button><button type="button" class="chip" data-a="who" title="Tên từng em, câu đang xem, số câu đã làm">👥 <u>Theo dõi</u></button>' : ""}<button type="button" class="chip" data-a="read" title="Đọc to đề câu đang chiếu, chậm và ngắt từng ý cho lớp ghi">🔊 <u>Đọc đề</u></button></span>
+        <button type="button" class="btn lvSet2" data-a="set" aria-expanded="false" title="Học sinh được xem gì, bám câu hay tự làm, tổng kết">⚙ <u>Học sinh</u> <small class="lvNow"></small></button>
+        <div class="lvPop" hidden>${room ? '<p>Học sinh làm câu nào</p><span class="lvG" role="group" aria-label="Học sinh làm câu nào"><button type="button" class="chip" data-g="0" title="Đưa cả lớp về câu đang chiếu và chuyển câu theo thầy">🎯 Bám câu chiếu</button><button type="button" class="chip" data-g="1" title="Mỗi em tự chọn câu trong đề, không bị kéo theo">🗺 Tự làm trong đề</button></span>' : ""}
+          <p>Học sinh được phép</p><span class="lvG">${FLAGS.filter(([k]) => room || k !== "l").map(([k, t]) => `<button type="button" class="chip" data-f="${k}">${t}</button>`).join("")}</span>
+          ${room ? '<button type="button" class="btn" data-a="sum">🏁 Tổng kết</button>' : ""}</div></footer>`;
     document.body.append(o); document.body.classList.add("lvLive"); try { o.requestFullscreen?.().catch(() => {}); } catch {}
     const url = () => room ? home() + room.code : home() + `x-${f.id}-${st.c}-${(st.k ? 1 : 0) + (st.a ? 2 : 0) + (st.s ? 4 : 0)}-${qs.map(q => q.no.toString(36)).join(".")}`;
     const set = p => { Object.assign(st, p); if (room) net.send({ t: "set", p }) || A.toast("Đang mất mạng: sẽ gửi khi nối lại."); paint(); };
@@ -133,6 +134,7 @@
       $('[data-a="prev"]', o).disabled = !st.c; $('[data-a="next"]', o).disabled = st.c === qs.length - 1;
       for (const b of o.querySelectorAll("[data-f]")) { b.classList.toggle("on", !!st[b.dataset.f]); b.setAttribute("aria-pressed", !!st[b.dataset.f]); }
       $('[data-a="ans"]', o).classList.toggle("on", seeAns); $('[data-a="stat"]', o)?.classList.toggle("on", seeStat); $('[data-a="who"]', o)?.classList.toggle("on", seeWho); for (const b of o.querySelectorAll("[data-g]")) { const y = +b.dataset.g === (st.g ? 1 : 0); b.classList.toggle("on", y); b.setAttribute("aria-pressed", y); } solve(card, q, f, seeAns ? { s: 1 } : null);
+      o.classList.toggle("mini", seeStat || seeWho); $(".lvNow", o).textContent = (room ? st.g ? "🗺" : "🎯" : "") + [["k", "✔"], ["a", "🔑"], ["s", "📖"], ["l", "🔒"]].filter(([k]) => st[k]).map(x => x[1]).join(""); // mã QR thu nhỏ khi xem thống kê, theo dõi
       const u = url(); if (u !== qrOf) { qrOf = u; $(".lvQr", o).innerHTML = A.qrSvg(u); }
       if (room) stats();
     };
@@ -167,11 +169,13 @@
     const step = n => { const c = st.c + n; if (c >= 0 && c < qs.length) set({ c }); };
     const key = e => { if (e.target.closest?.("input,textarea,select,dialog,.draft") || document.querySelector("dialog[open]")) return; if (["ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); step(1); } if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); step(-1); } };
     document.addEventListener("keydown", key); $("select", o).onchange = e => { set({ c: +e.target.value }); e.target.blur(); };
+    const pop = on => { $(".lvPop", o).hidden = !on; $(".lvSet2", o).setAttribute("aria-expanded", on); };
     o.onclick = e => {
+      if (!e.target.closest(".lvPop,.lvSet2,dialog")) pop(false);
       const b = e.target.closest("[data-a],[data-f],[data-g]"); if (!b) return; const a = b.dataset.a;
       if (b.dataset.g) { set({ g: +b.dataset.g }); return A.toast(st.g ? "Học sinh được tự chọn câu trong đề." : "Đã đưa cả lớp về câu đang chiếu."); }
       if (b.dataset.f) return set({ [b.dataset.f]: st[b.dataset.f] ? 0 : 1 });
-      if (a === "next") step(1); if (a === "prev") step(-1); if (a === "x") close(); if (a === "sum") summary();
+      if (a === "next") step(1); if (a === "prev") step(-1); if (a === "x") close(); if (a === "sum") { pop(false); summary(); } if (a === "set") pop($(".lvPop", o).hidden);
       if (a === "read") { const i = st.c, q = qs[i]; A.readQ({ q, btn: b, no: partNo(qs, i), cl: q.cl && qs[i - 1]?.cl !== q.cl ? q.clSrc : "", next: i < qs.length - 1 ? () => { step(1); $('[data-a="read"]', o).click(); } : null }); }
       if (a === "ans") { seeAns = !seeAns; paint(); } if (a === "stat") { seeStat = !seeStat; paint(); } if (a === "who") { seeWho = !seeWho; if (seeWho) o.classList.remove("noS"); paint(); }
       if (a === "side") o.classList.toggle("noS"); if (a === "big") o.classList.toggle("bigQr");

@@ -354,6 +354,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["193", "28/12/2026", ["ADMIN chiếu trực tiếp: thanh nút dưới gom còn một hàng, quyền của học sinh nằm trong nút ⚙ Học sinh; mã QR tự thu nhỏ khi xem thống kê, theo dõi để thấy đủ cả lớp"]],
     ["192", "28/12/2026", ["Bài tập: trong mỗi dạng, câu xếp theo thứ tự Trắc nghiệm, Đúng sai, Trả lời ngắn, Tự luận; câu cùng dạng gom về một chỗ. Link đã giao và bài làm dở vẫn giữ đúng câu"]],
     ["191", "28/12/2026", ["ADMIN: kế hoạch bài dạy có bảng hai cột việc của GV – việc của HS theo từng bước, xem rõ cả trên điện thoại", "Kế hoạch Toán 10, Toán 11 học kì 2 soạn lại theo mẫu mới: đủ thời lượng từng tiết, đồ thị vẽ lại, công thức trình bày rõ"]],
     ["190", "27/12/2026", ["ADMIN: kế hoạch bài dạy tự chuẩn hóa khi mở và khi lưu: đủ và đúng thứ tự I. Mục tiêu, II. Thiết bị, III. Tiến trình; phần soạn trùng chuyển xuống mục Phương án dạy khác", "44 kế hoạch có thêm bài tập ôn ở nhà theo từng tiết, bấm vào là mở đúng câu"]],
@@ -4002,8 +4003,8 @@ QUY TẮC:
   const loadExport = () => window.LHMExport ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=5"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ xuất đề.")); document.head.append(s); });
   const loadSlide = () => window.LHMSlide ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/slide.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ làm slide.")); document.head.append(s); });
   /* chiếu trực tiếp (assets/live.js) */
-  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=5"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
-  const liveApi = () => ({ view, esc, toast, store, fnv, coll, loadDoc, defTitle, byId: id => S.byId.get(id), myName: () => student() ? vipState.name : "", TYPE_NAME, SEC_NAME, questionHTML, clusterBox, typeset, drawFigures, tlnOk, tlnPaint, dsScore, qrSvg, loadQr, loadExport, jobAdd, jobDel, readQ,
+  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=6"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
+  const liveApi = () => ({ noOf, byShown, view, esc, toast, store, fnv, coll, loadDoc, defTitle, byId: id => S.byId.get(id), myName: () => student() ? vipState.name : "", TYPE_NAME, SEC_NAME, questionHTML, clusterBox, typeset, drawFigures, tlnOk, tlnPaint, dsScore, qrSvg, loadQr, loadExport, jobAdd, jobDel, readQ,
     reveal: (c, q, f) => { S.forceKey = S.forceSol = true; try { showSolution(c, q, f); } finally { S.forceKey = S.forceSol = false; } } });
   async function pageLive(token) { setNav("de"); await loadLive(); await window.LHMLive.student(liveApi(), token.split("/")[0]); }
   const slideApi = () => ({ files: () => files().filter(vipFor), countQ, lessonName, loadDoc, rich, clusterBox, typeset, drawFigures, resolveImg, refUrl, loadH2I, loadExport, slugify, toast, parseTex: t => markClusters(LX.parseDoc(t)).filter(n => n.t === "q").map((n, i) => (n.q.no ??= i + 1, n.q)) });
