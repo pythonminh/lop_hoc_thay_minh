@@ -362,6 +362,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["202", "28/12/2026", ["Vật lí 12 Bài 4 (Nhiệt dung riêng), dạng Tính toán nhiệt lượng: thay các câu lặp ý bằng 18 câu mới có lời giải"]],
     ["201", "28/12/2026", ["Vật lí 12: chuyển dạng Tính toán nhiệt lượng vật thu vào hoặc tỏa ra từ Bài 22 về Bài 4 (Nhiệt dung riêng)"]],
     ["200", "28/12/2026", ["Vật lí 12 Bài 21 đến Bài 25 (Vật lí hạt nhân): thay các câu lặp ý bằng 140 câu mới có lời giải, mỗi bài 28 câu"]],
     ["199", "28/12/2026", ["Sửa 10 câu sai đáp án, số liệu hoặc kiến thức ở Vật lí 12 và Toán 11", "Vật lí 12 Bài 20 (Bài tập về từ trường): thay bằng 28 câu mới có lời giải"]],
