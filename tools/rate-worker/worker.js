@@ -7,6 +7,9 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS flags (f TEXT NOT NULL, q TEXT NOT NULL, st TEXT NOT NULL, who TEXT, at INTEGER NOT NULL, PRIMARY KEY (f, q))`,
   // bài đang làm: d máy (băm), k lượt làm, n tên, vip tên do máy chủ VIP xác nhận, g nhóm, m thi / luyen, t tên đề, s bắt đầu, e hết giờ, a từng câu (JSON), done đã nộp, sc điểm, la lúc chọn câu gần nhất, u lúc báo gần nhất
   `CREATE TABLE IF NOT EXISTS watch (d TEXT NOT NULL, k TEXT NOT NULL, f TEXT NOT NULL, n TEXT, vip INTEGER NOT NULL DEFAULT 0, g TEXT, m TEXT NOT NULL, t TEXT, s INTEGER NOT NULL, e INTEGER, a TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0, sc REAL, la INTEGER NOT NULL, u INTEGER NOT NULL, PRIMARY KEY (d, k))`,
+  // lượt làm giữ lâu để thống kê đề được làm nhiều nhất: không tên, không câu trả lời; d máy (băm như watch), k lượt, f đề, m thi / luyen, vip, g nhóm, s bắt đầu, u lúc báo gần nhất, n số câu đã làm (lớn nhất), done đã nộp
+  `CREATE TABLE IF NOT EXISTS lam (d TEXT NOT NULL, k TEXT NOT NULL, f TEXT NOT NULL, m TEXT NOT NULL, vip INTEGER NOT NULL DEFAULT 0, g TEXT, s INTEGER NOT NULL, u INTEGER NOT NULL, n INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (d, k))`,
+  `CREATE INDEX IF NOT EXISTS lam_u ON lam(u)`,
 ];
 const KINDS = ["de", "loi", "da"];
 let ready = null;
@@ -15,7 +18,7 @@ const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", 
 const ID = /^[0-9a-f]{6,12}$/;
 const hits = new Map(), WIN = 10 * 60e3, LIMIT = 600; // cả lớp có thể chung một mạng nên để rộng
 const wrong = new Map(); // khóa sai theo IP
-const KEEP = 24 * 3600e3, wHits = new Map(), WLIM = 6000; // một lớp 40 em chung mạng, mỗi em 10 giây một lượt
+const KEEP = 24 * 3600e3, KEEP_LAM = 400 * 86400e3, wHits = new Map(), WLIM = 6000; // một lớp 40 em chung mạng, mỗi em 10 giây một lượt
 const text = (s, n) => String(s ?? "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 const span = x => Number.isFinite(x) ? Math.max(0, Math.min(KEEP, Math.round(x))) : 0;
 const cell = c => Array.isArray(c) && ["TN", "DS", "TLN"].includes(c[0]) && [c[1], c[2]].every(n => Number.isInteger(n) && n > 0 && n < 5000) ? [c[0], c[1], c[2], text(c[3], 20), typeof c[4] === "number" && c[4] >= 0 && c[4] <= 1 ? c[4] : null] : null;
@@ -60,12 +63,14 @@ export default {
         const raw = await req.text(); if (raw.length > 40000) return json({ error: "Dữ liệu quá lớn" }, 413);
         let b; try { b = JSON.parse(raw); } catch { b = null; }
         if (!b || !/^[0-9a-f]{32}$/.test(b.d) || !ID.test(b.k) || !ID.test(b.f) || !["thi", "luyen"].includes(b.m) || !Array.isArray(b.a) || b.a.length > 600) return json({ error: "Dữ liệu sai" }, 400);
-        const a = JSON.stringify(b.a.map(cell).filter(Boolean)); await ensure(env); const d = await sha("lhm-lam:" + b.d);
+        const cells = b.a.map(cell).filter(Boolean), a = JSON.stringify(cells), na = cells.filter(c => c[3]).length; await ensure(env); const d = await sha("lhm-lam:" + b.d);
         const old = await env.DB.prepare("SELECT n, vip, g FROM watch WHERE d=? AND k=?").bind(d, b.k).first(), v = old?.vip ? { n: old.n, g: old.g } : await vipName(req, env);
         // đã nộp rồi thì bản « đang làm » tới muộn không mở lại bài thi; luyện tập làm lại thì được
         await env.DB.prepare(`INSERT INTO watch(d,k,f,n,vip,g,m,t,s,e,a,done,sc,la,u) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(d,k) DO UPDATE SET n=excluded.n, vip=excluded.vip, g=excluded.g, t=excluded.t, s=excluded.s, e=excluded.e, la=CASE WHEN watch.a<>excluded.a THEN excluded.u ELSE watch.la END, a=excluded.a, done=excluded.done, sc=excluded.sc, u=excluded.u WHERE NOT (watch.m='thi' AND watch.done=1 AND excluded.done=0)`)
           .bind(d, b.k, b.f, v ? v.n : text(b.n, 40), v ? 1 : 0, v?.g || null, b.m, text(b.t, 160), now - span(b.el), b.m === "thi" && Number.isFinite(b.left) ? now + span(b.left) : null, a, b.done ? 1 : 0, b.done && typeof b.sc === "number" && b.sc >= 0 && b.sc <= 10 ? b.sc : null, now, now).run();
-        if (Math.random() < .01) await env.DB.prepare("DELETE FROM watch WHERE u<?").bind(now - KEEP).run();
+        await env.DB.prepare(`INSERT INTO lam(d,k,f,m,vip,g,s,u,n,done) VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(d,k) DO UPDATE SET vip=excluded.vip, g=excluded.g, u=excluded.u, n=MAX(lam.n, excluded.n), done=MAX(lam.done, excluded.done)`)
+          .bind(d, b.k, b.f, b.m, v ? 1 : 0, v?.g || null, now - span(b.el), now, na, b.done ? 1 : 0).run();
+        if (Math.random() < .01) await env.DB.batch([env.DB.prepare("DELETE FROM watch WHERE u<?").bind(now - KEEP), env.DB.prepare("DELETE FROM lam WHERE u<?").bind(now - KEEP_LAM)]);
         return json({ ok: true });
       }
       if (p === "/watch" && req.method === "GET") { // ADMIN xem tất cả, trưởng nhóm chỉ xem học viên nhóm mình
@@ -73,6 +78,13 @@ export default {
         const q = w.role === "admin" ? env.DB.prepare("SELECT * FROM watch ORDER BY u DESC LIMIT 400") : env.DB.prepare("SELECT * FROM watch WHERE vip=1 AND g=? ORDER BY u DESC LIMIT 400").bind(w.folder);
         // trả khoảng thời gian thay vì giờ: đồng hồ máy học sinh, máy Thầy lệch nhau cũng không sai
         return json({ role: w.role, items: (await q.all()).results.map(x => ({ id: x.d.slice(0, 12) + x.k, f: x.f, n: x.n || "", vip: !!x.vip, m: x.m, t: x.t || "", a: JSON.parse(x.a), done: !!x.done, sc: x.sc, el: (x.done ? x.u : now) - x.s, left: x.e == null ? null : Math.max(0, x.e - now), ago: now - x.u, idle: now - x.la })) });
+      }
+      if (p === "/lam-top" && req.method === "GET") { // đề được làm nhiều nhất: lượt có làm ít nhất 1 câu hoặc đã nộp; ADMIN xem tất cả, trưởng nhóm chỉ học viên nhóm mình
+        const w = await roleFast(req, env), now = Date.now(), days = Math.max(0, Math.min(400, parseInt(url.searchParams.get("days") || "0", 10) || 0)), from = days ? now - days * 86400e3 : 0; await ensure(env);
+        const mine = w.role === "admin" ? "" : " AND vip=1 AND g=?", arg = w.role === "admin" ? [from] : [from, w.folder];
+        const r = await env.DB.prepare(`SELECT f, COUNT(*) n, COUNT(DISTINCT d) hs, SUM(m='thi') thi, SUM(done) done, SUM(vip) vip, MAX(u) u FROM lam WHERE (n>0 OR done=1) AND u>=?${mine} GROUP BY f ORDER BY n DESC, hs DESC, u DESC LIMIT 500`).bind(...arg).all();
+        const all = await env.DB.prepare(`SELECT MIN(s) s, COUNT(*) n, COUNT(DISTINCT d) hs FROM lam WHERE (n>0 OR done=1) AND u>=?${mine}`).bind(...arg).first();
+        return json({ role: w.role, days, since: all?.s == null ? null : now - all.s, total: all?.n || 0, hs: all?.hs || 0, items: r.results.map(x => ({ f: x.f, n: x.n, hs: x.hs, thi: x.thi || 0, done: x.done || 0, vip: x.vip || 0, ago: now - x.u })) });
       }
       if ((p === "/rate" || p === "/err") && req.method === "POST") {
         if (!allow.includes(o)) return json({ error: "Không được phép" }, 403);
