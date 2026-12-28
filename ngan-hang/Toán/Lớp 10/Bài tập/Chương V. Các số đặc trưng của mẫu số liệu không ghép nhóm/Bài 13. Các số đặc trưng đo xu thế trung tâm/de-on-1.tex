@@ -1,0 +1,591 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+% Bài: Bài 13. Các số đặc trưng đo xu thế trung tâm
+% Số câu: 24
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Tính mốt của mẫu số liệu}
+% ID: T10C5B13-ON1001-TN
+%[Số trung bình, tứ phân vị và mốt của mẫu số liệu]%[0D5Y3-3]%[0D6N3-5]
+Cho mẫu số liệu $23$; $41$; $71$; $29$; $48$; $45$; $72$; $41$.
+Mốt của mẫu số liệu trên là
+\choice
+{$M_o = 23$}
+{$M_o = 45$}
+{\True $M_o = 41$}
+{$M_o = 46$}
+\loigiai{
+Giá trị $41$ xuất hiện $2$ lần, nhiều hơn các giá trị khác, nên mẫu có mốt là $M_o = 41$.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Tính số trung bình}
+% ID: T10C5B13-ON1002-TN
+Cho mẫu số liệu: $1;\ 2;\ 4;\ 5;\ 9;\ 10;\ 11$\\
+Số trung bình cộng của mẫu số liệu trên là:
+\choice
+{$5$}
+{$5{,}5$}
+{\True $6$}
+{$6{,}5$}
+\loigiai{
+Số trung bình cộng là $\overline{x}=\dfrac{1+2+4+5+9+10+11}{7}=6$.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Tính số trung vị}
+% ID: T10C5B13-ON1003-TN
+Cho mẫu số liệu như sau:  ${9; 22; 31; 17; 13; 10; 31; 23; 9; 28; 21; 25}$. Tìm trung vị của mẫu số liệu đã cho.
+\choice
+{$\frac{239}{12}$}
+{\True $\frac{43}{2}$}
+{$\frac{49}{4}$}
+{$\frac{8939}{144}$}
+\loigiai{
+Sắp xếp mẫu số liệu theo thứ tự không giảm:
+\[9; 9; 10; 13; 17; 21; 22; 23; 25; 28; 31; 31.\]
+
+Số giá trị là $n=12$ (chẵn) nên trung vị là trung bình cộng của hai giá trị ở giữa: $\dfrac{21+22}{2}=21{,}5$.
+
+Vậy kết quả là $\dfrac{43}{2}$.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Tính số trung vị}
+% ID: T10C5B13-ON1004-TN
+Cho mẫu số liệu như sau: ${12; 9; 13; 10; 12; 8; 12; 13; 10}$. Tìm trung vị của mẫu số liệu đã cho.
+\choice
+{\True $12$}
+{$10$}
+{$11$}
+{$\frac{26}{9}$}
+\loigiai{
+Sắp xếp mẫu số liệu theo thứ tự không giảm:
+\[8; 9; 10; 10; 12; 12; 12; 13; 13.\]
+
+Số giá trị là $n=9$ (lẻ) nên trung vị là giá trị ở chính giữa: $12$.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Tìm tứ phân vị}
+% ID: T10C5B13-ON1005-TN
+%[Tứ phân vị, Dữ liệu mẫu lẻ]%[0D5Y3-2]%[0D6H3-4]
+Cho mẫu số liệu $5$; $13$; $5$; $7$; $10$; $2$; $3$.
+Tứ phân vị thứ ba của mẫu là
+\choice
+{$7$}
+{\True $10$}
+{$8$}
+{$9$}
+\loigiai{
+Sắp xếp dữ liệu theo thứ tự không giảm $2$; $3$; $5$; $5$; $7$; $10$; $13$.\\
+Cỡ mẫu $n=7$ (lẻ) nên $Q_2=5$.\\
+Nửa trên $7$; $10$; $13$ $\Rightarrow Q_3=10$.\\
+Vậy $Q_3=10$.
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Tính số trung bình}
+% ID: T10C5B13-ON1006-TN
+%[Thống kê]%[0D5B3-3]%[0D6H3-2]
+\immini{Kết quả bài kiểm tra giữa kì của $40$ học sinh lớp $10A$ được biểu diễn bằng biểu đồ như hình bên.
+	Điểm trung bình của lớp $10A$ là
+	\choice[2]
+	{$8{,}2$}
+	{$8{,}3$}
+	{\True $8{,}35$}
+	{$8{,}4$}
+}{\begin{tikzpicture}[line join=round, line cap=round, >=stealth,font=\footnotesize, scale=0.9,yscale=0.5]
+	\draw[->] (0,0)--(7,0)node[below]{Điểm};
+	\draw[->] (0,0)--(0,9)node[right]{Số học sinh};
+	\def\cot(#1)(#2){
+		\draw[fill=blue!50] (#1-0.2,0)--(#1-0.2,#2)--(#1+0.2,#2)--(#1+0.2,0);
+	}
+	\cot(1)(0.5)
+	\cot(2)(2)
+	\cot(3)(2.5)
+	\cot(4)(4)
+	\cot(5)(7)
+	\cot(6)(4)
+	\foreach \y/\val in{1/2,2/4,3/6,4/8,5/10,6/12,7/14,8/16}{
+		\draw[green!50!black] (0,\y) node[left,blue]{\val}--(7,\y);
+	}
+	\foreach \x/\val in{1/5,2/6,3/7,4/8,5/9,6/10}{
+		\path (\x,0)node[below,blue]{\val};
+	}
+	\path (0,0) node[below left]{$O$};
+\end{tikzpicture}
+}
+\loigiai{
+Trung bình điểm số học sinh lớp $10A$ là
+$$\overline{x}=\dfrac{5\cdot 1+6\cdot 4+7\cdot 5+8\cdot 8+9\cdot 14+10\cdot 8}{1+4+5+8+14+8}=8{,}35.$$
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Tính số trung bình}
+% ID: T10C5B13-ON1007-TN
+Bạn An đạt được điểm môn Toán như sau: điểm hệ số $1:7;9;8;8;8$, điểm hệ số $2:7;8;8$, điểm thi học kỳ (hệ số $3$): $8$. Điểm trung bình môn Toán của An là
+\choice
+{$\approx8{,}1$}
+{$\approx7{,}6$}
+{\True $\approx7{,}9$}
+{$\approx7{,}7$}
+\loigiai{
+Điểm trung bình môn toán của An là: $\dfrac{7+9+8+8+8+7\cdot2+8\cdot2+8\cdot2+8\cdot3}{1+1+1+1+1+2+2+2+3}=\dfrac{55}{7}\simeq7{,}9$.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Tìm tứ phân vị}
+% ID: T10C5B13-ON1008-TN
+Cho mẫu số liệu như sau: ${18; 31; 26; 22; 19; 32; 18; 30; 34; 22; 22; 32; 15}$. Tính tứ phân vị thứ nhất $Q_1$ của mẫu số liệu đã cho.
+\choice
+{$24{,}69$}
+{$31{,}5$}
+{$22$}
+{\True $18{,}5$}
+\loigiai{
+Sắp xếp mẫu số liệu theo thứ tự không giảm:
+\[15; 18; 18; 19; 22; 22; 22; 26; 30; 31; 32; 32; 34.\]
+
+Số giá trị là $n=13$ (lẻ) nên trung vị $Q_2$ là giá trị ở chính giữa: $22$.
+
+Nửa dưới của mẫu (không kể $Q_2$ nếu $n$ lẻ): $15; 18; 18; 19; 22; 22$.
+
+Số giá trị là $n=6$ (chẵn) nên $Q_1$ (trung vị của nửa dưới) là trung bình cộng của hai giá trị ở giữa: $\dfrac{18+19}{2}=18{,}5$.
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Tìm tứ phân vị}
+% ID: T10C5B13-ON1009-TN
+Cho mẫu số liệu như sau: ${25; 22; 29; 26; 23; 25; 28; 21; 25; 29; 29; 26}$. Tính tứ phân vị thứ ba $Q_3$ của mẫu số liệu đã cho.
+\choice
+{$25{,}67$}
+{\True $28{,}5$}
+{$24$}
+{$25{,}5$}
+\loigiai{
+Sắp xếp mẫu số liệu theo thứ tự không giảm:
+\[21; 22; 23; 25; 25; 25; 26; 26; 28; 29; 29; 29.\]
+
+Số giá trị là $n=12$ (chẵn) nên trung vị $Q_2$ là trung bình cộng của hai giá trị ở giữa: $\dfrac{25+26}{2}=25{,}5$.
+
+Nửa trên của mẫu (không kể $Q_2$ nếu $n$ lẻ): $26; 26; 28; 29; 29; 29$.
+
+Số giá trị là $n=6$ (chẵn) nên $Q_3$ (trung vị của nửa trên) là trung bình cộng của hai giá trị ở giữa: $\dfrac{28+29}{2}=28{,}5$.
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Tính mốt của mẫu số liệu}
+% ID: T10C5B13-ON1010-TN
+%[Số trung bình, tứ phân vị và mốt của mẫu số liệu]%[0D5Y3-3]%[0D6N3-5]
+Cho mẫu số liệu $12$; $32$; $93$; $78$; $24$; $12$; $54$; $66$; $78$.
+Các giá trị mốt của mẫu số liệu là
+\choice
+{$M_o = 12$}
+{$M_o = 78$}
+{$M_o = 54$}
+{\True $M_o = 12$ và $M_o = 78$}
+\loigiai{
+Giá trị $12$ và $78$ đều xuất hiện hai lần, nhiều hơn các giá trị khác,
+nên mẫu có hai mốt là $M_o = 12$ và $M_o = 78$.
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Tính số trung vị}
+% ID: T10C5B13-ON1011-TN
+Có 100 học sinh tham dự kì thi học sinh giỏi Hóa (thang điểm 20). Kết quả như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Điểm & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 \\ \hline
+Tần số & 1 & 1 & 3 & 5 & 8 & 13 & 19 & 24 & 14 & 10 & 2 \\ \hline
+\end{tabular}
+\end{center}
+Số trung vị là:
+\choice
+{$M_{e}=15$}
+{\True $M_{e}=15{,}50$}
+{$M_{e}=16$}
+{$M_{e}=16{,}5$}
+\loigiai{
+Ta thấy N=100 chẵn nên số trung vị là: $M_{e}=\dfrac{15+16}{2}=15{,}5$.
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Tính số trung bình}
+% ID: T10C5B13-ON1012-TN
+%[0D6N3-2]
+Một cửa hàng bán xe đạp thống kê số xe bán được hàng tháng trong năm $2021$ ở bảng sau
+\begin{center}
+\renewcommand{\tabcolsep}{4mm}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Tháng & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$ \\
+\hline
+Số xe & $10$ & $8$ & $7$ & $5$ & $8$ & $22$ & $28$ & $25$ & $10$ & $10$ & $9$ & $7$ \\
+\hline
+\end{tabular}
+\end{center}
+Hỏi trung bình mỗi tháng trong năm $2021$ cửa hàng bán được khoảng bao nhiêu xe đạp?
+\choice
+{$10{,}25$ xe}
+{$11{,}5$ xe}
+{$12$ xe}
+{\True $12{,}4$ xe}
+\loigiai{
+Tổng số xe bán trong năm là
+\[
+10+8+7+5+8+22+28+25+10+10+9+7=149.
+\]
+Số xe trung bình mỗi tháng là
+\[
+\dfrac{149}{12}\approx 12{,}4 \text{ (xe)}.
+\]
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Tổng hợp các số đặc trưng đo xu thế trung tâm, chọn số đại diện}
+% ID: T10C5B13-ON1013-DS
+Cho mẫu số liệu sau: $6;5;6;7;8;4;6;5;4$. Khi đó:
+\choiceTF
+{\True Số trung bình: $\overline{x}\approx5{,}67$}
+{\True Trung vị là $M_{e}=6$}
+{Tứ phân vị thứ nhất là $Q_{1}=4$}
+{Mốt: $M_{o}=5$}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Số trung bình: $\overline{x}=\dfrac{51}{9}\approx5{,}67$.
+\itemch Đúng. Kích thước mẫu là 9 (lẻ) nên trung vị là $M_{e}=6$.
+\itemch Sai. Tứ phân vị thứ nhất là $Q_{1}=\dfrac{1}{2}(4+5)=4{,}5$.
+\itemch Sai. Sắp xếp mẫu: $4;4;5;5;6;6;6;7;8$. Mốt: $M_{o}=6$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Tổng hợp các số đặc trưng đo xu thế trung tâm, chọn số đại diện}
+% ID: T10C5B13-ON1014-DS
+Tập đoàn $X$ có 24 công ty. Thống kê cuối năm cho biết doanh thu (đơn vị triệu đồng) của 24 công ty con như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$35\,432$ & $14\,215$ & $24\,436$ & $13\,978$ & $45\,713$ & $16\,323$ & $37\,488$ & $13\,458$ \\ \hline
+$57\,754$ & $53\,345$ & $80\,234$ & $117\,245$ & $74\,506$ & $86\,851$ & $47\,678$ & $611\,298$ \\ \hline
+$19\,397$ & $48\,644$ & $8\,324$ & $9\,599$ & $94\,338$ & $45\,390$ & $37\,492$ & $811\,854$ \\ \hline
+\end{tabular}
+\end{center}
+Khi đó:
+\choiceTF
+{Doanh thu thấp nhất là $9\,599$}
+{\True Doanh thu lớn nhất là $811\,854$}
+{\True Số trung bình của mẫu số liệu trên khoảng $100\,208$}
+{\True Số trung vị là $45\,551{,}5$}
+\loigiai{
+Sắp xếp lại mẫu số liệu trên theo thứ tự tăng dần từ trái qua phải, từ trên xuống
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$8\,324$ & $9\,599$ & $13\,458$ & $13\,978$ & $14\,215$ & $16\,323$ & $19\,397$ & $24\,436$ \\ \hline
+$35\,432$ & $37\,488$ & $37\,492$ & $45\,390$ & $45\,713$ & $47\,678$ & $48\,644$ & $53\,345$ \\ \hline
+$57\,754$ & $74\,506$ & $80\,234$ & $86\,851$ & $94\,338$ & $117\,245$ & $611\,298$ & $811\,854$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{itemchoice}
+\itemch Sai. Doanh thu thấp nhất là $8\,324$.
+\itemch Đúng. Doanh thu lớn nhất là $811\,854$.
+\itemch Đúng. Số trung bình của mẫu số liệu trên khoảng $100\,208$.
+\itemch Đúng. Số trung vị là $45\,551{,}5$.\\
+Nhận xét: Vì giá trị trung bình lớn hơn giá trị trung vị rất nhiều, điều đó thể hiện mẫu có một số giá trị bất thường. Vì vậy, số trung vị làm đại diện mẫu sẽ tốt hơn.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Tổng hợp các số đặc trưng đo xu thế trung tâm, chọn số đại diện}
+% ID: T10C5B13-ON1015-DS
+Thống kê chiều cao (đơn vị cm) của nhóm 15 bạn nam lớp 10 cho kết quả như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+162 & 157 & 170 & 165 & 166 & 157 & 159 & 164 & 172 & 155 & 156 & 156 & 180 & 165 & 155 \\ \hline
+\end{tabular}
+\end{center}
+Khi đó:
+\choiceTF
+{Chiều cao thấp nhất là 156}
+{\True $Q_{2}=162$}
+{$Q_{1}=157$}
+{$Q_{3}=170$}
+\loigiai{
+Sắp xếp số liệu theo thứ tự tăng dần ta được:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+155 & 155 & 156 & 156 & 157 & 157 & 159 & 162 & 164 & 165 & 165 & 166 & 170 & 172 & 180 \\ \hline
+\end{tabular}
+\end{center}
+\begin{itemchoice}
+\itemch Sai. Chiều cao thấp nhất là 155.
+\itemch Đúng. Có 15 giá trị nên số trung vị là số ở vị trí thứ $8:Q_{2}=162$.
+\itemch Sai. Nửa số liệu bên trái $Q_{2}$ là:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+155 & 155 & 156 & 156 & 157 & 157 & 159 \\ \hline
+\end{tabular}
+\end{center}
+Ta tìm được trung vị $Q_{1}=156$.
+\itemch Sai. Nửa số liệu bên phải $Q_{2}$ là:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+164 & 165 & 165 & 166 & 170 & 172 & 180 \\ \hline
+\end{tabular}
+\end{center}
+Ta tìm được trung vị $Q_{3}=166$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Tổng hợp các số đặc trưng đo xu thế trung tâm, chọn số đại diện}
+% ID: T10C5B13-ON1016-DS
+Số giờ học thêm ngoài trường học của 30 học sinh được thống kê như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+2 & 2 & 1 & 3 & 5 & 6 & 5 & 7 & 6 & 6 & 7 & 8 & 7 & 7 & 6 \\ \hline
+6 & 7 & 6 & 4 & 6 & 0 & 8 & 6 & 7 & 0 & 0 & 4 & 6 & 8 & 7 \\ \hline
+\end{tabular}
+\end{center}
+Khi đó:
+\choiceTF
+{\True Số giờ học thêm ngoài trường học của 30 học sinh lớn nhất là 8}
+{\True Số trung bình là $5{,}1$}
+{$Q_{1}=3$}
+{\True $Q_{2}=6$}
+\loigiai{
+Sắp xếp lại mẫu dữ liệu theo thứ tự tăng dần ta được:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+0 & 0 & 0 & 1 & 2 & 2 & 3 & 4 & 4 & 5 & 5 & 6 & 6 & 6 & 6 \\ \hline
+6 & 6 & 6 & 6 & 6 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 8 & 8 & 8 \\ \hline
+\end{tabular}
+\end{center}
+\begin{itemchoice}
+\itemch Đúng.
+\itemch Đúng. Số trung bình là $5{,}1$. Điều này nói lên rằng trung bình một học sinh sử dụng\\
+$5{,}1$ giờ cho việc học thêm ngoài trường.
+\itemch Sai. Số trung vị của nửa bên trái $Q_{2}$ là $Q_{1}=4$.
+\itemch Đúng. Số trung vị $Q_{2}=6$.\\
+Ta có hình ảnh về sự phân bố như sau:
+\begin{center}
+\includegraphics[width=9.7cm]{images/C5B13_image368.png}
+\end{center}
+Nhìn vào hình ảnh phân bố ta có thể khẳng định phần lớn học sinh sử dụng khoảng 6 đến 7 giờ cho việc học ngoài trường.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{bt}
+\dangbt{Tính mốt của mẫu số liệu}
+% ID: T10C5B13-ON1017-TLN
+Thời gian (đơn vị giờ) dành cho hoạt động thể thao trong tuần của một số học sinh được thống kê như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+0 & 0 & 1 & 2 & 1 & 2 & 5 & 6 & 2 & 4 \\ \hline
+\end{tabular}
+\end{center}
+Tính mốt của mẫu số liệu trên.
+\shortans[oly]{2}
+\loigiai{
+
+Vì số học sinh dành 2 giờ mỗi tuần cho hoạt động thể thao là lớn nhất (3 học sinh) nên mốt là $2$.
+}
+\end{bt}
+
+% ===== Câu 18 =====
+\begin{bt}
+\dangbt{Tìm tứ phân vị}
+% ID: T10C5B13-ON1018-TLN
+Mẫu số liệu thống kê số cân nặng (đơn vị: ki-lô-gam) tăng thêm của 7 trẻ sơ sinh trong ba tháng đầu tiên như sau:
+\[0{,}9;\ 1{,}0;\ 1{,}1;\ 1{,}14;\ 1{,}18;\ 1{,}2;\ 1{,}3\]
+Tứ phân vị thứ ba của mẫu số liệu trên là bao nhiêu?
+\shortans[oly]{1{,}2}
+\loigiai{
+Mẫu số liệu trên đã được sắp xếp theo thứ tự không giảm.\\
+Trung vị của mẫu số liệu trên là $1{,}14$.\\
+Trung vị của dãy $0{,}9;\ 1{,}0;\ 1{,}1$ là $1{,}0$.\\
+Trung vị của dãy $1{,}18;\ 1{,}2;\ 1{,}3$ là $1{,}2$.\\
+Vậy $Q_{3}=1{,}2$.
+}
+\end{bt}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Tính số trung vị}
+% ID: T10C5B13-ON1019-TLN
+Trong lĩnh vực công nghệ, bạn Hùng thu thập được dãy số liệu về tốc độ tải dữ liệu (Mbps) tại một điểm đo (đơn vị: Mbps) như sau: ${32; \, 48; \, 143; \, 173; \, 118; \, 158; \, 88; \, 177; \, 168}$.
+
+Hãy xác định trung vị của dãy số liệu trên.
+\shortans[4]{143}
+\loigiai{
+Sắp xếp dãy số liệu theo thứ tự không giảm:
+
+${32; \, 48; \, 88; \, 118; \, 143; \, 158; \, 168; \, 173; \, 177}$.
+
+Dãy có $n=9$ giá trị nên trung vị là giá trị đứng giữa dãy:
+
+$Me=143$ (Mbps).
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Tính số trung bình}
+% ID: T10C5B13-ON1020-TLN
+Trong lĩnh vực khoa học, bạn Lam thu thập được dãy số liệu về thời gian phản ứng trong thí nghiệm (ms) đo qua các lần thử như sau: $249, 283, 232, 300, 308, 271, 192, 297, 248, 318$.
+
+Hãy tính số trung bình của dãy số liệu trên (kết quả làm tròn đến hàng đơn vị).
+\shortans[4]{270}
+\loigiai{
+Dãy số liệu có $n=10$ giá trị.
+
+Tổng các giá trị là:
+
+$S=249+283+232+300+308+271+192+297+248+318=2698$.
+
+Số trung bình của dãy là:
+
+$\overline{x}=\dfrac{S}{n}=\dfrac{2698}{10}\approx 270$ (ms).
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{bt}
+\dangbt{Tính số trung bình}
+% ID: T10C5B13-ON1021-TLN
+Bảng điểm kiểm tra học kì 1 môn Toán của lớp $10\ A$ có 30 học sinh được cho như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+9 & 9 & $8{,}5$ & 7 & 7 & 4 & 5 & 6 & 6 & 9 & 4 & 5 & $7{,}5$ & $6{,}5$ & 6 \\ \hline
+$8{,}5$ & 5 & 5 & 8 & 7 & 7 & 5 & 5 & 6 & 6 & 8 & 9 & 5 & 7 & 4 \\ \hline
+\end{tabular}
+\end{center}
+Tính điểm trung bình của lớp $10\ A$.
+\shortans[oly]{6{,}5}
+\loigiai{
+Tổng điểm của $30$ học sinh là $195$ nên điểm trung bình của lớp là $\overline{x}=\dfrac{195}{30}=6{,}5$.
+}
+\end{bt}
+
+% ===== Câu 22 =====
+\begin{bt}
+\dangbt{Tính số trung vị}
+% ID: T10C5B13-ON1022-TLN
+Bài thi Tiếng Anh gồm có 100 câu trắc nghiệm, mỗi đáp án chọn đúng được 1 điểm, chọn sai 0 điểm. Kết quả kiểm tra của lớp $10\ A$ được thống kê như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+54 & 67 & 87 & 23 & 54 & 76 & 15 & 64 & 74 & 35 & 65 & 60 & 62 & 50 & 46 \\ \hline
+58 & 61 & 49 & 49 & 58 & 59 & 59 & 79 & 82 & 100 & 95 & 64 & 55 & 38 & 72 \\ \hline
+\end{tabular}
+\end{center}
+Tính số trung vị của mẫu số liệu trên.
+\shortans[oly]{59{,}5}
+\loigiai{
+Sắp xếp lại mẫu số liệu trên theo thứ tự tăng dân từ trái qua phải, từ hàng trên xuống hàng dưới, ta được:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+15 & 23 & 35 & 38 & 46 & 49 & 49 & 50 & 54 & 54 & 55 & 58 & 58 & 59 & 59 \\ \hline
+60 & 61 & 62 & 64 & 64 & 65 & 67 & 72 & 74 & 76 & 79 & 82 & 87 & 95 & 100 \\ \hline
+\end{tabular}
+\end{center}
+Số trung vị sẽ là trung bình cộng của hai số ở vị trí thứ 15 và 16: $M_{e}=\dfrac{59+60}{2}=59{,}5$.
+}
+\end{bt}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+\dangbt{Tìm tứ phân vị}
+% ID: T10C5B13-ON1023-TL
+Tìm tứ phân vị và mốt của các mẫu số liệu sau:
+\begin{enumerate}[a)]
+\item $23;41;71;29;48;45;72;41$
+\item $12;32;93;78;24;12;54;66;78$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Cỡ mẫu là n = 8.\\
+Sắp xếp các số liệu theo thứ tự không giảm ta được:\\
+23; 29; 41; 41; 45; 48; 71; 72.\\
+Vì cỡ mẫu là số chẵn nên tứ phân vị thứ hai là $Q_{2}=\dfrac{41+45}{2}=43$\\
+Tứ phân vị thứ nhất là trung vị của mẫu: 23; 29; 41; 41. Do đó, $Q_{1}=\dfrac{29+41}{2}=35$\\
+Tứ phân vị thứ ba là trung vị của mẫu: 45; 48; 71; 72. Do đó, $Q_{3}=\dfrac{48+71}{2}=59{,}5$\\
+Giá trị 41 có tần số lớn nhất (là 2), nên mốt của mẫu là $M_{o}$ = 41.
+\item Cỡ mẫu là n = 9.\\
+Sắp xếp các số liệu theo thứ tự không giảm, ta được:\\
+12; 12; 24; 32; 54; 66; 78; 78; 93.\\
+Vì cỡ mẫu là số lẻ nên tứ phân vị thứ hai là $Q_{2}=54$\\
+Tứ phân vị thứ nhất là trung vị của mẫu: 12; 12; 24; 32. Do đó, $Q_{1}=\dfrac{12+24}{2}=18$\\
+Tứ phân vị thứ ba là trung vị của mẫu: 66; 78; 78; 93. Do đó, $Q_{3}=\dfrac{78+78}{2}=78$\\
+Các giá trị 12 và 78 đều có tần số lớn nhất nên mốt của mẫu là 12 và 78.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+\dangbt{Tính số trung vị}
+% ID: T10C5B13-ON1024-TL
+Một công ty nhỏ gồm $1$ giám đốc và $5$ nhân viên, thu nhập mỗi tháng của giám đốc là $20$ triệu đồng, của mỗi nhân viên là $4$ triệu đồng. Tìm trung vị của mẫu số liệu về lương của giám đốc và nhân viên công ty. Trung vị thay đổi thế nào nếu lương giám đốc tăng lên $50$ triệu đồng?
+\loigiai{
+Sắp xếp số liệu theo thứ tự không giảm: $4;\ 4;\ 4;\ 4;\ 4;\ 20$.
+
+Cỡ mẫu $n=6$ nên trung vị là trung bình cộng của hai số liệu thứ ba và thứ tư: $M_{e}=\dfrac{4+4}{2}=4$ (triệu đồng).
+
+Nếu lương giám đốc là $50$ triệu đồng thì hai số liệu chính giữa vẫn là $4$ và $4$ nên trung vị không đổi, trong khi số trung bình tăng lên. Trung vị không bị ảnh hưởng bởi giá trị bất thường.
+}
+\end{bt}

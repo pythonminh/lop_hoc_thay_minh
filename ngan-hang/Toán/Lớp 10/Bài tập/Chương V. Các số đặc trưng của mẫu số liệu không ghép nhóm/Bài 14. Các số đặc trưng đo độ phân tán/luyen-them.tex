@@ -1,0 +1,2029 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+% Bài: Bài 14. Các số đặc trưng đo độ phân tán
+% Số câu: 74
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT001-TN
+Vào đợt nghỉ hè vừa rồi, mỗi ngày bạn Thành đều học thêm một số từ vựng tiếng Anh mới. Số lượng từ vựng mới bạn Thành học mỗi ngày được biểu diễn ở biểu đồ cột như hình dưới.
+
+Tính phương sai của mẫu số liệu.
+\begin{center}
+
+    \begin{tikzpicture}[y=0.3cm,x=0.8cm]
+        %\draw[color=gray!50,line width=1.5pt]  (-1,-2.4)--(14.6,-2.4)--(14.6,6.5)--(-1,6.5)--cycle ;
+        \foreach \i  in {2,4,...,10}
+        {
+            \draw (0,\i) node[left]{$\i$};
+            \draw (-0.1,\i)--(0.1,\i) ;
+            \draw[gray!40] (0.5,\i)--(11.5,\i);
+        }
+
+        \foreach \x/\y/\z in {2/9/7,4/10/4,6/13/10,8/16/7,10/17/6}
+        {
+            \draw ({\x},0) node[below]{$\y$};
+            \draw ({\x},{\z}) node[above]{$\z$};
+        }
+        \draw [->] (0,0)--(11.5,0) node[below right]{Số từ mới};
+        \draw [->] (0,0)--(0,11) node[above]{\text{Số ngày}};
+        \draw [pattern=north east lines]  (1.6,0)--(1.6,7)--(2.4,7)--(2.4,0)--cycle
+        (3.6,0)--(3.6,4)--(4.4,4)--(4.4,0)--cycle
+        (5.6,0)--(5.6,10)--(6.4,10)--(6.4,0)--cycle
+         (7.6,0)--(7.6,7)--(8.4,7)--(8.4,0)--cycle
+         (9.6,0)--(9.6,6)--(10.4,6)--(10.4,0)--cycle   ;
+        %[pattern=north east lines]
+    \end{tikzpicture}
+
+\end{center}
+\choice
+{$9{,}4$}
+{$10{,}0$}
+{$9{,}5$}
+{\True $9{,}0$}
+\loigiai{
+Số trung bình là $\overline{x}= \dfrac{7\cdot 9+4\cdot 10+10\cdot 13+7\cdot 16+6\cdot 17}{7+4+10+7+6} \approx 13{,}1$
+
+ Phương sai $s^{2}= \dfrac{7\cdot (9-13{,}1)^{2}+4\cdot (10-13{,}1)^{2}+10\cdot (13-13{,}1)^{2}+7\cdot (16-13{,}1)^{2}+6\cdot (17-13{,}1)^{2}}{7+4+10+7+6} \approx 9{,}0$
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT002-TN
+Vào đợt nghỉ hè vừa rồi, mỗi ngày bạn Minh đều học thêm một số từ vựng tiếng Anh mới. Số lượng từ vựng mới bạn Minh học mỗi ngày được biểu diễn ở biểu đồ cột như hình dưới.
+
+Tính phương sai của mẫu số liệu.
+\begin{center}
+
+    \begin{tikzpicture}[y=0.3cm,x=0.8cm]
+        %\draw[color=gray!50,line width=1.5pt]  (-1,-2.4)--(14.6,-2.4)--(14.6,6.5)--(-1,6.5)--cycle ;
+        \foreach \i  in {2,4,...,14}
+        {
+            \draw (0,\i) node[left]{$\i$};
+            \draw (-0.1,\i)--(0.1,\i) ;
+            \draw[gray!40] (0.5,\i)--(11.5,\i);
+        }
+
+        \foreach \x/\y/\z in {2/6/10,4/7/7,6/8/10,8/11/12,10/20/6}
+        {
+            \draw ({\x},0) node[below]{$\y$};
+            \draw ({\x},{\z}) node[above]{$\z$};
+        }
+        \draw [->] (0,0)--(11.5,0) node[below right]{Số từ mới};
+        \draw [->] (0,0)--(0,15) node[above]{\text{Số ngày}};
+        \draw [pattern=north east lines]  (1.6,0)--(1.6,10)--(2.4,10)--(2.4,0)--cycle
+        (3.6,0)--(3.6,7)--(4.4,7)--(4.4,0)--cycle
+        (5.6,0)--(5.6,10)--(6.4,10)--(6.4,0)--cycle
+         (7.6,0)--(7.6,12)--(8.4,12)--(8.4,0)--cycle
+         (9.6,0)--(9.6,6)--(10.4,6)--(10.4,0)--cycle   ;
+        %[pattern=north east lines]
+    \end{tikzpicture}
+
+\end{center}
+\choice
+{$20{,}4$}
+{$19{,}9$}
+{\True $19{,}4$}
+{$19{,}8$}
+\loigiai{
+Số trung bình là $\overline{x}= \dfrac{10\cdot 6+7\cdot 7+10\cdot 8+12\cdot 11+6\cdot 20}{10+7+10+12+6} \approx 9{,}8$
+
+ Phương sai $s^{2}= \dfrac{10\cdot (6-9{,}8)^{2}+7\cdot (7-9{,}8)^{2}+10\cdot (8-9{,}8)^{2}+12\cdot (11-9{,}8)^{2}+6\cdot (20-9{,}8)^{2}}{10+7+10+12+6} \approx 19{,}4$
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT003-TN
+Vào đợt nghỉ hè vừa rồi, mỗi ngày bạn Lam đều học thêm một số từ vựng tiếng Anh mới. Số lượng từ vựng mới bạn Lam học mỗi ngày được biểu diễn ở biểu đồ cột như hình dưới.
+
+Tính phương sai của mẫu số liệu.
+\begin{center}
+
+    \begin{tikzpicture}[y=0.3cm,x=0.8cm]
+        %\draw[color=gray!50,line width=1.5pt]  (-1,-2.4)--(14.6,-2.4)--(14.6,6.5)--(-1,6.5)--cycle ;
+        \foreach \i  in {2,4,...,16}
+        {
+            \draw (0,\i) node[left]{$\i$};
+            \draw (-0.1,\i)--(0.1,\i) ;
+            \draw[gray!40] (0.5,\i)--(11.5,\i);
+        }
+
+        \foreach \x/\y/\z in {2/9/12,4/10/14,6/14/13,8/16/12,10/17/16}
+        {
+            \draw ({\x},0) node[below]{$\y$};
+            \draw ({\x},{\z}) node[above]{$\z$};
+        }
+        \draw [->] (0,0)--(11.5,0) node[below right]{Số từ mới};
+        \draw [->] (0,0)--(0,17) node[above]{\text{Số ngày}};
+        \draw [pattern=north east lines]  (1.6,0)--(1.6,12)--(2.4,12)--(2.4,0)--cycle
+        (3.6,0)--(3.6,14)--(4.4,14)--(4.4,0)--cycle
+        (5.6,0)--(5.6,13)--(6.4,13)--(6.4,0)--cycle
+         (7.6,0)--(7.6,12)--(8.4,12)--(8.4,0)--cycle
+         (9.6,0)--(9.6,16)--(10.4,16)--(10.4,0)--cycle   ;
+        %[pattern=north east lines]
+    \end{tikzpicture}
+
+\end{center}
+\choice
+{$9{,}3$}
+{$11{,}3$}
+{$10{,}8$}
+{\True $10{,}3$}
+\loigiai{
+Số trung bình là $\overline{x}= \dfrac{12\cdot 9+14\cdot 10+13\cdot 14+12\cdot 16+16\cdot 17}{12+14+13+12+16} \approx 13{,}3$
+
+ Phương sai $s^{2}= \dfrac{12\cdot (9-13{,}3)^{2}+14\cdot (10-13{,}3)^{2}+13\cdot (14-13{,}3)^{2}+12\cdot (16-13{,}3)^{2}+16\cdot (17-13{,}3)^{2}}{12+14+13+12+16} \approx 10{,}3$
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT004-TN
+Vào đợt nghỉ hè vừa rồi, mỗi ngày bạn Hoàng đều học thêm một số từ vựng tiếng Anh mới. Số lượng từ vựng mới bạn Hoàng học mỗi ngày được biểu diễn ở biểu đồ cột như hình dưới.
+
+Tính phương sai của mẫu số liệu.
+\begin{center}
+
+    \begin{tikzpicture}[y=0.3cm,x=0.8cm]
+        %\draw[color=gray!50,line width=1.5pt]  (-1,-2.4)--(14.6,-2.4)--(14.6,6.5)--(-1,6.5)--cycle ;
+        \foreach \i  in {2,4,...,12}
+        {
+            \draw (0,\i) node[left]{$\i$};
+            \draw (-0.1,\i)--(0.1,\i) ;
+            \draw[gray!40] (0.5,\i)--(11.5,\i);
+        }
+
+        \foreach \x/\y/\z in {2/6/10,4/11/10,6/17/5,8/19/10,10/20/12}
+        {
+            \draw ({\x},0) node[below]{$\y$};
+            \draw ({\x},{\z}) node[above]{$\z$};
+        }
+        \draw [->] (0,0)--(11.5,0) node[below right]{Số từ mới};
+        \draw [->] (0,0)--(0,13) node[above]{\text{Số ngày}};
+        \draw [pattern=north east lines]  (1.6,0)--(1.6,10)--(2.4,10)--(2.4,0)--cycle
+        (3.6,0)--(3.6,10)--(4.4,10)--(4.4,0)--cycle
+        (5.6,0)--(5.6,5)--(6.4,5)--(6.4,0)--cycle
+         (7.6,0)--(7.6,10)--(8.4,10)--(8.4,0)--cycle
+         (9.6,0)--(9.6,12)--(10.4,12)--(10.4,0)--cycle   ;
+        %[pattern=north east lines]
+    \end{tikzpicture}
+
+\end{center}
+\choice
+{\True $30{,}7$}
+{$29{,}7$}
+{$31{,}7$}
+{$31{,}2$}
+\loigiai{
+Số trung bình là $\overline{x}= \dfrac{10\cdot 6+10\cdot 11+5\cdot 17+10\cdot 19+12\cdot 20}{10+10+5+10+12} \approx 14{,}6$
+
+ Phương sai $s^{2}= \dfrac{10\cdot (6-14{,}6)^{2}+10\cdot (11-14{,}6)^{2}+5\cdot (17-14{,}6)^{2}+10\cdot (19-14{,}6)^{2}+12\cdot (20-14{,}6)^{2}}{10+10+5+10+12} \approx 30{,}7$
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT005-TN
+Vào đợt nghỉ hè vừa rồi, mỗi ngày bạn Minh đều học thêm một số từ vựng tiếng Anh mới. Số lượng từ vựng mới bạn Minh học mỗi ngày được biểu diễn ở biểu đồ cột như hình dưới.
+
+Tính phương sai của mẫu số liệu.
+\begin{center}
+
+    \begin{tikzpicture}[y=0.3cm,x=0.8cm]
+        %\draw[color=gray!50,line width=1.5pt]  (-1,-2.4)--(14.6,-2.4)--(14.6,6.5)--(-1,6.5)--cycle ;
+        \foreach \i  in {2,4,...,12}
+        {
+            \draw (0,\i) node[left]{$\i$};
+            \draw (-0.1,\i)--(0.1,\i) ;
+            \draw[gray!40] (0.5,\i)--(11.5,\i);
+        }
+
+        \foreach \x/\y/\z in {2/11/7,4/12/5,6/18/8,8/19/11,10/20/6}
+        {
+            \draw ({\x},0) node[below]{$\y$};
+            \draw ({\x},{\z}) node[above]{$\z$};
+        }
+        \draw [->] (0,0)--(11.5,0) node[below right]{Số từ mới};
+        \draw [->] (0,0)--(0,13) node[above]{\text{Số ngày}};
+        \draw [pattern=north east lines]  (1.6,0)--(1.6,7)--(2.4,7)--(2.4,0)--cycle
+        (3.6,0)--(3.6,5)--(4.4,5)--(4.4,0)--cycle
+        (5.6,0)--(5.6,8)--(6.4,8)--(6.4,0)--cycle
+         (7.6,0)--(7.6,11)--(8.4,11)--(8.4,0)--cycle
+         (9.6,0)--(9.6,6)--(10.4,6)--(10.4,0)--cycle   ;
+        %[pattern=north east lines]
+    \end{tikzpicture}
+
+\end{center}
+\choice
+{$13{,}8$}
+{\True $12{,}8$}
+{$13{,}2$}
+{$13{,}3$}
+\loigiai{
+Số trung bình là $\overline{x}= \dfrac{7\cdot 11+5\cdot 12+8\cdot 18+11\cdot 19+6\cdot 20}{7+5+8+11+6} \approx 16{,}5$
+
+ Phương sai $s^{2}= \dfrac{7\cdot (11-16{,}5)^{2}+5\cdot (12-16{,}5)^{2}+8\cdot (18-16{,}5)^{2}+11\cdot (19-16{,}5)^{2}+6\cdot (20-16{,}5)^{2}}{7+5+8+11+6} \approx 12{,}8$
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT006-TN
+Vào đợt nghỉ hè vừa rồi, mỗi ngày bạn Công đều học thêm một số từ vựng tiếng Anh mới. Số lượng từ vựng mới bạn Công học mỗi ngày được biểu diễn ở biểu đồ cột như hình dưới.
+
+Tính phương sai của mẫu số liệu.
+\begin{center}
+
+    \begin{tikzpicture}[y=0.3cm,x=0.8cm]
+        %\draw[color=gray!50,line width=1.5pt]  (-1,-2.4)--(14.6,-2.4)--(14.6,6.5)--(-1,6.5)--cycle ;
+        \foreach \i  in {2,4,...,12}
+        {
+            \draw (0,\i) node[left]{$\i$};
+            \draw (-0.1,\i)--(0.1,\i) ;
+            \draw[gray!40] (0.5,\i)--(11.5,\i);
+        }
+
+        \foreach \x/\y/\z in {2/6/12,4/8/5,6/10/5,8/15/4,10/19/7}
+        {
+            \draw ({\x},0) node[below]{$\y$};
+            \draw ({\x},{\z}) node[above]{$\z$};
+        }
+        \draw [->] (0,0)--(11.5,0) node[below right]{Số từ mới};
+        \draw [->] (0,0)--(0,13) node[above]{\text{Số ngày}};
+        \draw [pattern=north east lines]  (1.6,0)--(1.6,12)--(2.4,12)--(2.4,0)--cycle
+        (3.6,0)--(3.6,5)--(4.4,5)--(4.4,0)--cycle
+        (5.6,0)--(5.6,5)--(6.4,5)--(6.4,0)--cycle
+         (7.6,0)--(7.6,4)--(8.4,4)--(8.4,0)--cycle
+         (9.6,0)--(9.6,7)--(10.4,7)--(10.4,0)--cycle   ;
+        %[pattern=north east lines]
+    \end{tikzpicture}
+
+\end{center}
+\choice
+{$26{,}6$}
+{\True $26{,}1$}
+{$25{,}1$}
+{$27{,}1$}
+\loigiai{
+Số trung bình là $\overline{x}= \dfrac{12\cdot 6+5\cdot 8+5\cdot 10+4\cdot 15+7\cdot 19}{12+5+5+4+7} \approx 10{,}8$
+
+ Phương sai $s^{2}= \dfrac{12\cdot (6-10{,}8)^{2}+5\cdot (8-10{,}8)^{2}+5\cdot (10-10{,}8)^{2}+4\cdot (15-10{,}8)^{2}+7\cdot (19-10{,}8)^{2}}{12+5+5+4+7} \approx 26{,}1$
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT007-TN
+Vào đợt nghỉ hè vừa rồi, mỗi ngày bạn Hoà đều học thêm một số từ vựng tiếng Anh mới. Số lượng từ vựng mới bạn Hoà học mỗi ngày được biểu diễn ở biểu đồ cột như hình dưới.
+
+Tính phương sai của mẫu số liệu.
+\begin{center}
+
+    \begin{tikzpicture}[y=0.3cm,x=0.8cm]
+        %\draw[color=gray!50,line width=1.5pt]  (-1,-2.4)--(14.6,-2.4)--(14.6,6.5)--(-1,6.5)--cycle ;
+        \foreach \i  in {2,4,...,14}
+        {
+            \draw (0,\i) node[left]{$\i$};
+            \draw (-0.1,\i)--(0.1,\i) ;
+            \draw[gray!40] (0.5,\i)--(11.5,\i);
+        }
+
+        \foreach \x/\y/\z in {2/5/9,4/6/7,6/8/13,8/15/8,10/19/14}
+        {
+            \draw ({\x},0) node[below]{$\y$};
+            \draw ({\x},{\z}) node[above]{$\z$};
+        }
+        \draw [->] (0,0)--(11.5,0) node[below right]{Số từ mới};
+        \draw [->] (0,0)--(0,15) node[above]{\text{Số ngày}};
+        \draw [pattern=north east lines]  (1.6,0)--(1.6,9)--(2.4,9)--(2.4,0)--cycle
+        (3.6,0)--(3.6,7)--(4.4,7)--(4.4,0)--cycle
+        (5.6,0)--(5.6,13)--(6.4,13)--(6.4,0)--cycle
+         (7.6,0)--(7.6,8)--(8.4,8)--(8.4,0)--cycle
+         (9.6,0)--(9.6,14)--(10.4,14)--(10.4,0)--cycle   ;
+        %[pattern=north east lines]
+    \end{tikzpicture}
+
+\end{center}
+\choice
+{\True $32{,}1$}
+{$32{,}5$}
+{$33{,}1$}
+{$31{,}1$}
+\loigiai{
+Số trung bình là $\overline{x}= \dfrac{9\cdot 5+7\cdot 6+13\cdot 8+8\cdot 15+14\cdot 19}{9+7+13+8+14} \approx 11{,}3$
+
+ Phương sai $s^{2}= \dfrac{9\cdot (5-11{,}3)^{2}+7\cdot (6-11{,}3)^{2}+13\cdot (8-11{,}3)^{2}+8\cdot (15-11{,}3)^{2}+14\cdot (19-11{,}3)^{2}}{9+7+13+8+14} \approx 32{,}1$
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT008-TN
+Bạn Lan được cô giáo giao nhiệm vụ thống kê số anh chị em ruột của các bạn trong lớp. Kết quả thu được bạn Lan thống kê bằng bảng dưới đây. Tìm phương sai của mẫu số liệu.
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Số anh chị em ruột & $0$ & 1& $2$ & $3$ & $4$   \\
+\hline
+Số học sinh & $3$ & $ 16$ & $1$ & $3$ & $2$  \\
+\hline
+\end{tabular}
+
+\end{center}
+\choice
+{\True $1{,}2$}
+{$0{,}8$}
+{$1{,}6$}
+{$2{,}2$}
+\loigiai{
+Số trung bình là $\overline{x}= \dfrac{3\cdot 0+ 16\cdot 1+1\cdot 2+3\cdot 3+2\cdot 4  }{3+ 16+1+3+2} \approx 1{,}4$.
+
+Phương sai $s^{2}= \dfrac{3\cdot (0-1{,}4)^{2}+16\cdot (1-1{,}4)^{2}+1\cdot (2-1{,}4)^{2}+3\cdot (3-1{,}4)^{2}+2\cdot (4-1{,}4)^{2}}{3+ 16+1+3+2} \approx 1{,}2$
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT009-TN
+Bạn Hoa được cô giáo giao nhiệm vụ thống kê số anh chị em ruột của các bạn trong lớp. Kết quả thu được bạn Hoa thống kê bằng bảng dưới đây. Tìm phương sai của mẫu số liệu.
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Số anh chị em ruột & $0$ & 1& $2$ & $3$ & $4$   \\
+\hline
+Số học sinh & $1$ & $ 25$ & $5$ & $3$ & $2$  \\
+\hline
+\end{tabular}
+
+\end{center}
+\choice
+{\True $0{,}8$}
+{$1{,}3$}
+{$0{,}4$}
+{$1{,}2$}
+\loigiai{
+Số trung bình là $\overline{x}= \dfrac{1\cdot 0+ 25\cdot 1+5\cdot 2+3\cdot 3+2\cdot 4  }{1+ 25+5+3+2} \approx 1{,}4$.
+
+Phương sai $s^{2}= \dfrac{1\cdot (0-1{,}4)^{2}+25\cdot (1-1{,}4)^{2}+5\cdot (2-1{,}4)^{2}+3\cdot (3-1{,}4)^{2}+2\cdot (4-1{,}4)^{2}}{1+ 25+5+3+2} \approx 0{,}8$
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT010-TN
+Bạn Hiền được cô giáo giao nhiệm vụ thống kê số anh chị em ruột của các bạn trong lớp. Kết quả thu được bạn Hiền thống kê bằng bảng dưới đây. Tìm phương sai của mẫu số liệu.
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Số anh chị em ruột & $0$ & 1& $2$ & $3$ & $4$   \\
+\hline
+Số học sinh & $2$ & $ 22$ & $2$ & $1$ & $2$  \\
+\hline
+\end{tabular}
+
+\end{center}
+\choice
+{$0{,}4$}
+{\True $0{,}8$}
+{$1{,}3$}
+{$1{,}2$}
+\loigiai{
+Số trung bình là $\overline{x}= \dfrac{2\cdot 0+ 22\cdot 1+2\cdot 2+1\cdot 3+2\cdot 4  }{2+ 22+2+1+2} \approx 1{,}3$.
+
+Phương sai $s^{2}= \dfrac{2\cdot (0-1{,}3)^{2}+22\cdot (1-1{,}3)^{2}+2\cdot (2-1{,}3)^{2}+1\cdot (3-1{,}3)^{2}+2\cdot (4-1{,}3)^{2}}{2+ 22+2+1+2} \approx 0{,}8$
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT011-TN
+Bạn Huệ được cô giáo giao nhiệm vụ thống kê số anh chị em ruột của các bạn trong lớp. Kết quả thu được bạn Huệ thống kê bằng bảng dưới đây. Tìm phương sai của mẫu số liệu.
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Số anh chị em ruột & $0$ & 1& $2$ & $3$ & $4$   \\
+\hline
+Số học sinh & $1$ & $ 23$ & $4$ & $1$ & $2$  \\
+\hline
+\end{tabular}
+
+\end{center}
+\choice
+{$1{,}7$}
+{$0{,}3$}
+{\True $0{,}7$}
+{$1{,}1$}
+\loigiai{
+Số trung bình là $\overline{x}= \dfrac{1\cdot 0+ 23\cdot 1+4\cdot 2+1\cdot 3+2\cdot 4  }{1+ 23+4+1+2} \approx 1{,}4$.
+
+Phương sai $s^{2}= \dfrac{1\cdot (0-1{,}4)^{2}+23\cdot (1-1{,}4)^{2}+4\cdot (2-1{,}4)^{2}+1\cdot (3-1{,}4)^{2}+2\cdot (4-1{,}4)^{2}}{1+ 23+4+1+2} \approx 0{,}7$
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT012-TN
+Bạn Cúc được cô giáo giao nhiệm vụ thống kê số anh chị em ruột của các bạn trong lớp. Kết quả thu được bạn Cúc thống kê bằng bảng dưới đây. Tìm phương sai của mẫu số liệu.
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Số anh chị em ruột & $0$ & 1& $2$ & $3$ & $4$   \\
+\hline
+Số học sinh & $4$ & $ 17$ & $5$ & $1$ & $1$  \\
+\hline
+\end{tabular}
+
+\end{center}
+\choice
+{$0{,}3$}
+{\True $0{,}7$}
+{$1{,}1$}
+{$1{,}2$}
+\loigiai{
+Số trung bình là $\overline{x}= \dfrac{4\cdot 0+ 17\cdot 1+5\cdot 2+1\cdot 3+1\cdot 4  }{4+ 17+5+1+1} \approx 1{,}2$.
+
+Phương sai $s^{2}= \dfrac{4\cdot (0-1{,}2)^{2}+17\cdot (1-1{,}2)^{2}+5\cdot (2-1{,}2)^{2}+1\cdot (3-1{,}2)^{2}+1\cdot (4-1{,}2)^{2}}{4+ 17+5+1+1} \approx 0{,}7$
+}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT013-TN
+Nhà trường thống kê điểm thi môn Ngoại ngữ của tất cả học sinh khối $12$ trong kì thi khảo sát chất lượng. Kết quả thống kê bằng bảng dưới đây. Tính phương sai của mẫu số liệu.
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+Điểm số & $4$ & 5& $6$ & $7$ & $8$  & $9$ & $10$ \\
+\hline
+Số học sinh & $2$ & $ 8$ & $68$ & $130$ & $59$ & $1$ & $1$ \\
+\hline
+\end{tabular}
+
+\end{center}
+\choice
+{$0{,}3$}
+{$1{,}7$}
+{\True $0{,}7$}
+{$1{,}2$}
+\loigiai{
+Có $N=2+8+68+130+59+1+1={269}$ học sinh khối $12$ .
+
+Số trung bình là $\overline{x}= \dfrac{2\cdot 4+8\cdot 5+68\cdot 6+130\cdot 7+59\cdot 8+1\cdot 9+1\cdot 10 }{N} \approx 6{,}9$
+
+Phương sai
+
+$s^{2}= \dfrac{2\cdot (4-6{,}9)^{2}+8\cdot (5-6{,}9)^{2}+68\cdot (6-6{,}9)^{2}+130\cdot (7-6{,}9)^{2}+59\cdot (8-6{,}9)^{2}+1\cdot (9-6{,}9)^{2}+1\cdot (10-6{,}9)^{2}}{2+ 8+68+130+59+1+1} \approx 0{,}7$
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT014-TN
+Nhà trường thống kê điểm thi môn Văn của tất cả học sinh khối $11$ trong kì thi khảo sát chất lượng. Kết quả thống kê bằng bảng dưới đây. Tính phương sai của mẫu số liệu.
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+Điểm số & $4$ & 5& $6$ & $7$ & $8$  & $9$ & $10$ \\
+\hline
+Số học sinh & $2$ & $ 25$ & $91$ & $133$ & $65$ & $7$ & $3$ \\
+\hline
+\end{tabular}
+
+\end{center}
+\choice
+{$1{,}4$}
+{$1{,}5$}
+{\True $1{,}0$}
+{$0{,}6$}
+\loigiai{
+Có $N=2+25+91+133+65+7+3={326}$ học sinh khối $11$ .
+
+Số trung bình là $\overline{x}= \dfrac{2\cdot 4+25\cdot 5+91\cdot 6+133\cdot 7+65\cdot 8+7\cdot 9+3\cdot 10 }{N} \approx 6{,}8$
+
+Phương sai
+
+$s^{2}= \dfrac{2\cdot (4-6{,}8)^{2}+25\cdot (5-6{,}8)^{2}+91\cdot (6-6{,}8)^{2}+133\cdot (7-6{,}8)^{2}+65\cdot (8-6{,}8)^{2}+7\cdot (9-6{,}8)^{2}+3\cdot (10-6{,}8)^{2}}{2+ 25+91+133+65+7+3} \approx 1{,}0$
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT015-TN
+Nhà trường thống kê điểm thi môn Toán của tất cả học sinh khối $10$ trong kì thi khảo sát chất lượng. Kết quả thống kê bằng bảng dưới đây. Tính phương sai của mẫu số liệu.
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+Điểm số & $4$ & 5& $6$ & $7$ & $8$  & $9$ & $10$ \\
+\hline
+Số học sinh & $4$ & $ 23$ & $87$ & $135$ & $97$ & $5$ & $2$ \\
+\hline
+\end{tabular}
+
+\end{center}
+\choice
+{$1{,}5$}
+{$1{,}4$}
+{$0{,}6$}
+{\True $1{,}0$}
+\loigiai{
+Có $N=4+23+87+135+97+5+2={353}$ học sinh khối $10$ .
+
+Số trung bình là $\overline{x}= \dfrac{4\cdot 4+23\cdot 5+87\cdot 6+135\cdot 7+97\cdot 8+5\cdot 9+2\cdot 10 }{N} \approx 6{,}9$
+
+Phương sai
+
+$s^{2}= \dfrac{4\cdot (4-6{,}9)^{2}+23\cdot (5-6{,}9)^{2}+87\cdot (6-6{,}9)^{2}+135\cdot (7-6{,}9)^{2}+97\cdot (8-6{,}9)^{2}+5\cdot (9-6{,}9)^{2}+2\cdot (10-6{,}9)^{2}}{4+ 23+87+135+97+5+2} \approx 1{,}0$
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT016-TN
+Nhà trường thống kê điểm thi môn Sử của tất cả học sinh khối $9$ trong kì thi khảo sát chất lượng. Kết quả thống kê bằng bảng dưới đây. Tính phương sai của mẫu số liệu.
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+Điểm số & $4$ & 5& $6$ & $7$ & $8$  & $9$ & $10$ \\
+\hline
+Số học sinh & $3$ & $ 24$ & $36$ & $123$ & $68$ & $8$ & $1$ \\
+\hline
+\end{tabular}
+
+\end{center}
+\choice
+{$0{,}7$}
+{$1{,}6$}
+{$2{,}1$}
+{\True $1{,}0$}
+\loigiai{
+Tổng tần số $N=3+24+36+123+68+8+1=263$.
+
+Số trung bình: \[\overline{x}=\dfrac{3\cdot 4+24\cdot 5+36\cdot 6+123\cdot 7+68\cdot 8+8\cdot 9+1\cdot 10}{263}=\dfrac{1835}{263}\approx 6{,}98.\]
+
+Phương sai: \[s^2=\dfrac{3\cdot 4^2+24\cdot 5^2+36\cdot 6^2+123\cdot 7^2+68\cdot 8^2+8\cdot 9^2+1\cdot 10^2}{263}-\overline{x}^2=\dfrac{13071}{263}-\left(\dfrac{1835}{263}\right)^2\approx 1{,}02.\]
+
+Vậy phương sai là $s^2\approx 1{,}0$.
+}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT017-TN
+Nhà trường thống kê điểm thi môn Địa của tất cả học sinh khối $9$ trong kì thi khảo sát chất lượng. Kết quả thống kê bằng bảng dưới đây. Tính phương sai của mẫu số liệu.
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+Điểm số & $4$ & 5& $6$ & $7$ & $8$  & $9$ & $10$ \\
+\hline
+Số học sinh & $2$ & $ 25$ & $37$ & $131$ & $51$ & $2$ & $3$ \\
+\hline
+\end{tabular}
+
+\end{center}
+\choice
+{$0{,}6$}
+{$1{,}4$}
+{$2{,}0$}
+{\True $0{,}9$}
+\loigiai{
+Tổng tần số $N=2+25+37+131+51+2+3=251$.
+
+Số trung bình: \[\overline{x}=\dfrac{2\cdot 4+25\cdot 5+37\cdot 6+131\cdot 7+51\cdot 8+2\cdot 9+3\cdot 10}{251}=\dfrac{1728}{251}\approx 6{,}88.\]
+
+Phương sai: \[s^2=\dfrac{2\cdot 4^2+25\cdot 5^2+37\cdot 6^2+131\cdot 7^2+51\cdot 8^2+2\cdot 9^2+3\cdot 10^2}{251}-\overline{x}^2=\dfrac{12134}{251}-\left(\dfrac{1728}{251}\right)^2\approx 0{,}95.\]
+
+Vậy phương sai là $s^2\approx 0{,}9$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT018-TN
+Nhà trường thống kê điểm thi môn Hoá của tất cả học sinh khối $12$ trong kì thi khảo sát chất lượng. Kết quả thống kê bằng bảng dưới đây. Tính phương sai của mẫu số liệu.
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+Điểm số & $4$ & 5& $6$ & $7$ & $8$  & $9$ & $10$ \\
+\hline
+Số học sinh & $2$ & $ 23$ & $100$ & $128$ & $100$ & $7$ & $3$ \\
+\hline
+\end{tabular}
+
+\end{center}
+\choice
+{$0{,}6$}
+{\True $1{,}0$}
+{$1{,}5$}
+{$1{,}4$}
+\loigiai{
+Có $N=2+23+100+128+100+7+3={363}$ học sinh khối $12$ .
+
+Số trung bình là $\overline{x}= \dfrac{2\cdot 4+23\cdot 5+100\cdot 6+128\cdot 7+100\cdot 8+7\cdot 9+3\cdot 10 }{N} \approx 6{,}9$
+
+Phương sai
+
+$s^{2}= \dfrac{2\cdot (4-6{,}9)^{2}+23\cdot (5-6{,}9)^{2}+100\cdot (6-6{,}9)^{2}+128\cdot (7-6{,}9)^{2}+100\cdot (8-6{,}9)^{2}+7\cdot (9-6{,}9)^{2}+3\cdot (10-6{,}9)^{2}}{2+ 23+100+128+100+7+3} \approx 1{,}0$
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Tìm giá trị bất thường của mẫu số liệu}
+% ID: T10C5B14-LT019-DS
+Cho mẫu số liệu ${20; 18; 20; 20; 18; 18; 20; 19; 20; 20; 20; 20}$ . Xét tính đúng-sai của các khẳng định sau (các kết quả làm tròn đến hàng phần mười):
+\choiceTF
+{Số trung vị của mẫu số liệu là ${20{,}4}$ }
+{\True  Tứ phân vị thứ nhất là 18,5 }
+{Khoảng tứ phân vị của mẫu số liệu là $\Delta_Q=2{,}5$ }
+{\True  Số $14{,}8$ nằm ngoài đoạn $[Q_1-1{,}5\Delta_Q;Q_3+1{,}5\Delta_Q]$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Sắp xếp theo thứ tự không giảm: $18; 18; 18; 19; 20; 20; 20; 20; 20; 20; 20; 20$. Cỡ mẫu $n=12$ nên trung vị là $\dfrac{20+20}{2}=20$
+\itemch Đúng. Nửa số liệu bên trái trung vị là $18; 18; 18; 19; 20; 20$ nên $Q_1=18{,}5$
+\itemch Sai. $\Delta_Q=Q_3-Q_1=20-18{,}5=1{,}5$
+\itemch Đúng. $Q_1-1{,}5\Delta_Q=16{,}25$ và $Q_3+1{,}5\Delta_Q=22{,}25$, số $14{,}8$ nằm ngoài đoạn $[16{,}25;22{,}25]$
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Tìm giá trị bất thường của mẫu số liệu}
+% ID: T10C5B14-LT020-DS
+Cho mẫu số liệu ${22; 19; 20; 22; 18; 20; 20; 22; 17}$ . Xét tính đúng-sai của các khẳng định sau (các kết quả làm tròn đến hàng phần mười):
+\choiceTF
+{Số trung vị của mẫu số liệu là ${20{,}5}$ }
+{\True  Tứ phân vị thứ ba là 22,0 }
+{Khoảng tứ phân vị của mẫu số liệu là $\Delta_Q=5{,}4$ }
+{Số $12{,}4$ thuộc đoạn $[Q_1-1{,}5\Delta_Q;Q_3+1{,}5\Delta_Q]$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Sắp xếp theo thứ tự không giảm: $17; 18; 19; 20; 20; 20; 22; 22; 22$. Cỡ mẫu $n=9$ nên trung vị là $20$
+\itemch Đúng. Nửa số liệu bên phải trung vị là $20; 22; 22; 22$ nên $Q_3=22$
+\itemch Sai. $\Delta_Q=Q_3-Q_1=22-18{,}5=3{,}5$
+\itemch Sai. $Q_1-1{,}5\Delta_Q=13{,}25$ và $Q_3+1{,}5\Delta_Q=27{,}25$, số $12{,}4$ nằm ngoài đoạn $[13{,}25;27{,}25]$
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+\dangbt{Tìm giá trị bất thường của mẫu số liệu}
+% ID: T10C5B14-LT021-DS
+Cho mẫu số liệu ${6; 4; 6; 6; 4; 4; 6; 5; 6; 6; 6}$ . Xét tính đúng-sai của các khẳng định sau (các kết quả làm tròn đến hàng phần mười):
+\choiceTF
+{Số trung vị của mẫu số liệu là ${6{,}5}$ }
+{Tứ phân vị thứ ba là 6,1 }
+{Khoảng tứ phân vị của mẫu số liệu là $\Delta_Q=2{,}8$ }
+{Số $9{,}5$ thuộc đoạn $[Q_1-1{,}5\Delta_Q;Q_3+1{,}5\Delta_Q]$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Sắp xếp theo thứ tự không giảm: $4; 4; 4; 5; 6; 6; 6; 6; 6; 6; 6$. Cỡ mẫu $n=11$ nên trung vị là $6$
+\itemch Sai. Nửa số liệu bên phải trung vị là $6; 6; 6; 6; 6$ nên $Q_3=6$
+\itemch Sai. $\Delta_Q=Q_3-Q_1=6-4=2$
+\itemch Sai. $Q_1-1{,}5\Delta_Q=1$ và $Q_3+1{,}5\Delta_Q=9$, số $9{,}5$ nằm ngoài đoạn $[1;9]$
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Tìm giá trị bất thường của mẫu số liệu}
+% ID: T10C5B14-LT022-DS
+Cho mẫu số liệu ${17; 18; 17; 17; 17; 18; 17; 17; 17; 18; 17; 17}$ . Xét tính đúng-sai của các khẳng định sau (các kết quả làm tròn đến hàng phần mười):
+\choiceTF
+{\True  Số trung vị của mẫu số liệu là ${17{,}0}$ }
+{Tứ phân vị thứ nhất là 17,1 }
+{\True  Khoảng tứ phân vị của mẫu số liệu là $\Delta_Q=0{,}5$ }
+{\True  Số $16{,}8$ thuộc đoạn $[Q_1-1{,}5\Delta_Q;Q_3+1{,}5\Delta_Q]$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Sắp xếp theo thứ tự không giảm: $17; 17; 17; 17; 17; 17; 17; 17; 17; 18; 18; 18$. Cỡ mẫu $n=12$ nên trung vị là $\dfrac{17+17}{2}=17$
+\itemch Sai. Nửa số liệu bên trái trung vị là $17; 17; 17; 17; 17; 17$ nên $Q_1=17$
+\itemch Đúng. $\Delta_Q=Q_3-Q_1=17{,}5-17=0{,}5$
+\itemch Đúng. $Q_1-1{,}5\Delta_Q=16{,}25$ và $Q_3+1{,}5\Delta_Q=18{,}25$, số $16{,}8$ thuộc đoạn $[16{,}25;18{,}25]$
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 23 =====
+\begin{ex}
+\dangbt{Tìm giá trị bất thường của mẫu số liệu}
+% ID: T10C5B14-LT023-DS
+Cho mẫu số liệu ${14; 15; 12; 14; 14; 15; 12; 12; 14; 13; 14}$ . Xét tính đúng-sai của các khẳng định sau (các kết quả làm tròn đến hàng phần mười):
+\choiceTF
+{Số trung vị của mẫu số liệu là ${15{,}0}$ }
+{Tứ phân vị thứ nhất là 13,2 }
+{Khoảng tứ phân vị của mẫu số liệu là $\Delta_Q=2{,}4$ }
+{\True  Số $15{,}7$ thuộc đoạn $[Q_1-1{,}5\Delta_Q;Q_3+1{,}5\Delta_Q]$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Sắp xếp theo thứ tự không giảm: $12; 12; 12; 13; 14; 14; 14; 14; 14; 15; 15$. Cỡ mẫu $n=11$ nên trung vị là $14$
+\itemch Sai. Nửa số liệu bên trái trung vị là $12; 12; 12; 13; 14$ nên $Q_1=12$
+\itemch Sai. $\Delta_Q=Q_3-Q_1=14-12=2$
+\itemch Đúng. $Q_1-1{,}5\Delta_Q=9$ và $Q_3+1{,}5\Delta_Q=17$, số $15{,}7$ thuộc đoạn $[9;17]$
+\end{itemchoice}
+}\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 24 =====
+\begin{ex}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT024-TLN
+Trong lĩnh vực sinh học, bạn Lam thu thập được dãy số liệu về chiều cao cây non (cm) trong thí nghiệm sinh học như sau: ${32, 22, 11, 43, 33, 42, 36}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{20}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${11, 22, 32, 33, 36, 42, 43}$.
+
+Dãy có $n=7$ giá trị.
+
+Nửa dưới: $(11, 22, 32)$ nên $Q_1=22$.
+
+Nửa trên: $(36, 42, 43)$ nên $Q_3=42$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=42-22=20$ (cm).
+}
+\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT025-TLN
+Trong lĩnh vực vận tải, bạn Vinh thu thập được dãy số liệu về thời gian di chuyển (phút) của một tuyến xe như sau: ${77, 94, 31, 38, 72, 99, 91}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{56}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${31, 38, 72, 77, 91, 94, 99}$.
+
+Dãy có $n=7$ giá trị.
+
+Nửa dưới: $(31, 38, 72)$ nên $Q_1=38$.
+
+Nửa trên: $(91, 94, 99)$ nên $Q_3=94$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=94-38=56$ (phút).
+}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT026-TLN
+Trong lĩnh vực giáo dục, bạn Hùng thu thập được dãy số liệu về điểm kiểm tra (thang 10) của một nhóm học sinh như sau: ${10, 6, 10, 8, 8, 9, 5, 8, 7}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{3}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${5, 6, 7, 8, 8, 8, 9, 10, 10}$.
+
+Dãy có $n=9$ giá trị.
+
+Nửa dưới: $(5, 6, 7, 8)$ nên $Q_1=6{,}5$.
+
+Nửa trên: $(8, 9, 10, 10)$ nên $Q_3=9{,}5$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=9{,}5-6{,}5=3$ (điểm).
+}
+\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT027-TLN
+Trong lĩnh vực khoa học, bạn Quân thu thập được dãy số liệu về thời gian phản ứng (ms) trong một thí nghiệm như sau: ${262, 282, 225, 251, 198, 258, 210, 187}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{56}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${187, 198, 210, 225, 251, 258, 262, 282}$.
+
+Dãy có $n=8$ giá trị.
+
+Nửa dưới: $(187, 198, 210, 225)$ nên $Q_1=204{,}0$.
+
+Nửa trên: $(251, 258, 262, 282)$ nên $Q_3=260{,}0$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=260{,}0-204{,}0=56$ (ms).
+}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT028-TLN
+Trong lĩnh vực công nghệ, bạn Tuấn thu thập được dãy số liệu về tốc độ tải dữ liệu (Mbps) tại một điểm đo như sau: ${77, 150, 142, 37, 95, 35, 162, 59, 117, 169}$.
+
+Hãy tính khoảng tứ phân vị $I=Q_3-Q_1$ của dãy số liệu trên.
+\shortans[4]{91}
+\loigiai{
+Sắp xếp dãy theo thứ tự không giảm:
+
+${35, 37, 59, 77, 95, 117, 142, 150, 162, 169}$.
+
+Dãy có $n=10$ giá trị.
+
+Nửa dưới: $(35, 37, 59, 77, 95)$ nên $Q_1=59$.
+
+Nửa trên: $(117, 142, 150, 162, 169)$ nên $Q_3=150$.
+
+Vậy khoảng tứ phân vị:
+
+$I=Q_3-Q_1=150-59=91$ (Mbps).
+}
+\end{ex}
+
+% ===== Câu 29 =====
+\begin{ex}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT029-TLN
+Cho mẫu số liệu ${18; 15; 19; 16; 18; 14; 18; 19; 16; 15; 19; 19}$. Tính khoảng tứ phân vị của mẫu số liệu (các kết quả làm tròn đến hàng phần mười):
+\shortans[4]{3,5}
+\loigiai{
+Sắp xếp dãy số liệu ta được: ${14, 15, 15, 16, 16, 18, 18, 18, 19, 19, 19, 19}$.
+
+Tứ phân vị thứ nhất là $Q_1=15{,}5$.
+
+Tứ phân vị thứ ba là $Q_3=19{,}0$.
+
+Khoảng tứ phân vị của mẫu số liệu là: $\Delta_Q=19{,}0-15{,}5=3{,}5$.
+}
+\end{ex}
+
+% ===== Câu 30 =====
+\begin{ex}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT030-TLN
+Trong lĩnh vực y tế, bạn Vinh thu thập được bảng số liệu về huyết áp tâm thu của bệnh nhân (đơn vị: mmHg) như sau:
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+Huyết áp & $108$ & $113$ & $118$ & $123$ & $128$ & $138$ \\
+\hline
+Tần số & $10$ & $6$ & $8$ & $5$ & $10$ & $3$ \\
+\hline
+\end{tabular}
+
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{15}
+\loigiai{
+Tổng tần số $N=10+6+8+5+10+3=42$.
+
+Tần số tích lũy ứng với các giá trị $108; 113; 118; 123; 128; 138$ lần lượt là $10; 16; 24; 29; 39; 42$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $21$ ($m=21$ giá trị, lẻ) nên $Q_1$ (trung vị của nửa dưới) là giá trị thứ $11$, bằng $113$.
+
+Nhóm gồm các giá trị thứ $22$ đến thứ $42$ ($m=21$ giá trị, lẻ) nên $Q_3$ (trung vị của nửa trên) là giá trị thứ $32$, bằng $128$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=128-113=15.\]
+}
+\end{ex}
+
+% ===== Câu 31 =====
+\begin{ex}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT031-TLN
+Trong lĩnh vực y tế, bạn Hải thu thập được bảng số liệu về huyết áp tâm thu của bệnh nhân (đơn vị: mmHg) như sau:
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Huyết áp & $121$ & $126$ & $136$ & $146$ & $156$ \\
+\hline
+Tần số & $6$ & $5$ & $3$ & $3$ & $6$ \\
+\hline
+\end{tabular}
+
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{35}
+\loigiai{
+Tổng tần số $N=6+5+3+3+6=23$.
+
+Tần số tích lũy ứng với các giá trị $121; 126; 136; 146; 156$ lần lượt là $6; 11; 14; 17; 23$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $11$ ($m=11$ giá trị, lẻ) nên $Q_1$ (trung vị của nửa dưới) là giá trị thứ $6$, bằng $121$.
+
+Nhóm gồm các giá trị thứ $13$ đến thứ $23$ ($m=11$ giá trị, lẻ) nên $Q_3$ (trung vị của nửa trên) là giá trị thứ $18$, bằng $156$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=156-121=35.\]
+}
+\end{ex}
+
+% ===== Câu 32 =====
+\begin{ex}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT032-TLN
+Trong lĩnh vực khoa học, bạn Minh thu thập được bảng số liệu về thời gian phản ứng trong thí nghiệm (đơn vị: ms) như sau:
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+Thời gian & $201$ & $216$ & $226$ & $236$ & $241$ & $251$ & $256$ \\
+\hline
+Tần số & $3$ & $9$ & $9$ & $4$ & $3$ & $5$ & $5$ \\
+\hline
+\end{tabular}
+
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{35}
+\loigiai{
+Tổng tần số $N=3+9+9+4+3+5+5=38$.
+
+Tần số tích lũy ứng với các giá trị $201; 216; 226; 236; 241; 251; 256$ lần lượt là $3; 12; 21; 25; 28; 33; 38$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $19$ ($m=19$ giá trị, lẻ) nên $Q_1$ (trung vị của nửa dưới) là giá trị thứ $10$, bằng $216$.
+
+Nhóm gồm các giá trị thứ $20$ đến thứ $38$ ($m=19$ giá trị, lẻ) nên $Q_3$ (trung vị của nửa trên) là giá trị thứ $29$, bằng $251$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=251-216=35.\]
+}
+\end{ex}
+
+% ===== Câu 33 =====
+\begin{ex}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT033-TLN
+Trong lĩnh vực vận tải, bạn Quân thu thập được bảng số liệu về thời gian di chuyển của một tuyến xe (đơn vị: phút) như sau:
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Thời gian & $79$ & $82$ & $87$ & $90$ & $93$ \\
+\hline
+Tần số & $9$ & $6$ & $4$ & $8$ & $7$ \\
+\hline
+\end{tabular}
+
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{11}
+\loigiai{
+Tổng tần số $N=9+6+4+8+7=34$.
+
+Tần số tích lũy ứng với các giá trị $79; 82; 87; 90; 93$ lần lượt là $9; 15; 19; 27; 34$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $17$ ($m=17$ giá trị, lẻ) nên $Q_1$ (trung vị của nửa dưới) là giá trị thứ $9$, bằng $79$.
+
+Nhóm gồm các giá trị thứ $18$ đến thứ $34$ ($m=17$ giá trị, lẻ) nên $Q_3$ (trung vị của nửa trên) là giá trị thứ $26$, bằng $90$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=90-79=11.\]
+}
+\end{ex}
+
+% ===== Câu 34 =====
+\begin{ex}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT034-TLN
+Trong lĩnh vực vận tải, bạn Lam thu thập được bảng số liệu về thời gian di chuyển của một tuyến xe (đơn vị: phút) như sau:
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Thời gian & $42$ & $45$ & $50$ & $53$ & $58$ \\
+\hline
+Tần số & $4$ & $5$ & $3$ & $6$ & $12$ \\
+\hline
+\end{tabular}
+
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{13}
+\loigiai{
+Tổng tần số $N=4+5+3+6+12=30$.
+
+Tần số tích lũy ứng với các giá trị $42; 45; 50; 53; 58$ lần lượt là $4; 9; 12; 18; 30$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $15$ ($m=15$ giá trị, lẻ) nên $Q_1$ (trung vị của nửa dưới) là giá trị thứ $8$, bằng $45$.
+
+Nhóm gồm các giá trị thứ $16$ đến thứ $30$ ($m=15$ giá trị, lẻ) nên $Q_3$ (trung vị của nửa trên) là giá trị thứ $23$, bằng $58$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=58-45=13.\]
+}
+\end{ex}
+
+% ===== Câu 35 =====
+\begin{ex}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT035-TLN
+Trong lĩnh vực giáo dục, bạn Hải thu thập được bảng số liệu về điểm kiểm tra của một nhóm học sinh (đơn vị: điểm) như sau:
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+Điểm số & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ \\
+\hline
+Tần số & $2$ & $11$ & $3$ & $7$ & $6$ & $6$ \\
+\hline
+\end{tabular}
+
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{3}
+\loigiai{
+Tổng tần số $N=2+11+3+7+6+6=35$.
+
+Tần số tích lũy ứng với các giá trị $5; 6; 7; 8; 9; 10$ lần lượt là $2; 13; 16; 23; 29; 35$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $17$ ($m=17$ giá trị, lẻ) nên $Q_1$ (trung vị của nửa dưới) là giá trị thứ $9$, bằng $6$.
+
+Nhóm gồm các giá trị thứ $19$ đến thứ $35$ ($m=17$ giá trị, lẻ) nên $Q_3$ (trung vị của nửa trên) là giá trị thứ $27$, bằng $9$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=9-6=3.\]
+}
+\end{ex}
+
+% ===== Câu 36 =====
+\begin{ex}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT036-TLN
+Trong lĩnh vực nông nghiệp, bạn Minh thu thập được bảng số liệu về năng suất lúa trên các thửa ruộng (đơn vị: tạ/ha) như sau:
+\begin{center}
+
+\centering
+\setlength{\tabcolsep}{12pt} % Tăng khoảng cách giữa các cột
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+Năng suất & $43$ & $46$ & $49$ & $51$ & $54$ & $56$ \\
+\hline
+Tần số & $2$ & $7$ & $10$ & $2$ & $12$ & $7$ \\
+\hline
+\end{tabular}
+
+\end{center}
+Hãy tính khoảng tứ phân vị của bảng số liệu trên.
+\shortans[4]{5}
+\loigiai{
+Tổng tần số $N=2+7+10+2+12+7=40$.
+
+Tần số tích lũy ứng với các giá trị $43; 46; 49; 51; 54; 56$ lần lượt là $2; 9; 19; 21; 33; 40$.
+
+Nhóm gồm các giá trị thứ $1$ đến thứ $20$ ($m=20$ giá trị, chẵn) nên $Q_1$ (trung vị của nửa dưới) là trung bình cộng của giá trị thứ $10$ và thứ $11$: $\dfrac{49+49}{2}=49$.
+
+Nhóm gồm các giá trị thứ $21$ đến thứ $40$ ($m=20$ giá trị, chẵn) nên $Q_3$ (trung vị của nửa trên) là trung bình cộng của giá trị thứ $30$ và thứ $31$: $\dfrac{54+54}{2}=54$.
+
+Khoảng tứ phân vị: \[\Delta_Q=Q_3-Q_1=54-49=5.\]
+}
+\end{ex}
+
+% ===== Câu 37 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT037-TLN
+Trong lĩnh vực y tế, bạn Lam thu thập được dãy số liệu về huyết áp tâm thu (mmHg) của bệnh nhân như sau: ${123; \,  127; \,  167; \,  114; \,  112; \,  122; \,  110; \,  114; \,  115; \,  127}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{15,8}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${110; \,  112; \,  114; \,  114; \,  115; \,  122; \,  123; \,  127; \,  127; \,  167}$.
+
+Dãy có $n=10$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=15{,}8$.
+}
+\end{ex}
+
+% ===== Câu 38 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT038-TLN
+Trong lĩnh vực khoa học, bạn Phúc thu thập được dãy số liệu về thời gian phản ứng (ms) trong một thí nghiệm như sau: ${221; \,  253; \,  205; \,  319; \,  307; \,  236; \,  209; \,  244; \,  195; \,  246}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{39,3}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${195; \,  205; \,  209; \,  221; \,  236; \,  244; \,  246; \,  253; \,  307; \,  319}$.
+
+Dãy có $n=10$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=39{,}3$.
+}
+\end{ex}
+
+% ===== Câu 39 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT039-TLN
+Trong lĩnh vực vận tải, bạn Lam thu thập được dãy số liệu về thời gian di chuyển (phút) của một tuyến xe như sau: ${44; \,  27; \,  83; \,  32; \,  69; \,  69; \,  47; \,  34; \,  63; \,  26}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{19,3}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${26; \,  27; \,  32; \,  34; \,  44; \,  47; \,  63; \,  69; \,  69; \,  83}$.
+
+Dãy có $n=10$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=19{,}3$.
+}
+\end{ex}
+
+% ===== Câu 40 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT040-TLN
+Trong lĩnh vực giáo dục, bạn Vinh thu thập được dãy số liệu về điểm kiểm tra (thang 10) của một nhóm học sinh như sau: ${4; \,  8; \,  8; \,  8; \,  8; \,  10; \,  9; \,  6}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{1,7}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${4; \,  6; \,  8; \,  8; \,  8; \,  8; \,  9; \,  10}$.
+
+Dãy có $n=8$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=1{,}7$.
+}
+\end{ex}
+
+% ===== Câu 41 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT041-TLN
+Trong lĩnh vực y tế, bạn Nam thu thập được dãy số liệu về huyết áp tâm thu (mmHg) của bệnh nhân như sau: ${146; \,  107; \,  130; \,  153; \,  118; \,  142; \,  143}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{15,4}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${107; \,  118; \,  130; \,  142; \,  143; \,  146; \,  153}$.
+
+Dãy có $n=7$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=15{,}4$.
+}
+\end{ex}
+
+% ===== Câu 42 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT042-TLN
+Trong lĩnh vực khoa học, bạn An thu thập được dãy số liệu về thời gian phản ứng (ms) trong một thí nghiệm như sau: ${308; \,  222; \,  186; \,  291; \,  320; \,  315; \,  218; \,  245}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{48,4}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${186; \,  218; \,  222; \,  245; \,  291; \,  308; \,  315; \,  320}$.
+
+Dãy có $n=8$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=48{,}4$.
+}
+\end{ex}
+
+% ===== Câu 43 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT043-TLN
+Cho mẫu số liệu: ${24; 37; 32; 28; 25; 38; 24; 43; 36; 40; 28; 28; 41}$. Tính độ lệch chuẩn của mẫu số liệu (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{6,6}
+\loigiai{
+Số trung bình là:
+
+$\overline{x}=\dfrac{24+37+32+28+25+38+24+43+36+40+28+28+41}{13}=32{,}6$.
+
+Phương sai của mẫu số liệu là:
+
+$S^2=\frac{1}{13}(24^2+37^2+32^2+28^2+25^2+38^2+24^2+43^2+36^2+40^2+28^2+28^2+41^2)-32{,}6^2=43{,}3$.
+
+Độ lệch chuẩn của mẫu số liệu là:
+
+$S=\sqrt{43{,}3}=6{,}6$.
+}
+\end{ex}
+
+% ===== Câu 44 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT044-TLN
+Cho mẫu số liệu: ${23; 36; 45; 31; 27; 24; 45; 37; 23; 42; 35; 39}$. Tính độ lệch chuẩn của mẫu số liệu (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{7,9}
+\loigiai{
+Số trung bình là:
+
+$\overline{x}=\dfrac{23+36+45+31+27+24+45+37+23+42+35+39}{12}=33{,}9$.
+
+Phương sai của mẫu số liệu là:
+
+$S^2=\frac{1}{12}(23^2+36^2+45^2+31^2+27^2+24^2+45^2+37^2+23^2+42^2+35^2+39^2)-33{,}9^2=62{,}1$.
+
+Độ lệch chuẩn của mẫu số liệu là:
+
+$S=\sqrt{62{,}1}=7{,}9$.
+}
+\end{ex}
+
+% ===== Câu 45 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT045-TLN
+Trong lĩnh vực khoa học, bạn An thu thập được dãy số liệu về thời gian phản ứng (ms) trong một thí nghiệm như sau: ${302; \,  263; \,  265; \,  182; \,  200; \,  243; \,  215}$.
+
+Hãy tính phương sai của dãy số liệu trên (kết quả làm tròn đến hàng đơn vị).
+\shortans[4]{1512}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${182; \,  200; \,  215; \,  243; \,  263; \,  265; \,  302}$.
+
+Dãy có $n=7$ giá trị, số trung bình là $\overline{x}=238{,}57$.
+
+Phương sai là:
+
+$S^2=\dfrac{1}{7}\sum (x_i-\overline{x})^2=1512$.
+}
+\end{ex}
+
+% ===== Câu 46 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT046-TLN
+Trong lĩnh vực vận tải, bạn Hùng thu thập được dãy số liệu về thời gian di chuyển (phút) của một tuyến xe như sau: ${53; \,  86; \,  55; \,  90; \,  98; \,  89; \,  59}$.
+
+Hãy tính phương sai của dãy số liệu trên (kết quả làm tròn đến hàng đơn vị).
+\shortans[4]{315}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${53; \,  55; \,  59; \,  86; \,  89; \,  90; \,  98}$.
+
+Dãy có $n=7$ giá trị, số trung bình là $\overline{x}=75{,}71$.
+
+Phương sai là:
+
+$S^2=\dfrac{1}{7}\sum (x_i-\overline{x})^2=315$.
+}
+\end{ex}
+
+% ===== Câu 47 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT047-TLN
+Trong lĩnh vực giáo dục, bạn Minh thu thập được dãy số liệu về điểm kiểm tra (thang 10) của một nhóm học sinh như sau: ${7; \,  6; \,  4; \,  9; \,  7; \,  5; \,  10; \,  7; \,  6}$.
+
+Hãy tính phương sai của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{3,1}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${4; \,  5; \,  6; \,  6; \,  7; \,  7; \,  7; \,  9; \,  10}$.
+
+Dãy có $n=9$ giá trị, số trung bình là $\overline{x}=6{,}78$.
+
+Phương sai là:
+
+$S^2=\dfrac{1}{9}\sum (x_i-\overline{x})^2=3{,}1$.
+}
+\end{ex}
+
+% ===== Câu 48 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT048-TLN
+Trong lĩnh vực khoa học, bạn Lam thu thập được dãy số liệu về thời gian phản ứng (ms) trong một thí nghiệm như sau: ${311; \,  235; \,  268; \,  202; \,  193; \,  218; \,  239; \,  243; \,  206; \,  275}$.
+
+Hãy tính phương sai của dãy số liệu trên (kết quả làm tròn đến hàng đơn vị).
+\shortans[4]{1237}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${193; \,  202; \,  206; \,  218; \,  235; \,  239; \,  243; \,  268; \,  275; \,  311}$.
+
+Dãy có $n=10$ giá trị, số trung bình là $\overline{x}=239{,}0$.
+
+Phương sai là:
+
+$S^2=\dfrac{1}{10}\sum (x_i-\overline{x})^2=1237$.
+}
+\end{ex}
+
+% ===== Câu 49 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT049-TLN
+Trong lĩnh vực y tế, bạn Lam thu thập được dãy số liệu về huyết áp tâm thu (mmHg) của bệnh nhân như sau: ${168; \,  106; \,  102; \,  151; \,  143; \,  161; \,  106}$.
+
+Hãy tính phương sai của dãy số liệu trên (kết quả làm tròn đến hàng đơn vị).
+\shortans[4]{692}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${102; \,  106; \,  106; \,  143; \,  151; \,  161; \,  168}$.
+
+Dãy có $n=7$ giá trị, số trung bình là $\overline{x}=133{,}86$.
+
+Phương sai là:
+
+$S^2=\dfrac{1}{7}\sum (x_i-\overline{x})^2=692$.
+}
+\end{ex}
+
+% ===== Câu 50 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT050-TLN
+Trong lĩnh vực khoa học, bạn Vinh thu thập được dãy số liệu về thời gian phản ứng (ms) trong một thí nghiệm như sau: ${249; \,  289; \,  223; \,  202; \,  186; \,  218; \,  187}$.
+
+Hãy tính phương sai của dãy số liệu trên (kết quả làm tròn đến hàng đơn vị).
+\shortans[4]{1165}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${186; \,  187; \,  202; \,  218; \,  223; \,  249; \,  289}$.
+
+Dãy có $n=7$ giá trị, số trung bình là $\overline{x}=222{,}0$.
+
+Phương sai là:
+
+$S^2=\dfrac{1}{7}\sum (x_i-\overline{x})^2=1165$.
+}
+\end{ex}
+
+% ===== Câu 51 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT051-TLN
+Cho mẫu số liệu: ${25; 33; 29; 26; 25; 29; 29; 22; 26; 21; 20; 30}$. Tính phương sai của mẫu số liệu (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{14,2}
+\loigiai{
+Số trung bình là:
+
+$\overline{x}=\dfrac{25+33+29+26+25+29+29+22+26+21+20+30}{12}=26{,}2$.
+
+Phương sai của mẫu số liệu là:
+
+$S^2=\frac{1}{12}(25^2+33^2+29^2+26^2+25^2+29^2+29^2+22^2+26^2+21^2+20^2+30^2)-26{,}2^2=14{,}2$.
+}
+\end{ex}
+
+% ===== Câu 52 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT052-TLN
+Trong lĩnh vực y tế, bạn Nam thu thập được dãy số liệu về huyết áp tâm thu (mmHg) của bệnh nhân như sau: ${162; \,  132; \,  134; \,  113; \,  98; \,  131; \,  157; \,  142; \,  148; \,  163}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{20,0}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${98; \,  113; \,  131; \,  132; \,  134; \,  142; \,  148; \,  157; \,  162; \,  163}$.
+
+Dãy có $n=10$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=20{,}0$.
+}
+\end{ex}
+
+% ===== Câu 53 =====
+\begin{ex}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT053-TLN
+Trong lĩnh vực vận tải, bạn Minh thu thập được dãy số liệu về thời gian di chuyển (phút) của một tuyến xe như sau: ${70; \,  63; \,  77; \,  64; \,  94; \,  94; \,  43; \,  33; \,  56; \,  92}$.
+
+Hãy tính độ lệch chuẩn của dãy số liệu trên (kết quả làm tròn đến hàng phần mười).
+\shortans[4]{20,1}
+\loigiai{
+Sắp xếp dãy số liệu:
+
+${33; \,  43; \,  56; \,  63; \,  64; \,  70; \,  77; \,  92; \,  94; \,  94}$.
+
+Dãy có $n=10$ giá trị.
+
+Tính phương sai: $S^2=\dfrac{1}{n}\sum (x_i-\overline{x})^2$. Suy ra độ lệch chuẩn: $S=\sqrt{S^2}=20{,}1$.
+}
+\end{ex}
+
+\subsection{Tự luận}
+
+% ===== Câu 54 =====
+\begin{bt}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT054-TL
+Hãy tìm khoảng biến thiên và khoảng tứ phân vị của các mẫu số liệu sau:
+\begin{enumerate}[a)]
+\item $10;13;15;2;10;19;2;5;7$.
+\item $15;19;10;5;9;10;1;2;5;15$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Sắp xếp mẫu số liệu theo thứ tự không giảm, ta được:\\
+$2;2;5;7;10;10;13;15;19$.\\
+Khoảng biến thiên của mẫu số liệu là: $R=19-2=17$\\
+Cỡ mẫu là $n=9$ là số lẻ nên giá trị tứ phân vị thứ hai là: $Q_{2}=10$\\
+Tứ phân vị thứ nhất là trung vị của mẫu: $2;2;5;7$. Do đó $Q_{1}=\dfrac{2+5}{2}=3{,}5$\\
+Tứ phân vị thứ ba là trung vị của mẫu: $10;13;15;19$. Do đó $Q_{3}=\dfrac{13+15}{2}=14$\\
+Khoảng tứ phân vị của mẫu là: $\Delta Q=Q_{3}-Q_{1}=14-3{,}5=10{,}5$.
+\item Sắp xếp mẫu số liệu theo thứ tự không giảm, ta được:
+\[1;2;5;5;9;10;10;15;15;19.\]
+Khoảng biến thiên của mẫu số liệu là: $R=19-1=18$\\
+Cỡ mẫu là $n=10$ là số chẵn nên giá trị tứ phân vị thứ hai là: $Q_{2}=\dfrac{9+10}{2}=9{,}5$\\
+Tứ phân vị thứ nhất là trung vị của mẫu: $1;2;5;5;9$. Do đó $Q_{1}=5$\\
+Tứ phân vị thứ ba là trung vị của mẫu: $10;10;15;15;19$. Do đó $Q_{3}=15$\\
+Khoảng tứ phân vị của mẫu là: $\Delta Q=Q_{3}-Q_{1}=15-5=10$.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 55 =====
+\begin{bt}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT055-TL
+Biểu đồ đoạn thẳng ở hình vẽ biểu diễn tốc độ tăng trưởng GDP của Việt Nam giai đoạn 2012 – 2019.
+\begin{enumerate}[a)]
+\item Viết mẫu số liệu thống kê tốc độ tăng trưởng GDP nhận được từ biểu đồ.
+\item Tìm khoảng biến thiên của mẫu số liệu đó.
+\item Tìm khoảng tứ phân vị của mẫu số liệu đó.
+\begin{center}
+\includegraphics[width=9.0cm]{images/C5B14_image96.png}
+\end{center}
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Dựa vào biểu đồ, ta có mẫu số liệu là:
+\[5{,}25;\ 5{,}42;\ 5{,}98;\ 6{,}68;\ 6{,}21;\ 6{,}81;\ 7{,}08;\ 7{,}02\]
+\item Sắp xếp mẫu số liệu theo thứ tự không giảm, ta có:
+\[5{,}25;\ 5{,}42;\ 5{,}98;\ 6{,}21;\ 6{,}68;\ 6{,}81;\ 7{,}02;\ 7{,}08\]
+Khoảng biến thiên của mẫu số liệu đó là: $R=7{,}08-5{,}25=1{,}83$
+\item Cỡ mẫu là $n=8$ là số chẵn nên giá trị tứ phân vị thứ hai là: $Q_{2}=\dfrac{6{,}21+6{,}68}{2}=6{,}445$\\
+Tứ phân vị thứ nhất là trung vị của mẫu: $5{,}25;\ 5{,}42;\ 5{,}98;\ 6{,}21$. Do đó $Q_{1}=\dfrac{5{,}42+5{,}98}{2}=5{,}7$\\
+Tứ phân vị thứ ba là trung vị của mẫu: $6{,}68;\ 6{,}81;\ 7{,}02;\ 7{,}08$. Do đó $Q_{3}=\dfrac{6{,}81+7{,}02}{2}=6{,}915$\\
+Khoảng tứ phân vị của mẫu là: $\Delta Q=Q_{3}-Q_{1}=6{,}915-5{,}7=1{,}215$.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 56 =====
+\begin{bt}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT056-TL
+Mẫu số liệu sau cho biết chiều cao (đơn vị: cm) của các bạn trong tổ: $163;\ 159;\ 172;\ 167;\ 165;\ 168;\ 170;\ 161$.
+
+Tính khoảng biến thiên của mẫu số liệu này.
+\loigiai{
+Chiều cao thấp nhất, cao nhất tương ứng là $159$ cm và $172$ cm. Do đó khoảng biến thiên là $R=172-159=13$ (cm).
+}
+\end{bt}
+
+% ===== Câu 57 =====
+\begin{bt}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT057-TL
+Mẫu số liệu sau cho biết số ghế trống tại một rạp chiếu phim trong $9$ ngày: $7;\ 8;\ 22;\ 20;\ 15;\ 18;\ 19;\ 13;\ 11$.
+
+Tìm khoảng tứ phân vị của mẫu số liệu này.
+\loigiai{
+Sắp xếp mẫu số liệu theo thứ tự không giảm: $7;\ 8;\ 11;\ 13;\ 15;\ 18;\ 19;\ 20;\ 22$.
+
+Cỡ mẫu $n=9$ nên $Q_{2}=15$.
+
+Nửa số liệu bên trái là $7;\ 8;\ 11;\ 13$ nên $Q_{1}=\dfrac{8+11}{2}=9{,}5$. Nửa số liệu bên phải là $18;\ 19;\ 20;\ 22$ nên $Q_{3}=\dfrac{19+20}{2}=19{,}5$.
+
+Khoảng tứ phân vị là $\Delta_{Q}=19{,}5-9{,}5=10$.
+}
+\end{bt}
+
+% ===== Câu 58 =====
+\begin{bt}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT058-TL
+Số lượng tiêu thụ muối của một cửa hàng qua các tháng được biểu thị qua biểu đồ sau:
+\begin{center}
+\includegraphics[width=7.9cm]{images/C5B14_image597.png}
+\end{center}
+Tính khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu đã cho.
+\loigiai{
+Từ đồ thị ta có bảng số liệu sau:
+\begin{center}
+\includegraphics[width=15.0cm]{images/C5B14_image598.png}
+\end{center}
+Khoảng biến thiên của mẫu số liệu là: $R=5\,000-1\,000=4\,000$.\\
+Sắp xếp số liệu theo thứ tự không giảm ta được:
+\begin{center}
+\includegraphics[width=13.7cm]{images/C5B14_image600.png}
+\end{center}
+Do đó $Q_{1}=1\,500;Q_{2}=\dfrac{2\,000+3\,000}{2}=2\,500;Q_{3}=\dfrac{3\,500+4\,000}{2}=3\,750$ suy ra khoảng tứ phân vị là: $\Delta_{Q}=Q_{3}-Q_{1}=3\,750-1\,500=2\,250$.
+}
+\end{bt}
+
+% ===== Câu 59 =====
+\begin{bt}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT059-TL
+Từ mẫu số liệu về thuế thuốc lá của $55$ thành phố tại một quốc gia, người ta tính được:\\
+Giá trị nhỏ nhất bằng $2{,}3$, $Q_{1}=38,Q_{2}=70,Q_{3}=100$; giá trị lớn nhất bằng $205$. (Giả sử không có số liệu nào có giá trị bằng nhau)
+\begin{enumerate}[a)]
+\item Tỉ lệ thành phố có thuế thuốc lá lớn hơn $38$ là khoảng bao nhiêu phần trăm?
+\item Chỉ ra hai giá trị sao cho có khoảng $50\%$ giá trị của mẫu số liệu nằm giữa hai giá trị này.
+\item Tìm khoảng tứ phân vị của mẫu số liệu.
+\end{enumerate}
+\loigiai{
+a) Giả sử mẫu số liệu xếp theo thứ tự không giảm là $x_{1},x_{2},\ldots,x_{55}$.
+
+Cỡ mẫu $n=55$ lẻ nên trung vị là $Q_{2}=x_{28}=70$. Nửa bên trái có $27$ số liệu nên $Q_{1}=x_{14}=38$.
+
+Các số liệu lớn hơn $38$ là $x_{15},x_{16},\ldots,x_{55}$, có $55-14=41$ số liệu. Vậy tỉ lệ thành phố có thuế thuốc lá lớn hơn $38$ là $\dfrac{41}{55}\approx74{,}5\%$.
+
+b) Hai giá trị $Q_{1}=38$ và $Q_{3}=100$: có khoảng $50\%$ giá trị của mẫu số liệu nằm giữa hai giá trị này. (Cũng có thể chọn $2{,}3$ và $70$, hoặc $70$ và $205$.)
+
+c) Khoảng tứ phân vị là $\Delta_{Q}=Q_{3}-Q_{1}=100-38=62$.
+}
+\end{bt}
+
+% ===== Câu 60 =====
+\begin{bt}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT060-TL
+Mẫu số liệu thống kê chiều cao (đơn vị: mét) của 15 cây bạch đàn là:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$6{,}3$ & $6{,}6$ & $7{,}5$ & $8{,}2$ & $8{,}3$ & $7{,}8$ & $7{,}9$ & $9{,}0$ & $8{,}9$ & $7{,}2$ & $7{,}5$ & $8{,}7$ & $7{,}7$ & $8{,}8$ & $7{,}6$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[a)]
+\item Tìm khoảng biến thiên của mẫu số liệu trên.
+\item Tìm khoảng tứ phân vị của mẫu số liệu trên.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Trong mẫu số liệu trên, số lớn nhất là $9{,}0$ và số bé nhất là $6{,}3$. Vậy khoảng biến thiên của mẫu số liệu trên là: $R=x_{\max}-x_{\min}=9{,}0-6{,}3=2{,}7\ (m)$
+\item Sắp xếp các số liệu của mẫu trên theo thứ tự tăng dần, ta được:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$6{,}3$ & $6{,}6$ & $7{,}2$ & $7{,}5$ & $7{,}5$ & $7{,}6$ & $7{,}7$ & $7{,}8$ & $7{,}9$ & $8{,}2$ & $8{,}3$ & $8{,}7$ & $8{,}8$ & $8{,}9$ & $9{,}0$ \\ \hline
+\end{tabular}
+\end{center}
+Do đó $Q_{1}=7{,}5\ (m);Q_{2}=7{,}8\ (m);Q_{3}=8{,}7\ (m)$.\\
+Vậy khoảng tứ phân vị của mẫu số liệu trên là: $\Delta_{Q}=Q_{3}-Q_{1}=8{,}7-7{,}5=1{,}2\ (m)$.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 61 =====
+\begin{bt}
+\dangbt{Tìm khoảng biến thiên và khoảng tứ phân vị}
+% ID: T10C5B14-LT061-TL
+\nguon{TRƯỜNG THCS VÀ THPT HÒA BÌNH-CK1-NĂM 25-26}
+Để kiểm tra dung tích thực tế của các loại nước uống đóng chai, một cơ sở sản xuất đã tiến hành đo dung tích của $40$ chai được chọn ngẫu nhiên. Kết quả đo được ghi lại trong bảng sau:
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Dung tích (đơn vị: ml) & Số chai \\ \hline
+$180$ & $4$ \\ \hline
+$190$ & $12$ \\ \hline
+$200$ & $16$ \\ \hline
+$210$ & $6$ \\ \hline
+$220$ & $2$ \\ \hline
+\end{tabular}
+\end{center}
+Hãy xác định khoảng biến thiên của mẫu số liệu trên.
+\loigiai{
+Từ bảng tần số của mẫu số liệu, ta xác định được:
+\begin{itemize}
+\item Dung tích lớn nhất của chai nước trong mẫu là $x_{\max}=220$ ml (với tần số là $2$).
+\item Dung tích nhỏ nhất của chai nước trong mẫu là $x_{\min}=180$ ml (với tần số là $4$).
+\end{itemize}
+Khoảng biến thiên của mẫu số liệu là: $R=x_{\max}-x_{\min}=220-180=40$ ml.
+}
+\end{bt}
+
+% ===== Câu 62 =====
+\begin{bt}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT062-TL
+Mẫu số liệu sau đây cho biết sĩ số của 5 lớp khối 10 tại một trường Trung học:\\
+$43;\ 45;\ 46;\ 41;\ 40$.\\
+Tìm phương sai và độ lệch chuẩn cho mẫu số liệu này.
+\loigiai{
+Số trung bình của mẫu số liệu là $\overline{x}=\dfrac{43+45+46+41+40}{5}=43$.\\
+Ta có bảng sau:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Giá trị & Độ lệch & Bình phương độ lệch \\ \hline
+43 & 43 – 43 = 0 & 0 \\ \hline
+45 & 45 – 43 = 2 & 4 \\ \hline
+46 & 46 – 43 = 3 & 9 \\ \hline
+41 & 41 – 43 = - 2 & 4 \\ \hline
+40 & 40 – 43 = - 3 & 9 \\ \hline
+Tổng & & 26 \\ \hline
+\end{tabular}
+\end{center}
+Mẫu số liệu gồm 5 giá trị nên $n=5$. Do đó phương sai là $s^{2}=\dfrac{26}{5}=5{,}2$.\\
+Độ lệch chuẩn là: $s=\sqrt{5{,}2}\approx2{,}28$.
+}
+\end{bt}
+
+% ===== Câu 63 =====
+\begin{bt}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT063-TL
+Sản lượng lúa (đơn vị: tạ) của $40$ thửa ruộng thí nghiệm có cùng diện tích: có $5$ thửa đạt $20$ tạ, $8$ thửa đạt $21$ tạ, $11$ thửa đạt $22$ tạ, $10$ thửa đạt $23$ tạ và $6$ thửa đạt $24$ tạ.
+
+a) Tìm sản lượng trung bình của $40$ thửa ruộng.
+
+b) Tìm phương sai và độ lệch chuẩn (làm tròn kết quả đến hàng phần trăm).
+\loigiai{
+a) Sản lượng trung bình là $\overline{x}=\dfrac{5\cdot20+8\cdot21+11\cdot22+10\cdot23+6\cdot24}{40}=22{,}1$ (tạ).
+
+b) Phương sai là $s^{2}=\dfrac{1}{40}\left(5\cdot20^{2}+8\cdot21^{2}+11\cdot22^{2}+10\cdot23^{2}+6\cdot24^{2}\right)-22{,}1^{2}=1{,}54$.
+
+Độ lệch chuẩn là $s=\sqrt{1{,}54}\approx1{,}24$ (tạ).
+}
+\end{bt}
+
+% ===== Câu 64 =====
+\begin{bt}
+\dangbt{Tìm phương sai và độ lệch chuẩn}
+% ID: T10C5B14-LT064-TL
+\nguon{TRƯỜNG THCS VÀ THPT HÒA BÌNH-CK1-NĂM 25-26}
+Kết quả học tập của hai học sinh An và Bình ở một số môn như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Môn & Điểm trung bình của An & Điểm trung bình của Bình \\ \hline
+Văn & $8{,}9$ & $7{,}9$ \\ \hline
+Sử & $9{,}4$ & $7{,}7$ \\ \hline
+Địa & $9{,}6$ & $8{,}2$ \\ \hline
+Ngoại ngữ 1 & $8{,}5$ & $8{,}0$ \\ \hline
+Toán & $8{,}6$ & $9{,}5$ \\ \hline
+Lý & $8{,}2$ & $9{,}2$ \\ \hline
+Hóa & $8{,}0$ & $9{,}4$ \\ \hline
+Sinh & ${7{,}9}$ & ${9{,}6}$ \\ \hline
+\end{tabular}
+\end{center}
+Gọi $S_{A},S_{B}$ lần lượt là độ lệch chuẩn điểm số của hai bạn An và Bình. Tính $S_{B}-S_{A}$. (kết quả làm tròn đến hàng phần trăm).
+\loigiai{
+Tính số trung bình và độ lệch chuẩn điểm số của bạn An:
+\begin{itemize}
+\item Số môn học là $n=8$.
+\item Điểm trung bình của An là:
+\end{itemize}
+\[\overline{x}_{A}=\dfrac{8{,}9+9{,}4+9{,}6+8{,}5+8{,}6+8{,}2+8{,}0+7{,}9}{8}=\dfrac{69{,}1}{8}=8{,}6375.\]
+Phương sai điểm số của An là:
+\[s_{A}^{2}=\dfrac{1}{8}\sum\limits_{i=1}^{8} x_{i}^{2}-(\overline{x}_{A})^{2}=\dfrac{599{,}59}{8}-8{,}6375^{2}=74{,}94875-74{,}60640625=0{,}34234375.\]
+Độ lệch chuẩn điểm số của An là: $S_{A}=\sqrt{s_{A}^{2}}=\sqrt{0{,}34234375}\approx0{,}585101$.\\
+Tính số trung bình và độ lệch chuẩn điểm số của bạn Bình:\\
+Điểm trung bình của Bình là:
+\[\overline{x}_{B}=\dfrac{7{,}9+7{,}7+8{,}2+8{,}0+9{,}5+9{,}2+9{,}4+9{,}6}{8}=\dfrac{69{,}5}{8}=8{,}6875.\]
+Phương sai điểm số của Bình là:
+\[s_{B}^{2}=\dfrac{1}{8}\sum\limits_{i=1}^{8} y_{i}^{2}-(\overline{x}_{B})^{2}=\dfrac{608{,}35}{8}-8{,}6875^{2}=76{,}04375-75{,}47265625=0{,}57109375.\]
+Độ lệch chuẩn điểm số của Bình là: $S_{B}=\sqrt{s_{B}^{2}}=\sqrt{0{,}57109375}\approx0{,}755707$.\\
+Tính hiệu độ lệch chuẩn:
+\begin{itemize}
+\item Ta có: $S_{B}-S_{A}\approx0{,}755707-0{,}585101=0{,}170606$.
+\item Làm tròn đến hàng phần trăm, ta được: $S_{B}-S_{A}\approx0{,}17$.
+\end{itemize}
+}
+\end{bt}
+
+% ===== Câu 65 =====
+\begin{bt}
+\dangbt{Tìm giá trị bất thường của mẫu số liệu}
+% ID: T10C5B14-LT065-TL
+Hãy tìm giá trị ngoại lệ của mẫu số liệu: $37;12;3;9;10;9;12;3;10$.
+\loigiai{
+Sắp xếp các số liệu theo thứ tự không giảm, ta được:\\
+$3;3;9;9;10;10;12;12;37$.
+\begin{itemize}
+\item Vì cỡ mẫu là $n=9$ là số lẻ nên giá trị tứ phân vị thứ hai là $Q_{2}=10$
+\item Tứ phân vị thứ nhất là trung vị của mẫu: $3;3;9;9$. Do đó $Q_{1}=6$
+\item Tứ phân vị thứ ba là trung vị của mẫu: $10;12;12;37$. Do đó $Q_{3}=12$
+\item Khoảng tứ phân vị của mẫu là: $\Delta Q=Q_{3}-Q_{1}=12-6=6$
+\end{itemize}
+Ta có: $Q_{3}+1{,}5\Delta Q=12+1{,}5\cdot6=21$. $Q_{1}-1{,}5\Delta Q=6-1{,}5\cdot6=-3$.\\
+Do đó mẫu có một giá trị ngoại lệ là $37$.
+}
+\end{bt}
+
+% ===== Câu 66 =====
+\begin{bt}
+\dangbt{Tìm giá trị bất thường của mẫu số liệu}
+% ID: T10C5B14-LT066-TL
+Tỉ lệ thất nghiệp ở một số quốc gia vào năm 2007 (đơn vị \%) được cho như sau:
+\[\begin{aligned}&7{,}8;\ 3{,}2;\ 7{,}7;\ 8{,}7;\ 8{,}6;\ 8{,}4;\ 7{,}2;\ 3{,}6\\&5{,}0;\ 4{,}4;\ 6{,}7;\ 7{,}0;\ 4{,}5;\ 6{,}0;\ 5{,}4.\end{aligned}\]
+Hãy tìm các giá trị bất thường (nếu có) của mẫu số liệu trên.
+\loigiai{
+Từ mẫu số liệu ta tính được $Q_{1}=4{,}5$ và $Q_{3}=7{,}8$. Do đó, khoảng tứ phân vị là:
+\[\Delta_{Q}=7{,}8-4{,}5=3{,}3\]
+Ta có $Q_{1}-1{,}5\Delta_{Q}=-0{,}45$ và $Q_{3}+1{,}5\Delta_{Q}=12{,}75$ nên trong mẫu số liệu trên không có giá trị bất thường.
+}
+\end{bt}
+
+% ===== Câu 67 =====
+\begin{bt}
+\dangbt{Tìm giá trị bất thường của mẫu số liệu}
+% ID: T10C5B14-LT067-TL
+Hàm lượng Natri (đơn vị mg) trong $100\ \mathrm{g}$ một số loại ngũ cốc được cho như sau:
+\[\begin{aligned}&0;\ 340;\ 70;\ 140;\ 200;\ 180;\ 210;\ 150;\ 100;\ 130\\&140;\ 180;\ 190;\ 160;\ 290;\ 50;\ 220;\ 180;\ 200;\ 210.\end{aligned}\]
+Tìm giá trị bất thường trong mẫu số liệu trên bằng cách sử dụng biểu đồ hộp.
+\loigiai{
+Từ mẫu số liệu ta tính được $Q_{1}=135$ và $Q_{3}=205$. Do đó, khoảng tứ phân vị là:
+\[\Delta_{Q}=205-135=70\]
+Biểu đồ hộp cho mẫu số liệu này là:
+\begin{center}
+\includegraphics[width=15.0cm]{images/C5B14_image43.png}
+\end{center}
+Ta có $Q_{1}-1{,}5\cdot\Delta_{Q}=30$ và $Q_{3}+1{,}5\cdot\Delta_{Q}=310$ nên trong mẫu số liệu có hai giá trị được xem là bất thường là 340 mg (lớn hơn 310 mg) và 0 mg (bé hơn 30 mg).
+}
+\end{bt}
+
+% ===== Câu 68 =====
+\begin{bt}
+\dangbt{Tìm giá trị bất thường của mẫu số liệu}
+% ID: T10C5B14-LT068-TL
+\nguon{TRƯỜNG THPT ĐÔNG HÀ-CK 1-NĂM 25-26}
+Điểm trung bình các môn của một kì thi tốt nghiệp trung học phổ thông năm 2025 được thống kê trong bảng sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Môn & Toán & Văn & Vật lí & Hóa học & Sinh học & Lịch sử & Địa lí & GDKT \&PL & Tiếng anh & Tin học \\ \hline
+Điểm & $4{,}78$ & $7{,}00$ & $6{,}99$ & $6{,}06$ & $5{,}78$ & $6{,}52$ & $6{,}63$ & $7{,}69$ & $5{,}38$ & $6{,}78$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[a)]
+\item Tính số trung bình của mẫu số liệu trên.
+\item Tìm giá trị bất thường của mẫu số liệu trên.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Tính số trung bình của mẫu số liệu:\\
+Mẫu số liệu gồm $10$ giá trị điểm số của các môn học.\\
+Tổng điểm của các môn học là:
+\[S=4{,}78+7{,}00+6{,}99+6{,}06+5{,}78+6{,}52+6{,}63+7{,}69+5{,}38+6{,}78=63{,}61.\]
+Số trung bình của mẫu số liệu là: $\overline{x}=\dfrac{63{,}61}{10}=6{,}361$.
+\item Tìm giá trị bất thường của mẫu số liệu:\\
+Sắp xếp mẫu số liệu theo thứ tự không giảm:
+\[4{,}78;5{,}38;5{,}78;6{,}06;6{,}52;6{,}63;6{,}78;6{,}99;7{,}00;7{,}69.\]
+Vì cỡ mẫu $N=10$ là số chẵn nên trung vị $Q_{2}$ là trung bình cộng của hai giá trị đứng thứ $5$ và thứ $6$: $Q_{2}=\dfrac{6{,}52+6{,}63}{2}=6{,}575$.\\
+Nửa dưới của mẫu số liệu gồm $5$ giá trị: $4{,}78;5{,}38;5{,}78;6{,}06;6{,}52$.\\
+Tứ phân vị thứ nhất $Q_{1}$ là trung vị của nửa dưới này: $Q_{1}=5{,}78$.\\
+Nửa trên của mẫu số liệu gồm $5$ giá trị: $6{,}63;6{,}78;6{,}99;7{,}00;7{,}69$.\\
+Tứ phân vị thứ ba $Q_{3}$ là trung vị của nửa trên này: $Q_{3}=6{,}99$.\\
+Khoảng tứ phân vị của mẫu số liệu là:
+\[\Delta_{Q}=Q_{3}-Q_{1}=6{,}99-5{,}78=1{,}21.\]
+Một giá trị $x$ trong mẫu số liệu được coi là giá trị bất thường nếu thỏa mãn một trong hai điều kiện sau: $x<Q_{1}-1{,}5\Delta_{Q}$ hoặc $x>Q_{3}+1{,}5\Delta_{Q}$.\\
+Ta tính các ngưỡng giới hạn:
+\[Q_{1}-1{,}5\Delta_{Q}=5{,}78-1{,}5\cdot1{,}21=3{,}965.\]
+\[Q_{3}+1{,}5\Delta_{Q}=6{,}99+1{,}5\cdot1{,}21=8{,}805.\]
+So sánh các giá trị trong mẫu số liệu với đoạn $[3{,}965;8{,}805]$:\\
+Ta thấy tất cả các giá trị điểm số đều nằm trong đoạn này (giá trị nhỏ nhất là $4{,}78>3{,}965$ và giá trị lớn nhất là $7{,}69<8{,}805$).\\
+Vậy mẫu số liệu trên không có giá trị bất thường.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 69 =====
+\begin{bt}
+\dangbt{So sánh, nhận xét độ phân tán của các mẫu số liệu}
+% ID: T10C5B14-LT069-TL
+Trong 5 lần nhảy cao, hai bạn Hà và Mai có kết quả (đơn vị cm) lần lượt là:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Hà & 85 & 90 & 85 & 100 & 90 \\ \hline
+Mai & 85 & 90 & 90 & 90 & 95 \\ \hline
+\end{tabular}
+\end{center}
+Hãy cho biết kết quả nhảy cao của bạn nào ổn định hơn?
+\loigiai{
+Trung bình cộng kết quả nhảy cao của bạn Hà là: $\overline{x}_{1}=\dfrac{85+90+85+100+90}{5}=90$.\\
+Trung bình cộng kết quả nhảy cao của bạn Mai là: $\overline{x}_{2}=\dfrac{85+90+90+90+95}{5}=90$.\\
+Phương sai của số liệu nhảy cao của bạn Hà là:
+\[s_{H}^{2}=\dfrac{(85-90)^{2}+(90-90)^{2}+(85-90)^{2}+(100-90)^{2}+(90-90)^{2}}{5}=30.\]
+Phương sai của số liệu nhảy cao của bạn Mai là:
+\[s_{M}^{2}=\dfrac{(85-90)^{2}+(90-90)^{2}+(90-90)^{2}+(90-90)^{2}+(95-90)^{2}}{5}=10.\]
+Do $\overline{x}_{1}=\overline{x}_{2};s_{M}^{2}=10<s_{H}^{2}=30$ nên bạn Mai có kết quả nhảy cao ổn định hơn bạn Hà.
+}
+\end{bt}
+
+% ===== Câu 70 =====
+\begin{bt}
+\dangbt{So sánh, nhận xét độ phân tán của các mẫu số liệu}
+% ID: T10C5B14-LT070-TL
+Kết quả 5 bài kiểm tra môn Toán thang điểm 10 của hai bạn Lan và Hoa cho bởi bảng sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Lan & 4 & 7 & 6 & 8 & 9 \\ \hline
+Hoa & 7 & 6 & 8 & 7 & 6 \\ \hline
+\end{tabular}
+\end{center}
+Hãy cho biết bạn nào có kết quả kiểm tra môn Toán đồng đều hơn?
+\loigiai{
+Điểm trung bình 5 bài kiểm tra môn Toán của bạn Lan là: $\overline{x}_{1}=\dfrac{4+7+6+8+9}{5}=6{,}8$.\\
+Điểm trung bình 5 bài kiểm tra môn Toán của bạn Hoa là: $\overline{x}_{2}=\dfrac{7+6+8+7+6}{5}=6{,}8$.\\
+Phương sai điểm 5 bài kiểm tra môn Toán của Lan là:
+\[s_{L}^{2}=\dfrac{(4-6{,}8)^{2}+(7-6{,}8)^{2}+(6-6{,}8)^{2}+(8-6{,}8)^{2}+(9-6{,}8)^{2}}{5}=2{,}96.\]
+Phương sai điểm 5 bài kiểm tra môn Toán của Hoa là:
+\[s_{H}^{2}=\dfrac{(7-6{,}8)^{2}+(6-6{,}8)^{2}+(8-6{,}8)^{2}+(7-6{,}8)^{2}+(6-6{,}8)^{2}}{5}=0{,}56.\]
+Do $\overline{x}_{1}=\overline{x}_{2};s_{H}^{2}=0{,}56<s_{L}^{2}=2{,}96$ nên bạn Hoa có kết quả kiểm tra môn Toán đồng đều hơn bạn Lan.
+}
+\end{bt}
+
+% ===== Câu 71 =====
+\begin{bt}
+\dangbt{So sánh, nhận xét độ phân tán của các mẫu số liệu}
+% ID: T10C5B14-LT071-TL
+Trên hai con đường A và B, trạm kiểm soát đã ghi lại tốc độ (km/h) của $30$ chiếc xe ô tô trên mỗi con đường như sau:
+
+Con đường A: $60;\ 65;\ 70;\ 68;\ 62;\ 75;\ 80;\ 83;\ 82;\ 69;\ 73;\ 75;\ 85;\ 72;\ 67;\ 88;\ 90;\ 85;\ 72;\ 63;\ 75;\ 76;\ 85;\ 84;\ 70;\ 61;\ 60;\ 65;\ 73;\ 76$.
+
+Con đường B: $76;\ 64;\ 58;\ 82;\ 72;\ 70;\ 68;\ 75;\ 63;\ 67;\ 74;\ 70;\ 79;\ 80;\ 73;\ 75;\ 71;\ 68;\ 72;\ 73;\ 79;\ 80;\ 63;\ 62;\ 71;\ 70;\ 74;\ 69;\ 60;\ 60$.
+
+a) Tìm số trung bình, trung vị, phương sai, độ lệch chuẩn của tốc độ trên mỗi con đường (làm tròn kết quả đến hàng phần trăm).
+
+b) Theo em, xe chạy trên con đường nào an toàn hơn?
+\loigiai{
+a) Con đường A: tổng các số liệu là $2\,209$ nên $\overline{x}_{A}=\dfrac{2\,209}{30}\approx73{,}63$. Xếp theo thứ tự không giảm, số liệu thứ $15$ và thứ $16$ đều là $73$ nên trung vị là $73$. Phương sai $s_{A}^{2}\approx74{,}77$, độ lệch chuẩn $s_{A}\approx8{,}65$.
+
+Con đường B: tổng các số liệu là $2\,118$ nên $\overline{x}_{B}=\dfrac{2\,118}{30}=70{,}6$. Số liệu thứ $15$ và thứ $16$ đều là $71$ nên trung vị là $71$. Phương sai $s_{B}^{2}=40{,}04$, độ lệch chuẩn $s_{B}\approx6{,}33$.
+
+b) Trên con đường B, tốc độ trung bình nhỏ hơn và độ lệch chuẩn nhỏ hơn (các xe chạy đều nhau hơn) nên xe chạy trên con đường B an toàn hơn.
+}
+\end{bt}
+
+% ===== Câu 72 =====
+\begin{bt}
+\dangbt{So sánh, nhận xét độ phân tán của các mẫu số liệu}
+% ID: T10C5B14-LT072-TL
+Điểm kiểm tra học kì môn Toán của các bạn Tổ 1, Tổ 2 lớp 10A được cho như sau:\\
+Tổ 1: $7;\ 8;\ 8;\ 9;\ 8;\ 8;\ 8$.\\
+Tổ 2: $10;\ 6;\ 8;\ 9;\ 9;\ 7;\ 8;\ 7;\ 8$.
+\begin{enumerate}[a)]
+\item Điểm kiểm tra trung bình của hai tổ có như nhau không?
+\item Tính các khoảng biến thiên của hai mẫu số liệu. Căn cứ trên chỉ số này, các bạn tổ nào học đồng đều hơn?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Điểm kiểm tra trung bình của hai tổ đều bằng 8.
+\item Đối với Tổ 1: Điểm kiểm tra thấp nhất, cao nhất tương ứng là 7;9. Do đó, khoảng biến thiên là: $R_{1}=9-7=2$.\\
+Đối với Tổ 2: Điểm kiểm tra thấp nhất, cao nhất tương ứng là 6;10. Do đó, khoảng biến thiên là: $R_{2}=10-6=4$.\\
+Do $R_{2}>R_{1}$ nên ta nói các bạn Tổ 1 học đều hơn các bạn Tổ 2.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 73 =====
+\begin{bt}
+\dangbt{So sánh, nhận xét độ phân tán của các mẫu số liệu}
+% ID: T10C5B14-LT073-TL
+Ba bạn An, Bình, Cường có bảng điểm như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+& Toán & Lý & Hóa & Sinh & Sử & Địa & Ngoại ngữ & GDCD & Văn \\ \hline
+An & 95 & 85 & 88 & 75 & 92 & 85 & 93 & 98 & 78 \\ \hline
+Bình & 92 & 89 & 85 & 85 & 88 & 81 & 94 & 90 & 85 \\ \hline
+Cường & 93 & 82 & 95 & 88 & 83 & 85 & 91 & 92 & 80 \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[a)]
+\item Hãy tính điểm trung bình mỗi bạn (vai trò của từng môn học là như nhau).
+\item Lớp cần đề cử 1 trong 3 bạn đi thi kiến thức tổng hợp thì em đề cử bạn nào? Vì sao?
+\end{enumerate}
+\loigiai{
+a) Tổng điểm của mỗi bạn đều bằng $789$ nên điểm trung bình của mỗi bạn là $\overline{x}=\dfrac{789}{9}\approx87{,}67$.
+
+b) Phương sai điểm của mỗi bạn: An $s^{2}=\dfrac{476}{9}\approx52{,}89$; Bình $s^{2}=\dfrac{132}{9}\approx14{,}67$; Cường $s^{2}=\dfrac{232}{9}\approx25{,}78$.
+
+Ba bạn có điểm trung bình như nhau nhưng điểm của Bình ít phân tán nhất, tức là Bình học đều các môn nhất, nên đề cử Bình đi thi.
+}
+\end{bt}
+
+% ===== Câu 74 =====
+\begin{bt}
+\dangbt{So sánh, nhận xét độ phân tán của các mẫu số liệu}
+% ID: T10C5B14-LT074-TL
+Kết quả điều tra mức lương hằng tháng của một số công nhân của hai nhà máy A và B được cho ở bảng sau (đơn vị: triệu đồng):
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Công nhân nhà máy A & 4 & 5 & 5 & 47 & 5 & 6 & 4 & 4 &  \\ \hline
+Công nhân nhà máy B & 2 & 9 & 9 & 8 & 10 & 9 & 9 & 11 & 9 \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[a)]
+\item Hãy tìm số trung bình, mốt, tứ phân vị và độ lệch chuẩn của hai mẫu số liệu lấy từ nhà máy A và nhà máy B.
+\item Hãy tìm các giá trị ngoại lệ trong mỗi mẫu số liệu trên. Công nhân nhà máy nào có mức lương cao hơn? Tại sao?
+\item Hãy tìm số trung bình, mốt, tứ phân vị và độ lệch chuẩn của hai mẫu số liệu lấy từ nhà máy A và nhà máy B.
+\end{enumerate}
+\loigiai{
+a) Nhà máy A: $\overline{x}_{A}=\dfrac{4+5+5+47+5+6+4+4}{8}=10$; mốt là $4$ và $5$.
+
+Sắp xếp: $4;\ 4;\ 4;\ 5;\ 5;\ 5;\ 6;\ 47$ nên $Q_{1}=4$, $Q_{2}=5$, $Q_{3}=5{,}5$.
+
+Phương sai $s_{A}^{2}=\dfrac{1}{8}\left(4^{2}+5^{2}+5^{2}+47^{2}+5^{2}+6^{2}+4^{2}+4^{2}\right)-10^{2}=196$, độ lệch chuẩn $s_{A}=14$.
+
+Nhà máy B: $\overline{x}_{B}=\dfrac{2+9+9+8+10+9+9+11+9}{9}=\dfrac{76}{9}\approx8{,}44$; mốt là $9$.
+
+Sắp xếp: $2;\ 8;\ 9;\ 9;\ 9;\ 9;\ 9;\ 10;\ 11$ nên $Q_{1}=8{,}5$, $Q_{2}=9$, $Q_{3}=9{,}5$.
+
+Phương sai $s_{B}^{2}=\dfrac{694}{9}-\left(\dfrac{76}{9}\right)^{2}\approx5{,}80$, độ lệch chuẩn $s_{B}\approx2{,}41$.
+
+b) Nhà máy A: $\Delta_{Q}=1{,}5$; $Q_{1}-1{,}5\Delta_{Q}=1{,}75$; $Q_{3}+1{,}5\Delta_{Q}=7{,}75$ nên giá trị ngoại lệ là $47$.
+
+Nhà máy B: $\Delta_{Q}=1$; $Q_{1}-1{,}5\Delta_{Q}=7$; $Q_{3}+1{,}5\Delta_{Q}=11$ nên giá trị ngoại lệ là $2$.
+
+Vì hai mẫu đều có giá trị ngoại lệ nên ta so sánh theo trung vị: trung vị của nhà máy B là $9$, lớn hơn trung vị của nhà máy A là $5$. Vậy công nhân nhà máy B có mức lương cao hơn (số trung bình của nhà máy A lớn chỉ do giá trị $47$).
+}
+\end{bt}

@@ -9,22 +9,82 @@
 
 \subsubsection{Dạng 1. Tính số trung bình}
 \begin{phuongphap}
-Số trung bình (số trung bình cộng) của mẫu số liệu $x_{1},x_{2},\ldots ,x_{n}$, kí hiệu là $\overline{x}$, được tính bằng công thức:
-\[\overline{x}=\dfrac{x_{1}+x_{2}+...+x_{n}}{n}\]
-Chú ý. Trong trường hợp mẫu số liệu cho dưới dạng bảng tần số thì số trung bình được tính theo công thức:
-\[\overline{x}=\dfrac{m_{1}x_{1}+m_{2}x_{2}+...+m_{k}x_{k}}{n}\]
+Để tính số trung bình của một mẫu số liệu, ta sử dụng công thức tổng chia cho số lượng phần tử của mẫu số liệu đó. Kí hiệu số trung bình là $\overline{x}$, cỡ mẫu là $n$, các giá trị là $x_1, x_2, \dots, x_n$ và tần số tương ứng (nếu có) là $n_1, n_2, \dots, n_k$.
+\begin{enumerate}
+\item Xác định tổng số phần tử (cỡ mẫu $n$) của mẫu số liệu.
+\item Tính tổng tất cả các giá trị có trong mẫu số liệu (đối với bảng tần số, lấy từng giá trị nhân với tần số tương ứng rồi cộng lại).
+\item Lấy tổng vừa tính chia cho cỡ mẫu $n$ để được số trung bình $\overline{x}$.
+\item Làm tròn kết quả theo yêu cầu của bài toán (nếu có) và ghi kèm đơn vị.
+\end{enumerate}
+\textbf{Chú ý.} Số trung bình có thể bị ảnh hưởng nhiều bởi các giá trị quá lớn hoặc quá nhỏ so với phần lớn các số liệu trong mẫu.
 \end{phuongphap}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Điểm số bài kiểm tra môn Toán của các bạn trong Tổ $1$ là $6, 10, 6, 8, 7, 10$, còn các bạn trong Tổ $2$ là $10, 6, 9, 9, 8, 9$. Theo em, tổ nào có kết quả kiểm tra tốt hơn? Tại sao?
+
+\textit{Lời giải.}
+
+Để so sánh kết quả kiểm tra của hai tổ, ta sử dụng số trung bình cộng của mỗi mẫu số liệu.\\
+		Điểm trung bình của Tổ $1$ là:
+		\[x_{1}=\dfrac{6+10+6+8+7+10}{6}=\dfrac{47}{6}\approx 7{,}83\]
+		Điểm trung bình của Tổ $2$ là:
+		\[x_{2}=\dfrac{10+6+9+9+8+9}{6}=\dfrac{51}{6}=8{,}5\]
+		Vì $x_1 < x_2$ (tức là $7{,}83 < 8{,}5$) nên điểm trung bình của Tổ $2$ cao hơn Tổ $1$.\\
+		Vậy Tổ $2$ có kết quả kiểm tra tốt hơn.
+
+\textbf{Ví dụ 2.} Số bàn thắng mà một đội bóng ghi được ở mỗi trận đấu trong một mùa giải được thống kê lại ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+	\hline
+	Số bàn thắng & 0 & 1 & 2 & 3 & 4 & 6 \\ \hline
+	Số trận & 5 & 10 & 5 & 3 & 2 & 1 \\ \hline
+	\end{tabular}
+	\end{center}
+	Hãy xác định số bàn thắng trung bình đội đó ghi được trong một trận đấu của mùa giải.
+
+\textit{Lời giải.}
+
+Bảng số liệu trên được cho dưới dạng bảng tần số.\\
+Số trận đấu trong toàn mùa giải hay chính là cỡ mẫu là:
+\[n = 5 + 10 + 5 + 3 + 2 + 1 = 26 \ (\text{trận})\]
+Số bàn thắng trung bình của đội đó ghi được trong một trận đấu của mùa giải là:
+\[\overline{x} = \dfrac{0 \cdot 5 + 1 \cdot 10 + 2 \cdot 5 + 3 \cdot 3 + 4 \cdot 2 + 6 \cdot 1}{26}\]
+\[\overline{x} = \dfrac{0 + 10 + 10 + 9 + 8 + 6}{26} = \dfrac{43}{26} \approx 1{,}65 \ (\text{bàn})\]
+\end{vidumau}
 
 \subsubsection{Dạng 2. Tính mốt của mẫu số liệu}
 \begin{phuongphap}
-Xác định giá trị có tần số lớn nhất là mốt
+Lập bảng tần số (đếm số lần xuất hiện của từng giá trị). Giá trị có tần số lớn nhất là mốt, kí hiệu $M_{o}$.
+
+\textbf{Chú ý.} Một mẫu số liệu có thể có nhiều mốt. Khi các giá trị xuất hiện với tần số như nhau thì mẫu số liệu không có mốt.
 \end{phuongphap}
 
 \subsubsection{Dạng 3. Tính số trung vị}
 \begin{phuongphap}
-Xếp mẫu số liệu theo thứ tự không giảm (tăng dần).
+Xếp mẫu số liệu theo thứ tự không giảm rồi xét cỡ mẫu $n$.
+\begin{itemize}
+\item Nếu $n$ lẻ thì trung vị $M_{e}$ là số liệu thứ $\dfrac{n+1}{2}$.
+\item Nếu $n$ chẵn thì trung vị $M_{e}$ là trung bình cộng của hai số liệu thứ $\dfrac{n}{2}$ và thứ $\dfrac{n}{2}+1$.
+\end{itemize}
+\textbf{Chú ý.} Với bảng tần số, cộng dồn các tần số để biết số liệu ở vị trí cần tìm.
+\end{phuongphap}
 
-Xác định số liệu phân bố n là chẵn hay lẻ\\
-Nếu n lẻ thì số trung vị là số thứ $\dfrac{n+1}{2}$\\
-Nếu n chẵn thì số trung vị là số trung bình cộng của hai số liên tiếp đứng thứ $\dfrac{n}{2}$ và $\dfrac{n}{2}+1$
+\subsubsection{Dạng 4. Tìm tứ phân vị}
+\begin{phuongphap}
+Xếp mẫu số liệu theo thứ tự không giảm.
+\begin{itemize}
+\item $Q_{2}$ là trung vị của mẫu số liệu.
+\item $Q_{1}$ là trung vị của nửa số liệu bên trái $Q_{2}$ (không kể $Q_{2}$ nếu $n$ lẻ).
+\item $Q_{3}$ là trung vị của nửa số liệu bên phải $Q_{2}$ (không kể $Q_{2}$ nếu $n$ lẻ).
+\end{itemize}
+\end{phuongphap}
+
+\subsubsection{Dạng 5. Tổng hợp các số đặc trưng đo xu thế trung tâm, chọn số đại diện}
+\begin{phuongphap}
+Tính số trung bình, trung vị, tứ phân vị, mốt theo các dạng trên rồi chọn số đại diện cho mẫu số liệu.
+\begin{itemize}
+\item Các số liệu không chênh lệch nhau quá lớn: dùng số trung bình.
+\item Có số liệu quá lớn hoặc quá bé so với đa số: dùng trung vị (và tứ phân vị), vì chúng ít bị ảnh hưởng bởi giá trị bất thường.
+\item Có nhiều số liệu trùng nhau: dùng mốt.
+\end{itemize}
 \end{phuongphap}

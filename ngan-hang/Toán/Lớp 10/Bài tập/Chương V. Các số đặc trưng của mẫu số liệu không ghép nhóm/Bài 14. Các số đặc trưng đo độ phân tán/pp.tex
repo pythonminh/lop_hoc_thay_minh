@@ -7,12 +7,37 @@
 
 \subsection{Các dạng bài tập và phương pháp giải}
 
+\subsubsection{Dạng 1. Tìm khoảng biến thiên và khoảng tứ phân vị}
+\begin{phuongphap}
+Sắp xếp mẫu số liệu theo thứ tự không giảm.
+\begin{itemize}
+\item Khoảng biến thiên: $R=x_{\max}-x_{\min}$.
+\item Tìm $Q_{1}$, $Q_{3}$ rồi tính khoảng tứ phân vị: $\Delta_{Q}=Q_{3}-Q_{1}$.
+\end{itemize}
+\textbf{Chú ý.} Khoảng biến thiên chỉ dùng giá trị lớn nhất và nhỏ nhất nên dễ bị ảnh hưởng bởi giá trị bất thường; khoảng tứ phân vị thì ít bị ảnh hưởng.
+\end{phuongphap}
+
 \subsubsection{Dạng 2. Tìm phương sai và độ lệch chuẩn}
 \begin{phuongphap}
-Lập bảng phân bố tần số, tần suất\\
-Áp dụng công thức:
+Lập bảng phân bố tần số, tính số trung bình $\overline{x}$ rồi áp dụng công thức:
 \begin{itemize}
-	\item Phương sai $s_{x}^{2}=\dfrac{1}{n}\left[n_{1}(x_{1}-\overline{x})^{2}+n_{2}(x_{2}-\overline{x})^{2}+\ldots +n_{k}(x_{k}-\overline{x})^{2}\right]$
-	\item Độ lệch chuẩn $s_{x}=\sqrt{s_{x}^{2}}$
+\item Phương sai $s_{x}^{2}=\dfrac{1}{n}\left[n_{1}(x_{1}-\overline{x})^{2}+n_{2}(x_{2}-\overline{x})^{2}+\ldots +n_{k}(x_{k}-\overline{x})^{2}\right]$
+\item Có thể tính nhanh: $s_{x}^{2}=\dfrac{1}{n}\left(n_{1}x_{1}^{2}+n_{2}x_{2}^{2}+\ldots +n_{k}x_{k}^{2}\right)-\overline{x}^{2}$
+\item Độ lệch chuẩn $s_{x}=\sqrt{s_{x}^{2}}$
 \end{itemize}
+\textbf{Chú ý.} Phương sai có đơn vị là bình phương đơn vị của số liệu; độ lệch chuẩn có cùng đơn vị với số liệu.
+\end{phuongphap}
+
+\subsubsection{Dạng 3. Tìm giá trị bất thường của mẫu số liệu}
+\begin{phuongphap}
+Tính $Q_{1}$, $Q_{3}$ và $\Delta_{Q}=Q_{3}-Q_{1}$.
+
+Số liệu $x$ là giá trị bất thường (giá trị ngoại lệ) nếu $x<Q_{1}-1{,}5\Delta_{Q}$ hoặc $x>Q_{3}+1{,}5\Delta_{Q}$.
+\end{phuongphap}
+
+\subsubsection{Dạng 4. So sánh, nhận xét độ phân tán của các mẫu số liệu}
+\begin{phuongphap}
+Tính số trung bình và một số đo độ phân tán (khoảng biến thiên, khoảng tứ phân vị, phương sai hoặc độ lệch chuẩn) của từng mẫu.
+
+Khi các mẫu cùng đơn vị đo và có số trung bình bằng nhau hoặc xấp xỉ nhau, mẫu có phương sai (độ lệch chuẩn) nhỏ hơn thì ít phân tán hơn, tức là đồng đều, ổn định hơn.
 \end{phuongphap}
