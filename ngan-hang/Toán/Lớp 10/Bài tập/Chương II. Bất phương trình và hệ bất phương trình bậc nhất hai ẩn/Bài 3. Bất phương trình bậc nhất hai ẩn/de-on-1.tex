@@ -1,0 +1,610 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn
+% Bài: Bài 3. Bất phương trình bậc nhất hai ẩn
+% Số câu: 24
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1001-TN
+% Mức: NB
+Trong các bất phương trình sau đây, đâu là bất phương trình bậc nhất hai ẩn
+\choice
+{$2x^2-3x \geq 1$}
+{\True $2x+y\leq 1$}
+{$3x+\sqrt{y} \leq 0$}
+{$3x+y=1$}
+\loigiai{
+Theo định nghĩa $2x+y\leq 1$ là bất phương trình bậc nhất hai ẩn.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1002-TN
+Phần tô đậm trong hình vẽ sau, biểu diễn tập nghiệm của bất phương trình nào trong các bất phương trình sau?
+\begin{center}
+\includegraphics[width=4.7cm]{images/C2B3_image351_v.png}
+\end{center}
+\choice
+{$2x-y<3$}
+{\True $2x-y>3$}
+{$x-2y<3$}
+{$x-2y>3$}
+\loigiai{
+Đường thẳng đi qua hai điểm $A\left(\dfrac{3}{2};0\right)$ và $B(0;-3)$ nên có phương trình $2x-y=3$.\\
+Mặt khác, cặp số $(0;0)$ không thỏa mãn bất phương trình $2x-y>3$ nên phần tô đậm ở hình trên biểu diễn miền nghiệm của bất phương trình $2x-y>3$.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1003-TN
+Điểm $A(-1;3)$ là điểm thuộc miền nghiệm của bất phương trình:
+\choice
+{\True $-3x+2y-4>0$}
+{$x+3y<0$}
+{$3x-y>0$}
+{$2x-y+4>0$}
+\loigiai{
+Vì $-3\cdot(-1)+2\cdot3-4>0$ là mệnh đề đúng nên $A(-1;3)$ là điểm thuộc miền nghiệm của bất phương trình $-3x+2y-4>0$.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1004-TN
+% Mức: TH
+Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?
+\choice
+{$\dfrac{-1}{7}x-\dfrac{y^2}{3} \le 8$ }
+{$\sqrt{2} x^2-5 \sqrt{y} \ge 8$}
+{$2 \cdot \dfrac{1}{x}-5\cdot \dfrac{1}{y}>8$}
+{\True $-\dfrac{2}{5} x-5^2 y \leq-\sqrt{15}$}
+\loigiai{
+Bất phương trình bậc nhất hai ẩn có một trong các dạng $ax + y <c$; $ax + y >c$; $ax + y \le c$ ; $ax + y \ge c$, trong đó $a$, $b$, $c$ là những số cho trước, $a$ và $b$ không đồng thời bằng $0$, $x$ và $y$ là các ẩn.\\
+Do đó bất phương trình $-\dfrac{2}{5} x-5^2 y \leq-\sqrt{15}$ là bất phương trình bậc nhất hai ẩn $x$, $y$.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1005-TN
+% Mức: TH
+	Biểu diễn miền nghiệm của bất phương trình $2x-3y-6\le 0$ trên mặt phẳng tọa độ $Oxy$ là phần không gạch sọc trong hình nào sau đây?
+	\choice[2]
+	{\True
+		\begin{tikzpicture}[line join=round, line cap=round,>=stealth,thick]
+			\tikzset{every node/.style={scale=0.9}}
+			\begin{scope}
+				\clip (-2,-3) rectangle (4,1.5);
+				\fill[pattern=north west lines] (-3,-4)--(6,-4)--(6,2)--cycle;
+				\draw (5.25,1.5)--(-1.5,-3) ;
+			\end{scope}
+			\draw[->] (-2,0)--(4,0) node[below]{$x$};
+			\draw[->] (0,-3)--(0,1.5) node[left]{$y$};
+			\draw (0,0) node[below left]{$O$};
+			\foreach \x in {-1,1,2,3}
+			\draw[thin] (\x,1pt)--(\x,-1pt) node [below] {$\x$};
+			\foreach \y in {-2,-1,1}
+			\draw[thin] (1pt,\y)--(-1pt,\y) node [left] {$\y$};
+		\end{tikzpicture}
+	}
+	{
+		\begin{tikzpicture}[line join=round, line cap=round,>=stealth,thick]
+			\tikzset{every node/.style={scale=0.9}}
+			\begin{scope}
+				\clip (-2,-1.5) rectangle (4,3);
+				\fill[pattern=north east lines] (-3,4)--(6,4)--(6,-2)--cycle;
+				\draw (-1.5,3)--(5.25,-1.5);
+			\end{scope}
+			\draw[->] (-2,0)--(4,0) node[below]{$x$};
+			\draw[->] (0,-1.5)--(0,3) node[left]{$y$};
+			\draw (0,0) node[below left]{$O$};
+			\foreach \x in {-2,-1,1,2,3}
+			\draw[thin] (\x,1pt)--(\x,-1pt) node [below] {$\x$};
+			\foreach \y in {-1,1,2}
+			\draw[thin] (1pt,\y)--(-1pt,\y) node [left] {$\y$};
+		\end{tikzpicture}
+	}
+	{
+		\begin{tikzpicture}[line join=round, line cap=round,>=stealth,thick]
+			\tikzset{every node/.style={scale=0.9}}
+			\begin{scope}
+				\clip (-2,-3) rectangle (4,1.5);
+				\fill[pattern=north west lines] (-3,-4)--(-3,2)--(6,2)--cycle;
+				\draw (5.25,1.5)--(-1.5,-3);
+			\end{scope}
+			\draw[->] (-2,0)--(4,0) node[below]{$x$};
+			\draw[->] (0,-3)--(0,1.5) node[left]{$y$};
+			\draw (0,0) node[below left]{$O$};
+			\foreach \x in {-1,1,2,3}
+			\draw[thin] (\x,1pt)--(\x,-1pt) node [below] {$\x$};
+			\foreach \y in {-2,-1,1}
+			\draw[thin] (1pt,\y)--(-1pt,\y) node [left] {$\y$};
+		\end{tikzpicture}
+	}
+	{
+		\begin{tikzpicture}[line join=round, line cap=round,>=stealth,thick]
+			\tikzset{every node/.style={scale=0.9}}
+			\begin{scope}
+				\clip (-2,-1.5) rectangle (4,3);
+				\fill[pattern=north east lines] (-3,4)--(-3,-2)--(6,-2)--cycle;
+				\draw (-1.5,3)--(5.25,-1.5);
+			\end{scope}
+			\draw[->] (-2,0)--(4,0) node[below]{$x$};
+			\draw[->] (0,-1.5)--(0,3) node[left]{$y$};
+			\draw (0,0) node[below left]{$O$};
+			\foreach \x in {-1,1,2,3}
+			\draw[thin] (\x,1pt)--(\x,-1pt) node [below] {$\x$};
+			\foreach \y in {-1,1,2}
+			\draw[thin] (1pt,\y)--(-1pt,\y) node [left] {$\y$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Đường thẳng $d\colon 2x-3y-6=0$ đi qua hai điểm $(0;-2)$, $(3;0)$.\\
+		Xét điểm $O(0;0)\notin d$, ta có $2\cdot0 -3\cdot0-6=-6<0$.\\
+		Do đó $O(0;0)$ thuộc miền nghiệm của bất phương trình $2x-3y-6\le 0$.\\
+		Vậy phần không gạch sọc (chứa điểm $O$) trong hình dưới đây là miền nghiệm của bất phương trình $2x-3y-6\le 0$.
+		\begin{center}
+			\begin{tikzpicture}[line join=round, line cap=round,>=stealth,thick]
+				\tikzset{every node/.style={scale=0.9}}
+				\begin{scope}
+					\clip (-2,-3) rectangle (4,1.5);
+					\fill[pattern=north west lines] (-3,-4)--(6,-4)--(6,2)--cycle;
+					\draw (5.25,1.5)--(-1.5,-3) ;
+				\end{scope}
+				\draw[->] (-2,0)--(4,0) node[below]{$x$};
+				\draw[->] (0,-3)--(0,1.5) node[left]{$y$};
+				\draw (0,0) node[below left]{$O$};
+				\foreach \x in {-1,1,2,3}
+				\draw[thin] (\x,1pt)--(\x,-1pt) node [below] {$\x$};
+				\foreach \y in {-2,-1,1}
+				\draw[thin] (1pt,\y)--(-1pt,\y) node [left] {$\y$};
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1006-TN
+% Mức: TH
+Cho hai bất phương trình $2x+y<3\quad (1)$ và $-x+3y>5\quad (2)$ và điểm $M(0;1)$. Kết luận nào sau đây \textbf{đúng}?
+\choice
+{Điểm $M$ thuộc miền nghiệm của bất phương trình $(1)$ và $(2)$}
+{\True Điểm $M$ thuộc miền nghiệm của bất phương trình $(1)$ nhưng không thuộc miền nghiệm của bất phương trình $(2)$}
+{Điểm $M$ không thuộc miền nghiệm của bất phương trình $(1)$ nhưng thuộc miền nghiệm của bất phương trình $(2)$}
+{Điểm $M$ không thuộc miền nghiệm của cả hai bất phương trình $(1)$ và $(2)$}
+\loigiai{
+Thay điểm $M(0;1)$ vào bất phương trình $(1)$ ta được $2\cdot 0+1<3\Leftrightarrow 1<3$ (đúng).\\
+Thay điểm $M(0;1)$ vào bất phương trình $(2)$ ta được $ 0+3\cdot 1>5\Leftrightarrow 3>5$ (vô lý).
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1007-TN
+% Mức: TH
+Bạn Danh để dành được $900$ nghìn đồng. Trong một đợt ủng hộ trẻ em mồ côi, Danh đã lấy ra $x$ tờ tiền loại $50$ nghìn đồng, $y$ tờ tiền loại $100$ nghìn đồng để trao tặng. Một bất phương trình mô tả điều kiện ràng buộc đối với $x,y$ là
+\choice
+{\True $50x+100y\le 900$}
+{$50x+100y\ge 900$}
+{$100x+50y\le 900$}
+{$x+y=900$}
+\loigiai{
+Số tiền loại $50$ nghìn đồng là $50x$ nghìn đồng.\\
+Số tiền loại $100$ nghìn đồng là $100y$ nghìn đồng.\\
+Tổng số tiền bạn Danh đã lấy để trao tặng là $50x+100y$ nghìn đồng.\\
+Mà Danh để dành được $900$ nghìn đồng nên $50x+100y\le 900$.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1008-TN
+% Mức: TH
+Cặp số nào dưới đây là nghiệm của bất phương trình $2x-y>3$?
+\choice
+{\True $(3;1)$}
+{$(-2;1)$}
+{$(1;1)$}
+{$(2;1)$}
+\loigiai{
+\begin{itemize}
+\item Xét cặp số $(3;1)$, ta có $2\cdot 3 -1 = 5 >3\Rightarrow (3;1)$ là nghiệm của bất phương trình $2x-y>3$.
+\item Xét cặp số $(-2;1)$, ta có $2\cdot (-2) -1 =-5<3\Rightarrow (-2;1)$ không là nghiệm của bất phương trình $2x-y>3$.
+\item Xét cặp số $(1 ; 1)$, ta có $2\cdot 1 -1 =1<3\Rightarrow (1 ; 1)$ không là nghiệm của bất phương trình $2x-y>3$.
+\item Xét cặp số $(2 ;1)$, ta có $2\cdot 2 -1 =3\Rightarrow (2 ;1)$ không là một nghiệm của bất phương trình $2x-y>3$.
+\end{itemize}
+Vậy cặp số $(3 ; 1)$ là nghiệm của bất phương trình $2 x- y >3$.
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1009-TN
+% Mức: TH
+Cho bất phương trình $2x+3y-6 \leq 0$. Chọn khẳng định đúng trong các khẳng định sau
+\choice
+{Bất phương trình đã cho vô nghiệm.}
+{Tập nghiệm của bất phương trình là đường thẳng $2x+3y-6=0$.}
+{\True Bất phương trình đã cho có vô số nghiệm.}
+{Tập nghiệm của bất phương trình là nửa mặt phẳng bờ $2x+3y-6=0$ không chứa gốc tọa độ.}
+\loigiai{
+Đường thẳng $d\colon 2x+3y-6=0$ chia mặt phẳng tọa độ thành hai nửa mặt phẳng. Vì $2\cdot0+3\cdot0-6\le0$ nên miền nghiệm là nửa mặt phẳng bờ $d$ chứa gốc tọa độ, kể cả bờ $d$.
+
+Vậy bất phương trình có vô số nghiệm.
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1010-TN
+% Mức: TH
+Cho bất phương trình $4 x-3 y \le 5$. Khẳng định nào dưới đây đúng?
+\choice
+{$(1;-1)$ là một nghiệm của bất phương trình}
+{$(0 ; 0)$ không là một nghiệm của bất phương trình}
+{\True $(2 ; 1)$ là một nghiệm của bất phương trình}
+{$(3 ;-1)$ là một nghiệm của bất phương trình}
+\loigiai{
+\begin{itemize}
+\item Xét cặp số $(1;-1)$, ta có $4\cdot 1 -3\cdot(-1) = 7 >5\Rightarrow (1;-1)$ không là một nghiệm của bất phương trình $4 x-3 y \le 5$.
+\item Xét cặp số $(0 ; 0)$, ta có $4\cdot 0 -3\cdot0 = 0 <5\Rightarrow (0 ; 0)$ là một nghiệm của bất phương trình $4 x-3 y \le 5$.
+\item Xét cặp số $(2 ; 1)$, ta có $4\cdot2 -3\cdot1=5\Rightarrow (2 ; 1)$ là một nghiệm của bất phương trình $4 x-3 y \le 5$.
+\item Xét cặp số $(3 ;-1)$, ta có $4\cdot3-3\cdot(-1)=15>5\Rightarrow (3 ;-1)$ không là một nghiệm của bất phương trình $4 x-3 y \le 5$.
+\end{itemize}
+Vậy khẳng định $(2 ; 1)$ là một nghiệm của bất phương trình $4 x-3 y \le 5$ là khẳng định đúng.
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1011-TN
+% Mức: TH
+Khẳng định nào dưới đây là khẳng định \textbf{đúng}?
+\choice
+{Bất phương trình $3x-2 y>0$ có miền nghiệm là nửa mặt phẳng không kể bờ là đường thẳng $3x-2 y=0$ chứa điểm $O$}
+{Bất phương trình $2 x+y>1$ có miền nghiệm là nửa mặt phẳng không kể bờ là đường thẳng $2x+ y =1$ chứa điểm $O$}
+{Bất phương trình $-2 x+y+1 \le 0$ có miền nghiệm là nửa mặt phẳng kể cả bờ là đường thẳng $-2 x+y+1=0$ chứa điểm $O$}
+{\True Bất phương trình $2 x-3 y+5 \ge 0$ có miền nghiệm là nửa mặt phẳng kể cả bờ là đường thẳng $2 x-3 y+5=0$ chứa điểm $O$}
+\loigiai{
+\begin{itemize}
+\item Xét bất phương trình $3x-2 y>0$, ta có $3\cdot0 -2\cdot 0 = 0$. Do đó miền nghiệm của bất phương trình $3x-2 y>0$ không chứa điểm $O(0;0)$.
+\item Xét bất phương trình $2 x+y>1$, ta có $2\cdot0 +0= 0<1$. Do đó miền nghiệm của bất phương trình $2 x+y>1$ không chứa điểm $O(0;0)$.
+\item Xét bất phương trình $-2 x+y+1 \le 0$, ta có $-2\cdot0 +0+1= 1>0$. Do đó miền nghiệm của bất phương trình $-2 x+y+1 \le 0$ không chứa điểm $O(0;0)$.
+\item Xét bất phương trình $2 x-3 y+5 \ge 0$, ta có $2\cdot0 -3\cdot0+5= 5>0$. Do đó miền nghiệm của bất phương trình $2 x-3 y+5 \ge 0$ chứa điểm $O(0;0)$.
+\end{itemize}
+Vậy bất phương trình $-2 x+y+1 \le 0$ có miền nghiệm là nửa mặt phẳng kể cả bờ là đường thẳng $2 x-3 y+5=0$ chứa điểm $O$.
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1012-TN
+% Mức: VD
+Đường thẳng $d$ đi qua hai điểm $A(3;0)$ và $B(0;2)$. Nửa mặt phẳng bờ $d$ (không kể bờ $d$) không chứa gốc tọa độ $O$ là miền nghiệm của bất phương trình nào dưới đây?
+\choice
+{$2x+3y<6$}
+{\True $2x+3y>6$}
+{$\dfrac{x}{2}+\dfrac{y}{3}\gt 0$}
+{$\dfrac{x}{2}+\dfrac{y}{3}\lt 1$}
+\loigiai{
+Đường thẳng $d$ có phương trình $\dfrac{x}{3}+\dfrac{y}{2}=1\Leftrightarrow2x+3y=6$.
+
+Tại $O(0;0)$ ta có $2\cdot0+3\cdot0=0<6$, mà miền nghiệm không chứa $O$ và không kể bờ $d$ nên bất phương trình cần tìm là $2x+3y>6$.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1013-DS
+Điểm $O(0;0)$ thuộc miền nghiệm của bất phương trình
+\choiceTF
+{$x+3y+2\leqslant0$}
+{$x+y+2\le0$}
+{\True $2x+5y-2<0$}
+{$2x+y<0$}
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Thay $x=y=0$ vào a), ta được: $2\leqslant0$ (sai). Vì vậy $O(0;0)$ không thuộc miền nghiệm của a).
+\itemch Sai. Thay $x=y=0$ vào b), ta được: $2\leqslant0$ (sai). Vì vậy $O(0;0)$ không thuộc miền nghiệm của b).
+\itemch Đúng. Thay $x=y=0$ vào c), ta được: $-2<0$ (đúng). Vì vậy $O(0;0)$ thuộc miền nghiệm của c).
+\itemch Sai. Thay $x=y=0$ vào d), ta được: $0<0$ (sai). Vì vậy $O(0;0)$ không thuộc miền nghiêm của d).
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1014-DS
+% Mức: TH
+Một cửa hàng dành tối đa $10$ triệu để mua $x$ tạ gạo và $y$ tạ mì. Biết mỗi tạ gạo mua giá $1{,}5$ triệu, mỗi tạ mì mua giá $1{,}2$ triệu. Khi đó
+\choiceTF
+{\True Số tiền để mua $x$ tạ gạo và $y$ tạ mì là $1{,}5 x+1{,}2 y$ triệu đồng}
+{Bất phương trình biểu thị mối liên hệ giữa $x$ và $y$ là $1{,}5 x+1{,}2 y \geq 10$}
+{Cửa hàng có thể mua được $5$ tạ gạo và $5$ tạ mì}
+{\True Bất phương trình biểu thị số tiền cửa hàng mua gạo và mì là $1{,}5 x+1{,}2 y \leq 10$ với $x$, $y\ge 0$}
+\loigiai{
+\begin{itemchoice}
+\item Số tiền cửa hàng mua $x$ tạ gạo là $1{,}5x$ triệu đồng.\\
+Số tiền cửa hàng mua $y$ tạ gạo là $1{,}2y$ triệu đồng.\\
+Số tiền để mua $x$ tạ gạo và $y$ tạ mì là $1{,}5 x+1{,}2 y$ triệu đồng.
+\item Vì cửa hàng dành tối đa $10$ triệu để mua $x$ tạ gạo và $y$ tạ mì nên bất phương trình biểu thị mối liên hệ giữa $x$ và $y$ là $1{,}5 x+1{,}2 y \leq 10$.
+\item Vì số tiền cửa hàng có thể mua $5$ tạ gạo và $5$ tạ mì là $1{,}5 \cdot 5+1{,}2\cdot5=13{,}5>10$.\\
+Do đó cửa hàng không thể mua được $5$ tạ gạo và $5$ tạ mì.
+\item Vì cửa hàng dành tối đa $10$ triệu để mua $x$ tạ gạo và $y$ tạ mì nên bất phương trình biểu thị số tiền cửa hàng mua gạo và mì là $1{,}5 x+1{,}2 y \leq 10$ với $x$, $y\ge 0$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1015-DS
+% Mức: TH
+Cho bất phương trình $3x+y>3$. Xét tính đúng, sai của các mệnh đề sau.
+\choiceTF
+{Cặp số $(1;0)$ là nghiệm của bất phương trình}
+{\True Cặp số $(0;4)$ là nghiệm của bất phương trình}
+{Miền nghiệm của bất phương trình chứa gốc tọa độ $O(0;0)$}
+{\True Miền nghiệm của bất phương trình là nửa mặt phẳng không kể bờ $3x+y=3$}
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. $3\cdot1+0=3>3$ là mệnh đề sai.
+\itemch Đúng. $3\cdot0+4=4>3$ là mệnh đề đúng.
+\itemch Sai. $3\cdot0+0=0>3$ là mệnh đề sai.
+\itemch Đúng. Bất phương trình có dấu $>$ nên không kể bờ.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1016-DS
+% Mức: TH
+Cho bất phương trình $4x-3y\le 5\quad (*)$. Khi đó
+\choiceTF
+{$(1;-1)$ là nghiệm của bất phương trình $(*)$}
+{\True $(0;0)$ là nghiệm của bất phương trình $(*)$}
+{\True $(2;1)$ là nghiệm của bất phương trình $(*)$}
+{$(3;-1)$ là nghiệm của bất phương trình $(*)$}
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Thay $(1;-1)$: $4\cdot1-3\cdot(-1)=7\le5$ là mệnh đề sai.
+\itemch Đúng. Thay $(0;0)$: $4\cdot0-3\cdot0=0\le5$ là mệnh đề đúng.
+\itemch Đúng. Thay $(2;1)$: $4\cdot2-3\cdot1=5\le5$ là mệnh đề đúng.
+\itemch Sai. Thay $(3;-1)$: $4\cdot3-3\cdot(-1)=15\le5$ là mệnh đề sai.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{bt}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1017-TLN
+% Mức: TH
+Một đội sản xuất cần $3$ giờ để làm xong sản phẩm loại I và $2$ giờ để làm xong sản phẩm loại II. Biết thời gian tối đa cho việc sản xuất hai sản phẩm trên là $18$ giờ. Gọi $x$, $y$ lần lượt là số sản phẩm loại I, loại II mà đội làm được trong thời gian cho phép. Khi đó bất phương trình biểu diễn tổng thời gian làm xong hai loại sản phẩm trên có dạng $3x+by+c\le 0$. Tính giá trị của biểu thức $P=b+c$.
+\shortans{-16}
+\loigiai{
+Tổng thời gian làm xong hai loại sản phẩm là $3x+ 2y$ giờ.\\
+Vì thời gian tối đa cho việc sản xuất hai sản phẩm trên là $18$ giờ,
+Vậy ta có bất phương trình $3x+2y \le 18\Leftrightarrow 3x+2y -18\le 0$.\\
+Do đó $b=2$, $c= -18$. Suy ra $P=b+c=-16$.
+}
+\end{bt}
+
+% ===== Câu 18 =====
+\begin{bt}
+\dangbt{Biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1018-TLN
+Cho bất phương trình $\dfrac{x}{2}+\dfrac{y}{3}-1\le0$. Miền nghiệm có chứa bao nhiêu điềm $(x;y)$ với $x,y$ là các số nguyên dương?
+\shortans[oly]{1}
+\loigiai{
+Do $x>0,\dfrac{x}{2}+\dfrac{y}{3}-1\le0$ nên ta có $\dfrac{y}{3}<1\Leftrightarrow y<3$\\
+Do $y$ nguyên dương nên $y\in\{1;2\}$.\\
+Với $y=1$, ta có $\heva{&\dfrac{x}{2}+\dfrac{1}{3}-1\le0\\&x>0}\Leftrightarrow0<x\le\dfrac{4}{3}\Leftrightarrow x=1$.\\
+Với $y=2$, ta có $\heva{&\dfrac{x}{2}+\dfrac{2}{3}-1\le0\\&x>0}\Leftrightarrow0<x\le\dfrac{2}{3}\Leftrightarrow x\in\varnothing$.\\
+Vậy bất phương trình $\dfrac{x}{2}+\dfrac{y}{3}-1\le0$ có nghiệm nguyên dương là $(1;1)$.
+}
+\end{bt}
+
+% ===== Câu 19 =====
+\begin{bt}
+\dangbt{Biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1019-TLN
+% Mức: TH
+Bạn Nam tiết kiệm được $450$ nghìn đồng. Trong đợt ủng hộ các bạn học sinh đồng bào miền Trung bị lũ lụt vừa qua, bạn Nam đã ủng hộ $x$ tờ tiền loại $20$ nghìn đồng, $y$ tờ tiền loại $10$ nghìn đồng. Khi đó bất phương trình biểu diễn tổng số tiền mà bạn Nam đã ủng hộ có dạng $mx+y\le n$. Tính giá trị của biểu thức $P=m+n$.
+\shortans{47}
+\loigiai{
+Tổng số tiền bạn Nam đã ủng hộ là $20x + 10y$.\\
+Vì bạn Nam chỉ có tất cả $450$ nghìn đồng nên tổng số tiền bạn Nam đã ủng hộ không thể vượt quá $450$ nghìn đồng.\\
+Vậy ta có bất phương trình $20 x+10 y \leq 450\Leftrightarrow 2x+y\le 45$.\\
+Do đó $m=2$, $n=45$. Suy ra $P=m+n=47$.
+}
+\end{bt}
+
+% ===== Câu 20 =====
+\begin{bt}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1020-TLN
+% Mức: TH
+	Miền nghiệm của bất phương trình $x+y\le 4$ cùng với hai trục tọa độ $Ox$, $Oy$ tạo thành một tam giác. Diện tích của tam giác đó bằng bao nhiêu?
+	\shortans{8}
+	\loigiai{
+		\immini{
+			Vẽ đường thẳng $d\colon x+y=4$ đi qua hai điểm $(4;0)$ và $(0;4)$.\\
+			Xét điểm $O(0;0)\notin d$, ta có $0 + 0 <4$.\\
+			Do đó điểm $O$ thuộc miển nghiệm của bất phương trình $x+y\le 4$.\\
+			Biểu diễn miền nghiệm của bất phương trình $x+y\le 4$ ta được hình bên.\\
+			Diện tích tam giác $S=\dfrac{1}{2}\cdot 4\cdot 4=8$.
+		}
+		{
+			\begin{tikzpicture}[scale=1,line join=round, line cap=round,>=stealth,scale=.8]
+				\tikzset{every node/.style={scale=0.8}}
+				\begin{scope}
+					\clip (-1,-1) rectangle (5,5);
+					\fill[pattern=north east lines] (-2,6)--(6,6)--(6,-2)--cycle;
+					\draw (-1,5)--(5,-1) node [pos=0.45,below, sloped] {$d\colon x+y-4=0$};
+				\end{scope}
+				\draw[->] (-1.5,0)--(5.5,0) node[below]{$x$};
+				\draw[->] (0,-1)--(0,5.2) node[left]{$y$};
+				\draw (0,0) node[below left]{$O$};
+				\foreach \x in {1,2,3,4}
+				\draw[thin] (\x,1pt)--(\x,-1pt) node [below] {$\x$};
+				\foreach \y in {1,2,3,4}
+				\draw[thin] (1pt,\y)--(-1pt,\y) node [left] {$\y$};
+			\end{tikzpicture}
+		}
+	}
+\end{bt}
+
+% ===== Câu 21 =====
+\begin{bt}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1021-TLN
+% Mức: TH
+	\immini{Nửa mặt phẳng không bị gạch (không kể $d$) ở hình bên là miền nghiệm của bất phương trình có dạng $ax+by-2>0$. Giá trị của $a+b$ bằng bao nhiêu?}
+	{
+		\begin{tikzpicture}[scale=1,line join=round, line cap=round,>=stealth]
+			\tikzset{every node/.style={scale=0.9}}
+			\begin{scope}
+				\clip (-1,-2.5) rectangle (3.5,1.5);
+				\fill[pattern=north west lines] (-2,-4)--(-2,2.5)--(4.5,2.5)--cycle;
+				\draw (3.5,1.5)--(-0.5,-2.5);
+			\end{scope}
+			\draw[->] (-1,0)--(3.5,0) node[below]{$x$};
+			\draw[->] (0,-2.5)--(0,1.7) node[left]{$y$};
+			\draw (0,0) node[below left]{$O$};
+			\foreach \x in {2,3}
+			\draw[thin] (\x,1pt)--(\x,-1pt) node [above] {$\x$};
+			\foreach \y in {-2,-1}
+			\draw[thin] (1pt,\y)--(-1pt,\y) node [left] {$\y$};
+		\end{tikzpicture}
+	}
+	\shortans{0}
+	\loigiai{
+		Dựa vào hình ta thấy đường thẳng $d$ có hệ số góc khác $0$ nên gọi $(d)\colon y=ax+b$ .\\
+		Ta có : $(2;0)\in (d)\Rightarrow 2a+b=0$ và $(0;-2)\in (d)\Rightarrow b=-2$,\\
+		Vậy $(d)\colon y=x-2$ hay $x-y-2=0$.\\
+		Mà $(0;0)$ không thuộc miền nghiệm $\Rightarrow x-y-2>0$.\\
+		Do đó $a=1; b=-1 \Rightarrow a+b=0$.
+	}
+\end{bt}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1022-TLN
+% Mức: VD
+Bạn Lan mang $150\,000$ đồng đi nhà sách để mua một số quyển tập và bút. Biết rằng giá một quyển tập là $8\,000$ đồng và giá của một cây bút là $6\,000$ đồng. Bạn Lan có thể mua được tối đa bao nhiêu quyển tập nếu bạn đã mua $10$ cây bút.
+\shortans{11}
+\loigiai{
+Gọi $x$, $y$ lần lượt là số tập và số bút. Điều kiện $x>0$, $y>0$.
+
+• Bất phương trình biểu diễn số tập và bút có thể mua được phụ thuộc vào số tiền mang theo là $8\,000x+6\,000y \leq 150\,000$.
+
+• Bạn Lan có thể mua được tối đa số quyển tập nếu bạn đã mua $10$ cây bút là $8\,000x+6\,000 \cdot 10 \leq 150\,000 \Leftrightarrow x \leq 11,25$.
+
+• Vì $x$ nguyên dương nên số quyển tập tối đa bạn Lan mua được $11$ quyển.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+\dangbt{Nhận biết và tìm nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1023-TL
+% Mức: TH
+	Cho tam giác $ABC$ có $A(0;3), B(-1;2), C(2;1)$. Tìm điều kiện của tham số $m$ để điểm $M\left(m;\dfrac{2m-1}{2} \right)$ nằm bên trong tam giác $ABC$.
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=1,>=stealth, font=\footnotesize, line join=round, line cap=round]
+				\path
+				(0,3)coordinate (A) (-1,2)coordinate (B) (2,1)coordinate (C) (0,2)coordinate (M)
+				;
+				\draw[fill=cyan!50](A)--(B)--(C)--cycle;
+				\draw[->] (-2,0)--(3,0) node[below]{$x$};
+				\draw[->] (0,-1)--(0,4) node[left]{$y$};
+				\node at (0,0) [below left]{$O$};
+				\foreach \x/\g in {A/30,B/180,C/-45,M/0}
+				\fill[black]  (\x) circle (1pt)
+				($(\g:3mm)+(\x)$) node {$\x$};
+			\end{tikzpicture}
+		\end{center}
+		Đường thẳng $AB\colon \dfrac{x-0}{-1-0}=\dfrac{y-3}{2-3}\Leftrightarrow x-y+3=0$.\\
+		Đường thẳng $BC\colon \dfrac{x+1}{2+1}=\dfrac{y-2}{1-2}\Leftrightarrow x+3y-5=0$.\\
+		Đường thẳng $AC\colon \dfrac{x-0}{2-0}=\dfrac{y-3}{1-3}\Leftrightarrow x+y-3=0$.\\
+		Điều kiện cần và đủ để điểm $M$ nằm bên trong tam giác $ABC$ là điểm $M$ cùng với mỗi đỉnh $A$, $B$, $C$ lần lượt cùng phía với nhau đối với cạnh $AB$, $AC$, $BC$.
+		\begin{itemize}
+			\item $M$ và $A$ nằm cùng phí đối với $BC$
+			$\Leftrightarrow\left(0+3\cdot 3-5\right)
+			\left(m+3\cdot \dfrac{2m-1}{2}-5\right)>0
+			\Leftrightarrow m>\dfrac{13}{8}$.
+			\item $M$ và $B$ nằm cùng phí đối với $AC$
+			$\Leftrightarrow \left(-1+2-3\right)
+			\left( m+\dfrac{2m-1}{2}-3\right)>0
+			\Leftrightarrow m<\dfrac{7}{4}$.
+			\item $M$ và $C$ nằm cùng phí đối với $AB$
+			$\Leftrightarrow \left(2-1+3\right)
+			\left(m-\dfrac{2m-1}{2}+3\right)>0
+			\Leftrightarrow 14>0$.
+		\end{itemize}
+		Suy ra $\dfrac{13}{8}<m<\dfrac{7}{4}$ thỏa mãn điểm $M\left(m;\dfrac{2m-1}{2} \right)$ nằm bên trong tam giác $ABC$.
+	}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+\dangbt{Biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn}
+% ID: T10C2B3-ON1024-TL
+% Mức: TH
+	Biểu diễn miền nghiệm của bất phương trình $\dfrac{5x+y-1}{2}\ge x+y+1$ trên mặt phẳng tọa độ $Oxy$.
+	\loigiai{
+		Ta có $\dfrac{5x+y-1}{2}>x+y+1\Leftrightarrow 5x+y-1 >2x+2y+2\Leftrightarrow 3x-y-3\ge 0$.
+		\begin{itemize}
+			\item Vẽ đường thẳng $\Delta\colon 3x-y-3=0$ đi qua hai điểm $\left(1;0\right)$ và $\left(0;-3\right)$.
+			\item Xét điểm $O(0; 0)\notin \Delta$. Ta có $3\cdot0-0-3=-3<0$.
+			\item Do đó, miền nghiệm của bất phương trình $3x-y-3\ge 0$ là nửa mặt phẳng bờ $\Delta$ không chứa điểm $O$ kể cả đường thẳng $\Delta$.
+		\end{itemize}
+		\begin{center}
+			\begin{tikzpicture}[scale=.9,>=stealth, font=\footnotesize, line join=round, line cap=round]
+				\def\a{3} \def\b{-3}
+				\def\xmin{-3} \def\xmax{3}
+				\def\ymin{-4} \def\ymax{2}
+				\draw[->] (\xmin,0)--(\xmax+.2,0) node [below]{$x$};
+				\draw[->] (0,\ymin)--(0,\ymax+.2) node [left]{$y$};
+				\node at (0,0) [below left]{$O$};
+				\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+				\fill[pattern=north east lines] (\xmin,\ymin)--plot(\x,{\a*(\x)+\b})--(\xmin,\ymax) --cycle;
+				\draw[smooth,samples=300] plot(\x,{\a*(\x)+\b});
+				\node[rotate=70,right] at (.5,-3.2) {$\Delta\colon 3x -y -3= 0$};
+				\draw[fill=black] (0,-3)circle (1pt) node[ below right]{$-3$};
+				\draw[fill=black] (1,0)circle (1pt) node[above right]{$1$};
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{bt}

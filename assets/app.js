@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["215", "28/12/2026", ["Toán 10, Chương I và II: Bài 2 có 4 Đề ôn, Bài 3 có 2 Đề ôn, Bài 4 và hai bài cuối chương mỗi bài 1 Đề ôn; mỗi đề 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận. Câu còn lại nằm ở Luyện thêm.", "Đã sửa nhiều lời giải tính sai hoặc thiếu ở hai chương này; 42 câu bất phương trình để nhầm ở Bài 2 đã về đúng Bài 3."]],
     ["214", "28/12/2026", ["Toán 10 Bài 1 Mệnh đề: gom 14 bộ rời thành 3 đề ôn, mỗi đề 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu còn lại ở mục Luyện thêm", "Toán 10 Bài 1: bỏ câu trùng, sửa đáp án và lời giải sai; luyện riêng từng dạng ở trang Phương pháp"]],
     ["213", "28/12/2026", ["Vật lí 10 Bài 21: gom thành 3 đề ôn, mỗi đề 18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu còn lại ở mục Luyện thêm", "Vật lí 10 Bài 21: bỏ câu trùng, sửa câu sai, vẽ lại hình còn thiếu, thêm câu về ngẫu lực; viết lại Phương pháp theo 6 dạng"]],
     ["212", "28/12/2026", ["Vật lí 10 Bài 19: gom thành 3 đề ôn, mỗi đề 18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu còn lại ở mục Luyện thêm", "Vật lí 10 Bài 19: bỏ câu trùng, sửa câu chưa chặt chẽ, thêm câu mới có lời giải"]],

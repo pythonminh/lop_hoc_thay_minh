@@ -1,0 +1,1627 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài 2. Tập hợp và các phép toán trên tập hợp
+% Số câu: 91
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3001-TLN
+% Mức: TH
+Lớp $10A$ có $10$ học sinh giỏi môn Toán, $15$ học sinh giỏi môn Vật lí, $8$ học sinh giỏi cả môn Toán và Vật lí. Tính số học sinh giỏi ít nhất một môn (Toán hoặc Vật lí) của lớp $10A$.
+\shortans{17}
+\loigiai{Gọi $A$ là tập hợp các học sinh giỏi môn Toán. Gọi $B$ là tập hợp các học sinh giỏi môn Vật lí. Ta có $n(A)=10$, $n(B)=15$, $n(A\cap B)=8$. Số học sinh giỏi ít nhất mộn môn (Toán hoặc Vật lí) là\begin{align*}n(A\cup B)=n(A)+n(B)-n(A\cap B)=10+15-8=17.\end{align*}Vậy có $17$ học sinh hoặc giỏi Toán hoặc giỏi Vật lí.}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3002-TLN
+% Mức: TH
+Lớp 10A có 10 học sinh giỏi Toán, 15 học sinh giỏi Văn, 5 học sinh giỏi cả hai môn và 17 học sinh không giỏi môn nào. Tính số học sinh lớp 10A.
+\shortans{37}
+\loigiai{+) Số học sinh giỏi môn Toán hoặc môn Văn là $10+15-5=20$.+) Học sinh lớp 10A gồm học sinh giỏi Toán hoặc giỏi Văn và học sinh không giỏi môn nào. Vậy số học sinh của lớp là $20+17=37$.}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3003-TLN
+% Mức: TH
+Trong đợt phát động ủng hộ sách, vở cho học sinh vùng lũ lụt, lớp $10A$ thống kê trong danh sách có $25$ học sinh ủng hộ vở, $27$ học sinh ủng hộ sách. Tính số học sinh của lớp $10A$ biết tất cả học sinh trong lớp đều tham gia ủng hộ, có $10$ học sinh ủng hộ cả sách và vở.
+\shortans{42}
+\loigiai{Gọi $A$ là tập hợp các học sinh ủng hộ sách, $B$ là tập hợp các học sinh ủng hộ vở. Khi đó, $A \cup B$ là tập hợp các học sinh của lớp, $A \cap B$ là tập hợp các học sinh ủng hộ cả sách và vở. Ta có $n(A)=25$, $n(B)=27$, $n(A \cap B)=10$. \begin{center} \includegraphics[width=\linewidth, keepaspectratio]{DataPicture/842_1_13_LG_14_9_2026_h22_48_18_1.png} \end{center} Vậy số học sinh của lớp $10 A$ là $n(A \cup B)=n(A)+n(B)-n(A \cap B)=25+27-10=42$ (học sinh).}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3004-TLN
+% Mức: TH
+Trong đột khảo sát nghề, giáo viên chủ nhiệm lớp $10$D đưa ra ba nhóm ngành cho học sinh lựa chọn, đó là: Giáo dục, Y tế, Công nghệ thông tin. Học sinh có thể chọn từ một đến ba nhóm ngành nêu trên hoặc không chọn nhóm ngành nào trong ba nhóm ngành trên. Giáo viên chủ nhiệm thống kê theo từng nhóm ngành và được kết quả: có $6$ học sinh chọn nhóm ngành Giáo dục, $9$ học sinh chọn nhóm ngành $Y$ tế, $10$ học sinh chọn nhóm ngành Công nghệ thông tin, $22$ học sinh không chọn nhóm ngành nào trong ba nhóm trên. Nếu thống kê số lượng học sinh chọn theo từng hai nhóm ngành được kết quả: có $3$ học sinh chọn hai nhóm ngành Giáo dục và $Y$ tế, $2$ học sinh chọn hai nhóm ngành $Y$ tế và Công nghệ thông tin, $3$ học sinh chọn hai nhóm ngành Giáo dục và Công nghệ thông tin. Hỏi có bao nhiêu học sinh chọn cả ba nhóm ngành nêu trên biết lóp $10$D có 40 học sinh?
+\shortans{1}
+\loigiai{Gọi $A, B, C$ lần lượt là tập hợp học sinh chọn nhóm ngành Giáo dục, $Y$ tế, Công nghệ thông tin. Khi đó, $A\cup B \cup C$ là tập hợp các học sinh chọn ít nhất một trong ba nhóm ngành trên. Do lớp $10$D có $40$ học sinh và $22$ học sinh không chọn nhóm ngành trong ba nhóm ngành trên nên số học sinh chọn ít nhất một trong ba nhóm ngành trên là $40-22=18$. Ta có $n(A)=6, n(B)=9, n(C)=10, n\left(A\cup B \cup C\right)=18, n\left(A\cap B\right)=3, n\left(B \cap C\right)=2, n\left(A \cap C\right)=3$.Áp dụng công thức$n\left(A\cup B \cup C\right)=n(A)+n(B)+n(C)-n\left(B \cap C\right)-n\left(A\cap V\right)-n\left(A \cap C\right)+n\left(A\cap B \cap C\right)$. Ta có số học sinh chọn cả ba nhóm ngành nêu trên là\begin{eqnarray*}n\left(A\cap B \cap C\right)&=& n\left(A\cup B \cup C\right)+n\left(B \cap C\right)+n\left(A\cap B\right)+n\left(A \cap C\right)-n(A)-n(B)-n(C)&=& 18+3+2+3-6-9-10=1.\end{eqnarray*}}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3005-TLN
+% Mức: TH
+Một lớp học có $36$ học sinh, trong đó $20$ người thích bóng rổ, $14$ người thích bóng bàn và $10$ người không thích môn nào trong hai môn thể thao này. Có bao nhiêu học sinh của lớp thích bóng rổ nhưng không thích bóng bàn?
+\shortans{12}
+\loigiai{Kí hiệu $A$ là tập hợp các học sinh của lớp, $B=\{x \in A \mid x$ thích bóng rổ $\}$.$C=\{x \in A \mid x$ thích bóng bàn $\}$;$D=\{x \in A \mid x$ không thích môn nào trong hai môn $\}$. Theo giả thiết, $n(A)=36, n(B)=20, n(C)=14, n(D)=10$.+) Số học sinh thích một trong hai môn: $n(B \cup C)=n(A)-n(D)=36-10=26$. \begin{center} \includegraphics[width=\linewidth, keepaspectratio]{DataPicture/842_1_17_LG_14_9_2026_h22_48_18_1.png} \end{center} Số học sinh thích cả hai môn thể thao: $n(B \cap C)=n(B)+n(C)-n(B \cup C)=20+14-26=8$.+) Số học sinh thích bóng rổ nhưng không thích bóng bàn:$n(B \setminus C)=n(B)-n(B \cap C)=20-8=12.$}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3006-TLN
+% Mức: TH
+Lớp 10C có $45$ học sinh, trong đó có $18$ học sinh tham gia cuộc thi vẽ đồ họa trên máy tính, $24$ học sinh tham gia cuộc thi tin học văn phòng cấp trường và $9$ học sinh không tham gia cả hai cuộc thi này. Hỏi có bao nhiêu học sinh của lớp 10C tham gia đồng thời hai cuộc thi?
+\shortans{6}
+\loigiai{Gọi $X$ là tập hợp các học sinh của lớp 10C.$A$ là tập hợp các học sinh tham gia cuộc thi vẽ đồ họa trên máy tính,$B$ là tập hợp các học sinh tham gia cuộc thi tin học văn phòng cấp trường. \begin{center} \includegraphics[width=\linewidth, keepaspectratio]{DataPicture/842_1_18_LG_14_9_2026_h22_48_18_1.png} \end{center} Theo biểu đồ Ven ta có: $n(A)=18, n(B)=24, n(X)=45$.$n(A \cup B)$ là số học sinh tham gia ít nhất một trong hai cuộc thi, bằng: $45-9=36$ (học sinh). Mà $n(A \cup B)=n(A)+n(B)-n(A \cap B)$ (do các học sinh tham gia cả 2 cuộc thi được tính hai lần). Suy ra số học sinh tham gia cả 2 cuộc thi là:$n(A \cap B)=18+24-36=6.$Vậy có $6$ học sinh của lớp 10C tham gia đồng thời hai cuộc thi.}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3007-TLN
+% Mức: TH
+Lớp 10E có $18$ bạn chơi cầu lông, $15$ bạn chơi cờ vua, $10$ bạn chơi cả hai môn và $12$ bạn không chơi môn nào trong hai môn thể thao này. Lớp 10E có bao nhiêu học sinh?
+\shortans{35}
+\loigiai{Kí hiệu $A$ là tập hợp các học sinh của lớp 10E,$B=\{x \in A \mid x$ chơi cầu lông $\}$,$C=\{x \in A \mid x$ chơi cờ vua $\}$,$D=\{x \in A \mid x$ không chơi cầu lông, cũng không chơi cờ vua $\}$. Theo giả thiết, $n(B)=18, n(C)=15, n(B \cap C)=10$ và $n(D)=12$. \begin{center} \includegraphics[width=\linewidth, keepaspectratio]{DataPicture/842_1_19_LG_14_9_2026_h22_48_18_1.png} \end{center} +) Số học sinh của lớp $10 E$ chơi ít nhất một môn thể thao:$n(B \cup C)=n(B)+n(C)-n(B \cap C)=18+15-10=23.$+) Số học sinh của lớp: $n(A)=n(B \cup C)+n(D)=23+12=35$.}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3008-TLN
+% Mức: TH
+Trong số $35$ học sinh của lớp 10H, có $20$ học sinh thích môn Toán, $16$ học sinh thích môn Tiếng Anh và $12$ học sinh thích cả hai môn này. Hỏi lớp 10H có bao nhiêu học sinh không thích các môn học này?
+\shortans{11}
+\loigiai{Gọi $A, B$ lần lượt là tập hợp các học sinh thích môn Toán và Tiếng Anh, $X$ là tập hợp học sinh lớp 10H. Theo giả thiết,$n(A)=20, n(B)=16, n(A \cap B)=12, n(X)=35.$ \begin{center} \includegraphics[width=\linewidth, keepaspectratio]{DataPicture/842_1_20_LG_14_9_2026_h22_48_18_1.png} \end{center} +) Nhận thấy rằng, nếu tính tổng $n(A)+n(B)$ thì ta được số học sinh thích ít nhất một trong hai môn Toán và Tiếng Anh, nhưng số học sinh thích cả hai môn Toán và Tiếng Anh được tính hai lần. Do đó, số học sinh thích ít nhất một trong hai môn Toán và Tiếng Anh là:$n(A \cup B)=n(A)+n(B)-n(A \cap B)=20+16-12=24.$+) Trong số $35$ học sinh lớp 10H, có $24$ học sinh thích ít nhất một trong hai môn Toán và Tiếng Anh, còn lại số học sinh không thích cả hai môn này là: $35-24=11$ (học sinh).}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3009-TLN
+% Mức: TH
+Trong một cuộc khảo sát người tiêu dùng, trong $100$ người uống cà phê được khảo sát, có $55$ người thêm đường, $65$ người thêm sữa và $30$ người thêm cả đường và sữa. Hỏi trong số $100$ người đó, có bao nhiêu người không thêm đường hoặc sữa?
+\shortans{10}
+\loigiai{Kí hiệu $U$ là tập hợp $100$ người được khảo sát, $A$ là tập hợp người thêm đường, $B$ là tập hợp người thêm sữa (trong số $100$ người đó). Khi đó, $A \cap B$ là tập hợp người thêm cả đường và sữa, $A \cup B$ là tập hợp người thêm ít nhất đường hoặc sữa. \begin{center} \includegraphics[width=\linewidth, keepaspectratio]{DataPicture/842_1_21_LG_14_9_2026_h22_48_18_1.png} \end{center} Theo giả thiết ta có $n(A)=55, n(B)=65, n(A \cap B)=30$.+) Số người thêm ít nhất đường hoặc sữa là $n(A \cup B)=n(A)+n(B)-n(A \cap B)=55+65-30=90$.+) Số người không thêm đường hoặc sữa là $n(U)-n(A \cup B)=100-90=10$.}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3010-TLN
+% Mức: TH
+Trong đợt thi giải chạy ngắn cấp trường, lớp 10B có $15$ học sinh đăng kí thi nội dung chạy $100$m, $10$ học sinh đăng kí thi nội dung chạy 200m. Biết lớp 10B có $40$ học sinh và có $19$ học sinh không đăng kí thi nội dung nào. Hỏi lớp 10B có bao nhiêu bạn đăng kí thi cả hai nội dung?
+\shortans{4}
+\loigiai{Số học sinh đăng kí tham gia ít nhất một nội dung là $40-19 = 21$ (học sinh). Số học sinh đăng kí tham gia cả hai nội dung là $15 + 10-21 = 4$ (học sinh). Vậy có $4$ học sinh đăng kí tham gia cả hai nội dung.}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3011-TLN
+% Mức: TH
+Lớp 10A có $27$ học sinh tham gia ít nhất một trong hai câu lạc bộ bóng đá và cờ vua, trong đó có $19$ học sinh tham gia câu lạc bộ bóng đá, $15$ học sinh tham gia câu lạc bộ cờ vua. Biết trong lớp có 8 học sinh không tham gia câu lạc bộ nào trong hai câu lạc bộ trên. Hỏi lớp 10A có bao nhiêu học sinh?
+\shortans{35}
+\loigiai{Gọi $A$ là tập hợp các học sinh tham gia câu lạc bộ bóng đá, $B$ là tập hợp các học sinh tham gia câu lạc bộ cờ vua. \begin{center} \includegraphics[width=\linewidth, keepaspectratio]{DataPicture/842_1_24_LG_14_9_2026_h22_48_18_1.png} \end{center} Khi đó, $A\cup B$ là tập hợp các học sinh tham gia ít nhất một trong hai câu lạc bộ bóng đá và cờ vua. Ta có số phần tử của $A$ là 19, số phần tử của $B$ là 15, số phần tử của $A\cup B$ là 27.[a)]{1}+) Tập hợp các học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua chính là $A\setminus B$ và cũng là tập hợp $(A\cup B)\setminus B$. Số phần tử của tập hợp $(A\cup B)\setminus B$ chính là số phần tử của $A\cup B$ trừ đi số phần tử của $B$. Vậy số học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua là $27-15=12$ (học sinh).+) Tập hợp các học sinh tham gia cả hai câu lạc bộ chính là tập hợp $A\cap B$. Số phần tử của $A\cap B$ bằng số phần tử của tập hợp $A$ trừ đi số phần tử của tập hợp các học sinh chỉ tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua. Số học sinh tham gia cả hai câu lạc bộ là $19-12=7$ (học sinh).+) Số học sinh của lớp 10A là $27+8=35$ (học sinh).}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3012-TLN
+% Mức: TH
+Một nhóm có $12$ học sinh chuẩn bị cho hội diễn văn nghệ. Trong danh sách đăng kí tham gia tiết mục múa và tiết mục hát của nhóm đó, có $5$ học sinh tham gia tiết mục múa, $3$ học sinh tham gia cả hai tiết mục. Hỏi có bao nhiêu học sinh trong nhóm tham gia tiết mục hát? Biết có $4$ học sinh của nhóm không tham gia tiết mục nào.
+\shortans{6}
+\loigiai{Vì nhóm có $12$ học sinh, trong đó có $4$ học sinh không tham gia tiết mục nào nên tổng số học sinh tham gia hai tiết mục múa và hát là $12-4=8$ (học sinh). Lại có trong $5$ học sinh tham gia tiết mục múa, có 3 học sinh tham gia cả hai tiết mục. Vậy số học sinh chỉ tham gia tiết mục múa là $5-3=2$ (học sinh). Do đó số học sinh tham gia tiết mục hát là $8- 2=6$ (học sinh). Vậy trong nhóm có $6$ học sinh tham gia tiết mục hát.}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3013-TLN
+% Mức: TH
+Tính sĩ số học sinh lớp $10A$ biết lớp có $21$ em thích cờ vua, $18$ học em bóng bàn, $26$ em thích vẽ, $14$ em thích cờ vua và bóng bàn, $12$ em thích bóng bàn và vẽ, $15$ em thích cờ vua và vẽ, $9$ em thích cả $3$ môn và còn lại $10$ em không thích môn nào.
+\shortans{43}
+\loigiai{Sử dụng biểu đồ Ven \begin{center} \includegraphics[width=\linewidth, keepaspectratio]{DataPicture/842_1_27_LG_14_9_2026_h22_48_18_1.png} \end{center} Số học sinh không thích môn nào: $10$. Số học sinh thích cả ba môn: $9$. Số học sinh chỉ thích cờ vua và bóng bàn: $14-9=5$. Số học sinh chỉ thích bóng bàn và vẽ: $12-9=3$. Số học sinh chỉ thích vẽ và cờ vua: $15-9=6$. Số học sinh chỉ thích cờ vua: $21-9-6-5=1$. Số học sinh chỉ thích bóng bàn: $18-9-3-5=1$. Số học sinh chỉ thích vẽ: $26-9-6-3=8$. Vậy số học sinh lớp $10A$ là: $10+9+5+3+6+1+1+8=43$.}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3014-TLN
+% Mức: TH
+Trong số $40$ học sinh của lớp 10A, có $20$ học sinh thích môn Toán, $16$ học sinh thích môn Tiếng Anh và $13$ học sinh thích cả hai môn này. Tính tổng số học sinh thích cả hai môn và số học sinh không thích cả hai môn Toán, Anh.
+\shortans{30}
+\loigiai{
+Gọi $X$ là tập hợp số học sinh của lớp 10A,\\
+$A$ là tập hợp học sinh của lớp 10A thích môn Toán,\\
+$B$ là tập hợp học sinh của lớp 10A thích môn Tiếng Anh.\\
+Theo giả thiết đề bài ta có
+$$
+n(X)=40, n(A)=20, n(B)=16, n(A\cap B)=13.
+$$
+Số học sinh lớp 10A thích một trong hai môn Toán và Anh là
+$$
+n(A \cup B)=n(A)+n(B)-n(A \cap B)=20+16-13=23.
+$$
+Số học sinh lớp 10A không thích cả hai môn Toán Anh là
+$n(X)-n(A\cup B)=40-23=17$.\\
+Vậy tổng số học sinh thích cả hai môn và số học sinh không thích cả hai môn Toán, Anh là $17+13=30$\,(học sinh).
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3015-TLN
+% Mức: TH
+Có $7$ vận động viên TDTT đều được đăng kí ít nhất một môn bóng bàn, cầu lông. Kết quả có $4$ vận động viên đăng kí bóng bàn, $5$ vận động viên đăng kí cầu lông. Hỏi có bao nhiêu vận động viên chỉ đăng kí môn cầu lông?
+\shortans{3}
+\loigiai{
+Gọi $A$ là tập hợp các vận động viên đăng kí bóng bàn, $B$ là tập hợp các vận động viên đăng kí cầu lông.\\
+Ta có
+\[
+n(A \cup B) = 7,\quad n(A) = 4,\quad n(B) = 5.
+\]
+Suy ra
+\[
+n(B \setminus A) = n(B) - n(A \cap B) = n(A \cup B) - n(A) = 7 - 4 = 3.
+\]
+Vậy có $3$ vận động viên chỉ đăng kí môn cầu lông.
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3016-TLN
+% Mức: TH
+Lớp $10C1$ có $45$ học sinh chuẩn bị cho hội diễn văn nghệ chào mừng ngày nhà giáo Việt Nam $20/11$. Trong danh sách đăng kí tham gia tiết mục nhảy Flashmob và tiết mục hát, có $35$ học sinh tham gia tiết mục nhảy Flashmob, $10$ học sinh tham gia cả hai tiết mục. Hỏi có bao nhiêu học sinh trong lớp tham gia tiết mục hát? Biết rằng lớp $10C1$ có bạn Kiệt, Hạ, Toàn, Thiện bị khuyết tật hòa nhập nên không tham gia tiết mục nào.
+\shortans{16}
+\loigiai{
+\immini{Kí hiệu $A$ là tập hợp học sinh tham gia tiết mục nhảy Flashmob, $B$ là tập hợp học sinh tham gia tiết mục hát, $E$ là tập hợp học sinh trong lớp. Ta có thể biểu diễn ba tập hợp đó bằng biểu đồ Ven như hình bên.\\
+Khi đó $A \cap B$ là tập hợp học sinh tham gia cả hai tiết mục. Số phần tử của tập hợp $A$ là $35$, số phần tử của tập hợp $A \cap B$ là $10$, số phần tử của tập hợp $E$ là $45$.}{\begin{tikzpicture}
+% Khung chữ nhật E
+\draw[thick] (-3.5,-2.6) rectangle (5,3);
+\node at (4.6,-1.8) {$E$};
+% Vùng giao A ∩ B tô sọc chéo
+\begin{scope}
+\clip (-1,0) circle (2);
+\fill[pattern=north west lines] (1,0) circle (2);
+\end{scope}
+% Tập A
+\draw (-1,0) circle (2);
+\node at (-2.1,1.2) {$A$};
+% Tập B
+\draw (1,0) circle (2);
+\node at (2.2,1.2) {$B$};
+% Các số liệu
+\node at (-2.2,-0.5) {$25$};
+\node at (0,0) {$10$};
+\node at (2.5,-0.5) {$4$};
+\end{tikzpicture}}
+Số học sinh tham gia ít nhất một trong hai tiết mục là $45 - 4 = 41$ (học sinh).\\
+Số học sinh tham gia tiết mục hát mà không tham gia tiết mục nhảy Flashmob là $41 - 35 = 6$ (học sinh).\\
+Số học sinh tham gia tiết mục hát là $6 + 10 = 16$ (học sinh).
+}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3017-TLN
+% Mức: TH
+Trong kỳ thi chọn học sinh giỏi các môn văn hóa, lớp $10A$ có $7$ học sinh đăng ký dự thi môn Toán, $5$ học sinh đăng ký dự thi môn Lý, $6$ học sinh đăng ký dự thi môn Hóa; trong đó có $3$ học sinh đăng ký dự thi cả Toán và Lý, có $4$ học sinh đăng ký dự thi cả Toán và Hóa, có $2$ học sinh đăng ký dự thi cả Lý và Hóa, có $1$ học sinh đăng ký dự thi cả ba môn. Tìm số học sinh lớp $10A$ đăng ký dự thi các môn Toán, Lý, Hóa.
+\shortans{10}
+\loigiai{Gọi T, L, H lần lượt là tập hợp các học sinh đăng ký dự thi môn Toán, môn Lý, môn Hóa của lớp $10A$. Biểu diễn các tập bằng biểu đồ Ven như hình vẽ \begin{center} \includegraphics[width=\linewidth, keepaspectratio]{DataPicture/842_1_37_LG_14_9_2026_h22_48_18_1.png} \end{center}   Dựa vào biểu đồ Ven, ta có  Số HS thi $1$ môn Toán là $7-3-4+1=1$.  Số HS thi $1$ môn Lý là $5-3-2+1=1$.  Số HS thi $1$ môn Hóa là $6-4-2+1=1$.  Số HS thi $2$ môn là $2+1+3=6$.  Số HS thi $3$ môn là $1$.  Vậy số HS thi ba môn trên là $1+1+1+6+1=10$.}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3018-TLN
+% Mức: TH
+Trong kỳ thi học sinh giỏi môn Văn và Toán cấp trường, lớp $10A$ có $17$ bạn được công nhận học  sinh giỏi Văn, $25$ bạn học sinh giỏi Toán. Tìm số học sinh giỏi cả Văn và Toán. Biết lớp $10A$ có $45$ học sinh  và có $13$ bạn không đạt học sinh giỏi môn nào cả.
+\shortans{10}
+\loigiai{Gọi $A, B$ lần lượt là tập hợp các học sinh giỏi môn Văn, giỏi Toán của lớp $10A$. Khi đó  + $A\cap B$ là tập hợp các học sinh giỏi cả Văn và Toán.  + $A\cup B$ là tập hợp các học sinh giỏi Văn hoặc Toán.  + Số bạn đạt học sinh giỏi Văn hoặc Toán là $45-13=32$.  Ta có $n(A\cup B)=n(A)+n(B)-n(A\cap B)\Leftrightarrow 32=17+25-n(A\cap B)\Leftrightarrow n(A\cap B)=10.$  Vậy số học sinh giỏi cả Văn và Toán là $10$.}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3019-TLN
+% Mức: TH
+Một cửa hàng điện máy khảo sát $100$ khách hàng về việc mua tủ lạnh và máy giặt. Kết quả cho thấy có $60$ khách hàng mua tủ lạnh, $50$ khách hàng mua máy giặt, và $25$ khách hàng không mua cả hai sản phẩm. Hỏi có bao nhiêu khách hàng mua cả tủ lạnh và máy giặt?
+\shortans{35}
+\loigiai{Gọi $A$ là tập hợp khách hàng mua tủ lạnh, $B$ là tập hợp khách hàng mua máy giặt.
+Ta có $|A| = 60$, $|B| = 50$.
+Số khách hàng không mua cả hai sản phẩm là $25$, nên số khách hàng mua ít nhất một trong hai sản phẩm là $100 - 25 = 75$.
+Theo công thức hợp của hai tập hợp: $|A \cup B| = |A| + |B| - |A \cap B|$.
+Thay số vào, ta có $75 = 60 + 50 - |A \cap B|$.
+$75 = 110 - |A \cap B|$.
+$|A \cap B| = 110 - 75 = 35$.
+Vậy có $35$ khách hàng mua cả tủ lạnh và máy giặt.}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3020-TLN
+Biết rằng lớp 10A6 có $17$ bạn thích nấu ăn và $21$ bạn thích đọc sách. Trong số các bạn thích nấu ăn hoặc thích đọc sách có $5$ bạn thích cả hai. Lớp vẫn còn $5$ bạn không thích nấu ăn và không thích đọc sách. Hỏi lớp 10A6 có tổng cộng bao nhiêu học sinh?
+\shortans[4]{38}
+
+\loigiai{
+Gọi ${A}$ là tập hợp các bạn thích nấu ăn, ta có: $n(A)=17$.
+
+Gọi ${B}$ là tập hợp các bạn thích đọc sách, ta có: $n(B)=21$.
+
+$A\cap B$ là tập hợp các bạn thích nấu ăn và thích đọc sách, ta có: $n(A\cap B)=5$.
+
+$A\cup B$ là tập hợp tất cả các bạn thích nấu ăn hoặc thích đọc sách, ta có: $n(A\cup B)=17+21-5=33$.
+
+Tổng số học sinh của lớp là: $33+5=38$.
+}\end{ex}
+
+% ===== Câu 21 =====
+\begin{bt}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3021-TLN
+Lớp 10A có $45$ học sinh, trong đó có $15$ học sinh được xếp loại học lực giỏi, $20$ học sinh được xếp loại hạnh kiểm tốt, $10$ em vừa được xếp loại học lực giỏi, vừa có hạnh kiểm tốt. Hỏi có bao nhiêu học sinh xếp loại học lực giỏi hoặc xếp loại hạnh kiểm tốt?
+\shortans[oly]{25}
+\loigiai{
+Gọi A là tập hợp học sinh được xếp loại học lực giỏi.\\
+Gọi B là tập hợp học sinh được xếp loại hạnh kiểm tốt.\\
+Khi đó $A\cap B$ là tập hợp học sinh vừa được xếp loại học lực giỏi, vừa có hạnh kiểm tốt.\\
+$A\cup B$ là tập hợp học sinh xếp loại học lực giỏi hoặc xếp loại hạnh kiểm tốt.\\
+Ta có $n(A\cup B)=n(A)+n(B)-n(A\cap B)=15+20-10=25$.
+}
+\end{bt}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3022-TLN
+% Mức: VD
+Một lớp học có $25$ học sinh chơi bóng đá, $23$ học sinh chơi bóng bàn, $14$ học sinh chơi cả bóng đá và bóng bàn, $6$ học sinh không chơi môn nào. Tìm số học sinh chỉ chơi một môn thể thao.
+\shortans{20}
+\loigiai{
+Gọi $A$ là tập hợp các học sinh chơi bóng đá, $B$ là tập hợp các học sinh chơi bóng bàn, $C$ là tập hợp các học sinh không chơi môn thể thao nào.
+Ta có
+$|A|$ là số học sinh chơi bóng đá;
+$|B|$ là số học sinh chơi bóng bàn;
+$|C|$ là số học sinh không chơi môn thể thao nào.
+Khi đó số học sinh chỉ chơi một môn thể thao là:
+$|A|+|B|-2| A \cap B| = 25+23- 2 \cdot 14=20$.
+}
+\end{ex}
+
+% ===== Câu 23 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3023-TLN
+Lớp 12A3 có tổng cộng $36$ học sinh, các học sinh này đều thích xem phim rạp hoặc thích xem ca nhạc. Có $20$ học sinh thích xem phim rạp (trong số này có các học sinh thích xem ca nhạc) và $24$ học sinh thích xem ca nhạc (trong số này có các học sinh thích xem phim rạp). Hỏi lớp 12A3 có bao nhiêu học sinh thích xem phim rạp và thích xem ca nhạc.
+\shortans[4]{8}
+
+\loigiai{
+Số học sinh chỉ thích xem phim rạp và không thích xem ca nhạc là: $36-24=12$.
+
+Số học sinh thích xem phim rạp và thích xem ca nhạc là: $20-12=8$.
+}\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3024-TLN
+Mỗi học sinh của lớp 10A5 đều thích nấu ăn hoặc thích đọc sách. Biết rằng lớp có $19$ bạn thích nấu ăn (trong số này có các bạn thích đọc sách), có $17$ bạn thích đọc sách (trong số này có các bạn thích nấu ăn) và có $5$ bạn thích nấu ăn và thích đọc sách. Hỏi lớp 10A5 có tổng cộng bao nhiêu học sinh?
+\shortans[4]{31}
+
+\loigiai{
+Gọi ${A}$ là tập hợp các bạn thích nấu ăn, ta có: $n(A)=19$.
+
+Gọi ${B}$ là tập hợp các bạn thích đọc sách, ta có: $n(B)=17$.
+
+$A\cap B$ là tập hợp các bạn thích nấu ăn và thích đọc sách, ta có: $n(A\cap B)=5$.
+
+$C=A\cup B$ là tập hợp tất cả các bạn của lớp 10A5, ta có: $n(C)=19+17-5=31$.
+}\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3025-TLN
+Lớp 12B6 có $17$ bạn biết chơi bóng đá, $15$ bạn biết chơi cờ tướng, $14$ bạn biết chơi cờ vua, $4$ bạn biết chơi bóng đá và biết chơi cờ tướng, $4$ bạn biết chơi cờ tướng và biết chơi cờ vua, $6$ bạn biết chơi bóng đá và biết chơi cờ vua và $3$ biết chơi cả ba môn. Hỏi lớp 12B6 có tất cả bao nhiêu học sinh biết ít nhất một môn thể thao?
+\shortans[4]{35}
+
+\loigiai{
+Gọi A là tập hợp các bạn biết chơi bóng đá, B là tập hợp các bạn biết chơi cờ tướng, C là tập hợp các bạn biết chơi cờ vua.
+
+Ta có: $n(A)=17, n(B)=15, n(C)=14$.
+
+$n(A\cap B)=4, n(A\cap C)=6, n(B\cap C)=4$.
+
+$n(A\cap B \cap C)=3$.
+
+Số học sinh biết ít nhất một môn thể thao là:
+
+$n(A\cup B \cup C)=n(A)+n(B)+n(C)+n(A\cap B \cap C)-n(A\cap B)-n(A\cap C)-n(B\cap C)$
+
+$=17+15+14+3-4-6-4=35$.
+
+Đáp án: 35
+}\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3026-TLN
+Lớp 12A9 có $20$ bạn thích đọc sách, $21$ bạn thích đi du lịch, $20$ bạn thích nấu ăn, $6$ bạn thích đọc sách và thích đi du lịch, $7$ bạn thích đi du lịch và thích nấu ăn, $7$ bạn thích đọc sách và thích nấu ăn, $4$ có cả ba sở thích. Hỏi lớp 12A9 có tất cả bao nhiêu học sinh chỉ có đúng một sở thích trong các sở thích trên?
+\shortans[4]{33}
+
+\loigiai{
+Gọi A là tập hợp các bạn thích đọc sách, B là tập hợp các bạn thích đi du lịch, C là tập hợp các bạn thích nấu ăn.
+
+Ta có: $n(A)=20, n(B)=21, n(C)=20$.
+
+$n(A\cap B)=6, n(A\cap C)=7, n(B\cap C)=7$.
+
+$n(A\cap B \cap C)=4$.
+
+Số học sinh chỉ thích đọc sách là: $20-6-7+4=11$
+
+Số học sinh chỉ thích đi du lịch là: $21-6-7+4=12$
+
+Số học sinh chỉ thích nấu ăn là: $20-7-7+4=10$
+
+Số học sinh chỉ có đúng một sở thích: $11+12+10=33$.
+
+Đáp án: 33
+}\end{ex}
+
+% ===== Câu 27 =====
+\begin{bt}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3027-TLN
+Trong số $50$ học sinh của lớp 10A có $15$ bạn được xếp loại học lực giỏi, $25$ bạn được xếp loại hạnh kiểm tốt, trong đó có $10$ bạn vừa có học lực giỏi vừa có hạnh kiểm tốt. Bạn nào có học lực giỏi hoặc hạnh kiểm tốt thì được khen thưởng. Hỏi lớp 10A có bao nhiêu bạn được khen thưởng?
+\shortans[oly]{30}
+\loigiai{
+Số học sinh có học lực giỏi hoặc hạnh kiểm tốt là $15+25-10=30$.
+
+Vậy có $30$ học sinh được khen thưởng.
+}
+\end{bt}
+
+% ===== Câu 28 =====
+\begin{bt}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT3028-TLN
+Cho tập hợp $B=\left\{x\in\mathbb{N}^{*}|-3<x\le4\right\}$. Tập hợp $B$ có tất cả bao nhiêu tập hợp con?
+\shortans[oly]{16}
+\loigiai{
+Ta có: $B=\left\{x\in\mathbb{N}^{*}|-3<x\le4\right\}$ $=\{1;2;3;4\}$.\\
+Vậy tập $B$ có $2^{4}=16$.
+}
+\end{bt}
+
+% ===== Câu 29 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3029-TLN
+Số phần tử của tập hợp $G=\{n\in \mathbb{N}\mid |n+14|<125\}$ là
+
+\shortans[4]{111}
+
+\loigiai{
+Ta có $|n+14|<125\Leftrightarrow -139<n<111$.
+
+Suy ra $n\in[0;110]\cap\mathbb{N}$.
+
+Vậy tập hợp có $111$ phần tử.
+
+}
+\end{ex}
+
+% ===== Câu 30 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3030-TLN
+Số phần tử của tập hợp $E=\{n\in \mathbb{N} \mid 9<n^2<256\}$ là
+
+\shortans[4]{12}
+
+\loigiai{
+Từ $9<n^2<256$ suy ra $\sqrt{9}<n<\sqrt{256}$.
+
+Do đó $n=4,5,\ldots,15$.
+
+Vậy tập hợp có $12$ phần tử.
+
+}\end{ex}
+
+% ===== Câu 31 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3031-TLN
+Số phần tử của tập hợp $B=\left\{x\in \mathbb{Q}\mid x=\dfrac{1}{2^n},n\in \mathbb{N},x\ge \dfrac{1}{4096}\right\}$ là
+
+\shortans[4]{13}
+
+\loigiai{
+Ta có $\dfrac{1}{2^n}\ge \dfrac{1}{2^12}\Leftrightarrow n\le 12$.
+
+Vì $n\in\mathbb{N}$ nên $n=0,1,2,\ldots,12$.
+
+Do đó tập hợp có $13$ phần tử.
+
+}\end{ex}
+
+% ===== Câu 32 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3032-TLN
+Tính tổng các phần tử của tập hợp $D=\left\{x=k^2-2\mid k\in \mathbb{Z},\,-5\le k\le 1\right\}$.
+
+\shortans[4]{43}
+
+\loigiai{
+Ta có
+
+$D=\left\{-2, -1, 2, 7, 14, 23\right\}$.
+
+Tổng các phần tử của tập hợp là
+
+$-2-1+2+7+14+23=43$.
+
+}\end{ex}
+
+% ===== Câu 33 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3033-TLN
+Cho tập hợp $C=\left\{n\in\mathbb{Z}\mid -74<6n+3<151\text{ và }n\vdots 4\right\}$. Tập hợp ${C}$ có bao nhiêu phần tử?
+
+\shortans[4]{10}
+
+\loigiai{
+Ta có $-74<6n+3<151\Leftrightarrow -12\le n\le 24$.
+
+Các số chia hết cho $4$ trong đoạn trên là $C=\left\{-12,-8,\ldots,20,24\right\}$.
+
+Vậy tập hợp ${C}$ có $10$ phần tử.
+
+}\end{ex}
+
+% ===== Câu 34 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3034-TLN
+Cho tập hợp $K=\left\{y\in\mathbb{R}\mid y=x^{2} - 5 x + 3, x\in\mathbb{R}\right\}$. Tìm phần tử có giá trị nhỏ nhất của tập hợp ${K}$. (Kết quả làm tròn đến hàng phần mười)
+
+\shortans[4]{-3,3}
+
+\loigiai{
+Ta có $y=\left(x-\frac{5}{2}\right)^2-\frac{13}{4}\ge - \frac{13}{4}$.
+
+Dấu “=” xảy ra khi $x=\frac{5}{2}$.
+
+Vậy phần tử nhỏ nhất của tập hợp là $- \frac{13}{4}\approx -3,3$.
+
+}\end{ex}
+
+% ===== Câu 35 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3035-TLN
+Tính tổng các phần tử của tập hợp $N=\left\{x\in\mathbb{N}\mid (5x^2-35x)(x^4-25x^2+144)=0\right\}$.
+
+\shortans[4]{14}
+
+\loigiai{
+Ta có
+
+$5x^2-35x=x(5x-35)=0\Leftrightarrow x=0, x=7$.
+
+$x^4-25x^2+144=(x^2-16)(x^2-9)=0\Leftrightarrow x=\pm 4,\pm 3$.
+
+Suy ra $N=\left\{0;3;4;7\right\}$.
+
+Tổng các phần tử là 14.
+
+}\end{ex}
+
+% ===== Câu 36 =====
+\begin{bt}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3036-TLN
+Tìm số phần tử của tập hợp $A=\left\{x\in\mathbb{R}/(x-1)(x+2)\left(x^{3}-4x\right)=0\right\}$.
+\shortans[oly]{4}
+\loigiai{
+$(x-1)(x+2)\left(x^{3}-4x\right)=0$ $\Leftrightarrow\hoac{&x-1=0\\&x+2=0\\&x^{3}-4x=0}\Leftrightarrow\hoac{&x=1\\&x=-2\\&x=0\\&x=2}$\\
+$\Rightarrow A=\{1;-2;0;2\}$. Vậy $A$ có 4 phần tử.
+}
+\end{bt}
+
+% ===== Câu 37 =====
+\begin{ex}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-LT3037-TLN
+Cho số thực $m<0$ và hai tập hợp $A=(-\infty;9m)$, $B=\left(\dfrac{4}{m};+\infty\right)$. Biết tập hợp tất cả các giá trị của $m$ để $A\cap B\ne\varnothing$ là khoảng $(a;b)$. Tính $b-a$ (kết quả làm tròn đến hàng phần trăm).
+\shortans{0,67}
+\loigiai{
+$A\cap B\ne\varnothing\Leftrightarrow \dfrac4m<9m$.
+
+Vì $m<0$ nên nhân hai vế với $m$ ta đổi chiều: $4>9m^2\Leftrightarrow m^2<\dfrac49\Leftrightarrow -\dfrac23<m<\dfrac23$.
+
+Kết hợp $m<0$ ta được $-\dfrac23<m<0$, tức là $a=-\dfrac23$, $b=0$.
+
+Vậy $b-a=\dfrac23\approx0{,}67$.
+}
+\end{ex}
+
+% ===== Câu 38 =====
+\begin{bt}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-LT3038-TLN
+Cho hai tập hợp: $A=[m-3;m+2]$, $B=(-3;5)$ với $m\in\mathbb{R}$. Có bao nhiêu giá trị nguyên của $m$ để: $A\subset B$
+\shortans[oly]{2}
+\loigiai{
+Để $A\subset B$ thì $-3<m-3<m+2<5$ hay ta có: $\heva{&-3<m-3\\&m+2<5}\Leftrightarrow0<m<3$.
+\[\Rightarrow m\in\{1;2\}\]
+}
+\end{bt}
+
+% ===== Câu 39 =====
+\begin{bt}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-LT3039-TLN
+Cho hai tập hợp $A=[-4;1]$, $B=[-3;m]$ với $m>-3$. Có bao nhiêu giá trị nguyên của $m$ để $A\cup B=A$?
+\shortans[oly]{4}
+\loigiai{
+Điều kiện: $m>-3$.\\
+Ta có: $A\cup B=A$ khi và chỉ khi $B\subset A$, tức là $m\leqslant1$.\\
+Đối chiếu điều kiện, ta được $-3<m\leqslant1$. Suy ra $m\in\{-2;-1;0;1\}$. Vậy có $4$ giá trị.
+}
+\end{bt}
+
+\subsection{Tự luận}
+
+% ===== Câu 40 =====
+\begin{bt}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3040-TL
+Mỗi học sinh của lớp $10A_{1}$ đều biết chơi đá cầu hoặc cầu lông, biết rằng có 25 em biết chơi đá cầu, 30 em biết chơi cầu lông, 15 em biết chơi cả hai. Hỏi lớp $10A_{1}$có bao nhiêu em chỉ biết đá cầu? bao nhiêu em chỉ biết đánh cầu lông? Sĩ số lớp là bao nhiêu?
+\loigiai{
+\begin{center}
+\includegraphics[width=3.6cm]{images/C1B2_image413.png}
+\end{center}
+Dựa vào biểu đồ ven ta suy ra số học sinh chỉ biết đá cầu là $25-15=10$\\
+Số học sinh chỉ biết đánh cầu lông là $30-15=15$\\
+Do đó ta có sĩ số học sinh của lớp $10A_{1}$là $10+15+15=40$
+}
+\end{bt}
+
+% ===== Câu 41 =====
+\begin{bt}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3041-TL
+Trong lớp 10C có 45 học sinh trong đó có 25 em thích môn Văn, 20 em thích môn Toán, 18 em thích môn Sử, 6 em không thích môn nào, 5 em thích cả ba môn. Hỏi số em thích chỉ một môn trong ba môn trên.
+\loigiai{
+Gọi $a,b,c$ theo thứ tự là số học sinh chỉ thích môn Văn, Sử, Toán;\\
+$x$ là số học sịnh chỉ thích hai môn là văn và toán
+\begin{center}
+\includegraphics[width=6.6cm]{images/C1B2_image419_v.png}
+\end{center}
+$y$ là số học sịnh chỉ thích hai môn là Sử và toán\\
+$z$ là số học sịnh chỉ thích hai môn là văn và Sử\\
+Ta có số em thích ít nhất một môn là $45-6=39$\\
+Sựa vào biểu đồ ven ta có hệ phương trình
+\[\heva{&a+x+z+5=25\ (1)\\&b+y+z+5=18\ (2)\\&c+x+y+5=20\ (3)\\&x+y+z+a+b+c+5=39\ (4)}\]
+Cộng vế với vế (1), (2), (3) ta có\\
+$a+b+c+2(x+y+z)+15=63$ (5)\\
+Từ (4) và (5) ta có
+\[a+b+c+2(39-5-a-b-c)+15=63\]
+\[\Leftrightarrow a+b+c=20\]
+Vậy chỉ có 20 em thích chỉ một môn trong ba môn trên.
+}
+\end{bt}
+
+% ===== Câu 42 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3042-TL
+% Mức: TH
+Một cuộc khảo sát về sở thích đọc sách của $100$ học sinh cho thấy: $45$ học sinh thích đọc truyện trinh thám, $38$ học sinh thích đọc truyện khoa học viễn tưởng, $32$ học sinh thích đọc truyện lịch sử. Có $15$ học sinh thích cả trinh thám và khoa học viễn tưởng, $12$ học sinh thích cả khoa học viễn tưởng và lịch sử, $10$ học sinh thích cả trinh thám và lịch sử. Biết rằng có $5$ học sinh thích đọc cả ba loại truyện trên. Hỏi có bao nhiêu học sinh không thích đọc bất kỳ loại truyện nào trong ba loại trên?
+\loigiai{
+Gọi $A$ là tập hợp học sinh thích đọc truyện trinh thám.
+Gọi $B$ là tập hợp học sinh thích đọc truyện khoa học viễn tưởng.
+Gọi $C$ là tập hợp học sinh thích đọc truyện lịch sử.
+Theo đề bài, ta có:
+$|A| = 45$
+$|B| = 38$
+$|C| = 32$
+$|A \cap B| = 15$
+$|B \cap C| = 12$
+$|A \cap C| = 10$
+$|A \cap B \cap C| = 5$
+Số học sinh thích ít nhất một trong ba loại truyện là:
+$|A \cup B \cup C| = |A| + |B| + |C| - (|A \cap B| + |B \cap C| + |A \cap C|) + |A \cap B \cap C|$
+$|A \cup B \cup C| = 45 + 38 + 32 - (15 + 12 + 10) + 5$
+$|A \cup B \cup C| = 115 - 37 + 5 = 83$
+Tổng số học sinh được khảo sát là $100$.
+Số học sinh không thích đọc bất kỳ loại truyện nào là:
+$100 - |A \cup B \cup C| = 100 - 83 = 17$
+Vậy có $17$ học sinh không thích đọc bất kỳ loại truyện nào trong ba loại trên.
+}
+\end{ex}
+
+% ===== Câu 43 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3043-TL
+% Mức: TH
+Trong một lớp học có $50$ học sinh, có $28$ học sinh tham gia câu lạc bộ bóng đá, $20$ học sinh tham gia câu lạc bộ bóng rổ, và $15$ học sinh tham gia câu lạc bộ cờ vua. Biết rằng có $10$ học sinh tham gia cả bóng đá và bóng rổ, $8$ học sinh tham gia cả bóng rổ và cờ vua, $6$ học sinh tham gia cả bóng đá và cờ vua. Có $3$ học sinh tham gia cả ba câu lạc bộ. Hỏi có bao nhiêu học sinh không tham gia câu lạc bộ nào?
+\loigiai{
+Gọi $B$ là tập hợp học sinh tham gia câu lạc bộ bóng đá.
+Gọi $R$ là tập hợp học sinh tham gia câu lạc bộ bóng rổ.
+Gọi $C$ là tập hợp học sinh tham gia câu lạc bộ cờ vua.
+Theo đề bài, ta có:
+$|B| = 28$
+$|R| = 20$
+$|C| = 15$
+$|B \cap R| = 10$
+$|R \cap C| = 8$
+$|B \cap C| = 6$
+$|B \cap R \cap C| = 3$
+Số học sinh tham gia ít nhất một câu lạc bộ là:
+$|B \cup R \cup C| = |B| + |R| + |C| - (|B \cap R| + |R \cap C| + |B \cap C|) + |B \cap R \cap C|$
+$|B \cup R \cup C| = 28 + 20 + 15 - (10 + 8 + 6) + 3$
+$|B \cup R \cup C| = 63 - 24 + 3 = 42$
+Tổng số học sinh trong lớp là $50$.
+Số học sinh không tham gia câu lạc bộ nào là:
+$50 - |B \cup R \cup C| = 50 - 42 = 8$
+Vậy có $8$ học sinh không tham gia câu lạc bộ nào.
+}
+\end{ex}
+
+% ===== Câu 44 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3044-TL
+% Mức: TH
+Một lớp học có 40 học sinh. Trong đó có 25 học sinh thích môn Toán, 20 học sinh thích môn Văn và 10 học sinh thích cả hai môn Toán và Văn.
+a) Tính số học sinh chỉ thích môn Toán.
+b) Tính số học sinh chỉ thích môn Văn.
+c) Tính số học sinh thích ít nhất một trong hai môn.
+d) Tính số học sinh không thích cả hai môn Toán và Văn.
+\loigiai{Gọi A là tập hợp các học sinh thích môn Toán, B là tập hợp các học sinh thích môn Văn.
+Theo đề bài, ta có:
+$|A| = 25$
+$|B| = 20$
+$|A \cap B| = 10$
+
+a) Số học sinh chỉ thích môn Toán là: $|A| - |A \cap B| = 25 - 10 = 15$ học sinh.
+
+b) Số học sinh chỉ thích môn Văn là: $|B| - |A \cap B| = 20 - 10 = 10$ học sinh.
+
+c) Số học sinh thích ít nhất một trong hai môn là: $|A \cup B| = |A| + |B| - |A \cap B| = 25 + 20 - 10 = 35$ học sinh.
+
+d) Tổng số học sinh trong lớp là 40.
+Số học sinh không thích cả hai môn Toán và Văn là: $40 - |A \cup B| = 40 - 35 = 5$ học sinh.}
+\end{ex}
+
+% ===== Câu 45 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3045-TL
+% Mức: TH
+Một lớp học có 30 học sinh. Trong đó có 18 học sinh giỏi Toán, 15 học sinh giỏi Văn và 8 học sinh giỏi cả Toán và Văn.
+a) Tính số học sinh chỉ giỏi Toán.
+b) Tính số học sinh chỉ giỏi Văn.
+c) Tính số học sinh giỏi ít nhất một môn.
+d) Tính số học sinh không giỏi môn nào trong hai môn Toán và Văn.
+\loigiai{Gọi T là tập hợp các học sinh giỏi Toán, V là tập hợp các học sinh giỏi Văn.
+Theo đề bài, ta có:
+$|T| = 18$
+$|V| = 15$
+$|T \cap V| = 8$
+
+a) Số học sinh chỉ giỏi Toán là: $|T| - |T \cap V| = 18 - 8 = 10$ học sinh.
+
+b) Số học sinh chỉ giỏi Văn là: $|V| - |T \cap V| = 15 - 8 = 7$ học sinh.
+
+c) Số học sinh giỏi ít nhất một môn là: $|T \cup V| = |T| + |V| - |T \cap V| = 18 + 15 - 8 = 25$ học sinh.
+
+d) Tổng số học sinh trong lớp là 30.
+Số học sinh không giỏi môn nào trong hai môn Toán và Văn là: $30 - |T \cup V| = 30 - 25 = 5$ học sinh.}
+\end{ex}
+
+% ===== Câu 46 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3046-TL
+% Mức: TH
+Trong một cuộc khảo sát về sở thích đọc sách của 100 người, có 60 người thích đọc truyện trinh thám, 45 người thích đọc truyện khoa học viễn tưởng và 20 người thích đọc cả hai loại truyện này.
+a) Tính số người chỉ thích đọc truyện trinh thám.
+b) Tính số người chỉ thích đọc truyện khoa học viễn tưởng.
+c) Tính số người thích đọc ít nhất một loại truyện.
+d) Tính số người không thích đọc cả truyện trinh thám và truyện khoa học viễn tưởng.
+\loigiai{Gọi T là tập hợp những người thích đọc truyện trinh thám, K là tập hợp những người thích đọc truyện khoa học viễn tưởng.
+Theo đề bài, ta có:
+$|T| = 60$
+$|K| = 45$
+$|T \cap K| = 20$
+
+a) Số người chỉ thích đọc truyện trinh thám là: $|T| - |T \cap K| = 60 - 20 = 40$ người.
+
+b) Số người chỉ thích đọc truyện khoa học viễn tưởng là: $|K| - |T \cap K| = 45 - 20 = 25$ người.
+
+c) Số người thích đọc ít nhất một loại truyện là: $|T \cup K| = |T| + |K| - |T \cap K| = 60 + 45 - 20 = 85$ người.
+
+d) Tổng số người được khảo sát là 100.
+Số người không thích đọc cả truyện trinh thám và truyện khoa học viễn tưởng là: $100 - |T \cup K| = 100 - 85 = 15$ người.}
+\end{ex}
+
+% ===== Câu 47 =====
+\begin{bt}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3047-TL
+\nguon{TRƯỜNG THPT TỰ LẬP-GK1-NĂM 25-26}
+Học sinh lớp 10A trường THPT Hồ Thị Kỷ có 25 em thích chơi bóng chuyền, 30 em thích chơi bóng đá, 15 em thích cả hai môn và 5 em không thích môn nào trong hai môn đó. Hỏi lớp 10A có bao nhiêu học sinh?
+\loigiai{
+Gọi tập hợp học sinh thích chơi bóng chuyền là $M$.\\
+Gọi tập hợp học sinh thích chơi bóng đá là $N$.\\
+Theo bài ra ta có $n(M)=25,n(N)=30,n(M\cap N)=15$.\\
+Số học sinh hoặc thích chơi bóng đá hoặc thích chơi bóng chuyền là $n(M\cup N)=n(M)+n(N)-n(M\cap N)=25+30-15=40$.\\
+Vậy số học sinh lớp 10A là $40+5=45$.
+}
+\end{bt}
+
+% ===== Câu 48 =====
+\begin{bt}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3048-TL
+Trong đợt văn nghệ chào mừng ngày 20/11, lớp $10\ A$ đăng kí tham gia hai tiết mục, đó là hát tốp ca và múa. Gọi $A$ là tập hợp các học sinh tham gia hát tốp ca, $B$ là tập hợp các học sinh tham gia múa, $E$ là tập hợp các học sinh của lớp. Mô tả các tập hợp sau đây:
+\begin{enumerate}[a)]
+\item $A\cap B$
+\item $A\cup B$;
+\item $A\setminus B$;
+\item $E\setminus A$; g) $E\setminus(A\cup B)$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $A\cap B$ là tập hợp các học sinh tham gia cả hai tiết mục là hát tốp ca và múa.
+\item $A\cup B$ là tập hợp các học sinh tham gia ít nhất một trong hai tiết mục là hát tốp ca hoặc múa.
+\item $A\setminus B$ là tập hợp các học sinh tham gia hát tốp ca nhưng không tham gia múa.
+\item $E\setminus A$ là tập hợp các học sinh của lớp $10\ A$ không tham gia hát tốp ca.\\
+g) $E\setminus(A\cup B)$ là tập hợp các học sinh của lớp $10\ A$ không tham gia tiết mục nào trong hai tiết mục hát tốp ca và múa.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 49 =====
+\begin{bt}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3049-TL
+Lớp 10B có 28 học sinh tham gia câu lạc bộ thể thao và 19 học sinh tham gia câu lạc bộ âm nhạc. Biết rằng có 10 học sinh tham gia cả hai câu lạc bộ trên.
+\begin{enumerate}[a)]
+\item Có bao nhiêu học sinh tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc?
+\item Có bao nhiêu học sinh tham gia ít nhất một trong hai câu lạc bộ trên?
+\item Biết lớp 10B có 40 học sinh. Có bao nhiêu học sinh không tham gia câu lạc bộ thể thao? Có bao nhiêu học sinh không tham gia cả hai câu lạc bộ?
+\end{enumerate}
+\loigiai{
+Kí hiệu $A$ là tập hợp học sinh tham gia câu lạc bộ thể thao, $B$ là tập hợp học sinh tham gia câu lạc bộ âm nhạc, $E$ là tập hợp học sinh của lớp $10\ B$. Ta có thể biểu diễn ba tập hợp trên bằng biểu đồ Ven.
+\begin{center}
+\includegraphics[width=5.6cm]{images/C1B2_image357.png}
+\end{center}
+Khi đó, $A\cap B$ là tập hợp học sinh tham gia cả hai câu lạc bộ trên. Số phần tử của $A$ là 28, số phần tử của $B$ là 19, số phần tử của tập hợp $A\cap B$ là 10.
+\begin{enumerate}[a)]
+\item Tập hợp các học sinh tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc là tập hợp $A\setminus B$. Số phần tử của $A\setminus B$ chính là số phần tử của $A$ trừ đi số phần tử của $A\cap B$. Vậy số học sinh tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc là: $28-10=18$ (học sinh).
+\item Tập hợp các học sinh tham gia ít nhất một trong hai câu lạc bộ trên chính là tập hợp $A\cup B$. Do khi đếm số học sinh tham gia câu lạc bộ thể thao là 28, số học sinh tham gia câu lạc bộ âm nhạc là 19 thì số học sinh tham gia cả hai câu lạc bộ là 10 được tính hai lần. Vậy số học sinh tham gia ít nhất một trong hai câu lạc bộ trên là: $28+19-10=37$ (học sinh).
+\item Số phần tử của $E$ là 40. Tập hợp các học sinh không tham gia câu lạc bộ thể thao là phần bù của $A$ trong $E$. Vậy số học sinh không tham gia câu lạc bộ thể thao là: $40-28=12$ (học sinh).\\
+Tập hợp các học sinh không tham gia cả hai câu lạc bộ là phần bù của $A\cup B$ trong $E$. Vậy số học sinh không tham gia cả hai câu lạc bộ là: $40-37=3$ (học sinh).
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 50 =====
+\begin{bt}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3050-TL
+Lớp $10\ A$ có 27 học sinh tham gia ít nhất một trong hai câu lạc bộ bóng đá và cờ vua, trong đó có 19 học sinh tham gia câu lạc bộ bóng đá, 15 học sinh tham gia câu lạc bộ cờ vua.
+\begin{enumerate}[a)]
+\item Có bao nhiêu học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua?
+\item Có bao nhiêu học sinh tham gia cả hai câu lạc bộ?
+\item Biết trong lớp có 8 học sinh không tham gia câu lạc bộ nào trong hai câu lạc bộ trên. Lớp 10 A có bao nhiêu học sinh?
+\end{enumerate}
+\loigiai{
+Gọi $A$ là tập hợp các học sinh tham gia câu lạc bộ bóng đá, $B$ là tập hợp các học sinh tham gia câu lạc bộ cờ vua.
+\begin{center}
+\includegraphics[width=3.6cm]{images/C1B2_image396.png}
+\end{center}
+Khi đó, $A\cup B$ là tập hợp các học sinh tham gia ít nhất một trong hai câu lạc bộ bóng đá và cờ vua. Ta có số phần tử của $A$ là 19, số phần tử của $B$ là 15, số phần tử của $A\cup B$ là 27.
+\begin{enumerate}[a)]
+\item Tập hợp các học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua chính là $A\setminus B$ và cũng là tập hợp $(A\cup B)\setminus B$.\\
+Số phần tử của tập hợp $(A\cup B)\setminus B$ chính là số phần tử của $A\cup B$ trừ đi số phần tử của $B$.\\
+Vậy số học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua là: $27-15=12$ (học sinh).
+\item Tập hợp các học sinh tham gia cả hai câu lạc bộ chính là tập hợp $A\cap B$.\\
+Số phần tử của $A\cap B$ bằng số phần tử của tập hợp $A$ trừ đi số phần tử của tập hợp các học sinh chỉ tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua.\\
+Số học sinh tham gia cả hai câu lạc bộ là: $19-12=7$ (học sinh).
+\item Số học sinh của lớp $10\ A$ là $:27+8=35$ (học sinh).
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 51 =====
+\begin{bt}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3051-TL
+% Mức: VD
+Lớp 10 $A$ có $45$ học sinh trong đó có $25$ em học giỏi môn Toán, $23$ em học giỏi môn Lý, $20$ em học giỏi môn Hóa, $11$ em học giỏi cả môn Toán và môn Lý, $8$ em học giỏi cả môn Lý và môn Hóa, $9$ em học giỏi cả môn Toán và môn Hóa. Hỏi lớp $10A$ có bao nhiêu bạn học giỏi cả ba môn Toán, Lý, Hóa? (biết rằng mỗi học sinh trong lớp học giỏi ít nhất một trong ba môn Toán, Lý, Hóa).
+\loigiai{
+Gọi $T$, $L$, $H$ lần lượt là tập hợp học sinh giỏi môn Toán, Lý, Hóa.
+Ta có công thức $|T \cup L \cup H| = |T| + |L| + |H| - |T \cap L| - |L \cap H| - |H \cap T| + |T \cap L \cap H|$.
+Thay số: $45 = 25 + 23 + 20 - 11 - 8 - 9 + |T \cap L \cap H|$.
+$\Leftrightarrow |T \cap L \cap H| = 45 - (25 + 23 + 20) + (11 + 8 + 9)$.
+$\Leftrightarrow |T \cap L \cap H| = 45 - 68 + 28$.
+$\Leftrightarrow |T \cap L \cap H| = 5$.
+Vậy có 5 học sinh giỏi cả ba môn Toán, Lý, Hóa.
+5
+}
+\end{bt}
+
+% ===== Câu 52 =====
+\begin{bt}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT3052-TL
+Để phục vụ cho một hội nghị quốc tế, ban tổ chức huy động 35 người phiên dịch tiếng Anh, 30 người phiên dịch tiếng Pháp, trong đó có 16 người phiên dịch được cả hai thứ tiếng Anh và Pháp. Hãy trả lời các câu hỏi sau:
+\begin{enumerate}[a)]
+\item Ban tổ chức đã huy động bao nhiêu người phiên dịch cho hội nghị đó?
+\item Có bao nhiêu người chỉ phiên dịch được tiếng Anh?
+\item Có bao nhiêu người chỉ phiên dịch được tiếng Pháp?
+\end{enumerate}
+\loigiai{
+Gọi A là tập hợp những người phiên dịch tiếng Anh, $B$ là tập hợp những người phiên dịch tiếng Pháp.\\
+Ta có: $n(A)=35,n(B)=30$.\\
+Biểu đồ Ven
+\begin{center}
+\includegraphics[width=5.1cm]{images/C1B2_image505.png}
+\end{center}
+\begin{enumerate}[a)]
+\item $n(A\cup B)=n(A)+n(B)-n(A\cap B)=35+30-16=49$\\
+Vậy ban tổ chức đã huy động 49 người phiên dịch cho hội nghị đó
+\item $n(A\setminus B)=n(A)-n(A\cap B)=35-16=19$\\
+Vậy có 19 người chỉ phiên dịch được tiếng Anh
+\item $n(B\setminus A)=n(B)-n(B\cap A)=30-16=14$\\
+Vậy có 14 người chỉ phiên dịch được tiếng Pháp
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 53 =====
+\begin{bt}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-LT3053-TL
+Cho các tập hợp: $A=\{1;2;3;4\}$, $B=\{2;4;6;8\}$, $C=\{3;4;5;6\}$.
+Tìm: $A\cup B,A\cup C,B\cup C,A\cap B,A\cap C,B\cap C,(A\cup B)\cap C,A\cup(B\cup C)$.
+\loigiai{
+Hợp của hai tập hợp:
+
+$A\cup B=\{1;2;3;4;6;8\}$; $A\cup C=\{1;2;3;4;5;6\}$; $B\cup C=\{2;3;4;5;6;8\}$.
+
+Giao của hai tập hợp:
+
+$A\cap B=\{2;4\}$; $A\cap C=\{3;4\}$; $B\cap C=\{4;6\}$.
+
+Từ đó $(A\cup B)\cap C=\{3;4;6\}$ và $A\cup(B\cup C)=\{1;2;3;4;5;6;8\}$.
+}
+\end{bt}
+
+% ===== Câu 54 =====
+\begin{bt}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-LT3054-TL
+Cho $A=\{1;2;3;4\}$; $B=\{2;4;6\}$; $C=\{1;3;5\}$. Xác định các tập hợp sau:
+\begin{enumerate}[a)]
+\item $A\cap B;A\cup B$.
+\item $A\cap C;A\cup C$.
+\item $B\cap C;B\cup C$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $A\cap B=\{2;4\};A\cup B=\{1;2;3;4;6\}$.
+\item $A\cap C=\{1;3\};A\cup C=\{1;2;3;4;5\}$.
+\item $B\cap C=\varnothing;B\cup C=\{1;2;3;4;5;6\}$.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 55 =====
+\begin{bt}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-LT3055-TL
+Cho $E=\{a,b,c,d\}$; $F=\{b,c,e,g\}$; $G=\{c,d,e,f\}$. Chứng minh rằng:
+\[E\cap(F\cup G)=(E\cap F)\cup(E\cap G).\]
+\loigiai{
+Ta có: $\heva{&F\cup G=\{b,c,d,e,f,g\}\Rightarrow E\cap(F\cup G)=\{b,c,d\}\\&E\cap F=\{b,c\};E\cap G=\{c;d\}\Rightarrow(E\cap F)\cup(E\cap G)=\{b,c,d\}}$
+\[\Rightarrow E\cap(F\cup G)=(E\cap F)\cup(E\cap G).\]
+}
+\end{bt}
+
+% ===== Câu 56 =====
+\begin{bt}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-LT3056-TL
+Cho các tập hợp sau $A=\left\{x\in\mathbb{R}|\left(x-2x^{2}\right)\left(x^{2}-3x+2\right)=0\right\}$ và $B=\{n\in\mathbb{N}|3<n(n+1)<31\}$. Tìm $A\cap B$
+\loigiai{
+Ta có: $A=\{0;1;2\}$ và $B=\{2;3;4;5\}$. Vậy: $A\cap B=\{2\}$.
+}
+\end{bt}
+
+% ===== Câu 57 =====
+\begin{bt}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-LT3057-TL
+Cho $A=\{2;4;6;9\}$ và $B=\{1;2;3;4\}$. Tìm $A\setminus\ B$
+\loigiai{
+\[A\setminus\ B=\{6;9\}\]
+}
+\end{bt}
+
+% ===== Câu 58 =====
+\begin{bt}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-LT3058-TL
+Cho hai tập hợp $A=\{1;2;4;6\}$, $B=\{1;2;3;4;5;6;7;8\}$. Tìm $C_{B}A$.
+\loigiai{
+Vì $A\subset B$ nên $C_BA=B\setminus A$ gồm các phần tử thuộc $B$ mà không thuộc $A$.
+
+Vậy $C_BA=\{3;5;7;8\}$.
+}
+\end{bt}
+
+% ===== Câu 59 =====
+\begin{bt}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-LT3059-TL
+Cho các tập hợp: $A=\{a;b;c;d\}$ $B=\{b;d;e\}$ $C=\{a;b;e\}$\\
+Chứng minh:
+\begin{enumerate}[a)]
+\item $A\cap(B\setminus C)=(A\cap B)\setminus(A\cap C)$
+\item $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $A\cap(B\setminus C)=\{a;b;c;d\}\cap\{d\}=\{d\}$
+\[(A\cap B)\setminus(A\cap C)=\{b;d\}\setminus\{a;b\}=\{d\}\]
+Vậy $A\cap(B\setminus C)=(A\cap B)\setminus(A\cap C)$.
+\item $A\setminus(B\cap C)=\{a;b;c;d\}\setminus\{b;e\}=\{a;c;d\}$
+\[(A\setminus B)\cup(A\setminus C)=\{a;c\}\cup\{c;d\}=\{a;c;d\}\]
+Vậy $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 60 =====
+\begin{bt}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-LT3060-TL
+Cho $A=\{0;1;2;3;4\}$, $B=\{2;3;4;5;6\}$.
+\begin{enumerate}[a)]
+\item Tìm các tập $A\setminus B,B\setminus A,A\cup B,A\cap B$.
+\item Tìm các tập $(A\setminus B)\cup(B\setminus A),(A\setminus B)\cap(B\setminus A)$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $A\setminus B=\{0;1\}$; $B\setminus A=\{5;6\}$; $A\cup B=\{0;1;2;3;4;5;6\}$; $A\cap B=\{2;3;4\}$
+\item $(A\setminus B)\cup(B\setminus A)=\{0;1;5;6\}$; $(A\setminus B)\cap(B\setminus A)=\varnothing$.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 61 =====
+\begin{bt}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-LT3061-TL
+Cho $A$ là tập hợp các số tự nhiên chẵn không lớn hơn 10. $B=\{n\in\mathbb{N}|n\le6\}$ $C=\{n\in\mathbb{N}|4\le n\le10\}$\\
+Tìm: a) $A\cap(B\cup C)$ b) $(A\setminus B)\cup(A\setminus C)\cup(B\setminus C)$.
+\loigiai{
+Ta có $A=\{0;2;4;6;8;10\}$, $B=\{0;1;2;3;4;5;6\}$, $C=\{4;5;6;7;8;9;10\}$.
+
+a) $B\cup C=\{0;1;2;3;4;5;6;7;8;9;10\}$ nên $A\cap(B\cup C)=\{0;2;4;6;8;10\}=A$.
+
+b) $A\setminus B=\{8;10\}$, $A\setminus C=\{0;2\}$, $B\setminus C=\{0;1;2;3\}$.
+
+Vậy $(A\setminus B)\cup(A\setminus C)\cup(B\setminus C)=\{0;1;2;3;8;10\}$.
+}
+\end{bt}
+
+% ===== Câu 62 =====
+\begin{bt}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-LT3062-TL
+Cho $A=\{x\in\mathbb{Z}\mid x<4\}$, $B=\left\{x\in\mathbb{Z}\mid\left(5x-3x^{2}\right)\left(x^{2}+2x-3\right)=0\right\}$
+\begin{enumerate}[a)]
+\item Liệt kê các phần tử của hai tập hợp $A$ và $B$.
+\item Hãy xác định các tập hợp $A\cap B,A\cup B$ và $A\setminus B$
+\end{enumerate}
+\loigiai{
+
+a) $A=\{3;2;1;0;-1;-2;-3;\ldots\}$\\
+Tập hợp B là tập các nghiệm nguyên của phương trình $\left(5x-3x^{2}\right)\left(x^{2}+2x-3\right)=0$\\
+Ta có:
+\[\begin{array}{l}\left(5x-3x^{2}\right)\left(x^{2}+2x-3\right)=0\\\Leftrightarrow\hoac{&5x-3x^{2}=0\\&x^{2}+2x-3=0}\Leftrightarrow\hoac{&\hoac{&x=0\\&x=\dfrac{5}{3}}\\&\hoac{&x=1\\&x=-3}}\end{array}\]
+Vậy $B=\{-3;0;1\}$.
+\[
+\begin{aligned}
+\begin{aligned}&\text{ b) }A\cap B&=\{x\in A\mid x\in B\}=\{-3;0;1\}=B\\&A\cup B=\{x\in A\text{ hoặc }x\in B\}\\
+&=\{3;2;1;0;-1;-2;-3;\ldots\}=A\\&A\setminus B=\{x\in A\mid x\notin B\}\\
+&=\{3;2;1;0;-1;-2;-3;\ldots\}\setminus\{-3;0;1\}=\{3;2;-1;-2;-4;-5;-6;\ldots\}\end{aligned}
+\end{aligned}
+\]
+}
+\end{bt}
+
+% ===== Câu 63 =====
+\begin{bt}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT3063-TL
+Tìm tất cả các tập con, các tập con gồm hai phần tử của các tập hợp sau:
+\begin{enumerate}[a)]
+\item $A=\{1;2\}$
+\item $B=\{1;2;3\}$
+\item $C=\{a;b;c\}$
+\item $D=\left\{x\in\mathbb{R}|2x^{2}-5x+2=0\right\}$
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Tập A có các tập con gồm 2 phần tử là $\{1;2\}$
+\item Tập B có các tập con gồm 2 phần tử là $\{1;2\};\{2;3\};\{1;3\}$
+\item Tập C có các tập con gồm 2 phần tử là $\{a;b\};\{a;c\};\{b;c\}$
+\item $2x^{2}-5x+2=0\Leftrightarrow\hoac{&x_{1}=2\\&x_{2}=\dfrac{1}{2}}$\\
+Suy ra $D=\left\{\dfrac{1}{2};2\right\}$\\
+Tập con của nó chính là nó vì D chỉ có đúng 2 phần tử.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 64 =====
+\begin{bt}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT3064-TL
+Tìm quan hệ bao hàm hay bằng nhau giữa các tập hợp sau đây:
+\begin{enumerate}[a)]
+\item $A=\{x\in\mathbb{N}|x<2\}$ và $B=\left\{x\in\mathbb{Q}|\left(x^{2}-x\right)\left(x^{2}-2\right)=0\right\}$
+\item $A=\{x\in\mathbb{N}|1<x<4\}$ và $B=\left\{x\in\mathbb{Z}|x^{2}-9=0\right\}$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $A=\{x\in\mathbb{N}|x<2\}$ và $B=\left\{x\in\mathbb{Q}|\left(x^{2}-x\right)\left(x^{2}-2\right)=0\right\}$.
+\begin{itemize}
+\item Ta có $A=\{x\in\mathbb{N}|x<2\}$ suy ra $A=\{0;1\}$;
+\item Và $B=\left\{x\in\mathbb{Q}|\left(x^{2}-x\right)\left(x^{2}-2\right)=0\right\}$ suy ra $B=\{0;1\}$.
+\end{itemize}
+Vậy $A=B$.
+\item $A=\{x\in\mathbb{N}|1<x<4\}$ và $B=\left\{x\in\mathbb{Z}|x^{2}-9=0\right\}$.
+\begin{itemize}
+\item Ta có $A=\{x\in\mathbb{N}|1<x<4\}$ suy ra $A=\{2;3\}$;
+\item Và $B=\left\{x\in\mathbb{Z}|x^{2}-9=0\right\}$ suy ra $B=\{-3;3\}$.
+\end{itemize}
+Ta thấy $2\in A$ mà $2\notin B$ nên $A\not\subset B$; $-3\in B$ mà $-3\notin A$ nên $B\not\subset A$.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 65 =====
+\begin{bt}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT3065-TL
+Trong các tập hợp sau, tập hợp nào là tập hợp rỗng?
+\[\begin{aligned}&A=\left\{x\in\mathbb{R}\mid x^{2}-6=0\right\}\\&B=\left\{x\in\mathbb{Z}\mid x^{2}-6=0\right\}\end{aligned}\]
+\loigiai{
+Ta có: $x^{2}-6=0\Leftrightarrow x=\pm\sqrt{6}\in\mathbb{R}$
+\[\Rightarrow A=\{\pm\sqrt{6}\}\]
+Nhưng $\pm\sqrt{6}\notin\mathbb{Z}$ nên không tồn tại $x\in\mathbb{Z}$ để $x^{2}-6=0$\\
+Hay $B=\varnothing$.
+}
+\end{bt}
+
+% ===== Câu 66 =====
+\begin{bt}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT3066-TL
+Cho $A=\{2;5\}$, $B=\{5;x\}$, $C=\{2;y\}$. Tìm $x,y$ để $A=B=C$.
+\loigiai{
+Để $A=B$ $\Rightarrow B\subset A$\\
+$\Leftrightarrow\{5;x\}\subset\{2;5\}$ $\Leftrightarrow\heva{&x\ne5\\&x\in\{2;5\}}$ $\Leftrightarrow x=2$\\
+Tương tự, ta có:
+\[\begin{array}{l}A=C\Rightarrow C\subset A\\\Leftrightarrow\{2;y\}\subset\{2;5\}\Leftrightarrow\heva{&y\ne2\\&y\in\{2;5\}}\Leftrightarrow y=5\end{array}\]
+Vậy $x=2;y=5$ thì $A=B=C$.
+}
+\end{bt}
+
+% ===== Câu 67 =====
+\begin{bt}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3067-TL
+Viết mỗi tập hợp sau bằng cách liệt kê các phần tử
+\begin{enumerate}[a)]
+\item $A=\left\{x\in\mathbb{R}\mid\left(2x-x^{2}\right)\left(2x^{2}-3x-2\right)=0\right\}$
+\item $B=\left\{x\in\mathbb{Z}\mid2x^{3}-3x^{2}-5x=0\right\}$
+\item $C=\left\{x\in\mathbb{Z}\mid2x^{2}-75x-77=0\right\}$
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $A=\left\{x\in\mathbb{R}\mid\left(2x-x^{2}\right)\left(2x^{2}-3x-2\right)=0\right\}$.\\
+Ta giải phương trình $\left(2x-x^{2}\right)\left(2x^{2}-3x-2\right)=0\Leftrightarrow\hoac{&2x-x^{2}=0\\&2x^{2}-3x-2=0}\Leftrightarrow\hoac{&x=0\vee x=2\\&x=-\dfrac{1}{2}\vee x=2}$\\
+Do $x\in\mathbb{R}$ nên $A=\left\{-\dfrac{1}{2};0;2\right\}$.
+\item $B=\left\{x\in\mathbb{Z}\mid2x^{3}-3x^{2}-5x=0\right\}$.\\
+Ta giải phương trình $2x^{3}-3x^{2}-5x=0\Leftrightarrow x\left(2x^{2}-3x-5\right)=0\Leftrightarrow x=0$; $x=-1$ hoặc $x=\dfrac{5}{3}$\\
+Do $x\in\mathbb{Z}$ nên $B=\{0;-1\}$.
+\item $C=\left\{x\in\mathbb{Z}\mid2x^{2}-75x-77=0\right\}$.\\
+Ta giải phương trình $2x^{2}-75x-77=0\Leftrightarrow x=-1$ hoặc $x=\dfrac{77}{2}$.\\
+Do $x\in\mathbb{Z}$ nên $C=\{-1\}$.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 68 =====
+\begin{bt}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3068-TL
+Viết mỗi tập hợp sau bằng cách liệt kê các phần tử
+\begin{enumerate}[a)]
+\item $A=\left\{n\in\mathbb{N}^{*}\mid3<n^{2}<30\right\}$
+\item $B=\{x\in\mathbb{Z}\mid|x|<3\}$
+\item $C=$\{$x\mid x=3k$ với $k\in\mathbb{Z}$ và $-4<x<12$\}.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $A=\left\{n\in\mathbb{N}^{*}\mid3<n^{2}<30\right\}$.\\
+Với $3<n^{2}<30$ và $n\in\mathbb{N}^{*}$ nên chọn $n=2;3;4;5$. Vậy $A=\{2;3;4;5\}$.
+\item $B=\{x\in\mathbb{Z}\mid|x|<3\}$.
+\begin{itemize}
+\item Vì $x<|3|\Leftrightarrow-3<x<3$.
+\item Do $x\in\mathbb{Z}$ nên $B=\{-2;-1;0;1;2\}$.
+\end{itemize}
+\item $C=$\{$x\mid x=3k$ với $k\in\mathbb{Z}$ và $-4<x<12$\}.
+\begin{itemize}
+\item Ta có $-4<x<12\Leftrightarrow-4<3k<12\Leftrightarrow-\dfrac{4}{3}<k<4$.
+\item Do $k\in\mathbb{Z}$ nên ta chọn $k\in\{-1;0;1;2;3\}$ suy ra $x=3k\in\{-3;0;3;6;9\}$.
+\item Vậy $C=\{-3;0;3;6;9\}$.
+\end{itemize}
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 69 =====
+\begin{bt}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3069-TL
+Cho tập hợp $A=\left\{x\in\mathbb{Z}|\dfrac{x^{2}+2}{x}\in\mathbb{Z}\right\}$
+\begin{enumerate}[a)]
+\item Hãy xác định tập $A$ bằng cách liệt kê các phần tử
+\item Tìm tất cả các tập con của tập hợp $A$ mà số phần tử của nó nhỏ hơn 3.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta có $\dfrac{x^{2}+2}{x}=x+\dfrac{2}{x}\in\mathbb{Z}$ với $x\in\mathbb{Z}$ khi và chỉ khi $x$ là ước của $2$ hay $x\in\{-2;-1;1;2\}$\\
+Vậy $A=\{-2;-1;1;2\}$
+\item Tất cả các tập con của tập hợp $A$ mà số phần tử của nó nhỏ hơn 3 là\\
+Tập không có phần tử nào: $\varnothing$\\
+Tập có một phần tử: $\{-2\},\{-1\},\{1\},\{2\}$\\
+Tập có hai phần thử: $\{-2;-1\},\{-2;1\},\{-2;2\},$ $\{-1;1\},\{-1;2\},\{1;2\}$.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 70 =====
+\begin{bt}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3070-TL
+Gọi $X$ là tập hợp các quốc gia có chung đường biên giới trên đất liền với Việt Nam. Hãy liệt kê các phần tử của tập hợp $X$ và cho biết $X$ có bao nhiêu phần tử.
+\loigiai{
+Việt Nam có chung đường biên giới trên đất liền với ba nước nên $X=\{$Trung Quốc; Lào; Campuchia$\}$.
+
+Tập hợp $X$ có $3$ phần tử, $n(X)=3$.
+}
+\end{bt}
+
+% ===== Câu 71 =====
+\begin{bt}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3071-TL
+Kí hiệu E là tập hợp các quốc gia tại khu vực Đông Nam Á.
+\begin{enumerate}[a)]
+\item Nêu ít nhất hai phần tử thuộc tập hợp $E$.
+\item Nêu ít nhất hai phần tử không thuộc tập hợp E.
+\item Liệt kê các phần tử thuộc tập hợp E. Tập hợp E có bao nhiêu phần tử?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Việt Nam $\in E$; Thái Lan $\in E$; Lào $\in E$.
+\item Nhật Bản $\notin E$; Hàn Quốc $\notin E$.
+\item E = \{Việt Nam; Lào; Campuchia; Thái Lan; Myanmar; Malaysia; Singapore; Indonesia; Brunei; Philippines; Đông Timor\}\\
+Có 11 nước thuộc khu vực Đông Nam Á. Hay tập hợp E có 11 phần tử $(n(E)=11)$.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 72 =====
+\begin{bt}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3072-TL
+Hãy viết tập hợp sau bằng cách nêu tính chất đặc trưng cho các phần tử của tập hợp: $A=\{0;4;8;12;16\}$
+\loigiai{
+$0;4;8;12;16$ là các bội của 4 và nhỏ hơn $17$.\\
+$A=\{n\in\mathbb{N}\mid n\in B(4)$ và $n<17\}$\\
+Hoặc:
+\[A=\{n=4\cdot k\mid k\in\mathbb{N}\ v\text{à}\ k\le4\}\]
+}
+\end{bt}
+
+% ===== Câu 73 =====
+\begin{bt}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3073-TL
+Cho $X=\{a;b\}$. Các cách viết sau đúng hay sai? Giải thích kết luận đưa ra.
+\begin{enumerate}[a)]
+\item $a\subset X$
+\item $\{a\}\subset X$;
+\item $\varnothing\in X$;
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Cách viết: $a\subset X$ Sai vì $a$ (là một phần tử của $A$) không phải là một tập hợp.\\
+Hoặc $a$ là một phần tử của $A$, nên ta phải dùng kí hiệu “$\in$” thay vì “$\subset$”.\\
+Cách viết đúng: $a\in X$
+\item Cách viết $\{a\}\subset X$ đúng, vì $\{a\}$ là một tập hợp, có duy nhất một phần tử là $a$ và $a\in X$\\
+Thế nên tập hợp $\{a\}$ là một tập con của $X$.
+\item Cách viết $\varnothing\in X$ sai vì:\\
+Ø là một tập hợp (tập hợp rỗng), không phải là một phần tử.\\
+Cách viết đúng: $\varnothing\subset X$ (Tập hợp rỗng là tập con của mọi tập hợp).
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 74 =====
+\begin{bt}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3074-TL
+Viết lại các tập hợp sau bằng cách liệt kê các phần tử của nó:
+\begin{enumerate}[a)]
+\item $A=\left\{x\in\mathbb{R}\left|\left(2x^{2}-5x+3\right)\left(x^{2}-4x+3\right)=0\right.\right\}$
+\item $B=\left\{x\in\mathbb{N}\left|\left(2x^{2}-5x+3\right)\left(x^{2}-4x+3\right)=0\right.\right\}$
+\item $C=\{x\in\mathbb{N}\left|x<5\right.\}$
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta có $\left(2x^{2}-5x+3\right)\left(x^{2}-4x+3\right)=0\Leftrightarrow\hoac{&2x^{2}-5x+3=0\\&x^{2}-4x+3=0}\Leftrightarrow\hoac{&x=1\\&x=\dfrac{3}{2}\\&x=1\\&x=3}$.\\
+Vì $x\in\mathbb{R}$ nên $A=\left\{1;\dfrac{3}{2};3\right\}$.
+\item Ta có $\left(2x^{2}-5x+3\right)\left(x^{2}-4x+3\right)=0\Leftrightarrow\hoac{&2x^{2}-5x+3=0\\&x^{2}-4x+3=0}\Leftrightarrow\hoac{&x=1\\&x=\dfrac{3}{2}\\&x=1\\&x=3}$. Vì $x\in\mathbb{N}$ nên $B=\{1;3\}$
+\item Ta có $x<5$ và $x\in\mathbb{N}$ nên $x\in\{0;1;2;3;4\}$. Vậy $C=\{0;1;2;3;4\}$
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 75 =====
+\begin{bt}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT3075-TL
+Viết lại các tập hợp sau bằng cách chỉ rõ tính chất đặc trưng cho các phần tử của nó
+\begin{enumerate}[a)]
+\item $A=\{0;1;2;3;4\}$
+\item $B=\{9;36;81;144\}$
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta nhận thấy các phần tử của tập hợp $A$ là các số tự nhiên và nhỏ hơn 5.\\
+Do đó $A=\{x\in\mathbb{N}\left|x<5\right.\}$.
+\item Ta có $9=3^{2}$, $36=6^{2}$, $81=9^{2}$, $144=12^{2}$ và các số $3, 6, 9, 12$ đều là bội của 3.\\
+Do đó ta viết lại tập hợp $A$ bằng cách chỉ ra tính chất đặc trưng là $B=\left\{(3k)^{2}\mid k\in\mathbb{N}^{*},k\le4\right\}$.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 76 =====
+\begin{bt}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-LT3076-TL
+Cho các tập hợp $A=(-\infty;m)$ và $B=[3m-1;3m+3]$. Tìm $m$ để
+\begin{enumerate}[a)]
+\item $A\cap B=\varnothing$
+\item $B\subset A$
+\item $A\subset C_{\mathbb{R}}B$
+\item $C_{\mathbb{R}}A\cap B\ne\varnothing$
+\end{enumerate}
+\loigiai{
+Ta có biểu diễn trên trục số các tập $A$ và $B$ trên hình vẽ
+\begin{enumerate}[a)]
+\item Ta có $A\cap B=\varnothing$
+\[\Leftrightarrow m\le3m-1\Leftrightarrow m\ge\dfrac{1}{2}\]
+Vậy $m\ge\dfrac{1}{2}$ là giá trị cần tìm.
+\item Ta có $B\subset A\Leftrightarrow3m+3<m\Leftrightarrow m<-\dfrac{3}{2}$\\
+Vậy $m<-\dfrac{3}{2}$ là giá trị cần tìm.
+\item Ta có $C_{\mathbb{R}}B=(-\infty;3m-1)\cup(3m+3;+\infty)$\\
+Suy ra $A\subset C_{\mathbb{R}}B\Leftrightarrow m\le3m-1\Leftrightarrow m\ge\dfrac{1}{2}$\\
+Vậy $m\ge\dfrac{1}{2}$ là giá trị cần tìm.
+\item Ta có $C_{\mathbb{R}}A=[m;+\infty)$ suy ra $C_{\mathbb{R}}A\cap B\ne\varnothing\Leftrightarrow m\le3m+3\Leftrightarrow m\ge-\dfrac{3}{2}$\\
+Vậy $m\ge-\dfrac{3}{2}$ là giá trị cần tìm.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 77 =====
+\begin{bt}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-LT3077-TL
+% Mức: TH
+Cho hai tập hợp $A=\{n \in \mathbb{Z} \mid -2 < n \leq 4\}$ và $B=\{-1 ; 0;1;5\}$. Hãy xác định tập hợp $A \cup B$, $A \setminus B$.
+\loigiai{
+Ta có $A=\{-1; 0 ; 1 ; 2 ; 3 ; 4\}$, $B=\{-1 ; 0;1;5\}$.\\
+Suy ra $A \cup B=\{-1; 0 ; 1 ; 2 ; 3 ; 4; 5\}$ và $A \setminus B=\{2 ; 3 ; 4\}$.
+}
+\end{bt}
+
+% ===== Câu 78 =====
+\begin{bt}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-LT3078-TL
+% Mức: VD
+Cho $2$ tập khác rỗng $A=(m-1 ; 4]$; $B=(-2 ; 2 m+2)$, $m \in \mathbb{R}$. Tìm $m$ nguyên dương để $A \subset B$.
+\loigiai{
+\begin{itemize}
+\item $A\ne\varnothing$ khi $m-1<4$, tức là $m<5$. $B\ne\varnothing$ khi $-2<2m+2$, tức là $m>-2$.
+\item $A\subset B$ khi $m-1\ge-2$ và $4<2m+2$ (vì $4\in A$ mà $B$ không chứa đầu mút $2m+2$), tức là $m\ge-1$ và $m>1$.
+\end{itemize}
+Kết hợp được $1<m<5$. Vì $m$ nguyên dương nên $m\in\{2;3;4\}$.
+}
+\end{bt}
+
+% ===== Câu 79 =====
+\begin{bt}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-LT3079-TL
+Cho hai tập hợp $A=[1;3]$ và $B=[m;m+1]$. Tìm tất cả giá trị của tham số $m$ để $B\subset A$.
+\loigiai{
+Ta có: $B\subset A\Leftrightarrow\heva{&m\ge1\\&m+1\le3}\Leftrightarrow\heva{&m\ge1\\&m\le2}$. Vậy $1\le m\le2$.
+}
+\end{bt}
+
+% ===== Câu 80 =====
+\begin{bt}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-LT3080-TL
+% Mức: VD
+Cho hai tập hợp $A=\left[m-1;\dfrac{m+3}{2}\right]$ với $m<5$ và $B=(-\infty;-3)\cup[3;+\infty)$. Tìm tất cả các giá trị của $m$ để $A\cap B\ne\varnothing$.
+\loigiai{
+Với $m<5$ thì $m-1<\dfrac{m+3}{2}$ nên $A$ là một đoạn.
+
+$A\cap B\ne\varnothing$ khi đầu mút trái của $A$ nhỏ hơn $-3$ hoặc đầu mút phải của $A$ không nhỏ hơn $3$:
+
+$\hoac{&m-1<-3\\&\dfrac{m+3}{2}\ge3}\Leftrightarrow\hoac{&m<-2\\&m\ge3.}$
+
+Kết hợp $m<5$ ta được $m\in(-\infty;-2)\cup[3;5)$.
+}
+\end{bt}
+
+% ===== Câu 81 =====
+\begin{bt}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-LT3081-TL
+% Mức: VD
+Cho $m$ là một tham số thực và hai tập hợp khác rỗng $A=[1-2m;m+3]$, $B=\{x\in\mathbb{R}|x\ge8-5m\}$. Tìm tất cả các giá trị $m$ để $A\cap B=\varnothing$
+\loigiai{
+Ta có $A=[1-2m;m+3]$, $B=[8-5m;+\infty)$.\\
+$A\cap B=\varnothing$ $\Leftrightarrow$ $\heva{&m+3<8-5m\\&1-2m\le m+3}$ $\Leftrightarrow$ $\heva{&6m<5\\&3m\ge-2}$ $\Leftrightarrow$ $\heva{&m<\dfrac{5}{6}\\&m\ge-\dfrac{2}{3}}$ $\Leftrightarrow$ $-\dfrac{2}{3}\le m<\dfrac{5}{6}$.
+}
+\end{bt}
+
+% ===== Câu 82 =====
+\begin{bt}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-LT3082-TL
+% Mức: VD
+Cho $A=\{x\in\mathbb{R}\ \left||mx-3|=mx-3\right.\}$, $B=\left\{x\in\mathbb{R}\ \left|x^{2}-4=0\right.\right\}$. Tìm $m$ để $B\setminus A=B$.
+\loigiai{
+Ta có $x\in A\Leftrightarrow mx-3\ge0$ và $B=\{-2;2\}$.
+
+$B\setminus A=B$ khi và chỉ khi không phần tử nào của $B$ thuộc $A$, tức là $2\notin A$ và $-2\notin A$:
+
+$\heva{&2m-3<0\\&-2m-3<0}\Leftrightarrow-\dfrac32<m<\dfrac32$.
+
+Vậy $-\dfrac32<m<\dfrac32$.
+}
+\end{bt}
+
+% ===== Câu 83 =====
+\begin{bt}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-LT3083-TL
+% Mức: VDC
+Cho $A=\left[m-3 ; \dfrac{m+2}{4}\right)$, $B=(-\infty ;-1) \cup [2 ;+\infty)$. Xác định $m$ để $A \cap B=\varnothing$.
+\loigiai{
+Phần bù của $B$ trong $\mathbb{R}$ là $[-1;2)$ nên $A\cap B=\varnothing$ khi $A=\varnothing$ hoặc $A\subset[-1;2)$.
+\begin{itemize}
+\item $A=\varnothing$ khi $m-3\ge\dfrac{m+2}4$, tức là $m\ge\dfrac{14}3$.
+\item $A\subset[-1;2)$ khi $m-3\ge-1$ và $\dfrac{m+2}4\le2$, tức là $2\le m\le6$.
+\end{itemize}
+Vậy $m\ge2$.
+}
+\end{bt}
+
+% ===== Câu 84 =====
+\begin{bt}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT3084-TL
+Cho số thực $a<0$. Tìm $a$ để $(-\infty;9a)\cap\left(\dfrac{4}{a};+\infty\right)\ne\varnothing$
+\loigiai{
+$(-\infty;9a)\cap\left(\dfrac{4}{a};+\infty\right)\ne\varnothing$ $\Leftrightarrow9a>\dfrac{4}{a}$ $\Leftrightarrow\hoac{&a>\dfrac{2}{3}\\&-\dfrac{2}{3}<a<0}$.\\
+Vì $a<0$ nên giá trị của $a$ cần tìm là $-\dfrac{2}{3}<a<0$.
+}
+\end{bt}
+
+% ===== Câu 85 =====
+\begin{bt}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT3085-TL
+Xác định các tập hợp $A\cup B;A\cap B$ và biểu diễn trên trục số với
+\begin{enumerate}[a)]
+\item $A=\{x\in\mathbb{R}\left|x\ge1\right.\}$ và $B=\{x\in\mathbb{R}\left|x\le3\right.\}$.
+\item $A=\{x\in\mathbb{R}\left|x\le1\right.\}$ và $B=\{x\in\mathbb{R}\left|x\ge3\right.\}$.
+\item $A=[1;3]$ và $B=(2;+\infty)$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $A\cup B=\mathbb{R};A\cap B=[1;3]$.
+\item $A\cup B=(-\infty;1]\cup[3;+\infty);A\cap B=\varnothing$.
+\item $A\cup B=[1;+\infty);A\cap B=(2;3]$.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 86 =====
+\begin{bt}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT3086-TL
+Xác định các tập hợp sau:
+\begin{enumerate}[a)]
+\item $(-3;6)\cap\mathbb{Z}$;
+\item $(1;2)\cap\mathbb{Z}$;
+\item $(1;2]\cap\mathbb{Z}$;
+\item $[-3;5)\cap\mathbb{N}$.
+\end{enumerate}
+\loigiai{
+Dùng định nghĩa giao các tập hợp, ta có:
+\begin{enumerate}[a)]
+\item $\{-2;-1;0;1;2;3;4;5\}$
+\item $\varnothing$
+\item $\{2\}$
+\item $\{0;1;2;3;4\}$.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 87 =====
+\begin{bt}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT3087-TL
+Cho các tập hợp:
+\[A=\{x\in\mathbb{R}|x<3\}\ B=\{x\in\mathbb{R}|1<x\le5\}\ C=\{x\in\mathbb{R}|-2\le x\le4\}\]
+\begin{enumerate}[a)]
+\item Hãy viết lại các tập hợp $A,B,C$ dưới kí hiệu khoảng, nửa khoảng, đoạn.
+\item Tìm $A\cup B,A\cap B,A\setminus B$.
+\item Tìm $(B\cup C)\setminus(A\cap C)$
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta có: $A=(-\infty;3)\ B=(1;5]\ C=[-2;4]$.
+\item $\bullet$ Biểu diễn trên trục số\\
+Suy ra $A\cup B=(-\infty;5]$\\
+$\bullet$ Biểu diễn trên trục số\\
+Suy ra $A\cap B=(1;3)$\\
+$\bullet$ Biễu diễn trên trục số\\
+Suy ra $A\setminus B=(-\infty;1]$
+\item Bằng cách biểu diễn trên trục số ta có\\
+$A\cap C=[-2;3)$ và $B\cup C=[-2;5]$\\
+Suy ra ta có $(B\cup C)\setminus(A\cap C)=[3;5]$\\
+Nhận xét: Việc biểu diễn trên trục số để tìm các phép toán tập hợp ta làm trên giấy nháp và trình bày kết quả vào.
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 88 =====
+\begin{bt}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT3088-TL
+Xác định các tập số sau và biểu diễn trên trục số:
+\begin{enumerate}[a)]
+\item $(-4;2]\cap[0;4)$
+\item $(0;3)\cup[1;4]$
+\item $[-4;3]\setminus[-2;1]$
+\item $\mathbb{R}\setminus[1;3]$
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta có $(-4;2]\cap[0;4)=[0;2]$\\
+Biểu diễn tập đó trên trục số là
+\item Ta có $(0;3)\cup[1;4]=(0;4]$\\
+Biểu diễn tập đó trên trục số là
+\item Ta có $[-4;3]\setminus[-2;1]=[-4;-2)\cup(1;3]$\\
+Biểu diễn tập đó trên trục số là
+\item Ta có $\mathbb{R}\setminus[1;3]=(-\infty;1)\cup(3;+\infty)$\\
+Biểu diễn tập đó trên trục số là
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 89 =====
+\begin{bt}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT3089-TL
+Xác định các tập hợp sau và biểu diễn chúng trên trục số.
+\begin{enumerate}[a)]
+\item $(-4;1]\cap[0;3)$
+\item $(0;2]\cup[-3;1)$
+\item $(-2;1)\cap(-\infty;1]$
+\item $\mathbb{R}\setminus(-\infty;3]$
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Giao của hai tập hợp là $(-4;1]\cap[0;3)=[0;1]$
+\item Hợp của hai tập hợp là $(0;2]\cup[-3;1)=[-3;2]$
+\item Giao của hai tập hợp là $(-2;1)\cap(-\infty;1]=(-2;1)$
+\item Phần bù của tập hợp $(-\infty;3]$ trong $\mathbb{R}$ là $\mathbb{R}\setminus(-\infty;3]=(3;+\infty)$
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 90 =====
+\begin{bt}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT3090-TL
+Xác định các tập hợp sau và biểu diễn chúng trên trục số.
+\begin{enumerate}[a)]
+\item $(-4;1]\cap[0;3)$
+\item $(0;2]\cup(-3;1]$
+\item $(-2;1)\cap(-\infty;1]$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $(-4;1]\cap[0;3)=[0;1]$.
+\begin{center}
+\includegraphics[width=5.9cm]{images/C1B2_image1234.png}
+\end{center}
+\item $(0;2]\cup(-3;1]=(-3;2]$.
+\begin{center}
+\includegraphics[width=5.6cm]{images/C1B2_image1236.png}
+\end{center}
+\item $(-2;1)\cap(-\infty;1]=(-2;1)$.
+\begin{center}
+\includegraphics[width=6.0cm]{images/C1B2_image1238.png}
+\end{center}
+\end{enumerate}
+}
+\end{bt}
+
+% ===== Câu 91 =====
+\begin{bt}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT3091-TL
+\nguon{TRƯỜNG THPT TỰ LẬP-GK1-NĂM 25-26}
+Cho hai tập hợp $E=(-\infty;3]$ và $F=[-9;6]$. Hãy xác định các tập hợp $E\cap F;E\cup F;E\setminus F$.
+\loigiai{
+\[E\cap F=[-9;3]\]
+\[E\cup F=(-\infty;6]\]
+\[E\setminus F=(-\infty;-9)\]
+}
+\end{bt}

@@ -1,0 +1,1695 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài 2. Tập hợp và các phép toán trên tập hợp
+% Số câu: 91
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT2001-TN
+Cho tập hợp $A=\{-9;-5;-1;1\}$. Tìm số tập hợp con gồm 3 phần tử của tập hợp ${A}$.
+\choice
+{$16$ }
+{\True $4$ }
+{$8$ }
+{$7$ }
+\loigiai{
+$A$ có $4$ phần tử. Mỗi tập con gồm $3$ phần tử có được bằng cách bỏ đi một phần tử của $A$. Có $4$ cách bỏ nên có $4$ tập con.
+}\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT2002-TN
+Trong các tập hợp sau, tập hợp nào rỗng?
+\choice
+{$A=\{x\in\mathbb{N}\mid x^{2}-4=0\}$}
+{$B=\{x\in\mathbb{R}\mid x^{2}-5=0\}$}
+{$C=\{x\in\mathbb{Q}\mid x^{2}+x-12=0\}$}
+{\True $D=\{x\in\mathbb{R}\mid x^{2}+x+12=0\}$}
+\loigiai{
+Ta có $A=\{2\}$; $B=\{-\sqrt{5};\sqrt{5}\}$; $C=\{-4;3\}$.\\
+Phương trình $x^{2}+x+12=0$ có $\Delta=1-48=-47<0$ nên vô nghiệm. Vậy $D=\varnothing$.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT2003-TN
+Hãy liệt kê các phần tử của tập hợp: $X=\left\{x\in\mathbb{R},x^{2}+x+1=0\right\}$.
+\choice
+{$X=\{0\}$}
+{$X=\{2\}$}
+{\True $X=\varnothing$}
+{$X=0$}
+\loigiai{
+Trên tập số thực, phương trình $x^{2}+x+1=0$ vô nghiệm.\\
+Vậy: $X=\varnothing$.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT2004-TN
+Tập hợp nào sau đây có đúng một tập hợp con?
+\choice
+{\True $\varnothing$}
+{$\{1\}$}
+{$\{\varnothing\}$}
+{$\{1;\varnothing\}$}
+\loigiai{
+Tập hợp có $n$ phần tử có $2^n$ tập con. Có đúng một tập con khi $n=0$, tức là tập rỗng.
+
+Các tập $\{1\}$, $\{\varnothing\}$ có $2$ tập con, tập $\{1;\varnothing\}$ có $4$ tập con.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT2005-TN
+Cho hai tập hợp $X=\{n\in\mathbb{N}\mid n$ là bội số của $4$ và $6\}$, $Y=\{n\in\mathbb{N}\mid n$ là bội số của $12\}$. Mệnh đề nào sau đây sai?
+\choice
+{$X\subset Y$}
+{$Y\subset X$}
+{$X=Y$}
+{\True $\exists n:n\in X$ và $n\notin Y$}
+\loigiai{
+Bội chung nhỏ nhất của $4$ và $6$ là $12$ nên $n$ là bội của cả $4$ và $6$ khi và chỉ khi $n$ là bội của $12$.
+
+Vậy $X=Y$, do đó không có $n$ nào thuộc $X$ mà không thuộc $Y$.
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT2006-TN
+Cho tập hợp $A=\{1;2;a\}$, $B=\{1;2;a;b;x;y\}$. Hỏi có bao nhiêu tập hợp $X$ thỏa $A\subset X\subset B$?
+\choice
+{\True $8$}
+{$7$}
+{$6$}
+{$2^{n}$}
+\loigiai{
+\[\{1;2;a\},\{1;2;a;b\},\{1;2;a;x\},\{1;2;a;y\},\]
+\[\{1;2;a;b;x\},\{1;2;a;b;y\},\{1;2;a;x;y\},\{1;2;a;b;x;y\}.\]
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT2007-TN
+Tập hợp nào sau đây là tập rỗng?
+\choice
+{$\left\{x\in\mathbb{R}\mid 9 x^{2} + 24 x + 8=0\right\}$ }
+{$\left\{x\in\mathbb{R}\mid 16 x^{2} + 16 x - 3=0\right\}$ }
+{$\left\{x\in\mathbb{R}\mid 4 x^{2} - 12 x + 7=0\right\}$ }
+{\True $\left\{x\in\mathbb{R}\mid 25 x^{2} + 40 x + 17=0\right\}$ }
+\loigiai{
+Phương trình $25 x^{2} + 40 x + 17=0$ vô nghiệm.
+
+Do đó $\left\{x\in\mathbb{R}\mid 25 x^{2} + 40 x + 17=0\right\}$ là tập rỗng.
+
+}\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT2008-TN
+Tập hợp nào sau đây là tập rỗng?
+\choice
+{\True $\left\{x\in\mathbb{R}\mid 25 x^{2} - 50 x + 26=0\right\}$ }
+{$\left\{x\in\mathbb{R}\mid 16 x^{2} - 16 x - 1=0\right\}$ }
+{$\left\{x\in\mathbb{R}\mid x^{2} + 2 x=0\right\}$ }
+{$\left\{x\in\mathbb{R}\mid 9 x^{2} - 6 x - 1=0\right\}$ }
+\loigiai{
+Phương trình $25 x^{2} - 50 x + 26=0$ vô nghiệm.
+
+Do đó $\left\{x\in\mathbb{R}\mid 25 x^{2} - 50 x + 26=0\right\}$ là tập rỗng.
+
+}\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-LT2009-TN
+Cho các tập hợp $B=\left\{-1;6\right\},\ F=\left\{-1;x\right\},\ I=\left\{y;6\right\}$. Giá trị của ${x},{y}$ để ba tập hợp bằng nhau là
+\choice
+{$x=4,\ y=-1$ }
+{$x=6,\ y=-2$ }
+{$x=7,\ y=-1$ }
+{\True $x=6,\ y=-1$ }
+\loigiai{
+Ba tập hợp bằng nhau khi chúng có cùng các phần tử.
+
+$B=F=I\Leftrightarrow x=6,y=-1$.
+}\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2010-TN
+% Mức: NB
+Số phần tử của tập $C=\{ x \in \mathbb{Z} \mid -1 \leq x \leq 1\}$ là
+\choice
+{\True $3$}
+{$2$}
+{$1$}
+{$6$}
+\loigiai{
+Ta có $C=\{-1 ; 0 ; 1\}$ nên $C$ có $3$ phần tử.
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2011-TN
+% Mức: NB
+Cho tập hợp $X=\{0 ; 2 ; 5\}$. Tập hợp nào dưới đây $\textbf{không}$ phải là tập con của tập hợp $X$?
+\choice
+{$\varnothing$}
+{$\{2\}$}
+{$\{0 ; 2 ; 5\}$}
+{\True $\{0 ; 1 ; 2\}$}
+\loigiai{
+Ta có $1 \notin X$, vậy $\{0 ; 1 ; 2\} \not \subset\{0 ; 2 ; 5\}$.
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2012-TN
+Kí hiệu nào sau đây dùng để viết đúng mệnh đề “$8$ là một số tự nhiên”?
+\choice
+{${8}\le \mathbb{N}$ }
+{\True ${8}\in \mathbb{N}$ }
+{${8}<\mathbb{N}$ }
+{${8}\subset \mathbb{N}$ }
+\loigiai{
+${8}\in \mathbb{N}$.}\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2013-TN
+Kí hiệu nào sau đây dùng để viết đúng mệnh đề “$38$ là một số tự nhiên”?
+\choice
+{\True ${38}\in \mathbb{N}$ }
+{${38}<\mathbb{N}$ }
+{${38}\le \mathbb{N}$ }
+{${38}\subset \mathbb{N}$ }
+\loigiai{
+${38}\in \mathbb{N}$.}\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2014-TN
+Cho tập hợp ${G}=\left\{-14;-7;6;19\right\}$. Cách viết nào sau đây là đúng?
+\choice
+{$\left\{19\right\}<G$ }
+{$\left\{-14\right\}\in G$ }
+{\True $\left\{19\right\}\subset G$ }
+{$6\subset G$ }
+\loigiai{
+Vì $\left\{19\right\}$ là một tập hợp con của tập $G$ nên được kí hiệu là $\left\{19\right\}\subset G$.
+
+}\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2015-TN
+Cho tập hợp ${F}=\left\{-19;-6;7;20\right\}$. Cách viết nào sau đây là đúng?
+\choice
+{$\left\{20\right\}\in F$ }
+{$\left\{7\right\}<F$ }
+{$7\subset F$ }
+{\True $\left\{-6\right\}\subset F$ }
+\loigiai{
+Vì $\left\{-6\right\}$ là một tập hợp con của tập $F$ nên được kí hiệu là $\left\{-6\right\}\subset F$.
+
+}\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2016-TN
+Số các phần tử của tập hợp $N=\{n\in \mathbb{N}| 10< n \le 40, n \text{ là số nguyên tố} \}$
+\choice
+{$5$ }
+{\True $8$ }
+{$10$ }
+{$9$ }
+\loigiai{
+$N=\{11; 13; 17; 19; 23; 29; 31; 37\}$.
+
+Số phần tử là: 8.
+}\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2017-TN
+Số các phần tử của tập hợp $B=\{n\in \mathbb{N}| 8< n \le 18, n \text{ là số chẵn} \}$
+\choice
+{$3$ }
+{$4$ }
+{\True $5$ }
+{$7$ }
+\loigiai{
+$B=\{10, 12, 14, 16, 18\}$.
+
+Số phần tử là: 5.
+}\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2018-TN
+Liệt kê các phần tử của tập hợp $A=\{x\in \mathbb{Z}|-6 < x \le -4 \}$.
+\choice
+{$A=\{-5\}$ }
+{\True $A=\{-5; -4\}$ }
+{$A=\{-6; -5; -4\}$ }
+{$A=\{-6\}$ }
+\loigiai{
+Các số nguyên $x$ thoả mãn $-6\lt x\le-4$ là $-5$ và $-4$. Vậy $A=\{-5;-4\}$.
+}\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2019-TN
+Liệt kê các phần tử của tập hợp $A=\{x\in \mathbb{Z}|-4 < x < -2 \}$.
+\choice
+{$A=\{\}$ }
+{\True $A=\{-3\}$ }
+{$A=\{-4; -3; -2\}$ }
+{$A=\{-4\}$ }
+\loigiai{
+Số nguyên $x$ thoả mãn $-4\lt x\lt -2$ chỉ có $-3$. Vậy $A=\{-3\}$.
+}\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2020-TN
+Liệt kê các phần tử của tập hợp $B=\{x\in \mathbb{R}|7 x^{2} + 10 x + 10=0 \}$.
+\choice
+{\True $B=\varnothing$ }
+{$B=\{- \frac{3 \sqrt{5}}{7} - \frac{5}{7}; - \frac{5}{7} + \frac{3 \sqrt{5}}{7}\}$ }
+{$B=\{- \frac{5}{7}\}$ }
+{$B=\{- \frac{10}{7}\}$ }
+\loigiai{
+Phương trình $7 x^{2} + 10 x + 10=0$ vô nghiệm nên $B=\varnothing$.
+}\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2021-TN
+Số phần tử của tập hợp $B=\{x\in \mathbb{N}|7 x^{2} + 32 x - 15=0 \}$.
+\choice
+{$1$ }
+{\True $0$ }
+{$3$ }
+{$2$ }
+\loigiai{
+Phương trình $7 x^{2} + 32 x - 15=0$ có nghiệm $x_1=\frac{3}{7}\notin \mathbb{N}, x_2=-5 \notin  \mathbb{N}$.
+
+Vậy $B=\varnothing $ có 0 phần tử.
+}\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2022-TN
+Liệt kê các phần tử của tập hợp $A=\{x\in \mathbb{N}|x <4, x$ là ước của $26\}$.
+\choice
+{$\{13; 26\}$ }
+{$\{0; 1; 2; 3\}$ }
+{$\{1; 2; 4\}$ }
+{\True $\{1; 2\}$ }
+\loigiai{
+Các ước tự nhiên của $26$ là $1;2;13;26$. Các ước nhỏ hơn $4$ là $1$ và $2$. Vậy $A=\{1;2\}$.
+}\end{ex}
+
+% ===== Câu 23 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2023-TN
+Liệt kê các phần tử của tập hợp $A=\{x\in \mathbb{N}|x >3, x$ là ước của $18\}$.
+\choice
+{$\{0; 1; 2\}$ }
+{$\{1; 3\}$ }
+{\True $\{6; 9; 18\}$ }
+{$\{1; 2\}$ }
+\loigiai{
+Các ước tự nhiên của $18$ là $1;2;3;6;9;18$. Các ước lớn hơn $3$ là $6;9;18$. Vậy $A=\{6;9;18\}$.
+}\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2024-TN
+Liệt kê các phần tử của tập hợp $A=\{x\in \mathbb{N}|x< 12, x$ là bội của $5\}$.
+\choice
+{$\{5; 15; 25\}$ }
+{$\{0; 1; 2; 3; 4\}$ }
+{$\{1; 5\}$ }
+{\True $\{0; 5; 10\}$ }
+\loigiai{
+Các bội tự nhiên của $5$ là $0;5;10;15;\ldots$ Các bội nhỏ hơn $12$ là $0;5;10$. Vậy $A=\{0;5;10\}$.
+}\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2025-TN
+Số các phần tử của tập hợp $N=\{n\in \mathbb{N}| 10< n \le 29, n \text{ là số nguyên tố} \}$
+\choice
+{$8$ }
+{$5$ }
+{\True $6$ }
+{$7$ }
+\loigiai{
+$N=\{11; 13; 17; 19; 23; 29\}$.
+
+Số phần tử là: 6.
+}\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2026-TN
+Số các phần tử của tập hợp $C=\{n\in \mathbb{N}| 12< n < 27, n \text{ là số chẵn} \}$
+\choice
+{\True $7$ }
+{$8$ }
+{$9$ }
+{$6$ }
+\loigiai{
+$C=\{14, 16, 18, 20, 22, 24, 26\}$.
+
+Số phần tử là: 7.
+}\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2027-TN
+Trong các tập hợp sau đây, tập hợp nào có đúng một phần tử?
+\choice
+{$\{x;y\}$}
+{\True $\{x\}$}
+{$\{x;\varnothing\}$}
+{$\varnothing$}
+\loigiai{
+$\{x\}$ có đúng một phần tử là $x$. Hai tập $\{x;y\}$ và $\{x;\varnothing\}$ đều có hai phần tử, còn $\varnothing$ không có phần tử nào.
+}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2028-TN
+Cho tập hợp $A=\{x\in\mathbb{N}|x\le\ 5\}$. Tập hợp A được viết dưới dạng liệt kê các phần tử là
+\choice
+{$A=\{1;2;3;4\}$}
+{$A=\{1;2;3;4;5\}$}
+{\True $A=\{0;1;2;3;4;5\}$}
+{$A=\{0;1;2;3;4\}$}
+\loigiai{
+Vì $x\in\mathbb{N}\Rightarrow x=0;x=1;x=2;x=3;x=4;x=5$
+}
+\end{ex}
+
+% ===== Câu 29 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2029-TN
+Cho $X=\{x\in\mathbb{R}\mid 2x^{2}-5x+3=0\}$, khẳng định nào sau đây đúng?
+\choice
+{$X=\{1\}$}
+{\True $X=\left\{1;\dfrac{3}{2}\right\}$}
+{$X=\left\{\dfrac{3}{2}\right\}$}
+{$X=\{0\}$}
+\loigiai{
+Ta có $2x^{2}-5x+3=0\Leftrightarrow\hoac{&x=1\\&x=\dfrac{3}{2}}$. Vậy $X=\left\{1;\dfrac{3}{2}\right\}$.
+}
+\end{ex}
+
+% ===== Câu 30 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2030-TN
+Hãy liệt kê các phần tử của tập hợp: $X=\left\{x\in\mathbb{Z}\mid 2x^{2}-5x+2=0\right\}$
+\choice
+{$X=\{0\}$}
+{$X=\left\{\dfrac{1}{2}\right\}$}
+{\True $X=\{2\}$}
+{$X=\left\{2;\dfrac{1}{2}\right\}$}
+\loigiai{
+Ta có: $2x^{2}-5x+2=0\Leftrightarrow\hoac{&x=2\\&x=\dfrac{1}{2}}$. Mà $x\in\mathbb{Z}$ $\Rightarrow x=2$.
+}
+\end{ex}
+
+% ===== Câu 31 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2031-TN
+Cho $A=\left\{x\in\mathbb{N}^{*},x<10,x\vdots3\right\}$. Chọn khẳng định đúng.
+\choice
+{$A$ có $4$ phần tử}
+{\True $A$ có $3$ phần tử}
+{$A$ có $5$ phần tử}
+{$A$ có $2$ phần tử}
+\loigiai{
+Ta có $A=\left\{x\in\mathbb{N}^{*},x<10,x\vdots3\right\}$ $=\{3;6;9\}$ $\Rightarrow$ $A$ có $3$ phần tử.
+}
+\end{ex}
+
+% ===== Câu 32 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2032-TN
+Cho tập hợp $P$. Tìm mệnh đề sai trong các mệnh đề sau?
+\choice
+{$P\subset P$}
+{$\varnothing\subset P$}
+{$P\in\{P\}$}
+{\True $P\in P$}
+\loigiai{
+$P$ là một tập hợp, không phải là phần tử của chính nó nên $P\in P$ sai.
+
+Mọi tập hợp là tập con của chính nó, tập rỗng là tập con của mọi tập hợp và $P$ là phần tử của $\{P\}$ nên ba mệnh đề còn lại đúng.
+}
+\end{ex}
+
+% ===== Câu 33 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2033-TN
+Cho tập hợp $A=\left\{x^{2}+1\mid x\in\mathbb{N}^{*},x^{2}\le5\right\}$. Khi đó tập $A$ bằng tập hợp nào sau đây?
+\choice
+{$A=\{1;2;3;4\}$}
+{$A=\{0;2;5\}$}
+{\True $A=\{2;5\}$}
+{$A=\{0;1;2;3;4;5\}$}
+\loigiai{
+Ta có: $\heva{&x^{2}\le5\\&x\in\mathbb{N}^{*}}\Leftrightarrow\heva{&-\sqrt{5}\le x\le\sqrt{5}\\&x\in\mathbb{N}^{*}}\Leftrightarrow x\in\{1;2\}\Rightarrow\left(x^{2}+1\right)\in\{2;5\}$\\
+Vậy $A=\{2;5\}$.
+}
+\end{ex}
+
+% ===== Câu 34 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2034-TN
+Cho tập hợp $C=\left\{3;4;10;20;b;z\right\}$. Xét các mệnh đề sau đây, mệnh đề nào đúng?
+
+$(I):b\in C$.
+
+$(II):\left\{3;10\right\}\in C$.
+
+$(III):\left\{4;z\right\}\subset C$.
+\choice
+{$(I);(II)$ là mệnh đề đúng }
+{$(II);(III)$ là mệnh đề đúng }
+{\True $(I);(III)$ là mệnh đề đúng }
+{Cả 3 mệnh đề đều đúng }
+\loigiai{
+${b}$ là một phần tử của tập hợp ${C}$ nên $(I)$ đúng.
+
+Tập hợp $\left\{4;z\right\}$ là một tập con của tập hợp ${C}$ nên $(III)$ đúng.
+
+Mệnh đề $(II)$ sai vì $\left\{3;10\right\}$ là một tập hợp con của ${C}$, không phải là một phần tử của ${C}$.
+}\end{ex}
+
+% ===== Câu 35 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2035-TN
+Cho tập hợp $B=\left\{2;7;13;20;y;z\right\}$. Xét các mệnh đề sau đây, mệnh đề nào đúng?
+
+$(I):y\in B$.
+
+$(II):\left\{2;13\right\}\in B$.
+
+$(III):\left\{7;z\right\}\subset B$.
+\choice
+{$(I);(II)$ là mệnh đề đúng }
+{Cả 3 mệnh đề đều đúng }
+{$(II);(III)$ là mệnh đề đúng }
+{\True $(I);(III)$ là mệnh đề đúng }
+\loigiai{
+${y}$ là một phần tử của tập hợp ${B}$ nên $(I)$ đúng.
+
+Tập hợp $\left\{7;z\right\}$ là một tập con của tập hợp ${B}$ nên $(III)$ đúng.
+
+Mệnh đề $(II)$ sai vì $\left\{2;13\right\}$ là một tập hợp con của ${B}$, không phải là một phần tử của ${B}$.
+}\end{ex}
+
+% ===== Câu 36 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2036-TN
+Cho các tập hợp $A=\left\{17, 18, 36, 44\right\},\ F=\left\{17, 18, 20, 36, 44, 45\right\}$ và $B=\left\{18, 36, 44\right\}$. Tìm mệnh đề đúng trong các mệnh đề sau?
+\choice
+{$B\subset F\subset A$ }
+{\True $B\subset A\subset F$ }
+{$A\subset B\subset F$ }
+{$F\subset A\subset B$ }
+\loigiai{
+$B\subset A\subset F$.
+}\end{ex}
+
+% ===== Câu 37 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2037-TN
+Cho các tập hợp $G=\left\{3, 12, 25, 49\right\},\ F=\left\{1, 3, 6, 12, 25, 49\right\}$ và $D=\left\{25, 49\right\}$. Tìm mệnh đề đúng trong các mệnh đề sau?
+\choice
+{\True $D\subset G\subset F$ }
+{$D\subset F\subset G$ }
+{$F\subset G\subset D$ }
+{$G\subset D\subset F$ }
+\loigiai{
+$D\subset G\subset F$.
+}\end{ex}
+
+% ===== Câu 38 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2038-TN
+Cho tập hợp $A=\{-3;-2;-1;0;1;2\}$. Viết tập hợp ${A}$ dưới dạng chỉ ra tính chất đặc trưng của các phần tử.
+\choice
+{$A=\{x\in \mathbb{Z}|-4 \le x <2\}$ }
+{\True $A=\{x\in \mathbb{Z}|-4 < x \le 2\}$ }
+{$A=\{x\in \mathbb{Z}|-4 < x < 2\}$ }
+{$A=\{x\in \mathbb{Z}|-4 \le x \le 2\}$ }
+\loigiai{
+Ta có:$A=\{x\in \mathbb{Z}|-4 < x \le 2\}$.
+}\end{ex}
+
+% ===== Câu 39 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2039-TN
+Cho hai tập hợp $A=\left\{x\in\mathbb{Z}|\left(2x^{2}-x-3\right)\left(x^{2}-4\right)=0\right\}$, $B=\{x\in\mathbb{N}|x<4\}$. Viết lại các tập $A$ và $B$ bằng cách liệt kê các phần tử.
+\choice
+{$A=\left\{-2;-1;2;\dfrac{3}{2}\right\}$, $B=\{0;1;2;3\}$}
+{$A=\left\{-2;-1;2;\dfrac{3}{2}\right\}$, $B=\{1;2;3;4\}$}
+{\True $A=\{-2;-1;2\}$, $B=\{0;1;2;3\}$}
+{$A=\{-2;-1;2\}$, $B=\{1;2;3\}$}
+\loigiai{
+Ta có: $\left(2x^{2}-x-3\right)\left(x^{2}-4\right)=0\Leftrightarrow\hoac{&2x^{2}-x-3=0\\&x^{2}-4=0}\Leftrightarrow\hoac{&(x+1)(2x-3)=0\\&x^{2}=4}\Leftrightarrow\hoac{&x=-1\\&x=\dfrac{3}{2}\\&x=\pm2}$\\
+Do $x\in\mathbb{Z}\Rightarrow x\in\{-2;-1;2\}\Rightarrow A=\{-2;-1;2\}$
+\[B=\{0;1;2;3\}\]
+}
+\end{ex}
+
+% ===== Câu 40 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2040-TN
+% Mức: VD
+Viết tập hợp $A=\{ x \in \mathbb{N} |~ (2x+1)(x^2-5x+6)=0\}$ bằng cách liệt kê.
+\choice
+{$\{ -1;2;3 \}$}
+{\True $\{ 2;3 \}$}
+{$\left\{ -\dfrac{1}{2};2;3 \right\}$}
+{$\{ -1;2 \}$}
+\loigiai{
+$2x+1=0$ khi $x=-\dfrac12$; $x^2-5x+6=0$ khi $x=2$ hoặc $x=3$. Vì $x\in\mathbb{N}$ nên $A=\{2;3\}$.
+}
+\end{ex}
+
+% ===== Câu 41 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT2041-TN
+Cho hai tập hợp $A=\{1;5\}$ và $B=\{1;3;5\}$. Khẳng định nào sau đây là đúng?
+\choice
+{$A \cup B = \{1;5\}$}
+{$A \cap B = \{1\}$}
+{\True $A \subset B$}
+{$B \subset A$}
+\loigiai{
+Mọi phần tử của $A$ (là $1$ và $5$) đều thuộc $B$ nên $A\subset B$.
+
+Ba khẳng định còn lại sai vì $A\cup B=\{1;3;5\}$, $A\cap B=\{1;5\}$ và $3\in B$ nhưng $3\notin A$.
+}
+\end{ex}
+
+% ===== Câu 42 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT2042-TN
+Cách viết nào sau đây là đúng?
+\choice
+{$a\subset[a;b]$}
+{\True $\{a\}\subset[a;b]$}
+{$\{a\}\in[a;b]$}
+{$a\in(a;b]$}
+\loigiai{
+$a$ là một phần tử của $[a;b]$ nên $\{a\}$ là tập con của $[a;b]$, viết $\{a\}\subset[a;b]$.
+
+Kí hiệu $\subset$ dùng giữa hai tập hợp, $\in$ dùng giữa phần tử và tập hợp; ngoài ra $a\notin(a;b]$.
+}
+\end{ex}
+
+% ===== Câu 43 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT2043-TN
+Cho hai tập hợp $A=[-2;3]$ và $B=(1;+\infty)$. Tìm $A\cap B$.
+\choice
+{$A\cap B=[-2;+\infty)$}
+{\True $A\cap B=(1;3]$}
+{$A\cap B=[1;3]$}
+{$A\cap B=(1;3)$}
+\loigiai{
+Biểu diễn hai tập hợp $A$ và $B$ ta được:
+\begin{center}
+\includegraphics[width=8.2cm]{images/C1B2_image771.png}
+\end{center}
+Vậy $A\cap B=(1;3]$.
+}
+\end{ex}
+
+% ===== Câu 44 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT2044-TN
+Cho $A=(-\infty;5]$, $B=(0;+\infty)$. Tìm $A\cap B$.
+\choice
+{$A\cap B=[0;5)$}
+{$A\cap B=(0;5)$}
+{\True $A\cap B=(0;5]$}
+{$A\cap B=(-\infty;+\infty)$}
+\loigiai{
+$A\cap B$ $=(0;5]$.
+}
+\end{ex}
+
+% ===== Câu 45 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT2045-TN
+Cho $A=(1;9)$, $B=[3;+\infty)$, câu nào sau đây đúng?
+\choice
+{$A\cap B=[1;+\infty)$}
+{$A\cap B=(9;+\infty)$}
+{$A\cap B=(1;3)$}
+{\True $A\cap B=[3;9)$}
+\loigiai{
+$A\cap B$ $=(1;9)\cap[3;+\infty)$ $=[3;9)$.
+}
+\end{ex}
+
+% ===== Câu 46 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT2046-TN
+Cho hai tập hợp $A=(-3;3)$ và $B=(0;+\infty)$. Tìm $A\cup B$.
+\choice
+{\True $A\cup B=(-3;+\infty)$}
+{$A\cup B=[-3;+\infty)$}
+{$A\cup B=[-3;0)$}
+{$A\cup B=(0;3)$}
+\loigiai{
+Thực hiện phép hợp trên hai tập hợp $A$ và $B$ ta được: $A\cup B=(-3;+\infty)$.
+}
+\end{ex}
+
+% ===== Câu 47 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT2047-TN
+Tập hợp nào sau đây chỉ gồm các số vô tỷ?
+\choice
+{$\mathbb{Q}\setminus\mathbb{N}^{*}$}
+{\True $\mathbb{R}\setminus\mathbb{Q}$}
+{$\mathbb{Q}\setminus\mathbb{Z}$}
+{$\mathbb{R}\setminus\{0\}$}
+\loigiai{
+Tập hợp chỉ gồm các số vô tỷ là $\mathbb{R}\setminus\mathbb{Q}$.
+}
+\end{ex}
+
+% ===== Câu 48 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT2048-TN
+Cho các tập $A=\{x\in\mathbb{R}|x\ge-1\}$, $B=\{x\in\mathbb{R}|x<3\}$. Tập $\mathbb{R}\setminus(A\cap B)$ là:
+\choice
+{\True $(-\infty;-1)\cup[3;+\infty)$}
+{$(-1;3]$}
+{$[-1;3)$}
+{$(-\infty;-1]\cup(3;+\infty)$}
+\loigiai{
+Ta có: $A=[-1;+\infty)$; $B=(-\infty;3)$. Khi đó $A\cap B=[-1;3)$ $\Rightarrow\mathbb{R}\setminus(A\cap B)=(-\infty;-1)\cup[3;+\infty)$.
+}
+\end{ex}
+
+% ===== Câu 49 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT2049-TN
+Xác định phần bù của tập hợp $(-\infty;-2)$ trong $(-\infty;4)$.
+\choice
+{$(-2;4)$}
+{$(-2;4]$}
+{\True $[-2;4)$}
+{$[-2;4]$}
+\loigiai{
+Ta có: $C_{(-\infty;4)}(-\infty;-2)=(-\infty;4)\setminus(-\infty;-2)=[-2;4)$.
+}
+\end{ex}
+
+% ===== Câu 50 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-LT2050-TN
+Cho $A=[a;a+1)$. Lựa chọn phương án đúng.
+\choice
+{$C_{\mathbb{R}}A=(-\infty;a]\cup[a+1;+\infty)$}
+{\True $C_{\mathbb{R}}A=(-\infty;a)\cup[a+1;+\infty)$}
+{$C_{\mathbb{R}}A=(-\infty;a]\cup(a+1;+\infty)$}
+{$C_{\mathbb{R}}A=(-\infty;a)\cup(a+1;+\infty)$}
+\loigiai{
+Ta có $C_{\mathbb{R}}A=\mathbb{R}\setminus A=(-\infty;a)\cup[a+1;+\infty)$.
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+% ===== Câu 51 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2051-DS
+% Mức: TH
+Lớp 10C6 có $18$ học sinh tham gia câu lạc bộ bóng đá và $15$ học sinh tham gia câu lạc bộ bóng rổ. Biết rằng có $10$ học sinh tham gia cả hai câu lạc bộ trên. Xét tính đúng sai của các khẳng định sau.
+\choiceTF
+{\True  Có $8$ học sinh tham gia câu lạc bộ bóng đá và không tham gia câu lạc bộ bóng rổ}
+{\True  Có $23$ học sinh tham gia ít nhất một trong hai câu lạc bộ trên}
+{\True Biết lớp 10C6 có $45$ học sinh. Có $27$ hoc sinh không tham gia câu lạc bộ bóng đá}
+{Biết lớp 10C6 có $45$ học sinh. Có $24$ học sinh không tham gia cả hai câu lạc bộ}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Tập hợp các học sinh tham gia câu lạc bộ bóng đá và không tham gia câu lạc bộ bóng rổ là tập hợp $A\setminus B$. Số phần tử của $A\setminus B$ chính là số phần tử của $A$ trừ đi số phần tử của $A\cap B$. Vậy số học sinh
+tham gia câu lạc bộ bóng đá và không tham gia câu lạc bộ bóng rổ là $18-10=8$ (học sinh).
+\itemch Đúng. Tập hợp các học sinh tham gia ít nhất một trong hai câu lạc bộ trên chính là tập hợp $A\cup B$. Do khi đếm số học sinh tham gia câu lạc bộ bóng đá là $18$, số học sinh tham gia câu lạc bộ bóng rổ là $15$ thì số học sinh tham gia cả hai câu lạc bộ là $10$ được tính hai lần. Vậy số học sinh tham gia ít nhất một trong hai câu lạc bộ trên là $18+15-10=23$ học sinh.
+\itemch Đúng. Số phần tử của $E$ là $45$. Tập hợp các học sinh không tham gia câu lạc bộ bóng đá là phần bù của $A$ trong $E$. Vậy số học sinh không tham gia câu lạc bộ bóng đá là $45-18=27$ học sinh.
+\itemch Sai. Tập hợp các học sinh không tham gia cả hai câu lạc bộ là phần bù của $A\cup B$ trong $E$. Vậy số học sinh không tham gia cả hai câu lạc bộ là $45-23=22$ học sinh.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 52 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2052-DS
+% Mức: TH
+Lớp 10A có tất cả $40$ học sinh trong đó có $13$ học sinh chỉ thích đá bóng, $18$ hoc sinh chỉ thích chơi cầu lông và số học sinh còn lại thích chơi cả hai môn thể thao nói trên. Xét tính đúng sai của các khẳng định sau.
+\choiceTF
+{\True  Có $9$ học sinh thích chơi cả hai môn cầu lông và bóng đá}
+{ Có $21$ học sinh thích bóng đá}
+{\True  Có $27$ học sinh thích cầu lông}
+{Có $27$ học sinh thích choi cả hai môn cầu lông và bóng đá}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Số học sinh thích chơi cả hai môn cầu lông và bóng đá: $40-\left(18+13\right)=9$ học sinh.
+\itemch Sai. Số học sinh thích bóng đá: $13+9=22$ học sinh.
+\itemch Đúng. Số học sinh thích cầu lông: $18+9=27$ học sinh.
+\itemch Sai. Số học sinh thích chơi cả hai môn cầu lông và bóng đá: $40-\left(18+13\right)=9$ học sinh.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 53 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2053-DS
+% Mức: TH
+Lớp $10A$ có $40$ học sinh, trong đó có $13$ học sinh chỉ thích đá bóng, $18$ học sinh chỉ thích chơi cầu lông và số học sinh còn lại thích chơi cả hai môn.
+\choiceTF
+{Có 8 học sinh thích chơi cả hai môn cầu lông và bóng đá}
+{\True Có $22$ học sinh thích bóng đá}
+{Có $26$ học sinh thích cầu lông}
+{\True Có $31$ học sinh chỉ thích đúng một trong hai môn}
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Số học sinh thích cả hai môn là $40-(13+18)=9$.
+\itemch Đúng. Số học sinh thích bóng đá là $13+9=22$.
+\itemch Sai. Số học sinh thích cầu lông là $18+9=27$.
+\itemch Đúng. Số học sinh chỉ thích đúng một môn là $13+18=31$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 54 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2054-DS
+% Mức: TH
+Lớp ${10 B_1}$ có 7 học sinh giỏi Toán, 5 học sinh giỏi Lý, 6 học sinh giỏi Hóa, 2 học sinh chỉ giỏi Toán và Lý, 3 học sinh chỉ giỏi Toán và Hóa, 1 học sinh chỉ giỏi cả Lý và Hóa, 1 học sinh giỏi cả 3 môn Toán, Lý, Hóa. Vậy:
+\choiceTF
+{\True Số học sinh chỉ giỏi môn Toán là 1 học sinh}
+{Số học sinh chỉ giỏi môn Lý là 0 học sinh}
+{Số học sinh chỉ giỏi môn Hóa là 2 học sinh}
+{\True Số học sinh giỏi ít nhất một môn (Toán, Lý, Hóa) là 10 học sinh}
+\loigiai{
+Ta thực hiện biểu đồ Ven như hình bên.   \begin{center} \includegraphics[width=\linewidth, keepaspectratio]{DataPicture/842_3_5_LG_14_9_2026_h22_48_18_1.png} \end{center}   Số học sinh chỉ giỏi môn Toán: ${7-3-1-2=1}$. Số học sinh chỉ giỏi môn Lý: ${5-1-1-2=1}$. Số học sinh chỉ giỏi môn Hóa: ${6-3-1-1=1}$. Số học sinh giỏi ít nhất một môn (Toán, Lý, Hóa) là: ${1+2+1+1+1+3+1=10}$.
+\begin{itemchoice}
+\itemch Đúng. Số học sinh chỉ giỏi môn Toán: ${7-3-1-2=1}$.
+\itemch Sai. Số học sinh chỉ giỏi môn Lý: ${5-1-1-2=1}$.
+\itemch Sai. Số học sinh chỉ giỏi môn Hóa: ${6-3-1-1=1}$.
+\itemch Đúng. Số học sinh giỏi ít nhất một môn (Toán, Lý, Hóa) là: ${1+2+1+1+1+3+1=10}$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 55 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2055-DS
+% Mức: TH
+Lớp $10A$ có $22$ học sinh biết chơi bóng rổ, $20$ học sinh biết chơi bóng đá, trong đó $11$ học sinh chơi được cả hai môn; ngoài ra có $10$ học sinh không biết chơi môn nào trong hai môn đó.
+\choiceTF
+{\True Số học sinh chỉ biết chơi bóng rổ là $11$}
+{Số học sinh chơi bóng rổ hoặc chơi bóng đá là 42}
+{\True Số học sinh chỉ biết chơi đúng một trong hai môn là $20$}
+{Số học sinh của lớp $10A$ là 40}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Số học sinh chỉ biết chơi bóng rổ là $22-11=11$.
+\itemch Sai. Số học sinh biết chơi bóng rổ hoặc bóng đá là $22+20-11=31$.
+\itemch Đúng. Số học sinh chỉ biết chơi bóng đá là $20-11=9$ nên số học sinh chỉ biết đúng một môn là $11+9=20$.
+\itemch Sai. Số học sinh của lớp là $31+10=41$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 56 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2056-DS
+% Mức: TH
+Một lớp có $40$ học sinh, biết rằng ai cũng đăng kí thi ít nhất một trong hai môn là cờ vua và cờ tướng. Có $17$ em đăng kí môn cờ vua, $28$ em đăng kí môn cờ tướng.
+\choiceTF
+{Có $28$ học sinh chỉ đăng kí môn cờ tướng}
+{Có $17$ học sinh chỉ đăng kí môn cờ vua}
+{\True Có $23$ học sinh chỉ đăng kí môn cờ tướng}
+{\True Có tất cả $5$ học sinh đăng kí cả hai môn cờ}
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Số học sinh đăng kí cả hai môn là $17+28-40=5$ nên số học sinh chỉ đăng kí cờ tướng là $28-5=23$.
+\itemch Sai. Số học sinh chỉ đăng kí cờ vua là $17-5=12$.
+\itemch Đúng. Số học sinh chỉ đăng kí cờ tướng là $28-5=23$.
+\itemch Đúng. Số học sinh đăng kí cả hai môn là $17+28-40=5$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 57 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2057-DS
+% Mức: TH
+Các em học sinh lớp $10A$ làm bài thi khảo sát học sinh giỏi môn Toán. Đề thi có $3$ câu. Sau khi chấm bài, giáo viên tổng kết được như sau: Có $6$ học sinh làm được câu $1$, có $5$ học sinh làm được câu $2$, có $4$ học sinh làm được câu $3$. Có $2$ học sinh làm được câu $1$ và câu $2$, có $2$ học sinh làm được câu $1$ và câu $3$, có $1$ học sinh làm được câu $2$ và câu $3$ và chỉ có $1$ học sinh làm được cả $3$ câu. Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{Có duy nhất một học sinh chỉ làm được câu $1$}
+{\True Không có học sinh nào chỉ làm được câu $2$ và câu $3$}
+{\True Có $2$ học sinh chỉ làm được câu $3$}
+{\True Có tất cả $8$ học sinh chỉ làm được đúng một câu}
+\loigiai{
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+% Vẽ 3 hình tròn
+\begin{scope}
+\fill[gray!30] (0,0) circle (2.5);           % Câu 2
+\fill[gray!30] (2.5,1.8) circle (2.5);       % Câu 1
+\fill[gray!30] (-1.5,2.2) circle (2.5);      % Câu 3
+\end{scope}
+% Tô phần giao của 3 tập
+\begin{scope}
+\clip (0,0) circle (2.5);
+\clip (2.5,1.8) circle (2.5);
+\fill[gray!80] (-1.5,2.2) circle (2.5); % Tô đậm vùng giao cả 3
+\end{scope}
+% Viền ba tập hợp
+\draw (0,0) circle (2.5);
+\draw (2.5,1.8) circle (2.5);
+\draw (-1.5,2.2) circle (2.5);
+% Giao ba tập
+\node at (0.5,1.2) {\textbf{1}};
+% Nhãn tập hợp
+\node at (3.3,2.1) {\textbf{Câu 1} ($6$hs)};
+\node at (0,-1.2) {\textbf{Câu 2} ($5$hs)};
+\node at (-1.5,3.3) {\textbf{Câu 3} ($4$hs)};
+\end{tikzpicture}
+\end{center}
+Số học sinh chỉ làm được câu $1$ và câu $2$ là $2 - 1 = 1$ học sinh.\\
+Số học sinh chỉ làm được câu $1$ và câu $3$ là $2 - 1 = 1$ học sinh.\\
+Số học sinh chỉ làm được câu $2$ và câu $3$ là $1 - 1 = 0$ học sinh.\\
+Số học sinh chỉ làm được câu $1$ là $6 - (1 + 1 + 1) = 3$ học sinh.\\
+Số học sinh chỉ làm được câu $2$ là $5 - (1 + 1 + 0) = 3$ học sinh.\\
+Số học sinh chỉ làm được câu $3$ là $4 - (1 + 1 + 0) = 2$ học sinh.\\
+Vậy số học sinh chỉ làm được $1$ câu là $3 + 3 + 2 = 8$ học sinh.
+\begin{itemchoice}
+\itemch \textbf{Sai}.\\  Có $3$ học sinh chỉ làm được câu $1$.
+\itemch \textbf{Đúng}.\\  Không có học sinh nào chỉ làm được câu $2$ và câu $3$.
+\itemch \textbf{Đúng}.\\  Có $2$ học sinh chỉ làm được câu $3$.
+\itemch \textbf{Đúng}.\\  Có tất cả $8$ học sinh chỉ làm được đúng một câu.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 58 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2058-DS
+% Mức: TH
+Trong đợt quyên góp ủng hộ đồng bào bị lũ lụt năm $2\,020$, có $25$ học sinh lớp $12A$ đã tham gia ủng hộ, mỗi học sinh ủng hộ nhiều nhất $2$ tờ tiền khác nhau trong ba loại tờ tiền mệnh giá $5\, 000$ đồng, $10\, 000$ đồng và $20\, 000$ đồng. Biết rằng số học sinh đã tham gia ủng hộ thỏa đồng thời ba kết quả sau:
+\begin{itemize}
+\item Số học sinh chỉ ủng hộ một tờ $5\, 000$ đồng bằng tổng số học sinh chỉ ủng hộ một tờ $10\, 000$ đồng và số học sinh chỉ ủng hộ một tờ $20\, 000$ đồng.
+\item Trong số học sinh không ủng hộ tờ $5\, 000$ đồng thì số học sinh có ủng hộ tờ $10\, 000$ đồng nhiều gấp hai lần số học sinh có ủng hộ tờ $20\, 000$ đồng.
+\item Số học sinh chỉ ủng hộ một tờ $5\, 000$ đồng nhiều hơn số học sinh ủng hộ tờ $5\, 000$ đồng và một tờ khác là $1$ học sinh.
+\end{itemize}
+Xét tính đúng sai của các khẳng định sau:
+\choiceTF
+{\True Có $2$ học sinh ủng hộ một tờ $10\, 000$ đồng và một tờ $20\, 000$ đồng}
+{\True Có $8$ học sinh chỉ ủng hộ một tờ $5\, 000$ đồng}
+{Có $9$ học sinh ủng hộ tờ $5\,000$ đồng kèm một tờ khác}
+{\True Có $6$ học sinh lớp $12A$ chỉ ủng hộ một tờ $10\, 000$ đồng}
+\loigiai{
+\begin{center}
+\begin{tikzpicture}
+% Vẽ hình tròn
+\draw[very thick] (0,0) circle (3.5cm);
+% Tạo các góc chia đều tương ứng với 6 phần
+\foreach \angle in {0, 80, 120, 200, 240, 320} {
+\draw[very thick] (0,0) -- (\angle:3.5cm);
+}
+% Đặt nhãn các phần
+\node at (30:1.8cm) {$y$};
+\node at (30:2.5cm) {($10\, 000\text{đ}$)};
+\node at (90:1.8cm) {$b$};
+\node at (150:1.8cm) {$z$};
+\node at (150:2.5cm) {($20\, 000\text{đ}$)};
+\node at (210:1.8cm) {$c$};
+\node at (270:1.8cm) {$x$};
+\node at (270:2.5cm) {($5\, 000\text{đ}$)};
+\node at (330:1.8cm) {$a$};
+\end{tikzpicture}
+\end{center}
+Gọi số học sinh chỉ ủng hộ một tờ $5\, 000$, $10\, 000$, $20\, 000$ đồng lần lượt là $x$, $y$, $z$.\\
+Số học sinh ủng hộ $5\, 000$ đồng và $10\, 000$ đồng: $a$.\\
+Số học sinh ủng hộ $10\, 000$ đồng và $20\, 000$ đồng: $b$.\\
+Số học sinh ủng hộ $20\, 000$ đồng và $5\, 000$ đồng: $c$.\\
+Ta có hệ phương trình:
+$$\heva{&x = y + z \quad \text{(1)} \\
+&y + b = 2(z + b) \quad \text{(2)} \\
+&x = a + c + 1 \quad \text{(3)} \\
+&x + y + z + a + b + c = 25. \quad \text{(4)}}$$
+Từ $(2)$: $y + b = 2z + 2b \Rightarrow y = 2z + b$.\\
+Thế vào $(1)$: $x = y + z = 2z + b + z = 3z + b$.\\
+Thế vào $(3)$: $3z + b = a + c + 1 \Rightarrow a + c = 3z + b - 1$.\\
+Thế vào $(4)$: $x + y + z + a + b + c = 25$:\\
+Thay $x = 3z + b$, $y = 2z + b$, $a + c = 3z + b - 1$ vào
+\[
+(3z + b) + (2z + b) + z + (3z + b - 1) + b = 25
+\Rightarrow 9z + 4b = 26.
+\]
+Do $z$, $b$ nguyên không âm, nghiệm phù hợp nên $$z = 2, b = 2 \Rightarrow y = 6, x = 8, a + c = 7.$$
+\begin{itemchoice}
+\itemch \textbf{Đúng}.\\  Có $2$ học sinh ủng hộ một tờ $10\, 000$ đồng và một tờ $20\, 000$ đồng ($b = 2$).
+\itemch \textbf{Đúng}.\\  Có $8$ học sinh chỉ ủng hộ một tờ $5\, 000$ đồng ($x = 8$).
+\itemch \textbf{Sai}.\\  Số học sinh ủng hộ tờ $5\,000$ đồng kèm một tờ khác là $a+c=x-1=7$.
+\itemch \textbf{Đúng}.\\  Có $6$ học sinh lớp $12A$ chỉ ủng hộ một tờ $10\, 000$ đồng ($y = 6$).
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 59 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2059-DS
+% Mức: TH
+Xét lớp $10 B_1$ có $7$ học sinh giỏi Toán, $5$ học sinh giỏi Lý, $6$ học sinh giỏi Hóa. Trong đó, có $2$ học sinh chỉ giỏi Toán và Lý, $3$ học sinh chỉ giỏi Toán và Hóa, $1$ học sinh chỉ giỏi Lý và Hóa, và $1$ học sinh giỏi cả $3$ môn Toán, Lý, Hóa. Hãy nhận xét các phát biểu sau:
+\choiceTF
+{\True Số học sinh chỉ giỏi môn Toán là $1$.}
+{\True Số học sinh chỉ giỏi môn Lý là $1$.}
+{Số học sinh chỉ giỏi môn Hóa là $2$.}
+{\True Số học sinh giỏi ít nhất một môn (Toán, Lý, Hóa) là $10$.}
+\loigiai{
+Gọi T, L, H lần lượt là tập hợp các học sinh giỏi Toán, Lý, Hóa.
+Theo đề bài, ta có:
+$|T| = 7|L| = 5|H| = 6|T \cap L \setminus H| = 2$ (chỉ giỏi Toán và Lý)
+$|T \cap H \setminus L| = 3$ (chỉ giỏi Toán và Hóa)
+$|L \cap H \setminus T| = 1$ (chỉ giỏi Lý và Hóa)
+$|T \cap L \cap H| = 1$ (giỏi cả 3 môn)
+a. Số học sinh chỉ giỏi môn Toán:
+Số học sinh chỉ giỏi Toán là $ |T| - (|T \cap L \setminus H| + |T \cap H \setminus L| + |T \cap L \cap H|) $.
+$ 7 - (2 + 3 + 1) = 7 - 6 = 1 $.
+Vậy, phát biểu "Số học sinh chỉ giỏi môn Toán là $1$" là đúng.
+b. Số học sinh chỉ giỏi môn Lý:
+Số học sinh chỉ giỏi Lý là $ |L| - (|T \cap L \setminus H| + |L \cap H \setminus T| + |T \cap L \cap H|) $.
+$ 5 - (2 + 1 + 1) = 5 - 4 = 1 $.
+Vậy, phát biểu "Số học sinh chỉ giỏi môn Lý là $1$" là đúng.
+c. Số học sinh chỉ giỏi môn Hóa:
+Số học sinh chỉ giỏi Hóa là $ |H| - (|T \cap H \setminus L| + |L \cap H \setminus T| + |T \cap L \cap H|) $.
+$ 6 - (3 + 1 + 1) = 6 - 5 = 1 $.
+Vậy, phát biểu "Số học sinh chỉ giỏi môn Hóa là $2$" là sai (vì số học sinh chỉ giỏi Hóa là $1)$.
+d. Số học sinh giỏi ít nhất một môn (Toán, Lý, Hóa):
+Số học sinh giỏi ít nhất một môn là $ |T \cup L \cup H| $.
+Áp dụng công thức hợp của ba tập hợp:
+$ |T \cup L \cup H| = |T| + |L| + |H| - (|T \cap L| + |T \cap H| + |L \cap H|) + |T \cap L \cap H| $.
+Ta có:
+$ |T \cap L| = |T \cap L \setminus H| + |T \cap L \cap H| = 2 + 1 = 3 $.
+$ |T \cap H| = |T \cap H \setminus L| + |T \cap L \cap H| = 3 + 1 = 4 $.
+$ |L \cap H| = |L \cap H \setminus T| + |T \cap L \cap H| = 1 + 1 = 2 $.
+Vậy, $ |T \cup L \cup H| = 7 + 5 + 6 - (3 + 4 + 2) + 1 $.
+$ |T \cup L \cup H| = 18 - 9 + 1 = 10 $.
+Vậy, phát biểu "Số học sinh giỏi ít nhất một môn (Toán, Lý, Hóa) là $10$" là đúng.
+}
+\end{ex}
+
+% ===== Câu 60 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2060-DS
+% Mức: TH
+Một lớp học có 30 học sinh. Trong đó có 18 học sinh giỏi Toán, 15 học sinh giỏi Văn và 8 học sinh giỏi cả Toán và Văn.
+\choiceTF
+{Số học sinh chỉ giỏi Toán là $18$}
+{\True Số học sinh chỉ giỏi Văn là 7.}
+{Số học sinh giỏi ít nhất một môn là $33$}
+{\True Số học sinh không giỏi môn nào là 5.}
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Số học sinh chỉ giỏi Toán là $18-8=10$.
+\itemch Đúng. Số học sinh chỉ giỏi Văn là $15-8=7$.
+\itemch Sai. Số học sinh giỏi ít nhất một môn là $18+15-8=25$.
+\itemch Đúng. Số học sinh không giỏi môn nào là $30-25=5$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 61 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2061-DS
+% Mức: TH
+Trong một cuộc khảo sát về sở thích đọc sách của 100 người, có 60 người thích đọc truyện trinh thám, 45 người thích đọc truyện khoa học viễn tưởng và 20 người thích đọc cả hai loại truyện này.
+\choiceTF
+{\True Số người chỉ thích đọc truyện trinh thám là 40.}
+{\True Số người chỉ thích đọc truyện khoa học viễn tưởng là 25.}
+{Số người thích đọc ít nhất một loại truyện là $105$}
+{\True Số người không thích đọc loại truyện nào là 15.}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Số người chỉ thích đọc truyện trinh thám là $60-20=40$.
+\itemch Đúng. Số người chỉ thích đọc truyện khoa học viễn tưởng là $45-20=25$.
+\itemch Sai. Số người thích đọc ít nhất một loại truyện là $60+45-20=85$.
+\itemch Đúng. Số người không thích đọc loại truyện nào là $100-85=15$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 62 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2062-DS
+% Mức: TH
+Một lớp học có 45 học sinh. Trong đó có 28 học sinh thích bóng đá, 20 học sinh thích bóng chuyền và 12 học sinh thích cả bóng đá và bóng chuyền.
+\choiceTF
+{\True Số học sinh chỉ thích bóng đá là 16.}
+{Số học sinh chỉ thích bóng chuyền là $12$}
+{\True Số học sinh thích ít nhất một môn thể thao là 36.}
+{\True Số học sinh không thích môn thể thao nào là 9.}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Số học sinh chỉ thích bóng đá là $28-12=16$.
+\itemch Sai. Số học sinh chỉ thích bóng chuyền là $20-12=8$.
+\itemch Đúng. Số học sinh thích ít nhất một môn là $28+20-12=36$.
+\itemch Đúng. Số học sinh không thích môn nào là $45-36=9$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 63 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2063-DS
+Biết rằng lớp 12A1 có $20$ bạn biết chơi bóng đá và $18$ bạn biết chơi bóng chuyền. Trong số các bạn biết chơi bóng đá hoặc biết chơi bóng chuyền có $6$ bạn biết chơi cả hai. Lớp vẫn còn $4$ bạn không biết chơi bóng đá và không biết chơi bóng chuyền. Xét tính đúng-sai của các khẳng định sau.
+\choiceTF
+{\True Số học sinh chỉ biết chơi bóng đá là $14$ }
+{\True Số học sinh chỉ biết chơi bóng chuyền là $12$ }
+{\True Số học sinh biết chơi bóng đá hoặc biết chơi bóng chuyền là $32$ }
+{Tổng số học sinh của lớp 12A1 là $39$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Số học sinh chỉ biết chơi bóng đá là: $20-6=14$.
+\itemch Đúng. Số học sinh chỉ biết chơi bóng chuyền là: $18-6=12$.
+\itemch Đúng. Số học sinh biết chơi bóng đá hoặc biết chơi bóng chuyền là: $20+18-6=32$.
+\itemch Sai. Số học sinh biết chơi bóng đá hoặc biết chơi bóng chuyền là: $20+18-6=32$.
+
+Tổng số học sinh của lớp là: $32+4=36$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 64 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2064-DS
+Biết rằng lớp 11B6 có $20$ bạn biết chơi cờ vua và $22$ bạn biết chơi cờ tướng. Trong số các bạn biết chơi cờ vua hoặc biết chơi cờ tướng có $6$ bạn biết chơi cả hai. Lớp vẫn còn $5$ bạn không biết chơi cờ vua và không biết chơi cờ tướng. Xét tính đúng-sai của các khẳng định sau.
+\choiceTF
+{\True Số học sinh chỉ biết chơi cờ vua là $14$ }
+{Số học sinh chỉ biết chơi cờ tướng là $17$  }
+{\True Số học sinh biết chơi cờ vua hoặc biết chơi cờ tướng là $36$ }
+{Tổng số học sinh của lớp 11B6 là $43$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Số học sinh chỉ biết chơi cờ vua là: $20-6=14$.
+\itemch Sai. Số học sinh chỉ biết chơi cờ tướng là: $22-6=16$.
+\itemch Đúng. Số học sinh biết chơi cờ vua hoặc biết chơi cờ tướng là: $20+22-6=36$.
+\itemch Sai. Số học sinh biết chơi cờ vua hoặc biết chơi cờ tướng là: $20+22-6=36$.
+
+Tổng số học sinh của lớp là: $36+5=41$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 65 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2065-DS
+Biết rằng lớp 10A4 có $17$ bạn thích nghe nhạc và $20$ bạn thích xem phim. Trong số các bạn thích nghe nhạc hoặc thích xem phim có $7$ bạn thích cả hai. Lớp vẫn còn $7$ bạn không thích nghe nhạc và không thích xem phim. Xét tính đúng-sai của các khẳng định sau.
+\choiceTF
+{\True Số học sinh chỉ thích nghe nhạc là $10$ }
+{Số học sinh chỉ thích xem phim là $16$  }
+{\True Số học sinh thích nghe nhạc hoặc thích xem phim là $30$ }
+{Tổng số học sinh của lớp 10A4 là $39$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Số học sinh chỉ thích nghe nhạc là: $17-7=10$.
+\itemch Sai. Số học sinh chỉ thích xem phim là: $20-7=13$.
+\itemch Đúng. Số học sinh thích nghe nhạc hoặc thích xem phim là: $17+20-7=30$.
+\itemch Sai. Số học sinh thích nghe nhạc hoặc thích xem phim là: $17+20-7=30$.
+
+Tổng số học sinh của lớp là: $30+7=37$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 66 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2066-DS
+Biết rằng lớp 10B9 có $20$ bạn biết chơi bóng đá và $22$ bạn biết chơi bóng chuyền. Trong số các bạn biết chơi bóng đá hoặc biết chơi bóng chuyền có $8$ bạn biết chơi cả hai. Lớp vẫn còn $5$ bạn không biết chơi bóng đá và không biết chơi bóng chuyền. Xét tính đúng-sai của các khẳng định sau.
+\choiceTF
+{\True Số học sinh chỉ biết chơi bóng đá là $12$ }
+{Số học sinh chỉ biết chơi bóng chuyền là $17$  }
+{\True Số học sinh biết chơi bóng đá hoặc biết chơi bóng chuyền là $34$ }
+{\True Tổng số học sinh của lớp 10B9 là $39$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Số học sinh chỉ biết chơi bóng đá là: $20-8=12$.
+\itemch Sai. Số học sinh chỉ biết chơi bóng chuyền là: $22-8=14$.
+\itemch Đúng. Số học sinh biết chơi bóng đá hoặc biết chơi bóng chuyền là: $20+22-8=34$.
+\itemch Đúng. Số học sinh biết chơi bóng đá hoặc biết chơi bóng chuyền là: $20+22-8=34$.
+
+Tổng số học sinh của lớp là: $34+5=39$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 67 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2067-DS
+Biết rằng lớp 12B1 có $18$ bạn thích nghe nhạc và $23$ bạn thích xem phim. Trong số các bạn thích nghe nhạc hoặc thích xem phim có $8$ bạn thích cả hai. Lớp vẫn còn $7$ bạn không thích nghe nhạc và không thích xem phim. Xét tính đúng-sai của các khẳng định sau.
+\choiceTF
+{\True Số học sinh chỉ thích nghe nhạc là $10$ }
+{\True Số học sinh chỉ thích xem phim là $15$ }
+{\True Số học sinh thích nghe nhạc hoặc thích xem phim là $33$ }
+{Tổng số học sinh của lớp 12B1 là $42$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Số học sinh chỉ thích nghe nhạc là: $18-8=10$.
+\itemch Đúng. Số học sinh chỉ thích xem phim là: $23-8=15$.
+\itemch Đúng. Số học sinh thích nghe nhạc hoặc thích xem phim là: $18+23-8=33$.
+\itemch Sai. Số học sinh thích nghe nhạc hoặc thích xem phim là: $18+23-8=33$.
+
+Tổng số học sinh của lớp là: $33+7=40$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 68 =====
+\begin{ex}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-LT2068-DS
+Cho hai tập hợp $A=\{-3;-2;-1;0;1\}$ và $B=\{-4;-3;-2;-1;0;1\}$. Xét tính đúng-sai của các khẳng định sau.
+\choiceTF
+{\True Tập hợp ${A}$ là tập hợp con của tập hợp ${B}$ }
+{\True $A\cap B= \{-3;-2;-1;0;1\}$ }
+{\True $A \backslash B = \varnothing$ }
+{\True Số phần tử của $A \cup B$ là $6$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Ta thấy mọi phần tử của ${A}$ đều nằm trong ${B}$ nên $A \subset B$.
+\itemch Đúng. $A\cap B= \{-3;-2;-1;0;1\}$.
+\itemch Đúng. $A \backslash B = \varnothing$.
+\itemch Đúng. $A\cup B=\{-4;-3;-2;-1;0;1\}$. Nên số phần tử của $A\cup B$ là $6$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 69 =====
+\begin{ex}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-LT2069-DS
+Cho hai tập hợp $A=\{x\in \mathbb{Z}|-6 \le x \le -2\}$ và $B=\{x\in \mathbb{Z}|-6 \le x \le -3\}$. Xét tính đúng-sai của các khẳng định sau.
+\choiceTF
+{\True Số phần tử của $A \cup B$ là $5$ }
+{\True $A \backslash B = \{-2\}$ }
+{Tập hợp ${A}$ là tập hợp con của tập hợp ${B}$ }
+{\True $A\cap B= \{-6;-5;-4;-3\}$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. $A=\{-6;-5;-4;-3;-2\}$, $B=\{-6;-5;-4;-3\}\Rightarrow A\cup B=\{-6;-5;-4;-3;-2\}$.
+
+Nên số phần tử của $A\cup B$ là $5$.
+\itemch Đúng. $A=\{-6;-5;-4;-3;-2\}$; $B=\{-6;-5;-4;-3\}\Rightarrow A \backslash B = \{-2\}$.
+\itemch Sai. $A=\{-6;-5;-4;-3;-2\}$, $B=\{-6;-5;-4;-3\}$.
+
+Phần tử $-2$ thuộc $A$ nhưng không thuộc $B$ nên $A \not\subset B$.
+\itemch Đúng. $A=\{-6;-5;-4;-3;-2\}$, $B=\{-6;-5;-4;-3\}\Rightarrow A\cap B= \{-6;-5;-4;-3\}$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 70 =====
+\begin{ex}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-LT2070-DS
+Cho các tập hợp $A=\{0;1;2;3;4\}$; $B=\{0;1;2\}$; $C=\{-3;0;1;2\}$. Khi đó:
+\choiceTF
+{\True $A\setminus B=\{3;4\}$}
+{\True $(A\cap C)\setminus B=\varnothing$}
+{$A\cup(C\setminus B)=\{-3;0;1;4\}$}
+{$C_{A}B=\{1;3;4\}$}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. $A\setminus B=\{3;4\}$.
+\itemch Đúng. $(A\cap C)\setminus B=\varnothing$.
+\itemch Sai. $A\cup(C\setminus B)=\{-3;0;1;2;3;4\}$.
+\itemch Sai. $C_{A}B=\{3;4\}$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 71 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2071-DS
+Xét tính đúng-sai của các khẳng định sau.
+\choiceTF
+{Tập hợp $A=\{x\in \mathbb{Z}|3\le x \le 9\}$ có số phần tử là $6$ }
+{\True  Tập hợp $B=\{x\in \mathbb{R}| x^{2} + 12 x + 36=0\}$ có 1 phần tử }
+{Tập hợp $C=\left\{x\in \mathbb{Q}|\left(x + \sqrt{7}\right) \left(x^{2} - 9\right)=0 \right\}$ có 1 phần tử }
+{Tập hợp $D=\left\{n\in \mathbb{N}|n + 11<2 n + 6<n + 17 \right\}$ có $6$ phần tử }
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Tập hợp $A=\{x\in \mathbb{Z}|3\le x \le9\}$ có số phần tử là $7$.
+\itemch Đúng. $x^{2} + 12 x + 36=0 \Rightarrow x=-6$. Vậy ${B}$ có 1 phần tử.
+\itemch Sai. $\left(x + \sqrt{7}\right) \left(x^{2} - 9\right)=0 \Rightarrow x=\pm 3 \in \mathbb{Q}, x=-\sqrt{7} \notin \mathbb{Q}$.
+
+Do đó ${C}$ có 2 phần tử.
+\itemch Sai. $n + 11<2 n + 6<n + 17 \Rightarrow 5<n<11$. Suy ra ${D}$ có $5$ phần tử.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 72 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2072-DS
+Cho tập hợp $A=\{x\in \mathbb{Z}|0 \le x \le 5\}$. Xét tính đúng-sai của các khẳng định sau?
+\choiceTF
+{Tập hợp $\{1;2\}$ không phải là một tập hợp con của tập hợp ${A}$ }
+{\True $A=\{0;1;2;3;4;5\}$ }
+{Số phần tử của tập hợp ${A}$ là $5$ }
+{Số tập hợp con của tập hợp ${A}$ là $32$  }
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Tập hợp $\{1;2\}$ là tập hợp con của tập hợp ${A}$.
+\itemch Đúng. Liệt kê các phần tử của tập hợp ta được: $A=\{0;1;2;3;4;5\}$.
+\itemch Sai. Liệt kê các phần tử của tập hợp ta được: $A=\{0;1;2;3;4;5\}$.
+
+Số phần tử của tập hợp ${A}$ là $6$.
+\itemch Sai. Số tập hợp con của tập hợp ${A}$ là $2^{6}=64$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 73 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2073-DS
+Cho tập hợp $P=\{x\in \mathbb{Z}|1 \le x \le 5\}$. Xét tính đúng-sai của các khẳng định sau?
+\choiceTF
+{\True Số phần tử của tập hợp ${P}$ là $5$ }
+{\True Tập hợp $\{2;3;9\}$ không phải là một tập hợp con của tập hợp ${P}$ }
+{Số tập hợp con của tập hợp ${P}$ là $16$  }
+{$P=\{1;2;3;4\}$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Liệt kê các phần tử của tập hợp ta được: $P=\{1;2;3;4;5\}$.
+
+Số phần tử của tập hợp ${P}$ là $5$.
+\itemch Đúng. Tập hợp $\{2;3;9\}$ không phải là tập hợp con của tập hợp ${P}$.
+\itemch Sai. Số tập hợp con của tập hợp ${P}$ là $2^{5}=32$.
+\itemch Sai. Liệt kê các phần tử của tập hợp ta được: $P=\{1;2;3;4;5\}$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 74 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2074-DS
+Cho tập hợp $E=\{x\in \mathbb{Z}|-2 \le x \le 1\}$. Xét tính đúng-sai của các khẳng định sau?
+\choiceTF
+{\True $E=\{-2;-1;0;1\}$ }
+{Số phần tử của tập hợp ${E}$ là $3$ }
+{Tập hợp $\{-1\}$ không phải là một tập hợp con của tập hợp ${E}$ }
+{\True Số tập hợp con của tập hợp ${E}$ là $16$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Liệt kê các phần tử của tập hợp ta được: $E=\{-2;-1;0;1\}$.
+\itemch Sai. Liệt kê các phần tử của tập hợp ta được: $E=\{-2;-1;0;1\}$.
+
+Số phần tử của tập hợp ${E}$ là $4$.
+\itemch Sai. Tập hợp $\{-1\}$ là tập hợp con của tập hợp ${E}$.
+\itemch Đúng. Số tập hợp con của tập hợp ${E}$ là $2^{4}=16$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 75 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2075-DS
+Cho tập hợp $C=\{x\in \mathbb{Z}|-3 \le x \le 1\}$. Xét tính đúng-sai của các khẳng định sau?
+\choiceTF
+{$C=\{-3;-2;-1;0\}$ }
+{Số phần tử của tập hợp ${C}$ là $4$ }
+{Số tập hợp con của tập hợp ${C}$ là $16$  }
+{Tập hợp $\{-2;-1\}$ không phải là một tập hợp con của tập hợp ${C}$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Liệt kê các phần tử của tập hợp ta được: $C=\{-3;-2;-1;0;1\}$.
+\itemch Sai. Liệt kê các phần tử của tập hợp ta được: $C=\{-3;-2;-1;0;1\}$.
+
+Số phần tử của tập hợp ${C}$ là $5$.
+\itemch Sai. Số tập hợp con của tập hợp ${C}$ là $2^{5}=32$.
+\itemch Sai. Tập hợp $\{-2;-1\}$ là tập hợp con của tập hợp ${C}$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 76 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2076-DS
+Cho tập hợp $E=\{x\in \mathbb{Z}|3 \le x \le 9\}$. Xét tính đúng-sai của các khẳng định sau?
+\choiceTF
+{\True $E=\{3;4;5;6;7;8;9\}$ }
+{Số tập hợp con của tập hợp ${E}$ là $64$  }
+{\True Số phần tử của tập hợp ${E}$ là $7$ }
+{Tập hợp $\{4;5;6;7;15\}$ là một tập hợp con của tập hợp ${E}$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Liệt kê các phần tử của tập hợp ta được: $E=\{3;4;5;6;7;8;9\}$.
+\itemch Sai. Số tập hợp con của tập hợp ${E}$ là $2^{7}=128$.
+\itemch Đúng. Liệt kê các phần tử của tập hợp ta được: $E=\{3;4;5;6;7;8;9\}$.
+
+Số phần tử của tập hợp ${E}$ là $7$.
+\itemch Sai. Tập hợp $\{4;5;6;7;15\}$ không phải là tập hợp con của tập hợp ${E}$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 77 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2077-DS
+Cho tập hợp $E=\{-6;-5;-4;-3;-2\}$. Xét tính đúng-sai của các khẳng định sau?
+\choiceTF
+{\True $E=\{x\in \mathbb{Z}| -6 \le x \le -2 \}$ }
+{Số phần tử của tập hợp ${E}$ là $4$ }
+{\True Số tập hợp con của tập hợp ${E}$ là $32$ }
+{Tập hợp $\{-5\}$ không phải là một tập hợp con của tập hợp ${E}$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Ta có: $E=\{-6 \le x \le -2\}$.
+\itemch Sai. Số phần tử của tập hợp ${E}$ là $5$.
+\itemch Đúng. Số tập hợp con của tập hợp ${E}$ là $2^{5}=32$.
+\itemch Sai. Tập hợp $\{-5\}$ là tập hợp con của tập hợp ${E}$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 78 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2078-DS
+Cho tập hợp $C=\{-5;-4;-3;-2\}$. Xét tính đúng-sai của các khẳng định sau?
+\choiceTF
+{\True $C=\{x\in \mathbb{Z}| -5 \le x \le -2 \}$ }
+{Số phần tử của tập hợp ${C}$ là $3$ }
+{Số tập hợp con của tập hợp ${C}$ là $8$  }
+{Tập hợp $\{0\}$ là một tập hợp con của tập hợp ${C}$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Ta có: $C=\{-5 \le x \le -2\}$.
+\itemch Sai. Số phần tử của tập hợp ${C}$ là $4$.
+\itemch Sai. Số tập hợp con của tập hợp ${C}$ là $2^{4}=16$.
+\itemch Sai. Tập hợp $\{0\}$ không phải là tập hợp con của tập hợp ${C}$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 79 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2079-DS
+Cho tập hợp $M=\{-1;0;1;2;3;4;5\}$. Xét tính đúng-sai của các khẳng định sau?
+\choiceTF
+{\True $M=\{x\in \mathbb{Z}| -1 \le x \le 5 \}$ }
+{Số phần tử của tập hợp ${M}$ là $6$ }
+{Số tập hợp con của tập hợp ${M}$ là $64$  }
+{Tập hợp $\{-11;0;1;2\}$ là một tập hợp con của tập hợp ${M}$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Ta có: $M=\{-1 \le x \le 5\}$.
+\itemch Sai. Số phần tử của tập hợp ${M}$ là $7$.
+\itemch Sai. Số tập hợp con của tập hợp ${M}$ là $2^{7}=128$.
+\itemch Sai. Tập hợp $\{-11;0;1;2\}$ không phải là tập hợp con của tập hợp ${M}$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 80 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2080-DS
+Cho tập hợp $E=\{-1;0;1;2\}$. Xét tính đúng-sai của các khẳng định sau?
+\choiceTF
+{\True $E=\{x\in \mathbb{Z}| -1 \le x \le 2 \}$ }
+{Số phần tử của tập hợp ${E}$ là $3$ }
+{\True Số tập hợp con của tập hợp ${E}$ là $16$ }
+{\True Tập hợp $\{0\}$ là một tập hợp con của tập hợp ${E}$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Ta có: $E=\{-1 \le x \le 2\}$.
+\itemch Sai. Số phần tử của tập hợp ${E}$ là $4$.
+\itemch Đúng. Số tập hợp con của tập hợp ${E}$ là $2^{4}=16$.
+\itemch Đúng. Tập hợp $\{0\}$ là tập hợp con của tập hợp ${E}$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 81 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2081-DS
+Cho tập hợp $A=\{0;1;2;3;4;5\}$. Xét tính đúng-sai của các khẳng định sau?
+\choiceTF
+{\True $A=\{x\in \mathbb{Z}| 0 \le x \le 5 \}$ }
+{Số phần tử của tập hợp ${A}$ là $5$ }
+{\True Số tập hợp con của tập hợp ${A}$ là $64$ }
+{Tập hợp $\{1;2\}$ không phải là một tập hợp con của tập hợp ${A}$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Ta có: $A=\{0 \le x \le 5\}$.
+\itemch Sai. Số phần tử của tập hợp ${A}$ là $6$.
+\itemch Đúng. Số tập hợp con của tập hợp ${A}$ là $2^{6}=64$.
+\itemch Sai. Tập hợp $\{1;2\}$ là tập hợp con của tập hợp ${A}$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 82 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2082-DS
+Xét tính đúng-sai của các khẳng định sau.
+\choiceTF
+{Tập hợp $A=\{x\in \mathbb{Z}|1\le x \le 11\}$ có số phần tử là $10$ }
+{Tập hợp $B=\{x\in \mathbb{R}| 3 x^{2} + 24 x + 48=0\}$ có 0 phần tử }
+{Tập hợp $C=\left\{x\in \mathbb{Q}|\left(2 x + 5\right)^{2} \left(x^{2} - 4\right)=0 \right\}$ có 1 phần tử }
+{\True  Tập hợp $D=\left\{n\in \mathbb{N}|n<2 n - 4<n + 6 \right\}$ có $5$ phần tử }
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Tập hợp $A=\{x\in \mathbb{Z}|1\le x \le11\}$ có số phần tử là $11$.
+\itemch Sai. $3 x^{2} + 24 x + 48=0 \Rightarrow x=-4$. Vậy ${B}$ có 1 phần tử.
+\itemch Sai. $\left(2 x + 5\right)^{2} \left(x^{2} - 4\right)=0 \Rightarrow x=\pm 2 \in \mathbb{Q}, x=- \frac{5}{2}$.
+
+Do đó ${C}$ có 3 phần tử.
+\itemch Đúng. $n<2 n - 4<n + 6 \Rightarrow 4<n<10$. Suy ra ${D}$ có $5$ phần tử.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 83 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2083-DS
+Xét tính đúng-sai của các khẳng định sau.
+\choiceTF
+{Tập hợp $A=\{x\in \mathbb{Z}|-9<x<-5\}$ có số phần tử là $4$ }
+{\True  Tập hợp $B=\{x\in \mathbb{R}| 3 x^{2}=0\}$ có 1 phần tử }
+{\True  Tập hợp $C=\left\{x\in \mathbb{Q}|\left(x + \sqrt{5}\right) \left(x^{2} - 4\right)=0 \right\}$ có 2 phần tử }
+{\True  Tập hợp $D=\left\{n\in \mathbb{N}|5 n - 2<6 n - 4<5 n + 3 \right\}$ có $4$ phần tử }
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Tập hợp $A=\{x\in \mathbb{Z}|-9<x<-5\}$ có số phần tử là $3$.
+\itemch Đúng. $3 x^{2}=0 \Rightarrow x=0$. Vậy ${B}$ có 1 phần tử.
+\itemch Đúng. $\left(x + \sqrt{5}\right) \left(x^{2} - 4\right)=0 \Rightarrow x=\pm 2 \in \mathbb{Q}, x=-\sqrt{5} \notin \mathbb{Q}$.
+
+Do đó ${C}$ có 2 phần tử.
+\itemch Đúng. $5 n - 2<6 n - 4<5 n + 3 \Rightarrow 2<n<7$. Suy ra ${D}$ có $4$ phần tử.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 84 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2084-DS
+Xét tính đúng-sai của các khẳng định sau.
+\choiceTF
+{Tập hợp $A=\{x\in \mathbb{Z}|0<x<4\}$ có số phần tử là $4$ }
+{Tập hợp $B=\{x\in \mathbb{R}| x^{2} - 2 x + 1=0\}$ có 2 phần tử }
+{Tập hợp $C=\left\{x\in \mathbb{Q}|\left(x + 5\right)^{2} \left(x^{2} - 4\right)=0 \right\}$ có 0 phần tử }
+{\True  Tập hợp $D=\left\{n\in \mathbb{N}|- n<-3<9 - n \right\}$ có $8$ phần tử }
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Tập hợp $A=\{x\in \mathbb{Z}|0<x<4\}$ có số phần tử là $3$.
+\itemch Sai. $x^{2} - 2 x + 1=0 \Rightarrow x=1$. Vậy ${B}$ có 1 phần tử.
+\itemch Sai. $\left(x + 5\right)^{2} \left(x^{2} - 4\right)=0 \Rightarrow x=\pm 2 \in \mathbb{Q}, x=-5$.
+
+Do đó ${C}$ có 3 phần tử.
+\itemch Đúng. $- n<-3<9 - n \Rightarrow 3<n<12$. Suy ra ${D}$ có $8$ phần tử.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 85 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2085-DS
+Xét tính đúng-sai của các khẳng định sau.
+\choiceTF
+{\True  Tập hợp $A=\{x\in \mathbb{Z}|2 \le x \le 10\}$ có số phần tử là $9$ }
+{Tập hợp $B=\{x\in \mathbb{R}| 3 x^{2} + 3 x=0\}$ có 1 phần tử }
+{Tập hợp $C=\left\{x\in \mathbb{Q}|\left(x + \sqrt{13}\right) \left(x^{2} - 4\right)=0 \right\}$ có 0 phần tử }
+{\True  Tập hợp $D=\left\{n\in \mathbb{N}|7 - n<4<17 - n \right\}$ có $9$ phần tử }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Tập hợp $A=\{x\in \mathbb{Z}|2\le x \le10\}$ có số phần tử là $9$.
+\itemch Sai. $3 x^{2} + 3 x=0 \Rightarrow x=-1,x=0$. Vậy ${B}$ có 2 phần tử.
+\itemch Sai. $\left(x + \sqrt{13}\right) \left(x^{2} - 4\right)=0 \Rightarrow x=\pm 2 \in \mathbb{Q}, x=-\sqrt{13} \notin \mathbb{Q}$.
+
+Do đó ${C}$ có 2 phần tử.
+\itemch Đúng. $7 - n<4<17 - n \Rightarrow 3<n<13$. Suy ra ${D}$ có $9$ phần tử.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 86 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-LT2086-DS
+Cho các tập hợp $C=\{1;2;3\}$, $D=\left\{x\in\mathbb{N}^{*}\mid x\le2\right\}$, $E=\{x=3n\mid n\in\mathbb{N},n<4\}$. Khi đó:
+\choiceTF
+{\True Tập hợp $D$ có 2 phần tử}
+{Tập hợp $E$ có 3 phần tử}
+{\True Tập hợp $D$ là tập con của tập hợp $C$}
+{Tập hợp $E$ là tập con của tập hợp $C$}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Ta có: $D=\{1;2\}$.
+\itemch Sai. $E=\{0;3;6;9\}$.
+\itemch Đúng. Vậy tập hợp $D$ là tập con của tập hợp $C$.
+\itemch Sai. Tập hợp $E$ không là tập con của tập hợp $C$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 87 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2087-TLN
+% Mức: TH
+Lớp 10A có $25$ học sinh giỏi, trong đó có $15$ học sinh giơi môn Toán, $16$ học sinh giỏi môn Ngữ văn. Hỏi lớp 10A có tất cả bao nhiêu học sinh giỏi cả hai môn Toán và Ngữ văn?
+\shortans{6}
+\loigiai{Số học sinh giỏi cả hai môn Toán và Ngữ Văn là $16+15-25=6$ học sinh.}
+\end{ex}
+
+% ===== Câu 88 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2088-TLN
+% Mức: TH
+Lớp 10A có $45$ học sinh, trong đó có $15$ bạn biết bơi lội, $20$ bạn biết chơi bóng rổ, $10$ bạn vừa biết bơi lội vừa biết chơi bóng rổ. Hỏi có bao nhiêu học sinh của lớp 10A biết ít nhất một môn thể thao là bơi lội hoặc chơi bóng rổ?
+\shortans{25}
+\loigiai{Gọi $A$ là tập hợp học sinh biết bơi lội, $B$ là tập hợp học sinh biết chơi bóng rổ. Số học sinh biết ít nhất một môn thể thao là bơi lội hoặc chơi bóng rổ là $n(A\cup B)=n(A)+n(B)-n(A\cap B)=15+20-10=25\text{ (học sinh)}.$}
+\end{ex}
+
+% ===== Câu 89 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2089-TLN
+% Mức: TH
+Một $10C14$ có $45$ học sinh chuẩn bị cho hội diễn văn nghệ chào mừng ngày nhà giáo Việt Nam $20$/ $11$. Trong danh sách đăng kí tham gia tiết mục nhảy Flashmob và tiết mục hát, có 35 học sinh tham gia tiết mục nhảy Flashmob, $10$ học sinh tham gia cả hai tiết mục. Hỏi có bao nhiêu học sinh trong lớp tham gia tiết mục hát? Biết rằng lớp $10$C$14$ có bạn Kiệt, Hạ, Toàn, Thiện bị khuyết tật hòa nhập nên không tham gia tiết mục nào.
+\shortans{16}
+\loigiai{Kí hiệu+) $A$ là tập hợp học sinh tham gia tiết mục nhảy Flashmob;+) $B$ là tập hợp học sinh tham gia tiết mục hát;+) $E$ là tập hợp học sinh trong lớp. Ta có thể biểu diễn ba tập hợp đó bằng biểu đồ Ven như hình bên. Khi đó,+) $A\cap B$ là tập hợp học sinh tham gia cả hai tiêt mục.+) Số phần tử của tập hợp $A$ là $35$.+) Số phần tử của tập hợp $A\cap B$ là $10$.+) Số phần tử của tập hợp $E$ là $45$. Số học sinh tham gia ít nhất một trong hai tiết mục là $45-4=41$ (học sinh). Số học sinh tham gia tiết mục hát mà không tham gia tiết mục nhảy Flashmob là $41-35=6$ (học sinh). Số học sinh tham gia tiết mục hát là $6+10=16$ (học sinh). \begin{center} \includegraphics[width=\linewidth, keepaspectratio]{DataPicture/842_1_6_LG_14_9_2026_h22_48_18_1.png} \end{center} }
+\end{ex}
+
+% ===== Câu 90 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2090-TLN
+% Mức: TH
+Bạn A thống kê số ngày có mưa, có sương mù ở bản mình trong tháng $3$ vào một thời điểm nhất định và được kết quả như sau: $14$ ngày có mưa, $15$ ngày có sương mù, trong đó $10$ ngày có cả mưa và sương mù. Hỏi trong tháng $3$ đó có bao nhiêu ngày không có mưa và không có sương mù?
+\shortans{12}
+\loigiai{Gọi $A, B$ lần lượt là tập hợp các ngày có mưa, có sương mù. Khi đó,+) $A\cap B$ là tập hợp các ngày có cả mưa và sương mù;+) $A\cup B$ là tập hợp các ngày hoặc có mưa hoặc có sương mù. Ta có $n(A)=14, n(B)=15, n\left(A\cap B\right)=10$. Số ngày hoặc có mưa hoặc có sương mù là $n\left(A\cup B\right) =n(A)+n(B)-n\left(A\cap B\right)=14+15-10=19$ (ngày). Tháng $3$ có $31$ ngày nên số ngày không có mưa và không có sương mù trong tháng $3$ đó là $31-19=12$ (ngày)}
+\end{ex}
+
+% ===== Câu 91 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-LT2091-TLN
+% Mức: TH
+Lớp $10A$ có $40$ học sinh, trong đó có $20$ học sinh thích môn Ngữ văn, $18$ học sinh thích môn Toán, $4$ học sinh thích cả hai môn Ngữ văn và Toán. Hỏi có bao nhiêu học sinh không thích môn nào trong hai môn Ngữ văn và Toán?
+\shortans{6}
+\loigiai{Ta có $20+18-4=34$ học sinh hoặc thích môn Toán hoặc thích môn Ngữ văn. Do đó có $40-34=6$ học sinh không thích môn nào trong hai môn Toán và Ngữ văn.}
+\end{ex}

@@ -1,0 +1,454 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài 2. Tập hợp và các phép toán trên tập hợp
+% Số câu: 24
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-ON2001-TN
+Cho $A=(2;+\infty)$, $B=(m;+\infty)$. Điều kiện cần và đủ của $m$ sao cho $B$ là tập con của $A$ là
+\choice
+{$m\le2$}
+{$m=2$}
+{$m>2$}
+{\True $m\ge2$}
+\loigiai{
+\begin{center}
+\includegraphics[width=11.6cm]{images/C1B2_image819_v.png}
+\end{center}
+Ta có: $B\subset A$ khi và chỉ khi $\forall x\in B\Rightarrow x\in A$ $\Rightarrow m\ge2$.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-ON2002-TN
+% Mức: NB
+Cho $x$ là một phần tử của tập hợp $X$. Mệnh đề nào sau đây là $\textbf{đúng}$?
+\choice
+{\True $x \in X$}
+{$X \in x$}
+{$x \subset X$}
+{$\{x\} \in X$}
+\loigiai{
+Mệnh đề là đúng là $x \in X$. Kí hiệu $x$ là một phần tử của tập hợp $X$.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-ON2003-TN
+Cho tập hợp $A=\left[-\sqrt{3};\sqrt{5}\right)$. Tập hợp $C_{\mathbb{R}}A$ bằng
+\choice
+{$\left(-\infty;-\sqrt{3}\right]\cup\left(\sqrt{5};+\infty\right)$}
+{$\left(-\infty;-\sqrt{3}\right)\cup\left(\sqrt{5};+\infty\right)$}
+{$\left(-\infty;-\sqrt{3}\right]\cup\left[\sqrt{5};+\infty\right)$}
+{\True $\left(-\infty;-\sqrt{3}\right)\cup\left[\sqrt{5};+\infty\right)$}
+\loigiai{
+Ta có $C_{\mathbb{R}}A=\mathbb{R}\setminus A=\left(-\infty;-\sqrt{3}\right)\cup\left[\sqrt{5};+\infty\right)$.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-ON2004-TN
+Phần không bị gạch trên trục số ở hình dưới đây biểu diễn tập hợp nào?
+
+\begin{center}\begin{tikzpicture}[scale=0.6]\draw[->] (-6,0)--(9,0);\foreach \x in {-1.7,-1.4,-1.1,-0.8,-0.5,-0.2,0.1,0.4,0.7,1,1.3,1.6,1.9,2.2,2.5,2.8,3.1,3.4,3.7,4,4.3,4.6} \draw (\x-0.12,-0.2)--(\x+0.12,0.2);\node at (-2,0) {\textbf{)}};\node at (5,0) {\textbf{[}};\node at (-2,-0.7) {$-2$};\node at (5,-0.7) {$5$};\end{tikzpicture}\end{center}
+\choice
+	{\True $(-\infty;-2)\cup[5;+\infty)$}
+	{$(-\infty;-2)\cup(5;+\infty)$}
+	{$(-\infty;-2]\cup(5;+\infty)$}
+	{$(-\infty;-2]\cup[5;+\infty)$}
+	\loigiai{
+Phần không bị gạch gồm các số nhỏ hơn $-2$ (dấu ngoặc tròn, không lấy $-2$) và các số từ $5$ trở lên (dấu ngoặc vuông, lấy $5$).
+
+Vậy tập hợp cần tìm là $(-\infty;-2)\cup[5;+\infty)$.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-ON2005-TN
+% Mức: NB
+Cho tập hợp $A=\{x \in \mathbb{R} \mid 2 \leqslant x<5\}$. Phần bù của tập hợp $A$ trong $\mathbb{R}$ là tập nào sau đây?
+\choice
+{$[5 ;+\infty)$}
+{$(-\infty ; 2)$}
+{$(-\infty ; 2] \cup(5 ;+\infty)$}
+{\True $(-\infty ; 2) \cup[5 ;+\infty)$}
+\loigiai{
+Ta có $A = \{x \in \mathbb{R} \mid 2 \leqslant x<5\}
+= [2;5)$.
+Khi đó phần bù của tập hợp $A$ trong $\mathbb{R}$ là
+$\mathrm{C_{\mathbb{R}}A}
+= \mathbb{R} \setminus A = (-\infty ; 2) \cup[5 ;+\infty)$.
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-ON2006-TN
+% Mức: NB
+Hãy liệt kê các phần tử của tập hợp $X=\left\{n \in \mathbb{N}^{*} \mid n \leq 3\right\}$.
+\choice
+{$X=\{1 ; 2\}$}
+{\True $X=\{1 ; 2 ; 3\}$}
+{$X=\{0 ; 1 ; 2\}$}
+{$X=\{0 ; 1 ; 2 ; 3\}$}
+\loigiai{
+$X=\{1 ; 2 ; 3\}$.
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-ON2007-TN
+% Mức: NB
+Cho tập hợp $A=\{a ; b ; c\}$. Số tập con của tập hợp $A$ là
+\choice
+{6}
+{\True 8}
+{9}
+{7}
+\loigiai{
+Do tập hợp $A$ có 3 phần tử nên số tập con của tập hợp $A$ là $2^3=8$.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-ON2008-TN
+% Mức: TH
+Lớp 10A có $30$ học sinh giỏi, trong đó có $15$ học sinh giỏi môn Toán, $20$ học sinh giỏi môn Ngữ văn. Hỏi lớp 10A có tất cả bao nhiêu học sinh giỏi cả hai môn Toán và Ngữ văn?
+\choice
+{\True $5$}
+{$35$}
+{$15$}
+{$10$}
+\loigiai{Gọi $T$ là tập hợp các học sinh giỏi môn Toán. Ta có $n(T)=15$. Gọi $V$ là tập hợp các học sinh giỏi môn Ngữ văn. Ta có $n(V)=20$. Giả thiết có $n(T\cup V)=30$, suy ra số học sinh giỏi cả hai môn Văn và Toán là$n(T\cap V)=n(T)+n(V)-n(T\cup V)=15+20-30=5\text{ (học sinh).}$}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-ON2009-TN
+% Mức: TH
+	\immini{ Cho các tập hợp $A$, $B$, $X$ được biểu diễn trong biểu đồ Ven như sau. Khẳng định nào sau đây \textbf{sai}?
+		\choice
+		{$B \subset C_X A$}
+		{$A \cap B=\varnothing$}
+		{$A \subset C_X B$}
+		{\True $A \cup B=X$}
+	}{
+		\begin{tikzpicture}[scale=0.5,thick,rotate=-90]
+			\colorlet{MauNet}{black}
+			\def\ElipA{(0,0) ellipse (0.8cm and 1.3cm)}
+			\def\ElipB{(2,3) ellipse (0.8cm and 1.4cm)}
+			\def\ElipC{(1,2) ellipse (3cm and 5cm)}
+			\draw[MauNet] \ElipA node[black] {$A$};
+			\draw[MauNet] \ElipB node[black] {$B$};
+			\draw[MauNet] \ElipC node[black,above right=1cm] {$X$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Nhìn biểu đồ,  ta thấy $A \cup B \neq X$.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-ON2010-TN
+% Mức: TH
+Lớp $10$A có $40$ học sinh trong đó có $10$ bạn học sinh giỏi Toán, $15$ bạn học sinh giỏi Lý và $22$ bạn không giỏi môn học nào trong hai môn Toán, Lý. Số học sinh lớp $10A$ vừa giỏi Toán vừa giỏi Lý là
+\choice
+{\True $7$}
+{$10$}
+{$18$}
+{$25$}
+\loigiai
+{
+Gọi $X$ là tập hợp các học sinh của lớp $10$A; $A$ là tập hợp các học sinh giỏi Toán và $B$ là tập hợp các học sinh giỏi Lý.\\
+Theo giả thiết $n(A)=10$, $n(B)=15$, $n(X)=40$.\\
+Do có $22$ học sinh không giỏi môn nào nên số học sinh giỏi ít nhất một trong hai môn là
+$$n(A\cup B) = 40 - 22 = 18.$$
+Suy ra số học sinh của lớp $10$A giỏi cả hai môn là
+$$n(A\cap B) = n(A) + n(B) - n(A\cup B) = 10+15-18 = 7.$$
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-ON2011-TN
+% Mức: VD
+Trong các tập hợp sau, tập nào là tập rỗng?
+\choice
+{$A= \{ x \in \mathbb{R} |~ x^2+5x-6=0 \}$}
+{$B=\{ x \in \mathbb{Q} |~ 3x^2-5x+2=0 \}$}
+{\True $C=\{ x\in \mathbb{Z} |~ x^2+x-1=0 \}$}
+{$D=\{ x \in \mathbb{R} |~ x^2+5x-1=0 \}$}
+\loigiai{
+\begin{itemize}
+\item $x^2+5x-6=0$ có nghiệm $1$ và $-6$ nên $A=\{-6;1\}$.
+\item $3x^2-5x+2=0$ có nghiệm $1$ và $\dfrac23$, đều là số hữu tỉ nên $B=\left\{1;\dfrac23\right\}$.
+\item $x^2+x-1=0$ có nghiệm $\dfrac{-1\pm\sqrt5}2$, không là số nguyên nên $C=\varnothing$.
+\item $x^2+5x-1=0$ có hai nghiệm thực $\dfrac{-5\pm\sqrt{29}}2$ nên $D\ne\varnothing$.
+\end{itemize}
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-ON2012-TN
+% Mức: VD
+Có bao nhiêu tập $A$ để $\left\{ m;n \right\}\subset A\subset \left\{ m;n;x;y \right\}$ ?
+\choice
+{$2$}
+{\True $4$}
+{$1$}
+{$3$}
+\loigiai{
+Vì $\{ m;n \} \subset A \subset \{ m;n;x;y \}$ nên $A$ có thể là một trong bốn tập hợp sau
+$\{ m;n \};~\{m;n;x\};~\{ m;n;y \};~\{ m;n;x;y\}.$
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-ON2013-DS
+Xét tính đúng-sai của các khẳng định sau.
+\choiceTF
+{\True  Tập hợp $A=\{x\in \mathbb{Z}|-4<x<4\}$ có số phần tử là $7$ }
+{Tập hợp $B=\{x\in \mathbb{R}| 3 x^{2} - 6 x + 3=0\}$ có 3 phần tử }
+{\True  Tập hợp $C=\left\{x\in \mathbb{Q}|\left(x + \sqrt{13}\right) \left(x^{2} - 16\right)=0 \right\}$ có 2 phần tử }
+{Tập hợp $D=\left\{n\in \mathbb{N}|2 n - 4<3 n - 5<2 n + 3 \right\}$ có $7$ phần tử }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Tập hợp $A=\{x\in \mathbb{Z}|-4<x<4\}$ có số phần tử là $7$.
+\itemch Sai. $3 x^{2} - 6 x + 3=0 \Rightarrow x=1$. Vậy ${B}$ có 1 phần tử.
+\itemch Đúng. $\left(x + \sqrt{13}\right) \left(x^{2} - 16\right)=0 \Rightarrow x=\pm 4 \in \mathbb{Q}, x=-\sqrt{13} \notin \mathbb{Q}$.
+
+Do đó ${C}$ có 2 phần tử.
+\itemch Sai. $2 n - 4<3 n - 5<2 n + 3 \Rightarrow 1<n<8$. Suy ra ${D}$ có $6$ phần tử.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-ON2014-DS
+Cho các tập hợp sau $A=\left\{x\in\mathbb{R}\mid\left(2x-x^{2}\right)\left(2x^{2}-3x-2\right)=0\right\}$ và $B=\left\{x\in\mathbb{N}^{*}\mid3<n^{2}<30\right\}$. Khi đó:
+\choiceTF
+{\True Tập hợp A có 3 phần tử}
+{\True Tập hợp B có 4 phần tử}
+{\True Tập hợp $A\cap B$ có 1 phần tử}
+{Tập hợp $A\cup B$ có 5 phần tử}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. $A=\left\{-\dfrac{1}{2};0;2\right\}$ vì $\left(2x-x^{2}\right)\left(2x^{2}-3x-2\right)=0\Leftrightarrow\hoac{&2x-x^{2}=0\\&2x^{2}-3x-2=0}\Leftrightarrow\hoac{&x=0\\&x=2\\&x=-\dfrac{1}{2}}$.
+\itemch Đúng. $B=\{2;3;4;5\}$.
+\itemch Đúng. $A\cap B=\{2\}$.
+\itemch Sai. $A\cup B=\left\{-\dfrac{1}{2};0;2;3;4;5\right\}$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-ON2015-DS
+% Mức: TH
+Một lớp học có 40 học sinh. Trong đó có 25 học sinh thích môn Toán, 20 học sinh thích môn Văn và 10 học sinh thích cả hai môn Toán và Văn.
+\choiceTF
+{\True Số học sinh chỉ thích môn Toán là 15.}
+{Số học sinh chỉ thích môn Văn là $20$}
+{\True Số học sinh thích ít nhất một trong hai môn là 35.}
+{Số học sinh không thích môn nào là $15$}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Số học sinh chỉ thích môn Toán là $25-10=15$.
+\itemch Sai. Số học sinh chỉ thích môn Văn là $20-10=10$.
+\itemch Đúng. Số học sinh thích ít nhất một trong hai môn là $25+20-10=35$.
+\itemch Sai. Số học sinh không thích môn nào là $40-35=5$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-ON2016-DS
+Cho các tập hợp $A=\{x\in\mathbb{R}\mid-5<x<2\}$, $B=\{x\in\mathbb{R}\mid x<1\}$, $C=\{x\in\mathbb{R}\mid x>7\}$. Khi đó:
+\choiceTF
+{\True $A=(-5;2)$}
+{\True $B=(-\infty;1)$}
+{$C=(9;+\infty)$}
+{$B\subset C$}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. $A=(-5;2)$.
+\itemch Đúng. $B=(-\infty;1)$.
+\itemch Sai. $C=(7;+\infty)$.
+\itemch Sai. $B\not\subset C$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-ON2017-TLN
+% Mức: TH
+Một lớp có $25$ học sinh giỏi môn Toán, $23$ học sinh giỏi môn Văn, $14$ học sinh giỏi cả Toán và Văn, có $6$ học sinh không giỏi môn nào. Hỏi lớp đó có bao nhiêu học sinh?
+\shortans{40}
+\loigiai{Số học sinh giỏi Toán hoặc giỏi Văn là $25 + 23 - 14 = 34$. Số học sinh của cả lớp là $34 + 6 = 40$.}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-ON2018-TLN
+Cho tập hợp $C=\left\{n\in\mathbb{N}\mid -6<6n-1<195\right\}$. Tính tổng tất cả các số thuộc tập hợp ${C}$.
+
+\shortans[4]{528}
+
+\loigiai{
+Ta có $-6<6n-1<195\Leftrightarrow -5<6n+(-1)<194\Leftrightarrow 0\le n\le 32$.
+
+Vậy ${C}=\left\{0;1;2;\ldots;31;32\right\}$.
+
+Tổng các phần tử của ${C}$ là 528.}\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-ON2019-TLN
+% Mức: TH
+Lớp 10A có $45$ học sinh trong đó có $25$ em học giỏi môn Toán, $23$ em học giỏi môn Lý, $20$ em học giỏi môn Hóa, $11$ em học giỏi cả môn Toán và môn Lý, $8$ em học giỏi cả môn Lý và môn Hóa, $9$ em học giỏi cả môn Toán và môn Hóa. Hỏi lớp 10A có bao nhiêu bạn học giỏi cả ba môn Toán, Lý, Hóa? (Biết rằng mỗi học sinh trong lớp học giỏi ít nhất một trong ba môn Toán, Lý, Hóa).
+\shortans{5}
+\loigiai{
+\immini{Gọi $T$, $L$, $H$ là tập học sinh giỏi môn Toán, Lý, Hóa.\\
+Áp dụng công thức:
+\begin{align*}
+n(T \cup L \cup H) &= n(T) + n(L) + n(H) - n(T \cap L)\\
+&- n(L \cap H) - n(H \cap T) + n(T \cap L \cap H).
+\end{align*}
+Thay số:
+\[
+45 = 25 + 23 + 20 - 11 - 8 - 9 + x \Rightarrow x = 5.
+\]
+Vậy có $5$ học sinh giỏi cả ba môn.}
+{\begin{tikzpicture}[scale=.7]
+% Ba hình tròn đại diện cho Toán, Lý, Hóa
+\draw (0,0) circle (2);           % Toán
+\draw (2.5,1) circle (2.5);       % Lý
+\draw (1,-2) circle (2);          % Hóa
+% Ghi nhãn
+\node at (-0.9,0.7) {\text{Toán}};
+\node at (2.6,1.4) {\text{Lý}};
+\node at (1.2,-2.3) {\text{Hoá}};
+\end{tikzpicture}}
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{bt}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-ON2020-TLN
+Cho tập $X=\left\{x\in\mathbb{R}|\left(x^{2}-4\right)(x-1)=0\right\}$. Tính tổng $S$ các phần tử của tập $X$.
+\shortans[oly]{1}
+\loigiai{
+Các phần tử của tập hợp $X$ là các nghiệm thực của phương trình $\left(x^{2}-4\right)(x-1)=0$.\\
+Ta có: $\left(x^{2}-4\right)(x-1)=0\Leftrightarrow\hoac{&x^{2}-4=0\\&x-1=0}\Leftrightarrow\hoac{&x=\pm\ 2\\&x=1}$\\
+Do đó: $S=2+(-2)+1=1$.
+}
+\end{bt}
+
+% ===== Câu 21 =====
+\begin{bt}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-ON2021-TLN
+Cho hai tập hợp: $A=[m-3;m+2]$, $B=(-3;5)$ với $m\in\mathbb{R}$. Có bao nhiêu giá trị nguyên của $m$ để $A\cap B$ khác tập rỗng.
+\shortans[oly]{12}
+\loigiai{
+Trước hết, ta tìm $m$ để $A\cap B=\varnothing$.\\
+Để $A\cap B=\varnothing$ thì $\hoac{&m+2\le-3\\&m-3\ge5}\Leftrightarrow\hoac{&m\le-5\\&m\ge8.}$\\
+Vậy để $A\cap B$ khác tập rỗng thì $-5<m<8$.\\
+Suy ra $m\in\{-4;-3;-2;-1;0;\ldots;7\}$. Vậy có $12$ giá trị.
+}
+\end{bt}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-ON2022-TLN
+% Mức: VD
+Cho tập $A=\left\{ x\in \mathbb{N}|~x(2-x)(x^2-3x-4)=0 \right\}$. Hỏi tập $A$ có bao nhiêu tập con ?
+\shortans{8}
+\loigiai{
+$x(2-x)(x^2-3x-4)=0 \Leftrightarrow x=0$ hoặc $2-x=0$ hoặc $x^2-3x-4=0$.
+$x=0 \in \mathbb{N}$.
+$2-x=0 \Leftrightarrow x=2 \in \mathbb{N}$.
+$x^2-3x-4=0 \Leftrightarrow (x-4)(x+1)=0 \Leftrightarrow x=4 \in \mathbb{N}$ hoặc $x=-1 \notin \mathbb{N}$.
+Vậy $A=\{0;2;4\}$.
+Số tập con của tập $A$ là $2^{|A|} = 2^3 = 8$.
+8
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-ON2023-TL
+Cho $A=\{-4;-2;-1;2;3;4\}$ và $B=\{x\in\mathbb{Z}||x|\le4\}$. Tìm tập hợp $X$ sao cho
+\begin{enumerate}[a)]
+\item $A\subset X\subset B$
+\item $A\cup X=B$ với $X$ có đúng bốn phần tử
+\end{enumerate}
+\loigiai{
+Ta có $\heva{&|x|\le4\\&x\in\mathbb{Z}}\Leftrightarrow\heva{&-4\le x\le4\\&x\in\mathbb{Z}}\Leftrightarrow x\in\{-4;-3;-2;-1;0;1;2;3;4\}$\\
+Suy ra $B=\{-4;-3;-2;-1;0;1;2;3;4\}$ b) Ta có $\{-4;-2;-1;2;3;4\}\subset X\subset\{-4;-3;-2;-1;0;1;2;3;4\}$ suy ra tập hợp $X$ là
+\[\{-4;-2;-1;2;3;4\},\{-4;-2;-3;-1;2;3;4\},\{-4;-2;-1;0;2;3;4\}\]
+\[\{-4;-2;-1;1;2;3;4\},\{-4;-2;-3;-1;0;2;3;4\},\{-4;-2;-3;-1;1;2;3;4\}\]
+\[\{-4;-2;-1;0;1;2;3;4\},\{-4;-3;-2;-1;0;1;2;3;4\}\]
+
+c) Ta có $A\cup X=B$ với $X$ có đúng bốn phần tử khi đó tập hợp $X$ là\\
+$\{-4;-3;0;1\},\{-3;-2;0;1\},\{-3;-1;0;1\},\{-3;0;1;2\}$, $\{-3;0;1;3\},\{-3;0;1;4\}$
+}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-ON2024-TL
+% Mức: VD
+Cho hai tập $A=[0;5]$; $B=(2a;3a+1]$, với $a>-1$. Tìm tất cả các giá trị của $a$ để $A\cap B\ne\varnothing$.
+\loigiai{
+Vì $a>-1$ nên $2a<3a+1$, do đó $B\ne\varnothing$.
+
+$A\cap B=\varnothing$ khi $B$ nằm hẳn bên trái $0$ hoặc hẳn bên phải $5$: $3a+1<0$ hoặc $2a\ge5$, tức là $a<-\dfrac13$ hoặc $a\ge\dfrac52$.
+
+Vậy $A\cap B\ne\varnothing\Leftrightarrow-\dfrac13\le a<\dfrac52$ (thỏa mãn $a>-1$).
+}
+\end{bt}

@@ -1,0 +1,463 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài 2. Tập hợp và các phép toán trên tập hợp
+% Số câu: 24
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-ON4001-TN
+% Mức: NB
+Cách viết nào sau đây là đúng để mô tả «$x$ là một phần tử của tập hợp $A$»
+\choice
+{\True $x\in A$}
+{$\{x\} \in A$}
+{$x\subset A$}
+{$\{x\} \not \subset A$}
+\loigiai{
+Vì $x$ là phần tử cho nên ta có $x\in A$ là cách viết đúng.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-ON4002-TN
+Số tập con của tập hợp có $n$ $(n\ge1,n\in\mathbb{N})$ phần tử là
+\choice
+{$2^{n+2}$}
+{$2^{n-1}$}
+{$2^{n+1}$}
+{\True $2^{n}$}
+\loigiai{
+Số tập con của tập hợp có $n$ phần tử bằng $2^{n}$.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-ON4003-TN
+Tập hợp nào dưới đây là giao của hai tập hợp $A=\{x\in\mathbb{R}:-1\le x<3\}$, $B=\{x\in\mathbb{R}:|x|<2\}$?
+\choice
+{$(-1;2)$}
+{$[0;2)$}
+{$(-2;3)$}
+{\True $[-1;2)$}
+\loigiai{
+Ta viết lại hai tập hợp như sau: $A=\{x\in\mathbb{R}:-1\le x<3\}=[-1;3)$.
+\[B=\{x\in\mathbb{R}:|x|<2\}=(-2;2).\]
+Suy ra: $A\cap B=[-1;2)$.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-ON4004-TN
+% Mức: NB
+Cho $A=[-1 ; 3]$; $B=(2 ; 5)$. Tìm mệnh đề $\textbf{sai}$.
+\choice
+{$B \setminus A=(3 ; 5)$}
+{$A \cap B=(2 ; 3]$}
+{$A \setminus B=[-1 ; 2]$}
+{\True $A \cup B=[-1 ; 5]$}
+\loigiai{
+Ta có $A \cup B=[-1 ; 5)$.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-ON4005-TN
+% Mức: NB
+Cho tập hợp $A=[1;5]$, phát biểu nào sau đây đúng?
+\choice
+{$A=\{x \in \mathbb{R} \mid 1 \lt  x \lt  5\}$}
+{\True $A=\{x \in \mathbb{R} \mid 1 \leq x \leq 5\}$}
+{$A=\{x \in \mathbb{R} \mid 1 \leq x \lt  5\}$}
+{$A=\{x \in \mathbb{R} \mid 1 \lt  x \leq 5\}$}
+\loigiai{
+Ta có $A=[1;5]=\{x \in \mathbb{R} \mid 1 \leq x \leq 5\}$. Đoạn $[1;5]$ bao gồm cả hai đầu mút $1$ và $5$, tức là $x$ thỏa mãn $1 \leq x \leq 5$. Vậy phát biểu đúng là phương án B.
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-ON4006-TN
+% Mức: NB
+Cho tập $A=\{0 ; 2 ; 4 ; 6 ; 8\}$; $B=\{3 ; 4 ; 5 ; 6 ; 7\}$. Tập $A \setminus B$ là
+\choice
+{$\{0 ; 6 ; 8\}$}
+{\True $\{0 ; 2 ; 8\}$}
+{$\{3 ; 6 ; 7\}$}
+{$\{0 ; 2\}$}
+\loigiai{
+Vì $A \setminus B$ gồm các phần tử thuộc tập hợp $A$ và không thuộc $B$ nên $A \setminus B=\{0 ; 2 ; 8\}$.
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Các tập số, khoảng, đoạn và nửa khoảng}
+% ID: T10C1B2-ON4007-TN
+% Mức: TH
+Phần không bị gạch trên trục số ở hình dưới đây biểu diễn tập hợp nào?
+
+\begin{center}\begin{tikzpicture}[scale=0.6]\draw[->] (-6,0)--(8.5,0);\foreach \x in {-5.7,-5.4,-5.1,-4.8,-4.5,-4.2,-3.9,-3.6,-3.3,5.3,5.6,5.9,6.2,6.5,6.8,7.1,7.4,7.7} \draw (\x-0.12,-0.2)--(\x+0.12,0.2);\node at (-3,0) {\textbf{(}};\node at (5,0) {\textbf{]}};\node at (-3,-0.7) {$-3$};\node at (5,-0.7) {$5$};\end{tikzpicture}\end{center}
+\choice
+{$[-3;5]$}
+{$(-3;5)$}
+{$[-3;5)$}
+{\True $(-3;5]$}
+\loigiai{
+Phần không bị gạch gồm các số lớn hơn $-3$ và không vượt quá $5$. Tại $-3$ là dấu ngoặc tròn nên không lấy $-3$, tại $5$ là dấu ngoặc vuông nên lấy $5$.
+
+Vậy tập hợp cần tìm là $(-3;5]$.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-ON4008-TN
+% Mức: TH
+Một cửa hàng bán 100 sản phẩm. Trong đó có 70 sản phẩm có lỗi về hình thức, 50 sản phẩm có lỗi về chức năng và 30 sản phẩm có cả hai lỗi trên. Hỏi có bao nhiêu sản phẩm không có lỗi nào?
+\choice
+{5 sản phẩm}
+{\True 10 sản phẩm}
+{15 sản phẩm}
+{20 sản phẩm}
+\loigiai{Gọi H là tập hợp các sản phẩm có lỗi về hình thức, C là tập hợp các sản phẩm có lỗi về chức năng.
+Theo đề bài, ta có:
+$|H| = 70$
+$|C| = 50$
+$|H \cap C| = 30$
+Số sản phẩm có ít nhất một lỗi là:
+$|H \cup C| = |H| + |C| - |H \cap C| = 70 + 50 - 30 = 90$
+Tổng số sản phẩm là 100.
+Số sản phẩm không có lỗi nào là:
+$100 - |H \cup C| = 100 - 90 = 10$ sản phẩm.
+Vậy có 10 sản phẩm không có lỗi nào.}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-ON4009-TN
+% Mức: TH
+Mỗi học sinh lớp $10$B đều chơi bóng đá hoặc bóng chuyền. Biết rằng có $25$ bạn chơi bóng đá, $20$ bạn chơi bóng chuyền và $10$ bạn chơi cả hai môn. Số học sinh lớp $10$B là
+\choice
+{$25$}
+{$20$}
+{\True $35$}
+{$30$}
+\loigiai
+{
+Gọi $X$ là tập hợp các học sinh của lớp $10$B; $A$ là tập hợp các học sinh chơi bóng đá và $B$ là tập hợp các học sinh chơi bóng chuyền.\\
+Theo giả thiết $n(A)=25$, $n(B)=20$, $n(A\cap B)=10$. \\
+Do mỗi em học sinh đều chơi ít nhất một trong hai môn nên số học sinh của lớp $10B$ là
+$$n(A\cup B) = n(A) + n(B) - n(A\cap B) = 25+20-10 = 35.$$
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-ON4010-TN
+% Mức: TH
+Có 5 vận động viên TDTT đều được đăng kí ít nhất một môn bóng bàn, cầu lông. Kết quá có 4 vận động viên đăng kí bóng bàn, 4 vận động viên đăng kí cầu lông. Khi đó số vận động viên đăng kí hai môn là
+\choice
+{$1$}
+{$2$}
+{\True $3$}
+{$4$}
+\loigiai{Số vận động viên đăng ký hai môn là$4+4-5=3$ (vận động viên).}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-ON4011-TN
+% Mức: VD
+Cho tập $M=\{x \in \mathbb{R} \mid (x+3)(x-1) \geqslant 0\}$. Khi đó
+\choice
+{$M=(-\infty ;-1] \cup[3 ;+\infty)$}
+{\True $M=(-\infty ;-3] \cup[1 ;+\infty)$}
+{$M=[1 ;+\infty)$}
+{$M=(-\infty ;-3]$}
+\loigiai{
+Ta có $(x+3)(x-1) \geqslant 0 \Leftrightarrow x \leqslant -3$ hoặc $x \geqslant 1$.
+Vậy $M = (-\infty; -3] \cup [1; +\infty)$.
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-ON4012-TN
+% Mức: VD
+Cho tập hợp $B=\left\{ x\in\mathbb{Z}\mid x^4-11x^2+18=0\right\}$. Khi đó số phần tử của tập hợp $B$ là
+\choice
+{$1$}
+{\True $2$}
+{$3$}
+{$4$}
+\loigiai{
+Ta có phương trình $x^4-11x^2+18=0$.
+Đặt $t=x^2$, với $t \ge 0$. Phương trình trở thành $t^2-11t+18=0$.
+Phương trình này có hai nghiệm là $t=2$ và $t=9$.
+Trường hợp 1: $x^2=2$. Suy ra $x=\sqrt{2}$ hoặc $x=-\sqrt{2}$. Cả hai giá trị này đều không thuộc tập số nguyên $\mathbb{Z}$.
+Trường hợp 2: $x^2=9$. Suy ra $x=3$ hoặc $x=-3$. Cả hai giá trị này đều thuộc tập số nguyên $\mathbb{Z}$.
+Vậy tập hợp $B$ gồm các phần tử nguyên là $B=\{-3; 3\}$.
+Số phần tử của tập hợp $B$ là 2.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-ON4013-DS
+% Mức: TH
+Lớp $10 A$ có 42 học sinh. Trong đó 20 học sinh xếp loại giỏi Toán, 16 học sinh xếp loại giỏi Văn và 12 học sinh xếp loại giỏi 2 môn Văn, Toán. Xét tính đúng sai của các khẳng định sau.
+\choiceTF
+{ Có 10 học sinh chỉ giỏi môn Toán}
+{ Có 5 học sinh chỉ giỏi môn Văn}
+{\True  Có 18 học sinh không giỏi môn nào trong hai môn Toán, Văn}
+{ Có 36 học sinh giỏi ít nhất 1 môn Văn hoặc Toán}
+\loigiai{
+Đặt $A$, $B$ lần lượt là tập hợp học sinh được xếp loại giỏi môn Toán và môn Văn.  Khi đó ta có $n(A)=20$, $n(B)=16$ và $n(A\cap B)=12$.  Số học sinh giỏi ít nhất 1 môn Văn hoặc Toán là $n(A\cup B) = n(A)+n(B)-n(A\cap B)=20+16-12 = 24$.  Số học sinh không giỏi môn nào là $42-24=18$.  Số học sinh chỉ giỏi môn Toán là $n(A) - n(A\cap B) = 20 - 12 = 8$.  Số học sinh chỉ giỏi môn Văn là $n(B) - n(A\cap B) = 16 - 12 = 4$.
+\begin{itemchoice}
+\itemch Sai. Số học sinh chỉ giỏi môn Toán là $n(A \cup B) - n(B) = 24 - 16 = 8$.
+\itemch Sai. Số học sinh chỉ giỏi môn Văn là $n(A \cup B) - n(A) = 24 - 20 = 4$.
+\itemch Đúng. Số học sinh không giỏi môn nào là $42 - n(A \cup B) = 42 - 24 = 18$.
+\itemch Sai. Số học sinh giỏi ít nhất 1 môn Văn hoặc Toán là $n(A \cup B) = n(A)+n(B)-n(A\cap B)=20+16-12 = 24$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-ON4014-DS
+Cho các tập hợp\\
+$A=\left\{x\in\mathbb{R}\mid\left(x^{2}+7x+6\right)\left(x^{2}-4\right)=0\right\}$, $B=\{x\in\mathbb{N}\mid2x\le8\}$, $C=\{2x+1\mid x\in\mathbb{Z},-2\le x\le4\}$. Khi đó:
+\choiceTF
+{Tập hợp A có 3 phần tử}
+{\True $A\cup B=\{-6;-2;-1;0;1;2;3;4\}$}
+{\True $A\cap B=\{2\}$}
+{$A\cup C=\{-6;-3;-2;2;3;5;7;9\}$}
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. Ta có $\left(x^{2}+7x+6\right)\left(x^{2}-4\right)=0\Leftrightarrow\hoac{&x^{2}+7x+6=0\\&x^{2}-4=0}\Leftrightarrow\hoac{&x=-1\\&x=-6\\&x=-2\\&x=2}$\\
+Vậy $A=\{-6;-2;-1;2\}$.
+\itemch Đúng. Ta có $\heva{&x\in\mathbb{N}\\&2x\le8}\Leftrightarrow\heva{&x\in\mathbb{N}\\&x\le4}\Leftrightarrow x\in\{0, 1, 2, 3, 4\}$. Vậy $B=\{0;1;2;3;4\}$.\\
+Ta có $\heva{&x\in\mathbb{Z}\\&-2\le x\le4}\Leftrightarrow x\in\{-2,-1, 0, 1, 2, 3, 4\}$. Suy ra $C=\{-3;-1;1;3;5;7;9\}$.
+\[A\cup B=\{-6;-2;-1;0;1;2;3;4\}\].
+\itemch Đúng. $A\cap B=\{2\}$.
+\itemch Sai. $A\cup C=\{-6;-3;-2;-1;1;2;3;5;7;9\}$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-ON4015-DS
+Cho tập hợp $A=\{2;3;4;5\}$. Xét tính đúng-sai của các khẳng định sau?
+\choiceTF
+{\True $A=\{x\in \mathbb{Z}| 2 \le x \le 5 \}$ }
+{\True Số phần tử của tập hợp ${A}$ là $4$ }
+{Số tập hợp con của tập hợp ${A}$ là $8$  }
+{Tập hợp $\{3;9\}$ là một tập hợp con của tập hợp ${A}$ }
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Ta có: $A=\{x\in \mathbb{Z}\mid 2 \le x \le 5\}$.
+\itemch Đúng. Số phần tử của tập hợp ${A}$ là $4$.
+\itemch Sai. Số tập hợp con của tập hợp ${A}$ là $2^{4}=16$.
+\itemch Sai. Tập hợp $\{3;9\}$ không phải là tập hợp con của tập hợp ${A}$.
+\end{itemchoice}
+}\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-ON4016-DS
+% Mức: TH
+Lớp 10A có $35$ học sinh thi học sinh giỏi. Mỗi học sinh thi ít nhất một môn trong ba môn Toán, Lý và Hóa. Biết có $12$ học sinh chỉ thi môn Toán, có $14$ học sinh thi môn Lý, có $15$ học sinh thi môn Hóa và có $3$ học sinh chỉ thi môn Lý và môn Hóa.
+\choiceTF
+{Có $9$ học sinh chỉ thi môn Lý mà không thi môn Hóa}
+{Có $23$ học sinh chỉ thi môn Hóa mà không thi môn Lý}
+{Số học sinh chỉ thi môn Lý hoặc thi môn Hóa là $8$ học sinh}
+{\True Có $3$ học sinh đi thi cả ba môn Toán, Lý và Hoá}
+\loigiai{
+\begin{center}
+\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round,>=stealth]
+\def\miena{(0,0) ellipse (1.5 and 1.3)};
+\def\mienb{(2,0) ellipse (1.6 and 1.4)};
+\def\mienc{(1,-1.5) ellipse (1.8 and 1.6)};
+\draw\miena \mienb \mienc;
+\draw (-0.6,1.6)node[above]{Toán ($12$)} (2.6,1.6)node[above]{Lý ($14$)} (1,-3)node[below]{Hóa ($15$)} (1.8,-0.8) node[]{$3$};
+\end{tikzpicture}
+\end{center}
+Số học sinh chỉ thi môn Lý hoặc thi môn Hóa là $35-12=23$ học sinh.\\
+Số học sinh chỉ thi môn Lý mà không thi môn Hóa là $23-15=8$ học sinh.\\
+Số học sinh chỉ thi môn Hóa mà không thi môn Lý là $23-14=9$ học sinh.\\
+Số học sinh thi môn Lý và môn Hóa là $23-(8+9)=6$ học sinh.\\
+Số học sinh thi cả ba môn là $6-3=3$ học sinh.
+\begin{itemchoice}
+\itemch Có $8$ học sinh chỉ thi môn Lý mà không thi môn Hóa.
+\itemch Có $9$ học sinh chỉ thi môn Hóa mà không thi môn Lý.
+\itemch Số học sinh chỉ thi môn Lý hoặc thi môn Hóa là $23$ học sinh.
+\itemch Có $3$ học sinh đi thi cả ba môn Toán, Lý và Hoá.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-ON4017-TLN
+% Mức: TH
+Trong kì thi học sinh giỏi cấp trường, lớp $10 \mathrm{A}$ có 15 học sinh thi học sinh giỏi môn Ngữ văn, $20$ học sinh thi học sinh giỏi môn Toán. Tìm số học sinh thi cả hai môn Ngữ văn và Toán. Biết lớp $10 \mathrm{A}$ có $40$ học sinh và có $10$ học sinh không thi cả môn Toán và Ngữ văn.
+\shortans{5}
+\loigiai{Gọi $A$, $B$, $C$ lần lượt là tập hợp các học sinh thi học sinh giỏi cấp trường môn Toán, Văn và không thi cả môn Toán và Văn. Khi đó $n(A)=20$, $n(B)=15$, $n(C)=10$, $n(A\cup B\cup C)=40$. Mà $n(A\cup B\cup C)=n(A)+n(B)-n(A\cap B)+n(C)\Rightarrow n(A\cap B) =20+15-40+10=5$. Vậy lớp $10 \mathrm{A}$ có số học sinh thi cả hai môn Ngữ văn và Toán là $5$ học sinh.}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Xác định tập hợp, phần tử và tập con}
+% ID: T10C1B2-ON4018-TLN
+Cho tập hợp $A=\left\{y\in\mathbb{Z}\mid y=4x,x\in\mathbb{Z},-3\le x \le9\right\}$. Tính tổng các phần tử của tập hợp ${A}$.
+
+\shortans[4]{156}
+
+\loigiai{
+Ta có $x\in[-3;9]\cap\mathbb{Z}$.
+
+Suy ra $A=\left\{-12,-8,\ldots,32,36\right\}$.
+
+Tổng các phần tử của tập hợp là 156.
+
+}\end{ex}
+
+% ===== Câu 19 =====
+\begin{bt}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-ON4019-TLN
+Cho tập hợp $A=\{x;y;z\}$ và $B=\{x;y;z;t;u\}$. Có bao nhiêu tập $X$ thỏa mãn $A\subset X\subset B$?
+\shortans[oly]{4}
+\loigiai{
+Có 4 tập hợp $X$ thỏa mãn $A\subset X\subset B$ là:\\
+$X_{1}=\{x;y;z\}$; $X_{2}=\{x;y;z;t\}$; $X_{3}=\{x;y;z;u\}$ và $X_{4}=\{x;y;z;t;u\}$.
+}
+\end{bt}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-ON4020-TLN
+Cho tập hợp $A=[4 ; 7]$ và $B=(2a-1 ; 3a+5]$ khác tập rỗng, với $a \in \mathbb{R}$. Gọi $S$ là tập hợp các giá trị nguyên của $a$ để $A \subset B$. Có bao nhiêu tập con của $S$?
+\shortans{4}
+\loigiai{
+$A \subset B \Leftrightarrow \begin{cases} 2a-1 \lt  4 \\ 3a+5 \ge 7 \end{cases} \Leftrightarrow \begin{cases} a \lt  \frac{5}{2} \\ a \ge \frac{2}{3} \end{cases} \Leftrightarrow \frac{2}{3} \le a \lt  \frac{5}{2}$.
+$a \in \mathbb{Z} \Rightarrow S = \{1; 2\}$.
+Số tập con của $S$ là $2^{|S|} = 2^2 = 4$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+\dangbt{Bài toán tham số về tập hợp và khoảng}
+% ID: T10C1B2-ON4021-TLN
+% Mức: VD
+Cho hai tập hợp $A=[m+1;2m-1]$ với $m\ge 2$ và $B=(0;6)$. Có bao nhiêu giá trị nguyên của $m$ để $A \subset B$?
+\shortans{2}
+\loigiai{
+Vì $m\ge2$ nên $A\ne\varnothing$. Khi đó $A\subset B\Leftrightarrow \heva{&m+1>0\\&2m-1<6}\Leftrightarrow -1<m<\dfrac72$.
+
+Kết hợp với $m\ge2$ ta được $2\le m<\dfrac72$.
+
+Vì $m$ nguyên nên $m\in\{2;3\}$. Vậy có $2$ giá trị.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{bt}
+\dangbt{Tập hợp bằng nhau, tập rỗng và số tập con}
+% ID: T10C1B2-ON4022-TLN
+% Mức: VD
+Cho tập hợp $X=\{3;-4;5\}$ có hai tập con $A$ và $B$ (số phần tử của tập $B$ ít hơn số phần tử của tập $A)$. Có bao nhiêu cặp $(A;B)$ mà $\{3;-4\}\cup(A\setminus B)=X$?
+\shortans[oly]{11}
+\loigiai{
+Vì $\{3;-4\}\cup(A\setminus B)=X$ nên $5\in A\setminus B$, tức là $5\in A$ và $5\notin B$.
+
+Do số phần tử của $B$ ít hơn số phần tử của $A$ nên:
+
+$A=\{5\}$ thì $B=\varnothing$: có $1$ cặp.
+
+$A=\{5;3\}$ thì $B\in\{\varnothing;\{3\};\{-4\}\}$: có $3$ cặp.
+
+$A=\{5;-4\}$ thì $B\in\{\varnothing;\{3\};\{-4\}\}$: có $3$ cặp.
+
+$A=\{5;3;-4\}$ thì $B\in\{\varnothing;\{3\};\{-4\};\{3;-4\}\}$: có $4$ cặp.
+
+Vậy có $1+3+3+4=11$ cặp.
+}
+\end{bt}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+\dangbt{Phép giao, hợp, hiệu và phần bù của hai tập hợp}
+% ID: T10C1B2-ON4023-TL
+% Mức: TH
+Cho hai tập hợp $A=\{n \in \mathbb{N} \mid-2<n \leqslant 4\}$ và $B=\{-1 ; 0\}$. Hãy xác định tập hợp $A \cap B$, $A \setminus B$.
+\loigiai{
+Ta có $A=\{0 ; 1 ; 2 ; 3 ; 4\}$, $B=\{-1 ; 0\}$.\\
+Suy ra $A \cap B=\{0\}$ và $A \setminus B=\{1 ; 2 ; 3 ; 4\}$.
+}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{ex}
+\dangbt{Ứng dụng sơ đồ Venn và bài toán thực tế về tập hợp}
+% ID: T10C1B2-ON4024-TL
+% Mức: TH
+Một công ty tiến hành khảo sát $120$ nhân viên về việc sử dụng ba loại phần mềm $X, Y, Z$. Kết quả cho thấy: $60$ nhân viên sử dụng phần mềm $X$, $50$ nhân viên sử dụng phần mềm $Y$, $40$ nhân viên sử dụng phần mềm $Z$. Có $25$ nhân viên sử dụng cả $X$ và $Y$, $20$ nhân viên sử dụng cả $Y$ và $Z$, $15$ nhân viên sử dụng cả $X$ và $Z$. Biết rằng có $10$ nhân viên sử dụng cả ba phần mềm. Hỏi có bao nhiêu nhân viên chỉ sử dụng đúng một loại phần mềm?
+\loigiai{
+Gọi $X_s$ là tập hợp nhân viên sử dụng phần mềm $X$.
+Gọi $Y_s$ là tập hợp nhân viên sử dụng phần mềm $Y$.
+Gọi $Z_s$ là tập hợp nhân viên sử dụng phần mềm $Z$.
+Theo đề bài, ta có:
+$|X_s| = 60$
+$|Y_s| = 50$
+$|Z_s| = 40$
+$|X_s \cap Y_s| = 25$
+$|Y_s \cap Z_s| = 20$
+$|X_s \cap Z_s| = 15$
+$|X_s \cap Y_s \cap Z_s| = 10$
+Số nhân viên chỉ sử dụng phần mềm $X$ là:
+$|X_s| - (|X_s \cap Y_s| + |X_s \cap Z_s|) + |X_s \cap Y_s \cap Z_s|$
+$= 60 - (25 + 15) + 10 = 60 - 40 + 10 = 30$
+Số nhân viên chỉ sử dụng phần mềm $Y$ là:
+$|Y_s| - (|X_s \cap Y_s| + |Y_s \cap Z_s|) + |X_s \cap Y_s \cap Z_s|$
+$= 50 - (25 + 20) + 10 = 50 - 45 + 10 = 15$
+Số nhân viên chỉ sử dụng phần mềm $Z$ là:
+$|Z_s| - (|Y_s \cap Z_s| + |X_s \cap Z_s|) + |X_s \cap Y_s \cap Z_s|$
+$= 40 - (20 + 15) + 10 = 40 - 35 + 10 = 15$
+Tổng số nhân viên chỉ sử dụng đúng một loại phần mềm là:
+$30 + 15 + 15 = 60$
+Vậy có $60$ nhân viên chỉ sử dụng đúng một loại phần mềm.
+}
+\end{ex}
