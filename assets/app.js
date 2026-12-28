@@ -362,6 +362,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["203", "28/12/2026", ["ADMIN, hộp Lọc câu gần giống: thêm nút chọn nhanh Câu trùng hẳn, Mỗi nhóm giữ 1 câu; sửa lỗi AI báo trùng nhưng không tự tick"]],
     ["202", "28/12/2026", ["Vật lí 12 Bài 4 (Nhiệt dung riêng), dạng Tính toán nhiệt lượng: thay các câu lặp ý bằng 18 câu mới có lời giải"]],
     ["201", "28/12/2026", ["Vật lí 12: chuyển dạng Tính toán nhiệt lượng vật thu vào hoặc tỏa ra từ Bài 22 về Bài 4 (Nhiệt dung riêng)"]],
     ["200", "28/12/2026", ["Vật lí 12 Bài 21 đến Bài 25 (Vật lí hạt nhân): thay các câu lặp ý bằng 140 câu mới có lời giải, mỗi bài 28 câu"]],
@@ -3534,12 +3535,13 @@ QUY TẮC:
     const info = qs.map(q => { const t = txt(q); return { q, t, g: gram(t), nums: (t.match(/\d+(?:[.,]\d+)?/g) || []).join(","), sk: gram(t.replace(/\d+(?:[.,]\d+)?/g, "#")) }; });
     const jac = (a, b) => { if (!a.size || !b.size) return 0; let c = 0; for (const x of a) if (b.has(x)) c++; return c / (a.size + b.size - c); };
     const score = q => (q.solution ? 2 + Math.min(1, rwNorm(q.solution).length / 1000) : 0) + ((q.type === "TN" ? (q.options || []).some(o => o.ok) : q.answer != null || q.type === "DS" || q.type === "TL") ? 1 : 0);
-    const plain = t => String(t || "").replace(/\$[^$]*\$/g, "[CT]").replace(/\\[a-zA-Z]+\*?/g, " ").replace(/[{}%]/g, " ").replace(/\s+/g, " ").trim();
+    const plain = t => String(t || "").replace(/\{,\}/g, ",").replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "$1/$2").replace(/\\cdot(?![a-z])/g, "·").replace(/\^\{?\\circ\}?/g, "°").replace(/\\(rho|alpha|beta|gamma|lambda|omega|pi|mu|eta|theta|varphi|Delta|Omega)(?![a-zA-Z])/g, (m, x) => ({ rho: "ρ", alpha: "α", beta: "β", gamma: "γ", lambda: "λ", omega: "ω", pi: "π", mu: "μ", eta: "η", theta: "θ", varphi: "φ", Delta: "Δ", Omega: "Ω" })[x]).replace(/\\[a-zA-Z]+\*?/g, " ").replace(/\\[ ,;!]/g, " ").replace(/\$/g, "").replace(/[{}%]/g, " ").replace(/\s+/g, " ").trim();
     const d = document.createElement("dialog"); d.className = "examDlg lvDlg";
     d.innerHTML = `<form method="dialog"><h3>🧹 Lọc câu gần giống – ${esc(f.title || "")}</h3>
-      <p class="muted sm">Máy so sánh nội dung các câu trong đề, gom nhóm câu gần giống. Mỗi nhóm giữ lại <b>ít nhất một câu</b> (mặc định giữ câu đầy đủ lời giải nhất). Câu cùng dạng nhưng <b>khác số liệu</b> mặc định KHÔNG xóa (chỉ tick câu trùng thật). Bấm <b>AI phân tích</b> để AI đọc từng nhóm và kết luận trùng hay khác.</p>
+      <p class="muted sm">Máy so sánh nội dung các câu trong đề, gom nhóm câu gần giống. Mỗi nhóm giữ lại <b>ít nhất một câu</b> (mặc định giữ câu đầy đủ lời giải nhất). Câu <b>khác số liệu</b> chưa được tick sẵn; muốn dọn nhanh thì bấm <b>Mỗi nhóm giữ 1 câu</b>. Bấm <b>AI phân tích</b> để AI đọc từng nhóm và kết luận trùng hay khác.</p>
       <div class="row wrap"><label>Độ giống ≥ <input id="ddT" type="range" min="60" max="98" value="82" style="width:140px"> <b id="ddTv">82%</b></label><button type="button" class="btn sm primary" id="ddAI">🤖 AI phân tích</button><button type="button" class="btn sm" id="ddKey">🔑 Thêm khóa AI</button></div>
-      <p class="sm" id="ddSt"></p><div class="lvWrap" id="ddList" style="max-height:52vh"></div>
+      <div class="row wrap ddQ"><b>Chọn nhanh:</b><button type="button" class="btn sm" data-q="dup" title="Chỉ chọn các câu trùng cả nội dung lẫn số liệu"></button><button type="button" class="btn sm" data-q="one" title="Chọn cả câu cùng dạng chỉ khác số liệu, mỗi nhóm để lại một câu đầy đủ nhất"></button><button type="button" class="btn sm" data-q="none">Bỏ chọn hết</button></div>
+      <p class="sm" id="ddSt"></p><div class="lvWrap" id="ddList" style="max-height:44vh"></div>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary" id="ddDel" disabled>🗑 Xóa</button></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
     const $d = s => d.querySelector(s), st = $d("#ddSt"); let groups = [];
@@ -3552,24 +3554,32 @@ QUY TẮC:
       const m = new Map(); info.forEach((x, i) => { const r = find(i); (m.get(r) || m.set(r, []).get(r)).push(x); });
       groups = [...m.values()].filter(g => g.length > 1).map(g => {
         const ord = [...g].sort((a, b) => score(b.q) - score(a.q) || a.q.no - b.q.no), kept = [], del = new Set();
-        for (const x of ord) { if (kept.some(y => y.nums === x.nums && jac(x.g, y.g) >= T)) del.add(x.q.no); else kept.push(x); }
-        return { items: g, keep: ord[0].q.no, del, dupN: del.size, ai: null };
+        for (const x of ord) { if (kept.some(y => y.nums === x.nums && jac(x.g, y.g) >= T)) del.add(String(x.q.no)); else kept.push(x); }
+        return { items: g, keep: ord[0].q.no, del, dup: new Set(del), dupN: del.size, ai: null };
       });
       render();
     }
     function render() {
       $d("#ddList").innerHTML = groups.length ? groups.map((g, gi) => `<div class="card ddG" data-g="${gi}"><b>Nhóm ${gi + 1}</b> · ${g.items.length} câu ${g.dupN ? `<span class="vTag" style="background:#fee2e2">${g.dupN} câu trùng</span>` : '<span class="vTag">chỉ khác số liệu / cách diễn đạt</span>'}${g.ai ? ` <span class="vTag">🤖 ${esc(g.ai)}</span>` : ""}
-        ${g.items.map(x => `<label class="ddRow"><input type="checkbox" data-del="${x.q.no}" data-g="${gi}"${g.del.has(x.q.no) ? " checked" : ""}> <b>Câu ${noOf(f, x.q)}</b>${x.q.no === g.keep ? ' <span class="muted">(giữ)</span>' : ""} <span class="muted sm">${x.q.solution ? "có lời giải" : "chưa có lời giải"}</span><br><span class="sm">${esc(plain(x.q.stem).slice(0, 220))}</span></label>`).join("")}</div>`).join("") : '<p class="muted">✅ Không thấy câu nào gần giống ở mức này. Kéo thanh độ giống xuống thấp hơn để tìm rộng hơn.</p>';
+        ${g.items.map(x => `<label class="ddRow"><input type="checkbox" data-del="${x.q.no}" data-g="${gi}"${g.del.has(String(x.q.no)) ? " checked" : ""}> <b>Câu ${noOf(f, x.q)}</b>${x.q.no === g.keep ? ' <span class="muted">(giữ)</span>' : ""} <span class="muted sm">${x.q.solution ? "có lời giải" : "chưa có lời giải"}</span><br><span class="sm">${esc(plain(x.q.stem).slice(0, 220))}</span></label>`).join("")}</div>`).join("") : '<p class="muted">✅ Không thấy câu nào gần giống ở mức này. Kéo thanh độ giống xuống thấp hơn để tìm rộng hơn.</p>';
       paint();
     }
     const sel = () => [...d.querySelectorAll("input[data-del]:checked")].map(x => x.dataset.del);
-    function paint() { const n = sel().length; $d("#ddDel").textContent = n ? `🗑 Xóa ${n} câu` : "🗑 Xóa"; $d("#ddDel").disabled = !n; st.textContent = `${groups.length} nhóm câu gần giống (${groups.reduce((a, g) => a + g.items.length, 0)} câu).`; }
+    function paint() { const n = sel().length; $d("#ddDel").textContent = n ? `🗑 Xóa ${n} câu` : "🗑 Xóa"; $d("#ddDel").disabled = !n;
+      const all = groups.reduce((a, g) => a + g.items.length - 1, 0), dup = groups.reduce((a, g) => a + g.dup.size, 0), Q = k => $d(`[data-q="${k}"]`);
+      Q("dup").textContent = `Câu trùng hẳn (${dup})`; Q("dup").disabled = !dup; Q("one").textContent = `Mỗi nhóm giữ 1 câu (chọn ${all})`; Q("one").disabled = !all; Q("none").disabled = !n;
+      st.textContent = `${groups.length} nhóm câu gần giống (${groups.reduce((a, g) => a + g.items.length, 0)} câu).`; }
     d.addEventListener("change", e => {
       const c = e.target.closest("input[data-del]"); if (!c) return; const gi = +c.dataset.g, g = groups[gi];
       const boxes = [...d.querySelectorAll(`input[data-del][data-g="${gi}"]`)];
       if (boxes.every(b => b.checked)) { c.checked = false; st.textContent = "⚠️ Mỗi nhóm phải giữ lại ít nhất một câu."; return; }
       g.del = new Set(boxes.filter(b => b.checked).map(b => b.dataset.del)); paint();
     });
+    d.querySelector(".ddQ").onclick = e => {
+      const k = e.target.closest("[data-q]")?.dataset.q; if (!k) return;
+      for (const g of groups) g.del = k === "none" ? new Set() : k === "dup" ? new Set(g.dup) : new Set(g.items.map(x => String(x.q.no)).filter(no => no !== String(g.keep)));
+      const top = $d("#ddList").scrollTop; render(); $d("#ddList").scrollTop = top;
+    };
     $d("#ddKey").onclick = () => askAiKey(st);
     $d("#ddT").oninput = () => { $d("#ddTv").textContent = $d("#ddT").value + "%"; build(); };
     $d("#ddAI").onclick = async () => {
@@ -3584,7 +3594,7 @@ QUY TẮC:
           const out = await window.LHMAdmin.aiRaw([{ text: `Bạn là giáo viên ${f.subject} THPT. Với mỗi nhóm câu dưới đây, quyết định các câu có TRÙNG nhau không. "trung": cùng một bài toán (chỉ khác cách diễn đạt, thứ tự phương án, hoặc giống hệt) nên chỉ cần giữ một câu. "khac": cùng dạng nhưng khác số liệu/bối cảnh/ý hỏi, nên giữ cả. Nếu "trung", chọn "keep" là số câu tốt nhất (đề rõ, đủ đáp án và lời giải).\nTrả về DUY NHẤT mảng JSON: [{"g": số nhóm, "verdict": "trung|khac", "keep": số câu giữ, "why": "≤ 12 chữ"}]\n\n${body}` }]);
           let arr = []; try { const m = /\[[\s\S]*\]/.exec(out); arr = JSON.parse(m ? m[0] : out); } catch { throw Error("AI trả về sai định dạng, bấm lại."); }
           for (const r of arr) { const g = groups[r.g - 1]; if (!g) continue;
-            if (r.verdict === "khac") { g.del = new Set(); g.ai = "khác nhau – giữ cả: " + String(r.why || "").slice(0, 60); }
+            if (r.verdict === "khac") { g.del = new Set(g.dup); g.ai = (g.dup.size ? "chỉ bỏ câu trùng hẳn: " : "khác nhau – giữ cả: ") + String(r.why || "").slice(0, 60); }
             else { const keep = g.items.some(x => String(x.q.no) === String(r.keep)) ? String(r.keep) : String(g.keep); g.keep = isNaN(+keep) ? keep : +keep; g.del = new Set(g.items.filter(x => String(x.q.no) !== keep).map(x => String(x.q.no))); g.ai = "trùng – giữ câu " + keep + ": " + String(r.why || "").slice(0, 60); } }
           render();
         }
@@ -3594,7 +3604,8 @@ QUY TẮC:
     $d("#ddDel").onclick = async () => {
       const nos = sel(); if (!nos.length) return;
       for (const g of groups) if (g.items.every(x => nos.includes(String(x.q.no)))) { st.textContent = "⚠️ Có nhóm bị chọn xóa hết – hủy."; return; }
-      if (!confirm(`Xóa ${nos.length} câu (${nos.sort((a, b) => a - b).join(", ")}) khỏi tệp này? Mỗi nhóm vẫn giữ lại một câu. Bản cũ còn trong lịch sử GitHub.`)) return;
+      const dupAll = new Set(groups.flatMap(g => [...g.dup])), other = nos.filter(n => !dupAll.has(n)).length, show = new Map(qs.map(q => [String(q.no), noOf(f, q)]));
+      if (!confirm(`Xóa ${nos.length} câu khỏi tệp này?\n(Câu ${nos.map(n => show.get(n)).sort((a, b) => parseInt(a) - parseInt(b)).join(", ")})\n\n${other ? `Trong đó ${other} câu KHÔNG trùng hẳn: cùng dạng nhưng khác số liệu hoặc cách diễn đạt.\n` : ""}Mỗi nhóm vẫn giữ lại ít nhất một câu. Bản cũ còn trong lịch sử GitHub.`)) return;
       const byNo = new Map(qs.map(q => [String(q.no), q])), edits = [];
       for (const no of nos) { const q = byNo.get(String(no)); let a = q.span[0], b = q.span[1]; while (doc.text[b] === "\n" && doc.text[b + 1] === "\n") b++; edits.push({ old: doc.text.slice(a, b), new: "", at: a }); }
       let t = doc.text; for (const e of [...edits].sort((x, y) => y.at - x.at)) t = t.slice(0, e.at) + t.slice(e.at + e.old.length);
