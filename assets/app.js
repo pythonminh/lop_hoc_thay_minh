@@ -242,12 +242,20 @@
 
   /* ================= vẽ công thức & hình ================= */
   let mjQueue = Promise.resolve();
+  // GitHub đôi lúc trả lỗi tạm thời (503) hoặc rớt mạng khi tải MathJax: tự tải lại, tải được thì vẽ bù những chỗ đã bỏ lỡ
+  const mjOk = () => !!(window.MathJax && MathJax.typesetPromise), mjLo = new Set();
+  { const s0 = document.querySelector('script[src*="mathjax/"]'), cho = [1, 2, 4, 8, 15, 30]; let lan = 0, hen = 0, dang = false;
+    const tai = () => { clearTimeout(hen); hen = 0; if (dang || mjOk()) return; dang = true; const s = document.createElement("script"); s.src = s0.src; s.onload = () => { dang = false; xong(); }; s.onerror = () => { dang = false; s.remove(); hong(); }; document.head.append(s); };
+    const hong = () => { if (!hen && lan < cho.length) hen = setTimeout(tai, cho[lan++] * 1000); };
+    const xong = async () => { for (let i = 0; i < 50 && !mjOk(); i++) await new Promise(r => setTimeout(r, 100)); if (mjOk()) { const l = [...mjLo].filter(e => e.isConnected); mjLo.clear(); l.forEach(lazyTypeset); } };
+    if (s0) { s0.addEventListener("load", xong); s0.addEventListener("error", hong); if (window.mjHong) hong(); addEventListener("online", () => { if (lan) { lan = 0; tai(); } }); } }
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => {
     for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); typeset(e.target); }
   }, { rootMargin: "600px 0px" }) : null;
   function typeset(el) {
     mjQueue = mjQueue.then(async () => {
-      for (let i = 0; i < 100 && !(window.MathJax && MathJax.typesetPromise); i++) await new Promise(r => setTimeout(r, 100));
+      for (let i = 0; i < 100 && !mjOk(); i++) await new Promise(r => setTimeout(r, 100));
+      if (!mjOk()) { mjLo.add(el); return; }
       if (window.MathJax?.typesetPromise && el.isConnected) { try { await MathJax.typesetPromise([el]); } catch (e) { console.warn(e); } }
     });
     return mjQueue;
@@ -354,6 +362,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["197", "28/12/2026", ["Mạng chập chờn làm công thức chưa hiện thì trang tự tải lại, không cần mở lại trang"]],
     ["196", "28/12/2026", ["Mục Bài Học mở ra là có bài ngay: mặc định Toán lớp 10, nhớ môn và lớp em chọn lần trước, đổi môn vẫn giữ lớp", "Sửa số câu có lời giải ở trang chủ cho đúng"]],
     ["195", "28/12/2026", ["Có app Android cho điện thoại, máy tính bảng: bấm 📲 Cài app trên máy Android, hoặc vào mục 📥 Trên máy để tải tệp cài"]],
     ["194", "28/12/2026", ["Mục 📥 Trên máy: tải cả môn, cả lớp về máy, mất mạng vẫn mở bài, xem hình và chấm bài được", "Đề cá nhân: tự tạo thư mục, cất đề Word, PDF, ảnh, .tex của mình; chỉ lưu trên máy, không gửi lên web", "Mỗi bài, mỗi đề có nút 📁 Cất vào thư mục"]],
