@@ -123,7 +123,7 @@
   // Bài tập: trong mỗi dạng xếp Trắc nghiệm → Đúng sai → Trả lời ngắn → Tự luận; dạng nằm rải rác nhiều chỗ thì gom về một chỗ.
   // Chỉ đổi thứ tự hiện và số câu hiện (q.dno). q.no là mã câu theo tệp gốc, giữ nguyên để link đã giao, bài làm dở, câu đánh dấu không lệch.
   const isBt = f => f.kind === "de" || f.kind === "dang";
-  const isOn = f => f.kind === "de" && /^Đề ôn \d+$/.test(f.title || ""); // đề ôn của bài: giữ thứ tự 4 phần như đề thi, dạng ghi ở từng câu
+  const isOn = f => f.kind === "de" && /^Đề ôn \d+$/.test(f.title || ""); // đề ôn của bài: giữ thứ tự 4 phần như đề thi, không ghi dạng
   const noOf = (f, q) => isBt(f) && q.dno || q.no, byShown = (f, qs) => isBt(f) ? qs.slice().sort((a, b) => a.dno - b.dno) : qs; // số câu hiện trên trang
   const T_ORD = { TN: 0, DS: 1, TLN: 2, TL: 3 }, T_HEAD = /trắc nghiệm|đúng\s*(?:[-–\/]+|hoặc)?\s*sai|trả lời ngắn|tự luận/i;
   function arrangeDang(nodes) {
@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["206", "28/12/2026", ["Đề ôn không ghi dạng, học sinh tự nhận ra dạng như khi thi", "Trang Phương pháp có bảng các dạng của bài; cuối mỗi dạng có nút luyện đúng các câu của dạng đó"]],
     ["205", "28/12/2026", ["Vật lí 10 Bài 20: gom các bộ bài tập thành Đề ôn 1 và Đề ôn 2, mỗi đề 18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận, có đủ các dạng của bài"]],
     ["204", "28/12/2026", ["Vật lí 10 Bài 19 (Lực cản và lực nâng): xếp lại toàn bộ câu theo 6 dạng, bỏ câu chỉ đổi số, thêm câu mới có lời giải, viết lại phần Phương pháp"]],
     ["203", "28/12/2026", ["ADMIN, hộp Lọc câu gần giống: thêm nút chọn nhanh Câu trùng hẳn, Mỗi nhóm giữ 1 câu; sửa lỗi AI báo trùng nhưng không tự tick"]],
@@ -1650,10 +1651,10 @@
       if (n.t === "h") body += `<h${Math.min(n.level + 1, 4)} class="dh">${rich(n.src, f, ctx)}</h${Math.min(n.level + 1, 4)}>`;
       else if (n.t === "text" && n.cl) { const nos = doc.qs.filter(x => x.cl === n.cl).map(x => x.dno || x.no); body += clusterBox(n.src, nos, f, ctx).replace('<div class="prose cluster"', `<div data-k="${tk}" class="prose cluster"${multi && shown ? ` data-d="${shown.no}"` : ""}`); }
       else if (n.t === "text") { const h = rich(multi ? it.src : n.src, f, ctx); if (h.replace(/<[^>]+>|\s|&nbsp;/g, "")) body += `<div data-k="${tk}" class="prose"${multi && shown ? ` data-d="${shown.no}"` : ""}>${h}</div>`; }
-      else body += questionHTML(multi && !isOn(f) ? { ...n.q, dang: "" } : n.q, f, ctx, "practice").replace('<article class="q"', `<article data-d="${multi && it.g ? it.g.no : ""}" class="q"`);
+      else body += questionHTML(multi || isOn(f) ? { ...n.q, dang: "" } : n.q, f, ctx, "practice").replace('<article class="q"', `<article data-d="${multi && it.g ? it.g.no : ""}" class="q"`);
     }
     const listD = groups.filter(g => g.n); // dạng chưa có câu nào thì không đưa vào danh sách chọn
-    const dangNav = multi && listD.length ? `<nav class="dangNav" hidden><div class="dnBox"><header><b>📂 Chọn dạng bài</b><button type="button" class="dnX" aria-label="Đóng">✕</button></header><div class="dnL"><button type="button" class="dchip all" data-d=""><span>☰</span><em>Tất cả các dạng</em><small>${doc.qs.length} câu</small></button>${listD.map(g => `<button type="button" class="dchip" data-d="${g.no}"><span>${g.no}</span><em>${esc(g.name)}</em><small>${g.n} câu</small></button>`).join("")}</div></div></nav>` : "";
+    const dangNav = multi && listD.length && !isOn(f) ? `<nav class="dangNav" hidden><div class="dnBox"><header><b>📂 Chọn dạng bài</b><button type="button" class="dnX" aria-label="Đóng">✕</button></header><div class="dnL"><button type="button" class="dchip all" data-d=""><span>☰</span><em>Tất cả các dạng</em><small>${doc.qs.length} câu</small></button>${listD.map(g => `<button type="button" class="dchip" data-d="${g.no}"><span>${g.no}</span><em>${esc(g.name)}</em><small>${g.n} câu</small></button>`).join("")}</div></div></nav>` : "";
     $(".loading").remove();
     view().insertAdjacentHTML("beforeend", tools + (doc.qs.length && !f.local && !adminSession() && !leaderGroup() ? watchNote("Thầy xem được em đang làm bài này, câu nào đúng, câu nào sai.") : "") + fbar + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
     view().querySelector(".fbar [data-back]")?.addEventListener("click", () => history.back());
@@ -1671,6 +1672,7 @@
       if (h) h.append(b); else if (!multi) { const w = document.createElement("div"); w.className = "ppBar"; w.append(b); view().querySelector(".doc").before(w); }
     }
     let fType = "", fDang = "", fLv = null; S.dangOn = "";
+    const dgW = dgKey(params().get("dg")); // mở từ trang Phương pháp: chỉ hiện câu của dạng đó
     const applyFilter = () => {
       for (const q of view().querySelectorAll(".doc .q")) q.hidden = (fType === "mark" ? !q.classList.contains("marked") : fType && q.dataset.type !== fType) || (fDang && q.dataset.d !== fDang) || (fLv !== null && q.dataset.lv !== fLv);
       const lb = view().querySelector(".lvFilt"); if (lb) { lb.hidden = fLv === null; lb.querySelector("b").textContent = fLv ? LEVEL_NAME[fLv] : "Chưa phân mức"; }
@@ -1684,6 +1686,7 @@
       for (const d of view().querySelectorAll(".dangNav .dchip")) d.classList.toggle("on", d.dataset.d === fDang);
       S.dangOn = listD.find(g => String(g.no) === fDang)?.name || "";
       const db = view().querySelector(".dangB"), at = listD.findIndex(g => String(g.no) === fDang); if (db) { db.classList.toggle("on", at >= 0); db.querySelector("span").textContent = at < 0 ? `Dạng bài (${listD.length})` : `Dạng ${fDang}: ${listD[at].name}`; }
+      const on = view().querySelector(".dgOn"); if (on) on.hidden = !fDang;
       const nx = view().querySelector(".dangNext"); if (nx) { nx.hidden = at < 0; const g = listD[at + 1]; nx.querySelector(".btn.primary").hidden = !g; if (g) { nx.querySelector(".btn.primary").dataset.d = g.no; nx.querySelector(".btn.primary").textContent = `Dạng tiếp theo: ${g.name} ▶`; } }
     };
     view().querySelector(".filters")?.insertAdjacentHTML("beforeend", '<button class="chip on lvFilt" type="button" hidden title="Bỏ lọc mức độ">Mức: <b></b> ✕</button>');
@@ -1707,8 +1710,18 @@
       dNav.onclick = e => { const d = e.target.closest(".dchip"); if (d) { shut(); pick(d.dataset.d); } else if (e.target === dNav || e.target.closest(".dnX")) shut(); };
       dNav.onkeydown = e => { if (e.key === "Escape") shut(); };
       for (const b of view().querySelectorAll(".dangNext .btn")) b.onclick = () => pick(b.dataset.d);
+      { const g = dgW && listD.find(x => dgKey(x.name) === dgW); if (g) pick(String(g.no)); }
       applyFilter();
     }
+    if (isOn(f)) { // đề ôn không ghi dạng; chỉ khi mở từ trang Phương pháp mới báo đang luyện dạng nào
+      const g = dgW && listD.find(x => dgKey(x.name) === dgW), pp = files().find(x => x.kind === "pp" && x.lesson === f.lesson && x.grade === f.grade && x.subject === f.subject);
+      if (g) {
+        view().querySelector(".doc").insertAdjacentHTML("beforebegin", `<div class="dgOn"><span>✏️ Đang luyện dạng: <b>${esc(g.name)}</b> · ${g.n} câu</span>${pp ? `<a class="btn sm" href="#/f/${pp.id}?dg=${encodeURIComponent(g.name)}">💡 Về Phương pháp</a>` : ""}<button type="button" class="btn sm">Xem cả đề</button></div>`);
+        view().querySelector(".dgOn button").onclick = () => { fDang = ""; history.replaceState(history.state, "", "#/f/" + f.id); applyFilter(); window.scrollTo(0, 0); };
+        fDang = String(g.no); applyFilter();
+      }
+    }
+    if (f.kind === "pp") ppDangs(view(), f, doc);
     const mb = view().querySelector(".moreB"); if (mb) mb.onclick = () => { const on = mb.closest(".tools").classList.toggle("more"); mb.setAttribute("aria-expanded", on); mb.textContent = on ? "▴ Thu gọn" : "⋯ Thêm"; };
     if (doc.qs.length) bindQNav({
       state: c => {
@@ -3304,6 +3317,27 @@ ${items}`;
   /* ---------- ADMIN: AI soạn phương pháp và ví dụ mẫu cho từng dạng ---------- */
   const PPB = /\\begin\{(phuongphap|vidumau)\}[\s\S]*?\\end\{\1\}(?:\s*\\begin\{(phuongphap|vidumau)\}[\s\S]*?\\end\{\2\})*/;
   // các dạng trong tệp: tên, câu thuộc dạng, đã có phương pháp / ví dụ chưa
+  /* ---------- trang Phương pháp là nơi học theo dạng: bảng các dạng, câu luyện của từng dạng lấy từ các đề cùng bài ---------- */
+  const dgKey = t => String(t || "").replace(/^\s*Dạng\s*\d+\s*[.:]\s*/i, "").replace(/\s+/g, " ").trim().toLowerCase();
+  async function ppDangs(root, f, doc) {
+    const docE = root.querySelector(".doc"), src = doc.nodes.filter(n => n.t === "h" && /^\s*Dạng\s*\d+/i.test(n.src)), hs = [...docE.querySelectorAll(".dh")].filter(h => /^\s*Dạng\s*\d+/i.test(h.textContent));
+    if (!src.length || src.length !== hs.length) return;
+    const L = src.map((n, i) => ({ h: hs[i], name: n.src.replace(/^\s*Dạng\s*\d+\s*[.:]\s*/i, "").trim(), key: dgKey(n.src), to: [] }));
+    const fs = files().filter(x => isBt(x) && x.lesson && x.lesson === f.lesson && x.grade === f.grade && x.subject === f.subject && (!x.group || seeGroup(x)));
+    const ds = await Promise.all(fs.map(x => loadDoc(x).catch(() => null))); if (!docE.isConnected) return;
+    fs.forEach((x, i) => { for (const g of L) { const qs = (ds[i]?.qs || []).filter(q => dgKey(q.dg) === g.key); if (qs.length) g.to.push({ x, n: qs.length, dg: qs[0].dg }); } });
+    docE.insertAdjacentHTML("beforebegin", `<section class="dgBox"><b>📂 Bài này có ${L.length} dạng</b>${L.map((g, i) => { const n = g.to.reduce((a, t) => a + t.n, 0); return `<button type="button" class="dgRow" data-i="${i}"><span>${i + 1}</span><em>${rich(g.name, f, { tikz: [] })}</em><small>${n ? n + " câu luyện" : ""}</small></button>`; }).join("")}</section>`);
+    const box = docE.previousElementSibling; lazyTypeset(box);
+    const toi = h => { let dung = false; const nghi = () => { dung = true; }; for (const ev of ["wheel", "touchstart", "keydown"]) addEventListener(ev, nghi, { once: true, passive: true }); // công thức vẽ dần làm trang dài ra: chỉnh lại vài lần, người đọc tự cuộn thì thôi
+      for (const t of [0, 250, 600, 1100]) setTimeout(() => { if (!dung && h.isConnected) scrollTo({ top: h.getBoundingClientRect().top + scrollY - 84, behavior: "instant" }); }, t); };
+    box.onclick = e => { const b = e.target.closest(".dgRow"); if (b) toi(L[+b.dataset.i].h); };
+    for (const g of L) {
+      if (!g.to.length) continue;
+      let e = g.h; while (e.nextElementSibling && !e.nextElementSibling.classList.contains("dh")) e = e.nextElementSibling;
+      e.insertAdjacentHTML("afterend", `<div class="dgLuyen"><b>✏️ Luyện dạng này</b>${g.to.map(t => `<a class="btn" href="#/f/${t.x.id}?dg=${encodeURIComponent(t.dg)}">${esc(t.x.title)} · ${t.n} câu</a>`).join("")}</div>`);
+    }
+    const ve = dgKey(params().get("dg")), g0 = ve && L.find(g => g.key === ve); if (g0) toi(g0.h); // quay về từ trang luyện dạng
+  }
   function ppTargets(f, doc) {
     const G = new Map(); let cur = "", pend = "";
     const names = new Set(); for (const n of doc.nodes) { if (n.t === "text") dangsIn(n.src).forEach(x => x.trim() && names.add(x.trim())); if (n.t === "q" && n.q.dang) names.add(n.q.dang.trim()); }
@@ -3626,7 +3660,7 @@ QUY TẮC:
     const n = doc.qs.length, def = f.kind === "exam" ? (f.term === "THPT" ? (f.subject === "Toán" ? 90 : 50) : 45) : Math.min(90, Math.max(10, Math.round(n * 1.5 / 5) * 5));
     const TYPES = ["TN", "DS", "TLN", "TL"].filter(t => doc.qs.some(q => q.type === t)), QUOTA = { TN: 18, DS: 4, TLN: 6, TL: 4 };
     const LV = ["NB", "TH", "VD", "VDC", ""].filter(l => doc.qs.some(q => (q.level || "") === l)), hasLv = LV.length >= 2;
-    const DANGS = [...new Set(doc.qs.map(q => q.dg || "").filter(Boolean))], hasDang = DANGS.length >= 2;
+    const DANGS = isOn(f) ? [] : [...new Set(doc.qs.map(q => q.dg || "").filter(Boolean))], hasDang = DANGS.length >= 2;
     const cntOf = pred => doc.qs.filter(pred).length, hasThpt = cntOf(q => q.type === "TN") > 0 && (cntOf(q => q.type === "DS") > 0 || cntOf(q => q.type === "TLN") > 0);
     const LVA = ["NB", "TH", "VD", "VDC", ""].filter(l => doc.qs.some(q => (q.level || "") === l));
     let myName = ""; try { myName = localStorage.getItem("lhm-duel-name") || ""; } catch {}
