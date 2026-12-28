@@ -55,7 +55,7 @@
     if (name === "lt") Object.assign(e, { kind: "lt", title: "Lý thuyết" });
     else if (name === "pp") Object.assign(e, { kind: "pp", title: "Phương pháp" });
     else if (/^dang-/.test(name)) Object.assign(e, { kind: "dang", title: "Dạng: " + name.slice(5).replace(/-/g, " ") });
-    else Object.assign(e, { kind: "de", title: /^de\d*$/i.test(name) ? "Bài tập" : name.replace(/-/g, " ") });
+    else Object.assign(e, { kind: "de", title: /^de\d*$/i.test(name) ? "Bài tập" : /^de-on-\d+$/.test(name) ? "Đề ôn " + name.slice(6) : /^luyen-them(-\d+)?$/.test(name) ? "Luyện thêm" + (name.length > 10 ? " " + name.slice(11) : "") : name.replace(/-/g, " ") });
     return e;
   }
 
@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["228", "28/12/2026", ["Vật lí 12: mỗi bài gom thành Đề ôn, mỗi đề 18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn (có thêm 2 tự luận ở các bài có câu tự luận); câu còn lại ở mục Luyện thêm", "Vật lí 12 Bài 15 đến Bài 19: phần dạng và bài mẫu trong tệp bài tập chuyển sang trang Phương pháp; kế hoạch bài dạy trỏ tới đúng câu trong đề mới"]],
     ["227", "28/12/2026", ["Toán 11 Chương V (giới hạn, hàm số liên tục) và Chương VI (hàm số mũ, lôgarit): mỗi bài một Đề ôn đủ 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu dư vào Luyện thêm", "Chương V sửa một số đề và đáp án sai; trang Phương pháp thêm dạng cho Bài 15 và Bài 16; Chương VI thêm 2 câu tự luận mỗi bài"]],
     ["226", "28/12/2026", ["Toán 11 Chương IV (quan hệ song song trong không gian): mỗi bài một Đề ôn đủ 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu dư vào Luyện thêm", "Sửa lời giải và hình các câu hình học không gian; dạng và phương pháp xem ở trang Phương pháp"]],
     ["225", "28/12/2026", ["Toán 11 Chương II và III: mỗi bài có Đề ôn 1 đủ 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; câu còn lại ở phần Luyện thêm.", "Sửa 3 đáp án sai ở cấp số cộng, dãy số, cấp số nhân và viết lại hơn 80 lời giải; trang Phương pháp thêm dạng tìm công thức tổng quát, tính tổng, tính chất cấp số."]],

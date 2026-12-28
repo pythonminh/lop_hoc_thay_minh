@@ -1,0 +1,145 @@
+% Môn: Vật lý
+% Lớp: 12
+% Chương: Chương III. Từ trường
+% Bài: L12C3 Bài 16. Từ thông. Hiện tượng cảm ứng điện từ
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: chuyển từ phần dạng, bài mẫu trong tệp bài tập của bài
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Khái niệm, đơn vị và các yếu tố ảnh hưởng đến từ thông}
+\begin{phuongphap}
+\begin{itemize}
+\item Từ thông qua diện tích $S$ đặt trong từ trường đều: $\Phi=BS\cos\alpha$, với $\alpha=(\vec n,\vec B)$ là góc giữa pháp tuyến $\vec n$ của mặt $S$ và $\vec B$. Khung có $N$ vòng: $\Phi=NBS\cos\alpha$.
+\item Đơn vị: Vêbe (Wb); $1\,\text{Wb}=1\,\text{T}\cdot\text{m}^2$.
+\item $|\Phi|$ lớn nhất khi mặt khung vuông góc với đường sức ($\alpha=0$); $\Phi=0$ khi mặt khung song song với đường sức ($\alpha=90^\circ$).
+\item Từ thông thay đổi khi $B$, $S$ hoặc góc $\alpha$ thay đổi; khi đó trong mạch kín xuất hiện dòng điện cảm ứng.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Mặt phẳng khung dây hợp với đường sức từ góc $30^\circ$. Góc $\alpha$ dùng trong công thức $\Phi=BS\cos\alpha$ bằng bao nhiêu?
+
+\textit{Lời giải.} Pháp tuyến vuông góc với mặt khung nên $\alpha=90^\circ-30^\circ=60^\circ$, do đó $\Phi=BS\cos 60^\circ$. Chú ý phân biệt góc giữa \textbf{mặt khung} và góc giữa \textbf{pháp tuyến} với $\vec B$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Tính từ thông và độ biến thiên từ thông}
+\begin{phuongphap}
+\begin{itemize}
+\item Xác định $N$, $B$, $S$ (đổi $\text{cm}^2\to\text{m}^2$: nhân $10^{-4}$) và góc $\alpha$ giữa pháp tuyến với $\vec B$.
+\item Tính $\Phi=NBS\cos\alpha$. Hình vuông cạnh $a$: $S=a^2$; hình tròn bán kính $r$: $S=\pi r^2$.
+\item Độ biến thiên: $\Delta\Phi=\Phi_2-\Phi_1$. Lật ngược khung ($\alpha$ từ $0$ thành $180^\circ$): $|\Delta\Phi|=2NBS$.
+\item Biết $\Phi$ tìm đại lượng khác: $B=\dfrac{\Phi}{NS\cos\alpha}$, $\cos\alpha=\dfrac{\Phi}{NBS}$.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Khung dây phẳng diện tích $12\,\text{cm}^2$ đặt trong từ trường đều $B=5\cdot 10^{-2}\,\text{T}$, mặt phẳng khung hợp với đường sức góc $30^\circ$. Tính từ thông qua khung.
+
+\textit{Lời giải.} $\alpha=90^\circ-30^\circ=60^\circ$.
+
+$\Phi=BS\cos\alpha=5\cdot 10^{-2}\cdot 12\cdot 10^{-4}\cdot\cos 60^\circ=3\cdot 10^{-5}\,\text{Wb}$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Từ thông qua khung dây quay đều trong từ trường}
+\begin{phuongphap}
+\begin{itemize}
+\item Khung quay đều với tốc độ góc $\omega$ quanh trục vuông góc với $\vec B$: $\alpha=\omega t+\varphi$, nên $\Phi=NBS\cos(\omega t+\varphi)$.
+\item Từ thông cực đại $\Phi_0=NBS$; $\omega=2\pi n$ ($n$ vòng/s) $=\dfrac{2\pi n'}{60}$ ($n'$ vòng/phút).
+\item Pha ban đầu $\varphi$ lấy theo vị trí khung lúc $t=0$ (pháp tuyến cùng hướng $\vec B$ thì $\varphi=0$).
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Khung dây $500$ vòng, mỗi vòng $54\,\text{cm}^2$, quay đều $50$ vòng/s trong từ trường đều $B=0{,}2\,\text{T}$ vuông góc với trục quay. Tính từ thông cực đại.
+
+\textit{Lời giải.} $\Phi_0=NBS=500\cdot 0{,}2\cdot 54\cdot 10^{-4}=0{,}54\,\text{Wb}$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Hiện tượng cảm ứng điện từ – điều kiện xuất hiện dòng điện cảm ứng}
+\begin{phuongphap}
+\begin{itemize}
+\item Khi từ thông qua mạch kín \textbf{biến thiên} thì trong mạch xuất hiện dòng điện cảm ứng; dòng điện chỉ tồn tại trong thời gian từ thông biến thiên.
+\item Cách làm từ thông biến thiên: thay đổi $B$ (đưa nam châm lại gần/ra xa, đóng/ngắt dòng điện), thay đổi diện tích $S$, hoặc quay khung để đổi góc $\alpha$.
+\item Không có dòng cảm ứng khi: khung tịnh tiến trong từ trường đều; mặt khung luôn song song với đường sức; mạch hở.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Khung dây kín tịnh tiến trong một từ trường đều rộng, mặt khung luôn vuông góc với đường sức. Trong khung có dòng điện cảm ứng không?
+
+\textit{Lời giải.} $B$, $S$ và góc $\alpha$ đều không đổi nên $\Phi=BS$ không đổi: \textbf{không có} dòng điện cảm ứng.
+\end{vidumau}
+
+\subsubsection{Dạng 5. Định luật Lenz – xác định chiều dòng điện cảm ứng}
+\begin{phuongphap}
+\begin{itemize}
+\item \textbf{Định luật Lenz:} dòng điện cảm ứng có chiều sao cho từ trường do nó sinh ra \textbf{chống lại} sự biến thiên của từ thông qua mạch (hệ quả của định luật bảo toàn năng lượng).
+\item Các bước: (1) xác định chiều $\vec B$ của từ trường ngoài qua mạch; (2) xét $\Phi$ tăng hay giảm; (3) $\Phi$ tăng thì $\vec B_c$ ngược chiều $\vec B$, $\Phi$ giảm thì $\vec B_c$ cùng chiều $\vec B$; (4) dùng quy tắc nắm tay phải suy ra chiều dòng cảm ứng từ $\vec B_c$.
+\item Cách nhớ: nam châm lại gần thì mặt vòng dây đối diện là \textbf{cùng tên} (đẩy); ra xa thì \textbf{khác tên} (hút).
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Đưa cực Bắc của nam châm thẳng lại gần một vòng dây kín (nhìn từ phía nam châm). Xác định chiều dòng điện cảm ứng.
+
+\textit{Lời giải.} Từ trường của nam châm hướng từ cực Bắc vào vòng dây, nam châm lại gần nên $\Phi$ tăng. Dòng cảm ứng tạo $\vec B_c$ ngược chiều, tức mặt vòng dây đối diện nam châm là mặt Bắc. Theo quy tắc nắm tay phải, nhìn từ phía nam châm dòng điện chạy \textbf{ngược chiều kim đồng hồ}.
+\end{vidumau}
+
+\subsubsection{Dạng 6. Định luật Faraday – các câu hỏi định tính}
+\begin{phuongphap}
+\begin{itemize}
+\item Suất điện động cảm ứng tỉ lệ với \textbf{tốc độ biến thiên từ thông} qua mạch: $e_c=-N\dfrac{\Delta\Phi}{\Delta t}$ (dấu trừ thể hiện định luật Lenz).
+\item $e_c$ không phụ thuộc giá trị của $\Phi$ mà phụ thuộc $\Phi$ thay đổi nhanh hay chậm; từ thông không đổi thì $e_c=0$.
+\item Tương tác giữa mạch có dòng cảm ứng và nguồn gây ra nó luôn chống lại chuyển động tương đối (lại gần thì đẩy, ra xa thì hút).
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Đưa một nam châm lại gần cuộn dây lần lượt với tốc độ $v$ và $2v$ (cùng quãng đường). Lần nào kim điện kế lệch nhiều hơn?
+
+\textit{Lời giải.} Cùng độ biến thiên $\Delta\Phi$ nhưng lần thứ hai thời gian $\Delta t$ nhỏ hơn một nửa, nên $|e_c|=N\dfrac{|\Delta\Phi|}{\Delta t}$ lớn gấp đôi: kim lệch \textbf{nhiều hơn ở lần thứ hai}.
+\end{vidumau}
+
+\subsubsection{Dạng 7. Tính suất điện động cảm ứng và dòng điện cảm ứng}
+\begin{phuongphap}
+\begin{itemize}
+\item Tính $\Delta\Phi=N(B_2S_2\cos\alpha_2-B_1S_1\cos\alpha_1)$; thường chỉ một đại lượng thay đổi: $\Delta\Phi=NS\cos\alpha\cdot\Delta B$.
+\item Suất điện động: $|e_c|=\dfrac{|\Delta\Phi|}{\Delta t}$ (đã tính cả $N$). Từ trường biến đổi đều: $\dfrac{\Delta B}{\Delta t}$ là hằng số.
+\item Dòng điện cảm ứng $I_c=\dfrac{|e_c|}{R}$; điện lượng qua mạch $q=I_c\Delta t=\dfrac{|\Delta\Phi|}{R}$; công suất tỏa nhiệt $P=I_c^2R$.
+\item Điện trở dây: $R=\rho\dfrac{\ell}{S_d}$ với $\ell$ là tổng chiều dài dây.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Khung dây $1000$ vòng, mỗi vòng $20\,\text{cm}^2$, đặt vuông góc với từ trường đều. Trong $0{,}1\,\text{s}$, $B$ tăng đều từ $0$ đến $0{,}5\,\text{T}$. Tính suất điện động cảm ứng.
+
+\textit{Lời giải.} $|\Delta\Phi|=NS\,\Delta B=1000\cdot 20\cdot 10^{-4}\cdot 0{,}5=1\,\text{Wb}$.
+
+$|e_c|=\dfrac{|\Delta\Phi|}{\Delta t}=\dfrac{1}{0{,}1}=10\,\text{V}$.
+\end{vidumau}
+
+\subsubsection{Dạng 8. Đồ thị từ thông – suất điện động theo thời gian}
+\begin{phuongphap}
+\begin{itemize}
+\item Trên đồ thị $\Phi(t)$, suất điện động trong mỗi khoảng là $e_c=-\dfrac{\Delta\Phi}{\Delta t}$ (bằng trừ hệ số góc của đoạn thẳng).
+\item Đoạn nằm ngang ($\Phi$ không đổi): $e_c=0$. Đoạn dốc hơn thì $|e_c|$ lớn hơn. $\Phi$ tăng thì $e_c<0$, $\Phi$ giảm thì $e_c>0$ (theo quy ước dấu).
+\item Ngược lại, biết đồ thị $e_c(t)$ thì $\Delta\Phi$ bằng diện tích dưới đồ thị (lấy dấu ngược).
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Từ thông qua một khung dây tăng đều từ $0$ đến $0{,}6\,\text{Wb}$ trong $0{,}2\,\text{s}$ đầu, sau đó giữ không đổi. Tính $|e_c|$ trong từng giai đoạn.
+
+\textit{Lời giải.} Giai đoạn 1: $|e_c|=\dfrac{0{,}6}{0{,}2}=3\,\text{V}$. Giai đoạn 2: $\Phi$ không đổi nên $e_c=0$.
+\end{vidumau}
+
+\subsubsection{Dạng 9. Suất điện động cảm ứng trong thanh dẫn chuyển động và khung dây quay}
+\begin{phuongphap}
+\begin{itemize}
+\item \textbf{Thanh dẫn} dài $\ell$ chuyển động với vận tốc $\vec v$ vuông góc với $\vec B$: $|e_c|=B\ell v$ (nếu $\vec v$ hợp với $\vec B$ góc $\theta$: $|e_c|=B\ell v\sin\theta$). Chiều dòng điện xác định bằng định luật Lenz hoặc quy tắc bàn tay phải.
+\item Mạch kín điện trở $R$ (thanh có điện trở $r$): $I=\dfrac{B\ell v}{R+r}$; lực từ cản chuyển động $F=BI\ell$.
+\item \textbf{Thanh quay} quanh một đầu với tốc độ góc $\omega$: $|e_c|=\dfrac12 B\omega\ell^2$.
+\item \textbf{Khung quay đều}: $e=NBS\omega\sin(\omega t+\varphi)$, suất điện động cực đại $E_0=NBS\omega$.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Đoạn dây $MN$ dài $0{,}2\,\text{m}$ trượt sang phải với tốc độ $2\,\text{m/s}$ trên hai thanh ray, vuông góc với từ trường đều $B=1{,}2\,\text{T}$. Mạch kín có điện trở $R=0{,}48\,\Omega$. Tính dòng điện cảm ứng.
+
+\textit{Lời giải.} $|e_c|=B\ell v=1{,}2\cdot 0{,}2\cdot 2=0{,}48\,\text{V}$; $I=\dfrac{|e_c|}{R}=\dfrac{0{,}48}{0{,}48}=1\,\text{A}$.
+\end{vidumau}
+

@@ -1,0 +1,144 @@
+% Môn: Vật lý
+% Lớp: 12
+% Chương: Chương III. Từ trường
+% Bài: L12C3 Bài 18. Ứng dụng hiện tượng cảm ứng điện từ
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: chuyển từ phần dạng, bài mẫu trong tệp bài tập của bài
+
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Ứng dụng và đặc điểm của dòng điện xoay chiều}
+\begin{phuongphap}
+\begin{itemize}
+\item Dòng điện xoay chiều dễ tạo ra (máy phát), dễ \textbf{biến đổi điện áp} bằng máy biến áp nên thuận tiện truyền tải đi xa.
+\item Dùng trực tiếp cho thiết bị đốt nóng, chiếu sáng, động cơ; thiết bị điện tử, mạ điện, nạp acquy cần chỉnh lưu thành dòng một chiều.
+\item Tác dụng nhiệt, quang, từ như dòng không đổi; tác dụng hóa học (điện phân) không dùng được trực tiếp vì dòng đổi chiều liên tục.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Vì sao trong truyền tải điện năng đi xa người ta dùng dòng điện xoay chiều?
+
+\textit{Lời giải.} Dòng điện xoay chiều tăng, giảm điện áp dễ dàng bằng máy biến áp. Tăng điện áp khi truyền tải thì cường độ dòng điện giảm, hao phí $P_{hp}=I^2R$ giảm mạnh.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Quy tắc sử dụng điện an toàn}
+\begin{phuongphap}
+\begin{itemize}
+\item Không chạm vào vật mang điện, dây trần; ngắt cầu dao/aptomat trước khi sửa chữa; dùng dụng cụ cách điện.
+\item Lắp cầu chì, aptomat, thiết bị chống giật (RCD/ELCB), nối đất vỏ thiết bị kim loại.
+\item Không dùng thiết bị điện khi tay ướt; không để trẻ em chơi gần ổ điện; thường xuyên kiểm tra, bảo trì hệ thống điện.
+\item Dấu hiệu nguy hiểm: mùi khét, dây nóng bất thường, aptomat nhảy liên tục, tia lửa ở ổ cắm.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Khi phát hiện một người bị điện giật, việc đầu tiên cần làm là gì?
+
+\textit{Lời giải.} \textbf{Ngắt nguồn điện} (cầu dao, aptomat, rút phích cắm) hoặc dùng vật cách điện khô tách người bị nạn khỏi nguồn điện; không chạm tay trực tiếp vào người bị nạn.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Cấu tạo, nguyên tắc và vai trò của máy biến áp}
+\begin{phuongphap}
+\begin{itemize}
+\item Cấu tạo: lõi sắt (thép kĩ thuật điện ghép từ các lá mỏng cách điện) và hai cuộn dây: cuộn sơ cấp $N_1$ nối nguồn, cuộn thứ cấp $N_2$ nối tải.
+\item Nguyên tắc: dựa trên hiện tượng \textbf{cảm ứng điện từ}; chỉ biến đổi điện áp \textbf{xoay chiều}, \textbf{không làm thay đổi tần số}.
+\item $N_2>N_1$: máy tăng áp; $N_2<N_1$: máy hạ áp. Trong truyền tải: tăng áp ở nơi phát, hạ áp ở nơi tiêu thụ.
+\item Hao phí: tỏa nhiệt trên dây quấn và do dòng Foucault trong lõi.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Có thể dùng máy biến áp để tăng điện áp của một acquy $12\,\text{V}$ không? Vì sao?
+
+\textit{Lời giải.} \textbf{Không}. Dòng điện một chiều tạo từ thông không đổi trong lõi, nên cuộn thứ cấp không có suất điện động cảm ứng.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Công thức máy biến áp lí tưởng}
+\begin{phuongphap}
+\begin{itemize}
+\item Máy biến áp lí tưởng: $\dfrac{U_2}{U_1}=\dfrac{N_2}{N_1}=\dfrac{I_1}{I_2}$; công suất $P_1=P_2$ ($U_1I_1=U_2I_2$).
+\item Có hiệu suất $H$: $P_2=HP_1$.
+\item Suất điện động trong mỗi vòng dây như nhau: $\dfrac{U_1}{N_1}=\dfrac{U_2}{N_2}$ (số vôn trên một vòng). Từ thông cực đại qua mỗi vòng: $\Phi_0=\dfrac{U_2\sqrt2}{N_2\omega}$.
+\item Hai máy nối tiếp: nhân các tỉ số vòng dây.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Máy biến áp lí tưởng có $N_1=2400$ vòng, $N_2=800$ vòng, cuộn sơ cấp nối điện áp $U_1=210\,\text{V}$. Tính $U_2$; nếu $I_2=3\,\text{A}$ thì $I_1$ bằng bao nhiêu?
+
+\textit{Lời giải.} $U_2=U_1\dfrac{N_2}{N_1}=210\cdot\dfrac{800}{2400}=70\,\text{V}$; $I_1=I_2\dfrac{N_2}{N_1}=3\cdot\dfrac{1}{3}=1\,\text{A}$.
+\end{vidumau}
+
+\subsubsection{Dạng 5. Máy biến áp quấn thiếu, quấn ngược vòng và lõi nhiều nhánh}
+\begin{phuongphap}
+\begin{itemize}
+\item Quấn ngược $n$ vòng ở một cuộn: số vòng hiệu dụng giảm $2n$ (các vòng quấn ngược triệt tiêu số vòng quấn đúng).
+\item Quấn thiếu: đo tỉ số $\dfrac{U_2}{U_1}$ để suy ra số vòng thực, rồi tính số vòng cần quấn thêm.
+\item Lõi có nhiều nhánh đối xứng: từ thông do một cuộn tạo ra chia đều cho các nhánh còn lại, nên $\dfrac{U_2}{U_1}=\dfrac{N_2}{N_1}\cdot k$ với $k$ là phần từ thông qua nhánh kia.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Một máy biến áp dự định có $N_1=2N_2$ nhưng quấn ngược một số vòng ở cuộn thứ cấp. Đặt $U_1=200\,\text{V}$ thì đo được $U_2=80\,\text{V}$. Biết $N_2$ dự định là $100$ vòng, tìm số vòng quấn ngược.
+
+\textit{Lời giải.} $N_1=200$ vòng. Số vòng hiệu dụng thứ cấp: $N_2'=N_1\dfrac{U_2}{U_1}=200\cdot\dfrac{80}{200}=80$ vòng $=100-2n\Rightarrow n=10$ vòng.
+\end{vidumau}
+
+\subsubsection{Dạng 6. Nguyên tắc hoạt động của các thiết bị ứng dụng cảm ứng điện từ}
+\begin{phuongphap}
+\begin{itemize}
+\item \textbf{Đàn ghi-ta điện:} dây đàn thép bị từ hóa bởi nam châm của bộ cảm biến; dây dao động làm từ thông qua cuộn dây biến thiên, sinh suất điện động có cùng tần số với dây đàn, đưa ra bộ khuếch đại.
+\item \textbf{Bếp từ:} dòng điện xoay chiều tần số cao trong cuộn dây tạo từ trường biến thiên, sinh dòng Foucault làm nóng đáy nồi kim loại nhiễm từ; mặt bếp không tự nóng.
+\item \textbf{Sạc không dây:} hoạt động như máy biến áp, cuộn phát (đế sạc) và cuộn thu (điện thoại); hiệu suất giảm nhanh khi khoảng cách tăng hoặc lệch vị trí.
+\item Micro điện động, loa điện động, đầu đọc thẻ từ, NFC đều dựa trên cảm ứng điện từ.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Vì sao đặt nồi nhôm hoặc nồi thủy tinh lên bếp từ thì bếp không đun nóng được?
+
+\textit{Lời giải.} Bếp từ đun nóng nhờ dòng Foucault (và từ trễ) trong đáy nồi \textbf{nhiễm từ}. Nồi thủy tinh không dẫn điện; nồi nhôm có điện trở suất nhỏ, không nhiễm từ nên nhiệt tỏa ra rất ít. Phải dùng nồi đáy nhiễm từ (gang, thép, inox nhiễm từ).
+\end{vidumau}
+
+\subsubsection{Dạng 7. Bài toán định lượng về thiết bị cảm ứng điện từ}
+\begin{phuongphap}
+\begin{itemize}
+\item Hiệu suất: $H=\dfrac{Q_{\text{có ích}}}{A}=\dfrac{mc\Delta t}{Pt}$; thời gian đun $t=\dfrac{mc\Delta t}{HP}$.
+\item Suất điện động tự cảm: $|e_{tc}|=L\dfrac{\Delta i}{\Delta t}$; suất điện động cảm ứng $|e_c|=N\dfrac{\Delta\Phi}{\Delta t}$.
+\item Sạc không dây như máy biến áp: $\dfrac{U_2}{U_1}=\dfrac{N_2}{N_1}$; dung lượng pin $Q$ (mAh), thời gian sạc $t=\dfrac{Q}{I}$ (chia thêm hiệu suất).
+\item Mạch $LC$: $f=\dfrac{1}{2\pi\sqrt{LC}}$.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Bếp từ công suất $2000\,\text{W}$, hiệu suất $85\%$, đun $2\,\text{kg}$ nước từ $25^\circ\text{C}$ đến $100^\circ\text{C}$ ($c=4200\,\text{J/(kg·K)}$). Tính thời gian đun.
+
+\textit{Lời giải.} $Q=mc\Delta t=2\cdot 4200\cdot 75=630\,000\,\text{J}$.
+
+$t=\dfrac{Q}{HP}=\dfrac{630\,000}{0{,}85\cdot 2000}\approx 371\,\text{s}\approx 6{,}2$ phút.
+\end{vidumau}
+
+\subsubsection{Dạng 8. Bản chất và đặc điểm của dòng điện Foucault}
+\begin{phuongphap}
+\begin{itemize}
+\item Dòng Foucault là dòng điện cảm ứng sinh ra trong \textbf{khối vật dẫn} khi vật chuyển động trong từ trường hoặc đặt trong từ trường biến thiên.
+\item Theo định luật Lenz, dòng Foucault luôn \textbf{cản trở} chuyển động của khối vật dẫn (tạo lực hãm) và gây \textbf{tỏa nhiệt} (tác dụng nhiệt).
+\item Ví dụ: tấm đồng dao động giữa hai cực nam châm nhanh chóng dừng lại; nếu xẻ rãnh tấm kim loại thì dòng Foucault giảm, tấm dao động lâu hơn.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Một tấm đồng dao động như con lắc đi qua giữa hai cực nam châm chữ U. Hiện tượng gì xảy ra? Vì sao?
+
+\textit{Lời giải.} Tấm đồng \textbf{nhanh chóng dừng lại}: khi tấm chuyển động, từ thông qua nó biến thiên, sinh dòng Foucault; theo định luật Lenz lực từ tác dụng lên dòng này cản trở chuyển động, cơ năng chuyển thành nhiệt.
+\end{vidumau}
+
+\subsubsection{Dạng 9. Ứng dụng và tác hại của dòng điện Foucault}
+\begin{phuongphap}
+\begin{itemize}
+\item \textbf{Ứng dụng:} phanh điện từ (ô tô hạng nặng, tàu điện), bếp từ, lò cảm ứng nấu chảy kim loại (lò trung tần), công tơ điện, máy phân loại đồng xu, làm tắt dần dao động kim đồng hồ đo điện.
+\item \textbf{Tác hại:} làm nóng lõi máy biến áp, động cơ, máy phát điện, gây hao phí điện năng.
+\item \textbf{Cách giảm:} lõi sắt ghép từ nhiều lá thép mỏng sơn cách điện, đặt song song với đường sức từ (tăng điện trở với dòng Foucault).
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Bài mẫu.} Vì sao lõi máy biến áp không làm bằng một khối sắt đặc mà ghép từ nhiều lá thép mỏng cách điện?
+
+\textit{Lời giải.} Từ thông biến thiên trong lõi sinh dòng Foucault gây tỏa nhiệt, hao phí. Ghép các lá mỏng cách điện làm \textbf{tăng điện trở} đối với dòng Foucault, nên dòng này và hao phí giảm mạnh.
+\end{vidumau}
+

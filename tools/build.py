@@ -100,6 +100,8 @@ def describe(path, text):
         elif name == "khgd": kind, title = "kh", "Kế hoạch giáo dục"
         elif name == "khdh": kind, title = "kh", "Kế hoạch dạy học"
         elif re.fullmatch(r"de\d*", name, re.I): kind, title = "de", "Bài tập" + (" " + name[2:] if name[2:] else "")
+        elif re.fullmatch(r"de-on-\d+", name): kind, title = "de", "Đề ôn " + name[6:]
+        elif re.fullmatch(r"luyen-them(-\d+)?", name): kind, title = "de", "Luyện thêm" + (" " + name[11:] if name[11:] else "")
         elif name.startswith("dang-"):
             kind = "dang"
             m = re.search(r"^%\s*Bài:.*·\s*(.+)$", text, re.M)
