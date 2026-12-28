@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["235", "28/12/2026", ["Vật lí 12 Chương III, IV: bỏ mục Theo dạng vì chỉ là bản chép lại câu của Đề ôn và Luyện thêm; luyện theo dạng ở trang Phương pháp, nút Luyện dạng này mở đúng các câu của dạng đó trong Đề ôn"]],
     ["234", "28/12/2026", ["Trang Phương pháp: nút Luyện dạng này không còn liệt kê cùng một câu hai lần (ở Đề ôn và ở Theo dạng); bài nào có mục Theo dạng thì nút trỏ thẳng tới Theo dạng, số câu luyện đếm đúng"]],
     ["233", "28/12/2026", ["ADMIN › Quản lí VIP: mỗi học sinh hiện môn đăng ký, khối và số lần đổi máy (kể cả 0 lần); nút 📚 Môn/Khối để ghi, lọc theo môn và khối"]],
     ["232", "28/12/2026", ["Vật lí 12 Chương III (Từ trường) và Chương IV (Vật lí hạt nhân): mỗi bài có mục Theo dạng như các chương khác, câu xếp theo dạng bài", "Chương IV: gán dạng cho gần 400 câu trước đây chưa ghi dạng, nút Luyện dạng này ở trang Phương pháp đếm đủ câu hơn"]],
