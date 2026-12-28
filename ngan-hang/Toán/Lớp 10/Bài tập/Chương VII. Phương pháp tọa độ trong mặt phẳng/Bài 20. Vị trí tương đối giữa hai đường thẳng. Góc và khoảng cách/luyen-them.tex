@@ -1,0 +1,477 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VII. Phương pháp tọa độ trong mặt phẳng
+% Bài: Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách
+% Số câu: 18
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Xét vị trí tương đối của hai đường thẳng}
+% ID: T10C7B20-LT001-TN
+%[0H9V3-3]
+Với giá trị nào của $m$ thì ba đường thẳng $d_1 \colon 3 x-4 y+15=0$, $d_2 \colon 5 x+2 y-1=0$ và $d_3 \colon m x-4 y+15=0$ đồng quy?
+\choice
+{$ m=-5 $}
+{$ m=5 $}
+{\True $ m=3 $}
+{$ m=-3 $}
+\loigiai{
+Xét hệ phương trình tọa độ giao điểm của $ (d_1) $ và $ (d_2) $
+$$
+\heva{&3 x - 4 y + 1 5 = 0 \\&5 x+2 y-1=0}
+\Leftrightarrow
+\heva{&x=-1 \\&y=3.}
+$$
+Suy ra giao điểm của $ (d_1) $ và $ (d_2) $ là $ A(-1 ; 3) $.
+Để $ (d_1) $, $ (d_2) $ và $ (d_3) $ đồng quy thì
+$$
+A \in (d_3)
+\Leftrightarrow
+-m-12+15=0
+\Leftrightarrow
+m=3
+$$
+Vậy $ m=3 $ thỏa yêu cầu bài toán.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Xét vị trí tương đối của hai đường thẳng}
+% ID: T10C7B20-LT002-TN
+%[0H9H3-3]
+Với giá trị nào của $m$ thì hai đường thẳng $\left(\Delta_1\right)\colon 3 x+4 y-1=0$ và $\left(\Delta_2\right)\colon(2 m-1) x+m^2 y+1=0$ trùng nhau?
+\choice
+{$m=2$}
+{mọi $m$}
+{\True không có $m$}
+{$m= \pm 1$}
+\loigiai{
+Để $ \Delta_1 $ trùng $ \Delta_2 $ thì
+$$
+\dfrac{2m-1}{3} = \dfrac{m^2}{4} = \dfrac{1}{-1}
+\Leftrightarrow
+\heva{&-2m+1=3 \\&-m^2=4 \quad (\text{vô lý vì $ m^2 \ge 0 $})}
+\Leftrightarrow
+m \in \varnothing.
+$$
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Xét vị trí tương đối của hai đường thẳng}
+% ID: T10C7B20-LT003-TN
+%[0H9H3-3]
+Xét vị trí tương đối của hai đường thẳng $d_1 \colon x-2 y+1=0$ và $d_2 \colon -3 x+6 y-10=0$.
+\choice
+{Trùng nhau}
+{\True Song song}
+{Vuông góc với nhau}
+{Cắt nhau nhưng không vuông góc nhau}
+\loigiai{
+Ta thấy $ \dfrac{1}{-3}=\dfrac{-2}{6} \neq \dfrac{1}{-10} $ nên $ d_1 \parallel d_2 $.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Xét vị trí tương đối của hai đường thẳng}
+% ID: T10C7B20-LT004-TN
+%[0H9H3-3]
+Xét vị trí tương đối của hai đường thẳng $d_1 \colon 3 x-2 y-6=0$ và $d_2 \colon 6 x-2 y-8=0$.
+\choice
+{Trùng nhau}
+{Song song}
+{Vuông góc với nhau}
+{\True Cắt nhau nhưng không vuông góc nhau}
+\loigiai{
+Đường thẳng $ d_1 \colon 3 x-2 y-6=0 $ có một vectơ pháp tuyến $ \overrightarrow{n}_1=(3 ;-2) $.
+\\
+Đường thẳng $ d_2 \colon 6 x-2 y-8=0 $ có một vectơ pháp tuyến $ \overrightarrow{n}_2=(6 ;-2) $.
+\\
+Ta thấy
+$$
+\heva{&\dfrac{3}{6} \neq \dfrac{-2}{-2}
+\\&\overrightarrow{n}_1 \cdot \overrightarrow{n}_2 \neq 0.}
+$$
+Suy ra $ d_1 $ và $ d_2 $ cắt nhau nhưng không vuông góc.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Xét vị trí tương đối của hai đường thẳng}
+% ID: T10C7B20-LT005-TN
+%[0H9H3-3]
+Xét vị trí tương đối của hai đường thẳng $d_1 \colon \heva{&x=-3+4 t \\ &y=2-6 t}$ và $d_2 \colon \heva{&x=1-2 t' \\ &y=4+3 t'.}$
+\choice
+{Trùng nhau}
+{\True Song song}
+{Vuông góc với nhau}
+{Cắt nhau nhưng không vuông góc nhau}
+\loigiai{
+Đường thẳng $d_1 \colon \heva{&x=-3+4 t \\ &y=2-6 t}$ có một vectơ chỉ phương $ \overrightarrow{u}_1=(2 ;-3) $ và đi qua điểm $ A(-3 ; 2) $.
+\\
+Đường thẳng $d_2 \colon \heva{&x=1-2 t' \\&y=4+3 t'}$ có một vectơ chỉ phương $ \overrightarrow{u}_2=(-2 ;3) $.
+\\
+Ta thấy
+$$
+\heva{&\dfrac{2}{-2}=\dfrac{-3}{3} \\
+&A \notin d_2.}
+$$
+Suy ra hai đường $ d_1 $ và $ d_2 $ song song với nhau.
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Tính góc giữa hai đường thẳng}
+% ID: T10C7B20-LT006-TN
+%[0H9H3-3]
+Cho hai đường thẳng $\left(d_1\right) \colon m x+y=m+1$, $\left(d_2\right) \colon x+m y=2$ cắt nhau khi và chỉ khi
+\choice
+{$m \neq 2$}
+{\True $m \neq \pm 1$}
+{$m \neq 1$}
+{$m \neq-1$}
+\loigiai{
+Ta có
+$$
+\left(d_1\right) \cap \left(d_2\right)
+\Leftrightarrow
+\heva{&m x+y=m+1 &(1) \\ &x+m y=2 &(2)} \quad \text{có một nghiệm.}
+$$
+Thay $(2)$ vào $(1) \Rightarrow m(2-m y)+y=m+1 \Leftrightarrow\left(1-m^2\right) y=1-m(*)$.
+\\
+Hệ phương trình có một nghiệm $\Leftrightarrow(*)$ có một nghiệm
+$\Leftrightarrow
+1-m^2 \neq 0
+\Leftrightarrow m \neq \pm 1$ (với $m=-1$ thì $(*)$ thành $0y=2$, vô nghiệm).
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Tính góc giữa hai đường thẳng}
+% ID: T10C7B20-LT007-TN
+%[0H9H3-3]
+Hai đường thẳng $\left(d_1\right) \colon \heva{&x=-2+5 t \\ &y=2 t}$ và $\left(d_2\right) \colon 4 x+3 y-18=0$ cắt nhau tại điểm có tọa độ
+\choice
+{\True $(2 ; 3)$}
+{$(3 ; 2)$}
+{$(1 ; 2)$}
+{$(2 ; 1)$}
+\loigiai{
+Ta có
+$$
+\left(d_1\right) \colon \heva{&x=-2+5 t \\&y=2 t}
+\Rightarrow
+\left(d_1\right) \colon 2 x-5 y+4=0
+$$
+Gọi $ M $ là giao điểm của $ (d_1) $ và $ (d_2) $ nên tọa độ $ M $ là nghiệm của hệ phương trình
+$$
+\heva{&2 x-5 y+4=0 \\ &4 x+3 y-18=0}
+\Leftrightarrow
+\heva{&x=2 \\ &y=3.}
+$$
+Vậy $ M(2;3) $.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Tính góc giữa hai đường thẳng}
+% ID: T10C7B20-LT008-TN
+%[0H9H3-3]
+Tính góc giữa hai đường thẳng $\Delta \colon x-\sqrt{3} y+2=0$ và $\Delta' \colon x+\sqrt{3} y-1=0$.
+\choice
+{$90^{\circ}$}
+{$120^{\circ}$}
+{\True $60^{\circ}$}
+{$30^{\circ}$}
+\loigiai{
+Đường thẳng $\Delta$ có vectơ pháp tuyến $\overrightarrow{n}=(1 ;-\sqrt{3})$.
+\\
+Đường thẳng $\Delta'$ có vectơ pháp tuyến $\overrightarrow{n'}=(1 ; \sqrt{3})$.
+\\
+Gọi $\alpha$ là góc giữa hai đường thẳng $\Delta$, $\Delta' $. Ta có
+$$
+\cos \alpha
+=\left|\cos \left(\overrightarrow{n}, \overrightarrow{n}'\right)\right|
+=\dfrac{|1-3|}{\sqrt{1+3} \cdot \sqrt{1+3}}=\dfrac{1}{2}
+\Rightarrow \alpha=60^{\circ}
+$$
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Tính góc giữa hai đường thẳng}
+% ID: T10C7B20-LT009-TN
+%[0H9H3-3]
+Cho hai đường thẳng $\left(d_1\right)\colon m x+y=m+1$, $\left(d_2\right)\colon x+m y=2$ song song nhau khi và chỉ khi
+\choice
+{$m=2$}
+{$m= \pm 1$}
+{$m=1$}
+{\True $m=-1$}
+\loigiai{
+Hai đường thẳng $\left(d_1\right)\colon m x+y=m+1$, $\left(d_2\right)\colon x+m y=2$ lần lượt nhận $ \overrightarrow{n}_1=(m;1) $ và $ \overrightarrow{n}_2=(1;m) $ làm vectơ pháp tuyến.\\
+Để hai đường thẳng này song song với nhau thì
+$$
+\heva{&m^2=1 \\ &m^2+m \neq 2}
+\Leftrightarrow
+\heva{&\hoac{&m=1 \\ &m=-1} \\&\heva{&m \neq 1 \\ &m \neq-2}}
+\Leftrightarrow
+m=-1.
+$$
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Tính góc giữa hai đường thẳng}
+% ID: T10C7B20-LT010-TN
+%[0H9H3-3]
+Góc giữa hai đường thẳng $a \colon \sqrt{3} x-y+7=0$ và $b\colon x-\sqrt{3} y-1=0$ là
+\choice
+{\True $30^{\circ}$}
+{$90^{\circ}$}
+{$60^{\circ}$}
+{$45^{\circ}$}
+\loigiai{
+Đường thẳng $a$ có vectơ pháp tuyến là $\overrightarrow{n_1}=(\sqrt{3} ;-1)$;
+\\
+Đường thẳng $b$ có vectơ pháp tuyến là $\overrightarrow{n_2}=(1 ;-\sqrt{3})$.
+\\
+Áp dụng công thức tính góc giữa hai đường thẳng, ta có
+$$
+\cos (a, b)
+=\dfrac{\left|\overrightarrow{n_1} \cdot \overrightarrow{n_2}\right|}{\left|\overrightarrow{n_1}\right| \cdot \left|\overrightarrow{n_2}\right|}
+=\dfrac{\left|1 \cdot \sqrt{3}+(-1)(-\sqrt{3})\right|}{2 \cdot 2}
+=\dfrac{\sqrt{3}}{2}.
+$$
+Suy ra góc giữa hai đường thẳng bằng $30^{\circ}$.
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Tính góc giữa hai đường thẳng}
+% ID: T10C7B20-LT011-TN
+%[0H9H3-3]
+Tìm côsin góc giữa hai đường thẳng $\Delta_1\colon 2 x+y-1=0$ và $\Delta_2\colon\heva{&x=2+t \\ &y=1-t.}$
+\choice
+{$\dfrac{\sqrt{10}}{10}$}
+{$\dfrac{3}{10}$}
+{$\dfrac{3}{5}$}
+{\True $\dfrac{3 \sqrt{10}}{10}$}
+\loigiai{
+Véctơ pháp tuyến của đường thẳng $\Delta_1$ là $\overrightarrow{n}=(2 ; 1)$ nên véctơ chỉ phương $\overrightarrow{u}=(1 ;-2)$.
+\\
+Véctơ chỉ phương của đường thẳng $\Delta_2$ là $\overrightarrow{u'}=(1 ;-1)$.
+\\
+Khi đó
+$$
+\cos \left(\Delta_1 ; \Delta_2\right)
+=\left|\cos \left(\overrightarrow{u} ; \overrightarrow{u'}\right)\right|
+=\dfrac{\left|\overrightarrow{u} \cdot \overrightarrow{u'}\right|}{|\overrightarrow{u}| \cdot\left|\overrightarrow{u'}\right|}
+=\dfrac{3}{\sqrt{5} \cdot \sqrt{2}}
+=\dfrac{3 \sqrt{10}}{10}.
+$$
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Tính góc giữa hai đường thẳng}
+% ID: T10C7B20-LT012-TN
+%[0H9H3-3]
+Trong mặt phẳng với hệ tọa độ $O x y$, cho hai đường thẳng có phương trình   $d_1 \colon m x+(m-1) y+2 m=0$ và $d_2 \colon 2 x+y-1=0$. Nếu $d_1$ song song $d_2$ thì
+\choice
+{\True $m=2$}
+{$m=-1$}
+{$m=-2$}
+{$m=1$}
+\loigiai{
+Để $d_1 \colon m x+(m-1) y+2 m=0$ và $d_2 \colon 2 x+y-1=0$ song song với nhau thì
+$$
+\dfrac{m}{2}=\dfrac{m-1}{1} \neq \dfrac{2 m}{-1}
+\Leftrightarrow
+\heva{&-1 \neq 2 \\&m=2 m-2}
+\Leftrightarrow
+m=2.
+$$
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Tính góc giữa hai đường thẳng}
+% ID: T10C7B20-LT013-TLN
+%[0H9H3-3]
+Tìm $m$ để hai đường thẳng $\Delta_1\colon\heva{&x=8+(m+1) t \\ &y=10-t}$ và $\Delta_2\colon m x+6 y-76=0$ song song với nhau.
+\shortans{ -3 }
+\loigiai{
+Hai đường thẳng $\Delta_1$, $\Delta_2$ có cặp vectơ pháp tuyến $\overrightarrow{n}_1=(1 ; m+1)$, $\overrightarrow{n}_2=(m ; 6)$.
+\\
+Điều kiện cần để $\Delta_1, \Delta_2$ song song nhau là $\overrightarrow{n}_1$, $\overrightarrow{n}_2$ cùng phương
+$
+\Leftrightarrow 1\cdot6=(m+1) m
+\Leftrightarrow m^2+m-6=0
+\Leftrightarrow \hoac{&m=2 \\&m=-3.}
+$
+\begin{itemize}
+\item Với $m=2$ thì $\Delta_2\colon 2 x+6 y-76=0 \Leftrightarrow x+3 y-38=0$.
+\\
+Ta có $A(8 ; 10) \in \Delta_1$, $A \in \Delta_2$ nên loại $m=2$.
+
+\item Với $m=-3$ thì $\Delta_2\colon-3 x+6 y-76=0$.
+\\
+Ta có $A(8 ; 10) \in \Delta_1$, $A \notin \Delta_2$ nên $m=-3$ thoả mãn.
+\end{itemize}
+Vậy với $m=-3$ thì $\Delta_1$, $\Delta_2$ song song nhau.
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Tính khoảng cách từ điểm đến đường thẳng và ứng dụng}
+% ID: T10C7B20-LT014-TLN
+%[0H9V3-3]
+Cho các đường thẳng $d_1 \colon x+y+3=0$, $d_2 \colon x-y-4=0$ và $d_3 \colon x-2 y=0$. Gọi điểm $M$ trên $d_3$ sao cho khoảng cách từ $M$ đến $d_1$ bằng hai lần khoảng cách từ $M$ đến $d_2$. Có bao nhiêu điểm $ M $ thỏa mãn yêu cầu này?
+\shortans{ 2 }
+\loigiai{
+Ta có điểm $M$ thuộc đường thẳng $d_3$ khi và chỉ khi $M(2 t ; t)$ với $t$ là tham số.
+\\
+Khoảng cách từ $M$ tới $d_1$ bằng hai lần khoảng cách từ $M$ tới $d_2$ nên
+$$
+\dfrac{|2 t+t+3|}{\sqrt{1^2+1^2}}
+=2 \cdot \dfrac{|2 t-t-4|}{\sqrt{1^2+(-1)^2}}
+\Leftrightarrow |3 t+3|=|2 t-8|
+\Leftrightarrow
+\hoac{&t=1 \\&t=-11}
+$$
+Vậy $M(2 ; 1)$ hoặc $M(-22 ;-11)$. Ta tìm được $ 2 $ điểm $ M $ thỏa yêu cầu bài toán.
+}
+\end{ex}
+
+\subsection{Tự luận}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Xét vị trí tương đối của hai đường thẳng}
+% ID: T10C7B20-LT015-TL
+%[0H9V3-3]
+Có bao nhiêu giá trị của tham số $m$ để hai đường thẳng $\Delta_1: 3 x+4 y-1=0$ và   $\Delta_2:(2 m-1) x+m^2 y+1=0$ trùng nhau?
+\loigiai{
+$\Delta_1$, $\Delta_2$ có hai vectơ pháp tuyến là $\overrightarrow{n}_1=(3 ; 4)$, $\overrightarrow{n}_2=\left(2 m-1 ; m^2\right)$.
+\\
+Điều kiện cần: $\Delta_1, \Delta_2$ trùng nhau suy ra hai vectơ $\overrightarrow{n}_1$, $\overrightarrow{n}_2$ cùng phương, suy ra
+$$
+3 m^2=4 \cdot(2 m-1)
+\Leftrightarrow 3 m^2-8 m+4=0
+\Leftrightarrow \hoac{&m=2 \\&m=\dfrac{2}{3}.}
+$$
+\begin{itemize}
+\item Với $m=2$ thì $\Delta_2\colon 3 x+4 y+1=0$.
+\\
+Ta thấy $A(-1 ; 1) \in \Delta_1$ mà $A \notin \Delta_2$ nên $\Delta_1$, $\Delta_2$ không trùng nhau (loại $m=2$).
+
+\item Với $m=\dfrac{2}{3}$ thì $\Delta_2\colon \dfrac{1}{3} x+\dfrac{4}{9} y+1=0$.
+\\
+Ta thấy $A(-1 ; 1) \in \Delta_1$ mà $A \notin \Delta_2$ nên $\Delta_1$, $\Delta_2$ không trùng nhau (loại $m=\dfrac{2}{3}$).
+\end{itemize}
+Vậy không có giá trị $m$ nào thỏa mãn đề bài.
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Tính góc giữa hai đường thẳng}
+% ID: T10C7B20-LT016-TL
+%[0H9H3-3]
+Định $m$ để hai đường thẳng $\Delta_1 \colon 2 x-3 y+4=0$ và $\Delta_2 \colon \heva{&x=2-3 t \\ &y=1-4 m t}$ vuông góc với nhau.
+\loigiai{
+$\Delta_1$, $\Delta_2$ có hai vectơ pháp tuyến là $\overrightarrow{n}_1=(2 ;-3)$, $\overrightarrow{n}_2=(4 m ;-3)$.
+\\
+Ta có
+$$
+\Delta_1 \perp \Delta_2
+\Leftrightarrow
+\overrightarrow{n}_1 \cdot \overrightarrow{n}_2=0
+\Leftrightarrow
+2 \cdot 4 m+(-3) \cdot(-3)=0
+\Leftrightarrow m=-\frac{9}{8}.
+$$
+}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Tính góc giữa hai đường thẳng}
+% ID: T10C7B20-LT017-TL
+%[0H9V3-3]
+Cho tam giác $A B C$ có phương trình đường thẳng chứa các cạnh $A B$, $A C$, $B C$ lần lượt là $x+2 y-1=0$; $x+y+2=0$; $2 x+3 y-5=0$. Tính diện tích tam giác $A B C$.
+\loigiai{
+Tọa độ của điểm $A$ là nghiệm của hệ phương trình
+$$
+\heva{&x+2 y-1=0 \\ &x+y+2=0}
+\Leftrightarrow
+\heva{&x=-5 \\ &y=3.}
+$$
+Suy ra điểm $A$ có tọa độ là $(-5 ; 3)$.
+\\
+Gọi $A H$ là đường cao kẻ từ $A$ của tam giác $A B C$ $(H \in B C)$. Ta có
+$$
+A H=d(A, B C)
+=\dfrac{|2 \cdot(-5)+3 \cdot 3-5|}{\sqrt{2^2+3^2}}
+=\dfrac{6 \sqrt{13}}{13} .
+$$
+Từ các phương trình đường thẳng chứa các cạnh của tam giác $A B C$ ta tính được tọa độ của điểm $B$ và điểm $C$ lần lượt là $(7 ;-3)$, $(-11 ; 9)$.
+\\
+Do đó, độ dài đoạn thẳng $B C$ là $6 \sqrt{13}$.
+\\
+Diện tích tam giác $ ABC $ bằng
+$$
+\dfrac{1}{2} \cdot \dfrac{6 \sqrt{13}}{13} \cdot 6 \sqrt{13}=18.
+$$
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Tính góc giữa hai đường thẳng}
+% ID: T10C7B20-LT018-TL
+%[0H9V3-3]
+Tính góc giữa các cặp đường thẳng sau
+\begin{enumerate}
+\item $d_1\colon 2 x+2 \sqrt{3} y+\sqrt{5}=0$, $d_2\colon y-\sqrt{6}=0$;
+\item $\Delta_1\colon\heva{&x=4+2 t \\ &y=1-3 t}$ và $\Delta_2\colon 3 x+2 y-14=0$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}
+\item Hai đường thẳng $d_1$, $d_2$ có cặp vectơ pháp tuyến $\overrightarrow{n}_1=(2 ; 2 \sqrt{3})$, $\overrightarrow{n}_2=(0 ; 1)$.
+\\
+Vì vậy
+$$
+\cos \left(d_1, d_2\right)
+=\dfrac{\left|\overrightarrow{n}_1 \cdot \overrightarrow{n}_2\right|}{\left|\overrightarrow{n}_1\right| \cdot\left|\overrightarrow{n}_2\right|}
+=\dfrac{|2\cdot0+2 \sqrt{3} \cdot 1|}{\sqrt{4+12} \cdot \sqrt{0+1}}
+=\dfrac{\sqrt{3}}{2}.
+$$
+Suy ra $\left(d_1, d_2\right)=30^{\circ}$.
+
+\item $\Delta_1$ có vectơ chỉ phương $\overrightarrow{u}_1=(2 ;-3)$ nên có một vectơ pháp tuyến $\overrightarrow{n}_1=(3 ; 2)$;	\\
+$\Delta_2$ có một vectơ pháp tuyến $\overrightarrow{n}_2=(3 ; 2)$.\\
+Ta có $3 \cdot 2=2 \cdot 3$ nên hai vectơ pháp tuyến này cùng phương nhau.\\
+Mặt khác, điểm $A(4 ; 1) \in \Delta_1$ và $A \in \Delta_2$.\\
+Vậy $\Delta_1$, $\Delta_2$ trùng nhau nên góc giữa chúng bằng $0^{\circ}$.
+\end{enumerate}
+}
+\end{ex}
