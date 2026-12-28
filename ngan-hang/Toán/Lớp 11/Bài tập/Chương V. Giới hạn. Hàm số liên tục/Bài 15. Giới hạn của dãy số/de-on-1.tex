@@ -1,0 +1,427 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 15. Giới hạn của dãy số
+% Số câu: 24
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Giới hạn vô cực của dãy số}
+% ID: T11C5B15-ON1001-TN
+% Mức: NB
+Giới hạn $\lim\left(2n^{2}-n+1\right)$ bằng
+\choice
+{$-\infty$}
+{2}
+{$-2$}
+{\True $+\infty$}
+\loigiai{
+Ta có $\lim\left(2n^{2}-n+1\right)=\lim n^{2}\left(2-\dfrac{1}{n}+\dfrac{1}{n^{2}}\right)=+\infty$.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Giới hạn dãy số chứa luỹ thừa bậc n}
+% ID: T11C5B15-ON1002-TN
+% Mức: NB
+Giới hạn $\lim\dfrac{4\cdot3^{n}+7^{n+1}}{2\cdot5^{n}+7^{n}}$ là
+\choice
+{4}
+{2}
+{\True 7}
+{$-6$}
+\loigiai{
+Ta có $\lim\dfrac{4\cdot3^{n}+7^{n+1}}{2\cdot5^{n}+7^{n}}=\lim\dfrac{4\cdot\left(\dfrac{3}{7}\right)^{n}+7}{2\cdot\left(\dfrac{5}{7}\right)^{n}+1}=\dfrac{7}{1}=7$.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Chứng minh dãy số có giới hạn 0}
+% ID: T11C5B15-ON1003-TN
+% Mức: NB
+Trong các dãy số sau, dãy số nào có giới hạn 0?
+\choice
+{$u_{n}=\left(-\dfrac{3}{2}\right)^{n}$}
+{$u_{n}=\left(-\sqrt{2}\right)^{n}$}
+{\True $u_{n}=\left(\dfrac{4}{2+\sqrt{5}}\right)^{n}$}
+{$u_{n}=\left(-\dfrac{2+\sqrt{5}}{4}\right)^{n}$}
+\loigiai{
+Ta có $\left|\dfrac{4}{2+\sqrt{5}}\right|<1$ nên $\lim\left(\dfrac{4}{2+\sqrt{5}}\right)^{n}=0$.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Giới hạn vô cực của dãy số}
+% ID: T11C5B15-ON1004-TN
+% Mức: NB
+Khẳng định nào sau đây sai?
+\choice
+{$\lim\dfrac{3}{n+1}=0$}
+{\True $\lim(-2)^{n}=+\infty$}
+{$\lim\left(\sqrt{n^{2}+2n+3}-n\right)=1$}
+{$\lim\dfrac{1}{2^{n}}=0$}
+\loigiai{
+Dãy số $(-2)^n$ có các số hạng đổi dấu liên tiếp và trị tuyệt đối tăng vô hạn nên không có giới hạn. Khẳng định $\lim(-2)^n=+\infty$ là sai.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Giới hạn hữu hạn của dãy số}
+% ID: T11C5B15-ON1005-TN
+% Mức: NB
+Cho cấp số cộng $\left(u_{n}\right)$ có số hạng đầu $u_{1}=2$ và công sai $d=3$. Giá trị $\lim\dfrac{n}{u_{n}}$ bằng
+\choice
+{2}
+{$\dfrac{1}{2}$}
+{3}
+{\True $\dfrac{1}{3}$}
+\loigiai{
+$u_n=2+3(n-1)=3n-1$.
+
+$\lim\dfrac{n}{u_n}=\lim\dfrac{n}{3n-1}=\dfrac13$.
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Giới hạn hữu hạn của dãy số}
+% ID: T11C5B15-ON1006-TN
+% Mức: NB
+Giới hạn $\lim\dfrac{n+1}{n^{2}+2}$ bằng
+\choice
+{2}
+{$\dfrac{1}{2}$}
+{\True 0}
+{$\dfrac{1}{6}$}
+\loigiai{
+Ta có $\lim\dfrac{n+1}{n^{2}+2}=\lim\dfrac{\dfrac{1}{n}+\dfrac{1}{n^{2}}}{1+\dfrac{2}{n^{2}}}=\dfrac{0}{1}=0$.
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Bài toán thực tế về giới hạn của dãy số}
+% ID: T11C5B15-ON1007-TN
+% Mức: TH
+Một cột trang trí gồm các khối cầu xếp chồng lên nhau theo phương thẳng đứng. Biết rằng mỗi khối cầu có bán kính gấp đôi bán kính của khối cầu nằm ngay trên nó và bán kính khối cầu dưới cùng là $50\ \mathrm{cm}$. Mệnh đề nào sau đây là đúng?
+\choice
+{Chiều cao của cột không quá $1{,}5$ mét}
+{Có thể xếp để chiều cao của cột đúng bằng $2$ mét}
+{\True Chiều cao của cột luôn nhỏ hơn $2$ mét}
+{Cột có thể đạt được chiều cao tùy ý}
+\loigiai{
+Đường kính các khối cầu tính từ dưới lên là $100$; $50$; $25$; … (cm), lập thành cấp số nhân có $u_1=100$, $q=\dfrac12$.
+
+Với $n$ khối cầu, chiều cao của cột là $\dfrac{100\left(1-\left(\frac12\right)^n\right)}{1-\dfrac12}=200\left(1-\dfrac1{2^n}\right)<200$ (cm) $=2$ (m).
+
+Với $3$ khối cầu, chiều cao đã là $175$ cm $>1{,}5$ m.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Tổng của cấp số nhân lùi vô hạn}
+% ID: T11C5B15-ON1008-TN
+% Mức: TH
+Tổng $S=5-\sqrt{5}+1-\dfrac{1}{\sqrt{5}}+\dfrac{1}{5}-$... bằng
+\choice
+{\True $\dfrac{25-5\sqrt{5}}{4}$}
+{$\dfrac{25-3\sqrt{5}}{4}$}
+{$\dfrac{25+3\sqrt{5}}{4}$}
+{$\dfrac{5+3\sqrt{5}}{4}$}
+\loigiai{
+Đây là tổng của cấp số nhân lùi vô hạn có $u_1=5$, $q=-\dfrac1{\sqrt5}$.
+
+$S=\dfrac{5}{1+\dfrac{1}{\sqrt{5}}}=\dfrac{5\sqrt{5}}{\sqrt{5}+1}=\dfrac{5\sqrt5\left(\sqrt5-1\right)}{4}=\dfrac{25-5\sqrt{5}}{4}$.
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Chứng minh dãy số có giới hạn 0}
+% ID: T11C5B15-ON1009-TN
+% Mức: TH
+Dãy số nào sau đây có giới hạn khác 0?
+\choice
+{$\dfrac{\cos n}{\sqrt{n}}$}
+{$\dfrac{1}{\sqrt{n}}$}
+{\True $\dfrac{2n+1}{n}$}
+{$\dfrac{1}{n}$}
+\loigiai{
+$\left|\dfrac{\cos n}{\sqrt n}\right|\le\dfrac1{\sqrt n}$ nên $\lim\dfrac{\cos n}{\sqrt n}=0$; $\lim\dfrac1{\sqrt n}=0$; $\lim\dfrac1n=0$.
+
+$\lim\dfrac{2n+1}{n}=\lim\left(2+\dfrac{1}{n}\right)=2\ne0$.
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Giới hạn dãy số chứa căn thức}
+% ID: T11C5B15-ON1010-TN
+% Mức: VD
+Giới hạn $\lim\left(\sqrt{9n^{2}+2n}-\sqrt[3]{8n^{3}+6n+1}-n\right)$ bằng
+\choice
+{$-\dfrac{1}{6}$}
+{$\dfrac{1}{6}$}
+{\True $\dfrac{1}{3}$}
+{$-\dfrac{1}{3}$}
+\loigiai{
+Tách biểu thức thành $\left(\sqrt{9n^{2}+2n}-3n\right)-\left(\sqrt[3]{8n^{3}+6n+1}-2n\right)$.
+
+$\lim\left(\sqrt{9n^{2}+2n}-3n\right)=\lim\dfrac{2n}{\sqrt{9n^{2}+2n}+3n}=\dfrac13$.
+
+$\lim\left(\sqrt[3]{8n^{3}+6n+1}-2n\right)$ $=\lim\dfrac{6n+1}{\left(\sqrt[3]{8n^{3}+6n+1}\right)^2+2n\sqrt[3]{8n^{3}+6n+1}+4n^2}$ $=0$.
+
+Vậy giới hạn cần tính bằng $\dfrac13$.
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Bài toán thực tế về giới hạn của dãy số}
+% ID: T11C5B15-ON1011-TN
+% Mức: VD
+Cho hình vuông $(C_1)$ có cạnh bằng $a$. Trên mỗi cạnh của $(C_1)$ lấy điểm chia cạnh đó theo tỉ số $1:3$ (lần lượt theo cùng một chiều quay), nối bốn điểm này được hình vuông $(C_2)$. Tiếp tục làm như vậy với $(C_2)$, ta được $(C_3)$ và cứ thế mãi. Gọi $S_i$ là diện tích của hình vuông $(C_i)$ và $T=S_1+S_2+S_3+\ldots$ Biết $T=\dfrac{32}{3}$, giá trị của $a$ là
+\choice
+{\True $a=2$}
+{$a=\dfrac{5}{2}$}
+{$a=\sqrt{2}$}
+{$a=2\sqrt{2}$}
+\loigiai{
+Cạnh của $(C_2)$ là $\sqrt{\left(\dfrac{3a}4\right)^2+\left(\dfrac a4\right)^2}=\dfrac{a\sqrt{10}}4$ nên $S_2=\dfrac58a^2=\dfrac58S_1$. Tương tự $S_{i+1}=\dfrac58S_i$.
+
+Các diện tích lập thành cấp số nhân lùi vô hạn có số hạng đầu $a^2$ và công bội $\dfrac58$ nên $T=\dfrac{a^2}{1-\dfrac58}=\dfrac{8a^2}3$.
+
+$\dfrac{8a^2}3=\dfrac{32}3\Leftrightarrow a^2=4\Leftrightarrow a=2$ (do $a>0$).
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Giới hạn dãy số chứa căn thức}
+% ID: T11C5B15-ON1012-TN
+% Mức: VDC
+Giá trị của $\lim n\left(\sqrt{n^{2}+2n+3}-\sqrt[3]{n+n^{3}}\right)$ bằng
+\choice
+{$-\infty$}
+{$\dfrac{1}{2}$}
+{$-2$}
+{\True $+\infty$}
+\loigiai{
+Ta có $\lim n=+\infty$ và
+
+$\lim\left(\sqrt{n^{2}+2n+3}-n+n-\sqrt[3]{n+n^{3}}\right)$ $=\lim\left(\dfrac{2n+3}{\sqrt{n^{2}+2n+3}+n}\right)+\lim\left(\dfrac{-n}{n^{2}+n\cdot\sqrt[3]{n+n^{3}}+\left(\sqrt[3]{n+n^{3}}\right)^{2}}\right)$ $=1$.
+
+Vậy $\lim n\left(\sqrt{n^{2}+2n+3}-\sqrt[3]{n+n^{3}}\right)=+\infty$.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Giới hạn dãy số chứa luỹ thừa bậc n}
+% ID: T11C5B15-ON1013-DS
+% Mức: TH
+Xét các giới hạn sau.
+\choiceTF
+{\True $\lim3^n=+\infty$.}
+{\True $\lim\left(\dfrac23\right)^n=0$.}
+{\True $\lim\dfrac{2^n+3^n}{3^n}=1$.}
+{$\lim(3^n-2^n)=0$.}
+\loigiai{
+\begin{itemchoice}
+\item $\lim q^n=+\infty$ khi $q\gt 1$.
+\item $\lim q^n=0$ khi $\left\lvert q\right\rvert\lt 1$.
+\item $\dfrac{2^n+3^n}{3^n}=\left(\dfrac23\right)^n+1$ có giới hạn bằng $1$.
+\item $3^n-2^n=3^n\left(1-\left(\dfrac23\right)^n\right)$ có giới hạn bằng $+\infty$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Giới hạn hữu hạn của dãy số}
+% ID: T11C5B15-ON1014-DS
+% Mức: TH
+Cho hai dãy số $(u_n)$, $(v_n)$ với $u_n=\dfrac{3n+1}{n+2}$ và $v_n=\dfrac1n$.
+\choiceTF
+{\True $\lim v_n=0$.}
+{\True $\lim u_n=3$.}
+{$\lim(u_n+v_n)=4$.}
+{\True $\lim(u_nv_n)=0$.}
+\loigiai{
+\begin{itemchoice}
+\item Đây là giới hạn cơ bản.
+\item $\lim\dfrac{3n+1}{n+2}=\lim\dfrac{3+\frac1n}{1+\frac2n}=3$.
+\item $\lim(u_n+v_n)=3+0=3$.
+\item $\lim(u_nv_n)=3\cdot0=0$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Tổng của cấp số nhân lùi vô hạn}
+% ID: T11C5B15-ON1015-DS
+% Mức: TH
+Cho cấp số nhân vô hạn $(u_n)$ có $u_1=6$ và công bội $q=\dfrac13$.
+\choiceTF
+{\True $(u_n)$ là cấp số nhân lùi vô hạn.}
+{\True $u_3=\dfrac23$.}
+{\True Tổng tất cả các số hạng của cấp số nhân bằng $9$.}
+{Tổng tất cả các số hạng kể từ số hạng thứ hai bằng $4$.}
+\loigiai{
+\begin{itemchoice}
+\item $\left\lvert q\right\rvert=\dfrac13\lt 1$.
+\item $u_3=6\cdot\left(\dfrac13\right)^2=\dfrac23$.
+\item $S=\dfrac6{1-\frac13}=9$.
+\item Tổng đó bằng $S-u_1=9-6=3$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Bài toán thực tế về giới hạn của dãy số}
+% ID: T11C5B15-ON1016-DS
+% Mức: VD
+Mỗi ngày một bệnh nhân uống một viên thuốc chứa $100$ mg hoạt chất vào cùng một giờ. Sau mỗi ngày, trong cơ thể còn lại $20\%$ lượng hoạt chất. Gọi $u_n$ (mg) là lượng hoạt chất trong cơ thể ngay sau khi uống viên thứ $n$.
+\choiceTF
+{\True $u_2=120$.}
+{\True $u_3=124$.}
+{\True $u_n=125\left(1-0{,}2^n\right)$.}
+{Nếu uống thuốc lâu dài thì $u_n$ tiến dần tới $150$ mg.}
+\loigiai{
+\begin{itemchoice}
+\item $u_2=0{,}2\cdot100+100=120$.
+\item $u_3=0{,}2\cdot120+100=124$.
+\item $u_n=100+100\cdot0{,}2+\ldots+100\cdot0{,}2^{n-1}$ $=\dfrac{100(1-0{,}2^n)}{1-0{,}2}=125\left(1-0{,}2^n\right)$.
+\item $\lim u_n=125(1-0)=125$ (mg).
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Giới hạn hữu hạn của dãy số}
+% ID: T11C5B15-ON1017-TLN
+% Mức: NB
+Tính $\lim\dfrac{6n-1}{2n+5}$.
+\shortans{3}
+\loigiai{
+Chia cả tử và mẫu cho $n$: $\lim\dfrac{6-\frac1n}{2+\frac5n}=\dfrac62=3$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Tổng của cấp số nhân lùi vô hạn}
+% ID: T11C5B15-ON1018-TLN
+% Mức: TH
+Tính tổng $S=3+\dfrac34+\dfrac3{16}+\dfrac3{64}+\ldots$
+\shortans{4}
+\loigiai{
+Đây là tổng của cấp số nhân lùi vô hạn có $u_1=3$, $q=\dfrac14$. $S=\dfrac3{1-\frac14}=4$.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Giới hạn dãy số chứa căn thức}
+% ID: T11C5B15-ON1019-TLN
+% Mức: TH
+Tính $\lim\dfrac{\sqrt{9n^2+1}}{2n-1}$.
+\shortans{1{,}5}
+\loigiai{
+Chia cả tử và mẫu cho $n$: $\lim\dfrac{\sqrt{9+\frac1{n^2}}}{2-\frac1n}=\dfrac32=1{,}5$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Tổng của cấp số nhân lùi vô hạn}
+% ID: T11C5B15-ON1020-TLN
+% Mức: VD
+Viết số thập phân vô hạn tuần hoàn $0,(36)$ dưới dạng phân số tối giản $\dfrac ab$ với $a$, $b$ là các số nguyên dương. Tính $a+b$.
+\shortans{15}
+\loigiai{
+$0,(36)=\dfrac{36}{100}+\dfrac{36}{100^2}+\ldots$ $=\dfrac{36}{100}:\left(1-\dfrac1{100}\right)=\dfrac{36}{99}=\dfrac4{11}$. Vậy $a+b=15$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+\dangbt{Bài toán thực tế về giới hạn của dãy số}
+% ID: T11C5B15-ON1021-TLN
+% Mức: VD
+Cho hình vuông thứ nhất có cạnh bằng $4$. Nối trung điểm các cạnh của hình vuông thứ nhất được hình vuông thứ hai, nối trung điểm các cạnh của hình vuông thứ hai được hình vuông thứ ba, và cứ thế tiếp tục mãi. Tính tổng diện tích của tất cả các hình vuông.
+\shortans{32}
+\loigiai{
+Mỗi hình vuông có diện tích bằng một nửa hình liền trước. Diện tích các hình lập thành cấp số nhân lùi vô hạn có $u_1=16$, $q=\dfrac12$. $S=\dfrac{16}{1-\frac12}=32$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Giới hạn dãy số chứa căn thức}
+% ID: T11C5B15-ON1022-TLN
+% Mức: VD
+Tính $\lim\left(\sqrt{n^2+8n}-n\right)$.
+\shortans{4}
+\loigiai{
+Nhân và chia với biểu thức liên hợp: $\sqrt{n^2+8n}-n=\dfrac{8n}{\sqrt{n^2+8n}+n}=\dfrac8{\sqrt{1+\dfrac8n}+1}$.
+
+Giới hạn cần tính bằng $\dfrac82=4$.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+\dangbt{Giới hạn dãy số chứa căn thức}
+% ID: T11C5B15-ON1023-TL
+% Mức: VD
+Tính các giới hạn sau:|a) $\lim\left(\sqrt{4n^2+2n}-2n\right)$.|b) $\lim\left(\sqrt{n^2+2n+3}-\sqrt[3]{n^2+n^3}\right)$.
+\loigiai{
+a) $\lim\left(\sqrt{4n^2+2n}-2n\right)=\lim\dfrac{2n}{\sqrt{4n^2+2n}+2n}$ $=\lim\dfrac2{\sqrt{4+\dfrac2n}+2}=\dfrac12$.
+
+b) Tách thành $\left(\sqrt{n^2+2n+3}-n\right)+\left(n-\sqrt[3]{n^2+n^3}\right)$.
+
+$\lim\left(\sqrt{n^2+2n+3}-n\right)=\lim\dfrac{2n+3}{\sqrt{n^2+2n+3}+n}=1$.
+
+$\lim\left(n-\sqrt[3]{n^2+n^3}\right)=\lim\dfrac{-n^2}{n^2+n\sqrt[3]{n^2+n^3}+\left(\sqrt[3]{n^2+n^3}\right)^2}$ $=\lim\dfrac{-1}{1+\sqrt[3]{\dfrac1n+1}+\left(\sqrt[3]{\dfrac1n+1}\right)^2}$ $=-\dfrac13$.
+
+Vậy giới hạn cần tính bằng $1-\dfrac13=\dfrac23$.
+}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+\dangbt{Chứng minh dãy số có giới hạn 0}
+% ID: T11C5B15-ON1024-TL
+% Mức: VD
+Chứng minh rằng:
+
+a) $\lim\dfrac{2^{n}+3^{n}}{4^{n}}=0$.
+
+b) $\lim\dfrac{a^{n}}{n!}=0$ với $a$ là số thực cho trước.
+\loigiai{
+a) $\lim\dfrac{2^{n}+3^{n}}{4^{n}}=\lim\left(\dfrac{1}{2}\right)^{n}+\lim\left(\dfrac{3}{4}\right)^{n}=0+0=0$.
+
+b) Gọi $m$ là số tự nhiên thỏa mãn $m+1>|a|$. Với mọi $n>m+1$:
+
+$\left|\dfrac{a^{n}}{n!}\right|=\dfrac{|a|^{m}}{m!}\cdot\dfrac{|a|}{m+1}\cdot\dfrac{|a|}{m+2}\cdots\dfrac{|a|}{n}\le\dfrac{|a|^{m}}{m!}\cdot\left(\dfrac{|a|}{m+1}\right)^{n-m}$.
+
+Vì $0\le\dfrac{|a|}{m+1}<1$ và $\dfrac{|a|^m}{m!}$ là hằng số nên vế phải có giới hạn bằng $0$. Vậy $\lim\dfrac{a^{n}}{n!}=0$.
+}
+\end{bt}

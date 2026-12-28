@@ -64,3 +64,39 @@ Lập công thức $u_n$ của đại lượng sau $n$ bước, thường là t�
 
 $S=\dfrac{20}{1-0{,}9}=200$ (cm).
 \end{vidumau}
+
+\subsubsection{Dạng 5. Chứng minh dãy số có giới hạn 0}
+\begin{phuongphap}
+Tìm dãy $(v_n)$ đơn giản hơn sao cho $\left|u_n\right|\le v_n$ và $\lim v_n=0$; khi đó $\lim u_n=0$. Thường dùng $\left|\sin a\right|\le1$, $\left|\cos a\right|\le1$, $\lim\dfrac1{n^k}=0$ ($k$ nguyên dương) và $\lim q^n=0$ ($\left|q\right|\lt 1$).
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Chứng minh $\lim\dfrac{\sin n}{n^2}=0$.
+
+\textit{Lời giải.}
+
+$\left|\dfrac{\sin n}{n^2}\right|\le\dfrac1{n^2}$ và $\lim\dfrac1{n^2}=0$ nên $\lim\dfrac{\sin n}{n^2}=0$.
+\end{vidumau}
+
+\subsubsection{Dạng 6. Giới hạn dãy số chứa căn thức}
+\begin{phuongphap}
+Phân thức chứa căn: đưa luỹ thừa bậc cao nhất của $n$ ra ngoài dấu căn rồi rút gọn. Hiệu dạng $\infty-\infty$ mà các số hạng bậc cao nhất triệt tiêu: nhân và chia với biểu thức liên hợp.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính $\lim\left(\sqrt{n^2+2n}-n\right)$.
+
+\textit{Lời giải.}
+
+$\lim\dfrac{2n}{\sqrt{n^2+2n}+n}=\lim\dfrac2{\sqrt{1+\frac2n}+1}=1$.
+\end{vidumau}
+
+\subsubsection{Dạng 7. Giới hạn dãy số chứa luỹ thừa bậc n}
+\begin{phuongphap}
+Chia cả tử và mẫu cho luỹ thừa có cơ số lớn nhất (theo giá trị tuyệt đối) rồi dùng $\lim q^n=0$ khi $\left|q\right|\lt 1$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} Tính $\lim\dfrac{3^n+2^n}{4\cdot3^n-1}$.
+
+\textit{Lời giải.}
+
+$\lim\dfrac{1+\left(\frac23\right)^n}{4-\left(\frac13\right)^n}=\dfrac14$.
+\end{vidumau}

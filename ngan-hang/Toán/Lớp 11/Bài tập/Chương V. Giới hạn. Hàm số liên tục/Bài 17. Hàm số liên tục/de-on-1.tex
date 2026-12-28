@@ -1,0 +1,473 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương V. Giới hạn. Hàm số liên tục
+% Bài: Bài 17. Hàm số liên tục
+% Số câu: 24
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Tìm tham số để hàm số liên tục}
+% ID: T11C5B17-ON1001-TN
+% Mức: NB
+Cho hàm số $f(x)=\heva{&\dfrac{\sqrt{x+4}-2}{x} \text{ khi }x>0\\&mx^{2}+2m+\dfrac{1}{4} \text{ khi }x\le0}$. $m$ là tham số. Giá trị của $m$ để hàm số liên tục tại $x=0$ là
+\choice
+{$m=\dfrac{1}{2}$}
+{\True $m=0$}
+{$m=1$}
+{$m=-\dfrac{1}{2}$}
+\loigiai{
+$\lim\limits_{x\to0^+}\dfrac{\sqrt{x+4}-2}{x}=\lim\limits_{x\to0^+}\dfrac{1}{\sqrt{x+4}+2}=\dfrac14$; $\lim\limits_{x\to0^-}f(x)=f(0)=2m+\dfrac14$.
+
+Hàm số liên tục tại $x=0$ khi $2m+\dfrac14=\dfrac14\Leftrightarrow m=0$.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Xét tính liên tục tại một điểm}
+% ID: T11C5B17-ON1002-TN
+% Mức: NB
+Hàm số nào sau đây không liên tục tại $x=2$?
+\choice
+{$y=\dfrac{2x+6}{x^{2}-2}$}
+{\True $y=\dfrac{1}{x-2}$}
+{$y=\dfrac{x}{x+2}$}
+{$y=\dfrac{3x-1}{x-22}$}
+\loigiai{
+Hàm số $y=\dfrac{1}{x-2}$ không xác định tại $x=2$ nên không liên tục tại $x=2$.
+
+Các hàm số còn lại đều xác định tại $x=2$ nên liên tục tại điểm này.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Tìm tham số để hàm số liên tục}
+% ID: T11C5B17-ON1003-TN
+% Mức: NB
+Giá trị thực của tham số $m$ để hàm số $f(x)=\heva{&\dfrac{x^{2}-x-2}{x-2} \text{ khi }x\ne2\\&m \text{ khi }x=2}$ liên tục tại $x=2$ là
+\choice
+{\True $m=3$}
+{$m=1$}
+{$m=2$}
+{$m=0$}
+\loigiai{
+$\lim\limits_{x\to2}\dfrac{(x-2)(x+1)}{x-2}=3$. Hàm số liên tục tại $x=2$ khi $m=f(2)=3$.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Xét tính liên tục tại một điểm}
+% ID: T11C5B17-ON1004-TN
+% Mức: NB
+Hàm số có đồ thị như hình bên gián đoạn tại điểm có hoành độ bằng bao nhiêu?
+\begin{center}\includegraphics[width=0.40\textwidth]{images/t11-d3-image3.png}\end{center}
+\choice
+{0}
+{\True 1}
+{2}
+{3}
+\loigiai{
+Tại $x=1$, đồ thị bị đứt: giới hạn bên trái bằng $3$ còn giới hạn bên phải bằng $0$. Vậy hàm số gián đoạn tại $x=1$.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Hàm số liên tục trên một khoảng, một đoạn}
+% ID: T11C5B17-ON1005-TN
+% Mức: NB
+Hàm số $f(x)=\dfrac{x^{2}+1}{x^{2}+5x+6}$ liên tục trên khoảng nào sau đây?
+\choice
+{$(-\infty;3)$}
+{\True $(2;2019)$}
+{$(-3;2)$}
+{$(-3;+\infty)$}
+\loigiai{
+Hàm số xác định khi $x^{2}+5x+6\ne0\Leftrightarrow x\ne-2$ và $x\ne-3$. Hàm số liên tục trên các khoảng $(-\infty;-3)$, $(-3;-2)$ và $(-2;+\infty)$.
+
+Trong các khoảng đã cho chỉ có $(2;2019)$ không chứa $-2$ và $-3$.
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Chứng minh phương trình có nghiệm}
+% ID: T11C5B17-ON1006-TN
+% Mức: TH
+Cho hàm số $f(x)$ xác định trên $[a;b]$. Khẳng định nào sau đây đúng?
+\choice
+{Nếu hàm số $f(x)$ liên tục trên $[a;b]$ và $f(a)f(b)>0$ thì phương trình $f(x)=0$ không có nghiệm trong khoảng $(a;b)$}
+{Nếu $f(a)f(b)<0$ thì phương trình $f(x)=0$ có ít nhất một nghiệm trong khoảng $(a;b)$}
+{\True Nếu hàm số $f(x)$ liên tục, tăng trên $[a;b]$ và $f(a)f(b)>0$ thì phương trình $f(x)=0$ không có nghiệm trong khoảng $(a;b)$}
+{Nếu phương trình $f(x)=0$ có nghiệm trong khoảng $(a;b)$ thì hàm số $f(x)$ phải liên tục trên $(a;b)$}
+\loigiai{
+Vì $f(a)f(b)>0$ nên $f(a)$ và $f(b)$ cùng dương hoặc cùng âm. Mà $f(x)$ liên tục, tăng trên $[a;b]$ nên đồ thị hàm $f(x)$ nằm trên hoặc nằm dưới trục hoành trên $[a;b]$. Vậy phương trình $f(x)=0$ không có nghiệm trong khoảng $(a;b)$
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Hàm số liên tục trên một khoảng, một đoạn}
+% ID: T11C5B17-ON1007-TN
+% Mức: TH
+Tìm khẳng định đúng trong các khẳng định sau:
+
+$(I)$ $f(x)=\dfrac{\sqrt{x+1}}{x-1}$ liên tục với mọi $x\ne1$
+
+$(II)$ $f(x)=\sin x$ liên tục trên $\mathbb{R}$
+
+$(III)$ $f(x)=\dfrac{|x|}{x}$ liên tục tại $x=1$
+\choice
+{Chỉ $(I)$ đúng}
+{Chỉ $(I)$ và $(II)$}
+{Chỉ $(I)$ và $(III)$}
+{\True Chỉ $(II)$ và $(III)$}
+\loigiai{
+(I) sai vì $f(x)=\dfrac{\sqrt{x+1}}{x-1}$ chỉ xác định khi $x\ge-1$ và $x\ne1$.
+
+(II) đúng vì hàm số $y=\sin x$ liên tục trên $\mathbb{R}$.
+
+(III) đúng vì khi $x>0$ thì $f(x)=1$, nên $\lim\limits_{x\to1}f(x)=1=f(1)$.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Xét tính liên tục tại một điểm}
+% ID: T11C5B17-ON1008-TN
+% Mức: TH
+Cho hàm số $f(x)=\heva{&\dfrac{x^{2}-3}{x-\sqrt{3}} \text{ khi }x\ne\sqrt{3}\\&2\sqrt{3} \text{ khi }x=\sqrt{3}}$. Tìm khẳng định đúng trong các khẳng định sau:
+
+$(I)$ $f(x)$ liên tục tại $x=\sqrt{3}$
+
+$(II)$ $f(x)$ gián đoạn tại $x=\sqrt{3}$
+
+$(III)$ $f(x)$ liên tục trên $\mathbb{R}$
+\choice
+{Chỉ $(I)$ và $(II)$}
+{Chỉ $(II)$ và $(III)$}
+{\True Chỉ $(I)$ và $(III)$}
+{Cả $(I)$, $(II)$, $(III)$ đều đúng}
+\loigiai{
+Tập xác định: $D=\mathbb{R}$
+
+Ta có: $f\left(\sqrt{3}\right)=2\sqrt{3},\lim\limits_{x\to\sqrt{3}} f(x)$ $=\lim\limits_{x\to\sqrt{3}} \left(\dfrac{x^{2}-3}{x-\sqrt{3}}\right)=\lim\limits_{x\to\sqrt{3}} \left(\dfrac{\left(x-\sqrt{3}\right)\left(x+\sqrt{3}\right)}{x-\sqrt{3}}\right)$ $=\lim\limits_{x\to\sqrt{3}} \left(x+\sqrt{3}\right)=2\sqrt{3}$
+
+Do đó hàm số liên tục tại $x=\sqrt{3}$. Vậy hàm số liên tục trên $\mathbb{R}$
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Hàm số liên tục trên một khoảng, một đoạn}
+% ID: T11C5B17-ON1009-TN
+% Mức: TH
+Cho hàm số $f(x)=\heva{&x^{2} \text{ khi }x\ge1\\&\dfrac{2x^{3}}{1+x} \text{ khi }0\le x<1\\&x\sin x \text{ khi }x<0}$. Khẳng định nào sau đây đúng?
+\choice
+{\True $f(x)$ liên tục trên $\mathbb{R}$}
+{$f(x)$ liên tục trên $\mathbb{R}\setminus\{0\}$}
+{$f(x)$ liên tục trên $\mathbb{R}\setminus\{1\}$}
+{$f(x)$ liên tục trên $\mathbb{R}\setminus\{0;1\}$}
+\loigiai{
+Hàm số liên tục trên mỗi khoảng $(-\infty;0)$, $(0;1)$, $(1;+\infty)$.
+
+Tại $x=1$: $\lim\limits_{x\to1^+}x^2=1$; $\lim\limits_{x\to1^-}\dfrac{2x^3}{1+x}=1$; $f(1)=1$ nên hàm số liên tục tại $x=1$.
+
+Tại $x=0$: $\lim\limits_{x\to0^+}\dfrac{2x^3}{1+x}=0$; $\lim\limits_{x\to0^-}x\sin x=0$; $f(0)=0$ nên hàm số liên tục tại $x=0$.
+
+Vậy hàm số liên tục trên $\mathbb{R}$.
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Tìm tham số để hàm số liên tục}
+% ID: T11C5B17-ON1010-TN
+% Mức: TH
+Giá trị của $a$ để hàm số $f(x)=\heva{&\dfrac{\sqrt{3x+1}-2}{x^{2}-1} \text{ khi }x>1\\&\dfrac{a\left(x^{2}-2\right)}{x-3} \text{ khi }x\le1}$ liên tục tại điểm $x=1$ là
+\choice
+{$\dfrac{1}{2}$}
+{$\dfrac{1}{4}$}
+{1}
+{\True $\dfrac{3}{4}$}
+\loigiai{
+Ta có $\lim\limits_{x\to1^{-}} \dfrac{a\left(x^{2}-2\right)}{x-3}=\dfrac{a}{2},\lim\limits_{x\to1^{+}} \dfrac{\sqrt{3x+1}-2}{x^{2}-1}$ $=\lim\limits_{x\to1^{+}} \dfrac{3}{(x+1)\left(\sqrt{3x+1}+2\right)}$ $=\dfrac{3}{8}$
+
+Để hàm số liên tục tại $x=1$ thì $\dfrac{a}{2}=\dfrac{3}{8}\Leftrightarrow a=\dfrac{3}{4}$
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Chứng minh phương trình có nghiệm}
+% ID: T11C5B17-ON1011-TN
+% Mức: VDC
+Cho các số thực $a$, $b$, $c$ thỏa mãn $4a+c>8+2b$ và $a+b+c<-1$. Khi đó số nghiệm thực phân biệt của phương trình $x^{3}+ax^{2}+bx+c=0$ bằng
+\choice
+{1}
+{2}
+{\True 3}
+{0}
+\loigiai{
+Xét phương trình: $x^{3}+ax^{2}+bx+c=0 (1)$
+
+Đặt: $f(x)=x^{3}+ax^{2}+bx+c$
+
+Từ giả thiết $\heva{&4a+c>8+2b\Rightarrow-8+4a-2b+c>0\\&a+b+c<-1\Rightarrow1a+b+c<0\Rightarrow f(1)<0}$
+
+Do đó $f(-2)\cdot f(1)<0$ nên phương trình (1) có ít nhất một nghiệm trong $(-2;1)$
+
+Ta nhận thấy:
+
+$\lim\limits_{x\to-\infty} f(x)=-\infty$ mà $f(-2)>0$ nên phương trình (1) có ít nhất một nghiệm $\alpha\in(-\infty;-2)$
+
+Tương tự: $\lim\limits_{x\to+\infty} f(x)=+\infty$ mà $f(1)<0$ nên phương trình (1) có ít nhất một nghiệm $\beta\in(1;+\infty)$
+
+Như vậy phương trình đã cho có ít nhất 3 nghiệm thực phân biệt, mặt khác phương trình bậc 3 có tối đa 3 nghiệm.
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Chứng minh phương trình có nghiệm}
+% ID: T11C5B17-ON1012-TN
+% Mức: VDC
+Tìm giá trị của tham số $m$ để phương trình $\left(m^{2}-5m+6\right)(x+5)^{2019}\left(x^{2020}+2x\right)+2x-1=0$ có nghiệm
+\choice
+{$m\in\{2;3\}$}
+{$m\in\mathbb{R}\setminus\{2;3\}$}
+{$m\in\varnothing$}
+{\True $m\in\mathbb{R}$}
+\loigiai{
+Bổ đề: Phương trình đa thức bậc lẻ $a_{2n+1}x^{2n+1}+a_{2n}x^{2n}+...+a_{1}x+a_{0}=0$ luôn có ít nhất một nghiệm, với mọi giá trị của $a_{i},i=\overline{2n+1{,}0}$
+
+Chứng minh:
+
+Xét hàm số $f(x)=a_{2n+1}x^{2n+1}+a_{2n}x^{2n}+...+a_{1}x+a_{0}$ đây là hàm đa thức, xác định trên $\mathbb{R}$ nên liên tục trên $\mathbb{R}$
+
+Ta có: $\lim\limits_{x\to+\infty} f(x)=\lim\limits_{x\to+\infty} \left[a_{2n+1}x^{2n+1}+a_{2n}x^{2n}+...+a_{1}x+a_{0}\right]$ $=+\infty$ nên tồn tại $x_{1}\in\mathbb{R}$ sao cho $f\left(x_{1}\right)>0$
+
+$\lim\limits_{x\to-\infty} f(x)=\lim\limits_{x\to+\infty} \left[a_{2n+1}x^{2n+1}+a_{2n}x^{2n}+...+a_{1}x+a_{0}\right]$ $=-\infty$ nên tồn tại $x_{2}\in\mathbb{R}$ sao cho $f\left(x_{2}\right)<0$
+
+Do đó tồn tại $x_{0}\in\left(x_{1};x_{2}\right)$ sao cho $f\left(x_{0}\right)=0$
+
+Vậy phương trình đa thức bậc lẻ luôn có ít nhất một nghiệm, với mọi giá trị của $a_{i},i=\overline{2n+1{,}0}$
+
+Áp dụng:
+
+Đặt $f(x)=\left(m^{2}-5m+6\right)(x+5)^{2019}\left(x^{2020}+2x\right)+2x-1$ Hàm số $f(x)$ liên tục trên $\mathbb{R}$
+
+Xét $m^{2}-5m+6\Leftrightarrow\hoac{&m=2\\&m=3}$. Khi đó phương trình trở thành $2x-1=0\Leftrightarrow x=\dfrac{1}{2}$
+
+Xét $m^{2}-5m+6\ne0\Rightarrow\heva{&m\ne2\\&m\ne3}$.
+
+Hàm $f(x)$ có bậc cao nhất là $2019+2020=4\,039$ là đa thức bậc lẻ nên $f(x)=0$ có ít nhất một nghiệm với $\forall m\in\mathbb{R}$
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Hàm số liên tục trên một khoảng, một đoạn}
+% ID: T11C5B17-ON1013-DS
+% Mức: NB
+Xét tính liên tục của các hàm số sau.
+\choiceTF
+{\True Hàm số $y=x^3-2x$ liên tục trên $\mathbb R$.}
+{Hàm số $y=\dfrac1{x-1}$ liên tục trên khoảng $(0;2)$.}
+{\True Hàm số $y=\sqrt{x+2}$ liên tục trên nửa khoảng $[-2;+\infty)$.}
+{\True Hàm số $y=\tan x$ liên tục trên khoảng $\left(-\dfrac{\pi}2;\dfrac{\pi}2\right)$.}
+\loigiai{
+\begin{itemchoice}
+\item Hàm đa thức liên tục trên $\mathbb R$.
+\item Hàm số không xác định tại $x=1\in(0;2)$.
+\item Hàm căn thức liên tục trên tập xác định $[-2;+\infty)$.
+\item $\cos x\ne0$ với mọi $x$ thuộc khoảng này.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Tìm tham số để hàm số liên tục}
+% ID: T11C5B17-ON1014-DS
+% Mức: TH
+Cho hàm số $f(x)=\begin{cases}2x+1&\text{khi }x\le1\\x^2+m&\text{khi }x\gt 1\end{cases}$ với $m$ là tham số.
+\choiceTF
+{\True $f(1)=3$.}
+{\True $\lim\limits_{x\to 1^+}f(x)=1+m$.}
+{Hàm số liên tục tại $x=1$ khi $m=3$.}
+{\True Với $m=2$, hàm số liên tục trên $\mathbb R$.}
+\loigiai{
+\begin{itemchoice}
+\item $f(1)=2\cdot1+1=3$.
+\item Khi $x\gt 1$: $f(x)=x^2+m\to1+m$.
+\item Cần $1+m=3$ nên $m=2$.
+\item Hàm số liên tục trên từng khoảng và liên tục tại $x=1$ khi $m=2$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Xét tính liên tục tại một điểm}
+% ID: T11C5B17-ON1015-DS
+% Mức: TH
+Cho hàm số $f(x)=\begin{cases}\dfrac{x^2-4}{x-2}&\text{khi }x\ne2\\5&\text{khi }x=2.\end{cases}$
+\choiceTF
+{\True $\lim\limits_{x\to 2}f(x)=4$.}
+{Hàm số liên tục tại $x=2$.}
+{\True Hàm số liên tục tại $x=3$.}
+{\True Nếu thay $f(2)=5$ bởi $f(2)=4$ thì hàm số liên tục trên $\mathbb R$.}
+\loigiai{
+\begin{itemchoice}
+\item $\lim\limits_{x\to 2}\dfrac{x^2-4}{x-2}=\lim\limits_{x\to 2}(x+2)=4$.
+\item $\lim\limits_{x\to 2}f(x)=4$ khác $f(2)=5$ nên hàm số gián đoạn tại $x=2$.
+\item Quanh $x=3$ thì $f(x)=x+2$ nên $\lim\limits_{x\to 3}f(x)=5=f(3)$.
+\item Khi đó $f(x)=x+2$ với mọi $x$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Chứng minh phương trình có nghiệm}
+% ID: T11C5B17-ON1016-DS
+% Mức: VD
+Cho hàm số $f(x)=x^3-4x+1$.
+\choiceTF
+{\True Hàm số liên tục trên $\mathbb R$.}
+{\True $f(0)\cdot f(1)\lt 0$.}
+{\True Phương trình $f(x)=0$ có nghiệm thuộc khoảng $(0;1)$.}
+{Phương trình $f(x)=0$ chỉ có một nghiệm thực.}
+\loigiai{
+\begin{itemchoice}
+\item $f(x)$ là hàm đa thức.
+\item $f(0)=1$, $f(1)=-2$ nên tích bằng $-2$.
+\item Hàm số liên tục trên $[0;1]$ và $f(0)\cdot f(1)\lt 0$.
+\item $f(-3)=-14$, $f(-2)=1$, $f(0)=1$, $f(1)=-2$, $f(2)=1$. Phương trình có nghiệm trong mỗi khoảng $(-3;-2)$, $(0;1)$, $(1;2)$ nên có ba nghiệm.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Xét tính liên tục tại một điểm}
+% ID: T11C5B17-ON1017-TLN
+% Mức: NB
+Cho hàm số $f(x)$ liên tục tại $x=2$ và $\lim\limits_{x\to 2}f(x)=8$. Tính $f(2)$.
+\shortans{8}
+\loigiai{
+Hàm số liên tục tại $x=2$ nên $f(2)=\lim\limits_{x\to 2}f(x)=8$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Hàm số liên tục trên một khoảng, một đoạn}
+% ID: T11C5B17-ON1018-TLN
+% Mức: TH
+Hàm số $y=\dfrac{x+1}{x^3-4x}$ gián đoạn tại bao nhiêu điểm?
+\shortans{3}
+\loigiai{
+Mẫu $x(x-2)(x+2)=0$ khi $x=0$, $x=2$, $x=-2$. Hàm số không xác định tại ba điểm này nên gián đoạn tại $3$ điểm.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Tìm tham số để hàm số liên tục}
+% ID: T11C5B17-ON1019-TLN
+% Mức: TH
+Cho hàm số $f(x)=\begin{cases}\dfrac{x^2-9}{x-3}&\text{khi }x\ne3\\m&\text{khi }x=3.\end{cases}$ Tìm $m$ để hàm số liên tục tại $x=3$.
+\shortans{6}
+\loigiai{
+$\lim\limits_{x\to 3}f(x)=\lim\limits_{x\to 3}(x+3)=6$. Hàm số liên tục tại $x=3$ khi $m=6$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Tìm tham số để hàm số liên tục}
+% ID: T11C5B17-ON1020-TLN
+% Mức: VD
+Giá cước một hãng xe là $T(x)=\begin{cases}15x&\text{khi }0\lt x\le10\\12x+a&\text{khi }x\gt 10\end{cases}$ (nghìn đồng), với $x$ là số kilômét. Tìm $a$ để hàm số $T(x)$ liên tục tại $x=10$.
+\shortans{30}
+\loigiai{
+Cần $12\cdot10+a=15\cdot10$ nên $a=30$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+\dangbt{Chứng minh phương trình có nghiệm}
+% ID: T11C5B17-ON1021-TLN
+% Mức: VD
+Phương trình $2x^3-6x+1=0$ có bao nhiêu nghiệm thuộc khoảng $(-2;2)$?
+\shortans{3}
+\loigiai{
+$f(x)=2x^3-6x+1$ liên tục trên $\mathbb R$; $f(-2)=-3$, $f(0)=1$, $f(1)=-3$, $f(2)=5$. Có nghiệm trong mỗi khoảng $(-2;0)$, $(0;1)$, $(1;2)$. Phương trình bậc ba có tối đa ba nghiệm nên có đúng $3$ nghiệm.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Tìm tham số để hàm số liên tục}
+% ID: T11C5B17-ON1022-TLN
+% Mức: VDC
+Cho hàm số $f(x)=\begin{cases}x^2&\text{khi }x\le1\\ax+b&\text{khi }1\lt x\lt 3\\4x-1&\text{khi }x\ge3.\end{cases}$ Biết hàm số liên tục trên $\mathbb R$, tính $a-b$.
+\shortans{9}
+\loigiai{
+Liên tục tại $x=1$: $a+b=1$. Liên tục tại $x=3$: $3a+b=11$. Suy ra $a=5$, $b=-4$ và $a-b=9$.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+\dangbt{Xét tính liên tục tại một điểm}
+% ID: T11C5B17-ON1023-TL
+% Mức: TH
+Cho hàm số $f(x)=\heva{&\dfrac{x-3}{\sqrt{2x+3}-3} \text{ khi }x<3\\&(x-1)^{2} \text{ khi }x\ge3}$. Xét tính liên tục của hàm số tại điểm $x=3$
+\loigiai{
+Tính giá trị của hàm số tại điểm $x=3$:
+\[f(3) = (3 - 1)^2 = 4\]
+
+Tính giới hạn bên phải của hàm số khi $x \to 3^+$:
+\[\lim\limits_{x\to3^{+}} f(x) = \lim\limits_{x\to3^{+}} (x-1)^{2} = (3 - 1)^2 = 4\]
+
+Tính giới hạn bên trái của hàm số khi $x \to 3^-$:
+\[\lim\limits_{x\to3^{-}} f(x) = \lim\limits_{x\to3^{-}} \dfrac{x-3}{\sqrt{2x+3}-3}\]
+Nhân cả tử và mẫu với biểu thức liên hợp $\sqrt{2x+3}+3$:
+\[\lim\limits_{x\to3^{-}} \dfrac{(x-3)(\sqrt{2x+3}+3)}{(2x+3)-9} = \lim\limits_{x\to3^{-}} \dfrac{(x-3)(\sqrt{2x+3}+3)}{2(x-3)}\]
+\[= \lim\limits_{x\to3^{-}} \dfrac{\sqrt{2x+3}+3}{2} = \dfrac{\sqrt{2(3)+3}+3}{2} = \dfrac{3+3}{2} = 3\]
+
+So sánh các giá trị giới hạn:
+Vì $\lim\limits_{x\to3^{-}} f(x) \neq \lim\limits_{x\to3^{+}} f(x)$ ($3 \neq 4$) nên không tồn tại giới hạn $\lim\limits_{x\to3} f(x)$.
+
+Kết luận: Hàm số gián đoạn tại điểm $x=3$.
+}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+\dangbt{Tìm tham số để hàm số liên tục}
+% ID: T11C5B17-ON1024-TL
+% Mức: TH
+Cho hàm số $f(x)=\heva{&\dfrac{\sqrt[3]{4x}-2}{x-2}, \text{ khi }x\ne2\\&a, \text{ khi }x=2}$. Tìm $a$ để hàm số liên tục tại điểm $x=2$
+\loigiai{
+Hàm số xác định trên $\mathbb{R}$
+
+Ta có $f(2)=a$ và $\lim\limits_{x\to2} f(x)=\lim\limits_{x\to2} \dfrac{\sqrt[3]{4x}-2}{x-2}$ $=\lim\limits_{x\to2} \dfrac{4}{\sqrt[3]{(4x)^{2}}+2\sqrt[3]{4x}+4}$ $=\dfrac{1}{3}$
+
+Vậy để hàm số liên tục tại điểm $x=2$ thì $\lim\limits_{x\to2} f(x)=f(2)\Leftrightarrow a=\dfrac{1}{3}$
+}
+\end{bt}
