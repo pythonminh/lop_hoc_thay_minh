@@ -1,0 +1,535 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VIII. Đại số tổ hợp
+% Bài: Bài 23. Quy tắc đếm
+% Số câu: 24
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Đếm số tự nhiên thoả mãn điều kiện}
+% ID: T10C8B23-ON1001-TN
+%[0D8H2-3]
+Có bao nhiêu số tự nhiên có $3$ chữ số đôi một phân biệt và chia hết cho $5$?
+\choice
+{$256$}
+{$1458$}
+{$128$}
+{\True $136$}
+\loigiai{
+Gọi $x=\overline{a b c}$ (với $a\ne b,\,\,b\ne c,\,\,c\ne a$) là số tự nhiên có $3$ chữ số đôi một phân biệt và chia hết cho $5$. Vì $x \,\vdots\, 5$ nên $c\in\left\{0;5\right\}$.
+\begin{enumerate}[TH1:]
+\item $c=0$.\\
+Chọn $c$ có $1$ cách.\\
+Chọn $a$ có $9$ cách ($a\ne 0$).\\
+Chọn $b$ có $8$ cách ($b\ne 0, b\ne a$).\\
+$\Rightarrow $ có $1\cdot9\cdot8=72$ số.
+\item $c=5$.\\
+Chọn $c$ có $1$ cách.\\
+Chọn $a$ có $8$ cách ($a\ne 5, a\ne 0$).\\
+Chọn $b$ có $8$ cách ($b\ne 5, b\ne a$).\\
+$\Rightarrow $ có $1\cdot8\cdot8=64$ số.
+\end{enumerate}
+Theo quy tắc cộng, ta có tất cả $72+64=136$ số thỏa mãn yêu cầu bài toán.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Dùng quy tắc cộng}
+% ID: T10C8B23-ON1002-TN
+%[0D8N1-2]
+Một hộp đựng $5$ bi đỏ và $4$ bi xanh. Có bao nhiêu cách lấy $2$ bi có đủ cả $2$ màu?
+\choice
+{\True $20$}
+{$9$}
+{$36$}
+{$16$}
+\loigiai{
+Lấy $1$ bi đỏ có $5$ cách.\\
+Lấy $1$ bi xanh có $4$ cách.\\
+Theo quy tắc nhân, số cách lấy $2$ bi có đủ cả $2$ màu là $5\cdot 4=20$ cách.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Đếm số tự nhiên thoả mãn điều kiện}
+% ID: T10C8B23-ON1003-TN
+%[0D8H2-3]
+Từ các chữ số $0$, $1$, $2$, $3$, $4$, $5$ có thể lập được bao nhiêu số chẵn có $4$ chữ số đôi một khác nhau?
+\choice
+{\True  $156$}
+{$240$}
+{$160$}
+{$752$}
+\loigiai{
+Gọi số cần tìm là $\overline{a b c d}$, trong đó $a\neq 0$ và $a$, $b$, $c$, $d$ đôi một khác nhau.\\
+Vì $\overline{a b c d}$ là số chẵn nên $d\in\left\{0;2;4\right\}$.
+\begin{enumerate}[TH1:]
+\item Nếu $d=0$
+\begin{itemize}
+\item $d$ có $1$ cách chọn.
+\item $a$ có $5$ cách chọn.
+\item $b$ có $4$ cách chọn.
+\item $c$ có $3$ cách chọn.
+\end{itemize}
+Suy ra có $1\cdot5\cdot4\cdot3=60$ cách chọn.
+\item 	Nếu $d\ne 0$
+\begin{itemize}
+\item $d$ có $2$ cách chọn.
+\item $a$ có $4$ cách chọn.
+\item $b$ có $4$ cách chọn.
+\item $c$ có $3$ cách chọn.
+\end{itemize}
+Suy ra có $2\cdot4\cdot4\cdot3=96$ cách chọn.
+\end{enumerate}
+Vậy có $60+96=156$ số chẵn có $4$ chữ số khác nhau.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Đếm số tự nhiên thoả mãn điều kiện}
+% ID: T10C8B23-ON1004-TN
+%[0D8V2-3]
+Có bao nhiêu số tự nhiên lẻ có $6$ chữ số và chia hết cho $9$?
+\choice
+{$30\,000$}
+{$40\,000$}
+{\True $50\,000$}
+{$60\,000$}
+\loigiai{
+\textbf{Cách 1:}\\
+Gọi số có $6$ chữ số và chia hết cho $9$ là $\overline{a b c d e f}$.\\
+Số tự nhiên lẻ nên $f$ có số cách chọn là  $5$ cách.\\
+Số cách chọn $b$, $c$, $d$, $e$ là  $10^4$ cách.\\
+Gọi $r$ là số dư khi tổng $\left(b+c+d+e+f\right)$ chia cho $9$.\\
+Để $\overline{a b c d e f}$ chia hết cho $9$ thì $r+a\,\vdots\, 9$. Mà $0<r+a<18 \Rightarrow r+a=9 \Rightarrow a=9-r \Rightarrow a$ có $1$ cách chọn.\\
+Vậy số các số tự nhiên lẻ có $6$ chữ số và chia hết cho $9$ là $5\cdot10^4\cdot1=50\,000$ số.\\
+\textbf{Cách 2:}\\
+Số lẻ nhỏ nhất có $6$ chữ số và chia hết cho $9$ là $100\,017$.\\
+Số lẻ lớn nhất có $6$ chữ số và chia hết cho $9$ là $999\,999$.\\
+Hai số liên tiếp là số lẻ có $6$ chữ số và chia hết cho $9$, cách nhau $18$ đơn vị.\\
+Vậy số các số tự nhiên lẻ có $6$ chữ số và chia hết cho $9$ là $\dfrac{999\,999-100\,017}{18}+1=50\,000$ số.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Dùng quy tắc nhân}
+% ID: T10C8B23-ON1005-TN
+%[0D8N1-2]
+Bạn Nhân có $5$ con gà trống và $4$ con gà mái. Bạn Nhân có bao nhiêu cách chọn một cặp gà gồm một trống và một mái để tặng cho bạn Tài?
+\choice
+{$9$}
+{$5$}
+{\True $20$}
+{$4$}
+\loigiai{
+Số cách chọn một con gà trống là $5$ (cách).\\
+Số cách chọn một con gà mái là $4$ (cách).\\
+Áp dụng quy tắc nhân ta có $ 5\cdot 4=20$ (cách).}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Đếm số tự nhiên thoả mãn điều kiện}
+% ID: T10C8B23-ON1006-TN
+%[0D8N1-2]
+Giả sử một công việc được chia thành hai công đoạn. Công đoạn thứ nhất có $m_1$ cách thực hiện và ứng với mỗi cách đó có $m_2$ cách thực hiện công đoạn thứ hai. Khi đó, số cách thực hiện công việc đó là
+\choice
+{\True $m_1 \cdot m_2$}
+{$m_1^{m_2}$}
+{$2m_1m_2$}
+{$m_1 + m_2$}
+\loigiai{
+Áp dụng quy tắc nhân: Nếu công việc có 2 công đoạn, công đoạn 1 có $m_1$ cách, ứng với mỗi cách đó công đoạn 2 có $m_2$ cách, thì số cách hoàn thành công việc là $m_1 \cdot m_2$.
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Dùng sơ đồ hình cây}
+% ID: T10C8B23-ON1007-TN
+%[0D8H2-5]
+Trong kho đèn trang trí đang còn $5$ bóng đèn loại $I$, $7$ bóng đèn loại $II$, các bóng đèn đều khác nhau về màu sắc và hình dáng. Lấy ra $5$ bóng đèn bất kỳ. Hỏi có bao nhiêu khả năng xảy ra số bóng đèn loại $I$ nhiều hơn số bóng đèn loại $II$?
+\choice
+{\True $246$}
+{$3360$}
+{$3480$}
+{$245$}
+\loigiai{
+Có $3$ trường hợp xảy ra:
+\begin{enumerate}[TH 1:]
+\item Lấy được $5$ bóng đèn loại $I$ có $1$ cách.
+\item Lấy được $4$ bóng đèn loại $I$, $1$ bóng đèn loại $II$ có $\mathrm{C}_5^4\cdot \mathrm{C}_7^1$ cách.
+\item Lấy được $3$ bóng đèn loại $I$, $2$ bóng đèn loại $II$ có $\mathrm{C}_5^3\cdot \mathrm{C}_7^2$ cách.
+\end{enumerate}
+Theo quy tắc cộng, có $1+\mathrm{C}_5^4\cdot \mathrm{C}_7^1+\mathrm{C}_5^3\cdot \mathrm{C}_7^2=246$ cách.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Dùng sơ đồ hình cây}
+% ID: T10C8B23-ON1008-TN
+%[0D8N1-3]
+Một người có $5$ cái áo khác nhau trong đó $3$ áo màu trắng và $2$ áo màu xanh, có $3$ cái cà vạt khác nhau trong đó có $1$ cà vạt màu đỏ và $2$ cà vạt màu vàng. Hỏi người đó có bao nhiêu cách phối một bộ đồ biết nếu chọn áo xanh thì không cà vạt màu đỏ?
+\choice
+{$15$}
+{$5$}
+{$10$}
+{\True $13$}
+\loigiai{
+\begin{enumerate}[TH1:]
+\item Chọn áo màu trắng có $3$ cách.\\
+Chọn cà vạt có $3$ cách\\
+Vậy có $3\cdot3=9$ cách phối một bộ đồ.
+\item Chọn áo màu xanh có $2$ cách.\\
+Chọn cà vạt màu vàng có $2$ cách.\\
+Vậy có $2\cdot2=4$ cách phối một bộ đồ.
+\end{enumerate}
+Theo quy tắc cộng ta có cách phối một bộ đồ thỏa mãn yêu cầu là  $9+4=13$ cách.
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Dùng quy tắc cộng}
+% ID: T10C8B23-ON1009-TN
+%[0D8N1-1]
+Từ thành phố $A$ đến thành phố $B$ có $5$ cách đi bằng đường bộ, $3$ cách đi bằng đường thủy và $2$ cách đi bằng đường hàng không. Hỏi có bao nhiêu cách đi từ thành phố $A$ đến thành phố $B$?
+\choice
+{$15$}
+{\True $10$}
+{$30$}
+{$16$}
+\loigiai{Theo quy tắc cộng có $5+3+2=10$ cách đi từ thành phố $A$ đến thành phố $B$.
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Dùng quy tắc cộng}
+% ID: T10C8B23-ON1010-TN
+%[0D8H1-3]
+Cho hai đường thẳng song song $d$ và $d'$. Trên đường thẳng $d$ lấy $5$ điểm khác nhau, trên đường thẳng $d'$ lấy $8$ điểm khác nhau. Hỏi có thể vẽ được bao nhiêu vectơ mà các điểm đầu và điểm cuối không cùng nằm trên một đường thẳng $d$ hoặc $d'$?
+\choice
+{$32$}
+{$13$}
+{\True $80$}
+{$40$}
+\loigiai{
+\begin{itemize}
+\item Chọn điểm đầu trên $d$ và điểm cuối trên $d'$ thì số vectơ có được là $5\cdot8=40$.
+\item Chọn điểm đầu trên $d'$ và điểm cuối trên $d$ thì số vectơ có được là $5\cdot8=40$.
+\end{itemize}
+Vậy số vectơ có được là $40+40=80$.
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Dùng quy tắc cộng}
+% ID: T10C8B23-ON1011-TN
+%[0D8N1-1]
+Một trường THPT được cử một học sinh đi dự trại hè toàn quốc. Nhà trường quyết định chọn một học sinh giỏi khối $10$ hoặc khối $11$. Hỏi nhà trường có bao nhiêu cách chọn, nếu biết rằng khối $10$ có $275$ học sinh giỏi và khối $11$ có $135$ học sinh giỏi?
+\choice
+{$3265$}
+{$275$}
+{\True $410$}
+{$135$}
+\loigiai{
+Số cách chọn học sinh giỏi khối $10$ là $275$ cách chọn.\\
+Số cách chọn học sinh giỏi khối $11$ là $135$ cách chọn.\\
+Vậy số cách chọn học sinh giỏi khối $10$ hoặc khối $11$ là $275 + 135 = 410$ cách chọn.
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Dùng sơ đồ hình cây}
+% ID: T10C8B23-ON1012-TN
+%[0D0H2-5]
+Có hai hộp bút chì màu. Hộp thứ nhất có $5$ bút chì màu đỏ khác nhau và $7$ bút chì màu xanh khác nhau. Hộp thứ hai có $8$ bút chì màu đỏ khác nhau và $4$ bút chì màu xanh khác nhau. Chọn ngẫu nhiên hai cây bút chì. Số cách để có $1$ cây bút chì màu đỏ và $1$ cây bút chì màu xanh là
+\choice
+{\True $143$}
+{$35$}
+{$32$}
+{$24$}
+\loigiai{
+\begin{itemize}
+\item Số cách để chọn được $1$ cây bút chì màu đỏ là $5+8=13$ cách.
+\item Số cách để chọn được $1$ cây bút chì màu xanh là $7+4=11$ cách.
+\end{itemize}
+Vậy có $13\cdot11=143$ cách.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Đếm số tự nhiên thoả mãn điều kiện}
+% ID: T10C8B23-ON1013-DS
+%[0D8N1-1]
+Trong một cuộc thi tìm hiểu về đất nước Việt Nam, ban tổ chức công bố danh sách các đề tài bao gồm: $6$ đề tài về lịch sử, $5$ đề tài về thiên nhiên, $4$ đề tài về con người và $3$ đề tài về văn hóa. Mỗi thí sinh được quyền chọn một đề tài. Khi đó, xét tính đúng sai của các mệnh đề sau
+\choiceTF
+{\True Chọn một đề tài thiên nhiên có $5$ cách}
+{Mỗi thí sinh có $360$ khả năng lựa chọn đề tài}
+{\True Chọn một đề tài văn hóa có $3$ cách}
+{Chọn một đề tài lịch sử có $720$ cách}
+\loigiai{
+\begin{itemchoice}
+\itemch \textbf{Đúng}. Chọn một đề tài thiên nhiên có $5$ cách.
+\itemch \textbf{Sai}. Theo quy tắc cộng, số cách chọn một đề tài là  $6+5+4+3=18$ cách.
+\itemch \textbf{Đúng}. Chọn một đề tài văn hóa có $3$ cách.
+\itemch \textbf{Sai}. Chọn một đề tài lịch sử có $6$ cách.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Đếm số tự nhiên thoả mãn điều kiện}
+% ID: T10C8B23-ON1014-DS
+%[0D8N1-3]
+Trên giá sách có $5$ quyển sách Tiếng Anh khác nhau, $6$ quyển sách Toán khác nhau và $8$ quyển sách Tiếng Việt khác nhau. Xét tính đúng sai của các mệnh đề sau
+\choiceTF
+{\True Số cách chọn ba quyển sách khác môn là $240$ cách}
+{Số cách chọn hai quyển gồm Tiếng Anh và Toán là $11$ cách}
+{\True Số cách chọn ra một quyển sách từ số sách đã cho là $19$ cách}
+{\True Số cách chọn hai quyển sách khác môn là $118$ cách}
+\loigiai{
+\begin{itemchoice}
+\itemch \textbf{Đúng}.
+\begin{itemize}
+\item Chọn một quyển sách Tiếng Anh có $5$ cách.
+\item Chọn một quyển sách Toán có $6$ cách.
+\item Chọn một quyển sách Tiếng Việt có $8$ cách.
+\end{itemize}
+Số cách chọn ba quyển sách khác môn là  $5\cdot6\cdot 8=240$ cách.
+\itemch \textbf{Sai}. Chọn được hai quyển gồm Tiếng Anh và Toán.\\
+Số cách chọn là $5\cdot 6=30$ cách.
+\itemch \textbf{Đúng}.
+Số cách chọn ra một quyển sách từ số sách đã cho $5+6+8=19$ cách.
+\itemch \textbf{Đúng}.
+\begin{enumerate}[TH1:]
+\item Chọn được hai quyển gồm Tiếng Anh và Toán.\\
+Số cách chọn là $5\cdot6=30$ cách.
+\item Chọn được hai quyển gồm Tiếng Anh và Tiếng Việt.\\
+Số cách chọn là $5\cdot 8=40$ cách.
+\item Chọn được hai quyển gồm Toán và Tiếng Việt.\\
+Số cách chọn là $6\cdot 8=48$ cách.
+\end{enumerate}
+Số cách chọn hai quyển sách khác môn là  $30+40+48=118$ cách.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Dùng sơ đồ hình cây}
+% ID: T10C8B23-ON1015-DS
+%[0D8N1-1]
+Trên bàn có $8$ chiếc bút chì khác nhau, $6$ chiếc bút bi khác nhau và $10$ cuốn tập khác nhau. Xét các mệnh đề sau:
+\choiceTF
+{Có $480$ cách chọn một đồ vật duy nhất là một cây bút chì hoặc một cây bút bi hoặc một cuốn tập}
+{\True Nếu chọn một cây bút chì thì có $8$ cách}
+{\True Nếu chọn một cuốn tập thì có $10$ cách}
+{\True Nếu chọn một cây bút bi thì có $6$ cách}
+\loigiai{
+\begin{itemchoice}
+\itemch \textbf{Sai}. Theo quy tắc cộng, ta có $8+6+10=24$ cách chọn.
+\itemch \textbf{Đúng}. Nếu chọn một cây bút chì có $8$ cách.
+\itemch \textbf{Đúng}. Nếu chọn một cuốn tập có $10$ cách.
+\itemch \textbf{Đúng}. Nếu chọn một cây bút bi có $6$ cách.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Đếm số tự nhiên thoả mãn điều kiện}
+% ID: T10C8B23-ON1016-DS
+%[0D8H1-2]
+Lớp $10$A có $36$ học sinh. Giáo viên chủ nhiệm muốn chọn ra một ban cán sự lớp gồm $1$ lớp trưởng, $1$ lớp phó học tập, $1$ lớp phó văn thể và $1$ lớp phó kỉ luật. Khi đó
+\choiceTF
+{\True Có $36$ cách chọn lớp trưởng}
+{Sau khi chọn lớp trưởng, có $36$ cách chọn lớp phó học tập}
+{\True Sau khi chọn lớp trưởng và lớp phó học tập, có $34$ cách chọn lớp phó văn thể}
+{Số cách chọn một ban cán sự lớp là $138$}
+\loigiai{
+Việc chọn một ban cán sự lớp là thực hiện liên tiếp bốn hành động.
+\begin{itemchoice}
+\itemch Có $36$ cách chọn lớp trưởng.
+\itemch Sau khi chọn lớp trưởng, có $35$ cách chọn lớp phó học tập.
+\itemch Sau khi chọn lớp trưởng và lớp phó học tập, có $34$ cách chọn lớp phó văn thể.
+\itemch Sau khi chọn lớp trưởng, lớp phó học tập và lớp phó văn thể, có $33$ cách chọn lớp phó kỉ luật.\\
+Vậy số cách chọn một ban cán sự lớp là $36 \cdot 35\cdot 34\cdot 33=1\,413\,720$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Dùng sơ đồ hình cây}
+% ID: T10C8B23-ON1017-TLN
+%[0D8N1-2]
+Một siêu thị có $8$ loại bánh, $5$ loại nước giải khát và $7$ loại trái cây khác nhau. Hỏi có bao nhiêu cách chọn một món hàng là bánh, hoặc nước giải khát, hoặc trái cây?
+\par\shortans{20}
+\loigiai{
+Việc chọn một món hàng có ba phương án thực hiện.\\
+\textit{Phương án 1:} Chọn một loại bánh, có $8$ cách.\\
+\textit{Phương án 2:} Chọn một loại nước giải khát, có $5$ cách.\\
+\textit{Phương án 3:} Chọn một loại trái cây, có $7$ cách.\\
+Áp dụng \textbf{quy tắc cộng}, ta có số cách chọn một món hàng là $8+5+7=20$.\\
+Vậy có $20$ cách chọn một món hàng.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Dùng sơ đồ hình cây}
+% ID: T10C8B23-ON1018-TLN
+%[0D8N1-2]
+Một cửa hàng có $12$ loại bút và $15$ loại vở khác nhau. Hỏi có bao nhiêu cách chọn ra một món hàng là một cây bút hoặc một quyển vở để tặng thưởng cho học sinh?
+\par\shortans{27}
+\loigiai{
+Việc chọn một món quà có hai phương án thực hiện.\\
+\textit{Phương án 1:} Chọn một cây bút, có $12$ cách.\\
+\textit{Phương án 2:} Chọn một quyển vở, có $15$ cách.\\
+Theo quy tắc cộng, có $12 + 15 =27$ cách chọn một món quà là bút hoặc vở.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Dùng quy tắc cộng}
+% ID: T10C8B23-ON1019-TLN
+%[0D8N1-1]
+Trong một trường THPT, khối $11$ có $280$ học sinh nam và $325$ học sinh nữ. Nhà trường cần chọn một học sinh ở khối $11$ đi dự dạ hội của học sinh thành phố. Hỏi nhà trường có bao nhiêu cách chọn?
+\shortans{605}
+\loigiai{
+Phương án $1$: Nếu chọn một học sinh nam có $280$ cách.\\
+Phương án $2$: Nếu chọn một học sinh nữ có $325$ cách.\\
+Theo quy tắc cộng, ta có $280+325=605$ cách chọn.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Dùng quy tắc cộng}
+% ID: T10C8B23-ON1020-TLN
+%[0D8H1-3]
+Một trường THPT được cử một học sinh đi dự trại hè toàn quốc. Nhà trường quyết định chọn một học sinh giỏi lớp 11A hoặc lớp 12A. Hỏi nhà trường có bao nhiêu cách chọn, nếu biết rằng lớp 11A có $20$ học sinh giỏi và lớp 12A có $22$ học sinh giỏi?
+\shortans{42}
+\loigiai{
+Nhà trường có hai phương án để thực hiện là
+\begin{enumerate}[TH 1:]
+\item Chọn một học sinh giỏi từ lớp 11A có $20$ cách.
+\item Chọn một học sinh giỏi từ lớp 12A có $22$ cách.
+\end{enumerate}
+Theo quy tắc cộng, nhà trường sẽ có $20+22=42$ cách chọn thỏa mãn.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+\dangbt{Đếm số tự nhiên thoả mãn điều kiện}
+% ID: T10C8B23-ON1021-TLN
+Cho tập hợp $A=\{1;2;3;4;5;6;7;8\}$. Từ các phần tử của $A$ lập các số có $8$ chữ số đôi một khác nhau, là số lẻ và không chia hết cho $5$. Gọi $N$ là số các số lập được. Tính tổng các chữ số của $N$.
+\shortans{9}
+\loigiai{
+Chữ số tận cùng thuộc $\{1;3;7\}$ nên có $3$ cách chọn.
+
+Bảy chữ số còn lại xếp vào bảy vị trí còn lại, có $7\cdot6\cdot5\cdot4\cdot3\cdot2\cdot1=5\,040$ cách.
+
+Suy ra $N=3\cdot5\,040=15\,120$. Tổng các chữ số của $N$ là $1+5+1+2+0=9$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Đếm số tự nhiên thoả mãn điều kiện}
+% ID: T10C8B23-ON1022-TLN
+%[0D8N1-1]
+Trong một cuộc thi tìm hiểu về đất nước Việt Nam, ban tổ chức công bố danh sách các đề tài bao gồm: $8$ đề tài về lịch sử, $7$ đề tài về thiên nhiên, $10$ đề tài về con người và $6$ đề tài về văn hóa. Mỗi thí sinh được quyền chọn một đề tài. Hỏi mỗi thí sinh có bao nhiêu khả năng lựa chọn đề tài?
+\shortans{31}
+\loigiai{
+\begin{enumerate}[TH1:]
+\item Nếu chọn đề tài về lịch sử có $8$ cách.
+\item Nếu chọn đề tài về thiên nhiên có $7$ cách.
+\item Nếu chọn đề tài về con người có $10$ cách.
+\item Nếu chọn đề tài về văn hóa có $6$ cách.
+\end{enumerate}
+Theo quy tắc cộng, ta có $8+7+10+6=31$ cách chọn.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{ex}
+\dangbt{Dùng sơ đồ hình cây}
+% ID: T10C8B23-ON1023-TL
+%[0D8N1-2]
+Tại một nhà hàng chuyên phục vụ cơm trưa văn phòng, thực đơn có $5$ món chính, $3$ món phụ và $4$ loại đồ uống. Tại đây, thực khách có bao nhiêu cách chọn bữa trưa gồm một món chính, một món phụ và một loại đồ uống?
+\loigiai{
+Công việc gồm $3$ bước:
+\begin{itemize}
+\item \textit{Bước 1:} Chọn món chính, có $5$ cách.
+\item \textit{Bước 2:} Chọn món phụ, có $3$ cách.
+\item \textit{Bước 3:} Chọn đồ uống, có $4$ cách.
+\end{itemize}
+Áp dụng quy tắc nhân, thực khách có $5 \cdot 4 \cdot 3 = 60$ cách chọn bữa trưa.
+}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+\dangbt{Dùng quy tắc cộng}
+% ID: T10C8B23-ON1024-TL
+%[0D8N1-2]
+	Có ba thị trấn $A$, $B$, $C$.  Có $5$ con đường để đi từ $A$ đến $B$, có $3$ con đường  để đi từ $B$ đến $C$. Có bao nhiêu cách chọn một con đường để đi từ $A$, qua $B$ rồi đến $C$?
+	\begin{center}
+		\begin{tikzpicture}[>= stealth, line cap= round, line join= round, font=\footnotesize, scale=1]
+			\node[circle,fill=yellow,draw] (A)
+			at (0,0){A};
+			\node[circle,fill=blue!30,draw]
+			(B) at (4,0){B};
+			\node[circle,fill=red,draw] (C)
+			at (8,0){C};
+			\draw
+			(A)to[bend left=15]
+			(B)
+			(A)to[bend left=35]
+			(B)
+			(A)--(B)
+			(A)to[bend left=-15]
+			(B)
+			(A)to[bend left=-35]
+			(B)
+			;
+			\draw
+			(B)to[bend left=15]
+			(C)
+			(B)--(C)
+			(B)to[bend left=-15]
+			(C)
+			;
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Việc đi từ $A$, qua $B$ rồi đến $C$ gồm hai công đoạn:
+		\begin{itemize}
+			\item \textit{Công đoạn thứ nhất:} Đi từ $A$ đến $B$, có $5$ con đường đi.
+			\item \textit{Công đoạn thứ hai:} Ứng với mỗi cách chọn đường đi từ $A$ đến $B$, có $3$ cách chọn đường đi từ $B$ đến $C$.
+		\end{itemize}
+		Theo quy tắc nhân, có $5 \cdot 3 = 15$ cách chọn để đi từ $A$, qua $B$ rồi đến $C$.
+	}
+\end{ex}

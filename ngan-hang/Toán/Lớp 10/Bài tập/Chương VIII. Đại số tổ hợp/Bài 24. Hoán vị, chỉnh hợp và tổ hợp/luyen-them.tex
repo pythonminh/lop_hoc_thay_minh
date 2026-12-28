@@ -1,0 +1,845 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VIII. Đại số tổ hợp
+% Bài: Bài 24. Hoán vị, chỉnh hợp và tổ hợp
+% Số câu: 46
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT001-TN
+%[0D8H2-3]
+Có bao nhiêu số tự nhiên có $5$ chữ số, các chữ số khác $0$ và đôi một khác nhau?
+\choice
+{$5!$}
+{$9^5$}
+{$\mathrm{C}_9^5$}
+{\True $\mathrm{A}_9^5$}
+\loigiai{
+Mỗi cách lập số tự nhiên có $5$ chữ số, các chữ số khác $0$ và đôi một khác nhau là một chỉnh hợp chập $5$ của $9$ phần tử.\\
+Vậy có tất cả $\mathrm{A}_9^5$ số cần tìm.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT002-TN
+%[0D8H2-3]
+Có bao nhiêu số tự nhiên có $5$ chữ số dạng $\overline{abcde}$ và thỏa mãn $a\le b<c\le d\le e$?
+\choice
+{$\mathrm{A}_9^5$}
+{$\mathrm{A}_{15}^5$}
+{$\mathrm{C}_9^5$}
+{\True $\mathrm{C}_{12}^5$}
+\loigiai{
+Ta có $1\le a<b+1<c+1<d+2<e+3\le 12$.\\
+Với mỗi bộ số $a,b+1,c+1,d+2,e+3$ có $1$ số thỏa mãn đề bài.\\
+Vậy có $\mathrm{C}_{12}^5$ số thỏa mãn đề bài.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT003-TN
+%[0D8N2-6]
+Số giao điểm tối đa của $10$ đường thẳng phân biệt là
+\choice
+{$50$}
+{$100$}
+{$120$}
+{\True $45$}
+\loigiai{
+Số giao điểm tối đa của $10$ đường thẳng phân biệt là $\mathrm{C}_{10}^2=45$.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT004-TN
+%[0D8H2-6]
+Số đường chéo của một lục giác lồi là
+\choice
+{$6$}
+{$18$}
+{\True $9$}
+{$30$}
+\loigiai{
+Số đoạn thẳng tạo bởi hai điểm bất kỳ từ các đỉnh của hình lục giác lồi là $\mathrm{C}_6^2=15$.\\
+Trong số các đoạn thẳng này có $6$ đoạn thẳng là cạnh và $15-6=9$ đoạn thẳng là đường chéo.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT005-TN
+%[0D8N2-6]
+Cho $10$ điểm phân biệt cùng nằm trên một đường tròn, số tam giác tạo thành là
+\choice
+{$720$}
+{\True $120$}
+{$82$}
+{$186$}
+\loigiai{
+Vì các điểm đã cho phân biệt và nằm trên một đường tròn nên không có $3$ điểm nào thẳng hàng.\\
+Số tam giác được tạo thành là số cách chọn ra $3$ trong số $10$ điểm đã cho.\\
+Do đó, số tam giác tạo thành bằng $\mathrm{C}_{10}^3=120$.}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT006-TN
+%[0D8H2-4]
+Có $14$ người gồm $8$ nam và $6$ nữ. Có bao nhiêu cách chọn một tổ $6$ người trong đó có nhiều nhất $2$ nữ?
+\choice
+{$1\ 524$}
+{$472$}
+{\True $1\ 414$}
+{$3\ 003$}
+\loigiai{
+Ta có các trường hợp sau:
+\begin{itemize}
+\item Chọn $6$ nam và không có nữ có $\mathrm{C}_8^6=28$ (cách).
+\item Chọn $1$ nữ và $5$ nam có $\mathrm{C}_6^1\mathrm{C}_8^5=336$ (cách).
+\item Chọn $2$ nữ $4$ nam có $\mathrm{C}_6^2\mathrm{C}_8^4=1\ 050$ (cách).
+\end{itemize}
+Theo quy tắc cộng ta có $28+336+1\ 050=1\ 414$ cách để chọn một tổ có $6$ người trong đó có nhiều nhất $2$ nữ.
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT007-TN
+%[0D8H2-3]
+Có bao nhiêu số có ba chữ số đôi một khác nhau mà các chữ số đó thuộc tập hợp $\left\{1;2;3;..;9\right\}$?
+\choice
+{$\mathrm{C}_9^3$}
+{$9^3$}
+{\True $\mathrm{A}_9^3$}
+{$3^9$}
+\loigiai{
+Số tự nhiên có ba chữ số đôi một khác nhau mà các chữ số đó thuộc tập hợp $\left\{1;2;3;..;9\right\}$ là $\mathrm{A}_9^3$.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT008-TN
+%[0D8H2-6]
+Số giao điểm tối đa của $5$ đường tròn phân biệt là
+\choice
+{$10$}
+{$22$}
+{$18$}
+{\True $20$}
+\loigiai{
+Hai đường tròn phân biệt có tối đa $2$ giao điểm.
+
+Số cặp đường tròn là $\mathrm{C}_5^2=10$, nên số giao điểm tối đa của $5$ đường tròn là $2\cdot10=20$.
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT009-TN
+%[0D8H2-2]
+Gọi $n_1$, $n_2$ là hai nghiệm của phương trình $\dfrac{1}{\mathrm{C}_n^1}-\dfrac{1}{\mathrm{C}_{n+1}^2}=\dfrac{7}{6\mathrm{C}_{n+4}^1}$. Khi đó $n_1^2+n_2^2$ bằng
+\choice
+{$85$}
+{$64$}
+{$80$}
+{\True $73$}
+\loigiai{
+Điều kiện $\heva{&n\geq 1\\ &n+1\geq 2\\ &n+4\geq 1 \\&n\in \mathbb{N}}\Leftrightarrow\heva{& n\geq 1 \\ & n\in\mathbb{N}.}$\\
+Khi đó \begin{eqnarray*}
+\dfrac{1}{\mathrm{C}_n^1}-\dfrac{1}{\mathrm{C}_{n+1}^2}=\dfrac{7}{6\mathrm{C}_{n+4}^1} &
+\Leftrightarrow & \dfrac{1}{n}-\dfrac{1}{\dfrac{(n+1)n}{2}}=\dfrac{7}{6(n+4)}\\
+&\Leftrightarrow & \dfrac{1}{n}-\dfrac{2}{n(n+1)}=\dfrac{7}{6(n+4)}\\
+&\Leftrightarrow & 6(n+1)(n+4)-12(n+4)=7n(n+1)\\
+&\Leftrightarrow & n^2-11n+24=0\\
+&\Leftrightarrow& \hoac{&n=8 &&(\text{nhận}) \\&n=3&&(\text{nhận}).}
+\end{eqnarray*}
+Vậy $n_1^2+n_2^2=8^2+3^2=73$.}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT010-TN
+%[0D8N2-1]
+Cho $n\in{\mathbb{N}^{*}}$ thỏa mãn $\mathrm{C}_n^5=2002$. Tính $\mathrm{A}_n^5$.
+\choice
+{\True $240\ 240$}
+{$10\ 010$}
+{$40\ 040$}
+{$2\ 007$}
+\loigiai{
+Ta có $\mathrm{A}_n^5=\mathrm{C}_n^5\cdot 5!=240\ 240$.}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT011-TN
+%[0D8H2-2]
+Nghiệm của phương trình $\mathrm{A}_n^3=20n$ là
+\choice
+{$n=5$}
+{\True $n=6$}
+{$n=8$}
+{$n=9$}
+\loigiai{
+Điều kiện $\heva{&n\in \mathbb{N} \\&n\ge 3.}$\\
+Ta có  $\mathrm{A}_n^3=20n\Leftrightarrow n\left(n-1\right)\left(n-2\right)=20n\Leftrightarrow n^2-3n-18=0\Leftrightarrow \hoac{&n=6&&(\text{nhận}) \\&n=-3&&(\text{loại}).}$\\
+Vậy nghiệm của phương trình đã cho là $n=6$.
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT012-TN
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8N2-1]
+Số các hoán vị của $5$ phần tử là
+\choice
+{\True $120$}
+{$5$}
+{$60$}
+{$25$}
+\loigiai{ Số các hoán vị của $5$ phần tử là $\mathrm{P}_5=5!=120$.
+}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT013-TN
+Cho $n$, $k$ là hai số tự nhiên thoả mãn $1\leq k\leq n$. Công thức nào sau đây đúng?
+\choice
+{$\mathrm{P}_n=n$}
+{\True $\mathrm{A}_n^k=\dfrac{n!}{(n-k)!}$}
+{$\mathrm{C}_n^k=\dfrac{n!}{(n-k)!}$}
+{$k\cdot \mathrm{C}_n^k=\mathrm{A}_n^k$}
+\loigiai
+{Ta có $\mathrm{A}_n^k=\dfrac{n!}{(n-k)!}$.
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT014-TN
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8N2-1]
+Cho $n$ là một số nguyên dương với $n\geq 5$. Số các chỉnh hợp chập $5$ của $n$ phần tử là
+\choice
+{\True $\mathrm{A}_n^5$}
+{$\mathrm{C}_n^5$}
+{$5!$}
+{$n!$}
+\loigiai{
+Số các chỉnh hợp chập $5$ của $n$ phần tử là $\mathrm{A}_n^5$.
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT015-TN
+%[0D8N2-6]
+Trong mặt phẳng cho tập hợp gồm $25$ điểm phân biệt. Có bao nhiêu véc-tơ khác véc-tơ $\overrightarrow{0}$ có điểm đầu và điểm cuối thuộc tập hợp điểm này?
+\choice
+{$50$}
+{$300$}
+{\True $600$}
+{$625$}
+\loigiai{
+Số véc-tơ khác $\overrightarrow{0}$ có điểm đầu và điểm cuối được tạo ra bởi $25$ điểm phân biệt là $\mathrm{A}_{25}^2=600$ véc-tơ.
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT016-TN
+%[0D8V2-6]
+Cho tập $A$ gồm $n$ điểm phân biệt trên mặt phẳng sao cho không có $3$ điểm nào thẳng hàng. Tìm $n$ sao cho số tam giác có $3$ đỉnh lấy từ $3$ điểm thuộc $A$ gấp đôi số đoạn thẳng được nối từ $2$ điểm thuộc $A$.
+\choice
+{$n=6$}
+{$n=12$}
+{\True $n=8$}
+{$n=15$}
+\loigiai{Điều kiện $n\in\mathbb{N}$, $n\geq 3$.\\
+Số tam giác có $3$ đỉnh thuộc tập $A$ là $\mathrm{C}_n^3$.\\
+Số đoạn thẳng được nối từ $2$ điểm thuộc tập $A$ là $\mathrm{C}_n^2$.\\
+Theo đề bài ta có \begin{eqnarray*}
+&&\mathrm{C}_n^3=2\mathrm{C}_n^2\\
+&\Leftrightarrow& \dfrac{n(n-1)(n-2)}{6}=2\cdot\dfrac{n(n-1)}{2}\\
+&\Leftrightarrow& n-2=6\Leftrightarrow n=8.
+\end{eqnarray*}
+Vậy $n=8$.}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT017-TN
+%[0D8H2-6]
+Cho $n$ điểm phân biệt. Xét tất cả các véc-tơ khác $\overrightarrow{0}$, có điểm đầu và điểm cuối là các điểm đã cho. Số véc-tơ thoả mãn là
+\choice
+{$n$}
+{$n-1$}
+{$\dfrac{n(n-1)}{2}$}
+{\True $n(n-1)$}
+\loigiai{
+Mỗi véc-tơ khác $\overrightarrow{0}$ là một chỉnh hợp chập $2$ của $n$ điểm đã cho.\\
+Vậy số véc-tơ thoả mãn bài toán là $\mathrm{A}_n^2=n(n-1)$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT018-TN
+%[0D8V2-6]
+Cho hai đường thẳng $d_1$ và $d_2$ song song với nhau. Trên $d_1$ có $10$ điểm phân biệt, trên $d_2$ có $n$ điểm phân biệt ($n\geq 2$). Biết rằng có $1725$ tam giác có các đỉnh là ba trong số các điểm thuộc $d_1$ và $d_2$ nói trên. Tìm tổng các chữ số của $n$.
+\choice
+{$3$}
+{\True $6$}
+{$4$}
+{$5$}
+\loigiai{
+Ta thấy cứ một điểm bất kì trên đường thẳng $d_1$ với hai điểm phân biệt trên $d_2$ hoặc cứ một điểm bất kì trên đường thẳng $d_2$ với hai điểm phân biệt trên $d_1$ tạo thành một tam giác.\\
+Do đó số tam giác có $3$ đỉnh trong số các điểm thuộc $d_1$ và $d_2$ là $10\cdot\mathrm{C}_n^2+n\mathrm{C}_{10}^2$.
+Ta có \begin{eqnarray*}
+10\cdot\mathrm{C}_n^2+n\mathrm{C}_{10}^2=1725 &
+\Leftrightarrow & 10\cdot\dfrac{n(n-1)}{2}+45n=1725\\
+&\Leftrightarrow & 5n\left(n-1\right)+45n-1725=0\\
+&\Leftrightarrow & 5n^2+40n-1725=0\\
+&\Leftrightarrow &\hoac{&n=15 \\&n=-23.}
+\end{eqnarray*}
+Vậy $n=15$ và $1+5=6$.}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT019-TN
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-6]
+Cho $26$ điểm phân biệt cho trước và không có $3$ điểm bất kì nào thẳng hàng, lập được bao nhiêu tam giác nhận các điểm đã cho làm đỉnh?
+\choice
+{\True $2\,600$}
+{$15\,972$}
+{$15\,600$}
+{$2\,967$}
+\loigiai{
+Mỗi tam giác được tạo thành có các đỉnh là các điểm đã cho tương ứng với một tổ hợp chập $3$ của $26$ phần tử.\\
+Vậy số tam giác cần tìm là  $\mathrm{C}_{26}^3=2\,600$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT020-TN
+%[0D8V2-6]
+Một đa giác lồi có số đường chéo gấp đôi số cạnh. Hỏi đa giác đó có bao nhiêu cạnh?
+\choice
+{\True $7$}
+{$6$}
+{$8$}
+{$5$}
+\loigiai{
+Giả sử đa giác lồi có $n$ cạnh $\left(n\in \mathbb{N}, n\ge 3\right)$.\\
+Khi đó số đường chéo của đa giác là  $\mathrm{C}_n^2-n=\dfrac{n(n-1)}{2}-n=\dfrac{n(n-3)}{2}$.\\
+Theo đề bài ta có $\dfrac{n(n-3)}{2}=2n\Leftrightarrow n^2-7n=0\Leftrightarrow \hoac{&n=0 &&(\text{loại}) \\&n=7 &&(\text{nhận}).}$\\
+Vậy đa giác có $7$ cạnh thì số đường chéo gấp đôi số cạnh.}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT021-TN
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-6]
+Cho đa giác lồi có $8$ đỉnh. Đa giác đó có bao nhiêu đường chéo?
+\choice
+{\True $20$}
+{$28$}
+{$56$}
+{$48$}
+\loigiai{
+Số đoạn thẳng nối $2$ đỉnh bất kì của đa giác là $\mathrm{C}_8^2$.\\
+Số cạnh của đa giác là $8$.\\
+Vậy số đường chéo của đa giác là $\mathrm{C}_8^2-8=20$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT022-TN
+%[0D8N2-2]
+Có bao nhiêu khả năng có thể xảy ra đối với thứ tự giữa các đội trong một giải bóng có $4$ đội bóng tham gia (giả sử rằng không có hai đội nào có điểm trùng nhau)?
+\choice
+{$4$}
+{$10$}
+{$16$}
+{\True $24$}
+\loigiai{
+Mỗi kết quả thứ tự của $4$ đội bóng là một hoán vị của $4$ phần tử.\\
+Vậy có tất cả $4!=24$ khả năng xảy ra.}
+\end{ex}
+
+% ===== Câu 23 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT023-TN
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-3]
+Gọi $S$ là tập các số tự nhiên có $3$ chữ số khác nhau lập từ các chữ số $1$, $2$, $5$, $6$, $8$, $9$. Số phần tử của tập $S$ là
+\choice
+{\True$\mathrm{A}_6^3$}
+{$\mathrm{A}_9^3$}
+{$\mathrm{C}_9^3$}
+{$\mathrm{C}_6^3$}
+\loigiai{Mỗi số tự nhiên có $3$ chữ số khác nhau lập từ các chữ số $1$, $2$, $5$, $6$, $8$, $9$ là một chỉnh hợp chập $3$ của $6$ phần tử. Do đó có $\mathrm{A}_6^3$ số thỏa mãn.}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT024-TN
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-5]
+Một túi có $18$ viên bi trong đó có $5$ bi xanh, $6$ bi đỏ, $7$ bi vàng. Chọn ngẫu nhiên $4$ viên bi. Số cách để chọn $4$ viên bi có đủ $3$ màu là
+\choice
+{\True $1\,575$}
+{$210$}
+{$3\,060$}
+{$6\,840$}
+\loigiai{
+Ta có
+\begin{enumerate}[TH1.]
+\item Chọn $4$ viên bi trong đó gồm $2$ xanh, $1$ đỏ, $1$ vàng. Khi đó
+\[\mathrm{C}_5^2\cdot \mathrm{C}_6^1\cdot\mathrm{C}_7^1=10\cdot 6 \cdot 7=420\,\text{(cách)}.\]
+\item Chọn $4$ viên bi trong đó gồm $1$ xanh, $2$ đỏ, $1$ vàng. Khi đó
+\[\mathrm{C}_5^1\cdot\mathrm{C}_6^2 \cdot \mathrm{C}_7^1=5\cdot 15\cdot7=525\,\text{(cách)}.\]
+\item Chọn $4$ viên bi trong đó gồm $1$ xanh, $1$ đỏ, $2$ vàng. Khi đó
+\[\mathrm{C}_5^1\cdot\mathrm{C}_6^1\cdot\mathrm{C}_7^2=5\cdot6\cdot 21=630\,\text{(cách)}.\]
+\end{enumerate}
+Vậy số cách chọn $4$ viên bi có đủ $3$ màu là $420+525+630=1\,575$ (cách).
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+% ===== Câu 25 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT025-DS
+%[0D8V2-7]
+Một đoàn tàu nhỏ có $3$ toa khách đỗ ở sân ga. Có $3$ hành khách không quen biết cùng bước lên tàu. Khi đó, xét tính đúng sai của các mệnh đề sau.
+\choiceTF
+{Số khả năng khách lên tàu tùy ý là $9$ khả năng}
+{Số khả năng $3$ hành khách lên cùng một toa là $1$ khả năng}
+{\True Số khả năng mỗi khách lên một toa là $6$ khả năng}
+{\True Số khả năng có $2$ hành khách cùng lên một toa, hành khách thứ ba thì lên toa khác là 18}
+\loigiai{
+\begin{itemchoice}
+\itemch Khách lên tàu tùy ý nên mỗi khách sẽ có $3$ lựa chọn. Vậy số khả năng thỏa mãn là $3 \cdot 3 \cdot 3=27$.
+\itemch Số khả năng $3$ hành khách lên cùng một toa là $3$.
+\itemch Số cách chọn $3$ toa để xếp $3$ hành khách là $\mathrm{A}_3^3=3!=6$.
+\itemch \textbf{Giai đoạn 1.} Chia $3$ hành khách ra làm hai nhóm X, Y: một nhóm có $2$ người và một nhóm có $1$ người. Số cách thực hiện là $\mathrm{C}_3^2 \cdot 1$.\\
+\textbf{Giai đoạn 2.} Chọn $2$ trong $3$ toa tàu để xếp hai nhóm vào, số cách thực hiện là $\mathrm{A}_3^2$.\\
+Vậy số cách xếp khách lên tàu thỏa mãn là $\mathrm{C}_3^2 \cdot 1 \cdot \mathrm{A}_3^2=18$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT026-DS
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-5]
+Một hộp có $24$ viên bi màu xanh và $16$ viên bi màu đỏ, các viên bi có cùng khối lượng và kích thước. Chọn ngẫu nhiên từ hộp $6$ viên bi.
+\choiceTF
+{\True Số cách chọn ngẫu nhiên $6$ viên bi từ hộp là $3\,838\,380$}
+{\True Số cách chọn ngẫu nhiên $6$ viên bi từ hộp sao cho có ít nhất $1$ viên bi màu xanh là $3\,830\,372$}
+{\True Số cách chọn ngẫu nhiên $6$ viên bi có cùng màu từ hộp là $142\,604$}
+{Số cách chọn ngẫu nhiên $6$ viên bi có đủ $2$ màu từ hộp là $3\,695\,667$}
+\loigiai{
+\begin{itemchoice}
+\itemch
+Hộp đã cho có tất cả $24+16=40$ viên bi.\\
+Số cách chọn ngẫu nhiên $6$ viên bi từ hộp là $\mathrm{C}_{40}^{6}=3\,838\,380$
+\itemch
+Số cách chọn $6$ viên bi từ hộp thỏa mãn không có viên bi màu xanh là $\mathrm{C}_{16}^{6}$.\\
+Suy ra số cách chọn ngẫu nhiên $6$ viên bi từ hộp sao cho có ít nhất $1$ viên bi màu xanh là
+\[\mathrm{C}_{40}^6-\mathrm{C}_{16}^6=3\,830\,372.\]
+\itemch
+Số cách chọn ngẫu nhiên $6$ viên bi cùng màu xanh trong hộp là $\mathrm{C}_{24}^6$.\\
+Số cách chọn ngẫu nhiên $6$ viên bi cùng màu đỏ trong hộp là $\mathrm{C}_{16}^6$.\\
+Suy ra số cách chọn ngẫu nhiên $6$ viên bi có cùng màu từ hộp là
+\[\mathrm{C}_{24}^6+\mathrm{C}_{16}^6=142\,604.\]
+\itemch
+Số cách chọn ngẫu nhiên $6$ viên bi có cùng màu từ hộp là $\mathrm{C}_{24}^6+\mathrm{C}_{16}^6$.\\
+Suy ra số cách chọn ngẫu nhiên $6$ viên bi có đủ $2$ màu từ hộp là
+\[\mathrm{C}_{40}^6-\left(\mathrm{C}_{24}^6+\mathrm{C}_{16}^6\right)=3\,695\,776.\]
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 27 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT027-TLN
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8N2-4]
+Chương trình Hạ Vũ của trường THPT chuyên Lương Thế Vinh có $10$ bạn tham gia vào Ban Tổ chức. Ban Tổ chức cần bầu ra $3$ bạn từ $10$ bạn nói trên để đảm nhiệm $3$ vị trí là Trưởng ban, Phó ban và Thư ký. Biết rằng cả $10$ bạn trong Ban Tổ chức đều có thể đảm nhiệm một trong ba vị trí này và mỗi bạn chỉ được đảm nhiệm một vị trí. Hỏi có bao nhiêu khả năng về kết quả của việc bầu chọn này?
+\shortans{720}
+\loigiai{
+Số khả năng về kết quả của việc bầu chọn này là $\mathrm{A}_{10}^3=720$.
+}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT028-TLN
+%[0D8H2-3]
+Từ các chữ số $0; 1; 2; 3; 4; 5; 6$ có thể lập được bao nhiêu số tự nhiên có ba chữ số khác nhau?
+\shortans{180}
+\loigiai{
+Số cách chọn ra chữ số hàng trăm là $6$ cách.\\
+Với chữ số hàng chục và chữ số hàng đơn vị, mỗi cách chọn ra $2$ số chính là một chỉnh hợp chập $2$ của $6$ phần tử.\\
+Vậy số các số tự nhiên có ba chữ số khác nhau lập được là $6 \cdot \mathrm{A}_6^2=180$.}
+\end{ex}
+
+% ===== Câu 29 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT029-TLN
+%[0D8V2-6]
+Cho đa giác lồi có $n$ cạnh $(n \geq 4)$. Tìm $n$ để đa giác đó có số đường chéo bằng số cạnh?
+\shortans{5}
+\loigiai{Số đường chéo của đa giác lồi $n$ cạnh là $\mathrm{C}_n^2-n=\dfrac{n(n-1)}{2}-n=\dfrac{n(n-3)}{2}$.\\
+Theo đề bài thì $\dfrac{n(n-3)}{2}=n \Leftrightarrow n^2-5 n=0\Leftrightarrow\hoac{& n=0 &&(\text{loại}) \\ & n=5.&&}$ \\
+Vậy đa giác cần tìm có $5$ cạnh.
+}
+\end{ex}
+
+% ===== Câu 30 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT030-TLN
+%[0D8H2-3]
+Có bao nhiêu số tự nhiên có ba chữ số dạng $\overline{a b c}$ với $a, b, c \in\{0; 1; 2; 3; 4; 5; 6\}$ sao cho $a<b<c$.
+\shortans{20}
+\loigiai{
+Vì số tự nhiên có ba chữ số dạng $\overline{abc}$ với $a, b, c \in\{0; 1; 2; 3; 4; 5; 6\}$ sao cho $a<b<c$ nên $a, b, c \in\{1; 2; 3; 4; 5; 6\}$.\\
+Suy ra số các số có dạng $\overline{abc}$ là $\mathrm{C}_6^3=20$.}
+\end{ex}
+
+% ===== Câu 31 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT031-TLN
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-5]
+Từ $5$ bông hồng vàng, $4$ bông hồng trắng và $6$ bông hồng đỏ, người ta muốn chọn ra một bó hoa gồm $7$ bông. Hỏi có bao nhiêu cách chọn trong đó có ít nhất $3$ bông hồng vàng và ít nhất $3$ bông hồng đỏ?
+\shortans{1050}
+\loigiai{
+Vì bó hoa có $7$ bông, trong đó ít nhất $3$ bông vàng và ít nhất $3$ bông đỏ nên có ba trường hợp.
+
+Trường hợp 1: $3$ vàng, $3$ đỏ, $1$ trắng, có $\mathrm{C}_5^3\cdot\mathrm{C}_6^3\cdot\mathrm{C}_4^1=10\cdot20\cdot4=800$ cách.
+
+Trường hợp 2: $4$ vàng, $3$ đỏ, có $\mathrm{C}_5^4\cdot\mathrm{C}_6^3=5\cdot20=100$ cách.
+
+Trường hợp 3: $3$ vàng, $4$ đỏ, có $\mathrm{C}_5^3\cdot\mathrm{C}_6^4=10\cdot15=150$ cách.
+
+Vậy có $800+100+150=1\,050$ cách chọn.
+}
+\end{ex}
+
+% ===== Câu 32 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT032-TLN
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-3]
+Từ các chữ số $1$, $2$, $4$, $5$, $6$, $7$, $8$ có thể lập được bao nhiêu số tự nhiên lẻ gồm $4$ chữ số khác nhau ?
+\shortans{360}
+\loigiai{
+Gọi số tự nhiên cần tìm có dạng $\overline{abcd}$, trong đó $a, b, c, d$ là các chữ số đôi một khác nhau được lấy từ tập hợp $\{1, 2, 4, 5, 6, 7, 8\}$.\\
+Vì số cần tìm là số lẻ nên chữ số tận cùng $d$ phải là một trong các chữ số $\{1, 5, 7\}$.
+\begin{enumerate}[Bước 1.]
+\item Chọn chữ số $d$. \\
+Vì $d$ là chữ số lẻ nên $d \in \{1, 5, 7\}$. Do đó có $3$ cách chọn $d$.
+\item Chọn $3$ chữ số còn lại $a,b,c$.\\
+Sau khi chọn $d$, còn lại $7-1=6$ chữ số. Chọn $3$ trong $6$ chữ số này và sắp xếp vào $3$ vị trí $a$, $b$, $c$ là một chỉnh hợp chập $3$ của $6$ phần tử.\\
+Số cách chọn là $A_6^3 = \dfrac{6!}{(6-3)!} = 6 \cdot 5 \cdot 4 = 120$ (cách).
+\end{enumerate}
+Theo quy tắc nhân, số các số tự nhiên lẻ gồm $4$ chữ số khác nhau có thể lập được là
+$$3 \cdot A_6^3 = 3 \cdot 120 = 360\,\text{(số).}$$
+}
+\end{ex}
+
+\subsection{Tự luận}
+
+% ===== Câu 33 =====
+\begin{ex}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT033-TL
+Từ các chữ số $0$, $1$, $2$, $3$, $4$, $5$ lập được bao nhiêu số tự nhiên có $6$ chữ số đôi một khác nhau, trong đó hai chữ số $3$ và $4$ đứng cạnh nhau?
+\loigiai{
+Xét số có hình thức $\overline{0bcdef}$.\\
+Số cách hoán đổi vị trí hai chữ số $3$, $4$ (cùng nhóm $X$) là $2$.\\
+Số cách hoán đổi vị trí của $X$ với các chữ số $1$, $2$, $5$ là $4!$.\\
+Do đó, số các số được lập theo hình thức này là $2\cdot 4!=48$.\\
+Xét số có hình thức $\overline{abcdef}$ trong đó $a$ được phép bằng $0$.\\
+Số cách hoán đổi vị trí của hai chữ số $3$, $4$ (cùng nhóm $X$) là $2$.\\
+Số cách hoán đổi vị trí của $X$ với các chữ số $0$, $1$, $2$, $5$ là $5!$\\
+Số các số được lập theo hình thức này là $2\cdot 5!=240$.\\
+Vậy số các số tự nhiên thỏa mãn đề bài là $240-48=192$.}
+\end{ex}
+
+% ===== Câu 34 =====
+\begin{bt}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT034-TL
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-4]
+Tổ Một có $4$ bạn nam và $5$ bạn nữ. Có bao nhiêu cách cử $3$ bạn của tổ làm trực nhật trong mỗi trường hợp sau?
+\begin{multicols}{2}
+\begin{enumerate}
+\item $3$ bạn gồm $2$ nam và $1$ nữ;
+\item $3$ bạn được chọn bất kì.
+\end{enumerate}
+\end{multicols}
+\loigiai{
+\begin{enumerate}
+\item Ta thực hiện hai bước liên tiếp
+\begin{itemize}
+\item \textbf{Bước 1.} Chọn $2$ bạn nam trong $4$ bạn nam, có $\mathrm{C}_4^2=6$ cách.
+\item \textbf{Bước 2.} Chọn $1$ bạn nữ trong $5$ bạn nữ, có $\mathrm{C}_5^1=5$ cách.
+\end{itemize}
+Vậy có $5\cdot 6=30 $ (cách).
+\item Chọn tuỳ ý $3$ trong $9$ bạn, có $
+\mathrm{C}_{9}^{3}=84 \text { (cách).}$
+\end{enumerate}}
+\end{bt}
+
+% ===== Câu 35 =====
+\begin{bt}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT035-TL
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-4]
+Từ một danh sách gồm $8$ người, người ta bầu ra một ủy ban gồm một chủ tịch, một phó chủ tịch, một thư kí và một ủy viên. Có bao nhiêu khả năng có thể về kết quả bầu ủy ban này?
+\loigiai{
+Mỗi cách chọn một ủy ban gồm một chủ tịch, một phó chủ tịch, một thư kí và một ủy viên là một chỉnh hợp chập $4$ của $8$, vậy có $
+\mathrm{A}_{8}^{4}=1\,680 \text { (cách).}$
+}\end{bt}
+
+% ===== Câu 36 =====
+\begin{bt}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT036-TL
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-5]
+Một nhóm gồm $7$ bạn đến trung tâm chăm sóc người cao tuổi làm từ thiện. Theo chỉ dẫn của trung tâm, $3$ bạn hỗ trợ đi lại, $2$ bạn hỗ trợ tắm rửa và $2$ bạn hỗ trợ ăn uống. Có bao nhiêu cách phân công các bạn trong nhóm làm các công việc trên?
+\loigiai{
+Ta thực hiện ba bước liên tiếp
+\begin{itemize}
+\item \textbf{Bước 1.} Chọn $3$ bạn trong $7$ bạn hỗ trợ đi lại, có $\mathrm{C}_7^3=35$ cách.
+\item \textbf{Bước 2.} Chọn $2$ bạn trong $4$ bạn còn lại hỗ trợ tắm rửa, có $\mathrm{C}_4^2=6$ cách.
+\item \textbf{Bước 3.} Chọn $2$ bạn trong $2$ bạn còn lại hỗ trợ ăn uống, có $1$ cách.
+\end{itemize}
+Vậy có $35\cdot 6\cdot 1=210$ cách.}
+\end{bt}
+
+% ===== Câu 37 =====
+\begin{bt}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT037-TL
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-5]
+Mùa giải $2019$, giải bóng đá vô địch quốc gia (V.League) có $14$ đội bóng tham gia. Các đội bóng đấu vòng tròn hai lượt đi và về. Hỏi cả giải đấu có bao nhiêu trận đấu?
+\loigiai{
+Cứ $2$ trong $14$ đội thì có $2$ trận thi đấu, vậy số  trận đấu của nội dung này là
+$$2\cdot \mathrm{C}_{14}^{2}=182 \text{ (trận)}.$$
+}
+\end{bt}
+
+% ===== Câu 38 =====
+\begin{bt}
+\dangbt{Phân biệt và dùng hoán vị, chỉnh hợp, tổ hợp}
+% ID: T10C8B24-LT038-TL
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-3]
+Cho tập hợp $E=\{1;2;3;4;5\}$. Từ tập $E$ có thể lập được tất cả bao nhiêu số tự nhiên có ít nhất $3$ chữ số có các chữ số đôi một khác nhau sao cho tổng các chữ số của số đó bằng $10$?
+\loigiai{
+Các tập con của $E$ có tổng các phần tử bằng $10$ là $E_1=\{1;2;3;4\}$; $E_2=\{2;3;5\}$; $E_3=\{1;4;5\}$.
+\begin{enumerate}[\it TH1.]
+\item Lập số tự nhiên có $4$ chữ số đôi một khác nhau lập từ tập $E_1$. \\
+Số cách chọn là số hoán vị $4$ phần tử là $4!$ (cách).
+\item Lập số tự nhiên có $3$ chữ số đôi một khác nhau lập từ tập $E_2$. \\
+Số cách chọn là số hoán vị $3$ phần tử là $3!$ (cách).
+\item Lập số tự nhiên có $3$ chữ số đôi một khác nhau lập từ tập $E_3$. \\
+Số cách chọn là số hoán vị $3$ phần tử là $3!$ (cách).
+\end{enumerate}
+Vậy có $4!+2\cdot 3!=36$ số tự nhiên cần tìm.
+}
+\end{bt}
+
+% ===== Câu 39 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT039-TL
+%[0D8C2-3]
+Có bao nhiêu số tự nhiên có $5$ chữ số mà tổng các chữ số trong mỗi số là $3$.
+\loigiai{
+Tổng $5$ chữ số bằng $3$ thì tập hợp các số đó có thể là $\{0; 1; 2\},\{1; 1; 1\},\{3; 0\}$.\\
+\textbf{Trường hợp 1.} Số có $5$ chữ số gồm $3$ chữ số $0$, $1$ chữ số $1$ và $1$ chữ số $2$.\\
+Chọn chữ số xếp vào vị trí đầu có $2$ cách, xếp chữ số còn lại vào $4$ vị trí cuối có $4$ cách.\\
+Do đó, trường hợp này  có $2\cdot 4=8$ (số).\\
+\textbf{Trường hợp 2.} Số có $5$ chữ số gồm $3$ chữ số $1$, $2$ chữ số $0$.\\
+Xếp số $1$ vào vị trí đầu có $1$ cách.\\
+Xếp $2$ số $1$ còn lại vào $4$ vị trí cuối có $\mathrm{C}_4^2$ cách.\\
+Do đó, trường hợp này có $\mathrm{C}_4^2=6$ (số).\\
+\textbf{Trường hợp 3.} số có $5$ chữ số gồm $1$ chữ số $3$, $4$ chữ số $0$. Trường hợp này duy nhất $1$ số là $30\ 000$.\\
+Vậy có $8+6+1=15$ số thoả yêu cầu bài toán.}
+\end{ex}
+
+% ===== Câu 40 =====
+\begin{ex}
+\dangbt{Bài toán chọn có điều kiện}
+% ID: T10C8B24-LT040-TL
+%[0D8H2-4]
+Một trường trung học phổ thông có $8$ giáo viên Toán gồm có $3$ nữ và $5$ nam, giáo viên Vật lý thì có $4$ giáo viên nam (không có giáo viên nữ). Nhà trường muốn chọn ra một đoàn thanh tra công tác ôn thi THPTQG  gồm $3$ giáo viên sao cho phải có cả giáo viên Toán và Vật lý, đồng thời phải có cả nam và nữ. Hỏi nhà trường có bao nhiêu cách chọn ra một ban thanh tra?
+\loigiai{
+Vì chọn ra $3$ người mà yêu cầu phải có giáo viên nam và giáo viên nữ trong đoàn nên số giáo viên nữ được chọn chỉ có thể bằng $1$ hoặc $2$. Ta xét hai trường hợp sau.\\
+\textbf{Trường hợp 1.} Chọn $1$ giáo viên nữ: có $\mathrm{C}_3^1$ cách. Khi đó,\\
+Chọn $1$ giáo viên nam môn Toán và $1$ nam môn Vật lý: có $\mathrm{C}_5^1\cdot \mathrm{C}_4^1$ cách.\\
+Chọn $2$ giáo viên nam môn Vật lý: có $\mathrm{C}_4^2$ cách.\\
+Trường hợp này có $\mathrm{C}_3^1\left(\mathrm{C}_5^1\cdot \mathrm{C}_4^1+\mathrm{C}_4^2\right)$ cách chọn.\\
+\textbf{Trường hợp 2.} Chọn $2$ giáo viên nữ: có $\mathrm{C}_3^2$ cách chọn. Khi đó, chọn thêm $1$ giáo viên nam môn Vật lý: có $\mathrm{C}_4^1$ cách.\\
+Trường hợp này có $\mathrm{C}_3^2\cdot \mathrm{C}_4^1$ cách chọn.\\
+Vậy tất cả có $\mathrm{C}_3^1\left(\mathrm{C}_5^1\cdot \mathrm{C}_4^1+\mathrm{C}_4^2\right)+\mathrm{C}_3^2\cdot \mathrm{C}_4^1=90$ cách chọn.
+}
+\end{ex}
+
+% ===== Câu 41 =====
+\begin{ex}
+\dangbt{Bài toán xếp chỗ}
+% ID: T10C8B24-LT041-TL
+%[0D8V2-7]
+Vợ chồng ông An cùng $4$ người con đang lên máy bay theo một hàng dọc. Có bao nhiêu cách xếp hàng khác nhau sao cho ông An hay vợ ông An đứng ở đầu hoặc cuối hàng?
+\loigiai{
+Sắp $6$ người vào $6$ vị trí theo hàng dọc có $6!$ cách sắp xếp.\\
+Sắp vợ chồng ông An vào $2$ trong $4$ vị trí (trừ vị trí đầu và cuối hàng) có $\mathrm{A}_4^2$ cách.\\
+Sắp $4$ người con vào $4$ vị trí còn lại có $4!$ cách.\\
+Vậy có $6!-\mathrm{A}_4^2 \cdot 4!=432$ cách sắp xếp thỏa mãn yêu cầu đề bài.}
+\end{ex}
+
+% ===== Câu 42 =====
+\begin{bt}
+\dangbt{Bài toán xếp chỗ}
+% ID: T10C8B24-LT042-TL
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-7]
+Cần xếp một nhóm $5$ học sinh ngồi vào một dãy $5$ chiếc ghế.
+\begin{enumerate}
+\item Có bao nhiêu cách xếp?
+\item Nếu bạn Nga (một thành viên trong nhóm) nhất định muốn ngồi vào chiếc ghế ngoài cùng bên trái, thì có bao nhiêu cách xếp?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}
+\item Mỗi cách xếp $5$ học sinh vào một dãy $5$ chiếc ghế là 1 hoán vị của $5$ phần tử, vậy có
+$$
+\mathrm{P}_5=5!=120\text { (cách).}$$
+\item Xếp bạn Nga ngồi vào chiếc ghế ngoài cùng bên trái, có $1$ cách chọn; xếp $4$ bạn còn lại vào $4$ chiếc ghế còn lại, có $\mathrm{P}_4$ cách xếp, vậy có
+$$
+1\cdot \mathrm{P}_4=1\cdot 24=24 \text { (cách).}$$
+\end{enumerate}}
+\end{bt}
+
+% ===== Câu 43 =====
+\begin{ex}
+\dangbt{Đếm hình học}
+% ID: T10C8B24-LT043-TL
+%[0D8H2-5]
+Có $5$ bông hồng, $4$ bông trắng (mỗi bông đều khác nhau về hình dáng). Một người cần chọn một bó gồm $4$ bông từ số bông này.
+\begin{enumerate}
+\item Có bao nhiêu cách chọn sao cho số bông mỗi màu bằng nhau?
+\item Có bao nhiêu cách chọn sao cho có đủ cả hai màu?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Số cách chọn $2$ bông hồng từ $5$ bông hồng là $\mathrm{C}_5^2$ (cách).\\
+Số cách chọn $2$ bông trắng từ $4$ bông trắng là $\mathrm{C}_4^2$ (cách).\\
+Số cách chọn một bó bông thỏa mãn đề bài là $\mathrm{C}_5^2 \cdot \mathrm{C}_4^2=60$ (cách).
+\item
+\textbf{Trường hợp 1.} Chọn $3$ bông hồng, $1$ bông trắng: có $\mathrm{C}_5^3 \cdot \mathrm{C}_4^1=40$ (cách).\\
+\textbf{Trường hợp 2.} Chọn $2$ bông hồng, $2$ bông trắng: có $\mathrm{C}_5^2 \cdot \mathrm{C}_4^2=60$ (cách).\\
+\textbf{Trường hợp 3.} Chọn $1$ bông hồng, $3$ bông trắng: có $\mathrm{C}_5^1 \cdot \mathrm{C}_4^3=20$ (cách).\\
+Theo quy tắc cộng ta có tất cả $40+60+20=120$ (cách chọn).
+\end{enumerate}
+}
+\end{ex}
+
+% ===== Câu 44 =====
+\begin{bt}
+\dangbt{Đếm hình học}
+% ID: T10C8B24-LT044-TL
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-6]
+	\immini[thm]{Có $4$ đường thẳng song song cắt $5$ đường thẳng song song khác tạo thành những hình bình hành (như hình bên). Có bao nhiêu hình bình hành được tạo thành?
+	}{
+		\begin{tikzpicture}[scale=.8]
+			\draw[smooth](0,0)--(7,0) (.5,1)--(7.5,1) (1,2)--(8,2) (1.5,3)--(8.5,3) (1,-1)--(3,4) (2,-1)--(4,4) (3,-1)--(5,4) (4,-1)--(6,4) (5,-1)--(7,4);
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Cứ lấy $2$ đường thẳng trong $4$ đường thẳng song song và $2$ đường thẳng trong $5$ đường thẳng song song  khác thì tạo thành $1$ hình bình hành, vậy có
+		$$ \mathrm{C}_4^2\cdot \mathrm{C}_5^2=60\text{ (hình bình hành)}.$$
+	}
+\end{bt}
+
+% ===== Câu 45 =====
+\begin{bt}
+\dangbt{Đếm hình học}
+% ID: T10C8B24-LT045-TL
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-4]
+Lớp $10$A có $41$ học sinh. Trong buổi sinh hoạt lớp, giáo viên yêu cầu các học sinh bầu ra $3$ bạn để làm cán bộ lớp gồm lớp trưởng, lớp phó học tập và bí thư. Hỏi giáo viên có bao nhiêu cách bầu cán bộ lớp.
+\loigiai{
+Mỗi cách chọn ba bạn để bầu làm cán bộ lớp (có sự phân chia lớp trưởng, lớp phó học tập và bí thư) là một chỉnh hợp chập $3$ của $41$ phần tử.\\
+Vậy số cách để bầu cán bộ lớp là $\mathrm{A}_{41}^3 = 63\, 960$ cách.
+}
+\end{bt}
+
+% ===== Câu 46 =====
+\begin{bt}
+\dangbt{Đếm hình học}
+% ID: T10C8B24-LT046-TL
+%[DA-TL-HSTB-Y, Lương Pho- 2526]%[0D8H2-6]
+	Trong mặt phẳng cho $5$ đường thẳng $a_1$, $a_2$, \ldots, $a_5$ đôi một song song và $6$ đường thẳng $b_1$, $b_2$, \ldots, $b_6$ cũng đôi một song song đồng thời cắt cả $5$ đường thẳng $a_1$, $a_2$, \ldots, $a_5$. Hỏi có bao nhiêu hình bình hành được tạo nên từ $11$ đường thẳng đã cho?
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[line join=round,line cap=round,>=stealth,font=\footnotesize,scale=0.7]
+			\foreach \y in {1,2,3,4,5,6}
+			\draw (4,\y)--(-3,\y);
+			\foreach \x in {-2,-1,0,1,2}
+			\draw (\x,0)--(\x+1,7);
+			\draw (-2,0) node[below]{$a_i$};
+			\draw (-1,0) node[below]{$a_j$};
+			\draw (-3,1) node[left]{$b_m$};
+			\draw (-3,2) node[left]{$b_n$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{itemize}
+			\item Chọn $2$ đường thẳng $a_i$, $a_j$ ($i$, $j\in[1;5]$, $i\neq j$) từ $5$ đường thẳng $a_1$, $a_2$, \ldots, $a_5$ có $\mathrm{C}_{5}^2$ cách.
+			\item Chọn $2$ đường thẳng $b_m$, $b_n$ ($m$, $n\in[1;6]$, $m\neq n$) từ $6$ đường thẳng $b_1$, $b_2$, \ldots, $b_6$ có $\mathrm{C}_{6}^2$ cách.
+		\end{itemize}
+		Mỗi cách chọn bốn đường thẳng $a_i$, $a_j$, $b_m$ và $b_n$ ta được $1$ hình bình hành.\\
+		Vậy số hình bình hành được tạo nên từ $11$ đường thẳng đã cho là $\mathrm{C}_{5}^2\cdot\mathrm{C}_6^2=150$.
+	}
+\end{bt}

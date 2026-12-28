@@ -1,0 +1,465 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VIII. Đại số tổ hợp
+% Bài: Bài 25. Nhị thức Newton
+% Số câu: 24
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1001-TN
+%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8H3-4]
+Biết $(3x^2+2)^{4}=a_0+a_1x^{2}+a_2x^{4}+a_{3}x^{6}+a_{4}x^{8}$. Tính $a_{1}$.
+\choice
+{$93$}
+{\True $96$}
+{$99$}
+{$94$}
+\loigiai{
+Khai triển
+$$(3x^2+2)^4=\sum_{k=0}^{4}\mathrm C_4^k(3x^2)^k 2^{4-k}
+=\sum_{k=0}^{4}\mathrm C_4^k3^k2^{4-k}x^{2k}.$$
+Số hạng chứa $x^2$ ứng với $k=1$
+$$a_1=\mathrm C_4^1\cdot 3^1\cdot2^{3}=4\cdot3\cdot8=96.$$
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1002-TN
+%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8H3-4]
+Tìm hệ số của số hạng thứ 2 trong khai triển biểu thức $\left(x^2+2\right)^{4}$ theo số mũ của $x$ tăng dần.
+\choice
+{$30$}
+{$33$}
+{\True $32$}
+{$34$}
+\loigiai{
+Theo công thức Nhị thức Newton
+$$\left(x^2+2\right)^4=\sum_{k=0}^{4}\mathrm C_4^k(x^2)^k2^{4-k}
+=\sum_{k=0}^{4}\mathrm C_4^k2^{4-k}x^{2k}.$$
+Số hạng thứ 1 tương ứng $k=0$, số hạng thứ 2 ứng $k=1$
+$$T_2=\mathrm C_4^1\left(x^2\right)^1\cdot2^{3}\Rightarrow \text{hệ số}=4\cdot8=32.$$
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Khai triển nhị thức Newton}
+% ID: T10C8B25-ON1003-TN
+% Mức: NB
+Khai triển $(a+b)^4$ có bao nhiêu số hạng?
+\choice
+{$4$}
+{$6$}
+{$8$}
+{\True $5$}
+\loigiai{
+Khai triển $(a+b)^n$ có $n+1$ số hạng.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1004-TN
+%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-4]
+Hệ số số hạng thứ 3 của $(2x^2-1)^{5}$ theo mũ $x$ giảm dần.
+\choice
+{$83$}
+{\True $80$}
+{$79$}
+{$82$}
+\loigiai{
+Theo Nhị thức Newton
+$$(2x^2-1)^5=\sum_{k=0}^{5}\mathrm C_5^k(2x^2)^k(-1)^{5-k}.$$
+Giảm dần nghĩa là $k=5,4,3,\ldots$.
+Số hạng thứ 3 tương ứng $k=3$
+$$\mathrm C_5^3(2)^3(-1)^{2}=10\cdot8=80.$$
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1005-TN
+%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-4]
+Tìm số hạng chứa $x^{6}$ trong $\left(-x^2-2\right)^{5}$.
+\choice
+{$-38x^{6}$}
+{$40x^{6}$}
+{$36x^{6}$}
+{\True $-40x^{6}$}
+\loigiai{
+Số hạng tổng quát
+$$T_{k+1}=\mathrm C_5^k(-x^2)^k(-2)^{5-k}=\mathrm C_5^k(-1)^k(-2)^{5-k}x^{2k}.$$
+Để có $x^6$, ta có $2k=6\Rightarrow k=3.$
+Thay vào
+$$T_4=\mathrm C_5^3(-1)^3(-2)^2x^6=10(-1)(4)x^6=-40x^6.$$
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1006-TN
+%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-4]
+Tìm số hạng không chứa $x$ trong khai triển $\left(-2x^2+\dfrac{1}{x^{3}}\right)^{5}$.
+\choice
+{$-83$}
+{\True $-80$}
+{$-81$}
+{$-78$}
+\loigiai{
+Số hạng tổng quát
+$$T_{k+1}=\mathrm C_5^k\left(-2x^2\right)^k\left(\dfrac{1}{x^3}\right)^{5-k}
+=\mathrm C_5^k(-2)^k x^{2k-3(5-k)}.$$
+Để không chứa $x$ $$2k-15+3k=0\Rightarrow5k=15\Rightarrow k=3.$$
+Hệ số
+$$\mathrm C_5^3(-2)^3=10\cdot(-8)=-80.$$	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1007-TN
+%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-4]
+Tìm số hạng tự do trong khai triển biểu thức $(-x^2+1)^{5}$.
+\choice
+{\True $1$}
+{$-2$}
+{$3$}
+{$0$}
+\loigiai{
+Theo khai triển Nhị thức Newton
+$$(-x^2+1)^5=\sum_{k=0}^{5}\mathrm C_5^k(-x^2)^k\cdot 1^{5-k}.$$
+Số hạng tổng quát là
+$$T_{k+1}=\mathrm C_5^k(-1)^k x^{2k}.$$
+Số hạng tự do là số hạng không chứa $x$, tức $2k=0\Rightarrow k=0.$
+Thay vào ta được
+$$T_1=\mathrm C_5^0(-1)^0=1.$$
+Vậy số hạng tự do bằng $1$.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Tính gần đúng và bài toán tập hợp con}
+% ID: T10C8B25-ON1008-TN
+% Mức: TH
+Dùng hai số hạng đầu trong khai triển $(1+0{,}01)^5$, giá trị gần đúng của $1{,}01^5$ là
+\choice
+{\True $1{,}05$}
+{$1{,}01$}
+{$1{,}5$}
+{$1{,}005$}
+\loigiai{
+$1+5\cdot0{,}01=1{,}05$.
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1009-TN
+% Mức: TH
+Hệ số của $x^3y^2$ trong khai triển $(x+2y)^5$ bằng
+\choice
+{$10$}
+{$20$}
+{\True $40$}
+{$80$}
+\loigiai{
+$C_5^2\cdot2^2=40$.
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Khai triển nhị thức Newton}
+% ID: T10C8B25-ON1010-TN
+% Mức: TH
+Khai triển $(x-2)^4$ là
+\choice
+{$x^4+8x^3+24x^2+32x+16$}
+{\True $x^4-8x^3+24x^2-32x+16$}
+{$x^4-8x^3+12x^2-8x+16$}
+{$x^4-16$}
+\loigiai{
+Các hệ số $1;4;6;4;1$ nhân với luỹ thừa của $-2$.
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Tính gần đúng và bài toán tập hợp con}
+% ID: T10C8B25-ON1011-TN
+% Mức: VD
+Tập hợp $A$ có $5$ phần tử. Số tập con có ít nhất $2$ phần tử của $A$ là
+\choice
+{$32$}
+{\True $26$}
+{$31$}
+{$10$}
+\loigiai{
+$2^5-C_5^0-C_5^1=32-1-5=26$.
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Khai triển nhị thức Newton}
+% ID: T10C8B25-ON1012-TN
+%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8H3-2]
+Khai triển $(3x-1)^{5}$ ta được
+\choice
+{\True $243\mathrm{C}^0_5\cdot x^5-81\mathrm{C}^1_5\cdot x^4+27\mathrm{C}^2_5\cdot x^3-9\mathrm{C}^3_5\cdot x^2+3\mathrm{C}^4_5\cdot x-\mathrm{C}^5_5$}
+{$243\mathrm{C}^0_5\cdot x^5-82\mathrm{C}^1_5\cdot x^4+24\mathrm{C}^2_5\cdot x^3-10\mathrm{C}^3_5\cdot x^2+5\mathrm{C}^4_5\cdot x-\mathrm{C}^5_5$}
+{$243\mathrm{C}^0_5\cdot x^5-84\mathrm{C}^1_5\cdot x^4+26\mathrm{C}^2_5\cdot x^3-11\mathrm{C}^3_5\cdot x^2+4\mathrm{C}^4_5\cdot x-\mathrm{C}^5_5$}
+{$243\mathrm{C}^0_5\cdot x^5-83\mathrm{C}^1_5\cdot x^4+24\mathrm{C}^2_5\cdot x^3-7\mathrm{C}^3_5\cdot x^2+2\mathrm{C}^4_5\cdot x-\mathrm{C}^5_5$}
+
+\loigiai{
+Theo công thức nhị thức Newton, số hạng tổng quát là $\mathrm{C}_5^k(3x)^{5-k}(-1)^k$ với $0\le k\le5$.
+
+Suy ra $(3x-1)^5=3^5\mathrm{C}_5^0x^5-3^4\mathrm{C}_5^1x^4+3^3\mathrm{C}_5^2x^3-3^2\mathrm{C}_5^3x^2+3\mathrm{C}_5^4x-\mathrm{C}_5^5$.
+
+Vì $3^5=243$, $3^4=81$, $3^3=27$, $3^2=9$ nên khai triển đúng là khai triển có các hệ số $243$; $-81$; $27$; $-9$; $3$; $-1$ nhân với các tổ hợp tương ứng.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1013-DS
+% Mức: TH
+Xét khai triển $(3x-2)^4$.
+\choiceTF
+{\True Khai triển có $5$ số hạng.}
+{\True Hệ số của $x^4$ bằng $81$.}
+{Hệ số của $x^3$ bằng $216$.}
+{\True Tổng các hệ số bằng $1$.}
+\loigiai{
+\begin{itemchoice}
+\item $4+1=5$.
+\item $3^4=81$.
+\item $C_4^1\cdot3^3\cdot(-2)=-216$.
+\item Thay $x=1$: $(3-2)^4=1$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Khai triển nhị thức Newton}
+% ID: T10C8B25-ON1014-DS
+% Mức: TH
+Cho khai triển $(x-2)^5=a_0+a_1x+a_2x^2+a_3x^3+a_4x^4+a_5x^5$.
+\choiceTF
+{\True Khai triển có $6$ số hạng}
+{\True $a_0=-32$}
+{$a_3=80$}
+{\True $a_0+a_1+a_2+a_3+a_4+a_5=-1$}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Số các số hạng là $5+1=6$.
+\itemch Đúng. $a_0=(-2)^5=-32$.
+\itemch Sai. $a_3=\mathrm{C}_5^2\cdot(-2)^2=10\cdot4=40$.
+\itemch Đúng. Thay $x=1$ vào hai vế, ta được $(1-2)^5=-1$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1015-DS
+%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8V3-5]
+Xét khai triển
+$(a + b)^5
+= \sum\limits_{k=0}^{5} \mathrm{C}_5^k\, a^{5-k} b^k$
+Xét các phát biểu sau:
+\choiceTF
+{\True Tổng các hệ số trong khai triển $(a+b)^5$ bằng $2^5=32$}
+{Số hạng thứ 3 trong khai triển là $\mathrm C_5^2a^2b^3$}
+{\True Hệ số của số hạng chứa $a^3b^2$ là $\mathrm C_5^2=10$}	{Khai triển $(a+b)^5$ có $4$ số hạng}
+\loigiai{
+Số hạng tổng quát $T_{k+1}=\mathrm C_5^k a^{5-k}b^k\ (k=0,\dots,5).$\\
+\begin{enumerate}
+\item Khai triển
+$$
+(a + b)^5
+= \sum\limits_{k=0}^{5} \mathrm{C}_5^k\, a^{5-k} b^k
+$$
+Hệ số của các số hạng lần lượt là $\mathrm{C}_5^0,\,\mathrm{C}_5^1,\,\mathrm{C}_5^2,\,\mathrm{C}_5^3,\,\mathrm{C}_5^4,\,\mathrm{C}_5^5$
+tương ứng với hàng $n=5$ của tam giác Pascal: $1,\;5,\;10,\;10,\;5,\;1$.
+Tổng các hệ số trong khai triển $(a+b)^5$ bằng
+$
+1+5+10+10+5+1=32.
+$
+\item  Số hạng thứ $3$ ứng với $k=2$, $T_3=\mathrm C_5^2 a^{3}b^{2}$.
+\item $a^3b^2$ ứng với $k=2$, hệ số là $\mathrm C_5^2=10.$
+\item  Khai triển $(a+b)^5$ có $5+1=6$ số hạng.
+\end{enumerate}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Khai triển nhị thức Newton}
+% ID: T10C8B25-ON1016-DS
+% Mức: VD
+Cho $P=(1+\sqrt3)^4$ và $Q=(1-\sqrt3)^4$.
+\choiceTF
+{\True $P=28+16\sqrt3$.}
+{\True $P+Q=56$.}
+{\True $P\cdot Q=16$.}
+{$P-Q$ là số nguyên.}
+\loigiai{
+\begin{itemchoice}
+\item $1+4\sqrt3+18+12\sqrt3+9=28+16\sqrt3$.
+\item $Q=28-16\sqrt3$.
+\item $PQ=(1-3)^4=16$.
+\item $P-Q=32\sqrt3$ là số vô tỉ.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1017-TLN
+%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8H3-3]
+Tìm hệ số số hạng chứa $x^6$ trong khai triển $(x^2+2)^{5}$.
+\shortans{40}
+\loigiai{
+Số hạng tổng quát
+$$ T_{k+1} = \mathrm C_5^k (x^2)^k 2^{5-k} = \mathrm C_5^k 2^{5-k} x^{2k}. $$
+Để có $x^6$: $2k=6\Rightarrow k=3$.
+$$ T_4 = \mathrm C_5^3 2^2 x^6 = 10\cdot4x^6 = 40x^6. $$
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1018-TLN
+% Mức: TH
+Tìm hệ số của $x^2$ trong khai triển $(1-3x)^5$.
+\shortans{90}
+\loigiai{
+Số hạng chứa $x^2$ là $\mathrm{C}_5^2\cdot1^3\cdot(-3x)^2=10\cdot9x^2=90x^2$.
+
+Vậy hệ số của $x^2$ là $90$.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1019-TLN
+%[TL3KHoi-Y-TB ,Huỳnh Công Minh]%[0D8N3-5]
+Tính tổng các hệ số trong khai triển $\left(2x-3\right)^4$.
+\shortans{1}
+\loigiai{
+Tổng các hệ số được tính bằng cách cho $x=1$
+$$ (2\cdot1 - 3)^4 = (-1)^4 = 1. $$
+Vậy tổng các hệ số là $1$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1020-TLN
+% Mức: TH
+Tìm hệ số của $x^2$ trong khai triển $(2x+3)^4$.
+\shortans{216}
+\loigiai{
+$C_4^2\cdot2^2\cdot3^2=216$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+\dangbt{Tính gần đúng và bài toán tập hợp con}
+% ID: T10C8B25-ON1021-TLN
+% Mức: VD
+Dùng hai số hạng đầu tiên trong khai triển $(1+x)^4$ để tính gần đúng $1{,}02^4$.
+\shortans{1,08}
+\loigiai{
+Ta có $(1+x)^4=1+4x+6x^2+4x^3+x^4$. Với $x=0{,}02$, lấy hai số hạng đầu tiên ta được $1{,}02^4\approx1+4\cdot0{,}02=1{,}08$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Tìm hệ số, số hạng trong khai triển}
+% ID: T10C8B25-ON1022-TLN
+% Mức: VD
+Biết hệ số của $x^3$ trong khai triển $(x+a)^5$ bằng $90$ với $a\gt 0$. Tìm $a$.
+\shortans{3}
+\loigiai{
+$C_5^2a^2=10a^2=90$ nên $a=3$.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+\dangbt{Tính gần đúng và bài toán tập hợp con}
+% ID: T10C8B25-ON1023-TL
+%[Tex hóa SGK CD-CT,T8/22, Nguyễn Đắc Giáp]%[1D2B3-3]
+Cho $A=\left\{a_1 ; a_2 ; a_3 ; a_4 ; a_5\right\}$ là một tập hợp có $5$ phần tử. Chứng minh rằng số tập hợp con có số lẻ phần tử của $A$ bằng số tập hợp con có số chẵn phần tử của $A$.
+\loigiai{
+\begin{itemize}
+\item Số tập hợp con có $1$, $3$, $5$ phần tử của tập hợp $A$ lần lượt là $\mathrm{C}_5^1$, $\mathrm{C}_5^3$, $\mathrm{C}_5^5$.
+\item Số tập hợp con có $0$, $2$, $4$ phần tử của tập hợp $A$ lần lượt là $\mathrm{C}_5^0$, $\mathrm{C}_5^2$, $\mathrm{C}_5^4$.
+\end{itemize}
+Ta phải chứng minh $$\mathrm{C}_5^1+\mathrm{C}_5^3+\mathrm{C}_5^5=\mathrm{C}_5^0+\mathrm{C}_5^2+\mathrm{C}_5^4.$$
+Thật vậy, xét khai triển $$(1+x)^5=\mathrm{C}_5^0+\mathrm{C}_5^1 x+\mathrm{C}_5^2 x^2+\mathrm{C}_5^3 x^3+\mathrm{C}_5^4 x^4+\mathrm{C}_5^5 x^5.$$
+Thay $x=-1$ vào công thức trên ta được
+\begin{eqnarray*}
+&&(1-1)^5=\mathrm{C}_5^0-\mathrm{C}_5^1+\mathrm{C}_5^2-\mathrm{C}_5^3 +\mathrm{C}_5^4-\mathrm{C}_5^5\\
+&\Leftrightarrow& 0=\mathrm{C}_5^0-\mathrm{C}_5^1+\mathrm{C}_5^2-\mathrm{C}_5^3 +\mathrm{C}_5^4-\mathrm{C}_5^5\\
+&\Leftrightarrow& \mathrm{C}_5^1+\mathrm{C}_5^3+\mathrm{C}_5^5=\mathrm{C}_5^0+\mathrm{C}_5^2+\mathrm{C}_5^4.\text{ (đpcm)}
+\end{eqnarray*}
+}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+\dangbt{Khai triển nhị thức Newton}
+% ID: T10C8B25-ON1024-TL
+%[Tex hóa SGK CD-CT,T8/22, Nguyễn Đắc Giáp]%[1D2B3-1]
+Sử dụng công thức nhị thức Newton, khai triển các biểu thức sau
+\begin{enumEX}{2}
+\item $(3x+y)^4$;
+\item $\left(x-\sqrt{2}\right)^5$.
+\end{enumEX}
+\loigiai{
+\begin{enumerate}
+\item Theo công thức nhị thức Newton, ta có
+\begin{eqnarray*}
+(3x+y)^4 &=&1 \cdot (3x)^4 +4 \cdot (3x)^3 \cdot y+6 \cdot (3x)^2 \cdot y^2+4 \cdot (3x) \cdot y^3+1 \cdot y^4 \\
+&=&81x^4+4\cdot 27x^3 \cdot y +6 \cdot 9x^2\cdot y^2 +4 \cdot 3x\cdot y^3 +y^4 \\
+&=&81x^4+108x^3y+54x^2y^2+12xy^3+y^4.
+\end{eqnarray*}
+\item Theo công thức nhị thức Newton, ta có
+\begin{align*}
+\left(x - \sqrt{2}\right)^5
+&= x^5 + 5x^4\left(-\sqrt{2}\right) + 10x^3\left(-\sqrt{2}\right)^2 + 10x^2\left(-\sqrt{2}\right)^3 + 5x\left(-\sqrt{2}\right)^4 + \left(-\sqrt{2}\right)^5 \\[4pt]
+&= x^5 + 5x^4\left(-\sqrt{2}\right) + 10x^3(2) + 10x^2\left(-2\sqrt{2}\right) + 5x(4) + \left(-4\sqrt{2}\right) \\[4pt]
+&= x^5 - 5\sqrt{2}x^4 + 20x^3 - 20\sqrt{2}x^2 + 20x - 4\sqrt{2}.
+\end{align*}
+
+\end{enumerate}
+}
+\end{bt}

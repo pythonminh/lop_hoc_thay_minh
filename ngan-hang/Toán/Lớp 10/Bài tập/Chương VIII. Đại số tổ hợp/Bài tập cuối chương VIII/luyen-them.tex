@@ -1,0 +1,113 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VIII. Đại số tổ hợp
+% Bài: Bài tập cuối chương VIII
+% Số câu: 6
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Đếm số tự nhiên thoả mãn điều kiện}
+% ID: T10C8C-LT001-TN
+Có bao nhiêu số tự nhiên có hai chữ số được tạo bởi các chữ số $1$, $2$, $3$, $4$, $5$ nếu các chữ số có thể lặp lại?
+\choice
+{$20$}
+{\True $25$}
+{$10$}
+{$5$}
+\loigiai{
+Ta có
+\begin{itemize}
+\item Hàng chục có $5$ cách chọn (từ $1$ đến $5$).
+\item Hàng đơn vị cũng có $5$ cách chọn (từ $1$ đến $5$, được phép lặp lại).
+\end{itemize}
+Do đó, số tự nhiên có hai chữ số tạo được là $5\cdot 5=25$.\\
+Vậy có $25$ số tự nhiên thỏa mãn.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Đếm số tự nhiên thoả mãn điều kiện}
+% ID: T10C8C-LT002-TN
+%[0D8N1-2]
+Có bao nhiêu cách chọn $2$ số tự nhiên nhỏ hơn $7$, trong đó có $1$ số lẻ và $1$ số chẵn?
+\choice
+{\True $12$}
+{$20$}
+{$9$}
+{$6$}
+\loigiai{
+Tập các số tự nhiên nhỏ hơn $7$ là $\{0, 1, 2, 3, 4, 5, 6\}$.
+\begin{itemize}
+\item Chọn $1$ số lẻ trong $3$ số lẻ có $3$ cách.
+\item Chọn $1$ số chẵn trong $4$ số chẵn có $4$ cách.
+\end{itemize}
+Áp dụng quy tắc nhân, có $3\cdot 4=12$ cách.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Khai triển nhị thức Newton}
+% ID: T10C8C-LT003-TN
+Cho $n$, $k$ là hai số tự nhiên thoả mãn $1\leq k\leq n$. Công thức nào sau đây đúng?
+\choice
+{$\mathrm{P}_n=n$}
+{\True $\mathrm{A}_n^k=\dfrac{n!}{(n-k)!}$}
+{$\mathrm{C}_n^k=\dfrac{n!}{(n-k)!}$}
+{$k\cdot \mathrm{C}_n^k=\mathrm{A}_n^k$}
+\loigiai
+{Ta có $\mathrm{A}_n^k=\dfrac{n!}{(n-k)!}$.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Khai triển nhị thức Newton}
+% ID: T10C8C-LT004-TN
+%[0D8H2-3]
+Có bao nhiêu số tự nhiên có $5$ chữ số, các chữ số khác $0$ và đôi một khác nhau?
+\choice
+{$5!$}
+{$9^5$}
+{$\mathrm{C}_9^5$}
+{\True $\mathrm{A}_9^5$}
+\loigiai{
+Mỗi cách lập số tự nhiên có $5$ chữ số, các chữ số khác $0$ và đôi một khác nhau là một chỉnh hợp chập $5$ của $9$ phần tử.\\
+Vậy có tất cả $\mathrm{A}_9^5$ số cần tìm.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Khai triển nhị thức Newton}
+% ID: T10C8C-LT005-TN
+% Mức: TH
+Hệ số của $x^2$ trong khai triển $(1+4x)^4$ bằng
+\choice
+{\True $96$}
+{$16$}
+{$24$}
+{$256$}
+\loigiai{
+$C_4^2\cdot4^2=96$.
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Khai triển nhị thức Newton}
+% ID: T10C8C-LT006-TN
+% Mức: TH
+Khai triển $(x-2)^4$ là
+\choice
+{$x^4+8x^3+24x^2+32x+16$}
+{\True $x^4-8x^3+24x^2-32x+16$}
+{$x^4-8x^3+12x^2-8x+16$}
+{$x^4-16$}
+\loigiai{
+Các hệ số $1;4;6;4;1$ nhân với luỹ thừa của $-2$.
+}
+\end{ex}
