@@ -252,9 +252,16 @@ dialog label.chk{flex-direction:row;align-items:center;font-weight:500}dialog la
 /* ADMIN: menu 🛠 Công cụ gom các nút quản lý */
 .admMenu{position:relative}.admMenu>summary{list-style:none;user-select:none}.admMenu>summary::-webkit-details-marker{display:none}
 .admMenu>summary small{font-size:11px;opacity:.7}.admMenu[open]>summary{background:var(--navy);border-color:var(--navy);color:#fff}
-.admPop{position:absolute;z-index:40;top:calc(100% + 6px);left:0;min-width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 36px #0b1a2c38;padding:6px;display:flex;flex-direction:column;gap:2px}
+.admPop{position:fixed;z-index:40;top:0;left:0;min-width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 36px #0b1a2c38;padding:6px;display:flex;flex-direction:column;gap:2px}
 .admPop .btn,.tools .admPop .btn{border:0;background:none;width:100%;justify-content:flex-start;padding:9px 12px;font-size:14.5px;border-radius:8px;text-align:left}
-.admPop .btn:hover{background:#eef3f9}.admHr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.admPop .btn:hover{background:#eef3f9}
+/* ADMIN: nút làm bài nằm chung hàng lọc, chip nhỏ; thu gọn khoảng trống phía trên câu 1 */
+.chip.act{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--ink);flex:none}.chip.act.pri{background:var(--navy);border-color:var(--navy);color:#fff}.chip.act[hidden]{display:none}
+.admMenu>summary.chip{cursor:pointer}.fbar .admMenu{flex:none}.actPg{align-self:center;white-space:nowrap;font-size:12.5px}.actPg:empty{display:none}
+.actSep{flex:none;width:1px;align-self:stretch;margin:2px 4px;background:var(--line)}
+.admC .sibBar{margin:2px 0 6px}.admC .sibBar .fileChip{padding:4px 10px;font-size:14px}.admC .fbar{padding-top:6px;margin-bottom:6px}.admC .fbar .filters{padding-bottom:0}
+body.fsOn .fbar :is(.act,.admMenu,.actSep,.actPg){display:none}
+.admHr{border:0;border-top:1px solid var(--line);margin:4px 6px}
 .moreB{display:none!important}
 @media (max-width:760px){
   .moreB{display:inline-flex!important}
@@ -1002,7 +1009,7 @@ body.fsOn main{padding-top:0}body.fsOn .fbar{top:0}body.fsOn .pageT{font-size:18
 .lvLive .docB{bottom:calc(74px + env(safe-area-inset-bottom))}
 
 /* Trên máy: tải bài về, đề cá nhân */
-.dRieng #assign,.dRieng #duel,.dRieng #liveBtn,.dRieng #rtBtn,.dRieng #lvBtn,.dRieng #rwBtn,.dRieng #ddBtn,.dRieng .tools a[href^="#/admin"]{display:none!important}
+.dRieng #assign,.dRieng #duel,.dRieng #liveBtn,.dRieng #rtBtn,.dRieng #lvBtn,.dRieng #rwBtn,.dRieng #ddBtn,.dRieng .tools a[href^="#/admin"],.dRieng .addW{display:none!important}
 .mayOff{background:var(--amberBg);color:#7a4b00;border-radius:10px;padding:10px 14px;font-weight:600}
 .mayMuc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:26px}
 .mayMuc>*{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;padding:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);font:inherit;cursor:pointer;overflow-wrap:anywhere}
