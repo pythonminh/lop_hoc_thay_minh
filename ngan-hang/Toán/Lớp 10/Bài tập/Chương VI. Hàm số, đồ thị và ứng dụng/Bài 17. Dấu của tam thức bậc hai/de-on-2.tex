@@ -1,0 +1,683 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VI. Hàm số, đồ thị và ứng dụng
+% Bài: Bài 17. Dấu của tam thức bậc hai
+% Số câu: 24
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Giải bất phương trình bậc hai một ẩn}
+% ID: T10C6B17-ON2001-TN
+%[0D7N2-2]%[TL3Khoi-Y-TB]%[Lê Phúc]
+	Hàm số $y=f(x)$ có đồ thị như hình vẽ.
+	\begin{center}
+		\begin{tikzpicture}[line join = round, line cap = round,>=stealth,thick,x = 1cm,y = 1cm]
+			\draw[->,line width = 1pt] (-3,0)--(0,0) node[below right]{$O$}--(3,0) node[below]{$x$};
+			\draw[->,line width = 1pt] (0,-2.0)--(0,3) node[right]{$y$};
+			\foreach \x in {-1,2} \draw[thin] (\x,1pt)--(\x,-1pt) node [below] {$\x$};
+			\foreach \y in {2} \draw[thin] (1pt,\y)--(-1pt,\y) node [left] {$\y$};	\draw[samples=200,domain=-1.5:2.5,smooth] plot (\x, {-(\x)^2 +(\x)+2});
+			\draw[black](0,2)circle(1pt);
+			\draw[black](2,0)circle(1pt);
+			\draw[black](-1,0)circle(1pt);
+		\end{tikzpicture}
+	\end{center}
+	Tập nghiệm $S$ của bất phương trình $f(x)>0$ là
+	\choice
+	{$S=\left(-\infty; -1] \cup[2; +\infty\right)$}
+	{\True $S=\left(-1;2\right)$}
+	{$S=\left(0;2\right]$}
+	{$S=\left(-\infty; -1) \cup(2; +\infty\right)$}
+	\loigiai{
+	Nhìn vào đồ thị, ta thấy $f(x)>0$ khi và chỉ khi $x \in \left(-1;2\right)$.
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Giải bất phương trình bậc hai một ẩn}
+% ID: T10C6B17-ON2002-TN
+%[0D7N2-1]%[TL3Khoi-Y-TB]%[Lê Phúc]
+Giá trị $x_0$ nào sau đây là nghiệm của bất phương trình $x^2+8x+15< 0$?
+\choice
+{$x_0=-3$}
+{\True $x_0=-4$}
+{$x_0=1$}
+{$x_0=-6$}
+\loigiai{
+Thay $x_0=-4$ vào bất phương trình $x^2+8x+15< 0$ ta được $16-32+15<0$ (đúng) nên $x_0=-4$ là nghiệm của bất phương trình đã cho.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Xét dấu tam thức bậc hai}
+% ID: T10C6B17-ON2003-TN
+%[0D7H1-2]
+Cho tam thức bậc hai $f(x)=x^2-2x$. Chọn khẳng định đúng.
+\choice
+{\True $f(x) < 0,\forall x\in \left(0;2\right)$}
+{$f(x) < 0,\forall x\in \mathbb{R}$}
+{$f(x) > 0,\forall x\in \mathbb{R}$}
+{$f(x) > 0,\forall x\in \left(1;+\infty \right)$}
+\loigiai{
+$f(x)=0\Leftrightarrow \hoac{&{x=0} \\
+&{x=2}
+&}$ và $a=1> 0$.\\
+Bảng xét dấu
+\begin{center}
+\begin{tabular}{|c|ccccccc|}
+\hline
+$x$ & $-\infty$ &  & $0$ &  & $2$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+Do đó $f(x) < 0,\forall x\in \left(0;2\right)$.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Tìm tham số để tam thức không đổi dấu}
+% ID: T10C6B17-ON2004-TN
+%[0D7H1-2]%[TL3Khoi-Y-TB]%[Lê Phúc]
+	Cho hàm số $y=f(x)=ax^2+bx+c$ có đồ thị như hình vẽ. Đặt $\Delta=b^2-4ac$, dấu của $a$ và $\Delta$ là
+	\begin{center}
+		\begin{tikzpicture}[scale=0.6, font=\footnotesize,line join=round, line cap=round, >=stealth]
+			\def \xmi{-2}
+			\def \xma{6}
+			\def \ymi{-3}
+			\def \yma{6}
+			\draw[->,  thick] (\xmi,0) -- (\xma,0);
+			\draw[->,thick] (0,\ymi) -- (0,\yma);
+			\clip(\xmi,\ymi) rectangle (\xma,\yma);
+			\node at (\xma,0) [below left] {$x$};%Ghi kí hiệu x
+			\node at (0,\yma) [below right] {$y$};%Ghi kí hiệu y
+			\node at (0,0) [below left] {$O$}; %Ghi kí hiệu gốc O
+
+			\draw[smooth,color=black,very thick,samples=100,domain=-2:6] plot(\x,{(\x)^2-5*(\x)+4});
+			\node at (4,0) [below right] {$4$};
+			\node at (1,0) [below left] {$1$};
+			\node at (0,4) [left] {$4$};
+		\end{tikzpicture}
+	\end{center}
+	\choice
+	{\True $a>0$, $\Delta>0$}
+	{$a<0$, $\Delta>0$}
+	{$a>0$, $\Delta=0$}
+	{$a<0$, $\Delta=0$}
+	\loigiai{
+	Đồ thị hàm số là một Parabol có bề lõm quay lên nên $a>0$ và đồ thị hàm số cắt trục $Ox$ tại hai điểm phân biệt nên $\Delta>0$.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Giải bất phương trình bậc hai một ẩn}
+% ID: T10C6B17-ON2005-TN
+%[0D7N2-1]%[TL3Khoi-Y-TB]%[Lê Phúc]
+Bất phương trình nào dưới đây là bất phương trình bậc hai một ẩn?
+\choice
+{$2x^2-3x^3+1\leq 0$}
+{\True $9-x^2> 0$}
+{$1-x \leq 0$}
+{$x\left(x^2-3x+2\right) > 0$}
+\loigiai{
+Bất phương trình bậc hai một ẩn là $9-x^2> 0$.
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Xét dấu tam thức bậc hai}
+% ID: T10C6B17-ON2006-TN
+%[0D7H2-2]
+Cho tam thức bậc hai $f(x)=-x^2-4x+5$. Tìm tất cả giá trị của $x$ để $f(x)\ge 0$.
+\choice
+{$x\in \left(-\infty;-1\right]\cup \left[5;+\infty \right)$}
+{$x\in \left[-1; 5\right]$}
+{\True $x\in \left[-5; 1\right]$}
+{$x\in \left(-5; 1\right)$}
+\loigiai{
+Xét tam thức $f(x)=-x^2-4x+5$. Ta có
+\begin{itemize}
+\item $a=-1< 0$;
+\item $\Delta=36> 0$ nên  tam thức $f(x)$ có hai nghiệm $x=1$ và $x=-5$.
+\end{itemize}
+Bảng xét dấu
+\begin{center}
+\begin{tabular}{|c|ccccccc|}
+\hline
+$x$ & $-\infty$ &  & $-5$ &  & $1$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}
+\end{center}
+Suy ra $f(x)\ge 0$ khi $-5\le x\le 1$.
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Xét dấu tam thức bậc hai}
+% ID: T10C6B17-ON2007-TN
+%[0D7H1-2]
+Tam thức bậc hai $f(x)=-x^2+3x-2$ nhận giá trị không âm khi và chỉ khi
+\choice
+{$x\in \left(-\infty;1\right]\cup \left[2;+\infty \right)$}
+{\True $x\in \left[1;2\right]$}
+{$x\in \left(1;2\right)$}
+{$x\in \left(-\infty;1\right)\cup \left(2;+\infty \right)$}
+\loigiai{
+\[f(x)=0\Leftrightarrow-x^2+3x-2=0\Leftrightarrow \hoac{&{x=1} \\
+&{x=2.}
+&}
+\]
+Bảng xét dấu $f(x)$
+\begin{center}
+\begin{tabular}{|c|ccccccc|}
+\hline
+$x$ & $-\infty$ &  & $1$ &  & $2$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}
+\end{center}
+Vậy $f(x)\ge 0\Leftrightarrow x\in \left[1;2\right]$.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Tìm tham số để tam thức không đổi dấu}
+% ID: T10C6B17-ON2008-TN
+%[0D7H1-2]%[TL3Khoi-Y-TB]%[Lê Phúc]
+Cho $f(x)=ax^2+bx+c$ $(a \neq 0)$ có $\Delta=b^2-4ac<0$. Khi đó mệnh đề nào đúng?
+\choice
+{ $f(x)>0, \forall x \in \mathbb{R}$}
+{ $f(x)<0, \forall x \in \mathbb{R}$}
+{\True $f(x)$ cùng dấu với $a$}
+{ Tồn tại $x$ để $f(x)=0$}
+\loigiai{
+Theo định lý về dấu của tam thức bậc hai, ta có $\Delta <0$	thì $f(x)$ luôn cùng dấu với hệ số $a$.
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Xét dấu tam thức bậc hai}
+% ID: T10C6B17-ON2009-TN
+%%[0D7H1-1]
+Tất cả các giá trị của $m$ để đa thức $f(x)=\left(m^2-4\right)x^2-3mx+m+1$ là một tam thức bậc hai là
+\choice
+{\True $\left\{\begin{aligned}
+& m\ne 2\\
+& m\ne-2\\
+\end{aligned}\right.$}
+{$\left[\begin{aligned}
+& m=2\\
+& m=-2\\
+\end{aligned}\right.$}
+{$ m\ne 2$}
+{$ m\ne-2$}
+\loigiai{
+$f(x)=\left(m^2-4\right)x^2-3mx+m+1$ là một tam thức bậc hai khi và chỉ khi $m^2-4\ne 0$ hay $\heva{& m\ne 2 \\ & m\ne -2.}$
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Xét dấu tam thức bậc hai}
+% ID: T10C6B17-ON2010-TN
+%[0D7N1-1]
+Khẳng định nào sau đây đúng?
+\choice
+{\True $f(x)=3x^2+2x-5$ là tam thức bậc hai}
+{$f(x)=2x-4$ là tam thức bậc hai}
+{$f(x)=3x^3+2x-1$ là tam thức bậc hai}
+{$f(x)=x^4-x^2+1$ là tam thức bậc hai}
+\loigiai{
+Theo định nghĩa tam thức bậc hai thì $f(x)=3x^2+2x-5$ là tam thức bậc hai.
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Xét dấu tam thức bậc hai}
+% ID: T10C6B17-ON2011-TN
+%[0D7H1-3]
+Cho $f(x)=ax^2+b x+c\, \left(a\ne 0\right)$ có bảng xét dấu dưới đây
+\begin{center}
+\begin{tabular}{|c|ccccccc|}
+\hline
+$x$ & $-\infty$ & $0$ & $x_1$ &  & $x_2$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+Hỏi mệnh đề nào dưới đây đúng?
+\choice
+{\True $a > 0,b < 0,c > 0$}
+{$a < 0,b < 0,c > 0$}
+{$a > 0,b > 0,c > 0$}
+{$a > 0,b < 0,c < 0$}
+\loigiai{
+\begin{itemize}
+\item Tại $x=0$ thì $f(0)=c > 0$.
+\item Trong khoảng hai nghiệm $\left(x_1;x_2 \right)$, $f(x)$ mang dấu “$-$”\, nên $a > 0$.
+\item Phương trình $f(x)=0$ có hai nghiệm $x_1, x_2$ thỏa mãn $0< x_1 < x_2$ $\Rightarrow x_1+x_2 > 0$.
+\item Theo định lý Vi-ét $x_1+x_2=\dfrac{-b}{a}$ nên $\dfrac{-b}{a} > 0\Rightarrow b < 0$.
+\end{itemize}
+
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Xét dấu tam thức bậc hai}
+% ID: T10C6B17-ON2012-TN
+%[0D7N1-2]%[TL3Khoi-Y-TB]%[Lê Phúc]
+Cho tam thức bậc hai $f(x)=ax^{2}+bx+c\quad(a\neq 0)$. Mệnh đề nào sau đây đúng?
+\choice
+{Nếu $\Delta>0$ thì $f(x)$ luôn cùng dấu với hệ số $a$, với mọi $x\in \mathbb{R}$}
+{Nếu $\Delta<0$ thì $f(x)$ luôn trái dấu với hệ số $a$, với mọi $x\in \mathbb{R}$}
+{\True Nếu $\Delta=0$ thì $f(x)$ luôn cùng dấu với hệ số $a$, với mọi $x\in \mathbb{R}\backslash\left\{-\dfrac{b}{2a}\right\}$}
+{Nếu $\Delta<0$ thì $f(x)$ luôn cùng dấu với hệ số $b$, với mọi $x\in \mathbb{R}$}
+\loigiai{Nếu $\Delta=0$ thì $f(x)$ luôn cùng dấu với hệ số $a$, với mọi $x\in \mathbb{R}\backslash\left\{-\dfrac{b}{2a}\right\}$.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Xét dấu tam thức bậc hai}
+% ID: T10C6B17-ON2013-DS
+%[0D7H1-3]
+	Cho tam thức bậc hai $y=f(x)=a{x^2}+bx+c$ có đồ thị như hình vẽ bên dưới.
+	\begin{center}
+		\begin{tikzpicture}[line join=round, line cap=round,>=stealth,thick]
+			\tikzset{every node/.style={scale=0.9}}
+			\draw[->] (-1.1,0)--(4.1,0) node[below left] {$x$};
+			\draw[->] (0,-2.1)--(0,3.1) node[below left] {$y$};
+			\draw (0,0) node [below left] {$O$};
+
+			\fill (-1,0)node[below]{$-1$} (2,0)node[below]{$2$}    (1,0)node[below left]{$1$}  (3,0)node[below right]{$3$};
+			\begin{scope}
+				\clip (-1,-2) rectangle (4,3);
+				\draw[samples=200,domain=-1.5:4.5,smooth,variable=\x] plot (\x,{1*(\x)^2-2*(\x)});
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+	\choiceTF
+	{\True $f(x)$ có hệ số $a>0$}
+	{Tam thức bậc hai $f(x)$ có $\Delta <0$}
+	{\True $f(x)$ âm trên khoảng $(0;2)$}
+	{\True $f(x)$ dương trên khoảng $(2;+\infty)$}
+	\loigiai{
+	Từ đồ thị ta có bảng xét dấu của $f(x)$ như sau:
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[nocadre=false, lgt=2, espcl=2.5]
+			{$x$ /1,$f(x)$ /1}
+			{$-\infty$,$0$,$2$,$+\infty$}
+			\tkzTabLine{,+,$0$,-,$0$,+,}
+		\end{tikzpicture}
+	\end{center}
+	Do đó
+	\begin{itemchoice}
+		\itemch Từ đồ thị hàm số $y=f(x)$, suy ra $a>0$.
+		\itemch Vì đồ thị hàm số $y=f(x)$ cắt trục hoành tại hai điểm nên $f(x)$ có $\Delta>0$.
+		\itemch Dựa vào bảng xét dấu, ta thấy $f(x) < 0$ khi $x \in (0;2)$.\\
+		Do đó $f(x)$ âm trên khoảng $(0;2)$.
+		\itemch Vì $f(x)>0\Leftrightarrow x\in (-\infty;0)\cup (2;+\infty)$.
+	\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Xét dấu tam thức bậc hai}
+% ID: T10C6B17-ON2014-DS
+Xét dấu các tam thức bậc hai:
+\choiceTF
+{\True $f(x)=3x^2-2x-1$ có $f(x) > 0,\forall x\in \left(-\infty;-\dfrac{1}{3} \right)\cup (1;+\infty)$}
+{$f(x)=-x^2+2x-1$ có $f(x) < 0,\forall x\in \mathbb{R}$}
+{\True $f(x)=-4x^2+12x-5$ có $f(x) > 0,\forall x\in \left(\dfrac{1}{2};\dfrac{5}{2} \right)$}
+{$f(x)=3x^2-2x+8$ có $f(x) < 0,\forall x\in \mathbb{R}\setminus \{1\}$}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. $f(x)=0\Leftrightarrow x=1,x=-\dfrac{1}{3}$.\\
+Bảng xét dấu
+\begin{center}
+\begin{tabular}{|c|ccccccc|}
+\hline
+$x$ & $-\infty$ &  & $-\tfrac{1}{3}$ &  & $1$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+Vậy $f(x) > 0,\forall x\in \left(-\infty;-\dfrac{1}{3} \right)\cup (1;+\infty);f(x) < 0,\forall x\in \left(-\dfrac{1}{3};1\right)$.
+\itemch Sai. $f(x)=0\Leftrightarrow x=1$.\\
+Bảng xét dấu
+\begin{center}
+\begin{tabular}{|c|ccccc|}
+\hline
+$x$ & $-\infty$ &  & $1$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $-$ & $0$ & $-$ & \\ \hline
+\end{tabular}
+\end{center}
+Vậy $f(x) < 0,\forall x\in \mathbb{R}\setminus \{1\}$.
+\itemch Đúng. $f(x)=0\Leftrightarrow x=\dfrac{5}{2}, x=\dfrac{1}{2}$.\\
+Bảng xét dấu
+\begin{center}
+\begin{tabular}{|c|ccccccc|}
+\hline
+$x$ & $-\infty$ &  & $\tfrac{1}{2}$ &  & $\tfrac{5}{2}$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}
+\end{center}
+Vậy $f(x) > 0,\forall x\in \left(\dfrac{1}{2};\dfrac{5}{2} \right);f(x) < 0,\forall x\in \left(-\infty;\dfrac{1}{2} \right)\cup \left(\dfrac{5}{2};+\infty \right)$.
+\itemch Sai. Tam thức $f(x)$ có $\heva{&a=3>0\\&\Delta'=-23<0}\Rightarrow f(x)>0,\,\forall x$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Giải bất phương trình bậc hai một ẩn}
+% ID: T10C6B17-ON2015-DS
+Xét các bất phương trình bậc hai:
+\choiceTF
+{$7x^2-4x-3< 0\Leftrightarrow x\in \left(-\infty;-\dfrac{3}{7} \right)\cup \left(1;+\infty \right)$}
+{$-x^2+6x-9\ge 0\Leftrightarrow x\in \mathbb{R}$}
+{\True $-5x^2+4x+12< 0\Leftrightarrow x\in \left(-\infty;-\dfrac{6}{5} \right)\cup (2;+\infty)$}
+{\True $3x^2-4x+4\ge 0\Leftrightarrow x\in \mathbb{R}$}
+\loigiai{
+\begin{itemchoice}
+\itemch Sai. $7x^2-4x-3=0\Leftrightarrow x=1$ hoặc $x=-\dfrac{3}{7}$.\\
+Bảng xét dấu
+\begin{center}
+\begin{tabular}{|c|ccccccc|}
+\hline
+$x$ & $-\infty$ &  & $-\tfrac{3}{7}$ &  & $1$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+Ta có $7x^2-4x-3< 0\Leftrightarrow x\in \left(-\dfrac{3}{7};1\right)$.\\
+Vậy tập nghiệm bất phương trình là $S=\left(-\dfrac{3}{7};1\right)$.
+\itemch Sai. $-x^2+6x-9=0\Leftrightarrow x=3$.\\
+Bảng xét dấu
+\begin{center}
+\begin{tabular}{|c|ccccc|}
+\hline
+$x$ & $-\infty$ &  & $3$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $-$ & $0$ & $-$ & \\ \hline
+\end{tabular}
+\end{center}
+Ta có $-x^2+6x-9\ge 0\Leftrightarrow x\in \{3\}$.
+Vậy tập nghiệm bất phương trình là $S=\{3\}$.
+\itemch Đúng. $-5x^2+4x+12=0\Leftrightarrow x=2$ hoặc $x=-\dfrac{6}{5}$.\\
+Bảng xét dấu
+\begin{center}
+\begin{tabular}{|c|ccccccc|}
+\hline
+$x$ & $-\infty$ &  & $-\tfrac{6}{5}$ &  & $2$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}
+\end{center}
+Ta có $-5x^2+4x+12< 0\Leftrightarrow x\in \left(-\infty;-\dfrac{6}{5} \right)\cup (2;+\infty)$.\\
+Vậy tập nghiệm bất phương trình là: $S=\left(-\infty;-\dfrac{6}{5} \right)\cup (2;+\infty)$.
+\itemch Đúng. Tam thức $3x^2-4x+4$ có $\heva{&a=3>0\\&\Delta'=-8<0}\Rightarrow 3x^2-4x+4\geq 0,\,\forall x\in\mathbb{R}$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Xét dấu tam thức bậc hai}
+% ID: T10C6B17-ON2016-DS
+%[0D7H1-2]
+Xét tính đúng, sai của các khẳng định sau:
+\choiceTF
+{\True $f(x)=x^2-x-2$ có $f(x) < 0$ với mọi $x\in (-1;2)$}
+{$f(x)=-x^2+2x-5$ có $f(x) > 0$ với mọi $x\in \mathbb{R}$}
+{\True $f(x)=-4x^2+16x-16$ có bảng xét dấu là\\
+\begin{center}
+\begin{tabular}{|c|ccccc|}
+\hline
+$x$ & $-\infty$ &  & $2$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $-$ & $0$ & $-$ & \\ \hline
+\end{tabular}
+\end{center}}
+{$f(x)=-4x^2+3x-5$ có bảng xét dấu là\\
+\begin{center}
+\begin{tabular}{|c|ccc|}
+\hline
+$x$ & $-\infty$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $+$ & \\ \hline
+\end{tabular}
+\end{center}}
+\loigiai{
+\begin{itemchoice}
+\itemch Đúng. Xét $f(x)=x^2-x-2$ có $a=1> 0$ và có hai nghiệm $x_1=-1;x_2=2$.\\
+Do đó, ta có bảng xét dấu sau
+\begin{center}
+\begin{tabular}{|c|ccccccc|}
+\hline
+$x$ & $-\infty$ &  & $-1$ &  & $2$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+Vậy $f(x) < 0$ với mọi $x\in (-1;2)$.
+\itemch Sai. Xét $f(x)=-x^2+2x-5$ có $\heva{&a=-1< 0\\&\Delta'=-4< 0}$ nên $f(x) < 0$ với mọi $x\in \mathbb{R}$.
+\itemch Đúng. Ta có $-4x^2+16x-16=0\Leftrightarrow x=2$.\\
+Do đó, ta có bảng xét dấu sau
+\begin{center}
+\begin{tabular}{|c|ccccc|}
+\hline
+$x$ & $-\infty$ &  & $2$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $-$ & $0$ & $-$ & \\ \hline
+\end{tabular}
+\end{center}
+\itemch Sai. Ta có $-4x^2+3x-5=0$ vô nghiệm. Bảng xét dấu
+\begin{center}
+\begin{tabular}{|c|ccc|}
+\hline
+$x$ & $-\infty$ &  & $+\infty$\\ \hline
+$f(x)$ &  & $-$ & \\ \hline
+\end{tabular}
+\end{center}
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Tìm tham số để tam thức không đổi dấu}
+% ID: T10C6B17-ON2017-TLN
+%[0D7V2-6]
+Tìm số nguyên âm $m$ lớn nhất  sao cho $-x^2+2(m+1)x-m^2+m < 0$ với mọi $x\in \mathbb{R}$.
+\shortans{-1}
+\loigiai{
+Đặt $f(x)=-x^2+2(m+1)x-m^2+m$, có $a=-1<0$ và $\Delta'=(m+1)^2+(-m^2+m)=3m+1$.
+
+$f(x)<0$ với mọi $x\in\mathbb{R}$ khi $\Delta'<0\Leftrightarrow 3m+1<0\Leftrightarrow m<-\dfrac{1}{3}$.
+
+Số nguyên âm lớn nhất thoả mãn là $m=-1$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Tìm tham số để tam thức không đổi dấu}
+% ID: T10C6B17-ON2018-TLN
+%[0D7H1-1]
+Với $m=m_0$ thì $f(x) = (2\,026-2m)x^2 - 2x + 2\,025$ không là một tam thức bậc hai. Tìm giá trị của $m_0$.
+\par \shortans[oly]{1013}
+\loigiai{
+Để $f(x) = (2\,026-2m)x^2 - 2x + 2\,025$ không là một tam thức bậc hai thì $2\,026-2m = 0$ hay $m = 1\,013$.\\
+Suy ra $m_0=1\,013$.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Xét dấu tam thức bậc hai}
+% ID: T10C6B17-ON2019-TLN
+Cho tam thức bậc hai $f(x)=-x^2+4x+5$. Biết $f(x)>0\Leftrightarrow x\in(a;b)$. Tính giá trị của $3a+b$.
+\shortans{2}
+\loigiai{
+$f(x)=0\Leftrightarrow x=-1$ hoặc $x=5$. Vì hệ số của $x^2$ là $-1<0$ nên $f(x)>0\Leftrightarrow -1<x<5$.
+
+Do đó $a=-1$, $b=5$ và $3a+b=3\cdot(-1)+5=2$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Tìm tham số để tam thức không đổi dấu}
+% ID: T10C6B17-ON2020-TLN
+%[0D7V2-6]
+Có bao nhiêu giá trị nguyên dương của tham số $m$ để $f(x)=(m-1)x^2+2(m-1)x+m-3$ không dương với mọi $x\in \mathbb{R}$.
+\shortans{1}
+\loigiai{
+Ta có $a=m-1$, $b=2(m-1)$, $b'=m-1$, $c=m-3$.\\
+Theo giả thiết $(m-1)x^2+2(m-1)x+m-3\le 0,\forall x\in \mathbb{R}$.\quad (*)
+\begin{enumerate}[\bf TH1.]
+\item $a=m-1=0\Rightarrow m=1$.\\
+Thay vào (*) ta được $1-3\le 0,\forall x\in \mathbb{R}$ (đúng).
+Suy ra $m=1$ thỏa mãn.
+\item $a=m-1\ne 0\Rightarrow m\ne 1$.
+\begin{eqnarray*}
+(*)&\Leftrightarrow& \heva{&a < 0 \\
+&\Delta' \le 0}\Leftrightarrow \heva{&m-1< 0 \\
+&(m-1)^2-(m-1)(m-3)\le 0}\\
+&\Leftrightarrow& \heva{&m < 1 \\
+&m^2-2m+1-(m^2-4m+3)\le 0}\Leftrightarrow \heva{&m < 1 \\
+&2m-2\le 0}\Leftrightarrow \heva{&m < 1 \\
+&m\le 1}\Leftrightarrow m < 1.
+\end{eqnarray*}
+\end{enumerate}
+Hợp hai kết quả trên, ta được $m\le 1$ thỏa mãn đề bài.\\
+Vậy có $1$ giá trị nguyên dương của $m$ thỏa mãn yêu cầu bài toán.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+\dangbt{Giải bất phương trình bậc hai một ẩn}
+% ID: T10C6B17-ON2021-TLN
+%%[0D7V1-5]
+	Lợi nhuận một tháng $p\left(x\right)$ của một quán ăn phụ thuộc vào giá trung bình $x$ của các món ăn theo công thức $p\left(x\right)=-30x^2+2\,100x-15\,000,$ với đơn vị tính bằng nghìn đồng. Nếu không muốn lợi nhuận dưới $15$ triệu một tháng thì giá bán trung bình các món ăn cao nhất là bao nhiêu nghìn đồng?
+	\par \shortans[oly]{50}
+	\loigiai{
+	Theo đề $p\left(x\right)\ge 15\,000$ hay $30x^2-2\,100x+30\,000\le 0$.\\
+	Tam thức $f(x)=30x^2-2\,100x+30\,000$ có hai nghiệm phân biệt $x_1=20$; $x_2=50$.\\
+	Bảng xét dấu
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[deltacl=0.5,espcl=2.5,lgt=2]
+			{$x$/1,$f(x)$/1}
+			{$0$,$20$,$50$,$+\infty$}
+			\tkzTabLine{,+,0,-,0,+,}
+		\end{tikzpicture}
+	\end{center}
+	Vậy để lợi nhuận không dưới $15$ triệu đồng $1$ tháng thì giá bán trung bình của các món ăn cần có giá trung bình từ $20$ nghìn đồng đến $50$ nghìn đồng.}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Giải bất phương trình bậc hai một ẩn}
+% ID: T10C6B17-ON2022-TLN
+%[0D7H2-7]%[TL3Khoi-Y-TB]%[Lê Phúc]
+	Một khung dây thép hình chữ nhật với chiều dài $30$ cm và chiều rộng $20$ cm được uốn lại thành hình chữ nhật mới với kích thước $(30-x)$ cm và $(20+x)$ cm. Với $x\in \left(a;b\right)$ thì diện tích của khung sau khi uốn tăng lên. Khi đó trong khoảng $\left(a;b\right)$ có bao nhiêu giá trị nguyên?
+	\shortans{9}
+	\loigiai{
+	Ta có điều kiện $-20<x<30.$\\
+	Diện tích hình chữ nhật lúc sau là $S=(30-x)\cdot (20+x)=-x^{2} +10x+600$ (cm$^2$).\\
+	Diện tích hình chữ nhật lúc đầu là $600\; \text{cm}^{2} $\\
+	Đặt $f(x)=-x^{2} +10x+600-600=-x^{2} +10x$. Cho		$f(x)=0\Leftrightarrow \hoac{&x=0 \\ &x=10.} $\\
+	Ta có bảng xét dấu của $f(x)$
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[nocadre=true, lgt=3, espcl=2, deltacl=0.7]
+			{$x$/0.7,$f(x)$/0.7}
+			{$-\infty$,$0$,$10$,$+\infty$}
+			\tkzTabLine{,-,$0$,+,$0$,-,}
+		\end{tikzpicture}
+	\end{center}
+	Diện tích của khung sau khi uốn tăng lên khi $f\left(x\right)>0\Leftrightarrow x\in \left(0;10\right)$.\\
+	Khi đó trong $\left(0;10\right)$ có $9$ giá trị nguyên.
+
+	}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{ex}
+\dangbt{Giải bất phương trình bậc hai một ẩn}
+% ID: T10C6B17-ON2023-TL
+%[0D7H1-1]%[TL3Khoi-Y-TB]%[Lê Phúc]
+	Giải các bất phương trình sau
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $-3x^2+2x+1<0$.
+			\item $x^2+x-12\ge 0$.
+			\item $-x^2+x+6 \le 0$.
+		\end{enumerate}
+	\end{multicols}
+	\loigiai{
+	\begin{enumerate}
+		\item Ta có $-3x^2+2x+1=0 \Leftrightarrow x=-\dfrac{1}{3}$ hoặc $x=1$.\\
+		Bảng xét dấu
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[lgt=3,espcl=2]
+				{$x$ /1.2, $-x^2+4x+5$ /0.8}
+				{$-\infty$,$-\dfrac{1}{3}$,$1$,$+\infty$}
+				\tkzTabLine{ ,-,$0$,+,$0$,-,}
+			\end{tikzpicture}
+		\end{center}
+		Dựa vào bảng xét dấu, ta có tập nghiệm của bất phương trình là $S=\left(-\infty;-\dfrac{1}{3}\right)\cup (1;+\infty)$.
+		\item Ta có $x^2+x-12=0 \Leftrightarrow x=3$ hoặc $x=-4$.\\
+		Bảng xét dấu
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[lgt=3,espcl=2]
+				{$x$ /0.8, $x^2+x-12$/0.8}
+				{$-\infty$,$-4$,$3$,$+\infty$}
+				\tkzTabLine{ ,+,$0$,-,$0$,+,}
+			\end{tikzpicture}
+		\end{center}
+		Dựa vào bảng xét dấu, ta có tập nghiệm của bất phương trình là $S=(-\infty;-4] \cup [3;+\infty)$.
+		\item Ta có $-x^2+x+6=0 \Leftrightarrow x=-2$ hoặc $x=3$.
+		Bảng xét dấu
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzTabInit[lgt=3,espcl=2]
+				{$x$ /0.8, $-x^2+x+6$ /0.8}
+				{$-\infty$,$-2$,$3$,$+\infty$}
+				\tkzTabLine{ ,-,$0$,+,$0$,-,}
+			\end{tikzpicture}
+		\end{center}
+		Dựa vào bảng xét dấu, ta có tập nghiệm của bất phương trình là $S=\left(-\infty;-2\right]\cup [3;+\infty)$.
+	\end{enumerate}
+	}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+\dangbt{Bài toán thực tế dẫn đến bất phương trình bậc hai}
+% ID: T10C6B17-ON2024-TL
+%[0D7V2-7]%[TL3Khoi-Y-TB]%[Lê Phúc]
+Một vật được ném theo phương thẳng đứng xuống dưới từ độ cao $320 \mathrm{~m}$ với vận tốc ban đầu $v_{0}=20 \mathrm{~m} / \mathrm{s}$. Hỏi sau ít nhất bao nhiêu giây thì vật đó cách mặt đất không quá $100\ \mathrm{m}$ (làm tròn kết quả đến hàng phần trăm)? Lấy $g=9{,}8\ \mathrm{m/s^2}$, giả thiết rằng sức cản của không khí là không đáng kể.
+\loigiai{
+Chọn gốc thời gian là lúc ném. Vật được ném xuống dưới nên độ cao của vật so với mặt đất là $h(t)=320-20t-4{,}9t^2$ (m).
+
+Vật cách mặt đất không quá $100$ m khi $h(t)\le100\Leftrightarrow 4{,}9t^2+20t-220\ge0$.
+
+Vì $t>0$ nên $t\ge\dfrac{-10+\sqrt{1\,178}}{4{,}9}\approx4{,}96$.
+
+Vậy sau ít nhất khoảng $4{,}96$ giây thì vật cách mặt đất không quá $100$ m.
+}
+\end{ex}

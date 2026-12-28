@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["219", "28/12/2026", ["Toán 10 Chương VI: gom thành Đề ôn", "Bài 15–18 và cuối chương VI (hàm số, hàm số bậc hai, dấu tam thức, phương trình quy về bậc hai) gom thành Đề ôn 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận; sửa các câu sai đáp án, sai lời giải; thêm câu tự luận."]],
     ["218", "28/12/2026", ["Toán 10 Chương V: các bài 12, 13, 14, bài cuối chương và bài Bổ trợ đã gom thành Đề ôn đủ 4 phần, sửa hết câu sai đáp án, sai số liệu", "Trang Phương pháp chương V chia lại theo dạng: Bài 12 có 3 dạng, Bài 13 có 5 dạng, Bài 14 có 4 dạng"]],
     ["217", "28/12/2026", ["Toán 10 Chương IV (Vectơ): Bài 7 đến Bài 11 và bài cuối chương đã gom thành các Đề ôn, mỗi đề 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận", "Sửa nhiều đáp án, lời giải sai trong chương Vectơ; luyện riêng từng dạng ở trang Phương pháp"]],
     ["216", "28/12/2026", ["Toán 10, Chương III: Bài 5 có 1 Đề ôn, Bài 6 có 2 Đề ôn, bài cuối chương 1 Đề ôn; mỗi đề 12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận. Câu còn lại nằm ở Luyện thêm.", "Đã sửa các đề và lời giải sai ở hệ thức lượng (tính nhầm cạnh, bán kính, diện tích, dữ kiện mâu thuẫn) và soạn thêm câu còn thiếu."]],
