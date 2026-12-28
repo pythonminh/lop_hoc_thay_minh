@@ -1,0 +1,100 @@
+% Môn: Vật lý
+% Lớp: 12
+% Chương: Chương III. Từ trường
+% Bài: L12C3 Bài 17. Máy phát điện xoay chiều · Đồ thị điện áp, cường độ dòng điện theo thời gian
+% Số câu: 4
+% Bản sao các câu thuộc dạng này trong Đề ôn và Luyện thêm của bài
+
+\section{Dạng: Đồ thị điện áp, cường độ dòng điện theo thời gian}
+\dangbt{Đồ thị điện áp, cường độ dòng điện theo thời gian}
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+\begin{ex}
+\dangbt{Đồ thị điện áp, cường độ dòng điện theo thời gian}
+	% ID: L12C3B17-LT001-TN
+	% Mức: TH
+	Hình bên là đồ thị biểu diễn sự phụ thuộc của điện áp xoay chiều u ở hai đầu một đoạn mạch theo thời gian t. Điện áp hiệu dụng ở hai đầu đoạn mạch này bằng
+	\begin{center}\includegraphics[width=0.65\textwidth]{images/l12b-k7-image94.png}\end{center}
+	\choice
+	{$220\ \mathrm{V}$}
+	{\True $110\sqrt{2}V$}
+	{$110\ \mathrm{V}$}
+	{$220\sqrt{2}V$}
+	\loigiai{
+		Từ đồ thị ta thấy rằng $U_{0}=220\ \mathrm{V}\Rightarrow U=110\sqrt{2}V$
+	}
+\end{ex}
+
+\begin{ex}
+\dangbt{Đồ thị điện áp, cường độ dòng điện theo thời gian}
+	\immini{Hình bên là đồ thị biểu diễn sự phụ thuộc của điện áp xoay chiều $u$ ở hai đầu một đoạn mạch theo thời gian $t$. Điện áp hiệu dụng ở hai đầu đoạn mạch này bằng}
+	{
+		\begin{tikzpicture}[scale=0.85, >=Stealth, font=\small]
+		    \definecolor{orangeMain}{RGB}{245,130,32}
+		    \definecolor{tealGrid}{RGB}{0,100,100}
+		
+		    \draw[tealGrid, dashed, thin] (0,-1.8) grid[xstep=1cm, ystep=0.6cm] (6.5,1.8);
+		
+		    \draw[->, orangeMain, thick] (-0.5,0) -- (7,0) node[below left, black] {$t$};
+		    \draw[->, orangeMain, thick] (0,-2.2) -- (0,2.5) node[right, black] {$u\ (\mathrm{V})$};
+		
+		    \node[below left, black] at (0,0) {$O$};
+		    \node[left, black] at (0,1.8) {$100\sqrt{2}$};
+		
+		    \draw[orangeMain, thick, domain=0:5.8, smooth, samples=150] plot (\x, {1.8 * sin(deg(pi/2 * \x))});
+		\end{tikzpicture}
+	}
+	\vspace{-0.5cm}
+	\choice
+	{$200\sqrt{2} \ \mathrm{V}$.}
+	{$200 \ \mathrm{V}$.}
+	{\True $100 \ \mathrm{V}$.}
+	{$100\sqrt{2} \ \mathrm{V}$.}
+	\loigiai{
+		Từ đồ thị, ta xác định được biên độ (điện áp cực đại) của dòng điện xoay chiều là $U_0 = 100\sqrt{2} \ \mathrm{V}$.\\
+		Điện áp hiệu dụng ở hai đầu đoạn mạch là:
+		\[U = \frac{U_0}{\sqrt{2}} = \frac{100\sqrt{2}}{\sqrt{2}} = 100 \ \mathrm{V}.\]
+	}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+\begin{ex}
+\dangbt{Đồ thị điện áp, cường độ dòng điện theo thời gian}
+	Đồ thị biểu diễn điện áp xoay chiều chạy qua một điện trở $R=50\ \Omega$
+\begin{center}\includegraphics[width=11.2cm]{images/cd7-11.png}\end{center}
+
+	\choiceTF
+	{Chu kì của điện áp xoay chiều là $T=0{,}02\ s.$}
+	{\True Công suất tiêu thụ của điện trở là $400\ W.$}
+	{\True Biên độ của điện áp là $200\text{ V}.$}
+	{Biểu thức điện áp là $u=200\cos\left(50\pi t+\dfrac{\pi}{2}\right) \ \left(V\right) .$}
+	\loigiai{
+		\begin{itemize}
+			\item[a)] Chu kì của điện áp xoay chiều là $T=0{,}04\ s.$
+			\item[b)] Công suất tiêu thụ của điện trở là $P=RI²=\dfrac{U^{2}}{R}=\dfrac{\left(100\sqrt{2}\right) ^{2}}{50}=400\ W.$
+			\item[c)] Biểu thức $u=U\cos\left(\omega t+\varphi_{u}\right)$ Tần số góc $\omega=\dfrac{2\pi}{T}=50\pi\ r\text{ad/s.}$ Tại đỉnh hình sin, điện áp đạt giá trị cực đại là $U_{0}=200\ V.$ Pha ban đầu Tại $t=0,u=0$và đang tăng nên $\varphi_{u}=-\dfrac{\pi}{2}\ rad$ Thế số, ta có $u=200\cos\left(50\pi t-\dfrac{\pi}{2}\right) \ \left(V\right) .$
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+\dangbt{Đồ thị điện áp, cường độ dòng điện theo thời gian}
+	Đồ thị biểu diễn cường độ dòng điện xoay chiều theo thời gian như hình vẽ dưới đây.
+\begin{center}\includegraphics[width=8.9cm]{images/cd7-10.png}\end{center}
+
+	\choiceTF
+	{\True Khoảng thời gian giữa hai lần liên tiếp dòng điện đạt cùng một giá trị và cùng chiều là một chu kì.}
+	{\True Chu kì của dòng điện là 50 ms.}
+	{Giá trị hiệu dụng của dòng điện là $30\ mA.$}
+	{\True Biểu thức cường độ dòng điện chạy qua mạch là $i=60\cos\left(40\pi t-\dfrac{\pi}{2}\right) \left(mA\right) .$}
+	\loigiai{
+		\begin{itemize}
+			\item[b)] Từ đồ thị, t = 0, i = 0 và đang tăng; sau thời gian ngắn nhất tại t = 50 ms, i = 0 và đang tăng chu kì T = 50 ms.
+			\item[c)] Tại đỉnh hình sin, cường độ dòng điện đạt giá trị cực đại là $I_{0}=60\ mA.$ Giá trị hiệu dụng của dòng điện l$I=\dfrac{I_{0}}{\sqrt{2}}=30\sqrt{2}\ mA.$
+			\item[d)] Tần số $f=\dfrac{1}{T}=\dfrac{1}{50.10^{-3}}=20\ Hz.$ Tần số góc $\omega=2\pi f=40\pi\ \text{rad/s.}$ Pha ban đầu: Tại$t=0,\ i=0$ và đang tăng ⇒ $\varphi_{i}=-\dfrac{\pi}{2}$ Biểu thức $i=I_{0}\cos\left(\omega t+\varphi_{i}\right) \ mA$ Thế số, ta có $i=60\cos\left(40\pi t-\dfrac{\pi}{2}\right) \left(mA\right) .$
+		\end{itemize}
+	}
+\end{ex}
+

@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["232", "28/12/2026", ["Vật lí 12 Chương III (Từ trường) và Chương IV (Vật lí hạt nhân): mỗi bài có mục Theo dạng như các chương khác, câu xếp theo dạng bài", "Chương IV: gán dạng cho gần 400 câu trước đây chưa ghi dạng, nút Luyện dạng này ở trang Phương pháp đếm đủ câu hơn"]],
     ["231", "28/12/2026", ["ADMIN: trên trang bài, các nút Làm bài, Giao đề, Chiếu, Thách đấu, Tổng kết, 🛠 Công cụ thành chip nhỏ nằm chung một hàng với hàng lọc; thanh tab học liệu gọn hơn, câu 1 hiện cao hơn"]],
     ["230", "28/12/2026", ["ADMIN: trên trang bài, các nút quản lý (Mức độ, Đánh giá, AI viết lại, Thêm từ Word, Lọc câu trùng, Cất vào thư mục, Ghi hình, mở/chép/sửa tệp) gom vào một menu 🛠 Công cụ, phần câu hỏi hiện cao hơn"]],
     ["229", "28/12/2026", ["Vật lí 12 Bài 1 (Cấu trúc của chất, sự chuyển thể) có 2 Đề ôn, Bài 6 (Nhiệt hóa hơi riêng) có 1 Đề ôn, mỗi đề 18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn", "Soạn thêm 9 câu trả lời ngắn cho Bài 1 và 9 câu trắc nghiệm cho Bài 6, đủ lời giải; câu còn lại ở mục Luyện thêm"]],
