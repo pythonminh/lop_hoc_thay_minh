@@ -7,74 +7,115 @@
 \input{../../../../_lenh/lythuyet.tex}
 
 \subsection{Dạng bài tập mẫu}
-\subsubsection{Dạng 1. Phân tích lực và lập phương trình định luật II Newton}
+\subsubsection{Dạng 1. Phân tích lực, các bước giải}
 \begin{phuongphap}
-Bốn bước: (1) chọn vật khảo sát, vẽ đủ các lực; (2) chọn hệ trục toạ độ; (3) viết $\vec F_1+\vec F_2+\dots=m\vec a$ và chiếu lên hai trục; (4) giải phương trình, kiểm tra đơn vị và dấu.
+\begin{itemize}
+\item Bước 1: chọn vật khảo sát, vẽ đủ các lực tác dụng lên vật.
+\item Bước 2: chọn hai trục vuông góc, một trục theo hướng chuyển động.
+\item Bước 3: viết định luật II Newton trên từng trục: $F_x=ma_x$ và $F_y=0$ (nếu vật không có gia tốc theo $Oy$).
+\item Bước 4: giải phương trình, kiểm tra dấu và đơn vị.
+\end{itemize}
 \end{phuongphap}
 \begin{vidumau}
-\textbf{Ví dụ.} Vật $2$ kg chịu lực kéo ngang $10$ N, ma sát $4$ N. Viết phương trình và tính gia tốc.
+\textbf{Ví dụ.} Một vật khối lượng $m$ trượt nhanh dần xuống mặt phẳng nghiêng góc $\alpha$, lực ma sát trượt $F_{ms}$. Viết phương trình định luật II Newton trên hai trục.
 
 \textit{Lời giải.}
 
-$10-4=2a$ nên $a=3\ \mathrm{m/s^2}$.
+Vật chịu trọng lực, phản lực pháp tuyến, lực ma sát trượt.
+
+Dọc mặt nghiêng, chiều dương hướng xuống: $mg\sin\alpha-F_{ms}=ma$.
+
+Vuông góc mặt nghiêng: $N-mg\cos\alpha=0$.
 \end{vidumau}
 
-\subsubsection{Dạng 2. Chuyển động của vật trên mặt phẳng ngang có ma sát}
+\subsubsection{Dạng 2. Biết lực, tìm chuyển động}
 \begin{phuongphap}
-$N=mg$ (lực kéo nằm ngang), $F_{ms}=\mu mg$, $a=\dfrac{F-\mu mg}m$. Sau đó dùng công thức chuyển động thẳng biến đổi đều.
+\begin{itemize}
+\item Tính gia tốc từ hợp lực. Kéo ngang trên sàn ngang: $a=\dfrac{F-\mu mg}{m}$.
+\item Không còn lực kéo (trượt theo đà, phanh): độ lớn $a=\mu g$, chuyển động chậm dần.
+\item Tìm $v$, $s$, $t$ bằng $v=v_0+at$, $s=v_0t+\dfrac12at^2$, $v^2-v_0^2=2as$.
+\item Kiểm tra lực kéo có thắng được lực ma sát hay không, nếu không thì vật đứng yên.
+\end{itemize}
 \end{phuongphap}
 \begin{vidumau}
-\textbf{Ví dụ.} Kéo vật $5$ kg bằng lực ngang $20$ N, $\mu=0{,}2$, $g=10\ \mathrm{m/s^2}$, từ nghỉ. Tính quãng đường trong $3$ s.
+\textbf{Ví dụ.} Kéo một vật khối lượng $5$ kg từ trạng thái nghỉ bằng lực ngang $20$ N, hệ số ma sát trượt $0{,}2$, $g=10\ \mathrm{m/s^2}$. Tính quãng đường đi được trong $3$ s.
 
 \textit{Lời giải.}
 
-$a=\dfrac{20-10}5=2\ \mathrm{m/s^2}$; $s=\dfrac12\cdot2\cdot9=9$ m.
+$a=\dfrac{20-0{,}2\cdot5\cdot10}{5}=2\ \mathrm{m/s^2}$.
+
+$s=\dfrac12\cdot2\cdot3^2=9$ m.
 \end{vidumau}
 
-\subsubsection{Dạng 3. Chuyển động của vật trên mặt phẳng nghiêng}
+\subsubsection{Dạng 3. Biết chuyển động, tìm lực}
 \begin{phuongphap}
-Chọn $Ox$ theo mặt nghiêng. Trượt xuống: $a=g(\sin\alpha-\mu\cos\alpha)$. Đi lên chậm dần: $a=-g(\sin\alpha+\mu\cos\alpha)$.
+\begin{itemize}
+\item Tính $a$ từ chuyển động: $a=\dfrac{v-v_0}{t}$ hoặc $a=\dfrac{v^2-v_0^2}{2s}$. Chuyển động thẳng đều thì $a=0$.
+\item Thay vào định luật II Newton để tìm lực: $F=ma+F_{ms}$.
+\item Tìm hệ số ma sát: $\mu=\dfrac{F_{ms}}{N}$.
+\end{itemize}
 \end{phuongphap}
 \begin{vidumau}
-\textbf{Ví dụ.} Vật trượt không vận tốc đầu trên dốc nhẵn dài $10$ m, nghiêng $30^\circ$, $g=10\ \mathrm{m/s^2}$. Tính tốc độ ở chân dốc.
+\textbf{Ví dụ.} Một ô tô khối lượng $1000$ kg tăng tốc từ $5$ m/s lên $15$ m/s trong $5$ s, lực cản $400$ N. Tính lực kéo của động cơ.
 
 \textit{Lời giải.}
 
-$a=5\ \mathrm{m/s^2}$; $v=\sqrt{2\cdot5\cdot10}=10$ m/s.
+$a=\dfrac{15-5}{5}=2\ \mathrm{m/s^2}$.
+
+$F=ma+F_c=1000\cdot2+400=2400$ N.
 \end{vidumau}
 
-\subsubsection{Dạng 4. Hệ hai vật nối với nhau bằng dây không dãn}
+\subsubsection{Dạng 4. Lực kéo xiên góc}
 \begin{phuongphap}
-Hai vật có cùng gia tốc, dây nhẹ nên lực căng như nhau. Viết phương trình cho từng vật rồi cộng lại để tìm $a$; thay vào một phương trình để tìm $T$.
+\begin{itemize}
+\item Tách lực thành $F\cos\alpha$ (phương ngang) và $F\sin\alpha$ (phương thẳng đứng).
+\item Kéo chếch lên: $N=mg-F\sin\alpha$. Đẩy chếch xuống: $N=mg+F\sin\alpha$.
+\item Phương ngang: $F\cos\alpha-\mu N=ma$.
+\end{itemize}
 \end{phuongphap}
 \begin{vidumau}
-\textbf{Ví dụ.} Kéo $m_1=3$ kg bằng lực $15$ N, sau nó nối $m_2=2$ kg, mặt ngang nhẵn. Tính $a$ và $T$.
+\textbf{Ví dụ.} Kéo vật khối lượng $4$ kg trên sàn ngang bằng lực $20$ N chếch lên góc $\alpha$ có $\sin\alpha=0{,}6$, $\cos\alpha=0{,}8$. Hệ số ma sát $0{,}1$, $g=10\ \mathrm{m/s^2}$. Tính gia tốc.
 
 \textit{Lời giải.}
 
-$a=\dfrac{15}5=3\ \mathrm{m/s^2}$; $T=2\cdot3=6$ N.
+$N=40-12=28$ N, $F_{ms}=0{,}1\cdot28=2{,}8$ N.
+
+$a=\dfrac{20\cdot0{,}8-2{,}8}{4}=3{,}3\ \mathrm{m/s^2}$.
 \end{vidumau}
 
-\subsubsection{Dạng 5. Chuyển động của vật chịu lực kéo xiên}
+\subsubsection{Dạng 5. Mặt phẳng nghiêng}
 \begin{phuongphap}
-Phân tích lực kéo thành $F\cos\alpha$ và $F\sin\alpha$. Kéo xiên lên: $N=mg-F\sin\alpha$; đẩy xiên xuống: $N=mg+F\sin\alpha$. Phương ngang: $F\cos\alpha-\mu N=ma$.
+\begin{itemize}
+\item Trọng lực có hai thành phần: $mg\sin\alpha$ dọc mặt nghiêng, $mg\cos\alpha$ vuông góc mặt nghiêng. Phản lực $N=mg\cos\alpha$.
+\item Trượt xuống: $a=g(\sin\alpha-\mu\cos\alpha)$.
+\item Đi lên theo đà: độ lớn $a=g(\sin\alpha+\mu\cos\alpha)$, chậm dần.
+\item Vật tự trượt xuống khi $\tan\alpha \gt \mu$ (coi ma sát nghỉ cực đại bằng ma sát trượt).
+\end{itemize}
 \end{phuongphap}
 \begin{vidumau}
-\textbf{Ví dụ.} Kéo vật $4$ kg bằng lực $20$ N xiên lên góc $\alpha$ ($\cos\alpha=0{,}8$, $\sin\alpha=0{,}6$), mặt nhẵn. Tính $a$.
+\textbf{Ví dụ.} Vật trượt không vận tốc đầu xuống mặt phẳng nghiêng dài $4$ m, $\sin\alpha=0{,}6$, $\cos\alpha=0{,}8$, hệ số ma sát $0{,}5$, $g=10\ \mathrm{m/s^2}$. Tính tốc độ ở chân mặt phẳng nghiêng.
 
 \textit{Lời giải.}
 
-$a=\dfrac{20\cdot0{,}8}4=4\ \mathrm{m/s^2}$.
+$a=10\cdot(0{,}6-0{,}5\cdot0{,}8)=2\ \mathrm{m/s^2}$.
+
+$v=\sqrt{2as}=\sqrt{2\cdot2\cdot4}=4$ m/s.
 \end{vidumau}
 
-\subsubsection{Dạng 6. Bài toán động lực học tổng hợp và ứng dụng thực tiễn}
+\subsubsection{Dạng 6. Hệ vật nối dây, ròng rọc}
 \begin{phuongphap}
-Chia chuyển động thành từng giai đoạn, mỗi giai đoạn có hợp lực không đổi. Vận tốc cuối giai đoạn trước là vận tốc đầu giai đoạn sau.
+\begin{itemize}
+\item Dây nhẹ, không dãn: hai vật có gia tốc cùng độ lớn, lực căng ở hai đầu dây bằng nhau.
+\item Xét cả hệ: $a=\dfrac{\text{lực kéo hệ}-\text{lực cản}}{m_1+m_2}$.
+\item Xét riêng một vật để tìm lực căng $T$.
+\end{itemize}
 \end{phuongphap}
 \begin{vidumau}
-\textbf{Ví dụ.} Xe $1\,000$ kg tăng tốc từ nghỉ với hợp lực $2\,000$ N trong $5$ s rồi hãm với lực $4\,000$ N. Tính quãng đường hãm.
+\textbf{Ví dụ.} Vật $m_1=4$ kg trên bàn ngang nhẵn nối với vật $m_2=1$ kg treo qua ròng rọc ở mép bàn, $g=10\ \mathrm{m/s^2}$. Bỏ qua khối lượng dây và ròng rọc. Tính gia tốc và lực căng dây.
 
 \textit{Lời giải.}
 
-$v=2\cdot5=10$ m/s; $a=-4\ \mathrm{m/s^2}$; $s=\dfrac{100}{8}=12{,}5$ m.
+Cả hệ: $a=\dfrac{m_2g}{m_1+m_2}=\dfrac{10}{5}=2\ \mathrm{m/s^2}$.
+
+Riêng $m_1$: $T=m_1a=4\cdot2=8$ N.
 \end{vidumau}

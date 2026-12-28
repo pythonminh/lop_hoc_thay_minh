@@ -82,7 +82,7 @@
     const [r, cur] = await Promise.all([fetch("manifest.json?t=" + mt, { cache: "no-cache" }), fetch("data/chuong-trinh.json?t=" + mt).then(x => x.json()).catch(() => null)]);
     const m = await r.json(); S.cur = cur; S.manifest = m;
     const add = f => { S.byId.set(f.id, f); }; S.alias = new Map(); // mã tạm (tính theo đường dẫn) → mã chính thức
-    for (const f of m.files) { add(f); if (!f.live) S.alias.set(fnv(f.path), f.id); }
+    for (const f of m.files) { add(f); if (!f.live) S.alias.set(fnv(f.path), f.id); for (const c of f.cu || []) S.alias.set(c, f.id); } // f.cu: mã các bộ cũ đã gom vào đề này
     for (const p of m.images) { S.images.add(p); S.imgByName.set(p.split("/").pop().toLowerCase(), p); }
     for (const f of m.figs || []) S.figs.set(f.slice(0, -4), f);
     S.treeP = liveTree(m.version).then(paths => {
@@ -123,6 +123,7 @@
   // Bài tập: trong mỗi dạng xếp Trắc nghiệm → Đúng sai → Trả lời ngắn → Tự luận; dạng nằm rải rác nhiều chỗ thì gom về một chỗ.
   // Chỉ đổi thứ tự hiện và số câu hiện (q.dno). q.no là mã câu theo tệp gốc, giữ nguyên để link đã giao, bài làm dở, câu đánh dấu không lệch.
   const isBt = f => f.kind === "de" || f.kind === "dang";
+  const isOn = f => f.kind === "de" && /^Đề ôn \d+$/.test(f.title || ""); // đề ôn của bài: giữ thứ tự 4 phần như đề thi, dạng ghi ở từng câu
   const noOf = (f, q) => isBt(f) && q.dno || q.no, byShown = (f, qs) => isBt(f) ? qs.slice().sort((a, b) => a.dno - b.dno) : qs; // số câu hiện trên trang
   const T_ORD = { TN: 0, DS: 1, TLN: 2, TL: 3 }, T_HEAD = /trắc nghiệm|đúng\s*(?:[-–\/]+|hoặc)?\s*sai|trả lời ngắn|tự luận/i;
   function arrangeDang(nodes) {
@@ -169,7 +170,7 @@
       if (f.live && f.kind === "exam") { const h = /\\section\*?\s*\{([^{}]+)\}/.exec(LX.stripComments(text)); if (h) f.title = h[1].trim().replace(/\\&/g, "&"); }
     }
     const nodes = markClusters(LX.parseDoc(text));
-    numberDoc(nodes, f.kind === "exam"); if (f.kind === "exam") hideDang(nodes); tagDang(nodes); if (isBt(f)) arrangeDang(nodes);
+    numberDoc(nodes, f.kind === "exam"); if (f.kind === "exam") hideDang(nodes); tagDang(nodes); if (isBt(f) && !isOn(f)) arrangeDang(nodes);
     const doc = { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q), exam: f.kind === "exam" };
     S.docs.set(f.id, doc); return doc;
   }
@@ -362,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["205", "28/12/2026", ["Vật lí 10 Bài 20: gom các bộ bài tập thành Đề ôn 1 và Đề ôn 2, mỗi đề 18 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn, 2 tự luận, có đủ các dạng của bài"]],
     ["204", "28/12/2026", ["Vật lí 10 Bài 19 (Lực cản và lực nâng): xếp lại toàn bộ câu theo 6 dạng, bỏ câu chỉ đổi số, thêm câu mới có lời giải, viết lại phần Phương pháp"]],
     ["203", "28/12/2026", ["ADMIN, hộp Lọc câu gần giống: thêm nút chọn nhanh Câu trùng hẳn, Mỗi nhóm giữ 1 câu; sửa lỗi AI báo trùng nhưng không tự tick"]],
     ["202", "28/12/2026", ["Vật lí 12 Bài 4 (Nhiệt dung riêng), dạng Tính toán nhiệt lượng: thay các câu lặp ý bằng 18 câu mới có lời giải"]],
@@ -1629,7 +1631,7 @@
     const groups = []; let cur = null;
     const openDang = name => { name = name.trim(); if (!name || (cur && cur.name === name)) return; cur = groups.find(g => g.name === name) || (groups.push({ name, n: 0, no: groups.length + 1 }), groups[groups.length - 1]); };
     const tks = new Map(doc.nodes.filter(n => n.t === "text").map((n, i) => [n, i])); // data-k: thứ tự đoạn chữ trong tệp gốc (secTools dùng)
-    const plan = (isBt(f) ? arrangeDang(doc.nodes) : doc.nodes).map(n => {
+    const plan = (isBt(f) && !isOn(f) ? arrangeDang(doc.nodes) : doc.nodes).map(n => {
       if (n.t === "text") {
         const ms = dangsIn(n.src); ms.forEach(openDang);
         return { n, src: n.src.replace(DB, "").replace(DENV, (x, a, b) => a === undefined && /[:;]\s*$/.test(b) ? x : "\\begin{dang}{}" + (a === undefined ? "\n" : "")), g: ms.length ? cur : null };
@@ -1643,12 +1645,12 @@
     let body = "", shown = null, tk = 0; const seenH = new Set();
     for (const [k, it] of plan.entries()) {
       const n = it.n; if (n.t === "text") tk = tks.get(n);
-      if (multi && it.g && it.g !== shown) { const first = !seenH.has(it.g.no); seenH.add(it.g.no); shown = it.g; body += `<h2 class="dangH" ${first ? `id="dang-${it.g.no}"` : ""} data-d="${it.g.no}"><span class="dn">Dạng ${it.g.no}</span><span class="dt">${esc(it.g.name)}</span><small>${it.g.n} câu</small></h2>`; }
+      if (multi && !isOn(f) && it.g && it.g !== shown) { const first = !seenH.has(it.g.no); seenH.add(it.g.no); shown = it.g; body += `<h2 class="dangH" ${first ? `id="dang-${it.g.no}"` : ""} data-d="${it.g.no}"><span class="dn">Dạng ${it.g.no}</span><span class="dt">${esc(it.g.name)}</span><small>${it.g.n} câu</small></h2>`; }
       if (n.t === "h" && k === 0 && f.kind === "exam") continue; // tiêu đề trùng tên đề
       if (n.t === "h") body += `<h${Math.min(n.level + 1, 4)} class="dh">${rich(n.src, f, ctx)}</h${Math.min(n.level + 1, 4)}>`;
       else if (n.t === "text" && n.cl) { const nos = doc.qs.filter(x => x.cl === n.cl).map(x => x.dno || x.no); body += clusterBox(n.src, nos, f, ctx).replace('<div class="prose cluster"', `<div data-k="${tk}" class="prose cluster"${multi && shown ? ` data-d="${shown.no}"` : ""}`); }
       else if (n.t === "text") { const h = rich(multi ? it.src : n.src, f, ctx); if (h.replace(/<[^>]+>|\s|&nbsp;/g, "")) body += `<div data-k="${tk}" class="prose"${multi && shown ? ` data-d="${shown.no}"` : ""}>${h}</div>`; }
-      else body += questionHTML(multi ? { ...n.q, dang: "" } : n.q, f, ctx, "practice").replace('<article class="q"', `<article data-d="${multi && it.g ? it.g.no : ""}" class="q"`);
+      else body += questionHTML(multi && !isOn(f) ? { ...n.q, dang: "" } : n.q, f, ctx, "practice").replace('<article class="q"', `<article data-d="${multi && it.g ? it.g.no : ""}" class="q"`);
     }
     const listD = groups.filter(g => g.n); // dạng chưa có câu nào thì không đưa vào danh sách chọn
     const dangNav = multi && listD.length ? `<nav class="dangNav" hidden><div class="dnBox"><header><b>📂 Chọn dạng bài</b><button type="button" class="dnX" aria-label="Đóng">✕</button></header><div class="dnL"><button type="button" class="dchip all" data-d=""><span>☰</span><em>Tất cả các dạng</em><small>${doc.qs.length} câu</small></button>${listD.map(g => `<button type="button" class="dchip" data-d="${g.no}"><span>${g.no}</span><em>${esc(g.name)}</em><small>${g.n} câu</small></button>`).join("")}</div></div></nav>` : "";
@@ -1698,7 +1700,7 @@
       view().querySelector(".doc").insertAdjacentHTML("afterend", '<div class="dangNext row center" hidden><button type="button" class="btn" data-d="">☰ Tất cả các dạng</button><button type="button" class="btn primary"></button></div>');
       const db = view().querySelector(".dangB"), shut = () => { dNav.hidden = true; db.focus({ preventScroll: true }); };
       const pick = no => {
-        fDang = no; applyFilter(); const bar = view().querySelector(".fbar"), first = view().querySelector(no ? `.doc .dangH[data-d="${no}"]` : ".doc");
+        fDang = no; applyFilter(); const bar = view().querySelector(".fbar"), first = (no && view().querySelector(`.doc .dangH[data-d="${no}"],.doc .q[data-d="${no}"]`)) || view().querySelector(".doc");
         const go = () => window.scrollTo({ top: first.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(bar).top) || 0) - bar.offsetHeight - 8 }); if (first) { go(); setTimeout(go, 500); } // chỉnh lại sau khi công thức vẽ xong
       };
       db.onclick = () => { dNav.hidden = false; (dNav.querySelector(".dchip.on") || dNav.querySelector(".dchip")).focus(); };
@@ -2226,7 +2228,7 @@
         for (const [i, p] of used.entries()) { st.textContent = `Đang tải hình ${i + 1}/${used.length}…`; await window.LHMAdmin.uploadImage(p, pending.get(p)); pending.delete(p); }
         st.textContent = "Đang lưu câu…";
         const text = await window.LHMAdmin.saveQuestion(f.path, src, nsrc, used, q.span[0]);
-        const nodes = markClusters(LX.parseDoc(text)); if (isBt(f)) { tagDang(nodes); arrangeDang(nodes); }
+        const nodes = markClusters(LX.parseDoc(text)); if (isBt(f)) { numberDoc(nodes, false); tagDang(nodes); if (!isOn(f)) arrangeDang(nodes); }
         Object.assign(doc, { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q) });
         toast("Đã lưu câu " + noOf(f, q) + " (web cập nhật sau khoảng 1 phút).");
         const scroll = window.scrollY; await route(); window.scrollTo(0, scroll);
@@ -3763,7 +3765,7 @@ QUY TẮC:
     setNav("de");
     let cfg; try { cfg = parseToken(token); } catch { view().innerHTML = '<p class="muted">Link đề không hợp lệ.</p>'; return; }
     const f = S.byId.get(cfg.f) || files().find(x => x.path === cfg.p);
-    if (!f) { view().innerHTML = '<p class="muted">Đề này không còn trên hệ thống.</p>'; return; }
+    if (!f) { const c = S.byId.get(S.alias?.get(cfg.f)); view().innerHTML = c ? `<p class="muted">Đề này đã được soạn lại. <a href="#/f/${c.id}">Mở ${esc(c.title)} của bài</a></p>` : '<p class="muted">Đề này không còn trên hệ thống.</p>'; return; }
     if (!cfg.t) cfg.t = defTitle(f);
     view().innerHTML = '<p class="loading">Đang tải đề…</p>'; const ld = view().querySelector(".loading");
     const doc = await loadDoc(f); if (!ld.isConnected) return; // trang đã vẽ lại trong lúc tải
