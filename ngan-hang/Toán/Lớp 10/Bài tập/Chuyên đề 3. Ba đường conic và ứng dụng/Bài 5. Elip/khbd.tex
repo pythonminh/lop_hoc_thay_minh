@@ -93,178 +93,127 @@ Tạo hứng thú cũng như tạo nhu cầu tìm hiểu, khám phá kiến th�
 
 \textbf{Nội dung 1: Hình dạng của Elip}
 
-\begin{hdmt}\end{hdmt}
+\begin{hdmt}
 Xác định được các yếu tố đặc trưng của đường elip như: trục đối xứng, đỉnh, trục lớn, trục nhỏ, hình chữ nhật cơ sở. Lập được phương trình chính tắc của Elip trong trường hợp đơn giản.
+\end{hdmt}
 
-\begin{hdtc}\end{hdtc}
-
+\begin{hdtc}
 \textbf{b)1: Nội dung và giao nhiệm vụ:}
-
-- Chiếu đề bài của HĐ1, cho học sinh và yêu cầu học sinh thực hiện nhiệm vụ trong 5 phút.
-
-\textit{\textbf{- [Tích hợp NLS]:}} GV mở GeoGebra, công cụ "Ellipse", chọn 2 điểm và 1 điểm trên elip để mô phỏng động cho cả lớp xem.
-
-- GV yêu cầu học sinh lấy 1 tờ giấy đã vẽ trước một đường elip (Được chuẩn bị ở nhà). Yêu cầu học sinh xác định tọa độ các đỉnh của elip, vẽ hình chữ nhật cơ sở của elip.
-
+- Chiếu đề bài của HĐ1, yêu cầu học sinh thực hiện nhiệm vụ trong 5 phút.
+\textit{\textbf{- [Tích hợp NLS]:}} GV mở phần mềm GeoGebra, sử dụng công cụ "Ellipse", chọn 2 điểm cố định làm tiêu điểm và 1 điểm trên elip để mô phỏng động sự thay đổi hình dạng elip khi thay đổi khoảng cách tiêu cự và độ dài trục lớn cho cả lớp quan sát.
+- GV yêu cầu học sinh lấy tờ giấy đã vẽ sẵn một đường elip ở nhà, xác định tọa độ các đỉnh và vẽ hình chữ nhật cơ sở của elip đó.
 - HS thực hiện hai ví dụ:
-
-\textbf{Ví dụ 1:} Cho elip \includegraphics[height=2.87em]{t10cd-517.png}. Tìm tọa độ các đỉnh của elip và tọa độ các đỉnh của hình
-
-chữ nhật cơ sở của elip.
-
-\textbf{Ví dụ 2:} Viết phương trình chính tắc của elip biết \includegraphics[height=1.65em]{t10cd-518.png} và \includegraphics[height=1.65em]{t10cd-519.png} là hai đỉnh của nó.
-
-- GV chiếu hình ảnh elip có tỉ số \includegraphics[height=2.70em]{t10cd-520.png} thay đổi, yêu cầu học sinh nhận xét hình dáng của elip trong các trường hợp.
+  \begin{itemize}
+    \item \textbf{Ví dụ 1:} Cho elip $\left(E\right): \frac{x^2}{25} + \frac{y^2}{9} = 1$. Tìm tọa độ các đỉnh và tọa độ các đỉnh của hình chữ nhật cơ sở của elip.
+    \item \textbf{Ví dụ 2:} Viết phương trình chính tắc của elip biết đỉnh $A_1(-5; 0)$ và đỉnh $B_1(0; 3)$.
+  \end{itemize}
+- GV chiếu hình ảnh elip có tỉ số $\frac{c}{a}$ thay đổi, yêu cầu học sinh nhận xét hình dáng của elip trong các trường hợp.
 
 \textbf{b)2: Thực hiện nhiệm vụ và sản phẩm đạt được:}
+- HS làm việc theo nhóm bàn hoàn thành HĐ1; cá nhân thực hiện vẽ và xác định trên giấy chuẩn bị ở nhà.
+- HS suy nghĩ độc lập, tham khảo SGK, quan sát hình vẽ để giải quyết các ví dụ.
+- \textbf{Sản phẩm:}
+  Cho elip có phương trình chính tắc $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$, với $a > b > 0$. Khi đó:
+  \begin{itemize}
+    \item Elip có hai trục đối xứng là trục hoành, trục tung và tâm đối xứng là gốc tọa độ $O(0; 0)$.
+    \item Các điểm $A_1(-a; 0)$, $A_2(a; 0)$, $B_1(0; -b)$, $B_2(0; b)$ được gọi là các đỉnh.
+    \item Các đoạn thẳng $A_1A_2$, $B_1B_2$ tương ứng là trục lớn, trục nhỏ. Độ dài trục lớn là $2a$, độ dài trục nhỏ là $2b$.
+    \item Hình chữ nhật với bốn đỉnh $(\pm a; \pm b)$ gọi là hình chữ nhật cơ sở của elip.
+  \end{itemize}
 
-- HS làm việc theo nhóm bàn và hoàn thành câu trả lời cho HĐ1
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[->] (-3.5,0) -- (3.5,0) node[right] {$x$};
+\draw[->] (0,-2.5) -- (0,2.5) node[above] {$y$};
+\draw (0,0) node[below left] {$O$};
+\draw (0,0) ellipse (3cm and 2cm);
+\draw[dashed] (-3,-2) rectangle (3,2);
+\draw (3,0) node[above right] {$A_2$};
+\draw (-3,0) node[above left] {$A_1$};
+\draw (0,2) node[above right] {$B_2$};
+\draw (0,-2) node[below right] {$B_1$};
+\end{tikzpicture}
+\end{center}
 
-- HS lấy vẽ đã chẩn bị ở nhà, thục hiện nội dung cần làm theo cá nhân.
+  \textbf{Lời giải Ví dụ 1:}
+  \begin{itemize}
+    \item Ta có $a^2 = 25 \Rightarrow a = 5$; $b^2 = 9 \Rightarrow b = 3$.
+    \item Tọa độ các đỉnh của elip: $A_1(-5; 0)$, $A_2(5; 0)$, $B_1(0; -3)$, $B_2(0; 3)$.
+    \item Tọa độ các đỉnh của hình chữ nhật cơ sở: $(-5; 3)$, $(5; 3)$, $(5; -3)$, $(-5; -3)$.
+  \end{itemize}
+  \textbf{Lời giải Ví dụ 2:}
+  \begin{itemize}
+    \item Elip có phương trình chính tắc dạng $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$.
+    \item Từ đỉnh $A_1(-5; 0) \Rightarrow a = 5 \Rightarrow a^2 = 25$.
+    \item Từ đỉnh $B_1(0; 3) \Rightarrow b = 3 \Rightarrow b^2 = 9$.
+    \item Phương trình chính tắc của elip là: $\frac{x^2}{25} + \frac{y^2}{9} = 1$.
+  \end{itemize}
 
-- Thực hiện ví dụ: GV gợi ý, chiếu những hình vẽ để HS quan sát. HS suy nghĩ độc lập, tham khảo SGK, quan sát hình vẽ.
-
-- HS quan sát hình vẽ và nêu nhận xét.
-
-\includegraphics[width=16.0cm]{t10cd-521.png}
-
-- Sản phẩm:
-
-Cho elip có phương trình chính tắc \includegraphics[height=2.87em]{t10cd-522.png}, với \includegraphics[height=1.22em]{t10cd-523.png}. Khi đó
-
-Elip có hai trục đối xứng là \includegraphics[height=1.39em]{t10cd-524.png} và tâm đối xứng là gốc toạ độ \includegraphics[height=1.22em]{t10cd-525.png}.
-
-Các điểm \includegraphics[height=1.65em]{t10cd-526.png} được gọi là các đỉnh.
-
-Các đoạn thẳng \includegraphics[height=1.57em]{t10cd-527.png} tương ứng được gọi là trục lớn, trục nhỏ.
-
-Độ dài trục lớn, trục nhỏ tương ứng là \includegraphics[height=1.22em]{t10cd-528.png} và \includegraphics[height=1.22em]{t10cd-529.png}.
-
-\includegraphics[height=1.22em]{t10cd-530.png} với \includegraphics[height=1.13em]{t10cd-531.png} thuộc elip.
-
-Hình chữ nhật với bốn đỉnh \includegraphics[height=1.65em]{t10cd-532.png} gọi là hình chữ nhật cơ sở của elip.
-
-\includegraphics[width=8.8cm]{t10cd-533.png}
-
-\textbf{Lời giải của VD1 và VD2}
-
-\textbf{Chú ý} \newline Khi tỉ số \includegraphics[height=2.70em]{t10cd-534.png} càng nhỏ (càng gần về 0 ), thì hình chứ nhật cơ sở càng "dẹt" và elip càng "gầy".
-
-Khi tỉ số \includegraphics[height=2.70em]{t10cd-535.png} càng lớn (càng gần tới 1), thì hình chữ nhật cơ sở càng gần với hình vuông và elip càng "béo" (càng gần đường tròn) (H.3.4).
+  \textbf{Chú ý:}
+  \begin{itemize}
+    \item Khi tỉ số $\frac{c}{a}$ càng nhỏ (càng gần về $0$), hình chữ nhật cơ sở càng "dẹt" và elip càng "gầy".
+    \item Khi tỉ số $\frac{c}{a}$ càng lớn (càng gần tới $1$), hình chữ nhật cơ sở càng gần hình vuông và elip càng "béo" (càng gần đường tròn).
+  \end{itemize}
 
 \textbf{b)3: Báo cáo, thảo luận:}
-
-- GV gọi đại diện học sinh trình bày câu trả lời của mình.
-
-- Các nhóm khác nhận xét, bổ sung để hoàn thiện câu trả lời.
+- GV gọi đại diện học sinh trình bày bảng.
+- Các nhóm khác theo dõi, nhận xét, bổ sung và hoàn thiện câu trả lời.
 
 \textbf{b)4: Kết luận, nhận định:}
-
-- GV đánh giá thái độ làm việc, phương án trả lời của học sinh, ghi nhận và tổng hợp kết quả.
+- GV đánh giá thái độ làm việc, phương án trả lời của học sinh, chuẩn hóa kiến thức và tổng hợp kết quả.
+\end{hdtc}
 
 \textbf{Nội dung 2: Bán kính qua tiêu, tâm sai và đường chuẩn}
 
-\begin{hdmt}\end{hdmt}
-\textbf{} Xác định được: Bán kính qua tiêu, tâm sai và đường chuẩn của Elip.
+\begin{hdmt}
+Xác định được: Bán kính qua tiêu, tâm sai và đường chuẩn của Elip.
+\end{hdmt}
 
-\begin{hdtc}\end{hdtc}
-
+\begin{hdtc}
 \textbf{b)1: Nội dung và giao nhiệm vụ:}
-
-- GV cho HS quan sát hình ảnh, từ đó chỉ ra bán kính qua tiên, tâm sai và đường chuẩn của Elip.
-
-\includegraphics[width=10.0cm]{t10cd-536.png}
-
-Hình 3.6
-
-\textbf{GV chiếu hình ảnh cho HS quan sát và nêu nhận xét.}
-
-\includegraphics[width=14.2cm]{t10cd-537.png}
-
-\textbf{- Luyện tập 4:} Cho elip có phương trình chính tắc \includegraphics[height=2.87em]{t10cd-538.png} Tìm tâm sai và các đường chuẩn của elip. Tính các bán kính qua tiêu của điểm \includegraphics[height=1.13em]{t10cd-539.png} thuộc elip và có hoành độ bằng \includegraphics[height=1.22em]{t10cd-540.png}
-
-\textbf{- Vận dụng:}
-
-Mặt Trăng chuyển động theo một quỹ đạo hình elip nhận tâm Trái Đất là một tiêu điểm. Các khoảng cách lớn nhất và nhỏ nhất từ các vị trí của Mặt Trăng đến tâm Trái Đất tương ứng là 400 000 km và 363 000 km ( Theo: nssdc.gsfc.nasa.gov). Tìm tâm sai của quỹ đạo elip.
-
-\includegraphics[width=5.8cm]{t10cd-541.png}
-
-\textit{\textbf{- [Tích hợp NLS]:} Gemini.}
+- GV cho HS quan sát hình ảnh, từ đó chỉ ra bán kính qua tiêu, tâm sai và đường chuẩn của Elip.
+- GV yêu cầu HS thực hiện Luyện tập 4 và bài toán Vận dụng:
+  \begin{itemize}
+    \item \textbf{Luyện tập 4:} Cho elip có phương trình chính tắc $\frac{x^2}{25} + \frac{y^2}{9} = 1$. Tìm tâm sai và các đường chuẩn của elip. Tính các bán kính qua tiêu của điểm $M$ thuộc elip và có hoành độ bằng $2$.
+    \item \textbf{Vận dụng:} Mặt Trăng chuyển động theo một quỹ đạo hình elip nhận tâm Trái Đất là một tiêu điểm. Các khoảng cách lớn nhất và nhỏ nhất từ các vị trí của Mặt Trăng đến tâm Trái Đất tương ứng là $400\,000\text{ km}$ và $363\,000\text{ km}$ (Theo: nssdc.gsfc.nasa.gov). Tìm tâm sai của quỹ đạo elip đó.
+  \end{itemize}
+\textit{\textbf{- [Tích hợp NLS]:}} Hướng dẫn học sinh sử dụng máy tính cầm tay để tính toán nhanh các giá trị của tâm sai $e = \frac{c}{a}$ và tra cứu thông tin quỹ đạo thiên thể qua các công cụ tìm kiếm.
 
 \textbf{b)2: Thực hiện nhiệm vụ và sản phẩm đạt được:}
-
-- HS quan sát hình vẽ, trả lời câu hỏi và ghi nhận kiến thức.
-
-- Sản phẩm:
-
-Cho elip có phương trình chính tắc \includegraphics[height=2.87em]{t10cd-542.png}, với các tiêu điểm \includegraphics[height=1.65em]{t10cd-543.png}
-
-(với \includegraphics[height=1.65em]{t10cd-544.png} ).
-
-Với điểm \includegraphics[height=1.65em]{t10cd-545.png} thuộc elip, ta có \includegraphics[height=2.70em]{t10cd-546.png}. Các đoạn thẳng \includegraphics[height=1.57em]{t10cd-547.png} được gọi là bán kính qua tiêu của \includegraphics[height=1.13em]{t10cd-548.png}.
-
-Khi điểm \includegraphics[height=1.65em]{t10cd-549.png} thay đổi trêm elip, ta luôn có \includegraphics[height=2.96em]{t10cd-550.png} không đổi, trong đó
-
-\includegraphics[height=2.70em]{t10cd-551.png} được gọi là tâm sai của elip.
-
-\includegraphics[height=2.70em]{t10cd-552.png} và \includegraphics[height=2.70em]{t10cd-553.png} được gọi là các đường chuẩn tương ứng với \includegraphics[height=1.57em]{t10cd-554.png} và \includegraphics[height=1.57em]{t10cd-555.png} của elip.
-
-\textbf{Nhận xét:}
-
-Tâm sai \includegraphics[height=0.96em]{t10cd-556.png} của elip là một số dương nhỏ hơn \includegraphics[height=1.13em]{t10cd-557.png}.
-
-\includegraphics[height=0.96em]{t10cd-558.png} càng nhỏ ( càng gần về 0) thì \includegraphics[height=2.70em]{t10cd-559.png} càng lớn và do đó elip càng “béo” ( càng gần đường tròn);
-
-\includegraphics[height=0.96em]{t10cd-560.png} càng lớn ( càng gần tới 1) thì \includegraphics[height=2.70em]{t10cd-561.png} càng nhỏ và do đó elip càng “dẹt” (H.3.7).
-
-Độ dài các bán kính qua tiêu của điểm \includegraphics[height=1.65em]{t10cd-562.png} thuộc elip còn được viết dưới dạng \includegraphics[height=1.57em]{t10cd-563.png}
-
-Bán kính qua tiêu có độ dài lớn nhất bằng nửa tổng của độ dài trục lớn và tiêu cự, và có độ dài nhỏ nhất bằng nửa hiệu của độ dài trục lớn và tiêu cự.
-
-\textbf{Luyện tập 4:}
-
-\textbf{Giải}
-
-Ta có \includegraphics[height=1.57em]{t10cd-564.png} Suy ra \includegraphics[height=1.39em]{t10cd-565.png} và \includegraphics[height=1.65em]{t10cd-566.png}.
-
-Vậy elip có hai tiêu điểm là \includegraphics[height=2.09em]{t10cd-567.png} và tâm sai là \includegraphics[height=2.96em]{t10cd-568.png} Đường chuẩn
-
-ứng với tiêu điểm \includegraphics[height=1.57em]{t10cd-569.png} là \includegraphics[height=2.87em]{t10cd-570.png}và đường chuẩn ứng với tiêu điểm \includegraphics[height=1.57em]{t10cd-571.png} là \includegraphics[height=2.87em]{t10cd-572.png}.
-
-Bán kính qua tiêu của điểm \includegraphics[height=1.13em]{t10cd-573.png} thuộc elip và có hoành độ bằng \includegraphics[height=1.13em]{t10cd-574.png} là \includegraphics[height=2.96em]{t10cd-575.png};
-
-\includegraphics[height=2.96em]{t10cd-576.png}.
-
-\textbf{Vận dụng:}
-
-Giả sử Trái Đất là tiêu điểm \includegraphics[height=1.65em]{t10cd-577.png}.
-
-Mặt Trăng là điểm \includegraphics[height=1.65em]{t10cd-578.png} nằm trên elip \includegraphics[height=2.87em]{t10cd-579.png}.
-
-Khi đó khoảng cách từ Mặt Trăng đến Trái Đất là :\includegraphics[height=2.70em]{t10cd-580.png} với \includegraphics[height=1.65em]{t10cd-581.png}
-
-\includegraphics[height=2.70em]{t10cd-582.png}; \includegraphics[height=2.70em]{t10cd-583.png}.
-
-Giải hệ phương trình \includegraphics[height=3.13em]{t10cd-584.png}.
-
-Vậy tâm sai \includegraphics[height=2.70em]{t10cd-585.png}.
+- HS quan sát hình vẽ, thảo luận nhóm bàn, trả lời câu hỏi và ghi nhận kiến thức.
+- \textbf{Sản phẩm:}
+  Cho elip $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ với các tiêu điểm $F_1(-c; 0), F_2(c; 0)$ ($c = \sqrt{a^2 - b^2}$).
+  \begin{itemize}
+    \item Với điểm $M(x; y)$ thuộc elip, các đoạn thẳng $MF_1, MF_2$ được gọi là bán kính qua tiêu của điểm $M$. Công thức tính: $MF_1 = a + \frac{c}{a}x$, $MF_2 = a - \frac{c}{a}x$.
+    \item Tỉ số $e = \frac{c}{a} < 1$ được gọi là tâm sai của elip.
+    \item Các đường thẳng $\Delta_1: x + \frac{a}{e} = 0$ và $\Delta_2: x - \frac{a}{e} = 0$ được gọi là các đường chuẩn tương ứng với các tiêu điểm $F_1, F_2$.
+  \end{itemize}
+  \textbf{Lời giải Luyện tập 4:}
+  \begin{itemize}
+    \item Ta có $a = 5, b = 3 \Rightarrow c = \sqrt{5^2 - 3^2} = 4$.
+    \item Tâm sai $e = \frac{c}{a} = \frac{4}{5} = 0{,}8$.
+    \item Đường chuẩn ứng với $F_1(-4; 0)$ là $\Delta_1: x = -\frac{a}{e} = -\frac{25}{4}$; đường chuẩn ứng với $F_2(4; 0)$ là $\Delta_2: x = \frac{25}{4}$.
+    \item Với điểm $M$ có hoành độ $x_M = 2$:
+      $MF_1 = a + \frac{c}{a}x_M = 5 + \frac{4}{5}\cdot 2 = \frac{33}{5} = 6{,}6$;
+      $MF_2 = a - \frac{c}{a}x_M = 5 - \frac{4}{5}\cdot 2 = \frac{17}{5} = 3{,}4$.
+  \end{itemize}
+  \textbf{Lời giải Vận dụng:}
+  \begin{itemize}
+    \item Khoảng cách lớn nhất từ Mặt Trăng đến Trái Đất là $a + c = 400\,000\text{ km}$.
+    \item Khoảng cách nhỏ nhất từ Mặt Trăng đến Trái Đất là $a - c = 363\,000\text{ km}$.
+    \item Cộng hai vế ta được: $2a = 763\,000 \Rightarrow a = 381\,500\text{ km}$.
+    \item Trừ hai vế ta được: $2c = 37\,000 \Rightarrow c = 18\,500\text{ km}$.
+    \item Tâm sai của quỹ đạo elip là: $e = \frac{c}{a} = \frac{18\,500}{381\,500} \approx 0{,}0485$.
+  \end{itemize}
 
 \textbf{b)3: Báo cáo, thảo luận:}
-
-- Học sinh quan sát hình ảnh, thảo luận theo nhóm bàn, trình bày câu trả lời
-
-- Những HS còn lại theo dõi, đưa ra ý kiến phản biện để làm rõ hơn các vấn đề.
+- Học sinh quan sát hình ảnh, thảo luận theo nhóm bàn, đại diện lên bảng trình bày.
+- Các học sinh còn lại theo dõi, đưa ra ý kiến phản biện hoặc bổ sung.
 
 \textbf{b)4: Kết luận, nhận định:}
-
-- HS tự nhận xét về các câu trả lời.
-
-- GV đánh giá, nhận xét về việc thực hiện nhiệm vụ, thái độ và tinh thần làm việc của HS.
-
-- HS lắng nghe, hoàn thiện phần trình bày.
-
-- GV dẫn dắt HS đến nội dung tiếp theo.
-
+- GV đánh giá, nhận xét về việc thực hiện nhiệm vụ, thái độ học tập của HS.
+- Chốt lại các công thức quan trọng về bán kính qua tiêu, tâm sai và đường chuẩn của elip.
+\end{hdtc}
 \subsubsection{🕘 \textbf{TIẾT 3}}
 
 \subsubsection{\textbf{HOẠT ĐỘNG 3: LUYỆN TẬP}}
