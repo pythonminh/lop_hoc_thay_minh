@@ -710,6 +710,25 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
   }
   /* ---------- gói học: chỉ ADMIN cấp ---------- */
   const PK = { all: () => window.LHM.packCatalog(), name: s => window.LHM.packName(s) };
+  /* ---------- môn, khối (máy chủ có metaVersion trả subject/grade) ---------- */
+  const SUBJ = ["Toán", "Vật lí", "Hóa học", "KHTN"], GRADES = ["6", "7", "8", "9", "10", "11", "12"];
+  const metaReady = () => vipRows.some(x => x.subject !== undefined);
+  const chgCount = x => x.device_changes !== undefined ? +x.device_changes || 0 : (vipHist || []).filter(h => h.phone && h.phone === x.phone).length;
+  const metaTag = x => x.subject === undefined ? "" : (x.subject || x.grade) ? ` <span class="vTag vMeta">📚 ${A.esc(x.subject || "chưa ghi môn")} · ${x.grade ? "Khối " + A.esc(x.grade) : "chưa ghi khối"}</span>` : ' <span class="vTag vMeta none">📚 chưa ghi môn, khối</span>';
+  const metaFields = (subj = "", grade = "") => { const have = subj.split(",").map(t => t.trim()).filter(Boolean), other = have.filter(t => !SUBJ.includes(t)).join(", ");
+    return `<div class="row wrap vMetaF"><span class="sm"><b>Môn</b></span>${SUBJ.map(t => `<label class="chk"><input type="checkbox" class="mS" value="${t}"${have.includes(t) ? " checked" : ""}> ${t}</label>`).join("")}<input class="mO" placeholder="Môn khác" value="${A.esc(other)}" style="width:120px" maxlength="40">
+      <label class="sm"><b>Khối</b> <select class="mG"><option value="">(chưa ghi)</option>${GRADES.map(g => `<option${g === grade ? " selected" : ""}>${g}</option>`).join("")}${grade && !GRADES.includes(grade) ? `<option selected>${A.esc(grade)}</option>` : ""}</select></label></div>`; };
+  const metaRead = el => ({ subject: [...el.querySelectorAll(".mS:checked")].map(i => i.value).concat(el.querySelector(".mO").value.split(",").map(t => t.trim()).filter(Boolean)).join(", "), grade: el.querySelector(".mG").value });
+  function metaDialog(x) {
+    const d = document.createElement("dialog"); d.className = "examDlg pkDlg";
+    d.innerHTML = `<form method="dialog"><h3>📚 Môn và khối của ${A.esc(x.name)}</h3>${metaFields(x.subject, x.grade)}<p class="err sm" role="alert"></p><div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button value="ok" class="btn primary">Lưu</button></div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+    d.querySelector("form").addEventListener("submit", async e => {
+      if (e.submitter?.value !== "ok") return; e.preventDefault(); e.submitter.disabled = true;
+      try { await vapi("/api/admin/meta", { id: x.id, ...metaRead(d) }); d.close(); A.toast("Đã lưu môn, khối của " + x.name + "."); await loadList(); }
+      catch (er) { d.querySelector(".err").textContent = er.message; e.submitter.disabled = false; }
+    });
+  }
   const packsReady = () => !leader() && (!vipRows.length || vipRows.some(x => x.packs !== undefined)); // máy chủ cũ không trả packs
   const pkTags = x => { if (x.packs === undefined) return ""; if (!x.packs) return '<div class="pkTags"><span class="pgB dang">Hồ sơ cũ · đang xem toàn bộ</span></div>';
     const t = Date.now(); return `<div class="pkTags">${x.packs.map(p => { const d = Math.ceil((p.expires - t) / 864e5); return `<span class="pgB ${d <= 0 ? "" : d <= 7 ? "dang" : "xong"}">${A.esc(PK.name(p.scope))} · ${d <= 0 ? "đã hết" : "đến " + vDate(p.expires)}</span>`; }).join("") || '<span class="pgB khoa">Chưa có gói</span>'}</div>`; };
@@ -781,13 +800,14 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
     box.innerHTML = `<div class="card vNew"><b>➕ Thêm học viên VIP và cấp PIN</b>
         <div class="row wrap"><label class="grow">Họ tên<input id="vName" maxlength="100"></label><label>Số điện thoại<input id="vPhone" type="tel" placeholder="09xxxxxxxx"></label>
         <label>Số ngày<input id="vDays" type="number" min="1" max="366" value="30" style="width:90px"></label>${leader() ? "" : '<label>Nhóm<select id="vGrp"><option value="">(không nhóm)</option></select></label>'}</div>
+        <div id="vMetaBox" hidden>${metaFields()}</div>
         <div id="vPkBox" hidden><p class="sm"><b>Gói đăng ký</b> (chọn một hoặc nhiều, cùng hạn theo số ngày ở trên)</p><div class="vPk"></div></div>
         <button class="btn primary" id="vCreate">Tạo và cấp PIN</button></div>
       <div id="vOut" class="card vOut" hidden></div>
       <div class="card"><b>🔄 Duyệt học sinh đổi máy</b><p class="muted sm">Dán link học sinh gửi qua Zalo (dạng …/admin#reset=…). Chỉ duyệt khi đã xác minh đúng học sinh.</p>
         <div class="row"><input id="vReset" class="grow" placeholder="https://lop-hocthayminh-vip…/admin#reset=…"><button class="btn" id="vResetChk">Kiểm tra</button></div><pre id="vResetInfo" class="sm"></pre>
         <button class="btn primary" id="vResetOk" hidden>Đã xác minh · Duyệt đổi sang máy mới</button></div>
-      <div class="row"><input id="vFind" class="grow" placeholder="Tìm tên, số điện thoại…"><select id="vFilter"><option value="">Tất cả</option><option value="on">Đang hoạt động</option><option value="soon">Sắp hết hạn (≤ 7 ngày)</option><option value="off">Hết hạn / đã khóa</option></select><select id="vPack" aria-label="Lọc theo gói" hidden></select><button class="btn sm" id="vReload">↻</button><button class="btn sm" id="vHist">📜 Lịch sử đổi máy</button><button class="btn sm ghost" id="vForget" title="Xóa khóa VIP khỏi máy này">Đổi khóa</button></div>
+      <div class="row"><input id="vFind" class="grow" placeholder="Tìm tên, số điện thoại…"><select id="vFilter"><option value="">Tất cả</option><option value="on">Đang hoạt động</option><option value="soon">Sắp hết hạn (≤ 7 ngày)</option><option value="off">Hết hạn / đã khóa</option></select><select id="vPack" aria-label="Lọc theo gói" hidden></select><select id="vSubj" aria-label="Lọc theo môn" hidden></select><select id="vGrade" aria-label="Lọc theo khối" hidden></select><button class="btn sm" id="vReload">↻</button><button class="btn sm" id="vHist">📜 Lịch sử đổi máy</button><button class="btn sm ghost" id="vForget" title="Xóa khóa VIP khỏi máy này">Đổi khóa</button></div>
       <div id="vHistBox" class="card" hidden></div>
       <p class="muted sm" id="vCount"></p><div id="vList" class="vList"></div>`;
     const $v = id => document.getElementById(id);
@@ -807,8 +827,10 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
       $v("vCreate").disabled = true;
       try {
         const c = await vapi("/api/admin/create", { name, phone, days, ...(useP ? { scopes } : {}), group_id: document.getElementById("vGrp")?.value || undefined });
+        const mb = $v("vMetaBox"), m = mb.hidden ? null : metaRead(mb);
+        if (m && (m.subject || m.grade)) await vapi("/api/admin/meta", { id: c.id, ...m }).catch(e => alert("Đã tạo hồ sơ nhưng chưa lưu được môn, khối: " + e.message));
         const p = await vapi("/api/admin/pin-issue", { id: c.id });
-        showPin(name, p.phone, p.pin); vName.value = ""; vPhone.value = ""; document.querySelectorAll("#vPkBox input:checked").forEach(i => { i.checked = false; }); await loadList();
+        showPin(name, p.phone, p.pin); vName.value = ""; vPhone.value = ""; document.querySelectorAll("#vPkBox input:checked, #vMetaBox input:checked").forEach(i => { i.checked = false; }); document.querySelector("#vMetaBox .mO").value = ""; document.querySelector("#vMetaBox .mG").value = ""; await loadList();
       } catch (e) { alert(e.message); } finally { $v("vCreate").disabled = false; }
     };
     let resetChecked = null;
@@ -830,7 +852,7 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
       try { await vapi("/api/admin/reset-approve", { link, confirm: "VERIFIED_PHONE_RESET", vipId: r.vip_id, oldRef: r.old_ref, newRef: r.new_ref }); $v("vResetInfo").textContent = "✅ Đã duyệt. Học sinh đăng nhập bằng SĐT và PIN cũ trên máy mới."; $v("vResetOk").hidden = true; resetChecked = null; vReset.value = ""; await loadList(); }
       catch (e) { $v("vResetInfo").textContent = e.message; }
     };
-    $v("vFind").oninput = renderList; $v("vFilter").onchange = renderList; $v("vPack").onchange = renderList;
+    $v("vFind").oninput = renderList; $v("vFilter").onchange = renderList; $v("vPack").onchange = renderList; $v("vSubj").onchange = renderList; $v("vGrade").onchange = renderList;
     if (!leader()) { try { grpRows = (await vapi("/api/admin/groups")).groups || []; $v("vGrp").innerHTML += grpRows.filter(g => !g.disabled).map(g => `<option value="${g.id}">${A.esc(g.name)}</option>`).join(""); } catch {} }
     else $v("vForget").hidden = true;
     await loadList();
@@ -845,25 +867,36 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
       const now = Date.now(), n = new Map(); for (const x of vipRows) for (const p of x.packs || []) if (p.expires > now && !x.revoked) n.set(p.scope, (n.get(p.scope) || 0) + 1);
       const keep = sel.value; sel.innerHTML = `<option value="">Mọi gói</option>${[...n].sort((a, b) => b[1] - a[1]).map(([s, k]) => `<option value="${A.esc(s)}">${A.esc(PK.name(s))} (${k})</option>`).join("")}<option value="-">Chưa có gói (${vipRows.filter(x => x.packs && !x.packs.length).length})</option><option value="cu">Hồ sơ cũ, xem toàn bộ (${vipRows.filter(x => x.packs === null).length})</option>`; sel.value = keep; if (sel.selectedIndex < 0) sel.value = "";
     }
+    const mOk = metaReady(), ms = document.getElementById("vSubj"), mg = document.getElementById("vGrade");
+    document.getElementById("vMetaBox").hidden = ms.hidden = mg.hidden = !mOk;
+    if (mOk) {
+      const cnt = f => { const n = new Map(); for (const x of vipRows) for (const v of f(x)) n.set(v, (n.get(v) || 0) + 1); return [...n]; };
+      const ks = ms.value, kg = mg.value, none = f => vipRows.filter(x => !f(x)).length;
+      ms.innerHTML = `<option value="">Mọi môn</option>${cnt(x => (x.subject || "").split(",").map(t => t.trim()).filter(Boolean)).sort((a, b) => b[1] - a[1]).map(([s, k]) => `<option value="${A.esc(s)}">${A.esc(s)} (${k})</option>`).join("")}<option value="-">Chưa ghi môn (${none(x => x.subject)})</option>`;
+      mg.innerHTML = `<option value="">Mọi khối</option>${cnt(x => x.grade ? [x.grade] : []).sort((a, b) => (parseInt(a[0]) || 99) - (parseInt(b[0]) || 99)).map(([g, k]) => `<option value="${A.esc(g)}">Khối ${A.esc(g)} (${k})</option>`).join("")}<option value="-">Chưa ghi khối (${none(x => x.grade)})</option>`;
+      ms.value = ks; if (ms.selectedIndex < 0) ms.value = ""; mg.value = kg; if (mg.selectedIndex < 0) mg.value = "";
+    }
     renderList();
   }
   function renderList() {
     const L = document.getElementById("vList"); if (!L) return;
-    const q = (document.getElementById("vFind").value || "").toLowerCase(), fl = document.getElementById("vFilter").value, pk = document.getElementById("vPack").value, now = Date.now();
+    const q = (document.getElementById("vFind").value || "").toLowerCase(), fl = document.getElementById("vFilter").value, pk = document.getElementById("vPack").value, now = Date.now(), fs = document.getElementById("vSubj").value, fg = document.getElementById("vGrade").value;
+    const subjOk = x => !fs || (fs === "-" ? !x.subject : (x.subject || "").split(",").map(t => t.trim()).includes(fs)), gradeOk = x => !fg || (fg === "-" ? !x.grade : x.grade === fg);
     const state = x => x.revoked ? "off" : x.expires <= now ? "off" : x.expires - now <= 7 * 864e5 ? "soon" : "on";
-    const rows = vipRows.filter(x => (x.name + " " + (x.phone || "")).toLowerCase().includes(q) && (!fl || state(x) === fl || (fl === "on" && state(x) === "soon")) && (!pk || (pk === "-" ? x.packs && !x.packs.length : pk === "cu" ? x.packs === null : (x.packs || []).some(p => p.scope === pk && p.expires > now))));
+    const rows = vipRows.filter(x => (x.name + " " + (x.phone || "") + " " + (x.subject || "") + " " + (x.grade ? "khối " + x.grade : "")).toLowerCase().includes(q) && subjOk(x) && gradeOk(x) && (!fl || state(x) === fl || (fl === "on" && state(x) === "soon")) && (!pk || (pk === "-" ? x.packs && !x.packs.length : pk === "cu" ? x.packs === null : (x.packs || []).some(p => p.scope === pk && p.expires > now))));
     const act = vipRows.filter(x => state(x) !== "off").length;
     document.getElementById("vCount").textContent = `${vipRows.length} hồ sơ · ${act} đang hoạt động · đang hiện ${rows.length}`;
     L.innerHTML = rows.map(x => { const s = state(x), left = Math.ceil((x.expires - now) / 864e5);
-      return `<div class="vRow s-${s}" data-id="${x.id}"><div class="vInfo"><b>${A.esc(x.name)}</b> <span class="muted">${A.esc(x.phone || "chưa có SĐT")}</span>${x.group_name ? ` <span class="vTag">👥 ${A.esc(x.group_name)}${x.is_leader ? " ⭐ trưởng nhóm" : ""}</span>` : ""}
+      return `<div class="vRow s-${s}" data-id="${x.id}"><div class="vInfo"><b>${A.esc(x.name)}</b> <span class="muted">${A.esc(x.phone || "chưa có SĐT")}</span>${metaTag(x)}${x.group_name ? ` <span class="vTag">👥 ${A.esc(x.group_name)}${x.is_leader ? " ⭐ trưởng nhóm" : ""}</span>` : ""}
         <span class="vTag">${x.revoked ? "🔒 Đã khóa" : s === "off" ? "Hết hạn" : s === "soon" ? `⚠️ Còn ${left} ngày` : `Còn ${left} ngày`}</span>
-        <div class="muted sm">Hạn: ${vDate(x.expires)} · ${x.device_ref ? `📱 <b>${A.esc(devName(x.device_label))}</b> <code>${x.device_ref.toUpperCase()}</code> · gắn từ ${vDate(x.bound_at)} · dùng gần nhất ${vDate(x.last_seen)}` : "Chưa đăng nhập máy nào"}${x.session_active ? " · 🟢 đang đăng nhập" : ""}${(() => { const n = (vipHist || []).filter(h => h.phone && h.phone === x.phone).length; return n ? ` · <span class="vChg">🔄 đã đổi máy ${n} lần</span>` : ""; })()}${x.progress ? ` · 📈 hoàn thành ${x.progress.done}/${x.progress.files} đề đã mở` : ""}</div>${pkTags(x)}</div>
-        <div class="row wrap vAct"><button class="btn sm" data-a="pin">🔑 Cấp PIN</button>${x.packs !== undefined && !leader() ? '<button class="btn sm primary" data-a="pk">📦 Gói học</button>' : ""}${x.progress ? '<button class="btn sm" data-a="pg">📈 Tiến trình</button>' : ""}${x.packs?.length ? "" : '<button class="btn sm" data-a="d30">+30 ngày</button><button class="btn sm" data-a="d90">+90 ngày</button><button class="btn sm" data-a="date">📅 Đặt hạn</button>'}<button class="btn sm" data-a="edit">✏️ Tên/SĐT</button>${leader() ? "" : '<button class="btn sm" data-a="grp">👥 Nhóm</button>'}${!leader() && x.group_id ? `<button class="btn sm ${x.is_leader ? "" : "ghost"}" data-a="ld">${x.is_leader ? "⭐ Bỏ trưởng nhóm" : "⭐ Đặt trưởng nhóm"}</button>` : ""}<button class="btn sm ${x.revoked ? "" : "ghost"}" data-a="lock">${x.revoked ? "🔓 Mở khóa" : "🔒 Khóa"}</button></div></div>`; }).join("") || '<p class="muted">Không có hồ sơ phù hợp.</p>';
+        <div class="muted sm">Hạn: ${vDate(x.expires)} · ${x.device_ref ? `📱 <b>${A.esc(devName(x.device_label))}</b> <code>${x.device_ref.toUpperCase()}</code> · gắn từ ${vDate(x.bound_at)} · dùng gần nhất ${vDate(x.last_seen)}` : "Chưa đăng nhập máy nào"}${x.session_active ? " · 🟢 đang đăng nhập" : ""}${(() => { const n = chgCount(x); return n ? ` · <span class="vChg">🔄 đã đổi máy ${n} lần</span>` : ' · <span class="vChg0">🔄 chưa đổi máy (0 lần)</span>'; })()}${x.progress ? ` · 📈 hoàn thành ${x.progress.done}/${x.progress.files} đề đã mở` : ""}</div>${pkTags(x)}</div>
+        <div class="row wrap vAct"><button class="btn sm" data-a="pin">🔑 Cấp PIN</button>${x.packs !== undefined && !leader() ? '<button class="btn sm primary" data-a="pk">📦 Gói học</button>' : ""}${x.progress ? '<button class="btn sm" data-a="pg">📈 Tiến trình</button>' : ""}${x.packs?.length ? "" : '<button class="btn sm" data-a="d30">+30 ngày</button><button class="btn sm" data-a="d90">+90 ngày</button><button class="btn sm" data-a="date">📅 Đặt hạn</button>'}<button class="btn sm" data-a="edit">✏️ Tên/SĐT</button>${x.subject !== undefined ? '<button class="btn sm" data-a="meta">📚 Môn/Khối</button>' : ""}${leader() ? "" : '<button class="btn sm" data-a="grp">👥 Nhóm</button>'}${!leader() && x.group_id ? `<button class="btn sm ${x.is_leader ? "" : "ghost"}" data-a="ld">${x.is_leader ? "⭐ Bỏ trưởng nhóm" : "⭐ Đặt trưởng nhóm"}</button>` : ""}<button class="btn sm ${x.revoked ? "" : "ghost"}" data-a="lock">${x.revoked ? "🔓 Mở khóa" : "🔒 Khóa"}</button></div></div>`; }).join("") || '<p class="muted">Không có hồ sơ phù hợp.</p>';
     for (const b of L.querySelectorAll("[data-a]")) b.onclick = async () => {
       const x = vipRows.find(v => v.id === b.closest(".vRow").dataset.id); if (!x) return;
       const ext = async days => { const base = Math.max(Date.now(), x.expires); await vapi("/api/admin/edit", { id: x.id, name: x.name, expires: base + days * 864e5 }); A.toast(`Đã gia hạn ${x.name} thêm ${days} ngày.`); };
       if (b.dataset.a === "pk") return packDialog(x);
       if (b.dataset.a === "pg") return progDialog(x);
+      if (b.dataset.a === "meta") return metaDialog(x);
       b.disabled = true;
       try {
         if (b.dataset.a === "pin") { if (!confirm(`Cấp PIN mới cho ${x.name}? PIN cũ và phiên đăng nhập cũ hết hiệu lực.`)) return; const p = await vapi("/api/admin/pin-issue", { id: x.id }); showPin(x.name, p.phone, p.pin); }
