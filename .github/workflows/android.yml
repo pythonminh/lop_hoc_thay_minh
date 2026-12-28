@@ -1,12 +1,9 @@
 # Đóng gói app Android (APK) cho Lớp Học Thầy Minh.
-# Tự chạy khi sửa tools/android/**; hoặc vào Actions › "App Android" › Run workflow.
-# Tải APK: https://github.com/pythonminh/lop_hoc_thay_minh/releases/download/app/LopHocThayMinh.apk
+# Chạy tay: Actions › "App Android" › Run workflow. Cần hai secret: LHM_KEYSTORE_B64 (tệp khóa mã base64), LHM_KEYSTORE_PASS.
+# Bản đang phát hành nằm ở app/LopHocThayMinh.apk (dựng ở máy Thầy, cùng khóa ký).
 name: App Android
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["tools/android/**", ".github/workflows/android.yml"]
 permissions:
   contents: write
 jobs:
@@ -21,7 +18,10 @@ jobs:
         with: { gradle-version: "8.9" }
       - name: Build APK
         working-directory: tools/android
-        run: gradle --no-daemon assembleRelease
+        env: { LHM_KEYSTORE: khoa.p12, LHM_KEYSTORE_PASS: "${{ secrets.LHM_KEYSTORE_PASS }}", B64: "${{ secrets.LHM_KEYSTORE_B64 }}" }
+        run: |
+          echo "$B64" | base64 -d > app/khoa.p12
+          LHM_BUILD=$((100 + GITHUB_RUN_NUMBER)) gradle --no-daemon assembleRelease
       - name: Publish
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |

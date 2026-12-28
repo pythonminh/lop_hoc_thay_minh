@@ -133,7 +133,8 @@
       <section><h2 class="h2">📁 Đề cá nhân</h2><p class="muted sm">Chỉ lưu trên máy này, không gửi lên web. Gỡ app hoặc xóa dữ liệu trình duyệt là mất, nên nhớ giữ tệp gốc.</p>
         <div class="mayMuc">${ms.map(m => `<a href="#/may?m=${m.id}"><span>📁</span><b>${A.esc(m.ten)}</b><small>${dem(m.id)} tệp</small></a>`).join("")}<button type="button" id="mayMoi"><span>＋</span><b>Tạo thư mục</b></button></div></section>
       <section><h2 class="h2">⬇️ Tải bài về máy</h2><p class="muted sm">Nên dùng Wi-Fi.${es?.usage ? ` Web đang dùng ${mb(es.usage)} trên máy.` : ""} Mở câu hỏi, hình, công thức và chấm bài được khi mất mạng. Hỏi AI, giao đề, thách đấu và xác nhận VIP thì cần mạng.</p>
-        <div class="mayDs">${htmlGoi(uoc)}</div></section>`;
+        <div class="mayDs">${htmlGoi(uoc)}</div></section>
+      ${/LHMApp/.test(navigator.userAgent) ? "" : `<section class="mayApp"><h2 class="h2">📲 App Android</h2><p class="muted sm">Cho điện thoại, máy tính bảng Android. Tải tệp về máy Android, mở ra và cho phép cài từ nguồn này. iPhone, iPad thì mở web bằng Safari, chọn Chia sẻ › Thêm vào MH chính.</p><a class="btn" href="app/LopHocThayMinh.apk" download="LopHocThayMinh.apk">⬇️ Tải app Android</a></section>`}`;
     $("#mayMoi").onclick = async () => { const m = await taoMuc(); if (m) location.hash = "#/may?m=" + m.id; };
     A.view().querySelectorAll("[data-tai]").forEach(b => b.onclick = () => { if (!navigator.onLine) return A.toast("Cần có mạng để tải."); taiGoi(b.dataset.tai); veLai(); });
     A.view().querySelectorAll("[data-xoagoi]").forEach(b => b.onclick = () => xoaGoi(b.dataset.xoagoi).catch(e => A.toast(e.message)));

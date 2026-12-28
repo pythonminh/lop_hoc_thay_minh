@@ -354,6 +354,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["195", "28/12/2026", ["Có app Android cho điện thoại, máy tính bảng: bấm 📲 Cài app trên máy Android, hoặc vào mục 📥 Trên máy để tải tệp cài"]],
     ["194", "28/12/2026", ["Mục 📥 Trên máy: tải cả môn, cả lớp về máy, mất mạng vẫn mở bài, xem hình và chấm bài được", "Đề cá nhân: tự tạo thư mục, cất đề Word, PDF, ảnh, .tex của mình; chỉ lưu trên máy, không gửi lên web", "Mỗi bài, mỗi đề có nút 📁 Cất vào thư mục"]],
     ["193", "28/12/2026", ["ADMIN chiếu trực tiếp: thanh nút dưới gom còn một hàng, quyền của học sinh nằm trong nút ⚙ Học sinh; mã QR tự thu nhỏ khi xem thống kê, theo dõi để thấy đủ cả lớp"]],
     ["192", "28/12/2026", ["Bài tập: trong mỗi dạng, câu xếp theo thứ tự Trắc nghiệm, Đúng sai, Trả lời ngắn, Tự luận; câu cùng dạng gom về một chỗ. Link đã giao và bài làm dở vẫn giữ đúng câu"]],
@@ -4019,7 +4020,7 @@ QUY TẮC:
   const script = src => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => { s.remove(); rej(Error("Không tải được chức năng này. Kiểm tra mạng rồi thử lại.")); }; document.head.append(s); });
   let mayP = null;
   function loadMay() {
-    return mayP ||= script("assets/may.js?v=1").then(() => { LHMMay.init({ S, store, view, esc, toast, rich, typeset, script, files, mon, lop, monOrder, urlOf, resolveImg, refUrl, sha1, setNav }); return LHMMay; }).catch(e => { mayP = null; throw e; });
+    return mayP ||= script("assets/may.js?v=2").then(() => { LHMMay.init({ S, store, view, esc, toast, rich, typeset, script, files, mon, lop, monOrder, urlOf, resolveImg, refUrl, sha1, setNav }); return LHMMay; }).catch(e => { mayP = null; throw e; });
   }
   document.addEventListener("click", e => { if (!e.target.closest?.("#keepBtn")) return; const f = S.byId.get(location.hash.split("?")[0].slice(4)); if (f) loadMay().then(m => m.cat(f)).catch(x => toast(x.message)); });
   async function pageSoan() {
@@ -4061,18 +4062,19 @@ QUY TẮC:
         for (const u of new Set(performance.getEntriesByType("resource").map(e => e.name))) { const x = new URL(u); if (x.origin !== location.origin || !/\.(css|js|json|tex|png|svg|jpe?g|webp|woff2?)$/i.test(x.pathname)) continue; const k = /\.json$/.test(x.pathname) ? x.origin + x.pathname : u; if (!await c.match(k)) { const r = await fetch(u); if (r.ok) await c.put(k, r); } }
       } catch {} }, 2500));
     }
-    if (standalone) return;
-    let ev = null;
+    if (standalone || /LHMApp/.test(navigator.userAgent)) return;
+    const droid = /Android/i.test(navigator.userAgent); let ev = null;
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; b.hidden = false; });
     addEventListener("appinstalled", () => { b.hidden = true; toast("Đã cài app Lớp Học Thầy Minh."); });
-    if (ios) b.hidden = false;
+    if (ios || droid) b.hidden = false;
     b.onclick = async () => {
-      if (ev) { ev.prompt(); const r = await ev.userChoice; if (r.outcome === "accepted") b.hidden = true; ev = null; return; }
+      if (ev && !droid) { ev.prompt(); const r = await ev.userChoice; if (r.outcome === "accepted") b.hidden = true; ev = null; return; }
       const d = document.createElement("dialog");
       d.innerHTML = `<form method="dialog"><h3>📲 Cài app lên màn hình</h3>${ios
         ? `<ol class="steps"><li>Mở trang này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> <span class="kbd">⎋↑</span> ở thanh dưới.</li><li>Chọn <b>Thêm vào MH chính</b> (Add to Home Screen) › <b>Thêm</b>.</li></ol>
            <p class="muted sm">Trên iPhone/iPad, app cài xong là một "máy" riêng: học viên VIP cần đăng nhập lại một lần trong app và nếu báo "thiết bị chưa được duyệt" thì bấm xin đổi máy để thầy duyệt.</p>`
+        : droid ? `<p><a class="btn primary" href="app/LopHocThayMinh.apk" download="LopHocThayMinh.apk">⬇️ Tải app Android</a></p><ol class="steps"><li>Bấm nút trên, tải xong thì mở tệp <b>LopHocThayMinh.apk</b>.</li><li>Máy hỏi thì cho phép <b>cài từ nguồn này</b>, rồi bấm <b>Cài đặt</b>.</li><li>Mở app lần đầu khi có mạng, vào <b>📥 Trên máy</b> để tải bài về học không cần mạng.</li></ol><p class="muted sm">App riêng với trình duyệt: học viên VIP đăng nhập lại một lần trong app. Không muốn tải tệp thì bấm menu <b>⋮</b> của Chrome › <b>Thêm vào màn hình chính</b>.</p>`
         : `<ol class="steps"><li>Mở trang bằng <b>Chrome</b> hoặc <b>Edge</b>.</li><li>Bấm menu <b>⋮</b> › <b>Cài đặt ứng dụng</b> / <b>Thêm vào màn hình chính</b>.</li></ol>`}
         <div class="row end"><button class="btn primary" value="ok">Đã hiểu</button></div></form>`;
       document.body.append(d); d.addEventListener("close", () => d.remove()); d.showModal();

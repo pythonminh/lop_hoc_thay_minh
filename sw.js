@@ -12,7 +12,7 @@ self.addEventListener("fetch", e => {
     e.respondWith(caches.match(r.url).then(m => m || fetch(r).then(res => { if (res.ok && res.type === "cors") { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r.url, cp)); } return res; })));
     return;
   }
-  if (r.method !== "GET" || u.origin !== location.origin) return; // API VIP, Gemini, GitHub: không can thiệp
+  if (r.method !== "GET" || u.origin !== location.origin || u.pathname.endsWith(".apk")) return; // API VIP, Gemini, GitHub: không can thiệp
   if (STATIC.test(u.pathname) && r.mode !== "navigate") {
     e.respondWith(caches.match(r).then(async m => {
       const tai = m ? null : await caches.open(TAI).then(c => c.match(bare(r))); // bài đã tải về máy: lưu không kèm ?v=

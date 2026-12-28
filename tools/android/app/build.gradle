@@ -6,15 +6,16 @@ android {
         applicationId "vn.lophocthayminh.app"
         minSdk 24
         targetSdk 34
-        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
-        versionName "1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+        versionCode((System.getenv("LHM_BUILD") ?: System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
+        versionName "1." + (System.getenv("LHM_BUILD") ?: System.getenv("GITHUB_RUN_NUMBER") ?: "0")
     }
     signingConfigs {
         rel {
-            storeFile file("lhm.keystore")
-            storePassword "lophocthayminh"
+            // khóa ký giữ riêng ngoài kho; đường dẫn và mật khẩu truyền qua biến môi trường
+            storeFile file(System.getenv("LHM_KEYSTORE") ?: "thieu-khoa.p12")
+            storePassword System.getenv("LHM_KEYSTORE_PASS")
             keyAlias "lhm"
-            keyPassword "lophocthayminh"
+            keyPassword System.getenv("LHM_KEYSTORE_PASS")
         }
     }
     buildTypes { release { minifyEnabled false; signingConfig signingConfigs.rel } }

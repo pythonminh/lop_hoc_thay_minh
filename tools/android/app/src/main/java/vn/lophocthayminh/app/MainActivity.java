@@ -9,6 +9,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.net.ConnectivityManager;
+import android.net.Network;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -25,6 +27,7 @@ import android.webkit.PermissionRequest;
 import android.webkit.URLUtil;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -50,6 +53,7 @@ public class MainActivity extends Activity {
     ValueCallback<Uri[]> fileCb;
     PermissionRequest pendingPerm;
     WebChromeClient chrome;
+    String failed; // địa chỉ chưa mở được vì mất mạng, có mạng thì tự mở lại
 
     // tải tệp blob (video ghi hình, file Word) và nút chia sẻ: chuyển sang Android
     static final String BRIDGE_JS = "(function(){if(window.__lhmApp)return;window.__lhmApp=1;"
@@ -60,6 +64,23 @@ public class MainActivity extends Activity {
         + "document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[download]');if(a&&save(a))e.preventDefault();},true);"
         + "navigator.share=function(d){d=d||{};LHMApp.share(d.title||'',[d.text,d.url].filter(Boolean).join('\\n'));return Promise.resolve();};"
         + "})();";
+
+    static final String OFF_HTML = "<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'>"
+        + "<body style='font-family:sans-serif;text-align:center;padding:22vh 24px 0;color:#18293d;background:#f4f7fb'>"
+        + "<h2>Chưa có mạng</h2><p style='line-height:1.6'>Lần đầu mở app cần có mạng. Có mạng lại, app sẽ tự vào.</p>"
+        + "<p><a href=\"@U\" style='display:inline-block;margin-top:12px;padding:12px 24px;border-radius:10px;background:#12355b;color:#fff;text-decoration:none;font-weight:bold'>Thử lại</a></p>";
+
+    final ConnectivityManager.NetworkCallback netCb = new ConnectivityManager.NetworkCallback() {
+        @Override public void onAvailable(Network n) {
+            runOnUiThread(() -> web.postDelayed(() -> { if (failed != null) { String u = failed; failed = null; web.loadUrl(u); } }, 1200));
+        }
+    };
+
+    @Override protected void onDestroy() {
+        try { ((ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE)).unregisterNetworkCallback(netCb); } catch (Exception ignored) { }
+        web.destroy();
+        super.onDestroy();
+    }
 
     @Override
     protected void onCreate(Bundle b) {
@@ -88,13 +109,25 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return openOutside(r.getUrl().toString()); }
             @Override public void onPageFinished(WebView v, String url) { v.evaluateJavascript(BRIDGE_JS, null); }
+            @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
+                if (!r.isForMainFrame()) return;
+                failed = r.getUrl().toString();
+                v.loadDataWithBaseURL(null, OFF_HTML.replace("@U", failed.replace("\"", "%22")), "text/html", "utf-8", null);
+            }
         });
         web.setWebChromeClient(chrome = new WebChromeClient() {
             @Override public void onPermissionRequest(PermissionRequest req) { runOnUiThread(() -> askPerm(req)); }
             @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (fileCb != null) fileCb.onReceiveValue(null);
                 fileCb = cb;
-                try { startActivityForResult(p.createIntent(), REQ_FILE); }
+                try {
+                    Intent it = p.createIntent();
+                    if (p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE) { // createIntent chỉ nhận loại tệp đầu tiên và một tệp
+                        it = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                        it.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                    }
+                    startActivityForResult(it, REQ_FILE);
+                }
                 catch (ActivityNotFoundException e) { fileCb = null; return false; }
                 return true;
             }
@@ -139,6 +172,7 @@ public class MainActivity extends Activity {
 
         if (b != null) web.restoreState(b);
         else web.loadUrl(startUrl(getIntent()));
+        ((ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE)).registerDefaultNetworkCallback(netCb);
     }
 
     String startUrl(Intent i) {
@@ -154,7 +188,7 @@ public class MainActivity extends Activity {
 
     /** true = đã mở ở ngoài (Zalo, Gemini, …); false = mở trong app */
     boolean openOutside(String u) {
-        if (u.startsWith(SCOPE)) return false;
+        if (u.startsWith(SCOPE)) { failed = null; return false; }
         openBrowser(u);
         return true;
     }
@@ -197,7 +231,12 @@ public class MainActivity extends Activity {
     @Override protected void onActivityResult(int code, int res, Intent data) {
         super.onActivityResult(code, res, data);
         if (code != REQ_FILE || fileCb == null) return;
-        fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
+        Uri[] out = WebChromeClient.FileChooserParams.parseResult(res, data);
+        if (res == RESULT_OK && data != null && data.getClipData() != null) {
+            out = new Uri[data.getClipData().getItemCount()];
+            for (int i = 0; i < out.length; i++) out[i] = data.getClipData().getItemAt(i).getUri();
+        }
+        fileCb.onReceiveValue(out);
         fileCb = null;
     }
 
