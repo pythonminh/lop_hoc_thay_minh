@@ -362,6 +362,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["204", "28/12/2026", ["Vật lí 10 Bài 19 (Lực cản và lực nâng): xếp lại toàn bộ câu theo 6 dạng, bỏ câu chỉ đổi số, thêm câu mới có lời giải, viết lại phần Phương pháp"]],
     ["203", "28/12/2026", ["ADMIN, hộp Lọc câu gần giống: thêm nút chọn nhanh Câu trùng hẳn, Mỗi nhóm giữ 1 câu; sửa lỗi AI báo trùng nhưng không tự tick"]],
     ["202", "28/12/2026", ["Vật lí 12 Bài 4 (Nhiệt dung riêng), dạng Tính toán nhiệt lượng: thay các câu lặp ý bằng 18 câu mới có lời giải"]],
     ["201", "28/12/2026", ["Vật lí 12: chuyển dạng Tính toán nhiệt lượng vật thu vào hoặc tỏa ra từ Bài 22 về Bài 4 (Nhiệt dung riêng)"]],
