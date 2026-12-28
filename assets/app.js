@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["236", "28/12/2026", ["Trang đề và bài tập: tiêu đề Phần I, II, III, IV (Trắc nghiệm, Đúng sai, Trả lời ngắn, Tự luận) thành dải màu to, mỗi phần một màu, dễ thấy hơn"]],
     ["235", "28/12/2026", ["Vật lí 12 Chương III, IV: bỏ mục Theo dạng vì chỉ là bản chép lại câu của Đề ôn và Luyện thêm; luyện theo dạng ở trang Phương pháp, nút Luyện dạng này mở đúng các câu của dạng đó trong Đề ôn"]],
     ["234", "28/12/2026", ["Trang Phương pháp: nút Luyện dạng này không còn liệt kê cùng một câu hai lần (ở Đề ôn và ở Theo dạng); bài nào có mục Theo dạng thì nút trỏ thẳng tới Theo dạng, số câu luyện đếm đúng"]],
     ["233", "28/12/2026", ["ADMIN › Quản lí VIP: mỗi học sinh hiện môn đăng ký, khối và số lần đổi máy (kể cả 0 lần); nút 📚 Môn/Khối để ghi, lọc theo môn và khối"]],
@@ -1499,6 +1500,17 @@
   const newSeed = () => (crypto.getRandomValues(new Uint32Array(1))[0] | 1);
   function shuf(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   const SEC_NAME = { TN: "Phần I. Trắc nghiệm nhiều lựa chọn", DS: "Phần II. Trắc nghiệm đúng sai", TLN: "Phần III. Trả lời ngắn", TL: "Phần IV. Tự luận" };
+  // tiêu đề phần (Phần I/II/III/IV, Trắc nghiệm, Đúng sai, Trả lời ngắn, Tự luận): trả về loại để tô màu, không phải tiêu đề phần thì ""
+  const PART_NO = { i: "TN", 1: "TN", ii: "DS", 2: "DS", iii: "TLN", 3: "TLN", iv: "TL", 4: "TL" };
+  function partOf(src) {
+    const t = String(src || "").replace(/\\[a-zA-Z]+\*?|[{}$]/g, " ").replace(/\s+/g, " ").trim();
+    const m = /^ph(?:ầ|Ầ)n\s+(iv|i{1,3}|[1-4])\b\s*[.:–-]?\s*/i.exec(t);
+    const rest = (m ? t.slice(m[0].length) : t.replace(/^(?:luyện tập|phiếu)[^:]{0,40}:\s*/i, "")).slice(0, 70);
+    const kw = /^(?:câu\s+)?(?:trả lời\s+)?(?:trắc nghiệm|đúng\s*sai|trả lời ngắn|tự luận)/i.test(rest);
+    if (!m && !kw) return "";
+    const k = /đúng\s*(?:\/|hoặc)?\s*sai/i.test(rest) ? "DS" : /trả lời ngắn/i.test(rest) ? "TLN" : /tự luận/i.test(rest) ? "TL" : m ? PART_NO[m[1].toLowerCase()] : /trắc nghiệm/i.test(rest) ? "TN" : "";
+    return k || "TN";
+  }
   // vẽ danh sách câu, chèn khung thông tin chung trước câu đầu của mỗi đề chùm; số câu đếm lại từ 1
   function withClusters(list, f, ctx, render) {
     let html = ""; const seen = new Set();
@@ -1685,7 +1697,7 @@
       const n = it.n; if (n.t === "text") tk = tks.get(n);
       if (multi && !isOn(f) && it.g && it.g !== shown) { const first = !seenH.has(it.g.no); seenH.add(it.g.no); shown = it.g; body += `<h2 class="dangH" ${first ? `id="dang-${it.g.no}"` : ""} data-d="${it.g.no}"><span class="dn">Dạng ${it.g.no}</span><span class="dt">${esc(it.g.name)}</span><small>${it.g.n} câu</small></h2>`; }
       if (n.t === "h" && k === 0 && f.kind === "exam") continue; // tiêu đề trùng tên đề
-      if (n.t === "h") body += `<h${Math.min(n.level + 1, 4)} class="dh">${rich(n.src, f, ctx)}</h${Math.min(n.level + 1, 4)}>`;
+      if (n.t === "h") { const pt = partOf(n.src); body += `<h${Math.min(n.level + 1, 4)} class="dh${pt ? ` partH p-${pt}` : ""}">${rich(n.src, f, ctx)}</h${Math.min(n.level + 1, 4)}>`; }
       else if (n.t === "text" && n.cl) { const nos = doc.qs.filter(x => x.cl === n.cl).map(x => x.dno || x.no); body += clusterBox(n.src, nos, f, ctx).replace('<div class="prose cluster"', `<div data-k="${tk}" class="prose cluster"${multi && shown ? ` data-d="${shown.no}"` : ""}`); }
       else if (n.t === "text") { const h = rich(multi ? it.src : n.src, f, ctx); if (h.replace(/<[^>]+>|\s|&nbsp;/g, "")) body += `<div data-k="${tk}" class="prose"${multi && shown ? ` data-d="${shown.no}"` : ""}>${h}</div>`; }
       else body += questionHTML(multi || isOn(f) ? { ...n.q, dang: "" } : n.q, f, ctx, "practice").replace('<article class="q"', `<article data-d="${multi && it.g ? it.g.no : ""}" class="q"`);
@@ -3885,7 +3897,7 @@ QUY TẮC:
       const st = store.get(KEY); const ctx = { tikz: [] }; const sections = secs(st.seed || 0);
       jobAdd({ k: KEY, h: "#/thi/" + token, t: cfg.t });
       let no = 0, html = "";
-      const renum = sections.map(([t, a]) => { const head = `<h2 class="secH">${SEC_NAME[t]}</h2>`; return head + withClusters(a, f, ctx, (q, d) => questionHTML({ ...q, no: ++no, dno: d }, f, ctx, "exam", String(q.no))); });
+      const renum = sections.map(([t, a]) => { const head = `<h2 class="secH partH p-${t}">${SEC_NAME[t]}</h2>`; return head + withClusters(a, f, ctx, (q, d) => questionHTML({ ...q, no: ++no, dno: d }, f, ctx, "exam", String(q.no))); });
       html = renum.join("");
       view().innerHTML = `<div class="examBar"><b>${esc(cfg.t)}</b><span id="clock">--:--</span><button class="btn sm" data-rec type="button" title="Quay màn hình / ghi âm">⏺</button><button class="btn sm" id="rmBtn" type="button" title="Hẹn giờ nhắc trong lúc làm bài">⏰ Nhắc <small id="rmN"></small></button><button class="btn primary sm" id="submit">Nộp bài</button><div class="rmPanel" id="rmPanel" hidden></div></div><div class="examSpace"></div><div class="doc exam">${html}</div><div class="row center"><button class="btn primary big" id="submit2">Nộp bài</button></div>`;
       for (const el of view().querySelectorAll(".q,.secH,.prose")) lazyTypeset(el);
@@ -3996,7 +4008,7 @@ QUY TẮC:
         <div id="resGrid">${[...new Set(rows.map(r => r.t))].map(t => `<p class="gridH">${SEC_NAME[t]}</p><div class="grid10">${rows.filter(r => r.t === t).map(r => `<a href="#r${r.no}" data-r="${r.no}" class="cell ${r.ok === null ? "na" : r.ok ? "ok" : "bad"}">${r.dno}</a>`).join("")}</div>`).join("")}</div>
         <div class="doc review">${rows.map(r => {
           const q = { ...r.q, no: r.no, dno: r.dno }; let mine = "";
-          let pre = ""; if (r.t !== lastT) { pre += `<h2 class="secH">${SEC_NAME[r.t]}</h2>`; lastT = r.t; }
+          let pre = ""; if (r.t !== lastT) { pre += `<h2 class="secH partH p-${r.t}">${SEC_NAME[r.t]}</h2>`; lastT = r.t; }
           if (q.cl && !rows.slice(0, rows.indexOf(r)).some(x => x.q.cl === q.cl)) pre += clusterBox(q.clSrc, rows.filter(x => x.q.cl === q.cl).map(x => x.dno), f, ctx);
           if (r.t === "TN") mine = r.v != null ? `Bạn chọn <b>${LETTERS[r.v]}</b>` : "Chưa chọn";
           if (r.t === "DS") mine = "Bạn chọn: " + (r.v || []).map((x, i) => `${SUBS[i]}) ${x == null ? "—" : x === "1" ? "Đ" : "S"}`).join(" · ");

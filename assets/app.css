@@ -1037,3 +1037,10 @@ body.fsOn main{padding-top:0}body.fsOn .fbar{top:0}body.fsOn .pageT{font-size:18
 .khungvang table{margin-left:0!important}.khungvang table,.khungvang td{border:0!important;background:none!important;padding:2px 10px 2px 0!important;text-align:left}
 .vMeta{color:#1d5fa8}.vMeta.none{color:#94a3b8;font-weight:600}.vChg0{color:#64748b}
 .vMetaF{gap:6px 12px;align-items:center;margin:6px 0}
+/* tiêu đề phần (Phần I/II/III/IV): dải màu to, mỗi phần một màu */
+.partH,.ltDoc .dh.partH{--pc:#1f63b0;--pb:#eaf3ff;display:block;margin:26px 0 12px;padding:13px 18px;border:1px solid color-mix(in srgb,var(--pc) 28%,#fff);border-left:8px solid var(--pc);border-radius:12px;background:var(--pb);color:var(--pc);font-size:22px;font-weight:800;line-height:1.35;letter-spacing:.01em;box-shadow:0 2px 10px color-mix(in srgb,var(--pc) 16%,transparent);scroll-margin-top:80px}
+.partH.p-DS{--pc:#c2410c;--pb:#fff3e8}.partH.p-TLN{--pc:#7c3aed;--pb:#f3edff}.partH.p-TL{--pc:#0f766e;--pb:#e6f6f3}
+.doc>.partH:first-child{margin-top:4px}
+@media (max-width:600px){.partH,.ltDoc .dh.partH{font-size:18px;padding:10px 12px;border-left-width:6px;margin:18px 0 10px}}
+@media (min-width:1500px){.partH{font-size:25px}}
+@media print{.partH{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
