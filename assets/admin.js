@@ -84,6 +84,7 @@
     return gh(contentPath(p), { method: "PUT", body: JSON.stringify({ message: msg, content: raw64 || enc64(text), branch: A.BRANCH, ...(oldSha ? { sha: oldSha } : {}) }) });
   }
 
+  const solN = text => LX.parseDoc(text).filter(n => n.t === "q" && (n.q.solution || "").trim()).length; // số câu có lời giải
   function counts(text) {
     const c = {}; for (const n of LX.parseDoc(text)) if (n.t === "q") c[n.q.type] = (c[n.q.type] || 0) + 1; return c;
   }
@@ -94,7 +95,7 @@
     for (const p of imgs) if (!m.images.includes(p)) m.images.push(p);
     const hit = m.files.find(f => f.path === path);
     const sec = /\\section\*?\s*\{([^}]*)\}/.exec(LX.stripComments(text));
-    const entry = Object.assign(hit || e, { counts: counts(text), size: new TextEncoder().encode(text).length });
+    const entry = Object.assign(hit || e, { counts: counts(text), sol: solN(text), size: new TextEncoder().encode(text).length });
     if (!hit) { if (e.kind === "exam" && sec) entry.title = sec[1].trim().replace(/\\&/g, "&"); m.files.push(entry); }
     m.version = Math.floor(Date.now() / 1000);
     await writeFile("manifest.json", JSON.stringify(m), msha, "Cập nhật manifest: " + path);
@@ -629,7 +630,7 @@
     for (const x of imgs) { say(`Đang tải hình ${add.length + 1}/${imgs.length}…`); await writeFile(dir + x.name, "", null, "Thêm hình " + x.name, x.b64); add.push(dir + x.name); A.S.images.add(dir + x.name); }
     say("Đang lưu đề…"); await writeFile(path, text, null, "Thêm đề: " + title); say("Đang cập nhật danh mục…");
     let er; for (let k = 0; k < 3; k++) { try { await updateManifest(path, text, add); er = null; break; } catch (e) { er = e; await nap(1500); } } if (er) throw Error("Đề đã lưu nhưng chưa ghi được danh mục (" + er.message + "). Đề vẫn tự hiện sau ít phút.");
-    const e = Object.assign(A.describe(path), { title, counts: counts(text) }); A.S.manifest.files.push(e); A.S.byId.set(e.id, e); try { localStorage.setItem("lhm-ov-" + e.id, JSON.stringify({ t: Date.now(), text })); } catch {} return e.id;
+    const e = Object.assign(A.describe(path), { title, counts: counts(text), sol: solN(text) }); A.S.manifest.files.push(e); A.S.byId.set(e.id, e); try { localStorage.setItem("lhm-ov-" + e.id, JSON.stringify({ t: Date.now(), text })); } catch {} return e.id;
   }
   const aiHost = {
     examName, saveExam, places: () => { const F = A.S.manifest.files, u = k => [...new Set(F.map(f => f[k]))].filter(Boolean).sort((a, b) => a.localeCompare(b, "vi", { numeric: true })); return { subs: u("subject"), grades: u("grade"), terms: [["GK1", "Giữa kì I"], ["HK1", "Cuối kì I"], ["GK2", "Giữa kì II"], ["HK2", "Cuối kì II"], ["THPT", "Thi tốt nghiệp"]] }; },

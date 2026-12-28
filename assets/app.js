@@ -354,6 +354,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["196", "28/12/2026", ["Mục Bài Học mở ra là có bài ngay: mặc định Toán lớp 10, nhớ môn và lớp em chọn lần trước, đổi môn vẫn giữ lớp", "Sửa số câu có lời giải ở trang chủ cho đúng"]],
     ["195", "28/12/2026", ["Có app Android cho điện thoại, máy tính bảng: bấm 📲 Cài app trên máy Android, hoặc vào mục 📥 Trên máy để tải tệp cài"]],
     ["194", "28/12/2026", ["Mục 📥 Trên máy: tải cả môn, cả lớp về máy, mất mạng vẫn mở bài, xem hình và chấm bài được", "Đề cá nhân: tự tạo thư mục, cất đề Word, PDF, ảnh, .tex của mình; chỉ lưu trên máy, không gửi lên web", "Mỗi bài, mỗi đề có nút 📁 Cất vào thư mục"]],
     ["193", "28/12/2026", ["ADMIN chiếu trực tiếp: thanh nút dưới gom còn một hàng, quyền của học sinh nằm trong nút ⚙ Học sinh; mã QR tự thu nhỏ khi xem thống kê, theo dõi để thấy đủ cả lớp"]],
@@ -425,7 +426,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=59"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=60"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1194,7 +1195,7 @@
     const types = T.map(t => `<span class="stChip"><b>${fs.reduce((a, f) => a + (f.counts?.[t] || 0), 0).toLocaleString("vi")}</b> ${TN[t]}</span>`).join("");
     const lg = f => lop(f) || "Ôn thi THPTQG", grades = [...new Set(fs.map(lg))].sort(coll.compare).map(g => `${esc(g)}: <b>${fs.filter(f => lg(f) === g).length}</b> tệp`).join(" · ");
     return `<section class="stats2"><h2 class="h2">📊 Thống kê kho đề</h2>
-      <div class="stBig"><span>TỔNG NGÂN HÀNG CÂU HỎI</span><b>${total.toLocaleString("vi")}</b><small>câu hỏi · ${sol.toLocaleString("vi")} câu có lời giải chi tiết</small></div>
+      <div class="stBig"><span>TỔNG NGÂN HÀNG CÂU HỎI</span><b>${total.toLocaleString("vi")}</b><small>câu hỏi · ${sol.toLocaleString("vi")} câu có lời giải</small></div>
       <div class="stTri"><div><b>${ex.length.toLocaleString("vi")}</b><span>đề ôn thi, kiểm tra</span></div><div><b>${sum(ex).toLocaleString("vi")}</b><span>câu nằm trong các đề</span></div><div><b>${fs.filter(f => f.kind !== "exam" && n(f) > 0).length.toLocaleString("vi")}</b><span>bộ bài luyện theo bài, dạng</span></div></div>
       <div class="stChips">${types}</div>
       <div class="stCols"><div><h3>Theo loại tài liệu</h3>${rows(byKind, Math.max(1, ...byKind.map(x => x[1])))}</div><div><h3>Theo môn và lớp</h3>${rows(bySG, Math.max(1, ...bySG.map(x => x[1])))}</div></div>
@@ -1235,17 +1236,18 @@
     $("#homeKey").onclick = openUnlock; $("#homeVip").onclick = openVip;
   }
 
-  function subjGradePicker(base, s, g) {
+  function subjGradePicker(base, s, g, ss = subjects()) {
     return `<div class="picker">
-      <div class="seg">${subjects().map(x => `<a class="${x === s ? "on" : ""}" href="${hashWith(base, { s: x })}">${esc(x)}</a>`).join("")}</div>
+      <div class="seg">${ss.map(x => `<a class="${x === s ? "on" : ""}" href="${hashWith(base, { s: x })}">${esc(x)}</a>`).join("")}</div>
       <div class="seg sm">${grades(s).map(x => `<a class="${x === g ? "on" : ""}" href="${hashWith(base, { s, g: x })}">${esc(x)}</a>`).join("")}</div></div>`;
   }
   function pickSG(base, filter) {
     const p = params(), saved = store.get("lhm-sg-" + base, {});
-    let s = p.get("s") || saved.s; if (!subjects().includes(s)) s = subjects()[0];
+    const ss = subjects().filter(x => files().some(f => f.subject === x && filter(f))); // môn chỉ có đề thi, chưa có bài học thì không hiện
+    let s = p.get("s") || saved.s; if (!ss.includes(s)) s = ss.includes("Toán") ? "Toán" : ss[0];
     let g = p.get("g") || (s === saved.s ? saved.g : null); const gs = grades(s).filter(x => S.cur?.subjects?.[s]?.[x] || files().some(f => f.subject === s && f.grade === x && filter(f)));
-    if (!gs.includes(g)) g = gs[gs.length - 1] || grades(s)[0];
-    store.set("lhm-sg-" + base, { s, g }); return [s, g];
+    if (!gs.includes(g)) g = gs.includes(saved.g) ? saved.g : gs[0] || grades(s)[0]; // đổi môn thì giữ lớp đang học
+    store.set("lhm-sg-" + base, { s, g }); return [s, g, ss];
   }
 
   const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
@@ -1333,7 +1335,7 @@
 
   function pageBai() {
     setNav("bai");
-    const [s, g] = pickSG("#/bai", f => f.kind !== "exam");
+    const [s, g, ss] = pickSG("#/bai", f => f.kind !== "exam");
     const q = fold(params().get("q") || ""), goId = params().get("b") || S.backFrom; S.backFrom = ""; // mở sẵn chương của bài vừa xem
     const chs = outline(s, g, files().filter(f => f.kind !== "exam" && f.subject === s && f.grade === g));
     const hit = t => !q || fold(t).includes(q);
@@ -1349,7 +1351,7 @@
         ${rows.map(l => `<div class="lesson ${l.files.length ? "" : "none"}${at(l) ? " here" : ""}"><h3>${esc(l.name)}</h3>${l.files.length ? `<div class="files grp">${groupChips(l.files, "", q)}</div>` : '<p class="soon">Đang cập nhật</p>'}</div>`).join("")}
         ${extras.map(([k, fs]) => `<div class="lesson extra"><h3>📎 ${esc(k)}</h3><div class="files">${fileChips(fs)}</div></div>`).join("")}</div></details>`;
     }
-    view().innerHTML = `<h1 class="pageT">📘 Bài Học theo chương</h1>${subjGradePicker("#/bai", s, g)}
+    view().innerHTML = `<h1 class="pageT">📘 Bài Học theo chương</h1>${subjGradePicker("#/bai", s, g, ss)}
       <input class="search" type="search" id="baiSearch" placeholder="Tìm bài, chương, dạng…" value="${esc(params().get("q") || "")}">
       <p class="muted sm">Theo SGK ${esc(S.cur?.book || "")} · bài chưa có học liệu sẽ được bổ sung dần.</p>
       <div class="chaps">${html || '<p class="muted">Không tìm thấy bài phù hợp.</p>'}</div>`;
