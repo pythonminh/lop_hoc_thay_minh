@@ -240,7 +240,7 @@
       if (name in DROP) { let n = DROP[name]; for (;;) { const j = skipWs(s, p); const g = s[j] === "[" ? group(s, j, "[", "]") : s[j] === "{" && n > 0 ? group(s, j) : null; if (!g) break; p = g[1]; if (s[j] === "{") n--; } i = p; continue; }
       if (name in SYMBOLS) { out += SYMBOLS[name]; i = p; if (s[i] === "{" && s[i + 1] === "}") i += 2; continue; }
       if (WRAP[name]) { const g = group(s, p); if (!g) { i = p; continue; } const t = WRAP[name]; out += `<${t}${t === "span" ? ' class="' + name + '"' : ""}>${inline(g[0], ctx)}</${t}>`; i = g[1]; continue; }
-      if (name === "textcolor") { const a = group(s, p), b = a && group(s, a[1]); out += b ? inline(b[0], ctx) : ""; i = b ? b[1] : p; continue; }
+      if (name === "textcolor") { const a = group(s, p), b = a && group(s, a[1]); out += !b ? "" : ctx.khung && a[0].trim() === "red" ? `<span class="kvD">${inline(b[0], ctx)}</span>` : inline(b[0], ctx); i = b ? b[1] : p; continue; }
       if (name === "dangbt") { const g = group(s, p); if (g) out += `<div class="dang">${inline(g[0], ctx)}</div>`; i = g ? g[1] : p; continue; }
       if (name === "nguon") { const g = group(s, p); i = g ? g[1] : p; continue; }
       if (name === "chuy" || name === "luuy" || name === "ghichu" || name === "vidu") {
@@ -333,6 +333,9 @@
         ctx.tikz.push(src);
         return `<figure class="tikz" data-k="${ctx.tikz.length - 1}"><span class="spin">Đang vẽ hình…</span></figure>`;
       }
+      case "khungvang": { // khung kiến thức viền vàng như trong SGK: \\begin{khungvang}[SGK tr. 46]; chữ đỏ: \\textcolor{red}{…}
+        const o = opt(body, 0), old = ctx.khung; ctx.khung = true; const h = paragraphs(inline(o ? body.slice(o[1]) : body, ctx)); ctx.khung = old;
+        return `<div class="khungvang">${o ? `<span class="kvT">${esc(o[0])}</span>` : ""}${h}</div>`; }
       case "scope": case "axis": return "";
       case "cachinh": { // lưới hình: \\hinh{tệp ảnh}{chú thích}
         let h = "", k = 0; const re = /\\hinh(?![a-zA-Z])/g; let m;
