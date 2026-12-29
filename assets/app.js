@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["244", "29/12/2026", ["Ghi hình: nhãn Câu, loại câu, mức độ không còn bị gãy dòng, tràn chữ hay mất số câu"]],
     ["243", "29/12/2026", ["Nút trên đầu mỗi câu (🔊 Đọc đề, 🤖 Hỏi AI, 🖊 Nháp, ⏺ Ghi, 🔖 Đánh dấu) chỉ còn biểu tượng, gọn một hàng; đưa chuột vào nút để xem tên"]],
     ["242", "29/12/2026", ["Thanh công cụ Nháp gọn lại một hàng: nút chỉ còn biểu tượng (◀ ▶ qua câu, ⛶, ✕), không xuống dòng tốn chỗ; màn hình hẹp thì lăn chuột trên thanh để xem các nút còn lại"]],
     ["240", "29/12/2026", ["Khung 🖊 Nháp có nút ◀ Câu trước / Câu sau ▶ (hoặc Alt+← / Alt+→): qua câu khác mà bảng nháp vẫn mở, mỗi câu giữ trang nháp riêng"]],
