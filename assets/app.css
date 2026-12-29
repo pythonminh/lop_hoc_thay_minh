@@ -1048,3 +1048,12 @@ body.fsOn main{padding-top:0}body.fsOn .fbar{top:0}body.fsOn .pageT{font-size:18
 /* nút qua câu trước/sau trên khung nháp */
 .dWin .qMv{font-weight:600;color:var(--navy)}.dWin .qMv.end{opacity:.4}
 .noteCard .qMv,.q.studio .qMv{display:none}
+/* khung nháp cạnh đề: cả thanh công cụ nằm một hàng; thẻ và nút chỉ còn biểu tượng, phần công cụ giữa tự cuộn ngang nếu thiếu chỗ, nút câu trước/sau, phóng to, đóng luôn thấy */
+.q.split .dTabs{flex-wrap:nowrap}
+.q.split .dTabs>button,.q.split .dWin{flex:none}
+.q.split .dTabs .dl{display:none}
+.q.split .dTools{flex:1 1 auto;min-width:0;margin-left:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:3px}
+.q.split .dTools::-webkit-scrollbar{display:none}
+.q.split .dTools>*{flex:none}.q.split .dTools>:first-child{margin-left:auto}
+.q.split .dTools select{max-width:78px;padding:3px 2px}
+.q.split .dWin{gap:3px}.q.split .dWin .qMv{padding:3px 9px}
