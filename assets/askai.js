@@ -800,7 +800,7 @@ Công thức viết LaTeX trong $...$. Không ra thêm bài mới, không thêm 
     else if (direct && o.auto) send(o.mine ? "Đọc bài làm của em và phân tích giúp em: đáp án đúng là gì, vì sao, em đúng/sai ở đâu." : "Phân tích giúp em đáp án đúng của câu này và vì sao.");
     setTimeout(() => ta.focus(), 50);
   }
-  window.LHMAsk = { open, ask, stopAll,
+  window.LHMAsk = { open, ask, stopAll, speak: speakText, busy: () => !!TB, toSpeech, direct: async () => adminAI() || !!myKey() || await server(),
     // đọc đề cho lớp: khóa Gemini của Thầy hoặc của em; học sinh không có khóa thì dùng giọng của máy, máy không có giọng Việt mới nhờ máy chủ
     ttsDoc: async (text, voice, style) => adminAI() && window.LHMAdmin.aiTts ? window.LHMAdmin.aiTts(text, voice, true, false, style) : myKey() ? myTts(text, voice) : !viVoices().length && text.length <= 1500 && await server() ? geminiVoice(text) : null, en: { enItem, enBad, enOut, enParse, enSys }, sim: { simLike, simDup, simFix, calc, optNum, badMath, viUnit, parseQuiz } };
 })();

@@ -1,0 +1,25 @@
+# Dựng lại chỉ mục tìm câu tương tự (data/tim-cau.json) cho nút 💬 Trợ lý mỗi khi ngân hàng đề thay đổi.
+# Chỉ đọc tệp .tex trong kho, không gọi dịch vụ ngoài. Chạy tay: Actions › "Chỉ mục tìm câu" › Run workflow.
+name: Chỉ mục tìm câu
+on:
+  push:
+    branches: [main]
+    paths: ["ngan-hang/**.tex", "manifest.json", "assets/latex.js", "tools/tim-cau.mjs"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: tim-cau, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: node tools/tim-cau.mjs
+      - name: Lưu chỉ mục nếu có thay đổi
+        run: |
+          git diff --quiet -- data/tim-cau.json && exit 0
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tim-cau.json && git commit -qm "Cập nhật chỉ mục tìm câu cho Trợ lý"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1

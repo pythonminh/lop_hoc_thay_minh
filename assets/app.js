@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["245", "29/12/2026", ["Nút 💬 Trợ lý ở góc dưới bên phải mọi trang: hỏi bằng giọng nói tiếng Việt hoặc gõ. Trợ lý biết web có môn nào, lớp nào, mấy chương, mấy bài, giải thích khái niệm và tìm câu tương tự trong ngân hàng đề, bấm vào là mở đúng câu"]],
     ["244", "29/12/2026", ["Ghi hình: nhãn Câu, loại câu, mức độ không còn bị gãy dòng, tràn chữ hay mất số câu"]],
     ["243", "29/12/2026", ["Nút trên đầu mỗi câu (🔊 Đọc đề, 🤖 Hỏi AI, 🖊 Nháp, ⏺ Ghi, 🔖 Đánh dấu) chỉ còn biểu tượng, gọn một hàng; đưa chuột vào nút để xem tên"]],
     ["242", "29/12/2026", ["Thanh công cụ Nháp gọn lại một hàng: nút chỉ còn biểu tượng (◀ ▶ qua câu, ⛶, ✕), không xuống dòng tốn chỗ; màn hình hẹp thì lăn chuột trên thanh để xem các nút còn lại"]],
@@ -2080,7 +2081,7 @@
       try {
         let hasKey = false; try { hasKey = !!localStorage.getItem("lhm-admin-gemini-key"); } catch {}
         if (isAdmin() || hasKey) await loadAdminJs().catch(() => {}); // máy của Thầy có khóa Gemini: dùng luôn, kể cả khi đang xem như học sinh
-        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=20"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
+        if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=21"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ giảng AI.")); document.head.append(sc); });
         const rev = card.closest(".revWrap");
         const full = vipFor(f), done = card.classList.contains("checked"); // VIP, ADMIN: được giải lại cả bài sau khi đã chọn đáp án
         let mine = (rev?.querySelector(".mine")?.textContent || "").replace(/^\S+\s*/, "").trim(), pick = null;
@@ -3200,7 +3201,7 @@ ${items}`;
      KHÔNG BAO GIỜ XÓA CÂU: mỗi câu chỉ được thay bằng đúng MỘT câu mới hợp lệ (cùng loại, cùng số phương án, cùng đáp án, giữ hình);
      không hợp lệ thì giữ nguyên câu cũ; trước khi lưu kiểm tra lại tổng số câu của tệp không đổi. */
   const isLeaderUser = () => !adminSession() && !!leaderGroup();
-  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=20"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
+  const loadAskJs = async () => { if (!window.LHMAsk) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/askai.js?v=21"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lí AI.")); document.head.append(sc); }); };
   const rwNorm = s => String(s || "").replace(/\\True\s*/g, "").replace(/\s+/g, " ").trim();
   const rwFigs = s => (s.match(/\\includegraphics|\\begin\{tikzpicture\}/g) || []).length;
   const rwOne = src => { const qs = LX.parseDoc(fixTikz(src)).filter(n => n.t === "q").map(n => n.q); return qs.length === 1 ? qs[0] : null; };
@@ -4256,6 +4257,6 @@ QUY TẮC:
     route();
     vipRestore();
   }
-  window.LHM = { S, unlocked, vip, packCatalog, packName, monLop, countQ, loadDoc, describe, REPO, BRANCH };
+  window.LHM = { S, unlocked, vip, packCatalog, packName, monLop, countQ, loadDoc, describe, REPO, BRANCH, files, outline, lessonName, hashWith, rich, typeset, toast, isAdmin, loadAdminJs, subjects, grades, mon };
   boot();
 })();
