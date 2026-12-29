@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["239", "29/12/2026", ["Khung 🖊 Nháp có nút ◀ Câu trước / Câu sau ▶ (hoặc Alt+← / Alt+→): qua câu khác mà bảng nháp vẫn mở, mỗi câu giữ trang nháp riêng"]],
     ["238", "29/12/2026", ["Nút 🔊 Đọc đề đọc ở tốc độ bình thường, liền mạch; khi cần cả lớp chép thì bấm 🐢 Đọc chậm trên thanh đọc (máy nhớ lựa chọn)"]],
     ["237", "29/12/2026", ["ADMIN có mục 📊 Đề được làm nhiều nhất: số lượt làm, số học sinh, lần gần nhất của từng đề, lọc theo 24 giờ, 7 ngày, 30 ngày, tất cả và theo môn, khối"]],
     ["236", "28/12/2026", ["Trang đề và bài tập: tiêu đề Phần I, II, III, IV (Trắc nghiệm, Đúng sai, Trả lời ngắn, Tự luận) thành dải màu to, mỗi phần một màu, dễ thấy hơn"]],
@@ -698,7 +699,7 @@
     box.innerHTML = `<div class="dTabs"><button type="button" class="on" data-t="ve">🖊<span class="dl"> Bảng vẽ</span></button><button type="button" data-t="note">📝<span class="dl"> Ghi chú</span></button>
         <span class="dTools"><i data-c="#1b2a3a" class="on" style="--c:#1b2a3a"></i><i data-c="#1f63b0" style="--c:#1f63b0"></i><i data-c="#c0392b" style="--c:#c0392b"></i><i data-c="#1f9a63" style="--c:#1f9a63"></i><i data-c="hl" class="hlPen" style="--c:#ffe45c" title="Bút tô sáng (dạ quang)"></i>
         <select data-a="w" title="Nét"><option value="2">Mảnh</option><option value="3.5" selected>Vừa</option><option value="7">Đậm</option></select>
-        <button type="button" data-a="erase" title="Tẩy">🧽</button><button type="button" data-a="img" title="Chèn hình vào bảng vẽ (hoặc dán Ctrl+V, kéo thả)">🖼<span class="dl"> Hình</span></button><button type="button" data-a="zout" title="Thu nhỏ">➖</button><button type="button" data-a="zreset" title="Về 100%" class="zPct">100%</button><button type="button" data-a="zin" title="Phóng to">➕</button><button type="button" data-a="pan" title="Di chuyển bản vẽ (kéo bằng 1 ngón/chuột)">✋</button><select data-a="bg" title="Nền giấy"><option value="">▦ Trắng</option><option value="li">Ô li</option><option value="ot">Ô tập (ô lớn)</option><option value="thua">Hàng kẻ thưa</option><option value="day">Hàng kẻ dày</option><option value="cham">Hàng chấm</option><option value="oxy">Trục Oxy + ô</option></select><button type="button" data-a="undo" title="Hoàn tác">↶</button><button type="button" data-a="clear" title="Xóa hết">🗑</button></span><span class="dWin"><button type="button" data-a="big" title="Phóng to / thu nhỏ">⛶</button><button type="button" data-a="close" title="Đóng">✕</button></span></div>
+        <button type="button" data-a="erase" title="Tẩy">🧽</button><button type="button" data-a="img" title="Chèn hình vào bảng vẽ (hoặc dán Ctrl+V, kéo thả)">🖼<span class="dl"> Hình</span></button><button type="button" data-a="zout" title="Thu nhỏ">➖</button><button type="button" data-a="zreset" title="Về 100%" class="zPct">100%</button><button type="button" data-a="zin" title="Phóng to">➕</button><button type="button" data-a="pan" title="Di chuyển bản vẽ (kéo bằng 1 ngón/chuột)">✋</button><select data-a="bg" title="Nền giấy"><option value="">▦ Trắng</option><option value="li">Ô li</option><option value="ot">Ô tập (ô lớn)</option><option value="thua">Hàng kẻ thưa</option><option value="day">Hàng kẻ dày</option><option value="cham">Hàng chấm</option><option value="oxy">Trục Oxy + ô</option></select><button type="button" data-a="undo" title="Hoàn tác">↶</button><button type="button" data-a="clear" title="Xóa hết">🗑</button></span><span class="dWin"><button type="button" data-a="qprev" class="qMv" title="Câu trước, vẫn giữ bảng nháp (Alt+←)">◀<span class="dl"> Câu trước</span></button><button type="button" data-a="qnext" class="qMv" title="Câu sau, vẫn giữ bảng nháp (Alt+→)"><span class="dl">Câu sau </span>▶</button><button type="button" data-a="big" title="Phóng to / thu nhỏ">⛶</button><button type="button" data-a="close" title="Đóng">✕</button></span></div>
       <div class="dPane" data-p="ve"><canvas></canvas></div>
       <div class="dPane" data-p="note" hidden><textarea placeholder="Ghi chú, tóm tắt, công thức… cho câu này (tự lưu trên máy)"></textarea></div>
       <p class="muted sm dHint">Nháp tự lưu trên máy này, không ảnh hưởng bài làm.</p>`;
@@ -1046,7 +1047,9 @@
         requestAnimationFrame(fit); setTimeout(fit, 400);
       }
       if (a.dataset.a === "close") { if (box.classList.contains("big")) document.body.classList.remove("draftBig"); exitFull(); save(); toggleDraft(card); }
+      if (a.dataset.a === "qprev" || a.dataset.a === "qnext") { save(); moveDraft(card, a.dataset.a === "qnext" ? 1 : -1, { tab: box.querySelector("[data-t].on")?.dataset.t, color, width, erase, big: box.classList.contains("big") }); }
     };
+    markEnds(card, box);
     const BGS = ["li", "ot", "thua", "day", "cham", "oxy"];
     const setBg = v => { BGS.forEach(b => vw.parentElement.classList.toggle("bg-" + b, b === v)); vw.parentElement.dataset.bg = v || ""; data.bg = v || ""; box.querySelector('[data-a="bg"]').value = v || ""; };
     setBg(data.bg || (data.grid ? "li" : ""));
@@ -1061,6 +1064,32 @@
       stamp: img => { fit(); pushUndo(); const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(1, (w - 20) / img.width, (h - 20) / img.height); ctx2.save(); ctx2.globalCompositeOperation = "source-over"; ctx2.drawImage(img, (w - img.width * k) / 2, (h - img.height * k) / 2, img.width * k, img.height * k); ctx2.restore(); save(); } };
     loadTools().then(() => window.LHMTools.attach(api)).catch(() => {});
   }
+  // chuyển sang câu trước/sau mà bảng nháp vẫn mở: mỗi câu giữ trang nháp riêng, mang theo thẻ đang mở, màu, nét, chế độ phóng to
+  const draftCards = card => [...(card.closest(".doc") || document).querySelectorAll(".q")].filter(c => c === card || (!c.hidden && c.querySelector(".draftBtn") && !c.classList.contains("noteCard") && c.getClientRects().length));
+  const draftSib = (card, d) => { const a = draftCards(card), i = a.indexOf(card); return i < 0 ? null : a[i + d] || null; };
+  function markEnds(card, box) { for (const [k, d] of [["qprev", -1], ["qnext", 1]]) box.querySelector(`[data-a="${k}"]`)?.classList.toggle("end", !draftSib(card, d)); }
+  function moveDraft(card, d, st) {
+    if (card.classList.contains("studio") || card.classList.contains("noteCard")) return;
+    const to = draftSib(card, d); if (!to) { toast(d > 0 ? "Đây là câu cuối." : "Đây là câu đầu."); return; }
+    toggleDraft(card); // đóng câu cũ (nháp đã lưu), không thoát toàn màn hình
+    to.scrollIntoView({ block: "start" });
+    if (!to.querySelector(".draft")) toggleDraft(to);
+    const nb = to.querySelector(".draft"); if (!nb) return;
+    if (st.color) nb.querySelector(`.dTools [data-c="${st.color}"]`)?.click();
+    const w = nb.querySelector('[data-a="w"]'); if (w && st.width) { w.value = String(st.width); w.dispatchEvent(new Event("change")); }
+    if (st.erase) nb.querySelector('[data-a="erase"]')?.click();
+    if (st.tab === "note") nb.querySelector('[data-t="note"]')?.click();
+    if (st.big) { nb.classList.add("big"); document.body.classList.add("draftBig"); const b = nb.querySelector('[data-a="big"]'); if (b) { b.textContent = "🗗"; b.title = "Thu nhỏ"; } requestAnimationFrame(() => nb._fit?.()); }
+    else document.body.classList.remove("draftBig");
+    markDrafts(card.closest(".doc") || document);
+    const no = to.querySelector(".qno")?.textContent; if (no) toast(no + (to.dataset.type && to.dataset.type !== card.dataset.type && TYPE_NAME[to.dataset.type] ? " · " + TYPE_NAME[to.dataset.type] : ""));
+  }
+  // Alt+← / Alt+→: qua câu khác khi đang mở nháp
+  document.addEventListener("keydown", e => {
+    if (!e.altKey || e.ctrlKey || e.metaKey || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    const box = document.querySelector(".q.split > .draft, .q.focus > .draft") || (document.querySelectorAll(".draft").length === 1 ? document.querySelector(".draft") : null); if (!box) return;
+    const b = box.querySelector(`[data-a="${e.key === "ArrowRight" ? "qnext" : "qprev"}"]`); if (!b) return; e.preventDefault(); b.click();
+  });
   const loadTools = () => window.LHMTools ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/tools.js?v=5"; s.onload = res; s.onerror = rej; document.head.append(s); });
   // đánh dấu những câu đã có nháp
   function markDrafts(root = document) {
