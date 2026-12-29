@@ -363,7 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
-    ["239", "29/12/2026", ["Khung 🖊 Nháp có nút ◀ Câu trước / Câu sau ▶ (hoặc Alt+← / Alt+→): qua câu khác mà bảng nháp vẫn mở, mỗi câu giữ trang nháp riêng"]],
+    ["240", "29/12/2026", ["Khung 🖊 Nháp có nút ◀ Câu trước / Câu sau ▶ (hoặc Alt+← / Alt+→): qua câu khác mà bảng nháp vẫn mở, mỗi câu giữ trang nháp riêng"]],
     ["238", "29/12/2026", ["Nút 🔊 Đọc đề đọc ở tốc độ bình thường, liền mạch; khi cần cả lớp chép thì bấm 🐢 Đọc chậm trên thanh đọc (máy nhớ lựa chọn)"]],
     ["237", "29/12/2026", ["ADMIN có mục 📊 Đề được làm nhiều nhất: số lượt làm, số học sinh, lần gần nhất của từng đề, lọc theo 24 giờ, 7 ngày, 30 ngày, tất cả và theo môn, khối"]],
     ["236", "28/12/2026", ["Trang đề và bài tập: tiêu đề Phần I, II, III, IV (Trắc nghiệm, Đúng sai, Trả lời ngắn, Tự luận) thành dải màu to, mỗi phần một màu, dễ thấy hơn"]],
@@ -691,7 +691,9 @@
   }
   function toggleDraft(card) {
     const open = card.querySelector(".draft");
-    if (open) { open.remove(); card.querySelector(".draftBtn")?.classList.remove("on"); card.classList.remove("split"); document.body.classList.remove("splitOn"); unfocusDraft(card); return; }
+    if (open) { const wasSplit = card.classList.contains("split"); open.remove(); card.querySelector(".draftBtn")?.classList.remove("on"); card.classList.remove("split"); document.body.classList.remove("splitOn"); unfocusDraft(card);
+      if (wasSplit && card._moved) { delete card._moved; const b = view().querySelector(".examBar") || view().querySelector(".fbar"); window.scrollTo({ top: card.getBoundingClientRect().top + scrollY - (b ? b.offsetHeight + 16 : 70) }); } // đã qua câu bằng ◀ ▶: đóng nháp thì trang dừng đúng câu đang xem
+      return; }
     card.querySelector(".draftBtn")?.classList.add("on");
     const K = draftKey(card); let data = {}; try { data = JSON.parse(localStorage.getItem(K) || "{}"); } catch {}
     let imgBox = null; idb.get(K).then(v => { if (typeof v === "string" && v) { data.img = v; if (imgBox) imgBox(v); } });
@@ -1073,7 +1075,7 @@
     const to = draftSib(card, d); if (!to) { toast(d > 0 ? "Đây là câu cuối." : "Đây là câu đầu."); return; }
     toggleDraft(card); // đóng câu cũ (nháp đã lưu), không thoát toàn màn hình
     to.scrollIntoView({ block: "start" });
-    if (!to.querySelector(".draft")) toggleDraft(to);
+    if (!to.querySelector(".draft")) toggleDraft(to); to._moved = 1;
     const nb = to.querySelector(".draft"); if (!nb) return;
     if (st.color) nb.querySelector(`.dTools [data-c="${st.color}"]`)?.click();
     const w = nb.querySelector('[data-a="w"]'); if (w && st.width) { w.value = String(st.width); w.dispatchEvent(new Event("change")); }
