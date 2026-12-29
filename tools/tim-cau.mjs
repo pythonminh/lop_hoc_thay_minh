@@ -1,7 +1,7 @@
 // Dựng chỉ mục tìm câu tương tự cho Trợ lý AI trò chuyện (assets/troly.js).
 // Chạy: node tools/tim-cau.mjs   →  data/tim-cau.json
 // Mỗi câu: [số thứ tự tệp, số câu gốc (q.no, dùng cho #/f/<mã>?c=<số>), loại, đoạn chữ đầu đề bài đã bỏ LaTeX].
-// GitHub Actions (.github/workflows/tim-cau.yml) tự chạy lại khi ngân hàng đề thay đổi.
+// Chạy lại mỗi khi thêm, sửa nhiều đề (GitHub Actions của tài khoản đang bị khóa nên chưa tự chạy được).
 import fs from "node:fs"; import vm from "node:vm"; import path from "node:path";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const ctx = { window: {} }; vm.createContext(ctx);
