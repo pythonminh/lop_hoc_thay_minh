@@ -220,7 +220,7 @@ body:has(.toGrid) #tlFab{bottom:calc(72px + env(safe-area-inset-bottom))}
     needAsk().then(mode).catch(() => {});
   }
   async function mode() { const el = box && $('[data-k="mode"]'); if (!el || !window.LHMAsk) return; const d = await window.LHMAsk.direct().catch(() => false); el.textContent = d ? "" : "· AI chưa sẵn sàng trên máy này"; }
-  function close() { stopMic(); loop = false; window.LHMAsk?.stopAll(); box?.remove(); box = null; document.body.classList.remove("tlOpen"); }
+  function close() { if (LIVE) { const f = LIVE; LIVE = null; f(); } stopMic(); loop = false; window.LHMAsk?.stopAll(); box?.remove(); box = null; document.body.classList.remove("tlOpen"); }
   function hello() {
     const adm = L().isAdmin();
     draw("ai", `Chào ${adm ? "thầy" : "em"}! Mình là trợ lý của Lớp Học Thầy Minh. ${adm ? "Thầy" : "Em"} có thể hỏi web có những gì, một khái niệm nghĩa là gì, hoặc đọc một đề bài để mình tìm câu tương tự.`, false);
@@ -321,8 +321,10 @@ body:has(.toGrid) #tlFab{bottom:calc(72px + env(safe-area-inset-bottom))}
       const f = W.S.byId.get(x.f); const bc = catalog()?.byFile.get(x.f); return `${i + 1}) [${resNote(x)}] ${f ? W.monLop(f) + " · " + (f.kind === "exam" ? f.title : W.lessonName(f.lesson || f.chapter || "") + (bc ? ` [[${bc}]]` : "")) : ""} · Câu ${x.no} (${TYPE[x.type] || ""}): ${x.t.slice(0, 120)}`;
     }).join("\n");
   }
+  let LIVE = null; // lượt trước còn đang đọc: kết thúc đồng hồ của nó khi hỏi câu mới
   async function send(text, voice, P) {
     text = String(text || "").trim(); if (!text || busy || !box) { P?.close(); return; }
+    if (LIVE) { const f = LIVE; LIVE = null; f(); }
     const ta = $("textarea"); ta.value = ""; ta.style.height = ""; chips([]); stopMic();
     const d0 = detect(text);
     if (d0.s || d0.g) { FOCUS = d0.s && d0.g ? d0 : d0.s ? { s: d0.s, g: FOCUS?.s === d0.s ? FOCUS.g : "" } : { s: FOCUS?.s || "", g: d0.g }; ss.set("lhm-tl-focus", FOCUS); }
@@ -356,11 +358,11 @@ body:has(.toGrid) #tlFab{bottom:calc(72px + env(safe-area-inset-bottom))}
     const el = await draw("ai", reply, true, P.summary()), idx = shown.length - 1;
     if (found) drawRes(found.keep, found.q, true);
     chips(sug.replace(/\[\[[^\]]*\]\]/g, "").split("|").map(x => x.trim()).filter(Boolean).slice(0, 3));
-    const ft = () => { const t = el.querySelector(".tlT"); const v = P.close(); if (t) t.textContent = v; if (shown[idx]) { shown[idx].tm = v; save(); } };
+    const ft = () => { if (LIVE === ft) LIVE = null; const t = el.querySelector(".tlT"); const v = P.close(); if (t) t.textContent = v; if (shown[idx]) { shown[idx].tm = v; save(); } };
     if ((voice || sayOn()) && $('[data-k="say"]')?.checked) {
       P.step("Đang đọc câu trả lời", "Đọc"); speak(reply, el._spk);
       const cap = Date.now() + 12000 + speech(reply).length * 150; // máy không phát được tiếng thì không chờ mãi
-      const tick = () => { if (!box) return; if (window.LHMAsk?.busy() && Date.now() < cap) return setTimeout(tick, 250); ft(); after(); };
+      LIVE = ft; const tick = () => { if (!box || LIVE !== ft) return; if (window.LHMAsk?.busy() && Date.now() < cap) return setTimeout(tick, 250); ft(); after(); };
       setTimeout(tick, 400);
     } else { ft(); after(); }
   }
