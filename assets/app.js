@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["246", "29/12/2026", ["💬 Trợ lý: hỏi tìm câu (\"cho tôi các câu về…\", \"có đề nào về…\") thì web tự tìm trong ngân hàng đề và hiện danh sách bấm được ngay dưới câu trả lời; không tìm thấy thì nói rõ", "💬 Trợ lý hiện từng bước đang làm (nghe, tìm trong ngân hàng đề, hỏi AI, đọc) kèm đồng hồ chạy, xong ghi số giây mỗi bước"]],
     ["245", "29/12/2026", ["Nút 💬 Trợ lý ở góc dưới bên phải mọi trang: hỏi bằng giọng nói tiếng Việt hoặc gõ. Trợ lý biết web có môn nào, lớp nào, mấy chương, mấy bài, giải thích khái niệm và tìm câu tương tự trong ngân hàng đề, bấm vào là mở đúng câu"]],
     ["244", "29/12/2026", ["Ghi hình: nhãn Câu, loại câu, mức độ không còn bị gãy dòng, tràn chữ hay mất số câu"]],
     ["243", "29/12/2026", ["Nút trên đầu mỗi câu (🔊 Đọc đề, 🤖 Hỏi AI, 🖊 Nháp, ⏺ Ghi, 🔖 Đánh dấu) chỉ còn biểu tượng, gọn một hàng; đưa chuột vào nút để xem tên"]],
