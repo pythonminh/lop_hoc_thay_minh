@@ -25,7 +25,7 @@
   function catalog() {
     const W = L(); if (!W?.S?.manifest) return null;
     const ver = W.S.manifest.version + "|" + W.files().length; if (CAT && CAT.ver === ver) return CAT;
-    const code = new Map(), list = []; let nb = 0, nc = 0;
+    const code = new Map(), byFile = new Map(), list = []; let nb = 0, nc = 0;
     const all = W.files();
     for (const s of W.subjects()) for (const g of W.grades(s)) {
       const fs = all.filter(f => f.subject === s && f.grade === g && f.kind !== "exam");
@@ -39,7 +39,7 @@
           const bt = files.filter(f => f.kind === "de" || f.kind === "dang"), n = bt.reduce((a, f) => a + W.countQ(f), 0);
           const first = files.find(f => f.kind === "lt") || bt[0] || files[0];
           const b = "b" + ++nb; lessons.push({ code: b, name, sgk, n, lt: files.some(f => f.kind === "lt"), pp: files.some(f => f.kind === "pp"), f: first?.id || "" });
-          code.set(b, { kind: "b", s, g, name, f: first?.id || "" });
+          code.set(b, { kind: "b", s, g, name, f: first?.id || "" }); for (const f of files) byFile.set(f.id, b);
         };
         for (const l of c.lessons) addL(l.name, l.files, true);
         for (const [k, v] of c.extra) addL(W.lessonName(k), v);
@@ -53,7 +53,7 @@
       list.push({ s, g, sum, chs, exams: exams.length });
     }
     const thpt = all.filter(f => f.term === "THPT");
-    return CAT = { ver, list, code, thpt: [...new Set(thpt.map(f => f.subject))].map(s => `${s}: ${thpt.filter(f => f.subject === s).length} đề ôn thi tốt nghiệp THPT`) };
+    return CAT = { ver, list, code, byFile, thpt: [...new Set(thpt.map(f => f.subject))].map(s => `${s}: ${thpt.filter(f => f.subject === s).length} đề ôn thi tốt nghiệp THPT`) };
   }
   // chủ đề đang nói: môn/lớp trong lời người dùng, rồi trang đang mở
   let FOCUS = ss.get("lhm-tl-focus", null);
@@ -83,13 +83,14 @@
     for (const r of rest) { if (r.length + 1 > room) { out += "\n(… các lớp khác: hỏi cụ thể môn, lớp để xem chi tiết)"; break; } out += "\n" + r; room -= r.length + 1; }
     return out;
   }
+  let SENT = new Set();
   function system(found) {
     const W = L(), pg = pageInfo(), adm = W.isAdmin();
-    return [
+    const out = [
       `Bạn là "Trợ lý Thầy Minh" của website Lớp Học Thầy Minh (Toán, Vật lí THPT, sách Kết nối tri thức). Bạn đang TRÒ CHUYỆN BẰNG GIỌNG NÓI với ${adm ? "Thầy Minh (giáo viên, quản trị web)" : "học sinh"}.`,
       `- Tiếng Việt tự nhiên như nói chuyện; tự xưng "mình", gọi người nói là "${adm ? "thầy" : "em"}". Trả lời NGẮN: 1–4 câu, tối đa khoảng 70 chữ, trừ khi được nhờ giải thích chi tiết. Không dùng bảng, không gạch đầu dòng dài, không dùng ** hay #.`,
       "- Công thức viết LaTeX trong $...$; số thập phân dùng dấu phẩy.",
-      "- HỎI VỀ NỘI DUNG WEB (có môn nào, lớp nào, mấy chương, mấy bài, bao nhiêu câu, có đề không): CHỈ dùng số liệu trong DANH MỤC dưới đây, đếm đúng theo danh mục, không đoán. Không có trong danh mục thì nói web chưa có. Khi nhắc một chương hay bài cụ thể, đặt mã của nó ngay sau tên, ví dụ: Bài 5. Tốc độ và vận tốc [[b12]]. Web sẽ biến mã thành nút mở bài; không đọc mã ra thành lời. Nếu danh mục chỉ có tóm tắt của lớp được hỏi, nói số chương, số bài và tên các chương.",
+      "- HỎI VỀ NỘI DUNG WEB (có môn nào, lớp nào, mấy chương, mấy bài, bao nhiêu câu, có đề không): CHỈ dùng số liệu trong DANH MỤC dưới đây, đếm đúng theo danh mục, không đoán. Không có trong danh mục thì nói web chưa có. Khi nhắc một chương hay bài cụ thể, đặt mã của nó ngay sau tên, ví dụ: Bài 5. Tốc độ và vận tốc [[b12]]. Web sẽ biến mã thành nút mở bài; không đọc mã ra thành lời. CHỈ dùng mã có sẵn trong danh mục hoặc kết quả tìm, không tự đặt mã; không chắc thì không ghi mã. Không đặt mã trong dòng GỢI Ý. Nếu danh mục chỉ có tóm tắt của lớp được hỏi, nói số chương, số bài và tên các chương.",
       "- GIẢI THÍCH ĐỊNH NGHĨA, KHÁI NIỆM: đúng chương trình SGK, dễ hiểu, có ví dụ ngắn; nếu khái niệm thuộc một bài trong danh mục thì kèm mã bài đó.",
       "- KẾT QUẢ TÌM: nếu có mục KẾT QUẢ WEB VỪA TÌM ở cuối, web ĐÃ hiện danh sách đó ngay dưới câu trả lời của bạn. Có câu thì nói ngắn: tìm được mấy câu, câu nào giống nhất (nói nội dung, không đọc mã), mời bấm vào để mở. Nếu 0 câu thì nói rõ là chưa thấy câu phù hợp trong ngân hàng đề và gợi ý cách hỏi khác. KHÔNG BAO GIỜ nói danh sách đang hiển thị khi không có mục đó hoặc có 0 câu.",
       "- TÌM CÂU TƯƠNG TỰ: khi được hỏi một đề bài hay khái niệm có câu giống/tương tự trên web không, hoặc xin bài luyện về một chủ đề, thêm MỘT dòng riêng đúng dạng: [[TIM: <môn và lớp nếu biết, ví dụ Vật lý Lớp 10> | <nội dung để tìm: nguyên đề bài hoặc các từ khóa chính>]]. Web tự tìm trong ngân hàng đề và hiện danh sách câu kèm nút mở; bạn chỉ nói đúng một câu \"Mình tìm trong ngân hàng đề nhé.\", không nói là đã hiện. TUYỆT ĐỐI không tự bịa ra câu hỏi là có sẵn trên web.",
@@ -98,6 +99,7 @@
       "- Dòng cuối cùng ghi: GỢI Ý: <câu hỏi tiếp 1> | <câu hỏi tiếp 2> (mỗi câu tối đa 8 chữ).",
       "", pg.text, "", "DANH MỤC (dữ liệu thật của web):", catText(FOCUS || pg)
     ].join("\n").slice(0, found ? 13900 - found.length - 2 : 13900) + (found ? "\n\n" + found : "");
+    SENT = new Set([...out.matchAll(/\[\[([bc]\d+)\]\]/g)].map(m => m[1])); return out;
   }
 
   /* ---------- tìm câu tương tự (trên máy) ---------- */
@@ -221,14 +223,14 @@ body:has(.toGrid) #tlFab{bottom:calc(72px + env(safe-area-inset-bottom))}
   function close() { stopMic(); loop = false; window.LHMAsk?.stopAll(); box?.remove(); box = null; document.body.classList.remove("tlOpen"); }
   function hello() {
     const adm = L().isAdmin();
-    draw("ai", `Chào ${adm ? "thầy" : "em"}! Mình là trợ lý của Lớp Học Thầy Minh. ${adm ? "Thầy" : "Em"} có thể hỏi web có những gì, một khái niệm nghĩa là gì, hoặc đọc một đề bài để mình tìm câu tương tự.`, false, true);
+    draw("ai", `Chào ${adm ? "thầy" : "em"}! Mình là trợ lý của Lớp Học Thầy Minh. ${adm ? "Thầy" : "Em"} có thể hỏi web có những gì, một khái niệm nghĩa là gì, hoặc đọc một đề bài để mình tìm câu tương tự.`, false);
     chips(["Toán lớp 10 có mấy chương?", "Vật lý 11 có những bài nào?", "Động lượng là gì?", "Tìm câu về con lắc lò xo"]);
   }
   function chips(a) { const c = box && $(".tlChips"); if (c) c.innerHTML = a.map(x => `<button type="button" data-c="${esc(x)}">${esc(x)}</button>`).join(""); }
 
   // chữ AI → HTML: mã [[b12]]/[[c3]] thành nút mở bài
   function link(code) {
-    const C = catalog(), x = C?.code.get(code); if (!x || !x.f) return "";
+    const C = catalog(), x = C?.code.get(code); if (!x || !x.f || (SENT.size && !SENT.has(code))) return "";
     return `<a class="tlGo" href="${esc(L().hashWith("#/bai", { s: x.s, g: x.g, b: x.f }))}">${x.kind === "c" ? "📚" : "📘"} Mở ${x.kind === "c" ? "chương" : "bài"}</a>`;
   }
   async function draw(who, text, keep = true, tm) {
@@ -309,13 +311,14 @@ body:has(.toGrid) #tlFab{bottom:calc(72px + env(safe-area-inset-bottom))}
     if (!items.length && (want.s || want.g)) items = await search(q, null, prefer);
     const keep = items.map(it => ({ f: it.f.id, no: it.no, type: it.type, t: it.t, sc: +it.sc.toFixed(2), more: it.more }));
     P.done(keep.length + " câu");
+    if (items[0] && !(want.s && want.g)) { FOCUS = { s: items[0].f.subject, g: items[0].f.term === "THPT" ? "" : items[0].f.grade }; ss.set("lhm-tl-focus", FOCUS); }
     return { q, keep };
   }
   function foundText(r) {
     const W = L();
     if (!r.keep.length) return `KẾT QUẢ WEB VỪA TÌM cho "${r.q.slice(0, 80)}": 0 câu (không có câu nào đủ giống).`;
     return `KẾT QUẢ WEB VỪA TÌM cho "${r.q.slice(0, 80)}": ${r.keep.length} câu, đã hiện ngay dưới câu trả lời của bạn:\n` + r.keep.map((x, i) => {
-      const f = W.S.byId.get(x.f); return `${i + 1}) [${resNote(x)}] ${f ? W.monLop(f) + " · " + (f.kind === "exam" ? f.title : W.lessonName(f.lesson || f.chapter || "")) : ""} · Câu ${x.no} (${TYPE[x.type] || ""}): ${x.t.slice(0, 120)}`;
+      const f = W.S.byId.get(x.f); const bc = catalog()?.byFile.get(x.f); return `${i + 1}) [${resNote(x)}] ${f ? W.monLop(f) + " · " + (f.kind === "exam" ? f.title : W.lessonName(f.lesson || f.chapter || "") + (bc ? ` [[${bc}]]` : "")) : ""} · Câu ${x.no} (${TYPE[x.type] || ""}): ${x.t.slice(0, 120)}`;
     }).join("\n");
   }
   async function send(text, voice, P) {
@@ -352,11 +355,12 @@ body:has(.toGrid) #tlFab{bottom:calc(72px + env(safe-area-inset-bottom))}
     msgs.push({ role: "model", text: reply + (sug ? "\nGỢI Ý: " + sug : "") }); save();
     const el = await draw("ai", reply, true, P.summary()), idx = shown.length - 1;
     if (found) drawRes(found.keep, found.q, true);
-    chips(sug.split("|").map(x => x.trim()).filter(Boolean).slice(0, 3));
+    chips(sug.replace(/\[\[[^\]]*\]\]/g, "").split("|").map(x => x.trim()).filter(Boolean).slice(0, 3));
     const ft = () => { const t = el.querySelector(".tlT"); const v = P.close(); if (t) t.textContent = v; if (shown[idx]) { shown[idx].tm = v; save(); } };
     if ((voice || sayOn()) && $('[data-k="say"]')?.checked) {
       P.step("Đang đọc câu trả lời", "Đọc"); speak(reply, el._spk);
-      let n = 0; const tick = () => { if (!box) return; if (window.LHMAsk?.busy() && n++ < 600) return setTimeout(tick, 250); ft(); after(); };
+      const cap = Date.now() + 12000 + speech(reply).length * 150; // máy không phát được tiếng thì không chờ mãi
+      const tick = () => { if (!box) return; if (window.LHMAsk?.busy() && Date.now() < cap) return setTimeout(tick, 250); ft(); after(); };
       setTimeout(tick, 400);
     } else { ft(); after(); }
   }
