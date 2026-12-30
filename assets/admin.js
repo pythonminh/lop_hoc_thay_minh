@@ -564,7 +564,7 @@
         <button class="btn primary" id="eSave">💾 Lưu lên GitHub</button>
         <button class="btn" id="eGem">✨ Chuẩn hóa bằng Gemini</button>
         ${document.getElementById("aAI") ? '<button class="btn primary" id="eAI">🤖 Chụp ảnh / AI soạn thêm</button>' : ""}
-        ${/\/lt\.tex$/.test(p) && window.LHM?.ltPromptDlg ? '<button class="btn" id="eLtP" title="Tạo prompt soạn lại lý thuyết bài này từ SGK bằng NotebookLM">📒 Prompt NotebookLM</button>' : ""}
+        ${/\/lt\.tex$/.test(p) && window.LHM?.ltPromptDlg ? '<button class="btn" id="eLtP" title="Tạo prompt soạn lại lý thuyết bài này từ SGK bằng NotebookLM">📒 Prompt NotebookLM</button><button class="btn" id="eLtN" title="Dán mã NotebookLM trả về: thay cả bài hoặc gộp với bản đang có (giữ hình, mục cũ), xem trước rồi mới lưu">📥 Dán bản NotebookLM</button>' : ""}
         <label class="btn">🖼 Tải ảnh<input id="eImg" type="file" accept="image/*" hidden></label>
         <button class="btn ghost" id="eView">Xem trên web</button>
         <span class="muted sm" id="eStat"></span></div>
@@ -574,7 +574,7 @@
     ta.oninput = () => { clearTimeout(timer); timer = setTimeout(preview, 600); dirty = true; eStat.textContent = "Chưa lưu"; };
     ta.onpaste = e => { const t = e.clipboardData?.getData("text/plain"); if (!t || LX.clean(t) === t.replace(/\r\n?/g, "\n")) return; e.preventDefault(); document.execCommand("insertText", false, LX.clean(t)) || ta.setRangeText(LX.clean(t), ta.selectionStart, ta.selectionEnd, "end"); ta.oninput(); };
     ta.onkeydown = e => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); save(); } if (e.key === "Tab") { e.preventDefault(); ta.setRangeText("\t", ta.selectionStart, ta.selectionEnd, "end"); } };
-    eSave.onclick = save; eGem.onclick = geminiFix; document.getElementById("eLtP")?.addEventListener("click", () => window.LHM.ltPromptDlg(A.S.manifest.files.find(x => x.path === p) || A.describe(p))); if (document.getElementById("eAI")) eAI.onclick = () => document.getElementById("aAI").scrollIntoView({ behavior: "smooth" }); eImg.onchange = upload;
+    eSave.onclick = save; eGem.onclick = geminiFix; document.getElementById("eLtP")?.addEventListener("click", () => window.LHM.ltPromptDlg(A.S.manifest.files.find(x => x.path === p) || A.describe(p))); document.getElementById("eLtN")?.addEventListener("click", ltNewDlg); if (document.getElementById("eAI")) eAI.onclick = () => document.getElementById("aAI").scrollIntoView({ behavior: "smooth" }); eImg.onchange = upload;
     eView.onclick = () => { const f = A.S.manifest.files.find(x => x.path === p); if (f) location.hash = "#/f/" + f.id; else A.toast("Lưu xong, tải lại trang để xem."); };
     preview();
   }
@@ -719,6 +719,39 @@ Giữ nguyên các mục và các khung của web (không đổi tên, không g�
 - Công thức trong $...$, \\[ \\] hoặc \\begin{equation} … \\end{equation}; số thập phân dùng {,} như $0{,}5$; đơn vị \\mathrm{...} cách số bằng \\ ; độ C viết ^\\circ\\mathrm{C}.
 - Danh sách dùng itemize/enumerate, không đánh số tay, không \\textbf.
 Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
+
+  /* Dán bản lý thuyết NotebookLM vào trang đã có: thay hẳn / gộp (máy) / gộp bằng AI. Chỉ đổi khung sửa, ADMIN xem trước rồi bấm 💾 mới lưu. */
+  const MERGE_SYS = `Bạn gộp hai bản LaTeX phần lý thuyết của cùng một bài học cho trang web dạy học.
+BẢN MỚI (soạn từ SGK) là bản chính: giữ nguyên thứ tự mục, giữ NGUYÊN VĂN nội dung các khung \\begin{dl}, các hoạt động, luyện tập.
+Từ BẢN CŨ chỉ lấy thêm những gì bản mới không có: hình (chép nguyên mã \\begin{tikzpicture}…, \\includegraphics…, đặt vào đúng chỗ ghi (Xem Hình … SGK) hoặc đúng mục của nó), các ý, mục, ví dụ, bảng, liên kết \\href mà bản mới chưa có (đặt đúng mục). Không lặp lại ý đã có. Giữ các dòng chú thích % ở đầu bản cũ.
+Mẫu của web: \\subsection, \\subsubsection, \\paragraph; khung hoatdong{tên} và lt có \\loigiai{…}; dl là khung vàng SGK; kienthuc, chuy, vidumau, emdahoc, emcothe, emcobiet; \\haicotchay{chữ}{hình}; công thức $...$, \\[ \\], equation; số thập phân {,}; đơn vị \\mathrm{...}.
+Trả về TOÀN BỘ bài đã gộp trong một khối \`\`\`latex … \`\`\`, ngoài khối đó không viết gì.`;
+  function ltNewDlg() {
+    const ta = document.getElementById("eTxt"), st = document.getElementById("eStat"), d = document.createElement("dialog");
+    d.style.cssText = "border:0;border-radius:14px;padding:16px;width:min(820px,96vw);max-height:94dvh";
+    d.innerHTML = `<h3 style="margin:0 0 6px">📥 Dán bản lý thuyết NotebookLM</h3><p class="muted sm" style="margin:0 0 8px">Kết quả đưa vào khung sửa để thầy xem trước, chưa lưu lên web. Không vừa ý thì bấm Ctrl+Z hoặc mở lại tệp.</p>
+      <textarea rows="12" style="width:100%;font:13px/1.5 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:8px 10px" placeholder="Dán mã LaTeX NotebookLM trả về vào đây"></textarea>
+      <div style="display:grid;gap:6px;margin:10px 0"><label><input type="radio" name="ltm" value="gop" checked> <b>Gộp</b>: mục mới thay mục cùng tên; mục cũ bản mới không có, hình cũ (TikZ, ảnh) được giữ lại đúng chỗ</label><label><input type="radio" name="ltm" value="ai"> <b>Gộp bằng AI</b>: AI ghép ý, hình, ví dụ của bản cũ vào bản mới (chậm hơn, cần khóa AI)</label><label><input type="radio" name="ltm" value="thay"> <b>Thay hẳn</b> bằng bản mới (chỉ giữ dòng chú thích đầu tệp)</label></div>
+      <div class="row wrap" style="gap:8px"><button type="button" class="btn primary" data-o="go">Đưa vào khung sửa</button><button type="button" class="btn ghost" data-o="x">Đóng</button><span class="muted sm" data-o="st"></span></div>`;
+    const inp = d.querySelector("textarea"), say = t => { d.querySelector('[data-o="st"]').textContent = t; };
+    d.onclose = () => d.remove(); document.body.append(d); d.showModal(); inp.focus();
+    d.onclick = async e => { const o = e.target.closest("button[data-o]")?.dataset.o; if (o === "x") return d.close(); if (o !== "go") return;
+      const nw = inp.value.trim(), mode = d.querySelector('input[name="ltm"]:checked').value; if (!nw) return say("Chưa dán mã.");
+      if (!LX.isTheory(nw) && !confirm("Đoạn dán không giống tài liệu lý thuyết (không thấy mục, khung hoạt động, dl…). Vẫn đưa vào?")) return;
+      let text, msg; const old = ta.value;
+      try {
+        if (mode === "ai") { e.target.disabled = true; say("🤖 AI đang gộp… (có thể mất 1–2 phút)");
+          const r = await askAI(MERGE_SYS, [{ role: "user", parts: [{ text: "BẢN CŨ (đang có trên web):\n```latex\n" + old + "\n```\n\nBẢN MỚI (NotebookLM, soạn từ SGK):\n```latex\n" + LX.tidyTex(nw) + "\n```" }] }], "auto");
+          const c = /```(?:latex|tex)?[ \t]*\n?([\s\S]*?)(?:```|$)/i.exec(r.text); text = LX.tidyTex(c ? c[1] : r.text); if (!LX.isTheory(text)) throw Error("AI trả về không đúng mẫu lý thuyết. Thử lại hoặc chọn Gộp.");
+          if (r.cut) throw Error("AI dừng giữa chừng vì bài quá dài. Thầy chọn Gộp (không dùng AI).");
+          const lostF = (old.match(/\\begin\{tikzpicture\}|\\includegraphics/g) || []).length - (text.match(/\\begin\{tikzpicture\}|\\includegraphics/g) || []).length;
+          msg = `AI đã gộp${r.by ? " (" + r.by + ")" : ""}.${lostF > 0 ? ` ⚠️ Bản gộp ít hơn bản cũ ${lostF} hình, thầy xem lại.` : ""}`;
+        } else { const r = LX.ltMerge(old, nw, mode), I = r.info; text = r.text;
+          msg = mode === "thay" ? `Đã thay bằng bản mới (${I.sec} mục).` : `Đã gộp: ${I.sec} mục mới${I.figs ? `, giữ ${I.figs} hình cũ` : ""}${I.kept.length ? `, giữ ${I.kept.length} mục cũ (${I.kept.slice(0, 4).join("; ")}${I.kept.length > 4 ? "…" : ""})` : ""}.`; }
+      } catch (er) { e.target.disabled = false; return say("⚠️ " + er.message); }
+      d.close(); ta.focus(); ta.setSelectionRange(0, ta.value.length); document.execCommand("insertText", false, text) || (ta.value = text); dirty = true; preview();
+      st.textContent = "✅ " + msg + " Chưa lưu: xem trước bên phải rồi bấm 💾 Lưu lên GitHub (Ctrl+Z để hoàn tác)."; ta.scrollTop = 0; };
+  }
 
   async function geminiFix() {
     const key = get(K.gm); if (!key) return A.toast("Cần khóa Gemini trong Cài đặt.");

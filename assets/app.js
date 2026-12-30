@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["252", "30/12/2026", ["ADMIN: khung sửa trang lý thuyết có nút 📥 Dán bản NotebookLM: thay cả bài, hoặc gộp với bản đang có (giữ hình TikZ, ảnh và các mục bản mới không có), hoặc nhờ AI gộp; xem trước rồi mới lưu"]],
     ["251", "30/12/2026", ["Trang lý thuyết: định nghĩa, định luật, kết luận chép từ SGK hiện trong khung vàng như sách; khung Luyện tập, Hoạt động hiện rõ; gợi ý trả lời của hoạt động, luyện tập nằm trong nút 💡 Gợi ý trả lời bấm để mở; công thức đánh số không còn lỗi \\label", "ADMIN: dán hoặc gửi tài liệu lý thuyết vào Trợ lý soạn đề, nút Chuẩn hóa bằng Gemini: AI giữ nguyên các mục, khung hoạt động, luyện tập, em đã học… thay vì biến thành câu hỏi; có nút Dùng nguyên đoạn để đưa thẳng vào bài không qua AI", "ADMIN: trang lý thuyết và khung sửa tệp lt.tex có nút 📒 Prompt NotebookLM, tạo sẵn lệnh soạn lại lý thuyết bài đang mở từ SGK, chép sẵn để dán"]],
     ["250", "30/12/2026", ["Trang luyện đề có khung ⚙ Tuỳ chọn luyện tập (bấm để mở): trộn thứ tự câu hỏi, trộn phương án phần 1, ẩn các câu đã làm đúng, nút Làm lại câu chưa đúng (câu đã đúng vẫn giữ) và Làm lại từ đầu"]],
     ["247", "29/12/2026", ["💬 Trợ lý: nút mở bài trong câu trả lời luôn đúng bài (trước đây có lúc mở nhầm môn), gợi ý câu hỏi tiếp không còn hiện mã lạ"]],
@@ -486,7 +487,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=63"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=64"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -3537,7 +3538,7 @@ Quy tắc:
   }
   function ltPromptDlg(f) {
     const t = ltPrompt(f), d = document.createElement("dialog"); d.className = "ltPr";
-    d.innerHTML = `<h3 style="margin:0 0 6px">📒 Prompt soạn lý thuyết cho NotebookLM</h3><p class="muted sm" style="margin:0 0 8px">Mở NotebookLM, tải SGK của bài lên làm nguồn, dán prompt này vào ô chat. Có mã LaTeX thì bấm ✏️ Sửa cả tệp, dán vào rồi lưu.</p><textarea readonly rows="16" style="width:100%;font:13px/1.5 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:8px 10px">${esc(t)}</textarea><div class="row wrap" style="margin-top:10px;gap:8px"><button type="button" class="btn primary" data-o="go">🔗 Chép và mở NotebookLM</button><button type="button" class="btn" data-o="cp">📋 Chép prompt</button><button type="button" class="btn ghost" data-o="x">Đóng</button></div>`;
+    d.innerHTML = `<h3 style="margin:0 0 6px">📒 Prompt soạn lý thuyết cho NotebookLM</h3><p class="muted sm" style="margin:0 0 8px">Mở NotebookLM, tải SGK của bài lên làm nguồn, dán prompt này vào ô chat. NotebookLM trả mã LaTeX thì bấm ✏️ Mở khung sửa, chọn 📥 Dán bản NotebookLM để thay hoặc gộp với bản đang có, xem trước rồi lưu.</p><textarea readonly rows="16" style="width:100%;font:13px/1.5 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:8px 10px">${esc(t)}</textarea><div class="row wrap" style="margin-top:10px;gap:8px"><button type="button" class="btn primary" data-o="go">🔗 Chép và mở NotebookLM</button><button type="button" class="btn" data-o="cp">📋 Chép prompt</button>${f.path && !location.hash.startsWith("#/admin") ? `<a class="btn" href="#/admin?p=${encodeURIComponent(f.path)}" data-o="x">✏️ Mở khung sửa</a>` : ""}<button type="button" class="btn ghost" data-o="x">Đóng</button></div>`;
     d.style.cssText = "border:0;border-radius:14px;padding:16px;width:min(760px,96vw);max-height:94dvh";
     const cp = () => copyText(t).then(() => toast("Đã chép prompt."), () => { d.querySelector("textarea").select(); toast("Máy chặn sao chép: bôi đen rồi Ctrl+C."); });
     d.onclick = e => { const o = e.target.closest("[data-o]")?.dataset.o; if (o === "go") { cp(); window.open("https://notebooklm.google.com/", "_blank", "noopener"); } else if (o === "cp") cp(); else if (o === "x") d.close(); };

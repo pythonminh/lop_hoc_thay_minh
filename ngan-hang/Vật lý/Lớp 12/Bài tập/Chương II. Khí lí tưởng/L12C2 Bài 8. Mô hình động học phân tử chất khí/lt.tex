@@ -3,72 +3,167 @@
 % Chương: Chương II. Khí lí tưởng
 % Bài: L12C2 Bài 8. Mô hình động học phân tử chất khí
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: thầy Minh gửi, soạn theo SGK Kết nối tri thức (30/12/2026)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Chuyển động Brown}
-
-\begin{kienthuc}
-\textbf{Chuyển động Brown} là chuyển động hỗn loạn, không ngừng, có quỹ đạo gấp khúc của các hạt rất nhỏ (hạt phấn hoa, hạt khói) lơ lửng trong chất lỏng hoặc chất khí. Nguyên nhân là các phân tử chuyển động hỗn loạn va chạm vào hạt từ mọi phía không cân bằng nhau.
-\end{kienthuc}
-
-\begin{chuy}
-Hạt phấn hoa, hạt khói không phải là phân tử. Chuyển động Brown là bằng chứng \textbf{gián tiếp} cho thấy phân tử chuyển động hỗn loạn. Nhiệt độ càng cao thì chuyển động Brown càng nhanh.
-\end{chuy}
-
-\subsubsection{2. Thuyết động học phân tử chất khí}
-
-\begin{kienthuc}
+\begin{hoatdong}{Khởi động}
+	Khi học môn Khoa học tự nhiên ở lớp 6, các em đã biết một số tính chất đặc biệt của chất ở thể khí so với chất ở thể lỏng và thể rắn. Tại sao chất ở thể khí lại có một số tính chất vật lí khác chính chất đó ở các thể khác?
+	\par
+	\loigiai{
+		Chất ở thể khí có một số tính chất vật lí khác biệt so với thể lỏng và thể rắn do cấu trúc vi mô quyết định:
+		\begin{itemize}
+			\item Lực liên kết giữa các phân tử khí rất yếu, gần như không đáng kể, làm cho các phân tử khí có thể tự do tách xa nhau dãn nở chiếm toàn bộ không gian bình chứa.
+			\item Khoảng cách trung bình giữa các phân tử khí rất lớn so với kích thước của chúng, do đó chất khí có khoảng trống lớn và cực kì dễ bị nén.
+			\item Các phân tử khí chuyển động hoàn toàn hỗn loạn và không ngừng về mọi hướng, dẫn đến các hiện tượng tự khuếch tán nhanh chóng.
+		\end{itemize}
+	}
+\end{hoatdong}
+\subsubsection{Chuyển động và tương tác của các phân tử chất khí}
+\paragraph{Chuyển động Brown trong chất khí}
 \begin{itemize}
-\item Chất khí được cấu tạo từ các phân tử có kích thước rất nhỏ so với khoảng cách giữa chúng.
-\item Các phân tử khí chuyển động hỗn loạn không ngừng. Chuyển động này càng nhanh thì nhiệt độ của khí càng cao.
-\item Khi chuyển động, các phân tử va chạm với nhau và với thành bình. Va chạm với thành bình gây ra \textbf{áp suất} của khí.
+	\item Chuyển động Brown là chuyển động hỗn loạn, không ngừng của các hạt rất nhỏ (như hạt bụi, hạt khói) lơ lửng trong chất lỏng hoặc chất khí dưới tác dụng của sự va chạm từ các phân tử chất lỏng hoặc chất khí đó.
+	\item Quỹ đạo chuyển động của các hạt này là một đường gấp khúc bất kì không theo một quy luật hình học xác định nào.
+	\item Chuyển động Brown là bằng chứng thực nghiệm rõ ràng nhất chứng tỏ các phân tử khí luôn chuyển động hỗn loạn, không ngừng.
+	\item Nhiệt độ của chất khí càng cao thì tốc độ chuyển động nhiệt của các phân tử khí càng lớn, làm cho các hạt lơ lửng bị va chạm mạnh hơn và chuyển động hỗn loạn càng nhanh.
+	\item Khi đó tốc độ trung bình của các phân tử khí được xác định bằng công thức:
+	\begin{equation}
+		\overline{v} = \dfrac{v_1 + v_2 + \dots + v_n}{n}
+		\label{eq:average_speed}
+	\end{equation}
 \end{itemize}
-\end{kienthuc}
-
-\subsubsection{3. Khí lí tưởng}
-
-\begin{kienthuc}
-\textbf{Khí lí tưởng} là mô hình khí trong đó:
+\begin{hoatdong}{Hoạt động trang 34}
+	\begin{enumerate}
+		\item Dựa vào Hình 8.1, hãy mô tả thí nghiệm dùng để quan sát chuyển động Brown trong không khí.
+		\item Hãy dựa vào quỹ đạo chuyển động của hạt khói trong không khí (Hình 8.2) để chứng tỏ rằng các phân tử không khí chuyển động hỗn loạn, không ngừng.
+		\item Khi quan sát tia nắng mặt trời chiếu qua cửa sổ vào trong phòng, ta có thế thấy các hạt bụi trong ánh nắng chuyển động không ngừng. Chuyển động này có phải là chuyển động Brown không? Tại sao?
+	\end{enumerate}
+	\par
+	\loigiai{
+		\begin{enumerate}
+			\item Thí nghiệm dùng kính hiển vi để quan sát các hạt khói được đựng trong một buồng thủy tinh nhỏ kín chứa đầy khói nhang. Khi chiếu một chùm sáng mạnh đi ngang qua buồng thủy tinh, các hạt khói phản xạ ánh sáng yếu và hiện lên dưới thị kính của kính hiển vi như những điểm sáng nhỏ lấp lánh chuyển động ziczac hỗn loạn liên tục.
+			\item Hạt khói có kích thước lớn hơn nhiều lần phân tử khí nhưng vẫn chuyển động hỗn loạn ziczac. Điều này chứng tỏ hạt khói liên tục bị va chạm từ nhiều phía bởi các phân tử không khí chuyển động hỗn loạn không ngừng. Do lực va chạm tác dụng lên các mặt của hạt khói từ các phía không cân bằng nhau nên làm cho hạt khói bị đẩy lệch hướng liên tục, tạo nên quỹ đạo ziczac.
+			\item Chuyển động của các hạt bụi mà ta nhìn thấy trực tiếp bằng mắt thường trong tia nắng Mặt Trời chiếu qua khe cửa không phải là chuyển động Brown. Nguyên nhân là các hạt bụi này có kích thước rất lớn, chuyển động không ngừng của chúng chủ yếu do các dòng không khí đối lưu trong phòng hoặc các luồng gió nhẹ di chuyển lôi kéo đi, chứ không phải do va chạm vi mô từ các phân tử không khí.
+		\end{enumerate}
+	}
+\end{hoatdong}
+\paragraph{Tương tác giữa các phân tử khí}
 \begin{itemize}
-\item Các phân tử được coi là \textbf{chất điểm}, bỏ qua thể tích riêng của chúng.
-\item Các phân tử chỉ tương tác với nhau khi va chạm; giữa hai va chạm chúng chuyển động thẳng đều.
-\item Va chạm giữa các phân tử với nhau và với thành bình là va chạm đàn hồi.
+	\item Giữa các phân tử khí luôn tồn tại lực tương tác phân tử bao gồm cả lực hút và lực đẩy, gọi chung là lực liên kết phân tử.
+	\item Khoảng cách giữa các phân tử ở thể khí rất lớn so với ở thể lỏng và thể rắn, làm cho lực liên kết giữa các phân tử ở thể khí cực kì yếu, hầu như có thể bỏ qua khi các phân tử không va chạm trực tiếp với nhau.
 \end{itemize}
-\end{kienthuc}
-
-\begin{chuy}
-Khí thực ở nhiệt độ và áp suất thông thường có tính chất gần giống khí lí tưởng.
-\end{chuy}
-
-\subsubsection{4. Lượng chất}
-
-\begin{kienthuc}
-Một mol chất chứa $N_A\approx6{,}02\cdot10^{23}$ phân tử (số Avogadro):
-\[n=\dfrac mM=\dfrac{N}{N_A},\]
-với $M$ là khối lượng mol của chất.
-\end{kienthuc}
-
-\begin{vidumau}
-\textbf{Ví dụ 1.} Tính số phân tử có trong $8{,}0\ \mathrm{g}$ khí oxygen, $M=32\ \mathrm{g/mol}$.
-
-\textit{Lời giải.} $n=\dfrac{8{,}0}{32}=0{,}25\ \mathrm{mol}$. $N=nN_A=0{,}25\cdot6{,}02\cdot10^{23}\approx1{,}5\cdot10^{23}$ phân tử.
-\end{vidumau}
-
+\begin{hoatdong}{Hoạt động 1 trang 35}
+	\begin{enumerate}
+		\item Hãy nêu các hiện tượng thực tế chứng tỏ lực liên kết giữa các phân tử ở thể khí rất yếu so với ở thể lỏng và thể rắn.
+		\item Hãy dựa vào khối lượng riêng ở cùng điều kiện nhiệt độ và áp suất của cùng một chất ở các thể khác nhau để chứng tỏ khoảng cách giữa các phân tử ở thể khí rất lớn so với ở thể lỏng và thể rắn.
+	\end{enumerate}
+	\par
+	\loigiai{
+		\begin{enumerate}
+			\item Các hiện tượng thực tế chứng tỏ lực liên kết giữa các phân tử khí rất yếu:
+			\begin{itemize}
+				\item Chất khí không có hình dạng hay thể tích xác định mà luôn dãn nở tự do để chiếm đầy toàn bộ dung tích bình chứa.
+				\item Ta có thể dễ dàng nén ép hoặc thay đổi thể tích của một lượng khí xác định bằng tay, trong khi việc nén chất lỏng hay chất rắn là cực kì khó khăn.
+				\item Các chất khí khác nhau tự động khuếch tán và trộn lẫn vào nhau rất nhanh ngay khi được tiếp xúc chung một không gian.
+			\end{itemize}
+			\item Ở cùng điều kiện áp suất và nhiệt độ tiêu chuẩn, khối lượng riêng của hơi nước chỉ khoảng $0{,}6\ \mathrm{kg/m^3}$, nhỏ hơn khoảng $1600\ \text{lần}$ so với khối lượng riêng của nước lỏng ($1000\ \mathrm{kg/m^3}$) và nước đá ($917\ \mathrm{kg/m^3}$). Vì khối lượng riêng tỉ lệ nghịch với thể tích trung bình của một lượng chất xác định, khối lượng riêng của chất khí nhỏ hơn rất nhiều chứng tỏ thể tích của khí lớn hơn hàng nghìn lần, kéo theo khoảng cách trung bình giữa các phân tử khí lớn hơn rất nhiều so với ở thể lỏng và thể rắn.
+		\end{enumerate}
+	}
+\end{hoatdong}
+\subsubsection{Mô hình động học phân tử chất khí}
+\begin{dl}
+	Mô hình động học phân tử chất khí (thuyết động học phân tử chất khí) bao gồm ba nội dung chính sau:
+	\begin{itemize}
+		\item Chất khí được cấu tạo từ các phân tử có kích thước rất nhỏ so với khoảng cách giữa chúng. Lực liên kết giữa các phân tử khí là rất yếu so với ở thể lỏng và thể rắn.
+		\item Các phân tử khí chuyển động hỗn loạn, không ngừng. Chuyển động này càng nhanh thì nhiệt độ của chất khí càng cao.
+		\item Khi chuyển động hỗn loạn, các phân tử khí va chạm với nhau và va chạm với thành bình chứa. Khi va chạm với thành bình, các phân tử khí tác dụng lực và gây ra áp suất lên thành bình chứa.
+	\end{itemize}
+\end{dl}
+\begin{hoatdong}{Hoạt động 2 trang 35}
+	Hãy điền các thông tin thích hợp để hoàn thành Bảng 8.1 mô tả cơ sở thực tế và thí nghiệm cho các giả thuyết của mô hình động học phân tử chất khí.
+	\par
+	\loigiai{
+		Các thí nghiệm và hiện tượng thực tế tương ứng với từng giả thuyết:
+		\begin{itemize}
+			\item Với giả thuyết "Các phân tử khí chuyển động hỗn loạn, không ngừng": Cơ sở thực nghiệm là chuyển động Brown của hạt khói lơ lửng trong không khí và hiện tượng khuếch tán của các chất khí.
+			\item Với giả thuyết "Kích thước các phân tử khí rất nhỏ so với khoảng cách giữa chúng": Cơ sở thực tế là chất khí rất dễ nén và khối lượng riêng của khí nhỏ hơn hàng nghìn lần so với chất lỏng hay chất rắn.
+			\item Với giả thuyết "Khi chuyển động các phân tử khí va chạm thành bình gây ra áp suất": Cơ sở thực tế là hiện tượng quả bóng bay được bơm hơi căng phồng cứng, lốp xe căng hơi nâng đỡ tải trọng, hoặc khi dùng tay ấn pít-tông của ống tiêm bịt kín đầu ta cảm nhận thấy lực cản của khí nén tác dụng ngược lên tay.
+		\end{itemize}
+	}
+\end{hoatdong}
+\subsubsection{Khí lí tưởng}
+\begin{dl}
+	Khí lí tưởng là một mô hình chất khí lí tưởng hóa được xây dựng trên hai giả thuyết cơ bản:
+	\begin{itemize}
+		\item Các phân tử khí được coi là các chất điểm (bỏ qua kích thước và thể tích riêng của chúng) và không tương tác với nhau khi chưa va chạm.
+		\item Các phân tử khí tương tác khi va chạm trực tiếp với nhau và va chạm với thành bình chứa. Các va chạm này được coi là va chạm hoàn toàn đàn hồi.
+	\end{itemize}
+\end{dl}
+\haicotchay{
+	\centering
+	\resizebox{\linewidth}{!}{%
+		\begin{tikzpicture}[scale=1]
+			\draw[thick, black] (0,0) rectangle (4,4);
+			\node[above] at (2,4) {Thành bình chứa khí};
+			\draw[fill=blue!50] (0.8,0.8) circle (0.1) node(m1){};
+			\draw[->, >=stealth, red, thick] (0.8,0.8) -- (1.5,1.2);
+			\draw[fill=blue!50] (2.2,1.2) circle (0.1) node(m2){};
+			\draw[->, >=stealth, red, thick] (2.2,1.2) -- (2.8,0.5);
+			\draw[fill=blue!50] (1.5,2.8) circle (0.1) node(m3){};
+			\draw[->, >=stealth, red, thick] (1.5,2.8) -- (0.5,3.2);
+			\draw[fill=blue!50] (3.2,3.2) circle (0.1) node(m4){};
+			\draw[->, >=stealth, red, thick] (3.2,3.2) -- (3.2,2.0);
+			\draw[fill=blue!50] (3.5,0.8) circle (0.1) node(m5){};
+			\draw[->, >=stealth, red, thick] (3.5,0.8) -- (3.98,0.8) node[right, red]{Va chạm};
+			\draw[fill=blue!50] (0.5,1.8) circle (0.1) node(m6){};
+			\draw[->, >=stealth, red, thick] (0.5,1.8) -- (0.02,1.5) node[left, red]{Va chạm};
+		\end{tikzpicture}%
+	}
+}{
+	\begin{itemize}
+		\item Các phân tử khí lí tưởng tự do chuyển động thẳng đều và chỉ thay đổi hướng chuyển động khi va chạm với phân tử khác hoặc với thành bình.
+		\item Khi va chạm với thành bình, các phân tử khí truyền động lượng và tác dụng lực vuông góc lên bề mặt thành bình, sinh ra áp suất đều đặn lên toàn bộ thành bình chứa.
+	\end{itemize}
+}
+\begin{hoatdong}{Hoạt động trang 36}
+	Hãy dùng mô hình động học phân tử chất khí để chứng tỏ với một khối lượng khí xác định thì nếu giảm thể tích của bình chứa và giữ nguyên nhiệt độ khí thì áp suất của khí tác dụng lên thành bình tăng. Hãy tìm ví dụ trong thực tế để minh hoạ cho tính chất trên của chất khí.
+	\par
+	\loigiai{
+		\begin{itemize}
+			\item Chứng minh bằng mô hình động học phân tử:
+			Đối với một lượng khí xác định, khi ta giảm thể tích của bình chứa nhưng giữ nguyên nhiệt độ của khối khí (động năng chuyển động trung bình của các phân tử khí không đổi), mật độ phân tử khí (số phân tử trên một đơn vị thể tích) sẽ tăng lên đáng kể. Do mật độ tăng, số lần va chạm của các phân tử khí lên một đơn vị diện tích thành bình chứa trong một đơn vị thời gian tăng lên rất nhiều. Vì áp suất là độ lớn của áp lực do khí tác dụng lên một đơn vị diện tích, sự gia tăng dồn dập các va chạm này trực tiếp làm cho lực tác dụng lên thành bình tăng, dẫn đến áp suất khí tăng lên.
+			\item Ví dụ thực tế:
+			Khi ta sử dụng ống bơm hơi xe đạp, lúc ấn pit-tông từ từ xuống để nén không khí bên trong thân bơm, thể tích chứa khí bị thu hẹp dần làm áp suất khí bên trong tăng vọt, ta cảm nhận thấy lực cản đẩy ngược lại tay ngày càng mạnh.
+		\end{itemize}
+	}
+\end{hoatdong}
+\begin{lt}
+	Tại sao khi nhiệt độ của một lượng khí xác định trong bình kín tăng lên thì áp suất của khí tác dụng lên thành bình lại tăng lên đáng kể? Hãy dùng thuyết động học phân tử chất khí để giải thích hiện tượng này.
+	\par
+	\loigiai{
+		Khi nhiệt độ của chất khí tăng lên trong một bình kín có thể tích không đổi:
+		\begin{itemize}
+			\item Tốc độ chuyển động nhiệt trung bình của các phân tử khí tăng lên mạnh mẽ theo nhiệt độ tuyệt đối.
+			\item Do chuyển động nhanh hơn, các phân tử khí va chạm vào thành bình chứa với lực va chạm mạnh hơn và tần suất va chạm (số lần va chạm trong một đơn vị thời gian) lớn hơn rất nhiều.
+			\item Sự gia tăng cả về lực va chạm và tần suất va chạm này trực tiếp làm tăng áp lực tổng cộng lên một đơn vị diện tích thành bình, khiến áp suất khí tăng lên đáng kể.
+		\end{itemize}
+	}
+\end{lt}
 \begin{emdahoc}
-\begin{itemize}
-\item Chuyển động Brown chứng tỏ các phân tử chuyển động hỗn loạn không ngừng.
-\item Nội dung thuyết động học phân tử chất khí và mô hình khí lí tưởng.
-\end{itemize}
+	\begin{itemize}
+		\item Thuyết động học phân tử chất khí mô tả cấu tạo vi mô của chất khí, chuyển động hỗn loạn không ngừng phụ thuộc nhiệt độ và cơ chế sinh ra áp suất do va chạm của các phân tử lên thành bình chứa.
+		\item Mô hình khí lí tưởng bỏ qua kích thước phân tử khí, bỏ qua tương tác khi chưa va chạm và coi va chạm giữa các phân tử khí với nhau và với thành bình là va chạm hoàn toàn đàn hồi.
+	\end{itemize}
 \end{emdahoc}
-
 \begin{emcothe}
-\begin{itemize}
-\item Giải thích vì sao chất khí luôn chiếm toàn bộ thể tích bình chứa, dễ nén.
-\item Giải thích vì sao mùi nước hoa lan khắp phòng.
-\end{itemize}
+	\begin{itemize}
+		\item Dùng thuyết động học phân tử chất khí để giải thích khoa học được các hiện tượng thực tế liên quan đến tính chất của chất khí (như tính dãn nở chiếm đầy bình chứa, tính truyền áp suất theo mọi hướng).
+		\item Giải thích và biện luận được định tính sự phụ thuộc của áp suất khí vào thể tích bình chứa và nhiệt độ của khối khí.
+	\end{itemize}
 \end{emcothe}
+\begin{emcobiet}
+	Mô hình động học phân tử chất khí đã thuyết phục thành công giới khoa học về sự tồn tại thực tế của các phân tử trước khi loài người chế tạo ra các kính hiển vi điện tử có thể quan sát trực tiếp chúng. Mặc dù vậy, mô hình động học phân tử chất khí lí tưởng vẫn chỉ là một mô hình gần đúng và cần phải được bổ sung, điều chỉnh ở các điều kiện đặc biệt như khi chất khí ở gần nhiệt độ ngưng tụ. Lý do là vì ở gần nhiệt độ ngưng tụ, các phân tử chất khí chuyển động chậm lại và khoảng cách giữa chúng thu hẹp, khiến chúng có xu hướng hút nhau liên kết chặt chẽ để chuẩn bị chuyển sang thể lỏng, làm cho giả thuyết không tương tác khi chưa va chạm không còn chính xác hoàn toàn.
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}

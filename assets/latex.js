@@ -360,5 +360,49 @@
   }
   // tài liệu lý thuyết (không có câu \begin{ex}, \begin{bt}): hoạt động, ghi nhớ, luyện tập, em đã học…
   const isTheory = t => !/\\begin\{(ex|bt)\}/.test(t) && /\\begin\{(hoatdong|dl|lt|kienthuc|dinhnghia|dinhli|congthuc|tinhchat|chuy|vidumau|phuongphap|emdahoc|emcothe|emcobiet|khungvang)\}|\\(haicotchay|immini|paragraph|(sub)*section)\b/.test(t);
-  global.LX = { parseDoc, parseQuestion, render, stripComments, esc, clean, isTheory };
+  /* ---------- trang lý thuyết: đưa bản soạn mới (NotebookLM…) vào trang đã có ----------
+     mode "thay": thay cả bài (giữ dòng chú thích đầu tệp và \subsection đầu);
+     mode "gop": mục mới thay mục cùng tên, mục cũ không có trong bản mới giữ lại đúng chỗ, hình cũ (TikZ, ảnh) đặt vào chỗ (Xem Hình … SGK) hoặc cuối mục khi mục mới chưa có hình. */
+  function tidyTex(t) {
+    t = clean(t).replace(/^\s*```[a-z]*[ \t]*\n?/i, "").replace(/\n?```\s*$/, "");
+    const b = /\\begin\{document\}([\s\S]*?)(?:\\end\{document\}|$)/.exec(t); if (b) t = b[1];
+    return t.replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+  }
+  const FIG_RE = /\\begin\{(tikzpicture|circuitikz)\}|\\includegraphics/;
+  function ltSplit(t) { // [đầu bài, [{title, head, body}]] theo \subsubsection
+    const re = /^[ \t]*\\subsubsection\*?\s*\{/gm, at = []; let m; while ((m = re.exec(t))) at.push(m.index);
+    const secs = at.map((a, k) => { const g = group(t, t.indexOf("{", a)), e = k + 1 < at.length ? at[k + 1] : t.length; return { title: g ? g[0] : "", head: t.slice(a, g ? g[1] : a), body: t.slice(g ? g[1] : a, e) }; });
+    return [at.length ? t.slice(0, at[0]) : t, secs];
+  }
+  const ltKey = x => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/\\[a-z]+/g, " ").replace(/^\s*([ivx]+|\d+)[.)]\s*/, "").replace(/[^a-z0-9]+/g, " ").trim();
+  function ltSame(a, b) { a = ltKey(a); b = ltKey(b); if (!a || !b) return false; if (a === b || a.includes(b) || b.includes(a)) return true; const A = new Set(a.split(" ")), B = new Set(b.split(" ")); let n = 0; for (const w of A) if (B.has(w)) n++; return n / (A.size + B.size - n) >= .5; }
+  function ltFigs(t) { // các hình trong một đoạn: TikZ, ảnh (lấy riêng cột hình của \haicotchay)
+    const out = []; let i = 0; const re = /\\(haicotchay|immini|kienthuccot)(?![a-zA-Z])|\\begin\{(center|cachinh|figure|tikzpicture|circuitikz)\}|\\includegraphics/g; let m;
+    while ((re.lastIndex = i, m = re.exec(t))) {
+      if (m[1]) { const a = group(t, m.index + m[0].length), b = a && group(t, a[1]); if (!b) { i = m.index + m[0].length; continue; } for (const x of [a[0], b[0]]) if (FIG_RE.test(x)) out.push(/\\centering|\\begin\{center\}/.test(x) ? x.trim() : "\\begin{center}\n" + x.trim() + "\n\\end{center}"); i = b[1]; continue; }
+      if (m[2]) { const [, e] = findEnd(t, m.index + m[0].length, m[2]), blk = t.slice(m.index, e); if (FIG_RE.test(blk)) out.push(m[2] === "tikzpicture" || m[2] === "circuitikz" ? "\\begin{center}\n" + blk + "\n\\end{center}" : blk); i = e; continue; }
+      let e = m.index + m[0].length; const o = opt(t, e); if (o) e = o[1]; const g = group(t, e); if (g) e = g[1]; out.push("\\begin{center}\n" + t.slice(m.index, e) + "\n\\end{center}"); i = e;
+    }
+    return out;
+  }
+  const EM_RE = /\\begin\{(emdahoc|emcothe|emcobiet)\}[\s\S]*?\\end\{\1\}\s*/g, XEM_RE = /\(?\s*Xem\s+H[iì]nh\b[^)\n]*\)?\.?/gi;
+  const addEnd = (body, x) => { const em = body.search(/\\begin\{(emdahoc|emcothe|emcobiet)\}/); return em < 0 ? body.replace(/\s*$/, "\n" + x + "\n") : body.slice(0, em).replace(/\s*$/, "\n" + x + "\n") + body.slice(em); }; // thêm vào cuối mục, trước Em đã học…
+  function ltMerge(oldT, newT, mode = "gop") {
+    oldT = clean(oldT); newT = tidyTex(newT);
+    const [oPre, oS] = ltSplit(oldT), [nPre0, nS] = ltSplit(newT), info = { sec: nS.length, kept: [], figs: 0, same: 0 };
+    const lead = (oPre.match(/^(?:[ \t]*%.*\n|\s*\n)*/) || [""])[0], sub = /\\subsection\*?\s*\{/.test(newT) ? "" : ((/^[ \t]*\\subsection\*?\s*\{[^\n]*\n?/m.exec(oPre) || [""])[0]);
+    if (mode !== "gop" || !nS.length) return { text: tidyTex(lead + sub + newT), info };
+    const hasEm = EM_RE.test(newT); EM_RE.lastIndex = 0; const strip = x => hasEm ? x.replace(EM_RE, "") : x;
+    const paras = nS.map(n => [...n.body.matchAll(/\\paragraph\*?\s*\{([^{}]*)\}/g)].map(x => x[1]));
+    const used = new Set(), match = oS.map(o => { let k = nS.findIndex((n, j) => !used.has(j) && ltSame(o.title, n.title)); if (k >= 0) used.add(k); else k = paras.findIndex(ps => ps.some(t => ltSame(o.title, t))); return k; }); // mục cũ trùng một \paragraph của bản mới cũng coi là đã có
+    const nBody = nS.map(n => n.body), after = nS.map(() => []), before = [];
+    oS.forEach((o, i) => { const k = match[i];
+      if (k < 0) { let p = i - 1; while (p >= 0 && match[p] < 0) p--; (p < 0 ? before : after[match[p]]).push(o.head + strip(o.body)); info.kept.push(o.title.trim()); return; }
+      info.same++; if (FIG_RE.test(nBody[k])) return; const f = ltFigs(o.body); if (!f.length) return; info.figs += f.length; let q = 0;
+      nBody[k] = nBody[k].replace(XEM_RE, x => q < f.length ? "\n" + f[q++] + "\n" : x); if (q < f.length) nBody[k] = addEnd(nBody[k], f.slice(q).join("\n")); });
+    let pre = nPre0.trim() ? nPre0 : strip(oPre.slice(lead.length).replace(/^[ \t]*\\subsection\*?\s*\{[^\n]*\n?/m, "")); 
+    const text = lead + sub + pre + (before.length ? "\n" + before.join("\n") : "") + nS.map((n, k) => n.head + (after[k].length ? addEnd(nBody[k], after[k].join("\n")) : nBody[k])).join("");
+    return { text: tidyTex(text), info };
+  }
+  global.LX = { parseDoc, parseQuestion, render, stripComments, esc, clean, isTheory, tidyTex, ltMerge };
 })(window);
