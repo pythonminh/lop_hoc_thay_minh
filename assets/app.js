@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["258", "30/12/2026", ["Công thức viết trong cặp ngoặc tròn có hai dấu gạch chéo (kiểu chép từ NotebookLM, ChatGPT, ví dụ F = BIL sin α) nay hiện đúng thành công thức. Khi dán vào trình soạn hoặc bấm Gộp, các công thức này tự đổi về dạng $ … $; công thức hiển thị đổi về dạng ngoặc vuông chuẩn. Dấu xuống dòng trong bảng không bị đụng."]],
     ["257", "30/12/2026", ["ADMIN: trang lý thuyết viết lại được từng mục. Bấm ✏️ Sửa · </> Mã ở mục, mở 📒 Viết lại mục bằng NotebookLM: có prompt riêng cho mục đó, dán câu trả lời rồi Gộp hoặc Thay mục, hình của mục được giữ nguyên, xem trước rồi mới lưu"]],
     ["256", "30/12/2026", ["ADMIN: prompt 📒 NotebookLM rút gọn còn khoảng 1 000 kí tự, dán vừa ô chat; không gửi kèm mã trang nữa (nút 💾 Tải mã trang để thêm làm nguồn khi cần). Hình của trang cũ do nút Gộp giữ lại, đặt vào đúng chỗ ghi (Xem Hình … SGK)"]],
     ["255", "30/12/2026", ["ADMIN: khung Gộp lý thuyết nhận ra khi dán nhầm prompt 📒 (chưa qua NotebookLM) và báo, không đưa vào trang; câu trả lời NotebookLM có lời giải thích kèm khối mã thì chỉ lấy phần mã"]],

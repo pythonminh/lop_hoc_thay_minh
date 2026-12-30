@@ -188,6 +188,10 @@
         while (j < s.length) { if (s[j] === "\\") { j += 2; continue; } if (s.startsWith(d, j)) break; j++; }
         out += mathSpan(s.slice(i + d.length, j), dbl); i = j + d.length; continue;
       }
+      if (c === "\\" && s[i + 1] === "\\" && (s[i + 2] === "(" || s[i + 2] === "[")) { // \\( … \\) và \\[ … \\] (NotebookLM, ChatGPT viết thừa gạch chéo) đọc như công thức
+        const cl = s[i + 2] === "(" ? "\\\\)" : "\\\\]", j = s.indexOf(cl, i + 3), body = j < 0 ? "" : s.slice(i + 3, j);
+        if (j > 0 && j - i < 1500 && !/\\\\[(\[]/.test(body) && (s[i + 2] === "(" ? (body.match(/\n/g) || []).length <= 2 : !/^\s*-?[\d.]+\s*(pt|em|ex|mm|cm|in|bp)\s*$/.test(body) && !(/&/.test(body) && !/\\begin\{/.test(body)))) { out += mathSpan(body, s[i + 2] === "["); i = j + 3; continue; }
+      }
       if (c === "\\" && (s[i + 1] === "[" || s[i + 1] === "(")) {
         const close = s[i + 1] === "[" ? "\\]" : "\\)", j = s.indexOf(close, i + 2);
         const e = j < 0 ? s.length : j;
@@ -354,8 +358,16 @@
 
   // dán từ trang web, Word: thực thể HTML (&#x9; &amp; &lt; …) đổi lại thành kí tự, bỏ kí tự lạ, xuống dòng kiểu Windows
   const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+  // NotebookLM, ChatGPT hay trả công thức \\( … \\), \( … \), \\[ … \\]: đổi về $…$ và \[ … \] như mẫu của web.
+  // Không đụng \\ xuống dòng: \\[2pt] (khoảng cách) giữ nguyên, cặp mở-đóng phải nằm gọn trong ít dòng.
+  function fixMath(t) {
+    if (!/\\[(\[]/.test(t)) return t;
+    return t.replace(/\\\\\(([^\n]*?(?:\n[^\n]*?){0,2}?)\\\\\)/g, (m, x) => /\\\\[(]/.test(x) ? m : "$" + x.trim() + "$")
+      .replace(/(^|[^\\])\\\(([^\n]*?(?:\n[^\n]*?){0,2}?)\\\)/g, (m, p, x) => p + "$" + x.trim() + "$")
+      .replace(/\\\\\[(?!\s*-?[\d.]+\s*(?:pt|em|ex|mm|cm|in|bp)\s*\])([\s\S]{1,1500}?)\\\\\]/g, (m, x) => /\\\\\[/.test(x) || /&/.test(x) && !/\\begin\{/.test(x) ? m : "\\[" + x + "\\]");
+  }
   function clean(t) {
-    return String(t || "").replace(/\r\n?/g, "\n").replace(/[\u200b\ufeff]/g, "").replace(/\u00a0/g, " ")
+    return fixMath(String(t || "")).replace(/\r\n?/g, "\n").replace(/[\u200b\ufeff]/g, "").replace(/\u00a0/g, " ")
       .replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (m, k) => { k = k.toLowerCase(); const c = k[0] === "#" ? parseInt(k[1] === "x" ? k.slice(2) : k.slice(1), k[1] === "x" ? 16 : 10) : -1; return c === 9 || c === 10 || c >= 32 && c < 0x110000 ? String.fromCodePoint(c) : ENT[k] ?? m; });
   }
   // tài liệu lý thuyết (không có câu \begin{ex}, \begin{bt}): hoạt động, ghi nhớ, luyện tập, em đã học…
