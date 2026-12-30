@@ -1,63 +1,355 @@
+
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
+
 \subsection{Lý thuyết cần nhớ}
 
-\subsubsection{Mệnh đề, mệnh đề chứa biến}
-\begin{kienthuc}
-\begin{enumerate}
-	\item \textbf{Mệnh đề:} Mệnh đề là một câu khẳng định đúng hoặc sai.
-	\begin{itemize}
-	\item Câu khẳng định đúng gọi là \textbf{mệnh đề đúng}.
-	
-	\item Câu khẳng định sai gọi là \textbf{mệnh đề sai}.
-	
-	\item Một mệnh đề không thể vừa đúng, vừa sai.
-	
-	\item Những mệnh đề liên quan đến toán học được gọi là \textbf{mệnh đề toán học}.
-	\end{itemize}
-\item \textbf{Mệnh đề chứa biến:}
+\begin{hoatdong}{Khởi động}
+Có bao nhiêu con vật xuất hiện trong hình vẽ? (Xem hình SGK trang 5)
 \begin{itemize}
-	\item \textbf{Mệnh đề chứa biến:} Là câu khẳng định chứa biến nhận giá trị trong một tập xác định nào đó và với mỗi giá trị cụ thể của biến thuộc tập xác định, ta được một mệnh đề.
+\item An: “Có 5 con vật xuất hiện trong hình vẽ.”
+\item Khoa: “Có 6 con vật xuất hiện trong hình vẽ.”
 \end{itemize}
+\par
+\loigiai{Quan sát kĩ hình vẽ, ta thấy có 6 con vật: con voi, con ngựa, con chó, con mèo, con chuột và một con vật nhỏ đứng trước vòi voi. Vậy câu nói của Khoa là đúng, câu nói của An là sai.}
+\end{hoatdong}
+
+\subsubsection{Mệnh đề, mệnh đề chứa biến}
+\paragraph{Mệnh đề}
+\begin{hoatdong}{Hoạt động 1 trang 6}
+Trong các câu ở \textit{tình huống mở đầu}:
+\begin{enumerate}[a)]
+\item Câu nào đúng?
+\item Câu nào sai?
+\item Câu nào không xác định được tính đúng sai?
 \end{enumerate}
-\end{kienthuc}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Câu đúng: “Có 6 con vật xuất hiện trong hình vẽ.” (câu của Khoa).
+\item Câu sai: “Có 5 con vật xuất hiện trong hình vẽ.” (câu của An).
+\item Câu không xác định được tính đúng sai: “Có bao nhiêu con vật xuất hiện trong hình vẽ?” (đây là câu hỏi).
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{itemize}
+\item Những câu nói của An và Khoa là những khẳng định có tính đúng hoặc sai. Người ta gọi mỗi câu như vậy là một \textit{mệnh đề lôgic} (gọi tắt là mệnh đề). Những câu không xác định được tính đúng sai không phải là mệnh đề.
+\end{itemize}
+\begin{dl}
+Mỗi mệnh đề phải hoặc đúng hoặc sai.
+
+Một mệnh đề không thể vừa đúng vừa sai.
+\end{dl}
+\begin{chuy}
+Chú ý. Người ta thường sử dụng các chữ cái $P$, $Q$, $R$,... để biểu thị các mệnh đề.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 6).} Trong các câu sau, câu nào là mệnh đề? Câu nào không phải là mệnh đề?
+\begin{enumerate}[a)]
+\item Phương trình $3x^2-5x+2=0$ có nghiệm nguyên;
+\item $5<7-3$;
+\item Có bao nhiêu dấu hiệu nhận biết hai tam giác đồng dạng?
+\item Đấy là cách xử lí khôn ngoan!
+\end{enumerate}
+\par \textit{Giải.} Vì phương trình $3x^2-5x+2=0$ có nghiệm nguyên $x=1$ nên câu a là đúng. Câu b là sai. Do đó, câu a và câu b là những mệnh đề.
+
+Câu c là câu hỏi; câu d là câu cảm thán, nêu lên ý kiến của người nói. Do đó, không xác định được tính đúng sai. Vậy các câu c và d không phải là mệnh đề.
+\end{vidumau}
+\begin{chuy}
+Thông thường, những câu nghi vấn, câu cảm thán, câu cầu khiến không phải là mệnh đề.
+\end{chuy}
+\begin{chuy}
+Chú ý. Những mệnh đề liên quan đến toán học (các mệnh đề ở câu a và câu b trong Ví dụ 1) được gọi là \textit{mệnh đề toán học}.
+\end{chuy}
+\begin{lt}
+\textit{Luyện tập 1 (trang 6).} Thay dấu “?” bằng dấu “x” vào ô thích hợp trong bảng sau:
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+Câu & Không phải mệnh đề & Mệnh đề đúng & Mệnh đề sai \\ \hline
+13 là số nguyên tố. & ? & ? & ? \\ \hline
+Tổng độ dài hai cạnh bất kì của một tam giác nhỏ hơn độ dài cạnh còn lại. & ? & ? & ? \\ \hline
+Bạn đã làm bài tập chưa? & ? & ? & ? \\ \hline
+Thời tiết hôm nay thật đẹp! & ? & ? & ? \\ \hline
+\end{tabular}
+\end{center}
+\par
+\loigiai{
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+Câu & Không phải mệnh đề & Mệnh đề đúng & Mệnh đề sai \\ \hline
+13 là số nguyên tố. & & x & \\ \hline
+Tổng độ dài hai cạnh bất kì của một tam giác nhỏ hơn độ dài cạnh còn lại. & & & x \\ \hline
+Bạn đã làm bài tập chưa? & x & & \\ \hline
+Thời tiết hôm nay thật đẹp! & x & & \\ \hline
+\end{tabular}
+\end{center}
+(Trong một tam giác, tổng độ dài hai cạnh bất kì luôn lớn hơn độ dài cạnh còn lại nên câu thứ hai là mệnh đề sai.)
+}
+\end{lt}
+
+\paragraph{Mệnh đề chứa biến}
+\begin{itemize}
+\item Xét câu “$n$ chia hết cho 2” (với $n$ là số tự nhiên).
+\item Ta chưa khẳng định được tính đúng sai của câu này, do đó nó chưa phải là một mệnh đề.
+\item Tuy nhiên, nếu thay $n$ bằng số tự nhiên cụ thể thì câu này cho ta một mệnh đề. Chẳng hạn:
+\begin{itemize}
+\item Với $n=5$ ta được mệnh đề “5 chia hết cho 2”. Đây là mệnh đề sai.
+\item Với $n=10$ ta được mệnh đề “10 chia hết cho 2”. Đây là mệnh đề đúng.
+\end{itemize}
+\item Ta nói rằng câu “$n$ chia hết cho 2” là một \textit{mệnh đề chứa biến}.
+\end{itemize}
+\begin{hoatdong}{Câu hỏi trang 7}
+Xét câu “$x>5$”. Hãy tìm hai giá trị thực của $x$ để từ câu đã cho, ta nhận được một mệnh đề đúng và một mệnh đề sai.
+\par
+\loigiai{Với $x=6$ ta được mệnh đề “$6>5$”, đây là mệnh đề đúng.
+
+Với $x=1$ ta được mệnh đề “$1>5$”, đây là mệnh đề sai.}
+\end{hoatdong}
 
 \subsubsection{Mệnh đề phủ định}
+\begin{hoatdong}{Hoạt động 2 trang 7}
+Quan sát biển báo trong hình bên. (Xem hình SGK trang 7)
 
+Khoa nói: “Đây là biển báo đường dành cho người đi bộ”.
 
-\begin{kienthuc}
+An không đồng ý với ý kiến của Khoa.
+
+Hãy phát biểu ý kiến của An dưới dạng một mệnh đề.
+\par
+\loigiai{Ý kiến của An: “Đây không phải là biển báo đường dành cho người đi bộ”.}
+\end{hoatdong}
 \begin{itemize}
-	\item Cho mệnh đề $P$. Mệnh đề ``không phải $P$'' gọi là \textbf{mệnh đề phủ định của $P$}.
-	
-	\item Mệnh đề phủ định của $P$ kí hiệu là $\overline{P}$.
-	
-	\item Nếu $P$ đúng thì $\overline{P}$ sai; nếu $P$ sai thì $\overline{P}$ đúng.
+\item Để phủ định một mệnh đề $P$, người ta thường thêm (hoặc bớt) từ “không” hoặc “không phải” vào trước vị ngữ của mệnh đề $P$. Ta kí hiệu mệnh đề phủ định của mệnh đề $P$ là $\overline{P}$.
 \end{itemize}
-\end{kienthuc}
+\begin{dl}
+Mệnh đề $P$ và mệnh đề $\overline{P}$ là hai phát biểu trái ngược nhau. Nếu $P$ đúng thì $\overline{P}$ sai, còn nếu $P$ sai thì $\overline{P}$ đúng.
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 7).} Phát biểu mệnh đề phủ định của mỗi mệnh đề sau:
 
-\subsubsection{Mệnh đề kéo theo và mệnh đề đảo}
+$P$: “17 là số chính phương”;
 
+$Q$: “Hình hộp không phải là hình lăng trụ”.
+\par \textit{Giải.} Mệnh đề phủ định của $P$ là $\overline{P}$: “17 không phải là số chính phương”.
 
-\begin{kienthuc}
+Mệnh đề phủ định của $Q$ là $\overline{Q}$: “Hình hộp là hình lăng trụ”.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 7).} Phát biểu mệnh đề phủ định của mỗi mệnh đề sau và xác định tính đúng sai của mệnh đề phủ định đó.
+
+$P$: “2\,022 chia hết cho 5”;
+
+$Q$: “Bất phương trình $2x+1>0$ có nghiệm”.
+\par
+\loigiai{$\overline{P}$: “2\,022 không chia hết cho 5”. Đây là mệnh đề đúng vì 2\,022 có chữ số tận cùng là 2.
+
+$\overline{Q}$: “Bất phương trình $2x+1>0$ không có nghiệm” (vô nghiệm). Đây là mệnh đề sai vì chẳng hạn $x=0$ là một nghiệm của bất phương trình ($2\cdot 0+1=1>0$).}
+\end{lt}
+\begin{hoatdong}{Vận dụng trang 7}
+Cho mệnh đề $Q$: “Châu Á là châu lục có diện tích lớn nhất trên thế giới”. Phát biểu mệnh đề phủ định $\overline{Q}$ và xác định tính đúng sai của hai mệnh đề $Q$ và $\overline{Q}$.
+\par
+\loigiai{$\overline{Q}$: “Châu Á không phải là châu lục có diện tích lớn nhất trên thế giới”.
+
+Châu Á là châu lục có diện tích lớn nhất thế giới nên mệnh đề $Q$ đúng, do đó mệnh đề $\overline{Q}$ sai.}
+\end{hoatdong}
+
+\subsubsection{Mệnh đề kéo theo, mệnh đề đảo}
+\paragraph{Mệnh đề kéo theo}
+\begin{hoatdong}{Hoạt động 3 trang 8}
+Cặp từ quan hệ nào sau đây phù hợp với vị trí bị che khuất trong câu ghép ở hình bên?
+
+“… sử dụng rượu bia khi tham gia giao thông … có thể bị xử phạt hành chính hoặc xử lí hình sự tuỳ theo mức độ vi phạm.” (Xem hình SGK trang 8)
+
+A. Nếu … thì …
+
+B. Tuy … nhưng …
+\par
+\loigiai{Chọn A. Câu ghép là: “Nếu sử dụng rượu bia khi tham gia giao thông thì có thể bị xử phạt hành chính hoặc xử lí hình sự tuỳ theo mức độ vi phạm.”}
+\end{hoatdong}
+\begin{hoatdong}{Hoạt động 4 trang 8}
+Cho hai câu sau:
+
+$P$: “Tam giác $ABC$ là tam giác vuông tại $A$”;
+
+$Q$: “Tam giác $ABC$ có $AB^2+AC^2=BC^2$”.
+
+Hãy phát biểu câu ghép có dạng “Nếu $P$ thì $Q$”. (Xem hình SGK trang 8)
+\par
+\loigiai{“Nếu tam giác $ABC$ là tam giác vuông tại $A$ thì tam giác $ABC$ có $AB^2+AC^2=BC^2$”.}
+\end{hoatdong}
+\begin{dl}
+Mệnh đề “Nếu $P$ thì $Q$” được gọi là một \textit{mệnh đề kéo theo} và kí hiệu là $P\Rightarrow Q$.
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 8).} Cho tứ giác $ABCD$, xét hai câu sau:
+
+$P$: “Tứ giác $ABCD$ có tổng số đo hai góc đối diện bằng $180^\circ$”;
+
+$Q$: “$ABCD$ là tứ giác nội tiếp đường tròn”.
+
+Phát biểu mệnh đề $P\Rightarrow Q$ và cho biết tính đúng sai của mệnh đề đó. (Xem hình SGK trang 8)
+\par \textit{Giải.} $P\Rightarrow Q$: “Nếu tứ giác $ABCD$ có tổng số đo hai góc đối diện bằng $180^\circ$ thì $ABCD$ là tứ giác nội tiếp đường tròn”.
+
+Mệnh đề kéo theo này là mệnh đề đúng.
+\end{vidumau}
 \begin{itemize}
-	\item Cho hai mệnh đề $P$ và $Q$.
-	
-	\item Mệnh đề ``Nếu $P$ thì $Q$'' gọi là \textbf{mệnh đề kéo theo}, kí hiệu:
-	\[
-	P\Rightarrow Q.
-	\]
-	
-	\item Mệnh đề $P\Rightarrow Q$ còn được phát biểu là ``$P$ kéo theo $Q$'' hoặc ``Từ $P$ suy ra $Q$''.
-	
-	\item Mệnh đề $P\Rightarrow Q$ chỉ sai khi $P$ đúng và $Q$ sai.
-	
-	\item Trong mệnh đề $P\Rightarrow Q$:
-	\begin{itemize}
-		\item $P$ là \textbf{giả thiết}.
-		\item $Q$ là \textbf{kết luận}.
-	\end{itemize}
-	
-	\item \textbf{Mệnh đề đảo:} Cho mệnh đề $P\Rightarrow Q$. Khi đó, $Q\Rightarrow P$ gọi là \textbf{mệnh đề đảo} của $P\Rightarrow Q$.
+\item Các định lí toán học là những mệnh đề đúng và thường có dạng $P\Rightarrow Q$. Khi đó ta nói:
 \end{itemize}
-\end{kienthuc}
+\begin{dl}
+$P$ là giả thiết của định lí, $Q$ là kết luận của định lí, hoặc
+
+“$P$ là \textit{điều kiện đủ} để có $Q$” hoặc “$Q$ là \textit{điều kiện cần} để có $P$”.
+\end{dl}
+
+\paragraph{Mệnh đề đảo}
+\begin{hoatdong}{Hoạt động 5 trang 8}
+Xét hai câu sau:
+
+$P$: “Phương trình bậc hai $ax^2+bx+c=0$ có hai nghiệm phân biệt”;
+
+$Q$: “Phương trình bậc hai $ax^2+bx+c=0$ có biệt thức $\Delta=b^2-4ac>0$”.
+\begin{enumerate}[a)]
+\item Hãy phát biểu mệnh đề $P\Rightarrow Q$.
+\item Hãy phát biểu mệnh đề $Q\Rightarrow P$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $P\Rightarrow Q$: “Nếu phương trình bậc hai $ax^2+bx+c=0$ có hai nghiệm phân biệt thì phương trình đó có biệt thức $\Delta=b^2-4ac>0$”.
+\item $Q\Rightarrow P$: “Nếu phương trình bậc hai $ax^2+bx+c=0$ có biệt thức $\Delta=b^2-4ac>0$ thì phương trình đó có hai nghiệm phân biệt”.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Mệnh đề $Q\Rightarrow P$ được gọi là \textit{mệnh đề đảo} của mệnh đề $P\Rightarrow Q$.
+\end{dl}
+\begin{nhanxet}
+Nhận xét. Mệnh đề đảo của một mệnh đề đúng không nhất thiết là đúng.
+\end{nhanxet}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 9).} Hãy phát biểu mệnh đề đảo của mệnh đề: “Nếu tam giác $ABC$ là tam giác đều thì tam giác $ABC$ là tam giác cân” và xác định tính đúng sai của mệnh đề đảo này.
+\par \textit{Giải.} Mệnh đề đảo là: “Nếu tam giác $ABC$ là tam giác cân thì tam giác $ABC$ là tam giác đều”.
+
+Mệnh đề đảo này là sai.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 3 (trang 9).} Cho các mệnh đề $P$: “$a$ và $b$ chia hết cho $c$”;
+
+$Q$: “$a+b$ chia hết cho $c$”.
+\begin{enumerate}[a)]
+\item Hãy phát biểu định lí $P\Rightarrow Q$. Nêu giả thiết, kết luận của định lí và phát biểu định lí này dưới dạng điều kiện cần, điều kiện đủ.
+\item Hãy phát biểu mệnh đề đảo của mệnh đề $P\Rightarrow Q$ rồi xác định tính đúng sai của mệnh đề đảo này.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Định lí $P\Rightarrow Q$: “Nếu $a$ và $b$ chia hết cho $c$ thì $a+b$ chia hết cho $c$”.
+
+Giả thiết: “$a$ và $b$ chia hết cho $c$”; kết luận: “$a+b$ chia hết cho $c$”.
+
+Phát biểu dưới dạng điều kiện đủ: “$a$ và $b$ chia hết cho $c$ là điều kiện đủ để $a+b$ chia hết cho $c$”.
+
+Phát biểu dưới dạng điều kiện cần: “$a+b$ chia hết cho $c$ là điều kiện cần để $a$ và $b$ chia hết cho $c$”.
+\item Mệnh đề đảo $Q\Rightarrow P$: “Nếu $a+b$ chia hết cho $c$ thì $a$ và $b$ chia hết cho $c$”.
+
+Mệnh đề đảo này sai. Chẳng hạn, với $a=1$, $b=2$, $c=3$ thì $a+b=3$ chia hết cho 3 nhưng $1$ và $2$ đều không chia hết cho 3.
+\end{enumerate}
+}
+\end{lt}
+
+\subsubsection{Mệnh đề tương đương}
+\begin{hoatdong}{Hoạt động 6 trang 9}
+Hãy xác định tính đúng sai của mệnh đề sau:
+
+“Một số tự nhiên chia hết cho 5 nếu số đó có chữ số tận cùng bằng 0 hoặc 5 và ngược lại”.
+\par
+\loigiai{Mệnh đề đúng, vì theo dấu hiệu chia hết cho 5: một số tự nhiên có chữ số tận cùng bằng 0 hoặc 5 thì chia hết cho 5 và ngược lại, một số tự nhiên chia hết cho 5 thì có chữ số tận cùng bằng 0 hoặc 5.}
+\end{hoatdong}
+\begin{itemize}
+\item Mệnh đề ở HĐ6 có thể phát biểu dưới dạng: “Một số tự nhiên chia hết cho 5 nếu và chỉ nếu số đó có chữ số tận cùng bằng 0 hoặc 5”.
+\end{itemize}
+\begin{dl}
+Mệnh đề “$P$ nếu và chỉ nếu $Q$” được gọi là một \textit{mệnh đề tương đương} và kí hiệu là $P\Leftrightarrow Q$.
+\end{dl}
+\begin{nhanxet}
+Nhận xét. Nếu cả hai mệnh đề $P\Rightarrow Q$ và $Q\Rightarrow P$ đều đúng thì mệnh đề tương đương $P\Leftrightarrow Q$ đúng. Khi đó ta nói “$P$ \textit{tương đương} với $Q$” hoặc “$P$ là \textit{điều kiện cần và đủ} để có $Q$” hoặc “$P$ khi và chỉ khi $Q$”.
+\end{nhanxet}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 9).} Cho hai mệnh đề:
+
+$P$: “Tứ giác $ABCD$ là hình vuông”;
+
+$Q$: “Tứ giác $ABCD$ là hình chữ nhật có hai đường chéo vuông góc với nhau”.
+
+Hãy phát biểu mệnh đề tương đương $P\Leftrightarrow Q$ và xác định tính đúng sai của mệnh đề tương đương này.
+\par \textit{Giải.} Mệnh đề tương đương $P\Leftrightarrow Q$: “Tứ giác $ABCD$ là hình vuông khi và chỉ khi tứ giác $ABCD$ là hình chữ nhật có hai đường chéo vuông góc với nhau”. Mệnh đề tương đương này đúng vì cả hai mệnh đề $P\Rightarrow Q$ và $Q\Rightarrow P$ đều đúng.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 4 (trang 9).} Phát biểu điều kiện cần và đủ để số tự nhiên $n$ chia hết cho 2.
+\par
+\loigiai{“Điều kiện cần và đủ để số tự nhiên $n$ chia hết cho 2 là $n$ có chữ số tận cùng là 0, 2, 4, 6 hoặc 8”, hay “Số tự nhiên $n$ chia hết cho 2 khi và chỉ khi $n$ có chữ số tận cùng là một chữ số chẵn”.}
+\end{lt}
+
+\subsubsection{Mệnh đề có chứa kí hiệu $\forall$, $\exists$}
+\begin{itemize}
+\item Câu “Mọi số thực đều có bình phương không âm” là một mệnh đề. Có thể viết mệnh đề này như sau:
+\[P\text{: “}\forall x\in\mathbb{R},\ x^2\ge 0\text{”}.\]
+\item Câu “Có một số hữu tỉ mà bình phương của nó bằng 2” là một mệnh đề. Có thể viết mệnh đề này như sau:
+\[Q\text{: “}\exists x\in\mathbb{Q},\ x^2=2\text{”}.\]
+\end{itemize}
+\begin{chuy}
+Kí hiệu $\forall$ đọc là “với mọi”; kí hiệu $\exists$ đọc là “tồn tại”.
+\end{chuy}
+\begin{hoatdong}{Câu hỏi trang 10}
+Em hãy xác định tính đúng sai của hai mệnh đề trên.
+\par
+\loigiai{Mệnh đề $P$ đúng vì bình phương của mọi số thực đều không âm.
+
+Mệnh đề $Q$ sai vì $x^2=2\Leftrightarrow x=\pm\sqrt{2}$, mà $\sqrt{2}$ và $-\sqrt{2}$ đều không phải là số hữu tỉ.}
+\end{hoatdong}
+\begin{lt}
+\textit{Luyện tập 5 (trang 10).} Phát biểu bằng lời mệnh đề sau và cho biết mệnh đề đó đúng hay sai.
+\[\forall x\in\mathbb{R},\ x^2+1\le 0.\]
+\par
+\loigiai{Phát biểu: “Mọi số thực đều có bình phương cộng với 1 nhỏ hơn hoặc bằng 0”.
+
+Mệnh đề này sai vì với mọi số thực $x$ ta có $x^2+1\ge 1>0$ (chẳng hạn $x=0$ thì $x^2+1=1>0$).}
+\end{lt}
+\begin{itemize}
+\item Dưới đây ta xét mệnh đề phủ định của mệnh đề có chứa kí hiệu $\forall$, $\exists$.
+
+(Xem hình SGK trang 10) Một bạn nói: “Mọi số tự nhiên nhân với 1 đều bằng chính nó.” Bạn kia nói: “Không đúng. Có một số tự nhiên nhân với 1 không bằng chính nó.”
+\item Mệnh đề “Có một số tự nhiên nhân với 1 không bằng chính nó” là phủ định của mệnh đề “Mọi số tự nhiên nhân với 1 đều bằng chính nó”.
+\item Như vậy mệnh đề phủ định của $P$: “$\forall n\in\mathbb{N},\ n\cdot 1=n$” là mệnh đề $\overline{P}$: “$\exists n\in\mathbb{N},\ n\cdot 1\ne n$”.
+\end{itemize}
+\begin{vidumau}
+\textit{Ví dụ 6 (trang 10).} Viết mệnh đề phủ định của mệnh đề sau và xác định tính đúng sai của nó.
+\[P\text{: “}\exists x\in\mathbb{R},\ x^2+1=0\text{”}.\]
+\par \textit{Giải.} Mệnh đề $P$ có thể phát biểu là: “Tồn tại một số thực mà bình phương của nó cộng với 1 bằng 0”.
+
+Phủ định của mệnh đề $P$ là: “Không tồn tại một số thực mà bình phương của nó cộng với 1 bằng 0”, tức là: “Mọi số thực đều có bình phương cộng với 1 khác 0”.
+
+Ta có thể viết mệnh đề phủ định của $P$ là $\overline{P}$: “$\forall x\in\mathbb{R},\ x^2+1\ne 0$”. Mệnh đề phủ định này đúng.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 6 (trang 10).} Trong tiết học môn Toán, Nam phát biểu: “Mọi số thực đều có bình phương khác 1”.
+
+Mai phát biểu: “Có một số thực mà bình phương của nó bằng 1”.
+\begin{enumerate}[a)]
+\item Hãy cho biết bạn nào phát biểu đúng.
+\item Dùng kí hiệu $\forall$, $\exists$ để viết lại các phát biểu của Nam và Mai dưới dạng mệnh đề.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Mai phát biểu đúng, vì số thực $x=1$ có $x^2=1$. Do đó phát biểu của Nam là sai.
+\item Phát biểu của Nam: “$\forall x\in\mathbb{R},\ x^2\ne 1$”.
+
+Phát biểu của Mai: “$\exists x\in\mathbb{R},\ x^2=1$”.
+\end{enumerate}
+}
+\end{lt}
 
 \begin{emcothe}
 \begin{itemize}
@@ -68,29 +360,6 @@
 	\end{itemize}
 \end{itemize}
 \end{emcothe}
-
-\subsubsection{Mệnh đề tương đương}
-
-
-\begin{kienthuc}
-\begin{itemize}
-	\item Cho hai mệnh đề $P$ và $Q$. Mệnh đề ``$P$ nếu và chỉ nếu $Q$'' gọi là \textbf{mệnh đề tương đương}.
-	
-	\item Kí hiệu:
-	\[
-	P\Leftrightarrow Q.
-	\]
-	
-	\item Mệnh đề $P\Leftrightarrow Q$ đúng khi cả hai mệnh đề $P\Rightarrow Q$ và $Q\Rightarrow P$ cùng đúng.
-	
-	\item Khi đó:
-	\[
-	P\Leftrightarrow Q
-	\]
-	có thể đọc là ``$P$ khi và chỉ khi $Q$'', ``$P$ tương đương $Q$''.
-\end{itemize}
-\end{kienthuc}
-
 \begin{emcothe}
 \begin{itemize}
 	\item Với $P\Leftrightarrow Q$, ta có thể phát biểu:
@@ -101,39 +370,6 @@
 	\end{itemize}
 \end{itemize}
 \end{emcothe}
-
-\subsubsection{Mệnh đề có kí hiệu $\forall$, $\exists$}
-
-
-\begin{kienthuc}
-\begin{itemize}
-	\item \textbf{Mệnh đề chứa kí hiệu với mọi:}
-	\[
-	\forall x\in X,\ P(x).
-	\]
-	
-	Đọc là: ``Với mọi $x$ thuộc $X$, $P(x)$''.
-	
-	\item Mệnh đề này đúng khi \textbf{tất cả} các giá trị của $x\in X$ đều làm cho phát biểu $P(x)$ đúng.
-	
-	\item Nếu tìm được \textbf{ít nhất một} giá trị $x\in X$ làm cho $P(x)$ sai thì mệnh đề trên sai.
-	
-	\item \textbf{Mệnh đề chứa kí hiệu tồn tại:}
-	\[
-	\exists x\in X,\ P(x).
-	\]
-	
-	Đọc là: ``Tồn tại $x$ thuộc $X$ sao cho $P(x)$''.
-	
-	\item Mệnh đề này đúng khi tìm được \textbf{ít nhất một} giá trị $x\in X$ làm cho $P(x)$ đúng.
-	
-	\item Nếu tất cả các giá trị $x\in X$ đều làm cho $P(x)$ sai thì mệnh đề trên sai.
-\end{itemize}
-\end{kienthuc}
-
-\subsubsection{Phủ định mệnh đề chứa $\forall$, $\exists$}
-
-
 \begin{emcothe}
 \begin{itemize}
 	\item Phủ định của mệnh đề ``Với mọi $x\in X$, $P(x)$'' là:
@@ -158,6 +394,9 @@
 	\]
 \end{itemize}
 \end{emcothe}
+\begin{emcobiet}
+Lôgic mệnh đề lần đầu tiên được phát triển một cách có hệ thống bởi nhà triết học Hy Lạp Aristotle hơn 2\,300 năm trước và được thảo luận bởi nhà toán học người Anh George Boole vào năm 1854 trong cuốn sách “The Laws of Think”. (Xem hình SGK trang 11)
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}

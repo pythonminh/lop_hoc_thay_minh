@@ -4,9 +4,493 @@
 % Bài: Bài 2. Tập hợp và các phép toán trên tập hợp
 % Loại: Lý thuyết
 % File riêng, không trộn vào de.tex
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết}
+
+\begin{hoatdong}{Khởi động}
+Câu lạc bộ Lịch sử có 12 thành viên (không có hai bạn nào trùng tên), tổ chức hai chuyên đề trên một phần mềm họp trực tuyến. Tên các thành viên tham gia mỗi chuyên đề được hiển thị trên màn hình (H.1.1). (Xem Hình 1.1 SGK)
+\begin{itemize}
+\item Chuyên đề 1: Nam, Tú, Khánh, Hương, Bình, Chi, Ngân.
+\item Chuyên đề 2: Hương, Khánh, Hiền, Chi, Bình, Lam, Tú, Hân.
+\end{itemize}
+Có bao nhiêu thành viên vắng mặt trong cả hai chuyên đề nhỉ?
+
+Bài học này sẽ giúp em trả lời câu hỏi trên bằng kiến thức cơ bản về tập hợp và các phép toán trên tập hợp.
+\par
+\loigiai{Các thành viên tham gia ít nhất một chuyên đề là: Nam, Tú, Khánh, Hương, Bình, Chi, Ngân, Hiền, Lam, Hân, gồm 10 thành viên. Số thành viên vắng mặt trong cả hai chuyên đề là $12-10=2$ (thành viên).}
+\end{hoatdong}
+
+\subsubsection{Các khái niệm cơ bản về tập hợp}
+\paragraph{Tập hợp}
+\begin{hoatdong}{Hoạt động 1 trang 12}
+Trong tình huống trên, gọi $A$ là tập hợp những thành viên tham gia Chuyên đề 1, $B$ là tập hợp những thành viên tham gia Chuyên đề 2.
+\begin{enumerate}[a)]
+\item Nam có là một phần tử của tập hợp $A$ không? Ngân có là một phần tử của tập hợp $B$ không?
+\item Hãy mô tả các tập hợp $A$ và $B$ bằng cách liệt kê các phần tử.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Nam tham gia Chuyên đề 1 nên Nam là một phần tử của tập hợp $A$. Ngân không tham gia Chuyên đề 2 nên Ngân không là phần tử của tập hợp $B$.
+\item $A=\{\text{Nam; Tú; Khánh; Hương; Bình; Chi; Ngân}\}$;
+
+$B=\{\text{Hương; Khánh; Hiền; Chi; Bình; Lam; Tú; Hân}\}$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{hoatdong}{Hoạt động 2 trang 13}
+Cho tập hợp:
+\[C=\{\text{châu Á; châu Âu; châu Đại Dương; châu Mĩ; châu Nam Cực; châu Phi}\}.\]
+\begin{enumerate}[a)]
+\item Hãy chỉ ra tính chất đặc trưng cho các phần tử của tập hợp $C$.
+\item Tập hợp $C$ có bao nhiêu phần tử?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Các phần tử của tập hợp $C$ là các châu lục trên Trái Đất. Ta có thể viết $C=\{x\mid x \text{ là châu lục trên Trái Đất}\}$.
+\item Tập hợp $C$ có 6 phần tử.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Có thể mô tả một tập hợp bằng một trong hai cách sau:
+
+\textit{Cách 1.} Liệt kê các phần tử của tập hợp;
+
+\textit{Cách 2.} Chỉ ra tính chất đặc trưng cho các phần tử của tập hợp.
+\end{dl}
+\begin{chuy}
+$a\in S$: phần tử $a$ thuộc tập hợp $S$.
+
+$a\notin S$: phần tử $a$ không thuộc tập hợp $S$.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 13).} Cho $D=\{n\in\mathbb{N}\mid n \text{ là số nguyên tố, } 5<n<20\}$.
+\begin{enumerate}[a)]
+\item Dùng kí hiệu $\in$, $\notin$ để viết câu trả lời cho câu hỏi sau: Trong các số $5$; $12$; $17$; $18$, số nào thuộc tập $D$, số nào không thuộc tập $D$?
+\item Viết tập hợp $D$ bằng cách liệt kê các phần tử. Tập hợp $D$ có bao nhiêu phần tử?
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item $5\notin D$; $12\notin D$; $17\in D$; $18\notin D$.
+\item $D=\{7;11;13;17;19\}$. Tập hợp $D$ có 5 phần tử.
+\end{enumerate}
+\end{vidumau}
+\begin{chuy}
+Chú ý. Số phần tử của tập hợp $S$ được kí hiệu là $n(S)$. Chẳng hạn, tập hợp $A$ trong HĐ1 có số phần tử là 7, ta viết $n(A)=7$.
+\end{chuy}
+\begin{itemize}
+\item (Xem hình SGK trang 13) Một bạn hỏi: “Số nào thuộc tập nghiệm của phương trình $x^2+1=0$?” Bạn kia trả lời: “Không có số nào vì phương trình vô nghiệm!”
+\end{itemize}
+\begin{dl}
+Tập hợp không chứa phần tử nào được gọi là \textit{tập rỗng}, kí hiệu là $\varnothing$.
+\end{dl}
+\begin{itemize}
+\item Chẳng hạn:
+\begin{itemize}
+\item Tập hợp các nghiệm của phương trình $x^2+1=0$ là tập rỗng;
+\item Tập hợp những người sống trên Mặt Trời là tập rỗng.
+\end{itemize}
+\end{itemize}
+\begin{lt}
+\textit{Luyện tập 1 (trang 13).} Gọi $X$ là tập nghiệm của phương trình
+\[x^2-24x+143=0.\]
+Các mệnh đề sau đúng hay sai?
+\begin{enumerate}[a)]
+\item $13\in X$;
+\item $11\notin X$;
+\item $n(X)=2$.
+\end{enumerate}
+\par
+\loigiai{Ta có $x^2-24x+143=0\Leftrightarrow (x-11)(x-13)=0\Leftrightarrow x=11$ hoặc $x=13$. Do đó $X=\{11;13\}$.
+\begin{enumerate}[a)]
+\item $13\in X$ là mệnh đề đúng.
+\item $11\notin X$ là mệnh đề sai (vì $11\in X$).
+\item $n(X)=2$ là mệnh đề đúng.
+\end{enumerate}
+}
+\end{lt}
+
+\paragraph{Tập hợp con}
+\begin{hoatdong}{Hoạt động 3 trang 13}
+Gọi $H$ là tập hợp các bạn tham gia Chuyên đề 2 trong \textit{tình huống mở đầu} có tên bắt đầu bằng chữ H. Các phần tử của tập hợp $H$ có là phần tử của tập hợp $B$ trong HĐ1 không?
+\par
+\loigiai{$H=\{\text{Hương; Hiền; Hân}\}$. Cả ba bạn Hương, Hiền, Hân đều tham gia Chuyên đề 2 nên mọi phần tử của tập hợp $H$ đều là phần tử của tập hợp $B$.}
+\end{hoatdong}
+\begin{dl}
+Nếu mọi phần tử của tập hợp $T$ đều là phần tử của tập hợp $S$ thì ta nói $T$ là một \textit{tập hợp con} (\textit{tập con}) của $S$ và viết là $T\subset S$ (đọc là $T$ chứa trong $S$ hoặc $T$ là tập con của $S$).
+\end{dl}
+\begin{chuy}
+\begin{itemize}
+\item Thay cho $T\subset S$, ta còn viết $S\supset T$ (đọc là $S$ chứa $T$).
+\item Kí hiệu $T\not\subset S$ để chỉ $T$ không là tập con của $S$.
+\end{itemize}
+\end{chuy}
+\begin{nhanxet}
+Nhận xét
+\begin{itemize}
+\item Từ định nghĩa trên, $T$ là tập con của $S$ nếu mệnh đề sau đúng:
+\[\forall x,\ x\in T\Rightarrow x\in S.\]
+\item Quy ước tập rỗng là tập con của mọi tập hợp.
+\end{itemize}
+\end{nhanxet}
+\begin{dl}
+Người ta thường minh hoạ một tập hợp bằng một hình phẳng được bao quanh bởi một đường kín, gọi là \textit{biểu đồ Ven} (H.1.2).
+\end{dl}
+\begin{itemize}
+\item (Xem Hình 1.2 SGK) Minh hoạ $T$ là một tập con của $S$ như Hình 1.3. (Xem Hình 1.3 SGK)
+\end{itemize}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 14).} Cho tập hợp $S=\{2;3;5\}$. Những tập hợp nào sau đây là tập con của $S$?
+\[S_1=\{3\};\qquad S_2=\{0;2\};\qquad S_3=\{3;5\}.\]
+\par \textit{Giải.} Các tập hợp $S_1=\{3\}$, $S_3=\{3;5\}$ là những tập con của $S$ (H.1.4). (Xem Hình 1.4 SGK)
+\end{vidumau}
+
+\paragraph{Hai tập hợp bằng nhau}
+\begin{hoatdong}{Hoạt động 4 trang 14}
+Sơn và Thu viết tập hợp các số chính phương nhỏ hơn 100 như sau:
+
+Sơn: $S=\{0;1;4;9;16;25;36;49;64;81\}$;
+
+Thu: $T=\{n\in\mathbb{N}\mid n \text{ là số chính phương; } n<100\}$.
+
+Hỏi bạn nào viết đúng?
+\par
+\loigiai{Các số chính phương nhỏ hơn 100 là $0;1;4;9;16;25;36;49;64;81$. Sơn viết tập hợp bằng cách liệt kê các phần tử, Thu viết bằng cách chỉ ra tính chất đặc trưng của các phần tử. Cả hai bạn đều viết đúng, và $S$, $T$ là cùng một tập hợp.}
+\end{hoatdong}
+\begin{dl}
+Hai tập hợp $S$ và $T$ được gọi là \textit{hai tập hợp bằng nhau} nếu mỗi phần tử của $T$ cũng là phần tử của tập hợp $S$ và ngược lại. Kí hiệu là $S=T$.
+\end{dl}
+\begin{chuy}
+Nếu $S\subset T$ và $T\subset S$ thì $S=T$.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 14).} Cho hai tập hợp:
+
+$C=\{n\in\mathbb{N}\mid n \text{ là bội chung của 2 và 3; } n<30\}$;
+
+$D=\{n\in\mathbb{N}\mid n \text{ là bội của 6; } n<30\}$.
+
+Chứng minh $C=D$.
+\par \textit{Giải.} Ta có: $C=\{0;6;12;18;24\}$;
+
+$D=\{0;6;12;18;24\}$.
+
+Vậy $C=D$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 15).} Giả sử $C$ là tập hợp các hình bình hành có hai đường chéo vuông góc; $D$ là tập hợp các hình vuông.
+
+Các mệnh đề sau đúng hay sai?
+\begin{enumerate}[a)]
+\item $C\subset D$;
+\item $C\supset D$;
+\item $C=D$.
+\end{enumerate}
+\par
+\loigiai{Hình bình hành có hai đường chéo vuông góc là hình thoi, nên $C$ là tập hợp các hình thoi.
+\begin{enumerate}[a)]
+\item Sai, vì có hình thoi không phải là hình vuông (hình thoi có một góc $60^\circ$ chẳng hạn).
+\item Đúng, vì mọi hình vuông đều là hình bình hành có hai đường chéo vuông góc.
+\item Sai, vì $C\not\subset D$.
+\end{enumerate}
+}
+\end{lt}
+
+\subsubsection{Các tập hợp số}
+\paragraph{Mối quan hệ giữa các tập hợp số}
+\begin{itemize}
+\item \textit{Tập hợp các số tự nhiên} $\mathbb{N}=\{0;1;2;3;4;\ldots\}$.
+\item \textit{Tập hợp các số nguyên} $\mathbb{Z}$ gồm các số tự nhiên và các số nguyên âm:
+\[\mathbb{Z}=\{\ldots;-3;-2;-1;0;1;2;3;\ldots\}.\]
+\item \textit{Tập hợp các số hữu tỉ} $\mathbb{Q}$ gồm các số viết được dưới dạng phân số $\dfrac{a}{b}$, với $a,b\in\mathbb{Z}$, $b\ne 0$.
+
+Số hữu tỉ còn được biểu diễn dưới dạng số thập phân hữu hạn hoặc vô hạn tuần hoàn.
+\item \textit{Tập hợp các số thực} $\mathbb{R}$ gồm các số hữu tỉ và các số vô tỉ. Số vô tỉ là các số thập phân vô hạn không tuần hoàn.
+\end{itemize}
+\begin{hoatdong}{Hoạt động 5 trang 15}
+Các mệnh đề sau đúng hay sai?
+\begin{enumerate}[a)]
+\item Mọi số nguyên đều viết được dưới dạng phân số;
+\item Tập hợp các số thực chứa tập hợp các số hữu tỉ;
+\item Tồn tại một số thực không là số hữu tỉ.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Đúng, vì mọi số nguyên $n$ đều viết được dưới dạng $n=\dfrac{n}{1}$.
+\item Đúng, vì tập hợp các số thực gồm các số hữu tỉ và các số vô tỉ.
+\item Đúng, chẳng hạn $\sqrt{2}$ là số thực nhưng không là số hữu tỉ.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Mối quan hệ giữa các tập hợp số: $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}$.
+\end{dl}
+\begin{itemize}
+\item (Xem Hình 1.5 SGK)
+\end{itemize}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 15).} Hãy xác định tính đúng sai của các mệnh đề sau:
+\begin{enumerate}[a)]
+\item $3{,}274\in\mathbb{Q}$;
+\item $\sqrt{2}\in\mathbb{R}$;
+\item $\dfrac{3}{4}\in\mathbb{Z}$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item $3{,}274\in\mathbb{Q}$ là mệnh đề đúng.
+\item $\sqrt{2}\in\mathbb{R}$ là mệnh đề đúng.
+\item $\dfrac{3}{4}\in\mathbb{Z}$ là mệnh đề sai.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 3 (trang 15).} Cho tập hợp $C=\{-4;0;1;2\}$. Các mệnh đề sau đúng hay sai?
+\begin{enumerate}[a)]
+\item $C$ là tập con của $\mathbb{Z}$;
+\item $C$ là tập con của $\mathbb{N}$;
+\item $C$ là tập con của $\mathbb{R}$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Đúng, vì $-4;0;1;2$ đều là số nguyên.
+\item Sai, vì $-4\in C$ nhưng $-4\notin\mathbb{N}$.
+\item Đúng, vì $C\subset\mathbb{Z}\subset\mathbb{R}$.
+\end{enumerate}
+}
+\end{lt}
+
+\paragraph{Các tập con thường dùng của $\mathbb{R}$}
+\begin{hoatdong}{Hoạt động 6 trang 16}
+Cho hai tập hợp $C=\{x\in\mathbb{R}\mid x\ge 3\}$ và $D=\{x\in\mathbb{R}\mid x>3\}$.
+
+Các mệnh đề sau đúng hay sai?
+\begin{enumerate}[a)]
+\item $C$, $D$ là các tập con của $\mathbb{R}$;
+\item $\forall x,\ x\in C\Rightarrow x\in D$;
+\item $3\in C$ nhưng $3\notin D$;
+\item $C=D$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Đúng, vì các phần tử của $C$ và $D$ đều là số thực.
+\item Sai, vì $3\in C$ nhưng $3\notin D$.
+\item Đúng, vì $3\ge 3$ nhưng $3>3$ là sai.
+\item Sai, vì $3\in C$ nhưng $3\notin D$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Một số tập con thường dùng của tập số thực $\mathbb{R}$:
+\begin{itemize}
+\item \textit{Khoảng}
+
+$(a;b)=\{x\in\mathbb{R}\mid a<x<b\}$
+
+$(a;+\infty)=\{x\in\mathbb{R}\mid x>a\}$
+
+$(-\infty;b)=\{x\in\mathbb{R}\mid x<b\}$
+
+$(-\infty;+\infty)$
+\item \textit{Đoạn}
+
+$[a;b]=\{x\in\mathbb{R}\mid a\le x\le b\}$
+\item \textit{Nửa khoảng}
+
+$[a;b)=\{x\in\mathbb{R}\mid a\le x<b\}$
+
+$(a;b]=\{x\in\mathbb{R}\mid a<x\le b\}$
+
+$[a;+\infty)=\{x\in\mathbb{R}\mid x\ge a\}$
+
+$(-\infty;b]=\{x\in\mathbb{R}\mid x\le b\}$
+\end{itemize}
+(Xem hình biểu diễn trên trục số SGK trang 16)
+\end{dl}
+\begin{chuy}
+Kí hiệu $+\infty$: Đọc là dương vô cực (hoặc dương vô cùng).
+
+Kí hiệu $-\infty$: Đọc là âm vô cực (hoặc âm vô cùng).
+
+$a$, $b$ gọi là các đầu mút của đoạn, khoảng hay nửa khoảng.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 16).} Viết các tập hợp sau dưới dạng các khoảng, đoạn, nửa khoảng trong $\mathbb{R}$ rồi biểu diễn trên trục số: $C=\{x\in\mathbb{R}\mid 2\le x\le 7\}$; $D=\{x\in\mathbb{R}\mid x<2\}$.
+\par \textit{Giải.} $C=[2;7]$; $D=(-\infty;2)$. (Xem hình biểu diễn trên trục số SGK trang 16)
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 4 (trang 16).} Hãy ghép mỗi dòng ở cột bên trái với một dòng thích hợp ở cột bên phải.
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+1) $x\in[2;5]$ \\ \hline
+2) $x\in(2;5]$ \\ \hline
+3) $x\in[7;+\infty)$ \\ \hline
+4) $x\in(7;10)$ \\ \hline
+\end{tabular}
+\qquad
+\begin{tabular}{|l|}
+\hline
+a) $2<x\le 5$ \\ \hline
+b) $x\ge 7$ \\ \hline
+c) $7<x<10$ \\ \hline
+d) $2\le x\le 5$ \\ \hline
+e) $2\le x<5$ \\ \hline
+\end{tabular}
+\end{center}
+\par
+\loigiai{1) -- d); 2) -- a); 3) -- b); 4) -- c). (Dòng e) không được ghép, vì $2\le x<5\Leftrightarrow x\in[2;5)$.)}
+\end{lt}
+
+\subsubsection{Các phép toán trên tập hợp}
+\paragraph{Giao của hai tập hợp}
+\begin{hoatdong}{Hoạt động 7 trang 16}
+Viết tập hợp $X$ gồm những thành viên tham gia cả hai chuyên đề 1 và 2 trong \textit{tình huống mở đầu}.
+
+Tập $X$ có phải là tập con của tập $A$ không? Tập $X$ có phải là tập con của tập $B$ không? ($A$, $B$ là các tập hợp trong HĐ1).
+\par
+\loigiai{$X=\{\text{Tú; Khánh; Hương; Bình; Chi}\}$.
+
+Mọi phần tử của $X$ đều thuộc $A$ và đều thuộc $B$ nên $X$ là tập con của $A$ và $X$ là tập con của $B$.}
+\end{hoatdong}
+\begin{dl}
+Tập hợp gồm các phần tử thuộc cả hai tập hợp $S$ và $T$ gọi là \textit{giao của hai tập hợp} $S$ và $T$, kí hiệu là $S\cap T$.
+\[S\cap T=\{x\mid x\in S \text{ và } x\in T\}.\]
+\end{dl}
+\begin{itemize}
+\item (Xem Hình 1.6 SGK)
+\end{itemize}
+\begin{vidumau}
+\textit{Ví dụ 6 (trang 17).}
+\begin{enumerate}[a)]
+\item Cho hai tập hợp $C=\{4;7;27\}$ và $D=\{2;4;9;27;36\}$. Hãy xác định tập hợp $C\cap D$.
+\item Cho hai tập hợp $E=[1;+\infty)$ và $F=(-\infty;3]$. Hãy xác định tập hợp $E\cap F$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Giao của hai tập hợp $C$ và $D$ là $C\cap D=\{4;27\}$.
+\item Giao của hai tập hợp $E$ và $F$ là $E\cap F=[1;3]$.
+
+$[1;+\infty)\cap(-\infty;3]=[1;3]$ (Xem hình biểu diễn trên trục số SGK trang 17)
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 5 (trang 17).} Cho các tập hợp $C=[1;5]$, $D=[-2;3]$. Hãy xác định tập hợp $C\cap D$.
+\par
+\loigiai{$C\cap D=\{x\in\mathbb{R}\mid 1\le x\le 5 \text{ và } -2\le x\le 3\}=\{x\in\mathbb{R}\mid 1\le x\le 3\}=[1;3]$.}
+\end{lt}
+
+\paragraph{Hợp của hai tập hợp}
+\begin{hoatdong}{Hoạt động 8 trang 17}
+Trở lại \textit{tình huống mở đầu}, hãy xác định tập hợp các thành viên tham gia Chuyên đề 1 hoặc Chuyên đề 2.
+\par
+\loigiai{Tập hợp các thành viên tham gia Chuyên đề 1 hoặc Chuyên đề 2 là
+\[\{\text{Nam; Hương; Chi; Tú; Bình; Ngân; Khánh; Hân; Hiền; Lam}\}.\]}
+\end{hoatdong}
+\begin{dl}
+Tập hợp gồm các phần tử thuộc tập hợp $S$ hoặc thuộc tập hợp $T$ gọi là \textit{hợp của hai tập hợp} $S$ và $T$, kí hiệu là $S\cup T$.
+\[S\cup T=\{x\mid x\in S \text{ hoặc } x\in T\}.\]
+\end{dl}
+\begin{itemize}
+\item (Xem Hình 1.7 SGK)
+\end{itemize}
+\begin{vidumau}
+\textit{Ví dụ 7 (trang 17).} Cho hai tập hợp: $C=\{2;3;4;7\}$; $D=\{-1;2;3;4;6\}$.
+
+Hãy xác định tập hợp $C\cup D$. (Xem Hình 1.8 SGK)
+\par \textit{Giải.} Hợp của hai tập hợp $C$ và $D$ là $C\cup D=\{-1;2;3;4;6;7\}$.
+\end{vidumau}
+\begin{vidumau}
+\textit{Ví dụ 8 (trang 17).} Trở lại câu hỏi trong \textit{tình huống mở đầu}. Gọi $A$ là tập hợp những thành viên tham gia Chuyên đề 1, $B$ là tập hợp những thành viên tham gia Chuyên đề 2.
+\par \textit{Giải.} Ta có: $A\cup B=\{\text{Nam; Hương; Chi; Tú; Bình; Ngân; Khánh; Hân; Hiền; Lam}\}$.
+
+Tập $A\cup B$ có 10 phần tử, tức là có 10 thành viên tham gia một hoặc hai chuyên đề.
+
+Số thành viên vắng mặt trong cả hai chuyên đề là:
+\[12-10=2 \text{ (thành viên)}.\]
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 6 (trang 17).} Hãy biểu diễn tập hợp $A\cup B$ bằng biểu đồ Ven, với $A$, $B$ được cho trong HĐ1.
+\par
+\loigiai{Vẽ hai đường kín $A$ và $B$ cắt nhau; miền được bao bởi cả hai đường kín là $A\cup B$, trong đó:
+\begin{itemize}
+\item phần chung của $A$ và $B$ ghi: Tú, Khánh, Hương, Bình, Chi (đó là $A\cap B$);
+\item phần chỉ thuộc $A$ ghi: Nam, Ngân;
+\item phần chỉ thuộc $B$ ghi: Hiền, Lam, Hân.
+\end{itemize}}
+\end{lt}
+
+\paragraph{Hiệu của hai tập hợp}
+\begin{hoatdong}{Hoạt động 9 trang 18}
+Trở lại \textit{tình huống mở đầu}, hãy xác định tập hợp các thành viên chỉ tham gia Chuyên đề 1 mà không tham gia Chuyên đề 2.
+\par
+\loigiai{Tập hợp các thành viên chỉ tham gia Chuyên đề 1 mà không tham gia Chuyên đề 2 là $\{\text{Nam; Ngân}\}$.}
+\end{hoatdong}
+\begin{dl}
+\begin{itemize}
+\item \textit{Hiệu của hai tập hợp} $S$ và $T$ là tập hợp gồm các phần tử thuộc $S$ nhưng không thuộc $T$, kí hiệu là $S\setminus T$.
+\[S\setminus T=\{x\mid x\in S \text{ và } x\notin T\}.\]
+\item Nếu $T\subset S$ thì $S\setminus T$ được gọi là \textit{phần bù} của $T$ trong $S$, kí hiệu là $C_ST$.
+\end{itemize}
+\end{dl}
+\begin{itemize}
+\item (Xem Hình 1.9 SGK) (Xem Hình 1.10 SGK)
+\end{itemize}
+\begin{chuy}
+Chú ý. $C_SS=\varnothing$.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 9 (trang 18).} Cho các tập hợp: $D=\{-2;3;5;6\}$; $E=\{x\mid x \text{ là số nguyên tố nhỏ hơn 10}\}$;
+
+$X=\{x\mid x \text{ là số nguyên dương nhỏ hơn 10}\}$.
+\begin{enumerate}[a)]
+\item Tìm $D\setminus E$ và $E\setminus D$.
+\item $E$ có là tập con của $X$ không? Hãy tìm phần bù của $E$ trong $X$ (nếu có).
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Ta có: $E=\{2;3;5;7\}$.
+
+Do đó, $D\setminus E=\{-2;6\}$; $E\setminus D=\{2;7\}$.
+\item Ta có: $X=\{1;2;3;4;5;6;7;8;9\}$. Vậy $E$ là tập con của $X$.
+
+Phần bù của $E$ trong $X$ là $X\setminus E=C_XE=\{1;4;6;8;9\}$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 7 (trang 18).} Tìm phần bù của các tập hợp sau trong $\mathbb{R}$:
+\begin{enumerate}[a)]
+\item $(-\infty;-2)$;
+\item $[-5;+\infty)$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $C_{\mathbb{R}}(-\infty;-2)=\mathbb{R}\setminus(-\infty;-2)=[-2;+\infty)$.
+\item $C_{\mathbb{R}}[-5;+\infty)=\mathbb{R}\setminus[-5;+\infty)=(-\infty;-5)$.
+\end{enumerate}
+}
+\end{lt}
+\begin{hoatdong}{Vận dụng trang 18}
+Lớp 10A có 24 bạn tham gia thi đấu bóng đá và cầu lông, trong đó có 16 bạn thi đấu bóng đá và 11 bạn thi đấu cầu lông. Giả sử các trận bóng đá và cầu lông không tổ chức đồng thời. Hỏi có bao nhiêu bạn lớp 10A tham gia thi đấu cả bóng đá và cầu lông?
+
+\textit{Gợi ý.} Gọi $x$ là số bạn tham gia thi đấu cả bóng đá và cầu lông. (Xem hình SGK trang 18: biểu đồ Ven với các phần $16-x$; $x$; $11-x$.)
+
+Ta có: $n(A\cup B)=n(A)+n(B)-n(A\cap B)$.
+\par
+\loigiai{Gọi $A$ là tập hợp các bạn thi đấu bóng đá, $B$ là tập hợp các bạn thi đấu cầu lông. Khi đó $n(A)=16$, $n(B)=11$, $n(A\cup B)=24$ và $x=n(A\cap B)$.
+
+Ta có $n(A\cup B)=n(A)+n(B)-n(A\cap B)$ nên $24=16+11-x$, suy ra $x=3$.
+
+Vậy có 3 bạn lớp 10A tham gia thi đấu cả bóng đá và cầu lông.}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
+
 \subsubsection{Các khái niệm cơ bản về tập hợp}
 \begin{hoatdong}{Khởi động}
 	Câu lạc bộ Lịch sử có $12$ thành viên (không có hai bạn nào trùng tên), tổ chức hai chuyên đề trên một phần mềm họp trực tuyến. Tên các thành viên tham gia mỗi chuyên đề được hiển thị trên màn hình:
@@ -305,7 +789,6 @@
 		\item Các phép toán giao, hợp, hiệu của hai tập hợp và phần bù của một tập con.
 	\end{itemize}
 \end{emdahoc}
-
 \begin{emcothe}
 	\begin{itemize}
 		\item Nhận biết và biểu diễn các tập hợp số, khoảng, đoạn, nửa khoảng trên trục số.
@@ -313,7 +796,6 @@
 		\item Sử dụng biểu đồ Ven để giải quyết các bài toán đếm hoặc các tình huống thực tế liên quan đến tập hợp.
 	\end{itemize}
 \end{emcothe}
-
 \begin{emcobiet}
 	\paragraph{Nghịch lí Russel và lý thuyết tập hợp}
 	Vào cuối thế kỉ XIX, nhà toán học Đức Georg Cantor (1845 – 1918) đã sáng lập ra Lý thuyết tập hợp ngây thơ (Naive Set Theory), một bước ngoặt vĩ đại làm thay đổi bộ mặt toán học hiện đại. Tuy nhiên, vào năm 1901, nhà triết học và toán học người Anh Bertrand Russell đã chỉ ra một nghịch lí nổi tiếng mang tên ông: "Xét tập hợp $R$ gồm tất cả các tập hợp không tự chứa chính nó làm phần tử. Hỏi $R$ có chứa chính nó không?". Nếu $R$ không chứa $R$, thì theo định nghĩa, $R$ phải thuộc $R$. Ngược lại, nếu $R$ chứa $R$, thì $R$ lại không thuộc $R$. Sự xuất hiện của nghịch lí này đã dẫn đến một cuộc đại khủng hoảng trong cơ sở toán học và thúc đẩy việc xây dựng Lý thuyết tập hợp tiên đề hệ thống hoá chặt chẽ hơn.
