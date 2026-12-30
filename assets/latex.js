@@ -364,7 +364,7 @@
      mode "thay": thay cả bài (giữ dòng chú thích đầu tệp và \subsection đầu);
      mode "gop": mục mới thay mục cùng tên, mục cũ không có trong bản mới giữ lại đúng chỗ, hình cũ (TikZ, ảnh) đặt vào chỗ (Xem Hình … SGK) hoặc cuối mục khi mục mới chưa có hình. */
   // đoạn dán là chính prompt 📒 (chưa qua NotebookLM)
-  const isPrompt = t => /TRANG HIỆN CÓ TRÊN WEB|Dựa CHỈ vào nguồn SGK|^\s*Quy tắc:\s*$/m.test(t);
+  const isPrompt = t => /TRANG HIỆN CÓ TRÊN WEB|Dựa CHỈ vào (nguồn )?SGK|^\s*Quy tắc:\s*$/m.test(t);
   function tidyTex(t) {
     t = clean(t); const fs = [...t.matchAll(/(`{3,})[ \t]*(?:latex|tex)?[ \t]*\n([\s\S]*?)\n[ \t]*\1/gi)].map(m => m[2]); // NotebookLM hay bọc mã trong ``` kèm lời giải thích: lấy khối mã dài nhất
     if (fs.length && t.replace(/(`{3,})[\s\S]*?\1/g, "").trim()) t = fs.sort((x, y) => y.length - x.length)[0];
@@ -397,10 +397,11 @@
   const figCount = t => figKeys(t).length;
   // hình nào của bản cũ chưa có trong bản mới thì thêm vào cuối bài (trước Em đã học…): không hình nào bị mất
   // hình thiếu: đặt vào cuối mục cùng tên của bản mới; không khớp mục nào thì gom vào cuối bài (rest = số hình chưa xếp được chỗ)
+  const put = (body, f) => { let q = 0; body = body.replace(XEM_RE, x => q < f.length ? "\n" + f[q++] + "\n" : x); return q < f.length ? addEnd(body, f.slice(q).join("\n")) : body; }; // hình đặt vào chỗ (Xem Hình …), còn lại cuối mục
   function ltKeepFigs(oldT, text) {
     oldT = clean(oldT); const [oPre, oS] = ltSplit(oldT), [nPre, nS] = ltSplit(text), body = nS.map(n => n.body), left = []; let n = 0;
     for (const [title, src] of [["", oPre], ...oS.map(o => [o.title, o.body])]) { const miss = ltFigs(src).filter(f => !figIn(text, f)); if (!miss.length) continue; n += miss.length;
-      const k = title ? nS.findIndex(x => ltSame(title, x.title)) : -1; if (k >= 0) body[k] = addEnd(body[k], miss.join("\n")); else left.push(...miss); }
+      const k = title ? nS.findIndex(x => ltSame(title, x.title)) : -1; if (k >= 0) body[k] = put(body[k], miss); else left.push(...miss); }
     if (!n) return { text, n: 0, rest: 0 };
     let out = nPre + nS.map((x, k) => x.head + body[k]).join(""); if (left.length) out = addEnd(out, "\\paragraph{Hình minh họa (chưa xếp được chỗ)}\n" + left.join("\n"));
     return { text: tidyTex(out), n, rest: left.reduce((a, f) => a + figKeys(f).length, 0) };
@@ -410,7 +411,6 @@
     const [oPre, oS] = ltSplit(oldT), [nPre0, nS] = ltSplit(newT), info = { sec: nS.length, kept: [], figs: 0, same: 0, oldFigs: figCount(oldT), rest: 0 };
     const lead = (oPre.match(/^(?:[ \t]*%.*\n|\s*\n)*/) || [""])[0], sub = /\\subsection\*?\s*\{/.test(newT) ? "" : ((/^[ \t]*\\subsection\*?\s*\{[^\n]*\n?/m.exec(oPre) || [""])[0]);
     if (mode !== "gop") return { text: tidyTex(lead + sub + newT), info };
-    const put = (body, f) => { let q = 0; body = body.replace(XEM_RE, x => q < f.length ? "\n" + f[q++] + "\n" : x); return q < f.length ? addEnd(body, f.slice(q).join("\n")) : body; }; // hình đặt vào chỗ (Xem Hình …), còn lại cuối mục
     const hasEm = EM_RE.test(newT); EM_RE.lastIndex = 0; const strip = x => hasEm ? x.replace(EM_RE, "") : x;
     const paras = nS.map(n => [...n.body.matchAll(/\\paragraph\*?\s*\{([^{}]*)\}/g)].map(x => x[1]));
     const used = new Set(), match = oS.map(o => { let k = nS.findIndex((n, j) => !used.has(j) && ltSame(o.title, n.title)); if (k >= 0) used.add(k); else k = paras.findIndex(ps => ps.some(t => ltSame(o.title, t))); return k; }); // mục cũ trùng một \paragraph của bản mới cũng coi là đã có

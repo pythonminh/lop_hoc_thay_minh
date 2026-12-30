@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["256", "30/12/2026", ["ADMIN: prompt 📒 NotebookLM rút gọn còn khoảng 1 000 kí tự, dán vừa ô chat; không gửi kèm mã trang nữa (nút 💾 Tải mã trang để thêm làm nguồn khi cần). Hình của trang cũ do nút Gộp giữ lại, đặt vào đúng chỗ ghi (Xem Hình … SGK)"]],
     ["255", "30/12/2026", ["ADMIN: khung Gộp lý thuyết nhận ra khi dán nhầm prompt 📒 (chưa qua NotebookLM) và báo, không đưa vào trang; câu trả lời NotebookLM có lời giải thích kèm khối mã thì chỉ lấy phần mã"]],
     ["254", "30/12/2026", ["ADMIN › Trợ lý soạn đề: nút 📚 Lý thuyết mở khung chọn bài, dán bản NotebookLM rồi Gộp (giữ hình, mục cũ), Gộp bằng AI hoặc Thay hẳn vào trang lý thuyết của bài đó; kết quả mở ở khung sửa để xem trước, bấm 💾 mới lưu"]],
     ["253", "30/12/2026", ["ADMIN: cập nhật lý thuyết từ NotebookLM không còn mất hình. Nút 📒 Prompt NotebookLM gửi kèm mã trang đang có và dặn giữ nguyên mọi ảnh, bảng ảnh, hình TikZ; cách Gộp kiểm tra lại, hình nào thiếu thì đặt vào cuối mục cùng tên, không khớp thì để ở cuối bài và báo số hình; Thay hẳn hỏi lại khi trang đang có hình"]],
@@ -3524,42 +3525,26 @@ ${items}`;
     x.onclick = e => { e.stopPropagation(); secDialog(f, doc, a, b, title); }; at.append(x); return x;
   }
   /* ADMIN soạn lại lý thuyết: prompt cho NotebookLM (nguồn là SGK thầy tải lên), đúng các khung web đọc được */
-  function ltPrompt(f, cur = "") { // cur: mã LaTeX trang đang có, để NotebookLM giữ nguyên các hình
-    const bai = lessonName(f.lesson || f.chapter || f.title || ""), ml = [mon(f), (/\d+/.exec(f.grade || "") || [""])[0]].filter(Boolean).join(" ");
-    return `Dựa CHỈ vào nguồn SGK đã tải lên, soạn phần lý thuyết của ${/^Bài\s/i.test(bai) ? "" : "bài "}${bai}${ml ? ` (${ml})` : ""} bằng LaTeX, chỉ xuất code, không giải thích, không bọc trong \`\`\`.
-Quy tắc:
-- Mỗi mục lớn: \\subsubsection{...}; mục nhỏ: \\paragraph{...}. Không đánh số mục bằng tay, không viết \\documentclass hay \\begin{document}.
-- Nội dung lý thuyết: itemize.
-- Mọi nội dung trong khung vàng của SGK (định nghĩa, định luật, kết luận): chép NGUYÊN VĂN, không diễn đạt lại, không thêm bớt chữ nào, đặt trong \\begin{dl} ... \\end{dl}, đúng vị trí như trong SGK. Không đưa vào dl những gì không nằm trong khung vàng.
-- Mỗi câu hỏi/hoạt động trong SGK: \\begin{hoatdong}{Hoạt động [số] trang [trang]} đề bài \\par \\loigiai{ lời giải } \\end{hoatdong}; hoạt động mở đầu bài dùng \\begin{hoatdong}{Khởi động}; nhiều ý thì enumerate.
-- Câu hỏi luyện tập thêm: \\begin{lt} đề \\par \\loigiai{ lời giải } \\end{lt}
-- Cuối bài lần lượt \\begin{emdahoc} ... \\end{emdahoc}, \\begin{emcothe} ... \\end{emcothe}, \\begin{emcobiet} ... \\end{emcobiet}, mỗi khung dùng itemize.
-- Công thức trong dòng $...$, riêng dòng \\[ ... \\] (công thức cần đánh số dùng \\begin{equation} ... \\end{equation}); số thập phân 0{,}6; đơn vị \\mathrm{...}, cách số bằng \\ như $0{,}6\\ \\mathrm{kg/m^3}$.
-- Không dùng \\textbf, không tô đậm.
-- Không dùng tikz, không chèn hình; chỗ cần hình ghi (Xem Hình [số] SGK).
-- Giữ đúng số hoạt động, số trang, thuật ngữ như trong SGK.${ltOld(cur)}`;
+  function ltPrompt(f, cur = "") { // ngắn gọn để dán vừa ô chat NotebookLM; hình cũ do nút Gộp giữ lại
+    const bai = lessonName(f.lesson || f.chapter || f.title || ""), ml = [mon(f), (/\d+/.exec(f.grade || "") || [""])[0]].filter(Boolean).join(" "), has = ltHas(cur);
+    return `Dựa CHỈ vào SGK đã tải lên, soạn phần lý thuyết ${/^Bài\s/i.test(bai) ? "" : "bài "}${bai}${ml ? ` (${ml})` : ""} bằng LaTeX. Chỉ xuất code, không giải thích.
+- Mục lớn \\subsubsection{...}, mục nhỏ \\paragraph{...}; không đánh số tay; nội dung dùng itemize.
+- Khung vàng SGK (định nghĩa, định luật, kết luận): chép NGUYÊN VĂN trong \\begin{dl}...\\end{dl}, đúng vị trí; chỉ những gì nằm trong khung vàng.
+- Hoạt động, câu hỏi SGK: \\begin{hoatdong}{Hoạt động [số] trang [trang]} đề \\par \\loigiai{lời giải} \\end{hoatdong}; mở đầu bài dùng {Khởi động}; nhiều ý dùng enumerate.
+- Luyện tập thêm: \\begin{lt} đề \\par \\loigiai{lời giải} \\end{lt}.
+- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemize.
+- Công thức $...$, \\[...\\] hoặc equation; số thập phân 0{,}6; đơn vị \\mathrm{...}.
+- Không \\textbf, không tikz, không chèn hình; mỗi chỗ SGK có hình ghi đúng chỗ: (Xem Hình [số] SGK).
+- Giữ đúng số hoạt động, số trang, thuật ngữ SGK.${has ? `
+- Nếu có nguồn « Trang hiện có » thì giữ thêm các ý của nguồn đó mà SGK không có, đặt đúng mục; bỏ qua hình của nguồn đó.` : ""}`;
   }
-  // trang đã có nội dung: gửi kèm mã hiện tại, dặn giữ nguyên văn mọi hình (ảnh, bảng ảnh, TikZ) ở đúng chỗ
-  function ltOld(cur) {
-    const t = String(cur || "").replace(/^[ \t]*%.*\n?/gm, "").trim(); if (t.length < 200) return "";
-    const n = window.LX?.figCount ? window.LX.figCount(t) : 0;
-    return `
-
-TRANG HIỆN CÓ TRÊN WEB (mã LaTeX bên dưới)${n ? `, có ${n} hình` : ""}:
-- Giữ NGUYÊN VĂN mọi dòng \\includegraphics (không đổi tên tệp, đường dẫn images/…, kích thước), mọi khối \\begin{center} … \\end{center}, \\begin{tabular} … \\end{tabular}, \\begin{figure} chứa hình kèm chú thích, mọi \\begin{tikzpicture} … \\end{tikzpicture} và \\haicotchay có hình.
-- Đặt mỗi hình đó đúng vị trí tương ứng trong bài mới, ngay cạnh nội dung mà hình minh họa; không bỏ hình nào. Riêng các hình này không áp dụng quy tắc « không chèn hình » ở trên.
-- Nội dung của trang hiện có mà SGK không có thì giữ lại, đặt đúng mục.
-
-\`\`\`latex
-${t}
-\`\`\``;
-  }
+  const ltHas = cur => String(cur || "").replace(/^[ \t]*%.*\n?/gm, "").trim().length >= 200; // trang đã có nội dung
   function ltPromptDlg(f, cur) {
     const t = ltPrompt(f, cur), d = document.createElement("dialog"); d.className = "ltPr";
-    d.innerHTML = `<h3 style="margin:0 0 6px">📒 Prompt soạn lý thuyết cho NotebookLM</h3><p class="muted sm" style="margin:0 0 8px">Mở NotebookLM, tải SGK của bài lên làm nguồn, dán prompt này vào ô chat. NotebookLM trả mã LaTeX thì bấm ✏️ Mở khung sửa, chọn 📥 Dán bản NotebookLM để thay hoặc gộp với bản đang có, xem trước rồi lưu.</p><textarea readonly rows="16" style="width:100%;font:13px/1.5 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:8px 10px">${esc(t)}</textarea><div class="row wrap" style="margin-top:10px;gap:8px"><button type="button" class="btn primary" data-o="go">🔗 Chép và mở NotebookLM</button><button type="button" class="btn" data-o="cp">📋 Chép prompt</button>${f.path && !location.hash.startsWith("#/admin") ? `<a class="btn" href="#/admin?p=${encodeURIComponent(f.path)}" data-o="x">✏️ Mở khung sửa</a>` : ""}<button type="button" class="btn ghost" data-o="x">Đóng</button></div>`;
+    d.innerHTML = `<h3 style="margin:0 0 6px">📒 Prompt soạn lý thuyết cho NotebookLM</h3><p class="muted sm" style="margin:0 0 8px">Mở NotebookLM, tải SGK của bài lên làm nguồn, dán prompt này vào ô chat (${t.length.toLocaleString("vi")} kí tự).${ltHas(cur) ? " Muốn NotebookLM giữ cả ý riêng của trang đang có thì bấm 💾 Tải mã trang rồi thêm tệp đó làm nguồn « Trang hiện có »." : ""} Chép câu trả lời của NotebookLM, mở ✏️ khung sửa, bấm 📥 Dán bản NotebookLM, chọn Gộp: hình cũ tự được giữ, xem trước rồi lưu.</p><textarea readonly rows="16" style="width:100%;font:13px/1.5 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:8px 10px">${esc(t)}</textarea><div class="row wrap" style="margin-top:10px;gap:8px"><button type="button" class="btn primary" data-o="go">🔗 Chép và mở NotebookLM</button><button type="button" class="btn" data-o="cp">📋 Chép prompt</button>${ltHas(cur) ? '<button type="button" class="btn" data-o="dl" title="Tải mã LaTeX trang đang có thành tệp .txt để thêm làm nguồn trong NotebookLM">💾 Tải mã trang (.txt)</button>' : ""}${f.path && !location.hash.startsWith("#/admin") ? `<a class="btn" href="#/admin?p=${encodeURIComponent(f.path)}" data-o="x">✏️ Mở khung sửa</a>` : ""}<button type="button" class="btn ghost" data-o="x">Đóng</button></div>`;
     d.style.cssText = "border:0;border-radius:14px;padding:16px;width:min(760px,96vw);max-height:94dvh";
     const cp = () => copyText(t).then(() => toast("Đã chép prompt."), () => { d.querySelector("textarea").select(); toast("Máy chặn sao chép: bôi đen rồi Ctrl+C."); });
-    d.onclick = e => { const o = e.target.closest("[data-o]")?.dataset.o; if (o === "go") { cp(); window.open("https://notebooklm.google.com/", "_blank", "noopener"); } else if (o === "cp") cp(); else if (o === "x") d.close(); };
+    d.onclick = e => { const o = e.target.closest("[data-o]")?.dataset.o; if (o === "go") { cp(); window.open("https://notebooklm.google.com/", "_blank", "noopener"); } else if (o === "cp") cp(); else if (o === "dl") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([String(cur)], { type: "text/plain;charset=utf-8" })); a.download = `Trang hien co - ${lessonName(f.lesson || f.chapter || "ly thuyet").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/[^\w .-]+/g, " ").trim().slice(0, 60)}.txt`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); } else if (o === "x") d.close(); };
     d.onclose = () => d.remove(); document.body.append(d); d.showModal(); cp();
   }
   function secTools(root, f, doc) {
