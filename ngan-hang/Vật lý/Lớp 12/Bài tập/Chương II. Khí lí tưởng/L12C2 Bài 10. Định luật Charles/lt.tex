@@ -6,20 +6,73 @@
 % Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
 \subsection{Lý thuyết trọng tâm}
+\begin{hoatdong}{Khởi động}
+	Khi giữ nguyên áp suất của một khối lượng khí xác định thì thể tích của khí phụ thuộc như thế nào vào nhiệt độ của nó?
+	\par
+	\loigiai{
+		Khi áp suất không đổi, nhiệt độ tăng thì thể tích khí tăng: thể tích tỉ lệ thuận với nhiệt độ tuyệt đối của khí (định luật Charles).
+	}
+\end{hoatdong}
 
-\subsubsection{1. Định luật Charles}
-
-\begin{kienthuc}
-\textbf{Quá trình đẳng áp} là quá trình biến đổi trạng thái khi áp suất giữ không đổi.
-
-Khi áp suất của một khối lượng khí xác định giữ không đổi thì thể tích của khí \textbf{tỉ lệ thuận} với nhiệt độ tuyệt đối của nó:
-\[\dfrac VT=\text{hằng số}\quad\text{hay}\quad\dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}.\]
-\end{kienthuc}
-
+\subsubsection{Định luật Charles}
+\paragraph{Quá trình đẳng áp}
+\begin{dl}
+	Quá trình biến đổi trạng thái của một khối lượng khí xác định khi giữ áp suất không đổi được gọi là quá trình đẳng áp.
+\end{dl}
+\paragraph{Nghiên cứu của Charles}
+\begin{itemize}
+	\item Năm 1787, nhà vật lí người Pháp là Charles (Sác-lơ) đã dùng thực nghiệm để nghiên cứu sự thay đổi thể tích theo nhiệt độ của một khối lượng khí xác định trong quá trình đẳng áp. Làm thí nghiệm với các chất khí khác nhau, ông nhận thấy khi tăng nhiệt độ khí từ $t_0 = 0\ ^\circ\mathrm{C}$ tới $t\ ^\circ\mathrm{C}$ đồng thời giữ áp suất không đổi thì độ tăng thể tích của 1 đơn vị thể tích khí khi được tăng thêm 1 đơn vị nhiệt độ của các chất khí khác nhau đều bằng nhau và bằng $\dfrac{1}{273}$:
+	\[ \dfrac{V - V_0}{V_0\Delta t} = \dfrac{1}{273} \qquad (10.1) \]
+	Trong đó $V_0$ là thể tích khí ở nhiệt độ $0\ ^\circ\mathrm{C}$; $V$ là thể tích khí ở nhiệt độ $t\ ^\circ\mathrm{C}$; $\Delta t$ là độ tăng nhiệt độ của khí.
+	\item Nếu kí hiệu $\alpha = \dfrac{1}{273}$ thì $V = V_0(1 + \alpha\Delta t)$. Vì $\Delta t = t - t_0 = t$ nên:
+	\[ V = V_0(1 + \alpha t) \qquad (10.2) \]
+	\item Đồ thị biểu diễn sự phụ thuộc của thể tích $V$ theo nhiệt độ Celsius được vẽ ở Hình 10.1a. (Xem Hình 10.1 SGK)
+\end{itemize}
+\begin{hoatdong}{Hoạt động trang 41}
+	Hãy giải thích cách vẽ đồ thị của hàm: $V = V_0(1 + \alpha t)$ trong Hình 10.1a.
+	\par
+	\loigiai{
+		$V = V_0 + V_0\alpha t$ là hàm bậc nhất của $t$ nên đồ thị là một đường thẳng. Tại $t = 0\ ^\circ\mathrm{C}$ thì $V = V_0$ (giao điểm với trục $V$); tại $t = -273\ ^\circ\mathrm{C}$ thì $V = V_0\left(1 - \dfrac{273}{273}\right) = 0$ (giao điểm với trục $t$). Nối hai điểm này được đường biểu diễn; phần ứng với nhiệt độ rất thấp vẽ nét đứt vì không đo được.
+	}
+\end{hoatdong}
+\begin{itemize}
+	\item Đồ thị vẽ ở Hình 10.1a cho thấy đường biểu diễn không đi qua gốc toạ độ chứng tỏ thể tích $V$ của khí không tăng tỉ lệ thuận với nhiệt độ Celsius.
+\end{itemize}
+\begin{hoatdong}{Hoạt động trang 41}
+	Hãy chứng tỏ rằng nếu đổi nhiệt độ Celsius $t$ trong hệ thức (10.2) sang nhiệt độ Kelvin $T$ tương ứng thì sẽ được một hệ thức mới chứng tỏ thể tích $V$ của chất khí tỉ lệ thuận với nhiệt độ Kelvin: $\dfrac{V}{T} = \text{hằng số}$.
+	\par
+	\loigiai{
+		Với $t = T - 273$:
+		\[ V = V_0\left(1 + \dfrac{T - 273}{273}\right) = V_0\cdot\dfrac{T}{273} \]
+		Suy ra $\dfrac{V}{T} = \dfrac{V_0}{273} = \text{hằng số}$: thể tích khí tỉ lệ thuận với nhiệt độ Kelvin.
+	}
+\end{hoatdong}
 \begin{chuy}
-Phải đổi nhiệt độ ra kelvin: $T(\ \mathrm{K})=t(^\circ\mathrm{C})+273$. Thể tích \textbf{không} tỉ lệ thuận với nhiệt độ Celsius: khí nóng từ $20^\circ\mathrm{C}$ lên $40^\circ\mathrm{C}$ thì thể tích không tăng gấp đôi.
+	\textit{Độ không tuyệt đối:} Đồ thị vẽ ở Hình 10.1a cho thấy nếu kéo dài đường biểu diễn thì đường này sẽ cắt trục nhiệt độ ở $-273\ ^\circ\mathrm{C}$. Ở nhiệt độ này, thể tích của lượng khí sẽ bằng 0. Điều này chứng tỏ người ta không thể hạ nhiệt độ xuống tới $-273\ ^\circ\mathrm{C}$ vì thể tích của một lượng khí không thể bằng 0. Chính vì thế mà người ta gọi nhiệt độ này là \textit{độ không tuyệt đối} và dùng nó làm mốc nhiệt độ thấp nhất của thang nhiệt độ Kelvin ($0\ \mathrm{K}$). Tính chất của các chất ở nhiệt độ này đã được nêu trong Bài 3, Chương I.
 \end{chuy}
-
+\paragraph{Định luật Charles}
+\begin{dl}
+	Khi áp suất của một khối lượng khí xác định giữ không đổi thì thể tích của khí tỉ lệ thuận với nhiệt độ tuyệt đối của nó:
+	\[ \dfrac{V}{T} = \text{hằng số} \qquad (10.3) \]
+\end{dl}
+\begin{itemize}
+	\item Nếu gọi $V_1$, $T_1$ lần lượt là thể tích và nhiệt độ tuyệt đối ở trạng thái 1; $V_2$, $T_2$ lần lượt là thể tích và nhiệt độ tuyệt đối ở trạng thái 2 thì:
+	\[ \dfrac{V_1}{T_1} = \dfrac{V_2}{T_2} \qquad (10.4) \]
+	\item Đồ thị biểu diễn định luật Charles như Hình 10.1b.
+\end{itemize}
+\begin{hoatdong}{Câu hỏi trang 42}
+	\begin{enumerate}
+		\item Ứng với các áp suất khác nhau của cùng một lượng khí, ta có những đường đẳng áp khác nhau. Hình 10.2 vẽ hai đường đẳng áp của cùng một lượng khí ứng với hai áp suất $p_1$ và $p_2$. Hãy so sánh $p_1$ và $p_2$. (Xem Hình 10.2 SGK)
+		\item Hãy tìm ví dụ về ứng dụng định luật Charles trong đời sống.
+	\end{enumerate}
+	\par
+	\loigiai{
+		\begin{enumerate}
+			\item Kẻ một đường thẳng đứng ứng với cùng nhiệt độ $T$: đường $p_1$ cho thể tích $V_1$ lớn hơn thể tích $V_2$ của đường $p_2$. Cùng lượng khí, cùng nhiệt độ thì thể tích lớn hơn ứng với áp suất nhỏ hơn (định luật Boyle), nên $p_1 < p_2$.
+			\item Khinh khí cầu: đốt nóng không khí trong khí cầu, khí nở ra, khối lượng riêng giảm nên khí cầu bay lên; quả bóng bàn bị móp thả vào nước nóng sẽ phồng trở lại; không bơm lốp xe quá căng khi trời nắng nóng.
+		\end{enumerate}
+	}
+\end{hoatdong}
 \subsubsection{2. Đường đẳng áp}
 
 \begin{center}
@@ -36,36 +89,50 @@ $(p,V)$ hoặc $(p,T)$ & Đoạn thẳng vuông góc với trục $p$ \\ \hline
 Cùng một lượng khí, trong hệ $(V,T)$ đường có độ dốc lớn hơn ứng với áp suất \textbf{nhỏ hơn}.
 \end{chuy}
 
-\subsubsection{3. Thí nghiệm minh hoạ}
-
-\begin{kienthuc}
-\begin{enumerate}
-\item Dùng xi lanh thuỷ tinh có pit-tông nhẹ, dễ dịch chuyển, chứa một lượng khí. Áp suất khí luôn cân bằng với áp suất khí quyển.
-\item Nhúng xi lanh vào nước nóng, chờ cân bằng nhiệt, đọc thể tích $V$ và nhiệt độ $t$.
-\item Để nước nguội dần, đọc nhiều cặp số liệu, tính $\dfrac VT$ và vẽ đồ thị.
-\end{enumerate}
-\end{kienthuc}
-
-\begin{vidumau}
-\textbf{Ví dụ 1.} Một lượng khí ở $27^\circ\mathrm{C}$ có thể tích $6{,}0\ \mathrm{l}$. Đun nóng đẳng áp đến $77^\circ\mathrm{C}$. Tính thể tích khí khi đó.
-
-\textit{Lời giải.} $T_1=300\ \mathrm{K}$, $T_2=350\ \mathrm{K}$. $V_2=V_1\dfrac{T_2}{T_1}=6{,}0\cdot\dfrac{350}{300}=7{,}0\ \mathrm{l}$.
-\end{vidumau}
-
-\begin{emdahoc}
-\begin{itemize}
-\item Định luật Charles: ở áp suất không đổi, $\dfrac VT$ không đổi.
-\item Phải dùng nhiệt độ tuyệt đối khi áp dụng định luật.
-\end{itemize}
-\end{emdahoc}
-
-\begin{emcothe}
-\begin{itemize}
-\item Giải thích vì sao khinh khí cầu bay lên khi đốt nóng không khí bên trong.
-\item Giải thích vì sao quả bóng bàn bị móp phồng lại khi thả vào nước nóng.
-\end{itemize}
-\end{emcothe}
-
+\subsubsection{Thí nghiệm minh hoạ định luật Charles}
+\begin{hoatdong}{Hoạt động trang 42}
+	\begin{itemize}
+		\item Chuẩn bị: xi lanh thuỷ tinh dung tích $50\ \mathrm{mL}$, có độ chia nhỏ nhất $1\ \mathrm{mL}$ (1); nhiệt kế điện tử (2); ba cốc thuỷ tinh (3), (4), (5); nút cao su để bịt đầu ra của xi lanh; giá đỡ thí nghiệm (6); nước đá, nước ấm, nước nóng; dầu bôi trơn. (Xem Hình 10.3 SGK)
+		\item Tiến hành:
+		\begin{itemize}
+			\item Bước 1: Cho một chút dầu bôi trơn vào pit-tông để pit-tông dễ dàng di chuyển trong xi lanh. Điều chỉnh pit-tông ở mức $30\ \mathrm{mL}$, bịt đầu ra của xi lanh bằng nút cao su.
+			\item Bước 2: Ghi giá trị nhiệt độ phòng và thể tích không khí trong xi lanh vào vở tương tự như Bảng 10.1.
+			\item Bước 3: Đổ nước đá vào cốc (3).
+			\item Bước 4: Nhúng xi lanh và nhiệt kế vào cốc. Sau khoảng thời gian 3 phút, ghi giá trị thể tích $V$ của không khí trong xi lanh và nhiệt độ $t$ vào bảng số liệu.
+			\item Bước 5: Lần lượt đổ nước ấm vào cốc (4) và nước nóng vào cốc (5). Thực hiện tương tự bước 4 ở mỗi trường hợp.
+		\end{itemize}
+	\end{itemize}
+	Bảng 10.1. Ví dụ về kết quả thí nghiệm minh hoạ định luật Charles:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			Lần thí nghiệm & $t$ ($^\circ\mathrm{C}$) & $T$ (K) & $V$ (mL) \\
+			\hline
+			1 & $24{,}5$ & $297{,}5$ & $30$ \\
+			2 & $0{,}5$ & $273{,}5$ & $27$ \\
+			3 & $41{,}5$ & $314{,}5$ & $33$ \\
+			4 & $59{,}3$ & $332{,}3$ & $35$ \\
+			\hline
+		\end{tabular}
+	\end{center}
+	Từ kết quả thí nghiệm, thực hiện các yêu cầu sau:
+	\begin{itemize}
+		\item Tính $T$, $\dfrac{V}{T}$.
+		\item Từ số liệu thu được, vẽ đồ thị mối quan hệ $V$, $T$. (Xem Hình 10.4 SGK)
+	\end{itemize}
+	\begin{enumerate}
+		\item Kết quả thí nghiệm thu được có phù hợp với định luật Charles không?
+		\item Giải thích tại sao có thể coi quá trình biến đổi trạng thái của khí trong thí nghiệm trên là quá trình đẳng áp?
+	\end{enumerate}
+	\par
+	\loigiai{
+		Tỉ số $\dfrac{V}{T}$ (mL/K): lần 1: $0{,}101$; lần 2: $0{,}099$; lần 3: $0{,}105$; lần 4: $0{,}105$.
+		\begin{enumerate}
+			\item Tỉ số $\dfrac{V}{T}$ gần như không đổi (chênh lệch vài phần trăm do sai số đo), các điểm trên đồ thị $V$ -- $T$ nằm gần một đường thẳng mà đường kéo dài đi qua gốc toạ độ, nên kết quả phù hợp với định luật Charles.
+			\item Pit-tông dịch chuyển tự do (đã bôi trơn) nên khí trong xi lanh luôn cân bằng với áp suất khí quyển bên ngoài; áp suất khí quyển trong thời gian thí nghiệm coi như không đổi nên quá trình là đẳng áp.
+		\end{enumerate}
+	}
+\end{hoatdong}
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}
 Học xong lý thuyết, bấm vào từng mục để làm bài.
@@ -92,3 +159,50 @@ Học xong lý thuyết, bấm vào từng mục để làm bài.
 \end{itemize}
 \end{itemize}
 \end{chuy}
+
+\subsubsection{Bài tập ví dụ và vận dụng}
+\begin{hoatdong}{Bài tập ví dụ trang 43}
+	Khi tăng nhiệt độ của một lượng khí xác định từ $32\ ^\circ\mathrm{C}$ lên $117\ ^\circ\mathrm{C}$ và giữ áp suất không đổi thì thể tích khí tăng thêm $1{,}7$ lít. Tìm thể tích của lượng khí trước và sau khi tăng nhiệt độ.
+	\par
+	\loigiai{
+		Hiện tượng trong bài là quá trình đẳng áp. Trạng thái 1: $T_1 = 305\ \mathrm{K}$; $V_1$. Trạng thái 2: $T_2 = 390\ \mathrm{K}$; $V_2 = V_1 + 1{,}7\ \mathrm{L}$. Áp dụng định luật Charles:
+		\[ \dfrac{V_1}{T_1} = \dfrac{V_2}{T_2} \Rightarrow \dfrac{V_1}{305} = \dfrac{V_1 + 1{,}7}{390} \]
+		Suy ra: $V_1 = 6{,}1\ \mathrm{L}$; $V_2 = 7{,}8\ \mathrm{L}$.
+	}
+\end{hoatdong}
+\begin{hoatdong}{Bài tập vận dụng trang 44}
+	\begin{enumerate}
+		\item Thể tích của một lượng khí xác định tăng thêm $10\%$ khi nhiệt độ của khí được tăng tới $47\ ^\circ\mathrm{C}$. Xác định nhiệt độ ban đầu của lượng khí, biết quá trình trên là đẳng áp.
+		\item Một khối lượng khí $12\ \mathrm{g}$ có thể tích 4 lít ở nhiệt độ $7\ ^\circ\mathrm{C}$. Sau khi được đun nóng đẳng áp thì khối lượng riêng của khí là $1{,}2\ \mathrm{g/lít}$. Xác định nhiệt độ của khí sau khi được đun nóng.
+	\end{enumerate}
+	\par
+	\loigiai{
+		\begin{enumerate}
+			\item $V_2 = 1{,}1V_1$, $T_2 = 320\ \mathrm{K}$. Theo định luật Charles:
+			\[ T_1 = \dfrac{V_1T_2}{V_2} = \dfrac{320}{1{,}1} \approx 291\ \mathrm{K}\ (\approx 18\ ^\circ\mathrm{C}) \]
+			\item Thể tích sau khi đun nóng: $V_2 = \dfrac{m}{D_2} = \dfrac{12}{1{,}2} = 10\ \mathrm{lít}$. Với $T_1 = 280\ \mathrm{K}$:
+			\[ T_2 = \dfrac{V_2T_1}{V_1} = \dfrac{10\cdot 280}{4} = 700\ \mathrm{K}\ (427\ ^\circ\mathrm{C}) \]
+		\end{enumerate}
+	}
+\end{hoatdong}
+
+\subsubsection{Các định luật Boyle và Charles là các định luật gần đúng}
+\begin{itemize}
+	\item Các định luật Boyle và Charles được rút ra từ những thí nghiệm thực hiện trong điều kiện áp suất không quá $10^5\ \mathrm{Pa}$, nhiệt độ không dưới $200\ \mathrm{K}$.
+	\item Các thí nghiệm thực hiện trong điều kiện áp suất rất cao và nhiệt độ rất thấp cho kết quả không phù hợp với các định luật trên.
+	\item Tuy nhiên, sự khác biệt giữa khí lí tưởng và khí thực không lớn ở điều kiện bình thường về áp suất và nhiệt độ nên người ta vẫn có thể áp dụng các định luật của khí lí tưởng cho khí thực nếu không cần độ chính xác cao.
+\end{itemize}
+\begin{dl}
+	Để phân biệt khí lí tưởng với khí thực người ta định nghĩa khí lí tưởng là khí tuân theo đúng các định luật Boyle và Charles.
+\end{dl}
+
+\begin{emdahoc}
+	\begin{itemize}
+		\item Định luật Charles: Khi áp suất của một khối lượng khí xác định giữ không đổi thì thể tích của khí tỉ lệ thuận với nhiệt độ tuyệt đối của nó: $\dfrac{V}{T} = \text{hằng số}$ hay $\dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}$.
+	\end{itemize}
+\end{emdahoc}
+\begin{emcothe}
+	\begin{itemize}
+		\item Dùng định luật Charles giải thích được các hiện tượng thực tế có liên quan.
+	\end{itemize}
+\end{emcothe}

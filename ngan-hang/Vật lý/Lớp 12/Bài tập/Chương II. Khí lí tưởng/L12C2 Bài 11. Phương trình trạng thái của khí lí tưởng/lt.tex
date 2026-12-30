@@ -6,6 +6,13 @@
 % Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
 \subsection{Lý thuyết trọng tâm}
+\begin{hoatdong}{Khởi động}
+	Các định luật Boyle và Charles chỉ xác định mối liên hệ giữa hai cặp thông số “áp suất -- thể tích” và “thể tích -- nhiệt độ” của một khối lượng khí xác định. Vậy, làm thế nào để xác định được mối liên hệ của cả ba thông số trạng thái của một khối lượng khí xác định?
+	\par
+	\loigiai{
+		Cho khí chuyển từ trạng thái 1 sang trạng thái 2 qua một trạng thái trung gian bằng hai đẳng quá trình liên tiếp (ví dụ đẳng nhiệt rồi đẳng áp), áp dụng định luật Boyle và định luật Charles cho từng quá trình rồi khử thông số trung gian, ta được phương trình liên hệ cả ba thông số: $\dfrac{pV}{T} = \text{hằng số}$.
+	}
+\end{hoatdong}
 
 \subsubsection{1. Thiết lập phương trình trạng thái}
 
@@ -14,54 +21,77 @@ Một lượng khí xác định chuyển từ trạng thái 1 $(p_1,V_1,T_1)$ s
 \[\dfrac{pV}{T}=\text{hằng số}\quad\text{hay}\quad\dfrac{p_1V_1}{T_1}=\dfrac{p_2V_2}{T_2}.\]
 \end{kienthuc}
 
-\subsubsection{2. Phương trình Clapeyron}
-
-\begin{kienthuc}
-Với $n$ mol khí lí tưởng:
-\[pV=nRT=\dfrac mMRT,\]
-trong đó $R\approx8{,}31\ \mathrm{J/(mol\cdot K)}$ là hằng số khí lí tưởng.
-\end{kienthuc}
-
-\begin{center}
-\begin{tabular}{|c|c|c|}
-\hline
-Quá trình & Điều kiện & Hệ thức \\ \hline
-Đẳng nhiệt & $T$ không đổi & $p_1V_1=p_2V_2$ \\ \hline
-Đẳng áp & $p$ không đổi & $\dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}$ \\ \hline
-Đẳng tích & $V$ không đổi & $\dfrac{p_1}{T_1}=\dfrac{p_2}{T_2}$ \\ \hline
-\end{tabular}
-\end{center}
-
-\begin{chuy}
-Dùng $pV=nRT$ thì phải đổi $p$ ra $\ \mathrm{Pa}$, $V$ ra $\ \mathrm{m^3}$, $T$ ra $\ \mathrm{K}$. Dùng dạng tỉ số thì $p$, $V$ chỉ cần cùng đơn vị ở hai vế, còn $T$ \textbf{luôn} là kelvin. Dạng tỉ số chỉ đúng khi lượng khí không đổi.
-\end{chuy}
-
-\begin{vidumau}
-\textbf{Ví dụ 1.} Khí trong xi lanh động cơ có thể tích $2{,}0\ \mathrm{l}$, áp suất $1{,}0\cdot10^5\ \mathrm{Pa}$, nhiệt độ $27^\circ\mathrm{C}$ được nén còn $0{,}50\ \mathrm{l}$, nhiệt độ tăng đến $177^\circ\mathrm{C}$. Tính áp suất khí khi đó.
-
-\textit{Lời giải.} $T_1=300\ \mathrm{K}$, $T_2=450\ \mathrm{K}$. $p_2=p_1\dfrac{V_1}{V_2}\cdot\dfrac{T_2}{T_1}$ $=1{,}0\cdot10^5\cdot4{,}0\cdot1{,}5=6{,}0\cdot10^5\ \mathrm{Pa}$.
-\end{vidumau}
-
-\begin{vidumau}
-\textbf{Ví dụ 2.} Bình kín $10\ \mathrm{l}$ chứa $0{,}40\ \mathrm{mol}$ khí ở $27^\circ\mathrm{C}$. Tính áp suất của khí.
-
-\textit{Lời giải.} $p=\dfrac{nRT}{V}=\dfrac{0{,}40\cdot8{,}31\cdot300}{0{,}010}$ $\approx1{,}0\cdot10^5\ \mathrm{Pa}$.
-\end{vidumau}
-
-\begin{emdahoc}
+\subsubsection{Phương trình trạng thái của khí lí tưởng}
+\paragraph{Phương trình trạng thái của một lượng khí xác định}
+\begin{hoatdong}{Hoạt động trang 45}
+	Hãy dựa vào các định luật Boyle, Charles và Hình 11.1 về quá trình chuyển trạng thái của một khối lượng khí xác định để lập phương trình dưới đây về mối liên hệ giữa ba thông số trạng thái của một khối lượng khí xác định:
+	\[ \dfrac{p_1V_1}{T_1} = \dfrac{p_2V_2}{T_2} \Rightarrow \dfrac{pV}{T} = \text{hằng số} \qquad (11.1) \]
+	Độ lớn của hằng số trên phụ thuộc vào lượng khí ta xét. (Xem Hình 11.1 SGK)
+	\par
+	\loigiai{
+		\begin{itemize}
+			\item Quá trình (1) $\to$ (1') là đẳng nhiệt ($T_1$ không đổi): $p_1V_1 = p_2V_1'$, suy ra $V_1' = \dfrac{p_1V_1}{p_2}$.
+			\item Quá trình (1') $\to$ (2) là đẳng áp ($p_2$ không đổi): $\dfrac{V_1'}{T_1} = \dfrac{V_2}{T_2}$.
+			\item Thay $V_1'$ vào: $\dfrac{p_1V_1}{p_2T_1} = \dfrac{V_2}{T_2}$, hay $\dfrac{p_1V_1}{T_1} = \dfrac{p_2V_2}{T_2}$. Vì trạng thái 1, 2 bất kì nên $\dfrac{pV}{T} = \text{hằng số}$.
+		\end{itemize}
+	}
+\end{hoatdong}
+\begin{dl}
+	Phương trình (11.1) được gọi là phương trình trạng thái của một khối lượng khí lí tưởng xác định, thường gọi tắt là phương trình trạng thái của khí lí tưởng.
+\end{dl}
+\begin{hoatdong}{Câu hỏi trang 45}
+	\begin{enumerate}
+		\item Hãy lập phương trình $\dfrac{p_1V_1}{T_1} = \dfrac{p_2V_2}{T_2}$ bằng một cách biến đổi trạng thái khác cách trong Hình 11.1 để chứng tỏ: \textit{Quá trình chuyển trạng thái không phụ thuộc cách chuyển trạng thái mà chỉ phụ thuộc trạng thái đầu và trạng thái cuối.}
+		\item Tại sao không gọi phương trình (11.1) là phương trình trạng thái của chất khí mà lại gọi là phương trình trạng thái của khí lí tưởng?
+	\end{enumerate}
+	\par
+	\loigiai{
+		\begin{enumerate}
+			\item Cho khí chuyển từ (1) sang trạng thái trung gian (1'') bằng quá trình đẳng áp ($p_1$ không đổi) tới thể tích $V_2$, rồi từ (1'') sang (2) bằng quá trình đẳng tích ($V_2$ không đổi). Đẳng áp: $\dfrac{V_1}{T_1} = \dfrac{V_2}{T''}$ nên $T'' = \dfrac{T_1V_2}{V_1}$. Đẳng tích: $\dfrac{p_1}{T''} = \dfrac{p_2}{T_2}$. Thay $T''$: $\dfrac{p_1V_1}{T_1V_2} = \dfrac{p_2}{T_2}$, tức $\dfrac{p_1V_1}{T_1} = \dfrac{p_2V_2}{T_2}$. Kết quả giống cách trong Hình 11.1.
+			\item Vì phương trình được suy ra từ các định luật Boyle và Charles, mà các định luật này chỉ đúng gần đúng với khí thực và đúng hoàn toàn với khí lí tưởng (khí lí tưởng được định nghĩa là khí tuân theo đúng hai định luật trên).
+		\end{enumerate}
+	}
+\end{hoatdong}
+\begin{hoatdong}{Hoạt động trang 45}
+	\begin{enumerate}
+		\item Hãy biểu diễn bằng đồ thị trong hệ toạ độ $(p - V)$ các quá trình chuyển trạng thái vẽ ở Hình 11.1.
+		\item Từ phương trình trạng thái của khí lí tưởng suy ra hệ thức liên hệ giữa áp suất và nhiệt độ tuyệt đối trong quá trình đẳng tích.
+	\end{enumerate}
+	\par
+	\loigiai{
+		\begin{enumerate}
+			\item Quá trình (1) $\to$ (1') đẳng nhiệt: một đoạn của đường hypebol $pV = \text{hằng số}$ đi từ điểm $(V_1; p_1)$ đến điểm $(V_1'; p_2)$. Quá trình (1') $\to$ (2) đẳng áp: một đoạn thẳng song song với trục $V$ (tung độ $p_2$) đi từ $V_1'$ đến $V_2$.
+			\item Đẳng tích: $V_1 = V_2$ nên $\dfrac{p_1}{T_1} = \dfrac{p_2}{T_2}$, hay $\dfrac{p}{T} = \text{hằng số}$: áp suất tỉ lệ thuận với nhiệt độ tuyệt đối.
+		\end{enumerate}
+	}
+\end{hoatdong}
+\begin{hoatdong}{Bài tập ví dụ trang 45}
+	Một cái bơm chứa $100\ \mathrm{cm^3}$ không khí ở nhiệt độ $27\ ^\circ\mathrm{C}$ và áp suất $10^5\ \mathrm{Pa}$. Tính áp suất của không khí trong bơm khi nó bị nén xuống còn $20\ \mathrm{cm^3}$ và tăng nhiệt độ lên đến $39\ ^\circ\mathrm{C}$.
+	\par
+	\loigiai{
+		Các bước giải:
+		\begin{enumerate}
+			\item Xác định tính chất của bài toán: Đây là bài toán mà cả ba thông số của một lượng khí đều thay đổi.
+			\item Xác định các trạng thái của khí. Trạng thái 1: $p_1 = 10^5\ \mathrm{Pa}$; $V_1 = 100\ \mathrm{cm^3}$; $T_1 = 273 + 27 = 300\ \mathrm{K}$. Trạng thái 2: $p_2 = ?$; $V_2 = 20\ \mathrm{cm^3}$; $T_2 = 273 + 39 = 312\ \mathrm{K}$.
+			\item Áp dụng phương trình trạng thái của một khối lượng khí xác định $\dfrac{p_1V_1}{T_1} = \dfrac{p_2V_2}{T_2}$:
+			\[ p_2 = \dfrac{p_1V_1T_2}{V_2T_1} = \dfrac{10^5\cdot 100\cdot 312}{20\cdot 300} = 5{,}2\cdot 10^5\ \mathrm{Pa} \]
+		\end{enumerate}
+	}
+\end{hoatdong}
+\paragraph{Phương trình Clapeyron}
 \begin{itemize}
-\item Phương trình trạng thái $\dfrac{pV}{T}$ không đổi với một lượng khí xác định.
-\item Phương trình Clapeyron $pV=nRT$.
+	\item Có thể xác định được độ lớn của hằng số trong phương trình trạng thái của một lượng $n$ mol khí xác định ($n = \dfrac{m}{M}$ với $m$ là khối lượng khí, $M$ là khối lượng mol của lượng khí).
+	\item Trước hết cần xác định độ lớn của hằng số này đối với 1 mol khí. Có thể dựa vào độ lớn của thể tích, áp suất và nhiệt độ của 1 mol khí ở điều kiện tiêu chuẩn để xác định độ lớn của hằng số đối với 1 mol khí.
+	\item Một mol của bất kì khí nào ở điều kiện tiêu chuẩn đều có thể tích $V = 22{,}4\cdot 10^{-3}\ \mathrm{m^3}$; áp suất $p = 1{,}013\cdot 10^5\ \mathrm{Pa}$ và nhiệt độ $T = 273\ \mathrm{K}$. Do đó, phương trình trạng thái của 1 mol khí là:
+	\[ \dfrac{pV}{T} = \dfrac{1{,}013\cdot 10^5\cdot 22{,}4\cdot 10^{-3}}{273} = 8{,}31 \]
+	\item $R = 8{,}31$ được gọi là hằng số khí lí tưởng và có đơn vị là $\mathrm{J/mol.K}$.
+	\item Vì thể tích của $n$ mol khí bằng $n$ thể tích của 1 mol khí ở cùng nhiệt độ và áp suất nên nếu phương trình trạng thái của 1 mol khí là $\dfrac{pV}{T} = R$ thì phương trình trạng thái của $n$ mol khí là: $\dfrac{pV}{T} = nR$. Độ lớn của $nR$ là độ lớn của hằng số mà ta muốn xác định.
 \end{itemize}
-\end{emdahoc}
-
-\begin{emcothe}
-\begin{itemize}
-\item Giải thích vì sao không nên để bình xịt, bật lửa gần nguồn nhiệt.
-\item Giải thích vì sao áp suất lốp xe tăng khi xe chạy đường dài.
-\end{itemize}
-\end{emcothe}
-
+\begin{dl}
+	Phương trình trên thường được viết dưới dạng:
+	\[ pV = nRT \qquad (11.2) \]
+	Phương trình (11.2) là phương trình trạng thái của một lượng $n$ mol khí lí tưởng, cũng thường được gọi tắt là phương trình trạng thái của khí lí tưởng. Nhà vật lí Clapeyron (Cla-pây-rông) người Pháp là người lập ra phương trình này nên nó còn được gọi là phương trình Clapeyron.
+\end{dl}
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}
 Học xong lý thuyết, bấm vào từng mục để làm bài.
@@ -88,3 +118,47 @@ Học xong lý thuyết, bấm vào từng mục để làm bài.
 \end{itemize}
 \end{itemize}
 \end{chuy}
+
+\subsubsection{Vận dụng}
+\begin{itemize}
+	\item Phương trình trạng thái của khí lí tưởng có nhiều ứng dụng thực tế. Nó được dùng vào việc nghiên cứu, chế tạo các thiết bị có liên quan đến chất khí như khí cầu, bình đựng khí, trang phục lặn, máy điều hoà không khí, máy nén khí,... nghiên cứu sự thay đổi áp suất và thể tích của các lớp khí tồn tại trong các vật liệu để tìm tòi, sản xuất các vật liệu đáp ứng được các yêu cầu sử dụng khác nhau.
+	\item Phương trình này còn được dùng trong việc nghiên cứu sự thay đổi áp suất, nhiệt độ, khối lượng riêng của không khí trong khí quyển, tìm hiểu quá trình biến đổi khí hậu để dự báo thời tiết,...
+\end{itemize}
+\begin{hoatdong}{Hoạt động trang 47}
+	\begin{enumerate}
+		\item \textit{Bóng thám không.} Bóng thám không được sử dụng để thu thập thông tin về môi trường không khí và thời tiết. Bóng thường được bơm khí hiếm nhẹ hơn không khí, nhờ đó có thể bay lên các tầng không khí khác nhau để thu thập thông tin về nhiệt độ, độ ẩm, áp suất, tốc độ gió,... Người ta muốn chế tạo một bóng thám không có thể tăng bán kính lên tới $10\ \mathrm{m}$ khi bay ở tầng khí quyển có áp suất $0{,}3\cdot 10^5\ \mathrm{Pa}$ và nhiệt độ $200\ \mathrm{K}$. Hỏi bán kính của bóng khi vừa bơm xong phải bằng bao nhiêu? Biết bóng được bơm ở áp suất $1{,}02\cdot 10^5\ \mathrm{Pa}$ và nhiệt độ $300\ \mathrm{K}$.
+		\item \textit{Túi khí.} Trong ô tô, người ta thường đặt ở hệ thống tay lái một thiết bị nhằm bảo vệ người lái xe khi xe gặp tai nạn, gọi là “túi khí”. Túi khí được chế tạo bằng vật liệu co giãn, chịu được áp suất lớn. Trong túi khí thường chứa chất $\mathrm{NaN_3}$, khi xe va chạm mạnh vào vật cản thì hệ thống cảm biến của xe sẽ kích thích chất rắn này làm nó phân huỷ tạo thành Na và khí $\mathrm{N_2}$. Khí $\mathrm{N_2}$ được tạo thành có tác dụng làm phồng túi lên, giúp người lái xe không bị va chạm trực tiếp vào hệ thống lái (Hình 11.2). (Xem Hình 11.2 SGK)
+		\begin{enumerate}
+			\item Viết phương trình phân huỷ $\mathrm{NaN_3}$.
+			\item Tính lượng chất khí $\mathrm{N_2}$ được giải phóng khi xảy ra phản ứng phân huỷ $\mathrm{NaN_3}$, biết trong túi chứa $100\ \mathrm{g}$ $\mathrm{NaN_3}$ và thể tích mol là $24{,}0$ lít/mol.
+			\item Biết thể tích túi khí khi phồng lên có độ lớn tới 48 lít. Bỏ qua thể tích khí có trong túi trước khi phồng lên và thể tích của Na được tạo thành trong túi do phản ứng phân huỷ. Tính áp suất của khí $\mathrm{N_2}$ trong túi khí khi đã phồng lên, biết nhiệt độ là $30\ ^\circ\mathrm{C}$.
+		\end{enumerate}
+	\end{enumerate}
+	\par
+	\loigiai{
+		\begin{enumerate}
+			\item Lượng khí trong bóng không đổi: $\dfrac{p_1V_1}{T_1} = \dfrac{p_2V_2}{T_2}$ với $V = \dfrac{4}{3}\pi r^3$:
+			\[ r_1^3 = r_2^3\cdot\dfrac{p_2T_1}{p_1T_2} = 10^3\cdot\dfrac{0{,}3\cdot 10^5\cdot 300}{1{,}02\cdot 10^5\cdot 200} \approx 441\ \mathrm{m^3} \]
+			Suy ra $r_1 \approx 7{,}6\ \mathrm{m}$.
+			\item
+			\begin{enumerate}
+				\item $2\mathrm{NaN_3} \rightarrow 2\mathrm{Na} + 3\mathrm{N_2}$.
+				\item $n_{\mathrm{NaN_3}} = \dfrac{100}{65} \approx 1{,}54\ \mathrm{mol}$, nên $n_{\mathrm{N_2}} = \dfrac{3}{2}\cdot 1{,}54 \approx 2{,}31\ \mathrm{mol}$, ứng với thể tích khoảng $2{,}31\cdot 24{,}0 \approx 55{,}4$ lít (theo thể tích mol đã cho).
+				\item Theo phương trình Clapeyron, với $T = 303\ \mathrm{K}$, $V = 48\cdot 10^{-3}\ \mathrm{m^3}$:
+				\[ p = \dfrac{nRT}{V} = \dfrac{2{,}31\cdot 8{,}31\cdot 303}{48\cdot 10^{-3}} \approx 1{,}21\cdot 10^5\ \mathrm{Pa} \]
+			\end{enumerate}
+		\end{enumerate}
+	}
+\end{hoatdong}
+
+\begin{emdahoc}
+	\begin{itemize}
+		\item Phương trình trạng thái của một khối lượng khí lí tưởng xác định: $\dfrac{pV}{T} = \text{hằng số}$. Độ lớn của hằng số phụ thuộc vào lượng khí mà ta xét.
+		\item Phương trình trạng thái của khí lí tưởng (phương trình Clapeyron): $pV = nRT$. Trong đó, $R$ là hằng số khí lí tưởng ($R = 8{,}31\ \mathrm{J/mol.K}$); $n$ là số mol khí: $n = \dfrac{m\,(\mathrm{kg})}{M\,(\mathrm{kg/mol})}$.
+	\end{itemize}
+\end{emdahoc}
+\begin{emcothe}
+	\begin{itemize}
+		\item Giải thích được một số hiện tượng, thiết bị có liên quan đến phương trình trạng thái của khí lí tưởng. Ví dụ: giải thích được cách sử dụng bình oxygen trong y tế, túi khí trên ô tô; tính được thể tích, khối lượng, nhiệt độ của chất khí tạo thành trong các phản ứng hoá học.
+	\end{itemize}
+\end{emcothe}

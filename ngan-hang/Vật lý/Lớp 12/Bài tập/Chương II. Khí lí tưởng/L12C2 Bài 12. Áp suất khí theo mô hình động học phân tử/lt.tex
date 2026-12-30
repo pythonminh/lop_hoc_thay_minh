@@ -6,17 +6,83 @@
 % Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
 \subsection{Lý thuyết trọng tâm}
+\begin{hoatdong}{Khởi động}
+	Áp suất khí phụ thuộc như thế nào vào những đại lượng đặc trưng sau đây của phân tử: khối lượng phân tử, tốc độ chuyển động của phân tử, mật độ phân tử, lực liên kết phân tử?
+	\par
+	\loigiai{
+		Áp suất khí tăng khi khối lượng phân tử, tốc độ chuyển động của phân tử (bình phương tốc độ) và mật độ phân tử tăng: $p = \dfrac{1}{3}\mu m\overline{v^2}$. Với khí lí tưởng, lực liên kết phân tử được bỏ qua nên không ảnh hưởng đến áp suất.
+	}
+\end{hoatdong}
 
-\subsubsection{1. Áp suất khí theo mô hình động học phân tử}
-
-\begin{kienthuc}
-Các phân tử khí chuyển động hỗn loạn, va chạm đàn hồi vào thành bình và tác dụng lực lên thành bình. Rất nhiều va chạm liên tiếp tạo nên áp suất ổn định. Áp suất tăng khi:
+\subsubsection{Áp suất khí theo mô hình động học phân tử}
+\paragraph{Tác dụng của một phân tử khí lên thành bình}
 \begin{itemize}
-\item Số phân tử trong một đơn vị thể tích tăng: va chạm nhiều hơn.
-\item Các phân tử chuyển động nhanh hơn: mỗi va chạm mạnh hơn và số va chạm nhiều hơn.
+	\item Xét một lượng khí gồm $N$ phân tử chứa trong một bình lập phương có cạnh $l$, trong hệ toạ độ vuông góc Oxyz (Hình 12.1). Một phân tử khối lượng $m$ chuyển động thẳng đều song song với trục Ox với tốc độ $v$ từ thành bình EFOH tới va chạm đàn hồi và trực diện với thành bình ABCD. Sau khi va chạm, phân tử chuyển động theo chiều ngược lại với tốc độ có cùng độ lớn $v$ tới thành bình đối diện. (Xem Hình 12.1 SGK)
+	\item Do độ lớn của vận tốc tức thời và tốc độ tức thời của một chuyển động có độ lớn bằng nhau nên động lượng của phân tử trước khi va chạm với thành bình có giá trị là $+mv$, sau khi va chạm với thành bình có giá trị là $-mv$. Độ biến thiên động lượng của phân tử do va chạm với thành bình ABCD có độ lớn là:
+	\[ |\Delta\vec{p}| = |-mv - (+mv)| = |-2mv| = 2mv. \]
 \end{itemize}
-\end{kienthuc}
-
+\begin{hoatdong}{Hoạt động trang 48}
+	\begin{enumerate}
+		\item Tại sao có thể coi chuyển động của phân tử khí trước và sau khi va chạm với thành bình là chuyển động thẳng đều?
+		\item Hãy dựa vào tính chất trên của chuyển động phân tử để tính thời gian $\Delta t$ giữa hai va chạm liên tiếp của một phân tử lên thành bình ABCD theo $l$ và $v$.
+	\end{enumerate}
+	Từ đó dùng công thức tính xung lượng của lực trong thời gian $\Delta t$ (đã học ở lớp 10) để chứng minh:
+	\begin{enumerate}
+		\item[a)] Lực do thành bình ABCD tác dụng lên một phân tử khí có giá trị là $-\dfrac{mv^2}{l}$; lực do một phân tử khí tác dụng lên thành bình ABCD có giá trị là $+\dfrac{mv^2}{l}$.
+		\item[b)] Áp suất do một phân tử khí tác dụng lên thành bình ABCD có giá trị là: $p_m = \dfrac{m}{V}v^2$ với thể tích lượng khí $V = l^3$.
+	\end{enumerate}
+	\par
+	\loigiai{
+		\begin{enumerate}
+			\item Theo mô hình khí lí tưởng, phân tử không tương tác với các phân tử khác khi chưa va chạm, trọng lực tác dụng lên phân tử rất nhỏ, có thể bỏ qua, nên giữa hai va chạm phân tử chuyển động thẳng đều.
+			\item Giữa hai va chạm liên tiếp lên thành ABCD, phân tử đi tới thành đối diện rồi quay lại, quãng đường $2l$ với tốc độ $v$: $\Delta t = \dfrac{2l}{v}$.
+		\end{enumerate}
+		\begin{enumerate}
+			\item[a)] Xung lượng của lực do thành bình tác dụng lên phân tử bằng độ biến thiên động lượng của phân tử: $F\Delta t = -2mv$, nên $F = \dfrac{-2mv}{2l/v} = -\dfrac{mv^2}{l}$. Theo định luật 3 Newton, lực do phân tử tác dụng lên thành bình là $+\dfrac{mv^2}{l}$.
+			\item[b)] Áp suất do một phân tử tác dụng lên thành ABCD (diện tích $l^2$): $p_m = \dfrac{mv^2/l}{l^2} = \dfrac{mv^2}{l^3} = \dfrac{m}{V}v^2$.
+		\end{enumerate}
+	}
+\end{hoatdong}
+\begin{itemize}
+	\item Như vậy vận dụng các định luật cơ học Newton vào mô hình khí lí tưởng có thể xác định được áp suất của một phân tử khí tác dụng lên thành bình là $p_m = \dfrac{m}{V}v^2$, với $v$ là tốc độ chuyển động của phân tử, $V$ là thể tích của lượng khí.
+\end{itemize}
+\begin{chuy}
+	Chú ý về các kí hiệu:
+	\begin{itemize}
+		\item Động lượng kí hiệu là $\vec{p}$.
+		\item Áp suất của một lượng khí kí hiệu là $p$.
+		\item Áp suất của một phân tử khí kí hiệu là $p_m$.
+	\end{itemize}
+\end{chuy}
+\paragraph{Tác dụng của N phân tử khí lên thành bình}
+\begin{itemize}
+	\item Vì số phân tử $N$ vô cùng lớn và các phân tử chuyển động hỗn loạn trong bình nên các hướng Ox, Oy và Oz là bình đẳng. Do đó, số phân tử chuyển động theo hướng Ox, từ mặt EFOH sang mặt ABCD và ngược lại để gây áp suất lên hai mặt này chỉ bằng $\dfrac{1}{3}$ số phân tử có trong bình $\left(\dfrac{N}{3}\right)$.
+	\item Vì các phân tử chuyển động hỗn loạn nên tốc độ của các phân tử không bằng nhau, do đó áp suất của mỗi phân tử tác dụng lên thành bình cũng không bằng nhau. Trung bình mỗi phân tử tác dụng lên thành bình một áp suất $\overline{p_m} = \dfrac{m}{V}\overline{v^2}$, trong đó:
+	\[ \overline{v^2} = \dfrac{v_1^2 + v_2^2 + \dots + v_N^2}{N} \]
+	Đại lượng này được gọi là “trung bình của các bình phương tốc độ”.
+	\item Từ những lập luận trên ta có thể viết được công thức tính áp suất của khí trong bình tác dụng lên thành bình ABCD:
+	\[ p = \dfrac{N}{3}\overline{p_m} = \dfrac{1}{3}\dfrac{Nm}{V}\overline{v^2} \qquad (12.1) \]
+	\item Trong đó $\dfrac{N}{V}$ là số phân tử có trong một đơn vị thể tích, gọi là \textit{mật độ phân tử}. Nếu kí hiệu mật độ phân tử là $\mu$, động năng trung bình của phân tử là $\overline{E}_\mathrm{đ} = \dfrac{m\overline{v^2}}{2}$ và thay $\overline{E}_\mathrm{đ}$ vào (12.1) ta được:
+\end{itemize}
+\begin{dl}
+	\[ p = \dfrac{2}{3}\mu\overline{E}_\mathrm{đ} \qquad (12.2) \]
+\end{dl}
+\begin{itemize}
+	\item Vì các mặt của hình lập phương là bình đẳng nên áp suất của chất khí tác dụng lên các mặt của bình đều như nhau và đều được xác định bằng các hệ thức (12.1), (12.2).
+\end{itemize}
+\begin{hoatdong}{Câu hỏi trang 49}
+	\begin{enumerate}
+		\item Hãy chứng tỏ hệ thức (12.1) phù hợp với định luật Boyle.
+		\item Hệ thức (12.2) cho thấy áp suất chất khí tác dụng lên thành bình phụ thuộc vào mật độ phân tử và động năng trung bình của phân tử. Hãy giải thích tại sao.
+	\end{enumerate}
+	\par
+	\loigiai{
+		\begin{enumerate}
+			\item Từ (12.1): $pV = \dfrac{1}{3}Nm\overline{v^2}$. Với một lượng khí xác định ($N$, $m$ không đổi) ở nhiệt độ không đổi thì $\overline{v^2}$ không đổi, nên $pV = \text{hằng số}$: đúng với định luật Boyle.
+			\item Mật độ phân tử càng lớn thì số va chạm lên một đơn vị diện tích thành bình trong một đơn vị thời gian càng nhiều; động năng trung bình càng lớn (phân tử chuyển động càng nhanh) thì mỗi va chạm truyền cho thành bình động lượng càng lớn và va chạm càng thường xuyên. Cả hai đều làm lực tác dụng lên thành bình, tức áp suất, tăng.
+		\end{enumerate}
+	}
+\end{hoatdong}
 \subsubsection{2. Hệ thức tính áp suất}
 
 \begin{kienthuc}
@@ -43,20 +109,6 @@ với $k=\dfrac{R}{N_A}\approx1{,}38\cdot10^{-23}\ \mathrm{J/K}$ là \textbf{h�
 \textit{Lời giải.} $\overline{W_{\text{đ}}}=\dfrac32\cdot1{,}38\cdot10^{-23}\cdot300$ $\approx6{,}2\cdot10^{-21}\ \mathrm{J}$. $v_c=\sqrt{\dfrac{3\cdot8{,}31\cdot300}{0{,}028}}$ $\approx5{,}2\cdot10^2\ \mathrm{m/s}$.
 \end{vidumau}
 
-\begin{emdahoc}
-\begin{itemize}
-\item Áp suất khí $p=\dfrac13\mu m\overline{v^2}$ do các phân tử va chạm vào thành bình.
-\item Động năng tịnh tiến trung bình $\overline{W_{\text{đ}}}=\dfrac32kT$.
-\end{itemize}
-\end{emdahoc}
-
-\begin{emcothe}
-\begin{itemize}
-\item Giải thích sự thay đổi áp suất khi nén khí, khi đun nóng khí bằng chuyển động phân tử.
-\item So sánh tốc độ phân tử của các khí khác nhau ở cùng nhiệt độ.
-\end{itemize}
-\end{emcothe}
-
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}
 Học xong lý thuyết, bấm vào từng mục để làm bài.
@@ -78,3 +130,63 @@ Học xong lý thuyết, bấm vào từng mục để làm bài.
 \end{itemize}
 \end{itemize}
 \end{chuy}
+
+\subsubsection{Mối quan hệ giữa động năng phân tử và nhiệt độ}
+\begin{hoatdong}{Hoạt động trang 49}
+	Từ hai hệ thức $pV = nRT$ và $p = \dfrac{2}{3}\mu\overline{E}_\mathrm{đ}$, hãy rút ra hệ thức: $\overline{E}_\mathrm{đ} = \dfrac{3}{2}\cdot\dfrac{R}{N_A}T$. Trong đó $N_A$ là số Avogadro $\left(N_A = \dfrac{N}{n}\right)$.
+	\par
+	\loigiai{
+		Với $\mu = \dfrac{N}{V}$: $pV = \dfrac{2}{3}N\overline{E}_\mathrm{đ}$. Kết hợp với $pV = nRT$: $\dfrac{2}{3}N\overline{E}_\mathrm{đ} = nRT$, suy ra
+		\[ \overline{E}_\mathrm{đ} = \dfrac{3}{2}\cdot\dfrac{n}{N}RT = \dfrac{3}{2}\cdot\dfrac{R}{N_A}T. \]
+	}
+\end{hoatdong}
+\begin{itemize}
+	\item Vì $R$ và $N_A$ đều là các hằng số có giá trị xác định, nên ta có thể tính được giá trị của hằng số $k$:
+	\[ k = \dfrac{R}{N_A} = \dfrac{8{,}31\ \mathrm{J/mol.K}}{6{,}02\cdot 10^{23}\ \text{hạt/mol}} = 1{,}38\cdot 10^{-23}\ \mathrm{J/K}. \]
+	Hằng số $k$ được gọi là hằng số Boltzmann.
+\end{itemize}
+\begin{dl}
+	Do đó, động năng trung bình của phân tử được xác định bằng hệ thức:
+	\[ \overline{E}_\mathrm{đ} = \dfrac{3}{2}kT \qquad (12.3) \]
+\end{dl}
+\begin{itemize}
+	\item Từ hệ thức (12.3), ta thấy động năng trung bình của phân tử tỉ lệ thuận với nhiệt độ tuyệt đối. Từ đó có thể rút ra những hệ quả sau:
+	\begin{itemize}
+		\item Các khí có bản chất khác nhau, khối lượng khác nhau nhưng nhiệt độ như nhau thì động năng trung bình của các phân tử bằng nhau.
+		\item Động năng trung bình của phân tử khí càng lớn thì nhiệt độ của khí càng cao.
+		\item Vì $\overline{E}_\mathrm{đ}$ tỉ lệ thuận với $T$ nên người ta có thể coi nhiệt độ tuyệt đối là số đo động năng trung bình của phân tử theo một đơn vị khác.
+	\end{itemize}
+\end{itemize}
+\begin{hoatdong}{Câu hỏi trang 50}
+	\begin{enumerate}
+		\item Hãy dùng các hệ thức (12.2) và (12.3) để giải thích tại sao áp suất trong quá trình đẳng tích của một lượng khí xác định tỉ lệ thuận với nhiệt độ tuyệt đối.
+		\item Không khí chứa chủ yếu các phân tử khí nitrogen, oxygen và carbon dioxide. Hãy so sánh khối lượng, tốc độ trung bình, động năng trung bình của các phân tử khí trên trong một phòng có nhiệt độ không đổi.
+	\end{enumerate}
+	\par
+	\loigiai{
+		\begin{enumerate}
+			\item Thay (12.3) vào (12.2): $p = \dfrac{2}{3}\mu\cdot\dfrac{3}{2}kT = \mu kT$. Trong quá trình đẳng tích, lượng khí và thể tích không đổi nên mật độ phân tử $\mu$ không đổi; do đó $p$ tỉ lệ thuận với $T$.
+			\item Khối lượng phân tử: $m_{\mathrm{N_2}}$ (28 amu) $< m_{\mathrm{O_2}}$ (32 amu) $< m_{\mathrm{CO_2}}$ (44 amu). Cùng nhiệt độ nên động năng trung bình của các phân tử bằng nhau ($\overline{E}_\mathrm{đ} = \dfrac{3}{2}kT$). Do $\overline{E}_\mathrm{đ} = \dfrac{m\overline{v^2}}{2}$ như nhau, phân tử càng nhẹ thì chuyển động càng nhanh: tốc độ của $\mathrm{N_2}$ lớn nhất, rồi đến $\mathrm{O_2}$, nhỏ nhất là $\mathrm{CO_2}$.
+		\end{enumerate}
+	}
+\end{hoatdong}
+
+\begin{emdahoc}
+	\begin{itemize}
+		\item Áp suất chất khí theo mô hình động học phân tử: $p = \dfrac{1}{3}\mu m\overline{v^2} = \dfrac{2}{3}\mu\overline{E}_\mathrm{đ}$. Trong đó $\mu$ là mật độ phân tử khí $\left(\mu = \dfrac{N}{V}\right)$, $\overline{v^2}$ là trung bình của các bình phương tốc độ phân tử.
+		\item Liên hệ giữa động năng trung bình của phân tử và nhiệt độ: $\overline{E}_\mathrm{đ} = \dfrac{3}{2}kT$. Trong đó $k$ là hằng số Boltzmann: $k = 1{,}38\cdot 10^{-23}\ \mathrm{J/K}$.
+	\end{itemize}
+\end{emdahoc}
+\begin{emcothe}
+	\begin{itemize}
+		\item Giải thích được một số hiện tượng có liên quan đến áp suất theo mô hình phân tử. Ví dụ, tại sao trong quá trình đẳng tích áp suất tỉ lệ thuận với nhiệt độ, trong quá trình đẳng nhiệt áp suất tỉ lệ nghịch với thể tích,...
+	\end{itemize}
+\end{emcothe}
+\begin{emcobiet}
+	\begin{enumerate}
+		\item Hệ thức $\overline{E}_\mathrm{đ} = \dfrac{3}{2}kT$ được thành lập dựa trên mô hình của khí lí tưởng, trong đó phân tử được coi là chất điểm, chuyển động của phân tử là chuyển động tịnh tiến. Do đó, động năng trung bình trong hệ thức trên được gọi một cách đầy đủ là động năng tịnh tiến trung bình. Khi phân tử không được coi là chất điểm thì ngoài chuyển động tịnh tiến, phân tử còn có thể có chuyển động quay, chuyển động riêng của các nguyên tử trong phân tử, chuyển động riêng của các electron trong nguyên tử,... Khi đó cần thiết phải nêu rõ động năng trung bình trong biểu thức trên chỉ là động năng của chuyển động tịnh tiến của phân tử, gọi tắt là động năng tịnh tiến trung bình.
+		\item Động năng tịnh tiến trung bình của phân tử có độ lớn bằng tổng động năng tịnh tiến của các phân tử chia cho số phân tử.
+		\[ \overline{E}_\mathrm{đ} = \dfrac{\dfrac{mv_1^2}{2} + \dfrac{mv_2^2}{2} + \dots + \dfrac{mv_N^2}{2}}{N} = \dfrac{m}{2}\cdot\dfrac{v_1^2 + v_2^2 + \dots + v_N^2}{N} \Rightarrow \overline{E}_\mathrm{đ} = \dfrac{m}{2}\overline{v^2}. \]
+		Căn bậc hai của $\overline{v^2}$ là $\sqrt{\overline{v^2}}$, độ lớn của đại lượng này không phải là trung bình cộng của các tốc độ của phân tử, nghĩa là không phải là tốc độ trung bình của các phân tử. Nó được gọi là \textit{tốc độ căn quân phương} của phân tử.
+	\end{enumerate}
+\end{emcobiet}
