@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["253", "30/12/2026", ["ADMIN: cập nhật lý thuyết từ NotebookLM không còn mất hình. Nút 📒 Prompt NotebookLM gửi kèm mã trang đang có và dặn giữ nguyên mọi ảnh, bảng ảnh, hình TikZ; cách Gộp kiểm tra lại, hình nào thiếu thì đặt vào cuối mục cùng tên, không khớp thì để ở cuối bài và báo số hình; Thay hẳn hỏi lại khi trang đang có hình"]],
     ["252", "30/12/2026", ["ADMIN: khung sửa trang lý thuyết có nút 📥 Dán bản NotebookLM: thay cả bài, hoặc gộp với bản đang có (giữ hình TikZ, ảnh và các mục bản mới không có), hoặc nhờ AI gộp; xem trước rồi mới lưu"]],
     ["251", "30/12/2026", ["Trang lý thuyết: định nghĩa, định luật, kết luận chép từ SGK hiện trong khung vàng như sách; khung Luyện tập, Hoạt động hiện rõ; gợi ý trả lời của hoạt động, luyện tập nằm trong nút 💡 Gợi ý trả lời bấm để mở; công thức đánh số không còn lỗi \\label", "ADMIN: dán hoặc gửi tài liệu lý thuyết vào Trợ lý soạn đề, nút Chuẩn hóa bằng Gemini: AI giữ nguyên các mục, khung hoạt động, luyện tập, em đã học… thay vì biến thành câu hỏi; có nút Dùng nguyên đoạn để đưa thẳng vào bài không qua AI", "ADMIN: trang lý thuyết và khung sửa tệp lt.tex có nút 📒 Prompt NotebookLM, tạo sẵn lệnh soạn lại lý thuyết bài đang mở từ SGK, chép sẵn để dán"]],
     ["250", "30/12/2026", ["Trang luyện đề có khung ⚙ Tuỳ chọn luyện tập (bấm để mở): trộn thứ tự câu hỏi, trộn phương án phần 1, ẩn các câu đã làm đúng, nút Làm lại câu chưa đúng (câu đã đúng vẫn giữ) và Làm lại từ đầu"]],
@@ -487,7 +488,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=64"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=65"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -3521,7 +3522,7 @@ ${items}`;
     x.onclick = e => { e.stopPropagation(); secDialog(f, doc, a, b, title); }; at.append(x); return x;
   }
   /* ADMIN soạn lại lý thuyết: prompt cho NotebookLM (nguồn là SGK thầy tải lên), đúng các khung web đọc được */
-  function ltPrompt(f) {
+  function ltPrompt(f, cur = "") { // cur: mã LaTeX trang đang có, để NotebookLM giữ nguyên các hình
     const bai = lessonName(f.lesson || f.chapter || f.title || ""), ml = [mon(f), (/\d+/.exec(f.grade || "") || [""])[0]].filter(Boolean).join(" ");
     return `Dựa CHỈ vào nguồn SGK đã tải lên, soạn phần lý thuyết của ${/^Bài\s/i.test(bai) ? "" : "bài "}${bai}${ml ? ` (${ml})` : ""} bằng LaTeX, chỉ xuất code, không giải thích, không bọc trong \`\`\`.
 Quy tắc:
@@ -3534,10 +3535,25 @@ Quy tắc:
 - Công thức trong dòng $...$, riêng dòng \\[ ... \\] (công thức cần đánh số dùng \\begin{equation} ... \\end{equation}); số thập phân 0{,}6; đơn vị \\mathrm{...}, cách số bằng \\ như $0{,}6\\ \\mathrm{kg/m^3}$.
 - Không dùng \\textbf, không tô đậm.
 - Không dùng tikz, không chèn hình; chỗ cần hình ghi (Xem Hình [số] SGK).
-- Giữ đúng số hoạt động, số trang, thuật ngữ như trong SGK.`;
+- Giữ đúng số hoạt động, số trang, thuật ngữ như trong SGK.${ltOld(cur)}`;
   }
-  function ltPromptDlg(f) {
-    const t = ltPrompt(f), d = document.createElement("dialog"); d.className = "ltPr";
+  // trang đã có nội dung: gửi kèm mã hiện tại, dặn giữ nguyên văn mọi hình (ảnh, bảng ảnh, TikZ) ở đúng chỗ
+  function ltOld(cur) {
+    const t = String(cur || "").replace(/^[ \t]*%.*\n?/gm, "").trim(); if (t.length < 200) return "";
+    const n = window.LX?.figCount ? window.LX.figCount(t) : 0;
+    return `
+
+TRANG HIỆN CÓ TRÊN WEB (mã LaTeX bên dưới)${n ? `, có ${n} hình` : ""}:
+- Giữ NGUYÊN VĂN mọi dòng \\includegraphics (không đổi tên tệp, đường dẫn images/…, kích thước), mọi khối \\begin{center} … \\end{center}, \\begin{tabular} … \\end{tabular}, \\begin{figure} chứa hình kèm chú thích, mọi \\begin{tikzpicture} … \\end{tikzpicture} và \\haicotchay có hình.
+- Đặt mỗi hình đó đúng vị trí tương ứng trong bài mới, ngay cạnh nội dung mà hình minh họa; không bỏ hình nào. Riêng các hình này không áp dụng quy tắc « không chèn hình » ở trên.
+- Nội dung của trang hiện có mà SGK không có thì giữ lại, đặt đúng mục.
+
+\`\`\`latex
+${t}
+\`\`\``;
+  }
+  function ltPromptDlg(f, cur) {
+    const t = ltPrompt(f, cur), d = document.createElement("dialog"); d.className = "ltPr";
     d.innerHTML = `<h3 style="margin:0 0 6px">📒 Prompt soạn lý thuyết cho NotebookLM</h3><p class="muted sm" style="margin:0 0 8px">Mở NotebookLM, tải SGK của bài lên làm nguồn, dán prompt này vào ô chat. NotebookLM trả mã LaTeX thì bấm ✏️ Mở khung sửa, chọn 📥 Dán bản NotebookLM để thay hoặc gộp với bản đang có, xem trước rồi lưu.</p><textarea readonly rows="16" style="width:100%;font:13px/1.5 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:8px 10px">${esc(t)}</textarea><div class="row wrap" style="margin-top:10px;gap:8px"><button type="button" class="btn primary" data-o="go">🔗 Chép và mở NotebookLM</button><button type="button" class="btn" data-o="cp">📋 Chép prompt</button>${f.path && !location.hash.startsWith("#/admin") ? `<a class="btn" href="#/admin?p=${encodeURIComponent(f.path)}" data-o="x">✏️ Mở khung sửa</a>` : ""}<button type="button" class="btn ghost" data-o="x">Đóng</button></div>`;
     d.style.cssText = "border:0;border-radius:14px;padding:16px;width:min(760px,96vw);max-height:94dvh";
     const cp = () => copyText(t).then(() => toast("Đã chép prompt."), () => { d.querySelector("textarea").select(); toast("Máy chặn sao chép: bôi đen rồi Ctrl+C."); });
@@ -3547,7 +3563,7 @@ Quy tắc:
   function secTools(root, f, doc) {
     const bar = document.createElement("div"); bar.className = "ppBar row wrap secBar";
     bar.innerHTML = `<a class="btn sm" target="_blank" rel="noopener" href="${ghUrl(f, doc)}">🐙 Mở tệp trên GitHub</a><button type="button" class="btn sm">📋 Chép mã cả tệp</button><a class="btn sm" href="#/admin?p=${encodeURIComponent(f.path)}">✏️ Sửa cả tệp</a>${f.kind === "lt" ? '<button type="button" class="btn sm ltPrB" title="Tạo prompt soạn lại lý thuyết bài này từ SGK bằng NotebookLM">📒 Prompt NotebookLM</button>' : ""}`;
-    bar.querySelector(".ltPrB")?.addEventListener("click", () => ltPromptDlg(f));
+    bar.querySelector(".ltPrB")?.addEventListener("click", () => ltPromptDlg(f, doc.text));
     bar.querySelector("button").onclick = () => copyText(doc.text).then(() => toast("Đã chép mã LaTeX cả tệp."), () => toast("Máy chặn sao chép. Thầy mở tệp trên GitHub để chép."));
     const pop = root.querySelector(".admPop"); // trang có thanh công cụ: đưa 3 nút tệp vào menu 🛠 Công cụ cho gọn
     if (pop) { pop.insertAdjacentHTML("beforeend", '<hr class="admHr">'); pop.append(...bar.children); } else root.querySelector(".doc").before(bar);

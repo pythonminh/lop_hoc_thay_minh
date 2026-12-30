@@ -564,7 +564,7 @@
         <button class="btn primary" id="eSave">💾 Lưu lên GitHub</button>
         <button class="btn" id="eGem">✨ Chuẩn hóa bằng Gemini</button>
         ${document.getElementById("aAI") ? '<button class="btn primary" id="eAI">🤖 Chụp ảnh / AI soạn thêm</button>' : ""}
-        ${/\/lt\.tex$/.test(p) && window.LHM?.ltPromptDlg ? '<button class="btn" id="eLtP" title="Tạo prompt soạn lại lý thuyết bài này từ SGK bằng NotebookLM">📒 Prompt NotebookLM</button><button class="btn" id="eLtN" title="Dán mã NotebookLM trả về: thay cả bài hoặc gộp với bản đang có (giữ hình, mục cũ), xem trước rồi mới lưu">📥 Dán bản NotebookLM</button>' : ""}
+        ${(/\/(lt|ly-thuyet[^/]*)\.tex$/.test(p) || A.S.manifest.files.find(x => x.path === p)?.kind === "lt") && window.LHM?.ltPromptDlg ? '<button class="btn" id="eLtP" title="Tạo prompt soạn lại lý thuyết bài này từ SGK bằng NotebookLM">📒 Prompt NotebookLM</button><button class="btn" id="eLtN" title="Dán mã NotebookLM trả về: thay cả bài hoặc gộp với bản đang có (giữ hình, mục cũ), xem trước rồi mới lưu">📥 Dán bản NotebookLM</button>' : ""}
         <label class="btn">🖼 Tải ảnh<input id="eImg" type="file" accept="image/*" hidden></label>
         <button class="btn ghost" id="eView">Xem trên web</button>
         <span class="muted sm" id="eStat"></span></div>
@@ -574,7 +574,7 @@
     ta.oninput = () => { clearTimeout(timer); timer = setTimeout(preview, 600); dirty = true; eStat.textContent = "Chưa lưu"; };
     ta.onpaste = e => { const t = e.clipboardData?.getData("text/plain"); if (!t || LX.clean(t) === t.replace(/\r\n?/g, "\n")) return; e.preventDefault(); document.execCommand("insertText", false, LX.clean(t)) || ta.setRangeText(LX.clean(t), ta.selectionStart, ta.selectionEnd, "end"); ta.oninput(); };
     ta.onkeydown = e => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); save(); } if (e.key === "Tab") { e.preventDefault(); ta.setRangeText("\t", ta.selectionStart, ta.selectionEnd, "end"); } };
-    eSave.onclick = save; eGem.onclick = geminiFix; document.getElementById("eLtP")?.addEventListener("click", () => window.LHM.ltPromptDlg(A.S.manifest.files.find(x => x.path === p) || A.describe(p))); document.getElementById("eLtN")?.addEventListener("click", ltNewDlg); if (document.getElementById("eAI")) eAI.onclick = () => document.getElementById("aAI").scrollIntoView({ behavior: "smooth" }); eImg.onchange = upload;
+    eSave.onclick = save; eGem.onclick = geminiFix; document.getElementById("eLtP")?.addEventListener("click", () => window.LHM.ltPromptDlg(A.S.manifest.files.find(x => x.path === p) || A.describe(p), document.getElementById("eTxt")?.value)); document.getElementById("eLtN")?.addEventListener("click", ltNewDlg); if (document.getElementById("eAI")) eAI.onclick = () => document.getElementById("aAI").scrollIntoView({ behavior: "smooth" }); eImg.onchange = upload;
     eView.onclick = () => { const f = A.S.manifest.files.find(x => x.path === p); if (f) location.hash = "#/f/" + f.id; else A.toast("Lưu xong, tải lại trang để xem."); };
     preview();
   }
@@ -737,6 +737,7 @@ Trả về TOÀN BỘ bài đã gộp trong một khối \`\`\`latex … \`\`\`,
     d.onclose = () => d.remove(); document.body.append(d); d.showModal(); inp.focus();
     d.onclick = async e => { const o = e.target.closest("button[data-o]")?.dataset.o; if (o === "x") return d.close(); if (o !== "go") return;
       const nw = inp.value.trim(), mode = d.querySelector('input[name="ltm"]:checked').value; if (!nw) return say("Chưa dán mã.");
+      if (mode === "thay" && LX.figCount(ta.value) && !confirm(`Bản đang có ${LX.figCount(ta.value)} hình (ảnh, TikZ). Thay hẳn sẽ bỏ hết các hình này. Thầy nên chọn Gộp để giữ hình. Vẫn thay hẳn?`)) return;
       if (!LX.isTheory(nw) && !confirm("Đoạn dán không giống tài liệu lý thuyết (không thấy mục, khung hoạt động, dl…). Vẫn đưa vào?")) return;
       let text, msg; const old = ta.value;
       try {
@@ -744,10 +745,10 @@ Trả về TOÀN BỘ bài đã gộp trong một khối \`\`\`latex … \`\`\`,
           const r = await askAI(MERGE_SYS, [{ role: "user", parts: [{ text: "BẢN CŨ (đang có trên web):\n```latex\n" + old + "\n```\n\nBẢN MỚI (NotebookLM, soạn từ SGK):\n```latex\n" + LX.tidyTex(nw) + "\n```" }] }], "auto");
           const c = /```(?:latex|tex)?[ \t]*\n?([\s\S]*?)(?:```|$)/i.exec(r.text); text = LX.tidyTex(c ? c[1] : r.text); if (!LX.isTheory(text)) throw Error("AI trả về không đúng mẫu lý thuyết. Thử lại hoặc chọn Gộp.");
           if (r.cut) throw Error("AI dừng giữa chừng vì bài quá dài. Thầy chọn Gộp (không dùng AI).");
-          const lostF = (old.match(/\\begin\{tikzpicture\}|\\includegraphics/g) || []).length - (text.match(/\\begin\{tikzpicture\}|\\includegraphics/g) || []).length;
-          msg = `AI đã gộp${r.by ? " (" + r.by + ")" : ""}.${lostF > 0 ? ` ⚠️ Bản gộp ít hơn bản cũ ${lostF} hình, thầy xem lại.` : ""}`;
+          const kf = LX.ltKeepFigs(old, text); text = kf.text; const nf = LX.figCount(old);
+          msg = `AI đã gộp${r.by ? " (" + r.by + ")" : ""}.${nf ? ` Bản cũ có ${nf} hình, bản gộp có ${LX.figCount(text)} hình${kf.n ? ` (đã thêm lại ${kf.n} hình AI bỏ sót)` : ""}.` : ""}${kf.rest ? ` ⚠️ ${kf.rest} hình chưa xếp được chỗ, đang ở cuối bài (mục Hình minh họa).` : ""}`;
         } else { const r = LX.ltMerge(old, nw, mode), I = r.info; text = r.text;
-          msg = mode === "thay" ? `Đã thay bằng bản mới (${I.sec} mục).` : `Đã gộp: ${I.sec} mục mới${I.figs ? `, giữ ${I.figs} hình cũ` : ""}${I.kept.length ? `, giữ ${I.kept.length} mục cũ (${I.kept.slice(0, 4).join("; ")}${I.kept.length > 4 ? "…" : ""})` : ""}.`; }
+          msg = mode === "thay" ? `Đã thay bằng bản mới (${I.sec} mục).` : `Đã gộp: ${I.sec} mục mới${I.kept.length ? `, giữ ${I.kept.length} mục cũ (${I.kept.slice(0, 4).join("; ")}${I.kept.length > 4 ? "…" : ""})` : ""}.${I.oldFigs ? ` Bản cũ có ${I.oldFigs} hình, bản gộp giữ ${I.outFigs}.` : ""}${I.rest ? ` ⚠️ ${I.rest} hình chưa xếp được chỗ, đang ở cuối bài (mục Hình minh họa), thầy kéo về đúng chỗ.` : ""}`; }
       } catch (er) { e.target.disabled = false; return say("⚠️ " + er.message); }
       d.close(); ta.focus(); ta.setSelectionRange(0, ta.value.length); document.execCommand("insertText", false, text) || (ta.value = text); dirty = true; preview();
       st.textContent = "✅ " + msg + " Chưa lưu: xem trước bên phải rồi bấm 💾 Lưu lên GitHub (Ctrl+Z để hoàn tác)."; ta.scrollTop = 0; };
