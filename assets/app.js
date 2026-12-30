@@ -1254,6 +1254,7 @@
         : `<div class="deList">${L[cur][1].slice(0, 200).map(f => f.kind === "exam" ? examRow(f, where(f)) : `<div class="deItem"><a class="deRow" href="#/f/${f.id}"><span class="deN"><b>${esc(f.title)}</b><em>${esc(where(f))}</em></span><span class="deC">${progBadge(f)}</span></a>${starBtn(f)}</div>`).join("")}</div>` : `<p class="muted">${EMPTY[cur]}</p>`}
       ${PG.sync ? "" : '<p class="muted sm">Tiến trình đang lưu trên máy này.</p>'}`;
     $("#meOut").onclick = vipLogout;
+    if(window.LHMBattle && vipState.token){const b=document.createElement("section");b.className="bd-shell";view().querySelector(".meH").after(b);window.LHMBattle.history(b,{token:vipState.token,device:vipDevice()});}
   }
 
   // link tới một câu (#/f/<mã>?c=<số câu gốc>) trong kế hoạch, lý thuyết, trang tiến trình: ghi lại đúng số câu đang hiện trên trang bài tập
@@ -1821,6 +1822,9 @@
       reveal: () => { fType = ""; fDang = ""; fLv = null; for (const x of view().querySelectorAll(".filters .chip[data-t]")) x.classList.toggle("on", !x.dataset.t); applyFilter(); }
     });
     if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const liv = $("#liveBtn"); if (liv) liv.onclick = async () => { try { await loadLive(); await window.LHMLive.start(liveApi(), f); } catch (e) { toast("Không mở được: " + (e?.message || e)); } }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); const rtb = $("#rtBtn"); if (rtb) rtb.onclick = () => rateDialog(f, doc); const rwb = $("#rwBtn"); if (rwb) rwb.onclick = () => rewriteDialog(f, doc); const ddb = $("#ddBtn"); if (ddb) ddb.onclick = () => dedupeDialog(f, doc); }
+    if ($("#duel") && !f.local && doc.qs.some(q=>["TN","DS","TLN"].includes(q.type)&&q.answer!=null)) {
+      const link=document.createElement("a");link.className=isAdmin()?"chip act duelBtn":"btn duelBtn";link.href="#/doi/new/"+f.id+"-10-e";link.textContent="⚔️ Đấu đội";$("#duel").after(link);
+    }
     if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
     // mở từ trang tiến trình: tới đúng câu đã đánh dấu, hoặc chỉ hiện các câu đã đánh dấu
     const cNo = +params().get("c") || 0, go = cNo && (view().querySelector(`.doc .q[data-ono="${cNo}"]`) || (f.kind !== "exam" && view().querySelector(`.doc .q[data-no="${cNo}"]`))); if (go) { go.classList.add("goto"); setTimeout(() => go.scrollIntoView({ block: "center" }), 350); }
@@ -3891,6 +3895,29 @@ QUY TẮC:
     });
   }
 
+  async function pageBattle(path) {
+    setNav("de");
+    if (!window.LHMBattle) throw Error("Chưa tải được mô-đun đấu trường.");
+    const isNew = path.startsWith("new/"), root = view();
+    const fromId = async id => {
+      const f = S.byId.get(id); if (!f || f.local) throw Error("Chỉ hỗ trợ đề có trên ngân hàng trực tuyến.");
+      const d=await loadDoc(f); return { f, qs:d.qs };
+    };
+    await window.LHMBattle.open({root, token:isNew?path.slice(4):null, code:isNew?null:path,
+      name:vipState.name || watchName(), get vip(){ return student() && vipState.token ? {token:vipState.token,device:vipDevice()} : null; },
+      fromId, fromToken:async token => {
+        const cfg=parseToken(token), d=await fromId(cfg.f);
+        return {...d,title:cfg.t||defTitle(d.f),qs:(cfg.q?cfg.q.map(no=>d.qs[no-1]):d.qs).filter(Boolean)};
+      },
+      render:(q,f,el)=>{
+        const ctx={tikz:[]};el.innerHTML=withClusters([q],f,ctx,(x,d)=>questionHTML({...x,dno:d},f,ctx,"exam",String(x.no)));
+        for(const item of el.querySelectorAll(".q,.prose"))lazyTypeset(item);
+        drawFigures(el,ctx);
+      },
+      qr:loadQr,qrSvg
+    });
+  }
+
   async function pageExam(token) {
     setNav("de");
     let cfg; try { cfg = parseToken(token); } catch { view().innerHTML = '<p class="muted">Link đề không hợp lệ.</p>'; return; }
@@ -3916,6 +3943,7 @@ QUY TẮC:
         <ul class="facts"><li>⏱ <b>${cfg.m} phút</b></li><li>📄 <b>${qs.length} câu</b>: ${sections.map(([t, a]) => a.length + " " + TYPE_NAME[t].toLowerCase()).join(", ")}</li><li>Hết giờ bài tự nộp.</li></ul>
         ${student() || adminSession() || leaderGroup() ? "" : `<label class="whoIn">Họ tên và lớp của em<input id="exWho" maxlength="40" autocomplete="name" value="${esc(watchName())}" placeholder="VD: Nguyễn Minh Anh 12A1"></label>`}${adminSession() || leaderGroup() ? "" : watchNote("Trong lúc em làm, Thầy xem được em đang làm đề này, câu nào đúng, câu nào sai.")}
         <button class="btn primary big" id="go">${byD.length ? `Làm cả ${qs.length} câu` : "Bắt đầu làm bài"}</button>
+        ${!f.local && qs.some(q=>["TN","DS","TLN"].includes(q.type)&&q.answer!=null) ? `<a class="btn big duelBtn" href="#/doi/new/${esc(token.split("/")[0])}">⚔️ Đối kháng đồng đội</a>` : ""}
         ${byD.length ? `<div class="byD"><p><b>Hoặc chọn một dạng để làm riêng:</b></p>${byD.map((g, i) => `<button type="button" class="dchip" data-i="${i}"><span>${store.get("lhm-exam-" + fnv(g.tok))?.done ? "✓" : i + 1}</span><em>${esc(g.name)}</em><small>${g.nos.length} câu · ${g.m} phút</small></button>`).join("")}</div>` : ""}</section>`;
       for (const b of view().querySelectorAll(".byD .dchip")) b.onclick = () => { const g = byD[b.dataset.i]; (S.parExam ||= {})[g.tok] = location.hash; location.hash = `#/thi/${g.tok}/${slugify(g.t)}`; };
       let auto = false; const who = $("#exWho"); if (who) who.oninput = () => { try { localStorage.setItem(WNAME, who.value.trim().slice(0, 40)); } catch {} };
@@ -4203,6 +4231,7 @@ QUY TẮC:
       else if (h === "#/de") pageDe();
       else if (h.startsWith("#/f/")) await pageFile(h.slice(4));
       else if (h.startsWith("#/thi/")) await pageExam(h.slice(6));
+      else if (h.startsWith("#/doi/")) await pageBattle(h.slice(6));
       else if (h.startsWith("#/live/")) await pageLive(h.slice(7));
       else if (h === "#/may") { view().innerHTML = '<p class="loading">Đang mở…</p>'; await (await loadMay()).page(); }
       else if (h === "#/toi") pageMe();
