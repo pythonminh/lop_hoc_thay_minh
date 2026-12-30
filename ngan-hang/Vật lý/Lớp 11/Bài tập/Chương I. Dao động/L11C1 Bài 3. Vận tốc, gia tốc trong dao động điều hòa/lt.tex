@@ -3,58 +3,207 @@
 % Chương: Chương I. Dao động
 % Bài: L11C1 Bài 3. Vận tốc, gia tốc trong dao động điều hòa
 % Loại: Lý thuyết
+% Nguồn: SGK Vật lí 11 Kết nối tri thức (soạn lại theo SGK, gộp với bản cũ)
 % File riêng, không trộn vào de.tex
 \input{../../../../_lenh/lythuyet.tex}
 
 \subsection{Lý thuyết}
 
-\begin{emdahoc}
-\begin{itemize}
-    \item Khái niệm về dao động điều hòa và phương trình li độ của dao động điều hòa: $x = A\cos(\omega t + \varphi)$.
-    \item Các đại lượng đặc trưng của dao động điều hòa: biên độ $A$, tần số góc $\omega$, chu kì $T$, tần số $f$ và pha ban đầu $\varphi$.
-\end{itemize}
-\end{emdahoc}
-
-\subsubsection{Vận tốc trong dao động điều hòa}
-
-\begin{hoatdong}
-\chuy{Từ phương trình li độ của dao động điều hòa $x = A\cos(\omega t + \varphi)$, hãy nhớ lại cách tính vận tốc tức thời của một vật chuyển động thẳng biến đổi đều. Từ đó, thử suy ra biểu thức vận tốc của vật dao động điều hòa.}
+\begin{hoatdong}{Khởi động}
+Ta có thể dựa vào đồ thị ($x-t$) của dao động điều hoà để xác định vận tốc và gia tốc của vật được không?
+\par
+\loigiai{Được. Vận tốc tức thời bằng độ dốc của đồ thị ($x-t$) tại điểm đang xét; từ đó vẽ được đồ thị ($v-t$), và gia tốc tức thời bằng độ dốc của đồ thị ($v-t$) tại điểm đang xét.}
 \end{hoatdong}
 
-\begin{kienthuc}
+\subsubsection{Vận tốc của vật dao động điều hoà}
+
+\begin{dl}
+Như đã biết, vận tốc tức thời của một vật được xác định bằng công thức:
+\[v=\dfrac{\Delta x}{\Delta t}\]
+(với $\Delta t$ rất nhỏ), tức là bằng \textit{độ dốc của đồ thị ($x-t$) tại điểm đang xét}.
+\end{dl}
+
 \begin{itemize}
-    \item Vận tốc tức thời của một vật dao động điều hòa là đạo hàm bậc nhất của li độ theo thời gian:
-    $$v = \dfrac{\mathrm{d}x}{\mathrm{d}t} = \dfrac{\mathrm{d}}{\mathrm{d}t}[A\cos(\omega t + \varphi)] = -A\omega\sin(\omega t + \varphi)$$
-    \item Biểu thức vận tốc có thể viết lại dưới dạng:
-    $$v = A\omega\cos\left(\omega t + \varphi + \dfrac{\pi}{2}\right)$$
-    \item Từ biểu thức trên, ta thấy vận tốc cũng biến thiên điều hòa cùng tần số góc $\omega$ với li độ, nhưng sớm pha hơn li độ một góc $\dfrac{\pi}{2}$.
-    \item Giá trị cực đại của vận tốc (tốc độ cực đại) là $v_{\text{max}} = A\omega$.
-    \item Giá trị cực tiểu của vận tốc là $v_{\text{min}} = -A\omega$.
-    \item Vận tốc bằng 0 tại các vị trí biên ($x = \pm A$).
-    \item Vận tốc có độ lớn cực đại tại vị trí cân bằng ($x = 0$).
+\item Để đơn giản, ta hãy xét một vật dao động điều hoà có đồ thị ($x-t$) được chỉ trên Hình 3.1. Ta nhận thấy độ dốc của đồ thị, tức vận tốc của vật, có giá trị cực đại khi ở vị trí cân bằng rồi giảm dần đến 0 khi vật ra đến vị trí biên. Sau đó độ dốc của đồ thị lại tăng dần đến giá trị cực đại khi vật về đến vị trí cân bằng. (Xem Hình 3.1 SGK)
 \end{itemize}
-\end{kienthuc}
 
-\subsubsection{Gia tốc trong dao động điều hòa}
+\paragraph{Phương trình của vận tốc}
 
-\begin{hoatdong}
-\chuy{Tương tự như vận tốc, từ biểu thức vận tốc $v = -A\omega\sin(\omega t + \varphi)$, hãy suy ra biểu thức gia tốc của vật dao động điều hòa.}
+\begin{itemize}
+\item Khi học phép tính đạo hàm chúng ta sẽ biết $v=\dfrac{\Delta x}{\Delta t}$ (với $\Delta t$ rất nhỏ) chính là đạo hàm của li độ $x$ theo thời gian, kí hiệu là $x'$.
+\end{itemize}
+
+\begin{dl}
+\[x=A\cos(\omega t+\varphi)\]
+\[v=x'=-\omega A\sin(\omega t+\varphi)\qquad (3.1)\]
+Công thức (3.1) là phương trình của vận tốc, có thể biến đổi như sau:
+\[v=\omega A\sqrt{1-\cos^2(\omega t+\varphi)}\]
+Thay $x=A\cos(\omega t+\varphi)$ vào ta được:
+\[v=\pm\omega\sqrt{A^2-x^2}\qquad (3.2)\]
+\end{dl}
+
+\begin{itemize}
+\item Khi vật ở vị trí cân bằng thì $v=\pm\omega A$.
+\item Khi vật ở vị trí biên thì $v=0$.
+\end{itemize}
+
+\begin{chuy}
+\begin{itemize}
+\item Phương trình vận tốc viết dưới dạng cosin: $v=\omega A\cos\left(\omega t+\varphi+\dfrac{\pi}{2}\right)$; vận tốc biến thiên điều hoà cùng tần số góc $\omega$ với li độ và sớm pha $\dfrac{\pi}{2}$ so với li độ.
+\item Tốc độ cực đại $v_{\max}=\omega A$ khi vật qua vị trí cân bằng.
+\item Hệ thức độc lập với thời gian giữa li độ và vận tốc:
+\[\left(\dfrac{x}{A}\right)^2+\left(\dfrac{v}{\omega A}\right)^2=1\quad\text{hay}\quad A^2=x^2+\dfrac{v^2}{\omega^2}\]
+\end{itemize}
+\end{chuy}
+
+\begin{hoatdong}{Hoạt động trang 14}
+Đặt một thước kẻ (loại $20\ \mathrm{cm}$) cho mép của thước tiếp xúc với đồ thị li độ - thời gian (Hình 3.1) ở một số điểm C, D, E, G, H. Từ độ dốc của thước hãy so sánh độ lớn vận tốc của vật tại các điểm C, E, H.
+\par
+\loigiai{Tại E và H (vị trí biên $x=-A$ và $x=A$) thước nằm ngang, độ dốc bằng 0 nên $v_E=v_H=0$. Tại C thước nghiêng (đồ thị đang đi xuống), độ dốc khác 0 nên vận tốc tại C có độ lớn khác 0. Vậy độ lớn vận tốc tại C lớn hơn tại E và H: $|v_C|>|v_E|=|v_H|=0$.}
 \end{hoatdong}
 
-\begin{kienthuc}
+\paragraph{Đồ thị của vận tốc}
+
 \begin{itemize}
-    \item Gia tốc tức thời của một vật dao động điều hòa là đạo hàm bậc nhất của vận tốc theo thời gian (hoặc đạo hàm bậc hai của li độ theo thời gian):
-    $$a = \dfrac{\mathrm{d}v}{\mathrm{d}t} = \dfrac{\mathrm{d}}{\mathrm{d}t}[-A\omega\sin(\omega t + \varphi)] = -A\omega^2\cos(\omega t + \varphi)$$
-    \item Biểu thức gia tốc có thể viết lại dưới dạng:
-    $$a = A\omega^2\cos\left(\omega t + \varphi + \pi\right)$$
-    \item Từ biểu thức trên, ta thấy gia tốc cũng biến thiên điều hòa cùng tần số góc $\omega$ với li độ, nhưng sớm pha hơn li độ một góc $\pi$ (hay ngược pha với li độ).
-    \item Mối liên hệ giữa gia tốc và li độ: $a = -\omega^2 x$.
-    \item Giá trị cực đại của gia tốc là $a_{\text{max}} = A\omega^2$.
-    \item Giá trị cực tiểu của gia tốc là $a_{\text{min}} = -A\omega^2$.
-    \item Gia tốc có độ lớn cực đại tại các vị trí biên ($x = \pm A$).
-    \item Gia tốc bằng 0 tại vị trí cân bằng ($x = 0$).
+\item Hình 3.2 là đồ thị của vận tốc của một dao động điều hoà với $\varphi=0$. Nó cũng là một đường hình sin. (Xem Hình 3.2 SGK)
 \end{itemize}
-\end{kienthuc}
+
+\begin{hoatdong}{Câu hỏi trang 15}
+\begin{enumerate}
+\item So sánh đồ thị của vận tốc (Hình 3.2) với đồ thị của li độ (Hình 3.1), hãy cho biết vận tốc sớm pha hay trễ pha bao nhiêu so với li độ.
+\item Trong các khoảng thời gian từ 0 đến $\dfrac{T}{4}$, từ $\dfrac{T}{4}$ đến $\dfrac{T}{2}$, từ $\dfrac{T}{2}$ đến $\dfrac{3T}{4}$, từ $\dfrac{3T}{4}$ đến $T$, vận tốc của dao động điều hoà thay đổi như thế nào?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Li độ đạt cực đại tại $t=0$ và $t=T$, vận tốc đạt cực đại tại $t=\dfrac{3T}{4}$, tức sớm hơn li độ $\dfrac{T}{4}$. Vậy vận tốc sớm pha $\dfrac{\pi}{2}$ so với li độ:
+\[v=-\omega A\sin(\omega t+\varphi)=\omega A\cos\left(\omega t+\varphi+\dfrac{\pi}{2}\right)\]
+\item Với $\varphi=0$:
+\begin{itemize}
+\item Từ 0 đến $\dfrac{T}{4}$: vật đi từ biên dương về vị trí cân bằng, $v<0$, độ lớn tăng từ 0 đến $\omega A$.
+\item Từ $\dfrac{T}{4}$ đến $\dfrac{T}{2}$: vật đi từ vị trí cân bằng ra biên âm, $v<0$, độ lớn giảm từ $\omega A$ về 0.
+\item Từ $\dfrac{T}{2}$ đến $\dfrac{3T}{4}$: vật đi từ biên âm về vị trí cân bằng, $v>0$, tăng từ 0 đến $\omega A$.
+\item Từ $\dfrac{3T}{4}$ đến $T$: vật đi từ vị trí cân bằng ra biên dương, $v>0$, giảm từ $\omega A$ về 0.
+\end{itemize}
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsubsection{Gia tốc của vật dao động điều hoà}
+
+\begin{dl}
+Tương tự như vận tốc, gia tốc tức thời của một vật được xác định bằng công thức:
+\[a=\dfrac{\Delta v}{\Delta t}\]
+(với $\Delta t$ rất nhỏ), tức là bằng độ dốc của đồ thị vận tốc tại điểm đang xét.
+\end{dl}
+
+\begin{itemize}
+\item Ta nhận thấy độ dốc của đồ thị Hình 3.2, hay gia tốc của vật, có giá trị bằng 0 khi vật ở vị trí cân bằng, rồi tăng đến giá trị cực đại khi vật ở vị trí biên.
+\end{itemize}
+
+\paragraph{Phương trình của gia tốc}
+
+\begin{itemize}
+\item Như vậy, gia tốc tức thời của một vật là đạo hàm của vận tốc theo thời gian, kí hiệu là $v'$.
+\end{itemize}
+
+\begin{dl}
+\[a=v'=-\omega^2A\cos(\omega t+\varphi)\qquad (3.3)\]
+Công thức 3.3 là phương trình của gia tốc.
+
+Thay $x=A\cos(\omega t+\varphi)$ vào (3.3) ta được:
+\[a=-\omega^2x\qquad (3.4)\]
+\end{dl}
+
+\begin{itemize}
+\item Từ công thức (3.4) ta thấy:
+\begin{itemize}
+\item Khi vật ở vị trí cân bằng $a=0$.
+\item Khi vật ở vị trí biên gia tốc có giá trị $a=\pm\omega^2A$.
+\end{itemize}
+\end{itemize}
+
+\paragraph{Đồ thị của gia tốc}
+
+\begin{itemize}
+\item Hình 3.3 là đồ thị của gia tốc (với $\varphi=0$), nó cũng là một đường hình sin như li độ và vận tốc. (Xem Hình 3.3 SGK)
+\end{itemize}
+
+\begin{chuy}
+\begin{itemize}
+\item Phương trình gia tốc viết dưới dạng cosin: $a=\omega^2A\cos(\omega t+\varphi+\pi)$; gia tốc ngược pha với li độ và sớm pha $\dfrac{\pi}{2}$ so với vận tốc.
+\item Độ lớn gia tốc cực đại $a_{\max}=\omega^2A$ khi vật ở vị trí biên.
+\item Hệ thức độc lập với thời gian giữa gia tốc và vận tốc:
+\[\dfrac{a^2}{\omega^4}+\dfrac{v^2}{\omega^2}=A^2\quad\text{hay}\quad\left(\dfrac{v}{v_{\max}}\right)^2+\left(\dfrac{a}{a_{\max}}\right)^2=1\]
+\item Đọc đồ thị: từ đồ thị ($v-t$) đọc được $v_{\max}$ và $T$, suy ra $\omega=\dfrac{2\pi}{T}$ và $A=\dfrac{v_{\max}}{\omega}$; từ đồ thị ($a-t$) đọc được $a_{\max}$ và $T$, suy ra $A=\dfrac{a_{\max}}{\omega^2}$.
+\end{itemize}
+\end{chuy}
+
+\begin{hoatdong}{Hoạt động trang 15}
+\begin{enumerate}
+\item Dùng thước kẻ (loại $20\ \mathrm{cm}$) để xác định xem trên đồ thị ($v-t$) Hình 3.2, tại thời điểm nào độ dốc của đồ thị bằng 0 và tại thời điểm nào độ dốc của đồ thị cực đại. Từ đó, so sánh độ lớn của gia tốc trên đồ thị ($a-t$) Hình 3.3 ở các thời điểm tương ứng.
+\item Phương trình dao động của một vật là $x=5\cos 4\pi t\ (\mathrm{cm})$. Hãy viết phương trình vận tốc, gia tốc và vẽ đồ thị li độ, vận tốc, gia tốc theo thời gian của vật.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Trên đồ thị ($v-t$) Hình 3.2, độ dốc bằng 0 tại các thời điểm $t=\dfrac{T}{4}$ và $t=\dfrac{3T}{4}$ (vận tốc đạt cực trị); độ dốc có độ lớn cực đại tại $t=0$, $t=\dfrac{T}{2}$, $t=T$ (vận tốc bằng 0). Trên đồ thị ($a-t$) Hình 3.3 tương ứng: tại $t=\dfrac{T}{4}$, $t=\dfrac{3T}{4}$ thì $a=0$; tại $t=0$, $\dfrac{T}{2}$, $T$ thì gia tốc có độ lớn cực đại $\omega^2A$.
+\item Với $A=5\ \mathrm{cm}$, $\omega=4\pi\ \mathrm{rad/s}$, $T=\dfrac{2\pi}{\omega}=0{,}5\ \mathrm{s}$:
+\[v=-\omega A\sin(\omega t)=-20\pi\sin(4\pi t)\ (\mathrm{cm/s})\]
+\[a=-\omega^2A\cos(\omega t)=-80\pi^2\cos(4\pi t)\ (\mathrm{cm/s^2})\approx -790\cos(4\pi t)\ (\mathrm{cm/s^2})\]
+Đồ thị: $x-t$ là đường hình sin biên độ $5\ \mathrm{cm}$ bắt đầu từ $x=5\ \mathrm{cm}$; $v-t$ là đường hình sin biên độ $20\pi\approx 62{,}8\ \mathrm{cm/s}$ bắt đầu từ $v=0$ và đi xuống; $a-t$ là đường hình sin biên độ $80\pi^2\approx 790\ \mathrm{cm/s^2}$ bắt đầu từ $a=-80\pi^2\ \mathrm{cm/s^2}$; cả ba có chu kì $0{,}5\ \mathrm{s}$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{hoatdong}{Câu hỏi trang 15}
+\begin{enumerate}
+\item So sánh đồ thị Hình 3.3 và Hình 3.1 ta có nhận xét gì về pha của li độ và gia tốc của một dao động.
+\item Trong các khoảng thời gian từ 0 đến $\dfrac{T}{4}$, từ $\dfrac{T}{4}$ đến $\dfrac{T}{2}$, từ $\dfrac{T}{2}$ đến $\dfrac{3T}{4}$, từ $\dfrac{3T}{4}$ đến $T$, gia tốc của dao động thay đổi như thế nào?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Khi li độ cực đại thì gia tốc cực tiểu và ngược lại: gia tốc ngược pha với li độ, $a=-\omega^2x=\omega^2A\cos(\omega t+\varphi+\pi)$.
+\item Với $\varphi=0$:
+\begin{itemize}
+\item Từ 0 đến $\dfrac{T}{4}$: $a<0$, độ lớn giảm từ $\omega^2A$ về 0.
+\item Từ $\dfrac{T}{4}$ đến $\dfrac{T}{2}$: $a>0$, tăng từ 0 đến $\omega^2A$.
+\item Từ $\dfrac{T}{2}$ đến $\dfrac{3T}{4}$: $a>0$, giảm từ $\omega^2A$ về 0.
+\item Từ $\dfrac{3T}{4}$ đến $T$: $a<0$, độ lớn tăng từ 0 đến $\omega^2A$.
+\end{itemize}
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{hoatdong}{Câu hỏi trang 16}
+\begin{enumerate}
+\item Một vật dao động điều hoà trên trục Ox. Khi vật qua vị trí cân bằng thì tốc độ của nó là $20\ \mathrm{cm/s}$. Khi vật có tốc độ là $10\ \mathrm{cm/s}$ thì gia tốc của nó có độ lớn là $40\sqrt{3}\ \mathrm{cm/s^2}$. Tính biên độ dao động của vật.
+\item Hình 3.4 là đồ thị li độ -- thời gian của một vật dao động điều hoà. Sử dụng đồ thị để tính các đại lượng sau: (Xem Hình 3.4 SGK)
+\begin{enumerate}
+\item Tốc độ của vật ở thời điểm $t=0\ \mathrm{s}$.
+\item Tốc độ cực đại của vật.
+\item Gia tốc của vật tại thời điểm $t=1{,}0\ \mathrm{s}$.
+\end{enumerate}
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Tốc độ cực đại $v_{\max}=\omega A=20\ \mathrm{cm/s}$. Từ hệ thức độc lập
+\[\left(\dfrac{v}{\omega A}\right)^2+\left(\dfrac{a}{\omega^2A}\right)^2=1\Rightarrow\left(\dfrac{10}{20}\right)^2+\left(\dfrac{40\sqrt{3}}{20\omega}\right)^2=1\]
+\[\Rightarrow\dfrac{2\sqrt{3}}{\omega}=\dfrac{\sqrt{3}}{2}\Rightarrow\omega=4\ \mathrm{rad/s}\]
+Biên độ:
+\[A=\dfrac{v_{\max}}{\omega}=\dfrac{20}{4}=5\ \mathrm{cm}\]
+\item Từ đồ thị: $A=40\ \mathrm{cm}$, $T=4{,}0\ \mathrm{s}$ nên $\omega=\dfrac{2\pi}{T}=\dfrac{\pi}{2}\ \mathrm{rad/s}$.
+\begin{enumerate}
+\item Tại $t=0$ vật ở biên dương ($x=40\ \mathrm{cm}$) nên tốc độ bằng 0.
+\item Tốc độ cực đại:
+\[v_{\max}=\omega A=\dfrac{\pi}{2}\cdot 40=20\pi\approx 62{,}8\ \mathrm{cm/s}\]
+\item Tại $t=1{,}0\ \mathrm{s}$ vật qua vị trí cân bằng ($x=0$) nên $a=-\omega^2x=0$.
+\end{enumerate}
+\end{enumerate}
+}
+\end{hoatdong}
 
 \subsubsection{Liên hệ giữa li độ, vận tốc và gia tốc}
 
@@ -62,17 +211,17 @@
 \begin{itemize}
     \item \textbf{Liên hệ li độ - vận tốc:}
     Từ $x = A\cos(\omega t + \varphi)$ và $v = -A\omega\sin(\omega t + \varphi)$, ta có:
-    $$\left(\dfrac{x}{A}\right)^2 = \cos^2(\omega t + \varphi)$$
-    $$\left(\dfrac{v}{A\omega}\right)^2 = \sin^2(\omega t + \varphi)$$
+    $\left(\dfrac{x}{A}\right)^2 = \cos^2(\omega t + \varphi)$
+    $\left(\dfrac{v}{A\omega}\right)^2 = \sin^2(\omega t + \varphi)$
     Cộng hai phương trình trên, ta được hệ thức độc lập thời gian giữa li độ và vận tốc:
-    $$\left(\dfrac{x}{A}\right)^2 + \left(\dfrac{v}{A\omega}\right)^2 = 1 \quad \text{hay} \quad x^2 + \dfrac{v^2}{\omega^2} = A^2$$
+    $\left(\dfrac{x}{A}\right)^2 + \left(\dfrac{v}{A\omega}\right)^2 = 1 \quad \text{hay} \quad x^2 + \dfrac{v^2}{\omega^2} = A^2$
     \item \textbf{Liên hệ li độ - gia tốc:}
     Như đã trình bày ở trên, gia tốc và li độ liên hệ với nhau qua biểu thức:
-    $$a = -\omega^2 x$$
+    $a = -\omega^2 x$
     \item \textbf{Hệ thức độc lập thời gian giữa li độ, vận tốc và gia tốc:}
     Từ $a = -\omega^2 x$, ta có $x = -\dfrac{a}{\omega^2}$. Thay vào hệ thức độc lập thời gian giữa li độ và vận tốc:
-    $$\left(-\dfrac{a}{\omega^2}\right)^2 + \dfrac{v^2}{\omega^2} = A^2$$
-    $$\dfrac{a^2}{\omega^4} + \dfrac{v^2}{\omega^2} = A^2$$
+    $\left(-\dfrac{a}{\omega^2}\right)^2 + \dfrac{v^2}{\omega^2} = A^2$
+    $\dfrac{a^2}{\omega^4} + \dfrac{v^2}{\omega^2} = A^2$
     Đây là một dạng hệ thức độc lập thời gian liên hệ cả li độ, vận tốc và gia tốc.
 \end{itemize}
 \end{kienthuc}
@@ -99,17 +248,8 @@
     \end{itemize}
 \end{itemize}
 \end{kienthuc}
-
-\begin{emcobiet}
-\chuy{Mối quan hệ pha giữa li độ, vận tốc và gia tốc có thể được biểu diễn trên giản đồ Fresnel hoặc vòng tròn lượng giác. Vận tốc sớm pha $\dfrac{\pi}{2}$ so với li độ, và gia tốc sớm pha $\pi$ (ngược pha) so với li độ.}
-\haicotchay{
-    \begin{itemize}
-        \item Li độ: $x = A\cos(\omega t + \varphi)$
-        \item Vận tốc: $v = A\omega\cos\left(\omega t + \varphi + \dfrac{\pi}{2}\right)$
-        \item Gia tốc: $a = A\omega^2\cos\left(\omega t + \varphi + \pi\right)$
-    \end{itemize}
-}{
-    \begin{tikzpicture}
+\begin{center}
+\begin{tikzpicture}
         \draw[->] (0,0) -- (2,0) node[right] {$x$};
         \draw[->] (0,0) -- (0,2) node[above] {$v$};
         \draw[->] (0,0) -- (-2,0) node[left] {$a$};
@@ -118,13 +258,20 @@
         \node at (0.2,1.5) {$\varphi+\pi/2$};
         \node at (-1.5,0.2) {$\varphi+\pi$};
     \end{tikzpicture}
-}
-\end{emcobiet}
+\end{center}
+\begin{emdahoc}
+\begin{itemize}
+\item Phương trình của vận tốc và gia tốc của một vật dao động điều hoà có li độ là $x=A\cos(\omega t+\varphi)$:
+\[v=-\omega A\sin(\omega t+\varphi)\]
+\[a=-\omega^2A\cos(\omega t+\varphi)\]
+\item Đồ thị của vận tốc, gia tốc theo thời gian là đường hình sin. Vận tốc của vật dao động sớm pha $\dfrac{\pi}{2}$ so với li độ, còn gia tốc của vật dao động ngược pha so với li độ.
+\item Vectơ gia tốc luôn hướng về vị trí cân bằng và có độ lớn tỉ lệ với độ lớn của li độ.
+\item Tại vị trí biên, vận tốc của vật bằng 0, còn gia tốc của vật có độ lớn cực đại. Tại vị trí cân bằng, gia tốc của vật bằng 0 còn vận tốc của vật có độ lớn cực đại.
+\end{itemize}
+\end{emdahoc}
 
 \begin{emcothe}
 \begin{itemize}
-    \item Sử dụng các công cụ toán học như đạo hàm để tìm biểu thức vận tốc và gia tốc từ li độ.
-    \item Phân tích đồ thị để xác định các đại lượng đặc trưng của dao động điều hòa.
-    \item Áp dụng các hệ thức độc lập thời gian để giải quyết các bài toán liên quan đến li độ, vận tốc và gia tốc tại một thời điểm bất kì.
+\item Sử dụng được đồ thị mô tả dao động điều hoà thu được trên dao động kí có thể suy ra các đại lượng vận tốc, gia tốc của vật trong dao động điều hoà.
 \end{itemize}
 \end{emcothe}

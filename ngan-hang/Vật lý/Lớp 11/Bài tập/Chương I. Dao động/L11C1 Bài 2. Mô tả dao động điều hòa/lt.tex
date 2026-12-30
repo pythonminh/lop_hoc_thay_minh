@@ -3,67 +3,286 @@
 % Chương: Chương I. Dao động
 % Bài: L11C1 Bài 2. Mô tả dao động điều hòa
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: SGK Vật lí 11 Kết nối tri thức (soạn lại theo SGK, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Các đại lượng đặc trưng}
+\begin{hoatdong}{Khởi động}
+Để vẽ đồ thị hoặc viết phương trình của một dao động điều hoà cần biết những đại lượng vật lí nào?
+\par
+\loigiai{Cần biết biên độ $A$, chu kì $T$ (hoặc tần số $f$, tần số góc $\omega$) và pha ban đầu $\varphi$ của dao động.}
+\end{hoatdong}
 
-\begin{kienthuc}
+\subsubsection{Các đại lượng đặc trưng của dao động điều hoà}
+
 \begin{itemize}
-\item \textbf{Biên độ} $A$: độ lớn cực đại của li độ.
-\item \textbf{Chu kì} $T$: thời gian vật thực hiện một dao động toàn phần, đơn vị $\ \mathrm{s}$.
-\item \textbf{Tần số} $f$: số dao động toàn phần trong một giây, $f=\dfrac1T$, đơn vị $\ \mathrm{Hz}$.
-\item \textbf{Tần số góc}: $\omega=\dfrac{2\pi}{T}=2\pi f$, đơn vị $\ \mathrm{rad/s}$.
+\item Từ đồ thị và phương trình của dao động điều hoà ở Bài 1 ta có thể xác định được các đại lượng dùng để mô tả dao động điều hoà.
 \end{itemize}
-\end{kienthuc}
 
-\subsubsection{2. Độ lệch pha giữa hai dao động cùng chu kì}
-
-\begin{kienthuc}
-\[\Delta\varphi=\varphi_1-\varphi_2.\]
+\begin{dl}
 \begin{itemize}
-\item $\Delta\varphi>0$: dao động 1 sớm pha hơn dao động 2.
-\item $\Delta\varphi=0$ (hoặc $2k\pi$): hai dao động \textbf{cùng pha}.
-\item $\Delta\varphi=\pm\pi$: hai dao động \textbf{ngược pha}.
-\item Đọc từ đồ thị: hai dao động lệch nhau khoảng thời gian $\Delta t$ thì $\Delta\varphi=\dfrac{2\pi}{T}\Delta t$.
+\item Li độ: $x$ là độ dịch chuyển từ vị trí cân bằng đến vị trí của vật tại thời điểm $t$.
+\item Biên độ: $A$ là độ dịch chuyển cực đại của vật tính từ vị trí cân bằng.
+\item Chu kì: là khoảng thời gian để vật thực hiện được một dao động, kí hiệu là $T$.
+
+Đơn vị của chu kì dao động là giây (s).
+\item Tần số: là số dao động mà vật thực hiện được trong một giây, kí hiệu là $f$.
 \end{itemize}
-\end{kienthuc}
+\end{dl}
 
-\subsubsection{3. Trạng thái ban đầu của vật}
+\begin{dl}
+Ta có:
+\[f=\dfrac{1}{T}\qquad (2.1)\]
+Đơn vị của tần số là $\dfrac{1}{\mathrm{s}}$, gọi là héc (kí hiệu là Hz).
+\end{dl}
 
+\begin{itemize}
+\item Tần số góc
+\item Theo đồ thị Hình 2.1 cứ sau mỗi chu kì thì dao động của vật lại lặp lại như cũ. Như vậy, theo phương trình dao động ta phải có:
+\[x=A\cos[\omega(t+T)]=A\cos\omega t\]
+\item Theo tính chất của hàm cosin ta suy ra:
+\end{itemize}
+
+\begin{dl}
+\[\omega T=2\pi\ \text{hay}\ \omega=\dfrac{2\pi}{T}\ (\mathrm{rad/s})\qquad (2.2)\]
+Đại lượng $\omega$ được gọi là \textit{tần số góc}.
+\end{dl}
+
+\begin{dl}
+Trong dao động điều hoà của mỗi vật thì bốn đại lượng biên độ, chu kì, tần số và tần số góc là những đại lượng không đổi, \textit{không phụ thuộc vào thời điểm quan sát. Với các vật khác nhau thì các đại lượng này khác nhau. Vì thế chúng là những đại lượng đặc trưng cho dao động điều hoà.}
+\end{dl}
+
+\begin{hoatdong}{Câu hỏi trang 10}
+Hình 2.1 là đồ thị dao động điều hoà của một vật. (Xem Hình 2.1 SGK)
+
+Hãy xác định:
+\begin{itemize}
+\item Biên độ, chu kì, tần số của dao động.
+\item Nêu thời điểm mà vật có li độ $x=0$; $x=0{,}1\ \mathrm{m}$.
+\end{itemize}
+\par
+\loigiai{
+\begin{itemize}
+\item Từ đồ thị: biên độ $A=0{,}2\ \mathrm{m}$; hai đỉnh liên tiếp ở $t=0{,}1\ \mathrm{s}$ và $t=0{,}5\ \mathrm{s}$ nên chu kì $T=0{,}4\ \mathrm{s}$; tần số
+\[f=\dfrac{1}{T}=\dfrac{1}{0{,}4}=2{,}5\ \mathrm{Hz}\]
+\item Vật có li độ $x=0$ tại các thời điểm $t=0$; $0{,}2\ \mathrm{s}$; $0{,}4\ \mathrm{s}$; $0{,}6\ \mathrm{s}$ (tức $t=0{,}2k\ \mathrm{s}$).
+\item Phương trình của vật: $x=0{,}2\cos\left(5\pi t-\dfrac{\pi}{2}\right)=0{,}2\sin(5\pi t)\ (\mathrm{m})$. Khi $x=0{,}1\ \mathrm{m}$ thì $\sin(5\pi t)=\dfrac{1}{2}$, suy ra
+\[t=\dfrac{1}{30}+0{,}4k\ (\mathrm{s})\ \text{hoặc}\ t=\dfrac{1}{6}+0{,}4k\ (\mathrm{s})\]
+Trên đồ thị: $t\approx 0{,}033\ \mathrm{s}$; $0{,}167\ \mathrm{s}$; $0{,}433\ \mathrm{s}$; $0{,}567\ \mathrm{s}$.
+\end{itemize}
+}
+\end{hoatdong}
+
+\begin{hoatdong}{Câu hỏi trang 10}
+Từ Hình 2.1 hãy xác định tần số góc của dao động của vật.
+\par
+\loigiai{Chu kì $T=0{,}4\ \mathrm{s}$ nên
+\[\omega=\dfrac{2\pi}{T}=\dfrac{2\pi}{0{,}4}=5\pi\approx 15{,}7\ \mathrm{rad/s}\]}
+\end{hoatdong}
+
+\subsubsection{Pha ban đầu. Độ lệch pha}
+
+\paragraph{Pha ban đầu}
+
+\begin{itemize}
+\item Hình 2.2 là đồ thị của hai vật dao động điều hoà cùng chu kì, cùng biên độ nhưng dao động 1 luôn đạt tới giá trị cực đại sớm hơn dao động 2 một thời gian là $\dfrac{T}{4}$. (Xem Hình 2.2 SGK)
+\item Từ đồ thị ta thấy, tại thời điểm ban đầu ($t=0$) vật dao động điều hoà 1 đang ở vị trí biên $x=A$ và sẽ dịch chuyển về vị trí cân bằng, còn vật dao động điều hoà 2 đang ở vị trí cân bằng và sẽ dịch chuyển về phía $x>0$.
+\item Các phương trình dao động tương ứng với đồ thị Hình 2.2 có pha ban đầu $\varphi$ lần lượt là:
+\[x_1=A\cos(\omega t)\ \text{với}\ \varphi_1=0\]
+\[x_2=A\cos\left(\omega t-\dfrac{\pi}{2}\right)\ \text{với}\ \varphi_2=-\dfrac{\pi}{2}\]
+\end{itemize}
+
+\begin{dl}
+Như vậy, \textit{pha ban đầu $\varphi$ cho biết tại thời điểm bắt đầu quan sát vật dao động điều hoà ở đâu và sẽ đi về phía nào. Nó có giá trị nằm trong khoảng từ $-\pi$ đến $\pi$ (rad).}
+\end{dl}
+
+\begin{chuy}
+Pha ban đầu ứng với một số trạng thái thường gặp của vật lúc $t=0$:
 \begin{center}
 \begin{tabular}{|c|c|}
 \hline
 Lúc $t=0$ & Pha ban đầu \\ \hline
 Ở biên dương ($x=A$) & $\varphi=0$ \\ \hline
-Qua vị trí cân bằng theo chiều dương & $\varphi=-\dfrac\pi2$ \\ \hline
-Qua vị trí cân bằng theo chiều âm & $\varphi=\dfrac\pi2$ \\ \hline
+Qua vị trí cân bằng theo chiều dương & $\varphi=-\dfrac{\pi}{2}$ \\ \hline
+Qua vị trí cân bằng theo chiều âm & $\varphi=\dfrac{\pi}{2}$ \\ \hline
 Ở biên âm ($x=-A$) & $\varphi=\pi$ \\ \hline
 \end{tabular}
 \end{center}
-
-\begin{chuy}
 Vật đi theo chiều dương khi pha nằm trong khoảng từ $-\pi$ đến $0$, đi theo chiều âm khi pha nằm trong khoảng từ $0$ đến $\pi$. Trong một chu kì vật đi được quãng đường $4A$.
 \end{chuy}
 
-\begin{vidumau}
-\textbf{Ví dụ 1.} Từ đồ thị li độ – thời gian đọc được: li độ lớn nhất $6{,}0\ \mathrm{cm}$, hai đỉnh dương liên tiếp cách nhau $0{,}50\ \mathrm{s}$, lúc $t=0$ vật qua vị trí cân bằng theo chiều dương. Viết phương trình dao động.
+\begin{hoatdong}{Câu hỏi trang 11}
+Hình 2.3 là đồ thị dao động điều hoà của một con lắc. (Xem Hình 2.3 SGK)
 
-\textit{Lời giải.} $A=6{,}0\ \mathrm{cm}$, $T=0{,}50\ \mathrm{s}$, $\omega=\dfrac{2\pi}{0{,}50}=4\pi\ \mathrm{rad/s}$, $\varphi=-\dfrac\pi2$. Vậy $x=6{,}0\cos\left(4\pi t-\dfrac\pi2\right)\ \mathrm{cm}$.
+Hãy cho biết:
+\begin{itemize}
+\item Vị trí và hướng dịch chuyển của con lắc tại thời điểm ban đầu.
+\item Pha ban đầu của dao động.
+\end{itemize}
+\par
+\loigiai{
+\begin{itemize}
+\item Tại $t=0$ con lắc ở vị trí biên âm ($x=-A$) và sẽ dịch chuyển về vị trí cân bằng, tức theo chiều dương (qua vị trí cân bằng lúc $t=\dfrac{T}{4}$).
+\item Tại $t=0$: $x=A\cos\varphi=-A\Rightarrow\cos\varphi=-1\Rightarrow\varphi=\pi\ \mathrm{rad}$.
+\end{itemize}
+}
+\end{hoatdong}
+
+\paragraph{Độ lệch pha giữa hai dao động cùng chu kì}
+
+\begin{itemize}
+\item Đồ thị Hình 2.2 còn cho thấy tại bất kì thời điểm nào thì độ lệch pha giữa hai dao động trên cũng bằng $\dfrac{\pi}{2}$.
+\end{itemize}
+
+\begin{dl}
+Trong khoa học và trong kĩ thuật, \textit{độ lệch pha quan trọng hơn pha}, vì nó là đại lượng không đổi, không phụ thuộc vào thời điểm quan sát.
+\end{dl}
+
+\begin{dl}
+\begin{itemize}
+\item Nếu $\varphi_1>\varphi_2$ thì dao động 1 sớm pha hơn dao động 2.
+\item Nếu $\varphi_1<\varphi_2$ thì dao động 1 trễ pha hơn dao động 2.
+\item Nếu $\varphi_1=\varphi_2$ thì dao động 1 cùng (đồng) pha với dao động 2.
+\item Nếu $\varphi_1=\varphi_2\pm\pi$ thì dao động 1 ngược pha với dao động 2.
+\end{itemize}
+\end{dl}
+
+\begin{itemize}
+\item Hai dao động đồng pha và hai dao động ngược pha. (Xem Hình 2.4 SGK)
+\end{itemize}
+
+\begin{chuy}
+Đọc độ lệch pha từ đồ thị: hai dao động cùng chu kì $T$ đạt cực đại lệch nhau một khoảng thời gian $\Delta t$ thì độ lệch pha giữa chúng là
+\[\Delta\varphi=\dfrac{2\pi}{T}\Delta t\]
+\end{chuy}
+
+\begin{hoatdong}{Câu hỏi trang 11}
+Hãy chứng minh rằng độ lệch pha giữa hai dao động cùng chu kì bằng độ lệch pha ban đầu.
+\par
+\loigiai{Hai dao động cùng chu kì nên cùng tần số góc $\omega$: $x_1=A_1\cos(\omega t+\varphi_1)$, $x_2=A_2\cos(\omega t+\varphi_2)$. Độ lệch pha tại thời điểm $t$:
+\[\Delta\varphi=(\omega t+\varphi_1)-(\omega t+\varphi_2)=\varphi_1-\varphi_2\]
+Kết quả không phụ thuộc $t$ và bằng độ lệch pha ban đầu.}
+\end{hoatdong}
+
+\begin{hoatdong}{Câu hỏi trang 12}
+Hai con lắc 1 và 2 dao động điều hoà tại cùng thời điểm quan sát vị trí của chúng được biểu diễn trên Hình 2.5 a, b. Hỏi dao động của con lắc nào sớm pha hơn và sớm hơn bao nhiêu? (Xem Hình 2.5 SGK)
+\par
+\loigiai{Chọn chiều dương hướng sang phải (phía con lắc 1 đang lệch). Tại thời điểm quan sát:
+\begin{itemize}
+\item Con lắc 1 ở vị trí biên dương, sắp đi về vị trí cân bằng: $\varphi_1=0$.
+\item Con lắc 2 ở vị trí cân bằng, đang đi theo chiều âm (sang trái): $\varphi_2=\dfrac{\pi}{2}$.
+\end{itemize}
+Vậy dao động của con lắc 2 sớm pha hơn con lắc 1 một góc $\dfrac{\pi}{2}$, tức sớm hơn một khoảng thời gian $\dfrac{T}{4}$ (con lắc 2 tới biên bên trái sau $\dfrac{T}{4}$, con lắc 1 tới đó sau $\dfrac{T}{2}$).}
+\end{hoatdong}
+
+\subsubsection{Bài tập ví dụ về các đại lượng đặc trưng của dao động điều hoà}
+
+\begin{hoatdong}{Ví dụ trang 12}
+\textit{Ví dụ 1:} Đồ thị li độ -- thời gian của một vật dao động điều hoà được mô tả trên Hình 2.6. (Xem Hình 2.6 SGK)
+\begin{enumerate}
+\item Xác định biên độ, chu kì, tần số, tần số góc, pha ban đầu và viết phương trình của dao động.
+\item Xác định pha của dao động tại thời điểm $t=2{,}5\ \mathrm{s}$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Từ đồ thị ta xác định được: biên độ $A=20\ \mathrm{cm}$; chu kì $T=2{,}5-0{,}5=2{,}0\ \mathrm{s}$.
+
+Áp dụng công thức:
+\[\omega=\dfrac{2\pi}{T}=2\pi f\Rightarrow\omega=\pi\ (\mathrm{rad/s});\ f=0{,}5\ \mathrm{Hz}\]
+Khi $t=0$, $x=A\cos\varphi\Rightarrow\cos\varphi=1\Rightarrow\varphi=0\ (\mathrm{rad})$.
+
+Do đó phương trình dao động của vật được viết: $x=20\cos(\pi t)\ (\mathrm{cm})$.
+\item Từ phương trình dao động, pha của dao động là $\pi t$; thay $t=2{,}5\ \mathrm{s}$ vào suy ra pha bằng $2{,}5\pi\ (\mathrm{rad})$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{hoatdong}{Ví dụ trang 12}
+\textit{Ví dụ 2:} Hai vật dao động điều hoà A và B có cùng tần số nhưng lệch pha nhau được mô tả trên Hình 2.7. (Xem Hình 2.7 SGK)
+\begin{enumerate}
+\item Xác định li độ của B khi A có li độ cực đại.
+\item Xác định li độ của A khi B có li độ cực đại.
+\item Hãy cho biết A hay B đạt tới li độ cực đại trước (không kể thời điểm $t=0$).
+\item Xác định độ lệch pha của dao động A so với dao động B.
+\end{enumerate}
+\par
+\loigiai{Từ đồ thị, cho thấy:
+\begin{enumerate}
+\item Khi A có li độ cực đại thì B có li độ $x=0$.
+\item Khi B có li độ cực đại thì A có li độ $x=0$.
+\item Trên Hình 2.7, lúc $t=0$ vật B ở vị trí cân bằng đang đi lên, vật A ở biên âm; B đạt li độ cực đại sau $\dfrac{T}{4}$, A đạt li độ cực đại sau $\dfrac{T}{2}$. Vậy B có li độ cực đại trước A.
+\item Hai dao động lệch nhau $\dfrac{T}{4}$ về thời gian nên lệch pha $\dfrac{\pi}{2}$: dao động A trễ pha $\dfrac{\pi}{2}$ so với dao động B (B sớm pha $\dfrac{\pi}{2}$ so với A).
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{vidumau}
+Ví dụ 3. Từ đồ thị li độ -- thời gian đọc được: li độ lớn nhất $6{,}0\ \mathrm{cm}$, hai đỉnh dương liên tiếp cách nhau $0{,}50\ \mathrm{s}$, lúc $t=0$ vật qua vị trí cân bằng theo chiều dương. Viết phương trình dao động.
+
+\textit{Lời giải.} $A=6{,}0\ \mathrm{cm}$, $T=0{,}50\ \mathrm{s}$, $\omega=\dfrac{2\pi}{0{,}50}=4\pi\ \mathrm{rad/s}$, $\varphi=-\dfrac{\pi}{2}$. Vậy $x=6{,}0\cos\left(4\pi t-\dfrac{\pi}{2}\right)\ \mathrm{cm}$.
 \end{vidumau}
+
+\begin{hoatdong}{Hoạt động trang 13}
+\begin{enumerate}
+\item Xét một vật dao động điều hoà có biên độ $10\ \mathrm{cm}$, tần số $5\ \mathrm{Hz}$. Tại thời điểm ban đầu ($t=0$) vật có li độ cực đại theo chiều dương.
+\begin{itemize}
+\item Xác định chu kì, tần số góc, pha ban đầu của dao động.
+\item Viết phương trình và vẽ đồ thị ($x-t$) của dao động.
+\end{itemize}
+\item Cho hai con lắc đơn dao động điều hoà. Biết phương trình dao động của con lắc thứ nhất là $x=20\cos\left(20\pi t+\dfrac{\pi}{2}\right)\ (\mathrm{cm})$. Con lắc thứ hai có cùng biên độ và tần số nhưng lệch về thời gian so với con lắc thứ nhất một phần tư chu kì. Viết phương trình dao động của con lắc thứ hai.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Chu kì và tần số góc:
+\[T=\dfrac{1}{f}=\dfrac{1}{5}=0{,}2\ \mathrm{s};\quad \omega=2\pi f=10\pi\ \mathrm{rad/s}\]
+Lúc $t=0$ vật ở biên dương: $\cos\varphi=1\Rightarrow\varphi=0$.
+
+Phương trình: $x=10\cos(10\pi t)\ (\mathrm{cm})$. Đồ thị $x-t$ là đường hình sin bắt đầu từ $x=10\ \mathrm{cm}$ tại $t=0$, qua vị trí cân bằng tại $t=0{,}05\ \mathrm{s}$, tới $x=-10\ \mathrm{cm}$ tại $t=0{,}1\ \mathrm{s}$ và trở lại $x=10\ \mathrm{cm}$ tại $t=0{,}2\ \mathrm{s}$.
+\item Lệch một phần tư chu kì về thời gian ứng với độ lệch pha
+\[\Delta\varphi=\dfrac{2\pi}{T}\cdot\dfrac{T}{4}=\dfrac{\pi}{2}\]
+\begin{itemize}
+\item Nếu con lắc thứ hai trễ pha hơn: $x_2=20\cos(20\pi t)\ (\mathrm{cm})$.
+\item Nếu con lắc thứ hai sớm pha hơn: $x_2=20\cos(20\pi t+\pi)\ (\mathrm{cm})$.
+\end{itemize}
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{hoatdong}{Câu hỏi trang 13}
+\begin{enumerate}
+\item Đại lượng nào dưới đây đặc trưng cho độ lệch về thời gian giữa hai dao động điều hoà cùng chu kì?
+
+A. Li độ. \quad B. Pha. \quad C. Pha ban đầu. \quad D. Độ lệch pha.
+\item Hãy chứng minh rằng độ lệch pha giữa hai dao động điều hoà cùng tần số là đại lượng không đổi và bằng độ lệch pha ban đầu.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Đáp án D. Độ lệch pha $\Delta\varphi=\dfrac{2\pi}{T}\Delta t$ đặc trưng cho độ lệch về thời gian $\Delta t$ giữa hai dao động cùng chu kì.
+\item Hai dao động cùng tần số có cùng $\omega$: $x_1=A_1\cos(\omega t+\varphi_1)$, $x_2=A_2\cos(\omega t+\varphi_2)$. Độ lệch pha:
+\[\Delta\varphi=(\omega t+\varphi_1)-(\omega t+\varphi_2)=\varphi_1-\varphi_2\]
+không chứa $t$ nên không đổi theo thời gian và bằng độ lệch pha ban đầu.
+\end{enumerate}
+}
+\end{hoatdong}
 
 \begin{emdahoc}
 \begin{itemize}
-\item Các đại lượng $A$, $T$, $f$, $\omega$, $\varphi$ và mối liên hệ giữa chúng.
-\item Độ lệch pha cho biết hai dao động sớm, trễ pha so với nhau.
+\item Chu kì $T$ là khoảng thời gian để vật thực hiện một dao động. Đơn vị của chu kì là giây (s).
+\item Tần số $f$ là số dao động mà vật thực hiện được trong một giây. Đơn vị của tần số là một trên giây (1/s), gọi là héc (kí hiệu là Hz).
+\item Trong dao động điều hoà, giữa tần số góc $\omega$, chu kì $T$ và tần số $f$ có mối liên hệ:
+\[\omega=\dfrac{2\pi}{T}=2\pi f.\]
+Đơn vị của tần số góc là rađian trên giây (rad/s).
+\item Độ lệch pha giữa hai dao động điều hoà cùng chu kì luôn bằng độ lệch pha ban đầu.
 \end{itemize}
 \end{emdahoc}
 
 \begin{emcothe}
 \begin{itemize}
-\item Đọc đồ thị li độ – thời gian để viết phương trình dao động.
-\item Mô tả trạng thái của vật tại một thời điểm bất kì.
+\item Dùng đồ thị li độ -- thời gian có dạng hình sin hoặc phương trình của dao động điều hoà để xác định các đại lượng như biên độ chu kì, tần số, tần số góc và pha ban đầu của dao động đó.
+\item Biết cách xác định độ lệch pha giữa hai dao động điều hoà cùng chu kì.
 \end{itemize}
 \end{emcothe}
 

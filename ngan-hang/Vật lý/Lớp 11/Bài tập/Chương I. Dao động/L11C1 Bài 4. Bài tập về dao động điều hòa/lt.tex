@@ -3,21 +3,28 @@
 % Chương: Chương I. Dao động
 % Bài: L11C1 Bài 4. Bài tập về dao động điều hòa
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: SGK Vật lí 11 Kết nối tri thức (soạn lại theo SGK, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Hệ thống công thức}
+\begin{hoatdong}{Khởi động}
+Khi biết phương trình hoặc đồ thị của vật dao động điều hoà, làm thế nào để xác định được vận tốc và gia tốc của vật?
+\par
+\loigiai{Từ đồ thị đọc ra biên độ $A$, chu kì $T$ (suy ra $\omega=\dfrac{2\pi}{T}$) và pha ban đầu $\varphi$ để viết phương trình $x=A\cos(\omega t+\varphi)$. Từ phương trình li độ suy ra
+\[v=x'=-\omega A\sin(\omega t+\varphi),\quad a=v'=-\omega^2A\cos(\omega t+\varphi)=-\omega^2x\]
+rồi thay thời điểm $t$ (hoặc li độ $x$) cần xét.}
+\end{hoatdong}
 
-\begin{kienthuc}
+\subsubsection{Ví dụ minh hoạ về dao động điều hoà}
+
+\begin{chuy}
+Các công thức thường dùng:
 \begin{itemize}
 \item Li độ: $x=A\cos(\omega t+\varphi)$.
 \item Vận tốc: $v=-\omega A\sin(\omega t+\varphi)$, $v_{\max}=\omega A$.
 \item Gia tốc: $a=-\omega^2A\cos(\omega t+\varphi)=-\omega^2x$, $a_{\max}=\omega^2A$.
 \item Hệ thức độc lập thời gian: $\dfrac{x^2}{A^2}+\dfrac{v^2}{\omega^2A^2}=1$ và $A^2=x^2+\dfrac{v^2}{\omega^2}$.
 \end{itemize}
-\end{kienthuc}
-
 \begin{center}
 \begin{tabular}{|c|c|c|c|}
 \hline
@@ -26,14 +33,82 @@ Cân bằng & $0$ & $\omega A$ (cực đại) & $0$ \\ \hline
 Biên & $\pm A$ & $0$ & $\omega^2A$ (cực đại) \\ \hline
 \end{tabular}
 \end{center}
-
-\begin{chuy}
-Vận tốc sớm pha $\dfrac\pi2$ so với li độ; gia tốc ngược pha với li độ và luôn hướng về vị trí cân bằng.
+Vận tốc sớm pha $\dfrac{\pi}{2}$ so với li độ; gia tốc ngược pha với li độ và luôn hướng về vị trí cân bằng.
 \end{chuy}
 
-\subsubsection{2. Viết phương trình dao động}
+\begin{hoatdong}{Ví dụ trang 17}
+\textit{Ví dụ 1:} Cho phương trình của một vật dao động điều hoà:
+\[x=5\cos\left(10\pi t+\dfrac{\pi}{6}\right)\ (\mathrm{cm})\]
+Xác định biên độ $A$, tần số $f$, pha ban đầu $\varphi$, và li độ $x_1$ tại thời điểm $t_1=0{,}05\ \mathrm{s}$.
+\par
+\loigiai{So sánh phương trình dao động của vật với phương trình dạng cơ bản $x=A\cos(\omega t+\varphi)$. Ta có:
+\begin{itemize}
+\item Biên độ $A=5\ \mathrm{cm}$.
+\item Tần số $f=\dfrac{\omega}{2\pi}=\dfrac{10\pi}{2\pi}=5\ \mathrm{Hz}$.
+\item Pha ban đầu $\varphi=\dfrac{\pi}{6}\ (\mathrm{rad})$.
+\item Li độ lúc $t_1$:
+\[x_1=5\cos\left(10\pi\cdot 0{,}05+\dfrac{\pi}{6}\right)=5\cos\left(\dfrac{4\pi}{6}\right)=-2{,}5\ \mathrm{cm}\]
+\end{itemize}
+}
+\end{hoatdong}
+
+\begin{hoatdong}{Câu hỏi trang 17}
+\begin{enumerate}
+\item Nếu đề bài cho phương trình dao động không đúng dạng cơ bản $x=A\cos(\omega t+\varphi)$ thì ta xác định pha ban đầu như thế nào?
+\item Có thể sử dụng mối liên hệ giữa dao động điều hoà và chuyển động tròn đều để xác định pha ban đầu, thời gian để vật đi từ điểm này đến điểm khác trong dao động điều hoà được không?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Dùng biến đổi lượng giác đưa phương trình về đúng dạng $x=A\cos(\omega t+\varphi)$ với $A>0$ rồi đọc $\varphi$. Ví dụ:
+\[x=A\sin(\omega t+\alpha)=A\cos\left(\omega t+\alpha-\dfrac{\pi}{2}\right)\Rightarrow\varphi=\alpha-\dfrac{\pi}{2}\]
+\[x=-A\cos(\omega t+\alpha)=A\cos(\omega t+\alpha\pm\pi)\Rightarrow\varphi=\alpha\pm\pi\]
+(chọn dấu sao cho $\varphi$ nằm trong khoảng từ $-\pi$ đến $\pi$).
+\item Được. Vật dao động điều hoà là hình chiếu trên trục Ox của điểm M chuyển động tròn đều trên đường tròn bán kính $A$ với tốc độ góc $\omega$. Góc hợp bởi OM và trục Ox lúc $t=0$ là pha ban đầu $\varphi$. Khi vật đi từ vị trí này đến vị trí khác thì bán kính OM quét được góc $\Delta\alpha$, thời gian tương ứng là
+\[\Delta t=\dfrac{\Delta\alpha}{\omega}=\dfrac{\Delta\alpha}{2\pi}T\]
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{hoatdong}{Ví dụ trang 17}
+\textit{Ví dụ 2:} Một vật dao động điều hoà với tần số $2\ \mathrm{Hz}$. Tại thời điểm ban đầu vật có li độ $x=5\ \mathrm{cm}$ và vận tốc $v=-30\ \mathrm{cm/s}$. Xác định:
+\begin{enumerate}
+\item Biên độ và pha ban đầu của dao động.
+\item Giá trị cực đại của vận tốc và gia tốc của vật khi dao động.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Tần số góc của dao động: $\omega=2\pi f=4\pi\ (\mathrm{rad/s})$.
+
+Khi $t=0$: $x_0=A\cos\varphi=5\ \mathrm{cm}$; $v_0=-\omega A\sin\varphi=-30\ \mathrm{cm/s}$.
+
+Biên độ và pha ban đầu của dao động:
+\[A=\sqrt{x^2+\dfrac{v^2}{\omega^2}}=\sqrt{5^2+\dfrac{(-30)^2}{(4\pi)^2}}\approx 5{,}54\ \mathrm{cm}\]
+\[\tan\varphi=-\dfrac{v_0}{\omega x_0}=\dfrac{30}{4\pi\cdot 5}=\dfrac{3}{2\pi}\Rightarrow\varphi\approx 0{,}44\ \mathrm{rad}\]
+\item Vận tốc cực đại của vật:
+\[v_{\max}=\omega A=4\pi\cdot 5{,}54\approx 70\ \mathrm{cm/s}\]
+Gia tốc cực đại của vật:
+\[a_{\max}=\omega^2A=(4\pi)^2\cdot 5{,}54\cdot 10^{-2}\approx 8{,}8\ \mathrm{m/s^2}\]
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{hoatdong}{Ví dụ trang 18}
+\textit{Ví dụ 3:} Một vật dao động điều hoà với tần số góc $\omega=1\ \mathrm{rad/s}$, có đồ thị của li độ $x$, vận tốc $v$ và gia tốc $a$ theo thời gian $t$ được mô tả trên Hình 4.1. (Xem Hình 4.1 SGK)
+
+Hãy chỉ đúng đồ thị của li độ ($x-t$), vận tốc ($v-t$), gia tốc ($a-t$) theo thời gian $t$ trên Hình 4.1.
+\par
+\loigiai{Ta đã biết:
+\begin{itemize}
+\item Vận tốc $v$ sớm pha $\dfrac{\pi}{2}$ so với li độ và trễ pha $\dfrac{\pi}{2}$ so với gia tốc.
+\item Gia tốc $a$ ngược pha so với li độ và sớm pha $\dfrac{\pi}{2}$ so với vận tốc.
+\end{itemize}
+Do đó, trên Hình 4.1 đường 2 là đồ thị li độ $x(t)$, đường 1 là đồ thị vận tốc $v(t)$, đường 3 là đồ thị gia tốc $a(t)$.}
+\end{hoatdong}
 
 \begin{phuongphap}
+Các bước viết phương trình dao động $x=A\cos(\omega t+\varphi)$:
 \begin{enumerate}
 \item Tìm $\omega$ từ $T$, $f$, hoặc từ $v_{\max}$, $a_{\max}$: $\omega=\dfrac{a_{\max}}{v_{\max}}$.
 \item Tìm $A$ từ chiều dài quỹ đạo $L=2A$, từ $v_{\max}$ hoặc từ hệ thức độc lập.
@@ -42,22 +117,100 @@ Vận tốc sớm pha $\dfrac\pi2$ so với li độ; gia tốc ngược pha v�
 \end{phuongphap}
 
 \begin{vidumau}
-\textbf{Ví dụ 1.} Vật dao động điều hoà có tốc độ cực đại $20\ \mathrm{cm/s}$ và gia tốc cực đại $80\ \mathrm{cm/s^2}$. Lúc $t=0$ vật có li độ $2{,}5\ \mathrm{cm}$ và đi theo chiều âm. Viết phương trình dao động.
+Ví dụ 4. Vật dao động điều hoà có tốc độ cực đại $20\ \mathrm{cm/s}$ và gia tốc cực đại $80\ \mathrm{cm/s^2}$. Lúc $t=0$ vật có li độ $2{,}5\ \mathrm{cm}$ và đi theo chiều âm. Viết phương trình dao động.
 
-\textit{Lời giải.} $\omega=\dfrac{80}{20}=4{,}0\ \mathrm{rad/s}$; $A=\dfrac{20}{4{,}0}=5{,}0\ \mathrm{cm}$. $\cos\varphi=\dfrac{2{,}5}{5{,}0}=\dfrac12$, đi theo chiều âm nên $\varphi=\dfrac\pi3$. Vậy $x=5{,}0\cos\left(4{,}0t+\dfrac\pi3\right)\ \mathrm{cm}$.
+\textit{Lời giải.} $\omega=\dfrac{80}{20}=4{,}0\ \mathrm{rad/s}$; $A=\dfrac{20}{4{,}0}=5{,}0\ \mathrm{cm}$. $\cos\varphi=\dfrac{2{,}5}{5{,}0}=\dfrac{1}{2}$, đi theo chiều âm nên $\varphi=\dfrac{\pi}{3}$. Vậy $x=5{,}0\cos\left(4{,}0t+\dfrac{\pi}{3}\right)\ \mathrm{cm}$.
 \end{vidumau}
+
+\subsubsection{Bài tập luyện tập về dao động điều hoà}
+
+\begin{hoatdong}{Bài tập trang 18}
+\begin{enumerate}
+\item Một vật dao động điều hoà có phương trình là $x=2\cos\left(4\pi t-\dfrac{\pi}{6}\right)\ (\mathrm{cm})$. Hãy cho biết biên độ, tần số góc, chu kì, tần số, pha ban đầu và pha của dao động ở thời điểm $t=1\ \mathrm{s}$.
+\item Một vật dao động điều hoà dọc theo trục Ox, quanh điểm gốc O, với biên độ $A=10\ \mathrm{cm}$ và chu kì $T=2\ \mathrm{s}$. Tại thời điểm $t=0$, vật có li độ $x=A$.
+\begin{enumerate}
+\item Viết phương trình dao động của vật.
+\item Xác định thời điểm đầu tiên vật qua vị trí có li độ $x=5\ \mathrm{cm}$.
+\end{enumerate}
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Biên độ $A=2\ \mathrm{cm}$; tần số góc $\omega=4\pi\ \mathrm{rad/s}$; chu kì $T=\dfrac{2\pi}{\omega}=0{,}5\ \mathrm{s}$; tần số $f=\dfrac{1}{T}=2\ \mathrm{Hz}$; pha ban đầu $\varphi=-\dfrac{\pi}{6}\ \mathrm{rad}$. Pha ở thời điểm $t=1\ \mathrm{s}$:
+\[4\pi\cdot 1-\dfrac{\pi}{6}=\dfrac{23\pi}{6}\ \mathrm{rad}\]
+\item
+\begin{enumerate}
+\item $\omega=\dfrac{2\pi}{T}=\pi\ \mathrm{rad/s}$. Lúc $t=0$: $x=A\Rightarrow\cos\varphi=1\Rightarrow\varphi=0$. Phương trình: $x=10\cos(\pi t)\ (\mathrm{cm})$.
+\item Khi $x=5\ \mathrm{cm}$: $\cos(\pi t)=\dfrac{1}{2}$. Thời điểm đầu tiên ứng với $\pi t=\dfrac{\pi}{3}$, suy ra
+\[t=\dfrac{1}{3}\ \mathrm{s}\approx 0{,}33\ \mathrm{s}\]
+\end{enumerate}
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{hoatdong}{Bài tập trang 19}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item Hình 4.2 là sơ đồ của một bàn xoay hình tròn, có gắn một thanh nhỏ cách tâm bàn $15\ \mathrm{cm}$. Bàn xoay được chiếu sáng bằng nguồn sáng rộng, song song, hướng chiếu sáng từ phía trước màn để bóng đổ lên màn hình. Một con lắc đơn dao động điều hoà phía sau bàn xoay với biên độ bằng khoảng cách từ thanh nhỏ đến tâm bàn xoay. Tốc độ quay của bàn quay được điều chỉnh là $3\pi\ \mathrm{rad/s}$. Vị trí bóng của thanh nhỏ con lắc luôn trùng nhau. (Xem Hình 4.2 SGK)
+\begin{enumerate}
+\item Tại sao nói dao động của bóng của thanh nhỏ và quả nặng là đồng pha?
+\item Viết phương trình dao động của con lắc. Chọn gốc thời gian là lúc con lắc ở vị trí hiển thị trong Hình 4.2.
+\item Bàn xoay đi một góc $60^\circ$ từ vị trí ban đầu, tính li độ của con lắc và tốc độ của nó tại thời điểm này.
+\end{enumerate}
+\item Hình 4.3 là đồ thị li độ -- thời gian của một vật dao động điều hoà. (Xem Hình 4.3 SGK)
+\begin{enumerate}
+\item Xác định biên độ, chu kì, tần số, tần số góc và pha ban đầu của vật dao động.
+\item Viết phương trình của dao động của vật.
+\end{enumerate}
+\item Đồ thị li độ -- thời gian của hai vật dao động điều hoà A và B có cùng tần số nhưng lệch pha nhau Hình 4.4. (Xem Hình 4.4 SGK)
+\begin{enumerate}
+\item Xác định li độ dao động của vật B khi vật A có li độ cực đại và ngược lại.
+\item Hãy cho biết vật A hay vật B đạt tới li độ cực đại trước.
+\item Xác định độ lệch pha giữa dao động của vật A so với dao động của vật B.
+\end{enumerate}
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item
+\begin{enumerate}
+\item Bóng của thanh nhỏ là hình chiếu của một điểm chuyển động tròn đều nên dao động điều hoà với biên độ $15\ \mathrm{cm}$ và tần số góc $3\pi\ \mathrm{rad/s}$. Bóng của quả nặng luôn trùng với bóng của thanh nhỏ, tức là tại mọi thời điểm hai bóng có cùng li độ và cùng chiều chuyển động, nên hai dao động có cùng pha (đồng pha).
+\item Lúc $t=0$ (vị trí trong Hình 4.2) thanh nhỏ ở xa tâm nhất theo phương ngang, con lắc ở vị trí biên. Chọn chiều dương hướng từ tâm bàn xoay về phía thanh nhỏ thì $\varphi=0$; $A=15\ \mathrm{cm}$, $\omega=3\pi\ \mathrm{rad/s}$:
+\[x=15\cos(3\pi t)\ (\mathrm{cm})\]
+\item Bàn xoay đi góc $60^\circ$ thì pha dao động bằng $\dfrac{\pi}{3}$:
+\[x=15\cos\dfrac{\pi}{3}=7{,}5\ \mathrm{cm}\]
+\[|v|=\omega A\left|\sin\dfrac{\pi}{3}\right|=3\pi\cdot 15\cdot\dfrac{\sqrt{3}}{2}\approx 122\ \mathrm{cm/s}\approx 1{,}22\ \mathrm{m/s}\]
+\end{enumerate}
+\item
+\begin{enumerate}
+\item Từ đồ thị: biên độ $A=15\ \mathrm{cm}$; chu kì $T=120\ \mathrm{ms}=0{,}12\ \mathrm{s}$; tần số
+\[f=\dfrac{1}{T}=\dfrac{1}{0{,}12}\approx 8{,}33\ \mathrm{Hz};\quad \omega=\dfrac{2\pi}{T}=\dfrac{50\pi}{3}\approx 52{,}4\ \mathrm{rad/s}\]
+Lúc $t=0$ vật ở vị trí cân bằng và đi theo chiều dương nên $\varphi=-\dfrac{\pi}{2}\ \mathrm{rad}$.
+\item Phương trình dao động:
+\[x=15\cos\left(\dfrac{50\pi}{3}t-\dfrac{\pi}{2}\right)\ (\mathrm{cm})\ \text{($t$ tính bằng s)}\]
+\end{enumerate}
+\item Từ đồ thị: hai vật có cùng chu kì $T=60\ \mathrm{ms}$, biên độ $20\ \mathrm{cm}$; vật A đạt cực đại lúc $t=15\ \mathrm{ms}$, vật B đạt cực đại lúc $t=30\ \mathrm{ms}$.
+\begin{enumerate}
+\item Khi vật A có li độ cực đại ($t=15\ \mathrm{ms}$) thì vật B có li độ $x_B=0$; khi vật B có li độ cực đại ($t=30\ \mathrm{ms}$) thì vật A có li độ $x_A=0$.
+\item Vật A đạt tới li độ cực đại trước vật B.
+\item A đạt cực đại sớm hơn B một khoảng $\Delta t=15\ \mathrm{ms}=\dfrac{T}{4}$ nên
+\[\Delta\varphi=\dfrac{2\pi}{T}\Delta t=\dfrac{\pi}{2}\]
+Dao động của vật A sớm pha $\dfrac{\pi}{2}$ so với dao động của vật B.
+\end{enumerate}
+\end{enumerate}
+}
+\end{hoatdong}
 
 \begin{emdahoc}
 \begin{itemize}
-\item Các công thức li độ, vận tốc, gia tốc và hệ thức độc lập thời gian.
-\item Ba bước viết phương trình dao động.
+\item Cách xác định các đại lượng biên độ, chu kì, tần số, tần số góc pha,... khi biết phương trình hoặc đồ thị của vật dao động điều hoà và ngược lại.
 \end{itemize}
 \end{emdahoc}
 
 \begin{emcothe}
 \begin{itemize}
-\item Khai thác đồ thị li độ, vận tốc, gia tốc để tìm thông số dao động.
-\item Mô tả trạng thái của vật từ phương trình.
+\item Xác định được chu kì, tần số, tần số góc và viết phương trình của vật dao động điều hoà (Ví dụ Đồng hồ quả lắc).
 \end{itemize}
 \end{emcothe}
 

@@ -3,28 +3,118 @@
 % Chương: Chương I. Dao động
 % Bài: L11C1 Bài 7. Bài tập về sự chuyển hóa năng lượng trong dao động điều hòa
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+% Nguồn: SGK Vật lí 11 Kết nối tri thức (soạn lại theo SGK, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
-\subsubsection{1. Công thức cần nhớ}
-\begin{kienthuc}
-Chọn mốc thế năng ở vị trí cân bằng. Với vật dao động điều hoà có li độ $x$, vận tốc $v$:
+
+\begin{hoatdong}{Khởi động}
+Ta có thể sử dụng định luật bảo toàn cơ năng để tìm li độ và vận tốc của vật dao động điều hoà được không?
+\par
+\loigiai{Được. Trong dao động điều hoà cơ năng được bảo toàn: $\dfrac{1}{2}mv^2+\dfrac{1}{2}m\omega^2x^2=\dfrac{1}{2}m\omega^2A^2$. Biết li độ $x$ ta tính được vận tốc $v=\pm\omega\sqrt{A^2-x^2}$ và ngược lại, biết vận tốc ta tính được li độ.}
+\end{hoatdong}
+
+\subsubsection{Các ví dụ}
+
+\begin{chuy}
+Các công thức hệ quả thường dùng (chọn mốc thế năng ở vị trí cân bằng, vật có li độ $x$, vận tốc $v$):
 \begin{itemize}
-\item Động năng: $W_{\text{đ}}=\dfrac12mv^2=\dfrac12m\omega^2\left(A^2-x^2\right)$.
-\item Thế năng: $W_t=\dfrac12m\omega^2x^2$ (con lắc lò xo: $W_t=\dfrac12kx^2$).
-\item Cơ năng: $W=W_{\text{đ}}+W_t=\dfrac12m\omega^2A^2$, không đổi khi bỏ qua ma sát.
-\item Tỉ lệ năng lượng: $\dfrac{W_t}{W}=\dfrac{x^2}{A^2}$, $\dfrac{W_{\text{đ}}}{W}=\dfrac{v^2}{v_{\max}^2}$.
+\item Động năng: $W_{\text{đ}}=\dfrac{1}{2}mv^2=\dfrac{1}{2}m\omega^2\left(A^2-x^2\right)$.
+\item Thế năng: $W_{\text{t}}=\dfrac{1}{2}m\omega^2x^2$ (con lắc lò xo: $W_{\text{t}}=\dfrac{1}{2}kx^2$).
+\item Cơ năng: $W=W_{\text{đ}}+W_{\text{t}}=\dfrac{1}{2}m\omega^2A^2$, không đổi khi bỏ qua ma sát.
+\item Tỉ lệ năng lượng: $\dfrac{W_{\text{t}}}{W}=\dfrac{x^2}{A^2}$, $\dfrac{W_{\text{đ}}}{W}=\dfrac{v^2}{v_{\max}^2}$.
 \item Li độ, tốc độ, gia tốc: $\dfrac{x^2}{A^2}+\dfrac{v^2}{\omega^2A^2}=1$; $a=-\omega^2x$.
 \end{itemize}
-\end{kienthuc}
 \begin{center}
 \begin{tabular}{|c|c|c|c|c|}
 \hline
-Li độ & $0$ & $\pm\dfrac A2$ & $\pm\dfrac{A}{\sqrt2}$ & $\pm A$ \\ \hline
-$W_t$ & $0$ & $\dfrac W4$ & $\dfrac W2$ & $W$ \\ \hline
-$W_{\text{đ}}$ & $W$ & $\dfrac{3W}{4}$ & $\dfrac W2$ & $0$ \\ \hline
+Li độ & $0$ & $\pm\dfrac{A}{2}$ & $\pm\dfrac{A}{\sqrt{2}}$ & $\pm A$ \\ \hline
+$W_{\text{t}}$ & $0$ & $\dfrac{W}{4}$ & $\dfrac{W}{2}$ & $W$ \\ \hline
+$W_{\text{đ}}$ & $W$ & $\dfrac{3W}{4}$ & $\dfrac{W}{2}$ & $0$ \\ \hline
 \end{tabular}
 \end{center}
+\end{chuy}
+
+\begin{chuy}
+Đồ thị năng lượng:
+\begin{itemize}
+\item Theo li độ: đồ thị $W_{\text{t}}$ là phần parabol quay bề lõm lên, đồ thị $W_{\text{đ}}$ là phần parabol quay bề lõm xuống. Hai đường cắt nhau tại $x=\pm\dfrac{A}{\sqrt{2}}$, ở đó $W=2W_{\text{t}}$.
+\item Theo thời gian: động năng và thế năng biến thiên tuần hoàn với chu kì $\dfrac{T}{2}$. Hai lần liên tiếp $W_{\text{đ}}=W_{\text{t}}$ cách nhau $\dfrac{T}{4}$.
+\end{itemize}
+\end{chuy}
+
+\begin{hoatdong}{Ví dụ trang 28}
+Một con lắc đơn gồm vật nặng có kích thước nhỏ, có khối lượng m, treo ở đầu một sợi dây mềm không giãn có độ dài $l$ và có khối lượng không đáng kể (Hình 7.1). Đưa vật nặng ra khỏi vị trí cân bằng O sao cho dây treo hợp với QO một góc $\alpha_0$ ($\alpha_0\le 10^\circ$) rồi thả nhẹ cho con lắc dao động điều hoà trên cung tròn $\overset{\frown}{AOB}$. (Xem Hình 7.1 SGK)
+\begin{enumerate}
+\item Tính thế năng của con lắc; động năng của vật ở các vị trí A, O, B và vị trí bất kì (li độ góc $\alpha$).
+\item Ở vị trí nào động năng bằng thế năng?
+\end{enumerate}
+\par
+\loigiai{a) Chọn mốc để tính thế năng của vật là vị trí cân bằng O thì:\\
+-- Thế năng và động năng của vật tại các vị trí A và B là:
+\[W_{\text{t}}=W_{\text{tmax}}=mgl(1-\cos\alpha_0)=mgl\left(2\sin^2\dfrac{\alpha_0}{2}\right)\approx mgl\dfrac{\alpha_0^2}{2}\ (\text{với }\alpha_0\text{ tính theo rad});\quad W_{\text{đ}}=0.\]
+-- Thế năng và động năng của vật tại vị trí O là:
+\[W_{\text{t}}=0;\quad W_{\text{đ}}=W_{\text{tmax}}=mgl(1-\cos\alpha_0)\approx mgl\dfrac{\alpha_0^2}{2}.\]
+-- Thế năng và động năng của vật tại vị trí bất kì (li độ góc $\alpha$) là:
+\[W_{\text{t}}=mgl(1-\cos\alpha)\approx mgl\dfrac{\alpha^2}{2}\ (\text{với }\alpha\text{ tính theo rad});\quad W_{\text{đ}}=W_{\text{tmax}}-W_{\text{t}}\approx mgl\left(\dfrac{\alpha_0^2}{2}-\dfrac{\alpha^2}{2}\right).\]
+b) Khi $W_{\text{đ}}=W_{\text{t}}$, áp dụng định luật bảo toàn cơ năng:
+\[W=W_{\text{tmax}}=W_{\text{đ}}+W_{\text{t}}=2W_{\text{t}}\Leftrightarrow mgl\dfrac{\alpha_0^2}{2}=2mgl\dfrac{\alpha^2}{2}\Rightarrow\alpha=\pm\dfrac{\alpha_0}{\sqrt{2}}.\]
+Vậy ở các vị trí có li độ góc $\alpha=\pm\dfrac{\alpha_0}{\sqrt{2}}$ thì động năng bằng thế năng.}
+\end{hoatdong}
+
+\begin{hoatdong}{Ví dụ trang 28}
+Một vật có khối lượng $m=200\ \mathrm{g}$ dao động điều hoà với tần số góc $\omega=2\pi\ \mathrm{rad/s}$, biên độ $A=10\ \mathrm{cm}$. Xác định thế năng của con lắc tại thời điểm vật có tốc độ $v=10\ \mathrm{cm/s}$.
+\par
+\loigiai{Ta đã biết trong dao động điều hoà cơ năng được bảo toàn $W=W_{\text{t}}+W_{\text{đ}}$. Suy ra thế năng:
+\[W_{\text{t}}=W-W_{\text{đ}}=\dfrac{m\omega^2A^2}{2}-\dfrac{mv^2}{2}=\dfrac{m}{2}\left(\omega^2A^2-v^2\right)=\dfrac{0{,}2}{2}\left(2^2\cdot\pi^2\cdot(0{,}1)^2-(0{,}1)^2\right)\approx 0{,}038\ \mathrm{J}.\]}
+\end{hoatdong}
+
+\begin{hoatdong}{Ví dụ trang 29}
+Một con lắc lò xo có độ cứng $k=100\ \mathrm{N/m}$ dao động điều hoà. Gọi $W_{\text{t}}$, $W_{\text{đ}}$ lần lượt là thế năng của lò xo và động năng của vật, $W_0$ là cơ năng của con lắc lò xo. Đồ thị biểu diễn sự phụ thuộc của thế năng $W_{\text{t}}$ và động năng $W_{\text{đ}}$ của con lắc vào li độ x như Hình 7.2. Tính $W_0$. (Xem Hình 7.2 SGK)
+\par
+\loigiai{Từ đồ thị ta xác định được: Khi $x=\pm 8\ \mathrm{cm}=\pm 0{,}08\ \mathrm{m}$ thì $W_{\text{đ}}=W_{\text{t}}$.\\
+Mặt khác vì $W_0=W_{\text{t}}+W_{\text{đ}}$ nên khi $W_{\text{đ}}=W_{\text{t}}$ ta có:
+\[W_0=2W_{\text{t}}=2\cdot\dfrac{1}{2}kx^2=100\cdot 0{,}08^2=0{,}64\ \mathrm{J}.\]}
+\end{hoatdong}
+
+\subsubsection{Bài tập luyện tập}
+
+\begin{hoatdong}{Bài tập trang 29}
+Hình 7.3 mô tả một máy đo địa chấn đơn giản hoạt động theo nguyên tắc sau đây: Khi xảy ra động đất thì hệ gồm lò xo và vật nặng của máy đo sẽ dao động theo tần số của địa chấn. Bút dạ gắn với vật nặng sẽ ghi lại đồ thị của địa chấn trên cuộn giấy quay đều. Biết sóng địa chấn có tần số nằm trong khoảng từ $30\ \mathrm{Hz}$ đến $40\ \mathrm{Hz}$. (Xem Hình 7.3 SGK)
+
+Hãy giải thích tại sao tần số riêng của hệ (vật nặng + lò xo) trong máy địa chấn phải có giá trị nhỏ hơn tần số này rất nhiều.
+\par
+\loigiai{Khi có động đất, hệ vật nặng + lò xo dao động cưỡng bức với tần số của địa chấn ($30\ \mathrm{Hz}$ đến $40\ \mathrm{Hz}$). Nếu tần số riêng của hệ gần với các tần số này thì xảy ra cộng hưởng: biên độ dao động của hệ tăng rất mạnh, không còn phản ánh đúng dao động của địa chấn (đồ thị ghi bị sai lệch, máy có thể hỏng). Khi tần số riêng nhỏ hơn rất nhiều tần số địa chấn thì không xảy ra cộng hưởng, biên độ ghi được ít phụ thuộc vào tần số, nên máy ghi lại trung thực dao động của địa chấn.}
+\end{hoatdong}
+
+\begin{hoatdong}{Bài tập trang 29}
+Đồ thị Hình 7.4 mô tả mối liên hệ giữa gia tốc và li độ của một vật dao động điều hoà. (Xem Hình 7.4 SGK)
+
+Sử dụng số liệu trong đồ thị Hình 7.4 để tính tần số của dao động.
+\par
+\loigiai{Từ đồ thị: khi $x=8\ \mathrm{cm}=0{,}08\ \mathrm{m}$ thì $a=-40\ \mathrm{m/s^2}$. Vì $a=-\omega^2x$ nên
+\[\omega=\sqrt{\dfrac{-a}{x}}=\sqrt{\dfrac{40}{0{,}08}}=\sqrt{500}\approx 22{,}4\ \mathrm{rad/s}\]
+\[f=\dfrac{\omega}{2\pi}\approx\dfrac{22{,}36}{2\pi}\approx 3{,}56\ \mathrm{Hz}.\]}
+\end{hoatdong}
+
+\begin{hoatdong}{Bài tập trang 30}
+Hình 7.5 là đồ thị động năng theo thời gian của một vật khối lượng $0{,}4\ \mathrm{kg}$ dao động điều hoà. Tại thời điểm ban đầu vật đang chuyển động theo chiều dương, lấy $\pi^2=10$. Viết phương trình dao động của vật. (Xem Hình 7.5 SGK)
+\par
+\loigiai{Từ đồ thị: $W=W_{\text{đmax}}=0{,}02\ \mathrm{J}$; lúc $t=0$, $W_{\text{đ}}=0{,}015\ \mathrm{J}=\dfrac{3}{4}W$ và đang giảm, đến $t=\dfrac{1}{6}\ \mathrm{s}$ thì $W_{\text{đ}}=0$ lần đầu. Động năng có chu kì $\dfrac{T}{2}=0{,}5\ \mathrm{s}$ (mỗi ô ứng với $\dfrac{1}{6}\ \mathrm{s}$, hai lần liên tiếp $W_{\text{đ}}=0$ cách nhau 3 ô) nên $T=1\ \mathrm{s}$, $\omega=2\pi\ \mathrm{rad/s}$.\\
+Biên độ: $W=\dfrac{1}{2}m\omega^2A^2\Rightarrow A=\sqrt{\dfrac{2W}{m\omega^2}}=\sqrt{\dfrac{2\cdot 0{,}02}{0{,}4\cdot 4\cdot 10}}=0{,}05\ \mathrm{m}=5\ \mathrm{cm}$.\\
+Lúc $t=0$: $W_{\text{t}}=W-W_{\text{đ}}=\dfrac{W}{4}\Rightarrow x_0=\pm\dfrac{A}{2}$; động năng đang giảm nên vật đang đi ra biên, mà vật chuyển động theo chiều dương nên $x_0=+\dfrac{A}{2}$, $v_0>0$. Do đó $\cos\varphi=\dfrac{1}{2}$, $\sin\varphi<0\Rightarrow\varphi=-\dfrac{\pi}{3}$ (kiểm tra: từ $x=\dfrac{A}{2}$ ra biên mất $\dfrac{T}{6}=\dfrac{1}{6}\ \mathrm{s}$, đúng với đồ thị).
+\[x=5\cos\left(2\pi t-\dfrac{\pi}{3}\right)\ (\mathrm{cm}).\]}
+\end{hoatdong}
+
+\begin{hoatdong}{Bài tập trang 30}
+Một vật có khối lượng m dao động điều hoà với tần số góc $\omega$ và biên độ A.
+\begin{enumerate}
+\item Khi vật có li độ bằng một nửa biên độ thì động năng và thế năng chiếm bao nhiêu phần trăm so với cơ năng?
+\item Tại li độ nào thì thế năng bằng động năng?
+\end{enumerate}
+\par
+\loigiai{a) $x=\dfrac{A}{2}\Rightarrow\dfrac{W_{\text{t}}}{W}=\dfrac{\frac{1}{2}m\omega^2x^2}{\frac{1}{2}m\omega^2A^2}=\dfrac{x^2}{A^2}=\dfrac{1}{4}=25\%$; $\dfrac{W_{\text{đ}}}{W}=1-\dfrac{1}{4}=75\%$.\\
+b) $W_{\text{t}}=W_{\text{đ}}\Rightarrow W=2W_{\text{t}}\Rightarrow\dfrac{1}{2}m\omega^2A^2=2\cdot\dfrac{1}{2}m\omega^2x^2\Rightarrow x=\pm\dfrac{A}{\sqrt{2}}$.}
+\end{hoatdong}
 
 \subsubsection{2. Con lắc đơn dao động điều hoà}
 \begin{kienthuc}
@@ -33,6 +123,7 @@ Với góc lệch nhỏ ($\alpha_0\le10^\circ$) và góc tính bằng radian:
 \[W=\dfrac12mgl\alpha_0^2,\]
 \[W_{\text{đ}}=\dfrac12mgl\left(\alpha_0^2-\alpha^2\right).\]
 \end{kienthuc}
+
 \subsubsection{3. Đồ thị năng lượng}
 \begin{kienthuc}
 \begin{itemize}
@@ -45,10 +136,23 @@ Với góc lệch nhỏ ($\alpha_0\le10^\circ$) và góc tính bằng radian:
 
 \textit{Lời giải.} $W_t=W-W_{\text{đ}}=\dfrac m2\left(\omega^2A^2-v^2\right)$ $=\dfrac{0{,}2}{2}\left(4\pi^2\cdot0{,}1^2-0{,}1^2\right)\approx0{,}038\ \mathrm{J}$.
 \end{vidumau}
+
 \subsubsection{4. Cộng hưởng}
 \begin{chuy}
 Hệ dao động cưỡng bức có biên độ lớn nhất khi tần số ngoại lực bằng tần số riêng ($f=f_0$). Máy đo địa chấn cần tần số riêng rất nhỏ so với tần số sóng địa chấn để tránh cộng hưởng.
 \end{chuy}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Cách xác định các đại lượng vận tốc, gia tốc, năng lượng, động năng, thế năng,\ldots{} khi biết phương trình hoặc đồ thị của vật dao động điều hoà và ngược lại.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Phân tích được sự chuyển hoá năng lượng trong dao động điều hoà trong một số bài tập cụ thể.
+\end{itemize}
+\end{emcothe}
 
 \subsubsection{Đối chiếu sách giáo khoa và câu luyện tập}
 \begin{chuy}
