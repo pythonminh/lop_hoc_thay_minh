@@ -425,6 +425,429 @@ Theo quy tắc nắm bàn tay phải, dòng điện khi đó hướng từ dư�
 \end{ex}
 
 % ===== Câu 28 =====
+\dangbt{Xác định chiều của từ trường do dòng điện gây ra (quy tắc nắm tay phải)}
+\begin{phuongphap}
+
+\textbf{1. Từ trường của dòng điện thẳng dài}
+
+\begin{itemize}
+    \item Đường sức từ là những đường tròn đồng tâm, nằm trong các mặt phẳng vuông góc với dây dẫn và có tâm nằm trên dây dẫn.
+    \item Véc tơ cảm ứng từ $\vec{B}$ tại một điểm có phương tiếp tuyến với đường sức từ tại điểm đó.
+    \item Quy tắc nắm tay phải: Nắm bàn tay phải sao cho ngón cái choãi ra chỉ chiều dòng điện, chiều khum của bốn ngón tay còn lại chỉ chiều của đường sức từ.
+    \item Kí hiệu $\odot$: chiều hướng từ trong ra ngoài mặt phẳng hình vẽ.
+    \item Kí hiệu $\otimes$: chiều hướng từ ngoài vào trong mặt phẳng hình vẽ.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=stealth,font=\small]
+
+    % Dòng điện hướng ra ngoài
+    \begin{scope}
+        \foreach \r in {0.6,1.0,1.4}{
+            \draw[blue!80!black,thick] (0,0) circle (\r);
+            \draw[blue!80!black,thick,->]
+                (25:\r) arc (25:65:\r);
+        }
+        \node[red,font=\Large] at (0,0) {$\odot$};
+        \node[red] at (0,0.3) {$I$};
+        \node[below,align=center] at (0,-1.55)
+            {\textbf{Dòng điện đi ra}\\
+             Ngược chiều kim đồng hồ};
+    \end{scope}
+
+    % Dòng điện hướng vào trong
+    \begin{scope}[xshift=5cm]
+        \foreach \r in {0.6,1.0,1.4}{
+            \draw[blue!80!black,thick] (0,0) circle (\r);
+            \draw[blue!80!black,thick,->]
+                (65:\r) arc (65:25:\r);
+        }
+        \node[red,font=\Large] at (0,0) {$\otimes$};
+        \node[red] at (0,0.3) {$I$};
+        \node[below,align=center] at (0,-1.55)
+            {\textbf{Dòng điện đi vào}\\
+             Cùng chiều kim đồng hồ};
+    \end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+\textbf{2. Từ trường của dòng điện tròn}
+
+Khum bốn ngón tay phải theo chiều dòng điện chạy trong vòng dây, ngón cái choãi ra chỉ chiều của véc tơ cảm ứng từ $\vec{B}$ tại tâm vòng dây.
+
+Khi nhìn trực diện vào một mặt của vòng dây:
+
+\begin{itemize}
+    \item Dòng điện chạy ngược chiều kim đồng hồ: véc tơ cảm ứng từ tại tâm hướng về phía người quan sát.
+    \item Dòng điện chạy cùng chiều kim đồng hồ: véc tơ cảm ứng từ tại tâm hướng ra xa người quan sát.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=stealth,font=\small]
+
+    % Dòng điện ngược chiều kim đồng hồ
+    \begin{scope}
+        \draw[red,very thick] (0,0) circle (1.3);
+        \draw[red,very thick,->]
+            (30:1.3) arc (30:110:1.3);
+        \node[red] at (1.1,1.1) {$I$};
+
+        \node[blue,font=\LARGE] at (0,0) {$\odot$};
+        \node[blue,below] at (0,-0.25) {$\vec{B}$};
+
+        \node[below,align=center] at (0,-1.5)
+            {Ngược chiều kim đồng hồ\\
+             $\vec{B}$ hướng ra};
+    \end{scope}
+
+    % Dòng điện cùng chiều kim đồng hồ
+    \begin{scope}[xshift=5cm]
+        \draw[red,very thick] (0,0) circle (1.3);
+        \draw[red,very thick,->]
+            (110:1.3) arc (110:30:1.3);
+        \node[red] at (1.1,1.1) {$I$};
+
+        \node[blue,font=\LARGE] at (0,0) {$\otimes$};
+        \node[blue,below] at (0,-0.25) {$\vec{B}$};
+
+        \node[below,align=center] at (0,-1.5)
+            {Cùng chiều kim đồng hồ\\
+             $\vec{B}$ hướng vào};
+    \end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+\textbf{3. Từ trường của ống dây có dòng điện chạy qua}
+
+Nắm bàn tay phải sao cho bốn ngón tay khum lại theo chiều dòng điện chạy qua các vòng dây, ngón cái choãi ra chỉ chiều của đường sức từ bên trong ống dây và hướng về phía cực Bắc (N) của ống dây.
+
+\begin{center}
+\begin{tikzpicture}[scale=1,>=stealth,font=\small]
+
+    % Thân ống dây
+    \fill[gray!10] (0,-0.65) rectangle (4,0.65);
+
+    \draw[gray!60] (0,0.65)--(4,0.65);
+    \draw[gray!60] (0,-0.65)--(4,-0.65);
+
+    % Các vòng dây
+    \foreach \x in {0,0.4,...,4}{
+        \draw[orange!80!black,thick]
+            (\x,0) ellipse (0.18 and 0.65);
+    }
+
+    % Cực Nam và cực Bắc
+    \node[blue,font=\large\bfseries] at (-0.65,0) {S};
+    \node[red,font=\large\bfseries] at (4.65,0) {N};
+
+    % Từ trường bên trong ống dây
+    \draw[blue!80!black,very thick,->]
+        (-0.15,0)--(4.15,0)
+        node[midway,above] {$\vec{B}$};
+
+    % Đường sức từ phía trên
+    \draw[blue!80!black,thick,->]
+        (4.2,0.25)
+        .. controls (5.1,1.65) and (3.5,1.65)
+        .. (2,1.65);
+
+    \draw[blue!80!black,thick,->]
+        (2,1.65)
+        .. controls (0.5,1.65) and (-1.1,1.65)
+        .. (-0.2,0.25);
+
+    % Đường sức từ phía dưới
+    \draw[blue!80!black,thick,->]
+        (4.2,-0.25)
+        .. controls (5.1,-1.65) and (3.5,-1.65)
+        .. (2,-1.65);
+
+    \draw[blue!80!black,thick,->]
+        (2,-1.65)
+        .. controls (0.5,-1.65) and (-1.1,-1.65)
+        .. (-0.2,-0.25);
+
+    \node[below,align=center] at (2,-1.9)
+        {Bên trong: từ S đến N\\
+         Bên ngoài: từ N đến S};
+
+\end{tikzpicture}
+\end{center}
+
+\textbf{Cách xác định cực từ của ống dây:}
+
+Khi nhìn trực diện vào một đầu của ống dây:
+
+\begin{itemize}
+    \item Dòng điện chạy ngược chiều kim đồng hồ: đầu đó là cực Bắc (N).
+    \item Dòng điện chạy cùng chiều kim đồng hồ: đầu đó là cực Nam (S).
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=0.9,font=\small]
+
+    % Cực Bắc
+    \begin{scope}
+        \fill[red!8] (0,0) circle (1.25);
+        \draw[red,very thick] (0,0) circle (1.25);
+        \draw[red,very thick,->]
+            (20:1.25) arc (20:110:1.25);
+
+        \node[red,font=\Huge\bfseries] at (0,0) {N};
+        \node[red] at (1.3,0.9) {$I$};
+
+        \node[below,align=center] at (0,-1.4)
+            {Ngược chiều kim đồng hồ\\
+             \textbf{Cực Bắc (N)}};
+    \end{scope}
+
+    % Cực Nam
+    \begin{scope}[xshift=5cm]
+        \fill[blue!8] (0,0) circle (1.25);
+        \draw[red,very thick] (0,0) circle (1.25);
+        \draw[red,very thick,->]
+            (110:1.25) arc (110:20:1.25);
+
+        \node[blue,font=\Huge\bfseries] at (0,0) {S};
+        \node[red] at (1.3,0.9) {$I$};
+
+        \node[below,align=center] at (0,-1.4)
+            {Cùng chiều kim đồng hồ\\
+             \textbf{Cực Nam (S)}};
+    \end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+\textbf{4. Xác định chiều từ trường bằng kim nam châm}
+
+Khi nằm cân bằng trong từ trường và được quay tự do, kim nam châm định hướng sao cho:
+
+\begin{itemize}
+    \item Trục Nam -- Bắc của kim nam châm trùng với phương của véc tơ cảm ứng từ $\vec{B}$ tại điểm đặt.
+    \item Cực Bắc (N) của kim nam châm chỉ theo chiều của véc tơ cảm ứng từ $\vec{B}$.
+    \item Cực Nam (S) của kim nam châm chỉ theo chiều ngược lại.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1,>=stealth,font=\small]
+
+    % Đường sức từ
+    \foreach \r in {0.6,1.1,1.6}{
+        \draw[blue!75!black,thick] (0,0) circle (\r);
+        \draw[blue!75!black,thick,->]
+            (45:\r) arc (45:90:\r);
+    }
+
+    % Dòng điện hướng ra
+    \node[red,font=\Large] at (0,0) {$\odot$};
+    \node[red,below] at (0,-0.2) {$I$};
+
+    % Kim nam châm
+    \begin{scope}[shift={(1.6,0)}]
+
+        % Cực Bắc
+        \filldraw[fill=red!85,draw=red!70!black]
+            (0,0.5)--(-0.13,0)--(0.13,0)--cycle;
+
+        % Cực Nam
+        \filldraw[fill=blue!75,draw=blue!70!black]
+            (0,-0.5)--(-0.13,0)--(0.13,0)--cycle;
+
+        \fill[black] (0,0) circle (1.3pt);
+
+        \node[red,right] at (0.12,0.35) {\textbf{N}};
+        \node[blue,right] at (0.12,-0.35) {\textbf{S}};
+
+    \end{scope}
+
+    % Véc tơ cảm ứng từ
+    \draw[blue,very thick,->]
+        (2.35,-0.4)--(2.35,0.6)
+        node[right] {$\vec{B}$};
+
+    \node[below,align=center] at (0.7,-1.85)
+        {Kim nam châm nằm theo phương tiếp tuyến\\
+         Cực Bắc chỉ theo chiều của $\vec{B}$};
+
+\end{tikzpicture}
+\end{center}
+
+\textbf{5. Các bước giải bài tập}
+
+\begin{enumerate}
+    \item Xác định dạng hình học của dòng điện: dây dẫn thẳng dài, vòng dây tròn hoặc ống dây.
+    \item Xác định chiều dòng điện và vị trí điểm cần xét.
+    \item Áp dụng quy tắc nắm tay phải để xác định phương, chiều của véc tơ cảm ứng từ $\vec{B}$.
+    \item Dựa vào hướng của cực Bắc (N), cực Nam (S) trên kim nam châm để suy ra chiều từ trường.
+    \item Nếu biết chiều từ trường, áp dụng ngược quy tắc nắm tay phải để xác định chiều dòng điện.
+    \item Nếu có nhiều từ trường tại một điểm, áp dụng nguyên lí chồng chất từ trường:
+    \[
+        \vec{B}=\vec{B}_1+\vec{B}_2+\cdots+\vec{B}_n.
+    \]
+\end{enumerate}
+
+\textbf{\color{red} Chú ý.}
+
+\begin{itemize}
+    \item Khi đổi chiều dòng điện thì chiều của véc tơ cảm ứng từ do dòng điện đó gây ra cũng đổi ngược lại.
+    \item Hai điểm đối xứng nhau qua dây dẫn thẳng dài có các véc tơ cảm ứng từ cùng độ lớn, cùng phương nhưng ngược chiều nhau.
+    \item Bên ngoài nam châm hoặc ống dây, đường sức từ đi từ cực Bắc (N) đến cực Nam (S).
+    \item Bên trong nam châm hoặc ống dây, đường sức từ đi từ cực Nam (S) đến cực Bắc (N).
+    \item Đường sức từ không có điểm bắt đầu và điểm kết thúc; chúng có thể là những đường cong khép kín hoặc kéo dài vô hạn ở hai đầu.
+\end{itemize}
+
+\end{phuongphap}
+
+
+\begin{vidumau}
+
+\textbf{Ví dụ 1.} Đặt một kim nam châm nhỏ, có thể quay tự do, trên mặt phẳng vuông góc với dây dẫn thẳng dài có dòng điện chạy qua. Bỏ qua từ trường Trái Đất. Khi cân bằng, kim nam châm nằm theo phương nào?
+
+\textit{\color{blue} Lời giải.}
+
+Đường sức từ của dòng điện thẳng dài là những đường tròn đồng tâm bao quanh dây dẫn.
+
+Khi cân bằng, kim nam châm nằm theo phương của véc tơ cảm ứng từ $\vec{B}$, tức là tiếp tuyến với đường sức từ tại điểm đặt kim.
+
+Cực Bắc của kim nam châm chỉ theo chiều của đường sức từ.
+
+\medskip
+
+\textbf{Ví dụ 2.} Một dây dẫn thẳng dài có dòng điện chạy qua nằm trong mặt phẳng $(P)$. Hai điểm $M$ và $N$ cùng nằm trong mặt phẳng $(P)$ và đối xứng nhau qua dây dẫn. So sánh hai véc tơ cảm ứng từ tại $M$ và $N$.
+
+\textit{\color{blue} Lời giải.}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1,font=\small]
+
+    % Dây dẫn
+    \draw[red,very thick,->] (-3,0)--(3,0)
+        node[above left] {$I$};
+
+    % Hai điểm đối xứng
+    \coordinate (M) at (0,1.3);
+    \coordinate (N) at (0,-1.3);
+
+    \draw[dashed,gray] (M)--(N);
+
+    % Cảm ứng từ tại M
+    \node[blue,font=\Large] at (M) {$\odot$};
+    \node[left=5pt] at (M) {$M$};
+    \node[right=5pt,blue] at (M) {$\vec{B}_M$};
+
+    % Cảm ứng từ tại N
+    \node[blue,font=\Large] at (N) {$\otimes$};
+    \node[left=5pt] at (N) {$N$};
+    \node[right=5pt,blue] at (N) {$\vec{B}_N$};
+
+    % Khoảng cách
+    \draw[<->,gray] (-0.9,0)--(-0.9,1.3)
+        node[midway,left] {$r$};
+
+    \draw[<->,gray] (-0.9,0)--(-0.9,-1.3)
+        node[midway,left] {$r$};
+
+\end{tikzpicture}
+\end{center}
+
+Do hai điểm $M$ và $N$ đối xứng nhau qua dây dẫn nên
+\[
+    r_M=r_N.
+\]
+
+Suy ra độ lớn cảm ứng từ tại hai điểm bằng nhau:
+\[
+    B_M=B_N.
+\]
+
+Áp dụng quy tắc nắm tay phải, hai véc tơ cảm ứng từ đều vuông góc với mặt phẳng $(P)$ nhưng ngược chiều nhau.
+
+Vậy
+\[
+    \boxed{\vec{B}_M=-\vec{B}_N}.
+\]
+
+\medskip
+
+\textbf{Ví dụ 3.} Một dây dẫn thẳng dài vuông góc với mặt phẳng hình vẽ, có dòng điện hướng từ trong ra ngoài mặt phẳng hình vẽ. Xác định chiều đường sức từ.
+
+\textit{\color{blue} Lời giải.}
+
+Dòng điện hướng từ trong ra ngoài mặt phẳng hình vẽ được kí hiệu là $\odot$.
+
+Áp dụng quy tắc nắm tay phải, ngón cái hướng về phía người quan sát, bốn ngón tay còn lại khum theo chiều ngược chiều kim đồng hồ.
+
+Vậy đường sức từ có chiều ngược chiều kim đồng hồ.
+
+\medskip
+
+\textbf{Ví dụ 4.} Một dây dẫn thẳng dài nằm ngang trong mặt phẳng hình vẽ, có dòng điện chạy từ trái sang phải. Xác định chiều của véc tơ cảm ứng từ tại điểm $M$ phía trên và điểm $N$ phía dưới dây dẫn.
+
+\textit{\color{blue} Lời giải.}
+
+Áp dụng quy tắc nắm tay phải, đặt ngón cái chỉ từ trái sang phải theo chiều dòng điện:
+\begin{itemize}
+    \item Tại $M$: véc tơ $\vec{B}_M$ hướng từ trong ra ngoài mặt phẳng hình vẽ $(\odot)$.
+    \item Tại $N$: véc tơ $\vec{B}_N$ hướng từ ngoài vào trong mặt phẳng hình vẽ $(\otimes)$.
+\end{itemize}
+
+\medskip
+
+\textbf{Ví dụ 5.} Một vòng dây tròn nằm trong mặt phẳng hình vẽ có dòng điện chạy cùng chiều kim đồng hồ. Xác định chiều của véc tơ cảm ứng từ tại tâm vòng dây.
+
+\textit{\color{blue} Lời giải.}
+
+Khum bốn ngón tay phải theo chiều dòng điện chạy trong vòng dây, ngón cái choãi ra hướng từ ngoài vào trong mặt phẳng hình vẽ.
+
+Vậy véc tơ cảm ứng từ tại tâm vòng dây có phương vuông góc với mặt phẳng vòng dây và có chiều hướng vào trong $(\otimes)$.
+
+\medskip
+
+\textbf{Ví dụ 6.} Khi nhìn vào đầu $A$ của một ống dây có dòng điện chạy qua, người ta thấy dòng điện chạy ngược chiều kim đồng hồ. Xác định cực từ tại hai đầu $A$ và $B$ của ống dây.
+
+\textit{\color{blue} Lời giải.}
+
+Áp dụng quy tắc nắm tay phải, ngón cái choãi ra hướng về phía đầu $A$.
+
+Do đó:
+\begin{itemize}
+    \item Đầu $A$ là cực Bắc (N).
+    \item Đầu $B$ là cực Nam (S).
+    \item Bên trong ống dây, đường sức từ có chiều từ $B$ đến $A$.
+    \item Bên ngoài ống dây, đường sức từ có chiều từ $A$ đến $B$.
+\end{itemize}
+
+\medskip
+
+\textbf{Ví dụ 7.} Một vòng dây tròn nằm trong mặt phẳng hình vẽ. Véc tơ cảm ứng từ tại tâm vòng dây hướng từ trong ra ngoài mặt phẳng hình vẽ. Xác định chiều dòng điện chạy trong vòng dây.
+
+\textit{\color{blue} Lời giải.}
+
+Áp dụng ngược quy tắc nắm tay phải, đặt ngón cái choãi ra hướng về phía người quan sát.
+
+Chiều khum của bốn ngón tay còn lại chỉ chiều dòng điện.
+
+Vậy dòng điện chạy ngược chiều kim đồng hồ khi nhìn từ phía người quan sát.
+
+\medskip
+
+\textbf{Ví dụ 8.} Một kim nam châm nhỏ có thể quay tự do được đặt phía ngoài, trên trục của một ống dây và gần đầu $A$. Khi cân bằng, cực Bắc của kim nam châm hướng về đầu $A$. Xác định cực từ của đầu $A$ và chiều dòng điện khi nhìn trực diện vào đầu này.
+
+\textit{\color{blue} Lời giải.}
+
+Cực Bắc của kim nam châm chỉ theo chiều của véc tơ cảm ứng từ $\vec{B}$.
+
+Do cực Bắc của kim hướng về đầu $A$ nên đường sức từ đi vào đầu $A$.
+
+Vậy đầu $A$ là cực Nam (S) của ống dây.
+
+Khi nhìn trực diện vào đầu $A$, dòng điện chạy cùng chiều kim đồng hồ.
+
+\end{vidumau}
+
 \begin{ex}
 \dangbt{Xác định chiều của từ trường do dòng điện gây ra (quy tắc nắm tay phải)}
 % Mức: TH
