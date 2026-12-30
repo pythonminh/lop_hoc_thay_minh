@@ -424,5 +424,16 @@
     const r = ltKeepFigs(oldT, text); info.rest = r.rest; text = r.text; info.outFigs = figCount(text);
     return { text, info };
   }
-  global.LX = { parseDoc, parseQuestion, render, stripComments, esc, clean, isTheory, isPrompt, tidyTex, ltMerge, ltKeepFigs, figCount };
+  /* ---------- viết lại một mục (đoạn giữa hai tiêu đề) từ bản NotebookLM ----------
+     thay: lấy bản mới; gop: thêm các \paragraph cũ mà bản mới không có. Cả hai giữ mọi hình cũ của mục (đặt vào chỗ Xem Hình…, còn lại cuối mục). */
+  function ltSecMerge(oldT, newT, mode = "gop", title = "") {
+    oldT = clean(oldT); let t = tidyTex(newT).replace(/^\s*\\(?:sub)*section\*?\s*\{[^\n]*\}[ \t]*\n/, ""); // bỏ tiêu đề mục nếu NotebookLM viết lại
+    if (title) t = t.replace(new RegExp("^\\s*\\\\paragraph\\*?\\s*\\{[^\\n]*\\}[ \\t]*\\n"), m => ltSame(m.replace(/^\s*\\paragraph\*?\s*\{|\}\s*$/g, ""), title) ? "" : m);
+    const info = { oldFigs: figCount(oldT), kept: [], figs: 0 };
+    if (mode === "gop") { const parts = oldT.split(/(?=^[ \t]*\\paragraph\*?\s*\{)/m).slice(1), nt = [...t.matchAll(/\\paragraph\*?\s*\{([^{}]*)\}/g)].map(m => m[1]);
+      for (const b of parts) { const tt = (/\\paragraph\*?\s*\{([^{}]*)\}/.exec(b) || [])[1] || ""; if (!nt.some(x => ltSame(x, tt))) { t = addEnd(t, b.trim()); info.kept.push(tt.trim()); } } }
+    const miss = ltFigs(oldT).filter(f => !figIn(t, f)); info.figs = miss.length; if (miss.length) t = put(t, miss);
+    t = tidyTex(t); info.outFigs = figCount(t); return { text: t, info };
+  }
+  global.LX = { parseDoc, parseQuestion, render, stripComments, esc, clean, isTheory, isPrompt, tidyTex, ltMerge, ltKeepFigs, figCount, ltSecMerge };
 })(window);
