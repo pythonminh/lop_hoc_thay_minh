@@ -258,7 +258,7 @@
       if (name === "url") { const g = group(s, p); if (g) out += `<a href="${esc(g[0])}" target="_blank" rel="noopener">${esc(g[0])}</a>`; i = g ? g[1] : p; continue; }
       if (name === "href") { const a = group(s, p), b = a && group(s, a[1]); if (b) out += a[0].startsWith("#") ? `<a class="kLink" href="${esc(a[0])}">${inline(b[0], ctx)}</a>` : `<a href="${esc(a[0])}" target="_blank" rel="noopener">${inline(b[0], ctx)}</a>`; i = b ? b[1] : p; continue; }
       if (name === "includegraphics") {
-        const o = opt(s, p); if (o) p = o[1]; const g = group(s, p);
+        const o0 = opt(s, p); if (o0) p = o0[1]; const g = group(s, p); const o = o0 && [gfxOpt(o0[0]), o0[1]];
         if (g) { const url = ctx.resolveImg ? ctx.resolveImg(g[0].trim()) : g[0].trim();
           const w = o && /width\s*=\s*([\d.]+)\s*\\(linewidth|textwidth)/.exec(o[0]);
           const wc = !w && o && /width\s*=\s*([\d.]+)\s*(cm|mm)/.exec(o[0]);
@@ -360,6 +360,14 @@
   const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
   // NotebookLM, ChatGPT hay trả công thức \\( … \\), \( … \), \\[ … \\]: đổi về $…$ và \[ … \] như mẫu của web.
   // Không đụng \\ xuống dòng: \\[2pt] (khoảng cách) giữ nguyên, cặp mở-đóng phải nằm gọn trong ít dòng.
+  // tuỳ chọn \includegraphics bị AI "chuẩn hóa" kiểu số liệu: width=4{,}1\mathrm{cm} -> width=4.1cm
+  function gfxOpt(o) { return String(o).replace(/(\d)\s*\{,\}\s*(\d)/g, "$1.$2").replace(/(\d)\s*,\s*(\d)(?=\s*(?:\\mathrm\{|\\text\{)?\s*(?:cm|mm|pt|em|\\linewidth|\\textwidth))/g, "$1.$2").replace(/\\(?:mathrm|text|textrm)\s*\{\s*([a-z]+)\s*\}/g, "$1").replace(/(\d)\\[ ,;]\s*/g, "$1"); }
+  function fixGfx(t) { return !/\\includegraphics/.test(t) ? t : t.replace(/\\includegraphics\s*\[([^\]]*)\]/g, (m, o) => "\\includegraphics[" + gfxOpt(o) + "]"); }
+  // giữ tuỳ chọn (cỡ hình) của bản cũ cho từng tệp ảnh
+  function keepGfxOpts(oldT, t) {
+    const mp = {}; for (const m of String(oldT || "").matchAll(/\\includegraphics\s*(\[[^\]]*\])?\s*\{([^{}]+)\}/g)) { const k = m[2].trim().replace(/^.*\//, ""); if (!(k in mp)) mp[k] = m[1] || ""; }
+    return String(t).replace(/\\includegraphics\s*(\[[^\]]*\])?\s*\{([^{}]+)\}/g, (m, o, f) => { const k = f.trim().replace(/^.*\//, ""); return k in mp ? "\\includegraphics" + mp[k] + "{" + f + "}" : m; });
+  }
   function fixMath(t) {
     if (!/\\[(\[]/.test(t)) return t;
     return t.replace(/\\\\\(([^\n]*?(?:\n[^\n]*?){0,2}?)\\\\\)/g, (m, x) => /\\\\[(]/.test(x) ? m : "$" + x.trim() + "$")
@@ -367,7 +375,7 @@
       .replace(/\\\\\[(?!\s*-?[\d.]+\s*(?:pt|em|ex|mm|cm|in|bp)\s*\])([\s\S]{1,1500}?)\\\\\]/g, (m, x) => /\\\\\[/.test(x) || /&/.test(x) && !/\\begin\{/.test(x) ? m : "\\[" + x + "\\]");
   }
   function clean(t) {
-    return fixMath(String(t || "")).replace(/\r\n?/g, "\n").replace(/[\u200b\ufeff]/g, "").replace(/\u00a0/g, " ")
+    return fixGfx(fixMath(String(t || ""))).replace(/\r\n?/g, "\n").replace(/[\u200b\ufeff]/g, "").replace(/\u00a0/g, " ")
       .replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (m, k) => { k = k.toLowerCase(); const c = k[0] === "#" ? parseInt(k[1] === "x" ? k.slice(2) : k.slice(1), k[1] === "x" ? 16 : 10) : -1; return c === 9 || c === 10 || c >= 32 && c < 0x110000 ? String.fromCodePoint(c) : ENT[k] ?? m; });
   }
   // tài liệu lý thuyết (không có câu \begin{ex}, \begin{bt}): hoạt động, ghi nhớ, luyện tập, em đã học…
@@ -410,7 +418,8 @@
   // hình nào của bản cũ chưa có trong bản mới thì thêm vào cuối bài (trước Em đã học…): không hình nào bị mất
   // hình thiếu: đặt vào cuối mục cùng tên của bản mới; không khớp mục nào thì gom vào cuối bài (rest = số hình chưa xếp được chỗ)
   const put = (body, f) => { let q = 0; body = body.replace(XEM_RE, x => q < f.length ? "\n" + f[q++] + "\n" : x); return q < f.length ? addEnd(body, f.slice(q).join("\n")) : body; }; // hình đặt vào chỗ (Xem Hình …), còn lại cuối mục
-  function ltKeepFigs(oldT, text) {
+  function ltKeepFigs(oldT, ...a) { const r = ltKeepFigs0(oldT, ...a); r.text = keepGfxOpts(oldT, r.text); return r; }
+  function ltKeepFigs0(oldT, text) {
     oldT = clean(oldT); const [oPre, oS] = ltSplit(oldT), [nPre, nS] = ltSplit(text), body = nS.map(n => n.body), left = []; let n = 0;
     for (const [title, src] of [["", oPre], ...oS.map(o => [o.title, o.body])]) { const miss = ltFigs(src).filter(f => !figIn(text, f)); if (!miss.length) continue; n += miss.length;
       const k = title ? nS.findIndex(x => ltSame(title, x.title)) : -1; if (k >= 0) body[k] = put(body[k], miss); else left.push(...miss); }
@@ -418,7 +427,8 @@
     let out = nPre + nS.map((x, k) => x.head + body[k]).join(""); if (left.length) out = addEnd(out, "\\paragraph{Hình minh họa (chưa xếp được chỗ)}\n" + left.join("\n"));
     return { text: tidyTex(out), n, rest: left.reduce((a, f) => a + figKeys(f).length, 0) };
   }
-  function ltMerge(oldT, newT, mode = "gop") {
+  function ltMerge(oldT, ...a) { const r = ltMerge0(oldT, ...a); r.text = keepGfxOpts(oldT, r.text); return r; }
+  function ltMerge0(oldT, newT, mode = "gop") {
     oldT = clean(oldT); newT = tidyTex(newT);
     const [oPre, oS] = ltSplit(oldT), [nPre0, nS] = ltSplit(newT), info = { sec: nS.length, kept: [], figs: 0, same: 0, oldFigs: figCount(oldT), rest: 0 };
     const lead = (oPre.match(/^(?:[ \t]*%.*\n|\s*\n)*/) || [""])[0], sub = /\\subsection\*?\s*\{/.test(newT) ? "" : ((/^[ \t]*\\subsection\*?\s*\{[^\n]*\n?/m.exec(oPre) || [""])[0]);
@@ -438,7 +448,8 @@
   }
   /* ---------- viết lại một mục (đoạn giữa hai tiêu đề) từ bản NotebookLM ----------
      thay: lấy bản mới; gop: thêm các \paragraph cũ mà bản mới không có. Cả hai giữ mọi hình cũ của mục (đặt vào chỗ Xem Hình…, còn lại cuối mục). */
-  function ltSecMerge(oldT, newT, mode = "gop", title = "") {
+  function ltSecMerge(oldT, ...a) { const r = ltSecMerge0(oldT, ...a); r.text = keepGfxOpts(oldT, r.text); return r; }
+  function ltSecMerge0(oldT, newT, mode = "gop", title = "") {
     oldT = clean(oldT); let t = tidyTex(newT).replace(/^\s*\\(?:sub)*section\*?\s*\{[^\n]*\}[ \t]*\n/, ""); // bỏ tiêu đề mục nếu NotebookLM viết lại
     if (title) t = t.replace(new RegExp("^\\s*\\\\paragraph\\*?\\s*\\{[^\\n]*\\}[ \\t]*\\n"), m => ltSame(m.replace(/^\s*\\paragraph\*?\s*\{|\}\s*$/g, ""), title) ? "" : m);
     const info = { oldFigs: figCount(oldT), kept: [], figs: 0 };

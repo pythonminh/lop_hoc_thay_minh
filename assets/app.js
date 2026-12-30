@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["259", "30/12/2026", ["Hình trên trang lý thuyết hiện lại đúng cỡ: AI hay đổi cỡ hình kiểu 4,1 cm thành dạng số liệu làm web bỏ qua cỡ, nay web đọc được cả hai. Khi dán, Gộp hay Thay mục, cỡ hình tự sửa lại và lấy theo bản cũ của trang."]],
     ["258", "30/12/2026", ["Công thức viết trong cặp ngoặc tròn có hai dấu gạch chéo (kiểu chép từ NotebookLM, ChatGPT, ví dụ F = BIL sin α) nay hiện đúng thành công thức. Khi dán vào trình soạn hoặc bấm Gộp, các công thức này tự đổi về dạng $ … $; công thức hiển thị đổi về dạng ngoặc vuông chuẩn. Dấu xuống dòng trong bảng không bị đụng."]],
     ["257", "30/12/2026", ["ADMIN: trang lý thuyết viết lại được từng mục. Bấm ✏️ Sửa · </> Mã ở mục, mở 📒 Viết lại mục bằng NotebookLM: có prompt riêng cho mục đó, dán câu trả lời rồi Gộp hoặc Thay mục, hình của mục được giữ nguyên, xem trước rồi mới lưu"]],
     ["256", "30/12/2026", ["ADMIN: prompt 📒 NotebookLM rút gọn còn khoảng 1 000 kí tự, dán vừa ô chat; không gửi kèm mã trang nữa (nút 💾 Tải mã trang để thêm làm nguồn khi cần). Hình của trang cũ do nút Gộp giữ lại, đặt vào đúng chỗ ghi (Xem Hình … SGK)"]],
@@ -493,7 +494,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=67"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=68"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -3534,7 +3535,7 @@ ${items}`;
 - Khung vàng SGK (định nghĩa, định luật, kết luận): chép NGUYÊN VĂN trong \\begin{dl}...\\end{dl}, đúng vị trí; chỉ những gì nằm trong khung vàng.
 - Hoạt động, câu hỏi SGK: \\begin{hoatdong}{Hoạt động [số] trang [trang]} đề \\par \\loigiai{lời giải} \\end{hoatdong}; mở đầu bài dùng {Khởi động}; nhiều ý dùng enumerate.
 - Luyện tập thêm: \\begin{lt} đề \\par \\loigiai{lời giải} \\end{lt}.
-${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemize.\n"}- Công thức $...$, \\[...\\] hoặc equation; số thập phân 0{,}6; đơn vị \\mathrm{...}.
+${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemize.\n"}- Công thức $...$, \\[...\\] hoặc equation; số thập phân 0{,}6 (cỡ hình \\includegraphics giữ nguyên); đơn vị \\mathrm{...}.
 - Không \\textbf, không tikz, không chèn hình; mỗi chỗ SGK có hình ghi đúng chỗ: (Xem Hình [số] SGK).
 - Giữ đúng số hoạt động, số trang, thuật ngữ SGK.${has ? `
 - Nếu có nguồn « Trang hiện có » thì giữ thêm các ý của nguồn đó mà SGK không có, đặt đúng mục; bỏ qua hình của nguồn đó.` : ""}`;

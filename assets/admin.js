@@ -729,7 +729,7 @@ Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
   const MERGE_SYS = `Bạn gộp hai bản LaTeX phần lý thuyết của cùng một bài học cho trang web dạy học.
 BẢN MỚI (soạn từ SGK) là bản chính: giữ nguyên thứ tự mục, giữ NGUYÊN VĂN nội dung các khung \\begin{dl}, các hoạt động, luyện tập.
 Từ BẢN CŨ chỉ lấy thêm những gì bản mới không có: hình (chép nguyên mã \\begin{tikzpicture}…, \\includegraphics…, đặt vào đúng chỗ ghi (Xem Hình … SGK) hoặc đúng mục của nó), các ý, mục, ví dụ, bảng, liên kết \\href mà bản mới chưa có (đặt đúng mục). Không lặp lại ý đã có. Giữ các dòng chú thích % ở đầu bản cũ.
-Mẫu của web: \\subsection, \\subsubsection, \\paragraph; khung hoatdong{tên} và lt có \\loigiai{…}; dl là khung vàng SGK; kienthuc, chuy, vidumau, emdahoc, emcothe, emcobiet; \\haicotchay{chữ}{hình}; công thức $...$, \\[ \\], equation; số thập phân {,}; đơn vị \\mathrm{...}.
+Mẫu của web: \\subsection, \\subsubsection, \\paragraph; khung hoatdong{tên} và lt có \\loigiai{…}; dl là khung vàng SGK; kienthuc, chuy, vidumau, emdahoc, emcothe, emcobiet; \\haicotchay{chữ}{hình}; công thức $...$, \\[ \\], equation; số thập phân {,} (cỡ hình \\includegraphics giữ nguyên); đơn vị \\mathrm{...}.
 Trả về TOÀN BỘ bài đã gộp trong một khối \`\`\`latex … \`\`\`, ngoài khối đó không viết gì.`;
   function ltNewDlg() {
     const ta = document.getElementById("eTxt"), st = document.getElementById("eStat"), d = document.createElement("dialog");
