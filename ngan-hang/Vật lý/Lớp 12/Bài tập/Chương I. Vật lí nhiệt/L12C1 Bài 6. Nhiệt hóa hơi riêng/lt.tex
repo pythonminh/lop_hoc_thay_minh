@@ -6,65 +6,158 @@
 % Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
 
 \subsection{Lý thuyết trọng tâm}
+\begin{hoatdong}{Khởi động}
+	Khi nước bắt đầu sôi, phải tiếp tục cung cấp nhiệt lượng cho nước để nước tiếp tục sôi (hoá hơi). Làm thế nào để xác định được độ lớn của nhiệt lượng làm hoá hơi hoàn toàn một lượng nước ở nhiệt độ không đổi?
+	\par
+	\loigiai{
+		Đo khối lượng nước đã hoá hơi và nhiệt lượng đã cung cấp trong thời gian đó (ví dụ đun bằng dây điện trở có công suất đã biết), từ đó tìm được nhiệt lượng cần để $1\ \mathrm{kg}$ nước hoá hơi (nhiệt hoá hơi riêng $L$); nhiệt lượng làm hoá hơi hoàn toàn khối lượng $m$ là $Q = Lm$.
+	}
+\end{hoatdong}
 
-\subsubsection{1. Nhiệt hoá hơi riêng}
-
-\begin{kienthuc}
-\textbf{Nhiệt hoá hơi riêng} của một chất lỏng là nhiệt lượng cần cung cấp để $1\ \mathrm{kg}$ chất lỏng đó hoá hơi hoàn toàn ở nhiệt độ xác định (thường xét ở nhiệt độ sôi):
-\[L=\dfrac Qm\ \Rightarrow\ Q=Lm.\]
+\subsubsection{Khái niệm nhiệt hoá hơi riêng}
+\paragraph{Hệ thức tính nhiệt lượng trong quá trình truyền nhiệt khi một lượng chất lỏng hoá hơi ở nhiệt độ không đổi}
 \begin{itemize}
-\item Đơn vị của $L$: $\ \mathrm{J/kg}$.
-\item Nước ở $100^\circ\mathrm{C}$, áp suất chuẩn: $L\approx2{,}3\cdot10^6\ \mathrm{J/kg}$.
-\item Khi hơi ngưng tụ ở cùng nhiệt độ, nó toả ra nhiệt lượng đúng bằng nhiệt lượng đã thu khi hoá hơi.
+	\item Nhiệt lượng cần cung cấp cho một lượng chất lỏng hoá hơi ở nhiệt độ không đổi phụ thuộc vào khối lượng và bản chất của chất lỏng. Thí nghiệm cho thấy nhiệt lượng này tỉ lệ thuận với khối lượng của chất lỏng:
+	\[ \dfrac{Q}{m} = \text{hằng số} \qquad (6.1) \]
+	Trong đó: $Q$ là nhiệt lượng cần truyền cho chất lỏng (J); $m$ là khối lượng chất lỏng (kg).
+	\item Với mỗi chất lỏng, hằng số trong hệ thức (6.1) có độ lớn riêng. Hằng số này được gọi là nhiệt hoá hơi riêng của chất lỏng, kí hiệu là $L$, có giá trị là $L = \dfrac{Q}{m}$ (6.2), đơn vị là $\mathrm{J/kg}$.
+	\item Bảng 6.1. Giá trị gần đúng của nhiệt hoá hơi ở nhiệt độ sôi dưới áp suất tiêu chuẩn của một số chất:
+	\begin{center}
+		\begin{tabular}{|l|c|c|}
+			\hline
+			Chất & Nhiệt độ sôi ($^\circ\mathrm{C}$) & Nhiệt hoá hơi riêng ($\mathrm{J/kg}$) \\
+			\hline
+			Nước & $100$ & $2{,}26\cdot 10^6$ \\
+			Rượu & $78$ & $8{,}57\cdot 10^5$ \\
+			Thuỷ ngân & $357$ & $2{,}85\cdot 10^5$ \\
+			Ether & $34{,}5$ & $0{,}40\cdot 10^6$ \\
+			\hline
+		\end{tabular}
+	\end{center}
 \end{itemize}
-\end{kienthuc}
-
+\begin{dl}
+	Do đó, hệ thức tính nhiệt lượng cần cung cấp cho một lượng chất lỏng hoá hơi hoàn toàn ở nhiệt độ không đổi là:
+	\[ Q = Lm \qquad (6.3) \]
+\end{dl}
+\paragraph{Định nghĩa nhiệt hoá hơi riêng}
+\begin{itemize}
+	\item Vì $L = \dfrac{Q}{m}$ nên có thể định nghĩa nhiệt hoá hơi riêng của một chất lỏng ở một nhiệt độ xác định như sau:
+\end{itemize}
+\begin{dl}
+	Nhiệt hoá hơi riêng của một chất lỏng là nhiệt lượng cần để làm cho một kilôgam chất lỏng đó hoá hơi hoàn toàn ở nhiệt độ xác định.
+\end{dl}
 \begin{chuy}
-Trong suốt thời gian sôi ở áp suất không đổi, nhiệt độ chất lỏng không đổi. Nhiệt lượng nhận vào dùng để phá vỡ liên kết giữa các phân tử và để hơi dãn nở, không làm tăng động năng trung bình của phân tử.
+	Chất lỏng có thể hoá hơi ở các nhiệt độ khác nhau. Thường thì nhiệt hoá hơi riêng của một chất tăng khi nhiệt độ giảm. Ví dụ, nhiệt hoá hơi riêng của nước ở $100\ ^\circ\mathrm{C}$ là $2{,}26\cdot 10^6\ \mathrm{J/kg}$, ở $50\ ^\circ\mathrm{C}$ là $2{,}39\cdot 10^6\ \mathrm{J/kg}$.
 \end{chuy}
-
-\subsubsection{2. Thí nghiệm đo nhiệt hoá hơi riêng của nước}
-
-\begin{kienthuc}
-\textbf{Dụng cụ:} ấm hoặc bình đun có dây nung, oát kế, cân điện tử, đồng hồ, nhiệt kế.
-\begin{enumerate}
-\item Đặt bình nước lên cân, đun đến khi nước sôi đều, mở nắp cho hơi thoát ra.
-\item Đọc công suất $\mathcal P$ trên oát kế. Bấm đồng hồ, ghi khối lượng nước $m$ sau những khoảng thời gian bằng nhau.
-\item Trong thời gian $\Delta t$ khối lượng nước giảm $\Delta m$: $\mathcal P\Delta t=L\Delta m$, suy ra $L=\dfrac{\mathcal P\Delta t}{\Delta m}$.
-\item Lấy trung bình nhiều lần đo hoặc dùng độ dốc của đồ thị khối lượng – thời gian.
-\end{enumerate}
-\end{kienthuc}
-
-\begin{chuy}
-Một phần nhiệt toả ra môi trường nên kết quả đo thường lớn hơn giá trị thật. Giảm sai số bằng cách bọc cách nhiệt quanh bình. Chú ý an toàn khi làm việc với nước sôi và hơi nước.
-\end{chuy}
-
-\begin{vidumau}
-\textbf{Ví dụ 1.} Ấm có công suất $1000\ \mathrm{W}$ đun nước đang sôi. Sau $120\ \mathrm{s}$ khối lượng nước giảm $50\ \mathrm{g}$. Tính nhiệt hoá hơi riêng của nước, bỏ qua hao phí.
-
-\textit{Lời giải.} $L=\dfrac{\mathcal P\Delta t}{\Delta m}=\dfrac{1000\cdot120}{0{,}050}=2{,}4\cdot10^6\ \mathrm{J/kg}$.
-\end{vidumau}
-
-\begin{vidumau}
-\textbf{Ví dụ 2.} Tính nhiệt lượng để $0{,}50\ \mathrm{kg}$ nước ở $20^\circ\mathrm{C}$ hoá hơi hoàn toàn ở $100^\circ\mathrm{C}$. Lấy $c=4\,200\ \mathrm{J/(kg\cdot K)}$, $L=2{,}3\cdot10^6\ \mathrm{J/kg}$.
-
-\textit{Lời giải.} Đun nóng: $Q_1=mc\Delta t=0{,}50\cdot4\,200\cdot80=1{,}68\cdot10^5\ \mathrm{J}$. Hoá hơi: $Q_2=Lm=1{,}15\cdot10^6\ \mathrm{J}$. Tổng: $Q\approx1{,}32\cdot10^6\ \mathrm{J}$.
-\end{vidumau}
-
-\begin{emdahoc}
 \begin{itemize}
-\item Nhiệt hoá hơi riêng $L=\dfrac Qm$, đơn vị $\ \mathrm{J/kg}$.
-\item Phương án đo $L$ bằng oát kế, cân và đồng hồ.
+	\item Nhiệt hoá hơi riêng là thông tin cần thiết trong việc thiết kế, chế tạo các sản phẩm có sử dụng hiện tượng hoá hơi nhằm tiết kiệm năng lượng, bảo vệ môi trường. Ví dụ như các thiết bị làm lạnh (máy điều hoà nhiệt độ, dàn lạnh, dàn bay hơi,...), nồi hấp tiệt trùng trong y học, thiết bị xử lí rác thải ứng dụng công nghệ nhiệt hoá hơi,...
 \end{itemize}
-\end{emdahoc}
+\begin{hoatdong}{Hoạt động trang 28}
+	\begin{enumerate}
+		\item Tính nhiệt lượng cần thiết để làm cho $10\ \mathrm{kg}$ nước ở $25\ ^\circ\mathrm{C}$ chuyển hoàn toàn thành hơi ở $100\ ^\circ\mathrm{C}$. Cho nhiệt dung riêng của nước là $4\,200\ \mathrm{J/kg.K}$; nhiệt hoá hơi riêng của nước ở $100\ ^\circ\mathrm{C}$ là $2{,}26\cdot 10^6\ \mathrm{J/kg}$.
+		\item Vận động viên chạy Marathon mất rất nhiều nước trong khi thi đấu. Các vận động viên thường chỉ có thể chuyển hoá khoảng $20\%$ năng lượng hoá học dự trữ trong cơ thể thành năng lượng dùng cho các hoạt động của cơ thể, đặc biệt là hoạt động chạy. Phần năng lượng còn lại chuyển thành nhiệt thải ra ngoài nhờ sự bay hơi của nước qua hô hấp và da để giữ cho nhiệt độ của cơ thể không đổi. Nếu vận động viên dùng hết $11\,000\ \mathrm{kJ}$ trong cuộc thi thì có khoảng bao nhiêu lít nước đã thoát ra khỏi cơ thể? Coi nhiệt độ cơ thể của vận động viên hoàn toàn không đổi và nhiệt hoá hơi riêng của nước trong cơ thể vận động viên là $2{,}45\cdot 10^6\ \mathrm{J/kg}$.
+	\end{enumerate}
+	\par
+	\loigiai{
+		\begin{enumerate}
+			\item Nhiệt lượng để đun nước từ $25\ ^\circ\mathrm{C}$ đến $100\ ^\circ\mathrm{C}$ rồi hoá hơi hoàn toàn:
+			\[
+			\begin{aligned}
+				Q &= mc\Delta T + Lm \\
+				&= 10\cdot 4\,200\cdot 75 + 2{,}26\cdot 10^6\cdot 10 \\
+				&= 2{,}575\cdot 10^7\ \mathrm{J}
+			\end{aligned}
+			\]
+			\item Nhiệt lượng thải ra nhờ bay hơi: $Q = 0{,}8\cdot 11\,000\cdot 10^3 = 8{,}8\cdot 10^6\ \mathrm{J}$. Khối lượng nước bay hơi:
+			\[ m = \dfrac{Q}{L} = \dfrac{8{,}8\cdot 10^6}{2{,}45\cdot 10^6} \approx 3{,}6\ \mathrm{kg} \]
+			Khoảng $3{,}6$ lít nước đã thoát ra khỏi cơ thể.
+		\end{enumerate}
+	}
+\end{hoatdong}
 
-\begin{emcothe}
+\subsubsection{Thực hành đo nhiệt hoá hơi riêng của nước}
+\paragraph{Mục đích thí nghiệm}
 \begin{itemize}
-\item Giải thích vì sao bỏng hơi nước nặng hơn bỏng nước sôi.
-\item Giải thích hoạt động của nồi hấp tiệt trùng, vì sao toát mồ hôi làm mát cơ thể.
+	\item Xác định nhiệt hoá hơi riêng của nước ở nhiệt độ sôi ($100\ ^\circ\mathrm{C}$).
 \end{itemize}
-\end{emcothe}
-
+\paragraph{Dụng cụ thí nghiệm}
+\begin{itemize}
+	\item Chuẩn bị bộ dụng cụ thí nghiệm như bài đo nhiệt dung riêng (Hình 4.1).
+	\item Một lượng nước nóng.
+\end{itemize}
+\paragraph{Thiết kế phương án thí nghiệm}
+\begin{hoatdong}{Hoạt động trang 28}
+	Hãy trả lời các câu hỏi sau:
+	\begin{itemize}
+		\item Từ công thức (6.3), cho biết cần đo đại lượng nào để xác định nhiệt hoá hơi riêng của nước?
+		\item Nhiệt lượng làm cho nước trong bình nhiệt lượng kế hoá hơi được lấy từ đâu?
+		\item Xác định nhiệt lượng nước trong bình nhiệt lượng kế thu được để hoá hơi bằng cách nào?
+		\item Mô tả các bước tiến hành thí nghiệm.
+		\item Để đảm bảo an toàn trong khi làm thí nghiệm cần phải chú ý điều gì?
+	\end{itemize}
+	\par
+	\loigiai{
+		\begin{itemize}
+			\item Cần đo khối lượng nước đã hoá hơi và nhiệt lượng nước nhận được trong thời gian đó.
+			\item Nhiệt lượng lấy từ dây điện trở có dòng điện chạy qua.
+			\item Nhiệt lượng bằng $Q = \overline{\mathscr{P}}\tau$, với $\overline{\mathscr{P}}$ là công suất trung bình đọc trên oát kế và $\tau$ là thời gian đun khi nước đang sôi.
+			\item Đặt nhiệt lượng kế lên cân, đổ nước nóng; tháo nắp, nối oát kế, nhúng dây điện trở; bật nguồn đun sôi nước; khi nước sôi, cứ 2 phút ghi công suất và khối lượng nước trên cân; tắt nguồn; vẽ đồ thị $m$ theo $\tau$ và tính $L$.
+			\item Cẩn thận với nước sôi và hơi nước nóng để tránh bỏng; không chạm tay vào dây điện trở, không để nước tràn ra dây nối; luôn để dây điện trở ngập nước khi đang có điện; tắt nguồn trước khi tháo dụng cụ.
+		\end{itemize}
+	}
+\end{hoatdong}
+\paragraph{Tiến hành thí nghiệm}
+\begin{itemize}
+	\item Đặt nhiệt lượng kế lên cân. Đổ nước nóng vào nhiệt lượng kế. Xác định khối lượng nước trong bình.
+	\item Tháo nắp bình ra khỏi nhiệt lượng kế.
+	\item Nối oát kế với điện trở và nguồn điện.
+	\item Đặt dây điện trở vào nhiệt lượng kế sao cho toàn bộ dây điện trở chìm trong nước.
+	\item Bật nguồn điện.
+	\item Đun sôi nước trong bình nhiệt lượng kế. Sau mỗi khoảng thời gian 2 phút, đọc số đo công suất trên oát kế, khối lượng nước trong bình nhiệt lượng kế trên cân. Ghi các kết quả vào vở theo mẫu tương tự Bảng 6.2.
+	\item Tắt nguồn điện.
+\end{itemize}
+\paragraph{Kết quả thí nghiệm}
+\begin{itemize}
+	\item Bảng 6.2. Ví dụ về kết quả thí nghiệm đo nhiệt hoá hơi riêng của nước:
+	\begin{center}
+		\begin{tabular}{|c|c|c|}
+			\hline
+			Thời gian $\tau$ (s) & Công suất $\mathscr{P}$ (W) & Khối lượng $m$ (kg) \\
+			\hline
+			$0$ & $0$ & $0{,}1200$ \\
+			$120$ & $15{,}21$ & $0{,}1191$ \\
+			$240$ & $15{,}19$ & $0{,}1184$ \\
+			$360$ & $15{,}21$ & $0{,}1179$ \\
+			$480$ & $15{,}23$ & $0{,}1170$ \\
+			$600$ & $15{,}19$ & $0{,}1161$ \\
+			$720$ & $15{,}21$ & $0{,}1152$ \\
+			$840$ & $15{,}19$ & $0{,}1141$ \\
+			\hline
+		\end{tabular}
+	\end{center}
+	(Xem Hình 6.1 SGK)
+\end{itemize}
+\begin{hoatdong}{Hoạt động trang 29}
+	Từ kết quả thí nghiệm thu được, thực hiện các yêu cầu sau:
+	\begin{itemize}
+		\item Vẽ đồ thị khối lượng $m$ theo thời gian $\tau$.
+		\item Vẽ đường thẳng đi gần các điểm thực nghiệm nhất (tham khảo Hình 6.1). Chọn hai điểm P, Q tuỳ ý trên đồ thị, xác định giá trị khối lượng $m_P$, $m_Q$ và thời gian $\tau_P$, $\tau_Q$ tương ứng.
+		\item Tính công suất trung bình của dòng điện qua điện trở của nhiệt lượng kế.
+		\item Tính nhiệt hoá hơi riêng của nước theo công thức:
+		\[ L = \dfrac{Q}{m} = \dfrac{\overline{\mathscr{P}}(\tau_Q - \tau_P)}{m_P - m_Q} \]
+		Trong đó $\overline{\mathscr{P}}(\tau_Q - \tau_P)$ là nhiệt lượng do dòng điện qua điện trở toả ra trong thời gian $\tau_Q - \tau_P$; $(m_P - m_Q)$ là khối lượng nước đã hoá hơi trong khoảng thời gian trên.
+		\item Xác định sai số của phép đo nhiệt hoá hơi riêng của nước.
+	\end{itemize}
+	\par
+	\loigiai{
+		\begin{itemize}
+			\item Công suất trung bình (bỏ giá trị ở $\tau = 0$): $\overline{\mathscr{P}} = \dfrac{15{,}21 + 15{,}19 + 15{,}21 + 15{,}23 + 15{,}19 + 15{,}21 + 15{,}19}{7} \approx 15{,}2\ \mathrm{W}$.
+			\item Chọn P ($\tau_P = 120\ \mathrm{s}$, $m_P = 0{,}1191\ \mathrm{kg}$) và Q ($\tau_Q = 840\ \mathrm{s}$, $m_Q = 0{,}1141\ \mathrm{kg}$):
+			\[ L = \dfrac{15{,}2\cdot (840 - 120)}{0{,}1191 - 0{,}1141} \approx 2{,}19\cdot 10^6\ \mathrm{J/kg} \]
+			\item So với giá trị $2{,}26\cdot 10^6\ \mathrm{J/kg}$ ở Bảng 6.1, sai số tỉ đối khoảng $3\%$. Sai số do một phần nhiệt toả ra môi trường, một phần nước bay hơi mang theo giọt nước, sai số của cân và oát kế.
+		\end{itemize}
+	}
+\end{hoatdong}
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}
 Học xong lý thuyết, bấm vào từng mục để làm bài.
@@ -93,3 +186,21 @@ Học xong lý thuyết, bấm vào từng mục để làm bài.
 \item \href{#/f/e3c1a6eb}{Luyện thêm} (7 câu).
 \end{itemize}
 \end{chuy}
+
+\begin{emdahoc}
+	\begin{itemize}
+		\item Nhiệt hoá hơi riêng của một chất lỏng là nhiệt lượng cần để làm cho một kilôgam chất lỏng đó hoá hơi hoàn toàn ở nhiệt độ xác định.
+		\item Đơn vị của nhiệt hoá hơi riêng là: $\mathrm{J/kg}$.
+		\item Hệ thức tính nhiệt lượng trong quá trình truyền nhiệt để làm chất lỏng hoá hơi hoàn toàn ở nhiệt độ xác định: $Q = Lm$.
+		\item Cách xác định nhiệt hoá hơi riêng của nước.
+	\end{itemize}
+\end{emdahoc}
+\begin{emcothe}
+	\begin{itemize}
+		\item Xác định được nhiệt hoá hơi riêng của nước ở nhiệt độ sôi.
+		\item Sử dụng khái niệm nhiệt hoá hơi riêng để giải thích các hiện tượng có liên quan.
+	\end{itemize}
+\end{emcothe}
+\begin{emcobiet}
+	Người ta gọi nhiệt nóng chảy riêng và nhiệt hoá hơi riêng là “ẩn nhiệt riêng” vì sự truyền nhiệt trong các trường hợp này không được biểu hiện bằng sự thay đổi nhiệt độ.
+\end{emcobiet}
