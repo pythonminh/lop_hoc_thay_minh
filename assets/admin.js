@@ -686,6 +686,11 @@
       if (path !== cur || !document.getElementById("eTxt")) { if (dirty && document.getElementById("eTxt") && !confirm("Tài liệu đang mở chưa lưu. Bỏ phần chưa lưu để mở tài liệu khác?")) return; await openPath(path); pos = "end"; if (!document.getElementById("eTxt")) throw Error("Không mở được tài liệu."); }
       aiPut(code, imgs, pos);
     },
+    ltFiles: () => A.S.manifest.files.filter(f => f.kind === "lt" && !f.group).map(f => ({ path: f.path, label: `${f.subject} ${(/\d+/.exec(f.grade || "") || [""])[0]} · ${String(f.lesson || f.chapter || "").replace(/^L\d+C\d+\s+/, "")} · ${f.title}` })),
+    async ltMerge(path, nw, mode, say) { // Trợ lý soạn đề: mở trang lý thuyết của bài rồi gộp bản NotebookLM vào khung sửa
+      if (path !== cur || !document.getElementById("eTxt")) { if (dirty && document.getElementById("eTxt") && !confirm("Tài liệu đang mở chưa lưu. Bỏ phần chưa lưu để mở trang lý thuyết khác?")) return false; say("Đang mở trang lý thuyết…"); dirty = false; await openPath(path); if (cur !== path || !document.getElementById("eTxt")) { say("⚠️ Không mở được trang này."); return false; } }
+      const ok = await ltApply(nw, mode, say); if (ok) document.querySelector("#aEd .adm-tools")?.scrollIntoView({ behavior: "smooth", block: "start" }); return ok;
+    },
     create(code, imgs) { if (dirty && document.getElementById("eTxt") && !confirm("Tài liệu đang mở chưa lưu. Bỏ phần chưa lưu để tạo tệp mới?")) return; dirty = false; newFile(() => aiPut(code, imgs, "end")); document.getElementById("aEd").scrollIntoView({ behavior: "smooth" }); }
   };
   function aiPut(code, imgs, pos) {
@@ -699,7 +704,7 @@
   }
   async function soanAI() {
     const box = document.getElementById("aAI"); if (!box) return;
-    try { if (!window.LHMSoanAI) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/soanai.js?v=4"; s.onload = res; s.onerror = () => rej(Error("Không tải được trợ lý soạn đề.")); document.head.append(s); }); const p = new URLSearchParams(location.hash.split("?")[1] || ""); if (p.has("them")) window.LHMSoanAI.target({ s: p.get("s") || "", g: p.get("g") || "", t: p.get("k") || "" }); window.LHMSoanAI.mount(box, A, aiHost); if (p.has("them") && !p.get("p")) box.scrollIntoView({ block: "start" }); } catch (e) { box.textContent = e.message; }
+    try { if (!window.LHMSoanAI) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/soanai.js?v=5"; s.onload = res; s.onerror = () => rej(Error("Không tải được trợ lý soạn đề.")); document.head.append(s); }); const p = new URLSearchParams(location.hash.split("?")[1] || ""); if (p.has("them")) window.LHMSoanAI.target({ s: p.get("s") || "", g: p.get("g") || "", t: p.get("k") || "" }); window.LHMSoanAI.mount(box, A, aiHost); if (p.has("them") && !p.get("p")) box.scrollIntoView({ block: "start" }); } catch (e) { box.textContent = e.message; }
   }
 
   const PROMPT = `Bạn là trợ lí chuẩn hóa đề Vật lí/Toán viết bằng LaTeX (gói ex_test). Chuẩn hóa đoạn LaTeX dưới đây, KHÔNG đổi nội dung kiến thức, số liệu, đáp án.
@@ -736,12 +741,17 @@ Trả về TOÀN BỘ bài đã gộp trong một khối \`\`\`latex … \`\`\`,
     const inp = d.querySelector("textarea"), say = t => { d.querySelector('[data-o="st"]').textContent = t; };
     d.onclose = () => d.remove(); document.body.append(d); d.showModal(); inp.focus();
     d.onclick = async e => { const o = e.target.closest("button[data-o]")?.dataset.o; if (o === "x") return d.close(); if (o !== "go") return;
-      const nw = inp.value.trim(), mode = d.querySelector('input[name="ltm"]:checked').value; if (!nw) return say("Chưa dán mã.");
-      if (mode === "thay" && LX.figCount(ta.value) && !confirm(`Bản đang có ${LX.figCount(ta.value)} hình (ảnh, TikZ). Thay hẳn sẽ bỏ hết các hình này. Thầy nên chọn Gộp để giữ hình. Vẫn thay hẳn?`)) return;
-      if (!LX.isTheory(nw) && !confirm("Đoạn dán không giống tài liệu lý thuyết (không thấy mục, khung hoạt động, dl…). Vẫn đưa vào?")) return;
+      e.target.disabled = true; const ok = await ltApply(inp.value.trim(), d.querySelector('input[name="ltm"]:checked').value, say); e.target.disabled = false; if (ok) d.close(); };
+  }
+  // đưa bản NotebookLM vào khung sửa đang mở: thay / gộp (giữ hình) / gộp bằng AI. Không lưu: ADMIN xem trước rồi bấm 💾
+  async function ltApply(nw, mode, say) {
+      const ta = document.getElementById("eTxt"), st = document.getElementById("eStat"); if (!ta) { say("Chưa mở trang lý thuyết nào."); return false; }
+      if (!nw) { say("Chưa dán mã."); return false; }
+      if (mode === "thay" && LX.figCount(ta.value) && !confirm(`Bản đang có ${LX.figCount(ta.value)} hình (ảnh, TikZ). Thay hẳn sẽ bỏ hết các hình này. Thầy nên chọn Gộp để giữ hình. Vẫn thay hẳn?`)) return false;
+      if (!LX.isTheory(nw) && !confirm("Đoạn dán không giống tài liệu lý thuyết (không thấy mục, khung hoạt động, dl…). Vẫn đưa vào?")) return false;
       let text, msg; const old = ta.value;
       try {
-        if (mode === "ai") { e.target.disabled = true; say("🤖 AI đang gộp… (có thể mất 1–2 phút)");
+        if (mode === "ai") { say("🤖 AI đang gộp… (có thể mất 1–2 phút)");
           const r = await askAI(MERGE_SYS, [{ role: "user", parts: [{ text: "BẢN CŨ (đang có trên web):\n```latex\n" + old + "\n```\n\nBẢN MỚI (NotebookLM, soạn từ SGK):\n```latex\n" + LX.tidyTex(nw) + "\n```" }] }], "auto");
           const c = /```(?:latex|tex)?[ \t]*\n?([\s\S]*?)(?:```|$)/i.exec(r.text); text = LX.tidyTex(c ? c[1] : r.text); if (!LX.isTheory(text)) throw Error("AI trả về không đúng mẫu lý thuyết. Thử lại hoặc chọn Gộp.");
           if (r.cut) throw Error("AI dừng giữa chừng vì bài quá dài. Thầy chọn Gộp (không dùng AI).");
@@ -749,9 +759,9 @@ Trả về TOÀN BỘ bài đã gộp trong một khối \`\`\`latex … \`\`\`,
           msg = `AI đã gộp${r.by ? " (" + r.by + ")" : ""}.${nf ? ` Bản cũ có ${nf} hình, bản gộp có ${LX.figCount(text)} hình${kf.n ? ` (đã thêm lại ${kf.n} hình AI bỏ sót)` : ""}.` : ""}${kf.rest ? ` ⚠️ ${kf.rest} hình chưa xếp được chỗ, đang ở cuối bài (mục Hình minh họa).` : ""}`;
         } else { const r = LX.ltMerge(old, nw, mode), I = r.info; text = r.text;
           msg = mode === "thay" ? `Đã thay bằng bản mới (${I.sec} mục).` : `Đã gộp: ${I.sec} mục mới${I.kept.length ? `, giữ ${I.kept.length} mục cũ (${I.kept.slice(0, 4).join("; ")}${I.kept.length > 4 ? "…" : ""})` : ""}.${I.oldFigs ? ` Bản cũ có ${I.oldFigs} hình, bản gộp giữ ${I.outFigs}.` : ""}${I.rest ? ` ⚠️ ${I.rest} hình chưa xếp được chỗ, đang ở cuối bài (mục Hình minh họa), thầy kéo về đúng chỗ.` : ""}`; }
-      } catch (er) { e.target.disabled = false; return say("⚠️ " + er.message); }
-      d.close(); ta.focus(); ta.setSelectionRange(0, ta.value.length); document.execCommand("insertText", false, text) || (ta.value = text); dirty = true; preview();
-      st.textContent = "✅ " + msg + " Chưa lưu: xem trước bên phải rồi bấm 💾 Lưu lên GitHub (Ctrl+Z để hoàn tác)."; ta.scrollTop = 0; };
+      } catch (er) { say("⚠️ " + er.message); return false; }
+      ta.focus(); ta.setSelectionRange(0, ta.value.length); document.execCommand("insertText", false, text) || (ta.value = text); dirty = true; preview();
+      st.textContent = "✅ " + msg + " Chưa lưu: xem trước bên phải rồi bấm 💾 Lưu lên GitHub (Ctrl+Z để hoàn tác)."; ta.scrollTop = 0; say(""); return true;
   }
 
   async function geminiFix() {

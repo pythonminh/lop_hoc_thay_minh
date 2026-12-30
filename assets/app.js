@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["254", "30/12/2026", ["ADMIN › Trợ lý soạn đề: nút 📚 Lý thuyết mở khung chọn bài, dán bản NotebookLM rồi Gộp (giữ hình, mục cũ), Gộp bằng AI hoặc Thay hẳn vào trang lý thuyết của bài đó; kết quả mở ở khung sửa để xem trước, bấm 💾 mới lưu"]],
     ["253", "30/12/2026", ["ADMIN: cập nhật lý thuyết từ NotebookLM không còn mất hình. Nút 📒 Prompt NotebookLM gửi kèm mã trang đang có và dặn giữ nguyên mọi ảnh, bảng ảnh, hình TikZ; cách Gộp kiểm tra lại, hình nào thiếu thì đặt vào cuối mục cùng tên, không khớp thì để ở cuối bài và báo số hình; Thay hẳn hỏi lại khi trang đang có hình"]],
     ["252", "30/12/2026", ["ADMIN: khung sửa trang lý thuyết có nút 📥 Dán bản NotebookLM: thay cả bài, hoặc gộp với bản đang có (giữ hình TikZ, ảnh và các mục bản mới không có), hoặc nhờ AI gộp; xem trước rồi mới lưu"]],
     ["251", "30/12/2026", ["Trang lý thuyết: định nghĩa, định luật, kết luận chép từ SGK hiện trong khung vàng như sách; khung Luyện tập, Hoạt động hiện rõ; gợi ý trả lời của hoạt động, luyện tập nằm trong nút 💡 Gợi ý trả lời bấm để mở; công thức đánh số không còn lỗi \\label", "ADMIN: dán hoặc gửi tài liệu lý thuyết vào Trợ lý soạn đề, nút Chuẩn hóa bằng Gemini: AI giữ nguyên các mục, khung hoạt động, luyện tập, em đã học… thay vì biến thành câu hỏi; có nút Dùng nguyên đoạn để đưa thẳng vào bài không qua AI", "ADMIN: trang lý thuyết và khung sửa tệp lt.tex có nút 📒 Prompt NotebookLM, tạo sẵn lệnh soạn lại lý thuyết bài đang mở từ SGK, chép sẵn để dán"]],
@@ -488,7 +489,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=65"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=66"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
