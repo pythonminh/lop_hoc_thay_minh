@@ -747,6 +747,7 @@ Trả về TOÀN BỘ bài đã gộp trong một khối \`\`\`latex … \`\`\`,
   async function ltApply(nw, mode, say) {
       const ta = document.getElementById("eTxt"), st = document.getElementById("eStat"); if (!ta) { say("Chưa mở trang lý thuyết nào."); return false; }
       if (!nw) { say("Chưa dán mã."); return false; }
+      if (LX.isPrompt(nw)) { say("⚠️ Đây là prompt của nút 📒 (đang nằm trong bộ nhớ chép), chưa phải kết quả NotebookLM. Thầy dán prompt vào NotebookLM, rồi chép câu trả lời của NotebookLM dán vào đây."); return false; }
       if (mode === "thay" && LX.figCount(ta.value) && !confirm(`Bản đang có ${LX.figCount(ta.value)} hình (ảnh, TikZ). Thay hẳn sẽ bỏ hết các hình này. Thầy nên chọn Gộp để giữ hình. Vẫn thay hẳn?`)) return false;
       if (!LX.isTheory(nw) && !confirm("Đoạn dán không giống tài liệu lý thuyết (không thấy mục, khung hoạt động, dl…). Vẫn đưa vào?")) return false;
       let text, msg; const old = ta.value;

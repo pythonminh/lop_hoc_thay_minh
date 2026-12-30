@@ -363,8 +363,12 @@
   /* ---------- trang lý thuyết: đưa bản soạn mới (NotebookLM…) vào trang đã có ----------
      mode "thay": thay cả bài (giữ dòng chú thích đầu tệp và \subsection đầu);
      mode "gop": mục mới thay mục cùng tên, mục cũ không có trong bản mới giữ lại đúng chỗ, hình cũ (TikZ, ảnh) đặt vào chỗ (Xem Hình … SGK) hoặc cuối mục khi mục mới chưa có hình. */
+  // đoạn dán là chính prompt 📒 (chưa qua NotebookLM)
+  const isPrompt = t => /TRANG HIỆN CÓ TRÊN WEB|Dựa CHỈ vào nguồn SGK|^\s*Quy tắc:\s*$/m.test(t);
   function tidyTex(t) {
-    t = clean(t).replace(/^\s*```[a-z]*[ \t]*\n?/i, "").replace(/\n?```\s*$/, "");
+    t = clean(t); const fs = [...t.matchAll(/(`{3,})[ \t]*(?:latex|tex)?[ \t]*\n([\s\S]*?)\n[ \t]*\1/gi)].map(m => m[2]); // NotebookLM hay bọc mã trong ``` kèm lời giải thích: lấy khối mã dài nhất
+    if (fs.length && t.replace(/(`{3,})[\s\S]*?\1/g, "").trim()) t = fs.sort((x, y) => y.length - x.length)[0];
+    t = t.replace(/^\s*`{3,}[a-z]*[ \t]*\n?/i, "").replace(/\n?`{3,}\s*$/, "");
     const b = /\\begin\{document\}([\s\S]*?)(?:\\end\{document\}|$)/.exec(t); if (b) t = b[1];
     return t.replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim() + "\n";
   }
@@ -420,5 +424,5 @@
     const r = ltKeepFigs(oldT, text); info.rest = r.rest; text = r.text; info.outFigs = figCount(text);
     return { text, info };
   }
-  global.LX = { parseDoc, parseQuestion, render, stripComments, esc, clean, isTheory, tidyTex, ltMerge, ltKeepFigs, figCount };
+  global.LX = { parseDoc, parseQuestion, render, stripComments, esc, clean, isTheory, isPrompt, tidyTex, ltMerge, ltKeepFigs, figCount };
 })(window);
