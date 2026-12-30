@@ -1,6 +1,7 @@
 /* Phòng chiếu trực tiếp “Lớp Học Thầy Minh” — Cloudflare Worker + Durable Object (WebSocket ngủ đông, hợp gói miễn phí).
    Máy chủ chỉ chuyển tiếp: câu đang chiếu, quyền xem, câu trả lời. Không có mật khẩu, không đụng dữ liệu VIP; phòng tự xóa sau 8 giờ. */
 import { DurableObject } from "cloudflare:workers";
+import { battleFetch, battleAlarm, historyFetch, readHistory } from "./battle.mjs";
 
 const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", LIFE = 8 * 3600e3, MAXS = 200;
 const rnd = (n, a) => [...crypto.getRandomValues(new Uint8Array(n))].map(x => a[x % a.length]).join("");
@@ -14,6 +15,20 @@ export default {
     if (!okOrigin(req, env)) return J({ error: "Trang này không được phép." }, 403, {});
     const cors = { "Access-Control-Allow-Origin": o, "Vary": "Origin", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+    // Đấu đội: namespace riêng trong cùng Durable Object, không thay đổi phòng chiếu.
+    const battleReply = res => new Response(res.body,{status:res.status,headers:{...Object.fromEntries(res.headers),...cors}});
+    if(u.pathname==="/battle/history"&&req.method==="POST")return battleReply(await readHistory(req,env));
+    if(u.pathname==="/battle/new"&&req.method==="POST"){
+      const raw=await req.text();if(raw.length>200000)return J({error:"Dữ liệu quá lớn."},413,cors);
+      for(let i=0;i<5;i++){
+        const code=rnd(6,ABC), stub=env.ROOM.get(env.ROOM.idFromName("battle:"+code));
+        const res=await stub.fetch("https://internal/battle/"+code+"/create",{method:"POST",headers:{"Content-Type":"application/json"},body:raw});
+        if(res.status!==409)return battleReply(res);
+      }
+      return J({error:"Chưa tạo được phòng."},503,cors);
+    }
+    const bm=/^\/battle\/([A-Z0-9]{6})\/(state|join|leave|ready|start|answer)$/.exec(u.pathname);
+    if(bm&&req.method==="POST"){const stub=env.ROOM.get(env.ROOM.idFromName("battle:"+bm[1]));return battleReply(await stub.fetch(req));}
     if (u.pathname === "/new" && req.method === "POST") {
       const st = clean(await req.json().catch(() => ({})));
       if (!st.f || !st.q) return J({ error: "Thiếu đề hoặc danh sách câu." }, 400, cors);
@@ -38,17 +53,20 @@ function clean(p) {
 }
 
 export class Room extends DurableObject {
-  constructor(ctx, env) { super(ctx, env); ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong")); }
+  constructor(ctx, env) { super(ctx, env); this.battleEnv=env; ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong")); }
   async open(key, st) {
     if (await this.ctx.storage.get("key")) return false;
     await this.ctx.storage.put({ key, st: { c: 0, k: 1, a: 0, s: 0, l: 0, g: 0, e: 0, t: "", ...st, x: st.c || 0 } });
     await this.ctx.storage.setAlarm(Date.now() + LIFE); return true;
   }
-  async alarm() { for (const w of this.ctx.getWebSockets()) try { w.close(4404, "het gio"); } catch {} await this.ctx.storage.deleteAll(); }
+  async alarm() { if(await battleAlarm(this.ctx,this.battleEnv))return; for (const w of this.ctx.getWebSockets()) try { w.close(4404, "het gio"); } catch {} await this.ctx.storage.deleteAll(); }
   tell(tag, d, but) { const s = JSON.stringify(d); for (const w of this.ctx.getWebSockets(tag)) if (w !== but) try { w.send(s); } catch {} }
   count(but) { return new Set(this.ctx.getWebSockets("s").filter(w => w !== but).map(w => w.deserializeAttachment()?.s)).size; }
   spots(but) { const m = {}; for (const w of this.ctx.getWebSockets("s")) if (w !== but) { const a = w.deserializeAttachment() || {}; m[a.s] = a.i ?? -1; } return m; } // học sinh đang có mặt → câu đang xem
   async fetch(req) {
+    const path=new URL(req.url).pathname;
+    if(path.startsWith("/battle/"))return battleFetch(this.ctx,this.battleEnv,req);
+    if(path.startsWith("/battle-history/"))return historyFetch(this.ctx,req);
     const u = new URL(req.url), pair = new WebSocketPair(), [cl, sv] = Object.values(pair), key = await this.ctx.storage.get("key");
     const end = (c, r) => { sv.accept(); sv.close(c, r); return new Response(null, { status: 101, webSocket: cl }); };
     if (!key) return end(4404, "khong co phong");
