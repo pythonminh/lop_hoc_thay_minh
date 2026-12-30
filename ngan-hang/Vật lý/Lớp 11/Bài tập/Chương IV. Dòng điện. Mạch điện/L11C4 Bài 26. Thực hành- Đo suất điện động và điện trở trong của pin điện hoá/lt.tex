@@ -3,59 +3,162 @@
 % Chương: Chương IV. Dòng điện. Mạch điện
 % Bài: L11C4 Bài 26. Thực hành- Đo suất điện động và điện trở trong của pin điện hoá
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+% Nguồn: SGK Vật lí 11 Kết nối tri thức (soạn lại theo SGK, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
-\subsubsection{1. Cơ sở của phép đo}
-\begin{kienthuc}
-Khi pin phát dòng điện $I$, hiệu điện thế giữa hai cực của pin là
-\[U=\mathcal E-Ir.\]
-Đại lượng $Ir$ là \textbf{độ giảm thế} trên điện trở trong. Vì $\mathcal E$ và $r$ không đổi nên $U$ là hàm bậc nhất của $I$. Đo nhiều cặp $(I;\ U)$ ta tìm được $\mathcal E$ và $r$.
-\end{kienthuc}
+
+\begin{hoatdong}{Khởi động}
+Pin điện hoá khi sử dụng sau khoảng thời gian thì suất điện động và điện trở trong thay đổi và đến một mức nào đó sẽ cần thay pin mới. Làm thế nào đo được suất điện động và điện trở trong của pin điện hoá bằng dụng cụ thí nghiệm?
+\par
+\loigiai{
+Mắc pin với biến trở, điện trở bảo vệ, khoá K và ampe kế thành mạch kín, mắc vôn kế vào hai cực của pin. Thay đổi giá trị biến trở, đo nhiều cặp giá trị $(I;\ U)$. Vì $U=\mathcal{E}-Ir$ nên đồ thị $U$ theo $I$ là đường thẳng: kéo dài đồ thị cắt trục tung ($I=0$) tại giá trị bằng suất điện động $\mathcal{E}$; độ dốc của đồ thị cho điện trở trong $r$.
+}
+\end{hoatdong}
+
+\subsubsection{Dụng cụ thí nghiệm}
+\begin{itemize}
+\item Hai pin điện hoá loại $1{,}5\ \mathrm{V}$ (một pin cũ đã sử dụng gần hết điện, một pin mới chưa sử dụng) (1).
+\item Một biến trở $100\ \mathrm{\Omega}$ (2).
+\item Hai đồng hồ đo điện đa năng hiện số (3).
+\item Dây nối (4).
+\item Công tắc điện K (5).
+\item Điện trở bảo vệ $R_0$ (6).
+\item Bảng lắp mạch điện (7).
+\end{itemize}
+(Xem Hình 26.1 SGK.)
+
+\subsubsection{Thiết kế phương án thí nghiệm}
 \begin{chuy}
-Khi mạch hở, $I\approx0$ nên vôn kế chỉ $U\approx\mathcal E$. Khi mạch kín, $U<\mathcal E$: đó là hiện tượng sụt thế.
+Cơ sở của phép đo: khi pin phát dòng điện $I$, hiệu điện thế giữa hai cực của pin là
+\[U=\mathcal{E}-Ir.\]
+Vì $\mathcal{E}$ và $r$ không đổi nên $U$ là hàm bậc nhất của $I$. Đo nhiều cặp $(I;\ U)$ ta tìm được $\mathcal{E}$ và $r$. Khi mạch hở, $I\approx0$ nên vôn kế chỉ $U\approx\mathcal{E}$; khi mạch kín, $U<\mathcal{E}$.
 \end{chuy}
-\subsubsection{2. Dụng cụ và mạch điện}
-\begin{kienthuc}
-\begin{center}
-\begin{tabular}{|c|c|c|}
-\hline
-Dụng cụ & Cách mắc & Vai trò \\ \hline
-Pin điện hoá & Nguồn của mạch & Đối tượng cần đo $\mathcal E$, $r$ \\ \hline
-Ampe kế & Nối tiếp & Đo $I$ \\ \hline
-Vôn kế & Song song với hai cực pin & Đo $U$ \\ \hline
-Biến trở & Nối tiếp & Thay đổi $I$ \\ \hline
-Khoá K & Nối tiếp & Đóng, ngắt mạch \\ \hline
-\end{tabular}
-\end{center}
-Có thể dùng hai đồng hồ đa năng hiện số thay cho ampe kế và vôn kế.
-\end{kienthuc}
-\subsubsection{3. Các bước tiến hành}
-\begin{kienthuc}
+
+\begin{hoatdong}{Hoạt động trang 111}
+Hãy trả lời các câu hỏi sau:
 \begin{enumerate}
-\item Mắc mạch khi khoá K mở, chỉnh biến trở đến giá trị lớn nhất, chọn đúng chế độ một chiều và thang đo.
-\item Đóng K, đọc đồng thời $I$ và $U$, rồi ngắt K ngay.
-\item Giảm dần biến trở, lặp lại để có ít nhất năm cặp số liệu.
-\item Vẽ đồ thị $U$ theo $I$ (có thể dùng bảng tính), xác định $\mathcal E$ và $r$.
+\item Có thể sử dụng đồng hồ đo điện đa năng để đo trực tiếp suất điện động của nguồn điện và điện trở trong của nguồn không? Tại sao?
+\item Để xác định suất điện động và điện trở trong của pin cần đo các đại lượng nào?
+\item Thiết kế phương án thí nghiệm để đo suất điện động và điện trở trong của pin điện hoá.
 \end{enumerate}
-\end{kienthuc}
+\par
+\loigiai{
+\begin{enumerate}
+\item Không đo trực tiếp chính xác được. Khi mắc đồng hồ (chế độ vôn kế) vào hai cực pin, vẫn có dòng điện nhỏ chạy qua đồng hồ nên số chỉ $U=\mathcal{E}-Ir$ chỉ gần bằng $\mathcal{E}$. Điện trở trong không đo được bằng thang đo điện trở (ôm kế) vì ôm kế dùng nguồn riêng bên trong, còn pin đang có suất điện động sẽ làm sai kết quả và có thể làm hỏng đồng hồ.
+\item Cần đo hiệu điện thế $U$ giữa hai cực của pin và cường độ dòng điện $I$ chạy qua pin ứng với nhiều giá trị khác nhau của điện trở mạch ngoài.
+\item Mắc mạch như Hình 26.2 (Xem Hình 26.2 SGK): pin nối tiếp với khoá K, ampe kế, biến trở $R$ và điện trở bảo vệ $R_0$; vôn kế mắc vào hai cực của pin. Thay đổi giá trị $R$, mỗi lần đọc $U$ và $I$. Vẽ đồ thị $U=f(I)$; kéo dài đồ thị cắt trục tung tại $U_0=\mathcal{E}$; chọn hai điểm M, N trên đồ thị để tính $r=\dfrac{U_M-U_N}{I_N-I_M}$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsubsection{Tiến hành thí nghiệm}
+
+\paragraph{Tiến hành thí nghiệm với nguồn điện là một pin cũ}
+\begin{enumerate}
+\item Bố trí thí nghiệm như Hình 26.2 (Xem Hình 26.2 SGK).
+\item Điều chỉnh biến trở đến giá trị $100\ \mathrm{\Omega}$.
+\item Đóng khoá K, bật đồng hồ đo hiệu điện thế và cường độ dòng điện.
+\item Ghi giá trị hiệu điện thế $U$ và cường độ dòng điện $I$ vào mẫu Bảng 26.1. Ngắt khóa K.
+\item Lặp lại 4 lần các bước 2, 3, 4 với giá trị $R$ giảm dần.
+\item Đánh dấu các điểm thực nghiệm lên hệ trục tọa độ và vẽ đường thẳng đi gần nhất các điểm thực nghiệm (tham khảo Hình 26.3).
+\item Kéo dài đường đồ thị cắt trục tung tại $U_0$ (tham khảo Hình 26.3).
+\item Xác định suất điện động $\mathcal{E}$ của pin là giá trị $U_0$.
+\item Chọn hai điểm M, N trên đồ thị xác định các giá trị $U$, $I$ tương ứng và xác định điện trở trong theo công thức:
+\[r=\dfrac{U_M-U_N}{I_N-I_M}\]
+\item Ước lượng sai số bằng đồ thị.
+\end{enumerate}
+
+\paragraph{Tiến hành thí nghiệm với nguồn điện là một pin mới}
+\begin{enumerate}
+\item Thay nguồn điện bằng pin mới.
+\item Lặp lại các bước thí nghiệm như thí nghiệm với pin cũ, và ghi số liệu vào Bảng 26.2, vẽ đồ thị $U=f(I)$ và xác định suất điện động, điện trở trong của pin.
+\end{enumerate}
+
 \begin{chuy}
 Không nối tắt hai cực của pin. Không để K đóng lâu vì pin nóng lên và hao nhanh.
 \end{chuy}
-\subsubsection{4. Xử lí số liệu}
-\begin{kienthuc}
-Đồ thị $U$ theo $I$ là đoạn thẳng dốc xuống:
-\begin{itemize}
-\item kéo dài cắt trục $U$ tại $U=\mathcal E$;
-\item độ lớn hệ số góc bằng $r=\dfrac{U_1-U_2}{I_2-I_1}$.
-\end{itemize}
-Ghi kết quả: $\mathcal E=\overline{\mathcal E}\pm\Delta\mathcal E$, $r=\overline r\pm\Delta r$.
-\end{kienthuc}
-\begin{vidumau}
-\textbf{Ví dụ 1.} Đồ thị $U$ theo $I$ đi qua hai điểm $(0{,}20\ \mathrm{A};\ 1{,}42\ \mathrm{V})$ và $(0{,}50\ \mathrm{A};\ 1{,}30\ \mathrm{V})$. Tìm $\mathcal E$ và $r$.
 
-\textit{Lời giải.} $r=\dfrac{1{,}42-1{,}30}{0{,}50-0{,}20}=0{,}40\ \mathrm{\Omega}$; $\mathcal E=1{,}42+0{,}20\cdot0{,}40=1{,}50\ \mathrm{V}$.
+\subsubsection{Kết quả thí nghiệm}
+(Xem Hình 26.3 SGK: Đồ thị quan hệ $U$ và $I$ với pin mới.)
+
+\begin{center}
+Bảng 26.1. Kết quả đo với pin cũ
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+Số thứ tự & $R\ (\mathrm{\Omega})$ & $U\ (\mathrm{V})$ & $I\ (\mathrm{mA})$ \\ \hline
+1 & ? & ? & ? \\ \hline
+2 & ? & ? & ? \\ \hline
+3 & ? & ? & ? \\ \hline
+4 & ? & ? & ? \\ \hline
+5 & ? & ? & ? \\ \hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item $I=0\Rightarrow U_0=\mathcal{E}=\ldots$
+\item $r=\ldots\qquad\Delta r=\ldots$
+\end{itemize}
+
+\begin{center}
+Bảng 26.2. Kết quả đo với pin mới
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+Số thứ tự & $R\ (\mathrm{\Omega})$ & $U\ (\mathrm{V})$ & $I\ (\mathrm{mA})$ \\ \hline
+1 & ? & ? & ? \\ \hline
+2 & ? & ? & ? \\ \hline
+3 & ? & ? & ? \\ \hline
+4 & ? & ? & ? \\ \hline
+5 & ? & ? & ? \\ \hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item $I=0\Rightarrow U_0=\mathcal{E}=\ldots$
+\item $r=\ldots\qquad\Delta r=\ldots$
+\end{itemize}
+
+\begin{vidumau}
+Ví dụ 1. Đồ thị $U$ theo $I$ đi qua hai điểm $(0{,}20\ \mathrm{A};\ 1{,}42\ \mathrm{V})$ và $(0{,}50\ \mathrm{A};\ 1{,}30\ \mathrm{V})$. Tìm $\mathcal{E}$ và $r$.
+
+\textit{Lời giải.} $r=\dfrac{1{,}42-1{,}30}{0{,}50-0{,}20}=0{,}40\ \mathrm{\Omega}$; $\mathcal{E}=U+Ir=1{,}42+0{,}20\cdot0{,}40=1{,}50\ \mathrm{V}$.
 \end{vidumau}
+
+\begin{hoatdong}{Hoạt động trang 113}
+Nhận xét và đánh giá kết quả thí nghiệm
+\begin{enumerate}
+\item Nhận xét về dạng đồ thị và mối quan hệ $U$ và $I$ đối với pin cũ và pin mới.
+\item Em có thể đề xuất một phương án thí nghiệm khác để có thể đo suất điện động và điện trở.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Với cả pin cũ và pin mới, đồ thị $U=f(I)$ là đường thẳng dốc xuống: $U$ giảm tuyến tính khi $I$ tăng, phù hợp với $U=\mathcal{E}-Ir$. Đồ thị của pin cũ dốc hơn (điện trở trong $r$ lớn hơn) và thường cắt trục tung ở giá trị thấp hơn (suất điện động nhỏ hơn) so với pin mới.
+\item Có thể dùng một ampe kế và hai điện trở đã biết giá trị $R_1$, $R_2$ (mắc lần lượt vào mạch, kể cả $R_0$ và điện trở ampe kế nếu đáng kể): đo $I_1$, $I_2$ rồi giải hệ
+\[\mathcal{E}=I_1(R_1+r),\qquad\mathcal{E}=I_2(R_2+r)\]
+\[\Rightarrow r=\dfrac{I_2R_2-I_1R_1}{I_1-I_2},\qquad\mathcal{E}=I_1(R_1+r).\]
+Hoặc dùng một vôn kế và hai điện trở đã biết: đo $U_1$, $U_2$ rồi giải hệ $\mathcal{E}=U_1+\dfrac{U_1}{R_1}r$, $\mathcal{E}=U_2+\dfrac{U_2}{R_2}r$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Xác định suất điện động và điện trở trong của một pin hoặc ac quy bằng dụng cụ thí nghiệm.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Giải thích tại sao trong khi tiến hành thí nghiệm không nên đóng mạch điện trong thời gian dài.
+\end{itemize}
+\end{emcothe}
+
+\begin{emcobiet}
+\begin{itemize}
+\item Pin lithium-ion là loại pin được dùng phổ biến trong điện thoại di động, máy tính xách tay, xe máy điện, ô tô điện, thậm chí trong tàu ngầm sử dụng động cơ điện. Pin lithium-ion có khối lượng nhẹ, khả năng lưu trữ điện năng lớn, sạc điện nhanh và sạc được nhiều lần.
+\item Công nghệ xe điện đang được phát triển tại Việt Nam, phần lớn năng lượng điện sử dụng pin lithium-ion. Mỗi pin có suất điện động khoảng $3{,}2\ \mathrm{V}$ được ghép thành bộ pin có suất điện động $48\ \mathrm{V}$, $60\ \mathrm{V}$, $72\ \mathrm{V}$ hoặc cao hơn để sử dụng trong các loại xe khác nhau.
+\end{itemize}
+\end{emcobiet}
 
 \subsubsection{Đối chiếu sách giáo khoa và câu luyện tập}
 \begin{chuy}

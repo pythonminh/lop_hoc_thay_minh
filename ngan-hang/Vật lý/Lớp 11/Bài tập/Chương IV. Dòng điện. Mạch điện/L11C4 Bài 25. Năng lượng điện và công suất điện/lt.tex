@@ -3,60 +3,234 @@
 % Chương: Chương IV. Dòng điện. Mạch điện
 % Bài: L11C4 Bài 25. Năng lượng điện và công suất điện
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: SGK Vật lí 11 Kết nối tri thức (soạn lại theo SGK, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Năng lượng điện}
+\begin{hoatdong}{Khởi động}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+Bộ CS & Chỉ số mới & Chỉ số cũ & HS nhân & ĐN tiêu thụ & Đơn giá & Thành tiền \\ \hline
+KT & 8\,429 & 8\,157 & 1 & 272 &  &  \\ \hline
+ &  &  &  & 50 & 1\,549 & 77\,450 \\
+ &  &  &  & 50 & 1\,600 & 80\,000 \\
+ &  &  &  & 100 & 1\,858 & 185\,800 \\
+ &  &  &  & 72 & 2\,340 & 168\,480 \\ \hline
+\multicolumn{4}{|l|}{Cộng} & 272 &  & 511\,730 \\ \hline
+\multicolumn{4}{|l|}{Thuế suất GTGT: 10\%} & \multicolumn{2}{l|}{Thuế GTGT} & 51\,173 \\ \hline
+\multicolumn{6}{|l|}{Tổng cộng tiền thanh toán} & 562\,903 \\ \hline
+\multicolumn{7}{|l|}{Số tiền viết bằng chữ: Năm trăm sáu mươi hai nghìn chín trăm linh ba đồng} \\ \hline
+\end{tabular}
+\end{center}
+Bảng bên ghi một số nội dung trong Hoá đơn tiền điện giá trị gia tăng (GTGT) của Công ty điện lực. Em hãy cho biết ý nghĩa của các số liệu trong bảng.
+\par
+\loigiai{
+\begin{itemize}
+\item Chỉ số mới $8\,429$ và chỉ số cũ $8\,157$ là số chỉ của công tơ điện (đơn vị $\mathrm{kW\cdot h}$) ở cuối và đầu kì; hệ số nhân (HS nhân) bằng $1$.
+\item Điện năng tiêu thụ trong kì: $8\,429-8\,157=272\ \mathrm{kW\cdot h}$ (272 số điện).
+\item Tiền điện tính lũy tiến theo bậc: $50\ \mathrm{kW\cdot h}$ đầu giá $1\,549$ đồng/$\mathrm{kW\cdot h}$ thành $77\,450$ đồng; $50\ \mathrm{kW\cdot h}$ tiếp theo giá $1\,600$ đồng thành $80\,000$ đồng; $100\ \mathrm{kW\cdot h}$ tiếp theo giá $1\,858$ đồng thành $185\,800$ đồng; $72\ \mathrm{kW\cdot h}$ còn lại giá $2\,340$ đồng thành $168\,480$ đồng.
+\item Cộng tiền điện: $511\,730$ đồng; thuế GTGT $10\%$: $51\,173$ đồng; tổng tiền phải thanh toán: $511\,730+51\,173=562\,903$ đồng.
+\end{itemize}
+}
+\end{hoatdong}
 
-\begin{kienthuc}
-Năng lượng điện mà đoạn mạch tiêu thụ bằng công của lực điện khi dịch chuyển các điện tích:
-\[A=qU=UIt.\]
-Đơn vị: jun ($\mathrm{J}$). Trong đời sống dùng $1\ \mathrm{kWh}=3{,}6\cdot10^6\ \mathrm{J}$ (một "số điện").
-\end{kienthuc}
+\subsubsection{Năng lượng điện}
+\begin{itemize}
+\item Khi đặt hiệu điện thế $U$ vào hai đầu của một mạch tiêu thụ điện, dưới tác dụng của lực điện, các điện tích tự do trong mạch điện chuyển dời có hướng tạo ra dòng điện. Ta đã biết công của lực điện trong trường hợp này được tính bằng công thức: $A=qU$.
+\item Nếu $t$ là thời gian dòng điện chạy trong mạch thì cường độ dòng điện là $I=\dfrac{q}{t}$, thì công của lực điện là:
+\end{itemize}
+\begin{dl}
+\[A=UIt\qquad(25.1)\]
+Ở đây $A$ là số đo năng lượng điện mà đoạn mạch nhận được (tiêu thụ) từ nguồn điện và được gọi là \textit{năng lượng điện tiêu thụ} của đoạn mạch. Do đó:
 
-\subsubsection{2. Công suất điện}
+\textit{Năng lượng điện tiêu thụ của đoạn mạch bằng công của lực điện thực hiện khi di chuyển các điện tích.}
+\[W=A=UIt\qquad(25.2)\]
+Đơn vị của năng lượng điện tiêu thụ là jun, kí hiệu là J.
+\end{dl}
+\begin{itemize}
+\item Dòng điện chạy trong đoạn mạch gây ra các tác dụng khác nhau và khi đó có sự chuyển hoá năng lượng điện tiêu thụ của đoạn mạch thành các dạng năng lượng khác (Xem Hình 25.1 SGK).
+\end{itemize}
 
-\begin{kienthuc}
-\textbf{Công suất tiêu thụ năng lượng điện} của đoạn mạch là năng lượng điện tiêu thụ trong một đơn vị thời gian:
-\[\mathcal P=\dfrac At=UI.\]
-Đơn vị: oát ($\mathrm{W}$).
-\end{kienthuc}
-
-\begin{kienthuc}
-Đoạn mạch chỉ toả nhiệt (điện trở thuần): nhiệt lượng $Q=RI^2t$, công suất toả nhiệt $\mathcal P=RI^2=\dfrac{U^2}{R}$.
-\end{kienthuc}
-
-\subsubsection{3. Năng lượng và công suất của nguồn điện}
-
-\begin{kienthuc}
-\[A_{ng}=\mathcal EIt,\qquad\mathcal P_{ng}=\mathcal EI.\]
-Hiệu suất của nguồn: $H=\dfrac{U}{\mathcal E}=\dfrac{R}{R+r}$ (mạch ngoài là điện trở $R$).
-\end{kienthuc}
+\begin{hoatdong}{Câu hỏi trang 107}
+\begin{enumerate}
+\item Năng lượng điện tiêu thụ trong dụng cụ, thiết bị dùng điện ở Hình 25.1 chuyển hoá thành dạng năng lượng nào là nhiều nhất?
+\item Hãy chứng minh rằng, nếu đoạn mạch chỉ có điện trở $R$ (đoạn mạch thuần điện trở) thì nhiệt lượng đoạn mạch toả ra khi có dòng điện chạy qua được tính bằng công thức:
+\[Q=I^2Rt=\dfrac{U^2}{R}t\qquad(25.3)\]
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Xe đạp điện: chủ yếu chuyển hoá thành cơ năng (động năng của xe). Ấm đun nước: nhiệt năng. Bóng đèn sợi đốt: phần lớn thành nhiệt năng, chỉ một phần nhỏ thành năng lượng ánh sáng. Bóng đèn LED: chủ yếu thành năng lượng ánh sáng.
+\item Với đoạn mạch thuần điện trở, toàn bộ năng lượng điện tiêu thụ chuyển hoá thành nhiệt năng nên $Q=A=UIt$. Theo định luật Ôm $U=IR$, $I=\dfrac{U}{R}$, do đó
+\[Q=(IR)It=I^2Rt=U\cdot\dfrac{U}{R}\cdot t=\dfrac{U^2}{R}t.\]
+\end{enumerate}
+}
+\end{hoatdong}
 
 \begin{chuy}
-Số ghi trên thiết bị, ví dụ $220\ \mathrm{V}$ – $100\ \mathrm{W}$, là hiệu điện thế định mức và công suất định mức. Dùng đúng $220\ \mathrm{V}$ thì thiết bị tiêu thụ đúng $100\ \mathrm{W}$. Dùng điện áp thấp hơn, công suất giảm; cao hơn, thiết bị dễ hỏng.
+Ngoài đơn vị Jun, người ta còn dùng đơn vị kilôoát giờ ($\mathrm{kW\cdot h}$) để đo năng lượng điện tiêu thụ. $1\ \mathrm{kW\cdot h}=3{,}6\cdot10^3\ \mathrm{kJ}$.
+\end{chuy}
+
+\subsubsection{Công suất điện}
+\begin{dl}
+Công suất tiêu thụ năng lượng điện (gọi tắt là công suất điện) của một đoạn mạch là năng lượng điện mà mạch tiêu thụ trong một đơn vị thời gian:
+\[\mathcal{P}=\dfrac{U^2}{R}=UI\qquad(25.4)\]
+Đơn vị của công suất điện là Oát, kí hiệu là W.
+\end{dl}
+
+\begin{hoatdong}{Câu hỏi trang 107}
+Hãy chứng minh rằng $1\ \mathrm{kW\cdot h}=3{,}6\cdot10^3\ \mathrm{kJ}$.
+\par
+\loigiai{
+$1\ \mathrm{kW\cdot h}$ là năng lượng điện tiêu thụ bởi thiết bị có công suất $1\ \mathrm{kW}=1\,000\ \mathrm{W}$ hoạt động trong $1\ \mathrm{h}=3\,600\ \mathrm{s}$:
+\[1\ \mathrm{kW\cdot h}=1\,000\ \mathrm{W}\cdot3\,600\ \mathrm{s}=3{,}6\cdot10^6\ \mathrm{J}=3{,}6\cdot10^3\ \mathrm{kJ}.\]
+}
+\end{hoatdong}
+
+\begin{center}
+Bảng 25.1. Công suất điện của một số thiết bị dùng điện
+
+\begin{tabular}{|l|c|l|c|}
+\hline
+Thiết bị & Công suất điện & Thiết bị & Công suất điện \\ \hline
+Đèn tuýp LED $1{,}2\ \mathrm{m}$ & $25\ \mathrm{W}$ & Tủ lạnh & $100\ \mathrm{W}$ \\ \hline
+Bóng đèn huỳnh quang $1{,}2\ \mathrm{m}$ & $36\ \mathrm{W}$ & Máy giặt & $470\ \mathrm{W}$ \\ \hline
+Bóng đèn sợi đốt & $40\ \mathrm{W}$ & Nồi cơm điện & $600\ \mathrm{W}$ \\ \hline
+Quạt cây & $55\ \mathrm{W}$ & Bàn là & $1\,000\ \mathrm{W}$ \\ \hline
+Tivi LED 32 inches & $69\ \mathrm{W}$ & Điều hòa 9\,000 BTU & $2\,638\ \mathrm{W}$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{chuy}
+Năng lượng và công suất của nguồn điện (hệ quả của công thức $A=q\mathcal{E}$ ở Bài 24):
+\[A_{ng}=\mathcal{E}It,\qquad\mathcal{P}_{ng}=\mathcal{E}I.\]
+Hiệu suất của nguồn: $H=\dfrac{U}{\mathcal{E}}=\dfrac{R}{R+r}$ (mạch ngoài là điện trở $R$).
 \end{chuy}
 
 \begin{vidumau}
-\textbf{Ví dụ 1.} Một máy lạnh công suất trung bình $800\ \mathrm{W}$ chạy $6{,}0\ \mathrm{h}$ mỗi ngày. Tính điện năng tiêu thụ trong $30$ ngày và số tiền phải trả nếu giá điện là $2\,500$ đồng mỗi $\ \mathrm{kWh}$.
+Ví dụ 1. Một máy lạnh công suất trung bình $800\ \mathrm{W}$ chạy $6{,}0\ \mathrm{h}$ mỗi ngày. Tính điện năng tiêu thụ trong $30$ ngày và số tiền phải trả nếu giá điện là $2\,500$ đồng mỗi $\mathrm{kW\cdot h}$.
 
-\textit{Lời giải.} $A=0{,}80\cdot6{,}0\cdot30=144\ \mathrm{kWh}$. Số tiền: $144\cdot2\,500=360\,000$ đồng (giá điện lấy làm ví dụ).
+\textit{Lời giải.} $A=\mathcal{P}t=0{,}80\cdot6{,}0\cdot30=144\ \mathrm{kW\cdot h}$. Số tiền: $144\cdot2\,500=360\,000$ đồng (giá điện lấy làm ví dụ).
 \end{vidumau}
+
+\begin{hoatdong}{Hoạt động trang 108}
+\begin{enumerate}
+\item Trên hoá đơn GTGT (tiền điện) ở đầu bài học, tiền điện được tính lũy tiến (càng dùng điện nhiều thì đơn giá của $1\ \mathrm{kW\cdot h}$ điện càng tăng). Theo em, cách tính này nhằm những mục đích gì? Tại sao?
+\item Cho các thông tin về bóng đèn sợi đốt và bóng đèn LED cùng có độ sáng như sau:
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+ & Đèn sợi đốt & Đèn LED \\ \hline
+Giản đồ phân phối năng lượng & $220\ \mathrm{V}-100\ \mathrm{W}$ & $220\ \mathrm{V}-20\ \mathrm{W}$ \\
+ & Điện năng $100\ \mathrm{J}$ & Điện năng $100\ \mathrm{J}$ \\
+ & Ánh sáng nhìn thấy $5\ \mathrm{J}$ & Ánh sáng nhìn thấy $80\ \mathrm{J}$ \\
+ & Nhiệt năng $95\ \mathrm{J}$ & Nhiệt năng $20\ \mathrm{J}$ \\ \hline
+Thời gian hoạt động & $1\,000\ \mathrm{h}$ & $30\,000\ \mathrm{h}$ \\ \hline
+Giá tiền/bóng & $8\,000$ đồng & $48\,000$ đồng \\ \hline
+Giá tiền điện & \multicolumn{2}{c|}{$2\,000$ đồng/$\mathrm{kW\cdot h}$} \\ \hline
+\end{tabular}
+\end{center}
+(Xem hình giản đồ phân phối năng lượng SGK.)
+Giả sử trung bình mỗi bóng đèn sử dụng $5\ \mathrm{h}$/ngày, em hãy tính tiền điện phải trả cho từng bóng đèn mỗi tháng và trong $30\,000\ \mathrm{h}$, từ đó lập luận để so sánh về hiệu quả kinh tế khi sử dụng hai loại bóng trên.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Tính giá điện lũy tiến nhằm khuyến khích mọi người sử dụng điện tiết kiệm, hạn chế lãng phí (dùng càng nhiều thì đơn giá càng cao); giảm áp lực cho nguồn cung cấp điện, nhất là vào giờ cao điểm; đồng thời hộ dùng ít điện (thường là hộ có thu nhập thấp) được hưởng giá thấp, đảm bảo công bằng xã hội.
+\item Một tháng (30 ngày) mỗi bóng dùng $t=5\cdot30=150\ \mathrm{h}$.
+\begin{itemize}
+\item Đèn sợi đốt: $A=0{,}1\cdot150=15\ \mathrm{kW\cdot h}$, tiền điện $15\cdot2\,000=30\,000$ đồng/tháng.
+\item Đèn LED: $A=0{,}02\cdot150=3\ \mathrm{kW\cdot h}$, tiền điện $3\cdot2\,000=6\,000$ đồng/tháng.
+\item Trong $30\,000\ \mathrm{h}$: đèn sợi đốt tiêu thụ $0{,}1\cdot30\,000=3\,000\ \mathrm{kW\cdot h}$, tiền điện $6\,000\,000$ đồng, cần $\dfrac{30\,000}{1\,000}=30$ bóng, tiền bóng $30\cdot8\,000=240\,000$ đồng, tổng $6\,240\,000$ đồng.
+\item Đèn LED tiêu thụ $0{,}02\cdot30\,000=600\ \mathrm{kW\cdot h}$, tiền điện $1\,200\,000$ đồng, chỉ cần $1$ bóng giá $48\,000$ đồng, tổng $1\,248\,000$ đồng.
+\end{itemize}
+Dùng đèn LED tiết kiệm được $6\,240\,000-1\,248\,000=4\,992\,000$ đồng (chi phí chỉ bằng khoảng $\dfrac{1}{5}$). Tuy giá mua bóng LED cao hơn nhưng đèn LED tiêu thụ ít điện năng (phần lớn điện năng chuyển thành ánh sáng) và bền hơn nhiều, nên hiệu quả kinh tế cao hơn hẳn đèn sợi đốt.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsubsection{Bài tập về năng lượng điện và công suất điện}
+
+\paragraph{Bài tập ví dụ}
+\begin{hoatdong}{Ví dụ trang 109}
+Trên nhãn của một ấm điện có ghi $220\ \mathrm{V}-1\,000\ \mathrm{W}$. Sử dụng ấm điện này ở hiệu điện thế $200\ \mathrm{V}$ để đun sôi $2$ lít nước từ nhiệt độ $20\ ^\circ\mathrm{C}$. Tính thời gian đun nước. Biết hiệu suất của ấm là $90\%$, nhiệt dung riêng của nước là $4\,190\ \mathrm{J/kg\cdot K}$, coi điện trở của ấm điện không thay đổi so với khi hoạt động ở chế độ bình thường.
+\par
+\loigiai{
+Nhiệt lượng cần để đun sôi $2$ lít nước từ $20\ ^\circ\mathrm{C}$:
+\[Q=mc\Delta t=2\cdot4\,190\cdot(100-20)=670\,400\ \mathrm{J}\]
+Hiệu suất của ấm $H=90\%$ nên năng lượng điện tiêu thụ của ấm là:
+\[A=\dfrac{Q}{H}=\dfrac{670\,400}{0{,}9}\approx744\,889\ \mathrm{J}\]
+Điện trở của ấm điện
+\[R=\dfrac{U_{\text{đm}}^2}{\mathcal{P}_{\text{đm}}}=\dfrac{220^2}{1000}=48{,}4\ \mathrm{\Omega}\]
+Từ công thức $A=\dfrac{U^2}{R}\cdot t$, suy ra thời gian đun nước:
+\[t=\dfrac{AR}{U^2}=\dfrac{744\,889\cdot48{,}4}{200^2}\approx901\ \mathrm{s}.\]
+}
+\end{hoatdong}
+
+\paragraph{Bài tập}
+\begin{hoatdong}{Bài tập trang 109}
+\begin{enumerate}
+\item Trên nhãn của bóng đèn 1 có ghi $220\ \mathrm{V}-20\ \mathrm{W}$ và bóng đèn 2 có ghi $220\ \mathrm{V}-10\ \mathrm{W}$. Coi điện trở của mỗi bóng đèn không thay đổi.
+\begin{enumerate}
+\item Tính năng lượng điện tiêu thụ của mỗi bóng đèn khi sử dụng ở hiệu điện thế $200\ \mathrm{V}$ trong thời gian $2$ giờ.
+\item Tính tổng công suất điện tiêu thụ của cả hai bóng đèn trong những trường hợp sau:
+\begin{itemize}
+\item Mắc song song hai bóng đèn vào hiệu điện thế $220\ \mathrm{V}$.
+\item Mắc nối tiếp hai bóng đèn vào hiệu điện thế $220\ \mathrm{V}$.
+\end{itemize}
+\item Dùng cách mắc nào nêu trên để cả hai bóng đèn đều sáng bình thường? Tại sao?
+\end{enumerate}
+\item Thông thường, ở nước ta hiệu điện thế mạng điện trong các gia đình, trường học,... là $220\ \mathrm{V}$. Em hãy tìm hiểu về hiệu điện thế định mức, công suất định mức của mỗi thiết bị điện, cách mắc các thiết bị điện dùng trong lớp học của em và thời gian sử dụng trung bình của từng thiết bị mỗi tháng để làm các việc sau:
+\begin{enumerate}
+\item Vẽ lại sơ đồ mạch điện.
+\item Áp dụng giá điện trong Hoá đơn GTGT (tiền điện) ở đầu của bài học để dự tính tiền điện trung bình phải trả mỗi tháng cho lớp học.
+\item Hãy đề xuất phương án sử dụng tiết kiệm điện cho gia đình, lớp học.
+\end{enumerate}
+\end{enumerate}
+\par
+\loigiai{
+Bài 1. Điện trở các bóng: $R_1=\dfrac{U_{\text{đm}}^2}{\mathcal{P}_1}=\dfrac{220^2}{20}=2\,420\ \mathrm{\Omega}$; $R_2=\dfrac{220^2}{10}=4\,840\ \mathrm{\Omega}$.
+\begin{enumerate}
+\item Với $U=200\ \mathrm{V}$, $t=2\ \mathrm{h}=7\,200\ \mathrm{s}$:
+\[A_1=\dfrac{U^2}{R_1}t=\dfrac{200^2}{2\,420}\cdot7\,200\approx1{,}19\cdot10^5\ \mathrm{J}\ (\approx0{,}033\ \mathrm{kW\cdot h})\]
+\[A_2=\dfrac{U^2}{R_2}t=\dfrac{200^2}{4\,840}\cdot7\,200\approx5{,}95\cdot10^4\ \mathrm{J}\ (\approx0{,}017\ \mathrm{kW\cdot h})\]
+\item Mắc song song vào $220\ \mathrm{V}$: mỗi đèn có đúng hiệu điện thế định mức nên $\mathcal{P}=20+10=30\ \mathrm{W}$.
+
+Mắc nối tiếp vào $220\ \mathrm{V}$: $R=R_1+R_2=7\,260\ \mathrm{\Omega}$,
+\[\mathcal{P}=\dfrac{U^2}{R}=\dfrac{220^2}{7\,260}\approx6{,}67\ \mathrm{W}.\]
+\item Dùng cách mắc song song, vì khi đó hiệu điện thế mỗi đèn bằng $220\ \mathrm{V}$ đúng bằng hiệu điện thế định mức. Khi mắc nối tiếp, $I=\dfrac{220}{7\,260}\approx0{,}030\ \mathrm{A}$, $U_1=IR_1\approx73\ \mathrm{V}$, $U_2=IR_2\approx147\ \mathrm{V}$, đều nhỏ hơn $220\ \mathrm{V}$ nên hai đèn sáng yếu hơn bình thường.
+\end{enumerate}
+Bài 2. Bài tìm hiểu thực tế; gợi ý:
+\begin{enumerate}
+\item Các thiết bị trong lớp (đèn, quạt, ...) có hiệu điện thế định mức $220\ \mathrm{V}$ nên đều được mắc song song vào mạng điện, mỗi nhánh có công tắc riêng; mạch chính có cầu chì hoặc aptomat.
+\item Tính điện năng mỗi tháng $A=\sum\mathcal{P}_it_i$ rồi tính tiền theo bậc thang của hoá đơn và cộng thuế GTGT $10\%$. Ví dụ (số liệu giả định): lớp có $10$ đèn tuýp LED $25\ \mathrm{W}$ và $4$ quạt $55\ \mathrm{W}$, mỗi thiết bị dùng $120\ \mathrm{h}$/tháng: $A=(250+220)\cdot120=56\,400\ \mathrm{W\cdot h}=56{,}4\ \mathrm{kW\cdot h}$; tiền điện $50\cdot1\,549+6{,}4\cdot1\,600=87\,690$ đồng, cộng thuế $10\%$: $96\,459$ đồng.
+\item Tắt đèn, quạt khi ra khỏi phòng; tận dụng ánh sáng và gió tự nhiên; thay đèn sợi đốt, huỳnh quang bằng đèn LED; chọn thiết bị có nhãn tiết kiệm năng lượng; rút phích cắm thiết bị khi không dùng; không bật điều hoà ở nhiệt độ quá thấp.
+\end{enumerate}
+}
+\end{hoatdong}
 
 \begin{emdahoc}
 \begin{itemize}
-\item Năng lượng điện $A=UIt$, công suất $\mathcal P=UI$.
-\item Ý nghĩa số vôn, số oát ghi trên thiết bị điện.
+\item Năng lượng điện tiêu thụ của đoạn mạch được đo bằng công của lực điện thực hiện khi dịch chuyển các điện tích. Công thức tính công của lực điện $A=qU=UIt$. Đơn vị là Jun, kí hiệu là J.
+\item Đối với đoạn mạch thuần điện trở, nhiệt lượng đoạn mạch toả ra khi dòng điện chạy qua được tính bằng công thức: $Q=RI^2t$.
+\item Công suất tiêu thụ năng lượng điện của một đoạn mạch là năng lượng điện mà đoạn mạch tiêu thụ trong một đơn vị thời gian. Công thức tính: $\mathcal{P}=\dfrac{A}{t}=UI$. Đơn vị là Oát, kí hiệu là W.
 \end{itemize}
 \end{emdahoc}
 
 \begin{emcothe}
 \begin{itemize}
-\item Tính điện năng tiêu thụ và tiền điện của gia đình.
-\item Đề xuất cách dùng điện tiết kiệm, an toàn.
+\item Giải thích được nội dung ghi trong hoá đơn tiền điện và ý nghĩa của việc tính giá điện lũy tiến; lợi ích của việc thay đèn sợi đốt bằng đèn LED.
+\item Ước tính được số tiền điện trung bình mỗi tháng phải trả cho các dụng cụ và thiết bị điện dùng trong nhà và các biện pháp tiết kiệm năng lượng điện tiêu thụ.
 \end{itemize}
 \end{emcothe}
+
+\begin{emcobiet}
+\begin{itemize}
+\item Người ta đo năng lượng điện tiêu thụ bằng một thiết bị gọi là \textit{công tơ điện} (Xem Hình 25.2 SGK). Khi các dụng cụ, thiết bị tiêu thụ năng lượng điện hoạt động thì đĩa của công tơ quay, số chỉ của công tơ tăng dần. Đơn vị của chỉ số trên công tơ là $\mathrm{kW\cdot h}$. Trong đời sống người ta thường gọi $1\ \mathrm{kW\cdot h}$ là $1$ \textit{số điện}.
+\item Nếu trên dụng cụ hoặc thiết bị dùng điện ghi $220\ \mathrm{V}-100\ \mathrm{W}$, thì phải hiểu là chỉ khi nào dụng cụ hoặc thiết bị được dùng ở đúng hiệu điện thế $U=220\ \mathrm{V}$ (bằng với \textit{hiệu điện thế định mức}) thì công suất điện của nó mới bằng $100\ \mathrm{W}$. Công suất này được gọi là công suất định mức.
+\end{itemize}
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}

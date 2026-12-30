@@ -3,65 +3,367 @@
 % Chương: Chương IV. Dòng điện. Mạch điện
 % Bài: L11C4 Bài 23. Điện trở. Định luật Ohm
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: SGK Vật lí 11 Kết nối tri thức (soạn lại theo SGK, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Điện trở}
+\begin{hoatdong}{Khởi động}
+Các thiết bị điện thông thường mà chúng ta dùng hằng ngày đều có các điện trở. Vậy điện trở đặc trưng cho tính chất nào của vật dẫn và tại sao một vật dẫn lại có điện trở?
+\par
+\loigiai{Điện trở đặc trưng cho mức độ cản trở dòng điện của vật dẫn. Vật dẫn kim loại có điện trở vì sự mất trật tự của mạng tinh thể (do dao động nhiệt của các ion dương, do nguyên tử tạp chất) cản trở chuyển động có hướng của các electron tự do.}
+\end{hoatdong}
 
-\begin{kienthuc}
-\textbf{Điện trở} đặc trưng cho mức độ cản trở dòng điện của vật dẫn:
-\[R=\dfrac UI,\]
-đơn vị ôm ($\mathrm{\Omega}$). Dây dẫn đồng tính: $R=\rho\dfrac lS$ với $\rho$ là điện trở suất ($\mathrm{\Omega\cdot m}$).
-\end{kienthuc}
+\subsubsection{Điện trở}
 
-\subsubsection{2. Định luật Ohm}
+\paragraph{Thí nghiệm}
 
-\begin{kienthuc}
-Cường độ dòng điện chạy qua vật dẫn kim loại ở nhiệt độ không đổi tỉ lệ thuận với hiệu điện thế giữa hai đầu vật dẫn, tỉ lệ nghịch với điện trở:
-\[I=\dfrac UR.\]
-Đường đặc trưng vôn – ampe của vật dẫn kim loại ở nhiệt độ xác định là đoạn thẳng qua gốc toạ độ; đường càng dốc (trục đứng là $I$) thì điện trở càng nhỏ.
-\end{kienthuc}
+\begin{hoatdong}{Thí nghiệm trang 95}
+\begin{itemize}
+\item Chuẩn bị:
+\begin{itemize}
+\item 1 ampe kế.
+\item 1 vôn kế.
+\item 1 nguồn có thể điều chỉnh thay đổi được hiệu điện thế.
+\item Hai vật dẫn X và Y khác nhau.
+\item Dây nối.
+\item Khoá K.
+\end{itemize}
+\item Tiến hành:
+\begin{itemize}
+\item Mắc mạch điện như Hình vẽ 23.1. (Xem Hình 23.1 SGK)
+\item Đóng khoá K. Điều chỉnh hiệu điện thế của nguồn ta thu được các giá trị của cường độ dòng điện $I_1$ chạy qua vật dẫn X, ghi kết quả vào mẫu Bảng 23.1.
+\item Thay vật dẫn Y vào vị trí của vật dẫn X và lặp lại thí nghiệm, ta thu được các giá trị của cường độ dòng điện $I_2$ chạy qua vật dẫn Y, ghi kết quả vào mẫu Bảng 23.1.
+\end{itemize}
+\end{itemize}
+Bảng 23.1.
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & Vật dẫn X & Vật dẫn Y \\ \hline
+$U\ (\mathrm{V})$ & $I_1\ (\mathrm{mA})$ & $I_2\ (\mathrm{mA})$ \\ \hline
+? & ? & ? \\ \hline
+? & ? & ? \\ \hline
+? & ? & ? \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Hãy nhận xét về tỉ số $\dfrac{U}{I}$ đối với từng vật dẫn X và vật dẫn Y.
+\item Đối với hai vật dẫn X và vật dẫn Y thì tỉ số $\dfrac{U}{I}$ có khác nhau không?
+\item Nếu đặt cùng một hiệu điện thế vào hai đầu vật dẫn X và vật dẫn Y thì cường độ dòng điện chạy qua vật dẫn nào có giá trị nhỏ hơn?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Với mỗi vật dẫn, tỉ số $\dfrac{U}{I}$ có giá trị không đổi (là một hằng số).
+\item Tỉ số $\dfrac{U}{I}$ của vật dẫn X và vật dẫn Y khác nhau.
+\item Cùng hiệu điện thế $U$, vật dẫn nào có tỉ số $\dfrac{U}{I}$ lớn hơn thì cường độ dòng điện chạy qua nó nhỏ hơn (vì $I=\dfrac{U}{R}$).
+\end{enumerate}
+}
+\end{hoatdong}
 
+\paragraph{Định nghĩa điện trở}
+
+\begin{itemize}
+\item Từ kết quả tính tỉ số $\dfrac{U}{I}$ của thí nghiệm ở trên cho thấy, ứng với mỗi vật dẫn thì tỉ số $\dfrac{U}{I}$ là một hằng số.
+\item Kí hiệu hằng số trên là $R$, ta có:
+\[R=\dfrac{U}{I}\Rightarrow I=\dfrac{U}{R}\qquad(23.1)\]
+\item Biểu thức (23.1) cho thấy với cùng một hiệu điện thế, $R$ càng lớn thì cường độ dòng điện $I$ càng nhỏ. Điều này chứng tỏ vật dẫn đã cản trở sự dịch chuyển của các điện tích trong dây dẫn càng lớn.
+\end{itemize}
+
+\begin{dl}
+Như vậy, $R$ là đại lượng đặc trưng cho cho mức độ cản trở dòng điện của vật dẫn và được gọi là điện trở.
+\end{dl}
+
+\begin{itemize}
+\item Điện trở của dây dẫn được kí hiệu là $R$ ($R$ là chữ cái đầu của từ tiếng Anh Resistance -- cản trở).
+\end{itemize}
+
+\begin{dl}
+Trong công thức (23.1), hiệu điện thế $U$ đo bằng vôn, cường độ dòng điện $I$ đo bằng ampe thì điện trở đo bằng ohm (ôm), kí hiệu là $\Omega$.
+\[1\ \Omega=\dfrac{1\ \mathrm{V}}{1\ \mathrm{A}}\]
+\end{dl}
+
+\begin{itemize}
+\item Một số bội số của ôm:
+\begin{itemize}
+\item $1\ \mathrm{k\Omega}=1\,000\ \Omega$.
+\item $1\ \mathrm{M\Omega}=1\,000\ \mathrm{k\Omega}=1\,000\,000\ \Omega$.
+\end{itemize}
+\end{itemize}
+
+\paragraph{Đường đặc trưng vôn -- ampe}
+
+\begin{dl}
+Đường đặc trưng vôn -- ampe là đồ thị biểu diễn sự phụ thuộc giữa hiệu điện thế đặt vào và dòng điện chạy qua linh kiện đang xét.
+\end{dl}
+
+\begin{itemize}
+\item Bảng 23.2 là kết quả thí nghiệm đối với hai điện trở $R_1$ và $R_2$ theo thí nghiệm ở Mục 1. Từ bảng số liệu ta vẽ được đường đặc trưng vôn -- ampe của hai điện trở $R_1$ và điện trở $R_2$ như Hình 23.2. (Xem Hình 23.2 SGK)
+\end{itemize}
+
+Bảng 23.2. Kết quả thí nghiệm
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & Điện trở $R_1$ & Điện trở $R_2$ \\ \hline
+$U\ (\mathrm{V})$ & $I_1\ (\mathrm{mA})$ & $I_2\ (\mathrm{mA})$ \\ \hline
+$0{,}00$ & $0{,}00$ & $0{,}00$ \\ \hline
+$1{,}0$ & $0{,}43$ & $0{,}21$ \\ \hline
+$2{,}0$ & $0{,}86$ & $0{,}43$ \\ \hline
+$3{,}0$ & $1{,}30$ & $0{,}65$ \\ \hline
+$4{,}0$ & $1{,}73$ & $0{,}87$ \\ \hline
+$5{,}0$ & $2{,}17$ & $1{,}09$ \\ \hline
+$6{,}0$ & $2{,}60$ & $1{,}31$ \\ \hline
+$7{,}0$ & $3{,}03$ & $1{,}53$ \\ \hline
+$8{,}0$ & $3{,}45$ & $1{,}75$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item Từ đường đặc trưng vôn -- ampe ở Hình 23.2, ta thấy đồ thị là một đường thẳng, $U$ tăng thì $I$ cũng tăng. Như vậy đường đặc trưng vôn -- ampe của điện trở là hàm bậc nhất xuất phát từ gốc toạ độ, ta có công thức:
+\end{itemize}
+
+\begin{dl}
+\[I=kU\qquad(23.2)\]
+với $k=\dfrac{1}{R}$ là hằng số không đổi gọi là độ dẫn điện.
+\end{dl}
+
+\begin{itemize}
+\item Trường hợp đơn giản nhất là đặc trưng vôn -- ampe của một điện trở $R$. Từ công thức $I=\dfrac{U}{R}$, đường đặc trưng vôn -- ampe là đường thẳng đi qua gốc toạ độ, có độ dốc càng lớn khi điện trở $R$ càng nhỏ (Hình 23.3). (Xem Hình 23.3 SGK: Độ dốc $=k=\tan\alpha$)
+\end{itemize}
+
+\begin{hoatdong}{Câu hỏi trang 97}
+\begin{enumerate}
+\item Đường đặc trưng vôn-ampe của điện trở có đặc điểm gì? Đặc điểm này nói lên điều gì về mối quan hệ giữa hiệu điện thế $U$ và cường độ dòng điện $I$.
+\item Độ dốc của đường đặc trưng vôn-ampe của điện trở liên quan đến điện trở như thế nào?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Đường đặc trưng vôn-ampe của điện trở là một đường thẳng đi qua gốc toạ độ. Điều đó cho thấy cường độ dòng điện $I$ tỉ lệ thuận với hiệu điện thế $U$ ($I=kU$).
+\item Độ dốc $k=\tan\alpha=\dfrac{1}{R}$: độ dốc càng lớn thì điện trở càng nhỏ và ngược lại.
+\end{enumerate}
+}
+\end{hoatdong}
+
+Bảng 23.2. Điện trở suất và hệ số nhiệt điện trở của một số kim loại
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Kim loại & $\rho_0\ (\Omega\cdot\mathrm{m})$ & $\alpha\ (\mathrm{K^{-1}})$ \\ \hline
+Bạc & $1{,}62\cdot10^{-8}$ & $4{,}1\cdot10^{-3}$ \\ \hline
+Đồng & $1{,}69\cdot10^{-8}$ & $4{,}3\cdot10^{-3}$ \\ \hline
+Nhôm & $2{,}75\cdot10^{-8}$ & $4{,}4\cdot10^{-3}$ \\ \hline
+Sắt & $9{,}68\cdot10^{-8}$ & $6{,}5\cdot10^{-3}$ \\ \hline
+Bạch kim & $10{,}60\cdot10^{-8}$ & $3{,}9\cdot10^{-3}$ \\ \hline
+Vonfam & $5{,}25\cdot10^{-8}$ & $4{,}5\cdot10^{-3}$ \\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Định luật Ohm}
+
+\begin{itemize}
+\item Mối quan hệ giữa hiệu điện thế $U$, cường độ dòng điện $I$ và điện trở $R$ của vật dẫn kim loại đã được nhà bác học người Đức Georg Simon Ohm (1789 -- 1854) xác định bằng thực nghiệm và phát biểu thành định luật, gọi là định luật Ohm:
+\end{itemize}
+
+\begin{dl}
+Định luật Ohm: \textit{Cường độ dòng điện chạy qua vật dẫn kim loại tỉ lệ thuận với hiệu điện thế ở hai đầu vật dẫn, tỉ lệ nghịch điện trở của vật dẫn.}
+
+Biểu thức:
+\[I=\dfrac{U}{R}\qquad(23.3)\]
+trong đó: $I$ là cường độ dòng điện chạy qua vật dẫn, đơn vị là ampe, kí hiệu là ($\mathrm{A}$).
+
+$U$ là hiệu điện thế giữa hai đầu vật dẫn, đơn vị là vôn, kí hiệu là ($\mathrm{V}$).
+
+$R$ là điện trở của vật dẫn, đơn vị là ohm, kí hiệu là ($\Omega$).
+\end{dl}
+
+\begin{chuy}
+Đoạn mạch gồm hai điện trở:
 \begin{center}
 \begin{tabular}{|c|c|c|}
 \hline
  & Ghép nối tiếp & Ghép song song \\ \hline
 Dòng điện & $I=I_1=I_2$ & $I=I_1+I_2$ \\ \hline
 Hiệu điện thế & $U=U_1+U_2$ & $U=U_1=U_2$ \\ \hline
-Điện trở & $R=R_1+R_2$ & $\dfrac1R=\dfrac1{R_1}+\dfrac1{R_2}$ \\ \hline
+Điện trở & $R=R_1+R_2$ & $\dfrac{1}{R}=\dfrac{1}{R_1}+\dfrac{1}{R_2}$ \\ \hline
+\end{tabular}
+\end{center}
+\end{chuy}
+
+\begin{vidumau}
+Đặt $6{,}0\ \mathrm{V}$ vào hai đầu dây dẫn thì dòng điện là $0{,}30\ \mathrm{A}$. Tính điện trở và dòng điện khi hiệu điện thế là $10\ \mathrm{V}$ (nhiệt độ không đổi).
+
+\textit{Lời giải.} $R=\dfrac{6{,}0}{0{,}30}=20\ \Omega$. $I=\dfrac{10}{20}=0{,}50\ \mathrm{A}$.
+\end{vidumau}
+
+\subsubsection{Nguyên nhân gây ra điện trở và ảnh hưởng của nhiệt độ lên điện trở}
+
+\paragraph{Nguyên nhân gây ra điện trở trong vật dẫn kim loại}
+
+\begin{itemize}
+\item Trong kim loại, các nguyên tử bị mất electron hoá trị trở thành các ion dương. Các ion dương liên kết với nhau một cách trật tự tạo nên mạng tinh thể kim loại. Chuyển động nhiệt của các ion có thể phá vỡ trật tự này. Nhiệt độ càng cao dao động nhiệt càng mạnh, mạng tinh thể càng trở nên mất trật tự.
+\end{itemize}
+
+\begin{dl}
+Sự mất trật tự của mạng tinh thể cản trở chuyển động của electron tự do, là nguyên nhân gây ra điện trở của kim loại (Hình 23.4).
+\end{dl}
+
+\begin{itemize}
+\item (Xem Hình 23.4 SGK: Mô hình nguyên nhân gây ra điện trở trong kim loại)
+\begin{itemize}
+\item a) \textit{Ở nhiệt độ thấp, các electron tự do chuyển động tương đối dễ dàng.}
+\item b) \textit{Ở nhiệt độ cao, các electron tự do bị cản trở chuyển động do sự dao động của các ion, gây ra sự va chạm giữa electron và ion.}
+\item c) \textit{Các nguyên tử tạp chất cũng là nguyên nhân cản trở chuyển động của các electron.}
+\end{itemize}
+\end{itemize}
+
+\begin{hoatdong}{Câu hỏi trang 98}
+Vận dụng công thức $I=Snve$ để giải thích tại sao điện trở $R$ của vật dẫn kim loại lại phụ thuộc vào chiều dài $l$, tiết diện $S$ và điện trở suất $\rho$ của dây theo công thức $R=\dfrac{\rho l}{S}$.
+\par
+\loigiai{Đặt hiệu điện thế $U$ vào hai đầu dây dài $l$, điện trường trong dây $E=\dfrac{U}{l}$; tốc độ dịch chuyển có hướng $v$ của electron tỉ lệ với $E$. Từ $I=Snve$ suy ra $I$ tỉ lệ với $S$ và tỉ lệ với $\dfrac{U}{l}$, hệ số tỉ lệ phụ thuộc bản chất kim loại (mật độ $n$, mức độ cản trở electron của mạng tinh thể). Do đó
+\[R=\dfrac{U}{I}\sim\dfrac{l}{S}\Rightarrow R=\rho\dfrac{l}{S},\]
+với $\rho$ là điện trở suất, đặc trưng cho vật liệu làm dây. Dây càng dài thì electron càng bị cản trở nhiều, $R$ càng lớn; tiết diện càng lớn thì càng nhiều electron cùng dịch chuyển, $R$ càng nhỏ.}
+\end{hoatdong}
+
+\paragraph{Ảnh hưởng của nhiệt độ lên điện trở}
+
+\subparagraph{Điện trở của đèn sợi đốt}
+
+\begin{itemize}
+\item Dòng điện chạy qua điện trở có tác dụng làm nóng điện trở. Nguyên lí này này được sử dụng trong các bộ phận sưởi ấm, và cả trong dây tóc của bóng đèn sợi đốt. Hiệu ứng đốt nóng xảy ra do các electron va chạm với các nguyên tử. Khi electron chạy qua một vật dẫn điện, electron bị mất năng lượng. Các nguyên tử thu được năng lượng và dao động nhanh hơn. Sự dao động xảy ra nhanh hơn có nghĩa là nhiệt độ cao hơn.
+\item Dòng điện chạy qua dây tóc của bóng đèn sinh nhiệt, làm cho dây tóc nóng lên do đó điện trở của dây tóc thay đổi trong quá trình khảo sát. Khi dòng điện và hiệu điện thế nhỏ, đường đặc trưng vôn-ampe gần đúng là đường thẳng. Ở hiệu điện thế cao hơn, đường đặc trưng bắt đầu cong (Hình 23.5). Điều này cho thấy rằng điện trở của dây tóc bóng đèn tăng lên vì tỉ số $\dfrac{U}{I}$ tăng lên. (Xem Hình 23.5 SGK)
+\item Trên đường đặc trưng, khi dây tóc bóng đèn phát sáng thì đường đặc trưng có độ dốc nhỏ nên điện trở lớn. Do vậy, ta thấy điện trở của dây tóc bóng đèn phụ thuộc vào nhiệt độ.
+\end{itemize}
+
+\subparagraph{Điện trở nhiệt}
+
+\begin{dl}
+Điện trở nhiệt (thermistor) là linh kiện có điện trở thay đổi một cách rõ rệt theo nhiệt độ.
+\end{dl}
+
+\begin{itemize}
+\item Điện trở nhiệt được ứng dụng rộng rãi trong kĩ thuật điện tử, làm cảm biến nhiệt (Hình 23.6). (Xem Hình 23.6 SGK)
+\item Để khảo sát sự phụ thuộc của nhiệt điện trở NTC (Negative Temperature Confficent) vào nhiệt độ người ta làm thí nghiệm như sau:
+\begin{itemize}
+\item Bố trí thí nghiệm như Hình 23.7. (Xem Hình 23.7 SGK)
+\item Đặt nhiệt điện trở vào giữa bình, đặt nhiệt kế vào trong bình, cạnh nhiệt điện trở.
+\item Đổ nước mát vào bình cách nhiệt. Sau khoảng 2 phút, đo nhiệt độ của nước và điện trở của nhiệt điện trở.
+\item Tăng nhiệt độ của nước trong bình bằng cách thêm từ từ nước sôi vào nước trong bình. Chờ nhiệt độ của nước trong bình ổn định. Đo nhiệt độ của nước và điện trở của nhiệt điện trở.
+\item Lặp lại thao tác để đo nhiệt độ và điện trở của nhiệt điện trở ở các nhiệt độ khác.
+\end{itemize}
+\item Kết quả thí nghiệm thu được như trong Bảng 23.3.
+\end{itemize}
+
+Bảng 23.3. Kết quả thí nghiệm
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Nhiệt độ ($^\circ\mathrm{C}$) & Điện trở ($\Omega$) \\ \hline
+5 & $121951{,}2$ \\ \hline
+9 & $99206{,}3$ \\ \hline
+15 & $73529{,}4$ \\ \hline
+19 & $60532{,}7$ \\ \hline
+26 & $43478{,}3$ \\ \hline
+32 & $33333{,}3$ \\ \hline
+37 & $26595{,}7$ \\ \hline
+41 & $22522{,}5$ \\ \hline
+49 & $16077{,}2$ \\ \hline
+53 & $13661{,}2$ \\ \hline
+58 & $11160{,}7$ \\ \hline
+62 & $9542{,}0$ \\ \hline
+68 & $7564{,}3$ \\ \hline
+74 & $6016{,}8$ \\ \hline
+80 & $4807{,}7$ \\ \hline
 \end{tabular}
 \end{center}
 
-\subsubsection{3. Nguyên nhân gây ra điện trở, ảnh hưởng của nhiệt độ}
-
-\begin{kienthuc}
 \begin{itemize}
-\item Electron chuyển động có hướng va chạm với các ion dương dao động ở nút mạng tinh thể kim loại nên bị cản trở.
-\item \textbf{Kim loại (đèn sợi đốt)}: nhiệt độ tăng, ion dao động mạnh hơn, điện trở \textbf{tăng}. Đường đặc trưng của đèn sợi đốt là đường cong.
-\item \textbf{Điện trở nhiệt NTC}: nhiệt độ tăng, điện trở \textbf{giảm} mạnh. \textbf{Điện trở nhiệt PTC}: nhiệt độ tăng, điện trở tăng. Dùng làm cảm biến nhiệt độ.
+\item Từ số liệu trong Bảng 23.3, ta vẽ được đường đặc trưng vôn-ampe của điện trở nhiệt NTC như Hình 23.8. (Xem Hình 23.8 SGK)
+\item Ngoài nhiệt điện trở NTC, trong thực tế còn có loại nhiệt điện trở PTC (Positive Temperature Coefficient). Điện trở của nhiệt điện trở PTC tăng khi nhiệt độ tăng.
 \end{itemize}
-\end{kienthuc}
 
-\begin{vidumau}
-\textbf{Ví dụ 1.} Đặt $6{,}0\ \mathrm{V}$ vào hai đầu dây dẫn thì dòng điện là $0{,}30\ \mathrm{A}$. Tính điện trở và dòng điện khi hiệu điện thế là $10\ \mathrm{V}$ (nhiệt độ không đổi).
+\begin{hoatdong}{Câu hỏi trang 100}
+Từ kết quả thí nghiệm em rút ra nhận xét gì về sự phụ thuộc của nhiệt điện trở NTC vào nhiệt độ?
+\par
+\loigiai{Điện trở của nhiệt điện trở NTC giảm khi nhiệt độ tăng, và giảm rất mạnh (không tuyến tính): từ khoảng $122\,000\ \Omega$ ở $5\ ^\circ\mathrm{C}$ xuống khoảng $4\,800\ \Omega$ ở $80\ ^\circ\mathrm{C}$; ở nhiệt độ thấp điện trở giảm nhanh, ở nhiệt độ cao giảm chậm hơn.}
+\end{hoatdong}
 
-\textit{Lời giải.} $R=\dfrac{6{,}0}{0{,}30}=20\ \mathrm{\Omega}$. $I=\dfrac{10}{20}=0{,}50\ \mathrm{A}$.
-\end{vidumau}
+\begin{hoatdong}{Câu hỏi trang 100}
+Hai đồ thị trong Hình 23.9a, b mô tả đường đặc trưng vôn - ampe của một dây kim loại ở hai nhiệt độ khác nhau $t_1$ và $t_2$ (Xem Hình 23.9 SGK)
+\begin{enumerate}
+\item Tính điện trở của dây kim loại ứng với mỗi nhiệt độ $t_1$ và $t_2$.
+\item Dây kim loại ở đồ thị nào có nhiệt độ cao hơn?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Đọc trên đồ thị: ở $t_1$ khi $U=30\ \mathrm{V}$ thì $I=2{,}4\ \mathrm{A}$ nên $R_1=\dfrac{30}{2{,}4}=12{,}5\ \Omega$; ở $t_2$ khi $U=15\ \mathrm{V}$ thì $I=1{,}5\ \mathrm{A}$ nên $R_2=\dfrac{15}{1{,}5}=10\ \Omega$.
+\item Điện trở kim loại tăng khi nhiệt độ tăng, $R_1>R_2$ nên dây ở đồ thị Hình 23.9a (nhiệt độ $t_1$) có nhiệt độ cao hơn.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{hoatdong}{Hoạt động trang 100}
+Đồ thị Hình 24.10 thể hiện đường đặc trưng vôn-ampe của hai linh kiện là dây tóc bóng đèn và dây kim loại. (Xem Hình 23.10 SGK)
+\begin{enumerate}
+\item Xác định đường nào là của dây tóc bóng đèn, đường nào là của dây kim loại.
+\item Xác định hiệu điện thế mà tại đó dây tóc bóng đèn và dây kim loại có điện trở như nhau.
+\item Xác định điện trở ứng với hiệu điện thế xác định được ở câu b.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Đường X (đường cong, độ dốc giảm dần khi $U$ tăng, tức điện trở tăng) là của dây tóc bóng đèn; đường Y (đường thẳng qua gốc toạ độ) là của dây kim loại.
+\item Hai đường cắt nhau tại $U\approx8\ \mathrm{V}$: tại đó cùng $U$, cùng $I$ nên điện trở như nhau.
+\item Tại $U\approx8\ \mathrm{V}$ thì $I\approx3{,}4\ \mathrm{A}$, nên $R=\dfrac{U}{I}\approx\dfrac{8}{3{,}4}\approx2{,}4\ \Omega$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{chuy}
+Dây dẫn đồng tính có chiều dài $l$, tiết diện $S$, làm bằng chất có điện trở suất $\rho$ ($\Omega\cdot\mathrm{m}$) có điện trở $R=\rho\dfrac{l}{S}$.
+\end{chuy}
 
 \begin{emdahoc}
 \begin{itemize}
-\item Định luật Ohm $I=\dfrac UR$ cho vật dẫn kim loại ở nhiệt độ không đổi.
-\item Ảnh hưởng của nhiệt độ lên điện trở kim loại và điện trở nhiệt.
+\item Điện trở là đại lượng đặc trưng cho mức độ cản trở dòng điện của vật dẫn. Đơn vị của điện trở là (ôm), kí hiệu là $\Omega$.
+\item Định luật Ôm: Cường độ dòng điện chạy qua vật dẫn kim loại tỉ lệ thuận với hiệu điện thế ở hai đầu vật dẫn, tỉ lệ nghịch điện trở của vật dẫn: $I=\dfrac{U}{R}$.
+\item Điện trở kim loại phụ thuộc vào nhiệt độ theo gần đúng là hàm bậc nhất $R=R_0[1+\alpha(t-t_0)]$.
+\item Nhiệt điện trở là loại điện trở có giá trị thay đổi đáng kể theo nhiệt độ. Có hai loại nhiệt điện trở NTC và PTC.
 \end{itemize}
 \end{emdahoc}
 
 \begin{emcothe}
 \begin{itemize}
-\item Vẽ và đọc đường đặc trưng vôn – ampe.
-\item Giải thích vì sao đèn sợi đốt thường cháy lúc vừa bật.
+\item Giải thích được nguyên nhân gây ra điện trở trong kim loại.
+\item Hiểu được tại sao khi sử dụng đèn LED lại tiết kiệm năng lượng điện hơn so với bóng đèn dây tóc.
 \end{itemize}
 \end{emcothe}
+
+\begin{emcobiet}
+\begin{itemize}
+\item Trong thiết bị điện tử điện trở là một linh kiện quan trọng. Tuỳ vào tỉ lệ pha trộn giữa hợp chất carbon và kim loại mà người ta tạo ra được các điện trở có trị số khác nhau.
+\item Hiện tượng siêu dẫn
+\begin{itemize}
+\item Hiện tượng siêu dẫn là hiện tượng một số kim loại và hợp kim khi nhiệt độ thấp hơn một nhiệt độ tới hạn $T_c$ thì điện trở của nó đột ngột giảm xuống bằng 0.
+\item Khi vật dẫn ở trạng thái siêu dẫn, điện trở của nó gần bằng 0. Vì vậy, nếu trong một vòng dây siêu dẫn có dòng điện chạy qua thì dòng điện này có thể duy trì rất lâu, sau khi bỏ nguồn điện đi. Các vật siêu dẫn có nhiều ứng dụng trong thực tế. Người ta chế tạo ra những nam châm điện có cuộn dây bằng vật liệu siêu dẫn, có thể tạo ra từ trường mạnh trong thời gian dài mà không hao phí năng lượng vì toả nhiệt.
+\end{itemize}
+\end{itemize}
+Bảng 23.4. Giá trị $T_c$ (K) của một số kim loại, hợp kim
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Vật liệu & $T_c\ (\mathrm{K})$ \\ \hline
+Thuỷ ngân & $4{,}15$ \\ \hline
+Kẽm & $0{,}85$ \\ \hline
+Nhôm & $1{,}19$ \\ \hline
+Chì & $7{,}19$ \\ \hline
+$\mathrm{Nb_3Sn}$ & $18$ \\ \hline
+$\mathrm{Nb_3Ge}$ & $23$ \\ \hline
+\end{tabular}
+\end{center}
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}
