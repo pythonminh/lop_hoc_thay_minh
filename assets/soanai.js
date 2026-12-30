@@ -15,7 +15,8 @@ MẪU LATEX (gói ex_test, web chỉ đọc được đúng mẫu này):
 - Trả lời ngắn: \\begin{bt}%[VD] đề \\shortans{đáp số} \\loigiai{..} \\end{bt}
 - Tự luận: \\begin{bt} đề \\loigiai{..} \\end{bt}
 - Mức độ đặt ngay sau \\begin{ex} hoặc \\begin{bt}: %[NB], %[TH], %[VD] hoặc %[VDC], rồi xuống dòng.
-- Lý thuyết: \\subsection{..}, \\subsubsection{..}, khung \\begin{kienthuc}…\\end{kienthuc}, \\begin{phuongphap}…, \\begin{chuy}…, \\begin{vidumau}…, danh sách itemize/enumerate.
+- Lý thuyết: \\subsection{..}, \\subsubsection{..}, \\paragraph{..}; khung \\begin{kienthuc}…, \\begin{dinhnghia}…, \\begin{congthuc}…, \\begin{phuongphap}…, \\begin{chuy}…, \\begin{vidumau}…; \\begin{hoatdong}{Tên hoạt động} … \\end{hoatdong} và \\begin{lt} … \\end{lt} (luyện tập), hai khung này được có \\loigiai{…} là gợi ý trả lời; \\begin{dl} … \\end{dl} là khung vàng của SGK (định nghĩa, định luật, kết luận), chép nguyên văn; \\begin{emdahoc}, \\begin{emcothe}, \\begin{emcobiet}; hai cột chữ và hình \\haicotchay{chữ}{hình}; công thức đánh số \\begin{equation} … \\end{equation}; danh sách itemize/enumerate.
+- Tài liệu lý thuyết thì GIỮ NGUYÊN các mục và các khung trên (không đổi tên khung, không gộp, không bỏ \\loigiai), KHÔNG biến thành câu hỏi \\begin{ex}, \\begin{bt}. Hình TikZ có sẵn thì giữ nguyên.
 - Giữ tiêu đề phần (PHẦN I, II…) bằng \\subsection{...}. Không viết \\documentclass, \\usepackage, \\begin{document}.
 - Công thức trong $...$ hoặc \\[ \\]; số thập phân dùng {,} như $0{,}5$; đơn vị \\mathrm{...}; độ C viết ^\\circ\\mathrm{C}. Dấu phần trăm phải viết \\%.
 - Bảng số liệu dùng tabular.
@@ -37,6 +38,9 @@ K là số thứ tự ảnh; x0,y0 là góc trên trái, x1,y1 là góc dưới 
     bo: "HÌNH: bỏ qua hình, thay bằng dòng % [KIỂM TRA: thiếu hình, mô tả ngắn]."
   };
   const DECMD = "Chuẩn hóa toàn bộ đề gửi kèm thành LaTeX: đủ câu, đúng thứ tự, giữ nguyên đáp án và lời giải có sẵn. Câu nào chưa có lời giải thì giải.";
+  const LTCMD = "Đây là tài liệu lý thuyết, không phải đề. Chuẩn hóa theo mẫu lý thuyết của web: giữ nguyên mọi mục, mọi khung (hoatdong, lt, dl, emdahoc, emcothe, emcobiet, haicotchay…), nội dung, công thức, hình và \\loigiai; chỉ sửa chỗ sai mẫu (công thức, số thập phân, đơn vị, danh sách). Không biến thành câu hỏi.";
+  const LX = () => window.LX || {}, isLT = t => !!(LX().isTheory && LX().isTheory(t)), clean = t => LX().clean ? LX().clean(t) : String(t);
+  const isTex = t => t.length > 200 && /\\begin\{[a-zA-Z]+\}|\\(sub)*section\{|\\paragraph\{/.test(t); // thầy dán thẳng mã LaTeX vào ô lệnh
   const QUICK = [["📄 Chuẩn hóa thành đề", DECMD], ["📝 Chép và giải", "Chép toàn bộ các câu trong ảnh thành LaTeX. Câu nào chưa có đáp án, lời giải thì giải chi tiết."],
     ["📋 Chỉ chép đề", "Chép toàn bộ các câu trong ảnh thành LaTeX, không giải. Để \\loigiai{} trống. Đề không in đáp án thì không đánh \\True."],
     ["🎯 Câu tương tự", "Soạn 5 câu mới tương tự câu trong ảnh: cùng dạng, cùng mức độ, khác bối cảnh và số liệu, đủ đáp án và lời giải."],
@@ -81,7 +85,7 @@ K là số thứ tự ảnh; x0,y0 là góc trên trái, x1,y1 là góc dưới 
   // tách câu trả lời: phần mã và phần chữ
   function split(t) {
     const code = [], say = String(t).replace(/```(?:latex|tex)?[ \t]*\n?([\s\S]*?)(?:```|$)/gi, (m, c) => { if (c.trim()) code.push(c.trim()); return ""; }).trim();
-    if (!code.length && /\\begin\{(ex|bt)\}|\\(sub)*section\{/.test(say)) return { code: say, say: "" };
+    if (!code.length && /\\begin\{[a-zA-Z]+\}|\\(sub)*section\{|\\paragraph\{|\\haicotchay/.test(say)) return { code: say, say: "" };
     return { code: code.join("\n\n"), say };
   }
 
@@ -98,7 +102,7 @@ K là số thứ tự ảnh; x0,y0 là góc trên trái, x1,y1 là góc dưới 
     const cmd = $e(root, "cmd"), st = $e(root, "st"), log = $e(root, "log"), send = $e(root, "send"); let run = 0;
     cmd.value = ST.cmd; $e(root, "eng").value = ST.engine; $e(root, "fig").value = ST.fig;
     const say = t => { st.textContent = t; };
-    const thumbs = () => { $e(root, "thumbs").innerHTML = ST.imgs.map((x, i) => `<div><img src="${x.url}" alt="">Ảnh ${ST.next + i + 1}<button type="button" class="x" data-rm="${i}" aria-label="Bỏ ảnh">✕</button></div>`).join("") + ST.texts.map((x, i) => `<div style="padding:10px 14px">📄 ${A.esc(x.name)}<br>${x.text.length.toLocaleString("vi")} kí tự${x.figs?.length ? ` · ${x.figs.length} hình` : ""}${/\\begin\{(ex|bt)\}/.test(x.text) && x.file ? `<br><button type="button" class="btn sm" data-raw="${i}" title="Tệp đã đúng mẫu ex_test: xem trước và lưu luôn, không gửi AI">Dùng nguyên tệp</button>` : ""}<button type="button" class="x" data-rt="${i}" aria-label="Bỏ tệp">✕</button></div>`).join(""); };
+    const thumbs = () => { $e(root, "thumbs").innerHTML = ST.imgs.map((x, i) => `<div><img src="${x.url}" alt="">Ảnh ${ST.next + i + 1}<button type="button" class="x" data-rm="${i}" aria-label="Bỏ ảnh">✕</button></div>`).join("") + ST.texts.map((x, i) => `<div style="padding:10px 14px">📄 ${A.esc(x.name)}<br>${x.text.length.toLocaleString("vi")} kí tự${x.figs?.length ? ` · ${x.figs.length} hình` : ""}${(/\\begin\{(ex|bt)\}/.test(x.text) || isLT(x.text)) && x.file ? `<br><button type="button" class="btn sm" data-raw="${i}" title="Mã đã đúng mẫu: xem trước rồi đưa vào, không gửi AI">${x.paste ? "Dùng nguyên đoạn" : "Dùng nguyên tệp"}</button>` : ""}<button type="button" class="x" data-rt="${i}" aria-label="Bỏ tệp">✕</button></div>`).join(""); };
     async function take(files) {
       const cap = (s, n) => { if (s.length > 200000) { warn.push(`${n} quá dài, chỉ lấy 200 000 kí tự đầu`); return s.slice(0, 200000); } return s; }, warn = [], isT = f => /\.(tex|txt|docx?)$/i.test(f.name), uid = () => "f" + (Date.now() + ST.seq++).toString(36); ST.seq ||= 0;
       try { for (const f of [...files].sort((a, b) => isT(b) - isT(a))) { // tệp chữ trước, để ảnh đi kèm tệp .tex ghép đúng chỗ
@@ -108,7 +112,7 @@ K là số thứ tự ảnh; x0,y0 là góc trên trái, x1,y1 là góc dưới 
           if (w.st.bad) warn.push(`${f.name}: ${w.st.bad} công thức không đọc được`); if (w.st.miss) warn.push(`${f.name}: ${w.st.miss} hình vẽ bằng Word không lấy được, thầy chụp màn hình gửi thêm`);
           ST.texts.push({ name: f.name, file: true, text: cap(w.text, f.name), figs: w.imgs.map(g => ({ name: g.name, url: g.url, src: g.url, box: [0, 0, 1000, 1000], desc: "Hình trong Word" })) }); continue; }
         if (/\.doc$/i.test(f.name)) { warn.push(`${f.name} là Word đời cũ: mở bằng Word, chọn Lưu thành .docx rồi gửi lại`); continue; }
-        if (/\.(tex|txt)$/i.test(f.name)) { ST.texts.push({ name: f.name, file: true, figs: [], text: cap(await f.text(), f.name) }); continue; }
+        if (/\.(tex|txt)$/i.test(f.name)) { ST.texts.push({ name: f.name, file: true, figs: [], text: cap(clean(await f.text()), f.name) }); continue; }
         const stem = f.name.replace(/\.\w+$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), ref = new RegExp(`(\\\\includegraphics(?:\\[[^\\]]*\\])?\\{)(?:[^{}]*/)?${stem}(?:\\.\\w+)?(\\})`, "g"), own = /^image\//.test(f.type) && ST.texts.find(x => x.file && x.text.search(ref) >= 0);
         if (own) { const n = uid() + ".jpg", url = "data:image/jpeg;base64," + await H.shrink(f); own.text = own.text.replace(ref, `$1images/${n}$2`); own.figs.push({ name: n, url, src: url, box: [0, 0, 1000, 1000], desc: f.name }); A.refUrl.set("images/" + n, url); continue; }
         if (ST.imgs.length >= MAXIMG) { say(`Mỗi lần gửi tối đa ${MAXIMG} ảnh.`); break; }
@@ -138,7 +142,7 @@ K là số thứ tự ảnh; x0,y0 là góc trên trái, x1,y1 là góc dưới 
       if (H.saveExam) { const T = m.tgt ||= { ...ST.tgt, ...Object.fromEntries(Object.entries(m.meta || {}).filter(x => x[1])) }, put = (k, v) => { if (v && (q(k).tagName !== "SELECT" || [...q(k).options].some(o => o.value === v))) q(k).value = v; };
         put("ns", T.s); put("ng", T.g); put("nt", T.t || "HK1"); put("nd", T.school); put("nm", T.code); put("ny", T.year);
         const nn = () => { m.tgt = info(); const x = H.examName(info()); q("nn").innerHTML = m.saved ? `✅ Đã lưu: <a href="#/f/${m.saved}">mở đề</a>. Học sinh thấy sau 1–2 phút.` : `Tên đề: <b>${A.esc(x.title)}</b>`; }; nn(); el.querySelector(".saiNew").oninput = nn; }
-      const show = () => { const r = H.docHtml(m.code, "ngan-hang/x/x/preview.tex"), chk = (m.code.match(/\[KIỂM TRA/g) || []).length; q("prev").innerHTML = r.html; q("sum").innerHTML = `<b>${r.n} câu</b>${m.figs.length ? ` · ${m.figs.length} hình` : ""}${chk ? ` · ⚠️ <b>${chk} chỗ AI nhờ thầy kiểm tra</b> (tìm chữ KIỂM TRA trong mã)` : ""}${m.cut ? " · ⚠️ AI dừng giữa chừng vì quá dài: mở mục dưới, bấm « Viết tiếp »" : ""}${lost().length ? ` · ⚠️ <b>${lost().length} hình chưa được đặt vào câu nào</b>` : ""}`; A.typeset(q("prev")); A.drawFigures(q("prev"), r.ctx);
+      const show = () => { const r = H.docHtml(m.code, "ngan-hang/x/x/preview.tex"), chk = (m.code.match(/\[KIỂM TRA/g) || []).length; q("prev").innerHTML = r.html; q("sum").innerHTML = `<b>${!r.n && isLT(m.code) ? "📘 Tài liệu lý thuyết" : r.n + " câu"}</b>${m.figs.length ? ` · ${m.figs.length} hình` : ""}${chk ? ` · ⚠️ <b>${chk} chỗ AI nhờ thầy kiểm tra</b> (tìm chữ KIỂM TRA trong mã)` : ""}${m.cut ? " · ⚠️ AI dừng giữa chừng vì quá dài: mở mục dưới, bấm « Viết tiếp »" : ""}${lost().length ? ` · ⚠️ <b>${lost().length} hình chưa được đặt vào câu nào</b>` : ""}`; A.typeset(q("prev")); A.drawFigures(q("prev"), r.ctx);
         q("figs").innerHTML = m.figs.map((f, j) => `<div><img src="${f.url}" alt="">${A.esc(f.desc.slice(0, 24)) || "Hình " + (j + 1)}<br><button type="button" class="btn sm" data-fx="${j}">✂ Chỉnh khung</button><button type="button" class="x" data-fr="${j}" aria-label="Bỏ hình">✕</button></div>`).join(""); };
       const where = () => { const c = H.current(); q("cur").textContent = c ? "Đang mở: " + c.replace(/^ngan-hang\//, "") : "Chưa mở tài liệu nào bên dưới."; }; where(); el.addEventListener("pointerenter", where); q("to").onfocus = where;
       ta.oninput = () => { m.code = ta.value; m.edited = true; clearTimeout(t); t = setTimeout(show, 600); };
@@ -159,12 +163,15 @@ K là số thứ tự ảnh; x0,y0 là góc trên trái, x1,y1 là góc dưới 
     // tách dòng % [ĐỀ: trường=…; mã=…; năm=…] thành thông tin đề
     function meta(m) { m.code = m.code.replace(/^[ \t]*%\s*\[ĐỀ:([^\]\n]*)\][ \t]*\n?/im, (a, x) => { const g = k => (new RegExp(k + "\\s*=\\s*([^;]*)", "i").exec(x) || [])[1]?.replace(/…/g, "").trim() || ""; m.meta = { school: g("trường"), code: g("mã"), year: g("năm") }; return ""; }); }
     function raw(i) { // tệp .tex đã đúng mẫu: không qua AI
-      const x = ST.texts.splice(i, 1)[0], b = /\\begin\{document\}([\s\S]*?)(?:\\end\{document\}|$)/.exec(x.text), m = { cmd: "Dùng nguyên tệp " + x.name, n: 0, figs: [...(x.figs || [])], pool: [], code: (b ? b[1] : x.text).replace(/\r\n/g, "\n").trim() };
+      const x = ST.texts.splice(i, 1)[0], b = /\\begin\{document\}([\s\S]*?)(?:\\end\{document\}|$)/.exec(x.text), m = { cmd: "Dùng nguyên tệp " + x.name, n: 0, figs: [...(x.figs || [])], pool: [], code: clean(b ? b[1] : x.text).trim() };
       const miss = [...m.code.matchAll(/\\includegraphics(?:\[[^\]]*\])?\{([^}]*)\}/g)].map(y => y[1]).filter(y => !m.figs.some(f => "images/" + f.name === y)); if (miss.length) m.say = `Tệp dùng ${miss.length} hình chưa gửi kèm: ${miss.slice(0, 6).join(", ")}. Thầy bấm Làm mới rồi chọn tệp .tex cùng các hình đó một lượt.`;
       meta(m); ST.log.push(m); thumbs(); redraw(); log.lastElementChild.scrollIntoView({ block: "start", behavior: "smooth" });
     }
     async function ask(text, cont, pre = "") {
-      const files = ST.imgs.length + ST.texts.length, c = text.trim() || (files && !cont ? DECMD : ""); if (!c) { cmd.focus(); return say("Thầy gửi tệp, hoặc nhập lệnh."); }
+      if (!cont && isTex(text.trim())) { // dán thẳng mã LaTeX vào ô lệnh: coi là đoạn gửi kèm
+        ST.texts.push({ name: "Đoạn LaTeX dán", file: true, paste: true, figs: [], text: clean(text.trim()) }); text = ""; ST.cmd = cmd.value = ""; thumbs(); }
+      const files = ST.imgs.length + ST.texts.length, lt = !ST.imgs.length && ST.texts.length && ST.texts.every(x => isLT(x.text)); let c = text.trim() || (files && !cont ? (lt ? LTCMD : DECMD) : "");
+      if (lt && c === DECMD) c = LTCMD; // bấm « Chuẩn hóa thành đề » với tài liệu lý thuyết if (!c) { cmd.focus(); return say("Thầy gửi tệp, hoặc nhập lệnh."); }
       if (!cont && !ST.imgs.length && ST.texts.length > 1 && c === DECMD && ST.texts.every(x => x.file)) { // nhiều tệp: mỗi tệp một đề
         const L = ST.texts, n = L.length; let k = 0; while (L.length) { k++; ST.hist = []; ST.texts = [L[0]]; const ok = await ask(DECMD, null, `Đề ${k}/${n}: ${L[0].name}. `); if (!ok) { ST.texts = L; thumbs(); return false; } L.shift(); ST.texts = L; thumbs(); }
         say(`✅ Xong ${n} đề. Thầy xem lại từng đề rồi bấm lưu.`); return true; }

@@ -564,6 +564,7 @@
         <button class="btn primary" id="eSave">💾 Lưu lên GitHub</button>
         <button class="btn" id="eGem">✨ Chuẩn hóa bằng Gemini</button>
         ${document.getElementById("aAI") ? '<button class="btn primary" id="eAI">🤖 Chụp ảnh / AI soạn thêm</button>' : ""}
+        ${/\/lt\.tex$/.test(p) && window.LHM?.ltPromptDlg ? '<button class="btn" id="eLtP" title="Tạo prompt soạn lại lý thuyết bài này từ SGK bằng NotebookLM">📒 Prompt NotebookLM</button>' : ""}
         <label class="btn">🖼 Tải ảnh<input id="eImg" type="file" accept="image/*" hidden></label>
         <button class="btn ghost" id="eView">Xem trên web</button>
         <span class="muted sm" id="eStat"></span></div>
@@ -571,8 +572,9 @@
       <div class="adm-split"><textarea id="eTxt" spellcheck="false"></textarea><div id="ePrev" class="doc prev"></div></div>`;
     const ta = document.getElementById("eTxt"); ta.value = text;
     ta.oninput = () => { clearTimeout(timer); timer = setTimeout(preview, 600); dirty = true; eStat.textContent = "Chưa lưu"; };
+    ta.onpaste = e => { const t = e.clipboardData?.getData("text/plain"); if (!t || LX.clean(t) === t.replace(/\r\n?/g, "\n")) return; e.preventDefault(); document.execCommand("insertText", false, LX.clean(t)) || ta.setRangeText(LX.clean(t), ta.selectionStart, ta.selectionEnd, "end"); ta.oninput(); };
     ta.onkeydown = e => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); save(); } if (e.key === "Tab") { e.preventDefault(); ta.setRangeText("\t", ta.selectionStart, ta.selectionEnd, "end"); } };
-    eSave.onclick = save; eGem.onclick = geminiFix; if (document.getElementById("eAI")) eAI.onclick = () => document.getElementById("aAI").scrollIntoView({ behavior: "smooth" }); eImg.onchange = upload;
+    eSave.onclick = save; eGem.onclick = geminiFix; document.getElementById("eLtP")?.addEventListener("click", () => window.LHM.ltPromptDlg(A.S.manifest.files.find(x => x.path === p) || A.describe(p))); if (document.getElementById("eAI")) eAI.onclick = () => document.getElementById("aAI").scrollIntoView({ behavior: "smooth" }); eImg.onchange = upload;
     eView.onclick = () => { const f = A.S.manifest.files.find(x => x.path === p); if (f) location.hash = "#/f/" + f.id; else A.toast("Lưu xong, tải lại trang để xem."); };
     preview();
   }
@@ -597,7 +599,7 @@
         }
       }
     } catch (e) { html = `<p class="err">Lỗi đọc LaTeX: ${A.esc(e.message)}</p>`; }
-    return { n, ctx, html: (warn.length ? `<div class="warnBox">⚠ ${warn.slice(0, 8).map(A.esc).join("<br>")}${warn.length > 8 ? "<br>…" : ""}</div>` : "") + `<p class="muted sm">${n} câu</p>` + html };
+    return { n, ctx, html: (warn.length ? `<div class="warnBox">⚠ ${warn.slice(0, 8).map(A.esc).join("<br>")}${warn.length > 8 ? "<br>…" : ""}</div>` : "") + (n || !LX.isTheory(text) ? `<p class="muted sm">${n} câu</p>` : `<p class="muted sm">📘 Tài liệu lý thuyết</p>`) + html };
   }
   function preview() {
     const ta = document.getElementById("eTxt"), out = document.getElementById("ePrev"); if (!ta) return;
@@ -697,7 +699,7 @@
   }
   async function soanAI() {
     const box = document.getElementById("aAI"); if (!box) return;
-    try { if (!window.LHMSoanAI) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/soanai.js?v=3"; s.onload = res; s.onerror = () => rej(Error("Không tải được trợ lý soạn đề.")); document.head.append(s); }); const p = new URLSearchParams(location.hash.split("?")[1] || ""); if (p.has("them")) window.LHMSoanAI.target({ s: p.get("s") || "", g: p.get("g") || "", t: p.get("k") || "" }); window.LHMSoanAI.mount(box, A, aiHost); if (p.has("them") && !p.get("p")) box.scrollIntoView({ block: "start" }); } catch (e) { box.textContent = e.message; }
+    try { if (!window.LHMSoanAI) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/soanai.js?v=4"; s.onload = res; s.onerror = () => rej(Error("Không tải được trợ lý soạn đề.")); document.head.append(s); }); const p = new URLSearchParams(location.hash.split("?")[1] || ""); if (p.has("them")) window.LHMSoanAI.target({ s: p.get("s") || "", g: p.get("g") || "", t: p.get("k") || "" }); window.LHMSoanAI.mount(box, A, aiHost); if (p.has("them") && !p.get("p")) box.scrollIntoView({ block: "start" }); } catch (e) { box.textContent = e.message; }
   }
 
   const PROMPT = `Bạn là trợ lí chuẩn hóa đề Vật lí/Toán viết bằng LaTeX (gói ex_test). Chuẩn hóa đoạn LaTeX dưới đây, KHÔNG đổi nội dung kiến thức, số liệu, đáp án.
@@ -708,18 +710,27 @@ Quy ước:
 - Công thức trong $...$ hoặc \\[...\\]; số thập phân dùng {,} như $0{,}5$; đơn vị \\ \\mathrm{...} cách số bằng \\ ; độ C viết ^\\circ\\mathrm{C}.
 - Lời giải trình bày từng bước, công thức chính đặt trong \\[ \\].
 Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
+  const PROMPT_LT = `Bạn là trợ lí chuẩn hóa TÀI LIỆU LÝ THUYẾT Vật lí/Toán viết bằng LaTeX cho một trang web dạy học. Chuẩn hóa đoạn LaTeX dưới đây, KHÔNG đổi nội dung kiến thức, số liệu, và KHÔNG biến nó thành câu hỏi \\begin{ex}, \\begin{bt}.
+Giữ nguyên các mục và các khung của web (không đổi tên, không gộp, không bỏ):
+- Mục: \\subsection{..}, \\subsubsection{..}, \\paragraph{..}.
+- \\begin{hoatdong}{Tên hoạt động} … \\end{hoatdong} và \\begin{lt} … \\end{lt} (luyện tập): đề rồi \\par rồi \\loigiai{gợi ý trả lời}.
+- \\begin{dl} … \\end{dl}: khung vàng của SGK (định nghĩa, định luật, kết luận), chữ giữ NGUYÊN VĂN; \\begin{kienthuc}, \\begin{dinhnghia}, \\begin{congthuc}, \\begin{chuy}, \\begin{vidumau}, \\begin{emdahoc}, \\begin{emcothe}, \\begin{emcobiet}.
+- Hai cột \\haicotchay{chữ}{hình}; hình TikZ trong \\resizebox{\\linewidth}{!}{…} giữ nguyên từng dòng.
+- Công thức trong $...$, \\[ \\] hoặc \\begin{equation} … \\end{equation}; số thập phân dùng {,} như $0{,}5$; đơn vị \\mathrm{...} cách số bằng \\ ; độ C viết ^\\circ\\mathrm{C}.
+- Danh sách dùng itemize/enumerate, không đánh số tay, không \\textbf.
+Chỉ trả về mã LaTeX, không giải thích, không bọc trong \`\`\`.`;
 
   async function geminiFix() {
     const key = get(K.gm); if (!key) return A.toast("Cần khóa Gemini trong Cài đặt.");
     const ta = document.getElementById("eTxt"), st = document.getElementById("eStat");
     let a = ta.selectionStart, b = ta.selectionEnd; if (a === b) { a = 0; b = ta.value.length; }
-    const part = ta.value.slice(a, b);
+    const part = LX.clean(ta.value.slice(a, b)), lt = LX.isTheory(part);
     if (part.length > 60000) return A.toast("Đoạn quá dài: bôi đen từng phần nhỏ hơn.");
     st.textContent = "Gemini đang xử lí…";
     try {
       const r = await gfetch(`models/${encodeURIComponent(get(K.model) || "gemini-2.5-flash")}:generateContent`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: PROMPT + "\n\n" + part }] }], generationConfig: { temperature: 0.1 } })
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: (lt ? PROMPT_LT : PROMPT) + "\n\n" + part }] }], generationConfig: { temperature: 0.1 } })
       });
       const d = await r.json(); if (!r.ok) throw Error(d.error?.message || r.status);
       let out = (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();

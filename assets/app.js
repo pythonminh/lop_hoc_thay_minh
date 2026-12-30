@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["251", "30/12/2026", ["Trang lý thuyết: định nghĩa, định luật, kết luận chép từ SGK hiện trong khung vàng như sách; khung Luyện tập, Hoạt động hiện rõ; gợi ý trả lời của hoạt động, luyện tập nằm trong nút 💡 Gợi ý trả lời bấm để mở; công thức đánh số không còn lỗi \\label", "ADMIN: dán hoặc gửi tài liệu lý thuyết vào Trợ lý soạn đề, nút Chuẩn hóa bằng Gemini: AI giữ nguyên các mục, khung hoạt động, luyện tập, em đã học… thay vì biến thành câu hỏi; có nút Dùng nguyên đoạn để đưa thẳng vào bài không qua AI", "ADMIN: trang lý thuyết và khung sửa tệp lt.tex có nút 📒 Prompt NotebookLM, tạo sẵn lệnh soạn lại lý thuyết bài đang mở từ SGK, chép sẵn để dán"]],
     ["250", "30/12/2026", ["Trang luyện đề có khung ⚙ Tuỳ chọn luyện tập (bấm để mở): trộn thứ tự câu hỏi, trộn phương án phần 1, ẩn các câu đã làm đúng, nút Làm lại câu chưa đúng (câu đã đúng vẫn giữ) và Làm lại từ đầu"]],
     ["247", "29/12/2026", ["💬 Trợ lý: nút mở bài trong câu trả lời luôn đúng bài (trước đây có lúc mở nhầm môn), gợi ý câu hỏi tiếp không còn hiện mã lạ"]],
     ["246", "29/12/2026", ["💬 Trợ lý: hỏi tìm câu (\"cho tôi các câu về…\", \"có đề nào về…\") thì web tự tìm trong ngân hàng đề và hiện danh sách bấm được ngay dưới câu trả lời; không tìm thấy thì nói rõ", "💬 Trợ lý hiện từng bước đang làm (nghe, tìm trong ngân hàng đề, hỏi AI, đọc) kèm đồng hồ chạy, xong ghi số giây mỗi bước"]],
@@ -485,7 +486,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=62"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=63"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -3502,7 +3503,7 @@ ${items}`;
     return "";
   }
   /* ---------- ADMIN: mã LaTeX, đường dẫn GitHub của từng phần (lý thuyết, phương pháp, ví dụ, câu) ---------- */
-  const SEC = { kienthuc: "Kiến thức", dinhnghia: "Định nghĩa", dinhli: "Định lí", tinhchat: "Tính chất", congthuc: "Công thức", nhanxet: "Nhận xét", cacbuoc: "Các bước thực hiện", phuongphap: "Phương pháp", vidumau: "Ví dụ mẫu", vd: "Ví dụ", chuy: "Chú ý", emcobiet: "Em có biết", emdahoc: "Em đã học", emcothe: "Em có thể", hoatdong: "Hoạt động", dang: "Dạng" };
+  const SEC = { kienthuc: "Kiến thức", dinhnghia: "Định nghĩa", dinhli: "Định lí", tinhchat: "Tính chất", congthuc: "Công thức", nhanxet: "Nhận xét", cacbuoc: "Các bước thực hiện", phuongphap: "Phương pháp", vidumau: "Ví dụ mẫu", vd: "Ví dụ", chuy: "Chú ý", emcobiet: "Em có biết", emdahoc: "Em đã học", emcothe: "Em có thể", hoatdong: "Hoạt động", lt: "Luyện tập", dang: "Dạng" };
   const ghUrl = (f, doc, a, b) => { const ln = i => doc.text.slice(0, i).split("\n").length; return `https://github.com/${REPO}/blob/${BRANCH}/${f.path.split("/").map(encodeURIComponent).join("/")}?plain=1` + (a == null ? "" : `#L${ln(a)}-L${ln(b)}`); };
   // các khung \begin{phuongphap}… trong một đoạn: [{ env, a, b }] theo thứ tự xuất hiện
   function secBlocks(src) {
@@ -3518,9 +3519,34 @@ ${items}`;
     const x = document.createElement("button"); x.type = "button"; x.className = "btn sm secBtn " + cls; x.textContent = "✏️ Sửa · </> Mã"; x.title = "Lấy mã LaTeX, mở đúng dòng trên GitHub hoặc sửa ngay (chỉ ADMIN thấy)";
     x.onclick = e => { e.stopPropagation(); secDialog(f, doc, a, b, title); }; at.append(x); return x;
   }
+  /* ADMIN soạn lại lý thuyết: prompt cho NotebookLM (nguồn là SGK thầy tải lên), đúng các khung web đọc được */
+  function ltPrompt(f) {
+    const bai = lessonName(f.lesson || f.chapter || f.title || ""), ml = [mon(f), (/\d+/.exec(f.grade || "") || [""])[0]].filter(Boolean).join(" ");
+    return `Dựa CHỈ vào nguồn SGK đã tải lên, soạn phần lý thuyết của ${/^Bài\s/i.test(bai) ? "" : "bài "}${bai}${ml ? ` (${ml})` : ""} bằng LaTeX, chỉ xuất code, không giải thích, không bọc trong \`\`\`.
+Quy tắc:
+- Mỗi mục lớn: \\subsubsection{...}; mục nhỏ: \\paragraph{...}. Không đánh số mục bằng tay, không viết \\documentclass hay \\begin{document}.
+- Nội dung lý thuyết: itemize.
+- Mọi nội dung trong khung vàng của SGK (định nghĩa, định luật, kết luận): chép NGUYÊN VĂN, không diễn đạt lại, không thêm bớt chữ nào, đặt trong \\begin{dl} ... \\end{dl}, đúng vị trí như trong SGK. Không đưa vào dl những gì không nằm trong khung vàng.
+- Mỗi câu hỏi/hoạt động trong SGK: \\begin{hoatdong}{Hoạt động [số] trang [trang]} đề bài \\par \\loigiai{ lời giải } \\end{hoatdong}; hoạt động mở đầu bài dùng \\begin{hoatdong}{Khởi động}; nhiều ý thì enumerate.
+- Câu hỏi luyện tập thêm: \\begin{lt} đề \\par \\loigiai{ lời giải } \\end{lt}
+- Cuối bài lần lượt \\begin{emdahoc} ... \\end{emdahoc}, \\begin{emcothe} ... \\end{emcothe}, \\begin{emcobiet} ... \\end{emcobiet}, mỗi khung dùng itemize.
+- Công thức trong dòng $...$, riêng dòng \\[ ... \\] (công thức cần đánh số dùng \\begin{equation} ... \\end{equation}); số thập phân 0{,}6; đơn vị \\mathrm{...}, cách số bằng \\ như $0{,}6\\ \\mathrm{kg/m^3}$.
+- Không dùng \\textbf, không tô đậm.
+- Không dùng tikz, không chèn hình; chỗ cần hình ghi (Xem Hình [số] SGK).
+- Giữ đúng số hoạt động, số trang, thuật ngữ như trong SGK.`;
+  }
+  function ltPromptDlg(f) {
+    const t = ltPrompt(f), d = document.createElement("dialog"); d.className = "ltPr";
+    d.innerHTML = `<h3 style="margin:0 0 6px">📒 Prompt soạn lý thuyết cho NotebookLM</h3><p class="muted sm" style="margin:0 0 8px">Mở NotebookLM, tải SGK của bài lên làm nguồn, dán prompt này vào ô chat. Có mã LaTeX thì bấm ✏️ Sửa cả tệp, dán vào rồi lưu.</p><textarea readonly rows="16" style="width:100%;font:13px/1.5 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:8px 10px">${esc(t)}</textarea><div class="row wrap" style="margin-top:10px;gap:8px"><button type="button" class="btn primary" data-o="go">🔗 Chép và mở NotebookLM</button><button type="button" class="btn" data-o="cp">📋 Chép prompt</button><button type="button" class="btn ghost" data-o="x">Đóng</button></div>`;
+    d.style.cssText = "border:0;border-radius:14px;padding:16px;width:min(760px,96vw);max-height:94dvh";
+    const cp = () => copyText(t).then(() => toast("Đã chép prompt."), () => { d.querySelector("textarea").select(); toast("Máy chặn sao chép: bôi đen rồi Ctrl+C."); });
+    d.onclick = e => { const o = e.target.closest("[data-o]")?.dataset.o; if (o === "go") { cp(); window.open("https://notebooklm.google.com/", "_blank", "noopener"); } else if (o === "cp") cp(); else if (o === "x") d.close(); };
+    d.onclose = () => d.remove(); document.body.append(d); d.showModal(); cp();
+  }
   function secTools(root, f, doc) {
     const bar = document.createElement("div"); bar.className = "ppBar row wrap secBar";
-    bar.innerHTML = `<a class="btn sm" target="_blank" rel="noopener" href="${ghUrl(f, doc)}">🐙 Mở tệp trên GitHub</a><button type="button" class="btn sm">📋 Chép mã cả tệp</button><a class="btn sm" href="#/admin?p=${encodeURIComponent(f.path)}">✏️ Sửa cả tệp</a>`;
+    bar.innerHTML = `<a class="btn sm" target="_blank" rel="noopener" href="${ghUrl(f, doc)}">🐙 Mở tệp trên GitHub</a><button type="button" class="btn sm">📋 Chép mã cả tệp</button><a class="btn sm" href="#/admin?p=${encodeURIComponent(f.path)}">✏️ Sửa cả tệp</a>${f.kind === "lt" ? '<button type="button" class="btn sm ltPrB" title="Tạo prompt soạn lại lý thuyết bài này từ SGK bằng NotebookLM">📒 Prompt NotebookLM</button>' : ""}`;
+    bar.querySelector(".ltPrB")?.addEventListener("click", () => ltPromptDlg(f));
     bar.querySelector("button").onclick = () => copyText(doc.text).then(() => toast("Đã chép mã LaTeX cả tệp."), () => toast("Máy chặn sao chép. Thầy mở tệp trên GitHub để chép."));
     const pop = root.querySelector(".admPop"); // trang có thanh công cụ: đưa 3 nút tệp vào menu 🛠 Công cụ cho gọn
     if (pop) { pop.insertAdjacentHTML("beforeend", '<hr class="admHr">'); pop.append(...bar.children); } else root.querySelector(".doc").before(bar);
@@ -4330,6 +4356,6 @@ QUY TẮC:
     route();
     vipRestore();
   }
-  window.LHM = { S, unlocked, vip, packCatalog, packName, monLop, countQ, loadDoc, describe, REPO, BRANCH, files, outline, lessonName, hashWith, rich, typeset, toast, isAdmin, loadAdminJs, subjects, grades, mon };
+  window.LHM = { S, unlocked, vip, packCatalog, packName, monLop, countQ, loadDoc, describe, REPO, BRANCH, files, outline, lessonName, hashWith, rich, typeset, toast, isAdmin, loadAdminJs, subjects, grades, mon, ltPrompt, ltPromptDlg };
   boot();
 })();

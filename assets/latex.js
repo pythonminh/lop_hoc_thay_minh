@@ -146,7 +146,7 @@
 
   /* ---------- chữ LaTeX -> HTML ---------- */
   const BOXES = { kienthuc: "Kiến thức", dinhnghia: "Định nghĩa", dinhli: "Định lí", tinhchat: "Tính chất", congthuc: "Công thức", nhanxet: "Nhận xét", cacbuoc: "Các bước thực hiện", phuongphap: "Phương pháp", vidumau: "Ví dụ mẫu", emcobiet: "Em có biết",
-    emdahoc: "Em đã học", emcothe: "Em có thể", hoatdong: "Hoạt động", dang: "Dạng", vd: "Ví dụ", chuy: "Chú ý", sanpham: "Sản phẩm dự kiến", mtkt: "Kiến thức", mtnl: "Năng lực", mtpc: "Phẩm chất", mtnlc: "Năng lực chung", mtnlr: "Năng lực đặc thù", mtnls: "Năng lực số", hdmt: "a) Mục tiêu", hdnd: "b) Nội dung", hdsp: "c) Sản phẩm", hdtc: "d) Tổ chức thực hiện", buoc1: "Bước 1 · Chuyển giao nhiệm vụ", buoc2: "Bước 2 · Thực hiện nhiệm vụ", buoc3: "Bước 3 · Báo cáo, thảo luận", buoc4: "Bước 4 · Kết luận, nhận định" };
+    emdahoc: "Em đã học", emcothe: "Em có thể", hoatdong: "Hoạt động", lt: "Luyện tập", dang: "Dạng", vd: "Ví dụ", chuy: "Chú ý", sanpham: "Sản phẩm dự kiến", mtkt: "Kiến thức", mtnl: "Năng lực", mtpc: "Phẩm chất", mtnlc: "Năng lực chung", mtnlr: "Năng lực đặc thù", mtnls: "Năng lực số", hdmt: "a) Mục tiêu", hdnd: "b) Nội dung", hdsp: "c) Sản phẩm", hdtc: "d) Tổ chức thực hiện", buoc1: "Bước 1 · Chuyển giao nhiệm vụ", buoc2: "Bước 2 · Thực hiện nhiệm vụ", buoc3: "Bước 3 · Báo cáo, thảo luận", buoc4: "Bước 4 · Kết luận, nhận định" };
   const MATH_ENVS = { "equation": 0, "equation*": 0, "align": 1, "align*": 1, "aligned": 1, "eqnarray": 2, "eqnarray*": 2,
     "gather": 0, "gather*": 0, "gathered": 0, "multline*": 0, "cases": 3, "array": 3, "matrix": 3, "pmatrix": 3 };
   const IGNORE = new Set(("centering noindent medskip smallskip bigskip newpage clearpage pagebreak hfill vfill hrule " +
@@ -170,10 +170,10 @@
   function paragraphs(html) {
     const parts = html.split(/\n[ \t]*\n+|<!--par-->/).map(x => x.trim()).filter(Boolean);
     if (parts.length <= 1) return parts[0] || "";
-    return parts.map(p => /^<(div|ol|ul|table|figure|h\d|p)\b/.test(p) ? p : "<p>" + p + "</p>").join("");
+    return parts.map(p => /^<(div|ol|ul|table|figure|h\d|p|details)\b/.test(p) ? p : "<p>" + p + "</p>").join("");
   }
   function mathSpan(tex, display) {
-    const t = tex.trim(); if (!t) return "";
+    const t = tex.replace(/\\(label|nonumber|notag)\b(\{[^{}]*\})?/g, "").trim(); if (!t) return "";
     return display ? `<div class="mx">\\[${esc(t)}\\]</div>` : `<span class="mx">\\(${esc(t)}\\)</span>`;
   }
 
@@ -225,14 +225,15 @@
             out += !t && /^\s*Phương pháp/i.test(s.slice(p, p + 80)) ? "" : t ? `<div class="dangT"><span class="dn">Dạng</span><span class="dt">${inline(t, ctx)}</span></div>` : `<div class="box-h b-pp">💡 Phương pháp giải</div>`;
             i = p; continue;
           }
+          if (env === "hoatdong" || env === "lt") ctx.hd = true;
           let title = BOXES[env]; const a = env === "hoatdong" ? group(s, p) : /^(dinhnghia|dinhli|tinhchat|congthuc|nhanxet|cacbuoc)$/.test(env) ? opt(s, p) : null; if (a) p = a[1]; // \begin{dinhnghia}[tên gọi]
-          const ic = { dinhnghia: "📘 ", dinhli: "📐 ", tinhchat: "🔷 ", congthuc: "🧮 ", nhanxet: "💬 ", cacbuoc: "📝 ", phuongphap: "💡 ", kienthuc: "📘 ", vidumau: "✍️ ", vd: "✍️ ", chuy: "⚠️ ", emcobiet: "🌟 ", sanpham: "🎯 ", mtkt: "📚 ", mtnl: "🧠 ", mtpc: "💚 ", mtnlc: "🤝 ", mtnlr: "🔬 ", mtnls: "💻 ", hdmt: "🎯 ", hdnd: "📋 ", hdsp: "📦 ", hdtc: "⚙️ ", buoc1: "1️⃣ ", buoc2: "2️⃣ ", buoc3: "3️⃣ ", buoc4: "4️⃣ " }[env] || "";
+          const ic = { dinhnghia: "📘 ", dinhli: "📐 ", tinhchat: "🔷 ", congthuc: "🧮 ", nhanxet: "💬 ", cacbuoc: "📝 ", phuongphap: "💡 ", kienthuc: "📘 ", vidumau: "✍️ ", vd: "✍️ ", chuy: "⚠️ ", emcobiet: "🌟 ", lt: "✏️ ", sanpham: "🎯 ", mtkt: "📚 ", mtnl: "🧠 ", mtpc: "💚 ", mtnlc: "🤝 ", mtnlr: "🔬 ", mtnls: "💻 ", hdmt: "🎯 ", hdnd: "📋 ", hdsp: "📦 ", hdtc: "⚙️ ", buoc1: "1️⃣ ", buoc2: "2️⃣ ", buoc3: "3️⃣ ", buoc4: "4️⃣ " }[env] || "";
           out += `<div class="box-h b-${env === "phuongphap" ? "pp" : env}">${ic}${a && a[0].trim().startsWith(title) ? "" : esc(title) + (a && a[0].trim() ? ": " : "")}${a && a[0].trim() ? inline(a[0], ctx) : ""}</div>`; i = p; continue;
         }
         const [e, after] = findEnd(s, p, env);
         out += environment(env, s.slice(p, e), ctx); i = after; continue;
       }
-      if (name === "end") { const g = group(s, p); i = g ? g[1] : p; continue; }
+      if (name === "end") { const g = group(s, p); if (g && /^(hoatdong|lt)$/.test(g[0].trim())) ctx.hd = false; i = g ? g[1] : p; continue; }
       if (name === "item" || name === "itemch") { const o = opt(s, p); out += `<!--item${o ? ":" + esc(o[0]) : ""}-->`; i = o ? o[1] : p; continue; }
       if (name === "par" || name === "newline") { out += name === "par" ? "<!--par-->" : "<br>"; i = p; continue; }
       if (IGNORE.has(name)) { i = p; continue; }
@@ -243,6 +244,8 @@
       if (name === "textcolor") { const a = group(s, p), b = a && group(s, a[1]); out += !b ? "" : ctx.khung && a[0].trim() === "red" ? `<span class="kvD">${inline(b[0], ctx)}</span>` : inline(b[0], ctx); i = b ? b[1] : p; continue; }
       if (name === "dangbt") { const g = group(s, p); if (g) out += `<div class="dang">${inline(g[0], ctx)}</div>`; i = g ? g[1] : p; continue; }
       if (name === "nguon") { const g = group(s, p); i = g ? g[1] : p; continue; }
+      if (name === "loigiai" && ctx.hd) { // lời giải của hoạt động, luyện tập trong tài liệu lý thuyết: bấm để mở
+        const g = group(s, p); if (g && g[0].trim()) out += `<details class="lgT"><summary>💡 Gợi ý trả lời</summary><div>${paragraphs(inline(g[0], ctx))}</div></details>`; i = g ? g[1] : p; continue; }
       if (name === "chuy" || name === "luuy" || name === "ghichu" || name === "vidu") {
         const g = group(s, p); const lab = { chuy: "", luuy: "Lưu ý. ", ghichu: "Ghi chú. ", vidu: "Ví dụ. " }[name];
         out += `<div class="note">${lab ? "<b>" + lab + "</b>" : ""}${g ? inline(g[0], ctx) : ""}</div>`; i = g ? g[1] : p; continue;
@@ -299,7 +302,7 @@
       const k = MATH_ENVS[env];
       if (k === 2) t = t.replace(/&\s*=\s*&/g, "&=").replace(/&([^&\\]*)&/g, "&$1");
       if (k === 3) return mathSpan(`\\begin{${env}}${body}\\end{${env}}`, true);
-      if (k === 1 || k === 2) t = `\\begin{aligned}${t.replace(/\\(label|nonumber|notag)(\{[^}]*\})?/g, "")}\\end{aligned}`;
+      if (k === 1 || k === 2) t = `\\begin{aligned}${t}\\end{aligned}`;
       if (k === 0 && /\\\\/.test(t)) t = `\\begin{gathered}${t}\\end{gathered}`;
       return mathSpan(t, true);
     }
@@ -333,7 +336,7 @@
         ctx.tikz.push(src);
         return `<figure class="tikz" data-k="${ctx.tikz.length - 1}"><span class="spin">Đang vẽ hình…</span></figure>`;
       }
-      case "khungvang": { // khung kiến thức viền vàng như trong SGK: \\begin{khungvang}[SGK tr. 46]; chữ đỏ: \\textcolor{red}{…}
+      case "dl": case "khungvang": { // dl: khung vàng SGK (định nghĩa, định luật, kết luận chép nguyên văn); khung kiến thức viền vàng như trong SGK: \\begin{khungvang}[SGK tr. 46]; chữ đỏ: \\textcolor{red}{…}
         const o = opt(body, 0), old = ctx.khung; ctx.khung = true; const h = paragraphs(inline(o ? body.slice(o[1]) : body, ctx)); ctx.khung = old;
         return `<div class="khungvang">${o ? `<span class="kvT">${esc(o[0])}</span>` : ""}${h}</div>`; }
       case "scope": case "axis": return "";
@@ -349,5 +352,13 @@
     }
   }
 
-  global.LX = { parseDoc, parseQuestion, render, stripComments, esc };
+  // dán từ trang web, Word: thực thể HTML (&#x9; &amp; &lt; …) đổi lại thành kí tự, bỏ kí tự lạ, xuống dòng kiểu Windows
+  const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+  function clean(t) {
+    return String(t || "").replace(/\r\n?/g, "\n").replace(/[\u200b\ufeff]/g, "").replace(/\u00a0/g, " ")
+      .replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (m, k) => { k = k.toLowerCase(); const c = k[0] === "#" ? parseInt(k[1] === "x" ? k.slice(2) : k.slice(1), k[1] === "x" ? 16 : 10) : -1; return c === 9 || c === 10 || c >= 32 && c < 0x110000 ? String.fromCodePoint(c) : ENT[k] ?? m; });
+  }
+  // tài liệu lý thuyết (không có câu \begin{ex}, \begin{bt}): hoạt động, ghi nhớ, luyện tập, em đã học…
+  const isTheory = t => !/\\begin\{(ex|bt)\}/.test(t) && /\\begin\{(hoatdong|dl|lt|kienthuc|dinhnghia|dinhli|congthuc|tinhchat|chuy|vidumau|phuongphap|emdahoc|emcothe|emcobiet|khungvang)\}|\\(haicotchay|immini|paragraph|(sub)*section)\b/.test(t);
+  global.LX = { parseDoc, parseQuestion, render, stripComments, esc, clean, isTheory };
 })(window);
