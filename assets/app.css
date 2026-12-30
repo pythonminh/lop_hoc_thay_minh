@@ -1064,3 +1064,16 @@ body.fsOn main{padding-top:0}body.fsOn .fbar{top:0}body.fsOn .pageT{font-size:18
 .qh{gap:5px}
 /* nhãn Câu / loại / mức độ không bao giờ xuống dòng (khi ghi hình, ảnh chụp đề dựng lại bằng phông dự phòng rộng hơn nên chữ bị gãy, mất số câu) */
 .qno,.qtype,.qlv,.qcl,.dangName{white-space:nowrap;flex:none}
+/* ⚙ Tuỳ chọn luyện tập: khung gập, mặc định đóng, một hàng gọn */
+.pOpt{margin:0 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pOpt>summary{cursor:pointer;padding:6px 12px;font-weight:700;font-size:14.5px;color:var(--blue);list-style:none;user-select:none}
+.pOpt>summary::-webkit-details-marker{display:none}
+.pOpt>summary::before{content:"▸ ";display:inline-block;width:1em}.pOpt[open]>summary::before{content:"▾ "}
+.pOpt .poBody{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:2px 12px 10px;font-size:14.5px}
+.pOpt label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.pOpt input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--blue)}
+.pOpt .poBtns{display:inline-flex;flex-wrap:wrap;gap:8px}
+.pOpt .btn.primary{background:var(--blue);border-color:var(--blue)}
+.pOpt .poRst{background:#ea580c;border-color:#ea580c;color:#fff}
+.pOpt .btn:disabled{opacity:.5;cursor:default}
+@media (max-width:600px){.pOpt .poBody{font-size:14px;gap:4px 12px}.pOpt label{white-space:normal}}

@@ -363,6 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["249", "30/12/2026", ["Trang luyện đề có khung ⚙ Tuỳ chọn luyện tập (bấm để mở): trộn thứ tự câu hỏi, trộn phương án phần 1, ẩn các câu đã làm đúng, nút Làm lại câu chưa đúng (câu đã đúng vẫn giữ) và Làm lại từ đầu"]],
     ["247", "29/12/2026", ["💬 Trợ lý: nút mở bài trong câu trả lời luôn đúng bài (trước đây có lúc mở nhầm môn), gợi ý câu hỏi tiếp không còn hiện mã lạ"]],
     ["246", "29/12/2026", ["💬 Trợ lý: hỏi tìm câu (\"cho tôi các câu về…\", \"có đề nào về…\") thì web tự tìm trong ngân hàng đề và hiện danh sách bấm được ngay dưới câu trả lời; không tìm thấy thì nói rõ", "💬 Trợ lý hiện từng bước đang làm (nghe, tìm trong ngân hàng đề, hỏi AI, đọc) kèm đồng hồ chạy, xong ghi số giây mỗi bước"]],
     ["245", "29/12/2026", ["Nút 💬 Trợ lý ở góc dưới bên phải mọi trang: hỏi bằng giọng nói tiếng Việt hoặc gõ. Trợ lý biết web có môn nào, lớp nào, mấy chương, mấy bài, giải thích khái niệm và tìm câu tương tự trong ngân hàng đề, bấm vào là mở đúng câu"]],
@@ -1539,6 +1540,9 @@
   /* ---------- xáo trộn đề: thứ tự câu trong từng phần + phương án trắc nghiệm ---------- */
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const newSeed = () => (crypto.getRandomValues(new Uint32Array(1))[0] | 1);
+  // ⚙ Tuỳ chọn luyện tập, lưu trên máy: đề (e) và bài tập (b) nhớ riêng; ẩn câu đúng dùng chung
+  const poGet = f => { const a = store.get("lhm-popt", {}), k = f.kind === "exam" ? "e" : "b", d = f.kind === "exam"; return { q: a[k + "q"] ?? d, o: a[k + "o"] ?? d, h: !!a.h }; };
+  const poSet = (f, key, v) => { const a = store.get("lhm-popt", {}); a[key === "h" ? "h" : (f.kind === "exam" ? "e" : "b") + key] = v; store.set("lhm-popt", a); };
   function shuf(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   const SEC_NAME = { TN: "Phần I. Trắc nghiệm nhiều lựa chọn", DS: "Phần II. Trắc nghiệm đúng sai", TLN: "Phần III. Trả lời ngắn", TL: "Phần IV. Tự luận" };
   // tiêu đề phần (Phần I/II/III/IV, Trắc nghiệm, Đúng sai, Trả lời ngắn, Tự luận): trả về loại để tô màu, không phải tiêu đề phần thì ""
@@ -1564,24 +1568,25 @@
   function mixQ(q, r) {
     if (q.type !== "TN" || !q.options || q.options.length !== 4) return { ...q };
     const ord = shuf([0, 1, 2, 3], r);
-    return { ...q, options: ord.map(i => q.options[i]), answer: q.answer == null ? q.answer : ord.indexOf(q.answer) };
+    return { ...q, options: ord.map(i => q.options[i]), answer: q.answer == null ? q.answer : ord.indexOf(q.answer), oord: ord }; // oord[i]: phương án gốc đang ở vị trí i
   }
   function mixList(qs, seed) {
     if (!seed) return qs; const r = rng(seed), units = [], byCl = new Map();
     for (const q of qs) { if (q.cl) { if (!byCl.has(q.cl)) { const u = []; byCl.set(q.cl, u); units.push(u); } byCl.get(q.cl).push(q); } else units.push([q]); }
     return shuf(units, r).flat().map(q => mixQ(q, r));
   }
-  function mixDoc(doc, seed) {
-    if (!seed) return doc;
-    const r = rng(seed), nodes = []; let run = [];
-    const flush = () => { if (run.length) { for (const n of shuf(run, r)) nodes.push({ ...n, q: mixQ(n.q, r) }); run = []; } };
+  // o.q: xáo thứ tự câu (trong từng phần), o.o: xáo phương án A–D; exam: đánh số lại theo phần như đề thi
+  function mixDoc(doc, seed, o = { q: true, o: true }, exam = true) {
+    if (!seed || (!o.q && !o.o)) return doc;
+    const r = rng(seed), nodes = [], mq = q => o.o ? mixQ(q, r) : { ...q }; let run = [];
+    const flush = () => { if (run.length) { for (const n of o.q ? shuf(run, r) : run) nodes.push({ ...n, q: mq(n.q) }); run = []; } };
     for (const n of doc.nodes) {
-      if (n.t === "q" && n.q.cl) { flush(); nodes.push({ ...n, q: mixQ(n.q, r) }); continue; } // câu đề chùm: giữ nguyên chỗ và thứ tự
+      if (n.t === "q" && n.q.cl) { flush(); nodes.push({ ...n, q: mq(n.q) }); continue; } // câu đề chùm: giữ nguyên chỗ và thứ tự
       if (n.t === "q" && (!run.length || run[0].q.type === n.q.type)) run.push(n); else { flush(); if (n.t === "q") run.push(n); else nodes.push(n); }
     }
     flush();
     let no = 0; for (const n of nodes) if (n.t === "q") { n.q.ono = n.q.no; n.q.no = ++no; } // ono: số câu gốc, dùng cho đánh dấu
-    numberDoc(nodes, true);
+    numberDoc(nodes, exam);
     return { ...doc, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q) };
   }
 
@@ -1700,11 +1705,17 @@
     if (location.hash.split("?")[0] !== "#/f/" + id) return;
     if (f.live && f.kind === "exam") view().querySelector("h1.pageT").firstChild.data = f.title; // tên thật đọc từ nội dung đề
     if (f.kind === "kh") { $(".loading").remove(); renderKh(f, doc); return; }
-    if (f.kind === "exam") { // đề: mỗi lần mở (khi chưa làm dở) xáo thứ tự câu trong từng phần và phương án A–D
-      const MIX = "lhm-mix-" + f.id, busy = Object.keys(store.get("lhm-practice-" + f.id, {})).length;
+    // ⚙ Tuỳ chọn luyện tập (học sinh): trộn câu, trộn phương án, ẩn câu đã đúng. Đề mặc định trộn cả hai như trước, bài tập mặc định giữ nguyên thứ tự
+    const PKEY = "lhm-practice-" + f.id, po = poGet(f), canPo = !isAdmin() && doc.qs.some(q => q.type !== "TL");
+    const mo = isAdmin() ? { q: f.kind === "exam", o: f.kind === "exam" } : po;
+    if (mo.q || mo.o) { // mỗi lần mở (khi chưa làm dở) xáo lại; đang làm dở thì giữ cách xáo cũ
+      const MIX = "lhm-mix-" + f.id, busy = Object.keys(store.get(PKEY, {})).length;
       let seed = busy ? store.get(MIX) : 0; if (!seed) { seed = newSeed(); store.set(MIX, seed); }
-      doc = mixDoc(doc, seed);
+      doc = f.kind === "exam" ? mixDoc(doc, seed, mo) : mixDoc(doc, seed, { q: false, o: mo.o }, false); // bài tập: thứ tự câu xáo trong từng dạng, xem dưới
+      mo.seed = seed;
     }
+    { const RM = "lhm-remap-" + f.id, pend = store.get(RM); // vừa đổi cách trộn: đưa bài đã làm (theo câu, phương án gốc) về đúng chỗ mới
+      if (pend) { store.del(RM); const a = {}; for (const q of doc.qs) { const v = pend[q.ono || q.no]; if (v !== undefined) a[q.no] = q.type === "TN" && q.oord ? q.oord.indexOf(+v) : v; } store.set(PKEY, a); } }
     const ctx = { tikz: [] };
     const types = [...new Set(doc.qs.map(q => q.type))].sort((a, b) => Object.keys(TYPE_NAME).indexOf(a) - Object.keys(TYPE_NAME).indexOf(b));
     const fbar = doc.qs.length ? `<div class="fbar"><div class="filters"><button class="chip goC" type="button" data-back title="Quay lại trang vừa xem" aria-label="Quay lại"${HIST.length > 1 ? "" : " disabled"}>← Quay lại</button><a class="chip goC" href="${esc($("#goBar a")?.getAttribute("href") || "#/")}">${esc($("#goBar a")?.textContent || "↑")}</a><button class="chip tocBtn" type="button">☰ Mục lục</button>${canFs() ? '<button class="chip fsChip" type="button" title="Phần câu hỏi chiếm hết màn hình">⛶ Toàn màn hình</button>' : ""}<button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div><div class="pbar"><span id="pbarFill"></span></div></div>` : "";
@@ -1732,6 +1743,17 @@
     });
     if (isBt(f)) { const at = new Map(); plan.forEach((x, i) => { if (x.n.t === "q" && x.g && !at.has(x.g)) at.set(x.g, i); }); groups.sort((x, y) => (at.get(x) ?? 1e9) - (at.get(y) ?? 1e9)); } // số dạng theo thứ tự hiện trên trang
     { let k = 0, z = 0; for (const g of groups) g.no = g.n ? ++k : "x" + ++z; } // dạng chưa có câu không chiếm số thứ tự
+    if (mo.q && f.kind !== "exam") { // bài tập: xáo các câu liền nhau cùng dạng, cùng loại (không đụng đề chùm); số câu (q.no) giữ nguyên nên bài đã làm không lệch
+      const r = rng(mo.seed ^ 0x5bd1e995); let i = 0;
+      while (i < plan.length) {
+        const a = plan[i], ok = x => x && x.n.t === "q" && !x.n.q.cl && x.n.q.type === a.n.q.type && x.g === a.g;
+        if (a.n.t !== "q" || a.n.q.cl) { i++; continue; }
+        let j = i + 1; while (ok(plan[j])) j++;
+        if (j - i > 1) plan.splice(i, j - i, ...shuf(plan.slice(i, j), r));
+        i = j;
+      }
+      let d = 0; for (const x of plan) if (x.n.t === "q") x.n.q.dno = ++d;
+    }
     const multi = groups.length >= 2;
     let body = "", shown = null, tk = 0; const seenH = new Set();
     for (const [k, it] of plan.entries()) {
@@ -1745,8 +1767,9 @@
     }
     const listD = groups.filter(g => g.n); // dạng chưa có câu nào thì không đưa vào danh sách chọn
     const dangNav = multi && listD.length && !isOn(f) ? `<nav class="dangNav" hidden><div class="dnBox"><header><b>📂 Chọn dạng bài</b><button type="button" class="dnX" aria-label="Đóng">✕</button></header><div class="dnL"><button type="button" class="dchip all" data-d=""><span>☰</span><em>Tất cả các dạng</em><small>${doc.qs.length} câu</small></button>${listD.map(g => `<button type="button" class="dchip" data-d="${g.no}"><span>${g.no}</span><em>${esc(g.name)}</em><small>${g.n} câu</small></button>`).join("")}</div></div></nav>` : "";
+    const poH = canPo ? `<details class="pOpt"${sessionStorage.getItem("lhm-popt-open") ? " open" : ""}><summary>⚙ Tuỳ chọn luyện tập</summary><div class="poBody"><label><input type="checkbox" data-po="q"${po.q ? " checked" : ""}> Trộn thứ tự câu hỏi</label>${doc.qs.some(q => q.type === "TN") ? `<label><input type="checkbox" data-po="o"${po.o ? " checked" : ""}> Trộn thứ tự phương án (phần 1)</label>` : ""}<label><input type="checkbox" data-po="h"${po.h ? " checked" : ""}> Ẩn các câu đã làm đúng</label><span class="poBtns"><button type="button" class="btn sm primary" id="poRedo" disabled>Làm lại câu chưa đúng</button><button type="button" class="btn sm poRst" id="poReset">Làm lại từ đầu</button></span></div></details>` : "";
     $(".loading").remove();
-    view().insertAdjacentHTML("beforeend", tools + (doc.qs.length && !f.local && !adminSession() && !leaderGroup() ? watchNote("Thầy xem được em đang làm bài này, câu nào đúng, câu nào sai.") : "") + (admAct ? fbar.replace('<button class="chip tocBtn"', admAct + '<button class="chip tocBtn"') : fbar) + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
+    view().insertAdjacentHTML("beforeend", tools + (doc.qs.length && !f.local && !adminSession() && !leaderGroup() ? watchNote("Thầy xem được em đang làm bài này, câu nào đúng, câu nào sai.") : "") + (admAct ? fbar.replace('<button class="chip tocBtn"', admAct + '<button class="chip tocBtn"') : fbar) + poH + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
     view().querySelector(".fbar [data-back]")?.addEventListener("click", () => history.back());
     if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); }
     else view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(p => { if (p.querySelector(".box-h")) boxLT(p); }); // phương pháp, ví dụ mẫu đặt ngay trong trang dạng bài
@@ -1761,10 +1784,10 @@
       const h = multi && [...view().querySelectorAll(".doc .dangH[id]")].find(x => x.querySelector(".dt").textContent === t.name);
       if (h) h.append(b); else if (!multi) { const w = document.createElement("div"); w.className = "ppBar"; w.append(b); view().querySelector(".doc").before(w); }
     }
-    let fType = "", fDang = "", fLv = null; S.dangOn = "";
+    let fType = "", fDang = "", fLv = null, hideOk = canPo && po.h; S.dangOn = "";
     const dgW = dgKey(params().get("dg")); // mở từ trang Phương pháp: chỉ hiện câu của dạng đó
     const applyFilter = () => {
-      for (const q of view().querySelectorAll(".doc .q")) q.hidden = (fType === "mark" ? !q.classList.contains("marked") : fType && q.dataset.type !== fType) || (fDang && q.dataset.d !== fDang) || (fLv !== null && q.dataset.lv !== fLv);
+      for (const q of view().querySelectorAll(".doc .q")) q.hidden = (fType === "mark" ? !q.classList.contains("marked") : fType && q.dataset.type !== fType) || (fDang && q.dataset.d !== fDang) || (fLv !== null && q.dataset.lv !== fLv) || (hideOk && !!q.querySelector(".res.ok"));
       const lb = view().querySelector(".lvFilt"); if (lb) { lb.hidden = fLv === null; lb.querySelector("b").textContent = fLv ? LEVEL_NAME[fLv] : "Chưa phân mức"; }
       const vis = d => [...view().querySelectorAll(`.doc .q[data-d="${d}"]`)].some(q => !q.hidden);
       for (const p of view().querySelectorAll(".doc .prose,.doc .dh"))
@@ -1772,7 +1795,7 @@
       for (const h of view().querySelectorAll(".doc .dangH")) h.hidden = ![...view().querySelectorAll(`.doc .q[data-d="${h.dataset.d}"]`)].some(q => !q.hidden);
       if (fDang) [...view().querySelectorAll(".doc .dangH")].filter(h => !h.hidden).slice(1).forEach(h => { h.hidden = true; }); // đang xem một dạng: chỉ cần một tiêu đề
       let em = view().querySelector(".noQ"); if (!em) { em = document.createElement("p"); em.className = "muted noQ"; view().querySelector(".doc")?.before(em); }
-      em.hidden = [...view().querySelectorAll(".doc .q")].some(q => !q.hidden); em.textContent = "Không có câu nào khớp bộ lọc. Chọn « Tất cả » để xem lại các câu.";
+      em.hidden = [...view().querySelectorAll(".doc .q")].some(q => !q.hidden); em.textContent = hideOk && !fType && !fDang && fLv === null ? "Em đã làm đúng hết các câu. Bỏ chọn « Ẩn các câu đã làm đúng » để xem lại." : "Không có câu nào khớp bộ lọc. Chọn « Tất cả » để xem lại các câu.";
       for (const d of view().querySelectorAll(".dangNav .dchip")) d.classList.toggle("on", d.dataset.d === fDang);
       S.dangOn = listD.find(g => String(g.no) === fDang)?.name || "";
       const db = view().querySelector(".dangB"), at = listD.findIndex(g => String(g.no) === fDang); if (db) { db.classList.toggle("on", at >= 0); db.querySelector("span").textContent = at < 0 ? `Dạng bài (${listD.length})` : `Dạng ${fDang}: ${listD[at].name}`; }
@@ -1811,6 +1834,19 @@
         fDang = String(g.no); applyFilter();
       }
     }
+    const pOpt = view().querySelector(".pOpt");
+    if (pOpt) {
+      pOpt.addEventListener("toggle", () => pOpt.open ? sessionStorage.setItem("lhm-popt-open", "1") : sessionStorage.removeItem("lhm-popt-open"));
+      for (const c of pOpt.querySelectorAll("input[data-po]")) c.onchange = () => {
+        const k = c.dataset.po; poSet(f, k, c.checked);
+        if (k === "h") { hideOk = c.checked; applyFilter(); return; }
+        const cur = store.get(PKEY, {}), orig = {}; // giữ bài đã làm: ghi lại theo số câu gốc, phương án gốc rồi vẽ lại đề
+        for (const q of doc.qs) { const v = cur[q.no]; if (v !== undefined) orig[q.ono || q.no] = q.type === "TN" && q.oord ? q.oord[+v] : v; }
+        if (Object.keys(orig).length) store.set("lhm-remap-" + f.id, orig);
+        store.del("lhm-mix-" + f.id); route();
+      };
+    }
+    if (hideOk) applyFilter();
     if (f.kind === "pp") ppDangs(view(), f, doc);
     const mb = view().querySelector(".moreB"); if (mb) mb.onclick = () => { const on = mb.closest(".tools").classList.toggle("more"); mb.setAttribute("aria-expanded", on); mb.textContent = on ? "▴ Thu gọn" : "⋯ Thêm"; };
     if (doc.qs.length) bindQNav({
@@ -1819,7 +1855,7 @@
         if (!c.classList.contains("checked")) return { s: v ? "half" : "", v };
         return { s: /chưa có đáp/.test(r?.textContent || "") ? "na" : r?.classList.contains("ok") ? "ok" : "bad", v };
       },
-      reveal: () => { fType = ""; fDang = ""; fLv = null; for (const x of view().querySelectorAll(".filters .chip[data-t]")) x.classList.toggle("on", !x.dataset.t); applyFilter(); }
+      reveal: () => { fType = ""; fDang = ""; fLv = null; if (hideOk) { hideOk = false; poSet(f, "h", false); const hc = view().querySelector('.pOpt input[data-po="h"]'); if (hc) hc.checked = false; } for (const x of view().querySelectorAll(".filters .chip[data-t]")) x.classList.toggle("on", !x.dataset.t); applyFilter(); }
     });
     if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const liv = $("#liveBtn"); if (liv) liv.onclick = async () => { try { await loadLive(); await window.LHMLive.start(liveApi(), f); } catch (e) { toast("Không mở được: " + (e?.message || e)); } }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); const rtb = $("#rtBtn"); if (rtb) rtb.onclick = () => rateDialog(f, doc); const rwb = $("#rwBtn"); if (rwb) rwb.onclick = () => rewriteDialog(f, doc); const ddb = $("#ddBtn"); if (ddb) ddb.onclick = () => dedupeDialog(f, doc); }
     if ($("#duel") && !f.local && doc.qs.some(q=>["TN","DS","TLN"].includes(q.type)&&q.answer!=null)) {
@@ -2409,6 +2445,7 @@
       if (el) el.innerHTML = n ? `Đã kiểm tra <b>${d}/${n}</b> câu` : "";
       const pf = $("#pbarFill"); if (pf) pf.style.width = (n ? Math.round(d / n * 100) : 0) + "%";
       const r = $("#resetPractice"); if (r) r.hidden = !d;
+      const rd = $("#poRedo"); if (rd) { const w = wrongNow().length; rd.disabled = !w; rd.textContent = "Làm lại câu chưa đúng" + (w ? ` (${w})` : ""); }
       if (student() && n) { // chỉ ghi khi làm thêm câu: mở đề trên máy khác (chưa có bài làm) không xóa tiến trình cũ
         const a = store.get(KEY, {}), c = doc.qs.filter(q => q.type !== "TL" && verdict(q, a[q.no]) === true).length, p = PG.all[f.id] || {};
         if (d > (p.d || 0) || (d && d === p.d && p.c !== c)) setProg(f, { d, c, t: n, ...(d >= n && !p.x ? { x: Date.now() } : {}) });
@@ -2433,6 +2470,7 @@
       if (q.type === "TLN") { const ok = tlnOk(v, q.answer); return ok == null ? "na" : !!ok; }
       return null;
     };
+    function wrongNow() { const a = store.get(KEY, {}); return doc.qs.filter(q => q.type !== "TL" && verdict(q, a[q.no]) === false); }
     const summary = $("#summaryBtn");
     if (summary) summary.onclick = () => {
       const ans = store.get(KEY, {}), qs = doc.qs.filter(q => q.type !== "TL");
@@ -2456,8 +2494,12 @@
       d.querySelector("#sumRedo").onclick = () => { const cur = store.get(KEY, {}); wrong.forEach(x => delete cur[x.q.no]); store.set(KEY, cur); d.close(); toast("Đã mở lại " + wrong.length + " câu sai để làm lại."); route(); };
       d.querySelector("#sumClear").onclick = () => { if (confirm("Xóa toàn bộ tiến độ luyện tập của đề này?")) { store.del(KEY); store.del("lhm-mix-" + f.id); setProg(f, { d: null, c: null }); d.close(); route(); } };
     };
-    const reset = $("#resetPractice");
-    if (reset) reset.onclick = () => { if (confirm("Làm lại bài: xóa các câu đã kiểm tra để làm lại từ đầu (đề sẽ được xáo lại)?")) { store.del(KEY); store.del("lhm-mix-" + f.id); setProg(f, { d: null, c: null }); route(); } };
+    const reset = $("#resetPractice"), restart = () => { if (confirm("Làm lại bài: xóa các câu đã kiểm tra để làm lại từ đầu (đề sẽ được xáo lại)?")) { store.del(KEY); store.del("lhm-mix-" + f.id); setProg(f, { d: null, c: null }); route(); } };
+    if (reset) reset.onclick = restart;
+    const poR = $("#poReset"); if (poR) poR.onclick = () => Object.keys(store.get(KEY, {})).length ? restart() : (store.del("lhm-mix-" + f.id), route());
+    const poW = $("#poRedo"); if (poW) poW.onclick = () => { // mở lại các câu làm sai; câu đã đúng vẫn khóa
+      const cur = store.get(KEY, {}), w = wrongNow(); if (!w.length) return; w.forEach(q => delete cur[q.no]); store.set(KEY, cur); toast("Đã mở lại " + w.length + " câu chưa đúng để làm lại."); route();
+    };
     updateProgress(); paintState();
   }
 
