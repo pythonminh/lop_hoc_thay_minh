@@ -363,7 +363,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
-    ["249", "30/12/2026", ["Trang luyện đề có khung ⚙ Tuỳ chọn luyện tập (bấm để mở): trộn thứ tự câu hỏi, trộn phương án phần 1, ẩn các câu đã làm đúng, nút Làm lại câu chưa đúng (câu đã đúng vẫn giữ) và Làm lại từ đầu"]],
+    ["250", "30/12/2026", ["Trang luyện đề có khung ⚙ Tuỳ chọn luyện tập (bấm để mở): trộn thứ tự câu hỏi, trộn phương án phần 1, ẩn các câu đã làm đúng, nút Làm lại câu chưa đúng (câu đã đúng vẫn giữ) và Làm lại từ đầu"]],
     ["247", "29/12/2026", ["💬 Trợ lý: nút mở bài trong câu trả lời luôn đúng bài (trước đây có lúc mở nhầm môn), gợi ý câu hỏi tiếp không còn hiện mã lạ"]],
     ["246", "29/12/2026", ["💬 Trợ lý: hỏi tìm câu (\"cho tôi các câu về…\", \"có đề nào về…\") thì web tự tìm trong ngân hàng đề và hiện danh sách bấm được ngay dưới câu trả lời; không tìm thấy thì nói rõ", "💬 Trợ lý hiện từng bước đang làm (nghe, tìm trong ngân hàng đề, hỏi AI, đọc) kèm đồng hồ chạy, xong ghi số giây mỗi bước"]],
     ["245", "29/12/2026", ["Nút 💬 Trợ lý ở góc dưới bên phải mọi trang: hỏi bằng giọng nói tiếng Việt hoặc gõ. Trợ lý biết web có môn nào, lớp nào, mấy chương, mấy bài, giải thích khái niệm và tìm câu tương tự trong ngân hàng đề, bấm vào là mở đúng câu"]],
@@ -1709,7 +1709,7 @@
     const PKEY = "lhm-practice-" + f.id, po = poGet(f), canPo = !isAdmin() && doc.qs.some(q => q.type !== "TL");
     const mo = isAdmin() ? { q: f.kind === "exam", o: f.kind === "exam" } : po;
     if (mo.q || mo.o) { // mỗi lần mở (khi chưa làm dở) xáo lại; đang làm dở thì giữ cách xáo cũ
-      const MIX = "lhm-mix-" + f.id, busy = Object.keys(store.get(PKEY, {})).length;
+      const MIX = "lhm-mix-" + f.id, KM = "lhm-keepmix-" + f.id, busy = Object.keys(store.get(PKEY, {})).length || sessionStorage.getItem(KM); sessionStorage.removeItem(KM); // KM: vừa bấm Làm lại câu chưa đúng, giữ nguyên chỗ các câu
       let seed = busy ? store.get(MIX) : 0; if (!seed) { seed = newSeed(); store.set(MIX, seed); }
       doc = f.kind === "exam" ? mixDoc(doc, seed, mo) : mixDoc(doc, seed, { q: false, o: mo.o }, false); // bài tập: thứ tự câu xáo trong từng dạng, xem dưới
       mo.seed = seed;
@@ -2498,7 +2498,7 @@
     if (reset) reset.onclick = restart;
     const poR = $("#poReset"); if (poR) poR.onclick = () => Object.keys(store.get(KEY, {})).length ? restart() : (store.del("lhm-mix-" + f.id), route());
     const poW = $("#poRedo"); if (poW) poW.onclick = () => { // mở lại các câu làm sai; câu đã đúng vẫn khóa
-      const cur = store.get(KEY, {}), w = wrongNow(); if (!w.length) return; w.forEach(q => delete cur[q.no]); store.set(KEY, cur); toast("Đã mở lại " + w.length + " câu chưa đúng để làm lại."); route();
+      const cur = store.get(KEY, {}), w = wrongNow(); if (!w.length) return; w.forEach(q => delete cur[q.no]); store.set(KEY, cur); sessionStorage.setItem("lhm-keepmix-" + f.id, "1"); toast("Đã mở lại " + w.length + " câu chưa đúng để làm lại."); route();
     };
     updateProgress(); paintState();
   }
