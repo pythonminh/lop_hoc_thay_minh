@@ -7,63 +7,114 @@
 \section{Lý thuyết: Máy biến áp}
 \input{../../../../_lenh/lythuyet.tex}
 
-\subsection{Lý thuyết}
+\subsection{Lý thuyết}\begin{hoatdong}{Khởi động}
+Sạc điện không dây ngày càng được sử dụng rộng rãi để sạc điện thoại, đồng hồ thông minh, máy hút bụi,... Sạc điện hoạt động dựa trên hiện tượng nào để truyền điện từ nguồn điện đến điện thoại?
+\par
+\loigiai{
+Sạc điện không dây hoạt động dựa trên hiện tượng cảm ứng điện từ để truyền điện năng từ cuộn dây phát trong đế sạc sang cuộn dây thu đặt ở mặt sau của điện thoại.
+}
+\end{hoatdong}
 
+\subsubsection{Máy biến áp}
+
+\begin{itemize}
+\item Máy biến áp gồm hai cuộn dây có số vòng khác nhau quấn trên một lõi kín (lõi biến áp --
 \begin{center}\includegraphics[width=6cm]{images/cd10-01.png}\end{center}
+ Lõi thường làm bằng các lá sắt hoặc thép pha silicon, ghép cách điện với nhau để giảm hao phí điện năng do dòng điện Foucault (Phu-cô). Các cuộn dây gồm nhiều vòng thường làm bằng đồng, có phủ lớp cách điện. Một trong hai cuộn dây của máy biến áp được nối với nguồn điện xoay chiều, được gọi là cuộn sơ cấp.
+\item Điện áp xoay chiều $u_1$ giữa hai đầu cuộn sơ cấp có giá trị thay đổi theo thời gian. Cuộn thứ hai được nối với tải tiêu thụ điện năng, được gọi là cuộn thứ cấp.
+\item Hoạt động của máy biến áp dựa trên hiện tượng cảm ứng điện từ. Dòng điện xoay chiều chạy trong cuộn sơ cấp gây ra từ thông biến thiên qua cuộn thứ cấp, làm xuất hiện trong cuộn thứ cấp một suất điện động xoay chiều thay đổi theo thời gian. Khi đó, nếu đo điện áp xoay chiều $u_2$ ở hai đầu cuộn thứ cấp thì thu được giá trị của nó thay đổi theo thời gian tương ứng. Nếu mạch thứ cấp kín thì có dòng điện chạy trong cuộn thứ cấp.
+\item Do cấu tạo của máy biến áp, hầu như mọi đường sức từ chỉ chạy trong lõi biến áp nên từ thông qua mỗi vòng dây ở cả hai cuộn bằng nhau, suất điện động cảm ứng trong mỗi vòng dây cũng bằng nhau.
+\end{itemize}
 
+\begin{hoatdong}{Hoạt động trang 78}
+\begin{enumerate}
+\item Dựa vào biểu thức suất điện động cảm ứng của định luật Faraday:
+\[e_c = -N\frac{\Delta\Phi}{\Delta t}\]
+Hãy chứng tỏ mối liên hệ sau:
+\[\frac{U_1}{U_2} = \frac{N_1}{N_2}\]
+trong đó, $U_1$ và $U_2$ lần lượt là điện áp hiệu dụng giữa hai đầu cuộn dây sơ cấp và cuộn dây thứ cấp; với $N_1$ và $N_2$ lần lượt là số vòng dây của cuộn sơ cấp và thứ cấp.
+\item Giải thích nguyên nhân xuất hiện điện áp $u_2$ ở hai đầu cuộn thứ cấp.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Vì từ thông qua mỗi vòng dây ở hai cuộn sơ cấp và thứ cấp là như nhau nên tốc độ biến thiên từ thông qua một vòng dây của hai cuộn cũng bằng nhau: $\dfrac{\Delta\Phi}{\Delta t}$.
+Theo định luật Faraday, suất điện động cảm ứng xuất hiện ở hai cuộn dây lần lượt là:
+\[e_1 = -N_1\frac{\Delta\Phi}{\Delta t}; \qquad e_2 = -N_2\frac{\Delta\Phi}{\Delta t}.\]
+Suy ra tỉ số giá trị tức thời của các suất điện động (và cũng là tỉ số giá trị hiệu dụng khi bỏ qua điện trở của các cuộn dây, lúc đó $u_1 \approx -e_1$, $u_2 \approx e_2$ về độ lớn) là:
+\[\frac{|e_1|}{|e_2|} = \frac{N_1}{N_2} \implies \frac{U_1}{U_2} = \frac{N_1}{N_2}.\]
+\item Khi đặt điện áp xoay chiều $u_1$ vào hai đầu cuộn sơ cấp, trong cuộn sơ cấp có dòng điện xoay chiều chạy qua và sinh ra từ trường biến thiên theo thời gian. Nhờ lõi thép dẫn từ, từ thông biến thiên này truyền qua cuộn thứ cấp; theo hiện tượng cảm ứng điện từ, trong cuộn thứ cấp xuất hiện suất điện động cảm ứng biến thiên xoay chiều, tạo nên điện áp xoay chiều $u_2$ ở hai đầu cuộn thứ cấp.
+\end{enumerate}
+}
+\end{hoatdong}
 
-Máy biến áp gồm hai cuộn dây có số vòng khác nhau quấn trên một lõi kín (lõi biến áp).
+\subsubsection{Đàn ghi ta điện}
 
-Lõi biến áp thường làm bằng các lá sắt hoặc thép pha silicon, ghép cách điện với nhau để giảm hao phí điện năng do dòng điện Foucault.
+\begin{itemize}
+\item Đàn ghi ta điện có cấu tạo đặc, không có hộp cộng hưởng (Xem Hình 18.4a SGK). Sở dĩ ta nghe được âm phát ra từ dây đàn là nhờ sáu cuộn dây cảm ứng gắn vào đàn ở bên dưới sáu dây đàn này.
+\item Vì dây đàn bằng thép nên đoạn dây đàn nằm sát ngay bên trên nam châm của cuộn dây cảm ứng được từ hoá, nghĩa là nó trở thành một nam châm có cực từ được mô tả như Hình 18.4b (Xem Hình 18.4b SGK).
+\end{itemize}
 
-Các cuộn dây thường làm bằng đồng, có phủ lớp cách điện. Gồm cuộn sơ cấp $\left(N_{1}\right)$ nối với nguồn điện xoay chiều $u_{1}$có giá trị thay đổi theo thời gian, cuộn thứ cấp $\left(N_{2}\right)$ nối với tải tiêu thụ điện năng $u_{2}.$
+\begin{hoatdong}{Câu hỏi trang 79}
+Trong Hình 18.4 (Xem Hình 18.4 SGK), khi gảy dây đàn (3) thì nó dao động. Khi đó, từ trường của đoạn dây đàn (3) gây ra sự biến thiên từ thông qua cuộn dây cảm ứng (2) như thế nào?
+\par
+\loigiai{
+Khi gảy dây đàn (3), đoạn dây đàn đã bị từ hoá sẽ dao động lại gần và ra xa cuộn dây cảm ứng (2) một cách tuần hoàn theo tần số dao động của dây đàn. Sự thay đổi khoảng cách giữa đoạn dây đàn (nam châm) và cuộn dây (2) làm cho số đường sức từ xuyên qua tiết diện cuộn dây (2) tăng giảm liên tục, tức là gây ra sự biến thiên từ thông qua cuộn dây cảm ứng (2) với cùng tần số dao động của dây đàn.
+}
+\end{hoatdong}
 
-Máy biến áp hoạt động dựa trên hiện tượng cảm ứng điện từ. Dòng điện xoay chiều chạy trong cuộc sơ cấp gây ra từ thông biến thiên qua cuộc thứ cấp, làm xuất hiện trong cuộc thứ cấp một suất điện động xoay chiều thay đổi theo thời gian. Khi đó, nếu đo điện áp xoay chiều $u_{2}$ ở hai đầu cuộn thứ cấp thì thu được giá trị của nó thay đổi theo thời gian tương ứng. Nếu mạch thứ cấp kín thì có dòng điện chạy trong cuộn thứ cấp.
+\begin{itemize}
+\item Khi từ thông qua cuộn dây (2) thay đổi thì trong cuộn dây xuất hiện dòng điện cảm ứng, biến đổi cả về chiều và cường độ phù hợp với dao động của dây đàn, nghĩa là cùng tần số với dao động của âm. Dòng điện cảm ứng được đưa đến máy tăng âm rồi đến loa làm ta nghe được âm do dây đàn phát ra.
+\end{itemize}
 
-Do cấu tạo của máy biến áp, hầu như mọi đường sức từ chỉ chạy trong lõi biến áp nên từ thông qua mỗi vòng dây ở cả hai cuộn bằng nhau, suất điện động cảm ứng trong mỗi vòng dây cũng bằng nhau.
+\begin{hoatdong}{Hoạt động trang 80}
+\begin{enumerate}
+\item Tại sao dây đàn ghi ta điện cần làm bằng thép?
+\item Vì sao đàn ghi ta điện có cấu tạo đặc và không có hộp cộng hưởng mà ta vẫn nghe được âm thanh phát ra từ dây đàn?
+\item Vận dụng biểu thức về suất điện động cảm ứng:
+\[e_c = -N\frac{\Delta\Phi}{\Delta t}\]
+hãy giải thích vì sao khi gảy dây đàn mạnh hoặc nhẹ thì độ to của âm thay đổi tương ứng.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Dây đàn ghi ta điện cần làm bằng thép vì thép là vật liệu sắt từ, có khả năng bị từ hoá mạnh khi đặt gần nam châm vĩnh cửu của cuộn dây cảm ứng, giúp đoạn dây đàn trở thành một nam châm nhỏ tạo ra từ trường biến thiên khi dao động.
+\item Dù không có hộp cộng hưởng nhưng khi dây đàn dao động, từ thông qua cuộn dây cảm ứng biến thiên sinh ra dòng điện cảm ứng có cùng tần số với dao động của dây đàn. Tín hiệu dòng điện cảm ứng này được truyền qua máy tăng âm để khuếch đại rồi đưa ra loa phát thành âm thanh, nên ta vẫn nghe được âm thanh phát ra từ dây đàn.
+\item Khi gảy dây đàn mạnh, biên độ dao động của dây đàn lớn nên khoảng cách giữa dây đàn và cuộn dây thay đổi nhanh và nhiều hơn trong một chu kì, làm tốc độ biến thiên từ thông $\left|\dfrac{\Delta\Phi}{\Delta t}\right|$ lớn hơn. Theo định luật Faraday $e_c = -N\dfrac{\Delta\Phi}{\Delta t}$, độ lớn suất điện động cảm ứng và cường độ dòng điện cảm ứng sinh ra lớn hơn, sau khi qua máy tăng âm và loa sẽ tạo ra âm thanh to hơn; ngược lại, khi gảy nhẹ thì $\left|\dfrac{\Delta\Phi}{\Delta t}\right|$ nhỏ hơn nên âm phát ra nhỏ hơn.
+\end{enumerate}
+}
+\end{hoatdong}
 
-Suất điện động trong cuộn dây sơ cấp $e_{1}=N_{1}\left| \dfrac{\Delta\Phi}{\Delta\text{t}}\right|$
+\begin{hoatdong}{Câu hỏi trang 80}
+Nêu một số ứng dụng đơn giản khác của hiện tượng cảm ứng điện từ trong cuộc sống.
+\par
+\loigiai{
+Một số ứng dụng của hiện tượng cảm ứng điện từ trong cuộc sống: máy phát điện xoay chiều, dynamo xe đạp, bếp từ, sạc điện thoại không dây, phanh điện từ, micro điện động, thẻ từ.
+}
+\end{hoatdong}
 
-Suất điện động trong cuộn dây sơ cấp $e_{2}=N_{2}\left| \dfrac{\Delta\Phi}{\Delta\text{t}}\right|$
+\begin{emdahoc}
+\begin{itemize}
+\item Nguyên tắc hoạt động của máy biến áp, đàn ghi ta điện dựa trên hiện tượng cảm ứng điện từ, định luật Lenz, định luật Faraday.
+\end{itemize}
+\end{emdahoc}
 
-Với
+\begin{emcothe}
+\begin{itemize}
+\item Vận dụng định luật Faraday và định luật Lenz để giải thích được một số ứng dụng của hiện tượng cảm ứng điện từ trong cuộc sống như phanh điện từ, bếp từ, sạc điện thoại không dây,...
+\end{itemize}
+\end{emcothe}
 
-$e_{1}$được coi như nguồn thu: $e_{1}=u_{1}-i_{1}r_{1}$
-
-$e_{2}$được coi như nguồn phát: $e_{2}=u_{2}+i_{2}r_{2}$
-
-$\Rightarrow\dfrac{e_{1}}{e_{2}}=\dfrac{u_{1}-i_{1}r_{1}}{u_{2}+i_{2}r_{2}}=\dfrac{N_{1}}{N_{2}}$
-
-Khi $r_{1}=r_{2}=0$ ta có $\dfrac{e_{1}}{e_{2}}=\dfrac{E_{1}}{E_{2}}=\dfrac{U_{1}}{U_{2}}=\dfrac{N_{1}}{N_{2}}=k$
-
-Nếu k > 1 thì $U_{1}$> $U_{2},$ khi đó máy biến áp là máy hạ áp.
-
-Nếu k < 1 thì $U_{1}$< $U_{2},$ khi đó máy biến áp là máy tăng áp.
-
-\textbf{Công suất của máy biến áp:}
-
-Cuộn sơ cấp $P_{1}=U_{1}I_{1}\cos\varphi_{1}$
-
-Cuộn thứ cấp $P_{2}=U_{2}I_{2}\cos\varphi_{2}$
-
-Hiệu suất của máy biến áp: $H=\dfrac{P_{2}}{P_{1}}=\dfrac{U_{2}I_{2}\cos\varphi_{2}}{U_{1}I_{1}\cos\varphi_{1}}$
-
-Nếu bỏ qua hao phí tiêu thụ điện năng tức $\cos\varphi_{1}=\cos\varphi_{2}$ và H = 1 thì ta có $\dfrac{U_{1}}{U_{2}}=\dfrac{E_{1}}{E_{2}}=\dfrac{N_{1}}{N_{2}}=\dfrac{I_{2}}{I_{1}}$
-
-\textbf{Trong đó:}
-
-$U_{1}$ là điện áp hiệu dụng giữa hai đầu cuộn sơ cấp (V).
-
-$U_{2}$là điện áp hiệu dụng giữa hai đầu cuộn thứ cấp (V).
-
-$I_{1}$là dòng điện định mức sơ cấp (A).
-
-$I_{2}$là dòng điện định mức thứ cấp (A).
-
-$N_{1}$là số vòng dây quấn sơ cấp (vòng).
-
-$N_{2}$là số vòng dây quấn thứ cấp (vòng).
-
-$E_{1}$là suất điện động ở cuộn sơ cấp (V).
-
-$E_{2}$là suất điện động ở cuộn thứ cấp (V).
+\begin{emcobiet}
+\begin{itemize}
+\item Sạc điện thoại không dây hoạt động dựa trên hiện tượng cảm ứng điện từ như máy biến áp. Ở trên sạc có cuộn dây được nối với dòng điện xoay chiều, đóng vai trò như cuộn sơ cấp (Xem Hình 18.2 SGK). Phía sau của điện thoại có cuộn dây được nối với pin, đóng vai trò như cuộn thứ cấp. Khi đặt mặt sau của điện thoại lên mặt trên của sạc thì hai cuộn dây này được đặt cạnh nhau (Xem Hình 18.3 SGK). Dòng điện xoay chiều qua cuộn dây của sạc biến thiên sẽ sinh ra suất điện động cảm ứng trong cuộn dây để sạc pin điện thoại.
+\item Dòng điện Foucault:
+\begin{itemize}
+\item Trong thí nghiệm về dòng điện Foucault (Xem Hình 18.5a SGK), khi tấm kim loại K dao động, nó cắt các đường sức từ của nam châm. Do đó trong tấm kim loại sinh ra dòng điện cảm ứng. Tấm kim loại dừng lại nhanh, vì dòng điện cảm ứng trong tấm kim loại có tác dụng ngăn cản sự chuyển động của chính tấm kim loại đó.
+\item Nếu một khối vật dẫn đặt trong từ trường biến đổi theo thời gian, thì trong khối vật dẫn đó cũng sinh ra dòng điện cảm ứng. Dòng điện cảm ứng được sinh ra ở trong khối vật dẫn khi vật dẫn chuyển động trong từ trường hay được đặt trong từ trường biến thiên theo thời gian gọi là dòng điện Foucault.
+\item (Xem Hình 18.5 SGK). Đặc tính chung của các dòng điện Foucault là tính chất xoáy. Nói cách khác, các dòng điện Foucault là các đường cong kín trong khối vật dẫn. Điều này giải thích vì sao nếu thay tấm kim loại liền khối trong thí nghiệm Hình 18.5a bằng tấm kim loại có rãnh xẻ như Hình 18.5b, thì thấy tấm kim loại này dao động lâu hơn, vì khi đó điện trở của tấm kim loại đối với dòng điện Foucault tăng, làm cho cường độ dòng điện Foucault giảm.
+\item Dòng điện Foucault có nhiều ứng dụng trong thực tế như trong luyện kim, làm đệm từ trường, chế tạo bếp từ, đồng hồ đo điện, phanh điện từ,...
+\item Dòng điện Foucault cũng có tác hại đối với thiết bị điện. Ví dụ như trong máy biến áp, do tác dụng toả nhiệt của dòng điện Foucault làm lõi biến áp nóng lên gây hao phí điện năng. Để giảm tác hại của dòng điện Foucault, trong máy biến áp, người ta không dùng lõi biến áp liền khối, mà dùng những lá thép pha silicon mỏng có phủ lớp sơn cách điện ghép sát với nhau và đặt song song với đường sức từ. Làm như vậy điện trở của lõi biến áp đối với dòng điện Foucault sẽ tăng lên, làm giảm tác dụng toả nhiệt của nó.
+\end{itemize}
+\end{itemize}
+\end{emcobiet}
