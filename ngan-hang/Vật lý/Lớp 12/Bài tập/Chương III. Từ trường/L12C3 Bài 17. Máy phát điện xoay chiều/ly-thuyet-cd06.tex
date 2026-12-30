@@ -4,48 +4,252 @@
 % Bài: L12C3 Bài 17. Máy phát điện xoay chiều
 % Loại: Lý thuyết
 % Nguồn: tài liệu Chủ đề 6 (Word) của thầy Minh
-\section{Lý thuyết: Nguyên tắc tạo ra dòng điện xoay chiều}
-\input{../../../../_lenh/lythuyet.tex}
-
 \subsection{Lý thuyết}
-
+\begin{hoatdong}{Khởi động}
+Dòng điện xoay chiều được sử dụng rất phổ biến trong đời sống. Dòng điện xoay chiều được tạo ra bằng cách nào?
+\par
+\loigiai{
+Dòng điện xoay chiều được tạo ra dựa trên hiện tượng cảm ứng điện từ bằng cách làm cho từ thông qua một khung dây dẫn kín biến thiên điều hoà theo thời gian (thường bằng cách cho khung dây quay đều trong từ trường hoặc cho nam châm quay đều trước các cuộn dây cố định trong máy phát điện xoay chiều).
+}
+\end{hoatdong}
 \begin{center}\includegraphics[width=4.1cm]{images/cd6-01.png}\end{center}
- Cho khung dây MNPQ gồm N vòng dây, mỗi dây có diện tích S quay đều với tốc độ góc là $\omega$ quanh trục OO’ trong một từ trường đều $\vec{B}.$ Khi đó từ thông $\Phi$ qua khung dây biến thiên, trong khung dây sẽ xuất hiện một suất điện động cảm ứng e. Nếu nối khung dây với một thiết bị tiêu thụ điện năng thì sẽ có một dòng điện xoay chiều.
-
-Giả sử tại thời điểm ban đầu t = 0 vectơ pháp tuyến $\vec{n}$ của khung dây hợp với vectơ cảm ứng từ $\vec{B}$ một góc là $\varphi.$
-
-Sau một thời gian t bất kỳ khung quay được một góc là $\omega t.$
-
-Khi đó góp hợp bởi $(\vec{n},\vec{B})$ tại thời điểm t bất kỳ là $\alpha=\omega t+\varphi.$
-
-Vì vậy từ thông xuyên qua khung dây là $\Phi=\underbrace{\text{NBS}}_{\Phi_{\text{0}}}\cos\left(\omega t+\varphi\right) =\Phi_{\text{0}}\,\cos\left(\omega t+\varphi\right) \,\left(\text{W}b,s\right)$
-
-Theo định luật cảm ứng điện từ thì trong khung sẽ xuất hiện một xuất điện động cảm ứng có giá trị $e=-\Phi'$
-
-Khi đó $e=NBS\omega\sin\left(\omega t+\varphi\right) =\underbrace{NBS\omega}_{E_{0}}\cos\left(\omega t+\varphi-\dfrac{\pi}{2}\right) \Leftrightarrow e=E_{0}\cos\left(\omega t+\varphi_{e}\right) \left(V\right)$
-
-$\to$ suất điện động chậm pha hơn từ thông một góc là $\dfrac{\pi}{2}.$
-
-Ta thấy từ thông và suất điện động vuông pha nên có hệ thức độc lập$\left(\dfrac{\Phi}{\Phi_{\text{0}}}\right) ^{\text{2}}\text{+ }\left(\dfrac{\text{e}}{\text{E}_{\text{0}}}\right) ^{\text{2}}\text{= 1}$
-
-Bây giờ nếu ta nối với mạch ngoài một điện trở R và giả sử khung dây có điện trở rất nhỏ gần bằng 0 thì trong trong mạch sẽ xuất hiện một dòng điện xoay chiều.
+\begin{center}\includegraphics[width=8.6cm]{images/cd6-02.png}\end{center}
+\subsubsection{Nguyên tắc tạo ra dòng điện xoay chiều}
 
 \begin{itemize}
-
-\item Theo định luật Ohm cho toàn mạch, khi điện trở trong $r\approx0$ thì cường độ dòng điện và hiệu điện thế hai đầu đoạn mạch là
-
-\[i=\dfrac{e}{R+r}=\dfrac{NBS\omega}{R}\cos(\omega t+\varphi_e)=I_0\cos(\omega t+\varphi_i)\ (\mathrm{A})\]
-
-\[u=e-ir\approx NBS\omega\cos(\omega t+\varphi_e)=U_0\cos(\omega t+\varphi_u)\ (\mathrm{V})\]
-
+\item Xét một khung dây dẫn MNPQ có diện tích $S$, quay đều với tốc độ góc $\omega$ quanh một trục $OO'$ vuông góc với các đường sức của một từ trường đều có cảm ứng từ $\vec{B}$ (Xem Hình 17.1 SGK).
+\item Theo hiện tượng cảm ứng điện từ đã học ở Bài 16, trong khung dây xuất hiện một suất điện động biến đổi theo thời gian:
+\begin{equation}
+e = E_0\cos(\omega t + \varphi_0)
+\end{equation}
+\item Trong đó, $E_0 = BS\omega$ là suất điện động cực đại trong khung dây; $\varphi_0$ là pha ban đầu của suất điện động.
+\item Nếu khung dây dẫn MNPQ có $N$ vòng dây thì suất điện động cực đại của khung dây là $E_0 = NBS\omega$.
+\item Suất điện động biến đổi theo thời gian theo định luật dạng cosin (hoặc sin) trong biểu thức (17.1) được gọi là suất điện động xoay chiều. Chu kì $T$ và tần số $f$ của suất điện động liên hệ với tần số góc $\omega$ bởi các công thức:
+\[T = \frac{2\pi}{\omega}\ (\mathrm{s}), \quad f = \frac{\omega}{2\pi}\ (\mathrm{Hz})\]
+\item Khi nối hai đầu khung dây dẫn trên với điện trở thuần $R$ tạo thành mạch kín, thì dòng điện trong khung dây dẫn biến thiên theo thời gian với tần số bằng tần số của suất điện động xoay chiều. Dòng điện này gọi là dòng điện xoay chiều.
+\item Do đó, nguyên tắc tạo ra dòng điện xoay chiều dựa trên hiện tượng cảm ứng điện từ là làm cho từ thông qua khung dây dẫn biến thiên điều hoà theo thời gian.
 \end{itemize}
 
-Kết luận: Vậy dòng điện xoay chiều và hiệu điện thế xoay chiều đều có dạng là 1 dao động điều hòa.
+\begin{hoatdong}{Câu hỏi trang 72}
+\begin{enumerate}
+\item Khung dây dẫn trong Hình 17.2 (Xem Hình 17.2 SGK) ở vị trí nào thì suất điện động có giá trị cực đại? Giải thích.
+\item Giả sử tại thời điểm $t$, từ thông qua khung dây dẫn phẳng MNPQ là:
+\[\Phi = BS\cos\alpha = BS\cos\omega t\]
+Hãy chứng tỏ, suất điện động cảm ứng xuất hiện trong khung dây này có dạng:
+\[e = BS\omega\cos(\omega t + \varphi_0)\ (\mathrm{V})\]
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Khung dây dẫn trong Hình 17.2 (Xem Hình 17.2 SGK) có suất điện động đạt giá trị cực đại (về độ lớn, bằng $E_0$ hoặc $-E_0$) tại các vị trí (1), (3) và (5), tức là khi mặt phẳng khung dây song song với các đường sức từ (vectơ pháp tuyến $\vec{n}$ vuông góc với vectơ cảm ứng từ $\vec{B}$). Tại các vị trí này, từ thông qua khung dây bằng $0$ nhưng tốc độ biến thiên của từ thông đạt giá trị lớn nhất, nên suất điện động cảm ứng có độ lớn cực đại.
+\item Theo định luật Faraday, suất điện động cảm ứng xuất hiện trong khung dây có $1$ vòng dây là:
+\[e = -\frac{\mathrm{d}\Phi}{\mathrm{d}t} = -\frac{\mathrm{d}(BS\cos\omega t)}{\mathrm{d}t} = BS\omega\sin\omega t = BS\omega\cos\left(\omega t - \frac{\pi}{2}\right)\ (\mathrm{V}).\]
+Đặt $\varphi_0 = -\dfrac{\pi}{2}$, ta có biểu thức $e = BS\omega\cos(\omega t + \varphi_0)\ (\mathrm{V})$.
+\end{enumerate}
+}
+\end{hoatdong}
 
-Dựa trên hiện tượng cảm ứng điện từ.
+\begin{hoatdong}{Hoạt động trang 73}
+Dựa trên nguyên tắc tạo ra dòng điện xoay chiều, hãy thực hiện các nhiệm vụ sau:
+\begin{enumerate}
+\item Làm thế nào để dẫn dòng điện ra mạch ngoài khi khung dây dẫn quay đều trong từ trường (Xem Hình 17.2 SGK)?
+\item Thảo luận về:
+\begin{itemize}
+\item nguyên tắc tạo ra suất điện động xoay chiều.
+\item các yếu tố cần để tạo ra dòng điện xoay chiều.
+\item thiết kế phương án tạo ra dòng điện xoay chiều.
+\end{itemize}
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Để dẫn dòng điện ra mạch ngoài khi khung dây dẫn quay đều trong từ trường mà dây nối không bị xoắn, người ta gắn hai đầu của khung dây với hai vành khuyên kim loại cách điện với nhau, đặt đồng trục và quay cùng khung dây; hai chổi quét cố định tì nhẹ lên hai vành khuyên để dẫn dòng điện ra mạch ngoài.
+\item \begin{itemize}
+\item Nguyên tắc tạo ra suất điện động xoay chiều: Dựa trên hiện tượng cảm ứng điện từ, làm cho từ thông qua khung dây dẫn biến thiên điều hoà theo thời gian.
+\item Các yếu tố cần để tạo ra dòng điện xoay chiều: Cần có từ trường (nam châm vĩnh cửu hoặc nam châm điện), khung dây dẫn (hoặc cuộn dây dẫn) khép kín với mạch ngoài và cơ chế tạo ra chuyển động quay tương đối giữa khung dây và từ trường.
+\item Thiết kế phương án tạo ra dòng điện xoay chiều: Đặt một khung dây dẫn có thể quay quanh trục cố định trong từ trường đều của một nam châm chữ U, hai đầu khung dây nối với hai vành khuyên và hai chổi quét đưa ra bóng đèn hoặc điện kế để quan sát dòng điện xoay chiều tạo ra khi quay khung dây.
+\end{itemize}
+\end{enumerate}
+}
+\end{hoatdong}
 
+\subsubsection{Dòng điện xoay chiều}
 
-\begin{center}\includegraphics[width=8.6cm]{images/cd6-02.png}\end{center}
+\paragraph{Biểu thức dòng điện xoay chiều}
+\begin{itemize}
+\item Nếu nối hai đầu của khung dây dẫn MNPQ (Xem Hình 17.1 SGK) với đoạn mạch tiêu thụ điện thì giữa hai đầu đoạn mạch có một hiệu điện thế. Hiệu điện thế này biến thiên theo thời gian theo quy luật dạng cosin (hoặc sin) gọi là hiệu điện thế xoay chiều hay điện áp xoay chiều. Điện áp xoay chiều có cùng chu kì, tần số với suất điện động xoay chiều và có dạng:
+\begin{equation}
+u = U_0\cos(\omega t + \varphi_u)\ (\mathrm{V})
+\end{equation}
+\item Khi đó, dòng điện chạy qua mạch điện tiêu thụ là dòng điện xoay chiều có dạng:
+\begin{equation}
+i = I_0\cos(\omega t + \varphi_i)\ (\mathrm{A})
+\end{equation}
+\item Trong các biểu thức (17.2), (17.3):
+\begin{itemize}
+\item $u$ và $i$ tương ứng là giá trị điện áp tức thời và cường độ dòng điện tức thời tại thời điểm $t$;
+\item $U_0$ và $I_0$ tương ứng là giá trị cực đại của điện áp và cường độ dòng điện xoay chiều;
+\item $\omega$ là tần số góc của dòng điện xoay chiều, có đơn vị là $\mathrm{rad/s}$;
+\item $\varphi_u$, $\varphi_i$ lần lượt là pha ban đầu của điện áp và cường độ dòng điện xoay chiều.
+\end{itemize}
+\item Các đại lượng $(\omega t + \varphi_u)$ và $(\omega t + \varphi_i)$ là pha của điện áp và cường độ dòng điện xoay chiều; $\Delta\varphi = \varphi_u - \varphi_i$ gọi là độ lệch pha giữa điện áp và cường độ dòng điện xoay chiều.
+\item Dòng điện có cường độ biến thiên điều hoà với thời gian theo quy luật của hàm cosin (hoặc sin) như biểu thức (17.3), gọi là dòng điện xoay chiều.
+\end{itemize}
 
+\paragraph{Giá trị hiệu dụng}
+\begin{itemize}
+\item Dòng điện xoay chiều cũng có tác dụng nhiệt như dòng điện không đổi.
+\item Cho dòng điện xoay chiều có cường độ $i = I_0\cos(\omega t + \varphi_i)\ (\mathrm{A})$ chạy qua đoạn mạch chỉ có điện trở $R$, nhiệt lượng toả ra trong thời gian $t$ (đủ lớn so với chu kì $T$ của dòng điện) là $Q$.
+\item Cho dòng điện không đổi có cường độ $I$ chạy qua điện trở nói trên trong cùng khoảng thời gian $t$ sao cho nhiệt lượng toả ra cũng bằng $Q$.
+\item Người ta đã thiết lập được mối liên hệ giữa giá trị $I$ và giá trị cực đại $I_0$ của cường độ dòng điện xoay chiều:
+\begin{equation}
+I = \frac{I_0}{\sqrt{2}}
+\end{equation}
+\item Đại lượng $I$ gọi là giá trị hiệu dụng của cường độ dòng điện xoay chiều hay cường độ hiệu dụng của dòng điện xoay chiều.
+\item Người ta cũng xác định được mối liên hệ giữa giá trị hiệu dụng $U$ và giá trị cực đại $U_0$ của điện áp xoay chiều:
+\begin{equation}
+U = \frac{U_0}{\sqrt{2}}
+\end{equation}
+\end{itemize}
 
-Mô tả suất điện động xoay chiều khi khung dây MNPQ quay trong từ trường
+\begin{hoatdong}{Hoạt động trang 74}
+Dựa vào đồ thị biểu diễn cường độ dòng điện xoay chiều theo thời gian như Hình 17.3 (Xem Hình 17.3 SGK), hãy thực hiện các yêu cầu sau:
+\begin{enumerate}
+\item Xác định chu kì $T\ (\mathrm{s})$ và tần số $f\ (\mathrm{Hz})$ của dòng điện xoay chiều.
+\item Xác định giá trị cực đại, giá trị hiệu dụng và pha ban đầu của cường độ dòng điện xoay chiều.
+\item Viết biểu thức cường độ dòng điện theo thời gian.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Từ đồ thị Hình 17.3 (Xem Hình 17.3 SGK), khoảng thời gian để dòng điện thực hiện được một dao động toàn phần là $T = 0{,}02\ \mathrm{s}$. Tần số của dòng điện xoay chiều là:
+\[f = \frac{1}{T} = \frac{1}{0{,}02} = 50\ \mathrm{Hz}.\]
+\item \begin{itemize}
+\item Giá trị cực đại của cường độ dòng điện: $I_0 = 4\ \mathrm{A}$.
+\item Giá trị hiệu dụng của cường độ dòng điện:
+\[I = \frac{I_0}{\sqrt{2}} = \frac{4}{\sqrt{2}} = 2\sqrt{2}\ \mathrm{A} \approx 2{,}83\ \mathrm{A}.\]
+\item Tại thời điểm $t = 0$, $i = 0$ và đang tăng nên $\cos\varphi_i = 0$ và $-\sin\varphi_i > 0$, suy ra pha ban đầu của cường độ dòng điện là $\varphi_i = -\dfrac{\pi}{2}\ \mathrm{rad}$.
+\end{itemize}
+\item Tần số góc $\omega = 2\pi f = 2\pi \cdot 50 = 100\pi\ \mathrm{rad/s}$. Biểu thức cường độ dòng điện theo thời gian là:
+\[i = 4\cos\left(100\pi t - \frac{\pi}{2}\right)\ (\mathrm{A}).\]
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsubsection{Máy phát điện xoay chiều}
+
+\paragraph{Cấu tạo}
+\begin{itemize}
+\item Máy phát điện xoay chiều hoạt động dựa trên hiện tượng cảm ứng điện từ, có hai bộ phận chính là phần cảm và phần ứng. Một trong hai bộ phận chính được đặt cố định, gọi là stato, phần còn lại quay quanh một trục, gọi là rôto.
+\item Phần cảm là nam châm điện hoặc nam châm vĩnh cửu dùng để tạo ra từ trường.
+\item Phần ứng là các cuộn dây dẫn, trong đó xuất hiện suất điện động cảm ứng khi máy hoạt động.
+\end{itemize}
+
+\paragraph{Nguyên tắc hoạt động}
+\begin{itemize}
+\item Các máy phát điện xoay chiều hoạt động theo cách thứ nhất có stato là nam châm đặt cố định, rôto là khung dây quay quanh một trục trong từ trường tạo bởi stato (Xem Hình 17.4 SGK). Để dẫn điện ra ngoài thì cần có hai vành khuyên, trong đó mỗi vành khuyên được gắn chặt vào một đầu của khung dây. Cả hai vành khuyên này được đặt đồng trục với trục quay của khung dây và cùng quay với khung dây.
+\item Khi máy hoạt động, mỗi vành khuyên có một chổi quét tì vào nên khi khung dây quay, hai vành khuyên trượt trên hai chổi quét, dòng điện truyền từ khung dây qua hai chổi quét ra mạch ngoài.
+\item Các máy phát điện xoay chiều hoạt động theo cách thứ hai có rôto là nam châm, thường là nam châm điện được nuôi bởi dòng điện một chiều (các cuộn dây của rôto cũng có lõi sắt và xếp thành vòng tròn, Xem Hình 17.5a SGK) và stato gồm nhiều cuộn dây có lõi sắt, xếp thành một vòng tròn (Xem Hình 17.5b SGK) thì không cần vành khuyên và chổi quét, mà dòng điện được dẫn trực tiếp ra mạch ngoài bởi các cuộn dây đặt cố định.
+\end{itemize}
+
+\begin{hoatdong}{Hoạt động trang 75}
+\begin{enumerate}
+\item Hãy viết biểu thức suất điện động của máy phát điện xoay chiều trong trường hợp khung dây có $N$ vòng dây, quay với tốc độ góc $\omega$ trong từ trường đều có cảm ứng từ $\vec{B}$ ($\vec{B}$ vuông góc với trục quay của khung).
+\item Vì sao cần sử dụng vành khuyên và chổi quét để dẫn điện ra mạch ngoài đối với các máy phát điện xoay chiều hoạt động theo cách thứ nhất?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Biểu thức suất điện động của máy phát điện xoay chiều có $N$ vòng dây, diện tích mỗi vòng là $S$ là:
+\[e = E_0\cos(\omega t + \varphi_0) = NBS\omega\cos(\omega t + \varphi_0)\ (\mathrm{V}).\]
+\item Đối với máy phát điện xoay chiều hoạt động theo cách thứ nhất, phần ứng (khung dây) quay liên tục quanh trục. Nếu nối trực tiếp hai đầu khung dây với mạch ngoài cố định thì dây dẫn sẽ bị xoắn và đứt. Vì vậy, cần sử dụng hai vành khuyên quay cùng khung dây và tì vào hai chổi quét đứng yên để giữ tiếp xúc điện liên tục, giúp dẫn dòng điện ra mạch ngoài ổn định mà không làm xoắn dây.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsubsection{Ứng dụng và quy tắc an toàn khi sử dụng dòng điện xoay chiều}
+
+\paragraph{Ứng dụng của dòng điện xoay chiều trong cuộc sống}
+\begin{itemize}
+\item Dòng điện xoay chiều có ưu thế trong việc truyền tải điện năng đi xa, dẫn điện đến các nhà máy, xí nghiệp sản xuất, nơi tiêu thụ có sử dụng dòng điện xoay chiều.
+\item Dòng điện xoay chiều được sử dụng rộng rãi trong cuộc sống là nhờ vào các tác dụng nhiệt, tác dụng từ, tác dụng phát sáng và tác dụng sinh lí của nó.
+\item Các thiết bị như quạt điện, động cơ điện, đèn điện,... đã chuyển hoá năng lượng điện thành các dạng năng lượng khác nhằm đáp ứng các nhu cầu sống, sinh hoạt, lao động, sản xuất,... của con người.
+\item Trong y học, dòng điện xoay chiều được sử dụng để vận hành các thiết bị y tế bao gồm: máy chẩn đoán hình ảnh (như máy chụp cộng hưởng từ, máy siêu âm, máy chụp X -- quang) hoặc các máy hỗ trợ điều trị bệnh nhân (như máy sốc điện, máy điện tim),...
+\end{itemize}
+
+\begin{hoatdong}{Hoạt động trang 76}
+Thảo luận để thực hiện các yêu cầu sau:
+\begin{enumerate}
+\item Ngoài thắp sáng, chạy máy thì dòng điện xoay chiều còn được sử dụng vào những việc gì?
+\item Tìm hiểu thông qua sách báo, internet về các biện pháp giảm hao phí trong truyền tải điện năng đi xa bằng dòng điện xoay chiều.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Ngoài thắp sáng và chạy máy, dòng điện xoay chiều còn được sử dụng để đun nấu, sưởi ấm (bếp điện, ấm siêu tốc, bàn là, lò sưởi nhờ tác dụng nhiệt); vận hành các thiết bị y tế (máy chụp cộng hưởng từ, máy siêu âm, máy chụp X -- quang, máy sốc điện, máy điện tim); truyền tải điện năng đi xa từ nhà máy điện đến nơi tiêu thụ và dùng trong thông tin liên lạc, sản xuất công nghiệp.
+\item Trong truyền tải điện năng đi xa bằng dòng điện xoay chiều, công suất hao phí do toả nhiệt trên đường dây là $\Delta P = I^2 R = \dfrac{P^2 R}{U^2}$. Để giảm hao phí, người ta dùng các biện pháp như: giảm điện trở $R$ của dây dẫn (chọn vật liệu có điện trở suất nhỏ hoặc tăng tiết diện dây, nhưng tốn kém và nặng đường dây) và biện pháp hiệu quả nhất là tăng điện áp $U$ trước khi truyền tải bằng máy biến áp tăng áp ở đầu đường dây, sau đó hạ điện áp xuống mức phù hợp bằng máy biến áp hạ áp tại nơi tiêu thụ.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\paragraph{Quy tắc an toàn khi sử dụng dòng điện xoay chiều}
+\begin{itemize}
+\item Để cảnh báo về an toàn điện, người ta đã đưa ra các biển báo an toàn điện (Xem Hình 17.7 SGK).
+\item Một số quy tắc an toàn khi sử dụng dòng điện xoay chiều:
+\begin{itemize}
+\item Tuân thủ theo các biển báo an toàn điện.
+\item Tuyệt đối không chạm tay vào chỗ hở của đường dây điện hay cầm vật trực tiếp bằng kim loại cắm vào ổ điện.
+\item Tránh lại gần những khu vực có điện thế nguy hiểm.
+\item Kiểm tra, bảo trì các thiết bị điện định kì theo đúng hướng dẫn.
+\item Ngắt nguồn điện khi có thiên tai, sấm sét.
+\end{itemize}
+\end{itemize}
+
+\begin{hoatdong}{Hoạt động trang 76}
+Thảo luận để thực hiện các yêu cầu sau:
+\begin{enumerate}
+\item Nhận biết được ý nghĩa của những biển báo an toàn điện.
+\item Vì sao không nên sử dụng thiết bị điện trong quá trình sạc pin?
+\item Vì sao cần lựa chọn và lắp đặt thiết bị đóng, ngắt điện ở vị trí phù hợp, dễ tiếp cận nhất tại gia đình?
+\item Vì sao cần lựa chọn thiết bị điện có chất lượng, có công suất phù hợp với mạng lưới điện?
+\item Nêu tầm quan trọng của việc tuân thủ quy tắc an toàn khi sử dụng dòng điện xoay chiều trong cuộc sống.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}
+\item Biển báo an toàn điện cảnh báo khu vực có điện thế cao, nguy hiểm chết người (như trạm biến áp, cột điện cao áp, tủ điện), giúp mọi người nhận biết để giữ khoảng cách an toàn và phòng tránh tai nạn điện giật.
+\item Không nên sử dụng thiết bị điện trong quá trình sạc pin vì vừa sạc vừa dùng làm thiết bị và bộ sạc nóng lên quá mức, dễ gây chai pin, phồng pin hoặc cháy nổ; đồng thời nếu bộ sạc hoặc dây sạc bị rò rỉ điện thì người dùng có nguy cơ bị điện giật.
+\item Cần lắp đặt thiết bị đóng, ngắt điện (cầu dao, aptomat) ở vị trí phù hợp, dễ tiếp cận để khi xảy ra sự cố chập điện, cháy nổ hoặc điện giật, người trong gia đình có thể kịp thời ngắt nguồn điện nhanh nhất, giảm thiểu thiệt hại về người và tài sản.
+\item Lựa chọn thiết bị điện có chất lượng và công suất phù hợp với mạng lưới điện giúp tránh tình trạng quá tải đường dây, hạn chế chập cháy, đảm bảo tuổi thọ thiết bị và an toàn cho người sử dụng.
+\item Việc tuân thủ các quy tắc an toàn khi sử dụng dòng điện xoay chiều có tầm quan trọng đặc biệt trong việc bảo vệ tính mạng con người khỏi nguy cơ điện giật, phòng ngừa cháy nổ và đảm bảo hệ thống điện vận hành ổn định, bền bỉ.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{emdahoc}
+\begin{itemize}
+\item Dòng điện xoay chiều là dòng điện có cường độ biến thiên điều hoà với thời gian theo quy luật hàm số sin hoặc cosin:
+\[i = I_0\cos(\omega t + \varphi_i)\]
+\item Mối liên hệ giữa giá trị hiệu dụng và giá trị cực đại của dòng điện và điện áp xoay chiều lần lượt là: $I = \dfrac{I_0}{\sqrt{2}}$ và $U = \dfrac{U_0}{\sqrt{2}}$.
+\item Dòng điện xoay chiều có ưu thế trong việc truyền tải điện năng đi xa nên được sử dụng phổ biến.
+\item Máy phát điện xoay chiều hoạt động dựa trên hiện tượng cảm ứng điện từ, chuyển hoá cơ năng thành điện năng. Máy phát điện xoay chiều có cấu tạo gồm hai bộ phận chính là phần cảm và phần ứng. Phần cảm là bộ phận tạo ra từ trường và phần ứng là những cuộn dây xuất hiện suất điện động cảm ứng khi máy hoạt động.
+\item Cần tuân thủ các quy tắc an toàn khi sử dụng dòng điện xoay chiều.
+\end{itemize}
+\end{emdahoc}
+
+\begin{emcothe}
+\begin{itemize}
+\item Nêu được ý nghĩa của các thông số ghi trên các thiết bị điện.
+\item Giải thích được cách tạo ra dòng điện xoay chiều trong nhà máy thuỷ điện.
+\item Đề xuất được một số biện pháp sử dụng điện an toàn trong gia đình.
+\end{itemize}
+\end{emcothe}
+
+\begin{emcobiet}
+\begin{itemize}
+\item Khi khung dây quay với tốc độ cao thì vành khuyên, chổi quét sẽ nhanh mòn. Do đó, người ta chế tạo máy phát điện xoay chiều có stato là phần ứng gồm nhiều cuộn dây như Hình 17.6 (Xem Hình 17.6 SGK).
+\item Máy phát điện xoay chiều ba pha thường được sử dụng trong thực tế có sơ đồ cấu tạo đơn giản như Hình 17.8 (Xem Hình 17.8 SGK). Trong đó rôto là nam châm điện quay quanh trục (phần cảm) còn stato là ba cuộn dây riêng rẽ, đặt trên vòng tròn và lệch nhau $120^\circ$ (phần ứng). Suất điện động trong ba cuộn dây khi máy hoạt động tạo ra có đặc điểm là lệch pha nhau $\dfrac{2\pi}{3}$. Nếu suất điện động xoay chiều trong cuộn dây $A_1B_1$ là $e_1 = E_0\cos\omega t\ (\mathrm{V})$ thì suất điện động trong các cuộn dây $A_2B_2$ và $A_3B_3$ tương ứng là:
+\[e_2 = E_0\cos\left(\omega t + \frac{2\pi}{3}\right)\ (\mathrm{V})\]
+\[e_3 = E_0\cos\left(\omega t - \frac{2\pi}{3}\right)\ (\mathrm{V}).\]
+\end{itemize}
+\end{emcobiet}
