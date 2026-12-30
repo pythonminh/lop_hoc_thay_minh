@@ -3,56 +3,185 @@
 % Chương: Chương II. Sóng
 % Bài: L11C2 Bài 10. Thực hành- Đo tần số của sóng âm
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: SGK Vật lí 11 Kết nối tri thức (soạn lại theo SGK, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Mục đích và dụng cụ}
+\begin{hoatdong}{Khởi động}
+Để chỉnh các dây đàn, có thể so sánh tần số âm của nhạc cụ với âm phát ra từ âm thoa có tần số xác định. Làm thế nào kiểm tra tần số âm được ghi trên âm thoa bằng dụng cụ thí nghiệm?
+\par
+\loigiai{
+Dùng micro thu âm do âm thoa phát ra, micro chuyển dao động âm thành tín hiệu điện cùng tần số, qua bộ khuếch đại đưa vào dao động kí điện tử. Đọc chu kì $T$ của tín hiệu trên màn hình dao động kí (số ô của một chu kì nhân với giá trị thời gian của một ô), tính $f=\dfrac{1}{T}$ rồi so sánh với tần số ghi trên âm thoa.
+}
+\end{hoatdong}
 
-\begin{kienthuc}
-\textbf{Mục đích:} đo tần số của sóng âm.
+\subsubsection{Giới thiệu dao động kí điện tử}
+
+\begin{dl}
+Dao động kí là thiết bị dùng để hiển thị trên màn hình dạng tín hiệu đưa vào cần quan sát.
+\end{dl}
+
 \begin{itemize}
-\item Nguồn âm: âm thoa và búa cao su, hoặc loa nối máy phát tần số.
-\item Micro chuyển dao động âm thành dao động điện cùng tần số, bộ khuếch đại tín hiệu.
-\item \textbf{Dao động kí điện tử} hiển thị đồ thị điện áp theo thời gian; hoặc máy tính có phần mềm hiển thị sóng âm.
+\item Khoảng tần số đo được phụ thuộc vào từng loại dao động kí.
+\item Dao động kí có các tính năng cơ bản sau:
+\begin{itemize}
+\item Đo cường độ của tín hiệu dao động điện.
+\item Đo tần số, chu kì, khoảng thời gian của tín hiệu dao động điện.
 \end{itemize}
-\end{kienthuc}
+\item Cách sử dụng dao động kí để đo tín hiệu:
+\begin{itemize}
+\item Nối que đo vào chân cắm tín hiệu vào.
+\item Chọn dạng tín hiệu đo AC hoặc DC.
+\item Nối dao động kí với bộ nguồn và bật công tắc.
+\item Sử dụng dây đo nối với đầu tín hiệu cần đo.
+\item Nhấn nút TRIGGER để chế độ là Auto.
+\item Nhấn nút VOLTS/DIV điều chỉnh biên độ dao động.
+\item Nhấn nút SEC/DIV điều chỉnh giá trị tương ứng với một ô hiển thị trên màn hình.
+\item Sử dụng nút điều chỉnh lên xuống đồ thị tín hiệu.
+\end{itemize}
+\end{itemize}
 
-\subsubsection{2. Cách tiến hành}
-
-\begin{kienthuc}
-\begin{enumerate}
-\item Nối micro với dao động kí, bật dao động kí, đặt micro gần nguồn âm.
-\item Gõ âm thoa (hoặc bật loa), chỉnh núm biên độ và thang thời gian để thấy vài chu kì ổn định trên màn hình.
-\item Đếm số độ chia trục ngang ứng với một hoặc nhiều chu kì.
-\item Tính $T=\dfrac{\text{số độ chia}\cdot\text{thời gian mỗi độ chia}}{\text{số chu kì}}$, rồi $f=\dfrac1T$.
-\item Lặp lại nhiều lần, tính giá trị trung bình và sai số.
-\end{enumerate}
-\end{kienthuc}
+(Xem Hình 10.1 SGK)
 
 \begin{chuy}
-Đo trên \textbf{nhiều chu kì} thì sai số nhỏ hơn đo trên một chu kì. Sai số tỉ đối của tần số bằng sai số tỉ đối của chu kì: $\delta f=\delta T$. Giữ yên lặng để tránh tạp âm.
+Mỗi dao động kí chỉ đo được tín hiệu có hiệu điện thế nhất định, nếu vượt quá có thể hỏng thiết bị.
 \end{chuy}
 
-\begin{vidumau}
-\textbf{Ví dụ 1.} Trên màn hình dao động kí, $2$ chu kì chiếm $9{,}0$ độ chia, thang thời gian là $0{,}50\ \mathrm{ms}$ mỗi độ chia. Tính tần số âm.
+\begin{hoatdong}{Hoạt động trang 41}
+Quan sát màn hình hiển thị tín hiệu dao động điện trên dao động kí (Hình 10.2), hãy xác định tần số dao động của tín hiệu.
 
+(Xem Hình 10.2 SGK)
+\par
+\loigiai{
+Trên màn hình, giá trị thời gian của một ô theo phương ngang là $500\ \mathrm{\mu s}$ (M: $500\ \mathrm{us}$). Một chu kì (khoảng cách giữa hai đỉnh liên tiếp) chiếm 4 ô, nên
+\[T=4\cdot500\ \mathrm{\mu s}=2\cdot10^{-3}\ \mathrm{s};\qquad f=\dfrac{1}{T}=\dfrac{1}{2\cdot10^{-3}}=500\ \mathrm{Hz}.\]
+}
+\end{hoatdong}
+
+\subsubsection{Thực hành đo tần số sóng âm}
+
+\paragraph{Dụng cụ thí nghiệm}
+\begin{itemize}
+\item Dao động kí điện tử và dây đo (1).
+\item Micro (2).
+\item Bộ khuếch đại tín hiệu (3).
+\item Âm thoa và búa cao su (4).
+\item Giá đỡ và kẹp giữ âm thoa.
+\end{itemize}
+
+(Xem Hình 10.3 SGK)
+
+\paragraph{Thiết kế phương án thí nghiệm}
+
+\begin{hoatdong}{Hoạt động trang 42}
+Quan sát thí nghiệm Hình 10.4. Trả lời các câu hỏi sau:
+\begin{enumerate}
+\item Sóng âm truyền tới dao động kí như thế nào?
+\item Tại sao tần số dao động của tín hiệu đưa vào dao động kí lại bằng tần số dao động của âm thoa?
+\item Thiết kế phương án thí nghiệm để đo tần số sóng âm với các dụng cụ thí nghiệm trên.
+\item Làm thế nào để giảm ảnh hưởng của tiếng ồn bên ngoài đến phép đo?
+\end{enumerate}
+(Xem Hình 10.4 SGK)
+\par
+\loigiai{
+\begin{enumerate}
+\item Sóng âm do âm thoa phát ra truyền qua không khí đến micro. Micro biến dao động âm thành tín hiệu điện, tín hiệu này được bộ khuếch đại làm mạnh lên rồi theo dây đo đi vào dao động kí và hiển thị trên màn hình.
+\item Màng micro dao động cưỡng bức dưới tác dụng của sóng âm nên dao động cùng tần số với âm thoa; tín hiệu điện do micro tạo ra biến thiên theo dao động của màng nên cũng có tần số bằng tần số dao động của âm thoa.
+\item Phương án: kẹp âm thoa trên giá đỡ, đặt micro cách âm thoa khoảng $20\ \mathrm{cm}$; nối micro với bộ khuếch đại và dao động kí, bật dao động kí; gõ âm thoa bằng búa cao su; điều chỉnh VOLTS/DIV, SEC/DIV để thấy rõ vài chu kì trên màn hình; đếm số ô ứng với một (hoặc nhiều) chu kì, nhân với giá trị SEC/DIV để được $T$, tính $f=\dfrac{1}{T}$; lặp lại phép đo 3 lần, tính giá trị trung bình và sai số.
+\item Làm thí nghiệm ở nơi yên tĩnh, giữ trật tự khi đo; đặt micro gần và hướng về phía âm thoa; gõ âm thoa đủ mạnh để tín hiệu của âm thoa lớn hơn nhiều so với tạp âm; đo nhiều lần và lấy giá trị trung bình.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\paragraph{Tiến hành thí nghiệm}
+\begin{enumerate}
+\item Bố trí thí nghiệm như Hình 10.4.
+\item Đặt micro cách âm thoa một khoảng $20\ \mathrm{cm}$.
+\item Nối micro và bộ khuếch đại vào dao động kí, bật dao động kí.
+\item Dùng búa cao su gõ âm thoa.
+\item Xác định chu kì của sóng trên màn hình. Đọc giá trị T và ghi vào mẫu Bảng 10.1.
+\item Lặp lại các bước thí nghiệm 4, 5 hai lần.
+\end{enumerate}
+
+\begin{chuy}
+Để dao động kí hiển thị dòng điện từ micro đi vào dao động kí thực hiện như sau:
+\begin{itemize}
+\item Nối dây đo với cổng tín hiệu vào.
+\item Nối bộ khuếch đại tín hiệu micro vào dây đo.
+\item Đặt TRIGGER MODE ở chế độ AUTO.
+\item Điều chỉnh VOLTS/DIV cho tới khi thấy sóng trên màn hình.
+\end{itemize}
+\end{chuy}
+
+\paragraph{Kết quả thí nghiệm}
+
+Bảng 10.1
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Đại lượng & \multicolumn{3}{c|}{Lần đo} & Giá trị trung bình \\ \cline{2-4}
+ & Lần 1 & Lần 2 & Lần 3 & \\ \hline
+Chu kì $T$ ($\mathrm{s}$) & ? & ? & ? & ? \\ \hline
+Tần số $f$ ($\mathrm{Hz}$) & ? & ? & ? & ? \\ \hline
+\end{tabular}
+\end{center}
+
+Ghi lại kết quả đo chu kì và xử lí kết quả thí nghiệm:
+\begin{itemize}
+\item Tính tần số sóng âm và ghi kết quả vào mẫu Bảng 10.1.
+\item Tính giá trị trung bình, sai số của phép đo chu kì và tần số.
+\end{itemize}
+
+\begin{chuy}
+Đo trên nhiều chu kì thì sai số nhỏ hơn đo trên một chu kì. Sai số tỉ đối của tần số bằng sai số tỉ đối của chu kì: $\delta f=\delta T$. Giữ yên lặng để tránh tạp âm.
+\end{chuy}
+
+\begin{hoatdong}{Hoạt động trang 43}
+So sánh tần số sóng âm đo được với tần số ghi trên âm thoa.
+\par
+\loigiai{
+Từ Bảng 10.1, viết kết quả $f=\overline{f}\pm\Delta f$ với $\overline{f}=\dfrac{1}{\overline{T}}$ và $\dfrac{\Delta f}{\overline{f}}=\dfrac{\Delta T}{\overline{T}}$. Nếu tần số ghi trên âm thoa nằm trong khoảng từ $\overline{f}-\Delta f$ đến $\overline{f}+\Delta f$ thì kết quả đo phù hợp với giá trị ghi trên âm thoa; nếu lệch nhiều thì cần kiểm tra lại cách đọc số ô, giá trị SEC/DIV và ảnh hưởng của tạp âm.
+}
+\end{hoatdong}
+
+\begin{vidumau}
+Trên màn hình dao động kí, $2$ chu kì chiếm $9{,}0$ độ chia, thang thời gian là $0{,}50\ \mathrm{ms}$ mỗi độ chia. Tính tần số âm.
+\par
 \textit{Lời giải.} $2T=9{,}0\cdot0{,}50=4{,}5\ \mathrm{ms}$ nên $T=2{,}25\ \mathrm{ms}$. $f=\dfrac{1}{2{,}25\cdot10^{-3}}\approx444\ \mathrm{Hz}$.
 \end{vidumau}
 
 \begin{emdahoc}
 \begin{itemize}
-\item Công dụng của dao động kí và cách đọc chu kì trên màn hình.
-\item Tần số âm $f=\dfrac1T$.
+\item Đo được tần số của sóng âm bằng cách sử dụng dao động kí.
 \end{itemize}
 \end{emdahoc}
 
 \begin{emcothe}
 \begin{itemize}
-\item Đo tần số nốt nhạc bằng ứng dụng trên điện thoại rồi so với giá trị chuẩn.
-\item Đánh giá sai số và đề xuất cách giảm sai số.
+\item Sử dụng một số phần mềm trên điện thoại thông minh để chỉnh dây đàn ghita.
 \end{itemize}
 \end{emcothe}
+
+\begin{emcobiet}
+\begin{itemize}
+\item Các nhạc cụ có thể phát ra các nốt nhạc cơ bản có tần số như Bảng 10.2.
+\item Với các quãng tám khác nhau thì tần số các nốt nhạc cũng có sự thay đổi.
+\end{itemize}
+Bảng 10.2. Bảng tần số các nốt nhạc cơ bản
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Nốt nhạc (Kí hiệu) & Tần số ($\mathrm{Hz}$) \\ \hline
+Đô (C) & 262 \\ \hline
+Rê (D) & 294 \\ \hline
+Mi (E) & 330 \\ \hline
+Pha (F) & 349 \\ \hline
+Son (G) & 392 \\ \hline
+La (A) & 440 \\ \hline
+Si (B) & 494 \\ \hline
+\end{tabular}
+\end{center}
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}
