@@ -98,3 +98,65 @@ for(const [i,result] of ["loss","draw"].entries()){
 const stats=await (await historyFetch(ctx,new Request("https://internal/battle-history/read"))).json();
 assert.deepEqual([stats.played,stats.win,stats.loss,stats.draw],[3,1,1,1]);
 console.log("PASS: 10 người, 50 câu duy nhất toàn trận; ngân hàng thiếu; tương thích phòng cũ; lịch sử thắng/thua/hòa.");
+
+// Race mode: independent 60-second deadlines, server-side timeout, goal and opponent feed.
+const {nextBattleAlarm,battleFetch}=await import("./battle.mjs");
+const many=Array.from({length:60},(_,i)=>({id:i+1,type:"TN",a:0}));
+function raceRoom(goal=10,minutes=10){
+ const r=newBattle({size:1,minutes,f:"e8f86d98",questions:many,goal},now);
+ for(let t=0;t<2;t++){
+  const j=action(r,"join",{name:"Racer "+t,team:t},now);
+  action(r,"ready",{player:j.player,ready:true},now);
+ }
+ action(r,"start",{host:r.host},now);
+ return r;
+}
+const timed=raceRoom(), [blue,red]=Object.values(timed.players);
+assert.equal(blue.qDeadline,now+60000);
+assert.equal(nextBattleAlarm(timed,now),now+60000);
+const initial=blue.q;
+refresh(timed,now+59999);
+assert.equal(blue.q,initial);
+assert.equal(blue.wrong,0);
+refresh(timed,now+60000);
+assert.notEqual(blue.q,initial);
+assert.equal(blue.last.timeout,true);
+assert.equal(blue.wrong,1);
+assert.equal(blue.qDeadline,now+120000);
+assert.throws(()=>action(timed,"answer",{player:blue.token,q:initial,value:0},now+60000),/được xử lý/);
+assert.equal(blue.wrong,1);
+refresh(timed,now+120000);refresh(timed,now+180000);
+assert.equal(blue.wrong,3);assert.equal(blue.q,null);assert.equal(blue.penaltyUntil,now+360000);
+assert.equal(nextBattleAlarm(timed,now+180000),now+360000);
+refresh(timed,now+359999);assert.equal(blue.q,null);
+refresh(timed,now+360000);assert.notEqual(blue.q,null);assert.equal(blue.qDeadline,now+420000);
+assert.equal(blue.timeouts,3);
+const finishFast=raceRoom(3),[fast,other]=Object.values(finishFast.players);
+action(finishFast,"answer",{player:fast.token,q:fast.q,value:0},now+1000);
+action(finishFast,"answer",{player:fast.token,q:fast.q,value:0},now+2000);
+let viewOther=snapshot(finishFast,other.token,"",now+2000);
+assert.equal(viewOther.goal,3);assert.equal(viewOther.teamRun,2);assert.equal(viewOther.lastScorer,0);
+assert.equal(viewOther.opponentEvents.at(-1).streak,2);
+assert.equal(viewOther.streakEvents.length,0);
+action(finishFast,"answer",{player:fast.token,q:fast.q,value:0},now+3000);
+assert.equal(finishFast.status,"finished");assert.equal(finishFast.finishReason,"goal");assert.equal(finishFast.finishedAt,now+3000);
+assert.throws(()=>action(finishFast,"answer",{player:other.token,q:other.q,value:0},now+3001),/kết thúc/);
+const endShort=raceRoom(10,1);
+refresh(endShort,now+60000);assert.equal(endShort.finishReason,"time");assert.equal(Object.values(endShort.players)[0].wrong,0);
+assert.throws(()=>newBattle({size:1,minutes:5,f:"e8f86d98",questions:many,goal:31}),/Mốc về đích/);
+// A rejected late answer must persist expiration, not roll back storage.
+const late=raceRoom(), lp=Object.values(late.players)[0];
+let stored=structuredClone(late), alarmAt=late.end;
+const fake={
+ storage:{get:async()=>structuredClone(stored),put:async(k,v)=>{assert.equal(k,"battle");stored=structuredClone(v);},getAlarm:async()=>alarmAt,setAlarm:async a=>{alarmAt=a;}},
+ blockConcurrencyWhile:async fn=>fn(),waitUntil:()=>{}
+};
+let oldNow=Date.now;
+try{
+ Date.now=()=>now+60000;
+ const req=new Request("https://internal/battle/ABCDEF/answer",{method:"POST",body:JSON.stringify({player:lp.token,q:lp.q,value:0})});
+ const res=await battleFetch(fake,{},req);assert.equal(res.status,409);
+ const body=await res.json();assert.equal(body.state.me.wrong,1);assert.equal(body.state.me.last.timeout,true);
+ assert.equal(stored.players[lp.id].wrong,1);assert.equal(alarmAt,now+120000);
+}finally{Date.now=oldNow;}
+console.log("PASS: 60s deadline, timeout exactly once, 3 timeouts=180s lock, alarm scheduling, goal finish, opponent streak feed, late answer persisted, overall end does not count a tie-deadline as wrong.");

@@ -20,3 +20,22 @@
 @keyframes bd-banner-in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
 @media(max-width:480px){.bd-shell{padding:8px}.bd-room .btn{min-height:40px;font-size:.85rem}.bd-streak-lane{min-height:118px}.bd-streak-lane .bd-streak{min-height:108px;padding:8px}.bd-stats{grid-template-columns:repeat(2,1fr)}.bd-score strong{font-size:2rem}}
 @media(prefers-reduced-motion:reduce){.bd-streak-lane .bd-streak.visible,.bd-trophy{animation:none}}
+
+/* Live race: compact two-team progress, non-overlapping status and question timer. */
+.bd-score-track{height:9px;background:#ffffff38;border-radius:10px;overflow:hidden;width:100%}
+.bd-score-track i{display:block;height:100%;background:#fff;border-radius:10px;transition:width .25s ease}
+.bd-score>div small{font-size:.76rem;line-height:1.25;font-weight:650}
+.bd-race{display:grid;gap:4px;background:#e9f5ff;border:1px solid #9ac5ee;border-left:5px solid #2872bd;color:#124477;border-radius:12px;padding:10px 12px;margin:8px 0;overflow-wrap:anywhere}
+.bd-race[hidden],.bd-qclock[hidden]{display:none}
+.bd-race strong{font-size:clamp(.92rem,3vw,1.1rem)}
+.bd-race span{font-size:.86rem;font-weight:650;line-height:1.35}
+.bd-race.urgent{background:#fff0e5;border-color:#f1a36e;border-left-color:#de5c21;color:#872f0c}
+.bd-qclock{display:grid;gap:7px;padding:10px 12px;margin:8px 0;border:1px solid #9bd3b8;background:#e9f9f0;color:#145c3c;border-radius:12px}
+.bd-qclock-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:750}
+.bd-qclock-head strong{font-size:clamp(1.35rem,5vw,2rem);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd-qtrack{height:10px;background:#bedecf;border-radius:20px;overflow:hidden}
+.bd-qtrack>div{height:100%;width:100%;background:#238352;border-radius:20px;transition:width .2s linear}
+.bd-qclock.warning{background:#fff5d7;border-color:#f5be4a;color:#825003}.bd-qclock.warning .bd-qtrack>div{background:#dc8b08}
+.bd-qclock.danger{background:#ffebeb;border-color:#ef9d9d;color:#a21e24}.bd-qclock.danger .bd-qtrack>div{background:#cc2938}
+@media(max-width:480px){.bd-qclock{padding:8px 10px}.bd-race{padding:8px 10px}.bd-score>div{padding:9px 6px}.bd-score strong{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){.bd-score-track i,.bd-qtrack>div{transition:none}}
