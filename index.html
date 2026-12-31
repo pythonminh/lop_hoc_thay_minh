@@ -16,6 +16,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312355b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/app.css?v=120">
+<link rel="stylesheet" href="assets/mobile-nav.css?v=1">
+<script defer src="assets/mobile-nav.js?v=1"></script>
   <link rel="stylesheet" href="assets/theory-images.css?v=1">
 <script>window.LHM_LIVE_API="https://lhm-live.lienminh102.workers.dev"; /* phòng chiếu trực tiếp, xem tools/live-worker/README.md */</script>
 <script>window.LHM_RATE_API="https://lhm-sao.lienminh102.workers.dev"; /* máy chủ gom sao đánh giá câu hỏi, xem tools/rate-worker */</script>
@@ -42,7 +44,7 @@ window.MathJax = {
 <link rel="stylesheet" href="assets/battle.css?v=6">
 <script defer src="assets/battle.js?v=7"></script>
 <script defer src="assets/theory-images.js?v=2"></script>
-  <script defer src="assets/app.js?v=263"></script>
+  <script defer src="assets/app.js?v=264"></script>
 <script defer src="assets/troly.js?v=4"></script>
 <!-- sau app.js: để trang bắt đầu tải dữ liệu trước, MathJax (2MB) nạp song song -->
 <script defer src="vendor/mathjax/tex-svg-full.js" onerror="window.mjHong=1"></script>
@@ -50,9 +52,11 @@ window.MathJax = {
 <body>
 <header class="top">
   <div class="brand"><a class="logo" href="#/" aria-label="Trang chủ">M</a><span><a href="#/"><b>Lớp Học Thầy Minh</b></a><button type="button" id="verBar" class="verBar" title="Bấm để xem có gì mới" hidden></button></span></div>
-  <nav class="nav">
-    <a href="#/bai" data-nav="bai">📘 Bài Học</a>
-    <a href="#/de" data-nav="de">📝 Đề ôn thi</a>
+  <nav class="nav" aria-label="Điều hướng chính">
+    <a href="#/bai" data-nav="bai" class="nav-quick" aria-label="Bài Học" title="Bài Học"><span class="nav-quick-icon" aria-hidden="true">📘</span> <span class="nav-quick-text">Bài Học</span></a>
+    <a href="#/de" data-nav="de" class="nav-quick" aria-label="Đề ôn thi" title="Đề ôn thi"><span class="nav-quick-icon" aria-hidden="true">📝</span> <span class="nav-quick-text">Đề ôn thi</span></a>
+    <button type="button" id="navMoreBtn" class="nav-more-btn" aria-label="Menu chức năng" aria-expanded="false" aria-controls="navMore" title="Menu chức năng"><span aria-hidden="true">☰</span></button>
+    <div class="nav-more" id="navMore">
     <a href="#/so" data-nav="so" title="Sổ ghi chú">📒 Sổ ghi chú</a>
     <a href="#/may" data-nav="may" title="Trên máy: tải bài về, đề cá nhân">📥 Trên máy</a>
     <a href="#/toi" data-nav="me" id="meNav" hidden>📈 Tiến trình</a>
@@ -63,6 +67,7 @@ window.MathJax = {
     <button type="button" id="vipBtn" class="vipn">⭐ VIP</button>
     <button type="button" id="installBtn" class="key installB" hidden>📲 Cài app</button>
     <button type="button" id="fsBtn" class="fsB" title="Toàn màn hình (F11)" aria-label="Toàn màn hình" hidden>⛶</button>
+    </div>
   </nav>
 </header>
 <main id="view" tabindex="-1"><p class="loading">Đang tải…</p></main>
