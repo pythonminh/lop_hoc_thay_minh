@@ -10,6 +10,25 @@
   const fmt=ms=>{let s=Math.max(0,Math.ceil(ms/1e3));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
   const teams=["Đội Xanh","Đội Đỏ"];
   const lv=["NB","TH","VD","VDC"];
+  const streakTitles=["","FIRST SOLVE","DOUBLE KILL","TRIPLE KILL","QUADRA KILL","PENTA KILL"];
+  const streakLabel=n=>streakTitles[n]||"LEGENDARY";
+  // Original short non-musical applause effect. Audio stays optional and never interrupts the question.
+  function applause(ctx,level){
+    if(!ctx||ctx.state!=="running")return;
+    try{
+      const samples=Math.floor(ctx.sampleRate*.55), buffer=ctx.createBuffer(1,samples,ctx.sampleRate), data=buffer.getChannelData(0);
+      const bursts=level>=5?9:level>=3?6:4;
+      for(let i=0;i<samples;i++){
+        const t=i/ctx.sampleRate;
+        let env=0;
+        for(let b=0;b<bursts;b++){const d=t-b*.045;if(d>=0)env+=Math.exp(-d*95)*Math.min(1,d*500);}
+        data[i]=(Math.random()*2-1)*env*.25*Math.max(0,1-t/.55);
+      }
+      const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+      src.buffer=buffer;filter.type="bandpass";filter.frequency.value=1300;filter.Q.value=.7;gain.gain.value=.45;
+      src.connect(filter).connect(gain).connect(ctx.destination);src.start();src.onended=()=>{src.disconnect();filter.disconnect();gain.disconnect();};
+    }catch{}
+  }
   const cleanQ=q=>q&&q.answer!=null&&((q.type==="TN"&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<=3)||(q.type==="DS"&&Array.isArray(q.answer)&&q.answer.length===4&&q.answer.every(a=>typeof a==="boolean"))||(q.type==="TLN"&&String(q.answer).trim().length>0&&String(q.answer).length<=24));
   const pool=qs=>{const seen=new Set(),ids=new Set();return qs.filter(cleanQ).filter(q=>{
     const k=[q.type,q.stem,...(q.options||[]).map(o=>o.text)].map(x=>String(x||"").replace(/\s+/g," ").trim().toLowerCase()).join("|");
@@ -51,13 +70,19 @@
         notice("Đang tải đề…");
         const d=await args.fromToken(args.token);if(!alive())return;
         const source=d.qs.filter(cleanQ); if(!source.length)throw Error("Đề không có câu chấm tự động.");
-        box.innerHTML='<h2>'+esc(d.title)+'</h2><form class="bd-form" id="bdCreate"><label>Số học sinh mỗi đội<select name="size">'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(n===Math.min(5,source.length)?"selected":"")+'>'+n+' vs '+n+'</option>').join("")+'</select></label><label>Thời lượng (1–10 phút)<input name="minutes" type="number" min="1" max="10" step="1" value="5" required></label><label>Mức độ<select name="level"><option value="">Tổng hợp</option>'+lv.map(x=>'<option>'+x+'</option>').join("")+'</select></label><p id="bdCount"></p><button class="btn primary big" type="submit">Tạo phòng đối kháng</button></form><p class="bd-rule">Mỗi học sinh nhận một câu tại một thời điểm · không trùng câu trong đội · sai đủ 3 câu bị tạm dừng 3 phút · hết giờ tự khóa.</p><a class="btn" href="#/thi/'+esc(args.token)+'">Quay lại đề</a>';
+        box.innerHTML='<h2>'+esc(d.title)+'</h2><form class="bd-form" id="bdCreate"><label>Số học sinh mỗi đội<select name="size">'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(n===Math.min(5,Math.max(1,Math.floor(pool(source).length/2)))?"selected":"")+'>'+n+' vs '+n+'</option>').join("")+'</select></label><label>Thời lượng (1–10 phút)<input name="minutes" type="number" min="1" max="10" step="1" value="5" required></label><label>Mức độ<select name="level"><option value="">Tổng hợp</option>'+lv.map(x=>'<option>'+x+'</option>').join("")+'</select></label><p id="bdCount"></p><button class="btn primary big" type="submit">Tạo phòng đối kháng</button></form><p class="bd-rule">Mỗi học sinh nhận một câu tại một thời điểm · không trùng câu trong toàn trận (máy chủ bản mới) · sai đủ 3 câu bị tạm dừng 3 phút · hết giờ tự khóa.</p><a class="btn" href="#/thi/'+esc(args.token)+'">Quay lại đề</a>';
         const form=$(root,"#bdCreate"), getPool=()=>pool(source.filter(q=>!form.elements.namedItem("level").value||q.level===form.elements.namedItem("level").value));
-        const count=()=>{$(root,"#bdCount").textContent=getPool().length+" câu hỏi hợp lệ cho mỗi đội.";};
-        form.elements.namedItem("level").onchange=count; count();notice("");
+        const count=()=>{
+          const n=getPool().length,size=form.elements.namedItem("size");
+          [...size.options].forEach(o=>o.disabled=2*Number(o.value)>n);
+          if(size.selectedOptions[0]?.disabled){const available=[...size.options].filter(o=>!o.disabled);if(available.length)size.value=available.at(-1).value;}
+          $(root,"#bdCount").textContent=n+" câu hỏi khác nhau · cần ít nhất "+(2*Number(size.value))+" câu cho cả trận.";
+          form.querySelector("button").disabled=n<2*Number(size.value);
+        };
+        form.elements.namedItem("level").onchange=count;form.elements.namedItem("size").onchange=count; count();notice("");
         form.onsubmit=async e=>{
           e.preventDefault(); const btn=form.querySelector("button"),questions=getPool(),size=Number(form.elements.namedItem("size").value),minutes=Number(form.elements.namedItem("minutes").value);
-          if(questions.length<size){notice("Không đủ câu hỏi khác nhau cho các thành viên. Chọn mức độ khác hoặc giảm số người.",true);return;}
+          if(questions.length<2*size){notice("Không đủ câu hỏi khác nhau cho các thành viên. Chọn mức độ khác hoặc giảm số người.",true);return;}
           if(!Number.isInteger(minutes)||minutes<1||minutes>10){notice("Thời lượng phải từ 1 đến 10 phút.",true);return;}
           btn.disabled=true;notice("Đang tạo phòng…");
           try{const j=await http("new",{size,minutes,f:d.f.id,title:d.title,questions});if(!alive())return;put(j.code,"host",j.host);location.hash="#/doi/"+j.code;}
@@ -68,9 +93,19 @@
     }
     if(!/^[A-Z0-9]{6}$/.test(args.code)){notice("Mã phòng không hợp lệ.",true);return;}
     const code=args.code;
-    let state=null, player=get(code,"player"),host=get(code,"host"),busy=false,loading=false,skew=0,bodySig="",qSig="",qData=null,qDoc=null,lastNotice="",seenStreak=0,streakSig="";
+    let state=null, player=get(code,"player"),host=get(code,"host"),busy=false,skew=0,bodySig="",qSig="",qDoc=null,seenStreak=0,feedKey="",streakTimer=null,streakQueue=[],audioCtx=null,muted=false;
     const url=location.origin+location.pathname+"#/doi/"+code;
-    box.innerHTML='<div class="bd-room"><b>Mã phòng: '+code+'</b><button class="btn" id="bdCopy">Sao chép link</button><button class="btn" id="bdQrBtn">QR</button><div id="bdQr" hidden></div></div><div class="bd-score" id="bdScore"></div><div class="bd-clock" id="bdClock"></div><aside id="bdStreak" class="bd-streak" role="status" aria-live="polite" aria-atomic="false" hidden></aside><div id="bdTeams"></div><div id="bdControls"></div><div id="bdQuestion"></div><div id="bdResults"></div>';
+    box.innerHTML='<div class="bd-room"><b>Mã phòng: '+code+'</b><button class="btn" id="bdCopy">Sao chép link</button><button class="btn" id="bdQrBtn">QR</button><button class="btn" id="bdSound" type="button" aria-pressed="true">🔊 Cổ vũ</button><div id="bdQr" hidden></div></div><div class="bd-score" id="bdScore"></div><div class="bd-clock" id="bdClock"></div><div id="bdTeams"></div><div id="bdControls"></div><div id="bdStreakLane" class="bd-streak-lane" hidden><aside id="bdStreak" class="bd-streak" role="status" aria-live="polite" aria-atomic="true"></aside></div><div id="bdQuestion"></div><div id="bdResults"></div>';
+    try{muted=localStorage.getItem("lhm-battle-muted")==="1";}catch{}
+    const soundBtn=$(root,"#bdSound");
+    const soundLabel=()=>{soundBtn.textContent=muted?"🔇 Cổ vũ":"🔊 Cổ vũ";soundBtn.setAttribute("aria-pressed",String(!muted));};
+    const unlock=()=>{
+      if(!alive()||muted)return;
+      try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;if(!audioCtx)audioCtx=new Audio();if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});}catch{}
+    };
+    soundLabel();
+    shell.addEventListener("click",unlock,{capture:true});
+    soundBtn.onclick=()=>{muted=!muted;try{localStorage.setItem("lhm-battle-muted",muted?"1":"0");}catch{}soundLabel();if(!muted){unlock();if(audioCtx)audioCtx.resume().then(()=>applause(audioCtx,2)).catch(()=>{});}};
     $(root,"#bdCopy").onclick=async()=>{try{await navigator.clipboard.writeText(url);notice("Đã sao chép link phòng.");}catch{prompt("Sao chép link phòng:",url);}};
     $(root,"#bdQrBtn").onclick=async()=>{const el=$(root,"#bdQr");el.hidden=!el.hidden;if(!el.hidden&&!el.innerHTML){await args.qr();if(alive())el.innerHTML=args.qrSvg(url);}};
     const send=async(op,data={})=>{
@@ -80,7 +115,7 @@
         if(j.player){player=j.player;put(code,"player",player);}
         if(op==="leave"){player="";put(code,"player","");}
         state=j.state;skew=state.now-Date.now();paint();
-        if(op!=="state")notice("");
+        if(op!=="state"||msg.classList.contains("err"))notice("");
       }catch(e){notice(e.message,true);}
       finally{busy=false;}
     };
@@ -88,19 +123,38 @@
       $(root,"#bdScore").innerHTML='<div class="bd-blue">🔵 Đội Xanh <strong>'+s.score[0]+'</strong></div><span>VS</span><div class="bd-red">🔴 Đội Đỏ <strong>'+s.score[1]+'</strong></div>';
       $(root,"#bdTeams").innerHTML='<div class="bd-teams">'+teams.map((name,t)=>'<section class="bd-team t'+t+'"><b>'+name+' · '+s.players.filter(p=>p.team===t).length+'/'+s.size+'</b>'+s.players.filter(p=>p.team===t).map(p=>'<div class="bd-member"><span>'+esc(p.name)+(s.me?.id===p.id?' (em)':'')+'</span><small>'+ (s.status==="lobby"?(p.ready?"✓ Sẵn sàng":"Chưa sẵn sàng"):p.penaltyUntil?"⏸ Tạm dừng":p.correct+" đúng")+'</small></div>').join("")+'</section>').join("")+'</div>';
     };
-    // Show only the authenticated team feed. Retained events cover concurrent answers and short reconnects.
+    // Dedicated lane above the question, never an overlay. Each new event gets 3 seconds.
+    const clearStreak=()=>{
+      if(streakTimer!==null)clearTimeout(streakTimer);
+      streakTimer=null;streakQueue=[];seenStreak=0;feedKey="";
+      const el=$(root,"#bdStreak");if(el){el.classList.remove("visible");el.textContent="";}
+    };
+    const nextStreak=()=>{
+      if(!alive()||!streakQueue.length){streakTimer=null;return;}
+      const el=$(root,"#bdStreak"),e=streakQueue.shift(),n=e.streak;
+      el.dataset.level=String(Math.min(6,n));
+      el.classList.toggle("t1",state.me?.team===1);
+      el.innerHTML='<div class="bd-streak-title">'+(n>=5?"👑":n>=2?"⚡":"✅")+' '+streakLabel(n)+'</div><div class="bd-streak-event"><b>'+esc(e.name)+'</b> đã phá giải thành công <strong>'+n+' câu'+(n>1?" liên tiếp":"")+'</strong>!</div>';
+      el.classList.remove("visible");void el.offsetWidth;el.classList.add("visible");
+      if(!muted)applause(audioCtx,n);
+      streakTimer=setTimeout(()=>{el.classList.remove("visible");el.textContent="";streakTimer=null;nextStreak();if(state?.status==="finished"&&streakTimer===null){const lane=$(root,"#bdStreakLane");if(lane)lane.hidden=true;}},3000);
+    };
     const paintStreak=s=>{
-      const el=$(root,"#bdStreak"),events=s.me&&Array.isArray(s.streakEvents)?s.streakEvents:[];
-      if(!events.length||s.status==="lobby"){el.hidden=true;return;}
-      const recent=events.slice(-5).reverse(),sig=recent.map(e=>e.id).join(",");
-      if(sig===streakSig)return;streakSig=sig;
-      const prev=seenStreak;seenStreak=Math.max(seenStreak,...recent.map(e=>e.id));
-      el.hidden=false;el.classList.toggle("t1",s.me.team===1);
-      el.innerHTML='<div class="bd-streak-title">🔥 Thành tích đồng đội</div>'+recent.map((e,i)=>'<div class="bd-streak-event '+(e.id>prev&&i===0?"fresh":"")+'"><b>'+(e.streak>=4?"⚡":e.streak>=2?"🔥":"✅")+' '+esc(e.name)+'</b> đã phá giải thành công <strong>'+e.streak+' câu'+(e.streak>1?" liên tiếp":"")+'</strong>!</div>').join("");
+      const lane=$(root,"#bdStreakLane"),events=s.me&&Array.isArray(s.streakEvents)?s.streakEvents:[];
+      if(!s.me||s.status==="lobby"){lane.hidden=true;if(feedKey)clearStreak();return;}
+      lane.hidden=s.status==="finished"&&streakTimer===null;
+      const k=s.me.id+":"+s.start;
+      const freshFeed=feedKey!==k;
+      if(freshFeed){clearStreak();feedKey=k;}
+      const newer=events.filter(e=>Number.isInteger(e.id)&&e.id>seenStreak&&Number.isInteger(e.streak)&&e.streak>0).sort((a,b)=>a.id-b.id);
+      if(newer.length)seenStreak=newer.at(-1).id;
+      // On reconnect, avoid replaying old celebrations; subsequent polls retain every new event.
+      streakQueue.push(...newer.filter(e=>!freshFeed||s.now-e.at<=5000));
+      if(streakTimer===null)nextStreak();if(streakTimer!==null)lane.hidden=false;
     };
     const paintQuestion=async(s)=>{
       const el=$(root,"#bdQuestion"),me=s.me;
-      if(s.status!=="playing"||!me||me.q==null||me.penaltyUntil>s.now){qSig="";el.innerHTML=me&&s.status==="playing"?'<div class="bd-wait">'+(me.penaltyUntil>s.now?'⏸ Sai đủ 3 câu. Chờ hết thời gian phạt để tiếp tục.':'Đang chờ câu mới hoặc đội đã hết câu.')+'</div>':"";return;}
+      if(s.status!=="playing"||!me||me.q==null||me.penaltyUntil>s.now){qSig="";el.innerHTML=me&&s.status==="playing"?'<div class="bd-wait">'+(me.penaltyUntil>s.now?'⏸ Sai đủ 3 câu. Chờ hết thời gian phạt để tiếp tục.':'Đang chờ câu mới hoặc ngân hàng đã hết câu.')+'</div>':"";return;}
       if(qSig===String(me.q))return;qSig=String(me.q);el.innerHTML='<p>Đang tải câu hỏi…</p>';
       try{
         if(!qDoc)qDoc=await args.fromId(s.f);
@@ -128,7 +182,7 @@
       if(sig!==bodySig){
         const oldName=$(controls,'[name="name"]')?.value||args.name||"";bodySig=sig;
         if(s.status==="lobby"){
-          controls.innerHTML='<h2>'+esc(s.title)+'</h2><p>'+s.minutes+' phút · '+s.total+' câu/đội · '+s.size+' vs '+s.size+'</p>'+
+          controls.innerHTML='<h2>'+esc(s.title)+'</h2><p>'+s.minutes+' phút · '+s.total+(s.uniqueQuestions?' câu/toàn trận · ':' câu/đội (máy chủ cũ) · ')+s.size+' vs '+s.size+'</p>'+
           (me?'<div class="bd-actions"><button class="btn primary" id="bdReady">'+(me.ready?"Hủy sẵn sàng":"✓ Sẵn sàng")+'</button><button class="btn" id="bdLeave">Rời đội</button></div>':'<form class="bd-form" id="bdJoin"><label>Họ tên và lớp<input name="name" maxlength="40" value="'+esc(oldName)+'" required></label><label>Chọn đội<select name="team"><option value="0">🔵 Đội Xanh</option><option value="1">🔴 Đội Đỏ</option></select></label><button type="submit" class="btn primary">Vào đội</button></form>')+
           (s.host?'<button class="btn primary big" id="bdStart" '+([0,1].every(t=>s.players.filter(p=>p.team===t&&p.ready).length===s.size)?"":"disabled")+'>Bắt đầu trận</button>':'<p class="muted">Chủ phòng sẽ bắt đầu khi hai đội đủ người và sẵn sàng.</p>');
           const join=$(controls,"#bdJoin");if(join)join.onsubmit=e=>{e.preventDefault();send("join",{name:join.elements.namedItem("name").value,team:+join.elements.namedItem("team").value,...(args.vip?{vip:args.vip}:{})});};
@@ -139,7 +193,11 @@
         else controls.innerHTML='<a class="btn primary" href="#/doi/new/'+esc(s.f+"-10-e")+'">Tạo trận mới</a> <a class="btn" href="#/f/'+esc(s.f)+'">Về bài học</a>';
       }
       if(s.status==="playing"&&me){const m=$(controls,"#bdMine");if(m)m.textContent="Cá nhân: "+me.correct+" đúng · "+me.wrong+" sai · "+(me.streak?"🔥 Chuỗi "+me.streak+" đúng · ":"")+me.errors+"/3 lỗi trước khi bị phạt"+(me.last?" · Câu trước: "+(me.last.ok?"Đúng":"Sai"):"");}
-      if(s.status==="finished"){const r=$(root,"#bdResults");if(!r.innerHTML)r.innerHTML=result(s);}
+      if(s.status==="finished"){
+        const r=$(root,"#bdResults");if(!r.innerHTML)r.innerHTML=result(s)+'<p class="bd-history-status" id="bdSaved"></p>';
+        const saved=$(root,"#bdSaved");
+        if(saved)saved.textContent=me?.historyEligible?(me.historySaved?"✓ Đã lưu kết quả vào tài khoản.":"Đang đồng bộ kết quả vào tài khoản…"):"";
+      }
       paintQuestion(s);tick();
     }
     const tick=()=>{
@@ -149,7 +207,7 @@
       if(s.me?.penaltyUntil>now&&s.status==="playing")c.textContent+=" · ⏸ Phạt "+fmt(s.me.penaltyUntil-now);
     };
     await send("state");
-    const timer=setInterval(()=>{if(!alive()){clearInterval(timer);return;}tick();if(!busy&&(!state||state.status!=="finished"))send("state");},1800);
+    const timer=setInterval(()=>{if(!alive()){clearInterval(timer);clearStreak();if(audioCtx)audioCtx.close().catch(()=>{});return;}tick();if(!busy&&(!state||state.status!=="finished"||(state.me?.historyEligible&&!state.me.historySaved)))send("state");},1800);
     const clock=setInterval(()=>{if(!alive()){clearInterval(clock);return;}tick();},250);
   }
   async function history(el,vip){
