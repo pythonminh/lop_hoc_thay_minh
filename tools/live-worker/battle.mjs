@@ -53,9 +53,9 @@ const streakFeed=(st,p)=>p?(st.streakEvents?.[p.team]||[]):[];
 const publicPlayer = (p,now)=>({id:p.id,name:p.name,team:p.team,ready:p.ready,correct:p.correct,wrong:p.wrong,answered:p.answered,penaltyUntil:p.penaltyUntil>now?p.penaltyUntil:0});
 export function snapshot(st,token,host,now){
   const p=byToken(st,token), players=list(st).map(p=>publicPlayer(p,now));
-  return {title:st.title,f:st.f,size:st.size,minutes:st.minutes,status:st.status,start:st.start,end:st.end,now,total:st.pool.length,
+  return {title:st.title,f:st.f,size:st.size,minutes:st.minutes,status:st.status,start:st.start,end:st.end,now,total:st.pool.length,uniqueQuestions:!Array.isArray(st.next),
     host:hostOK(st,host),players,streakEvents:streakFeed(st,p),score:[0,1].map(t=>players.filter(p=>p.team===t).reduce((s,p)=>s+p.correct,0)),
-    me:p?{...publicPlayer(p,now),q:p.q,errors:p.errors,streak:p.streak||0,last:p.last||null}:null};
+    me:p?{...publicPlayer(p,now),q:p.q,errors:p.errors,streak:p.streak||0,last:p.last||null,historyEligible:!!p.vipId,historySaved:!!st.historySaved}:null};
 }
 export function action(st,op,b,now=Date.now(),identity=null){
   refresh(st,now);

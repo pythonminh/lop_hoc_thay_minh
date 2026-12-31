@@ -18,8 +18,9 @@ Chưa cài thì web vẫn chiếu được ở chế độ đơn giản: mã QR 
 
 ## Đấu trường đồng đội (bản mới)
 - Tạo phòng 1 vs 1 đến 5 vs 5, thời lượng 1–10 phút, QR và link, hai đội đủ người và sẵn sàng.
-- Mỗi đội dùng cùng ngân hàng câu được xáo thứ tự, mỗi câu tối đa một lần trong đội; đúng +1, đủ 3 câu sai (cộng dồn, không cần liên tiếp) khóa riêng 180 giây rồi đặt lại bộ đếm lỗi. Không dừng đồng hồ trận.
+- Cả hai đội dùng chung một ngân hàng câu được xáo thứ tự, mỗi câu tối đa một lần trong toàn trận mới. Các phòng cũ đang mở giữ quy tắc cũ để không mất tiến độ; đúng +1, đủ 3 câu sai (cộng dồn, không cần liên tiếp) khóa riêng 180 giây rồi đặt lại bộ đếm lỗi. Không dừng đồng hồ trận.
 - Học viên đăng nhập VIP được xác thực bằng máy chủ VIP hiện có khi vào đội. ID tài khoản (không lưu token, PIN, mã máy) dùng cho lịch sử bền vững trong Durable Object riêng, chống ghi trùng. Trận hết giờ vẫn lưu khi học viên đã đóng trình duyệt.
+- Mỗi lần trả lời đúng, đội của học sinh nhận thông báo chuỗi đúng (1–5 và Legendary từ 6), mỗi thông báo hiện 3 giây trong vùng riêng không che câu hỏi; có nút bật/tắt âm thanh cổ vũ.
 - Chấm TN, Đ/S (đúng đủ 4 ý), trả lời ngắn; chưa hỗ trợ tự luận. Điểm là số câu đúng; bằng điểm thì hòa. Vinh danh và cấp bậc tính riêng cho từng trận.
 - Bản này dùng cho luyện tập/thi đấu giao lưu, không phải kỳ thi bảo mật cao: đáp án lấy từ ngân hàng đề công khai qua trình tạo phòng, chủ phòng có thể can thiệp bằng công cụ lập trình. Không triển khai nếu cần bảo mật đáp án.
 - Kiểm tra logic: `node --test battle.test.mjs` (Node 20+).
