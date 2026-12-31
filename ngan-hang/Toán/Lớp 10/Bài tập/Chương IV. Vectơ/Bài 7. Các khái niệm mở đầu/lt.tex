@@ -3,9 +3,198 @@
 % Chương: Chương IV. Vectơ
 % Bài: Bài 7. Các khái niệm mở đầu
 % Loại: Lý thuyết
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết cần nhớ}
+
+\begin{hoatdong}{Khởi động}
+Nhiệt độ và gió là hai yếu tố luôn cùng được đề cập trong các bản tin dự báo thời tiết. Tuy nhiên, nhiệt độ là đại lượng chỉ có độ lớn, còn gió có cả hướng và độ lớn. Với một đơn vị đo, ta có thể dùng số để biểu diễn nhiệt độ. Đối với các đại lượng gồm hướng và độ lớn như vận tốc gió thì sao? Ta có thể dùng đối tượng toán học nào để biểu diễn chúng? (Xem hình SGK trang 46)
+\par
+\loigiai{Ta dùng \textit{vectơ}, tức là đoạn thẳng có hướng: hướng của vectơ chỉ hướng gió, độ dài của vectơ (lấy theo một tỉ lệ chọn trước) chỉ độ lớn vận tốc gió. Chẳng hạn gió đông nam $18$ km/h được biểu diễn bởi một vectơ có hướng đông nam và độ dài ứng với $18$ km/h.}
+\end{hoatdong}
+
+\subsubsection{Khái niệm vectơ}
+\begin{hoatdong}{Hoạt động 1 trang 47}
+Một con tàu khởi hành từ đảo $A$, đi thẳng về hướng đông $10$ km rồi đi thẳng tiếp $10$ km về hướng nam thì tới đảo $B$ (H.4.2). Nếu từ đảo $A$, tàu đi thẳng (không đổi hướng) tới đảo $B$, thì phải đi theo hướng nào và quãng đường phải đi dài bao nhiêu kilômét? (Xem Hình 4.2 SGK)
+\par
+\loigiai{Gọi $C$ là điểm tàu đổi hướng. Tam giác $ACB$ vuông cân tại $C$ với $AC=CB=10$ km, nên $\widehat{CAB}=45^\circ$. Do đó tàu phải đi theo hướng đông nam và quãng đường là
+\[AB=\sqrt{10^2+10^2}=10\sqrt2\approx 14{,}14\ \text{(km)}.\]}
+\end{hoatdong}
+
+\begin{itemize}
+\item Ta có thể gắn cho quãng đường thẳng từ đảo $A$ tới đảo $B$ đồng thời hai yếu tố, đó là độ dài và hướng (hướng đi thẳng từ đảo $A$ tới đảo $B$). Từ thực tế này, ta đi tới khái niệm toán học sau:
+\end{itemize}
+
+\begin{dl}
+\begin{itemize}
+\item \textit{Vectơ} là một đoạn thẳng có hướng, nghĩa là, trong hai điểm mút của đoạn thẳng, đã chỉ rõ điểm đầu, điểm cuối.
+\item \textit{Độ dài của vectơ} là khoảng cách giữa điểm đầu và điểm cuối của vectơ đó.
+\end{itemize}
+\end{dl}
+
+\begin{chuy}
+Chú ý.
+\begin{itemize}
+\item Vectơ có điểm đầu $A$ và điểm cuối $B$ được kí hiệu là $\overrightarrow{AB}$, đọc là \textit{vectơ $AB$} (H.4.3). (Xem Hình 4.3 SGK)
+\item Để vẽ một vectơ, ta vẽ đoạn thẳng nối điểm đầu và điểm cuối của nó, rồi đánh dấu mũi tên ở điểm cuối (H.4.3).
+\item Vectơ còn được kí hiệu là $\vec a,\vec b,\vec x,\vec y,\ldots$ (H.4.4). (Xem Hình 4.4 SGK)
+\item Độ dài của vectơ $\overrightarrow{AB},\vec a$ tương ứng được kí hiệu là $|\overrightarrow{AB}|$, $|\vec a|$.
+\end{itemize}
+\end{chuy}
+
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 47).} Cho hình vuông $ABCD$ với cạnh có độ dài bằng $1$. Tính độ dài các vectơ $\overrightarrow{AC}$, $\overrightarrow{CA}$, $\overrightarrow{BD}$. (Xem hình SGK trang 47)
+\par \textit{Giải.} Vì cạnh của hình vuông $ABCD$ có độ dài bằng $1$ nên các đường chéo của hình vuông này có độ dài bằng $\sqrt2$.\\
+Vậy $|\overrightarrow{AC}|=AC=\sqrt2$, $|\overrightarrow{CA}|=CA=\sqrt2$, $|\overrightarrow{BD}|=BD=\sqrt2$.
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 1 (trang 47).} Cho tam giác đều $ABC$ với cạnh có độ dài bằng $a$. Hãy chỉ ra các vectơ có độ dài bằng $a$ và có điểm đầu, điểm cuối là các đỉnh của tam giác $ABC$. (Xem hình SGK trang 47)
+\par
+\loigiai{Các cạnh $AB$, $BC$, $CA$ đều có độ dài $a$, nên các vectơ cần tìm là
+\[\overrightarrow{AB},\ \overrightarrow{BA},\ \overrightarrow{BC},\ \overrightarrow{CB},\ \overrightarrow{CA},\ \overrightarrow{AC}.\]}
+\end{lt}
+
+\subsubsection{Hai vectơ cùng phương, cùng hướng, bằng nhau}
+\begin{hoatdong}{Hoạt động 2 trang 47}
+Quan sát các làn đường trong Hình 4.5 và cho biết những nhận xét nào sau đây là đúng. (Xem Hình 4.5 SGK)
+\begin{enumerate}[a)]
+\item Các làn đường song song với nhau.
+\item Các xe chạy theo cùng một hướng.
+\item Hai xe bất kì đều chạy theo cùng một hướng hoặc hai hướng ngược nhau.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Đúng.
+\item Sai (có xe chạy xuống, có xe chạy lên theo hai hướng ngược nhau).
+\item Đúng.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{dl}
+\begin{itemize}
+\item Đường thẳng đi qua điểm đầu và điểm cuối của một vectơ được gọi là \textit{giá} của vectơ đó.
+\item Hai vectơ được gọi là \textit{cùng phương} nếu chúng có giá song song hoặc trùng nhau.
+\end{itemize}
+\end{dl}
+(Xem Hình 4.6 SGK)
+
+\begin{itemize}
+\item Trong Hình 4.7, mỗi cặp vectơ trong các vectơ $\overrightarrow{AB}$, $\vec a$, $\vec x$, $\vec y$, $\vec z$ đều cùng phương, nhưng vectơ $\vec b$ không cùng phương với mỗi vectơ trên. (Xem Hình 4.7 SGK)
+\end{itemize}
+
+\begin{hoatdong}{Hoạt động 3 trang 48}
+Xét các vectơ cùng phương trong Hình 4.7. Hai vectơ $\vec a$ và $\overrightarrow{AB}$ được gọi là cùng hướng, còn hai vectơ $\vec a$ và $\vec x$ được gọi là ngược hướng. Hãy chỉ ra các vectơ cùng hướng với vectơ $\vec a$ và các vectơ ngược hướng với vectơ $\vec a$.
+\par
+\loigiai{Quan sát Hình 4.7: các vectơ cùng hướng với $\vec a$ là $\overrightarrow{AB}$ và $\vec y$ (cùng hướng lên trên, sang phải); các vectơ ngược hướng với $\vec a$ là $\vec x$ và $\vec z$ (hướng xuống dưới, sang trái).}
+\end{hoatdong}
+
+\begin{dl}
+Đối với hai vectơ cùng phương thì chúng \textit{cùng hướng} hoặc \textit{ngược hướng}.
+\end{dl}
+\begin{chuy}
+Chỉ khi hai vectơ cùng phương, ta mới nói tới chúng cùng hướng hay ngược hướng.
+\end{chuy}
+
+\begin{dl}
+Hai vectơ $\vec a$ và $\vec b$ được gọi là \textit{bằng nhau}, kí hiệu $\vec a=\vec b$, nếu chúng có cùng độ dài và cùng hướng.
+\end{dl}
+
+\begin{chuy}
+Chú ý.
+\begin{itemize}
+\item Ta cũng xét các vectơ có điểm đầu và điểm cuối trùng nhau (chẳng hạn $\overrightarrow{AA}$, $\overrightarrow{BB}$, $\overrightarrow{MM}$), gọi là các \textit{vectơ-không}.
+\item Ta quy ước vectơ-không có độ dài bằng $0$, cùng hướng (do đó cùng phương) với mọi vectơ.
+\item Các vectơ-không có cùng độ dài và cùng hướng nên bằng nhau và được kí hiệu chung là $\vec 0$.
+\item Với mỗi điểm $O$ và vectơ $\vec a$ cho trước, có duy nhất điểm $A$ sao cho $\overrightarrow{OA}=\vec a$ (H.4.8). (Xem Hình 4.8 SGK)
+\end{itemize}
+\end{chuy}
+
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 48).} Cho hình chữ nhật $ABCD$. Hãy chỉ ra mối quan hệ về độ dài, phương, hướng giữa các cặp vectơ: $\overrightarrow{AD}$ và $\overrightarrow{BC}$, $\overrightarrow{AB}$ và $\overrightarrow{CD}$, $\overrightarrow{AC}$ và $\overrightarrow{BD}$. Những cặp vectơ nào trong các cặp vectơ trên là bằng nhau?
+\par \textit{Giải.} (H.4.9) (Xem Hình 4.9 SGK)
+\begin{itemize}
+\item Hai vectơ $\overrightarrow{AD}$ và $\overrightarrow{BC}$ có cùng độ dài và cùng hướng. Do đó, hai vectơ $\overrightarrow{AD}$ và $\overrightarrow{BC}$ bằng nhau.
+\item Hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{CD}$ có cùng độ dài và ngược hướng. Do đó, hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{CD}$ không bằng nhau.
+\item Hai vectơ $\overrightarrow{AC}$ và $\overrightarrow{BD}$ có cùng độ dài nhưng không cùng phương nên không cùng hướng. Do đó, hai vectơ $\overrightarrow{AC}$ và $\overrightarrow{BD}$ không bằng nhau.
+\end{itemize}
+Vậy trong các cặp vectơ đang xét, chỉ có cặp vectơ $\overrightarrow{AD}$ và $\overrightarrow{BC}$ là bằng nhau ($\overrightarrow{AD}=\overrightarrow{BC}$).
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 2 (trang 49).} Cho hình thang cân $ABCD$ với hai đáy $AB$, $CD$, $AB<CD$ (H.4.10). Hãy chỉ ra mối quan hệ về độ dài, phương, hướng giữa các cặp vectơ $\overrightarrow{AD}$ và $\overrightarrow{BC}$, $\overrightarrow{AB}$ và $\overrightarrow{CD}$, $\overrightarrow{AC}$ và $\overrightarrow{BD}$. Có cặp vectơ nào trong các cặp vectơ trên bằng nhau hay không? (Xem Hình 4.10 SGK)
+\par
+\loigiai{
+\begin{itemize}
+\item $\overrightarrow{AD}$ và $\overrightarrow{BC}$: có cùng độ dài ($AD=BC$ vì hình thang cân) nhưng không cùng phương (hai cạnh bên không song song), nên không bằng nhau.
+\item $\overrightarrow{AB}$ và $\overrightarrow{CD}$: cùng phương ($AB\parallel CD$), ngược hướng, độ dài khác nhau ($AB<CD$), nên không bằng nhau.
+\item $\overrightarrow{AC}$ và $\overrightarrow{BD}$: có cùng độ dài (hai đường chéo của hình thang cân bằng nhau) nhưng không cùng phương, nên không bằng nhau.
+\end{itemize}
+Vậy không có cặp vectơ nào trong các cặp trên bằng nhau.}
+\end{lt}
+
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 49).} Chứng minh rằng ba điểm $A$, $B$, $C$ thẳng hàng khi và chỉ khi hai vectơ $\overrightarrow{AB}$, $\overrightarrow{AC}$ cùng phương.
+\par \textit{Giải.}
+\begin{itemize}
+\item Giả sử ba điểm $A$, $B$, $C$ thẳng hàng. Khi đó, chúng cùng thuộc một đường thẳng $d$. Vậy hai vectơ $\overrightarrow{AB}$, $\overrightarrow{AC}$ có cùng giá là $d$. Suy ra chúng cùng phương.
+\item Giả sử hai vectơ $\overrightarrow{AB}$, $\overrightarrow{AC}$ cùng phương. Khi đó, chúng có cùng giá hoặc có hai giá song song với nhau. Mặt khác, giá của các vectơ trên đều đi qua $A$ nên chúng trùng nhau. Vậy $A$, $B$, $C$ thẳng hàng.
+\end{itemize}
+\end{vidumau}
+\begin{chuy}
+Ta có thể dùng ngôn ngữ vectơ để biểu thị một số quan hệ hình học.
+\end{chuy}
+
+\begin{nhanxet}
+Nhận xét. Ba điểm $A$, $B$, $C$ thẳng hàng khi và chỉ khi $\overrightarrow{AB}$, $\overrightarrow{AC}$ cùng phương.
+\end{nhanxet}
+
+\begin{lt}
+\textit{Luyện tập 3 (trang 49).} Trong các điều kiện dưới đây, chọn điều kiện cần và đủ để một điểm $M$ nằm giữa hai điểm phân biệt $A$ và $B$.
+\begin{enumerate}[a)]
+\item $\overrightarrow{AB}$ và $\overrightarrow{AM}$ ngược hướng.
+\item $\overrightarrow{MA}$ và $\overrightarrow{MB}$ cùng phương.
+\item $\overrightarrow{AB}$ và $\overrightarrow{AM}$ cùng hướng.
+\item $\overrightarrow{MA}$ và $\overrightarrow{MB}$ ngược hướng.
+\end{enumerate}
+\par
+\loigiai{Chọn d).\\
+Nếu $M$ nằm giữa $A$ và $B$ thì từ $M$, hai điểm $A$, $B$ nằm về hai phía nên $\overrightarrow{MA}$, $\overrightarrow{MB}$ ngược hướng. Ngược lại, nếu $\overrightarrow{MA}$, $\overrightarrow{MB}$ ngược hướng thì chúng cùng phương, $M$, $A$, $B$ thẳng hàng và $A$, $B$ nằm về hai phía của $M$, tức $M$ nằm giữa $A$ và $B$.\\
+Các điều kiện khác không đúng: a) khi đó $M$ nằm ngoài đoạn $AB$ (về phía $A$); b) chỉ suy ra $M$ thuộc đường thẳng $AB$; c) $M$ có thể nằm trên tia $AB$ nhưng ngoài đoạn $AB$ (phía sau $B$).}
+\end{lt}
+
+\begin{chuy}
+Chú ý. Ta có thể dùng vectơ để biểu diễn các đại lượng như lực, vận tốc, gia tốc. Hướng của vectơ chỉ hướng của đại lượng, độ dài của vectơ thể hiện cho độ lớn của đại lượng và được lấy tỉ lệ với độ lớn của đại lượng.
+\end{chuy}
+
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 49).} Một vật $A$ được thả chìm hoàn toàn dưới đáy một cốc chất lỏng. Biết rằng trong ba cách biểu diễn lực đẩy Archimedes (Ác-si-mét) $\vec F$ và trọng lực $\vec P$ tác động lên vật $A$ ở Hình 4.11, có một cách biểu diễn đúng. (Xem Hình 4.11 SGK)\\
+Hãy chỉ ra mối quan hệ giữa trọng lượng riêng của vật $A$ và trọng lượng riêng của chất lỏng trong cốc.
+\par \textit{Giải.} Lực đẩy Archimedes và trọng lực đều tác động lên vật $A$ theo phương thẳng đứng, hai lực này cùng phương nhưng ngược hướng. Do đó, Hình 4.11a không đúng. Vật $A$ chìm xuống đáy nên trọng lực $P$ (có hướng từ trên xuống) lớn hơn lực đẩy Archimedes $F$ (có hướng từ dưới lên). Do vậy, Hình 4.11c không đúng.\\
+Vậy hình biểu diễn đúng là Hình 4.11b. Theo đó, vectơ biểu diễn lực $\vec P$ có độ dài gấp $3$ lần độ dài của vectơ biểu diễn lực $\vec F$.\\
+Độ lớn của trọng lực và lực đẩy Archimedes tác động lên $A$ là: $\left|\vec P\right|=d'\cdot V$, $\left|\vec F\right|=d\cdot V$, trong đó $V$ (m$^3$) là thể tích của vật $A$ và $d',d$ (N/m$^3$) tương ứng là trọng lượng riêng của vật $A$ và của chất lỏng. Do $\left|\vec P\right|=3\left|\vec F\right|$ (theo H.4.11b) nên $d'=3d$. Vậy trọng lượng riêng của vật $A$ gấp $3$ lần trọng lượng riêng của chất lỏng trong cốc.
+\end{vidumau}
+
+\begin{hoatdong}{Vận dụng trang 50}
+Hai ca nô $A$ và $B$ chạy trên sông với các vận tốc riêng có cùng độ lớn là $15$ km/h. Tuy vậy, ca nô $A$ chạy xuôi dòng còn ca nô $B$ chạy ngược dòng. Vận tốc của dòng nước trên sông là $3$ km/h.
+\begin{enumerate}[a)]
+\item Hãy thể hiện trên hình vẽ, vectơ vận tốc $\vec v$ của dòng nước và các vectơ vận tốc thực tế $\overrightarrow{v_a}$, $\overrightarrow{v_b}$ của các ca nô $A$, $B$.
+\item Trong các vectơ $\vec v$, $\overrightarrow{v_a}$, $\overrightarrow{v_b}$, những cặp vectơ nào cùng phương và những cặp vectơ nào ngược hướng?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Ca nô $A$ chạy xuôi dòng nên vận tốc thực tế có độ lớn $15+3=18$ (km/h), cùng hướng dòng nước; ca nô $B$ chạy ngược dòng nên vận tốc thực tế có độ lớn $15-3=12$ (km/h), ngược hướng dòng nước.\\
+Trên hình vẽ (chọn $1$ cm ứng với $3$ km/h): vẽ $\vec v$ theo hướng dòng chảy, dài $1$ cm; $\overrightarrow{v_a}$ cùng hướng với $\vec v$, dài $6$ cm; $\overrightarrow{v_b}$ ngược hướng với $\vec v$, dài $4$ cm (các vectơ đều song song với bờ sông).
+\item Cả ba cặp $\vec v$ và $\overrightarrow{v_a}$, $\vec v$ và $\overrightarrow{v_b}$, $\overrightarrow{v_a}$ và $\overrightarrow{v_b}$ đều cùng phương (giá song song với bờ sông).\\
+Các cặp ngược hướng: $\vec v$ và $\overrightarrow{v_b}$; $\overrightarrow{v_a}$ và $\overrightarrow{v_b}$. (Cặp $\vec v$ và $\overrightarrow{v_a}$ cùng hướng.)
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{Khái niệm vectơ}
 

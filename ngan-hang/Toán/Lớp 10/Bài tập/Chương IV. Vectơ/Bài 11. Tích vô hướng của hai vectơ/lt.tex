@@ -3,9 +3,286 @@
 % Chương: Chương IV. Vectơ
 % Bài: Bài 11. Tích vô hướng của hai vectơ
 % Loại: Lý thuyết
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết cần nhớ}
+
+\begin{hoatdong}{Khởi động}
+Toán học cung cấp ngôn ngữ và công cụ cho nhiều ngành khoa học. Trong các bài học trước, ta đã dùng vectơ để biểu diễn các đại lượng lực, vận tốc và dùng phép toán vectơ để tính hợp lực và tổng hợp vận tốc. Bài học này tiếp tục xây dựng khái niệm tích vô hướng giữa hai vectơ - đối tượng toán học còn được dùng để định nghĩa khái niệm công sinh bởi một lực trong Vật lí.
+\par
+\loigiai{Tích vô hướng của hai vectơ $\vec u$, $\vec v$ là số $\vec u\cdot\vec v=|\vec u|\cdot|\vec v|\cdot\cos(\vec u,\vec v)$. Công sinh bởi lực $\vec F$ không đổi khi điểm đặt của lực chuyển động thẳng từ $M$ tới $N$ chính là tích vô hướng $A=\vec F\cdot\overrightarrow{MN}$.}
+\end{hoatdong}
+
+\subsubsection{Góc giữa hai vectơ}
+\begin{hoatdong}{Hoạt động 1 trang 66}
+Trong Hình 4.39, số đo góc $BAC$ cũng được gọi là số đo góc giữa hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{AC}$. Hãy tìm số đo các góc giữa $\overrightarrow{BC}$ và $\overrightarrow{BD}$, $\overrightarrow{DA}$ và $\overrightarrow{DB}$. (Xem Hình 4.39 SGK)
+\par
+\loigiai{Theo Hình 4.39, $A$, $C$, $D$ thẳng hàng ($C$ nằm giữa $A$ và $D$), $\widehat{ACB}=80^\circ$, $\widehat{CBD}=30^\circ$.
+\begin{itemize}
+\item Góc giữa $\overrightarrow{BC}$ và $\overrightarrow{BD}$ là $\widehat{CBD}=30^\circ$.
+\item Ta có $\widehat{BCD}=180^\circ-80^\circ=100^\circ$, nên trong tam giác $BCD$: $\widehat{BDC}=180^\circ-100^\circ-30^\circ=50^\circ$. Vì tia $DA$ trùng tia $DC$ nên góc giữa $\overrightarrow{DA}$ và $\overrightarrow{DB}$ là $\widehat{ADB}=\widehat{CDB}=50^\circ$.
+\end{itemize}}
+\end{hoatdong}
+\begin{dl}
+Cho hai vectơ $\vec u$ và $\vec v$ khác $\vec 0$. Từ một điểm $A$ tuỳ ý, vẽ các vectơ $\overrightarrow{AB}=\vec u$ và $\overrightarrow{AC}=\vec v$ (H.4.40). Khi đó, số đo của góc $BAC$ được gọi là số đo góc giữa hai vectơ $\vec u$ và $\vec v$ hay đơn giản là góc giữa hai vectơ $\vec u$, $\vec v$, kí hiệu là $(\vec u,\vec v)$.
+\end{dl}
+(Xem Hình 4.40 SGK)
+\begin{chuy}
+Chú ý.
+\begin{itemize}
+\item Quy ước rằng góc giữa hai vectơ $\vec u$ và $\vec 0$ có thể nhận một giá trị tuỳ ý từ $0^\circ$ đến $180^\circ$.
+\item Nếu $(\vec u,\vec v)=90^\circ$ thì ta nói rằng $\vec u$ và $\vec v$ vuông góc với nhau, kí hiệu là $\vec u\perp\vec v$ hoặc $\vec v\perp\vec u$. Đặc biệt $\vec 0$ được coi là vuông góc với mọi vectơ.
+\end{itemize}
+\end{chuy}
+\begin{hoatdong}{Câu hỏi trang 66}
+Khi nào thì góc giữa hai vectơ bằng $0^\circ$, bằng $180^\circ$?
+\par
+\loigiai{Với hai vectơ khác $\vec 0$: góc giữa hai vectơ bằng $0^\circ$ khi hai vectơ cùng hướng; bằng $180^\circ$ khi hai vectơ ngược hướng.}
+\end{hoatdong}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 66).} Cho tam giác $ABC$ vuông tại $A$ và $\widehat B=30^\circ$.
+
+Tính $(\overrightarrow{AB},\overrightarrow{AC})$, $(\overrightarrow{CA},\overrightarrow{CB})$, $(\overrightarrow{AB},\overrightarrow{BC})$.
+\par \textit{Giải.} (H.4.41) (Xem Hình 4.41 SGK)
+
+Ta có: $(\overrightarrow{AB},\overrightarrow{AC})=\widehat{BAC}=90^\circ$, $(\overrightarrow{CA},\overrightarrow{CB})=\widehat{ACB}=60^\circ$,
+
+$(\overrightarrow{AB},\overrightarrow{BC})=(\overrightarrow{BD},\overrightarrow{BC})=\widehat{DBC}=150^\circ$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 66).} Cho tam giác đều $ABC$. Tính $(\overrightarrow{AB},\overrightarrow{BC})$.
+\par
+\loigiai{Lấy điểm $D$ sao cho $\overrightarrow{BD}=\overrightarrow{AB}$ ($B$ là trung điểm của $AD$). Khi đó
+\[(\overrightarrow{AB},\overrightarrow{BC})=(\overrightarrow{BD},\overrightarrow{BC})=\widehat{DBC}=180^\circ-\widehat{ABC}=180^\circ-60^\circ=120^\circ.\]}
+\end{lt}
+
+\subsubsection{Tích vô hướng của hai vectơ}
+\begin{itemize}
+\item (Xem Hình 4.42 SGK) Trong Vật lí, nếu lực $\vec F$ không đổi tác động vào một vật và điểm đặt của lực chuyển động thẳng từ $M$ tới $N$, thì công $A$ của lực $\vec F$ được tính theo công thức:
+\[A=|\vec F|\cdot|\overrightarrow{MN}|\cdot\cos(\vec F,\overrightarrow{MN}),\]
+trong đó $|\vec F|$ là độ lớn của lực $\vec F$ (theo đơn vị Newton);
+
+$|\overrightarrow{MN}|$ là độ dài của vectơ $MN$ (theo đơn vị mét);
+
+$(\vec F,\overrightarrow{MN})$ là góc giữa hai vectơ $\vec F$ và $\overrightarrow{MN}$.
+\item Toán học gọi giá trị $A$ (không kể đơn vị đo) trong biểu thức nói trên là tích vô hướng của hai vectơ $\vec F$ và $\overrightarrow{MN}$.
+\end{itemize}
+\begin{dl}
+\textit{Tích vô hướng} của hai vectơ $\vec u$ và $\vec v$ là một số, kí hiệu là $\vec u\cdot\vec v$, được xác định bởi công thức sau:
+\[\vec u\cdot\vec v=|\vec u|\cdot|\vec v|\cdot\cos(\vec u,\vec v).\]
+\end{dl}
+\begin{hoatdong}{Câu hỏi trang 67}
+Khi nào thì tích vô hướng của hai vectơ $\vec u$, $\vec v$ là một số dương? Là một số âm?
+\par
+\loigiai{Với $\vec u$, $\vec v$ khác $\vec 0$ thì $|\vec u|\cdot|\vec v|>0$, nên dấu của $\vec u\cdot\vec v$ là dấu của $\cos(\vec u,\vec v)$:
+\begin{itemize}
+\item $\vec u\cdot\vec v>0$ khi và chỉ khi $0^\circ\le(\vec u,\vec v)<90^\circ$;
+\item $\vec u\cdot\vec v<0$ khi và chỉ khi $90^\circ<(\vec u,\vec v)\le180^\circ$.
+\end{itemize}}
+\end{hoatdong}
+\begin{chuy}
+Chú ý.
+\begin{itemize}
+\item $\vec u\perp\vec v\Leftrightarrow\vec u\cdot\vec v=0$.
+\item $\vec u\cdot\vec u$ còn được viết là $\vec u^{\,2}$ và được gọi là \textit{bình phương vô hướng} của vectơ $\vec u$. Ta có $\vec u^{\,2}=|\vec u|\cdot|\vec u|\cdot\cos0^\circ=|\vec u|^2$.
+\end{itemize}
+\end{chuy}
+\begin{chuy}
+Bình phương vô hướng của một vectơ bằng bình phương độ dài của vectơ đó.
+\end{chuy}
+\begin{hoatdong}{Câu hỏi trang 67}
+Khi nào thì $\left(\vec u\cdot\vec v\right)^2=\vec u^{\,2}\cdot\vec v^{\,2}$?
+\par
+\loigiai{Ta có $\left(\vec u\cdot\vec v\right)^2=|\vec u|^2|\vec v|^2\cos^2(\vec u,\vec v)$ và $\vec u^{\,2}\cdot\vec v^{\,2}=|\vec u|^2|\vec v|^2$. Do đó đẳng thức xảy ra khi và chỉ khi một trong hai vectơ bằng $\vec 0$ hoặc $\cos^2(\vec u,\vec v)=1$, tức là $(\vec u,\vec v)=0^\circ$ hoặc $180^\circ$. Vậy $\left(\vec u\cdot\vec v\right)^2=\vec u^{\,2}\cdot\vec v^{\,2}$ khi và chỉ khi $\vec u$, $\vec v$ cùng phương.}
+\end{hoatdong}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 67).} Cho hình vuông $ABCD$ có cạnh bằng $a$.
+
+Tính các tích vô hướng sau: $\overrightarrow{AB}\cdot\overrightarrow{AD}$, $\overrightarrow{AB}\cdot\overrightarrow{AC}$, $\overrightarrow{AB}\cdot\overrightarrow{BD}$. (Xem Hình 4.43 SGK)
+\par \textit{Giải.} Vì $\left(\overrightarrow{AB},\overrightarrow{AD}\right)=90^\circ$ nên $\overrightarrow{AB}\cdot\overrightarrow{AD}=0$.
+
+Hình vuông có cạnh bằng $a$ nên có đường chéo bằng $a\sqrt2$.
+
+Mặt khác, $\left(\overrightarrow{AB},\overrightarrow{AC}\right)=45^\circ$, $\left(\overrightarrow{AB},\overrightarrow{BD}\right)=135^\circ$, do đó
+\[\overrightarrow{AB}\cdot\overrightarrow{AC}=AB\cdot AC\cdot\cos45^\circ=a\cdot a\sqrt2\cdot\dfrac{\sqrt2}2=a^2;\]
+\[\overrightarrow{AB}\cdot\overrightarrow{BD}=AB\cdot BD\cdot\cos135^\circ=a\cdot a\sqrt2\cdot\left(-\dfrac{\sqrt2}2\right)=-a^2.\]
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 67).} Cho tam giác $ABC$ có $BC=a$, $CA=b$, $AB=c$.
+
+Hãy tính $\overrightarrow{AB}\cdot\overrightarrow{AC}$ theo $a$, $b$, $c$.
+\par
+\loigiai{Ta có $\overrightarrow{AB}\cdot\overrightarrow{AC}=AB\cdot AC\cdot\cos\widehat{BAC}=bc\cos A$. Theo định lí côsin, $\cos A=\dfrac{b^2+c^2-a^2}{2bc}$. Do đó
+\[\overrightarrow{AB}\cdot\overrightarrow{AC}=\dfrac{b^2+c^2-a^2}2.\]}
+\end{lt}
+\begin{chuy}
+Hãy nhớ lại Định lí côsin.
+\end{chuy}
+
+\subsubsection{Biểu thức toạ độ và tính chất của tích vô hướng}
+\begin{hoatdong}{Hoạt động 2 trang 68}
+Cho hai vectơ cùng phương $\vec u=(x;y)$ và $\vec v=(kx;ky)$. Hãy kiểm tra công thức $\vec u\cdot\vec v=k(x^2+y^2)$ theo từng trường hợp sau:
+\begin{enumerate}[a)]
+\item $\vec u=\vec 0$;
+\item $\vec u\ne\vec 0$ và $k\ge0$;
+\item $\vec u\ne\vec 0$ và $k<0$.
+\end{enumerate}
+\par
+\loigiai{Ta có $\vec v=k\vec u$ và $|\vec u|^2=x^2+y^2$.
+\begin{enumerate}[a)]
+\item $\vec u=\vec 0$ thì $x=y=0$ và $\vec u\cdot\vec v=0=k(0^2+0^2)$. Công thức đúng.
+\item Nếu $k=0$ thì $\vec v=\vec 0$, $\vec u\cdot\vec v=0=k(x^2+y^2)$. Nếu $k>0$ thì $\vec v$ cùng hướng với $\vec u$, $(\vec u,\vec v)=0^\circ$ và $|\vec v|=k|\vec u|$, nên $\vec u\cdot\vec v=|\vec u|\cdot k|\vec u|\cdot\cos0^\circ=k(x^2+y^2)$. Công thức đúng.
+\item $\vec v$ ngược hướng với $\vec u$, $(\vec u,\vec v)=180^\circ$ và $|\vec v|=-k|\vec u|$, nên $\vec u\cdot\vec v=|\vec u|\cdot(-k)|\vec u|\cdot\cos180^\circ=k|\vec u|^2=k(x^2+y^2)$. Công thức đúng.
+\end{enumerate}}
+\end{hoatdong}
+\begin{hoatdong}{Hoạt động 3 trang 68}
+Trong mặt phẳng toạ độ $Oxy$, cho hai vectơ không cùng phương $\vec u=(x;y)$ và $\vec v=(x';y')$.
+\begin{enumerate}[a)]
+\item Xác định toạ độ của các điểm $A$ và $B$ sao cho $\overrightarrow{OA}=\vec u$, $\overrightarrow{OB}=\vec v$.
+\item Tính $AB^2$, $OA^2$, $OB^2$ theo toạ độ của $A$ và $B$.
+\item Tính $\overrightarrow{OA}\cdot\overrightarrow{OB}$ theo toạ độ của $A$, $B$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $A(x;y)$, $B(x';y')$.
+\item $AB^2=(x'-x)^2+(y'-y)^2$; $OA^2=x^2+y^2$; $OB^2=x'^2+y'^2$.
+\item Theo định lí côsin trong tam giác $OAB$:
+\[\overrightarrow{OA}\cdot\overrightarrow{OB}=\dfrac{OA^2+OB^2-AB^2}2=\dfrac{x^2+y^2+x'^2+y'^2-(x'-x)^2-(y'-y)^2}2=xx'+yy'.\]
+\end{enumerate}}
+\end{hoatdong}
+\begin{chuy}
+Để ý rằng, theo Định lí côsin, ta có: $\overrightarrow{OA}\cdot\overrightarrow{OB}=\dfrac{OA^2+OB^2-AB^2}2$.
+\end{chuy}
+\begin{dl}
+Tích vô hướng của hai vectơ $\vec u=(x;y)$ và $\vec v=(x';y')$ được tính theo công thức:
+\[\vec u\cdot\vec v=xx'+yy'.\]
+\end{dl}
+\begin{nhanxet}
+Nhận xét.
+\begin{itemize}
+\item Hai vectơ $\vec u$ và $\vec v$ vuông góc với nhau khi và chỉ khi $xx'+yy'=0$.
+\item Bình phương vô hướng của $\vec u(x;y)$ là $\vec u^{\,2}=x^2+y^2$.
+\item Nếu $\vec u\ne\vec 0$ và $\vec v\ne\vec 0$ thì $\cos\left(\vec u,\vec v\right)=\dfrac{\vec u\cdot\vec v}{|\vec u|\cdot|\vec v|}=\dfrac{xx'+yy'}{\sqrt{x^2+y^2}\cdot\sqrt{x'^2+y'^2}}$.
+\end{itemize}
+\end{nhanxet}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 68).} Trong mặt phẳng toạ độ $Oxy$, tính tích vô hướng của các cặp vectơ sau:
+\begin{enumerate}[a)]
+\item $\vec u=(2;-3)$ và $\vec v=(5;3)$;
+\item Hai vectơ đơn vị $\vec i$ và $\vec j$ tương ứng của các trục $Ox$, $Oy$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Ta có: $\vec u\cdot\vec v=2\cdot5+(-3)\cdot3=10-9=1$.
+\item Vì $\vec i=(1;0)$ và $\vec j=(0;1)$ nên $\vec i\cdot\vec j=1\cdot0+0\cdot1=0$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 3 (trang 68).} Tính tích vô hướng và góc giữa hai vectơ $\vec u=(0;-5)$, $\vec v=(\sqrt3;1)$.
+\par
+\loigiai{Ta có $\vec u\cdot\vec v=0\cdot\sqrt3+(-5)\cdot1=-5$; $|\vec u|=\sqrt{0^2+(-5)^2}=5$; $|\vec v|=\sqrt{3+1}=2$. Do đó
+\[\cos(\vec u,\vec v)=\dfrac{-5}{5\cdot2}=-\dfrac12\Rightarrow(\vec u,\vec v)=120^\circ.\]}
+\end{lt}
+\begin{hoatdong}{Hoạt động 4 trang 68}
+Cho ba vectơ $\vec u=(x_1;y_1)$, $\vec v=(x_2;y_2)$, $\vec w=(x_3;y_3)$.
+\begin{enumerate}[a)]
+\item Tính $\vec u\cdot(\vec v+\vec w)$, $\vec u\cdot\vec v+\vec u\cdot\vec w$ theo toạ độ của các vectơ $\vec u$, $\vec v$, $\vec w$.
+\item So sánh $\vec u\cdot(\vec v+\vec w)$ và $\vec u\cdot\vec v+\vec u\cdot\vec w$.
+\item So sánh $\vec u\cdot\vec v$ và $\vec v\cdot\vec u$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $\vec v+\vec w=(x_2+x_3;y_2+y_3)$ nên $\vec u\cdot(\vec v+\vec w)=x_1(x_2+x_3)+y_1(y_2+y_3)=x_1x_2+x_1x_3+y_1y_2+y_1y_3$.
+
+$\vec u\cdot\vec v+\vec u\cdot\vec w=(x_1x_2+y_1y_2)+(x_1x_3+y_1y_3)$.
+\item Từ câu a), $\vec u\cdot(\vec v+\vec w)=\vec u\cdot\vec v+\vec u\cdot\vec w$.
+\item $\vec u\cdot\vec v=x_1x_2+y_1y_2=x_2x_1+y_2y_1=\vec v\cdot\vec u$.
+\end{enumerate}}
+\end{hoatdong}
+\begin{dl}
+Tính chất của tích vô hướng
+
+Với ba vectơ $\vec u$, $\vec v$, $\vec w$ bất kì và mọi số thực $k$, ta có:
+\begin{itemize}
+\item $\vec u\cdot\vec v=\vec v\cdot\vec u$ \quad (\textit{tính chất giao hoán});
+\item $\vec u\cdot(\vec v+\vec w)=\vec u\cdot\vec v+\vec u\cdot\vec w$ \quad (\textit{tính chất phân phối đối với phép cộng});
+\item $(k\vec u)\cdot\vec v=k(\vec u\cdot\vec v)=\vec u\cdot(k\vec v)$.
+\end{itemize}
+\end{dl}
+\begin{chuy}
+Chú ý. Từ các tính chất trên, ta có thể chứng minh được:
+
+$\vec u\cdot(\vec v-\vec w)=\vec u\cdot\vec v-\vec u\cdot\vec w$ (\textit{tính chất phân phối đối với phép trừ});
+
+$(\vec u+\vec v)^2=\vec u^{\,2}+2\vec u\cdot\vec v+\vec v^{\,2}$; $(\vec u-\vec v)^2=\vec u^{\,2}-2\vec u\cdot\vec v+\vec v^{\,2}$;
+
+$(\vec u+\vec v)\cdot(\vec u-\vec v)=\vec u^{\,2}-\vec v^{\,2}$.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 69).} (\textit{Ứng dụng của vectơ trong bài toán hình học})
+
+Cho điểm $M$ thay đổi trên đường tròn tâm $O$ ngoại tiếp tam giác đều $ABC$ cho trước. Chứng minh rằng $MA^2+MB^2+MC^2$ không đổi.
+\par \textit{Giải.} \textit{Cách 1} (\textit{Dùng toạ độ}). Xét hệ trục toạ độ có gốc trùng với tâm $O$ của đường tròn ngoại tiếp tam giác $ABC$. Gọi toạ độ của các điểm là $A(x_A;y_A)$, $B(x_B;y_B)$, $C(x_C;y_C)$, $M(x;y)$. Vì tam giác $ABC$ đều nên tâm đường tròn ngoại tiếp $O(0;\ 0)$ đồng thời là trọng tâm của tam giác. Do đó $x_A+x_B+x_C=0$ và $y_A+y_B+y_C=0$.
+
+Vì $OM^2=OA^2=R^2$ nên $x^2+y^2=x_A^2+y_A^2=R^2$.
+
+Vậy $MA^2=(x-x_A)^2+(y-y_A)^2=(x^2+y^2)+(x_A^2+y_A^2)-2xx_A-2yy_A=2R^2-2xx_A-2yy_A$.
+
+Tương tự $MB^2=2R^2-2xx_B-2yy_B$ và $MC^2=2R^2-2xx_C-2yy_C$.
+
+Do đó $MA^2+MB^2+MC^2=6R^2-2x(x_A+x_B+x_C)-2y(y_A+y_B+y_C)=6R^2$ (không đổi).
+
+\textit{Cách 2} (\textit{Dùng tích vô hướng}). (H.4.44) (Xem Hình 4.44 SGK)
+
+Vì tam giác $ABC$ đều nên tâm $O$ của đường tròn ngoại tiếp đồng thời là trọng tâm của tam giác. Vậy $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\vec 0$.
+
+Giả sử $(O)$ có bán kính $R$. Ta có:
+\[\begin{aligned}MA^2+MB^2+MC^2&=\overrightarrow{MA}^2+\overrightarrow{MB}^2+\overrightarrow{MC}^2\\
+&=\left(\overrightarrow{MO}+\overrightarrow{OA}\right)^2+\left(\overrightarrow{MO}+\overrightarrow{OB}\right)^2+\left(\overrightarrow{MO}+\overrightarrow{OC}\right)^2\\
+&=3\overrightarrow{MO}^2+2\overrightarrow{MO}\cdot\overrightarrow{OA}+2\overrightarrow{MO}\cdot\overrightarrow{OB}+2\overrightarrow{MO}\cdot\overrightarrow{OC}+\overrightarrow{OA}^2+\overrightarrow{OB}^2+\overrightarrow{OC}^2\\
+&=3MO^2+2\overrightarrow{MO}\cdot\left(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}\right)+3R^2=3R^2+2\overrightarrow{MO}\cdot\vec 0+3R^2=6R^2.\end{aligned}\]
+Vậy $MA^2+MB^2+MC^2$ không đổi khi $M$ thay đổi trên $(O)$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 4 (trang 70).} Cho tam giác $ABC$ với $A(-1;\ 2)$, $B(8;\ -1)$, $C(8;\ 8)$. Gọi $H$ là trực tâm của tam giác. (Xem Hình 4.45 SGK)
+\begin{enumerate}[a)]
+\item Chứng minh rằng $\overrightarrow{AH}\cdot\overrightarrow{BC}=\vec 0$ và $\overrightarrow{BH}\cdot\overrightarrow{CA}=\vec 0$.
+\item Tìm toạ độ của $H$.
+\item Giải tam giác $ABC$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Vì $H$ là trực tâm nên $AH\perp BC$ và $BH\perp CA$ (nếu $H$ trùng $A$ hay $B$ thì vectơ tương ứng là $\vec 0$, cũng vuông góc với mọi vectơ). Do đó $\overrightarrow{AH}\cdot\overrightarrow{BC}=0$ và $\overrightarrow{BH}\cdot\overrightarrow{CA}=0$.
+\item Gọi $H(x;y)$. Ta có $\overrightarrow{AH}=(x+1;\ y-2)$, $\overrightarrow{BC}=(0;\ 9)$, $\overrightarrow{BH}=(x-8;\ y+1)$, $\overrightarrow{CA}=(-9;\ -6)$. Từ câu a):
+\[\begin{cases}0\cdot(x+1)+9(y-2)=0\\ -9(x-8)-6(y+1)=0\end{cases}\Leftrightarrow\begin{cases}y=2\\ x=6.\end{cases}\]
+Vậy $H(6;\ 2)$.
+\item Ta có $\overrightarrow{AB}=(9;-3)$, $\overrightarrow{AC}=(9;6)$, $\overrightarrow{BC}=(0;9)$ nên
+\[AB=\sqrt{90}=3\sqrt{10}\approx9{,}49;\quad AC=\sqrt{117}=3\sqrt{13}\approx10{,}82;\quad BC=9.\]
+$\cos A=\dfrac{\overrightarrow{AB}\cdot\overrightarrow{AC}}{AB\cdot AC}=\dfrac{81-18}{3\sqrt{10}\cdot3\sqrt{13}}=\dfrac7{\sqrt{130}}\Rightarrow\widehat A\approx52{,}13^\circ$;
+
+$\cos B=\dfrac{\overrightarrow{BA}\cdot\overrightarrow{BC}}{BA\cdot BC}=\dfrac{0+27}{3\sqrt{10}\cdot9}=\dfrac1{\sqrt{10}}\Rightarrow\widehat B\approx71{,}57^\circ$;
+
+$\cos C=\dfrac{\overrightarrow{CA}\cdot\overrightarrow{CB}}{CA\cdot CB}=\dfrac{0+54}{3\sqrt{13}\cdot9}=\dfrac2{\sqrt{13}}\Rightarrow\widehat C\approx56{,}31^\circ$.
+\end{enumerate}}
+\end{lt}
+\begin{hoatdong}{Vận dụng trang 70}
+Một lực $\vec F$ không đổi tác động vào một vật và điểm đặt của lực chuyển động thẳng từ $A$ đến $B$. Lực $\vec F$ được phân tích thành hai lực thành phần là $\vec F_1$ và $\vec F_2$ $(\vec F=\vec F_1+\vec F_2)$. (Xem Hình 4.46 SGK)
+\begin{enumerate}[a)]
+\item Dựa vào tính chất của tích vô hướng, hãy giải thích vì sao công sinh bởi lực $\vec F$ (đã được đề cập ở trên) bằng tổng của các công sinh bởi các lực $\vec F_1$ và $\vec F_2$.
+\item Giả sử các lực thành phần $\vec F_1$, $\vec F_2$ tương ứng cùng phương, vuông góc với phương chuyển động của vật. Hãy tìm mối quan hệ giữa các công sinh bởi lực $\vec F$ và lực $\vec F_1$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Công sinh bởi lực $\vec F$ là $A=\vec F\cdot\overrightarrow{AB}=\left(\vec F_1+\vec F_2\right)\cdot\overrightarrow{AB}=\vec F_1\cdot\overrightarrow{AB}+\vec F_2\cdot\overrightarrow{AB}=A_1+A_2$ (tính chất phân phối), trong đó $A_1$, $A_2$ là công sinh bởi $\vec F_1$, $\vec F_2$.
+\item Vì $\vec F_2\perp\overrightarrow{AB}$ nên $A_2=\vec F_2\cdot\overrightarrow{AB}=0$. Do đó $A=A_1$: công sinh bởi lực $\vec F$ bằng công sinh bởi lực $\vec F_1$.
+\end{enumerate}}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{Góc giữa hai vectơ}
 
@@ -17,19 +294,6 @@
 \begin{itemize}
 	\item Quy ước rằng góc giữa hai vectơ $\vec{u}$ và $\vec{0}$ có thể nhận một giá trị tùy ý từ $0^\circ$ đến $180^\circ$.
 	\item Nếu $\left(\vec{u},\vec{v}\right)=90^\circ$ thì ta nói rằng $\vec{u}$ và $\vec{v}$ \textbf{vuông góc} với nhau, kí hiệu là $\vec{u}\perp\vec{v}$ hoặc $\vec{v}\perp\vec{u}$. Đặc biệt vectơ $\vec{0}$ được coi là vuông góc với mọi vectơ.
-\end{itemize}
-\end{chuy}
-
-\subsubsection{Tích vô hướng của hai vectơ}
-
-\begin{dinhnghia}[Tích vô hướng]
-\textbf{Tích vô hướng} của hai vectơ khác vectơ-không $\vec{u}$ và $\vec{v}$ là một số, kí hiệu là $\vec{u}\cdot\vec{v}$, được xác định bởi công thức \[\vec{u}\cdot\vec{v}=\left|\vec{u}\right|\cdot\left|\vec{v}\right|\cdot\cos\left(\vec{u},\vec{v}\right).\]
-\end{dinhnghia}
-
-\begin{chuy}
-\begin{itemize}
-	\item $\vec{u}\perp\vec{v}\Leftrightarrow\vec{u}\cdot\vec{v}=0$.
-	\item Tích $\vec{u}\cdot\vec{u}$ còn được viết là $\vec{u}^{2}$ và được gọi là \textbf{bình phương vô hướng} của $\vec{u}$. Ta có $\vec{u}^{2}=\left|\vec{u}\right|\cdot\left|\vec{u}\right|\cdot\cos0^\circ=\left|\vec{u}\right|^{2}$.
 \end{itemize}
 \end{chuy}
 

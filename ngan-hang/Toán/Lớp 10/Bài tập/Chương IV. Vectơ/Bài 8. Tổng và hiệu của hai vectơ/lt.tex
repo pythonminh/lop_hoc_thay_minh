@@ -3,9 +3,193 @@
 % Chương: Chương IV. Vectơ
 % Bài: Bài 8. Tổng và hiệu của hai vectơ
 % Loại: Lý thuyết
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết cần nhớ}
+
+\begin{hoatdong}{Khởi động}
+Một con tàu chuyển động từ bờ bên này sang bờ bên kia của một dòng sông với vận tốc riêng không đổi. Giả sử vận tốc dòng nước là không đổi và đáng kể, các yếu tố bên ngoài khác không ảnh hưởng đến vận tốc thực tế của tàu. Nếu không quan tâm đến điểm đến thì cần giữ lái cho tàu tạo với bờ sông một góc bao nhiêu để tàu sang bờ bên kia được nhanh nhất? (Xem hình SGK trang 51)
+\par
+\loigiai{Cần giữ lái để tàu luôn vuông góc với bờ sông, tức tạo với bờ một góc $90^\circ$. Khi đó thành phần vận tốc vuông góc với bờ là lớn nhất (bằng độ lớn vận tốc riêng của tàu), nên thời gian sang bờ bên kia là nhỏ nhất (xem Ví dụ 4).}
+\end{hoatdong}
+
+\begin{itemize}
+\item Vận tốc thực tế của con tàu trên sông đối với bờ phụ thuộc vào vận tốc riêng của tàu (đối với dòng nước) và vận tốc của dòng nước (đối với bờ). Tương tự, một vật thường chịu tác động của nhiều lực. Ta đã biết dùng vectơ để biểu diễn các đại lượng đó; bài học này xây dựng các phép toán vectơ, tương thích với việc tổng hợp vận tốc, tổng hợp và phân tích lực.
+\end{itemize}
+
+\subsubsection{Tổng của hai vectơ}
+\begin{hoatdong}{Hoạt động 1 trang 51}
+Với hai vectơ $\vec a$, $\vec b$ cho trước, lấy một điểm $A$ và vẽ các vectơ $\overrightarrow{AB}=\vec a$, $\overrightarrow{BC}=\vec b$. Lấy điểm $A'$ khác $A$ và cũng vẽ các vectơ $\overrightarrow{A'B'}=\vec a$, $\overrightarrow{B'C'}=\vec b$. Hỏi hai vectơ $\overrightarrow{AC}$ và $\overrightarrow{A'C'}$ có mối quan hệ gì? (Xem hình SGK trang 51)
+\par
+\loigiai{$\overrightarrow{AC}=\overrightarrow{A'C'}$.\\
+Thật vậy, vì $\overrightarrow{AB}=\overrightarrow{A'B'}$ nên $ABB'A'$ là hình bình hành (hoặc bốn điểm thẳng hàng), suy ra $\overrightarrow{AA'}=\overrightarrow{BB'}$. Tương tự, từ $\overrightarrow{BC}=\overrightarrow{B'C'}$ suy ra $\overrightarrow{BB'}=\overrightarrow{CC'}$. Do đó $\overrightarrow{AA'}=\overrightarrow{CC'}$, nên $ACC'A'$ là hình bình hành (hoặc bốn điểm thẳng hàng), suy ra $\overrightarrow{AC}=\overrightarrow{A'C'}$.}
+\end{hoatdong}
+
+\begin{dl}
+Cho hai vectơ $\vec a$, $\vec b$. Lấy một điểm $A$ tuỳ ý và vẽ $\overrightarrow{AB}=\vec a$, $\overrightarrow{BC}=\vec b$ (H.4.13). Khi đó vectơ $\overrightarrow{AC}$ được gọi là \textit{tổng của hai vectơ} $\vec a$ và $\vec b$ và được kí hiệu là $\vec a+\vec b$.\par
+Phép lấy tổng của hai vectơ được gọi là \textit{phép cộng vectơ}.
+\end{dl}
+(Xem Hình 4.13 SGK)
+
+\begin{hoatdong}{Hoạt động 2 trang 51}
+Cho hình bình hành $ABCD$. Tìm mối quan hệ giữa hai vectơ $\overrightarrow{AB}+\overrightarrow{AD}$ và $\overrightarrow{AC}$. (Xem hình SGK trang 51)
+\par
+\loigiai{Vì $ABCD$ là hình bình hành nên $\overrightarrow{AD}=\overrightarrow{BC}$. Do đó
+\[\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}.\]
+Vậy hai vectơ $\overrightarrow{AB}+\overrightarrow{AD}$ và $\overrightarrow{AC}$ bằng nhau.}
+\end{hoatdong}
+
+\begin{dl}
+\textit{Quy tắc ba điểm:} Với ba điểm bất kì $A$, $B$, $C$, ta có $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$.\par
+\textit{Quy tắc hình bình hành:} Nếu $ABCD$ là một hình bình hành thì $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$.
+\end{dl}
+
+\begin{hoatdong}{Hoạt động 3 trang 52}
+\begin{enumerate}[a)]
+\item Trong Hình 4.14a, hãy chỉ ra vectơ $\vec a+\vec b$ và vectơ $\vec b+\vec a$.
+\item Trong Hình 4.14b, hãy chỉ ra vectơ $(\vec a+\vec b)+\vec c$ và vectơ $\vec a+(\vec b+\vec c)$.
+\end{enumerate}
+(Xem Hình 4.14 SGK)
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Trong Hình 4.14a, $ABCD$ là hình bình hành với $\overrightarrow{AB}=\overrightarrow{DC}=\vec a$, $\overrightarrow{BC}=\overrightarrow{AD}=\vec b$. Ta có
+\[\vec a+\vec b=\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC},\qquad \vec b+\vec a=\overrightarrow{AD}+\overrightarrow{DC}=\overrightarrow{AC}.\]
+\item Trong Hình 4.14b, $\overrightarrow{AB}=\vec a$, $\overrightarrow{BC}=\vec b$, $\overrightarrow{CD}=\vec c$. Ta có
+\[(\vec a+\vec b)+\vec c=\overrightarrow{AC}+\overrightarrow{CD}=\overrightarrow{AD},\qquad \vec a+(\vec b+\vec c)=\overrightarrow{AB}+\overrightarrow{BD}=\overrightarrow{AD}.\]
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{dl}
+Với ba vectơ $\vec a,\vec b,\vec c$ tuỳ ý:
+\begin{itemize}
+\item Tính chất giao hoán: $\vec a+\vec b=\vec b+\vec a$;
+\item Tính chất kết hợp: $(\vec a+\vec b)+\vec c=\vec a+(\vec b+\vec c)$;
+\item Tính chất của vectơ-không: $\vec a+\vec 0=\vec 0+\vec a=\vec a$.
+\end{itemize}
+\end{dl}
+
+\begin{chuy}
+Chú ý. Do các vectơ $(\vec a+\vec b)+\vec c$ và $\vec a+(\vec b+\vec c)$ bằng nhau, nên ta còn viết chúng dưới dạng $\vec a+\vec b+\vec c$ và gọi là \textit{tổng của ba vectơ} $\vec a,\vec b,\vec c$. Tương tự, ta cũng có thể viết tổng của một số vectơ mà không cần dùng các dấu ngoặc.
+\end{chuy}
+
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 52).} Cho hình vuông $ABCD$ với cạnh có độ dài bằng $1$. Tính độ dài của các vectơ $\overrightarrow{AB}+\overrightarrow{CB}$, $\overrightarrow{AB}+\overrightarrow{DC}+\overrightarrow{BD}$. (Xem hình SGK trang 52)
+\par \textit{Giải.} Do $\overrightarrow{AB}=\overrightarrow{DC}$ nên $\overrightarrow{AB}+\overrightarrow{CB}=\overrightarrow{DC}+\overrightarrow{CB}=\overrightarrow{DB}$.\\
+Vậy $|\overrightarrow{AB}+\overrightarrow{CB}|=|\overrightarrow{DB}|=DB=\sqrt2$.\\
+Ta có $\overrightarrow{AB}+\overrightarrow{DC}+\overrightarrow{BD}=(\overrightarrow{AB}+\overrightarrow{BD})+\overrightarrow{DC}=\overrightarrow{AD}+\overrightarrow{DC}=\overrightarrow{AC}$.\\
+Do đó $|\overrightarrow{AB}+\overrightarrow{DC}+\overrightarrow{BD}|=AC=\sqrt2$.
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 1 (trang 52).} Cho hình thoi $ABCD$ với cạnh có độ dài bằng $1$ và $\widehat{BAD}=120^\circ$. Tính độ dài của các vectơ $\overrightarrow{CB}+\overrightarrow{CD}$, $\overrightarrow{DB}+\overrightarrow{CD}+\overrightarrow{BA}$. (Xem hình SGK trang 52)
+\par
+\loigiai{Vì $\widehat{BAD}=120^\circ$ nên $\widehat{ABC}=60^\circ$; tam giác $ABC$ cân tại $B$ ($BA=BC=1$) có một góc $60^\circ$ nên là tam giác đều, suy ra $AC=1$.
+\begin{itemize}
+\item $ABCD$ là hình bình hành nên theo quy tắc hình bình hành: $\overrightarrow{CB}+\overrightarrow{CD}=\overrightarrow{CA}$. Do đó $|\overrightarrow{CB}+\overrightarrow{CD}|=CA=1$.
+\item $\overrightarrow{DB}+\overrightarrow{CD}+\overrightarrow{BA}=(\overrightarrow{CD}+\overrightarrow{DB})+\overrightarrow{BA}=\overrightarrow{CB}+\overrightarrow{BA}=\overrightarrow{CA}$. Do đó $|\overrightarrow{DB}+\overrightarrow{CD}+\overrightarrow{BA}|=CA=1$.
+\end{itemize}}
+\end{lt}
+
+\subsubsection{Hiệu của hai vectơ}
+(Xem hình SGK trang 52: Hai đội kéo co bất phân thắng bại!)
+\begin{hoatdong}{Hoạt động 4 trang 52}
+Thế nào là hai lực cân bằng? Nếu dùng hai vectơ để biểu diễn hai lực cân bằng thì hai vectơ này có mối quan hệ gì với nhau?
+\par
+\loigiai{Hai lực cân bằng là hai lực cùng tác dụng lên một vật, cùng phương (cùng giá), ngược chiều và có độ lớn bằng nhau. Hai vectơ biểu diễn hai lực cân bằng có cùng độ dài và ngược hướng (tổng của chúng bằng $\vec 0$).}
+\end{hoatdong}
+
+\begin{dl}
+\begin{itemize}
+\item Vectơ có cùng độ dài và ngược hướng với vectơ $\vec a$ được gọi là \textit{vectơ đối} của vectơ $\vec a$. Vectơ đối của $\vec a$ được kí hiệu là $-\vec a$.
+\item Vectơ $\vec 0$ được coi là vectơ đối của chính nó.
+\end{itemize}
+\end{dl}
+
+\begin{chuy}
+Chú ý. Hai vectơ đối nhau khi và chỉ khi tổng của chúng bằng $\vec 0$.
+\end{chuy}
+
+\begin{dl}
+Vectơ $\vec a+(-\vec b)$ được gọi là \textit{hiệu của hai vectơ} $\vec a$ và $\vec b$ và được kí hiệu là $\vec a-\vec b$. Phép lấy hiệu hai vectơ được gọi là \textit{phép trừ vectơ}.
+\end{dl}
+
+\begin{chuy}
+Chú ý. Nếu $\vec b+\vec c=\vec a$ thì $\vec a-\vec b=\vec a+(-\vec b)=\vec c+\vec b+(-\vec b)=\vec c+\vec 0=\vec c$.\\
+Với ba điểm $O$, $M$, $N$ tuỳ ý, ta có $\overrightarrow{MN}=\overrightarrow{MO}+\overrightarrow{ON}=(-\overrightarrow{OM})+\overrightarrow{ON}=\overrightarrow{ON}-\overrightarrow{OM}$.
+\end{chuy}
+
+\begin{dl}
+\textit{Quy tắc hiệu:} Với ba điểm $O$, $M$, $N$, ta có $\overrightarrow{MN}=\overrightarrow{ON}-\overrightarrow{OM}$.
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 53).} Cho hình bình hành $ABCD$ và một điểm $O$ bất kì. Chứng minh rằng $\overrightarrow{OB}-\overrightarrow{OA}=\overrightarrow{OC}-\overrightarrow{OD}$.
+\par \textit{Giải.} Áp dụng quy tắc hiệu, ta có $\overrightarrow{OB}-\overrightarrow{OA}=\overrightarrow{AB}$, $\overrightarrow{OC}-\overrightarrow{OD}=\overrightarrow{DC}$.\\
+Mặt khác $\overrightarrow{AB}=\overrightarrow{DC}$ nên $\overrightarrow{OB}-\overrightarrow{OA}=\overrightarrow{OC}-\overrightarrow{OD}$.
+\end{vidumau}
+
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 53).}
+\begin{enumerate}[a)]
+\item Chứng minh rằng nếu $I$ là trung điểm của đoạn thẳng $AB$ thì $\overrightarrow{IA}+\overrightarrow{IB}=\vec 0$.
+\item Chứng minh rằng nếu $G$ là trọng tâm của tam giác $ABC$ thì $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec 0$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item (H.4.15) (Xem Hình 4.15 SGK) Khi $I$ là trung điểm của $AB$, thì hai vectơ $\overrightarrow{IA}$ và $\overrightarrow{IB}$ có cùng độ dài và ngược hướng (H.4.15). Do đó, $\overrightarrow{IA}$ và $\overrightarrow{IB}$ đối nhau, suy ra $\overrightarrow{IA}+\overrightarrow{IB}=\vec 0$.
+\item (H.4.16) (Xem Hình 4.16 SGK) Trọng tâm $G$ của tam giác $ABC$ thuộc trung tuyến $AI$ và $GA=2GI$. Lấy điểm $D$ đối xứng với $G$ qua $I$. Khi đó tứ giác $GBDC$ có hai đường chéo cắt nhau tại trung điểm của mỗi đường nên nó là một hình bình hành. Ta có $GA=2GI=GD$.\\
+Hai vectơ $\overrightarrow{GA}$ và $\overrightarrow{GD}$ có cùng độ dài và ngược hướng nên chúng là hai vectơ đối nhau, do đó $\overrightarrow{GA}+\overrightarrow{GD}=\vec 0$.\\
+Trong hình bình hành $GBDC$, ta có $\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{GD}$.\\
+Vậy $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{GA}+\overrightarrow{GD}=\vec 0$.
+\end{enumerate}
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 2 (trang 53).} Cho tứ giác $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của các cạnh $AB$, $CD$ và $O$ là trung điểm của $MN$. Chứng minh rằng $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\vec 0$.
+\par
+\loigiai{Theo quy tắc ba điểm:
+\[\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=(\overrightarrow{OM}+\overrightarrow{MA})+(\overrightarrow{OM}+\overrightarrow{MB})+(\overrightarrow{ON}+\overrightarrow{NC})+(\overrightarrow{ON}+\overrightarrow{ND})\]
+\[=(\overrightarrow{OM}+\overrightarrow{ON})+(\overrightarrow{OM}+\overrightarrow{ON})+(\overrightarrow{MA}+\overrightarrow{MB})+(\overrightarrow{NC}+\overrightarrow{ND}).\]
+Vì $O$ là trung điểm của $MN$ nên $\overrightarrow{OM}+\overrightarrow{ON}=\vec 0$; $M$ là trung điểm của $AB$ nên $\overrightarrow{MA}+\overrightarrow{MB}=\vec 0$; $N$ là trung điểm của $CD$ nên $\overrightarrow{NC}+\overrightarrow{ND}=\vec 0$ (Ví dụ 3a).\\
+Vậy $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\vec 0$.}
+\end{lt}
+
+\begin{chuy}
+Chú ý. Phép cộng vectơ tương ứng với các quy tắc tổng hợp lực, tổng hợp vận tốc:
+\begin{itemize}
+\item Nếu hai lực cùng tác động vào chất điểm $A$ và được biểu diễn bởi các vectơ $\overrightarrow{u_1},\overrightarrow{u_2}$ thì hợp lực tác động vào $A$ được biểu diễn bởi vectơ $\overrightarrow{u_1}+\overrightarrow{u_2}$.
+\item Nếu một con thuyền di chuyển trên sông với vận tốc riêng (vận tốc so với dòng nước) được biểu diễn bởi vectơ $\overrightarrow{v_r}$ và vận tốc của dòng nước (so với bờ) được biểu diễn bởi vectơ $\overrightarrow{v_n}$ thì vận tốc thực tế của thuyền (so với bờ) được biểu diễn bởi vectơ $\overrightarrow{v_r}+\overrightarrow{v_n}$.
+\end{itemize}
+\end{chuy}
+\begin{chuy}
+Trong Vật lí, trọng tâm của một vật là điểm đặt của trọng lực tác dụng lên vật đó. Đối với một vật mỏng hình đa giác $A_1A_2\ldots A_n$ thì trọng tâm của nó là điểm $G$ thoả mãn $\overrightarrow{GA_1}+\overrightarrow{GA_2}+\cdots+\overrightarrow{GA_n}=\vec 0$.
+\end{chuy}
+
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 54).} Hãy giải bài toán trong \textit{tình huống mở đầu}.
+\par \textit{Giải.} Ta biểu thị hai bờ sông là hai đường thẳng song song $d_1$, $d_2$ (H.4.17). (Xem Hình 4.17 SGK) Giả sử tàu xuất phát từ $A\in d_1$ và bánh lái luôn được giữ để tàu tạo với bờ góc $\alpha$. Gọi $\overrightarrow{v_r}$ và $\overrightarrow{v_n}$ lần lượt là vectơ vận tốc riêng của tàu và vận tốc dòng nước. Gọi $M$, $N$ là các điểm sao cho $\overrightarrow{v_r}=\overrightarrow{AM}$, $\overrightarrow{v_n}=\overrightarrow{MN}$.\\
+Khi đó tàu chuyển động với vectơ vận tốc thực tế là $\vec v=\overrightarrow{v_r}+\overrightarrow{v_n}=\overrightarrow{AM}+\overrightarrow{MN}=\overrightarrow{AN}$.\\
+Gọi $B$, $C$ tương ứng là giao điểm của $AN$, $AM$ với $d_2$. Tàu chuyển động thẳng từ $A$ đến $B$ với vectơ vận tốc thực tế $\overrightarrow{AN}$, do đó thời gian cần thiết để tàu sang được bờ $d_2$ là $\dfrac{AB}{AN}=\dfrac{AC}{AM}$.\\
+Mặt khác, $AM=\left|\overrightarrow{v_r}\right|$ không đổi nên $\dfrac{AC}{AM}$ nhỏ nhất $\Leftrightarrow AC$ nhỏ nhất $\Leftrightarrow AC\perp d_2\Leftrightarrow AM\perp d_2$.\\
+Vậy để tàu sang được bờ bên kia nhanh nhất, ta cần giữ bánh lái để tàu luôn vuông góc với bờ.
+\end{vidumau}
+
+\begin{hoatdong}{Vận dụng trang 54}
+Tính lực kéo cần thiết để kéo một khẩu pháo có trọng lượng $22\,148$ N (ứng với khối lượng xấp xỉ $2\,260$ kg) lên một con dốc nghiêng $30^\circ$ so với phương nằm ngang (H.4.18). Nếu lực kéo của mỗi người bằng $100$ N, thì cần tối thiểu bao nhiêu người để kéo pháo? (Xem Hình 4.18 SGK)
+\par
+\loigiai{Khẩu pháo chịu tác động của ba lực $\vec P$, $\vec w$, $\vec F$ (xem Chú ý bên dưới). Để kéo được pháo lên dốc (tối thiểu là giữ pháo cân bằng trên dốc) cần $\vec P+\vec w+\vec F=\vec 0$, tức $\vec F=-(\vec P+\vec w)$.\\
+Vì $\vec w$ vuông góc với mặt dốc và $\vec P+\vec w$ có phương song song với mặt dốc nên $\vec P$, $\vec w$, $\vec P+\vec w$ tạo thành tam giác vuông có cạnh huyền ứng với $\vec P$. Do đó
+\[|\vec F|=|\vec P+\vec w|=\sqrt{|\vec P|^2-|\vec w|^2}=|\vec P|\sqrt{1-\cos^230^\circ}=|\vec P|\sin30^\circ=22\,148\cdot\dfrac12=11\,074\ \text{(N)}.\]
+Số người cần thiết: $\dfrac{11\,074}{100}=110{,}74$. Vậy cần tối thiểu $111$ người.}
+\end{hoatdong}
+
+\begin{chuy}
+Chú ý. Ta coi khẩu pháo chịu tác động của ba lực: trọng lực $\vec P$ (có độ lớn $\left|\vec P\right|=22\,148$ N, có phương vuông góc với phương nằm ngang và hướng xuống dưới), phản lực $\vec w$ (có độ lớn $\left|\vec w\right|=\left|\vec P\right|\cos30^\circ$, có phương vuông góc với mặt dốc và hướng lên trên) và lực kéo $\vec F$ (theo phương dốc, hướng từ chân dốc lên đỉnh dốc).
+\end{chuy}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{Tổng của hai vectơ}
 
