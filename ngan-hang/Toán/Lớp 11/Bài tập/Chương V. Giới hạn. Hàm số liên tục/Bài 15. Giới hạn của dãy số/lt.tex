@@ -3,45 +3,289 @@
 % Chương: Chương V. Giới hạn. Hàm số liên tục
 % Bài: Bài 15. Giới hạn của dãy số
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch giáo dục
+% Nguồn: SGK Toán 11 Kết nối tri thức, tập một (soạn lại theo SGK ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Giới hạn hữu hạn của dãy số}
+\begin{hoatdong}{Khởi động}
+\textit{Nghịch lí Zeno.} Achilles (A-sin, một nhân vật trong thần thoại Hy Lạp, được mô tả là có thể chạy nhanh như gió) đuổi theo một con rùa trên một đường thẳng. Vị trí xuất phát của Achilles là $A_1$, cách vị trí xuất phát $R_1$ của rùa một quãng đường có chiều dài là $a$ (H.5.1). Zeno lí luận rằng, mặc dù chạy nhanh hơn nhưng Achilles không bao giờ đuổi kịp rùa.
 
-\begin{kienthuc}
-Dãy số $(u_n)$ có \textbf{giới hạn} $0$ khi $n$ dần tới dương vô cực nếu $\left\lvert u_n\right\rvert$ có thể nhỏ hơn một số dương bé tuỳ ý, kể từ một số hạng nào đó trở đi. Kí hiệu $\lim\limits_{n\to+\infty}u_n=0$.
+(Xem Hình 5.1 SGK)
 
-Dãy số $(u_n)$ có giới hạn là số thực $a$ nếu $\lim\limits_{n\to+\infty}(u_n-a)=0$. Kí hiệu $\lim\limits_{n\to+\infty}u_n=a$.
-\end{kienthuc}
+Thật vậy, trước tiên Achilles phải đến được vị trí $A_2=R_1$ và trong khoảng thời gian này, rùa đã di chuyển đến vị trí $R_2$. Sau đó, Achilles phải đến được vị trí $A_3=R_2$, lúc này rùa đã di chuyển đến vị trí $R_3,\ldots$ Cứ như vậy, Achilles không bao giờ đuổi kịp rùa.
 
-\begin{kienthuc}
-\textbf{Một số giới hạn cơ bản}
+Zeno ($490-429$ trước Công nguyên) là một triết gia Hy Lạp, đến từ thành phố Elea (miền nam nước Ý ngày nay). Trong số các nghịch lí của Zeno, nghịch lí Achilles đuổi rùa được coi là đã thúc đẩy sự hình thành khái niệm giới hạn, một công cụ thiết yếu của toán học, được sử dụng để nghiên cứu các quá trình liên quan đến sự vô hạn.
+\par
+\loigiai{Lập luận của Zeno sai. Thời gian để Achilles chạy hết các quãng đường $A_1A_2$, $A_2A_3$, \ldots{} lập thành một cấp số nhân lùi vô hạn nên tổng của vô số khoảng thời gian đó là một số hữu hạn; sau khoảng thời gian hữu hạn đó Achilles đuổi kịp rùa (xem Vận dụng 2 trang 108: với các số liệu giả định ở đó, Achilles đuổi kịp rùa sau $\dfrac{100}{99}$ giờ).}
+\end{hoatdong}
+
+\subsubsection{Giới hạn hữu hạn của dãy số}
+\begin{hoatdong}{Hoạt động 1 trang 105}
+\textit{Nhận biết dãy số có giới hạn là 0.}
+
+Cho dãy số $(u_n)$ với $u_n=\dfrac{(-1)^n}{n}$.
+\begin{enumerate}[a)]
+\item Biểu diễn năm số hạng đầu của dãy số này trên trục số.
+\item Bắt đầu từ số hạng nào của dãy, khoảng cách từ $u_n$ đến 0 nhỏ hơn $0{,}01$?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Năm số hạng đầu: $u_1=-1$, $u_2=\dfrac12$, $u_3=-\dfrac13$, $u_4=\dfrac14$, $u_5=-\dfrac15$. Trên trục số, các điểm biểu diễn nằm xen kẽ hai bên điểm 0 và ngày càng gần điểm 0.
+\item Khoảng cách từ $u_n$ đến 0 là $|u_n|=\dfrac1n$. Ta có $\dfrac1n<0{,}01\Leftrightarrow n>100$. Vậy bắt đầu từ số hạng thứ 101 (tức $u_{101}$), khoảng cách từ $u_n$ đến 0 nhỏ hơn $0{,}01$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{dl}
+Ta nói dãy số $(u_n)$ \textit{có giới hạn là 0} khi $n$ dần tới dương vô cực, nếu $|u_n|$ có thể nhỏ hơn một số dương bé tuỳ ý, kể từ một số hạng nào đó trở đi, kí hiệu $\lim\limits_{n\to+\infty}u_n=0$ hay $u_n\to0$ khi $n\to+\infty$.
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 105).} Xét dãy số $u_n=\dfrac{1}{n^2}$. Giải thích vì sao dãy số này có giới hạn là 0.
+\par \textit{Giải.} Dãy số này có giới hạn là 0, bởi vì $|u_n|=\dfrac{1}{n^2}$ có thể nhỏ hơn một số dương bé tuỳ ý khi $n$ đủ lớn.
+
+Chẳng hạn, để $|u_n|<0{,}0001$ tức là $\dfrac{1}{n^2}<10^{-4}$, ta cần $n^2>10\,000$ hay $n>100$. Như vậy, các số hạng của dãy kể từ số hạng thứ 101 đều có giá trị tuyệt đối nhỏ hơn $0{,}0001$.
+\end{vidumau}
+
+\begin{chuy}
+Chú ý. Từ định nghĩa dãy số có giới hạn 0, ta có các kết quả sau:
 \begin{itemize}
-\item $\lim\limits_{n\to+\infty}\dfrac1{n^k}=0$ với $k$ nguyên dương.
-\item $\lim\limits_{n\to+\infty}q^n=0$ nếu $\left\lvert q\right\rvert<1$.
-\item $\lim\limits_{n\to+\infty}c=c$ với $c$ là hằng số.
+\item $\lim\limits_{n\to+\infty}\dfrac{1}{n^k}=0$ với $k$ là một số nguyên dương;
+\item $\lim\limits_{n\to+\infty}q^n=0$ nếu $|q|<1$;
+\item Nếu $|u_n|\le v_n$ với mọi $n\ge1$ và $\lim\limits_{n\to+\infty}v_n=0$ thì $\lim\limits_{n\to+\infty}u_n=0$.
 \end{itemize}
-\end{kienthuc}
+\end{chuy}
 
-\subsubsection{2. Định lí về giới hạn hữu hạn}
+\begin{lt}
+\textit{Luyện tập 1 (trang 105).} Chứng minh rằng $\lim\limits_{n\to+\infty}\dfrac{(-1)^{n-1}}{3^n}=0$.
+\par
+\loigiai{Ta có $\left|\dfrac{(-1)^{n-1}}{3^n}\right|=\dfrac{1}{3^n}=\left(\dfrac13\right)^n$ với mọi $n\ge1$. Vì $\left|\dfrac13\right|<1$ nên $\lim\limits_{n\to+\infty}\left(\dfrac13\right)^n=0$. Do đó $\lim\limits_{n\to+\infty}\dfrac{(-1)^{n-1}}{3^n}=0$.}
+\end{lt}
 
-\begin{dinhli}
-Nếu $\lim u_n=a$ và $\lim v_n=b$ thì:
+\begin{hoatdong}{Hoạt động 2 trang 105}
+\textit{Nhận biết dãy số có giới hạn hữu hạn.}
+
+Cho dãy số $(u_n)$ với $u_n=\dfrac{n+(-1)^n}{n}$. Xét dãy số $(v_n)$ xác định bởi $v_n=u_n-1$. Tính $\lim\limits_{n\to+\infty}v_n$.
+\par
+\loigiai{Ta có $v_n=\dfrac{n+(-1)^n}{n}-1=\dfrac{(-1)^n}{n}$. Vì $|v_n|=\dfrac1n$ và $\lim\limits_{n\to+\infty}\dfrac1n=0$ nên $\lim\limits_{n\to+\infty}v_n=0$.}
+\end{hoatdong}
+
+\begin{dl}
+Ta nói dãy số $(u_n)$ \textit{có giới hạn là số thực $a$} khi $n$ dần tới dương vô cực nếu $\lim\limits_{n\to+\infty}(u_n-a)=0$, kí hiệu $\lim\limits_{n\to+\infty}u_n=a$ hay $u_n\to a$ khi $n\to+\infty$.
+\end{dl}
+
+\begin{chuy}
+$\lim\limits_{n\to+\infty}u_n=a$ khi và chỉ khi $\lim\limits_{n\to+\infty}(u_n-a)=0$.
+\end{chuy}
+
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 106).} Xét dãy số $(u_n)$ với $u_n=\dfrac{2n+1}{n}$. Chứng minh rằng $\lim\limits_{n\to+\infty}u_n=2$.
+\par \textit{Giải.} Ta có $u_n-2=\dfrac{2n+1}{n}-2=\dfrac{(2n+1)-2n}{n}=\dfrac1n\to0$ khi $n\to+\infty$.
+
+Do vậy $\lim\limits_{n\to+\infty}u_n=2$.
+\end{vidumau}
+
+\begin{chuy}
+Chú ý. Nếu $u_n=c$ ($c$ là hằng số) thì $\lim\limits_{n\to+\infty}u_n=c$.
+\end{chuy}
+
+\begin{lt}
+\textit{Luyện tập 2 (trang 106).} Cho dãy số $(u_n)$ với $u_n=\dfrac{3\cdot2^n-1}{2^n}$. Chứng minh rằng $\lim\limits_{n\to+\infty}u_n=3$.
+\par
+\loigiai{Ta có $u_n-3=\dfrac{3\cdot2^n-1}{2^n}-3=-\dfrac{1}{2^n}=-\left(\dfrac12\right)^n$. Vì $\left|\dfrac12\right|<1$ nên $\lim\limits_{n\to+\infty}\left(\dfrac12\right)^n=0$, suy ra $\lim\limits_{n\to+\infty}(u_n-3)=0$. Vậy $\lim\limits_{n\to+\infty}u_n=3$.}
+\end{lt}
+
+\begin{hoatdong}{Vận dụng 1 trang 106}
+Một quả bóng cao su được thả từ độ cao 5 m xuống một mặt sàn. Sau mỗi lần chạm sàn, quả bóng nảy lên độ cao bằng $\dfrac23$ độ cao trước đó. Giả sử rằng quả bóng luôn chuyển động vuông góc với mặt sàn và quá trình này tiếp diễn vô hạn lần. Giả sử $u_n$ là độ cao (tính bằng mét) của quả bóng sau lần nảy lên thứ $n$. Chứng minh rằng dãy số $(u_n)$ có giới hạn là 0.
+\par
+\loigiai{Ta có $u_1=5\cdot\dfrac23$ và $u_n=\dfrac23u_{n-1}$ nên $(u_n)$ là cấp số nhân với $u_1=\dfrac{10}{3}$, công bội $q=\dfrac23$, do đó $u_n=5\cdot\left(\dfrac23\right)^n$.
+
+Vì $\left|\dfrac23\right|<1$ nên $\lim\limits_{n\to+\infty}\left(\dfrac23\right)^n=0$, tức là $\left(\dfrac23\right)^n$ có thể nhỏ hơn một số dương bé tuỳ ý kể từ một số hạng nào đó trở đi. Khi đó $|u_n|=5\cdot\left(\dfrac23\right)^n$ cũng có thể nhỏ hơn một số dương bé tuỳ ý kể từ một số hạng nào đó trở đi. Vậy $\lim\limits_{n\to+\infty}u_n=0$.}
+\end{hoatdong}
+
+\subsubsection{Định lí về giới hạn hữu hạn của dãy số}
+\begin{hoatdong}{Hoạt động 3 trang 106}
+\textit{Hình thành quy tắc tính giới hạn.}
+
+Cho hai dãy số $(u_n)$ và $(v_n)$ với $u_n=2+\dfrac1n$, $v_n=3-\dfrac2n$.
+
+Tính và so sánh: $\lim\limits_{n\to+\infty}(u_n+v_n)$ và $\lim\limits_{n\to+\infty}u_n+\lim\limits_{n\to+\infty}v_n$.
+\par
+\loigiai{Ta có $u_n+v_n=5-\dfrac1n$, nên $(u_n+v_n)-5=-\dfrac1n\to0$, do đó $\lim\limits_{n\to+\infty}(u_n+v_n)=5$.
+
+Mặt khác $u_n-2=\dfrac1n\to0$ và $v_n-3=-\dfrac2n\to0$ nên $\lim\limits_{n\to+\infty}u_n=2$, $\lim\limits_{n\to+\infty}v_n=3$, suy ra $\lim\limits_{n\to+\infty}u_n+\lim\limits_{n\to+\infty}v_n=5$.
+
+Vậy $\lim\limits_{n\to+\infty}(u_n+v_n)=\lim\limits_{n\to+\infty}u_n+\lim\limits_{n\to+\infty}v_n$.}
+\end{hoatdong}
+
 \begin{itemize}
-\item $\lim(u_n\pm v_n)=a\pm b$; $\lim(u_nv_n)=ab$.
-\item $\lim\dfrac{u_n}{v_n}=\dfrac ab$ nếu $b\ne0$.
-\item Nếu $u_n\ge0$ với mọi $n$ thì $a\ge0$ và $\lim\sqrt{u_n}=\sqrt a$.
+\item Tổng quát, ta có các quy tắc tính giới hạn sau đây:
 \end{itemize}
-Viết tắt $\lim u_n$ thay cho $\lim\limits_{n\to+\infty}u_n$.
-\end{dinhli}
 
-\subsubsection{3. Tổng của cấp số nhân lùi vô hạn}
+\begin{dl}
+\begin{enumerate}
+\item Nếu $\lim\limits_{n\to+\infty}u_n=a$ và $\lim\limits_{n\to+\infty}v_n=b$ thì
+\[\lim\limits_{n\to+\infty}(u_n+v_n)=a+b;\qquad \lim\limits_{n\to+\infty}(u_n-v_n)=a-b;\]
+\[\lim\limits_{n\to+\infty}(u_n\cdot v_n)=a\cdot b;\qquad \lim\limits_{n\to+\infty}\dfrac{u_n}{v_n}=\dfrac ab\ (\text{nếu } b\ne0).\]
+\item Nếu $u_n\ge0$ với mọi $n$ và $\lim\limits_{n\to+\infty}u_n=a$ thì
+\[a\ge0\ \text{ và }\ \lim\limits_{n\to+\infty}\sqrt{u_n}=\sqrt a.\]
+\end{enumerate}
+\end{dl}
 
-\begin{kienthuc}
-Cấp số nhân vô hạn có công bội $q$ thoả mãn $\left\lvert q\right\rvert<1$ gọi là \textbf{cấp số nhân lùi vô hạn}. Tổng của nó là
-\[S=u_1+u_1q+u_1q^2+\ldots=\dfrac{u_1}{1-q}.\]
-\end{kienthuc}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 106).} Tìm $\lim\limits_{n\to+\infty}\dfrac{n^2+n+1}{2n^2-1}$.
+\par \textit{Giải.} Áp dụng các quy tắc tính giới hạn, ta được
+\[\lim\limits_{n\to+\infty}\dfrac{n^2+n+1}{2n^2-1}=\lim\limits_{n\to+\infty}\dfrac{1+\dfrac1n+\dfrac{1}{n^2}}{2-\dfrac{1}{n^2}}=\dfrac{\lim\limits_{n\to+\infty}\left(1+\dfrac1n+\dfrac{1}{n^2}\right)}{\lim\limits_{n\to+\infty}\left(2-\dfrac{1}{n^2}\right)}=\dfrac12.\]
+\end{vidumau}
+
+\begin{chuy}
+Để tính giới hạn của dãy số dạng phân thức, ta chia cả tử thức và mẫu thức cho luỹ thừa cao nhất của $n$, rồi áp dụng các quy tắc tính giới hạn.
+\end{chuy}
+
+\begin{lt}
+\textit{Luyện tập 3 (trang 107).} Tìm $\lim\limits_{n\to+\infty}\dfrac{\sqrt{2n^2+1}}{n+1}$.
+\par
+\loigiai{Chia cả tử và mẫu cho $n$ ($n>0$), ta có
+\[\lim\limits_{n\to+\infty}\dfrac{\sqrt{2n^2+1}}{n+1}=\lim\limits_{n\to+\infty}\dfrac{\sqrt{2+\dfrac{1}{n^2}}}{1+\dfrac1n}=\dfrac{\sqrt2}{1}=\sqrt2.\]}
+\end{lt}
+
+\subsubsection{Tổng của cấp số nhân lùi vô hạn}
+\begin{hoatdong}{Hoạt động 4 trang 107}
+\textit{Làm quen với việc tính tổng vô hạn.}
+
+Cho hình vuông cạnh 1 (đơn vị độ dài). Chia hình vuông đó thành bốn hình vuông nhỏ bằng nhau, sau đó tô màu hình vuông nhỏ góc dưới bên trái (H.5.2). Lặp lại các thao tác này với hình vuông nhỏ góc trên bên phải. Giả sử quá trình trên tiếp diễn vô hạn lần. Gọi $u_1,u_2,\ldots,u_n,\ldots$ lần lượt là độ dài cạnh của các hình vuông được tô màu.
+
+(Xem Hình 5.2 SGK)
+\begin{enumerate}[a)]
+\item Tính tổng $S_n=u_1+u_2+\ldots+u_n$.
+\item Tìm $S=\lim\limits_{n\to+\infty}S_n$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Mỗi lần chia, cạnh hình vuông nhỏ bằng một nửa cạnh hình vuông trước đó nên $u_1=\dfrac12$, $u_2=\dfrac14$, \ldots, $u_n=\dfrac{1}{2^n}$. Đây là cấp số nhân với $u_1=\dfrac12$, $q=\dfrac12$, nên
+\[S_n=\dfrac12\cdot\dfrac{1-\left(\dfrac12\right)^n}{1-\dfrac12}=1-\dfrac{1}{2^n}.\]
+\item Vì $\lim\limits_{n\to+\infty}\dfrac{1}{2^n}=0$ nên $S=\lim\limits_{n\to+\infty}\left(1-\dfrac{1}{2^n}\right)=1$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{itemize}
+\item Cấp số nhân vô hạn $(u_n)$ có công bội $q$ với $|q|<1$ được gọi là \textit{cấp số nhân lùi vô hạn}.
+\item Cho cấp số nhân lùi vô hạn $(u_n)$ với công bội $q$. Khi đó
+\[S_n=u_1+u_2+\ldots+u_n=\dfrac{u_1\left(1-q^n\right)}{1-q}.\]
+\item Vì $|q|<1$ nên $q^n\to0$ khi $n\to+\infty$. Do đó, ta có
+\[\lim\limits_{n\to+\infty}S_n=\lim\limits_{n\to+\infty}\left[\dfrac{u_1}{1-q}-\left(\dfrac{u_1}{1-q}\right)q^n\right]=\dfrac{u_1}{1-q}.\]
+\item Giới hạn này được gọi là \textit{tổng của cấp số nhân lùi vô hạn} $(u_n)$, và kí hiệu là
+\[S=u_1+u_2+\ldots+u_n+\ldots\]
+\item Như vậy
+\end{itemize}
+
+\begin{dl}
+\[S=\dfrac{u_1}{1-q}\quad\left(|q|<1\right).\]
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 107).} Tính tổng $S=1-\dfrac12+\dfrac14-\dfrac18+\ldots+\left(-\dfrac12\right)^{n-1}+\ldots$
+\par \textit{Giải.} Đây là tổng của cấp số nhân lùi vô hạn với $u_1=1$ và $q=-\dfrac12$.
+
+Do đó
+\[S=\dfrac{u_1}{1-q}=\dfrac{1}{1-\left(-\dfrac12\right)}=\dfrac23.\]
+\end{vidumau}
+
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 108).} Biểu diễn số thập phân vô hạn tuần hoàn $2{,}222\ldots$ dưới dạng phân số.
+\par \textit{Giải.} Ta có $2{,}222\ldots=2+0{,}2+0{,}02+0{,}002+\ldots=2+2\cdot10^{-1}+2\cdot10^{-2}+2\cdot10^{-3}+\ldots$
+
+Đây là tổng của cấp số nhân lùi vô hạn với $u_1=2$, $q=10^{-1}$ nên
+\[2{,}222\ldots=\dfrac{u_1}{1-q}=\dfrac{2}{1-\dfrac{1}{10}}=\dfrac{20}{9}.\]
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 4 (trang 108).} Tính tổng $S=2+\dfrac27+\dfrac{2}{49}+\ldots+\dfrac{2}{7^{n-1}}+\ldots$
+\par
+\loigiai{Đây là tổng của cấp số nhân lùi vô hạn với $u_1=2$ và $q=\dfrac17$. Do đó
+\[S=\dfrac{u_1}{1-q}=\dfrac{2}{1-\dfrac17}=\dfrac73.\]}
+\end{lt}
+
+\begin{hoatdong}{Vận dụng 2 trang 108}
+(Giải thích nghịch lí Zeno)
+
+Để đơn giản, ta giả sử Achilles chạy với vận tốc 100 km/h, vận tốc của rùa là 1 km/h và khoảng cách ban đầu $a=100$ (km).
+\begin{enumerate}[a)]
+\item Tính thời gian $t_1,t_2,\ldots,t_n,\ldots$ tương ứng để Achilles đi từ $A_1$ đến $A_2$, từ $A_2$ đến $A_3,\ldots$, từ $A_n$ đến $A_{n+1},\ldots$
+\item Tính tổng thời gian cần thiết để Achilles chạy hết các quãng đường $A_1A_2$, $A_2A_3$, \ldots, $A_nA_{n+1}$, \ldots, tức là thời gian cần thiết để Achilles đuổi kịp rùa.
+\item Sai lầm trong lập luận của Zeno là ở đâu?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Thời gian Achilles chạy từ $A_1$ đến $A_2$ là $t_1=\dfrac{100}{100}=1$ (h). Trong thời gian đó rùa đi được $1\cdot1=1$ (km), nên $A_2A_3=1$ km và $t_2=\dfrac{1}{100}$ (h). Trong thời gian $t_2$ rùa đi được $\dfrac{1}{100}$ km, nên $t_3=\dfrac{1}{100^2}$ (h). Cứ như vậy, mỗi khoảng thời gian bằng $\dfrac{1}{100}$ khoảng thời gian trước đó, do đó
+\[t_n=\dfrac{1}{100^{n-1}}\ \text{(h)}.\]
+\item Dãy $(t_n)$ là cấp số nhân lùi vô hạn với $t_1=1$, $q=\dfrac{1}{100}$. Tổng thời gian là
+\[T=t_1+t_2+\ldots+t_n+\ldots=\dfrac{1}{1-\dfrac{1}{100}}=\dfrac{100}{99}\ \text{(h)}.\]
+\item Zeno cho rằng tổng của vô số khoảng thời gian $t_1,t_2,\ldots$ phải là vô hạn. Thực ra tổng đó là một số hữu hạn, bằng $\dfrac{100}{99}$ giờ; sau khoảng thời gian này Achilles đuổi kịp rùa.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsubsection{Giới hạn vô cực của dãy số}
+\begin{hoatdong}{Hoạt động 5 trang 108}
+\textit{Nhận biết giới hạn vô cực.}
+
+Một loại vi khuẩn được nuôi cấy với số lượng ban đầu là 50. Sau mỗi chu kì 4 giờ, số lượng của chúng sẽ tăng gấp đôi.
+\begin{enumerate}[a)]
+\item Dự đoán công thức tính số vi khuẩn $u_n$ sau chu kì thứ $n$.
+\item Sau bao lâu, số lượng vi khuẩn sẽ vượt con số $10\,000$?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Sau chu kì thứ nhất có $u_1=50\cdot2$, sau chu kì thứ hai có $u_2=50\cdot2^2$, \ldots{} Dự đoán $u_n=50\cdot2^n$.
+\item $u_n>10\,000\Leftrightarrow 2^n>200$. Vì $2^7=128<200<256=2^8$ nên $n\ge8$. Vậy sau 8 chu kì, tức là sau $8\cdot4=32$ giờ, số lượng vi khuẩn sẽ vượt $10\,000$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{dl}
+\begin{itemize}
+\item Dãy số $(u_n)$ được gọi là có giới hạn $+\infty$ khi $n\to+\infty$ nếu $u_n$ có thể lớn hơn một số dương bất kì, kể từ một số hạng nào đó trở đi, kí hiệu $\lim\limits_{n\to+\infty}u_n=+\infty$ hay $u_n\to+\infty$ khi $n\to+\infty$.
+\item Dãy số $(u_n)$ được gọi là có giới hạn $-\infty$ khi $n\to+\infty$ nếu $\lim\limits_{n\to+\infty}(-u_n)=+\infty$, kí hiệu $\lim\limits_{n\to+\infty}u_n=-\infty$ hay $u_n\to-\infty$ khi $n\to+\infty$.
+\end{itemize}
+\end{dl}
+
+\begin{itemize}
+\item Theo định nghĩa trên, ta có:
+\begin{itemize}
+\item $\lim\limits_{n\to+\infty}n^k=+\infty$, với $k$ là số nguyên dương;
+\item $\lim\limits_{n\to+\infty}q^n=+\infty$, với $q>1$.
+\end{itemize}
+\item Liên quan đến giới hạn vô cực của dãy số, ta có một số quy tắc sau đây:
+\end{itemize}
+
+\begin{dl}
+\begin{itemize}
+\item Nếu $\lim\limits_{n\to+\infty}u_n=a$ và $\lim\limits_{n\to+\infty}v_n=+\infty$ (hoặc $\lim\limits_{n\to+\infty}v_n=-\infty$) thì $\lim\limits_{n\to+\infty}\dfrac{u_n}{v_n}=0$.
+\item Nếu $\lim\limits_{n\to+\infty}u_n=a>0$, $\lim\limits_{n\to+\infty}v_n=0$ và $v_n>0$ với mọi $n$ thì $\lim\limits_{n\to+\infty}\dfrac{u_n}{v_n}=+\infty$.
+\item Nếu $\lim\limits_{n\to+\infty}u_n=+\infty$ và $\lim\limits_{n\to+\infty}v_n=a>0$ thì $\lim\limits_{n\to+\infty}u_nv_n=+\infty$.
+\end{itemize}
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 6 (trang 109).} Tính $\lim\limits_{n\to+\infty}(n^2-2n)$.
+\par \textit{Giải.} Ta có $n^2-2n=n^2\left(1-\dfrac2n\right)$. Hơn nữa $\lim\limits_{n\to+\infty}n^2=+\infty$ và $\lim\limits_{n\to+\infty}\left(1-\dfrac2n\right)=1$.
+
+Do đó, $\lim\limits_{n\to+\infty}(n^2-2n)=+\infty$.
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 5 (trang 109).} Tính $\lim\limits_{n\to+\infty}\left(n-\sqrt n\right)$.
+\par
+\loigiai{Ta có $n-\sqrt n=n\left(1-\dfrac{1}{\sqrt n}\right)$. Hơn nữa $\lim\limits_{n\to+\infty}n=+\infty$ và $\lim\limits_{n\to+\infty}\left(1-\dfrac{1}{\sqrt n}\right)=1>0$ (vì $\dfrac{1}{\sqrt n}=\sqrt{\dfrac1n}\to0$). Do đó $\lim\limits_{n\to+\infty}\left(n-\sqrt n\right)=+\infty$.}
+\end{lt}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{4. Giới hạn vô cực}
 
@@ -86,13 +330,31 @@ $\lim\limits_{n\to+\infty}u_n=+\infty$ nếu $u_n$ có thể lớn hơn một s�
 \item Tổng của cấp số nhân lùi vô hạn $S=\dfrac{u_1}{1-q}$.
 \end{itemize}
 \end{emdahoc}
-
 \begin{emcothe}
 \begin{itemize}
 \item Tính giới hạn của các dãy số đơn giản.
 \item Giải bài toán thực tế về tổng vô hạn: bóng nảy, liều thuốc tích luỹ.
 \end{itemize}
 \end{emcothe}
+\begin{emcobiet}
+\textit{Dãy số Fibonacci và tỉ lệ vàng}
+
+Ta đã biết dãy Fibonacci cho bởi hệ thức truy hồi:
+\[u_1=u_2=1,\ u_n=u_{n-1}+u_{n-2}\ \text{ với } n>2.\]
+Chia hai vế cho $u_{n-1}$ và đặt $v_n=\dfrac{u_n}{u_{n-1}}$, ta có công thức
+\[v_n=1+\dfrac{1}{v_{n-1}}.\]
+(Xem hình SGK trang 110)
+
+Dãy $(v_n)$ có giới hạn là một số dương $r$ thoả mãn phương trình $r=1+\dfrac1r$, hay tương đương $r^2-r-1=0$. Giải phương trình này ta được $r=\dfrac{1+\sqrt5}{2}$.
+
+Đây chính là \textit{tỉ lệ vàng} (golden ratio) được sử dụng trong kiến trúc, hội hoạ, tôn giáo, \ldots{} Dãy Fibonacci và tỉ lệ vàng cũng xuất hiện nhiều trong thế giới tự nhiên.
+
+\textit{Dãy số logistic}
+
+Trong sinh thái học, người ta sử dụng dãy $(p_n)$ cho bởi công thức truy hồi $p_{n+1}=kp_n(1-p_n)$ để mô phỏng hệ sinh thái của một loài (động vật hoặc thực vật), trong đó $p_n$ là tỉ lệ giữa số lượng cá thể theo thời gian và sức chứa của môi trường, $k$ là hệ số phụ thuộc đặc điểm của loài và điều kiện môi trường. Dãy số này được gọi là dãy logistic, do nhà sinh học Robert May đưa ra năm 1976. Tuỳ thuộc hệ số $k$ và giá trị ban đầu $p_0$, ta có thể dự đoán sự thay đổi của hệ trong tương lai. Đặc biệt, trong trường hợp dãy $(p_n)$ có giới hạn là một số dương, ta nói hệ sinh thái của loài là ổn định.
+
+\textit{(Theo Stewart, Calculus, Nhà xuất bản Cengage Learning)}
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}

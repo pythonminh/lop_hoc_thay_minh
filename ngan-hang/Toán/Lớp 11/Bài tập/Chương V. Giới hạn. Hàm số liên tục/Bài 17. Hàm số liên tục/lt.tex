@@ -3,45 +3,186 @@
 % Chương: Chương V. Giới hạn. Hàm số liên tục
 % Bài: Bài 17. Hàm số liên tục
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch giáo dục
+% Nguồn: SGK Toán 11 Kết nối tri thức, tập một (soạn lại theo SGK ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Hàm số liên tục tại một điểm}
+\begin{hoatdong}{Khởi động}
+Một người lái xe từ địa điểm $A$ đến địa điểm $B$ trong thời gian 3 giờ. Biết quãng đường từ $A$ đến $B$ dài 180 km. Chứng tỏ rằng có ít nhất một thời điểm trên hành trình, xe chạy với vận tốc 60 km/h.
 
-\begin{kienthuc}
-Hàm số $y=f(x)$ xác định trên khoảng $(a;b)$ chứa $x_0$ \textbf{liên tục tại} $x_0$ nếu
-\[\lim\limits_{x\to x_0}f(x)=f(x_0).\]
-Hàm số không liên tục tại $x_0$ gọi là gián đoạn tại điểm đó.
-\end{kienthuc}
+(Xem hình SGK trang 119)
+\par
+\loigiai{Gọi $v(t)$ (km/h) là vận tốc của xe tại thời điểm $t$ (giờ), $0\le t\le3$; vận tốc thay đổi liên tục nên $v(t)$ là hàm số liên tục trên $[0;3]$.
 
-\begin{phuongphap}
-\begin{enumerate}
-\item Tính $f(x_0)$.
-\item Tính $\lim\limits_{x\to x_0}f(x)$. Nếu hàm số cho bởi hai công thức ở hai bên $x_0$ thì tính riêng giới hạn trái và phải.
-\item So sánh: bằng nhau thì liên tục, khác nhau hoặc giới hạn không tồn tại thì gián đoạn.
+Nếu $v(t)<60$ với mọi $t\in[0;3]$ thì trong 3 giờ xe đi được quãng đường nhỏ hơn $60\cdot3=180$ (km), vô lí. Tương tự, nếu $v(t)>60$ với mọi $t\in[0;3]$ thì quãng đường lớn hơn 180 km, vô lí. Do đó tồn tại $t_1,t_2\in[0;3]$ sao cho $v(t_1)\le60\le v(t_2)$.
+
+Nếu $v(t_1)=60$ hoặc $v(t_2)=60$ thì ta có điều phải chứng minh. Nếu không, hàm số $g(t)=v(t)-60$ liên tục trên đoạn có hai đầu mút $t_1$, $t_2$ và $g(t_1)g(t_2)<0$, nên tồn tại $c$ nằm giữa $t_1$ và $t_2$ sao cho $g(c)=0$, tức là $v(c)=60$.
+
+Vậy có ít nhất một thời điểm trên hành trình xe chạy với vận tốc 60 km/h.}
+\end{hoatdong}
+
+\subsubsection{Hàm số liên tục tại một điểm}
+\begin{hoatdong}{Hoạt động 1 trang 119}
+\textit{Nhận biết tính liên tục của hàm số tại một điểm.}
+
+Cho hàm số $f(x)=\begin{cases}\dfrac{x^2-1}{x-1} & \text{nếu } x\ne1\\ 2 & \text{nếu } x=1.\end{cases}$
+
+Tính giới hạn $\lim\limits_{x\to1}f(x)$ và so sánh giá trị này với $f(1)$.
+\par
+\loigiai{Với $x\ne1$, ta có $f(x)=\dfrac{(x-1)(x+1)}{x-1}=x+1$. Do đó
+\[\lim\limits_{x\to1}f(x)=\lim\limits_{x\to1}(x+1)=2.\]
+Mà $f(1)=2$ nên $\lim\limits_{x\to1}f(x)=f(1)$.}
+\end{hoatdong}
+
+\begin{dl}
+Cho hàm số $y=f(x)$ xác định trên khoảng $(a;b)$ chứa điểm $x_0$. Hàm số $f(x)$ được gọi là \textit{liên tục tại điểm} $x_0$ nếu $\lim\limits_{x\to x_0}f(x)=f(x_0)$.
+\end{dl}
+
+\begin{itemize}
+\item Hàm số $f(x)$ không liên tục tại $x_0$ được gọi là \textit{gián đoạn} tại điểm đó.
+\end{itemize}
+
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 119).} Xét tính liên tục của hàm số $f(x)=\dfrac{x+1}{x-1}$ tại điểm $x_0=2$.
+\par \textit{Giải.} Rõ ràng hàm số $f(x)$ xác định trên $\mathbb{R}\setminus\{1\}$, do đó $x_0=2$ thuộc tập xác định của hàm số.
+
+Ta có $\lim\limits_{x\to2}f(x)=\lim\limits_{x\to2}\dfrac{x+1}{x-1}=3=f(2)$. Vậy hàm số $f(x)$ liên tục tại $x_0=2$.
+\end{vidumau}
+
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 120).} Xét tính liên tục của \textit{hàm dấu} $s(x)=\begin{cases}1 & \text{nếu } x>0\\ 0 & \text{nếu } x=0\\ -1 & \text{nếu } x<0\end{cases}$ tại điểm $x_0=0$.
+\par \textit{Giải.} Ta thấy $\lim\limits_{x\to0^+}s(x)=1$, $\lim\limits_{x\to0^-}s(x)=-1$. Do đó không tồn tại giới hạn $\lim\limits_{x\to0}s(x)$.
+
+Vậy hàm số này gián đoạn tại 0.
+\end{vidumau}
+
+\begin{chuy}
+Hàm số $f(x)$ liên tục tại $x_0$ khi và chỉ khi $\lim\limits_{x\to x_0^+}f(x)=\lim\limits_{x\to x_0^-}f(x)=f(x_0)$.
+\end{chuy}
+
+\begin{lt}
+\textit{Luyện tập 1 (trang 120).} Xét tính liên tục của hàm số $f(x)=\begin{cases}-x & \text{nếu } x<0\\ 0 & \text{nếu } x=0\\ x^2 & \text{nếu } x>0\end{cases}$ tại điểm $x_0=0$.
+\par
+\loigiai{Ta có $\lim\limits_{x\to0^-}f(x)=\lim\limits_{x\to0^-}(-x)=0$ và $\lim\limits_{x\to0^+}f(x)=\lim\limits_{x\to0^+}x^2=0$. Do đó $\lim\limits_{x\to0}f(x)=0=f(0)$.
+
+Vậy hàm số $f(x)$ liên tục tại điểm $x_0=0$.}
+\end{lt}
+
+\subsubsection{Hàm số liên tục trên một khoảng}
+\begin{hoatdong}{Hoạt động 2 trang 120}
+Cho hai hàm số $f(x)=\begin{cases}2x & \text{nếu } 0\le x\le\dfrac12\\ 1 & \text{nếu } \dfrac12<x\le1\end{cases}$ và $g(x)=\begin{cases}x & \text{nếu } 0\le x\le\dfrac12\\ 1 & \text{nếu } \dfrac12<x\le1\end{cases}$ với đồ thị tương ứng như Hình 5.7.
+
+(Xem Hình 5.7 SGK)
+
+Xét tính liên tục của các hàm số $f(x)$ và $g(x)$ tại điểm $x=\dfrac12$ và nhận xét về sự khác nhau giữa hai đồ thị.
+\par
+\loigiai{
+\begin{itemize}
+\item Hàm số $f(x)$: $\lim\limits_{x\to\frac12^-}f(x)=\lim\limits_{x\to\frac12^-}2x=1$, $\lim\limits_{x\to\frac12^+}f(x)=1$ và $f\left(\dfrac12\right)=2\cdot\dfrac12=1$. Do đó $\lim\limits_{x\to\frac12}f(x)=f\left(\dfrac12\right)$, hàm số $f(x)$ liên tục tại $x=\dfrac12$.
+\item Hàm số $g(x)$: $\lim\limits_{x\to\frac12^-}g(x)=\lim\limits_{x\to\frac12^-}x=\dfrac12$, $\lim\limits_{x\to\frac12^+}g(x)=1$. Hai giới hạn một bên khác nhau nên không tồn tại $\lim\limits_{x\to\frac12}g(x)$, hàm số $g(x)$ gián đoạn tại $x=\dfrac12$.
+\item Nhận xét: đồ thị của hàm số $f(x)$ là một đường liền (không bị đứt) tại điểm có hoành độ $x=\dfrac12$, còn đồ thị của hàm số $g(x)$ bị đứt tại điểm có hoành độ $x=\dfrac12$.
+\end{itemize}
+}
+\end{hoatdong}
+
+\begin{dl}
+Hàm số $y=f(x)$ được gọi là \textit{liên tục trên khoảng} $(a;b)$ nếu nó liên tục tại mọi điểm thuộc khoảng này.
+
+Hàm số $y=f(x)$ được gọi là \textit{liên tục trên đoạn} $[a;b]$ nếu nó liên tục trên khoảng $(a;b)$ và $\lim\limits_{x\to a^+}f(x)=f(a)$, $\lim\limits_{x\to b^-}f(x)=f(b)$.
+\end{dl}
+
+\begin{itemize}
+\item Các khái niệm hàm số liên tục trên nửa khoảng như $(a;b]$, $[a;+\infty)$, \ldots{} được định nghĩa theo cách tương tự. Có thể thấy đồ thị của hàm số liên tục trên một khoảng là một đường liền trên khoảng đó.
+\end{itemize}
+
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 121).} Xét tính liên tục của hàm số $f(x)=\begin{cases}x-1 & \text{nếu } x\in(0;1)\\ 0 & \text{nếu } x=1\end{cases}$ trên nửa khoảng $(0;1]$.
+\par \textit{Giải.} Ta có $f(x)=x-1$ với $x\in(0;1)$. Với $x_0\in(0;1)$ bất kì, ta có $\lim\limits_{x\to x_0}(x-1)=x_0-1=f(x_0)$. Vậy hàm số $f(x)$ liên tục trên khoảng $(0;1)$.
+
+Hơn nữa, $\lim\limits_{x\to1^-}f(x)=0=f(1)$ nên $f(x)$ liên tục trên nửa khoảng $(0;1]$.
+\end{vidumau}
+
+\begin{itemize}
+\item Về tính liên tục của các hàm số sơ cấp cơ bản đã biết, ta có
+\end{itemize}
+
+\begin{dl}
+\begin{itemize}
+\item Hàm số đa thức và các hàm số $y=\sin x$, $y=\cos x$ liên tục trên $\mathbb{R}$.
+\item Các hàm số $y=\tan x$, $y=\cot x$, $y=\sqrt x$ và hàm phân thức hữu tỉ (thương của hai đa thức) liên tục trên tập xác định của chúng.
+\end{itemize}
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 121).} Cho hàm số $f(x)=\dfrac{x+1}{x-1}$. Tìm các khoảng trên đó hàm số $f(x)$ liên tục.
+\par \textit{Giải.} Tập xác định của hàm số $f(x)$ là $(-\infty;1)\cup(1;+\infty)$. Vậy hàm số $f(x)$ liên tục trên các khoảng $(-\infty;1)$ và $(1;+\infty)$.
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 2 (trang 121).} Tìm các khoảng trên đó hàm số $f(x)=\dfrac{x^2+1}{x+2}$ liên tục.
+\par
+\loigiai{Hàm số $f(x)=\dfrac{x^2+1}{x+2}$ là hàm phân thức hữu tỉ, có tập xác định là $(-\infty;-2)\cup(-2;+\infty)$. Vậy hàm số $f(x)$ liên tục trên các khoảng $(-\infty;-2)$ và $(-2;+\infty)$.}
+\end{lt}
+
+\subsubsection{Một số tính chất cơ bản}
+\begin{hoatdong}{Hoạt động 3 trang 121}
+Cho hai hàm số $f(x)=x^2$ và $g(x)=-x+1$.
+\begin{enumerate}[a)]
+\item Xét tính liên tục của hai hàm số trên tại $x=1$.
+\item Tính $L=\lim\limits_{x\to1}\left[f(x)+g(x)\right]$ và so sánh $L$ với $f(1)+g(1)$.
 \end{enumerate}
-\end{phuongphap}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta có $\lim\limits_{x\to1}f(x)=\lim\limits_{x\to1}x^2=1=f(1)$ và $\lim\limits_{x\to1}g(x)=\lim\limits_{x\to1}(-x+1)=0=g(1)$. Vậy cả hai hàm số đều liên tục tại $x=1$.
+\item $L=\lim\limits_{x\to1}\left(x^2-x+1\right)=1-1+1=1$. Mà $f(1)+g(1)=1+0=1$. Vậy $L=f(1)+g(1)$.
+\end{enumerate}
+}
+\end{hoatdong}
 
-\subsubsection{2. Hàm số liên tục trên một khoảng, một đoạn}
-
-\begin{kienthuc}
 \begin{itemize}
-\item Liên tục trên khoảng $(a;b)$: liên tục tại mọi điểm của khoảng.
-\item Liên tục trên đoạn $[a;b]$: liên tục trên $(a;b)$, $\lim\limits_{x\to a^+}f(x)=f(a)$ và $\lim\limits_{x\to b^-}f(x)=f(b)$.
+\item Ta có khẳng định sau đây về tổng, hiệu, tích và thương của hai hàm số liên tục.
 \end{itemize}
-Đồ thị của hàm số liên tục trên một khoảng là một đường liền nét trên khoảng đó.
-\end{kienthuc}
 
-\subsubsection{3. Các tính chất cơ bản}
+\begin{dl}
+Giả sử hai hàm số $y=f(x)$ và $y=g(x)$ liên tục tại điểm $x_0$. Khi đó:
+\begin{enumerate}
+\item Các hàm số $y=f(x)+g(x)$, $y=f(x)-g(x)$ và $y=f(x)g(x)$ liên tục tại $x_0$;
+\item Hàm số $y=\dfrac{f(x)}{g(x)}$ liên tục tại $x_0$ nếu $g(x_0)\ne0$.
+\end{enumerate}
+\end{dl}
 
-\begin{tinhchat}
-\begin{itemize}
-\item Hàm đa thức, $y=\sin x$, $y=\cos x$ liên tục trên $\mathbb R$.
-\item Hàm phân thức hữu tỉ, $y=\tan x$, $y=\cot x$, hàm căn thức liên tục trên từng khoảng của tập xác định.
-\item Nếu $f(x)$, $g(x)$ liên tục tại $x_0$ thì tổng, hiệu, tích liên tục tại $x_0$; thương $\dfrac{f(x)}{g(x)}$ liên tục tại $x_0$ nếu $g(x_0)\ne0$.
-\end{itemize}
-\end{tinhchat}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 121).} Xét tính liên tục của hàm số $f(x)=\dfrac{\sin x}{x-1}$.
+\par \textit{Giải.} Hàm số xác định trên các khoảng $(-\infty;1)$ và $(1;+\infty)$. Trên các khoảng này, tử thức (hàm lượng giác) và mẫu thức (hàm đa thức) là các hàm số liên tục. Do đó, hàm số $f(x)$ liên tục trên $\mathbb{R}\setminus\{1\}$.
+\end{vidumau}
+
+\begin{nhanxet}
+Nhận xét. Nếu hàm số $y=f(x)$ liên tục trên đoạn $[a;b]$ và $f(a)f(b)<0$ thì tồn tại ít nhất một điểm $c\in(a;b)$ sao cho $f(c)=0$.
+
+Kết quả này được minh hoạ bằng đồ thị như Hình 5.8.
+
+(Xem Hình 5.8 SGK)
+\end{nhanxet}
+
+\begin{vidumau}
+\textit{Ví dụ 6 (trang 122).} Chứng minh rằng phương trình $x^5+x^3-10=0$ có ít nhất một nghiệm.
+\par \textit{Giải.} Xét hàm số $f(x)=x^5+x^3-10$. Ta có $f(0)=-10<0$, $f(2)=30>0$ và vì $f(x)$ là hàm đa thức nên nó liên tục trên $[0;2]$. Khi đó, phương trình $f(x)=0$ có ít nhất một nghiệm trong khoảng $(0;2)$.
+\end{vidumau}
+
+\begin{hoatdong}{Vận dụng trang 122}
+Giải bài toán ở \textit{tình huống mở đầu}.
+\par
+\loigiai{Gọi $v(t)$ (km/h) là vận tốc của xe tại thời điểm $t$ (giờ) kể từ lúc xuất phát, $0\le t\le3$. Vận tốc của xe thay đổi liên tục nên $v(t)$ là hàm số liên tục trên $[0;3]$.
+
+Nếu $v(t)<60$ với mọi $t\in[0;3]$ thì trong 3 giờ xe đi được quãng đường nhỏ hơn $60\cdot3=180$ (km), mâu thuẫn với giả thiết quãng đường $AB$ dài 180 km. Tương tự, nếu $v(t)>60$ với mọi $t\in[0;3]$ thì quãng đường xe đi được lớn hơn 180 km, cũng mâu thuẫn. Do đó tồn tại $t_1,t_2\in[0;3]$ sao cho $v(t_1)\le60$ và $v(t_2)\ge60$.
+
+Nếu một trong hai dấu bằng xảy ra thì ta có ngay điều phải chứng minh. Nếu không, xét hàm số $g(t)=v(t)-60$, liên tục trên đoạn có hai đầu mút $t_1$, $t_2$, với $g(t_1)<0<g(t_2)$, tức là $g(t_1)g(t_2)<0$. Theo nhận xét trên, tồn tại $c$ nằm giữa $t_1$ và $t_2$ sao cho $g(c)=0$, tức là $v(c)=60$.
+
+Vậy có ít nhất một thời điểm trên hành trình xe chạy với vận tốc 60 km/h.}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{4. Ứng dụng chứng minh phương trình có nghiệm}
 
@@ -77,7 +218,6 @@ Phải nêu tính liên tục trước khi kết luận có nghiệm. Nếu $f(a
 \item Hàm số liên tục đổi dấu trên một đoạn thì phương trình $f(x)=0$ có nghiệm.
 \end{itemize}
 \end{emdahoc}
-
 \begin{emcothe}
 \begin{itemize}
 \item Xét tính liên tục và tìm tham số để hàm số liên tục.
