@@ -93,7 +93,7 @@
     }
     if(!/^[A-Z0-9]{6}$/.test(args.code)){notice("Mã phòng không hợp lệ.",true);return;}
     const code=args.code;
-    let state=null, player=get(code,"player"),host=get(code,"host"),busy=false,skew=0,bodySig="",qSig="",qDoc=null,seenStreak=0,feedKey="",streakTimer=null,streakQueue=[],audioCtx=null,muted=false;
+    let state=null, player=get(code,"player"),host=get(code,"host"),busy=false,pendingUser=false,activeRequest=null,skew=0,bodySig="",qSig="",qDoc=null,seenStreak=0,feedKey="",streakTimer=null,streakQueue=[],audioCtx=null,muted=false;
     const url=location.origin+location.pathname+"#/doi/"+code;
     box.innerHTML='<div class="bd-room"><b>Mã phòng: '+code+'</b><button class="btn" id="bdCopy">Sao chép link</button><button class="btn" id="bdQrBtn">QR</button><button class="btn" id="bdSound" type="button" aria-pressed="true">🔊 Cổ vũ</button><div id="bdQr" hidden></div></div><div class="bd-score" id="bdScore"></div><div class="bd-clock" id="bdClock"></div><div id="bdTeams"></div><div id="bdControls"></div><div id="bdStreakLane" class="bd-streak-lane" hidden><aside id="bdStreak" class="bd-streak" role="status" aria-live="polite" aria-atomic="true"></aside></div><div id="bdQuestion"></div><div id="bdResults"></div>';
     try{muted=localStorage.getItem("lhm-battle-muted")==="1";}catch{}
@@ -109,15 +109,30 @@
     $(root,"#bdCopy").onclick=async()=>{try{await navigator.clipboard.writeText(url);notice("Đã sao chép link phòng.");}catch{prompt("Sao chép link phòng:",url);}};
     $(root,"#bdQrBtn").onclick=async()=>{const el=$(root,"#bdQr");el.hidden=!el.hidden;if(!el.hidden&&!el.innerHTML){await args.qr();if(alive())el.innerHTML=args.qrSvg(url);}};
     const send=async(op,data={})=>{
-      if(busy)return;busy=true;try{
-        const j=await http(code+"/"+op,{player,host,...data});
-        if(!alive())return;
-        if(j.player){player=j.player;put(code,"player",player);}
-        if(op==="leave"){player="";put(code,"player","");}
-        state=j.state;skew=state.now-Date.now();paint();
-        if(op!=="state"||msg.classList.contains("err"))notice("");
-      }catch(e){notice(e.message,true);}
-      finally{busy=false;}
+      if(!alive())return;
+      const isPoll=op==="state";
+      if(isPoll){if(activeRequest||pendingUser)return;}
+      else {
+        if(pendingUser)return;
+        pendingUser=true;
+        // Wait for the current poll; never silently discard a student's click.
+        if(activeRequest)await activeRequest;
+        if(!alive()){pendingUser=false;return;}
+      }
+      busy=true;
+      const request=(async()=>{
+        try{
+          const j=await http(code+"/"+op,{player,host,...data});
+          if(!alive())return;
+          if(j.player){player=j.player;put(code,"player",player);}
+          if(op==="leave"){player="";put(code,"player","");}
+          state=j.state;skew=state.now-Date.now();paint();
+          if(op!=="state"||msg.classList.contains("err"))notice("");
+        }catch(e){notice(e.message,true);}
+      })();
+      activeRequest=request;
+      try{await request;}
+      finally{if(activeRequest===request)activeRequest=null;busy=false;if(!isPoll)pendingUser=false;}
     };
     const paintTeams=s=>{
       $(root,"#bdScore").innerHTML='<div class="bd-blue">🔵 Đội Xanh <strong>'+s.score[0]+'</strong></div><span>VS</span><div class="bd-red">🔴 Đội Đỏ <strong>'+s.score[1]+'</strong></div>';
@@ -127,7 +142,7 @@
     const clearStreak=()=>{
       if(streakTimer!==null)clearTimeout(streakTimer);
       streakTimer=null;streakQueue=[];seenStreak=0;feedKey="";
-      const el=$(root,"#bdStreak");if(el){el.classList.remove("visible");el.textContent="";}
+      const el=$(shell,"#bdStreak");if(el){el.classList.remove("visible");el.textContent="";}
     };
     const nextStreak=()=>{
       if(!alive()||!streakQueue.length){streakTimer=null;return;}
@@ -167,7 +182,7 @@
         if(type==="DS")card.querySelectorAll(".tfrow").forEach(r=>r.querySelectorAll("button").forEach(b=>b.onclick=()=>{r.dataset.v=b.dataset.v;r.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));}));
         const btn=$(el,"#bdSubmit");
         btn.onclick=async()=>{
-          if(busy)return;let value;
+          if(pendingUser)return;let value;
           if(type==="TN"){const p=$(card,".opt.picked");if(!p){notice("Em chưa chọn đáp án.",true);return;}value=+p.dataset.i;}
           if(type==="DS"){const rows=[...card.querySelectorAll(".tfrow")];if(rows.some(r=>r.dataset.v==null)){notice("Em cần trả lời đủ 4 ý.",true);return;}value=rows.map(r=>r.dataset.v==="1");}
           if(type==="TLN"){value=$(card,".tlnReal").value.trim();if(!value){notice("Em chưa nhập đáp số.",true);return;}}
@@ -178,7 +193,7 @@
     function paint(){
       if(!alive()||!state)return;const s=state,me=s.me,controls=$(root,"#bdControls");
       paintTeams(s);paintStreak(s);
-      const sig=JSON.stringify([s.status,s.host,me?.ready,me?.id,s.players.map(p=>[p.id,p.ready])]);
+      const sig=JSON.stringify([s.status,s.host,me?.ready,me?.id]);
       if(sig!==bodySig){
         const oldName=$(controls,'[name="name"]')?.value||args.name||"";bodySig=sig;
         if(s.status==="lobby"){
@@ -191,6 +206,9 @@
           const start=$(controls,"#bdStart");if(start)start.onclick=()=>send("start");
         }else if(s.status==="playing"){controls.innerHTML=me?'<p id="bdMine"></p>':'<p>Đang xem trực tiếp trận đấu.</p>';}
         else controls.innerHTML='<a class="btn primary" href="#/doi/new/'+esc(s.f+"-10-e")+'">Tạo trận mới</a> <a class="btn" href="#/f/'+esc(s.f)+'">Về bài học</a>';
+      }
+      if(s.status==="lobby"){
+        const start=$(controls,"#bdStart");if(start)start.disabled=![0,1].every(t=>s.players.filter(p=>p.team===t&&p.ready).length===s.size);
       }
       if(s.status==="playing"&&me){const m=$(controls,"#bdMine");if(m)m.textContent="Cá nhân: "+me.correct+" đúng · "+me.wrong+" sai · "+(me.streak?"🔥 Chuỗi "+me.streak+" đúng · ":"")+me.errors+"/3 lỗi trước khi bị phạt"+(me.last?" · Câu trước: "+(me.last.ok?"Đúng":"Sai"):"");}
       if(s.status==="finished"){
