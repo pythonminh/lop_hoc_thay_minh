@@ -30,3 +30,8 @@ Chưa cài thì web vẫn chiếu được ở chế độ đơn giản: mã QR 
 - Chủ phòng chọn mốc câu đúng/đội, giới hạn theo ngân hàng (tối đa 50 và không vượt quá một nửa số câu hợp lệ). Đội đạt mốc trước thắng ngay; hết giờ hoặc hết câu thì so số câu đúng, bằng điểm thì hòa.
 - Mỗi câu được giao có hạn 60 giây tính trên máy chủ. Hết hạn tính sai một lần, ngắt chuỗi, cộng lỗi; đủ 3 lỗi khóa 180 giây. Tải lại trang không đặt lại hạn. Durable Object lên lịch xử lý hạn kể cả không có trình duyệt đang mở.
 - Hiện tiến độ về đích, chênh lệch điểm, chuỗi ghi điểm và chuỗi đúng của đối phương; cảnh báo 15/5 giây. Không thay đổi phòng cũ.
+
+### Sút luân lưu & quản lý ADMIN
+- 5 vs 5, 5 lượt mỗi đội xen kẽ, chọn ngẫu nhiên đội sút trước. Mỗi lượt năm thành viên của đội đang sút giải năm câu riêng đồng thời (tối thiểu 50 câu hợp lệ, không lặp trong trận), 60 giây. Khi đủ 5 bài nộp hoặc hết giờ, máy chủ tính bàn từ đúng một cầu thủ bí mật; mỗi cầu thủ được chọn đúng một lần trong 5 lượt. Không báo đúng/sai cá nhân, không tiết lộ thứ tự chọn cho cả chủ phòng trước khi kết thúc. Sau 10 lượt bằng bàn thì hòa.
+- Nội dung 50 câu được đóng băng khi tạo trận (tối đa 80 KB văn bản câu; hình ảnh ngoài vẫn phụ thuộc tệp nguồn). Sau trận, người chơi xem câu, đáp án đúng, đáp án đã nộp và kết quả từng lượt của đội mình; chủ phòng xem cả hai đội. Người ngoài chỉ thấy bảng điểm; không có đáp án chi tiết.
+- ADMIN đặt tên trận, tạo từ ngân hàng, mở lại trận từ mục Quản lý trận đấu. Xác minh quyền qua VIP Worker /api/admin/whoami, không lưu khóa. Các trận ADMIN hoàn tất giữ báo cáo và chỉ mục bền vững trong DO, không tự xóa sau 8 giờ như phòng giao lưu. Phòng chưa hoàn tất vẫn có hạn 8 giờ. Lịch sử VIP tính thắng/thua theo bàn thắng cho chế độ luân lưu.
