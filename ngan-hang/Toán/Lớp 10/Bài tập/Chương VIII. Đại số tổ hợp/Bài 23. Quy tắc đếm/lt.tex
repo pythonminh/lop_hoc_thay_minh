@@ -4,8 +4,257 @@
 % Bài: Bài 23. Quy tắc đếm
 % Loại: Lý thuyết
 % Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C8B1-quytaccongvaquytacnhan.tex của thầy Minh
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
+
+\begin{hoatdong}{Khởi động}
+Đếm là một bài toán cổ xưa nhất của nhân loại. Trong khoa học và trong cuộc sống, người ta cần đếm các đối tượng để giải quyết các vấn đề khác nhau. Chẳng hạn như bài toán sau:
+
+Mỗi mật khẩu của một trang web là một dãy có từ 2 tới 3 kí tự, trong đó kí tự đầu tiên là một trong 26 chữ cái in thường trong bảng chữ cái tiếng Anh (từ a đến z), mỗi kí tự còn lại là một chữ số từ 0 đến 9. Hỏi có thể tạo được bao nhiêu mật khẩu khác nhau?
+
+Bài học này sẽ giúp em hiểu và áp dụng hai quy tắc đếm cơ bản để giải quyết bài toán trên.
+\par
+\loigiai{(Theo Ví dụ 5 trong bài.) Mật khẩu 2 kí tự: $26\cdot10=260$ mật khẩu. Mật khẩu 3 kí tự: $26\cdot10^2=2\,600$ mật khẩu. Hai trường hợp rời nhau nên có tất cả $260+2\,600=2\,860$ mật khẩu.}
+\end{hoatdong}
+
+\subsubsection{Quy tắc cộng và sơ đồ hình cây}
+\begin{hoatdong}{Hoạt động 1 trang 61}
+\textit{Chọn chuyến đi} (H.8.1)
+
+Từ Hà Nội vào Vinh mỗi ngày có 7 chuyến tàu hoả và 2 chuyến máy bay. Bạn An muốn ngày Chủ nhật này đi từ Hà Nội vào Vinh bằng tàu hoả hoặc máy bay.
+
+Hỏi bạn An có bao nhiêu cách chọn chuyến đi? (Xem Hình 8.1 SGK)
+\par
+\loigiai{Bạn An chọn một trong hai phương án: đi tàu hoả (7 cách chọn chuyến) hoặc đi máy bay (2 cách chọn chuyến). Hai phương án không trùng nhau nên bạn An có $7+2=9$ cách chọn chuyến đi.}
+\end{hoatdong}
+
+\begin{hoatdong}{Hoạt động 2 trang 61}
+\textit{Chọn vé tàu} (H.8.2)
+
+Bạn An đã quyết định mua vé tàu đi từ Hà Nội vào Vinh trên chuyến tàu SE7. Trên tàu có các toa ghế ngồi và các toa giường nằm. Toa ngồi có hai loại vé: ngồi cứng và ngồi mềm. Toa nằm có loại khoang 4 giường và khoang 6 giường. Khoang 4 giường có hai loại vé: tầng 1 và tầng 2, khoang 6 giường có ba loại vé: tầng 1, tầng 2 và tầng 3. Hỏi: (Xem Hình 8.2 SGK)
+\begin{enumerate}[a)]
+\item Có bao nhiêu loại vé ghế ngồi và bao nhiêu loại vé giường nằm?
+\item Có bao nhiêu loại vé để bạn An lựa chọn?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Có 2 loại vé ghế ngồi (ngồi cứng, ngồi mềm). Vé giường nằm gồm 2 loại ở khoang 4 giường và 3 loại ở khoang 6 giường, nên có $2+3=5$ loại vé giường nằm.
+\item Bạn An có $2+5=7$ loại vé để lựa chọn.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{dl}
+\textit{Quy tắc cộng}
+
+Giả sử một công việc nào đó có thể thực hiện theo một trong hai phương án khác nhau:
+\begin{itemize}
+\item Phương án một có $n_1$ cách thực hiện,
+\item Phương án hai có $n_2$ cách thực hiện.
+\end{itemize}
+Khi đó số cách thực hiện công việc sẽ là: $n_1+n_2$ cách.
+
+(Xem sơ đồ trong khung SGK trang 61: phương án 1 $\cdots$ $n_1$ cách; phương án 2 $\cdots$ $n_2$ cách.)
+\end{dl}
+
+\begin{chuy}
+Chú ý. Sơ đồ minh hoạ cách phân chia trường hợp như trong Hình 8.2 được gọi là \textit{sơ đồ hình cây}. Trong các bài toán đếm, người ta thường dùng sơ đồ hình cây để minh hoạ, giúp cho việc đếm thuận tiện và không bỏ sót trường hợp.
+\end{chuy}
+
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 61).} Một quán phục vụ ăn sáng có bán phở và bún. Phở có 2 loại là phở bò và phở gà. Bún có 3 loại là bún bò, bún riêu cua và bún cá. Một khách hàng muốn chọn một món để ăn sáng. Vẽ sơ đồ hình cây minh hoạ và cho biết khách hàng đó có bao nhiêu cách lựa chọn một món ăn sáng.
+\par \textit{Giải.} Ta có sơ đồ hình cây như Hình 8.3. (Xem Hình 8.3 SGK)
+
+Theo quy tắc cộng, số cách chọn một món ăn sáng là:
+\[2+3=5\ \text{(cách)}.\]
+\end{vidumau}
+
+\begin{chuy}
+Chú ý. Ta áp dụng quy tắc cộng cho một công việc có nhiều phương án khi các phương án đó phải rời nhau, không phụ thuộc vào nhau (độc lập với nhau).
+\end{chuy}
+
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 62).} Một bộ cờ vua có 32 quân cờ như Hình 8.4. (Xem Hình 8.4 SGK)
+\begin{enumerate}[a)]
+\item Bạn Nam lấy ra tất cả các quân tốt. Hãy đếm xem Nam lấy ra bao nhiêu quân cờ.
+\item Bạn Nam lấy ra tất cả các quân cờ trắng và tất cả các quân tốt. Hãy đếm số quân cờ Nam lấy ra.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Quân cờ bạn Nam lấy ra có thể thuộc hai loại: màu trắng hoặc màu đen.
+\begin{itemize}
+\item Số quân tốt trắng: 8 quân;
+\item Số quân tốt đen: 8 quân.
+\end{itemize}
+Nam lấy ra: $8+8=16$ (quân cờ). (Xem sơ đồ SGK trang 62: tốt trắng $\cdots$ 8 quân; tốt đen $\cdots$ 8 quân.)
+\item Nam lấy tất cả các quân trắng và tất cả các quân tốt.
+\begin{itemize}
+\item Đầu tiên ta đếm tất cả các quân cờ trắng, có 16 quân;
+\item Tiếp theo ta đếm tất cả các quân tốt, có 16 quân tốt.
+\end{itemize}
+Vì trong 16 quân tốt có 8 quân tốt trắng đã được đếm nên số quân cờ Nam lấy ra là:
+\[16+16-8=24\ \text{(quân cờ)}.\]
+\end{enumerate}
+\end{vidumau}
+
+\begin{nhanxet}
+Nhận xét. Ở câu b), nếu gọi $A$ là tập hợp gồm tất cả các quân cờ trắng, $B$ là tập hợp gồm tất cả các quân tốt thì các quân cờ Nam lấy ra chính là các phần tử của tập hợp $A\cup B$. Nếu ta áp dụng quy tắc cộng: $n(A\cup B)=n(A)+n(B)=32$ (quân cờ), suy ra Nam lấy ra 32 quân cờ. Kết luận khi đó là sai, vì $A\cap B\ne\varnothing$ nên ta không thể áp dụng quy tắc cộng để tính trong trường hợp này. (Xem hình SGK trang 62)
+\end{nhanxet}
+
+\begin{lt}
+\textit{Luyện tập 1 (trang 62).} Có bao nhiêu số tự nhiên từ 1 đến 30 mà không nguyên tố cùng nhau với 35?
+\par
+\loigiai{Vì $35=5\cdot7$ nên một số tự nhiên không nguyên tố cùng nhau với 35 khi và chỉ khi nó chia hết cho 5 hoặc chia hết cho 7.
+\begin{itemize}
+\item Các số từ 1 đến 30 chia hết cho 5: $5, 10, 15, 20, 25, 30$ (6 số).
+\item Các số từ 1 đến 30 chia hết cho 7: $7, 14, 21, 28$ (4 số).
+\end{itemize}
+Không có số nào từ 1 đến 30 chia hết cho cả 5 và 7 (vì $35>30$), nên hai trường hợp rời nhau. Theo quy tắc cộng, có $6+4=10$ số thoả mãn.}
+\end{lt}
+
+\begin{chuy}
+Hai số tự nhiên $a$ và $b$ gọi là nguyên tố cùng nhau nếu chúng có ước chung lớn nhất là 1.
+\end{chuy}
+
+\subsubsection{Quy tắc nhân}
+\begin{hoatdong}{Hoạt động 3 trang 62}
+Thầy Trung muốn đi từ Hà Nội vào Huế, rồi từ Huế vào Quảng Nam. Biết rằng từ Hà Nội vào Huế có thể đi bằng 3 cách: ô tô, tàu hoả hoặc máy bay. Còn từ Huế vào Quảng Nam có thể đi bằng 2 cách: ô tô hoặc tàu hoả (H.8.5). (Xem Hình 8.5 SGK)
+
+Hỏi thầy Trung có bao nhiêu cách chọn các phương tiện để đi từ Hà Nội vào Quảng Nam?
+\par
+\loigiai{Với mỗi cách trong 3 cách đi từ Hà Nội vào Huế, có 2 cách đi từ Huế vào Quảng Nam. Vậy thầy Trung có $3\cdot2=6$ cách chọn phương tiện (chẳng hạn: ô tô -- ô tô, ô tô -- tàu hoả, tàu hoả -- ô tô, tàu hoả -- tàu hoả, máy bay -- ô tô, máy bay -- tàu hoả).}
+\end{hoatdong}
+
+\begin{hoatdong}{Hoạt động 4 trang 63}
+Để lắp ghế vào một phòng chiếu phim, các ghế được gắn nhãn bằng một chữ cái in hoa (trong bảng 26 chữ cái tiếng Anh từ $A$ đến $Z$) đứng trước và một số nguyên từ 1 đến 20, chẳng hạn $X15$, $Z2$, \ldots
+
+Hỏi có thể gắn nhãn tối đa được cho bao nhiêu ghế? (Xem hình SGK trang 63)
+\par
+\loigiai{Gắn nhãn gồm hai công đoạn: chọn chữ cái (26 cách), rồi với mỗi chữ cái chọn một số nguyên từ 1 đến 20 (20 cách). Vậy có thể gắn nhãn tối đa cho $26\cdot20=520$ ghế.}
+\end{hoatdong}
+
+\begin{itemize}
+\item Ta nhận thấy muốn làm một việc có hai công đoạn lần lượt thì trước hết ta xét xem công đoạn một có bao nhiêu cách, sau đó với mỗi cách của công đoạn một, ta tính xem công đoạn hai có bao nhiêu cách. Khi đó số cách thực hiện công việc tính theo quy tắc sau:
+\end{itemize}
+
+\begin{dl}
+\textit{Quy tắc nhân}
+
+Giả sử một công việc nào đó phải hoàn thành qua hai công đoạn liên tiếp nhau:
+\begin{itemize}
+\item Công đoạn một có $m_1$ cách thực hiện,
+\item Với mỗi cách thực hiện công đoạn một, có $m_2$ cách thực hiện công đoạn hai.
+\end{itemize}
+Khi đó số cách thực hiện công việc là: $m_1\cdot m_2$ cách.
+\end{dl}
+
+\begin{chuy}
+Chú ý. Quy tắc nhân áp dụng để tính số cách thực hiện một công việc có nhiều công đoạn, các công đoạn nối tiếp nhau và những công đoạn này độc lập với nhau.
+\end{chuy}
+
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 63).} Một người muốn mua vé tàu ngồi đi từ Hà Nội vào Vinh. Có ba chuyến tàu là SE5, SE7 và SE35. Trên mỗi tàu có 2 loại vé ngồi khác nhau: ngồi cứng hoặc ngồi mềm. Hỏi có bao nhiêu loại vé ngồi khác nhau để người đó lựa chọn? (Xem hình SGK trang 63)
+\par \textit{Giải.} Để mua được vé tàu, người đó phải thực hiện hai công đoạn:
+\[\text{Chọn chuyến tàu}\ \longrightarrow\ \text{Chọn loại vé}\]
+Có 3 cách chọn chuyến tàu, với mỗi chuyến tàu có 2 cách chọn loại vé ngồi. Áp dụng quy tắc nhân, ta có số cách chọn loại vé là: $3\cdot2=6$ (cách).
+\end{vidumau}
+
+\begin{chuy}
+Chú ý. Ta cũng có thể dùng quy tắc cộng. Người mua vé có thể lựa chọn một trong ba trường hợp: SE5, SE7 hoặc SE35.
+
+Nếu lựa chọn SE5, có hai loại vé: loại vé SE5 ngồi cứng và SE5 ngồi mềm. Tương tự cho trường hợp SE7 và trường hợp SE35.
+
+Mỗi trường hợp có hai loại vé. Tổng cộng có:
+\[2+2+2=6\ \text{(cách chọn loại vé)}.\]
+(Xem sơ đồ hình cây SGK trang 63)
+\end{chuy}
+
+\begin{lt}
+\textit{Luyện tập 2 (trang 64).} Tại kì World Cup năm 2018, vòng bảng gồm có 32 đội tham gia, được chia vào 8 bảng, mỗi bảng 4 đội thi đấu vòng tròn (mỗi đội chơi một trận với từng đội khác trong cùng bảng). Hỏi tổng cộng vòng bảng có bao nhiêu trận đấu?
+\par
+\loigiai{Trong một bảng 4 đội, mỗi đội đấu với 3 đội còn lại nên có $4\cdot3=12$ lượt đội ra sân; mỗi trận đấu được tính hai lần (cho hai đội), nên mỗi bảng có $\dfrac{12}{2}=6$ trận. Có 8 bảng, mỗi bảng 6 trận, nên theo quy tắc nhân vòng bảng có tổng cộng $8\cdot6=48$ trận đấu.}
+\end{lt}
+
+\subsubsection{Kết hợp quy tắc cộng và quy tắc nhân}
+\begin{itemize}
+\item Trong các ví dụ trước, chúng ta chỉ cần áp dụng một quy tắc đếm. Tuy nhiên, hầu hết các bài toán đếm trong thực tế sẽ phức tạp hơn và thường phải áp dụng cả hai quy tắc.
+\end{itemize}
+
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 64).} Để tổ chức bữa tiệc, người ta chọn thực đơn gồm một món khai vị, một món chính và một món tráng miệng. Nhà hàng đưa ra danh sách: khai vị có 2 loại súp và 3 loại sa lát; món chính có 4 loại thịt, 3 loại cá và 3 loại tôm; tráng miệng có 5 loại kem và 3 loại bánh. Hỏi có thể thiết kế bao nhiêu thực đơn khác nhau?
+\par \textit{Giải.} Để chọn thực đơn, ta chia thành 3 công đoạn chọn món. (Xem sơ đồ SGK trang 64: Chọn món khai vị $\to$ Chọn món chính $\to$ Chọn món tráng miệng.)
+
+Công đoạn 1, chọn món khai vị: vì có hai phương án là súp hoặc sa lát nên ta áp dụng quy tắc cộng. Số cách chọn là: $2+3=5$ (cách).
+
+Công đoạn 2, chọn món chính: tương tự, ta có số cách chọn là: $4+3+3=10$ (cách).
+
+Công đoạn 3, chọn món tráng miệng: tương tự, ta có số cách chọn là: $5+3=8$ (cách).
+
+Tổng kết, theo quy tắc nhân, số cách chọn thực đơn là: $5\cdot10\cdot8=400$ (cách).
+\end{vidumau}
+
+\begin{chuy}
+Chú ý. Quy tắc cộng được áp dụng khi công việc được chia thành các phương án phân biệt (thực hiện một trong các phương án để hoàn thành công việc).
+
+Quy tắc nhân được áp dụng khi công việc có nhiều công đoạn nối tiếp nhau (phải thực hiện tất cả các công đoạn để hoàn thành công việc).
+\end{chuy}
+
+\begin{lt}
+\textit{Luyện tập 3 (trang 64).} Từ các chữ số 0, 1, 2, 3 có thể lập được bao nhiêu số thoả mãn:
+\begin{enumerate}[a)]
+\item Là số tự nhiên có ba chữ số khác nhau?
+\item Là số tự nhiên chẵn có ba chữ số khác nhau?
+\end{enumerate}
+\par
+\loigiai{Gọi số cần lập là $\overline{abc}$ với $a$, $b$, $c$ đôi một khác nhau, lấy từ các chữ số 0, 1, 2, 3 và $a\ne0$.
+\begin{enumerate}[a)]
+\item Chọn $a$: 3 cách (1, 2 hoặc 3); chọn $b$: 3 cách (khác $a$); chọn $c$: 2 cách (khác $a$ và $b$). Theo quy tắc nhân, có $3\cdot3\cdot2=18$ số.
+\item Số chẵn nên $c=0$ hoặc $c=2$.
+\begin{itemize}
+\item Trường hợp $c=0$: chọn $a$ có 3 cách, chọn $b$ có 2 cách, nên có $3\cdot2=6$ số.
+\item Trường hợp $c=2$: chọn $a$ có 2 cách (1 hoặc 3), chọn $b$ có 2 cách, nên có $2\cdot2=4$ số.
+\end{itemize}
+Theo quy tắc cộng, có $6+4=10$ số.
+\end{enumerate}
+}
+\end{lt}
+
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 64).} Trở lại \textit{tình huống mở đầu}, ta thấy có hai trường hợp: độ dài của mật khẩu là 2 hoặc 3 kí tự.
+\begin{itemize}
+\item Trường hợp 1: độ dài mật khẩu là 2 kí tự. Chọn từng kí tự và áp dụng quy tắc nhân.
+
+Kí tự đầu tiên có 26 cách chọn trong các chữ cái in thường tiếng Anh.
+
+Kí tự thứ hai có 10 cách chọn trong các chữ số từ 0 đến 9.
+
+Vậy, theo quy tắc nhân, ta có $26\cdot10=260$ cách chọn mật khẩu trong trường hợp 1.
+\item Trường hợp 2: độ dài mật khẩu là 3 kí tự.
+
+Tương tự như trường hợp 1, ta có $26\cdot10^2=2\,600$ cách chọn mật khẩu.
+
+Vì có hai trường hợp rời nhau, mật khẩu có thể rơi vào một trong hai trường hợp, nên ta áp dụng quy tắc cộng. Tổng số mật khẩu có thể là $260+2\,600=2\,860$.
+\end{itemize}
+\end{vidumau}
+
+\begin{hoatdong}{Vận dụng trang 65}
+Khối lớp 10 của một trường trung học phổ thông có ba lớp 10A, 10B, 10C. Lớp 10A có 30 bạn, lớp 10B có 35 bạn, lớp 10C có 32 bạn. Nhà trường muốn chọn 4 bạn để thành lập đội cờ đỏ của khối sao cho có đủ đại diện của các lớp. Hỏi có bao nhiêu cách lựa chọn?
+\par
+\loigiai{Chọn 4 bạn có đủ đại diện của ba lớp thì có đúng một lớp có 2 bạn, hai lớp còn lại mỗi lớp 1 bạn.
+
+Số cách chọn 2 bạn (không kể thứ tự) từ một lớp có $n$ bạn: chọn lần lượt có $n(n-1)$ cách, mỗi cặp được đếm 2 lần, nên có $\dfrac{n(n-1)}{2}$ cách. Do đó lớp 10A có $\dfrac{30\cdot29}{2}=435$ cách, lớp 10B có $\dfrac{35\cdot34}{2}=595$ cách, lớp 10C có $\dfrac{32\cdot31}{2}=496$ cách.
+\begin{itemize}
+\item Lớp 10A có 2 bạn: $435\cdot35\cdot32=487\,200$ cách.
+\item Lớp 10B có 2 bạn: $595\cdot30\cdot32=571\,200$ cách.
+\item Lớp 10C có 2 bạn: $496\cdot30\cdot35=520\,800$ cách.
+\end{itemize}
+Theo quy tắc cộng, số cách lựa chọn là $487\,200+571\,200+520\,800=1\,579\,200$ (cách).}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
+
 \subsubsection{Quy tắc cộng}
 \begin{kienthuc}
 	Giả sử một công việc có thể được thực hiện theo phương án $A$ hoặc phương án $B$. Phương án $A$ có $m$ cách thực hiện, phương án $B$ có $n$ cách thực hiện không trùng với bất kỳ cách nào của phương án $A$. Khi đó, công việc có thể thực hiện theo $m+n$ cách.
@@ -14,7 +263,6 @@
 	Có thể mở rộng cho nhiều phương án.
 \end{chuy}
 
-	
 \subsubsection{Quy tắc nhân}
 \begin{kienthuc}
 	Giả sử một công việc được chia thành hai công đoạn. Công đoạn thức nhất có $m$ cách thực hiện và ứng với mỗi cách thực hiện đó có $n$ cách thực hiện công đoạn thứ hai. Khi đó, công việc có thể thực hiện theo $m \cdot n$ cách.

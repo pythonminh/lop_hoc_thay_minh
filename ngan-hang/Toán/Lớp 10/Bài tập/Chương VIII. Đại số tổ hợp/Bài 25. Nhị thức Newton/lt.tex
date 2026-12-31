@@ -4,6 +4,156 @@
 % Bài: Bài 25. Nhị thức Newton
 % Loại: Lý thuyết
 % Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C8B3-Nhithucnewton.tex của thầy Minh
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
+
+\subsection{Lý thuyết theo SGK}
+
+\begin{hoatdong}{Khởi động}
+Ở lớp 8, khi học về hằng đẳng thức, ta đã biết \textit{khai triển}:
+\[(a+b)^2=a^2+2ab+b^2;\]
+\[(a+b)^3=a^3+3a^2b+3ab^2+b^3.\]
+Quan sát các đơn thức ở vế phải của các đẳng thức trên, hãy nhận xét về quy luật số mũ của $a$ và $b$. Có thể tìm được cách tính các hệ số của đơn thức trong khai triển $(a+b)^n$ khi $n\in\{4;5\}$ không?
+\par
+\loigiai{Trong mỗi khai triển $(a+b)^n$ ($n=2$, $n=3$), số mũ của $a$ giảm dần từ $n$ về $0$, số mũ của $b$ tăng dần từ $0$ đến $n$, và tổng số mũ của $a$ và $b$ trong mỗi đơn thức luôn bằng $n$. Có thể tìm được: hệ số của đơn thức $a^{n-k}b^k$ bằng số tổ hợp $C_n^k$, nên
+\[(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4,\]
+\[(a+b)^5=a^5+5a^4b+10a^3b^2+10a^2b^3+5ab^4+b^5.\]}
+\end{hoatdong}
+
+\begin{hoatdong}{Hoạt động 1 trang 72}
+Hãy xây dựng sơ đồ hình cây của tích hai \textit{nhị thức} $(a+b)\cdot(c+d)$ như sau:
+\begin{itemize}
+\item Từ một điểm gốc, kẻ các mũi tên, mỗi mũi tên tương ứng với một đơn thức (gọi là nhãn của mũi tên) của nhị thức thứ nhất (H.8.6);
+\item Từ ngọn của mỗi mũi tên đã xây dựng, kẻ các mũi tên, mỗi mũi tên tương ứng với một đơn thức của nhị thức thứ hai;
+\item Tại ngọn của các mũi tên xây dựng tại bước sau cùng, ghi lại tích của các nhãn của các mũi tên đi từ điểm gốc đến đầu mút đó.
+\end{itemize}
+Hãy lấy tổng của các tích nhận được và so sánh kết quả với khai triển của tích $(a+b)\cdot(c+d)$. (Xem Hình 8.6 SGK)
+\par
+\loigiai{Các tích nhận được ở ngọn các mũi tên là $a\cdot c$, $a\cdot d$, $b\cdot c$, $b\cdot d$. Tổng của chúng là $ac+ad+bc+bd$, đúng bằng khai triển của tích $(a+b)\cdot(c+d)=ac+ad+bc+bd$.}
+\end{hoatdong}
+
+\begin{hoatdong}{Hoạt động 2 trang 72}
+Hãy cho biết các đơn thức còn thiếu (\ldots) trong sơ đồ hình cây (H.8.7) của tích $(a+b)\cdot(a+b)\cdot(a+b)$.
+
+Có bao nhiêu tích nhận được lần lượt bằng $a^3$, $a^2b$, $ab^2$, $b^3$?
+
+Hãy so sánh chúng với các hệ số nhận được khi khai triển $(a+b)^3$. (Xem Hình 8.7 SGK)
+\par
+\loigiai{Ở tầng mũi tên cuối, mỗi điểm đều có hai mũi tên mang nhãn $a$ và $b$. Các tích ở ngọn, theo thứ tự từ trái sang phải, là
+\[a^3,\ a^2b,\ a^2b,\ ab^2,\ a^2b,\ ab^2,\ ab^2,\ b^3.\]
+Có 1 tích bằng $a^3$, 3 tích bằng $a^2b$, 3 tích bằng $ab^2$ và 1 tích bằng $b^3$. Các số $1$, $3$, $3$, $1$ đúng bằng các hệ số trong khai triển $(a+b)^3=a^3+3a^2b+3ab^2+b^3$.}
+\end{hoatdong}
+
+\begin{nhanxet}
+Các tích nhận được từ sơ đồ hình cây của một tích các đa thức giống như cách lấy ra một đơn thức từ mỗi đa thức rồi nhân lại với nhau. Hơn nữa, tổng của chúng cho ta khai triển của tích các đa thức đã cho.
+
+Chẳng hạn, trong sơ đồ hình cây (H.8.8) của $(a+b)\cdot(c+d)$ thì các tích nhận được là $a\cdot c$, $a\cdot d$, $b\cdot c$, $b\cdot d$ cũng chính là các tích nhận được khi ta lấy một hạng tử của nhị thức thứ nhất (là $a$ hoặc $b$) nhân với một hạng tử của nhị thức thứ hai (là $c$ hoặc $d$). Ta có
+\[(a+b)\cdot(c+d)=a\cdot c+a\cdot d+b\cdot c+b\cdot d.\]
+(Xem Hình 8.8 SGK)
+\end{nhanxet}
+
+\begin{hoatdong}{Hoạt động 3 trang 73}
+Hãy vẽ sơ đồ hình cây của khai triển $(a+b)^4$ được mô tả như Hình 8.9. Sau khi khai triển, ta thu được một tổng gồm $2^4$ (theo quy tắc nhân) đơn thức có dạng $x\cdot y\cdot z\cdot t$, trong đó mỗi $x$, $y$, $z$, $t$ là $a$ hoặc $b$. Chẳng hạn, nếu $x$, $y$, $t$ là $a$, còn $z$ là $b$ thì ta có đơn thức $a\cdot a\cdot b\cdot a$, thu gọn là $a^3b$. Để có đơn thức này, thì trong 4 nhân tử $x$, $y$, $z$, $t$ có 1 nhân tử là $b$, 3 nhân tử còn lại là $a$. Khi đó số đơn thức đồng dạng với $a^3b$ trong tổng là $C_4^1$. (Xem Hình 8.9 SGK)
+
+Lập luận tương tự trên, dùng kiến thức về tổ hợp, hãy cho biết trong tổng nêu trên, có bao nhiêu đơn thức đồng dạng với mỗi đơn thức thu gọn sau:
+\begin{itemize}
+\item $a^4$;
+\item $a^3b$;
+\item $a^2b^2$;
+\item $ab^3$;
+\item $b^4$?
+\end{itemize}
+\par
+\loigiai{Số đơn thức đồng dạng với $a^{4-k}b^k$ bằng số cách chọn $k$ nhân tử là $b$ trong 4 nhân tử, tức là $C_4^k$. Do đó:
+\begin{itemize}
+\item $a^4$: $C_4^0=1$ đơn thức;
+\item $a^3b$: $C_4^1=4$ đơn thức;
+\item $a^2b^2$: $C_4^2=6$ đơn thức;
+\item $ab^3$: $C_4^3=4$ đơn thức;
+\item $b^4$: $C_4^4=1$ đơn thức.
+\end{itemize}}
+\end{hoatdong}
+\begin{itemize}
+\item Từ HĐ3, sau khi rút gọn các đơn thức đồng dạng ta thu được:
+\end{itemize}
+\begin{dl}
+\[\begin{aligned}(a+b)^4&=C_4^0a^4+C_4^1a^3b+C_4^2a^2b^2+C_4^3ab^3+C_4^4b^4\\&=a^4+4a^3b+6a^2b^2+4ab^3+b^4.\end{aligned}\]
+\end{dl}
+\begin{chuy}
+Trong khai triển nhị thức Newton $(a+b)^4$, các đơn thức có bậc là 4.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 73).} Khai triển $(2x+1)^4$.
+\par \textit{Giải.} Thay $a=2x$ và $b=1$ trong công thức khai triển của $(a+b)^4$, ta được:
+\[\begin{aligned}(2x+1)^4&=(2x)^4+4\cdot(2x)^3\cdot 1+6\cdot(2x)^2\cdot 1^2+4\cdot(2x)\cdot 1^3+1^4\\&=16x^4+32x^3+24x^2+8x+1.\end{aligned}\]
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 73).} Khai triển $(x-2)^4$.
+\par
+\loigiai{Thay $a=x$, $b=-2$ trong công thức khai triển của $(a+b)^4$, ta được
+\[\begin{aligned}(x-2)^4&=x^4+4\cdot x^3\cdot(-2)+6\cdot x^2\cdot(-2)^2+4\cdot x\cdot(-2)^3+(-2)^4\\&=x^4-8x^3+24x^2-32x+16.\end{aligned}\]}
+\end{lt}
+
+\begin{hoatdong}{Hoạt động 4 trang 74}
+Tương tự như HĐ3, sau khi khai triển $(a+b)^5$, ta thu được một tổng gồm $2^5$ đơn thức có dạng $x\cdot y\cdot z\cdot t\cdot u$, trong đó mỗi kí hiệu $x$, $y$, $z$, $t$, $u$ là $a$ hoặc $b$. Chẳng hạn, nếu $x$, $z$ là $a$, còn $y$, $t$, $u$ là $b$ thì ta có đơn thức $a\cdot b\cdot a\cdot b\cdot b$, thu gọn là $a^2b^3$. Để có đơn thức này, thì trong 5 nhân tử $x$, $y$, $z$, $t$, $u$ có 3 nhân tử là $b$, 2 nhân tử còn lại là $a$. Khi đó số đơn thức đồng dạng với $a^2b^3$ trong tổng là $C_5^3$.
+
+Lập luận tương tự như trên, dùng kiến thức về tổ hợp, hãy cho biết, trong tổng nhận được nêu trên có bao nhiêu đơn thức đồng dạng với mỗi đơn thức thu gọn sau:
+\begin{itemize}
+\item $a^5$;
+\item $a^4b$;
+\item $a^3b^2$;
+\item $a^2b^3$;
+\item $ab^4$;
+\item $b^5$?
+\end{itemize}
+\par
+\loigiai{Số đơn thức đồng dạng với $a^{5-k}b^k$ bằng số cách chọn $k$ nhân tử là $b$ trong 5 nhân tử, tức là $C_5^k$. Do đó:
+\begin{itemize}
+\item $a^5$: $C_5^0=1$ đơn thức;
+\item $a^4b$: $C_5^1=5$ đơn thức;
+\item $a^3b^2$: $C_5^2=10$ đơn thức;
+\item $a^2b^3$: $C_5^3=10$ đơn thức;
+\item $ab^4$: $C_5^4=5$ đơn thức;
+\item $b^5$: $C_5^5=1$ đơn thức.
+\end{itemize}}
+\end{hoatdong}
+\begin{itemize}
+\item Từ HĐ4, sau khi rút gọn các đơn thức đồng dạng ta thu được:
+\end{itemize}
+\begin{dl}
+\[\begin{aligned}(a+b)^5&=C_5^0a^5+C_5^1a^4b+C_5^2a^3b^2+C_5^3a^2b^3+C_5^4ab^4+C_5^5b^5\\&=a^5+5a^4b+10a^3b^2+10a^2b^3+5ab^4+b^5.\end{aligned}\]
+\end{dl}
+\begin{chuy}
+Trong khai triển nhị thức Newton $(a+b)^5$, các đơn thức có bậc là 5.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 74).} Khai triển $(x+3)^5$.
+\par \textit{Giải.} Thay $a=x$ và $b=3$ trong công thức khai triển của $(a+b)^5$, ta được:
+\[\begin{aligned}(x+3)^5&=x^5+5\cdot x^4\cdot 3+10\cdot x^3\cdot 3^2+10\cdot x^2\cdot 3^3+5\cdot x\cdot 3^4+3^5\\&=x^5+15x^4+90x^3+270x^2+405x+243.\end{aligned}\]
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 74).} Khai triển $(3x-2)^5$.
+\par
+\loigiai{Thay $a=3x$, $b=-2$ trong công thức khai triển của $(a+b)^5$, ta được
+\[\begin{aligned}(3x-2)^5&=(3x)^5+5\cdot(3x)^4\cdot(-2)+10\cdot(3x)^3\cdot(-2)^2+10\cdot(3x)^2\cdot(-2)^3+5\cdot(3x)\cdot(-2)^4+(-2)^5\\&=243x^5-810x^4+1\,080x^3-720x^2+240x-32.\end{aligned}\]}
+\end{lt}
+\begin{nhanxet}
+Các công thức khai triển $(a+b)^n$ với $n\in\{4;5\}$, là một công cụ hiệu quả để tính chính xác hoặc xấp xỉ một số đại lượng mà không cần dùng máy tính.
+\end{nhanxet}
+\begin{hoatdong}{Vận dụng trang 74}
+\begin{enumerate}[a)]
+\item Dùng hai số hạng đầu tiên trong khai triển của $(1+0{,}05)^4$ để tính giá trị gần đúng của $1{,}05^4$.
+\item Dùng máy tính cầm tay tính giá trị của $1{,}05^4$ và tính sai số tuyệt đối của giá trị gần đúng nhận được ở câu a.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $(1+0{,}05)^4=1+4\cdot 0{,}05+6\cdot 0{,}05^2+4\cdot 0{,}05^3+0{,}05^4$. Lấy hai số hạng đầu: $1{,}05^4\approx 1+4\cdot 0{,}05=1{,}2$.
+\item Máy tính cho $1{,}05^4=1{,}21550625$. Sai số tuyệt đối là $|1{,}21550625-1{,}2|=0{,}01550625$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \begin{vidumau}
 \textbf{Ví dụ 1.} \noindent
@@ -199,6 +349,23 @@ Khách hàng có thể chọn $0$, $1$, $2$, $3$ hoặc $4$ vé số. Mỗi các
 		Do đó, số cách chọn bằng số tập con của tập hợp gồm $4$ phần tử.\\
 		Vậy số cách chọn là $2^4=16$.
 \end{vidumau}
+
+\begin{emcobiet}
+Trong di truyền học quần thể, nguyên lí Hardy – Weinberg đưa ra công thức toán học tính tần số của các kiểu gen trong một quần thể (thoả mãn một số điều kiện) ở các thế hệ. Trong trường hợp ở mỗi vị trí trên nhiễm sắc thể chỉ có hai alen (là một trạng thái cụ thể của một gen) $A$ và $B$ với các tần số khởi đầu lần lượt là $p$ và $q$ ($p+q=1$, tức là 100\%), công thức của Hardy – Weinberg là tương ứng với khai triển nhị thức Newton. Chẳng hạn:
+\begin{itemize}
+\item Tần số các kiểu gen $AA$, $AB$, $BB$ tương ứng là $p^2$, $2pq$, $q^2$
+
+(ứng với quy tắc kết hợp $(pA+qB)\times(pA+qB)=(pA+qB)^2=p^2AA+2pqAB+q^2BB$);
+\item Tần số các kiểu gen $AAA$, $AAB$, $ABB$, $BBB$ tương ứng là $p^3$, $3p^2q$, $3pq^2$, $q^3$
+
+(ứng với $(pA+qB)^3=p^3AAA+3p^2qAAB+3pq^2ABB+q^3BBB$);
+\item Tần số các kiểu gen $AAAA$, $AAAB$, $ABBB$, $BBBB$ tương ứng là
+\[p^4,\ 4p^3q,\ 6p^2q^2,\ 4pq^3,\ q^4\]
+(ứng với $(pA+qB)^4=C_4^0p^4AAAA+C_4^1p^3qAAAB+C_4^2p^2q^2AABB+C_4^3pq^3ABBB+C_4^4q^4BBBB$);
+\item Tổng quát, ta có tần số kiểu gen gồm $i$ alen $A$ và $j$ alen $B$ là $C_{i+j}^jp^iq^j$.
+\end{itemize}
+(Theo \textit{Sinh học 12, Nhà xuất bản Giáo dục Việt Nam, 2017})
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}

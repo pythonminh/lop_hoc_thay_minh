@@ -4,8 +4,235 @@
 % Bài: Bài 24. Hoán vị, chỉnh hợp và tổ hợp
 % Loại: Lý thuyết
 % Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C8B2-Hoanvichinhhoptohop.tex của thầy Minh
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
+
+\subsection{Lý thuyết theo SGK}
+
+\begin{hoatdong}{Khởi động}
+Danh sách các cầu thủ của Đội tuyển bóng đá quốc gia tham dự một trận đấu quốc tế có 23 cầu thủ gồm 3 thủ môn, 7 hậu vệ, 8 tiền vệ và 5 tiền đạo. Huấn luyện viên rất bí mật, không cho ai biết đội hình (danh sách 11 cầu thủ) sẽ ra sân. Trong cuộc họp báo, ông chỉ tiết lộ đội sẽ đá theo sơ đồ $3-4-3$ (nghĩa là 3 hậu vệ, 4 tiền vệ, 3 tiền đạo và 1 thủ môn). Đối thủ đã có danh sách 23 cầu thủ (tên và vị trí của từng cầu thủ) và rất muốn dự đoán đội hình, họ xét hết các khả năng có thể xảy ra. Hỏi nếu đối thủ đã dự đoán được trước vị trí thủ môn thì họ sẽ phải xét bao nhiêu đội hình có thể? (Xem hình SGK trang 66)
+\par
+\loigiai{Đã biết thủ môn, cần chọn 3 trong 7 hậu vệ, 4 trong 8 tiền vệ và 3 trong 5 tiền đạo. Theo quy tắc nhân, số đội hình có thể là $C_7^3\cdot C_8^4\cdot C_5^3=35\cdot 70\cdot 10=24\,500$ (xem Ví dụ 5).}
+\end{hoatdong}
+
+\subsubsection{Hoán vị}
+\begin{hoatdong}{Hoạt động 1 trang 66}
+Một nhóm gồm bốn bạn Hà, Mai, Nam, Đạt xếp thành một hàng, từ trái sang phải, để tham gia một cuộc phỏng vấn. (Xem hình SGK trang 66)
+\begin{enumerate}[a)]
+\item Hãy liệt kê ba cách sắp xếp bốn bạn trên theo thứ tự.
+\item Có bao nhiêu cách sắp xếp thứ tự bốn bạn trên để tham gia phỏng vấn?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Chẳng hạn: Hà, Mai, Nam, Đạt; Hà, Mai, Đạt, Nam; Hà, Nam, Mai, Đạt.
+\item Vị trí thứ nhất có 4 cách chọn, vị trí thứ hai có 3 cách, vị trí thứ ba có 2 cách, vị trí cuối có 1 cách. Theo quy tắc nhân, có $4\cdot 3\cdot 2\cdot 1=24$ cách sắp xếp.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{nhanxet}
+Mỗi cách sắp xếp thứ tự của bốn bạn tham gia phỏng vấn ở HĐ1 được gọi là một \textit{hoán vị} của tập hợp gồm bốn bạn này. Số các hoán vị của bốn bạn ở HĐ1 là $4\cdot 3\cdot 2\cdot 1$.
+\end{nhanxet}
+\begin{itemize}
+\item Tổng quát ta có
+\end{itemize}
+\begin{dl}
+Một \textit{hoán vị} của một tập hợp có $n$ phần tử là một cách sắp xếp có thứ tự $n$ phần tử đó (với $n$ là một số tự nhiên, $n\ge 1$).
+
+Số các hoán vị của tập hợp có $n$ phần tử, kí hiệu là $P_n$, được tính bằng công thức
+\[P_n=n\cdot(n-1)\cdot(n-2)\,\cdots\,2\cdot 1.\]
+\end{dl}
+\begin{chuy}
+Chú ý. Kí hiệu $n\cdot(n-1)\cdot(n-2)\,\cdots\,2\cdot 1$ là $n!$ (đọc là $n$ giai thừa), ta có: $P_n=n!$. Chẳng hạn $P_3=3!=3\cdot 2\cdot 1=6$.
+
+Quy ước $0!=1$.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 67).} Từ các chữ số 6, 7, 8 và 9 có thể lập được bao nhiêu số có bốn chữ số khác nhau?
+\par \textit{Giải.} Mỗi cách sắp xếp bốn chữ số đã cho để lập thành một số có bốn chữ số khác nhau là một hoán vị của bốn chữ số đó.
+
+Vậy số các số có bốn chữ số khác nhau có thể lập được là $P_4=4!=24$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 67).} Trong một cuộc thi điền kinh gồm 6 vận động viên chạy trên 6 đường chạy. Hỏi có bao nhiêu cách xếp các vận động viên vào các đường chạy đó?
+\par
+\loigiai{Mỗi cách xếp 6 vận động viên vào 6 đường chạy là một hoán vị của 6 vận động viên. Số cách xếp là $P_6=6!=720$.}
+\end{lt}
+
+\subsubsection{Chỉnh hợp}
+\begin{hoatdong}{Hoạt động 2 trang 67}
+Trong lớp 10T có bốn bạn Tuấn, Hương, Việt, Dung đủ tiêu chuẩn tham gia cuộc thi hùng biện của trường.
+\begin{enumerate}[a)]
+\item Giáo viên cần chọn ra hai bạn phụ trách nhóm trên. Hỏi có bao nhiêu cách chọn hai bạn từ bốn bạn nêu trên?
+\item Có bao nhiêu cách chọn hai bạn, trong đó một bạn làm nhóm trưởng, một bạn làm nhóm phó?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Các cách chọn là: Tuấn – Hương, Tuấn – Việt, Tuấn – Dung, Hương – Việt, Hương – Dung, Việt – Dung. Vậy có 6 cách chọn.
+\item Chọn nhóm trưởng có 4 cách, sau đó chọn nhóm phó trong ba bạn còn lại có 3 cách. Theo quy tắc nhân, có $4\cdot 3=12$ cách chọn.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{nhanxet}
+Trong HĐ2b, mỗi cách sắp xếp hai bạn từ bốn bạn làm nhóm trưởng, nhóm phó được gọi là một \textit{chỉnh hợp} chập 2 của 4. Để tính số các chỉnh hợp ta dùng quy tắc nhân. Tổng quát ta có:
+\end{nhanxet}
+\begin{dl}
+Một \textit{chỉnh hợp chập $k$ của $n$} là một cách sắp xếp có thứ tự $k$ phần tử từ một tập hợp $n$ phần tử (với $k$, $n$ là các số tự nhiên, $1\le k\le n$).
+
+Số các chỉnh hợp chập $k$ của $n$, kí hiệu là $A_n^k$, được tính bằng công thức
+\[A_n^k=n\cdot(n-1)\cdots(n-k+1)\ \text{hay}\ A_n^k=\dfrac{n!}{(n-k)!}\ (1\le k\le n).\]
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 67).} Một lớp có 30 học sinh, giáo viên cần chọn lần lượt 4 học sinh trồng bốn cây khác nhau để tham gia lễ phát động Tết trồng cây của trường. Hỏi giáo viên có bao nhiêu cách chọn?
+\par \textit{Giải.} Mỗi cách chọn lần lượt 4 trong 30 học sinh để trồng bốn cây khác nhau là một chỉnh hợp chập 4 của 30.
+
+Vậy số cách chọn là $A_{30}^4=657\,720$.
+\end{vidumau}
+\begin{chuy}
+Chú ý.
+\begin{itemize}
+\item Hoán vị sắp xếp tất cả các phần tử của tập hợp, còn chỉnh hợp chọn ra một số phần tử và sắp xếp chúng.
+\item Mỗi hoán vị của $n$ phần tử cũng chính là một chỉnh hợp chập $n$ của $n$ phần tử đó. Vì vậy $P_n=A_n^n$.
+\end{itemize}
+\end{chuy}
+\begin{lt}
+\textit{Luyện tập 2 (trang 68).} Trong một giải đua ngựa gồm 12 con ngựa, người ta chỉ quan tâm đến 3 con ngựa: con nhanh nhất, nhanh nhì và nhanh thứ ba. Hỏi có bao nhiêu kết quả có thể xảy ra?
+\par
+\loigiai{Mỗi kết quả là một cách chọn có thứ tự 3 con ngựa (nhất, nhì, ba) từ 12 con, tức là một chỉnh hợp chập 3 của 12. Số kết quả có thể xảy ra là $A_{12}^3=12\cdot 11\cdot 10=1\,320$.}
+\end{lt}
+
+\subsubsection{Tổ hợp}
+\begin{hoatdong}{Hoạt động 3 trang 68}
+Trở lại HĐ2.
+\begin{enumerate}[a)]
+\item Hãy cho biết sự khác biệt khi chọn ra hai bạn ở câu HĐ2a và HĐ2b.
+\item Từ kết quả tính được ở câu HĐ2b (áp dụng chỉnh hợp), hãy chỉ ra cách tính kết quả ở câu HĐ2a.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Ở HĐ2a chỉ chọn ra hai bạn, không phân biệt thứ tự (vai trò hai bạn như nhau); ở HĐ2b chọn hai bạn và sắp xếp thứ tự (một bạn làm nhóm trưởng, một bạn làm nhóm phó).
+\item Mỗi cách chọn hai bạn ở HĐ2a ứng với $2!=2$ cách phân công nhóm trưởng, nhóm phó ở HĐ2b. Do đó số cách chọn ở HĐ2a là $\dfrac{A_4^2}{2!}=\dfrac{12}{2}=6$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{nhanxet}
+Mỗi cách chọn ra 2 bạn từ 4 bạn ở HĐ2a được gọi là một \textit{tổ hợp} chập 2 của 4. Vì không cần sắp xếp thứ tự hai bạn được chọn nên số cách chọn sẽ giảm đi $2!$ lần so với việc chọn ra hai bạn có sắp xếp thứ tự (ở câu HĐ2b).
+\end{nhanxet}
+\begin{itemize}
+\item Tổng quát ta có:
+\end{itemize}
+\begin{dl}
+Một \textit{tổ hợp chập $k$ của $n$} là một cách chọn $k$ phần tử từ một tập hợp $n$ phần tử (với $k$, $n$ là các số tự nhiên, $0\le k\le n$).
+
+Số các tổ hợp chập $k$ của $n$, kí hiệu là $C_n^k$, được tính bằng công thức
+\[C_n^k=\dfrac{n!}{(n-k)!\,k!}\ (0\le k\le n).\]
+\end{dl}
+\begin{chuy}
+Chú ý.
+\begin{itemize}
+\item $C_n^k=\dfrac{A_n^k}{k!}$.
+\item Chỉnh hợp và tổ hợp có điểm giống nhau là đều chọn một số phần tử trong một tập hợp, nhưng khác nhau ở chỗ, chỉnh hợp là chọn có xếp thứ tự, còn tổ hợp là chọn không xếp thứ tự.
+\end{itemize}
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 68).} Có 7 bạn học sinh muốn chơi cờ cá ngựa, nhưng mỗi ván chỉ có 4 người chơi. Hỏi có bao nhiêu cách chọn 4 bạn chơi cờ cá ngựa?
+\par \textit{Giải.} Mỗi cách chọn 4 bạn trong 7 bạn học sinh là một tổ hợp chập 4 của 7.
+
+Vậy số cách chọn 4 bạn chơi cờ cá ngựa là $C_7^4=\dfrac{7!}{4!\,3!}=35$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 3 (trang 69).} Trong ngân hàng đề kiểm tra cuối học kì II môn Vật lí có 20 câu lí thuyết và 40 câu bài tập. Người ta chọn ra 2 câu lí thuyết và 3 câu bài tập trong ngân hàng đề để tạo thành một đề thi. Hỏi có bao nhiêu cách lập đề thi gồm 5 câu hỏi theo cách chọn như trên?
+\par
+\loigiai{Chọn 2 trong 20 câu lí thuyết có $C_{20}^2=190$ cách; chọn 3 trong 40 câu bài tập có $C_{40}^3=9\,880$ cách. Theo quy tắc nhân, số cách lập đề thi là $190\cdot 9\,880=1\,877\,200$.}
+\end{lt}
+
+\subsubsection{Ứng dụng hoán vị, chỉnh hợp, tổ hợp vào các bài toán đếm}
+\begin{itemize}
+\item Các khái niệm hoán vị, chỉnh hợp và tổ hợp liên quan mật thiết với nhau và là những khái niệm cốt lõi của các phép đếm. Rất nhiều bài toán đếm liên quan đến việc lựa chọn, việc sắp xếp, vì vậy các công thức tính $P_n$, $A_n^k$, $C_n^k$ sẽ được dùng rất nhiều.
+\item Dưới đây ta xét một số ví dụ về các bài toán đếm.
+\end{itemize}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 69).} Một lần anh Hưng đến Hà Nội và dự định từ Hà Nội tham quan Đền Hùng, Ninh Bình, Hạ Long, Đường Lâm và Bát Tràng, mỗi ngày đi tham quan một địa điểm rồi lại về Hà Nội.
+\begin{enumerate}[a)]
+\item Hỏi anh Hưng có thể xếp được bao nhiêu lịch trình đi tham quan tất cả các địa điểm (ở đây lịch trình tính cả thứ tự tham quan).
+\item Anh Hưng có việc đột xuất phải về sớm, nên anh chỉ có 3 ngày để đi tham quan 3 địa điểm. Hỏi anh Hưng có bao nhiêu cách xếp lịch trình đi tham quan?
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Anh Hưng đi tham quan 5 địa điểm, mỗi cách xếp lịch trình là một cách chọn có thứ tự của 5 địa điểm trên. Vậy số cách xếp lịch trình chính bằng số các hoán vị của 5 địa điểm, và bằng
+\[P_5=5!=5\cdot 4\cdot 3\cdot 2\cdot 1=120\ (\text{cách}).\]
+\item Nếu anh Hưng chỉ có 3 ngày để đi tham quan 3 nơi, thì mỗi cách xếp lịch trình của anh chính là một cách chọn có thứ tự 3 địa điểm từ 5 địa điểm, tức là một chỉnh hợp chập 3 của 5.
+
+Vậy số cách xếp lịch trình đi tham quan trong trường hợp này là
+\[A_5^3=\dfrac{5!}{(5-3)!}=\dfrac{5!}{2!}=60\ (\text{cách}).\]
+\end{enumerate}
+\end{vidumau}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 69).} Giải bài toán trong \textit{tình huống mở đầu} về đội hình của Đội tuyển bóng đá quốc gia.
+\par \textit{Giải.} (Xem hình SGK trang 69) Vì mỗi đội hình gồm có 1 thủ môn, 3 hậu vệ, 4 tiền vệ và 3 tiền đạo và đã biết trước vị trí thủ môn, nên để chọn đội hình ta cần thực hiện 3 công đoạn:
+\begin{enumerate}[a)]
+\item Chọn hậu vệ là chọn 3 trong số 7 hậu vệ: có $C_7^3=35$ (cách).
+\item Chọn tiền vệ là chọn 4 trong số 8 tiền vệ: có $C_8^4=70$ (cách).
+\item Chọn tiền đạo là chọn 3 trong số 5 tiền đạo: có $C_5^3=10$ (cách).
+\end{enumerate}
+Vậy, theo quy tắc nhân, số các đội hình có thể có (khi đã biết vị trí thủ môn) là $35\cdot 70\cdot 10=24\,500$.
+\end{vidumau}
+\begin{hoatdong}{Vận dụng trang 70}
+Một câu lạc bộ có 20 học sinh.
+\begin{enumerate}[a)]
+\item Có bao nhiêu cách chọn 6 thành viên vào Ban quản lí?
+\item Có bao nhiêu cách chọn Trưởng ban, 1 Phó ban, 4 thành viên khác vào Ban quản lí?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Mỗi cách chọn 6 thành viên (không phân biệt vai trò) là một tổ hợp chập 6 của 20. Số cách chọn là $C_{20}^6=38\,760$.
+\item Chọn Trưởng ban có 20 cách, chọn Phó ban trong 19 bạn còn lại có 19 cách, chọn 4 thành viên khác trong 18 bạn còn lại có $C_{18}^4=3\,060$ cách. Theo quy tắc nhân, số cách chọn là $20\cdot 19\cdot 3\,060=1\,162\,800$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsubsection{Sử dụng máy tính cầm tay}
+\begin{itemize}
+\item Ta có thể dùng máy tính cầm tay để tính số các hoán vị, chỉnh hợp và tổ hợp.
+\end{itemize}
+\paragraph{Hoán vị}
+\begin{itemize}
+\item Để tính $n!$, ta ấn phím theo trình tự sau:
+
+Ấn số $n$, ấn phím \fbox{SHIFT} \fbox{$x^{-1}$}, sau đó ấn phím \fbox{=}. Khi đó, kết quả sẽ hiển thị ở dòng kết quả.
+\item \textit{Ví dụ.} Tính $9!$.
+
+Ta ấn liên tiếp các phím như sau: \fbox{9} \fbox{SHIFT} \fbox{$x^{-1}$} \fbox{=}
+
+Dòng kết quả hiện ra $362\,880$.
+\end{itemize}
+\paragraph{Chỉnh hợp}
+\begin{itemize}
+\item Để tính $A_n^k$ ta ấn phím theo trình tự sau:
+
+Ấn số $n$, ấn phím \fbox{SHIFT} \fbox{$\times$}, ấn số $k$, sau đó ấn phím \fbox{=}. Khi đó, kết quả sẽ hiển thị ở dòng kết quả.
+\item \textit{Ví dụ.} Tính $A_{15}^2$.
+
+Ta ấn các phím theo trình tự sau: \fbox{1} \fbox{5} \fbox{SHIFT} \fbox{$\times$} \fbox{2} \fbox{=}
+
+Dòng kết quả hiện ra 210.
+\end{itemize}
+\paragraph{Tổ hợp}
+\begin{itemize}
+\item Để tính $C_n^k$ ta ấn phím theo trình tự sau:
+
+Ấn số $n$, ấn phím \fbox{SHIFT} \fbox{$\div$}, ấn số $k$, sau đó ấn phím \fbox{=}. Khi đó, kết quả sẽ hiển thị ở dòng kết quả.
+\item \textit{Ví dụ.} Tính $C_{20}^5$.
+
+Ta ấn các phím theo trình tự sau: \fbox{2} \fbox{0} \fbox{SHIFT} \fbox{$\div$} \fbox{5} \fbox{=}
+
+Dòng kết quả hiện ra $15\,504$.
+\end{itemize}
 
 \subsection{Hoán vị}
+
 \begin{kienthuc}
 	Cho tập hợp $A$ có $n$ phần tử $(n \geq 1)$.\\
 	Mỗi cách sắp xếp $n$ phần tử của $A$ theo một thứ tự gọi là một \textbf{\textit{hoán vị}} các phần tử đó (gọi tắt là hoán vị của $A$ hay của $n$ phần tử).\\
@@ -464,6 +691,15 @@ Với một số máy tính cầm tay, ta có thể tính toán nhanh số các 
 			
 		\end{enumerate}
 \end{vidumau}
+
+\begin{emcobiet}
+\begin{itemize}
+\item Có thể coi người đầu tiên đưa các bài toán tổ hợp vào châu Âu là Leonardo Fibonacci ở thành Pisa (thuộc nước Italia ngày nay) vào thế kỉ XIII. Trong cuốn sách \textit{Liber Abaci (Sách tính)}, ông đã giới thiệu dãy số Fibonacci: $F_0=0, F_1=1, F_2=1, F_3=2, F_4=3, F_5=5, \ldots$ Trong dãy số này, kể từ số hạng thứ ba trở đi, mỗi số hạng bằng tổng của hai số hạng đứng ngay trước nó, tức là $F_{n+1}=F_n+F_{n-1}$. Bằng các lập luận tổ hợp, có thể chứng minh được rằng tổng số các cách khác nhau để xếp được một hình chữ nhật có kích thước $1\times n$ từ hai loại gạch có kích thước $1\times 1$ và $1\times 2$ chính là $F_{n+1}$. Sử dụng tính chất này, ta có hằng đẳng thức
+\[F_{n+1}=\sum_{k+m=n}C_m^k,\]
+trong đó vế phải là tổng của tất cả các số $C_m^k$ với $k+m=n$. (Xem hình SGK trang 71: Fibonacci (1170 - 1250))
+\item Câu hỏi một ván cờ vua có thể có nhiều nhất bao nhiêu nước đi có vẻ rất phức tạp vì mỗi ván một vẻ. Vậy mà bằng các tính toán tổ hợp, người ta đã chứng minh rằng về lí thuyết, một ván cờ có tối đa $5\,950$ nước đi.
+\end{itemize}
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}
