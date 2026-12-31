@@ -4,8 +4,296 @@
 % Bài: Bài 22. Ba đường conic
 % Loại: Lý thuyết
 % Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C9B4-Baduongconictrongmatphangtoado.tex của thầy Minh
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
+
+\begin{hoatdong}{Khởi động}
+(Xem Hình 7.17 SGK) Trong thực tế, em có thể bắt gặp nhiều hình ảnh ứng với các đường elip (ellipse), hypebol (hyperbola), parabol (parabola), gọi chung là ba đường \textit{conic}. Được phát hiện và nghiên cứu từ thời Hy Lạp cổ đại, nhưng các ứng dụng phong phú và quan trọng của các đường conic chỉ được phát hiện trong những thế kỉ gần đây, khởi đầu là định luật nổi tiếng của Kepler (Johannes Kepler, 1571--1630) về quỹ đạo của các hành tinh trong hệ Mặt Trời. Để có thể tiếp tục câu chuyện thú vị này, ta cần tìm hiểu kĩ hơn, đặc biệt là tìm phương trình đại số mô tả các đường conic.
+\par
+\loigiai{Trong Hình 7.17: các tia nước phun (a) có dạng parabol, mặt bàn bida (b) có dạng elip, tháp giải nhiệt (c) có dạng hypebol. Trong bài này, ta tìm hiểu định nghĩa và phương trình chính tắc của ba đường conic đó.}
+\end{hoatdong}
+
+\subsubsection{Elip}
+\begin{hoatdong}{Hoạt động 1 trang 48}
+Đính hai đầu của một sợi dây không đàn hồi vào hai vị trí cố định $F_1$, $F_2$ trên một mặt bàn (độ dài sợi dây lớn hơn khoảng cách giữa hai điểm $F_1$, $F_2$). Kéo căng sợi dây tại một điểm $M$ bởi một đầu bút dạ (hoặc phấn). Di chuyển đầu bút dạ để nó vẽ trên mặt bàn một đường khép kín (H.7.18). (Xem Hình 7.18 SGK)
+\begin{enumerate}[a)]
+\item Đường vừa nhận được có liên hệ với hình ảnh nào ở Hình 7.17?
+\item Trong quá trình đầu bút di chuyển để vẽ nên đường nói trên, tổng các khoảng cách từ nó tới các vị trí $F_1$, $F_2$ có thay đổi không? Vì sao?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Đường vừa nhận được có hình dạng giống mặt bàn bida ở Hình 7.17b.
+\item Không thay đổi. Vì sợi dây không đàn hồi luôn được kéo căng nên $MF_1+MF_2$ luôn bằng độ dài sợi dây.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{dl}
+Cho hai điểm cố định và phân biệt $F_1$, $F_2$. Đặt $F_1F_2=2c>0$. Cho số thực $a$ lớn hơn $c$. Tập hợp các điểm $M$ sao cho $MF_1+MF_2=2a$ được gọi là \textit{đường elip} (hay elip). Hai điểm $F_1$, $F_2$ được gọi là hai \textit{tiêu điểm} và $F_1F_2=2c$ được gọi là \textit{tiêu cự} của elip đó.
+\end{dl}
+
+\begin{hoatdong}{Câu hỏi trang 49}
+Tại sao trong định nghĩa elip cần điều kiện $a>c$?
+\par
+\loigiai{Với mọi điểm $M$, ta có $MF_1+MF_2\ge F_1F_2$, tức là $2a\ge 2c$. Nếu $a<c$ thì không có điểm $M$ nào thoả mãn; nếu $a=c$ thì $MF_1+MF_2=F_1F_2$, tập hợp các điểm $M$ chỉ là đoạn thẳng $F_1F_2$. Vì vậy cần điều kiện $a>c$ để tập hợp các điểm $M$ là một đường cong (elip).}
+\end{hoatdong}
+
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 49).} Cho lục giác đều $ABCDEF$. Chứng minh rằng bốn điểm $B$, $C$, $E$, $F$ cùng thuộc một elip có hai tiêu điểm là $A$ và $D$. (Xem Hình 7.19 SGK)
+\par \textit{Giải.} Lục giác đều $ABCDEF$ có các cạnh bằng nhau và các góc đều có số đo là $120^\circ$ (H.7.19). Do đó, các tam giác $ABC$, $BCD$, $DEF$, $EFA$ bằng nhau (c.g.c). Suy ra $AC=BD=DF=AE$.
+Từ đó, ta có $BA+BD=CA+CD=EA+ED=FA+FD>AD$.
+Vậy $B$, $C$, $E$, $F$ cùng thuộc một elip có hai tiêu điểm là $A$ và $D$.
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 1 (trang 49).} Trên bàn bida hình elip có một lỗ thu bi tại một tiêu điểm (H.7.20). Nếu gậy chơi tác động đủ mạnh vào một bi đặt tại tiêu điểm còn lại của bàn, thì sau khi va vào thành bàn, bi sẽ bật lại và chạy về lỗ thu (bỏ qua các tác động phụ). Hỏi độ dài quãng đường bi lăn từ điểm xuất phát tới lỗ thu có phụ thuộc vào đường đi của bi hay không? Vì sao? (Xem Hình 7.20 SGK)
+\par
+\loigiai{Không phụ thuộc. Gọi $F_1$ là vị trí đặt bi, $F_2$ là lỗ thu và $M$ là điểm bi va vào thành bàn. Vì $M$ thuộc elip có hai tiêu điểm $F_1$, $F_2$ nên quãng đường bi lăn là $MF_1+MF_2=2a$, không đổi, với mọi đường đi của bi.}
+\end{lt}
+
+\begin{hoatdong}{Hoạt động 2 trang 49}
+Xét một elip $(E)$ với các kí hiệu như trong định nghĩa. Chọn hệ trục toạ độ $Oxy$ có gốc $O$ là trung điểm của $F_1F_2$, tia $Ox$ trùng tia $OF_2$ (H.7.21). (Xem Hình 7.21 SGK)
+\begin{enumerate}[a)]
+\item Nêu toạ độ của các tiêu điểm $F_1$, $F_2$.
+\item Giải thích vì sao điểm $M(x;y)$ thuộc elip khi và chỉ khi
+\[\sqrt{(x+c)^2+y^2}+\sqrt{(x-c)^2+y^2}=2a.\qquad(1)\]
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Vì $O$ là trung điểm của $F_1F_2$, $F_1F_2=2c$ và $F_2$ thuộc tia $Ox$ nên $F_1(-c;0)$, $F_2(c;0)$.
+\item Ta có $MF_1=\sqrt{(x+c)^2+y^2}$, $MF_2=\sqrt{(x-c)^2+y^2}$. Điểm $M$ thuộc elip khi và chỉ khi $MF_1+MF_2=2a$, tức là toạ độ của $M$ thoả mãn (1).
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{chuy}
+Chú ý. Người ta có thể biến đổi (1) về dạng $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$, với $b=\sqrt{a^2-c^2}$.
+\end{chuy}
+
+\begin{dl}
+Trong mặt phẳng toạ độ $Oxy$, elip có hai tiêu điểm thuộc trục hoành sao cho $O$ là trung điểm của đoạn nối hai tiêu điểm đó, thì có phương trình
+\[\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1,\ \text{với } a>b>0.\qquad(2)\]
+Ngược lại, mỗi phương trình có dạng (2), với $a>b>0$, đều là phương trình của elip có hai tiêu điểm $F_1\left(-\sqrt{a^2-b^2};0\right)$, $F_2\left(\sqrt{a^2-b^2};0\right)$, tiêu cự $2c=2\sqrt{a^2-b^2}$ và tổng các khoảng cách từ mỗi điểm thuộc elip đó tới hai tiêu điểm bằng $2a$.
+
+Phương trình (2) được gọi là \textit{phương trình chính tắc của elip} tương ứng.
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 50).} Cho elip có phương trình chính tắc $\dfrac{x^2}{25}+\dfrac{y^2}{16}=1$. Tìm các tiêu điểm và tiêu cự của elip. Tính tổng các khoảng cách từ mỗi điểm trên elip tới hai tiêu điểm.
+\par \textit{Giải.} Ta có: $a^2=25$, $b^2=16$. Do đó $c=\sqrt{a^2-b^2}=3$. Vậy elip có hai tiêu điểm là $F_1(-3;0)$; $F_2(3;0)$ và tiêu cự là $F_1F_2=2c=6$. Ta có $a=\sqrt{25}=5$, nên tổng các khoảng cách từ mỗi điểm trên elip tới hai tiêu điểm bằng $2a=10$.
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 2 (trang 50).} Cho elip có phương trình chính tắc $\dfrac{x^2}{100}+\dfrac{y^2}{64}=1$. Tìm các tiêu điểm và tiêu cự của elip.
+\par
+\loigiai{Ta có $a^2=100$, $b^2=64$, nên $c=\sqrt{a^2-b^2}=\sqrt{36}=6$. Vậy elip có hai tiêu điểm $F_1(-6;0)$, $F_2(6;0)$ và tiêu cự $F_1F_2=2c=12$.}
+\end{lt}
+
+\begin{hoatdong}{Vận dụng trang 50}
+\textit{Vận dụng 1.} Trong bản vẽ thiết kế, vòm của ô thoáng trong Hình 7.22 là nửa nằm phía trên trục hoành của elip có phương trình
+\[\dfrac{x^2}{16}+\dfrac{y^2}{4}=1.\]
+Biết rằng $1$ đơn vị trên mặt phẳng toạ độ của bản vẽ thiết kế ứng với $30$ cm trên thực tế. Tính chiều cao $h$ của ô thoáng tại điểm cách điểm chính giữa của đế ô thoáng $75$ cm. (Xem Hình 7.22 SGK)
+\par
+\loigiai{Điểm chính giữa của đế ô thoáng là gốc $O$. Khoảng cách $75$ cm ứng với $\dfrac{75}{30}=2{,}5$ đơn vị. Điểm trên vòm có hoành độ $x=2{,}5$ và tung độ $y>0$ thoả mãn
+\[\dfrac{2{,}5^2}{16}+\dfrac{y^2}{4}=1\Leftrightarrow y^2=4\left(1-\dfrac{6{,}25}{16}\right)=\dfrac{39}{16}\Leftrightarrow y=\dfrac{\sqrt{39}}{4}\approx1{,}56.\]
+Vậy $h=30\cdot\dfrac{\sqrt{39}}{4}\approx46{,}84$ (cm).}
+\end{hoatdong}
+
+\subsubsection{Hypebol}
+\begin{itemize}
+\item Trên mặt phẳng, nếu hai thiết bị đặt tại các vị trí $F_1$, $F_2$ nhận được một tín hiệu âm thanh cùng lúc thì vị trí phát ra tín hiệu cách đều $F_1$ và $F_2$, do đó, nằm trên đường trung trực của đoạn thẳng $F_1F_2$. Nếu hai thiết bị nhận được tín hiệu không cùng lúc thì để giới hạn khu vực tìm kiếm nơi phát ra tín hiệu, ta cần biết một đối tượng toán học, gọi là hypebol. (Xem Hình 7.23 SGK)
+\end{itemize}
+
+\begin{dl}
+Cho hai điểm phân biệt cố định $F_1$ và $F_2$. Đặt $F_1F_2=2c$. Cho số thực dương $a$ nhỏ hơn $c$. Tập hợp các điểm $M$ sao cho $\left|MF_1-MF_2\right|=2a$ được gọi là \textit{đường hypebol} (hay hypebol). Hai điểm $F_1$, $F_2$ được gọi là hai \textit{tiêu điểm} và $F_1F_2=2c$ được gọi là \textit{tiêu cự} của hypebol đó.
+\end{dl}
+
+\begin{hoatdong}{Câu hỏi trang 50}
+Tại sao trong định nghĩa hypebol cần điều kiện $a<c$?
+\par
+\loigiai{Với mọi điểm $M$, ta có $\left|MF_1-MF_2\right|\le F_1F_2$, tức là $2a\le 2c$. Nếu $a>c$ thì không có điểm $M$ nào thoả mãn; nếu $a=c$ thì $M$ nằm trên đường thẳng $F_1F_2$ nhưng ở ngoài đoạn $F_1F_2$, tập hợp các điểm $M$ là hai tia, không phải đường cong. Vì vậy cần điều kiện $a<c$.}
+\end{hoatdong}
+
+\begin{chuy}
+Chú ý. Hypebol có hai nhánh (H.7.23), một nhánh gồm những điểm $M$ thoả mãn $MF_1-MF_2=2a$ và nhánh còn lại gồm những điểm $M$ thoả mãn $MF_1-MF_2=-2a$ (hay $MF_2-MF_1=2a$).
+\end{chuy}
+
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 51).} Trên biển có hai đảo hình tròn với bán kính khác nhau. Tại vùng biển giữa hai đảo đó, người ta xác định một đường ranh giới cách đều hai đảo, tức là, đường mà khoảng cách từ mỗi vị trí trên đó đến hai đảo là bằng nhau. Hỏi đường ranh giới đó có thuộc một nhánh của một hypebol hay không?
+
+\textit{Chú ý.} Khoảng cách từ một vị trí trên biển đến đảo hình tròn bằng hiệu của khoảng cách từ vị trí đó đến tâm đảo và bán kính của đảo.
+\par \textit{Giải.} Giả sử đảo thứ nhất có tâm $O_1$ và bán kính $R_1$, đảo thứ hai có tâm $O_2$ và bán kính $R_2$ (H.7.24). Do hai đường tròn $(O_1,R_1)$, $(O_2,R_2)$ nằm ngoài nhau nên $O_1O_2>R_1+R_2$. Gọi $M$ là một điểm bất kì thuộc đường ranh giới. (Xem Hình 7.24 SGK)
+
+Vì $M$ cách đều hai đảo nên
+\[MO_1-R_1=MO_2-R_2\Leftrightarrow MO_1-MO_2=R_1-R_2.\]
+Vậy đường ranh giới thuộc một nhánh của hypebol với tiêu điểm $F_1$ trùng $O_1$, $F_2$ trùng $O_2$, $2c=O_1O_2$, $2a=\left|R_1-R_2\right|$.
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 3 (trang 51).} Cho hình chữ nhật $ABCD$ và $M$, $N$ tương ứng là trung điểm của các cạnh $AB$, $CD$ (H.7.25). Chứng minh rằng bốn điểm $A$, $B$, $C$, $D$ cùng thuộc một hypebol có hai tiêu điểm là $M$ và $N$. (Xem Hình 7.25 SGK)
+\par
+\loigiai{Đặt $AB=CD=2m$, $AD=BC=MN=d$. Ta có $MA=MB=ND=NC=m$ và, theo định lí Pythagore,
+\[NA=NB=MC=MD=\sqrt{d^2+m^2}.\]
+Do đó
+\[\left|AM-AN\right|=\left|BM-BN\right|=\left|CM-CN\right|=\left|DM-DN\right|=\sqrt{d^2+m^2}-m.\]
+Đặt $2a=\sqrt{d^2+m^2}-m$, $2c=MN=d$. Ta có $a>0$ và $\sqrt{d^2+m^2}<d+m$ nên $2a<d=2c$, tức là $0<a<c$. Vậy bốn điểm $A$, $B$, $C$, $D$ cùng thuộc hypebol có hai tiêu điểm $M$, $N$ và $\left|PM-PN\right|=2a$ với mọi điểm $P$ thuộc hypebol.}
+\end{lt}
+
+\begin{hoatdong}{Hoạt động 3 trang 51}
+Xét một hypebol $(H)$ với các kí hiệu như trong định nghĩa. Chọn hệ trục toạ độ $Oxy$ có gốc $O$ là trung điểm của $F_1F_2$, tia $Ox$ trùng tia $OF_2$ (H.7.26). Nêu toạ độ của các tiêu điểm $F_1$, $F_2$. Giải thích vì sao điểm $M(x;y)$ thuộc $(H)$ khi và chỉ khi
+\[\left|\sqrt{(x+c)^2+y^2}-\sqrt{(x-c)^2+y^2}\right|=2a.\qquad(3)\]
+(Xem Hình 7.26 SGK)
+\par
+\loigiai{Tương tự HĐ2, ta có $F_1(-c;0)$, $F_2(c;0)$. Khi đó $MF_1=\sqrt{(x+c)^2+y^2}$, $MF_2=\sqrt{(x-c)^2+y^2}$. Điểm $M$ thuộc $(H)$ khi và chỉ khi $\left|MF_1-MF_2\right|=2a$, tức là toạ độ của $M$ thoả mãn (3).}
+\end{hoatdong}
+
+\begin{chuy}
+Chú ý. Người ta có thể biến đổi (3) về dạng
+\[\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1,\ \text{với } b=\sqrt{c^2-a^2}.\]
+\end{chuy}
+
+\begin{dl}
+Trong mặt phẳng toạ độ $Oxy$, hypebol có hai tiêu điểm thuộc trục hoành sao cho $O$ là trung điểm của đoạn nối hai tiêu điểm đó, thì có phương trình
+\[\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1,\ \text{với } a,\ b>0.\qquad(4)\]
+Ngược lại, mỗi phương trình có dạng (4), với $a$, $b>0$, đều là phương trình của hypebol có hai tiêu điểm $F_1\left(-\sqrt{a^2+b^2};0\right)$, $F_2\left(\sqrt{a^2+b^2};0\right)$, tiêu cự $2c=2\sqrt{a^2+b^2}$ và giá trị tuyệt đối của hiệu các khoảng cách từ mỗi điểm thuộc hypebol đến hai tiêu điểm bằng $2a$.
+
+Phương trình (4) được gọi là \textit{phương trình chính tắc của hypebol} tương ứng.
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 52).} Cho hypebol có phương trình chính tắc $\dfrac{x^2}{9}-\dfrac{y^2}{16}=1$. Tìm các tiêu điểm và tiêu cự của hypebol. Hiệu các khoảng cách từ một điểm nằm trên hypebol tới hai tiêu điểm có giá trị tuyệt đối bằng bao nhiêu?
+\par \textit{Giải.} Ta có $a^2=9$, $b^2=16$, nên $c=\sqrt{a^2+b^2}=5$. Vậy hypebol có hai tiêu điểm là $F_1(-5;0)$, $F_2(5;0)$ và có tiêu cự $2c=10$. Hiệu các khoảng cách từ một điểm nằm trên hypebol tới hai tiêu điểm có giá trị tuyệt đối bằng $2a=2\sqrt9=6$.
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 4 (trang 52).} Cho $(H)$: $\dfrac{x^2}{144}-\dfrac{y^2}{25}=1$. Tìm các tiêu điểm và tiêu cự của $(H)$.
+\par
+\loigiai{Ta có $a^2=144$, $b^2=25$, nên $c=\sqrt{a^2+b^2}=\sqrt{169}=13$. Vậy $(H)$ có hai tiêu điểm $F_1(-13;0)$, $F_2(13;0)$ và tiêu cự $2c=26$.}
+\end{lt}
+
+\subsubsection{Parabol}
+\begin{hoatdong}{Hoạt động 4 trang 52}
+Cho parabol $(P)$: $y=\dfrac14x^2$. Xét $F(0;1)$ và đường thẳng $\Delta$: $y+1=0$. Với điểm $M(x;y)$ bất kì, chứng minh rằng
+\[MF=d(M,\Delta)\Leftrightarrow M(x;y)\ \text{thuộc }(P).\]
+\par
+\loigiai{Ta có $MF=\sqrt{x^2+(y-1)^2}$, $d(M,\Delta)=|y+1|$. Do đó
+\[MF=d(M,\Delta)\Leftrightarrow x^2+(y-1)^2=(y+1)^2\Leftrightarrow x^2=4y\Leftrightarrow y=\dfrac14x^2\Leftrightarrow M(x;y)\in(P).\]}
+\end{hoatdong}
+
+\begin{chuy}
+Để ý rằng: $MF=\sqrt{x^2+(y-1)^2}$, $d(M,\Delta)=|y+1|$.
+\end{chuy}
+
+\begin{itemize}
+\item Như vậy, parabol $(P)$: $y=\dfrac14x^2$ là tập hợp những điểm cách đều điểm $F(0;1)$ và đường thẳng $\Delta$: $y+1=0$.
+\end{itemize}
+
+\begin{dl}
+Cho một điểm $F$ cố định và một đường thẳng $\Delta$ cố định không đi qua $F$. Tập hợp các điểm $M$ cách đều $F$ và $\Delta$ được gọi là \textit{đường parabol} (hay parabol). Điểm $F$ được gọi là \textit{tiêu điểm}, $\Delta$ được gọi là \textit{đường chuẩn}, khoảng cách từ $F$ đến $\Delta$ được gọi là \textit{tham số tiêu} của parabol đó.
+\end{dl}
+
+\begin{hoatdong}{Hoạt động 5 trang 52}
+Xét $(P)$ là một parabol với tiêu điểm $F$ và đường chuẩn $\Delta$. Gọi $p$ là tham số tiêu của $(P)$ và $H$ là hình chiếu vuông góc của $F$ trên $\Delta$. Chọn hệ trục toạ độ $Oxy$ có gốc $O$ là trung điểm của $HF$, tia $Ox$ trùng tia $OF$ (H.7.27). (Xem Hình 7.27 SGK)
+\begin{enumerate}[a)]
+\item Nêu toạ độ của $F$ và phương trình của $\Delta$.
+\item Giải thích vì sao điểm $M(x;y)$ thuộc $(P)$ khi và chỉ khi
+\[\sqrt{\left(x-\dfrac p2\right)^2+y^2}=\left|x+\dfrac p2\right|.\]
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta có $HF=p$ và $O$ là trung điểm của $HF$, $F$ thuộc tia $Ox$ nên $F\left(\dfrac p2;0\right)$, $H\left(-\dfrac p2;0\right)$. Đường chuẩn $\Delta$ đi qua $H$ và vuông góc với $Ox$ nên có phương trình $x=-\dfrac p2$ hay $x+\dfrac p2=0$.
+\item Ta có $MF=\sqrt{\left(x-\dfrac p2\right)^2+y^2}$ và $d(M,\Delta)=\left|x+\dfrac p2\right|$. Điểm $M$ thuộc $(P)$ khi và chỉ khi $MF=d(M,\Delta)$, tức là $\sqrt{\left(x-\dfrac p2\right)^2+y^2}=\left|x+\dfrac p2\right|$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{chuy}
+Chú ý. Bình phương hai vế của phương trình cuối cùng trong HĐ5 rồi rút gọn, ta dễ dàng nhận được phương trình $y^2=2px$.
+\end{chuy}
+
+\begin{dl}
+Xét $(P)$ là một parabol với tiêu điểm $F$, đường chuẩn $\Delta$. Gọi $H$ là hình chiếu vuông góc của $F$ trên $\Delta$. Khi đó, trong hệ trục toạ độ $Oxy$ với gốc $O$ là trung điểm của $HF$, tia $Ox$ trùng tia $OF$, parabol $(P)$ có phương trình
+\[y^2=2px\ \text{(với } p>0).\qquad(5)\]
+Phương trình (5) được gọi là \textit{phương trình chính tắc của parabol} $(P)$.
+
+Ngược lại, mỗi phương trình dạng (5), với $p>0$, là phương trình chính tắc của parabol có tiêu điểm $F\left(\dfrac p2;0\right)$ và đường chuẩn $\Delta$: $x=-\dfrac p2$.
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 53).} Cho parabol $(P)$: $y^2=x$.
+\begin{enumerate}[a)]
+\item Tìm tiêu điểm $F$, đường chuẩn $\Delta$ của $(P)$.
+\item Tìm những điểm trên $(P)$ có khoảng cách tới $F$ bằng $3$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Ta có $2p=1$ nên $p=\dfrac12$. Parabol có tiêu điểm $F\left(\dfrac14;0\right)$ và đường chuẩn $\Delta$: $x=-\dfrac14$.
+\item Điểm $M(x_0;y_0)$ thuộc $(P)$ có khoảng cách tới $F$ bằng $3$ khi và chỉ khi $y_0^2=x_0$ và $MF=3$. Do $MF=d(M,\Delta)$ nên $d(M,\Delta)=3$.
+
+Mặt khác $\Delta$: $x+\dfrac14=0$ và $x_0=y_0^2\ge0$ nên $3=d(M,\Delta)=\left|x_0+\dfrac14\right|=x_0+\dfrac14$.
+
+Vậy $x_0=\dfrac{11}{4}$ và $y_0=\dfrac{\sqrt{11}}{2}$ hoặc $y_0=-\dfrac{\sqrt{11}}{2}$.
+
+Vậy có hai điểm $M$ thoả mãn bài toán với toạ độ là $\left(\dfrac{11}{4};\dfrac{\sqrt{11}}{2}\right)$ và $\left(\dfrac{11}{4};-\dfrac{\sqrt{11}}{2}\right)$.
+\end{enumerate}
+\end{vidumau}
+
+\begin{chuy}
+Sử dụng $M$ cách đều $F$ và $\Delta$.
+\end{chuy}
+
+\begin{hoatdong}{Vận dụng trang 53}
+\textit{Vận dụng 2.} Tại một vùng biển giữa đất liền và một đảo, người ta phân định một đường ranh giới cách đều đất liền và đảo (H.7.28). Coi bờ biển vùng đất liền đó là một đường thẳng và đảo là hình tròn. Hỏi đường ranh giới nói trên có hình gì? Vì sao? (Xem Hình 7.28 SGK)
+\par
+\loigiai{Gọi $d$ là đường thẳng bờ biển, $O$ và $R$ là tâm và bán kính của đảo. Gọi $\Delta$ là đường thẳng song song với $d$, nằm về phía đất liền và cách $d$ một khoảng bằng $R$ (đường nét đứt trong Hình 7.28).
+
+Với $M$ thuộc đường ranh giới, gọi $H$ là hình chiếu của $M$ trên $d$. Khoảng cách từ $M$ đến đất liền là $MH$, khoảng cách từ $M$ đến đảo là $MO-R$. Do đó $MH=MO-R$, suy ra $MO=MH+R=d(M,\Delta)$.
+
+Vậy $M$ cách đều điểm $O$ và đường thẳng $\Delta$ (không đi qua $O$), nên đường ranh giới là một phần của đường parabol có tiêu điểm $O$ và đường chuẩn $\Delta$.}
+\end{hoatdong}
+
+\subsubsection{Một số ứng dụng của ba đường conic}
+\paragraph{Tính chất quang học}
+\begin{itemize}
+\item Tương tự gương cầu lồi thường đặt ở những khúc đường cua, người ta cũng có những gương (lồi, lõm) elip, hypebol, parabol. Tia sáng gặp các gương này, đều được phản xạ theo một quy tắc được xác định rõ bằng hình học, chẳng hạn:
+\begin{itemize}
+\item Tia sáng phát ra từ một tiêu điểm của elip, hypebol (đối với các gương lõm elip, hypebol) sau khi gặp elip, hypebol sẽ bị hắt lại theo một tia (tia phản xạ) nằm trên đường thẳng đi qua tiêu điểm còn lại (H.7.29). (Xem Hình 7.29 SGK)
+\item Tia sáng hướng tới một tiêu điểm của elip, hypebol (đối với các gương elip, hypebol lồi), khi gặp elip, hypebol sẽ bị hắt lại theo một tia nằm trên đường thẳng đi qua tiêu điểm còn lại (H.7.30). (Xem Hình 7.30 SGK)
+\item Với gương parabol lõm, tia sáng phát ra từ tiêu điểm khi gặp parabol sẽ bị hắt lại theo một tia vuông góc với đường chuẩn của parabol (H.7.31). Ngược lại, nếu tia tới vuông góc với đường chuẩn của parabol thì tia phản xạ sẽ đi qua tiêu điểm của parabol. (Xem Hình 7.31 SGK)
+\end{itemize}
+\item Tính chất quang học được đề cập ở trên giúp ta nhận được ánh sáng mạnh hơn khi các tia sáng hội tụ và giúp ta đổi hướng ánh sáng khi cần. Ta cũng có điều tương tự đối với tín hiệu âm thanh, tín hiệu truyền từ vệ tinh.
+\end{itemize}
+
+\paragraph{Một số ứng dụng}
+\begin{itemize}
+\item (Xem hình SGK trang 55: Nhà vòm hoa (Flower Dome) trong Khu vườn bên vịnh (Gardens by the Bay), Singapore; Công viên với hình elip ở phía nam Nhà Trắng, Hoa Kỳ.)
+\item Ba đường conic xuất hiện và có nhiều ứng dụng trong khoa học và trong cuộc sống, chẳng hạn:
+\begin{itemize}
+\item Tia nước bắn ra từ đài phun nước, đường đi bổng của quả bóng là những hình ảnh về đường parabol;
+\item Khi nghiêng cốc tròn, mặt nước trong cốc có hình elip. Tương tự, dưới ánh sáng mặt trời, bóng của một quả bóng, nhìn chung, là một elip;
+\item Ánh sáng phát ra từ một bóng đèn Led trên trần nhà có thể tạo nên trên tường các nhánh hypebol;
+\item Nhiều công trình kiến trúc có hình elip, parabol hay hypebol.
+\item Trong vũ trụ bao la, ánh sáng đóng vai trò sứ giả truyền tin. Ánh sáng phát ra từ một thiên thể sẽ mang những thông tin về nơi nó xuất phát. Khi nhận được ánh sáng, các nhà khoa học sẽ dựa vào đó để nghiên cứu, khám phá thiên thể. Trong thiên văn học, các gương trong kính thiên văn (H.7.32a) giúp nhà khoa học nhận được hình ảnh quan sát rõ nét hơn, ánh sáng thu được có các chỉ số phân tích rõ hơn. (Xem Hình 7.32 SGK)
+\item Anten vệ tinh parabol (H.7.32b) là thiết bị thu tín hiệu truyền về từ vệ tinh. Tín hiệu sau khi gặp parabol bị hắt lại và hội tụ về điểm thu được đặt tại tiêu điểm của parabol.
+\item Đèn pha đáy parabol (H.7.32c) giúp ánh sáng có thể phát xa (chẳng hạn, giúp đèn ô tô có thể chiếu xa). Ánh sáng xuất phát từ vị trí tiêu điểm của parabol, chiếu vào đáy đèn, các tia sáng bị hắt lại thành các tia sáng nằm trên các đường thẳng song song.
+\item Trong y học, để tán sỏi thận, người ta có thể dùng chùm tia laser phát ra từ một tiêu điểm của gương elip để sau khi phản xạ sẽ hội tụ tại tiêu điểm còn lại cũng chính là vị trí sỏi.
+\item Tháp giải nhiệt hình hypebol trong lò phản ứng hạt nhân (H.7.17c) hay trong nhà máy nhiệt điện có kiến trúc đảm bảo độ vững chãi, tiết kiệm nguyên vật liệu và giúp quá trình toả nhiệt được thuận lợi.
+\item Bằng các quan sát và phân tích thiên văn, Johannes Kepler (1571--1630) đã đưa ra định luật nói rằng, các hành tinh trong hệ Mặt Trời chuyển động theo các quỹ đạo là các đường elip nhận tâm Mặt Trời là một tiêu điểm.
+\end{itemize}
+\end{itemize}
+
+\begin{hoatdong}{Vận dụng trang 56}
+\textit{Vận dụng 3.} Gương elip trong một máy tán sỏi thận (H.7.33) ứng với elip có phương trình chính tắc $\dfrac{x^2}{400}+\dfrac{y^2}{76}=1$ (theo đơn vị cm). Tính khoảng cách từ vị trí đầu phát sóng của máy đến vị trí của sỏi thận cần tán. (Xem Hình 7.33 SGK)
+\par
+\loigiai{Đầu phát sóng và sỏi thận nằm tại hai tiêu điểm của elip. Ta có $a^2=400$, $b^2=76$, nên $c=\sqrt{a^2-b^2}=\sqrt{324}=18$. Khoảng cách cần tìm bằng tiêu cự $2c=36$ (cm).}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
+
 \subsubsection{Elip}
 \immini{
 	\begin{kienthuc}
@@ -194,6 +482,7 @@ Gọi phương trình chính tắc của $(E)\colon \dfrac{x^2}{a^2}+\dfrac{y^2}
 		Ta có $\heva{&a=5\\&b=4.}$\\
 		Vậy phương trình chính tắc của $(E)$ là $\dfrac{x^2}{25}+\dfrac{y^2}{16}=1$.
 \end{vidumau}
+
 \subsubsection{Hypebol}
 \immini{
 	\begin{kienthuc}
@@ -441,6 +730,7 @@ Gọi phương trình chính tắc của hypebol $(H)\colon \dfrac{x^2}{a^2}-\df
 		\noindent
 		Vậy bán kính đường tròn nóc của tháp làm nguội là $r_1=AM=x_A=27\sqrt{2}\approx 38{,}2$ (m) và bán kính đường tròn đáy của tháp làm nguội là $r_2=DN=x_D=27\sqrt{5}\approx 60{,}4$ (m).
 \end{vidumau}
+
 \subsubsection{Parabol}
 \immini{
 	\begin{kienthuc}
@@ -723,6 +1013,18 @@ Phương trình đường chuẩn của parabol là $\Delta\colon x+\dfrac{p}{2}
 		\noindent
 		Vậy bề rộng của cổng tại chỗ cách đỉnh $2$ m là đoạn $CD=2CE=\sqrt{5}\approx 2{,}24$ (m).
 \end{vidumau}
+
+\begin{emcobiet}
+Hệ thống định vị trên mặt đất LORAN (Long Range Navigation) được hoạt động dựa trên nguyên lí đo sự chênh lệch thời gian tiếp nhận tín hiệu và sử dụng tính chất của hypebol để xác định vị trí của nơi nhận tín hiệu. Ta có thể hình dung một tình huống đơn giản như sau: Hai trạm phát sóng radio đặt tại hai vị trí xác định $A$, $B$, cùng lúc phát tín hiệu và được một tàu thuỷ thu và đo độ lệch về thời gian tiếp nhận. Từ vận tốc truyền sóng, có thể xác định được hiệu khoảng cách từ tàu thuỷ đến các vị trí $A$, $B$. Như vậy, tàu thuỷ nằm trên một nhánh hypebol hoàn toàn xác định. Tương tự, nếu có trạm phát sóng thứ ba $C$ (hoặc một cặp trạm $C$, $D$), thì cặp trạm phát sóng $A$, $C$ (hay $C$, $D$), cũng cho phép ta xác định một nhánh hypebol đi qua vị trí tàu thuỷ. Do đó, vị trí tàu thuỷ được xác định như là giao điểm của hai nhánh hypebol (H.7.35a). (Xem Hình 7.35 SGK)
+
+Nền tảng toán học cho ứng dụng trên đã được biết đến từ hơn $2\,000$ năm trước. Bài toán xác định đường tròn tiếp xúc với ba đường tròn cho trước đã được đặt ra và nghiên cứu bởi Apollonius (khoảng 262 -- 190, TCN). Trong Hình 7.35c, với ba đường tròn màu đen cho trước, đôi một ngoài nhau, có tám đường tròn tiếp xúc với cả ba đường tròn đó mà ta có thể đếm được trên hình vẽ. Nói chung, bài toán Apollonius có tám nghiệm hình, tuy vậy, trong một số trường hợp đặc biệt, số nghiệm có thể khác. Trong Hình 7.35b, với ba đường tròn đôi một tiếp xúc ngoài với nhau cho trước (ba hình tròn được tô cùng màu), có hai đường tròn tiếp xúc với chúng. Gọi $r_1$, $r_2$, $r_3$ là bán kính của ba đường tròn cho trước trong Hình 7.35b và $r$, $R$ $(r<R)$ là bán kính của hai đường tròn nghiệm. Năm 1643, trong một bức thư gửi công chúa Elisabeth (1618 -- 1680), Descartes (1596 -- 1650) đã đưa ra các công thức sau, cho phép tính bán kính của các đường tròn nghiệm theo các đường tròn đã cho
+\[\left(\dfrac1{r_1}+\dfrac1{r_2}+\dfrac1{r_3}+\dfrac1r\right)^2=2\left(\dfrac1{r_1^2}+\dfrac1{r_2^2}+\dfrac1{r_3^2}+\dfrac1{r^2}\right)\ \text{và}\ \left(\dfrac1{r_1}+\dfrac1{r_2}+\dfrac1{r_3}-\dfrac1R\right)^2=2\left(\dfrac1{r_1^2}+\dfrac1{r_2^2}+\dfrac1{r_3^2}+\dfrac1{R^2}\right).\]
+Định lí của Descartes còn được phát hiện một cách độc lập bởi Steiner năm 1826, Beecroft năm 1842, Soddy năm 1936. Soddy đã công bố phát hiện của mình trên tạp chí Nature dưới dạng một bài thơ với tên ``The Kiss Precise''.
+
+Các thông tin trên cũng được đề cập trong bài báo của Coxter trên tạp chí American Mathematical Monthly, số 75, năm 1968.
+
+Bài toán Apollonius còn được hiểu theo nghĩa rộng hơn, ở đó, ba đường cho trước có thể là đường tròn, đường thẳng, hay điểm. Để một đường tròn tiếp xúc ngoài (tiếp xúc trong) với hai đường tròn cho trước, thì tâm của nó phải thuộc một nhánh hypebol (hoặc elip). Do đó việc xác định tâm của đường tròn nghiệm của bài toán Apollonius có thể chuyển thành bài toán xác định giao của hai đường conic. Ta hoàn toàn có thể nhìn ra mối liên hệ giữa bài toán Apollonius với Ví dụ 3, Vận dụng 2 trong Bài 22, cũng như bài toán định vị trong hệ thống LORAN.
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}

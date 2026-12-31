@@ -4,8 +4,178 @@
 % Bài: Bài 19–20. Phương trình đường thẳng. Vị trí tương đối, góc và khoảng cách
 % Loại: Lý thuyết
 % Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C9B2-Duongthangtrongmatphangtoado.tex của thầy Minh
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
+
+\begin{hoatdong}{Khởi động}
+Đường thẳng là một tập hợp điểm, được xác định bởi tính chất đặc trưng của các điểm thuộc đường thẳng đó. Do vậy, ta có thể đại số hoá đường thẳng bằng cách thể hiện tính chất đặc trưng đó bởi điều kiện đại số đối với toạ độ của các điểm tương ứng.
+\par
+\loigiai{Một đường thẳng được xác định khi biết một điểm thuộc nó và một vectơ vuông góc (hoặc cùng phương) với nó. Điều kiện để điểm $M(x;y)$ thuộc đường thẳng được viết thành một phương trình (hoặc hệ phương trình) đối với $x$, $y$; đó là phương trình tổng quát và phương trình tham số của đường thẳng được học trong bài này.}
+\end{hoatdong}
+
+\subsubsection{Phương trình tổng quát của đường thẳng}
+\begin{hoatdong}{Hoạt động 1 trang 31}
+Cho vectơ $\vec n\ne\vec 0$ và điểm $A$. Tìm tập hợp những điểm $M$ sao cho $\overrightarrow{AM}$ vuông góc với $\vec n$. (Xem Hình 7.1a SGK)
+\par
+\loigiai{Tập hợp những điểm $M$ là đường thẳng đi qua $A$ và vuông góc với giá của vectơ $\vec n$ (khi $M$ trùng $A$ thì $\overrightarrow{AM}=\vec 0$, cũng vuông góc với $\vec n$).}
+\end{hoatdong}
+\begin{dl}
+Vectơ $\vec n$ khác $\vec 0$ được gọi là vectơ pháp tuyến của đường thẳng $\Delta$ nếu giá của nó vuông góc với $\Delta$.
+\end{dl}
+\begin{itemize}
+\item (Xem Hình 7.1b SGK)
+\end{itemize}
+\begin{nhanxet}
+Nhận xét.
+\begin{itemize}
+\item Nếu $\vec n$ là vectơ pháp tuyến của đường thẳng $\Delta$ thì $k\vec n$ ($k\ne 0$) cũng là vectơ pháp tuyến của $\Delta$.
+\item Đường thẳng hoàn toàn xác định nếu biết một điểm và một vectơ pháp tuyến của nó.
+\end{itemize}
+\end{nhanxet}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 31).} Trong mặt phẳng toạ độ, cho tam giác có ba đỉnh là $A(3;1)$, $B(4;0)$, $C(5;3)$. Hãy chỉ ra một vectơ pháp tuyến của đường trung trực của đoạn thẳng $AB$ và một vectơ pháp tuyến của đường cao kẻ từ $A$ của tam giác $ABC$.
+\par \textit{Giải.} Đường trung trực của đoạn thẳng $AB$ vuông góc với $AB$ nên có vectơ pháp tuyến $\overrightarrow{AB}(1;-1)$.
+
+Đường cao kẻ từ $A$ của tam giác $ABC$ vuông góc với $BC$ nên có vectơ pháp tuyến $\overrightarrow{BC}(1;3)$.
+\end{vidumau}
+\begin{hoatdong}{Hoạt động 2 trang 31}
+Trong mặt phẳng toạ độ, cho đường thẳng $\Delta$ đi qua điểm $A(x_0;y_0)$ và có vectơ pháp tuyến $\vec n(a;b)$. Chứng minh rằng điểm $M(x;y)$ thuộc $\Delta$ khi và chỉ khi
+\[a(x-x_0)+b(y-y_0)=0.\qquad (1)\]
+\par
+\loigiai{Ta có $\overrightarrow{AM}=(x-x_0;y-y_0)$. Điểm $M$ thuộc $\Delta$ khi và chỉ khi $M$ trùng $A$ hoặc $\overrightarrow{AM}$ vuông góc với $\vec n$, tức là $\vec n\cdot\overrightarrow{AM}=0$ (khi $M$ trùng $A$ thì $\overrightarrow{AM}=\vec 0$, đẳng thức vẫn đúng). Mà $\vec n\cdot\overrightarrow{AM}=a(x-x_0)+b(y-y_0)$. Vậy $M\in\Delta$ khi và chỉ khi $a(x-x_0)+b(y-y_0)=0$.}
+\end{hoatdong}
+\begin{nhanxet}
+Nhận xét. Trong HĐ2, nếu đặt $c=-ax_0-by_0$ thì (1) còn được viết dưới dạng $ax+by+c=0$ và được gọi là \textit{phương trình tổng quát} của $\Delta$. Như vậy, điểm $M(x;y)$ thuộc đường thẳng $\Delta$ khi và chỉ khi toạ độ của nó thoả mãn phương trình tổng quát của $\Delta$.
+\end{nhanxet}
+\begin{dl}
+Trong mặt phẳng toạ độ, mọi đường thẳng đều có phương trình tổng quát dạng $ax+by+c=0$, với $a$ và $b$ không đồng thời bằng $0$. Ngược lại, mỗi phương trình dạng $ax+by+c=0$, với $a$ và $b$ không đồng thời bằng $0$, đều là phương trình của một đường thẳng, nhận $\vec n(a;b)$ là một vectơ pháp tuyến.
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 31).} Trong mặt phẳng toạ độ, lập phương trình tổng quát của đường thẳng $\Delta$ đi qua điểm $A(2;1)$ và nhận $\vec n(3;4)$ là một vectơ pháp tuyến.
+\par \textit{Giải.} Đường thẳng $\Delta$ có phương trình là $3(x-2)+4(y-1)=0$ hay $3x+4y-10=0$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 32).} Trong mặt phẳng toạ độ, cho tam giác có ba đỉnh $A(-1;5)$, $B(2;3)$, $C(6;1)$. Lập phương trình tổng quát của đường cao kẻ từ $A$ của tam giác $ABC$.
+\par
+\loigiai{Đường cao kẻ từ $A$ vuông góc với $BC$ nên nhận $\overrightarrow{BC}=(4;-2)$, hay $\vec n(2;-1)$, làm vectơ pháp tuyến. Đường cao đi qua $A(-1;5)$ nên có phương trình
+\[2(x+1)-(y-5)=0\ \text{ hay }\ 2x-y+7=0.\]}
+\end{lt}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 32).} Trong mặt phẳng toạ độ, lập phương trình đường thẳng $\Delta$ đi qua điểm $A(0;b)$ và có vectơ pháp tuyến $\vec n(a;-1)$, với $a$, $b$ là các số cho trước. Đường thẳng $\Delta$ có mối liên hệ gì với đồ thị của hàm số $y=ax+b$.
+\par \textit{Giải.} Đường thẳng $\Delta$ có phương trình là $a(x-0)-1(y-b)=0$ hay $ax-y+b=0$.
+
+Đường thẳng $\Delta$ là tập hợp những điểm $M(x;y)$ thoả mãn $ax-y+b=0$ (hay là, $y=ax+b$).
+
+Do đó, đồ thị của hàm số $y=ax+b$ chính là đường thẳng $\Delta$: $ax-y+b=0$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 32).} Hãy chỉ ra một vec tơ pháp tuyến của đường thẳng $\Delta: y=3x+4$.
+\par
+\loigiai{Ta có $y=3x+4\Leftrightarrow 3x-y+4=0$. Do đó $\Delta$ có một vectơ pháp tuyến là $\vec n(3;-1)$.}
+\end{lt}
+\begin{nhanxet}
+Nhận xét. Trong mặt phẳng toạ độ, cho đường thẳng $\Delta: ax+by+c=0$.
+\begin{itemize}
+\item Nếu $b=0$ thì phương trình $\Delta$ có thể đưa về dạng $x=m$ (với $m=-\dfrac{c}{a}$) và $\Delta$ vuông góc với $Ox$.
+\item Nếu $b\ne 0$ thì phương trình $\Delta$ có thể đưa về dạng $y=nx+p$ (với $n=-\dfrac{a}{b}$, $p=-\dfrac{c}{b}$).
+\end{itemize}
+\end{nhanxet}
+
+\subsubsection{Phương trình tham số của đường thẳng}
+\begin{hoatdong}{Hoạt động 3 trang 32}
+Trong Hình 7.2a, nếu một vật thể chuyển động với vectơ vận tốc bằng $\vec v$ và đi qua $A$ thì nó di chuyển trên đường nào? (Xem Hình 7.2a SGK)
+\par
+\loigiai{Vật thể di chuyển trên đường thẳng đi qua $A$ và song song với giá của $\vec v$, đó là đường thẳng $\Delta_2$.}
+\end{hoatdong}
+\begin{dl}
+Vectơ $\vec u$ khác $\vec 0$ được gọi là vectơ chỉ phương của đường thẳng $\Delta$ nếu giá của nó song song hoặc trùng với $\Delta$.
+\end{dl}
+\begin{nhanxet}
+Nhận xét. (Xem Hình 7.2b SGK)
+\begin{itemize}
+\item Nếu $\vec u$ là vectơ chỉ phương của đường thẳng $\Delta$ thì $k\vec u$ ($k\ne 0$) cũng là vectơ chỉ phương của $\Delta$.
+\item Đường thẳng hoàn toàn xác định nếu biết một điểm và một vectơ chỉ phương của nó.
+\item Hai vectơ $\vec n(a;b)$ và $\vec u(-b;a)$ vuông góc với nhau nên nếu $\vec n$ là vectơ pháp tuyến của đường thẳng $\Delta$ thì $\vec u$ là vectơ chỉ phương của đường thẳng đó và ngược lại.
+\end{itemize}
+\end{nhanxet}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 32).} Trong mặt phẳng toạ độ, cho $A(3;2)$, $B(1;-4)$. Hãy chỉ ra hai vectơ chỉ phương của đường thẳng $AB$.
+\par \textit{Giải.} Đường thẳng $AB$ nhận $\overrightarrow{AB}(-2;-6)$ là một vectơ chỉ phương.
+
+Lấy $\vec u=-\dfrac{1}{2}\overrightarrow{AB}=(1;3)$, khi đó $\vec u$ cũng là một vectơ chỉ phương của đường thẳng $AB$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 3 (trang 33).} Hãy chỉ ra một vectơ chỉ phương của đường thẳng $\Delta: 2x-y+1=0$.
+\par
+\loigiai{$\Delta$ có vectơ pháp tuyến $\vec n(2;-1)$ nên có một vectơ chỉ phương là $\vec u(1;2)$.}
+\end{lt}
+\begin{hoatdong}{Hoạt động 4 trang 33}
+Chuyển động của một vật thể được thể hiện trên mặt phẳng $Oxy$. Vật thể khởi hành từ $A(2;1)$ và chuyển động thẳng đều với vectơ vận tốc là $\vec v(3;4)$.
+\begin{enumerate}[a)]
+\item Hỏi vật thể chuyển động trên đường thẳng nào (chỉ ra điểm đi qua và vectơ chỉ phương của đường thẳng đó)?
+\item Chứng minh rằng, tại thời điểm $t$ ($t>0$) tính từ khi khởi hành, vật thể ở vị trí có toạ độ là $(2+3t;1+4t)$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Vật thể chuyển động trên đường thẳng đi qua điểm $A(2;1)$ và có vectơ chỉ phương $\vec v(3;4)$.
+\item Gọi $M(x;y)$ là vị trí của vật thể tại thời điểm $t$. Vì vật chuyển động thẳng đều với vectơ vận tốc $\vec v$ nên $\overrightarrow{AM}=t\vec v$, tức là $(x-2;y-1)=(3t;4t)$. Do đó $x=2+3t$, $y=1+4t$, hay vật thể ở vị trí $(2+3t;1+4t)$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Cho đường thẳng $\Delta$ đi qua điểm $A(x_0;y_0)$ và có vectơ chỉ phương $\vec u(a;b)$. Khi đó điểm $M(x;y)$ thuộc đường thẳng $\Delta$ khi và chỉ khi tồn tại số thực $t$ sao cho $\overrightarrow{AM}=t\vec u$, hay
+\[\begin{cases} x=x_0+at\\ y=y_0+bt.\end{cases}\qquad (2)\]
+Hệ (2) được gọi là phương trình tham số của đường thẳng $\Delta$ ($t$ là tham số).
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 33).} Lập phương trình tham số của đường thẳng $\Delta$ đi qua điểm $A(2;-3)$ và có vectơ chỉ phương $\vec u(4;-1)$.
+\par \textit{Giải.} Phương trình tham số của đường thẳng $\Delta$ là
+\[\begin{cases} x=2+4t\\ y=-3-t.\end{cases}\]
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 4 (trang 33).} Lập phương trình tham số của đường thẳng $\Delta$ đi qua điểm $M(-1;2)$ và song song với đường thẳng $d: 3x-4y-1=0$.
+\par
+\loigiai{Đường thẳng $d$ có vectơ pháp tuyến $\vec n(3;-4)$ nên có vectơ chỉ phương $\vec u(4;3)$. Vì $\Delta$ song song với $d$ nên $\Delta$ cũng nhận $\vec u(4;3)$ làm vectơ chỉ phương. Phương trình tham số của $\Delta$ là
+\[\begin{cases} x=-1+4t\\ y=2+3t.\end{cases}\]}
+\end{lt}
+\begin{vidumau}
+\textit{Ví dụ 6 (trang 33).} Lập phương trình tham số của đường thẳng đi qua hai điểm $A(2;3)$ và $B(1;5)$.
+\par \textit{Giải.} Đường thẳng $AB$ đi qua $A(2;3)$ và có vectơ chỉ phương $\overrightarrow{AB}=(-1;2)$, do đó có phương trình tham số là
+\[\begin{cases} x=2-t\\ y=3+2t.\end{cases}\]
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 5 (trang 33).} Lập phương trình tham số và phương trình tổng quát của đường thẳng đi qua hai điểm phân biệt $A(x_1;y_1)$, $B(x_2;y_2)$ cho trước.
+\par
+\loigiai{Đường thẳng $AB$ đi qua $A(x_1;y_1)$ và có vectơ chỉ phương $\overrightarrow{AB}=(x_2-x_1;y_2-y_1)\ne\vec 0$ nên có phương trình tham số
+\[\begin{cases} x=x_1+(x_2-x_1)t\\ y=y_1+(y_2-y_1)t.\end{cases}\]
+Đường thẳng $AB$ có vectơ pháp tuyến $\vec n=(y_2-y_1;-(x_2-x_1))$ nên có phương trình tổng quát
+\[(y_2-y_1)(x-x_1)-(x_2-x_1)(y-y_1)=0.\]}
+\end{lt}
+\begin{hoatdong}{Vận dụng trang 34}
+Việc quy đổi nhiệt độ giữa đơn vị độ C (Anders Celsius, 1\,701 -- 1\,744) và đơn vị độ F (Daniel Fahrenheit, 1\,686 -- 1\,736) được xác định bởi hai mốc sau:
+
+Nước đóng băng ở $0^\circ\mathrm{C}$, $32^\circ\mathrm{F}$;
+
+Nước sôi ở $100^\circ\mathrm{C}$, $212^\circ\mathrm{F}$.
+
+Trong quy đổi đó, nếu $a^\circ\mathrm{C}$ tương ứng với $b^\circ\mathrm{F}$ thì trên mặt phẳng toạ độ $Oxy$, điểm $M(a;b)$ thuộc đường thẳng đi qua $A(0;32)$ và $B(100;212)$.
+
+Hỏi $0^\circ\mathrm{F}$, $100^\circ\mathrm{F}$ tương ứng với bao nhiêu độ C? (Xem hình SGK trang 34)
+\par
+\loigiai{Đường thẳng $AB$ có vectơ chỉ phương $\overrightarrow{AB}=(100;180)$, hay $\vec u(5;9)$, nên có vectơ pháp tuyến $\vec n(9;-5)$. Phương trình đường thẳng $AB$ là
+\[9(x-0)-5(y-32)=0\ \text{ hay }\ 9x-5y+160=0.\]
+Điểm $M(a;b)$ thuộc $AB$ nên $9a-5b+160=0$, tức là $a=\dfrac{5b-160}{9}$.
+\begin{itemize}
+\item Với $b=0$: $a=-\dfrac{160}{9}\approx -17{,}8$. Vậy $0^\circ\mathrm{F}$ tương ứng với khoảng $-17{,}8^\circ\mathrm{C}$.
+\item Với $b=100$: $a=\dfrac{340}{9}\approx 37{,}8$. Vậy $100^\circ\mathrm{F}$ tương ứng với khoảng $37{,}8^\circ\mathrm{C}$.
+\end{itemize}
+}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
+
 \subsubsection{Phương trình đường thẳng}
 \paragraph{vectơ chỉ phương và vectơ pháp tuyến của đường thẳng}
 \immini{\begin{kienthuc}%[Tex hóa SGK CD-CT,T8/22, Dat Tien Pham]
@@ -299,6 +469,7 @@ Như vậy $d$ là đồ thị của hàm bậc nhất $y=kx+y_0$ với hệ s�
 			Phương trình tham số của đường thẳng $d$ là $\heva{& x=t\\& y=5+2t.}$
 		\end{enumerate}
 \end{vidumau}
+
 \subsubsection{Vị trí tương đối của hai đường thẳng}
 \begin{kienthuc}
 	Nếu $\overrightarrow{n}_1$ và $\overrightarrow{n}_2$ cùng phương thì $\Delta_1$ và $\Delta_2$ song song hoặc trùng nhau. Lấy một điểm $P$ tùy ý trên $\Delta_1$
@@ -383,6 +554,7 @@ Như vậy $d$ là đồ thị của hàm bậc nhất $y=kx+y_0$ với hệ s�
 			\item Đường thẳng $d_2$ có vectơ pháp tuyến $\overrightarrow{n}_2=(3;-1)$. Do $d_1 \perp d_2$ nên vectơ pháp tuyến $\overrightarrow{n}_1$ của $d_1$ vuông với $\overrightarrow{n}_2$, suy ra $\overrightarrow{n}_1=(1;3)$.\\ Đường thằng $d_1$ đi qua điểm $B(4;-1)$ và có vectơ pháp tuyến $\overrightarrow{n}_1=(1;3)$, nên ta có phương trình tổng quát của $d_1$ là \[1(x-4)+3(y+1)=0 \Leftrightarrow x+3y-1=0\]
 	\end{listEX}
 \end{vidumau}
+
 \subsubsection{Góc giữa hai đường thẳng}
 \paragraph{Khái niệm góc giữa hai đường thẳng}
 
@@ -476,6 +648,7 @@ Ta có
 Phương trình tổng quát của hai đồ thị lần lượt là $x-y=0$ và $2x-y+1=0$.\\
 		Do đó, $\cos(d_1,d_2) = \dfrac{|1\cdot2+(-1)\cdot(-1)|}{\sqrt{1^2+(-1)^2}\cdot\sqrt{2^2+(-1)^2}} = \dfrac{3}{\sqrt{10}}$. Vậy góc cần tìm xấp xỉ $18^\circ$.
 \end{vidumau}
+
 \subsubsection{Khoảng cách từ một điểm đến một đường thẳng}
 \immini{
 	\begin{kienthuc}%[Tex hóa SGK CD-CT,T8/22, Dat Tien Pham]
@@ -538,6 +711,14 @@ Khoảng cách ngắn nhất giữa người đó và trạm viễn thông $T$ c
 Ta có $\overrightarrow{n}_{d_1} = \overrightarrow{n}_{d_2}$ nên $d_1\parallel d_2$. Ta chọn điểm $A (1;2)\in d_1$.\\
 		Từ đó $\mathrm{d}\left(d_1,d_2\right) = \mathrm{d}\left(A,d_2\right) = \dfrac{|4\cdot1-3\cdot2+12|}{\sqrt{4^2+(-3)^2}} = \dfrac{10}{5}  =2$.
 \end{vidumau}
+
+\begin{emcobiet}
+Em có biết? Hồi quy tuyến tính là một phương pháp được sử dụng trong thống kê để dự báo về mối quan hệ giữa các đại lượng dựa trên kết quả thống kê mẫu. Chẳng hạn, để dự báo về mối quan hệ giữa hai đại lượng $x$ và $y$ ($y$ phụ thuộc vào $x$ như thế nào), từ kết quả thống kê được thể hiện ở Hình 7.4a, phương pháp hồi quy tuyến tính đưa ra đường thẳng $\Delta$ (H.7.4b) thể hiện gần đúng nhất mối quan hệ giữa các đại lượng $x$ và $y$ đã được thống kê. Về mặt hình ảnh, các chấm xanh trên hình vẽ (có toạ độ là các cặp giá trị $(x;y)$ trong kết quả thống kê, tập trung dọc theo $\Delta$. (Xem Hình 7.4 SGK)
+
+Để xác định $\Delta$ (phương trình $y=ax+b$), người ta thường dùng tiêu chuẩn gọi là bình phương nhỏ nhất như sau: Với mỗi cặp $(x_0;y_0)$ trong kết quả thống kê, xét bình phương khoảng cách từ $M(x_0;y_0)$ đến $M'(x_0;ax_0+b)$. Khi đó, $a$, $b$ được chọn sao cho tổng các bình phương này là nhỏ nhất.
+
+Nhờ đưa ra được đường thẳng biểu thị (gần đúng) sự phụ thuộc giữa đại lượng $y$ theo đại lượng $x$, người ta có thể đưa ra các dự báo nằm ngoài kết quả thống kê. Tất nhiên, không phải mô hình nào cũng phù hợp với phương pháp này, ngay cả khi kết quả thống kê tập trung dọc một đường thẳng. Chẳng hạn, để xác định đường đi của một quả tên lửa, nếu dựa vào một số quan sát ban đầu để dự đoán, ta có thể nghĩ rằng nó chuyển động thẳng, nhưng trên thực tế, nhìn chung nó đi theo đường parabol. Sai lầm trong những dự báo như vậy thật là tai hại!
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}

@@ -4,8 +4,182 @@
 % Bài: Bài 21. Đường tròn trong mặt phẳng tọa độ
 % Loại: Lý thuyết
 % Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C9B3-Duongtrontrongmatphangtoado.tex của thầy Minh
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
+
+\begin{hoatdong}{Khởi động}
+Cũng như đối với đường thẳng, việc đại số hoá đường tròn gồm hai bước:
+\begin{itemize}
+\item Thiết lập đối tượng đại số tương ứng với đường tròn, gọi là phương trình của đường tròn.
+\item Chuyển các yếu tố liên quan tới đường tròn từ hình học sang đại số.
+\end{itemize}
+\par
+\loigiai{Trong mặt phẳng toạ độ, điểm $M(x;y)$ thuộc đường tròn tâm $I(a;b)$, bán kính $R$ khi và chỉ khi $IM=R$, tức là $(x-a)^2+(y-b)^2=R^2$. Đây là phương trình của đường tròn; từ phương trình này ta xác định được tâm, bán kính và viết được phương trình tiếp tuyến của đường tròn (xem các mục 1 và 2).}
+\end{hoatdong}
+
+\subsubsection{Phương trình đường tròn}
+\begin{itemize}
+\item Đường tròn tâm $I$, bán kính $R$ là tập hợp những điểm $M$ thoả mãn điều kiện $IM=R$. Do đó, để lập phương trình đường tròn đó, ta cần chuyển điều kiện hình học $IM=R$ thành một điều kiện đại số.
+\end{itemize}
+
+\begin{hoatdong}{Hoạt động 1 trang 43}
+Trong mặt phẳng toạ độ $Oxy$, cho đường tròn $(C)$, tâm $I(a;b)$, bán kính $R$ (H.7.13). Khi đó, một điểm $M(x;y)$ thuộc đường tròn $(C)$ khi và chỉ khi toạ độ của nó thoả mãn điều kiện đại số nào? (Xem Hình 7.13 SGK)
+\par
+\loigiai{Ta có $\overrightarrow{IM}=(x-a;y-b)$ nên $IM=\sqrt{(x-a)^2+(y-b)^2}$.
+\[M\in(C)\Leftrightarrow IM=R\Leftrightarrow \sqrt{(x-a)^2+(y-b)^2}=R\Leftrightarrow (x-a)^2+(y-b)^2=R^2.\]}
+\end{hoatdong}
+
+\begin{dl}
+Điểm $M(x;y)$ thuộc \textit{đường tròn} $(C)$, \textit{tâm} $I(a;b)$, \textit{bán kính} $R$ khi và chỉ khi
+\[(x-a)^2+(y-b)^2=R^2.\qquad(1)\]
+Ta gọi (1) là \textit{phương trình của đường tròn} $(C)$.
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 43).} Tìm tâm và bán kính của đường tròn $(C)$ có phương trình: $(x-2)^2+(y+3)^2=16$.
+Viết phương trình đường tròn $(C')$ có tâm $J(2;-1)$ và có bán kính gấp đôi bán kính đường tròn $(C)$.
+\par \textit{Giải.} Ta viết phương trình của $(C)$ ở dạng $(x-2)^2+(y-(-3))^2=4^2$.
+Vậy $(C)$ có tâm $I=(2;-3)$ và bán kính $R=4$.
+Đường tròn $(C')$ có tâm $J(2;-1)$ và có bán kính $R'=2R=8$, nên có phương trình
+\[(x-2)^2+(y+1)^2=64.\]
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 1 (trang 44).} Tìm tâm và bán kính của đường tròn $(C)$: $(x+2)^2+(y-4)^2=7$.
+\par
+\loigiai{Ta viết phương trình của $(C)$ ở dạng $(x-(-2))^2+(y-4)^2=\left(\sqrt7\right)^2$.
+Vậy $(C)$ có tâm $I(-2;4)$ và bán kính $R=\sqrt7$.}
+\end{lt}
+
+\begin{nhanxet}
+Nhận xét. Phương trình (1) tương đương với
+\[x^2+y^2-2ax-2by+(a^2+b^2-R^2)=0.\]
+\end{nhanxet}
+
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 44).} Cho $a$, $b$, $c$ là các hằng số. Tìm tập hợp những điểm $M(x;y)$ thoả mãn phương trình
+\[x^2+y^2-2ax-2by+c=0.\qquad(2)\]
+\par \textit{Giải.} Phương trình (2) tương đương với
+\[(x-a)^2+(y-b)^2+c-a^2-b^2=0\Leftrightarrow (x-a)^2+(y-b)^2=a^2+b^2-c.\]
+Xét $I(a;b)$, khi đó, $IM=\sqrt{(x-a)^2+(y-b)^2}$ và phương trình trên trở thành
+\[IM^2=a^2+b^2-c.\qquad(3)\]
+Từ đó, ta xét các trường hợp sau:
+\begin{itemize}
+\item Nếu $a^2+b^2-c>0$ thì tập hợp những điểm $M$ thoả mãn (2) là đường tròn tâm $I(a;b)$, bán kính $R=\sqrt{a^2+b^2-c}$.
+\item Nếu $a^2+b^2-c=0$ thì $(3)\Leftrightarrow IM=0$. Do đó, tập hợp những điểm $M$ thoả mãn (2) chỉ gồm một điểm là $I(a;b)$.
+\item Nếu $a^2+b^2-c<0$ thì tập hợp những điểm $M$ là tập rỗng.
+\end{itemize}
+\end{vidumau}
+
+\begin{dl}
+Phương trình $x^2+y^2-2ax-2by+c=0$ là phương trình của một đường tròn $(C)$ khi và chỉ khi $a^2+b^2-c>0$. Khi đó, $(C)$ có tâm $I(a;b)$ và bán kính $R=\sqrt{a^2+b^2-c}$.
+\end{dl}
+
+\begin{lt}
+\textit{Luyện tập 2 (trang 44).} Hãy cho biết phương trình nào dưới đây là phương trình của một đường tròn và tìm tâm, bán kính của đường tròn tương ứng.
+\begin{enumerate}[a)]
+\item $x^2-y^2-2x+4y-1=0$;
+\item $x^2+y^2-2x+4y+6=0$;
+\item $x^2+y^2+6x-4y+2=0$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Phương trình có hệ số của $y^2$ là $-1$ (khác hệ số của $x^2$) nên không có dạng $x^2+y^2-2ax-2by+c=0$. Đây không phải phương trình đường tròn.
+\item Ta có $a=1$, $b=-2$, $c=6$ và $a^2+b^2-c=1+4-6=-1<0$. Đây không phải phương trình đường tròn.
+\item Ta có $a=-3$, $b=2$, $c=2$ và $a^2+b^2-c=9+4-2=11>0$. Đây là phương trình đường tròn tâm $I(-3;2)$, bán kính $R=\sqrt{11}$.
+\end{enumerate}
+}
+\end{lt}
+
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 44).} Viết phương trình đường tròn $(C)$ đi qua ba điểm $A(2;0)$, $B(0;4)$, $C(-7;3)$.
+\par \textit{Giải.} Các đoạn thẳng $AB$, $AC$ tương ứng có trung điểm là $M(1;2)$, $N\left(-\dfrac52;\dfrac32\right)$. Đường thẳng trung trực $\Delta_1$ của đoạn thẳng $AB$ đi qua $M(1;2)$ và có vectơ pháp tuyến $\overrightarrow{AB}(-2;4)$.
+Vì $\overrightarrow{AB}(-2;4)$ cùng phương với $\overrightarrow{n_1}(1;-2)$ nên $\Delta_1$ cũng nhận $\overrightarrow{n_1}(1;-2)$ là vectơ pháp tuyến.
+Do đó, phương trình của $\Delta_1$ là
+\[1(x-1)-2(y-2)=0\ \text{ hay }\ x-2y+3=0.\]
+Đường thẳng trung trực $\Delta_2$ của đoạn thẳng $AC$ đi qua $N\left(-\dfrac52;\dfrac32\right)$ và có vectơ pháp tuyến $\overrightarrow{AC}(-9;3)$.
+Vì $\overrightarrow{AC}(-9;3)$ cùng phương với $\overrightarrow{n_2}(3;-1)$ nên $\Delta_2$ cũng nhận $\overrightarrow{n_2}(3;-1)$ là vectơ pháp tuyến.
+Do đó, phương trình của $\Delta_2$ là
+\[3\left(x+\dfrac52\right)-1\left(y-\dfrac32\right)=0\ \text{ hay }\ 3x-y+9=0.\]
+Tâm $I$ của đường tròn $(C)$ cách đều ba điểm $A$, $B$, $C$ nên $I$ là giao điểm của $\Delta_1$ và $\Delta_2$.
+Vậy toạ độ của $I$ là nghiệm của hệ phương trình $\begin{cases}x-2y+3=0\\3x-y+9=0.\end{cases}$
+Suy ra $I(-3;0)$. Đường tròn $(C)$ có bán kính là $IA=5$. Vậy phương trình của $(C)$ là
+\[(x+3)^2+y^2=25.\]
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 3 (trang 45).} Viết phương trình đường tròn $(C)$ đi qua ba điểm $M(4;-5)$, $N(2;-1)$, $P(3;-8)$.
+\par
+\loigiai{Gọi phương trình của $(C)$ là $x^2+y^2-2ax-2by+c=0$ (với $a^2+b^2-c>0$). Thay toạ độ của $M$, $N$, $P$ vào phương trình, ta được hệ
+\[\begin{cases}16+25-8a+10b+c=0\\4+1-4a+2b+c=0\\9+64-6a+16b+c=0\end{cases}\Leftrightarrow\begin{cases}-8a+10b+c=-41\\-4a+2b+c=-5\\-6a+16b+c=-73.\end{cases}\]
+Trừ phương trình thứ hai cho phương trình thứ nhất và phương trình thứ ba, ta được $\begin{cases}4a-8b=36\\2a-14b=68\end{cases}\Leftrightarrow\begin{cases}a-2b=9\\a-7b=34\end{cases}$, suy ra $b=-5$, $a=-1$. Khi đó $c=-5+4a-2b=-5-4+10=1$.
+Ta có $a^2+b^2-c=1+25-1=25>0$. Vậy $(C)$ có tâm $I(-1;-5)$, bán kính $R=5$ và có phương trình
+\[(x+1)^2+(y+5)^2=25.\]}
+\end{lt}
+
+\begin{hoatdong}{Vận dụng trang 45}
+Bên trong một hồ bơi, người ta dự định thiết kế hai bể sục nửa hình tròn bằng nhau và một bể sục hình tròn (H.7.14) để người bơi có thể ngồi tựa lưng vào thành các bể sục thư giãn. Hãy tìm bán kính của các bể sục để tổng chu vi của ba bể là $32$ m mà tổng diện tích (chiếm hồ bơi) là nhỏ nhất. Trong tính toán, lấy $\pi=3{,}14$, độ dài tính theo mét và làm tròn tới chữ số thập phân thứ hai. (Xem Hình 7.14 SGK)
+
+\textit{Hướng dẫn}
+\begin{itemize}
+\item Gọi bán kính bể hình tròn và bể nửa hình tròn tương ứng là $x$, $y$ (m). Khi đó, tổng chu vi ba bể là $32$ m khi và chỉ khi
+\[1{,}57x+2{,}57y-8=0.\]
+\item Gọi tổng diện tích của ba bể sục là $S$ (m$^2$). Khi đó
+\[x^2+y^2=\dfrac{S}{3{,}14}.\]
+\item Trong mặt phẳng toạ độ $Oxy$, xét đường tròn $(C)$: $x^2+y^2=\dfrac{S}{3{,}14}$ có tâm $O(0;0)$, bán kính $R=\sqrt{\dfrac{S}{3{,}14}}$ và đường thẳng $\Delta$: $1{,}57x+2{,}57y-8=0$. Khi đó bài toán được chuyển thành: Tìm $R$ nhỏ nhất để $(C)$ và $\Delta$ có ít nhất một điểm chung, với hoành độ và tung độ đều là các số dương (H.7.15). (Xem Hình 7.15 SGK)
+\end{itemize}
+\par
+\loigiai{Chu vi bể hình tròn là $2\pi x$, chu vi mỗi bể nửa hình tròn là $\pi y+2y$. Tổng chu vi bằng $32$ m khi và chỉ khi $2\pi x+2\pi y+4y=32$, tức là $6{,}28x+10{,}28y=32$ hay $1{,}57x+2{,}57y-8=0$. Tổng diện tích ba bể là $S=\pi x^2+2\cdot\dfrac{\pi y^2}{2}=3{,}14\left(x^2+y^2\right)$.
+
+$(C)$ và $\Delta$ có điểm chung khi và chỉ khi $R\ge d(O,\Delta)$. Do đó $R$ nhỏ nhất bằng
+\[d(O,\Delta)=\dfrac{|-8|}{\sqrt{1{,}57^2+2{,}57^2}}=\dfrac{8}{\sqrt{9{,}0698}}\approx2{,}66,\]
+khi đó $(C)$ tiếp xúc với $\Delta$ tại $H$ là hình chiếu vuông góc của $O$ trên $\Delta$. Đường thẳng $OH$ có vectơ chỉ phương $(1{,}57;2{,}57)$ nên $H(1{,}57t;2{,}57t)$; thay vào phương trình $\Delta$ được $9{,}0698t=8$, $t\approx0{,}8820$. Suy ra $H(1{,}38;2{,}27)$ (làm tròn), có hoành độ và tung độ đều dương.
+
+Vậy bán kính bể hình tròn khoảng $1{,}38$ m và bán kính mỗi bể nửa hình tròn khoảng $2{,}27$ m thì tổng diện tích các bể nhỏ nhất.}
+\end{hoatdong}
+
+\subsubsection{Phương trình tiếp tuyến của đường tròn}
+\begin{hoatdong}{Hoạt động 2 trang 46}
+Cho đường tròn $(C)$: $(x-1)^2+(y-2)^2=25$ và điểm $M(4;-2)$.
+\begin{enumerate}[a)]
+\item Chứng minh điểm $M(4;-2)$ thuộc đường tròn $(C)$.
+\item Xác định tâm và bán kính của $(C)$.
+\item Gọi $\Delta$ là tiếp tuyến của $(C)$ tại $M$. Hãy chỉ ra một vectơ pháp tuyến của đường thẳng $\Delta$ (H.7.16). Từ đó, viết phương trình đường thẳng $\Delta$. (Xem Hình 7.16 SGK)
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta có $(4-1)^2+(-2-2)^2=9+16=25$ nên $M$ thuộc $(C)$.
+\item $(C)$ có tâm $I(1;2)$ và bán kính $R=5$.
+\item Tiếp tuyến $\Delta$ vuông góc với bán kính $IM$ tại $M$ nên $\Delta$ nhận $\overrightarrow{IM}=(3;-4)$ làm vectơ pháp tuyến. Phương trình của $\Delta$ là $3(x-4)-4(y+2)=0$ hay $3x-4y-20=0$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{dl}
+Cho điểm $M(x_0;y_0)$ thuộc đường tròn $(C)$: $(x-a)^2+(y-b)^2=R^2$ (tâm $I(a;b)$, bán kính $R$). Khi đó, tiếp tuyến $\Delta$ của $(C)$ tại $M(x_0;y_0)$ có vectơ pháp tuyến $\overrightarrow{MI}=(a-x_0;b-y_0)$ và phương trình
+\[(a-x_0)(x-x_0)+(b-y_0)(y-y_0)=0.\]
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 46).} Cho đường tròn $(C)$ có phương trình $(x+1)^2+(y-3)^2=5$. Điểm $M(0;1)$ có thuộc đường tròn $(C)$ hay không? Nếu có, hãy viết phương trình tiếp tuyến tại $M$ của $(C)$.
+\par \textit{Giải.} Do $(0+1)^2+(1-3)^2=5$, nên điểm $M$ thuộc $(C)$.
+Đường tròn $(C)$ có tâm là $I(-1;3)$. Tiếp tuyến của $(C)$ tại $M(0;1)$ có vectơ pháp tuyến $\overrightarrow{MI}=(-1;2)$, nên có phương trình
+\[-1(x-0)+2(y-1)=0\Leftrightarrow x-2y+2=0.\]
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 4 (trang 46).} Cho đường tròn $(C)$: $x^2+y^2-2x+4y+1=0$. Viết phương trình tiếp tuyến $\Delta$ của $(C)$ tại điểm $N(1;0)$.
+\par
+\loigiai{$(C)$ có $a=1$, $b=-2$, $c=1$, $a^2+b^2-c=4>0$ nên $(C)$ có tâm $I(1;-2)$, bán kính $R=2$. Ta có $1^2+0^2-2\cdot1+4\cdot0+1=0$ nên $N\in(C)$.
+Tiếp tuyến $\Delta$ tại $N$ có vectơ pháp tuyến $\overrightarrow{NI}=(0;-2)$, nên có phương trình
+\[0(x-1)-2(y-0)=0\Leftrightarrow y=0.\]}
+\end{lt}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
+
 \subsubsection{Phương trình đường tròn}
 \immini{\begin{kienthuc}%[Tex hóa SGK CD-CT,T8/22, Lương Như Quỳnh]%[0H3B2-2]
 		Phương trình $(x-a)^2+(y-b)^2=R^2$ được gọi là {\bf phương trình đường tròn} tâm $I(a;b)$ bán kính $R$.

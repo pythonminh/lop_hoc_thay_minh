@@ -3,75 +3,242 @@
 % Chương: Chương VII. Phương pháp tọa độ trong mặt phẳng
 % Bài: Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: SGK Toán 10 Kết nối tri thức (soạn lại theo SGK ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Vị trí tương đối giữa hai đường thẳng}
+\begin{hoatdong}{Khởi động}
+Trong mặt phẳng toạ độ, mỗi đường thẳng đều có đối tượng đại số tương ứng, gọi là phương trình của nó. Vậy các yếu tố liên quan tới đường thẳng được thể hiện như thế nào qua phương trình tương ứng?
+\par
+\loigiai{Qua phương trình của hai đường thẳng ta có thể: xét vị trí tương đối (cắt nhau, song song, trùng nhau) dựa vào số nghiệm của hệ gồm hai phương trình hoặc dựa vào các vectơ chỉ phương, vectơ pháp tuyến; tính góc giữa hai đường thẳng thông qua côsin của góc giữa hai vectơ pháp tuyến; tính khoảng cách từ một điểm đến một đường thẳng bằng công thức theo toạ độ của điểm và các hệ số của phương trình đường thẳng.}
+\end{hoatdong}
 
-\begin{kienthuc}
-Cho $\Delta_1:a_1x+b_1y+c_1=0$ và $\Delta_2:a_2x+b_2y+c_2=0$ có vectơ pháp tuyến $\vec n_1(a_1;b_1)$, $\vec n_2(a_2;b_2)$. Toạ độ giao điểm (nếu có) là nghiệm của hệ gồm hai phương trình.
+\subsubsection{Vị trí tương đối giữa hai đường thẳng}
+\begin{hoatdong}{Hoạt động 1 trang 36}
+Trong mặt phẳng toạ độ, cho hai đường thẳng
+\[\Delta_1: x-2y+3=0,\qquad \Delta_2: 3x-y-1=0.\]
+\begin{enumerate}[a)]
+\item Điểm $M(1;2)$ có thuộc cả hai đường thẳng nói trên hay không?
+\item Giải hệ $\begin{cases} x-2y+3=0\\ 3x-y-1=0.\end{cases}$
+\item Chỉ ra mối quan hệ giữa toạ độ giao điểm của $\Delta_1$ và $\Delta_2$ với nghiệm của hệ phương trình trên.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta có $1-2\cdot 2+3=0$ và $3\cdot 1-2-1=0$ nên điểm $M(1;2)$ thuộc cả hai đường thẳng $\Delta_1$ và $\Delta_2$.
+\item Từ phương trình thứ nhất, $x=2y-3$. Thay vào phương trình thứ hai: $3(2y-3)-y-1=0\Leftrightarrow 5y=10\Leftrightarrow y=2$, suy ra $x=1$. Hệ có nghiệm duy nhất $(x;y)=(1;2)$.
+\item Giao điểm của $\Delta_1$ và $\Delta_2$ là $M(1;2)$, có toạ độ chính là nghiệm của hệ phương trình trên.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{nhanxet}
+Nhận xét. Mỗi đường thẳng trong mặt phẳng toạ độ là tập hợp những điểm có toạ độ thoả mãn phương trình của đường thẳng đó. Vì vậy, bài toán tìm giao điểm của hai đường thẳng được quy về bài toán giải hệ gồm hai phương trình tương ứng.
+\end{nhanxet}
 \begin{itemize}
-\item \textbf{Cắt nhau}: hệ có nghiệm duy nhất, khi $\vec n_1$, $\vec n_2$ không cùng phương.
-\item \textbf{Song song}: hệ vô nghiệm, khi $\vec n_1$, $\vec n_2$ cùng phương và hai đường thẳng không có điểm chung.
-\item \textbf{Trùng nhau}: hệ có vô số nghiệm.
-\item \textbf{Vuông góc}: $\vec n_1\cdot\vec n_2=0$, tức là $a_1a_2+b_1b_2=0$.
+\item Trên mặt phẳng toạ độ, xét hai đường thẳng
+\[\Delta_1: a_1x+b_1y+c_1=0\ \text{ và }\ \Delta_2: a_2x+b_2y+c_2=0.\]
+Khi đó, toạ độ giao điểm của $\Delta_1$ và $\Delta_2$ là nghiệm của hệ phương trình:
+\[\begin{cases} a_1x+b_1y+c_1=0\\ a_2x+b_2y+c_2=0.\end{cases}\qquad (*)\]
 \end{itemize}
-\end{kienthuc}
+\begin{dl}
+$\Delta_1$ cắt $\Delta_2$ tại $M(x_0;y_0)\Leftrightarrow$ hệ $(*)$ có nghiệm duy nhất $(x_0;y_0)$.
 
-\begin{center}
-\begin{tabular}{|c|c|}
-\hline
-Khi $a_2$, $b_2$, $c_2$ đều khác $0$ & Kết luận \\ \hline
-$\dfrac{a_1}{a_2}\ne\dfrac{b_1}{b_2}$ & Cắt nhau \\ \hline
-$\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}\ne\dfrac{c_1}{c_2}$ & Song song \\ \hline
-$\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}=\dfrac{c_1}{c_2}$ & Trùng nhau \\ \hline
-\end{tabular}
-\end{center}
+$\Delta_1$ song song với $\Delta_2\Leftrightarrow$ hệ $(*)$ vô nghiệm.
 
+$\Delta_1$ trùng $\Delta_2\Leftrightarrow$ hệ $(*)$ có vô số nghiệm.
+\end{dl}
 \begin{chuy}
-Với hai đường thẳng $y=k_1x+m_1$ và $y=k_2x+m_2$: song song khi $k_1=k_2$, $m_1\ne m_2$; vuông góc khi $k_1k_2=-1$. Có thể dùng vectơ chỉ phương thay cho vectơ pháp tuyến.
+Chú ý. (Xem Hình 7.5 SGK)
+
+Dựa vào các vectơ chỉ phương $\overrightarrow{u_1}$, $\overrightarrow{u_2}$ hoặc các vectơ pháp tuyến $\overrightarrow{n_1}$, $\overrightarrow{n_2}$ của $\Delta_1$, $\Delta_2$, ta có:
+\begin{itemize}
+\item $\Delta_1$ và $\Delta_2$ song song hoặc trùng nhau $\Leftrightarrow$ $\overrightarrow{u_1}$ và $\overrightarrow{u_2}$ cùng phương $\Leftrightarrow$ $\overrightarrow{n_1}$ và $\overrightarrow{n_2}$ cùng phương.
+\item $\Delta_1$ và $\Delta_2$ cắt nhau $\Leftrightarrow$ $\overrightarrow{u_1}$ và $\overrightarrow{u_2}$ không cùng phương $\Leftrightarrow$ $\overrightarrow{n_1}$ và $\overrightarrow{n_2}$ không cùng phương.
+\end{itemize}
 \end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 37).} Xét vị trí tương đối giữa đường thẳng $\Delta: x-\sqrt{2}y+4\sqrt{3}=0$ và mỗi đường thẳng sau:
+\[\Delta_1: \sqrt{3}x-\sqrt{6}y+12=0;\qquad \Delta_2: \sqrt{2}x-2y=0.\]
+\par \textit{Giải.} Vì
+\[x-\sqrt{2}y+4\sqrt{3}=0\Leftrightarrow\sqrt{3}\left(x-\sqrt{2}y+4\sqrt{3}\right)=0\Leftrightarrow\sqrt{3}x-\sqrt{6}y+12=0.\]
+Vậy $\Delta$ và $\Delta_1$ là một, tức là chúng trùng nhau.
 
-\subsubsection{2. Góc giữa hai đường thẳng}
+Hai đường thẳng $\Delta$ và $\Delta_2$ có hai vectơ pháp tuyến $\vec n\left(1;-\sqrt{2}\right)$ và $\overrightarrow{n_2}\left(\sqrt{2};-2\right)$ cùng phương. Do đó, chúng song song hoặc trùng nhau. Mặt khác, điểm $O(0;0)$ thuộc đường thẳng $\Delta_2$ nhưng không thuộc đường thẳng $\Delta$, nên hai đường thẳng này không trùng nhau.
 
-\begin{kienthuc}
-Hai đường thẳng cắt nhau tạo thành bốn góc, số đo của góc \textbf{không tù} gọi là góc giữa hai đường thẳng. Hai đường thẳng song song hoặc trùng nhau có góc bằng $0^\circ$. Gọi $\varphi$ là góc giữa $\Delta_1$, $\Delta_2$:
-\[\cos\varphi=\dfrac{\left\lvert \vec n_1\cdot\vec n_2\right\rvert}{\left\lvert \vec n_1\right\rvert\cdot\left\lvert \vec n_2\right\rvert}\]\[\cos\varphi=\dfrac{\left\lvert a_1a_2+b_1b_2\right\rvert}{\sqrt{a_1^2+b_1^2}\cdot\sqrt{a_2^2+b_2^2}}.\]
-\end{kienthuc}
+Vậy $\Delta$ và $\Delta_2$ song song với nhau.
+\end{vidumau}
+\begin{nhanxet}
+Nhận xét. Giả sử hai đường thẳng $\Delta_1$, $\Delta_2$ có hai vectơ chỉ phương $\overrightarrow{u_1}$, $\overrightarrow{u_2}$ (hay hai vectơ pháp tuyến $\overrightarrow{n_1}$, $\overrightarrow{n_2}$) cùng phương. Khi đó:
+\begin{itemize}
+\item Nếu $\Delta_1$ và $\Delta_2$ có điểm chung thì $\Delta_1$ trùng $\Delta_2$.
+\item Nếu tồn tại điểm thuộc $\Delta_1$ nhưng không thuộc $\Delta_2$ thì $\Delta_1$ song song với $\Delta_2$.
+\end{itemize}
+\end{nhanxet}
+\begin{lt}
+\textit{Luyện tập 1 (trang 37).} Xét vị trí tương đối giữa các cặp đường thẳng sau:
+\begin{enumerate}[a)]
+\item $\Delta_1: x+4y-3=0$ và $\Delta_2: x-4y-3=0$;
+\item $\Delta_1: x+2y-\sqrt{5}=0$ và $\Delta_2: 2x+4y-3\sqrt{5}=0$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $\Delta_1$, $\Delta_2$ có các vectơ pháp tuyến $\overrightarrow{n_1}(1;4)$, $\overrightarrow{n_2}(1;-4)$ không cùng phương nên $\Delta_1$ và $\Delta_2$ cắt nhau. Giải hệ $\begin{cases} x+4y-3=0\\ x-4y-3=0\end{cases}$ ta được $x=3$, $y=0$. Vậy $\Delta_1$ cắt $\Delta_2$ tại điểm $(3;0)$.
+\item $\Delta_1$, $\Delta_2$ có các vectơ pháp tuyến $\overrightarrow{n_1}(1;2)$, $\overrightarrow{n_2}(2;4)=2\overrightarrow{n_1}$ cùng phương nên chúng song song hoặc trùng nhau. Điểm $\left(\sqrt{5};0\right)$ thuộc $\Delta_1$ nhưng $2\sqrt{5}+0-3\sqrt{5}=-\sqrt{5}\ne 0$ nên điểm đó không thuộc $\Delta_2$. Vậy $\Delta_1$ song song với $\Delta_2$.
+\end{enumerate}
+}
+\end{lt}
 
+\subsubsection{Góc giữa hai đường thẳng}
+\begin{hoatdong}{Hoạt động 2 trang 37}
+Hai đường thẳng $\Delta_1$ và $\Delta_2$ cắt nhau tạo thành bốn góc (H.7.6). Các số đo của bốn góc đó có mối quan hệ gì với nhau? (Xem Hình 7.6 SGK)
+\par
+\loigiai{Bốn góc tạo thành hai cặp góc đối đỉnh, các góc đối đỉnh thì bằng nhau; hai góc kề nhau thì kề bù, có tổng số đo bằng $180^\circ$. Chẳng hạn $\alpha+\varphi=180^\circ$. Do đó, trong bốn góc có hai góc bằng $\varphi$ và hai góc bằng $180^\circ-\varphi$.}
+\end{hoatdong}
+\begin{dl}
+Hai đường thẳng cắt nhau tạo thành bốn góc, số đo của góc không tù được gọi là số đo góc (hay đơn giản là góc) giữa hai đường thẳng.
+
+Góc giữa hai đường thẳng song song hoặc trùng nhau được quy ước bằng $0^\circ$.
+\end{dl}
+\begin{hoatdong}{Hoạt động 3 trang 38}
+Cho hai đường thẳng cắt nhau $\Delta_1$, $\Delta_2$ tương ứng có các vectơ pháp tuyến $\overrightarrow{n_1}$, $\overrightarrow{n_2}$. Gọi $\varphi$ là góc giữa hai đường thẳng đó (H.7.7). Nêu mối quan hệ giữa:
+\begin{enumerate}[a)]
+\item góc $\varphi$ và góc $\left(\overrightarrow{n_1},\overrightarrow{n_2}\right)$;
+\item $\cos\varphi$ và $\cos\left(\overrightarrow{n_1},\overrightarrow{n_2}\right)$.
+\end{enumerate}
+(Xem Hình 7.7 SGK)
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Nếu $\left(\overrightarrow{n_1},\overrightarrow{n_2}\right)\le 90^\circ$ thì $\varphi=\left(\overrightarrow{n_1},\overrightarrow{n_2}\right)$; nếu $\left(\overrightarrow{n_1},\overrightarrow{n_2}\right)>90^\circ$ thì $\varphi=180^\circ-\left(\overrightarrow{n_1},\overrightarrow{n_2}\right)$.
+\item Từ câu a, $\cos\varphi=\cos\left(\overrightarrow{n_1},\overrightarrow{n_2}\right)$ hoặc $\cos\varphi=-\cos\left(\overrightarrow{n_1},\overrightarrow{n_2}\right)$; mà $\cos\varphi\ge 0$ nên $\cos\varphi=\left|\cos\left(\overrightarrow{n_1},\overrightarrow{n_2}\right)\right|$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Cho hai đường thẳng
+\[\Delta_1: a_1x+b_1y+c_1=0\ \text{ và }\ \Delta_2: a_2x+b_2y+c_2=0,\]
+với các vectơ pháp tuyến $\overrightarrow{n_1}(a_1;b_1)$ và $\overrightarrow{n_2}(a_2;b_2)$ tương ứng. Khi đó, góc $\varphi$ giữa hai đường thẳng đó được xác định thông qua công thức
+\[\cos\varphi=\left|\cos\left(\overrightarrow{n_1},\overrightarrow{n_2}\right)\right|=\dfrac{\left|\overrightarrow{n_1}\cdot\overrightarrow{n_2}\right|}{\left|\overrightarrow{n_1}\right|\cdot\left|\overrightarrow{n_2}\right|}=\dfrac{\left|a_1a_2+b_1b_2\right|}{\sqrt{a_1^2+b_1^2}\cdot\sqrt{a_2^2+b_2^2}}.\]
+\end{dl}
 \begin{chuy}
-Phải lấy giá trị tuyệt đối ở tử vì $0^\circ\le\varphi\le90^\circ$. Góc giữa hai vectơ pháp tuyến có thể là góc tù, khi đó góc giữa hai đường thẳng là góc bù của nó.
+Chú ý.
+\begin{itemize}
+\item $\Delta_1\perp\Delta_2\Leftrightarrow\overrightarrow{n_1}\perp\overrightarrow{n_2}\Leftrightarrow a_1a_2+b_1b_2=0$.
+\item Nếu $\Delta_1$, $\Delta_2$ có các vectơ chỉ phương $\overrightarrow{u_1}$, $\overrightarrow{u_2}$ thì góc $\varphi$ giữa $\Delta_1$ và $\Delta_2$ cũng được xác định thông qua công thức $\cos\varphi=\left|\cos\left(\overrightarrow{u_1},\overrightarrow{u_2}\right)\right|$.
+\end{itemize}
 \end{chuy}
-
-\subsubsection{3. Khoảng cách từ một điểm đến một đường thẳng}
-
-\begin{kienthuc}
-Khoảng cách từ $M(x_0;y_0)$ đến $\Delta:ax+by+c=0$:
-\[d(M,\Delta)=\dfrac{\left\lvert ax_0+by_0+c\right\rvert}{\sqrt{a^2+b^2}}.\]
-\end{kienthuc}
-
-\begin{chuy}
-Phải đưa phương trình đường thẳng về dạng \textbf{tổng quát} trước khi thay số. Khoảng cách giữa hai đường thẳng song song bằng khoảng cách từ một điểm tuỳ ý của đường này đến đường kia.
-\end{chuy}
-
 \begin{vidumau}
-\textbf{Ví dụ 1.} Xét vị trí tương đối của $\Delta_1:x-2y+3=0$ và $\Delta_2:2x-4y+1=0$.
+\textit{Ví dụ 2 (trang 38).} Tính góc giữa hai đường thẳng
+\[\Delta_1: \sqrt{3}x-y+2=0\ \text{ và }\ \Delta_2: x-\sqrt{3}y-2=0.\]
+\par \textit{Giải.} Vectơ pháp tuyến của $\Delta_1$ là $\overrightarrow{n_1}=\left(\sqrt{3};-1\right)$, của $\Delta_2$ là $\overrightarrow{n_2}=\left(1;-\sqrt{3}\right)$.
 
-\textit{Lời giải.} $\dfrac12=\dfrac{-2}{-4}\ne\dfrac31$ nên hai đường thẳng song song.
+Gọi $\varphi$ là góc giữa hai đường thẳng $\Delta_1$ và $\Delta_2$. Ta có
+\[\cos\varphi=\left|\cos\left(\overrightarrow{n_1},\overrightarrow{n_2}\right)\right|=\dfrac{\left|\overrightarrow{n_1}\cdot\overrightarrow{n_2}\right|}{\left|\overrightarrow{n_1}\right|\cdot\left|\overrightarrow{n_2}\right|}=\dfrac{\left|\sqrt{3}\cdot 1+(-1)\cdot\left(-\sqrt{3}\right)\right|}{\sqrt{\left(\sqrt{3}\right)^2+(-1)^2}\cdot\sqrt{1^2+\left(-\sqrt{3}\right)^2}}=\dfrac{\sqrt{3}}{2}.\]
+Do đó, góc giữa $\Delta_1$ và $\Delta_2$ là $\varphi=30^\circ$.
 \end{vidumau}
-
+\begin{lt}
+\textit{Luyện tập 2 (trang 39).} Tính góc giữa hai đường thẳng
+\[\Delta_1: x+3y+2=0\ \text{ và }\ \Delta_2: y=3x+1.\]
+\par
+\loigiai{$\Delta_1$ có vectơ pháp tuyến $\overrightarrow{n_1}(1;3)$; $\Delta_2: 3x-y+1=0$ có vectơ pháp tuyến $\overrightarrow{n_2}(3;-1)$. Vì $\overrightarrow{n_1}\cdot\overrightarrow{n_2}=1\cdot 3+3\cdot(-1)=0$ nên $\Delta_1\perp\Delta_2$. Vậy góc giữa $\Delta_1$ và $\Delta_2$ là $90^\circ$.}
+\end{lt}
 \begin{vidumau}
-\textbf{Ví dụ 2.} Tính góc giữa $\Delta_1:2x-y+1=0$ và $\Delta_2:x-3y+5=0$.
-
-\textit{Lời giải.} $\vec n_1(2;-1)$, $\vec n_2(1;-3)$. $\cos\varphi=\dfrac{\left\lvert 2+3\right\rvert}{\sqrt5\cdot\sqrt{10}}=\dfrac1{\sqrt2}$ nên $\varphi=45^\circ$.
+\textit{Ví dụ 3 (trang 39).} Tính góc giữa hai đường thẳng $\Delta_1: x=3$ và $\Delta_2: \begin{cases} x=2-t\\ y=3+t.\end{cases}$
+\par \textit{Giải.} Đường thẳng $\Delta_1$ có phương trình $x-3=0$ nên có vectơ pháp tuyến $\overrightarrow{n_1}(1;0)$. Đường thẳng $\Delta_2$ có vectơ chỉ phương $\overrightarrow{u_2}(-1;1)$ nên có vectơ pháp tuyến $\overrightarrow{n_2}(1;1)$. Gọi $\varphi$ là góc giữa hai đường thẳng $\Delta_1$ và $\Delta_2$. Ta có
+\[\cos\varphi=\left|\cos\left(\overrightarrow{n_1},\overrightarrow{n_2}\right)\right|=\dfrac{\left|\overrightarrow{n_1}\cdot\overrightarrow{n_2}\right|}{\left|\overrightarrow{n_1}\right|\cdot\left|\overrightarrow{n_2}\right|}=\dfrac{|1\cdot 1+0\cdot 1|}{\sqrt{1^2+0^2}\cdot\sqrt{1^2+1^2}}=\dfrac{1}{\sqrt{2}}.\]
+Do đó, góc giữa $\Delta_1$ và $\Delta_2$ là $\varphi=45^\circ$.
 \end{vidumau}
+\begin{lt}
+\textit{Luyện tập 3 (trang 39).} Tính góc giữa hai đường thẳng $\Delta_1: \begin{cases} x=2+t\\ y=1-2t\end{cases}$ và $\Delta_2: \begin{cases} x=1+t\\ y=5+3t.\end{cases}$
+\par
+\loigiai{$\Delta_1$, $\Delta_2$ có các vectơ chỉ phương $\overrightarrow{u_1}(1;-2)$, $\overrightarrow{u_2}(1;3)$. Gọi $\varphi$ là góc giữa hai đường thẳng, ta có
+\[\cos\varphi=\left|\cos\left(\overrightarrow{u_1},\overrightarrow{u_2}\right)\right|=\dfrac{|1\cdot 1+(-2)\cdot 3|}{\sqrt{1^2+(-2)^2}\cdot\sqrt{1^2+3^2}}=\dfrac{5}{\sqrt{5}\cdot\sqrt{10}}=\dfrac{1}{\sqrt{2}}.\]
+Vậy góc giữa $\Delta_1$ và $\Delta_2$ là $\varphi=45^\circ$.}
+\end{lt}
+\begin{itemize}
+\item Xét đường thẳng $\Delta$ bất kì cắt trục hoành $Ox$ tại một điểm $A$. Điểm $A$ chia đường thẳng $\Delta$ thành hai tia, trong đó, gọi $Az$ là tia nằm phía trên trục hoành. Kí hiệu $\alpha_\Delta$ là số đo của góc $\widehat{xAz}$ (H.7.8). Thực hành luyện tập sau đây, ta sẽ thấy ý nghĩa hình học của hệ số góc.
+\end{itemize}
+\begin{lt}
+\textit{Luyện tập 4 (trang 39).} Cho đường thẳng $\Delta: y=ax+b$, với $a\ne 0$.
+\begin{enumerate}[a)]
+\item Chứng minh rằng $\Delta$ cắt trục hoành.
+\item Lập phương trình đường thẳng $\Delta_0$ đi qua $O(0;0)$ và song song (hoặc trùng) với $\Delta$.
+\item Hãy chỉ ra mối quan hệ giữa $\alpha_\Delta$ và $\alpha_{\Delta_0}$.
+\item Gọi $M$ là giao điểm của $\Delta_0$ với nửa đường tròn đơn vị và $x_0$ là hoành độ của $M$. Tính tung độ của $M$ theo $x_0$ và $a$. Từ đó, chứng minh rằng $\tan\alpha_\Delta=a$.
+\end{enumerate}
+(Xem Hình 7.8 SGK)
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Giao điểm của $\Delta$ với trục hoành có toạ độ thoả mãn $y=0$ và $ax+b=0$. Vì $a\ne 0$ nên $x=-\dfrac{b}{a}$. Vậy $\Delta$ cắt trục hoành tại điểm $A\left(-\dfrac{b}{a};0\right)$.
+\item $\Delta_0$ song song hoặc trùng với $\Delta$ nên có cùng vectơ pháp tuyến $\vec n(a;-1)$ với $\Delta$; $\Delta_0$ đi qua $O(0;0)$ nên có phương trình $a(x-0)-(y-0)=0$, hay $y=ax$.
+\item Vì $\Delta_0$ song song hoặc trùng với $\Delta$ nên tia $Az$ của $\Delta$ và tia của $\Delta_0$ nằm phía trên trục hoành cùng hướng, do đó hai góc tương ứng (đồng vị) bằng nhau: $\alpha_\Delta=\alpha_{\Delta_0}$.
+\item $M$ thuộc $\Delta_0: y=ax$ nên tung độ của $M$ là $y_0=ax_0$. Vì $M$ nằm trên nửa đường tròn đơn vị (phía trên trục hoành) nên $M(\cos\alpha_{\Delta_0};\sin\alpha_{\Delta_0})$, tức là $x_0=\cos\alpha_{\Delta_0}$, $y_0=\sin\alpha_{\Delta_0}$; hơn nữa $x_0\ne 0$ (vì nếu $x_0=0$ thì $y_0=0$, mâu thuẫn với $x_0^2+y_0^2=1$). Do đó
+\[\tan\alpha_{\Delta_0}=\dfrac{y_0}{x_0}=\dfrac{ax_0}{x_0}=a.\]
+Kết hợp với câu c, ta được $\tan\alpha_\Delta=\tan\alpha_{\Delta_0}=a$.
+\end{enumerate}
+}
+\end{lt}
 
+\subsubsection{Khoảng cách từ một điểm đến một đường thẳng}
+\begin{hoatdong}{Hoạt động 4 trang 40}
+Cho điểm $M(x_0;y_0)$ và đường thẳng $\Delta: ax+by+c=0$ có vectơ pháp tuyến $\vec n(a;b)$. Gọi $H$ là hình chiếu vuông góc của $M$ trên $\Delta$ (H 7.9). (Xem Hình 7.9 SGK)
+\begin{enumerate}[a)]
+\item Chứng minh rằng $\left|\vec n\cdot\overrightarrow{HM}\right|=\sqrt{a^2+b^2}\cdot HM$.
+\item Giả sử $H$ có toạ độ $(x_1;y_1)$. Chứng minh rằng:
+\[\vec n\cdot\overrightarrow{HM}=a(x_0-x_1)+b(y_0-y_1)=ax_0+by_0+c.\]
+\item Chứng minh rằng $HM=\dfrac{\left|ax_0+by_0+c\right|}{\sqrt{a^2+b^2}}$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Hai vectơ $\vec n$ và $\overrightarrow{HM}$ cùng vuông góc với $\Delta$ nên cùng phương, góc giữa chúng bằng $0^\circ$ hoặc $180^\circ$ (nếu $M\in\Delta$ thì $\overrightarrow{HM}=\vec 0$, đẳng thức hiển nhiên). Do đó $\left|\vec n\cdot\overrightarrow{HM}\right|=\left|\vec n\right|\cdot\left|\overrightarrow{HM}\right|=\sqrt{a^2+b^2}\cdot HM$.
+\item Ta có $\overrightarrow{HM}=(x_0-x_1;y_0-y_1)$ nên $\vec n\cdot\overrightarrow{HM}=a(x_0-x_1)+b(y_0-y_1)=ax_0+by_0-(ax_1+by_1)$. Vì $H\in\Delta$ nên $ax_1+by_1+c=0$, tức là $-(ax_1+by_1)=c$. Vậy $\vec n\cdot\overrightarrow{HM}=ax_0+by_0+c$.
+\item Từ câu a và câu b suy ra $\sqrt{a^2+b^2}\cdot HM=\left|ax_0+by_0+c\right|$, hay $HM=\dfrac{\left|ax_0+by_0+c\right|}{\sqrt{a^2+b^2}}$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Cho điểm $M(x_0;y_0)$ và đường thẳng $\Delta: ax+by+c=0$. Khoảng cách từ điểm $M$ đến đường thẳng $\Delta$, kí hiệu là $d(M,\Delta)$, được tính bởi công thức
+\[d(M,\Delta)=\dfrac{\left|ax_0+by_0+c\right|}{\sqrt{a^2+b^2}}.\]
+\end{dl}
 \begin{vidumau}
-\textbf{Ví dụ 3.} Trên bản đồ toạ độ (đơn vị kilômét), một con đường thẳng có phương trình $4x-3y+10=0$, trạm y tế ở $M(2;1)$. Tính khoảng cách ngắn nhất từ trạm đến con đường.
-
-\textit{Lời giải.} $d=\dfrac{\left\lvert 4\cdot2-3\cdot1+10\right\rvert}{\sqrt{4^2+(-3)^2}}=\dfrac{15}5=3$ kilômét.
+\textit{Ví dụ 4 (trang 40).} Tính khoảng cách từ điểm $M(2;4)$ đến đường thẳng $\Delta: 3x+4y-12=0$.
+\par \textit{Giải.} Áp dụng công thức tính khoảng cách từ điểm $M$ đến đường thẳng $\Delta$, ta có
+\[d(M,\Delta)=\dfrac{|3\cdot 2+4\cdot 4-12|}{\sqrt{3^2+4^2}}=\dfrac{10}{5}=2.\]
+Vậy khoảng cách từ điểm $M$ đến đường thẳng $\Delta$ là $2$.
 \end{vidumau}
+\begin{hoatdong}{Trải nghiệm trang 40}
+Đo trực tiếp khoảng cách từ điểm $M$ đến đường thẳng $\Delta$ (H 7.10) và giải thích vì sao kết quả đo đạc đó phù hợp với kết quả tính toán trong lời giải của Ví dụ 4. (Xem Hình 7.10 SGK)
+\par
+\loigiai{Đo độ dài đoạn $MH$ (với $H$ là hình chiếu vuông góc của $M$ trên $\Delta$) trên lưới ô vuông ta được $MH\approx 2$ (đơn vị). Kết quả này phù hợp với Ví dụ 4 vì khoảng cách từ $M$ đến $\Delta$ chính là độ dài đoạn $MH$, và công thức $d(M,\Delta)$ được chứng minh trong HĐ4 tính đúng độ dài này. Thật vậy, đường thẳng qua $M$ vuông góc với $\Delta$ có phương trình tham số $x=2+3t$, $y=4+4t$; thay vào phương trình $\Delta$ được $t=-0{,}4$, nên $H(0{,}8;2{,}4)$ và $MH=\sqrt{1{,}2^2+1{,}6^2}=2$.}
+\end{hoatdong}
+\begin{lt}
+\textit{Luyện tập 5 (trang 40).} Tính khoảng cách từ điểm $M(1;2)$ đến đường thẳng
+\[\Delta: \begin{cases} x=5+3t\\ y=-5-4t.\end{cases}\]
+\par
+\loigiai{$\Delta$ đi qua điểm $(5;-5)$, có vectơ chỉ phương $\vec u(3;-4)$ nên có vectơ pháp tuyến $\vec n(4;3)$. Phương trình tổng quát của $\Delta$ là $4(x-5)+3(y+5)=0$, hay $4x+3y-5=0$. Do đó
+\[d(M,\Delta)=\dfrac{|4\cdot 1+3\cdot 2-5|}{\sqrt{4^2+3^2}}=\dfrac{5}{5}=1.\]}
+\end{lt}
+\begin{hoatdong}{Vận dụng trang 41}
+Nhân dịp nghỉ hè, Nam về quê ở với ông bà nội. Nhà ông bà nội có một ao cá có dạng hình chữ nhật $ABCD$ với chiều dài $AD=15$ m, chiều rộng $AB=12$ m. Phần tam giác $DEF$ là nơi ông bà nuôi vịt, $AE=5$ m, $CF=6$ m (H.7.11). (Xem Hình 7.11 SGK)
+\begin{enumerate}[a)]
+\item Chọn hệ trục toạ độ $Oxy$, có điểm $O$ trùng với điểm $B$, các tia $Ox$, $Oy$ tương ứng trùng với các tia $BC$, $BA$. Chọn $1$ đơn vị độ dài trên mặt phẳng toạ độ tương ứng với $1$ m trong thực tế. Hãy xác định toạ độ của các điểm $A$, $B$, $C$, $D$, $E$, $F$ và viết phương trình đường thẳng $EF$.
+\item Nam đứng ở vị trí $B$ câu cá và có thể quăng lưỡi câu xa $10{,}7$ m. Hỏi lưỡi câu có thể rơi vào nơi nuôi vịt hay không?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta có $B(0;0)$, $A(0;12)$, $C(15;0)$, $D(15;12)$, $E(5;12)$, $F(15;6)$.
+
+Đường thẳng $EF$ có vectơ chỉ phương $\overrightarrow{EF}=(10;-6)$, hay $\vec u(5;-3)$, nên có vectơ pháp tuyến $\vec n(3;5)$. Phương trình đường thẳng $EF$ là $3(x-5)+5(y-12)=0$, hay $3x+5y-75=0$.
+\item Khoảng cách từ $B$ đến đường thẳng $EF$ là
+\[d(B,EF)=\dfrac{|3\cdot 0+5\cdot 0-75|}{\sqrt{3^2+5^2}}=\dfrac{75}{\sqrt{34}}\approx 12{,}86\ \text{(m)}.\]
+Mọi điểm của tam giác $DEF$ nằm khác phía với $B$ đối với đường thẳng $EF$ (hoặc nằm trên $EF$) nên khoảng cách từ $B$ đến mọi điểm của nơi nuôi vịt đều không nhỏ hơn $12{,}86$ m $>10{,}7$ m. Vậy lưỡi câu không thể rơi vào nơi nuôi vịt.
+\end{enumerate}
+}
+\end{hoatdong}
 
 \begin{emdahoc}
 \begin{itemize}
@@ -79,13 +246,23 @@ Phải đưa phương trình đường thẳng về dạng \textbf{tổng quát}
 \item Công thức tính góc giữa hai đường thẳng và khoảng cách từ một điểm đến đường thẳng.
 \end{itemize}
 \end{emdahoc}
-
 \begin{emcothe}
 \begin{itemize}
 \item Viết phương trình đường thẳng song song, vuông góc hoặc tạo góc cho trước.
 \item Giải bài toán thực tế về khoảng cách ngắn nhất.
 \end{itemize}
 \end{emcothe}
+\begin{emcobiet}
+Em có biết? Cơ sở toán học cho các tính toán trong phần mềm GeoGebra. (Xem Hình 7.12 SGK)
+
+Hình 7.12 được chụp lại từ một màn hình máy tính đang sử dụng phần mềm vẽ hình GeoGebra:
+\begin{itemize}
+\item Chọn chức năng vẽ điểm, sau đó, nháy chuột vào ba điểm $A$, $B$, $C$ trên cửa sổ màn hình, phần mềm tự động xác định toạ độ của ba điểm đó là $A(2;4)$, $B(-4;1)$, $C(3;-2)$.
+\item Chọn chức năng vẽ đường thẳng $\Delta$ đi qua hai điểm, sau đó, nháy vào hai điểm $A$, $B$ ta được đường thẳng $\Delta$ đi qua hai điểm $A$, $B$; phần mềm tự động xác định được phương trình của đường thẳng là $x-2y+6=0$.
+\item Chọn chức năng tính khoảng cách, sau đó, nháy vào điểm $C$ và đường thẳng $\Delta$, phần mềm sẽ tự động cho ta khoảng cách từ $C$ tới đường thẳng $\Delta$ là $5{,}81$.
+\end{itemize}
+Cơ sở toán học để phần mềm có được tính toán nói trên là các công thức đã được nêu ra trong bài học này.
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}
