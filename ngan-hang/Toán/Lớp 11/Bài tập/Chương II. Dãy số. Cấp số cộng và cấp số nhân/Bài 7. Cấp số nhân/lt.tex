@@ -3,70 +3,193 @@
 % Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
 % Bài: Bài 7. Cấp số nhân
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: SGK Toán 11 Kết nối tri thức, tập một (soạn lại theo SGK ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Định nghĩa}
+\begin{hoatdong}{Khởi động}
+Một công ty tuyển một chuyên gia về công nghệ thông tin với mức lương năm đầu là 240 triệu đồng và cam kết sẽ tăng thêm 5\% lương mỗi năm so với năm liền trước đó. Tính tổng số lương mà chuyên gia đó nhận được sau khi làm việc cho công ty 10 năm (làm tròn đến triệu đồng).
+\par
+\loigiai{Lương hằng năm (triệu đồng) của chuyên gia lập thành một cấp số nhân, với số hạng đầu $u_1=240$ và công bội $q=1{,}05$. Tổng số lương sau 10 năm là tổng của 10 số hạng đầu của cấp số nhân này:
+\[S_{10}=\dfrac{u_1\left(1-q^{10}\right)}{1-q}=\dfrac{240\left[1-(1{,}05)^{10}\right]}{1-1{,}05}\approx 3\,019.\]
+Vậy tổng số lương của chuyên gia đó sau 10 năm là khoảng 3\,019 triệu đồng.}
+\end{hoatdong}
 
-\begin{dinhnghia}
-\textbf{Cấp số nhân} là dãy số (hữu hạn hoặc vô hạn) mà kể từ số hạng thứ hai, mỗi số hạng bằng tích của số hạng đứng ngay trước nó với một số không đổi $q$:
-\[u_n=u_{n-1}\cdot q\quad(n\ge2).\]
-Số $q$ gọi là \textbf{công bội}.
-\end{dinhnghia}
-
+\subsubsection{Định nghĩa}
+\begin{hoatdong}{Hoạt động 1 trang 52}
+\textit{Nhận biết cấp số nhân.}
+Cho dãy số $(u_n)$ với $u_n=3\cdot 2^n$.
+\begin{enumerate}[a)]
+\item Viết năm số hạng đầu của dãy số này.
+\item Dự đoán hệ thức truy hồi liên hệ giữa $u_n$ và $u_{n-1}$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $u_1=6$, $u_2=12$, $u_3=24$, $u_4=48$, $u_5=96$.
+\item Ta có $\dfrac{u_n}{u_{n-1}}=\dfrac{3\cdot 2^n}{3\cdot 2^{n-1}}=2$, nên $u_n=2u_{n-1}$ với $n\ge 2$.
+\end{enumerate}
+}
+\end{hoatdong}
 \begin{chuy}
-Để chứng minh $(u_n)$ gồm các số khác $0$ là cấp số nhân, ta chứng minh tỉ số $\dfrac{u_{n+1}}{u_n}$ là \textbf{hằng số} không phụ thuộc $n$.
+Hãy xét tỉ số $\dfrac{u_n}{u_{n-1}}$.
 \end{chuy}
-
-\subsubsection{2. Số hạng tổng quát và tính chất}
-
-\begin{kienthuc}
-\[u_n=u_1\cdot q^{n-1}.\]
+\begin{dl}
 \begin{itemize}
-\item Ba số hạng liên tiếp: $u_k^2=u_{k-1}\cdot u_{k+1}$ với $k\ge2$.
-\item Khi $q<0$ các số hạng (khác $0$) đan dấu.
+\item \textit{Cấp số nhân} là một dãy số (hữu hạn hay vô hạn), trong đó kể từ số hạng thứ hai, mỗi số hạng đều là tích của số hạng đứng ngay trước nó với một số không đổi $q$.
+
+Số $q$ được gọi là \textit{công bội} của cấp số nhân.
+\item Cấp số nhân $(u_n)$ với công bội $q$ được cho bởi hệ thức truy hồi
+\[u_n=u_{n-1}\cdot q \text{ với } n\ge 2.\]
 \end{itemize}
-\end{kienthuc}
+\end{dl}
+\begin{hoatdong}{Câu hỏi trang 52}
+Dãy số không đổi $a, a, a, \ldots$ có phải là một cấp số nhân không?
+\par
+\loigiai{Có. Kể từ số hạng thứ hai, mỗi số hạng đều bằng tích của số hạng đứng ngay trước nó với 1 ($a=a\cdot 1$). Vậy dãy số không đổi $a, a, a, \ldots$ là một cấp số nhân với công bội $q=1$.}
+\end{hoatdong}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 52).} Cho cấp số nhân có số hạng đầu $u_1=5$ và công bội $q=-2$. Viết năm số hạng đầu của cấp số nhân này.
+\par \textit{Giải.} Năm số hạng đầu của cấp số nhân này là:
+\[u_1=5,\ u_2=u_1\cdot q=5\cdot(-2)=-10,\ u_3=u_2\cdot q=(-10)\cdot(-2)=20,\]
+\[u_4=u_3\cdot q=20\cdot(-2)=-40,\ u_5=u_4\cdot q=(-40)\cdot(-2)=80.\]
+\end{vidumau}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 52).} Cho dãy số $(u_n)$ với $u_n=\dfrac{1}{3^{n-1}}$. Chứng minh rằng dãy số này là một cấp số nhân. Xác định số hạng đầu và công bội của nó.
+\par \textit{Giải.} Với mọi $n\ge 2$, ta có
+\[\dfrac{u_n}{u_{n-1}}=\dfrac{1}{3^{n-1}}\cdot\dfrac{3^{n-2}}{1}=\dfrac{1}{3},\]
+tức là $u_n=\dfrac{1}{3}\cdot u_{n-1}$ với mọi $n\ge 2$.
 
-\subsubsection{3. Tổng của n số hạng đầu}
-
-\begin{kienthuc}
-\[S_n=\dfrac{u_1(1-q^n)}{1-q}\quad(q\ne1).\]
-Khi $q=1$ thì $S_n=n\cdot u_1$.
-\end{kienthuc}
-
+Vậy $(u_n)$ là một cấp số nhân với số hạng đầu $u_1=\dfrac{1}{3^0}=1$ và công bội $q=\dfrac{1}{3}$.
+\end{vidumau}
 \begin{chuy}
-Số mũ của $q$ trong $u_n$ là $n-1$, còn trong $S_n$ là $n$. Từ $u_k^2=u_{k-1}u_{k+1}$ có thể tìm được hai giá trị trái dấu của $u_k$, phải xét đủ.
+Để chứng minh dãy số $(u_n)$ gồm các số khác 0 là một cấp số nhân, hãy chứng minh tỉ số $\dfrac{u_n}{u_{n-1}}$ không đổi.
 \end{chuy}
+\begin{lt}
+\textit{Luyện tập 1 (trang 53).} Cho dãy số $(u_n)$ với $u_n=2\cdot 5^n$. Chứng minh rằng dãy số này là một cấp số nhân. Xác định số hạng đầu và công bội của nó.
+\par
+\loigiai{Các số hạng của dãy đều khác 0. Với mọi $n\ge 2$, ta có
+\[\dfrac{u_n}{u_{n-1}}=\dfrac{2\cdot 5^n}{2\cdot 5^{n-1}}=5,\]
+tức là $u_n=5u_{n-1}$ với mọi $n\ge 2$.
 
-\begin{center}
-\begin{tabular}{|c|c|c|}
-\hline
- & Cấp số cộng & Cấp số nhân \\ \hline
-Truy hồi & $u_{n+1}=u_n+d$ & $u_{n+1}=u_n\cdot q$ \\ \hline
-Tổng quát & $u_1+(n-1)d$ & $u_1\cdot q^{n-1}$ \\ \hline
-Tính chất & $2u_k=u_{k-1}+u_{k+1}$ & $u_k^2=u_{k-1}u_{k+1}$ \\ \hline
-\end{tabular}
-\end{center}
+Vậy $(u_n)$ là một cấp số nhân với số hạng đầu $u_1=2\cdot 5=10$ và công bội $q=5$.}
+\end{lt}
 
+\subsubsection{Số hạng tổng quát}
+\begin{hoatdong}{Hoạt động 2 trang 53}
+\textit{Công thức số hạng tổng quát của cấp số nhân.}
+Cho cấp số nhân $(u_n)$ với số hạng đầu $u_1$ và công bội $q$.
+\begin{enumerate}[a)]
+\item Tính các số hạng $u_2, u_3, u_4, u_5$ theo $u_1$ và $q$.
+\item Dự đoán công thức tính số hạng thứ $n$ theo $u_1$ và $q$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $u_2=u_1q$, $u_3=u_2q=u_1q^2$, $u_4=u_3q=u_1q^3$, $u_5=u_4q=u_1q^4$.
+\item Dự đoán: $u_n=u_1\cdot q^{n-1}$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Nếu một cấp số nhân có số hạng đầu $u_1$ và công bội $q$ thì \textit{số hạng tổng quát} $u_n$ của nó được xác định bởi công thức
+\[u_n=u_1\cdot q^{n-1} \text{ với } n\ge 2.\]
+\end{dl}
 \begin{vidumau}
-\textbf{Ví dụ 1.} Cấp số nhân $(u_n)$ có $u_2=6$ và $u_5=48$. Tìm $u_1$, $q$ và $S_8$.
+\textit{Ví dụ 3 (trang 53).} Tìm năm số hạng đầu và số hạng thứ 100 của cấp số nhân: $8, -4, \ldots$
+\par \textit{Giải.} Cấp số nhân này có số hạng đầu $u_1=8$ và công bội $q=\dfrac{-4}{8}=-\dfrac{1}{2}$.
 
-\textit{Lời giải.} $q^3=\dfrac{u_5}{u_2}=8$ nên $q=2$, $u_1=3$. $S_8=\dfrac{3(1-2^8)}{1-2}=765$.
+Do đó năm số hạng đầu là: $8, -4, 2, -1, \dfrac{1}{2}$.
+
+Số hạng thứ 100 là: $u_{100}=u_1\cdot q^{99}=8\cdot\left(-\dfrac{1}{2}\right)^{99}=-\dfrac{1}{2^{96}}$.
 \end{vidumau}
-
 \begin{vidumau}
-\textbf{Ví dụ 2.} Một loại vi khuẩn cứ $20$ phút lại nhân đôi số lượng. Ban đầu có $1\,000$ con. Hỏi sau $3$ giờ có bao nhiêu con?
+\textit{Ví dụ 4 (trang 53).} Cho một cấp số nhân gồm các số hạng dương. Biết số hạng thứ 10 bằng 1\,536 và số hạng thứ 12 bằng 6\,144. Tìm số hạng thứ 20 của cấp số nhân đó.
+\par \textit{Giải.} Giả sử $u_1$ là số hạng đầu và $q$ là công bội của cấp số nhân đã cho. Ta có:
+\[\begin{cases} u_{10}=u_1\cdot q^9=1\,536\\ u_{12}=u_1\cdot q^{11}=6\,144.\end{cases}\]
+Từ đây suy ra $q^2=4$, tức là $q=2$ hoặc $q=-2$.
 
-\textit{Lời giải.} $3$ giờ có $9$ lần nhân đôi. Số vi khuẩn là $1\,000\cdot2^9=512\,000$ con.
+Với $q=2$, ta tính được $u_1=3$.
+
+Với $q=-2$ ta tính được $u_1=-3$ (trường hợp này loại vì $u_1>0$ theo giả thiết).
+
+Do đó $u_1=3$ và $q=2$.
+
+Vậy số hạng thứ 20 của cấp số nhân đã cho là $u_{20}=u_1\cdot q^{19}=3\cdot 2^{19}=1\,572\,864$.
 \end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 54).} Trong một lọ nuôi cấy vi khuẩn, ban đầu có 5\,000 con vi khuẩn và số lượng vi khuẩn tăng lên thêm 8\% mỗi giờ. Hỏi sau 5 giờ thì số lượng vi khuẩn là bao nhiêu?
+\par
+\loigiai{Gọi $u_1=5\,000$ là số vi khuẩn ban đầu và $u_{n+1}$ là số vi khuẩn sau $n$ giờ. Vì mỗi giờ số vi khuẩn tăng thêm 8\% nên $u_{n+1}=u_n\cdot 1{,}08$, tức là $(u_n)$ là cấp số nhân với số hạng đầu $u_1=5\,000$ và công bội $q=1{,}08$.
 
+Số vi khuẩn sau 5 giờ là
+\[u_6=u_1\cdot q^5=5\,000\cdot(1{,}08)^5\approx 7\,346{,}64.\]
+Vậy sau 5 giờ có khoảng 7\,347 con vi khuẩn.}
+\end{lt}
+
+\subsubsection{Tổng của $n$ số hạng đầu của một cấp số nhân}
+\begin{hoatdong}{Hoạt động 3 trang 54}
+\textit{Xây dựng công thức tính tổng $n$ số hạng đầu của cấp số nhân.}
+Cho cấp số nhân $(u_n)$ với số hạng đầu $u_1=a$ và công bội $q\ne 1$.
+
+Để tính \textit{tổng của $n$ số hạng đầu}
+\[S_n=u_1+u_2+\ldots+u_{n-1}+u_n,\]
+thực hiện lần lượt các yêu cầu sau:
+\begin{enumerate}[a)]
+\item Biểu diễn mỗi số hạng trong tổng trên theo $u_1$ và $q$ để được biểu thức tính tổng $S_n$ chỉ chứa $u_1$ và $q$.
+\item Từ kết quả phần a, nhân cả hai vế với $q$ để được biểu thức tính tích $q\cdot S_n$ chỉ chứa $u_1$ và $q$.
+\item Trừ từng vế hai đẳng thức nhận được ở a và b và giản ước các số hạng đồng dạng để tính $(1-q)S_n$ theo $u_1$ và $q$. Từ đó suy ra công thức tính $S_n$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $S_n=u_1+u_1q+u_1q^2+\ldots+u_1q^{n-2}+u_1q^{n-1}$.
+\item $q\cdot S_n=u_1q+u_1q^2+u_1q^3+\ldots+u_1q^{n-1}+u_1q^n$.
+\item Trừ từng vế, các số hạng $u_1q, u_1q^2, \ldots, u_1q^{n-1}$ triệt tiêu, nên
+\[(1-q)S_n=u_1-u_1q^n=u_1\left(1-q^n\right).\]
+Vì $q\ne 1$ nên $S_n=\dfrac{u_1\left(1-q^n\right)}{1-q}$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Cho cấp số nhân $(u_n)$ với công bội $q\ne 1$. Đặt $S_n=u_1+u_2+\ldots+u_n$. Khi đó
+\[S_n=\dfrac{u_1\left(1-q^n\right)}{1-q}.\]
+\end{dl}
+\begin{hoatdong}{Câu hỏi trang 54}
+Nếu cấp số nhân có công bội $q=1$ thì tổng $n$ số hạng đầu $S_n$ của nó bằng bao nhiêu?
+\par
+\loigiai{Nếu $q=1$ thì $u_1=u_2=\ldots=u_n$, do đó $S_n=n\cdot u_1$.}
+\end{hoatdong}
 \begin{vidumau}
-\textbf{Ví dụ 3.} Gửi $100$ triệu đồng với lãi suất $6\%$ một năm, lãi nhập vào vốn hằng năm. Sau $5$ năm nhận được bao nhiêu tiền?
-
-\textit{Lời giải.} Số tiền sau mỗi năm lập thành cấp số nhân có công bội $1{,}06$. Sau $5$ năm: $100\cdot1{,}06^5\approx133{,}8$ triệu đồng.
+\textit{Ví dụ 5 (trang 54).} Giải bài toán ở \textit{tình huống mở đầu}.
+\par \textit{Giải.} Lương hằng năm (triệu đồng) của chuyên gia lập thành một cấp số nhân, với số hạng đầu $u_1=240$ và công bội $q=1{,}05$. Tổng số lương của chuyên gia đó sau 10 năm chính là tổng của 10 số hạng đầu của cấp số nhân này và bằng
+\[S_{10}=\dfrac{u_1\left(1-q^{10}\right)}{1-q}=\dfrac{240\left[1-(1{,}05)^{10}\right]}{1-1{,}05}\approx 3\,019.\]
+Vậy tổng số lương (làm tròn đến triệu đồng) của chuyên gia đó sau 10 năm là 3\,019 triệu đồng hay 3,019 tỉ đồng.
 \end{vidumau}
+\begin{vidumau}
+\textit{Ví dụ 6 (trang 54).} Cần lấy tổng của bao nhiêu số hạng đầu của cấp số nhân $2, 6, 18, \ldots$ để được kết quả bằng 728?
+\par \textit{Giải.} Cấp số nhân này có số hạng đầu $u_1=2$ và công bội $q=3$. Gọi $n$ là số các số hạng đầu cần lấy. Ta có
+\[728=S_n=u_1+u_2+\ldots+u_n=\dfrac{u_1\left(1-q^n\right)}{1-q}=\dfrac{2\left(1-3^n\right)}{1-3}=3^n-1.\]
+Từ đây ta được $3^n=729=3^6$. Suy ra $n=6$.
+
+Vậy phải lấy 6 số hạng đầu của cấp số nhân đã cho để được tổng bằng 728.
+\end{vidumau}
+\begin{hoatdong}{Vận dụng trang 55}
+Một nhà máy tuyển thêm công nhân vào làm việc trong thời hạn ba năm và đưa ra hai phương án lựa chọn về lương như sau:
+\begin{itemize}
+\item Phương án 1: Lương tháng khởi điểm là 5 triệu đồng và sau mỗi quý, lương tháng sẽ tăng thêm 500 nghìn đồng.
+\item Phương án 2: Lương tháng khởi điểm là 5 triệu đồng và sau mỗi quý, lương tháng sẽ tăng thêm 5\%.
+\end{itemize}
+Với phương án nào thì tổng lương nhận được sau ba năm làm việc của người công nhân sẽ lớn hơn?
+\par
+\loigiai{Ba năm gồm 12 quý, mỗi quý có 3 tháng cùng mức lương tháng.
+
+Phương án 1: Lương tháng (triệu đồng) ở các quý lập thành cấp số cộng với $u_1=5$, $d=0{,}5$. Tổng lương sau ba năm là
+\[3\cdot S_{12}=3\cdot\dfrac{12}{2}\left[2\cdot 5+11\cdot 0{,}5\right]=3\cdot 93=279 \text{ (triệu đồng)}.\]
+Phương án 2: Lương tháng (triệu đồng) ở các quý lập thành cấp số nhân với $u_1=5$, $q=1{,}05$. Tổng lương sau ba năm là
+\[3\cdot S_{12}=3\cdot\dfrac{5\left[1-(1{,}05)^{12}\right]}{1-1{,}05}\approx 238{,}76 \text{ (triệu đồng)}.\]
+Vậy với phương án 1 thì tổng lương nhận được sau ba năm làm việc sẽ lớn hơn.}
+\end{hoatdong}
 
 \begin{emdahoc}
 \begin{itemize}
@@ -74,7 +197,6 @@ Tính chất & $2u_k=u_{k-1}+u_{k+1}$ & $u_k^2=u_{k-1}u_{k+1}$ \\ \hline
 \item Công thức tính tổng $n$ số hạng đầu khi $q\ne1$.
 \end{itemize}
 \end{emdahoc}
-
 \begin{emcothe}
 \begin{itemize}
 \item Nhận biết đại lượng tăng, giảm theo tỉ lệ không đổi.

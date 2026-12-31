@@ -3,54 +3,174 @@
 % Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
 % Bài: Bài 6. Cấp số cộng
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: SGK Toán 11 Kết nối tri thức, tập một (soạn lại theo SGK ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Định nghĩa}
+\begin{hoatdong}{Khởi động}
+Một nhà hát có 25 hàng ghế với 16 ghế ở hàng thứ nhất, 18 ghế ở hàng thứ hai, 20 ghế ở hàng thứ ba và cứ tiếp tục theo quy luật đó, tức là hàng sau nhiều hơn hàng liền trước nó 2 ghế. Tính tổng số ghế của nhà hát đó. (Xem hình SGK trang 48)
+\par
+\loigiai{Số ghế ở mỗi hàng của nhà hát lập thành một cấp số cộng, gồm 25 số hạng, với số hạng đầu $u_1=16$ và công sai $d=2$. Tổng các số hạng này là
+\[S_{25}=\dfrac{25}{2}\left[2u_1+(25-1)d\right]=\dfrac{25}{2}\left[2\cdot 16+24\cdot 2\right]=1\,000.\]
+Vậy nhà hát đó có tổng cộng 1\,000 ghế.}
+\end{hoatdong}
 
-\begin{dinhnghia}
-\textbf{Cấp số cộng} là dãy số (hữu hạn hoặc vô hạn) mà kể từ số hạng thứ hai, mỗi số hạng bằng số hạng đứng ngay trước nó cộng với một số không đổi $d$:
-\[u_n=u_{n-1}+d\quad(n\ge2).\]
-Số $d$ gọi là \textbf{công sai}. Khi $d=0$ thì mọi số hạng bằng nhau.
-\end{dinhnghia}
-
-\begin{chuy}
-Để chứng minh $(u_n)$ là cấp số cộng, ta chứng minh hiệu $u_{n+1}-u_n$ là \textbf{hằng số} không phụ thuộc $n$. Để chứng tỏ không phải cấp số cộng, chỉ cần chỉ ra $u_3-u_2\ne u_2-u_1$ hoặc một cặp hiệu khác nhau.
-\end{chuy}
-
-\subsubsection{2. Số hạng tổng quát và tính chất}
-
-\begin{kienthuc}
-\[u_n=u_1+(n-1)d.\]
+\subsubsection{Định nghĩa}
+\begin{hoatdong}{Hoạt động 1 trang 48}
+\textit{Nhận biết cấp số cộng.}
+Cho dãy số $(u_n)$ gồm tất cả các số tự nhiên lẻ, xếp theo thứ tự tăng dần.
+\begin{enumerate}[a)]
+\item Viết năm số hạng đầu của dãy số.
+\item Dự đoán công thức biểu diễn số hạng $u_n$ theo số hạng $u_{n-1}$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Năm số hạng đầu của dãy số là: $1,\ 3,\ 5,\ 7,\ 9$.
+\item Mỗi số hạng (kể từ số hạng thứ hai) hơn số hạng đứng ngay trước nó 2 đơn vị, nên dự đoán $u_n=u_{n-1}+2$ với $n\ge 2$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
 \begin{itemize}
-\item Suy ra $d=\dfrac{u_m-u_k}{m-k}$ với $m\ne k$.
-\item Ba số hạng liên tiếp: $u_k=\dfrac{u_{k-1}+u_{k+1}}2$ với $k\ge2$.
-\item $d>0$: dãy số tăng; $d<0$: dãy số giảm.
+\item \textit{Cấp số cộng} là một dãy số (hữu hạn hay vô hạn), trong đó kể từ số hạng thứ hai, mỗi số hạng đều bằng số hạng đứng ngay trước nó cộng với một số không đổi $d$.
+
+Số $d$ được gọi là \textit{công sai} của cấp số cộng.
+\item Cấp số cộng $(u_n)$ với công sai $d$ được cho bởi hệ thức truy hồi
+\[u_n=u_{n-1}+d \text{ với } n\ge 2.\]
 \end{itemize}
-\end{kienthuc}
+\end{dl}
+\begin{hoatdong}{Câu hỏi trang 48}
+Dãy số không đổi $a, a, a, \ldots$ có phải là một cấp số cộng không?
+\par
+\loigiai{Có. Kể từ số hạng thứ hai, mỗi số hạng đều bằng số hạng đứng ngay trước nó cộng với 0 ($a=a+0$). Vậy dãy số không đổi $a, a, a, \ldots$ là một cấp số cộng với công sai $d=0$.}
+\end{hoatdong}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 48).} Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1=2$ và công sai $d=3$. Hãy viết năm số hạng đầu của cấp số cộng này.
+\par \textit{Giải.} Năm số hạng đầu của cấp số cộng này là:
+\[u_1=2,\ u_2=u_1+d=2+3=5,\ u_3=u_2+d=5+3=8,\]
+\[u_4=u_3+d=8+3=11,\ u_5=u_4+d=11+3=14.\]
+\end{vidumau}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 49).} Cho dãy số $(u_n)$ với $u_n=5n-1$. Chứng minh rằng $(u_n)$ là một cấp số cộng. Tìm số hạng đầu $u_1$ và công sai $d$ của nó.
+\par \textit{Giải.} Ta có $u_n-u_{n-1}=(5n-1)-\left[5(n-1)-1\right]=5$, với mọi $n\ge 2$.
 
-\subsubsection{3. Tổng của n số hạng đầu}
-
-\begin{kienthuc}
-\[S_n=\dfrac{n(u_1+u_n)}2=\dfrac n2\left[2u_1+(n-1)d\right].\]
-\end{kienthuc}
-
+Do đó $(u_n)$ là cấp số cộng có số hạng đầu $u_1=5\cdot 1-1=4$ và công sai $d=5$.
+\end{vidumau}
 \begin{chuy}
-Khi cần gọi ba số lập thành cấp số cộng mà biết tổng của chúng, đặt là $a-d;\ a;\ a+d$ thì tính nhanh hơn.
+Để chứng minh $(u_n)$ là một cấp số cộng, hãy chứng minh hiệu hai số hạng liên tiếp $u_n-u_{n-1}$ không đổi.
 \end{chuy}
+\begin{lt}
+\textit{Luyện tập 1 (trang 49).} Cho dãy số $(u_n)$ với $u_n=-2n+3$. Chứng minh rằng $(u_n)$ là một cấp số cộng. Xác định số hạng đầu và công sai của cấp số cộng này.
+\par
+\loigiai{Ta có $u_n-u_{n-1}=(-2n+3)-\left[-2(n-1)+3\right]=-2$, với mọi $n\ge 2$.
 
+Do đó $(u_n)$ là cấp số cộng có số hạng đầu $u_1=-2\cdot 1+3=1$ và công sai $d=-2$.}
+\end{lt}
+
+\subsubsection{Số hạng tổng quát}
+\begin{hoatdong}{Hoạt động 2 trang 49}
+\textit{Công thức số hạng tổng quát của cấp số cộng.}
+Cho cấp số cộng $(u_n)$ với số hạng đầu $u_1$ và công sai $d$.
+\begin{enumerate}[a)]
+\item Tính các số hạng $u_2, u_3, u_4, u_5$ theo $u_1$ và $d$.
+\item Dự đoán công thức tính số hạng tổng quát $u_n$ theo $u_1$ và $d$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $u_2=u_1+d$, $u_3=u_2+d=u_1+2d$, $u_4=u_3+d=u_1+3d$, $u_5=u_4+d=u_1+4d$.
+\item Dự đoán: $u_n=u_1+(n-1)d$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Nếu cấp số cộng $(u_n)$ có số hạng đầu $u_1$ và công sai $d$ thì \textit{số hạng tổng quát} $u_n$ của nó được xác định theo công thức
+\[u_n=u_1+(n-1)d.\]
+\end{dl}
 \begin{vidumau}
-\textbf{Ví dụ 1.} Cấp số cộng $(u_n)$ có $u_3=8$ và $u_7=20$. Tìm $u_1$, $d$ và $S_{20}$.
+\textit{Ví dụ 3 (trang 49).} Tìm năm số hạng đầu và số hạng thứ 100 của cấp số cộng $(u_n)$: $10, 5, \ldots$
+\par \textit{Giải.} Cấp số cộng này có số hạng đầu $u_1=10$ và công sai $d=-5$.
 
-\textit{Lời giải.} $d=\dfrac{20-8}{7-3}=3$. $u_1=u_3-2d=2$. $S_{20}=\dfrac{20}2(2\cdot2+19\cdot3)=610$.
+Do đó năm số hạng đầu là: $10, 5, 0, -5, -10$.
+
+Số hạng thứ 100 là $u_{100}=u_1+(100-1)d=10+99\cdot(-5)=-485$.
 \end{vidumau}
-
 \begin{vidumau}
-\textbf{Ví dụ 2.} Một rạp chiếu phim có $15$ hàng ghế, hàng đầu có $20$ ghế, mỗi hàng sau nhiều hơn hàng ngay trước $2$ ghế. Tính tổng số ghế.
+\textit{Ví dụ 4 (trang 49).} Số hạng thứ 10 của một cấp số cộng $(u_n)$ bằng 48 và số hạng thứ 18 bằng 88. Tìm số hạng thứ 100 của cấp số cộng đó.
+\par \textit{Giải.} Giả sử $u_1$ là số hạng đầu và $d$ là công sai của cấp số cộng đó. Ta có:
+\[u_{10}=u_1+9d=48\]
+\[u_{18}=u_1+17d=88.\]
+Giải hệ này ta được $u_1=3$ và $d=5$.
 
-\textit{Lời giải.} Số ghế các hàng lập thành cấp số cộng với $u_1=20$, $d=2$. $S_{15}=\dfrac{15}2(2\cdot20+14\cdot2)=510$ ghế.
+Vậy số hạng thứ 100 của cấp số cộng này là $u_{100}=u_1+99d=3+99\cdot 5=498$.
 \end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 49).} Cho dãy số $(u_n)$ với $u_n=4n-3$. Chứng minh rằng $(u_n)$ là một cấp số cộng. Xác định số hạng đầu $u_1$ và công sai $d$ của cấp số cộng này. Từ đó viết số hạng tổng quát $u_n$ dưới dạng $u_n=u_1+(n-1)d$.
+\par
+\loigiai{Ta có $u_n-u_{n-1}=(4n-3)-\left[4(n-1)-3\right]=4$, với mọi $n\ge 2$.
+
+Do đó $(u_n)$ là cấp số cộng có số hạng đầu $u_1=4\cdot 1-3=1$ và công sai $d=4$.
+
+Số hạng tổng quát: $u_n=1+(n-1)\cdot 4$.}
+\end{lt}
+
+\subsubsection{Tổng $n$ số hạng đầu của một cấp số cộng}
+\begin{hoatdong}{Hoạt động 3 trang 50}
+\textit{Xây dựng công thức tính tổng $n$ số hạng đầu của cấp số cộng.}
+Cho cấp số cộng $(u_n)$ với số hạng đầu $u_1$ và công sai $d$.
+
+Để tính \textit{tổng của $n$ số hạng đầu}
+\[S_n=u_1+u_2+\ldots+u_{n-1}+u_n,\]
+hãy lần lượt thực hiện các yêu cầu sau:
+\begin{enumerate}[a)]
+\item Biểu diễn mỗi số hạng trong tổng $S_n$ theo số hạng đầu $u_1$ và công sai $d$.
+\item Viết $S_n$ theo thứ tự ngược lại: $S_n=u_n+u_{n-1}+\ldots+u_2+u_1$ và sử dụng kết quả ở phần a) để biểu diễn mỗi số hạng trong tổng này theo $u_1$ và $d$.
+\item Cộng từng vế hai đẳng thức nhận được ở a), b), để tính $S_n$ theo $u_1$ và $d$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Vì $u_k=u_1+(k-1)d$ nên
+\[S_n=u_1+(u_1+d)+(u_1+2d)+\ldots+\left[u_1+(n-2)d\right]+\left[u_1+(n-1)d\right].\]
+\item Viết theo thứ tự ngược lại:
+\[S_n=\left[u_1+(n-1)d\right]+\left[u_1+(n-2)d\right]+\ldots+(u_1+d)+u_1.\]
+\item Cộng từng vế, mỗi cặp số hạng cùng vị trí có tổng bằng $2u_1+(n-1)d$ và có $n$ cặp như vậy, nên
+\[2S_n=n\left[2u_1+(n-1)d\right]\Rightarrow S_n=\dfrac{n}{2}\left[2u_1+(n-1)d\right].\]
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Cho cấp số cộng $(u_n)$ với công sai $d$. Đặt $S_n=u_1+u_2+\ldots+u_n$. Khi đó
+\[S_n=\dfrac{n}{2}\left[2u_1+(n-1)d\right].\]
+\end{dl}
+\begin{chuy}
+Chú ý. Sử dụng công thức $u_n=u_1+(n-1)d$, ta có thể viết tổng $S_n$ dưới dạng
+\end{chuy}
+\begin{dl}
+\[S_n=\dfrac{n(u_1+u_n)}{2}.\]
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 50).} Giải bài toán ở \textit{tình huống mở đầu}.
+\par \textit{Giải.} Số ghế ở mỗi hàng của nhà hát lập thành một cấp số cộng, gồm 25 số hạng, với số hạng đầu $u_1=16$ và công sai $d=2$. Tổng các số hạng này là
+\[S_{25}=u_1+u_2+\ldots+u_{25}=\dfrac{25}{2}\left[2u_1+(25-1)d\right]=\dfrac{25}{2}\left[2\cdot 16+24\cdot 2\right]=1\,000.\]
+Vậy nhà hát đó có tổng cộng 1\,000 ghế.
+\end{vidumau}
+\begin{vidumau}
+\textit{Ví dụ 6 (trang 50).} Cần lấy tổng của bao nhiêu số hạng đầu của cấp số cộng $2, 5, 8, \ldots$ để được kết quả bằng 345?
+\par \textit{Giải.} Cấp số cộng này có số hạng đầu $u_1=2$ và công sai $d=3$. Gọi $n$ là số các số hạng đầu của cấp số cộng cần lấy tổng, ta có
+\[345=S_n=\dfrac{n}{2}\left[2u_1+(n-1)d\right]=\dfrac{n}{2}\left[2\cdot 2+(n-1)\cdot 3\right]=\dfrac{n}{2}(3n+1).\]
+Do đó $3n^2+n-690=0$. Giải phương trình bậc hai này ta được $n=-\dfrac{230}{15}$ (loại) và $n=15$.
+
+Vậy phải lấy tổng của 15 số hạng đầu của cấp số cộng đã cho để được tổng bằng 345.
+\end{vidumau}
+\begin{hoatdong}{Vận dụng trang 50}
+Anh Nam được nhận vào làm việc ở một công ty về công nghệ với mức lương khởi điểm là 100 triệu đồng một năm. Công ty sẽ tăng thêm lương cho anh Nam mỗi năm là 20 triệu đồng. Tính tổng số tiền lương mà anh Nam nhận được sau 10 năm làm việc cho công ty đó.
+\par
+\loigiai{Lương mỗi năm của anh Nam lập thành một cấp số cộng với số hạng đầu $u_1=100$ (triệu đồng) và công sai $d=20$ (triệu đồng). Tổng số tiền lương sau 10 năm là
+\[S_{10}=\dfrac{10}{2}\left[2\cdot 100+(10-1)\cdot 20\right]=5\cdot 380=1\,900 \text{ (triệu đồng)}.\]
+Vậy sau 10 năm anh Nam nhận được tổng cộng 1\,900 triệu đồng (1,9 tỉ đồng).}
+\end{hoatdong}
 
 \begin{emdahoc}
 \begin{itemize}
@@ -58,13 +178,23 @@ Khi cần gọi ba số lập thành cấp số cộng mà biết tổng của c
 \item Công thức tính tổng $n$ số hạng đầu.
 \end{itemize}
 \end{emdahoc}
-
 \begin{emcothe}
 \begin{itemize}
 \item Nhận biết đại lượng tăng, giảm đều trong thực tế.
 \item Giải bài toán xếp ghế, trả góp đều, lương tăng đều hằng năm.
 \end{itemize}
 \end{emcothe}
+\begin{emcobiet}
+\textit{Góc công nghệ. Kí hiệu tổng $\Sigma$ và cách tính tổng bằng máy tính cầm tay}
+
+Cho dãy số $(u_n)$. Tổng $n$ số hạng đầu của dãy số này: $S_n=u_1+u_2+\ldots+u_n$ được kí hiệu ngắn gọn như sau: $S_n=\displaystyle\sum_{k=1}^{n}u_k$ (kí hiệu $\Sigma$ đọc là xích ma).
+
+Ta có thể sử dụng máy tính cầm tay để tính tổng $n$ số hạng liên tiếp của một dãy số khi biết công thức của số hạng tổng quát.
+
+Chẳng hạn, cho dãy số $(u_n)$ có số hạng tổng quát là $u_n=3n+1$. Để tính tổng 35 số hạng đầu của dãy số đó, ta có thể dùng máy tính cầm tay, nhấn lần lượt các phím: SHIFT $\to$ x, [SHIFT] [$x^{\square}$]. Khi đó màn hình hiện ra như hình bên, lưu ý rằng giao diện máy tính mặc định là $x$, ở đây được hiểu là $n$ trong công thức số hạng tổng quát. (Xem hình SGK trang 51)
+
+Tiếp theo ta nhập công thức số hạng tổng quát vào trong ngoặc (), rồi nhấn $\downarrow$ để nhập giá trị đầu tiên của $x$ (ở đây là 1), sau đó nhấn $\uparrow$ để nhập giá trị cuối cùng của $x$ (trường hợp này là 35), cuối cùng nhấn phím [=]. Khi đó, màn hình sẽ hiển thị kết quả cần tính như hình bên. (Xem hình SGK trang 51: màn hình hiện $\displaystyle\sum_{x=1}^{35}(3x+1)$ và kết quả 1925.)
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}

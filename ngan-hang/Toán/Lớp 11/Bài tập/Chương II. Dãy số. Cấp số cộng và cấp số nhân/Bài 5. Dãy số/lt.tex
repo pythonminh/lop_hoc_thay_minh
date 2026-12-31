@@ -3,9 +3,290 @@
 % Chương: Chương II. Dãy số. Cấp số cộng và cấp số nhân
 % Bài: Bài 5. Dãy số
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: SGK Toán 11 Kết nối tri thức, tập một (soạn lại theo SGK ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
+
+\begin{hoatdong}{Khởi động}
+Năm 2020, số dân của một thành phố trực thuộc tỉnh là khoảng 500 nghìn người. Người ta ước tính rằng số dân của thành phố đó sẽ tăng trưởng với tốc độ khoảng 2\% mỗi năm. Khi đó số dân $P_n$ (nghìn người) của thành phố đó sau $n$ năm, kể từ năm 2020, được tính bằng công thức $P_n=500(1+0{,}02)^n$. Hỏi nếu tăng trưởng theo quy luật như vậy thì vào năm 2030, số dân của thành phố đó là khoảng bao nhiêu nghìn người?
+\par
+\loigiai{Ở đây $n=2030-2020=10$. Vậy số dân của thành phố đó vào năm 2030 sẽ là
+\[P_{10}=500\cdot(1{,}02)^{10}\approx 609 \text{ (nghìn người)}.\]}
+\end{hoatdong}
+
+\subsubsection{Định nghĩa dãy số}
+\begin{hoatdong}{Hoạt động 1 trang 42}
+\textit{Nhận biết dãy số vô hạn.}
+Viết năm số chính phương đầu theo thứ tự tăng dần. Từ đó, dự đoán công thức tính số chính phương thứ $n$.
+
+Từ công thức nhận được, ta có quy tắc để viết được dãy gồm tất cả các số chính phương.
+\par
+\loigiai{Năm số chính phương (dương) đầu tiên theo thứ tự tăng dần là: $1,\ 4,\ 9,\ 16,\ 25$ (lần lượt bằng $1^2,\ 2^2,\ 3^2,\ 4^2,\ 5^2$).
+
+Dự đoán: số chính phương thứ $n$ là $u_n=n^2$, $n\in\mathbb{N}^*$.}
+\end{hoatdong}
+\begin{chuy}
+Số chính phương là số bằng bình phương của một số tự nhiên.
+\end{chuy}
+\begin{dl}
+\begin{itemize}
+\item Mỗi hàm số $u$ xác định trên tập các số nguyên dương $\mathbb{N}^*$ được gọi là một \textit{dãy số vô hạn} (gọi tắt là dãy số), kí hiệu là $u=u(n)$.
+\item Ta thường viết $u_n$ thay cho $u(n)$ và kí hiệu dãy số $u=u(n)$ bởi $(u_n)$, do đó dãy số $(u_n)$ được viết dưới dạng khai triển $u_1, u_2, u_3, \ldots, u_n, \ldots$
+
+Số $u_1$ gọi là \textit{số hạng đầu}, $u_n$ là số hạng thứ $n$ và gọi là \textit{số hạng tổng quát} của dãy số.
+\end{itemize}
+\end{dl}
+\begin{chuy}
+Chú ý. Nếu $\forall n\in\mathbb{N}^*$, $u_n=c$ thì $(u_n)$ được gọi là dãy số không đổi.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 43).} Xác định số hạng đầu và số hạng tổng quát của mỗi dãy số sau:
+\begin{enumerate}[a)]
+\item Dãy số $(u_n)$ các số tự nhiên lẻ: $1, 3, 5, 7\ \ldots$
+\item Dãy số $(v_n)$ các số nguyên dương chia hết cho 5: $5, 10, 15, 20, \ldots$
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Dãy $(u_n)$ có số hạng đầu $u_1=1$ và số hạng tổng quát $u_n=2n-1$.
+\item Dãy $(v_n)$ có số hạng đầu $v_1=5$ và số hạng tổng quát $v_n=5n$.
+\end{enumerate}
+\end{vidumau}
+\begin{hoatdong}{Hoạt động 2 trang 43}
+\textit{Nhận biết dãy số hữu hạn.}
+\begin{enumerate}[a)]
+\item Liệt kê tất cả các số chính phương nhỏ hơn 50 và sắp xếp chúng theo thứ tự từ bé đến lớn.
+\item Viết công thức số hạng $u_n$ của các số tìm được ở câu a) và nêu rõ điều kiện của $n$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Các số chính phương (dương) nhỏ hơn 50 theo thứ tự từ bé đến lớn: $1,\ 4,\ 9,\ 16,\ 25,\ 36,\ 49$.
+\item $u_n=n^2$ với $n\in\mathbb{N}^*$ và $1\le n\le 7$ (vì $7^2=49<50<64=8^2$).
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+\begin{itemize}
+\item Mỗi hàm số $u$ xác định trên tập $M=\{1; 2; 3; \ldots, m\}$ với $m\in\mathbb{N}^*$ được gọi là một \textit{dãy số hữu hạn}.
+\item Dạng khai triển của dãy số hữu hạn là $u_1, u_2, \ldots, u_m$.
+
+Số $u_1$ gọi là \textit{số hạng đầu}, số $u_m$ gọi là \textit{số hạng cuối}.
+\end{itemize}
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 43).} Xét dãy số hữu hạn gồm các số tự nhiên lẻ nhỏ hơn 20, sắp xếp theo thứ tự từ bé đến lớn.
+\begin{enumerate}[a)]
+\item Liệt kê tất cả các số hạng của dãy số hữu hạn này.
+\item Tìm số hạng đầu và số hạng cuối của dãy số đó.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Các số hạng của dãy số là: $1, 3, 5, 7, 9, 11, 13, 15, 17, 19$.
+\item Số hạng đầu của dãy số này là 1 và số hạng cuối của dãy số là 19.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 43).}
+\begin{enumerate}[a)]
+\item Xét dãy số gồm tất cả các số tự nhiên chia cho 5 dư 1 theo thứ tự tăng dần. Xác định số hạng tổng quát của dãy số.
+\item Viết dãy số hữu hạn gồm năm số hạng đầu của dãy số trong câu a. Xác định số hạng đầu và số hạng cuối của dãy số hữu hạn này.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Các số tự nhiên chia cho 5 dư 1 theo thứ tự tăng dần là $1, 6, 11, 16, \ldots$ Số hạng tổng quát của dãy số là $u_n=5(n-1)+1=5n-4$, $n\in\mathbb{N}^*$.
+\item Dãy số hữu hạn: $1, 6, 11, 16, 21$. Số hạng đầu là $u_1=1$, số hạng cuối là $u_5=21$.
+\end{enumerate}
+}
+\end{lt}
+
+\subsubsection{Các cách cho một dãy số}
+\begin{hoatdong}{Hoạt động 3 trang 43}
+\textit{Nhận biết các cách cho một dãy số.}
+Xét dãy số $(u_n)$ gồm tất cả các số nguyên dương chia hết cho 5:
+\[5, 10, 15, 20, 25, 30, \ldots\]
+\begin{enumerate}[a)]
+\item Viết công thức số hạng tổng quát $u_n$ của dãy số.
+\item Xác định số hạng đầu và viết công thức tính số hạng thứ $n$ theo số hạng thứ $n-1$ của dãy số. Công thức thu được gọi là \textit{hệ thức truy hồi}.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $u_n=5n$, $n\in\mathbb{N}^*$.
+\item Số hạng đầu $u_1=5$. Hai số hạng liên tiếp hơn kém nhau 5 đơn vị nên $u_n=u_{n-1}+5$ với $n\ge 2$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{chuy}
+Hãy để ý đến hiệu hai số hạng liên tiếp của dãy số.
+\end{chuy}
+\begin{dl}
+Một dãy số có thể cho bằng:
+\begin{itemize}
+\item Liệt kê các số hạng (chỉ dùng cho các dãy hữu hạn và có ít số hạng);
+\item Công thức của số hạng tổng quát;
+\item Phương pháp mô tả;
+\item Phương pháp truy hồi.
+\end{itemize}
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 44).} Tìm năm số hạng đầu và số hạng thứ 100 của dãy số cho bởi công thức sau:
+\begin{enumerate}[a)]
+\item $u_n=2n$;
+\item $u_n=\dfrac{(-1)^n}{n}$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Năm số hạng đầu của dãy số là: $2,\ 4,\ 6,\ 8,\ 10$.
+
+Số hạng thứ 100 của dãy số là $u_{100}=2\cdot 100=200$.
+\item Năm số hạng đầu của dãy số là: $-1, \dfrac{1}{2}, -\dfrac{1}{3}, \dfrac{1}{4}, -\dfrac{1}{5}$.
+
+Số hạng thứ 100 của dãy số là $u_{100}=\dfrac{(-1)^{100}}{100}=\dfrac{1}{100}$.
+\end{enumerate}
+\end{vidumau}
+\begin{chuy}
+Số nguyên tố là số tự nhiên lớn hơn 1 mà chỉ có hai ước số là 1 và chính nó.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 44).} Xét dãy số gồm tất cả các số nguyên tố theo thứ tự tăng dần. Viết năm số hạng đầu của dãy số đó.
+\par \textit{Giải.} Năm số hạng đầu của dãy số là: $2, 3, 5, 7, 11$.
+\end{vidumau}
+\begin{chuy}
+Chú ý. Dãy số gồm tất cả các số nguyên tố ở Ví dụ 4 được cho bởi phương pháp mô tả (số hạng thứ $n$ là số nguyên tố thứ $n$). Cho đến nay người ta vẫn chưa biết có hay không một công thức tính số nguyên tố thứ $n$ theo $n$ (với $n$ bất kì), hoặc là một hệ thức tính số nguyên tố thứ $n$ theo một vài số nguyên tố đứng trước nó.
+\end{chuy}
+\begin{chuy}
+Hệ thức truy hồi là hệ thức biểu thị số hạng thứ $n$ của dãy số qua số hạng (hay vài số hạng) đứng trước nó.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 44).} Cho dãy số xác định bằng hệ thức truy hồi:
+\[u_1=1,\ u_n=3u_{n-1}+2 \text{ với } n\ge 2.\]
+Viết ba số hạng đầu của dãy số này.
+\par \textit{Giải.} Ta có: $u_1=1$, $u_2=3u_1+2=3\cdot 1+2=5$, $u_3=3u_2+2=3\cdot 5+2=17$.
+\end{vidumau}
+\begin{vidumau}
+\textit{Ví dụ 6 (trang 44).} Giải bài toán ở \textit{tình huống mở đầu}.
+\par \textit{Giải.} Ở đây ta có $n=2030-2020=10$. Vậy số dân của thành phố đó vào năm 2030 sẽ là
+\[P_{10}=500\cdot(1{,}02)^{10}\approx 609 \text{ (nghìn người)}.\]
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 44).}
+\begin{enumerate}[a)]
+\item Viết năm số hạng đầu của dãy số $(u_n)$ với số hạng tổng quát $u_n=n!$.
+\item Viết năm số hạng đầu của dãy số Fibonacci $(F_n)$ cho bởi hệ thức truy hồi
+\[\begin{cases} F_1=1,\ F_2=1\\ F_n=F_{n-1}+F_{n-2}\ (n\ge 3).\end{cases}\]
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $u_1=1!=1$, $u_2=2!=2$, $u_3=3!=6$, $u_4=4!=24$, $u_5=5!=120$.
+\item $F_1=1$, $F_2=1$, $F_3=F_2+F_1=2$, $F_4=F_3+F_2=3$, $F_5=F_4+F_3=5$.
+\end{enumerate}
+}
+\end{lt}
+\begin{chuy}
+Chú ý. Để có hình ảnh trực quan về dãy số, ta thường biểu diễn các số hạng của nó trên trục số. Chẳng hạn, xét dãy số $(u_n)$ với $u_n=\dfrac{(-1)^n}{2^n}$. Năm số hạng đầu của dãy số này là $u_1=-\dfrac{1}{2}$, $u_2=\dfrac{1}{4}$, $u_3=-\dfrac{1}{8}$, $u_4=\dfrac{1}{16}$, $u_5=-\dfrac{1}{32}$ và được biểu diễn trên trục số như sau: (Xem hình SGK trang 45)
+\end{chuy}
+
+\subsubsection{Dãy số tăng, dãy số giảm và dãy số bị chặn}
+\begin{hoatdong}{Hoạt động 4 trang 45}
+\textit{Nhận biết dãy số tăng, dãy số giảm.}
+\begin{enumerate}[a)]
+\item Xét dãy số $(u_n)$ với $u_n=3n-1$. Tính $u_{n+1}$ và so sánh với $u_n$.
+\item Xét dãy số $(v_n)$ với $v_n=\dfrac{1}{n^2}$. Tính $v_{n+1}$ và so sánh với $v_n$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $u_{n+1}=3(n+1)-1=3n+2$. Vì $u_{n+1}-u_n=(3n+2)-(3n-1)=3>0$ nên $u_{n+1}>u_n$ với mọi $n\in\mathbb{N}^*$.
+\item $v_{n+1}=\dfrac{1}{(n+1)^2}$. Vì $(n+1)^2>n^2>0$ nên $v_{n+1}=\dfrac{1}{(n+1)^2}<\dfrac{1}{n^2}=v_n$ với mọi $n\in\mathbb{N}^*$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+\begin{itemize}
+\item Dãy số $(u_n)$ được gọi là \textit{dãy số tăng} nếu ta có $u_{n+1}>u_n$ với mọi $n\in\mathbb{N}^*$.
+\item Dãy số $(u_n)$ được gọi là \textit{dãy số giảm} nếu ta có $u_{n+1}<u_n$ với mọi $n\in\mathbb{N}^*$.
+\end{itemize}
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 7 (trang 45).} Xét tính tăng, giảm của dãy số $(u_n)$, với $u_n=-2n+5$.
+\par \textit{Giải.} Ta có
+\[u_{n+1}-u_n=[-2(n+1)+5]-(-2n+5)=(-2n+3)+2n-5=-2<0,\]
+tức là $u_{n+1}<u_n$, $\forall n\in\mathbb{N}^*$.
+
+Vậy $(u_n)$ là dãy số giảm.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 3 (trang 45).} Xét tính tăng, giảm của dãy số $(u_n)$, với $u_n=\dfrac{1}{n+1}$.
+\par
+\loigiai{Ta có
+\[u_{n+1}-u_n=\dfrac{1}{n+2}-\dfrac{1}{n+1}=\dfrac{(n+1)-(n+2)}{(n+1)(n+2)}=-\dfrac{1}{(n+1)(n+2)}<0,\ \forall n\in\mathbb{N}^*.\]
+Tức là $u_{n+1}<u_n$, $\forall n\in\mathbb{N}^*$. Vậy $(u_n)$ là dãy số giảm.}
+\end{lt}
+\begin{hoatdong}{Hoạt động 5 trang 45}
+\textit{Nhận biết dãy số bị chặn.}
+Cho dãy số $(u_n)$ với $u_n=\dfrac{n+1}{n}$, $\forall n\in\mathbb{N}^*$.
+\begin{enumerate}[a)]
+\item So sánh $u_n$ và 1.
+\item So sánh $u_n$ và 2.
+\end{enumerate}
+\par
+\loigiai{Ta có $u_n=\dfrac{n+1}{n}=1+\dfrac{1}{n}$.
+\begin{enumerate}[a)]
+\item Vì $\dfrac{1}{n}>0$ nên $u_n>1$ với mọi $n\in\mathbb{N}^*$.
+\item Vì $n\ge 1$ nên $\dfrac{1}{n}\le 1$, do đó $u_n\le 2$ với mọi $n\in\mathbb{N}^*$ (dấu bằng xảy ra khi $n=1$).
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+\begin{itemize}
+\item Dãy số $(u_n)$ được gọi là \textit{bị chặn trên} nếu tồn tại một số $M$ sao cho
+\[u_n\le M \text{ với mọi } n\in\mathbb{N}^*.\]
+\item Dãy số $(u_n)$ được gọi là \textit{bị chặn dưới} nếu tồn tại một số $m$ sao cho
+\[u_n\ge m \text{ với mọi } n\in\mathbb{N}^*.\]
+\item Dãy số $(u_n)$ được gọi là \textit{bị chặn} nếu nó vừa bị chặn trên vừa bị chặn dưới, tức là tồn tại các số $m$, $M$ sao cho $m\le u_n\le M$ với mọi $n\in\mathbb{N}^*$.
+\end{itemize}
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 8 (trang 45).} Xét tính bị chặn của dãy số $(u_n)$, với $u_n=\dfrac{n-1}{n}$.
+\par \textit{Giải.}
+Dãy số $(u_n)$ bị chặn trên, vì $u_n=\dfrac{n-1}{n}=1-\dfrac{1}{n}<1$, $\forall n\in\mathbb{N}^*$.
+
+Dãy số $(u_n)$ cũng bị chặn dưới, vì $u_n=\dfrac{n-1}{n}\ge 0$, $\forall n\in\mathbb{N}^*$.
+
+Vậy dãy số $(u_n)$ bị chặn.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 4 (trang 46).} Xét tính bị chặn của dãy số $(u_n)$, với $u_n=2n-1$.
+\par
+\loigiai{Vì $n\ge 1$ nên $u_n=2n-1\ge 1$, $\forall n\in\mathbb{N}^*$. Do đó dãy số $(u_n)$ bị chặn dưới.
+
+Dãy số $(u_n)$ không bị chặn trên: với mọi số $M$, chọn số nguyên dương $n>\dfrac{M+1}{2}$ thì $u_n=2n-1>M$.
+
+Vậy dãy số $(u_n)$ bị chặn dưới nhưng không bị chặn trên, do đó không bị chặn.}
+\end{lt}
+\begin{hoatdong}{Vận dụng trang 46}
+Anh Thanh vừa được tuyển dụng vào một công ty công nghệ, được cam kết lương năm đầu sẽ là 200 triệu đồng và lương mỗi năm tiếp theo sẽ được tăng thêm 25 triệu đồng.
+
+Gọi $s_n$ (triệu đồng) là lương vào năm thứ $n$ mà anh Thanh làm việc cho công ty đó. Khi đó ta có:
+\[s_1=200,\ s_n=s_{n-1}+25 \text{ với } n\ge 2.\]
+\begin{enumerate}[a)]
+\item Tính lương của anh Thanh vào năm thứ 5 làm việc cho công ty.
+\item Chứng minh $(s_n)$ là dãy số tăng. Giải thích ý nghĩa thực tế của kết quả này.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $s_2=225$, $s_3=250$, $s_4=275$, $s_5=300$. Vậy lương của anh Thanh vào năm thứ 5 là 300 triệu đồng.
+\item Từ hệ thức truy hồi, $s_{n+1}-s_n=25>0$, tức là $s_{n+1}>s_n$ với mọi $n\in\mathbb{N}^*$. Vậy $(s_n)$ là dãy số tăng.
+
+Ý nghĩa: lương của anh Thanh năm sau luôn cao hơn năm trước (mỗi năm tăng 25 triệu đồng).
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{1. Khái niệm dãy số}
 
@@ -17,74 +298,43 @@
 \end{itemize}
 \end{dinhnghia}
 
-\subsubsection{2. Các cách cho một dãy số}
-
-\begin{center}
-\begin{tabular}{|c|c|}
-\hline
-Cách cho & Ví dụ \\ \hline
-Liệt kê (dãy hữu hạn, ít số hạng) & $1;\ 4;\ 9;\ 16;\ 25$ \\ \hline
-Công thức số hạng tổng quát & $u_n=n^2$ \\ \hline
-Hệ thức truy hồi & $u_1=2$, $u_{n+1}=2u_n-1$ \\ \hline
-Mô tả & $u_n$ là số nguyên tố thứ $n$ \\ \hline
-\end{tabular}
-\end{center}
-
-\subsubsection{3. Dãy số tăng, dãy số giảm}
-
-\begin{kienthuc}
-\begin{itemize}
-\item $(u_n)$ là \textbf{dãy số tăng} nếu $u_{n+1}>u_n$ với mọi $n\in\mathbb N^*$.
-\item $(u_n)$ là \textbf{dãy số giảm} nếu $u_{n+1}<u_n$ với mọi $n\in\mathbb N^*$.
-\end{itemize}
-\end{kienthuc}
-
-\begin{phuongphap}
-\begin{enumerate}
-\item Cách 1: xét dấu của hiệu $H=u_{n+1}-u_n$. $H>0$ với mọi $n$ thì dãy tăng, $H<0$ với mọi $n$ thì dãy giảm.
-\item Cách 2: nếu mọi $u_n>0$, so sánh tỉ số $\dfrac{u_{n+1}}{u_n}$ với $1$.
-\end{enumerate}
-\end{phuongphap}
-
-\subsubsection{4. Dãy số bị chặn}
-
-\begin{kienthuc}
-\begin{itemize}
-\item \textbf{Bị chặn trên}: tồn tại số $M$ sao cho $u_n\le M$ với mọi $n$.
-\item \textbf{Bị chặn dưới}: tồn tại số $m$ sao cho $u_n\ge m$ với mọi $n$.
-\item \textbf{Bị chặn}: vừa bị chặn trên vừa bị chặn dưới.
-\end{itemize}
-\end{kienthuc}
-
-\begin{chuy}
-Có dãy số không tăng cũng không giảm, ví dụ $u_n=(-1)^n$. Dãy số tăng luôn bị chặn dưới bởi $u_1$; dãy số giảm luôn bị chặn trên bởi $u_1$. Chỉ thử vài số hạng đầu thì chưa đủ để kết luận dãy tăng hay giảm.
-\end{chuy}
-
-\begin{vidumau}
-\textbf{Ví dụ 1.} Cho dãy số $u_1=2$, $u_{n+1}=2u_n-1$. Viết năm số hạng đầu và dự đoán công thức số hạng tổng quát.
-
-\textit{Lời giải.} $2;\ 3;\ 5;\ 9;\ 17$. Nhận xét $u_n-1$ lần lượt là $1;\ 2;\ 4;\ 8;\ 16$ nên dự đoán $u_n=2^{n-1}+1$. Thử lại: $2u_n-1=2^n+1=u_{n+1}$, đúng.
-\end{vidumau}
-
-\begin{vidumau}
-\textbf{Ví dụ 2.} Xét tính tăng, giảm và bị chặn của dãy số $u_n=\dfrac{2n+1}{n+1}$.
-
-\textit{Lời giải.} $u_n=2-\dfrac1{n+1}$. $u_{n+1}-u_n=\dfrac1{n+1}-\dfrac1{n+2}>0$ nên dãy số tăng. $\dfrac32\le u_n<2$ với mọi $n$ nên dãy số bị chặn.
-\end{vidumau}
-
 \begin{emdahoc}
 \begin{itemize}
 \item Khái niệm dãy số hữu hạn, vô hạn và bốn cách cho dãy số.
 \item Định nghĩa dãy số tăng, giảm, bị chặn.
 \end{itemize}
 \end{emdahoc}
-
 \begin{emcothe}
 \begin{itemize}
 \item Tìm số hạng của dãy số cho bằng hệ thức truy hồi.
 \item Mô tả sự thay đổi dân số, tiền gửi, số lượng vi khuẩn bằng dãy số.
 \end{itemize}
 \end{emcothe}
+\begin{emcobiet}
+\textit{Dãy số Fibonacci}
+
+Fibonacci là nhà toán học nổi tiếng người Italia. Trong cuốn sách Liber Abaci (Sách tính) của ông, được viết năm 1202, có bài toán sau:
+
+\textit{“Một đôi thỏ (gồm một thỏ đực và một thỏ cái) cứ mỗi tháng đẻ được một đôi thỏ con (cũng gồm một thỏ đực và thỏ cái); một đôi thỏ con, khi tròn 2 tháng tuổi, sau mỗi tháng đẻ ra một đôi thỏ con, và quá trình sinh nở cứ thế tiếp diễn. Hỏi sau n tháng có bao nhiêu đôi thỏ, nếu đầu năm (tháng Giêng) có một đôi thỏ sơ sinh?”.}
+
+Việc giải quyết bài toán nói trên dẫn đến việc nghiên cứu dãy số $(F_n)$ cho bởi hệ thức truy hồi
+\[\begin{cases} F_1=1,\ F_2=1\\ F_n=F_{n-1}+F_{n-2}\ (n\ge 3).\end{cases}\]
+Dãy số này được gọi là \textit{dãy số Fibonacci} và các số hạng của nó được gọi là các \textit{số Fibonacci}.
+
+Người ta chứng minh được rằng số hạng tổng quát của dãy Fibonacci cho bởi
+\[F_n=\dfrac{1}{\sqrt{5}}\left[\left(\dfrac{1+\sqrt{5}}{2}\right)^n-\left(\dfrac{1-\sqrt{5}}{2}\right)^n\right].\]
+Dãy số Fibonacci có rất nhiều tính chất đẹp, chẳng hạn:
+\begin{enumerate}
+\item $F_n^2=F_{n-1}F_{n+1}+(-1)^{n-1}$ với mọi $n\ge 2$;
+\item $F_1+F_3+F_5+\ldots+F_{2n-1}=F_{2n}$ với mọi $n\ge 1$;
+\item $F_n^2+F_{n+1}^2=F_{2n+1}$ với mọi $n\ge 1$.
+\end{enumerate}
+Dãy số Fibonacci liên quan mật thiết với nhiều vấn đề của Toán học, Vật lí, Hội hoạ, Âm nhạc.
+
+Các số Fibonacci xuất hiện ở khắp nơi trong thiên nhiên.
+
+Hầu hết các bông hoa có số cánh hoa là một trong các số: $F_4, F_5, F_6, F_7, F_8, F_9, F_{10}, F_{11}$. Chẳng hạn, hoa loa kèn có 3 cánh, hoa mao lương vàng có 5 cánh, hoa cải ô rô thường có 8 cánh, hoa cúc vạn thọ có 13 cánh, hoa cúc tây có 21 cánh, hoa cúc thường có 34, hoặc 55 hoặc 89 cánh.
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}
