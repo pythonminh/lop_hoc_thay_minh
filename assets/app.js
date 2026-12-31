@@ -169,7 +169,8 @@
       text = await r.text();
       if (f.live && f.kind === "exam") { const h = /\\section\*?\s*\{([^{}]+)\}/.exec(LX.stripComments(text)); if (h) f.title = h[1].trim().replace(/\\&/g, "&"); }
     }
-    const nodes = markClusters(LX.parseDoc(text));
+    const displayText = f.kind === "lt" && window.LHMTheoryImages ? await window.LHMTheoryImages.enrich(f, text) : text;
+    const nodes = markClusters(LX.parseDoc(displayText));
     numberDoc(nodes, f.kind === "exam"); if (f.kind === "exam") hideDang(nodes); tagDang(nodes); if (isBt(f) && !isOn(f)) arrangeDang(nodes);
     const doc = { text, nodes, qs: nodes.filter(n => n.t === "q").map(n => n.q), exam: f.kind === "exam" };
     S.docs.set(f.id, doc); return doc;
@@ -236,6 +237,7 @@
     const base = norm(dir.join("/") + "/" + ref.replace(/^\.\//, ""));
     if (S.imgData.has(base)) return S.imgData.get(base);
     for (const c of [base, base + ".png", base + ".jpg", base + ".jpeg"]) if (S.images.has(c)) return urlOf(c);
+    const theoryAsset = window.LHMTheoryImages?.resolve(f, ref); if (theoryAsset) return urlOf(theoryAsset);
     const name = ref.split("/").pop().toLowerCase();
     for (const c of [name, name + ".png", name + ".jpg"]) if (S.imgByName.has(c)) return urlOf(S.imgByName.get(c));
     return null;

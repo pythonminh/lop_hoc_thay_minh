@@ -1,0 +1,15 @@
+/* Hình minh họa lý thuyết: rõ nét, không kéo méo, phù hợp màn chiếu và điện thoại. */
+.ltDoc .hinhs{gap:16px;margin:18px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.ltDoc .hinh{min-width:0;padding:14px;background:#fff;border:1px solid #dbe5ef;border-radius:14px;box-shadow:0 3px 12px #12355b0a;justify-content:center;gap:10px}
+.ltDoc .hinh img.fig,.ltDoc img.fig{display:block;max-width:100%;max-height:min(520px,62vh);width:auto;height:auto;object-fit:contain;margin:10px auto;cursor:zoom-in}
+.ltDoc .hinh img.fig{margin:0 auto}
+.ltDoc .hinh figcaption{font-size:.92em;color:#334155;padding:5px 8px;line-height:1.5;overflow-wrap:anywhere;max-width:100%}
+.ltDoc img.fig:focus-visible{outline:3px solid #1768aa;outline-offset:4px}
+.lhm-theory-zoom{position:fixed;margin:auto;padding:0;border:0;border-radius:16px;background:#fff;color:#17334f;max-width:calc(100vw - 24px);width:min(1100px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 20px 70px #0006;z-index:99999}
+.lhm-theory-zoom::backdrop{background:#0b1d32db;backdrop-filter:blur(3px)}
+.lhm-theory-zoom .zoom-bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid #e2e8f0;background:#fff;font-weight:700;z-index:1}
+.lhm-theory-zoom button{border:1px solid #dbe5ef;color:#17334f;background:#f1f5f9;border-radius:8px;padding:8px 13px;font:inherit;cursor:pointer}
+.lhm-theory-zoom .zoom-image{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 130px);object-fit:contain;margin:0 auto;padding:12px;box-sizing:border-box}
+.lhm-theory-zoom .zoom-caption{padding:10px 18px 16px;text-align:center;line-height:1.5;color:#334155}
+@media(max-width:600px){.ltDoc .hinhs{grid-template-columns:1fr!important;gap:10px}.ltDoc .hinh{padding:8px}.ltDoc img.fig{max-height:60vh}.lhm-theory-zoom .zoom-image{padding:6px}}
+@media print{.ltDoc img.fig,.ltDoc .hinh img.fig{max-height:120mm;cursor:default}.ltDoc .hinh{box-shadow:none;break-inside:avoid}.lhm-theory-zoom{display:none!important}}
