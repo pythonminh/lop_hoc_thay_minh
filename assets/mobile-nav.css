@@ -1,0 +1,65 @@
+/* Compact navigation on small/touch screens. Desktop retains the original links. */
+.top .nav-more { display: contents; }
+.top .nav .nav-more-btn { display: none; }
+@media (max-width:760px), (max-width:900px) and (pointer:coarse) {
+  .top[data-compact-nav] {
+    position: relative;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 3px max(8px, env(safe-area-inset-right)) 3px max(8px, env(safe-area-inset-left));
+    min-height: 48px;
+  }
+  .top[data-compact-nav] .brand { flex: 1 1 auto; min-width: 0; gap: 6px; }
+  .top[data-compact-nav] .brand .logo { width: 32px; height: 32px; border-radius: 8px; font-size: 17px; }
+  .top[data-compact-nav] .brand > span { min-width: 0; overflow: hidden; }
+  .top[data-compact-nav] .brand > span > a {
+    display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .top[data-compact-nav] .brand b { display: inline; font-size: 13px; }
+  .top[data-compact-nav] .verBar { font-size: 10px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .top[data-compact-nav] .verBar u { display: none; }
+  .top[data-compact-nav] .nav {
+    flex: 0 0 auto; flex-wrap: nowrap !important; gap: 4px; min-width: 0; justify-content: flex-end;
+  }
+  .top[data-compact-nav] .nav .nav-quick,
+  .top[data-compact-nav] .nav .nav-more-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 42px; min-width: 42px; border-radius: 10px;
+    padding: 5px 9px; font-size: 12.5px; line-height: 1.15; flex: 0 0 auto;
+  }
+  .top[data-compact-nav] .nav .nav-quick::first-letter { font-size: inherit; }
+  .top[data-compact-nav] .nav-quick-icon { font-size: 17px; line-height: 1; }
+  .top[data-compact-nav] .nav .nav-more-btn { padding: 0; font-size: 22px; }
+  .top[data-compact-nav] .nav .nav-more-btn[aria-expanded="true"] { color: var(--navy); background: #fff; border-color: #fff; }
+  .top[data-compact-nav] .nav-more {
+    display: none; position: absolute; z-index: 30;
+    top: calc(100% + 5px); right: max(8px, env(safe-area-inset-right));
+    width: min(360px, calc(100% - 16px)); max-height: calc(100vh - 62px); max-height: calc(100dvh - 62px);
+    overflow: auto; overscroll-behavior: contain;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch;
+    gap: 7px; padding: 10px; border: 1px solid #50759c; border-radius: 12px;
+    background: var(--navy); color: #fff; box-shadow: 0 10px 30px #081e3c55;
+  }
+  .top[data-compact-nav] .nav-more.open { display: grid; }
+  .top[data-compact-nav] .nav-more :is(a,button) {
+    display: block; text-align: left; overflow: hidden; text-overflow: ellipsis;
+    min-width: 0; max-width: 100%; min-height: 42px;
+    padding: 9px 10px; font-size: 13px; line-height: 1.5; border-radius: 9px; white-space: nowrap;
+  }
+  .top[data-compact-nav] .nav-more a[data-nav]::first-letter { font-size: inherit; }
+  .top[data-compact-nav] .nav-more .fsB::after { content: " Toàn màn hình"; }
+  .top[data-compact-nav] .nav-more .fsB.on::after { content: " Thoát toàn màn hình"; }
+  .top[data-compact-nav] :is(a,button):focus-visible { outline: 2px solid #fcd34d; outline-offset: 2px; }
+  /* The mobile header is not sticky; the question toolbar can use the entire top edge. */
+  body:has(.top[data-compact-nav]) :is(.fbar,.examBar) { top: 0; }
+}
+@media (max-width:420px) {
+  .top[data-compact-nav] .nav .nav-quick { width: 42px; padding: 0; }
+  .top[data-compact-nav] .nav .nav-quick-text { display: none; }
+}
+@media (max-width:340px) {
+  .top[data-compact-nav] .brand .logo { width: 28px; height: 28px; }
+  .top[data-compact-nav] .brand { gap: 4px; }
+  .top[data-compact-nav] .brand b { font-size: 12px; }
+  .top[data-compact-nav] .nav-more { grid-template-columns: 1fr; }
+}
