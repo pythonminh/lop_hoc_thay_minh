@@ -68,9 +68,9 @@
     }
     if(!/^[A-Z0-9]{6}$/.test(args.code)){notice("Mã phòng không hợp lệ.",true);return;}
     const code=args.code;
-    let state=null, player=get(code,"player"),host=get(code,"host"),busy=false,loading=false,skew=0,bodySig="",qSig="",qData=null,qDoc=null,lastNotice="";
+    let state=null, player=get(code,"player"),host=get(code,"host"),busy=false,loading=false,skew=0,bodySig="",qSig="",qData=null,qDoc=null,lastNotice="",seenStreak=0,streakSig="";
     const url=location.origin+location.pathname+"#/doi/"+code;
-    box.innerHTML='<div class="bd-room"><b>Mã phòng: '+code+'</b><button class="btn" id="bdCopy">Sao chép link</button><button class="btn" id="bdQrBtn">QR</button><div id="bdQr" hidden></div></div><div class="bd-score" id="bdScore"></div><div class="bd-clock" id="bdClock"></div><div id="bdTeams"></div><div id="bdControls"></div><div id="bdQuestion"></div><div id="bdResults"></div>';
+    box.innerHTML='<div class="bd-room"><b>Mã phòng: '+code+'</b><button class="btn" id="bdCopy">Sao chép link</button><button class="btn" id="bdQrBtn">QR</button><div id="bdQr" hidden></div></div><div class="bd-score" id="bdScore"></div><div class="bd-clock" id="bdClock"></div><aside id="bdStreak" class="bd-streak" role="status" aria-live="polite" aria-atomic="false" hidden></aside><div id="bdTeams"></div><div id="bdControls"></div><div id="bdQuestion"></div><div id="bdResults"></div>';
     $(root,"#bdCopy").onclick=async()=>{try{await navigator.clipboard.writeText(url);notice("Đã sao chép link phòng.");}catch{prompt("Sao chép link phòng:",url);}};
     $(root,"#bdQrBtn").onclick=async()=>{const el=$(root,"#bdQr");el.hidden=!el.hidden;if(!el.hidden&&!el.innerHTML){await args.qr();if(alive())el.innerHTML=args.qrSvg(url);}};
     const send=async(op,data={})=>{
@@ -87,6 +87,16 @@
     const paintTeams=s=>{
       $(root,"#bdScore").innerHTML='<div class="bd-blue">🔵 Đội Xanh <strong>'+s.score[0]+'</strong></div><span>VS</span><div class="bd-red">🔴 Đội Đỏ <strong>'+s.score[1]+'</strong></div>';
       $(root,"#bdTeams").innerHTML='<div class="bd-teams">'+teams.map((name,t)=>'<section class="bd-team t'+t+'"><b>'+name+' · '+s.players.filter(p=>p.team===t).length+'/'+s.size+'</b>'+s.players.filter(p=>p.team===t).map(p=>'<div class="bd-member"><span>'+esc(p.name)+(s.me?.id===p.id?' (em)':'')+'</span><small>'+ (s.status==="lobby"?(p.ready?"✓ Sẵn sàng":"Chưa sẵn sàng"):p.penaltyUntil?"⏸ Tạm dừng":p.correct+" đúng")+'</small></div>').join("")+'</section>').join("")+'</div>';
+    };
+    // Show only the authenticated team feed. Retained events cover concurrent answers and short reconnects.
+    const paintStreak=s=>{
+      const el=$(root,"#bdStreak"),events=s.me&&Array.isArray(s.streakEvents)?s.streakEvents:[];
+      if(!events.length||s.status==="lobby"){el.hidden=true;return;}
+      const recent=events.slice(-5).reverse(),sig=recent.map(e=>e.id).join(",");
+      if(sig===streakSig)return;streakSig=sig;
+      const prev=seenStreak;seenStreak=Math.max(seenStreak,...recent.map(e=>e.id));
+      el.hidden=false;el.classList.toggle("t1",s.me.team===1);
+      el.innerHTML='<div class="bd-streak-title">🔥 Thành tích đồng đội</div>'+recent.map((e,i)=>'<div class="bd-streak-event '+(e.id>prev&&i===0?"fresh":"")+'"><b>'+(e.streak>=4?"⚡":e.streak>=2?"🔥":"✅")+' '+esc(e.name)+'</b> đã phá giải thành công <strong>'+e.streak+' câu'+(e.streak>1?" liên tiếp":"")+'</strong>!</div>').join("");
     };
     const paintQuestion=async(s)=>{
       const el=$(root,"#bdQuestion"),me=s.me;
@@ -113,7 +123,7 @@
     };
     function paint(){
       if(!alive()||!state)return;const s=state,me=s.me,controls=$(root,"#bdControls");
-      paintTeams(s);
+      paintTeams(s);paintStreak(s);
       const sig=JSON.stringify([s.status,s.host,me?.ready,me?.id,s.players.map(p=>[p.id,p.ready])]);
       if(sig!==bodySig){
         const oldName=$(controls,'[name="name"]')?.value||args.name||"";bodySig=sig;
@@ -128,7 +138,7 @@
         }else if(s.status==="playing"){controls.innerHTML=me?'<p id="bdMine"></p>':'<p>Đang xem trực tiếp trận đấu.</p>';}
         else controls.innerHTML='<a class="btn primary" href="#/doi/new/'+esc(s.f+"-10-e")+'">Tạo trận mới</a> <a class="btn" href="#/f/'+esc(s.f)+'">Về bài học</a>';
       }
-      if(s.status==="playing"&&me){const m=$(controls,"#bdMine");if(m)m.textContent="Cá nhân: "+me.correct+" đúng · "+me.wrong+" sai · "+me.errors+"/3 lỗi trước khi bị phạt"+(me.last?" · Câu trước: "+(me.last.ok?"Đúng":"Sai"):"");}
+      if(s.status==="playing"&&me){const m=$(controls,"#bdMine");if(m)m.textContent="Cá nhân: "+me.correct+" đúng · "+me.wrong+" sai · "+(me.streak?"🔥 Chuỗi "+me.streak+" đúng · ":"")+me.errors+"/3 lỗi trước khi bị phạt"+(me.last?" · Câu trước: "+(me.last.ok?"Đúng":"Sai"):"");}
       if(s.status==="finished"){const r=$(root,"#bdResults");if(!r.innerHTML)r.innerHTML=result(s);}
       paintQuestion(s);tick();
     }
