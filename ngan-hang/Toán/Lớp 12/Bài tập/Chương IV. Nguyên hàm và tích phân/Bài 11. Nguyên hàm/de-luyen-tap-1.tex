@@ -10,6 +10,39 @@
 \subsection{Trắc nghiệm nhiều phương án lựa chọn}
 
 %----------Câu 1----------%
+\begin{phuongphap}
+Để tìm nguyên hàm của các hàm số cơ bản hoặc giải các bài toán liên quan đến định nghĩa nguyên hàm, ta vận dụng định nghĩa nguyên hàm ($F'(x) = f(x)$), tính chất tuyến tính của nguyên hàm và các bảng công thức nguyên hàm cơ bản của hàm lũy thừa, lượng giác, mũ. Kí hiệu $\int f(x)\,\mathrm{d}x = F(x) + C$ với $C \in \mathbb{R}$ là họ tất cả các nguyên hàm của hàm số $f(x)$ trên tập xác định.
+\begin{enumerate}
+\item Nhận dạng hàm số cần tìm nguyên hàm (lũy thừa, lượng giác, mũ, đa thức) hoặc khai triển, biến đổi biểu thức về dạng tổng các hàm cơ bản.
+\item Áp dụng tính chất tách tổng/hiệu và đưa hằng số ra ngoài dấu tích phân: $\int [k f(x) \pm g(x)]\,\mathrm{d}x = k \int f(x)\,\mathrm{d}x \pm \int g(x)\,\mathrm{d}x$.
+\item Sử dụng các công thức nguyên hàm cơ bản: $\int x^{\alpha}\,\mathrm{d}x = \dfrac{x^{\alpha+1}}{\alpha+1} + C\ (\alpha \neq -1)$, $\int e^x\,\mathrm{d}x = e^x + C$, $\int a^x\,\mathrm{d}x = \dfrac{a^x}{\ln a} + C$, $\int \sin x\,\mathrm{d}x = -\cos x + C$, $\int \cos x\,\mathrm{d}x = \sin x + C$, $\int \dfrac{1}{\cos^2 x}\,\mathrm{d}x = \tan x + C$.
+\item Đối với bài toán tìm nguyên hàm thỏa mãn điều kiện ban đầu, thay giá trị của biến vào hàm số nguyên hàm chứa hằng số $C$ để tìm $C$.
+\end{enumerate}
+\textbf{Chú ý.} Cần nhớ điều kiện của số mũ $\alpha \neq -1$ đối với hàm lũy thừa và cơ số $0 < a \neq 1$ đối với hàm mũ; nhớ cộng thêm hằng số $C$ vào kết quả nguyên hàm bất định.
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Nếu $F(x)$ là một nguyên hàm của $f(x)$ trên $K$ thì họ tất cả các nguyên hàm của $f(x)$ trên $K$ là
+
+\textit{Lời giải.}
+
+Nếu $F(x)$ là một nguyên hàm của $f(x)$ thì $F(x)+C$ ($C\in\mathbb{R}$) cũng là nguyên hàm của $f(x)$, và mọi nguyên hàm của $f(x)$ đều có dạng đó.
+
+\textbf{Ví dụ 2.} Họ tất cả các nguyên hàm của hàm số $f(x)=6x^2 + 6x$ là
+
+\textit{Lời giải.}
+
+Áp dụng công thức nguyên hàm và tính chất $\int [kf(x)\pm g(x)]\,dx=k\int f(x)\,dx\pm\int g(x)\,dx$:
+
+\[\int x^{\alpha}\,dx=\dfrac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne -1).\]
+
+Ta có:
+
+\[\int f(x)\,dx=\int\left(6x^2 + 6x\right)dx=2x^3 + 3x^2+C.\]
+
+Vậy $\int f(x)\,dx=2x^3 + 3x^2+C$.
+\end{vidumau}
+
 \begin{ex}
 % Mức: NB
 Nếu $F(x)$ là một nguyên hàm của $f(x)$ trên $K$ thì họ tất cả các nguyên hàm của $f(x)$ trên $K$ là
