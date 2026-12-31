@@ -39,3 +39,23 @@
 .bd-qclock.danger{background:#ffebeb;border-color:#ef9d9d;color:#a21e24}.bd-qclock.danger .bd-qtrack>div{background:#cc2938}
 @media(max-width:480px){.bd-qclock{padding:8px 10px}.bd-race{padding:8px 10px}.bd-score>div{padding:9px 6px}.bd-score strong{font-size:1.9rem}}
 @media(prefers-reduced-motion:reduce){.bd-score-track i,.bd-qtrack>div{transition:none}}
+
+/* Penalty shootout: score markers and compact review, never expose player results before finish. */
+.bd-form [data-race-field][hidden]{display:none}
+.bd-pen-marks{display:flex;justify-content:center;gap:clamp(3px,1vw,8px);flex-wrap:wrap}
+.bd-pen-dot{display:inline-grid;place-items:center;width:clamp(19px,5vw,28px);aspect-ratio:1;border-radius:50%;background:#ffffff24;border:1px solid #ffffff80;font-weight:850}
+.bd-pen-dot.goal{background:#e4fff0;color:#14613e;border-color:#e4fff0}.bd-pen-dot.miss{background:#ffdce4;color:#952542;border-color:#ffdce4}
+.bd-race.bd-pen-goal{color:#0c5838;border-color:#3aa77d;background:#dff8e8;animation:bd-pop .35s ease-out}
+.bd-review,.bd-admin-create{padding:12px;border:1px solid #a8bfd7;border-radius:12px;margin:16px 0;min-width:0;overflow-wrap:anywhere}
+.bd-review-team{margin:16px 0}.bd-review-round{border:1px solid #a8bfd766;border-radius:12px;padding:10px;margin:8px 0}
+.bd-review-round h4{margin:0 0 9px}.bd-review-card{padding:8px;border-top:1px solid #728db33a}
+.bd-review-card summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-height:35px;font-weight:650}
+.bd-review-card summary b.ok,.bd-review-answers p:nth-child(2){color:#08744c}.bd-review-card summary b.bad{color:#bf263a}
+.bd-review-q{pointer-events:none;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.bd-review-q img,.bd-review-q svg{max-width:100%;height:auto}.bd-review-q .recQ,.bd-review-q .qedit{display:none}
+.bd-admin-create label{display:grid;gap:7px;font-weight:650}.bd-admin-create input{min-height:44px;padding:8px;border:1px solid #a8bfd7;border-radius:8px;width:100%;color:inherit;background:var(--card,#fff)}
+#bdBanks{max-height:320px;overflow:auto;margin-top:8px}
+.bd-bank,.bd-admin-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #728db344;padding:10px;text-decoration:none;overflow-wrap:anywhere}
+.bd-bank b,.bd-bank small{display:block;min-width:0;flex:1 1 100%}.bd-bank span{font-size:.8rem;font-weight:750}
+.bd-admin-row>div{min-width:0;flex:1}.bd-admin-row small{display:block;margin-top:4px}
+.bd-form label.bd-admin-archive{display:flex;align-items:center;gap:8px}.bd-form .bd-admin-archive input{width:20px;min-height:20px;accent-color:#1c67ba}

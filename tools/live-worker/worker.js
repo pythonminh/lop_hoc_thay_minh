@@ -1,7 +1,7 @@
 /* Phòng chiếu trực tiếp “Lớp Học Thầy Minh” — Cloudflare Worker + Durable Object (WebSocket ngủ đông, hợp gói miễn phí).
    Máy chủ chỉ chuyển tiếp: câu đang chiếu, quyền xem, câu trả lời. Không có mật khẩu, không đụng dữ liệu VIP; phòng tự xóa sau 8 giờ. */
 import { DurableObject } from "cloudflare:workers";
-import { battleFetch, battleAlarm, historyFetch, readHistory } from "./battle.mjs";
+import { battleFetch, battleAlarm, historyFetch, readHistory, battleAdminFetch, battleAdminIndex } from "./battle.mjs";
 
 const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", LIFE = 8 * 3600e3, MAXS = 200;
 const rnd = (n, a) => [...crypto.getRandomValues(new Uint8Array(n))].map(x => a[x % a.length]).join("");
@@ -17,6 +17,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     // Đấu đội: namespace riêng trong cùng Durable Object, không thay đổi phòng chiếu.
     const battleReply = res => new Response(res.body,{status:res.status,headers:{...Object.fromEntries(res.headers),...cors}});
+    if(/^\/battle\/admin\/(list|open)$/.test(u.pathname)&&req.method==="POST")return battleReply(await battleAdminFetch(req,env));
     if(u.pathname==="/battle/history"&&req.method==="POST")return battleReply(await readHistory(req,env));
     if(u.pathname==="/battle/new"&&req.method==="POST"){
       const raw=await req.text();if(raw.length>200000)return J({error:"Dữ liệu quá lớn."},413,cors);
@@ -65,6 +66,7 @@ export class Room extends DurableObject {
   spots(but) { const m = {}; for (const w of this.ctx.getWebSockets("s")) if (w !== but) { const a = w.deserializeAttachment() || {}; m[a.s] = a.i ?? -1; } return m; } // học sinh đang có mặt → câu đang xem
   async fetch(req) {
     const path=new URL(req.url).pathname;
+    if(path.startsWith("/battle-admin/"))return battleAdminIndex(this.ctx,req);
     if(path.startsWith("/battle/"))return battleFetch(this.ctx,this.battleEnv,req);
     if(path.startsWith("/battle-history/"))return historyFetch(this.ctx,req);
     const u = new URL(req.url), pair = new WebSocketPair(), [cl, sv] = Object.values(pair), key = await this.ctx.storage.get("key");

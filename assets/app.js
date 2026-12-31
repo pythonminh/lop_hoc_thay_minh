@@ -334,9 +334,10 @@
       <p class="muted">${pv ? "Thầy đang làm bài như một học viên VIP: phải chọn đáp án và bấm Kiểm tra mới xem được lời giải." : "Chuyển sang chế độ học sinh VIP để làm bài thử như học sinh, sau đó quay lại ADMIN bất cứ lúc nào."}</p>
       <div class="col">${pv ? '<button class="btn primary" value="admin">👑 Quay lại chế độ ADMIN</button>' : '<button class="btn primary" value="preview">👀 Vào chế độ VIP (làm bài thử)</button>'}
         <a class="btn" href="#/admin">🤖 Trợ lý AI · ⚙ Trang Giáo viên</a>
+        <a class="btn" href="#/doi/admin">⚽ Quản lý trận đấu</a>
         <button class="btn" value="logout">Đăng xuất ADMIN</button><button class="btn ghost" value="cancel">Đóng</button></div></form>`;
     document.body.append(d); d.showModal();
-    d.querySelector("a").onclick = () => d.close();
+    d.querySelectorAll("a").forEach(a => a.onclick = () => d.close());
     d.addEventListener("close", () => {
       const v = d.returnValue; d.remove();
       if (v === "preview") setPreview(true);
@@ -365,6 +366,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["262", "31/12/2026", ["Đấu trường: thêm sút luân lưu 5 vs 5, 5 lượt mỗi đội, mọi cầu thủ làm bài, giữ kín người tính bàn đến kết thúc; ADMIN đặt tên, mở lại báo cáo trận."]],
     ["259", "30/12/2026", ["Hình trên trang lý thuyết hiện lại đúng cỡ: AI hay đổi cỡ hình kiểu 4,1 cm thành dạng số liệu làm web bỏ qua cỡ, nay web đọc được cả hai. Khi dán, Gộp hay Thay mục, cỡ hình tự sửa lại và lấy theo bản cũ của trang."]],
     ["258", "30/12/2026", ["Công thức viết trong cặp ngoặc tròn có hai dấu gạch chéo (kiểu chép từ NotebookLM, ChatGPT, ví dụ F = BIL sin α) nay hiện đúng thành công thức. Khi dán vào trình soạn hoặc bấm Gộp, các công thức này tự đổi về dạng $ … $; công thức hiển thị đổi về dạng ngoặc vuông chuẩn. Dấu xuống dòng trong bảng không bị đụng."]],
     ["257", "30/12/2026", ["ADMIN: trang lý thuyết viết lại được từng mục. Bấm ✏️ Sửa · </> Mã ở mục, mở 📒 Viết lại mục bằng NotebookLM: có prompt riêng cho mục đó, dán câu trả lời rồi Gộp hoặc Thay mục, hình của mục được giữ nguyên, xem trước rồi mới lưu"]],
@@ -3991,7 +3993,7 @@ QUY TẮC:
       const d=await loadDoc(f); return { f, qs:d.qs };
     };
     await window.LHMBattle.open({root, token:isNew?path.slice(4):null, code:isNew?null:path,
-      name:vipState.name || watchName(), get vip(){ return student() && vipState.token ? {token:vipState.token,device:vipDevice()} : null; },
+      name:vipState.name || watchName(), admin:isAdmin(), get adminKey(){try{return isAdmin()?localStorage.getItem("lhm-admin-vip-secret")||"":"";}catch{return "";}}, banks:isAdmin()?files().filter(f=>f.kind!=="kh"&&!f.local).map(f=>({id:f.id,title:f.title||f.name||f.path,path:f.path,subject:f.subject,grade:f.grade})):[], get vip(){ return student() && vipState.token ? {token:vipState.token,device:vipDevice()} : null; },
       fromId, fromToken:async token => {
         const cfg=parseToken(token), d=await fromId(cfg.f);
         return {...d,title:cfg.t||defTitle(d.f),qs:(cfg.q?cfg.q.map(no=>d.qs[no-1]):d.qs).filter(Boolean)};
@@ -4230,7 +4232,8 @@ QUY TẮC:
   async function pageAdmin() {
     setNav("");
     await loadAdminJs();
-    window.LHMAdmin.open({ S, view, outline, esc, rich, typeset, drawFigures, loadDoc, describe, toast, REPO, BRANCH, fnv, urlOf, crumbs, refUrl });
+    await window.LHMAdmin.open({ S, view, outline, esc, rich, typeset, drawFigures, loadDoc, describe, toast, REPO, BRANCH, fnv, urlOf, crumbs, refUrl });
+    if(isAdmin()&&location.hash.split("?")[0]==="#/admin"){const a=document.createElement("a");a.className="btn primary";a.href="#/doi/admin";a.textContent="⚽ Quản lý trận đấu · Luân lưu & Cuộc đua";view().prepend(a);}
   }
 
   /* ================= định tuyến ================= */
