@@ -4,8 +4,558 @@
 % Bài: Bài 1. Giá trị lượng giác của góc lượng giác
 % Loại: Lý thuyết
 % File riêng, không trộn vào de.tex
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn bản SGK: SGK Toán 11 Kết nối tri thức, tập một (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
+\subsection{Lý thuyết theo SGK}
+
+\begin{hoatdong}{Khởi động}
+Trạm vũ trụ Quốc tế ISS (tên Tiếng Anh: International Space Station) nằm trong quỹ đạo tròn cách bề mặt Trái Đất khoảng $400$ km (H.1.1). Nếu trạm mặt đất theo dõi được trạm vũ trụ ISS khi nó nằm trong góc $45^\circ$ ở tâm của quỹ đạo tròn này phía trên ăng-ten theo dõi, thì trạm vũ trụ ISS đã di chuyển được bao nhiêu kilômét trong khi nó đang được trạm mặt đất theo dõi? Giả sử rằng bán kính của Trái Đất là $6\,400$ km. Làm tròn kết quả đến hàng đơn vị. (Xem Hình 1.1 SGK)
+\par
+\loigiai{Bán kính quỹ đạo của trạm ISS là $R=6\,400+400=6\,800$ (km). Đổi $45^\circ=\dfrac{\pi}{4}$ rad. Quãng đường trạm ISS di chuyển được trong khi được theo dõi là độ dài cung tròn
+\[l=R\alpha=6\,800\cdot\dfrac{\pi}{4}\approx 5\,341\ (\text{km})\]
+(xem Ví dụ 4).}
+\end{hoatdong}
+
+\subsubsection{Góc lượng giác}
+\paragraph{Khái niệm góc lượng giác và số đo của góc lượng giác}
+\begin{hoatdong}{Hoạt động 1 trang 6}
+\textit{Nhận biết khái niệm góc lượng giác.}
+Trên đồng hồ ở Hình 1.2, kim phút đang chỉ đúng số 2. (Xem Hình 1.2 SGK)
+\begin{enumerate}[a)]
+\item Phải quay kim phút mấy phần của một vòng tròn theo chiều quay ngược chiều kim đồng hồ để nó chỉ đúng số 12?
+\item Phải quay kim phút mấy phần của một vòng tròn theo chiều quay của kim đồng hồ để nó chỉ đúng số 12?
+\item Có bao nhiêu cách quay kim phút theo một chiều xác định để kim phút từ vị trí chỉ đúng số 2 về vị trí chỉ đúng số 12?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Từ số 2 về số 12 theo chiều ngược chiều kim đồng hồ, kim phút đi qua $2$ khoảng trong $12$ khoảng bằng nhau của mặt đồng hồ, nên phải quay $\dfrac{2}{12}=\dfrac{1}{6}$ vòng tròn.
+\item Theo chiều quay của kim đồng hồ, kim phút đi qua $10$ khoảng trong $12$ khoảng, nên phải quay $\dfrac{10}{12}=\dfrac{5}{6}$ vòng tròn.
+\item Có vô số cách quay: theo chiều ngược chiều kim đồng hồ có thể quay $\dfrac{1}{6}$ vòng, $\dfrac{1}{6}+1$ vòng, $\dfrac{1}{6}+2$ vòng, \ldots; theo chiều kim đồng hồ có thể quay $\dfrac{5}{6}$ vòng, $\dfrac{5}{6}+1$ vòng, $\dfrac{5}{6}+2$ vòng, \ldots
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Trong mặt phẳng, cho hai tia $Ou$, $Ov$. Xét tia $Om$ cùng nằm trong mặt phẳng này. Nếu tia $Om$ quay quanh điểm $O$, theo một chiều nhất định từ $Ou$ đến $Ov$, thì ta nói nó quét một \textit{góc lượng giác} với tia đầu $Ou$, tia cuối $Ov$ và kí hiệu là $(Ou,Ov)$.
+\end{dl}
+\begin{itemize}
+\item Góc lượng giác $(Ou,Ov)$ chỉ được xác định khi ta biết được chuyển động quay của tia $Om$ từ tia đầu $Ou$ đến tia cuối $Ov$ (H.1.3). Ta quy ước: Chiều quay ngược với chiều quay của kim đồng hồ là \textit{chiều dương}, chiều quay cùng chiều kim đồng hồ là \textit{chiều âm}. (Xem Hình 1.3 SGK)
+\item Khi đó, nếu tia $Om$ quay theo chiều dương đúng một vòng ta nói tia $Om$ quay góc $360^\circ$, quay đúng 2 vòng ta nói nó quay góc $720^\circ$; quay theo chiều âm nửa vòng ta nói nó quay góc $-180^\circ$, quay theo chiều âm $1{,}5$ vòng ta nói nó quay góc $-1{,}5\cdot 360^\circ=-540^\circ$, \ldots
+\item Khi tia $Om$ quay góc $\alpha^\circ$ thì ta nói góc lượng giác mà tia đó quét nên có số đo $\alpha^\circ$. \textit{Số đo của góc lượng giác} có tia đầu $Ou$, tia cuối $Ov$ được kí hiệu là \textit{sđ}$\,(Ou,Ov)$.
+\end{itemize}
+(Xem hình SGK trang 6: \textit{sđ}$\,(Ou,Ov)=360^\circ$; \textit{sđ}$\,(Ou,Ov)=720^\circ$; \textit{sđ}$\,(Ou,Ov)=-180^\circ$; \textit{sđ}$\,(Ou,Ov)=-540^\circ$.)
+\begin{dl}
+Mỗi góc lượng giác gốc $O$ được xác định bởi tia đầu $Ou$, tia cuối $Ov$ và số đo của nó.
+\end{dl}
+\begin{chuy}
+Chú ý. Cho hai tia $Ou,Ov$ thì có vô số góc lượng giác tia đầu $Ou$, tia cuối $Ov$. Mỗi góc lượng giác như thế đều kí hiệu là $(Ou,Ov)$. Số đo của các góc lượng giác này sai khác nhau một bội nguyên của $360^\circ$.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 7).} Cho góc hình học $uOv$ có số đo $60^\circ$ (H.1.4). Xác định số đo của các góc lượng giác $(Ou,Ov)$ và $(Ov,Ou)$. (Xem Hình 1.4 SGK)
+\par \textit{Giải.} Ta có:
+\begin{itemize}
+\item Các góc lượng giác tia đầu $Ou$, tia cuối $Ov$ có số đo là
+\[\textit{sđ}\,(Ou,Ov)=60^\circ+k360^\circ\ (k\in\mathbb{Z}).\]
+\item Các góc lượng giác tia đầu $Ov$, tia cuối $Ou$ có số đo là
+\[\textit{sđ}\,(Ov,Ou)=-60^\circ+k360^\circ\ (k\in\mathbb{Z}).\]
+\end{itemize}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 7).} Cho góc hình học $uOv=45^\circ$. Xác định số đo của góc lượng giác $(Ou,Ov)$ trong mỗi trường hợp sau: (Xem hình a), b) SGK trang 7)
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Tia $Om$ quay theo chiều dương (ngược chiều kim đồng hồ) từ $Ou$ đến $Ov$, quét góc $45^\circ$ nên $\textit{sđ}\,(Ou,Ov)=45^\circ$.
+\item Tia $Om$ quay theo chiều âm (cùng chiều kim đồng hồ) từ $Ou$ đến $Ov$, quét góc $360^\circ-45^\circ=315^\circ$ nên $\textit{sđ}\,(Ou,Ov)=-315^\circ$.
+\end{enumerate}
+}
+\end{lt}
+
+\paragraph{Hệ thức Chasles}
+\begin{hoatdong}{Hoạt động 2 trang 7}
+\textit{Nhận biết hệ thức Chasles.}
+Cho ba tia $Ou$, $Ov$, $Ow$ với số đo của các góc hình học $uOv$ và $vOw$ lần lượt là $30^\circ$ và $45^\circ$. (Xem Hình 1.5 SGK)
+\begin{enumerate}[a)]
+\item Xác định số đo của ba góc lượng giác $(Ou,Ov)$, $(Ov,Ow)$ và $(Ou,Ow)$ được chỉ ra ở Hình 1.5.
+\item Với các góc lượng giác ở câu a, chứng tỏ rằng có một số nguyên $k$ để $\textit{sđ}\,(Ou,Ov)+\textit{sđ}\,(Ov,Ow)=\textit{sđ}\,(Ou,Ow)+k360^\circ$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Theo Hình 1.5: $\textit{sđ}\,(Ou,Ov)=30^\circ$; $\textit{sđ}\,(Ov,Ow)=45^\circ$; góc $(Ou,Ow)$ quay theo chiều âm từ $Ou$ đến $Ow$, quét góc $360^\circ-(30^\circ+45^\circ)=285^\circ$ nên $\textit{sđ}\,(Ou,Ow)=-285^\circ$.
+\item Ta có $\textit{sđ}\,(Ou,Ov)+\textit{sđ}\,(Ov,Ow)=30^\circ+45^\circ=75^\circ=-285^\circ+1\cdot 360^\circ=\textit{sđ}\,(Ou,Ow)+1\cdot 360^\circ$. Vậy có số nguyên $k=1$ thoả mãn.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+\textit{Hệ thức Chasles:} Với ba tia $Ou$, $Ov$, $Ow$ bất kì, ta có
+\[\textit{sđ}\,(Ou,Ov)+\textit{sđ}\,(Ov,Ow)=\textit{sđ}\,(Ou,Ow)+k360^\circ\ (k\in\mathbb{Z}).\]
+\end{dl}
+\begin{nhanxet}
+Nhận xét. Từ hệ thức Chasles, ta suy ra:
+
+Với ba tia tuỳ ý $Ox$, $Ou$, $Ov$ ta có
+\[\textit{sđ}\,(Ou,Ov)=\textit{sđ}\,(Ox,Ov)-\textit{sđ}\,(Ox,Ou)+k360^\circ\ (k\in\mathbb{Z}).\]
+Hệ thức này đóng vai trò quan trọng trong việc tính toán số đo của góc lượng giác.
+\end{nhanxet}
+\begin{chuy}
+Hệ thức này tương tự công thức $\overline{AB}=\overline{OB}-\overline{OA}$.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 7).} Cho một góc lượng giác $(Ox,Ou)$ có số đo $-270^\circ$ và một góc lượng giác $(Ox,Ov)$ có số đo $135^\circ$. Tính số đo của các góc lượng giác $(Ou,Ov)$.
+\par \textit{Giải.} Số đo của các góc lượng giác tia đầu $Ou$, tia cuối $Ov$ là
+\[\begin{aligned}\textit{sđ}\,(Ou,Ov)&=\textit{sđ}\,(Ox,Ov)-\textit{sđ}\,(Ox,Ou)+k360^\circ\\&=135^\circ-(-270^\circ)+k360^\circ=405^\circ+k360^\circ\\&=45^\circ+(k+1)360^\circ=45^\circ+m360^\circ\ (m=k+1,\ m\in\mathbb{Z}).\end{aligned}\]
+Vậy các góc lượng giác $(Ou,Ov)$ có số đo là $45^\circ+m360^\circ\ (m\in\mathbb{Z})$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 8).} Cho một góc lượng giác $(Ox,Ou)$ có số đo $240^\circ$ và một góc lượng giác $(Ox,Ov)$ có số đo $-270^\circ$. Tính số đo của các góc lượng giác $(Ou,Ov)$.
+\par
+\loigiai{Theo hệ thức Chasles,
+\[\begin{aligned}\textit{sđ}\,(Ou,Ov)&=\textit{sđ}\,(Ox,Ov)-\textit{sđ}\,(Ox,Ou)+k360^\circ\\&=-270^\circ-240^\circ+k360^\circ=-510^\circ+k360^\circ\\&=-150^\circ+(k-1)360^\circ=-150^\circ+m360^\circ\ (m=k-1,\ m\in\mathbb{Z}).\end{aligned}\]
+Vậy các góc lượng giác $(Ou,Ov)$ có số đo là $-150^\circ+m360^\circ\ (m\in\mathbb{Z})$.}
+\end{lt}
+
+\subsubsection{Đơn vị đo góc và độ dài cung tròn}
+\paragraph{Đơn vị đo góc và cung tròn}
+\begin{itemize}
+\item \textit{Đơn vị độ:} Để đo góc, ta dùng đơn vị độ. Ta đã biết: Góc $1^\circ$ bằng $\dfrac{1}{180}$ góc bẹt.
+\item Đơn vị độ được chia thành những đơn vị nhỏ hơn: $1^\circ=60'$; $1'=60''$.
+\item Đối với các góc lượng giác, khi mà số vòng quay trong chuyển động tương ứng từ tia đầu đến tia cuối là khá lớn thì số đo của chúng tính bằng độ sẽ trở nên cồng kềnh. Do đó, trong khoa học và kĩ thuật, bên cạnh việc đo bằng độ, người ta còn sử dụng đơn vị đo góc bằng rađian.
+\item \textit{Đơn vị rađian:} Cho đường tròn $(O)$ tâm $O$, bán kính $R$ và một cung $AB$ trên $(O)$ (H.1.6). (Xem Hình 1.6 SGK)
+\end{itemize}
+\begin{dl}
+Ta nói cung tròn $AB$ có số đo bằng 1 rađian nếu độ dài của nó đúng bằng bán kính $R$.
+
+Khi đó ta cũng nói rằng góc $AOB$ có số đo bằng 1 rađian và viết: $\widehat{AOB}=1$ rad.
+\end{dl}
+\begin{itemize}
+\item \textit{Quan hệ giữa độ và rađian:} Do đường tròn có độ dài là $2\pi R$ nên nó có số đo $2\pi$ rad. Mặt khác, đường tròn có số đo bằng $360^\circ$ nên ta có $360^\circ=2\pi$ rad.
+
+Do đó ta viết:
+\end{itemize}
+\begin{dl}
+\[1^\circ=\dfrac{\pi}{180}\ \text{rad}\quad\text{và}\quad 1\ \text{rad}=\left(\dfrac{180}{\pi}\right)^\circ.\]
+\end{dl}
+\begin{chuy}
+Chú ý. Khi viết số đo của một góc theo đơn vị rađian, người ta thường không viết chữ rad sau số đo. Chẳng hạn góc $\dfrac{\pi}{2}$ được hiểu là góc $\dfrac{\pi}{2}$ rad.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 9).}
+\begin{enumerate}[a)]
+\item Đổi từ độ sang rađian các số đo sau: $45^\circ$; $150^\circ$.
+\item Đổi từ rađian sang độ các số đo sau: $\dfrac{\pi}{3}$; $\dfrac{5\pi}{4}$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Ta có:
+\[45^\circ=45\cdot\dfrac{\pi}{180}=\dfrac{\pi}{4};\qquad 150^\circ=150\cdot\dfrac{\pi}{180}=\dfrac{5\pi}{6}.\]
+\item Ta có:
+\[\dfrac{\pi}{3}=\dfrac{\pi}{3}\cdot\left(\dfrac{180}{\pi}\right)^\circ=60^\circ;\qquad \dfrac{5\pi}{4}=\dfrac{5\pi}{4}\cdot\left(\dfrac{180}{\pi}\right)^\circ=225^\circ.\]
+\end{enumerate}
+\end{vidumau}
+\begin{chuy}
+$\alpha^\circ=\alpha\cdot\dfrac{\pi}{180}$ rad. \qquad $\alpha$ rad $=\alpha\cdot\left(\dfrac{180}{\pi}\right)^\circ$.
+\end{chuy}
+\begin{lt}
+\textit{Luyện tập 3 (trang 9).}
+\begin{enumerate}[a)]
+\item Đổi từ độ sang rađian các số đo sau: $360^\circ$; $-450^\circ$;
+\item Đổi từ rađian sang độ các số đo sau: $3\pi$; $-\dfrac{11\pi}{5}$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $360^\circ=360\cdot\dfrac{\pi}{180}=2\pi$; \quad $-450^\circ=-450\cdot\dfrac{\pi}{180}=-\dfrac{5\pi}{2}$.
+\item $3\pi=3\pi\cdot\left(\dfrac{180}{\pi}\right)^\circ=540^\circ$; \quad $-\dfrac{11\pi}{5}=-\dfrac{11\pi}{5}\cdot\left(\dfrac{180}{\pi}\right)^\circ=-396^\circ$.
+\end{enumerate}
+}
+\end{lt}
+\begin{chuy}
+Chú ý. Dưới đây là bảng tương ứng giữa số đo bằng độ và số đo bằng rađian của các góc đặc biệt trong phạm vi từ $0^\circ$ đến $180^\circ$.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Độ & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ & $120^\circ$ & $135^\circ$ & $150^\circ$ & $180^\circ$ \\ \hline
+Rađian & $0$ & $\dfrac{\pi}{6}$ & $\dfrac{\pi}{4}$ & $\dfrac{\pi}{3}$ & $\dfrac{\pi}{2}$ & $\dfrac{2\pi}{3}$ & $\dfrac{3\pi}{4}$ & $\dfrac{5\pi}{6}$ & $\pi$ \\ \hline
+\end{tabular}
+\end{center}
+\end{chuy}
+
+\paragraph{Độ dài cung tròn}
+\begin{hoatdong}{Hoạt động 3 trang 9}
+\textit{Xây dựng công thức tính độ dài của cung tròn.}
+Cho đường tròn bán kính $R$.
+\begin{enumerate}[a)]
+\item Độ dài của cung tròn có số đo bằng 1 rad là bao nhiêu?
+\item Tính độ dài $l$ của cung tròn có số đo $\alpha$ rad.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Theo định nghĩa rađian, cung tròn có số đo 1 rad có độ dài bằng bán kính $R$.
+\item Độ dài cung tròn tỉ lệ với số đo của cung. Cung 1 rad có độ dài $R$ nên cung có số đo $\alpha$ rad có độ dài $l=\alpha\cdot R=R\alpha$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Một cung của đường tròn bán kính $R$ và có số đo $\alpha$ rad thì có độ dài $l=R\alpha$.
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 9).} Giải bài toán ở \textit{tình huống mở đầu}.
+\par \textit{Giải.} Bán kính quỹ đạo của trạm vũ trụ quốc tế là $R=6\,400+400=6\,800$ (km).
+
+Đổi $45^\circ=45\cdot\dfrac{\pi}{180}=\dfrac{\pi}{4}$ rad.
+
+Vậy trong khi được trạm mặt đất theo dõi, trạm ISS đã di chuyển một quãng đường có độ dài là
+\[l=R\alpha=6800\cdot\dfrac{\pi}{4}\approx 5340{,}708\approx 5341\ (\text{km}).\]
+\end{vidumau}
+\begin{hoatdong}{Vận dụng 1 trang 10}
+Một máy kéo nông nghiệp với bánh xe sau có đường kính là $184$ cm, bánh xe trước có đường kính là $92$ cm, xe chuyển động với vận tốc không đổi trên một đoạn đường thẳng. Biết rằng vận tốc của bánh xe sau trong chuyển động này là $80$ vòng/phút. (Xem hình SGK trang 10)
+\begin{enumerate}[a)]
+\item Tính quãng đường đi được của máy kéo trong $10$ phút.
+\item Tính vận tốc của máy kéo (theo đơn vị km/giờ).
+\item Tính vận tốc của bánh xe trước (theo đơn vị vòng/phút).
+\end{enumerate}
+\par
+\loigiai{
+Bánh xe sau có bán kính $R=92$ cm $=0{,}92$ m. Mỗi vòng quay ứng với góc $2\pi$ rad nên khi bánh sau quay một vòng, máy kéo đi được quãng đường bằng độ dài đường tròn $l=R\cdot 2\pi=1{,}84\pi$ (m).
+\begin{enumerate}[a)]
+\item Trong $10$ phút bánh xe sau quay $80\cdot 10=800$ vòng, nên quãng đường máy kéo đi được là
+\[s=800\cdot 1{,}84\pi=1\,472\pi\approx 4\,624{,}4\ (\text{m})\approx 4{,}62\ (\text{km}).\]
+\item Trong $1$ phút máy kéo đi được $80\cdot 1{,}84\pi=147{,}2\pi$ (m). Trong $1$ giờ máy kéo đi được $60\cdot 147{,}2\pi=8\,832\pi$ (m) $=8{,}832\pi$ (km). Vậy vận tốc của máy kéo là $v=8{,}832\pi\approx 27{,}75$ (km/giờ).
+\item Bánh xe trước có bán kính $0{,}46$ m, mỗi vòng quay đi được $0{,}92\pi$ (m). Hai bánh xe cùng đi được quãng đường $147{,}2\pi$ m mỗi phút, nên vận tốc của bánh xe trước là
+\[\dfrac{147{,}2\pi}{0{,}92\pi}=160\ (\text{vòng/phút}).\]
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsubsection{Giá trị lượng giác của góc lượng giác}
+\paragraph{Đường tròn lượng giác}
+\begin{hoatdong}{Hoạt động 4 trang 10}
+\textit{Nhận biết khái niệm đường tròn lượng giác.}
+Trong mặt phẳng toạ độ $Oxy$, vẽ đường tròn tâm $O$ bán kính $R=1$. Chọn điểm gốc của đường tròn là giao điểm $A(1;0)$ của đường tròn với trục $Ox$. Ta quy ước chiều dương của đường tròn là chiều ngược chiều quay của kim đồng hồ và chiều âm là chiều quay của kim đồng hồ.
+\begin{enumerate}[a)]
+\item Xác định điểm $M$ trên đường tròn sao cho $\textit{sđ}\,(OA,OM)=\dfrac{5\pi}{4}$.
+\item Xác định điểm $N$ trên đường tròn sao cho $\textit{sđ}\,(OA,ON)=-\dfrac{7\pi}{4}$.
+\end{enumerate}
+\par
+\loigiai{
+Gọi $A'(-1;0)$, $B(0;1)$, $B'(0;-1)$ là các giao điểm còn lại của đường tròn với hai trục toạ độ.
+\begin{enumerate}[a)]
+\item $\dfrac{5\pi}{4}=\pi+\dfrac{\pi}{4}$: quay tia $OA$ theo chiều dương nửa vòng đến $OA'$ rồi quay tiếp theo chiều dương góc $\dfrac{\pi}{4}$. Điểm $M$ là điểm chính giữa của cung nhỏ $A'B'$, tức là $M\left(-\dfrac{\sqrt2}{2};-\dfrac{\sqrt2}{2}\right)$.
+\item $-\dfrac{7\pi}{4}=\dfrac{\pi}{4}-2\pi$: quay tia $OA$ theo chiều âm góc $\dfrac{7\pi}{4}$ thì tia cuối trùng với tia cuối của góc $\dfrac{\pi}{4}$. Điểm $N$ là điểm chính giữa của cung nhỏ $AB$, tức là $N\left(\dfrac{\sqrt2}{2};\dfrac{\sqrt2}{2}\right)$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+\begin{itemize}
+\item \textit{Đường tròn lượng giác} là đường tròn có tâm tại gốc toạ độ, bán kính bằng 1, được định hướng và lấy điểm $A(1;0)$ làm điểm gốc của đường tròn.
+\item \textit{Điểm trên đường tròn lượng giác biểu diễn góc lượng giác có số đo $\alpha$} (độ hoặc rađian) là điểm $M$ trên đường tròn lượng giác sao cho sđ $(OA,OM)=\alpha$.
+\end{itemize}
+\end{dl}
+(Xem Hình 1.7 SGK)
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 10).} Xác định các điểm $M$ và $N$ trên đường tròn lượng giác lần lượt biểu diễn các góc lượng giác có số đo bằng $\dfrac{13\pi}{4}$ và $-150^\circ$.
+\par \textit{Giải.} Điểm $M$ trên đường tròn lượng giác biểu diễn góc lượng giác có số đo bằng $\dfrac{13\pi}{4}$ được xác định trong Hình 1.8.
+
+Điểm $N$ trên đường tròn lượng giác biểu diễn góc lượng giác có số đo bằng $-150^\circ$ được xác định trong Hình 1.8. (Xem Hình 1.8 SGK)
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 4 (trang 11).} Xác định các điểm $M$ và $N$ trên đường tròn lượng giác lần lượt biểu diễn các góc lượng giác có số đo bằng $-\dfrac{15\pi}{4}$ và $420^\circ$.
+\par
+\loigiai{
+\begin{itemize}
+\item $-\dfrac{15\pi}{4}=\dfrac{\pi}{4}-2\cdot 2\pi$ nên $M$ trùng với điểm biểu diễn góc $\dfrac{\pi}{4}$: $M$ là điểm chính giữa của cung nhỏ $AB$, $M\left(\dfrac{\sqrt2}{2};\dfrac{\sqrt2}{2}\right)$.
+\item $420^\circ=60^\circ+360^\circ$ nên $N$ trùng với điểm biểu diễn góc $60^\circ$: $N$ thuộc cung nhỏ $AB$ với $\widehat{AON}=60^\circ$, $N\left(\dfrac12;\dfrac{\sqrt3}{2}\right)$.
+\end{itemize}
+}
+\end{lt}
+
+\paragraph{Các giá trị lượng giác của góc lượng giác}
+\begin{hoatdong}{Hoạt động 4 trang 11}
+Nhắc lại khái niệm các giá trị lượng giác $\sin\alpha$, $\cos\alpha$, $\tan\alpha$, $\cot\alpha$ của góc $\alpha$ $(0^\circ\le\alpha\le 180^\circ)$ đã học ở lớp 10 (H.1.9a). (Xem Hình 1.9a SGK)
+\par
+\loigiai{Với mỗi góc $\alpha$ $(0^\circ\le\alpha\le180^\circ)$, lấy điểm $M(x_0;y_0)$ trên nửa đường tròn đơn vị (tâm $O$, nằm phía trên trục hoành) sao cho $\widehat{xOM}=\alpha$. Khi đó:
+\[\sin\alpha=y_0;\quad \cos\alpha=x_0;\quad \tan\alpha=\dfrac{y_0}{x_0}\ (\alpha\ne 90^\circ);\quad \cot\alpha=\dfrac{x_0}{y_0}\ (\alpha\ne 0^\circ,\ \alpha\ne 180^\circ).\]}
+\end{hoatdong}
+(Xem Hình 1.9b SGK)
+\begin{itemize}
+\item Ta có thể mở rộng khái niệm giá trị lượng giác cho các góc lượng giác có số đo tuỳ ý như sau:
+\item Giả sử $M(x;y)$ là điểm trên đường tròn lượng giác, biểu diễn góc lượng giác có số đo $\alpha$ (H.1.9b).
+\end{itemize}
+\begin{dl}
+\begin{itemize}
+\item Hoành độ $x$ của điểm $M$ được gọi là \textit{côsin} của $\alpha$, kí hiệu là $\cos\alpha$.
+\[\cos\alpha=x.\]
+\item Tung độ $y$ của điểm $M$ được gọi là \textit{sin} của $\alpha$, kí hiệu là $\sin\alpha$.
+\[\sin\alpha=y.\]
+\item Nếu $\cos\alpha\ne0$, tỉ số $\dfrac{\sin\alpha}{\cos\alpha}$ được gọi là \textit{tang} của $\alpha$, kí hiệu là $\tan\alpha$.
+\[\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\dfrac{y}{x}\ (x\ne0).\]
+\item Nếu $\sin\alpha\ne0$, tỉ số $\dfrac{\cos\alpha}{\sin\alpha}$ được gọi là \textit{côtang} của $\alpha$, kí hiệu là $\cot\alpha$.
+\[\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}=\dfrac{x}{y}\ (y\ne0).\]
+\item Các giá trị $\cos\alpha$, $\sin\alpha$, $\tan\alpha$, $\cot\alpha$ được gọi là các \textit{giá trị lượng giác} của $\alpha$.
+\end{itemize}
+\end{dl}
+\begin{chuy}
+Chú ý
+\begin{enumerate}
+\item Ta còn gọi trục tung là \textit{trục sin}, trục hoành là \textit{trục côsin}.
+\item Từ định nghĩa ta suy ra:
+\begin{itemize}
+\item $\sin\alpha$, $\cos\alpha$ xác định với mọi giá trị của $\alpha$ và ta có:
+\[-1\le\sin\alpha\le1;\quad -1\le\cos\alpha\le1;\quad \sin(\alpha+k2\pi)=\sin\alpha;\quad \cos(\alpha+k2\pi)=\cos\alpha\ (k\in\mathbb{Z}).\]
+\item $\tan\alpha$ xác định khi $\alpha\ne\dfrac{\pi}{2}+k\pi$ $(k\in\mathbb{Z})$.
+\item $\cot\alpha$ xác định khi $\alpha\ne k\pi$ $(k\in\mathbb{Z})$.
+\item Dấu của các giá trị lượng giác của một góc lượng giác phụ thuộc vào vị trí điểm biểu diễn $M$ trên đường tròn lượng giác (H.1.10). (Xem Hình 1.10 SGK)
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Giá trị lượng giác / Góc phần tư & I & II & III & IV \\ \hline
+$\cos\alpha$ & $+$ & $-$ & $-$ & $+$ \\ \hline
+$\sin\alpha$ & $+$ & $+$ & $-$ & $-$ \\ \hline
+$\tan\alpha$ & $+$ & $-$ & $+$ & $-$ \\ \hline
+$\cot\alpha$ & $+$ & $-$ & $+$ & $-$ \\ \hline
+\end{tabular}
+\end{center}
+\end{itemize}
+\end{enumerate}
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 12).} Cho góc lượng giác có số đo bằng $-\dfrac{\pi}{3}$.
+\begin{enumerate}[a)]
+\item Xác định điểm $M$ trên đường tròn lượng giác biểu diễn góc lượng giác đã cho.
+\item Tính các giá trị lượng giác của góc lượng giác đã cho.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Điểm $M$ trên đường tròn lượng giác biểu diễn góc lượng giác có số đo là $-\dfrac{\pi}{3}$ được xác định trong Hình 1.11. (Xem Hình 1.11 SGK)
+\item Ta có:
+\[\cos\left(-\dfrac{\pi}{3}\right)=\dfrac12;\quad \sin\left(-\dfrac{\pi}{3}\right)=-\dfrac{\sqrt3}{2};\]
+\[\tan\left(-\dfrac{\pi}{3}\right)=\dfrac{\sin\left(-\dfrac{\pi}{3}\right)}{\cos\left(-\dfrac{\pi}{3}\right)}=-\sqrt3;\quad \cot\left(-\dfrac{\pi}{3}\right)=\dfrac{\cos\left(-\dfrac{\pi}{3}\right)}{\sin\left(-\dfrac{\pi}{3}\right)}=-\dfrac{1}{\sqrt3}.\]
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 4 (trang 12).} Cho góc lượng giác có số đo bằng $\dfrac{5\pi}{6}$.
+\begin{enumerate}[a)]
+\item Xác định điểm $M$ trên đường tròn lượng giác biểu diễn góc lượng giác đã cho.
+\item Tính các giá trị lượng giác của góc lượng giác đã cho.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $\dfrac{5\pi}{6}=\pi-\dfrac{\pi}{6}$ nên $M$ là điểm thuộc cung nhỏ $BA'$ (góc phần tư thứ II) sao cho $\widehat{AOM}=150^\circ$, tức là $M\left(-\dfrac{\sqrt3}{2};\dfrac12\right)$.
+\item Ta có
+\[\cos\dfrac{5\pi}{6}=-\dfrac{\sqrt3}{2};\quad \sin\dfrac{5\pi}{6}=\dfrac12;\quad \tan\dfrac{5\pi}{6}=\dfrac{\sin\frac{5\pi}{6}}{\cos\frac{5\pi}{6}}=-\dfrac{1}{\sqrt3};\quad \cot\dfrac{5\pi}{6}=\dfrac{\cos\frac{5\pi}{6}}{\sin\frac{5\pi}{6}}=-\sqrt3.\]
+\end{enumerate}
+}
+\end{lt}
+
+\paragraph{Giá trị lượng giác của các góc đặc biệt}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Góc $\alpha$ & $0$ & $\dfrac{\pi}{6}$ & $\dfrac{\pi}{4}$ & $\dfrac{\pi}{3}$ & $\dfrac{\pi}{2}$ \\
+ & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ \\ \hline
+$\sin\alpha$ & $0$ & $\dfrac12$ & $\dfrac{\sqrt2}{2}$ & $\dfrac{\sqrt3}{2}$ & $1$ \\ \hline
+$\cos\alpha$ & $1$ & $\dfrac{\sqrt3}{2}$ & $\dfrac{\sqrt2}{2}$ & $\dfrac12$ & $0$ \\ \hline
+$\tan\alpha$ & $0$ & $\dfrac{1}{\sqrt3}$ & $1$ & $\sqrt3$ & Không xác định \\ \hline
+$\cot\alpha$ & Không xác định & $\sqrt3$ & $1$ & $\dfrac{1}{\sqrt3}$ & $0$ \\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{Sử dụng máy tính cầm tay để đổi số đo góc và tìm giá trị lượng giác của góc}
+\begin{itemize}
+\item Có thể dùng máy tính cầm tay để tính giá trị lượng giác của góc lượng giác và đổi số đo độ của cung tròn ra rađian và ngược lại.
+\end{itemize}
+\begin{vidumau}
+\textit{Ví dụ 6 (trang 13).} Sử dụng máy tính cầm tay để tính: $\sin\left(-\dfrac{9\pi}{4}\right)$; $\tan 63^\circ52'41''$ (làm tròn kết quả đến chữ số thập phân thứ tư).
+\par \textit{Giải.}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Tính & Bấm phím & Màn hình hiện & Kết quả \\ \hline
+$\sin\left(-\dfrac{9\pi}{4}\right)$ & \fbox{MODE} \fbox{MODE} \fbox{MODE} \fbox{2} \fbox{sin} \fbox{(} \fbox{$(-)$} \fbox{9} \fbox{SHIFT} $(\pi)$ \fbox{$\div$} \fbox{4} \fbox{)} \fbox{$=$} & $-0.707106781$ & $-0{,}7071$ \\ \hline
+$\tan 63^\circ52'41''$ & \fbox{MODE} \fbox{MODE} \fbox{MODE} \fbox{1} \fbox{tan} \fbox{6} \fbox{3} \fbox{$^\circ\,'\,''$} \fbox{5} \fbox{2} \fbox{$^\circ\,'\,''$} \fbox{4} \fbox{1} \fbox{$^\circ\,'\,''$} \fbox{$=$} & $2.039276645$ & $2{,}0393$ \\ \hline
+\end{tabular}
+\end{center}
+\end{vidumau}
+\begin{vidumau}
+\textit{Ví dụ 7 (trang 13).}
+\begin{enumerate}[a)]
+\item Đổi $33^\circ45'$ sang rađian;
+\item Đổi $\dfrac34$ (rad) sang độ.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Đổi số đo & Bấm phím & Màn hình hiện & Kết quả \\ \hline
+$33^\circ45'$ & \fbox{MODE} \fbox{MODE} \fbox{MODE} \fbox{2} \fbox{3} \fbox{3} \fbox{$^\circ\,'\,''$} \fbox{4} \fbox{5} \fbox{$^\circ\,'\,''$} \fbox{SHIFT} (DRG$\blacktriangleright$) \fbox{1} \fbox{$=$} & $0.589048622$ & $0{,}5890$ (rad) \\ \hline
+$\dfrac34$ (rad) & \fbox{MODE} \fbox{MODE} \fbox{MODE} \fbox{1} \fbox{(} \fbox{3} \fbox{$\div$} \fbox{4} \fbox{)} \fbox{SHIFT} (DRG$\blacktriangleright$) \fbox{2} \fbox{$=$} \fbox{$^\circ\,'\,''$} & $42^\circ58'19''$ & $42^\circ58'19''$ \\ \hline
+\end{tabular}
+\end{center}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 5 (trang 13).} Sử dụng máy tính cầm tay để:
+\begin{enumerate}[a)]
+\item Tính: $\cos\dfrac{3\pi}{7}$; $\tan(-37^\circ25')$;
+\item Đổi $179^\circ23'30''$ sang rađian;
+\item Đổi $\dfrac79$ (rad) sang độ.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Chọn đơn vị rađian (\fbox{MODE} \fbox{MODE} \fbox{MODE} \fbox{2}), bấm \fbox{cos} \fbox{(} \fbox{3} \fbox{SHIFT} $(\pi)$ \fbox{$\div$} \fbox{7} \fbox{)} \fbox{$=$}, được $\cos\dfrac{3\pi}{7}\approx 0{,}2225$.
+
+Chọn đơn vị độ (\fbox{MODE} \fbox{MODE} \fbox{MODE} \fbox{1}), bấm \fbox{tan} \fbox{(} \fbox{$(-)$} \fbox{3} \fbox{7} \fbox{$^\circ\,'\,''$} \fbox{2} \fbox{5} \fbox{$^\circ\,'\,''$} \fbox{)} \fbox{$=$}, được $\tan(-37^\circ25')\approx -0{,}7650$.
+\item Chọn đơn vị rađian, nhập $179^\circ23'30''$ rồi bấm \fbox{SHIFT} (DRG$\blacktriangleright$) \fbox{1} \fbox{$=$}, được $179^\circ23'30''\approx 3{,}1310$ (rad).
+\item Chọn đơn vị độ, nhập \fbox{(} \fbox{7} \fbox{$\div$} \fbox{9} \fbox{)} \fbox{SHIFT} (DRG$\blacktriangleright$) \fbox{2} \fbox{$=$} \fbox{$^\circ\,'\,''$}, được $\dfrac79$ rad $\approx 44^\circ33'48''$.
+\end{enumerate}
+}
+\end{lt}
+
+\subsubsection{Quan hệ giữa các giá trị lượng giác}
+\paragraph{Các công thức lượng giác cơ bản}
+\begin{hoatdong}{Hoạt động 5 trang 13}
+\textit{Nhận biết các công thức lượng giác cơ bản.}
+\begin{enumerate}[a)]
+\item Dựa vào định nghĩa của $\sin\alpha$ và $\cos\alpha$, hãy tính $\sin^2\alpha+\cos^2\alpha$.
+\item Sử dụng kết quả của HĐ5a và định nghĩa của $\tan\alpha$, hãy tính $1+\tan^2\alpha$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Gọi $M(x;y)$ là điểm trên đường tròn lượng giác biểu diễn góc $\alpha$. Khi đó $\cos\alpha=x$, $\sin\alpha=y$ và $OM=1$ nên
+\[\sin^2\alpha+\cos^2\alpha=y^2+x^2=OM^2=1.\]
+\item Với $\cos\alpha\ne0$, ta có
+\[1+\tan^2\alpha=1+\dfrac{\sin^2\alpha}{\cos^2\alpha}=\dfrac{\cos^2\alpha+\sin^2\alpha}{\cos^2\alpha}=\dfrac{1}{\cos^2\alpha}.\]
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{itemize}
+\item Đối với các giá trị lượng giác, ta có các \textit{hệ thức cơ bản} sau:
+\end{itemize}
+\begin{dl}
+\[\sin^2\alpha+\cos^2\alpha=1\]
+\[1+\tan^2\alpha=\dfrac{1}{\cos^2\alpha}\ \left(\alpha\ne\dfrac{\pi}{2}+k\pi,\ k\in\mathbb{Z}\right)\]
+\[1+\cot^2\alpha=\dfrac{1}{\sin^2\alpha}\ (\alpha\ne k\pi,\ k\in\mathbb{Z})\]
+\[\tan\alpha\cdot\cot\alpha=1\ \left(\alpha\ne\dfrac{k\pi}{2},\ k\in\mathbb{Z}\right).\]
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 8 (trang 14).} Tính các giá trị lượng giác của góc $\alpha$, biết: $\sin\alpha=\dfrac35$ và $90^\circ<\alpha<180^\circ$.
+\par \textit{Giải.} Vì $90^\circ<\alpha<180^\circ$ nên $\cos\alpha<0$. Mặt khác, từ $\sin^2\alpha+\cos^2\alpha=1$ suy ra
+\[\cos\alpha=-\sqrt{1-\sin^2\alpha}=-\sqrt{1-\dfrac{9}{25}}=-\dfrac45.\]
+Do đó, $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\dfrac{\frac35}{-\frac45}=-\dfrac34$ và $\cot\alpha=\dfrac{1}{\tan\alpha}=\dfrac{1}{-\frac34}=-\dfrac43$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 6 (trang 14).} Tính các giá trị lượng giác của góc $\alpha$, biết: $\cos\alpha=-\dfrac23$ và $\pi<\alpha<\dfrac{3\pi}{2}$.
+\par
+\loigiai{Vì $\pi<\alpha<\dfrac{3\pi}{2}$ nên $\sin\alpha<0$. Từ $\sin^2\alpha+\cos^2\alpha=1$ suy ra
+\[\sin\alpha=-\sqrt{1-\cos^2\alpha}=-\sqrt{1-\dfrac49}=-\dfrac{\sqrt5}{3}.\]
+Do đó $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\dfrac{-\frac{\sqrt5}{3}}{-\frac23}=\dfrac{\sqrt5}{2}$ và $\cot\alpha=\dfrac{1}{\tan\alpha}=\dfrac{2}{\sqrt5}=\dfrac{2\sqrt5}{5}$.}
+\end{lt}
+
+\paragraph{Giá trị lượng giác của các góc có liên quan đặc biệt}
+\begin{hoatdong}{Hoạt động 6 trang 14}
+\textit{Nhận biết liên hệ giữa giá trị lượng giác của các góc đối nhau.}
+Xét hai điểm $M$, $N$ trên đường tròn lượng giác xác định bởi hai góc đối nhau (H1.12a). (Xem Hình 1.12a SGK)
+\begin{enumerate}[a)]
+\item Có nhận xét gì về vị trí của hai điểm $M$, $N$ đối với hệ trục $Oxy$. Từ đó rút ra liên hệ giữa: $\cos(-\alpha)$ và $\cos\alpha$; $\sin(-\alpha)$ và $\sin\alpha$.
+\item Từ kết quả HĐ6a, rút ra liên hệ giữa: $\tan(-\alpha)$ và $\tan\alpha$; $\cot(-\alpha)$ và $\cot\alpha$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Hai điểm $M$ (biểu diễn góc $\alpha$) và $N$ (biểu diễn góc $-\alpha$) đối xứng với nhau qua trục $Ox$, nên chúng có cùng hoành độ và có tung độ đối nhau. Do đó
+\[\cos(-\alpha)=\cos\alpha;\quad \sin(-\alpha)=-\sin\alpha.\]
+\item Khi các biểu thức có nghĩa:
+\[\tan(-\alpha)=\dfrac{\sin(-\alpha)}{\cos(-\alpha)}=\dfrac{-\sin\alpha}{\cos\alpha}=-\tan\alpha;\quad \cot(-\alpha)=\dfrac{\cos(-\alpha)}{\sin(-\alpha)}=\dfrac{\cos\alpha}{-\sin\alpha}=-\cot\alpha.\]
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{itemize}
+\item Với kết quả HĐ6, ta có liên hệ giữa các giá trị lượng giác:
+\item Góc đối nhau ($\alpha$ và $-\alpha$)
+\end{itemize}
+\begin{dl}
+\[\cos(-\alpha)=\cos\alpha\]
+\[\sin(-\alpha)=-\sin\alpha\]
+\[\tan(-\alpha)=-\tan\alpha\]
+\[\cot(-\alpha)=-\cot\alpha.\]
+\end{dl}
+\begin{itemize}
+\item Tương tự HĐ6, ta cũng có liên hệ giữa giá trị lượng giác của các góc bù nhau, phụ nhau và hơn kém $\pi$, như sau:
+\item Góc bù nhau ($\alpha$ và $\pi-\alpha$) (Xem Hình 1.12b SGK)
+\end{itemize}
+\begin{dl}
+\[\sin(\pi-\alpha)=\sin\alpha\]
+\[\cos(\pi-\alpha)=-\cos\alpha\]
+\[\tan(\pi-\alpha)=-\tan\alpha\]
+\[\cot(\pi-\alpha)=-\cot\alpha.\]
+\end{dl}
+\begin{itemize}
+\item Góc phụ nhau ($\alpha$ và $\dfrac{\pi}{2}-\alpha$) (Xem Hình 1.12c SGK)
+\end{itemize}
+\begin{dl}
+\[\sin\left(\dfrac{\pi}{2}-\alpha\right)=\cos\alpha\]
+\[\cos\left(\dfrac{\pi}{2}-\alpha\right)=\sin\alpha\]
+\[\tan\left(\dfrac{\pi}{2}-\alpha\right)=\cot\alpha\]
+\[\cot\left(\dfrac{\pi}{2}-\alpha\right)=\tan\alpha.\]
+\end{dl}
+\begin{itemize}
+\item Góc hơn kém $\pi$ ($\alpha$ và $\pi+\alpha$) (Xem Hình 1.12d SGK)
+\end{itemize}
+\begin{dl}
+\[\sin(\pi+\alpha)=-\sin\alpha\]
+\[\cos(\pi+\alpha)=-\cos\alpha\]
+\[\tan(\pi+\alpha)=\tan\alpha\]
+\[\cot(\pi+\alpha)=\cot\alpha.\]
+\end{dl}
+\begin{chuy}
+Chú ý. Nhờ các công thức trên, ta có thể đưa việc tính giá trị lượng giác của một góc lượng giác bất kì về việc tính giá trị lượng giác của góc $\alpha$ với $0\le\alpha\le\dfrac{\pi}{2}$.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 9 (trang 15).} Tính: a) $\cos\left(-\dfrac{11\pi}{4}\right)$; \quad b) $\cot(-675^\circ)$.
+\par \textit{Giải.} Ta có:
+\begin{enumerate}[a)]
+\item $\cos\left(-\dfrac{11\pi}{4}\right)=\cos\dfrac{11\pi}{4}=\cos\left(\dfrac{3\pi}{4}+2\pi\right)=\cos\dfrac{3\pi}{4}=-\cos\left(\pi-\dfrac{3\pi}{4}\right)=-\cos\dfrac{\pi}{4}=-\dfrac{\sqrt2}{2}$.
+\item $\cot(-675^\circ)=\cot(45^\circ-2\cdot360^\circ)=\cot45^\circ=1$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 7 (trang 15).} Tính: a) $\sin(-675^\circ)$; \quad b) $\tan\dfrac{15\pi}{4}$.
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $\sin(-675^\circ)=\sin(45^\circ-2\cdot360^\circ)=\sin45^\circ=\dfrac{\sqrt2}{2}$.
+\item $\tan\dfrac{15\pi}{4}=\tan\left(-\dfrac{\pi}{4}+4\pi\right)=\tan\left(-\dfrac{\pi}{4}\right)=-\tan\dfrac{\pi}{4}=-1$.
+\end{enumerate}
+}
+\end{lt}
+\begin{hoatdong}{Vận dụng 2 trang 16}
+Huyết áp của mỗi người thay đổi trong ngày. Giả sử huyết áp tâm trương (tức là áp lực máu lên thành động mạch khi tim giãn ra) của một người nào đó ở trạng thái nghỉ ngơi tại thời điểm $t$ được cho bởi công thức:
+\[B(t)=80+7\sin\dfrac{\pi t}{12},\]
+trong đó $t$ là số giờ tính từ lúc nửa đêm và $B(t)$ tính bằng mmHg (milimét thuỷ ngân). Tìm huyết áp tâm trương của người này vào các thời điểm sau:
+\begin{enumerate}[a)]
+\item 6 giờ sáng;
+\item 10 giờ 30 phút sáng;
+\item 12 giờ trưa;
+\item 8 giờ tối.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item 6 giờ sáng ứng với $t=6$: $B(6)=80+7\sin\dfrac{\pi}{2}=80+7=87$ (mmHg).
+\item 10 giờ 30 phút sáng ứng với $t=10{,}5$: $B(10{,}5)=80+7\sin\dfrac{7\pi}{8}=80+7\sin\dfrac{\pi}{8}\approx 82{,}68$ (mmHg).
+\item 12 giờ trưa ứng với $t=12$: $B(12)=80+7\sin\pi=80$ (mmHg).
+\item 8 giờ tối ứng với $t=20$: $B(20)=80+7\sin\dfrac{5\pi}{3}=80-\dfrac{7\sqrt3}{2}\approx 73{,}94$ (mmHg).
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsection{Lý thuyết}
+
+\input{../../../../_lenh/lythuyet.tex}
 
 % Môn: Toán
 % Lớp: 11
@@ -13,79 +563,6 @@
 % Bài: Bài 1. Giá trị lượng giác của góc lượng giác
 % Loại: Lý thuyết
 % File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
-\subsection{Lý thuyết}
-
-\begin{emdahoc}
-\begin{itemize}
-    \item Khái niệm về góc trong hình học phẳng.
-    \item Các đơn vị đo góc: độ.
-    \item Các kiến thức cơ bản về đường tròn.
-\end{itemize}
-\end{emdahoc}
-
-\subsubsection{Góc lượng giác}
-\begin{hoatdong}
-Trên mặt phẳng tọa độ $Oxy$, cho tia $Ou$ trùng với tia $Ox$.
-\begin{itemize}
-    \item Quay tia $Ou$ quanh gốc $O$ theo chiều ngược kim đồng hồ một góc $30^\circ$ để được tia $Ov$. Nếu tiếp tục quay tia $Ov$ thêm một góc $60^\circ$ theo chiều ngược kim đồng hồ thì tia cuối cùng sẽ trùng với tia nào?
-    \item Nếu quay tia $Ou$ theo chiều kim đồng hồ một góc $45^\circ$ thì tia cuối cùng sẽ nằm ở góc phần tư nào?
-\end{itemize}
-\end{hoatdong}
-
-\begin{kienthuc}
-\textbf{1. Khái niệm góc lượng giác}
-
-Trong mặt phẳng tọa độ $Oxy$, cho hai tia $Ou$ và $Ov$ có chung gốc $O$.
-\begin{itemize}
-    \item Nếu tia $Ou$ quay quanh gốc $O$ theo một chiều nhất định đến trùng với tia $Ov$, ta nói tia $Ou$ đã tạo ra một \chuy{góc lượng giác} $(Ou, Ov)$.
-    \item Tia $Ou$ được gọi là \chuy{tia đầu}, tia $Ov$ được gọi là \chuy{tia cuối}.
-    \item Chiều quay ngược chiều kim đồng hồ được quy ước là \chuy{chiều dương}. Chiều quay cùng chiều kim đồng hồ được quy ước là \chuy{chiều âm}.
-\end{itemize}
-\end{kienthuc}
-
-\begin{emcobiet}
-Một góc lượng giác có thể có nhiều số đo khác nhau, tùy thuộc vào số vòng quay và chiều quay. Ví dụ, nếu tia $Ou$ quay một vòng theo chiều dương rồi đến tia $Ov$, hoặc quay hai vòng theo chiều dương rồi đến tia $Ov$, thì ta đều có góc lượng giác $(Ou, Ov)$.
-\end{emcobiet}
-\subsubsection{Đơn vị đo góc và độ dài cung tròn}
-
-\begin{hoatdong}
-Một đường tròn có bán kính $R=1$ (đơn vị). Hãy tính chu vi của đường tròn này. Nếu ta lấy một cung tròn có độ dài bằng bán kính $R$, thì cung đó chắn một góc ở tâm bằng bao nhiêu độ?
-\end{hoatdong}
-
-\begin{kienthuc}
-\textbf{1. Đơn vị radian}
-
-\begin{itemize}
-    \item Trên đường tròn tùy ý, cung có độ dài bằng bán kính được gọi là \chuy{cung có số đo 1 radian}.
-    \item Góc ở tâm chắn cung 1 radian được gọi là \chuy{góc có số đo 1 radian}. Kí hiệu là $1 \text{ rad}$.
-\end{itemize}
-
-\textbf{2. Mối liên hệ giữa độ và radian}
-
-Ta có mối liên hệ sau:
-\begin{itemize}
-    \item $180^\circ = \pi \text{ rad}$
-    \item $1^\circ = \frac{\pi}{180} \text{ rad}$
-    \item $1 \text{ rad} = \left(\frac{180}{\pi}\right)^\circ \approx 57^\circ 17'45''$
-\end{itemize}
-
-\textbf{3. Công thức chuyển đổi}
-\begin{itemize}
-    \item Để đổi từ độ sang radian, ta nhân số đo độ với $\frac{\pi}{180}$.
-    \item Để đổi từ radian sang độ, ta nhân số đo radian với $\frac{180}{\pi}$.
-\end{itemize}
-\end{kienthuc}
-
-\begin{emcobiet}
-Khi viết số đo góc bằng radian, người ta thường bỏ qua chữ "rad". Ví dụ, $\frac{\pi}{2}$ được hiểu là $\frac{\pi}{2}$ radian.
-\end{emcobiet}
-
-\begin{kienthuc}
-\textbf{4. Độ dài cung tròn}
-
-Trên đường tròn bán kính $R$, cung có số đo $\alpha$ (radian) có độ dài $l$ được tính theo công thức:
-$$l = R \cdot \alpha$$
-\end{kienthuc}
 
 \subsubsection{Đường tròn lượng giác}
 
@@ -101,17 +578,13 @@ Trong mặt phẳng tọa độ $Oxy$, \chuy{đường tròn lượng giác} là
     \item Điểm $A(1;0)$ được chọn làm \chuy{điểm gốc} của đường tròn lượng giác.
     \item Chiều dương là chiều ngược kim đồng hồ.
 \end{itemize}
-\end{kientuc}
+\end{kienthuc}
 
 \begin{kienthuc}
 \textbf{2. Điểm biểu diễn của góc lượng giác trên đường tròn lượng giác}
 
 Với mỗi số thực $\alpha$, có một điểm $M$ duy nhất trên đường tròn lượng giác sao cho số đo của góc lượng giác $(OA, OM)$ bằng $\alpha$. Điểm $M$ này được gọi là \chuy{điểm biểu diễn của góc lượng giác $\alpha$}.
 \end{kienthuc}
-
-\begin{emcobiet}
-Hai góc lượng giác có số đo khác nhau nhưng có thể có cùng điểm biểu diễn trên đường tròn lượng giác. Ví dụ, góc $30^\circ$ và $390^\circ$ có cùng điểm biểu diễn.
-\end{emcobiet}
 
 \begin{kienthuc}
 \textbf{3. Các góc có cùng điểm biểu diễn}
@@ -122,28 +595,13 @@ hoặc
 $$\beta = \alpha + k360^\circ \quad (k \in \mathbb{Z})$$
 \end{kienthuc}
 
-\subsubsection{Xác định góc phần tư của góc lượng giác}
-
-\begin{hoatdong}
-Trên đường tròn lượng giác, điểm $A(1;0)$ nằm ở đâu? Điểm $B(0;1)$ nằm ở đâu? Điểm $C(-1;0)$ nằm ở đâu? Điểm $D(0;-1)$ nằm ở đâu?
-\end{hoatdong}
-
-\begin{kienthuc}
-\textbf{1. Các góc phần tư}
-
-Đường tròn lượng giác chia mặt phẳng tọa độ thành bốn góc phần tư:
+\begin{emdahoc}
 \begin{itemize}
-    \item \chuy{Góc phần tư thứ I}: Các điểm $M(x;y)$ với $x>0, y>0$. Các góc $\alpha$ có điểm biểu diễn nằm trong góc phần tư này thỏa mãn $k2\pi < \alpha < \frac{\pi}{2} + k2\pi$ (hoặc $k360^\circ < \alpha < 90^\circ + k360^\circ$).
-    \item \chuy{Góc phần tư thứ II}: Các điểm $M(x;y)$ với $x<0, y>0$. Các góc $\alpha$ có điểm biểu diễn nằm trong góc phần tư này thỏa mãn $\frac{\pi}{2} + k2\pi < \alpha < \pi + k2\pi$ (hoặc $90^\circ + k360^\circ < \alpha < 180^\circ + k360^\circ$).
-    \item \chuy{Góc phần tư thứ III}: Các điểm $M(x;y)$ với $x<0, y<0$. Các góc $\alpha$ có điểm biểu diễn nằm trong góc phần tư này thỏa mãn $\pi + k2\pi < \alpha < \frac{3\pi}{2} + k2\pi$ (hoặc $180^\circ + k360^\circ < \alpha < 270^\circ + k360^\circ$).
-    \item \chuy{Góc phần tư thứ IV}: Các điểm $M(x;y)$ với $x>0, y<0$. Các góc $\alpha$ có điểm biểu diễn nằm trong góc phần tư này thỏa mãn $\frac{3\pi}{2} + k2\pi < \alpha < 2\pi + k2\pi$ (hoặc $270^\circ + k360^\circ < \alpha < 360^\circ + k360^\circ$).
+    \item Khái niệm về góc trong hình học phẳng.
+    \item Các đơn vị đo góc: độ.
+    \item Các kiến thức cơ bản về đường tròn.
 \end{itemize}
-\end{kienthuc}
-
-\begin{emcobiet}
-Các điểm nằm trên các trục tọa độ (ví dụ: $0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}, 2\pi, \dots$) không thuộc bất kỳ góc phần tư nào.
-\end{emcobiet}
-
+\end{emdahoc}
 \begin{emcothe}
 \begin{itemize}
     \item Sử dụng đường tròn lượng giác để biểu diễn các góc và xác định vị trí của chúng.
@@ -152,6 +610,18 @@ Các điểm nằm trên các trục tọa độ (ví dụ: $0, \frac{\pi}{2}, \
     \item Nhận biết các góc có cùng điểm biểu diễn trên đường tròn lượng giác.
 \end{itemize}
 \end{emcothe}
+\begin{emcobiet}
+Một góc lượng giác có thể có nhiều số đo khác nhau, tùy thuộc vào số vòng quay và chiều quay. Ví dụ, nếu tia $Ou$ quay một vòng theo chiều dương rồi đến tia $Ov$, hoặc quay hai vòng theo chiều dương rồi đến tia $Ov$, thì ta đều có góc lượng giác $(Ou, Ov)$.
+\end{emcobiet}
+\begin{emcobiet}
+Khi viết số đo góc bằng radian, người ta thường bỏ qua chữ "rad". Ví dụ, $\frac{\pi}{2}$ được hiểu là $\frac{\pi}{2}$ radian.
+\end{emcobiet}
+\begin{emcobiet}
+Hai góc lượng giác có số đo khác nhau nhưng có thể có cùng điểm biểu diễn trên đường tròn lượng giác. Ví dụ, góc $30^\circ$ và $390^\circ$ có cùng điểm biểu diễn.
+\end{emcobiet}
+\begin{emcobiet}
+Các điểm nằm trên các trục tọa độ (ví dụ: $0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}, 2\pi, \dots$) không thuộc bất kỳ góc phần tư nào.
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}

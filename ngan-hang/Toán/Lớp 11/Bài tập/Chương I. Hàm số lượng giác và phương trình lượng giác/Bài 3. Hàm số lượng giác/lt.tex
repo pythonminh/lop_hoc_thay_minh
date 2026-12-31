@@ -3,54 +3,495 @@
 % Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
 % Bài: Bài 3. Hàm số lượng giác
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: SGK Toán 11 Kết nối tri thức, tập một (soạn lại theo SGK ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Hàm số chẵn, lẻ, tuần hoàn}
+\begin{hoatdong}{Khởi động}
+Giả sử vận tốc $v$ (tính bằng lít/giây) của luồng khí trong một chu kì hô hấp (tức là thời gian từ lúc bắt đầu của một nhịp thở đến khi bắt đầu của nhịp thở tiếp theo) của một người nào đó ở trạng thái nghỉ ngơi được cho bởi công thức
+\[v = 0{,}85\sin\dfrac{\pi t}{3},\]
+trong đó $t$ là thời gian (tính bằng giây). Hãy tìm thời gian của một chu kì hô hấp đầy đủ và số chu kì hô hấp trong một phút của người đó.
+\par
+\loigiai{Hàm số $v = 0{,}85\sin\dfrac{\pi t}{3}$ tuần hoàn với chu kì $T = \dfrac{2\pi}{\frac{\pi}{3}} = 6$. Vậy thời gian của một chu kì hô hấp đầy đủ là $6$ giây; trong một phút ($60$ giây) người đó thực hiện $\dfrac{60}{6} = 10$ chu kì hô hấp.}
+\end{hoatdong}
 
-\begin{kienthuc}
-Cho hàm số $y=f(x)$ có tập xác định $D$.
-\begin{itemize}
-\item \textbf{Hàm số chẵn}: với mọi $x\in D$ thì $-x\in D$ và $f(-x)=f(x)$. Đồ thị nhận \textbf{trục tung} làm trục đối xứng.
-\item \textbf{Hàm số lẻ}: với mọi $x\in D$ thì $-x\in D$ và $f(-x)=-f(x)$. Đồ thị nhận \textbf{gốc toạ độ} làm tâm đối xứng.
-\item \textbf{Hàm số tuần hoàn}: tồn tại số $T\ne0$ sao cho với mọi $x\in D$ thì $x\pm T\in D$ và $f(x+T)=f(x)$. Số $T$ dương nhỏ nhất (nếu có) gọi là \textbf{chu kì}.
-\end{itemize}
-\end{kienthuc}
-
-\subsubsection{2. Bốn hàm số lượng giác}
-
+\subsubsection{Định nghĩa hàm số lượng giác}
+\begin{hoatdong}{Hoạt động 1 trang 22}
+Hoàn thành bảng sau:
 \begin{center}
-\begin{tabular}{|c|c|c|}
+\begin{tabular}{|c|c|c|c|c|}
 \hline
-Tính chất & $y=\sin x$ & $y=\cos x$ \\ \hline
-Tập xác định & $\mathbb R$ & $\mathbb R$ \\ \hline
-Tập giá trị & $[-1;1]$ & $[-1;1]$ \\ \hline
-Chẵn, lẻ & Lẻ & Chẵn \\ \hline
-Chu kì & $2\pi$ & $2\pi$ \\ \hline
+$x$ & $\sin x$ & $\cos x$ & $\tan x$ & $\cot x$ \\
+\hline
+$\dfrac{\pi}{6}$ & ? & ? & ? & ? \\
+\hline
+$0$ & ? & ? & ? & ? \\
+\hline
+$-\dfrac{\pi}{2}$ & ? & ? & ? & ? \\
+\hline
 \end{tabular}
 \end{center}
-
+\par
+\loigiai{
 \begin{center}
-\begin{tabular}{|c|c|c|}
+\begin{tabular}{|c|c|c|c|c|}
 \hline
-Tính chất & $y=\tan x$ & $y=\cot x$ \\ \hline
-Tập xác định & $x\ne\dfrac\pi2+k\pi$ & $x\ne k\pi$ \\ \hline
-Tập giá trị & $\mathbb R$ & $\mathbb R$ \\ \hline
-Chẵn, lẻ & Lẻ & Lẻ \\ \hline
-Chu kì & $\pi$ & $\pi$ \\ \hline
+$x$ & $\sin x$ & $\cos x$ & $\tan x$ & $\cot x$ \\
+\hline
+$\dfrac{\pi}{6}$ & $\dfrac{1}{2}$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{\sqrt{3}}{3}$ & $\sqrt{3}$ \\
+\hline
+$0$ & $0$ & $1$ & $0$ & không xác định \\
+\hline
+$-\dfrac{\pi}{2}$ & $-1$ & $0$ & không xác định & $0$ \\
+\hline
 \end{tabular}
 \end{center}
-
-\begin{kienthuc}
-Sự biến thiên $(k\in\mathbb Z)$:
+}
+\end{hoatdong}
 \begin{itemize}
-\item $y=\sin x$ đồng biến trên $\left(-\dfrac\pi2+k2\pi;\dfrac\pi2+k2\pi\right)$, nghịch biến trên $\left(\dfrac\pi2+k2\pi;\dfrac{3\pi}2+k2\pi\right)$.
-\item $y=\cos x$ đồng biến trên $(-\pi+k2\pi;k2\pi)$, nghịch biến trên $(k2\pi;\pi+k2\pi)$.
-\item $y=\tan x$ đồng biến trên mỗi khoảng $\left(-\dfrac\pi2+k\pi;\dfrac\pi2+k\pi\right)$.
-\item $y=\cot x$ nghịch biến trên mỗi khoảng $(k\pi;\pi+k\pi)$.
+\item Với mỗi số thực $x$, ta xác định được duy nhất một điểm $M$ trên đường tròn lượng giác sao cho số đo của góc lượng giác $(OA, OM)$ bằng $x$. Do đó, ta luôn xác định được các giá trị lượng giác $\sin x$ và $\cos x$ của $x$ lần lượt là tung độ và hoành độ của điểm $M$. Nếu $\cos x \ne 0$, ta định nghĩa $\tan x = \dfrac{\sin x}{\cos x}$ và nếu $\sin x \ne 0$, ta định nghĩa $\cot x = \dfrac{\cos x}{\sin x}$. (Xem hình SGK trang 22)
+\item Từ đây, ta có định nghĩa sau về các hàm số lượng giác.
 \end{itemize}
-\end{kienthuc}
+\begin{dl}
+\begin{itemize}
+\item Quy tắc đặt tương ứng mỗi số thực $x$ với số thực $\sin x$ được gọi là \textit{hàm số sin}, kí hiệu là $y = \sin x$.
+
+Tập xác định của hàm số sin là $\mathbb{R}$.
+\item Quy tắc đặt tương ứng mỗi số thực $x$ với số thực $\cos x$ được gọi là \textit{hàm số côsin}, kí hiệu là $y = \cos x$.
+
+Tập xác định của hàm số côsin là $\mathbb{R}$.
+\item Hàm số cho bằng công thức $y = \dfrac{\sin x}{\cos x}$ được gọi là \textit{hàm số tang}, kí hiệu là $y = \tan x$.
+
+Tập xác định của hàm số tang là $\mathbb{R} \setminus \left\{\dfrac{\pi}{2} + k\pi \mid k \in \mathbb{Z}\right\}$.
+\item Hàm số cho bằng công thức $y = \dfrac{\cos x}{\sin x}$ được gọi là \textit{hàm số côtang}, kí hiệu là $y = \cot x$.
+
+Tập xác định của hàm số côtang là $\mathbb{R} \setminus \left\{k\pi \mid k \in \mathbb{Z}\right\}$.
+\end{itemize}
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 23).} Tìm tập xác định của hàm số $y = \dfrac{1}{\cos x}$.
+\par \textit{Giải.} Biểu thức $\dfrac{1}{\cos x}$ có nghĩa khi $\cos x \ne 0$, tức là $x \ne \dfrac{\pi}{2} + k\pi \ (k \in \mathbb{Z})$.
+
+Vậy tập xác định của hàm số đã cho là $\mathbb{R} \setminus \left\{\dfrac{\pi}{2} + k\pi \mid k \in \mathbb{Z}\right\}$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 23).} Tìm tập xác định của hàm số $y = \dfrac{1}{\sin x}$.
+\par
+\loigiai{Biểu thức $\dfrac{1}{\sin x}$ có nghĩa khi $\sin x \ne 0$, tức là $x \ne k\pi \ (k \in \mathbb{Z})$.
+
+Vậy tập xác định của hàm số đã cho là $\mathbb{R} \setminus \left\{k\pi \mid k \in \mathbb{Z}\right\}$.}
+\end{lt}
+
+\subsubsection{Hàm số chẵn, hàm số lẻ, hàm số tuần hoàn}
+\paragraph{Hàm số chẵn, hàm số lẻ}
+\begin{hoatdong}{Hoạt động 2 trang 23}
+Cho hai hàm số $f(x) = x^2$ và $g(x) = x^3$, với các đồ thị như hình dưới đây. (Xem hình SGK trang 23)
+\begin{enumerate}[a)]
+\item Tìm các tập xác định $D_f$, $D_g$ của các hàm số $f(x)$ và $g(x)$.
+\item Chứng tỏ rằng $f(-x) = f(x), \forall x \in D_f$. Có nhận xét gì về tính đối xứng của đồ thị hàm số $y = f(x)$ đối với hệ trục toạ độ $Oxy$?
+\item Chứng tỏ rằng $g(-x) = -g(x), \forall x \in D_g$. Có nhận xét gì về tính đối xứng của đồ thị hàm số $y = g(x)$ đối với hệ trục toạ độ $Oxy$?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $D_f = \mathbb{R}$, $D_g = \mathbb{R}$.
+\item Với mọi $x \in \mathbb{R}$: $f(-x) = (-x)^2 = x^2 = f(x)$. Đồ thị hàm số $y = f(x)$ đối xứng qua trục tung $Oy$.
+\item Với mọi $x \in \mathbb{R}$: $g(-x) = (-x)^3 = -x^3 = -g(x)$. Đồ thị hàm số $y = g(x)$ đối xứng qua gốc toạ độ $O$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Cho hàm số $y = f(x)$ có tập xác định là $D$.
+\begin{itemize}
+\item Hàm số $f(x)$ được gọi là \textit{hàm số chẵn} nếu $\forall x \in D$ thì $-x \in D$ và $f(-x) = f(x)$.
+\end{itemize}
+Đồ thị của một hàm số chẵn nhận trục tung là trục đối xứng.
+\begin{itemize}
+\item Hàm số $f(x)$ được gọi là \textit{hàm số lẻ} nếu $\forall x \in D$ thì $-x \in D$ và $f(-x) = -f(x)$.
+\end{itemize}
+Đồ thị của một hàm số lẻ nhận gốc toạ độ là tâm đối xứng.
+\end{dl}
+\begin{nhanxet}
+Nhận xét. Để vẽ đồ thị của một hàm số chẵn (tương ứng, lẻ), ta chỉ cần vẽ phần đồ thị của hàm số với những $x$ dương, sau đó lấy đối xứng phần đồ thị đã vẽ qua trục tung (tương ứng, qua gốc toạ độ), ta sẽ được đồ thị của hàm số đã cho.
+\end{nhanxet}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 24).} Xét tính chẵn, lẻ của hàm số $f(x) = x\sin x$.
+\par \textit{Giải.} Tập xác định của hàm số là $D = \mathbb{R}$.
+
+Do đó, nếu $x$ thuộc tập xác định $D$ thì $-x$ cũng thuộc tập xác định $D$.
+
+Ta có: $f(-x) = (-x)\sin(-x) = x\sin x = f(x), \ \forall x \in D$.
+
+Vậy $f(x) = x\sin x$ là hàm số chẵn.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 24).} Xét tính chẵn, lẻ của hàm số $g(x) = \dfrac{1}{x}$.
+\par
+\loigiai{Tập xác định của hàm số là $D = \mathbb{R} \setminus \{0\}$. Nếu $x \in D$ thì $-x \in D$.
+
+Ta có: $g(-x) = \dfrac{1}{-x} = -\dfrac{1}{x} = -g(x), \ \forall x \in D$.
+
+Vậy $g(x) = \dfrac{1}{x}$ là hàm số lẻ.}
+\end{lt}
+\paragraph{Hàm số tuần hoàn}
+\begin{hoatdong}{Hoạt động 3 trang 24}
+So sánh:
+\begin{enumerate}[a)]
+\item $\sin(x + 2\pi)$ và $\sin x$;
+\item $\cos(x + 2\pi)$ và $\cos x$;
+\item $\tan(x + \pi)$ và $\tan x$;
+\item $\cot(x + \pi)$ và $\cot x$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $\sin(x + 2\pi) = \sin x$ với mọi $x \in \mathbb{R}$.
+\item $\cos(x + 2\pi) = \cos x$ với mọi $x \in \mathbb{R}$.
+\item $\tan(x + \pi) = \tan x$ với mọi $x \ne \dfrac{\pi}{2} + k\pi \ (k \in \mathbb{Z})$.
+\item $\cot(x + \pi) = \cot x$ với mọi $x \ne k\pi \ (k \in \mathbb{Z})$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Hàm số $y = f(x)$ có tập xác định $D$ được gọi là \textit{hàm số tuần hoàn} nếu tồn tại số $T \ne 0$ sao cho với mọi $x \in D$ ta có:
+
+i) $x + T \in D$ và $x - T \in D$;
+
+ii) $f(x + T) = f(x)$.
+
+Số $T$ dương nhỏ nhất thoả mãn các điều kiện trên (nếu có) được gọi là \textit{chu kì} của hàm số tuần hoàn đó.
+\end{dl}
+\begin{hoatdong}{Câu hỏi trang 24}
+Hàm số hằng $f(x) = c$ ($c$ là hằng số) có phải là hàm số tuần hoàn không? Nếu hàm số tuần hoàn thì nó có chu kì không?
+\par
+\loigiai{Hàm số $f(x) = c$ có tập xác định $\mathbb{R}$. Với mọi số $T \ne 0$ và mọi $x \in \mathbb{R}$ ta có $x + T \in \mathbb{R}$, $x - T \in \mathbb{R}$ và $f(x + T) = c = f(x)$. Vậy hàm số hằng là hàm số tuần hoàn.
+
+Hàm số này không có chu kì, vì mọi số $T > 0$ đều thoả mãn các điều kiện trên nên không có số $T$ dương nhỏ nhất (nếu $T$ thoả mãn thì $\dfrac{T}{2}$ cũng thoả mãn).}
+\end{hoatdong}
+\begin{nhanxet}
+Nhận xét.
+\begin{enumerate}
+\item Các hàm số $y = \sin x$ và $y = \cos x$ tuần hoàn với chu kì $2\pi$. Các hàm số $y = \tan x$ và $y = \cot x$ tuần hoàn với chu kì $\pi$.
+\item Để vẽ đồ thị của một hàm số tuần hoàn với chu kì $T$, ta chỉ cần vẽ đồ thị của hàm số này trên đoạn $[a; a + T]$, sau đó dịch chuyển song song với trục hoành phần đồ thị đã vẽ sang phải và sang trái các đoạn có độ dài lần lượt là $T, 2T, 3T, \ldots$ ta được toàn bộ đồ thị của hàm số.
+\end{enumerate}
+\end{nhanxet}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 25).} Xét tính tuần hoàn của hàm số $y = \sin 2x$.
+\par \textit{Giải.} Hàm số có tập xác định là $\mathbb{R}$ và với mọi số thực $x$, ta có:
+\[x - \pi \in \mathbb{R}, \ x + \pi \in \mathbb{R},\]
+\[\sin 2(x + \pi) = \sin(2x + 2\pi) = \sin 2x.\]
+Vậy $y = \sin 2x$ là hàm số tuần hoàn.
+\end{vidumau}
+\begin{chuy}
+Chú ý. Tổng quát, người ta chứng minh được các hàm số $y = A\sin\omega x$ và $y = A\cos\omega x$ $(\omega > 0)$ là những hàm số tuần hoàn với chu kì $T = \dfrac{2\pi}{\omega}$.
+\end{chuy}
+\begin{lt}
+\textit{Luyện tập 3 (trang 25).} Xét tính tuần hoàn của hàm số $y = \tan 2x$.
+\par
+\loigiai{Hàm số có tập xác định $D = \mathbb{R} \setminus \left\{\dfrac{\pi}{4} + k\dfrac{\pi}{2} \mid k \in \mathbb{Z}\right\}$. Với mọi $x \in D$, ta có $x - \dfrac{\pi}{2} \in D$, $x + \dfrac{\pi}{2} \in D$ và
+\[\tan 2\left(x + \dfrac{\pi}{2}\right) = \tan(2x + \pi) = \tan 2x.\]
+Vậy $y = \tan 2x$ là hàm số tuần hoàn (với chu kì $\dfrac{\pi}{2}$).}
+\end{lt}
+
+\subsubsection{Đồ thị và tính chất của hàm số $y = \sin x$}
+\begin{hoatdong}{Hoạt động 4 trang 25}
+Cho hàm số $y = \sin x$.
+\begin{enumerate}[a)]
+\item Xét tính chẵn, lẻ của hàm số.
+\item Hoàn thành bảng giá trị sau của hàm số $y = \sin x$ trên đoạn $[-\pi; \pi]$ bằng cách tính giá trị của $\sin x$ với những $x$ không âm, sau đó sử dụng kết quả câu a để suy ra giá trị tương ứng của $\sin x$ với những $x$ âm.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\pi$ & $-\dfrac{3\pi}{4}$ & $-\dfrac{\pi}{2}$ & $-\dfrac{\pi}{4}$ & $0$ & $\dfrac{\pi}{4}$ & $\dfrac{\pi}{2}$ & $\dfrac{3\pi}{4}$ & $\pi$ \\
+\hline
+$\sin x$ & ? & ? & ? & ? & ? & ? & ? & ? & ? \\
+\hline
+\end{tabular}
+\end{center}
+Bằng cách lấy nhiều điểm $M(x; \sin x)$ với $x \in [-\pi; \pi]$ và nối lại ta được đồ thị hàm số $y = \sin x$ trên đoạn $[-\pi, \pi]$.
+\item Bằng cách làm tương tự câu b cho các đoạn khác có độ dài bằng chu kì $T = 2\pi$, ta được đồ thị của hàm số $y = \sin x$ như hình dưới đây. (Xem Hình 1.14 SGK)
+\end{enumerate}
+Từ đồ thị ở Hình 1.14, hãy cho biết tập giá trị, các khoảng đồng biến, các khoảng nghịch biến của hàm số $y = \sin x$.
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Tập xác định $D = \mathbb{R}$; với mọi $x \in \mathbb{R}$ thì $-x \in \mathbb{R}$ và $\sin(-x) = -\sin x$. Vậy $y = \sin x$ là hàm số lẻ.
+\item
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\pi$ & $-\dfrac{3\pi}{4}$ & $-\dfrac{\pi}{2}$ & $-\dfrac{\pi}{4}$ & $0$ & $\dfrac{\pi}{4}$ & $\dfrac{\pi}{2}$ & $\dfrac{3\pi}{4}$ & $\pi$ \\
+\hline
+$\sin x$ & $0$ & $-\dfrac{\sqrt{2}}{2}$ & $-1$ & $-\dfrac{\sqrt{2}}{2}$ & $0$ & $\dfrac{\sqrt{2}}{2}$ & $1$ & $\dfrac{\sqrt{2}}{2}$ & $0$ \\
+\hline
+\end{tabular}
+\end{center}
+\item Đồ thị hàm số $y = \sin x$ như Hình 1.14.
+\end{enumerate}
+Từ Hình 1.14: hàm số $y = \sin x$ có tập giá trị là $[-1; 1]$; đồng biến trên mỗi khoảng $\left(-\dfrac{\pi}{2} + k2\pi; \dfrac{\pi}{2} + k2\pi\right)$ và nghịch biến trên mỗi khoảng $\left(\dfrac{\pi}{2} + k2\pi; \dfrac{3\pi}{2} + k2\pi\right)$, $k \in \mathbb{Z}$.
+}
+\end{hoatdong}
+\begin{dl}
+Hàm số $y = \sin x$:
+\begin{itemize}
+\item Có tập xác định là $\mathbb{R}$ và tập giá trị là $[-1; 1]$;
+\item Là hàm số lẻ và tuần hoàn với chu kì $2\pi$;
+\item Đồng biến trên mỗi khoảng $\left(-\dfrac{\pi}{2} + k2\pi; \dfrac{\pi}{2} + k2\pi\right)$ và nghịch biến trên mỗi khoảng $\left(\dfrac{\pi}{2} + k2\pi; \dfrac{3\pi}{2} + k2\pi\right), k \in \mathbb{Z}$;
+\item Có đồ thị đối xứng qua gốc toạ độ và gọi là một \textit{đường hình sin}.
+\end{itemize}
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 26).} Sử dụng đồ thị ở Hình 1.14, hãy xác định các giá trị của $x$ trên đoạn $\left[-\dfrac{\pi}{2}; \dfrac{3\pi}{2}\right]$ để hàm số $y = \sin x$:
+\begin{enumerate}[a)]
+\item Nhận giá trị bằng $0$;
+\item Nhận giá trị dương.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Từ đồ thị ta suy ra trên đoạn $\left[-\dfrac{\pi}{2}; \dfrac{3\pi}{2}\right]$, $y = 0$ khi $x = 0; x = \pi$.
+\item Hàm số nhận giá trị dương ứng với phần đồ thị nằm trên trục hoành. Từ đồ thị ta suy ra trên đoạn $\left[-\dfrac{\pi}{2}; \dfrac{3\pi}{2}\right]$, thì $y > 0$ khi $x \in (0; \pi)$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 4 (trang 26).} Tìm tập giá trị của hàm số $y = 2\sin x$.
+\par
+\loigiai{Với mọi $x \in \mathbb{R}$ ta có $-1 \le \sin x \le 1$, suy ra $-2 \le 2\sin x \le 2$; giá trị $2$ đạt tại $x = \dfrac{\pi}{2}$, giá trị $-2$ đạt tại $x = -\dfrac{\pi}{2}$, và $2\sin x$ nhận mọi giá trị nằm giữa. Vậy tập giá trị của hàm số $y = 2\sin x$ là $[-2; 2]$.}
+\end{lt}
+\begin{hoatdong}{Vận dụng 1 trang 26}
+Xét \textit{tình huống mở đầu}.
+\begin{enumerate}[a)]
+\item Giải bài toán ở \textit{tình huống mở đầu}.
+\item Biết rằng quá trình hít vào xảy ra khi $v > 0$ và quá trình thở ra xảy ra khi $v < 0$.
+\end{enumerate}
+Trong khoảng thời gian từ $0$ đến $5$ giây, khoảng thời điểm nào thì người đó hít vào? người đó thở ra?
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Hàm số $v = 0{,}85\sin\dfrac{\pi t}{3}$ tuần hoàn với chu kì $T = \dfrac{2\pi}{\frac{\pi}{3}} = 6$ (giây). Vậy một chu kì hô hấp đầy đủ là $6$ giây và trong một phút người đó có $\dfrac{60}{6} = 10$ chu kì hô hấp.
+\item Với $0 \le t \le 5$ thì $0 \le \dfrac{\pi t}{3} \le \dfrac{5\pi}{3}$.
+\begin{itemize}
+\item $v > 0 \Leftrightarrow \sin\dfrac{\pi t}{3} > 0 \Leftrightarrow 0 < \dfrac{\pi t}{3} < \pi \Leftrightarrow 0 < t < 3$.
+\item $v < 0 \Leftrightarrow \sin\dfrac{\pi t}{3} < 0 \Leftrightarrow \pi < \dfrac{\pi t}{3} \le \dfrac{5\pi}{3} \Leftrightarrow 3 < t \le 5$.
+\end{itemize}
+Vậy người đó hít vào trong khoảng thời gian từ $0$ đến $3$ giây và thở ra trong khoảng thời gian từ $3$ đến $5$ giây.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsubsection{Đồ thị và tính chất của hàm số $y = \cos x$}
+\begin{hoatdong}{Hoạt động 5 trang 26}
+Cho hàm số $y = \cos x$.
+\begin{enumerate}[a)]
+\item Xét tính chẵn, lẻ của hàm số.
+\item Hoàn thành bảng giá trị sau của hàm số $y = \cos x$ trên đoạn $[-\pi; \pi]$ bằng cách tính giá trị của $\cos x$ với những $x$ không âm, sau đó sử dụng kết quả câu a để suy ra giá trị tương ứng của $\cos x$ với những $x$ âm.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\pi$ & $-\dfrac{3\pi}{4}$ & $-\dfrac{\pi}{2}$ & $-\dfrac{\pi}{4}$ & $0$ & $\dfrac{\pi}{4}$ & $\dfrac{\pi}{2}$ & $\dfrac{3\pi}{4}$ & $\pi$ \\
+\hline
+$\cos x$ & ? & ? & ? & ? & ? & ? & ? & ? & ? \\
+\hline
+\end{tabular}
+\end{center}
+Bằng cách lấy nhiều điểm $M(x; \cos x)$ với $x \in [-\pi; \pi]$ và nối lại ta được đồ thị hàm số $y = \cos x$ trên đoạn $[-\pi; \pi]$.
+\item Bằng cách làm tương tự câu b cho các đoạn khác có độ dài bằng chu kì $T = 2\pi$, ta được đồ thị của hàm số $y = \cos x$ như hình dưới đây. (Xem Hình 1.15 SGK)
+\item Từ đồ thị ở Hình 1.15, hãy cho biết tập giá trị, các khoảng đồng biến, các khoảng nghịch biến của hàm số $y = \cos x$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Tập xác định $D = \mathbb{R}$; với mọi $x \in \mathbb{R}$ thì $-x \in \mathbb{R}$ và $\cos(-x) = \cos x$. Vậy $y = \cos x$ là hàm số chẵn.
+\item
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\pi$ & $-\dfrac{3\pi}{4}$ & $-\dfrac{\pi}{2}$ & $-\dfrac{\pi}{4}$ & $0$ & $\dfrac{\pi}{4}$ & $\dfrac{\pi}{2}$ & $\dfrac{3\pi}{4}$ & $\pi$ \\
+\hline
+$\cos x$ & $-1$ & $-\dfrac{\sqrt{2}}{2}$ & $0$ & $\dfrac{\sqrt{2}}{2}$ & $1$ & $\dfrac{\sqrt{2}}{2}$ & $0$ & $-\dfrac{\sqrt{2}}{2}$ & $-1$ \\
+\hline
+\end{tabular}
+\end{center}
+\item Đồ thị hàm số $y = \cos x$ như Hình 1.15.
+\item Hàm số $y = \cos x$ có tập giá trị là $[-1; 1]$; đồng biến trên mỗi khoảng $(-\pi + k2\pi; k2\pi)$ và nghịch biến trên mỗi khoảng $(k2\pi; \pi + k2\pi)$, $k \in \mathbb{Z}$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Hàm số $y = \cos x$:
+\begin{itemize}
+\item Có tập xác định là $\mathbb{R}$ và tập giá trị là $[-1; 1]$;
+\item Là hàm số chẵn và tuần hoàn với chu kì $2\pi$;
+\item Đồng biến trên mỗi khoảng $(-\pi + k2\pi; k2\pi)$ và nghịch biến trên mỗi khoảng $(k2\pi; \pi + k2\pi)$, $k \in \mathbb{Z}$;
+\item Có đồ thị là một đường hình sin đối xứng qua trục tung.
+\end{itemize}
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 27).} Sử dụng đồ thị ở Hình 1.15, hãy xác định các giá trị của $x$ trên đoạn $\left[-\dfrac{3\pi}{2}; \dfrac{\pi}{2}\right]$ để hàm số $y = \cos x$:
+\begin{enumerate}[a)]
+\item Nhận giá trị bằng $0$;
+\item Nhận giá trị âm.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Từ đồ thị ta suy ra trên đoạn $\left[-\dfrac{3\pi}{2}; \dfrac{\pi}{2}\right]$, $y = 0$ khi $x = -\dfrac{3\pi}{2}$, $x = -\dfrac{\pi}{2}$, $x = \dfrac{\pi}{2}$.
+\item Hàm số nhận giá trị âm ứng với phần đồ thị nằm dưới trục hoành. Từ đồ thị ta suy ra trên đoạn $\left[-\dfrac{3\pi}{2}; \dfrac{\pi}{2}\right]$, thì $y < 0$ khi $x \in \left(-\dfrac{3\pi}{2}; -\dfrac{\pi}{2}\right)$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 5 (trang 27).} Tìm tập giá trị của hàm số $y = -3\cos x$.
+\par
+\loigiai{Với mọi $x \in \mathbb{R}$ ta có $-1 \le \cos x \le 1$, suy ra $-3 \le -3\cos x \le 3$; giá trị $3$ đạt tại $x = \pi$, giá trị $-3$ đạt tại $x = 0$, và $-3\cos x$ nhận mọi giá trị nằm giữa. Vậy tập giá trị của hàm số $y = -3\cos x$ là $[-3; 3]$.}
+\end{lt}
+\begin{hoatdong}{Vận dụng 2 trang 27}
+Trong Vật lí, ta biết rằng phương trình tổng quát của một vật dao động điều hoà cho bởi công thức $x(t) = A\cos(\omega t + \varphi)$, trong đó $t$ là thời điểm (tính bằng giây), $x(t)$ là li độ của vật tại thời điểm $t$, $A$ là biên độ dao động ($A > 0$), $\omega t + \varphi$ là pha của dao động tại thời điểm $t$ và $\varphi \in [-\pi; \pi]$ là pha ban đầu của dao động. Dao động điều hoà này có chu kì $T = \dfrac{2\pi}{\omega}$ (tức là khoảng thời gian để vật thực hiện một dao động toàn phần).
+
+Giả sử một vật dao động điều hoà theo phương trình $x(t) = -5\cos 4\pi t$ (cm).
+\begin{enumerate}[a)]
+\item Hãy xác định biên độ và pha ban đầu của dao động.
+\item Tính pha của dao động tại thời điểm $t = 2$ (giây). Hỏi trong khoảng thời gian $2$ giây, vật thực hiện được bao nhiêu dao động toàn phần?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta có $x(t) = -5\cos 4\pi t = 5\cos(4\pi t + \pi)$ (cm). Vậy biên độ dao động là $A = 5$ cm và pha ban đầu là $\varphi = \pi$.
+\item Pha của dao động tại thời điểm $t = 2$ là $4\pi \cdot 2 + \pi = 9\pi$.
+
+Chu kì dao động là $T = \dfrac{2\pi}{4\pi} = \dfrac{1}{2}$ (giây). Vậy trong khoảng thời gian $2$ giây, vật thực hiện được $\dfrac{2}{\frac{1}{2}} = 4$ dao động toàn phần.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsubsection{Đồ thị và tính chất của hàm số $y = \tan x$}
+\begin{hoatdong}{Hoạt động 6 trang 28}
+Cho hàm số $y = \tan x$.
+\begin{enumerate}[a)]
+\item Xét tính chẵn, lẻ của hàm số.
+\item Hoàn thành bảng giá trị sau của hàm số $y = \tan x$ trên khoảng $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\dfrac{\pi}{3}$ & $-\dfrac{\pi}{4}$ & $-\dfrac{\pi}{6}$ & $0$ & $\dfrac{\pi}{6}$ & $\dfrac{\pi}{4}$ & $\dfrac{\pi}{3}$ \\
+\hline
+$y = \tan x$ & ? & ? & ? & ? & ? & ? & ? \\
+\hline
+\end{tabular}
+\end{center}
+Bằng cách lấy nhiều điểm $M(x; \tan x)$ với $x \in \left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$ và nối lại, ta được đồ thị của hàm số $y = \tan x$ trên khoảng $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$.
+\item Bằng cách làm tương tự câu b cho các khoảng khác có độ dài bằng chu kì $T = \pi$, ta được đồ thị của hàm số $y = \tan x$ như hình dưới đây. (Xem Hình 1.16 SGK)
+\end{enumerate}
+Từ đồ thị ở Hình 1.16, hãy tìm tập giá trị và các khoảng đồng biến của hàm số $y = \tan x$.
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Tập xác định $D = \mathbb{R} \setminus \left\{\dfrac{\pi}{2} + k\pi \mid k \in \mathbb{Z}\right\}$; với mọi $x \in D$ thì $-x \in D$ và $\tan(-x) = -\tan x$. Vậy $y = \tan x$ là hàm số lẻ.
+\item
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\dfrac{\pi}{3}$ & $-\dfrac{\pi}{4}$ & $-\dfrac{\pi}{6}$ & $0$ & $\dfrac{\pi}{6}$ & $\dfrac{\pi}{4}$ & $\dfrac{\pi}{3}$ \\
+\hline
+$y = \tan x$ & $-\sqrt{3}$ & $-1$ & $-\dfrac{\sqrt{3}}{3}$ & $0$ & $\dfrac{\sqrt{3}}{3}$ & $1$ & $\sqrt{3}$ \\
+\hline
+\end{tabular}
+\end{center}
+\item Đồ thị hàm số $y = \tan x$ như Hình 1.16.
+\end{enumerate}
+Từ Hình 1.16: hàm số $y = \tan x$ có tập giá trị là $\mathbb{R}$ và đồng biến trên mỗi khoảng $\left(-\dfrac{\pi}{2} + k\pi; \dfrac{\pi}{2} + k\pi\right)$, $k \in \mathbb{Z}$.
+}
+\end{hoatdong}
+\begin{dl}
+Hàm số $y = \tan x$:
+\begin{itemize}
+\item Có tập xác định là $\mathbb{R} \setminus \left\{\dfrac{\pi}{2} + k\pi \mid k \in \mathbb{Z}\right\}$ và tập giá trị là $\mathbb{R}$;
+\item Là hàm số lẻ và tuần hoàn với chu kì $\pi$;
+\item Đồng biến trên mỗi khoảng $\left(-\dfrac{\pi}{2} + k\pi; \dfrac{\pi}{2} + k\pi\right), k \in \mathbb{Z}$;
+\item Có đồ thị đối xứng qua gốc toạ độ.
+\end{itemize}
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 6 (trang 29).} Sử dụng đồ thị đã vẽ ở Hình 1.16, hãy xác định các giá trị của $x$ trên đoạn $\left[-\pi; \dfrac{3\pi}{2}\right]$ để hàm số $y = \tan x$:
+\begin{enumerate}[a)]
+\item Nhận giá trị bằng $0$;
+\item Nhận giá trị dương.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Từ đồ thị ta suy ra trên đoạn $\left[-\pi; \dfrac{3\pi}{2}\right]$, $y = 0$ khi $x = -\pi; x = 0; x = \pi$.
+\item Hàm số nhận giá trị dương ứng với phần đồ thị nằm trên trục hoành. Từ đồ thị ta suy ra trên đoạn $\left[-\pi; \dfrac{3\pi}{2}\right]$ thì $y > 0$ khi $x \in \left(-\pi; -\dfrac{\pi}{2}\right) \cup \left(0; \dfrac{\pi}{2}\right) \cup \left(\pi; \dfrac{3\pi}{2}\right)$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 6 (trang 29).} Sử dụng đồ thị đã vẽ ở Hình 1.16, hãy xác định các giá trị của $x$ trên đoạn $\left[-\pi; \dfrac{3\pi}{2}\right]$ để hàm số $y = \tan x$ nhận giá trị âm.
+\par
+\loigiai{Hàm số nhận giá trị âm ứng với phần đồ thị nằm dưới trục hoành. Từ đồ thị ta suy ra trên đoạn $\left[-\pi; \dfrac{3\pi}{2}\right]$ thì $y < 0$ khi $x \in \left(-\dfrac{\pi}{2}; 0\right) \cup \left(\dfrac{\pi}{2}; \pi\right)$.}
+\end{lt}
+
+\subsubsection{Đồ thị và tính chất của hàm số $y = \cot x$}
+\begin{hoatdong}{Hoạt động 7 trang 29}
+Cho hàm số $y = \cot x$.
+\begin{enumerate}[a)]
+\item Xét tính chẵn, lẻ của hàm số.
+\item Hoàn thành bảng giá trị sau của hàm số $y = \cot x$ trên khoảng $(0; \pi)$.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $\dfrac{\pi}{6}$ & $\dfrac{\pi}{4}$ & $\dfrac{\pi}{3}$ & $\dfrac{\pi}{2}$ & $\dfrac{2\pi}{3}$ & $\dfrac{3\pi}{4}$ & $\dfrac{5\pi}{6}$ \\
+\hline
+$\cot x$ & ? & ? & ? & ? & ? & ? & ? \\
+\hline
+\end{tabular}
+\end{center}
+Bằng cách lấy nhiều điểm $M(x; \cot x)$ với $x \in (0; \pi)$ và nối lại, ta được đồ thị của hàm số $y = \cot x$ trên khoảng $(0; \pi)$.
+\item Bằng cách làm tương tự câu b cho các khoảng khác có độ dài bằng chu kì $T = \pi$, ta được đồ thị của hàm số $y = \cot x$ như hình dưới đây. (Xem Hình 1.17 SGK)
+\end{enumerate}
+Từ đồ thị ở Hình 1.17, hãy tìm tập giá trị và các khoảng nghịch biến của hàm số $y = \cot x$.
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Tập xác định $D = \mathbb{R} \setminus \left\{k\pi \mid k \in \mathbb{Z}\right\}$; với mọi $x \in D$ thì $-x \in D$ và $\cot(-x) = -\cot x$. Vậy $y = \cot x$ là hàm số lẻ.
+\item
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $\dfrac{\pi}{6}$ & $\dfrac{\pi}{4}$ & $\dfrac{\pi}{3}$ & $\dfrac{\pi}{2}$ & $\dfrac{2\pi}{3}$ & $\dfrac{3\pi}{4}$ & $\dfrac{5\pi}{6}$ \\
+\hline
+$\cot x$ & $\sqrt{3}$ & $1$ & $\dfrac{\sqrt{3}}{3}$ & $0$ & $-\dfrac{\sqrt{3}}{3}$ & $-1$ & $-\sqrt{3}$ \\
+\hline
+\end{tabular}
+\end{center}
+\item Đồ thị hàm số $y = \cot x$ như Hình 1.17.
+\end{enumerate}
+Từ Hình 1.17: hàm số $y = \cot x$ có tập giá trị là $\mathbb{R}$ và nghịch biến trên mỗi khoảng $(k\pi; \pi + k\pi)$, $k \in \mathbb{Z}$.
+}
+\end{hoatdong}
+\begin{dl}
+Hàm số $y = \cot x$:
+\begin{itemize}
+\item Có tập xác định là $\mathbb{R} \setminus \left\{k\pi \mid k \in \mathbb{Z}\right\}$ và tập giá trị là $\mathbb{R}$;
+\item Là hàm số lẻ và tuần hoàn với chu kì $\pi$;
+\item Nghịch biến trên mỗi khoảng $(k\pi; \pi + k\pi)$, $k \in \mathbb{Z}$;
+\item Có đồ thị đối xứng qua gốc toạ độ.
+\end{itemize}
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 7 (trang 30).} Sử dụng đồ thị đã vẽ ở Hình 1.17, hãy xác định các giá trị của $x$ trên đoạn $\left[-\dfrac{\pi}{2}; 2\pi\right]$ để hàm số $y = \cot x$:
+\begin{enumerate}[a)]
+\item Nhận giá trị bằng $0$;
+\item Nhận giá trị âm.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Từ đồ thị ta suy ra trên đoạn $\left[-\dfrac{\pi}{2}; 2\pi\right]$ $y = 0$ khi $x = -\dfrac{\pi}{2}$; $x = \dfrac{\pi}{2}$; $x = \dfrac{3\pi}{2}$.
+\item Hàm số nhận giá trị âm ứng với phần đồ thị nằm dưới trục hoành. Từ đồ thị ta suy ra trên đoạn $\left[-\dfrac{\pi}{2}; 2\pi\right]$ thì $y < 0$ khi $x \in \left(-\dfrac{\pi}{2}; 0\right) \cup \left(\dfrac{\pi}{2}; \pi\right) \cup \left(\dfrac{3\pi}{2}; 2\pi\right)$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 7 (trang 30).} Sử dụng đồ thị đã vẽ ở Hình 1.17, hãy xác định các giá trị của $x$ trên đoạn $\left[-\dfrac{\pi}{2}; 2\pi\right]$ để hàm số $y = \cot x$ nhận giá trị dương.
+\par
+\loigiai{Hàm số nhận giá trị dương ứng với phần đồ thị nằm trên trục hoành. Từ đồ thị ta suy ra trên đoạn $\left[-\dfrac{\pi}{2}; 2\pi\right]$ thì $y > 0$ khi $x \in \left(0; \dfrac{\pi}{2}\right) \cup \left(\pi; \dfrac{3\pi}{2}\right)$.}
+\end{lt}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{3. Bảng giá trị và đồ thị}
 
@@ -95,7 +536,6 @@ Hàm số $y=A\sin(\omega x+\varphi)$ và $y=A\cos(\omega x+\varphi)$ với $A\o
 \item Dạng đồ thị và khoảng đồng biến, nghịch biến.
 \end{itemize}
 \end{emdahoc}
-
 \begin{emcothe}
 \begin{itemize}
 \item Tìm tập xác định, giá trị lớn nhất, nhỏ nhất, chu kì của hàm số lượng giác.

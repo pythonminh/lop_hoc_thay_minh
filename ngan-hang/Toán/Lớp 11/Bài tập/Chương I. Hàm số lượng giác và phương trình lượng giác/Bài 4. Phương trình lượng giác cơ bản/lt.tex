@@ -3,15 +3,450 @@
 % Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
 % Bài: Bài 4. Phương trình lượng giác cơ bản
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: SGK Toán 11 Kết nối tri thức, tập một (soạn lại theo SGK ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Phương trình tương đương}
+\begin{hoatdong}{Khởi động}
+Một quả đạn pháo được bắn ra khỏi nòng pháo với vận tốc ban đầu có độ lớn $v_0$ không đổi. Tìm góc bắn $\alpha$ để quả đạn pháo bay xa nhất, bỏ qua sức cản của không khí và coi quả đạn pháo được bắn ra từ mặt đất. (Xem Hình 1.18 SGK)
+\par
+\loigiai{Quỹ đạo của quả đạn là parabol $y = \dfrac{-g}{2v_0^2\cos^2\alpha}x^2 + x\tan\alpha$, quả đạn tiếp đất tại $x = \dfrac{v_0^2\sin 2\alpha}{g} \le \dfrac{v_0^2}{g}$; dấu bằng xảy ra khi $\sin 2\alpha = 1$, tức là $\alpha = 45^\circ$ (với $0^\circ \le \alpha \le 90^\circ$). Vậy góc bắn $\alpha = 45^\circ$ thì quả đạn pháo bay xa nhất (xem Ví dụ 4).}
+\end{hoatdong}
 
-\begin{kienthuc}
-Hai phương trình \textbf{tương đương} khi chúng có cùng tập nghiệm. Cộng, trừ hai vế với cùng một biểu thức hoặc nhân, chia hai vế với cùng một biểu thức luôn khác $0$ mà không làm thay đổi điều kiện của phương trình thì được phương trình tương đương.
-\end{kienthuc}
+\subsubsection{Khái niệm phương trình tương đương}
+\begin{hoatdong}{Hoạt động 1 trang 31}
+\textit{Nhận biết khái niệm hai phương trình tương đương}
+
+Cho hai phương trình $2x - 4 = 0$ và $(x - 2)(x^2 + 1) = 0$.
+
+Tìm và so sánh tập nghiệm của hai phương trình trên.
+\par
+\loigiai{Ta có $2x - 4 = 0 \Leftrightarrow x = 2$, nên tập nghiệm của phương trình thứ nhất là $S_1 = \{2\}$.
+
+Vì $x^2 + 1 > 0$ với mọi $x$ nên $(x - 2)(x^2 + 1) = 0 \Leftrightarrow x - 2 = 0 \Leftrightarrow x = 2$, nên tập nghiệm của phương trình thứ hai là $S_2 = \{2\}$.
+
+Vậy hai phương trình có cùng tập nghiệm: $S_1 = S_2 = \{2\}$.}
+\end{hoatdong}
+\begin{dl}
+\begin{itemize}
+\item Hai phương trình được gọi là \textit{tương đương} khi chúng có cùng tập nghiệm.
+\item Nếu phương trình $f(x) = 0$ tương đương với phương trình $g(x) = 0$ thì ta viết
+\[f(x) = 0 \Leftrightarrow g(x) = 0.\]
+\end{itemize}
+\end{dl}
+\begin{chuy}
+Chú ý. Hai phương trình vô nghiệm là tương đương.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 31).} Hai phương trình sau có tương đương không?
+\[2x + 6 = 0 \text{ và } x^2 + 6x + 9 = 0.\]
+\par \textit{Giải.} Tập nghiệm của phương trình $2x + 6 = 0$ là $S_1 = \{-3\}$.
+
+Phương trình $x^2 + 6x + 9 = 0$ được viết lại thành $(x + 3)^2 = 0$, do đó tập nghiệm của nó là $S_2 = \{-3\}$.
+
+Vậy hai phương trình trên là tương đương.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 32).} Xét sự tương đương của hai phương trình sau:
+\[\dfrac{x - 1}{x + 1} = 0 \text{ và } x^2 - 1 = 0.\]
+\par
+\loigiai{Phương trình $\dfrac{x - 1}{x + 1} = 0$ có điều kiện $x \ne -1$; khi đó nó tương đương với $x - 1 = 0 \Leftrightarrow x = 1$ (thoả mãn). Tập nghiệm là $S_1 = \{1\}$.
+
+Phương trình $x^2 - 1 = 0 \Leftrightarrow x = 1$ hoặc $x = -1$. Tập nghiệm là $S_2 = \{-1; 1\}$.
+
+Vì $S_1 \ne S_2$ nên hai phương trình đã cho không tương đương.}
+\end{lt}
+\begin{chuy}
+Chú ý. Để giải phương trình, thông thường ta biến đổi phương trình đó thành một phương trình tương đương đơn giản hơn. Các phép biến đổi như vậy gọi là các \textit{phép biến đổi tương đương}.
+
+Nếu thực hiện các phép biến đổi sau đây trên một phương trình mà không làm thay đổi điều kiện của nó thì ta được một phương trình mới tương đương với phương trình đã cho:
+\begin{enumerate}
+\item Cộng hay trừ hai vế với cùng một số hoặc một biểu thức:
+\[f(x) = g(x) \Leftrightarrow f(x) + h(x) = g(x) + h(x).\]
+\item Nhân hoặc chia hai vế với cùng một số khác $0$ hoặc với cùng một biểu thức luôn có giá trị khác $0$:
+\[f(x) = g(x) \Leftrightarrow f(x)h(x) = g(x)h(x), (h(x) \ne 0).\]
+\end{enumerate}
+\end{chuy}
+
+\subsubsection{Phương trình $\sin x = m$}
+\begin{hoatdong}{Hoạt động 2 trang 32}
+\textit{Nhận biết công thức nghiệm của phương trình $\sin x = \dfrac{1}{2}$}
+\begin{enumerate}[a)]
+\item Quan sát Hình 1.19, tìm các nghiệm của phương trình đã cho trong nửa khoảng $[0; 2\pi)$. (Xem Hình 1.19 SGK)
+\item Dựa vào tính tuần hoàn của hàm số sin, hãy viết công thức nghiệm của phương trình đã cho.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Trên nửa khoảng $[0; 2\pi)$, phương trình $\sin x = \dfrac{1}{2}$ có hai nghiệm là $x = \dfrac{\pi}{6}$ và $x = \pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}$.
+\item Hàm số sin tuần hoàn với chu kì $2\pi$ nên công thức nghiệm của phương trình là
+\[x = \dfrac{\pi}{6} + k2\pi \ \text{ và } \ x = \dfrac{5\pi}{6} + k2\pi \ (k \in \mathbb{Z}).\]
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{itemize}
+\item \textit{Minh hoạ bằng đồ thị}: Nghiệm của phương trình $\sin x = \dfrac{1}{2}$ là hoành độ các giao điểm của đường thẳng $y = \dfrac{1}{2}$ và đồ thị hàm số $y = \sin x$. (Xem Hình 1.20 SGK)
+\item Tổng quát, xét phương trình $\sin x = m$ (*).
+\begin{itemize}
+\item Nếu $|m| > 1$ thì phương trình (*) vô nghiệm vì $|\sin x| \le 1$ với mọi $x \in \mathbb{R}$.
+\item Nếu $|m| \le 1$ thì tồn tại duy nhất $\alpha \in \left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$ thoả mãn $\sin\alpha = m$. Khi đó, trên đoạn có độ dài $2\pi$ là $\left[-\dfrac{\pi}{2}; \dfrac{3\pi}{2}\right]$, phương trình (*) có các nghiệm $\alpha$ và $\pi - \alpha$ (H.1.21). (Xem Hình 1.21 SGK)
+\end{itemize}
+\item Do tính tuần hoàn với chu kì $2\pi$ của hàm sin, ta chỉ việc cộng vào các nghiệm này các bội nguyên của $2\pi$ thì sẽ được tất cả các nghiệm của phương trình (*).
+\end{itemize}
+\begin{dl}
+\begin{itemize}
+\item Phương trình $\sin x = m$ có nghiệm khi và chỉ khi $|m| \le 1$.
+\item Khi $|m| \le 1$, sẽ tồn tại duy nhất $\alpha \in \left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$ thoả mãn $\sin\alpha = m$. Khi đó
+\[\sin x = m \Leftrightarrow \sin x = \sin\alpha \Leftrightarrow \left[\begin{array}{l} x = \alpha + k2\pi \\ x = \pi - \alpha + k2\pi \end{array}\right. \ (k \in \mathbb{Z}).\]
+\end{itemize}
+\end{dl}
+\begin{chuy}
+Chú ý
+\begin{enumerate}
+\item Nếu số đo của góc $\alpha$ được cho bằng đơn vị độ thì
+\[\sin x = \sin\alpha^\circ \Leftrightarrow \left[\begin{array}{l} x = \alpha^\circ + k360^\circ \\ x = 180^\circ - \alpha^\circ + k360^\circ \end{array}\right. \ (k \in \mathbb{Z}).\]
+\item Một số trường hợp đặc biệt:
+\begin{itemize}
+\item $\sin x = 0 \Leftrightarrow x = k\pi, k \in \mathbb{Z}$.
+\item $\sin x = 1 \Leftrightarrow x = \dfrac{\pi}{2} + k2\pi, k \in \mathbb{Z}$.
+\item $\sin x = -1 \Leftrightarrow x = -\dfrac{\pi}{2} + k2\pi, k \in \mathbb{Z}$.
+\end{itemize}
+\end{enumerate}
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 33).} Giải các phương trình sau:
+\begin{enumerate}[a)]
+\item $\sin x = -\dfrac{\sqrt{3}}{2}$;
+\item $\sin x = \dfrac{1}{3}$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item $\sin x = -\dfrac{\sqrt{3}}{2} \Leftrightarrow \sin x = \sin\left(-\dfrac{\pi}{3}\right) \Leftrightarrow \left[\begin{array}{l} x = -\dfrac{\pi}{3} + k2\pi \\ x = \dfrac{4\pi}{3} + k2\pi \end{array}\right. \ (k \in \mathbb{Z})$.
+\item Gọi $\alpha \in \left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$ là góc thoả mãn $\sin\alpha = \dfrac{1}{3}$. Khi đó ta có:
+\[\sin x = \dfrac{1}{3} \Leftrightarrow \sin x = \sin\alpha \Leftrightarrow \left[\begin{array}{l} x = \alpha + k2\pi \\ x = \pi - \alpha + k2\pi \end{array}\right. \ (k \in \mathbb{Z}).\]
+\end{enumerate}
+\end{vidumau}
+\begin{chuy}
+\[\sin u = \sin v \Leftrightarrow \left[\begin{array}{l} u = v + k2\pi \\ u = \pi - v + k2\pi \end{array}\right. \ (k \in \mathbb{Z}).\]
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 33).} Giải phương trình $\sin 2x = \sin(60^\circ - 3x)$.
+\par \textit{Giải.}
+\[\sin 2x = \sin(60^\circ - 3x) \Leftrightarrow \left[\begin{array}{l} 2x = 60^\circ - 3x + k360^\circ \\ 2x = 180^\circ - (60^\circ - 3x) + k360^\circ \end{array}\right.\]
+\[\Leftrightarrow \left[\begin{array}{l} 5x = 60^\circ + k360^\circ \\ -x = 120^\circ + k360^\circ \end{array}\right. \Leftrightarrow \left[\begin{array}{l} x = 12^\circ + k72^\circ \\ x = -120^\circ - k360^\circ \end{array}\right. \ (k \in \mathbb{Z}).\]
+\end{vidumau}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 34).} Giải bài toán ở \textit{tình huống mở đầu}.
+\par \textit{Giải.} Chọn hệ trục toạ độ có gốc toạ độ đặt tại vị trí khẩu pháo, trục $Ox$ theo hướng khẩu pháo như hình bên. Khi đó, theo Vật lí, ta biết rằng quỹ đạo của quả đạn pháo có dạng đường parabol có phương trình (với $g$ là gia tốc trọng trường) $y = \dfrac{-g}{2v_0^2\cos^2\alpha}x^2 + x\tan\alpha$. (Xem hình SGK trang 34)
+
+Cho $y = 0$ ta được $\dfrac{-g}{2v_0^2\cos^2\alpha}x^2 + x\tan\alpha = 0$, suy ra $x = 0$ hoặc $x = \dfrac{v_0^2\sin 2\alpha}{g}$.
+
+Quả đạn tiếp đất khi $x = \dfrac{v_0^2\sin 2\alpha}{g}$. Ta có $x = \dfrac{v_0^2\sin 2\alpha}{g} \le \dfrac{v_0^2}{g}$, dấu bằng xảy ra khi $\sin 2\alpha = 1$.
+
+Giải phương trình $\sin 2\alpha = 1$, ta được $\alpha = \dfrac{\pi}{4} + k\pi, k \in \mathbb{Z}$. Do $0 \le \alpha \le \dfrac{\pi}{2}$ nên $\alpha = \dfrac{\pi}{4}$ hay $\alpha = 45^\circ$.
+
+Vậy quả đạn pháo sẽ bay xa nhất khi góc bắn bằng $45^\circ$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 34).} Giải các phương trình sau:
+\begin{enumerate}[a)]
+\item $\sin x = \dfrac{\sqrt{2}}{2}$;
+\item $\sin 3x = -\sin 5x$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $\sin x = \dfrac{\sqrt{2}}{2} \Leftrightarrow \sin x = \sin\dfrac{\pi}{4} \Leftrightarrow \left[\begin{array}{l} x = \dfrac{\pi}{4} + k2\pi \\ x = \dfrac{3\pi}{4} + k2\pi \end{array}\right. \ (k \in \mathbb{Z})$.
+\item $\sin 3x = -\sin 5x \Leftrightarrow \sin 3x = \sin(-5x) \Leftrightarrow \left[\begin{array}{l} 3x = -5x + k2\pi \\ 3x = \pi + 5x + k2\pi \end{array}\right. \Leftrightarrow \left[\begin{array}{l} x = k\dfrac{\pi}{4} \\ x = -\dfrac{\pi}{2} - k\pi \end{array}\right. \ (k \in \mathbb{Z})$.
+
+Họ nghiệm $x = -\dfrac{\pi}{2} - k\pi = (-2 - 4k)\dfrac{\pi}{4}$ nằm trong họ $x = k\dfrac{\pi}{4}$. Vậy nghiệm của phương trình là $x = k\dfrac{\pi}{4}, k \in \mathbb{Z}$.
+\end{enumerate}
+}
+\end{lt}
+
+\subsubsection{Phương trình $\cos x = m$}
+\begin{hoatdong}{Hoạt động 3 trang 34}
+\textit{Nhận biết công thức nghiệm của phương trình $\cos x = -\dfrac{1}{2}$}
+\begin{enumerate}[a)]
+\item Quan sát Hình 1.22a, tìm các nghiệm của phương trình đã cho trong nửa khoảng $[-\pi; \pi)$. (Xem Hình 1.22a SGK)
+\item Dựa vào tính tuần hoàn của hàm số côsin, hãy viết công thức nghiệm của phương trình đã cho.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Trên nửa khoảng $[-\pi; \pi)$, phương trình $\cos x = -\dfrac{1}{2}$ có hai nghiệm là $x = \dfrac{2\pi}{3}$ và $x = -\dfrac{2\pi}{3}$.
+\item Hàm số côsin tuần hoàn với chu kì $2\pi$ nên công thức nghiệm của phương trình là
+\[x = \dfrac{2\pi}{3} + k2\pi \ \text{ và } \ x = -\dfrac{2\pi}{3} + k2\pi \ (k \in \mathbb{Z}).\]
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{itemize}
+\item \textit{Minh hoạ bằng đồ thị}: Nghiệm của phương trình $\cos x = -\dfrac{1}{2}$ là hoành độ các giao điểm của đường thẳng $y = -\dfrac{1}{2}$ và đồ thị hàm số $y = \cos x$. (Xem Hình 1.23 SGK)
+\end{itemize}
+\begin{dl}
+\begin{itemize}
+\item Phương trình $\cos x = m$ có nghiệm khi và chỉ khi $|m| \le 1$.
+\item Khi $|m| \le 1$, sẽ tồn tại duy nhất $\alpha \in [0; \pi]$ thoả mãn $\cos\alpha = m$. Khi đó
+\[\cos x = m \Leftrightarrow \cos x = \cos\alpha \Leftrightarrow \left[\begin{array}{l} x = \alpha + k2\pi \\ x = -\alpha + k2\pi \end{array}\right. \ (k \in \mathbb{Z}).\]
+\end{itemize}
+\end{dl}
+(Xem Hình 1.22b SGK)
+\begin{chuy}
+Chú ý
+\begin{enumerate}
+\item Nếu số đo của góc $\alpha$ được cho bằng đơn vị độ thì
+\[\cos x = \cos\alpha^\circ \Leftrightarrow \left[\begin{array}{l} x = \alpha^\circ + k360^\circ \\ x = -\alpha^\circ + k360^\circ \end{array}\right. \ (k \in \mathbb{Z}).\]
+\item Một số trường hợp đặc biệt:
+\begin{itemize}
+\item $\cos x = 0 \Leftrightarrow x = \dfrac{\pi}{2} + k\pi, k \in \mathbb{Z}$.
+\item $\cos x = 1 \Leftrightarrow x = k2\pi, k \in \mathbb{Z}$.
+\item $\cos x = -1 \Leftrightarrow x = \pi + k2\pi, k \in \mathbb{Z}$.
+\end{itemize}
+\end{enumerate}
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 35).} Giải các phương trình sau:
+\begin{enumerate}[a)]
+\item $\cos x = -\dfrac{\sqrt{3}}{2}$;
+\item $\cos x = 0{,}1$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item $\cos x = -\dfrac{\sqrt{3}}{2} \Leftrightarrow \cos x = \cos\dfrac{5\pi}{6} \Leftrightarrow x = \pm\dfrac{5\pi}{6} + k2\pi, k \in \mathbb{Z}$.
+\item Gọi $\alpha \in [0; \pi]$ là góc thoả mãn $\cos\alpha = 0{,}1$. Khi đó ta có:
+\[\cos x = 0{,}1 \Leftrightarrow \cos x = \cos\alpha \Leftrightarrow x = \pm\alpha + k2\pi, k \in \mathbb{Z}.\]
+\end{enumerate}
+\end{vidumau}
+\begin{chuy}
+$\cos u = \cos v \Leftrightarrow u = \pm v + k2\pi \ (k \in \mathbb{Z})$.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 6 (trang 35).} Giải phương trình $\cos 2x = \cos(45^\circ - x)$.
+\par \textit{Giải.}
+\[\cos 2x = \cos(45^\circ - x) \Leftrightarrow \left[\begin{array}{l} 2x = 45^\circ - x + k360^\circ \\ 2x = -(45^\circ - x) + k360^\circ \end{array}\right.\]
+\[\Leftrightarrow \left[\begin{array}{l} 3x = 45^\circ + k360^\circ \\ x = -45^\circ + k360^\circ \end{array}\right. \Leftrightarrow \left[\begin{array}{l} x = 15^\circ + k120^\circ \\ x = -45^\circ + k360^\circ \end{array}\right. \ (k \in \mathbb{Z}).\]
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 3 (trang 35).} Giải các phương trình sau:
+\begin{enumerate}[a)]
+\item $2\cos x = -\sqrt{2}$;
+\item $\cos 3x - \sin 5x = 0$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $2\cos x = -\sqrt{2} \Leftrightarrow \cos x = -\dfrac{\sqrt{2}}{2} \Leftrightarrow \cos x = \cos\dfrac{3\pi}{4} \Leftrightarrow x = \pm\dfrac{3\pi}{4} + k2\pi, k \in \mathbb{Z}$.
+\item $\cos 3x - \sin 5x = 0 \Leftrightarrow \cos 3x = \sin 5x \Leftrightarrow \cos 3x = \cos\left(\dfrac{\pi}{2} - 5x\right)$
+\[\Leftrightarrow \left[\begin{array}{l} 3x = \dfrac{\pi}{2} - 5x + k2\pi \\ 3x = -\dfrac{\pi}{2} + 5x + k2\pi \end{array}\right. \Leftrightarrow \left[\begin{array}{l} x = \dfrac{\pi}{16} + k\dfrac{\pi}{4} \\ x = \dfrac{\pi}{4} - k\pi \end{array}\right. \ (k \in \mathbb{Z}).\]
+Vậy nghiệm của phương trình là $x = \dfrac{\pi}{16} + k\dfrac{\pi}{4}$ và $x = \dfrac{\pi}{4} + k\pi$, $k \in \mathbb{Z}$.
+\end{enumerate}
+}
+\end{lt}
+\begin{hoatdong}{Vận dụng trang 35}
+Khi Mặt Trăng quay quanh Trái Đất, mặt đối diện với Trái Đất thường chỉ được Mặt Trời chiếu sáng một phần. Các pha của Mặt Trăng mô tả mức độ phần bề mặt của nó được Mặt Trời chiếu sáng. Khi góc giữa Mặt Trời, Trái Đất và Mặt Trăng là $\alpha$ $(0^\circ \le \alpha \le 360^\circ)$ thì tỉ lệ $F$ của phần Mặt Trăng được chiếu sáng cho bởi công thức
+\[F = \dfrac{1}{2}(1 - \cos\alpha).\]
+(Theo trang \textit{usno.navy.mil}).
+
+Xác định góc $\alpha$ tương ứng với các pha sau của Mặt Trăng: (Xem hình SGK trang 36)
+\begin{enumerate}[a)]
+\item $F = 0$ (trăng mới);
+\item $F = 0{,}25$ (trăng lưỡi liềm);
+\item $F = 0{,}5$ (trăng bán nguyệt đầu tháng hoặc trăng bán nguyệt cuối tháng);
+\item $F = 1$ (trăng tròn).
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $F = 0 \Leftrightarrow \cos\alpha = 1$. Với $0^\circ \le \alpha \le 360^\circ$ ta được $\alpha = 0^\circ$ hoặc $\alpha = 360^\circ$.
+\item $F = 0{,}25 \Leftrightarrow 1 - \cos\alpha = 0{,}5 \Leftrightarrow \cos\alpha = 0{,}5 = \cos 60^\circ \Leftrightarrow \alpha = \pm 60^\circ + k360^\circ$. Với $0^\circ \le \alpha \le 360^\circ$ ta được $\alpha = 60^\circ$ hoặc $\alpha = 300^\circ$.
+\item $F = 0{,}5 \Leftrightarrow \cos\alpha = 0 \Leftrightarrow \alpha = 90^\circ + k180^\circ$. Với $0^\circ \le \alpha \le 360^\circ$ ta được $\alpha = 90^\circ$ hoặc $\alpha = 270^\circ$.
+\item $F = 1 \Leftrightarrow \cos\alpha = -1 \Leftrightarrow \alpha = 180^\circ + k360^\circ$. Với $0^\circ \le \alpha \le 360^\circ$ ta được $\alpha = 180^\circ$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsubsection{Phương trình $\tan x = m$}
+\begin{hoatdong}{Hoạt động 4 trang 36}
+\textit{Nhận biết công thức nghiệm của phương trình $\tan x = 1$}
+\begin{enumerate}[a)]
+\item Quan sát Hình 1.24, hãy cho biết đường thẳng $y = 1$ cắt đồ thị hàm số $y = \tan x$ tại mấy điểm trên khoảng $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$? (Xem Hình 1.24 SGK)
+\item Dựa vào tính tuần hoàn của hàm tang, hãy viết công thức nghiệm của phương trình đã cho.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Trên khoảng $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$, đường thẳng $y = 1$ cắt đồ thị hàm số $y = \tan x$ tại đúng một điểm, có hoành độ $x = \dfrac{\pi}{4}$.
+\item Hàm số tang tuần hoàn với chu kì $\pi$ nên công thức nghiệm của phương trình $\tan x = 1$ là $x = \dfrac{\pi}{4} + k\pi$ $(k \in \mathbb{Z})$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+\begin{itemize}
+\item Phương trình $\tan x = m$ có nghiệm với mọi $m$.
+\item Với mọi $m \in \mathbb{R}$, tồn tại duy nhất $\alpha \in \left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$ thoả mãn $\tan\alpha = m$. Khi đó
+\[\tan x = m \Leftrightarrow \tan x = \tan\alpha \Leftrightarrow x = \alpha + k\pi \ (k \in \mathbb{Z}).\]
+\end{itemize}
+\end{dl}
+\begin{chuy}
+Chú ý. Nếu số đo của góc $\alpha$ được cho bằng đơn vị độ thì
+\[\tan x = \tan\alpha^\circ \Leftrightarrow x = \alpha^\circ + k180^\circ \ (k \in \mathbb{Z}).\]
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 7 (trang 36).} Giải các phương trình sau:
+\begin{enumerate}[a)]
+\item $\tan x = -\sqrt{3}$;
+\item $\tan x = 2$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item $\tan x = -\sqrt{3} \Leftrightarrow \tan x = \tan\left(-\dfrac{\pi}{3}\right) \Leftrightarrow x = -\dfrac{\pi}{3} + k\pi, k \in \mathbb{Z}$.
+\item Gọi $\alpha \in \left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$ là góc thoả mãn $\tan\alpha = 2$. Khi đó ta có:
+\[\tan x = 2 \Leftrightarrow \tan x = \tan\alpha \Leftrightarrow x = \alpha + k\pi, k \in \mathbb{Z}.\]
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 4 (trang 36).} Giải các phương trình sau:
+\begin{enumerate}[a)]
+\item $\sqrt{3}\tan 2x = -1$;
+\item $\tan 3x + \tan 5x = 0$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $\sqrt{3}\tan 2x = -1 \Leftrightarrow \tan 2x = -\dfrac{\sqrt{3}}{3} \Leftrightarrow \tan 2x = \tan\left(-\dfrac{\pi}{6}\right) \Leftrightarrow 2x = -\dfrac{\pi}{6} + k\pi \Leftrightarrow x = -\dfrac{\pi}{12} + k\dfrac{\pi}{2}, k \in \mathbb{Z}$.
+\item Điều kiện: $\cos 3x \ne 0$ và $\cos 5x \ne 0$. Khi đó
+\[\tan 3x + \tan 5x = 0 \Leftrightarrow \tan 3x = \tan(-5x) \Leftrightarrow 3x = -5x + k\pi \Leftrightarrow x = k\dfrac{\pi}{8} \ (k \in \mathbb{Z}).\]
+Kiểm tra điều kiện: $\cos 3x = 0$ hoặc $\cos 5x = 0$ với $x = k\dfrac{\pi}{8}$ chỉ xảy ra khi $x = \dfrac{\pi}{2} + n\pi$ $(n \in \mathbb{Z})$ (khi đó $\cos 3x = \cos 5x = 0$), nên phải loại các giá trị này.
+
+Vậy nghiệm của phương trình là $x = k\dfrac{\pi}{8}$ với $k \in \mathbb{Z}$ và $x \ne \dfrac{\pi}{2} + n\pi$ $(n \in \mathbb{Z})$, tức là $k$ không có dạng $8n + 4$.
+\end{enumerate}
+}
+\end{lt}
+
+\subsubsection{Phương trình $\cot x = m$}
+\begin{hoatdong}{Hoạt động 5 trang 37}
+\textit{Nhận biết công thức nghiệm của phương trình $\cot x = -1$}
+\begin{enumerate}[a)]
+\item Quan sát Hình 1.25, hãy cho biết đường thẳng $y = -1$ cắt đồ thị hàm số $y = \cot x$ tại mấy điểm trên khoảng $(0; \pi)$? (Xem Hình 1.25 SGK)
+\item Dựa vào tính tuần hoàn của hàm côtang, hãy viết công thức nghiệm của phương trình đã cho.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Trên khoảng $(0; \pi)$, đường thẳng $y = -1$ cắt đồ thị hàm số $y = \cot x$ tại đúng một điểm, có hoành độ $x = \dfrac{3\pi}{4}$ $\left(= -\dfrac{\pi}{4} + \pi\right)$.
+\item Hàm số côtang tuần hoàn với chu kì $\pi$ nên công thức nghiệm của phương trình $\cot x = -1$ là $x = \dfrac{3\pi}{4} + k\pi$ $(k \in \mathbb{Z})$, hay $x = -\dfrac{\pi}{4} + k\pi$ $(k \in \mathbb{Z})$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+\begin{itemize}
+\item Phương trình $\cot x = m$ có nghiệm với mọi $m$.
+\item Với mọi $m \in \mathbb{R}$, tồn tại duy nhất $\alpha \in (0; \pi)$ thoả mãn $\cot\alpha = m$. Khi đó
+\[\cot x = m \Leftrightarrow \cot x = \cot\alpha \Leftrightarrow x = \alpha + k\pi \ (k \in \mathbb{Z}).\]
+\end{itemize}
+\end{dl}
+\begin{chuy}
+Chú ý. Nếu số đo góc $\alpha$ được cho bằng đơn vị độ thì
+\[\cot x = \cot\alpha^\circ \Leftrightarrow x = \alpha^\circ + k180^\circ \ (k \in \mathbb{Z}).\]
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 8 (trang 37).} Giải các phương trình sau:
+\begin{enumerate}[a)]
+\item $\cot x = -\sqrt{3}$;
+\item $\cot x = 5$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item $\cot x = -\sqrt{3} \Leftrightarrow \cot x = \cot\left(-\dfrac{\pi}{6}\right) \Leftrightarrow x = -\dfrac{\pi}{6} + k\pi, k \in \mathbb{Z}$.
+\item Gọi $\alpha \in (0; \pi)$ là góc thoả mãn $\cot\alpha = 5$. Khi đó ta có:
+\[\cot x = 5 \Leftrightarrow \cot x = \cot\alpha \Leftrightarrow x = \alpha + k\pi, k \in \mathbb{Z}.\]
+\end{enumerate}
+\end{vidumau}
+\begin{chuy}
+$\cot u = \cot v \Leftrightarrow u = v + k\pi \ (k \in \mathbb{Z})$.
+\end{chuy}
+\begin{lt}
+\textit{Luyện tập 5 (trang 37).} Giải các phương trình sau:
+\begin{enumerate}[a)]
+\item $\cot x = 1$;
+\item $\sqrt{3}\cot x + 1 = 0$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $\cot x = 1 \Leftrightarrow \cot x = \cot\dfrac{\pi}{4} \Leftrightarrow x = \dfrac{\pi}{4} + k\pi, k \in \mathbb{Z}$.
+\item $\sqrt{3}\cot x + 1 = 0 \Leftrightarrow \cot x = -\dfrac{\sqrt{3}}{3} \Leftrightarrow \cot x = \cot\dfrac{2\pi}{3} \Leftrightarrow x = \dfrac{2\pi}{3} + k\pi, k \in \mathbb{Z}$.
+\end{enumerate}
+}
+\end{lt}
+
+\subsubsection{Sử dụng máy tính cầm tay tìm một góc khi biết giá trị lượng giác của nó}
+\begin{itemize}
+\item Các phím $(\sin^{-1})$, $(\cos^{-1})$ và $(\tan^{-1})$ của máy tính cầm tay được dùng để tìm số đo (độ hoặc rađian) của một góc khi biết một trong các giá trị lượng giác của nó.
+\end{itemize}
+\begin{dl}
+Để tìm số đo ta thực hiện các bước sau:
+
+\textit{Bước 1.} Chọn đơn vị đo góc (độ hoặc rađian).
+
+Muốn tìm số đo độ (dòng trên cùng của màn hình xuất hiện chữ nhỏ D), ta ấn
+\[\boxed{\text{SHIFT}}\ \boxed{\text{MODE}}\ \boxed{3}\]
+Muốn tìm số đo rađian (dòng trên cùng của màn hình xuất hiện chữ nhỏ R), ta ấn
+\[\boxed{\text{SHIFT}}\ \boxed{\text{MODE}}\ \boxed{4}\]
+\textit{Bước 2.} Tìm số đo góc.
+
+Khi biết sin, côsin hay tang của góc $\alpha$ cần tìm bằng $m$, ta lần lượt ấn các phím $\boxed{\text{SHIFT}}$ và một trong các phím $\boxed{\sin}$, $\boxed{\cos}$ và $\boxed{\tan}$, rồi nhập giá trị lượng giác $m$ và cuối cùng ấn phím $\boxed{=}$. Lúc này trên màn hình cho kết quả là số đo của góc $\alpha$ (độ hoặc rađian).
+\end{dl}
+\begin{chuy}
+Chú ý
+\begin{itemize}
+\item Khi ở chế độ rađian, các phím $(\sin^{-1})$, $(\tan^{-1})$, cho kết quả là một số thuộc khoảng $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$, phím $(\cos^{-1})$ cho kết quả là một số thuộc khoảng $(0; \pi)$, tất nhiên với $(\sin^{-1})$ và $(\cos^{-1})$ thì $|m| \le 1$.
+\item Khi ở chế độ số đo độ, các phím $(\sin^{-1})$ và $(\tan^{-1})$ cho kết quả là số đo góc $\alpha$ từ $-90^\circ$ đến $90^\circ$, phím $(\cos^{-1})$ cho kết quả là số đo góc $\alpha$ từ $0^\circ$ đến $180^\circ$, với $(\sin^{-1})$ và $(\cos^{-1})$ thì $|m| \le 1$.
+\item Khi có kết quả (trường hợp chọn đơn vị đo độ), ấn phím $\boxed{{}^{\circ}\,{}'\,{}'\,{}'}$ thì đưa kết quả về dạng độ - phút - giây.
+\end{itemize}
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 9 (trang 38).} Sử dụng máy tính cầm tay, tìm số đo độ và rađian của góc $\alpha$, biết $\sin\alpha = 0{,}58$.
+\par \textit{Giải.} Số đo độ:
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$\sin\alpha$ & Bấm phím & Màn hình hiện & Kết quả của $\alpha$ (gần đúng) \\
+\hline
+$0{,}58$ & $\boxed{\text{SHIFT}}\,\boxed{\text{MODE}}\,\boxed{3}\,\boxed{\text{SHIFT}}\,\boxed{\sin}\,\boxed{0}\,\boxed{\cdot}\,\boxed{5}\,\boxed{8}\,\boxed{=}\,\boxed{{}^{\circ}\,{}'\,{}'\,{}'}$ & 35.45054264 & $35^\circ 27' 2''$ \\
+\hline
+\end{tabular}
+\end{center}
+Số đo rađian:
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$\sin\alpha$ & Bấm phím & Màn hình hiện & Kết quả của $\alpha$ (gần đúng) \\
+\hline
+$0{,}58$ & $\boxed{\text{SHIFT}}\,\boxed{\text{MODE}}\,\boxed{4}\,\boxed{\text{SHIFT}}\,\boxed{\sin}\,\boxed{0}\,\boxed{\cdot}\,\boxed{5}\,\boxed{8}\,\boxed{=}$ & 0.6187286907 & $0{,}61873$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 6 (trang 38).} Sử dụng máy tính cầm tay, tìm số đo độ và rađian của góc $\alpha$, biết:
+\begin{enumerate}[a)]
+\item $\cos\alpha = -0{,}75$;
+\item $\tan\alpha = 2{,}46$;
+\item $\cot\alpha = -6{,}18$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Ấn $\boxed{\text{SHIFT}}\,\boxed{\cos}$ rồi nhập $-0{,}75$: $\alpha \approx 138{,}59038^\circ \approx 138^\circ 35' 25''$; ở chế độ rađian: $\alpha \approx 2{,}41886$.
+\item Ấn $\boxed{\text{SHIFT}}\,\boxed{\tan}$ rồi nhập $2{,}46$: $\alpha \approx 67{,}87806^\circ \approx 67^\circ 52' 41''$; ở chế độ rađian: $\alpha \approx 1{,}18470$.
+\item $\cot\alpha = -6{,}18$ nên $\tan\alpha = \dfrac{1}{-6{,}18}$. Ấn $\boxed{\text{SHIFT}}\,\boxed{\tan}$ rồi nhập $1 \div (-6{,}18)$: $\alpha \approx -9{,}19149^\circ \approx -9^\circ 11' 29''$; ở chế độ rađian: $\alpha \approx -0{,}16042$.
+\end{enumerate}
+(Các góc khác có cùng giá trị lượng giác đó sai khác các góc trên bội nguyên của $360^\circ$ (với sin, côsin) hoặc $180^\circ$ (với tang, côtang).)
+}
+\end{lt}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{2. Công thức nghiệm}
 
@@ -100,13 +535,21 @@ Không dùng lẫn độ và radian trong một công thức: viết $x=30^\circ
 \item Điều kiện có nghiệm của $\sin x=m$, $\cos x=m$ là $\left\lvert m\right\rvert\le1$.
 \end{itemize}
 \end{emdahoc}
-
 \begin{emcothe}
 \begin{itemize}
 \item Giải phương trình đưa được về phương trình cơ bản.
 \item Tìm thời điểm trong các bài toán dao động, thuỷ triều.
 \end{itemize}
 \end{emcothe}
+\begin{emcobiet}
+\textit{Lượng giác} được phát triển bởi các nhà thiên văn học người Hy Lạp cổ đại, những người coi bầu trời là nằm bên trong của một mặt cầu, do đó lẽ tự nhiên là các hình tam giác trên mặt cầu được nghiên cứu khá sớm bởi Menelaus ở Alexandria vào khoảng năm 100 sau Công nguyên và các hình tam giác trên mặt phẳng được nghiên cứu muộn hơn nhiều. Cuốn sách đầu tiên chứa đựng các phương pháp xử lí có hệ thống về lượng giác phẳng và lượng giác cầu được viết bởi nhà thiên văn học người Ba Tư Nasir Eddin, khoảng năm 1250 sau Công nguyên.
+
+Regiomontanus (1436 – 1476) là người có công lớn trong việc chuyển Lượng giác từ Thiên văn học sang Toán học. Công trình của ông đã được cải tiến bởi Copernicus (1473 – 1543) và một học trò của Copernicus là Rhaeticus (1514 – 1576). Cuốn sách của Rhaeticus là cuốn sách đầu tiên định nghĩa các hàm lượng giác là tỉ số các cạnh của tam giác, mặc dù ông chưa đưa ra tên gọi như hiện nay của chúng. Các tên gọi và kí hiệu như ngày nay chúng ta dùng được đưa ra bởi Leonhard Euler (1707 – 1783), người đã xây dựng lí thuyết hiện đại về các hàm số lượng giác trong cuốn “Mở đầu về giải tích các đại lượng vô cùng bé” xuất bản năm 1748.
+
+Lượng giác là ngành khoa học có nhiều ứng dụng. Có thể kể đến việc sử dụng Lượng giác trong các vấn đề đo đạc của Thiên văn và Địa lí, cũng như những ứng dụng phong phú của Lượng giác trong Lí thuyết số, Cơ học, Điện học, Hoá học, Sinh học, Hải dương học, Đồ hoạ máy tính, Lí thuyết âm nhạc và nhiều lĩnh vực khác.
+
+(Theo C.B. Boyer, U.C. Merzbach, \textit{A History of Mathematics, Third Edition}, Wiley, 2011).
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}

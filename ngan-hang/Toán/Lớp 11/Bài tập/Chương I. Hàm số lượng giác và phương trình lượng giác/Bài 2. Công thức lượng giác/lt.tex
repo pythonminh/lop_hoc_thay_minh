@@ -3,30 +3,227 @@
 % Chương: Chương I. Hàm số lượng giác và phương trình lượng giác
 % Bài: Bài 2. Công thức lượng giác
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: SGK Toán 11 Kết nối tri thức, tập một (soạn lại theo SGK ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
 
-\subsubsection{1. Công thức cộng}
+\begin{hoatdong}{Khởi động}
+Một thiết bị trễ kĩ thuật số lặp lại tín hiệu đầu vào bằng cách lặp lại tín hiệu đó trong một khoảng thời gian cố định sau khi nhận được tín hiệu. Nếu một thiết bị như vậy nhận được nốt thuần $f_1(t)=5\sin t$ và phát lại được nốt thuần $f_2(t)=5\cos t$ thì âm kết hợp là $f(t)=f_1(t)+f_2(t)$, trong đó $t$ là biến thời gian. Chứng tỏ rằng âm kết hợp viết được dưới dạng $f(t)=k\sin(t+\varphi)$, tức là âm kết hợp là một sóng âm hình sin. Hãy xác định biên độ âm $k$ và pha ban đầu $\varphi$ $(-\pi\le\varphi\le\pi)$ của sóng âm.
+\par
+\loigiai{Ta có
+\[f(t)=5\sin t+5\cos t=5\sqrt2\left(\sin t\cdot\dfrac{\sqrt2}{2}+\cos t\cdot\dfrac{\sqrt2}{2}\right)=5\sqrt2\left(\sin t\cos\dfrac{\pi}{4}+\cos t\sin\dfrac{\pi}{4}\right)=5\sqrt2\sin\left(t+\dfrac{\pi}{4}\right).\]
+Vậy âm kết hợp là một sóng âm hình sin với biên độ âm $k=5\sqrt2$ và pha ban đầu $\varphi=\dfrac{\pi}{4}$.}
+\end{hoatdong}
 
-\begin{congthuc}
-\[\cos(a-b)=\cos a\cos b+\sin a\sin b\]\[\cos(a+b)=\cos a\cos b-\sin a\sin b\]\[\sin(a-b)=\sin a\cos b-\cos a\sin b\]\[\sin(a+b)=\sin a\cos b+\cos a\sin b\]\[\tan(a-b)=\dfrac{\tan a-\tan b}{1+\tan a\tan b}\]\[\tan(a+b)=\dfrac{\tan a+\tan b}{1-\tan a\tan b}\]
-(khi các biểu thức đều có nghĩa).
-\end{congthuc}
+\subsubsection{Công thức cộng}
+\begin{hoatdong}{Hoạt động 1 trang 17}
+\textit{Nhận biết công thức cộng.}
+\begin{enumerate}[a)]
+\item Cho $a=\dfrac{\pi}{4}$ và $b=\dfrac{\pi}{6}$, hãy chứng tỏ $\cos(a-b)=\cos a\cos b+\sin a\sin b$.
+\item Bằng cách viết $a+b=a-(-b)$ và từ công thức ở HĐ1a, hãy tính $\cos(a+b)$.
+\item Bằng cách viết $\sin(a-b)=\cos\left[\dfrac{\pi}{2}-(a-b)\right]=\cos\left[\left(\dfrac{\pi}{2}-a\right)+b\right]$ và sử dụng công thức vừa thiết lập ở HĐ1b, hãy tính $\sin(a-b)$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Với $a=\dfrac{\pi}{4}$, $b=\dfrac{\pi}{6}$ thì $a-b=\dfrac{\pi}{12}$. Dùng máy tính cầm tay: $\cos\dfrac{\pi}{12}\approx 0{,}9659$. Mặt khác
+\[\cos a\cos b+\sin a\sin b=\dfrac{\sqrt2}{2}\cdot\dfrac{\sqrt3}{2}+\dfrac{\sqrt2}{2}\cdot\dfrac12=\dfrac{\sqrt6+\sqrt2}{4}\approx 0{,}9659.\]
+Hai giá trị bằng nhau (máy tính cho $\cos\dfrac{\pi}{12}$ và $\dfrac{\sqrt6+\sqrt2}{4}$ cùng một kết quả), nên $\cos(a-b)=\cos a\cos b+\sin a\sin b$.
+\item $\cos(a+b)=\cos\left[a-(-b)\right]=\cos a\cos(-b)+\sin a\sin(-b)=\cos a\cos b-\sin a\sin b$.
+\item $\sin(a-b)=\cos\left[\left(\dfrac{\pi}{2}-a\right)+b\right]=\cos\left(\dfrac{\pi}{2}-a\right)\cos b-\sin\left(\dfrac{\pi}{2}-a\right)\sin b=\sin a\cos b-\cos a\sin b$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+\[\cos(a-b)=\cos a\cos b+\sin a\sin b\]
+\[\cos(a+b)=\cos a\cos b-\sin a\sin b\]
+\[\sin(a-b)=\sin a\cos b-\cos a\sin b\]
+\[\sin(a+b)=\sin a\cos b+\cos a\sin b\]
+\[\tan(a-b)=\dfrac{\tan a-\tan b}{1+\tan a\tan b}\]
+\[\tan(a+b)=\dfrac{\tan a+\tan b}{1-\tan a\tan b}\]
+(giả thiết các biểu thức đều có nghĩa).
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 17).} Không dùng máy tính, hãy tính:
+\begin{enumerate}[a)]
+\item $\cos75^\circ$;
+\item $\tan\dfrac{\pi}{12}$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item $\cos75^\circ=\cos(45^\circ+30^\circ)=\cos45^\circ\cos30^\circ-\sin45^\circ\sin30^\circ=\dfrac{\sqrt2}{2}\cdot\dfrac{\sqrt3}{2}-\dfrac{\sqrt2}{2}\cdot\dfrac12=\dfrac{\sqrt6-\sqrt2}{4}$.
+\item $\tan\dfrac{\pi}{12}=\tan\left(\dfrac{\pi}{3}-\dfrac{\pi}{4}\right)=\dfrac{\tan\frac{\pi}{3}-\tan\frac{\pi}{4}}{1+\tan\frac{\pi}{3}\cdot\tan\frac{\pi}{4}}=\dfrac{\sqrt3-1}{1+\sqrt3}=\dfrac{\left(\sqrt3-1\right)^2}{3-1}=2-\sqrt3$.
+\end{enumerate}
+\end{vidumau}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 18).} Chứng minh rằng $\sin x+\cos x=\sqrt2\sin\left(x+\dfrac{\pi}{4}\right)$.
+\par \textit{Giải.} Ta có
+\[\sqrt2\sin\left(x+\dfrac{\pi}{4}\right)=\sqrt2\left(\sin x\cos\dfrac{\pi}{4}+\cos x\sin\dfrac{\pi}{4}\right)=\sqrt2\left(\sin x\cdot\dfrac{\sqrt2}{2}+\cos x\cdot\dfrac{\sqrt2}{2}\right)=\sin x+\cos x.\]
+Đẳng thức được chứng minh.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 18).} Chứng minh rằng:
+\begin{enumerate}[a)]
+\item $\sin x-\cos x=\sqrt2\sin\left(x-\dfrac{\pi}{4}\right)$;
+\item $\tan\left(\dfrac{\pi}{4}-x\right)=\dfrac{1-\tan x}{1+\tan x}$ $\left(x\ne\dfrac{\pi}{2}+k\pi,\ x\ne\dfrac{3\pi}{4}+k\pi,\ k\in\mathbb{Z}\right)$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta có
+\[\sqrt2\sin\left(x-\dfrac{\pi}{4}\right)=\sqrt2\left(\sin x\cos\dfrac{\pi}{4}-\cos x\sin\dfrac{\pi}{4}\right)=\sqrt2\left(\sin x\cdot\dfrac{\sqrt2}{2}-\cos x\cdot\dfrac{\sqrt2}{2}\right)=\sin x-\cos x.\]
+\item Với điều kiện đã cho, các biểu thức đều có nghĩa và
+\[\tan\left(\dfrac{\pi}{4}-x\right)=\dfrac{\tan\frac{\pi}{4}-\tan x}{1+\tan\frac{\pi}{4}\tan x}=\dfrac{1-\tan x}{1+\tan x}.\]
+\end{enumerate}
+}
+\end{lt}
+\begin{hoatdong}{Vận dụng 1 trang 18}
+Giải bài toán trong \textit{tình huống mở đầu}.
+\par
+\loigiai{Ta có $f(t)=f_1(t)+f_2(t)=5\sin t+5\cos t=5(\sin t+\cos t)$. Theo Ví dụ 2, $\sin t+\cos t=\sqrt2\sin\left(t+\dfrac{\pi}{4}\right)$, nên
+\[f(t)=5\sqrt2\sin\left(t+\dfrac{\pi}{4}\right).\]
+Vậy âm kết hợp là một sóng âm hình sin, có biên độ âm $k=5\sqrt2$ và pha ban đầu $\varphi=\dfrac{\pi}{4}$ (thoả mãn $-\pi\le\varphi\le\pi$).}
+\end{hoatdong}
 
-\subsubsection{2. Công thức nhân đôi}
+\subsubsection{Công thức nhân đôi}
+\begin{hoatdong}{Hoạt động 2 trang 18}
+\textit{Xây dựng công thức nhân đôi.}
+Lấy $b=a$ trong các công thức cộng, hãy tìm công thức tính: $\sin2a$; $\cos2a$; $\tan2a$.
+\par
+\loigiai{Lấy $b=a$ trong các công thức cộng:
+\begin{itemize}
+\item $\sin2a=\sin(a+a)=\sin a\cos a+\cos a\sin a=2\sin a\cos a$.
+\item $\cos2a=\cos(a+a)=\cos a\cos a-\sin a\sin a=\cos^2a-\sin^2a$. Kết hợp với $\sin^2a+\cos^2a=1$ ta còn có $\cos2a=2\cos^2a-1=1-2\sin^2a$.
+\item $\tan2a=\tan(a+a)=\dfrac{\tan a+\tan a}{1-\tan a\tan a}=\dfrac{2\tan a}{1-\tan^2a}$ (khi các biểu thức có nghĩa).
+\end{itemize}
+}
+\end{hoatdong}
+\begin{dl}
+\[\sin2a=2\sin a\cos a\]
+\[\cos2a=\cos^2a-\sin^2a=2\cos^2a-1=1-2\sin^2a\]
+\[\tan2a=\dfrac{2\tan a}{1-\tan^2a}.\]
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 18).} Cho $\cos a=-\dfrac13$ $\left(\dfrac{\pi}{2}<a<\pi\right)$. Tính $\sin2a$.
+\par \textit{Giải.} Vì $\dfrac{\pi}{2}<a<\pi$ nên $\sin a>0$. Do đó
+\[\sin a=\sqrt{1-\cos^2a}=\sqrt{1-\left(-\dfrac13\right)^2}=\sqrt{1-\dfrac19}=\sqrt{\dfrac89}=\dfrac{2\sqrt2}{3}.\]
+Vậy $\sin2a=2\sin a\cos a=2\cdot\dfrac{2\sqrt2}{3}\cdot\left(-\dfrac13\right)=-\dfrac{4\sqrt2}{9}$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 19).} Không dùng máy tính, tính $\cos\dfrac{\pi}{8}$.
+\par
+\loigiai{Áp dụng công thức hạ bậc:
+\[\cos^2\dfrac{\pi}{8}=\dfrac{1+\cos\frac{\pi}{4}}{2}=\dfrac{1+\frac{\sqrt2}{2}}{2}=\dfrac{2+\sqrt2}{4}.\]
+Vì $0<\dfrac{\pi}{8}<\dfrac{\pi}{2}$ nên $\cos\dfrac{\pi}{8}>0$. Vậy $\cos\dfrac{\pi}{8}=\dfrac{\sqrt{2+\sqrt2}}{2}$.}
+\end{lt}
+\begin{chuy}
+Công thức hạ bậc:
+\[\cos^2a=\dfrac{1+\cos2a}{2}\]
+\[\sin^2a=\dfrac{1-\cos2a}{2}.\]
+\end{chuy}
 
-\begin{congthuc}
-\[\sin2a=2\sin a\cos a\]\[\cos2a=\cos^2a-\sin^2a\]\[\cos2a=2\cos^2a-1=1-2\sin^2a\]\[\tan2a=\dfrac{2\tan a}{1-\tan^2a}\]
-\textbf{Công thức hạ bậc} (suy ra từ công thức nhân đôi):
-\[\cos^2a=\dfrac{1+\cos2a}{2},\quad\sin^2a=\dfrac{1-\cos2a}{2}.\]
-\end{congthuc}
+\subsubsection{Công thức biến đổi tích thành tổng}
+\begin{hoatdong}{Hoạt động 3 trang 19}
+\textit{Xây dựng công thức biến đổi tích thành tổng.}
+\begin{enumerate}[a)]
+\item Từ các công thức cộng $\cos(a+b)$ và $\cos(a-b)$, hãy tìm: $\cos a\cos b$; $\sin a\sin b$.
+\item Từ các công thức cộng $\sin(a+b)$ và $\sin(a-b)$, hãy tìm: $\sin a\cos b$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta có $\cos(a-b)=\cos a\cos b+\sin a\sin b$ và $\cos(a+b)=\cos a\cos b-\sin a\sin b$. Cộng vế với vế, rồi trừ vế với vế hai đẳng thức này, ta được
+\[\cos a\cos b=\dfrac12\left[\cos(a-b)+\cos(a+b)\right];\quad \sin a\sin b=\dfrac12\left[\cos(a-b)-\cos(a+b)\right].\]
+\item Ta có $\sin(a-b)=\sin a\cos b-\cos a\sin b$ và $\sin(a+b)=\sin a\cos b+\cos a\sin b$. Cộng vế với vế hai đẳng thức này, ta được
+\[\sin a\cos b=\dfrac12\left[\sin(a-b)+\sin(a+b)\right].\]
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+\[\cos a\cos b=\dfrac12\left[\cos(a-b)+\cos(a+b)\right]\]
+\[\sin a\sin b=\dfrac12\left[\cos(a-b)-\cos(a+b)\right]\]
+\[\sin a\cos b=\dfrac12\left[\sin(a-b)+\sin(a+b)\right].\]
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 19).} Tính giá trị của các biểu thức:
+\[A=\cos\dfrac{5\pi}{12}\cos\dfrac{7\pi}{12};\qquad B=\cos75^\circ\sin15^\circ.\]
+\par \textit{Giải.} Ta có:
+\[\begin{aligned}A&=\cos\dfrac{5\pi}{12}\cos\dfrac{7\pi}{12}=\dfrac12\left[\cos\left(\dfrac{5\pi}{12}-\dfrac{7\pi}{12}\right)+\cos\left(\dfrac{5\pi}{12}+\dfrac{7\pi}{12}\right)\right]\\&=\dfrac12\left[\cos\left(-\dfrac{\pi}{6}\right)+\cos\pi\right]=\dfrac12\left(\dfrac{\sqrt3}{2}-1\right)=\dfrac{\sqrt3-2}{4}.\end{aligned}\]
+\[\begin{aligned}B&=\dfrac12\left[\sin(15^\circ-75^\circ)+\sin(15^\circ+75^\circ)\right]\\&=\dfrac12\left[\sin(-60^\circ)+\sin90^\circ\right]=\dfrac12\left(-\dfrac{\sqrt3}{2}+1\right)=\dfrac{2-\sqrt3}{4}.\end{aligned}\]
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 3 (trang 19).} Không dùng máy tính, tính giá trị của các biểu thức:
+\[A=\cos75^\circ\cos15^\circ;\qquad B=\sin\dfrac{5\pi}{12}\cos\dfrac{7\pi}{12}.\]
+\par
+\loigiai{
+\[A=\cos75^\circ\cos15^\circ=\dfrac12\left[\cos(75^\circ-15^\circ)+\cos(75^\circ+15^\circ)\right]=\dfrac12\left(\cos60^\circ+\cos90^\circ\right)=\dfrac12\left(\dfrac12+0\right)=\dfrac14.\]
+\[B=\sin\dfrac{5\pi}{12}\cos\dfrac{7\pi}{12}=\dfrac12\left[\sin\left(\dfrac{5\pi}{12}-\dfrac{7\pi}{12}\right)+\sin\left(\dfrac{5\pi}{12}+\dfrac{7\pi}{12}\right)\right]=\dfrac12\left[\sin\left(-\dfrac{\pi}{6}\right)+\sin\pi\right]=\dfrac12\left(-\dfrac12+0\right)=-\dfrac14.\]
+}
+\end{lt}
 
-\subsubsection{3. Công thức biến đổi tích thành tổng}
+\subsubsection{Công thức biến đổi tổng thành tích}
+\begin{hoatdong}{Hoạt động 4 trang 20}
+\textit{Xây dựng công thức biến đổi tổng thành tích.}
+Trong các công thức biến đổi tích thành tổng ở Mục 3, đặt $u=a-b$, $v=a+b$ và viết các công thức nhận được.
+\par
+\loigiai{Từ $u=a-b$, $v=a+b$ suy ra $a=\dfrac{u+v}{2}$, $b=\dfrac{v-u}{2}=-\dfrac{u-v}{2}$. Thay vào các công thức ở Mục 3 (chú ý $\cos(-x)=\cos x$, $\sin(-x)=-\sin x$):
+\begin{itemize}
+\item $\cos a\cos b=\dfrac12(\cos u+\cos v)$ cho $\cos u+\cos v=2\cos\dfrac{u+v}{2}\cos\dfrac{u-v}{2}$.
+\item $\sin a\sin b=\dfrac12(\cos u-\cos v)$ cho $\cos u-\cos v=2\sin\dfrac{u+v}{2}\sin\left(-\dfrac{u-v}{2}\right)=-2\sin\dfrac{u+v}{2}\sin\dfrac{u-v}{2}$.
+\item $\sin a\cos b=\dfrac12(\sin u+\sin v)$ cho $\sin u+\sin v=2\sin\dfrac{u+v}{2}\cos\dfrac{u-v}{2}$.
+\item Thay $v$ bởi $-v$ trong công thức trên: $\sin u-\sin v=\sin u+\sin(-v)=2\sin\dfrac{u-v}{2}\cos\dfrac{u+v}{2}=2\cos\dfrac{u+v}{2}\sin\dfrac{u-v}{2}$.
+\end{itemize}
+}
+\end{hoatdong}
+\begin{dl}
+\[\cos u+\cos v=2\cos\dfrac{u+v}{2}\cos\dfrac{u-v}{2}\]
+\[\cos u-\cos v=-2\sin\dfrac{u+v}{2}\sin\dfrac{u-v}{2}\]
+\[\sin u+\sin v=2\sin\dfrac{u+v}{2}\cos\dfrac{u-v}{2}\]
+\[\sin u-\sin v=2\cos\dfrac{u+v}{2}\sin\dfrac{u-v}{2}.\]
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 20).} Không dùng máy tính, tính giá trị của biểu thức $A=\sin\dfrac{\pi}{9}-\sin\dfrac{5\pi}{9}+\sin\dfrac{7\pi}{9}$.
+\par \textit{Giải.}
+\[A=\left(\sin\dfrac{\pi}{9}+\sin\dfrac{7\pi}{9}\right)-\sin\dfrac{5\pi}{9}=2\sin\dfrac{4\pi}{9}\cos\dfrac{\pi}{3}-\sin\dfrac{5\pi}{9}=\sin\dfrac{4\pi}{9}-\sin\dfrac{5\pi}{9}=0.\]
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 4 (trang 20).} Không dùng máy tính, tính giá trị của biểu thức
+\[B=\cos\dfrac{\pi}{9}+\cos\dfrac{5\pi}{9}+\cos\dfrac{11\pi}{9}.\]
+\par
+\loigiai{
+\[\cos\dfrac{\pi}{9}+\cos\dfrac{11\pi}{9}=2\cos\dfrac{\frac{\pi}{9}+\frac{11\pi}{9}}{2}\cos\dfrac{\frac{\pi}{9}-\frac{11\pi}{9}}{2}=2\cos\dfrac{2\pi}{3}\cos\left(-\dfrac{5\pi}{9}\right)=2\cdot\left(-\dfrac12\right)\cos\dfrac{5\pi}{9}=-\cos\dfrac{5\pi}{9}.\]
+Do đó $B=-\cos\dfrac{5\pi}{9}+\cos\dfrac{5\pi}{9}=0$.
+}
+\end{lt}
+\begin{hoatdong}{Vận dụng 2 trang 20}
+Khi nhấn một phím trên điện thoại cảm ứng, bàn phím sẽ tạo ra hai âm thuần, kết hợp với nhau để tạo ra âm thanh nhận dạng duy nhất phím. Hình 1.13 cho thấy tần số thấp $f_1$ và tần số cao $f_2$ liên quan đến mỗi phím. Nhấn một phím sẽ tạo ra sóng âm $y=\sin(2\pi f_1t)+\sin(2\pi f_2t)$, ở đó $t$ là biến thời gian (tính bằng giây).
+\begin{enumerate}[a)]
+\item Tìm hàm số mô hình hoá âm thanh được tạo ra khi nhấn phím 4.
+\item Biến đổi công thức vừa tìm được ở câu a về dạng tích của một hàm số sin và một hàm số côsin.
+\end{enumerate}
+(Xem Hình 1.13 SGK; số liệu trong hình:)
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Tần số thấp / Tần số cao & 1209 Hz & 1336 Hz & 1477 Hz \\ \hline
+697 Hz & 1 & 2 & 3 \\ \hline
+770 Hz & 4 & 5 & 6 \\ \hline
+852 Hz & 7 & 8 & 9 \\ \hline
+941 Hz & * & 0 & \# \\ \hline
+\end{tabular}
+\end{center}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Theo Hình 1.13, phím 4 ứng với tần số thấp $f_1=770$ Hz và tần số cao $f_2=1209$ Hz. Hàm số mô hình hoá âm thanh khi nhấn phím 4 là
+\[y=\sin(2\pi\cdot 770t)+\sin(2\pi\cdot 1209t)=\sin(1540\pi t)+\sin(2418\pi t).\]
+\item Áp dụng công thức biến đổi tổng thành tích:
+\[y=2\sin\dfrac{1540\pi t+2418\pi t}{2}\cos\dfrac{1540\pi t-2418\pi t}{2}=2\sin(1979\pi t)\cos(-439\pi t)=2\sin(1979\pi t)\cos(439\pi t).\]
+\end{enumerate}
+}
+\end{hoatdong}
 
-\begin{congthuc}
-\[\cos a\cos b=\dfrac12\left[\cos(a-b)+\cos(a+b)\right]\]\[\sin a\sin b=\dfrac12\left[\cos(a-b)-\cos(a+b)\right]\]\[\sin a\cos b=\dfrac12\left[\sin(a-b)+\sin(a+b)\right]\]
-\end{congthuc}
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{4. Công thức biến đổi tổng thành tích}
 
@@ -68,7 +265,6 @@ $\cos(a+b)$ đổi dấu thành trừ, $\sin(a+b)$ giữ dấu cộng. Không đ
 \item Công thức nhân đôi là trường hợp riêng của công thức cộng khi $a=b$.
 \end{itemize}
 \end{emdahoc}
-
 \begin{emcothe}
 \begin{itemize}
 \item Tính giá trị lượng giác của góc không đặc biệt.
