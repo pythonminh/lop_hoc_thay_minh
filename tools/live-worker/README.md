@@ -25,3 +25,8 @@ Chưa cài thì web vẫn chiếu được ở chế độ đơn giản: mã QR 
 - Bản này dùng cho luyện tập/thi đấu giao lưu, không phải kỳ thi bảo mật cao: đáp án lấy từ ngân hàng đề công khai qua trình tạo phòng, chủ phòng có thể can thiệp bằng công cụ lập trình. Không triển khai nếu cần bảo mật đáp án.
 - Kiểm tra logic: `node --test battle.test.mjs` (Node 20+).
 - **Thứ tự triển khai:** chạy `npx wrangler deploy` từ thư mục này bằng tài khoản Cloudflare hiện tại, giữ đúng tên `lhm-live` và binding `ROOM`; sau khi máy chủ có các route /battle mới mới merge/publish frontend. Không cần tạo DO migration mới hay thay đổi VIP Worker.
+
+### Đua về đích (phòng mới)
+- Chủ phòng chọn mốc câu đúng/đội, giới hạn theo ngân hàng (tối đa 50 và không vượt quá một nửa số câu hợp lệ). Đội đạt mốc trước thắng ngay; hết giờ hoặc hết câu thì so số câu đúng, bằng điểm thì hòa.
+- Mỗi câu được giao có hạn 60 giây tính trên máy chủ. Hết hạn tính sai một lần, ngắt chuỗi, cộng lỗi; đủ 3 lỗi khóa 180 giây. Tải lại trang không đặt lại hạn. Durable Object lên lịch xử lý hạn kể cả không có trình duyệt đang mở.
+- Hiện tiến độ về đích, chênh lệch điểm, chuỗi ghi điểm và chuỗi đúng của đối phương; cảnh báo 15/5 giây. Không thay đổi phòng cũ.

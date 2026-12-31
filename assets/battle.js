@@ -38,7 +38,7 @@
     if(!API())throw Error("Chưa cấu hình máy chủ đối kháng.");
     const res=await fetch(API()+"/battle/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
     let j;try{j=await res.json();}catch{throw Error("Máy chủ chưa hỗ trợ đấu đội. Cần cập nhật Live Worker.");}
-    if(!res.ok)throw Error(j.error||"Lỗi kết nối phòng.");
+    if(!res.ok)throw Object.assign(Error(j.error||"Lỗi kết nối phòng."),{state:j.state});
     return j;
   }
   function ranking(p){
@@ -54,7 +54,7 @@
   function result(s){
     const all=sorted(s.players), best=all[0], tie=s.score[0]===s.score[1], win=s.score[0]>s.score[1]?0:1;
     const mvp=best&&best.correct>0?all.filter(p=>p.correct===best.correct&&p.wrong===best.wrong):[];
-    return '<div class="bd-celebrate"><div class="bd-trophy">🏆</div><h2>'+ (tie?"HAI ĐỘI HÒA NHAU":esc(teams[win])+" VÔ ĐỊCH!") +'</h2><p>'+s.score[0]+' – '+s.score[1]+' câu đúng</p>'+
+    return '<div class="bd-celebrate"><div class="bd-trophy">🏆</div><h2>'+ (tie?"HAI ĐỘI HÒA NHAU":esc(teams[win])+" VÔ ĐỊCH!") +'</h2>'+(s.finishReason==='goal'?'<p>🏁 Đã chạm mốc '+s.goal+' câu đúng</p>':'')+'<p>'+s.score[0]+' – '+s.score[1]+' câu đúng</p>'+
       (mvp.length?'<div class="bd-mvp">⭐ MVP · '+mvp.map(p=>esc(p.name)).join(" · ")+'<br><small>'+best.correct+' câu đúng · '+(best.answered?Math.round(100*best.correct/best.answered):0)+'% chính xác</small></div>':'')+'</div>'+
       '<h3>Vinh danh từng đội</h3><div class="bd-teams">'+teams.map((name,t)=>'<section class="bd-team t'+t+'"><h3>'+name+' · '+(tie?"ĐỒNG HẠNG":t===win?"VÔ ĐỊCH":"Á QUÂN")+'</h3>'+sorted(s.players.filter(p=>p.team===t)).map((p,i)=>{const [icon,rank]=ranking(p);return '<div class="bd-rank"><b>'+(i+1)+'. '+esc(p.name)+'</b><span>'+icon+' '+rank+'</span><small>'+p.correct+' đúng · '+p.wrong+' sai · '+(p.answered?Math.round(p.correct/p.answered*100):0)+'%</small></div>';}).join("")+'</section>').join("")+'</div>'+
       '<p class="muted sm">Cấp bậc tính theo thành tích của trận này, không phải cấp tài khoản.</p>';
@@ -70,22 +70,24 @@
         notice("Đang tải đề…");
         const d=await args.fromToken(args.token);if(!alive())return;
         const source=d.qs.filter(cleanQ); if(!source.length)throw Error("Đề không có câu chấm tự động.");
-        box.innerHTML='<h2>'+esc(d.title)+'</h2><form class="bd-form" id="bdCreate"><label>Số học sinh mỗi đội<select name="size">'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(n===Math.min(5,Math.max(1,Math.floor(pool(source).length/2)))?"selected":"")+'>'+n+' vs '+n+'</option>').join("")+'</select></label><label>Thời lượng (1–10 phút)<input name="minutes" type="number" min="1" max="10" step="1" value="5" required></label><label>Mức độ<select name="level"><option value="">Tổng hợp</option>'+lv.map(x=>'<option>'+x+'</option>').join("")+'</select></label><p id="bdCount"></p><button class="btn primary big" type="submit">Tạo phòng đối kháng</button></form><p class="bd-rule">Mỗi học sinh nhận một câu tại một thời điểm · không trùng câu trong toàn trận (máy chủ bản mới) · sai đủ 3 câu bị tạm dừng 3 phút · hết giờ tự khóa.</p><a class="btn" href="#/thi/'+esc(args.token)+'">Quay lại đề</a>';
+        box.innerHTML='<h2>'+esc(d.title)+'</h2><form class="bd-form" id="bdCreate"><label>Số học sinh mỗi đội<select name="size">'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(n===Math.min(5,Math.max(1,Math.floor(pool(source).length/2)))?"selected":"")+'>'+n+' vs '+n+'</option>').join("")+'</select></label><label>Thời lượng (1–10 phút)<input name="minutes" type="number" min="1" max="10" step="1" value="5" required></label><label>Mốc về đích (số câu đúng của mỗi đội)<input name="goal" type="number" min="1" max="50" step="1" value="10" required></label><label>Mức độ<select name="level"><option value="">Tổng hợp</option>'+lv.map(x=>'<option>'+x+'</option>').join("")+'</select></label><p id="bdCount"></p><button class="btn primary big" type="submit">Tạo phòng đối kháng</button></form><p class="bd-rule">Mỗi học sinh nhận một câu tại một thời điểm · không trùng câu trong toàn trận · mỗi câu tối đa 60 giây, hết giờ tính 1 câu sai · sai đủ 3 câu tạm dừng 3 phút · đội chạm mốc về đích trước sẽ thắng; nếu hết giờ hoặc hết câu, đội nhiều câu đúng hơn thắng.</p><a class="btn" href="#/thi/'+esc(args.token)+'">Quay lại đề</a>';
         const form=$(root,"#bdCreate"), getPool=()=>pool(source.filter(q=>!form.elements.namedItem("level").value||q.level===form.elements.namedItem("level").value));
         const count=()=>{
-          const n=getPool().length,size=form.elements.namedItem("size");
+          const n=getPool().length,size=form.elements.namedItem("size"),goal=form.elements.namedItem("goal");
+          goal.max=String(Math.min(50,Math.max(1,Math.floor(n/2))));if(+goal.value>+goal.max)goal.value=goal.max;
           [...size.options].forEach(o=>o.disabled=2*Number(o.value)>n);
           if(size.selectedOptions[0]?.disabled){const available=[...size.options].filter(o=>!o.disabled);if(available.length)size.value=available.at(-1).value;}
-          $(root,"#bdCount").textContent=n+" câu hỏi khác nhau · cần ít nhất "+(2*Number(size.value))+" câu cho cả trận.";
+          $(root,"#bdCount").textContent=n+" câu hỏi khác nhau · cần ít nhất "+(2*Number(size.value))+" câu cho cả trận. Mốc tối đa "+goal.max+" câu đúng/đội.";
           form.querySelector("button").disabled=n<2*Number(size.value);
         };
         form.elements.namedItem("level").onchange=count;form.elements.namedItem("size").onchange=count; count();notice("");
         form.onsubmit=async e=>{
-          e.preventDefault(); const btn=form.querySelector("button"),questions=getPool(),size=Number(form.elements.namedItem("size").value),minutes=Number(form.elements.namedItem("minutes").value);
+          e.preventDefault(); const btn=form.querySelector("button"),questions=getPool(),size=Number(form.elements.namedItem("size").value),minutes=Number(form.elements.namedItem("minutes").value),goal=Number(form.elements.namedItem("goal").value);
           if(questions.length<2*size){notice("Không đủ câu hỏi khác nhau cho các thành viên. Chọn mức độ khác hoặc giảm số người.",true);return;}
           if(!Number.isInteger(minutes)||minutes<1||minutes>10){notice("Thời lượng phải từ 1 đến 10 phút.",true);return;}
+          if(!Number.isInteger(goal)||goal<1||goal>Math.min(50,Math.floor(questions.length/2))){notice("Chọn mốc về đích phù hợp ngân hàng câu hỏi.",true);return;}
           btn.disabled=true;notice("Đang tạo phòng…");
-          try{const j=await http("new",{size,minutes,f:d.f.id,title:d.title,questions});if(!alive())return;put(j.code,"host",j.host);location.hash="#/doi/"+j.code;}
+          try{const j=await http("new",{size,minutes,f:d.f.id,title:d.title,questions,goal});if(!alive())return;put(j.code,"host",j.host);location.hash="#/doi/"+j.code;}
           catch(e){notice(e.message,true);btn.disabled=false;}
         };
       }catch(e){notice(e.message,true);}
@@ -93,9 +95,9 @@
     }
     if(!/^[A-Z0-9]{6}$/.test(args.code)){notice("Mã phòng không hợp lệ.",true);return;}
     const code=args.code;
-    let state=null, player=get(code,"player"),host=get(code,"host"),busy=false,pendingUser=false,activeRequest=null,skew=0,bodySig="",qSig="",qDoc=null,seenStreak=0,feedKey="",streakTimer=null,streakQueue=[],audioCtx=null,muted=false;
+    let state=null, player=get(code,"player"),host=get(code,"host"),busy=false,pendingUser=false,activeRequest=null,skew=0,bodySig="",qSig="",qDoc=null,seenStreak=0,feedKey="",streakTimer=null,streakQueue=[],audioCtx=null,muted=false,deadlineKey="",warnedAt=0,expiryPoll="",raceSig="";
     const url=location.origin+location.pathname+"#/doi/"+code;
-    box.innerHTML='<div class="bd-room"><b>Mã phòng: '+code+'</b><button class="btn" id="bdCopy">Sao chép link</button><button class="btn" id="bdQrBtn">QR</button><button class="btn" id="bdSound" type="button" aria-pressed="true">🔊 Cổ vũ</button><div id="bdQr" hidden></div></div><div class="bd-score" id="bdScore"></div><div class="bd-clock" id="bdClock"></div><div id="bdTeams"></div><div id="bdControls"></div><div id="bdStreakLane" class="bd-streak-lane" hidden><aside id="bdStreak" class="bd-streak" role="status" aria-live="polite" aria-atomic="true"></aside></div><div id="bdQuestion"></div><div id="bdResults"></div>';
+    box.innerHTML='<div class="bd-room"><b>Mã phòng: '+code+'</b><button class="btn" id="bdCopy">Sao chép link</button><button class="btn" id="bdQrBtn">QR</button><button class="btn" id="bdSound" type="button" aria-pressed="true">🔊 Cổ vũ</button><div id="bdQr" hidden></div></div><div class="bd-score" id="bdScore"></div><div id="bdRace" class="bd-race" hidden></div><div class="bd-clock" id="bdClock"></div><div id="bdTeams"></div><div id="bdControls"></div><div id="bdStreakLane" class="bd-streak-lane" hidden><aside id="bdStreak" class="bd-streak" role="status" aria-live="polite" aria-atomic="true"></aside></div><div id="bdQuestionClock" class="bd-qclock" hidden><div class="bd-qclock-head"><span id="bdQuestionHint">Thời gian câu này</span><strong id="bdQuestionTime">01:00</strong></div><div class="bd-qtrack" aria-hidden="true"><div id="bdQuestionBar"></div></div></div><div id="bdQuestion"></div><div id="bdResults"></div>';
     try{muted=localStorage.getItem("lhm-battle-muted")==="1";}catch{}
     const soundBtn=$(root,"#bdSound");
     const soundLabel=()=>{soundBtn.textContent=muted?"🔇 Cổ vũ":"🔊 Cổ vũ";soundBtn.setAttribute("aria-pressed",String(!muted));};
@@ -128,15 +130,38 @@
           if(op==="leave"){player="";put(code,"player","");}
           state=j.state;skew=state.now-Date.now();paint();
           if(op!=="state"||msg.classList.contains("err"))notice("");
-        }catch(e){notice(e.message,true);}
+        }catch(e){if(e.state&&alive()){state=e.state;skew=state.now-Date.now();paint();}notice(e.message,true);}
       })();
       activeRequest=request;
       try{await request;}
       finally{if(activeRequest===request)activeRequest=null;busy=false;if(!isPoll)pendingUser=false;}
     };
     const paintTeams=s=>{
-      $(root,"#bdScore").innerHTML='<div class="bd-blue">🔵 Đội Xanh <strong>'+s.score[0]+'</strong></div><span>VS</span><div class="bd-red">🔴 Đội Đỏ <strong>'+s.score[1]+'</strong></div>';
-      $(root,"#bdTeams").innerHTML='<div class="bd-teams">'+teams.map((name,t)=>'<section class="bd-team t'+t+'"><b>'+name+' · '+s.players.filter(p=>p.team===t).length+'/'+s.size+'</b>'+s.players.filter(p=>p.team===t).map(p=>'<div class="bd-member"><span>'+esc(p.name)+(s.me?.id===p.id?' (em)':'')+'</span><small>'+ (s.status==="lobby"?(p.ready?"✓ Sẵn sàng":"Chưa sẵn sàng"):p.penaltyUntil?"⏸ Tạm dừng":p.correct+" đúng")+'</small></div>').join("")+'</section>').join("")+'</div>';
+      const meter=t=>s.goal?'<div class="bd-score-track" role="progressbar" aria-label="'+teams[t]+' tiến độ" aria-valuemin="0" aria-valuemax="'+s.goal+'" aria-valuenow="'+Math.min(s.goal,s.score[t])+'"><i style="width:'+Math.min(100,100*s.score[t]/s.goal)+'%"></i></div><small>'+s.score[t]+'/'+s.goal+' về đích</small>':'';
+      $(root,"#bdScore").innerHTML='<div class="bd-blue">🔵 Đội Xanh <strong>'+s.score[0]+'</strong>'+meter(0)+'</div><span>VS</span><div class="bd-red">🔴 Đội Đỏ <strong>'+s.score[1]+'</strong>'+meter(1)+'</div>';
+      $(root,"#bdTeams").innerHTML='<div class="bd-teams">'+teams.map((name,t)=>'<section class="bd-team t'+t+'"><b>'+name+' · '+s.players.filter(p=>p.team===t).length+'/'+s.size+'</b>'+s.players.filter(p=>p.team===t).map(p=>'<div class="bd-member"><span>'+esc(p.name)+(s.me?.id===p.id?' (em)':'')+'</span><small>'+ (s.status==="lobby"?(p.ready?"✓ Sẵn sàng":"Chưa sẵn sàng"):p.penaltyUntil?"⏸ Tạm dừng":p.correct+" đúng"+(p.streak>=2?" · 🔥"+p.streak:""))+'</small></div>').join("")+'</section>').join("")+'</div>';
+      const el=$(root,"#bdRace");
+      el.hidden=!s.goal;if(!s.goal)return;
+      const me=s.me,own=me?.team,opp=own==null?null:1-own,delta=s.score[0]-s.score[1],lead=delta===0?null:delta>0?0:1;
+      let line=s.status==="finished"?(s.finishReason==="goal"?"🏁 "+teams[lead]+" đã cán đích!":"🏁 Trận đã kết thúc"):"🏁 Mốc đích: "+s.goal+" câu đúng";
+      let urgent=false, detail="";
+      if(s.status==="playing"){
+        if(own!=null){
+          const gap=s.score[own]-s.score[opp],left=Math.max(0,s.goal-s.score[opp]);
+          line=gap===0?"⚡ Hai đội đang ngang điểm!":gap>0?"🏆 Đội em đang dẫn "+gap+" câu!":"🔥 Đội em đang kém "+(-gap)+" câu – cùng bứt phá!";
+          if(left<=Math.min(2,Math.max(1,Math.floor(s.goal/3)))){detail="⚠ "+teams[opp]+" chỉ còn "+left+" câu đúng để về đích!";urgent=true;}
+          else if(s.goal-s.score[own]<=2){detail="🏁 Đội em sắp cán đích – còn "+(s.goal-s.score[own])+" câu đúng!";}
+          else if(s.lastScorer===opp&&s.teamRun>=2){detail="⚡ "+teams[opp]+" đang ghi "+s.teamRun+" điểm liên tiếp!";urgent=true;}
+          const rival=(s.opponentEvents||[]).filter(e=>s.now-e.at<=6000).at(-1);
+          if(rival)detail+=(detail?" · ":"")+"⚡ Đối phương "+esc(rival.name)+" · "+streakLabel(rival.streak)+" ("+rival.streak+" đúng liên tiếp)";
+        }else{
+          line=lead==null?"⚡ Hai đội đang ngang điểm!":"🏆 "+teams[lead]+" dẫn "+Math.abs(delta)+" câu";
+          if(lead!=null&&s.goal-s.score[lead]<=2){detail="🏁 "+teams[lead]+" còn "+(s.goal-s.score[lead])+" câu đúng để cán đích!";urgent=true;}
+          else if(s.lastScorer!=null&&s.teamRun>=2)detail=teams[s.lastScorer]+" ghi "+s.teamRun+" điểm liên tiếp";
+        }
+      }
+      const signature=JSON.stringify([line,detail,urgent]);
+      if(signature!==raceSig){raceSig=signature;el.classList.toggle("urgent",urgent);el.innerHTML='<strong>'+line+'</strong>'+(detail?'<span>'+detail+'</span>':'');}
     };
     // Dedicated lane above the question, never an overlay. Each new event gets 3 seconds.
     const clearStreak=()=>{
@@ -182,11 +207,11 @@
         if(type==="DS")card.querySelectorAll(".tfrow").forEach(r=>r.querySelectorAll("button").forEach(b=>b.onclick=()=>{r.dataset.v=b.dataset.v;r.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));}));
         const btn=$(el,"#bdSubmit");
         btn.onclick=async()=>{
-          if(pendingUser)return;let value;
+          if(pendingUser)return;if(me.qDeadline&&Date.now()+skew>=me.qDeadline){notice("Câu này đã hết thời gian.",true);send("state");return;}let value;
           if(type==="TN"){const p=$(card,".opt.picked");if(!p){notice("Em chưa chọn đáp án.",true);return;}value=+p.dataset.i;}
           if(type==="DS"){const rows=[...card.querySelectorAll(".tfrow")];if(rows.some(r=>r.dataset.v==null)){notice("Em cần trả lời đủ 4 ý.",true);return;}value=rows.map(r=>r.dataset.v==="1");}
           if(type==="TLN"){value=$(card,".tlnReal").value.trim();if(!value){notice("Em chưa nhập đáp số.",true);return;}}
-          btn.disabled=true;await send("answer",{q:me.q,value});if(btn.isConnected)btn.disabled=false;
+          btn.disabled=true;await send("answer",{q:me.q,value});if(btn.isConnected)btn.disabled=!!(me.qDeadline&&Date.now()+skew>=me.qDeadline);
         };
       }catch(e){el.innerHTML='<p class="err">'+esc(e.message)+'</p>';qSig="";}
     };
@@ -197,7 +222,7 @@
       if(sig!==bodySig){
         const oldName=$(controls,'[name="name"]')?.value||args.name||"";bodySig=sig;
         if(s.status==="lobby"){
-          controls.innerHTML='<h2>'+esc(s.title)+'</h2><p>'+s.minutes+' phút · '+s.total+(s.uniqueQuestions?' câu/toàn trận · ':' câu/đội (máy chủ cũ) · ')+s.size+' vs '+s.size+'</p>'+
+          controls.innerHTML='<h2>'+esc(s.title)+'</h2><p>'+s.minutes+' phút · '+s.total+(s.uniqueQuestions?' câu/toàn trận · ':' câu/đội (máy chủ cũ) · ')+s.size+' vs '+s.size+(s.goal?' · đích '+s.goal+' câu đúng · 60 giây/câu':'')+'</p>'+
           (me?'<div class="bd-actions"><button class="btn primary" id="bdReady">'+(me.ready?"Hủy sẵn sàng":"✓ Sẵn sàng")+'</button><button class="btn" id="bdLeave">Rời đội</button></div>':'<form class="bd-form" id="bdJoin"><label>Họ tên và lớp<input name="name" maxlength="40" value="'+esc(oldName)+'" required></label><label>Chọn đội<select name="team"><option value="0">🔵 Đội Xanh</option><option value="1">🔴 Đội Đỏ</option></select></label><button type="submit" class="btn primary">Vào đội</button></form>')+
           (s.host?'<button class="btn primary big" id="bdStart" '+([0,1].every(t=>s.players.filter(p=>p.team===t&&p.ready).length===s.size)?"":"disabled")+'>Bắt đầu trận</button>':'<p class="muted">Chủ phòng sẽ bắt đầu khi hai đội đủ người và sẵn sàng.</p>');
           const join=$(controls,"#bdJoin");if(join)join.onsubmit=e=>{e.preventDefault();send("join",{name:join.elements.namedItem("name").value,team:+join.elements.namedItem("team").value,...(args.vip?{vip:args.vip}:{})});};
@@ -210,7 +235,7 @@
       if(s.status==="lobby"){
         const start=$(controls,"#bdStart");if(start)start.disabled=![0,1].every(t=>s.players.filter(p=>p.team===t&&p.ready).length===s.size);
       }
-      if(s.status==="playing"&&me){const m=$(controls,"#bdMine");if(m)m.textContent="Cá nhân: "+me.correct+" đúng · "+me.wrong+" sai · "+(me.streak?"🔥 Chuỗi "+me.streak+" đúng · ":"")+me.errors+"/3 lỗi trước khi bị phạt"+(me.last?" · Câu trước: "+(me.last.ok?"Đúng":"Sai"):"");}
+      if(s.status==="playing"&&me){const m=$(controls,"#bdMine");if(m)m.textContent="Cá nhân: "+me.correct+" đúng · "+me.wrong+" sai · "+(me.streak?"🔥 Chuỗi "+me.streak+" đúng · ":"")+me.errors+"/3 lỗi trước khi bị phạt"+(me.last?" · Câu trước: "+(me.last.timeout?"Hết 60 giây – tính sai":me.last.ok?"Đúng":"Sai"):"");}
       if(s.status==="finished"){
         const r=$(root,"#bdResults");if(!r.innerHTML)r.innerHTML=result(s)+'<p class="bd-history-status" id="bdSaved"></p>';
         const saved=$(root,"#bdSaved");
@@ -221,8 +246,25 @@
     const tick=()=>{
       if(!alive()||!state)return;
       const c=$(root,"#bdClock"), now=Date.now()+skew,s=state;
-      c.textContent=s.status==="playing"?"⏱ "+fmt(s.end-now):s.status==="finished"?"TRẬN ĐÃ KẾT THÚC":"⏱ "+s.minutes+":00";
+      c.textContent=s.status==="playing"?"⏱ Trận "+fmt(s.end-now):s.status==="finished"?"TRẬN ĐÃ KẾT THÚC":"⏱ "+s.minutes+":00";
       if(s.me?.penaltyUntil>now&&s.status==="playing")c.textContent+=" · ⏸ Phạt "+fmt(s.me.penaltyUntil-now);
+      const qclock=$(root,"#bdQuestionClock"),me=s.me;
+      const running=s.status==="playing"&&me?.q!=null&&me.qDeadline>0&&me.penaltyUntil<=now;
+      qclock.hidden=!running;
+      if(!running)return;
+      const deadline=Math.min(me.qDeadline,s.end),left=Math.max(0,deadline-now),k=String(me.q)+":"+me.qDeadline;
+      if(k!==deadlineKey){deadlineKey=k;warnedAt=0;}
+      $(root,"#bdQuestionTime").textContent=fmt(left);
+      $(root,"#bdQuestionHint").textContent=left===0?"Hết giờ · đang cập nhật câu tiếp":left<=5000?"⚠ Chốt đáp án ngay!":left<=15000?"⚡ Còn rất ít thời gian":"Thời gian câu này";
+      $(root,"#bdQuestionBar").style.width=(100*Math.min(1,left/(s.questionMs||60000)))+"%";
+      qclock.classList.toggle("warning",left<=15000);qclock.classList.toggle("danger",left<=5000);
+      // A brief original sound at the final warning, controlled by the existing mute button.
+      const stage=left<=5000?2:left<=15000?1:0;
+      if(stage>warnedAt&&left>0){warnedAt=stage;if(!muted)applause(audioCtx,1);}
+      if(left<=0){
+        const btn=$(root,"#bdSubmit");if(btn)btn.disabled=true;
+        if(expiryPoll!==k&&!busy&&!pendingUser){expiryPoll=k;send("state");}
+      }
     };
     await send("state");
     const timer=setInterval(()=>{if(!alive()){clearInterval(timer);clearStreak();if(audioCtx)audioCtx.close().catch(()=>{});return;}tick();if(!busy&&(!state||state.status!=="finished"||(state.me?.historyEligible&&!state.me.historySaved)))send("state");},1800);
