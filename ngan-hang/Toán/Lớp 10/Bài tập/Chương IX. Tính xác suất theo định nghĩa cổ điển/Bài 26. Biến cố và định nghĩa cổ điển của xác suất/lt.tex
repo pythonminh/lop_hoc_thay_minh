@@ -4,8 +4,279 @@
 % Bài: Bài 26. Biến cố và định nghĩa cổ điển của xác suất
 % Loại: Lý thuyết
 % Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C10B1-Khonggianmauvabienco.tex của thầy Minh
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
+
+\begin{hoatdong}{Khởi động}
+Khi tham gia một trò chơi bốc thăm trúng thưởng, mỗi người chơi chọn một bộ 6 số đôi một khác nhau từ 45 số: $1;\ 2;\ \ldots;\ 45$, chẳng hạn bạn An chọn bộ số $\{5;\ 13;\ 20;\ 31;\ 32;\ 35\}$.
+
+Sau đó, người quản trò bốc ngẫu nhiên 6 quả bóng (không hoàn lại) từ một thùng kín đựng 45 quả bóng như nhau ghi các số $1;\ 2;\ \ldots;\ 45$. Bộ 6 số ghi trên 6 quả bóng đó được gọi là \textit{bộ số trúng thưởng}.
+
+Nếu bộ số của người chơi trùng với bộ số trúng thưởng thì người chơi trúng giải độc đắc; nếu trùng với 5 số của bộ số trúng thưởng thì người chơi trúng giải nhất.
+
+Tính xác suất bạn An trúng giải độc đắc, giải nhất khi chơi.
+
+Trong bài học này, ta sẽ tìm hiểu một số khái niệm cơ bản và định nghĩa cổ điển của xác suất, từ đó giúp ta có cơ sở trả lời câu hỏi nêu trên. (Xem hình SGK trang 77)
+\par
+\loigiai{Số bộ số trúng thưởng có thể là $C_{45}^6=8\,145\,060$, các bộ số này đồng khả năng. Chỉ có 1 bộ trùng với bộ số của An, nên xác suất trúng giải độc đắc là $\dfrac{1}{8\,145\,060}\approx 0{,}000\,000\,12$. Số bộ trùng đúng 5 số với bộ số của An là $C_6^5\cdot C_{39}^1=6\cdot 39=234$, nên xác suất trúng giải nhất là $\dfrac{234}{8\,145\,060}=\dfrac{39}{1\,357\,510}\approx 0{,}000\,029$ (xem Vận dụng Bài 27).}
+\end{hoatdong}
+
+\subsubsection{Biến cố}
+\begin{itemize}
+\item Ở lớp 9 ta đã biết những khái niệm quan trọng sau:
+\end{itemize}
+\begin{dl}
+\begin{itemize}
+\item \textit{Phép thử ngẫu nhiên} (gọi tắt là phép thử) là một thí nghiệm hay một hành động mà kết quả của nó không thể biết được trước khi phép thử được thực hiện.
+\item \textit{Không gian mẫu} của phép thử là tập hợp tất cả các kết quả có thể khi thực hiện phép thử. Không gian mẫu của phép thử được kí hiệu là $\Omega$.
+\item \textit{Kết quả thuận lợi} cho một biến cố $E$ liên quan tới phép thử $T$ là kết quả của phép thử $T$ làm cho biến cố đó xảy ra.
+\end{itemize}
+\end{dl}
+\begin{chuy}
+Chú ý. Ta chỉ xét các phép thử mà không gian mẫu gồm hữu hạn kết quả.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 78).} Một tổ trong lớp 10A có ba học sinh nữ là Hương, Hồng, Dung và bốn học sinh nam là Sơn, Tùng, Hoàng, Tiến. Giáo viên chọn ngẫu nhiên một học sinh trong tổ đó để kiểm tra vở bài tập. Phép thử ngẫu nhiên là gì? Mô tả không gian mẫu.
+\par \textit{Giải.} Phép thử ngẫu nhiên là chọn ngẫu nhiên một học sinh trong tổ để kiểm tra vở bài tập.
+
+Không gian mẫu là tập hợp tất cả các học sinh trong tổ.
+
+Ta có $\Omega=\{\text{Hương};\ \text{Hồng};\ \text{Dung};\ \text{Sơn};\ \text{Tùng};\ \text{Hoàng};\ \text{Tiến}\}$.
+\end{vidumau}
+\begin{hoatdong}{Hoạt động 1 trang 78}
+Trở lại Ví dụ 1, xét hai biến cố sau:
+
+$A$: “Học sinh được gọi là một bạn nữ”;
+
+$B$: “Học sinh được gọi có tên bắt đầu bằng chữ H”.
+
+Hãy liệt kê các kết quả thuận lợi cho biến cố $A$, $B$.
+\par
+\loigiai{Các kết quả thuận lợi cho biến cố $A$ là: Hương, Hồng, Dung.
+
+Các kết quả thuận lợi cho biến cố $B$ là: Hương, Hồng, Hoàng.}
+\end{hoatdong}
+\begin{itemize}
+\item Theo định nghĩa, ta thấy mỗi kết quả thuận lợi cho biến cố $E$ chính là một phần tử thuộc không gian mẫu $\Omega$. Do đó về mặt toán học, ta có:
+\end{itemize}
+\begin{dl}
+Mỗi biến cố là một tập con của không gian mẫu $\Omega$. Tập con này là tập tất cả các kết quả thuận lợi cho biến cố đó.
+\end{dl}
+(Xem hình SGK trang 78: Không gian mẫu $\Omega$ và biến cố $E$)
+\begin{nhanxet}
+Biến cố chắc chắn là tập $\Omega$, biến cố không thể là tập $\varnothing$.
+\end{nhanxet}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 78).} Trở lại \textit{tình huống mở đầu} về trò chơi bốc thăm trúng thưởng.
+\begin{enumerate}[a)]
+\item Phép thử là gì? Mô tả không gian mẫu $\Omega$.
+\item Gọi $F$ là biến cố: “Bạn An trúng giải độc đắc”. Hỏi $F$ là tập con nào của không gian mẫu?
+\item Gọi $G$ là biến cố: “Bạn An trúng giải nhất”. Hãy chỉ ra ba phần tử của tập $G$. Từ đó, hãy mô tả tập hợp $G$ bằng cách chỉ ra tính chất đặc trưng cho các phần tử của tập $G$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Phép thử là chọn ngẫu nhiên 6 số trong 45 số: $1;\ 2;\ \ldots;\ 45$. Không gian mẫu $\Omega$ là tập hợp tất cả các tập con có sáu phần tử của tập $\{1;\ 2;\ \ldots;\ 44;\ 45\}$.
+\item $F=\{5;\ 13;\ 20;\ 31;\ 32;\ 35\}$.
+\item Ba phần tử thuộc $G$ chẳng hạn là:
+\[\{6;\ 13;\ 20;\ 31;\ 32;\ 35\};\ \{5;\ 7;\ 20;\ 31;\ 32;\ 35\};\ \{5;\ 13;\ 8;\ 31;\ 32;\ 35\}.\]
+$G$ là tập hợp tất cả các tập con gồm sáu phần tử của tập $\{1;\ 2;\ 3;\ \ldots;\ 45\}$ có tính chất: năm phần tử của nó thuộc tập $\{5;\ 13;\ 20;\ 31;\ 32;\ 35\}$ và một phần tử còn lại không thuộc tập $\{5;\ 13;\ 20;\ 31;\ 32;\ 35\}$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 79).} Phần thưởng trong một chương trình khuyến mãi của một siêu thị là: ti vi, bàn ghế, tủ lạnh, máy tính, bếp từ, bộ bát đĩa. Ông Dũng tham gia chương trình được chọn ngẫu nhiên một mặt hàng.
+\begin{enumerate}[a)]
+\item Mô tả không gian mẫu.
+\item Gọi $D$ là biến cố: “Ông Dũng chọn được mặt hàng là đồ điện”. Hỏi $D$ là tập con nào của không gian mẫu?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $\Omega=\{\text{ti vi};\ \text{bàn ghế};\ \text{tủ lạnh};\ \text{máy tính};\ \text{bếp từ};\ \text{bộ bát đĩa}\}$.
+\item Các mặt hàng là đồ điện gồm ti vi, tủ lạnh, máy tính, bếp từ. Vậy $D=\{\text{ti vi};\ \text{tủ lạnh};\ \text{máy tính};\ \text{bếp từ}\}$.
+\end{enumerate}
+}
+\end{lt}
+\begin{hoatdong}{Hoạt động 2 trang 79}
+Trở lại Ví dụ 1, hãy cho biết khi nào biến cố $C$: “Học sinh được gọi là một bạn nam” xảy ra?
+\par
+\loigiai{Biến cố $C$ xảy ra khi học sinh được gọi là một trong các bạn Sơn, Tùng, Hoàng, Tiến, tức là khi học sinh được gọi không phải là bạn nữ (biến cố $A$ không xảy ra). Ta có $C=\{\text{Sơn};\ \text{Tùng};\ \text{Hoàng};\ \text{Tiến}\}$.}
+\end{hoatdong}
+\begin{itemize}
+\item Ta thấy biến cố $C$ xảy ra khi và chỉ khi biến cố $A$ không xảy ra.
+\item Ta nói biến cố $C$ là \textit{biến cố đối} của $A$.
+\end{itemize}
+\begin{dl}
+\textit{Biến cố đối} của biến cố $E$ là biến cố “$E$ không xảy ra”.
+
+Biến cố đối của $E$ được kí hiệu là $\overline{E}$.
+\end{dl}
+(Xem hình SGK trang 79)
+\begin{nhanxet}
+Nếu biến cố $E$ là tập con của không gian mẫu $\Omega$ thì biến cố đối $\overline{E}$ là tập tất cả các phần tử của $\Omega$ mà không là phần tử của $E$. Vậy biến cố $\overline{E}$ là phần bù của $E$ trong $\Omega$: $\overline{E}=\mathrm{C}_{\Omega}E$.
+\end{nhanxet}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 79).} Gieo một con xúc xắc 6 mặt và quan sát số chấm xuất hiện trên con xúc xắc.
+\begin{enumerate}[a)]
+\item Mô tả không gian mẫu.
+\item Gọi $M$ là biến cố: “Số chấm xuất hiện trên con xúc xắc là một số chẵn”. Nội dung biến cố đối $\overline{M}$ của $M$ là gì?
+\item Biến cố $M$ và $\overline{M}$ là tập con nào của không gian mẫu?
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Không gian mẫu $\Omega=\{1;\ 2;\ 3;\ 4;\ 5;\ 6\}$.
+\item Biến cố đối $\overline{M}$ của $M$ là biến cố: “Số chấm xuất hiện trên con xúc xắc là một số lẻ”.
+\item Ta có $M=\{2;\ 4;\ 6\}\subset\Omega$; $\overline{M}=\mathrm{C}_{\Omega}M=\{1;\ 3;\ 5\}\subset\Omega$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 79).} Gieo một con xúc xắc. Gọi $K$ là biến cố: “Số chấm xuất hiện trên con xúc xắc là một số nguyên tố”.
+\begin{enumerate}[a)]
+\item Biến cố: “Số chấm xuất hiện trên con xúc xắc là một hợp số” có là biến cố $\overline{K}$ không?
+\item Biến cố $K$ và $\overline{K}$ là tập con nào của không gian mẫu?
+\end{enumerate}
+\par
+\loigiai{Không gian mẫu $\Omega=\{1;\ 2;\ 3;\ 4;\ 5;\ 6\}$.
+\begin{enumerate}[a)]
+\item Không. Biến cố “Số chấm xuất hiện là một hợp số” là tập $\{4;\ 6\}$, còn $\overline{K}$ là biến cố “Số chấm xuất hiện không phải là số nguyên tố”, gồm cả kết quả 1 (số 1 không là số nguyên tố, cũng không là hợp số).
+\item $K=\{2;\ 3;\ 5\}$; $\overline{K}=\mathrm{C}_{\Omega}K=\{1;\ 4;\ 6\}$.
+\end{enumerate}
+}
+\end{lt}
+
+\subsubsection{Định nghĩa cổ điển của xác suất}
+\begin{itemize}
+\item Ở lớp 9 ta đã học những kiến thức cơ bản sau:
+\begin{itemize}
+\item Các kết quả có thể của phép thử $T$ gọi là đồng khả năng nếu chúng có khả năng xuất hiện như nhau.
+\item Giả sử các kết quả có thể của phép thử $T$ là đồng khả năng. Khi đó xác suất của biến cố $E$ bằng tỉ số giữa số kết quả thuận lợi của $E$ và số kết quả có thể.
+\end{itemize}
+\end{itemize}
+\begin{hoatdong}{Hoạt động 3 trang 80}
+Một hộp chứa 12 tấm thẻ được đánh số $1;\ 2;\ 3;\ 4;\ 5;\ 6;\ 7;\ 8;\ 9;\ 10;\ 11;\ 12$. Rút ngẫu nhiên từ hộp đó một tấm thẻ.
+\begin{enumerate}[a)]
+\item Mô tả không gian mẫu $\Omega$. Các kết quả có thể có đồng khả năng không?
+\item Xét biến cố $E$: “Rút được thẻ ghi số nguyên tố”. Biến cố $E$ là tập con nào của không gian mẫu?
+\item Phép thử có bao nhiêu kết quả có thể? Biến cố $E$ có bao nhiêu kết quả thuận lợi? Từ đó, hãy tính xác suất của biến cố $E$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $\Omega=\{1;\ 2;\ 3;\ \ldots;\ 12\}$. Vì rút ngẫu nhiên nên các kết quả có thể là đồng khả năng.
+\item $E=\{2;\ 3;\ 5;\ 7;\ 11\}$.
+\item Phép thử có 12 kết quả có thể; biến cố $E$ có 5 kết quả thuận lợi. Xác suất của biến cố $E$ là $\dfrac{5}{12}$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{itemize}
+\item Ta đã biết không gian mẫu $\Omega$ của phép thử $T$ là tập hợp tất cả các kết quả có thể của $T$; biến cố $E$ liên quan đến phép thử $T$ là tập con của $\Omega$. Vì thế số kết quả có thể của phép thử $T$ chính là số phần tử tập $\Omega$; số kết quả thuận lợi của biến cố $E$ chính là số phần tử của tập $E$. Do đó, ta có định nghĩa cổ điển của xác suất như sau:
+\end{itemize}
+\begin{dl}
+Cho phép thử $T$ có không gian mẫu là $\Omega$. Giả thiết rằng các kết quả có thể của $T$ là đồng khả năng. Khi đó nếu $E$ là một biến cố liên quan đến phép thử $T$ thì \textit{xác suất} của $E$ được cho bởi công thức
+\[P(E)=\dfrac{n(E)}{n(\Omega)},\]
+trong đó $n(\Omega)$ và $n(E)$ tương ứng là số phần tử của tập $\Omega$ và tập $E$.
+\end{dl}
+\begin{nhanxet}
+\begin{itemize}
+\item Với mỗi biến cố $E$, ta có $0\le P(E)\le 1$.
+\item Với biến cố chắc chắn (là tập $\Omega$), ta có $P(\Omega)=1$.
+\item Với biến cố không thể (là tập $\varnothing$), ta có $P(\varnothing)=0$.
+\end{itemize}
+\end{nhanxet}
+\begin{hoatdong}{Câu hỏi trang 80}
+Từ định nghĩa cổ điển của xác suất, hãy chứng minh các nhận xét trên.
+\par
+\loigiai{
+\begin{itemize}
+\item Vì $E\subset\Omega$ nên $0\le n(E)\le n(\Omega)$. Chia cho $n(\Omega)>0$ ta được $0\le\dfrac{n(E)}{n(\Omega)}\le 1$, tức là $0\le P(E)\le 1$.
+\item $P(\Omega)=\dfrac{n(\Omega)}{n(\Omega)}=1$.
+\item $P(\varnothing)=\dfrac{n(\varnothing)}{n(\Omega)}=\dfrac{0}{n(\Omega)}=0$.
+\end{itemize}
+}
+\end{hoatdong}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 80).} Gieo một đồng xu cân đối liên tiếp ba lần. Gọi $E$ là biến cố: “Có hai lần xuất hiện mặt sấp và một lần xuất hiện mặt ngửa”. Tính xác suất của biến cố $E$.
+\par \textit{Giải.} Kí hiệu S và N tương ứng là đồng xu ra mặt sấp và đồng xu ra mặt ngửa.
+
+Không gian mẫu $\Omega=\{\mathrm{SSN};\ \mathrm{SNS};\ \mathrm{SNN};\ \mathrm{SSS};\ \mathrm{NSN};\ \mathrm{NNS};\ \mathrm{NNN};\ \mathrm{NSS}\}$.
+
+$E=\{\mathrm{SSN};\ \mathrm{SNS};\ \mathrm{NSS}\}$.
+
+Ta có $n(\Omega)=8$; $n(E)=3$. Do đồng xu cân đối nên các kết quả có thể là đồng khả năng.
+
+Vậy $P(E)=\dfrac{n(E)}{n(\Omega)}=\dfrac{3}{8}$.
+\end{vidumau}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 81).} Hai túi I và II chứa các tấm thẻ được đánh số. Túi I: $\{1;\ 2;\ 3;\ 4;\ 5\}$, túi II: $\{1;\ 2;\ 3;\ 4\}$. Rút ngẫu nhiên một tấm thẻ từ mỗi túi I và II. Tính xác suất để tổng hai số trên hai tấm thẻ lớn hơn 6. (Xem hình SGK trang 81)
+\par \textit{Giải.} Mô tả không gian mẫu $\Omega$ bằng cách lập bảng như sau.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Túi I \textbackslash\ Túi II & 1 & 2 & 3 & 4 \\
+\hline
+1 & $(1,1)$ & $(1,2)$ & $(1,3)$ & $(1,4)$ \\
+\hline
+2 & $(2,1)$ & $(2,2)$ & $(2,3)$ & $(2,4)$ \\
+\hline
+3 & $(3,1)$ & $(3,2)$ & $(3,3)$ & $(3,4)$ \\
+\hline
+4 & $(4,1)$ & $(4,2)$ & $(4,3)$ & $(4,4)$ \\
+\hline
+5 & $(5,1)$ & $(5,2)$ & $(5,3)$ & $(5,4)$ \\
+\hline
+\end{tabular}
+\end{center}
+Mỗi ô là một kết quả có thể. Có 20 ô, vậy $n(\Omega)=20$.
+
+Biến cố $E$: “Tổng hai số trên hai tấm thẻ lớn hơn 6” xảy ra khi tổng là một trong ba trường hợp:
+
+Tổng bằng 7 gồm các kết quả: $(3,4)$; $(4,3)$; $(5,2)$.
+
+Tổng bằng 8 gồm các kết quả: $(4,4)$; $(5,3)$.
+
+Tổng bằng 9 có một kết quả: $(5,4)$.
+
+Vậy biến cố $E=\{(3,4);\ (4,3);\ (5,2);\ (4,4);\ (5,3);\ (5,4)\}$. Từ đó $n(E)=6$ và $P(E)=\dfrac{6}{20}=\dfrac{3}{10}=0{,}3$.
+\end{vidumau}
+\begin{chuy}
+Chú ý. Trong những phép thử đơn giản, ta đếm số phần tử của tập $\Omega$ và số phần tử của biến cố $E$ bằng cách liệt kê ra tất cả các phần tử của hai tập hợp này.
+\end{chuy}
+\begin{lt}
+\textit{Luyện tập 3 (trang 81).} Gieo đồng thời hai con xúc xắc cân đối. Tính xác suất để tổng số chấm xuất hiện trên hai con xúc xắc bằng 4 hoặc bằng 6.
+\par
+\loigiai{Mỗi kết quả là một cặp $(i,j)$ với $i$, $j$ là số chấm trên hai con xúc xắc, $1\le i,j\le 6$, nên $n(\Omega)=6\cdot 6=36$; các kết quả đồng khả năng.
+
+Gọi $E$ là biến cố cần tính xác suất. Tổng bằng 4 gồm: $(1,3)$; $(2,2)$; $(3,1)$. Tổng bằng 6 gồm: $(1,5)$; $(2,4)$; $(3,3)$; $(4,2)$; $(5,1)$. Do đó $n(E)=3+5=8$ và $P(E)=\dfrac{8}{36}=\dfrac{2}{9}$.}
+\end{lt}
+
+\subsubsection{Nguyên lí xác suất bé}
+\begin{itemize}
+\item Qua thực tế người ta thấy rằng một biến cố có xác suất rất bé thì sẽ không xảy ra khi ta thực hiện một phép thử hay một vài phép thử. Từ đó người ta đã thừa nhận nguyên lí sau đây gọi là \textit{nguyên lí xác suất bé}:
+\end{itemize}
+\begin{dl}
+Nếu một biến cố có xác suất rất bé thì trong một phép thử biến cố đó sẽ không xảy ra.
+\end{dl}
+\begin{itemize}
+\item Chẳng hạn, xác suất một chiếc máy bay rơi là rất bé, khoảng $0{,}00000027$. Mỗi hành khách khi đi máy bay đều tin rằng biến cố: “Máy bay rơi” sẽ không xảy ra trong chuyến bay của mình, do đó người ta vẫn không ngần ngại đi máy bay.
+\end{itemize}
+\begin{chuy}
+Chú ý. Trong thực tế, xác suất của một biến cố được coi là bé phụ thuộc vào từng trường hợp cụ thể. Chẳng hạn, xác suất một chiếc điện thoại bị lỗi kĩ thuật là $0{,}001$ được coi là rất bé, nhưng nếu xác suất cháy nổ động cơ của một máy bay là $0{,}001$ thì xác suất này không được coi là rất bé.
+\end{chuy}
+\begin{hoatdong}{Vận dụng trang 82}
+Xác suất của biến cố có ý nghĩa thực tế như sau:
+
+\textit{Giả sử biến cố $A$ có xác suất $P(A)$. Khi thực hiện phép thử $n$ lần ($n\ge 30$) thì số lần xuất hiện biến cố $A$ sẽ xấp xỉ bằng $n\cdot P(A)$ (nói chung khi $n$ càng lớn thì sai số tương đối càng bé).}
+
+Giả thiết rằng xác suất sinh con trai là $0{,}512$ và xác suất sinh con gái là $0{,}488$. Vận dụng ý nghĩa thực tế của xác suất, hãy ước tính trong số trẻ mới sinh với $10\,000$ bé gái thì có bao nhiêu bé trai.
+
+\textit{Hướng dẫn.} Gọi $n$ là số trẻ mới sinh. Ta coi mỗi lần sinh là một phép thử và biến cố liên quan đến phép thử là biến cố: “Sinh con gái”. Như vậy ta có $n$ phép thử. Ước tính $n$, từ đó ước tính số bé trai.
+\par
+\loigiai{Gọi $n$ là số trẻ mới sinh. Số bé gái xấp xỉ bằng $n\cdot 0{,}488$, nên $n\cdot 0{,}488\approx 10\,000$, suy ra $n\approx\dfrac{10\,000}{0{,}488}\approx 20\,492$.
+
+Số bé trai xấp xỉ bằng $n-10\,000\approx 20\,492-10\,000=10\,492$ (hoặc $n\cdot 0{,}512\approx 10\,492$). Vậy có khoảng $10\,492$ bé trai.}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{Phép thử ngẫu nhiên và không gian mẫu}
 

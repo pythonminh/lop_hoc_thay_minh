@@ -4,8 +4,192 @@
 % Bài: Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
 % Loại: Lý thuyết
 % Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C10B2-Xacsuatcuabienco.tex của thầy Minh
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
+
+\begin{hoatdong}{Khởi động}
+Trở lại \textit{tình huống mở đầu} trong Bài 26. Hãy tính xác suất trúng giải độc đắc, trúng giải nhất của bạn An khi chọn bộ số $\{5;\ 13;\ 20;\ 31;\ 32;\ 35\}$.
+\par
+\loigiai{Ta có $n(\Omega)=C_{45}^6=8\,145\,060$. Biến cố $F$: “Bạn An trúng giải độc đắc” có $n(F)=1$ nên $P(F)=\dfrac{1}{8\,145\,060}$. Biến cố $G$: “Bạn An trúng giải nhất” có $n(G)=C_6^5\cdot C_{39}^1=234$ nên $P(G)=\dfrac{234}{8\,145\,060}=\dfrac{39}{1\,357\,510}$ (xem Vận dụng cuối bài).}
+\end{hoatdong}
+
+\subsubsection{Sử dụng phương pháp tổ hợp}
+\begin{hoatdong}{Hoạt động 1 trang 83}
+Theo định nghĩa cổ điển của xác suất, để tính xác suất của biến cố $F$: “Bạn An trúng giải độc đắc” và biến cố $G$: “Bạn An trúng giải nhất” ta cần xác định $n(\Omega)$, $n(F)$ và $n(G)$. Liệu có thể tính $n(\Omega)$, $n(F)$ và $n(G)$ bằng cách liệt kê ra hết các phần tử của $\Omega$, $F$ và $G$ rồi kiểm đếm được không?
+\par
+\loigiai{Trên thực tế là không thể (hoặc rất khó): không gian mẫu $\Omega$ gồm tất cả các tập con 6 phần tử của tập $\{1;\ 2;\ \ldots;\ 45\}$, có tới $C_{45}^6=8\,145\,060$ phần tử; tập $G$ cũng có tới 234 phần tử. Chỉ có $F$ (gồm 1 phần tử) là dễ liệt kê. Vì vậy cần dùng các quy tắc đếm và công thức tổ hợp để tính $n(\Omega)$, $n(F)$, $n(G)$.}
+\end{hoatdong}
+\begin{dl}
+Trong nhiều bài toán, để tính số phần tử của không gian mẫu, của các biến cố, ta thường sử dụng các quy tắc đếm, các công thức tính số hoán vị, chỉnh hợp và tổ hợp.
+\end{dl}
+\begin{chuy}
+Đôi khi người ta gọi Đại số tổ hợp là “sự kiểm đếm không cần phải liệt kê”.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 83).} Một tổ trong lớp 10A có 10 học sinh trong đó có 6 học sinh nam và 4 học sinh nữ. Giáo viên chọn ngẫu nhiên 6 học sinh trong tổ đó để tham gia đội tình nguyện Mùa hè xanh. Tính xác suất của hai biến cố sau:
+
+$C$: “6 học sinh được chọn đều là nam”;
+
+$D$: “Trong 6 học sinh được chọn có 4 nam và 2 nữ”.
+\par \textit{Giải.} Không gian mẫu là tập tất cả các tập con gồm 6 học sinh trong 10 học sinh. Vậy
+\[n(\Omega)=C_{10}^6=210.\]
+\begin{enumerate}[a)]
+\item Tập $C$ chỉ có một phần tử là tập 6 học sinh nam. Vậy $n(C)=1$, do đó $P(C)=\dfrac{1}{210}$.
+\item Mỗi phần tử của $D$ được hình thành từ hai công đoạn.
+
+\textit{Công đoạn 1.} Chọn 4 học sinh nam từ 6 học sinh nam, có $C_6^4=15$ (cách chọn).
+
+\textit{Công đoạn 2.} Chọn 2 học sinh nữ từ 4 học sinh nữ, có $C_4^2=6$ (cách chọn).
+
+Theo quy tắc nhân, tập $D$ có $15\cdot 6=90$ (phần tử). Vậy $n(D)=90$. Từ đó $P(D)=\dfrac{90}{210}=\dfrac{3}{7}$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 84).} Một tổ trong lớp 10B có 12 học sinh, trong đó có 7 học sinh nam và 5 học sinh nữ. Giáo viên chọn ngẫu nhiên 6 học sinh trong tổ để kiểm tra vở bài tập Toán. Tính xác suất để trong 6 học sinh được chọn số học sinh nữ bằng số học sinh nam.
+\par
+\loigiai{Không gian mẫu là tập tất cả các tập con gồm 6 học sinh trong 12 học sinh, nên $n(\Omega)=C_{12}^6=924$.
+
+Gọi $E$ là biến cố: “Trong 6 học sinh được chọn số học sinh nữ bằng số học sinh nam”, tức là chọn được 3 nam và 3 nữ. Chọn 3 nam từ 7 nam có $C_7^3=35$ cách, chọn 3 nữ từ 5 nữ có $C_5^3=10$ cách. Theo quy tắc nhân, $n(E)=35\cdot 10=350$.
+
+Vậy $P(E)=\dfrac{350}{924}=\dfrac{25}{66}$.}
+\end{lt}
+
+\subsubsection{Sử dụng sơ đồ hình cây}
+\begin{hoatdong}{Hoạt động 2 trang 84}
+Trong trò chơi “Vòng quay may mắn”, người chơi sẽ quay hai bánh xe. Mũi tên ở bánh xe thứ nhất có thể dừng ở một trong hai vị trí: Loại xe 50 cc và Loại xe 110 cc. Mũi tên ở bánh xe thứ hai có thể dừng ở một trong bốn vị trí: màu đen, màu trắng, màu đỏ và màu xanh. Vị trí của mũi tên trên hai bánh xe sẽ xác định người chơi nhận được loại xe nào, màu gì. (Xem hình SGK trang 84)
+
+Phép thử $T$ là quay hai bánh xe. Hãy vẽ sơ đồ hình cây mô tả các phần tử của không gian mẫu.
+\par
+\loigiai{Sơ đồ hình cây: từ gốc kẻ hai nhánh ứng với loại xe 50 cc và 110 cc; từ mỗi nhánh đó kẻ tiếp bốn nhánh ứng với các màu đen (Đe), trắng (T), đỏ (Đ), xanh (X). Ta được 8 kết quả:
+\[\Omega=\{50\text{Đe};\ 50\text{T};\ 50\text{Đ};\ 50\text{X};\ 110\text{Đe};\ 110\text{T};\ 110\text{Đ};\ 110\text{X}\},\]
+trong đó, chẳng hạn, $50\text{Đe}$ là kết quả “nhận được xe 50 cc màu đen”. Vậy $n(\Omega)=2\cdot 4=8$.}
+\end{hoatdong}
+\begin{dl}
+Trong một số bài toán, phép thử $T$ được hình thành từ một vài phép thử, chẳng hạn: gieo xúc xắc liên tiếp bốn lần; lấy ba viên bi, mỗi viên từ một hộp;\ldots\ Khi đó ta sử dụng sơ đồ hình cây để có thể mô tả đầy đủ, trực quan không gian mẫu và biến cố cần tính xác suất.
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 84).} Có ba chiếc hộp. Hộp I có chứa ba viên bi: 1 viên màu đỏ, 1 viên màu xanh và 1 viên màu vàng. Hộp II chứa hai viên bi: 1 viên màu xanh và 1 viên màu vàng. Hộp III chứa hai viên bi: 1 viên màu đỏ và 1 viên màu xanh. Từ mỗi hộp ta lấy ngẫu nhiên một viên bi.
+\begin{enumerate}[a)]
+\item Vẽ sơ đồ hình cây để mô tả các phần tử của không gian mẫu.
+\item Tính xác suất để trong ba viên bi lấy ra có đúng một viên bi màu xanh.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Kí hiệu Đ, X, V tương ứng là viên bi màu đỏ, màu xanh và màu vàng.
+
+(Xem hình SGK trang 84: sơ đồ hình cây, đường đi màu đỏ ứng với kết quả có thể ĐXĐ)
+
+Các kết quả có thể là: ĐXĐ, ĐXX, ĐVĐ, ĐVX, XXĐ, XXX, XVĐ, XVX, VXĐ, VXX, VVĐ, VVX.
+
+Do đó $\Omega=\{\text{ĐXĐ};\ \text{ĐXX};\ \text{ĐVĐ};\ \text{ĐVX};\ \text{XXĐ};\ \text{XXX};\ \text{XVĐ};\ \text{XVX};\ \text{VXĐ};\ \text{VXX};\ \text{VVĐ};\ \text{VVX}\}$.
+
+Vậy $n(\Omega)=12$.
+\item Gọi $K$ là biến cố: “Trong ba viên bi lấy ra có đúng một viên bi màu xanh”. Ta có
+\[K=\{\text{ĐXĐ};\ \text{ĐVX};\ \text{XVĐ};\ \text{VXĐ};\ \text{VVX}\}.\]
+Vậy $n(K)=5$. Từ đó
+\[P(K)=\dfrac{n(K)}{n(\Omega)}=\dfrac{5}{12}.\]
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 85).} Trở lại trò chơi “Vòng quay may mắn” ở HĐ2. Tính xác suất để người chơi nhận được loại xe 110 cc có màu trắng hoặc màu xanh.
+\par
+\loigiai{Theo HĐ2, $n(\Omega)=8$ và các kết quả là đồng khả năng. Gọi $E$ là biến cố: “Người chơi nhận được loại xe 110 cc có màu trắng hoặc màu xanh”. Ta có $E=\{110\text{T};\ 110\text{X}\}$, $n(E)=2$. Vậy $P(E)=\dfrac{2}{8}=\dfrac{1}{4}$.}
+\end{lt}
+\begin{lt}
+\textit{Luyện tập 3 (trang 85).} Trong một cuộc tổng điều tra dân số, điều tra viên chọn ngẫu nhiên một gia đình có ba người con và quan tâm giới tính của ba người con này.
+\begin{enumerate}[a)]
+\item Vẽ sơ đồ hình cây để mô tả các phần tử của không gian mẫu.
+\item Giả thiết rằng khả năng sinh con trai và khả năng sinh con gái là như nhau. Tính xác suất để gia đình đó có một con trai và hai con gái.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Kí hiệu T là con trai, G là con gái. Sơ đồ hình cây có ba tầng (con thứ nhất, con thứ hai, con thứ ba), mỗi điểm rẽ thành hai nhánh T và G. Ta được
+\[\Omega=\{\text{TTT};\ \text{TTG};\ \text{TGT};\ \text{TGG};\ \text{GTT};\ \text{GTG};\ \text{GGT};\ \text{GGG}\},\quad n(\Omega)=8.\]
+\item Gọi $E$ là biến cố: “Gia đình đó có một con trai và hai con gái”. Ta có $E=\{\text{TGG};\ \text{GTG};\ \text{GGT}\}$, $n(E)=3$. Vậy $P(E)=\dfrac{3}{8}$.
+\end{enumerate}
+}
+\end{lt}
+
+\subsubsection{Xác suất của biến cố đối}
+\begin{hoatdong}{Hoạt động 3 trang 85}
+Cho $E$ là một biến cố và $\Omega$ là không gian mẫu. Tính $n(\overline{E})$ theo $n(\Omega)$ và $n(E)$.
+\par
+\loigiai{Vì $\overline{E}=\mathrm{C}_{\Omega}E$ gồm các phần tử của $\Omega$ không thuộc $E$ nên $n(\overline{E})=n(\Omega)-n(E)$.}
+\end{hoatdong}
+\begin{itemize}
+\item Ta có công thức sau đây liên hệ giữa xác suất của một biến cố với xác suất của biến cố đối.
+\end{itemize}
+\begin{dl}
+Cho $E$ là một biến cố. Xác suất của biến cố $\overline{E}$ liên hệ với xác suất của $E$ bởi công thức sau:
+\[P(\overline{E})=1-P(E).\]
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 85).} Chọn ngẫu nhiên hai số từ tập $\{1;\ 2;\ \ldots;\ 9\}$. Gọi $H$ là biến cố: “Trong hai số được chọn có ít nhất một số chẵn”.
+\begin{enumerate}[a)]
+\item Mô tả không gian mẫu.
+\item Biến cố $\overline{H}$ là tập con nào của không gian mẫu?
+\item Tính $P(\overline{H})$ và $P(H)$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Không gian mẫu là tập tất cả các tập con có 2 phần tử của tập $\{1;\ 2;\ \ldots;\ 8;\ 9\}$.
+\item Biến cố $\overline{H}$: “Cả hai số được chọn đều là số lẻ”. Khi đó $\overline{H}$ là tập tất cả các tập con có 2 phần tử của tập số lẻ $\{1;\ 3;\ 5;\ 7;\ 9\}$.
+\item Ta có $n(\Omega)=C_9^2=36$, $n(\overline{H})=C_5^2=10$. Vậy $P(\overline{H})=\dfrac{10}{36}=\dfrac{5}{18}$.
+
+Từ đó $P(H)=1-P(\overline{H})=1-\dfrac{5}{18}=\dfrac{13}{18}$.
+\end{enumerate}
+\end{vidumau}
+\begin{chuy}
+Chú ý. Trong một số bài toán, nếu tính trực tiếp xác suất của biến cố gặp khó khăn, ta có thể tính gián tiếp bằng cách tính xác suất của biến cố đối của nó.
+\end{chuy}
+\begin{lt}
+\textit{Luyện tập 4 (trang 86).} Có ba hộp $A$, $B$, $C$. Hộp $A$ có chứa ba thẻ mang số 1, số 2 và số 3. Hộp $B$ chứa hai thẻ mang số 2 và số 3. Hộp $C$ chứa hai thẻ mang số 1 và số 2. Từ mỗi hộp ta rút ra ngẫu nhiên một thẻ.
+\begin{enumerate}[a)]
+\item Vẽ sơ đồ hình cây để mô tả các phần tử của không gian mẫu.
+\item Gọi $M$ là biến cố: “Trong ba thẻ rút ra có ít nhất một thẻ số 1”. Biến cố $\overline{M}$ là tập con nào của không gian mẫu?
+\item Tính $P(M)$ và $P(\overline{M})$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Ghi kết quả là dãy ba số lần lượt rút từ hộp $A$, $B$, $C$. Sơ đồ hình cây: từ gốc kẻ ba nhánh 1, 2, 3 (hộp $A$); từ mỗi nhánh kẻ hai nhánh 2, 3 (hộp $B$); từ mỗi nhánh đó kẻ hai nhánh 1, 2 (hộp $C$). Ta được
+\[\Omega=\{121;\ 122;\ 131;\ 132;\ 221;\ 222;\ 231;\ 232;\ 321;\ 322;\ 331;\ 332\},\quad n(\Omega)=12.\]
+\item $\overline{M}$: “Trong ba thẻ rút ra không có thẻ số 1”. Ta có $\overline{M}=\{222;\ 232;\ 322;\ 332\}$.
+\item $P(\overline{M})=\dfrac{4}{12}=\dfrac{1}{3}$; $P(M)=1-P(\overline{M})=1-\dfrac{1}{3}=\dfrac{2}{3}$.
+\end{enumerate}
+}
+\end{lt}
+\begin{hoatdong}{Vận dụng trang 86}
+Giải bài toán trong \textit{tình huống mở đầu}.
+
+\textit{Hướng dẫn.} Vì $\Omega$ là tập tất cả các tập con có 6 phần tử của tập $\{1;\ 2;\ \ldots;\ 44;\ 45\}$ nên
+\[n(\Omega)=C_{45}^6.\]
+Gọi $F$ là biến cố: “Bạn An trúng giải độc đắc”. $F$ là tập hợp có duy nhất một phần tử là tập $\{5;\ 13;\ 20;\ 31;\ 32;\ 35\}$. Vậy $n(F)=1$. Từ đó tính được $P(F)$.
+
+Gọi $G$ là biến cố: “Bạn An trúng giải nhất”. $G$ là tập hợp tất cả các tập con gồm sáu phần tử của tập $\{1;\ 2;\ 3;\ \ldots;\ 45\}$ có tính chất:
+\begin{enumerate}[a)]
+\item Năm phần tử của $G$ thuộc tập $\{5;\ 13;\ 20;\ 31;\ 32;\ 35\}$.
+\item Một phần tử còn lại của $G$ không thuộc tập $\{5;\ 13;\ 20;\ 31;\ 32;\ 35\}$.
+\end{enumerate}
+Mỗi phần tử của $G$ được hình thành từ hai công đoạn.
+
+\textit{Công đoạn 1.} Chọn năm phần tử trong tập $\{5;\ 13;\ 20;\ 31;\ 32;\ 35\}$, có $C_6^5=6$ (cách chọn).
+
+\textit{Công đoạn 2.} Chọn một phần tử còn lại trong 39 phần tử không thuộc tập $\{5;\ 13;\ 20;\ 31;\ 32;\ 35\}$, có $C_{39}^1=39$ (cách chọn).
+
+Theo quy tắc nhân, tập $G$ có $6\cdot 39=234$ (phần tử). Vậy $n(G)=234$. Từ đó tính được $P(G)$.
+\par
+\loigiai{Ta có $n(\Omega)=C_{45}^6=8\,145\,060$.
+
+Xác suất bạn An trúng giải độc đắc là $P(F)=\dfrac{1}{8\,145\,060}\approx 1{,}23\cdot 10^{-7}$.
+
+Xác suất bạn An trúng giải nhất là $P(G)=\dfrac{234}{8\,145\,060}=\dfrac{39}{1\,357\,510}\approx 2{,}87\cdot 10^{-5}$.}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
+
 \subsubsection{Xác suất của biến cố}
 \begin{kienthuc}
 	Giả sử một phép thử có không gian mẫu $\Omega$ gồm hữu hạn các kết quả có cùng khả năng xảy ra và $A$ là một biến cố.\\
@@ -21,6 +205,7 @@
 		\item Xác suất của mỗi biến cố đo lường khả năng xảy ra của biến cố đó. Biến cố có khả năng xảy ra càng cao thì xác suất của nó càng gần $1$.
 	\end{itemize}	
 \end{chuy}
+
 \subsubsection{Tính xác suất bằng sơ đồ hình cây}
 \begin{kienthuc}
 	Ta có thể sử dụng sơ đồ hình cây dể liệt kê các kết quả của một thí nghiệm, từ đó tính được xác suất của các biến cố theo yêu cầu đề bài.
@@ -77,6 +262,7 @@
 		\end{center}
 	\end{itemize}
 \end{chuy}
+
 \subsubsection{Biến cố đối}
 \begin{kienthuc}
 	Cho $A$ là một biến cố. Khi đó biến cố “Không xảy ra $A$”, kí hiệu là $\overline{A}$, được gọi là biến cố đối của $A$.
@@ -87,6 +273,7 @@
 \begin{kienthuc}
 	Nếu một biến cố có xác suất rất bé thì trong một phép thử, biến cố đó sẽ không xảy ra.
 \end{kienthuc}
+
 \subsubsection{Các dạng toán}
 
 \begin{dang}{Bài toán xác suất liên quan đến gieo đồng xu, gieo xúc xắc}
@@ -498,6 +685,20 @@ Số lẻ có bốn chữ số đôi một khác nhau có dạng $\overline{abcd
 		Do đó tập các kết quả thuận lợi cho biến cố $X$ là $2+24=26$.\\
 		Vậy xác suất cần tính là $\mathrm{P}(X)=\dfrac{26}{144}\approx 0{,}18$.
 \end{vidumau}
+
+\begin{emcobiet}
+Năm 1652, nhà toán học Pascal nhận được một bức thư từ một nhà quý tộc nhờ ông giải đáp câu hỏi sau:
+
+“Khi tham gia một trò chơi, người chơi được chọn một trong ba phương án sau:
+\begin{itemize}
+\item Phương án 1: Được gieo con xúc xắc cân đối liên tiếp 6 lần. Người chơi thắng nếu có ít nhất một lần xuất hiện mặt 6 chấm.
+\item Phương án 2: Được gieo con xúc xắc cân đối liên tiếp 12 lần. Người chơi thắng nếu có ít nhất hai lần xuất hiện mặt 6 chấm.
+\item Phương án 3: Được gieo con xúc xắc cân đối liên tiếp 18 lần. Người chơi thắng nếu có ít nhất ba lần xuất hiện mặt 6 chấm.
+\end{itemize}
+Người chơi nên chọn phương án nào?”
+
+Pascal đã tính ra xác suất thắng của Phương án 1 là $0{,}665$; của Phương án 2 là $0{,}619$ và của Phương án 3 là $0{,}597$. Do đó, ông khuyên nhà quý tộc nên chọn Phương án 1.
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}
