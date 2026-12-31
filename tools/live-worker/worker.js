@@ -20,7 +20,7 @@ export default {
     if(/^\/battle\/admin\/(list|open)$/.test(u.pathname)&&req.method==="POST")return battleReply(await battleAdminFetch(req,env));
     if(u.pathname==="/battle/history"&&req.method==="POST")return battleReply(await readHistory(req,env));
     if(u.pathname==="/battle/new"&&req.method==="POST"){
-      const raw=await req.text();if(raw.length>200000)return J({error:"Dữ liệu quá lớn."},413,cors);
+      const raw=await req.text();if(raw.length>2000000)return J({error:"Dữ liệu quá lớn."},413,cors);
       for(let i=0;i<5;i++){
         const code=rnd(6,ABC), stub=env.ROOM.get(env.ROOM.idFromName("battle:"+code));
         const res=await stub.fetch("https://internal/battle/"+code+"/create",{method:"POST",headers:{"Content-Type":"application/json"},body:raw});

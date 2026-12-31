@@ -366,6 +366,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["263", "31/12/2026", ["Đấu trường: ADMIN chọn 2–20 thành viên mỗi đội, 30–120 giây/câu, mốc về đích tự động; bộ lọc trắc nghiệm/đúng sai/trả lời ngắn và mức độ từ ngân hàng, báo đủ câu trước khi tạo phòng."]],
     ["262", "31/12/2026", ["Đấu trường: thêm sút luân lưu 5 vs 5, 5 lượt mỗi đội, mọi cầu thủ làm bài, giữ kín người tính bàn đến kết thúc; ADMIN đặt tên, mở lại báo cáo trận."]],
     ["259", "30/12/2026", ["Hình trên trang lý thuyết hiện lại đúng cỡ: AI hay đổi cỡ hình kiểu 4,1 cm thành dạng số liệu làm web bỏ qua cỡ, nay web đọc được cả hai. Khi dán, Gộp hay Thay mục, cỡ hình tự sửa lại và lấy theo bản cũ của trang."]],
     ["258", "30/12/2026", ["Công thức viết trong cặp ngoặc tròn có hai dấu gạch chéo (kiểu chép từ NotebookLM, ChatGPT, ví dụ F = BIL sin α) nay hiện đúng thành công thức. Khi dán vào trình soạn hoặc bấm Gộp, các công thức này tự đổi về dạng $ … $; công thức hiển thị đổi về dạng ngoặc vuông chuẩn. Dấu xuống dòng trong bảng không bị đụng."]],
