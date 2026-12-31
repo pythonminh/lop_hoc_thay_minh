@@ -23,32 +23,41 @@ export function correct(q,v){
   return a!==null&&b!==null?Math.abs(a-b)<=Math.max(1e-9,Math.abs(a)*1e-6):String(q.a).trim().toLowerCase()===v.trim().toLowerCase();
 }
 export function newBattle(body, now=Date.now()){
-  const {size,minutes,f,questions,goal,mode}=body||{};
+  const {size,minutes,f,questions,goal,mode,autoTime,questionSeconds}=body||{};
+  const modern=autoTime===true, questionMs=modern?questionSeconds*1000:QUESTION_MS;
   const penalty=mode==="penalty";
   if(mode!=null&&mode!=="penalty"&&mode!=="race")throw fail("Chế độ không hợp lệ.");
-  if(penalty&&(size!==5||minutes!==10||goal!=null||!Array.isArray(questions)||questions.length<50))throw fail("Luân lưu cần đúng 5 vs 5 và ít nhất 50 câu khác nhau.");
-  if(!integer(size,1,5)||!integer(minutes,1,10)||!(/^[0-9a-f]{6,12}$/).test(f||""))throw fail("Thiết lập trận không hợp lệ.");
+  if(!modern&&penalty&&(size!==5||minutes!==10||goal!=null||!Array.isArray(questions)||questions.length<50))throw fail("Luân lưu cần đúng 5 vs 5 và ít nhất 50 câu khác nhau.");
+  if(!integer(size,modern?2:1,modern?20:5)||(!modern&&!integer(minutes,1,10))||(modern&&![30,60,90,120].includes(questionSeconds))||!(/^[0-9a-f]{6,12}$/).test(f||""))throw fail("Thiết lập trận không hợp lệ.");
+  if(modern&&penalty&&(goal!=null||!Array.isArray(questions)||questions.length!==2*size*size))throw fail("Luân lưu cần đúng "+(2*size*size)+" câu riêng cho "+size+" lượt mỗi đội.");
+  if(modern&&!penalty&&goal==null)throw fail("Cần chọn mốc về đích.");
   if(!Array.isArray(questions)||questions.length<2*size||questions.length>1000)throw fail("Ngân hàng câu hỏi chưa đủ cho cả hai đội.");
   if(goal!=null&&!integer(goal,1,Math.min(50,Math.floor(questions.length/2))))throw fail("Mốc về đích chưa hợp lệ với số câu của ngân hàng.");
+  const filters=modern?body.filters:null;
+  if(modern&&(!filters||!Array.isArray(filters.types)||!filters.types.length||filters.types.some(t=>!["TN","DS","TLN"].includes(t))||!Array.isArray(filters.levels)||!filters.levels.length||filters.levels.some(l=>!["NB","TH","VD","VDC",""].includes(l))))throw fail("Bộ lọc câu hỏi không hợp lệ.");
   const seen=new Set(), pool=[];let promptBytes=0;
   for(const q of questions){
     if(!q||!integer(q.id,1,20000)||seen.has(q.id)||!["TN","DS","TLN"].includes(q.type)||!validAnswer(q,q.a))throw fail("Danh sách câu hỏi hoặc đáp án không hợp lệ.");
+    const level=["NB","TH","VD","VDC"].includes(q.level)?q.level:"";
+    if(modern&&(!filters.types.includes(q.type)||!filters.levels.includes(level)))throw fail("Có câu ngoài bộ lọc đã chọn.");
+    if(modern&&penalty&&!q.prompt)throw fail("Thiếu nội dung câu hỏi luân lưu.");
     let prompt=null;
     if(penalty&&q.prompt){
       const d=q.prompt;
       if(typeof d.stem!=="string"||!d.stem.trim()||!Array.isArray(d.options)||d.options.some(o=>typeof o!=="string")||(q.type!=="TLN"&&d.options.length!==4))throw fail("Nội dung câu hỏi luân lưu không hợp lệ.");
-      prompt={stem:d.stem,options:d.options,clSrc:typeof d.clSrc==="string"?d.clSrc:"",level:["NB","TH","VD","VDC"].includes(d.level)?d.level:""};
+      prompt={stem:d.stem,options:d.options,clSrc:typeof d.clSrc==="string"?d.clSrc:"",level:modern?level:["NB","TH","VD","VDC"].includes(d.level)?d.level:""};
       promptBytes+=new TextEncoder().encode(JSON.stringify(prompt)).length;
-      if(promptBytes>80000)throw fail("50 câu có nội dung quá lớn để lưu báo cáo. Chọn ngân hàng khác.");
+      if(promptBytes>(modern?1500000:80000))throw fail("Nội dung câu hỏi quá lớn để lưu báo cáo. Chọn ít người hơn hoặc ngân hàng khác.");
     }
-    seen.add(q.id); pool.push({id:q.id,type:q.type,a:q.a,...(prompt?{prompt}:{})});
+    seen.add(q.id); pool.push({id:q.id,type:q.type,a:q.a,...(modern?{level}:{}),...(prompt?{prompt}:{})});
   }
-  return {matchId:secret(),host:secret(),title:txt(body.title,160)||"Đấu trường đồng đội",matchName:txt(body.matchName,100),f,size,minutes,created:now,status:"lobby",start:0,end:0,players:{},next:0,...(goal!=null?{goal,questionMs:QUESTION_MS,lastScorer:null,teamRun:0}:{}),streakEvents:[[],[]],pool:shuffled(pool),...(penalty?{mode:"penalty",shoot:{turn:0,phase:"lobby",deadline:0,score:[0,0],rounds:[]}}:{})};
+  return {matchId:secret(),host:secret(),title:txt(body.title,160)||"Đấu trường đồng đội",matchName:txt(body.matchName,100),f,size,minutes:modern?null:minutes,...(modern?{autoTime:true,questionMs,filters:{types:[...new Set(filters.types)],levels:[...new Set(filters.levels)]}}:{}),created:now,status:"lobby",start:0,end:0,players:{},next:0,...(goal!=null?{goal,questionMs,lastScorer:null,teamRun:0}:{}),streakEvents:[[],[]],pool:shuffled(pool),...(penalty?{mode:"penalty",shoot:{turn:0,phase:"lobby",deadline:0,score:[0,0],rounds:[]}}:{})};
 }
 const list = st=>Object.values(st.players);
 const byToken = (st,t)=>SECRET.test(t||"")?list(st).find(p=>p.token===t):undefined;
 const hostOK = (st,t)=>SECRET.test(t||"")&&t===st.host;
 const teamScore=(st,t)=>list(st).filter(p=>p.team===t).reduce((n,p)=>n+p.correct,0);
+const expiry=st=>st.autoTime&&st.finishedAt?Math.max(st.created,st.finishedAt)+LIFE:st.created+LIFE;
 const finish=(st,at,reason)=>{st.status="finished";st.finishedAt=at;st.finishReason=reason;};
 const wrongAnswer=(p,at)=>{
   p.streak=0;p.wrong++;p.errors=(p.errors||0)+1;
@@ -64,14 +73,15 @@ const assign=(st,p,now)=>{
   if(Array.isArray(st.next)){if(st.next[p.team]<st.pool.length)p.q=st.pool[st.next[p.team]++].id;}else if(st.next<st.pool.length)p.q=st.pool[st.next++].id;
   if(p.q!==null&&st.questionMs)p.qDeadline=now+st.questionMs;
 };
-// Luân lưu: 5 lượt mỗi đội, mọi cầu thủ giải đồng thời; chỉ một người bí mật tính bàn.
-const SHOOT_PAUSE=3000,SHOOT_TURNS=10;
+// Luân lưu: mỗi thành viên một lượt tính bàn bí mật; cả đội giải đồng thời.
+const SHOOT_PAUSE=3000;
+const shootTurns=st=>2*st.size, shootMs=st=>st.questionMs||QUESTION_MS;
 const shootTeam=st=>(st.shoot.starter+st.shoot.turn)%2;
 function shootStart(st,now){
   const sh=st.shoot;
   sh.starter=crypto.getRandomValues(new Uint8Array(1))[0]%2;
   sh.order=[0,1].map(t=>shuffled(list(st).filter(p=>p.team===t).map(p=>p.id)));
-  st.end=now+SHOOT_TURNS*(QUESTION_MS+SHOOT_PAUSE);
+  st.end=now+shootTurns(st)*(shootMs(st)+SHOOT_PAUSE);
   shootBegin(st,now);
 }
 function shootBegin(st,at){
@@ -80,10 +90,10 @@ function shootBegin(st,at){
   for(const p of list(st)){
     p.q=null;p.qDeadline=0;
     if(p.team!==team)continue;
-    const q=st.pool[st.next++];p.q=q.id;p.qDeadline=at+QUESTION_MS;
+    const q=st.pool[st.next++];p.q=q.id;p.qDeadline=at+shootMs(st);
     round.shots.push({player:p.id,q:q.id,value:null,ok:null,timeout:false});
   }
-  sh.rounds.push(round);sh.phase="answer";sh.deadline=at+QUESTION_MS;
+  sh.rounds.push(round);sh.phase="answer";sh.deadline=at+shootMs(st);
 }
 function shootResolve(st,at){
   const sh=st.shoot,r=sh.rounds.at(-1);
@@ -95,7 +105,7 @@ function shootResolve(st,at){
   }
   r.goal=r.shots.find(a=>a.player===r.chosen).ok;
   if(r.goal)sh.score[r.team]++;
-  if(sh.turn===SHOOT_TURNS-1){sh.phase="finished";sh.deadline=0;finish(st,at,"penalty");return;}
+  if(sh.turn===shootTurns(st)-1){sh.phase="finished";sh.deadline=0;finish(st,at,"penalty");return;}
   sh.phase="break";sh.deadline=at+SHOOT_PAUSE;
 }
 function shootRefresh(st,now){
@@ -131,7 +141,7 @@ function shootSnapshot(st,token,host,now){
     shots:x.shots.map(a=>{const q=st.pool.find(q=>q.id===a.q);return {player:a.player,q:a.q,type:q.type,value:a.value,answer:q.a,ok:a.ok,timeout:a.timeout,...(q.prompt?{prompt:q.prompt}:{})};})
   })):undefined;
   return {title:st.title,matchName:st.matchName||"",f:st.f,size:st.size,minutes:st.minutes,status:st.status,start:st.start,end:st.end,now,total:st.pool.length,uniqueQuestions:true,
-    host:isHost,mode:"penalty",questionMs:QUESTION_MS,score:[...sh.score],players,streakEvents:[],finishReason:st.finishReason||null,
+    host:isHost,mode:"penalty",questionMs:shootMs(st),autoTime:!!st.autoTime,filters:st.filters,score:[...sh.score],players,streakEvents:[],finishReason:st.finishReason||null,
     shoot:{turn:st.status==="lobby"?0:sh.turn+1,phase:sh.phase,team:r?.team??null,deadline:sh.deadline,rounds,submitted:active?r.shots.filter(a=>a.ok!==null).length:0,...(review?{review}:{})},
     me:p?{...(done?publicPlayer(p,now):{id:p.id,name:p.name,team:p.team,ready:p.ready}),q:active?p.q:null,qDeadline:active?p.qDeadline:0,...(active&&p.q!=null?{qType:st.pool.find(q=>q.id===p.q)?.type,prompt:st.pool.find(q=>q.id===p.q)?.prompt}:{}),submitted:active&&submitted(p.id),historyEligible:!!p.vipId,historySaved:!!st.historySaved}:null};
 }
@@ -142,27 +152,27 @@ export function refresh(st,now){
   // A match ending before the individual deadline does not penalize an unfinished question.
   if(st.questionMs){
     for(const p of list(st)){
-      if(p.q!==null&&p.qDeadline>0&&p.qDeadline<=now&&p.qDeadline<st.end)expireQuestion(p,p.qDeadline);
+      if(p.q!==null&&p.qDeadline>0&&p.qDeadline<=now&&(st.autoTime||p.qDeadline<st.end))expireQuestion(p,p.qDeadline);
     }
-    if(teamScore(st,0)>=st.goal||teamScore(st,1)>=st.goal){finish(st,Math.min(now,st.end),"goal");return;}
+    if(teamScore(st,0)>=st.goal||teamScore(st,1)>=st.goal){finish(st,st.autoTime?now:Math.min(now,st.end),"goal");return;}
   }
-  if(now>=st.end){finish(st,st.end,"time");return;}
+  if(!st.autoTime&&now>=st.end){finish(st,st.end,"time");return;}
   for(const p of list(st))assign(st,p,now);
   if((Array.isArray(st.next)?st.next.every(n=>n>=st.pool.length):st.next>=st.pool.length)&&list(st).every(p=>p.q===null)){
     finish(st,now,"pool");
   }
 }
 export function nextBattleAlarm(st,now){
-  if(st.status==="finished")return st.historySaved?(st.adminManaged?null:st.created+LIFE):now+30000;
+  if(st.status==="finished")return st.historySaved?(st.adminManaged?null:expiry(st)):now+30000;
   if(st.status!=="playing")return st.created+LIFE;
   if(st.mode==="penalty")return st.shoot.deadline;
   if(!st.questionMs)return st.end;
-  const due=[st.end];
+  const due=st.autoTime?[]:[st.end];
   for(const p of list(st)){
     if(p.q!==null&&p.qDeadline>now)due.push(p.qDeadline);
     if(p.q===null&&p.penaltyUntil>now)due.push(p.penaltyUntil);
   }
-  return Math.min(...due);
+  return due.length?Math.min(...due):now+1000;
 }
 async function scheduleBattle(ctx,st,now){
   const at=nextBattleAlarm(st,now);
@@ -178,7 +188,7 @@ export function snapshot(st,token,host,now){
   if(st.mode==="penalty")return shootSnapshot(st,token,host,now);
   const p=byToken(st,token), players=list(st).map(p=>publicPlayer(p,now));
   return {title:st.title,matchName:st.matchName||"",f:st.f,size:st.size,minutes:st.minutes,status:st.status,start:st.start,end:st.end,now,total:st.pool.length,uniqueQuestions:!Array.isArray(st.next),
-    host:hostOK(st,host),players,streakEvents:streakFeed(st,p),...(st.questionMs?{goal:st.goal,questionMs:st.questionMs,finishReason:st.finishReason||null,teamRun:st.teamRun||0,lastScorer:st.lastScorer,opponentEvents:p?(st.streakEvents?.[1-p.team]||[]).filter(e=>e.streak>=2):[]}:{}),score:[0,1].map(t=>players.filter(p=>p.team===t).reduce((s,p)=>s+p.correct,0)),
+    host:hostOK(st,host),autoTime:!!st.autoTime,filters:st.filters,players,streakEvents:streakFeed(st,p),...(st.questionMs?{goal:st.goal,questionMs:st.questionMs,finishReason:st.finishReason||null,teamRun:st.teamRun||0,lastScorer:st.lastScorer,opponentEvents:p?(st.streakEvents?.[1-p.team]||[]).filter(e=>e.streak>=2):[]}:{}),score:[0,1].map(t=>players.filter(p=>p.team===t).reduce((s,p)=>s+p.correct,0)),
     me:p?{...publicPlayer(p,now),q:p.q,qDeadline:st.questionMs&&p.q!==null?p.qDeadline||0:0,errors:p.errors,streak:p.streak||0,last:p.last||null,historyEligible:!!p.vipId,historySaved:!!st.historySaved}:null};
 }
 export function action(st,op,b,now=Date.now(),identity=null){
@@ -205,7 +215,7 @@ export function action(st,op,b,now=Date.now(),identity=null){
   }else if(op==="start"){
     if(!host)throw fail("Chỉ chủ phòng được bắt đầu.",403);
     if(st.status!=="lobby"||[0,1].some(t=>list(st).filter(p=>p.team===t&&p.ready).length!==st.size))throw fail("Hai đội phải đủ thành viên và đều sẵn sàng.",409);
-    st.status="playing";st.start=now;st.end=now+st.minutes*60000;
+    st.status="playing";st.start=now;st.end=st.autoTime?0:now+st.minutes*60000;
     if(st.mode==="penalty")shootStart(st,now);else refresh(st,now);
   }else if(op==="answer"){
     if(!p)throw fail("Em chưa tham gia phòng.",403);
@@ -274,7 +284,7 @@ const indexStub=env=>env.ROOM.get(env.ROOM.idFromName("battle-admin-index"));
 async function writeAdminIndex(env,st){
   if(!st.adminManaged||!st.roomCode)return;
   const score=st.mode==="penalty"?st.shoot.score:[0,1].map(t=>teamScore(st,t));
-  const r=await indexStub(env).fetch("https://internal/battle-admin/write",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:st.roomCode,created:st.created,matchName:st.matchName||st.title,title:st.title,mode:st.mode||"race",status:st.status,score,finishedAt:st.finishedAt||0})});
+  const r=await indexStub(env).fetch("https://internal/battle-admin/write",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:st.roomCode,created:st.created,matchName:st.matchName||st.title,title:st.title,mode:st.mode||"race",size:st.size,questionMs:st.questionMs||QUESTION_MS,goal:st.goal||null,filters:st.filters,status:st.status,score,finishedAt:st.finishedAt||0})});
   if(!r.ok)throw Error("Không lưu được danh sách trận ADMIN.");
 }
 export async function battleAdminIndex(ctx,req){
@@ -303,6 +313,39 @@ export async function battleAdminFetch(req,env){
     return json({error:"Không có địa chỉ này."},404);
   }catch(e){return json({error:e.status?e.message:"Không kết nối được quản lý trận."},e.status||503);}
 }
+// Modern rooms keep the immutable question bank separately, so 800 prompts do not
+// exceed Durable Object's per-value limit or get rewritten on each poll.
+const chunks=(value,prefix)=>{
+  const raw=JSON.stringify(value), out={};
+  for(let i=0,n=0;i<raw.length;n++){
+    let end=Math.min(raw.length,i+24000);
+    if(end<raw.length&&/[\uD800-\uDBFF]/.test(raw[end-1]))end--;
+    out[prefix+n]=raw.slice(i,end);i=end;
+  }
+  return out;
+};
+async function readChunks(ctx,keys){
+  const values=await ctx.storage.get(keys);
+  return JSON.parse(keys.map(k=>{if(!values.has(k))throw Error("Thiếu dữ liệu trận");return values.get(k);}).join(""));
+}
+async function loadBattle(ctx){
+  let st=await ctx.storage.get("battle");
+  if(st?.stateParts)st=await readChunks(ctx,st.stateParts);
+  if(st?.poolParts)st.pool=await readChunks(ctx,st.poolParts);
+  return st;
+}
+async function saveBattle(ctx,st){
+  if(!st.autoTime){await ctx.storage.put("battle",st);return;}
+  if(!st.poolParts){
+    const parts=chunks(st.pool,"battle-pool:");
+    st.poolParts=Object.keys(parts);
+    await ctx.storage.put(parts);
+  }
+  const {pool,...meta}=st;
+  const parts=chunks(meta,"battle-state:");
+  if(Object.keys(parts).length===1){await ctx.storage.put("battle",meta);return;}
+  await ctx.storage.put({...parts,battle:{stateParts:Object.keys(parts)}});
+}
 async function recordHistory(ctx,env,st){
   if(st.status!=="finished"||st.historySaved)return;
   if(st.adminManaged)await writeAdminIndex(env,st);
@@ -312,17 +355,17 @@ async function recordHistory(ctx,env,st){
     const r=await historyStub(env,p.vipId).fetch("https://internal/battle-history/write",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({matchId:st.matchId,title:st.mode==="penalty"?"⚽ Luân lưu · "+st.title:st.title,result,correct:p.correct,wrong:p.wrong,at:st.finishedAt})});
     if(!r.ok)throw Error("Không lưu được lịch sử.");
   }));
-  await ctx.blockConcurrencyWhile(async()=>{const cur=await ctx.storage.get("battle");if(cur&&cur.matchId===st.matchId){cur.historySaved=true;await ctx.storage.put("battle",cur);if(cur.adminManaged)await scheduleBattle(ctx,cur,Date.now());}});
+  await ctx.blockConcurrencyWhile(async()=>{const cur=await loadBattle(ctx);if(cur&&cur.matchId===st.matchId){cur.historySaved=true;await saveBattle(ctx,cur);if(cur.adminManaged)await scheduleBattle(ctx,cur,Date.now());}});
 }
 export async function battleAlarm(ctx,env){
   let completed=null;
   const found=await ctx.blockConcurrencyWhile(async()=>{
-    const st=await ctx.storage.get("battle");
+    const st=await loadBattle(ctx);
     if(!st)return false;
     const now=Date.now();
     refresh(st,now);
-    if(now>=st.created+LIFE&&!(st.adminManaged&&st.status==="finished")&&(st.status!=="finished"||st.historySaved)){await ctx.storage.deleteAll();return true;}
-    await ctx.storage.put("battle",st);
+    if(now>=expiry(st)&&!(st.autoTime&&st.status==="playing")&&!(st.adminManaged&&st.status==="finished")&&(st.status!=="finished"||st.historySaved)){await ctx.storage.deleteAll();return true;}
+    await saveBattle(ctx,st);
     if(st.status==="finished"&&!st.historySaved)completed=st;
     await scheduleBattle(ctx,st,now);
     return true;
@@ -337,7 +380,7 @@ export async function battleFetch(ctx,env,req){
     const url=new URL(req.url);
     const m=/^\/battle\/([A-Z0-9]{6})\/(create|state|join|leave|ready|start|answer|admin-open)$/.exec(url.pathname);
     if(!m||!ID.test(m[1])||req.method!=="POST")return json({error:"Không có địa chỉ này."},404);
-    const raw=await req.text(); if(raw.length>200000)return json({error:"Dữ liệu quá lớn."},413);
+    const raw=await req.text(); if(raw.length>(m[2]==="create"?2000000:200000))return json({error:"Dữ liệu quá lớn."},413);
     let b;try{b=JSON.parse(raw);}catch{return json({error:"Dữ liệu không hợp lệ."},400);}
     if(!b||typeof b!=="object"||Array.isArray(b))return json({error:"Dữ liệu không hợp lệ."},400);
     const identity=m[2]==="join"&&b.vip?await vipIdentity(b,env):null;
@@ -345,27 +388,28 @@ export async function battleFetch(ctx,env,req){
     let completed=null;
     const response=await ctx.blockConcurrencyWhile(async()=>{
       try{
-        const st=await ctx.storage.get("battle");
+        const st=await loadBattle(ctx);
         if(m[2]==="create"){
           if(st)return json({error:"Mã phòng đã tồn tại."},409);
           const next=newBattle(b);if(adminManaged){next.adminManaged=true;next.roomCode=m[1];await writeAdminIndex(env,next);}
-          await ctx.storage.put("battle",next);await ctx.storage.setAlarm(Date.now()+LIFE);
+          await saveBattle(ctx,next);await ctx.storage.setAlarm(Date.now()+LIFE);
           return json({code:m[1],host:next.host,state:snapshot(next,null,next.host,Date.now())});
         }
         if(!st)return json({error:"Không tìm thấy phòng hoặc phòng đã hết hạn."},404);
         const now=Date.now();
         if(m[2]==="admin-open"){if(!st.adminManaged)return json({error:"Trận không thuộc danh sách ADMIN."},403);return json({code:m[1],host:st.host});}
         // Persist expiration even if a late/replayed answer is rejected.
+        const before=m[2]==="state"&&st.autoTime?JSON.stringify({...st,pool:undefined}):null;
         let result;
         try{result=action(st,m[2],b,now,identity);}
         catch(e){
           if(!e.status)throw e;
-          await ctx.storage.put("battle",st);
+          await saveBattle(ctx,st);
           await scheduleBattle(ctx,st,now);
           if(st.status==="finished"&&!st.historySaved)completed=st;
           return json({error:e.message,state:snapshot(st,b.player,b.host,now)},e.status);
         }
-        await ctx.storage.put("battle",st);
+        if(before===null||before!==JSON.stringify({...st,pool:undefined}))await saveBattle(ctx,st);
         await scheduleBattle(ctx,st,now);
         if(m[2]==="start"&&st.adminManaged)ctx.waitUntil(writeAdminIndex(env,st).catch(()=>{}));
         if(st.status==="finished"&&!st.historySaved)completed=st;

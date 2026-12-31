@@ -59,3 +59,16 @@
 .bd-bank b,.bd-bank small{display:block;min-width:0;flex:1 1 100%}.bd-bank span{font-size:.8rem;font-weight:750}
 .bd-admin-row>div{min-width:0;flex:1}.bd-admin-row small{display:block;margin-top:4px}
 .bd-form label.bd-admin-archive{display:flex;align-items:center;gap:8px}.bd-form .bd-admin-archive input{width:20px;min-height:20px;accent-color:#1c67ba}
+
+/* Flexible match settings: counts and eligibility remain visible on narrow screens. */
+.bd-setting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bd-filter{min-width:0;border:1px solid #a2b3c9;border-radius:12px;padding:12px;margin:0}
+.bd-filter legend{font-weight:750;padding:0 6px}
+.bd-filter-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.bd-form .bd-choice{display:flex;align-items:center;gap:8px;border:1px solid #a2b3c9;border-radius:9px;padding:8px;min-height:42px;cursor:pointer}
+.bd-form .bd-choice:has(:checked){border-color:#397bc4;background:#387bb013}
+.bd-form .bd-choice input{width:20px;min-height:20px;height:20px;flex:0 0 20px;accent-color:#1c67ba}
+.bd-choice small{font-weight:500;opacity:.8}
+.bd-config-summary{display:grid;gap:5px;padding:12px;border:1px solid #7aa6d3;border-radius:10px;background:#e8f4ff;color:#17395f}
+.bd-config-summary.bd-insufficient{border-color:#d3a257;background:#fff1d6;color:#754306}
+@media(max-width:420px){.bd-setting-grid{grid-template-columns:1fr}.bd-form{gap:10px}}
