@@ -30,7 +30,7 @@ export function newBattle(body, now=Date.now()){
     if(!q||!integer(q.id,1,20000)||seen.has(q.id)||!["TN","DS","TLN"].includes(q.type)||!validAnswer(q,q.a))throw fail("Danh sách câu hỏi hoặc đáp án không hợp lệ.");
     seen.add(q.id); pool.push({id:q.id,type:q.type,a:q.a});
   }
-  return {matchId:secret(),host:secret(),title:txt(body.title,160)||"Đấu trường đồng đội",f,size,minutes,created:now,status:"lobby",start:0,end:0,players:{},next:[0,0],pool:shuffled(pool)};
+  return {matchId:secret(),host:secret(),title:txt(body.title,160)||"Đấu trường đồng đội",f,size,minutes,created:now,status:"lobby",start:0,end:0,players:{},next:[0,0],streakEvents:[[],[]],pool:shuffled(pool)};
 }
 const list = st=>Object.values(st.players);
 const byToken = (st,t)=>SECRET.test(t||"")?list(st).find(p=>p.token===t):undefined;
@@ -48,12 +48,14 @@ export function refresh(st,now){
     st.status="finished";st.finishedAt=now;
   }
 }
+// Event IDs are monotonic per team (team score); only a player in that team receives its feed.
+const streakFeed=(st,p)=>p?(st.streakEvents?.[p.team]||[]):[];
 const publicPlayer = (p,now)=>({id:p.id,name:p.name,team:p.team,ready:p.ready,correct:p.correct,wrong:p.wrong,answered:p.answered,penaltyUntil:p.penaltyUntil>now?p.penaltyUntil:0});
 export function snapshot(st,token,host,now){
   const p=byToken(st,token), players=list(st).map(p=>publicPlayer(p,now));
   return {title:st.title,f:st.f,size:st.size,minutes:st.minutes,status:st.status,start:st.start,end:st.end,now,total:st.pool.length,
-    host:hostOK(st,host),players,score:[0,1].map(t=>players.filter(p=>p.team===t).reduce((s,p)=>s+p.correct,0)),
-    me:p?{...publicPlayer(p,now),q:p.q,errors:p.errors,last:p.last||null}:null};
+    host:hostOK(st,host),players,streakEvents:streakFeed(st,p),score:[0,1].map(t=>players.filter(p=>p.team===t).reduce((s,p)=>s+p.correct,0)),
+    me:p?{...publicPlayer(p,now),q:p.q,errors:p.errors,streak:p.streak||0,last:p.last||null}:null};
 }
 export function action(st,op,b,now=Date.now(),identity=null){
   refresh(st,now);
@@ -68,7 +70,7 @@ export function action(st,op,b,now=Date.now(),identity=null){
     if(list(st).some(x=>x.name.toLocaleLowerCase("vi")===name.toLocaleLowerCase("vi")))throw fail("Tên này đã có trong phòng.");
     if(list(st).filter(x=>x.team===team).length>=st.size)throw fail("Đội đã đủ người.",409);
     const id=secret().slice(0,16),token=secret();
-    st.players[id]={id,token,name,team,vipId:identity?.id||null,ready:false,correct:0,wrong:0,answered:0,errors:0,penaltyUntil:0,q:null,last:null};
+    st.players[id]={id,token,name,team,vipId:identity?.id||null,ready:false,correct:0,wrong:0,answered:0,errors:0,streak:0,penaltyUntil:0,q:null,last:null};
     issued=token;
   }else if(op==="leave"){
     if(!p||st.status!=="lobby")throw fail("Chỉ có thể rời đội trước khi bắt đầu.",409);
@@ -90,8 +92,14 @@ export function action(st,op,b,now=Date.now(),identity=null){
     if(!q||!validAnswer(q,b.value))throw fail("Hãy trả lời đầy đủ.");
     const ok=correct(q,b.value);
     p.answered++;p.q=null;p.last={q:q.id,ok};
-    if(ok)p.correct++;
-    else {p.wrong++;p.errors++;if(p.errors===3){p.errors=0;p.penaltyUntil=now+180000;}}
+    if(ok){
+      p.correct++;p.streak=(p.streak||0)+1;
+      const events=(st.streakEvents??=[[],[]])[p.team];
+      const id=list(st).filter(x=>x.team===p.team).reduce((n,x)=>n+x.correct,0);
+      events.push({id,name:p.name,streak:p.streak,at:now});
+      if(events.length>40)events.splice(0,events.length-40);
+    }
+    else {p.streak=0;p.wrong++;p.errors++;if(p.errors===3){p.errors=0;p.penaltyUntil=now+180000;}}
     refresh(st,now);
   }else if(op!=="state")throw fail("Thao tác không hợp lệ.",404);
   return {state:snapshot(st,issued||b.player,b.host,now),...(issued?{player:issued}:{})};

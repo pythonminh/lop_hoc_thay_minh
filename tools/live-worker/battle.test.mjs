@@ -38,3 +38,24 @@ const data={matchId:"a".repeat(48),title:"Từ trường",correct:4,wrong:1,at:n
 for(let i=0;i<2;i++){const r=await historyFetch(ctx,new Request("https://internal/battle-history/write",{method:"POST",body:JSON.stringify(data)}));assert(r.ok);}
 const history=await (await historyFetch(ctx,new Request("https://internal/battle-history/read"))).json();assert.equal(history.win,1);assert.equal(history.played,1);assert.equal(history.recent.length,1);
 console.log("PASS: giới hạn thời gian, phân câu, chống nộp trùng, phạt 3 lỗi, tiếp tục, kết thúc, chấm điểm và lịch sử chống trùng.");
+
+const streakState=newBattle({size:2,minutes:10,f:"e8f86d98",questions:qs},now);
+const ssTokens=[];
+for(let team=0;team<2;team++)for(let j=0;j<2;j++){
+  const r=action(streakState,"join",{name:"Streak "+team+j,team},now);
+  ssTokens.push(r.player);action(streakState,"ready",{player:r.player,ready:true},now);
+}
+action(streakState,"start",{host:streakState.host},now);
+const a=Object.values(streakState.players).find(p=>p.token===ssTokens[0]);
+for(let i=0;i<4;i++)action(streakState,"answer",{player:a.token,q:a.q,value:0},now+i+1);
+const feed=snapshot(streakState,ssTokens[1],"",now+5).streakEvents;
+assert.deepEqual(feed.map(e=>e.streak),[1,2,3,4]);
+assert.equal(feed.every(e=>e.name===a.name),true);
+assert.equal(snapshot(streakState,ssTokens[2],"",now+5).streakEvents.length,0);
+assert.equal(snapshot(streakState,null,streakState.host,now+5).streakEvents.length,0);
+action(streakState,"answer",{player:a.token,q:a.q,value:1},now+6);
+assert.equal(snapshot(streakState,a.token,"",now+6).me.streak,0);
+action(streakState,"answer",{player:a.token,q:a.q,value:0},now+7);
+assert.deepEqual(snapshot(streakState,ssTokens[1],"",now+7).streakEvents.map(e=>e.streak),[1,2,3,4,1]);
+assert.deepEqual(snapshot(streakState,ssTokens[1],"",now+7).streakEvents.map(e=>e.id),[1,2,3,4,5]);
+console.log("PASS: chuỗi đúng 1–4, thông báo riêng đội, reset khi sai, không lặp ID.");
