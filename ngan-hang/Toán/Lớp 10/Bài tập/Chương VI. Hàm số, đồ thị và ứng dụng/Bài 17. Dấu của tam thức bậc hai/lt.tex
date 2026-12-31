@@ -4,8 +4,230 @@
 % Bài: Bài 17. Dấu của tam thức bậc hai
 % Loại: Lý thuyết
 % Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C7B1-Daucuatamthucbachai.tex của thầy Minh
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
+
+\begin{hoatdong}{Khởi động}
+Xét bài toán rào vườn ở Bài 16, nhưng ta trả lời câu hỏi: Hai cột góc hàng rào (H.6.8) cần phải cắm cách bờ tường bao nhiêu mét để mảnh đất được rào chắn có diện tích không nhỏ hơn $48\ \mathrm{m^2}$?
+\par
+\loigiai{Gọi $x$ (m) là khoảng cách từ cột góc hàng rào đến bờ tường thì diện tích mảnh đất là $S(x)=-2x^2+20x$. Yêu cầu $S(x)\ge 48$ tương đương $2x^2-20x+48\le 0$, tức là $x^2-10x+24\le 0$, hay $4\le x\le 6$. Vậy hai cột góc phải cắm cách bờ tường từ $4$ m đến $6$ m (xem Ví dụ 3).}
+\end{hoatdong}
+
+\subsubsection{Dấu của tam thức bậc hai}
+\begin{hoatdong}{Hoạt động 1 trang 19}
+Hãy chỉ ra một đặc điểm chung của các biểu thức dưới đây:
+\[A=0{,}5x^2;\qquad B=1-x^2;\qquad C=x^2+x+1;\qquad D=(1-x)(2x+1).\]
+\par
+\loigiai{Các biểu thức đều là đa thức bậc hai đối với $x$, tức là có dạng $ax^2+bx+c$ với $a\ne 0$. Chẳng hạn $A=0{,}5x^2$ ($a=0{,}5$, $b=0$, $c=0$), $B=-x^2+1$, $C=x^2+x+1$, $D=(1-x)(2x+1)=-2x^2+x+1$.}
+\end{hoatdong}
+\begin{dl}
+Tam thức bậc hai (đối với $x$) là biểu thức có dạng $ax^2+bx+c$, trong đó $a$, $b$, $c$ là những số thực cho trước (với $a\ne 0$), được gọi là các hệ số của tam thức bậc hai.
+\end{dl}
+\begin{itemize}
+\item Người ta thường viết $f(x)=ax^2+bx+c$. Các đa thức đã cho trong HĐ1 là những tam thức bậc hai. Ở đa thức $A$, ta có $a=0{,}5$; $b=0$; $c=0$.
+\end{itemize}
+\begin{lt}
+\textit{Luyện tập 1 (trang 19).} Hãy cho biết biểu thức nào sau đây là tam thức bậc hai.
+\[A=3x+2\sqrt{x}+1;\quad B=-5x^4+3x^2+4;\quad C=-\dfrac{2}{3}x^2+7x-4;\quad D=\left(\dfrac{1}{x}\right)^2+2\dfrac{1}{x}+3.\]
+\par
+\loigiai{Chỉ có $C=-\dfrac{2}{3}x^2+7x-4$ là tam thức bậc hai (với $a=-\dfrac{2}{3}\ne 0$, $b=7$, $c=-4$). Biểu thức $A$ chứa $\sqrt{x}$, biểu thức $B$ là đa thức bậc bốn, biểu thức $D$ chứa $\dfrac{1}{x}$ nên đều không phải tam thức bậc hai.}
+\end{lt}
+\begin{chuy}
+Chú ý. Nghiệm của phương trình bậc hai $ax^2+bx+c=0$ cũng được gọi là nghiệm của tam thức bậc hai $ax^2+bx+c$.
+\end{chuy}
+\begin{chuy}
+$\Delta=b^2-4ac$ và $\Delta'=b'^2-ac$, với $b=2b'$ tương ứng được gọi là biệt thức và biệt thức thu gọn của tam thức bậc hai $ax^2+bx+c$.
+\end{chuy}
+\begin{hoatdong}{Hoạt động 2 trang 19}
+Cho hàm số bậc hai $y=f(x)=x^2-4x+3$.
+\begin{enumerate}[a)]
+\item Xác định hệ số $a$. Tính $f(0)$, $f(1)$, $f(2)$, $f(3)$, $f(4)$ và nhận xét về dấu của chúng so với dấu của hệ số $a$.
+\item Cho đồ thị hàm số $y=f(x)$ (H.6.17). Xét trên từng khoảng $(-\infty;1)$, $(1;3)$, $(3;+\infty)$, đồ thị nằm phía trên hay nằm phía dưới trục $Ox$? (Xem Hình 6.17 SGK)
+\item Nhận xét về dấu của $f(x)$ và dấu của hệ số $a$ trên từng khoảng đó.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $a=1>0$. Ta có $f(0)=3$, $f(1)=0$, $f(2)=-1$, $f(3)=0$, $f(4)=3$. Các giá trị $f(0)$, $f(4)$ dương, cùng dấu với $a$; $f(2)$ âm, trái dấu với $a$; còn $f(1)=f(3)=0$.
+\item Trên khoảng $(-\infty;1)$ đồ thị nằm phía trên trục $Ox$; trên khoảng $(1;3)$ đồ thị nằm phía dưới trục $Ox$; trên khoảng $(3;+\infty)$ đồ thị nằm phía trên trục $Ox$.
+\item Trên các khoảng $(-\infty;1)$ và $(3;+\infty)$ thì $f(x)>0$, cùng dấu với hệ số $a$; trên khoảng $(1;3)$ thì $f(x)<0$, trái dấu với hệ số $a$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{hoatdong}{Hoạt động 3 trang 20}
+Cho đồ thị hàm số $y=g(x)=-2x^2+x+3$ như Hình 6.18. (Xem Hình 6.18 SGK)
+\begin{enumerate}[a)]
+\item Xét trên từng khoảng $(-\infty;-1)$, $\left(-1;\dfrac{3}{2}\right)$, $\left(\dfrac{3}{2};+\infty\right)$, đồ thị nằm phía trên trục $Ox$ hay nằm phía dưới trục $Ox$?
+\item Nhận xét về dấu của $g(x)$ và dấu của hệ số $a$ trên từng khoảng đó.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Đồ thị cắt trục $Ox$ tại $x=-1$ và $x=\dfrac{3}{2}$. Trên khoảng $(-\infty;-1)$ đồ thị nằm phía dưới trục $Ox$; trên khoảng $\left(-1;\dfrac{3}{2}\right)$ đồ thị nằm phía trên trục $Ox$; trên khoảng $\left(\dfrac{3}{2};+\infty\right)$ đồ thị nằm phía dưới trục $Ox$.
+\item Hệ số $a=-2<0$. Trên các khoảng $(-\infty;-1)$ và $\left(\dfrac{3}{2};+\infty\right)$ thì $g(x)<0$, cùng dấu với $a$; trên khoảng $\left(-1;\dfrac{3}{2}\right)$ thì $g(x)>0$, trái dấu với $a$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{nhanxet}
+Nhận xét. Từ HĐ2 và HĐ3 ta thấy, nếu tam thức bậc hai $f(x)=ax^2+bx+c$ có hai nghiệm phân biệt $x_1$, $x_2$ ($x_1<x_2$) thì $f(x)$ luôn cùng dấu với hệ số $a$ với mọi giá trị $x\in(-\infty;x_1)\cup(x_2;+\infty)$ (ở ngoài đoạn hai nghiệm) và trái dấu với $a$ với mọi giá trị $x\in(x_1;x_2)$ (ở trong khoảng hai nghiệm).
+\end{nhanxet}
+\begin{hoatdong}{Hoạt động 4 trang 20}
+Nêu nội dung thay vào ô có dấu “?” trong bảng sau cho thích hợp.
+\begin{itemize}
+\item Trường hợp $a>0$
+\end{itemize}
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$\Delta$ & $\Delta<0$ & $\Delta=0$ & $\Delta>0$ \\ \hline
+Dạng đồ thị & \multicolumn{3}{c|}{(Xem hình SGK trang 20)} \\ \hline
+Vị trí của đồ thị so với trục $Ox$ & Đồ thị nằm hoàn toàn phía trên trục $Ox$. & Đồ thị nằm phía trên trục $Ox$ và tiếp xúc với trục $Ox$ tại điểm có hoành độ $x=-\dfrac{b}{2a}$. & -- Đồ thị nằm phía trên trục $Ox$ khi $x<x_1$ hoặc $x>x_2$. -- Đồ thị nằm phía dưới trục $Ox$ khi $x_1<x<x_2$. \\ \hline
+\end{tabular}\end{center}
+\begin{itemize}
+\item Trường hợp $a<0$
+\end{itemize}
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$\Delta$ & $\Delta<0$ & $\Delta=0$ & $\Delta>0$ \\ \hline
+Dạng đồ thị & \multicolumn{3}{c|}{(Xem hình SGK trang 21)} \\ \hline
+Vị trí của đồ thị so với trục $Ox$ & ? & ? & ? \\ \hline
+\end{tabular}\end{center}
+\par
+\loigiai{Trường hợp $a<0$:
+\begin{itemize}
+\item $\Delta<0$: Đồ thị nằm hoàn toàn phía dưới trục $Ox$.
+\item $\Delta=0$: Đồ thị nằm phía dưới trục $Ox$ và tiếp xúc với trục $Ox$ tại điểm có hoành độ $x=-\dfrac{b}{2a}$.
+\item $\Delta>0$: Đồ thị nằm phía dưới trục $Ox$ khi $x<x_1$ hoặc $x>x_2$; đồ thị nằm phía trên trục $Ox$ khi $x_1<x<x_2$.
+\end{itemize}
+}
+\end{hoatdong}
+\begin{itemize}
+\item Mối quan hệ giữa dấu của tam thức bậc hai $ax^2+bx+c$ với dấu của hệ số $a$ trong từng trường hợp của $\Delta$ được phát biểu trong \textit{Định lí về dấu tam thức bậc hai} sau đây.
+\end{itemize}
+\begin{dl}
+Cho tam thức bậc hai $f(x)=ax^2+bx+c$ ($a\ne 0$).
+\begin{itemize}
+\item Nếu $\Delta<0$ thì $f(x)$ cùng dấu với hệ số $a$ với mọi $x\in\mathbb{R}$.
+\item Nếu $\Delta=0$ thì $f(x)$ cùng dấu với hệ số $a$ với mọi $x\ne -\dfrac{b}{2a}$ và $f\left(-\dfrac{b}{2a}\right)=0$.
+\item Nếu $\Delta>0$ thì tam thức $f(x)$ có hai nghiệm phân biệt $x_1$ và $x_2$ ($x_1<x_2$). Khi đó, $f(x)$ cùng dấu với hệ số $a$ với mọi $x\in(-\infty;x_1)\cup(x_2;+\infty)$; $f(x)$ trái dấu với hệ số $a$ với mọi $x\in(x_1;x_2)$.
+\end{itemize}
+\end{dl}
+\begin{chuy}
+Khi $\Delta>0$, dấu của $f(x)$ và $a$ là: “Trong trái, ngoài cùng”. (Xem hình SGK trang 21)
+\end{chuy}
+\begin{chuy}
+Chú ý. Trong Định lí về dấu tam thức bậc hai có thể thay $\Delta$ bởi $\Delta'$.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 21).} Xét dấu các tam thức bậc hai sau:
+\begin{enumerate}[a)]
+\item $x^2+x+1$;
+\item $-\dfrac{3}{2}x^2+9x-\dfrac{27}{2}$;
+\item $2x^2+6x-8$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item $f(x)=x^2+x+1$ có $\Delta=-3<0$ và $a=1>0$ nên $f(x)>0$ với mọi $x\in\mathbb{R}$.
+\item $g(x)=-\dfrac{3}{2}x^2+9x-\dfrac{27}{2}$ có $\Delta=0$ và $a=-\dfrac{3}{2}<0$ nên $g(x)$ có nghiệm kép $x=3$ và $g(x)<0$ với mọi $x\ne 3$.
+\item Dễ thấy $h(x)=2x^2+6x-8$ có $\Delta'=25>0$, $a=2>0$ và có hai nghiệm phân biệt $x_1=-4$; $x_2=1$. Do đó ta có bảng xét dấu $h(x)$:
+\begin{center}\begin{tabular}{|c|ccccccc|}\hline
+$x$ & $-\infty$ & & $-4$ & & $1$ & & $+\infty$ \\ \hline
+$h(x)$ & & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}\end{center}
+Suy ra $h(x)>0$ với mọi $x\in(-\infty;-4)\cup(1;+\infty)$ và $h(x)<0$ với mọi $x\in(-4;1)$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 22).} Xét dấu các tam thức bậc hai sau:
+\begin{enumerate}[a)]
+\item $-3x^2+x-\sqrt{2}$;
+\item $x^2+8x+16$;
+\item $-2x^2+7x-3$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item $f(x)=-3x^2+x-\sqrt{2}$ có $\Delta=1-12\sqrt{2}<0$ và $a=-3<0$ nên $f(x)<0$ với mọi $x\in\mathbb{R}$.
+\item $g(x)=x^2+8x+16$ có $\Delta'=16-16=0$ và $a=1>0$ nên $g(x)$ có nghiệm kép $x=-4$ và $g(x)>0$ với mọi $x\ne -4$.
+\item $h(x)=-2x^2+7x-3$ có $\Delta=49-24=25>0$, hai nghiệm phân biệt $x_1=\dfrac{1}{2}$; $x_2=3$ và $a=-2<0$. Bảng xét dấu:
+\begin{center}\begin{tabular}{|c|ccccccc|}\hline
+$x$ & $-\infty$ & & $\dfrac{1}{2}$ & & $3$ & & $+\infty$ \\ \hline
+$h(x)$ & & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}\end{center}
+Vậy $h(x)<0$ với mọi $x\in\left(-\infty;\dfrac{1}{2}\right)\cup(3;+\infty)$ và $h(x)>0$ với mọi $x\in\left(\dfrac{1}{2};3\right)$.
+\end{enumerate}
+}
+\end{lt}
+
+\subsubsection{Bất phương trình bậc hai}
+\begin{hoatdong}{Hoạt động 5 trang 22}
+Trở lại \textit{tình huống mở đầu}. Với yêu cầu mảnh đất được rào chắn có diện tích không nhỏ hơn $48\ \mathrm{m^2}$, hãy viết bất đẳng thức thể hiện sự so sánh biểu thức tính diện tích $S(x)=-2x^2+20x$ với $48$.
+\par
+\loigiai{Diện tích không nhỏ hơn $48\ \mathrm{m^2}$ nghĩa là $S(x)\ge 48$, tức là $-2x^2+20x\ge 48$ (tương đương $2x^2-20x+48\le 0$).}
+\end{hoatdong}
+\begin{itemize}
+\item Từ HĐ5, ta có $2x^2-20x+48\le 0$. \hfill (1)
+\item Đây là một bất phương trình bậc hai.
+\item Tổng quát, ta có định nghĩa sau:
+\end{itemize}
+\begin{dl}
+\begin{itemize}
+\item Bất phương trình bậc hai ẩn $x$ là bất phương trình có dạng $ax^2+bx+c>0$ (hoặc $ax^2+bx+c\ge 0$, $ax^2+bx+c<0$, $ax^2+bx+c\le 0$), trong đó $a$, $b$, $c$ là những số thực đã cho và $a\ne 0$.
+\item Số thực $x_0$ gọi là một \textit{nghiệm} của bất phương trình bậc hai $ax^2+bx+c>0$, nếu $ax_0^2+bx_0+c>0$. Tập hợp gồm tất cả các nghiệm của bất phương trình bậc hai $ax^2+bx+c>0$ gọi là \textit{tập nghiệm} của bất phương trình này.
+\item Giải bất phương trình bậc hai $f(x)=ax^2+bx+c>0$ là tìm tập nghiệm của nó, tức là tìm các khoảng mà trong đó $f(x)$ cùng dấu với hệ số $a$ (nếu $a>0$) hay trái dấu với hệ số $a$ (nếu $a<0$).
+\end{itemize}
+\end{dl}
+\begin{nhanxet}
+Nhận xét. Để giải bất phương trình bậc hai $ax^2+bx+c>0$ (hoặc $ax^2+bx+c\ge 0$, $ax^2+bx+c<0$, $ax^2+bx+c\le 0$) ta cần xét dấu tam thức $ax^2+bx+c$, từ đó suy ra tập nghiệm.
+\end{nhanxet}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 22).} Giải các bất phương trình sau:
+\begin{enumerate}[a)]
+\item $3x^2+x+5\le 0$;
+\item $-3x^2+2\sqrt{3}x-1\ge 0$;
+\item $-x^2+2x+1>0$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Tam thức $f(x)=3x^2+x+5$ có $\Delta=-59<0$, hệ số $a=3>0$ nên $f(x)$ luôn dương (cùng dấu với $a$) với mọi $x$, tức là $3x^2+x+5>0$ với mọi $x\in\mathbb{R}$. Suy ra bất phương trình vô nghiệm.
+\item Tam thức $f(x)=-3x^2+2\sqrt{3}x-1$ có $\Delta'=0$, hệ số $a=-3<0$ nên $f(x)$ luôn âm (cùng dấu với $a$) với mọi $x\ne\dfrac{\sqrt{3}}{3}$, tức là $-3x^2+2\sqrt{3}x-1<0$ với mọi $x\ne\dfrac{\sqrt{3}}{3}$. Suy ra bất phương trình có nghiệm duy nhất $x=\dfrac{\sqrt{3}}{3}$.
+\item Tam thức $f(x)=-x^2+2x+1$ có $\Delta'=2>0$ nên $f(x)$ có hai nghiệm $x_1=1-\sqrt{2}$ và $x_2=1+\sqrt{2}$. Mặt khác $a=-1<0$, do đó ta có bảng xét dấu sau:
+\begin{center}\begin{tabular}{|c|ccccccc|}\hline
+$x$ & $-\infty$ & & $1-\sqrt{2}$ & & $1+\sqrt{2}$ & & $+\infty$ \\ \hline
+$f(x)$ & & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}\end{center}
+Tập nghiệm của bất phương trình là $S=\left(1-\sqrt{2};1+\sqrt{2}\right)$.
+\end{enumerate}
+\end{vidumau}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 23).} Giải bất phương trình (1), từ đó suy ra lời giải cho bài toán rào vườn ở \textit{tình huống mở đầu}.
+\par \textit{Giải.} Tam thức bậc hai $f(x)=2x^2-20x+48$ có hai nghiệm $x_1=4$; $x_2=6$ và hệ số $a=2>0$. Từ đó suy ra tập nghiệm của bất phương trình (1) là đoạn $[4;6]$. Như vậy khoảng cách từ điểm cắm cột đến bờ tường phải lớn hơn hoặc bằng $4$ m và nhỏ hơn hoặc bằng $6$ m thì mảnh đất rào chắn của bác Việt sẽ có diện tích không nhỏ hơn $48\ \mathrm{m^2}$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 3 (trang 23).} Giải các bất phương trình bậc hai sau:
+\begin{enumerate}[a)]
+\item $-5x^2+x-1\le 0$;
+\item $x^2-8x+16\le 0$;
+\item $x^2-x+6>0$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Tam thức $-5x^2+x-1$ có $\Delta=1-20=-19<0$, $a=-5<0$ nên $-5x^2+x-1<0$ với mọi $x\in\mathbb{R}$. Tập nghiệm $S=\mathbb{R}$.
+\item $x^2-8x+16=(x-4)^2$ có $\Delta'=0$, $a=1>0$ nên $x^2-8x+16>0$ với mọi $x\ne 4$ và bằng $0$ tại $x=4$. Tập nghiệm $S=\{4\}$.
+\item Tam thức $x^2-x+6$ có $\Delta=1-24=-23<0$, $a=1>0$ nên $x^2-x+6>0$ với mọi $x\in\mathbb{R}$. Tập nghiệm $S=\mathbb{R}$.
+\end{enumerate}
+}
+\end{lt}
+\begin{hoatdong}{Vận dụng trang 23}
+Độ cao so với mặt đất của một quả bóng được ném lên theo phương thẳng đứng được mô tả bởi hàm số bậc hai $h(t)=-4{,}9t^2+20t+1$, ở đó độ cao $h(t)$ tính bằng mét và thời gian $t$ tính bằng giây. Trong khoảng thời điểm nào trong quá trình bay của nó, quả bóng sẽ ở độ cao trên $5$ m so với mặt đất?
+\par
+\loigiai{Quả bóng ở độ cao trên $5$ m khi
+\[-4{,}9t^2+20t+1>5\Leftrightarrow 4{,}9t^2-20t+4<0.\]
+Tam thức $4{,}9t^2-20t+4$ có $\Delta'=100-19{,}6=80{,}4>0$, hai nghiệm $t_1=\dfrac{10-\sqrt{80{,}4}}{4{,}9}\approx 0{,}21$ và $t_2=\dfrac{10+\sqrt{80{,}4}}{4{,}9}\approx 3{,}87$; hệ số $4{,}9>0$ nên bất phương trình có nghiệm $t_1<t<t_2$.
+Vậy quả bóng ở độ cao trên $5$ m trong khoảng thời gian từ khoảng $0{,}21$ giây đến khoảng $3{,}87$ giây sau khi ném.}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
+
 \subsubsection{Tam thức bậc hai}
 \begin{kienthuc}
 	Đa thức bậc hai $f(x)=a x^2+b x+c$ với $a, b, c$ là các hệ số, $a \neq 0$ và $x$ là biến số được gọi là tam thức bậc hai.
@@ -80,6 +302,7 @@
 	$$f(3)=0 \Leftrightarrow (2m+3)\cdot 3^2 + 3\cdot 3 - 4m^2 = 0 \Leftrightarrow -4m^2+18m+36=0 \Rightarrow \hoac{&m=6\\&m=\dfrac{-3}{2}.}$$
 	Kết hợp điều kiện để tam thức bậc hai $f(x)$ có nghiệm $x=3$ thì $m=6$.
 \end{vidumau}
+
 \subsubsection{Định lý về dấu của tam thức bậc hai}
 \begin{kienthuc}
 	Cho tam thức bậc hai $f(x)=a x^2+b x+c \ (a \neq 0)$.
@@ -367,6 +590,22 @@ Ta có $\Delta = 4m^2-20m+16<0$.\\
 	\end{center}
 	Vậy $1<m<4$ thì $f(x)<0$, với mọi $x \in \mathbb{R}$.
 \end{vidumau}
+
+\begin{emcobiet}
+Tìm hiểu thêm. Ta có thể dùng máy tính cầm tay để giải bất phương trình bậc hai. Sau khi mở máy, ta bấm liên tiếp các phím sau đây:
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+Mode & $\downarrow$ & 1 & 1 \\ \hline
+\end{tabular}\end{center}
+Sau đó chọn một trong bốn dạng bất phương trình bậc hai rồi nhập các hệ số $a$, $b$, $c$, từ đó nhận được nghiệm.
+
+Ví dụ để giải bất phương trình: $2x^2-3x-6\le 0$ ta bấm tổ hợp phím
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}\hline
+Mode & $\downarrow$ & 1 & 1 & 4 & 2 & $=$ & $-3$ & $=$ & $-6$ & $=$ & $=$ \\ \hline
+\end{tabular}\end{center}
+Màn hình máy tính hiển thị: $\dfrac{3-\sqrt{57}}{4}\le x\le\dfrac{3+\sqrt{57}}{4}$. (Xem hình SGK trang 23)
+
+Tập nghiệm của bất phương trình là $\left[\dfrac{3-\sqrt{57}}{4};\dfrac{3+\sqrt{57}}{4}\right]$.
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}

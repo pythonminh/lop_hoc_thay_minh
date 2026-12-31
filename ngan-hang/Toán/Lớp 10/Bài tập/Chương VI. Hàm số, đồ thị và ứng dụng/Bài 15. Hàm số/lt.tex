@@ -3,72 +3,357 @@
 % Chương: Chương VI. Hàm số, đồ thị và ứng dụng
 % Bài: Bài 15. Hàm số
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+% Nguồn: SGK Toán 10 Kết nối tri thức (soạn lại theo SGK ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
-\subsubsection{1. Khái niệm hàm số}
-\begin{dinhnghia}
-Nếu với mỗi giá trị của $x$ thuộc tập hợp số $D$ có \textbf{một và chỉ một} giá trị tương ứng của $y$ thuộc tập số thực $\mathbb{R}$ thì ta có một \textbf{hàm số}.
-\begin{itemize}
-\item $x$ là \textbf{biến số}, $y$ là \textbf{hàm số} của $x$.
-\item $D$ là \textbf{tập xác định} của hàm số.
-\item Tập hợp $T$ gồm tất cả các giá trị $y$ tương ứng với $x\in D$ là \textbf{tập giá trị} của hàm số.
-\end{itemize}
-Kí hiệu: $y=f(x),\ x\in D$.
-\end{dinhnghia}
-Một hàm số có thể được cho bằng \textbf{bảng}, bằng \textbf{biểu đồ} hoặc bằng \textbf{công thức}.
+
+\begin{hoatdong}{Khởi động}
+Quan sát hoá đơn tiền điện ở hình bên. Hãy cho biết tổng lượng điện tiêu thụ trong tháng và số tiền phải trả (chưa tính thuế giá trị gia tăng). (Xem hình SGK trang 4)\\
+Có cách nào mô tả sự phụ thuộc của số tiền phải trả vào tổng lượng điện tiêu thụ hay không?
+\par
+\loigiai{Theo hoá đơn, chỉ số cũ là 4\,334, chỉ số mới là 4\,452 nên tổng lượng điện tiêu thụ trong tháng là $4\,452-4\,334=118$ (kWh).\\
+Số tiền phải trả (chưa tính thuế giá trị gia tăng) là
+\[50\cdot 1\,678+50\cdot 1\,734+18\cdot 2\,014=83\,900+86\,700+36\,252=206\,852 \text{ (đồng)}.\]
+Có. Với mỗi lượng điện tiêu thụ $x$ (kWh) có một và chỉ một số tiền $y$ phải trả tương ứng, tính theo giá bán của từng bậc; ta có thể mô tả sự phụ thuộc này bằng bảng giá hoặc bằng công thức, tức là $y$ là một hàm số của $x$.}
+\end{hoatdong}
+
+\subsubsection{Khái niệm hàm số}
+\begin{hoatdong}{Hoạt động 1 trang 5}
+Bảng 6.1 cho biết nồng độ bụi PM 2.5 trong không khí theo thời gian trong ngày 25-3-2021 tại một trạm quan trắc ở Thủ đô Hà Nội:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Thời điểm (giờ) & 0 & 4 & 8 & 12 & 16 \\ \hline
+Nồng độ bụi PM 2.5 ($\mu\mathrm{g/m^3}$) & 74,27 & 64,58 & 57,9 & 69,07 & 81,78 \\ \hline
+\end{tabular}
+\end{center}
+Bảng 6.1 (Theo \textit{moitruongthudo.vn})
+\begin{enumerate}[a)]
+\item Hãy cho biết nồng độ bụi PM 2.5 tại mỗi thời điểm 8 giờ, 12 giờ, 16 giờ.
+\item Trong Bảng 6.1, mỗi thời điểm tương ứng với bao nhiêu giá trị của nồng độ bụi PM 2.5?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Tại 8 giờ: $57{,}9\ \mu\mathrm{g/m^3}$; tại 12 giờ: $69{,}07\ \mu\mathrm{g/m^3}$; tại 16 giờ: $81{,}78\ \mu\mathrm{g/m^3}$.
+\item Mỗi thời điểm tương ứng với đúng một giá trị của nồng độ bụi PM 2.5.
+\end{enumerate}
+}
+\end{hoatdong}
 \begin{chuy}
-Khi hàm số cho bằng công thức $y=f(x)$ mà không nói rõ tập xác định, ta quy ước tập xác định là tập hợp tất cả các số thực $x$ sao cho biểu thức $f(x)$ có nghĩa.
+Bụi PM 2.5 là hạt bụi mịn có đường kính nhỏ hơn 2,5 micrômét, gây tác hại cho sức khoẻ.
+\end{chuy}
+\begin{hoatdong}{Hoạt động 2 trang 5}
+Quan sát Hình 6.1. (Xem Hình 6.1 SGK)
+\begin{enumerate}[a)]
+\item Thời gian theo dõi mực nước biển ở Trường Sa được thể hiện trong hình từ năm nào đến năm nào?
+\item Trong khoảng thời gian đó, năm nào mực nước biển trung bình tại Trường Sa cao nhất, thấp nhất?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Từ năm 2013 đến năm 2019.
+\item Theo Hình 6.1, mực nước biển trung bình cao nhất vào các năm 2013 và 2018 (242 mm), thấp nhất vào năm 2015 (237 mm).
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{hoatdong}{Hoạt động 3 trang 5}
+Tính tiền điện
+\begin{enumerate}[a)]
+\item Dựa vào Bảng 6.2 về giá bán lẻ điện sinh hoạt, hãy tính số tiền phải trả ứng với mỗi lượng điện tiêu thụ ở Bảng 6.3:
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Lượng điện tiêu thụ (kWh) & 50 & 100 & 200 \\ \hline
+Số tiền (nghìn đồng) & ? & ? & ? \\ \hline
+\end{tabular}
+
+Bảng 6.3
+\end{center}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Mức điện tiêu thụ & Giá bán điện (đồng/kWh) \\ \hline
+Bậc 1 (từ 0 đến 50 kWh) & 1\,678 \\ \hline
+Bậc 2 (từ trên 50 đến 100 kWh) & 1\,734 \\ \hline
+Bậc 3 (từ trên 100 đến 200 kWh) & 2\,014 \\ \hline
+Bậc 4 (từ trên 200 đến 300 kWh) & 2\,536 \\ \hline
+Bậc 5 (từ trên 300 đến 400 kWh) & 2\,834 \\ \hline
+Bậc 6 (từ trên 400 kWh trở lên) & 2\,927 \\ \hline
+\end{tabular}
+
+Bảng 6.2 (Theo \textit{Tập đoàn Điện lực Việt Nam ngày 20-3-2019})
+\end{center}
+\item Gọi $x$ là lượng điện tiêu thụ (đơn vị kWh) và $y$ là số tiền phải trả tương ứng (đơn vị nghìn đồng). Hãy viết công thức mô tả sự phụ thuộc của $y$ vào $x$ khi $0\le x\le 50$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Với 50 kWh: $50\cdot 1\,678=83\,900$ đồng $=83{,}9$ nghìn đồng.\\
+Với 100 kWh: $50\cdot 1\,678+50\cdot 1\,734=170\,600$ đồng $=170{,}6$ nghìn đồng.\\
+Với 200 kWh: $50\cdot 1\,678+50\cdot 1\,734+100\cdot 2\,014=372\,000$ đồng $=372$ nghìn đồng.
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Lượng điện tiêu thụ (kWh) & 50 & 100 & 200 \\ \hline
+Số tiền (nghìn đồng) & 83,9 & 170,6 & 372 \\ \hline
+\end{tabular}
+\end{center}
+\item Khi $0\le x\le 50$, mỗi kWh có giá $1\,678$ đồng $=1{,}678$ nghìn đồng nên $y=1{,}678x$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{chuy}
+kWh hay kW.h (kilôoát giờ, còn gọi là số điện) là đơn vị để đo lượng điện tiêu thụ. Ví dụ, một chiếc bàn là công suất 2 kW, nếu sử dụng liên tục trong 1 giờ sẽ tiêu thụ lượng điện là 2 kWh.
+\end{chuy}
 \begin{itemize}
-\item $\dfrac{1}{A(x)}$ có nghĩa khi $A(x)\ne 0$.
-\item $\sqrt{A(x)}$ có nghĩa khi $A(x)\ge 0$.
-\item $\dfrac{1}{\sqrt{A(x)}}$ có nghĩa khi $A(x)>0$.
+\item Trong HĐ1, nếu gọi $x$ là thời điểm và $y$ là nồng độ bụi PM 2.5 thì với mỗi giá trị của $x$, xác định được chỉ một giá trị tương ứng của $y$. Ta tìm thấy mối quan hệ phụ thuộc tương tự giữa các đại lượng trong HĐ2, HĐ3.
+\item Giả sử có đại lượng $y$ phụ thuộc vào đại lượng thay đổi $x$, trong đó $x$ nhận giá trị thuộc tập hợp số $D$.
 \end{itemize}
+\begin{dl}
+Nếu với mỗi giá trị của $x$ thuộc tập hợp số $D$ \textit{có một và chỉ một} giá trị tương ứng của $y$ thuộc tập số thực $\mathbb{R}$ thì ta có một hàm số.\\
+Ta gọi $x$ là \textit{biến số} và $y$ là \textit{hàm số} của $x$.\\
+Tập hợp $D$ gọi là \textit{tập xác định} của hàm số.\\
+Tập tất cả các giá trị $y$ nhận được, gọi là \textit{tập giá trị} của hàm số.
+\end{dl}
+\begin{chuy}
+Khi $y$ là hàm số của $x$, ta có thể viết $y=f(x)$, $y=g(x)$, \ldots
 \end{chuy}
 \begin{vidumau}
-\textbf{Ví dụ 1.} Tìm tập xác định của các hàm số $y=\dfrac{2x+1}{x-4}$ và $y=\sqrt{10-5x}$.
-
-\textit{Lời giải.}
-
-Hàm số thứ nhất xác định khi $x-4\ne 0\Leftrightarrow x\ne 4$. Tập xác định là $\mathbb{R}\setminus\{4\}$.
-
-Hàm số thứ hai xác định khi $10-5x\ge 0\Leftrightarrow x\le 2$. Tập xác định là $(-\infty;2]$.
+\textit{Ví dụ 1 (trang 6).} Trong HĐ1, nếu gọi $x$ là thời điểm, $y$ là nồng độ bụi PM 2.5 thì $x$ là biến số và $y$ là hàm số của $x$. Đó là \textit{hàm số được cho bằng bảng}.\\
+Tập xác định của hàm số là $D=\{0;\,4;\,8;\,12;\,16\}$.\\
+Tập giá trị của hàm số là $\{74{,}27;\,64{,}58;\,57{,}9;\,69{,}07;\,81{,}78\}$.
 \end{vidumau}
-
-\subsubsection{2. Đồ thị của hàm số}
-\begin{kienthuc}
-Đồ thị của hàm số $y=f(x)$ xác định trên tập $D$ là tập hợp tất cả các điểm $M(x;f(x))$ trên mặt phẳng toạ độ với mọi $x$ thuộc $D$.
-
-Điểm $M(x_0;y_0)$ thuộc đồ thị khi và chỉ khi $x_0\in D$ và $y_0=f(x_0)$.
-\end{kienthuc}
 \begin{vidumau}
-\textbf{Ví dụ 2.} Điểm nào trong hai điểm $A(2;3)$ và $B(-1;4)$ thuộc đồ thị của hàm số $y=x^2-1$?
-
-\textit{Lời giải.}
-
-Với $x=2$: $y=2^2-1=3$ nên $A$ thuộc đồ thị.
-
-Với $x=-1$: $y=(-1)^2-1=0\ne 4$ nên $B$ không thuộc đồ thị.
+\textit{Ví dụ 2 (trang 6).} Viết hàm số mô tả sự phụ thuộc của quãng đường đi được vào thời gian của một vật chuyển động thẳng đều với vận tốc 2 m/s. Tìm tập xác định của hàm số đó. Tính quãng đường vật đi được sau 5 s, 10 s.
+\par \textit{Giải.} Một vật chuyển động thẳng đều với vận tốc $v=2$ m/s thì quãng đường đi được $S$ (mét) phụ thuộc vào thời gian $t$ (giây) theo công thức $S=2t$, trong đó $t$ là biến số, $S=S(t)$ là hàm số của $t$.\\
+Tập xác định của hàm số là $D=[0;+\infty)$.\\
+Quãng đường vật đi được sau 5 s là: $S_1=S(5)=2\cdot 5=10$ (m).\\
+Quãng đường vật đi được sau 10 s là: $S_2=S(10)=2\cdot 10=20$ (m).
 \end{vidumau}
+\begin{chuy}
+Chú ý. Khi cho \textit{hàm số bằng công thức} $y=f(x)$ mà không chỉ rõ tập xác định của nó thì ta quy ước tập xác định của hàm số là tập hợp tất cả các số thực $x$ sao cho biểu thức $f(x)$ có nghĩa.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 6).} Tìm tập xác định của các hàm số sau:
+\begin{enumerate}[a)]
+\item $y=\sqrt{2x-4}$;
+\item $y=\dfrac{1}{x-1}$.
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Biểu thức $\sqrt{2x-4}$ có nghĩa khi $2x-4\ge 0$, tức là khi $x\ge 2$.\\
+Vậy tập xác định của hàm số đã cho là $D=[2;+\infty)$.
+\item Biểu thức $\dfrac{1}{x-1}$ có nghĩa khi $x-1\ne 0$, tức là khi $x\ne 1$.\\
+Vậy tập xác định của hàm số đã cho là $D=\mathbb{R}\setminus\{1\}$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 6).}
+\begin{enumerate}[a)]
+\item Hãy cho biết Bảng 6.4 có cho ta một hàm số hay không. Nếu có, tìm tập xác định và tập giá trị của hàm số đó.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+Thời điểm (năm) & 2013 & 2014 & 2015 & 2016 & 2017 & 2018 \\ \hline
+Tuổi thọ trung bình của người Việt Nam (tuổi) & 73,1 & 73,2 & 73,3 & 73,4 & 73,5 & 73,5 \\ \hline
+\end{tabular}
 
-\subsubsection{3. Sự đồng biến, nghịch biến của hàm số}
-\begin{kienthuc}
-Cho hàm số $y=f(x)$ xác định trên khoảng $(a;b)$.
+Bảng 6.4 (Theo \textit{Tổng cục Thống kê})
+\end{center}
+\item Trở lại HĐ2, ta có \textit{hàm số cho bằng biểu đồ}. Hãy cho biết giá trị của hàm số tại $x=2018$. Tìm tập xác định, tập giá trị của hàm số đó.
+\item Cho hàm số $y=f(x)=-2x^2$. Tính $f(1)$; $f(2)$ và tìm tập xác định, tập giá trị của hàm số này.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Có, vì mỗi thời điểm (năm) tương ứng với đúng một giá trị tuổi thọ trung bình.\\
+Tập xác định: $D=\{2013;\,2014;\,2015;\,2016;\,2017;\,2018\}$.\\
+Tập giá trị: $\{73{,}1;\,73{,}2;\,73{,}3;\,73{,}4;\,73{,}5\}$.
+\item Giá trị của hàm số tại $x=2018$ là 242 (mm).\\
+Tập xác định: $D=\{2013;\,2014;\,2015;\,2016;\,2017;\,2018;\,2019\}$.\\
+Tập giá trị (theo Hình 6.1): $\{237;\,239;\,241;\,242\}$.
+\item $f(1)=-2\cdot 1^2=-2$; $f(2)=-2\cdot 2^2=-8$.\\
+Biểu thức $-2x^2$ có nghĩa với mọi $x$ nên tập xác định là $D=\mathbb{R}$.\\
+Vì $x^2\ge 0$ với mọi $x$ nên $y=-2x^2\le 0$; ngược lại với mỗi $y\le 0$ đều có $x=\sqrt{-\dfrac{y}{2}}$ thoả mãn $-2x^2=y$. Vậy tập giá trị là $(-\infty;0]$.
+\end{enumerate}
+}
+\end{lt}
+\begin{nhanxet}
+Nhận xét. Một hàm số có thể được cho bằng bảng, bằng biểu đồ, bằng công thức hoặc bằng mô tả.
+\end{nhanxet}
+
+\subsubsection{Đồ thị của hàm số}
+\begin{hoatdong}{Hoạt động 4 trang 7}
+Quan sát Hình 6.2 và cho biết những điểm nào sau đây nằm trên đồ thị của hàm số $y=\dfrac{1}{2}x^2$:
+\[(0;0),\ (2;2),\ (-2;2),\ (1;2),\ (-1;2).\]
+Nêu nhận xét về mối quan hệ giữa hoành độ và tung độ của những điểm nằm trên đồ thị. (Xem Hình 6.2 SGK)
+\par
+\loigiai{Các điểm $(0;0)$, $(2;2)$, $(-2;2)$ nằm trên đồ thị (vì $\dfrac{1}{2}\cdot 0^2=0$, $\dfrac{1}{2}\cdot(\pm 2)^2=2$); các điểm $(1;2)$, $(-1;2)$ không nằm trên đồ thị (vì $\dfrac{1}{2}\cdot(\pm 1)^2=\dfrac{1}{2}\ne 2$).\\
+Nhận xét: mỗi điểm nằm trên đồ thị có tung độ bằng một nửa bình phương hoành độ, tức là có dạng $\left(x;\dfrac{1}{2}x^2\right)$.}
+\end{hoatdong}
+\begin{dl}
+\textit{Đồ thị của hàm số} $y=f(x)$ xác định trên tập $D$ là tập hợp tất cả các điểm $M(x;f(x))$ trên mặt phẳng toạ độ với mọi $x$ thuộc $D$.
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 7).} Viết công thức của hàm số cho ở HĐ3b. Tìm tập xác định, tập giá trị và vẽ đồ thị của hàm số này.
+\par \textit{Giải.} Công thức của hàm số cho ở HĐ3b là $y=1{,}678x$ với $0\le x\le 50$.\\
+Tập xác định của hàm số này là $D=[0;50]$.\\
+Vì $0\le x\le 50$ nên $0\le y\le 1{,}678\cdot 50=83{,}9$.\\
+Vậy tập giá trị của hàm số là $[0;83{,}9]$.\\
+Đồ thị của hàm số $y=1{,}678x$ trên $[0;50]$ là một đoạn thẳng (H.6.3). (Xem Hình 6.3 SGK)
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 7).}
+\begin{enumerate}[a)]
+\item Dựa vào đồ thị của hàm số $y=\dfrac{1}{2}x^2$ (H.6.2), tìm $x$ sao cho $y=8$.
+\item Vẽ đồ thị của các hàm số $y=2x+1$ và $y=2x^2$ trên cùng một mặt phẳng toạ độ.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Đường thẳng $y=8$ cắt đồ thị tại hai điểm có hoành độ $x=-4$ và $x=4$. Thật vậy, $\dfrac{1}{2}x^2=8\Leftrightarrow x^2=16\Leftrightarrow x=\pm 4$.
+\item Bảng giá trị:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\ \hline
+$y=2x+1$ & $-3$ & $-1$ & $1$ & $3$ & $5$ \\ \hline
+$y=2x^2$ & $8$ & $2$ & $0$ & $2$ & $8$ \\ \hline
+\end{tabular}
+\end{center}
+Đồ thị hàm số $y=2x+1$ là đường thẳng đi qua hai điểm $(0;1)$ và $\left(-\dfrac{1}{2};0\right)$.\\
+Đồ thị hàm số $y=2x^2$ là parabol có đỉnh $O(0;0)$, nhận trục $Oy$ làm trục đối xứng, đi qua các điểm $(\pm 1;2)$, $(\pm 2;8)$, nằm phía trên trục hoành.\\
+Vẽ hai đồ thị trên cùng một mặt phẳng toạ độ; chúng cắt nhau tại hai điểm có hoành độ là nghiệm của $2x^2=2x+1$, tức là $x=\dfrac{1\pm\sqrt{3}}{2}$.
+\end{enumerate}
+}
+\end{lt}
+\begin{hoatdong}{Vận dụng 1 trang 7}
+Nếu lượng điện tiêu thụ từ trên 50 đến 100 kWh ($50<x\le 100$) thì công thức liên hệ giữa $y$ và $x$ đã thiết lập ở HĐ3 không còn đúng nữa.\\
+Theo bảng giá bán lẻ điện sinh hoạt (Bảng 6.2) thì số tiền phải trả là:
+\[y=1{,}678\cdot 50+1{,}734(x-50)=83{,}9+1{,}734(x-50),\ \text{hay}\ y=1{,}734x-2{,}8 \text{ (nghìn đồng)}.\]
+Vậy trên tập xác định $D=(50;100]$, hàm số $y$ mô tả số tiền phải thanh toán có công thức là $y=1{,}734x-2{,}8$; tập giá trị của nó là $(83{,}9;170{,}6]$.\\
+Hãy vẽ đồ thị ở Hình 6.3 vào vở rồi vẽ tiếp đồ thị của hàm số $y=1{,}734x-2{,}8$ trên tập $D=(50;100]$.
+\par
+\loigiai{Đồ thị của hàm số $y=1{,}734x-2{,}8$ trên $(50;100]$ là một đoạn thẳng nối điểm $(50;83{,}9)$ (không lấy điểm này) với điểm $(100;170{,}6)$. Vì $1{,}734\cdot 50-2{,}8=83{,}9$ nên đoạn thẳng này nối tiếp ngay đoạn thẳng ở Hình 6.3 tại điểm $(50;83{,}9)$; đoạn mới dốc hơn một chút (hệ số $1{,}734>1{,}678$). Đồ thị trên $[0;100]$ là đường gấp khúc gồm đoạn thẳng nối $(0;0)$ với $(50;83{,}9)$ và đoạn thẳng nối $(50;83{,}9)$ với $(100;170{,}6)$.}
+\end{hoatdong}
+\begin{chuy}
+Tìm hiểu thêm. Hàm số mô tả sự phụ thuộc của $y$ (số tiền phải trả) vào $x$ (lượng điện tiêu thụ) trên từng khoảng giá trị $x$ được cho bằng công thức như sau:
+\[y=\begin{cases}
+1{,}678x & \text{nếu } 0\le x\le 50\\
+1{,}734x-2{,}8 & \text{nếu } 50<x\le 100\\
+2{,}014x-30{,}8 & \text{nếu } 100<x\le 200\\
+2{,}536x-135{,}2 & \text{nếu } 200<x\le 300\\
+2{,}834x-224{,}6 & \text{nếu } 300<x\le 400\\
+2{,}927x-261{,}8 & \text{nếu } x>400.
+\end{cases}\]
+Đồ thị của hàm số trên được vẽ như Hình 6.4. (Xem Hình 6.4 SGK)
+\end{chuy}
+
+\subsubsection{Sự đồng biến, nghịch biến của hàm số}
+\begin{hoatdong}{Hoạt động 5 trang 8}
+Cho hàm số $y=-x+1$ và $y=x$. Tính giá trị $y$ theo giá trị $x$ để hoàn thành bảng sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\ \hline
+$y=-x+1$ & ? & ? & ? & ? & ? \\ \hline
+$y=x$ & ? & ? & ? & ? & ? \\ \hline
+\end{tabular}
+\end{center}
+Khi giá trị $x$ tăng, giá trị $y$ tương ứng của mỗi hàm số $y=-x+1$ và $y=x$ tăng hay giảm?
+\par
+\loigiai{
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\ \hline
+$y=-x+1$ & $3$ & $2$ & $1$ & $0$ & $-1$ \\ \hline
+$y=x$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\ \hline
+\end{tabular}
+\end{center}
+Khi $x$ tăng, giá trị $y$ của hàm số $y=-x+1$ giảm, còn giá trị $y$ của hàm số $y=x$ tăng.}
+\end{hoatdong}
+\begin{hoatdong}{Hoạt động 6 trang 8}
+Quan sát đồ thị của hàm số $y=f(x)=-x^2$ trên $\mathbb{R}$ (H.6.5). Hỏi: (Xem Hình 6.5 SGK)
+\begin{enumerate}[a)]
+\item Giá trị của $f(x)$ tăng hay giảm khi $x$ tăng trên khoảng $(-\infty;0)$?
+\item Giá trị của $f(x)$ tăng hay giảm khi $x$ tăng trên khoảng $(0;+\infty)$?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Trên khoảng $(-\infty;0)$, đồ thị đi lên từ trái sang phải nên giá trị của $f(x)$ tăng khi $x$ tăng.
+\item Trên khoảng $(0;+\infty)$, đồ thị đi xuống từ trái sang phải nên giá trị của $f(x)$ giảm khi $x$ tăng (chẳng hạn $f(1)=-1>f(2)=-4$).
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Hàm số $y=f(x)$ được gọi là \textit{đồng biến} (tăng) trên khoảng $(a;b)$, nếu
+\[\forall x_1,x_2\in(a;b),\ x_1<x_2\Rightarrow f(x_1)<f(x_2).\]
+Hàm số $y=f(x)$ được gọi là \textit{nghịch biến} (giảm) trên khoảng $(a;b)$, nếu
+\[\forall x_1,x_2\in(a;b),\ x_1<x_2\Rightarrow f(x_1)>f(x_2).\]
+\end{dl}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 8).} Hàm số $y=x^2$ đồng biến hay nghịch biến trên mỗi khoảng: $(-\infty;0)$ và $(0;+\infty)$?
+\par \textit{Giải.} Vẽ đồ thị hàm số $y=f(x)=x^2$ như Hình 6.6. (Xem Hình 6.6 SGK)
 \begin{itemize}
-\item Hàm số \textbf{đồng biến} (tăng) trên $(a;b)$ nếu $\forall x_1,x_2\in(a;b),\ x_1<x_2\Rightarrow f(x_1)<f(x_2)$.
-\item Hàm số \textbf{nghịch biến} (giảm) trên $(a;b)$ nếu $\forall x_1,x_2\in(a;b),\ x_1<x_2\Rightarrow f(x_1)>f(x_2)$.
+\item Trên khoảng $(-\infty;0)$, đồ thị “đi xuống” từ trái sang phải và với $x_1,x_2\in(-\infty;0)$, $x_1<x_2$ thì $f(x_1)>f(x_2)$. Như vậy, hàm số $y=x^2$ nghịch biến trên khoảng $(-\infty;0)$.
+\item Trên khoảng $(0;+\infty)$, đồ thị “đi lên” từ trái sang phải và với $x_3,x_4\in(0;+\infty)$, $x_3<x_4$ thì $f(x_3)<f(x_4)$. Như vậy, hàm số $y=x^2$ đồng biến trên khoảng $(0;+\infty)$.
 \end{itemize}
-Nhìn từ trái sang phải: đồ thị của hàm số đồng biến là đường \textbf{đi lên}, đồ thị của hàm số nghịch biến là đường \textbf{đi xuống}.
-\end{kienthuc}
-\begin{vidumau}
-\textbf{Ví dụ 3.} Xét tính đồng biến, nghịch biến của hàm số $f(x)=\dfrac{2}{x}$ trên khoảng $(0;+\infty)$.
-
-\textit{Lời giải.}
-
-Lấy $x_1,x_2\in(0;+\infty)$ với $x_1<x_2$. Ta có
-\[ f(x_1)-f(x_2)=\dfrac{2}{x_1}-\dfrac{2}{x_2}=\dfrac{2(x_2-x_1)}{x_1x_2}>0. \]
-Suy ra $f(x_1)>f(x_2)$. Hàm số nghịch biến trên $(0;+\infty)$.
 \end{vidumau}
+\begin{chuy}
+Chú ý.
+\begin{itemize}
+\item Đồ thị của một hàm số đồng biến trên khoảng $(a;b)$ là đường “đi lên” từ trái sang phải;
+\item Đồ thị của một hàm số nghịch biến trên khoảng $(a;b)$ là đường “đi xuống” từ trái sang phải.
+\end{itemize}
+\end{chuy}
+\begin{lt}
+\textit{Luyện tập 3 (trang 9).} Vẽ đồ thị của hàm số $y=3x+1$ và $y=-2x^2$. Hãy cho biết:
+\begin{enumerate}[a)]
+\item Hàm số $y=3x+1$ đồng biến hay nghịch biến trên $\mathbb{R}$.
+\item Hàm số $y=-2x^2$ đồng biến hay nghịch biến trên mỗi khoảng: $(-\infty;0)$ và $(0;+\infty)$.
+\end{enumerate}
+\par
+\loigiai{Đồ thị hàm số $y=3x+1$ là đường thẳng đi qua $(0;1)$ và $(1;4)$. Đồ thị hàm số $y=-2x^2$ là parabol có đỉnh $O(0;0)$, nhận $Oy$ làm trục đối xứng, nằm phía dưới trục hoành, đi qua các điểm $(\pm 1;-2)$, $(\pm 2;-8)$.
+\begin{enumerate}[a)]
+\item Đồ thị $y=3x+1$ là đường “đi lên” từ trái sang phải; thật vậy, với mọi $x_1<x_2$ thì $3x_1+1<3x_2+1$. Vậy hàm số $y=3x+1$ đồng biến trên $\mathbb{R}$.
+\item Trên khoảng $(-\infty;0)$, đồ thị $y=-2x^2$ “đi lên” nên hàm số đồng biến trên $(-\infty;0)$; trên khoảng $(0;+\infty)$, đồ thị “đi xuống” nên hàm số nghịch biến trên $(0;+\infty)$.
+\end{enumerate}
+}
+\end{lt}
+\begin{hoatdong}{Vận dụng 2 trang 9}
+Quan sát bảng giá cước taxi bốn chỗ trong Hình 6.7. (Xem Hình 6.7 SGK)
+\begin{enumerate}[a)]
+\item Tính số tiền phải trả khi di chuyển 25 km.
+\item Lập công thức tính số tiền cước taxi phải trả theo số kilômét di chuyển.
+\item Vẽ đồ thị và cho biết hàm số đồng biến trên khoảng nào, nghịch biến trên khoảng nào.
+\end{enumerate}
+\par
+\loigiai{Theo Hình 6.7: giá mở cửa 10\,000 đồng cho 0,6 km đầu; từ trên 0,6 km đến km thứ 25 giá 13\,000 đồng/km; từ km thứ 25 trở đi giá 11\,000 đồng/km.
+\begin{enumerate}[a)]
+\item Số tiền phải trả khi di chuyển 25 km là
+\[10\,000+(25-0{,}6)\cdot 13\,000=10\,000+317\,200=327\,200 \text{ (đồng)}.\]
+\item Gọi $x$ (km) là quãng đường di chuyển ($x>0$) và $y$ (nghìn đồng) là số tiền phải trả.
+\begin{itemize}
+\item Nếu $0<x\le 0{,}6$ thì $y=10$.
+\item Nếu $0{,}6<x\le 25$ thì $y=10+13(x-0{,}6)=13x+2{,}2$.
+\item Nếu $x>25$ thì $y=327{,}2+11(x-25)=11x+52{,}2$.
+\end{itemize}
+Vậy
+\[y=\begin{cases}
+10 & \text{nếu } 0<x\le 0{,}6\\
+13x+2{,}2 & \text{nếu } 0{,}6<x\le 25\\
+11x+52{,}2 & \text{nếu } x>25.
+\end{cases}\]
+\item Đồ thị gồm ba phần: đoạn thẳng nằm ngang $y=10$ với $0<x\le 0{,}6$; đoạn thẳng nối $(0{,}6;10)$ với $(25;327{,}2)$; tia xuất phát từ $(25;327{,}2)$ đi lên với hệ số góc 11 (chẳng hạn đi qua điểm $(30;382{,}2)$).\\
+Hàm số không đổi (hằng số) trên khoảng $(0;0{,}6)$, đồng biến trên khoảng $(0{,}6;+\infty)$ và không nghịch biến trên khoảng nào.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{4. Hàm số trong thực tế}
 \begin{vidumau}
@@ -80,6 +365,18 @@ Khi $x\le 50$: $y=40$. Khi $x>50$: $y=40+(x-50)=x-10$. Vậy
 \[ y=\begin{cases}40 & \text{khi } 0\le x\le 50\\ x-10 & \text{khi } x>50.\end{cases} \]
 Gọi $80$ phút phải trả $80-10=70$ (nghìn đồng).
 \end{vidumau}
+
+\subsubsection{Đối chiếu sách giáo khoa và câu luyện tập}
+\begin{chuy}
+Theo SGK Toán 10, tập hai (Kết nối tri thức), trang 5–9.
+\begin{itemize}
+\item Nhận biết mô hình thực tế (bảng, biểu đồ, công thức) dẫn đến khái niệm hàm số: SGK HĐ 1, 2, 3 (bảng 6.2, 6.3, trang 5). Luyện tập: \href{#/f/308525cd?c=2}{Luyện thêm, câu 2}, \href{#/f/41f7a3d6?c=6}{Đề ôn 1, câu 6}.
+\item Mô tả định nghĩa hàm số, tập xác định, tập giá trị: SGK Ví dụ 1, 2, 3, trang 6; Bài 6.1 đến 6.5, trang 9. Luyện tập: \href{#/f/41f7a3d6?c=4}{Đề ôn 1, câu 4}, \href{#/f/308525cd?c=3}{Luyện thêm, câu 3}, \href{#/f/308525cd?c=4}{Luyện thêm, câu 4}, \href{#/f/41f7a3d6?c=5}{Đề ôn 1, câu 5}, \href{#/f/41f7a3d6?c=8}{Đề ôn 1, câu 8}, \href{#/f/41f7a3d6?c=14}{Đề ôn 1, câu 14}.
+\item Mô tả đồ thị, sự đồng biến, nghịch biến và đặc trưng hình học của đồ thị: SGK HĐ 4, Ví dụ 4, trang 7; HĐ 5, 6, Ví dụ 5, trang 8. Luyện tập: \href{#/f/41f7a3d6?c=3}{Đề ôn 1, câu 3}, \href{#/f/41f7a3d6?c=2}{Đề ôn 1, câu 2}, \href{#/f/41f7a3d6?c=7}{Đề ôn 1, câu 7}, \href{#/f/41f7a3d6?c=13}{Đề ôn 1, câu 13}, \href{#/f/41f7a3d6?c=16}{Đề ôn 1, câu 16}.
+\item Vận dụng hàm số vào bài toán thực tiễn (cước điện thoại, tiền điện, tiền nước): SGK Bài 6.6, trang 9; mục Em có biết. Luyện tập: \href{#/f/41f7a3d6?c=11}{Đề ôn 1, câu 11}, \href{#/f/41f7a3d6?c=15}{Đề ôn 1, câu 15}, \href{#/f/41f7a3d6?c=20}{Đề ôn 1, câu 20}, \href{#/f/41f7a3d6?c=21}{Đề ôn 1, câu 21}.
+\end{itemize}
+\end{chuy}
+
 \begin{emdahoc}
 \begin{itemize}
 \item Khái niệm hàm số, tập xác định, tập giá trị, đồ thị của hàm số.
@@ -92,17 +389,47 @@ Gọi $80$ phút phải trả $80-10=70$ (nghìn đồng).
 \item Lập hàm số tính tiền điện, nước, cước điện thoại theo từng mức sử dụng.
 \end{itemize}
 \end{emcothe}
-
-\subsubsection{Đối chiếu sách giáo khoa và câu luyện tập}
-\begin{chuy}
-Theo SGK Toán 10, tập hai (Kết nối tri thức), trang 5–9.
-\begin{itemize}
-\item Nhận biết mô hình thực tế (bảng, biểu đồ, công thức) dẫn đến khái niệm hàm số: SGK HĐ 1, 2, 3 (bảng 6.2, 6.3, trang 5). Luyện tập: \href{#/f/308525cd?c=2}{Luyện thêm, câu 2}, \href{#/f/41f7a3d6?c=6}{Đề ôn 1, câu 6}.
-\item Mô tả định nghĩa hàm số, tập xác định, tập giá trị: SGK Ví dụ 1, 2, 3, trang 6; Bài 6.1 đến 6.5, trang 9. Luyện tập: \href{#/f/41f7a3d6?c=4}{Đề ôn 1, câu 4}, \href{#/f/308525cd?c=3}{Luyện thêm, câu 3}, \href{#/f/308525cd?c=4}{Luyện thêm, câu 4}, \href{#/f/41f7a3d6?c=5}{Đề ôn 1, câu 5}, \href{#/f/41f7a3d6?c=8}{Đề ôn 1, câu 8}, \href{#/f/41f7a3d6?c=14}{Đề ôn 1, câu 14}.
-\item Mô tả đồ thị, sự đồng biến, nghịch biến và đặc trưng hình học của đồ thị: SGK HĐ 4, Ví dụ 4, trang 7; HĐ 5, 6, Ví dụ 5, trang 8. Luyện tập: \href{#/f/41f7a3d6?c=3}{Đề ôn 1, câu 3}, \href{#/f/41f7a3d6?c=2}{Đề ôn 1, câu 2}, \href{#/f/41f7a3d6?c=7}{Đề ôn 1, câu 7}, \href{#/f/41f7a3d6?c=13}{Đề ôn 1, câu 13}, \href{#/f/41f7a3d6?c=16}{Đề ôn 1, câu 16}.
-\item Vận dụng hàm số vào bài toán thực tiễn (cước điện thoại, tiền điện, tiền nước): SGK Bài 6.6, trang 9; mục Em có biết. Luyện tập: \href{#/f/41f7a3d6?c=11}{Đề ôn 1, câu 11}, \href{#/f/41f7a3d6?c=15}{Đề ôn 1, câu 15}, \href{#/f/41f7a3d6?c=20}{Đề ôn 1, câu 20}, \href{#/f/41f7a3d6?c=21}{Đề ôn 1, câu 21}.
-\end{itemize}
-\end{chuy}
+\begin{emcobiet}
+\textit{HÀM SỐ VÀ MÔ HÌNH HOÁ}\\
+Nhiều tình huống trong thực tiễn đời sống hoặc trong khoa học liên quan đến việc tìm hiểu một đại lượng thay đổi phụ thuộc vào một đại lượng khác như thế nào. Việc tìm hàm số mô tả sự phụ thuộc của đại lượng này vào đại lượng kia được gọi là \textit{mô hình hoá}. Ta thường sử dụng những tính chất hình học hoặc tính chất đại số của đối tượng cần nghiên cứu để thiết lập mô hình. Dựa vào mô hình đã được thiết lập, ta có thể phân tích và dự đoán các tính chất của đối tượng hoặc của tình huống cần nghiên cứu.\\
+Quá trình mô hình hoá bằng cách dùng hàm số thường bao gồm các bước sau:\\
+\textit{Bước 1: Diễn tả mô hình bằng lời}\\
+Xác định đại lượng cần mô hình hoá và diễn tả bằng lời sự phụ thuộc của nó vào những đại lượng khác trong bài toán.\\
+\textit{Bước 2: Chọn biến số}\\
+Xác định tất cả các đại lượng được dùng để diễn tả sự phụ thuộc bằng lời ở Bước 1. Dùng kí hiệu, chẳng hạn $x$, để chỉ một đại lượng thích hợp nào đó và biểu diễn các đại lượng khác theo $x$.\\
+\textit{Bước 3: Thiết lập mô hình}\\
+Biểu diễn sự phụ thuộc ở Bước 1 như là một hàm số của biến số $x$ đã được chọn ở Bước 2.\\
+\textit{Bước 4: Sử dụng mô hình}\\
+Sử dụng hàm số đã thiết lập ở Bước 3 để trả lời các câu hỏi của bài toán.\\
+Kiểm tra sự phù hợp của mô hình.\\
+Dưới đây ta xét một ví dụ đơn giản minh hoạ cho quá trình mô hình hoá này.\\
+\textit{Ví dụ.} Bác An dùng 20 m lưới thép gai rào thành một mảnh vườn hình chữ nhật để trồng rau.
+\begin{enumerate}
+\item Thiết lập hàm số mô tả diện tích của mảnh vườn.
+\item Bác An có thể rào thành mảnh vườn có diện tích bằng 21 m$^2$ được không?
+\item Chiều rộng của mảnh vườn phải như thế nào để diện tích của mảnh vườn lớn hơn 24 m$^2$?
+\item Tìm kích thước của mảnh vườn hình chữ nhật có diện tích lớn nhất mà bác An có thể rào được.
+\end{enumerate}
+\textit{Giải}\\
+\textit{Bước 1. Diễn tả mô hình bằng lời}\\
+Ta biết rằng\\
+Diện tích mảnh vườn hình chữ nhật $=$ chiều rộng $\times$ chiều dài.\\
+\textit{Bước 2. Chọn biến số}\\
+Có hai đại lượng thay đổi là chiều rộng và chiều dài. Vì ta muốn lập hàm số chỉ phụ thuộc vào một biến số ta chọn, chẳng hạn
+\[x=\text{chiều rộng của mảnh vườn hình chữ nhật.}\]
+Ta cần tính chiều dài của mảnh vườn hình chữ nhật theo $x$. Do chu vi của mảnh vườn hình chữ nhật không đổi bằng 20 m và nửa chu vi bằng tổng của chiều rộng và chiều dài nên chiều dài của mảnh vườn sẽ là $10-x$ (m). (Xem hình SGK trang 10)\\
+\textit{Bước 3. Thiết lập mô hình}\\
+Diện tích của mảnh vườn hình chữ nhật là
+\[S(x)=\text{chiều rộng}\times\text{chiều dài}=x(10-x)=-x^2+10x \text{ (m)}.\]
+Như vậy, ở đây diện tích $S(x)$ của mảnh vườn là hàm số của chiều rộng $x$.\\
+\textit{Bước 4. Sử dụng mô hình}\\
+Ta có thể sử dụng mô hình đã thiết lập để trả lời các câu hỏi ở phần b, c, d. Chẳng hạn, với câu hỏi ở phần b, ta cần tìm chiều rộng $x$ của mảnh vườn sao cho
+\[S(x)=21\ \text{hay}\ -x^2+10x=21,\ \text{hay}\ x^2-10x+21=0.\]
+Giải phương trình bậc hai này ta được hai nghiệm $x=3$ và $x=7$.\\
+Vì chiều rộng phải nhỏ hơn hoặc bằng chiều dài nên chỉ có nghiệm $x=3$ là thoả mãn. Khi đó mảnh vườn hình chữ nhật có chiều rộng là 3 m và chiều dài là $10-3=7$ (m).\\
+Vậy bác An có thể dùng 20 m hàng rào dây thép gai để rào thành mảnh vườn hình chữ nhật có diện tích bằng 21 m$^2$.\\
+Trong các bài sau, các em sẽ được học những kiến thức toán học cần thiết để sử dụng hàm số $S(x)$ trả lời cho các câu hỏi ở phần c và phần d.
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}
