@@ -24,13 +24,13 @@ export function correct(q,v){
 export function newBattle(body, now=Date.now()){
   const {size,minutes,f,questions}=body||{};
   if(!integer(size,1,5)||!integer(minutes,1,10)||!(/^[0-9a-f]{6,12}$/).test(f||""))throw fail("Thiết lập trận không hợp lệ.");
-  if(!Array.isArray(questions)||questions.length<size||questions.length>1000)throw fail("Ngân hàng câu hỏi chưa đủ cho mỗi đội.");
+  if(!Array.isArray(questions)||questions.length<2*size||questions.length>1000)throw fail("Ngân hàng câu hỏi chưa đủ cho cả hai đội.");
   const seen=new Set(), pool=[];
   for(const q of questions){
     if(!q||!integer(q.id,1,20000)||seen.has(q.id)||!["TN","DS","TLN"].includes(q.type)||!validAnswer(q,q.a))throw fail("Danh sách câu hỏi hoặc đáp án không hợp lệ.");
     seen.add(q.id); pool.push({id:q.id,type:q.type,a:q.a});
   }
-  return {matchId:secret(),host:secret(),title:txt(body.title,160)||"Đấu trường đồng đội",f,size,minutes,created:now,status:"lobby",start:0,end:0,players:{},next:[0,0],streakEvents:[[],[]],pool:shuffled(pool)};
+  return {matchId:secret(),host:secret(),title:txt(body.title,160)||"Đấu trường đồng đội",f,size,minutes,created:now,status:"lobby",start:0,end:0,players:{},next:0,streakEvents:[[],[]],pool:shuffled(pool)};
 }
 const list = st=>Object.values(st.players);
 const byToken = (st,t)=>SECRET.test(t||"")?list(st).find(p=>p.token===t):undefined;
@@ -38,13 +38,13 @@ const hostOK = (st,t)=>SECRET.test(t||"")&&t===st.host;
 const assign=(st,p,now)=>{
   if(st.status!=="playing"||p.q!==null||p.penaltyUntil>now)return;
   if(p.penaltyUntil){p.penaltyUntil=0;}
-  if(st.next[p.team]<st.pool.length)p.q=st.pool[st.next[p.team]++].id;
+  if(Array.isArray(st.next)){if(st.next[p.team]<st.pool.length)p.q=st.pool[st.next[p.team]++].id;}else if(st.next<st.pool.length)p.q=st.pool[st.next++].id;
 };
 export function refresh(st,now){
   if(st.status!=="playing")return;
   if(now>=st.end){st.status="finished";st.finishedAt=st.end;return;}
   for(const p of list(st))assign(st,p,now);
-  if(st.next.every(n=>n>=st.pool.length)&&list(st).every(p=>p.q===null)){
+  if((Array.isArray(st.next)?st.next.every(n=>n>=st.pool.length):st.next>=st.pool.length)&&list(st).every(p=>p.q===null)){
     st.status="finished";st.finishedAt=now;
   }
 }
