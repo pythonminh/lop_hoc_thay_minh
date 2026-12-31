@@ -3,9 +3,316 @@
 % Chương: Chương III. Hệ thức lượng trong tam giác
 % Bài: Bài 6. Hệ thức lượng trong tam giác
 % Loại: Lý thuyết
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết cần nhớ}
+
+\begin{hoatdong}{Khởi động}
+Ngắm Tháp Rùa từ bờ, chỉ với những dụng cụ đơn giản, dễ chuẩn bị, ta cũng có thể xác định được khoảng cách từ vị trí ta đứng tới Tháp Rùa. Em có biết vì sao? (Xem hình SGK trang 38: Tháp Rùa nằm trong lòng hồ Hoàn Kiếm ở Thủ đô Hà Nội)
+\par
+\loigiai{Trên bờ, ta chọn hai vị trí $A$, $B$ và đo được độ dài $AB$; đứng tại $A$ và $B$ đo các góc $\widehat{A}$, $\widehat{B}$ tạo bởi hướng ngắm tới Tháp Rùa $C$ và hướng ngắm tới vị trí còn lại. Khi đó tam giác $ABC$ biết một cạnh và hai góc kề, áp dụng Định lí sin ta tính được $AC=\dfrac{AB\sin B}{\sin C}$ với $\widehat{C}=180^\circ-\widehat{A}-\widehat{B}$ (xem Ví dụ 4).}
+\end{hoatdong}
+
+\subsubsection{Định lí côsin}
+\begin{hoatdong}{Hoạt động 1 trang 38}
+Một tàu biển xuất phát từ cảng Vân Phong (Khánh Hoà) theo hướng đông với vận tốc $20$ km/h. Sau khi đi được $1$ giờ, tàu chuyển sang hướng đông nam rồi giữ nguyên vận tốc và đi tiếp.
+\begin{enumerate}[a)]
+\item Hãy vẽ sơ đồ đường đi của tàu trong $1{,}5$ giờ kể từ khi xuất phát ($1$ km trên thực tế ứng với $1$ cm trên bản vẽ).
+\item Hãy đo trực tiếp trên bản vẽ và cho biết sau $1{,}5$ giờ kể từ khi xuất phát, tàu cách cảng Vân Phong bao nhiêu kilômét (số đo gần đúng).
+\item Nếu sau khi đi được $2$ giờ, tàu chuyển sang hướng nam (thay vì hướng đông nam) thì có thể dùng Định lí Pythagore (Pi-ta-go) để tính chính xác các số đo trong câu b hay không?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Gọi $A$ là cảng Vân Phong. Trong $1$ giờ đầu tàu đi theo hướng đông được $20$ km đến $B$; trong $0{,}5$ giờ tiếp theo tàu đi theo hướng đông nam được $10$ km đến $C$. Trên bản vẽ: vẽ đoạn $AB=20$ cm theo hướng đông, rồi từ $B$ vẽ đoạn $BC=10$ cm theo hướng đông nam (tạo với hướng đông góc $45^\circ$), khi đó $\widehat{ABC}=135^\circ$.
+\item Đo trên bản vẽ được $AC\approx 28$ cm, tức tàu cách cảng khoảng $28$ km.
+\item Có. Nếu tàu chuyển sang hướng nam tại $B$ (thay vì hướng đông nam) thì $\widehat{ABC}=90^\circ$, tam giác $ABC$ vuông tại $B$, theo Định lí Pythagore
+\[AC=\sqrt{AB^2+BC^2}=\sqrt{20^2+10^2}=10\sqrt5\approx 22{,}36\ \text{(km)}.\]
+(Còn với hướng đông nam như câu b thì tam giác $ABC$ không vuông nên không áp dụng trực tiếp Định lí Pythagore được.)
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{itemize}
+\item Đối với tam giác $ABC$, ta thường kí hiệu $A$, $B$, $C$ là các góc của tam giác tại đỉnh tương ứng; $a$, $b$, $c$ tương ứng là độ dài của các cạnh đối diện với đỉnh $A$, $B$, $C$; $p$ là nửa chu vi; $S$ là diện tích; $R$, $r$ tương ứng là bán kính đường tròn ngoại tiếp, nội tiếp tam giác.
+\end{itemize}
+
+\begin{hoatdong}{Hoạt động 2 trang 38}
+Trong Hình 3.8, hãy thực hiện các bước sau để thiết lập công thức tính $a$ theo $b$, $c$ và giá trị lượng giác của góc $A$. (Xem Hình 3.8 SGK)
+\begin{enumerate}[a)]
+\item Tính $a^2$ theo $BD^2$ và $CD^2$.
+\item Tính $a^2$ theo $b$, $c$ và $DA$.
+\item Tính $DA$ theo $c$ và $\cos A$.
+\item Chứng minh $a^2=b^2+c^2-2bc\cos A$.
+\end{enumerate}
+\par
+\loigiai{Trong Hình 3.8, góc $A$ tù, $D$ là chân đường vuông góc hạ từ $B$ xuống đường thẳng $CA$, $A$ nằm giữa $D$ và $C$.
+\begin{enumerate}[a)]
+\item Tam giác $BDC$ vuông tại $D$ nên $a^2=BC^2=BD^2+CD^2$.
+\item Tam giác $BDA$ vuông tại $D$ nên $BD^2=c^2-DA^2$; lại có $CD=DA+AC=DA+b$. Do đó
+\[a^2=c^2-DA^2+(DA+b)^2=b^2+c^2+2b\cdot DA.\]
+\item Trong tam giác vuông $BDA$, $\widehat{BAD}=180^\circ-A$ nên $DA=c\cos(180^\circ-A)=-c\cos A$.
+\item Thay vào kết quả câu b: $a^2=b^2+c^2+2b\cdot(-c\cos A)=b^2+c^2-2bc\cos A$.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{chuy}
+Chú ý. Người ta chứng minh được kết quả trong HĐ2d đối với cả các trường hợp góc $A$ là góc vuông hoặc nhọn.
+\end{chuy}
+
+\begin{dl}
+\textit{Định lí côsin.} Trong tam giác $ABC$:
+\[a^2=b^2+c^2-2bc\cos A,\]
+\[b^2=c^2+a^2-2ca\cos B,\]
+\[c^2=a^2+b^2-2ab\cos C.\]
+\end{dl}
+
+\begin{hoatdong}{Câu hỏi trang 39}
+Định lí Pythagore có phải là một trường hợp đặc biệt của Định lí côsin hay không?
+\par
+\loigiai{Có. Khi tam giác $ABC$ vuông tại $A$ thì $\cos A=\cos90^\circ=0$, Định lí côsin trở thành $a^2=b^2+c^2$, chính là Định lí Pythagore.}
+\end{hoatdong}
+
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 39).} Cho tam giác $ABC$ có $\widehat{A}=120^\circ$ và $AB=5$, $AC=8$. Tính độ dài cạnh $BC$.
+\par \textit{Giải.} (H.3.9) (Xem Hình 3.9 SGK)\\
+Áp dụng Định lí côsin cho tam giác $ABC$, ta có:
+\[BC^2=AB^2+AC^2-2AB\cdot AC\cdot\cos120^\circ=5^2+8^2-2\cdot5\cdot8\cdot\left(-\dfrac12\right)=129.\]
+Vậy $BC=\sqrt{129}$.
+\end{vidumau}
+
+\begin{hoatdong}{Khám phá trang 39}
+Từ Định lí côsin, hãy viết các công thức tính $\cos A$, $\cos B$, $\cos C$ theo độ dài các cạnh $a$, $b$, $c$ của tam giác $ABC$.
+\par
+\loigiai{Từ Định lí côsin suy ra
+\[\cos A=\dfrac{b^2+c^2-a^2}{2bc};\qquad \cos B=\dfrac{c^2+a^2-b^2}{2ca};\qquad \cos C=\dfrac{a^2+b^2-c^2}{2ab}.\]}
+\end{hoatdong}
+
+\begin{lt}
+\textit{Luyện tập 1 (trang 39).} Cho tam giác $ABC$ có $AB=5$, $AC=8$ và $\widehat{A}=45^\circ$. Tính độ dài các cạnh và độ lớn các góc còn lại của tam giác.
+\par
+\loigiai{Ta có $c=AB=5$, $b=AC=8$. Theo Định lí côsin:
+\[a^2=b^2+c^2-2bc\cos A=64+25-2\cdot8\cdot5\cdot\dfrac{\sqrt2}{2}=89-40\sqrt2\approx 32{,}43,\]
+suy ra $BC=a\approx 5{,}69$.
+\[\cos B=\dfrac{a^2+c^2-b^2}{2ac}\approx\dfrac{32{,}43+25-64}{2\cdot5{,}69\cdot5}\approx -0{,}115\Rightarrow \widehat{B}\approx 96{,}62^\circ.\]
+\[\widehat{C}=180^\circ-\widehat{A}-\widehat{B}\approx 180^\circ-45^\circ-96{,}62^\circ=38{,}38^\circ.\]}
+\end{lt}
+
+\begin{hoatdong}{Trải nghiệm trang 39}
+Vẽ một tam giác $ABC$, sau đó đo độ dài các cạnh, số đo góc $A$ và kiểm tra tính đúng đắn của Định lí côsin tại đỉnh $A$ đối với tam giác đó.
+\par
+\loigiai{Học sinh tự vẽ và đo. Chẳng hạn vẽ tam giác có $b=AC=4$ cm, $c=AB=3$ cm, $\widehat{A}=60^\circ$; đo được $a=BC\approx 3{,}6$ cm. Khi đó $a^2\approx 12{,}96$ và $b^2+c^2-2bc\cos A=16+9-2\cdot4\cdot3\cdot\dfrac12=13$. Hai kết quả xấp xỉ bằng nhau (sai lệch nhỏ do đo đạc), phù hợp với Định lí côsin.}
+\end{hoatdong}
+
+\begin{hoatdong}{Vận dụng 1 trang 39}
+Dùng Định lí côsin, tính khoảng cách được đề cập trong HĐ1b.
+\par
+\loigiai{Với $AB=20$ km, $BC=10$ km, $\widehat{ABC}=180^\circ-45^\circ=135^\circ$, theo Định lí côsin:
+\[AC^2=AB^2+BC^2-2AB\cdot BC\cos135^\circ=400+100-2\cdot20\cdot10\cdot\left(-\dfrac{\sqrt2}{2}\right)=500+200\sqrt2.\]
+Suy ra $AC=\sqrt{500+200\sqrt2}\approx 27{,}98$ (km). Vậy sau $1{,}5$ giờ tàu cách cảng Vân Phong khoảng $27{,}98$ km.}
+\end{hoatdong}
+
+\subsubsection{Định lí sin}
+\begin{hoatdong}{Hoạt động 3 trang 39}
+Trong mỗi hình dưới đây, hãy tính $R$ theo $a$ và $\sin A$. (Xem Hình 3.10 SGK)
+\par
+\loigiai{Gọi $M$ là điểm đối xứng với $B$ qua tâm $O$, khi đó $BM=2R$ và $\widehat{BCM}=90^\circ$ (góc nội tiếp chắn nửa đường tròn).
+\begin{itemize}
+\item Hình 3.10a (góc $A$ nhọn): $\widehat{BMC}=\widehat{BAC}$ (hai góc nội tiếp cùng chắn cung $BC$). Trong tam giác vuông $BCM$: $BC=BM\sin\widehat{BMC}$, tức $a=2R\sin A$.
+\item Hình 3.10b (góc $A$ tù): tứ giác $ABMC$ nội tiếp nên $\widehat{BMC}=180^\circ-\widehat{BAC}$. Trong tam giác vuông $BCM$: $a=BC=2R\sin(180^\circ-A)=2R\sin A$.
+\end{itemize}
+Trong cả hai trường hợp: $R=\dfrac{a}{2\sin A}$.}
+\end{hoatdong}
+
+\begin{dl}
+\textit{Định lí sin.} Trong tam giác $ABC$: $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$.
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 40).} Cho tam giác $ABC$ có $\widehat{A}=135^\circ$, $\widehat{C}=15^\circ$ và $b=12$. Tính $a$, $c$, $R$ và số đo góc $B$.
+\par \textit{Giải.} (H.3.11) (Xem Hình 3.11 SGK)\\
+Ta có: $\widehat{B}=180^\circ-(\widehat{A}+\widehat{C})=180^\circ-(135^\circ+15^\circ)=30^\circ$.\\
+Áp dụng Định lí sin, ta có: $\dfrac{a}{\sin135^\circ}=\dfrac{12}{\sin30^\circ}=\dfrac{c}{\sin15^\circ}=2R$.\\
+Suy ra $a=\dfrac{12}{\sin30^\circ}\cdot\sin135^\circ=12\sqrt2$; $c=\dfrac{12}{\sin30^\circ}\cdot\sin15^\circ=24\sin15^\circ\ (\approx 6{,}21)$; $R=\dfrac{12}{2\sin30^\circ}=12$.
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 2 (trang 40).} Cho tam giác $ABC$ có $b=8$, $c=5$ và $\widehat{B}=80^\circ$. Tính số đo các góc, bán kính đường tròn ngoại tiếp và độ dài cạnh còn lại của tam giác.
+\par
+\loigiai{Theo Định lí sin: $\sin C=\dfrac{c\sin B}{b}=\dfrac{5\sin80^\circ}{8}\approx 0{,}6155$. Vì $c<b$ nên $\widehat{C}<\widehat{B}$, do đó $\widehat{C}$ nhọn và $\widehat{C}\approx 37{,}99^\circ$.\\
+$\widehat{A}=180^\circ-\widehat{B}-\widehat{C}\approx 180^\circ-80^\circ-37{,}99^\circ=62{,}01^\circ$.\\
+$R=\dfrac{b}{2\sin B}=\dfrac{8}{2\sin80^\circ}\approx 4{,}06$.\\
+$a=2R\sin A=\dfrac{8\sin A}{\sin80^\circ}\approx\dfrac{8\cdot\sin62{,}01^\circ}{\sin80^\circ}\approx 7{,}17$.}
+\end{lt}
+
+\subsubsection{Giải tam giác và ứng dụng thực tế}
+\begin{itemize}
+\item Việc tính độ dài các cạnh và số đo các góc của một tam giác khi biết một số yếu tố của tam giác đó được gọi là \textit{giải tam giác}.
+\end{itemize}
+
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 40).} Giải tam giác $ABC$, biết $c=14$, $\widehat{A}=60^\circ$, $\widehat{B}=40^\circ$. (Xem hình SGK trang 40)
+\par \textit{Giải.} Ta có $\widehat{C}=180^\circ-(\widehat{A}+\widehat{B})=80^\circ$.\\
+Áp dụng Định lí sin ta có: $\dfrac{a}{\sin60^\circ}=\dfrac{b}{\sin40^\circ}=\dfrac{14}{\sin80^\circ}$.\\
+Suy ra $a=\dfrac{14\sin60^\circ}{\sin80^\circ}\approx 12{,}31$; $b=\dfrac{14\sin40^\circ}{\sin80^\circ}\approx 9{,}14$.
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 3 (trang 40).} Giải tam giác $ABC$, biết $b=32$, $c=45$, $\widehat{A}=87^\circ$.
+\par
+\loigiai{Theo Định lí côsin:
+\[a^2=b^2+c^2-2bc\cos A=32^2+45^2-2\cdot32\cdot45\cdot\cos87^\circ\approx 2898{,}27\Rightarrow a\approx 53{,}84.\]
+\[\cos B=\dfrac{a^2+c^2-b^2}{2ac}\approx\dfrac{2898{,}27+2025-1024}{2\cdot53{,}84\cdot45}\approx 0{,}805\Rightarrow \widehat{B}\approx 36{,}41^\circ.\]
+\[\widehat{C}=180^\circ-\widehat{A}-\widehat{B}\approx 180^\circ-87^\circ-36{,}41^\circ=56{,}59^\circ.\]}
+\end{lt}
+
+\begin{chuy}
+Chú ý. Áp dụng các Định lí côsin, sin và sử dụng máy tính cầm tay, ta có thể tính (gần đúng) các cạnh và các góc của một tam giác trong các trường hợp sau:
+\begin{itemize}
+\item Biết hai cạnh và góc xen giữa;
+\item Biết ba cạnh;
+\item Biết một cạnh và hai góc kề.
+\end{itemize}
+\end{chuy}
+
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 40).} Trở lại \textit{tình huống mở đầu}, theo các bước sau, ta có thể tiến hành đo khoảng cách từ vị trí $A$ trên bờ hồ Hoàn Kiếm đến Tháp Rùa (H.3.12): (Xem Hình 3.12 SGK)
+\par \textit{Giải.}
+\begin{itemize}
+\item \textit{Bước 1.} Trên bờ, đặt một cọc tiêu tại vị trí $A$ và một cọc tiêu tại vị trí $B$ nào đó. Đo khoảng cách $AB$.
+\item \textit{Bước 2.} Đứng tại $A$, ngắm Tháp Rùa và cọc tiêu $B$ để đo góc tạo bởi hai hướng ngắm đó.
+\item \textit{Bước 3.} Đứng tại $B$, ngắm cọc tiêu $A$ và Tháp Rùa để đo góc tạo bởi hai hướng ngắm đó.
+\item \textit{Bước 4.} Gọi $C$ là vị trí của Tháp Rùa. Áp dụng Định lí sin cho tam giác $ABC$ để tính độ dài cạnh $AC$.
+\end{itemize}
+\end{vidumau}
+
+\begin{hoatdong}{Vận dụng 2 trang 40}
+Từ một khu vực có thể quan sát được hai đỉnh núi, ta có thể ngắm và đo để xác định khoảng cách giữa hai đỉnh núi đó. Hãy thảo luận để đưa ra các bước cho một cách đo.
+\par
+\loigiai{Gọi $M$, $N$ là hai đỉnh núi. Một cách đo:
+\begin{itemize}
+\item \textit{Bước 1.} Chọn hai vị trí $A$, $B$ trong khu vực quan sát được cả hai đỉnh núi; đo khoảng cách $AB$.
+\item \textit{Bước 2.} Đứng tại $A$, đo các góc $\widehat{MAB}$, $\widehat{NAB}$ và góc $\widehat{MAN}$.
+\item \textit{Bước 3.} Đứng tại $B$, đo các góc $\widehat{MBA}$, $\widehat{NBA}$.
+\item \textit{Bước 4.} Trong tam giác $ABM$ (biết cạnh $AB$ và hai góc kề), áp dụng Định lí sin tính $AM=\dfrac{AB\sin\widehat{MBA}}{\sin\widehat{AMB}}$; tương tự trong tam giác $ABN$ tính $AN$.
+\item \textit{Bước 5.} Trong tam giác $AMN$ (biết $AM$, $AN$ và góc xen giữa $\widehat{MAN}$), áp dụng Định lí côsin tính
+\[MN=\sqrt{AM^2+AN^2-2AM\cdot AN\cos\widehat{MAN}}.\]
+\end{itemize}}
+\end{hoatdong}
+
+\subsubsection{Công thức tính diện tích tam giác}
+\begin{itemize}
+\item Ta đã biết tính diện tích một tam giác theo chiều cao và độ dài cạnh đáy tương ứng. Liệu còn công thức nào khác để tính diện tích tam giác hay không?
+\end{itemize}
+
+\begin{hoatdong}{Hoạt động 4 trang 41}
+Cho tam giác $ABC$ với $I$ là tâm đường tròn nội tiếp tam giác. (Xem Hình 3.13 SGK)
+\begin{enumerate}[a)]
+\item Nêu mối liên hệ giữa diện tích tam giác $ABC$ và diện tích các tam giác $IBC$, $ICA$, $IAB$.
+\item Tính diện tích tam giác $ABC$ theo $r$, $a$, $b$, $c$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Vì $I$ nằm trong tam giác $ABC$ nên $S_{ABC}=S_{IBC}+S_{ICA}+S_{IAB}$.
+\item Khoảng cách từ $I$ đến mỗi cạnh đều bằng $r$ nên $S_{IBC}=\dfrac12ar$, $S_{ICA}=\dfrac12br$, $S_{IAB}=\dfrac12cr$. Do đó
+\[S_{ABC}=\dfrac12ar+\dfrac12br+\dfrac12cr=\dfrac{(a+b+c)r}{2}.\]
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{dl}
+Công thức tính diện tích tam giác $ABC$: $S=pr=\dfrac{(a+b+c)r}{2}$.
+\end{dl}
+
+\begin{hoatdong}{Hoạt động 5 trang 41}
+Cho tam giác $ABC$ với đường cao $BD$. (Xem Hình 3.14 SGK)
+\begin{enumerate}[a)]
+\item Biểu thị $BD$ theo $AB$ và $\sin A$.
+\item Viết công thức tính diện tích $S$ của tam giác $ABC$ theo $b$, $c$, $\sin A$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Nếu góc $A$ nhọn (Hình 3.14 bên trái): tam giác $ABD$ vuông tại $D$ nên $BD=AB\sin A$.\\
+Nếu góc $A$ tù (Hình 3.14 bên phải): $\widehat{BAD}=180^\circ-A$ nên $BD=AB\sin(180^\circ-A)=AB\sin A$.\\
+(Nếu $A=90^\circ$ thì $D\equiv A$, $BD=AB=AB\sin A$.) Vậy $BD=AB\sin A=c\sin A$.
+\item $S=\dfrac12AC\cdot BD=\dfrac12bc\sin A$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{dl}
+Công thức tính diện tích tam giác $ABC$: $S=\dfrac12bc\sin A=\dfrac12ca\sin B=\dfrac12ab\sin C$.
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 41).} Tính diện tích $S$ của tam giác $ABC$ có $c=4$, $b=6$, $\widehat{A}=150^\circ$.
+\par \textit{Giải.} (H.3.15) (Xem Hình 3.15 SGK)\\
+Ta có: $S=\dfrac12bc\sin A=\dfrac12\cdot6\cdot4\cdot\sin150^\circ=6$.
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 4 (trang 41).} Tính diện tích của tam giác $ABC$ có $b=2$, $\widehat{B}=30^\circ$, $\widehat{C}=45^\circ$.
+\par
+\loigiai{Ta có $\widehat{A}=180^\circ-30^\circ-45^\circ=105^\circ$.\\
+Theo Định lí sin: $c=\dfrac{b\sin C}{\sin B}=\dfrac{2\cdot\dfrac{\sqrt2}{2}}{\dfrac12}=2\sqrt2$.\\
+$\sin105^\circ=\sin(60^\circ+45^\circ)=\sin60^\circ\cos45^\circ+\cos60^\circ\sin45^\circ=\dfrac{\sqrt6+\sqrt2}{4}$.\\
+Do đó $S=\dfrac12bc\sin A=\dfrac12\cdot2\cdot2\sqrt2\cdot\dfrac{\sqrt6+\sqrt2}{4}=\dfrac{\sqrt{12}+2}{2}=\sqrt3+1\approx 2{,}73$.}
+\end{lt}
+
+\begin{chuy}
+Chú ý. Do $\sin A=\dfrac{a}{2R}$ nên từ công thức $S=\dfrac12bc\sin A$, ta có:
+\end{chuy}
+\begin{dl}
+Công thức tính diện tích tam giác $ABC$: $S=\dfrac{abc}{4R}$.
+\end{dl}
+
+\begin{hoatdong}{Thảo luận trang 41}
+Ta đã biết tính $\cos A$ theo độ dài các cạnh của tam giác $ABC$. Liệu $\sin A$ và diện tích $S$ có tính được theo độ dài các cạnh của tam giác $ABC$ hay không?
+\par
+\loigiai{Có. Vì $0^\circ<A<180^\circ$ nên $\sin A>0$ và
+\[\sin A=\sqrt{1-\cos^2A},\quad\text{với } \cos A=\dfrac{b^2+c^2-a^2}{2bc}.\]
+Khi đó $S=\dfrac12bc\sin A=\dfrac12bc\sqrt{1-\cos^2A}$, biến đổi ta được
+\[S^2=\dfrac{(2bc)^2-(b^2+c^2-a^2)^2}{16}=\dfrac{(a+b+c)(b+c-a)(a-b+c)(a+b-c)}{16}=p(p-a)(p-b)(p-c),\]
+tức là $S=\sqrt{p(p-a)(p-b)(p-c)}$ (Công thức Heron).}
+\end{hoatdong}
+
+\begin{dl}
+\textit{Công thức Heron.} Trong tam giác $ABC$: $S=\sqrt{p(p-a)(p-b)(p-c)}$.
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 6 (trang 42).} Cho tam giác $ABC$ có $a=13$, $b=14$, $c=15$.
+\begin{enumerate}[a)]
+\item Tính $\sin A$.
+\item Tính diện tích $S$ bằng hai cách khác nhau.
+\end{enumerate}
+\par \textit{Giải.} (H.3.16) (Xem Hình 3.16 SGK)
+\begin{enumerate}[a)]
+\item Áp dụng Định lí côsin, ta có:
+\[\cos A=\dfrac{b^2+c^2-a^2}{2bc}=\dfrac{14^2+15^2-13^2}{420}=0{,}6.\]
+Do đó $\sin A=\sqrt{1-\cos^2A}=0{,}8$.
+\item Ta có $S=\dfrac12bc\sin A=84$.\\
+Áp dụng Công thức Heron, ta cũng có thể tính $S$ theo cách thứ hai sau:\\
+Tam giác $ABC$ có nửa chu vi là: $p=\dfrac{a+b+c}{2}=\dfrac{13+14+15}{2}=21$.\\
+Khi đó
+\[S_{ABC}=\sqrt{p(p-a)(p-b)(p-c)}=\sqrt{21\cdot(21-13)\cdot(21-14)\cdot(21-15)}=\sqrt{21\cdot8\cdot7\cdot6}=84.\]
+\end{enumerate}
+\end{vidumau}
+
+\begin{hoatdong}{Vận dụng 3 trang 42}
+Công viên Hoà Bình (Hà Nội) có dạng hình ngũ giác $ABCDE$ như Hình 3.17. Dùng chế độ tính khoảng cách giữa hai điểm của Google Maps, một người xác định được các khoảng cách như trong hình vẽ. Theo số liệu đó, em hãy tính diện tích của công viên Hoà Bình. (Xem Hình 3.17 SGK: $AB=256$ m, $BC=575$ m, $CD=441$ m, $DE=217$ m, $EA=401$ m, $BD=538$ m, $BE=476$ m)
+\par
+\loigiai{Chia ngũ giác thành ba tam giác $BCD$, $BDE$, $BEA$ rồi dùng Công thức Heron.
+\begin{itemize}
+\item Tam giác $BCD$: $p_1=\dfrac{575+441+538}{2}=777$, $S_1=\sqrt{777\cdot202\cdot336\cdot239}\approx 112\,267{,}7$ (m$^2$).
+\item Tam giác $BDE$: $p_2=\dfrac{538+217+476}{2}=615{,}5$, $S_2=\sqrt{615{,}5\cdot77{,}5\cdot398{,}5\cdot139{,}5}\approx 51\,495{,}1$ (m$^2$).
+\item Tam giác $BEA$: $p_3=\dfrac{476+401+256}{2}=566{,}5$, $S_3=\sqrt{566{,}5\cdot90{,}5\cdot165{,}5\cdot310{,}5}\approx 51\,328{,}0$ (m$^2$).
+\end{itemize}
+Diện tích công viên: $S=S_1+S_2+S_3\approx 215\,090{,}8$ (m$^2$), tức khoảng $21{,}5$ ha.}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{Định lí côsin}
 
@@ -26,38 +333,9 @@ c^2&=a^2+b^2-2ab\cos C.
 \end{aligned}\]
 \end{nhanxet}
 
-\subsubsection{Định lí sin}
-
-\begin{dinhli}[Định lí sin]
-Trong tam giác $ABC$ có bán kính đường tròn ngoại tiếp $R$: \[\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R.\]
-\end{dinhli}
-
-\subsubsection{Giải tam giác và ứng dụng thực tế}
-
-\begin{dinhnghia}[Giải tam giác]
-Việc tính độ dài các cạnh và số đo các góc của một tam giác khi biết một số yếu tố của tam giác đó được gọi là \textbf{giải tam giác}.
-\end{dinhnghia}
-
-\begin{chuy}
-Áp dụng các định lí côsin, sin và sử dụng máy tính cầm tay, ta có thể tính (gần đúng) các cạnh và các góc của một tam giác trong các trường hợp sau:
-\begin{itemize}
-	\item Biết hai cạnh và góc xen giữa;
-	\item Biết ba cạnh;
-	\item Biết một cạnh và hai góc kề.
-\end{itemize}
-\end{chuy}
-
-\subsubsection{Công thức tính diện tích tam giác}
-
-\begin{congthuc}[Diện tích tam giác $ABC$]
-\begin{itemize}
-	\item $S=pr=\dfrac{(a+b+c)r}{2}$;
-	\item $S=\dfrac{1}{2}bc\sin A=\dfrac{1}{2}ca\sin B=\dfrac{1}{2}ab\sin C$;
-	\item $S=\dfrac{abc}{4R}$;
-	\item $S=\sqrt{p(p-a)(p-b)(p-c)}$ (công thức Heron),
-\end{itemize}
-với $p=\dfrac{a+b+c}{2}$ là nửa chu vi, $r$ là bán kính đường tròn nội tiếp, $R$ là bán kính đường tròn ngoại tiếp.
-\end{congthuc}
+\begin{emcobiet}
+Heron (Heron of Alexandria) là một nhà phát minh, nhà toán học Hy Lạp, sống vào khoảng thế kỉ I. Mặc dù cỗ máy với động cơ hơi nước đầu tiên trên thế giới ra đời ở thế kỉ XVIII -- một sự kiện quan trọng góp phần tạo nên cuộc cách mạng công nghiệp lần thứ nhất, nhưng chính Heron là người đầu tiên mô tả một mô hình đơn giản cho phép biến hơi nước thành chuyển động quay. Trong toán học, Heron mô tả cách tính diện tích của các đa giác đều từ 3 tới 12 cạnh, diện tích một số mặt và thể tích một số hình trong không gian. (Xem hình SGK trang 43: Heron of Alexandria)
+\end{emcobiet}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}

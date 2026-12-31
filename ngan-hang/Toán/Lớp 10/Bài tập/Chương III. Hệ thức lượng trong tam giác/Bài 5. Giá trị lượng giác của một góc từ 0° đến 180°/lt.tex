@@ -3,9 +3,192 @@
 % Chương: Chương III. Hệ thức lượng trong tam giác
 % Bài: Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°
 % Loại: Lý thuyết
-\input{../../../../_lenh/lythuyet.tex}
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết cần nhớ}
+
+\begin{hoatdong}{Khởi động}
+Cho tam giác $ABC$ vuông tại $A$ có $BC=a$, $CA=b$, $AB=c$, $\widehat{ABC}=\alpha$ (Xem Hình 3.1 SGK). Ta có
+\[\sin\alpha=\dfrac{b}{a};\quad \cos\alpha=\dfrac{c}{a};\quad \tan\alpha=\dfrac{b}{c};\quad \cot\alpha=\dfrac{c}{b}.\]
+Bạn đã biết tỉ số lượng giác của một góc nhọn. Đối với góc tù thì sao?
+\par
+\loigiai{Góc tù không thể là góc của một tam giác vuông nên không định nghĩa được tỉ số lượng giác của nó bằng tam giác vuông. Ta mở rộng khái niệm bằng cách dùng nửa đường tròn đơn vị: với góc $\alpha$ $(0^\circ\le\alpha\le 180^\circ)$, lấy điểm $M(x_0;y_0)$ trên nửa đường tròn đơn vị sao cho $\widehat{xOM}=\alpha$, khi đó $\sin\alpha=y_0$, $\cos\alpha=x_0$ (mục 1 dưới đây). Định nghĩa này đúng với cả góc nhọn và góc tù.}
+\end{hoatdong}
+
+\subsubsection{Giá trị lượng giác của một góc}
+\begin{itemize}
+\item Trong mặt phẳng toạ độ $Oxy$, nửa đường tròn tâm $O$, bán kính $R=1$ nằm phía trên trục hoành (H.3.2) được gọi là \textit{nửa đường tròn đơn vị}. (Xem Hình 3.2 SGK)
+\item Cho trước một góc $\alpha$, $0^\circ\le\alpha\le 180^\circ$. Khi đó, có duy nhất điểm $M(x_0;\,y_0)$ trên nửa đường tròn đơn vị nói trên để $\widehat{xOM}=\alpha$.
+\end{itemize}
+
+\begin{hoatdong}{Hoạt động 1 trang 34}
+\begin{enumerate}[a)]
+\item Nêu nhận xét về vị trí của điểm $M$ trên nửa đường tròn đơn vị trong mỗi trường hợp sau: $\alpha=90^\circ$; $\alpha<90^\circ$; $\alpha>90^\circ$.
+\item Khi $0^\circ<\alpha<90^\circ$, nêu mối quan hệ giữa $\cos\alpha$, $\sin\alpha$ với hoành độ và tung độ của điểm $M$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Khi $\alpha=90^\circ$: $M$ trùng với điểm $C(0;1)$, tức $M$ nằm trên trục tung.\\
+Khi $\alpha<90^\circ$: $M$ nằm bên phải trục tung (thuộc cung $AC$, $x_0>0$).\\
+Khi $\alpha>90^\circ$: $M$ nằm bên trái trục tung (thuộc cung $CB$, $x_0<0$).
+\item Gọi $H$ là hình chiếu của $M$ lên $Ox$. Tam giác $OHM$ vuông tại $H$, cạnh huyền $OM=1$, $\widehat{MOH}=\alpha$ nên
+\[\cos\alpha=\dfrac{OH}{OM}=x_0,\qquad \sin\alpha=\dfrac{MH}{OM}=y_0.\]
+Vậy $\cos\alpha$ bằng hoành độ, $\sin\alpha$ bằng tung độ của điểm $M$.
+\end{enumerate}
+}
+\end{hoatdong}
+
+\begin{itemize}
+\item Mở rộng khái niệm tỉ số lượng giác của một góc nhọn cho một góc bất kì từ $0^\circ$ đến $180^\circ$, ta có định nghĩa sau:
+\item Với mỗi góc $\alpha$ $(0^\circ\le\alpha\le 180^\circ)$, gọi $M(x_0;\,y_0)$ là điểm trên nửa đường tròn đơn vị sao cho $\widehat{xOM}=\alpha$. Khi đó:
+\begin{itemize}
+\item \textit{sin} của góc $\alpha$ là tung độ $y_0$ của điểm $M$, được kí hiệu là $\sin\alpha$;
+\item \textit{côsin} của góc $\alpha$ là hoành độ $x_0$ của điểm $M$, được kí hiệu là $\cos\alpha$;
+\item Khi $\alpha\ne 90^\circ$ (hay là $x_0\ne 0$), \textit{tang} của $\alpha$ là $\dfrac{y_0}{x_0}$, được kí hiệu là $\tan\alpha$;
+\item Khi $\alpha\ne 0^\circ$ và $\alpha\ne 180^\circ$ (hay là $y_0\ne 0$), \textit{côtang} của $\alpha$ là $\dfrac{x_0}{y_0}$, được kí hiệu là $\cot\alpha$.
+\end{itemize}
+\item Từ định nghĩa trên, ta có:
+\end{itemize}
+
+\begin{dl}
+$\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}$ $(\alpha\ne 90^\circ)$; $\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}$ $(\alpha\ne 0^\circ$ và $\alpha\ne 180^\circ)$; $\tan\alpha=\dfrac{1}{\cot\alpha}$ $(\alpha\notin\{0^\circ;90^\circ;180^\circ\})$.
+\end{dl}
+
+\begin{itemize}
+\item Sau đây là bảng giá trị lượng giác (GTLG) của một số góc đặc biệt mà em nên nhớ.
+\end{itemize}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+GTLG $\backslash\,\alpha$ & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ & $180^\circ$ \\ \hline
+$\sin\alpha$ & $0$ & $\dfrac{1}{2}$ & $\dfrac{\sqrt2}{2}$ & $\dfrac{\sqrt3}{2}$ & $1$ & $0$ \\ \hline
+$\cos\alpha$ & $1$ & $\dfrac{\sqrt3}{2}$ & $\dfrac{\sqrt2}{2}$ & $\dfrac{1}{2}$ & $0$ & $-1$ \\ \hline
+$\tan\alpha$ & $0$ & $\dfrac{\sqrt3}{3}$ & $1$ & $\sqrt3$ & $\|$ & $0$ \\ \hline
+$\cot\alpha$ & $\|$ & $\sqrt3$ & $1$ & $\dfrac{\sqrt3}{3}$ & $0$ & $\|$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{center}Bảng 3.1\end{center}
+\begin{chuy}
+Trong bảng, kí hiệu $\|$ chỉ giá trị lượng giác tương ứng không xác định.
+\end{chuy}
+
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 35).} Tìm các giá trị lượng giác của góc $135^\circ$.
+\par \textit{Giải.} (H.3.3) (Xem Hình 3.3 SGK)\\
+Gọi $M$ là điểm trên nửa đường tròn đơn vị sao cho $\widehat{xOM}=135^\circ$. Gọi $N$, $P$ tương ứng là hình chiếu vuông góc của $M$ lên các trục $Ox$, $Oy$.\\
+Vì $\widehat{xOM}=135^\circ$ nên $\widehat{MON}=45^\circ$, $\widehat{MOP}=45^\circ$. Vậy các tam giác $MON$, $MOP$ là vuông cân với cạnh huyền $OM=1$. Từ đó, ta có $ON=OP=\dfrac{\sqrt2}{2}$. Mặt khác, điểm $M$ nằm bên trái trục tung nên có toạ độ là $\left(-\dfrac{\sqrt2}{2};\dfrac{\sqrt2}{2}\right)$.\\
+Theo định nghĩa, ta có:
+\[\sin135^\circ=\dfrac{\sqrt2}{2};\qquad \cos135^\circ=-\dfrac{\sqrt2}{2};\qquad \tan135^\circ=-1;\qquad \cot135^\circ=-1.\]
+\end{vidumau}
+
+\begin{lt}
+\textit{Luyện tập 1 (trang 35).} Tìm các giá trị lượng giác của góc $120^\circ$ (H.3.4). (Xem Hình 3.4 SGK)
+\par
+\loigiai{Gọi $M$ là điểm trên nửa đường tròn đơn vị sao cho $\widehat{xOM}=120^\circ$; $N$, $P$ lần lượt là hình chiếu vuông góc của $M$ lên $Ox$, $Oy$.\\
+Ta có $\widehat{MON}=180^\circ-120^\circ=60^\circ$. Tam giác $MON$ vuông tại $N$, $OM=1$ nên $ON=OM\cos60^\circ=\dfrac12$, $MN=OM\sin60^\circ=\dfrac{\sqrt3}{2}$.\\
+$M$ nằm bên trái trục tung nên $M\left(-\dfrac12;\dfrac{\sqrt3}{2}\right)$. Do đó
+\[\sin120^\circ=\dfrac{\sqrt3}{2};\quad \cos120^\circ=-\dfrac12;\quad \tan120^\circ=\dfrac{\sqrt3/2}{-1/2}=-\sqrt3;\quad \cot120^\circ=-\dfrac{1}{\sqrt3}=-\dfrac{\sqrt3}{3}.\]}
+\end{lt}
+
+\begin{itemize}
+\item Ta có thể sử dụng máy tính cầm tay để tính (đúng hoặc gần đúng) các giá trị lượng giác của một góc và tính góc khi biết giá trị lượng giác của góc đó.
+\item Chẳng hạn, với một loại máy tính cầm tay, sau khi mở máy ta bấm phím \fbox{SHIFT} \fbox{MODE} (SETUP) rồi bấm phím \fbox{3} để chọn đơn vị đo góc là ``độ''. Sau đó tính giá trị lượng giác của góc hoặc tính góc khi biết giá trị lượng giác của góc đó. (Xem hình máy tính cầm tay SGK trang 35)
+\item Tính giá trị lượng giác của một số góc:
+\end{itemize}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Tính & Bấm phím & Kết quả \\ \hline
+$\sin48^\circ50'40''$ & \fbox{sin} \fbox{4} \fbox{8} \fbox{$^\circ\,'\,''$} \fbox{5} \fbox{0} \fbox{$^\circ\,'\,''$} \fbox{4} \fbox{0} \fbox{$^\circ\,'\,''$} \fbox{=} & $\sin48^\circ50'40''\approx 0{,}7529256291$ \\ \hline
+$\cos112^\circ12'45''$ & \fbox{cos} \fbox{1} \fbox{1} \fbox{2} \fbox{$^\circ\,'\,''$} \fbox{1} \fbox{2} \fbox{$^\circ\,'\,''$} \fbox{4} \fbox{5} \fbox{$^\circ\,'\,''$} \fbox{=} & $\cos112^\circ12'45''\approx -0{,}3780427715$ \\ \hline
+$\tan15^\circ$ & \fbox{tan} \fbox{1} \fbox{5} \fbox{=} & $\tan15^\circ=2-\sqrt3$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Tìm góc khi biết một giá trị lượng giác của góc đó:
+\end{itemize}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Tìm $x$, biết & Bấm phím & Kết quả \\ \hline
+$\sin x=0{,}3456$ & \fbox{SHIFT} \fbox{sin} ($\sin^{-1}$) \fbox{0} \fbox{$\bullet$} \fbox{3} \fbox{4} \fbox{5} \fbox{6} \fbox{=} \fbox{$^\circ\,'\,''$} & $x\approx 20^\circ13'7''$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{chuy}
+Chú ý.
+\begin{itemize}
+\item Khi tìm $x$ biết $\sin x$, máy tính chỉ đưa ra giá trị $x\le 90^\circ$.
+\item Muốn tìm $x$ khi biết $\cos x$, $\tan x$, ta cũng làm tương tự như trên, chỉ thay phím \fbox{sin} tương ứng bởi phím \fbox{cos}, \fbox{tan}.
+\end{itemize}
+\end{chuy}
+
+\subsubsection{Mối quan hệ giữa các giá trị lượng giác của hai góc bù nhau}
+\begin{itemize}
+\item Ở lớp 9, em đã biết mối quan hệ giữa tỉ số lượng giác của hai góc phụ nhau. Trong mục này, em hãy tìm mối quan hệ giữa các giá trị lượng giác của hai góc bù nhau.
+\item Đối với một góc $\alpha$ tuỳ ý $(0^\circ\le\alpha\le 180^\circ)$, gọi $M$, $M'$ là hai điểm trên nửa đường tròn đơn vị tương ứng với hai góc bù nhau $\alpha$ và $180^\circ-\alpha$ $\left(\widehat{xOM}=\alpha,\ \widehat{xOM'}=180^\circ-\alpha\right)$ (H.3.5). (Xem Hình 3.5 SGK)
+\end{itemize}
+
+\begin{hoatdong}{Hoạt động 2 trang 36}
+Nêu nhận xét về vị trí của hai điểm $M$, $M'$ đối với trục $Oy$. Từ đó, nêu các mối quan hệ giữa $\sin\alpha$ và $\sin(180^\circ-\alpha)$, giữa $\cos\alpha$ và $\cos(180^\circ-\alpha)$.
+\par
+\loigiai{Vì $\widehat{xOM}=\alpha$ và $\widehat{x'OM'}=180^\circ-\widehat{xOM'}=\alpha$ (với $Ox'$ là tia đối của tia $Ox$) nên hai điểm $M$, $M'$ đối xứng với nhau qua trục $Oy$.\\
+Do đó nếu $M(x_0;y_0)$ thì $M'(-x_0;y_0)$. Suy ra
+\[\sin(180^\circ-\alpha)=y_0=\sin\alpha,\qquad \cos(180^\circ-\alpha)=-x_0=-\cos\alpha.\]}
+\end{hoatdong}
+
+\begin{dl}
+Đối với hai góc bù nhau, $\alpha$ và $180^\circ-\alpha$, ta có:
+\begin{itemize}
+\item $\sin\left(180^\circ-\alpha\right)=\sin\alpha$;
+\item $\cos\left(180^\circ-\alpha\right)=-\cos\alpha$;
+\item $\tan\left(180^\circ-\alpha\right)=-\tan\alpha$ $(\alpha\ne 90^\circ)$;
+\item $\cot\left(180^\circ-\alpha\right)=-\cot\alpha$ $(0^\circ<\alpha<180^\circ)$.
+\end{itemize}
+\end{dl}
+
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 36).} Tính các giá trị lượng giác của các góc $120^\circ$, $135^\circ$, $150^\circ$.
+\par \textit{Giải.} Do các góc $120^\circ$, $135^\circ$, $150^\circ$ tương ứng bù với các góc $60^\circ$, $45^\circ$, $30^\circ$ nên từ Bảng 3.1, ta cũng có bảng các giá trị lượng giác sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+GTLG $\backslash\,\alpha$ & $120^\circ$ & $135^\circ$ & $150^\circ$ \\ \hline
+$\sin\alpha$ & $\dfrac{\sqrt3}{2}$ & $\dfrac{\sqrt2}{2}$ & $\dfrac{1}{2}$ \\ \hline
+$\cos\alpha$ & $-\dfrac{1}{2}$ & $-\dfrac{\sqrt2}{2}$ & $-\dfrac{\sqrt3}{2}$ \\ \hline
+$\tan\alpha$ & $-\sqrt3$ & $-1$ & $-\dfrac{\sqrt3}{3}$ \\ \hline
+$\cot\alpha$ & $-\dfrac{\sqrt3}{3}$ & $-1$ & $-\sqrt3$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{center}Bảng 3.2\end{center}
+\end{vidumau}
+\begin{chuy}
+Hai góc bù nhau có sin bằng nhau; có côsin, tang, côtang đối nhau.
+\end{chuy}
+
+\begin{lt}
+\textit{Luyện tập 2 (trang 36).} Trong Hình 3.6, hai điểm $M$, $N$ ứng với hai góc phụ nhau $\alpha$ và $90^\circ-\alpha$ $\left(\widehat{xOM}=\alpha,\ \widehat{xON}=90^\circ-\alpha\right)$. Chứng minh rằng $\Delta MOP=\Delta NOQ$. Từ đó nêu mối quan hệ giữa $\cos\alpha$ và $\sin(90^\circ-\alpha)$. (Xem Hình 3.6 SGK)
+\par
+\loigiai{Ở Hình 3.6, $P$, $Q$ lần lượt là hình chiếu vuông góc của $M$ lên $Ox$ và của $N$ lên $Oy$.\\
+Hai tam giác vuông $MOP$ (vuông tại $P$) và $NOQ$ (vuông tại $Q$) có: cạnh huyền $OM=ON=1$; $\widehat{MOP}=\alpha$ và $\widehat{NOQ}=90^\circ-\widehat{xON}=90^\circ-(90^\circ-\alpha)=\alpha$.\\
+Do đó $\Delta MOP=\Delta NOQ$ (cạnh huyền -- góc nhọn), suy ra $OP=OQ$.\\
+Mà $OP$ là hoành độ của $M$, tức $OP=\cos\alpha$; $OQ$ là tung độ của $N$, tức $OQ=\sin(90^\circ-\alpha)$. Vậy
+\[\cos\alpha=\sin(90^\circ-\alpha).\]}
+\end{lt}
+\begin{chuy}
+Hai góc phụ nhau có sin góc này bằng côsin góc kia, tang góc này bằng côtang góc kia.
+\end{chuy}
+
+\begin{hoatdong}{Vận dụng trang 37}
+Một chiếc đu quay có bán kính $75$ m, tâm của vòng quay ở độ cao $90$ m (H.3.7), thời gian thực hiện mỗi vòng quay của đu quay là $30$ phút. Nếu một người vào cabin tại vị trí thấp nhất của vòng quay, thì sau $20$ phút quay, người đó ở độ cao bao nhiêu mét? (Xem Hình 3.7 SGK)
+\par
+\loigiai{Mỗi phút đu quay quay được $\dfrac{360^\circ}{30}=12^\circ$, nên sau $20$ phút cabin quay được $20\cdot12^\circ=240^\circ$ tính từ vị trí thấp nhất.\\
+Chọn hệ trục $Oxy$ như Hình 3.7 (gốc $O$ tại tâm vòng quay, đơn vị trên trục là mét). Vị trí thấp nhất ứng với điểm nằm trên tia đối của tia $Oy$. Quay $240^\circ$ từ vị trí đó thì cabin đến điểm $M$ nằm phía trên trục hoành với $\widehat{xOM}=240^\circ-90^\circ=150^\circ$ (nếu quay theo chiều ngược lại thì $\widehat{xOM}=30^\circ$, kết quả không đổi).\\
+Tung độ của $M$ là $75\sin150^\circ=75\cdot\dfrac12=37{,}5$, tức cabin cao hơn tâm vòng quay $37{,}5$ m.\\
+Vậy sau $20$ phút, người đó ở độ cao $90+37{,}5=127{,}5$ (m).}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{Giá trị lượng giác của một góc}
 
@@ -23,17 +206,6 @@ Cho trước một góc $\alpha$, $0^\circ\le\alpha\le180^\circ$. Khi đó, có 
 	\item $\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}=\dfrac{x_0}{y_0}$ $(\alpha\ne0^\circ,\ \alpha\ne180^\circ)$.
 \end{itemize}
 \end{dinhnghia}
-
-\subsubsection{Mối quan hệ giữa các giá trị lượng giác của hai góc bù nhau}
-
-\begin{congthuc}[Hai góc bù nhau]
-\begin{itemize}
-	\item $\sin(180^\circ-\alpha)=\sin\alpha$;
-	\item $\cos(180^\circ-\alpha)=-\cos\alpha$;
-	\item $\tan(180^\circ-\alpha)=-\tan\alpha$ $(\alpha\ne90^\circ)$;
-	\item $\cot(180^\circ-\alpha)=-\cot\alpha$ $(0^\circ<\alpha<180^\circ)$.
-\end{itemize}
-\end{congthuc}
 
 \subsubsection{Các hệ thức lượng giác cơ bản}
 
