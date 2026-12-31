@@ -3,9 +3,277 @@
 % Chương: Chương IV. Quan hệ song song trong không gian
 % Bài: Bài 10. Đường thẳng và mặt phẳng trong không gian
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch bài dạy
+% Nguồn: SGK Toán 11 Kết nối tri thức, tập một (soạn lại theo SGK ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
+
+\begin{hoatdong}{Khởi động}
+Điểm, đường thẳng và mối quan hệ liên thuộc giữa hai đối tượng hình học này đã được giới thiệu trong Hình học phẳng. Bài này tiếp tục trình bày một đối tượng hình học khác là mặt phẳng, đồng thời nghiên cứu mối quan hệ liên thuộc giữa điểm, đường thẳng với mặt phẳng.
+\par
+\loigiai{Trong bài này ta tìm hiểu: khái niệm mặt phẳng và cách biểu diễn; điểm thuộc, không thuộc mặt phẳng; các tính chất thừa nhận của hình học không gian; ba cách xác định một mặt phẳng; giao tuyến của hai mặt phẳng, giao điểm của đường thẳng và mặt phẳng; hình chóp và hình tứ diện.}
+\end{hoatdong}
+
+\subsubsection{Khái niệm mở đầu}
+\begin{itemize}
+\item Mặt bảng, màn hình máy tính hay mặt nước lúc tĩnh lặng là một số hình ảnh về một phần của mặt phẳng. Mặt phẳng không có bề dày và không có giới hạn. (Xem hình SGK trang 71)
+\end{itemize}
+\begin{chuy}
+Chú ý.
+\begin{itemize}
+\item Để biểu diễn mặt phẳng ta thường dùng một hình bình hành và viết tên của mặt phẳng vào một góc của hình. Ta cũng có thể sử dụng một góc và viết tên của mặt phẳng ở bên trong góc đó. (Xem Hình 4.1 SGK)
+\item Để kí hiệu mặt phẳng ta dùng chữ cái in hoa hoặc chữ cái Hy Lạp đặt trong dấu ngoặc ( ). Trong Hình 4.1, ta có mặt phẳng $(P)$ và mặt phẳng $(\alpha)$.
+\end{itemize}
+\end{chuy}
+\begin{hoatdong}{Câu hỏi trang 71}
+Hãy tìm một số hình ảnh của mặt phẳng trong thực tế.
+\par
+\loigiai{Mặt bàn, mặt sàn nhà, mặt tường, trang giấy, mặt gương, mặt kính cửa sổ, mặt sân bóng, \ldots}
+\end{hoatdong}
+\begin{hoatdong}{Hoạt động 1 trang 71}
+Chấm phạt đền trên sân bóng đá cho ta hình ảnh về một điểm thuộc một mặt phẳng. Hãy tìm thêm các ví dụ khác cũng gợi cho ta hình ảnh đó. (Xem Hình 4.2 SGK)
+\par
+\loigiai{Chẳng hạn: một chấm mực trên trang giấy; một chiếc đinh đóng trên mặt tường; tâm của bàn cờ trên mặt bàn; một bóng đèn gắn sát trần nhà; giao điểm của hai đường kẻ trên mặt sân.}
+\end{hoatdong}
+\begin{dl}
+\begin{itemize}
+\item[--] Điểm $A$ \textit{thuộc mặt phẳng} $(P)$, kí hiệu $A\in(P)$.
+\item[--] Điểm $B$ \textit{không thuộc mặt phẳng} $(P)$, kí hiệu $B\notin(P)$.
+\end{itemize}
+Nếu $A\in(P)$ ta còn nói $A$ nằm trên $(P)$, hoặc $(P)$ chứa $A$, hoặc $(P)$ đi qua $A$.
+\end{dl}
+\begin{chuy}
+Chú ý. Để nghiên cứu hình học không gian, ta thường vẽ các hình đó lên bảng hoặc lên giấy. Hình vẽ đó được gọi là hình biểu diễn của một hình không gian. Hình biểu diễn của một hình không gian cần tuân thủ những quy tắc sau:
+\begin{itemize}
+\item Hình biểu diễn của đường thẳng là đường thẳng, của đoạn thẳng là đoạn thẳng.
+\item Hình biểu diễn của hai đường thẳng song song là hai đường thẳng song song, của hai đường thẳng cắt nhau là hai đường thẳng cắt nhau.
+\item Hình biểu diễn giữ nguyên quan hệ liên thuộc giữa điểm và đường thẳng.
+\item Dùng nét vẽ liền để biểu diễn cho đường nhìn thấy và nét đứt đoạn để biểu diễn cho đường bị che khuất.
+\end{itemize}
+Các quy tắc khác sẽ được học ở phần sau. (Xem Hình 4.3 SGK: Hình biểu diễn của hình chóp tam giác đều và hình lập phương)
+\end{chuy}
+
+\subsubsection{Các tính chất thừa nhận}
+\begin{hoatdong}{Hoạt động 2 trang 72}
+Chiếc xà ngang đặt tựa lên hai điểm $A$, $B$ của trụ nhảy thể hiện hình ảnh của một đường thẳng đi qua hai điểm đó. Có thể tìm được một đường thẳng khác cũng đi qua hai điểm $A$, $B$ hay không? (Xem hình SGK trang 72)
+\par
+\loigiai{Không. Chỉ có đúng một đường thẳng đi qua hai điểm phân biệt $A$, $B$.}
+\end{hoatdong}
+\begin{dl}
+Có một và chỉ một đường thẳng đi qua hai điểm phân biệt.
+\end{dl}
+\begin{hoatdong}{Câu hỏi trang 72}
+Có bao nhiêu đường thẳng đi qua hai điểm trong số ba điểm không thẳng hàng?
+\par
+\loigiai{Gọi ba điểm không thẳng hàng là $A$, $B$, $C$. Mỗi cặp hai điểm xác định đúng một đường thẳng và các đường thẳng này phân biệt nên có $3$ đường thẳng: $AB$, $BC$, $CA$.}
+\end{hoatdong}
+\begin{hoatdong}{Hoạt động 3 trang 72}
+Trong Hình 4.4 là một khối rubik có bốn đỉnh và bốn mặt, mỗi mặt là một tam giác. (Xem Hình 4.4 SGK)
+\begin{enumerate}[a)]
+\item Đặt khối rubik sao cho ba đỉnh của mặt màu đỏ đều nằm trên mặt bàn. Khi đó, mặt màu đỏ của khối rubik có nằm trên mặt bàn hay không?
+\item Có thể đặt khối rubik sao cho bốn đỉnh của nó đều nằm trên mặt bàn hay không?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Có. Mặt màu đỏ nằm trên mặt bàn.
+\item Không. Khi ba đỉnh nằm trên mặt bàn thì đỉnh còn lại luôn nằm phía trên mặt bàn, nên bốn đỉnh không thể cùng nằm trên mặt bàn.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+Có một và chỉ một mặt phẳng đi qua ba điểm không thẳng hàng.
+\end{dl}
+\begin{dl}
+Tồn tại bốn điểm không cùng thuộc một mặt phẳng.
+\end{dl}
+\begin{nhanxet}
+Nhận xét. Một mặt phẳng hoàn toàn xác định nếu biết ba điểm không thẳng hàng thuộc mặt phẳng đó. Ta kí hiệu mặt phẳng đi qua ba điểm không thẳng hàng $A$, $B$, $C$ là $(ABC)$. Nếu có nhiều điểm cùng thuộc một mặt phẳng thì ta nói những điểm đó \textit{đồng phẳng}. Nếu không có mặt phẳng nào chứa các điểm đó thì ta nói những điểm đó \textit{không đồng phẳng}.
+\end{nhanxet}
+(Xem hình SGK trang 72: Cửu đỉnh bằng đồng ở cố đô Huế là một di sản văn hoá có giá trị to lớn của Việt Nam.)
+\begin{hoatdong}{Câu hỏi trang 72}
+Có bao nhiêu mặt phẳng đi qua ba điểm thẳng hàng?
+\par
+\loigiai{Ba điểm thẳng hàng cùng nằm trên một đường thẳng $d$. Mọi mặt phẳng chứa $d$ đều đi qua ba điểm đó, mà có vô số mặt phẳng chứa $d$. Vậy có vô số mặt phẳng đi qua ba điểm thẳng hàng.}
+\end{hoatdong}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 72).} Cho bốn điểm $A$, $B$, $C$, $D$ không đồng phẳng (H.4.5). Có bao nhiêu mặt phẳng đi qua ba trong số bốn điểm đã cho? (Xem Hình 4.5 SGK)
+\par \textit{Giải.} Có 4 mặt phẳng đi qua ba trong số bốn điểm đã cho, đó là các mặt phẳng $(DAB)$, $(DAC)$, $(DBC)$ và $(ABC)$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 72).} Cho tứ giác $ABCD$. Có bao nhiêu mặt phẳng đi qua ba trong số bốn đỉnh của tứ giác đó?
+\par
+\loigiai{Bốn đỉnh của tứ giác $ABCD$ cùng nằm trong một mặt phẳng và ba đỉnh bất kì của tứ giác không thẳng hàng. Mặt phẳng đi qua ba đỉnh bất kì là duy nhất và chính là mặt phẳng chứa tứ giác. Vậy chỉ có $1$ mặt phẳng, đó là mặt phẳng $(ABCD)$.}
+\end{lt}
+\begin{hoatdong}{Vận dụng 1 trang 72}
+Hãy giải thích tại sao trong thực tiễn có nhiều đồ vật được thiết kế gồm ba chân như chân đỡ máy ảnh, giá treo tranh, kiềng ba chân treo nồi,\ldots{} (Xem hình SGK trang 73)
+\par
+\loigiai{Ba đầu chân là ba điểm không thẳng hàng nên luôn có một và chỉ một mặt phẳng đi qua chúng. Vì vậy dù mặt đất có gồ ghề, ba chân luôn cùng chạm đất, đồ vật đứng vững, không bị cập kênh. Với bốn chân trở lên, các đầu chân có thể không đồng phẳng với mặt đất nên dễ bị cập kênh.}
+\end{hoatdong}
+\begin{hoatdong}{Hoạt động 4 trang 73}
+Căng một sợi dây sao cho hai đầu của sợi dây nằm trên mặt bàn. Khi đó, sợi dây có nằm trên mặt bàn hay không? (Xem hình SGK trang 73)
+\par
+\loigiai{Có. Sợi dây căng thẳng nằm hoàn toàn trên mặt bàn.}
+\end{hoatdong}
+\begin{dl}
+Nếu một đường thẳng có hai điểm phân biệt thuộc một mặt phẳng thì tất cả các điểm của đường thẳng đều thuộc mặt phẳng đó.
+\end{dl}
+\begin{chuy}
+Chú ý. Nếu mọi điểm của đường thẳng $d$ đều thuộc mặt phẳng $(P)$ thì ta nói đường thẳng $d$ nằm trong $(P)$ hoặc $(P)$ chứa $d$. Khi đó ta kí hiệu là $d\subset(P)$ hoặc $(P)\supset d$.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 73).} Cho tam giác $ABC$ và một điểm $M$ thuộc đường thẳng $BC$ (H.4.6). (Xem Hình 4.6 SGK)
+\begin{enumerate}[a)]
+\item Điểm $M$ có thuộc mặt phẳng $(ABC)$ hay không?
+\item Đường thẳng $AM$ có nằm trong mặt phẳng $(ABC)$ hay không?
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Đường thẳng $BC$ có hai điểm phân biệt $B$, $C$ thuộc mặt phẳng $(ABC)$ nên đường thẳng $BC$ nằm trong mặt phẳng $(ABC)$. Vì $M$ thuộc đường thẳng $BC$ nên $M$ thuộc mặt phẳng $(ABC)$.
+\item Đường thẳng $AM$ có hai điểm phân biệt $A$, $M$ thuộc mặt phẳng $(ABC)$ nên đường thẳng $AM$ nằm trong mặt phẳng $(ABC)$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 73).} Trong Ví dụ 2, lấy điểm $N$ thuộc đường thẳng $AB$ sao cho $N$ khác $M$. Đường thẳng $MN$ có thuộc mặt phẳng $(ABC)$ hay không?
+\par
+\loigiai{Đường thẳng $AB$ có hai điểm phân biệt $A$, $B$ thuộc $(ABC)$ nên $AB\subset(ABC)$, do đó $N\in(ABC)$. Theo Ví dụ 2, $M\in(ABC)$. Đường thẳng $MN$ có hai điểm phân biệt $M$, $N$ thuộc $(ABC)$ nên $MN\subset(ABC)$. Vậy đường thẳng $MN$ nằm trong mặt phẳng $(ABC)$.}
+\end{lt}
+\begin{hoatdong}{Hoạt động 5 trang 73}
+Trong Hình 4.7, mặt nước và thành bể có giao nhau theo đường thẳng hay không? (Xem Hình 4.7 SGK)
+\par
+\loigiai{Có. Mặt nước và mỗi thành bể giao nhau theo một đường thẳng (đường mép nước trên thành bể).}
+\end{hoatdong}
+\begin{dl}
+Nếu hai mặt phẳng phân biệt có điểm chung thì các điểm chung của hai mặt phẳng là một đường thẳng đi qua điểm chung đó.
+\end{dl}
+\begin{chuy}
+Chú ý. Đường thẳng chung $d$ (nếu có) của hai mặt phẳng phân biệt $(P)$ và $(Q)$ được gọi là \textit{giao tuyến} của hai mặt phẳng đó và kí hiệu là $d=(P)\cap(Q)$.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 74).} Cho tam giác $ABC$ và một điểm $S$ không thuộc mặt phẳng $(ABC)$. Gọi $M$, $N$ lần lượt là trung điểm của các đoạn thẳng $AB$, $AC$ (H.4.8). (Xem Hình 4.8 SGK)
+\begin{enumerate}[a)]
+\item Chỉ ra một điểm chung của hai mặt phẳng $(SBN)$, $(SCM)$ và khác điểm $S$.
+\item Giao tuyến của hai mặt phẳng $(SBN)$ và $(SCM)$ có đi qua trọng tâm của tam giác $ABC$ hay không?
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Trong tam giác $ABC$, hai đường trung tuyến $BN$ và $CM$ cắt nhau tại trọng tâm $G$ của tam giác. Điểm $G$ thuộc $BN$ nên cũng thuộc mặt phẳng $(SBN)$. Điểm $G$ thuộc $CM$ nên cũng thuộc mặt phẳng $(SCM)$. Vậy $G$ là một điểm chung của hai mặt phẳng $(SBN)$ và $(SCM)$.
+\item Vì $S$, $G$ là hai điểm chung của hai mặt phẳng $(SBN)$ và $(SCM)$ nên giao tuyến của hai mặt phẳng này là đường thẳng $SG$. Đường thẳng này đi qua trọng tâm $G$ của tam giác $ABC$.
+\end{enumerate}
+\end{vidumau}
+\begin{chuy}
+Để xác định giao tuyến của hai mặt phẳng, ta tìm hai điểm cùng thuộc cả hai mặt phẳng đó.
+\end{chuy}
+\begin{nhanxet}
+Nhận xét. Hai đường trung tuyến trong một tam giác cắt nhau tại trọng tâm của tam giác là một tính chất đã được học trong hình học phẳng. Trong ví dụ trên, tính chất này đã được áp dụng cho tam giác $ABC$ trong mặt phẳng $(ABC)$.
+\end{nhanxet}
+Trong trường hợp tổng quát, ta có tính chất sau:
+\begin{dl}
+Trên mỗi mặt phẳng, tất cả các kết quả đã biết trong hình học phẳng đều đúng.
+\end{dl}
+\begin{lt}
+\textit{Luyện tập 3 (trang 74).} Trong Ví dụ 3, hãy xác định giao tuyến của hai mặt phẳng $(SBM)$ và $(SCN)$.
+\par
+\loigiai{Vì $M$ là trung điểm của $AB$ nên đường thẳng $BM$ đi qua $A$, do đó $A\in(SBM)$. Vì $N$ là trung điểm của $AC$ nên đường thẳng $CN$ đi qua $A$, do đó $A\in(SCN)$. Như vậy $S$ và $A$ là hai điểm chung phân biệt của hai mặt phẳng $(SBM)$ và $(SCN)$. Vậy giao tuyến của hai mặt phẳng đó là đường thẳng $SA$.}
+\end{lt}
+
+\subsubsection{Cách xác định một mặt phẳng}
+Ở mục 2, ta đã thừa nhận kết quả sau:
+\begin{dl}
+Một mặt phẳng được hoàn toàn xác định khi biết nó đi qua ba điểm không thẳng hàng.
+\end{dl}
+Mục này sẽ tiếp tục giới thiệu thêm hai cách xác định một mặt phẳng.
+\begin{hoatdong}{Hoạt động 6 trang 74}
+Cho đường thẳng $d$ và điểm $A$ không thuộc $d$. Trên đường thẳng $d$ lấy hai điểm phân biệt $B$, $C$ (H.4.9). Mặt phẳng $(ABC)$ có chứa điểm $A$ và đường thẳng $d$ hay không? Mặt phẳng $(ABC)$ có chứa hai đường thẳng $AB$ và $BC$ hay không? (Xem Hình 4.9 SGK)
+\par
+\loigiai{Mặt phẳng $(ABC)$ chứa điểm $A$. Đường thẳng $d$ có hai điểm phân biệt $B$, $C$ thuộc $(ABC)$ nên $d\subset(ABC)$. Tương tự, đường thẳng $AB$ có hai điểm $A$, $B$ thuộc $(ABC)$, đường thẳng $BC$ có hai điểm $B$, $C$ thuộc $(ABC)$ nên $(ABC)$ chứa cả hai đường thẳng $AB$ và $BC$.}
+\end{hoatdong}
+\begin{dl}
+\begin{itemize}
+\item Một mặt phẳng được hoàn toàn xác định khi biết nó đi qua một điểm và chứa một đường thẳng không đi qua điểm đó.
+\item Một mặt phẳng được hoàn toàn xác định khi biết nó chứa hai đường thẳng cắt nhau.
+\end{itemize}
+\end{dl}
+\begin{chuy}
+Chú ý. Mặt phẳng được xác định bởi điểm $A$ và đường thẳng $d$ không chứa $A$ được kí hiệu là mp$(A, d)$. Mặt phẳng được xác định bởi hai đường thẳng cắt nhau $a$ và $b$ được kí hiệu là mp$(a, b)$.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 75).} Cho hai đường thẳng cắt nhau $a$, $b$ và gọi $S$ là một điểm không thuộc mp$(a, b)$ (H.4.10). Xác định giao tuyến của mp$(S, a)$ và mp$(S, b)$. (Xem Hình 4.10 SGK)
+\par \textit{Giải.} Gọi $M$ là giao điểm của $a$ và $b$. Vì $M$ thuộc $a$ nên $M$ thuộc mp$(S, a)$. Vì $M$ thuộc $b$ nên $M$ thuộc mp$(S, b)$. Hai điểm $S$, $M$ cùng thuộc mp$(S, a)$ và mp$(S, b)$ nên giao tuyến của hai mặt phẳng đó là đường thẳng $SM$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 4 (trang 75).} Trong Ví dụ 4, vẽ một đường thẳng $c$ cắt cả hai đường thẳng $a$ và $b$. Xác định giao tuyến của hai mặt phẳng: mp$(S, a)$ và mp$(S, c)$; mp$(S, b)$ và mp$(S, c)$.
+\par
+\loigiai{Gọi $P$, $Q$ lần lượt là giao điểm của $c$ với $a$ và $b$ (xét $c$ không đi qua $M$, khi đó $P$, $Q$ phân biệt và $c$ nằm trong mp$(a, b)$ nên $S\notin c$).
+\begin{itemize}
+\item $P\in a$ nên $P\in$ mp$(S, a)$; $P\in c$ nên $P\in$ mp$(S, c)$. Hai điểm $S$, $P$ là điểm chung của hai mặt phẳng nên mp$(S, a)\cap$ mp$(S, c)=SP$.
+\item Tương tự, $S$, $Q$ là hai điểm chung của mp$(S, b)$ và mp$(S, c)$ nên mp$(S, b)\cap$ mp$(S, c)=SQ$.
+\end{itemize}
+(Nếu $c$ đi qua $M$ thì cả hai giao tuyến đều là đường thẳng $SM$.)}
+\end{lt}
+\begin{hoatdong}{Vận dụng 2 trang 75}
+Để tránh cho cửa ra vào không bị va đập vào các đồ dùng xung quanh (do mở cửa quá mạnh hoặc do gió to dập cửa), người ta thường sử dụng một phụ kiện là hít cửa nam châm. Hãy giải thích tại sao khi cửa được hút tới vị trí của nam châm thì cánh cửa được giữ cố định. (Xem hình SGK trang 75)
+\par
+\loigiai{Cánh cửa luôn chứa đường thẳng đi qua các bản lề (trục quay). Khi cửa được hút tới nam châm, cánh cửa còn chứa thêm điểm nam châm không thuộc trục đó. Một mặt phẳng hoàn toàn xác định khi biết nó chứa một đường thẳng và một điểm không thuộc đường thẳng đó, nên vị trí cánh cửa được xác định duy nhất, tức là cánh cửa được giữ cố định.}
+\end{hoatdong}
+
+\subsubsection{Hình chóp và hình tứ diện}
+\begin{hoatdong}{Hoạt động 7 trang 75}
+Các hình ảnh dưới đây có đặc điểm chung nào với hình chóp tam giác đều mà em đã học ở lớp 8? (Xem hình SGK trang 75)
+\par
+\loigiai{Mỗi vật đều có một mặt đáy là đa giác, các mặt bên là các tam giác có chung một đỉnh (đỉnh của hình chóp) nằm ngoài mặt phẳng đáy.}
+\end{hoatdong}
+\begin{dl}
+\begin{itemize}
+\item Cho đa giác lồi $A_1A_2\ldots A_n$ và một điểm $S$ nằm ngoài mặt phẳng chứa đa giác đó. Nối $S$ với các đỉnh $A_1, A_2, \ldots, A_n$ để được $n$ tam giác $SA_1A_2, SA_2A_3, \ldots, SA_nA_1$. Hình gồm $n$ tam giác $SA_1A_2, SA_2A_3, \ldots, SA_nA_1$ và đa giác $A_1A_2\ldots A_n$ được gọi là \textit{hình chóp} và kí hiệu là $S.A_1A_2\ldots A_n$.
+\item Trong hình chóp $S.A_1A_2\ldots A_n$, điểm $S$ được gọi là \textit{đỉnh} và đa giác $A_1A_2\ldots A_n$ được gọi là \textit{mặt đáy}; các tam giác $SA_1A_2, SA_2A_3, \ldots, SA_nA_1$ được gọi là các \textit{mặt bên}; các cạnh $SA_1, SA_2, \ldots, SA_n$ được gọi là các \textit{cạnh bên}; các cạnh $A_1A_2, A_2A_3, \ldots, A_nA_1$ được gọi là các \textit{cạnh đáy}.
+\end{itemize}
+\end{dl}
+\begin{chuy}
+Chú ý. Tên của hình chóp được gọi dựa theo tên của đa giác đáy, ví dụ hình chóp có đáy là tứ giác được gọi là hình chóp tứ giác.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 76).} Cho hình chóp $S.ABCD$ (H.4.11). Hình chóp đó có bao nhiêu đỉnh, bao nhiêu cạnh? (Xem Hình 4.11 SGK)
+\par \textit{Giải.} Hình chóp $S.ABCD$ có 5 đỉnh là $S, A, B, C, D$ và có 8 cạnh là $SA, SB, SC, SD, AB, BC, CD, DA$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 5 (trang 76).} Cho hình chóp $S.ABCD$. Gọi tên các mặt bên và mặt đáy của hình chóp đó.
+\par
+\loigiai{Các mặt bên là $SAB$, $SBC$, $SCD$, $SDA$; mặt đáy là tứ giác $ABCD$.}
+\end{lt}
+\begin{hoatdong}{Hoạt động 8 trang 76}
+Trong các hình chóp ở HĐ7, hình chóp nào có ít đỉnh nhất? Xác định số đỉnh, số cạnh và số mặt của hình chóp đó.
+\par
+\loigiai{Kim tự tháp và khối pha lê là hình chóp tứ giác ($5$ đỉnh), khối rubik là hình chóp tam giác. Hình chóp có ít đỉnh nhất là khối rubik (hình chóp tam giác): có $4$ đỉnh, $6$ cạnh và $4$ mặt.}
+\end{hoatdong}
+\begin{dl}
+\begin{itemize}
+\item Cho bốn điểm $A, B, C, D$ không đồng phẳng. Hình gồm bốn tam giác $ABC, ACD, ABD$ và $BCD$ được gọi là \textit{hình tứ diện} và được kí hiệu là $ABCD$.
+\item Trong hình tứ diện $ABCD$, các điểm $A, B, C, D$ được gọi là các \textit{đỉnh} của tứ diện, các đoạn thẳng $AB, BC, CD, DA, AC, BD$ được gọi là các \textit{cạnh} của tứ diện, các tam giác $ABC, ACD, ABD, BCD$ được gọi là các \textit{mặt} của tứ diện.
+\item Trong hình tứ diện, hai cạnh không có đỉnh chung được gọi là \textit{hai cạnh đối diện}, đỉnh không nằm trên một mặt được gọi là \textit{đỉnh đối diện} với mặt đó.
+\end{itemize}
+\end{dl}
+\begin{chuy}
+Hình tứ diện có bốn mặt là các tam giác đều gọi là \textit{hình tứ diện đều}.
+\end{chuy}
+\begin{nhanxet}
+Nhận xét. Hình tứ diện là một hình chóp tam giác mà mặt nào của hình tứ diện cũng có thể được coi là mặt đáy.
+\end{nhanxet}
+\begin{vidumau}
+\textit{Ví dụ 6 (trang 76).} Cho hình tứ diện $ABCD$ và $E$ là một điểm nằm trong tam giác $BCD$. Gọi $F$ là một điểm nằm giữa $A$ và $E$ (H.4.12). Xác định giao điểm của đường thẳng $BF$ và mặt phẳng $(ACD)$. (Xem Hình 4.12 SGK)
+\par \textit{Giải.} Vì điểm $E$ nằm trong tam giác $BCD$ nên đường thẳng $BE$ cắt cạnh $CD$ tại một điểm $M$. Các điểm $A$, $E$ thuộc mặt phẳng $(ABM)$ nên đường thẳng $AE$ thuộc mặt phẳng $(ABM)$, do đó điểm $F$ thuộc mặt phẳng $(ABM)$. Như vậy các điểm $A, B, E, F, M$ cùng thuộc mặt phẳng $(ABM)$.
+
+Trong tam giác $ABM$, đường thẳng $BF$ cắt $AM$ tại $N$. Vì $N$ thuộc $AM$ và $A$, $M$ cùng thuộc mặt phẳng $(ACD)$ nên $N$ thuộc mặt phẳng $(ACD)$. Vậy $N$ là giao điểm của đường thẳng $BF$ và mặt phẳng $(ACD)$.
+\end{vidumau}
+\begin{chuy}
+Để xác định giao điểm của một đường thẳng và một mặt phẳng, ta có thể tìm giao điểm của đường thẳng đó với một đường thẳng nằm trong mặt phẳng đã cho.
+\end{chuy}
+\begin{lt}
+\textit{Luyện tập 6 (trang 76).} Trong Ví dụ 6, xác định giao điểm của đường thẳng $DF$ và mặt phẳng $(ABC)$.
+\par
+\loigiai{Vì $E$ nằm trong tam giác $BCD$ nên đường thẳng $DE$ cắt cạnh $BC$ tại một điểm $P$. Các điểm $A$, $E$ thuộc mặt phẳng $(ADP)$ nên đường thẳng $AE$ nằm trong $(ADP)$, do đó $F\in(ADP)$. Trong tam giác $ADP$, điểm $F$ nằm trong tam giác nên đường thẳng $DF$ cắt $AP$ tại $Q$. Vì $Q$ thuộc $AP$ và $A$, $P$ cùng thuộc mặt phẳng $(ABC)$ nên $Q\in(ABC)$. Vậy $Q$ là giao điểm của đường thẳng $DF$ và mặt phẳng $(ABC)$.}
+\end{lt}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{1. Điểm, đường thẳng, mặt phẳng}
 
@@ -16,39 +284,6 @@
 \item Đường thẳng $d$ nằm trong $(P)$: $d\subset(P)$.
 \end{itemize}
 \textbf{Quy tắc vẽ hình biểu diễn}: đường nhìn thấy vẽ nét liền, đường bị che vẽ nét đứt; giữ nguyên quan hệ thuộc, song song, cắt nhau; tỉ số độ dài trên cùng một đường thẳng không đổi.
-\end{kienthuc}
-
-\subsubsection{2. Các tính chất thừa nhận}
-
-\begin{tinhchat}
-\begin{enumerate}
-\item Có một và chỉ một đường thẳng đi qua hai điểm phân biệt.
-\item Có một và chỉ một mặt phẳng đi qua ba điểm không thẳng hàng.
-\item Tồn tại bốn điểm không cùng thuộc một mặt phẳng.
-\item Nếu một đường thẳng có hai điểm phân biệt thuộc một mặt phẳng thì mọi điểm của đường thẳng đều thuộc mặt phẳng đó.
-\item Nếu hai mặt phẳng phân biệt có điểm chung thì các điểm chung nằm trên một đường thẳng duy nhất, gọi là \textbf{giao tuyến} của hai mặt phẳng.
-\item Trên mỗi mặt phẳng, các kết quả của hình học phẳng đều đúng.
-\end{enumerate}
-\end{tinhchat}
-
-\subsubsection{3. Các cách xác định một mặt phẳng}
-
-\begin{kienthuc}
-Một mặt phẳng được xác định duy nhất khi biết:
-\begin{itemize}
-\item Ba điểm không thẳng hàng thuộc mặt phẳng.
-\item Một đường thẳng và một điểm không thuộc đường thẳng đó.
-\item Hai đường thẳng cắt nhau.
-\end{itemize}
-\end{kienthuc}
-
-\subsubsection{4. Hình chóp và hình tứ diện}
-
-\begin{kienthuc}
-\begin{itemize}
-\item \textbf{Hình chóp} $S.A_1A_2\ldots A_n$: đáy là đa giác lồi $A_1A_2\ldots A_n$, đỉnh $S$ nằm ngoài mặt phẳng đáy, các mặt bên là các tam giác $SA_1A_2$, $SA_2A_3$, …, $SA_nA_1$.
-\item \textbf{Hình tứ diện} $ABCD$: hình gồm bốn tam giác $ABC$, $ACD$, $ABD$, $BCD$ với bốn điểm không đồng phẳng. Bất kì mặt nào cũng có thể coi là đáy.
-\end{itemize}
 \end{kienthuc}
 
 \subsubsection{5. Hai bài toán cơ bản}
@@ -83,7 +318,6 @@ Hai đường thẳng trong không gian cắt nhau trên hình vẽ chưa chắc
 \item Giao tuyến của hai mặt phẳng là đường thẳng chứa mọi điểm chung của chúng.
 \end{itemize}
 \end{emdahoc}
-
 \begin{emcothe}
 \begin{itemize}
 \item Tìm giao tuyến, giao điểm trong hình chóp, hình tứ diện.
