@@ -4,10 +4,215 @@
 % Bài: Bài 12. Số gần đúng và sai số
 % Loại: Lý thuyết
 % Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C6B1-Sogandungvasaiso.tex của thầy Minh
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
+
+\begin{hoatdong}{Khởi động}
+Đỉnh Everest được mệnh danh là ``nóc nhà của thế giới'', bởi đây là đỉnh núi cao nhất trên Trái Đất so với mực nước biển. Có rất nhiều con số khác nhau đã từng được công bố về chiều cao của đỉnh Everest:
+\[8\,848\ \text{m};\ 8\,848{,}13\ \text{m};\ 8\,844{,}43\ \text{m};\ 8\,850\ \text{m};\ldots\]
+Vì sao lại có nhiều kết quả khác nhau như vậy và đâu là con số chính xác? Chúng ta sẽ cùng tìm câu trả lời trong bài học này, sau khi tìm hiểu về số gần đúng và sai số. (Xem hình Đỉnh Everest SGK trang 73)
+\par
+\loigiai{Các phép đo được thực hiện vào những thời điểm khác nhau, bằng những phương pháp và dụng cụ khác nhau, nên mỗi phép đo chỉ cho một giá trị xấp xỉ chiều cao thật của đỉnh Everest. Ta không biết chính xác chiều cao thật (số đúng); các con số trên đều là \textit{số gần đúng}, mỗi số có một sai số nhất định.}
+\end{hoatdong}
+
+\subsubsection{Số gần đúng}
+\begin{hoatdong}{Hoạt động 1 trang 74}
+Ngày 8-12-2020, Trung Quốc và Nepal ra thông cáo chung khẳng định chiều cao mới đo được của đỉnh núi cao nhất thế giới Everest là $8\,848{,}86$ m. (Theo \textit{Tuoitre.vn})
+
+Trong các số được đưa ra ở tình huống mở đầu, số nào gần nhất với số được công bố ở trên?
+\par
+\loigiai{Ta có
+\[|8\,848-8\,848{,}86|=0{,}86;\quad |8\,848{,}13-8\,848{,}86|=0{,}73;\quad |8\,844{,}43-8\,848{,}86|=4{,}43;\quad |8\,850-8\,848{,}86|=1{,}14.\]
+Vậy số gần nhất với số được công bố là $8\,848{,}13$ m.}
+\end{hoatdong}
+\begin{hoatdong}{Hoạt động 2 trang 74}
+Trang và Hoà thực hiện đo thể tích một cốc nước bằng hai ống đong có vạch chia được kết quả như Hình 5.1. Hãy cho biết số đo thể tích trên mỗi ống. (Xem Hình 5.1 SGK)
+\par
+\loigiai{Ống thứ nhất có vạch chia đến $1\ \text{cm}^3$, mực nước ở vạch $13$ nên số đo thể tích là $13\ \text{cm}^3$.
+
+Ống thứ hai có vạch chia đến $0{,}1\ \text{cm}^3$, mực nước nằm ngay trên vạch $13$, gần vạch $13{,}1$ hơn nên số đo thể tích là $13{,}1\ \text{cm}^3$.}
+\end{hoatdong}
+\begin{dl}
+Trong nhiều trường hợp, ta không biết hoặc khó biết số đúng (kí hiệu là $\overline a$) mà chỉ tìm được giá trị khác xấp xỉ nó. Giá trị này được gọi là \textit{số gần đúng}, kí hiệu là $a$.
+\end{dl}
+\begin{itemize}
+\item Chẳng hạn, các số đo khác nhau về chiều cao của đỉnh Everest trong tình huống mở đầu đều là các số gần đúng.
+\end{itemize}
+\begin{hoatdong}{Câu hỏi trang 74}
+Hãy lấy một ví dụ khác về số gần đúng.
+\par
+\loigiai{Chẳng hạn, khi tính toán ta thường lấy $\pi\approx3{,}14$; số $3{,}14$ là một số gần đúng của $\pi$. Hoặc dùng thước đo chiều cao của một bạn được $1{,}6$ m; số $1{,}6$ là một số gần đúng.}
+\end{hoatdong}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 74).} Gọi $d$ là độ dài đường chéo của hình vuông cạnh bằng $1$. Trong hai số $\sqrt2$ và $1{,}41$, số nào là số đúng, số nào là số gần đúng của $d$?
+\par \textit{Giải.} Hình vuông có cạnh bằng $1$ có độ dài của đường chéo là $d=1\cdot\sqrt2=\sqrt2$. Vậy $\sqrt2$ là số đúng; $1{,}41$ là số gần đúng của $d$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 74).} Gọi $P$ là chu vi của đường tròn bán kính $1$ cm. Hãy tìm một giá trị gần đúng của $P$.
+\par
+\loigiai{Chu vi đường tròn bán kính $1$ cm là $P=2\pi\cdot1=2\pi$ (cm). Lấy $\pi\approx3{,}14$ thì $P\approx6{,}28$ cm. Vậy $6{,}28$ là một giá trị gần đúng của $P$.}
+\end{lt}
+\begin{chuy}
+Chú ý. Ta có thể sử dụng máy tính cầm tay để tìm giá trị gần đúng của các biểu thức chứa các số vô tỉ như $\pi$, $\sqrt a$, $\sqrt[3]a$,\ldots Chẳng hạn, dùng máy tính cầm tay để tính $2^9\cdot\sqrt3$, bấm các phím như sau:
+\[\boxed{2}\ \boxed{x^{\blacksquare}}\ \boxed{9}\ \boxed{\blacktriangleright}\ \boxed{\times}\ \boxed{\sqrt{\blacksquare}}\ \boxed{3}\ \boxed{\text{SHIFT}}\ \boxed{\text{MODE}}\ \boxed{6}\ \boxed{3}\ \boxed{=}\]
+Kết quả nhận được có ba chữ số thập phân sau dấu phẩy là $886{,}810$.
+\end{chuy}
+
+\subsubsection{Sai số tuyệt đối và sai số tương đối}
+\paragraph{Sai số tuyệt đối}
+\begin{hoatdong}{Hoạt động 3 trang 74}
+Trong HĐ2, Hoà dùng kính lúp để quan sát mực nước trên ống đo thứ hai được hình ảnh như Hình 5.2. Kí hiệu $\overline a$ ($\text{cm}^3$) là số đo thể tích của nước. (Xem Hình 5.2 SGK)
+
+Quan sát hình vẽ để so sánh $|13-\overline a|$ và $|13{,}1-\overline a|$ rồi cho biết trong hai số đo thể tích $13\ \text{cm}^3$ và $13{,}1\ \text{cm}^3$, số đo nào gần với thể tích của cốc nước hơn.
+\par
+\loigiai{Theo Hình 5.2, mực nước $\overline a$ nằm giữa hai vạch $13$ và $13{,}1$ và gần vạch $13{,}1$ hơn, nên $|13{,}1-\overline a|<|13-\overline a|$.
+
+Vậy số đo $13{,}1\ \text{cm}^3$ gần với thể tích của cốc nước hơn.}
+\end{hoatdong}
+\begin{dl}
+Giá trị $|a-\overline a|$ phản ánh mức độ sai lệch giữa số đúng $\overline a$ và số gần đúng $a$, được gọi là \textit{sai số tuyệt đối} của số gần đúng $a$, kí hiệu là $\Delta_a$, tức là:
+\[\Delta_a=|a-\overline a|.\]
+\end{dl}
+\begin{chuy}
+Chú ý.
+\begin{itemize}
+\item Trên thực tế, nhiều khi ta không biết $\overline a$ nên cũng không biết $\Delta_a$. Tuy nhiên, ta có thể đánh giá được $\Delta_a$ không vượt quá một số dương $d$ nào đó.
+
+Chẳng hạn, trong HĐ3, ta thấy $|13{,}1-\overline a|<|13{,}1-13|=0{,}1$ ($\text{cm}^3$).
+
+Vậy với $a=13{,}1$ ($\text{cm}^3$), sai số tuyệt đối của $a$ không vượt quá $0{,}1\ \text{cm}^3$.
+\item Nếu $\Delta_a\le d$ thì $a-d\le\overline a\le a+d$, khi đó ta viết $\overline a=a\pm d$ và hiểu là số đúng $\overline a$ nằm trong đoạn $[a-d;a+d]$. Do $d$ càng nhỏ thì $a$ càng gần $\overline a$ nên $d$ được gọi là \textit{độ chính xác của số gần đúng}.
+\end{itemize}
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 75).} Một công ty sử dụng dây chuyền A để đóng gạo vào bao với khối lượng mong muốn là $5$ kg. Trên bao bì ghi thông tin khối lượng là $5\pm0{,}2$ kg. Gọi $\overline a$ là khối lượng thực của một bao gạo do dây chuyền A đóng gói. (Xem hình SGK trang 75)
+\begin{enumerate}[a)]
+\item Xác định số đúng, số gần đúng và độ chính xác.
+\item Giá trị của $\overline a$ nằm trong đoạn nào?
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Khối lượng thực của bao gạo $\overline a$ là số đúng. Tuy không biết $\overline a$ nhưng ta xem khối lượng bao gạo là $5$ kg nên $5$ là số gần đúng cho $\overline a$. Độ chính xác là $d=0{,}2$ (kg).
+\item Giá trị của $\overline a$ nằm trong đoạn $[5-0{,}2;\ 5+0{,}2]$ hay $[4{,}8;\ 5{,}2]$.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 75).} Một phép đo đường kính nhân tế bào cho kết quả là $5\pm0{,}3\ \mu\text{m}$. Đường kính thực của nhân tế bào thuộc đoạn nào?
+\par
+\loigiai{Gọi $\overline a$ là đường kính thực của nhân tế bào. Ta có $\overline a=5\pm0{,}3$ nên $\overline a$ thuộc đoạn $[5-0{,}3;\ 5+0{,}3]$ hay $[4{,}7;\ 5{,}3]$ ($\mu$m).}
+\end{lt}
+\begin{chuy}
+Chú ý. Trong các phép đo, độ chính xác $d$ của số gần đúng bằng một nửa đơn vị của thước đo. Chẳng hạn, một thước đo có chia vạch đến xentimét thì mọi giá trị đo nằm giữa $6{,}5$ cm và $7{,}5$ cm đều được coi là $7$ cm. Vì vậy, thước đo có thang đo càng nhỏ thì cho giá trị đo càng chính xác.
+\end{chuy}
+\paragraph{Sai số tương đối}
+\begin{hoatdong}{Hoạt động 4 trang 75}
+Công ty (trong Ví dụ 2) cũng sử dụng dây chuyền B để đóng gạo với khối lượng chính xác là $20$ kg. Trên bao bì ghi thông tin khối lượng là $20\pm0{,}5$ kg.
+
+Khẳng định ``Dây chuyền A tốt hơn dây chuyền B'' là đúng hay sai?
+\par
+\loigiai{Khẳng định sai. Tuy độ chính xác của dây chuyền A ($0{,}2$ kg) nhỏ hơn của dây chuyền B ($0{,}5$ kg), nhưng bao gạo của dây chuyền B nặng gấp $4$ lần. Tính theo tỉ lệ so với khối lượng bao gạo: dây chuyền A sai lệch không quá $\dfrac{0{,}2}5=4\%$, dây chuyền B sai lệch không quá $\dfrac{0{,}5}{20}=2{,}5\%$. Vậy dây chuyền B đóng gạo chính xác hơn.}
+\end{hoatdong}
+\begin{itemize}
+\item Mặc dù độ chính xác của khối lượng bao gạo đóng bằng dây chuyền A nhỏ hơn nhưng do bao gạo đóng bằng dây chuyền B nặng hơn nhiều nên ta không dựa vào sai số tuyệt đối mà dựa vào \textit{sai số tương đối} để so sánh.
+\end{itemize}
+\begin{dl}
+\textit{Sai số tương đối} của số gần đúng $a$, kí hiệu là $\delta_a$, là tỉ số giữa sai số tuyệt đối và $|a|$, tức là $\delta_a=\dfrac{\Delta_a}{|a|}$.
+\end{dl}
+\begin{nhanxet}
+Nhận xét. Nếu $\overline a=a\pm d$ thì $\Delta_a\le d$, do đó $\delta_a\le\dfrac d{|a|}$. Nếu $\dfrac d{|a|}$ càng nhỏ thì chất lượng của phép đo hay tính toán càng cao. Người ta thường viết sai số tương đối dưới dạng phần trăm.
+\end{nhanxet}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 76).} Trong một cuộc điều tra dân số, người ta viết dân số của một tỉnh là:
+\[3\,574\,625\ \text{người}\pm50\,000\ \text{người}.\]
+Hãy đánh giá sai số tương đối của số gần đúng này.
+\par \textit{Giải.} Ta có $a=3\,574\,625$ người và $d=50\,000$ người, do đó sai số tương đối là:
+\[\delta_a\le\dfrac d{|a|}=\dfrac{50\,000}{3\,574\,625}\approx1{,}4\%.\]
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 3 (trang 76).} Đánh giá sai số tương đối của khối lượng bao gạo được đóng gói theo hai dây chuyền A, B ở Ví dụ 2 và HĐ4. Dựa trên tiêu chí này, dây chuyền nào tốt hơn?
+\par
+\loigiai{Dây chuyền A: $a=5$, $d=0{,}2$ nên $\delta_a\le\dfrac{0{,}2}5=0{,}04=4\%$.
+
+Dây chuyền B: $b=20$, $d=0{,}5$ nên $\delta_b\le\dfrac{0{,}5}{20}=0{,}025=2{,}5\%$.
+
+Vì $2{,}5\%<4\%$ nên dây chuyền B tốt hơn.}
+\end{lt}
+
+\subsubsection{Quy tròn số gần đúng}
+\begin{itemize}
+\item Trong thực tế đo đạc và tính toán, nhiều khi ta chỉ cần biết giá trị gần đúng của một đại lượng với độ chính xác nào đó (kể cả khi biết được giá trị đúng của nó). Khi đó, để cho gọn, các số thường được làm tròn (còn gọi là quy tròn).
+\end{itemize}
+\begin{dl}
+Số thu được sau khi thực hiện làm tròn số được gọi là \textit{số quy tròn}. Số quy tròn là một số gần đúng của số ban đầu.
+\end{dl}
+\begin{chuy}
+\begin{itemize}
+\item Đối với chữ số hàng làm tròn:
+\begin{itemize}
+\item Giữ nguyên nếu chữ số ngay bên phải nó nhỏ hơn $5$;
+\item Tăng $1$ đơn vị nếu chữ số ngay bên phải nó lớn hơn hoặc bằng $5$.
+\end{itemize}
+\item Đối với chữ số sau hàng làm tròn:
+\begin{itemize}
+\item Bỏ đi nếu ở phần thập phân;
+\item Thay bởi các chữ số $0$ nếu ở phần số nguyên.
+\end{itemize}
+\end{itemize}
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 76).}
+\begin{enumerate}[a)]
+\item Làm tròn số $2\,395{,}3$ đến hàng chục, số $18{,}693$ đến hàng phần trăm và số đúng $d\in[5{,}5;6{,}5)$ đến hàng đơn vị. Đánh giá sai số tuyệt đối của phép làm tròn số đúng $d$.
+\item Cho số gần đúng $a=2{,}53$ với độ chính xác $d=0{,}01$. Số đúng $\overline a$ thuộc đoạn nào? Nếu làm tròn số $a$ thì nên làm tròn đến hàng nào? Vì sao?
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Số quy tròn của số $2\,395{,}3$ đến hàng chục là $2\,400$; số quy tròn của số $18{,}693$ đến hàng phần trăm là $18{,}69$. Mọi số đúng $d\in[5{,}5;6{,}5)$ khi làm tròn đến hàng đơn vị đều thu được số quy tròn là $6$ và sai số tuyệt đối $|d-6|\le0{,}5$.
+\item Số đúng $\overline a$ thuộc đoạn $[2{,}53-0{,}01;\ 2{,}53+0{,}01]$ hay $[2{,}52;\ 2{,}54]$. Khi làm tròn số gần đúng $a$ ta nên làm tròn đến hàng phần chục do chữ số hàng phần trăm của $a$ là chữ số không chắc chắn đúng.
+\end{enumerate}
+\end{vidumau}
+\begin{nhanxet}
+Nhận xét.
+\begin{itemize}
+\item Khi thay số đúng bởi số quy tròn đến một hàng nào đó thì sai số tuyệt đối của số quy tròn không vượt quá nửa đơn vị của hàng làm tròn.
+\item Cho số gần đúng $a$ với độ chính xác $d$. Khi được yêu cầu làm tròn số $a$ mà không nói rõ làm tròn đến hàng nào thì ta làm tròn số $a$ đến hàng thấp nhất mà $d$ nhỏ hơn $1$ đơn vị của hàng đó.
+\end{itemize}
+\end{nhanxet}
+\begin{vidumau}
+\textit{Ví dụ 5 (trang 77).} Cho số gần đúng $a=581\,268$ với độ chính xác $d=200$. Hãy viết số quy tròn của số $a$.
+\par \textit{Giải.} Vì độ chính xác đến hàng trăm ($d=200$) nên ta làm tròn $a$ đến hàng nghìn theo quy tắc làm tròn ở trên. Số quy tròn của $a$ là $581\,000$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 4 (trang 77).} Hãy viết số quy tròn của số gần đúng trong những trường hợp sau:
+\begin{enumerate}[a)]
+\item $11\,251\,900\pm300$;
+\item $18{,}2857\pm0{,}01$.
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Độ chính xác $d=300$ đến hàng trăm nên ta làm tròn đến hàng nghìn (hàng thấp nhất có đơn vị $1\,000>300$). Số quy tròn là $11\,252\,000$.
+\item Độ chính xác $d=0{,}01$ đến hàng phần trăm nên ta làm tròn đến hàng phần mười (hàng thấp nhất có đơn vị $0{,}1>0{,}01$). Số quy tròn là $18{,}3$.
+\end{enumerate}}
+\end{lt}
+\begin{hoatdong}{Vận dụng trang 77}
+Các nhà vật lí sử dụng hai phương pháp khác nhau để đo tuổi của vũ trụ (đơn vị tỉ năm) lần lượt cho hai kết quả là: $13{,}807\pm0{,}026$ và $13{,}799\pm0{,}021$.
+
+Hãy đánh giá sai số tương đối của mỗi phương pháp. Căn cứ trên tiêu chí này, phương pháp nào cho kết quả chính xác hơn? (Xem hình SGK trang 77)
+\par
+\loigiai{Phương pháp thứ nhất: $\delta_1\le\dfrac{0{,}026}{13{,}807}\approx0{,}19\%$.
+
+Phương pháp thứ hai: $\delta_2\le\dfrac{0{,}021}{13{,}799}\approx0{,}15\%$.
+
+Vì $0{,}15\%<0{,}19\%$ nên phương pháp thứ hai cho kết quả chính xác hơn.}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
+
 \subsubsection{Số gần đúng}
 Trong thực tế cuộc sống cũng như trong khoa học kĩ thuật, có nhiều đại lượng mà ta không thể xác định được giá trị chính xác chẳng hạn như $\pi \approx 3{,}14$ hoặc $\sqrt{2} \approx 1{,}414$. Khi đó, ta dùng số gần đúng để biểu thị các đại lượng này.
+
 \subsubsection{Sai số tuyệt đối và sai số tương đối}
 \begin{kienthuc}
 Nếu $a$ là số gần đúng của số đúng $\overline{a}$ thì $\Delta_a=|\overline{a}-a|$ được gọi là \textbf{sai số tuyệt đối} của số gần đúng $a$

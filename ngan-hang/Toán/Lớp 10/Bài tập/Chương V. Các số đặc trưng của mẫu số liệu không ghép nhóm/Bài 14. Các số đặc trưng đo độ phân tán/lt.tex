@@ -4,8 +4,226 @@
 % Bài: Bài 14. Các số đặc trưng đo độ phân tán
 % Loại: Lý thuyết
 % Sắp xếp theo SGK Kết nối tri thức. Nguồn: file 0-C6B4-Cacsodactrungdomucdophantancuamausolieu.tex của thầy Minh
+% Nguồn bản SGK: SGK Toán 10 Kết nối tri thức (soạn lại ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
+
+\begin{hoatdong}{Khởi động}
+Dưới đây là điểm trung bình môn học kì I của hai bạn An và Bình:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+ & Toán & Vật lí & Hoá học & Ngữ văn & Lịch sử & Địa lí & Tin học & Tiếng Anh \\ \hline
+An & 9,2 & 8,7 & 9,5 & 6,8 & 8,0 & 8,0 & 7,3 & 6,5 \\ \hline
+Bình & 8,2 & 8,1 & 8,0 & 7,8 & 8,3 & 7,9 & 7,6 & 8,1 \\ \hline
+\end{tabular}
+\end{center}
+Điểm trung bình môn học kì của An và Bình đều là 8,0 nhưng rõ ràng Bình “học đều” hơn An.\\
+Có thể dùng những số đặc trưng nào để đo mức độ “học đều”?
+\par
+\loigiai{Có thể dùng các số đặc trưng đo độ phân tán: khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn. Chẳng hạn, khoảng biến thiên điểm của An là $9{,}5-6{,}5=3$, của Bình là $8{,}3-7{,}6=0{,}7$; khoảng biến thiên của Bình nhỏ hơn nên Bình học đều hơn.}
+\end{hoatdong}
+\begin{itemize}
+\item Bài này sẽ giới thiệu một vài số đặc trưng như vậy.
+\end{itemize}
+
+\subsubsection{Khoảng biến thiên và khoảng tứ phân vị}
+\begin{hoatdong}{Hoạt động 1 trang 84}
+Một cổ động viên của câu lạc bộ Everton, Anh đã thống kê điểm số mà hai câu lạc bộ Leicester City và Everton đạt được trong năm mùa giải Ngoại hạng Anh gần đây, từ mùa giải 2014 – 2015 đến mùa giải 2018 – 2019 như sau:
+\begin{center}
+\begin{tabular}{lccccc}
+Leicester City: & 41 & 81 & 44 & 47 & 52. \\
+Everton: & 47 & 47 & 61 & 49 & 54.
+\end{tabular}
+\end{center}
+Cổ động viên đó cho rằng, Everton thi đấu ổn định hơn Leicester City. Em có đồng ý với nhận định này không? Vì sao?
+\par
+\loigiai{Đồng ý. Điểm số của Leicester City dao động từ 41 đến 81 (chênh lệch $81-41=40$), còn điểm số của Everton chỉ dao động từ 47 đến 61 (chênh lệch $61-47=14$). Điểm số của Everton ít chênh lệch hơn nên Everton thi đấu ổn định hơn.}
+\end{hoatdong}
+\begin{itemize}
+\item Trong 5 mùa giải, điểm thấp nhất, cao nhất của Leicester City lần lượt là 41; 81 trong khi của Everton là 47; 61. Về trực quan, thành tích của Everton ổn định hơn Leicester City. Người ta có nhiều cách để đo sự ổn định này. Cách đơn giản nhất là dùng hiệu số (Điểm cao nhất – Điểm thấp nhất). Giá trị này được gọi là \textit{khoảng biến thiên}.
+\end{itemize}
+\begin{dl}
+\textit{Khoảng biến thiên}, kí hiệu là $R$, là hiệu số giữa giá trị lớn nhất và giá trị nhỏ nhất trong mẫu số liệu.
+\end{dl}
+\begin{chuy}
+\textit{Ý nghĩa.} Khoảng biến thiên dùng để đo độ phân tán của mẫu số liệu. Khoảng biến thiên càng lớn thì mẫu số liệu càng phân tán.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 1 (trang 84).} Điểm kiểm tra học kì môn Toán của các bạn Tổ 1, Tổ 2 lớp 10A được cho như sau:
+\begin{center}
+\begin{tabular}{lccccccccc}
+Tổ 1: & 7 & 8 & 8 & 9 & 8 & 8 & 8. & & \\
+Tổ 2: & 10 & 6 & 8 & 9 & 9 & 7 & 8 & 7 & 8.
+\end{tabular}
+\end{center}
+\begin{enumerate}[a)]
+\item Điểm kiểm tra trung bình của hai tổ có như nhau không?
+\item Tính các khoảng biến thiên của hai mẫu số liệu. Căn cứ trên chỉ số này, các bạn tổ nào học đồng đều hơn?
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Điểm kiểm tra trung bình của hai tổ đều bằng 8.
+\item Đối với Tổ 1: Điểm kiểm tra thấp nhất, cao nhất tương ứng là 7; 9. Do đó khoảng biến thiên là: $R_1=9-7=2$.\\
+Đối với Tổ 2: Điểm kiểm tra thấp nhất, cao nhất tương ứng là 6; 10. Do đó khoảng biến thiên là: $R_2=10-6=4$.\\
+Do $R_2>R_1$ nên ta nói các bạn Tổ 1 học đều hơn các bạn Tổ 2.
+\end{enumerate}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 85).} Mẫu số liệu sau cho biết chiều cao (đơn vị cm) của các bạn trong tổ:
+\[163\quad 159\quad 172\quad 167\quad 165\quad 168\quad 170\quad 161.\]
+Tính khoảng biến thiên của mẫu số liệu này.
+\par
+\loigiai{Giá trị lớn nhất là 172, giá trị nhỏ nhất là 159. Khoảng biến thiên của mẫu số liệu là $R=172-159=13$ (cm).}
+\end{lt}
+\begin{nhanxet}
+Nhận xét. Sử dụng khoảng biến thiên có ưu điểm là đơn giản, dễ tính toán song khoảng biến thiên chỉ sử dụng thông tin của giá trị lớn nhất và giá trị nhỏ nhất mà bỏ qua thông tin từ tất cả các giá trị khác. Do đó, khoảng biến thiên rất dễ bị ảnh hưởng bởi các giá trị bất thường.
+\end{nhanxet}
+\begin{hoatdong}{Hoạt động 2 trang 85}
+Trong một tuần, nhiệt độ cao nhất trong ngày (đơn vị $^\circ$C) tại hai thành phố Hà Nội và Điện Biên được cho như sau:
+\begin{center}
+\begin{tabular}{lccccccc}
+Hà Nội: & 23 & 25 & 28 & 28 & 32 & 33 & 35. \\
+Điện Biên: & 16 & 24 & 26 & 26 & 26 & 27 & 28.
+\end{tabular}
+\end{center}
+\begin{enumerate}[a)]
+\item Tính các khoảng biến thiên của mỗi mẫu số liệu và so sánh.
+\item Em có nhận xét gì về sự ảnh hưởng của giá trị 16 đến khoảng biến thiên của mẫu số liệu về nhiệt độ cao nhất trong ngày tại Điện Biên?
+\item Tính các tứ phân vị và hiệu $Q_3-Q_1$ cho mỗi mẫu số liệu. Có thể dùng hiệu này để đo độ phân tán của mẫu số liệu không?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Hà Nội: $R=35-23=12$ ($^\circ$C). Điện Biên: $R=28-16=12$ ($^\circ$C). Hai khoảng biến thiên bằng nhau.
+\item Giá trị 16 nhỏ hơn hẳn các giá trị còn lại (từ 24 đến 28). Nếu bỏ giá trị 16 thì khoảng biến thiên của mẫu số liệu Điện Biên chỉ là $28-24=4$. Như vậy giá trị 16 làm khoảng biến thiên tăng lên rất nhiều; khoảng biến thiên bị ảnh hưởng mạnh bởi giá trị bất thường.
+\item Mỗi mẫu có 7 giá trị đã sắp xếp theo thứ tự không giảm.\\
+Hà Nội: $Q_2=28$; nửa bên trái $23;\,25;\,28$ nên $Q_1=25$; nửa bên phải $32;\,33;\,35$ nên $Q_3=33$. Do đó $Q_3-Q_1=8$.\\
+Điện Biên: $Q_2=26$; nửa bên trái $16;\,24;\,26$ nên $Q_1=24$; nửa bên phải $26;\,27;\,28$ nên $Q_3=27$. Do đó $Q_3-Q_1=3$.\\
+Có thể dùng hiệu này để đo độ phân tán: hiệu $Q_3-Q_1$ của Điện Biên nhỏ hơn cho thấy nhiệt độ ở Điện Biên ổn định hơn, phù hợp với quan sát; hiệu này không bị ảnh hưởng bởi giá trị bất thường 16.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+\textit{Khoảng tứ phân vị}, kí hiệu là $\Delta_Q$, là hiệu số giữa tứ phân vị thứ ba và tứ phân vị thứ nhất, tức là:
+\[\Delta_Q=Q_3-Q_1.\]
+\end{dl}
+\begin{chuy}
+Về bản chất, khoảng tứ phân vị là khoảng biến thiên của 50\% số liệu chính giữa của mẫu số liệu đã sắp xếp.
+\end{chuy}
+\begin{chuy}
+\textit{Ý nghĩa.} Khoảng tứ phân vị cũng là một số đo độ phân tán của mẫu số liệu. Khoảng tứ phân vị càng lớn thì mẫu số liệu càng phân tán.
+\end{chuy}
+\begin{chuy}
+Chú ý. Một số tài liệu gọi khoảng biến thiên là \textit{biên độ} và khoảng tứ phân vị là \textit{độ trải giữa}.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 85).} Mẫu số liệu sau cho biết số ghế trống tại một rạp chiếu phim trong 9 ngày:
+\[7\qquad 8\qquad 22\qquad 20\qquad 15\qquad 18\qquad 19\qquad 13\qquad 11.\]
+Tìm khoảng tứ phân vị cho mẫu số liệu này.
+\par \textit{Giải.} Trước hết, ta sắp xếp mẫu số liệu theo thứ tự không giảm:
+\[7\qquad 8\qquad 11\qquad 13\qquad 15\qquad 18\qquad 19\qquad 20\qquad 22.\]
+Mẫu số liệu gồm 9 giá trị nên trung vị là số ở vị trí chính giữa $Q_2=15$.\\
+Nửa số liệu bên trái là 7, 8, 11, 13 gồm 4 giá trị, hai phần tử chính giữa là 8, 11.\\
+Do đó, $Q_1=(8+11):2=9{,}5$.\\
+Nửa số liệu bên phải là 18, 19, 20, 22 gồm 4 giá trị, hai phần tử chính giữa là 19, 20.\\
+Do đó, $Q_3=(19+20):2=19{,}5$.\\
+Vậy khoảng tứ phân vị cho mẫu số liệu là $\Delta_Q=19{,}5-9{,}5=10$.
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 86).} Mẫu số liệu sau đây cho biết số bài hát ở mỗi album trong bộ sưu tập của An:
+\[12\quad 7\quad 10\quad 9\quad 12\quad 9\quad 10\quad 11\quad 10\quad 14.\]
+Hãy tìm khoảng tứ phân vị cho mẫu số liệu này.
+\par
+\loigiai{Sắp xếp theo thứ tự không giảm:
+\[7\quad 9\quad 9\quad 10\quad 10\quad 10\quad 11\quad 12\quad 12\quad 14.\]
+Mẫu có 10 giá trị nên $Q_2=(10+10):2=10$.\\
+Nửa bên trái: $7;\,9;\,9;\,10;\,10$ nên $Q_1=9$. Nửa bên phải: $10;\,11;\,12;\,12;\,14$ nên $Q_3=12$.\\
+Vậy khoảng tứ phân vị là $\Delta_Q=12-9=3$.}
+\end{lt}
+
+\subsubsection{Phương sai và độ lệch chuẩn}
+\begin{itemize}
+\item Khoảng biến thiên chỉ sử dụng thông tin của giá trị lớn nhất và nhỏ nhất của mẫu số liệu (bỏ qua thông tin của tất cả các giá trị khác), còn khoảng tứ phân vị chỉ sử dụng thông tin của 50\% số liệu chính giữa. Có một vài số đặc trưng khác đo độ phân tán sử dụng thông tin của tất cả các giá trị trong mẫu số liệu. Hai trong số đó là \textit{phương sai} và \textit{độ lệch chuẩn}.
+\item Cụ thể là với mẫu số liệu $x_1,x_2,\ldots,x_n$, nếu gọi số trung bình là $\overline{x}$ thì với mỗi giá trị $x_i$, độ lệch của nó so với giá trị trung bình là $x_i-\overline{x}$.
+\end{itemize}
+\begin{dl}
+\begin{itemize}
+\item \textit{Phương sai} là giá trị $s^2=\dfrac{\left(x_1-\overline{x}\right)^2+\left(x_2-\overline{x}\right)^2+\ldots+\left(x_n-\overline{x}\right)^2}{n}$.
+\item Căn bậc hai của phương sai, $s=\sqrt{s^2}$, được gọi là \textit{độ lệch chuẩn}.
+\end{itemize}
+\end{dl}
+\begin{chuy}
+Chú ý. Người ta còn sử dụng đại lượng để đo độ phân tán của mẫu số liệu:
+\[\hat{s}^2=\dfrac{\left(x_1-\overline{x}\right)^2+\left(x_2-\overline{x}\right)^2+\ldots+\left(x_n-\overline{x}\right)^2}{n-1}.\]
+\end{chuy}
+\begin{chuy}
+\textit{Ý nghĩa.} Nếu số liệu càng phân tán thì phương sai và độ lệch chuẩn càng lớn.
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 3 (trang 86).} Mẫu số liệu sau đây cho biết sĩ số của 5 lớp khối 10 tại một trường Trung học:
+\[43\qquad 45\qquad 46\qquad 41\qquad 40.\]
+Tìm phương sai và độ lệch chuẩn cho mẫu số liệu này.
+\par \textit{Giải.} Số trung bình của mẫu số liệu là: $\overline{x}=\dfrac{43+45+46+41+40}{5}=43$.\\
+Ta có bảng sau:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Giá trị & Độ lệch & Bình phương độ lệch \\ \hline
+43 & $43-43=0$ & 0 \\ \hline
+45 & $45-43=2$ & 4 \\ \hline
+46 & $46-43=3$ & 9 \\ \hline
+41 & $41-43=-2$ & 4 \\ \hline
+40 & $40-43=-3$ & 9 \\ \hline
+\multicolumn{2}{|c|}{Tổng} & 26 \\ \hline
+\end{tabular}
+\end{center}
+Mẫu số liệu gồm 5 giá trị nên $n=5$. Do đó phương sai là: $s^2=\dfrac{26}{5}=5{,}2$.\\
+Độ lệch chuẩn là: $s=\sqrt{5{,}2}\approx 2{,}28$.
+\end{vidumau}
+\begin{chuy}
+Bạn có thể sử dụng máy tính cầm tay, phần mềm bảng tính hay phần mềm thống kê để tính các số đặc trưng.
+\end{chuy}
+\begin{lt}
+\textit{Luyện tập 3 (trang 87).} Dùng đồng hồ đo thời gian có độ chia nhỏ nhất đến 0,001 giây để đo 7 lần thời gian rơi tự do của một vật bắt đầu từ điểm $A$ ($v_A=0$) đến điểm $B$. Kết quả đo như sau:
+\[0{,}398\quad 0{,}399\quad 0{,}408\quad 0{,}410\quad 0{,}406\quad 0{,}405\quad 0{,}402.\]
+(Theo \textit{Bài tập Vật lí 10, Nhà xuất bản Giáo dục Việt Nam, 2018})\\
+Hãy tính phương sai và độ lệch chuẩn cho mẫu số liệu này. Qua các đại lượng này, em có nhận xét gì về độ chính xác của phép đo trên?
+\par
+\loigiai{Số trung bình: $\overline{x}=\dfrac{0{,}398+0{,}399+0{,}408+0{,}410+0{,}406+0{,}405+0{,}402}{7}=\dfrac{2{,}828}{7}=0{,}404$ (giây).\\
+Các độ lệch $x_i-\overline{x}$ lần lượt là: $-0{,}006$; $-0{,}005$; $0{,}004$; $0{,}006$; $0{,}002$; $0{,}001$; $-0{,}002$.\\
+Tổng bình phương độ lệch: $0{,}000036+0{,}000025+0{,}000016+0{,}000036+0{,}000004+0{,}000001+0{,}000004=0{,}000122$.\\
+Phương sai: $s^2=\dfrac{0{,}000122}{7}\approx 0{,}0000174$.\\
+Độ lệch chuẩn: $s=\sqrt{s^2}\approx 0{,}0042$ (giây).\\
+Phương sai và độ lệch chuẩn rất nhỏ (độ lệch chuẩn chỉ khoảng 1\% so với giá trị trung bình) nên các kết quả đo ít phân tán, phép đo có độ chính xác cao.}
+\end{lt}
+
+\subsubsection{Phát hiện số liệu bất thường hoặc không chính xác bằng biểu đồ hộp}
+\begin{itemize}
+\item Trong mẫu số liệu thống kê, có khi gặp những giá trị quá lớn hoặc quá nhỏ so với đa số các giá trị khác. Những giá trị này được gọi là \textit{giá trị bất thường}. Chúng xuất hiện trong mẫu số liệu có thể do nhầm lẫn hay sai sót nào đó. Ta có thể dùng biểu đồ hộp để phát hiện những giá trị bất thường này. (Xem Hình 5.5 SGK)
+\item Các giá trị lớn hơn $Q_3+1{,}5\cdot\Delta_Q$ hoặc bé hơn $Q_1-1{,}5\cdot\Delta_Q$ được xem là \textit{giá trị bất thường}.
+\end{itemize}
+\begin{vidumau}
+\textit{Ví dụ 4 (trang 87).} Hàm lượng Natri (đơn vị mg) trong 100 g một số loại ngũ cốc được cho như sau:
+\[\begin{array}{cccccccccc}
+0 & 340 & 70 & 140 & 200 & 180 & 210 & 150 & 100 & 130\\
+140 & 180 & 190 & 160 & 290 & 50 & 220 & 180 & 200 & 210.
+\end{array}\]
+Tìm giá trị bất thường trong mẫu số liệu trên bằng cách sử dụng biểu đồ hộp.
+\par \textit{Giải.} Từ mẫu số liệu ta tính được $Q_1=135$ và $Q_3=205$. Do đó, khoảng tứ phân vị là:
+\[\Delta_Q=205-135=70.\]
+Biểu đồ hộp cho mẫu số liệu này là: (Xem hình SGK trang 87)\\
+Ta có $Q_1-1{,}5\cdot\Delta_Q=30$ và $Q_3+1{,}5\cdot\Delta_Q=310$ nên trong mẫu số liệu có hai giá trị được xem là bất thường là 340 mg (lớn hơn 310 mg) và 0 mg (bé hơn 30 mg).
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 4 (trang 87).} Một mẫu số liệu có tứ phân vị thứ nhất là 56 và tứ phân vị thứ ba là 84. Hãy kiểm tra xem trong hai giá trị 10 và 100 giá trị nào được xem là giá trị bất thường.
+\par
+\loigiai{Khoảng tứ phân vị: $\Delta_Q=84-56=28$.\\
+Ta có $Q_1-1{,}5\cdot\Delta_Q=56-42=14$ và $Q_3+1{,}5\cdot\Delta_Q=84+42=126$.\\
+Vì $10<14$ nên giá trị 10 được xem là giá trị bất thường; vì $14\le 100\le 126$ nên giá trị 100 không phải là giá trị bất thường.}
+\end{lt}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
 
 \subsubsection{Khoảng biến thiên và khoảng tứ phân vị}
 
