@@ -3,72 +3,230 @@
 % Chương: Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm
 % Bài: Bài 8. Mẫu số liệu ghép nhóm
 % Loại: Lý thuyết
-% Nguồn: AI soạn theo yêu cầu cần đạt trong kế hoạch dạy học
+% Nguồn: SGK Toán 11 Kết nối tri thức, tập một (soạn lại theo SGK ngày 31/12/2026, gộp với bản cũ)
 
 \subsection{Lý thuyết trọng tâm}
-\subsubsection{1. Giới thiệu về mẫu số liệu ghép nhóm}
-\begin{kienthuc}
-Mẫu số liệu ghép nhóm là mẫu số liệu cho dưới dạng \textbf{bảng tần số của các nhóm số liệu}. Mỗi nhóm số liệu gồm một số giá trị của mẫu số liệu được ghép theo một tiêu chí xác định, có dạng $[a;b)$, trong đó $a$ là \textbf{đầu mút trái}, $b$ là \textbf{đầu mút phải}.
-\begin{itemize}
-\item Số liệu $x$ thuộc nhóm $[a;b)$ khi $a\le x<b$.
-\item \textbf{Độ dài} của nhóm $[a;b)$ là $b-a$.
-\item \textbf{Tần số} của nhóm là số các số liệu thuộc nhóm đó.
-\item \textbf{Cỡ mẫu} bằng tổng tần số của tất cả các nhóm.
-\end{itemize}
-\end{kienthuc}
-\begin{vidumau}
-\textbf{Ví dụ 1.} Thời gian xem ti vi trong một ngày của một nhóm học sinh được cho trong bảng.
+
+\begin{hoatdong}{Khởi động}
+Trong kì thi tốt nghiệp Trung học phổ thông năm 2021 đợt 1 có 344\,752 thí sinh dự thi cả ba môn Toán, Vật lí, Hoá học (theo: \textit{vietnamnet.vn, ngày 26/07/2021}). Giả sử điểm thi của các thí sinh này được cho trong bảng số liệu sau:
 \begin{center}
 \begin{tabular}{|c|c|c|c|c|}
 \hline
-Thời gian (phút) & $[0;30)$ & $[30;60)$ & $[60;90)$ & $[90;120)$ \\ \hline
-Số học sinh & $8$ & $15$ & $12$ & $5$ \\ \hline
+STT & Điểm Toán & Điểm Vật lí & Điểm Hoá học & Tổng điểm \\ \hline
+1 & 8,00 & 7,25 & 7,75 & 23,00 \\ \hline
+2 & 6,00 & 7,75 & 6,50 & 20,25 \\ \hline
+\ldots & \ldots & \ldots & \ldots & \ldots \\ \hline
+344\,752 & 4,50 & 5,75 & 6,25 & 16,50 \\ \hline
 \end{tabular}
 \end{center}
-a) Mẫu số liệu có mấy nhóm, độ dài mỗi nhóm bằng bao nhiêu?
+Các trường đại học, cao đẳng tuyển sinh theo tổ hợp A00 quan tâm đến tổng điểm ba môn của các thí sinh này. Biểu diễn dãy số liệu về tổng điểm ba môn của các thí sinh này thế nào để các trường thấy được bức tranh tổng thể về kết quả thi?
+\par
+\loigiai{Số liệu có rất nhiều giá trị nên lập bảng tần số cho từng giá trị sẽ rất dài, khó quan sát. Ta chia miền giá trị của tổng điểm thành các nhóm, chẳng hạn dưới 6; $[6; 7)$; $[7; 8)$; \ldots; $[29; 30]$, rồi đếm số thí sinh thuộc mỗi nhóm và lập bảng tần số của các nhóm số liệu, tức là biểu diễn dưới dạng \textit{mẫu số liệu ghép nhóm}. Khi đó các trường dễ thấy được bức tranh tổng thể về kết quả thi.}
+\end{hoatdong}
 
-b) Có bao nhiêu học sinh xem ti vi từ $30$ phút đến dưới $90$ phút?
-
-\textit{Lời giải.}
-
-a) Có $4$ nhóm, mỗi nhóm có độ dài $30$ (phút).
-
-b) Hai nhóm $[30;60)$ và $[60;90)$ có $15+12=27$ học sinh.
-\end{vidumau}
-\begin{chuy}
-Mẫu số liệu ghép nhóm được dùng khi không thể thu thập được số liệu chính xác, hoặc khi mẫu có quá nhiều số liệu khác nhau. Nhìn vào bảng ghép nhóm, ta \textbf{không biết} giá trị chính xác của từng số liệu.
-\end{chuy}
-
-\subsubsection{2. Ghép nhóm mẫu số liệu}
-\begin{kienthuc}
-Để chuyển mẫu số liệu không ghép nhóm sang mẫu số liệu ghép nhóm, ta làm như sau.
-\begin{enumerate}
-\item Chia miền giá trị của mẫu số liệu thành một số nhóm theo tiêu chí cho trước.
-\item Đếm số giá trị của mẫu số liệu thuộc mỗi nhóm (tần số) và lập bảng tần số cho mẫu số liệu ghép nhóm.
+\subsubsection{Giới thiệu về mẫu số liệu ghép nhóm}
+\begin{hoatdong}{Hoạt động 1 trang 59}
+Xét dữ liệu cho trong \textit{tình huống mở đầu}.
+\begin{enumerate}[a)]
+\item Mẫu số liệu về tổng điểm, kí hiệu là (T), có bao nhiêu giá trị?
+\item Nếu lập bảng tần số cho mẫu số liệu (T) thì có dễ hình dung được bức tranh tổng thể về kết quả thi không? Vì sao?
+\item Mẫu số liệu (T) được mô tả dưới dạng bảng thống kê sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+Tổng điểm & $<6$ & $[6; 7)$ & $[7; 8)$ & \ldots & $[28; 29)$ & $[29; 30]$ \\ \hline
+Số thí sinh & 23 & 69 & 192 & \ldots & 216 & 12 \\ \hline
+\end{tabular}
+\end{center}
+Hãy đọc và giải thích số liệu được biểu diễn trong bảng thống kê.
 \end{enumerate}
-\end{kienthuc}
-\begin{chuy}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Mẫu số liệu (T) có 344\,752 giá trị (mỗi thí sinh một giá trị).
+\item Không. Vì mẫu số liệu có rất nhiều giá trị khác nhau (tổng điểm có thể nhận rất nhiều giá trị từ 0 đến 30), bảng tần số sẽ có rất nhiều cột, mỗi giá trị có tần số nhỏ, nên khó hình dung được bức tranh tổng thể.
+\item Bảng cho biết: có 23 thí sinh có tổng điểm dưới 6; 69 thí sinh có tổng điểm từ 6 đến dưới 7; 192 thí sinh có tổng điểm từ 7 đến dưới 8; \ldots; 216 thí sinh có tổng điểm từ 28 đến dưới 29 và 12 thí sinh có tổng điểm từ 29 đến 30. Số liệu tổng điểm đã được chia thành các nhóm và bảng cho biết số thí sinh (tần số) thuộc mỗi nhóm.
+\end{enumerate}
+}
+\end{hoatdong}
+\begin{dl}
+\textit{Mẫu số liệu ghép nhóm} là mẫu số liệu cho dưới dạng bảng tần số của các nhóm số liệu. Mỗi nhóm số liệu là tập hợp gồm các giá trị của số liệu được ghép nhóm theo một tiêu chí xác định. Nhóm số liệu thường được cho dưới dạng $[a; b)$, trong đó $a$ là đầu mút trái, $b$ là đầu mút phải.
+\end{dl}
+\begin{nhanxet}
+Nhận xét.
 \begin{itemize}
-\item Các nhóm không giao nhau và phải chứa hết số liệu. Các nhóm thường có độ dài bằng nhau.
-\item Với $k$ nhóm có cùng độ dài $L$, nhóm đầu có đầu mút trái $a$, các nhóm phủ $[a;a+kL)$. Giá trị lớn nhất phải nhỏ hơn $a+kL$.
-\item Sau khi đếm, cộng các tần số lại và so với cỡ mẫu để kiểm tra.
+\item Mẫu số liệu ghép nhóm được dùng khi ta không thể thu thập được số liệu chính xác hoặc do yêu cầu của bài toán mà ta phải biểu diễn mẫu số liệu dưới dạng ghép nhóm để thuận lợi cho việc tổ chức, đọc và phân tích số liệu.
+\item Trong một số trường hợp, nhóm số liệu cuối cùng có thể lấy đầu mút bên phải.
 \end{itemize}
-\end{chuy}
+\end{nhanxet}
 \begin{vidumau}
-\textbf{Ví dụ 2.} Số sách đọc trong năm của $12$ học sinh là: $3$; $7$; $12$; $5$; $9$; $14$; $6$; $10$; $2$; $8$; $11$; $5$. Hãy ghép nhóm mẫu số liệu này theo các nhóm $[0;5)$, $[5;10)$, $[10;15)$.
-
-\textit{Lời giải.}
-
-$[0;5)$ gồm $3;2$; $[5;10)$ gồm $7;5;9;6;8;5$; $[10;15)$ gồm $12;14;10;11$.
+\textit{Ví dụ 1 (trang 59).} Mẫu số liệu sau cho biết phân bố theo độ tuổi của dân số Việt Nam năm 2019.
 \begin{center}
 \begin{tabular}{|c|c|c|c|}
 \hline
-Số sách & $[0;5)$ & $[5;10)$ & $[10;15)$ \\ \hline
-Số học sinh & $2$ & $6$ & $4$ \\ \hline
+Độ tuổi & Dưới 15 & Từ 15 đến dưới 65 tuổi & Từ 65 tuổi trở lên \\ \hline
+Số người & 23\,371\,882 & 65\,420\,451 & 7\,416\,651 \\ \hline
 \end{tabular}
 \end{center}
-Kiểm tra: $2+6+4=12$, đúng cỡ mẫu.
+(Theo: \textit{Báo cáo số liệu tổng điều tra dân số năm 2019})
+\begin{enumerate}[a)]
+\item Mẫu số liệu đã cho có là mẫu số liệu ghép nhóm hay không?
+\item Nêu các nhóm và tần số tương ứng. Dân số Việt Nam năm 2019 là bao nhiêu?
+\end{enumerate}
+\par \textit{Giải.}
+\begin{enumerate}[a)]
+\item Mẫu số liệu đã cho là mẫu số liệu ghép nhóm.
+\item Có ba nhóm là: Dưới 15 tuổi, Từ 15 đến dưới 65 tuổi, Từ 65 tuổi trở lên. Có 23\,371\,882 người dưới 15 tuổi; 65\,420\,451 người từ 15 đến dưới 65 tuổi và 7\,416\,651 người từ 65 tuổi trở lên.
+
+Dân số Việt Nam năm 2019 là $23\,371\,882+65\,420\,451+7\,416\,651=96\,208\,984$ người.
+\end{enumerate}
 \end{vidumau}
+\begin{lt}
+\textit{Luyện tập 1 (trang 59).} Cho mẫu số liệu ghép nhóm về thời gian (phút) đi từ nhà đến nơi làm việc của các nhân viên một công ty như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+Thời gian & $[15; 20)$ & $[20; 25)$ & $[25; 30)$ & $[30; 35)$ & $[35; 40)$ & $[40; 45)$ & $[45; 50)$ \\ \hline
+Số nhân viên & 6 & 14 & 25 & 37 & 21 & 13 & 9 \\ \hline
+\end{tabular}
+\end{center}
+Đọc và giải thích mẫu số liệu này.
+\par
+\loigiai{Thời gian đi từ nhà đến nơi làm việc được chia thành 7 nhóm có độ dài bằng nhau và bằng 5 phút. Có 6 nhân viên đi hết từ 15 đến dưới 20 phút; 14 nhân viên đi hết từ 20 đến dưới 25 phút; 25 nhân viên đi hết từ 25 đến dưới 30 phút; 37 nhân viên đi hết từ 30 đến dưới 35 phút; 21 nhân viên đi hết từ 35 đến dưới 40 phút; 13 nhân viên đi hết từ 40 đến dưới 45 phút và 9 nhân viên đi hết từ 45 đến dưới 50 phút.
+
+Công ty có tất cả $6+14+25+37+21+13+9=125$ nhân viên; nhiều nhân viên nhất (37 người) có thời gian đi từ 30 đến dưới 35 phút.}
+\end{lt}
+
+\subsubsection{Ghép nhóm mẫu số liệu}
+\begin{hoatdong}{Hoạt động 2 trang 60}
+Chỉ số BMI (đo bằng $w/h^2$, trong đó $w$ là cân nặng đơn vị là kilôgam, $h$ là chiều cao đơn vị là mét) của các học sinh trong một tổ được cho như sau:
+\[19{,}2\quad 21{,}1\quad 16{,}8\quad 23{,}5\quad 20{,}6\quad 25{,}2\quad 18{,}7\quad 19{,}1.\]
+Một người có chỉ số BMI nhỏ hơn 18,5 được xem là thiếu cân; từ 18,5 đến dưới 23 là có cân nặng lí tưởng so với chiều cao; từ 23 trở lên là thừa cân. Hãy lập mẫu số liệu ghép nhóm cho mẫu số liệu trên để biểu diễn tình trạng cân nặng so với chiều cao của các học sinh trong tổ.
+\par
+\loigiai{Chia số liệu thành ba nhóm theo tiêu chí đã cho và đếm số giá trị thuộc mỗi nhóm:
+\begin{itemize}
+\item Nhỏ hơn 18,5 (thiếu cân): 16,8 — có 1 học sinh.
+\item Từ 18,5 đến dưới 23 (cân nặng lí tưởng): 19,2; 21,1; 20,6; 18,7; 19,1 — có 5 học sinh.
+\item Từ 23 trở lên (thừa cân): 23,5; 25,2 — có 2 học sinh.
+\end{itemize}
+Mẫu số liệu ghép nhóm:
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Chỉ số BMI & Dưới 18,5 & $[18{,}5; 23)$ & Từ 23 trở lên \\ \hline
+Số học sinh & 1 & 5 & 2 \\ \hline
+\end{tabular}
+\end{center}
+}
+\end{hoatdong}
+\begin{dl}
+Để chuyển mẫu số liệu không ghép nhóm sang mẫu số liệu ghép nhóm, ta làm như sau:
+
+\textit{Bước 1.} Chia miền giá trị của mẫu số liệu thành một số nhóm theo tiêu chí cho trước.
+
+\textit{Bước 2.} Đếm số giá trị của mẫu số liệu thuộc mỗi nhóm (tần số) và lập bảng thống kê cho mẫu số liệu ghép nhóm.
+\end{dl}
+\begin{chuy}
+\begin{itemize}
+\item Độ dài của nhóm $[a; b)$ là $b-a$.
+\item Không nên chia thành quá nhiều nhóm hoặc quá ít nhóm. Các nhóm không giao nhau, các nhóm nên có độ dài như nhau và tổng độ dài các nhóm lớn hơn khoảng biến thiên.
+\end{itemize}
+\end{chuy}
+\begin{vidumau}
+\textit{Ví dụ 2 (trang 60).} Bảng thống kê sau cho biết thời gian chạy (phút) của 30 vận động viên (VĐV) trong một giải chạy Marathon.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Thời gian & 129 & 130 & 133 & 134 & 135 & 136 & 138 & 141 & 142 & 143 & 144 & 145 \\ \hline
+Số VĐV & 1 & 2 & 1 & 1 & 1 & 2 & 3 & 3 & 4 & 5 & 2 & 5 \\ \hline
+\end{tabular}
+\end{center}
+Hãy chuyển mẫu số liệu trên sang mẫu số liệu ghép nhóm gồm sáu nhóm có độ dài bằng nhau và bằng 3.
+\par \textit{Giải.} Giá trị nhỏ nhất là 129, giá trị lớn nhất là 145 nên khoảng biến thiên là $145-129=16$. Tổng độ dài của sáu nhóm là 18. Để cho đối xứng, ta chọn đầu mút trái của nhóm đầu tiên là 27,5 và đầu mút phải của nhóm cuối cùng là 145,5 ta được các nhóm là $[127{,}5; 130{,}5)$, $[130{,}5; 133{,}5)$, \ldots, $[142{,}5; 145{,}5)$. Đếm số giá trị thuộc mỗi nhóm, ta có mẫu số liệu ghép nhóm như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+Thời gian & $[127{,}5; 130{,}5)$ & $[130{,}5; 133{,}5)$ & $[133{,}5; 136{,}5)$ & $[136{,}5; 139{,}5)$ & $[139{,}5; 142{,}5)$ & $[142{,}5; 145{,}5)$ \\ \hline
+Số VĐV & 3 & 1 & 4 & 3 & 7 & 12 \\ \hline
+\end{tabular}
+\end{center}
+\end{vidumau}
+\begin{lt}
+\textit{Luyện tập 2 (trang 60).} Cân nặng (kg) của 35 người trưởng thành tại một khu dân cư được cho như sau:
+\begin{center}
+\begin{tabular}{cccccccccccccccccc}
+43 & 51 & 47 & 62 & 48 & 40 & 50 & 62 & 53 & 56 & 40 & 48 & 56 & 53 & 50 & 42 & 55 & \\
+52 & 48 & 46 & 45 & 54 & 52 & 50 & 47 & 44 & 54 & 55 & 60 & 63 & 58 & 55 & 60 & 58 & 53. \\
+\end{tabular}
+\end{center}
+Chuyển mẫu số liệu trên thành dạng ghép nhóm, các nhóm có độ dài bằng nhau, trong đó có nhóm $[40; 45)$.
+\par
+\loigiai{Giá trị nhỏ nhất là 40, giá trị lớn nhất là 63. Vì có nhóm $[40; 45)$ và các nhóm có độ dài bằng nhau nên độ dài mỗi nhóm là 5, ta chia thành các nhóm: $[40; 45)$, $[45; 50)$, $[50; 55)$, $[55; 60)$, $[60; 65)$. Đếm số giá trị thuộc mỗi nhóm, ta được mẫu số liệu ghép nhóm:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Cân nặng (kg) & $[40; 45)$ & $[45; 50)$ & $[50; 55)$ & $[55; 60)$ & $[60; 65)$ \\ \hline
+Số người & 5 & 7 & 11 & 7 & 5 \\ \hline
+\end{tabular}
+\end{center}
+}
+\end{lt}
+\begin{hoatdong}{Vận dụng trang 61}
+Một công ty may quần áo đồng phục học sinh cho biết cỡ áo theo chiều cao của học sinh được tính như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Chiều cao (cm) & $[150; 160)$ & $[160; 167)$ & $[167; 170)$ & $[170; 175)$ & $[175; 180)$ \\ \hline
+Cỡ áo & S & M & L & XL & XXL \\ \hline
+\end{tabular}
+\end{center}
+Công ty muốn ước lượng tỉ lệ các cỡ áo khi may cho học sinh lớp 11 đã đo chiều cao của 36 học sinh nam khối 11 của một trường và thu được mẫu số liệu sau (đơn vị là centimét):
+\begin{center}
+\begin{tabular}{ccccccccccccc}
+160 & 161 & 161 & 162 & 162 & 162 & 163 & 163 & 163 & 164 & 164 & 164 & 164 \\
+165 & 165 & 165 & 165 & 165 & 166 & 166 & 166 & 166 & 167 & 167 & 168 & 168 \\
+168 & 168 & 169 & 169 & 170 & 171 & 171 & 172 & 172 & 174. & & & \\
+\end{tabular}
+\end{center}
+\begin{enumerate}[a)]
+\item Lập bảng tần số ghép nhóm của mẫu số liệu với các nhóm đã cho ở bảng trên.
+\item Công ty may 500 áo đồng phục cho học sinh lớp 11 thì nên may số lượng áo theo mỗi cỡ là bao nhiêu chiếc?
+\end{enumerate}
+\par
+\loigiai{
+\begin{enumerate}[a)]
+\item Đếm số giá trị thuộc mỗi nhóm, ta có bảng tần số ghép nhóm:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Chiều cao (cm) & $[150; 160)$ & $[160; 167)$ & $[167; 170)$ & $[170; 175)$ & $[175; 180)$ \\ \hline
+Số học sinh & 0 & 22 & 8 & 6 & 0 \\ \hline
+\end{tabular}
+\end{center}
+\item Tỉ lệ các cỡ áo M, L, XL lần lượt là $\dfrac{22}{36}$, $\dfrac{8}{36}$, $\dfrac{6}{36}$; cỡ S và XXL có tỉ lệ 0. Với 500 áo, số áo mỗi cỡ là:
+\begin{itemize}
+\item Cỡ M: $500\cdot\dfrac{22}{36}\approx 305{,}6$, khoảng 306 chiếc;
+\item Cỡ L: $500\cdot\dfrac{8}{36}\approx 111{,}1$, khoảng 111 chiếc;
+\item Cỡ XL: $500\cdot\dfrac{6}{36}\approx 83{,}3$, khoảng 83 chiếc;
+\item Cỡ S và cỡ XXL: 0 chiếc.
+\end{itemize}
+(Kiểm tra: $306+111+83=500$.)
+\end{enumerate}
+}
+\end{hoatdong}
+
+\subsection{Tóm tắt và ví dụ bổ sung}
+
+\subsubsection{Đối chiếu sách giáo khoa và câu luyện tập}
+\begin{chuy}
+Theo SGK Toán 11, tập một (Kết nối tri thức), Bài 8.
+\begin{itemize}
+\item Đọc và nhận biết mẫu số liệu ghép nhóm: SGK Mục 1 của bài. Luyện tập: \href{#/f/c41259b3?c=3}{Đề ôn 1, câu 3}, \href{#/f/c41259b3?c=7}{Đề ôn 1, câu 7}, \href{#/f/c41259b3?c=1}{Đề ôn 1, câu 1}, \href{#/f/c41259b3?c=6}{Đề ôn 1, câu 6}, \href{#/f/ee2f6166?c=1}{Luyện thêm, câu 1}, \href{#/f/ee2f6166?c=2}{Luyện thêm, câu 2}, \href{#/f/c41259b3?c=5}{Đề ôn 1, câu 5}, \href{#/f/c41259b3?c=13}{Đề ôn 1, câu 13}, \href{#/f/c41259b3?c=17}{Đề ôn 1, câu 17}.
+\item Giải thích mẫu số liệu ghép nhóm: SGK Bài 3.1, trang 62. Luyện tập: \href{#/f/c41259b3?c=4}{Đề ôn 1, câu 4}, \href{#/f/ee2f6166?c=3}{Luyện thêm, câu 3}, \href{#/f/ee2f6166?c=4}{Luyện thêm, câu 4}, \href{#/f/ee2f6166?c=5}{Luyện thêm, câu 5}, \href{#/f/c41259b3?c=14}{Đề ôn 1, câu 14}, \href{#/f/c41259b3?c=19}{Đề ôn 1, câu 19}, \href{#/f/c41259b3?c=18}{Đề ôn 1, câu 18}.
+\item Ghép nhóm mẫu số liệu: SGK Ví dụ 2, Luyện tập 2, trang 60; Bài 3.2, 3.3 cuối bài. Luyện tập: \href{#/f/c41259b3?c=9}{Đề ôn 1, câu 9}, \href{#/f/c41259b3?c=10}{Đề ôn 1, câu 10}, \href{#/f/c41259b3?c=12}{Đề ôn 1, câu 12}, \href{#/f/c41259b3?c=15}{Đề ôn 1, câu 15}, \href{#/f/c41259b3?c=16}{Đề ôn 1, câu 16}, \href{#/f/c41259b3?c=20}{Đề ôn 1, câu 20}, \href{#/f/c41259b3?c=22}{Đề ôn 1, câu 22}.
+\end{itemize}
+\end{chuy}
+
 \begin{emdahoc}
 \begin{itemize}
 \item Mẫu số liệu ghép nhóm, nhóm $[a;b)$, độ dài nhóm, tần số, cỡ mẫu.
@@ -81,16 +239,6 @@ Kiểm tra: $2+6+4=12$, đúng cỡ mẫu.
 \item Thu thập số liệu trong lớp (chiều cao, thời gian tự học) rồi lập bảng ghép nhóm.
 \end{itemize}
 \end{emcothe}
-
-\subsubsection{Đối chiếu sách giáo khoa và câu luyện tập}
-\begin{chuy}
-Theo SGK Toán 11, tập một (Kết nối tri thức), Bài 8.
-\begin{itemize}
-\item Đọc và nhận biết mẫu số liệu ghép nhóm: SGK Mục 1 của bài. Luyện tập: \href{#/f/c41259b3?c=3}{Đề ôn 1, câu 3}, \href{#/f/c41259b3?c=7}{Đề ôn 1, câu 7}, \href{#/f/c41259b3?c=1}{Đề ôn 1, câu 1}, \href{#/f/c41259b3?c=6}{Đề ôn 1, câu 6}, \href{#/f/ee2f6166?c=1}{Luyện thêm, câu 1}, \href{#/f/ee2f6166?c=2}{Luyện thêm, câu 2}, \href{#/f/c41259b3?c=5}{Đề ôn 1, câu 5}, \href{#/f/c41259b3?c=13}{Đề ôn 1, câu 13}, \href{#/f/c41259b3?c=17}{Đề ôn 1, câu 17}.
-\item Giải thích mẫu số liệu ghép nhóm: SGK Bài 3.1, trang 62. Luyện tập: \href{#/f/c41259b3?c=4}{Đề ôn 1, câu 4}, \href{#/f/ee2f6166?c=3}{Luyện thêm, câu 3}, \href{#/f/ee2f6166?c=4}{Luyện thêm, câu 4}, \href{#/f/ee2f6166?c=5}{Luyện thêm, câu 5}, \href{#/f/c41259b3?c=14}{Đề ôn 1, câu 14}, \href{#/f/c41259b3?c=19}{Đề ôn 1, câu 19}, \href{#/f/c41259b3?c=18}{Đề ôn 1, câu 18}.
-\item Ghép nhóm mẫu số liệu: SGK Ví dụ 2, Luyện tập 2, trang 60; Bài 3.2, 3.3 cuối bài. Luyện tập: \href{#/f/c41259b3?c=9}{Đề ôn 1, câu 9}, \href{#/f/c41259b3?c=10}{Đề ôn 1, câu 10}, \href{#/f/c41259b3?c=12}{Đề ôn 1, câu 12}, \href{#/f/c41259b3?c=15}{Đề ôn 1, câu 15}, \href{#/f/c41259b3?c=16}{Đề ôn 1, câu 16}, \href{#/f/c41259b3?c=20}{Đề ôn 1, câu 20}, \href{#/f/c41259b3?c=22}{Đề ôn 1, câu 22}.
-\end{itemize}
-\end{chuy}
 
 \subsubsection{Luyện tập theo bài}
 \begin{chuy}
