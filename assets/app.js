@@ -1399,6 +1399,7 @@
   const grpOf = f => f.kind === "de" ? (/^\s*(ôn tập|đề)(?=\s|$)/i.test(f.title) ? "on" : "bt") : GRP.some(g => g[0] === f.kind) ? f.kind : "khac";
   let grpN = 0;
   function groupChips(fs, cur, q0 = "") { // q0: chữ đang tìm, nhóm có mục khớp thì mở sẵn
+    if (cur == null || !S.byId.get(cur) || S.byId.get(cur).kind !== "dang") fs = fs.filter(f => f.kind !== "dang"); // bỏ nút Theo dạng (Phương pháp đã có nút Luyện dạng này)
     const m = new Map(); for (const f of fs) { const g = grpOf(f); (m.get(g) || m.set(g, []).get(g)).push(f); }
     const mark = h => cur ? h.replace(`href="#/f/${cur}"`, `href="#/f/${cur}" aria-current="page"`) : h;
     if (m.size < 2) return `<div class="gIt">${mark(fileChips(fs))}</div>`;
