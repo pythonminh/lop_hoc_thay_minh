@@ -115,6 +115,29 @@ $S$ là điểm chung thứ nhất. Vì $C\in AO$ nên $C\in(SAO)$, mà $C\in(SB
 % ID: T11C4B10-LT003-TN
 % Mức: NB
 Cho hình chóp $S.ABC$, gọi $G$ là trọng tâm của tam giác $ABC$; $M$, $N$ lần lượt là trung điểm $BC$, $AC$. Giao tuyến của $(SAM)$ và $(SBN)$ là
+	\begin{center}
+	\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+	% 3D: {"diem":{"A":[1,5,0],"B":[5,1,0],"C":[0,0,0],"S":[2,2,6],"M":{"tren":["B","C"],"t":0.5},"N":{"tren":["A","C"],"t":0.5},"G":{"tam":["A","B","C"]}},"mat":[["S","A","B"],["S","B","C"],["S","C","A"],["A","B","C"]],"doan":[["A","M","xet"],["B","N","xet"],["S","G","xet"]]} @210,23
+	\coordinate (A) at (0,1.197);
+	\coordinate (B) at (4.975,1.718);
+	\coordinate (C) at (3.487,0);
+	\coordinate (S) at (2.82,6);
+	\coordinate (M) at (4.231,0.859);
+	\coordinate (N) at (1.743,0.599);
+	\coordinate (G) at (2.82,0.972);
+	\draw[dashed,gray] (A)--(B);
+	\draw[dashed,blue!80!black] (A)--(M) (B)--(N) (S)--(G);
+	\draw (A)--(S) (S)--(B) (B)--(C) (S)--(C) (C)--(A);
+	\foreach \P in {A,B,C,S,M,N,G} \fill (\P) circle (1.5pt);
+	\node[left] at (A) {$A$};
+	\node[right] at (B) {$B$};
+	\node[below right] at (C) {$C$};
+	\node[above] at (S) {$S$};
+	\node[below right] at (M) {$M$};
+	\node[below left] at (N) {$N$};
+	\node[below] at (G) {$G$};
+	\end{tikzpicture}
+	\end{center}
 \choice
 {\True $SG$}
 {$SN$}
