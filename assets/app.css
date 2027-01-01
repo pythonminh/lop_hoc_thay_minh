@@ -1099,3 +1099,14 @@ details.lgT[open]>summary{margin-bottom:6px}
 .deOnBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
 
 .lessonAI{margin:0 0 12px}.lessonAI>summary{cursor:pointer;list-style:none;display:inline-flex}.lessonAI>summary::-webkit-details-marker{display:none}.lessonAI[open]>summary{margin-bottom:8px}.lsAI{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+
+/* hàng nút của bài: 5 cột đều nhau, mỗi loại một cột cố định */
+.gTab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.gTab>.fileChip{width:100%;box-sizing:border-box;justify-content:center;text-align:center;margin:0;min-width:0;flex-wrap:wrap;row-gap:0}
+.gTab>[data-g=lt]{grid-column:1}.gTab>[data-g=pp]{grid-column:2}.gTab>[data-g=bt]{grid-column:3}.gTab>[data-g=on]{grid-column:4}.gTab>[data-g=kh]{grid-column:5}
+.gTab>[data-g=dang],.gTab>[data-g=khac]{grid-column:auto}
+@media(max-width:700px){.gTab{grid-template-columns:repeat(2,minmax(0,1fr))}.gTab>.fileChip{grid-column:auto!important}}
+.gTab{grid-template-columns:repeat(4,minmax(0,1fr))}.gTab:has([data-g=kh]){grid-template-columns:repeat(5,minmax(0,1fr))}
+.gTab>.fileChip{flex-wrap:nowrap;white-space:nowrap;gap:4px;padding:7px 6px;font-size:13.5px;align-items:center;overflow:hidden}
+.gTab>.fileChip small{font-size:11.5px}
+@media(max-width:700px){.gTab,.gTab:has([data-g=kh]){grid-template-columns:repeat(2,minmax(0,1fr))}}

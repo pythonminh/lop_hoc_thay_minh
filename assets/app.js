@@ -1406,8 +1406,8 @@
     const id = "g" + ++grpN + "-", gs = GRP.filter(g => m.has(g[0])), op = q0 ? gs.map(g => g[0]).find(k => m.get(k).length > 1 && m.get(k).some(f => fold(f.title).includes(q0))) : "";
     return `<div class="gTab">${gs.map(([k, name]) => {
       const a = m.get(k), n = a.reduce((s, f) => s + (countQ(f) || 0), 0), on = a.some(f => f.id === cur), q = n ? `<small>${n} câu</small>` : "";
-      return a.length === 1 ? `<a class="fileChip k-${a[0].kind}" href="#/f/${a[0].id}"${on ? ' aria-current="page"' : ""} title="${esc(a[0].title)}"><span>${name}</span>${q}${n ? progBadge(a[0], true) : ""}</a>`
-        : `<button type="button" class="fileChip k-${a[0].kind}${on ? " has" : ""}" data-gt="${id + k}" title="${a.length} mục, bấm để mở danh sách" aria-expanded="${op === k}" aria-controls="${id + k}"><span>${name}</span><small>${n ? n + " câu" : a.length + " mục"}</small><i>▾</i></button>`;
+      return a.length === 1 ? `<a class="fileChip k-${a[0].kind}" data-g="${k}" href="#/f/${a[0].id}"${on ? ' aria-current="page"' : ""} title="${esc(a[0].title)}"><span>${name}</span>${q}${n ? progBadge(a[0], true) : ""}</a>`
+        : `<button type="button" class="fileChip k-${a[0].kind}${on ? " has" : ""}" data-g="${k}" data-gt="${id + k}" title="${a.length} mục, bấm để mở danh sách" aria-expanded="${op === k}" aria-controls="${id + k}"><span>${name}</span><small>${n ? n + " câu" : a.length + " mục"}</small><i>▾</i></button>`;
     }).join("")}</div>${gs.filter(g => m.get(g[0]).length > 1).map(([k]) => `<div class="gIt" id="${id + k}"${op === k ? "" : " hidden"}>${mark(fileChips(m.get(k))).replace(/<span>Dạng:\s*/g, "<span>")}</div>`).join("")}`;
   }
   document.addEventListener("click", e => {
