@@ -504,7 +504,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=68"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=69"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1708,6 +1708,35 @@
     ed.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
+  /* ---------- ADMIN: nút "➕ Tạo thêm đề ôn" trên trang bài (chỉ hiện khi kho bài tập đủ câu) ---------- */
+  const loadDeOn = () => window.LHMDeOn ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/deon.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ tạo đề ôn.")); document.head.append(s); });
+  async function deOnBar(f) {
+    await loadDeOn();
+    const d = f.path.slice(0, f.path.lastIndexOf("/")), sib = S.manifest.files.filter(x => !x.local && x.path.startsWith(d + "/") && x.path.indexOf("/", d.length + 1) < 0);
+    const texts = new Map();
+    await Promise.all(sib.filter(x => x.kind !== "kh" && !/\/(lt|pp|khbd)\.tex$/.test(x.path)).map(async x => { try { texts.set(x.path, (await loadDoc(x)).text); } catch {} }));
+    if (!isAdmin() || location.hash.split("?")[0] !== "#/f/" + f.id) return;
+    const pl = LHMDeOn.plan(f.path, f.subject, f.grade, sib, texts); if (!pl) return;
+    const host = view().querySelector(".sibBar") || view().querySelector("h1.pageT"); if (!host || view().querySelector(".deOnBar")) return;
+    const bar = document.createElement("div"); bar.className = "deOnBar";
+    const cnt = Object.entries(pl.tg).filter(([, n]) => n).map(([t, n]) => n + " " + t).join(" + ");
+    if (pl.can > 0) {
+      bar.innerHTML = `<button type="button" class="btn sm primary">➕ Tạo thêm đề ôn</button><span class="muted sm">kho còn đủ câu cho ${pl.can} đề · mỗi đề ${cnt} · đã có ${pl.nOn} đề ôn</span>`;
+      const b = bar.querySelector("button");
+      b.onclick = async () => {
+        b.disabled = true; b.textContent = "Đang tạo…";
+        try {
+          const o = LHMDeOn.make(pl, f.subject, f.grade); await loadAdminJs();
+          const e = await window.LHMAdmin.createFile(o.path, o.text, "Thêm đề ôn " + o.path.split("/").pop() + " (tự sinh)");
+          if (!S.byId.has(e.id)) { Object.assign(e, { counts: o.counts }); S.manifest.files.push(e); S.byId.set(e.id, e); }
+          toast("Đã tạo " + o.path.split("/").pop().replace(".tex", "") + ". Đang mở…"); location.hash = "#/f/" + e.id;
+        } catch (err) { b.disabled = false; b.textContent = "➕ Tạo thêm đề ôn"; toast("Không tạo được: " + err.message); }
+      };
+    } else if (!pl.full) {
+      bar.innerHTML = `<span class="muted sm">➕ Tạo thêm đề ôn: chưa đủ câu (thiếu ${esc(pl.miss.join(", ") || "câu có lời giải")}). Thêm câu vào bài tập rồi quay lại.</span>`;
+    } else return;
+    host.after(bar);
+  }
   async function pageFile(id) {
     let f = S.byId.get(id);
     if (!f && id.startsWith("r-")) f = await (await loadMay()).moDe(id).catch(() => null); // đề cá nhân trên máy
@@ -1728,6 +1757,7 @@
     if (location.hash.split("?")[0] !== "#/f/" + id) return;
     if (f.live && f.kind === "exam") view().querySelector("h1.pageT").firstChild.data = f.title; // tên thật đọc từ nội dung đề
     if (f.kind === "kh") { $(".loading").remove(); renderKh(f, doc); return; }
+    if (isAdmin() && !f.local && f.kind !== "exam" && f.kind !== "kh") deOnBar(f).catch(e => console.warn(e));
     // ⚙ Tuỳ chọn luyện tập (học sinh): trộn câu, trộn phương án, ẩn câu đã đúng. Đề mặc định trộn cả hai như trước, bài tập mặc định giữ nguyên thứ tự
     const PKEY = "lhm-practice-" + f.id, po = poGet(f), canPo = !isAdmin() && doc.qs.some(q => q.type !== "TL");
     const mo = isAdmin() ? { q: f.kind === "exam", o: f.kind === "exam" } : po;

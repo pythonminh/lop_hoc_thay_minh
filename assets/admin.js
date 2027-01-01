@@ -1154,6 +1154,15 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     }
     return out;
   }
+  // tạo tệp mới (vd: đề ôn sinh thêm) + ghi vào manifest
+  async function createFile(path, text, msg) {
+    if (!hasTok()) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
+    if (!A) A = { REPO: window.LHM.REPO, BRANCH: window.LHM.BRANCH, describe: window.LHM.describe };
+    await writeFile(path, text, null, msg || ("Thêm " + path));
+    for (let k = 0; k < 3; k++) { try { await updateManifest(path, text, []); break; } catch (e) { console.warn(e); await new Promise(r => setTimeout(r, 1500)); } }
+    try { localStorage.setItem("lhm-ov-" + A.describe(path).id, JSON.stringify({ t: Date.now(), text })); } catch {}
+    return A.describe(path);
+  }
   // sửa nhiều đoạn trong một tệp, một lần lưu (dùng cho gán mức độ cả đề)
   async function saveMany(path, edits, msg) {
     if (!hasTok()) throw Error("Máy này chưa có token. Đăng xuất rồi đăng nhập lại ADMIN.");
@@ -1395,5 +1404,5 @@ Quy tắc:
     }
     throw last;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiQuestions, aiRaw, saveMany, addAiKey, aiKeyInfo: () => ({ g: gKeys().length, c: !!cKey() }), reportAdd: b => vapi("/api/admin/report-add", b), aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiQuestions, aiRaw, saveMany, createFile, addAiKey, aiKeyInfo: () => ({ g: gKeys().length, c: !!cKey() }), reportAdd: b => vapi("/api/admin/report-add", b), aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
 })();
