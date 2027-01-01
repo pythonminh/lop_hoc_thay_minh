@@ -433,6 +433,7 @@
     }
   }
   const NEWS = [
+    ["302", "02/01/2027", ["Vật lí 11, Chương III: thêm Bài mở rộng về điện tích, điện trường và tụ điện, 40 câu vận dụng có lời giải và trang phương pháp"]],
     ["301", "02/01/2027", ["Vật lí 12, Tài liệu thêm: chuyên đề 9 về chiều lực từ, momen lực từ và từ trường của các dòng điện, 40 câu có lời giải và trang phương pháp"]],
     ["300", "02/01/2027", ["Tài liệu thêm có 4 chuyên đề mới. Vật lí 11: lực điện và điện trường; điện thế và tụ điện; định luật Ohm cho toàn mạch. Vật lí 12: từ trường, lực từ và thanh dẫn chuyển động. Mỗi chuyên đề 40 câu có lời giải và trang phương pháp"]],
     ["299", "02/01/2027", ["Vật lí 11 có mục Tài liệu thêm: 5 chuyên đề (con lắc lò xo, con lắc đơn, dao động tắt dần và cộng hưởng, giao thoa sóng, sóng dừng và sóng âm), mỗi chuyên đề 40 câu có lời giải và trang phương pháp"]],
