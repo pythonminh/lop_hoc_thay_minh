@@ -370,6 +370,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["276", "01/01/2027", ["ADMIN: khung </> Mã cả dạng và </> Mã từng câu có nút 🧹 Chuẩn hóa: đưa các câu về đúng mẫu trắc nghiệm, đúng/sai, trả lời ngắn, tự luận, không đổi nội dung và đáp án; dựng lại dòng phân cách, báo câu thiếu đáp án, lời giải hoặc đáp án lệch lời giải; dán thêm câu thì nối vào cuối dạng. Xem trước rồi mới lưu"]],
     ["264", "31/12/2026", ["Điện thoại: thanh điều hướng gọn một hàng, giữ nút Bài Học và Đề ôn thi; các chức năng còn lại trong menu ☰, không che nội dung khi đóng."]],
     ["263", "31/12/2026", ["Đấu trường: ADMIN chọn 2–20 thành viên mỗi đội, 30–120 giây/câu, mốc về đích tự động; bộ lọc trắc nghiệm/đúng sai/trả lời ngắn và mức độ từ ngân hàng, báo đủ câu trước khi tạo phòng."]],
     ["262", "31/12/2026", ["Đấu trường: thêm sút luân lưu 5 vs 5, 5 lượt mỗi đội, mọi cầu thủ làm bài, giữ kín người tính bàn đến kết thúc; ADMIN đặt tên, mở lại báo cáo trận."]],
@@ -3691,16 +3692,18 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
     const u = t.replace(/\\[\\{}$]/g, ""); for (const c of u) { if (c === "{") d++; else if (c === "}" && --d < 0) return "thừa dấu }"; }
     if (d) return "thiếu dấu }"; if ((u.match(/\$/g) || []).length % 2) return "lẻ dấu $"; return "";
   }
+  const loadChuan = () => window.LHMChuanHoa ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/chuanhoa.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ chuẩn hóa.")); document.head.append(s); });
   function secDialog(f, doc, a, b, title, ai, spans) { // spans: nhiều đoạn rời nhau (mã toàn một dạng), ghép bằng dòng phân cách SEP
     const olds = spans ? spans.map(s => doc.text.slice(s[0], s[1])) : null, SEP = "\n%%=== HẾT CÂU, GIỮ NGUYÊN DÒNG NÀY ===\n", old = spans ? olds.join(SEP) : doc.text.slice(a, b), d = document.createElement("dialog"); d.className = "examDlg lvDlg ppDlg";
     const lt = f.kind === "lt" && !ai && !/\\begin\{(ex|bt)\}/.test(old), sec = lt ? ([...LX.stripComments(doc.text.slice(0, a)).matchAll(/\\(?:subsubsection|subsection|paragraph)\*?\s*\{([^{}]*)\}/g)].pop() || [])[1] || "" : ""; // mục lý thuyết: tên mục là tiêu đề gần nhất phía trên
+    const isQ = !ai && /^\s*\\begin\{(ex|bt)\}/.test(old);
     d.innerHTML = `<form method="dialog"><h3>✏️ ${esc(title)}</h3><p class="muted sm">${esc(f.path)}</p>
-      <div class="row wrap"><button type="button" class="btn sm secCopy">📋 Chép mã LaTeX</button><a class="btn sm" target="_blank" rel="noopener" href="${ghUrl(f, doc, a, b)}">🐙 Mở đúng dòng trên GitHub</a></div>${ai ? `
+      <div class="row wrap"><button type="button" class="btn sm secCopy">📋 Chép mã LaTeX</button><a class="btn sm" target="_blank" rel="noopener" href="${ghUrl(f, doc, a, b)}">🐙 Mở đúng dòng trên GitHub</a>${isQ ? '<button type="button" class="btn sm primary secNorm" title="Đưa từng câu về đúng mẫu: trắc nghiệm, đúng/sai, trả lời ngắn, tự luận. Không đổi nội dung, đáp án; báo câu thiếu đáp án, lời giải">🧹 Chuẩn hóa</button><button type="button" class="btn sm secNormUndo" hidden>↶ Bản trước</button>' : ""}</div>${ai ? `
       <div class="row wrap"><input class="ppAsk" type="text" placeholder="Yêu cầu thêm (tuỳ chọn), ví dụ: ngắn hơn, giải từng bước, thêm cách 2"><button type="button" class="btn sm primary ppRun">✨ AI viết lại lời giải</button><button type="button" class="btn sm ppUndo" hidden>↶ Bản trước</button><button type="button" class="btn sm ppKey">🔑 Khóa AI</button></div>` : ""}
 ${lt ? `
       <details class="ltSec"><summary class="btn sm">📒 Viết lại mục « ${esc(sec || title)} » bằng NotebookLM</summary><div class="row wrap" style="margin-top:6px"><button type="button" class="btn sm ltSecP">📒 Prompt cho mục này</button><span class="muted sm">Dán câu trả lời của NotebookLM vào ô dưới, chọn Gộp hoặc Thay mục. Hình của mục được giữ nguyên, kết quả vào khung mã để xem trước, bấm 💾 mới lưu.</span></div>
       <textarea class="ltSecIn" rows="5" spellcheck="false" placeholder="Dán câu trả lời của NotebookLM cho mục này"></textarea><div class="row wrap"><button type="button" class="btn sm primary ltSecGo" data-m="gop" title="Lấy bản mới, giữ thêm các ý nhỏ (\\paragraph) bản mới không có và mọi hình cũ">📥 Gộp</button><button type="button" class="btn sm ltSecGo" data-m="thay" title="Thay nội dung mục bằng bản mới, vẫn giữ mọi hình cũ">📥 Thay mục (giữ hình)</button><button type="button" class="btn sm ltSecUndo" hidden>↶ Bản trước</button></div></details>` : ""}
-      <p class="sm ppSt" role="status"></p><div class="ppTwo"><textarea class="ppCode" spellcheck="false" aria-label="Mã LaTeX"></textarea><div class="prose ppPrev"></div></div>
+      <p class="sm ppSt" role="status"></p><div class="secWarn" hidden></div><div class="ppTwo"><textarea class="ppCode" spellcheck="false" aria-label="Mã LaTeX"></textarea><div class="prose ppPrev"></div></div>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary ppSave" disabled>💾 Lưu lên trang</button></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
     const $s = x => d.querySelector(x), ta = $s("textarea.ppCode"), st = $s(".ppSt"), sv = $s(".ppSave"); ta.value = old; const base = ta.value; // ô nhập đổi xuống dòng \r\n thành \n
@@ -3717,6 +3720,22 @@ ${lt ? `
         if (LX.isPrompt(nw)) return st.textContent = "⚠️ Đây là prompt 📒, chưa phải câu trả lời của NotebookLM. Thầy dán prompt vào NotebookLM rồi chép câu trả lời dán vào đây.";
         const r = LX.ltSecMerge(ta.value, nw, bt.dataset.m, sec || title), I = r.info; back.push(ta.value); un.hidden = false; ta.value = r.text; show();
         st.textContent = `✅ Đã ${bt.dataset.m === "gop" ? "gộp" : "thay"} vào khung mã, chưa lưu.${I.oldFigs ? ` Mục có ${I.oldFigs} hình, bản mới giữ ${I.outFigs}.` : ""}${I.kept.length ? ` Giữ thêm ${I.kept.length} ý cũ: ${I.kept.slice(0, 3).join("; ")}.` : ""} Xem trước bên phải rồi bấm 💾 Lưu lên trang.`; }); }
+    if (isQ) { // 🧹 Chuẩn hóa: chạy trên máy, chỉ đổi khung mã, Thầy xem rồi mới lưu
+      const un = $s(".secNormUndo"), wb = $s(".secWarn"), back = [], n = spans ? spans.length : 1, dangs = new Set(LX.parseDoc(old).filter(x => x.t === "q").map(x => x.q.dang || "")), dang = dangs.size === 1 ? [...dangs][0] : "";
+      un.onclick = () => { clearTimeout(tm); ta.value = back.pop(); un.hidden = !back.length; wb.hidden = true; show(); };
+      $s(".secNorm").onclick = async () => {
+        try { await loadChuan(); } catch (e) { return st.textContent = "⚠️ " + e.message; }
+        clearTimeout(tm); const cur = ta.value, r = window.LHMChuanHoa.run(cur, n, dang), K = r.kinds;
+        if (!r.total) return st.textContent = "⚠️ Không thấy câu hỏi nào trong khung mã.";
+        if (r.text !== cur) { back.push(cur); un.hidden = false; ta.value = r.text; } show();
+        const bad = st.textContent, kinds = Object.keys(K).filter(k => K[k]).map(k => `${K[k]} ${window.LHMChuanHoa.NAME[k]}`).join(", "), by = new Map(); for (const [i, w] of r.warns) by.set(i, [...(by.get(i) || []), w]);
+        st.textContent = bad || (r.total < n ? `⚠️ Trong khung chỉ có ${r.total} câu, dạng này đang có ${n} câu. Thiếu câu nên chưa lưu được, Thầy bấm ↶ Bản trước hoặc dán đủ câu.` : `✅ ${r.text === cur ? `${r.total} câu đã đúng mẫu, không đổi gì` : `Đã chuẩn hóa, sửa ${r.changed}/${r.total} câu, chưa lưu`} (${kinds}).${r.total > n ? ` Có ${r.total - n} câu thêm so với trang, khi lưu sẽ nối vào cuối ${spans ? "dạng" : "câu này"}.` : ""}${by.size ? ` Còn ${by.size} câu cần Thầy xem:` : r.text === cur ? "" : " Thầy xem bên phải rồi bấm 💾 Lưu."}`);
+        wb.hidden = !by.size; wb.innerHTML = [...by].map(([i, w]) => `<button type="button" data-i="${i}"><b>Câu ${i + 1}</b>: ${esc(w.join("; "))}</button>`).join("");
+      };
+      wb.onclick = e => { const b = e.target.closest("button"); if (!b) return; // nhảy tới câu trong khung mã và bản xem trước
+        const q = LX.parseDoc(ta.value).filter(x => x.t === "q")[+b.dataset.i]; if (!q) return; const [x, y] = q.q.span; ta.focus(); ta.setSelectionRange(x, x); ta.blur(); ta.focus(); ta.setSelectionRange(x, y);
+        const c = $s(".ppPrev").querySelectorAll(".q")[+b.dataset.i]; if (c) { const p = $s(".ppPrev"); p.scrollTop += c.getBoundingClientRect().top - p.getBoundingClientRect().top - 8; } };
+    }
     $s(".secCopy").onclick = () => copyText(ta.value).then(() => { st.textContent = "✅ Đã chép mã LaTeX."; }, () => { ta.focus(); ta.select(); st.textContent = "Máy chặn sao chép. Thầy bấm Ctrl+C để chép phần đang bôi đen."; });
     if (ai) {
       const run = $s(".ppRun"), ask = $s(".ppAsk"), un = $s(".ppUndo"), undo = [];
@@ -3741,7 +3760,7 @@ ${lt ? `
     sv.onclick = async () => {
       sv.disabled = true; ta.readOnly = true; st.textContent = "💾 Đang lưu…";
       try { await loadAdminJs(); let eds;
-        if (spans) { const ps = ta.value.split(SEP); if (ps.length !== spans.length) throw Error(`đã có ${ps.length} đoạn, cần đúng ${spans.length}: đừng xóa hoặc thêm dòng phân cách «%%=== HẾT CÂU…»`); eds = ps.map((x, i) => ({ old: olds[i], new: olds[i].includes("\r\n") ? x.replace(/\n/g, "\r\n") : x, at: spans[i][0] })).filter((e, i) => e.new.replace(/\r/g, "") !== olds[i].replace(/\r/g, "")); }
+        if (spans) { const ps = ta.value.split(SEP); if (ps.length !== spans.length) throw Error(`đã có ${ps.length} đoạn, cần đúng ${spans.length}: bấm 🧹 Chuẩn hóa để máy dựng lại các dòng phân cách «%%=== HẾT CÂU…»`); eds = ps.map((x, i) => ({ old: olds[i], new: olds[i].includes("\r\n") ? x.replace(/\n/g, "\r\n") : x, at: spans[i][0] })).filter((e, i) => e.new.replace(/\r/g, "") !== olds[i].replace(/\r/g, "")); }
         else eds = [{ old, new: old.includes("\r\n") ? ta.value.replace(/\n/g, "\r\n") : ta.value, at: a }];
         await window.LHMAdmin.saveMany(f.path, eds, `Sửa ${title} – ${f.path}`); toast("Đã lưu. Học sinh thấy sau 1–2 phút."); S.docs.delete(f.id); setTimeout(() => { d.close(); location.reload(); }, 900); }
       catch (e) { st.textContent = "⚠️ Chưa lưu được: " + e.message; sv.disabled = false; ta.readOnly = false; }
