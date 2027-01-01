@@ -263,18 +263,95 @@ Ta có điểm $M$, $N$ là hai điểm chung của hai mặt phẳng $(BCM)$ v�
 
 % ===== Câu 7 =====
 \begin{ex}
-\dangbt{Tìm giao tuyến của hai mặt phẳng}
-% ID: T11C4B10-LT007-TN
-% Mức: NB
-Cho hình chóp $S.ABCD$ với $AC$ và $BD$ giao nhau tại $M$, $AB$ và $CD$ giao nhau tại $N$. Hai mặt phẳng $(SAB)$ và $(SCD)$ có giao tuyến là
+\dangbt{Xác định giao tuyến của hai mặt phẳng}
+Cho hình chóp $S.ABCD$ với $AC$ và $BD$ giao nhau tại $M$,
+$AB$ và $CD$ giao nhau tại $N$.
+Hai mặt phẳng $(SAB)$ và $(SCD)$ có giao tuyến là
 \choice
 {$SA$}
 {$SM$}
 {\True $SN$}
 {$MN$}
 \loigiai{
-\begin{center}\includegraphics[width=0.58\textwidth]{images/t11-q1-image32.png}\end{center}
-$S$ là điểm chung thứ nhất của $(SAB)$ và $(SCD)$. $N\in AB\subset(SAB)$ và $N\in CD\subset(SCD)$ nên $N$ là điểm chung thứ hai. Vậy $(SAB)\cap(SCD)=SN$.
+\begin{center}
+\begin{tikzpicture}[
+    scale=0.95,
+    font=\small,
+    line cap=round,
+    line join=round,
+    thick
+]
+    % Định nghĩa các điểm
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (5,0);
+    \coordinate (C) at (4,-3);
+    \coordinate (D) at (1,-1.5);
+    \coordinate (S) at (2.5,4);
+    \coordinate (N) at (-2,0);
+    \coordinate (M) at ({5/3},{-5/4});
+
+    % Tô nhẹ các mặt bên
+    \fill[cyan!5] (S)--(A)--(D)--cycle;
+    \fill[cyan!10] (S)--(D)--(C)--cycle;
+    \fill[cyan!5] (S)--(C)--(B)--cycle;
+
+    % Cạnh khuất và hai đường chéo
+    \draw[dashed,gray]
+        (A)--(B)
+        (A)--(C)
+        (B)--(D);
+
+    % Các cạnh thấy của đáy
+    \draw (A)--(D)--(C)--(B);
+
+    % Các cạnh bên
+    \draw (S)--(A)
+          (S)--(B)
+          (S)--(C)
+          (S)--(D);
+
+    % Kéo dài AB và CD đến giao điểm N
+    \draw[dashed,gray]
+        (N)--(A)
+        (N)--(D);
+
+    % Giao tuyến của hai mặt phẳng
+    \draw[red!85!black,very thick] (S)--(N);
+
+    % Đánh dấu các điểm
+    \foreach \P in {S,A,B,C,D,M}{
+        \fill (\P) circle (1.5pt);
+    }
+    \fill[red!85!black] (N) circle (1.5pt);
+
+    % Gắn nhãn
+    \node[above] at (S) {$S$};
+    \node[above left] at (A) {$A$};
+    \node[right] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+    \node[below left] at (D) {$D$};
+    \node[above right] at (M) {$M$};
+    \node[left,red!85!black] at (N) {$N$};
+
+\end{tikzpicture}
+\end{center}
+
+Ta có $S$ là điểm chung của hai mặt phẳng $(SAB)$ và $(SCD)$.
+
+Mặt khác, $N=AB\cap CD$ nên
+\[
+\begin{cases}
+    N\in AB\subset (SAB),\\
+    N\in CD\subset (SCD).
+\end{cases}
+\]
+
+Vậy $S$ và $N$ là hai điểm chung phân biệt của hai mặt phẳng.
+
+Do đó, giao tuyến cần tìm là
+\[
+   (SAB)\cap(SCD)=S.
+\]
 }
 \end{ex}
 
