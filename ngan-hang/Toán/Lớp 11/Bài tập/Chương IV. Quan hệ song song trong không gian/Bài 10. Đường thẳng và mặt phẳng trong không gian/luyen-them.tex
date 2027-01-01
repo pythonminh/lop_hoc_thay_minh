@@ -710,7 +710,25 @@ Cho hình chóp $S.ABCD$ có $ABCD$ là tứ giác lồi. Gọi $O$ là giao đi
 {$c\equiv AC$}
 {$c\equiv SA$}
 \loigiai{
-\begin{center}\includegraphics[width=0.50\textwidth]{images/t11-q1-image38.png}\end{center}
+\begin{center}\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"B":[-2.5,1.5,0],"C":[2.5,1.5,0],"A":[-1,-1,0],"D":[1.5,-1.5,0],"S":[0,0.5,4.5],"O":{"cat":["A","C","B","D"]}},"mat":[["S","B","A"],["S","A","D"],["S","D","C"],["S","C","B"],["A","B","C","D"]],"doan":[["A","C","phu"],["B","D","phu"],["S","O","ketqua"]]} @345,32
+\coordinate (B) at (2.448,3.056);
+\coordinate (C) at (4.018,0);
+\coordinate (A) at (0,1.729);
+\coordinate (D) at (0.201,0.118);
+\coordinate (S) at (2.065,6);
+\coordinate (O) at (1.078,1.265);
+\draw[dashed,gray] (B)--(S) (A)--(B) (B)--(C) (A)--(C) (B)--(D);
+\draw[dashed,red!85!black,very thick] (S)--(O);
+\draw (S)--(A) (D)--(A) (S)--(D) (C)--(D) (S)--(C);
+\foreach \P in {B,C,A,D,S,O} \fill (\P) circle (1.5pt);
+\node[above right] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[left] at (A) {$A$};
+\node[below left] at (D) {$D$};
+\node[above] at (S) {$S$};
+\node[below] at (O) {$O$};
+\end{tikzpicture}\end{center}
 Ta có $\heva{&S\in(SAC)\\&S\in(SBD)}\Rightarrow S\in c$
 
 Gọi $O$ là giao điểm của $AC$ và $BD$
