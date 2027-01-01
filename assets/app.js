@@ -2544,6 +2544,17 @@
     return q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
   }
   const loadQr = () => window.qrcode ? Promise.resolve() : new Promise(res => { const s = document.createElement("script"); s.src = "vendor/qrcode.min.js"; s.onload = res; s.onerror = res; document.head.append(s); });
+  /* ---------- nút 📱 QR: máy khác quét là vào đúng trang đang xem ---------- */
+  document.addEventListener("click", async e => {
+    if (!e.target.closest?.("#qrBtn")) return;
+    await loadQr();
+    const home = location.origin + location.pathname.replace(/index\.html$/, "");
+    const ov = document.createElement("div"); ov.className = "qrOv";
+    const draw = here => { ov.querySelector(".qrBox").innerHTML = qrSvg(here ? location.href : home); ov.querySelector(".qrUrl").textContent = here ? location.href : home; ov.querySelectorAll("[data-q]").forEach(b => b.classList.toggle("on", (b.dataset.q === "here") === here)); };
+    ov.innerHTML = `<div class="qrCard"><h3>📱 Quét để vào Lớp Học Thầy Minh</h3><div class="qrBox"></div><p class="qrUrl muted sm"></p><div class="qrTabs"><button type="button" class="btn sm" data-q="home">Trang chủ</button><button type="button" class="btn sm" data-q="here">Trang đang xem</button></div><button type="button" class="btn primary sm" id="qrClose">Đóng</button></div>`;
+    document.body.append(ov); draw(false);
+    ov.addEventListener("click", ev => { const b = ev.target.closest("[data-q]"); if (b) draw(b.dataset.q === "here"); if (ev.target === ov || ev.target.id === "qrClose") ov.remove(); });
+  });
   /* ---------- thẻ mời làm bài / thách đấu: ảnh có mã QR để gửi Zalo, Messenger ---------- */
   // o = { duel, title, facts: [..], who, score, when, url } → canvas 1080×1440
   function qrCard(o) {
