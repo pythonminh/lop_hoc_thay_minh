@@ -504,7 +504,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=69"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=70"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1737,6 +1737,18 @@
     } else return;
     host.after(bar);
   }
+  /* ---------- ADMIN: 🤖 Trợ lý soạn đề ngay trên trang bài (thêm câu vào tệp đang xem hoặc tạo tệp mới trong bài) ---------- */
+  function lessonAIPanel(f) {
+    const host = view().querySelector(".sibBar") || view().querySelector("h1.pageT"); if (!host || view().querySelector(".lessonAI")) return;
+    const d = document.createElement("details"); d.className = "lessonAI";
+    d.innerHTML = '<summary class="btn sm">🤖 Trợ lý soạn đề · thêm câu vào bài này <small>▾</small></summary><div class="lsAI"><p class="muted sm">Đang mở…</p></div>';
+    host.after(d); let done = false;
+    d.addEventListener("toggle", async () => {
+      if (!d.open || done) return; done = true; const box = d.querySelector(".lsAI");
+      try { await loadAdminJs(); await window.LHMAdmin.lessonAI(box, f, { S, view, outline, esc, rich, typeset, drawFigures, loadDoc, describe, toast, REPO, BRANCH, fnv, urlOf, crumbs, refUrl }); }
+      catch (e) { done = false; box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+    });
+  }
   async function pageFile(id) {
     let f = S.byId.get(id);
     if (!f && id.startsWith("r-")) f = await (await loadMay()).moDe(id).catch(() => null); // đề cá nhân trên máy
@@ -1757,7 +1769,7 @@
     if (location.hash.split("?")[0] !== "#/f/" + id) return;
     if (f.live && f.kind === "exam") view().querySelector("h1.pageT").firstChild.data = f.title; // tên thật đọc từ nội dung đề
     if (f.kind === "kh") { $(".loading").remove(); renderKh(f, doc); return; }
-    if (isAdmin() && !f.local && f.kind !== "exam" && f.kind !== "kh") deOnBar(f).catch(e => console.warn(e));
+    if (isAdmin() && !f.local && f.kind !== "exam" && f.kind !== "kh") deOnBar(f).catch(e => console.warn(e)), lessonAIPanel(f);
     // ⚙ Tuỳ chọn luyện tập (học sinh): trộn câu, trộn phương án, ẩn câu đã đúng. Đề mặc định trộn cả hai như trước, bài tập mặc định giữ nguyên thứ tự
     const PKEY = "lhm-practice-" + f.id, po = poGet(f), canPo = !isAdmin() && doc.qs.some(q => q.type !== "TL");
     const mo = isAdmin() ? { q: f.kind === "exam", o: f.kind === "exam" } : po;

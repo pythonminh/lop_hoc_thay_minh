@@ -707,6 +707,44 @@
     try { if (!window.LHMSoanAI) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/soanai.js?v=5"; s.onload = res; s.onerror = () => rej(Error("Không tải được trợ lý soạn đề.")); document.head.append(s); }); const p = new URLSearchParams(location.hash.split("?")[1] || ""); if (p.has("them")) window.LHMSoanAI.target({ s: p.get("s") || "", g: p.get("g") || "", t: p.get("k") || "" }); window.LHMSoanAI.mount(box, A, aiHost); if (p.has("them") && !p.get("p")) box.scrollIntoView({ block: "start" }); } catch (e) { box.textContent = e.message; }
   }
 
+  /* ---------- Trợ lý soạn đề ngay trên trang từng bài (ADMIN): thêm câu vào tệp đang xem hoặc tạo tệp mới trong bài ---------- */
+  async function lessonAI(root, f, api) {
+    if (!hasTok()) { root.innerHTML = '<p class="muted sm">Máy này chưa có token GitHub: đăng xuất rồi đăng nhập lại ADMIN (⚙ Cài đặt) để dùng trợ lý.</p>'; return; }
+    A = Object.assign(A || {}, api);
+    if (!window.LHMSoanAI) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/soanai.js?v=5"; sc.onload = res; sc.onerror = () => rej(Error("Không tải được trợ lý soạn đề.")); document.head.append(sc); });
+    const dir = f.path.slice(0, f.path.lastIndexOf("/")), parts = dir.split("/");
+    const refresh = id => { A.S.docs.delete(id); window.dispatchEvent(new HashChangeEvent("hashchange")); };
+    const put = async (path, text, imgs) => { // ghi tệp + hình (chỉ hình còn dùng), cập nhật danh mục
+      const idir = dir + "/images/", add = [];
+      for (const x of imgs) { await writeFile(idir + x.name, "", null, "Thêm hình " + x.name, x.b64); add.push(idir + x.name); A.S.images.add(idir + x.name); }
+      return add;
+    };
+    const host = Object.assign({}, aiHost, {
+      current: () => f.path,
+      selection: () => { const t = A.S.docs.get(f.id)?.text || ""; return t ? { name: f.path.split("/").slice(-2).join("/"), text: t.slice(0, 60000) } : null; },
+      ltFiles: undefined, ltMerge: undefined,
+      async insert(path, code, imgs, pos) {
+        path = path || f.path; const { text, sha } = await readFile(path), add = await put(path, text, imgs);
+        const out = text.replace(/\s+$/, "") + "\n\n" + code.trim() + "\n";
+        await writeFile(path, out, sha, "Thêm câu vào " + path.split("/").pop() + " (trợ lý soạn đề)");
+        for (let k = 0; k < 3; k++) { try { await updateManifest(path, out, add); break; } catch (e) { console.warn(e); await nap(1500); } }
+        const id = A.describe(path).id; try { localStorage.setItem("lhm-ov-" + id, JSON.stringify({ t: Date.now(), text: out })); } catch {}
+        A.toast("Đã thêm vào " + path.split("/").pop() + ". Đang tải lại…"); setTimeout(() => refresh(id), 400);
+      },
+      async create(code, imgs) {
+        const base = f.subject ? "them" : "them", taken = new Set(A.S.manifest.files.map(x => x.path)); let k = 1; while (taken.has(`${dir}/${base}-${k}.tex`)) k++;
+        const path = `${dir}/${base}-${k}.tex`, text = `% Môn: ${f.subject}\n% Lớp: ${(/\d+/.exec(f.grade) || [""])[0]}\n% Chương: ${parts[4] || ""}\n% Bài: ${parts[5] || ""}\n% Nguồn: trợ lý soạn đề\n\n${code.trim()}\n`;
+        const add = await put(path, text, imgs); await writeFile(path, text, null, "Thêm " + path.split("/").pop() + " (trợ lý soạn đề)");
+        for (let j = 0; j < 3; j++) { try { await updateManifest(path, text, add); break; } catch (e) { console.warn(e); await nap(1500); } }
+        const e = A.describe(path); Object.assign(e, { counts: counts(text), sol: solN(text) }); if (!A.S.byId.has(e.id)) { A.S.manifest.files.push(e); A.S.byId.set(e.id, e); }
+        try { localStorage.setItem("lhm-ov-" + e.id, JSON.stringify({ t: Date.now(), text })); } catch {}
+        A.toast("Đã tạo " + path.split("/").pop()); location.hash = "#/f/" + e.id;
+      }
+    });
+    window.LHMSoanAI.target({ s: f.subject, g: f.grade, t: "" });
+    window.LHMSoanAI.mount(root, A, host);
+  }
+
   const PROMPT = `Bạn là trợ lí chuẩn hóa đề Vật lí/Toán viết bằng LaTeX (gói ex_test). Chuẩn hóa đoạn LaTeX dưới đây, KHÔNG đổi nội dung kiến thức, số liệu, đáp án.
 Quy ước:
 - Trắc nghiệm: \\begin{ex}%[mức độ] đề \\choice {..}{..}{..}{..} (đúng 4 phương án, đúng một phương án có \\True ở đầu) \\loigiai{..} \\end{ex}
@@ -1404,5 +1442,5 @@ Quy tắc:
     }
     throw last;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiQuestions, aiRaw, saveMany, createFile, addAiKey, aiKeyInfo: () => ({ g: gKeys().length, c: !!cKey() }), reportAdd: b => vapi("/api/admin/report-add", b), aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiQuestions, aiRaw, saveMany, createFile, lessonAI, addAiKey, aiKeyInfo: () => ({ g: gKeys().length, c: !!cKey() }), reportAdd: b => vapi("/api/admin/report-add", b), aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
 })();
