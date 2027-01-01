@@ -187,3 +187,10 @@ if __name__ == "__main__":
         last = [l for l in buf.getvalue().splitlines() if l.startswith("Tổng:")]
         if last: print("Phương pháp so với bài tập —", last[0], "Chi tiết: python3 tools/sync_pp.py")
     except Exception as e: print("đối chiếu phương pháp:", e)
+    try:  # nhắc khi đề ôn sai số câu chuẩn
+        import io, contextlib, gen_de_on
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf): gen_de_on.main()
+        last = [l for l in buf.getvalue().splitlines() if l.startswith("Tổng:")]
+        if last: print("Đề ôn —", last[0], "Chi tiết: python3 tools/gen_de_on.py")
+    except Exception as e: print("đối chiếu đề ôn:", e)
