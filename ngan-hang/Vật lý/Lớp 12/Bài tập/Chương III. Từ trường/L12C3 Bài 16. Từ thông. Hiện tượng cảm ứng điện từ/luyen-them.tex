@@ -1568,7 +1568,32 @@ Vêbe là đơn vị của từ thông $\Phi=BS$. Diện tích khung dây là $S
 \begin{bt}
 \dangbt{Đồ thị từ thông – suất điện động theo thời gian}
 	Từ thông Φ qua khung dây biến đổi theo thời gian được diễn tả bằng đồ thị trên hình vẽ. Suất điện động cảm ứng trong khung trong khoảng thời gian từ 0 s đến 0,2 s là bao nhiêu Vold?
-\begin{center}\includegraphics[width=3.8cm]{images/cd5-27.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1.2, >=Stealth, font=\small]
+	    % Draw axes
+	    \draw[->, thick, orange] (0,0) -- (4,0) node[anchor=north east] {$t(\mathrm{s})$};
+	    \draw[->, thick, orange] (0,0) -- (0,4) node[anchor=north west] {$\Phi(\mathrm{Wb})$};
+	
+	    % Origin
+	    \node[anchor=north east] at (0,0) {$0$};
+	
+	    % Ticks on t-axis
+	    \node[anchor=north] at (1,0) {$0,1$};
+	    \node[anchor=north] at (2,0) {$0,2$};
+	    \node[anchor=north] at (3,0) {$0,3$};
+	
+	    % Ticks on Phi-axis
+	    \node[anchor=east] at (0,1.5) {$0,6$};
+	    \node[anchor=east] at (0,3) {$1,2$};
+	
+	    % Dashed lines
+	    \draw[densely dotted, thick, teal!50!black] (2,0) -- (2,1.5) -- (0,1.5);
+	
+	    % Graph line (Segment 1: parabolic/curved or straight depending on problem, but let's draw the curve matching the image: from (0,3) to (2,1.5), and then straight to (3,0))
+	    \draw[thick, orange] plot[smooth, tension=0.8] coordinates {(0,3) (1,2.2) (2,1.5)} -- (3,0);
+	
+	\end{tikzpicture}
+	\end{center}
 
 	\shortans{3}
 	\loigiai{
