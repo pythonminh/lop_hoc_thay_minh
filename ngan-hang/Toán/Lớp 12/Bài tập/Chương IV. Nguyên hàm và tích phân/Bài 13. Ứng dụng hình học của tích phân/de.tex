@@ -146,6 +146,30 @@ $x^3\le0$ trên $[-1;0]$ và $x^3\ge0$ trên $[0;2]$. $S=-\int_{-1}^0x^3\,dx+\in
 
 %=== Câu 6 ===%
 \dangbt{Diện tích hình phẳng giới hạn bởi hai đồ thị}
+\begin{phuongphap}
+Để tính diện tích hình phẳng giới hạn bởi đồ thị hai hàm số $y=f(x)$ và $y=g(x)$ liên tục trên $[a;b]$, ta sử dụng công thức tích phân $S=\int_a^b|f(x)-g(x)|\,dx$. Trong đó, các cận tích phân $a, b$ là hoành độ giao điểm của hai đồ thị hàm số.
+\begin{enumerate}
+\item Phương trình hoành độ giao điểm của hai đồ thị: $f(x)=g(x)$, giải phương trình tìm các nghiệm $x$ để xác định khoảng lấy tích phân.
+\item Xét dấu hiệu độ chênh lệch hoặc chia khoảng nếu cần để phá dấu giá trị tuyệt đối.
+\item Tính tích phân xác định $S=\int_a^b\left[f(x)-g(x)\right]dx$ (hoặc đảo dấu tùy theo hàm số nào lớn hơn trên đoạn).
+\end{enumerate}
+\textbf{Chú ý.} Cần tìm chính xác tất cả các nghiệm của phương trình hoành độ giao điểm để chia đoạn tích phân cho đúng khi đồ thị cắt nhau tại nhiều điểm.
+\end{phuongphap}
+
+\begin{vidumau}
+\textbf{Ví dụ 1.} Diện tích hình phẳng giới hạn bởi hai đồ thị $y=x^2$ và $y=x$ bằng
+
+\textit{Lời giải.}
+
+$x^2=x\Leftrightarrow x=0$ hoặc $x=1$. $S=\int_0^1\left(x-x^2\right)dx=\dfrac12-\dfrac13=\dfrac16$.
+
+\textbf{Ví dụ 2.} Diện tích hình phẳng giới hạn bởi hai đồ thị $y=x^3$ và $y=x$ bằng
+
+\textit{Lời giải.}
+
+$x^3=x\Leftrightarrow x\in\{-1;0;1\}$. $S=\int_{-1}^0\left(x^3-x\right)dx+\int_0^1\left(x-x^3\right)dx=\dfrac14+\dfrac14=\dfrac12$.
+\end{vidumau}
+
 \begin{ex}
 % Mức: NB
 Cho hai hàm số $y=f(x)$ và $y=g(x)$ liên tục trên $[a;b]$. Diện tích hình phẳng giới hạn bởi hai đồ thị và hai đường thẳng $x=a$, $x=b$ là
