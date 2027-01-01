@@ -421,11 +421,8 @@
     }
   }
   const NEWS = [
-<<<<<<< HEAD
-    ["287", "01/01/2027", ["Vật lí 12 Bài 11: bỏ 65 câu trùng ở Luyện thêm và dạng Các thông số trạng thái; bài đang làm, câu đánh dấu và link đề cũ vẫn mở đúng câu"]],
-=======
+    ["288", "01/01/2027", ["Vật lí 12 Bài 11: bỏ 65 câu trùng ở Luyện thêm và dạng Các thông số trạng thái; bài đang làm, câu đánh dấu và link đề cũ vẫn mở đúng câu"]],
     ["287", "01/01/2027", ["ADMIN: đề ngắn không ghi tên khối (ví dụ SA ⊥ (ABC), giao tuyến của hai mặt phẳng) cũng được AI dựng thành hình xoay được; khai báo sai thì AI tự sửa tới 3 lượt. Hình nào còn là hình phẳng thì ghi rõ lý do và có nút 🔄 Dựng hình xoay được"]],
->>>>>>> origin/main
     ["286", "01/01/2027", ["Đề có hình: chữ và hình chia hai cột cân đối, chữ bắt đầu từ trên; đề ngắn, hình rộng hoặc xem trên điện thoại thì hình xuống dưới, căn giữa. Ví dụ không ghi nhãn cũng có khung và nhãn Ví dụ", "ADMIN: khung sửa mã và 🖼 Hình báo khi hình trong đề tô màu đoạn chỉ có trong lời giải, tránh lộ đáp án"]],
     ["285", "01/01/2027", ["Lời giải ở Lý thuyết, Phương pháp, ví dụ mẫu và Gợi ý trả lời chỉ hiện khi đã đăng nhập; khách chưa đăng nhập thấy lời mời đăng nhập"]],
     ["284", "01/01/2027", ["Ví dụ mẫu viết lời giải bằng lệnh loigiai cũng thu gọn trong khung 💡 Lời giải như các ví dụ khác; ADMIN có nút AI viết lại lời giải ở các ví dụ này"]],
