@@ -20,6 +20,7 @@ Bài tập Toán, Vật lí lớp 10–12 theo chương, đề ôn thi giữa k�
 │   ├─ export.js         Xuất đề ra PDF / Word
 │   ├─ video.js, askai.js, sim.js, tools.js, live.js, admin.js   Các mô-đun nạp khi cần
 │   ├─ chuanhoa.js       Nút 🧹 Chuẩn hóa trong khung sửa mã: đưa câu về đúng mẫu 4 loại (chạy trên máy)
+│   ├─ hinh3d.js         Hình không gian xoay được: chiếu, tính nét khuất, xuất TikZ (ADMIN)
 │   ├─ docde.js         Đọc đề thành tiếng cho lớp nghe, ghi (LaTeX → lời tiếng Việt, thanh phát)
 │   └─ app.css, fonts/, icon-*.png
 ├─ vendor/               Thư viện bên thứ ba (MathJax, qrcode, html-to-image, mathml2omml)
