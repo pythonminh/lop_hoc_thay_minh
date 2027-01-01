@@ -71,7 +71,40 @@ Cho hình chóp $S.ABCD$, gọi $O$ là giao điểm của $AC$ và $BD$. Giao t
 {\True $SC$}
 {$SO$}
 \loigiai{
-\begin{center}\includegraphics[width=0.51\textwidth]{images/t11-q1-image24.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1, thick, font=\small]
+	    % Định nghĩa tọa độ các đỉnh hình chóp S.ABCD
+	    \coordinate (A) at (1,0);
+	    \coordinate (B) at (0,1.5);
+	    \coordinate (C) at (5,1.5);
+	    \coordinate (D) at (4,-0.5);
+	    \coordinate (S) at (2.5,5);
+	    
+	    % Giao điểm O của AC và BD
+	    \coordinate (O) at (intersection of A--C and B--D);
+	
+	    % Vẽ các cạnh khuất (nét đứt)
+	    \draw[dashed] (B) -- (C);
+	    \draw[dashed] (A) -- (C);
+	    \draw[dashed] (B) -- (D);
+	
+	    % Vẽ các cạnh nhìn thấy (nét liền)
+	    \draw (A) -- (B) -- (S) -- (A);
+	    \draw (S) -- (C) -- (D) -- (S);
+	    \draw (A) -- (D);
+	    
+	    % Vẽ đoạn SO (nét liền hoặc nét đứt theo hình mẫu, ở đây hình mẫu là nét liền)
+	    \draw (S) -- (O);
+	
+	    % Đánh dấu các đỉnh và điểm O
+	    \fill (S) circle (1.5pt) node[above] {$S$};
+	    \fill (A) circle (1.5pt) node[below left] {$A$};
+	    \fill (B) circle (1.5pt) node[left] {$B$};
+	    \fill (C) circle (1.5pt) node[above right] {$C$};
+	    \fill (D) circle (1.5pt) node[below] {$D$};
+	    \fill (O) circle (1pt) node[above] {$O$};
+	\end{tikzpicture}
+	\end{center}
 $S$ là điểm chung thứ nhất. Vì $C\in AO$ nên $C\in(SAO)$, mà $C\in(SBC)$ nên $C$ là điểm chung thứ hai. Vậy $(SAO)\cap(SBC)=SC$.
 }
 \end{ex}
