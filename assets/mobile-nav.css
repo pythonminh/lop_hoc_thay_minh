@@ -63,3 +63,16 @@
   .top[data-compact-nav] .brand b { font-size: 12px; }
   .top[data-compact-nav] .nav-more { grid-template-columns: 1fr; }
 }
+/* App cài ra màn hình chính iPad, iPhone: chừa thanh trạng thái (giờ, pin). Trong trình duyệt --st = 0 nên không đổi gì. */
+:root { --st: env(safe-area-inset-top, 0px); }
+.top, .top[data-compact-nav] { border-top: var(--st) solid var(--navy); }
+body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: var(--st); background: var(--navy); z-index: 9998; pointer-events: none; }
+.fbar, .examBar { top: calc(58px + var(--st)); }
+@media (max-width:760px) { .fbar, .examBar { top: var(--st); } }
+@media (max-width:760px), (max-width:900px) and (pointer:coarse) { body:has(.top[data-compact-nav]) :is(.fbar,.examBar) { top: var(--st); } }
+body.fsOn .fbar { top: var(--st); }
+body .examBar { top: var(--st) !important; }
+.rmBanner { top: calc(76px + var(--st)); }
+body :is(.q.split,.q.focus,.q.split>.draft.big,.q.focus>.draft.big,.lv,.project,.toc,.dangNav,.weekPop,.slPlay,.vdWrap,.askWrap) { top: var(--st); }
+body .q.split>.draft:not(.big) { height: calc(100dvh - 16px - var(--st)); }
+@media (min-width:1000px) { .qnav { top: calc(72px + var(--st)); } body.fsOn .qnav { top: calc(10px + var(--st)); } body.fsOn:has(.examBar) .qnav { top: calc(70px + var(--st)); } }
