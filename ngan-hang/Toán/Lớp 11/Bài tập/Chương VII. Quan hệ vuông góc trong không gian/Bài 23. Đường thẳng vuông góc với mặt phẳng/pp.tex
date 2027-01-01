@@ -14,11 +14,38 @@
 Đối chiếu với định nghĩa và điều kiện: $d$ phải vuông góc với \textbf{hai đường thẳng cắt nhau} nằm trong $(P)$. Nhớ các liên hệ: $a\parallel b$, $(P)\perp a$ thì $(P)\perp b$; $(P)\parallel(Q)$, $d\perp(P)$ thì $d\perp(Q)$.
 \end{phuongphap}
 \begin{vidumau}
-\textbf{Ví dụ.} Cho hình lập phương $ABCD.A'B'C'D'$. $AA'$ vuông góc với những mặt nào?
+ Cho hình lập phương $ABCD.A'B'C'D'$. $AA'$ vuông góc với những mặt nào?
+\loigiai{
 
-\textit{Lời giải.}
-
-$(ABCD)$ và $(A'B'C'D')$.
+\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"A":[0,0,0],"B":[4,0,0],"C":[4,4,0],"D":[0,4,0],"A'":[0,0,4],"B'":[4,0,4],"C'":[4,4,4],"D'":[0,4,4]},"mat":[["A","B","C","D"],["A'","B'","C'","D'"],["A","B","B'","A'"],["B","C","C'","B'"],["C","D","D'","C'"],["D","A","A'","D'"]]} @12,14
+\coordinate (A) at (0.992,1.369);
+\coordinate (B) at (0,0.24);
+\coordinate (C) at (4.668,0);
+\coordinate (D) at (5.66,1.129);
+\coordinate (Ap) at (0.992,6);
+\coordinate (Bp) at (0,4.871);
+\coordinate (Cp) at (4.668,4.631);
+\coordinate (Dp) at (5.66,5.76);
+\draw[dashed,gray] (A)--(B) (D)--(A) (A)--(Ap);
+\draw (B)--(C) (C)--(D) (Bp)--(Ap) (Cp)--(Bp) (Dp)--(Cp) (Ap)--(Dp) (Bp)--(B) (Cp)--(C) (Dp)--(D);
+\foreach \P in {A,B,C,D,Ap,Bp,Cp,Dp} \fill (\P) circle (1.5pt);
+\node[left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below right] at (D) {$D$};
+\node[above left] at (Ap) {$A'$};
+\node[above left] at (Bp) {$B'$};
+\node[right] at (Cp) {$C'$};
+\node[above right] at (Dp) {$D'$};
+\end{tikzpicture}
+\end{center}
+Vì $ABCD.A'B'C'D'$ là hình lập phương nên:
+\begin{itemize}
+    \item Cạnh bên $AA'$ vuông góc với các mặt đáy $(ABCD)$ và $(A'B'C'D')$.
+\end{itemize}
+Vậy $AA'$ vuông góc với hai mặt phẳng $(ABCD)$ và $(A'B'C'D')$.}
 \end{vidumau}
 
 \subsubsection{Dạng 2. Chứng minh quan hệ vuông góc}
@@ -30,11 +57,39 @@ $(ABCD)$ và $(A'B'C'D')$.
 Khi $SA$ vuông góc với đáy, $SA$ vuông góc với mọi đường thẳng của đáy.
 \end{phuongphap}
 \begin{vidumau}
-\textbf{Ví dụ.} Cho hình chóp $S.ABC$ có $SA\perp(ABC)$, $AB=AC$, $M$ là trung điểm của $BC$. Chứng minh $BC\perp SM$.
+Cho hình chóp $S.ABC$ có $SA\perp(ABC)$, $AB=AC$, $M$ là trung điểm của $BC$. Chứng minh $BC\perp SM$.
+\loigiai{
 
-\textit{Lời giải.}
-
-$BC\perp AM$, $BC\perp SA$ nên $BC\perp(SAM)$, suy ra $BC\perp SM$.
+\begin{itemize}
+    \item Tam giác $ABC$ cân tại $A$ ($AB=AC$) có $M$ là trung điểm của $BC$ nên đường trung tuyến $AM$ đồng thời là đường cao, suy ra $BC \perp AM$.
+    \item Theo giả thiết, ta có $SA \perp (ABC)$ mà $BC \subset (ABC)$ nên $SA \perp BC$.
+    \item Ta có:
+    \[
+    \begin{cases}
+    BC \perp AM \\
+    BC \perp SA
+    \end{cases} \implies BC \perp (SAM).
+    \]
+    \item Vì $SM \subset (SAM)$ nên $BC \perp SM$ (điều phải chứng minh).
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"A":[2,4,0],"B":[0,1,0],"C":[4,1,0],"S":[2,4,4],"M":{"tren":["B","C"],"t":0.5}},"mat":[["S","A","B"],["S","B","C"],["S","C","A"],["A","B","C"]],"doan":[["A","M","phu"],["S","M","phu"]]} @210,14
+\coordinate (A) at (0,1.006);
+\coordinate (B) at (2.056,0);
+\coordinate (C) at (4.63,1.078);
+\coordinate (S) at (0,6);
+\coordinate (M) at (3.343,0.539);
+\draw[dashed,gray] (C)--(A) (A)--(M);
+\draw (A)--(S) (A)--(B) (S)--(B) (B)--(C) (S)--(C) (S)--(M);
+\foreach \P in {A,B,C,S,M} \fill (\P) circle (1.5pt);
+\node[below left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above left] at (S) {$S$};
+\node[below right] at (M) {$M$};
+\end{tikzpicture}
+\end{center}}
 \end{vidumau}
 
 \subsubsection{Dạng 3. Tính độ dài nhờ quan hệ vuông góc}
