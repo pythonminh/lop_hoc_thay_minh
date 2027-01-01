@@ -569,6 +569,47 @@ $S=\int_0^{12}\dfrac{12x-x^2}{6}\,dx=\dfrac16\left(864-576\right)=48\ (\mathrm{m
 \begin{ex}
 % Mức: VD
 Một bình hoa cao $4$ dm. Cắt bình bởi mặt phẳng vuông góc với trục, cách đáy $x$ dm thì được hình tròn có bán kính $r(x)=\dfrac{x+2}{4}$ dm. Bình chứa được nhiều nhất bao nhiêu lít nước (bỏ qua độ dày, làm tròn đến hàng phần mười)?
+	\begin{center}
+	\begin{tikzpicture}[scale=1.1, font=\small, line cap=round, line join=round, thick]
+	    \coordinate (O) at (0,0);
+	    
+	    % Trục đối xứng
+	    \draw[->] (-0.8,0) -- (4.8,0) node[below] {$x$};
+	    
+	    % Phần tô màu thân bình
+	    \fill[cyan!10] (0,0.5) -- (4,1.5) -- (4,-1.5) -- (0,-0.5) -- cycle;
+	    
+	    % Vị trí mặt cắt cách đáy x
+	    \def\xval{2.5}
+	    \pgfmathsetmacro\rval{(\xval+2)/4}
+	    
+	    % Hình elip mặt cắt tại x
+	    \draw[blue!80!black, dashed] (\xval,0) ellipse (0.12 and \rval);
+	    
+	    % Đường biên của bình
+	    \draw (0,0.5) -- (4,1.5);
+	    \draw (0,-0.5) -- (4,-1.5);
+	    
+	    % Đáy và miệng bình (elip)
+	    \draw[dashed] (0,0) ellipse (0.12 and 0.5);
+	    \draw (4,0) ellipse (0.12 and 1.5);
+	    
+	    % Kích thước khoảng cách x
+	    \draw[<->, >=stealth, thin, gray] (0,-1.7) -- (\xval,-1.7) node[midway, below, text=black] {$x$};
+	    \draw[dashed, thin, gray] (0,-0.5) -- (0,-1.8);
+	    \draw[dashed, thin, gray] (\xval,-\rval) -- (\xval,-1.8);
+	    
+	    % Tổng chiều cao 4 dm
+	    \draw[<->, >=stealth, thin, gray] (0,-2.2) -- (4,-2.2) node[midway, below, text=black] {$4\text{ dm}$};
+	    \draw[dashed, thin, gray] (4,-1.5) -- (4,-2.3);
+	    
+	    % Bán kính r(x)
+	    \draw[->, >=stealth, blue!80!black] (\xval,0) -- (\xval,\rval) node[midway, right] {$r(x)=\dfrac{x+2}{4}$};
+	    
+	    % Gốc tọa độ
+	    \fill (O) circle (1.5pt) node[above left] {$O$};
+	\end{tikzpicture}
+	\end{center}
 \shortans{13{,}6}
 \loigiai{
 $V=\pi\int_0^4\left(\dfrac{x+2}{4}\right)^2dx=\dfrac{\pi}{16}\cdot\dfrac{(x+2)^3}{3}\Big|_0^4=\dfrac{\pi}{48}(216-8)=\dfrac{13\pi}{3}\approx13{,}6\ (\mathrm{dm^3})$, tức là $13{,}6$ lít.
