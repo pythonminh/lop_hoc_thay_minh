@@ -975,7 +975,25 @@ Vêbe là đơn vị của từ thông $\Phi=BS$. Diện tích khung dây là $S
 \begin{ex}
 \dangbt{Tính suất điện động cảm ứng và dòng điện cảm ứng}
 	Một khung dây cứng phẳng diện tích $25\ cm^{2}$ gồm $10$ vòng dây, đặt trong từ trường đều, mặt phẳng khung vuông góc với các đường cảm ứng từ. Cảm ứng từ biến thiên như hình vẽ.
-\begin{center}\includegraphics[width=3.8cm]{images/cd5-08.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1.2,>=Stealth,every node/.style={font=\small}]
+	    % Trục tọa độ
+	    \draw[->, thick, orange] (0,0) -- (4,0) node[above, black] {$t\ (\mathrm{s})$};
+	    \draw[->, thick, orange] (0,0) -- (0,3.5) node[right, black] {$B\ (\mathrm{T})$};
+	    
+	    % Gốc tọa độ
+	    \node[below left, black] at (0,0) {$0$};
+	    
+	    % Giá trị trên trục hoành
+	    \draw[thick, black] (3,0) -- (3,-0.1) node[below] {$0{,}4$};
+	    
+	    % Giá trị trên trục tung
+	    \draw[thick, black] (0,2.8) -- (-0.1,2.8) node[left] {$2{,}4\cdot 10^{-3}$};
+	    
+	    % Đường đồ thị (đoạn thẳng giảm từ (0, 2.8) đến (3, 0))
+	    \draw[thick, orange] (0,2.8) -- (3,0);
+	\end{tikzpicture}
+	\end{center}
 	Suất điện động cảm ứng xuất hiện trong khung kể từ $t=0$ đến $t=0{,}4\ s$ là
 	\choice
 	{$10^{-4}\ V.$}
