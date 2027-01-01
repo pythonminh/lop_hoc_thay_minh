@@ -193,6 +193,43 @@ $x^2=x\Leftrightarrow x=0$ hoặc $x=1$. $S=\int_0^1\left(x-x^2\right)dx=\dfrac1
 \textit{Lời giải.}
 
 $x^3=x\Leftrightarrow x\in\{-1;0;1\}$. $S=\int_{-1}^0\left(x^3-x\right)dx+\int_0^1\left(x-x^3\right)dx=\dfrac14+\dfrac14=\dfrac12$.
+\begin{center}
+\begin{tikzpicture}[scale=1.8,font=\small,line cap=round,line join=round,thick]
+  % Tô màu miền phẳng giới hạn
+  \fill[cyan!20] plot[domain=-1:0,smooth] (\x,{\x*\x*\x}) -- plot[domain=0:-1] (\x,\x) -- cycle;
+  \fill[cyan!20] plot[domain=0:1,smooth] (\x,\x) -- plot[domain=1:0,smooth] (\x,{\x*\x*\x}) -- cycle;
+
+  % Trục tọa độ
+  \draw[->] (-1.5,0) -- (1.6,0) node[below] {$x$};
+  \draw[->] (0,-1.5) -- (0,1.6) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  % Đường gióng nét đứt
+  \draw[dashed,gray] (-1,0) -- (-1,-1) -- (0,-1);
+  \draw[dashed,gray] (1,0) -- (1,1) -- (0,1);
+
+  % Đồ thị y = x
+  \draw[blue!80!black,domain=-1.35:1.35] plot (\x,\x) node[above right] {$y=x$};
+
+  % Đồ thị y = x^3
+  \draw[red!85!black,domain=-1.18:1.18,smooth,samples=100] plot (\x,{\x*\x*\x}) node[right] {$y=x^3$};
+
+  % Các giao điểm
+  \fill (-1,-1) circle (1pt);
+  \fill (0,0) circle (1pt);
+  \fill (1,1) circle (1pt);
+
+  % Tọa độ trên các trục
+  \node[above] at (-1,0) {$-1$};
+  \node[below] at (1,0) {$1$};
+  \node[right] at (0,-1) {$-1$};
+  \node[left] at (0,1) {$1$};
+
+  % Nhãn các phần diện tích
+  \node at (-0.45,-0.2) {$S_1$};
+  \node at (0.45,0.2) {$S_2$};
+\end{tikzpicture}
+\end{center}
 \end{vidumau}
 
 \begin{ex}
