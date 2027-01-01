@@ -562,7 +562,32 @@ Cho tứ diện $ABCD$ có $I$, $J$ lần lượt là trung điểm $AC$, $BC$. 
 {đường thẳng $JE$}
 {\True đường thẳng $IE$}
 \loigiai{
-\begin{center}\includegraphics[width=0.51\textwidth]{images/t11-q1-image33.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+	% 3D: {"diem":{"A":[3,-1,0],"B":[5,2,0],"C":[0,0,0],"D":[2,1,5],"I":{"tren":["A","C"],"t":0.5},"J":{"tren":["B","C"],"t":0.5},"K":{"tren":["B","D"],"t":0.7},"E":{"cat":["J","K","C","D"]},"F":{"cat":["A","D","I","E"]}},"mat":[["A","B","C"],["A","B","D"],["B","C","D"],["C","A","D"]],"doan":[["J","K","phu"],["J","E","phu"],["I","E","phu"],["A","F","phu"]]} @306,23
+	\coordinate (A) at (1.253,0);
+	\coordinate (B) at (3.556,0.333);
+	\coordinate (C) at (0,0.685);
+	\coordinate (D) at (1.502,3.722);
+	\coordinate (I) at (0.626,0.342);
+	\coordinate (J) at (1.778,0.509);
+	\coordinate (K) at (2.119,2.705);
+	\coordinate (E) at (2.629,6);
+	\coordinate (F) at (1.428,2.605);
+	\draw[dashed,gray] (B)--(C) (J)--(K) (J)--(2.119,2.705);
+	\draw (A)--(B) (C)--(A) (D)--(B) (1.428,2.605)--(D) (D)--(C) (2.119,2.705)--(E) (I)--(E) (A)--(F);
+	\foreach \P in {A,B,C,D,I,J,K,E,F} \fill (\P) circle (1.5pt);
+	\node[below] at (A) {$A$};
+	\node[below right] at (B) {$B$};
+	\node[below left] at (C) {$C$};
+	\node[above] at (D) {$D$};
+	\node[below left] at (I) {$I$};
+	\node[below left] at (J) {$J$};
+	\node[right] at (K) {$K$};
+	\node[above] at (E) {$E$};
+	\node[right] at (F) {$F$};
+	\end{tikzpicture}
+	\end{center}
 Gọi $E$ là giao điểm của $JK$ và $CD$
 
 $\Rightarrow\heva{&E\in JK\subset(IJK)\\&E\in CD\subset(ACD)}\Rightarrow$ $E$ là điểm chung thứ nhất
