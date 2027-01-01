@@ -85,6 +85,54 @@ Vì $A\notin(BCD)$ nên $m$, $n$ không nằm trong $(BCD)$. Ta có $m\parallel 
 
 Hai đường thẳng $m$, $n$ cắt nhau tại $A$ (chúng phân biệt vì $BC$, $BD$ cắt nhau) và cùng song song với $(BCD)$ nên mp$(m, n)\parallel(BCD)$.
 }
+\begin{center}
+\begin{tikzpicture}[scale=0.95,font=\small,line cap=round,line join=round,thick]
+  % Tọa độ các đỉnh của tứ diện
+  \coordinate (B) at (0.5, 0.2);
+  \coordinate (C) at (2.4, -1.0);
+  \coordinate (D) at (5.6, 0.6);
+  \coordinate (A) at (2.2, 3.5);
+
+  % Vectơ chỉ phương của BC và BD
+  % BC = C - B, BD = D - B
+  % Đường thẳng m qua A, song song BC
+  \coordinate (m1) at ($(A)!-0.7!(A)+(C)-(B)$);
+  \coordinate (m2) at ($(A)!1.2!(A)+(C)-(B)$);
+
+  % Đường thẳng n qua A, song song BD
+  \coordinate (n1) at ($(A)!-0.4!(A)+(D)-(B)$);
+  \coordinate (n2) at ($(A)!0.9!(A)+(D)-(B)$);
+
+  % Mặt phẳng (m, n) minh họa (màu nhạt)
+  \coordinate (P1) at ($(A) - 0.5*(C) + 0.5*(B) - 0.3*(D) + 0.3*(B)$);
+  \coordinate (P2) at ($(A) + 1.1*(C) - 1.1*(B) - 0.3*(D) + 0.3*(B)$);
+  \coordinate (P3) at ($(A) + 1.1*(C) - 1.1*(B) + 0.8*(D) - 0.8*(B)$);
+  \coordinate (P4) at ($(A) - 0.5*(C) + 0.5*(B) + 0.8*(D) - 0.8*(B)$);
+  \fill[cyan!6, draw=cyan!40, thin] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+  \node[cyan!70!black, above left] at (P4) {\scriptsize $\text{mp}(m,n)$};
+
+  % Nét khuất của tứ diện
+  \draw[dashed, gray] (B) -- (D);
+
+  % Nét thấy của tứ diện
+  \draw (A) -- (B) -- (C) -- (D) -- (A);
+  \draw (A) -- (C);
+
+  % Hai đường thẳng m và n qua A
+  \draw[blue!80!black] (m1) -- (m2);
+  \draw[blue!80!black] (n1) -- (n2);
+
+  % Tên hai đường thẳng m, n
+  \node[blue!80!black, below right] at (m2) {$m$};
+  \node[blue!80!black, above right] at (n2) {$n$};
+
+  % Các đỉnh
+  \fill (A) circle (1.5pt) node[above left] {$A$};
+  \fill (B) circle (1.5pt) node[left] {$B$};
+  \fill (C) circle (1.5pt) node[below] {$C$};
+  \fill (D) circle (1.5pt) node[right] {$D$};
+\end{tikzpicture}
+\end{center}
 \end{lt}
 
 \begin{hoatdong}{Vận dụng 1 trang 89}
