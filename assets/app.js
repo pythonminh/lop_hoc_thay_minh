@@ -390,6 +390,18 @@
     const r = document.createElement("div"); r.className = "ltAll"; r.innerHTML = '<button type="button" class="btn sm">👁 Hiện tất cả lời giải</button>'; const b = r.firstChild; let on = false;
     b.onclick = () => { on = !on; D().forEach(d => { d.open = on; }); b.textContent = on ? "🙈 Ẩn tất cả lời giải" : "👁 Hiện tất cả lời giải"; }; doc.prepend(r);
   }
+  // trang phương pháp: dạng nào có ví dụ chưa ghi số thì đánh số lại Ví dụ 1, 2, 3… theo từng dạng; Thầy đã tự đánh đủ số thì giữ nguyên
+  function soVD(doc) {
+    const RE = /^\s*Ví dụ(\s*\d+)?(?=\s*(?:[.:(]|$))/i, gs = [[]];
+    for (const e of doc.querySelectorAll("h2,h3,h4,.dangT,.ltVh")) {
+      if (e.classList.contains("ltVh")) { if (e.closest(".b-vidumau,.b-vd")) gs[gs.length - 1].push(e); }
+      else if (e.classList.contains("dangT") || /^\s*Dạng\b/i.test(e.textContent)) gs.push([]);
+    }
+    for (const g of gs) {
+      const ms = g.map(h => RE.exec(h.textContent)); if (g.length < 2 || ms.some(m => !m) || ms.every(m => m[1])) continue;
+      g.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}` + h.textContent.slice(ms[i][0].length); });
+    }
+  }
   /* Trang lý thuyết, phương pháp: gom mỗi khung (kiến thức, chú ý...), mỗi ví dụ và lời giải thành một khối riêng để dễ đọc */
   function boxLT(prose) {
     const VD = /^\s*(Ví dụ|Bài mẫu)(\s*\d+)?\s*[.:]?/i, LG = /^\s*(Hướng dẫn( giải)?|Gợi ý( trả lời)?|Lời giải|Bài giải|Giải)\s*[.:]?\s*$/i;
@@ -421,6 +433,7 @@
     }
   }
   const NEWS = [
+    ["295", "01/01/2027", ["Trang Phương pháp: ví dụ tự đánh số 1, 2, 3… theo từng dạng; bỏ nhãn Ví dụ mẫu bị lặp"]],
     ["294", "01/01/2027", ["Toán 10 học kì II: thêm 13 đề kiểm tra cuối bài (Bài 15 đến Bài 27), 287 câu có lời giải, nằm trong từng bài ở mục Đề ôn"]],
     ["293", "01/01/2027", ["Toán 10 và Toán 11: thêm mỗi lớp 4 đề ôn học kì II (12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn), có lời giải từng câu"]],
     ["292", "01/01/2027", ["Toán 12 Chương V: thêm chuyên đề Tâm tỉ cự và cực trị trong không gian Oxyz, gồm lý thuyết, phương pháp 13 dạng, 156 câu có lời giải và 4 đề ôn"]],
@@ -1907,7 +1920,7 @@
     $(".loading").remove();
     view().insertAdjacentHTML("beforeend", tools + (doc.qs.length && !f.local && !adminSession() && !leaderGroup() ? watchNote("Thầy xem được em đang làm bài này, câu nào đúng, câu nào sai.") : "") + (admAct ? fbar.replace('<button class="chip tocBtn"', admAct + '<button class="chip tocBtn"') : fbar) + poH + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
     view().querySelector(".fbar [data-back]")?.addEventListener("click", () => history.back());
-    if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); lgKhoa(view().querySelector(".doc"), f); ltTatCa(view().querySelector(".doc")); }
+    if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); if (f.kind === "pp") soVD(view().querySelector(".doc")); lgKhoa(view().querySelector(".doc"), f); ltTatCa(view().querySelector(".doc")); }
     else view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(p => { if (p.querySelector(".box-h")) boxLT(p); }); // phương pháp, ví dụ mẫu đặt ngay trong trang dạng bài
     if (f.kind !== "lt" && f.kind !== "pp") lgKhoa(view().querySelector(".doc"), f);
     for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
