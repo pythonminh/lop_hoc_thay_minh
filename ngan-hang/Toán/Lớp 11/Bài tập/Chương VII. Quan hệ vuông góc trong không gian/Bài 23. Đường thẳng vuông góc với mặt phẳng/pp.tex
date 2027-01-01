@@ -30,11 +30,28 @@ $(ABCD)$ và $(A'B'C'D')$.
 Khi $SA$ vuông góc với đáy, $SA$ vuông góc với mọi đường thẳng của đáy.
 \end{phuongphap}
 \begin{vidumau}
-\textbf{Ví dụ.} Cho hình chóp $S.ABC$ có $SA\perp(ABC)$, $AB=AC$, $M$ là trung điểm của $BC$. Chứng minh $BC\perp SM$.
-
-\textit{Lời giải.}
+Cho hình chóp $S.ABC$ có $SA\perp(ABC)$, $AB=AC$, $M$ là trung điểm của $BC$. Chứng minh $BC\perp SM$.
+\loigiai{
 
 $BC\perp AM$, $BC\perp SA$ nên $BC\perp(SAM)$, suy ra $BC\perp SM$.
+\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"A":[2,4,0],"B":[0,1,0],"C":[4,1,0],"S":[2,4,4],"M":{"tren":["B","C"],"t":0.5}},"mat":[["S","A","B"],["S","B","C"],["S","C","A"],["A","B","C"]],"doan":[["A","M","phu"],["S","M","phu"]]} @210,14
+\coordinate (A) at (0,1.006);
+\coordinate (B) at (2.056,0);
+\coordinate (C) at (4.63,1.078);
+\coordinate (S) at (0,6);
+\coordinate (M) at (3.343,0.539);
+\draw[dashed,gray] (C)--(A) (A)--(M);
+\draw (A)--(S) (A)--(B) (S)--(B) (B)--(C) (S)--(C) (S)--(M);
+\foreach \P in {A,B,C,S,M} \fill (\P) circle (1.5pt);
+\node[below left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above left] at (S) {$S$};
+\node[below right] at (M) {$M$};
+\end{tikzpicture}
+\end{center}}
 \end{vidumau}
 
 \subsubsection{Dạng 3. Tính độ dài nhờ quan hệ vuông góc}
