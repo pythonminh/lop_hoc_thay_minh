@@ -1492,11 +1492,54 @@ Vêbe là đơn vị của từ thông $\Phi=BS$. Diện tích khung dây là $S
 \begin{ex}
 \dangbt{Suất điện động cảm ứng trong thanh dẫn chuyển động và khung dây quay}
 	Đặt khung dây dẫn ABCD cạnh một dây dẫn thẳng có dòng điện chạy qua như hình vẽ. Thanh $AB$ có thể trượt trên hai thanh DE và CF. Điện trở R không đổi và bỏ qua điện trở của các thanh. $AB$ song song với dòng điện thẳng và chuyển động thẳng đều với vận tốc vuông góc với $AB.$ Xác định chiều của dòng điện cảm ứng trong mạch. Độ lớn của dòng điện cảm ứng có thay đổi không?
-\begin{center}\includegraphics[width=4.8cm]{images/cd5-17.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1, thick, >=Stealth, 
+	    every node/.style={font=\small}]
+	
+	    % Màu sắc
+	    \definecolor{wirecolor}{RGB}{0,100,100}
+	    \definecolor{mainorange}{RGB}{245,130,32}
+	
+	    % Dây dẫn thẳng đứng mang dòng điện I (bên trái)
+	    \draw[mainorange, line width=1.5pt] (0, 0) -- (0, 4.5);
+	    \draw[mainorange, -Stealth, line width=1.5pt] (0, 2.5) -- (0, 2.4);
+	    \node[left] at (0, 2.3) {$I$};
+	
+	    % Khung dây cố định (D-C nối điện trở R, và các thanh DE, CF)
+	    \draw[wirecolor, line width=0.8pt] (1.2, 3.3) -- (1.2, 1.2); % Nối đoạn chứa R
+	    \draw[wirecolor, line width=0.8pt] (1.2, 3.3) -- (4.5, 3.3); % Thanh DE
+	    \draw[wirecolor, line width=0.8pt] (1.2, 1.2) -- (4.5, 1.2); % Thanh CF
+	
+	    % Điện trở R
+	    \draw[wirecolor, fill=white, line width=0.8pt] (1.05, 2.6) rectangle (1.35, 1.9);
+	    \node[right] at (1.35, 2.25) {$R$};
+	
+	    % Các nhãn D, C, E, F
+	    \node[above] at (1.2, 3.3) {$\mathbf{D}$};
+	    \node[below] at (1.2, 1.2) {$\mathbf{C}$};
+	    \node[above] at (4.3, 3.3) {$E$};
+	    \node[below] at (4.3, 1.2) {$F$};
+	
+	    % Thanh di động AB song song dòng điện, trượt trên DE và CF
+	    \draw[mainorange, line width=2pt] (3.3, 0.8) -- (3.3, 3.7);
+	
+	    % Mũi tên chỉ chiều dòng điện cảm ứng trên thanh AB
+	    \draw[mainorange, line width=1.5pt] (3.3, 2.1) -- (3.3, 2.6);
+	
+	    % Véctơ vận tốc v của thanh AB hướng sang trái
+	    \draw[mainorange, -Stealth, line width=1pt] (3.3, 2.1) -- (2.3, 2.1);
+	    \node[above] at (2.3, 2.1) {$v$};
+	
+	    % Nhãn A, B của thanh
+	    \node[above left] at (3.3, 3.4) {$\mathbf{A}$};
+	    \node[below left] at (3.3, 1.1) {$\mathbf{B}$};
+	
+	\end{tikzpicture}
+	\end{center}
 
 	\choiceTF
 	{\True Từ trường $\overrightarrow{B}$ do dòng I sinh ra có chiều hướng từ trong ra ngoài.}
-	{Dng điện cảm ứng có chiều từ $A$ đến $B.$}
+	{Dòng điện cảm ứng có chiều từ $A$ đến $B.$}
 	{Từ trường $\overrightarrow{B}$ tại các vị trí khác nhau là như nhau.}
 	{\True Khi từ trường thay đổi thì dòng điện thay đổi cả chiều và độ lớn.}
 	\loigiai{
