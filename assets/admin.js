@@ -651,10 +651,17 @@
   }
   /* ---------- Trợ lý soạn đề (assets/soanai.js): AI trả LaTeX, đưa vào khung sửa bên dưới; ADMIN bấm 💾 mới lưu ---------- */
   const pend = new Map(); let dirty = false; // hình cắt từ ảnh, chỉ tải lên GitHub khi lưu tệp
-  async function askAI(system, msgs, engine) {
-    const model = get(K.model) || "gemini-2.5-flash"; aiUsed = "";
+  // việc cần suy luận (soạn, giải câu hỏi): dùng model mạnh, không gọi được thì về model trong ⚙ Cài đặt
+  const MANH = "gemini-3.8-flash"; let manhLoi = false;
+  async function askStrong(system, text) {
+    const ms = [{ role: "user", parts: [{ text }] }], md = get(K.model) || "gemini-2.5-flash";
+    if (!manhLoi && md !== MANH && gKeys().length) { try { return await askAI(system, ms, undefined, MANH); } catch (e) { console.warn(MANH, e); manhLoi = true; setTimeout(() => { manhLoi = false; }, 6e5); } }
+    return askAI(system, ms, undefined, md, 16384);
+  }
+  async function askAI(system, msgs, engine, model = get(K.model) || "gemini-2.5-flash", think = 4096) {
+    aiUsed = "";
     const r = await gfetch(`models/${encodeURIComponent(model)}:generateContent`, { engine, max: 32000, method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: msgs, generationConfig: { temperature: 0.1, maxOutputTokens: 65536, ...(/2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: 4096 } } : {}) } }) });
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: msgs, generationConfig: { temperature: 0.1, maxOutputTokens: 65536, ...(/2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: think } } : {}) } }) });
     const d = await r.json().catch(() => ({})); if (!r.ok) throw Error(r.status === 429 ? "AI đang quá tải hoặc hết lượt. Thử lại sau ít phút, hoặc chọn AI khác." : (d.error?.message || "Lỗi " + r.status));
     const c = d.candidates?.[0]; return { text: (c?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim(), cut: c?.finishReason === "MAX_TOKENS", by: aiUsed };
   }
@@ -1115,19 +1122,36 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
 - Câu đúng/sai: 4 ý cùng một bối cảnh, có cả ý đúng và ý sai, từ dễ đến khó; mỗi \\item của lời giải bắt đầu bằng "Đúng." hoặc "Sai." khớp với \\True.
 - Câu trả lời ngắn: đề nêu rõ đơn vị của đáp số và cách làm tròn; đáp số là một số, không kèm đơn vị.
 - KHÔNG dùng hình, không nhắc tới hình vẽ, đồ thị. KHÔNG chép lại hoặc chỉ đổi số câu đã có. Chỉ dùng kiến thức của chương trình lớp này.
-- Tự giải lại từng câu trước khi trả lời để đáp án chắc chắn đúng.
+- THỨ TỰ VIẾT BẮT BUỘC với trắc nghiệm và trả lời ngắn: đề bài, rồi \\loigiai{…} giải đến kết quả, CUỐI CÙNG mới ghi \\choice{…} hoặc \\shortans{…} lấy đúng kết quả vừa giải ra. KHÔNG ghi đáp án trước khi giải (máy tự sắp lại thứ tự).
+- Đề bài phải có câu hỏi hoặc yêu cầu rõ ràng, không chỉ nêu giả thiết. Câu chọn phát biểu phải ghi rõ "Phát biểu nào sau đây là đúng?" hoặc "… là \\textbf{sai}?".
+- Trắc nghiệm: xét lần lượt cả 4 phương án, ĐÚNG MỘT phương án thỏa câu hỏi, 3 phương án kia chắc chắn không thỏa; lời giải nói ngắn gọn vì sao loại từng phương án nhiễu (không gọi tên bằng chữ A, B, C, D).
+- Lời giải câu trả lời ngắn kết thúc bằng dòng "Đáp số: …" và \\shortans phải trùng số đó.
+- Trình bày lời giải THEO BƯỚC, không viết liền một đoạn: mỗi ý một dòng, cách nhau một dòng trống; công thức và phép tính chính đứng riêng trong \\[ … \\]. Mẫu:
+\\loigiai{
+Diện tích vòng dây là
+\\[
+S=\\pi R^2=\\pi\\cdot 0{,}05^2\\approx 7{,}85\\cdot 10^{-3}\\ \\mathrm{m^2}.
+\\]
+
+Độ lớn từ thông là
+\\[
+\\Phi=BS=0{,}2\\cdot 7{,}85\\cdot 10^{-3}\\approx 1{,}57\\cdot 10^{-3}\\ \\mathrm{Wb}=1{,}57\\ \\mathrm{mWb}.
+\\]
+
+Đáp số: $1{,}57$.
+}
+- Lời giải viết gọn, không có đoạn thử lại hay tự sửa. Câu nào giải ra kết quả lẻ, không chắc hoặc đề thiếu dữ kiện thì đổi số liệu hoặc thay câu khác trước khi trả lời.
 Chỉ trả về các môi trường \\begin{ex}…\\end{ex}, \\begin{bt}…\\end{bt}, không giải thích.`;
-    const r = await askAI(sys, [{ role: "user", parts: [{ text: `${ctx}\n\nSOẠN CÂU MỚI ĐÚNG DẠNG TRÊN:\n${list}${extra ? "\nYÊU CẦU THÊM CỦA GIÁO VIÊN: " + extra : ""}\n\nCÂU MẪU CỦA DẠNG (theo kí hiệu, độ khó, văn phong):\n${sample}\n\nĐỀ CÁC CÂU ĐÃ CÓ (không được trùng):\n${stems}` }] }]);
+    const r = await askStrong(sys, `${ctx}\n\nSOẠN CÂU MỚI ĐÚNG DẠNG TRÊN:\n${list}${extra ? "\nYÊU CẦU THÊM CỦA GIÁO VIÊN: " + extra : ""}\n\nCÂU MẪU CỦA DẠNG (theo kí hiệu, độ khó, văn phong):\n${sample}\n\nĐỀ CÁC CÂU ĐÃ CÓ (không được trùng):\n${stems}`);
     return { codes: [...noMark(r.text).matchAll(/\\begin\{(ex|bt)\}[\s\S]*?\\end\{\1\}/g)].map(m => m[0]), by: r.by };
   }
-  // giải lại độc lập: chỉ gửi đề, không gửi đáp án và lời giải. Trả mảng chữ: "B", "ĐSĐS", "0,5" (trống nếu AI không trả lời)
-  async function aiGiai(texts) {
-    needAI(); const r = await askAI(`Bạn là giáo viên THPT Việt Nam. Giải cẩn thận từng câu, rồi CUỐI CÙNG ghi kết quả, mỗi câu một dòng, đúng dạng:
-KQ 1: B        (trắc nghiệm: chữ cái phương án đúng)
-KQ 2: ĐSĐS     (đúng/sai: Đ hoặc S cho lần lượt ý a, b, c, d)
-KQ 3: 0,5      (trả lời ngắn: chỉ ghi số, theo đơn vị và cách làm tròn đề yêu cầu)
-Không có phương án đúng hoặc đề sai thì ghi: KQ n: LỖI`, [{ role: "user", parts: [{ text: texts.map((x, i) => `CÂU ${i + 1}:\n${x}`).join("\n\n") }] }]);
-    const o = texts.map(() => ""); for (const m of r.text.matchAll(/KQ\s*(\d+)\s*:[*\s]*([^\n(]*)/g)) if (+m[1] >= 1 && +m[1] <= o.length) o[m[1] - 1] = m[2].replace(/[*\s$.]+$/g, "").trim(); return o;
+  // giải lại độc lập MỘT câu: chỉ gửi đề, không gửi đáp án và lời giải. Trả "B", "ĐSĐS", "0,5" hoặc "" nếu AI không kết luận
+  async function aiGiai(text, type) {
+    needAI(); const F = { TN: "một chữ cái A, B, C hoặc D", DS: "bốn chữ Đ hoặc S viết liền, lần lượt cho ý a, b, c, d, ví dụ ĐSĐS", TLN: "một số thập phân, không kèm đơn vị, theo đúng đơn vị và cách làm tròn đề yêu cầu, ví dụ 0,25" }[type];
+    const r = await askStrong(`Bạn là giáo viên giỏi Toán, Vật lí, Hóa học THPT Việt Nam. Giải câu dưới đây từng bước, viết rõ công thức và phép tính. Giải xong, kiểm tra lại bằng một cách khác (tọa độ, thay số ngược lại, thứ nguyên hoặc trường hợp đặc biệt). Hai cách ra khác nhau thì tìm chỗ sai rồi mới kết luận.
+${type === "TN" ? "Xét riêng TỪNG phương án A, B, C, D xem có thỏa câu hỏi không, không dừng khi đã gặp một phương án đúng.\n" : ""}Dòng CUỐI CÙNG đúng dạng: KQ: <${F}>
+Người ra đề có thể đã sai, không cố chọn cho có. Nếu gặp lỗi thì dòng cuối là một trong các dạng: KQ: ĐỀ KHÔNG NÊU CÂU HỎI; KQ: THIẾU DỮ KIỆN; KQ: KHÔNG CÓ ĐÁP ÁN ĐÚNG${type === "TN" ? "; KQ: NHIỀU ĐÁP ÁN ĐÚNG (ghi các chữ cái)" : ""}`, text);
+    const m = [...r.text.matchAll(/KQ\s*:\s*([^\n]*)/g)].pop(); const k = m ? m[1].replace(/\{,\}/g, ",").replace(/[*$<>]/g, "").trim().replace(/\.$/, "") : ""; return type === "TN" && /^[A-D](?=\s*(?:[.:)]|$))/.test(k) ? k[0] : k;
   }
   async function aiQuestion(mode, src, extra = "") { // extra: yêu cầu thêm của giáo viên
     const task = AI_TASK[mode] + (extra ? "\nYÊU CẦU THÊM CỦA GIÁO VIÊN: " + extra : "");
@@ -1364,7 +1388,8 @@ Quy tắc bắt buộc:
 - Kích thước khoảng 7–9 cm chiều ngang, nét rõ (thick), chữ cỡ \\small, kí hiệu toán đặt trong $...$. Không vẽ đáp án lên hình.`;
     const parts = [{ text: prompt }];
     if (img) parts.push({ inline_data: { mime_type: img.mime, data: img.b64 } });
-    const out = (await gemini(encodeURIComponent(get(K.model) || "gemini-2.5-flash"), { contents: [{ role: "user", parts }], generationConfig: { temperature: 0.2 } })).map(p => p.text || "").join("");
+    const ve = m => gemini(encodeURIComponent(m), { contents: [{ role: "user", parts }], generationConfig: m === MANH ? {} : { temperature: 0.2 } }), md = get(K.model) || "gemini-2.5-flash";
+    const out = (await (manhLoi || md === MANH ? ve(md) : ve(MANH).catch(() => ve(md)))).map(p => p.text || "").join("");
     const m = /\\begin\{tikzpicture\}[\s\S]*\\end\{tikzpicture\}/.exec(out);
     if (!m) throw Error("AI không trả về mã TikZ. Bấm tạo lại.");
     return m[0].replace(/^\s*\\usetikzlibrary.*$/gm, "").split("$").map((seg, i) => i % 2 ? seg : seg.replace(/\\(?:mathrm|mathbf|mathit)\s*\{([^{}]*)\}/g, "$1")).join("$");
