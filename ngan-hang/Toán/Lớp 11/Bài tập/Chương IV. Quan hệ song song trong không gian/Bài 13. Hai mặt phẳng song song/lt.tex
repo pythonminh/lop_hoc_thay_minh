@@ -50,6 +50,47 @@ Hãy rút ra kết luận sau khi trả lời các câu hỏi trên. (Xem Hình 
 
 Khi đó qua giao điểm của $a$ và $b$ có hai đường thẳng phân biệt $a$, $b$ cùng song song với $c$, vô lí. Vậy $(\alpha)$ và $(\beta)$ không cắt nhau, tức là $(\alpha)\parallel(\beta)$.
 }
+\begin{center}
+\begin{tikzpicture}[scale=0.95,font=\small,line cap=round,line join=round,thick]
+  % Tọa độ các đỉnh của mặt phẳng (alpha)
+  \coordinate (D1) at (-0.8, 1.6);
+  \coordinate (C1) at (4.5, 1.6);
+  \coordinate (B1) at (5.7, 3.2);
+  \coordinate (A1) at (0.4, 3.2);
+
+  % Tọa độ các đỉnh của mặt phẳng (beta)
+  \coordinate (D2) at (-0.8, -0.6);
+  \coordinate (C2) at (4.5, -0.6);
+  \coordinate (B2) at (5.7, 1.0);
+  \coordinate (A2) at (0.4, 1.0);
+
+  % Tô nền mặt phẳng (beta)
+  \fill[cyan!8] (D2) -- (C2) -- (B2) -- (A2) -- cycle;
+  % Tô nền mặt phẳng (alpha)
+  \fill[cyan!12] (D1) -- (C1) -- (B1) -- (A1) -- cycle;
+
+  % Vẽ viền mặt phẳng (beta)
+  \draw (D2) -- (C2) -- (B2) -- (A2) -- cycle;
+  \node at (-0.3, -0.3) {$(\beta)$};
+
+  % Vẽ viền mặt phẳng (alpha)
+  \draw (D1) -- (C1) -- (B1) -- (A1) -- cycle;
+  \node at (-0.3, 1.9) {$(\alpha)$};
+
+  % Hai đường thẳng cắt nhau a và b trong (alpha)
+  \coordinate (a1) at (0.2, 2.1);
+  \coordinate (a2) at (4.8, 2.8);
+  \coordinate (b1) at (1.2, 2.9);
+  \coordinate (b2) at (3.8, 1.8);
+
+  \draw[blue!80!black] (a1) -- (a2) node[right,black] {$a$};
+  \draw[blue!80!black] (b1) -- (b2) node[below right,black] {$b$};
+
+  % Giao điểm của a và b
+  \coordinate (I) at (intersection of a1--a2 and b1--b2);
+  \fill[blue!80!black] (I) circle (1.2pt);
+\end{tikzpicture}
+\end{center}
 \end{hoatdong}
 
 \begin{chuy}
