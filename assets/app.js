@@ -370,6 +370,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["278", "01/01/2027", ["ADMIN › ✨ Soạn loại còn thiếu: AI giải xong mới ghi đáp án, giải lại từng câu, câu lệch thì tự sửa hoặc soạn bù; hiện đủ đáp án, kết quả lời giải và kết quả giải lại; lời giải trình bày từng bước; vẽ được hình kèm câu, vẽ lại hoặc bỏ hình"]],
     ["277", "01/01/2027", ["ADMIN: khung </> Mã cả dạng có nút ✨ Soạn loại còn thiếu: AI soạn câu mới cho loại dạng đó chưa có, AI giải lại để đối chiếu, Thầy duyệt đáp án từng câu rồi mới đưa vào khung mã"]],
     ["276", "01/01/2027", ["ADMIN: khung </> Mã cả dạng và </> Mã từng câu có nút 🧹 Chuẩn hóa: đưa các câu về đúng mẫu trắc nghiệm, đúng/sai, trả lời ngắn, tự luận, không đổi nội dung và đáp án; dựng lại dòng phân cách, báo câu thiếu đáp án, lời giải hoặc đáp án lệch lời giải; dán thêm câu thì nối vào cuối dạng. Xem trước rồi mới lưu"]],
     ["264", "31/12/2026", ["Điện thoại: thanh điều hướng gọn một hàng, giữ nút Bài Học và Đề ôn thi; các chức năng còn lại trong menu ☰, không che nội dung khi đóng."]],
@@ -506,7 +507,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=71"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=72"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -3693,20 +3694,40 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
     const u = t.replace(/\\[\\{}$]/g, ""); for (const c of u) { if (c === "{") d++; else if (c === "}" && --d < 0) return "thừa dấu }"; }
     if (d) return "thiếu dấu }"; if ((u.match(/\$/g) || []).length % 2) return "lẻ dấu $"; return "";
   }
-  const loadChuan = () => window.LHMChuanHoa ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/chuanhoa.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ chuẩn hóa.")); document.head.append(s); });
+  const loadChuan = () => window.LHMChuanHoa ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/chuanhoa.js?v=2"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ chuẩn hóa.")); document.head.append(s); });
   // ✨ Soạn loại còn thiếu: AI soạn, AI giải lại độc lập để đối chiếu, Thầy duyệt từng câu; put(codes) đưa câu đã duyệt vào khung mã
   function soanPanel(box, f, title, dang, getSrc, put) {
     const CH = window.LHMChuanHoa, T = ["TN", "DS", "TLN", "TL"], qsOf = s => LX.parseDoc(s).filter(x => x.t === "q").map(x => x.q), have = {}; for (const q of qsOf(getSrc())) have[q.type] = (have[q.type] || 0) + 1;
     box.innerHTML = `<div class="row wrap">${T.map(t => `<label class="sm">${CH.NAME[t]} <span class="muted">(có ${have[t] || 0})</span> <input type="number" data-t="${t}" min="0" max="6" value="${have[t] || t === "TL" ? 0 : 2}"></label>`).join("")}</div>
-      <div class="row wrap"><input class="soanAsk" type="text" maxlength="500" placeholder="Yêu cầu thêm (tuỳ chọn), ví dụ: mức vận dụng, bối cảnh thực tế"><button type="button" class="btn sm primary soanGo">✨ AI soạn</button><button type="button" class="btn sm soanKey">🔑 Khóa AI</button></div><p class="sm soanSt" role="status"></p><div class="soanL"></div><div class="row end"><button type="button" class="btn sm primary soanPut" hidden></button></div>`;
+      <div class="row wrap"><input class="soanAsk" type="text" maxlength="500" placeholder="Yêu cầu thêm (tuỳ chọn), ví dụ: mức vận dụng, bối cảnh thực tế"><label class="sm soanF"><input type="checkbox" class="soanFig" checked> Vẽ hình</label><button type="button" class="btn sm primary soanGo">✨ AI soạn</button><button type="button" class="btn sm soanKey">🔑 Khóa AI</button></div><p class="sm soanSt" role="status"></p><div class="soanL"></div><div class="row end"><button type="button" class="btn sm primary soanPut" hidden></button></div>`;
     const $b = x => box.querySelector(x), st = $b(".soanSt"), go = $b(".soanGo"), L = $b(".soanL"), pb = $b(".soanPut"); let items = [];
     const count = () => { const k = items.filter(x => x.ok).length; pb.hidden = !items.length; pb.disabled = !k; pb.textContent = k ? `📥 Đưa ${k} câu đã duyệt vào khung mã` : "Chưa duyệt câu nào"; };
-    const key = q => q.type === "TN" ? "ABCD"[q.answer] || "" : q.type === "DS" ? q.answer.map(x => x ? "Đ" : "S").join("") : q.type === "TLN" ? String(q.answer).replace(/\{,\}/g, ",") : "", num = x => parseFloat(String(x).replace(/\{,\}/g, ".").replace(",", ".").replace(/−/g, "-"));
-    const eq = (q, a) => q.type === "TLN" ? Math.abs(num(a) - num(q.answer)) < 1e-9 : a.toUpperCase().replace(q.type === "TN" ? /[^A-D]/g : /[^ĐS]/g, "") === key(q);
+    const key = q => q.type === "TN" ? "ABCD"[q.answer] || "" : q.type === "DS" ? q.answer.map(x => x ? "Đ" : "S").join("") : q.type === "TLN" ? String(q.answer).replace(/\{,\}/g, ",") : "";
+    const num = x => { const s = String(x).replace(/\{,\}/g, ".").replace(",", ".").replace(/−/g, "-"), m = /^\s*(-?[\d.]+)\s*\/\s*([\d.]+)\s*$/.exec(s); return m ? m[1] / m[2] : parseFloat(s); };
+    const eq = (t, a, b) => !!a && !!b && (t === "TLN" ? Math.abs(num(a) - num(b)) < 1e-9 : a.toUpperCase().replace(/[\s,]/g, "") === b.toUpperCase().replace(/[\s,]/g, ""));
+    const nice = (t, a) => t === "DS" && /^[ĐS]{4}$/.test(a) ? [...a].map((v, k) => `${"abcd"[k]}) ${v === "Đ" ? "Đúng" : "Sai"}`).join(", ") : a || "không ghi rõ";
     const bare = q => q.stem + (q.type === "TN" || q.type === "DS" ? "\n" + q.options.map((o, i) => (q.type === "TN" ? "ABCD"[i] + ". " : "abcd"[i] + ") ") + o.text).join("\n") : "");
+    // đối chiếu: đáp án đã ghi, kết luận trong lời giải, AI giải lại (lệch thì giải lại lần hai). Hai lần giải cùng ra một kết quả mới tin
+    async function verify(x) {
+      const q = x.q, t = q.type, A = key(q), B = CH.conclude(q); x.sol = B; x.re = []; x.st = t === "TL" ? "tl" : "none"; if (t === "TL") return;
+      const solve = async () => { const r = await window.LHMAdmin.aiGiai(bare(q), t); if (r) x.re.push(r); return r; };
+      const C = await solve(); if (!C) return; if (eq(t, A, C) && (!B || eq(t, A, B))) { x.st = "ok"; return; }
+      x.st = "bad"; const D = await solve();
+      if (eq(t, C, D) && eq(t, C, B) && t !== "TN") { const s = CH.setKey(x.code, B), n = qsOf(s)[0]; if (n && eq(t, key(n), C)) { x.old = A; x.code = s; x.q = n; x.st = "fix"; x.w = CH.run(s, 1, dang).warns.map(y => y[1]); } }
+    }
+    const each = async (l, n, fn) => { const q = [...l]; await Promise.all([...Array(n)].map(async () => { while (q.length) await fn(q.shift()); })); };
+    // hình minh họa: dùng bộ vẽ TikZ của khung Sửa câu; vẽ sau khi chốt đáp án nên không đổi đề, lời giải
+    const DK = "Hình chỉ thể hiện dữ kiện đề bài cho, không ghi kết quả.", noFig = s => s.replace(/\n[ \t]*\\begin\{center\}\s*\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}\s*\\end\{center\}/, "");
+    async function draw(x, must) {
+      const c0 = noFig(x.code), t = fixTikz(await window.LHMAdmin.aiTikz(c0, must ? DK : DK + " Nếu câu này không cần hình để hiểu đề thì chỉ trả về chữ KHONG.")), m = /\n[ \t]*\\(choiceTF|choice|shortans|loigiai)(?![A-Za-z])/.exec(c0); if (!m) return;
+      const s = c0.slice(0, m.index) + "\n\t\\begin{center}\n" + t.trim() + "\n\t\\end{center}" + c0.slice(m.index), q = qsOf(s)[0]; if (secBad(s) || !q || q.type !== x.q.type) throw Error("mã hình bị lỗi"); x.code = s; x.q = q;
+    }
     box.onkeydown = e => { if (e.key === "Enter" && e.target.matches("input")) { e.preventDefault(); if (e.target.type !== "checkbox" && !go.disabled) go.click(); } };
     $b(".soanKey").onclick = () => askAiKey(st);
     L.onchange = e => { const i = e.target.dataset?.i; if (i == null) return; items[i].ok = e.target.checked; count(); };
+    L.onclick = async e => { const b = e.target.closest("button[data-h]"); if (!b) return; const i = +b.dataset.i, x = items[i], at = L.children[i];
+      if (b.dataset.h === "bo") { x.code = noFig(x.code); x.q = qsOf(x.code)[0]; return card(i); }
+      at.querySelectorAll("button[data-h]").forEach(y => y.disabled = true); b.textContent = "⏳ Đang vẽ…"; try { await draw(x, true); } catch (er) { toast("Chưa vẽ được hình: " + (er.message || er)); } if (items[i] === x) card(i); };
     pb.onclick = () => { const ok = items.filter(x => x.ok); if (!ok.length) return; put(ok.map(x => x.code.replace(/^(\\begin\{(?:ex|bt)\})/, "$1\n% Câu AI soạn, giáo viên đã duyệt"))); items = []; L.innerHTML = ""; st.textContent = ""; count(); box.hidden = true; };
     go.onclick = async () => {
       const want = {}; let sum = 0; for (const t of T) sum += want[t] = Math.max(0, Math.min(6, Math.round(+$b(`[data-t="${t}"]`).value) || 0));
@@ -3714,25 +3735,38 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
       if (items.length && !confirm(`Bỏ ${items.length} câu đang chờ duyệt để soạn lại?`)) return;
       go.disabled = true; items = []; L.innerHTML = ""; count(); let note = "";
       try {
-        st.textContent = `⏳ AI đang soạn ${sum} câu, có thể mất 1–2 phút…`; await loadAdminJs(); await loadAskJs();
+        st.textContent = `⏳ AI đang soạn ${sum} câu, có thể mất vài phút…`; await loadAdminJs(); await loadAskJs();
         const old = qsOf(getSrc()), tidy = x => LX.stripComments(x).replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}|\\includegraphics(\[[^\]]*\])?\{[^}]*\}/g, "[hình]").replace(/\s+/g, " ").trim(), src = getSrc(), by = {}; let sample = "";
         for (const x of LX.parseDoc(src)) if (x.t === "q") { by[x.q.type] = (by[x.q.type] || 0) + 1; const s = LX.stripComments(src.slice(...x.q.span)); if (by[x.q.type] <= 3 && !/tikzpicture|includegraphics/.test(s) && sample.length + s.length < 12000) sample += s + "\n\n"; }
         const name = dang || title.replace(/^Dạng \d+:\s*|\s*\(\d+ câu\)$/g, ""), ctx = `MÔN: ${f.subject} ${f.grade} (chương trình Việt Nam 2018)\nBÀI: ${lessonName(f.lesson || f.chapter)}\nDẠNG: ${name}`;
-        const r = await window.LHMAdmin.aiSoan(ctx, want, sample || "(không có)", old.map(q => "- " + tidy(q.stem).slice(0, 220)).join("\n").slice(0, 15000), $b(".soanAsk").value.trim());
-        const left = { ...want }, seen = new Set(old.map(q => tidy(q.stem).toLowerCase())); let drop = 0;
-        for (const c of r.codes) { const n = CH.run(fixTikz(c), 1, dang), q = qsOf(n.text)[0], k = q && tidy(q.stem).toLowerCase();
-          if (!q || n.total !== 1 || !left[q.type] || seen.has(k) || secBad(n.text) || /tikzpicture|includegraphics/.test(n.text)) { drop++; continue; }
-          left[q.type]--; seen.add(k); const m = window.LHMAsk?.sim?.badMath?.(q.solution) || ""; items.push({ code: n.text, q, ok: false, w: [...n.warns.map(x => x[1]), ...(m ? ["xem lại phép tính: " + m] : [])], re: "" }); }
+        const left = { ...want }, seen = new Set(old.map(q => tidy(q.stem).toLowerCase())), fig = $b(".soanFig").checked, bad = []; let drop = 0, redo = 0;
+        for (let k = 0; k < 2 && T.some(t => left[t] > 0); k++) { // lượt 2: soạn bù câu thiếu và câu lệch đáp án
+          const need = { ...left }; if (k) st.textContent = `⏳ Đang soạn bù ${T.reduce((a, t) => a + need[t], 0)} câu chưa đạt…`; let r;
+          try { r = await window.LHMAdmin.aiSoan(ctx, need, sample || "(không có)", [...seen].map(x => "- " + x.slice(0, 220)).join("\n").slice(0, 15000), $b(".soanAsk").value.trim()); } catch (e) { if (!k) throw e; break; }
+          const got = [];
+          for (const c of r.codes) { const n = CH.run(CH.steps(CH.run(c, 1, dang).text), 1, dang), q = qsOf(n.text)[0], id = q && tidy(q.stem).toLowerCase();
+            if (!q || n.total !== 1 || !(need[q.type] > 0) || seen.has(id) || secBad(n.text) || /tikzpicture|includegraphics/.test(n.text)) { drop++; continue; }
+            need[q.type]--; seen.add(id); const m = window.LHMAsk?.sim?.badMath?.(q.solution) || ""; got.push({ code: n.text, q, ok: false, w: [...n.warns.map(x => x[1]), ...(m ? ["xem lại phép tính: " + m] : [])], re: [], st: "none" }); }
+          let done = 0; const say = () => { st.textContent = `⏳ AI đang giải lại từng câu để đối chiếu đáp án (${done}/${got.length})…`; }; if (got.length) say();
+          await each(got, 2, async x => { try { await verify(x); } catch (e) { x.err = e.message || String(e); } done++; say(); });
+          for (const x of got) if (x.st === "bad") { bad.push(x); redo++; } else { items.push(x); left[x.q.type]--; }
+        }
+        for (const x of bad) if (left[x.q.type] > 0) { left[x.q.type]--; redo--; items.push(x); } // soạn bù vẫn thiếu: đưa câu lệch cho Thầy xem, có cảnh báo
         if (!items.length) throw Error("AI không trả về câu nào dùng được. Thầy bấm lại lần nữa.");
-        const miss = T.filter(t => left[t] > 0).map(t => `${left[t]} ${CH.NAME[t]}`).join(", "); note = (miss ? ` Còn thiếu ${miss}.` : "") + (drop ? ` Đã bỏ ${drop} câu trùng hoặc sai mẫu.` : "");
-        st.textContent = "⏳ Đã soạn xong, AI đang giải lại từng câu để đối chiếu đáp án…"; const chk = items.filter(x => x.q.type !== "TL");
-        try { const a = chk.length ? await window.LHMAdmin.aiGiai(chk.map(x => bare(x.q))) : []; chk.forEach((x, i) => { x.re = !a[i] ? "" : eq(x.q, a[i]) ? "ok" : a[i].slice(0, 40); }); } catch (e) { note += " Chưa giải lại được (" + (e.message || e) + ")."; }
-        st.textContent = `✅ AI soạn ${items.length} câu.${note} Thầy đọc đáp án, lời giải rồi đánh dấu từng câu đúng. Câu không đánh dấu sẽ không được đưa vào.`;
+        if (fig) { let k = 0; await each(items, 2, async x => { st.textContent = `⏳ Đang vẽ hình cho câu cần hình (${++k}/${items.length})…`; try { await draw(x); } catch (e) { console.warn(e); } }); }
+        const miss = T.filter(t => left[t] > 0).map(t => `${left[t]} ${CH.NAME[t]}`).join(", "), nb = items.filter(x => x.st === "bad").length;
+        st.textContent = `✅ AI soạn ${items.length} câu.${redo ? ` Đã tự loại ${redo} câu lệch đáp án.` : ""}${drop ? ` Đã bỏ ${drop} câu trùng hoặc sai mẫu.` : ""}${miss ? ` Còn thiếu ${miss}.` : ""}${nb ? ` ⚠️ ${nb} câu còn lệch đáp án, không nên dùng khi chưa sửa.` : ""} Thầy đọc đề, hình, lời giải rồi đánh dấu từng câu đúng. Câu không đánh dấu sẽ không được đưa vào.`;
       } catch (e) { st.textContent = "⚠️ " + (e.message || e); }
-      go.disabled = false; count(); if (!items.length) return;
-      const c = { tikz: [] }; L.innerHTML = items.map((x, i) => `<div class="soanQ${x.re && x.re !== "ok" ? " bad" : ""}">${questionHTML({ ...x.q, no: "", dno: "" }, f, c, "practice")}<p><b>Đáp án: ${esc(x.q.type === "TL" ? "xem lời giải" : x.q.type === "DS" ? x.q.answer.map((v, k) => `${"abcd"[k]}) ${v ? "Đúng" : "Sai"}`).join(", ") : key(x.q) || "chưa có")}</b></p><div>${rich(x.q.solution, f, c)}</div>
-        <p class="sm">${x.q.type === "TL" ? "Câu tự luận, máy không đối chiếu được." : x.re === "ok" ? "✅ AI giải lại ra cùng đáp án." : x.re ? `⚠️ AI giải lại ra: <b>${esc(x.re)}</b>, khác đáp án. Thầy kiểm tra kĩ.` : "AI chưa giải lại câu này."}${x.w.length ? " ⚠️ " + esc(x.w.join("; ")) + "." : ""}</p><label><input type="checkbox" data-i="${i}"> Tôi đã kiểm tra, đáp án đúng</label></div>`).join(""); lazyTypeset(L); drawFigures(L, c);
+      go.disabled = false; count(); L.innerHTML = items.map(() => "<div></div>").join(""); items.forEach((x, i) => card(i));
     };
+    function card(i) {
+      const x = items[i], q = x.q, t = q.type, c = { tikz: [] }, el = L.children[i], has = /\\begin\{tikzpicture\}/.test(x.code), N = a => esc(nice(t, a)), all = `đáp án ghi <b>${N(x.old || key(q))}</b>, lời giải ra <b>${N(x.sol)}</b>, AI giải lại ra <b>${x.re.map(N).join("</b>, rồi <b>") || "chưa có"}</b>`;
+      const note = { tl: "Câu tự luận, máy không đối chiếu được.", none: "⚠️ AI chưa giải lại câu này" + (x.err ? " (" + esc(x.err) + ")" : "") + ". Thầy kiểm tra kĩ.", ok: "✅ AI giải lại độc lập ra cùng đáp án.", fix: "🔧 Đã sửa đáp án cho khớp: " + all + ".", bad: "⚠️ Kết quả lệch nhau: " + all + ". Không nên dùng câu này khi chưa sửa." }[x.st];
+      el.className = "soanQ" + (x.st === "bad" ? " bad" : "");
+      el.innerHTML = `${questionHTML({ ...q, no: "", dno: "" }, f, c, "practice")}<p><b>Đáp án: ${t === "TL" ? "xem lời giải" : N(key(q))}</b></p><div>${rich(q.solution, f, c)}</div><p class="sm">${note}${x.w.length ? " ⚠️ " + esc(x.w.join("; ")) + "." : ""}</p>
+        <div class="row wrap"><button type="button" class="btn sm" data-h="ve" data-i="${i}">🖼 ${has ? "Vẽ lại hình" : "Vẽ hình"}</button>${has ? `<button type="button" class="btn sm" data-h="bo" data-i="${i}">Bỏ hình</button><span class="muted sm">Hình do AI vẽ, Thầy xem có đúng đề không.</span>` : ""}</div><label><input type="checkbox" data-i="${i}"${x.ok ? " checked" : ""}> Tôi đã kiểm tra, đáp án đúng</label>`;
+      lazyTypeset(el); drawFigures(el, c);
+    }
   }
   function secDialog(f, doc, a, b, title, ai, spans) { // spans: nhiều đoạn rời nhau (mã toàn một dạng), ghép bằng dòng phân cách SEP
     const olds = spans ? spans.map(s => doc.text.slice(s[0], s[1])) : null, SEP = "\n%%=== HẾT CÂU, GIỮ NGUYÊN DÒNG NÀY ===\n", old = spans ? olds.join(SEP) : doc.text.slice(a, b), d = document.createElement("dialog"); d.className = "examDlg lvDlg ppDlg";
