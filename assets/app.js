@@ -352,6 +352,14 @@
   /* ---------- Phiên bản trang: số lấy từ app.js?v=… trong index.html nên luôn khớp bản đang chạy ----------
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
+  const solText = on => on ? "🙈 Ẩn lời giải" : "👁 Hiện lời giải";
+  function ltMo(g, on) { const b = g.querySelector(":scope>.ltGb>.ltGt"); if (!b) return; g.querySelector(":scope>.ltGn").hidden = !on; b.textContent = solText(on); b.setAttribute("aria-expanded", on); }
+  // trang có nhiều lời giải: nút mở hoặc thu gọn tất cả một lượt
+  function ltTatCa(doc) {
+    const L = () => [...doc.querySelectorAll(".ltG:has(>.ltGb>.ltGt)")], D = () => [...doc.querySelectorAll("details.lgT")]; if (L().length + D().length < 2) return;
+    const r = document.createElement("div"); r.className = "ltAll"; r.innerHTML = '<button type="button" class="btn sm">👁 Hiện tất cả lời giải</button>'; const b = r.firstChild; let on = false;
+    b.onclick = () => { on = !on; L().forEach(g => ltMo(g, on)); D().forEach(d => { d.open = on; }); b.textContent = on ? "🙈 Ẩn tất cả lời giải" : "👁 Hiện tất cả lời giải"; }; doc.prepend(r);
+  }
   /* Trang lý thuyết, phương pháp: gom mỗi khung (kiến thức, chú ý...), mỗi ví dụ và lời giải thành một khối riêng để dễ đọc */
   function boxLT(prose) {
     const VD = /^\s*(Ví dụ|Bài mẫu)(\s*\d+)?\s*[.:]?/i, LG = /^\s*(Hướng dẫn( giải)?|Lời giải|Bài giải|Giải)\s*[.:]?\s*$/i;
@@ -368,8 +376,14 @@
     }
     prose.append(out);
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
+    for (const g of prose.querySelectorAll(".ltG")) { // lời giải thu gọn, bấm nút để mở
+      const h = [...g.querySelectorAll(".ltGh")].find(x => !x.closest(".ltGb")); if (!h) continue; const p = h.parentElement, body = document.createElement("div"), bar = document.createElement("div"), b = document.createElement("button");
+      bar.className = "ltGb"; bar.append(h); if (p !== g && !p.textContent.trim() && !p.childElementCount) p.remove(); body.className = "ltGn"; body.append(...g.childNodes); if (!body.textContent.trim() && !body.querySelector("img,figure")) { g.append(bar); continue; }
+      b.type = "button"; b.className = "btn sm ltGt"; b.onclick = () => ltMo(g, body.hidden); bar.append(b); g.append(bar, body); ltMo(g, false);
+    }
   }
   const NEWS = [
+    ["282", "01/01/2027", ["Lời giải ở Lý thuyết, Phương pháp, ví dụ mẫu thu gọn sẵn, bấm Hiện lời giải để mở, Ẩn lời giải để thu lại; có nút mở hoặc ẩn tất cả. Câu bài tập cũng có nút Ẩn, Hiện lời giải"]],
     ["281", "01/01/2027", ["ADMIN: Lý thuyết, Phương pháp, Ví dụ có nút 🖼 Hình: AI vẽ hình TikZ mới tại chỗ đặt con trỏ, vẽ lại ảnh hoặc hình TikZ có sẵn, xoay hình không gian; xem trước, đưa vào khung mã rồi mới lưu", "ADMIN: khung xoay hình cho bấm vào từng đoạn để chọn nét liền, nét đứt hoặc tự động; nét chọn tay được giữ khi xoay tiếp và lưu trong mã TikZ"]],
     ["280", "01/01/2027", ["ADMIN: hình chóp, tứ diện, lăng trụ, hộp do AI vẽ giờ xoay được: kéo để đổi góc nhìn, nét khuất tự tính lại, mã TikZ viết lại theo góc đã chọn; câu đã lưu loại hình này có nút 🔄 Xoay hình; ✏️ Vẽ TikZ (AI) dùng chung quy tắc vẽ với 🖼 Vẽ lại TikZ"]],
     ["279", "01/01/2027", ["ADMIN: câu có ảnh có nút 🖼 Vẽ lại TikZ: AI đọc ảnh và đề rồi vẽ lại bằng TikZ, Thầy so hai hình cạnh nhau, sửa mã nếu cần rồi mới lưu; phần còn lại của câu giữ nguyên"]],
@@ -1843,7 +1857,7 @@
     $(".loading").remove();
     view().insertAdjacentHTML("beforeend", tools + (doc.qs.length && !f.local && !adminSession() && !leaderGroup() ? watchNote("Thầy xem được em đang làm bài này, câu nào đúng, câu nào sai.") : "") + (admAct ? fbar.replace('<button class="chip tocBtn"', admAct + '<button class="chip tocBtn"') : fbar) + poH + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
     view().querySelector(".fbar [data-back]")?.addEventListener("click", () => history.back());
-    if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); }
+    if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); ltTatCa(view().querySelector(".doc")); }
     else view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(p => { if (p.querySelector(".box-h")) boxLT(p); }); // phương pháp, ví dụ mẫu đặt ngay trong trang dạng bài
     for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
     drawFigures(view(), ctx);
@@ -1989,7 +2003,7 @@
   function dsScore(k) { return [0, 0.1, 0.25, 0.5, 1][k]; }
 
   function showSolution(card, q, f) {
-    const box = card.querySelector(".solution"); box.hidden = false;
+    const box = card.querySelector(".solution"), sb = card.querySelector(".qa .sol"); box.hidden = false; if (sb) sb.textContent = solText(true);
     const lockKey = `<span>🔑 Nhập mã để xem <b>đáp án</b>.</span><button type="button" class="btn sm primary" data-a="key">Nhập mã</button>`;
     const lockVip = student() ? `<span>🔒 <b>Lời giải</b> này nằm ngoài gói của em. Nhắn thầy qua Zalo 0946 111 107 để đăng ký thêm.</span><button type="button" class="btn sm vipb" data-a="vip">Xem gói của em</button>` : `<span>⭐ <b>Lời giải</b> dành cho học viên VIP.</span><button type="button" class="btn sm vipb" data-a="vip">Đăng nhập VIP</button>`;
     if (!seeKey(f)) { box.innerHTML = `<p class="lock">${lockKey}</p><p class="lock">${lockVip}</p>`; bindLocks(box); return; }
@@ -2217,7 +2231,7 @@
   // ADMIN: hiện ngay đáp án + lời giải mọi câu, có nút sửa trực tiếp.
   function adminCard(card, q, doc, f) {
     const chk = card.querySelector(".check"); if (chk) chk.remove();
-    const sb = card.querySelector(".sol"); if (sb) sb.remove();
+    const sb = card.querySelector(".sol"); if (sb) { sb.disabled = false; sb.removeAttribute("title"); sb.onclick = () => { const x = card.querySelector(".solution"); x.hidden = !x.hidden; sb.textContent = solText(!x.hidden); }; }
     showSolution(card, q, f);
     const ed = card.querySelector(".qedit"); if (ed) ed.onclick = () => editCard(card, q, doc, f);
     const vb = card.querySelector(".qvid"); if (vb) vb.onclick = ev => openVideo(card, q, doc, f, ev);
@@ -2504,7 +2518,7 @@
       }
       if (check && chk) chk.onclick = () => { const v = check(); if (v !== undefined) { record(q.no, v); updateProgress(); } };
       if (check && saved[q.no] !== undefined) { check(saved[q.no]); done++; }
-      const sol = card.querySelector(".sol"); if (sol) sol.onclick = () => { const box = card.querySelector(".solution"); if (!box.hidden && seeKey(f)) { box.hidden = true; return; } showSolution(card, q, f); if (q.type === "TL") rate(); };
+      const sol = card.querySelector(".sol"); if (sol) sol.onclick = () => { const box = card.querySelector(".solution"); if (!box.hidden) { box.hidden = true; sol.textContent = solText(false); return; } showSolution(card, q, f); if (q.type === "TL") rate(); };
       if (card.querySelector(".qa,.solution")) rateBox(card, q, f, okNow, true);
     }
     // nhãn trạng thái + nút tự đánh dấu hoàn thành (đề tự luận không chấm máy được)
