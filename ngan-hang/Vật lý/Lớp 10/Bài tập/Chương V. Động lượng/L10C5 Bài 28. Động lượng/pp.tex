@@ -25,7 +25,52 @@ Có, vì hướng của vận tốc luôn thay đổi; chỉ có độ lớn đ�
 \end{phuongphap}
 \begin{vidumau}
 \textbf{Ví dụ.} Ô tô $1\,200$ kg chạy $54$ km/h. Tính động lượng.
+\begin{center}
+\begin{tikzpicture}[scale=0.95, font=\small, line cap=round, line join=round, thick]
+    % Road
+    \draw[-{Stealth}, very thick] (0, 0.1) -- (11.2, 0.1) node[below] {$x$};
+    
+    % Car body main shape (drawn before wheels to look tucked in cleanly)
+    \draw[fill=cyan!15, draw=blue!80!black] 
+        (0.8, 0.7) -- (8.2, 0.7)
+        .. controls (8.4, 0.7) and (8.5, 0.9) .. (8.5, 1.1)
+        -- (8.4, 1.3)
+        -- (7.3, 1.3)
+        -- (6.0, 2.1)
+        -- (2.8, 2.1)
+        -- (1.5, 1.3)
+        -- (0.6, 1.3)
+        .. controls (0.5, 1.1) and (0.6, 0.7) .. (0.8, 0.7)
+        -- cycle;
 
+    % Wheels (resting right on the road y=0.1)
+    \draw[fill=gray!70, draw=blue!80!black] (2.2, 0.5) circle (0.4);
+    \draw[fill=gray!20, draw=blue!80!black] (2.2, 0.5) circle (0.18);
+    \draw[fill=gray!70, draw=blue!80!black] (6.8, 0.5) circle (0.4);
+    \draw[fill=gray!20, draw=blue!80!black] (6.8, 0.5) circle (0.18);
+    
+    % Windows
+    \draw[fill=cyan!30, draw=blue!80!black] (1.8, 1.4) -- (2.8, 2.0) -- (4.3, 2.0) -- (4.3, 1.4) -- cycle;
+    \draw[fill=cyan!30, draw=blue!80!black] (4.7, 1.4) -- (4.7, 2.0) -- (5.8, 2.0) -- (6.8, 1.4) -- cycle;
+    
+    % Center pillar
+    \fill[cyan!15] (4.3, 1.4) rectangle (4.7, 2.0);
+    \draw[blue!80!black] (4.3, 1.4) -- (4.3, 2.0) (4.7, 1.4) -- (4.7, 2.0);
+    
+    % Taillight (left/rear) & Headlight (right/front)
+    \draw[fill=red!80!black, draw=blue!80!black] (0.62, 1.05) ellipse (0.06 and 0.1);
+    \draw[fill=yellow!80!orange, draw=blue!80!black] (8.42, 1.05) ellipse (0.06 and 0.1);
+
+    % Mass label on car
+    \node[blue!80!black] at (4.5, 1.05) {$m = 1\,200\ \mathrm{kg}$};
+    
+    % Velocity vector
+    \draw[-{Stealth}, blue!80!black, very thick] (4.4, 2.45) -- (7.4, 2.45) node[above] {$\vec{v} = 54\ \mathrm{km/h}$};
+    
+    % Momentum vector
+    \draw[-{Stealth}, red!85!black, very thick] (8.7, 1.05) -- (10.7, 1.05) node[right] {$\vec{p} = m\vec{v}$};
+\end{tikzpicture}
+\end{center}
 \textit{Lời giải.}
 
 $v=15$ m/s; $p=1\,200\cdot15$ $=18\,000\ \mathrm{kg.m/s}$.
