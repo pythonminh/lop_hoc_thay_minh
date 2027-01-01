@@ -335,7 +335,7 @@
 
   /* ================= VIP (lời giải) — dùng máy chủ VIP sẵn có ================= */
   const VIP_API = window.LHM_VIP_API || "https://lop-hocthayminh-vip.lienminh102.workers.dev", VIP_SESSION = "lhm-vip-pin-session-v1", VIP_DEVICE = "lhm-vip-device-v1";
-  const vipState = { name: "", expires: 0, token: "", group: "", packs: null };
+  const vipState = { name: "", expires: 0, token: "", group: "", packs: null, trial: false };
   const leaderGroup = () => { try { return JSON.parse(localStorage.getItem("lhm-leader") || "null")?.group?.folder || ""; } catch { return ""; } };
   const seeGroup = f => !f.group || adminSession() || f.group === (vipState.group || leaderGroup()); // nhóm riêng: chỉ ADMIN, trưởng nhóm và học viên nhóm đó
   const ADMIN_SES = "lhm-admin-session";
@@ -433,6 +433,7 @@
     }
   }
   const NEWS = [
+    ["297", "02/01/2027", ["Học sinh mới tự tạo tài khoản trải nghiệm miễn phí 3 ngày, xem đủ đáp án và lời giải: bấm ⭐ Đăng nhập › 🎁 Trải nghiệm 3 ngày. Mỗi số điện thoại, mỗi máy một lần"]],
     ["296", "02/01/2027", ["Vật lí 12 có mục Tài liệu thêm: chuyên đề Hạt nhân trong y học, khảo cổ và năng lượng, 5 dạng phương pháp và 40 câu có lời giải"]],
     ["295", "01/01/2027", ["Trang Phương pháp: ví dụ tự đánh số 1, 2, 3… theo từng dạng; bỏ nhãn Ví dụ mẫu bị lặp"]],
     ["294", "01/01/2027", ["Toán 10 học kì II: thêm 13 đề kiểm tra cuối bài (Bài 15 đến Bài 27), 287 câu có lời giải, nằm trong từng bài ở mục Đề ôn"]],
@@ -587,7 +588,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=79"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=80"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -605,7 +606,7 @@
   async function vipCheck(token) {
     const r = await vipApi("/api/vip/status", null, token);
     if (r.vip !== true || r.deviceBound !== true || !(Number(r.expires) > Date.now())) throw Error("Phiên VIP không hợp lệ hoặc đã hết hạn.");
-    Object.assign(vipState, { name: r.name || "VIP", expires: Number(r.expires), token, group: r.group || "", packs: Array.isArray(r.packs) ? r.packs : null });
+    Object.assign(vipState, { name: r.name || "VIP", expires: Number(r.expires), token, group: r.group || "", packs: Array.isArray(r.packs) ? r.packs : null, trial: r.trial === true }); trialTimer();
     await loadProg(r);
     try { // học viên đồng thời là trưởng nhóm: dùng chính phiên VIP làm khóa trưởng nhóm
       if (r.leader && r.group_info) localStorage.setItem("lhm-leader", JSON.stringify({ key: token, group: r.group_info, via: "vip" }));
@@ -617,7 +618,7 @@
     let saved = null; try { saved = JSON.parse(localStorage.getItem(VIP_SESSION) || "null"); } catch {}
     const token = saved?.token || sessionStorage.getItem("lhm-online-vip-token");
     if (!token || !/^[a-f0-9]{48}$/.test(token)) return;
-    try { await vipCheck(token); } catch (e) { if (e.status === 401 || e.status === 403) { try { if (JSON.parse(localStorage.getItem("lhm-leader") || "null")?.via === "vip") localStorage.removeItem("lhm-leader"); localStorage.removeItem(VIP_SESSION); sessionStorage.removeItem("lhm-online-vip-token"); } catch {} } }
+    try { await vipCheck(token); } catch (e) { if (e.status === 401 || e.status === 403) { if (saved?.trial && saved.expires <= Date.now()) trialEnded(); try { if (JSON.parse(localStorage.getItem("lhm-leader") || "null")?.via === "vip") localStorage.removeItem("lhm-leader"); localStorage.removeItem(VIP_SESSION); sessionStorage.removeItem("lhm-online-vip-token"); } catch {} } }
     syncUnlock();
     if (vip()) route(); // vẽ lại trang để mở lời giải (trước đó trang đã vẽ khi chưa kịp kiểm tra phiên)
   }
@@ -633,11 +634,56 @@
   async function vipLogout() {
       if (confirm(`Đăng xuất ${vipState.name} trên máy này?`)) {
         await pushProg(); clearTimeout(PG.t); vipApi("/api/vip/logout", {}, vipState.token).catch(() => {});
-        Object.assign(vipState, { name: "", expires: 0, token: "", group: "", packs: null }); Object.assign(PG, { key: "", all: {}, dirty: new Set(), sync: false }); try { if (JSON.parse(localStorage.getItem("lhm-leader") || "null")?.via === "vip") localStorage.removeItem("lhm-leader"); } catch {}
+        Object.assign(vipState, { name: "", expires: 0, token: "", group: "", packs: null, trial: false }); trialTimer(); Object.assign(PG, { key: "", all: {}, dirty: new Set(), sync: false }); try { if (JSON.parse(localStorage.getItem("lhm-leader") || "null")?.via === "vip") localStorage.removeItem("lhm-leader"); } catch {}
         try { localStorage.removeItem(VIP_SESSION); sessionStorage.removeItem("lhm-online-vip-token"); } catch {}
         syncUnlock(); route();
       }
   }
+  /* ---------- trải nghiệm 3 ngày: máy chủ VIP giữ hạn, mỗi SĐT và mỗi máy một lần ---------- */
+  let trialT = 0, trialOn = false;
+  const trialLeft = () => { const h = Math.max(0, Math.ceil((vipState.expires - Date.now()) / 36e5)); return h > 24 ? Math.ceil(h / 24) + " ngày" : h + " giờ"; };
+  function trialEnded() {
+    const d = document.createElement("dialog");
+    d.innerHTML = `<form method="dialog"><h3>⏰ Đã hết 3 ngày trải nghiệm</h3><p>Em nhắn Zalo thầy <b>0946 111 107</b> để đăng ký VIP. Tài khoản và PIN của em được giữ nguyên.</p><div class="row end"><button class="btn">Đóng</button><a class="btn vipb" href="https://zalo.me/0946111107" target="_blank" rel="noopener">💬 Nhắn Zalo thầy</a></div></form>`;
+    document.body.append(d); d.addEventListener("close", () => d.remove()); d.showModal();
+  }
+  function trialTimer() { // hết hạn khi trang đang mở thì khóa ngay
+    clearTimeout(trialT); if (!vipState.trial) return;
+    trialT = setTimeout(() => {
+      if (!vipState.trial || vipState.expires > Date.now()) return trialTimer();
+      Object.assign(vipState, { name: "", expires: 0, token: "", group: "", packs: null, trial: false }); clearTimeout(PG.t); Object.assign(PG, { key: "", all: {}, dirty: new Set(), sync: false });
+      try { localStorage.removeItem(VIP_SESSION); sessionStorage.removeItem("lhm-online-vip-token"); } catch {}
+      syncUnlock(); route(); trialEnded();
+    }, Math.max(500, vipState.expires - Date.now() + 500));
+  }
+  const trialShow = () => document.querySelectorAll(".trialBtn").forEach(b => { b.hidden = !trialOn || vip(); });
+  async function trialProbe() { try { trialOn = (await vipApi("/")).trialVersion >= 1; } catch { trialOn = false; } trialShow(); } // máy chủ chưa có chức năng thì không hiện nút
+  function openTrial() {
+    const d = document.createElement("dialog"); d.id = "trialDlg"; const ph = $("#vipPhone").value.trim(); if ($("#vipDlg").open) $("#vipDlg").close();
+    d.innerHTML = `<form method="dialog"><h3>🎁 Trải nghiệm miễn phí 3 ngày</h3><p class="muted">Xem đủ đáp án và lời giải trong 3 ngày, tính từ lúc tạo. Mỗi số điện thoại, mỗi máy một lần.</p>
+      <input name="n" maxlength="100" autocomplete="name" placeholder="Họ và tên" aria-label="Họ và tên">
+      <input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số điện thoại (Zalo)" aria-label="Số điện thoại" value="${esc(ph)}">
+      <select name="g" aria-label="Lớp"><option value="">Em học lớp…</option>${[6, 7, 8, 9, 10, 11, 12].map(x => `<option value="${x}">Lớp ${x}</option>`).join("")}</select>
+      <input name="c" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Tự đặt PIN 6 số (nhớ để đăng nhập lại)" aria-label="PIN 6 số tự đặt">
+      <p class="err" role="alert"></p><div class="row end"><button type="button" class="btn" data-x>Đóng</button><button value="ok" class="btn primary">Bắt đầu 3 ngày</button></div></form>`;
+    document.body.append(d); d.addEventListener("close", () => d.remove()); d.showModal();
+    const F = d.querySelector("form"), er = d.querySelector(".err"), ok = d.querySelector('[value="ok"]');
+    d.querySelector("[data-x]").onclick = () => d.close();
+    F.addEventListener("submit", async e => {
+      e.preventDefault(); if (ok.disabled) return;
+      const name = F.n.value.trim(), phone = F.p.value.trim(), pin = F.c.value.trim();
+      if (!name) { er.textContent = "Nhập họ tên của em."; F.n.focus(); return; }
+      if (!/^\+?\d[\d .]{8,13}$/.test(phone)) { er.textContent = "Số điện thoại chưa đúng."; F.p.focus(); return; }
+      if (!/^\d{6}$/.test(pin)) { er.textContent = "PIN gồm đúng 6 chữ số."; F.c.focus(); return; }
+      ok.disabled = true; er.textContent = "Đang tạo tài khoản…";
+      try {
+        const r = await vipApi("/api/vip/trial", { name, phone, pin, grade: F.g.value });
+        try { localStorage.setItem("lhm-vip-phone", phone); sessionStorage.setItem("lhm-online-vip-token", r.token); localStorage.setItem(VIP_SESSION, JSON.stringify({ token: r.token, expires: r.expires, trial: true })); } catch {}
+        await vipCheck(r.token); d.close(); syncUnlock(); route(); toast("Đã mở trải nghiệm tới " + new Date(r.expires).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) + ".");
+      } catch (x) { er.textContent = x.message; } finally { ok.disabled = false; }
+    });
+  }
+  document.addEventListener("click", e => { if (e.target.closest?.(".trialBtn")) { e.preventDefault(); openTrial(); } });
   function openLogin() {
     const d = $("#vipDlg"); $("#vipMsg").textContent = ""; $("#vipMove").hidden = true; $("#vipMoveOut").textContent = ""; $("#vipPin").value = ""; $("#admPw").value = ""; try { if (!$("#vipPhone").value) $("#vipPhone").value = localStorage.getItem("lhm-vip-phone") || ""; } catch {} d.showModal(); setLoginMode(loginMode); if (loginMode === "hs" && $("#vipPhone").value) $("#vipPin").focus();
   }
@@ -653,13 +699,13 @@
   function syncUnlock() {
     const b = $("#unlockBtn"); b.textContent = unlocked() ? "✓ Đáp án" : "🔑 Mã đáp án"; b.classList.toggle("on", unlocked());
     const v = $("#vipBtn"); const sm = matchMedia("(max-width:760px),(max-height:520px)").matches;
-    v.textContent = isAdmin() ? (sm ? "👑" : "👑 ADMIN") : previewVip() ? (sm ? "👀 VIP" : "👀 VIP (thầy)") : previewGuest() ? (sm ? "🙈 Khách" : "🙈 Khách (thầy)") : vip() ? "⭐ " + (sm ? (vipState.name || "").split(" ").pop() : vipState.name) : (sm ? "⭐" : "⭐ Đăng nhập"); v.classList.toggle("on", vip()); v.title = "Góc nhìn: " + (isAdmin() ? "ADMIN" : previewVip() ? "học sinh VIP" : previewGuest() ? "khách chưa đăng nhập" : "học sinh");
+    v.textContent = isAdmin() ? (sm ? "👑" : "👑 ADMIN") : previewVip() ? (sm ? "👀 VIP" : "👀 VIP (thầy)") : previewGuest() ? (sm ? "🙈 Khách" : "🙈 Khách (thầy)") : vip() ? (vipState.trial && !adminSession() ? "🎁 " : "⭐ ") + (sm ? (vipState.name || "").split(" ").pop() : vipState.name) : (sm ? "⭐" : "⭐ Đăng nhập"); v.classList.toggle("on", vip()); v.title = "Góc nhìn: " + (isAdmin() ? "ADMIN" : previewVip() ? "học sinh VIP" : previewGuest() ? "khách chưa đăng nhập" : "học sinh");
     let bar = $("#pvBar");
     const pvOn = previewVip() || previewGuest(), pvTxt = previewGuest() ? "🙈 Khách" : "👀 VIP";
     if (pvOn && !bar) { bar = document.createElement("div"); bar.id = "pvBar"; bar.innerHTML = '<span></span><button type="button" class="btn sm">👑</button>'; bar.querySelector("button").onclick = () => setPreview(false); bar.querySelector("button").title = "Quay lại ADMIN"; document.body.append(bar); }
     if (pvOn && bar) bar.firstChild.textContent = pvTxt;
     if (!pvOn && bar) bar.remove();
-    document.body.classList.toggle("unlocked", seeKey()); document.body.classList.toggle("admC", isAdmin()); const so = $("#soanNav"); if (so) so.hidden = !vip(); const me = $("#meNav"); if (me) me.hidden = !student(); const wn = $("#watchNav"); if (wn) wn.hidden = !(isAdmin() || leaderGroup());
+    document.body.classList.toggle("unlocked", seeKey()); document.body.classList.toggle("admC", isAdmin()); const so = $("#soanNav"); if (so) so.hidden = !vip(); const me = $("#meNav"); if (me) me.hidden = !student(); const wn = $("#watchNav"); if (wn) wn.hidden = !(isAdmin() || leaderGroup()); trialShow();
   }
   function openUnlock() {
     if (unlocked()) { if (confirm("Máy này đã mở đáp án. Bấm OK để khóa lại.")) { store.del(UNLOCK_KEY); syncUnlock(); route(); } return; }
@@ -1252,7 +1298,7 @@
         const r = await vipApi("/api/vip/pin-login", { phone, pin, remember: $("#vipRemember").checked });
         if (r.deviceBound !== true || !/^[a-f0-9]{48}$/.test(r.token || "")) throw Error("Phiên VIP không hợp lệ.");
         await vipCheck(r.token);
-        try { sessionStorage.setItem("lhm-online-vip-token", r.token); localStorage.setItem("lhm-vip-phone", phone); if ($("#vipRemember").checked) localStorage.setItem(VIP_SESSION, JSON.stringify({ token: r.token, expires: vipState.expires })); } catch {}
+        try { sessionStorage.setItem("lhm-online-vip-token", r.token); localStorage.setItem("lhm-vip-phone", phone); if ($("#vipRemember").checked) localStorage.setItem(VIP_SESSION, JSON.stringify({ token: r.token, expires: vipState.expires, trial: vipState.trial })); } catch {}
         $("#vipDlg").close(); syncUnlock(); toast("Đã đăng nhập. Bấm vào tên em để xem gói và tiến trình."); route();
       } catch (err) { msg.textContent = err.status === 404 ? "Máy chủ chưa hỗ trợ PIN. Liên hệ thầy." : err.message; $("#vipMove").hidden = err.status !== 403; }
       finally { btn.disabled = false; }
@@ -1354,6 +1400,7 @@
     const where = f => [monLop(f), f.term === "THPT" ? "" : f.kind === "exam" ? TERM_NAME[f.term] : lessonName(f.lesson || f.chapter)].filter(Boolean).join(" · ");
     const EMPTY = { dang: "Chưa có đề đang làm dở.", xong: "Chưa hoàn thành đề nào. Kiểm tra hết các câu hoặc nộp bài tính giờ thì đề được ghi là hoàn thành.", sao: "Chưa đánh dấu đề nào. Bấm ☆ bên cạnh đề để lưu lại.", cau: "Chưa đánh dấu câu nào. Trong đề, bấm « Đánh dấu ôn lại » dưới câu cần xem lại." };
     view().innerHTML = `<div class="meH"><h1 class="pageT">📈 Tiến trình của ${esc(vipState.name)}</h1><button type="button" class="btn sm" id="meOut">Đăng xuất</button></div>
+      ${vipState.trial ? `<p class="vipReg"><span>🎁 Tài khoản trải nghiệm, còn <b>${trialLeft()}</b>. Muốn học tiếp, nhắn Zalo thầy <b>0946 111 107</b>.</span></p>` : ""}
       <h2 class="h2">Gói của em</h2><div class="meG">${!vipState.packs ? card("Toàn bộ nội dung", all, vipState.expires) : live.map(p => card(packName(p.scope), all.filter(f => packHas(p.scope, f)), p.expires)).join("") || '<p class="muted">Tài khoản chưa có gói nào. Nhắn thầy qua Zalo 0946 111 107 để đăng ký.</p>'}</div>
       ${old.length ? `<p class="muted sm">Gói đã hết hạn: ${old.map(p => `${esc(packName(p.scope))} (${day(p.expires)})`).join(", ")}.</p>` : ""}
       <nav class="seg meT" aria-label="Danh sách">${Object.keys(L).map(k => `<a class="${k === cur ? "on" : ""}" href="#/toi?t=${k}">${L[k][0]} <small>${cnt(k)}</small></a>`).join("")}</nav>
@@ -1427,7 +1474,7 @@
         <a class="bigcard amber" href="#/de"><span class="ic">📝</span><b>Đề ôn thi – kiểm tra</b><span>Đề giữa kì, cuối kì I và II. Làm có tính giờ.</span></a>
         ${[...new Set(files().filter(f => f.term === "THPT").map(mon))].sort(monOrder).map(x => `<a class="bigcard red" href="${esc(hashWith("#/de", { s: x }))}"><span class="ic">🎯</span><b>${esc(x)}</b><span>${files().filter(f => f.term === "THPT" && mon(f) === x).length} đề ôn thi tốt nghiệp theo cấu trúc mới, làm có tính giờ.</span></a>`).join("")}
         <div class="bigcard green"><span class="ic">🔑</span><b>Đáp án &amp; lời giải</b><span><b>Đáp án:</b> nhập mã thầy gửi qua Zalo.<br><b>Lời giải:</b> dành cho học viên VIP.</span>
-          <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${isAdmin() ? "👑 ADMIN" : previewVip() ? "👀 VIP (thầy)" : vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập HS / ADMIN"}</button></span></div>
+          <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${isAdmin() ? "👑 ADMIN" : previewVip() ? "👀 VIP (thầy)" : vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập HS / ADMIN"}</button><button class="btn sm primary trialBtn" type="button"${trialOn && !vip() ? "" : " hidden"}>🎁 Trải nghiệm 3 ngày</button></span></div>
       </section>
       ${last.length ? `<section><h2 class="h2">Mở gần đây</h2><div class="recent">${last.map(f => `<a href="#/f/${f.id}"><b>${esc(f.title)}</b><span>${esc([monLop(f), f.term === "THPT" ? "" : f.kind === "exam" ? TERM_NAME[f.term] : lessonName(f.lesson || f.chapter)].filter(Boolean).join(" · "))}</span></a>`).join("")}</div></section>` : ""}`;
     $("#homeKey").onclick = openUnlock; $("#homeVip").onclick = openVip;
@@ -2070,7 +2117,7 @@
   function showSolution(card, q, f) {
     const box = card.querySelector(".solution"), sb = card.querySelector(".sol"), co = !!sb; if (sb) { sb.disabled = false; sb.removeAttribute("title"); } box.hidden = false; solSync(card);
     const lockKey = `<span>🔑 Nhập mã để xem <b>đáp án</b>.</span><button type="button" class="btn sm primary" data-a="key">Nhập mã</button>`;
-    const lockVip = student() ? `<span>🔒 <b>Lời giải</b> này nằm ngoài gói của em. Nhắn thầy qua Zalo 0946 111 107 để đăng ký thêm.</span><button type="button" class="btn sm vipb" data-a="vip">Xem gói của em</button>` : `<span>⭐ <b>Lời giải</b> dành cho học viên VIP.</span><button type="button" class="btn sm vipb" data-a="vip">Đăng nhập VIP</button>`;
+    const lockVip = student() ? `<span>🔒 <b>Lời giải</b> này nằm ngoài gói của em. Nhắn thầy qua Zalo 0946 111 107 để đăng ký thêm.</span><button type="button" class="btn sm vipb" data-a="vip">Xem gói của em</button>` : `<span>⭐ <b>Lời giải</b> dành cho học viên VIP.</span><button type="button" class="btn sm vipb" data-a="vip">Đăng nhập VIP</button>${trialOn ? '<button type="button" class="btn sm primary trialBtn">🎁 Trải nghiệm 3 ngày</button>' : ""}`;
     if (!seeKey(f)) { box.innerHTML = `<p class="lock">${lockKey}</p><p class="lock">${lockVip}</p>`; bindLocks(box); return; }
     const ctx = { tikz: [] }; let key = "";
     if (q.type === "TN" && q.answer != null) key = `Đáp án: <b>${LETTERS[q.answer]}</b>`;
@@ -4757,7 +4804,7 @@ QUY TẮC:
     if (p.get("unlock") === "1") openUnlock();
     window.addEventListener("hashchange", route);
     route();
-    vipRestore();
+    vipRestore(); trialProbe();
   }
   window.LHM = { S, unlocked, vip, packCatalog, packName, monLop, countQ, loadDoc, describe, REPO, BRANCH, files, outline, lessonName, hashWith, rich, typeset, toast, isAdmin, loadAdminJs, subjects, grades, mon, ltPrompt, ltPromptDlg };
   boot();
