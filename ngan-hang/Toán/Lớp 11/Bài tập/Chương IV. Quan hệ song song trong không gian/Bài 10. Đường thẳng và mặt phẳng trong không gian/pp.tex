@@ -62,5 +62,52 @@ $(SBD)$ chứa $DM$ và cắt $(SAC)$ theo $SO$. Giao điểm cần tìm là gia
 
 \textit{Lời giải.}
 
-$(MNC)$ cắt $(SAB)$ theo $MN$, cắt $(SBC)$ theo $NC$, cắt $(SAC)$ theo $MC$. Thiết diện là tam giác $MNC$.
+Trong mặt phẳng $(SAB)$, đường thẳng $MN$ cắt cạnh $AB$ (hoặc phần kéo dài) không xảy ra vì $M, N$ là các điểm trong. Xét các mặt phẳng của hình chóp:
+\begin{itemize}
+    \item Mặt phẳng $(MNC)$ cắt mặt phẳng $(SAB)$ theo giao tuyến là đoạn thẳng $MN$.
+    \item Mặt phẳng $(MNC)$ cắt mặt phẳng $(SBC)$ theo giao tuyến là đoạn thẳng $NC$.
+    \item Mặt phẳng $(MNC)$ cắt mặt phẳng $(SAC)$ theo giao tuyến là đoạn thẳng $MC$.
+    \item Mặt phẳng $(MNC)$ cắt mặt phẳng $(ABC)$ theo giao tuyến là đoạn thẳng $AC$ hoặc $BC$ (tùy thuộc vào việc mở rộng giao tuyến, ở đây qua $C$ chung).
+\end{itemize}
+Vì mặt phẳng $(MNC)$ đi qua ba điểm $M, N, C$ không thẳng hàng và lần lượt thuộc ba mặt bên của hình chóp, ta xác định các cạnh của thiết diện:
+\begin{enumerate}
+    \item Xét mặt phẳng $(SAB)$ và $(MNC)$, chúng có chung điểm $M$ và $N$, do đó giao tuyến là đoạn thẳng $MN$.
+    \item Xét mặt phẳng $(SBC)$ và $(MNC)$, chúng có chung điểm $N$ và $C$, do đó giao tuyến là đoạn thẳng $NC$.
+    \item Xét mặt phẳng $(SAC)$ và $(MNC)$, chúng có chung điểm $M$ và $C$, do đó giao tuyến là đoạn thẳng $MC$.
+\end{enumerate}
+Vậy thiết diện của hình chóp $S.ABC$ cắt bởi mặt phẳng $(MNC)$ là tam giác $MNC$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1, thick, >=stealth]
+    % Tọa độ các đỉnh
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (5,0);
+    \coordinate (C) at (2,-2);
+    \coordinate (S) at (2,4);
+    
+    % Điểm M trên SA và N trên SB
+    \coordinate (M) at ($(S)!0.5!(A)$);
+    \coordinate (N) at ($(S)!0.6!(B)$);
+    
+    % Vẽ các cạnh hình chóp
+    \draw (A) -- (C) -- (B);
+    \draw[dashed] (A) -- (B);
+    \draw (S) -- (A);
+    \draw (S) -- (B);
+    \draw (S) -- (C);
+    
+    % Vẽ thiết diện
+    \draw[dashed] (M) -- (N);
+    \draw (N) -- (C);
+    \draw (M) -- (C);
+    
+    % Gắn nhãn các điểm
+    \node[left] at (A) {$A$};
+    \node[right] at (B) {$B$};
+    \node[below] at (C) {$C$};
+    \node[above] at (S) {$S$};
+    \node[left] at (M) {$M$};
+    \node[right] at (N) {$N$};
+\end{tikzpicture}
+\end{center}
 \end{vidumau}
