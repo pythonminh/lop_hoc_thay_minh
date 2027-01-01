@@ -174,7 +174,49 @@ Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật. Gọi $M$, $N$
 {$(SAB)$}
 {\True $(ABCD)$}
 \loigiai{
-\begin{center}\includegraphics[width=0.36\textwidth]{images/t11-q3-image22.png}\end{center}
+\begin{center}\begin{tikzpicture}[scale=0.95,font=\small,line cap=round,line join=round,thick]
+  % Tọa độ các đỉnh gốc
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4.4,0);
+  \coordinate (A) at (1.6,1.4);
+  \coordinate (D) at ($(A)+(C)-(B)$);
+  \coordinate (S) at (2.4,4.6);
+
+  % Trung điểm E của AB, F của CD
+  \coordinate (E) at ($(A)!0.5!(B)$);
+  \coordinate (F) at ($(C)!0.5!(D)$);
+
+  % Trọng tâm M của tam giác SAB, N của tam giác SCD
+  \coordinate (M) at ($(S)!2/3!(E)$);
+  \coordinate (N) at ($(S)!2/3!(F)$);
+
+  % Nét đứt (khuất)
+  \draw[dashed,gray!80!black] (S) -- (A) -- (B);
+  \draw[dashed,gray!80!black] (A) -- (D);
+  \draw[dashed,gray!80!black] (S) -- (E);
+  \draw[dashed,gray!80!black] (E) -- (F);
+  \draw[dashed,red!85!black,very thick] (M) -- (N);
+
+  % Nét liền (thấy)
+  \draw (S) -- (B) -- (C) -- (D) -- (S);
+  \draw (S) -- (C);
+  \draw (S) -- (F);
+
+  % Các điểm
+  \foreach \p in {S,A,B,C,D,E,F,M,N}
+    \fill (\p) circle (1.5pt);
+
+  % Nhãn điểm
+  \node[above] at (S) {$S$};
+  \node[below] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below] at (C) {$C$};
+  \node[right] at (D) {$D$};
+  \node[below] at (E) {$E$};
+  \node[below right] at (F) {$F$};
+  \node[below] at (M) {$M$};
+  \node[right] at (N) {$N$};
+\end{tikzpicture}\end{center}
 Gọi $E$ và $F$ lần lượt là trung điểm của $AB$ và $CD$.
 
 Do $M$; $N$ là trọng tâm tam giác $SAB$, $SCD$ nên $S$, $M$, $E$ thẳng hàng;
