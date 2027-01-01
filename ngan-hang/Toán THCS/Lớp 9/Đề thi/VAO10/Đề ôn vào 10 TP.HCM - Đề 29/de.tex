@@ -1,0 +1,378 @@
+% Nguồn: ThS. Trương Trần Thu Thủy, "30 đề ôn tập tuyển sinh vào lớp 10 - Toán 9, TP. Hồ Chí Minh" (Tập 1), thcs.irismath.com
+\section{Đề ôn tuyển sinh vào lớp 10 – TP.HCM 2027–2028 (Đề 29)}
+\setcounter{ex}{0}
+
+\subsection{Tự luận. Thời gian làm bài 120 phút. Nguồn: ThS. Trương Trần Thu Thủy (thcs.irismath.com).}
+
+\dangbt{Hàm số $y=ax^2$: vẽ đồ thị, tìm điểm thuộc $(P)$}
+%%----------Bài 1----------%%
+\begin{bt}
+(1,5 điểm) Cho hàm số $y=\dfrac{3}{2}x^2$ có đồ thị $(P)$.
+
+\begin{enumerate}[a)]
+\item Vẽ đồ thị $(P)$ trên hệ trục tọa độ. (1,0 điểm)
+\item Tìm tọa độ các điểm thuộc $(P)$ có tung độ bằng $24$. (0,5 điểm)
+\end{enumerate}
+\loigiai{
+\begin{center}
+\includegraphics[width=7.7cm]{images/vao10-tphcm-de29-h1.png}
+\end{center}
+
+\begin{enumerate}[a)]
+\item Bảng giá trị:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\
+\hline
+$y=\dfrac{3}{2}x^2$ & $6$ & $1{,}5$ & $0$ & $1{,}5$ & $6$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Đồ thị $(P)$ là parabol có đỉnh $O$, nằm phía trên trục hoành, nhận trục $Oy$ làm trục đối xứng và đi qua các điểm trong bảng (hình vẽ).
+\item Vì điểm thuộc $(P)$ có tung độ bằng $24$ nên ta có:
+
+\[ \begin{aligned} \dfrac{3}{2}x^2&=24 \\ x^2&=16 \end{aligned} \]
+
+$x=4$ hoặc $x=-4$.
+
+Vậy các điểm cần tìm là $(4;24)$ và $(-4;24)$.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Phương trình bậc hai, định lí Viète}
+%%----------Bài 2----------%%
+\begin{bt}
+(1,0 điểm) Cho phương trình $3x^2-7x+3=0$.
+
+\begin{enumerate}[a)]
+\item Chứng minh phương trình có hai nghiệm phân biệt $x_1$, $x_2$. (0,5 điểm)
+\item Không giải phương trình, tính giá trị của biểu thức $A=\dfrac{18x_2}{5x_1-x_2+\dfrac{7}{3}}+\dfrac{18x_1}{5x_2-x_1+\dfrac{7}{3}}$. (0,5 điểm)
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Ta có $\Delta =(-7)^2-4\cdot 3\cdot 3=13>0$.
+
+Vậy phương trình có hai nghiệm phân biệt $x_1$, $x_2$.
+\item Theo định lí Viète, ta có $x_1+x_2=\dfrac{7}{3}$ và $x_1x_2=1$ (nên $x_1\neq 0$, $x_2\neq 0$).
+
+Thay $\dfrac{7}{3}=x_1+x_2$ vào hai mẫu thức, ta có:
+
+\[ \begin{aligned} 5x_1-x_2+\dfrac{7}{3}&=5x_1-x_2+x_1+x_2=6x_1 \\ 5x_2-x_1+\dfrac{7}{3}&=5x_2-x_1+x_1+x_2=6x_2. \end{aligned} \]
+
+Do đó:
+
+\[ \begin{aligned} A&=\dfrac{18x_2}{6x_1}+\dfrac{18x_1}{6x_2} \\ &=\dfrac{3(x_1^2+x_2^2)}{x_1x_2} \\ &=\dfrac{3\left[(x_1+x_2)^2-2x_1x_2\right]}{x_1x_2} \\ &=3\cdot \left[\left(\dfrac{7}{3}\right)^2-2\cdot 1\right]:1=\dfrac{31}{3} \end{aligned} \]
+
+Vậy $A=\dfrac{31}{3}$.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Thống kê và xác suất thực tế}
+%%----------Bài 3----------%%
+\begin{bt}
+(1,0 điểm) Một hộp kín chứa các tấm thẻ ghi một trong $5$ từ THÀNH, PHỐ, HỒ, CHÍ, MINH với số lượng tương ứng cho trong biểu đồ dưới đây. Sau khi trộn đều các thẻ, một học sinh rút ngẫu nhiên $1$ tấm thẻ trong hộp.
+
+\begin{center}
+\includegraphics[width=9.0cm]{images/vao10-tphcm-de29-h2.png}
+\end{center}
+
+\begin{enumerate}[a)]
+\item Trong hộp có bao nhiêu thẻ “tên ngắn” (từ ghi trên thẻ có không quá $3$ chữ cái)? (0,5 điểm)
+\item Tính xác suất của biến cố $A$: “Học sinh rút được thẻ không phải là thẻ tên ngắn”. (0,5 điểm)
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Số thẻ mỗi loại: THÀNH $5$;
+
+PHỐ $4$;
+
+HỒ $7$;
+
+CHÍ $2$;
+
+MINH $5$.
+
+Các thẻ tên ngắn là PHỐ ($3$ chữ cái), HỒ ($2$ chữ cái), CHÍ ($3$ chữ cái).
+
+Số thẻ tên ngắn là $4+7+2=13$ (thẻ).
+\item Tổng số thẻ trong hộp là $n(\Omega )=5+4+7+2+5=23$.
+
+Các thẻ không phải tên ngắn là THÀNH ($5$ chữ cái) và MINH ($4$ chữ cái) nên $n(A)=5+5=10$.
+
+Vậy $P(A)=\dfrac{10}{23}$.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Viết biểu thức theo $x$, tìm $x$ thỏa điều kiện}
+%%----------Bài 4----------%%
+\begin{bt}
+(1,5 điểm) Một học sinh đã để dành được $1\,000\,000$ đồng. Từ đầu năm học, mỗi tháng bạn ấy để dành thêm được $300\,000$ đồng. Gọi $x$ (tháng) là thời gian để dành tiền tính từ đầu năm học ($x\in \mathbb{N}^*$).
+
+\begin{enumerate}[a)]
+\item Viết biểu thức biểu thị tổng số tiền bạn học sinh để dành được sau $x$ tháng. (0,5 điểm)
+\item Bạn học sinh muốn mua một chiếc xe đạp giá $2\,900\,000$ đồng. Hỏi bạn ấy cần để dành tiền trong ít nhất bao nhiêu tháng thì đủ tiền mua chiếc xe đạp đó? (1,0 điểm)
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Số tiền để dành thêm được sau $x$ tháng là $300\,000x$ (đồng).
+
+Tổng số tiền để dành được sau $x$ tháng là $300\,000x+1\,000\,000$ (đồng).
+\item Vì tổng số tiền để dành được phải đủ mua chiếc xe đạp giá $2\,900\,000$ đồng nên ta có bất phương trình:
+
+\[ \begin{aligned} 300\,000x+1\,000\,000&\ge 2\,900\,000 \\ 300\,000x&\ge 1\,900\,000 \\ x&\ge \dfrac{19}{3} \end{aligned} \]
+
+Ta có $\dfrac{19}{3}\approx 6{,}3$.
+
+Vì $x\in \mathbb{N}^*$ nên giá trị nhỏ nhất của $x$ là $7$ (nhận).
+
+Vậy bạn học sinh cần để dành tiền trong ít nhất $7$ tháng.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Hình học thực tế: hình phẳng, hình khối}
+%%----------Bài 5----------%%
+\begin{bt}
+(1,0 điểm) Một bồn nước hình trụ có đường kính đáy $1{,}4$ m và chiều cao $3{,}25$ m. Người ta đổ nước vào bồn sao cho mực nước cao bằng một nửa chiều cao bồn, trong bồn có một phao hình cầu bán kính $30$ cm chìm hoàn toàn trong nước (hình vẽ).
+
+\begin{center}
+\includegraphics[width=5.4cm]{images/vao10-tphcm-de29-h3.png}
+\end{center}
+
+\begin{enumerate}[a)]
+\item Tính thể tích nước có trong bồn (đơn vị $\mathrm{m}^3$, làm tròn đến hàng phần mười). (0,5 điểm)
+\item Sau đó người ta bơm thêm nước vào bồn với lưu lượng $0{,}0024\ \mathrm{m}^3$/giây. Hỏi sau bao nhiêu phút thì bồn đầy nước (làm tròn đến hàng phần trăm)? (0,5 điểm)
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Đổi $30$ cm $=0{,}3$ m.
+
+Bán kính đáy bồn là $1{,}4:2=0{,}7$ (m).
+
+Mực nước trong bồn cao $3{,}25:2=1{,}625$ (m).
+
+Tổng thể tích của nước và phao chìm trong nước là:
+
+\[ \pi R^2h=\pi \cdot 0{,}7^2\cdot 1{,}625=0{,}79625\pi\ \text{(}\mathrm{m}^3\text{).} \]
+
+Thể tích của phao là $\dfrac{4}{3}\pi r^3=\dfrac{4}{3}\pi \cdot 0{,}3^3=0{,}036\pi$ ($\mathrm{m}^3$).
+
+Thể tích nước trong bồn là:
+
+\[ 0{,}79625\pi -0{,}036\pi =0{,}76025\pi \approx 2{,}4\ \text{(}\mathrm{m}^3\text{).} \]
+
+Vậy trong bồn có khoảng $2{,}4\ \mathrm{m}^3$ nước.
+\item Phao nằm hoàn toàn trong phần nước đã có nên phần còn trống là nửa trên của bồn.
+
+Thể tích phần còn trống là $\pi \cdot 0{,}7^2\cdot (3{,}25-1{,}625)=0{,}79625\pi$ ($\mathrm{m}^3$).
+
+Thời gian bơm đầy bồn là $\dfrac{0{,}79625\pi}{0{,}0024}$ (giây).
+
+Đổi ra phút: $\dfrac{0{,}79625\pi}{0{,}0024\cdot 60}\approx 17{,}37$ (phút).
+
+Vậy sau khoảng $17{,}37$ phút thì bồn đầy nước.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Giải toán bằng cách lập phương trình, hệ phương trình, bất phương trình}
+%%----------Bài 6----------%%
+\begin{bt}
+(1,0 điểm) Hai cây nến có cùng chiều dài được thắp sáng cùng lúc. Cây thứ nhất cháy hết trong $5$ giờ, cây thứ hai cháy hết trong $3$ giờ. Sau một thời gian, người ta thổi tắt cả hai cây nến thì thấy phần còn lại của cây thứ nhất dài gấp $4$ lần phần còn lại của cây thứ hai. Hỏi hai cây nến đã cháy bao nhiêu phút trước khi bị thổi tắt (làm tròn đến hàng đơn vị)?
+\loigiai{
+Coi chiều dài ban đầu của mỗi cây nến là $1$ (đơn vị).
+
+Gọi $x$ (giờ), $y$ (đơn vị) lần lượt là thời gian hai cây nến đã cháy và chiều dài phần còn lại của cây thứ hai ($0<x<3$, $0<y<1$).
+
+Mỗi giờ, cây thứ nhất cháy $\dfrac{1}{5}$ (đơn vị), cây thứ hai cháy $\dfrac{1}{3}$ (đơn vị).
+
+Vì phần đã cháy và phần còn lại của cây thứ hai có tổng chiều dài bằng $1$ nên ta có phương trình:
+
+\[ \dfrac{x}{3}+y=1\quad (1) \]
+
+Vì phần còn lại của cây thứ nhất dài gấp $4$ lần phần còn lại của cây thứ hai nên ta có phương trình:
+
+\[ \dfrac{x}{5}+4y=1\quad (2) \]
+
+Từ $(1)$ và $(2)$, ta có hệ phương trình:
+
+$\left\{\begin{aligned} &\dfrac{x}{3}+y=1 \\ &\dfrac{x}{5}+4y=1 \end{aligned}\right.$ suy ra $\left\{\begin{aligned} &x=\dfrac{45}{17}\text{ (nhận) } \\ &y=\dfrac{2}{17}\text{ (nhận) } \end{aligned}\right.$
+
+Đổi $\dfrac{45}{17}$ giờ $=\dfrac{45}{17}\cdot 60\approx 159$ (phút).
+
+Vậy hai cây nến đã cháy khoảng $159$ phút trước khi bị thổi tắt.
+}
+\end{bt}
+
+\dangbt{Hình học phẳng: đường tròn}
+%%----------Bài 7----------%%
+\begin{bt}
+(3,0 điểm) Cho tam giác $ABC$ nhọn ($AB>AC$). Vẽ đường tròn tâm $O$ đường kính $AB$ cắt các cạnh $BC$, $AC$ lần lượt tại $D$, $E$. Gọi $H$ là giao điểm của $AD$ và $BE$.
+
+\begin{enumerate}[a)]
+\item Chứng minh tứ giác $CEHD$ nội tiếp. (1,0 điểm)
+\item Từ $C$ vẽ đường thẳng song song với $AD$ cắt đường thẳng $BE$ tại $M$, từ $C$ vẽ đường thẳng song song với $BE$ cắt đường thẳng $AD$ tại $N$. Chứng minh $\triangle HNC\backsim \triangle BCA$ và $OC\perp MN$. (1,0 điểm)
+\item Đường thẳng $CH$ cắt $AB$ tại $F$. Tính diện tích tam giác $ABC$ khi $FA=6$ cm, $FB=15$ cm, $FH=5$ cm. (1,0 điểm)
+\end{enumerate}
+\loigiai{
+\begin{center}
+\includegraphics[width=5.4cm]{images/vao10-tphcm-de29-h4.png}
+\end{center}
+
+\begin{enumerate}[a)]
+\item Ta có $\widehat{ADB}=\widehat{AEB}=90^{\circ}$ (hai góc nội tiếp chắn nửa đường tròn đường kính $AB$).
+
+Suy ra $AD\perp BC$ và $BE\perp AC$.
+
+Gọi $I$ là trung điểm của $CH$.
+
+Xét $\triangle CEH$ vuông tại $E$ (vì $BE\perp AC$) có:
+
+$I$ là trung điểm của $CH$ (cách vẽ)
+
+Suy ra $EI$ là đường trung tuyến ứng với cạnh huyền $CH$.
+
+Suy ra $IE=IC=IH\ (1)$.
+
+Xét $\triangle CDH$ vuông tại $D$ (vì $AD\perp BC$) có:
+
+$I$ là trung điểm của $CH$ (cách vẽ)
+
+Suy ra $DI$ là đường trung tuyến ứng với cạnh huyền $CH$.
+
+Suy ra $ID=IC=IH\ (2)$.
+
+Từ $(1)$ và $(2)$ suy ra $IC=IE=IH=ID$.
+
+Vậy tứ giác $CEHD$ nội tiếp đường tròn tâm $I$, đường kính $CH$.
+\item \textit{Chứng minh} $\triangle HNC\backsim \triangle BCA$
+
+Xét $\triangle ABC$, ta có:
+
+\[ \left\{\begin{aligned} &AD\text{ là đường cao ( }AD\perp BC) \\ &BE\text{ là đường cao ( }BE\perp AC) \\ &AD\text{ cắt }BE\text{ tại }H\text{ (giả thiết) } \end{aligned}\right. \]
+
+Suy ra $H$ là trực tâm của $\triangle ABC$.
+
+Suy ra $CH\perp AB$.
+
+Vì $\triangle ABC$ nhọn nên $H$ nằm giữa $A$ và $D$.
+
+Ta có:
+
+\[ \left\{\begin{aligned} &CN\parallel BE\text{ (cách vẽ) } \\ &BE\perp AC(\widehat{AEB}=90^{\circ}) \end{aligned}\right. \]
+
+Suy ra $CN\perp AC$.
+
+Vì $\triangle ACN$ vuông tại $C$ có $CD$ là đường cao nên $D$ nằm giữa $A$ và $N$.
+
+Suy ra $\widehat{HNC}=\widehat{ANC}$ và $\widehat{NHC}=\widehat{DHC}$.
+
+Ta có $\widehat{ANC}=\widehat{ACD}$ (cùng phụ với $\widehat{CAD}$).
+
+Suy ra $\widehat{HNC}=\widehat{BCA}$.
+
+Ta có:
+
+\[ \left\{\begin{aligned} &\widehat{DHC}+\widehat{HCB}=90^{\circ}\ (\triangle CDH\text{ vuông tại }D) \\ &\widehat{ABC}+\widehat{HCB}=90^{\circ}\ (CH\perp AB) \end{aligned}\right. \]
+
+Suy ra $\widehat{DHC}=\widehat{ABC}$.
+
+Suy ra $\widehat{NHC}=\widehat{ABC}$.
+
+Xét $\triangle HNC$ và $\triangle BCA$, ta có:
+
+\[ \left\{\begin{aligned} &\widehat{HNC}=\widehat{BCA}\text{ (cmt) } \\ &\widehat{NHC}=\widehat{CBA}\text{ (cmt) } \end{aligned}\right. \]
+
+Suy ra $\triangle HNC\backsim \triangle BCA$ (g.g).
+
+\textit{Chứng minh} $OC\perp MN$
+
+Xét tứ giác $HMCN$, ta có:
+
+\[ \left\{\begin{aligned} &CM\parallel HN(CM\parallel AD) \\ &CN\parallel HM(CN\parallel BE) \end{aligned}\right. \]
+
+Suy ra $HMCN$ là hình bình hành (tứ giác có các cạnh đối song song).
+
+Suy ra $MN$ đi qua trung điểm $I$ của $HC$.
+
+Vì $\triangle HNC\backsim \triangle BCA$ (cmt) nên $\dfrac{HN}{BC}=\dfrac{HC}{BA}$ (tỉ số đồng dạng).
+
+Mà $HC=2HI$ và $BA=2BO$
+
+Suy ra $\dfrac{HN}{BC}=\dfrac{2HI}{2BO}=\dfrac{HI}{BO}$.
+
+Xét $\triangle HNI$ và $\triangle BCO$, ta có:
+
+\[ \left\{\begin{aligned} &\dfrac{HN}{BC}=\dfrac{HI}{BO}\text{ (cmt) } \\ &\widehat{NHI}=\widehat{CBO}(\widehat{NHC}=\widehat{ABC}) \end{aligned}\right. \]
+
+Suy ra $\triangle HNI\backsim \triangle BCO$ (c.g.c).
+
+Suy ra $\widehat{HNI}=\widehat{BCO}$ (hai góc tương ứng).
+
+Mà $\widehat{HNM}=\widehat{CMN}$ (hai góc so le trong, $CM\parallel HN$)
+
+Suy ra $\widehat{CMN}=\widehat{BCO}$.
+
+Ta có:
+
+\[ \left\{\begin{aligned} &CM\parallel AD\text{ (cách vẽ) } \\ &AD\perp BC(\widehat{ADB}=90^{\circ}) \end{aligned}\right. \]
+
+Suy ra $CM\perp BC$.
+
+Vì $HD\parallel CM$ và $D$ nằm giữa $B$ và $C$ nên $H$ nằm giữa $B$ và $M$.
+
+Suy ra $M$ và $H$ nằm cùng phía đối với $BC$.
+
+Mà $H$ và $O$ nằm cùng phía đối với $BC$ ($H$ nằm trong $\triangle ABC$, $O$ thuộc cạnh $AB$)
+
+Suy ra $M$ và $O$ nằm cùng phía đối với $BC$.
+
+Mà $\widehat{BCO}<90^{\circ}=\widehat{BCM}$
+
+Suy ra tia $CO$ nằm giữa hai tia $CB$ và $CM$.
+
+Suy ra $\widehat{BCO}+\widehat{MCO}=\widehat{BCM}=90^{\circ}$.
+
+Suy ra $\widehat{CMN}+\widehat{MCO}=90^{\circ}$.
+
+Mà $N$ và $O$ nằm cùng phía đối với $CM$ (vì $AD\parallel CM$, $N\in AD$, $O\in AB$, $B$ và $D$ nằm cùng phía đối với $CM$)
+
+Suy ra tia $MN$ cắt tia $CO$ tại điểm $T$.
+
+Xét $\triangle MTC$, ta có:
+
+\[ \begin{aligned} \widehat{MTC}&=180^{\circ}-\left(\widehat{TMC}+\widehat{MCT}\right)\ \text{(tổng ba góc của một tam giác)} \\ \widehat{MTC}&=180^{\circ}-90^{\circ}=90^{\circ}. \end{aligned} \]
+
+Vậy $OC\perp MN$.
+\item Vì $CH\perp AB$ (theo câu b) nên $CF\perp AB$ tại $F$.
+
+Ta có $\widehat{BAD}=\widehat{BCF}$ (cùng phụ với $\widehat{ABC}$).
+
+Suy ra $\widehat{FAH}=\widehat{FCB}$.
+
+Xét $\triangle AFH$ và $\triangle CFB$, ta có:
+
+\[ \left\{\begin{aligned} &\widehat{AFH}=\widehat{CFB}=90^{\circ}\ (CF\perp AB) \\ &\widehat{FAH}=\widehat{FCB}\text{ (cmt) } \end{aligned}\right. \]
+
+Suy ra $\triangle AFH\backsim \triangle CFB$ (g.g).
+
+Suy ra $\dfrac{FA}{FC}=\dfrac{FH}{FB}$ (tỉ số đồng dạng).
+
+Suy ra $FC=\dfrac{FA\cdot FB}{FH}=\dfrac{6\cdot 15}{5}=18$ (cm).
+
+Vì $\triangle ABC$ nhọn nên $F$ nằm giữa $A$ và $B$.
+
+Suy ra $AB=FA+FB=6+15=21$ (cm).
+
+Ta có $S_{ABC}=\dfrac{1}{2}\cdot AB\cdot CF=\dfrac{1}{2}\cdot 21\cdot 18=189$ ($\mathrm{cm}^2$).
+
+Vậy diện tích $\triangle ABC$ là $189\ \mathrm{cm}^2$.
+\end{enumerate}
+}
+\end{bt}

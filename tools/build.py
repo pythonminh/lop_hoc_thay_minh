@@ -13,8 +13,8 @@ BANK = "ngan-hang"
 FIG = "fig"
 MAX_SVG = 300_000
 IMG_RE = re.compile(r"\.(png|jpe?g|svg|webp|gif)$", re.I)
-TERM_RE = re.compile(r"^(?:(GK|HK)\s*([12])|(THPT)(?:\s*QG)?)$", re.I)
-TERMS = {"GK1": "Giữa học kì I", "HK1": "Cuối học kì I", "GK2": "Giữa học kì II", "HK2": "Cuối học kì II", "THPT": "Ôn thi THPT QG"}
+TERM_RE = re.compile(r"^(?:(GK|HK)\s*([12])|(THPT)(?:\s*QG)?|(VAO)\s*10)$", re.I)
+TERMS = {"GK1": "Giữa học kì I", "HK1": "Cuối học kì I", "GK2": "Giữa học kì II", "HK2": "Cuối học kì II", "THPT": "Ôn thi THPT QG", "VAO10": "Ôn thi vào lớp 10"}
 TIKZ_RE = re.compile(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", re.S)
 
 PREAMBLE = r"""\documentclass[border=2pt]{standalone}
@@ -83,7 +83,7 @@ def describe(path, text):
     entry = {"id": IDMAP.get(path) or fnv(path), "path": path, "subject": subject, "grade": grade}
     if group: entry["group"] = group
     if t:
-        term = "THPT" if t.group(3) else (t.group(1) + t.group(2)).upper()
+        term = "THPT" if t.group(3) else "VAO10" if t.group(4) else (t.group(1) + t.group(2)).upper()
         rest = parts[4:-1] + ([] if re.fullmatch(r"de\d*", name, re.I) and len(parts) > 5 else [name])
         label = " · ".join(rest)
         label = re.sub(r"^de\s*(\d+)$", r"Đề \1", label, flags=re.I)

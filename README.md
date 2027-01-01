@@ -34,7 +34,7 @@ Bố cục ngân hàng đề: `ngan-hang/<Môn>/<Lớp>/<Loại>/…`, trong đ�
 | Loại | Bên trong |
 |---|---|
 | `Bài tập/` | `<Chương hoặc Chuyên đề>/<Bài>/` chứa `de.tex` (bài tập), `lt.tex` (lý thuyết), `pp.tex` (phương pháp), `dang-*.tex` (theo dạng), ảnh trong `images/` |
-| `Đề thi/` | `<GK1\|HK1\|GK2\|HK2\|THPT>/<tên đề>/de.tex` |
+| `Đề thi/` | `<GK1\|HK1\|GK2\|HK2\|VAO10\|THPT>/<tên đề>/de.tex` |
 | `Kế hoạch/` | `Kế hoạch giáo dục`, `Kế hoạch dạy học` (chỉ ADMIN xem) |
 
 `data/id-map.json`: giữ mã cũ của từng tệp (mã `#/f/<mã>` ban đầu được tính từ đường dẫn trước khi có tầng `<Loại>`), để link đã gửi học sinh vẫn mở được. Tệp mới thì mã tự tính từ đường dẫn.

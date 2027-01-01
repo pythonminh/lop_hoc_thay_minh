@@ -4,8 +4,8 @@
   const REPO = "pythonminh/lop_hoc_thay_minh", BRANCH = "main";
   const UNLOCK_KEY = "lhm-zalo-unlock-v1";
   const UNLOCK_HASH = "9201789ec050e1a0a1368677ce34bbae75e2beb6dc83bce6184505a3a7cca6e6";
-  const TERMS = ["GK1", "HK1", "GK2", "HK2", "THPT"];
-  const TERM_NAME = { GK1: "Giữa học kì I", HK1: "Cuối học kì I", GK2: "Giữa học kì II", HK2: "Cuối học kì II", THPT: "Ôn thi THPT QG" };
+  const TERMS = ["GK1", "HK1", "GK2", "HK2", "VAO10", "THPT"];
+  const TERM_NAME = { GK1: "Giữa học kì I", HK1: "Cuối học kì I", GK2: "Giữa học kì II", HK2: "Cuối học kì II", THPT: "Ôn thi THPT QG", VAO10: "Ôn thi vào lớp 10" };
   const TYPE_NAME = { TN: "Trắc nghiệm", DS: "Đúng/Sai", TLN: "Trả lời ngắn", TL: "Tự luận" };
   const LEVEL_NAME = { NB: "Nhận biết", TH: "Thông hiểu", VD: "Vận dụng", VDC: "Vận dụng cao" }, LEVEL_DOTS = { NB: 1, TH: 2, VD: 3, VDC: 4 };
   const KIND_ORDER = { kh: -1, lt: 0, pp: 1, de: 2, dang: 3 };
@@ -45,9 +45,9 @@
     const e0 = path; const grp = parts.length > 5 && parts[3] === "Nhóm" ? parts[4] : "";
     if (parts.length > 4 && ["Bài tập", "Đề thi", "Kế hoạch", "Nhóm"].includes(parts[3])) parts.splice(3, 1); // bỏ tầng Loại
     const e = { id: fnv(e0), path, subject: parts[1], grade: parts[2], counts: {}, live: true, ...(grp ? { group: grp } : {}) };
-    const t = parts.length > 4 && /^(?:(GK|HK)\s*([12])|(THPT)(?:\s*QG)?)$/i.exec(parts[3].trim());
+    const t = parts.length > 4 && /^(?:(GK|HK)\s*([12])|(THPT)(?:\s*QG)?|(VAO)\s*10)$/i.exec(parts[3].trim());
     if (t) {
-      const term = t[3] ? "THPT" : (t[1] + t[2]).toUpperCase(); const rest = parts.slice(4, -1);
+      const term = t[3] ? "THPT" : t[4] ? "VAO10" : (t[1] + t[2]).toUpperCase(); const rest = parts.slice(4, -1);
       if (!/^de\d*$/i.test(name) || !rest.length) rest.push(name.replace(/^de\s*(\d+)$/i, "Đề $1").replace(/^de$/i, "Đề"));
       return Object.assign(e, { kind: "exam", term, chapter: "Đề ôn thi", lesson: TERM_NAME[term], title: rest.join(" · ") || "Đề" });
     }
@@ -569,7 +569,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=78"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=79"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -1541,7 +1541,7 @@
   }
 
   /* Trang đề: chọn Môn → Lớp → Kì; trong mỗi kì chia theo loại đề. Gõ ô tìm thì tìm trong mọi môn, lớp. */
-  const TERM_FULL = { GK1: "Giữa học kì I", HK1: "Cuối học kì I", GK2: "Giữa học kì II", HK2: "Cuối học kì II", THPT: "Ôn thi tốt nghiệp THPT" };
+  const TERM_FULL = { GK1: "Giữa học kì I", HK1: "Cuối học kì I", GK2: "Giữa học kì II", HK2: "Cuối học kì II", THPT: "Ôn thi tốt nghiệp THPT", VAO10: "Ôn thi vào lớp 10" };
   // trường, sở ra đề: lấy từ ngoặc hoặc sau dấu gạch trong tên đề, vd "(THPT Tân Bình)", "(Sở Hà Tĩnh)"
   const srcOf = f => f.term === "THPT" ? "" : (f.title.match(/[(–-]\s*((?:THPT|THCS|Trường|Cao đẳng|Sở|Phòng)\s[^()–]+)/) || [])[1]?.trim() || "";
   const SRC_TYPE = "Bộ đề của các trường, sở GD&ĐT";
@@ -1595,17 +1595,17 @@
     const section = t => {
       const list = cur.filter(f => f.term === t); if (!list.length) return "";
       const by = new Map(); for (const f of list) { const y = examInfo(f).type; if (!by.has(y)) by.set(y, []); by.get(y).push(f); }
-      return `<section class="deSec t-${t}"><h2><span>${t === "THPT" ? "TN" : t}</span>${TERM_FULL[t]}<small>${list.length} đề</small></h2>${[...by.keys()].sort(coll.compare).map(y =>
+      return `<section class="deSec t-${t}"><h2><span>${t === "THPT" ? "TN" : t === "VAO10" ? "10" : t}</span>${TERM_FULL[t]}<small>${list.length} đề</small></h2>${[...by.keys()].sort(coll.compare).map(y =>
         `<div class="deType"><h3>${esc(y)} <small>${by.get(y).length} đề</small></h3><div class="deList">${by.get(y).sort((a, b) => coll.compare(srcOf(a), srcOf(b)) || (examInfo(a).no ? 0 : 1) - (examInfo(b).no ? 0 : 1) || coll.compare(examInfo(a).note, examInfo(b).note) * (t === "THPT" ? 0 : 1) || examInfo(a).no - examInfo(b).no || coll.compare(a.title, b.title)).map(f => examRow(f)).join("")}</div></div>`).join("")}</section>`;
     };
-    const none = qg ? [] : TERMS.filter(t => t !== "THPT" && !num(s, g, t)).map(t => TERM_FULL[t].toLowerCase());
+    const none = qg ? [] : TERMS.filter(t => t !== "THPT" && t !== "VAO10" && !num(s, g, t)).map(t => TERM_FULL[t].toLowerCase());
     view().innerHTML = `<h1 class="pageT">📝 Đề ôn thi – kiểm tra${isAdmin() ? ` <a class="btn sm primary" style="vertical-align:middle" href="${hashWith("#/admin", { them: 1, s: qg ? (ex.find(f => mon(f) === s) || {}).subject : s, g: qg ? "Lớp 12" : g, k: qg ? "THPT" : k })}" title="Gửi tệp Word, .tex, PDF hoặc ảnh, AI chuẩn hóa thành đề">＋ Thêm đề từ Word, ảnh</a>` : ""}</h1>
       <p class="muted">Chọn môn, lớp, kì rồi mở đề. Trong đề, bấm <b>Làm bài có tính giờ</b> hoặc luyện từng câu.</p>
       <input class="search" type="search" id="deSearch" placeholder="Tìm trong tất cả ${ex.length} đề (tên, trường, lớp, số đề…)" aria-label="Tìm đề" value="${esc(q0)}">
       <div id="deMain"><div class="dePick">
         <div><b>Môn</b><nav class="seg" aria-label="Môn">${ss.map(x => btn({ s: x, ...(x.startsWith("THPTQG ") ? {} : { g: g || old.g || "", k }) }, x === s, esc(x), num(x))).join("")}</nav></div>
         ${qg ? "" : `<div><b>Lớp</b><nav class="seg" aria-label="Lớp">${gs.map(x => btn({ s, g: x, k }, x === g, esc(x), num(s, x))).join("")}</nav></div>
-        <div><b>Kì</b><nav class="seg" aria-label="Kì">${btn({ s, g }, !k, "Tất cả", num(s, g))}${TERMS.filter(t => t !== "THPT").map(t => btn({ s, g, k: t }, k === t, TERM_FULL[t], num(s, g, t))).join("")}</nav></div>`}
+        <div><b>Kì</b><nav class="seg" aria-label="Kì">${btn({ s, g }, !k, "Tất cả", num(s, g))}${TERMS.filter(t => t !== "THPT" && (t !== "VAO10" || num(s, g, t))).map(t => btn({ s, g, k: t }, k === t, TERM_FULL[t], num(s, g, t))).join("")}</nav></div>`}
         ${qg ? "" : `<div><b>Trường, sở</b>${srcs.length ? `<nav class="seg" aria-label="Trường, sở">${btn({ s, g, k }, !src, "Tất cả", all.length)}${btn({ s, g, k, src: "*" }, src === "*", "Đề của trường, sở", all.filter(srcOf).length)}${srcs.map(x => btn({ s, g, k, src: x }, src === x, esc(x), all.filter(f => srcOf(f) === x).length)).join("")}</nav>` : '<span class="muted sm">Chưa có đề của trường, sở trong mục này.</span>'}</div>`}
         ${student() ? `<div><b>Của em</b><nav class="seg" aria-label="Tiến trình">${btn({ s, g, k, ...S1 }, !st, "Tất cả", cur0.length)}${Object.keys(ST).map(x => btn({ s, g, k, ...S1, st: x }, st === x, ST[x], cur0.filter(f => isSt(f, x)).length)).join("")}</nav></div>` : ""}
       </div>
