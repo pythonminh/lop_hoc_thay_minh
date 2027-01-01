@@ -62,6 +62,55 @@ Gia tốc $a=\dfrac{|q|E}m$ (bỏ qua trọng lực). Điện tích chuyển đ�
 $v=\sqrt{\dfrac{2|e|U}m}=4\cdot10^6$ m/s.
 \begin{center}
 \begin{tikzpicture}[scale=1, font=\small, line cap=round, line join=round, thick]
+    % Bản cực trái (Cathode, âm)
+    \draw[blue!80!black] (-2,-1.8) -- (-2,1.8);
+    \node[blue!80!black] at (-2,2.1) {$-$};
+    \node[blue!80!black] at (-2,-2.1) {Cathode};
+    
+    % Bản cực phải (Anode, dương)
+    \draw[blue!80!black] (2,-1.8) -- (2,1.8);
+    \node[blue!80!black] at (2,2.1) {$+$};
+    \node[blue!80!black] at (2,-2.1) {Anode};
+    
+    % Dấu điện tích trên bản cực
+    \foreach \y in {-1.2,-0.4,0.4,1.2} {
+        \node[blue!80!black] at (-1.7, \y) {$-$};
+        \node[blue!80!black] at (1.7, \y) {$+$};
+    }
+    
+    % Đường sức điện trường (hướng từ + sang -, tức là từ phải sang trái)
+    \foreach \y in {-1, 0, 1} {
+        \draw[-Stealth, cyan!60!black, dashed] (1.5,\y) -- (-1.5,\y);
+    }
+    \node[cyan!60!black] at (0,1.3) {$\vec{E}$};
+    
+    % Hạt electron chuyển động
+    \node[circle,fill=red!85!black,inner sep=1.8pt] (e) at (-1,0) {};
+    \node[above=3pt, red!85!black] at (e) {$-|e|, m$};
+    
+    % Véctơ vận tốc
+    \draw[-Stealth, red!85!black, very thick] (e) -- (0.8,0) node[above right] {$\vec{v}$};
+    
+    % Mạch nguồn hiệu điện thế U ở dưới
+    \draw (-2,-1.8) -- (-2,-2.5) -- (-0.6,-2.5);
+    \draw (2,-1.8) -- (2,-2.5) -- (0.6,-2.5);
+    
+    % Ký hiệu nguồn điện
+    \draw[very thick] (-0.6,-2.2) -- (-0.6,-2.8);
+    \draw (-0.3,-2.35) -- (-0.3,-2.65);
+    \draw[very thick] (0.3,-2.35) -- (0.3,-2.65);
+    \draw (0.6,-2.2) -- (0.6,-2.8);
+    \node at (-0.6,-3.0) {$-$};
+    \node at (0.6,-3.0) {$+$};
+    \node at (0,-2.5) [above] {$U$};
+    
+    % Tiêu đề mô hình
+    \node[align=center] at (0,2.6) {Gia tốc electron qua hiệu điện thế $U$};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=1, font=\small, line cap=round, line join=round, thick]
     % Bản âm (trái)
     \draw[line width=1.5pt, blue!50!black] (0,-1.5) -- (0,1.5);
     \node[left] at (0,0) {$-$};
