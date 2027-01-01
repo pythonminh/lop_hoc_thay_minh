@@ -43,7 +43,13 @@ Xét hiệu $u_{n+1}-u_n$: luôn dương thì dãy tăng, luôn âm thì dãy gi
 
 \textit{Lời giải.}
 
-$u_{n+1}-u_n=\dfrac1{n+2}-\dfrac1{n+1}\lt 0$ nên dãy số giảm.
+Xét hiệu số giữa hai số hạng liên tiếp $u_{n+1}$ và $u_n$:
+\[u_{n+1}-u_n=\dfrac{1}{(n+1)+1}-\dfrac{1}{n+1}=\dfrac{1}{n+2}-\dfrac{1}{n+1}\]
+Quy đồng mẫu số, ta được:
+\[u_{n+1}-u_n=\dfrac{(n+1)-(n+2)}{(n+1)(n+2)}=\dfrac{-1}{(n+1)(n+2)}\]
+Vì với mọi số nguyên dương $n \ge 1$, ta luôn có $(n+1)(n+2) > 0$, nên:
+\[u_{n+1}-u_n = \dfrac{-1}{(n+1)(n+2)} < 0 \iff u_{n+1} < u_n\]
+Vậy dãy số $(u_n)$ là dãy số giảm.
 \end{vidumau}
 
 \subsubsection{Dạng 3. Xét tính bị chặn của dãy số}
