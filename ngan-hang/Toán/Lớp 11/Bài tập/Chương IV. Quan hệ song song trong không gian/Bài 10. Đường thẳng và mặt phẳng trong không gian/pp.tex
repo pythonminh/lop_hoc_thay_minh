@@ -19,6 +19,28 @@ Nhớ các cách xác định một mặt phẳng: ba điểm không thẳng hà
 \textit{Lời giải.}
 
 $6$ mặt bên và $1$ mặt đáy, tất cả $7$ mặt.
+\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"A":[4,0,0],"B":[2,3.464,0],"C":[-2,3.464,0],"D":[-4,0,0],"E":[-2,-3.464,0],"F":[2,-3.464,0],"S":[0,0,5]},"mat":[["A","B","C","D","E","F"],["S","A","B"],["S","B","C"],["S","C","D"],["S","D","E"],["S","E","F"],["S","F","A"]]} @54,23
+\coordinate (A) at (0.372,0.565);
+\coordinate (B) at (3.622,0);
+\coordinate (C) at (6.5,0.817);
+\coordinate (D) at (6.128,2.199);
+\coordinate (E) at (2.878,2.765);
+\coordinate (F) at (0,1.948);
+\coordinate (S) at (3.25,5.476);
+\draw[dashed,gray] (D)--(E) (E)--(F) (S)--(E);
+\draw (A)--(B) (B)--(C) (C)--(D) (F)--(A) (A)--(S) (S)--(B) (S)--(C) (S)--(D) (S)--(F);
+\foreach \P in {A,B,C,D,E,F,S} \fill (\P) circle (1.5pt);
+\node[below left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above left] at (E) {$E$};
+\node[left] at (F) {$F$};
+\node[above] at (S) {$S$};
+\end{tikzpicture}
+\end{center}
 \end{vidumau}
 
 \subsubsection{Dạng 2. Tìm giao tuyến của hai mặt phẳng}
