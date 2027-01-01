@@ -1537,7 +1537,25 @@ Vêbe là đơn vị của từ thông $\Phi=BS$. Diện tích khung dây là $S
 \begin{bt}
 \dangbt{Tính suất điện động cảm ứng và dòng điện cảm ứng}
 	Một vòng dây dẫn phẳng có diện tích $S=160\ cm^{2}$được đặt vuông góc với cảm ứng từ trong một từ trường đồng nhất nhưng có độ lớn tăng đều với tốc độ $0{,}02\text{ T/s.}$ Biết tổng điện trở của mạch là $\text{5{,}0 }\Omega\text{.}$ Cường độ của dòng điện cảm ứng trong vòng dây là bao nhiêu $\mu\text{A?}$
-\begin{center}\includegraphics[width=5.3cm]{images/cd5-23.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1, >=Stealth, thick]
+	    % Vòng dây dẫn phẳng (hình elip)
+	    \draw[teal!50!black, thick] (0,0) ellipse (3.5cm and 1cm);
+	
+	    % Các đường sức từ hướng lên
+	    \foreach \x in {-2.2, -1.1, 0, 1.1, 2.2} {
+	        % Phần dưới vòng dây
+	        \draw[orange, thick] (\x, -2.5) -- (\x, -0.65);
+	        % Đoạn đứt nét đi qua bên trong/sau vòng dây
+	        \draw[orange, thick, densely dotted] (\x, -0.65) -- (\x, 0.45);
+	        % Phần trên vòng dây hướng lên kèm mũi tên
+	        \draw[orange, thick, ->] (\x, 0.45) -- (\x, 2.2);
+	    }
+	
+	    % Nhãn vectơ cảm ứng từ B
+	    \node[above] at (0, 2.2) {$\vec{B}$};
+	\end{tikzpicture}
+	\end{center}
 
 	\shortans{64}
 	\loigiai{
