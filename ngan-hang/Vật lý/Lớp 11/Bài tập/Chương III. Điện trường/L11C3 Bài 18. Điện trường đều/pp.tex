@@ -60,6 +60,37 @@ Gia tốc $a=\dfrac{|q|E}m$ (bỏ qua trọng lực). Điện tích chuyển đ�
 \textit{Lời giải.}
 
 $v=\sqrt{\dfrac{2|e|U}m}=4\cdot10^6$ m/s.
+\begin{center}
+\begin{tikzpicture}[scale=1, font=\small, line cap=round, line join=round, thick]
+    % Bản âm (trái)
+    \draw[line width=1.5pt, blue!50!black] (0,-1.5) -- (0,1.5);
+    \node[left] at (0,0) {$-$};
+    \node[above] at (0,1.5) {Ban am};
+    
+    % Bản dương (phải)
+    \draw[line width=1.5pt, blue!50!black] (4,-1.5) -- (4,1.5);
+    \node[right] at (4,0) {$+$};
+    \node[above] at (4,1.5) {Ban duong};
+    
+    % Hiệu điện thế U nối hai bản
+    \draw (0,-1.5) -- (0,-1.9) -- (1.7,-1.9);
+    \draw (2.3,-1.9) -- (4,-1.9) -- (4,-1.5);
+    \node[below] at (2,-1.9) {$U$};
+    
+    % Điện trường E (hướng từ bản dương sang bản âm: phải sang trái)
+    \foreach \y in {-0.8, 0, 0.8} {
+        \draw[->, >=latex, blue!70!black] (3.2, \y) -- (0.8, \y);
+    }
+    \node[above, blue!70!black] at (2, 0.8) {$\vec{E}$};
+    
+    % Electron tại bản âm
+    \shade[ball color=blue!60!cyan] (0.4, 0) circle (3pt);
+    \node[above, blue!80!black] at (0.4, 0.3) {$e^-$};
+    
+    % Véc-tơ vận tốc v hướng sang phải
+    \draw[->, >=latex, red!85!black, very thick] (0.4, 0) -- (2.3, 0) node[above, pos=0.6] {$\vec{v}$};
+\end{tikzpicture}
+\end{center}
 \end{vidumau}
 
 \subsubsection{Dạng 3. Chuyển động của điện tích vuông góc với đường sức}
