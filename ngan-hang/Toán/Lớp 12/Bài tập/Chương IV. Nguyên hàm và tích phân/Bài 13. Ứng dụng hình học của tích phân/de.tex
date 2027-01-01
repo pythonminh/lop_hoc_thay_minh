@@ -323,6 +323,34 @@ Trên $[0;1]$ có $x\ge x^2\ge0$. $V=\pi\int_0^1\left(x^2-x^4\right)dx=\pi\left(
 \begin{ex}
 % Mức: TH
 Một cánh cửa có mép trên là một phần parabol. Trong hệ trục toạ độ đơn vị mét, cửa là hình phẳng giới hạn bởi đồ thị $y=3-\dfrac{x^2}{3}$, trục hoành và hai đường thẳng $x=-1$, $x=1$. Diện tích cánh cửa bằng
+	\begin{center}
+	\begin{tikzpicture}[scale=1,font=\small,line cap=round,line join=round,thick]
+	  % Axes
+	  \draw[-latex] (-3.5,0) -- (3.5,0) node[right] {$x$};
+	  \draw[-latex] (0,-0.5) -- (0,4) node[above] {$y$};
+	  \node at (0,0) [below left] {$O$};
+	
+	  % Shaded region
+	  \fill[cyan!15] plot[domain=-1:1,smooth,samples=50] (\x,{3 - (\x*\x)/3}) -- (1,0) -- (-1,0) -- cycle;
+	
+	  % Parabola
+	  \draw[domain=-3:3,smooth,samples=100,blue!80!black] plot (\x,{3 - (\x*\x)/3}) node[above right] {$y=3-\dfrac{x^2}{3}$};
+	
+	  % Dashed lines at x = -1 and x = 1
+	  \draw[dashed,thin,gray] (-1,{3 - 1/3}) -- (-1,0);
+	  \draw[dashed,thin,gray] (1,{3 - 1/3}) -- (1,0);
+	
+	  % Labels on axes
+	  \node at (-1,0) [below] {$-1$};
+	  \node at (1,0) [below] {$1$};
+	  \node at (0,3) [left] {$3$};
+	  
+	  % Points
+	  \fill (0,3) circle (1.5pt);
+	  \fill (-1,0) circle (1.5pt);
+	  \fill (1,0) circle (1.5pt);
+	\end{tikzpicture}
+	\end{center}
 \choice
 {$\dfrac{50}{9}\ \mathrm{m^2}$}
 {\True $\dfrac{52}{9}\ \mathrm{m^2}$}
