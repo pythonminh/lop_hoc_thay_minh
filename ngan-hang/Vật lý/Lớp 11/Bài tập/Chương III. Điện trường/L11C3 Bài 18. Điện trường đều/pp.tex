@@ -19,6 +19,35 @@ Giữa hai bản phẳng song song tích điện trái dấu, cường độ đi
 \textit{Lời giải.}
 
 $E=\dfrac{200}{0{,}04}=5\,000$ V/m.
+\begin{center}
+\begin{tikzpicture}[scale=0.9,font=\small,line cap=round,line join=round,thick]
+    % Bản dương (trên)
+    \draw[line width=2.5pt, blue!80!black] (0,1.5) -- (5,1.5);
+    \foreach \x in {0.75, 1.75, 2.75, 3.75, 4.25} {
+        \node[above=2pt, red!85!black] at (\x, 1.5) {$+$};
+    }
+
+    % Bản âm (dưới)
+    \draw[line width=2.5pt, blue!80!black] (0,-1.5) -- (5,-1.5);
+    \foreach \x in {0.75, 1.75, 2.75, 3.75, 4.25} {
+        \node[below=2pt, blue!80!black] at (\x, -1.5) {$-$};
+    }
+
+    % Các đường sức điện
+    \foreach \x in {1, 2, 3, 4} {
+        \draw[->, red!85!black, >=stealth] (\x, 1.3) -- (\x, -1.3);
+    }
+    \node[right, red!85!black] at (2.2, 0) {$\vec{E}$};
+
+    % Khoảng cách d
+    \draw[dashed, thin, gray] (5, 1.5) -- (5.8, 1.5);
+    \draw[dashed, thin, gray] (5, -1.5) -- (5.8, -1.5);
+    \draw[<->, >=stealth, thin] (5.5, 1.5) -- node[right] {$d = 4\text{ cm}$} (5.5, -1.5);
+
+    % Hiệu điện thế
+    \node[left, blue!80!black] at (0, 0) {$U = 200\text{ V}$};
+\end{tikzpicture}
+\end{center}
 \end{vidumau}
 
 \subsubsection{Dạng 2. Chuyển động của điện tích dọc theo đường sức}
