@@ -18,7 +18,43 @@ Cho hình chóp $S.ABCD$. Giao tuyến của hai mặt phẳng $(SAB)$ và $(SBC
 {\True $SB$}
 {$AC$}
 \loigiai{
-\begin{center}\includegraphics[width=0.59\textwidth]{images/t11-q1-image23.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1, thick, every node/.style={font=\small}]
+	    % Define coordinates for the pyramid S.ABCD
+	    \coordinate (A) at (1, 0);
+	    \coordinate (D) at (3.5, -0.5);
+	    \coordinate (C) at (4.5, 2);
+	    \coordinate (B) at (0.5, 2);
+	    \coordinate (S) at (2.5, 5);
+	
+	    % Draw hidden edges with dashed lines
+	    \draw[dashed] (B) -- (C);
+	    \draw[dashed] (A) -- (C);
+	    \draw[dashed] (B) -- (D);
+	
+	    % Draw visible edges with solid lines
+	    \draw (A) -- (D) -- (C);
+	    \draw (A) -- (B);
+	    \draw (S) -- (A);
+	    \draw (S) -- (B);
+	    \draw (S) -- (C);
+	    \draw (S) -- (D);
+	
+	    % Draw vertices dots
+	    \fill (A) circle (1.5pt);
+	    \fill (B) circle (1.5pt);
+	    \fill (C) circle (1.5pt);
+	    \fill (D) circle (1.5pt);
+	    \fill (S) circle (1.5pt);
+	
+	    % Labels for vertices
+	    \node[below left] at (A) {$A$};
+	    \node[left] at (B) {$B$};
+	    \node[right] at (C) {$C$};
+	    \node[below] at (D) {$D$};
+	    \node[above] at (S) {$S$};
+	\end{tikzpicture}
+	\end{center}
 Ta có điểm $S$, $B$ là hai điểm chung của hai mặt phẳng $(SAB)$ và $(SBC)$ nên $SB=(SAB)\cap(SBC)$
 }
 \end{ex}
