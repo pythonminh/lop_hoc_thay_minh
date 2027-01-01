@@ -1,0 +1,469 @@
+% Môn: Vật lý
+% Lớp: 11
+% Chương: Chương III. Điện trường
+% Bài: L11C3 Bài 17. Khái niệm điện trường
+% Số câu: 30
+% Nguồn: AI soạn mới, chờ Thầy duyệt
+
+\section{Luyện tập mở rộng}
+
+\begin{ex}
+\dangbt{Điện trường tổng hợp của nhiều điện tích}
+% ID: L11C3B17-MR001-TN
+% Mức: VD
+Hai điện tích điểm $+4{,}0\cdot10^{-9}\ \mathrm{C}$ và $-4{,}0\cdot10^{-9}\ \mathrm{C}$ đặt tại hai đỉnh $B$, $C$ của tam giác đều $ABC$ cạnh $6{,}0\ \mathrm{cm}$ trong chân không. Lấy $k=9\cdot10^9\ \mathrm{N\cdot m^2/C^2}$. Cường độ điện trường tổng hợp tại $A$ có độ lớn
+\choice
+{$1{,}7\cdot10^4\ \mathrm{V/m}$.}
+{\True $1{,}0\cdot10^4\ \mathrm{V/m}$.}
+{$2{,}0\cdot10^4\ \mathrm{V/m}$.}
+{$0$.}
+\loigiai{
+$E_B=E_C=9\cdot10^9\cdot\dfrac{4{,}0\cdot10^{-9}}{0{,}060^2}$ $=1{,}0\cdot10^4\ \mathrm{V/m}$. Một vectơ hướng ra xa $B$, một vectơ hướng về $C$ nên hợp nhau góc $120^\circ$, do đó $E=E_B=1{,}0\cdot10^4\ \mathrm{V/m}$, song song với $BC$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Điện trường tổng hợp của nhiều điện tích}
+% ID: L11C3B17-MR002-TN
+% Mức: TH
+Bốn điện tích điểm bằng nhau $+q$ đặt ở bốn đỉnh một hình vuông. Cường độ điện trường tổng hợp tại tâm hình vuông
+\choice
+{hướng về một đỉnh của hình vuông.}
+{vuông góc với mặt phẳng hình vuông.}
+{gấp bốn lần cường độ điện trường do một điện tích gây ra.}
+{\True bằng không.}
+\loigiai{
+Các điện tích ở hai đỉnh đối diện gây ra tại tâm hai điện trường cùng độ lớn, ngược chiều.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Điện trường tổng hợp của nhiều điện tích}
+% ID: L11C3B17-MR003-TN
+% Mức: VD
+Ba điện tích điểm bằng nhau $+q$ đặt tại ba đỉnh $A$, $B$, $C$ của hình vuông $ABCD$ cạnh $a$ trong chân không như hình dưới. Cường độ điện trường tại tâm $O$ của hình vuông có độ lớn
+\begin{center}
+\begin{tikzpicture}[>=stealth,x=1cm,y=1cm]
+\draw (0,0) node[below left] {$A$}--(2.4,0) node[below right] {$B$}--(2.4,2.4) node[above right] {$C$}--(0,2.4) node[above left] {$D$}--cycle;
+\draw[dashed] (0,0)--(2.4,2.4) (2.4,0)--(0,2.4);
+\node[right] at (1.3,1.2) {$O$};
+\draw[fill=red] (0,0) circle (2.5pt) (2.4,0) circle (2.5pt) (2.4,2.4) circle (2.5pt);
+\end{tikzpicture}
+\end{center}
+\choice
+{\True $\dfrac{2kq}{a^2}$.}
+{$\dfrac{kq}{a^2}$.}
+{$\dfrac{6kq}{a^2}$.}
+{$\dfrac{4kq}{a^2}$.}
+\loigiai{
+Điện trường do hai điện tích ở $A$ và $C$ triệt tiêu nhau. Chỉ còn điện tích ở $B$ với $OB=\dfrac{a}{\sqrt2}$: \[E=\dfrac{kq}{OB^2}=\dfrac{2kq}{a^2}.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Điện trường tổng hợp của nhiều điện tích}
+% ID: L11C3B17-MR004-TN
+% Mức: VDC
+Hai điện tích điểm bằng nhau $+q$ đặt tại $A$ và $B$ cách nhau $12\ \mathrm{cm}$ trong chân không. Điểm $M$ nằm trên đường trung trực của $AB$. Cường độ điện trường tại $M$ lớn nhất khi $M$ cách đoạn $AB$ một khoảng xấp xỉ
+\choice
+{$6{,}0\ \mathrm{cm}$.}
+{$3{,}0\ \mathrm{cm}$.}
+{\True $4{,}2\ \mathrm{cm}$.}
+{$8{,}5\ \mathrm{cm}$.}
+\loigiai{
+Đặt $AH=a=6\ \mathrm{cm}$, $MH=h$: $E=\dfrac{2kqh}{(a^2+h^2)^{3/2}}$. Theo bất đẳng thức Cauchy cho ba số $\dfrac{a^2}{2},\dfrac{a^2}{2},h^2$, $E$ lớn nhất khi $h^2=\dfrac{a^2}{2}$. \[h=\dfrac{6}{\sqrt2}\approx4{,}2\ \mathrm{cm}.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Cường độ điện trường do một điện tích điểm gây ra}
+% ID: L11C3B17-MR005-TN
+% Mức: VD
+Điện tích điểm $Q$ đặt trong chân không gây ra tại điểm cách nó $r$ điện trường có cường độ $E$. Nếu đặt $Q$ trong điện môi lỏng có hằng số điện môi $4$ thì tại điểm cách nó $\dfrac r2$, cường độ điện trường là
+\choice
+{$4E$.}
+{$\dfrac E4$.}
+{\True $E$.}
+{$\dfrac E2$.}
+\loigiai{
+\[E'=\dfrac{k|Q|}{4(r/2)^2}=\dfrac{k|Q|}{r^2}=E.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Cường độ điện trường do một điện tích điểm gây ra}
+% ID: L11C3B17-MR006-TN
+% Mức: VD
+Hai điểm $A$, $B$ nằm trên cùng một đường sức của điện trường do điện tích điểm $O$ gây ra, $AB=10\ \mathrm{cm}$. Cường độ điện trường tại $A$ và $B$ là $100\ \mathrm{V/m}$ và $25\ \mathrm{V/m}$. Khoảng cách $OA$ là
+\choice
+{\True $10\ \mathrm{cm}$.}
+{$20\ \mathrm{cm}$.}
+{$5{,}0\ \mathrm{cm}$.}
+{$3{,}3\ \mathrm{cm}$.}
+\loigiai{
+$\dfrac{OB}{OA}=\sqrt{\dfrac{100}{25}}=2$ và $OB-OA=10\ \mathrm{cm}$ nên $OA=10\ \mathrm{cm}$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Cường độ điện trường do một điện tích điểm gây ra}
+% ID: L11C3B17-MR007-TN
+% Mức: TH
+Tập hợp các điểm trong chân không có cường độ điện trường do một điện tích điểm $Q$ gây ra bằng nhau về độ lớn là
+\choice
+{một mặt phẳng đi qua $Q$.}
+{một đường thẳng đi qua $Q$.}
+{một mặt trụ có trục đi qua $Q$.}
+{\True một mặt cầu có tâm tại $Q$.}
+\loigiai{
+$E=\dfrac{k|Q|}{r^2}$ chỉ phụ thuộc khoảng cách đến $Q$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Cường độ điện trường do một điện tích điểm gây ra}
+% ID: L11C3B17-MR008-TN
+% Mức: TH
+Tại điểm $M$ cách điện tích điểm $Q$ $10\ \mathrm{cm}$ trong chân không, vectơ cường độ điện trường hướng về phía $Q$ và có độ lớn $1{,}8\cdot10^5\ \mathrm{V/m}$. Lấy $k=9\cdot10^9\ \mathrm{N\cdot m^2/C^2}$. Giá trị của $Q$ là
+\choice
+{$+2{,}0\cdot10^{-7}\ \mathrm{C}$.}
+{\True $-2{,}0\cdot10^{-7}\ \mathrm{C}$.}
+{$-2{,}0\cdot10^{-6}\ \mathrm{C}$.}
+{$+2{,}0\cdot10^{-6}\ \mathrm{C}$.}
+\loigiai{
+Điện trường hướng về $Q$ nên $Q\lt0$. \[|Q|=\dfrac{Er^2}{k}=\dfrac{1{,}8\cdot10^5\cdot0{,}10^2}{9\cdot10^9}=2{,}0\cdot10^{-7}\ \mathrm{C}.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Lực điện tác dụng lên điện tích đặt trong điện trường}
+% ID: L11C3B17-MR009-TN
+% Mức: TH
+Một electron đặt trong điện trường chịu lực điện $3{,}2\cdot10^{-16}\ \mathrm{N}$ hướng thẳng đứng lên trên. Lấy $e=1{,}6\cdot10^{-19}\ \mathrm{C}$. Cường độ điện trường tại đó
+\choice
+{\True có độ lớn $2000\ \mathrm{V/m}$, hướng xuống.}
+{có độ lớn $2000\ \mathrm{V/m}$, hướng lên.}
+{có độ lớn $5000\ \mathrm{V/m}$, hướng xuống.}
+{có độ lớn $500\ \mathrm{V/m}$, hướng lên.}
+\loigiai{
+\[E=\dfrac Fe=\dfrac{3{,}2\cdot10^{-16}}{1{,}6\cdot10^{-19}}=2000\ \mathrm{V/m}.\] Electron mang điện âm nên $\vec E$ ngược hướng với $\vec F$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Lực điện tác dụng lên điện tích đặt trong điện trường}
+% ID: L11C3B17-MR010-TN
+% Mức: VD
+Điện tích thử $+2{,}0\ \mathrm{nC}$ đặt cách điện tích điểm $Q\gt0$ $30\ \mathrm{cm}$ trong chân không chịu lực đẩy $6{,}0\cdot10^{-5}\ \mathrm{N}$. Lấy $k=9\cdot10^9\ \mathrm{N\cdot m^2/C^2}$. Giá trị của $Q$ là
+\choice
+{$1{,}0\cdot10^{-6}\ \mathrm{C}$.}
+{$6{,}0\cdot10^{-7}\ \mathrm{C}$.}
+{\True $3{,}0\cdot10^{-7}\ \mathrm{C}$.}
+{$9{,}0\cdot10^{-8}\ \mathrm{C}$.}
+\loigiai{
+$E=\dfrac{6{,}0\cdot10^{-5}}{2{,}0\cdot10^{-9}}$ $=3{,}0\cdot10^4\ \mathrm{V/m}$. \[Q=\dfrac{Er^2}{k}=\dfrac{3{,}0\cdot10^4\cdot0{,}30^2}{9\cdot10^9}=3{,}0\cdot10^{-7}\ \mathrm{C}.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Lực điện tác dụng lên điện tích đặt trong điện trường}
+% ID: L11C3B17-MR011-TN
+% Mức: TH
+Trong một hình vẽ đường sức điện, vùng $M$ có các đường sức dày hơn vùng $N$. Đặt cùng một điện tích lần lượt vào hai vùng thì lực điện tác dụng lên nó
+\choice
+{ở $M$ nhỏ hơn ở $N$.}
+{\True ở $M$ lớn hơn ở $N$.}
+{ở $M$ và $N$ bằng nhau.}
+{chỉ khác nhau về chiều.}
+\loigiai{
+Nơi đường sức dày hơn có cường độ điện trường lớn hơn, mà $F=|q|E$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Điện trường tổng hợp của nhiều điện tích}
+% ID: L11C3B17-MR012-TN
+% Mức: VD
+Hai điện tích điểm $+5{,}0\cdot10^{-9}\ \mathrm{C}$ và $-5{,}0\cdot10^{-9}\ \mathrm{C}$ đặt tại $A$ và $B$ cách nhau $6{,}0\ \mathrm{cm}$ trong chân không. Điểm $M$ trên đường trung trực của $AB$, cách $AB$ $4{,}0\ \mathrm{cm}$. Lấy $k=9\cdot10^9\ \mathrm{N\cdot m^2/C^2}$. Cường độ điện trường tổng hợp tại $M$ xấp xỉ
+\choice
+{$2{,}9\cdot10^4\ \mathrm{V/m}$.}
+{$3{,}6\cdot10^4\ \mathrm{V/m}$.}
+{$0$.}
+{\True $2{,}2\cdot10^4\ \mathrm{V/m}$.}
+\loigiai{
+$E_1=E_2=9\cdot10^9\cdot\dfrac{5{,}0\cdot10^{-9}}{0{,}050^2}$ $=1{,}8\cdot10^4\ \mathrm{V/m}$. Các thành phần vuông góc với $AB$ triệt tiêu: \[E=2E_1\cdot\dfrac{3{,}0}{5{,}0}\approx2{,}2\cdot10^4\ \mathrm{V/m}.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Điện trường tổng hợp của nhiều điện tích}
+% ID: L11C3B17-MR013-TN
+% Mức: VD
+Tam giác $ABC$ vuông tại $C$, $AC=3{,}0\ \mathrm{cm}$, $BC=4{,}0\ \mathrm{cm}$, đặt trong chân không. Tại $A$ và $B$ có hai điện tích điểm $+3{,}0\cdot10^{-9}\ \mathrm{C}$ và $+6{,}4\cdot10^{-9}\ \mathrm{C}$. Lấy $k=9\cdot10^9\ \mathrm{N\cdot m^2/C^2}$. Cường độ điện trường tổng hợp tại $C$ xấp xỉ
+\choice
+{$6{,}6\cdot10^4\ \mathrm{V/m}$.}
+{$6{,}0\cdot10^3\ \mathrm{V/m}$.}
+{$3{,}3\cdot10^4\ \mathrm{V/m}$.}
+{\True $4{,}7\cdot10^4\ \mathrm{V/m}$.}
+\loigiai{
+$E_A=3{,}0\cdot10^4\ \mathrm{V/m}$, $E_B=3{,}6\cdot10^4\ \mathrm{V/m}$, hai vectơ vuông góc nhau. \[E=\sqrt{3{,}0^2+3{,}6^2}\cdot10^4\approx4{,}7\cdot10^4\ \mathrm{V/m}.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Điện trường tổng hợp của nhiều điện tích}
+% ID: L11C3B17-MR014-TN
+% Mức: VDC
+Tại năm đỉnh của một lục giác đều cạnh $a$ trong chân không đặt năm điện tích điểm bằng nhau $+q$, đỉnh thứ sáu để trống. Cường độ điện trường tại tâm lục giác
+\choice
+{có độ lớn $\dfrac{5kq}{a^2}$, hướng về đỉnh trống.}
+{\True có độ lớn $\dfrac{kq}{a^2}$, hướng về đỉnh trống.}
+{có độ lớn $\dfrac{kq}{a^2}$, hướng ra xa đỉnh trống.}
+{bằng không.}
+\loigiai{
+Nếu đủ sáu điện tích thì điện trường tại tâm bằng không. Bỏ đi một điện tích thì điện trường tại tâm có độ lớn bằng điện trường do điện tích đó gây ra, ngược chiều với nó. Từ tâm đến đỉnh bằng $a$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Vị trí có cường độ điện trường bằng 0}
+% ID: L11C3B17-MR015-TN
+% Mức: VD
+Hai điện tích điểm $+9{,}0\ \mathrm{nC}$ và $-4{,}0\ \mathrm{nC}$ đặt tại $A$ và $B$ cách nhau $5{,}0\ \mathrm{cm}$ trong chân không. Điểm có cường độ điện trường tổng hợp bằng không nằm trên đường thẳng $AB$, ngoài đoạn $AB$ và
+\choice
+{cách $B$ $15\ \mathrm{cm}$.}
+{cách $B$ $2{,}0\ \mathrm{cm}$.}
+{\True cách $B$ $10\ \mathrm{cm}$.}
+{cách $A$ $10\ \mathrm{cm}$.}
+\loigiai{
+$\dfrac{r_A}{r_B}=\sqrt{\dfrac{9{,}0}{4{,}0}}=1{,}5$ và $r_A-r_B=5{,}0\ \mathrm{cm}$ nên $r_B=10\ \mathrm{cm}$, $r_A=15\ \mathrm{cm}$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Vị trí có cường độ điện trường bằng 0}
+% ID: L11C3B17-MR016-TN
+% Mức: TH
+Hai điện tích điểm đặt tại $A$ và $B$. Cường độ điện trường tổng hợp tại trung điểm của $AB$ bằng không. Hai điện tích này
+\choice
+{\True cùng dấu và cùng độ lớn.}
+{trái dấu và cùng độ lớn.}
+{cùng dấu và khác độ lớn.}
+{trái dấu và khác độ lớn.}
+\loigiai{
+Tại trung điểm, hai điện trường thành phần phải cùng độ lớn nên $|q_1|=|q_2|$, và ngược chiều nên hai điện tích cùng dấu.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Vị trí có cường độ điện trường bằng 0}
+% ID: L11C3B17-MR017-TN
+% Mức: VDC
+Hai điện tích điểm $q_1$ và $q_2$ đặt tại $A$ và $B$ cách nhau $10\ \mathrm{cm}$ trong chân không. Cường độ điện trường tổng hợp tại $C$ bằng không, với $C$ nằm trên đường thẳng $AB$, $AC=20\ \mathrm{cm}$, $BC=10\ \mathrm{cm}$. Hệ thức đúng là
+\choice
+{$q_2=\dfrac{q_1}{4}$.}
+{\True $q_2=-\dfrac{q_1}{4}$.}
+{$q_2=-4q_1$.}
+{$q_2=-\dfrac{q_1}{2}$.}
+\loigiai{
+$C$ nằm ngoài đoạn $AB$ nên hai điện tích trái dấu. \[\left|\dfrac{q_2}{q_1}\right|=\left(\dfrac{BC}{AC}\right)^2=\dfrac14.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Điện trường tổng hợp của nhiều điện tích}
+% ID: L11C3B17-MR018-DS
+% Mức: VDC
+Hai điện tích điểm $q_1=q_2=+5{,}0\cdot10^{-9}\ \mathrm{C}$ đặt tại $A$ và $B$ cách nhau $6{,}0\ \mathrm{cm}$ trong chân không. Điểm $M$ di chuyển trên đường trung trực của $AB$, cách trung điểm $H$ của $AB$ một khoảng $h$. Lấy $k=9\cdot10^9\ \mathrm{N\cdot m^2/C^2}$.
+\choiceTF
+{\True Khi $M$ trùng với $H$, cường độ điện trường tại $M$ bằng không.}
+{\True Khi $h=4{,}0\ \mathrm{cm}$, cường độ điện trường tại $M$ xấp xỉ $2{,}9\cdot10^4\ \mathrm{V/m}$.}
+{Khi $h$ tăng dần từ $0$, cường độ điện trường tại $M$ luôn giảm.}
+{\True Cường độ điện trường tại $M$ lớn nhất khi $h$ xấp xỉ $2{,}1\ \mathrm{cm}$.}
+\loigiai{
+\begin{itemchoice}
+\item Hai điện trường thành phần cùng độ lớn, ngược chiều.
+\item $MA=5{,}0\ \mathrm{cm}$, $E_1=1{,}8\cdot10^4\ \mathrm{V/m}$. $E=2E_1\cdot\dfrac{h}{MA}=2\cdot1{,}8\cdot10^4\cdot0{,}80$ $\approx2{,}9\cdot10^4\ \mathrm{V/m}$.
+\item Ban đầu $E$ tăng từ $0$ đến giá trị lớn nhất rồi mới giảm.
+\item $E$ lớn nhất khi $h=\dfrac{AH}{\sqrt2}=\dfrac{3{,}0}{\sqrt2}\approx2{,}1\ \mathrm{cm}$.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Cường độ điện trường do một điện tích điểm gây ra}
+% ID: L11C3B17-MR019-DS
+% Mức: VD
+Đồ thị cường độ điện trường $E$ do điện tích điểm $Q\gt0$ gây ra trong chân không theo khoảng cách $r$ như hình dưới. Lấy $k=9\cdot10^9\ \mathrm{N\cdot m^2/C^2}$.
+\begin{center}
+\begin{tikzpicture}[>=stealth,x=1cm,y=1cm]
+\draw[->] (0,0)--(6.6,0) node[below] {$r$ (cm)};
+\draw[->] (0,0)--(0,3.9) node[left] {$E$ (kV/m)};
+\draw[very thick,blue,domain=1.75:6.1,samples=120,smooth] plot (\x,{10.8/(\x*\x)});
+\draw[dashed] (2,0) node[below] {$2$}--(2,2.7)--(0,2.7) node[left] {$9$};
+\foreach \x in {3,4,5} \draw (\x,0.07)--(\x,-0.07) node[below] {$\x$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\choiceTF
+{\True Giá trị của $Q$ là $4{,}0\cdot10^{-10}\ \mathrm{C}$.}
+{\True Tại $r=6\ \mathrm{cm}$, cường độ điện trường là $1{,}0\ \mathrm{kV/m}$.}
+{Tại $r=1\ \mathrm{cm}$, cường độ điện trường là $18\ \mathrm{kV/m}$.}
+{\True Đặt điện tích $-1{,}0\cdot10^{-9}\ \mathrm{C}$ tại $r=2\ \mathrm{cm}$ thì nó bị $Q$ hút bằng lực $9{,}0\cdot10^{-6}\ \mathrm{N}$.}
+\loigiai{
+\begin{itemchoice}
+\item $Q=\dfrac{Er^2}{k}=\dfrac{9000\cdot0{,}02^2}{9\cdot10^9}$ $=4{,}0\cdot10^{-10}\ \mathrm{C}$.
+\item $E=\dfrac{9}{3^2}=1{,}0\ \mathrm{kV/m}$.
+\item $r$ giảm $2$ lần thì $E$ tăng $4$ lần, bằng $36\ \mathrm{kV/m}$.
+\item $F=|q|E=1{,}0\cdot10^{-9}\cdot9000$ $=9{,}0\cdot10^{-6}\ \mathrm{N}$, hai điện tích trái dấu nên hút nhau.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Điện trường tổng hợp của nhiều điện tích}
+% ID: L11C3B17-MR020-DS
+% Mức: VDC
+Bốn đỉnh của hình vuông $ABCD$ đặt trong chân không, khoảng cách từ tâm $O$ đến mỗi đỉnh là $3{,}0\ \mathrm{cm}$. Tại $A$ và $B$ đặt hai điện tích $+1{,}0\ \mathrm{nC}$, tại $C$ và $D$ đặt hai điện tích $-1{,}0\ \mathrm{nC}$. Lấy $k=9\cdot10^9\ \mathrm{N\cdot m^2/C^2}$.
+\choiceTF
+{\True Mỗi điện tích gây ra tại $O$ điện trường có cường độ $1{,}0\cdot10^4\ \mathrm{V/m}$.}
+{\True Điện trường do hai điện tích tại $A$ và $C$ gây ra tại $O$ cùng chiều nhau.}
+{Cường độ điện trường tổng hợp tại $O$ là $4{,}0\cdot10^4\ \mathrm{V/m}$.}
+{\True Vectơ cường độ điện trường tổng hợp tại $O$ song song với $AD$.}
+\loigiai{
+\begin{itemchoice}
+\item $E_1=9\cdot10^9\cdot\dfrac{1{,}0\cdot10^{-9}}{0{,}030^2}$ $=1{,}0\cdot10^4\ \mathrm{V/m}$.
+\item Cả hai đều hướng từ $A$ sang $C$.
+\item $A$, $C$ gây ra $2E_1$ hướng về $C$; $B$, $D$ gây ra $2E_1$ hướng về $D$. Hai vectơ vuông góc nên $E=2\sqrt2E_1\approx2{,}8\cdot10^4\ \mathrm{V/m}$.
+\item Hợp của hai vectơ hướng về $C$ và $D$ có hướng từ cạnh $AB$ sang cạnh $CD$.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Lực điện tác dụng lên điện tích đặt trong điện trường}
+% ID: L11C3B17-MR021-DS
+% Mức: TH
+Xét các đường sức điện của điện trường tĩnh.
+\choiceTF
+{\True Hai đường sức điện không cắt nhau.}
+{\True Đường sức điện đi ra từ điện tích dương hoặc từ vô cực, kết thúc ở điện tích âm hoặc ở vô cực.}
+{Hạt mang điện dương thả nhẹ luôn chuyển động dọc theo một đường sức cong.}
+{\True Tại mỗi điểm, lực điện tác dụng lên điện tích dương có hướng của tiếp tuyến với đường sức, theo chiều đường sức.}
+\loigiai{
+\begin{itemchoice}
+\item Nếu cắt nhau thì tại giao điểm có hai vectơ cường độ điện trường, điều này không thể xảy ra.
+\item Đường sức của điện trường tĩnh không khép kín.
+\item Lực hướng theo tiếp tuyến làm hạt bắt đầu chuyển động theo đường sức, nhưng do quán tính hạt sẽ lệch khỏi đường sức cong.
+\item Lực cùng hướng với vectơ cường độ điện trường khi điện tích dương.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Vị trí có cường độ điện trường bằng 0}
+% ID: L11C3B17-MR022-DS
+% Mức: VDC
+Hai điện tích điểm $q_1=+1{,}0\cdot10^{-8}\ \mathrm{C}$ và $q_2=+4{,}0\cdot10^{-8}\ \mathrm{C}$ đặt cố định tại $A$ và $B$ cách nhau $9{,}0\ \mathrm{cm}$ trong chân không. Lấy $k=9\cdot10^9\ \mathrm{N\cdot m^2/C^2}$.
+\choiceTF
+{\True Điểm $M$ có cường độ điện trường bằng không nằm trong đoạn $AB$, cách $A$ $3{,}0\ \mathrm{cm}$.}
+{\True Tại trung điểm của $AB$, vectơ cường độ điện trường tổng hợp hướng về phía $A$.}
+{\True Nếu đổi dấu $q_2$ thì điểm có cường độ điện trường bằng không nằm ngoài đoạn $AB$, cách $A$ $9{,}0\ \mathrm{cm}$.}
+{Đặt tại $M$ một điện tích âm thì nó chịu lực điện hướng về phía $B$.}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac{MB}{MA}=2$ và $MA+MB=9{,}0\ \mathrm{cm}$.
+\item Tại trung điểm, điện trường do $q_2$ (hướng ra xa $B$) mạnh hơn điện trường do $q_1$.
+\item $r_B=2r_A$ và $r_B-r_A=9{,}0\ \mathrm{cm}$ nên $r_A=9{,}0\ \mathrm{cm}$.
+\item Tại $M$ có $E=0$ nên lực điện tác dụng lên mọi điện tích đặt tại đó đều bằng không.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Điện trường tổng hợp của nhiều điện tích}
+% ID: L11C3B17-MR023-TLN
+% Mức: VDC
+Tại hai đỉnh $A$ và $C$ của hình vuông $ABCD$ đặt hai điện tích điểm bằng nhau $+2{,}0\ \mathrm{nC}$. Để cường độ điện trường tại $D$ bằng không, phải đặt tại $B$ một điện tích âm có độ lớn bao nhiêu nanôculông (làm tròn kết quả đến hàng phần trăm)?
+\shortans{5{,}66}
+\loigiai{
+Điện trường do $A$ và $C$ gây ra tại $D$: $\sqrt2\dfrac{kq}{a^2}$, dọc theo $BD$. Điện trường do $B$: $\dfrac{k|q_B|}{2a^2}$. \[|q_B|=2\sqrt2q=2\sqrt2\cdot2{,}0\approx5{,}66\ \mathrm{nC}.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Cường độ điện trường do một điện tích điểm gây ra}
+% ID: L11C3B17-MR024-TLN
+% Mức: VDC
+Điện tích điểm đặt tại $O$ gây ra cường độ điện trường $300\ \mathrm{V/m}$ tại $A$ và $500\ \mathrm{V/m}$ tại $B$. Biết $OA$ vuông góc với $OB$. Cường độ điện trường tại chân đường cao $H$ kẻ từ $O$ của tam giác $OAB$ bằng bao nhiêu V/m?
+\shortans{800}
+\loigiai{
+$E$ tỉ lệ với $\dfrac{1}{r^2}$ và $\dfrac{1}{OH^2}=\dfrac{1}{OA^2}+\dfrac{1}{OB^2}$. \[E_H=E_A+E_B=800\ \mathrm{V/m}.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Cường độ điện trường do một điện tích điểm gây ra}
+% ID: L11C3B17-MR025-TLN
+% Mức: TH
+Điện tích điểm $6{,}0\cdot10^{-8}\ \mathrm{C}$ đặt trong chân không. Lấy $k=9\cdot10^9\ \mathrm{N\cdot m^2/C^2}$. Cường độ điện trường tại điểm cách nó $30\ \mathrm{cm}$ bằng bao nhiêu kV/m?
+\shortans{6}
+\loigiai{
+\[E=9\cdot10^9\cdot\dfrac{6{,}0\cdot10^{-8}}{0{,}30^2}=6000\ \mathrm{V/m}=6\ \mathrm{kV/m}.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Cường độ điện trường do một điện tích điểm gây ra}
+% ID: L11C3B17-MR026-TLN
+% Mức: TH
+Cường độ điện trường do một điện tích điểm gây ra tại điểm cách nó $15\ \mathrm{cm}$ là $400\ \mathrm{V/m}$. Tại điểm cách nó $50\ \mathrm{cm}$, cường độ điện trường bằng bao nhiêu V/m?
+\shortans{36}
+\loigiai{
+\[E'=400\cdot\left(\dfrac{15}{50}\right)^2=36\ \mathrm{V/m}.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Lực điện tác dụng lên điện tích đặt trong điện trường}
+% ID: L11C3B17-MR027-TLN
+% Mức: TH
+Điện tích $-4{,}0\cdot10^{-9}\ \mathrm{C}$ đặt tại điểm có cường độ điện trường $2{,}5\cdot10^4\ \mathrm{V/m}$ chịu lực điện có độ lớn bao nhiêu micrônewton?
+\shortans{100}
+\loigiai{
+\[F=|q|E=4{,}0\cdot10^{-9}\cdot2{,}5\cdot10^4=1{,}0\cdot10^{-4}\ \mathrm{N}.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Điện trường tổng hợp của nhiều điện tích}
+% ID: L11C3B17-MR028-TLN
+% Mức: VD
+Hai điện tích điểm bằng nhau $+8{,}0\ \mathrm{nC}$ đặt tại $A$ và $B$ cách nhau $16\ \mathrm{cm}$ trong chân không. Điểm $M$ trên đường trung trực của $AB$, cách $AB$ $6{,}0\ \mathrm{cm}$. Lấy $k=9\cdot10^9\ \mathrm{N\cdot m^2/C^2}$. Cường độ điện trường tổng hợp tại $M$ bằng bao nhiêu kV/m (làm tròn kết quả đến hàng phần trăm)?
+\shortans{8{,}64}
+\loigiai{
+$MA=10\ \mathrm{cm}$, $E_1=9\cdot10^9\cdot\dfrac{8{,}0\cdot10^{-9}}{0{,}10^2}$ $=7200\ \mathrm{V/m}$. \[E=2E_1\cdot\dfrac{6{,}0}{10}=8640\ \mathrm{V/m}.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Điện trường tổng hợp của nhiều điện tích}
+% ID: L11C3B17-MR029-TLN
+% Mức: VD
+Hai điện tích điểm $+4{,}0\ \mathrm{nC}$ và $+2{,}0\ \mathrm{nC}$ đặt tại $A$ và $B$ cách nhau $9{,}0\ \mathrm{cm}$ trong chân không. Điểm $M$ nằm trong đoạn $AB$, cách $A$ $6{,}0\ \mathrm{cm}$. Lấy $k=9\cdot10^9\ \mathrm{N\cdot m^2/C^2}$. Cường độ điện trường tổng hợp tại $M$ bằng bao nhiêu kV/m?
+\shortans{10}
+\loigiai{
+$E_A=\dfrac{9\cdot10^9\cdot4{,}0\cdot10^{-9}}{0{,}060^2}$ $=10\ \mathrm{kV/m}$, $E_B=\dfrac{9\cdot10^9\cdot2{,}0\cdot10^{-9}}{0{,}030^2}$ $=20\ \mathrm{kV/m}$, ngược chiều. \[E=20-10=10\ \mathrm{kV/m}.\]
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Vị trí có cường độ điện trường bằng 0}
+% ID: L11C3B17-MR030-TLN
+% Mức: VD
+Hai điện tích điểm $+16\ \mathrm{nC}$ và $-1{,}0\ \mathrm{nC}$ đặt tại $A$ và $B$ cách nhau $12\ \mathrm{cm}$ trong chân không. Điểm có cường độ điện trường tổng hợp bằng không cách $B$ bao nhiêu centimét?
+\shortans{4}
+\loigiai{
+$\dfrac{r_A}{r_B}=4$ và $r_A-r_B=12\ \mathrm{cm}$ nên $r_B=4\ \mathrm{cm}$.
+}
+\end{ex}
