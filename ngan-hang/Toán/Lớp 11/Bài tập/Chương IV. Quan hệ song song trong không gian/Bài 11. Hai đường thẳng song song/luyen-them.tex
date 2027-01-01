@@ -54,7 +54,59 @@ Cho tứ diện $ABCD$, gọi $M\in AB$ ($M$ không trùng với $A$, $B$). $N$ 
 {$MC$}
 {\True $Mx$ song song với $BD$ và $NK$}
 \loigiai{
-\begin{center}\includegraphics[width=0.57\textwidth]{images/t11-q2-image23.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1.2, thick, >=Stealth]
+	    % Định nghĩa các đỉnh của tứ diện ABCD
+	    \coordinate (A) at (2.5, 4);
+	    \coordinate (B) at (0.5, 1.2);
+	    \coordinate (C) at (3.2, 0.5);
+	    \coordinate (D) at (4.8, 2);
+	
+	    % Các điểm M, N, K, x
+	    \coordinate (M) at ($(A)!0.4!(B)$);
+	    \coordinate (N) at ($(B)!0.5!(C)$);
+	    \coordinate (K) at ($(C)!0.5!(D)$);
+	    \coordinate (x) at ($(A)!0.4!(D)$);
+	
+	    % Vẽ các cạnh thấy của tứ diện
+	    \draw (A) -- (B);
+	    \draw (A) -- (C);
+	    \draw (A) -- (D);
+	    \draw (B) -- (C);
+	    \draw (C) -- (D);
+	
+	    % Vẽ cạnh khuất
+	    \draw[dashed] (B) -- (D);
+	
+	    % Vẽ mặt phẳng (MNK)
+	    \draw (M) -- (N);
+	    \draw[dashed] (N) -- (K);
+	    \draw[dashed] (M) -- (x);
+	    \draw (x) -- (K);
+	    \draw[dashed] (M) -- (K);
+	
+	    % Vẽ các điểm đánh dấu (nodes)
+	    \fill (A) circle (1.5pt);
+	    \fill (B) circle (1.5pt);
+	    \fill (C) circle (1.5pt);
+	    \fill (D) circle (1.5pt);
+	    \fill (M) circle (1.5pt);
+	    \fill (N) circle (1.5pt);
+	    \fill (K) circle (1.5pt);
+	    \fill (x) circle (1.5pt);
+	
+	    % Ghi nhãn các đỉnh và điểm
+	    \node[above] at (A) {$A$};
+	    \node[left] at (B) {$B$};
+	    \node[below] at (C) {$C$};
+	    \node[right] at (D) {$D$};
+	    \node[above left] at (M) {$M$};
+	    \node[below left] at (N) {$N$};
+	    \node[below right] at (K) {$K$};
+	    \node[above right] at (x) {$x$};
+	
+	\end{tikzpicture}
+	\end{center}
 $NK$ là đường trung bình của tam giác $BCD$ nên $NK\parallel BD$. $M$ là điểm chung của $(ABD)$ và $(MNK)$.
 
 Hai mặt phẳng lần lượt chứa $BD$, $NK$ mà $BD\parallel NK$ nên giao tuyến là đường thẳng $Mx$ song song với $BD$ và $NK$.
