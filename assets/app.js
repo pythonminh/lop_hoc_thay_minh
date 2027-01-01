@@ -352,13 +352,14 @@
   /* ---------- Phiên bản trang: số lấy từ app.js?v=… trong index.html nên luôn khớp bản đang chạy ----------
      Mỗi lần cập nhật: tăng ?v= của app.js và thêm một mục vào đầu NEWS. */
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
-  const solText = on => on ? "🙈 Ẩn lời giải" : "👁 Hiện lời giải";
-  function ltMo(g, on) { const b = g.querySelector(":scope>.ltGb>.ltGt"); if (!b) return; g.querySelector(":scope>.ltGn").hidden = !on; b.textContent = solText(on); b.setAttribute("aria-expanded", on); }
+  // câu bài tập: thanh "💡 Lời giải" mở, đóng khung lời giải ngay dưới, cùng kiểu khung Gợi ý trả lời ở Lý thuyết
+  const solSync = card => { const b = card.querySelector(".sol"), x = card.querySelector(".solution"); if (b && x) b.setAttribute("aria-expanded", !x.hidden); };
+  { let dong = []; addEventListener("beforeprint", () => { dong = [...document.querySelectorAll("details.lgT:not([open])")]; dong.forEach(d => { d.open = true; }); }); addEventListener("afterprint", () => { dong.forEach(d => { d.open = false; }); dong = []; }); } // in ra giấy thì có đủ lời giải
   // trang có nhiều lời giải: nút mở hoặc thu gọn tất cả một lượt
   function ltTatCa(doc) {
-    const L = () => [...doc.querySelectorAll(".ltG:has(>.ltGb>.ltGt)")], D = () => [...doc.querySelectorAll("details.lgT")]; if (L().length + D().length < 2) return;
+    const D = () => [...doc.querySelectorAll("details.lgT")]; if (D().length < 2) return;
     const r = document.createElement("div"); r.className = "ltAll"; r.innerHTML = '<button type="button" class="btn sm">👁 Hiện tất cả lời giải</button>'; const b = r.firstChild; let on = false;
-    b.onclick = () => { on = !on; L().forEach(g => ltMo(g, on)); D().forEach(d => { d.open = on; }); b.textContent = on ? "🙈 Ẩn tất cả lời giải" : "👁 Hiện tất cả lời giải"; }; doc.prepend(r);
+    b.onclick = () => { on = !on; D().forEach(d => { d.open = on; }); b.textContent = on ? "🙈 Ẩn tất cả lời giải" : "👁 Hiện tất cả lời giải"; }; doc.prepend(r);
   }
   /* Trang lý thuyết, phương pháp: gom mỗi khung (kiến thức, chú ý...), mỗi ví dụ và lời giải thành một khối riêng để dễ đọc */
   function boxLT(prose) {
@@ -376,13 +377,13 @@
     }
     prose.append(out);
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
-    for (const g of prose.querySelectorAll(".ltG")) { // lời giải thu gọn, bấm nút để mở
-      const h = [...g.querySelectorAll(".ltGh")].find(x => !x.closest(".ltGb")); if (!h) continue; const p = h.parentElement, body = document.createElement("div"), bar = document.createElement("div"), b = document.createElement("button");
-      bar.className = "ltGb"; bar.append(h); if (p !== g && !p.textContent.trim() && !p.childElementCount) p.remove(); body.className = "ltGn"; body.append(...g.childNodes); if (!body.textContent.trim() && !body.querySelector("img,figure")) { g.append(bar); continue; }
-      b.type = "button"; b.className = "btn sm ltGt"; b.onclick = () => ltMo(g, body.hidden); bar.append(b); g.append(bar, body); ltMo(g, false);
+    for (const g of prose.querySelectorAll(".ltG")) { // lời giải thu gọn, bấm dòng tiêu đề để mở
+      const h = [...g.querySelectorAll(".ltGh")].find(x => !x.closest("summary")); if (!h) continue; const p = h.parentElement, d = document.createElement("details"), sm = document.createElement("summary"), body = document.createElement("div");
+      h.textContent = h.textContent.trim().replace(/[.:]$/, ""); sm.append(h); if (p !== g && !p.textContent.trim() && !p.childElementCount) p.remove(); body.append(...g.childNodes); d.className = "lgT"; d.append(sm, body); g.append(d);
     }
   }
   const NEWS = [
+    ["283", "01/01/2027", ["Lời giải ở Lý thuyết, Phương pháp, Bài tập thu gọn cùng kiểu khung Gợi ý trả lời: bấm dòng 💡 Lời giải để mở, bấm lần nữa để đóng"]],
     ["282", "01/01/2027", ["Lời giải ở Lý thuyết, Phương pháp, ví dụ mẫu thu gọn sẵn, bấm Hiện lời giải để mở, Ẩn lời giải để thu lại; có nút mở hoặc ẩn tất cả. Câu bài tập cũng có nút Ẩn, Hiện lời giải"]],
     ["281", "01/01/2027", ["ADMIN: Lý thuyết, Phương pháp, Ví dụ có nút 🖼 Hình: AI vẽ hình TikZ mới tại chỗ đặt con trỏ, vẽ lại ảnh hoặc hình TikZ có sẵn, xoay hình không gian; xem trước, đưa vào khung mã rồi mới lưu", "ADMIN: khung xoay hình cho bấm vào từng đoạn để chọn nét liền, nét đứt hoặc tự động; nét chọn tay được giữ khi xoay tiếp và lưu trong mã TikZ"]],
     ["280", "01/01/2027", ["ADMIN: hình chóp, tứ diện, lăng trụ, hộp do AI vẽ giờ xoay được: kéo để đổi góc nhìn, nét khuất tự tính lại, mã TikZ viết lại theo góc đã chọn; câu đã lưu loại hình này có nút 🔄 Xoay hình; ✏️ Vẽ TikZ (AI) dùng chung quy tắc vẽ với 🖼 Vẽ lại TikZ"]],
@@ -702,7 +703,7 @@
   function focusDraft(card, box) {
     if (card.classList.contains("focus")) return;
     const top = document.createElement("div"); top.className = "qTop";
-    [...card.children].filter(c => c !== box && !c.classList.contains("solution")).forEach(c => top.append(c));
+    [...card.children].filter(c => c !== box && !c.matches(".solution,.sol")).forEach(c => top.append(c));
     card.prepend(top); card.classList.add("focus"); document.body.classList.add("focusOn");
   }
   function unfocusDraft(card) {
@@ -755,7 +756,7 @@
       <div class="dPane" data-p="ve"><canvas></canvas></div>
       <div class="dPane" data-p="note" hidden><textarea placeholder="Ghi chú, tóm tắt, công thức… cho câu này (tự lưu trên máy)"></textarea></div>
       <p class="muted sm dHint">Nháp tự lưu trên máy này, không ảnh hưởng bài làm.</p>`;
-    const ref = card.querySelector(".solution") || null; card.insertBefore(box, ref);
+    const ref = card.querySelector(":scope>.sol") || card.querySelector(".solution") || null; card.insertBefore(box, ref);
     draftGrip(card, box);
     // điện thoại xoay ngang: câu hỏi bên trái, nháp bên phải (toàn màn hình)
     const LAND = matchMedia("(orientation: landscape) and (max-height: 560px)");
@@ -1962,8 +1963,8 @@
     if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
     else if (q.type === "TLN") ans = `<div class="short"><input class="tlnReal" inputmode="decimal" autocomplete="off" tabindex="-1"><div class="tln4" role="group" aria-label="Điền đáp số, mỗi ô một kí tự (dấu âm và dấu phẩy cũng chiếm một ô)">${Array.from({ length: Math.min(8, Math.max(4, String(q.answer ?? "").replace(/[{}$\\\s]/g, "").length)) }, (_, i) => `<input class="tb" maxlength="1" inputmode="decimal" autocomplete="off" aria-label="Ô ${i + 1}">`).join("")}</div></div>`;
-    const actions = mode === "practice" ? `<div class="qa">${q.type !== "TL" ? '<button type="button" class="btn sm primary check" disabled>Kiểm tra</button>' : ""}${q.solution || q.type !== "TL" ? `<button type="button" class="btn sm sol"${q.type !== "TL" ? ' disabled title="Chọn đáp án và bấm Kiểm tra trước"' : ""}>Xem lời giải</button>` : ""}<button type="button" class="btn sm mark" title="Đánh dấu để ôn lại">🔖 Đánh dấu ôn lại</button><span class="res"></span></div>` : "";
-    return `<article class="q${q.cl ? " inCluster" : ""}" data-type="${q.type}" data-lv="${q.level || ""}" data-rk="${rateKey(q)}" data-no="${q.no}" data-key="${esc(key)}">${head}<div class="stem">${rich(q.stem, f, ctx)}</div>${ans}${actions}<div class="solution" hidden></div></article>`;
+    const actions = mode === "practice" ? `<div class="qa">${q.type !== "TL" ? '<button type="button" class="btn sm primary check" disabled>Kiểm tra</button>' : ""}<button type="button" class="btn sm mark" title="Đánh dấu để ôn lại">🔖 Đánh dấu ôn lại</button><span class="res"></span></div>` : "";
+    return `<article class="q${q.cl ? " inCluster" : ""}" data-type="${q.type}" data-lv="${q.level || ""}" data-rk="${rateKey(q)}" data-no="${q.no}" data-key="${esc(key)}">${head}<div class="stem">${rich(q.stem, f, ctx)}</div>${ans}${actions}${mode === "practice" && (q.solution || q.type !== "TL") ? `<button type="button" class="sol" aria-expanded="false"${q.type !== "TL" ? ' disabled title="Chọn đáp án và bấm Kiểm tra trước"' : ""}>💡 Lời giải</button>` : ""}<div class="solution" hidden></div></article>`;
   }
   const num = s => { const t = String(s).replace(/\s/g, "").replace(/,/g, ".").replace(/[^\d.\-+eE]/g, ""); const v = parseFloat(t); return isFinite(v) ? v : null; };
   // Ô đáp số kiểu phiếu trả lời: mỗi kí tự một ô (số, dấu âm, dấu phẩy); input.tlnReal giữ giá trị ghép để phần còn lại dùng như cũ.
@@ -2003,7 +2004,7 @@
   function dsScore(k) { return [0, 0.1, 0.25, 0.5, 1][k]; }
 
   function showSolution(card, q, f) {
-    const box = card.querySelector(".solution"), sb = card.querySelector(".qa .sol"); box.hidden = false; if (sb) sb.textContent = solText(true);
+    const box = card.querySelector(".solution"), sb = card.querySelector(".sol"), co = !!sb; if (sb) { sb.disabled = false; sb.removeAttribute("title"); } box.hidden = false; solSync(card);
     const lockKey = `<span>🔑 Nhập mã để xem <b>đáp án</b>.</span><button type="button" class="btn sm primary" data-a="key">Nhập mã</button>`;
     const lockVip = student() ? `<span>🔒 <b>Lời giải</b> này nằm ngoài gói của em. Nhắn thầy qua Zalo 0946 111 107 để đăng ký thêm.</span><button type="button" class="btn sm vipb" data-a="vip">Xem gói của em</button>` : `<span>⭐ <b>Lời giải</b> dành cho học viên VIP.</span><button type="button" class="btn sm vipb" data-a="vip">Đăng nhập VIP</button>`;
     if (!seeKey(f)) { box.innerHTML = `<p class="lock">${lockKey}</p><p class="lock">${lockVip}</p>`; bindLocks(box); return; }
@@ -2012,7 +2013,7 @@
     if (q.type === "DS" && q.answer) key = "Đáp án: " + q.answer.map((v, i) => `<b>${SUBS[i]})</b> ${v ? "Đúng" : "Sai"}`).join(" · ");
     if (q.type === "TLN" && q.answer != null) key = `Đáp số: <b>${esc(String(q.answer).replace(/\{([.,])\}/g, "$1"))}</b>`;
     let sol = "";
-    if (q.solution) sol = S.forceSol || vipFor(f) ? `<div class="lg"><b>Lời giải</b>${rich(q.solution, f, ctx)}</div>` : `<p class="lock">${lockVip}</p>`;
+    if (q.solution) sol = S.forceSol || vipFor(f) ? `<div class="lg"><b>${co ? "" : "Lời giải"}</b>${rich(q.solution, f, ctx)}</div>` : `<p class="lock">${lockVip}</p>`;
     else if (!key) sol = '<p class="muted">Câu này chưa có lời giải.</p>';
     box.innerHTML = (key ? `<p class="key">${key}</p>` : "") + sol;
     bindLocks(box);
@@ -2231,7 +2232,7 @@
   // ADMIN: hiện ngay đáp án + lời giải mọi câu, có nút sửa trực tiếp.
   function adminCard(card, q, doc, f) {
     const chk = card.querySelector(".check"); if (chk) chk.remove();
-    const sb = card.querySelector(".sol"); if (sb) { sb.disabled = false; sb.removeAttribute("title"); sb.onclick = () => { const x = card.querySelector(".solution"); x.hidden = !x.hidden; sb.textContent = solText(!x.hidden); }; }
+    const sb = card.querySelector(".sol"); if (sb) { sb.disabled = false; sb.removeAttribute("title"); sb.onclick = () => { const x = card.querySelector(".solution"); x.hidden = !x.hidden; solSync(card); }; }
     showSolution(card, q, f);
     const ed = card.querySelector(".qedit"); if (ed) ed.onclick = () => editCard(card, q, doc, f);
     const vb = card.querySelector(".qvid"); if (vb) vb.onclick = ev => openVideo(card, q, doc, f, ev);
@@ -2518,7 +2519,7 @@
       }
       if (check && chk) chk.onclick = () => { const v = check(); if (v !== undefined) { record(q.no, v); updateProgress(); } };
       if (check && saved[q.no] !== undefined) { check(saved[q.no]); done++; }
-      const sol = card.querySelector(".sol"); if (sol) sol.onclick = () => { const box = card.querySelector(".solution"); if (!box.hidden) { box.hidden = true; sol.textContent = solText(false); return; } showSolution(card, q, f); if (q.type === "TL") rate(); };
+      const sol = card.querySelector(".sol"); if (sol) sol.onclick = () => { const box = card.querySelector(".solution"); if (!box.hidden) { box.hidden = true; solSync(card); return; } showSolution(card, q, f); if (q.type === "TL") rate(); };
       if (card.querySelector(".qa,.solution")) rateBox(card, q, f, okNow, true);
     }
     // nhãn trạng thái + nút tự đánh dấu hoàn thành (đề tự luận không chấm máy được)

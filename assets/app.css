@@ -1137,6 +1137,13 @@ details.lgT[open]>summary{margin-bottom:6px}
 .h3d svg:active{cursor:grabbing}
 .h3d text{font:italic 17px "Times New Roman",serif;fill:#111}
 .hinhBox .hbSel{max-width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}.hinhBox .hbPrev img{max-width:100%;max-height:300px}.hinhBox .vlC textarea{width:100%;box-sizing:border-box;font:12px/1.45 Consolas,monospace}
-/* lời giải thu gọn */
-.ltGb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ltGn{margin-top:8px}.ltGn[hidden]{display:none}.ltAll{display:flex;justify-content:flex-end;margin:0 0 10px}
-@media print{.ltGn[hidden]{display:block!important}.ltGt,.ltAll{display:none!important}}
+/* lời giải thu gọn: cùng kiểu khung Gợi ý trả lời */
+.ltAll{display:flex;justify-content:flex-end;margin:0 0 10px}
+.lgT .ltGh{display:inline;background:none;color:inherit;padding:0;border-radius:0}.lgT .ltGh::before{content:"💡 "}
+details.lgT>summary:focus-visible,.q>.sol:focus-visible{outline:2px solid #86efac;outline-offset:2px;border-radius:6px}
+.q>.sol{display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:8px 14px;border:1px dashed #86efac;border-radius:10px;background:#f7fef9;color:#15803d;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.q>.sol::before{content:"▶";display:inline-block;width:1.3em;font-size:.75em}.q>.sol[aria-expanded=true]::before{content:"▼"}
+.q>.sol:disabled{opacity:.5;cursor:not-allowed}.q>.sol[aria-expanded=true]{border-bottom:0;border-radius:10px 10px 0 0}
+.q>.sol+.solution{margin-top:0;padding:4px 14px 10px;border:1px dashed #86efac;border-top:0;border-radius:0 0 10px 10px;background:#f7fef9}
+.lg>b:empty{display:none}.q.focus>.sol,.q.studio>.sol,.soanQ .q>.sol,.ppPrev .q>.sol{display:none}
+@media print{.ltAll,.q>.sol{display:none!important}}
