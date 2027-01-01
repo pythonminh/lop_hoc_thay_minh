@@ -1123,6 +1123,8 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
 - Câu trả lời ngắn: đề nêu rõ đơn vị của đáp số và cách làm tròn; đáp số là một số, không kèm đơn vị.
 - KHÔNG dùng hình, không nhắc tới hình vẽ, đồ thị. KHÔNG chép lại hoặc chỉ đổi số câu đã có. Chỉ dùng kiến thức của chương trình lớp này.
 - THỨ TỰ VIẾT BẮT BUỘC với trắc nghiệm và trả lời ngắn: đề bài, rồi \\loigiai{…} giải đến kết quả, CUỐI CÙNG mới ghi \\choice{…} hoặc \\shortans{…} lấy đúng kết quả vừa giải ra. KHÔNG ghi đáp án trước khi giải (máy tự sắp lại thứ tự).
+- Đề bài phải có câu hỏi hoặc yêu cầu rõ ràng, không chỉ nêu giả thiết. Câu chọn phát biểu phải ghi rõ "Phát biểu nào sau đây là đúng?" hoặc "… là \\textbf{sai}?".
+- Trắc nghiệm: xét lần lượt cả 4 phương án, ĐÚNG MỘT phương án thỏa câu hỏi, 3 phương án kia chắc chắn không thỏa; lời giải nói ngắn gọn vì sao loại từng phương án nhiễu (không gọi tên bằng chữ A, B, C, D).
 - Lời giải câu trả lời ngắn kết thúc bằng dòng "Đáp số: …" và \\shortans phải trùng số đó.
 - Trình bày lời giải THEO BƯỚC, không viết liền một đoạn: mỗi ý một dòng, cách nhau một dòng trống; công thức và phép tính chính đứng riêng trong \\[ … \\]. Mẫu:
 \\loigiai{
@@ -1147,9 +1149,9 @@ Chỉ trả về các môi trường \\begin{ex}…\\end{ex}, \\begin{bt}…\\en
   async function aiGiai(text, type) {
     needAI(); const F = { TN: "một chữ cái A, B, C hoặc D", DS: "bốn chữ Đ hoặc S viết liền, lần lượt cho ý a, b, c, d, ví dụ ĐSĐS", TLN: "một số thập phân, không kèm đơn vị, theo đúng đơn vị và cách làm tròn đề yêu cầu, ví dụ 0,25" }[type];
     const r = await askStrong(`Bạn là giáo viên giỏi Toán, Vật lí, Hóa học THPT Việt Nam. Giải câu dưới đây từng bước, viết rõ công thức và phép tính. Giải xong, kiểm tra lại bằng một cách khác (tọa độ, thay số ngược lại, thứ nguyên hoặc trường hợp đặc biệt). Hai cách ra khác nhau thì tìm chỗ sai rồi mới kết luận.
-Dòng CUỐI CÙNG đúng dạng: KQ: <${F}>
-Đề sai, thiếu dữ kiện hoặc không có phương án đúng thì dòng cuối là: KQ: LỖI ĐỀ`, text);
-    const m = [...r.text.matchAll(/KQ\s*:\s*([^\n]*)/g)].pop(); return m ? m[1].replace(/\{,\}/g, ",").replace(/[*$<>]/g, "").trim().replace(/\.$/, "") : "";
+${type === "TN" ? "Xét riêng TỪNG phương án A, B, C, D xem có thỏa câu hỏi không, không dừng khi đã gặp một phương án đúng.\n" : ""}Dòng CUỐI CÙNG đúng dạng: KQ: <${F}>
+Người ra đề có thể đã sai, không cố chọn cho có. Nếu gặp lỗi thì dòng cuối là một trong các dạng: KQ: ĐỀ KHÔNG NÊU CÂU HỎI; KQ: THIẾU DỮ KIỆN; KQ: KHÔNG CÓ ĐÁP ÁN ĐÚNG${type === "TN" ? "; KQ: NHIỀU ĐÁP ÁN ĐÚNG (ghi các chữ cái)" : ""}`, text);
+    const m = [...r.text.matchAll(/KQ\s*:\s*([^\n]*)/g)].pop(); const k = m ? m[1].replace(/\{,\}/g, ",").replace(/[*$<>]/g, "").trim().replace(/\.$/, "") : ""; return type === "TN" && /^[A-D](?=\s*(?:[.:)]|$))/.test(k) ? k[0] : k;
   }
   async function aiQuestion(mode, src, extra = "") { // extra: yêu cầu thêm của giáo viên
     const task = AI_TASK[mode] + (extra ? "\nYÊU CẦU THÊM CỦA GIÁO VIÊN: " + extra : "");
