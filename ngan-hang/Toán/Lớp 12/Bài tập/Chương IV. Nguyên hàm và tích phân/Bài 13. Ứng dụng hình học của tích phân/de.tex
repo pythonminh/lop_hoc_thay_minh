@@ -50,6 +50,30 @@ Diện tích hình phẳng bằng tích phân của giá trị tuyệt đối c�
 \begin{ex}
 % Mức: NB
 Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=x^2$, trục hoành và hai đường thẳng $x=0$, $x=3$ bằng
+	\begin{center}
+	\begin{tikzpicture}[scale=0.75, font=\small, line cap=round, line join=round, thick]
+	  % Trục tọa độ
+	  \draw[->] (-1,0) -- (4.5,0) node[below] {$x$};
+	  \draw[->] (0,-1) -- (0,10.5) node[left] {$y$};
+	  \node at (0,0) [below left] {$O$};
+	
+	  % Miền diện tích
+	  \fill[cyan!15] (0,0) -- plot[domain=0:3, smooth, samples=50] (\x,{\x*\x}) -- (3,0) -- cycle;
+	
+	  % Đồ thị hàm số
+	  \draw[domain=-0.4:3.2, smooth, samples=100, blue!80!black] plot (\x, {\x*\x}) node[above right] {$y=x^2$};
+	
+	  % Đường gióng
+	  \draw[dashed, thin] (3,0) -- (3,9) -- (0,9);
+	  \node at (3,0) [below] {$3$};
+	  \node at (0,9) [left] {$9$};
+	
+	  % Điểm
+	  \fill (0,0) circle (1.5pt);
+	  \fill (3,0) circle (1.5pt);
+	  \fill (3,9) circle (1.5pt);
+	\end{tikzpicture}
+	\end{center}
 \choice
 {\True $9$}
 {$27$}
