@@ -370,6 +370,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["280", "01/01/2027", ["ADMIN: hình chóp, tứ diện, lăng trụ, hộp do AI vẽ giờ xoay được: kéo để đổi góc nhìn, nét khuất tự tính lại, mã TikZ viết lại theo góc đã chọn; câu đã lưu loại hình này có nút 🔄 Xoay hình; ✏️ Vẽ TikZ (AI) dùng chung quy tắc vẽ với 🖼 Vẽ lại TikZ"]],
     ["279", "01/01/2027", ["ADMIN: câu có ảnh có nút 🖼 Vẽ lại TikZ: AI đọc ảnh và đề rồi vẽ lại bằng TikZ, Thầy so hai hình cạnh nhau, sửa mã nếu cần rồi mới lưu; phần còn lại của câu giữ nguyên"]],
     ["278", "01/01/2027", ["ADMIN › ✨ Soạn loại còn thiếu: AI giải xong mới ghi đáp án, giải lại từng câu, câu lệch thì tự sửa hoặc soạn bù; hiện đủ đáp án, kết quả lời giải và kết quả giải lại; lời giải trình bày từng bước; vẽ được hình TikZ kèm câu, vẽ lại hoặc bỏ hình; loại câu không nêu câu hỏi hoặc có nhiều đáp án đúng; nút 📋 chép mã cả loạt câu đang soạn"]],
     ["277", "01/01/2027", ["ADMIN: khung </> Mã cả dạng có nút ✨ Soạn loại còn thiếu: AI soạn câu mới cho loại dạng đó chưa có, AI giải lại để đối chiếu, Thầy duyệt đáp án từng câu rồi mới đưa vào khung mã"]],
@@ -508,7 +509,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=73"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=74"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -2382,10 +2383,11 @@
         }
         const code = await window.LHMAdmin.aiTikz(ta.value, ip.querySelector(".imgDesc").value.trim(), img);
         cand = { tikz: code, replace: mm ? mm[0] : null };
-        iout.innerHTML = `<div class="tikzPrev"></div><details><summary class="sm">Xem/sửa mã TikZ</summary><textarea class="tikzCode" spellcheck="false" rows="10"></textarea></details>`;
+        iout.innerHTML = `<div class="xoay"></div><div class="tikzPrev"></div><details><summary class="sm">Xem/sửa mã TikZ</summary><textarea class="tikzCode" spellcheck="false" rows="10"></textarea></details>`;
         const tc = iout.querySelector(".tikzCode"); tc.value = code;
-        const draw = () => { const ctx = { tikz: [] }; const el = iout.querySelector(".tikzPrev"); el.innerHTML = LX.render(`\\begin{center}${tc.value}\\end{center}`, ctx); drawFigures(el, ctx); cand.tikz = tc.value; };
+        const draw = () => { const ctx = { tikz: [] }; const el = iout.querySelector(".tikzPrev"); el.innerHTML = LX.render(`\\begin{center}${tc.value}\\end{center}`, ctx); drawFigures(el, ctx); if (cand) cand.tikz = tc.value; };
         let tt = null; tc.oninput = () => { clearTimeout(tt); tt = setTimeout(draw, 900); };
+        xoay(iout.querySelector(".xoay"), code, t => { tc.value = t; if (cand?.tikz) draw(); });
         draw(); iact.hidden = false; ip.querySelector(".imgW").parentElement.hidden = true; ip.querySelector('[data-g="again"]').hidden = false;
         ist.textContent = "Xem hình (lần đầu vẽ TikZ có thể mất vài giây). Vừa ý thì “Chèn vào đề”" + (mm ? " — ảnh cũ sẽ được thay bằng TikZ." : ".");
       } catch (e) { ist.textContent = "⚠️ " + e.message; }
@@ -3644,6 +3646,8 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
     }
     for (const c of root.querySelectorAll(".doc .q")) { const q = doc.qs.find(q => String(q.no) === c.dataset.no), ed = c.querySelector(".qedit"); if (!q?.span || !ed) continue; const x = secBtn(c, f, doc, q.span[0], q.span[1], "Câu " + (q.dno || q.no)); x.textContent = "</> Mã"; ed.after(x);
       if (GFX_RE().test(doc.text.slice(...q.span))) { const v = document.createElement("button"); v.type = "button"; v.className = "btn sm secBtn in veLai"; v.textContent = "🖼 Vẽ lại TikZ"; v.title = "AI đọc ảnh của câu rồi vẽ lại bằng TikZ, Thầy so hai hình rồi mới lưu (chỉ ADMIN thấy)"; v.onclick = e => { e.stopPropagation(); veLaiDlg(f, doc, q); }; x.after(v); }
+      if (CO3D.test(doc.text.slice(...q.span))) { const v = document.createElement("button"); v.type = "button"; v.className = "btn sm secBtn in"; v.textContent = "🔄 Xoay hình"; v.title = "Đổi góc nhìn hình không gian rồi lưu (chỉ ADMIN thấy)"; x.after(v);
+        v.onclick = e => { e.stopPropagation(); const old = doc.text.slice(...q.span); xoayDlg(old, `Câu ${q.dno || q.no}`, "💾 Lưu lên trang", async nw => { if (old.includes("\r\n")) nw = nw.replace(/\r?\n/g, "\r\n"); await loadAdminJs(); await window.LHMAdmin.saveMany(f.path, [{ old, new: nw, at: q.span[0] }], `Xoay hình câu ${q.dno || q.no} – ${f.path}`); toast("Đã lưu. Học sinh thấy sau 1–2 phút."); S.docs.delete(f.id); setTimeout(() => location.reload(), 900); }); }; }
       c._aiSol = box => { if (!box.querySelector(".aiSol")) aiSolBtn(box.querySelector(".lg>b") || box, () => secDialog(f, doc, q.span[0], q.span[1], "Lời giải câu " + (q.dno || q.no), aiSolQ), !!q.solution); };
       const open = c.querySelector(".solution:not([hidden])"); if (open?.childElementCount) c._aiSol(open); }
     // mã toàn dạng: gom mã của mọi câu trong dạng vào một ô để sửa một lượt
@@ -3697,6 +3701,16 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
     if (d) return "thiếu dấu }"; if ((u.match(/\$/g) || []).length % 2) return "lẻ dấu $"; return "";
   }
   const loadChuan = () => window.LHMChuanHoa ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/chuanhoa.js?v=2"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ chuẩn hóa.")); document.head.append(s); });
+  // 🔄 hình không gian xoay được: dữ liệu 3D nằm trong dòng "% 3D:" của khối tikzpicture, xoay xong viết lại mã
+  const CO3D = /%[ \t]*3D:[ \t]*\{/;
+  async function xoay(el, code, put) { el.innerHTML = ""; if (!CO3D.test(code)) return; try { await loadAdminJs(); await window.LHMAdmin.load3D(); const r = window.LHM3D.read(code); if (r) window.LHM3D.mount(el, r.sc, [r.az, r.el], put); return !!r; } catch (e) { el.textContent = "⚠️ " + e.message; } }
+  async function xoayDlg(src, title, ok, save) {
+    const d = document.createElement("dialog"), P = [...src.matchAll(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g)].filter(m => CO3D.test(m[0])).map(m => ({ i: m.index, s: m[0], n: m[0] })); d.className = "examDlg lvDlg ppDlg";
+    d.innerHTML = `<form method="dialog"><h3>🔄 Xoay hình – ${esc(title)}</h3>${P.map(() => '<div class="xoay"></div>').join("")}<p class="sm ppSt" role="status"></p><div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary ppSave" disabled>${ok}</button></div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove()); const sv = d.querySelector(".ppSave"), st = d.querySelector(".ppSt");
+    d.querySelectorAll(".xoay").forEach(async (el, k) => { if (await xoay(el, P[k].s, t => { P[k].n = t; sv.disabled = false; }) === false) el.textContent = "⚠️ Dữ liệu 3D của hình đã bị sửa hỏng, không xoay được."; });
+    sv.onclick = async () => { let nw = src; for (const x of [...P].reverse()) nw = nw.slice(0, x.i) + x.n + nw.slice(x.i + x.s.length); sv.disabled = true; st.textContent = "⏳ Đang lưu…"; try { await save(nw); d.close(); } catch (e) { sv.disabled = false; st.textContent = "⚠️ Chưa lưu được: " + e.message; } };
+  }
   // 🖼 Vẽ lại TikZ: AI đọc ảnh của câu, vẽ lại; Thầy so hai hình, sửa mã, chọn rồi lưu. Chỉ thay đúng lệnh \includegraphics, phần còn lại của câu giữ nguyên
   const GFX_RE = () => /\\includegraphics\s*(?:\[[^\]]*\])?\s*\{([^{}]+)\}/g;
   function veLaiDlg(f, doc, q) {
@@ -3704,16 +3718,16 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
     if (!L.length) return toast("Câu này không có ảnh."); const d = document.createElement("dialog"); d.className = "examDlg lvDlg ppDlg"; let k = 0;
     d.innerHTML = `<form method="dialog"><h3>🖼 Vẽ lại TikZ – Câu ${esc(String(q.dno || q.no))}</h3>${L.length > 1 ? `<div class="row wrap vlTabs">${L.map((x, i) => `<button type="button" class="btn sm" data-k="${i}">Ảnh ${i + 1}${x.giai ? " (lời giải)" : ""}</button>`).join("")}</div>` : ""}
       <div class="row wrap"><input class="ppAsk" type="text" maxlength="500" placeholder="Yêu cầu thêm (tuỳ chọn), ví dụ: tô mặt (SAB), SB là nét khuất"><button type="button" class="btn sm primary vlGo">✨ AI vẽ lại</button><button type="button" class="btn sm vlKey">🔑 Khóa AI</button></div>
-      <p class="sm ppSt" role="status"></p><div class="vlTwo"><div><b>Ảnh gốc</b><div class="vlBox vlOld"></div></div><div><b>Hình TikZ</b><div class="vlBox vlNew"></div></div></div>
+      <p class="sm ppSt" role="status"></p><div class="vlTwo"><div><b>Ảnh gốc</b><div class="vlBox vlOld"></div></div><div><b>Hình TikZ</b><div class="vlBox vlNew"></div></div></div><div class="xoay"></div>
       <label class="vlUse"><input type="checkbox" disabled> Dùng hình TikZ này thay ảnh gốc</label>
       <details class="vlC"><summary class="sm">Xem, sửa mã TikZ</summary><textarea rows="12" spellcheck="false" aria-label="Mã TikZ"></textarea></details>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary ppSave" disabled>💾 Lưu lên trang</button></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
     const $v = s => d.querySelector(s), st = $v(".ppSt"), ta = $v("textarea"), use = $v(".vlUse input"), sv = $v(".ppSave"), go = $v(".vlGo"); let busy = false;
-    const draw = () => { const x = L[k], c = { tikz: [] }, el = $v(".vlNew"); el.innerHTML = x.code ? LX.render(`\\begin{center}${x.code}\\end{center}`, c) : '<p class="muted sm">Chưa vẽ.</p>'; drawFigures(el, c); };
+    const draw = () => { const x = L[k], c = { tikz: [] }, el = $v(".vlNew"); el.innerHTML = x.code ? LX.render(`\\begin{center}${x.code}\\end{center}`, c) : '<p class="muted sm">Chưa vẽ.</p>'; drawFigures(el, c); }, quay = () => { const x = L[k]; xoay($v(".xoay"), x.code, t => { if (busy || L[k] !== x) return; x.code = ta.value = t; draw(); upd(); }); };
     const bad = x => !/^\s*\\begin\{tikzpicture\}[\s\S]*\\end\{tikzpicture\}\s*$/.test(x.code) ? "mã phải là một khối tikzpicture" : secBad(x.code);
     const upd = () => { const x = L[k], b = x.code && bad(x); use.disabled = busy || !x.code || !!b; if (b) x.use = false; use.checked = x.use; sv.disabled = busy || !L.some(y => y.use); go.disabled = busy; go.textContent = x.code ? "✨ Vẽ lại lần nữa" : "✨ AI vẽ lại"; ta.readOnly = busy; d.querySelectorAll(".vlTabs button").forEach((t, i) => { t.classList.toggle("primary", i === k); t.disabled = busy; }); return b; };
-    const open = i => { k = i; const x = L[k]; $v(".vlOld").innerHTML = x.url ? `<img src="${esc(x.url)}" alt="Ảnh gốc">` : '<p class="err sm">Không tìm thấy tệp ảnh.</p>'; ta.value = x.code; st.textContent = x.notes.length ? "⚠️ AI lưu ý: " + x.notes.join(" · ") : ""; draw(); upd(); };
+    const open = i => { k = i; const x = L[k]; $v(".vlOld").innerHTML = x.url ? `<img src="${esc(x.url)}" alt="Ảnh gốc">` : '<p class="err sm">Không tìm thấy tệp ảnh.</p>'; ta.value = x.code; st.textContent = x.notes.length ? "⚠️ AI lưu ý: " + x.notes.join(" · ") : ""; draw(); quay(); upd(); };
     const pic = async url => { const im = new Image(); im.src = url; await im.decode(); const s = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.max(1, Math.round((im.naturalWidth || 800) * s)), h = Math.max(1, Math.round((im.naturalHeight || 600) * s)), cv = document.createElement("canvas"); cv.width = w; cv.height = h; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h); return { mime: "image/png", b64: cv.toDataURL("image/png").split(",")[1] }; };
     d.querySelectorAll(".vlTabs button").forEach(b => b.onclick = () => open(+b.dataset.k));
     $v(".ppAsk").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (!busy) go.click(); } };
@@ -3725,7 +3739,7 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
       try { await loadAdminJs(); const r = await window.LHMAdmin.aiVeLai(old.slice(0, x.i) + "[ẢNH CẦN VẼ LẠI]" + old.slice(x.i + x.s.length), await pic(x.url), x.giai, $v(".ppAsk").value.trim(), x.code); x.code = fixTikz(r.code).trim(); x.notes = r.notes; x.use = false; const b = bad(x);
         msg = b ? "⚠️ Mã AI viết bị lỗi: " + b + ". Thầy bấm vẽ lại." : (x.notes.length ? "⚠️ AI lưu ý: " + x.notes.join(" · ") + ". " : "✅ ") + "Thầy so hai hình: điểm, nét khuất, kí hiệu, số liệu. Đúng thì đánh dấu dùng rồi bấm Lưu."; }
       catch (e) { msg = "⚠️ " + (e.message || e); }
-      busy = false; if (!d.isConnected) return; ta.value = x.code; draw(); upd(); st.textContent = msg;
+      busy = false; if (!d.isConnected) return; ta.value = x.code; draw(); quay(); upd(); st.textContent = msg;
     };
     sv.onclick = async () => {
       let nw = old; for (const x of [...L].reverse()) if (x.use) { const a = nw.slice(0, x.i), z = nw.slice(x.i + x.s.length), one = /(^|\n)[ \t]*$/.test(a) && /^[ \t]*(\r?\n|$)/.test(z) && !/\\begin\{center\}\s*$/.test(a); // ảnh đứng riêng một dòng: canh giữa như ảnh cũ
@@ -3771,6 +3785,7 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
     cp.onclick = () => copyText(items.map(x => (x.ok ? "" : "% Câu AI soạn, chưa duyệt đáp án\n") + x.code).join("\n\n")).then(() => toast(`Đã chép mã ${items.length} câu.`), () => toast("Máy chặn sao chép. Thầy bấm 📥 đưa câu vào khung mã rồi chép từ đó."));
     L.onclick = async e => { const b = e.target.closest("button[data-h]"); if (!b) return; if (b.dataset.h === "ma") return copyText(items[+b.dataset.i].code).then(() => toast("Đã chép mã câu này."), () => toast("Máy chặn sao chép.")); const i = +b.dataset.i, x = items[i], at = L.children[i];
       if (b.dataset.h === "bo") { x.code = noFig(x.code); x.q = qsOf(x.code)[0]; return card(i); }
+      if (b.dataset.h === "xoay") return xoayDlg(x.code, "câu AI soạn", "✅ Dùng góc này", async nw => { const q = qsOf(nw)[0]; if (!q || items[i] !== x) throw Error("câu đã thay đổi"); x.code = nw; x.q = q; card(i); });
       at.querySelectorAll("button[data-h]").forEach(y => y.disabled = true); b.textContent = "⏳ Đang vẽ…"; try { await draw(x, true); } catch (er) { toast("Chưa vẽ được hình: " + (er.message || er)); } if (items[i] === x) card(i); };
     pb.onclick = () => { const ok = items.filter(x => x.ok); if (!ok.length) return; put(ok.map(x => x.code.replace(/^(\\begin\{(?:ex|bt)\})/, "$1\n% Câu AI soạn, giáo viên đã duyệt"))); items = []; L.innerHTML = ""; st.textContent = ""; count(); box.hidden = true; };
     go.onclick = async () => {
@@ -3808,7 +3823,7 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
       const note = { tl: "Câu tự luận, máy không đối chiếu được.", none: "⚠️ AI chưa giải lại câu này" + (x.err ? " (" + esc(x.err) + ")" : "") + ". Thầy kiểm tra kĩ.", ok: "✅ AI giải lại độc lập ra cùng đáp án.", fix: "🔧 Đã sửa đáp án cho khớp: " + all + ".", bad: "⚠️ Kết quả lệch nhau: " + all + ". Không nên dùng câu này khi chưa sửa." }[x.st];
       el.className = "soanQ" + (x.st === "bad" ? " bad" : "");
       el.innerHTML = `${questionHTML({ ...q, no: "", dno: "" }, f, c, "practice")}<p><b>Đáp án: ${t === "TL" ? "xem lời giải" : N(key(q))}</b></p><div>${rich(q.solution, f, c)}</div><p class="sm">${note}${x.w.length ? " ⚠️ " + esc(x.w.join("; ")) + "." : ""}</p>
-        <div class="row wrap"><button type="button" class="btn sm" data-h="ve" data-i="${i}">🖼 ${has ? "Vẽ lại hình TikZ" : "Vẽ hình TikZ"}</button><button type="button" class="btn sm" data-h="ma" data-i="${i}">📋 Chép mã</button>${has ? `<button type="button" class="btn sm" data-h="bo" data-i="${i}">Bỏ hình</button><span class="muted sm">Hình do AI vẽ, Thầy xem có đúng đề không.</span>` : ""}</div><label><input type="checkbox" data-i="${i}"${x.ok ? " checked" : ""}> Tôi đã kiểm tra, đáp án đúng</label>`;
+        <div class="row wrap"><button type="button" class="btn sm" data-h="ve" data-i="${i}">🖼 ${has ? "Vẽ lại hình TikZ" : "Vẽ hình TikZ"}</button><button type="button" class="btn sm" data-h="ma" data-i="${i}">📋 Chép mã</button>${has ? `<button type="button" class="btn sm" data-h="bo" data-i="${i}">Bỏ hình</button>${CO3D.test(x.code) ? `<button type="button" class="btn sm" data-h="xoay" data-i="${i}">🔄 Xoay hình</button>` : ""}<span class="muted sm">Hình do AI vẽ, Thầy xem có đúng đề không.</span>` : ""}</div><label><input type="checkbox" data-i="${i}"${x.ok ? " checked" : ""}> Tôi đã kiểm tra, đáp án đúng</label>`;
       lazyTypeset(el); drawFigures(el, c);
     }
   }
