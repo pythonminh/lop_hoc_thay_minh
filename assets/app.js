@@ -433,6 +433,7 @@
     }
   }
   const NEWS = [
+    ["305", "02/01/2027", ["Vật lí 12: Bài 7, Bài 20, Bài 25 (bài tập cuối các chương I, III, IV) có thêm mục Luyện tập mở rộng, tổng 60 câu có lời giải", "Toán 11, Chương VI: Bài 18 đến Bài 21 về luỹ thừa, lôgarit, hàm số mũ và phương trình mũ có thêm mục Luyện tập mở rộng, tổng 80 câu có lời giải"]],
     ["304", "02/01/2027", ["Toán 10, Chương IV Vectơ: Bài 7 đến Bài 11 và Bài tập cuối chương có thêm mục Luyện tập mở rộng, tổng 120 câu có lời giải", "Vật lí 10: Bài 8, 16, 20, 21, 23, 24, 26, 27, 33, 34 có thêm mục Luyện tập mở rộng, tổng 200 câu có lời giải", "Vật lí 11, Chương III: đổi thứ tự các ý trong câu Đúng/Sai của mục Luyện tập mở rộng"]],
     ["303", "02/01/2027", ["Vật lí 11, Chương III: Bài 16 đến Bài 21 có thêm mục Luyện tập mở rộng, tổng 160 câu có lời giải, mở ở nút Bài tập. Bài mở rộng chung trước đây đã chia về từng bài"]],
     ["302", "02/01/2027", ["Vật lí 11, Chương III: thêm Bài mở rộng về điện tích, điện trường và tụ điện, 40 câu vận dụng có lời giải và trang phương pháp"]],
