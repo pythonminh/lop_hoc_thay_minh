@@ -1,0 +1,365 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IX. Tính xác suất theo định nghĩa cổ điển
+% Bài: Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
+% Số câu: 22
+% Nguồn câu hỏi: sách "Học kỳ 2 Toán 10", đề kiểm tra cuối bài; đáp án và lời giải soạn mới
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+\begin{ex}
+	% ID: T10CB-B27-01-TN
+	% Câu gốc: trang 254 câu 1
+	% Mức: TH
+Gieo hai con xúc xắc cân đối và đồng chất. Tính xác suất để hiệu số chấm xuất hiện trên hai con xúc xắc đó bằng $2$.
+\choice
+{$\dfrac{1}{3}$}
+{$\dfrac{1}{7}$}
+{\True $\dfrac{2}{9}$}
+{$\dfrac{3}{8}$}
+\loigiai{
+Các cặp hơn kém nhau $2$: $(1;3)$, $(2;4)$, $(3;5)$, $(4;6)$ và đổi thứ tự, được $8$ kết quả. Xác suất là $\dfrac8{36}=\dfrac29$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-02-TN
+	% Câu gốc: trang 255 câu 2
+	% Mức: TH
+Xếp ngẫu nhiên $2$ bạn nam và $2$ bạn nữ ngồi vào $4$ ghế kê theo hàng ngang. Tính xác suất sao cho nam, nữ ngồi xen kẽ nhau.
+\choice
+{$\dfrac{1}{2}$}
+{$\dfrac{2}{3}$}
+{\True $\dfrac{1}{3}$}
+{$\dfrac{1}{4}$}
+\loigiai{
+$n(\Omega)=4!=24$.\\
+Xen kẽ: chọn giới tính cho ghế đầu có $2$ cách, xếp $2$ nam có $2!$ cách, xếp $2$ nữ có $2!$ cách nên có $2\cdot2!\cdot2!=8$ cách.\\
+Xác suất là $\dfrac{8}{24}=\dfrac13$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-03-TN
+	% Câu gốc: trang 255 câu 3
+	% Mức: TH
+Một hộp đựng $5$ viên bi đỏ, $4$ viên bi xanh. Lấy ngẫu nhiên $3$ viên bi từ hộp đó. Tính xác suất lấy được ít nhất một viên đỏ.
+\choice
+{$\dfrac{1}{21}$}
+{$\dfrac{37}{42}$}
+{$\dfrac{5}{42}$}
+{\True $\dfrac{20}{21}$}
+\loigiai{
+Không có viên đỏ: $\mathrm{C}_4^3=4$ cách trong $\mathrm{C}_9^3=84$ cách. Xác suất là $1-\dfrac4{84}=\dfrac{20}{21}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-04-TN
+	% Câu gốc: trang 255 câu 4
+	% Mức: NB
+Từ một hộp đựng $4$ cái bút bi và $5$ cái bút chì, lấy ngẫu nhiên hai cái bút. Xác suất để lấy được cả hai cái bút bi là
+\choice
+{$\dfrac{1}{3}$}
+{$\dfrac{4}{9}$}
+{$\dfrac{5}{6}$}
+{\True $\dfrac{1}{6}$}
+\loigiai{
+$\dfrac{\mathrm{C}_4^2}{\mathrm{C}_9^2}=\dfrac6{36}=\dfrac16$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-05-TN
+	% Câu gốc: trang 255 câu 5
+	% Mức: TH
+Gieo $2$ con súc sắc cân đối và đồng chất. Xác suất để tổng số chấm xuất hiện trên hai mặt của $2$ con súc sắc đó không vượt quá $5$ là
+\choice
+{$\dfrac{2}{3}$}
+{$\dfrac{7}{18}$}
+{$\dfrac{8}{9}$}
+{\True $\dfrac{5}{18}$}
+\loigiai{
+$n(\Omega)=36$.\\
+Số cách để tổng bằng $2$, $3$, $4$, $5$ lần lượt là $1$, $2$, $3$, $4$; cộng lại được $10$.\\
+Xác suất là $\dfrac{10}{36}=\dfrac5{18}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-06-TN
+	% Câu gốc: trang 255 câu 6
+	% Mức: TH
+Lấy ngẫu nhiên $3$ bi từ một hộp chứa $4$ bi đỏ và $5$ bi vàng. Tính xác suất để $3$ bi lấy ra có ít nhất một bi đỏ.
+\choice
+{$\dfrac{3}{4}$}
+{$\dfrac{10}{21}$}
+{$\dfrac{2}{7}$}
+{\True $\dfrac{37}{42}$}
+\loigiai{
+$1-\dfrac{\mathrm{C}_5^3}{\mathrm{C}_9^3}=1-\dfrac{10}{84}=\dfrac{37}{42}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-07-TN
+	% Câu gốc: trang 255 câu 7
+	% Mức: VD
+Một em bé có bộ $6$ thẻ chữ, trên mỗi thẻ có ghi một chữ cái, trong đó có $3$ thẻ chữ T, một thẻ chữ N, một thẻ chữ H và một thẻ chữ P. Em bé đó xếp ngẫu nhiên $6$ thẻ đó thành một hàng ngang. Tính xác suất em bé xếp được thành dãy \textbf{TNTHPT}.
+\choice
+{\True $\dfrac{1}{120}$}
+{$\dfrac{1}{720}$}
+{$\dfrac{1}{6}$}
+{$\dfrac{1}{20}$}
+\loigiai{
+$n(\Omega)=6!=720$. Ba thẻ chữ T đổi chỗ cho nhau vẫn được cùng một dãy nên có $3!=6$ cách. Xác suất là $\dfrac6{720}=\dfrac1{120}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-08-TN
+	% Câu gốc: trang 255 câu 8
+	% Mức: NB
+Từ các chữ số $1$, $2$, $4$, $6$, $8$, $9$ lấy ngẫu nhiên một chữ số. Xác suất để lấy được chữ số lẻ bằng
+\choice
+{\True $\dfrac{1}{3}$}
+{$\dfrac{1}{2}$}
+{$\dfrac{1}{4}$}
+{$\dfrac{1}{6}$}
+\loigiai{
+Trong $6$ chữ số có $2$ chữ số lẻ là $1$ và $9$. Xác suất là $\dfrac26=\dfrac13$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-09-TN
+	% Câu gốc: trang 255 câu 9
+	% Mức: NB
+Xét phép thử $T$: “Tung một đồng xu cân đối và đồng chất $2$ lần”. Xác suất để lần thứ hai xuất hiện mặt $S$ là
+\choice
+{$0$}
+{$\dfrac{1}{4}$}
+{\True $\dfrac{1}{2}$}
+{$1$}
+\loigiai{
+$\Omega=\{SS;SN;NS;NN\}$, lần thứ hai là $S$: $SS$, $NS$. Xác suất là $\dfrac24=\dfrac12$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-10-TN
+	% Câu gốc: trang 255 câu 10
+	% Mức: TH
+Một đoàn đại biểu gồm $5$ người được chọn ra từ một tổ gồm $8$ nam và $7$ nữ để tham dự hội nghị. Xác suất để chọn được đoàn đại biểu có đúng $2$ người nữ là
+\choice
+{\True $\dfrac{56}{143}$}
+{$\dfrac{140}{429}$}
+{$\dfrac{1}{143}$}
+{$\dfrac{28}{715}$}
+\loigiai{
+$\dfrac{\mathrm{C}_7^2\cdot\mathrm{C}_8^3}{\mathrm{C}_{15}^5}=\dfrac{21\cdot56}{3\,003}=\dfrac{56}{143}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-11-TN
+	% Câu gốc: trang 255 câu 11
+	% Mức: VD
+Gọi $X$ là tập hợp các số tự nhiên gồm $6$ chữ số đôi một khác nhau được tạo thành từ các chữ số $1, 2, 3, 4, 5, 6, 7, 8, 9$. Chọn ngẫu nhiên một số từ tập hợp $X$. Tính xác suất để số được chọn chỉ chứa $3$ chữ số lẻ.
+\choice
+{\True $\dfrac{10}{21}$}
+{$\dfrac{25}{49}$}
+{$\dfrac{1}{3}$}
+{$\dfrac{13}{25}$}
+\loigiai{
+$n(\Omega)=\mathrm{A}_9^6=60\,480$.\\
+Chọn $3$ trong $5$ chữ số lẻ, $3$ trong $4$ chữ số chẵn rồi xếp thứ tự: $\mathrm{C}_5^3\cdot\mathrm{C}_4^3\cdot6!=28\,800$.\\
+Xác suất là $\dfrac{28\,800}{60\,480}=\dfrac{10}{21}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-12-TN
+	% Câu gốc: trang 255 câu 12
+	% Mức: VD
+Có $20$ tấm thẻ được đánh số từ $1$ đến $20$. Chọn ngẫu nhiên ra $8$ tấm thẻ, tính xác suất để có $3$ tấm thẻ mang số lẻ, $5$ tấm thẻ mang số chẵn trong đó chỉ có đúng $1$ tấm thẻ mang số chia hết cho $10$.
+\choice
+{\True $\dfrac{560}{4199}$}
+{$\dfrac{4}{15}$}
+{$\dfrac{11}{15}$}
+{$\dfrac{3639}{4199}$}
+\loigiai{
+Có $10$ số lẻ; $10$ số chẵn, trong đó $2$ số chia hết cho $10$ là $10$ và $20$.\\
+Số cách: $\mathrm{C}_{10}^3\cdot\mathrm{C}_2^1\cdot\mathrm{C}_8^4=120\cdot2\cdot70=16\,800$.\\
+Xác suất là $\dfrac{16\,800}{\mathrm{C}_{20}^8}=\dfrac{16\,800}{125\,970}=\dfrac{560}{4\,199}$.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+\begin{ex}
+	% ID: T10CB-B27-01-DS
+	% Câu gốc: trang 256 câu 1
+	% Mức: TH
+Gieo một con xúc xắc cân đối đồng chất một lần.
+\choiceTF
+{Xác suất để số chấm xuất hiện là một số chia hết cho $3$ là $\dfrac{1}{6}$}
+{\True Xác suất để số chấm xuất hiện là một số chẵn là $\dfrac{1}{2}$}
+{\True Xác suất để số chấm xuất hiện là một số chia hết cho $2$ và $3$ là $\dfrac{1}{6}$}
+{\True Xác suất để số chấm xuất hiện là một số nguyên tố là $\dfrac{1}{2}$}
+\loigiai{
+\begin{itemchoice}
+\item Các mặt $3$, $6$: xác suất là $\dfrac26=\dfrac13$.
+\item Các mặt $2$, $4$, $6$: xác suất là $\dfrac36=\dfrac12$.
+\item Chỉ có mặt $6$: xác suất là $\dfrac16$.
+\item Các mặt $2$, $3$, $5$: xác suất là $\dfrac36=\dfrac12$.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-02-DS
+	% Câu gốc: trang 256 câu 2
+	% Mức: TH
+Gieo một con xúc sắc cân đối đồng chất $2$ lần. Xét tính đúng-sai của các khẳng định sau
+\choiceTF
+{Xác suất của biến cố “Tổng số chấm của hai lần gieo chia hết cho $5$” bằng $0$}
+{Xác suất của biến cố “Tổng số chấm của hai lần gieo lớn hơn $6$” bằng $\dfrac{1}{4}$}
+{\True Xác suất của biến cố “Lần thứ nhất xuất hiện mặt $2$ chấm” bằng $\dfrac{1}{6}$}
+{\True Số phần tử của không gian mẫu là $36$}
+\loigiai{
+\begin{itemchoice}
+\item Tổng bằng $5$ có $4$ kết quả, tổng bằng $10$ có $3$ kết quả. Xác suất là $\dfrac7{36}$.
+\item Tổng bằng $7,8,9,10,11,12$ có $6+5+4+3+2+1=21$ kết quả. Xác suất là $\dfrac{21}{36}=\dfrac7{12}$.
+\item Có $6$ kết quả $(2;b)$ nên xác suất là $\dfrac6{36}=\dfrac16$.
+\item $n(\Omega)=6\cdot6=36$.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-03-DS
+	% Câu gốc: trang 256 câu 3
+	% Mức: VDC
+Một thư viện có $10$ cuốn truyện cổ tích, $10$ cuốn truyện truyền thuyết và $8$ cuốn truyện khoa học viễn tưởng. Chọn ngẫu nhiên $4$ cuốn truyện để đọc. Xét tính đúng-sai của các khẳng định sau
+\choiceTF
+{\True Xác suất của biến cố “Có đúng hai loại cuốn truyện được chọn” là $\dfrac{1997}{4095}$}
+{Xác suất của biến cố “Cả $3$ loại cuốn truyện đều được chọn” là $\dfrac{32}{819}$}
+{\True Xác suất của biến cố “Có đúng $3$ cuốn truyện cổ tích được chọn” là $\dfrac{48}{455}$}
+{\True Số phần tử của không gian mẫu là $20475$}
+\loigiai{
+\begin{itemchoice}
+\item Đúng hai loại: $(\mathrm{C}_{20}^4-2\mathrm{C}_{10}^4)+2(\mathrm{C}_{18}^4-\mathrm{C}_{10}^4-\mathrm{C}_8^4)=4\,425+2\cdot2\,780=9\,985$. Xác suất là $\dfrac{9\,985}{20\,475}=\dfrac{1\,997}{4\,095}$.
+\item Một loại: $2\cdot210+70=490$ cách. Cả ba loại: $20\,475-490-9\,985=10\,000$ cách. Xác suất là $\dfrac{10\,000}{20\,475}=\dfrac{400}{819}$.
+\item $\dfrac{\mathrm{C}_{10}^3\cdot18}{20\,475}=\dfrac{2\,160}{20\,475}=\dfrac{48}{455}$.
+\item $n(\Omega)=\mathrm{C}_{28}^4=20\,475$.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-04-DS
+	% Câu gốc: trang 256 câu 4
+	% Mức: TH
+Trên kệ sách có $4$ quyển sách Toán, $3$ quyển sách Lý và $2$ quyển sách Hóa. Lấy ngẫu nhiên $3$ quyển sách để đọc. Các mệnh đề sau đúng hay sai?
+\choiceTF
+{\True Số phần tử của không gian mẫu là $n(\Omega)=84$}
+{\True Xác suất của biến cố $A$: “$3$ quyển lấy ra thuộc $3$ môn khác nhau” là $\mathrm{P}(A)=\dfrac{2}{7}$}
+{Xác suất của biến cố $B$: “$3$ quyển lấy ra đều là Toán” là $\mathrm{P}(B)=\dfrac{1}{12}$}
+{\True Xác suất của biến cố $C$: “$3$ quyển lấy ra có ít nhất $1$ quyển Toán” là $\mathrm{P}(C)=\dfrac{37}{42}$}
+\loigiai{
+\begin{itemchoice}
+\item $n(\Omega)=\mathrm{C}_9^3=84$.
+\item $n(A)=4\cdot3\cdot2=24$ nên $\mathrm{P}(A)=\dfrac{24}{84}=\dfrac27$.
+\item $n(B)=\mathrm{C}_4^3=4$ nên $\mathrm{P}(B)=\dfrac{4}{84}=\dfrac1{21}$.
+\item Không có quyển Toán nào: $\mathrm{C}_5^3=10$ cách. Vậy $\mathrm{P}(C)=1-\dfrac{10}{84}=\dfrac{37}{42}$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+\begin{ex}
+	% ID: T10CB-B27-01-TLN
+	% Câu gốc: trang 256 câu 1
+	% Mức: TH
+Trên giá sách có $4$ quyển sách toán, $5$ quyển sách lý, $6$ quyển sách hóa. Lấy ngẫu nhiên $3$ quyển sách. Tính xác suất để $3$ quyển sách được lấy ra có ít nhất một quyển sách toán (làm tròn kết quả đến hàng phần trăm).
+\shortans[oly]{0{,}64}
+\loigiai{
+Không có sách toán: $\mathrm{C}_{11}^3=165$ trong $\mathrm{C}_{15}^3=455$ cách. Xác suất là $1-\dfrac{165}{455}\approx0{,}64$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-02-TLN
+	% Câu gốc: trang 257 câu 2
+	% Mức: VD
+Một hộp chứa $18$ quả bóng trong đó có $9$ quả màu trắng, $6$ quả màu đen và $3$ quả màu vàng. Lấy ngẫu nhiên đồng thời $5$ quả. Biết xác suất để trong $5$ quả bóng lấy ra có ít nhất $1$ quả màu vàng là $\dfrac{a}{b}$ (với $\dfrac{a}{b}$ là phân số tối giản). Tính $a+b$.
+\shortans[oly]{673}
+\loigiai{
+$n(\Omega)=\mathrm{C}_{18}^5=8\,568$.\\
+Không có quả vàng nào: $\mathrm{C}_{15}^5=3\,003$ cách.\\
+Xác suất cần tìm là $1-\dfrac{3\,003}{8\,568}=\dfrac{5\,565}{8\,568}=\dfrac{265}{408}$.\\
+Vậy $a+b=265+408=673$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-03-TLN
+	% Câu gốc: trang 257 câu 3
+	% Mức: VD
+Một bộ đề thi toán học sinh giỏi lớp $12$ mà mỗi đề gồm $5$ câu được chọn từ $15$ câu dễ, $10$ câu trung bình và $5$ câu khó. Một đề thi được gọi là “Tốt” nếu trong đề thi có cả ba loại câu dễ, trung bình và khó, đồng thời số câu dễ không ít hơn $2$. Lấy ngẫu nhiên một đề thi trong bộ đề trên. Tìm xác suất để đề thi lấy ra là một đề thi “Tốt” (kết quả làm tròn đến hàng phần mười).
+\shortans[oly]{0{,}4}
+\loigiai{
+$n(\Omega)=\mathrm{C}_{30}^5=142\,506$.\\
+Các trường hợp (dễ, trung bình, khó):\\
+$(2;2;1)$: $105\cdot45\cdot5=23\,625$; $(2;1;2)$: $105\cdot10\cdot10=10\,500$; $(3;1;1)$: $455\cdot10\cdot5=22\,750$.\\
+Tổng là $56\,875$. Xác suất là $\dfrac{56\,875}{142\,506}\approx0{,}4$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-04-TLN
+	% Câu gốc: trang 257 câu 4
+	% Mức: VD
+Cho đa giác đều $20$ đỉnh $A_1A_2\ldots A_{20}$ nội tiếp đường tròn tâm $O$. Chọn ngẫu nhiên ba đỉnh của đa giác đó, tính xác suất để ba đỉnh được chọn là ba đỉnh của một tam giác vuông (làm tròn kết quả đến chữ số thập phân thứ hai).
+\shortans[oly]{0{,}16}
+\loigiai{
+$n(\Omega)=\mathrm{C}_{20}^3=1\,140$.\\
+Tam giác vuông nội tiếp đường tròn có cạnh huyền là đường kính. Đa giác có $10$ đường kính nối hai đỉnh, mỗi đường kính ghép với $18$ đỉnh còn lại: $10\cdot18=180$ tam giác.\\
+Xác suất là $\dfrac{180}{1\,140}=\dfrac3{19}\approx0{,}16$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-05-TLN
+	% Câu gốc: trang 257 câu 5
+	% Mức: VD
+Gọi $S$ là tập hợp tất cả các số tự nhiên có $4$ chữ số đôi một khác nhau và các chữ số thuộc tập hợp $\{1;2;3;4;5;6;7\}$. Chọn ngẫu nhiên một số thuộc $S$, xác suất để số đó không có hai chữ số liên tiếp nào cùng chẵn bằng bao nhiêu (kết quả làm tròn đến hàng phần trăm)?
+\shortans[oly]{0{,}63}
+\loigiai{
+$n(\Omega)=\mathrm{A}_7^4=840$. Có $3$ chữ số chẵn, $4$ chữ số lẻ.\\
+Không có chữ số chẵn: $4!=24$ số.\\
+Đúng $1$ chữ số chẵn: $4\cdot3\cdot\mathrm{A}_4^3=288$ số.\\
+Đúng $2$ chữ số chẵn không kề nhau: $3$ cách chọn vị trí, $\mathrm{A}_3^2\cdot\mathrm{A}_4^2=72$ cách xếp: $216$ số.\\
+Có $3$ chữ số chẵn thì luôn có hai chữ số chẵn kề nhau.\\
+Xác suất là $\dfrac{24+288+216}{840}\approx0{,}63$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B27-06-TLN
+	% Câu gốc: trang 257 câu 6
+	% Mức: VDC
+Một quân vua được đặt trên một ô giữa bàn cờ vua. Mỗi bước di chuyển, quân vua được chuyển sang một ô khác chung cạnh hoặc chung đỉnh với ô đang đứng (xem hình minh họa). Bạn An di chuyển quân vua ngẫu nhiên $3$ bước. Tính xác suất để sau $3$ bước đi quân vua trở về ô xuất phát (làm tròn kết quả đến hàng phần trăm).
+\begin{center}
+\includegraphics[width=7.0cm]{images/T10CB-279-1.png}
+\end{center}
+\shortans[oly]{0{,}05}
+\loigiai{
+Mỗi bước có $8$ cách đi nên $n(\Omega)=8^3=512$.\\
+Để về ô cũ sau $3$ bước, sau bước $2$ quân vua phải ở một ô kề ô xuất phát, bước $3$ đi về.\\
+Bước $1$ đến ô chung cạnh ($4$ ô): có $4$ ô vừa kề ô đó vừa kề ô xuất phát. Bước $1$ đến ô chung đỉnh ($4$ ô): có $2$ ô như vậy.\\
+Số cách là $4\cdot4+4\cdot2=24$. Xác suất là $\dfrac{24}{512}\approx0{,}05$.
+}
+\end{ex}

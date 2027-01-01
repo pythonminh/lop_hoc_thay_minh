@@ -1,0 +1,353 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương VIII. Đại số tổ hợp
+% Bài: Bài 24. Hoán vị, chỉnh hợp và tổ hợp
+% Số câu: 22
+% Nguồn câu hỏi: sách "Học kỳ 2 Toán 10", đề kiểm tra cuối bài; đáp án và lời giải soạn mới
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+\begin{ex}
+	% ID: T10CB-B24-01-TN
+	% Câu gốc: trang 213 câu 1
+	% Mức: NB
+Số cách chọn $3$ học sinh từ $5$ học sinh là
+\choice
+{$3!$}
+{\True $\mathrm{C}_5^3$}
+{$15$}
+{$\mathrm{A}_5^3$}
+\loigiai{
+Mỗi cách chọn là một tổ hợp chập $3$ của $5$: $\mathrm{C}_5^3$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-02-TN
+	% Câu gốc: trang 213 câu 2
+	% Mức: NB
+Cho tập hợp $X$ gồm $10$ phần tử. Số các hoán vị của $10$ phần tử của tập hợp $X$ là
+\choice
+{$2^{10}$}
+{$10^{10}$}
+{\True $10!$}
+{$10^2$}
+\loigiai{
+Số hoán vị của $n$ phần tử là $n!$. Với $n=10$ được $10!$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-03-TN
+	% Câu gốc: trang 213 câu 3
+	% Mức: NB
+Có bao nhiêu cách sắp xếp chỗ ngồi cho $8$ người khách vào $8$ ghế kê thành một dãy?
+\choice
+{\True $40\,320$}
+{$56$}
+{$28$}
+{$64$}
+\loigiai{
+$8!=40\,320$ cách.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-04-TN
+	% Câu gốc: trang 213 câu 4
+	% Mức: NB
+Cho tập $A=\{1;2;3;5;7;9\}$. Từ tập $A$ có thể lập được bao nhiêu số tự nhiên là số gồm bốn chữ số khác nhau?
+\choice
+{$720$}
+{\True $360$}
+{$120$}
+{$24$}
+\loigiai{
+$\mathrm{A}_6^4=360$ số.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-05-TN
+	% Câu gốc: trang 213 câu 5
+	% Mức: TH
+Cho $10$ điểm, không có $3$ điểm nào thẳng hàng. Hỏi có bao nhiêu đường thẳng khác nhau tạo bởi $2$ trong $10$ điểm nói trên?
+\choice
+{Một số khác}
+{$90$}
+{\True $45$}
+{$20$}
+\loigiai{
+Cứ $2$ điểm xác định một đường thẳng, không có $3$ điểm thẳng hàng nên các đường thẳng này khác nhau. Có $\mathrm{C}_{10}^2=45$ đường thẳng.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-06-TN
+	% Câu gốc: trang 213 câu 6
+	% Mức: TH
+Có bao nhiêu cách mắc nối tiếp $4$ bóng đèn được chọn từ $6$ bóng đèn khác nhau?
+\choice
+{$15$}
+{$17280$}
+{\True $360$}
+{$24$}
+\loigiai{
+Chọn và xếp thứ tự $4$ trong $6$ bóng: $\mathrm{A}_6^4=360$ cách.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-07-TN
+	% Câu gốc: trang 213 câu 7
+	% Mức: NB
+Trong một lớp học có $20$ bạn học sinh, hỏi có bao nhiêu cách chọn ra một bạn để làm lớp trưởng và một bạn khác làm lớp phó?
+\choice
+{$\mathrm{A}_{20}^{18}$}
+{\True $\mathrm{A}_{20}^2$}
+{$20^2$}
+{$\mathrm{C}_{20}^2$}
+\loigiai{
+Hai chức vụ khác nhau nên có thứ tự: $\mathrm{A}_{20}^2$ cách.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-08-TN
+	% Câu gốc: trang 213 câu 8
+	% Mức: NB
+Có bao nhiêu cách xếp khác nhau cho $5$ người ngồi vào một bàn dài?
+\choice
+{$5$}
+{$25$}
+{$20$}
+{\True $120$}
+\loigiai{
+Mỗi cách xếp là một hoán vị của $5$ người: $5!=120$ cách.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-09-TN
+	% Câu gốc: trang 213 câu 9
+	% Mức: NB
+Với $n$ là số nguyên dương bất kì, $n\ge 4$, công thức nào dưới đây đúng?
+\choice
+{$\mathrm{A}_n^4=\dfrac{(n-4)!}{n!}$}
+{$\mathrm{A}_n^4=\dfrac{4!}{(n-4)!}$}
+{$\mathrm{A}_n^4=\dfrac{n!}{4!(n-4)!}$}
+{\True $\mathrm{A}_n^4=\dfrac{n!}{(n-4)!}$}
+\loigiai{
+$\mathrm{A}_n^k=\dfrac{n!}{(n-k)!}$, với $k=4$ được $\dfrac{n!}{(n-4)!}$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-10-TN
+	% Câu gốc: trang 213 câu 10
+	% Mức: NB
+Cho tập $M$ có $10$ phần tử. Số tập con gồm $2$ phần tử của $M$ là
+\choice
+{$\mathrm{A}_{10}^8$}
+{$\mathrm{A}_{10}^2$}
+{\True $\mathrm{C}_{10}^2$}
+{$10^2$}
+\loigiai{
+Mỗi tập con $2$ phần tử là một tổ hợp chập $2$ của $10$: $\mathrm{C}_{10}^2$.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-11-TN
+	% Câu gốc: trang 213 câu 11
+	% Mức: VD
+Cho hai đường thẳng song song $d_1$ và $d_2$. Trên $d_1$ lấy $17$ điểm phân biệt, trên $d_2$ lấy $20$ điểm phân biệt. Tính số tam giác mà có các đỉnh được chọn từ $37$ điểm này.
+\choice
+{$5960$}
+{$5690$}
+{$5590$}
+{\True $5950$}
+\loigiai{
+Tam giác có $2$ đỉnh trên $d_1$, $1$ đỉnh trên $d_2$: $\mathrm{C}_{17}^2\cdot20=2\,720$.\\
+Tam giác có $1$ đỉnh trên $d_1$, $2$ đỉnh trên $d_2$: $17\cdot\mathrm{C}_{20}^2=3\,230$.\\
+Tất cả $2\,720+3\,230=5\,950$ tam giác.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-12-TN
+	% Câu gốc: trang 213 câu 12
+	% Mức: TH
+Có $3$ bạn nam và $3$ bạn nữ được xếp vào một ghế dài có $6$ vị trí. Hỏi có bao nhiêu cách xếp sao cho nam và nữ ngồi xen kẽ lẫn nhau?
+\choice
+{$48$}
+{\True $72$}
+{$24$}
+{$36$}
+\loigiai{
+Chọn giới tính cho vị trí đầu: $2$ cách; xếp $3$ nam: $3!$ cách; xếp $3$ nữ: $3!$ cách. Có $2\cdot3!\cdot3!=72$ cách.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+\begin{ex}
+	% ID: T10CB-B24-01-DS
+	% Câu gốc: trang 214 câu 1
+	% Mức: TH
+Một hộp đựng $5$ viên bi trắng, $3$ viên bi xanh.
+\choiceTF
+{\True Số cách chọn ra $1$ viên bi là $8$}
+{Số cách chọn ra $2$ viên bi khác màu là $8$}
+{\True Số cách chọn ra $2$ viên bi cùng màu là $13$}
+{\True Số cách chọn ra $3$ bi có đủ $2$ màu là $45$}
+\loigiai{
+\begin{itemchoice}
+\item $5+3=8$ cách.
+\item $5\cdot3=15$ cách.
+\item $\mathrm{C}_5^2+\mathrm{C}_3^2=10+3=13$ cách.
+\item $\mathrm{C}_8^3-\mathrm{C}_5^3-\mathrm{C}_3^3=56-10-1=45$ cách.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-02-DS
+	% Câu gốc: trang 214 câu 2
+	% Mức: VD
+Một tổ học sinh gồm $4$ nam và $3$ nữ.
+\choiceTF
+{\True Số cách xếp tổ học sinh này theo $1$ hàng dọc là $7!$}
+{Số cách xếp tổ học sinh này theo $1$ hàng dọc sao cho nam nữ xen kẽ nhau là $4!\cdot 3!\cdot 2$}
+{\True Số cách xếp tổ học sinh này theo $1$ hàng dọc sao cho các học sinh nữ đứng kề nhau là $3!\cdot 5!$}
+{Số cách chọn ra $3$ học sinh để trực lớp sao cho phải có ít nhất $1$ nam là $31$}
+\loigiai{
+\begin{itemchoice}
+\item Xếp $7$ học sinh thành hàng dọc có $7!$ cách.
+\item Có $4$ nam và $3$ nữ nên muốn xen kẽ thì nam phải đứng ở hai đầu: chỉ có $4!\cdot3!$ cách.
+\item Coi $3$ nữ là một khối: xếp khối với $4$ nam có $5!$ cách, đổi chỗ trong khối có $3!$ cách. Tất cả $3!\cdot5!$ cách.
+\item Lấy tất cả trừ trường hợp toàn nữ: $\mathrm{C}_7^3-\mathrm{C}_3^3=35-1=34$ cách.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-03-DS
+	% Câu gốc: trang 214 câu 3
+	% Mức: VD
+Trong một hộp bánh có $6$ loại bánh nhân thịt và $4$ loại bánh nhân đậu xanh.
+\choiceTF
+{Có $480$ cách chọn ra $3$ loại bánh nhân thịt và $3$ loại bánh nhân đậu xanh}
+{Có $5$ cách chọn ra $5$ loại bánh sao cho không có loại bánh nhân đậu xanh nào cả}
+{\True Có $96$ cách chọn ra $3$ loại bánh gồm có cả nhân thịt và nhân đậu xanh}
+{Có $120$ cách chọn ra $6$ loại bánh sao cho số loại bánh nhân thịt nhiều hơn loại bánh nhân đậu xanh}
+\loigiai{
+\begin{itemchoice}
+\item $\mathrm{C}_6^3\cdot\mathrm{C}_4^3=20\cdot4=80$ cách.
+\item $\mathrm{C}_6^5=6$ cách.
+\item $\mathrm{C}_6^1\cdot\mathrm{C}_4^2+\mathrm{C}_6^2\cdot\mathrm{C}_4^1=36+60=96$ cách.
+\item $\mathrm{C}_6^6+\mathrm{C}_6^5\cdot\mathrm{C}_4^1+\mathrm{C}_6^4\cdot\mathrm{C}_4^2=1+24+90=115$ cách.
+\end{itemchoice}
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-04-DS
+	% Câu gốc: trang 214 câu 4
+	% Mức: VD
+Đội văn nghệ của nhà trường gồm $4$ học sinh lớp 12A, $3$ học sinh lớp 12B và $2$ học sinh lớp 12C. Chọn ngẫu nhiên $5$ học sinh từ đội văn nghệ để biểu diễn trong lễ bế giảng.
+\choiceTF
+{\True Chọn $5$ học sinh tùy ý từ $9$ học sinh có $126$ cách}
+{\True Chọn $5$ học sinh chỉ có lớp 12A và 12B có $21$ cách}
+{Chọn $5$ học sinh chỉ có lớp 12B và 12C có $2$ cách}
+{Có $90$ cách chọn sao cho lớp nào cũng có học sinh được chọn}
+\loigiai{
+\begin{itemchoice}
+\item $\mathrm{C}_9^5=126$ cách.
+\item Chọn $5$ trong $7$ học sinh của 12A và 12B: $\mathrm{C}_7^5=21$ cách.
+\item Hai lớp 12B và 12C có đúng $5$ học sinh nên chỉ có $\mathrm{C}_5^5=1$ cách.
+\item Vắng 12C: $21$ cách; vắng 12B: $\mathrm{C}_6^5=6$ cách; vắng 12A: $1$ cách. Mỗi lớp đều có người: $126-21-6-1=98$ cách.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+\begin{ex}
+	% ID: T10CB-B24-01-TLN
+	% Câu gốc: trang 214 câu 1
+	% Mức: VD
+Từ các chữ số $1$; $2$; $3$; $4$; $5$; $6$; $7$; $8$. Có thể lập được bao nhiêu số tự nhiên có ba chữ số khác nhau và chia hết cho $3$?
+\shortans[oly]{120}
+\loigiai{
+Nhóm theo số dư khi chia cho $3$: dư $0$: $\{3;6\}$; dư $1$: $\{1;4;7\}$; dư $2$: $\{2;5;8\}$.\\
+Ba chữ số có tổng chia hết cho $3$: cùng dư $1$ ($1$ bộ), cùng dư $2$ ($1$ bộ), hoặc mỗi nhóm một số ($2\cdot3\cdot3=18$ bộ).\\
+Có $20\cdot3!=120$ số.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-02-TLN
+	% Câu gốc: trang 214 câu 2
+	% Mức: TH
+Cần xếp một nhóm $4$ học sinh ngồi vào một dãy $4$ chiếc ghế. Nếu bạn Nga (một thành viên trong nhóm) nhất định muốn ngồi vào chiếc ghế ngoài cùng bên trái, thì có bao nhiêu cách xếp?
+\shortans[oly]{6}
+\loigiai{
+Nga ngồi ghế ngoài cùng bên trái: $1$ cách.\\
+Xếp $3$ bạn còn lại vào $3$ ghế: $3!=6$ cách.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-03-TLN
+	% Câu gốc: trang 214 câu 3
+	% Mức: VD
+Trong một tổ có $6$ học sinh nữ và $10$ học sinh nam. Hạnh là một trong $6$ học sinh nữ, Huy là một trong $10$ học sinh nam. Cô chủ nhiệm cần chọn ra $5$ bạn trong tổ để tham gia hoạt động văn nghệ nhân ngày 20/11 sắp tới. Hỏi cô chủ nhiệm có bao nhiêu cách chọn sao cho có ít nhất $2$ bạn nữ, biết Hạnh và Huy đều không tham gia?
+\shortans[oly]{1246}
+\loigiai{
+Còn $5$ nữ và $9$ nam, chọn $5$ bạn: $\mathrm{C}_{14}^5=2\,002$ cách.\\
+Không có nữ: $\mathrm{C}_9^5=126$. Đúng $1$ nữ: $5\cdot\mathrm{C}_9^4=630$.\\
+Có $2\,002-126-630=1\,246$ cách.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-04-TLN
+	% Câu gốc: trang 215 câu 4
+	% Mức: VDC
+Cho tập hợp $A=\{0;1;2;3;4;5;6;7\}$. Có bao nhiêu số tự nhiên chẵn có $6$ chữ số khác nhau được lập thành từ các chữ số của tập $A$, đồng thời phải có mặt ba chữ số $0;1;2$ và chúng đứng cạnh nhau?
+\shortans[oly]{624}
+\loigiai{
+Coi $0$, $1$, $2$ là một khối gồm $3$ chữ số liền nhau, ba chữ số còn lại lấy từ $\{3;4;5;6;7\}$.\\
+Khối ở cuối: chữ số cuối là $0$ hoặc $2$ nên khối có $4$ cách xếp, ba chữ số đầu có $\mathrm{A}_5^3=60$ cách: $240$ số.\\
+Khối ở đầu: chữ số đầu khác $0$ nên khối có $4$ cách xếp; chữ số cuối là $4$ hoặc $6$; hai chữ số còn lại $\mathrm{A}_4^2=12$ cách: $4\cdot2\cdot12=96$ số.\\
+Khối ở giữa ($2$ vị trí): $2\cdot3!\cdot2\cdot12=288$ số.\\
+Tất cả $240+96+288=624$ số.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-05-TLN
+	% Câu gốc: trang 215 câu 5
+	% Mức: VD
+Từ các chữ số của tập hợp $\{0;1;2;3;4;5\}$, có thể lập được bao nhiêu số tự nhiên có $5$ chữ số đôi một khác nhau mà trong đó nhất thiết phải có mặt chữ số $0$?
+\shortans[oly]{480}
+\loigiai{
+Chữ số $0$ không đứng đầu nên có $4$ vị trí.\\
+Bốn vị trí còn lại xếp $4$ trong $5$ chữ số khác $0$: $\mathrm{A}_5^4=120$ cách.\\
+Có $4\cdot120=480$ số.
+}
+\end{ex}
+
+\begin{ex}
+	% ID: T10CB-B24-06-TLN
+	% Câu gốc: trang 215 câu 6
+	% Mức: VD
+Cho tứ giác $ABCD$. Trên mỗi cạnh $AB$, $BC$, $CD$, $DA$ lấy $6$ điểm phân biệt và không có điểm nào trùng với $4$ đỉnh $A$, $B$, $C$, $D$. Hỏi từ $28$ điểm đã cho lập được bao nhiêu tam giác?
+\shortans[oly]{3052}
+\loigiai{
+Chọn $3$ trong $28$ điểm: $\mathrm{C}_{28}^3=3\,276$ cách.\\
+Mỗi cạnh có $6+2=8$ điểm thẳng hàng (kể cả hai đỉnh) nên phải bỏ $4\cdot\mathrm{C}_8^3=224$ bộ.\\
+Có $3\,276-224=3\,052$ tam giác.
+}
+\end{ex}

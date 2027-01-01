@@ -421,6 +421,7 @@
     }
   }
   const NEWS = [
+    ["294", "01/01/2027", ["Toán 10 học kì II: thêm 13 đề kiểm tra cuối bài (Bài 15 đến Bài 27), 287 câu có lời giải, nằm trong từng bài ở mục Đề ôn"]],
     ["293", "01/01/2027", ["Toán 10 và Toán 11: thêm mỗi lớp 4 đề ôn học kì II (12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn), có lời giải từng câu"]],
     ["292", "01/01/2027", ["Toán 12 Chương V: thêm chuyên đề Tâm tỉ cự và cực trị trong không gian Oxyz, gồm lý thuyết, phương pháp 13 dạng, 156 câu có lời giải và 4 đề ôn"]],
     ["291", "01/01/2027", ["Toán 9: thêm 30 đề ôn thi vào lớp 10 có lời giải"]],
