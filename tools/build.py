@@ -180,3 +180,10 @@ if __name__ == "__main__":
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import weeks; weeks.main()
     except Exception as e: print("tuần học:", e)
+    try:  # nhắc khi bài tập có dạng mà phương pháp (pp.tex) chưa có, hoặc ngược lại
+        import io, contextlib, sync_pp
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf): sync_pp.main()
+        last = [l for l in buf.getvalue().splitlines() if l.startswith("Tổng:")]
+        if last: print("Phương pháp so với bài tập —", last[0], "Chi tiết: python3 tools/sync_pp.py")
+    except Exception as e: print("đối chiếu phương pháp:", e)
