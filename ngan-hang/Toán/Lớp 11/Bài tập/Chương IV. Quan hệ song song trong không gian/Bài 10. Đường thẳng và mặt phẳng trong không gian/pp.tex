@@ -56,7 +56,16 @@ $6$ mặt bên và $1$ mặt đáy, tất cả $7$ mặt.
 
 \loigiai{
 
-$A$ và $M$ là hai điểm chung nên giao tuyến là $AM$.
+\begin{itemize}
+    \item Xét hai mặt phẳng $(ABM)$ và $(ACD)$:
+    \item Điểm $A$ là điểm chung thứ nhất của hai mặt phẳng $(ABM)$ và $(ACD)$ vì $A \in (ABM)$ và $A \in (ACD)$.
+    \item Điểm $M$ là điểm chung thứ hai của hai mặt phẳng $(ABM)$ và $(ACD)$ vì:
+    \begin{itemize}
+        \item $M \in CD$ mà $CD \subset (ACD) \Rightarrow M \in (ACD)$.
+        \item $M \in (ABM)$ (theo giả thiết).
+    \end{itemize}
+    \item Vậy giao tuyến của hai mặt phẳng $(ABM)$ và $(ACD)$ là đường thẳng $AM$.
+\end{itemize}
 \begin{center}
 \begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
 % 3D: {"diem":{"A":[2,1,4],"B":[0,0,0],"C":[4,0,0],"D":[1,4,0],"M":{"tren":["C","D"],"t":0.5}},"mat":[["A","B","C"],["A","C","D"],["A","D","B"],["B","C","D"]],"doan":[["A","M","xet"]]} @78,14
