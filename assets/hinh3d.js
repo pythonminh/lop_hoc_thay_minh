@@ -1,7 +1,8 @@
 /* hinh3d.js — hình không gian xoay được (ADMIN): hình lưu bằng tọa độ 3D, trang tự chiếu song song, tự tính nét khuất theo góc nhìn rồi xuất TikZ thuần.
    Dữ liệu 3D nằm trong một dòng chú thích "% 3D: {…} @góc ngang,góc cao" của khối tikzpicture nên lần sau vẫn xoay lại được.
    Cảnh: { diem: {A:[x,y,z], M:{tren:["S","A"],t:0.4}, G:{tam:["S","A","B"],w:[1,1,1]}, N:{cat:["A","B","C","D"]}, H:{chieu:"S",len:["A","B","C"]}},
-           mat: [["S","A","B"],…], doan: [["M","N","xet"],…], nen: [["M","N","P"],…], vuong: [["S","H","A"],…], kt: [["ss","M","N","A","B"],…] } */
+           mat: [["S","A","B"],…], doan: [["M","N","xet"],…], nen: [["M","N","P"],…], vuong: [["S","H","A"],…], kt: [["ss","M","N","A","B"],…],
+           net: {"M|S":"lien","A|B":"dut"} } — nét Thầy chỉnh tay cho từng đoạn nối hai điểm kề nhau, giữ nguyên khi xoay; đoạn không có ở đây thì tự tính */
 (global => {
   "use strict";
   const E = 1e-6, sub = (a, b) => a.map((x, i) => x - b[i]), add = (a, b, k = 1) => a.map((x, i) => x + k * b[i]), dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], len = a => Math.sqrt(dot(a, a)), unit = a => { const l = len(a) || 1; return a.map(x => x / l); };
@@ -21,7 +22,7 @@
     };
     Object.keys(D).forEach(get); return P;
   }
-  const KIEU = ["phu", "xet", "vuong", "ketqua"], gon = sc => Object.fromEntries(["diem", "mat", "doan", "nen", "vuong"].filter(k => sc[k] && (k === "diem" || sc[k].length)).map(k => [k, sc[k]]));
+  const KIEU = ["phu", "xet", "vuong", "ketqua"], gon = sc => Object.fromEntries(["diem", "mat", "doan", "nen", "vuong"].filter(k => sc[k] && (k === "diem" || sc[k].length)).map(k => [k, sc[k]]).concat(Object.keys(sc.net || {}).length ? [["net", sc.net]] : []));
   const HANG = ["canh", "phu", "vuong", "xet", "ketqua"]; // thứ tự ưu tiên khi hai đoạn trùng nhau
   const KT = { ss: "song song", vg: "vuông góc", tl: "tỉ lệ", th: "thẳng hàng", vm: "vuông góc với mặt phẳng", sm: "song song với mặt phẳng" };
   const check = sc => { try { return soat(sc); } catch { return ["dữ liệu sai mẫu"]; } }; // trả mảng lỗi; rỗng là đạt
@@ -31,7 +32,7 @@
     if (names.length < 4 || names.length > 30) er.push("số điểm phải từ 4 đến 30"); if (F.length < 3) er.push("thiếu danh sách mặt của khối");
     const use = l => l.every(n => P[n] || (er.push(`điểm ${n} chưa khai báo`), false));
     for (const f of F) { if (arr(f).length < 3) { er.push("mặt phải có ít nhất 3 đỉnh"); continue; } if (!use(f)) continue; const q = f.map(n => P[n]), m = normal(q); if (len(m) < E) er.push(`mặt ${f.join("")} suy biến`); else if (q.some(p => Math.abs(dot(sub(p, q[0]), unit(m))) > .01 * R)) er.push(`các đỉnh của mặt ${f.join("")} không đồng phẳng`); }
-    for (const s of arr(sc.doan)) { use(s.slice(0, 2)); if (s.length > 2 && !KIEU.includes(s[2])) er.push(`kiểu đoạn "${s[2]}" không có`); } for (const s of arr(sc.nen)) use(s); for (const s of arr(sc.vuong)) if (s.length !== 3) er.push("góc vuông phải có 3 điểm"); else if (use(s) && Math.abs(dot(unit(sub(P[s[0]], P[s[1]])), unit(sub(P[s[2]], P[s[1]])))) > .02) er.push(`góc ${s.join("")} không vuông`);
+    for (const s of arr(sc.doan)) { use(s.slice(0, 2)); if (s.length > 2 && !KIEU.includes(s[2])) er.push(`kiểu đoạn "${s[2]}" không có`); } for (const k in sc.net || {}) { use(k.split("|")); if (!/^(lien|dut)$/.test(sc.net[k])) er.push("kiểu nét sai"); } for (const s of arr(sc.nen)) use(s); for (const s of arr(sc.vuong)) if (s.length !== 3) er.push("góc vuông phải có 3 điểm"); else if (use(s) && Math.abs(dot(unit(sub(P[s[0]], P[s[1]])), unit(sub(P[s[2]], P[s[1]])))) > .02) er.push(`góc ${s.join("")} không vuông`);
     for (const k of arr(sc.kt)) { const [t, ...a] = k, n = a.filter(x => typeof x === "string"); if (!KT[t] || !use(n)) continue; const p = n.map(x => P[x]), d = (i, j) => sub(p[j], p[i]); let ok = true;
       if (t === "ss") ok = len(cross(unit(d(0, 1)), unit(d(2, 3)))) < .02; else if (t === "vg") ok = Math.abs(dot(unit(d(0, 1)), unit(d(2, 3)))) < .02; else if (t === "tl") ok = Math.abs(len(d(0, 1)) / len(d(2, 3)) - a[4]) < .02 * Math.max(1, a[4]);
       else if (t === "th") ok = p.slice(2).every(x => len(cross(unit(d(0, 1)), sub(x, p[0]))) < .02 * R); else { const m = unit(cross(d(2, 3), d(2, 4))), c = Math.abs(dot(unit(d(0, 1)), m)); ok = t === "vm" ? c > .999 : c < .02; }
@@ -43,26 +44,29 @@
   /* ---------- chiếu + nét khuất ---------- */
   const proj = (p, az, el) => { const a = az * Math.PI / 180, e = el * Math.PI / 180, r = p[0] * Math.cos(a) + p[1] * Math.sin(a); return [-p[0] * Math.sin(a) + p[1] * Math.cos(a), p[2] * Math.cos(e) - r * Math.sin(e), r * Math.cos(e) + p[2] * Math.sin(e)]; }; // [ngang, dọc, gần mắt]
   function inside(x, y, q) { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) if ((q[i][1] > y) !== (q[j][1] > y) && x < (q[j][0] - q[i][0]) * (y - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) c = !c; return c; }
+  const khoa = (a, b) => [a, b].sort().join("|");
   // cảnh tại một góc nhìn: điểm đã chiếu, các đoạn đã tách nét thấy / nét khuất
   function frame(sc, az, el, P = points(sc)) {
     const V = {}; for (const n in P) V[n] = proj(P[n], az, el); const R = Math.max(...Object.values(V).flatMap(a => Object.values(V).map(b => len(sub(a, b))))) || 1;
-    const F = arr(sc.mat).map(f => { const q = f.map(n => V[n]); return { q, m: unit(normal(q)) }; }).filter(f => Math.abs(f.m[2]) > 1e-4), key = (a, b) => [a, b].sort().join("|"), S = new Map();
+    const F = arr(sc.mat).map(f => { const q = f.map(n => V[n]); return { q, m: unit(normal(q)) }; }).filter(f => Math.abs(f.m[2]) > 1e-4), key = khoa, S = new Map(), net = sc.net || {}, doan = [];
     for (const f of arr(sc.mat)) f.forEach((n, i) => { const b = f[(i + 1) % f.length]; S.set(key(n, b), [n, b, "canh"]); }); for (const [a, b, k] of arr(sc.doan)) S.set(key(a, b), [a, b, k || "phu"]);
     const segs = [];
     for (const [a, b, k] of S.values()) {
-      const p = V[a], q = V[b], d = sub(q, p), ts = [0, 1];
+      const p = V[a], q = V[b], d = sub(q, p), ts = [0, 1], W = sub(P[b], P[a]), w2 = dot(W, W), moc = Object.keys(P).map(n => [dot(sub(P[n], P[a]), W) / w2, n]).filter(([t, n]) => n === a || n === b || t > 1e-4 && t < 1 - 1e-4 && len(cross(sub(P[n], P[a]), W)) < 1e-5 * R * R).sort((u, v) => u[0] - v[0]); // moc: các điểm có tên nằm trên đoạn
+      ts.push(...moc.map(u => u[0]));
       for (const f of F) { const dm = dot(d, f.m); if (Math.abs(dm) > 1e-9) ts.push(dot(sub(f.q[0], p), f.m) / dm);
         f.q.forEach((u, i) => { const w = f.q[(i + 1) % f.q.length], ex = w[0] - u[0], ey = w[1] - u[1], k2 = d[0] * ey - d[1] * ex; if (Math.abs(k2) > 1e-9) ts.push(((u[0] - p[0]) * ey - (u[1] - p[1]) * ex) / k2); }); }
       const de = [...S.values()].filter(x => HANG.indexOf(x[2]) > HANG.indexOf(k) && [x[0], x[1]].every(n => len(cross(sub(P[n], P[a]), sub(P[b], P[a]))) < 1e-5 * R * R)).map(x => [x[0], x[1]].map(n => dot(sub(P[n], P[a]), sub(P[b], P[a])) / dot(d, d)).sort((u, v) => u - v)); ts.push(...de.flat()); // đoạn trùng nét quan trọng hơn: nhường chỗ đó
       const T = ts.filter(t => t >= 0 && t <= 1).sort((x, y) => x - y); let cur = null;
       for (let i = 0; i + 1 < T.length; i++) { if (T[i + 1] - T[i] < 1e-5) continue; const tm = (T[i] + T[i + 1]) / 2; if (de.some(([u, v]) => tm > u && tm < v)) { cur = null; continue; } const c = add(p, d, (T[i] + T[i + 1]) / 2);
-        const hid = F.some(f => (f.q[0][2] - (f.m[0] * (c[0] - f.q[0][0]) + f.m[1] * (c[1] - f.q[0][1])) / f.m[2]) - c[2] > 1e-4 * R && inside(c[0], c[1], f.q));
+        const im = moc.findIndex(u => u[0] > tm), nk = im > 0 ? key(moc[im - 1][1], moc[im][1]) : "", tay = net[nk]; if (nk && doan[doan.length - 1]?.nk !== nk) doan.push({ nk, p: add(p, d, moc[im - 1][0]), q: add(p, d, moc[im][0]) });
+        const hid = tay ? tay === "dut" : F.some(f => (f.q[0][2] - (f.m[0] * (c[0] - f.q[0][0]) + f.m[1] * (c[1] - f.q[0][1])) / f.m[2]) - c[2] > 1e-4 * R && inside(c[0], c[1], f.q));
         if (cur && cur.hid === hid) cur.t1 = T[i + 1]; else segs.push(cur = { a, b, k, hid, t0: cur ? cur.t1 : T[i] < 1e-5 ? 0 : T[i], t1: T[i + 1] }); }
       if (cur && cur.t1 > 1 - 1e-5) cur.t1 = 1;
     }
     for (const s of segs) { const p = V[s.a], d = sub(V[s.b], p); s.p = add(p, d, s.t0); s.q = add(p, d, s.t1); }
     const m = .05 * R, vu = arr(sc.vuong).map(([a, o, b]) => { const O = P[o], u = add(O, unit(sub(P[a], O)), m), v = add(O, unit(sub(P[b], O)), m), w = add(u, sub(v, O)); return [u, w, v].map(x => proj(x, az, el)); });
-    return { V, segs, R, vu, nen: arr(sc.nen).map(f => f.map(n => V[n])) };
+    return { V, segs, R, vu, doan, nen: arr(sc.nen).map(f => f.map(n => V[n])) };
   }
   const dSeg = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
   const DIR = [["right", 1, 0], ["above right", .75, .75], ["above", 0, 1], ["above left", -.75, .75], ["left", -1, 0], ["below left", -.75, -.75], ["below", 0, -1], ["below right", .75, -.75]];
@@ -102,22 +106,28 @@
   const read = code => { const m = RE.exec(code); if (!m) return null; try { const sc = JSON.parse(m[1]); return check({ ...sc, kt: [] }).length ? null : { sc, az: +m[2], el: +m[3] }; } catch { return null; } };
 
   /* ---------- khung xoay bằng SVG ---------- */
-  function mount(box, sc, ang, onChange) {
+  function mount(box, sc0, ang, onChange) {
+    const sc = { ...sc0, net: { ...sc0.net } };
     const P = points(sc), all = Object.values(P), C = [0, 1, 2].map(i => (Math.min(...all.map(p => p[i])) + Math.max(...all.map(p => p[i]))) / 2), Rm = Math.max(...all.map(p => len(sub(p, C)))) || 1, W = 460, H = 360, K = (H / 2 - 24) / Rm; let [az, el] = ang || best(sc), t0;
-    box.innerHTML = `<div class="h3d"><svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Hình không gian, kéo để xoay"></svg><div class="row wrap"><span class="muted sm">Kéo hình để xoay, mã TikZ tự viết lại theo góc mới</span><button type="button" class="btn sm" data-x="-10,0" aria-label="Xoay trái">◀</button><button type="button" class="btn sm" data-x="10,0" aria-label="Xoay phải">▶</button><button type="button" class="btn sm" data-x="0,5" aria-label="Nhìn từ trên">▲</button><button type="button" class="btn sm" data-x="0,-5" aria-label="Nhìn từ dưới">▼</button><button type="button" class="btn sm" data-x="dep">✨ Góc đẹp</button></div></div>`;
+    box.innerHTML = `<div class="h3d"><svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Hình không gian, kéo để xoay"></svg><div class="row wrap"><span class="muted sm">Kéo hình để xoay, mã TikZ tự viết lại theo góc mới</span><button type="button" class="btn sm" data-x="-10,0" aria-label="Xoay trái">◀</button><button type="button" class="btn sm" data-x="10,0" aria-label="Xoay phải">▶</button><button type="button" class="btn sm" data-x="0,5" aria-label="Nhìn từ trên">▲</button><button type="button" class="btn sm" data-x="0,-5" aria-label="Nhìn từ dưới">▼</button><button type="button" class="btn sm" data-x="dep">✨ Góc đẹp</button></div><div class="row wrap h3dNet"></div></div>`;
+    const nb = box.querySelector(".h3dNet"), tenD = k => (k.endsWith("|S") ? "S|" + k.slice(0, -2) : k).replace("|", ""); let chon = "", fr0;
+    const bang = () => { const N = sc.net, ks = Object.keys(N), v = N[chon] || ""; nb.innerHTML = (chon ? `<b class="sm">Đoạn ${esc(tenD(chon))}:</b>${[["", "Tự động"], ["lien", "Nét liền"], ["dut", "Nét đứt"]].map(([k, t]) => `<button type="button" class="btn sm${v === k ? " primary" : ""}" data-n="${k}" aria-pressed="${v === k}">${t}</button>`).join("")}` : '<span class="muted sm">Nét liền, nét đứt tự đổi theo góc nhìn. Bấm vào một đoạn để tự chọn.</span>') + (ks.length ? `<span class="muted sm">Đã chỉnh tay, giữ nguyên khi xoay: ${esc(ks.map(k => `${tenD(k)} ${N[k] === "dut" ? "đứt" : "liền"}`).join(", "))}</span><button type="button" class="btn sm" data-n="het">↺ Trả tất cả về tự động</button>` : ""); };
     const svg = box.querySelector("svg"), esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-    const draw = () => { const fr = frame(sc, az, el, P), o = proj(C, az, el), c = p => `${(W / 2 + (p[0] - o[0]) * K).toFixed(1)},${(H / 2 - (p[1] - o[1]) * K).toFixed(1)}`, L = labels(fr, 15 / K); let h = "";
+    const draw = () => { const fr = fr0 = frame(sc, az, el, P), o = proj(C, az, el), c = p => `${(W / 2 + (p[0] - o[0]) * K).toFixed(1)},${(H / 2 - (p[1] - o[1]) * K).toFixed(1)}`, L = labels(fr, 15 / K); let h = ""; const cd = fr.doan.find(x => x.nk === chon);
+      if (cd) { const [a, b] = [c(cd.p).split(","), c(cd.q).split(",")]; h += `<line class="chon" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#ffd54a" stroke-width="10" stroke-linecap="round"/>`; }
       for (const f of fr.nen) h += `<polygon points="${f.map(c).join(" ")}" fill="#e5fbff"/>`;
       for (const s of [...fr.segs].sort((a, b) => b.hid - a.hid)) { const [a, b] = [c(s.p).split(","), c(s.q).split(",")], k = COL[s.k] || COL.phu; h += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${s.hid && !k[0] ? "#808080" : k[1]}" stroke-width="${s.k === "ketqua" ? 2.4 : 1.6}"${s.hid ? ' stroke-dasharray="5 4"' : ""}/>`; }
       for (const v of fr.vu) h += `<polyline points="${v.map(c).join(" ")}" fill="none" stroke="#111"/>`;
       for (const n in fr.V) { const [x, y] = c(fr.V[n]).split(",").map(Number), d = L[n], m = /^([^\d_]+)_?(\d*)$/.exec(n) || [0, n, ""]; h += `<circle cx="${x}" cy="${y}" r="2.6"/><text x="${x + d[1] * 15}" y="${y - d[2] * 15 + 5}" text-anchor="middle">${esc(m[1].replace(/'/g, "′"))}${m[2] ? `<tspan dy="4" font-size="11">${m[2]}</tspan>` : ""}</text>`; }
       svg.innerHTML = h; };
     const done = () => { clearTimeout(t0); t0 = setTimeout(() => onChange(tikz(sc, az, el)), 120); }, turn = (a, b) => { az = (az + a + 360) % 360; el = Math.max(-80, Math.min(85, el + b)); draw(); };
-    let drag = null; svg.onpointerdown = e => { drag = [e.clientX, e.clientY]; svg.setPointerCapture(e.pointerId); e.preventDefault(); svg.focus(); }; svg.onpointermove = e => { if (!drag) return; turn(-(e.clientX - drag[0]) * .5, (e.clientY - drag[1]) * .4); drag = [e.clientX, e.clientY]; }; svg.onpointerup = svg.onpointercancel = () => { if (drag) { drag = null; done(); } };
+    const bam = e => { // bấm không kéo: chọn đoạn gần nhất trong 14 điểm ảnh
+      const b = svg.getBoundingClientRect(), k = b.width / W * K, o = proj(C, az, el), x = (e.clientX - b.left - b.width / 2) / k + o[0], y = -(e.clientY - b.top - b.height / 2) / k + o[1]; let m = 14 / k; chon = ""; for (const s of fr0.doan) { const t = dSeg(x, y, s.p, s.q); if (t < m) { m = t; chon = s.nk; } } draw(); bang(); };
+    let drag = null, di = 0; svg.onpointerdown = e => { drag = [e.clientX, e.clientY]; di = 0; svg.setPointerCapture(e.pointerId); e.preventDefault(); svg.focus(); }; svg.onpointermove = e => { if (!drag) return; di += Math.abs(e.clientX - drag[0]) + Math.abs(e.clientY - drag[1]); if (di < 5) { drag = [e.clientX, e.clientY]; return; } turn(-(e.clientX - drag[0]) * .5, (e.clientY - drag[1]) * .4); drag = [e.clientX, e.clientY]; }; svg.onpointerup = e => { if (!drag) return; drag = null; if (di < 5) bam(e); else done(); }; svg.onpointercancel = () => { if (drag) { drag = null; done(); } };
     svg.onkeydown = e => { const k = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, 4], ArrowDown: [0, -4] }[e.key]; if (k) { e.preventDefault(); turn(...k); done(); } };
-    box.onclick = e => { const x = e.target.closest("button[data-x]")?.dataset.x; if (!x) return; e.preventDefault(); if (x === "dep") { [az, el] = best(sc); draw(); } else turn(...x.split(",").map(Number)); done(); };
-    draw(); return tikz(sc, az, el);
+    box.onclick = e => { const n = e.target.closest("button[data-n]")?.dataset.n; if (n != null) { e.preventDefault(); if (n === "het") sc.net = {}; else if (n) sc.net[chon] = n; else delete sc.net[chon]; draw(); bang(); return done(); } const x = e.target.closest("button[data-x]")?.dataset.x; if (!x) return; e.preventDefault(); if (x === "dep") { [az, el] = best(sc); draw(); } else turn(...x.split(",").map(Number)); done(); };
+    bang(); draw(); return tikz(sc, az, el);
   }
   const IS = /hình\s+chóp|tứ\s+diện|lăng\s+trụ|hình\s+hộp|lập\s+phương|chóp\s+cụt|khối\s+chóp|S\s*\.\s*ABC/i, CONG = /hình\s+(nón|trụ|cầu)|mặt\s+(nón|trụ|cầu)|khối\s+(nón|trụ|cầu)/i; // mặt cong chưa dựng được
-  global.LHM3D = { points, check, frame, best, tikz, read, mount, is: s => IS.test(s) && !CONG.test(s) };
+  global.LHM3D = { points, check, frame, best, tikz, read, mount, is: (s, lt) => IS.test(s) && (lt || !CONG.test(s)) }; // lt: bài lý thuyết thường nhắc cả khối tròn xoay, để AI tự phân loại
 })(window);
