@@ -366,6 +366,40 @@ $S=\int_{-1}^1\left(3-\dfrac{x^2}{3}\right)dx=6-\dfrac29=\dfrac{52}{9}\ (\mathrm
 \begin{ex}
 % Mức: VD
 Một chiếc bát có mặt trong là mặt tròn xoay tạo bởi đường cong $y=\sqrt{6x}$ ($0\le x\le6$, đơn vị cm) quay quanh trục $Ox$. Bát chứa đầy được bao nhiêu nước?
+	\begin{center}
+	\begin{tikzpicture}[scale=0.65, font=\small, line cap=round, line join=round, thick]
+	  % Shading interior
+	  \fill[cyan!8] (0,0) -- plot[domain=0:6, samples=50] (\x, {sqrt(6*\x)}) 
+	    arc[start angle=90, end angle=-90, x radius=1.5, y radius=6] 
+	    -- plot[domain=6:0, samples=50] (\x, {-sqrt(6*\x)}) -- cycle;
+	
+	  % Axes
+	  \draw[->] (-1.5,0) -- (8,0) node[below] {$x$};
+	  \draw[->] (0,-7) -- (0,7) node[left] {$y$};
+	  \node at (0,0) [below left] {$O$};
+	
+	  % Internal cross-sections (x = 2)
+	  \draw[dashed, gray, thin] (2,{sqrt(12)}) arc[start angle=90, end angle=270, x radius=0.8, y radius={sqrt(12)}];
+	  \draw[gray, thin] (2,{-sqrt(12)}) arc[start angle=-90, end angle=90, x radius=0.8, y radius={sqrt(12)}];
+	
+	  % Internal cross-sections (x = 4)
+	  \draw[dashed, gray, thin] (4,{sqrt(24)}) arc[start angle=90, end angle=270, x radius=1.2, y radius={sqrt(24)}];
+	  \draw[gray, thin] (4,{-sqrt(24)}) arc[start angle=-90, end angle=90, x radius=1.2, y radius={sqrt(24)}];
+	
+	  % Profile curves
+	  \draw[blue!80!black, thick] plot[domain=0:6, samples=60] (\x, {sqrt(6*\x)});
+	  \draw[blue!80!black, thick] plot[domain=0:6, samples=60] (\x, {-sqrt(6*\x)});
+	
+	  % Rim at x = 6
+	  \draw[dashed, gray, thin] (6,6) arc[start angle=90, end angle=270, x radius=1.5, y radius=6];
+	  \draw[blue!80!black, thick] (6,-6) arc[start angle=-90, end angle=90, x radius=1.5, y radius=6];
+	
+	  % Axis marks and labels
+	  \draw (6,2pt) -- (6,-2pt) node[below=2pt] {$6$};
+	  \node[above right] at (2.5, 4.2) {$y=\sqrt{6x}$};
+	  \fill (0,0) circle (1.5pt);
+	\end{tikzpicture}
+	\end{center}
 \choice
 {$36\pi\ \mathrm{cm^3}$}
 {$216\pi\ \mathrm{cm^3}$}
