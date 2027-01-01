@@ -1082,7 +1082,40 @@ Vêbe là đơn vị của từ thông $\Phi=BS$. Diện tích khung dây là $S
 \begin{ex}
 \dangbt{Tính suất điện động cảm ứng và dòng điện cảm ứng}
 	Vòng dây kim loại diện tích $S$ hợp với véc tơ cảm ứng từ một góc $30^\circ,$ cho biết cường độ của cảm ứng từ biến thiên theo thời gian như đồ thị, suất điện động cảm ứng sinh ra có giá trị
-\begin{center}\includegraphics[width=4.9cm]{images/cd5-10.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1.5, >=Stealth, font=\small]
+	    % Trục tọa độ
+	    \draw[->, thick, orange] (0,0) -- (3.5,0) node[below] {$t\ (\mathrm{s})$};
+	    \draw[->, thick, orange] (0,0) -- (0,3.5) node[left] {$B\ (\mathrm{T})$};
+	
+	    % Các điểm trên trục và đường gióng
+	    \draw[thick, dashed, orange] (1,0) -- (1,1);
+	    \draw[thick, dashed, orange] (2,0) -- (2,2);
+	    \draw[thick, dashed, orange] (3,0) -- (3,3);
+	
+	    \draw[thick, dashed, orange] (0,1) -- (1,1);
+	    \draw[thick, dashed, orange] (0,2) -- (2,2);
+	    \draw[thick, dashed, orange] (0,3) -- (3,3);
+	
+	    % Các đoạn thẳng đứng trên đồ thị
+	    \draw[thick, orange] (1,0) -- (1,1);
+	    \draw[thick, orange] (2,0) -- (2,2);
+	    \draw[thick, orange] (3,0) -- (3,3);
+	
+	    % Đồ thị chính (đường thẳng đi qua gốc)
+	    \draw[thick, orange] (0,0) -- (3.3, 3.3);
+	
+	    % Nhãn trên trục thời gian (t)
+	    \node[below] at (1,0) {$0{,}1$};
+	    \node[below] at (2,0) {$0{,}2$};
+	    \node[below] at (3,0) {$0{,}3$};
+	
+	    % Nhãn trên trục cảm ứng từ (B)
+	    \node[left] at (0,1) {$0{,}1$};
+	    \node[left] at (0,2) {$0{,}2$};
+	    \node[left] at (0,3) {$0{,}3$};
+	\end{tikzpicture}
+	\end{center}
 
 	\choice
 	{$0\ V.$}
