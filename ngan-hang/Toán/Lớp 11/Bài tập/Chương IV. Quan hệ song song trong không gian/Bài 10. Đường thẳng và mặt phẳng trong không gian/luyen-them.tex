@@ -610,7 +610,28 @@ Cho tứ diện $ABCD$. $M$, $N$ là hai điểm lần lượt thuộc hai cạn
 {$(AMN)$ không có điểm chung với $(DBC)$}
 {\True $(DMN)\cap(DBC)=DI$}
 \loigiai{
-\begin{center}\includegraphics[width=0.50\textwidth]{images/t11-q1-image34.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+	% 3D: {"diem":{"A":[0,0.5,4.5],"B":[-2,2,0],"C":[-0.5,-1,0],"D":[2.5,0.5,0],"M":{"tren":["A","B"],"t":0.3},"N":{"tren":["A","C"],"t":0.65},"I":{"cat":["M","N","B","C"]}},"mat":[["A","B","C"],["A","C","D"],["A","D","B"],["B","C","D"]],"doan":[["M","I","phu"],["C","I","phu"]]} @222,18
+	\coordinate (A) at (3.074,6);
+	\coordinate (B) at (0,0.449);
+	\coordinate (C) at (4.052,0.104);
+	\coordinate (D) at (5.171,1.356);
+	\coordinate (M) at (2.152,4.335);
+	\coordinate (N) at (3.71,2.167);
+	\coordinate (I) at (5.268,0);
+	\draw[dashed,gray] (D)--(B);
+	\draw (B)--(A) (B)--(C) (A)--(C) (C)--(D) (A)--(D) (M)--(I) (C)--(I);
+	\foreach \P in {A,B,C,D,M,N,I} \fill (\P) circle (1.5pt);
+	\node[above] at (A) {$A$};
+	\node[below left] at (B) {$B$};
+	\node[below] at (C) {$C$};
+	\node[below right] at (D) {$D$};
+	\node[above left] at (M) {$M$};
+	\node[above right] at (N) {$N$};
+	\node[below right] at (I) {$I$};
+	\end{tikzpicture}
+	\end{center}
 Xét hai mặt phẳng $(DMN)$ và $(DBC)$:
 \begin{itemize}
     \item Điểm $D$ thuộc chung cả hai mặt phẳng $(DMN)$ và $(DBC)$, nên $D$ là điểm chung thứ nhất:
