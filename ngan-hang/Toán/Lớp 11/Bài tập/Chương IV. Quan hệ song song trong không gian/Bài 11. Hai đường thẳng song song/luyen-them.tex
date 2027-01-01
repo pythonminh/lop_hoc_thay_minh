@@ -179,7 +179,60 @@ Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $I$, $J$ 
 {$BI$}
 {\True $IJ$}
 \loigiai{
-\begin{center}\includegraphics[width=0.68\textwidth]{images/t11-q2-image22.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1, thick, >=Stealth]
+	    % Định nghĩa các đỉnh
+	    \coordinate (A) at (0,0);
+	    \coordinate (B) at (-1.5,-2);
+	    \coordinate (C) at (2,-2);
+	    \coordinate (D) at (3.5,0);
+	    \coordinate (S) at (1,3);
+	
+	    % Tọa độ các trung điểm I và J
+	    \coordinate (I) at ($(A)!0.5!(B)$);
+	    \coordinate (J) at ($(C)!0.5!(D)$);
+	
+	    % Đường thẳng x đi qua S
+	    \coordinate (x1) at (-1,3);
+	    \coordinate (x2) at (4,3);
+	
+	    % Vẽ các cạnh khuất (nét đứt)
+	    \draw[dashed] (A) -- (B);
+	    \draw[dashed] (A) -- (D);
+	    \draw[dashed] (S) -- (A);
+	    \draw[dashed] (A) -- (I); % để tạo nét đứt đoạn AB chứa I
+	    \draw[dashed] (I) -- (J);
+	
+	    % Vẽ các cạnh thấy (nét liền)
+	    \draw (B) -- (C);
+	    \draw (C) -- (D);
+	    \draw (S) -- (B);
+	    \draw (S) -- (C);
+	    \draw (S) -- (D);
+	    
+	    % Đường thẳng x đi qua S
+	    \draw (x1) -- (x2);
+	
+	    % Điểm I và J
+	    \fill (I) circle (1pt);
+	    \fill (J) circle (1pt);
+	    \fill (A) circle (1pt);
+	    \fill (B) circle (1pt);
+	    \fill (C) circle (1pt);
+	    \fill (D) circle (1pt);
+	    \fill (S) circle (1pt);
+	
+	    % Nhãn các đỉnh
+	    \node[above] at (S) {$S$};
+	    \node[above left] at (A) {$A$};
+	    \node[below left] at (B) {$B$};
+	    \node[below right] at (C) {$C$};
+	    \node[above right] at (D) {$D$};
+	    \node[above left] at (I) {$I$};
+	    \node[below right] at (J) {$J$};
+	    \node[right] at (x2) {$x$};
+	\end{tikzpicture}
+	\end{center}
 Ta có: $\heva{&S\in(SAB)\cap(SCD)\\&AB\parallel CD}\Rightarrow$ giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là đường thẳng đi qua $S$ và song song với $AB$. Mà $I$, $J$ lần lượt là trung điểm của $AB$ và $CD$ nên $IJ \parallel AB$.
 
 Vậy giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là đường thẳng qua $S$ và song song với $IJ$
