@@ -178,6 +178,35 @@ Mặt phẳng $(MNP)$ chứa hai đường thẳng cắt nhau $MN$, $NP$ cùng s
 
 Hai mặt phẳng $(MNP)$ và $(NPQ)$ cùng đi qua $N$ và cùng song song với $(ABCD)$ nên chúng trùng nhau. Vậy bốn điểm $M$, $N$, $P$, $Q$ đồng phẳng.
 }
+\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"A":[0,0,0],"B":[4,-1,0],"C":[5,3,0],"D":[1,4,0],"S":[2,1.5,4.5],"M":{"tren":["S","A"],"t":0.66666667},"N":{"tren":["S","B"],"t":0.66666667},"P":{"tren":["S","C"],"t":0.66666667},"Q":{"tren":["S","D"],"t":0.66666667}},"mat":[["S","A","B"],["S","B","C"],["S","C","D"],["S","D","A"],["A","B","C","D"]],"doan":[["M","N","xet"],["N","P","xet"],["P","Q","xet"],["Q","M","xet"]],"nen":[["M","N","P","Q"]]} @16,16
+\coordinate (A) at (2.342,1.781);
+\coordinate (B) at (0,0.647);
+\coordinate (C) at (4.105,0);
+\coordinate (D) at (6.447,1.134);
+\coordinate (S) at (3.378,6);
+\coordinate (M) at (2.687,3.187);
+\coordinate (N) at (1.126,2.431);
+\coordinate (P) at (3.863,2);
+\coordinate (Q) at (5.424,2.756);
+\fill[cyan!10] (M)--(N)--(P)--(Q)--cycle;
+\draw[dashed,gray] (A)--(S) (A)--(B) (D)--(A);
+\draw[dashed,blue!80!black] (M)--(N) (Q)--(M);
+\draw (S)--(B) (B)--(C) (S)--(C) (C)--(D) (S)--(D);
+\draw[blue!80!black] (N)--(P) (P)--(Q);
+\foreach \P in {A,B,C,D,S,M,N,P,Q} \fill (\P) circle (1.5pt);
+\node[below] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below right] at (D) {$D$};
+\node[above] at (S) {$S$};
+\node[above left] at (M) {$M$};
+\node[above left] at (N) {$N$};
+\node[below right] at (P) {$P$};
+\node[above right] at (Q) {$Q$};
+\end{tikzpicture}
+\end{center}
 \end{lt}
 
 \begin{hoatdong}{Hoạt động 4 trang 90}
