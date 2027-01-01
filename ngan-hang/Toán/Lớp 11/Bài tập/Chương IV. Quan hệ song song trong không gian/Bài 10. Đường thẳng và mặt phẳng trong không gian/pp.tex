@@ -108,9 +108,8 @@ $(SBD)$ chứa $DM$ và cắt $(SAC)$ theo $SO$. Giao điểm cần tìm là gia
 \textbf{Thiết diện}: tìm giao tuyến của mặt phẳng cắt với từng mặt của hình, kéo dài các cạnh khi cần, cho đến khi các đoạn khép kín. \textbf{Ba điểm thẳng hàng}: chỉ ra ba điểm cùng thuộc hai mặt phẳng phân biệt.
 \end{phuongphap}
 \begin{vidumau}
-\textbf{Ví dụ.} Cho hình chóp $S.ABC$, $M$ và $N$ lần lượt nằm trong cạnh $SA$ và $SB$. Tìm thiết diện của hình chóp cắt bởi $(MNC)$.
-
-\textit{Lời giải.}
+ Cho hình chóp $S.ABC$, $M$ và $N$ lần lượt nằm trong cạnh $SA$ và $SB$. Tìm thiết diện của hình chóp cắt bởi $(MNC)$.
+\loigiai{
 
 Trong mặt phẳng $(SAB)$, đường thẳng $MN$ cắt cạnh $AB$ (hoặc phần kéo dài) không xảy ra vì $M, N$ là các điểm trong. Xét các mặt phẳng của hình chóp:
 \begin{itemize}
@@ -127,37 +126,28 @@ Vì mặt phẳng $(MNC)$ đi qua ba điểm $M, N, C$ không thẳng hàng và 
 \end{enumerate}
 Vậy thiết diện của hình chóp $S.ABC$ cắt bởi mặt phẳng $(MNC)$ là tam giác $MNC$.
 
+
 \begin{center}
-\begin{tikzpicture}[scale=1, thick, >=stealth]
-    % Tọa độ các đỉnh
-    \coordinate (A) at (0,0);
-    \coordinate (B) at (5,0);
-    \coordinate (C) at (2,-2);
-    \coordinate (S) at (2,4);
-    
-    % Điểm M trên SA và N trên SB
-    \coordinate (M) at ($(S)!0.5!(A)$);
-    \coordinate (N) at ($(S)!0.6!(B)$);
-    
-    % Vẽ các cạnh hình chóp
-    \draw (A) -- (C) -- (B);
-    \draw[dashed] (A) -- (B);
-    \draw (S) -- (A);
-    \draw (S) -- (B);
-    \draw (S) -- (C);
-    
-    % Vẽ thiết diện
-    \draw[dashed] (M) -- (N);
-    \draw (N) -- (C);
-    \draw (M) -- (C);
-    
-    % Gắn nhãn các điểm
-    \node[left] at (A) {$A$};
-    \node[right] at (B) {$B$};
-    \node[below] at (C) {$C$};
-    \node[above] at (S) {$S$};
-    \node[left] at (M) {$M$};
-    \node[right] at (N) {$N$};
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"A":[0,0,0],"B":[5,0,0],"C":[2,-3,0],"S":[2,-1.5,4],"M":{"tren":["S","A"],"t":0.5},"N":{"tren":["S","B"],"t":0.6}},"mat":[["S","A","B"],["S","B","C"],["S","C","A"],["A","B","C"]],"doan":[["M","N","phu"],["N","C","xet"],["M","C","xet"]],"nen":[["M","N","C"]]} @6,14
+\coordinate (A) at (4.128,1.555);
+\coordinate (B) at (3.452,0);
+\coordinate (C) at (0,1.031);
+\coordinate (S) at (1.929,6);
+\coordinate (M) at (3.028,3.778);
+\coordinate (N) at (2.843,2.4);
+\fill[cyan!10] (M)--(N)--(C)--cycle;
+\draw[dashed,gray] (C)--(A);
+\draw[dashed,blue!80!black] (M)--(C);
+\draw (A)--(S) (A)--(B) (S)--(B) (B)--(C) (S)--(C) (M)--(N);
+\draw[blue!80!black] (N)--(C);
+\foreach \P in {A,B,C,S,M,N} \fill (\P) circle (1.5pt);
+\node[below right] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[below left] at (C) {$C$};
+\node[above] at (S) {$S$};
+\node[above right] at (M) {$M$};
+\node[right] at (N) {$N$};
 \end{tikzpicture}
-\end{center}
+\end{center}}
 \end{vidumau}
