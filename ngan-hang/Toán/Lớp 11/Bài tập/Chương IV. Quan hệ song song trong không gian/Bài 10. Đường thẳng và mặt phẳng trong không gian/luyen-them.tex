@@ -371,7 +371,61 @@ $I\in AM\subset(AMN)$ và $I\in CD\subset(SCD)$ nên $I$ là điểm chung thứ
 $N\in(AMN)$ và $N\in SD\subset(SCD)$ nên $N$ là điểm chung thứ hai.
 
 Vậy $(AMN)\cap(SCD)=NI$.
-\begin{center}\includegraphics[width=0.61\textwidth]{images/t11-q1-image31.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1, thick, >=Stealth, font=\small]
+	    % Định nghĩa các đỉnh của hình chóp S.ABCD
+	    \coordinate (A) at (0,0);
+	    \coordinate (B) at (-1.5,-2);
+	    \coordinate (C) at (2,-2);
+	    \coordinate (D) at (3.5,0);
+	    \coordinate (S) at (1,3.5);
+	
+	    % Tìm trung điểm M của BC và N của SD
+	    \coordinate (M) at ($(B)!0.5!(C)$);
+	    \coordinate (N) at ($(S)!0.5!(D)$);
+	
+	    % Tìm điểm I là giao điểm của AM và DC kéo dài
+	    % A=(0,0), M=(0.25,-2) -> đường thẳng AM: y = -8x
+	    % D=(3.5,0), C=(2,-2) -> đường thẳng CD: y - 0 = ((-2-0)/(2-3.5))*(x-3.5) => y = (2/1.5)*(x-3.5) = 4/3 x - 14/3
+	    % -8x = 4/3 x - 14/3 => -28/3 x = -14/3 => x = 0.5, y = -4
+	    \coordinate (I) at (0.5,-4);
+	
+	    % Tô miền tam giác AMN (phần giao hoặc thiết diện minh họa)
+	    \fill[blue!30, opacity=0.6] (A) -- (M) -- (N) -- cycle;
+	
+	    % Vẽ các cạnh khuất nét đứt
+	    \draw[dashed] (A) -- (B);
+	    \draw[dashed] (A) -- (D);
+	    \draw[dashed] (S) -- (A);
+	    \draw[dashed] (A) -- (N);
+	    \draw[dashed] (A) -- (M);
+	
+	    % Vẽ các cạnh thấy nét liền
+	    \draw (B) -- (C) -- (D);
+	    \draw (S) -- (B);
+	    \draw (S) -- (C);
+	    \draw (S) -- (D);
+	    \draw (S) -- (M);
+	    \draw (N) -- (M);
+	    \draw (N) -- (C);
+	    
+	    % Kéo dài các đường để tạo điểm I
+	    \draw (A) -- (I);
+	    \draw (D) -- (I);
+	    \draw (N) -- (I);
+	
+	    % Nhãn các đỉnh
+	    \node[above] at (S) {$S$};
+	    \node[left] at (A) {$A$};
+	    \node[left] at (B) {$B$};
+	    \node[below] at (C) {$C$};
+	    \node[right] at (D) {$D$};
+	    \node[below] at (M) {$M$};
+	    \node[above right] at (N) {$N$};
+	    \node[below] at (I) {$I$};
+	
+	\end{tikzpicture}
+	\end{center}
 }
 \end{ex}
 
