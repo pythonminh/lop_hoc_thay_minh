@@ -3641,6 +3641,11 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
     for (const c of root.querySelectorAll(".doc .q")) { const q = doc.qs.find(q => String(q.no) === c.dataset.no), ed = c.querySelector(".qedit"); if (!q?.span || !ed) continue; const x = secBtn(c, f, doc, q.span[0], q.span[1], "Câu " + (q.dno || q.no)); x.textContent = "</> Mã"; ed.after(x);
       c._aiSol = box => { if (!box.querySelector(".aiSol")) aiSolBtn(box.querySelector(".lg>b") || box, () => secDialog(f, doc, q.span[0], q.span[1], "Lời giải câu " + (q.dno || q.no), aiSolQ), !!q.solution); };
       const open = c.querySelector(".solution:not([hidden])"); if (open?.childElementCount) c._aiSol(open); }
+    // mã toàn dạng: gom mã của mọi câu trong dạng vào một ô để sửa một lượt
+    for (const h of root.querySelectorAll(".doc .dangH[data-d]")) { const k = h.dataset.d;
+      const qs = [...root.querySelectorAll(`.doc .q[data-d="${k}"]`)].map(c => doc.qs.find(q => String(q.no) === c.dataset.no)).filter(q => q?.span).sort((x, y) => x.span[0] - y.span[0]); if (!qs.length) continue;
+      const x = document.createElement("button"); x.type = "button"; x.className = "btn sm secBtn in dangCode"; x.textContent = "</> Mã cả dạng"; x.title = `Lấy mã LaTeX của ${qs.length} câu trong dạng này để chép hoặc sửa một lượt (chỉ ADMIN thấy)`;
+      x.onclick = e => { e.stopPropagation(); secDialog(f, doc, qs[0].span[0], qs[0].span[1], `Dạng ${k}: ${h.querySelector(".dt")?.textContent || ""} (${qs.length} câu)`, null, qs.map(q => q.span)); }; h.append(x); }
     // ví dụ mẫu: nút AI đặt cạnh từng nhãn "Lời giải"
     for (const p of root.querySelectorAll(".doc>.prose[data-k]")) {
       const t = texts[+p.dataset.k], hs = [...p.querySelectorAll(".ltGh")]; if (!t || !hs.length) continue;
@@ -3686,8 +3691,8 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
     const u = t.replace(/\\[\\{}$]/g, ""); for (const c of u) { if (c === "{") d++; else if (c === "}" && --d < 0) return "thừa dấu }"; }
     if (d) return "thiếu dấu }"; if ((u.match(/\$/g) || []).length % 2) return "lẻ dấu $"; return "";
   }
-  function secDialog(f, doc, a, b, title, ai) {
-    const old = doc.text.slice(a, b), d = document.createElement("dialog"); d.className = "examDlg lvDlg ppDlg";
+  function secDialog(f, doc, a, b, title, ai, spans) { // spans: nhiều đoạn rời nhau (mã toàn một dạng), ghép bằng dòng phân cách SEP
+    const olds = spans ? spans.map(s => doc.text.slice(s[0], s[1])) : null, SEP = "\n%%=== HẾT CÂU, GIỮ NGUYÊN DÒNG NÀY ===\n", old = spans ? olds.join(SEP) : doc.text.slice(a, b), d = document.createElement("dialog"); d.className = "examDlg lvDlg ppDlg";
     const lt = f.kind === "lt" && !ai && !/\\begin\{(ex|bt)\}/.test(old), sec = lt ? ([...LX.stripComments(doc.text.slice(0, a)).matchAll(/\\(?:subsubsection|subsection|paragraph)\*?\s*\{([^{}]*)\}/g)].pop() || [])[1] || "" : ""; // mục lý thuyết: tên mục là tiêu đề gần nhất phía trên
     d.innerHTML = `<form method="dialog"><h3>✏️ ${esc(title)}</h3><p class="muted sm">${esc(f.path)}</p>
       <div class="row wrap"><button type="button" class="btn sm secCopy">📋 Chép mã LaTeX</button><a class="btn sm" target="_blank" rel="noopener" href="${ghUrl(f, doc, a, b)}">🐙 Mở đúng dòng trên GitHub</a></div>${ai ? `
@@ -3735,7 +3740,10 @@ ${lt ? `
     }
     sv.onclick = async () => {
       sv.disabled = true; ta.readOnly = true; st.textContent = "💾 Đang lưu…";
-      try { await loadAdminJs(); await window.LHMAdmin.saveMany(f.path, [{ old, new: old.includes("\r\n") ? ta.value.replace(/\n/g, "\r\n") : ta.value, at: a }], `Sửa ${title} – ${f.path}`); toast("Đã lưu. Học sinh thấy sau 1–2 phút."); S.docs.delete(f.id); setTimeout(() => { d.close(); location.reload(); }, 900); }
+      try { await loadAdminJs(); let eds;
+        if (spans) { const ps = ta.value.split(SEP); if (ps.length !== spans.length) throw Error(`đã có ${ps.length} đoạn, cần đúng ${spans.length}: đừng xóa hoặc thêm dòng phân cách «%%=== HẾT CÂU…»`); eds = ps.map((x, i) => ({ old: olds[i], new: olds[i].includes("\r\n") ? x.replace(/\n/g, "\r\n") : x, at: spans[i][0] })).filter((e, i) => e.new.replace(/\r/g, "") !== olds[i].replace(/\r/g, "")); }
+        else eds = [{ old, new: old.includes("\r\n") ? ta.value.replace(/\n/g, "\r\n") : ta.value, at: a }];
+        await window.LHMAdmin.saveMany(f.path, eds, `Sửa ${title} – ${f.path}`); toast("Đã lưu. Học sinh thấy sau 1–2 phút."); S.docs.delete(f.id); setTimeout(() => { d.close(); location.reload(); }, 900); }
       catch (e) { st.textContent = "⚠️ Chưa lưu được: " + e.message; sv.disabled = false; ta.readOnly = false; }
     };
   }
