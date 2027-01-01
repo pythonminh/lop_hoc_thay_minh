@@ -14,11 +14,34 @@
 Đối chiếu với định nghĩa và điều kiện: $d$ phải vuông góc với \textbf{hai đường thẳng cắt nhau} nằm trong $(P)$. Nhớ các liên hệ: $a\parallel b$, $(P)\perp a$ thì $(P)\perp b$; $(P)\parallel(Q)$, $d\perp(P)$ thì $d\perp(Q)$.
 \end{phuongphap}
 \begin{vidumau}
-\textbf{Ví dụ.} Cho hình lập phương $ABCD.A'B'C'D'$. $AA'$ vuông góc với những mặt nào?
-
-\textit{Lời giải.}
+ Cho hình lập phương $ABCD.A'B'C'D'$. $AA'$ vuông góc với những mặt nào?
+\loigiai{
 
 $(ABCD)$ và $(A'B'C'D')$.
+\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"A":[0,0,0],"B":[4,0,0],"C":[4,4,0],"D":[0,4,0],"A'":[0,0,4],"B'":[4,0,4],"C'":[4,4,4],"D'":[0,4,4]},"mat":[["A","B","C","D"],["A'","B'","C'","D'"],["A","B","B'","A'"],["B","C","C'","B'"],["C","D","D'","C'"],["D","A","A'","D'"]]} @12,14
+\coordinate (A) at (0.992,1.369);
+\coordinate (B) at (0,0.24);
+\coordinate (C) at (4.668,0);
+\coordinate (D) at (5.66,1.129);
+\coordinate (Ap) at (0.992,6);
+\coordinate (Bp) at (0,4.871);
+\coordinate (Cp) at (4.668,4.631);
+\coordinate (Dp) at (5.66,5.76);
+\draw[dashed,gray] (A)--(B) (D)--(A) (A)--(Ap);
+\draw (B)--(C) (C)--(D) (Bp)--(Ap) (Cp)--(Bp) (Dp)--(Cp) (Ap)--(Dp) (Bp)--(B) (Cp)--(C) (Dp)--(D);
+\foreach \P in {A,B,C,D,Ap,Bp,Cp,Dp} \fill (\P) circle (1.5pt);
+\node[left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below right] at (D) {$D$};
+\node[above left] at (Ap) {$A'$};
+\node[above left] at (Bp) {$B'$};
+\node[right] at (Cp) {$C'$};
+\node[above right] at (Dp) {$D'$};
+\end{tikzpicture}
+\end{center}}
 \end{vidumau}
 
 \subsubsection{Dạng 2. Chứng minh quan hệ vuông góc}
