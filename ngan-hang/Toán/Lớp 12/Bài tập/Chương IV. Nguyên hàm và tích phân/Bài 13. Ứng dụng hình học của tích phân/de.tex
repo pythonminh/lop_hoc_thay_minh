@@ -89,6 +89,21 @@ $S=\int_0^3x^2\,dx=\dfrac{x^3}{3}\Big|_0^3=9$.
 \begin{ex}
 % Mức: TH
 Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=4-x^2$ và trục hoành bằng
+	\begin{center}
+	\begin{tikzpicture}[scale=0.95,font=\small,line cap=round,line join=round,thick]
+	    \fill[cyan!10] (-2,0) -- plot[domain=-2:2,smooth,samples=80] (\x,{4 - \x*\x}) -- (2,0) -- cycle;
+	    \draw[->] (-3,0) -- (3.2,0) node[below] {$x$};
+	    \draw[->] (0,-1) -- (0,5.2) node[left] {$y$};
+	    \node at (0,0) [below left] {$O$};
+	    \draw[domain=-2.3:2.3,smooth,samples=80,blue!80!black] plot (\x,{4 - \x*\x}) node[above right] {$y=4-x^2$};
+	    \draw (-2,0) node[below] {$-2$};
+	    \draw (2,0) node[below] {$2$};
+	    \draw (0,4) node[left] {$4$};
+	    \fill (-2,0) circle (1.5pt);
+	    \fill (2,0) circle (1.5pt);
+	    \fill (0,4) circle (1.5pt);
+	\end{tikzpicture}
+	\end{center}
 \choice
 {$\dfrac{16}{3}$}
 {\True $\dfrac{32}{3}$}
