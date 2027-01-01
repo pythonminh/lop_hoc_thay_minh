@@ -1647,14 +1647,178 @@ Vêbe là đơn vị của từ thông $\Phi=BS$. Diện tích khung dây là $S
 % ===== Câu 93 =====
 \begin{bt}
 \dangbt{Suất điện động cảm ứng trong thanh dẫn chuyển động và khung dây quay}
-	Một cuộn dây hình chữ nhật đang quay với tốc độ góc không đổi với trục quay vuông góc với từ trường đều 0,15 T. Tại thời điểm như hình vẽ, góc giữa mặt phẳng khung dây và từ trường là $30^\circ.$ Cuộn dây có 50 vòng và có diện tích mặt cắt ngang là $4{,}0.10^{-4}\,m^{2}.$
-\begin{center}\includegraphics[width=7.8cm]{images/cd5-26.png}\end{center}
-	Cuộn dây chuyển động quay quanh trục từ vị trí như hình đến vị trí mà từ thông qua cuộn dây bằng 0 trong khoảng thời gian 0,25 s. Tính giá trị trung bình của suất điện động cảm ứng trong cuộn dây theo đơn vị mV.
-	\shortans{6}
-	\loigiai{
-		$\Phi_{N}=NBS.\sin\theta=50.0{,}15.4.10^{-4}.\sin30^\circ=1{,}5.10^{-5}\text{W}b.$\\
-		$\,e_{c}=-\dfrac{\Delta\Phi}{\Delta t}=-\dfrac{NBS\left(\cos\alpha_{2}-c\text{os}\alpha_{1}\right) }{\Delta t}=-\dfrac{50.0{,}15.4.10^{-4}.\left(-c\text{os60}^\circ\right) }{0{,}25}=e_{c}=6.10^{-3}\text{ V = 6 mV.}$
-	}
+
+Một cuộn dây hình chữ nhật đang quay với tốc độ góc không đổi,
+có trục quay vuông góc với từ trường đều có độ lớn cảm ứng từ
+$B=0{,}15\,\mathrm{T}$. Tại thời điểm như hình vẽ, góc giữa
+mặt phẳng khung dây và từ trường là $30^\circ$.
+Cuộn dây có $50$ vòng và diện tích mỗi vòng dây là
+$4{,}0\cdot10^{-4}\,\mathrm{m^2}$.
+
+\begin{center}
+\begin{tikzpicture}[
+    scale=0.95,
+    >=Stealth,
+    font=\small,
+    line cap=round,
+    line join=round
+]
+    % Định nghĩa màu sắc
+    \definecolor{coilcolor}{RGB}{8,123,112}
+    \definecolor{fieldcolor}{RGB}{37,110,190}
+    \definecolor{axiscolor}{RGB}{230,126,34}
+
+    % Các tọa độ của khung dây
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-1.8,-0.239);
+    \coordinate (B) at (1.8,1.839);
+    \coordinate (C) at (1.8,0.239);
+    \coordinate (D) at (-1.8,-1.839);
+
+    % Các đường sức từ đều
+    \foreach \y in {-1.5,-0.75,0,0.75,1.5}{
+        \draw[fieldcolor!65,thick,->]
+            (-3.7,\y)--(3.9,\y);
+    }
+
+    % Vectơ cảm ứng từ
+    \node[fieldcolor,font=\large]
+        at (3.5,1.85) {$\vec{B}$};
+
+    % Trục quay phía sau khung dây
+    \draw[axiscolor,very thick]
+        (0,-2.15)--(0,2.4);
+
+    % Tô mặt phẳng khung dây
+    \shade[
+        top color=coilcolor!7,
+        bottom color=coilcolor!35
+    ]
+        (A)--(B)--(C)--(D)--cycle;
+
+    % Viền ngoài khung dây
+    \draw[coilcolor,line width=1.6pt]
+        (A)--(B)--(C)--(D)--cycle;
+
+    % Các vòng dây minh họa
+    \foreach \s in {0.94,0.88,0.82}{
+        \begin{scope}[scale=\s]
+            \draw[coilcolor,line width=0.65pt]
+                (-1.8,-0.239)--
+                (1.8,1.839)--
+                (1.8,0.239)--
+                (-1.8,-1.839)--cycle;
+        \end{scope}
+    }
+
+    % Đường tâm theo phương mặt phẳng khung
+    \draw[coilcolor,dashed,thick]
+        (-2.2,{-2.2*tan(30)})--
+        (2.8,{2.8*tan(30)});
+
+    % Phương của từ trường đi qua tâm O
+    \draw[fieldcolor,dashed,thick,->]
+        (-3.7,0)--(3.9,0);
+
+    % Trục quay đi qua khung dây
+    \draw[axiscolor,dashed,thick]
+        (0,-1.9)--(0,1.9);
+
+    % Phần trục lộ ra bên ngoài
+    \draw[axiscolor,very thick]
+        (0,0.8)--(0,2.4);
+
+    \draw[axiscolor,very thick]
+        (0,-0.8)--(0,-2.15);
+
+    % Mũi tên chỉ chiều quay quanh trục
+    \draw[axiscolor,very thick,->]
+        (0.48,1.65)
+        arc[start angle=0,end angle=310,
+            x radius=0.48,y radius=0.18];
+
+    \node[axiscolor,right] at (0.55,1.85)
+        {$\omega$};
+
+    % Nhãn trục quay
+    \node[above,font=\bfseries]
+        at (0,2.4) {Trục quay};
+
+    % Góc giữa mặt phẳng khung dây và từ trường
+    \draw[axiscolor,line width=1.2pt]
+        (2.45,0)
+        arc[start angle=0,end angle=30,
+            radius=2.45];
+
+    \node[axiscolor,font=\bfseries]
+        at (15:2.9) {$30^\circ$};
+
+    % Tâm khung dây
+    \filldraw[fill=axiscolor,draw=white]
+        (O) circle (2.5pt);
+
+    \node[below left] at (O) {$O$};
+
+    % Ghi thông số
+    \node[
+        draw=coilcolor!60,
+        fill=coilcolor!5,
+        rounded corners=3pt,
+        align=left,
+        inner sep=5pt
+    ] at (-2.9,-2.15)
+    {
+        $N=50$ vòng\\
+        $B=0{,}15\,\mathrm{T}$
+    };
+
+\end{tikzpicture}
+\end{center}
+
+Cuộn dây chuyển động quay quanh trục từ vị trí như hình đến
+vị trí mà từ thông qua cuộn dây bằng $0$ trong khoảng
+thời gian $0{,}25\,\mathrm{s}$. Tính độ lớn suất điện động
+cảm ứng trung bình trong cuộn dây theo đơn vị $\mathrm{mV}$.
+
+\shortans{6}
+
+\loigiai{
+    Góc giữa mặt phẳng khung dây và vectơ cảm ứng từ
+    $\vec{B}$ là $\theta=30^\circ$.
+
+    Góc giữa pháp tuyến của mặt phẳng khung dây và
+    vectơ cảm ứng từ là
+    \[
+        \alpha_1=90^\circ-30^\circ=60^\circ.
+    \]
+
+    Từ thông qua toàn bộ cuộn dây ở vị trí ban đầu:
+    \begin{align*}
+        \Phi_1
+        &=NBS\cos\alpha_1\\
+        &=NBS\sin30^\circ\\
+        &=50\cdot0{,}15\cdot4{,}0\cdot10^{-4}
+          \cdot\sin30^\circ\\
+        &=1{,}5\cdot10^{-3}\,\mathrm{Wb}.
+    \end{align*}
+
+    Tại vị trí cuối, từ thông qua cuộn dây bằng $0$:
+    \[
+        \Phi_2=0.
+    \]
+
+    Theo định luật Faraday, độ lớn suất điện động
+    cảm ứng trung bình là
+    \begin{align*}
+        |e_c|
+        &=\dfrac{|\Phi_2-\Phi_1|}{\Delta t}\\
+        &=\dfrac{|0-1{,}5\cdot10^{-3}|}{0{,}25}\\
+        &=6\cdot10^{-3}\,\mathrm{V}\\
+        &=6\,\mathrm{mV}.
+    \end{align*}
+
+    Vậy $\boxed{|e_c|=6\,\mathrm{mV}}$.
+}
 \end{bt}
 
 % Nguồn thêm: đề cương THPT Tân Bình (HK2 Vật lí 12)
