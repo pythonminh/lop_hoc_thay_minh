@@ -14,6 +14,27 @@
 \begin{ex}
 % Mức: NB
 Trong không gian $Oxyz$, cho $A(1;-2;3)$ và $B(4;1;5)$. Biết $\overrightarrow{AB}=(a;b;c)$, tính $a+b+c$.
+	\begin{center}
+	\begin{tikzpicture}[scale=1.2, font=\small, line cap=round, line join=round, thick]
+	    % Axes
+	    \coordinate (O) at (0,0);
+	    \draw[->] (O) -- (-2,-1.5) node[below left] {$x$};
+	    \draw[->] (O) -- (5,0) node[right] {$y$};
+	    \draw[->] (O) -- (0,5.5) node[above] {$z$};
+	    \node at (-0.2,-0.2) {$O$};
+	
+	    % Points A and B
+	    \coordinate (A) at (-2.4, 2.7);
+	    \coordinate (B) at (-0.6, 3.8);
+	
+	    % Draw points
+	    \fill (A) circle (1.5pt) node[above left] {$A(1;-2;3)$};
+	    \fill (B) circle (1.5pt) node[above right] {$B(4;1;5)$};
+	
+	    % Vector AB
+	    \draw[->, >=stealth, red!85!black, very thick] (A) -- (B) node[midway, above left] {$\vec{AB}$};
+	\end{tikzpicture}
+	\end{center}
 \shortans{8}
 \loigiai{
 $\overrightarrow{AB}=(3;3;2)$ nên $a+b+c=8$.
