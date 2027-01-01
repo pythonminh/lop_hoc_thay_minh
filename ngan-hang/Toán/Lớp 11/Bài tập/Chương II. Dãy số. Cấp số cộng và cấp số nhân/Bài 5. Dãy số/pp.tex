@@ -101,7 +101,25 @@ Làm tròn đến số nguyên, ta được số dân là $8161$ người.
 
 \textit{Lời giải.}
 
-$u_n=1+2\left[1+2+\ldots+(n-1)\right]=1+n(n-1)=n^2-n+1$.
+Ta có hệ thức truy hồi: $u_{n+1} - u_n = 2n$.
+Viết hệ thức này cho các giá trị từ $1$ đến $n-1$:
+\begin{align*}
+u_2 - u_1 &= 2 \cdot 1 \\
+u_3 - u_2 &= 2 \cdot 2 \\
+u_4 - u_3 &= 2 \cdot 3 \\
+&\vdots \\
+u_n - u_{n-1} &= 2(n-1)
+\end{align*}
+Cộng vế với vế các đẳng thức trên, ta được:
+\[u_n - u_1 = 2 \cdot 1 + 2 \cdot 2 + 2 \cdot 3 + \ldots + 2(n-1)\]
+\[u_n - u_1 = 2 \left[1 + 2 + 3 + \ldots + (n-1)\right]\]
+Áp dụng công thức tổng cấp số cộng cho biểu thức trong ngoặc:
+\[1 + 2 + 3 + \ldots + (n-1) = \frac{(n-1)n}{2}\]
+Do đó:
+\[u_n - u_1 = 2 \cdot \frac{(n-1)n}{2} = n(n-1)\]
+Thay $u_1 = 1$, ta được:
+\[u_n = 1 + n(n-1) = n^2 - n + 1\]
+Vậy $u_n = n^2 - n + 1$.
 \end{vidumau}
 
 \subsubsection{Dạng 6. Tính tổng các số hạng của dãy số}
