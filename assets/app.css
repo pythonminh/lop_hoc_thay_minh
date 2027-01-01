@@ -1111,3 +1111,7 @@ details.lgT[open]>summary{margin-bottom:6px}
 .gTab>.fileChip small{font-size:11.5px}
 @media(max-width:700px){.gTab,.gTab:has([data-g=kh]){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gTab>.fileChip{min-height:38px;box-sizing:border-box;align-items:center;justify-content:center;line-height:1.2}.gTab>button.fileChip{font-family:inherit;font-size:13.5px;cursor:pointer}
+/* màn rộng: mỗi cột tối đa 176px, xếp sát trái, không giãn hết chiều ngang */
+.gTab{grid-template-columns:repeat(4,minmax(0,176px));justify-content:start}
+.gTab:has([data-g=kh]){grid-template-columns:repeat(5,minmax(0,176px))}
+@media(max-width:700px){.gTab,.gTab:has([data-g=kh]){grid-template-columns:repeat(2,minmax(0,1fr))}}
