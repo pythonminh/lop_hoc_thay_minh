@@ -612,6 +612,19 @@ Một bình hoa cao $4$ dm. Cắt bình bởi mặt phẳng vuông góc với tr
 	\end{center}
 \shortans{13{,}6}
 \loigiai{
-$V=\pi\int_0^4\left(\dfrac{x+2}{4}\right)^2dx=\dfrac{\pi}{16}\cdot\dfrac{(x+2)^3}{3}\Big|_0^4=\dfrac{\pi}{48}(216-8)=\dfrac{13\pi}{3}\approx13{,}6\ (\mathrm{dm^3})$, tức là $13{,}6$ lít.
+Thể tích nước tối đa mà bình chứa được tính bằng công thức tích phân của diện tích mặt cắt $S(x) = \pi [r(x)]^2$ dọc theo chiều cao từ $0$ đến $4\ \mathrm{dm}$:
+\[V = \int_{0}^{4} S(x)\,\mathrm{d}x = \pi \int_{0}^{4} \left[\dfrac{x+2}{4}\right]^2 \mathrm{d}x\]
+
+Biến đổi và tính tích phân:
+\[V = \dfrac{\pi}{16} \int_{0}^{4} (x+2)^2 \,\mathrm{d}x\]
+
+Áp dụng nguyên hàm, ta có:
+\[V = \dfrac{\pi}{16} \cdot \left[ \dfrac{(x+2)^3}{3} \right]_{0}^{4}\]
+
+Thay giới hạn vào biểu thức:
+\[V = \dfrac{\pi}{16} \cdot \left( \dfrac{(4+2)^3}{3} - \dfrac{(0+2)^3}{3} \right) = \dfrac{\pi}{16} \cdot \left( \dfrac{216}{3} - \dfrac{8}{3} \right) = \dfrac{\pi}{16} \cdot \dfrac{208}{3} = \dfrac{13\pi}{3}\ \mathrm{dm^3}\]
+
+Do $1\ \mathrm{dm^3} = 1$ lít, ta tính giá trị xấp xỉ:
+\[V \approx \dfrac{13 \times 3{,}14159}{3} \approx 13{,}6\ \mathrm{lít}\]
 }
 \end{ex}
