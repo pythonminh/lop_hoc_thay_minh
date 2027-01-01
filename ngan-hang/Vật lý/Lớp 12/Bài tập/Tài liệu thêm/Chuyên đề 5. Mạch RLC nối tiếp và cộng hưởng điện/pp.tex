@@ -1,0 +1,67 @@
+% Môn: Vật lý
+% Lớp: 12
+% Chương: Tài liệu thêm
+% Bài: Chuyên đề 5. Mạch RLC nối tiếp và cộng hưởng điện
+% Loại: Dạng mẫu · phương pháp giải
+% Nguồn: AI soạn mới, chờ Thầy duyệt
+
+\subsection{Dạng bài tập mẫu}
+\subsubsection{Dạng 1. Đoạn mạch chỉ có R, chỉ có L hoặc chỉ có C}
+\begin{phuongphap}
+Chỉ có $R$: $u$ cùng pha $i$. Chỉ có $L$: $Z_L=\omega L$, $u$ sớm pha $\dfrac{\pi}{2}$ so với $i$. Chỉ có $C$: $Z_C=\dfrac{1}{\omega C}$, $u$ trễ pha $\dfrac{\pi}{2}$ so với $i$. Tần số tăng thì $Z_L$ tăng, $Z_C$ giảm.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} $L=\dfrac{0{,}5}{\pi}\ \mathrm{H}$, $f=50\ \mathrm{Hz}$. Tính cảm kháng.
+
+\textit{Lời giải.}
+
+$Z_L=100\pi\cdot\dfrac{0{,}5}{\pi}=50\ \Omega$.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Tổng trở và định luật Ohm cho mạch RLC nối tiếp}
+\begin{phuongphap}
+$Z=\sqrt{R^2+(Z_L-Z_C)^2}$, $I=\dfrac UZ$; $U=\sqrt{U_R^2+(U_L-U_C)^2}$. Không cộng trực tiếp các điện áp hiệu dụng. Cuộn dây có điện trở: nguồn không đổi cho biết $R$, nguồn xoay chiều cho biết $Z$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} $R=40\ \Omega$, $Z_L=60\ \Omega$, $Z_C=30\ \Omega$. Tính $Z$.
+
+\textit{Lời giải.}
+
+$Z=\sqrt{40^2+30^2}=50\ \Omega$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Độ lệch pha và biểu thức điện áp, cường độ dòng điện}
+\begin{phuongphap}
+$\tan\varphi=\dfrac{Z_L-Z_C}{R}$ với $\varphi=\varphi_u-\varphi_i$. $Z_L\gt Z_C$: $u$ sớm pha; $Z_L\lt Z_C$: $u$ trễ pha. Viết biểu thức $i$: tính $I_0=\dfrac{U_0}{Z}$ và $\varphi_i=\varphi_u-\varphi$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} $R=100\ \Omega$, $Z_L=100\ \Omega$, không có tụ điện. Tính $\varphi$.
+
+\textit{Lời giải.}
+
+$\tan\varphi=1$ nên $u$ sớm pha $\dfrac{\pi}{4}$ so với $i$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Công suất và hệ số công suất}
+\begin{phuongphap}
+$\mathcal P=UI\cos\varphi=RI^2$; $\cos\varphi=\dfrac RZ=\dfrac{U_R}{U}$. Chỉ điện trở tiêu thụ điện năng. Nâng cao hệ số công suất để giảm dòng điện và hao phí trên dây. Hệ số công suất không phải là hiệu suất.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} $U=220\ \mathrm{V}$, $I=1\ \mathrm{A}$, $\cos\varphi=0{,}5$. Tính công suất.
+
+\textit{Lời giải.}
+
+$\mathcal P=220\cdot1\cdot0{,}5=110\ \mathrm{W}$.
+\end{vidumau}
+
+\subsubsection{Dạng 5. Cộng hưởng điện và ứng dụng}
+\begin{phuongphap}
+Cộng hưởng khi $Z_L=Z_C$, tức là $\omega=\dfrac{1}{\sqrt{LC}}$. Khi đó $Z=R$ nhỏ nhất, $I$ lớn nhất, $u$ cùng pha $i$, $\cos\varphi=1$. Điện áp trên $L$ và trên $C$ có thể lớn hơn điện áp nguồn nhiều lần.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ.} $R=50\ \Omega$, $U=100\ \mathrm{V}$, mạch đang cộng hưởng. Tính $I$.
+
+\textit{Lời giải.}
+
+$I=\dfrac UR=2\ \mathrm{A}$.
+\end{vidumau}

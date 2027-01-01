@@ -1,0 +1,642 @@
+% Môn: Vật lý
+% Lớp: 12
+% Chương: Tài liệu thêm
+% Bài: Chuyên đề 5. Mạch RLC nối tiếp và cộng hưởng điện
+% Số câu: 40
+% Nguồn: AI soạn mới, chờ Thầy duyệt
+
+\subsection{Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+\dangbt{Đoạn mạch chỉ có R, chỉ có L hoặc chỉ có C}
+% ID: L12TLT5-01-TN
+% Mức: NB
+Trong đoạn mạch xoay chiều chỉ có cuộn cảm thuần, so với điện áp giữa hai đầu đoạn mạch thì cường độ dòng điện
+\choice
+{sớm pha $\dfrac{\pi}{2}$.}
+{\True trễ pha $\dfrac{\pi}{2}$.}
+{cùng pha.}
+{ngược pha.}
+\loigiai{
+Cuộn cảm cản trở sự biến thiên của dòng điện. Với mạch chỉ có $L$, $u$ sớm pha $\dfrac{\pi}{2}$ so với $i$, tức là $i$ trễ pha $\dfrac{\pi}{2}$ so với $u$.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Đoạn mạch chỉ có R, chỉ có L hoặc chỉ có C}
+% ID: L12TLT5-02-TN
+% Mức: NB
+Dung kháng của tụ điện có điện dung $C$ trong mạch xoay chiều có tần số góc $\omega$ là
+\choice
+{$Z_C=\omega C$.}
+{$Z_C=\dfrac{\omega}{C}$.}
+{$Z_C=\sqrt{\omega C}$.}
+{\True $Z_C=\dfrac{1}{\omega C}$.}
+\loigiai{
+Dung kháng tỉ lệ nghịch với tần số và điện dung: tần số càng cao, tụ điện cản trở dòng điện xoay chiều càng ít.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+\dangbt{Đoạn mạch chỉ có R, chỉ có L hoặc chỉ có C}
+% ID: L12TLT5-03-TN
+% Mức: TH
+Khi tần số của dòng điện xoay chiều qua một cuộn cảm thuần tăng $2$ lần thì cảm kháng của cuộn cảm
+\choice
+{\True tăng $2$ lần.}
+{giảm $2$ lần.}
+{tăng $4$ lần.}
+{không đổi.}
+\loigiai{
+$Z_L=2\pi fL$ tỉ lệ thuận với $f$.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Đoạn mạch chỉ có R, chỉ có L hoặc chỉ có C}
+% ID: L12TLT5-04-TN
+% Mức: TH
+Cuộn cảm thuần có độ tự cảm $\dfrac{1}{\pi}\ \mathrm{H}$ mắc vào mạng điện xoay chiều tần số $50\ \mathrm{Hz}$. Cảm kháng của cuộn cảm là
+\choice
+{$50\ \Omega$.}
+{$200\ \Omega$.}
+{\True $100\ \Omega$.}
+{$0{,}010\ \Omega$.}
+\loigiai{
+\[Z_L=2\pi fL=100\pi\cdot\dfrac1\pi=100\ \Omega.\]
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+\dangbt{Đoạn mạch chỉ có R, chỉ có L hoặc chỉ có C}
+% ID: L12TLT5-05-TN
+% Mức: TH
+Đặt điện áp hiệu dụng $200\ \mathrm{V}$, tần số $50\ \mathrm{Hz}$ vào hai bản tụ điện có điện dung $\dfrac{10^{-4}}{\pi}\ \mathrm{F}$. Cường độ dòng điện hiệu dụng qua mạch là
+\choice
+{$0{,}50\ \mathrm{A}$.}
+{$1{,}0\ \mathrm{A}$.}
+{\True $2{,}0\ \mathrm{A}$.}
+{$2{,}8\ \mathrm{A}$.}
+\loigiai{
+$Z_C=\dfrac{1}{100\pi\cdot\dfrac{10^{-4}}{\pi}}=100\ \Omega$. Vậy $I=\dfrac{U}{Z_C}=\dfrac{200}{100}=2{,}0\ \mathrm{A}$.
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Tổng trở và định luật Ohm cho mạch RLC nối tiếp}
+% ID: L12TLT5-06-TN
+% Mức: NB
+Tổng trở của đoạn mạch gồm $R$, $L$, $C$ mắc nối tiếp là
+\choice
+{\True $Z=\sqrt{R^2+(Z_L-Z_C)^2}$.}
+{$Z=R+Z_L+Z_C$.}
+{$Z=\sqrt{R^2+(Z_L+Z_C)^2}$.}
+{$Z=\sqrt{R^2-(Z_L-Z_C)^2}$.}
+\loigiai{
+$u_L$ và $u_C$ ngược pha nhau, cùng vuông pha với $u_R$ nên $U^2=U_R^2+(U_L-U_C)^2$, chia cho $I^2$ được công thức tổng trở.
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+\dangbt{Tổng trở và định luật Ohm cho mạch RLC nối tiếp}
+% ID: L12TLT5-07-TN
+% Mức: TH
+Đoạn mạch nối tiếp có $R=30\ \Omega$, $Z_L=80\ \Omega$, $Z_C=40\ \Omega$. Tổng trở của đoạn mạch là
+\choice
+{$150\ \Omega$.}
+{$124\ \Omega$.}
+{$70\ \Omega$.}
+{\True $50\ \Omega$.}
+\loigiai{
+\[Z=\sqrt{30^2+(80-40)^2}=50\ \Omega.\]
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Tổng trở và định luật Ohm cho mạch RLC nối tiếp}
+% ID: L12TLT5-08-TN
+% Mức: TH
+Đoạn mạch RLC nối tiếp có điện áp hiệu dụng giữa hai đầu $R$, $L$, $C$ lần lượt là $60\ \mathrm{V}$; $120\ \mathrm{V}$; $40\ \mathrm{V}$. Điện áp hiệu dụng giữa hai đầu đoạn mạch là
+\choice
+{$220\ \mathrm{V}$.}
+{\True $100\ \mathrm{V}$.}
+{$140\ \mathrm{V}$.}
+{$171\ \mathrm{V}$.}
+\loigiai{
+\[U=\sqrt{U_R^2+(U_L-U_C)^2}=\sqrt{60^2+(120-40)^2}=100\ \mathrm{V}.\]
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+\dangbt{Tổng trở và định luật Ohm cho mạch RLC nối tiếp}
+% ID: L12TLT5-09-TN
+% Mức: VD
+Đặt điện áp hiệu dụng $200\ \mathrm{V}$ vào hai đầu đoạn mạch nối tiếp gồm $R=60\ \Omega$, cuộn cảm thuần $Z_L=130\ \Omega$ và tụ điện $Z_C=50\ \Omega$. Điện áp hiệu dụng giữa hai đầu cuộn cảm là
+\choice
+{\True $260\ \mathrm{V}$.}
+{$200\ \mathrm{V}$.}
+{$120\ \mathrm{V}$.}
+{$100\ \mathrm{V}$.}
+\loigiai{
+$Z=\sqrt{60^2+80^2}=100\ \Omega$; $I=\dfrac{200}{100}=2\ \mathrm{A}$. Vậy $U_L=IZ_L=2\cdot130=260\ \mathrm{V}$, lớn hơn cả điện áp hai đầu mạch.
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Tổng trở và định luật Ohm cho mạch RLC nối tiếp}
+% ID: L12TLT5-10-TN
+% Mức: VD
+Mắc một cuộn dây vào nguồn không đổi $12\ \mathrm{V}$ thì dòng điện qua cuộn dây là $0{,}40\ \mathrm{A}$. Mắc cuộn dây đó vào nguồn xoay chiều có điện áp hiệu dụng $12\ \mathrm{V}$ thì cường độ dòng điện hiệu dụng là $0{,}24\ \mathrm{A}$. Cảm kháng của cuộn dây là
+\choice
+{$50\ \Omega$.}
+{$30\ \Omega$.}
+{\True $40\ \Omega$.}
+{$20\ \Omega$.}
+\loigiai{
+Nguồn không đổi: $R=\dfrac{12}{0{,}40}=30\ \Omega$. Nguồn xoay chiều: $Z=\dfrac{12}{0{,}24}=50\ \Omega$. \[Z_L=\sqrt{50^2-30^2}=40\ \Omega.\]
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+\dangbt{Độ lệch pha và biểu thức điện áp, cường độ dòng điện}
+% ID: L12TLT5-11-TN
+% Mức: NB
+Độ lệch pha $\varphi$ giữa điện áp và cường độ dòng điện trong mạch RLC nối tiếp được tính bởi
+\choice
+{$\tan\varphi=\dfrac{R}{Z_L-Z_C}$.}
+{\True $\tan\varphi=\dfrac{Z_L-Z_C}{R}$.}
+{$\tan\varphi=\dfrac{Z_L+Z_C}{R}$.}
+{$\tan\varphi=\dfrac{Z_L-Z_C}{Z}$.}
+\loigiai{
+Từ giản đồ vectơ: $\tan\varphi=\dfrac{U_L-U_C}{U_R}=\dfrac{Z_L-Z_C}{R}$.
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Độ lệch pha và biểu thức điện áp, cường độ dòng điện}
+% ID: L12TLT5-12-TN
+% Mức: TH
+Trong đoạn mạch RLC nối tiếp có $Z_L\lt Z_C$, điện áp giữa hai đầu đoạn mạch
+\choice
+{sớm pha so với cường độ dòng điện.}
+{cùng pha với cường độ dòng điện.}
+{luôn trễ pha $\dfrac{\pi}{2}$ so với cường độ dòng điện.}
+{\True trễ pha so với cường độ dòng điện.}
+\loigiai{
+$\tan\varphi=\dfrac{Z_L-Z_C}{R}\lt 0$ nên $u$ trễ pha hơn $i$ (mạch có tính dung kháng).
+}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+\dangbt{Độ lệch pha và biểu thức điện áp, cường độ dòng điện}
+% ID: L12TLT5-13-TN
+% Mức: TH
+Đoạn mạch nối tiếp gồm điện trở $R=50\sqrt3\ \Omega$ và cuộn cảm thuần có $Z_L=50\ \Omega$. So với cường độ dòng điện, điện áp giữa hai đầu đoạn mạch
+\choice
+{sớm pha $\dfrac{\pi}{3}$.}
+{trễ pha $\dfrac{\pi}{6}$.}
+{sớm pha $\dfrac{\pi}{4}$.}
+{\True sớm pha $\dfrac{\pi}{6}$.}
+\loigiai{
+$\tan\varphi=\dfrac{50}{50\sqrt3}=\dfrac{1}{\sqrt3}\Rightarrow\varphi=\dfrac{\pi}{6}\gt 0$.
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Độ lệch pha và biểu thức điện áp, cường độ dòng điện}
+% ID: L12TLT5-14-TN
+% Mức: VD
+Đặt điện áp $u=200\cos(100\pi t)$ (V) vào hai đầu đoạn mạch nối tiếp có $R=100\ \Omega$, $Z_L=200\ \Omega$, $Z_C=100\ \Omega$. Biểu thức cường độ dòng điện là
+\choice
+{$i=\sqrt2\cos\left(100\pi t+\dfrac{\pi}{4}\right)$ (A).}
+{\True $i=\sqrt2\cos\left(100\pi t-\dfrac{\pi}{4}\right)$ (A).}
+{$i=2\cos\left(100\pi t-\dfrac{\pi}{4}\right)$ (A).}
+{$i=\cos\left(100\pi t-\dfrac{\pi}{4}\right)$ (A).}
+\loigiai{
+$Z=\sqrt{100^2+100^2}=100\sqrt2\ \Omega$; $I_0=\dfrac{200}{100\sqrt2}=\sqrt2\ \mathrm{A}$. $\tan\varphi=1\Rightarrow\varphi=\dfrac{\pi}{4}$ nên $i$ trễ pha $\dfrac{\pi}{4}$ so với $u$.
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+\dangbt{Công suất và hệ số công suất}
+% ID: L12TLT5-15-TN
+% Mức: NB
+Hệ số công suất của đoạn mạch RLC nối tiếp bằng
+\choice
+{$\dfrac ZR$.}
+{$\dfrac{Z_L}{Z_C}$.}
+{\True $\dfrac RZ$.}
+{$\dfrac{Z_L-Z_C}{R}$.}
+\loigiai{
+Từ giản đồ vectơ: $\cos\varphi=\dfrac{U_R}{U}=\dfrac RZ$.
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Công suất và hệ số công suất}
+% ID: L12TLT5-16-TN
+% Mức: TH
+Một đoạn mạch có điện áp hiệu dụng $220\ \mathrm{V}$, cường độ dòng điện hiệu dụng $2{,}0\ \mathrm{A}$ và $u$ lệch pha $\dfrac{\pi}{3}$ so với $i$. Công suất tiêu thụ của đoạn mạch là
+\choice
+{\True $220\ \mathrm{W}$.}
+{$440\ \mathrm{W}$.}
+{$381\ \mathrm{W}$.}
+{$110\ \mathrm{W}$.}
+\loigiai{
+\[\mathcal P=UI\cos\varphi=220\cdot2{,}0\cdot\cos\dfrac{\pi}{3}=220\ \mathrm{W}.\]
+}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+\dangbt{Công suất và hệ số công suất}
+% ID: L12TLT5-17-TN
+% Mức: TH
+Đoạn mạch nào sau đây có công suất tiêu thụ trung bình bằng $0$ khi đặt vào điện áp xoay chiều?
+\choice
+{Đoạn mạch gồm điện trở nối tiếp với tụ điện.}
+{\True Đoạn mạch gồm cuộn cảm thuần nối tiếp với tụ điện.}
+{Đoạn mạch chỉ có điện trở.}
+{Đoạn mạch gồm điện trở nối tiếp với cuộn cảm thuần.}
+\loigiai{
+Chỉ điện trở tiêu thụ điện năng. Mạch chỉ có $L$ và $C$ thì $\cos\varphi=0$ nên $\mathcal P=0$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Công suất và hệ số công suất}
+% ID: L12TLT5-18-TN
+% Mức: VD
+Một động cơ điện có công suất tiêu thụ $1{,}76\ \mathrm{kW}$, hoạt động ở điện áp hiệu dụng $220\ \mathrm{V}$ với hệ số công suất $0{,}80$. Cường độ dòng điện hiệu dụng qua động cơ là
+\choice
+{\True $10\ \mathrm{A}$.}
+{$8{,}0\ \mathrm{A}$.}
+{$6{,}4\ \mathrm{A}$.}
+{$12{,}5\ \mathrm{A}$.}
+\loigiai{
+\[I=\dfrac{\mathcal P}{U\cos\varphi}=\dfrac{1760}{220\cdot0{,}80}=10\ \mathrm{A}.\]
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+\dangbt{Công suất và hệ số công suất}
+% ID: L12TLT5-19-TN
+% Mức: TH
+Nhà máy thường lắp thêm tụ điện để nâng cao hệ số công suất. Việc này nhằm
+\choice
+{tăng điện trở của đường dây tải điện.}
+{tăng tần số của dòng điện.}
+{giảm công suất có ích của máy móc.}
+{\True giảm cường độ dòng điện trên đường dây, nhờ đó giảm hao phí.}
+\loigiai{
+Với cùng $\mathcal P$ và $U$, $I=\dfrac{\mathcal P}{U\cos\varphi}$ giảm khi $\cos\varphi$ tăng nên hao phí $I^2R$ giảm.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Cộng hưởng điện và ứng dụng}
+% ID: L12TLT5-20-TN
+% Mức: NB
+Điều kiện để có cộng hưởng điện trong đoạn mạch RLC nối tiếp là
+\choice
+{$\omega LC=1$.}
+{$\omega^2=LC$.}
+{\True $\omega^2LC=1$.}
+{$\omega^2LC=R$.}
+\loigiai{
+Cộng hưởng khi $Z_L=Z_C$, tức là $\omega L=\dfrac{1}{\omega C}$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+\dangbt{Cộng hưởng điện và ứng dụng}
+% ID: L12TLT5-21-TN
+% Mức: TH
+Khi trong đoạn mạch RLC nối tiếp có cộng hưởng điện thì phát biểu nào sau đây sai?
+\choice
+{\True Tổng trở của đoạn mạch đạt giá trị lớn nhất.}
+{Cường độ dòng điện hiệu dụng đạt giá trị lớn nhất.}
+{Điện áp hai đầu đoạn mạch cùng pha với cường độ dòng điện.}
+{Hệ số công suất của đoạn mạch bằng $1$.}
+\loigiai{
+Khi cộng hưởng $Z_L=Z_C$ nên $Z=R$ là giá trị nhỏ nhất.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Cộng hưởng điện và ứng dụng}
+% ID: L12TLT5-22-TN
+% Mức: VD
+Đoạn mạch nối tiếp gồm điện trở, cuộn cảm thuần $L=\dfrac{0{,}1}{\pi}\ \mathrm{H}$ và tụ điện $C=\dfrac{10^{-3}}{\pi}\ \mathrm{F}$. Cường độ dòng điện hiệu dụng trong mạch lớn nhất khi tần số của điện áp đặt vào là
+\choice
+{$100\ \mathrm{Hz}$.}
+{$25\ \mathrm{Hz}$.}
+{$60\ \mathrm{Hz}$.}
+{\True $50\ \mathrm{Hz}$.}
+\loigiai{
+$LC=\dfrac{0{,}1\cdot10^{-3}}{\pi^2}=\dfrac{10^{-4}}{\pi^2}$. \[f=\dfrac{1}{2\pi\sqrt{LC}}=\dfrac{1}{2\pi\cdot\dfrac{10^{-2}}{\pi}}=50\ \mathrm{Hz}.\]
+}
+\end{ex}
+
+% ===== Câu 23 =====
+\begin{ex}
+\dangbt{Cộng hưởng điện và ứng dụng}
+% ID: L12TLT5-23-TN
+% Mức: NB
+Khi chọn một đài phát thanh, mạch chọn sóng của máy thu hoạt động dựa trên hiện tượng
+\choice
+{quang điện.}
+{phóng xạ.}
+{\True cộng hưởng điện.}
+{phản xạ toàn phần.}
+\loigiai{
+Khi tần số riêng của mạch trùng với tần số của đài cần thu, dao động điện trong mạch ở tần số đó mạnh hơn hẳn các tần số khác.
+}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+\dangbt{Cộng hưởng điện và ứng dụng}
+% ID: L12TLT5-24-TN
+% Mức: VD
+Đặt điện áp hiệu dụng $120\ \mathrm{V}$ vào hai đầu đoạn mạch nối tiếp gồm $R=40\ \Omega$, cuộn cảm thuần và tụ điện thì xảy ra cộng hưởng điện. Công suất tiêu thụ của đoạn mạch khi đó là
+\choice
+{$180\ \mathrm{W}$.}
+{\True $360\ \mathrm{W}$.}
+{$120\ \mathrm{W}$.}
+{$720\ \mathrm{W}$.}
+\loigiai{
+Khi cộng hưởng $Z=R$ nên \[\mathcal P=\dfrac{U^2}{R}=\dfrac{120^2}{40}=360\ \mathrm{W}.\]
+}
+\end{ex}
+
+\subsection{Trắc nghiệm đúng sai}
+
+% ===== Câu 25 =====
+\begin{ex}
+\dangbt{Tổng trở và định luật Ohm cho mạch RLC nối tiếp}
+% ID: L12TLT5-25-DS
+% Mức: VD
+Đặt điện áp $u=100\sqrt2\cos(100\pi t)$ (V) vào hai đầu đoạn mạch nối tiếp gồm $R=40\ \Omega$, cuộn cảm thuần có $Z_L=80\ \Omega$ và tụ điện có $Z_C=50\ \Omega$.
+\choiceTF
+{\True Tổng trở của đoạn mạch là $50\ \Omega$.}
+{\True Cường độ dòng điện hiệu dụng là $2{,}0\ \mathrm{A}$.}
+{Điện áp giữa hai đầu đoạn mạch trễ pha so với cường độ dòng điện.}
+{\True Công suất tiêu thụ của đoạn mạch là $160\ \mathrm{W}$.}
+\loigiai{
+\begin{itemchoice}
+\item $Z=\sqrt{40^2+(80-50)^2}=50\ \Omega$.
+\item $I=\dfrac{100}{50}=2{,}0\ \mathrm{A}$.
+\item $Z_L\gt Z_C$ nên điện áp sớm pha so với cường độ dòng điện.
+\item $\mathcal P=RI^2=40\cdot2{,}0^2=160\ \mathrm{W}$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+\dangbt{Đoạn mạch chỉ có R, chỉ có L hoặc chỉ có C}
+% ID: L12TLT5-26-DS
+% Mức: TH
+Cho một tụ điện có điện dung không đổi. Lần lượt mắc tụ điện vào nguồn điện không đổi và nguồn điện xoay chiều.
+\choiceTF
+{\True Khi mắc vào nguồn không đổi, sau khi tích điện xong, không có dòng điện trong mạch.}
+{\True Khi mắc vào nguồn xoay chiều, trong mạch có dòng điện do tụ điện liên tục tích điện và phóng điện.}
+{Giữ điện áp hiệu dụng không đổi, tăng tần số thì cường độ dòng điện hiệu dụng qua mạch giảm.}
+{Điện áp giữa hai bản tụ sớm pha $\dfrac{\pi}{2}$ so với cường độ dòng điện.}
+\loigiai{
+\begin{itemchoice}
+\item Điện môi giữa hai bản tụ không cho dòng điện không đổi đi qua.
+\item Điện áp đổi chiều liên tục nên các bản tụ luân phiên tích điện và phóng điện.
+\item $Z_C=\dfrac{1}{2\pi fC}$ giảm khi $f$ tăng nên $I=\dfrac{U}{Z_C}$ tăng.
+\item Với mạch chỉ có tụ điện, điện áp trễ pha $\dfrac{\pi}{2}$ so với cường độ dòng điện.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+\dangbt{Cộng hưởng điện và ứng dụng}
+% ID: L12TLT5-27-DS
+% Mức: VD
+Đoạn mạch nối tiếp gồm điện trở $R=20\ \Omega$, cuộn cảm thuần và tụ điện. Đặt vào hai đầu đoạn mạch điện áp có giá trị hiệu dụng $U=60\ \mathrm{V}$ không đổi, tần số $f$ thay đổi được. Khi $f=f_0$ thì cường độ dòng điện hiệu dụng đạt cực đại, khi đó $Z_L=100\ \Omega$.
+\choiceTF
+{\True Khi $f=f_0$, dung kháng của tụ điện là $100\ \Omega$.}
+{\True Cường độ dòng điện hiệu dụng cực đại là $3{,}0\ \mathrm{A}$.}
+{Khi $f=f_0$, điện áp hiệu dụng giữa hai đầu cuộn cảm không vượt quá $60\ \mathrm{V}$.}
+{\True Khi $f=2f_0$, mạch có tính cảm kháng.}
+\loigiai{
+\begin{itemchoice}
+\item Dòng điện cực đại khi cộng hưởng nên $Z_C=Z_L=100\ \Omega$.
+\item $I_{\max}=\dfrac UR=\dfrac{60}{20}=3{,}0\ \mathrm{A}$.
+\item $U_L=I_{\max}Z_L=3{,}0\cdot100=300\ \mathrm{V}$, gấp $5$ lần điện áp nguồn.
+\item Khi $f=2f_0$: $Z_L=200\ \Omega$, $Z_C=50\ \Omega$ nên $Z_L\gt Z_C$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+\dangbt{Công suất và hệ số công suất}
+% ID: L12TLT5-28-DS
+% Mức: VD
+Một quạt công nghiệp hoạt động ở điện áp hiệu dụng $220\ \mathrm{V}$, cường độ dòng điện hiệu dụng $5{,}0\ \mathrm{A}$, hệ số công suất $0{,}80$. Điện trở của các cuộn dây trong quạt là $4{,}0\ \Omega$.
+\choiceTF
+{\True Công suất tiêu thụ của quạt là $880\ \mathrm{W}$.}
+{\True Công suất toả nhiệt trên các cuộn dây là $100\ \mathrm{W}$.}
+{Hệ số công suất $0{,}80$ cho biết $80\%$ điện năng tiêu thụ chuyển thành cơ năng.}
+{\True Nếu hệ số công suất tăng mà công suất tiêu thụ và điện áp không đổi thì dòng điện qua quạt giảm.}
+\loigiai{
+\begin{itemchoice}
+\item $\mathcal P=UI\cos\varphi=220\cdot5{,}0\cdot0{,}80=880\ \mathrm{W}$.
+\item $\Delta\mathcal P=RI^2=4{,}0\cdot5{,}0^2$ $=100\ \mathrm{W}$.
+\item Hệ số công suất cho biết độ lệch pha giữa $u$ và $i$, không phải hiệu suất của quạt.
+\item $I=\dfrac{\mathcal P}{U\cos\varphi}$ giảm khi $\cos\varphi$ tăng.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 29 =====
+\begin{ex}
+\dangbt{Độ lệch pha và biểu thức điện áp, cường độ dòng điện}
+% ID: L12TLT5-29-DS
+% Mức: TH
+Trong đoạn mạch RLC nối tiếp đang có dòng điện xoay chiều chạy qua, cuộn dây là cuộn cảm thuần.
+\choiceTF
+{\True Điện áp giữa hai đầu điện trở cùng pha với cường độ dòng điện.}
+{\True Điện áp giữa hai đầu cuộn cảm ngược pha với điện áp giữa hai bản tụ điện.}
+{Điện áp hiệu dụng hai đầu đoạn mạch luôn bằng tổng các điện áp hiệu dụng trên từng phần tử.}
+{\True Điện áp tức thời hai đầu đoạn mạch bằng tổng đại số các điện áp tức thời trên từng phần tử.}
+\loigiai{
+\begin{itemchoice}
+\item Với điện trở, $u_R=Ri$.
+\item $u_L$ sớm pha $\dfrac{\pi}{2}$, $u_C$ trễ pha $\dfrac{\pi}{2}$ so với $i$ nên chúng ngược pha nhau.
+\item Các điện áp lệch pha nhau nên $U=\sqrt{U_R^2+(U_L-U_C)^2}$, không cộng trực tiếp được.
+\item Mạch nối tiếp luôn có $u=u_R+u_L+u_C$ tại mọi thời điểm.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 30 =====
+\begin{ex}
+\dangbt{Cộng hưởng điện và ứng dụng}
+% ID: L12TLT5-30-DS
+% Mức: TH
+Hệ thống loa dùng cuộn cảm và tụ điện để phân chia tín hiệu: loa trầm phát âm tần số thấp, loa bổng phát âm tần số cao.
+\choiceTF
+{\True Cảm kháng của cuộn cảm nhỏ với dòng điện tần số thấp.}
+{\True Mắc cuộn cảm nối tiếp với loa trầm giúp hạn chế dòng điện tần số cao qua loa này.}
+{\True Mắc tụ điện nối tiếp với loa bổng giúp hạn chế dòng điện tần số thấp qua loa này.}
+{Khi tần số tăng, dung kháng của tụ điện tăng.}
+\loigiai{
+\begin{itemchoice}
+\item $Z_L=2\pi fL$ nhỏ khi $f$ nhỏ.
+\item Cuộn cảm có cảm kháng lớn với tần số cao nên cản trở dòng điện tần số cao.
+\item Tụ điện có dung kháng lớn với tần số thấp nên cản trở dòng điện tần số thấp.
+\item $Z_C=\dfrac{1}{2\pi fC}$ giảm khi $f$ tăng.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 31 =====
+\begin{ex}
+\dangbt{Đoạn mạch chỉ có R, chỉ có L hoặc chỉ có C}
+% ID: L12TLT5-31-TLN
+% Mức: TH
+Một cuộn cảm thuần có độ tự cảm $0{,}20\ \mathrm{H}$ mắc vào mạng điện xoay chiều tần số $50\ \mathrm{Hz}$. Cảm kháng của cuộn cảm là bao nhiêu ôm (làm tròn kết quả đến hàng phần mười)?
+\shortans{62{,}8}
+\loigiai{
+\[Z_L=2\pi fL=2\pi\cdot50\cdot0{,}20\approx62{,}8\ \Omega.\]
+}
+\end{ex}
+
+% ===== Câu 32 =====
+\begin{ex}
+\dangbt{Đoạn mạch chỉ có R, chỉ có L hoặc chỉ có C}
+% ID: L12TLT5-32-TLN
+% Mức: TH
+Một tụ điện có điện dung $20\ \mathrm{\mu F}$ mắc vào mạng điện xoay chiều tần số $50\ \mathrm{Hz}$. Dung kháng của tụ điện là bao nhiêu ôm (làm tròn kết quả đến hàng đơn vị)?
+\shortans{159}
+\loigiai{
+\[Z_C=\dfrac{1}{2\pi fC}=\dfrac{1}{2\pi\cdot50\cdot20\cdot10^{-6}}\approx159\ \Omega.\]
+}
+\end{ex}
+
+% ===== Câu 33 =====
+\begin{ex}
+\dangbt{Tổng trở và định luật Ohm cho mạch RLC nối tiếp}
+% ID: L12TLT5-33-TLN
+% Mức: TH
+Đoạn mạch nối tiếp có $R=50\ \Omega$, $Z_L=200\ \Omega$, $Z_C=80\ \Omega$. Tổng trở của đoạn mạch là bao nhiêu ôm?
+\shortans{130}
+\loigiai{
+\[Z=\sqrt{50^2+(200-80)^2}=130\ \Omega.\]
+}
+\end{ex}
+
+% ===== Câu 34 =====
+\begin{ex}
+\dangbt{Tổng trở và định luật Ohm cho mạch RLC nối tiếp}
+% ID: L12TLT5-34-TLN
+% Mức: VD
+Đặt điện áp xoay chiều có giá trị hiệu dụng $100\ \mathrm{V}$ vào hai đầu đoạn mạch gồm điện trở nối tiếp với tụ điện. Điện áp hiệu dụng giữa hai đầu điện trở là $60\ \mathrm{V}$. Điện áp hiệu dụng giữa hai bản tụ điện là bao nhiêu vôn?
+\shortans{80}
+\loigiai{
+\[U_C=\sqrt{U^2-U_R^2}=\sqrt{100^2-60^2}=80\ \mathrm{V}.\]
+}
+\end{ex}
+
+% ===== Câu 35 =====
+\begin{ex}
+\dangbt{Độ lệch pha và biểu thức điện áp, cường độ dòng điện}
+% ID: L12TLT5-35-TLN
+% Mức: VD
+Đoạn mạch nối tiếp có $R=40\ \Omega$, $Z_L=90\ \Omega$, $Z_C=50\ \Omega$. Điện áp giữa hai đầu đoạn mạch sớm pha bao nhiêu độ so với cường độ dòng điện?
+\shortans{45}
+\loigiai{
+\[\tan\varphi=\dfrac{90-50}{40}=1\Rightarrow\varphi=45^\circ.\]
+}
+\end{ex}
+
+% ===== Câu 36 =====
+\begin{ex}
+\dangbt{Công suất và hệ số công suất}
+% ID: L12TLT5-36-TLN
+% Mức: TH
+Đoạn mạch nối tiếp có $R=60\ \Omega$ và tổng trở $75\ \Omega$. Hệ số công suất của đoạn mạch là bao nhiêu (làm tròn kết quả đến hàng phần mười)?
+\shortans{0{,}8}
+\loigiai{
+\[\cos\varphi=\dfrac RZ=\dfrac{60}{75}=0{,}8.\]
+}
+\end{ex}
+
+% ===== Câu 37 =====
+\begin{ex}
+\dangbt{Công suất và hệ số công suất}
+% ID: L12TLT5-37-TLN
+% Mức: VD
+Đặt điện áp hiệu dụng $120\ \mathrm{V}$ vào hai đầu đoạn mạch nối tiếp gồm $R=30\ \Omega$, $Z_L=100\ \Omega$, $Z_C=60\ \Omega$. Công suất tiêu thụ của đoạn mạch là bao nhiêu oát (làm tròn kết quả đến hàng đơn vị)?
+\shortans{173}
+\loigiai{
+$Z=\sqrt{30^2+40^2}=50\ \Omega$; $I=\dfrac{120}{50}=2{,}4\ \mathrm{A}$. \[\mathcal P=RI^2=30\cdot2{,}4^2\approx173\ \mathrm{W}.\]
+}
+\end{ex}
+
+% ===== Câu 38 =====
+\begin{ex}
+\dangbt{Công suất và hệ số công suất}
+% ID: L12TLT5-38-TLN
+% Mức: VD
+Một xưởng cơ khí tiêu thụ công suất không đổi $4{,}4\ \mathrm{kW}$ ở điện áp hiệu dụng $220\ \mathrm{V}$. Sau khi lắp thêm tụ điện, hệ số công suất tăng từ $0{,}625$ lên $0{,}80$. Cường độ dòng điện hiệu dụng cấp cho xưởng giảm bao nhiêu ampe?
+\shortans{7}
+\loigiai{
+Trước: $I_1=\dfrac{4400}{220\cdot0{,}625}=32\ \mathrm{A}$. Sau: $I_2=\dfrac{4400}{220\cdot0{,}80}=25\ \mathrm{A}$. Cường độ dòng điện giảm $32-25=7\ \mathrm{A}$.
+}
+\end{ex}
+
+% ===== Câu 39 =====
+\begin{ex}
+\dangbt{Cộng hưởng điện và ứng dụng}
+% ID: L12TLT5-39-TLN
+% Mức: VD
+Mạch chọn sóng của một máy thu thanh gồm cuộn cảm $L=2{,}0\ \mathrm{mH}$ và tụ điện có điện dung điều chỉnh được. Khi $C=50\ \mathrm{pF}$, mạch cộng hưởng với sóng có tần số bao nhiêu kilôhéc (làm tròn kết quả đến hàng đơn vị)?
+\shortans{503}
+\loigiai{
+\[f=\dfrac{1}{2\pi\sqrt{LC}}=\dfrac{1}{2\pi\sqrt{2{,}0\cdot10^{-3}\cdot50\cdot10^{-12}}}\approx5{,}03\cdot10^5\ \mathrm{Hz}=503\ \mathrm{kHz}.\]
+}
+\end{ex}
+
+% ===== Câu 40 =====
+\begin{ex}
+\dangbt{Cộng hưởng điện và ứng dụng}
+% ID: L12TLT5-40-TLN
+% Mức: VD
+Trong đoạn mạch RLC nối tiếp, khi tần số của điện áp là $40\ \mathrm{Hz}$ thì $Z_L=30\ \Omega$ và $Z_C=120\ \Omega$. Để xảy ra cộng hưởng điện, tần số của điện áp phải bằng bao nhiêu héc?
+\shortans{80}
+\loigiai{
+Khi tần số tăng $k$ lần: $Z_L=30k$, $Z_C=\dfrac{120}{k}$. Cộng hưởng khi $30k=\dfrac{120}{k}\Rightarrow k=2$. Vậy $f=2\cdot40=80\ \mathrm{Hz}$.
+}
+\end{ex}

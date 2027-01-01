@@ -433,6 +433,7 @@
     }
   }
   const NEWS = [
+    ["298", "02/01/2027", ["Vật lí 12, Tài liệu thêm: thêm 6 chuyên đề (máy biến áp và truyền tải điện, máy phát điện, dòng điện xoay chiều, mạch RLC, quang điện, mẫu Bohr), mỗi chuyên đề 40 câu có lời giải và trang phương pháp"]],
     ["297", "02/01/2027", ["Học sinh mới tự tạo tài khoản trải nghiệm miễn phí 3 ngày, xem đủ đáp án và lời giải: bấm ⭐ Đăng nhập › 🎁 Trải nghiệm 3 ngày. Mỗi số điện thoại, mỗi máy một lần"]],
     ["296", "02/01/2027", ["Vật lí 12 có mục Tài liệu thêm: chuyên đề Hạt nhân trong y học, khảo cổ và năng lượng, 5 dạng phương pháp và 40 câu có lời giải"]],
     ["295", "01/01/2027", ["Trang Phương pháp: ví dụ tự đánh số 1, 2, 3… theo từng dạng; bỏ nhãn Ví dụ mẫu bị lặp"]],
