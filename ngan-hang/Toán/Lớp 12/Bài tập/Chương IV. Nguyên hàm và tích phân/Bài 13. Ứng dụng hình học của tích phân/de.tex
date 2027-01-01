@@ -14,6 +14,27 @@
 \begin{ex}
 % Mức: NB
 Cho hàm số $y=f(x)$ liên tục trên đoạn $[a;b]$. Diện tích hình phẳng giới hạn bởi đồ thị hàm số, trục hoành và hai đường thẳng $x=a$, $x=b$ là
+	\begin{center}
+	\begin{tikzpicture}[scale=0.95,font=\small,line cap=round,line join=round,thick]
+	  % Trục tọa độ
+	  \draw[->] (-0.5,0) -- (6.0,0) node[below] {$x$};
+	  \draw[->] (0,-1.2) -- (0,1.5) node[left] {$y$};
+	  \node at (0,0) [below left] {$O$};
+	
+	  % Miền diện tích phần trên trục hoành (a đến 3.5)
+	  \fill[cyan!15] (0.8,0) -- plot[domain=0.8:3.5, smooth, samples=40] (\x, {0.15 * (\x - 1) * (\x - 3.5) * (\x - 5)}) -- (3.5,0) -- cycle;
+	  % Miền diện tích phần dưới trục hoành (3.5 đến b)
+	  \fill[cyan!15] (3.5,0) -- plot[domain=3.5:5.2, smooth, samples=40] (\x, {0.15 * (\x - 1) * (\x - 3.5) * (\x - 5)}) -- (5.2,0) -- cycle;
+	
+	  % Đồ thị hàm số y = f(x)
+	  \draw[domain=0.3:5.7, smooth, samples=100, blue!80!black] plot (\x, {0.15 * (\x - 1) * (\x - 3.5) * (\x - 5)});
+	  \node at (5.2, 0.9) [blue!80!black] {$y=f(x)$};
+	
+	  % Các đường vuông góc tại x = a và x = b
+	  \draw[dashed, thin] (0.8, {0.15 * (0.8 - 1) * (0.8 - 3.5) * (0.8 - 5)}) -- (0.8,0) node[below] {$a$};
+	  \draw[dashed, thin] (5.2, {0.15 * (5.2 - 1) * (5.2 - 3.5) * (5.2 - 5)}) -- (5.2,0) node[below] {$b$};
+	\end{tikzpicture}
+	\end{center}
 \choice
 {$S=\int_a^b f(x)\,dx$}
 {\True $S=\int_a^b|f(x)|\,dx$}
