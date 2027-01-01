@@ -54,9 +54,28 @@ $6$ mặt bên và $1$ mặt đáy, tất cả $7$ mặt.
 \begin{vidumau}
 \textbf{Ví dụ.} Cho tứ diện $ABCD$, $M$ là trung điểm của $CD$. Tìm giao tuyến của $(ABM)$ và $(ACD)$.
 
-\textit{Lời giải.}
+\loigiai{
 
 $A$ và $M$ là hai điểm chung nên giao tuyến là $AM$.
+\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"A":[2,1,4],"B":[0,0,0],"C":[4,0,0],"D":[1,4,0],"M":{"tren":["C","D"],"t":0.5}},"mat":[["A","B","C"],["A","C","D"],["A","D","B"],["B","C","D"]],"doan":[["A","M","xet"]]} @78,14
+\coordinate (A) at (2.86,6);
+\coordinate (B) at (5.17,1.317);
+\coordinate (C) at (0,1.051);
+\coordinate (D) at (4.976,0);
+\coordinate (M) at (2.488,0.526);
+\draw[dashed,gray] (B)--(C);
+\draw (B)--(A) (A)--(C) (C)--(D) (A)--(D) (D)--(B);
+\draw[blue!80!black] (A)--(M);
+\foreach \P in {A,B,C,D,M} \fill (\P) circle (1.5pt);
+\node[above] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[left] at (C) {$C$};
+\node[below right] at (D) {$D$};
+\node[below left] at (M) {$M$};
+\end{tikzpicture}
+\end{center}}
 \end{vidumau}
 
 \subsubsection{Dạng 3. Tìm giao điểm của đường thẳng và mặt phẳng}
