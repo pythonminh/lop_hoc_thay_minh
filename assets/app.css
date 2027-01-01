@@ -146,7 +146,9 @@ ol.abc>li::before{content:counter(a,lower-alpha) ")";position:absolute;left:0;fo
 li.lab::before{content:attr(data-l)!important}
 ul,ol{padding-left:22px}
 .center{text-align:center}
-.cols{display:flex;gap:14px;align-items:flex-start}.col-t{flex:1;min-width:0}.col-f{flex:none;max-width:45%}
+/* chữ và hình: hai cột gần nhau, chữ từ trên xuống, hình giữa cột của nó; hình rộng, màn hẹp hoặc đề ngắn (.ngan) thì hình xuống dưới, căn giữa */
+.cols{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-start}.col-t{flex:1 1 54%;min-width:0}.col-f{flex:1 1 auto;min-width:0;max-width:100%;text-align:center}
+.col-f>p{margin:0}.col-f img.fig{margin-left:auto;margin-right:auto}.cols.ngan{flex-direction:column;flex-wrap:nowrap;align-items:stretch}.cols.ngan>*{flex:none}
 .mini{display:inline-block;vertical-align:top}
 .multi{columns:2;column-gap:24px}
 img.fig{max-width:100%;height:auto}
@@ -214,7 +216,7 @@ dialog input,dialog select,dialog textarea{padding:10px 12px;border:1px solid va
   .big3{grid-template-columns:1fr}
   .hero{padding:24px 20px}
   .opts{grid-template-columns:1fr}
-  .cols{flex-direction:column}.col-f{max-width:100%;align-self:center}
+  .cols{flex-direction:column;flex-wrap:nowrap;align-items:stretch}.cols>*{flex:none}
   .tfrow{flex-direction:column;align-items:stretch}.tfb{justify-content:flex-end}
   .adm-split{grid-template-columns:1fr;height:auto}#eTxt{height:50vh}
   .fbar,.examBar{top:54px}
@@ -972,7 +974,7 @@ body.fsOn main{padding-top:0}body.fsOn .fbar{top:0}body.fsOn .pageT{font-size:18
 .ltG{margin:12px 0 2px;padding:2px 0 10px;overflow:auto hidden}
 .ltGh{display:inline-block;font-style:normal;font-weight:700;color:#fff;background:#0f8a5f;border-radius:8px;padding:1px 12px}.ltGh::before{content:"✍️ "}
 .ltV .ltV,.ltG .ltG{box-shadow:none}
-.ltDoc img.fig{border-radius:8px}.ltDoc .cols{gap:22px;align-items:center}
+.ltDoc img.fig{border-radius:8px}
 @media (max-width:600px){.ltDoc{font-size:16.5px}.ltB,.ltV,.ltDoc .prose:not(:has(>.ltB,>.ltV)){padding:12px 14px}.ltB:is(.b-vidumau,.b-vd){padding:0}}
 @media print{.ltB,.ltV,.ltG{break-inside:avoid}}
 
