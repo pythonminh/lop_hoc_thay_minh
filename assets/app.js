@@ -433,6 +433,7 @@
     }
   }
   const NEWS = [
+    ["296", "02/01/2027", ["Vật lí 12 có mục Tài liệu thêm: chuyên đề Hạt nhân trong y học, khảo cổ và năng lượng, 5 dạng phương pháp và 40 câu có lời giải"]],
     ["295", "01/01/2027", ["Trang Phương pháp: ví dụ tự đánh số 1, 2, 3… theo từng dạng; bỏ nhãn Ví dụ mẫu bị lặp"]],
     ["294", "01/01/2027", ["Toán 10 học kì II: thêm 13 đề kiểm tra cuối bài (Bài 15 đến Bài 27), 287 câu có lời giải, nằm trong từng bài ở mục Đề ôn"]],
     ["293", "01/01/2027", ["Toán 10 và Toán 11: thêm mỗi lớp 4 đề ôn học kì II (12 trắc nghiệm, 4 đúng sai, 6 trả lời ngắn), có lời giải từng câu"]],
@@ -1456,7 +1457,7 @@
     const byNum = new Map(); chs.forEach(c => c.lessons.forEach(l => { const n = /^Bài (\d+)\./.exec(l.name); if (n) byNum.set(+n[1], l); }));
     const dyn = new Map(); // chương riêng: chuyên đề, trải nghiệm, kế hoạch giáo dục
     for (const f of list) {
-      if (/^(Chuyên đề|Hoạt động trải nghiệm|Kế hoạch)/i.test(f.chapter || "")) {
+      if (/^(Chuyên đề|Tài liệu thêm|Hoạt động trải nghiệm|Kế hoạch)/i.test(f.chapter || "")) {
         if (!dyn.has(f.chapter)) dyn.set(f.chapter, { name: f.chapter, lessons: [], extra: new Map() });
         const c = dyn.get(f.chapter); let l = c.lessons.find(x => x.name === f.lesson);
         if (!l) c.lessons.push(l = { name: f.lesson || "Chung", files: [] }); l.files.push(f); continue;
