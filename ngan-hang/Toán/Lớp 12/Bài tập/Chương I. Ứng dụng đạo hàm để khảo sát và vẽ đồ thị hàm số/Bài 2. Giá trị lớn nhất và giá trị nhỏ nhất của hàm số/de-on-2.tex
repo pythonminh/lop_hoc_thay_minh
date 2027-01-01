@@ -1,0 +1,497 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+% Số câu: 28
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T12C1B2-P038-TN
+	% Mức: TH
+	Giá trị nhỏ nhất của hàm số $f(x)=x^2+\dfrac{2\,000}{x}$ trên khoảng $\left(0;10\sqrt{5}\right)$ bằng
+	\choice
+	{$310$}
+	{$250$}
+	{$320$}
+	{\True $300$}
+	\loigiai{
+		Ta có $f'(x)=2x-\dfrac{2\,000}{x^2}=0\Leftrightarrow x=10$. $f'(x)$ đổi dấu từ âm sang dương khi qua $x=10$ nên giá trị nhỏ nhất là $f(10)=300$.
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T12C1B2-C045-TN
+	% Mức: VD
+	Một chất điểm chuyển động với quãng đường $s(t)$ cho bởi công thức $s(t)=6t^2-t^3$, $t$ (giây) là thời gian. Hỏi trong khoảng thời gian từ $0$ đến $4$ giây, vận tốc tức thời của chất điểm đạt giá trị lớn nhất tại thời điểm  $t$ (giây) bằng bao nhiêu?
+	\choice
+	{$t=3$ s}
+	{$t=4$ s}
+	{\True $t=2$ s}
+	{$t=6$ s}
+	\loigiai{Ta có $v(t)=s'(t)=12t-3t^2$.\\
+		$v'(t)=12-6t$, $v'(t)=0\Leftrightarrow t=2$. \\
+		Lập bảng biến thiên ta thấy $v(t)$ đạt giá trị lớn nhất tại $t=2$.
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T12C1B2-P013-TN
+	% Mức: NB
+	Giá trị nhỏ nhất của hàm số $f(x)=x^2-3x$ trên đoạn $[0;2]$ bằng
+	\choice
+	{\True $-\dfrac{9}{4}$}
+	{$-\dfrac{3}{2}$}
+	{$0$}
+	{$5$}
+	\loigiai{
+		Ta có $f'(x)=2x-3=0\Leftrightarrow x=\dfrac{3}{2}\in(0;2)$; $f(0)=0$, $f\left(\dfrac{3}{2}\right)=-\dfrac{9}{4}$, $f(2)=-2$. Vậy $\min\limits_{[0;2]}f(x)=-\dfrac{9}{4}$.
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T12C1B2-C054-TN
+	% Mức: VD
+	% ID6: [2D1V3-6]
+	Từ một tấm bìa hình chữ nhật có chiều rộng $30 \mathrm{~cm}$ và chiều dài $80 \mathrm{~cm}$ (Hình a), người ta cắt ở bốn góc bốn hình vuông có cạnh $x(\mathrm{~cm})$ với $5 \leq x \leq 10$ và gấp lại để tạo thành chiếc hộp có dạng hình hộp chữ nhật không nắp như Hình b. Tìm $x$ để thể tích chiếc hộp là lớn nhất (kết quả làm tròn đến hàng phần trăm).
+	\begin{center}
+		\includegraphics{images/T12C1B2-476aab44eb.png}
+
+		\includegraphics{images/T12C1B2-a93a8dcaac.png}
+	\end{center}
+	\choice
+	{\True $x=\dfrac{20}{3} \mathrm{~cm}$}
+	{$x=\dfrac{20}{7} \mathrm{~cm}$}
+	{$x=\dfrac{25}{3} \mathrm{~cm}$}
+	{$x=\dfrac{25}{7} \mathrm{~cm}$}
+	\loigiai{
+		Thể tích chiếc hộp là $V(x)=x(30-2 x)(80-2 x)=2400 x-220 x^2+4 x^3$ với $5 \leq x \leq 10$.\\
+		Ta có: $V'(x)=12 x^2-440 x+2400$;\\
+		$V'(x)=0 \Leftrightarrow x=\dfrac{20}{3}$ hoặc $x=30$ (loại vì không thuộc $[5 ; 10]$);
+		\begin{center}
+			$V(5)=7000 ; V\left(\dfrac{20}{3}\right)=\dfrac{200000}{27} ; V(10)=6000$.
+		\end{center}
+		Do đó $\max \limits_{[5 ; 10]} V(x)=\dfrac{200000}{27}$ khi $x=\dfrac{20}{3}$.
+		Vậy để thể tích chiếc hộp là lớn nhất thì $x=\dfrac{20}{3} \mathrm{~cm}$.}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T12C1B2-C006-TN
+	\immini{Cho hàm số $y=f(x)$ có đồ thị là đường cong ở hình bên. Tìm giá trị nhỏ nhất $m$ của hàm số $y=f(x)$ trên đoạn $[-1;1] $.
+		\choice
+		{$m=2 $}
+		{\True $m=-2 $}
+		{$m=1 $}
+		{$m=-1 $}}{
+		\includegraphics{images/T12C1B2-c38ecc533f.png}}
+	\loigiai{
+		Dựa vào đồ thị ta có giá trị nhỏ nhất của hàm số trên đoạn $[-1;1] $ bằng $-2$.
+
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T12C1B2-C023-TN
+	Giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y={\sin}^3x-3{\sin}^2x+2$ lần lượt là $M$, $m$. Tổng $M+m$ bằng
+	\choice
+	{\True $0$}
+	{$4$}
+	{$1$}
+	{$3$}
+	\loigiai{
+		Đặt $t=\sin x \, (-1\le t\le 1)$. Ta có $y=f(t)=t^3-3t^2+2 \, (-1\le t\le 1)$.\\
+		$y'=3t^2-6t=0\Leftrightarrow\left[\begin{aligned}&t=0\in \left[-1;1\right]\\&t=2\notin \left[-1;1\right].\end{aligned}\right.$\\
+		Ta có $f(-1)=-2,\,f(1)=0, \,f(0)=2$. Vậy $M=2$ và $m=-2\Rightarrow M+m=0$.}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T12C1B2-C008-TN
+	Giá trị lớn nhất và nhỏ nhất của hàm số $y=x^3-12x+1$ trên đoạn $[-2;3]$ lần lượt là
+	\choice
+	{\True $17$, $-15$}
+	{$10$, $-26$}
+	{$-15$, $17$}
+	{$6$, $-26$}
+	\loigiai{
+		Ta có $y'=3x^2-12$, do đó $y'=0\Leftrightarrow 3x^2-12=0\Leftrightarrow x=\pm 2\in [-2;3]$.\\
+		Mặt khác $f(-2)=17$, $f(2)=-15$, $f(3)=-8$.\\
+		Vậy giá trị lớn nhất và nhỏ nhất cần tìm lần lượt là $17$, $-15$.
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T12C1B2-P014-TN
+	% Mức: NB
+	Giá trị nhỏ nhất của hàm số $f(x)=x^2-7x+3$ trên đoạn $[0;9]$ bằng
+	\choice
+	{$3$}
+	{\True $-\dfrac{37}{4}$}
+	{$21$}
+	{$-\dfrac{37}{2}$}
+	\loigiai{
+		Ta có $f'(x)=2x-7=0\Leftrightarrow x=\dfrac{7}{2}$; $f(0)=3$, $f\left(\dfrac{7}{2}\right)=-\dfrac{37}{4}$, $f(9)=21$. Vậy $\min\limits_{[0;9]}f(x)=-\dfrac{37}{4}$.
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T12C1B2-C036-TN
+	Gọi $S$ là tổng giá trị của $m$ để hàm số $f(x) = \dfrac{x - m^2 - m}{x+1}$ có giá trị nhỏ nhất trên $[0;1]$ bằng $-2$. Mệnh đề nào sau đây đúng?
+	\choice
+	{\True $S=-1 $}
+	{$S=1 $}
+	{$S=-2 $}
+	{$ S=-3$}
+	\loigiai{
+		Ta có $f'(x)= \dfrac{m^2 + m -1 }{(x+1)^2}$.
+		\begin{itemize}
+			\item Trường hợp $1$: $y'<0 \Leftrightarrow m^2 + m -1 <0$.\\
+			Khi đó hàm số nghịch biến trên $[0;1]$.\\
+			Suy ra $\min_{[0;1]} f(x) = f(1)= \dfrac{-m^2 -m +1}{2}$.\\
+			Theo giả thiết $\dfrac{-m^2 -m +1}{2} = -2 \Leftrightarrow m^2 + m =5$ (không thoả điều kiện $m^2 +m <1$).
+			\item Trường hợp $2$: $y'>0 \Leftrightarrow m^2 + m -1>0$.\\
+			Khi đó $\min_{[0;1]} f(x) = f(0)=-m^2 -m$.\\
+			Theo giả thiết $-m^2 -m =-2  \Leftrightarrow \left[\begin{aligned}&m= 1 \text{ (nhận) }\\& m=-2 \text{ (nhận).}\end{aligned}\right.$
+		\end{itemize}
+		Vậy tổng các giá trị của $m$ là $-2+1 =-1.$
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T12C1B2-P002-TN
+	% Mức: NB
+	Cho đồ thị hàm số $y=f(x)$ như hình vẽ. Giá trị lớn nhất của hàm số trên đoạn $[0;1]$ bằng
+	\begin{center}\includegraphics[width=5cm]{images/T12C1B2-pp-d09eefde.png}\end{center}
+	\choice
+	{\True $4$}
+	{$3$}
+	{$5$}
+	{$6$}
+	\loigiai{
+		Trên đoạn $[0;1]$ đồ thị đi xuống từ điểm $(0;4)$ đến điểm $(1;3)$. Vậy $\max\limits_{[0;1]}y=y(0)=4$.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T12C1B2-P036-TN
+	% Mức: TH
+	Giá trị nhỏ nhất của hàm số $y=x^3-6x^2+9x-1$ trên nửa khoảng $[-1;+\infty)$ bằng
+	\choice
+	{$1$}
+	{\True $-17$}
+	{$3$}
+	{$11$}
+	\loigiai{
+		Ta có $y'=3x^2-12x+9=0\Leftrightarrow x=1$ hoặc $x=3$; $y(-1)=-17$, $y(1)=3$, $y(3)=-1$ và $\lim\limits_{x\to+\infty}y=+\infty$. Vậy giá trị nhỏ nhất bằng $-17$.
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T12C1B2-P039-TN
+	% Mức: TH
+	Giá trị lớn nhất của hàm số $f(x)=\dfrac{x}{x^2+1}$ trên khoảng $(0;+\infty)$ bằng
+	\choice
+	{$2$}
+	{\True $\dfrac{1}{2}$}
+	{$\dfrac{1}{4}$}
+	{$4$}
+	\loigiai{
+		Với $x>0$ ta có $x^2+1\ge 2x$ nên $f(x)\le\dfrac{1}{2}$, dấu bằng xảy ra khi $x=1$. Vậy giá trị lớn nhất bằng $\dfrac{1}{2}$.
+	}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+	% ID: T12C1B2-C022-TN
+	\immini{ Cho hàm số $f(x)$ có đồ thị của hàm số $y=f'(x)$ như hình vẽ. Biết $f(0)+f(1)-2f(2)=f(4)-f(3)$. Giá trị nhỏ nhất $m$, giá trị lớn nhất $M$ của hàm số $f(x)$ trên đoạn $[0;4]$ là
+		\choice
+		{$m=f(4)$, $M=f(1)$}
+		{\True $m=f(4)$, $M=f(2)$}
+		{$m=f(1)$, $M=f(2)$}
+		{$m=f(0)$, $M=f(2)$}
+	}{
+		\includegraphics{images/T12C1B2-7ecf701151.png}
+	}
+	\loigiai{
+		Từ đồ thị hàm số $y=f'(x)$ ta suy ra $f'(x)=0 \Leftrightarrow \left[\begin{aligned}&x=0\\&x=2.\end{aligned}\right.$\\
+		Ta có bảng biến thiên:
+		\begin{center}\includegraphics{images/T12C1B2-2af9abfc73.png}\end{center}
+		Từ bảng biến thiên ta thấy $M=f(2)$.\\
+		Mặt khác, từ bảng biến thiên ta có $\left\{\begin{aligned}&f(1)<f(2)\\&f(3)<f(2)\end{aligned}\right.\Rightarrow f(1)+f(3)<2f(2)$.\\
+		Do đó $f(4)=f(0)+f(1)+f(3)-2f(2)<f(0)+f(2)+f(2)-2f(2)=f(0) \Rightarrow m=f(4)$.
+	}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+	% ID: T12C1B2-C024-TN
+	Giá trị nhỏ nhất của hàm số $f(x)=(x+1)(x+2)(x+3)(x+4)+2019$ là
+	\choice
+	{$2017$}
+	{$2020$}
+	{\True $2018$}
+	{$2019$}
+	\loigiai{
+		Tập xác định $\mathscr{D}=\mathbb{R}$.\\
+		Biến đổi $f(x)=(x+1)(x+2)(x+3)(x+4)+2019=(x^2+5x+4)(x^2+5x+6)+2019$.\\
+		Đặt $t=x^2+5x+4\Rightarrow t=\left( x+\dfrac{5}{2} \right)^2-\dfrac{9}{4}\Rightarrow t\ge-\dfrac{9}{4}\,\forall x\,\in \,\mathbb{R}$.\\
+		Hàm số đã cho trở thành $f(x)=t^2+2t+2019=(t+1)^2+2018\ge 2018 \,\forall t\ge -\dfrac{9}{4}$.\\
+		Vậy giá trị nhỏ nhất của hàm số đã cho bằng $2018$ tại $t=-1\in \left[-\dfrac{9}{4};+\infty \right)$.
+	}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+	% ID: T12C1B2-P045-TN
+	% Mức: TH
+	Khi nuôi cá thí nghiệm trong hồ, một nhà sinh học thấy rằng: nếu trên mỗi đơn vị diện tích của mặt hồ có $n$ con cá thì trung bình mỗi con cá sau một vụ cân nặng $P(n)=360-10n$. Hỏi phải thả bao nhiêu con cá trên một đơn vị diện tích để tổng trọng lượng cá thu được sau một vụ là nhiều nhất?
+	\choice
+	{$17$}
+	{$20$}
+	{$15$}
+	{\True $18$}
+	\loigiai{
+		Tổng trọng lượng cá trên một đơn vị diện tích là $f(n)=n(360-10n)=-10n^2+360n$, đạt giá trị lớn nhất khi $n=18$.
+	}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+	% ID: T12C1B2-C047-TN
+	Độ giảm huyết áp của một bệnh nhân được cho bởi công thức $G(x)=0{,}025x^2(30-x)$, trong đó $x$ là liều lượng thuốc được tiêm cho bệnh nhân ($x$ được tính bằng miligam). Liều lượng thuốc cần tiêm cho bệnh nhân là bao nhiêu để huyết áp được giảm nhanh nhất?
+	\choice
+	{$24$ mg}
+	{\True $20$ mg}
+	{$15$ mg}
+	{$10$ mg}
+	\loigiai
+	{
+		Bài toán trở thành: Tìm $x\in[0;30]$ để hàm số $G(x)=0{,}025x^2(30-x)$ đạt giá trị lớn nhất. \\
+		Ta có $G(x)=0{,}025\left(30x^2-x^3\right) \Rightarrow G'(x)=0{,}025\left(60x-3x^2\right)$. \\
+		Xét $G'(x)=0 \Leftrightarrow \left[\begin{aligned} & x=0 \\ & x=20.\end{aligned}\right.$ \\
+		Bảng biến thiên hàm số $G(x)$
+		\begin{center}
+			\includegraphics{images/T12C1B2-4367396315.png}
+		\end{center}
+		Từ bảng biến thiên ta có $\max\limits_{[0;30]} G(x)=G(20)=100$. \\
+		Vậy liều lượng thuốc cần tiêm cho bệnh nhân để huyết áp giảm nhanh nhất là $20$ mg.
+	}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+	% ID: T12C1B2-C035-TN
+	Cho hàm số $ f(x)=\dfrac{x+m}{x-1} $ ($ m $ là tham số thực) thỏa mãn $ \min\limits_{[2 ; 4]} f(x)=3 $. Mệnh đề nào dưới đây đúng ?
+	\choice
+	{$1\leq m<3$}
+	{$m < -1$}
+	{$3<m\leq 4$}
+	{\True$m>4$}
+	\loigiai{
+		Tập xác định $ \mathscr{D} = \mathbb{R} \setminus\{1\}$.\\
+		Ta có $ f'(x)=\dfrac{-1-m}{(x-1)^{2}} $.\\
+		\underline{\textbf{TH1}}: $ -1-m<0 \Leftrightarrow m >-1 $.\\
+		Ta có $ \min\limits_{[2 ; 4]}y=y(4)=\dfrac{4+m}{4-1}=3\Leftrightarrow m=5$ (thỏa mãn).\\
+		\underline{\textbf{TH2}}: $  -1-m>0 \Leftrightarrow m <-1 $.\\
+		Ta có $ \min\limits_{[2 ; 4]}y=y(2)=\dfrac{2+m}{2-1}=3\Leftrightarrow m=1$ (loại).\\
+		Vậy $ m=5>4 $.
+	}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+	% ID: T12C1B2-P046-TN
+	% Mức: TH
+	Một cửa hàng buôn giày nhập một đôi với giá là $40$ đôla. Cửa hàng ước tính rằng nếu đôi giày được bán với giá $x$ đôla thì mỗi tháng khách hàng sẽ mua $(120-x)$ đôi. Hỏi cửa hàng bán một đôi giày giá bao nhiêu thì thu được nhiều lãi nhất?
+	\choice
+	{\True $80$ USD}
+	{$160$ USD}
+	{$40$ USD}
+	{$240$ USD}
+	\loigiai{
+		Tiền lãi mỗi tháng là $f(x)=(x-40)(120-x)=-x^2+160x-4\,800$ với $40\le x\le 120$, đạt giá trị lớn nhất khi $x=80$.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}
+	% ID: T12C1B2-C058-DS
+	Tại một xí nghiệp chuyên sản xuất vật liệu xây dựng, nếu trong một ngày xí nghiệp sản xuất $x$ (m$^3$) sản phẩm thì phải bỏ ra các khoản chi phí bao gồm: $4$ triệu đồng chi phí cố định; $0{,}2$ triệu đồng chi phí cho mỗi mét khối sản phẩm và $0{,}001 x^2$ triệu đồng chi phí bảo dưỡng máy móc. Biết rằng, mỗi ngày xí nghiệp sản xuất được tối đa $100$ m$^3$ sản phẩm. Goi $C(x)$ là tổng chi phí để xí nghiệp sản xuất $x$ (m$^3$) sản phẩm trong một ngày và $\overline{C}$ là chi phí trung bình  trên mỗi mét khối sản phẩm.
+	\choiceTF
+	{$C=0{,}2 x+0{,}001 x^2 \quad \text { với } 0 \leq x \leq 100$}
+	{\True Tổng chi phí khi sản xuất 100 m$^3$ sản phẩm là 34 triệu đồng}
+	{\True $\overline{C}=0{,}001 x+\dfrac{4}{x}+0{,}2 \quad\text { với } 0<x \leq 100$}
+	{\True $\overline{C}$ có giá trị thấp nhất bằng 0,326 triệu đồng (\textit{kết quả làm tròn 3 chữ số thập phân})}
+	\loigiai{
+		\begin{itemchoice}
+			\item Tổng chi phí (triệu đồng) để xí nghiệp sản xuất $x$ (m$^3$) sản phẩm trong một ngày là
+			\[C=C(x)=4+0{,}2 x+0{,}001 x^2 \text { với } 0 \leq x \leq 100.\]
+			\item Thay $x=100$ vào hàm $C(x)$, ta được kết quả 34 (triệu đồng).
+			\item Chi phí trung bình (triệu đồng) trên mỗi mét khối sản phẩm là
+			\[\overline{C}=\overline{C}(x)=\dfrac{C(x)}{x}=\dfrac{4+0{,}2 x+0{,}001 x^2}{x}=0{,}001 x+\dfrac{4}{x}+0{,}2 \text { với } 0<x \leq 100.\]
+			\item Ta có $\bar{C}'(x)=0{,}001-\dfrac{4}{x^2}$;
+			\[\overline{C}'(x)=0 \Leftrightarrow 0{,}001-\dfrac{4}{x^2}=0 \Leftrightarrow x^2=4\,000 \Leftrightarrow x=20 \sqrt{10} \in(0 ; 100].\]
+
+			Ta có $\overline{C}(20 \sqrt{10})=\dfrac{\sqrt{10}}{25}+\dfrac{1}{5} \approx 0{,}326$.\\
+			Bảng biến thiên
+			\begin{center}
+				\includegraphics{images/T12C1B2-10098c95c4.png}
+			\end{center}
+			Từ bảng biến thiên, ta thấy chi phí trung bình thấp nhất là $\bar{C}(20 \sqrt{10}) \approx 0{,}326$ (triệu đồng/m$^3$ sản phẩm), đạt được khi $x=20 \sqrt{10} \approx 63$ (m$^3$).
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+	% ID: T12C1B2-P019-DS
+	% Mức: TH
+	Cho hàm số $f(x)=e^x+x$.
+	\choiceTF
+	{\True $f(0)=1$ và $f(\ln 2)=2+\ln 2$.}
+	{\True Đạo hàm của hàm số đã cho là $f'(x)=e^x+1$.}
+	{Nghiệm của phương trình $f'(x)=0$ trên đoạn $[0;1]$ là $2$.}
+	{\True Giá trị lớn nhất của $f(x)$ trên đoạn $[0;\ln 2]$ là $2+\ln 2$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $f(0)=e^0+0=1$ và $f(\ln 2)=e^{\ln 2}+\ln 2=2+\ln 2$.
+			\item $f'(x)=(e^x)'+(x)'=e^x+1$.
+			\item Vì $e^x+1>0$ với mọi $x$ nên phương trình $f'(x)=0$ vô nghiệm.
+			\item Hàm số đồng biến nên $\max\limits_{[0;\ln 2]}f(x)=f(\ln 2)=2+\ln 2$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+	% ID: T12C1B2-P020-DS
+	% Mức: VD
+	Cho hàm số $f(x)=2\cos x+x\sqrt{2}$.
+	\choiceTF
+	{\True $f(0)=2$ và $f(\pi)=-2+\pi\sqrt{2}$.}
+	{Đạo hàm của hàm số đã cho là $f'(x)=2\sin x+\sqrt{2}$.}
+	{\True Phương trình $f'(x)=0$ có đúng $2$ nghiệm trên đoạn $[0;\pi]$.}
+	{\True Tổng giá trị lớn nhất và giá trị nhỏ nhất của $f(x)$ trên đoạn $[0;\pi]$ là $\pi\sqrt{2}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $f(0)=2\cos 0=2$; $f(\pi)=2\cos\pi+\pi\sqrt{2}=-2+\pi\sqrt{2}$.
+			\item $f'(x)=-2\sin x+\sqrt{2}$.
+			\item $f'(x)=0\Leftrightarrow\sin x=\dfrac{\sqrt{2}}{2}$; trên $[0;\pi]$ có hai nghiệm $x=\dfrac{\pi}{4}$ và $x=\dfrac{3\pi}{4}$.
+			\item $f(0)=2$; $f\left(\dfrac{\pi}{4}\right)=\sqrt{2}+\dfrac{\pi\sqrt{2}}{4}\approx 2{,}52$; $f\left(\dfrac{3\pi}{4}\right)=-\sqrt{2}+\dfrac{3\pi\sqrt{2}}{4}\approx 1{,}92$; $f(\pi)\approx 2{,}44$. Tổng giá trị lớn nhất và nhỏ nhất bằng $\dfrac{\pi\sqrt{2}}{4}+\dfrac{3\pi\sqrt{2}}{4}=\pi\sqrt{2}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+	% ID: T12C1B2-P050-DS
+	% Mức: VDC
+	Bạn Dũng dùng một miếng bìa hình chữ nhật có kích thước $50\ \mathrm{cm}\times 20\ \mathrm{cm}$ để gấp thành một chiếc hộp có nắp và có cả một thành hộp phụ (dùng để dán). Bạn Dũng cắt bỏ hai hình vuông cạnh bằng $x$ (cm) và cắt bỏ hai hình chữ nhật (là các phần gạch chéo như hình vẽ), rồi gấp theo các đường nét đứt. Chiếc hộp gấp được có chiều cao là $x$. Đơn vị độ dài, diện tích, thể tích tương ứng là $\mathrm{cm}$, $\mathrm{cm^2}$, $\mathrm{cm^3}$.
+	\begin{center}\includegraphics[width=12cm]{images/T12C1B2-pp-f3fc3250.png}\end{center}
+	\choiceTF
+	{\True Để tạo thành chiếc hộp thì điều kiện của biến $x$ là $0<x<10$.}
+	{\True Diện tích phần cắt bỏ là $3x^2+50x$.}
+	{Thể tích của chiếc hộp là $3x^3+50x^2$.}
+	{\True Thể tích chiếc hộp lớn nhất bằng $912$ (làm tròn kết quả đến hàng đơn vị).}
+	\loigiai{
+		Đáy hộp có một cạnh là $20-2x$, cạnh còn lại là $a$ với $2a+3x=50$, tức là $a=\dfrac{50-3x}{2}$.
+		\begin{itemchoice}
+			\item Cần $x>0$, $20-2x>0$ và $50-3x>0$, suy ra $0<x<10$.
+			\item Hai hình vuông có diện tích $2x^2$; hai hình chữ nhật có kích thước $x$ và $a+2x=\dfrac{50+x}{2}$ nên có diện tích $x(50+x)$. Tổng diện tích cắt bỏ là $3x^2+50x$.
+			\item $V=x(20-2x)\cdot\dfrac{50-3x}{2}=x(10-x)(50-3x)=3x^3-80x^2+500x$.
+			\item $V'=9x^2-160x+500=0\Leftrightarrow x=\dfrac{80-10\sqrt{19}}{9}\approx 4{,}05$ (vì $0<x<10$). Khi đó $V\approx 912$ là giá trị lớn nhất.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 23 =====
+\begin{ex}
+	% ID: T12C1B2-P073-TLN
+	% Mức: VDC
+	Hai thành phố $A$ và $B$ cách nhau một con sông. Người ta xây dựng một cây cầu $EF$ bắc qua sông, biết rằng thành phố $A$ cách con sông một khoảng là $4\ \mathrm{km}$ và thành phố $B$ cách con sông một khoảng là $6\ \mathrm{km}$ (hình vẽ), $HE+KF=20\ \mathrm{km}$ và độ dài $EF$ không đổi. Hỏi phải xây cầu cách thành phố $A$ (độ dài $AE$) bao nhiêu kilômét để đường đi từ thành phố $A$ đến thành phố $B$ theo đường $AEFB$ là ngắn nhất (làm tròn kết quả đến hàng phần mười)?
+	\begin{center}\includegraphics[width=7cm]{images/T12C1B2-pp-1aa20058.png}\end{center}
+	\shortans[oly]{8{,}9}
+	\loigiai{
+		Đặt $HE=x$ (km), $0\le x\le 20$, khi đó $KF=20-x$. Vì $EF$ không đổi nên cần tìm giá trị nhỏ nhất của $f(x)=\sqrt{16+x^2}+\sqrt{36+(20-x)^2}$.\\
+		$f'(x)=0\Leftrightarrow\dfrac{x}{\sqrt{16+x^2}}=\dfrac{20-x}{\sqrt{36+(20-x)^2}}\Leftrightarrow\dfrac{x}{4}=\dfrac{20-x}{6}\Leftrightarrow x=8$.\\
+		Khi đó $AE=\sqrt{16+64}=4\sqrt{5}\approx 8{,}9\ \mathrm{km}$.
+	}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+	% ID: T12C1B2-P071-TLN
+	% Mức: VD
+	Anh Ba đang trên chiếc thuyền tại vị trí $A$ cách bờ sông $2\ \mathrm{km}$, anh dự định chèo thuyền vào bờ và tiếp tục chạy bộ theo một đường thẳng để đến một địa điểm $B$ nằm ven bờ sông, $B$ cách vị trí $O$ trên bờ gần với thuyền nhất là $4\ \mathrm{km}$ (hình vẽ). Biết rằng anh Ba chèo thuyền với vận tốc $6\ \mathrm{km/h}$ và chạy bộ trên bờ với vận tốc $10\ \mathrm{km/h}$. Khoảng thời gian ngắn nhất để anh Ba đi từ vị trí xuất phát đến được điểm $B$ là bao nhiêu phút?
+	\begin{center}\includegraphics[width=8cm]{images/T12C1B2-pp-c1da7b15.png}\end{center}
+	\shortans[oly]{40}
+	\loigiai{
+		Đặt $OP=x$ (km), $0\le x\le 4$. Thời gian đi là $t(x)=\dfrac{\sqrt{4+x^2}}{6}+\dfrac{4-x}{10}$ (giờ).\\
+		$t'(x)=\dfrac{x}{6\sqrt{4+x^2}}-\dfrac{1}{10}=0\Leftrightarrow 5x=3\sqrt{4+x^2}\Leftrightarrow x=1{,}5$.\\
+		$t(0)=\dfrac{11}{15}$, $t(1{,}5)=\dfrac{2}{3}$, $t(4)=\dfrac{\sqrt{5}}{3}$. Thời gian ngắn nhất là $\dfrac{2}{3}$ giờ, tức $40$ phút.
+	}
+\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+	% ID: T12C1B2-P067-TLN
+	% Mức: VD
+	Giám đốc một nhà hát đang phân vân trong việc xác định mức giá vé xem các chương trình. Theo ghi chép, nếu giá vé vào cửa là $20$ USD/người thì trung bình có $1\,000$ người đến xem. Nếu tăng thêm $1$ USD/người thì sẽ mất $100$ khách hàng, nếu giảm đi $1$ USD/người thì sẽ có thêm $100$ khách hàng. Biết rằng trung bình mỗi khách hàng còn đem lại $2$ USD lợi nhuận cho nhà hát trong các dịch vụ đi kèm. Giá vé vào cửa là bao nhiêu USD để thu nhập của nhà hát lớn nhất?
+	\shortans[oly]{14}
+	\loigiai{
+		Gọi $x$ (USD) là giá vé. Số khách là $1\,000-100(x-20)=3\,000-100x$. Thu nhập là $f(x)=(3\,000-100x)(x+2)=-100x^2+2\,800x+6\,000$.\\
+		$f(x)$ đạt giá trị lớn nhất khi $x=\dfrac{2\,800}{200}=14$. Vậy giá vé là $14$ USD.
+	}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+	% ID: T12C1B2-P023-TLN
+	% Mức: TH
+	Cho hàm số $y=\dfrac{3x-1}{x+2}$. Gọi $M,m$ lần lượt là giá trị lớn nhất, giá trị nhỏ nhất của hàm số đã cho trên đoạn $[0;2]$. Tính $4M-2m$.
+	\shortans[oly]{6}
+	\loigiai{
+		Ta có $y'=\dfrac{7}{(x+2)^2}>0$ nên hàm số đồng biến trên $[0;2]$. Suy ra $M=y(2)=\dfrac{5}{4}$, $m=y(0)=-\dfrac{1}{2}$.\\
+		Vậy $4M-2m=5+1=6$.
+	}
+\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+	% ID: T12C1B2-P055-TLN
+	% Mức: TH
+	Từ một tấm bìa hình vuông có cạnh $60\ \mathrm{cm}$, người ta cắt bỏ bốn hình vuông nhỏ bằng nhau ở bốn góc rồi gập lên để được một chiếc hộp chữ nhật không có nắp. Để thể tích của chiếc hộp là lớn nhất thì độ dài cạnh của các hình vuông nhỏ bằng bao nhiêu centimét?
+	\shortans[oly]{10}
+	\loigiai{
+		Gọi $x$ (cm) là độ dài cạnh các hình vuông nhỏ, $0<x<30$. Thể tích hộp là $V(x)=(60-2x)^2x=4x^3-240x^2+3\,600x$.\\
+		$V'(x)=12x^2-480x+3\,600=0\Leftrightarrow x=10$ hoặc $x=30$ (loại).\\
+		$V'(x)$ đổi dấu từ dương sang âm khi qua $x=10$ nên thể tích lớn nhất khi $x=10\ \mathrm{cm}$ (khi đó $V=16\,000\ \mathrm{cm^3}$).
+	}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+	% ID: T12C1B2-P056-TLN
+	% Mức: NB
+	Một loại thuốc được dùng cho một bệnh nhân. Biết rằng nồng độ thuốc trong máu của bệnh nhân sau khi tiêm vào cơ thể $t$ giờ được tính theo công thức $c(t)=\dfrac{t}{t^2+1}$ (mg/L). Sau khi tiêm thuốc bao nhiêu giờ thì nồng độ thuốc trong máu của bệnh nhân cao nhất?
+	\shortans[oly]{1}
+	\loigiai{
+		Ta có $c'(t)=\dfrac{1-t^2}{(t^2+1)^2}=0\Leftrightarrow t=1$ (vì $t>0$); $c'(t)$ đổi dấu từ dương sang âm khi qua $t=1$. Vậy nồng độ cao nhất sau $1$ giờ.
+	}
+\end{ex}

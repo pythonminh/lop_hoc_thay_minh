@@ -1,0 +1,685 @@
+% Môn: Vật lý
+% Lớp: 11
+% Chương: Chương I. Dao động
+% Bài: L11C1 Bài 4. Bài tập về dao động điều hòa
+% Số câu: 28
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+% Mức: TH
+Một vật dao động điều hoà với biên độ $5$ cm và tần số góc $6$ rad/s. Tốc độ cực đại của vật là
+\choice
+{$180$ cm/s}
+{\True $30$ cm/s}
+{$11$ cm/s}
+{$1{,}2$ cm/s}
+\loigiai{
+$v_{\max}=\omega A=30$ cm/s.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: L11C1B4-37-TN
+	% Mức: NB
+	Dựa vào đồ thị li độ – thời gian như hình vẽ, biên độ dao động của vật là:
+ \begin{tikzpicture}
+                \begin{axis}[
+                    width=10cm,
+                    height=5.5cm,
+                    axis lines=middle,
+                    axis line style={
+                        thick,
+                        -{Stealth[length=2mm]}
+                    },
+                    xlabel={$t\,(\mathrm{s})$},
+                    ylabel={$x\,(\mathrm{cm})$},
+                    xlabel style={
+                        at={(axis description cs:1,0.48)},
+                        anchor=west,
+                        font=\small
+                    },
+                    ylabel style={
+                        at={(axis description cs:0,1)},
+                        anchor=south,
+                        font=\small
+                    },
+                    xmin=0,
+                    xmax=8,
+                    ymin=-25,
+                    ymax=25,
+                    xtick distance=2,
+                    ytick={-20,0,20},
+                    tick label style={font=\small},
+                    tick style={black},
+                    grid=both,
+                    major grid style={
+                        gray!35,
+                        dashed,
+                        line width=0.4pt
+                    },
+                    minor tick num=0,
+                    samples=300,
+                    domain=0:8,
+                    clip=false
+                ]
+
+                    % Duong bien do
+                    \addplot[
+                        red!75!black,
+                        dashed,
+                        thin,
+                        domain=0:8
+                    ] {20};
+
+                    \addplot[
+                        red!75!black,
+                        dashed,
+                        thin,
+                        domain=0:8
+                    ] {-20};
+
+                    % Do thi dao dong
+                    \addplot[
+                        red,
+                        very thick,
+                        smooth
+                    ] {20*cos(deg(2*pi*x/3+0))};
+
+                \end{axis}
+            \end{tikzpicture}
+		\choice
+		{$10\ \mathrm{cm}$}
+		{$15\ \mathrm{cm}$}
+		{\True $20\ \mathrm{cm}$}
+		{$25\ \mathrm{cm}$}
+		\loigiai{
+			Biên độ là độ lớn cực đại của li độ , $A = 20\ \mathrm{cm}$.
+		}
+	\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+% Mức: NB
+Một vật dao động điều hoà với tần số góc $\omega=10\pi$ rad/s. Tần số của dao động là
+\choice
+{\True $5$ Hz}
+{$10$ Hz}
+{$0{,}2$ Hz}
+{$20$ Hz}
+\loigiai{
+$f=\dfrac{\omega}{2\pi}=5$ Hz.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+    Hình 4.3 SGK là đồ thị li độ -- thời gian của một vật dao động điều hòa.
+
+    \begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm,
+    height=4.5cm,
+    xmin=0, xmax=0.25,
+    ymin=-12, ymax=12,
+    axis lines=left,
+    axis line style={-Stealth,thick},
+    xlabel={$t\,(\mathrm{s})$},
+    ylabel={$x\,(\mathrm{cm})$},
+    xlabel style={
+        at={(axis description cs:1,0)},
+        anchor=west,
+        font=\small
+    },
+    ylabel style={
+        at={(axis description cs:0,1)},
+        anchor=south,
+        font=\small
+    },
+    xtick={0,0.06,0.12,0.18,0.24},
+    xticklabels={$0$,$0{,}06$,$0{,}12$,$0{,}18$,$0{,}24$},
+    ytick={-10,0,10},
+    yticklabels={$-10$,$0$,$10$},
+    tick label style={font=\small},
+    tick align=outside,
+    grid=major,
+    major grid style={gray!25,densely dashed},
+    samples=300,
+    domain=0:0.24,
+    clip=false
+]
+    % Đồ thị dao động
+    \addplot[
+        blue,
+        very thick,
+        smooth
+    ] {10*sin(deg(50*pi/3*x))};
+
+    % Ghi chú biên độ
+    \draw[densely dashed,gray]
+        (axis cs:0,10) -- (axis cs:0.12,10);
+    \draw[densely dashed,gray]
+        (axis cs:0,-10) -- (axis cs:0.12,-10);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+    Phương trình dao động của vật là
+    \choice
+        {$x=10\cos\left(\dfrac{25\pi}{3}t-\dfrac{\pi}{2}\right)\,\text{cm}$}
+        {$x=10\cos\left(\dfrac{50\pi}{3}t+\dfrac{\pi}{2}\right)\,\text{cm}$}
+        {\True $x=10\cos\left(\dfrac{50\pi}{3}t-\dfrac{\pi}{2}\right)\,\text{cm}$}
+        {$x=10\cos\left(50\pi t-\dfrac{\pi}{2}\right)\,\text{cm}$}
+
+    \loigiai{
+        Từ đồ thị, biên độ $A=10\,\text{cm}$.
+
+        Vật đi từ vị trí cân bằng theo chiều dương đến vị trí cân bằng lần tiếp theo sau $0{,}06\,\text{s}$, nên
+        \[
+            \frac{T}{2}=0{,}06
+            \Rightarrow T=0{,}12\,\text{s}.
+        \]
+        Do đó
+        \[
+            \omega=\frac{2\pi}{T}=\frac{50\pi}{3}\,\text{rad/s}.
+        \]
+
+        Tại $t=0$, vật qua vị trí cân bằng theo chiều dương nên
+        $\varphi=-\dfrac{\pi}{2}$.
+
+        Vậy phương trình dao động là
+        \[
+            \boxed{
+            x=10\cos\left(\frac{50\pi}{3}t-\frac{\pi}{2}\right)
+            \,\text{cm}.
+            }
+        \]
+    }
+    \nguon{SGK KNTT Vật lý Lớp 11 Bài 4 câu 4}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+% Mức: NB
+Chọn gốc thời gian lúc vật ở vị trí biên dương. Pha ban đầu của dao động $x=A\cos(\omega t+\varphi)$ là
+\choice
+{$\pi$ rad}
+{\True $0$}
+{$\dfrac{\pi}2$ rad}
+{$-\dfrac{\pi}2$ rad}
+\loigiai{
+Lúc $t=0$, $x=A$ nên $\cos\varphi=1$, $\varphi=0$.
+}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+% Mức: TH
+Một vật thực hiện $20$ dao động toàn phần trong $10$ s. Chu kì dao động là
+\choice
+{$2$ s}
+{$5$ s}
+{$0{,}2$ s}
+{\True $0{,}5$ s}
+\loigiai{
+$T=\dfrac{10}{20}=0{,}5$ s.
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+% Mức: NB
+Một vật dao động điều hoà theo phương trình $x=3\cos\left(2\pi t+\dfrac{\pi}6\right)$ cm. Pha ban đầu của dao động là
+\choice
+{$2\pi$ rad}
+{\True $\dfrac{\pi}6$ rad}
+{$2\pi t$ rad}
+{$3$ rad}
+\loigiai{
+Pha ban đầu là $\varphi=\dfrac{\pi}6$ rad.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+% Mức: TH
+Một vật dao động điều hoà theo phương trình $x=10\cos\left(\pi t+\dfrac{\pi}3\right)$ cm. Li độ của vật lúc $t=1$ s là
+\choice
+{\True $-5$ cm}
+{$5$ cm}
+{$-10$ cm}
+{$5\sqrt3$ cm}
+\loigiai{
+$x=10\cos\left(\pi+\dfrac{\pi}3\right)=-5$ cm.
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+		% ID: L11C1B4-38-TN
+		% Mức: VD
+	
+Phương trình dao động nào phù hợp?
+   \begin{tikzpicture}
+                \begin{axis}[
+                    width=10cm,
+                    height=5.5cm,
+                    axis lines=middle,
+                    axis line style={
+                        thick,
+                        -{Stealth[length=2mm]}
+                    },
+                    xlabel={$t\,(\mathrm{s})$},
+                    ylabel={$x\,(\mathrm{cm})$},
+                    xlabel style={
+                        at={(axis description cs:1,0.48)},
+                        anchor=west,
+                        font=\small
+                    },
+                    ylabel style={
+                        at={(axis description cs:0,1)},
+                        anchor=south,
+                        font=\small
+                    },
+                    xmin=0,
+                    xmax=8,
+                    ymin=-5,
+                    ymax=5,
+                    xtick distance=2,
+                    ytick={-4,0,4},
+                    tick label style={font=\small},
+                    tick style={black},
+                    grid=both,
+                    major grid style={
+                        gray!35,
+                        dashed,
+                        line width=0.4pt
+                    },
+                    minor tick num=0,
+                    samples=300,
+                    domain=0:8,
+                    clip=false
+                ]
+
+                    % Duong bien do
+                    \addplot[
+                        red!75!black,
+                        dashed,
+                        thin,
+                        domain=0:8
+                    ] {4};
+
+                    \addplot[
+                        red!75!black,
+                        dashed,
+                        thin,
+                        domain=0:8
+                    ] {-4};
+
+                    % Do thi dao dong
+                    \addplot[
+                        red,
+                        very thick,
+                        smooth
+                    ] {4*cos(deg(2*pi*x/2-pi/2))};
+
+                \end{axis}
+            \end{tikzpicture}
+		\choice
+		{x = 4cos(πt + π/2) cm}
+		{\True x = 4cos(πt - π/2) cm}
+		{x = 4cos(2πt) cm}
+		{x = 4cos(2πt - π/2) cm}
+		\loigiai{
+			$T=2\,\text{s}$ nên ω = π rad/s. Tại t = 0, x = 0 và v > 0 nên pha ban đầu là -π/2.
+		}
+	\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+% Mức: TH
+Một vật dao động điều hoà trên đoạn thẳng dài $12$ cm với chu kì $1$ s. Lúc $t=0$ vật ở biên âm. Phương trình dao động là
+\choice
+{$x=6\cos(2\pi t)$ cm}
+{$x=12\cos(2\pi t+\pi)$ cm}
+{$x=6\cos\left(2\pi t-\dfrac{\pi}2\right)$ cm}
+{\True $x=6\cos(2\pi t+\pi)$ cm}
+\loigiai{
+$A=6$ cm, $\omega=2\pi$ rad/s, $\cos\varphi=-1$ nên $\varphi=\pi$.
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+		Một vật dao động điều hoà với tần số góc $\omega = 1$ rad/s, có đồ thị li độ $x$, vận tốc $v$ và gia tốc $a$ theo thời gian $t$ được mô tả bởi các đường 1, 2, 3 trên Hình 4.1 SGK.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.2cm,axis lines=middle,axis line style={-{Stealth[length=2mm]},thick},xlabel={$t\,(\mathrm{s})$},xmin=0,xmax=6.5,ymin=-1.4,ymax=1.4,xtick={0,1.57,3.14,4.71,6.28},xticklabels={$0$,$\pi/2$,$\pi$,$3\pi/2$,$2\pi$},ytick={-1,0,1},grid=major,major grid style={gray!30,dashed},samples=300,domain=0:6.5,clip=false]
+\addplot[blue,very thick] {sin(deg(x))};\addlegendentry{Đường 1}
+\addplot[red,very thick] {cos(deg(x))};\addlegendentry{Đường 2}
+\addplot[teal!70!black,very thick] {-cos(deg(x))};\addlegendentry{Đường 3}
+\end{axis}\end{tikzpicture}\end{center}
+ Phương án nào sau đây xác định đúng các đường tương ứng?
+		\choice
+		{Đường 1 là $v(t)$, đường 2 là $a(t)$, đường 3 là $x(t)$}
+		{\True Đường 1 là $v(t)$, đường 2 là $x(t)$, đường 3 là $a(t)$}
+		{Đường 1 là $x(t)$, đường 2 là $v(t)$, đường 3 là $a(t)$}
+		{Đường 1 là $a(t)$, đường 2 là $x(t)$, đường 3 là $v(t)$}
+		\loigiai{
+			Theo lý thuyết dao động điều hoà, vận tốc $v$ sớm pha $\dfrac{\pi}{2}$ so với li độ $x$ và trễ pha $\dfrac{\pi}{2}$ so với gia tốc $a$. Gia tốc $a$ ngược pha so với li độ $x$.
+			- Tại $t = 0$, đồ thị đường 2 đạt giá trị cực đại dương, trong khi đồ thị đường 3 đạt giá trị cực đại âm. Vì $a$ và $x$ luôn ngược pha nhau nên đường 2 và đường 3 là cặp đồ thị của $x(t)$ và $a(t)$.
+			- Tại $t = 0$, đường biểu diễn 1 có giá trị bằng 0 và sau đó đi xuống giá trị âm (vận tốc đang giảm), điều này tương ứng với dao động có pha ban đầu là $\dfrac{\pi}{2}$. Đường biểu diễn 2 có pha ban đầu bằng $0$. Vậy đường 1 sớm pha $\dfrac{\pi}{2}$ so với đường 2.
+			- Do $v$ sớm pha $\dfrac{\pi}{2}$ so với $x$ nên đường 1 là đồ thị vận tốc $v(t)$, đường 2 là đồ thị li độ $x(t)$. Từ đó, đường 3 là đồ thị gia tốc $a(t)$.
+		}
+		\nguon{SGK KNTT Vật lý Lớp 11 Bài 4 ví dụ 3}
+	\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+% Mức: TH
+Một vật dao động điều hoà với tần số góc $4$ rad/s. Khi li độ là $3$ cm thì gia tốc của vật là
+\choice
+{$48\ \mathrm{cm/s^2}$}
+{$-12\ \mathrm{cm/s^2}$}
+{\True $-48\ \mathrm{cm/s^2}$}
+{$12\ \mathrm{cm/s^2}$}
+\loigiai{
+$a=-\omega^2x=-16\cdot3=-48\ \mathrm{cm/s^2}$.
+}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+% Mức: VD
+Một vật dao động điều hoà với biên độ $10$ cm, chu kì $\pi$ s. Khi li độ là $6$ cm thì tốc độ của vật là
+\choice
+{\True $16$ cm/s}
+{$20$ cm/s}
+{$12$ cm/s}
+{$8$ cm/s}
+\loigiai{
+$\omega=2$ rad/s; $v=2\sqrt{100-36}=16$ cm/s.
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+		% ID: L11C1B4-39-TN
+		% Mức: VD
+	 Phương trình dao động nào phù hợp?
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+width=10cm,height=5cm,axis lines=middle,
+axis line style={-{Stealth[length=2mm]},thick},
+xlabel={$t\,(\mathrm{s})$},ylabel={$x\,(\mathrm{cm})$},
+xmin=0,xmax=8,ymin=-8,ymax=8,
+xtick={0,1,2,3,4,5,6,7,8},ytick={-6,0,6},
+grid=major,major grid style={gray!30,dashed},
+samples=300,domain=0:8,clip=false]
+\addplot[blue,very thick,smooth] {6*cos(deg(pi/2*x))};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+	\choice
+    {\True $x = 6\cos\left(\dfrac{\pi}{2}t\right)\,\text{cm}$}
+    {$x = 6\cos(2\pi t)\,\text{cm}$}
+    {$x = 6\cos\left(\dfrac{\pi}{2}t+\dfrac{\pi}{2}\right)\,\text{cm}$}
+    {$x = 6\cos(\pi t)\,\text{cm}$}
+\loigiai{
+    Chu kì dao động $T=4\,\text{s}$ nên tần số góc:
+    \[
+        \omega=\dfrac{2\pi}{T}=\dfrac{\pi}{2}\,\text{rad/s}.
+    \]
+    Vật ở biên dương tại $t=0$ nên pha ban đầu $\varphi=0$.
+
+    Phương trình dao động:
+    \[
+        \boxed{x=6\cos\left(\dfrac{\pi}{2}t\right)\,\text{cm}.}
+    \]
+}
+	\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+% Mức: NB
+Trong một chu kì, vật dao động điều hoà với biên độ $A$ đi được quãng đường bằng
+\choice
+{$2A$}
+{$A$}
+{$8A$}
+{\True $4A$}
+\loigiai{
+Trong một chu kì vật đi được bốn lần biên độ.
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+% Mức: TH
+Chọn gốc thời gian lúc vật qua vị trí cân bằng theo chiều âm. Pha ban đầu của dao động $x=A\cos(\omega t+\varphi)$ là
+\choice
+{$-\dfrac{\pi}2$ rad}
+{$0$}
+{\True $\dfrac{\pi}2$ rad}
+{$\pi$ rad}
+\loigiai{
+$\cos\varphi=0$ và $v=-\omega A\sin\varphi\lt 0$ nên $\varphi=\dfrac{\pi}2$.
+}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+% Mức: VD
+Một vật dao động điều hoà có tốc độ cực đại $20$ cm/s và gia tốc cực đại $80\ \mathrm{cm/s^2}$. Biên độ dao động là
+\choice
+{$4$ cm}
+{$10$ cm}
+{\True $5$ cm}
+{$2{,}5$ cm}
+\loigiai{
+$\omega=\dfrac{a_{\max}}{v_{\max}}=4$ rad/s; $A=\dfrac{20}4=5$ cm.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+% Mức: NB
+Một vật dao động điều hoà theo phương trình $x=8\cos\left(5\pi t-\dfrac{\pi}4\right)$ cm. Biên độ dao động là
+\choice
+{$16$ cm}
+{$5\pi$ cm}
+{$4$ cm}
+{\True $8$ cm}
+\loigiai{
+So sánh với $x=A\cos(\omega t+\varphi)$ ta có $A=8$ cm.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}
+		Đồ thị li độ – thời gian của hai vật dao động điều hoà A và B có cùng tần số nhưng lệch pha nhau được cho như Hình 4.4 SGK. Xét tính đúng/sai của các mệnh đề sau:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.2cm,axis lines=middle,axis line style={-{Stealth[length=2mm]},thick},xlabel={$t\,(\mathrm{ms})$},ylabel={$x\,(\mathrm{cm})$},xmin=0,xmax=160,ymin=-25,ymax=25,xtick={0,20,40,60,80,100,120,140,160},ytick={-20,-10,0,10,20},grid=major,major grid style={gray!30,dashed},samples=300,domain=0:160,clip=false]
+\addplot[blue,very thick] {20*sin(deg(2*pi*x/80))};\addlegendentry{$x_A$}
+\addplot[red,very thick] {10*cos(deg(2*pi*x/80))};\addlegendentry{$x_B$}
+\end{axis}\end{tikzpicture}\end{center}
+
+		\choiceTF
+		{\True Khi vật A có li độ cực đại thì vật B có li độ bằng 0.}
+		{Vật B đạt tới li độ cực đại trước vật A.}
+		{\True Chu kì dao động của hai vật là $80$ ms.}
+		{\True Hai vật A và B dao động vuông pha với nhau.}
+		\loigiai{
+			\begin{itemize}
+				\item Từ đồ thị, tại $t = 20$ ms, vật A đạt cực đại $x_A = 20$ cm, dóng sang đồ thị B ta thấy đường của vật B cắt trục hoành ($x_B = 0$). $\Rightarrow$ Mệnh đề A đúng.
+				\item Đỉnh cực đại của A xuất hiện tại $t = 20$ ms, của B xuất hiện tại $t = 40$ ms. Vậy vật A đạt tới li độ cực đại trước vật B. $\Rightarrow$ Mệnh đề B sai.
+				\item Thời gian đi từ vị trí cân bằng ($t = 0$) đến vị trí li độ cực đại ($t = 20$ ms) của vật A là $\dfrac{T}{4} = 20$ ms $\Rightarrow T = 80$ ms. $\Rightarrow$ Mệnh đề C đúng.
+				\item Khoảng thời gian giữa hai đỉnh cực đại gần nhất của A và B là $\Delta t = 20$ ms. Độ lệch pha $\Delta\varphi = \dfrac{20}{80} \cdot 2\pi = \dfrac{\pi}{2}$ rad. Hai dao động vuông pha. $\Rightarrow$ Mệnh đề D đúng.
+			\end{itemize}
+		}
+		\nguon{SGK KNTT Vật lý Lớp 11 Bài 4 câu 5}
+	\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+% Mức: NB
+Một vật dao động điều hoà theo phương trình $x=5\cos\left(4\pi t+\dfrac{\pi}2\right)$ ($x$ tính bằng cm, $t$ tính bằng s).
+\choiceTF
+{\True Quỹ đạo của vật dài $10$ cm.}
+{\True Chu kì dao động là $0{,}5$ s.}
+{Lúc $t=0$ vật ở vị trí biên.}
+{\True Lúc $t=0$ vật chuyển động theo chiều âm.}
+\loigiai{
+\begin{itemchoice}
+\item Độ dài quỹ đạo là $2A=10$ cm. Mệnh đề đúng.
+\item $T=\dfrac{2\pi}{4\pi}=0{,}5$ s. Mệnh đề đúng.
+\item $x(0)=5\cos\dfrac{\pi}2=0$: vật ở vị trí cân bằng. Mệnh đề sai.
+\item $v(0)=-20\pi\sin\dfrac{\pi}2\lt 0$. Mệnh đề đúng.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+	% ID: L11C1B4-34-DS
+	% Mức: VD
+	Quan sát đồ thị dao động điều hòa của một vật có đường hình sin biểu diễn trên hệ tọa độ $x - t$. Tại thời điểm $t = 0$, đồ thị đi qua gốc tọa độ và đang đi lên theo chiều dương, sau đó đạt tới biên dương với tọa độ li độ $10$ cm lần đầu tiên tại mốc thời gian $t = 0,25$ s. Khảo sát các mệnh đề sau:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+width=10cm,height=5cm,axis lines=middle,
+axis line style={-{Stealth[length=2mm]},thick},
+xlabel={$t\,(\mathrm{s})$},ylabel={$x\,(\mathrm{cm})$},
+xmin=0,xmax=1,ymin=-12,ymax=12,
+xtick={0,0.25,0.5,0.75,1},ytick={-10,0,10},
+grid=major,major grid style={gray!30,dashed},
+samples=300,domain=0:1,clip=false]
+\addplot[blue,very thick,smooth] {10*sin(deg(2*pi*x))};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+	\choiceTF
+	{\True Biên độ dao động của vật là $A = 10$ cm.}
+	{\True Chu kì dao động của vật là $T = 1,0$ s.}
+	{Pha ban đầu của dao động bằng $\varphi = \dfrac{\pi}{2}$ rad.}
+	{\True Phương trình li độ của vật là $x = 10\cos\left(2\pi t - \dfrac{\pi}{2}\right)$ (cm).}
+	\loigiai{
+		\begin{itemchoice}
+			\item (Đúng) Biên độ dao động của vật là $A = 10$ cm. (Vì): Mệnh đề thứ nhất đúng vì tọa độ đỉnh của đường hình sin trên đồ thị tương ứng với biên độ $A = 10$ cm
+			\item (Đúng) Chu kì dao động của vật là $T = 1,0$ s. (Vì): Mệnh đề thứ hai đúng vì khoảng thời gian vật đi từ vị trí cân bằng đến vị trí biên dương lần đầu tiên bằng một phần tư chu kì: $\dfrac{T}{4} = 0,25 \text{ s} \Rightarrow T = 1,0$ s
+			\item (Sai) Pha ban đầu của dao động bằng $\varphi = \dfrac{\pi}{2}$ rad. (Vì): Mệnh đề thứ ba sai vì tại gốc thời gian vật đi qua vị trí cân bằng theo chiều dương nên pha ban đầu có giá trị âm: $\varphi = -\dfrac{\pi}{2}$ rad
+			\item (Đúng) Phương trình li độ của vật là $x = 10\cos\left(2\pi t - \dfrac{\pi}{2}\right)$ (cm). (Vì): Mệnh đề thứ tư đúng vì tần số góc $\omega = \dfrac{2\pi}{T} = 2\pi$ rad/s, kết hợp với biên độ và pha ban đầu ta viết được phương trình chuẩn
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+% Mức: VD
+Một vật dao động điều hoà với chu kì $2$ s. Lúc $t=0$ vật qua vị trí có li độ $-3$ cm theo chiều âm, biên độ dao động là $6$ cm.
+\choiceTF
+{\True Tần số góc của dao động là $\pi$ rad/s.}
+{\True Pha ban đầu của dao động là $\dfrac{2\pi}3$ rad.}
+{\True Vật đến biên âm lần đầu tiên sau $\dfrac13$ s.}
+{Lúc $t=1$ s li độ của vật là $-3$ cm.}
+\loigiai{
+\begin{itemchoice}
+\item $\omega=\dfrac{2\pi}2=\pi$ rad/s. Mệnh đề đúng.
+\item $\cos\varphi=-\dfrac12$ và vật đi theo chiều âm nên $\varphi\gt 0$, $\varphi=\dfrac{2\pi}3$. Mệnh đề đúng.
+\item Pha tăng từ $\dfrac{2\pi}3$ đến $\pi$, $\Delta t=\dfrac{\pi/3}{\pi}=\dfrac13$ s. Mệnh đề đúng.
+\item Sau nửa chu kì li độ đổi dấu: $x=3$ cm. Mệnh đề sai.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 23 =====
+\begin{ex}
+% Mức: VD
+Một vật dao động điều hoà với tần số góc $5$ rad/s. Khi li độ là $6$ cm thì tốc độ là $40$ cm/s. Biên độ dao động là bao nhiêu xentimét?
+\shortans{10}
+\loigiai{
+$A=\sqrt{6^2+\left(\dfrac{40}5\right)^2}=10$ cm.
+}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+% Mức: TH
+Một vật dao động điều hoà với biên độ $8$ cm và tần số góc $5$ rad/s. Độ lớn gia tốc cực đại của vật là bao nhiêu $\mathrm{m/s^2}$?
+\shortans{2}
+\loigiai{
+$a_{\max}=\omega^2A=25\cdot0{,}08=2\ \mathrm{m/s^2}$.
+}
+\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+% Mức: VD
+Một vật dao động điều hoà $x=A\cos(\omega t+\varphi)$ với $\varphi$ thuộc khoảng $(-\pi;\pi)$. Lúc $t=0$ vật có li độ $\dfrac{A\sqrt3}2$ và đang đi theo chiều dương. Pha ban đầu $\varphi$ bằng bao nhiêu độ?
+\shortans{-30}
+\loigiai{
+$\cos\varphi=\dfrac{\sqrt3}2$ và $v\gt 0$ nên $\varphi=-30^\circ$.
+}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+		Hình 4.3 SGK là đồ thị li độ – thời gian của một vật dao động điều hoà.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+width=10cm,height=5cm,axis lines=middle,
+axis line style={-{Stealth[length=2mm]},thick},
+xlabel={$t\,(\mathrm{s})$},ylabel={$x\,(\mathrm{cm})$},
+xmin=0,xmax=0.24,ymin=-12,ymax=12,
+xtick={0,0.03,0.06,0.09,0.12,0.15,0.18,0.21,0.24},ytick={-10,0,10},
+grid=major,major grid style={gray!30,dashed},
+samples=300,domain=0:0.24,clip=false]
+\addplot[blue,very thick,smooth] {10*sin(deg(50*pi/3*x))};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+ Chu kì dao động của vật bằng bao nhiêu giây?
+		\shortans{0,12}
+		\loigiai{
+			Từ đồ thị, ta thấy ở thời điểm ban đầu ($t = 0$), vật đi qua vị trí cân bằng theo chiều dương và quay lại vị trí cân bằng theo chiều âm ở $t = 60$ ms. 
+			Đoạn thời gian này tương ứng với nửa chu kì: $\dfrac{T}{2} = 60$ ms.
+			Chu kì dao động là $T = 120$ ms $= 0,12$ s.
+		}
+		\nguon{SGK KNTT Vật lý Lớp 11 Bài 4 câu 4}
+	\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+% Mức: NB
+Một vật dao động điều hoà theo phương trình $x=7\cos\left(20t-\dfrac{\pi}3\right)$ cm. Độ dài quỹ đạo của vật là bao nhiêu xentimét?
+\shortans{14}
+\loigiai{
+$2A=14$ cm.
+}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+% Mức: TH
+Một vật dao động điều hoà theo phương trình $x=6\cos\left(\dfrac{\pi}2t\right)$ cm. Chu kì dao động là bao nhiêu giây?
+\shortans{4}
+\loigiai{
+$T=\dfrac{2\pi}{\pi/2}=4$ s.
+}
+\end{ex}

@@ -1,0 +1,422 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+% Số câu: 24
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T11C9B31-D1-23-TN
+	% Mức: NB
+	Đạo hàm của hàm số $y=c$ ($c$ là hằng số) trên khoảng $(-\infty;+\infty)$ bằng
+	\choice
+	{\True $y'=0$}
+	{$y'=c$}
+	{$y'=1$}
+	{$y'=x$}
+	\loigiai{
+		Ta có $\lim\limits_{\Delta x\to0} \dfrac{f(x+\Delta x)-f(x)}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{c-c}{\Delta x}=\lim\limits_{\Delta x\to0} 0=0\Rightarrow f'(x)=0$.
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T11C9B31-D1-13-TN
+	% Mức: TH
+	Đạo hàm của hàm số $y=2x+1$ tại điểm $x_{0}=-1$ là
+	\choice
+	{$-1$}
+	{0}
+	{1}
+	{\True 2}
+	\loigiai{
+		Ta có $\Delta y=2(-1+\Delta x)+1-(2(-1)+1)=2\Delta x\Rightarrow\dfrac{\Delta y}{\Delta x}=2$.Suy ra $\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} 2=2$.
+
+		Vậy $y'(-1)=2$.
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T11C9B31-D4-03-TN
+	% Mức: TH
+	Đạo hàm của hàm số $f(x)=\dfrac{x^{2}+x+|x+1|}{x}$ tại $x_{0}=-1$ bằng
+	\choice
+	{2}
+	{0}
+	{3}
+	{\True không tồn tại đạo hàm tại $x_{0}=-1$}
+	\loigiai{
+		$f(-1)=0$.
+
+		Với $x>-1$: $f(x)=\dfrac{(x+1)^2}{x}$ nên $\lim\limits_{x\to-1^+}\dfrac{f(x)-f(-1)}{x+1}=\lim\limits_{x\to-1^+}\dfrac{x+1}{x}=0$.
+
+		Với $x<-1$: $f(x)=\dfrac{x^2-1}{x}$ nên $\lim\limits_{x\to-1^-}\dfrac{f(x)-f(-1)}{x+1}=\lim\limits_{x\to-1^-}\dfrac{x-1}{x}=2$.
+
+		Hai giới hạn khác nhau nên hàm số không có đạo hàm tại $x_0=-1$.
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T11C9B31-D1-21-TN
+	% Mức: VD
+	Cho hàm số $y=f(x)=\dfrac{2x^{2}+|x+1|}{x-1}$. Khẳng định nào sau đây đúng?
+	\choice
+	{Hàm số $f(x)$ liên tục và có đạo hàm tại $x=-1$}
+	{\True Hàm số $f(x)$ liên tục tại $x=-1$ nhưng không có đạo hàm tại $x=-1$}
+	{Hàm số $f(x)$ không liên tục tại $x=-1$}
+	{Hàm số $f(x)$ có tập xác định là $\mathbb{R}$}
+	\loigiai{
+		Hàm số $y=f(x)=\dfrac{2x^{2}+|x+1|}{x-1}$ có tập xác định là $D=\mathbb{R}\setminus\{1\}$.
+
+		Ta có $\lim\limits_{x\to-1} f(x)=\lim\limits_{x\to-1} \dfrac{2x^{2}+|x+1|}{x-1}=-1=f(-1)$ nên hàm số liên tục tại $x=-1$.
+
+		Ta có $y=f(x)=\dfrac{2x^{2}+|x+1|}{x-1}=\heva{&2x+1\text{ khi }x\le-1\\&\dfrac{2x^{2}+x+1}{x-1}\text{ khi }x>-1,x\ne1}$ nên
+
+		$\lim\limits_{x\to(-1)^{-}} \dfrac{f(x)-f(-1)}{x-(-1)}=\lim\limits_{x\to(-1)^{-}} \dfrac{2x+1-(-1)}{x+1}=2$ và
+
+		$\lim\limits_{x\to(-1)^{+}} \dfrac{f(x)-f(-1)}{x-(-1)}=\lim\limits_{x\to(-1)^{-}} \dfrac{\dfrac{2x^{2}+x+1}{x-1}-(-1)}{x+1}=\lim\limits_{x\to(-1)^{-}} \dfrac{2x}{x-1}=1$.
+
+		Vậy không tồn tại $\lim\limits_{x\to-1} \dfrac{f(x)-f(-1)}{x-(-1)}$. Do đó hàm số không có đạo hàm tại $x=-1$.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T11C9B31-D1-28-TN
+	% Mức: VD
+	Nếu hàm số $f(x)=\heva{&\dfrac{x^{4}-2x^{2}+1}{x+1}\text{ khi }x\ge-1\\&ax^{2}+ax+b\text{ khi }x<-1}$ có đạo hàm trên $\mathbb{R}$ thì giá trị $a+b$ là
+	\choice
+	{$-1$}
+	{\True 4}
+	{1}
+	{$-4$}
+	\loigiai{
+		Với $x\ne-1$ hàm số luôn có đạo hàm nên để hàm số có đạo hàm với mọi $x\in\mathbb{R}$ thì hàm số phải có đạo hàm tại $x=-1$.
+
+		Ta có: $\lim\limits_{x\to-1^{+}} \dfrac{x^{4}-2x^{2}+1}{x+1}=0;\lim\limits_{x\to-1^{-}} \left(ax^{2}+ax+b\right)=b$. Để hàm số liên tục tại $x=-1$ thì
+
+		$\lim\limits_{x\to1^{+}} f(x)=\lim\limits_{x\to1^{-}} f(x)=f(-1)=0\Leftrightarrow b=0$
+
+		Với $b=0;a\in\mathbb{R}$, ta có:
+
+		$\lim\limits_{x\to-1^{+}} \dfrac{f(x)-f(-1)}{x-(-1)}=\lim\limits_{x\to-1^{+}} \dfrac{\dfrac{x^{4}-2x^{2}+1}{x+1}-0}{x+1}=4;\lim\limits_{x\to-1^{-}} \dfrac{f(x)-f(-1)}{x-(-1)}=\lim\limits_{x\to-1^{-}} \dfrac{ax^{2}+ax-0}{x+1}=-a$.
+
+		Hàm số có đạo hàm tại điểm $x=0$ khi và chỉ khi:
+
+		$\lim\limits_{x\to-1^{+}} \dfrac{f(x)-f(0)}{x-(-1)}=\lim\limits_{x\to-1^{-}} \dfrac{f(x)-f(-1)}{x-(-1)}=4\Rightarrow a=-4$.
+
+		Vậy $a=-4,b=0\Rightarrow a+b=-4$.
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T11C9B31-D2-12-TN
+	% Mức: TH
+	Phương trình tiếp tuyến của đường cong $y=x^{3}$ tại điểm $(-1;-1)$ là
+	\choice
+	{$y=-3x-4$}
+	{$y=-1$}
+	{$y=3x-2$}
+	{\True $y=3x+2$}
+	\loigiai{
+		$\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \left(3-3\Delta x+(\Delta x)^{2}\right)=3\Rightarrow k=y'(-1)=3$.
+
+		Phương trình tiếp tuyến: $y+1=3(x+1)\Leftrightarrow y=3x+2$.
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T11C9B31-D3-07-TN
+	% Mức: TH
+	Một chất điểm chuyển động có phương trình $s(t)=t^{3}+\dfrac{9}{2}t^{2}-6t$, trong đó $t$ được tính bằng giây, $s$ được tính bằng mét. Gia tốc của chất điểm tại thời điểm vận tốc bằng $24\ \mathrm{m}$/$s$ là
+	\choice
+	{20 $m/s^{2}$}
+	{12 $m/s^{2}$}
+	{39 $m/s^{2}$}
+	{\True 21 $m/s^{2}$}
+	\loigiai{
+		Vận tốc của chuyển động chính là đạo hàm cấp một của quãng đường:
+
+		Bằng định nghĩa tính được $v(t)=s'(t)=3t^{2}+9t-6=24\Rightarrow t=2(s)$.
+
+		Gia tốc của chuyển động chính là đạo hàm cấp hai của quãng đường:
+
+		Bằng định nghĩa tính được $a(t)=s''(t)=6t+9\Rightarrow a(2)=21\left(m/s^{2}\right)$.
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T11C9B31-D2-14-TN
+	% Mức: NB
+	Phương trình tiếp tuyến của đường cong $y=\dfrac{1}{x}$ tại điểm có hoành độ bằng $-1$ là
+	\choice
+	{\True $x+y+2=0$}
+	{$y=x+2$}
+	{$y=x-2$}
+	{$y=-x+2$}
+	\loigiai{
+		Ta có $x=-1\Rightarrow y=-1$.
+
+		$\lim\limits_{\Delta x\to0} \dfrac{\Delta y}{\Delta x}=\lim\limits_{\Delta x\to0} \dfrac{1}{-1+\Delta x}=-1\Rightarrow k=y'(-1)=-1$.
+
+		Phương trình tiếp tuyến: $y=-x-2$.
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T11C9B31-D1-20-TN
+	% Mức: TH
+	Đạo hàm của hàm số $f(x)=\heva{&\dfrac{\sin^{2}x}{x}\text{ khi }x>0\\&x+x^{2}\text{ khi }x\le0}$ tại $x_{0}=0$ bằng
+	\choice
+	{\True 1}
+	{2}
+	{3}
+	{5}
+	\loigiai{
+		Ta có $\lim\limits_{x\to0^{+}} f(x)=\lim\limits_{x\to0^{+}} \dfrac{\sin^{2}x}{x}=\lim\limits_{x\to0^{+}} \left(\dfrac{\sin x}{x}\cdot\sin x\right)=0;\lim\limits_{x\to0^{-}} f(x)=\lim\limits_{x\to0^{-}} \left(x+x^{2}\right)=0$ nên hàm số liên tục tại $x=0$.
+
+		Ta lại có: $\lim\limits_{x\to0^{+}} \dfrac{f(x)-f(0)}{x}=\lim\limits_{x\to0^{+}} \dfrac{\sin^{2}x}{x^{2}}=1$ và $\lim\limits_{x\to0^{-}} \dfrac{f(x)-f(0)}{x}=\lim\limits_{x\to0^{-}} \dfrac{x+x^{2}}{x}=1$.
+
+		Vậy $f'(0)=1$.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T11C9B31-D3-10-TN
+	% Mức: TH
+	Một vật dao động điều hòa có phương trình quãng đường phụ thuộc thời gian $s=A\sin(\omega t+\varphi)$, trong đó $A$, $\omega$, $\varphi$ là hằng số, $t$ là thời gian. Khi đó biểu thức vận tốc của vật là
+	\choice
+	{$v=A\cos(\omega t+\varphi)$}
+	{$v=-A\omega\cos(\omega t+\varphi)$}
+	{\True $v=A\omega\cos(\omega t+\varphi)$}
+	{$v=-A\cos(\omega t+\varphi)$}
+	\loigiai{
+		Vận tốc của chuyển động chính là đạo hàm cấp một của quãng đường:
+
+		Bằng định nghĩa tính được $v=s'=(A\sin(\omega t+\varphi))'=A(\omega t+\varphi)'\cos(\omega t+\varphi)=A\omega\cos(\omega t+\varphi)$.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T11C9B31-D4-01-TN
+	% Mức: NB
+	Cho chuyển động thẳng xác định bởi phương trình $S=t^{2}-2t+3$, trong đó $t$ được tính bằng giây và $s$ được tính bằng mét. Vận tốc của chuyển động tại thời điểm $t=2s$ là
+	\choice
+	{\True $2\ \mathrm{m}$/$s$}
+	{$5\ \mathrm{m}$/$s$}
+	{$1\ \mathrm{m}$/$s$}
+	{$3\ \mathrm{m}$/$s$}
+	\loigiai{
+		$v(t)=S'(t)=2t-2$. Tại $t=2$ s: $v=2\ \mathrm{m/s}$.
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T11C9B31-D2-08-TN
+	% Mức: TH
+	Tiếp tuyến của đồ thị hàm số $y=-x^{3}+3x-2$ tại điểm có hoành độ bằng 2 song song với đường thẳng $y=ax+b$. Giá trị $a+b$ bằng
+	\choice
+	{\True 5}
+	{6}
+	{4}
+	{$-1$}
+	\loigiai{
+		Ta có $y_{0}=y(2)=-4$. Hệ số góc của tiếp tuyến là
+
+		$y'(2)=\lim\limits_{x\to2} \dfrac{f(x)-f(2)}{x-2}=\lim\limits_{x\to2} \dfrac{-x^{3}+3x-2+4}{x-2}=\lim\limits_{x\to2} \left(-x^{2}-2x-1\right)=-9$.
+
+		Phương trình tiếp tuyến tại điểm có hoành độ bằng 2 là $y=-9x+14$. Vậy $a=-9;b=14\Rightarrow a+b=5$.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+% Mức: VD
+Một vật chuyển động thẳng với quãng đường $s(t)=t^2+3t$ (mét), $t$ tính bằng giây.
+\choiceTF
+{\True Sau $2$ giây vật đi được $10$ mét.}
+{\True Vận tốc trung bình từ $t=2$ đến $t=4$ là $9$ m/s.}
+{\True Vận tốc tức thời tại $t=2$ là $7$ m/s.}
+{Vật chuyển động với vận tốc không đổi.}
+\loigiai{
+\begin{itemchoice}
+\item $s(2)=4+6=10$.
+\item $\dfrac{s(4)-s(2)}{4-2}=\dfrac{28-10}2=9$.
+\item $\dfrac{s(t)-s(2)}{t-2}=\dfrac{(t-2)(t+5)}{t-2}=t+5$, có giới hạn bằng $7$ khi $t\to2$.
+\item $v(t)=2t+3$ thay đổi theo thời gian.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=x^2+2x$ và điểm $x_0=1$.
+\choiceTF
+{\True $f(1)=3$.}
+{\True Với $x\ne1$ thì $\dfrac{f(x)-f(1)}{x-1}=x+3$.}
+{\True $f'(1)=4$.}
+{$f'(x)=2x$ với mọi $x$.}
+\loigiai{
+\begin{itemchoice}
+\item $f(1)=1+2=3$.
+\item $x^2+2x-3=(x-1)(x+3)$.
+\item $f'(1)=\lim\limits_{x\to 1}(x+3)=4$.
+\item $f'(x)=2x+2$. Kiểm tra lại: $f'(1)=4$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+% Mức: VD
+Cho parabol $(P)$: $y=x^2$. Biết $y'=2x$.
+\choiceTF
+{\True Tiếp tuyến của $(P)$ tại gốc toạ độ là trục $Ox$.}
+{\True Tiếp tuyến của $(P)$ tại điểm $(2;4)$ là $y=4x-4$.}
+{\True Tiếp tuyến của $(P)$ song song với đường thẳng $y=6x+1$ có tiếp điểm $(3;9)$.}
+{Có hai điểm khác nhau của $(P)$ mà tiếp tuyến tại hai điểm đó song song với nhau.}
+\loigiai{
+\begin{itemchoice}
+\item $y'(0)=0$ nên tiếp tuyến là $y=0$.
+\item $y=4(x-2)+4=4x-4$.
+\item $2x_0=6$ nên $x_0=3$. Tiếp tuyến $y=6x-9$ song song với $y=6x+1$.
+\item Hai tiếp tuyến song song thì $2x_1=2x_2$, suy ra $x_1=x_2$: hai điểm trùng nhau.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=f(x)$ có $f(2)=5$ và $f'(2)=3$.
+\choiceTF
+{\True Tiếp tuyến của đồ thị tại điểm có hoành độ $2$ có hệ số góc bằng $3$.}
+{\True Phương trình tiếp tuyến tại điểm có hoành độ $2$ là $y=3x-1$.}
+{Tiếp tuyến đó đi qua điểm $A(0;1)$.}
+{\True $\lim\limits_{x\to 2}\dfrac{f(x)-5}{x-2}=3$.}
+\loigiai{
+\begin{itemchoice}
+\item Hệ số góc của tiếp tuyến là $f'(2)=3$.
+\item $y=3(x-2)+5=3x-1$.
+\item Thay $x=0$ được $y=-1\ne1$.
+\item Đây là định nghĩa của $f'(2)$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+% Mức: NB
+Cho hàm số $f(x)=5x-2$. Tính $f'(3)$.
+\shortans{5}
+\loigiai{
+$\dfrac{f(x)-f(3)}{x-3}=\dfrac{5x-15}{x-3}=5$ nên $f'(3)=5$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=\dfrac1x$ có $y'=-\dfrac1{x^2}$. Tính hệ số góc của tiếp tuyến của đồ thị tại điểm có hoành độ $\dfrac12$.
+\shortans{-4}
+\loigiai{
+$y'\left(\dfrac12\right)=-\dfrac1{\frac14}=-4$.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+% Mức: TH
+Dùng định nghĩa, tính đạo hàm của hàm số $f(x)=x^3$ tại $x_0=2$.
+\shortans{12}
+\loigiai{
+$\dfrac{x^3-8}{x-2}=x^2+2x+4$ với $x\ne2$. Khi $x\to2$ giới hạn bằng $12$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+% Mức: VD
+Một vật rơi tự do từ độ cao $44{,}1$ mét, quãng đường rơi sau $t$ giây là $s(t)=4{,}9t^2$ (mét). Biết $s'(t)=9{,}8t$. Tính vận tốc của vật khi chạm đất (đơn vị m/s).
+\shortans{29{,}4}
+\loigiai{
+$4{,}9t^2=44{,}1$ $\Leftrightarrow t^2=9$ nên $t=3$. $v(3)=9{,}8\cdot3=29{,}4$ (m/s).
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+% Mức: VD
+Cho hàm số $y=f(x)$ có $f'(3)=4$. Tính $\lim\limits_{h\to0}\dfrac{f(3+2h)-f(3)}h$.
+\shortans{8}
+\loigiai{
+Đặt $k=2h$. Giới hạn bằng $2\cdot\lim\limits_{k\to0}\dfrac{f(3+k)-f(3)}k=2f'(3)=8$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+% Mức: VD
+Tiếp tuyến của parabol $y=x^2$ tại điểm có hoành độ $3$ cắt trục tung tại điểm có tung độ bằng bao nhiêu? Biết $y'=2x$.
+\shortans{-9}
+\loigiai{
+$y(3)=9$, $y'(3)=6$. Tiếp tuyến: $y=6(x-3)+9=6x-9$. Thay $x=0$ được $y=-9$.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+	% ID: T11C9B31-D3-01-TL
+	% Mức: TH
+	Một chất điểm có phương trình chuyển động là $s=f(t)=t^{2}+t+6$ ($t$ được tính bằng giây, $s$ được tính bằng mét). Tính vận tốc tức thời của chuyển động tại thời điểm $t=2$.
+	\loigiai{
+		Ta có: $\lim\limits_{t\to t_{0}} \dfrac{f(t)-f\left(t_{0}\right)}{t-t_{0}}=\lim\limits_{t\to t_{0}} \dfrac{t^{3}+t+6-\left(t_{0}^{2}+t_{0}+6\right)}{t-t_{0}}=\lim\limits_{t\to t_{0}} \left(t+t_{0}+1\right)=2t_{0}+1$.
+
+		Vậy $f'\left(t_{0}\right)=2t_{0}+1$.
+
+		Vận tốc tức thời của chuyển động tại thời điểm $t=2$ là
+
+		$v_{tt}=f'(2)=2\cdot2+1=5(\text{m/s})$.
+	}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+	% ID: T11C9B31-D3-02-TL
+	% Mức: VD
+	Cho chuyển động xác định bởi phương trình $S=t^{3}-3t^{2}-9t+1$, trong đó $t$ được
+
+	tính bằng giây và $S$ được tính bằng mét. Tính gia tốc tại thời điểm vận tốc triệt tiêu.
+	\loigiai{
+		Ta có
+
+		$v\left(t_{0}\right)=\lim\limits_{t\to t_{0}} \dfrac{f(t)-f\left(t_{0}\right)}{t-t_{0}}=\lim\limits_{t\to t_{0}} \dfrac{t^{3}-3t^{2}-9t+6-\left(t_{0}^{3}-3t_{0}^{2}-9t_{0}+6\right)}{t-t_{0}}=3t_{0}^{2}-6t_{0}-9$;
+
+		$a\left(t_{0}\right)=\lim\limits_{t\to t_{0}} \dfrac{v(t)-v\left(t_{0}\right)}{t-t_{0}}=\lim\limits_{t\to t_{0}} \dfrac{\left(3t^{2}-6t-9\right)-\left(3t_{0}^{2}-6t_{0}-9\right)}{t-t_{0}}=6t_{0}-6$.
+
+		Do đó $a=v'=-6t_{0}+6$.
+
+		Khi vận tốc triệt tiêu ta có $v(t)=0\Leftrightarrow3t^{2}-6t-9=0\Leftrightarrow t=3$.
+
+		Khi đó gia tốc là $a(3)=6\cdot3-6=12\ \mathrm{m/s}^{2}$.
+	}
+\end{bt}

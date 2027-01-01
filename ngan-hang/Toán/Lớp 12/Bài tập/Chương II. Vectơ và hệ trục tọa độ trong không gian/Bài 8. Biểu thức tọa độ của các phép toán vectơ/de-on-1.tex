@@ -1,0 +1,443 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương II. Vectơ và hệ trục tọa độ trong không gian
+% Bài: Bài 8. Biểu thức tọa độ của các phép toán vectơ
+% Số câu: 28
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T12C2B8-C017-TN
+	Cho $\vec{OA}=\vec{i}-2\vec{j}+3\vec{k}$, điểm $B(3;-4;1)$ và $C(2;0;-1)$. Tọa độ trọng tâm của tam giác $ABC$ là
+	\choice
+	{$(1;-2;3)$}
+	{$(-1;2;-3)$}
+	{\True $(2;-2;1)$}
+	{$(-2;2;-1)$}
+	\loigiai{
+		Từ giả thiết: $\vec{OA}=\vec{i}-2\vec{j}+3\vec{k} \Rightarrow A(1;-2;3)$. \\
+		Gọi $G$ là trọng tâm tam giác $ABC$, ta có: $\left\{\begin{aligned}
+			&x_G=\dfrac{x_A+x_B+x_C}{3}=2\\
+			&y_G=\dfrac{y_A+y_B+y_C}{3}=-2\\
+			&z_G=\dfrac{z_A+z_B+z_C}{3}=1\\
+		\end{aligned}\right. \Rightarrow G(2;-2;1)$. \\
+		Vậy trọng tâm của tam giác $ABC$ là điểm $G(2;-2;1)$.}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T12C2B8-C055-TN
+	Cho điểm $A(3;-1;5)$, $B(m;2;7)$. Tìm tất cả các giá trị của $m$ để độ dài đoạn $AB=7$.
+	\choice
+	{$m=3$ hoặc $m=-3$}
+	{\True $m=9$ hoặc $m=-3$}
+	{$m=-3$ hoặc $m=-9$}
+	{$m=9$ hoặc $m=3$}
+	\loigiai{
+		\[AB=7\Leftrightarrow \sqrt{\left(m-3\right)^2+3^2+2^2}=7\Leftrightarrow (m-3)^2=36\Leftrightarrow \left[\begin{aligned}&m-3=6\\&m-3=-6\end{aligned}\right.\Leftrightarrow \left[\begin{aligned}&m=9\\&m=-3.\end{aligned}\right.\]
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T12C2B8-C053-TN
+	Cho $ A(1;-2; 3)$, $ B(2;-4; 1)$, $ C(2; 0; 2)$, khi đó tích vô hướng $\vec{AB}\cdot\vec{AC}$ bằng
+	\choice
+	{$4$}
+	{\True $-1$}
+	{$7$}
+	{$-5$}
+	\loigiai
+	{
+		Ta có $\vec{AB}=(1;-2;-2)$ và $\vec{AC}=(1; 2;-1)$.\\
+		Vì vậy $\vec{AB}\cdot\vec{AC}=1\cdot 1+(-2)\cdot 2+(-2)\cdot (-1)=-1 $.
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T12C2B8-C007-TN
+	Cho hai véc-tơ $\vec{x}=(2;1;-3),\vec{y}=(1;0;-1)$. Tìm tọa độ của véc-tơ $\vec{a}=\vec{x}+2\vec{y}$.
+	\choice
+	{\True $\vec{a}(4;1;-5)$}
+	{$\vec{a}(4;1;-1)$}
+	{$\vec{a}(3;1;-4)$}
+	{$\vec{a}(0;1;-1)$}
+	\loigiai{
+		Ta có $\vec{a}=(2;1;-3)+2\cdot (1;0;-1)=(4;1;-5)$.}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T12C2B8-C020-TN
+	Cho hai điểm $B(1;2;-3)$, $C(7;4;-2)$. Nếu $E$ là điểm thỏa mãn đẳng thức $\vec{CE}=2\vec{EB}$ thì tọa độ điểm $E$ là
+	\choice
+	{$\left(3;\dfrac{8}{3};\dfrac{8}{3}\right)$}
+	{$\left(1;2;\dfrac{1}{3}\right)$}
+	{$\left(3;3;-\dfrac{8}{3}\right)$}
+	{\True $\left(3;\dfrac{8}{3};-\dfrac{8}{3}\right)$}
+	\loigiai{
+		$E(x;y;z)$, từ $\vec{CE}=2\vec{EB}\Rightarrow\left\{\begin{aligned}&x=3\\&y=\dfrac{8}{3}\\&z=-\dfrac{8}{3}.\end{aligned}\right.$}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T12C2B8-P027-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho các vectơ $\vec{u}=2\vec{i}-2\vec{j}+\vec{k}$, $\vec{v}=(m;2;m+1)$ với $m$ là tham số thực. Có bao nhiêu giá trị của $m$ để $\left|\vec{u}\right|=\left|\vec{v}\right|$?
+	\choice
+	{$0$}
+	{$1$}
+	{\True $2$}
+	{$3$}
+	\loigiai{
+		$\left|\vec{u}\right|=\left|\vec{v}\right|\Leftrightarrow 9=m^2+4+(m+1)^2\Leftrightarrow 2m^2+2m-4=0\Leftrightarrow m=1$ hoặc $m=-2$. Vậy có $2$ giá trị.
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T12C2B8-C039-TN
+	Tích vô hướng của hai vectơ $\vec{u}=(3;0;1)$ và $\vec{v}=(2;1;0)$ là
+	\choice
+	{$0$}
+	{\True$6$}
+	{$8$}
+	{$-6$}
+	\loigiai
+	{
+		\[\vec{u}\cdot\vec{v}=6+0+0=6.\]
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T12C2B8-C057-TN
+	Cho ba điểm $M(2;3;-1)$, $N(-1;1;1)$ và $P(1;m-1;2)$. Tìm $m$ để tam giác $MNP$ vuông tại $N$.
+	\choice
+	{\True $ m=0 $  }
+	{ $ m=-4 $}
+	{$ m=2 $ }
+	{ $ m=-6 $}
+	\loigiai{
+		$\vec{MN}(-3;-2;2)$; $\vec{NP}(2;m-2;1)$.\\
+		Tam giác $MNP$ vuông tại $N \Leftrightarrow \vec{MN} \cdot \vec{NP}=0 \Leftrightarrow -6-2(m-2)+2=0 \Leftrightarrow m-2=-2 \Leftrightarrow m=0$.}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T12C2B8-C010-TN
+	Cho vectơ $\vec{a}=(1;-3;4)$. Vectơ  nào sau đây cùng phương với $\vec{a}$?
+	\choice
+	{$\vec{b}=(-2;-6;8)$}
+	{\True $\vec{c}=(-2;6;-8)$}
+	{$\vec{d}=(-2;6;8)$}
+	{$\vec{m}=(2;-6;-8)$}
+	\loigiai
+	{
+		\[\vec{b}=(-2;6;-8)=-2\vec{a}.\]
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T12C2B8-C045-TN
+	Cho hai véc-tơ $ \vec{a}(-2;-3;1) $ và $ \vec{b}(1;0;1) $. Tính $ \cos(\vec{a},\vec{b}) $.
+	\choice
+	{\True $ \cos(\vec{a},\vec{b})=-\dfrac{1}{2\sqrt{7}} $}
+	{$ \cos(\vec{a},\vec{b})=-\dfrac{3}{2\sqrt{7}} $}
+	{$ \cos(\vec{a},\vec{b})=\dfrac{1}{2\sqrt{7}} $}
+	{$ \cos(\vec{a},\vec{b})=\dfrac{3}{2\sqrt{7}} $}
+	\loigiai{
+		Ta có $ \cos(\vec{a},\vec{b})=\dfrac{(-2)\cdot 1+(-3)\cdot 0+1\cdot 1}{\sqrt{14}\cdot \sqrt{2}}=-\dfrac{1}{2\sqrt{7}} $.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T12C2B8-C011-TN
+	Hai véc-tơ $\vec{a}= (m; 2; 3)$ và $\vec{b}= (1; n; 2)$ cùng phương khi
+	\choice
+	{$\left\{\begin{aligned}&m=\dfrac{1}{2}\\ &n= \dfrac{4}{3}.\end{aligned}\right.$}
+	{\True $\left\{\begin{aligned}&m=\dfrac{3}{2}\\ &n= \dfrac{4}{3}.\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&m=\dfrac{3}{2}\\ &n= \dfrac{2}{3}.\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&m=\dfrac{2}{3}\\ &n= \dfrac{4}{3}.\end{aligned}\right.$}
+	\loigiai
+	{
+		YCBT $\Leftrightarrow \exists k\in {{\mathbb{R}}^{*}}:\vec{a}=k.\vec{b}\Leftrightarrow \left\{\begin{aligned}
+			& m=k.1 \\
+			& 2=k.n \\
+			& 3=k.2 \\
+		\end{aligned}\right.\Rightarrow \left\{\begin{aligned}
+			& m=\dfrac{3}{2} \\
+			& n=\dfrac{4}{3}. \\
+		\end{aligned}\right.$
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T12C2B8-P002-TN
+	% Mức: NB
+	Trong không gian $Oxyz$, cho vectơ $\vec{a}=(-2;1;3)$. Vectơ nào sau đây cùng phương với vectơ $\vec{a}$?
+	\choice
+	{$\vec{b}=(-4;1;3)$}
+	{\True $\vec{c}=(2;-1;-3)$}
+	{$\vec{d}=(-4;2;3)$}
+	{$\vec{e}=(-4;-2;3)$}
+	\loigiai{
+		Ta có $\vec{c}=(2;-1;-3)=-\vec{a}$ nên $\vec{c}$ cùng phương với $\vec{a}$.
+	}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+	% ID: T12C2B8-C006-TN
+	Cho $\vec{a}=(1;2;-3),\vec{b}=(-2;-4;6)$. Khẳng định nào sau đây đúng?
+	\choice
+	{$\vec{a}=2\vec{b}$}
+	{$\vec{b}=2\vec{a}$}
+	{\True $\vec{b}=-2\vec{a}$}
+	{$\vec{a}=-2\vec{b}$}
+	\loigiai{
+		Ta có: $-2\vec{a}=\left(-2;-4;6\right)=\vec{b}$.
+	}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+	% ID: T12C2B8-P030-TN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho các điểm $A(5;1;5)$, $B(4;3;2)$, $C(-3;-2;1)$. Điểm $I(a;b;c)$ là tâm đường tròn ngoại tiếp tam giác $ABC$. Tính $a+2b+c$.
+	\choice
+	{$1$}
+	{\True $3$}
+	{$6$}
+	{$-9$}
+	\loigiai{
+		Ta có $\overrightarrow{BA}=(1;-2;3)$, $\overrightarrow{BC}=(-7;-5;-1)$, $\overrightarrow{BA}\cdot\overrightarrow{BC}=-7+10-3=0$ nên tam giác $ABC$ vuông tại $B$.\\
+		Tâm $I$ là trung điểm $AC$: $I\left(1;-\dfrac{1}{2};3\right)$. Vậy $a+2b+c=1-1+3=3$.
+	}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+	% ID: T12C2B8-P029-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho tam giác $ABC$ biết $A(1;3;0)$, $B(-2;-2;0)$, $C(3;1;0)$. Tính côsin góc $A$ của tam giác.
+	\choice
+	{$\cos A=\dfrac{2}{\sqrt{17}}$}
+	{\True $\cos A=\dfrac{1}{\sqrt{17}}$}
+	{$\cos A=-\dfrac{2}{\sqrt{17}}$}
+	{$\cos A=-\dfrac{1}{\sqrt{17}}$}
+	\loigiai{
+		Ta có $\overrightarrow{AB}=(-3;-5;0)$, $\overrightarrow{AC}=(2;-2;0)$ nên $\cos A=\dfrac{-6+10}{\sqrt{34}\cdot\sqrt{8}}=\dfrac{4}{4\sqrt{17}}=\dfrac{1}{\sqrt{17}}$.
+	}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+	% ID: T12C2B8-P010-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$. Biết $A(2;4;0)$, $B(4;0;0)$, $C(-1;4;-7)$ và $D'(6;8;10)$. Tọa độ điểm $B'$ là
+	\choice
+	{$B'(8;4;10)$}
+	{$B'(6;12;0)$}
+	{$B'(10;8;6)$}
+	{\True $B'(13;0;17)$}
+	\loigiai{
+		$\overrightarrow{AD}=\overrightarrow{BC}=(-5;4;-7)$ nên $D(-3;8;-7)$. Suy ra $\overrightarrow{BB'}=\overrightarrow{DD'}=(9;0;17)$. Vậy $B'(13;0;17)$.
+	}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+	% ID: T12C2B8-C046-TN
+	Cho $\vec{a}=(3;2;1)$, $\vec{b}=(-2;2;-4)$. Giá trị của $\left| \vec{a}-\vec{b} \right|$ bằng
+	\choice
+	{\True$5\sqrt{2}$}
+	{$50$}
+	{$2\sqrt{5}$}
+	{$3$}
+	\loigiai
+	{
+		Gọi $\vec{c}=\vec{a}-\vec{b}=(5;0-5)\Rightarrow \left| \vec{c} \right|=\sqrt{5^2+(-5)^2}=5\sqrt{2}$.}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+	% ID: T12C2B8-C015-TN
+	Cho hai điểm $A(1;1;0)$, $B(3;-1;2)$. Tọa độ điểm $C$ sao cho $B$ là trung điểm của đoạn $AC$ là
+	\choice
+	{\True $C(5;-3;4)$}
+	{$C(4;-3;5)$}
+	{$C(-1;3;-2)$}
+	{$C(2;0;1)$}
+	\loigiai{
+		Ta có $\left\{\begin{aligned}&x_B=\dfrac{x_A+x_C}{2}\\&y_B=\dfrac{y_A+y_C}{2}\\&z_B=\dfrac{z_A+z_C}{2}\end{aligned}\right.\Rightarrow \left\{\begin{aligned}&x_C=2x_B-x_A=5\\&y_C=2y_B-y_A=-3\\&z_C=2z_B-z_A=4.\end{aligned}\right.$
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}
+	% ID: T12C2B8-C060-DS
+	Cho ba vec-tơ $ \overrightarrow a=(-1;1;0)$, $ \overrightarrow b=(1;1;0)$ và $ \overrightarrow c=(1;1;1)$.
+	\choiceTF
+	{$\left| {\overrightarrow a } \right| = 2$}
+	{\True $\left| {\overrightarrow c } \right| = \sqrt 3 $}
+	{$\cos\left(\vec{a},\vec{c} \right)=\dfrac{2}{\sqrt{5}}$}
+	{ $\overrightarrow b \perp \overrightarrow c$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\left| \overrightarrow {a} \right| = \sqrt{(-1)^2+1^2}=\sqrt{2}$.
+			\item $\left|\overrightarrow {c} \right| = \sqrt{1^2+1^2+1^2}=\sqrt{3}$
+			\item $\cos\left(\vec{a},\vec{c} \right)=\dfrac{\vec{a}\cdot \vec{c}}{|\vec{a}|.|\vec{c}|}=0$
+			\item $\vec{b} \cdot \vec{c}=2$, suy ra $\vec{b}$ không vuông $\vec{c}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+	% ID: T12C2B8-P063-DS
+	% Mức: VDC
+	Một kho chứa hàng có dạng hình lăng trụ đứng $OAFPE.CBGQH$ với $OAFE$ là hình chữ nhật, $EFP$ là tam giác cân tại $P$. Biết $OA=4\ \mathrm{m}$, $AB=6\ \mathrm{m}$, $HC=5\ \mathrm{m}$; độ dốc của mái nhà, tức là số đo góc nhị diện $[Q,FG,H]$ bằng $45^\circ$. Người ta mô hình hóa nhà kho bằng cách chọn hệ trục tọa độ như hình vẽ dưới đây (đơn vị trên mỗi trục là $1\ \mathrm{m}$).
+	\begin{center}\includegraphics[width=7cm]{images/T12C2B8-pp-e71005a8.png}\end{center}
+	\choiceTF
+	{Tọa độ của điểm $G$ là $(6;4;5)$.}
+	{\True Người ta muốn lắp camera quan sát trong nhà kho tại trung điểm $M$ của đoạn thẳng $GQ$ và đầu thu dữ liệu tại vị trí $O$. Người ta thiết kế đường dây cáp nối từ $O$ đến camera, đi qua điểm $E$ và điểm $H$. Độ dài đoạn cáp nối tối thiểu bằng $11+\sqrt{10}\ \mathrm{m}$.}
+	{\True Chiều cao kho hàng, tức là khoảng cách từ nóc nhà (điểm cao nhất của nóc nhà) đến sàn nhà, bằng $7\ \mathrm{m}$.}
+	{\True Tọa độ của $\overrightarrow{PQ}$ là $(0;6;0)$.}
+	\loigiai{
+		Ta có $A(4;0;0)$, $C(0;6;0)$, $B(4;6;0)$, $E(0;0;5)$, $F(4;0;5)$, $H(0;6;5)$. Mái dốc $45^\circ$ nên $P,\ Q$ cao hơn $EF,\ HG$ một đoạn $\dfrac{4}{2}\tan 45^\circ=2\ \mathrm{m}$: $P(2;0;7)$, $Q(2;6;7)$.
+		\begin{itemchoice}
+			\item $G(4;6;5)$.
+			\item $M(3;6;6)$. Độ dài cáp là $OE+EH+HM=5+6+\sqrt{3^2+0^2+1^2}=11+\sqrt{10}\ \mathrm{m}$.
+			\item Nóc nhà có cao độ $7$ nên chiều cao kho hàng là $7\ \mathrm{m}$.
+			\item $\overrightarrow{PQ}=(2-2;6-0;7-7)=(0;6;0)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+	% ID: T12C2B8-P062-DS
+	% Mức: VD
+	Một ống dẫn nước $OAB$ được cố định vào một bức tường, đồng thời được đặt trong hệ tọa độ $Oxyz$ và có các kích thước như hình vẽ. Đoạn ống $OA$ nằm trên tia $Oy$ (vuông góc với tường), có chiều dài $OA=10\ \mathrm{dm}$. Đoạn ống $AB$ nối tiếp với $OA$, có chiều dài $AB=6\ \mathrm{dm}$. Ống $AB$ vuông góc với $OA$ và hướng xuống dưới, tạo với mặt phẳng nằm ngang $(Oxy)$ một góc $60^\circ$. Đầu $B$ của ống được giữ cố định bởi một thanh sắt nối với điểm $C$ trên tường. Biết điểm $C(4;0;5)$ (đơn vị trên các trục là dm).
+	\begin{center}\includegraphics[width=8cm]{images/T12C2B8-pp-0f8f3bb9.png}\end{center}
+	\choiceTF
+	{\True Hình chiếu vuông góc của điểm $B$ lên mặt phẳng $(Oyz)$ là điểm $H\left(0;10;-3\sqrt{3}\right)$.}
+	{\True Tọa độ của điểm $A$ là $(0;10;0)$.}
+	{Cao độ của điểm $B$ là $-3$.}
+	{Độ dài thanh sắt $BC$ là $14{,}1\ \mathrm{dm}$ (làm tròn kết quả đến hàng phần mười).}
+	\loigiai{
+		$AB\perp OA$ nên $B$ thuộc mặt phẳng $y=10$. Theo hình vẽ, $x_B=6\cos 60^\circ=3$, $z_B=-6\sin 60^\circ=-3\sqrt{3}$, vậy $B\left(3;10;-3\sqrt{3}\right)$.
+		\begin{itemchoice}
+			\item Hình chiếu của $B$ lên $(Oyz)$ là $H\left(0;10;-3\sqrt{3}\right)$.
+			\item $A$ thuộc tia $Oy$ và $OA=10$ nên $A(0;10;0)$.
+			\item Cao độ của $B$ là $-3\sqrt{3}$.
+			\item $BC=\sqrt{1^2+10^2+\left(5+3\sqrt{3}\right)^2}\approx 14{,}3\ \mathrm{dm}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+	% ID: T12C2B8-C061-DS
+	Cho hai véctơ $\vec{u}=(0;2;3)$ và $\vec{v}=(m-1;2m;3)$.
+	\choiceTF
+	{\True $\big|\vec{u}\big|=\sqrt{13}$}
+	{$\big|\vec{u}\big|=\big|\vec{v}\big| \Leftrightarrow m=-\dfrac{3}{5}$}
+	{\True $\vec{u}=\vec{v} \Leftrightarrow m=1$}
+	{$\vec{u}\perp\vec{v} \Leftrightarrow m=\dfrac{9}{4}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\big|\vec{u}\big|=\sqrt{0^2+2^2+3^2}=\sqrt{13}$
+			\item $\big|\vec{u}\big|=\big|\vec{v}\big|\Leftrightarrow \sqrt{13}=\sqrt{(m-1)^2+4m^2+9} \Leftrightarrow 5m^2-2m-3=0 \Leftrightarrow m=1$ hoặc $m=-\dfrac{3}{5}$.
+			\item khi $m=1$ thì $\vec{v}=(0;2;3)$. Suy ra $\vec{u}=\vec{v}$.
+			\item $\vec{u} \perp \vec{u} \Leftrightarrow 4m+9=0 \Leftrightarrow m=-\dfrac{9}{4}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 23 =====
+\begin{ex}
+	% ID: T12C2B8-P016-TLN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho hai điểm $A(1;2;3)$ và $B(2;1;1)$. Cho điểm $M(x_0;y_0;z_0)$ thuộc mặt phẳng $(Oyz)$ sao cho ba điểm $A,\ B,\ M$ thẳng hàng. Tính giá trị biểu thức $x_0+y_0+z_0$.
+	\shortans[oly]{8}
+	\loigiai{
+		Ta có $x_0=0$, $\overrightarrow{AB}=(1;-1;-2)$, $\overrightarrow{AM}=(-1;y_0-2;z_0-3)$. Ba điểm thẳng hàng khi $\overrightarrow{AM}=-\overrightarrow{AB}=(-1;1;2)$, suy ra $y_0=3$, $z_0=5$. Vậy tổng bằng $8$.
+	}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+	% ID: T12C2B8-P019-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho ba điểm $A(-2;3;1)$, $B(2;1;0)$, $C(-3;-1;1)$. Tìm điểm $D(a;b;c)$ sao cho $ABCD$ là hình thang có đáy $AD$ và $S_{ABCD}=3S_{\triangle ABC}$. Tính $a+b+c$.
+	\shortans[oly]{-10}
+	\loigiai{
+		$S_{ACD}=S_{ABCD}-S_{ABC}=2S_{ABC}$. Hai tam giác $ACD$ và $ABC$ có cùng chiều cao ứng với đáy $AD,\ BC$ nên $AD=2BC$, do đó $\overrightarrow{AD}=2\overrightarrow{BC}$.\\
+		$\overrightarrow{BC}=(-5;-2;1)$ nên $\overrightarrow{AD}=(-10;-4;2)$, suy ra $D(-12;-1;3)$. Vậy $a+b+c=-10$.
+	}
+\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+	% ID: T12C2B8-P068-TLN
+	% Mức: VD
+	Những căn lều gỗ trong Hình 1 được phác thảo dưới dạng một hình lăng trụ đứng tam giác $OAB.O'A'B'$ như trong Hình 2. Với hệ trục tọa độ $Oxyz$ thể hiện như Hình 2 (đơn vị đo lấy theo centimét), hai điểm $A'$ và $B'$ có tọa độ lần lượt là $(240;450;0)$ và $(120;450;300)$. Mỗi căn nhà gỗ có chiều dài là $a\ \mathrm{cm}$, chiều rộng là $b\ \mathrm{cm}$, mỗi cạnh bên của mặt tiền có độ dài là $c\ \mathrm{cm}$. Tính $a+b+c$ (làm tròn đến hàng đơn vị).
+	\begin{center}\includegraphics[width=11cm]{images/T12C2B8-pp-79e073ed.png}\end{center}
+	\shortans[oly]{1013}
+	\loigiai{
+		Từ $A'(240;450;0)$ suy ra chiều dài $a=OO'=450$, chiều rộng $b=O'A'=240$.\\
+		$\overrightarrow{A'B'}=(-120;0;300)$ nên $c=A'B'=\sqrt{120^2+300^2}=60\sqrt{29}\approx 323{,}1$.\\
+		Vậy $a+b+c\approx 1\,013$.
+	}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+	% ID: T12C2B8-P057-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho hai điểm $A(1;2;3)$, $B(7;10;6)$. Hai điểm $M,\ N$ thay đổi trên mặt phẳng $(Oxy)$ sao cho $MN=4$. Khi $AM+BN$ nhỏ nhất, tính tổng hoành độ của $M$ và tung độ của $N$.
+	\shortans[oly]{9}
+	\loigiai{
+		Gọi $H(1;2;0)$, $K(7;10;0)$ là hình chiếu của $A,\ B$ trên $(Oxy)$: $AH=3$, $BK=6$, $HK=10$.\\
+		$AM+BN=\sqrt{9+HM^2}+\sqrt{36+NK^2}\ge\sqrt{(3+6)^2+(HM+NK)^2}\ge\sqrt{81+(HK-MN)^2}=\sqrt{117}$.\\
+		Dấu bằng xảy ra khi $H,\ M,\ N,\ K$ thẳng hàng theo thứ tự và $\dfrac{HM}{3}=\dfrac{NK}{6}$ với $HM+NK=6$, tức $HM=2$, $NK=4$.\\
+		$\overrightarrow{HK}=(6;8;0)$ nên $M\left(\dfrac{11}{5};\dfrac{18}{5};0\right)$, $N\left(\dfrac{23}{5};\dfrac{34}{5};0\right)$. Tổng cần tìm là $\dfrac{11}{5}+\dfrac{34}{5}=9$.
+	}
+\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+	% ID: T12C2B8-P018-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho tam giác $ABC$ có $A(1;2;-1)$, $B(2;-1;3)$, $C(-4;7;5)$. Gọi $D(a;b;c)$ là chân đường phân giác trong góc $B$ của tam giác $ABC$. Tính $a+b+c$.
+	\shortans[oly]{4}
+	\loigiai{
+		Ta có $BA=\sqrt{26}$, $BC=\sqrt{104}=2\sqrt{26}$ nên $\dfrac{DA}{DC}=\dfrac{BA}{BC}=\dfrac{1}{2}$, suy ra $\overrightarrow{DC}=-2\overrightarrow{DA}$.\\
+		$\overrightarrow{OD}=\dfrac{1}{3}\left(2\overrightarrow{OA}+\overrightarrow{OC}\right)=\left(-\dfrac{2}{3};\dfrac{11}{3};1\right)$. Vậy $a+b+c=4$.
+	}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+	% ID: T12C2B8-P069-TLN
+	% Mức: VD
+	Một chiếc đèn được treo cách trần nhà $0{,}5\ \mathrm{m}$, cách hai bức tường lần lượt là $1{,}2\ \mathrm{m}$ và $1{,}6\ \mathrm{m}$. Hai bức tường vuông góc với nhau và cùng vuông góc với trần nhà như hình vẽ. Người ta di chuyển chiếc đèn đó đến vị trí mới cách trần nhà là $0{,}3\ \mathrm{m}$ và cách đều hai bức tường là $\sqrt{2}\ \mathrm{m}$. Vị trí mới của bóng đèn cách vị trí ban đầu là bao nhiêu mét (làm tròn kết quả đến hàng phần trăm)?
+	\begin{center}\includegraphics[width=5cm]{images/T12C2B8-pp-d42a08b9.png}\end{center}
+	\shortans[oly]{0{,}35}
+	\loigiai{
+		Chọn hệ tọa độ có gốc tại góc trần nhà, hai trục $Ox,\ Oy$ vuông góc với hai bức tường, trục $Oz$ hướng xuống. Vị trí ban đầu là $(1{,}2;1{,}6;0{,}5)$, vị trí mới là $\left(\sqrt{2};\sqrt{2};0{,}3\right)$.\\
+		Khoảng cách bằng $\sqrt{\left(\sqrt{2}-1{,}2\right)^2+\left(\sqrt{2}-1{,}6\right)^2+0{,}2^2}\approx 0{,}35\ \mathrm{m}$.
+	}
+\end{ex}

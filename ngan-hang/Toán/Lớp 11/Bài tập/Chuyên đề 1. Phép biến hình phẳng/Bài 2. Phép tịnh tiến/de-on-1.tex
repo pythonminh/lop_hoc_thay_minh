@@ -1,0 +1,459 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chuyên đề 1. Phép biến hình phẳng
+% Bài: Bài 2. Phép tịnh tiến
+% Số câu: 24
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T11CD1B2-D1-11-TN
+	% Mức: TH
+	Trong mặt phẳng $Oxy$, cho hai đường thẳng song song $d$ và $d'$ lần lượt có phương trình là $3x-2y=0$ và $3x-2y+1=0$. Phép tịnh tiến theo vectơ nào sau đây biến đường thẳng $d$ thành $d'$?
+	\choice
+	{$\overrightarrow{v}=(1;-2)$}
+	{$\overrightarrow{v}=(-1;-2)$}
+	{\True $\overrightarrow{v}=(-1;-1)$}
+	{$\overrightarrow{v}=(1;-1)$}
+	\loigiai{
+		Gọi $\overrightarrow{v}=(a;b)$ là vectơ tịnh tiến biến $d$ thành $d'$. Khi đó $M(x;y)\in d$ biến thành điểm $M'(x';y')\in d'$
+
+		Áp dụng công thức $\heva{&x'=x+a\\&y'=y+b}\Rightarrow\heva{&x=x'-a\\&y=y'-b}$
+
+		Thay vào phương trình $d$ ta có $3(x'-a)-2(y'-b)=0\Leftrightarrow3x'-2y'-3a+2b=0$
+
+		Để biến $d$ thành $d'$ thì $-3a+2b=1$
+
+		Chọn $a=-1;b=-1$ hay $\overrightarrow{v}=(-1;-1)$ thỏa mãn.
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T11CD1B2-D2-07-TN
+	% Mức: NB
+	Trong mặt phẳng $Oxy$, cho phép tịnh tiến theo $\overrightarrow{v}(1;1)$, phép tịnh tiến theo vectơ $\overrightarrow{v}$ biến đường thẳng $\Delta$: $x-1=0$ thành đường thẳng $\Delta'$. Khi đó phương trình đường thẳng $\Delta'$ là
+	\choice
+	{$\Delta':x-1=0$}
+	{\True $\Delta':x-2=0$}
+	{$\Delta':x-y-2=0$}
+	{$\Delta':y-2=0$}
+	\loigiai{
+		$\Delta'$ song song hoặc trùng với $\Delta$ nên có dạng $x+c=0$.
+
+		Điểm $(1;0)\in\Delta$ có ảnh $(2;1)$ nên $\Delta'$: $x-2=0$.
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T11CD1B2-D1-12-TN
+	% Mức: VD
+	Trong mặt phẳng tọa độ $Oxy$, phương trình đường tròn $(C')$ là ảnh của đường tròn $(C):x^{2}+y^{2}-2x+4y-1=0$ qua $T_{\overrightarrow{v}}$ với $\overrightarrow{v}=(1;2)$ là:
+	\choice
+	{$(x+2)^{2}+y^{2}=\sqrt{6}$}
+	{\True $(x-2)^{2}+y^{2}=6$}
+	{$x^{2}+y^{2}-2x-5=0$}
+	{$2x^{2}+2y^{2}-8x+4=0$}
+	\loigiai{
+		Cách 1: Theo tính chất của phép tịnh tiến biến đường tròn thành đường tròn có cùng bán kính.
+
+		Ta có đường tròn $(C)$ có tâm $I(1;-2)$, bán kính $R=\sqrt{6}$
+
+		Với phép tịnh tiến theo $\overrightarrow{v}=(1;2)$ thì ta có $\heva{&x'=x+1\\&y'=y+2}$
+
+		Suy ra $T_{\overrightarrow{v}}(I)=I'(2;0)$
+
+		Vậy đường tròn $(C')$ có tâm $I'(2;0)$, bán kính $R'=R=\sqrt{6}$ có phương trình $(x-2)^{2}+y^{2}=6$.
+
+		Cách 2: Sử dụng quỹ tích.
+
+		Gọi $M(x;y)\in(C)\Rightarrow T_{\overrightarrow{v}}(M)=M'(x';y')\Rightarrow\heva{&x'=x+1\\&y'=y+2}\Leftrightarrow\heva{&x=x'-1\\&y=y'-2}$
+
+		Thay $x$, $y$ vào phương trình đường tròn $(C)$, ta có:
+
+		$(x'-1)^{2}+(y'-2)^{2}-2(x'-1)+4(y'-2)-1=0\Leftrightarrow(x')^{2}+(y')^{2}-4x'-2=0$
+
+		Vậy $(C'):(x-2)^{2}+y^{2}=6$
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T11CD1B2-D1-08-TN
+	% Mức: NB
+	Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $M(0;2),N(-2;1)$ và vectơ $\overrightarrow{v}(1;2)$. Phép tịnh tiến theo vectơ $\overrightarrow{v}$ biến $M$, $N$ thành hai điểm $M'$, $N'$ tương ứng. Tính độ dài $M'N'$.
+	\choice
+	{\True $M'N'=\sqrt{5}$}
+	{$M'N'=\sqrt{7}$}
+	{$M'N'=1$}
+	{$M'N'=3$}
+	\loigiai{
+		Ta có $\heva{&T_{\overrightarrow{v}}(M)=M'\\&T_{\overrightarrow{v}}\ (N)=N'}\Rightarrow MN=M'N'=\sqrt{(-2-0)^{2}+(1-2)^{2}}=\sqrt{5}$
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T11CD1B2-D1-05-TN
+	% Mức: NB
+	Trong mặt phẳng tọa độ $Oxy$, cho điểm $A(3;-3)$. Ảnh của điểm $A$ qua phép tịnh tiến theo vectơ $\overrightarrow{v}=(-1;3)$ là:
+	\choice
+	{$A'(2;-6)$}
+	{\True $A'(2;0)$}
+	{$A'(4;0)$}
+	{$A'(-2;0)$}
+	\loigiai{
+		Ta có $T_{\overrightarrow{v}}(A)=A'\left(x_{A};y_{A}\right)\Leftrightarrow\overrightarrow{AA'}=\overrightarrow{v}\Leftrightarrow\heva{&x_{A'}=x_{A}+x_{\overrightarrow{v}}\\&y_{A'}=y_{A}+y_{\overrightarrow{v}}}\Rightarrow\heva{&x_{A'}=3-1=2\\&y_{A'}=-3+3=0}\Rightarrow A'(2;0)$.
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T11CD1B2-D2-06-TN
+	% Mức: NB
+	Trong mặt phẳng $Oxy$, cho điểm $A(2;5)$. Hỏi $A$ là ảnh của điểm nào trong các điểm sau qua phép tịnh tiến theo vectơ $\overrightarrow{v}(1;2)$?
+	\choice
+	{$(3;1)$}
+	{$(1;6)$}
+	{$(4;7)$}
+	{\True $(1;3)$}
+	\loigiai{
+		Gọi $B$ là điểm có ảnh là $A$: $\overrightarrow{BA}=\overrightarrow v$ nên $B(2-1;5-2)=(1;3)$.
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T11CD1B2-D1-10-TN
+	% Mức: VD
+	Trong mặt phẳng tọa độ $Oxy$, tìm phương trình đường thẳng $\Delta'$ là ảnh của đường thẳng $\Delta:x+2y-1=0$ qua phép tịnh tiến theo vectơ $\overrightarrow{v}(1;-1)$
+	\choice
+	{\True $\Delta':x+2y=0$}
+	{$\Delta':x+2y-3=0$}
+	{$\Delta':x+2y+1=0$}
+	{$\Delta':x+2y+2=0$}
+	\loigiai{
+		Cách 1:
+
+		Chọn $A(1;0)\in\Delta\Rightarrow T_{\overrightarrow{v}}(A)=A'(2;-1)\in\Delta'$
+
+		Chọn $B(-1;1)\in\Delta\Rightarrow T_{\overrightarrow{v}}(B)=B'(0;0)\in\Delta'$
+
+		Đường thẳng $\Delta'$ chính là đường thẳng $A'B'$.
+
+		Đường thẳng $\Delta'$ qua $A'(2;1)$ và có một vec tơ pháp tuyến $\overrightarrow{n}=(1;2)$ có phương trình là $\Delta':1(x-2)+2(y+1)=0\Leftrightarrow x+2y=0$.
+
+		Cách 2:
+
+		Vì $T_{\overrightarrow{v}}(\Delta)=\Delta'$ nên $\Delta',\Delta$ là hai đường thẳng cùng phương. Do đó $\Delta'$ có dạng $x+2y+m=0$.
+
+		Chọn $A(1;0)\in\Delta\Rightarrow T_{\overrightarrow{v}}(A)=A'(2;-1)\in\Delta'\Rightarrow m=0$
+
+		Vậy phương trình đường thẳng $\Delta':x+2y=0$
+
+		Cách 3:
+
+		Sử dụng quỹ tích
+
+		Lấy $M\left(x_{M};y_{M}\right)\in\Delta\Leftrightarrow x_{M}+2y_{M}-1=0\ (1)$
+
+		Ta có $T_{\overrightarrow{v}}(M)=M'(x';y')\in\Delta'\Leftrightarrow\heva{&x'=x_{M}+1\\&y'=y_{M}-1}\Leftrightarrow\heva{&x_{M}=x'-1\\&y_{M}=y'+1}$
+
+		Thay vào (1) ta được $(x'-1)+2(y'-1)-1=0\Leftrightarrow x'+2y'=0$
+
+		Vậy $\Delta':x+2y=0$
+
+		Nhận xét: Sử dụng cách 3 có tính tư duy cao hơn, nhanh hơn và áp dụng cho nhiều loại hình khác nhau.
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T11CD1B2-D1-14-TN
+	% Mức: TH
+	Cho hình vuông $ABCD$ trong đó $A(-1;1),C(3;5)$. Phương trình ảnh của đường tròn nội tiếp hình vuông $ABCD$ qua phép tịnh tiến theo vectơ $\overrightarrow{v}=\dfrac{1}{2}\overrightarrow{AC}$ là:
+	\choice
+	{\True $(x-3)^{2}+(y-5)^{2}=4$}
+	{$(x+1)^{2}+(y-1)^{2}=16$}
+	{$(x-2)^{2}+(y-1)^{2}=8$}
+	{$(x-3)^{2}+(y-5)^{2}=16$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.35\textwidth]{images/t11-p1-image4.png}\end{center}
+		Bán kính của đường tròn $(C)$ là $R=2$
+
+		Ta có $\overrightarrow{v}=\dfrac{1}{2}\overrightarrow{AC}=(2;2)$
+
+		Tâm I của đường tròn là trung điểm của đoạn $AC$ nên $I(1;3)$
+
+		Xét $T_{\overrightarrow{v}}(I)=I'(x';y')$. Ta có $\heva{&x'=1+2=3\\&y'=3+2=5}\Rightarrow I'(3;5)$
+
+		Qua phép tịnh tiến theo vectơ $\overrightarrow{v}$ ảnh của $(C)$ là đường tròn $(C')$ có tâm $I'$ và bán kính $R=2$.
+
+		Vậy ảnh của đường tròn $(C)$ có phương trình là: $(C'):(x-3)^{2}+(y-5)^{2}=4$.
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T11CD1B2-D2-13-TN
+	% Mức: TH
+	Cho đường thẳng $a$ cắt hai đường thẳng song song $b$ và $b'$. Có bao nhiêu phép tịnh tiến biến đường thẳng $a$ thành chính nó và biến đường thẳng $b$ thành $b'$?
+	\choice
+	{\True 1}
+	{0}
+	{2}
+	{4}
+	\loigiai{
+		Gọi $A=a\cap b$, $B=a\cap b'$. Phép tịnh tiến biến $a$ thành chính nó, $b$ thành $b'$ phải biến $A$ thành $B$, tức là theo vectơ $\overrightarrow{AB}$.
+
+		Vậy có đúng 1 phép tịnh tiến.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T11CD1B2-D2-01-TN
+	% Mức: NB
+	Cho phép tịnh tiến $T_{\overrightarrow{u}}$ biến điểm $M$ thành $M_{1}$ và phép tịnh tiến $T_{\overrightarrow{v}}$ biến $M_{1}$ thành $M_{2}$. Chọn khẳng định đúng trong các khẳng định sau
+	\choice
+	{Một phép đối xứng trục biến $M$ thành $M_{2}$}
+	{Không thể khẳng định được có hay không một phép dời hình biến $M$ thành $M_{2}$}
+	{\True Phép tịnh tiến $T_{\overrightarrow{u}+\overrightarrow{v}}$ biến $M$ thành $M_{2}$}
+	{Phép tịnh tiến $T_{\overrightarrow{u}+\overrightarrow{v}}$ biến $M_{1}$ thành $M_{2}$}
+	\loigiai{
+		$\overrightarrow{MM_1}=\overrightarrow u$, $\overrightarrow{M_1M_2}=\overrightarrow v$ nên $\overrightarrow{MM_2}=\overrightarrow u+\overrightarrow v$.
+
+		Vậy phép tịnh tiến $T_{\overrightarrow u+\overrightarrow v}$ biến $M$ thành $M_2$.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T11CD1B2-D2-14-TN
+	% Mức: NB
+	Phép tịnh tiến theo $\overrightarrow{u}(1;3)$ biến đường thẳng $d$: $2x+y+1=0$ thành đường thẳng $d'$ có phương trình
+	\choice
+	{$2x+y-1=0$}
+	{$2x+y+1=0$}
+	{\True $2x+y-4=0$}
+	{$-2x+y-2=0$}
+	\loigiai{
+		Ảnh của $d$ có phương trình $2(x-1)+(y-3)+1=0\Leftrightarrow2x+y-4=0$.
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T11CD1B2-D2-09-TN
+	% Mức: NB
+	Trong mặt phẳng $Oxy$, cho các điểm $A(1;2)$, $B(8;5)$ và điểm $C(4;1)$. Điểm $D$ là ảnh của điểm $C$ qua phép tịnh tiến theo vectơ $\overrightarrow{v}=\overrightarrow{AB}$ có tọa độ là
+	\choice
+	{\True $D(11;4)$}
+	{$D(-3;-2)$}
+	{$D(-11;-4)$}
+	{$D(3;-2)$}
+	\loigiai{
+		$\overrightarrow{AB}=(7;3)$ nên $D(4+7;1+3)=(11;4)$.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+% Mức: VD
+Một cánh cửa trượt hình chữ nhật chuyển động tịnh tiến sang phải $80$ cm rồi trượt ngược sang trái $30$ cm.
+\choiceTF
+{\True Kích thước cánh cửa không đổi khi trượt.}
+{\True Kết quả của hai lần trượt là một phép tịnh tiến.}
+{Sau hai lần trượt, mỗi điểm của cánh cửa cách vị trí ban đầu $110$ cm.}
+{\True Mép trên của cánh cửa luôn nằm trên một đường thẳng cố định.}
+\loigiai{
+\begin{itemchoice}
+\item Phép tịnh tiến bảo toàn khoảng cách.
+\item Thực hiện liên tiếp hai phép tịnh tiến được một phép tịnh tiến.
+\item Hai lần trượt ngược hướng nên mỗi điểm cách vị trí ban đầu $80-30=50$ (cm).
+\item Hướng trượt cùng phương với mép trên nên đường thẳng chứa mép trên biến thành chính nó.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+% Mức: TH
+Trong mặt phẳng toạ độ $Oxy$, cho $\overrightarrow v=(1;3)$, đường thẳng $d$: $x-2y+3=0$ và đường tròn $(C)$: $x^2+y^2=4$.
+\choiceTF
+{\True Ảnh $d'$ của $d$ qua $T_{\overrightarrow v}$ song song với $d$.}
+{\True Phương trình của $d'$ là $x-2y+8=0$.}
+{\True Ảnh $(C')$ của $(C)$ có tâm $I'(1;3)$.}
+{Đường tròn $(C')$ có bán kính bằng $4$.}
+\loigiai{
+\begin{itemchoice}
+\item $\overrightarrow v$ không cùng phương với vectơ chỉ phương $(2;1)$ của $d$ nên $d'\parallel d$.
+\item $(x'-1)-2(y'-3)+3=0$ nên $x'-2y'+8=0$.
+\item Tâm $O(0;0)$ biến thành $(1;3)$.
+\item Phép tịnh tiến giữ nguyên bán kính $R=2$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+% Mức: NB
+Trong mặt phẳng toạ độ $Oxy$, cho $\overrightarrow v=(2;-1)$ và $A(3;4)$, $B(0;1)$.
+\choiceTF
+{\True Ảnh của $A$ qua $T_{\overrightarrow v}$ là $A'(5;3)$.}
+{Ảnh của $B$ qua $T_{\overrightarrow v}$ là $B'(2;2)$.}
+{\True $A'B'=AB$ với $A'$, $B'$ là ảnh của $A$, $B$.}
+{\True Điểm có ảnh qua $T_{\overrightarrow v}$ là $A$ có toạ độ $(1;5)$.}
+\loigiai{
+\begin{itemchoice}
+\item $3+2=5$, $4-1=3$.
+\item $B'(0+2;1-1)=(2;0)$.
+\item Phép tịnh tiến bảo toàn khoảng cách.
+\item $x+2=3$, $y-1=4$ nên $x=1$, $y=5$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+% Mức: TH
+Cho hình bình hành $ABCD$ tâm $O$.
+\choiceTF
+{\True Phép tịnh tiến theo $\overrightarrow{AB}$ biến $D$ thành $C$.}
+{Phép tịnh tiến theo $\overrightarrow{AD}$ biến $C$ thành $B$.}
+{\True Phép tịnh tiến theo $\overrightarrow{AO}$ biến $O$ thành $C$.}
+{\True Phép tịnh tiến theo $\overrightarrow{AB}$ biến đoạn thẳng $AD$ thành đoạn thẳng $BC$.}
+\loigiai{
+\begin{itemchoice}
+\item $\overrightarrow{DC}=\overrightarrow{AB}$.
+\item $\overrightarrow{AD}=\overrightarrow{BC}$ nên $B$ biến thành $C$, còn $C$ không biến thành $B$.
+\item $\overrightarrow{OC}=\overrightarrow{AO}$.
+\item $A$ biến thành $B$, $D$ biến thành $C$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+% Mức: VDC
+Hai thành phố $A$ và $B$ nằm hai phía của một con sông có hai bờ song song, sông rộng $1$ km. $A$ cách bờ sông gần nó $2$ km, $B$ cách bờ sông gần nó $4$ km, khoảng cách giữa hai hình chiếu của $A$ và $B$ trên một bờ sông là $8$ km. Người ta xây cầu $MN$ vuông góc với bờ sông. Tính độ dài ngắn nhất (km) của đường đi $A\to M\to N\to B$.
+\shortans{11}
+\loigiai{
+Tịnh tiến $A$ theo $\overrightarrow{MN}$ (dài $1$ km, vuông góc với bờ) được $A'$. $AM+NB=A'N+NB\ge A'B$. $A'B=\sqrt{8^2+(2+4)^2}=10$ (km). Đường đi ngắn nhất dài $10+1=11$ (km).
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+% Mức: TH
+Phép tịnh tiến theo $\overrightarrow v=(a;b)$ biến $M(2;-1)$ thành $M'(7;3)$. Tính $a+b$.
+\shortans{9}
+\loigiai{
+$a=7-2=5$, $b=3-(-1)=4$ nên $a+b=9$.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+% Mức: TH
+Cho tam giác $ABC$ có chu vi $15$. Gọi $A'B'C'$ là ảnh của tam giác $ABC$ qua phép tịnh tiến theo $\overrightarrow{BC}$. Tính chu vi tam giác $A'B'C'$.
+\shortans{15}
+\loigiai{
+Tam giác $A'B'C'$ bằng tam giác $ABC$ nên có chu vi $15$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+% Mức: NB
+Phép tịnh tiến theo $\overrightarrow v=(4;-3)$ biến điểm $A(1;8)$ thành điểm $A'$. Tính tung độ của $A'$.
+\shortans{5}
+\loigiai{
+$8-3=5$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+% Mức: TH
+Phép tịnh tiến theo $\overrightarrow v=(2;1)$ biến đường thẳng $3x+y-4=0$ thành đường thẳng $3x+y+c=0$. Tìm $c$.
+\shortans{-11}
+\loigiai{
+$3(x'-2)+(y'-1)-4=0$ nên $3x'+y'-11=0$, $c=-11$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+% Mức: VD
+Phép tịnh tiến theo $\overrightarrow v=(-1;2)$ biến đường tròn $x^2+y^2-6x+2y-6=0$ thành đường tròn tâm $I(a;b)$ bán kính $R$. Tính $a+b+R$.
+\shortans{7}
+\loigiai{
+Đường tròn đã cho có tâm $(3;-1)$, bán kính $\sqrt{9+1+6}=4$. Tâm mới là $(2;1)$. $a+b+R=2+1+4=7$.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+	% ID: T11CD1B2-D1-01-TL
+	% Mức: VD
+	Trong mặt phẳng tọa độ $Oxy$, cho $\overrightarrow{v}=(1;-3)$ và đường thẳng $d$ có phương trình $2x-3y+5=0$. Viết phương trình đường thẳng $d'$ là ảnh của $d$ qua phép tịnh tiến $T_{\overrightarrow{v}}$.
+	\loigiai{
+		Cách 1: Sử dụng biểu thức tọa độ của phép tịnh tiến.
+
+		Lấy điểm $M(x;y)$ tùy ý thuộc $d$, ta có: $2x-3y+5=0\ (*)$
+
+		Gọi $M'(x';y')=T_{\overrightarrow{v}}(M)\Rightarrow\heva{&x'=x+1\\&y'=y-3}\Leftrightarrow\heva{&x=x'-1\\&y=y'+3}$
+
+		Thay vào (*) ta được phương trình: $2(x'-1)-3(y'+3)+5=0\Leftrightarrow2x'-3y'-6=0$
+
+		Vậy ảnh của $d$ là đường thẳng $d':2x-3y-6=0$.
+
+		Cách 2: Sử dụng tính chất của phép tịnh tiến
+
+		Do $d'=T_{\overrightarrow{v}}(d)$ nên $d'$ song song hoặc trùng với $d$, vì vậy phương trình đường thẳng $d'$ có dạng $2x-3y+c=0\ (**)$
+
+		Lấy điểm $M(-1;1)\in d$. Khi đó $M'=T_{\overrightarrow{v}}(M)=(-1+1;1-3)=(0;-2)$
+
+		Do $M'\in d'$ nên $2\cdot0-3\cdot(-2)+c=0\Leftrightarrow c=-6$
+
+		Vậy ảnh của $d$ là đường thẳng $d':2x-3y-6=0$
+
+		Cách 3: Để viết phương trình $d'$ ta lấy hai điểm phân biệt $M$, $N$ thuộc $d$, tìm tọa độ các ảnh $M'$, $N'$ tương ứng của chúng qua $T_{\overrightarrow{v}}$.
+
+		Khi đó $d'$ đi qua hai điểm $M'$ và $N'$.
+	}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+	% ID: T11CD1B2-D1-04-TL
+	% Mức: VD
+	Trong mặt phẳng tọa độ $Oxy$, cho hai đường thẳng $d:2x-3y+3=0$ và $d':2x-3y-5=0$. Tìm tọa độ $\overrightarrow{v}$ có phương vuông góc với $d$ để $T_{\overrightarrow{v}}(d)=d'$.
+	\loigiai{
+		Đặt $\overrightarrow{v}=(a;b)$, lấy điểm $M(0;1)\in d$.
+
+		Giả sử $M'(x';y')=T_{\overrightarrow{v}}(M)$.
+
+		Ta có $\heva{&x'=a\\&y'=1+b}$ thay vào $d'$ ta được phương trình $2a-3b=8$.
+
+		Vectơ pháp tuyến của đường thẳng $d$ là $\overrightarrow{n}=(2;-3)$
+
+		Suy ra vectơ chỉ phương của $d$ là $\overrightarrow{u}=(3;2)$
+
+		Do $\overrightarrow{v}\perp\overrightarrow{u}$ nên $\overrightarrow{v}\cdot\overrightarrow{u}=0\Rightarrow3a+2b=0$
+
+		Ta có hệ phương trình $\heva{&2a-3b=8\\&3a+2b=0}\Leftrightarrow\heva{&a=\dfrac{16}{13}\\&b=-\dfrac{24}{13}}$
+
+		Vậy $\overrightarrow{v}=\left(\dfrac{16}{13};-\dfrac{24}{13}\right)$
+	}
+\end{bt}

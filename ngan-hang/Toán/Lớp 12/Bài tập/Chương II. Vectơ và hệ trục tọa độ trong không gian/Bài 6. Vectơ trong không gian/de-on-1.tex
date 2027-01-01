@@ -1,0 +1,570 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương II. Vectơ và hệ trục tọa độ trong không gian
+% Bài: Bài 6. Vectơ trong không gian
+% Số câu: 28
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T12C2B6-C014-TN
+	% Mức: TH
+	% ID6: [1H3B1-3]
+	\immini{Cho hình lăng trụ $ABC.A'B'C'$. Gọi $G'$ là trọng tâm của tam giác $A'B'C'$. Đặt $\vec{a}=\vec{AA'}, \vec{b}=\vec{AB}, \vec{c}=\vec{AC}$. Véc-tơ $\vec{AG'}$ bằng
+	\choice
+	{$\dfrac{1}{3}\left(\vec{a}+3\vec{b}+\vec{c}\right)$}
+	{\True $\dfrac{1}{3}\left(3\vec{a}+\vec{b}+\vec{c}\right)$}
+	{$\dfrac{1}{3}\left(\vec{a}+\vec{b}+3\vec{c}\right)$}
+	{$\dfrac{1}{3}\left(\vec{a}+\vec{b}+\vec{c}\right)$}}{
+	\includegraphics{images/T12C2B6-9b7270e344.png}}
+	\loigiai{
+		\immini{
+			Gọi $I$ là trung điểm của $B'C'$. \\
+			Vì $G'$ là trọng tâm của tam giác $A'B'C' \Rightarrow \vec{A'G'}=\dfrac{2}{3}\vec{A'I}$. \\
+			$\begin{aligned}
+				\text{Ta có } \vec{AG'}&=\vec{AA'}+\vec{A'G'}=\vec{AA'}+\dfrac{2}{3}\vec{A'I}\\
+				&=\vec{AA'}+\dfrac{1}{3}\left(\vec{A'B'}+\vec{A'C'}\right)\\
+				&=\vec{AA'}+\dfrac{1}{3}\left(\vec{AB}+\vec{AC}\right)\\
+				&=\dfrac{1}{3}\left(3\vec{AA'}+\vec{AB}+\vec{AC}\right)=\dfrac{1}{3}\left(3\vec{a}+\vec{b}+\vec{c}\right).
+			\end{aligned}$}
+		{\includegraphics{images/T12C2B6-b25df5f9ca.png}}}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T12C2B6-C033-TN
+	\immini{Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Tính $\vec{A B'} \cdot \vec{B D} $.
+	\choice
+		{$\dfrac{a^2}{2}$}
+		{\True $-a^2$}
+		{$a^2$}
+		{$-\dfrac{a^2}{2}$}
+	}{
+\includegraphics{images/T12C2B6-dfa9fd0618.png}}
+	\loigiai{
+		Ta có $ABCD.A'B'C'D$ là hình lập phương nên $\left\{\begin{aligned}&AA'\perp AB\\ &AB\perp BC\\ &\vec{AD}=\vec{BC}\\
+			&\vec{AB'}=\vec{AA'}+\vec{AB}\\ &\vec{BD}=\vec{BA}+\vec{BC}.\end{aligned}\right.$\\
+		Khi đó $\begin{aligned}[t]
+			\vec{A B'} \cdot \vec{B D}&\ =\left(\vec{AA'}+\vec{AB}\right)\cdot \left(\vec{BA}+\vec{BC}\right)\\
+			&\ =\vec{AA'}\cdot \vec{BA} +\vec{AA'}\cdot\vec{BC}+\vec{AB}\cdot\vec{BA}+\vec{AB}\cdot \vec{BC}.\\
+			&\ = 0 + 0 - AB^2 + 0 =-a^2.
+		\end{aligned}$
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T12C2B6-C011-TN
+	% Mức: TH
+	% ID6: [2H2H1-4]
+	\immini{
+		Trong điện trường đều, lực tĩnh điện $\vec{F}$ (đơn vị: N) tác dụng lên điện tích điểm có điện tích $q$ (đơn vị: C) được tính theo công thức $\vec{F}=q \cdot \vec{E}$, trong đó $\vec{E}$ là cường độ điện trường (đơn vị: N/C). Tính độ lớn của lực tĩnh điện tác dụng lên điện tích điểm khi $q=10^{-9}$ C và độ lớn điện trường $E=10^5$ N/C.
+		\choice
+		{$10^{-3}$ N}
+		{$10^{4}$ N}
+		{$10^{-14}$ N}
+		{\True $10^{-4}$ N}
+
+	}{
+	\includegraphics{images/T12C2B6-bac3c0d304.png}
+	}
+	\loigiai{
+		Từ công thức $\vec{F}=q \cdot \vec{E}$ suy ra $\begin{aligned}[t]
+			|\vec{F}|	&=q|\vec{E}| \\
+			&=10^{-9} \cdot 10^5\\
+			&=10^{-4} \text{ N}.
+		\end{aligned}$\\
+		Vậy độ lớn của lực tĩnh điện tác dụng lên điện tích điểm là $10^{-4}$ N.
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T12C2B6-P011-TN
+	% Mức: VD
+	Cho ba vectơ $\vec{a},\vec{b},\vec{c}$ không đồng phẳng. Xét các vectơ $\vec{x}=2\vec{a}+\vec{b}$, $\vec{y}=\vec{a}-\vec{b}-\vec{c}$ và $\vec{z}=-3\vec{b}-2\vec{c}$. Khẳng định nào dưới đây là đúng?
+	\choice
+	{\True $\vec{x},\vec{y},\vec{z}$ đồng phẳng}
+	{$\vec{x},\vec{a}$ cùng phương}
+	{$\vec{x},\vec{b}$ cùng phương}
+	{$\vec{x},\vec{y},\vec{z}$ đôi một cùng phương}
+	\loigiai{
+		Ta có $2\vec{y}-\vec{x}=2\vec{a}-2\vec{b}-2\vec{c}-2\vec{a}-\vec{b}=-3\vec{b}-2\vec{c}=\vec{z}$ nên $\vec{x},\vec{y},\vec{z}$ đồng phẳng.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T12C2B6-C034-TN
+	\immini{Cho hình chóp tứ giác đều $S . A B C D$ có độ dài tất cả các cạnh bằng $a$. Tính $\vec{A S} \cdot \vec{B C}$.
+	\choice
+		{$-\dfrac{a^2}{4}$}
+		{\True $\dfrac{a^2}{2}$}
+		{$-\dfrac{a^2}{2}$}
+		{$\dfrac{a^2}{4}$}
+	}{
+		\includegraphics{images/T12C2B6-b363ad9dad.png}	}
+	\loigiai{
+		Tam giác $S A D$ có ba cạnh bằng nhau nên là tam giác đều, suy ra $\widehat{S A D}=60^{\circ}$.\\
+		Tứ giác $A B C D$ là hình vuông nên $\vec{A D}=\vec{B C}$, suy ra $(\vec{A S}, \vec{B C})=(\vec{A S}, \vec{A D})=\widehat{S A D}=60^{\circ}$.\\
+		Do đó $\vec{A S} \cdot \vec{B C}=|\vec{A S}| \cdot|\vec{B C}| \cdot \cos 60^{\circ}=a \cdot a \cdot \dfrac{1}{2}=\dfrac{a^2}{2}$.
+		}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T12C2B6-C010-TN
+	% Mức: TH
+	% ID6: [1H3B1-3]
+	\immini{Hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tính độ dài véctơ $\vec{x}=\vec{AA'}+\vec{AC'}$ theo~$a$.
+		\choice
+		{$a\sqrt{2}$}
+		{$\left(1+\sqrt{3}\right)a$}
+		{\True $a\sqrt{6}$}
+		{$\dfrac{a\sqrt{6}}{2}$}}{
+		\includegraphics{images/T12C2B6-cd3958c924.png}}
+	\loigiai{
+		\immini{
+			Gọi $O'$ là tâm $A'B'C'D'\Rightarrow A'O'=\dfrac{a\sqrt{2}}{2}$.\\
+			Ta có $\vec{AA'}+\vec{AC'}=2\vec{AO'}\Rightarrow \vert \vec{x} \vert =2\left| \vec{AO'} \right| =2AO'$.\\
+			$\triangle AA'O'$ vuông tại $A'\Rightarrow AO'=\sqrt{AA'^2+A'O'^2}=\dfrac{a\sqrt{6}}{2}$.\\
+			Vậy $\vert \vec{x} \vert =2AO'=a\sqrt{6}$.
+		}{
+			\includegraphics{images/T12C2B6-d0c1ffad7c.png}
+		}
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T12C2B6-C017-TN
+	% Mức: VD
+	% ID6: [2H2V1-4]
+	\immini{
+		Một chiếc đèn chùm treo có khối lượng $m=5 \mathrm{\,kg}$ được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích $SA$, $SB$, $SC$, $SD$ sao cho $S.ABCD$ là hình chóp tứ giác đều có $\widehat{ASC}=60^{\circ}$. Tìm độ lớn của lực căng cho mỗi sợi xích. Lấy $g=10 \mathrm{\,m/s}^2$.
+		\choice
+		{$\dfrac{15\sqrt{3}}{3} \mathrm{\,N}$}
+		{$\dfrac{20\sqrt{3}}{3} \mathrm{\,N}$}
+		{\True $\dfrac{25\sqrt{3}}{3} \mathrm{\,N}$}
+		{$\dfrac{30\sqrt{3}}{3} \mathrm{\,N}$}
+	}
+	{\includegraphics{images/den-1.png}}
+	\loigiai{
+		\begin{itemize}\item Ta có $\overrightarrow{P}=m\overrightarrow{g}$ nên $\left|\overrightarrow{P}\right|=m\cdot\left|\overrightarrow{g}\right|=5 \cdot 10=50 \mathrm{\,N}$.\\
+			Vậy độ lớn của trọng lực $\overrightarrow{P}$ tác động lên chiếc đèn chùm là $50 \mathrm{\,N}$.
+			\item  Gọi $O$ là trọng tâm của chiếc đèn chùm cũng là chân đường cao hình chóp đều $S.ABCD$.\\
+			Vẽ $\overrightarrow{OP}$ biểu diễn trọng lực tác động lên đèn chùm với \[OP \perp (ABCD).\]
+			Khi đó lực căng mỗi sợi xích sẽ là $\overrightarrow{AS}$, $\overrightarrow{BS}$, $\overrightarrow{CS}$, $\overrightarrow{DS}$.\\
+			Chiếc đèn chùm đứng yên nên
+			$\overrightarrow{AS}+\overrightarrow{BS}+\overrightarrow{CS}+\overrightarrow{DS}+\overrightarrow{OP}=\overrightarrow{0}$.
+			\immini{
+				Suy ra $\begin{aligned}[t]
+					\overrightarrow{OP}
+					&=\overrightarrow{SA}+\overrightarrow{SC}+\overrightarrow{SB}+\overrightarrow{SD}\\
+					&=2\overrightarrow{SO}+2\overrightarrow{SO}=4\overrightarrow{SO}.
+				\end{aligned}$\\
+				Suy ra $SO=\dfrac{1}{4}\cdot OP=\dfrac{50}{4}=\dfrac{25}{2}$.\\
+				Tam giác $SAC$ cân tại $S$ có $\cos\widehat{OSA}=\dfrac{SO}{SA}$.\\
+				Suy ra lực căng mỗi sợi xích là $SA=\dfrac{SO}{\cos 30^{\circ}}=\dfrac{\tfrac{25}{2}}{\tfrac{\sqrt{3}}{2}}=\dfrac{25\sqrt{3}}{3} \mathrm{\,N}$.
+			}{
+				\includegraphics{images/T12C2B6-8076fcb12a.png}}
+		\end{itemize}
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T12C2B6-C029-TN
+	\immini{Cho hình chóp $S. A B C D$ có đáy $A B C D$ là hình bình hành và mặt bên $S A B$ là tam giác đều. Tính góc giữa hai vectơ $\vec{D C}$ và $\vec{B S}$.
+	\choice
+	{\True $\left(\vec{D C}, \vec{B S}\right)=120^{\circ}$}
+	{$\left(\vec{D C}, \vec{B S}\right)=60^{\circ}$}
+	{$\left(\vec{D C}, \vec{B S}\right)=90^{\circ}$}
+	{$\left(\vec{D C}, \vec{B S}\right)=150^{\circ}$}
+	}{
+	\includegraphics{images/T12C2B6-05f7d80443.png}
+	}
+	\loigiai{
+		\immini{Vì $A B C D$ là hình bình hành nên $A B \parallel D C$.\\
+			Trên tia $A B$ lấy điểm $E$ sao cho $\vec{B E}=\vec{D C}$ (Hình $2.20$). Ta có
+			\[\left(\vec{D C}, \vec{B S}\right)=\left(\vec{B E}, \vec{B S}\right)=\widehat{E B S}=180^{\circ}-60^{\circ}=120^{\circ}.\]
+			Vậy $\left(\vec{D C}, \vec{B S}\right)=120^{\circ}$.
+		}{
+			\includegraphics{images/T12C2B6-42eb19be49.png}
+		}
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T12C2B6-C006-TN
+	% Mức: TH
+	% ID6: [1H3B1-2]
+	\immini{Cho hình hộp $ABCD.A'B'C'D'.$ Trong các khẳng định sau, khẳng định nào \textbf{sai}?
+		\choice
+		{$\vec{AB}+\vec{B'D'}=\vec{AD}$}
+		{$\vec{AB}+\vec{CD}=\vec{0}$}
+		{$\vec{AC'}+\vec{A'C}=2\vec{AC}$}
+		{\True $\vec{AC}-\vec{D'D}=\vec{0}$}}{
+		\includegraphics{images/T12C2B6-ad43193a5e.png}}
+	\loigiai{
+		\immini{
+			\begin{itemize}
+				\item $\vec{AB}+\vec{B'D'}=\vec{AB}+\vec{BD}=\vec{AD}$'
+				\item $\vec{AB}$ và $\vec{CD}$ đối nhau nên $\vec{AB}+\vec{CD}=\vec{0}$.
+				\item Theo quy tắc hình bình hành ta có\\ $\vec{AC'}+\vec{A'C}=\vec{AC}+\vec{AA'}+\vec{A'A}+\vec{A'C'}=2\cdot\vec{AC}.$
+				\item $\vec{AC}-\vec{D'D}=\vec{AC}+\vec{CC'}=\vec{AC'}$
+			\end{itemize}
+		}
+		{\includegraphics{images/T12C2B6-9b392b51ed.png}}
+
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T12C2B6-C009-TN
+	% Mức: TH
+	% ID6: [1H3B1-2]
+	Cho hình lập phương $ ABCD.A'B'C'D'$ cạnh $ a$. Tính độ dài vectơ $\vec x=\vec{AB'}+\vec{AD'}$ theo $ a$.
+	\choice
+	{$\left|\vec x\right|=a\sqrt 2 $}
+	{$\left|\vec x\right|=2a\sqrt 2 $}
+	{$\left|\vec x\right|=2a\sqrt 6 $}
+	{\True $\left|\vec x\right|=a\sqrt 6 $}
+	\loigiai{
+		\immini{Ta có $\vec x=\vec{AB'}+\vec{AD'}=2\vec{AI}$, với $ I$ là trung điểm của $ B'D'$. Khi đó $\left|\vec x\right|=2AI$.\\
+			Do tam giác $ AB'D'$ đều cạnh $ a\sqrt 2 $ nên $ AI=\dfrac{a\sqrt 6}{2}$. \\
+			Vậy $\left|\vec x\right|=a\sqrt 6 $.}
+		{\includegraphics{images/T12C2B6-9f62ba1c6d.png}}
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T12C2B6-P005-TN
+	% Mức: TH
+	Cho hình lăng trụ $ABC.A'B'C'$. Gọi $M$ là trung điểm của cạnh $BB'$. Đặt $\overrightarrow{CA}=\vec{a}$, $\overrightarrow{CB}=\vec{b}$, $\overrightarrow{AA'}=\vec{c}$. Khẳng định nào sau đây đúng?
+	\choice
+	{$\overrightarrow{AM}=\vec{a}+\vec{c}-\dfrac{1}{2}\vec{b}$}
+	{$\overrightarrow{AM}=\vec{b}+\vec{c}-\dfrac{1}{2}\vec{a}$}
+	{\True $\overrightarrow{AM}=\vec{b}-\vec{a}+\dfrac{1}{2}\vec{c}$}
+	{$\overrightarrow{AM}=\vec{a}-\vec{c}+\dfrac{1}{2}\vec{b}$}
+	\loigiai{
+		Ta có $\overrightarrow{AM}=\overrightarrow{AB}+\overrightarrow{BM}=\overrightarrow{CB}-\overrightarrow{CA}+\dfrac{1}{2}\overrightarrow{BB'}=\vec{b}-\vec{a}+\dfrac{1}{2}\vec{c}$.
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T12C2B6-P037-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA=SB=SC$ và $\widehat{ASB}=\widehat{BSC}=\widehat{CSA}$. Góc giữa hai vectơ $\overrightarrow{SA}$ và $\overrightarrow{BC}$ bằng
+	\choice
+	{$120^\circ$}
+	{\True $90^\circ$}
+	{$60^\circ$}
+	{$45^\circ$}
+	\loigiai{
+		Ta có $\overrightarrow{SA}\cdot\overrightarrow{BC}=\overrightarrow{SA}\cdot\overrightarrow{SC}-\overrightarrow{SA}\cdot\overrightarrow{SB}=SA\cdot SC\cos\widehat{CSA}-SA\cdot SB\cos\widehat{ASB}=0$. Vậy góc giữa hai vectơ bằng $90^\circ$.
+	}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+	% ID: T12C2B6-C008-TN
+	% Mức: TH
+	% ID6: [1H3B1-3]
+	\immini{Cho hình lập phương $ABCD.A'B'C'D'$. Gọi $O$ là tâm của hình lập phương. Khẳng định nào dưới đây là đúng?
+		\choice
+		{$\vec{AO}=\dfrac{1}{3}\left(\vec{AB}+\vec{AD}+\vec{AA'}\right)$}
+		{\True $\vec{AO}=\dfrac{1}{2}\left(\vec{AB}+\vec{AD}+\vec{AA'}\right)$}
+		{$\vec{AO}=\dfrac{1}{4}\left(\vec{AB}+\vec{AD}+\vec{AA'}\right)$}
+		{$\vec{AO}=\dfrac{2}{3}\left(\vec{AB}+\vec{AD}+\vec{AA'}\right)$}}{
+		\includegraphics{images/T12C2B6-ed8111662b.png}}
+	\loigiai{
+		\immini{
+			Theo quy tắc hình hộp, ta có $\vec{AC'}=\vec{AB}+\vec{AD}+\vec{AA'}$. \\
+			Mà $O$ là trung điểm của $AC'$\\
+			nên $\vec{AO}=\dfrac{1}{2}\vec{AC'}=\dfrac{1}{2}\left(\vec{AB}+\vec{AD}+\vec{AA'}\right)$.}
+		{
+			\includegraphics{images/T12C2B6-eb38ca3902.png}}}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+	% ID: T12C2B6-C038-TN
+	\immini{Cho tứ diện $OABC$ có các cạnh $OA$, $OB$, $OC$ đôi một vuông góc và $OA=OB=OC=1$. Gọi $M$ là trung điểm của cạnh $AB$. Tính góc giữa hai vectơ $\vec{OM}$ và $\vec{AC}$.
+	\choice
+	{$90^\circ$}
+	{\True $120^\circ$}
+	{$60^\circ$}
+	{$30^\circ$}}{
+	\includegraphics{images/T12C2B6-84ed575f6a.png}}
+	\loigiai{
+		\immini{Đặt $\vec{OA}=\vec{a}$, $\vec{OB}=\vec{b}$, $\vec{OC}=\vec{c}$. \\
+			Khi đó, $\left| \vec{a} \right| = \left| \vec{b} \right| = \left| \vec{c} \right| = 1$ và $\vec{a} \cdot \vec{b} = \vec{a} \cdot \vec{c} = \vec{b} \cdot \vec{c} = 0$.\\
+			Ta có $\cos \left(\vec{OM},\vec{AC} \right) = \dfrac{\vec{OM} \cdot \vec{AC}}{\left| \vec{OM} \right| \cdot \left| \vec{AC} \right|}$.\\
+			Mặt khác do $\vec{OM} = \dfrac{1}{2} \left(\vec{OA}+\vec{OB} \right) = \dfrac{1}{2} \left(\vec{a}+\vec{b} \right)$\\
+			và $\vec{AC} = \vec{OC} - \vec{OA} = \vec{c} - \vec{a}$\\
+			nên $\begin{aligned}[t]
+				\vec{OM} \cdot \vec{AC} &=\dfrac{1}{2} \left(\vec{a}+\vec{b} \right) \cdot \left(\vec{c}-\vec{a} \right) \\
+				&=\dfrac{1}{2} \left(\vec{a} \cdot \vec{c}-\vec{a}^2+ \vec{b} \cdot \vec{c} - \vec{b} \cdot \vec{a} \right) = -\dfrac{1}{2}. \\
+			\end{aligned}$
+		}
+		{\includegraphics{images/T12C2B6-4e91572597.png}}
+		Ta lại có $\left| \vec{OM} \right| = OM =\dfrac{\sqrt{2}}{2}$, $\left| \vec{AC} \right| = AC = \sqrt{2}$. \\
+		Do đó $\cos \left(\vec{OM},\vec{AC} \right) = \dfrac{\vec{OM} \cdot \vec{AC}}{\left| \vec{OM} \right| \cdot \left| \vec{AC} \right|} = \dfrac{\dfrac{-1}{2}}{\dfrac{\sqrt{2}}{2} \cdot \sqrt{2}} = \dfrac{-1}{2}$. \\
+		Vậy $\left( \vec{OM}, \vec{AC}\right) = 120^\circ$.
+	}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+	% ID: T12C2B6-C007-TN
+	\immini{Cho hình lập phương $ ABCD.A'B'C'D'$ cạnh $ a$. Khẳng định nào sau đây là khẳng định \textbf{sai}?
+	\choice
+	{$\big|\vec{AC}\big|=a\sqrt{2}$}
+	{$\big|\vec{AC'}\big|=a\sqrt{3}$}
+	{$\vec{BD}+\vec{D'B'}=\vec{0}$}
+	{\True $\vec{BA}+\vec{BC}+\vec{BB'}=\vec{BC'}$}
+}{
+	\includegraphics{images/T12C2B6-f1dfa28c02.png}
+}
+\loigiai{
+		Theo quy tắc hình hộp, $\vec{BA}+\vec{BC}+\vec{BB'}=\vec{BD'}\ne\vec{BC'}$ nên khẳng định $\vec{BA}+\vec{BC}+\vec{BB'}=\vec{BC'}$ sai.\\
+		Các khẳng định còn lại đúng vì đường chéo mặt bằng $a\sqrt{2}$, đường chéo hình lập phương bằng $a\sqrt{3}$ và $\vec{D'B'}=\vec{DB}=-\vec{BD}$.
+	}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+	% ID: T12C2B6-P007-TN
+	% Mức: NB
+	Cho hình hộp $ABCD.A'B'C'D'$. Đặt $\overrightarrow{AB}=\vec{a}$, $\overrightarrow{AD}=\vec{b}$, $\overrightarrow{AA'}=\vec{c}$. Phân tích vectơ $\overrightarrow{AC'}$ theo $\vec{a},\vec{b},\vec{c}$ ta được
+	\choice
+	{$\overrightarrow{AC'}=-\vec{a}+\vec{b}+\vec{c}$}
+	{$\overrightarrow{AC'}=\vec{a}+\vec{b}-\vec{c}$}
+	{\True $\overrightarrow{AC'}=\vec{a}+\vec{b}+\vec{c}$}
+	{$\overrightarrow{AC'}=\vec{a}-\vec{b}+\vec{c}$}
+	\loigiai{
+		Theo quy tắc hình hộp, $\overrightarrow{AC'}=\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}=\vec{a}+\vec{b}+\vec{c}$.
+	}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+	% ID: T12C2B6-C032-TN
+	\immini{Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Tính $ \vec{A B'} \cdot \vec{A' C'}$.
+\choice
+	{$\dfrac{a^2}{2}$}
+	{$-a^2$}
+	{\True $a^2$}
+	{$-\dfrac{a^2}{2}$}
+}{
+\includegraphics{images/T12C2B6-dfa9fd0618.png}}
+	\loigiai{
+		Ta có $A'C'=AC$.\\
+		Vì $AB'=AC=B'C=a\sqrt{2}$ nên tam giác $AB'C$ đều. Suy ra $\widehat{B'AC}=60^\circ$.\\
+			Ta có $\begin{aligned}[t]
+				\vec{A B'} \cdot \vec{A' C'}&\ =\left|\vec{AB'}\right|\cdot\left|\vec{A'C'}\right|\cdot\cos \left(\vec{AB'},\vec{A'C'}\right)\\
+				&\ = AB'\cdot A'C' \cdot \cos \left(\vec{AB'}, \vec{AC}\right)\\
+				&\ = AB'\cdot A'C' \cdot \cos \widehat{B'AC}\\
+				&\ = a\sqrt{2}\cdot a\sqrt{2}\cdot \cos 60^\circ= a^2.
+			\end{aligned}$
+		}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+	% ID: T12C2B6-C031-TN
+	\immini{Cho hình lập phương $ABCD.EFGH$ có các cạnh bằng $ a $. Tính $\vec{AB}\cdot\vec{EG}$.
+	\choice
+		{$a^2\sqrt{2}$}
+		{\True $a^2$}
+		{$\dfrac{a^2\sqrt{2}}{2}$}
+		{$a^2\sqrt{3}$}}{
+		\includegraphics{images/T12C2B6-d0436377db.png}}
+	\loigiai{
+		\immini
+		{
+			Ta có $\vec{AB}\cdot\vec{EG}=\vec{AB}\cdot\vec{AC}=AB\cdot AC\cdot\cos45^\circ=a\cdot a\sqrt{2}\cdot\dfrac{\sqrt2}{2}=a^2$.
+		}
+		{
+			\includegraphics{images/T12C2B6-e835509b3d.png}
+		}
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}
+	% ID: T12C2B6-P013-DS
+	% Mức: TH
+	Trong không gian, cho tứ diện $ABCD$ có trọng tâm $G$ và $O$ là một điểm tùy ý.
+	\choiceTF
+	{\True $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\vec{0}$.}
+	{\True $\overrightarrow{OG}=\dfrac{1}{4}\left(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}\right)$.}
+	{\True $\overrightarrow{BG}=\overrightarrow{GA}+\overrightarrow{GC}+\overrightarrow{GD}$.}
+	{$\overrightarrow{AG}=\dfrac{2}{3}\left(\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}\right)$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Đây là tính chất của trọng tâm tứ diện.
+			\item $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=4\overrightarrow{OG}+\left(\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}\right)=4\overrightarrow{OG}$.
+			\item Từ ý đầu, $\overrightarrow{GA}+\overrightarrow{GC}+\overrightarrow{GD}=-\overrightarrow{GB}=\overrightarrow{BG}$.
+			\item Cho $O$ trùng $A$ ở ý thứ hai, ta được $\overrightarrow{AG}=\dfrac{1}{4}\left(\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}\right)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+	% ID: T12C2B6-C018-DS
+	\immini{Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có cạnh $AB=a$; $AD=a\sqrt{3}$; $AA'=2a$. Xét tính đúng, sai của các khẳng định sau:
+	\choiceTF
+	{$\vec{AB'}+\vec{CD'}=\vec{0}$}
+	{\True $\vec{A'D}+\vec{CB'}=\vec{0}$}
+	{$\big|\vec{AB}+\vec{AD}\big|=a\sqrt{5}$}
+	{\True $\big|\vec{AB}+\vec{A'D'}+\vec{CC'}\big|=2\sqrt{2}a$}}{
+\includegraphics{images/T12C2B6-ac72ddebda.png}}
+	\loigiai{\begin{itemchoice}
+			\item $\vec{AB'}$ và $\vec{CD'}$ không đối nhau nên $\vec{AB'}+\vec{CD'} \ne \vec{0}$
+			\item $\vec{A'D}$ và $\vec{CB'}$ đối nhau nên $\vec{AB'}+\vec{CD'} = \vec{0}$
+			\item $\big|\vec{AB}+\vec{AD}\big|=\big|\vec{AC}\big|=AC=\sqrt{AB^2+AD^2}=2a$
+			\item $\big|\vec{AB}+\vec{A'D'}+\vec{CC'}\big|=\big|\vec{AB}+\vec{AD}+\vec{AA'}\big|=AC'=\sqrt{AB^2+AD^2+AA^2}=2\sqrt{2}a$
+	\end{itemchoice}}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+	% ID: T12C2B6-C021-DS
+	\immini{
+		Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của các cạnh $AD$ và $BC$, $I$ là trung điểm $MN$. Xét tính đúng, sai của các khẳng định sau:
+		\choiceTF
+		{$\overrightarrow{A B}-\overrightarrow{C D}=\overrightarrow{A C}-\overrightarrow{B D}$}
+		{\True $\vec{AB} + \vec{CD} = \vec{AD} + \vec{CB}$}
+		{\True $\vec{AB} + \vec{DC}=2\vec{MN}$}
+		{\True $\vec{IA} + \vec{IB} + \vec{IC} + \vec{ID} = \vec{0}$}
+		}{
+
+		\includegraphics{images/T12C2B6-a821ac3169.png}}
+	\loigiai{
+		\begin{itemchoice}
+			\item  Sử dụng quy tắc ba điểm và quy tắc hiệu, ta có
+			\[\begin{aligned}
+				\overrightarrow{A B}-\overrightarrow{C D} &\ =\left(\overrightarrow{A C}+\overrightarrow{C B}\right)-\overrightarrow{C D} \\
+				&\ =\overrightarrow{A C}+\left(\overrightarrow{C B}-\overrightarrow{C D}\right) \\
+				&\ =\overrightarrow{A C}+\overrightarrow{D B} \\
+				&\ =\overrightarrow{A C}-\overrightarrow{B D}.
+\end{aligned}\]
+			\item  Theo quy tắc ba điểm, ta có $\vec{AB} = \vec{AD} + \vec{DB}$. Do đó
+			\[\begin{aligned}
+				\vec{AB} + \vec{CD} &=  \vec{AD} + \vec{DB} + \vec{CD} \\
+				&= \vec{AD}+ \left( \vec{CD} + \vec{DB} \right) \\
+				&=  \vec{AD} + \vec{CB}.
+\end{aligned}\]
+			\item Ta có
+			\item
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+	% ID: T12C2B6-P015-DS
+	% Mức: TH
+	Trong không gian, cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $G$ là điểm thỏa mãn $\overrightarrow{GS}+\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\vec{0}$.
+	\choiceTF
+	{$\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}+\overrightarrow{DA}=\overrightarrow{SO}$.}
+	{\True $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\vec{0}$.}
+	{\True $\overrightarrow{SB}+\overrightarrow{SD}=\overrightarrow{SA}+\overrightarrow{SC}$.}
+	{$\overrightarrow{GS}=3\overrightarrow{OG}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}+\overrightarrow{DA}=\vec{0}\ne\overrightarrow{SO}$.
+			\item $O$ là trung điểm của $AC$ và $BD$ nên $\overrightarrow{OA}+\overrightarrow{OC}=\overrightarrow{OB}+\overrightarrow{OD}=\vec{0}$.
+			\item Cả hai vế đều bằng $2\overrightarrow{SO}$.
+			\item $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=4\overrightarrow{GO}$ nên $\overrightarrow{GS}=-4\overrightarrow{GO}=4\overrightarrow{OG}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 23 =====
+\begin{ex}
+	% ID: T12C2B6-P041-TLN
+	% Mức: TH
+	Cho tứ diện $S.ABC$ có $SA=SB=SC=AB=AC=2$, $BC=2\sqrt{2}$. Tính $\overrightarrow{SC}\cdot\overrightarrow{AB}$.
+	\shortans[oly]{-2}
+	\loigiai{
+		Ta có $\overrightarrow{SC}\cdot\overrightarrow{AB}=\overrightarrow{SC}\cdot\overrightarrow{SB}-\overrightarrow{SC}\cdot\overrightarrow{SA}$.\\
+		$SB^2+SC^2=8=BC^2$ nên $\overrightarrow{SC}\cdot\overrightarrow{SB}=0$; tam giác $SAC$ đều nên $\overrightarrow{SC}\cdot\overrightarrow{SA}=2\cdot 2\cdot\cos 60^\circ=2$. Vậy $\overrightarrow{SC}\cdot\overrightarrow{AB}=-2$.
+	}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+	% ID: T12C2B6-P021-TLN
+	% Mức: VD
+	Cho hình chóp $S.ABC$. Lấy các điểm $A',\ B',\ C'$ lần lượt thuộc các tia $SA,\ SB,\ SC$ sao cho $\dfrac{SA}{SA'}=a$, $\dfrac{SB}{SB'}=b$, $\dfrac{SC}{SC'}=c$, trong đó $a,\ b,\ c$ là các số thay đổi. Để mặt phẳng $(A'B'C')$ đi qua trọng tâm của tam giác $ABC$ thì $a+b+c$ bằng bao nhiêu?
+	\shortans[oly]{3}
+	\loigiai{
+		Gọi $G$ là trọng tâm tam giác $ABC$: $\overrightarrow{SG}=\dfrac{1}{3}\left(\overrightarrow{SA}+\overrightarrow{SB}+\overrightarrow{SC}\right)=\dfrac{a}{3}\overrightarrow{SA'}+\dfrac{b}{3}\overrightarrow{SB'}+\dfrac{c}{3}\overrightarrow{SC'}$.\\
+		$G\in(A'B'C')$ khi và chỉ khi $\dfrac{a}{3}+\dfrac{b}{3}+\dfrac{c}{3}=1$. Vậy $a+b+c=3$.
+	}
+\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+	% ID: T12C2B6-P017-TLN
+	% Mức: VDC
+	Cho hình hộp $ABCD.A'B'C'D'$. Gọi $M,\ N$ lần lượt là các điểm thỏa mãn $\overrightarrow{MA}=k\cdot\overrightarrow{MC}$, $\overrightarrow{NC'}=l\cdot\overrightarrow{ND}$. Khi $MN$ song song với $BD'$ thì $k+l$ có giá trị là bao nhiêu?
+	\shortans[oly]{-4}
+	\loigiai{
+		Đặt $\overrightarrow{BA}=\vec{a}$, $\overrightarrow{BB'}=\vec{b}$, $\overrightarrow{BC}=\vec{c}$. Ta có $\overrightarrow{BM}=\dfrac{\vec{a}-k\vec{c}}{1-k}$, $\overrightarrow{BN}=\dfrac{\vec{b}+\vec{c}-l\left(\vec{a}+\vec{c}\right)}{1-l}$.\\
+		$\overrightarrow{MN}=\left(\dfrac{-l}{1-l}-\dfrac{1}{1-k}\right)\vec{a}+\dfrac{1}{1-l}\vec{b}+\dfrac{1}{1-k}\vec{c}$ và $\overrightarrow{BD'}=\vec{a}+\vec{b}+\vec{c}$.\\
+		$MN\parallel BD'$ khi ba hệ số bằng nhau: $k=l$ và $\dfrac{-l-1}{1-l}=\dfrac{1}{1-l}$, suy ra $k=l=-2$. Vậy $k+l=-4$.
+	}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+	% ID: T12C2B6-P045-TLN
+	% Mức: VDC
+	Cho hình lăng trụ $ABC.A'B'C'$ có đáy $ABC$ là tam giác đều cạnh $a$, tam giác $A'BC$ đều và nằm trong mặt phẳng vuông góc với $(ABC)$. Gọi $M$ là trung điểm cạnh $CC'$. Tính côsin của góc $\alpha$ giữa hai đường thẳng $AA'$ và $BM$ (kết quả làm tròn đến hàng phần trăm).
+	\shortans[oly]{0{,}52}
+	\loigiai{
+		Gọi $H$ là trung điểm $BC$ thì $AH\perp BC$, $A'H\perp(ABC)$ và $AH=A'H=\dfrac{a\sqrt{3}}{2}$. Ta có $\overrightarrow{AA'}=\overrightarrow{AH}+\overrightarrow{HA'}$, $AA'=\dfrac{a\sqrt{6}}{2}$.\\
+		$\overrightarrow{BM}=\overrightarrow{BC}+\dfrac{1}{2}\overrightarrow{AA'}$ mà $\overrightarrow{BC}\cdot\overrightarrow{AA'}=0$ nên $\overrightarrow{AA'}\cdot\overrightarrow{BM}=\dfrac{1}{2}AA'^2=\dfrac{3a^2}{4}$, $BM=\sqrt{a^2+\dfrac{3a^2}{8}}=\dfrac{a\sqrt{22}}{4}$.\\
+		Vậy $\cos\alpha=\dfrac{3}{4}:\left(\dfrac{\sqrt{6}}{2}\cdot\dfrac{\sqrt{22}}{4}\right)=\dfrac{\sqrt{33}}{11}\approx 0{,}52$.
+	}
+\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+	% ID: T12C2B6-P044-TLN
+	% Mức: VD
+	Cho hình lăng trụ tam giác đều $ABC.A'B'C'$ có $AB=a$ và $AA'=a\sqrt{2}$. Góc giữa hai đường thẳng $AB'$ và $BC'$ bằng bao nhiêu độ?
+	\begin{center}\includegraphics[width=5.5cm]{images/T12C2B6-pp-d4a31ea2.png}\end{center}
+	\shortans[oly]{60}
+	\loigiai{
+		Ta có $\overrightarrow{AB'}\cdot\overrightarrow{BC'}=\left(\overrightarrow{AB}+\overrightarrow{BB'}\right)\cdot\left(\overrightarrow{BC}+\overrightarrow{CC'}\right)=\overrightarrow{AB}\cdot\overrightarrow{BC}+AA'^2=-\dfrac{a^2}{2}+2a^2=\dfrac{3a^2}{2}$.\\
+		$AB'=BC'=\sqrt{a^2+2a^2}=a\sqrt{3}$. Suy ra $\cos(AB',BC')=\dfrac{1}{2}$, góc cần tìm bằng $60^\circ$.
+	}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+	% ID: T12C2B6-P046-TLN
+	% Mức: VD
+	Cho tứ diện $ABCD$ với $AC=\dfrac{3}{2}AD$, $\widehat{CAB}=\widehat{DAB}=60^\circ$, $CD=AD$. Gọi $\varphi$ là góc giữa hai đường thẳng $AB$ và $CD$. Tính $\cos\varphi$.
+	\shortans[oly]{0{,}25}
+	\loigiai{
+		Ta có $\overrightarrow{AB}\cdot\overrightarrow{CD}=\overrightarrow{AB}\cdot\overrightarrow{AD}-\overrightarrow{AB}\cdot\overrightarrow{AC}=\dfrac{1}{2}AB\cdot AD-\dfrac{1}{2}AB\cdot\dfrac{3}{2}AD=-\dfrac{1}{4}AB\cdot AD$.\\
+		Vì $CD=AD$ nên $\cos\varphi=\dfrac{\left|\overrightarrow{AB}\cdot\overrightarrow{CD}\right|}{AB\cdot CD}=\dfrac{1}{4}=0{,}25$.
+	}
+\end{ex}

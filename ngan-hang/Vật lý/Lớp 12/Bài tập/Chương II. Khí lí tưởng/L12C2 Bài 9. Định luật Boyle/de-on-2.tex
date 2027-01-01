@@ -1,0 +1,973 @@
+% Môn: Vật lý
+% Lớp: 12
+% Chương: Chương II. Khí lí tưởng
+% Bài: L12C2 Bài 9. Định luật Boyle
+% Số câu: 28
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}%[L12C2B9-TN-23]
+	{\color{red}\footnotesize\ttfamily [L12C2B9-TN-23]}\par %HienID
+	Một lượng khí lí tưởng thực hiện biến đổi đẳng nhiệt được biểu diễn bằng đường đẳng nhiệt đi qua điểm trạng thái $A$ trên hệ tọa độ $(p, V)$ có thể tích $V_1 = 3\ \mathrm{l}$ và áp suất $p_1 = 2 \cdot 10^5\ \mathrm{Pa}$. Khi thể tích tăng lên bằng $6\ \mathrm{l}$ thì áp suất tương ứng bằng bao nhiêu?
+	\choice
+	{$4 \cdot 10^5\ \mathrm{Pa}$}
+	{\True $10^5\ \mathrm{Pa}$}
+	{$2 \cdot 10^5\ \mathrm{Pa}$}
+	{$1{,}5 \cdot 10^5\ \mathrm{Pa}$}
+	\loigiai{
+		Áp dụng định luật Boyle cho hai điểm nằm trên đường đẳng nhiệt:
+		\[
+		\begin{aligned}
+			p_2 &= \dfrac{p_1 \cdot V_1}{V_2} \\
+			&= \dfrac{2 \cdot 10^5 \cdot 3}{6} \\
+			&= 10^5\ \mathrm{Pa}.
+		\end{aligned}
+		\]
+		Kết luận: Áp suất lúc sau của khối khí bằng $10^5\ \mathrm{Pa}$.
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+\dangbt{Nhận biết quá trình đẳng nhiệt và định luật Boyle}
+% ID: L12C2B9-08-TN
+% Mức: VD
+Muốn nén một lượng khí xác định theo quá trình gần đẳng nhiệt, ta nên thực hiện quá trình đó như thế nào?
+\choice
+{\True nén chậm để khí kịp thời trao đổi nhiệt với môi trường}
+{nén rất nhanh trong bình cách nhiệt}
+{ở thể tích không đổi}
+{ở áp suất không đổi}
+\loigiai{
+Để quá trình nén khí có thể coi là đẳng nhiệt, nhiệt độ của khối khí phải được duy trì không đổi bằng nhiệt độ của môi trường xung quanh. Do đó, ta phải nén khí chậm để khí có đủ thời gian trao đổi nhiệt với môi trường, tránh làm thay đổi nhiệt độ.
+
+Chọn đáp án \textbf{A}.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: L12C2B9-LT013-TN
+	% Mức: NB
+	Khi ấn pittông từ từ xuống để nén khí trong xilanh kín thì
+	\choice
+	{nhiệt độ khí giảm}
+	{\True áp suất khí tăng}
+	{áp suất khí giảm}
+	{khối lượng khí tăng}
+	\loigiai{
+		Quá trình nén khí trong xilanh có thể coi gần đúng là quá trình đẳng nhiệt nếu ấn pittông từ từ nên $pV=\text{const}$.\\
+		Vì V giảm khi ấn pittông xuống nên p sẽ tăng.
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+\dangbt{Nhận biết quá trình đẳng nhiệt và định luật Boyle}
+% ID: L12C2B9-23-TN
+% Mức: NB
+Hệ thức nào sau đây là hệ thức đúng của định luật Boyle trong quá trình đẳng nhiệt của một lượng khí xác định?
+\choice
+{\True $p_1V_1=p_2V_2$}
+{$p_1/T_1=p_2/T_2$}
+{$V_1/T_1=V_2/T_2$}
+{$p_1V_2=p_2V_1$}
+\loigiai{
+Theo định luật Boyle (Bôi-lơ), trong quá trình đẳng nhiệt của một lượng khí xác định, tích của áp suất $p$ và thể tích $V$ là một hằng số. Do đó, hệ thức giữa hai trạng thái (1) và (2) là:
+\[p_1V_1 = p_2V_2\]
+Đáp án đúng là \textbf{A}.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}%[2L2?2-1]
+	Hình bên dưới mô tả một quá trình đẳng nhiệt.
+	\par
+	\begin{center}
+		\begin{tikzpicture}[very thick,>=stealth', scale = 2,cap=round]
+			\draw[->] (0,0) -- (2,0) node[below] {$V$};
+			\draw[->] (0,0) -- (0,2) node[left] {$p$};
+			\draw (0.1,1.5) to[out=-80,in=170] (1.5,0.1);
+			\fill (0.25,1) circle (1pt) node[above right] {A};
+			\fill (1,0.25) circle (1pt) node[above right] {B};
+			\fill (0,0) circle (1pt) node[below left] {O};
+		\end{tikzpicture}
+	\end{center}
+	\par
+	Đồ thị nào sau đây mô tả sự biến thiên của áp suất $p$ (trục tung) theo $\dfrac{1}{V}$ (trục hoành), trong đó $V$ là thể tích?
+	\par
+	\begin{tikzpicture}[very thick,>=stealth', scale = 1.5,cap=round]
+		\begin{scope}[xshift=0cm]
+			\draw[->] (0,0) -- (1.5,0) node[below] {$\dfrac{1}{V}$};
+			\draw[->] (0,0) -- (0,1.5) node[left] {$p$};
+			\draw[thick,gray] (0,0) -- (1.2,1.2);
+			\fill (0.4,0.4) circle (1pt) node[above left] {A};
+			\fill (1,1) circle (1pt) node[above left] {B};
+			\fill (0,0) circle (1pt) node[below left] {O};
+			\node at (0.75,-0.5) {(1)};
+		\end{scope}
+		\begin{scope}[xshift=3cm]
+			\draw[->] (0,0) -- (1.5,0) node[below] {$\dfrac{1}{V}$};
+			\draw[->] (0,0) -- (0,1.5) node[left] {$p$};
+			\draw[thick,gray] (0,0) -- (1.2,1.2);
+			\fill (0.4,0.4) circle (1pt) node[above left] {B};
+			\fill (1,1) circle (1pt) node[above left] {A};
+			\fill (0,0) circle (1pt) node[below left] {O};
+			\node at (0.75,-0.5) {(2)};
+		\end{scope}
+		\begin{scope}[xshift=6cm]
+			\draw[->] (0,0) -- (1.5,0) node[below] {$\dfrac{1}{V}$};
+			\draw[->] (0,0) -- (0,1.5) node[left] {$p$};
+			\draw[thick,gray] (0,1.2) -- (1.2,0);
+			\fill (0.4,0.8) circle (1pt) node[above right] {A};
+			\fill (0.9,0.3) circle (1pt) node[above right] {B};
+			\fill (0,0) circle (1pt) node[below left] {O};
+			\node at (0.75,-0.5) {(3)};
+		\end{scope}
+		\begin{scope}[xshift=9cm]
+			\draw[->] (0,0) -- (1.5,0) node[below] {$\dfrac{1}{V}$};
+			\draw[->] (0,0) -- (0,1.5) node[left] {$p$};
+			\draw[thick,gray] (0,1) -- (1.4,1);
+			\fill (0.4,1) circle (1pt) node[above] {A};
+			\fill (1.1,1) circle (1pt) node[above] {B};
+			\fill (0,0) circle (1pt) node[below left] {O};
+			\node at (0.75,-0.5) {(4)};
+		\end{scope}
+	\end{tikzpicture}
+	\choice
+	{Đồ thị (1)}
+	{\True Đồ thị (2)}
+	{Đồ thị (3)}
+	{Đồ thị (4)}
+	\loigiai{
+		Đường đẳng nhiệt trong hệ tọa độ $\left( p;\dfrac{1}{V}\right) $ là đường thẳng đi qua gốc tọa độ.
+		Từ hình vẽ ban đầu ta nhận xét $p_A>p_B$.
+		Trong đồ thị (2), điểm A có $p_A=1$ và điểm B có $p_B=0{,}4$, thỏa mãn $p_A>p_B$.}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+\dangbt{Nhận biết quá trình đẳng nhiệt và định luật Boyle}
+% ID: L12C2B9-12-TN
+% Mức: NB
+Đối với một lượng khí xác định trong quá trình đẳng nhiệt, đại lượng nào sau đây của khí luôn không đổi?
+\choice
+{\True Nhiệt độ}
+{Áp suất}
+{Thể tích}
+{Khối lượng riêng}
+\loigiai{
+Quá trình đẳng nhiệt là quá trình biến đổi trạng thái của một lượng khí xác định, trong đó nhiệt độ của khí được giữ không đổi.
+
+Chọn đáp án \textbf{A}.
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}%[2L2?2-1]
+	Một lượng khí có thể tích $1\ \mathrm{m^3}$ và áp suất $1\ \mathrm{atm}$. Người ta nén đẳng nhiệt khí tới áp suất $3{,}5\ \mathrm{atm}$. Thể tích của khí nén là
+	\choice
+	{$2{,}86\ \mathrm{m^3}$}
+	{$2{,}5\ \mathrm{m^3}$}
+	{\True $0{,}286\ \mathrm{m^3}$}
+	{$0{,}35\ \mathrm{m^3}$}
+	\loigiai{
+		Áp dụng định luật Boyle: $p_1V_1 = p_2V_2 \Rightarrow V_2 = \dfrac{p_1V_1}{p_2} = \dfrac{1\ \mathrm{atm} \cdot 1\ \mathrm{m^3}}{3{,}5\ \mathrm{atm}} = 0{,}286\ \mathrm{m^3}$}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+\dangbt{Nhận biết quá trình đẳng nhiệt và định luật Boyle}
+% ID: L12C2B9-18-TN
+% Mức: VD
+Khi áp dụng định luật Boyle cho một lượng khí, đại lượng áp suất $p$ phải được tính theo giá trị nào sau đây?
+\choice
+{\True áp suất tuyệt đối}
+{áp suất dư}
+{áp suất khí quyển}
+{chênh lệch áp suất bất kì}
+\loigiai{
+Trong các phương trình trạng thái của khí lý tưởng (bao gồm định luật Boyle), áp suất $p$ tham gia vào biểu thức phải là áp suất tuyệt đối của chất khí (tổng của áp suất dư và áp suất khí quyển, hoặc áp suất tác dụng trực tiếp lên khối khí).
+
+Chọn đáp án \textbf{A}.
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: L12C2B9-LT005-TN
+	% Mức: NB
+	Một ống nghiệm hình trụ đặt thẳng đứng, miệng ống ở trên, có chứa cột chất lỏng độ cao h và khối lượng riêng $\rho$; bên dưới cột chất lỏng có giam một lượng khí. Biết áp suất khí quyển là $p_{0}$. Áp suất của lượng khí bên trong ống là
+	\choice
+	{$p=p_{0}-\rho gh$}
+	{\True $p=p_{0}+\rho gh$}
+	{$p=p_{0}-2\rho gh$}
+	{$p=p_{0}+2\cdot \rho gh$}
+	\loigiai{
+		Lượng khí nằm dưới cột chất lỏng nên áp suất của khí cân bằng với áp suất khí quyển và áp suất do cột chất lỏng gây ra: $p=p_{0}+\rho gh$.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+\dangbt{Nhận biết quá trình đẳng nhiệt và định luật Boyle}
+% ID: L12C2B9-28-TN
+% Mức: VD
+Trong quá trình đẳng nhiệt của một khối lượng khí xác định, khối lượng riêng của khí tỉ lệ
+\choice
+{\True thuận với áp suất}
+{nghịch với áp suất}
+{thuận với thể tích}
+{không phụ thuộc áp suất}
+\loigiai{
+Khối lượng riêng của khí được xác định bởi công thức $\rho = \frac{m}{V}$. 
+Theo định luật Boyle, trong quá trình đẳng nhiệt, tích $pV$ là hằng số nên thể tích $V$ tỉ lệ nghịch với áp suất $p$. 
+Vì khối lượng $m$ của lượng khí không đổi, nên khối lượng riêng $\rho$ tỉ lệ nghịch với thể tích $V$, suy ra khối lượng riêng $\rho$ tỉ lệ thuận với áp suất $p$.
+Đáp án đúng là \textbf{A}.
+}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}%[2L2?2-1]
+	\immini[thm]{Hình bên là đồ thị biểu diễn đường đẳng nhiệt của một lượng khí lí tưởng xác định trong hệ tọa độ $pOV$. Gọi $S_{OBC}$ và $S_{OAD}$ là diện tích của tam giác ${OBC}$ và ${OAD}$. Phát biểu nào dưới đây là đúng?
+		\choice
+		{\True $S_{OBC}=S_{OAD}$}
+		{$S_{OBC}<S_{OAD}$}
+		{$S_{OBC}>S_{OAD}$}
+		{$S_{OBC}=2.S_{OAD}$}}{\begin{tikzpicture}[>=stealth', scale=1.3,font=\footnotesize]
+			\draw[->,very thick](0,0)--(3,0)node[below]{$V$};
+			\draw[->,very thick](0,0)[left]node{O}--(0,3)node[above]{$p$};
+			\filldraw (0,0) circle(1pt);
+			\draw[very thick,blue] (0.15,2.3) to[out=-85,in=175] (2.3,0.15) ;
+			\draw[dashed] (0,1.5)node[left]{B}--(0.35,1.5) (0,0)--(0.35,1.5) (0,0)--(1.23,0.5) (1.23,0.5)--(1.23,0)node[below]{A} ;
+			\filldraw (0.35,1.5)node[right]{C} circle (1pt)
+			(1.23,0.5)node[above]{D} circle (1pt);
+	\end{tikzpicture}}
+	\loigiai{
+		\begin{itemize}
+			\item Xét quá trình đẳng nhiệt, theo định luật Boyle-Mariotte, ta có tích áp suất và thể tích của lượng khí xác định luôn là hằng số: $p \cdot V = \text{const}$.
+			\item Điểm $C$ và điểm $D$ nằm trên cùng một đường đẳng nhiệt nên tọa độ của chúng thỏa mãn: $p_C \cdot V_C = p_D \cdot V_D$.
+			\item Diện tích tam giác vuông $OBC$ (với $B$ nằm trên trục $Oy$ có tung độ $p_C$ và $C$ có hoành độ $V_C$): 
+			\[S_{OBC} = \frac{1}{2} \cdot p_C \cdot V_C\]
+			\item Diện tích tam giác vuông $OAD$ (với $A$ nằm trên trục $Ox$ có hoành độ $V_D$ và $D$ có tung độ $p_D$): 
+			\[S_{OAD} = \frac{1}{2} \cdot p_D \cdot V_D\]
+			\item Vì $p_C \cdot V_C = p_D \cdot V_D$ nên diện tích hai tam giác bằng nhau: $S_{OBC} = S_{OAD}$.
+	\end{itemize}}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+\dangbt{Nhận biết quá trình đẳng nhiệt và định luật Boyle}
+% ID: L12C2B9-53-TN
+% Mức: NB
+Trong các biểu thức sau đây, biểu thức nào là hệ thức của định luật Boyle?
+\choice
+{\True $p_1V_1=p_2V_2$}
+{$\dfrac{p_1}{T_1}=\dfrac{p_2}{T_2}$}
+{$\dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}$}
+{$p_1V_2=p_2V_1$}
+\loigiai{
+Ở nhiệt độ không đổi (quá trình đẳng nhiệt), tích của áp suất $p$ và thể tích $V$ của một lượng khí xác định là một hằng số. Biểu thức liên hệ giữa áp suất và thể tích ở hai trạng thái là:
+\[p_1V_1 = p_2V_2\]
+Chọn phương án \textbf{A}.
+}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}%[2L2?2-1]
+	Hình nào dưới đây biểu diễn đúng quá trình biến đổi đẳng nhiệt của một lượng khí lí tưởng xác định?
+	\begin{center}
+		\begin{tikzpicture}
+			\begin{scope}[shift={(0,0)}]
+				\draw[->] (-0.1,0) -- (2.5,0) node[above] {$V^{-1}$};
+				\draw[->] (0,-0.1) -- (0,2.5) node[above,left] {$p$};
+				\draw[dashed] (0.5,0.5) -- (0,0);
+				\draw[thick] (0.5,0.5) -- (2,2);
+				\node[left] at (0,0) {O};
+				\node[below] at (1,-0.3) {Hình 1};
+			\end{scope}
+			\begin{scope}[shift={(5,0)}]
+				\draw[->] (-2,0) -- (2.5,0) node[above] {$t\ (^\circ\mathrm{C})$};
+				\draw[->] (0,-0.5) -- (0,2.5) node[above,left] {$p$};
+				\draw[dashed] (-1.5,0) -- (2,2);
+				\draw[thick] (-1.5+3.5/6,0+2/6) -- (2,2);
+				\node[left,below,xshift=-6] at (0,0) {O};
+				\node[below] at (-1.5,0) {\small -273};
+				\node[below] at (1,-0.3) {Hình 2};
+			\end{scope}
+			\begin{scope}[shift={(10,0)}]
+				\draw[->] (-0.1,0) -- (2.5,0) node[above] {$T\ (\mathrm{K})$};
+				\draw[->] (0,-0.1) -- (0,2.5) node[above,left] {$p$};
+				\draw[dashed] (0.5,0.5) -- (0,0);
+				\draw[thick] (0.5,0.5) -- (2,2);
+				\node[left] at (0,0) {O};
+				\node[below] at (1,-0.3) {Hình 3};
+			\end{scope}
+			\begin{scope}[shift={(15,0)}]
+				\draw[->] (-0.1,0) -- (2.5,0) node[above] {$V$};
+				\draw[->] (0,-0.1) -- (0,2.5) node[above,left] {$T$};
+				\draw[thick,domain=0.145:2,samples=50] plot (\x,{0.3/\x+0.5});
+				\node[left] at (0,0) {O};
+				\node[below] at (1,-0.3) {Hình 4};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+	\choice
+	{\True Hình $1$}
+	{Hình $3$}
+	{Hình $4$}
+	{Hình $2$}
+	\loigiai{
+		Trong quá trình đẳng nhiệt, $p$ tỉ lệ thuận với $\left(1/V\right)$ hay $\left(V^{-1} \right)$. Do đó, đồ thị biểu diễn $p$ theo $V^{-1}$ là một đường thẳng đi qua gốc tọa độ. Hình 1 biểu diễn đúng mối quan hệ này.}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+\dangbt{Nhận biết quá trình đẳng nhiệt và định luật Boyle}
+% ID: L12C2B9-43-TN
+% Mức: NB
+Trong các hệ tọa độ biểu diễn quá trình đẳng nhiệt, hệ thức nào sau đây là hệ thức của định luật Boyle?
+\choice
+{\True $p_1V_1=p_2V_2$}
+{$\dfrac{p_1}{T_1}=\dfrac{p_2}{T_2}$}
+{$\dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}$}
+{$p_1V_2=p_2V_1$}
+\loigiai{
+Theo định luật Boyle (Bôi-lơ), đối với một lượng khí xác định trong quá trình đẳng nhiệt, tích của áp suất $p$ và thể tích $V$ là một hằng số ($pV = \text{hằng số}$). 
+
+Do đó, đối với hai trạng thái 1 và 2 của cùng một lượng khí, ta có hệ thức:
+\[p_1V_1 = p_2V_2\]
+Chọn phương án \textbf{A}.
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+	% ID: L12C2B9-LT009-TN
+	% Mức: NB
+	Đẳng quá trình là quá trình trong đó có
+	\choice
+	{\True một thông số trạng thái không đổi}
+	{các thông số trạng thái đều biến đổi}
+	{ít nhất hai thông số trạng thái không đổi}
+	{có hơn phân nửa số thông số trạng thái không đổi}
+	\loigiai{
+		Đẳng quá trình là quá trình biển đổi trạng thái của lượng khí xác định mà trong đó có một thông số trạng thái không thay đổi.
+	}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+\dangbt{Nhận biết quá trình đẳng nhiệt và định luật Boyle}
+% ID: L12C2B9-32-TN
+% Mức: NB
+Trong quá trình đẳng nhiệt của một lượng khí xác định, đại lượng nào sau đây luôn không đổi?
+\choice
+{\True $pV$ không đổi}
+{$p/T$ không đổi}
+{$V/T$ không đổi}
+{$pV/T$ tăng}
+\loigiai{
+Theo định luật Boyle, trong quá trình đẳng nhiệt (nhiệt độ không đổi), tích của áp suất $p$ và thể tích $V$ của một lượng khí xác định là một hằng số, tức là $pV = \text{hằng số}$.
+Đáp án đúng là \textbf{A}.
+}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}{\bf\color{cyan}{[2L2N2-1]}}
+	\immini[thm]{
+		Một lượng khí lí tưởng xác định biến đổi trạng thái theo đồ thị như hình vẽ. Quá trình biến đổi từ trạng thái $1$ đến trạng thái $2$ là quá trình
+		\choice
+		{làm nóng đẳng tích}
+		{nén đẳng áp}
+		{\True dãn đẳng áp}
+		{dãn đẳng nhiệt}}
+	{
+		\begin{tikzpicture}[scale = 0.7, line join=round, line cap=round, >=stealth]
+			\def\a{1}
+			\def\b{1}
+			\def\c{3}
+			\def\d{3}
+			\coordinate[label=above:(1)] (A) at (\a,\b);
+			\coordinate[label=above:(2)] (B) at (\c,\d);
+			\draw[->, line width = 1.5] (0,0)--(4,0) node[right] {$T$};
+			\draw[->, line width = 1.5] (0,0)--(0,4) node[right] {$V$};
+			\draw[fill = black] (0,0) circle(2pt) node [left]{O};
+			\draw[line width =1.75,->] (A) -- (B);
+			\draw[-,dashed, line width = 1.75] (0,0) -- (A);
+			\draw (2,-1.25) node{(b)};
+	\end{tikzpicture}}
+	\loigiai{
+	}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+\dangbt{Nhận biết quá trình đẳng nhiệt và định luật Boyle}
+% ID: L12C2B9-20-TN
+% Mức: VDC
+Đối với một lượng khí xác định biến đổi trong điều kiện đẳng nhiệt, khối lượng riêng của chất khí tỉ lệ như thế nào với áp suất của nó?
+\choice
+{\True tỉ lệ thuận với áp suất}
+{tỉ lệ nghịch với áp suất}
+{tỉ lệ thuận với thể tích}
+{tỉ lệ nghịch với nhiệt độ}
+\loigiai{
+Khối lượng riêng của chất khí được xác định bởi công thức $\rho = \dfrac{m}{V}$. 
+
+Theo định luật Boyle cho quá trình đẳng nhiệt, ta có $pV = \text{hằng số}$, suy ra thể tích $V$ tỉ lệ nghịch với áp suất $p$ ($V \sim \dfrac{1}{p}$). 
+
+Do đó, khối lượng riêng $\rho = \dfrac{m}{V}$ sẽ tỉ lệ thuận với áp suất $p$ ($\rho \sim p$).
+
+Chọn đáp án \textbf{A}.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}%[L12C2B9-DS-73]
+	{\color{red}\footnotesize\ttfamily [L12C2B9-DS-73]}\par %HienID
+	Một người lặn ở độ sâu $h=25\ \mathrm{m}$ trong nước.
+	Biết khối lượng riêng của nước là
+	$\rho=1\,000\ \mathrm{kg/m^3}$,
+	gia tốc trọng trường $g=9{,}8\ \mathrm{m/s^2}$
+	và áp suất khí quyển trên mặt nước
+	$p_0=100\,000\ \mathrm{Pa}$.
+	\choiceTF
+	{\True Áp suất do cột nước gây ra ở độ sâu
+		$25\ \mathrm{m}$ là $245\,000\ \mathrm{Pa}$}
+	{\True Áp suất tuyệt đối ở độ sâu
+		$25\ \mathrm{m}$ là $345\,000\ \mathrm{Pa}$}
+	{Khi áp suất tác dụng lên một lượng khí xác định
+		tăng thì thể tích của lượng khí đó tăng
+		theo tỉ lệ thuận, nếu nhiệt độ không đổi}
+	{\True Theo định luật Boyle, khi áp suất
+		tác dụng lên một lượng khí xác định tăng
+		thì thể tích của lượng khí đó giảm,
+		nếu nhiệt độ không đổi}
+	\loigiai{
+		\begin{itemchoice}
+			\item Áp suất thủy tĩnh do cột nước
+			gây ra ở độ sâu $h$:
+			\[
+			\begin{aligned}
+				p&=\rho gh\\
+				&=1\,000\cdot9{,}8\cdot25\\
+				&=245\,000\ \mathrm{Pa}.
+			\end{aligned}
+			\]
+			Vậy mệnh đề đúng.
+			
+			\item Áp suất tuyệt đối ở độ sâu $h$
+			bằng tổng áp suất khí quyển và
+			áp suất do cột nước gây ra:
+			\[
+			\begin{aligned}
+				p_t&=p_0+\rho gh\\
+				&=100\,000+245\,000\\
+				&=345\,000\ \mathrm{Pa}.
+			\end{aligned}
+			\]
+			Vậy mệnh đề đúng.
+			
+			\item Theo định luật Boyle, đối với
+			một lượng khí xác định ở nhiệt độ
+			không đổi:
+			\[
+			pV=\text{hằng số}
+			\quad\Rightarrow\quad
+			V\propto\dfrac{1}{p}.
+			\]
+			Thể tích tỉ lệ nghịch với áp suất
+			tuyệt đối, không tỉ lệ thuận.
+			Vậy mệnh đề sai.
+			
+			\item Áp dụng định luật Boyle:
+			\[
+			p_1V_1=p_2V_2
+			\quad\Rightarrow\quad
+			\dfrac{V_2}{V_1}
+			=\dfrac{p_1}{p_2}.
+			\]
+			Khi áp suất tăng, tức là
+			$p_2>p_1$, suy ra
+			$\dfrac{V_2}{V_1}<1$ hay $V_2<V_1$.
+			
+			Vậy thể tích khí giảm khi áp suất
+			tăng, với điều kiện nhiệt độ không đổi.
+			Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+\dangbt{Nhận biết quá trình đẳng nhiệt và định luật Boyle}
+% ID: L12C2B9-17-DS
+% Mức: VDC
+Xét các phát biểu sau trong dạng “Nhận biết quá trình đẳng nhiệt và định luật Boyle”.
+\choiceTF
+{\True Để quá trình gần đẳng nhiệt nên nén khí — phát biểu đúng là: chậm để trao đổi nhiệt.}
+{Để quá trình gần đẳng nhiệt nên nén khí — phát biểu thật nhanh là đúng.}
+{\True Áp suất tuyệt đối của cột khí bị giam bằng — phát biểu đúng là: áp suất khí quyển cộng hoặc trừ áp suất cột chất lỏng tùy bố trí.}
+{Áp suất tuyệt đối của cột khí bị giam bằng — phát biểu chỉ bằng áp suất cột chất lỏng là đúng.}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Để quá trình gần đẳng nhiệt nên nén khí — phát biểu đúng là: chậm để trao đổi nhiệt. Vì: Nén chậm giúp khí trao đổi nhiệt và giữ nhiệt độ gần không đổi.
+\item (Sai) Để quá trình gần đẳng nhiệt nên nén khí — phát biểu thật nhanh là đúng. Vì: nội dung không phù hợp.
+\item (Đúng) Áp suất tuyệt đối của cột khí bị giam bằng — phát biểu đúng là: áp suất khí quyển cộng hoặc trừ áp suất cột chất lỏng tùy bố trí. Vì: Cân bằng áp suất phải xét cả khí quyển và chênh áp thủy tĩnh.
+\item (Sai) Áp suất tuyệt đối của cột khí bị giam bằng — phát biểu chỉ bằng áp suất cột chất lỏng là đúng. Vì: nội dung không phù hợp
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}%[L12C2B9-DS-68]
+	{\color{red}\footnotesize\ttfamily [L12C2B9-DS-68]}\par %HienID
+	\immini[thm]{
+		Một lượng khí lí tưởng thực hiện các đẳng quá trình
+		có đồ thị biểu diễn sự thay đổi áp suất theo thể tích
+		như hình vẽ.
+		Biết nhiệt độ của lượng khí ở trạng thái (1) là
+		$T_1=300\ \mathrm{K}$ và ở trạng thái (2) là
+		$T_2=600\ \mathrm{K}$.
+		Quá trình biến đổi từ trạng thái (2) sang trạng thái
+		(3) là quá trình đẳng nhiệt.
+		Lấy $R=8{,}31\ \mathrm{J/(mol\cdot K)}$ và
+		$1\ \mathrm{atm}=1{,}013\cdot10^5\ \mathrm{Pa}$.
+	}{
+		\begin{tikzpicture}[
+			x=0.5cm,
+			y=0.9cm,
+			line join=round,
+			line cap=round,
+			>=stealth,
+			font=\small
+			]
+			% He truc toa do
+			\draw[->,thick] (0,0)--(0,4.6)
+			node[above] {$p\ (\mathrm{atm})$};
+			\draw[->,thick] (0,0)--(9.2,0)
+			node[below] {$V\ (\text{lít})$};
+			\node[below left] at (0,0) {$O$};
+			
+			% Cac trang thai
+			\path
+			(4,1) coordinate (A)
+			(8,1) coordinate (B)
+			(2,4) coordinate (C);
+			
+			% Duong giong
+			\draw[dashed,thin]
+			(0,1) node[left] {$1$} -- (A);
+			\foreach \P/\v in {A/4,B/8,C/2}{
+				\draw[dashed,thin]
+				(\P)--(\v,0)
+				node[below] {$\v$};
+			}
+			
+			% Qua trinh dang ap 1 sang 2
+			\draw[red,very thick] (A)--(B);
+			\draw[->,red,very thick] (A)--(6.3,1);
+			
+			% Qua trinh dang nhiet 2 sang 3
+			\draw[red,very thick,smooth,
+			samples=150,domain=2:8]
+			plot (\x,{8/\x});
+			
+			% Mui ten chi chieu bien doi
+			\draw[->,red,very thick,smooth,
+			samples=60,domain=6:3.8]
+			plot (\x,{8/\x});
+			
+			% Danh dau cac trang thai
+			\foreach \P/\g/\i in {A/90/1,B/45/2,C/90/3}{
+				\fill (\P) circle (1pt)
+				node[shift={(\g:7pt)}] {$(\i)$};
+			}
+		\end{tikzpicture}
+	}
+	\choiceTF
+	{\True Áp suất, nhiệt độ tuyệt đối và thể tích
+		là ba thông số trạng thái của lượng khí}
+	{Quá trình chuyển trạng thái của lượng khí không
+		phụ thuộc vào cách chuyển trạng thái mà chỉ
+		phụ thuộc vào trạng thái đầu và trạng thái cuối}
+	{Áp suất của lượng khí ở trạng thái (3) là
+		$3{,}5\ \mathrm{atm}$}
+	{\True Số mol của lượng khí xấp xỉ
+		$0{,}16\ \mathrm{mol}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item
+			Áp suất $p$, thể tích $V$ và nhiệt độ tuyệt đối
+			$T$ là ba thông số trạng thái đặc trưng cho
+			trạng thái của một lượng khí xác định.
+			
+			Ba thông số này liên hệ với nhau thông qua
+			phương trình trạng thái khí lí tưởng:
+			\[
+			pV=nRT.
+			\]
+			
+			\item 
+			Một lượng khí có thể chuyển từ trạng thái đầu
+			đến trạng thái cuối theo nhiều quá trình
+			khác nhau.
+			
+			Công và nhiệt lượng mà khối khí trao đổi với
+			môi trường phụ thuộc vào cách thực hiện
+			quá trình biến đổi trạng thái.
+			
+			Độ biến thiên nội năng chỉ phụ thuộc vào
+			trạng thái đầu và trạng thái cuối.
+			
+			\item
+			Từ đồ thị, ta có:
+			\[
+			\begin{aligned}
+				p_1&=p_2=1\ \mathrm{atm},\\
+				V_1&=4\ \text{lít},\\
+				V_3&=2\ \text{lít},\\
+				T_1&=300\ \mathrm{K},\\
+				T_2&=600\ \mathrm{K}.
+			\end{aligned}
+			\]
+			
+			Quá trình $(1)\rightarrow(2)$ là quá trình
+			đẳng áp. Áp dụng định luật Charles:
+			\[
+			\dfrac{V_1}{T_1}
+			=\dfrac{V_2}{T_2}.
+			\]
+			
+			Suy ra:
+			\[
+			V_2=\dfrac{V_1T_2}{T_1}
+			=\dfrac{4\cdot600}{300}
+			=8\ \text{lít}.
+			\]
+			
+			Quá trình $(2)\rightarrow(3)$ là quá trình
+			đẳng nhiệt nên:
+			\[
+			T_3=T_2=600\ \mathrm{K}.
+			\]
+			
+			Áp dụng định luật Boyle:
+			\[
+			p_2V_2=p_3V_3.
+			\]
+			
+			Suy ra:
+			\[
+			p_3=\dfrac{p_2V_2}{V_3}
+			=\dfrac{1\cdot8}{2}
+			=4\ \mathrm{atm}.
+			\]
+			
+			Vậy $p_3=4\ \mathrm{atm}$, không phải
+			$3{,}5\ \mathrm{atm}$.
+			
+			\item
+			Áp dụng phương trình trạng thái khí lí tưởng
+			tại trạng thái $(1)$:
+			\[
+			p_1V_1=nRT_1.
+			\]
+			
+			Đổi đơn vị:
+			\[
+			\begin{aligned}
+				p_1&=1{,}013\cdot10^5\ \mathrm{Pa},\\
+				V_1&=4\cdot10^{-3}\ \mathrm{m^3}.
+			\end{aligned}
+			\]
+			
+			Số mol của lượng khí là:
+			\[
+			n=\dfrac{p_1V_1}{RT_1}.
+			\]
+			
+			Thay số:
+			\[
+			n=\dfrac{1{,}013\cdot10^5
+				\cdot4\cdot10^{-3}}
+			{8{,}31\cdot300}
+			\approx0{,}1625\ \mathrm{mol}.
+			\]
+			
+			Vậy:
+			\[
+			\boxed{n\approx0{,}16\ \mathrm{mol}}.
+			\]
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+\dangbt{Nhận biết quá trình đẳng nhiệt và định luật Boyle}
+% ID: L12C2B9-13-DS
+% Mức: TH
+Xét các phát biểu sau, phát biểu nào đúng? Phát biểu nào sai?
+\choiceTF
+{\True Trong quá trình đẳng nhiệt của một lượng khí xác định — phát biểu đúng là: $pV$ không đổi.}
+{Trong quá trình đẳng nhiệt của một lượng khí xác định — phát biểu $p/T$ không đổi là đúng.}
+{\True Hệ thức đúng của định luật Boyle là — phát biểu đúng là: $p_1V_1=p_2V_2$.}
+{Hệ thức đúng của định luật Boyle là — phát biểu $V_1/T_1=V_2/T_2$ là đúng.}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Trong quá trình đẳng nhiệt của một lượng khí xác định — phát biểu đúng là: $pV$ không đổi. Vì: ịnh luật Boyle cho $pV=\text{hằng số}$ khi $T$ không đổi.
+\item (Sai) Trong quá trình đẳng nhiệt của một lượng khí xác định — phát biểu $p/T$ không đổi là đúng. Vì: nội dung không phù hợp.
+\item (Đúng) Hệ thức đúng của định luật Boyle là — phát biểu đúng là: $p_1V_1=p_2V_2$. Vì: Hai trạng thái đẳng nhiệt thỏa $p_1V_1=p_2V_2$.
+\item (Sai) Hệ thức đúng của định luật Boyle là — phát biểu $V_1/T_1=V_2/T_2$ là đúng. Vì: nội dung không phù hợp
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 23 =====
+\begin{bt}%[L12C2B9-TLN-12]
+	{\color{red}\footnotesize\ttfamily [L12C2B9-TLN-12]}\par %HienID
+	Một lượng khí biến đổi trạng thái đẳng nhiệt được biểu diễn trên hệ tọa độ $\left(p, \dfrac{1}{V}\right)$ bằng một đoạn thẳng kéo dài đi qua gốc tọa độ. Biết tại điểm có nghịch đảo thể tích lấy giá trị $\dfrac{1}{V} = 2\ \mathrm{l^{-1}}$ thì áp suất khí là $1{,}6\ \mathrm{atm}$. Tính áp suất của khối khí theo đơn vị $\mathrm{atm}$ tại điểm có $\dfrac{1}{V} = 5\ \mathrm{l^{-1}}$. 
+	\shortans{4}
+	\nguon{Dựa trên Câu 9.1 trang 39 Sách giáo khoa Vật lí 12 Kết nối tri thức với cuộc sống}
+	\loigiai{
+		Trong hệ tọa độ $\left(p, \dfrac{1}{V}\right)$, áp suất tỉ lệ thuận với nghịch đảo thể tích:
+		\[
+		\begin{aligned}
+			\dfrac{p_2}{p_1} &= \dfrac{\left(\dfrac{1}{V_2}\right)}{\left(\dfrac{1}{V_1}\right)} \\
+			p_2 &= p_1 \cdot \dfrac{\left(\dfrac{1}{V_2}\right)}{\left(\dfrac{1}{V_1}\right)} \\
+			&= 1{,}6 \cdot \dfrac{5}{2} \\
+			&= 4\ \mathrm{atm}.
+		\end{aligned}
+		\]
+		Kết luận: Áp suất của khối khí bằng $4\ \mathrm{atm}$.
+	}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}%[L12C2B9-TLN-10]
+	{\color{red}\footnotesize\ttfamily [L12C2B9-TLN-10]}\par %HienID
+	Một khối khí lí tưởng có áp suất $10^5\ \mathrm{Pa}$ ở thể tích $4\ \mathrm{l}$. Nếu nén đẳng nhiệt để áp suất của khối khí tăng thêm một lượng bằng $10^5\ \mathrm{Pa}$ thì thể tích lúc sau của khối khí bằng bao nhiêu lít?
+	\shortans{2}
+	\loigiai{
+		Áp suất lúc sau của khối khí là:
+		\[
+		\begin{aligned}
+			p_2 &= p_1 + \Delta p \\
+			&= 10^5 + 10^5 \\
+			&= 2 \cdot 10^5\ \mathrm{Pa}.
+		\end{aligned}
+		\]
+		Áp dụng định luật Boyle cho quá trình biến đổi đẳng nhiệt:
+		\[
+		\begin{aligned}
+			V_2 &= \dfrac{p_1 \cdot V_1}{p_2} \\
+			&= \dfrac{10^5 \cdot 4}{2 \cdot 10^5} \\
+			&= 2\ \mathrm{l}.
+		\end{aligned}
+		\]
+		Kết luận: Thể tích lúc sau của khối khí bằng $2\ \mathrm{l}$.
+	}
+\end{bt}
+
+% ===== Câu 25 =====
+\begin{bt}%[L12C2B9-TLN-18]
+	{\color{red}\footnotesize\ttfamily [L12C2B9-TLN-18]}\par %HienID
+	Một bọt khí ở sát mặt hồ có thể tích là $3\ \mathrm{cm^3}$. Khi chìm xuống đáy hồ nước sâu $30\ \mathrm{m}$ thì thể tích của bọt khí bằng bao nhiêu centimet khối? Biết áp suất khí quyển là $10^5\ \mathrm{Pa}$, khối lượng riêng của nước là $1000\ \mathrm{kg/m^3}$, gia tốc trọng trường $g = 10\ \mathrm{m/s^2}$ và coi nhiệt độ không đổi.
+	\shortans{0,75}
+	\loigiai{
+		Áp suất khí sát mặt hồ là $p_1 = 10^5\ \mathrm{Pa}$. Áp suất khí ở đáy hồ sâu $30\ \mathrm{m}$ là:
+		\[
+		\begin{aligned}
+			p_2 &= p_0 + \rho \cdot g \cdot h \\
+			&= 10^5 + 1000 \cdot 10 \cdot 30 \\
+			&= 4 \cdot 10^5\ \mathrm{Pa}.
+		\end{aligned}
+		\]
+		Áp dụng định luật Boyle cho bọt khí:
+		\[
+		\begin{aligned}
+			V_2 &= \dfrac{p_1 \cdot V_1}{p_2} \\
+			&= \dfrac{10^5 \cdot 3}{4 \cdot 10^5} \\
+			&= 0{,}75\ \mathrm{cm^3}.
+		\end{aligned}
+		\]
+		Kết luận: Thể tích bọt khí ở đáy hồ bằng $0{,}75\ \mathrm{cm^3}$.
+	}
+\end{bt}
+
+% ===== Câu 26 =====
+\begin{bt}%[L12C2B9-TLN-13]
+	{\color{red}\footnotesize\ttfamily [L12C2B9-TLN-13]}\par %HienID
+	Cho hai trạng thái $1$ và $2$ của một lượng khí lí tưởng nằm trên cùng một đường đẳng nhiệt trong hệ tọa độ $(p, V)$. Biết trạng thái $1$ có áp suất $2\ \mathrm{atm}$ và thể tích $6\ \mathrm{l}$. Khi trạng thái $2$ có áp suất là $1{,}5\ \mathrm{atm}$, tính thể tích tương ứng của lượng khí này theo đơn vị lít.
+	\shortans{8}
+	\loigiai{
+		Áp dụng định luật Boyle cho hai trạng thái cùng thuộc một đường đẳng nhiệt:
+		\[
+		\begin{aligned}
+			p_1 \cdot V_1 &= p_2 \cdot V_2 \\
+			V_2 &= \dfrac{p_1 \cdot V_1}{p_2} \\
+			&= \dfrac{2 \cdot 6}{1{,}5} \\
+			&= 8\ \mathrm{l}.
+		\end{aligned}
+		\]
+		Kết luận: Thể tích tương ứng của khối khí bằng $8\ \mathrm{l}$.
+	}
+\end{bt}
+
+% ===== Câu 27 =====
+\begin{bt}%[L12C2B9-TLN-4]
+	{\color{red}\footnotesize\ttfamily [L12C2B9-TLN-4]}\par %HienID
+	Nếu tích $p \cdot V$ của một lượng khí xác định có giá trị ban đầu là $1200\ \mathrm{Pa\cdot m^3}$. Sau khi khí dãn nở đẳng nhiệt đến thể tích gấp đôi thì tích $p \cdot V$ của khối khí lúc này bằng bao nhiêu $\mathrm{Pa\cdot m^3}$?
+	\shortans{1200}
+	\loigiai{
+		Theo định luật Boyle, đối với một lượng khí xác định ở nhiệt độ không đổi, tích số của áp suất và thể tích luôn là một hằng số bảo toàn:
+		\[
+		\begin{aligned}
+			p_2 \cdot V_2 &= p_1 \cdot V_1 \\
+			&= 1\,200\ \mathrm{Pa\cdot m^3}.
+		\end{aligned}
+		\]
+		Kết luận: Tích $p \cdot V$ lúc sau bằng $1\,200\ \mathrm{Pa\cdot m^3}$.
+	}
+\end{bt}
+
+% ===== Câu 28 =====
+\begin{bt}%[L12C2B9-TLN-16]
+	{\color{red}\footnotesize\ttfamily [L12C2B9-TLN-16]}\par %HienID
+	\immini[thm]{
+		Một bọt khí nổi lên từ đáy hồ nước sâu
+		$10\ \mathrm{m}$ lên sát mặt hồ.
+		Biết áp suất khí quyển trên mặt hồ là
+		$10^5\ \mathrm{Pa}$, khối lượng riêng
+		của nước là $1000\ \mathrm{kg/m^3}$
+		và lấy gia tốc trọng trường
+		$g=10\ \mathrm{m/s^2}$.
+		
+		Coi nhiệt độ không đổi. Thể tích bọt khí
+		khi sát mặt hồ gấp bao nhiêu lần thể tích
+		của nó ở đáy hồ?
+	}{
+		\begin{tikzpicture}[
+			scale=0.72,
+			transform shape,
+			>=Stealth,
+			line cap=round,
+			line join=round,
+			font=\scriptsize
+			]
+			% Mau nuoc
+			\definecolor{waterblue}{RGB}{204,232,247}
+			
+			% Ho nuoc
+			\fill[waterblue]
+			(0,0.4) rectangle (3.5,4.1);
+			
+			% Mat nuoc
+			\draw[thick,blue!70!black]
+			(0,4.1)--(3.5,4.1);
+			\draw[blue!60]
+			(0.1,4.18)
+			sin (0.35,4.24)
+			cos (0.6,4.18)
+			sin (0.85,4.12)
+			cos (1.1,4.18);
+			
+			\node[above] at (1.75,4.2)
+			{Mặt hồ};
+			\node[right] at (3.5,4.1)
+			{$p_0=10^5\ \mathrm{Pa}$};
+			
+			% Day ho
+			\fill[brown!35]
+			(0,0.15) rectangle (3.5,0.4);
+			\draw[thick,brown!65!black]
+			(0,0.4)--(3.5,0.4);
+			
+			\node[below] at (1.75,0.15)
+			{Đáy hồ};
+			
+			% Chieu sau
+			\draw[<->,thick,blue!75!black]
+			(0.35,0.55)--(0.35,4.0);
+			
+			
+			
+			% Bot khi o day
+			\shade[
+			ball color=white,
+			opacity=0.85
+			] (2.1,0.85) circle (0.13);
+			\draw[blue!70!black,thick]
+			(2.1,0.85) circle (0.13);
+			
+			\node[right] at (2.28,0.85)
+			{$V_1$};
+			
+			% Bot khi trung gian
+			\shade[ball color=white,opacity=0.85]
+			(2.35,1.65) circle (0.18);
+			\draw[blue!70!black]
+			(2.35,1.65) circle (0.18);
+			
+			\shade[ball color=white,opacity=0.85]
+			(2.45,2.45) circle (0.23);
+			\draw[blue!70!black]
+			(2.45,2.45) circle (0.23);
+			
+			% Bot khi gan mat nuoc
+			\shade[ball color=white,opacity=0.9]
+			(2.3,3.65) circle (0.34);
+			\draw[blue!70!black,thick]
+			(2.3,3.65) circle (0.34);
+			
+			\node[left] at (1.92,3.65)
+			{$V_2=2V_1$};
+			
+			% Huong noi
+			\draw[
+			->,
+			red!80!black,
+			very thick,
+			dashed
+			] (3.12,0.95)
+			.. controls (3.35,2.0)
+			and (3.35,3.0)
+			.. (3.1,3.65);
+			
+			\node[
+			rotate=90,
+			red!80!black
+			] at (3.37,2.5)
+			{Nổi lên};
+		\end{tikzpicture}
+	}
+	\shortans{2}
+	\nguon{Dựa trên Câu 9.7 trang 28 Sách bài tập Vật lí 12 Kết nối tri thức với cuộc sống}
+	\loigiai{
+		Áp suất tại đáy hồ sâu $10\ \mathrm{m}$ là:
+		\[
+		\begin{aligned}
+			p_1 &= p_0 + \rho \cdot g \cdot h \\
+			&= 10^5 + 1000 \cdot 10 \cdot 10 \\
+			&= 2 \cdot 10^5\ \mathrm{Pa}.
+		\end{aligned}
+		\]
+		Áp suất tại mặt hồ là $p_2 = 10^5\ \mathrm{Pa}$. Áp dụng định luật Boyle cho quá trình đẳng nhiệt của bọt khí:
+		\[
+		\begin{aligned}
+			\dfrac{V_2}{V_1} &= \dfrac{p_1}{p_2} \\
+			&= \dfrac{2 \cdot 10^5}{10^5} \\
+			&= 2.
+		\end{aligned}
+		\]
+		Kết luận: Thể tích bọt khí sát mặt hồ gấp $2$ lần thể tích ở đáy hồ.
+	}
+\end{bt}

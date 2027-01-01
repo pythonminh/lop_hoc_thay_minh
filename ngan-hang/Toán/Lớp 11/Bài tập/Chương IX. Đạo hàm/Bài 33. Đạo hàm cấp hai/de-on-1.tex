@@ -1,0 +1,414 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 33. Đạo hàm cấp hai
+% Số câu: 24
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T11C9B33-D1-24-TN
+	% Mức: TH
+	Cho hàm số $y=\sin^{2}2x$. Giá trị của biểu thức $y^{(3)}+y''+16y'+16y-8$ là
+	\choice
+	{$-8$}
+	{\True 0}
+	{8}
+	{$16\sin4x$}
+	\loigiai{
+		Ta có: $y=\sin^{2}2x\Rightarrow y=\dfrac{1-\cos4x}{2}\Rightarrow y'=2\sin4x\Rightarrow y''=8\cos4x\Rightarrow y^{(3)}=-32\sin4x$.
+
+		Khi đó $y^{(3)}+y''+16y'+16y-8=-32\sin4x+8\cos4x+32\sin4x+8(1-\cos4x)-8=0$.
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T11C9B33-D1-31-TN
+	% Mức: TH
+	Cho hàm số $y=\sin3x\cdot\cos x-\sin2x$. Giá trị của $y^{(10)}\left(\dfrac{\pi}{3}\right)$ gần nhất với số nào dưới đây?
+	\choice
+	{454492}
+	{2454493}
+	{454491}
+	{\True 454490}
+	\loigiai{
+		Ta có $y=\sin3x\cdot\cos x-\sin2x=\dfrac{1}{2}(\sin4x+\sin2x)-\sin2x=\dfrac{1}{2}(\sin4x-\sin2x)$.
+
+		Mặt khác theo quy nạp ta chứng minh được $(\sin ax)^{(n)}=(-1)^{n-1}a^{n}\sin\left(\dfrac{n\pi}{2}-ax\right)$.
+
+		Do đó $y^{(10)}(x)=\dfrac{1}{2}\left((-1)^{9}4^{10}\cdot\sin(5\pi-4x)-(-1)^{9}\cdot2^{10}\cdot\sin(5\pi-2x)\right)=\dfrac{1}{2}\left(-4^{10}\cdot\sin4x+2^{10}\sin2x\right)$
+
+		$\Rightarrow y^{(10)}\left(\dfrac{\pi}{3}\right)\approx454\,490{,}13$
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T11C9B33-D1-14-TN
+	% Mức: TH
+	Cho hàm số $y=\sin2x$. Khẳng định nào sau đây đúng?
+	\choice
+	{$4y-y''=0$}
+	{\True $4y+y''=0$}
+	{$y=y'\tan2x$}
+	{$y^{2}+(y')^{2}=4$}
+	\loigiai{
+		Ta có: $y'=2\cos2x\Rightarrow y''=-4\sin2x$.
+
+		Xét đáp án $A$, $4y-y''=4\sin2x+4\sin2x$.
+
+		Xét đáp án $B$, $4y+y''=4\sin2x-4\sin2x=0$.
+
+		Xét đáp án $C$, $y'\tan2x=2\cos2x\cdot\dfrac{\sin2x}{\cos2x}=2\sin2x\ne y$.
+
+		Xét đáp án $D$, $y^{2}+(y')^{2}=\sin^{2}2x+4\cos^{2}2x\ne4$.
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T11C9B33-D1-27-TN
+	% Mức: NB
+	Đạo hàm cấp $n$ của hàm số $y=\dfrac{2x+1}{x^{2}-3x+2}$ là
+	\choice
+	{$y^{(n)}=\dfrac{5\cdot(-1)^{n}\cdot n!}{(x-2)^{n+1}}+\dfrac{3\cdot(-1)^{n}\cdot n!}{(x-1)^{n+1}}$}
+	{$y^{(n)}=\dfrac{5\cdot(-1)^{n}\cdot n!}{(x+2)^{n+1}}-\dfrac{3\cdot(-1)^{n}\cdot n!}{(x-1)^{n+1}}$}
+	{$y^{(n)}=\dfrac{5\cdot(-1)^{n}\cdot n!}{(x-2)^{n+1}}:\dfrac{3\cdot(-1)^{n}\cdot n!}{(x-1)^{n+1}}$}
+	{\True $y^{(n)}=\dfrac{5\cdot(-1)^{n}\cdot n!}{(x-2)^{n+1}}-\dfrac{3\cdot(-1)^{n}\cdot n!}{(x-1)^{n+1}}$}
+	\loigiai{
+		Ta có: $y=\dfrac{5}{x-2}-\dfrac{3}{x-1}$.
+
+		Bằng quy nạp ta chứng minh được $y^{(n)}=\dfrac{5\cdot(-1)^{n}\cdot n!}{(x-2)^{n+1}}-\dfrac{3\cdot(-1)^{n}\cdot n!}{(x-1)^{n+1}}$.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T11C9B33-D1-25-TN
+	% Mức: TH
+	Đạo hàm cấp $n$ của hàm số $y=\cos2x$ là
+	\choice
+	{$y^{(n)}=(-1)^{n}\cos\left(2x+n\dfrac{\pi}{2}\right)$}
+	{$y^{(n)}=2^{n}\cos\left(2x+\dfrac{\pi}{2}\right)$}
+	{$y^{(n)}=2^{n+1}\cos\left(2x+n\dfrac{\pi}{2}\right)$}
+	{\True $y^{(n)}=2^{n}\cos\left(2x+n\dfrac{\pi}{2}\right)$}
+	\loigiai{
+		Ta có $y'=2\cos\left(2x+\dfrac{\pi}{2}\right);y''=2^{2}\cos\left(2x+2\dfrac{\pi}{2}\right);y'''=2^{3}\cos\left(2x+3\dfrac{\pi}{2}\right)$.
+
+		Bằng quy nạp ta chứng minh được $y^{(n)}=2^{n}\cos\left(2x+n\dfrac{\pi}{2}\right)$.
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T11C9B33-D1-30-TN
+	% Mức: TH
+	Đạo hàm cấp $n$ của hàm số $y=\sin2x$ là
+	\choice
+	{$y^{(n)}=2^{n+1}\sin\left(2x+n\dfrac{\pi}{2}\right)$}
+	{$y^{(n)}=2^{n-1}\sin\left(2x+n\dfrac{\pi}{2}\right)$}
+	{$y^{(n)}=2^{n}\sin\left(2x+\dfrac{\pi}{2}\right)$}
+	{\True $y^{(n)}=2^{n}\sin\left(2x+n\dfrac{\pi}{2}\right)$}
+	\loigiai{
+		Ta có: $y'=2\sin\left(2x+\dfrac{\pi}{2}\right),y''=2^{2}\sin\left(2x+2\dfrac{\pi}{2}\right),y'''=2^{3}\sin\left(2x+3\dfrac{\pi}{2}\right)$;...
+
+		Bằng phương pháp quy nạp ta chứng minh được $y^{(n)}=2^{n}\sin\left(2x+n\dfrac{\pi}{2}\right)$.
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T11C9B33-D1-13-TN
+	% Mức: NB
+	Đạo hàm cấp hai của hàm số $y=\sin5x\cos2x$ là
+	\choice
+	{$y''=49\sin7x+9\sin3x$}
+	{$y''=-49\sin7x-9\sin3x$}
+	{$y''=\dfrac{49}{2}\sin7x+\dfrac{9}{2}\sin3x$}
+	{\True $y''=-\dfrac{49}{2}\sin7x-\dfrac{9}{2}\sin3x$}
+	\loigiai{
+		Ta có: $y=\sin5x\cos2\mathrm{x}=\dfrac{1}{2}(\sin7x+\sin3x)$.
+
+		Do đó $y'=\dfrac{1}{2}(7\cos7x+3\cos3x) \Rightarrow y''=\dfrac{1}{2}(-49\sin7x-9\sin3x)$.
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T11C9B33-D1-32-TN
+	% Mức: VD
+	Cho hàm số $y=\sin\dfrac{x}{2}$. Đạo hàm $y^{(n)}$ là
+	\choice
+	{\True $\dfrac{1}{2^{n}}\sin\left(\dfrac{x}{2}+n\dfrac{\pi}{2}\right)$}
+	{$\sin\left(\dfrac{x}{2}+n\dfrac{\pi}{2}\right)$}
+	{$2^{n}\sin\left(\dfrac{x}{2}+n\dfrac{\pi}{2}\right)$}
+	{$\dfrac{1}{2^{n}}\sin\left(\dfrac{x}{2}+n\pi\right)$}
+	\loigiai{
+		Chứng minh bằng quy nạp $y^{(n)}=\dfrac{1}{2^{n}}\sin\left(\dfrac{x}{2}+\dfrac{n\pi}{2}\right)$. $(1)$
+
+		Với $n=1$ ta có $y'=\dfrac{1}{2}\cos\dfrac{x}{2}=\dfrac{1}{2}\sin\left(\dfrac{x}{2}+\dfrac{\pi}{2}\right)$.
+
+		Giả sử $(1)$ đúng với $n=k, k\in\mathbb{N}^{*}$ tức là ta có $y^{(k)}=\dfrac{1}{2^{k}}\sin\left(\dfrac{x}{2}+\dfrac{k\pi}{2}\right)$.
+
+		Chứng minh $(1)$ đúng với $n=k+1$ tức là cần chứng minh $y^{(k+1)}=\dfrac{1}{2^{k+1}}\sin\left(\dfrac{x}{2}+\dfrac{(k+1)\pi}{2}\right)$.
+
+		Thật vậy, ta có
+
+		$\left[y^{(k)}\right]'=\left[\dfrac{1}{2^{k}}\sin\left(\dfrac{x}{2}+\dfrac{k\pi}{2}\right)\right]'=\dfrac{1}{2^{k+1}}\cos\left(\dfrac{x}{2}+\dfrac{k\pi}{2}\right)=\dfrac{1}{2^{k+1}}\sin\left(\dfrac{x}{2}+\dfrac{(k+1)\pi}{2}\right)$.
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T11C9B33-D1-29-TN
+	% Mức: TH
+	Đạo hàm cấp 2021 của hàm số $f(x)=\cos(x+a)$ là
+	\choice
+	{$f^{(2021)}(x)=-\cos\left(x+a+\dfrac{\pi}{2}\right)$}
+	{$f^{(2021)}(x)=-\sin\left(x+a+\dfrac{\pi}{2}\right)$}
+	{\True $f^{(2021)}(x)=\cos\left(x+a+\dfrac{\pi}{2}\right)$}
+	{$f^{(2021)}(x)=\sin\left(x+a+\dfrac{\pi}{2}\right)$}
+	\loigiai{
+		Ta có $f'(x)=-\sin(x+a)=\cos\left(x+a+\dfrac{\pi}{2}\right)$;
+
+		$f''(x)=-\sin\left(x+a+\dfrac{\pi}{2}\right)=\cos\left(x+a+\dfrac{2\pi}{2}\right)$;
+
+		…
+
+		$f^{(2021)}(x)=\cos\left(x+a+\dfrac{2021\pi}{2}\right)=\cos\left(x+a+\dfrac{\pi}{2}\right)$.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T11C9B33-D1-20-TN
+	% Mức: TH
+	Cho hàm số $f(x)=\sqrt{2x-1}$.Giá trị của $f'''(1)$ bằng
+	\choice
+	{\True 3}
+	{$-3$}
+	{$\dfrac{3}{2}$}
+	{0}
+	\loigiai{
+		Ta có:
+
+		$f(x)=\sqrt{2x-1}\Rightarrow f'(x)=\dfrac{(2x-1)'}{2\sqrt{2x-1}}=\dfrac{1}{\sqrt{2x-1}}\Rightarrow f''(x)=\dfrac{-\left(\sqrt{2x-1}\right)'}{2x-1}=\dfrac{-1}{(2x-1)\sqrt{2x-1}}=\dfrac{-1}{\sqrt{(2x-1)^{3}}}$.
+
+		$\Rightarrow f'''(x)=\dfrac{\left(\sqrt{(2x-1)^{3}}\right)'}{(2x-1)^{3}}=\dfrac{3(2x-1)^{2}}{(2x-1)^{3}\sqrt{(2x-1)^{3}}}=\dfrac{3}{\sqrt{(2x-1)^{5}}}$.
+
+		Vậy $f'''(1)=3$.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T11C9B33-D1-28-TN
+	% Mức: TH
+	Đạo hàm cấp $n$ của hàm số $y=\dfrac{x}{x^{2}+5x+6}$ là
+	\choice
+	{$y^{(n)}=\dfrac{(-1)^{n}\cdot3\cdot n!}{(x+3)^{n+1}}+\dfrac{(-1)^{n}\cdot2\cdot n!}{(x+2)^{n+1}}$}
+	{$y^{(n)}=\dfrac{(-1)^{n}\cdot3\cdot n!}{(x+3)^{n}}-\dfrac{(-1)^{n}\cdot2\cdot n!}{(x+2)^{n}}$}
+	{$y^{(n)}=\dfrac{(-1)^{n}\cdot3\cdot n!}{(x+3)^{n-1}}-\dfrac{(-1)^{n}\cdot2\cdot n!}{(x+2)^{n-1}}$}
+	{\True $y^{(n)}=\dfrac{(-1)^{n}\cdot3\cdot n!}{(x+3)^{n+1}}-\dfrac{(-1)^{n}\cdot2\cdot n!}{(x+2)^{n+1}}$}
+	\loigiai{
+		Ta có: $x=3(x+2)-2(x+3);x^{2}+5x+6=(x+2)(x+3)$.
+
+		Suy ra $y=\dfrac{3}{x+3}-\dfrac{2}{x+2}$.
+
+		Mà $\left(\dfrac{1}{x+2}\right)^{(n)}=\dfrac{(-1)^{n}\cdot1^{n}\cdot n!}{(x+2)^{n+1}}=\dfrac{(-1)^{n}\cdot n!}{(x+2)^{n+1}},\left(\dfrac{1}{x+3}\right)^{(n)}=\dfrac{(-1)^{n}\cdot n!}{(x+3)^{n+1}}$
+
+		nên ta có $y^{(n)}=\dfrac{(-1)^{n}\cdot3\cdot n!}{(x+3)^{n+1}}-\dfrac{(-1)^{n}\cdot2\cdot n!}{(x+2)^{n+1}}$.
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T11C9B33-D1-21-TN
+	% Mức: NB
+	Cho hàm số $f(x)=\cos2x$. Tính $P=f''(\pi)$.
+	\choice
+	{$P=4$}
+	{$P=0$}
+	{\True $P=-4$}
+	{$P=-1$}
+	\loigiai{
+		Ta có: $f'(x)=-2\sin2x\Rightarrow f''(x)=-4\cos2x$.
+
+		Do đó: $f''(\pi)=-4$.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=\sin x$.
+\choiceTF
+{\True $y''=-\sin x$.}
+{\True $y''+y=0$ với mọi $x$.}
+{$y''\left(\dfrac{\pi}2\right)=1$.}
+{\True $y''=0$ khi $x=k\pi$ $(k\in\mathbb Z)$.}
+\loigiai{
+\begin{itemchoice}
+\item $y'=\cos x$ nên $y''=-\sin x$.
+\item $-\sin x+\sin x=0$.
+\item $y''\left(\dfrac{\pi}2\right)=-\sin\dfrac{\pi}2=-1$.
+\item $\sin x=0\Leftrightarrow x=k\pi$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+% Mức: NB
+Cho hàm số $f(x)=x^4-2x^3+x$.
+\choiceTF
+{\True $f'(x)=4x^3-6x^2+1$.}
+{\True $f''(x)=12x^2-12x$.}
+{\True $f''(1)=0$.}
+{$f''(-1)=0$.}
+\loigiai{
+\begin{itemchoice}
+\item Lấy đạo hàm từng số hạng.
+\item Lấy đạo hàm của $f'(x)$.
+\item $f''(1)=12-12=0$.
+\item $f''(-1)=12+12=24$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+% Mức: TH
+Cho hai hàm số $f(x)=e^{3x}$ và $g(x)=\cos2x$.
+\choiceTF
+{\True $f''(x)=9e^{3x}$.}
+{\True $f''(0)=9$.}
+{$g''(x)=4\cos2x$.}
+{\True $g''\left(\dfrac{\pi}2\right)=4$.}
+\loigiai{
+\begin{itemchoice}
+\item $f'(x)=3e^{3x}$, $f''(x)=9e^{3x}$.
+\item $f''(0)=9e^0=9$.
+\item $g'(x)=-2\sin2x$ nên $g''(x)=-4\cos2x$.
+\item $g''\left(\dfrac{\pi}2\right)=-4\cos\pi=4$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+% Mức: VD
+Một chất điểm chuyển động thẳng với phương trình $s(t)=-t^3+6t^2+2t$ ($s$ tính bằng mét, $0\le t\le4$ tính bằng giây).
+\choiceTF
+{\True Vận tốc của chất điểm là $v(t)=-3t^2+12t+2$.}
+{\True Gia tốc tại $t=1$ là $6$ $\mathrm{m/s^2}$.}
+{\True Gia tốc bằng $0$ tại $t=2$.}
+{Vận tốc lớn nhất của chất điểm là $12$ m/s.}
+\loigiai{
+\begin{itemchoice}
+\item $v(t)=s'(t)$.
+\item $a(t)=s''(t)=-6t+12$ nên $a(1)=6$.
+\item $-6t+12=0\Leftrightarrow t=2$.
+\item $v(t)=-3(t-2)^2+14$ nên vận tốc lớn nhất là $14$ m/s, đạt được khi $t=2$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+% Mức: VD
+Một xe chuyển động thẳng với vận tốc $v(t)=2t^2-8t+10$ (m/s), $t\ge0$ tính bằng giây. Tính gia tốc của xe (đơn vị $\mathrm{m/s^2}$) tại thời điểm $t\gt 0$ mà vận tốc bằng $10$ m/s.
+\shortans{8}
+\loigiai{
+$2t^2-8t+10=10\Leftrightarrow t=0$ hoặc $t=4$. Lấy $t=4$. $a(t)=v'(t)=4t-8$ nên $a(4)=8$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=\dfrac1x$. Tính $y''(1)$.
+\shortans{2}
+\loigiai{
+$y'=-\dfrac1{x^2}$, $y''=\dfrac2{x^3}$ nên $y''(1)=2$.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=(x+1)^4$. Tính $y''(1)$.
+\shortans{48}
+\loigiai{
+$y'=4(x+1)^3$, $y''=12(x+1)^2$ nên $y''(1)=48$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+% Mức: NB
+Cho hàm số $y=x^3$. Tính $y''(2)$.
+\shortans{12}
+\loigiai{
+$y'=3x^2$, $y''=6x$ nên $y''(2)=12$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=x^3-6x^2+1$. Tìm nghiệm của phương trình $y''=0$.
+\shortans{2}
+\loigiai{
+$y'=3x^2-12x$, $y''=6x-12=0\Leftrightarrow x=2$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+% Mức: VD
+Cho hàm số $y=e^{2x}$. Tìm $m$ để $y''-5y'+my=0$ với mọi $x$.
+\shortans{6}
+\loigiai{
+$y'=2e^{2x}$, $y''=4e^{2x}$. $y''-5y'+my=(4-10+m)e^{2x}=0$ với mọi $x$ nên $m=6$.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+	% ID: T11C9B33-D1-05-TL
+	% Mức: TH
+	Cho hàm số $y=\dfrac{\sin^{3}x+\cos^{3}x}{1-\sin x\cdot\cos x}$. Chứng minh $y''+y=0$.
+	\loigiai{
+		Ta có: $y=\dfrac{(\sin x+\cos x)\left(\sin^{2}x+\cos^{2}x-\sin x\cos x\right)}{1-\sin x\cos x}$
+
+		$=\dfrac{(\sin x\cos x)(1-\sin x\cos x)}{1-\sin x\cos x}=\sin x+\cos x$
+
+		$\Rightarrow y'=\cos x-\sin x\Rightarrow y''=-\sin x-\cos x$.
+
+		Ta có $y''+y=0\Leftrightarrow-\sin x-\cos x+\sin x+\cos x=0\Leftrightarrow0=0$ (điều phải chứng minh).
+	}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+	% ID: T11C9B33-D1-02-TL
+	% Mức: TH
+	Tìm đạo hàm cấp 5 của hàm số $y=\sin^{2}2x$.
+	\loigiai{
+		Ta có $y=\sin^{2}2x=\dfrac{1}{2}(1-\cos4x)$
+
+		$\Rightarrow y'=2\sin4x\Rightarrow y''=8\cos4x\Rightarrow y'''=-32\sin4x$
+
+		$\Rightarrow y^{(4)}=-128\cos4x\Rightarrow y^{(5)}=512\sin4x$
+	}
+\end{bt}

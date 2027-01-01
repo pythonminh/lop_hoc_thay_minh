@@ -1,0 +1,432 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+% Số câu: 28
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+% Mức: TH
+Thể tích khối cầu bán kính $r$ là $V=\dfrac43\pi r^3$. Tốc độ thay đổi của thể tích theo bán kính khi $r=3$ cm là
+\choice
+{$12\pi\ \mathrm{cm^3/cm}$}
+{$27\pi\ \mathrm{cm^3/cm}$}
+{\True $36\pi\ \mathrm{cm^3/cm}$}
+{$108\pi\ \mathrm{cm^3/cm}$}
+\loigiai{
+$V'(r)=4\pi r^2$ nên $V'(3)=36\pi$.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T12C1B5-P028-TN
+	% Mức: VD
+	Một doanh nghiệp bán xe gắn máy, trong đó có loại xe A bán ế nhất với giá mua vào mỗi chiếc xe là $26$ triệu đồng và bán ra $30$ triệu đồng, với giá bán này thì số lượng bán một năm là $600$ chiếc. Theo tính toán, nếu giảm $1$ triệu đồng mỗi chiếc thì số lượng xe bán ra trong một năm sẽ tăng thêm $200$ chiếc. Hỏi cửa hàng định giá bán loại xe đó bao nhiêu thì lợi nhuận thu được là lớn nhất?
+	\choice
+	{$29$ triệu đồng}
+	{$27{,}5$ triệu đồng}
+	{\True $29{,}5$ triệu đồng}
+	{$27$ triệu đồng}
+	\loigiai{
+		Gọi $x$ (triệu đồng) là số tiền giảm, $0\le x\le 4$. Lợi nhuận là $f(x)=(4-x)(600+200x)=-200x^2+200x+2\,400$, lớn nhất khi $x=0{,}5$. Vậy giá bán là $29{,}5$ triệu đồng.
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T12C1B5-P027-TN
+	% Mức: VD
+	Một xe khách chở tối đa được $60$ hành khách một chuyến. Nếu một chuyến chở được $m$ hành khách thì giá tiền cho mỗi hành khách được tính là $\left(300-\dfrac{5m}{2}\right)^2$ (đồng). Số hành khách trên mỗi chuyến xe để nhà xe thu được nhiều tiền nhất là
+	\choice
+	{$30$}
+	{\True $40$}
+	{$50$}
+	{$60$}
+	\loigiai{
+		Số tiền thu được là $f(m)=m\left(300-\dfrac{5m}{2}\right)^2$, $0\le m\le 60$.\\
+		$f'(m)=\left(300-\dfrac{5m}{2}\right)\left(300-\dfrac{15m}{2}\right)=0\Leftrightarrow m=40$ (vì $m\le 60$).\\
+		$f(40)=1\,600\,000>f(60)=1\,350\,000$. Vậy cần chở $40$ hành khách.
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T12C1B5-P003-TN
+	% Mức: TH
+	Thể tích nước của một bể bơi sau $t$ phút bơm tính theo công thức $V(t)=\dfrac{1}{100}\left(30t^3-\dfrac{t^4}{4}\right)$ $(0\le t\le 90)$. Tốc độ bơm nước tại thời điểm $t$ được tính bởi $v(t)=V'(t)$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True Tốc độ bơm giảm từ phút thứ $60$ đến phút thứ $90$}
+	{Tốc độ bơm luôn giảm}
+	{Tốc độ bơm tăng từ phút thứ $0$ đến phút thứ $75$}
+	{Tốc độ bơm luôn tăng}
+	\loigiai{
+		Ta có $v(t)=\dfrac{1}{100}(90t^2-t^3)$, $v'(t)=\dfrac{1}{100}(180t-3t^2)=0\Leftrightarrow t=0$ hoặc $t=60$.\\
+		$v'(t)>0$ trên $(0;60)$ và $v'(t)<0$ trên $(60;90)$ nên tốc độ bơm tăng đến phút thứ $60$ rồi giảm.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T12C1B5-P005-TN
+	% Mức: TH
+	Một vật chuyển động theo quy luật $s=-\dfrac{1}{2}t^3+6t^2$ với $t$ (giây) là khoảng thời gian tính từ khi vật bắt đầu chuyển động và $s$ (mét) là quãng đường vật di chuyển được trong khoảng thời gian đó. Trong khoảng thời gian $6$ giây kể từ khi bắt đầu chuyển động, vận tốc lớn nhất của vật đạt được bằng
+	\choice
+	{\True $24\ \mathrm{m/s}$}
+	{$108\ \mathrm{m/s}$}
+	{$18\ \mathrm{m/s}$}
+	{$64\ \mathrm{m/s}$}
+	\loigiai{
+		Ta có $v(t)=-\dfrac{3}{2}t^2+12t=-\dfrac{3}{2}(t-4)^2+24\le 24$, dấu bằng xảy ra khi $t=4\in[0;6]$. Vậy vận tốc lớn nhất là $24\ \mathrm{m/s}$.
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+% Mức: VD
+Từ một tấm bìa hình vuông cạnh $12$ cm, người ta cắt ở bốn góc bốn hình vuông bằng nhau cạnh $x$ cm rồi gập thành hộp không nắp. Thể tích hộp lớn nhất khi $x$ bằng
+\choice
+{$3$}
+{$4$}
+{\True $2$}
+{$1$}
+\loigiai{
+$V=x(12-2x)^2$ với $0\lt x\lt 6$. $V'=(12-2x)(12-6x)=0$ khi $x=2$ (loại $x=6$). $V$ tăng trên $(0;2)$, giảm trên $(2;6)$ nên lớn nhất khi $x=2$.
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T12C1B5-P029-TN
+	% Mức: VD
+	Một công ty du lịch dự định tổ chức một tua xuyên Việt. Nếu giá tua là $2$ triệu đồng thì sẽ có khoảng $150$ người tham gia. Để kích thích mọi người tham gia, công ty quyết định giảm giá và cứ mỗi lần giảm giá tua $100$ nghìn đồng thì sẽ có thêm $20$ người tham gia. Hỏi công ty phải bán giá tua là bao nhiêu để doanh thu từ tua là lớn nhất?
+	\choice
+	{\True $1\,375\,000$ đồng}
+	{$3\,781\,250$ đồng}
+	{$2\,500\,000$ đồng}
+	{$3\,000\,000$ đồng}
+	\loigiai{
+		Gọi $x$ (triệu đồng) là giá tua. Số người tham gia là $150+20\cdot\dfrac{2-x}{0{,}1}=550-200x$. Doanh thu là $f(x)=x(550-200x)=-200x^2+550x$, lớn nhất khi $x=\dfrac{550}{400}=1{,}375$. Vậy giá tua là $1\,375\,000$ đồng.
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+% Mức: VDC
+Một cửa hàng bán $100$ sản phẩm mỗi ngày với giá $50$ nghìn đồng một sản phẩm. Cứ tăng giá thêm $1$ nghìn đồng thì số sản phẩm bán được giảm $1$. Để doanh thu mỗi ngày lớn nhất, giá bán một sản phẩm là
+\choice
+{$60$ nghìn đồng}
+{$100$ nghìn đồng}
+{$80$ nghìn đồng}
+{\True $75$ nghìn đồng}
+\loigiai{
+Tăng giá thêm $x$ nghìn đồng thì doanh thu là $R(x)=(50+x)(100-x)$. $R'(x)=50-2x=0$ khi $x=25$. Giá bán là $75$ nghìn đồng.
+}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+% Mức: VD
+Một viên đá rơi xuống mặt hồ tạo ra gợn sóng hình tròn có bán kính tăng đều $0{,}5$ m mỗi giây. Khi bán kính bằng $4$ m, diện tích hình tròn tăng với tốc độ
+\choice
+{\True $4\pi\ \mathrm{m^2/s}$}
+{$8\pi\ \mathrm{m^2/s}$}
+{$2\pi\ \mathrm{m^2/s}$}
+{$16\pi\ \mathrm{m^2/s}$}
+\loigiai{
+$S=\pi r^2$ nên $S'(t)=2\pi r\cdot r'(t)=2\pi\cdot4\cdot0{,}5=4\pi$ ($\mathrm{m^2/s}$).
+}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T12C1B5-P001-TN
+	% Mức: TH
+	Công suất $P$ (đơn vị W) của một mạch điện được cung cấp bởi một nguồn pin $12\ \mathrm{V}$ được cho bởi công thức $P=12I-0{,}5I^2$ với $I$ (đơn vị A) là cường độ dòng điện. Công suất tối đa của mạch điện bằng
+	\choice
+	{\True $72\ \mathrm{W}$}
+	{$12\ \mathrm{W}$}
+	{$\dfrac{1}{192}\ \mathrm{W}$}
+	{$\dfrac{23}{2}\ \mathrm{W}$}
+	\loigiai{
+		Ta có $P'(I)=12-I=0\Leftrightarrow I=12$; $P'(I)$ đổi dấu từ dương sang âm khi qua $I=12$. Vậy $P_{\max}=P(12)=72\ \mathrm{W}$.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T12C1B5-P015-TN
+	% Mức: TH
+	Khi nuôi cá thí nghiệm trong hồ, một nhà khoa học đã nhận thấy rằng: nếu trên mỗi đơn vị diện tích của mặt hồ có $n$ con cá thì trung bình mỗi con cá sau một vụ cân nặng là $P(n)=480-20n$ (g). Hỏi phải thả bao nhiêu con cá trên một đơn vị diện tích của mặt hồ để sau một vụ thu hoạch được nhiều cá nhất?
+	\choice
+	{$14$}
+	{$13$}
+	{\True $12$}
+	{$11$}
+	\loigiai{
+		Khối lượng cá thu được là $f(n)=n(480-20n)=-20(n-12)^2+2\,880\le 2\,880$, dấu bằng xảy ra khi $n=12$.
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T12C1B5-P002-TN
+	% Mức: TH
+	Để giảm nhiệt độ trong phòng từ $28^\circ\mathrm{C}$, một hệ thống làm mát được phép hoạt động trong $10$ phút. Gọi $T$ (đơn vị $^\circ\mathrm{C}$) là nhiệt độ phòng ở phút thứ $t$, được cho bởi công thức $T=-0{,}008t^3-0{,}16t+28$ với $t\in[1;10]$. Nhiệt độ thấp nhất trong phòng đạt được trong thời gian $10$ phút kể từ khi hệ thống làm mát bắt đầu hoạt động là
+	\choice
+	{$27{,}832^\circ\mathrm{C}$}
+	{\True $18{,}4^\circ\mathrm{C}$}
+	{$26{,}2^\circ\mathrm{C}$}
+	{$25{,}312^\circ\mathrm{C}$}
+	\loigiai{
+		Ta có $T'(t)=-0{,}024t^2-0{,}16<0$ nên $T(t)$ nghịch biến trên $[1;10]$. Nhiệt độ thấp nhất là $T(10)=-8-1{,}6+28=18{,}4^\circ\mathrm{C}$.
+	}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+% Mức: TH
+Một vật chuyển động thẳng với quãng đường $s(t)=t^3-3t^2+5t$ ($s$ tính bằng mét, $t$ tính bằng giây). Vận tốc của vật tại thời điểm $t=2$ giây là
+\choice
+{$6$ m/s}
+{$2$ m/s}
+{$17$ m/s}
+{\True $5$ m/s}
+\loigiai{
+$v(t)=s'(t)=3t^2-6t+5$ nên $v(2)=12-12+5=5$ (m/s).
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+% Mức: VD
+Người ta dùng $40$ m lưới để rào một mảnh vườn hình chữ nhật có một cạnh giáp tường (cạnh giáp tường không cần rào). Diện tích lớn nhất của mảnh vườn là
+\choice
+{$100\ \mathrm{m^2}$}
+{\True $200\ \mathrm{m^2}$}
+{$400\ \mathrm{m^2}$}
+{$150\ \mathrm{m^2}$}
+\loigiai{
+Gọi cạnh vuông góc với tường là $x$ (m), cạnh kia là $40-2x$. $S=x(40-2x)$, $S'=40-4x=0$ khi $x=10$. Diện tích lớn nhất là $10\cdot20=200$ ($\mathrm{m^2}$).
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+	% ID: T12C1B5-P004-TN
+	% Mức: TH
+	Một vật chuyển động theo quy luật $s=-\dfrac{1}{2}t^3+9t^2$ với $t$ (giây) là khoảng thời gian tính từ lúc bắt đầu chuyển động và $s$ (mét) là quãng đường vật đi được trong khoảng thời gian đó. Trong khoảng thời gian $10$ giây kể từ lúc bắt đầu chuyển động, vận tốc lớn nhất của vật đạt được bằng
+	\choice
+	{$216\ \mathrm{m/s}$}
+	{$30\ \mathrm{m/s}$}
+	{$400\ \mathrm{m/s}$}
+	{\True $54\ \mathrm{m/s}$}
+	\loigiai{
+		Ta có $v(t)=-\dfrac{3}{2}t^2+18t=-\dfrac{3}{2}(t-6)^2+54\le 54$, dấu bằng xảy ra khi $t=6\in[0;10]$. Vậy vận tốc lớn nhất là $54\ \mathrm{m/s}$.
+	}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+% Mức: NB
+Nếu đại lượng $y$ phụ thuộc đại lượng $x$ theo hàm số $y=f(x)$ thì tốc độ thay đổi tức thời của $y$ theo $x$ tại $x=a$ là
+\choice
+{$f(a)$}
+{\True $f'(a)$}
+{$\dfrac{f(a)}a$}
+{$f''(a)$}
+\loigiai{
+Tốc độ thay đổi tức thời của $y$ theo $x$ tại $x=a$ là đạo hàm $f'(a)$.
+}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+% Mức: TH
+Hai số dương có tổng bằng $20$. Tích của hai số đó lớn nhất bằng
+\choice
+{\True $100$}
+{$96$}
+{$200$}
+{$400$}
+\loigiai{
+Gọi một số là $x$, tích là $f(x)=x(20-x)$, $0\lt x\lt 20$. $f'(x)=20-2x=0$ khi $x=10$. Giá trị lớn nhất là $f(10)=100$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+% Mức: VD
+Số lượng vi khuẩn trong một mẻ nuôi cấy sau $t$ giờ là $N(t)=500+80t^2-5t^3$ (con), $0\le t\le10$. Tốc độ tăng của vi khuẩn lớn nhất tại thời điểm
+\choice
+{\True $t=\dfrac{16}3$ giờ}
+{$t=\dfrac{32}3$ giờ}
+{$t=8$ giờ}
+{$t=10$ giờ}
+\loigiai{
+Tốc độ tăng là $N'(t)=160t-15t^2$. Có $N''(t)=160-30t=0$ khi $t=\dfrac{16}3$, thuộc $[0;10]$. Đây là đỉnh của parabol quay bề lõm xuống nên $N'(t)$ lớn nhất tại đó.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}
+	% ID: T12C1B5-P017-DS
+	% Mức: TH
+	Một loại thuốc được dùng cho một bệnh nhân. Biết rằng nồng độ thuốc trong máu của bệnh nhân sau khi tiêm vào cơ thể $t$ giờ được cho bởi hàm số $c(t)=\dfrac{t}{t^2+1}$ (mg/L).
+	\choiceTF
+	{\True Nồng độ thuốc trong máu của bệnh nhân sau $3$ giờ là $c(3)=\dfrac{3}{10}$ (mg/L).}
+	{\True Đạo hàm của hàm số $c(t)$ là $c'(t)=\dfrac{1-t^2}{(t^2+1)^2}$.}
+	{Nồng độ thuốc trong máu của bệnh nhân cao nhất khi $t=\dfrac{1}{2}$.}
+	{Nồng độ thuốc trong máu của bệnh nhân tăng trong khoảng $t\in(0;2)$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $c(3)=\dfrac{3}{9+1}=\dfrac{3}{10}$ (mg/L).
+			\item $c'(t)=\dfrac{(t^2+1)-t\cdot 2t}{(t^2+1)^2}=\dfrac{1-t^2}{(t^2+1)^2}$.
+			\item $c'(t)=0\Leftrightarrow t=1$, đạo hàm đổi dấu từ dương sang âm nên nồng độ cao nhất khi $t=1$.
+			\item $c'(t)>0$ khi $0<t<1$ và $c'(t)<0$ khi $t>1$ nên nồng độ chỉ tăng trong khoảng $(0;1)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+	% ID: T12C1B5-P032-DS
+	% Mức: VD
+	Tại một cơ sở sản xuất nước tinh khiết, nếu mỗi ngày cơ sở này sản xuất $x\ \mathrm{(m^3)}$ nước tinh khiết thì phải chi phí các khoản sau: $5$ triệu đồng chi phí cố định; $0{,}15$ triệu đồng cho mỗi mét khối sản phẩm; $0{,}0005x^2$ triệu đồng chi phí bảo dưỡng máy móc. Biết công suất tối đa mỗi ngày của cơ sở này là $200\ \mathrm{m^3}$. Gọi $C(x)$ là chi phí sản xuất $x\ \mathrm{(m^3)}$ sản phẩm mỗi ngày và $\overline{c}(x)$ là chi phí trung bình mỗi mét khối sản phẩm.
+	\choiceTF
+	{\True $C(x)=0{,}0005x^2+0{,}15x+5$.}
+	{\True $\overline{c}(x)=0{,}0005x+0{,}15+\dfrac{5}{x}$.}
+	{Chi phí sản xuất $100\ \mathrm{m^3}$ nước tinh khiết là $20$ triệu đồng.}
+	{\True Chi phí trung bình giảm dần khi sản lượng nước tinh khiết trong ngày tăng nhưng không vượt quá $100\ \mathrm{m^3}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Tổng ba khoản chi phí là $5+0{,}15x+0{,}0005x^2$.
+			\item $\overline{c}(x)=\dfrac{C(x)}{x}=0{,}0005x+0{,}15+\dfrac{5}{x}$.
+			\item $C(100)=5+15+5=25$ (triệu đồng).
+			\item $\overline{c}'(x)=0{,}0005-\dfrac{5}{x^2}<0\Leftrightarrow 0<x<100$ nên chi phí trung bình giảm trên $(0;100)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+	% ID: T12C1B5-P006-DS
+	% Mức: VD
+	Vào lúc $12$ giờ trưa, tàu $B$ đang nằm ở vị trí $O$, tàu $A$ cách tàu $B$ $12\ \mathrm{km}$. Tàu $A$ đang di chuyển về phía $O$ với vận tốc $12\ \mathrm{km/h}$ và tiếp tục di chuyển như vậy cả ngày. Tàu $B$ có vận tốc $8\ \mathrm{km/h}$, di chuyển theo hướng vuông góc với hướng đi của tàu $A$ và tiếp tục di chuyển như vậy cả ngày. Quãng đường tàu $A$ và tàu $B$ di chuyển được sau $t$ (giờ) (tính từ lúc $12$ giờ trưa) lần lượt là $S_A$ và $S_B$.
+	\choiceTF
+	{\True $S_A=12t\ \mathrm{(km)}$ và $S_B=8t\ \mathrm{(km)}$.}
+	{Khoảng cách giữa hai tàu được xác định bởi công thức $S=\sqrt{S_A^2+S_B^2}\ \mathrm{(km)}$.}
+	{Lúc $13$ giờ, khoảng cách giữa hai tàu bằng $8\sqrt{10}\ \mathrm{km}$.}
+	{Lúc $13$ giờ, tốc độ thay đổi khoảng cách giữa hai tàu bằng $\dfrac{22\sqrt{10}}{5}\ \mathrm{km/h}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Quãng đường bằng vận tốc nhân thời gian nên $S_A=12t$, $S_B=8t$.
+			\item Sau $t$ giờ, tàu $A$ cách $O$ một khoảng $|12-12t|$, tàu $B$ cách $O$ một khoảng $8t$. Do đó $S=\sqrt{(12-S_A)^2+S_B^2}=\sqrt{(12-12t)^2+64t^2}$.
+			\item Lúc $13$ giờ thì $t=1$, tàu $A$ ở đúng vị trí $O$ nên $S(1)=8\ \mathrm{km}$.
+			\item $S'(t)=\dfrac{-12(12-12t)+64t}{S(t)}$ nên $S'(1)=\dfrac{64}{8}=8\ \mathrm{km/h}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+	% ID: T12C1B5-P031-DS
+	% Mức: VD
+	Chi phí nhiên liệu của một chiếc tàu chạy trên sông được chia làm hai phần. Phần thứ nhất không phụ thuộc vào vận tốc và bằng $480$ nghìn đồng trên $1$ giờ. Phần thứ hai tỉ lệ thuận với lập phương của vận tốc, khi $v=10\ \mathrm{km/h}$ thì phần thứ hai bằng $30$ nghìn đồng/giờ.
+	\choiceTF
+	{\True Khi vận tốc $v=10\ \mathrm{km/h}$ thì chi phí nhiên liệu cho phần thứ nhất trên $1\ \mathrm{km}$ đường sông là $48\,000$ đồng.}
+	{Hàm số xác định tổng chi phí nhiên liệu (nghìn đồng) trên $1\ \mathrm{km}$ đường sông với vận tốc $x\ \mathrm{(km/h)}$ là $f(x)=\dfrac{480}{x}+0{,}03x^3$.}
+	{\True Khi vận tốc $v=30\ \mathrm{km/h}$ thì tổng chi phí nhiên liệu trên $1\ \mathrm{km}$ đường sông là $43\,000$ đồng.}
+	{\True Vận tốc của tàu để tổng chi phí nhiên liệu trên $1\ \mathrm{km}$ đường sông nhỏ nhất là $v=20\ \mathrm{km/h}$.}
+	\loigiai{
+		Phần thứ hai trên $1$ giờ là $kx^3$ với $k\cdot 10^3=30$ nên $k=0{,}03$. Thời gian đi $1\ \mathrm{km}$ là $\dfrac{1}{x}$ giờ.
+		\begin{itemchoice}
+			\item $\dfrac{480}{10}=48$ (nghìn đồng).
+			\item $f(x)=\dfrac{1}{x}\left(480+0{,}03x^3\right)=\dfrac{480}{x}+0{,}03x^2$.
+			\item $f(30)=16+27=43$ (nghìn đồng).
+			\item $f'(x)=-\dfrac{480}{x^2}+0{,}06x=0\Leftrightarrow x^3=8\,000\Leftrightarrow x=20$; $f'(x)$ đổi dấu từ âm sang dương khi qua $x=20$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 23 =====
+\begin{ex}
+	% ID: T12C1B5-P040-TLN
+	% Mức: VDC
+	Một doanh nghiệp sản xuất đồ gỗ nội thất cần mỗi ngày $5$ khối gỗ để làm các sản phẩm. Chi phí một lần vận chuyển gỗ từ cơ sở cung cấp đến nơi sản xuất là $8$ triệu đồng, chi phí lưu kho của $1$ khối gỗ là $200$ nghìn đồng trên $1$ ngày. Mỗi lần vận chuyển, gỗ được đưa đến đầu ngày làm việc và lượng gỗ được vận chuyển vừa đủ cho doanh nghiệp sử dụng từ ngày hôm đó cho đến lần vận chuyển tiếp theo. Hỏi doanh nghiệp cần vận chuyển gỗ mấy ngày một lần để chi phí trung bình trong một ngày là nhỏ nhất?
+	\shortans[oly]{4}
+	\loigiai{
+		Gọi $x$ là số ngày giữa hai lần vận chuyển ($x\in\mathbb{N}^*$). Lượng gỗ trong kho ở đầu các ngày lần lượt là $5x;5(x-1);\ldots;5$ (khối) nên chi phí lưu kho là $0{,}2\cdot 5\cdot\dfrac{x(x+1)}{2}$ (triệu đồng).\\
+		Chi phí trung bình một ngày là $f(x)=\dfrac{8}{x}+\dfrac{x+1}{2}\ge 2\sqrt{\dfrac{8}{x}\cdot\dfrac{x}{2}}+\dfrac{1}{2}=4{,}5$, dấu bằng xảy ra khi $\dfrac{8}{x}=\dfrac{x}{2}\Leftrightarrow x=4$.\\
+		Vậy cần vận chuyển $4$ ngày một lần.
+	}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+	% ID: T12C1B5-P042-TLN
+	% Mức: VDC
+	Để hạn chế vi phạm thời gian làm việc, giám đốc công ty quyết định xử lí bằng cách phạt tiền. Trong một tháng, tỉ lệ công nhân vi phạm đúng $k$ lần $(1\le k\le 2)$ là $t_k=\dfrac{N_k}{N}$ (trong đó $N_k$ là số công nhân vi phạm đúng $k$ lần, $N$ là tổng số công nhân). Nếu mỗi công nhân nộp phạt $x$ nghìn đồng $(60\le x\le 300)$ khi vi phạm lần thứ nhất và nộp phạt $x-20$ nghìn đồng khi vi phạm lần thứ hai thì $t_1=\dfrac{36}{x+10}$ và $t_2=\dfrac{4}{x-30}$ (không có công nhân nào vi phạm quá hai lần). Biết rằng $N$ không đổi và bằng $2\,400$. Tổng số tiền nộp phạt trong một tháng ít nhất là bao nhiêu triệu đồng (làm tròn kết quả đến hàng đơn vị)?
+	\shortans[oly]{103}
+	\loigiai{
+		Người vi phạm đúng một lần nộp $x$, người vi phạm đúng hai lần nộp $x+(x-20)=2x-20$ (nghìn đồng). Tổng tiền phạt là $T(x)=2\,400\left[\dfrac{36x}{x+10}+\dfrac{8(x-10)}{x-30}\right]$.\\
+		$T'(x)=2\,400\left[\dfrac{360}{(x+10)^2}-\dfrac{160}{(x-30)^2}\right]=0\Leftrightarrow 3(x-30)=2(x+10)\Leftrightarrow x=110$.\\
+		$T(60)\approx 106\,057$; $T(110)=2\,400\cdot 43=103\,200$; $T(300)\approx 104\,241$ (nghìn đồng). Vậy số tiền ít nhất khoảng $103$ triệu đồng.
+	}
+\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+	% ID: T12C1B5-P045-TLN
+	% Mức: VD
+	Một công ty chuyên sản xuất dụng cụ thể thao nhận được đơn đặt hàng sản xuất $8\,000$ quả bóng rổ. Công ty có một số máy móc, mỗi máy có khả năng sản xuất $30$ quả bóng rổ trong một giờ. Chi phí thiết lập mỗi máy là $200$ nghìn đồng. Sau khi thiết lập, quá trình sản xuất sẽ diễn ra hoàn toàn tự động và chỉ cần có người giám sát. Chi phí trả cho người giám sát là $192$ nghìn đồng mỗi giờ. Công ty cần sử dụng bao nhiêu máy để chi phí hoạt động đạt mức thấp nhất?
+	\shortans[oly]{16}
+	\loigiai{
+		Gọi $x$ là số máy. Thời gian sản xuất là $\dfrac{8\,000}{30x}$ (giờ). Chi phí (nghìn đồng) là $f(x)=200x+192\cdot\dfrac{8\,000}{30x}=200x+\dfrac{51\,200}{x}$.\\
+		$f'(x)=200-\dfrac{51\,200}{x^2}=0\Leftrightarrow x^2=256\Leftrightarrow x=16$. Vậy cần sử dụng $16$ máy.
+	}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+	% ID: T12C1B5-P044-TLN
+	% Mức: VDC
+	Một công ty kinh doanh dịch vụ nghỉ dưỡng nhận thấy rằng: nếu áp dụng mức giá $3$ triệu đồng/người/ngày thì mỗi tháng có $140$ khách đến nghỉ và mỗi khách sẽ nghỉ $12$ ngày. Cứ tăng giá thêm $500$ nghìn đồng/người/ngày thì hằng tháng số khách đến nghỉ sẽ giảm đi $6$ người và thời gian lưu trú của mỗi khách cũng giảm $2$ ngày. Ngược lại, cứ giảm $500$ nghìn đồng/người/ngày thì hằng tháng số khách sẽ tăng thêm $6$ người và thời gian lưu trú của mỗi khách cũng tăng thêm $2$ ngày. Hỏi công ty cần áp dụng mức giá bao nhiêu triệu đồng/người/ngày để lợi nhuận hằng tháng là lớn nhất, biết tổng chi phí công ty phải chi cho một ngày lưu trú của mỗi khách là $2$ triệu đồng và mức giá không được vượt quá $10$ triệu đồng/người/ngày (làm tròn kết quả đến hàng phần trăm)?
+	\shortans[oly]{3{,}82}
+	\loigiai{
+		Gọi $x$ là số lần tăng giá $0{,}5$ triệu đồng ($x<0$ nếu giảm giá), $-2<x<6$. Lợi nhuận là\\
+		$f(x)=(1+0{,}5x)(140-6x)(12-2x)=6x^3-164x^2+488x+1\,680$.\\
+		$f'(x)=18x^2-328x+488=0\Leftrightarrow x=\dfrac{82-\sqrt{4\,528}}{9}\approx 1{,}634$ (vì $-2<x<6$); $f'(x)$ đổi dấu từ dương sang âm.\\
+		Vậy mức giá là $3+0{,}5\cdot 1{,}634\approx 3{,}82$ triệu đồng.
+	}
+\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+	% ID: T12C1B5-P034-TLN
+	% Mức: TH
+	Giả sử chi phí tiền xăng $C$ (đồng) phụ thuộc tốc độ trung bình $v\ \mathrm{(km/h)}$ theo công thức $C(v)=\dfrac{5\,400}{v}+\dfrac{3}{2}v$ $(0<v\le 120)$. Tài xế xe tải lái xe với tốc độ trung bình là bao nhiêu km/h để tiết kiệm tiền xăng nhất?
+	\shortans[oly]{60}
+	\loigiai{
+		Ta có $C'(v)=-\dfrac{5\,400}{v^2}+\dfrac{3}{2}=0\Leftrightarrow v^2=3\,600\Leftrightarrow v=60$; $C'(v)$ đổi dấu từ âm sang dương khi qua $v=60$. Vậy tốc độ cần tìm là $60\ \mathrm{km/h}$.
+	}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+	% ID: T12C1B5-P051-TLN
+	% Mức: TH
+	Bác An có một mảnh đất rộng và muốn dành ra một khu đất hình chữ nhật có diện tích $242\ \mathrm{m^2}$ để trồng cây thuốc. Bác dự kiến rào quanh ba cạnh của khu đất hình chữ nhật này bằng lưới thép, cạnh còn lại (là chiều dài) sẽ tận dụng bức tường có sẵn. Biết chiều rộng khu đất không vượt quá $15\ \mathrm{m}$. Hỏi chiều rộng của khu đất bằng bao nhiêu mét để tổng chiều dài lưới thép cần dùng là ngắn nhất?
+	\shortans[oly]{11}
+	\loigiai{
+		Gọi $x\ \mathrm{(m)}$ là chiều rộng, $0<x\le 15$. Chiều dài là $\dfrac{242}{x}$ nên tổng chiều dài lưới thép là $f(x)=2x+\dfrac{242}{x}$.\\
+		$f'(x)=2-\dfrac{242}{x^2}=0\Leftrightarrow x=11$; $f'(x)$ đổi dấu từ âm sang dương. Vậy chiều rộng bằng $11\ \mathrm{m}$.
+	}
+\end{ex}

@@ -1,0 +1,483 @@
+% Môn: Vật lý
+% Lớp: 10
+% Chương: Chương II
+% Bài: L10C2 Bài 9. Chuyển động thẳng biến đổi đều
+% Số câu: 30
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+
+		\begin{tikzpicture}[scale=0.5]
+			\draw[->] (0,0) -- (6,0) node[right] {$t$ (s)};
+			\draw[->] (0,0) -- (0,6) node[above] {$d$ (m)};
+			\draw[scale=1,domain=0:5,smooth,variable=\t,red] plot ({\t},{0.2*\t*\t}) node[below right] {Quãng đường};
+			\foreach \x in {0,1,...,5} \draw (\x,0) -- (\x,2pt) node[below] {\x};
+			\foreach \y in {0,2,4,6} \draw (0,\y) -- (2pt,\y) node[left] {\y};
+		\end{tikzpicture}
+
+	Cho đồ thị trên, câu hỏi là: Vật này đang chuyển động như thế nào?
+	\choice
+	{\True Chuyển động thẳng nhanh dần đều}
+	{Chuyển động thẳng đều}
+	{Chuyển động chậm dần đều}
+	{Chuyển động không đều}
+	\loigiai{Đồ thị là đường cong, cho thấy quãng đường tăng với thời gian, biểu thị chuyển động nhanh dần đều.}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	Trong công thức tính vận tốc của chuyển động thẳng nhanh dần đều $v=v_0+at$, thì
+	\choice
+	{v luôn dương}
+	{a luôn dương}
+	{tích $a.v$ luôn âm}
+		{\True tích $a.v$ luôn dương}
+	\loigiai{Trong chuyển động thẳng nhanh dần đều, $a$ và $v$ cùng dấu nên tích $a.v>0$.}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: L10C2B9-OT001-TN
+	% Mức: NB
+	Trong chuyển động biến đổi đều thì
+	\choice
+	{\True Gia tốc là một đại lượng không đổi}
+	{Gia tốc là đại lượng biến thiên theo thời gian}
+	{Vận tốc là đại lượng không đổi}
+	{Vận tốc là đại lượng biến thiên theo thời gian theo quy luật hàm bậc hai}
+	\loigiai{
+		Chuyển động thẳng biến đổi đều có gia tốc không đổi, vận tốc là hàm bậc nhất của thời gian.
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: L10C2B9-OT002-TN
+	% Mức: NB
+	Trong chuyển động thẳng nhanh dần đều:
+	\choice
+	{Vận tốc tăng đến cực đại rồi giảm dần}
+	{Vận tốc cuả vật tỷ lệ với bình phương thời gian}
+	{Gia tốc tăng đều theo thời gian}
+	{\True Vận tốc tăng đều theo thời gian}
+	\loigiai{
+		Gia tốc không đổi nên vận tốc tăng đều theo thời gian.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: L10C2B9-LT054-TN
+	% Mức: VD
+	Một người đi xe đạp lên dốc chậm dần đều với tốc độ ban đầu $18\ \mathrm{km/h}$, cùng lúc đó người khác cũng đi xe đạp xuống dốc nhanh dần đều với tốc độ ban đầu $3{,}6\ \mathrm{km/h}$. Độ lớn gia tốc của hai xe bằng nhau và bằng $0{,}2\ \mathrm{m/s^2}$ .Khoảng cách ban đầu giữa hai xe bằng $120\ \mathrm{m}$, vị trí hai xe gặp nhau cách người lên dốc
+	\choice
+	{$40\ \mathrm{m}$}
+	{$50\ \mathrm{m}$}
+	{\True $60\ \mathrm{m}$}
+	{$30\ \mathrm{m}$}
+	\loigiai{
+		Chọn chiều dương của trục Ox có hướng từ người lên dốc đến người xuống dốc, gốc O tại vị trí người lên dốc. Gốc thời gian là lúc hai người bắt đầu chuyển động\\
+		Với người lên dốc $x_{1}=0+5t-0{,}2\dfrac{t^{2}}{2}=5t-0{,}1t^{2}$\\
+		Với người xuống dốc $x_{2}=120-t-0{,}2\dfrac{t^{2}}{2}=-0{,}1\dfrac{t^{2}}{2}-t+120$\\
+		Hai xe gặp nhau thì $x_{1}=x_{2}\Leftrightarrow 5t-0{,}1t^{2}=-0{,}1\dfrac{t^{2}}{2}-t+120\Rightarrow t=20\ \mathrm{s}\Rightarrow x_{1}=60\ \mathrm{m}$
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: L10C2B9-OT005-TN
+	% Mức: TH
+	Một chất điểm chuyển động thẳng đều với đồ thị vận tốc – thời gian như hình vẽ. Quãng đường chất điểm đi được trong khoảng thời gian từ $1\ \mathrm{s}$ đến $2\ \mathrm{s}$ là
+	\begin{center}\includegraphics[width=0.27\textwidth]{images/l10hk1-image60.png}\end{center}
+	\choice
+	{$1\ \mathrm{m}$}
+	{$2\ \mathrm{m}$}
+	{\True $3\ \mathrm{m}$}
+	{$4\ \mathrm{m}$}
+	\loigiai{
+		$s=v\Delta t=3\cdot (2-1)=3\ \mathrm{m}$.
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: L10C2B9-LT006-TN
+	% Mức: NB
+	Công thức liên hệ giữa đường đi, vận tốc và gia tốc của vật chuyển động thẳng nhanh dần đều là
+	\choice
+	{$v^{2}-v_{0}^{2}=as$ ($a$ và $v_{0}$ cùng dấu)}
+	{$v^{2}-v_{0}^{2}=2as$ ($a$ và $v_{0}$ trái dấu)}
+	{$v^{2}-v_{0}^{2}=as$ ($a$ và $v_{0}$ trái dấu)}
+	{\True $v^{2}-v_{0}^{2}=2as$ ($a$ và $v_{0}$ cùng dấu)}
+	\loigiai{
+		Công thức liên hệ giữa đường đi, vận tốc và gia tốc của vật chuyển động thẳng nhanh dần đều là $v^{2}-v_{0}^{2}=2as$ ($a$ và $v_{0}$ cùng dấu).
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: L10C2B9-LT018-TN
+	% Mức: NB
+	Đồ thị vận tốc theo thời gian trong chuyển động thẳng chậm dần đều theo chiều dương có dạng là đường thẳng
+	\choice
+	{\True xiên xuống phía trên trục hoành}
+	{xiên lên phía dưới trục hoành}
+	{xiên xuống phía dưới trục hoành}
+	{xiên lên phía trên trục hoành}
+	\loigiai{
+		Chuyển động theo chiều dương có $v>0$, chậm dần đều nên v giảm: đồ thị xiên xuống, nằm phía trên trục hoành.
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: L10C2B9-LT013-TN
+	% Mức: NB
+	Xét một vật chuyển động trên một đường thẳng và không đổi hướng, gọi a là gia tốc, $v_{o}$ là vận tốc ban đầu, v là vận tốc tại thời điểm nào đó. Trong các kết luận sau, kết luận nào đúng?
+	\choice
+	{Nếu tích số $av_{0}<0$ thì vật chuyển động nhanh dần đều}
+	{Nếu tích số $av_{0}>0$ thì vật chuyển động chậm dần đều}
+	{Nếu $a<0$ và $v_{0}<0$ thì vật chuyển động chậm dần đều}
+	{\True Nếu $a>0$ và $v_{0}>0$ thì vật chuyển động nhanh dần đều}
+	\loigiai{
+		Khi $a>0$ và $v_{0}>0$ thì $av_{0}>0$ nên vật chuyển động nhanh dần đều.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: L10C2B9-LT038-TN
+	% Mức: TH
+	Một tàu hỏa bắt đầu rời ga, chuyển động nhanh dần đều với gia tốc $0{,}1\ \mathrm{m/s^2}$. Khi đạt đến vận tốc $36\ \mathrm{km/h}$, tàu đã đi được quãng đường là
+	\choice
+	{$100\ \mathrm{m}$}
+	{$1\,000\ \mathrm{m}$}
+	{\True $500\ \mathrm{m}$}
+	{$50\ \mathrm{m}$}
+	\loigiai{
+		Ta có $s=\dfrac{v^{2}-v_{0}^{2}}{2a}=\dfrac{10^{2}-0^{2}}{2\cdot 0{,}1}=500\ \mathrm{m}$.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	Phát biểu nào sau đây chưa đúng:
+	\choice
+	{\True Trong các chuyển động thẳng nhanh dần đều, vận tốc có giá trị dương}
+		{Trong các chuyển động thẳng nhanh dần đều, gia tốc $a$ cùng dấu với vận tốc $v$}
+		{Trong chuyển động thẳng chậm dần đều, các véc tơ vận tốc và gia tốc ngược chiều nhau}
+	{Trong chuyển động thẳng có vận tốc tăng 1 lượng bằng nhau sau 1 đơn vị thời gian là chuyển động thẳng nhanh dần đều}
+	\loigiai{Vận tốc có thể âm nếu vật chuyển động ngược chiều dương, vẫn nhanh dần đều khi $a$ cùng dấu $v$.}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: L10C2B9-LT052-TN
+	% Mức: TH
+	Trong một thí nghiệm cho hai địa điểm A và B cách nhau $300\ \mathrm{m}$, lấy hai vật cho chuyển động. Khi vật 1 đi qua A với vận tốc $20\ \mathrm{m/s}$, chuyển động chậm dần đều về phía B với gia tốc $1\ \mathrm{m/s^2}$ thì vật 2 bắt đầu chuyển động đều từ B về A với vận tốc $8\ \mathrm{m/s}$. Chọn gốc tọa độ tại A, chiều dương từ A đến B, gốc thời gian là lúc vật 1 qua A. Khi vật thứ hai đến A thì vật 1 đang ở vị trí
+	\choice
+	{\True cách A $200\ \mathrm{m}$, cách B $100\ \mathrm{m}$}
+	{cách A $300\ \mathrm{m}$, cách B $100\ \mathrm{m}$}
+	{cách A $100\ \mathrm{m}$, cách B $200\ \mathrm{m}$}
+	{cách A $150\ \mathrm{m}$, cách B $100\ \mathrm{m}$}
+	\loigiai{
+		Khi vật 2 đến A ta có $x_{B}=0\Rightarrow 300-8t=0\Rightarrow t=37{,}5\ \mathrm{s}$\\
+		Vật 1 dừng lại khi $v_{A}=0\Rightarrow 20-t=0\Rightarrow t=20\ \mathrm{s}\Rightarrow x_{A}=20\cdot 20-\dfrac{1}{2}\cdot 20^{2}=200\ \mathrm{m}$.\\
+		Vậy khi vật 2 đến A thì vật một cách A là $200\ \mathrm{m}$ cách B là $100\ \mathrm{m}$.
+	}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+	% ID: L10C2B9-LT041-TN
+	% Mức: VD
+	Một tàu hỏa đang chuyển động với vận tốc $90\ \mathrm{km/h}$ thì bị hãm phanh chuyển động chậm dần đều với gia tốc có độ lớn $0{,}5\ \mathrm{m/s^2}$ đến khi tàu dừng lại. Quãng đường tàu hỏa đi được là
+	\choice
+	{$225\ \mathrm{m}$}
+	{$312{,}5\ \mathrm{m}$}
+	{$450\ \mathrm{m}$}
+	{\True $625\ \mathrm{m}$}
+	\loigiai{
+		$v_{0}=90\ \mathrm{km/h}=25\ \mathrm{m/s}$\\
+		Vật chuyển động chậm dần đều nên $av_{0}<0$\\
+		Lấy $v_{0}=25\ \mathrm{m/s}>0$ thì $a=0{,}5\ \mathrm{m/s^2}$\\
+		Suy ra $a=-0{,}5\ \mathrm{m/s^2}$\\
+		Do đó $v_{1}^{2}-v_{0}^{2}=2as\Rightarrow 0^{2}-25^{2}=2\cdot (-0{,}5)s\Rightarrow s=\dfrac{625}{1}=625\ \mathrm{m}$\\
+		Chú ý khi đầu bài cho độ lớn gia tốc thì phải phân tích (dựa vào dấu của $v_{0}$) để biết dấu của a nó là âm hay dương
+	}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+	% ID: L10C2B9-LT001-TN
+	% Mức: TH
+	Một vật chuyển động thẳng biến đổi đều với vận tốc ban đầu $v_{0}$. Chọn trục toạ độ Ox có phương trùng với phương chuyển động, chiều dương là chiều chuyển động, gốc toạ độ O cách vị trí vật xuất phát một khoảng $OA=x_{0}$. Phương trình chuyển động của vật là
+	\choice
+	{\True $x=x_{0}+v_{0}t+\dfrac{1}{2}at^{2}$}
+	{$x=vt+\dfrac{1}{2}at^{2}$}
+	{$x=x_{0}+v_{0}t$}
+	{$x=\dfrac{1}{2}at^{2}$}
+	\loigiai{
+		Phương trình chuyển động thẳng biến đổi đều là $x=x_{0}+v_{0}t+\dfrac{1}{2}at^{2}$.
+	}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+	Chọn ý sai. Chuyển động thẳng nhanh dần đều có
+	\choice
+	{\True vectơ gia tốc ngược chiều với vectơ vận tốc}
+		{vận tốc tức thời là hàm số bậc nhất của thời gian}
+	{tọa độ là hàm số bậc hai của thời gian}
+	{gia tốc có độ lớn không đổi theo thời gian}
+	\loigiai{Trong chuyển động thẳng nhanh dần đều, vectơ gia tốc cùng chiều với vectơ vận tốc.}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+	% ID: L10C2B9-LT031-TN
+	% Mức: TH
+	Một chất điểm chuyển động dọc theo trục Ox có phương trình chuyển động là $x=-2t^{2}+5t+10$ (x tính bằng m; t tính bằng s). Lúc đầu chất điểm chuyển động
+	\choice
+	{nhanh dần đều với vận tốc đầu $v_{0}=10\ \mathrm{m/s}$}
+	{nhanh dần đều với gia tốc là $a=2\ \mathrm{m/s^2}$}
+	{chậm dần đều với gia tốc $a=- 2\ \mathrm{m/s^2}$}
+	{\True chậm dần đều với vận tốc đầu là $v_{0}=5\ \mathrm{m/s}$}
+	\loigiai{
+		So sánh với $x=x_{0}+v_{0}t+\dfrac{1}{2}at^{2}$ ta có $v_{0}=5\ \mathrm{m/s}$, $a=-4\ \mathrm{m/s^2}$.\\
+		Vì $av_{0}<0$ nên lúc đầu vật chuyển động chậm dần đều.
+	}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+	% ID: L10C2B9-OT003-TN
+	% Mức: NB
+	Trong các phương trình mô tả vận tốc $v (\mathrm{m/s})$ của vật theo thời gian $t(s)$ dưới đây, phương trình nào mô tả chuyển động thẳng biến đổi đều?
+	\choice
+	{$v=7$}
+	{$v=6t^{2}+2t-2$}
+	{\True $v=5t-4$}
+	{$v=6t^{2}-2$}
+	\loigiai{
+		Vận tốc là hàm bậc nhất của thời gian $v=v_{0}+at$ với $a\ne 0$.
+	}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+	Chọn ý sai. Khi một chất điểm chuyển động thẳng biến đổi đều thì nó có
+	\choice
+	{gia tốc không đổi}
+	{tốc độ tức thời tăng đều hoặc giảm đều theo thời gian}
+	{\True gia tốc tăng dần đều theo thời gian}
+	{thể lúc đầu chậm dần đều, sau đó nhanh dần đều}
+	\loigiai{Gia tốc trong chuyển động thẳng biến đổi đều là hằng số.}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}
+	Một quả cầu bắt đầu lăn từ đỉnh một dốc dài 100 m, sau 10 s thì nó đến chân dốc. Sau đó nó tiếp tục chuyển động trên mặt ngang được 50 m thì dừng lại. Chọn chiều dương là chiều chuyển động của quả cầu.
+	\choiceTF[t]
+	{Gia tốc của quả cầu khi lăn trên dốc là $2,5\mathrm{~m} / s^2$}
+	{\True Vận tốc của quả cầu tại chân dốc $20\mathrm{~m} / s$}
+	{\True Gia tốc của quả cầu khi lăn trên mặt ngang $4\mathrm{~m} / s^2$}
+	{\True Thời gian quả cầu lăn trên mặt ngang 5 s}
+	\loigiai{Tính toán như sau:
+		\begin{enumerate}
+
+
+		\item  Gia tốc trên dốc: Áp dụng công thức $d =v_0.t+\frac{1}{2}.a.t^2$
+		\item  Vận tốc tại chân dốc: $2ad = v^2-v_0^2$
+			\item Gia tốc trên mặt ngang: Khi lăn trên mặt ngang, quả cầu dừng lại sau 50 m. Áp dụng công thức $d = v_0 t + \frac{1}{2} a t^2$ để tìm gia tốc $a$.
+		\item Thời gian lăn trên mặt ngang: $t = \frac{s}{v} = \frac{50\,m}{10\,m/s} = 5\,s$.
+		
+\end{enumerate}	}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+	% ID: L10C2B9-LT002-DS
+	% Mức: TH
+	Cho hình vẽ sau:
+	\begin{center}\includegraphics[width=0.95\textwidth]{images/l10c2-image1349.png}\end{center}
+	\choiceTF
+	{\True Đoạn đường 1 chuyển động với gia tốc $1{,}4\ \mathrm{m/s^2}$.}
+	{Gia tốc của chuyển động trong đoạn đường 2 và 3 là như nhau.}
+	{Gia tốc của đoạn đường 4 là $5{,}3\ \mathrm{m/s^2}$.}
+	{\True Chuyển động của vật trên đoạn đường 4 là chuyển động chậm dần đều.}
+	\loigiai{
+		Đổi $5\ \mathrm{km/h}\approx 1{,}4\ \mathrm{m/s}$, $29\ \mathrm{km/h}\approx 8{,}1\ \mathrm{m/s}$, $49\ \mathrm{km/h}\approx 13{,}6\ \mathrm{m/s}$, $30\ \mathrm{km/h}\approx 8{,}3\ \mathrm{m/s}$.\\
+		Chọn chiều (+) là chiều chuyển động của xe.
+		\begin{itemchoice}
+			\item Đoạn đường 1 $a=\dfrac{\Delta v}{\Delta t}=\dfrac{v_{2}-v_{1}}{t_{2}-t_{1}}=\dfrac{1{,}4-0}{1-0}=1{,}4\ \mathrm{m/s^2}$.
+			\item Đoạn đường 2 $a=\dfrac{8{,}1-1{,}4}{4-1}=2{,}23\ \mathrm{m/s^2}$.\\
+			Đoạn đường 3 $a=\dfrac{13{,}6-8{,}1}{6-4}=2{,}75\ \mathrm{m/s^2}$.
+			\item Đoạn đường 4 $a=\dfrac{8{,}3-13{,}6}{7-6}=-5{,}3\ \mathrm{m/s^2}$.
+			\item Gia tốc của ô tô trên đoạn đường 4 có giá trị âm. Nên đoạn đường 4 vật chuyển động chậm dần đều.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+	% ID: L10C2B9-LT009-DS
+	% Mức: VD
+	Một xe ô tô chuyển động thẳng nhanh dần đều với vận tốc đầu $18\ \mathrm{km/h}$. Trong giây thứ tư kể từ lúc bắt đầu chuyển động nhanh dần, xe đi được $12\ \mathrm{m}$.
+	\choiceTF
+	{Xe chuyển động nhanh dần với gia tốc $1\ \mathrm{m/s^2}$.}
+	{\True Quãng đường xe đi được trong 4 giây đầu là $36\ \mathrm{m}$.}
+	{\True Trong giây thứ 10 xe chuyển động được quãng đường $24\ \mathrm{m}$.}
+	{\True Quãng đường xe đi được trong 4 giây cuối của 10 giây đầu là $84\ \mathrm{m}$.}
+	\loigiai{
+		Ta có $v_{0}=18\ \mathrm{km/h}=5\ \mathrm{m/s}$
+		\begin{itemchoice}
+			\item Quãng đường chuyển động $s=v_{0}t+\dfrac{1}{2}at^{2}$\\
+			Trong $4\ \mathrm{s}$ đầu $s_{4}=5\cdot 4+\dfrac{1}{2}\cdot a\cdot 4^{2}=20+8a$\\
+			Trong $3\ \mathrm{s}$ đầu $s_{3}=5\cdot 3+\dfrac{1}{2}\cdot a\cdot 3^{2}=15+4{,}5a$\\
+			Trong giây thứ tư kể từ lúc bắt đầu chuyển động nhanh dần, xe đi được $12\ \mathrm{m}$ nên\\
+			$12=s_{4}-s_{3}\Rightarrow 20+8a-15-4{,}5a=12\Rightarrow 5+3{,}5a=12\Rightarrow a=2\ \mathrm{m/s^2}$.
+			\item Trong $4\ \mathrm{s}$ đầu $s_{4}=5\cdot 4+\dfrac{1}{2}\cdot 2\cdot 4^{2}=36\ \mathrm{m}$.
+			\item Quãng đường đi được sau $10\ \mathrm{s}$ là $s_{10}=5\cdot 10+\dfrac{1}{2}\cdot 2\cdot 10^{2}=150\ \mathrm{m}$.\\
+			Tính quãng đường đi được trong 9 giây $s_{9}=5\cdot 9+\dfrac{1}{2}\cdot 2\cdot 9^{2}=126\ \mathrm{m}$.\\
+			Tính quãng đường đi được trong giây thứ 10 $s=s_{10}-s_{9}=150-126=24\ \mathrm{m}$.
+			\item Quãng đường vật đi trong $(10- 4)$ giây $s_{6}=5\cdot 6+\dfrac{1}{2}\cdot 2\cdot 6^{2}=66\ \mathrm{m}$.\\
+			Quãng đường đi được trong $4\ \mathrm{s}$ cuối ∆s = $s_{10}-s_{6}=150-66=84\ \mathrm{m}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+	% ID: L10C2B9-LT008-DS
+	% Mức: VD
+	Một vật chuyển động thẳng nhanh dần đều trên đoạn đường $330\ \mathrm{m}$ với tốc độ ban đầu $18\ \mathrm{km/h}$ và gia tốc $0{,}4\ \mathrm{m/s^2}$
+	\choiceTF
+	{Thời gian vật đi được quãng đường $330\ \mathrm{m}$ là 55 giây.}
+	{\True Khi đi được $250\ \mathrm{m}$ thì tốc độ của vật đạt được là $15\ \mathrm{m/s}$.}
+	{Tốc độ của vật khi đi được quãng đường $330\ \mathrm{m}$ là $18\ \mathrm{m/s}$.}
+	{\True Thời gian để vật đi trong $80\ \mathrm{m}$ cuối cùng là 5 giây.}
+	\loigiai{
+		Đổi $18\ \mathrm{km/h}=5\ \mathrm{m/s}$.\\
+		Chiều dương của trục Ox cùng chiều chuyển động của vật.\\
+		Mốc tại vị trí vật có tốc độ $5\ \mathrm{m/s}$. Mốc thời gian lúc vật có tốc độ $5\ \mathrm{m/s}$.
+		\begin{itemchoice}
+			\item Thời gian vật đi được quãng đường $330\ \mathrm{m}$ thỏa mãn $s=v_{0}t+\dfrac{1}{2}at^{2}\Leftrightarrow 330=5t+0{,}2t^{2}\Rightarrow t=30\ \mathrm{s}$ (loại nghiệm $t=-55\ \mathrm{s}$).
+			\item Tốc độ của vật sau khi đi được $250\ \mathrm{m}$ là\\
+			$v_{B}^{2}-v_{o}^{2}=2as_{2}\Rightarrow v_{B}=\sqrt{2as_{2}+v_{o}^{2}}=\sqrt{2\cdot 0{,}4\cdot 250+5^{2}}=15\ \mathrm{m/s}$.
+			\item Tốc độ của vật sau khi đi được $330\ \mathrm{m}$ là\\
+			$v_{C}^{2}-v_{o}^{2}=2as\Rightarrow v_{C}=\sqrt{2as+v_{o}^{2}}=\sqrt{2\cdot 0{,}4\cdot 330+5^{2}}=17\ \mathrm{m/s}$.
+			\item Thời gian vật đi trong $80\ \mathrm{m}$ cuối cùng là $\Delta t=\dfrac{\Delta v}{a}=\dfrac{v_{C}-v_{B}}{a}=\dfrac{17-15}{0{,}4}=5\ \mathrm{s}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 23 =====
+\begin{ex}
+	% ID: L10C2B9-OT001-TLN
+	% Mức: TH
+	Một viên bi được thả lăn không vận tốc đầu trên mặt phẳng nghiêng với gia tốc $0{,}1\ \mathrm{m/s^2}$. Sau bao nhiêu giây kể từ lúc thả, viên bi có vận tốc $2\ \mathrm{m/s}$?
+	\shortans[oly]{20}
+	\loigiai{
+		$t=\dfrac{v-v_{0}}{a}=\dfrac{2}{0{,}1}=20\ \mathrm{s}$.
+	}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{bt}
+	Một vật có khối lượng $m = 1 kg$ đang nằm yên trên mặt sàn ngang nhẵn thì chịu tác dụng của một lực kéo $F = 5 N$ theo phương ngang. Tính gia tốc của vật theo $m/s^2$
+	
+	\shortans[oly]{$5$}
+	\loigiai{
+		Chọn chiều dương là chiều của lực kéo.
+		
+		Áp dụng định luật 2 Newton: $F = ma \Rightarrow a = \frac{F}{m} = \frac{5}{1} = 5 m/s^2$
+	}
+	
+\end{bt}
+
+% ===== Câu 25 =====
+\begin{ex}
+	% ID: L10C2B9-LT009-TLN
+	% Mức: VD
+	Một đoàn tàu chạy với vận tốc $43{,}2\ \mathrm{km/h}$ thì hãm phanh, chuyển động thẳng chậm dần đều để vào ga. Sau $2$ phút thì tàu dừng lại ở sân ga. Quãng đường mà tàu đi được trong khoảng thời gian hãm phanh là bao nhiêu m?
+	\shortans[oly]{720}
+	\loigiai{
+		Gia tốc của đoàn tàu là $a=\dfrac{v-v_{0}}{t-t_{0}}=\dfrac{0-12}{2\cdot 60}=-0{,}1\ \mathrm{m/s^2}$.\\
+		Quãng đường tàu đi trong khoảng thời gian hãm phanh $v^{2}-v_{0}^{2}=2as\Rightarrow s=\dfrac{v^{2}-v_{0}^{2}}{2a}=\dfrac{0-12^{2}}{2(-0{,}1)}=720\ \mathrm{m}$.
+	}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+	% ID: L10C2B9-LT014-TLN
+	% Mức: VD
+	Một vật bắt đầu chuyển động nhanh dần đều từ trạng thái nghỉ trong 10 giây với gia tốc $2\ \mathrm{m/s^2}$. Quãng đường vật đi được trong $2\ \mathrm{s}$ cuối cùng là bao nhiêu mét?
+	\shortans[oly]{36}
+	\loigiai{
+		Quãng đường vật đi được trong $10\ \mathrm{s}$ là $s_{10}=v_{0}t_{10}+\dfrac{1}{2}at_{10}^{2}=0\cdot 10+\dfrac{1}{2}\cdot 2\cdot 10^{2}=100\ \mathrm{m}$.\\
+		Quãng đường vật đi được trong $8\ \mathrm{s}$ là $s_{8}=v_{0}t_{8}+\dfrac{1}{2}at_{8}^{2}=0\cdot 8+\dfrac{1}{2}\cdot 2\cdot 8^{2}=64\ \mathrm{m}$.\\
+		Quãng đường vật đi trong $2\ \mathrm{s}$ cuối $s=s_{10} - s_{8}=36\ \mathrm{m}$.
+	}
+\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+	% ID: L10C2B9-LT004-TLN
+	% Mức: TH
+	Một đoàn tàu đang chạy với vận tốc $20\ \mathrm{m/s}$ thì tăng tốc với gia tốc $0{,}5\ \mathrm{m/s^2}$ trong $30\ \mathrm{s}$. Quãng đường đi được trong thời gian này là bao nhiêu mét?
+	\shortans[oly]{825}
+	\loigiai{
+		Chọn chiều dương là chiều chuyển động của đoàn tàu.\\
+		$s=v_{0}t+\dfrac{1}{2}at^{2}=20\cdot 30+\dfrac{1}{2}\cdot 0{,}5\cdot 30^{2}=825\ \mathrm{m}$.
+	}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+	% ID: L10C2B9-LT007-TLN
+	% Mức: TH
+	Một ô tô đang chạy với vận tốc $15\ \mathrm{m/s}$ trên đoạn đường thẳng thì người lái xe tăng ga và ô tô chuyển động nhanh dần đều. Sau $10\ \mathrm{s}$ xe đạt đến vận tốc $20\ \mathrm{m/s}$. Vận tốc của xe ôtô sau $20\ \mathrm{s}$ kể từ lúc tăng ga là bao nhiêu m/s?
+	\shortans[oly]{25}
+	\loigiai{
+		Áp dụng công thức $v_{1}=v_{0}+at\Rightarrow a=\dfrac{v_{1}-v_{0}}{t}=\dfrac{20-15}{10}=0{,}5\ \mathrm{m/s^2}$.\\
+		Vận tốc của ô tô sau khi đi được 20 giây là $v_{2}=v_{0}+at_{2}\Rightarrow v_{2}=15+0{,}5\cdot 20=25\ \mathrm{m/s}$.
+	}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 29 =====
+\begin{bt}
+Một chiếc xe hơi đang chuyển động thẳng với vận tốc 19 m/s thì tăng tốc đều trong 5 s để đạt vận tốc 22 m/s.
+\begin{itemize}
+\item[a)] Tính gia tốc của xe.
+\item[b)] Tính quãng đường xe đi được trong 9 s.
+\end{itemize}
+\loigiai{
+\begin{itemize}
+\item $a=\dfrac{v-v_0}{t}=\dfrac{22-19}{5}\approx 0,6\ \mathrm{m/s^2}$.
+\item $s=v_0t+\dfrac{1}{2}at^2=19\cdot 9+\dfrac{1}{2}\cdot 0,6\cdot 9^2\approx 195,3\ \mathrm{m}$.
+\end{itemize}}
+\end{bt}
+
+% ===== Câu 30 =====
+\begin{bt}
+Một chiếc xe tải đang chuyển động với vận tốc 15 m/s thì tăng tốc đều. Sau 8 s, vận tốc của xe đạt 18 m/s.
+\begin{itemize}
+\item[a)] Tính gia tốc của xe tải.
+\item[b)] Tính quãng đường xe tải đi được trong 12 s.
+\end{itemize}
+\loigiai{
+\begin{itemize}
+\item $a=\dfrac{v-v_0}{t}=\dfrac{18-15}{8}\approx 0,38\ \mathrm{m/s^2}$.
+\item $s=v_0t+\dfrac{1}{2}at^2=15\cdot 12+\dfrac{1}{2}\cdot 0,38\cdot 12^2\approx 207\ \mathrm{m}$.
+\end{itemize}}
+\end{bt}

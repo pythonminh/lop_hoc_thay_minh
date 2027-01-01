@@ -1,0 +1,541 @@
+% Môn: Vật lý
+% Lớp: 10
+% Chương: Chương III. Động lực học
+% Bài: L10C3 Bài 13. Tổng hợp và phân tích lực. Cân bằng lực
+% Số câu: 30
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	Điều kiện nào sau đây đủ để hệ ba lực đồng quy
+	tác dụng lên cùng một vật rắn là cân bằng?
+	\choice
+	{Ba lực đồng quy}
+	{Ba lực đồng phẳng}
+	{Ba lực đồng phẳng và đồng quy}
+	{\True Hợp lực của hai trong ba lực cân bằng
+		với lực thứ ba}
+	\loigiai{
+		Điều kiện cân bằng của hệ ba lực đồng quy là
+		tổng vectơ của ba lực bằng vectơ không:
+		\[
+		\vec{F}_1+\vec{F}_2+\vec{F}_3
+		=\vec{0}.
+		\]
+		
+		Suy ra
+		\[
+		\vec{F}_1+\vec{F}_2=-\vec{F}_3.
+		\]
+		
+		Như vậy, hợp lực của hai lực bất kì
+		phải cân bằng với lực còn lại.
+		
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.9,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				
+				% Các điểm mốc
+				\path
+				(0,0) coordinate (O)
+				(2,1.5) coordinate (A)
+				(2,-1.5) coordinate (B)
+				(4,0) coordinate (C)
+				(-4,0) coordinate (D);
+				
+				% Hình bình hành
+				\draw[dashed,gray]
+				(A)--(C)--(B);
+				
+				% Các lực
+				\draw[->,blue,very thick]
+				(O)--(A)
+				node[midway,above left] {$\vec{F}_1$};
+				
+				\draw[->,blue,very thick]
+				(O)--(B)
+				node[midway,below left] {$\vec{F}_2$};
+				
+				\draw[->,red,very thick]
+				(O)--(C)
+				node[midway,above] {$\vec{F}_{12}$};
+				
+				\draw[->,violet,very thick]
+				(O)--(D)
+				node[midway,above] {$\vec{F}_3$};
+				
+				\fill (O) circle (1.5pt)
+				node[below left] {$O$};
+				
+				\node at (0,-2.1)
+				{$\vec{F}_{12}+\vec{F}_3=\vec{0}$};
+				
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: L10C3B13-LT056-TN
+	% Mức: TH
+	Phân tích lực $\overrightarrow{F}$ thành 2 lực $\overrightarrow{F_{1}}$ và $\overrightarrow{F_{2}}$ theo 2 phương OA và OB như hình.\\
+	Cho biết độ lớn của 2 lực thành phần này
+	\begin{center}\includegraphics[width=0.31\textwidth]{images/l10hk1-image81.png}\end{center}
+	\choice
+	{$\dfrac{1}{2}F=F_{1}=F_{2}$}
+	{$F=F_{1}=F_{2}$}
+	{\True $F_{1}=F_{2}=\dfrac{F}{\sqrt{3}}$}
+	{$F_{1}=F_{2}=2F$}
+	\loigiai{
+		Hai lực thành phần đối xứng qua $\overrightarrow{F}$ nên $F=2F_{1}\cos 30^\circ\Rightarrow F_{1}=F_{2}=\dfrac{F}{\sqrt{3}}$.
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	\immini{Một vật có khối lượng $6\ \mathrm{kg}$ được treo như hình vẽ và được giữ yên bằng hai dây $OA$ và $OB$. Biết $OA$ nằm ngang, hai dây hợp với nhau góc $45^\circ$. Lấy $g=10\ \mathrm{m/s^2}$. Lực căng của dây $OA$ và $OB$ lần lượt bằng}{
+		\begin{tikzpicture}[scale=.85,>=stealth,font=\scriptsize]
+			\path (0,1.4) coordinate (A) (0,3.4) coordinate (B) (2,1.4) coordinate (O);
+			\fill[gray!20] (-.25,-.1) rectangle (0,3.8); \draw[very thick] (0,-.1)--(0,3.8);
+			\foreach \y in {0,.25,...,3.75} \draw[gray] (0,\y)--++(-.25,-.2);
+			\draw[very thick,brown!80!black] (A)--(O)--(B); \draw[thick] (O)--(2,.4);
+			\filldraw[fill=orange!40,thick] (1.45,-.35) rectangle (2.55,.4); \node at (2,.02) {$6\ \mathrm{kg}$};
+			\draw (1.45,1.4) arc (180:135:.55); \node at (1.1,1.75) {$45^\circ$};
+			\foreach \p/\g in {A/200,B/90,O/0} \fill (\p) circle (1pt) node[shift={(\g:7pt)}] {$\p$};
+	\end{tikzpicture}}
+	\choice
+	{\True $60\ \mathrm{N}$; $60\sqrt{2}\ \mathrm{N}$}
+	{$20\ \mathrm{N}$; $60\sqrt{3}\ \mathrm{N}$}
+	{$30\ \mathrm{N}$; $60\sqrt{3}\ \mathrm{N}$}
+	{$50\ \mathrm{N}$; $60\sqrt{2}\ \mathrm{N}$}
+	\loigiai{Trọng lượng vật là $P=6\cdot10=60\ \mathrm{N}$.
+		\begin{center}
+			\begin{tikzpicture}[scale=.85,>=stealth,font=\small]
+				\draw[->,blue,very thick] (0,0)--(-2,0) node[midway,below] {$\vec T_{OA}$};
+				\draw[->,blue,very thick] (0,0)--(-2,2) node[midway,above right] {$\vec T_{OB}$};
+				\draw[->,red,very thick] (0,0)--(0,-2) node[right] {$\vec P$};
+				\draw[dashed,gray] (-2,0)--(-2,2)--(0,2);
+				\draw (-.55,0) arc (180:135:.55); \node at (-.85,.3) {$45^\circ$};
+				\fill (0,0) circle (1pt) node[right] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		Điều kiện cân bằng tại nút $O$:
+		\[\begin{cases}T_{OB}\cos45^\circ=T_{OA},\\T_{OB}\sin45^\circ=P.\end{cases}\]
+		Suy ra
+		\[T_{OB}=\frac{60}{\sin45^\circ}=60\sqrt{2}\ \mathrm{N},\qquad T_{OA}=60\ \mathrm{N}.\]}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: L10C3B13-LT043-TN
+	% Mức: TH
+	Trọng lực $\overrightarrow{P}$ tác dụng vào xe đang chuyển động trên đường tròn như hình vẽ. Phân tích $\overrightarrow{P}=\overrightarrow{P_{n}}+\overrightarrow{P_{t}}$, với $\overrightarrow{P_{t}}$ hướng theo tiếp tuyến đường tròn và $\overrightarrow{P_{n}}$ hướng vào tâm đường tròn. Kết luận nào sau đây \textbf{đúng}?
+	\begin{center}\includegraphics[width=0.46\textwidth]{images/l10c3-image242.png}\end{center}
+	\choice
+	{Độ lớn của lực thành phần $P_{n}=P\sin \alpha$}
+	{\True $\overrightarrow{P_{t}}$ đóng vai trò lực cản tác dụng vào xe}
+	{$\overrightarrow{P_{n}}$ là lực gây ra gia tốc hướng tâm của xe}
+	{$\overrightarrow{P_{t}}$ đóng vai trò lực kéo xe xuống dốc}
+	\loigiai{
+		Chiều chuyển động của xe (chiều của vận tốc v) đang hướng lên $\Rightarrow$ $\overrightarrow{P_{t}}$ đóng vai trò lực cản tác dụng vào xe nên B \textbf{đúng}.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: L10C3B13-LT036-TN
+	% Mức: NB
+	Khi tổng hợp hai lực đồng quy $F_{1}$ và $F_{2}$ thành một lực F thì độ lớn của hợp lực F
+	\choice
+	{luôn nhỏ hơn lực thành phần}
+	{luôn lớn hơn lực thành phần}
+	{luôn bằng lực thành phần}
+	{\True có thể lớn hơn, nhỏ hơn hoặc bằng lực thành phần}
+	\loigiai{
+		Độ lớn hợp lực thoả mãn $|F_{1}-F_{2}|\le F\le F_{1}+F_{2}$, tuỳ góc giữa hai lực mà $F$ có thể lớn hơn, nhỏ hơn hoặc bằng lực thành phần.
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: L10C3B13-LT051-TN
+	% Mức: NB
+	Có hai lực đồng quy $\overrightarrow{F}_{1}$ và $\overrightarrow{F}_{2}$. Gọi α là góc hợp bởi $\overrightarrow{F}_{1}$ và $\overrightarrow{F}_{2}$ và $\overrightarrow{F}$ = $\overrightarrow{F}_{1}$+ $\overrightarrow{F}_{2}$. Nếu $F=F_{1}+F_{2}$ thì
+	\choice
+	{$\alpha=90^\circ$}
+	{\True $\alpha=0^\circ$}
+	{$\alpha=180^\circ$}
+	{$0<\alpha<90^\circ$}
+	\loigiai{
+		$F=F_{1}+F_{2}$ khi hai lực cùng hướng.
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+% ID: AIQ_L10C3_FULL_0058
+% Mức: NB
+Hai lực vuông góc đồng quy có độ lớn lần lượt $4\ \mathrm{N}$ và $4\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\choice
+{$11{,}32$}
+{$6{,}66$}
+{$4{,}66$}
+{\True $5{,}66$}
+\loigiai{
+Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{4^2+4^2}=\sqrt{32}\approx5{,}66\ \mathrm{N}$.
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: L10C3B13-LT028-TN
+	% Mức: NB
+	Một vật chịu tác dụng của đồng thời ba lực đồng phẳng, đồng quy $\overrightarrow{F_{1}},\,\overrightarrow{F_{2}\,},\,\overrightarrow{F_{3}\,}$ thì cân bằng. Chọn phát biểu \textbf{đúng}?
+	\choice
+	{Hợp lực của $\overrightarrow{F_{1}},\,\overrightarrow{F_{3}\,}$ cùng hướng với lực $\overrightarrow{F_{2}\,}$}
+	{Hợp lực của $\overrightarrow{F_{1}},\,\overrightarrow{F_{3}\,}$ vuông góc với lực $\overrightarrow{F_{2}\,}$}
+	{Hợp lực của $\overrightarrow{F_{1}},\,\overrightarrow{F_{3}\,}$ cùng phương, cùng chiều với lực $\overrightarrow{F_{2}\,}$}
+	{\True Hợp lực của $\overrightarrow{F_{1}},\,\overrightarrow{F_{3}\,}$ cùng phương, ngược chiều với lực $\overrightarrow{F_{2}\,}$}
+	\loigiai{
+		Vì $\overrightarrow{F_{1}}+\overrightarrow{F_{2}}+\overrightarrow{F_{3}}=\overrightarrow{0}$ nên $\overrightarrow{F_{1}}+\overrightarrow{F_{3}}=-\overrightarrow{F_{2}}$: hợp lực của hai lực này cùng phương, ngược chiều với $\overrightarrow{F_{2}}$.
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: L10C3B13-LT050-TN
+	% Mức: NB
+	Hai lực đồng quy $\overrightarrow{F_{1}}$ và $\overrightarrow{F_{2}}$ hợp với nhau một góc α, hợp lực của hai lực này có độ lớn là
+	\choice
+	{\True $F=\sqrt{F_{1}^{2}+F_{2}^{2}+2F_{1}F_{2}\cos \alpha }$}
+	{$F=F_{1}^{2}+F_{2}^{2}$}
+	{$F=F_{1}-F_{2}$}
+	{$F=\sqrt{F_{1}+F_{2}}$}
+	\loigiai{
+		Theo quy tắc hình bình hành và định lí côsin.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: L10C3B13-LT064-TN
+	% Mức: TH
+	Cho ba lực đồng quy, cùng độ lớn F và cùng nằm trong một mặt phẳng. Biết góc tạo bởi các lực $\widehat{\left(\overrightarrow{F_{1}};\overrightarrow{F_{2}}\right)}=\widehat{\left(\overrightarrow{F_{2}};\overrightarrow{F_{3}}\right)}=120^\circ$. Hợp lực của chúng bằng
+	\choice
+	{\True 0}
+	{F}
+	{$2F$}
+	{$3F$}
+	\loigiai{
+		Vì $F_{1}=F_{2}=F$ và góc giữa chúng bằng $120^\circ$ nên $F_{12}=F$, có phương nằm trên phân giác của góc giữa hai lực.\\
+		$\overrightarrow{F_{12}}$ ngược chiều với $\overrightarrow{F_{3}}$ và cùng độ lớn nên hợp lực của ba lực bằng 0.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+% ID: AIQ_L10C3_FULL_0116
+% Mức: TH
+Hai lực vuông góc đồng quy có độ lớn lần lượt $6\ \mathrm{N}$ và $5\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\choice
+{$15{,}62$}
+{$8{,}81$}
+{$6{,}81$}
+{\True $7{,}81$}
+\loigiai{
+Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{6^2+5^2}=\sqrt{61}\approx7{,}81\ \mathrm{N}$.
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+% ID: AIQ_L10C3_FULL_0030
+% Mức: NB
+Hai lực vuông góc đồng quy có độ lớn lần lượt $4\ \mathrm{N}$ và $6\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\choice
+{$6{,}21$}
+{$8{,}21$}
+{\True $7{,}21$}
+{$14{,}42$}
+\loigiai{
+Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{4^2+6^2}=\sqrt{52}\approx7{,}21\ \mathrm{N}$.
+}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+% ID: AIQ_L10C3_FULL_0009
+% Mức: VD
+Hai lực vuông góc đồng quy có độ lớn lần lượt $3\ \mathrm{N}$ và $6\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\choice
+{\True $6{,}71$}
+{$7{,}71$}
+{$5{,}71$}
+{$13{,}42$}
+\loigiai{
+Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{3^2+6^2}=\sqrt{45}\approx6{,}71\ \mathrm{N}$.
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+	% ID: L10C3B13-LT101-TN
+	% Mức: TH
+	Có hai lực đồng qui có độ lớn bằng $9\ \mathrm{N}$ và $12\ \mathrm{N}$. Trong số các giá trị sau đây, giá trị nào có thể là độ lớn của hợp lực?
+	\choice
+	{$25\ \mathrm{N}$}
+	{$2\ \mathrm{N}$}
+	{\True $14\ \mathrm{N}$}
+	{$1\ \mathrm{N}$}
+	\loigiai{
+		$|F_{1}-F_{2}|\le F\le F_{1}+F_{2}$ nên $3\ \mathrm{N}\le F\le 21\ \mathrm{N}$.
+	}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+% ID: AIQ_L10C3_FULL_0059
+% Mức: TH
+Hai lực vuông góc đồng quy có độ lớn lần lượt $5\ \mathrm{N}$ và $5\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\choice
+{\True $7{,}07$}
+{$8{,}07$}
+{$6{,}07$}
+{$14{,}14$}
+\loigiai{
+Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{5^2+5^2}=\sqrt{50}\approx7{,}07\ \mathrm{N}$.
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+	% ID: L10C3B13-LT072-TN
+	% Mức: VD
+	Cho ba lực đồng phẳng, đồng quy $\overrightarrow{F_{1}}$, $\overrightarrow{F_{2}}$, $\overrightarrow{F_{3}}$ có độ lớn lần lượt là $16\ \mathrm{N}$, $12\ \mathrm{N}$ và $12\ \mathrm{N}$. Biết góc giữa $\overrightarrow{F_{1}}$ và $\overrightarrow{F_{2}}$ bằng $30^\circ$, góc giữa $\overrightarrow{F_{2}}$ và $\overrightarrow{F_{3}}$ bằng $120^\circ$, $\overrightarrow{F_{2}}$ nằm giữa $\overrightarrow{F_{1}}$ và $\overrightarrow{F_{3}}$. Độ lớn hợp lực của ba lực này bằng
+	\choice
+	{$27{,}62\ \mathrm{N}$}
+	{$31{,}7\ \mathrm{N}$}
+	{$16\ \mathrm{N}$}
+	{\True $20\ \mathrm{N}$}
+	\loigiai{
+		Vì $F_{2}=F_{3}=12\ \mathrm{N}$ và góc giữa chúng bằng $120^\circ$ nên $F_{23}=12\ \mathrm{N}$, $\overrightarrow{F_{23}}$ hợp với $\overrightarrow{F_{2}}$ góc $60^\circ$.\\
+		Do đó $\overrightarrow{F_{23}}$ hợp với $\overrightarrow{F_{1}}$ góc $30^\circ+60^\circ=90^\circ$.\\
+		Độ lớn hợp lực $F=\sqrt{F_{1}^{2}+F_{23}^{2}}=\sqrt{16^{2}+12^{2}}=20\ \mathrm{N}$.
+	}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+% ID: AIQ_L10C3_FULL_0110
+% Mức: NB
+Hai lực vuông góc đồng quy có độ lớn lần lượt $4\ \mathrm{N}$ và $5\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\choice
+{$7{,}4$}
+{\True $6{,}4$}
+{$5{,}4$}
+{$12{,}8$}
+\loigiai{
+Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{4^2+5^2}=\sqrt{41}\approx6{,}4\ \mathrm{N}$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+	% ID: L10C3B13-LT085-TN
+	% Mức: TH
+	Một vật có khối lượng $m=3\ \mathrm{kg}$ được giữ yên trên một mặt phẳng nghiêng bởi một lò xo $k=200$ N/m song song với đường dốc chính. Độ cao và chiều dài dốc lần lượt là $4\ \mathrm{m}$ và $12\ \mathrm{m}$, $g=10\ \mathrm{m/s^2}$ và ma sát không đáng kể. Độ biến dạng của lò xo khi vật cân bằng là
+	\choice
+	{\True $5\ \mathrm{cm}$}
+	{$2{,}5\ \mathrm{cm}$}
+	{$7{,}5\ \mathrm{cm}$}
+	{$10\ \mathrm{cm}$}
+	\loigiai{
+		Vật cân bằng: $\overrightarrow{P}+\overrightarrow{N}+\overrightarrow{F_{dh}}=\overrightarrow{0}$.\\
+		Chiếu lên phương mặt phẳng nghiêng: $k|\Delta \ell|=mg\sin\alpha=3\cdot 10\cdot \dfrac{4}{12}=10\ \mathrm{N}$.\\
+		Suy ra $|\Delta \ell|=\dfrac{10}{200}=0{,}05\ \mathrm{m}=5\ \mathrm{cm}$.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}
+% ID: AIQ_L10C3_FULL_0040
+% Mức: VD
+Hai lực vuông góc đồng quy có độ lớn lần lượt $6\ \mathrm{N}$ và $4\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\choiceTF
+{\True Giá trị cần tìm là $7{,}21\ \mathrm{N}$.}
+{Giá trị cần tìm là $8{,}21\ \mathrm{N}$.}
+{\True Phải xác định đầy đủ các lực hoặc đại lượng liên quan trước khi tính.}
+{Có thể bỏ qua điều kiện áp dụng của công thức.}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{6^2+4^2}=\sqrt{52}\approx7{,}21\ \mathrm{N}$.
+\item (Sai) Giá trị đúng là $7{,}21\ \mathrm{N}$, không phải $8{,}21\ \mathrm{N}$.
+\item (Đúng) Muốn dùng $F=\sqrt{F_1^2+F_2^2}$ phải biết độ lớn hai lực và góc giữa chúng bằng $90^\circ$.
+\item (Sai) Công thức $F=\sqrt{F_1^2+F_2^2}$ chỉ đúng khi hai lực vuông góc; góc khác thì $F^2=F_1^2+F_2^2+2F_1F_2\cos\alpha$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+	% ID: L10C3B13-LT017-DS
+	% Mức: TH
+	Một chiếc mắc áo treo vào điểm chính giữa của dây thép AB. Khối lượng tổng cộng của mắc và áo là $3\ \mathrm{kg}$. Biết $AB=4\ \mathrm{m}$, $CD=10\ \mathrm{cm}$. Lấy $g=10\ \mathrm{m/s^2}$.
+	\begin{center}\includegraphics[width=0.55\textwidth]{images/l10hk1-image94.png}\end{center}
+	\choiceTF
+	{\True Mắc và áo tác dụng lên điểm D một lực bằng trọng lượng tổng cộng $P$ của mắc và áo.}
+	{\True Phân tích $\overrightarrow{P}$ thành 2 lực thành phần $\overrightarrow{F_{1}},\overrightarrow{F_{2}}$, hai lực này có tác dụng làm căng dây DA và dây DB.}
+	{\True Do điểm đặt của trọng lực $\overrightarrow{P}$ ở trung điểm của dây AB và phương $\overrightarrow{P}$ thẳng đứng nên $F_{1}=F_{2}$ và $\overrightarrow{F_{1}}$ đối xứng $\overrightarrow{F_{2}}$ qua $\overrightarrow{P}$.}
+	{Độ lớn lực căng của mỗi nhánh dây là $30{,}4\ \mathrm{N}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Lực kéo của mắc và áo bằng trọng lượng $P$.
+			\item Hai lực thành phần nằm dọc theo hai nhánh dây.
+			\item D ở chính giữa dây nên hai lực thành phần đối xứng nhau.
+			\item $\sin\beta\approx \dfrac{0{,}1}{2}=0{,}05$; $T=\dfrac{P}{2\sin\beta}\approx \dfrac{30}{0{,}1}=300\ \mathrm{N}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+% ID: AIQ_L10C3_FULL_0067
+% Mức: VD
+Hai lực vuông góc đồng quy có độ lớn lần lượt $5\ \mathrm{N}$ và $4\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\choiceTF
+{\True Giá trị cần tìm là $6{,}4\ \mathrm{N}$.}
+{Giá trị cần tìm là $7{,}4\ \mathrm{N}$.}
+{\True Phải xác định đầy đủ các lực hoặc đại lượng liên quan trước khi tính.}
+{Có thể bỏ qua điều kiện áp dụng của công thức.}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{5^2+4^2}=\sqrt{41}\approx6{,}4\ \mathrm{N}$.
+\item (Sai) Giá trị đúng là $6{,}4\ \mathrm{N}$, không phải $7{,}4\ \mathrm{N}$.
+\item (Đúng) Muốn dùng $F=\sqrt{F_1^2+F_2^2}$ phải biết độ lớn hai lực và góc giữa chúng bằng $90^\circ$.
+\item (Sai) Công thức $F=\sqrt{F_1^2+F_2^2}$ chỉ đúng khi hai lực vuông góc; góc khác thì $F^2=F_1^2+F_2^2+2F_1F_2\cos\alpha$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+% ID: AIQ_L10C3_FULL_0012
+% Mức: TH
+Hai lực vuông góc đồng quy có độ lớn lần lượt $6\ \mathrm{N}$ và $6\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\choiceTF
+{\True Giá trị cần tìm là $8{,}49\ \mathrm{N}$.}
+{Giá trị cần tìm là $9{,}49\ \mathrm{N}$.}
+{\True Phải xác định đầy đủ các lực hoặc đại lượng liên quan trước khi tính.}
+{Có thể bỏ qua điều kiện áp dụng của công thức.}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{6^2+6^2}=\sqrt{72}\approx8{,}49\ \mathrm{N}$.
+\item (Sai) Giá trị đúng là $8{,}49\ \mathrm{N}$, không phải $9{,}49\ \mathrm{N}$.
+\item (Đúng) Muốn dùng $F=\sqrt{F_1^2+F_2^2}$ phải biết độ lớn hai lực và góc giữa chúng bằng $90^\circ$.
+\item (Sai) Công thức $F=\sqrt{F_1^2+F_2^2}$ chỉ đúng khi hai lực vuông góc; góc khác thì $F^2=F_1^2+F_2^2+2F_1F_2\cos\alpha$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 23 =====
+\begin{ex}
+% ID: AIQ_L10C3_FULL_0017
+% Mức: TH
+Hai lực vuông góc đồng quy có độ lớn lần lượt $3\ \mathrm{N}$ và $5\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\shortans{5{,}83}
+\loigiai{
+Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{3^2+5^2}=\sqrt{34}\approx5{,}83\ \mathrm{N}$.
+}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+% ID: AIQ_L10C3_FULL_0154
+% Mức: VD
+Hai lực vuông góc đồng quy có độ lớn lần lượt $4\ \mathrm{N}$ và $4\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\shortans{5{,}66}
+\loigiai{
+Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{4^2+4^2}=\sqrt{32}\approx5{,}66\ \mathrm{N}$.
+}
+\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+	% ID: L10C3B13-LT013-TLN
+	% Mức: TH
+	Một cái đèn được treo vào hai sợi dây giống nhau. Biết trọng lượng của đèn là $25\ \mathrm{N}$, hai dây hợp với nhau góc $60^\circ$. Lực căng của mỗi dây là bao nhiêu Newton? (làm tròn đến một chữ số thập phân)
+	\begin{center}\includegraphics[width=0.22\textwidth]{images/l10hk1-image96.png}\end{center}
+	\shortans[oly]{14{,}4}
+	\loigiai{
+		$2T\cos 30^\circ=P\Rightarrow T=\dfrac{25}{2\cos 30^\circ }\approx 14{,}4\ \mathrm{N}$.
+	}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+	% ID: L10C3B13-LT008-TLN
+	% Mức: TH
+	Cho ba lực như hình vẽ có độ lớn lần lượt là $F_{1}=60\ \mathrm{N}$, $F_{2}=30\ \mathrm{N}$, $F_{3}=40\ \mathrm{N}$. Hợp lực tác dụng lên chất điểm có độ lớn bao nhiêu Newton?
+	\begin{center}\includegraphics[width=0.22\textwidth]{images/l10hk1-image78.png}\end{center}
+	\shortans[oly]{50}
+	\loigiai{
+		$F_{12}=60-30=30\ \mathrm{N}$, vuông góc với $\overrightarrow{F_{3}}$.\\
+		$F=\sqrt{30^{2}+40^{2}}=50\ \mathrm{N}$.
+	}
+\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+% ID: AIQ_L10C3_FULL_0075
+% Mức: VD
+Hai lực vuông góc đồng quy có độ lớn lần lượt $5\ \mathrm{N}$ và $6\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\shortans{7{,}81}
+\loigiai{
+Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{5^2+6^2}=\sqrt{61}\approx7{,}81\ \mathrm{N}$.
+}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+% ID: AIQ_L10C3_FULL_0043
+% Mức: TH
+Hai lực vuông góc đồng quy có độ lớn lần lượt $5\ \mathrm{N}$ và $4\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\shortans{6{,}4}
+\loigiai{
+Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{5^2+4^2}=\sqrt{41}\approx6{,}4\ \mathrm{N}$.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 29 =====
+\begin{bt}
+% ID: AIQ_L10C3_FULL_0050
+% Mức: VD
+Hai lực vuông góc đồng quy có độ lớn lần lượt $4\ \mathrm{N}$ và $5\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\loigiai{
+Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{4^2+5^2}=\sqrt{41}\approx6{,}4\ \mathrm{N}$.
+}
+\end{bt}
+
+% ===== Câu 30 =====
+\begin{bt}
+% ID: AIQ_L10C3_FULL_0131
+% Mức: VD
+Hai lực vuông góc đồng quy có độ lớn lần lượt $5\ \mathrm{N}$ và $5\ \mathrm{N}$. Tính độ lớn hợp lực (kết quả theo đơn vị N, làm tròn đến hai chữ số thập phân).
+\loigiai{
+Hai lực vuông góc nên hợp lực là đường chéo của hình chữ nhật: $F=\sqrt{F_1^2+F_2^2}$. Thay số: $F=\sqrt{5^2+5^2}=\sqrt{50}\approx7{,}07\ \mathrm{N}$.
+}
+\end{bt}

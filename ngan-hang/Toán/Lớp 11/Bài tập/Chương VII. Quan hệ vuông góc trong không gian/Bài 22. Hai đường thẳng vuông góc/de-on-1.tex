@@ -1,0 +1,424 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VII. Quan hệ vuông góc trong không gian
+% Bài: Bài 22. Hai đường thẳng vuông góc
+% Số câu: 24
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T11C7B22-D1-26-TN
+	% Mức: NB
+	Cho hình chóp tứ giác đều $S.ABCD$ có tất cả các cạnh bằng $a$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $SA\perp SC$}
+	{$SA\perp SB$}
+	{$SA\perp SD$}
+	{$SA\perp CD$}
+	\loigiai{
+		$ABCD$ là hình vuông cạnh $a$ nên $AC=a\sqrt2$.
+
+		$SA^2+SC^2=2a^2=AC^2$ nên tam giác $SAC$ vuông tại $S$. Vậy $SA\perp SC$.
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T11C7B22-D3-03-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$ có $AB=CD=a$, $IJ=\dfrac{a\sqrt{3}}{2}$ (với I, $J$ lần lượt là trung điểm của $BC$ và $AD$). Số đo góc giữa hai đường thẳng $AB$ và $CD$ là
+	\choice
+	{$30^\circ$}
+	{$45^\circ$}
+	{\True $60^\circ$}
+	{$90^\circ$}
+	\loigiai{
+		Gọi $M$ là trung điểm $AC$. Khi đó $MI\parallel AB$, $MJ\parallel CD$ và $MI=MJ=\dfrac a2$.
+
+		$\cos\widehat{IMJ}=\dfrac{\dfrac{a^2}{4}+\dfrac{a^2}{4}-\dfrac{3a^2}{4}}{2\cdot\dfrac a2\cdot\dfrac a2}=-\dfrac12\Rightarrow\widehat{IMJ}=120^\circ$.
+
+		Vậy góc giữa $AB$ và $CD$ bằng $60^\circ$.
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T11C7B22-D2-12-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của $BC$, $AD$. Biết $AB=CD=a$ và $MN=\dfrac{a\sqrt{3}}{2}$. Góc giữa hai đường thẳng $AB$ và $CD$ bằng
+	\choice
+	{$30^\circ$}
+	{$90^\circ$}
+	{$120^\circ$}
+	{\True $60^\circ$}
+	\loigiai{
+		Gọi $E$ là trung điểm của $BD$.
+		\begin{center}\includegraphics[width=0.34\textwidth]{images/t11-r2-image51.png}\end{center}
+		Vì $\heva{&AB\parallel NE\\&CD\parallel ME}$ nên góc giữa hai đường thẳng $AB$ và $CD$ bằng góc giữa hai đường thẳng $NE$ và $ME$.
+
+		Trong tam giác $MNE$ ta có:
+
+		$\cos\widehat{MEN}=\dfrac{ME^{2}+NE^{2}-MN^{2}}{2ME.NE}=\dfrac{\dfrac{a^{2}}{4}+\dfrac{a^{2}}{4}-\dfrac{3a^{2}}{4}}{2\cdot\dfrac{a^{2}}{4}}=-\dfrac{1}{2}$.
+
+		Suy ra $\widehat{MEN}=120^\circ$.
+
+		Vậy góc giữa hai đường thẳng $AB$ và $CD$ là $60^\circ$.
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T11C7B22-D1-44-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$, gọi $M$, $N$ lần lượt là trung điểm của $BC$, $AD$ biết $AB=CD=a, MN=\dfrac{a\sqrt{3}}{2}$. Côsin góc giữa hai đường thẳng $AB$ và $CD$ bằng
+	\choice
+	{$\dfrac{\sqrt{3}}{2}$}
+	{$\dfrac{\sqrt{2}}{2}$}
+	{$\dfrac{1}{4}$}
+	{\True $\dfrac{1}{2}$}
+	\loigiai{
+		Gọi $P$ là trung điểm $AC$: $PM\parallel AB$, $PN\parallel CD$, $PM=PN=\dfrac a2$.
+
+		$\cos\widehat{MPN}=\dfrac{\dfrac{a^2}{4}+\dfrac{a^2}{4}-\dfrac{3a^2}{4}}{2\cdot\dfrac{a^2}{4}}=-\dfrac12$.
+
+		Vậy côsin góc giữa $AB$ và $CD$ bằng $\dfrac12$.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T11C7B22-D1-36-TN
+	% Mức: TH
+	Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Gọi $M$, $N$ lần lượt là trung điểm của $AC$ và $B'C'$. Côsin góc giữa hai đường thẳng $MN$ và $B'D'$ bằng
+	\choice
+	{\True $\dfrac{\sqrt{10}}{10}$}
+	{$\dfrac{4}{5}$}
+	{$\dfrac{3}{5}$}
+	{$\dfrac{\sqrt{10}}{5}$}
+	\loigiai{
+		$M$ cũng là trung điểm $BD$. Gọi $P$ là trung điểm $C'D'$ thì $NP\parallel B'D'$ và $NP=\dfrac{B'D'}{2}=\dfrac{a\sqrt2}{2}$.
+
+		Gọi $K$ là tâm $A'B'C'D'$: $MK=a$, $KN=KP=\dfrac a2$ nên $MN=MP=\dfrac{a\sqrt5}{2}$.
+
+		$\cos\widehat{MNP}=\dfrac{\dfrac{NP}{2}}{MN}=\dfrac{\dfrac{a\sqrt2}{4}}{\dfrac{a\sqrt5}{2}}=\dfrac{\sqrt{10}}{10}$.
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T11C7B22-D2-04-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $SA\perp(ABCD),SA=a, AB=a, BC=a\sqrt{3}$. Côsin của góc tạo bởi hai đường thẳng $SC$ và $BD$ bằng
+	\choice
+	{$\sqrt{\dfrac{3}{10}}$}
+	{\True $\dfrac{\sqrt{5}}{5}$}
+	{$\dfrac{\sqrt{3}}{5}$}
+	{$\dfrac{\sqrt{3}}{10}$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.38\textwidth]{images/t11-r2-image9.png}\end{center}
+		Kẻ $OM\parallel SC\Rightarrow\widehat{(SC,BD)}=\widehat{(OM,BD)}$.
+
+		Ta có $ABCD$ là hình chữ nhật có $AB=a, BC=a\sqrt{3}\Rightarrow AC=BD=2a$.
+
+		$\begin{aligned}&BO=\dfrac{BD}{2}=a, OM=\dfrac{SC}{2}=\dfrac{\sqrt{SA^{2}+AC^{2}}}{2}=\dfrac{a\sqrt{5}}{2};BM=\sqrt{MA^{2}+AB^{2}}=\dfrac{a\sqrt{5}}{2}.\\&\cos\widehat{MOB}=\dfrac{OM^{2}+BO^{2}-BM^{2}}{2OM.BO}=\dfrac{\sqrt{5}}{5}\Rightarrow\cos(\widehat{SC,BD})=\dfrac{\sqrt{5}}{5}.\end{aligned}$
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T11C7B22-D1-39-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA,SB,SC$ đôi một vuông góc với nhau và $SA=SB=SC=a$. Gọi $M$ là trung điểm của $AB$. Góc giữa hai đường thẳng $SM$ và $BC$ bằng
+	\choice
+	{$30^\circ$}
+	{\True $60^\circ$}
+	{$90^\circ$}
+	{$120^\circ$}
+	\loigiai{
+		Gọi $N$ là trung điểm $AC$ thì $MN\parallel BC$ nên $(SM,BC)=(SM,MN)$.
+
+		$SM=\dfrac{AB}{2}=\dfrac{a\sqrt2}{2}$, $SN=\dfrac{AC}{2}=\dfrac{a\sqrt2}{2}$, $MN=\dfrac{BC}{2}=\dfrac{a\sqrt2}{2}$.
+
+		Tam giác $SMN$ đều nên góc cần tìm bằng $60^\circ$.
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T11C7B22-D1-35-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ có tất cả các cạnh đều bằng $a$. Gọi I và $J$ lần lượt là trung điểm của $SC$ và $BC$. Số đo của góc $\widehat{(IJ,CD)}$ bằng
+	\choice
+	{$90^\circ$}
+	{$45^\circ$}
+	{$30^\circ$}
+	{\True $60^\circ$}
+	\loigiai{
+		$IJ\parallel SB$ và $CD\parallel AB$ nên $\widehat{(IJ,CD)}=\widehat{(SB,AB)}$.
+
+		Tam giác $SAB$ đều nên góc cần tìm bằng $60^\circ$.
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T11C7B22-D1-34-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy là hình vuông $ABCD$ cạnh bằng $a$ và các cạnh bên đều bằng $a$. Gọi $M$ và $N$ lần lượt là trung điểm của $AD$ và $SD$. Số đo của góc $\widehat{(MN,SC)}$ bằng
+	\choice
+	{$45^\circ$}
+	{$30^\circ$}
+	{\True $90^\circ$}
+	{$60^\circ$}
+	\loigiai{
+		$MN$ là đường trung bình của tam giác $SAD$ nên $MN\parallel SA$.
+
+		$AC=a\sqrt2$, $SA=SC=a$ nên $SA^2+SC^2=AC^2$, suy ra $SA\perp SC$.
+
+		Vậy $\widehat{(MN,SC)}=90^\circ$.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T11C7B22-D1-40-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật. Các tam giác $SAB,SAD,SAC$ là các tam giác vuông tại $A$. Côsin góc giữa hai đường thẳng $SC$ và $BD$ bằng bao nhiêu, biết $SA=a\sqrt{3},AB=a, AD=3a$?
+	\choice
+	{$\dfrac{1}{2}$}
+	{$\dfrac{\sqrt{3}}{2}$}
+	{$\dfrac{2\sqrt{130}}{65}$}
+	{\True $\dfrac{4\sqrt{130}}{65}$}
+	\loigiai{
+		$SA\perp AB$, $SA\perp AD$ nên $SA\perp(ABCD)$. $AC=BD=\sqrt{a^2+9a^2}=a\sqrt{10}$, $SC=\sqrt{3a^2+10a^2}=a\sqrt{13}$.
+
+		$\overrightarrow{SC}\cdot\overrightarrow{BD}=(\overrightarrow{AC}-\overrightarrow{AS})\cdot\overrightarrow{BD}=\overrightarrow{AC}\cdot\overrightarrow{BD}=(\overrightarrow{AB}+\overrightarrow{AD})\cdot(\overrightarrow{AD}-\overrightarrow{AB})=AD^2-AB^2=8a^2$.
+
+		$\cos(SC,BD)=\dfrac{8a^2}{a\sqrt{13}\cdot a\sqrt{10}}=\dfrac{4\sqrt{130}}{65}$.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T11C7B22-D2-03-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành, $AB=a, SA=a\sqrt{3}$ và $SA$ vuông góc với $(ABCD)$. Góc giữa hai đường thẳng $SB$ và $CD$ là
+	\choice
+	{\True $60^\circ$}
+	{$30^\circ$}
+	{$45^\circ$}
+	{$90^\circ$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.34\textwidth]{images/t11-r2-image8.png}\end{center}
+		Ta có $ABCD$ là hình bình hành nên $AB\parallel CD$.
+
+		Do đó $\widehat{(SB,CD)}=\widehat{(SB,AB)}=\widehat{SBA}$.
+
+		Vì $SA\perp(ABCD)\Rightarrow SA\perp AB\Rightarrow\Delta SAB$ vuông tại $A$
+
+		Xét tam giác vuông $SAB$ ta có $\tan\widehat{SBA}=\dfrac{SA}{AB}=\dfrac{a\sqrt{3}}{a}=\sqrt{3}\Rightarrow\widehat{SBA}=60^\circ$.
+
+		Vậy $\widehat{(SB,CD)}=60^\circ$.
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T11C7B22-D1-24-TN
+	% Mức: TH
+	Cho hình hộp $ABCD.A'B'C'D'$ có tất cả các mặt là hình thoi và các góc đỉnh $A$ bằng $60^\circ$. Góc giữa hai đường thẳng $BD$ và $AC'$ bằng
+	\choice
+	{\True $90^\circ$}
+	{$30^\circ$}
+	{$45^\circ$}
+	{$60^\circ$}
+	\loigiai{
+		Vì các mặt là hình thoi bằng nhau có góc $60^\circ$ tại $A$ nên tam giác $A'AB$ và $A'AD$ đều, suy ra $A'B=A'D$.
+
+		Gọi $O=AC\cap BD$. $BD\perp A'O$ và $BD\perp AC$ nên $BD\perp(ACC'A')$.
+
+		Vậy $BD\perp AC'$, góc cần tìm bằng $90^\circ$.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+% Mức: TH
+Cho hình lập phương $ABCD.A'B'C'D'$.
+\choiceTF
+{\True Góc giữa $AB$ và $CC'$ bằng $90^\circ$.}
+{\True Góc giữa $AC$ và $A'D'$ bằng $45^\circ$.}
+{\True Góc giữa $A'B$ và $AD'$ bằng $60^\circ$.}
+{Góc giữa $AC$ và $B'D'$ bằng $60^\circ$.}
+\loigiai{
+\begin{itemchoice}
+\item $CC'\parallel BB'$ và $BB'\perp AB$.
+\item $A'D'\parallel AD$ nên góc cần tìm là $\widehat{CAD}=45^\circ$.
+\item $AD'\parallel BC'$ và tam giác $A'BC'$ đều nên góc cần tìm bằng $\widehat{A'BC'}=60^\circ$.
+\item $B'D'\parallel BD$ mà $AC\perp BD$ nên góc bằng $90^\circ$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+% Mức: VD
+Cho tứ diện đều $ABCD$. Gọi $M$ là trung điểm của $BC$.
+\choiceTF
+{\True Góc giữa $AB$ và $BC$ bằng $60^\circ$.}
+{\True $AM\perp BC$.}
+{\True $BC\perp AD$.}
+{Góc giữa $AM$ và $DM$ bằng $60^\circ$.}
+\loigiai{
+\begin{itemchoice}
+\item Tam giác $ABC$ đều.
+\item $AM$ là đường trung tuyến của tam giác đều $ABC$.
+\item $BC\perp AM$, $BC\perp DM$ nên $\overrightarrow{BC}\cdot\overrightarrow{AD}=\overrightarrow{BC}\cdot(\overrightarrow{AM}+\overrightarrow{MD})=0$.
+\item Gọi cạnh tứ diện là $a$. $AM=DM=\dfrac{a\sqrt3}2$, $AD=a$ nên $\cos\widehat{AMD}=\dfrac13$, góc xấp xỉ $70{,}5^\circ$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+% Mức: VD
+Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ và $SA=SB=SC=SD=a$. Gọi $M$, $N$ lần lượt là trung điểm của $SA$ và $SB$.
+\choiceTF
+{\True Góc giữa $SA$ và $CD$ bằng $60^\circ$.}
+{\True $SA\perp SC$.}
+{\True $MN\perp AD$.}
+{$SA\perp BC$.}
+\loigiai{
+\begin{itemchoice}
+\item $CD\parallel AB$ và tam giác $SAB$ đều.
+\item $SA^2+SC^2=2a^2=AC^2$ nên tam giác $SAC$ vuông tại $S$.
+\item $MN\parallel AB$ và $AB\perp AD$.
+\item $BC\parallel AD$ và tam giác $SAD$ đều nên góc giữa $SA$ và $BC$ bằng $60^\circ$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+% Mức: NB
+Xét các phát biểu sau trong không gian.
+\choiceTF
+{\True Số đo góc giữa hai đường thẳng luôn thuộc đoạn từ $0^\circ$ đến $90^\circ$.}
+{Hai đường thẳng vuông góc với nhau thì cắt nhau.}
+{\True Nếu $a\parallel b$ và $c\perp a$ thì $c\perp b$.}
+{Hai đường thẳng phân biệt cùng vuông góc với đường thẳng thứ ba thì song song với nhau.}
+\loigiai{
+\begin{itemchoice}
+\item Đây là quy ước về góc giữa hai đường thẳng.
+\item Hai đường thẳng vuông góc có thể chéo nhau.
+\item Góc giữa $c$ và $b$ bằng góc giữa $c$ và $a$.
+\item Hai đường thẳng đó có thể cắt nhau hoặc chéo nhau, chẳng hạn ba cạnh cùng xuất phát từ một đỉnh của hình lập phương.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+% Mức: VD
+Cho tứ diện $ABCD$ có $AB\perp CD$, $AB=6$, $CD=8$. Gọi $M$, $N$ lần lượt là trung điểm của $BC$ và $AD$. Tính độ dài $MN$.
+\shortans{5}
+\loigiai{
+Gọi $P$ là trung điểm của $AC$. $PM\parallel AB$, $PM=3$; $PN\parallel CD$, $PN=4$. Vì $AB\perp CD$ nên $PM\perp PN$. $MN=\sqrt{3^2+4^2}=5$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+% Mức: TH
+Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=3$, $AA'=4$. Tính côsin của góc giữa hai đường thẳng $A'B$ và $CD$.
+\shortans{0{,}6}
+\loigiai{
+$CD\parallel AB$ nên góc cần tìm là $\widehat{A'BA}$. $A'B=\sqrt{3^2+4^2}=5$ và $\cos\widehat{A'BA}=\dfrac35=0{,}6$.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+% Mức: VD
+Cho tứ diện $ABCD$ có $AB=CD=2$. Gọi $M$, $N$ lần lượt là trung điểm của $BC$, $AD$. Biết $MN=\sqrt3$, tính số đo (độ) của góc giữa hai đường thẳng $AB$ và $CD$.
+\shortans{60}
+\loigiai{
+Gọi $P$ là trung điểm của $AC$. $PM\parallel AB$, $PN\parallel CD$, $PM=PN=1$. $\cos\widehat{MPN}=\dfrac{1+1-3}2=-\dfrac12$ nên $\widehat{MPN}=120^\circ$. Góc giữa $AB$ và $CD$ bằng $60^\circ$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+% Mức: VD
+Một phòng học có dạng hình hộp chữ nhật dài $8$ m, rộng $6$ m, cao $3$ m. Người ta căng một sợi dây thẳng từ một góc của sàn nhà đến góc đối diện của trần nhà (đường chéo của hình hộp). Tính số đo (độ) của góc giữa sợi dây và cạnh thẳng đứng của phòng, làm tròn đến hàng đơn vị.
+\shortans{73}
+\loigiai{
+Đường chéo sàn nhà dài $\sqrt{8^2+6^2}=10$ (m). Gọi $\alpha$ là góc cần tìm, $\tan\alpha=\dfrac{10}3$ nên $\alpha\approx73^\circ$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+% Mức: NB
+Cho hình lập phương $ABCD.A'B'C'D'$. Tính số đo (độ) của góc giữa hai đường thẳng $AC$ và $BB'$.
+\shortans{90}
+\loigiai{
+$BB'\parallel AA'$ và $AA'\perp AC$ nên góc bằng $90^\circ$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+% Mức: TH
+Cho hình lập phương $ABCD.A'B'C'D'$. Tính số đo (độ) của góc giữa hai đường thẳng $A'B$ và $C'D'$.
+\shortans{45}
+\loigiai{
+$C'D'\parallel A'B'$ nên góc cần tìm là $\widehat{BA'B'}=45^\circ$.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+	% ID: T11C7B22-D1-08-TL
+	% Mức: TH
+	Cho tứ diện đều $ABCD$ cạnh $a$, $M$ là trung điểm của cạnh $BC$. Tính góc giữa hai đường thẳng $AB$ và $DM$.
+	\begin{center}\includegraphics[width=0.44\textwidth]{images/t11-r1-image22.png}\end{center}
+	\loigiai{
+		Gọi $N$ là trung điểm $AC$ thì $MN\parallel AB$.
+
+		Suy ra $\widehat{(AB,DM)}=\widehat{(MN,DM)}$.
+
+		Ta có $\cos\widehat{DMN}=\dfrac{MN^{2}+DM^{2}-DN^{2}}{2\cdot MN.DM}$
+
+		$=\dfrac{\left(\dfrac{a}{2}\right)^{2}+\left(\dfrac{a\sqrt{3}}{2}\right)^{2}-\left(\dfrac{a\sqrt{3}}{2}\right)^{2}}{2\cdot\dfrac{a}{2}\cdot\dfrac{a\sqrt{3}}{2}}=\dfrac{\sqrt{3}}{6}$
+
+		Suy ra $\widehat{DMN}=\arccos\dfrac{\sqrt{3}}{6}$.
+
+		Vậy $\widehat{(AB,DM)}=\arccos\dfrac{\sqrt{3}}{6}$.
+	}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+	% ID: T11C7B22-D1-13-TL
+	% Mức: TH
+	Cho hình chóp tứ diện $OABC$ có $OA,OB,OC$ đôi một vuông góc và $OA=OB=a, OC=2a$. Gọi $M$ là trung điểm của $BC$. Tính côsin góc giữa hai đường thẳng $AB$ và $OM$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.42\textwidth]{images/t11-r1-image26.png}\end{center}
+		Ta có $\heva{&AB=a\sqrt{2},BC=a\sqrt{5}\\&OM=\dfrac{BC}{2}=\dfrac{a\sqrt{5}}{2}}$
+
+		$\overrightarrow{AB}\cdot\overrightarrow{OM}=\left(\overrightarrow{OB}-\overrightarrow{OA}\right)\cdot\dfrac{1}{2}\left(\overrightarrow{OB}+\overrightarrow{OC}\right)=\dfrac{1}{2}\left(OB^{2}+\overrightarrow{OB}\cdot\overrightarrow{OC}-\overrightarrow{OA}\cdot\overrightarrow{OB}-\overrightarrow{OA}\cdot\overrightarrow{OC}\right)$
+
+		$=\dfrac{1}{2}\left(a^{2}+0-0-0\right)=\dfrac{a^{2}}{2}$.
+
+		Vậy $\cos\widehat{(AB,OM)}=\left|\cos\widehat{\left(\overrightarrow{AB},\overrightarrow{OM}\right)}\right|=\dfrac{\left|\overrightarrow{AB}\cdot\overrightarrow{OM}\right|}{AB.OM}=\dfrac{\dfrac{a^{2}}{2}}{a\sqrt{2}\cdot\dfrac{a\sqrt{5}}{2}}=\dfrac{\sqrt{10}}{10}$.
+	}
+\end{bt}

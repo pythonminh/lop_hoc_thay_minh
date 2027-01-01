@@ -1,0 +1,356 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VIII. Các quy tắc tính xác suất
+% Bài: Bài 29. Công thức cộng xác suất
+% Số câu: 22
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+% Mức: VD
+Rút ngẫu nhiên một lá bài từ bộ bài tây $52$ lá. Xác suất để rút được lá át hoặc lá cơ bằng
+\choice
+{$\dfrac{17}{52}$}
+{\True $\dfrac4{13}$}
+{$\dfrac14$}
+{$\dfrac1{13}$}
+\loigiai{
+Có $4$ lá át, $13$ lá cơ, $1$ lá vừa là át vừa là cơ. $P=\dfrac{4+13-1}{52}=\dfrac4{13}$.
+}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+% Mức: VD
+Một tổ có $6$ nam và $4$ nữ. Chọn ngẫu nhiên $2$ bạn. Xác suất để hai bạn được chọn cùng giới tính bằng
+\choice
+{\True $\dfrac7{15}$}
+{$\dfrac8{15}$}
+{$\dfrac13$}
+{$\dfrac2{15}$}
+\loigiai{
+$P=\dfrac{C_6^2}{C_{10}^2}+\dfrac{C_4^2}{C_{10}^2}$ $=\dfrac{15}{45}+\dfrac6{45}=\dfrac7{15}$.
+}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+% Mức: TH
+Chọn ngẫu nhiên một số tự nhiên từ $1$ đến $30$. Xác suất để số được chọn chia hết cho $3$ hoặc chia hết cho $5$ bằng
+\choice
+{$\dfrac8{15}$}
+{$\dfrac12$}
+{\True $\dfrac7{15}$}
+{$\dfrac1{15}$}
+\loigiai{
+Có $10$ số chia hết cho $3$, $6$ số chia hết cho $5$, $2$ số chia hết cho cả hai ($15$ và $30$). $P=\dfrac{10+6-2}{30}=\dfrac7{15}$.
+}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+% Mức: NB
+Hai biến cố $A$ và $B$ được gọi là xung khắc nếu
+\choice
+{\True $A$ và $B$ không đồng thời xảy ra}
+{$A$ và $B$ luôn đồng thời xảy ra}
+{việc xảy ra của $A$ không ảnh hưởng đến xác suất của $B$}
+{$A$ xảy ra thì $B$ cũng xảy ra}
+\loigiai{
+Hai biến cố xung khắc là hai biến cố không đồng thời xảy ra, tức là $A\cap B=\varnothing$.
+}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T11C8B29-D1-03-TN
+	% Mức: TH
+	Một đề thi trắc nghiệm gồm 50 câu, mỗi câu có 4 phương án trả lời trong đó chỉ có 1 phương án đúng, mỗi câu trả lời đúng được $0{,}2$ điểm. Một thí sinh làm bài bằng cách chọn ngẫu nhiên 1 trong 4 phương án ở mỗi câu. Xác suất để thí sinh đó được 6 điểm là
+	\choice
+	{$0{,}25^{30}\cdot0{,}75^{20}$}
+	{$0{,}25^{20}\cdot0{,}75^{30}$}
+	{\True $0{,}25^{30}\cdot0{,}75^{20}\cdot C_{50}^{20}$}
+	{$1-0{,}25^{20}\cdot0{,}75^{30}$}
+	\loigiai{
+		Xác suất để chọn được câu trả lời đúng là $\dfrac{1}{4}$, xác suất để chọn được câu trả lời sai là $\dfrac{3}{4}$.
+
+		Để được 6 điểm thì thí sinh đó phải trả lời đúng 30 câu và trả lời sai 20 câu.
+
+		Xác suất để thí sinh đó được 6 điểm là $C_{50}^{20}\left(\dfrac{3}{4}\right)^{20}\left(\dfrac{1}{4}\right)^{30}=0{,}25^{30}\cdot0{,}75^{20}\cdot C_{50}^{20}$.
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+% Mức: VD
+Khảo sát $100$ người, có $60$ người thường xem ti vi, $45$ người thường đọc báo, $25$ người thường làm cả hai việc. Chọn ngẫu nhiên một người. Xác suất để người đó không thường xem ti vi và cũng không thường đọc báo bằng
+\choice
+{$0{,}8$}
+{$0{,}05$}
+{$0{,}25$}
+{\True $0{,}2$}
+\loigiai{
+Xác suất người đó làm ít nhất một việc là $0{,}6+0{,}45-0{,}25=0{,}8$. Xác suất cần tìm là $1-0{,}8=0{,}2$.
+}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+% Mức: TH
+Gieo một con xúc xắc cân đối. Xác suất để số chấm xuất hiện là số chẵn hoặc lớn hơn $4$ bằng
+\choice
+{\True $\dfrac23$}
+{$\dfrac56$}
+{$\dfrac12$}
+{$\dfrac13$}
+\loigiai{
+$P=\dfrac36+\dfrac26-\dfrac16=\dfrac23$ (mặt $6$ chấm thuộc cả hai biến cố).
+}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T11C8B29-D1-01-TN
+	% Mức: TH
+	Việt và Nam chơi cờ. Trong một ván cờ, xác suất Việt thắng Nam là $0{,}3$ và Nam thắng Việt là $0{,}4$. Hai bạn dừng chơi khi có người thắng, người thua. Xác suất để hai bạn dừng chơi sau hai ván cờ bằng
+	\choice
+	{$0{,}12$}
+	{$0{,}7$}
+	{$0{,}9$}
+	{\True $0{,}21$}
+	\loigiai{
+		Ván 1: Xác suất Việt và Nam hòa là $1-(0{,}3+0{,}4)=0{,}3$.
+
+		Ván 2: Xác suất Việt thắng hoặc Nam thắng là $0{,}3+0{,}4=0{,}7$.
+
+		Xác suất để hai bạn dừng chơi sau hai ván cờ là: $P=0{,}3\cdot0{,}7=0{,}21$.
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T11C8B29-D1-02-TN
+	% Mức: VD
+	Ba xạ thủ cùng bắn vào một tấm bia, xác suất trúng đích lần lượt là $0{,}5$; $0{,}6$ và $0{,}7$. Xác suất để có đúng 2 người bắn trúng bia là
+	\choice
+	{$0{,}29$}
+	{\True $0{,}44$}
+	{$0{,}21$}
+	{$0{,}79$}
+	\loigiai{
+		Gọi $A$ là biến có người thứ nhất bắn trúng thì $\overline{A}$ là biến cố người thứ nhất bắn trượt.
+
+		Vậy $P(A)=0{,}5$; $P\left(\overline{A}\right)=0{,}5$.
+
+		Gọi $B$ là biến cố người thứ hai bắn trúng và $C$ là biến cố người thứ ba bắn trúng.
+
+		Tương tự ta có $P(B)=0{,}6$; $P\left(\overline{B}\right)=0{,}4$; $P(C)=0{,}7$; $P\left(\overline{C}\right)=0{,}3$.
+
+		Để hai người bắn trúng bia có các khả năng sau xảy ra:
+
+		Trường hợp 1: Người thứ nhất và thứ hai bắn trúng, người thứ ba bắn trượt.
+
+		Xác suất xảy ra là: $P(A)\cdot P(B)\cdot P\left(\overline{C}\right)=0{,}5\cdot0{,}6\cdot0{,}3=0{,}09$.
+
+		Trường hợp 2: Người thứ nhất và thứ ba bắn trúng, người thứ hai bắn trượt.
+
+		Xác suất xảy ra là: $P(A)\cdot P\left(\overline{B}\right)\cdot P(C)=0{,}5\cdot0{,}4\cdot0{,}7=0{,}14$.
+
+		Trường hợp 3: Người thứ hai và thứ ba bắn trúng, người thứ nhất bắn trượt.
+
+		Xác suất xảy ra là: $P\left(\overline{A}\right)\cdot P(B)\cdot P(C)=0{,}5\cdot0{,}6\cdot0{,}7=0{,}21$.
+
+		Vậy xác suất để hai người bắn trúng bia là: $0{,}09+0{,}14+0{,}21=0{,}44$.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T11C8B29-D1-04-TN
+	% Mức: TH
+	Trong một cuộc thi có 10 câu hỏi trắc nghiệm, mỗi câu có 4 phương án trả lời, trong đó chỉ có một phương án đúng. Với mỗi câu, nếu chọn phương án trả lời đúng thì thí sinh được cộng 5 điểm, nếu chọn phương án trả lời sai sẽ bị trừ 1 điểm. Tính xác suất để một thí sinh làm bài bằng cách lựa chọn ngẫu nhiên phương án được 26 điểm, biết thí sinh phải làm hết các câu hỏi và mỗi câu hỏi chỉ chọn được duy nhất một phương án trả lời (chọn giá trị gần đúng nhất).
+	\choice
+	{\True $P=0{,}016222$}
+	{$P=0{,}0162227$}
+	{$P=0{,}028222$}
+	{$P=0{,}282227$}
+	\loigiai{
+		Gọi $A$: “Thí sinh đó được 26 điểm”. Ta có $A$: “Thí sinh đó trả lời đúng 6 câu hỏi và trả lời sai 4 câu hỏi”.
+
+		Xác suất trả lời đúng một câu hỏi là $\dfrac{1}{4}$.
+
+		Xác suất trả lời sai một câu hỏi là $\dfrac{3}{4}$.
+
+		Xác suất của biến cố $A$ là: $P(A)=C_{10}^{4}\left(\dfrac{1}{4}\right)^{6}\cdot\left(\dfrac{3}{4}\right)^{4}=0{,}016222$.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+% Mức: NB
+Gieo một con xúc xắc cân đối. Biến cố nào sau đây xung khắc với biến cố $A$: “Số chấm xuất hiện là số chẵn”?
+\choice
+{“Số chấm xuất hiện lớn hơn $3$”}
+{\True “Số chấm xuất hiện bằng $3$”}
+{“Số chấm xuất hiện chia hết cho $3$”}
+{“Số chấm xuất hiện nhỏ hơn $3$”}
+\loigiai{
+$A=\{2;4;6\}$. Biến cố “Số chấm bằng $3$” không có kết quả chung với $A$. Ba biến cố còn lại lần lượt có kết quả chung là $4$ và $6$; $6$; $2$.
+}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+% Mức: TH
+Cho hai biến cố xung khắc $A$, $B$ có $P(A)=0{,}3$ và $P(B)=0{,}45$. Khi đó $P(A\cup B)$ bằng
+\choice
+{\True $0{,}75$}
+{$0{,}135$}
+{$0{,}15$}
+{$0{,}25$}
+\loigiai{
+$P(A\cup B)=0{,}3+0{,}45=0{,}75$.
+}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+% Mức: VD
+Hộp có $5$ viên bi đỏ và $4$ viên bi xanh. Lấy ngẫu nhiên đồng thời $3$ viên. Gọi $A$: “Ba viên cùng màu đỏ”, $B$: “Ba viên cùng màu xanh”.
+\choiceTF
+{\True $P(A)=\dfrac5{42}$.}
+{\True $P(B)=\dfrac1{21}$.}
+{$A$ và $B$ là hai biến cố đối.}
+{\True Xác suất để ba viên cùng màu bằng $\dfrac16$.}
+\loigiai{
+\begin{itemchoice}
+\item $P(A)=\dfrac{C_5^3}{C_9^3}=\dfrac{10}{84}=\dfrac5{42}$.
+\item $P(B)=\dfrac{C_4^3}{C_9^3}=\dfrac4{84}=\dfrac1{21}$.
+\item $A$ và $B$ xung khắc nhưng có thể cùng không xảy ra, khi ba viên có cả hai màu.
+\item $P(A\cup B)=\dfrac{10}{84}+\dfrac4{84}=\dfrac16$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+% Mức: VD
+Một lớp có $40$ học sinh, trong đó $22$ em học tiếng Anh, $16$ em học tiếng Nhật và $6$ em học cả hai thứ tiếng. Chọn ngẫu nhiên một học sinh.
+\choiceTF
+{\True Xác suất để em đó học tiếng Anh bằng $0{,}55$.}
+{Xác suất để em đó học ít nhất một thứ tiếng bằng $0{,}95$.}
+{\True Xác suất để em đó không học thứ tiếng nào trong hai thứ tiếng bằng $0{,}2$.}
+{\True Xác suất để em đó chỉ học tiếng Anh bằng $0{,}4$.}
+\loigiai{
+\begin{itemchoice}
+\item $\dfrac{22}{40}=0{,}55$.
+\item $\dfrac{22+16-6}{40}=\dfrac{32}{40}=0{,}8$.
+\item $1-0{,}8=0{,}2$.
+\item $\dfrac{22-6}{40}=0{,}4$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+% Mức: TH
+Rút ngẫu nhiên một thẻ từ hộp có $20$ thẻ đánh số từ $1$ đến $20$. Gọi $A$: “Số ghi trên thẻ chia hết cho $4$”, $B$: “Số ghi trên thẻ chia hết cho $6$”.
+\choiceTF
+{\True $P(A)=\dfrac14$.}
+{\True $P(AB)=\dfrac1{20}$.}
+{$A$ và $B$ là hai biến cố xung khắc.}
+{$P(A\cup B)=\dfrac25$.}
+\loigiai{
+\begin{itemchoice}
+\item Có $5$ số chia hết cho $4$: $4;8;12;16;20$.
+\item Chỉ có số $12$ chia hết cho cả $4$ và $6$.
+\item Khi rút được thẻ số $12$ thì cả $A$ và $B$ cùng xảy ra.
+\item $P(A\cup B)=\dfrac5{20}+\dfrac3{20}-\dfrac1{20}=\dfrac7{20}$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+% Mức: TH
+Cho hai biến cố $A$, $B$ có $P(A)=0{,}4$; $P(B)=0{,}5$ và $P(A\cup B)=0{,}7$.
+\choiceTF
+{\True $P(\overline A)=0{,}6$.}
+{\True $P(AB)=0{,}2$.}
+{$A$ và $B$ là hai biến cố xung khắc.}
+{\True Xác suất để cả $A$ và $B$ đều không xảy ra bằng $0{,}3$.}
+\loigiai{
+\begin{itemchoice}
+\item $P(\overline A)=1-0{,}4=0{,}6$.
+\item $P(AB)=0{,}4+0{,}5-0{,}7=0{,}2$.
+\item $P(AB)=0{,}2\ne0$ nên $A$ và $B$ không xung khắc.
+\item $1-P(A\cup B)=1-0{,}7=0{,}3$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+% Mức: NB
+Cho hai biến cố xung khắc $A$, $B$ có $P(A)=0{,}25$ và $P(B)=0{,}35$. Tính $P(A\cup B)$.
+\shortans{0{,}6}
+\loigiai{
+$P(A\cup B)=0{,}25+0{,}35=0{,}6$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+% Mức: VDC
+Gieo đồng thời hai con xúc xắc cân đối. Tính xác suất để tổng số chấm bằng $7$ hoặc có ít nhất một con xuất hiện mặt $6$ chấm (làm tròn kết quả đến hàng phần trăm).
+\shortans{0{,}42}
+\loigiai{
+Tổng bằng $7$ có $6$ kết quả, có mặt $6$ chấm có $11$ kết quả, thoả mãn cả hai có $2$ kết quả: $(1;6)$ và $(6;1)$. $P=\dfrac{6+11-2}{36}=\dfrac{15}{36}\approx0{,}42$.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+% Mức: TH
+Cho $P(A)=0{,}7$; $P(B)=0{,}4$ và $P(AB)=0{,}3$. Tính $P(A\cup B)$.
+\shortans{0{,}8}
+\loigiai{
+$P(A\cup B)=0{,}7+0{,}4-0{,}3=0{,}8$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+% Mức: VD
+Một nhóm có $7$ nam và $3$ nữ. Chọn ngẫu nhiên $3$ bạn. Tính xác suất để có ít nhất $2$ bạn nữ (làm tròn kết quả đến hàng phần trăm).
+\shortans{0{,}18}
+\loigiai{
+Hai trường hợp xung khắc: $2$ nữ $1$ nam, hoặc $3$ nữ. $P=\dfrac{C_3^2\cdot C_7^1+C_3^3}{C_{10}^3}$ $=\dfrac{22}{120}\approx0{,}18$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+% Mức: TH
+Chọn ngẫu nhiên một số tự nhiên từ $1$ đến $100$. Tính xác suất để số được chọn chia hết cho $4$ hoặc chia hết cho $5$.
+\shortans{0{,}4}
+\loigiai{
+Có $25$ số chia hết cho $4$, $20$ số chia hết cho $5$, $5$ số chia hết cho $20$. $P=\dfrac{25+20-5}{100}=0{,}4$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+% Mức: VD
+Trong $50$ học sinh có $28$ em giỏi Toán, $20$ em giỏi Văn và $10$ em không giỏi môn nào trong hai môn đó. Chọn ngẫu nhiên một em. Tính xác suất để em đó giỏi cả hai môn.
+\shortans{0{,}16}
+\loigiai{
+$P(A\cup B)=1-\dfrac{10}{50}=0{,}8$. $P(AB)=0{,}56+0{,}4-0{,}8=0{,}16$.
+}
+\end{ex}

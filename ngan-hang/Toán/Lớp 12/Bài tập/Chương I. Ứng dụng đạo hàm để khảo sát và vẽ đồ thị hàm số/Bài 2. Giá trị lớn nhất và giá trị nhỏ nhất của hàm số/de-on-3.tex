@@ -1,0 +1,500 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+% Số câu: 28
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T12C1B2-P003-TN
+	% Mức: NB
+	Cho bảng biến thiên của hàm số $y=f(t)$ như hình vẽ. Giá trị nhỏ nhất của hàm số trên đoạn $[0;9]$ bằng
+	\begin{center}\includegraphics[width=9cm]{images/T12C1B2-pp-ca9e6cbf.png}\end{center}
+	\choice
+	{$3$}
+	{$\dfrac{7}{2}$}
+	{\True $-\dfrac{37}{4}$}
+	{$21$}
+	\loigiai{
+		Từ bảng biến thiên, hàm số đạt giá trị nhỏ nhất tại $t=\dfrac{7}{2}$ và $\min\limits_{[0;9]}y=-\dfrac{37}{4}$.
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T12C1B2-C016-TN
+	% Mức: TH
+	% ID6: [2D1B3-1]
+	Tìm giá trị lớn nhất $M$ của hàm số $y=\sqrt{7+6x-x^2}$.
+	\choice
+	{\True $M=4$}
+	{$M=\sqrt{7}$}
+	{$M=7$}
+	{$M=3$}
+	\loigiai{
+		Tập xác định $\mathscr{D}=[-1;7]$.\\
+		$y'=\dfrac{-x+3}{\sqrt{7+6x-x^2}}$.\\
+		Cho $y'=0\Leftrightarrow x= 3\in \mathscr{D}$.\\
+		Có $y(3)=4, y(-1)=0, y(7)=0$. Vậy $M=4$.
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T12C1B2-C015-TN
+	Giá trị lớn nhất của hàm số $y=\sqrt{4-x^2}$ là
+	\choice
+	{$M=-2$}
+	{\True $M=2$ }
+	{$M=4$}
+	{$M=0$}
+	\loigiai
+	{
+		Tập xác định: $\mathscr{D}=\left[-2;2\right]$.\\
+		Đạo hàm $y'=\dfrac{-x}{\sqrt{4-x^{2}}}$; $y'=0 \Leftrightarrow x=0 \in \left[-2;2\right]$.\\
+		Ta có $y(2)=y(-2)=0$; $y(0)=2$.\\
+		Vậy giá trị lớn nhất của hàm số đã cho bằng $2$.
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T12C1B2-C017-TN
+	% Mức: TH
+	% ID6: [2D2B4-4]
+	Tính giá trị lớn nhất của hàm số $y=x-\ln x$ trên $\left[\dfrac{1}{2};\mathrm{e}\right]$.\\
+	\choice
+	{$\max\limits_{x \in \left[\frac{1}{2};\mathrm{e}\right]}y=1$}
+	{\True $\max\limits_{x \in \left[\frac{1}{2};\mathrm{e}\right]}y=\mathrm{e}-1$}
+	{$\max\limits_{x \in \left[\frac{1}{2};\mathrm{e}\right]}y=\mathrm{e}$}
+	{$\max\limits_{x \in \left[\frac{1}{2};\mathrm{e}\right]}y=\dfrac{1}{2}+\ln 2$}
+	\loigiai{
+		Hàm số $y=x-\ln x$liên tục trên đoạn $\left[\dfrac{1}{2};\mathrm{e}\right]$.\\
+		Ta có $y'=1-\dfrac{1}{x}\Rightarrow y'=0\Leftrightarrow x=1\in \left[\dfrac{1}{2};\mathrm{e}\right]$.\\
+		Do $y\left(\dfrac{1}{2}\right)=\dfrac{1}{2}+\ln 2$; $y(\mathrm{e})=\mathrm{e}-1$; $y(1)=1$ nên $\max\limits_{x \in \left[\frac{1}{2};\mathrm{e}\right]}y=\mathrm{e}-1$.}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T12C1B2-P001-TN
+	% Mức: NB
+	Cho đồ thị hàm số $y=f(x)$ như hình vẽ. Giá trị nhỏ nhất của hàm số trên đoạn $[0;3]$ bằng
+	\begin{center}\includegraphics[width=5cm]{images/T12C1B2-pp-b82b9aaf.png}\end{center}
+	\choice
+	{$4$}
+	{\True $3$}
+	{$2$}
+	{$7$}
+	\loigiai{
+		Trên đoạn $[0;3]$, điểm thấp nhất của đồ thị là đỉnh $I(1;3)$. Vậy $\min\limits_{[0;3]}y=3$.
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T12C1B2-C014-TN
+	% Mức: TH
+	Giá trị lớn nhất của hàm số $y=\dfrac{x^2-3x+3}{x-1}$ trên đoạn $\left[-2;\dfrac{1}{2}\right]$ bằng
+	\choice
+	{$4$}
+	{\True $-3$}
+	{$-\dfrac{7}{2}$}
+	{$-\dfrac{13}{3}$}
+	\loigiai{
+		Ta có $y'=\dfrac{x^2-2x}{(x-1)^2}$. Xét $y'=0\Leftrightarrow  x^2-2x=0\Leftrightarrow \left[\begin{aligned}&x=0\in \left[-2;\dfrac{1}{2}\right]\\&x=2\notin\left[-2;\dfrac{1}{2}\right]\end{aligned}\right.$.\\
+		Ta có $y(0)=-3$, $y(-2)=\dfrac{-13}{3}$, $y\left(\dfrac{1}{2}\right)=\dfrac{-7}{2}$.\\
+		Suy ra $\underset{x\in \left[-2;\dfrac{1}{2}\right]}{\max y}=-3$
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T12C1B2-C038-TN
+	% Mức: VD
+	% ID6: [2D1K3-1]
+	Có tất cả bao nhiêu giá trị nguyên của tham số $m$ để giá trị nhỏ nhất của hàm số $y=x^3+\left(m^2-m+1\right)x+m^3-4m^2+m+2025$ trên đoạn $[0;2]$ bằng $2019$?
+	\choice
+	{$0$}
+	{$1$}
+	{$2$}
+	{\True $3$}
+	\loigiai{
+		Ta có $y'=f'(x)=3x^2+\left(m^2-m+1\right)$ trên đoạn $[0;2]$.\\
+		Ta có $y'=3x^2+\left(m-\dfrac{1}{2}\right)^2+\dfrac{3}{4}>0,\forall x\in\mathbb{R}$.\\
+		Do đó hàm số đồng biến trên $\mathbb{R}\Rightarrow$ ta có $\min\limits_{[0;2]}y=f(0)=m^3-4m^2+m+2025$.\\
+		Ta có $f(0)=2019\Leftrightarrow m^3-4m^2+m+2025=2019\Leftrightarrow m^3-4m^2+m+6=0\Leftrightarrow\left[\begin{aligned}&m=-1\\&m=2\\&m=3.\end{aligned}\right.$\\
+		Vậy tập các giá trị $m$ thỏa mãn là $\{-1;2;3\}$. Hay có tất cả $3$ giá trị $m$ thỏa mãn.}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T12C1B2-C030-TN
+	Cho hàm số $f(x) = 2x^3 -3x^2 + m$ thoả mãn $\min_{[0;5]} f(x) = 5$. Khi đó giá trị của $m$ bằng
+	\choice
+	{$10 $}
+	{$ 5$}
+	{\True $ 6$}
+	{$ 7$}
+	\loigiai{
+		Ta có $f'(x)= 6x^2 -6x$.\\
+		Cho $f'(x)=0 \Leftrightarrow \left[\begin{aligned}&x=0 \in [0;5] \\& x=1 \in [0;5].\end{aligned}\right.$\\
+		Xét $f(0)= m$; $f(1)= -1+ m$; $f(5)= 175 +m$.\\
+		Suy ra $\min_{[0;5]} f(x)= -1+m$.\\
+		Theo giả thiết $-1+ m= 5 \Leftrightarrow m=6$.}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T12C1B2-C011-TN
+	Giá trị lớn nhất của hàm số $y=x^4-3x^2+2$ trên đoạn $\left[ 0;3\right] $ bằng
+	\choice
+	{ $ 57 $}
+	{\True $ 56 $}
+	{$ 54$}
+	{$ 55 $}
+	\loigiai{
+		Hàm số $y$ liên tục trên đoạn $\left[ 0;3\right] $ và có đạo hàm $y'=4x^3-6x$.\\
+		Ta có $y'=0 \Leftrightarrow 4x^3-6x=0 \Leftrightarrow \left[\begin{aligned}& x=0 \in \left[ 0;3\right]  \\&x=\sqrt{\dfrac{3}{2}} \in \left[ 0;3\right]\\ & x=- \sqrt{\dfrac{3}{2}}\notin \left[ 0;3\right].\end{aligned}\right.$\\
+		Ta có $y(0)=2$, $y(3)=56$, $y\left(\sqrt{\dfrac{3}{2}}\right) =-\dfrac{1}{4} $.\\
+		Do đó giá trị lớn nhất của hàm số $y=x^4-3x^2+2$ trên đoạn $\left[ 0;3\right] $ bằng $56$.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T12C1B2-C051-TN
+	% Mức: VD
+	% ID6: [2D1K3-6]
+	Cho một tấm tôn hình chữ nhật có kích thước $10$ cm $\times$ $16$ cm. Người ta cắt bỏ $4$ góc của tấm tôn $4$ miếng hình vuông bằng nhau rồi gò lại thành một hình hộp chữ nhật không có nắp. Để thể tích của hình hộp đó lớn nhất thì độ dài cạnh hình vuông của các miếng tôn bị cắt bỏ bằng
+	\choice
+	{$3$ m}
+	{$4$ m}
+	{$5$ m}
+	{\True $2$ m}
+	\loigiai{
+		\immini
+		{Giả sử độ dài cạnh hình vuông của các miếng tôn bị cắt bỏ bằng $x$ $(0<2x<10\Leftrightarrow 0<x<5)$. Khi đó hình hộp chữ nhật có chiều cao bằng $x$, chiều rộng bằng $10-2x$ và chiều dài bằng $16-2x$. Suy ra hình hộp chữ nhật có thể tích $V=x(10-2x)(16-2x)=4x^3-52x^2+160x$.}
+		{
+			\includegraphics{images/T12C1B2-12f31ed424.png}
+		}
+		Xét hàm $f(x)=4x^3-52x^2+160x$ trên $(0; 5)$. Tập xác định $\mathscr{D}=\mathbb{R}$,\\ $f'(x)=12x^2-104x+160=0\Leftrightarrow\left[\begin{aligned}&x=2\\&x=\dfrac{20}{3}.\end{aligned}\right.$
+		Bảng biến thiên hàm số $f(x)$ trên $(0; 5)$:
+		\begin{center}
+			\includegraphics{images/T12C1B2-674ccb32e3.png}
+		\end{center}
+		Dựa vào bảng biến thiên ta có hàm số đạt giá trị lớn nhất trên $(0; 5)$ tại $x=2$ hay hình hộp chữ nhật có thể tích lớn nhất khi độ dài cạnh hình vuông của miếng tôn bị cắt bỏ bằng $2$ m.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T12C1B2-C034-TN
+	Cho hàm số $y=\dfrac{x+m}{x+1}$ ($m$ là tham số thực) thỏa mãn $\min\limits_{[1;2]} y+\max\limits_{[1;2]} y=\dfrac{16}{3}$. Mệnh đề nào dưới đây đúng?
+	\choice
+	{\True $m>4$}
+	{$m\le 0$}
+	{$0<m\le 2$}
+	{$2<m\le 4$}
+	\loigiai{
+		Tập xác định $\mathscr{D}=\mathbb{R}$.\\
+		Ta có $y'=\dfrac{1-m}{(x+1)^2}$.
+		\begin{itemize}
+			\item Với $m=1$ thì $y=1$ nên $\min\limits_{[1;2]} y+\max\limits_{[1;2]} y=2$ (không thỏa mãn).
+			\item Với $m\neq 1$ thì hàm số đơn điệu trên $[1;2]$ nên
+			\[\begin{aligned}
+				&& \min\limits_{[1;2]} y+\max\limits_{[1;2]} y=\dfrac{16}{3}\\
+				&\Leftrightarrow  y(1)+y(2)=\dfrac{16}{3}\\
+				&\Leftrightarrow  \dfrac{m+1}{2}+\dfrac{m+2}{3}=\dfrac{16}{3}\\
+				&\Leftrightarrow  m=5>4.
+\end{aligned}\]
+		\end{itemize}
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T12C1B2-P016-TN
+	% Mức: TH
+	Giá trị lớn nhất của hàm số $y=x(30-2x)(80-2x)$ trên đoạn $[5;10]$ bằng
+	\choice
+	{\True $\dfrac{200\,000}{27}$}
+	{$\dfrac{20\,000}{27}$}
+	{$6\,000$}
+	{$7\,000$}
+	\loigiai{
+		Ta có $y=4x^3-220x^2+2\,400x$, $y'=12x^2-440x+2\,400=0\Leftrightarrow x=\dfrac{20}{3}$ hoặc $x=30$ (loại).\\
+		$y(5)=7\,000$, $y\left(\dfrac{20}{3}\right)=\dfrac{200\,000}{27}\approx 7\,407$, $y(10)=6\,000$. Vậy giá trị lớn nhất bằng $\dfrac{200\,000}{27}$.
+	}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+	% ID: T12C1B2-C020-TN
+	\immini{Cho hàm số $y=f(x)$ xác định và liên tục trên đoạn $\left[0;\dfrac{7}{2}\right]$, có
+		đồ thị của hàm số $y=f'(x)$ như hình vẽ. Hỏi hàm số $y=f(x)$ đạt giá trị nhỏ nhất trên đoạn $\left[0;\dfrac{7}{2}\right]$ tại điểm $x_0$ nào dưới đây?
+		\choice
+		{\True $x_0=3$}
+		{$x_0=2$}
+		{$x_0=1$}
+		{$x_0=0$}
+	}
+	{\includegraphics{images/T12C1B2-83df65d3d2.png}}
+	\loigiai{
+		Từ đồ thị hàm số ta có $f'(x)=0 \Leftrightarrow \left[\begin{aligned}&x=1\\&x=3.\end{aligned}\right.$\\
+		Bảng biến thiên của hàm số $y=f(x)$ trên đoạn $\left[0;\dfrac{7}{2}\right]$
+		\begin{center}
+			\includegraphics{images/T12C1B2-0f176429c4.png}
+		\end{center}
+		Từ bảng biến thiên ta có hàm số $y=f(x)$ đạt giá trị nhỏ nhất trên đoạn $\left[0;\dfrac{7}{2}\right]$ tại điểm $x_0=3.$
+	}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+	% ID: T12C1B2-C046-TN
+	Trong $3$ giây đầu tiên, một chất điểm chuyển động theo phương trình $s(t)=-t^3+6t^2+t+5,$ trong đó $t$ tính bằng giây và $s$ tính bằng mét. Chất điểm có vận tốc tức thời lớn nhất bằng bao nhiêu trong $3$ giây đầu tiên đó?
+	\choice
+	{\True 13 m/s}
+	{10 m/s}
+	{9 m/s}
+	{12 m/s}
+	\loigiai{
+		Ta có $v(t)=s'(t)=-3t^2+12t+1.$ Xét hàm số $v(t)=-3t^2+12t+1$ trên đoạn $[0;5]$.\\
+		$v'(t)=-6t+12$; $v'(t)=0 \Leftrightarrow t=2$.\\
+		Tính các giá trị $v(0)=1$, $v\left(2\right)=13$, $v(3)=10$.\\
+		So sánh các giá trị, ta có $\max\limits_{[0;3]}v(t)=13$.
+	}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+	% ID: T12C1B2-P049-TN
+	% Mức: VD
+	Mỗi chuyến xe buýt có sức chứa tối đa là $60$ hành khách. Một chuyến xe buýt chở $x$ hành khách thì giá tiền cho mỗi hành khách là $\left(3-\dfrac{x}{40}\right)^2$ (USD). Khẳng định nào sau đây đúng?
+	\choice
+	{\True Số tiền thu được cao nhất của một chuyến xe buýt bằng $160$ USD}
+	{Một chuyến xe buýt thu được nhiều tiền nhất khi có $45$ hành khách}
+	{Một chuyến xe buýt thu được nhiều tiền nhất khi có $60$ hành khách}
+	{Số tiền thu được cao nhất của một chuyến xe buýt bằng $135$ USD}
+	\loigiai{
+		Số tiền thu được là $f(x)=x\left(3-\dfrac{x}{40}\right)^2$, $0\le x\le 60$.\\
+		$f'(x)=\left(3-\dfrac{x}{40}\right)\left(3-\dfrac{3x}{40}\right)=0\Leftrightarrow x=40$ (vì $x\le 60$).\\
+		$f(0)=0$, $f(40)=160$, $f(60)=135$. Vậy số tiền thu được cao nhất là $160$ USD khi có $40$ hành khách.
+	}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+	% ID: T12C1B2-C037-TN
+	Cho hàm số $f(x)=x^3+m x^2-m^2x+2$ với tham số $m>0$. Biết $\min\limits_{[-m ; m]}f(x)=\dfrac{14}{ 27}$. Mệnh đề nào dưới đây đúng
+	\choice
+	{$m\in (-\infty;-3)$}
+	{$m\in (3;+\infty)$}
+	{\True $m\in (1;3)$}
+	{$m\in (-3;-1)$}
+	\loigiai{
+		Ta có $f'(x)=3x^2+2mx-m^2=(x+m)(3x-m)$.\\
+		$f'(x)=0\Leftrightarrow \left[\begin{aligned}& x=-m \\ & x=\dfrac{m}{3}\end{aligned}\right.$. Suy ra $\left\{\begin{aligned}& f(-m)=m^3 +2\\ & f(m)=m^3+2\\ &f\left(\dfrac{m}{3}\right)=-\dfrac{5m^3}{27}+2.\end{aligned}\right.$\\
+		Vì $m>0$ nên $f(m)=f(-m)>f\left(\dfrac{m}{3}\right)$, suy ra $\min\limits_{  [-m;m]} f(x)=f\left(\dfrac{m}{3}\right)=\dfrac{14}{27}$.\\
+		Do đó $m=2$, vậy $m\in(1;3)$.
+	}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+	% ID: T12C1B2-C055-TN
+	% Mức: VD
+	Một sợi dây có chiều dài là $6$ m, được chia thành $2$ phần. Phần thứ nhất được uốn thành hình tam giác đều, phần thứ hai uốn thành hình vuông. Hỏi độ dài của cạnh hình tam giác đều bằng bao nhiêu để tổng diện tích $2$ hình thu được là nhỏ nhất?
+	\begin{center}
+		\includegraphics{images/T12C1B2-5dbb7196d2.png}
+	\end{center}
+	\choice
+	{$\dfrac{12}{4+\sqrt{3}}$ m}
+	{$\dfrac{18\sqrt{3}}{4+\sqrt{3}}$ m}
+	{$\dfrac{36\sqrt{3}}{4+\sqrt{3}}$ m}
+	{\True $\dfrac{18}{9+4\sqrt{3}}$ m}
+	\loigiai{
+		Gọi độ dài cạnh hình tam giác đều là $x$ (m). Khi đó độ dài cạnh hình vuông là $\dfrac{6-3x}{4}$.\\
+		Tổng diện tích khi đó là $S =\dfrac{\sqrt{3}}{4}x^2 + \left(\dfrac{{6 - 3x}}{4}\right)^2 =\dfrac{1}{16}\left[\left(9+4\sqrt{3}\right)x^2 - 36x + 36 \right)]$.\\
+		Xét hàm số $f(x)=\left(9+4\sqrt{3}\right)x^2-36x+36, x\in(0;6)$.\\
+		Ta có $f(x)$ là tam thức bậc $2$ có $-\dfrac{b}{2a}=\dfrac{18}{9+4\sqrt{3}} \in (0;6)$ và $a>0$.\\
+		Suy ra $f(x)$ đạt giá trị nhỏ nhất tại
+		$x=-\dfrac{b}{2a}\dfrac{18}{9+4\sqrt{3}}$.\\
+		Vậy diện tích nhỏ nhất khi $x=\dfrac{18}{9+4\sqrt{3}}$ m.
+	}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+	% ID: T12C1B2-C019-TN
+	Cho hàm số $f(x)$ nghịch biến trên $\mathbb{R}$. Giá trị nhỏ nhất của hàm số $g(x)=\mathrm{e}^{3x^2-2x^3}-f(x)$ trên đoạn $[0;1]$ bằng
+	\choice
+	{$\mathrm{e}-f(1)$}
+	{$f(1)$}
+	{$f(0)$}
+	{\True $1-f(0)$}
+	\loigiai{
+		Ta có $g'(x)=(6x-6x^2)\mathrm{e}^{3x^2-2x^3}-f'(x)$.\\
+		Trên đoạn $[0;1]$ thì $6x-6x^2\ge 0$, $f'(x)\le 0$ nên $g'(x)\ge 0$, suy ra hàm số $g(x)$ đồng biến, suy ra giá trị nhỏ nhất là $g(0)=1-f(0)$.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}
+	% ID: T12C1B2-P053-DS
+	% Mức: VD
+	Có hai cây cột, một cây cao $12\ \mathrm{m}$ và một cây cao $28\ \mathrm{m}$ đứng cách nhau $30\ \mathrm{m}$. Chúng được giữ bằng hai sợi dây, gắn vào một cọc duy nhất nối từ mặt đất đến đỉnh mỗi cột. Gọi $x$ (m) là khoảng cách từ cột cao $12\ \mathrm{m}$ đến cọc.
+	\begin{center}\includegraphics[width=7cm]{images/T12C1B2-pp-aba4e117.png}\end{center}
+	\choiceTF
+	{\True Để tổng chiều dài của dây ngắn nhất thì $x\in(0;30)$.}
+	{Chiều dài sợi dây nối từ cọc đến đỉnh cột cao $28\ \mathrm{m}$ là $\sqrt{1\,684+x^2}$.}
+	{\True Tổng chiều dài của dây là $\sqrt{144+x^2}+\sqrt{1\,684-60x+x^2}$.}
+	{Tổng chiều dài ngắn nhất của dây là $48{,}5\ \mathrm{m}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Cọc phải nằm giữa hai chân cột thì tổng chiều dài dây mới ngắn nhất nên $0<x<30$.
+			\item Cọc cách cột cao $28\ \mathrm{m}$ một khoảng $30-x$ nên sợi dây dài $\sqrt{28^2+(30-x)^2}=\sqrt{1\,684-60x+x^2}$.
+			\item Sợi dây còn lại dài $\sqrt{144+x^2}$, do đó tổng chiều dài đúng như biểu thức đã nêu.
+			\item Lấy điểm đối xứng của đỉnh cột thấp qua mặt đất, tổng ngắn nhất bằng $\sqrt{30^2+(12+28)^2}=50\ \mathrm{m}$ (khi $x=9$).
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+	% ID: T12C1B2-P054-DS
+	% Mức: VD
+	Đường dây điện $110\ \mathrm{kV}$ kéo từ trạm phát (điểm $A$) trong đất liền ra đảo (điểm $C$). Biết $BC=60\ \mathrm{km}$, $AB=100\ \mathrm{km}$, $\widehat{ABC}=90^\circ$ như hình vẽ. Mỗi km dây điện dưới nước có chi phí là $5\,000$ USD, mỗi km dây điện trên bờ có chi phí là $3\,000$ USD. Đặt $x=AG$ (km).
+	\begin{center}\includegraphics[width=7cm]{images/T12C1B2-pp-f0a6b654.png}\end{center}
+	\choiceTF
+	{\True Khi $x=20\ \mathrm{km}$ thì đường dây điện nối từ $C$ về $G$ dài $100\ \mathrm{km}$.}
+	{\True Khi $x=20\ \mathrm{km}$ thì tổng chi phí mắc điện là $560\,000$ USD.}
+	{Tổng chi phí mắc điện nhỏ nhất khi $x=50\ \mathrm{km}$.}
+	{\True Tổng chi phí mắc điện nhỏ nhất là $540\,000$ USD.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $BG=80\ \mathrm{km}$ nên $CG=\sqrt{60^2+80^2}=100\ \mathrm{km}$.
+			\item Chi phí là $100\cdot 5\,000+20\cdot 3\,000=560\,000$ USD.
+			\item Chi phí $f(x)=5\,000\sqrt{60^2+(100-x)^2}+3\,000x$. $f'(x)=0\Leftrightarrow\dfrac{100-x}{\sqrt{60^2+(100-x)^2}}=\dfrac{3}{5}\Leftrightarrow 100-x=45\Leftrightarrow x=55$.
+			\item $f(55)=5\,000\cdot 75+3\,000\cdot 55=540\,000$ USD là giá trị nhỏ nhất.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+	% ID: T12C1B2-P021-DS
+	% Mức: VD
+	Cho hàm số $f(x)=\sqrt{2}\cos x-x$.
+	\choiceTF
+	{\True $f\left(-\dfrac{\pi}{2}\right)=\dfrac{\pi}{2}$.}
+	{Đạo hàm của hàm số đã cho là $f'(x)=\sqrt{2}\sin x-1$.}
+	{\True Trên đoạn $\left[0;\dfrac{3\pi}{2}\right]$ phương trình $f'(x)=0$ có đúng một nghiệm.}
+	{Giá trị lớn nhất của $f(x)$ trên đoạn $\left[\dfrac{\pi}{4};\dfrac{5\pi}{6}\right]$ là $1-\dfrac{\pi}{2}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item $f\left(-\dfrac{\pi}{2}\right)=\sqrt{2}\cdot 0+\dfrac{\pi}{2}=\dfrac{\pi}{2}$.
+			\item $f'(x)=-\sqrt{2}\sin x-1$.
+			\item $f'(x)=0\Leftrightarrow\sin x=-\dfrac{\sqrt{2}}{2}$; trên $\left[0;\dfrac{3\pi}{2}\right]$ chỉ có nghiệm $x=\dfrac{5\pi}{4}$.
+			\item Trên $\left[\dfrac{\pi}{4};\dfrac{5\pi}{6}\right]$ có $\sin x>0$ nên $f'(x)<0$, hàm số nghịch biến. Giá trị lớn nhất là $f\left(\dfrac{\pi}{4}\right)=1-\dfrac{\pi}{4}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+	% ID: T12C1B2-P018-DS
+	% Mức: VD
+	Cho hàm số $y=f(x)=(x^2-3x+1)e^x$.
+	\choiceTF
+	{\True Giá trị lớn nhất của hàm số trên đoạn $[1;4]$ là $5e^4$.}
+	{Giá trị nhỏ nhất của hàm số trên đoạn $[1;4]$ là $-e$.}
+	{Giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[3;5]$ lần lượt là $e^3$ và $11e^5$.}
+	{Giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[-2;0]$ lần lượt là $\dfrac{11}{e^2}$ và $1$.}
+	\loigiai{
+		Ta có $f'(x)=(x^2-x-2)e^x$; $f'(x)=0\Leftrightarrow x=-1$ hoặc $x=2$.
+		\begin{itemchoice}
+			\item $f(1)=-e$, $f(2)=-e^2$, $f(4)=5e^4$ nên $\max\limits_{[1;4]}f(x)=5e^4$.
+			\item Từ các giá trị trên, $\min\limits_{[1;4]}f(x)=f(2)=-e^2$.
+			\item Trên $[3;5]$ hàm số đồng biến nên giá trị lớn nhất là $f(5)=11e^5$, giá trị nhỏ nhất là $f(3)=e^3$. Mệnh đề đã nêu ngược thứ tự.
+			\item $f(-2)=\dfrac{11}{e^2}\approx 1{,}49$; $f(-1)=\dfrac{5}{e}\approx 1{,}84$; $f(0)=1$. Giá trị lớn nhất là $\dfrac{5}{e}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 23 =====
+\begin{ex}
+	% ID: T12C1B2-P058-TLN
+	% Mức: TH
+	Sau khi phát hiện một bệnh dịch, các chuyên gia y tế ước tính số người nhiễm bệnh kể từ ngày xuất hiện bệnh nhân đầu tiên đến ngày thứ $t$ là $f(t)=45t^2-t^3$. Nếu xem $f'(t)$ là tốc độ truyền bệnh (người/ngày) tại thời điểm $t$ thì tốc độ truyền bệnh lớn nhất vào ngày thứ bao nhiêu?
+	\shortans[oly]{15}
+	\loigiai{
+		Ta có $f'(t)=90t-3t^2=-3(t-15)^2+675\le 675$, dấu bằng xảy ra khi $t=15$. Vậy tốc độ truyền bệnh lớn nhất vào ngày thứ $15$.
+	}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+	% ID: T12C1B2-P061-TLN
+	% Mức: TH
+	Mực nước của một hồ thủy điện lên xuống theo lượng nước mưa và các suối nước đổ về hồ. Tính từ thời điểm $8$ giờ sáng, độ sâu của mực nước trong hồ tính theo mét sau $t$ giờ được cho bởi công thức $h(t)=-\dfrac{1}{3}t^3+5t^2+24t$ $(t>0)$. Người ta xả nước khi mực nước trong hồ lên cao nhất và phải thông báo cho các hộ dân di dời trước khi xả nước $5$ giờ. Hỏi cần thông báo cho các hộ dân vào lúc mấy giờ trong ngày?
+	\shortans[oly]{15}
+	\loigiai{
+		Ta có $h'(t)=-t^2+10t+24=0\Leftrightarrow t=12$ (vì $t>0$); $h'(t)$ đổi dấu từ dương sang âm khi qua $t=12$ nên mực nước cao nhất sau $12$ giờ, tức là lúc $20$ giờ.\\
+		Vậy phải thông báo vào lúc $20-5=15$ giờ.
+	}
+\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+	% ID: T12C1B2-P069-TLN
+	% Mức: VD
+	Nhà của ba bạn $A,B,C$ nằm ở ba vị trí tạo thành một tam giác vuông tại $B$ như hình vẽ, biết $AB=10\ \mathrm{km}$, $BC=25\ \mathrm{km}$ và ba bạn tổ chức họp mặt tại nhà bạn $C$. Bạn $B$ hẹn chở bạn $A$ tại vị trí $M$ trên đoạn đường $BC$. Từ nhà, bạn $A$ đi xe buýt thẳng đến điểm hẹn $M$ với tốc độ $30\ \mathrm{km/h}$ và từ $M$ hai bạn $A,B$ di chuyển đến nhà bạn $C$ theo đoạn đường $MC$ bằng xe máy với tốc độ $50\ \mathrm{km/h}$. Hỏi $5MB+3MC$ bằng bao nhiêu kilômét để bạn $A$ đến nhà bạn $C$ nhanh nhất?
+	\begin{center}\includegraphics[width=6cm]{images/T12C1B2-pp-301ebe7d.png}\end{center}
+	\shortans[oly]{90}
+	\loigiai{
+		Đặt $MB=x$ (km), $0\le x\le 25$. Thời gian bạn $A$ đi là $t(x)=\dfrac{\sqrt{100+x^2}}{30}+\dfrac{25-x}{50}$ (giờ).\\
+		$t'(x)=\dfrac{x}{30\sqrt{100+x^2}}-\dfrac{1}{50}=0\Leftrightarrow 5x=3\sqrt{100+x^2}\Leftrightarrow x=7{,}5$.\\
+		Khi đó $MC=17{,}5$ và $5MB+3MC=37{,}5+52{,}5=90\ \mathrm{km}$.
+	}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+	% ID: T12C1B2-P026-TLN
+	% Mức: TH
+	Tìm giá trị nhỏ nhất của hàm số $y=\dfrac{x^2+3}{x-1}$ trên đoạn $[2;4]$.
+	\shortans[oly]{6}
+	\loigiai{
+		Ta có $y'=\dfrac{x^2-2x-3}{(x-1)^2}=0\Leftrightarrow x=3$ (vì $x\in[2;4]$); $y(2)=7$, $y(3)=6$, $y(4)=\dfrac{19}{3}$. Vậy giá trị nhỏ nhất bằng $6$.
+	}
+\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+	% ID: T12C1B2-P063-TLN
+	% Mức: NB
+	Độ giảm huyết áp của một bệnh nhân được cho bởi công thức $F(x)=\dfrac{1}{40}x^2(30-x)$, trong đó $x$ là liều lượng thuốc tiêm cho bệnh nhân ($x$ được tính bằng miligam). Liều lượng thuốc cần tiêm cho bệnh nhân để huyết áp giảm nhiều nhất là bao nhiêu miligam?
+	\shortans[oly]{20}
+	\loigiai{
+		Ta có $F'(x)=\dfrac{1}{40}(60x-3x^2)=0\Leftrightarrow x=20$ (vì $0<x<30$). $F'(x)$ đổi dấu từ dương sang âm khi qua $x=20$. Vậy liều lượng cần tiêm là $20$ miligam.
+	}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+	% ID: T12C1B2-P025-TLN
+	% Mức: TH
+	Tìm giá trị nhỏ nhất $m$ của hàm số $y=x^2+\dfrac{2}{x}$ trên đoạn $\left[\dfrac{1}{2};2\right]$.
+	\shortans[oly]{3}
+	\loigiai{
+		Ta có $y'=2x-\dfrac{2}{x^2}=0\Leftrightarrow x=1$; $y\left(\dfrac{1}{2}\right)=\dfrac{17}{4}$, $y(1)=3$, $y(2)=5$. Vậy $m=3$.
+	}
+\end{ex}

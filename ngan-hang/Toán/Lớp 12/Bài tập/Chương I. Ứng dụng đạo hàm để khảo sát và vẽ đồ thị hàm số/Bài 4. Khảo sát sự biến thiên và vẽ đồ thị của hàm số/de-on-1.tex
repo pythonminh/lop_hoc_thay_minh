@@ -1,0 +1,520 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+% Số câu: 28
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T12C1B4-C059-TN
+	% Mức: TH
+	% ID6: [2D1B5-3]
+	\immini{Cho hàm số $y=f(x)$ liên tục trên $(-\infty;+\infty)$ và có bảng biến thiên như hình bên. Số nghiệm thực của phương trình $2\big|f(x)\big|=7$ bằng
+		\choice
+		{$3$}
+		{\True $2$}
+		{$4$}
+		{$1$}
+
+	}{\includegraphics{images/T12C1B4-8ec57e09b5.png}}
+
+	\loigiai{
+		Ta có $2\big|f(x)\big|=7\Leftrightarrow f(x)=\dfrac{7}{2}$ hoặc $f(x)=-\dfrac{7}{2}$.\\
+		Từ bảng biến thiên, giá trị cực đại bằng $5$, giá trị cực tiểu bằng $4$. Vì $\dfrac{7}{2}<4$ và $-\dfrac{7}{2}<4$ nên mỗi đường thẳng $y=\dfrac{7}{2}$, $y=-\dfrac{7}{2}$ cắt đồ thị tại đúng một điểm.\\
+		Vậy phương trình đã cho có $2$ nghiệm.
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T12C1B4-C005-TN
+	% Mức: TH
+	% ID6: [2D1B5-1]
+	\immini{Đường cong bên là đồ thị của một trong bốn hàm số đã cho sau đây. Hỏi đó là hàm số nào?
+		\choice
+		{$y=-x^3+x^2-2$}
+		{\True $y=x^3+3x^2-2$}
+		{$y=x^3-3x+2$}
+		{$y=x^2-3x-2$}
+	}{
+		\includegraphics{images/T12C1B4-24fbf4cb06.png}
+	}
+	\loigiai{
+		Dựa vào hình dáng đồ thị, ta thấy đây là đồ thị của hàm số bậc ba $y=ax^3+bx^2+cx+d$ với $a>0$ nên loại các hàm $y=x^4+x^2-2$, $y=-x^2-3x-2$. Mặt khác, đồ thị đi qua điểm $(0;-2)$ nên loại hàm $y=x^3-3x+2$.\\
+		(Ngoài ra, ta có thể đánh giá dấu của các hệ số $a,~b,~c$ thông qua hoành độ $2$ điểm cực trị và hoành độ trung điểm của hai điểm cực trị. Trong đồ thị này ta còn thấy hàm số có điểm cực tiểu $x=0$ nên $c=0$)
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T12C1B4-C061-TN
+	% Mức: VD
+	% ID6: [2D1K5-3]
+	\immini{Cho hàm số $y = f(x)$ xác định và liên tục trên $\mathbb{R}$, có bảng biến thiên như sau. Số nghiệm của phương trình $2[f(x)]^2- 3 f(x)+ 1 = 0$ là
+		\choice
+		{$2$}
+		{\True $3$}
+		{$6$}
+		{$0$}}
+	{\includegraphics{images/T12C1B4-3ddd22e591.png}}
+	\loigiai{
+		Ta có $ 2[f(x)]^2- 3 f(x)+ 1 = 0\Leftrightarrow \left[\begin{array}{l}{f(x)= 1}\\{f(x)= \dfrac{1}{2}.}\end{array}\right.$\\
+		Phương trình $f(x)= 1$ có duy nhất nghiệm $ x_0 $.\\
+		Phương trình $f(x)= \dfrac{1}{2}$ có $2$ nghiệm phân biệt khác $x_{0}$.  Vậy phương trình có ba nghiệm.
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T12C1B4-C063-TN
+	\immini{Cho hàm số $y=f(x)$ có bảng biến thiên như hình bên. Phương trình $f(4x-x^2)-2=0$ có bao nhiêu nghiệm thực?
+		\choice
+		{$2$}
+		{$6$}
+		{$0$}
+		{\True $4$}
+	}{
+		\includegraphics{images/T12C1B4-bf430e3b9c.png} }
+	\loigiai{
+		Đặt $t=4x-x^2$. Khi đó $t=-(x-2)^2+4 \leq 4$.\\
+		Từ mỗi giá trị $t<4$ ta tìm được hai giá trị $x$. Với $t=4$ ta tìm được $x=2$.\\
+		Từ bảng biến thiên, ta thấy phương trình $f(t)=2 \Leftrightarrow \left [ \begin{aligned} &t=\alpha \in (-\infty;0)\\
+			&t=\beta \in (0;4)  \\
+			&t=\gamma \in  (4;+\infty)  \end{aligned} \right.$\\
+		Vậy phương trình $f(4x-x^2)-2=0$ có $4$ nghiệm.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T12C1B4-C004-TN
+	\immini{Bảng biến thiên ở hình bên là của một trong bốn hàm số sau đây. Hỏi đó là hàm số nào?
+		\choice
+		{$y=x^3-3x^2+x+3$}
+		{$y=x^3-3x+4$}
+		{\True $y=x^3-3x^2+3x+1$}
+		{$y=x^3+3x^2+5$}}{
+		\includegraphics{images/T12C1B4-a404d950da.png}}
+\loigiai{
+		Từ bảng biến thiên, $y'\ge 0$ với mọi $x$, $y'=0$ chỉ tại $x=1$ và $y(1)=2$.\\
+		Hàm số $y=x^3-3x^2+3x+1$ có $y'=3x^2-6x+3=3(x-1)^2\ge 0$ và $y(1)=2$, phù hợp với bảng biến thiên.
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T12C1B4-C013-TN
+	\immini{Cho hàm số $y=ax^3+bx^2+cx+d$ có bảng biến
+	thiên như hình bên. Trong các hệ số $a$, $b$, $c$ và $d$ có bao nhiêu số âm?
+	\choice
+	{$2$}
+	{\True $1$}
+	{$4$}
+	{$3$}}{
+\includegraphics{images/T12C1B4-2b7d8063fb.png}}
+	\loigiai
+	{
+		Từ bảng biến thiên ta thấy hàm số có $2$ điểm cực trị nên bậc của đa thức phải lớn hơn $2\Rightarrow a\ne 0$. Mà $\lim \limits_{x \to +\infty} y=-\infty\Rightarrow a<0$.\\
+		Từ bảng biến thiên ta có $d=y(0)>y(-1)=0$.\\
+		Ta có $y'=3ax^2+2bx+c$ có hai nghiệm là $-1$ và $2$ nên $\left\{\begin{aligned}& -\dfrac{2b}{3a}=-1+2=1>0 \\ & \dfrac{c}{3a}=(-1)\cdot 2=-2<0\end{aligned}\right.\Rightarrow \left\{\begin{aligned}& b>0 \\ & c>0.\end{aligned}\right.$
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T12C1B4-C043-TN
+	\immini{Đồ thị hình bên là của một trong bốn hàm số sau. Hỏi đó là hàm số nào?
+		\choice
+		{$y=\dfrac{x^2+3}{x-1}$}
+		{\True 	$y=\dfrac{x^{2}+x-3}{x-1}$}
+		{$y=\dfrac{x^2-2x+3}{-x+1}$}
+		{$y=\dfrac{x^2+3}{-x+1}$}}{
+		\includegraphics{images/T12C1B4-8caaf6444a.png}
+	}
+\loigiai{
+		Từ đồ thị, tiệm cận đứng là $x=1$ và tiệm cận xiên là $y=x+2$.\\
+		Ta có $y=\dfrac{x^2+x-3}{x-1}=x+2-\dfrac{1}{x-1}$ nên đồ thị có tiệm cận xiên $y=x+2$, phù hợp với hình vẽ.\\
+		Hàm số $y=\dfrac{x^2+3}{x-1}$ có tiệm cận xiên $y=x+1$; hai hàm số còn lại có tiệm cận xiên với hệ số góc âm nên bị loại.
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T12C1B4-C030-TN
+	\immini{Hình vẽ bên là đồ thị của hàm số $y=\dfrac{ax+b}{cx+d}$. Mệnh đề nào sau đây là đúng?
+		\choice
+		{$ab>0,bd<0$}
+		{$ab<0,ad>0$}
+		{\True $ab<0,ad<0$}
+		{$bd>0,ad>0$}
+	}{\includegraphics{images/T12C1B4-e1b75e4cc4.png}
+	}
+	\loigiai{
+		Ta có
+		\begin{itemize}
+			\item Đường tiệm cận đứng $x=-\dfrac{d}{c}$. Theo hình vẽ thì $-\dfrac{d}{c}<0 \Rightarrow cd >0$ \quad (1).
+			\item Đường tiệm cận ngang $y=\dfrac{a}{c}$. Theo hình vẽ thì $\dfrac{a}{c}<0 \Rightarrow ac <0$ \quad (2).
+			\item Giao điểm với trục tung tại điểm có tung độ $y=\dfrac{b}{d}$. Theo hình vẽ thì $\dfrac{b}{d}>0 \Rightarrow bd >0$ \quad (3).
+			\item Giao điểm với trục hoành tại điểm có hoành độ $x=-\dfrac{b}{a}$. Theo hình vẽ thì $-\dfrac{b}{a}>0 \Rightarrow ab <0$ \quad (4).
+		\end{itemize}
+		Lấy (3) nhân với (4), ta được $ad \cdot b^2 <0$. Suy ra $ad<0$.\\
+		Mặt khác theo (4) thì $ab<0$.
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T12C1B4-C019-TN
+	% Mức: TH
+	% ID6: [2D1B5-1]
+	\immini{Hàm số nào trong bốn hàm số dưới đây có bảng biến thiên như hình bên?
+		\choice
+		{$y=\dfrac{x-1}{x-3}$}
+		{$y=\dfrac{x-1}{-x-3}$}
+		{\True $y=\dfrac{x+5}{-x+3}$}
+		{$y=\dfrac{1}{x-3}$}
+	}{
+		\includegraphics{images/T12C1B4-de6fff4dac.png}
+	}
+	\loigiai{Dựa vào bảng biến thiên, hàm số đồng biến trên từng khoảng xác định; đồ thị nhận đường thẳng $x=3$ làm tiệm cận đứng và đường thẳng $y=-1$ làm tiệm cận ngang.\\
+	Hàm số $y=\dfrac{x+5}{-x+3}$ có $y'=\dfrac{8}{(-x+3)^2}>0$ với mọi $x\ne 3$, tiệm cận đứng $x=3$, tiệm cận ngang $y=-1$ nên thỏa mãn.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T12C1B4-C006-TN
+	\immini{Đường cong bên là đồ thị của một trong bốn hàm số đã cho sau đây. Hỏi đó là hàm số nào?
+		\choice
+		{$y=x^3+3x-2  $}
+		{$ y=x^3-3x+2$}
+		{\True $y=-x^3+3x+2$}
+		{$y=-x^3-3x-2$}
+	}{
+		\includegraphics{images/T12C1B4-adcc32a399.png}}
+
+	\loigiai{
+		Quan sát đồ thị, ta thấy nhánh cuối của đồ thị hướng xuống dưới nên $\lim\limits_{x\rightarrow +\infty}y=-\infty$, suy ra hệ số $a<0$. Như vậy hai hàm số 	$y=x^3+3x-2; y=x^3-3x+2$ không thỏa mãn.
+		\\Mặt khác hàm số có hai điểm cực trị nên hàm số $y=-x^3-3x-2$ có $y'=-3x^2-3<0$ $\forall x\in \mathbb{R}$ không thỏa mãn.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T12C1B4-C026-TN
+	\immini{Hãy xác định $a$, $b$ để hàm số $y = \dfrac{2 - ax}{x + b}$ có đồ thị như hình vẽ?
+		\choice
+		{$a = 1$; $b = - 2$}
+		{$a = b = 2$}
+		{\True $a = - 1$; $b = -2$}
+		{$a = b = -2$}}{
+
+		\includegraphics{images/T12C1B4-4f17d79c81.png}
+	}
+	\loigiai{
+		Đồ thị hàm số có đường tiệm cận đứng là $x = 2$ nên $b + 2 = 0 \Leftrightarrow b = -2$.\\
+		Đồ thị hàm số cắt trục hoành tại điểm $\left(-2; 0\right)$ nên $2 + 2a = 0 \Rightarrow a = -1$.
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T12C1B4-C050-TN
+	% Mức: NB
+	% ID6: [2D1Y5-4]
+	Số giao điểm của đồ thị hàm số $y=(x-1)(x^2-3x+2)$ và trục hoành là
+	\choice
+	{$0$}
+	{$1$}
+	{\True $2$}
+	{$3$}
+	\loigiai{
+		Phương trình $y=0$ có hai nghiệm là $x=1$ và $x=2$.
+	}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+	% ID: T12C1B4-C049-TN
+	% Mức: TH
+	% ID6: [2D1B5-4]
+	Đường thẳng $y=x-1$ cắt đồ thị hàm số $y=x^3-x^2+x-1$ tại hai điểm. Tìm tổng tung độ các giao điểm đó.
+	\choice
+	{$-3 $}
+	{$2 $}
+	{$0 $}
+	{\True $-1 $}
+	\loigiai{Phương trình hoành độ giao điểm
+		\[x^3-x^2+x-1=x-1\Leftrightarrow \left[ \begin{aligned} &x=1 \Rightarrow y=0\\ &x=0 \Rightarrow y=-1.\end{aligned} \right.\]
+		Tổng tung độ các giao điểm là $0+(-1)=-1$.
+	}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+	% ID: T12C1B4-C054-TN
+	% Mức: TH
+	Gọi $ M, N $ là giao điểm của đường thẳng $ y = x + 1 $ và đường cong $ y = \dfrac{2x+4}{x-1} $. Tìm hoành độ trung điểm của đoạn thẳng $ MN. $
+	\choice
+	{$ x = -1 $}
+	{\True $ x = 1 $}
+	{$ x = -2 $}
+	{ $ x = 2$}
+	\loigiai
+	{Xét phương trình hoành độ giao điểm $ x+ 1 = \dfrac{2x +4}{x-1} \Leftrightarrow \left\{\begin{aligned}&x \ne 1\\ &x^2 - 2x- 5 = 0\end{aligned}\right.$\\
+		$ \Rightarrow x_M + x_N = 2 \Rightarrow x_I = \dfrac{x_M+x_N}{2} = 1.$}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+	% ID: T12C1B4-C025-TN
+	\immini{
+		Cho hàm số $y=\dfrac{ax-b}{cx+2}$ ($a$, $b$, $c\in\mathbb{R}$; $c\neq 0$) có đồ thị như hình vẽ bên. Giá trị của biểu thức $a+b+c$ bằng
+		\choice
+		{$-3$}
+		{$5$}
+		{$-4$}
+		{\True $3$}
+	}{
+		\includegraphics{images/T12C1B4-4aeebf4d79.png}
+	}
+	\loigiai{
+		Từ hình vẽ, ta thấy đồ thị hàm số có
+		\begin{itemize}
+			\item Đường tiệm cận đứng $x=2$, suy ra $-\dfrac{2}{c}=2 \Leftrightarrow c=-1$.
+			\item Đường tiệm cận ngang $y=-1$, suy ra $\dfrac{a}{c}=-1 \Leftrightarrow a=-c=1$.
+			\item Giao điểm với trục $Oy$ tại điểm $\left(0;-\dfrac{3}{2}\right)$, suy ra $-\dfrac{b}{2}=-\dfrac{3}{2} \Leftrightarrow b=3$.
+		\end{itemize}
+		Vậy $a+b+c=1+3-1=3$.
+	}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+	% ID: T12C1B4-C012-TN
+	% Mức: VD
+	% ID6: [2D1K5-1]
+	\immini{Cho hàm số $y=ax^3+bx^2+cx+d$ có đồ thị như hình vẽ bên. Mệnh đề nào dưới đây đúng?
+		\choice
+		{$a<0$, $b>0$, $c>0$, $d>0$}
+		{$a<0$, $b<0$, $c=0$, $d>0$}
+		{\True $a<0$, $b>0$, $c=0$, $d>0$}
+		{$a>0$, $b<0$, $c>0$, $d>0$}}{
+		\includegraphics{images/T12C1B4-8681701474.png}
+	}
+	\loigiai{
+		Dựa vào đồ thị ta có thể thấy $a<0$, đồ thị cắt trục tung tại điểm có tung độ dương nên $d>0$.\\
+		Hàm số có hai cực trị thỏa $\left\{\begin{aligned}&S>0\\&P=0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&-\dfrac{b}{a}>0\\&\dfrac{c}{a}=0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&b>0\\&c=0.\end{aligned}\right.$
+	}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+	% ID: T12C1B4-C020-TN
+	\immini
+	{Đường cong trong hình vẽ bên là đồ thị của một trong bốn hàm số sau. Hỏi đó là hàm số nào?
+		\choice
+		{\True $y=\dfrac{2x-1}{x+1}$}
+		{$y=\dfrac{1-2x}{x+1}$}
+		{$y=\dfrac{2x+1}{x-1}$}
+		{$y=\dfrac{2x+1}{x+1}$}
+	}
+	{
+		\includegraphics{images/T12C1B4-5845358bf8.png}
+	}
+	\loigiai
+	{
+		Đồ thị hàm số có tiệm cận đứng là $x=-1$ nên loại đáp án $ y=\dfrac{2x+1}{x-1}$.\\
+		Đồ thị hàm số đi qua điểm $A(0;-1)$ nên loại đáp án $y=\dfrac{1-2x}{x+1}$ và $ y=\dfrac{2x+1}{x+1}$.
+	}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+	% ID: T12C1B4-C029-TN
+	% Mức: VD
+	% ID6: [2D1K5-1]
+	\immini
+	{
+		Cho hàm số $y=\dfrac{ax+b}{cx+d}$ với $a>0$ có đồ thị như hình vẽ bên. Mệnh đề nào sau đây đúng?
+		\choice
+		{$b<0$, $c<0$, $d<0$}
+		{$b>0$, $c<0$, $d<0$}
+		{$b<0$, $c>0$, $d<0$}
+		{\True $b>0$, $c>0$, $d<0$}
+	}
+	{\includegraphics{images/T12C1B4-6c2d64e8a0.png}
+	}
+	\loigiai{
+		Đồ thị hàm số có đường tiệm cận ngang $y=\dfrac{a}{c}$ nằm trên trục $Ox$ nên $\dfrac{a}{c}>0\overset{a>0}{\Rightarrow} c>0$.\\
+		Đồ thị hàm số có đường tiệm cận đứng $x=-\dfrac{d}{c}$ nằm bên phải trục $Oy$ nên $-\dfrac{d}{c}>0\overset{c>0}{\Rightarrow}d<0$.\\
+		Vậy mệnh đề đúng là “ $b>0$, $c>0$, $d<0$”.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}
+	% ID: T12C1B4-C045-DS
+	\immini{Cho hàm số $y=\dfrac{ax^2+bx+c}{x+n}$ có đồ thị như hình bên.
+		\choiceTF
+		{\True Tập xác định của hàm số là $\mathbb{R}\setminus\{1\}$}
+		{Điểm $I(1;2)$ là tâm đối xứng của đồ thị}
+		{$a+2b=4$}
+		{\True Đồ thị qua điểm $(2;10)$ khi $c=4$}}{
+		\includegraphics{images/T12C1B4-defe154bd6.png}}
+\loigiai{
+	\begin{itemchoice}
+		\item
+		\item
+		\item
+		\item
+\end{itemchoice}}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+	% ID: T12C1B4-C032-DS
+	\immini{Cho hàm số $y = \dfrac{x + a}{b x +c}$, $\left( a, b, c \in \mathbb{Z}\right) $.
+		\choiceTF
+		{\True Đồ thị hàm số có tiệm cận đứng $x=1$}
+		{Đồ thị hàm số có tiệm cận ngang $y=0$}
+		{Hàm số đồng biến trên $\mathbb{R}$}
+		{\True $a - 3b - 2c=-3$}
+	}{
+		\includegraphics{images/T12C1B4-7e7bed61ad.png}
+	}
+	\loigiai{
+		Căn cứ vào đồ thị, ta có
+		\begin{itemchoice}
+			\item Đồ thị hàm số có tiệm cận đứng $x=1$.
+			\item Đồ thị hàm số có tiệm cận ngang $y=1$
+			\item Hàm số đồng biến trên các khoảng $(-\infty,1)$ và $(1;+\infty)$
+			\item Đồ thị hàm số có tiệm cận ngang $y = 1$ nên $\dfrac{1}{b} = 1 \Rightarrow b = 1$.\\
+			Đồ thị hàm số có tiệm cận đứng $x = 1$ nên $-\dfrac{c}{b} = 1$ mà $b = 1$ $\Rightarrow c = -1$.\\
+			Đồ thị hàm số cắt trục tung tại điểm $(0; 2)$ nên $\dfrac{a}{c} = 2$ mà $c = -1$ nên $a = -2$.\\
+			Vậy $T = a - 3b - 2c = -2 - 3 \cdot 1 -2 \cdot (-1) =-3 $.
+		\end{itemchoice}
+
+	}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+	% ID: T12C1B4-C033-DS
+	% Mức: VD
+	% ID6: [2D1K5-1]
+	\immini{Cho hàm số $ f(x)=\dfrac{a x-1}{b x+c}\ (a, b, c\in\mathbb{R})$ có bảng biến thiên như sau.
+	\choiceTF
+	{\True Hàm số nghịch biến trên khoảng $\left( -\infty,\dfrac{1}{2}\right)$}
+	{Đồ thị hàm số có tiệm cận đứng $x=\dfrac{1}{2}$}
+	{\True Đồ thị giao với trục hoành tại điểm có hoành độ nhỏ hơn $3$}
+	{\True $\left[\begin{aligned}&b>\dfrac{2}{3}\\ &b<0\end{aligned}\right.$}}{
+	\includegraphics{images/T12C1B4-74d91e1d13.png}}
+	\loigiai{
+		\begin{itemchoice}
+			\item Hàm số đồng biến trên các khoảng $(-\infty,3)$ nên nghịch biến trên khoảng $\left( -\infty,\dfrac{1}{2}\right)$.
+			\item Đồ thị hàm số có tiệm cận đứng $x=3$.
+			\item Đồ thị giao với trục hoành tại điểm thuộc nhánh trái của đồ thị, suy ra hoành độ giao điểm này nhỏ hơn $3$.
+			\item Từ bảng biến thiên suy ra
+			\[
+			\left\{\begin{aligned}&\dfrac{a}{b}=\dfrac{1}{2}\\&-\dfrac{c}{b}=3.\end{aligned}\right.\quad\quad (1)
+			\]
+			Ta có $ y'=\dfrac{ac+b}{(bx+c)^2}<0 $, $\forall x\ne-\dfrac{c}{b}\Leftrightarrow ac+b<0 $.\quad\quad (2)\\
+			Từ (1) và (2) suy ra $\dfrac{b}{2}\cdot (-3b)+b<0\Leftrightarrow\left[\begin{aligned}&b>\dfrac{2}{3}\\ &b<0.\end{aligned}\right.$
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+	% ID: T12C1B4-C016-DS
+	\immini{Cho hàm số $ y=f(x)=ax^3+bx^2+cx+d$ có bảng biến thiên như hình bên.
+		\choiceTF
+		{Hàm số đạt giá trị lớn nhất là $ 4 $}
+		{\True Đường thẳng $ y=2$ cắt đồ thị hàm số $ y=f(x)$ tại $ 3 $ điểm phân biệt}
+		{\True Trong bốn hệ số $a$, $b$, $c$, $d$ có đúng hai số âm}
+		{\True Đồ thị hàm số đi qua điểm $(-4;20)$}
+	}{
+		\includegraphics{images/T12C1B4-741bfae863.png}}
+	\loigiai{
+		Dựa vào bảng biến thiên ta thấy:
+		\begin{itemchoice}
+			\item Hàm số $ y=f(x)$ không có giá trị lớn nhất trên $\mathbb{R}$.
+			\item Vẽ đường thẳng $y=2$ qua điểm $(0;2)$ và song song với $Ox$, rõ ràng đường thẳng này cắt đồ thị tại ba điểm phân biệt.
+			\item Từ các thông số trên hình, ta có thể giải ra chính xác giá trị $a$, $b$, $c$, $d$ bởi hệ
+			\[\left\{\begin{aligned}&f(-2)=0\\&f(0)=4\\&f'(-2)=0\\&f'(0)=0\end{aligned}\right. \Leftrightarrow a=-1,\,b=-3,\,c=0,\,d=4.\]
+			Vậy trong 4 hệ số, có đúng 2 số âm.
+			\item Từ các thông số trên hình, ta có thể giải ra chính xác giá trị $a$, $b$, $c$, $d$ bởi hệ
+			\[\left\{\begin{aligned}&f(-2)=0\\&f(0)=4\\&f'(-2)=0\\&f'(0)=0\end{aligned}\right. \Leftrightarrow a=-1,\,b=-3,\,c=0,\,d=4.\]
+			Suy ra $y=-x^3-3x^2+4$. Thay tọa độ $(-4;20)$ vào phương trình, thỏa mãn. Suy ra Đồ thị hàm số đi qua điểm $(-4;20)$.
+		\end{itemchoice}
+
+	}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 23 =====
+\begin{ex}
+% Mức: VD
+Có bao nhiêu giá trị nguyên của tham số $m$ để phương trình $x^3-3x^2+m=0$ có ba nghiệm phân biệt?
+\shortans{3}
+\loigiai{
+Viết lại $-x^3+3x^2=m$. Hàm số $f(x)=-x^3+3x^2$ có giá trị cực tiểu $f(0)=0$, giá trị cực đại $f(2)=4$. Phương trình có ba nghiệm phân biệt khi $0\lt m\lt 4$, nên $m\in\{1;2;3\}$.
+}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+% Mức: TH
+Đường thẳng $y=x+1$ cắt đồ thị hàm số $y=x^3-3x+1$ tại bao nhiêu điểm?
+\shortans{3}
+\loigiai{
+$x^3-3x+1=x+1\Leftrightarrow x^3-4x=0$, có ba nghiệm $x=0$, $x=2$, $x=-2$. Vậy có $3$ giao điểm.
+}
+\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+% Mức: VD
+Cho hàm số $y=ax^3+bx^2+cx+d$ có đồ thị đi qua gốc toạ độ, đạt cực đại tại $x=1$ và đạt cực tiểu tại $x=3$. Biết giá trị cực đại bằng $4$. Tính $y(4)$.
+\shortans{4}
+\loigiai{
+Đồ thị qua $O$ nên $d=0$. $y'=3a(x-1)(x-3)$ nên $y=a(x^3-6x^2+9x)$. Từ $y(1)=4a=4$ suy ra $a=1$. Vậy $y(4)=64-96+36=4$.
+}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+% Mức: TH
+Đồ thị hàm số $y=x^3-6x^2+9x+1$ có tâm đối xứng $I(a;b)$. Tính $a+b$.
+\shortans{5}
+\loigiai{
+$y'=3x^2-12x+9$, $y''=6x-12=0$ khi $x=2$. Khi đó $y(2)=3$ nên $I(2;3)$ và $a+b=5$.
+}
+\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+% Mức: TH
+Đồ thị hàm số $y=\dfrac{3x-2}{x+4}$ có tâm đối xứng $I(a;b)$. Tính $ab$.
+\shortans{-12}
+\loigiai{
+Tiệm cận đứng $x=-4$, tiệm cận ngang $y=3$. Tâm đối xứng là $I(-4;3)$ nên $ab=-12$.
+}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+% Mức: VD
+Đồ thị hàm số $y=\dfrac{x^2-3x+6}{x-1}$ có hai điểm cực trị $A$ và $B$. Tung độ trung điểm của đoạn thẳng $AB$ bằng bao nhiêu?
+\shortans{-1}
+\loigiai{
+$y=x-2+\dfrac4{x-1}$, $y'=1-\dfrac4{(x-1)^2}=0$ khi $x=3$ hoặc $x=-1$. Ta có $y(3)=3$, $y(-1)=-5$. Tung độ trung điểm là $\dfrac{3-5}2=-1$.
+}
+\end{ex}

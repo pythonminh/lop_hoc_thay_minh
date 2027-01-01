@@ -1,0 +1,414 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương IX. Đạo hàm
+% Bài: Bài 32. Các quy tắc tính đạo hàm
+% Số câu: 24
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T11C9B32-D1-25-TN
+	% Mức: TH
+	Đạo hàm của hàm số $y=x^{2}\sqrt{x}$ là
+	\choice
+	{$\dfrac{x\sqrt{x}}{2}$}
+	{$\dfrac{5\sqrt{x}}{2}$}
+	{$\dfrac{5x\sqrt{x}}{3}$}
+	{\True $\dfrac{5x\sqrt{x}}{2}$}
+	\loigiai{
+		Ta có $y'=\left(x^{2}\sqrt{x}\right)'=\left(x^{2}\right)'\cdot\sqrt{x}+\left(\sqrt{x}\right)'\cdot x^{2}=2x\cdot\sqrt{x}+\dfrac{1}{2\sqrt{x}}\cdot x^{2}=2x\sqrt{x}+\dfrac{1}{2}x\sqrt{x}=\dfrac{5x\cdot\sqrt{x}}{2}$
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T11C9B32-D5-10-TN
+	% Mức: NB
+	Phương trình tiếp tuyến của đồ thị $(C):y=3x-4x^{3}$ tại điểm có hoành độ $x_{0}=0$ là
+	\choice
+	{$y=-12x$}
+	{\True $y=3x$}
+	{$y=0$}
+	{$y=3x-2$}
+	\loigiai{
+		$y'=3-12x^2$; $y(0)=0$, $y'(0)=3$.
+
+		Tiếp tuyến: $y=3x$.
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T11C9B32-D2-30-TN
+	% Mức: NB
+	Tính đạo hàm $y=\sqrt{\cos6x}$.
+	\choice
+	{$y'=\dfrac{3\sin6x}{2\sqrt{\cos6x}}$}
+	{$y'=\dfrac{-3\sin6x}{2\sqrt{\cos6x}}$}
+	{$y'=\dfrac{3\sin6x}{\sqrt{\cos6x}}$}
+	{\True $y'=\dfrac{-3\sin6x}{\sqrt{\cos6x}}$}
+	\loigiai{
+		Ta có $y'=\left(\sqrt{\cos6x}\right)'=\dfrac{(\cos6x)'}{2\sqrt{\cos6x}}=\dfrac{-6\sin6x}{2\sqrt{\cos6x}}=\dfrac{-3\sin6x}{\sqrt{\cos6x}}$
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T11C9B32-D4-36-TN
+	% Mức: VD
+	Cho hàm số $y=x^{3}-3x$ có đồ thị $(C)$. Gọi $S$ là tập hợp tất cả giá trị thực của $k$ để đường thẳng $d:y=k(x+1)+2$ cắt đồ thị $(C)$ tại ba điểm phân biệt $M$, $N$, $P$ sao cho các tiếp tuyến của $(C)$ tại $N$ và $P$ vuông góc với nhau. Biết $M(-1;2)$, tích tất cả các phần tử của tập $S$ bằng
+	\choice
+	{\True $\dfrac{1}{9}$}
+	{$-\dfrac{2}{9}$}
+	{$\dfrac{1}{3}$}
+	{$-1$}
+	\loigiai{
+		Phương trình hoành độ giao điểm của $(C)$ và $d$:
+
+		$x^{3}-3x=k(x+1)+2\Leftrightarrow(x+1)\left(x^{2}-x-2-k\right)=0\Leftrightarrow\hoac{&x=-1\Rightarrow y=2\\&x^{2}-x-2-k=0(1)}$
+
+		$d$ cắt $(C)$ tại ba điểm phân biệt khi và chỉ khi phương trình (1) có hai nghiệm phân biệt khác $-1$.
+
+		$\Leftrightarrow\heva{&\Delta_{(1)}>0\\&g(-1)\ne0}\Leftrightarrow\heva{&k>-\dfrac{9}{4}\\&k\ne0}$
+
+		Khi đó, $d$ cắt $(C)$ tại $M(-1;2),N\left(x_{1};y_{1}\right),P\left(x_{2};y_{2}\right)$ với $x_{1},x_{2}$ là nghiệm của (1).
+
+		Theo định lý Vi-ét: $\heva{&S=x_{1}+x_{2}=1\\&P=x_{1}x_{2}=-k-2}$
+
+		Tiếp tuyến tại $N$ và $P$ vuông góc với nhau $\Leftrightarrow y'\left(x_{1}\right)\cdot y'\left(x_{2}\right)=-1\Leftrightarrow\left(3x_{1}^{2}-3\right)\left(3x_{2}^{2}-3\right)=-1$
+
+		$\Leftrightarrow9x_{1}^{2}x_{2}^{2}-9\left(x_{1}^{2}+x_{2}^{2}\right)+9=-1\Leftrightarrow9P^{2}+18P-9S^{2}+9=-1$
+
+		$\Leftrightarrow9k^{2}+18k+1=0\Leftrightarrow k=\dfrac{-3\pm2\sqrt{3}}{3}$
+
+		Vậy tích các phần tử trong $S$ là $\dfrac{1}{9}$.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T11C9B32-D2-17-TN
+	% Mức: NB
+	Cho hàm số $f(x)=a\cos x+2\sin x-3x+2020$. Tìm $a$ để phương trình $f'(x)=0$ có nghiệm
+	\choice
+	{$|a|<\sqrt{5}$}
+	{\True $|a|\ge\sqrt{5}$}
+	{$|a|>5$}
+	{$|a|<5$}
+	\loigiai{
+		Ta có $f'(x)=2\cos x-a\sin x-3=0$ có nghiệm khi và chỉ khi $4+a^{2}\ge9\Leftrightarrow a^{2}\ge5\Leftrightarrow|a|\ge\sqrt{5}$
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T11C9B32-D1-07-TN
+	% Mức: NB
+	Cho hàm số $f(x)=ax+b$, với $a$, $b$ là hai số thực đã cho. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $f'(x)=a$}
+	{$f'(x)=-a$}
+	{$f'(x)=b$}
+	{$f'(x)=-b$}
+	\loigiai{
+		$f'(x)=(ax)'+(b)'=a$.
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T11C9B32-D2-27-TN
+	% Mức: NB
+	Hàm số $y=\tan x-\cot x$ có đạo hàm là
+	\choice
+	{$y'=\dfrac{1}{\sin^{2}2x}$}
+	{$y'=\dfrac{4}{\cos^{2}2x}$}
+	{\True $y'=\dfrac{4}{\sin^{2}2x}$}
+	{$y'=\dfrac{1}{\cos^{2}2x}$}
+	\loigiai{
+		Ta có $y'=(\tan x-\cot x)'=\dfrac{1}{\cos^{2}x}+\dfrac{1}{\sin^{2}x}=\dfrac{1}{\cos^{2}x\cdot\sin^{2}x}=\dfrac{4}{\sin^{2}2x}$
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T11C9B32-D3-12-TN
+	% Mức: NB
+	Cho hàm số $y=\sqrt{2x-x^{2}}$. Khi đó $y\cdot y'$ bằng
+	\choice
+	{$\dfrac{1}{2}$}
+	{$2-2x$}
+	{\True $1-x$}
+	{$\dfrac{2x-x^{2}}{2}$}
+	\loigiai{
+		Ta có $y'=\dfrac{1-x}{\sqrt{2x-x^{2}}}$, suy ra $y\cdot y'=\sqrt{2x-x^{2}}\cdot\dfrac{1-x}{\sqrt{2x-x^{2}}}=1-x$
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T11C9B32-D3-31-TN
+	% Mức: NB
+	Giá trị của $\lim\limits_{x\to0} \dfrac{\sqrt[n]{1+3x}-1}{x}$ bằng
+	\choice
+	{$\dfrac{n}{3}$}
+	{\True $\dfrac{3}{n}$}
+	{$\dfrac{1}{n}$}
+	{$\sqrt[n]{3}$}
+	\loigiai{
+		Đặt $f(x)=\sqrt[n]{1+3x}\Rightarrow\lim\limits_{x\to0} \dfrac{\sqrt[n]{1+3x}-1}{x}=\lim\limits_{x\to0} \dfrac{f(x)-f(0)}{x}=f'(0)=\dfrac{3}{n}$.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T11C9B32-D5-03-TN
+	% Mức: TH
+	Cho hàm số $y=\dfrac{x+2}{x-2}$, tiếp tuyến của đồ thị hàm số đi qua điểm $(-6;5)$ có phương trình là
+	\choice
+	{$y=-x-1;y=\dfrac{1}{4}x+\dfrac{7}{2}$}
+	{\True $y=-x-1;y=-\dfrac{1}{4}x+\dfrac{7}{2}$}
+	{$y=-x+1;y=-\dfrac{1}{4}x+\dfrac{7}{2}$}
+	{$y=-x+1;y=-\dfrac{1}{4}x-\dfrac{7}{2}$}
+	\loigiai{
+		$y'=\dfrac{-4}{(x-2)^2}$. Tiếp tuyến tại điểm có hoành độ $x_0\ne2$: $y=\dfrac{-4}{(x_0-2)^2}(x-x_0)+\dfrac{x_0+2}{x_0-2}$.
+
+		Tiếp tuyến đi qua $(-6;5)$ nên $5=\dfrac{4(6+x_0)}{(x_0-2)^2}+\dfrac{x_0+2}{x_0-2}\Leftrightarrow4x_0^2-24x_0=0\Leftrightarrow\hoac{&x_0=0\\&x_0=6}$.
+
+		Với $x_0=0$: $y=-x-1$. Với $x_0=6$: $y=-\dfrac14(x-6)+2=-\dfrac14x+\dfrac72$.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T11C9B32-D1-23-TN
+	% Mức: NB
+	Đạo hàm của hàm số $y=\left(-x^{2}+3x+7\right)^{7}$ là
+	\choice
+	{$y'=-7(-2x+3)\left(-x^{2}+3x+7\right)^{6}$}
+	{$y'=7\left(-x^{2}+3x+7\right)^{6}$}
+	{$y'=(-2x+3)\left(-x^{2}+3x+7\right)^{6}$}
+	{\True $y'=7(-2x+3)\left(-x^{2}+3x+7\right)^{6}$}
+	\loigiai{
+		Ta có $y'=7\left(-x^{2}+3x+7\right)^{6}\left(-x^{2}+3x+7\right)'=7(-2x+3)\left(-x^{2}+3x+7\right)^{6}$
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T11C9B32-D1-29-TN
+	% Mức: NB
+	Tìm đạo hàm của hàm số $y=\dfrac{x}{\sqrt{a^{2}-x^{2}}}$
+	\choice
+	{$y'=-\dfrac{a^{2}}{\sqrt{\left(a^{2}-x^{2}\right)^{3}}}$}
+	{$y'=\dfrac{a^{2}}{\sqrt{\left(a^{2}+x^{2}\right)^{3}}}$}
+	{$y'=\dfrac{2a^{2}}{\sqrt{\left(a^{2}-x^{2}\right)^{3}}}$}
+	{\True $y'=\dfrac{a^{2}}{\sqrt{\left(a^{2}-x^{2}\right)^{3}}}$}
+	\loigiai{
+		Ta có $y'=\dfrac{\sqrt{a^{2}-x^{2}}+\dfrac{x^{2}}{\sqrt{a^{2}-x^{2}}}}{\left(a^{2}-x^{2}\right)}=\dfrac{a^{2}}{\sqrt{\left(a^{2}-x^{2}\right)^{3}}}$
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=\sqrt{x^2+3}$.
+\choiceTF
+{\True Hàm số có tập xác định $\mathbb R$.}
+{$y'=\dfrac1{2\sqrt{x^2+3}}$.}
+{\True $y'(1)=\dfrac12$.}
+{\True $y'(0)=0$.}
+\loigiai{
+\begin{itemchoice}
+\item $x^2+3\gt 0$ với mọi $x$.
+\item Thiếu nhân đạo hàm của $x^2+3$. Đúng ra $y'=\dfrac{2x}{2\sqrt{x^2+3}}=\dfrac x{\sqrt{x^2+3}}$.
+\item $y'(1)=\dfrac1{\sqrt4}=\dfrac12$.
+\item $y'(0)=\dfrac0{\sqrt3}=0$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+% Mức: TH
+Cho hàm số $f(x)=x^3-3x^2+2$.
+\choiceTF
+{\True $f'(x)=3x^2-6x$.}
+{\True $f'(1)=-3$.}
+{\True Phương trình $f'(x)=0$ có hai nghiệm $x=0$ và $x=2$.}
+{$f'(x)\gt 0$ với mọi $x\in(0;2)$.}
+\loigiai{
+\begin{itemchoice}
+\item $(x^3)'=3x^2$, $(3x^2)'=6x$, $(2)'=0$.
+\item $f'(1)=3-6=-3$.
+\item $3x^2-6x=3x(x-2)$.
+\item $3x(x-2)\lt 0$ với mọi $x\in(0;2)$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+% Mức: VD
+Một chất điểm chuyển động thẳng với phương trình $s(t)=t^3-9t^2+24t$ ($s$ tính bằng mét, $t\ge0$ tính bằng giây).
+\choiceTF
+{\True Vận tốc tại thời điểm $t$ là $v(t)=3t^2-18t+24$.}
+{\True Vận tốc tại $t=0$ là $24$ m/s.}
+{\True Vận tốc bằng $0$ tại $t=2$ và $t=4$.}
+{Giá trị nhỏ nhất của $v(t)$ bằng $0$.}
+\loigiai{
+\begin{itemchoice}
+\item $v(t)=s'(t)$.
+\item $v(0)=24$.
+\item $3t^2-18t+24=3(t-2)(t-4)$.
+\item $v(t)=3(t-3)^2-3$ có giá trị nhỏ nhất bằng $-3$, đạt được khi $t=3$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+% Mức: TH
+Cho các hàm số $f(x)=e^{2x}$, $g(x)=\ln x$, $h(x)=\sin3x$.
+\choiceTF
+{\True $f'(x)=2e^{2x}$.}
+{\True $g'(2)=\dfrac12$.}
+{$h'(x)=\cos3x$.}
+{\True $f'(0)+h'(0)=5$.}
+\loigiai{
+\begin{itemchoice}
+\item $(e^u)'=u'e^u$ với $u=2x$.
+\item $g'(x)=\dfrac1x$.
+\item $h'(x)=3\cos3x$.
+\item $f'(0)=2$, $h'(0)=3$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=(2x-1)^5$. Tính $y'(1)$.
+\shortans{10}
+\loigiai{
+$y'=5(2x-1)^4\cdot2=10(2x-1)^4$ nên $y'(1)=10$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=x\ln x$. Tính $y'(e)$.
+\shortans{2}
+\loigiai{
+$y'=\ln x+x\cdot\dfrac1x=\ln x+1$ nên $y'(e)=2$.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+% Mức: VD
+Chi phí sản xuất $x$ sản phẩm là $C(x)=0{,}01x^2+20x+500$ (nghìn đồng). Chi phí biên $C'(x)$ xấp xỉ chi phí để làm thêm một sản phẩm khi đã làm $x$ sản phẩm. Tính $C'(100)$ (nghìn đồng).
+\shortans{22}
+\loigiai{
+$C'(x)=0{,}02x+20$ nên $C'(100)=2+20=22$ (nghìn đồng).
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+% Mức: NB
+Cho hàm số $y=x^4-2x^2$. Tính $y'(2)$.
+\shortans{24}
+\loigiai{
+$y'=4x^3-4x$ nên $y'(2)=32-8=24$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+% Mức: TH
+Cho hàm số $y=\dfrac{3x+1}{x-1}$. Tính $y'(3)$.
+\shortans{-1}
+\loigiai{
+$y'=\dfrac{3(x-1)-(3x+1)}{(x-1)^2}=\dfrac{-4}{(x-1)^2}$ nên $y'(3)=-1$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+% Mức: VD
+Tiếp tuyến của đồ thị hàm số $y=x^3-3x+1$ tại điểm có hoành độ $2$ cắt trục tung tại điểm có tung độ bằng bao nhiêu?
+\shortans{-15}
+\loigiai{
+$y(2)=3$, $y'=3x^2-3$ nên $y'(2)=9$. Tiếp tuyến: $y=9(x-2)+3=9x-15$, cắt trục tung tại điểm có tung độ $-15$.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+	% ID: T11C9B32-D1-03-TL
+	% Mức: VD
+	Chứng minh các công thức tổng quát sau
+
+	a) $\left(\dfrac{ax+b}{cx+d}\right)'=\dfrac{\left|\begin{array}{l}a\ \ b\\c\ \ d\end{array}\right|}{(cx+d)^{2}}$; ($a$, $b$, $c$, $d$ là hằng số)
+
+	b) $\left(\dfrac{ax^{2}+bx+c}{a_{1}x^{2}+b_{1}x+c_{1}}\right)'=\dfrac{\left|\begin{array}{l}a\ \ \ b\\a_{1}\ \ b_{1}\end{array}\right|x^{2}+2\left|\begin{array}{l}a\ \ \ c\\a_{1}\ \ c_{1}\end{array}\right|x+\left|\begin{array}{l}b\ \ \ c\\b_{1}\ \ c_{1}\end{array}\right|}{\left(a_{1}x^{2}+b_{1}x+c_{1}\right)^{2}}$ ($a$, $b$, $c$, $a_{1},b_{1},c_{1}$ là hằng số)
+
+	c) $\left(\dfrac{ax^{2}+bx+c}{a_{1}x+b_{1}}\right)'=\dfrac{a\cdot a_{1}x^{2}+2a\cdot b_{1}x+\left|\begin{array}{l}b\ \ \ c\\a_{1}\ \ b_{1}\end{array}\right|}{\left(a_{1}x+b_{1}\right)^{2}}$ ($a$, $b$, $c$, $a_{1},b_{1}$ là hằng số)
+	\loigiai{
+		a) Ta có
+
+		$\left(\dfrac{ax+b}{cx+d}\right)'=\dfrac{(ax+b)'(cx+d)-(ax+b)(cx+d)'}{(cx+d)^{2}}$
+
+		$=\dfrac{a(cx+d)-(ax+b)c}{(cx+d)^{2}}$
+
+		$=\dfrac{ad-bc}{(cx+d)^{2}}$
+
+		Vậy $\left(\dfrac{ax+b}{cx+d}\right)'=\dfrac{\left|\begin{array}{l}a\ \ b\\c\ \ d\end{array}\right|}{(cx+d)^{2}}$
+
+		b) Ta có
+
+		$\left(\dfrac{ax^{2}+bx+c}{a_{1}x^{2}+b_{1}x+c_{1}}\right)'=\dfrac{\left(ax^{2}+bx+c\right)'\left(a_{1}x^{2}+b_{1}x+c_{1}\right)-\left(ax^{2}+bx+c\right)\left(a_{1}x^{2}+b_{1}x+c_{1}\right)'}{\left(a_{1}x^{2}+b_{1}x+c_{1}\right)^{2}}$
+
+		$=\dfrac{(2ax+b)\cdot\left(a_{1}x^{2}+b_{1}x+c_{1}\right)-\left(ax^{2}+bx+c\right)\cdot\left(2a_{1}x+b_{1}\right)}{\left(a_{1}x^{2}+b_{1}x+c_{1}\right)^{2}}$
+
+		$=\dfrac{\left(a\cdot b_{1}-a_{1}\cdot b\right)x^{2}-2\left(a\cdot c_{1}-a_{1}\cdot c\right)x+\left(b\cdot c_{1}-b_{1}\cdot c\right)}{\left(a_{1}x^{2}+b_{1}x+c_{1}\right)^{2}}$
+
+		Vậy $\left(\dfrac{ax^{2}+bx+c}{a_{1}x^{2}+b_{1}x+c_{1}}\right)'=\dfrac{\left|\begin{array}{l}a\ \ \ b\\a_{1}\ \ b_{1}\end{array}\right|x^{2}+2\left|\begin{array}{l}a\ \ \ c\\a_{1}\ \ c_{1}\end{array}\right|x+\left|\begin{array}{l}b\ \ \ c\\b_{1}\ \ c_{1}\end{array}\right|}{\left(a_{1}x^{2}+b_{1}x+c_{1}\right)^{2}}$ (điều phải chứng minh).
+
+		c) Ta có $\left(\dfrac{ax^{2}+bx+c}{a_{1}x+b_{1}}\right)'=\dfrac{\left(ax^{2}+bx+c\right)'\cdot\left(a_{1}x+b_{1}\right)-\left(ax^{2}+bx+c\right)\cdot\left(a_{1}x+b_{1}\right)'}{\left(ax_{1}+b_{1}\right)^{2}}$
+
+		$=\dfrac{(2ax+b)\cdot\left(a_{1}x+b_{1}\right)-\left(ax^{2}+bx+c\right)\cdot a_{1}}{\left(a_{1}x+b_{1}\right)^{2}}$
+
+		$=\dfrac{a\cdot a_{1}x^{2}+2a\cdot b_{1}x+\left(b\cdot b_{1}-a_{1}\cdot c\right)}{\left(a_{1}x+b_{1}\right)^{2}}$ (điều phải chứng minh).
+
+		Vậy $\left(\dfrac{ax^{2}+bx+c}{a_{1}x+b_{1}}\right)'=\dfrac{a\cdot a_{1}x^{2}+2a\cdot b_{1}x+\left|\begin{array}{l}b\ \ \ c\\a_{1}\ \ b_{1}\end{array}\right|}{\left(a_{1}x+b_{1}\right)^{2}}$
+	}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+	% ID: T11C9B32-D4-01-TL
+	% Mức: TH
+	Cho điểm $M$ thuộc đồ thị $(C):y=\dfrac{2x+1}{x-1}$ và có hoành độ bằng $-1$. Viết phương trình tiếp tuyến của đồ thị $(C)$ tại điểm $M$.
+	\loigiai{
+		Tập xác định $D=\mathbb{R}\setminus\{1\}$.
+
+		Cách 1. Ta có: $x_{0}=-1\Rightarrow y_{0}=y(-1)=\dfrac{1}{2}$ và $y'=\dfrac{-3}{(x-1)^{2}}\Rightarrow k=y'(-1)=\dfrac{-3}{4}$.
+
+		Phương trình tiếp tuyến tại $M$ là $y=-\dfrac{3}{4}(x+1)+\dfrac{1}{2}\Leftrightarrow y=-\dfrac{3x}{4}-\dfrac{1}{4}$.
+
+		Cách 2. Sử dụng máy tính cầm tay
+		\begin{center}\includegraphics[width=0.78\textwidth]{images/t11-e2-image8.png}\end{center}
+		Vậy phương trình tiếp tuyến tại $M$ là: $y=-\dfrac{3x}{4}-\dfrac{1}{4}$.
+	}
+\end{bt}

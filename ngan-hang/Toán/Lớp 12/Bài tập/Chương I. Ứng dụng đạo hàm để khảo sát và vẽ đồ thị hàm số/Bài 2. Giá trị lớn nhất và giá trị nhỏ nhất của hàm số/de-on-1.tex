@@ -1,0 +1,509 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+% Số câu: 28
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T12C1B2-C031-TN
+	Tìm $m$ để giá trị nhỏ nhất của hàm số $f(x) = 3x^3 - 4x^2 + 2(m - 10)$ trên đoạn $[1; 3]$ bằng $-5$.
+	\choice
+	{$m = \dfrac{15}{2}$}
+	{$m = - 15$}
+	{\True $m = 8$}
+	{$m = -8$}
+	\loigiai{
+		$\bullet$ $f'(x) = 9x^2-8x$. Ta có $f'(x) = 0 \Leftrightarrow \left[\begin{aligned}&x = 0\\&x = \dfrac{8}{9}.\end{aligned}\right.$\\
+		$\bullet$ Ta có bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B2-c7836c0ef8.png}
+		\end{center}
+		$\bullet$ Giá trị nhỏ nhất của $f(x)$ trên đoạn $[1;3]$ bằng $-5 \Leftrightarrow 2m - 21 = -5 \Leftrightarrow m= 8$.
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T12C1B2-P047-TN
+	% Mức: TH
+	Độ giảm huyết áp của một bệnh nhân được cho bởi công thức $G(x)=0{,}035x^2(15-x)$, trong đó $x$ là liều lượng thuốc được tiêm cho bệnh nhân ($x$ được tính bằng miligam). Liều lượng thuốc cần tiêm cho bệnh nhân để huyết áp giảm nhiều nhất là
+	\choice
+	{$x=8$}
+	{\True $x=10$}
+	{$x=15$}
+	{$x=7$}
+	\loigiai{
+		Ta có $G'(x)=0{,}035(30x-3x^2)=0\Leftrightarrow x=10$ (vì $0<x<15$). $G'(x)$ đổi dấu từ dương sang âm khi qua $x=10$ nên $G(x)$ lớn nhất khi $x=10$.
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T12C1B2-C050-TN
+	\immini{
+		Từ một tấm tôn có hình dạng là nửa hình tròn bán kính $R=3$, người ta muốn cắt ra một hình chữ nhật (hình vẽ bên). Diện tích lớn nhất có thể của tấm tôn hình chữ nhật là
+		\choice
+		{$\dfrac{9}{2}$}
+		{$6\sqrt2$}
+		{\True $9$}
+		{$9\sqrt2$}
+	}
+	{
+		\includegraphics{images/T12C1B2-934752ff07.png}
+	}
+	\loigiai{
+		Đặt $OQ=x,\ (0<x<3) \Rightarrow MQ=\sqrt{MO^2-OQ^2}=\sqrt{9-x^2}$.\\
+		Ta có  $S_{MNPQ}=PQ\cdot MQ=2x\cdot\sqrt{9-x^2}\le 2\cdot\dfrac{x^2+9-x^2}{2}=9.$\\
+		Dấu $=$ xảy ra khi $x=\dfrac{3\sqrt2}{2}.$
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T12C1B2-C048-TN
+	Trong thí nghiệm y học, người ta cấy $1\,000$ vi khuẩn vào môi trường dinh dưỡng. Bằng thực nghiệm, người ta xác định số lượng vi khuẩn thay đổi theo thời gian bởi công thức \[N(t)=1\,000+\dfrac{100t}{100+t^2}\,\text{ (con)}.\]
+	trong đó $t$ là thời gian tính bằng giây. Tính số lượng vi khuẩn lớn nhất kể từ khi thực hiện cấy vi khuẩn vào môi trường dinh dưỡng.
+	\choice
+	{$1\,008$ con}
+	{$1\,012$ con}
+	{\True $1\,005$ con}
+	{$1\,020$ con}
+	\loigiai{
+		Xét hàm số $N(t)=1\,000+\dfrac{100t}{100+t^2}$ ($t>0$).\\
+		Ta có $N'(t)=\dfrac{100\cdot (100+t^2)-100t\cdot 2t}{\left(100+t^2\right)^2}=\dfrac{100\cdot (100-t^2)}{\left(100+t^2\right)^2}$.\\
+		Khi đó, với $t>0$, $N'(t)=0\Leftrightarrow 100-t^2=0\Leftrightarrow t^2=100\Leftrightarrow t=10$.\\
+		Bảng biến thiên của hàm số $N(t)$ như sau
+		\begin{center}
+			\includegraphics{images/T12C1B2-d9fe1bbac1.png}
+		\end{center}
+		Căn cứ vào bảng biến thiên, ta thấy trên khoảng $(0;+\infty)$, hàm số $N(t)$ đạt giá trị lớn nhất bằng $1\,005$ tại $t=10$.\\
+		Vậy số lượng vi khuẩn lớn nhất kể từ khi thực hiện nuôi cấy vi khuẩn vào môi trường dinh dưỡng là $1\,005$ con.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T12C1B2-P037-TN
+	% Mức: TH
+	Giá trị nhỏ nhất của hàm số $y=x^2+\dfrac{2}{x}$ trên khoảng $(0;+\infty)$ bằng
+	\choice
+	{$2$}
+	{$5$}
+	{\True $3$}
+	{$4$}
+	\loigiai{
+		Theo bất đẳng thức Cauchy, $x^2+\dfrac{1}{x}+\dfrac{1}{x}\ge 3\sqrt[3]{x^2\cdot\dfrac{1}{x}\cdot\dfrac{1}{x}}=3$, dấu bằng xảy ra khi $x=1$. Vậy giá trị nhỏ nhất bằng $3$.
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T12C1B2-C056-TN
+	Một doanh nghiệp tư nhân $A$ chuyên kinh doanh xe gắn máy các loại. Hiện nay doanh nghiệp đang tập trung vào chiến lược kinh doanh xe $X$ với chi phí mua vào một chiếc là 27 triệu đồng và bán ra với giá 31 triệu đồng. Với giá bán này, số lượng xe mà khách hàng đã mua trong một năm là 600 chiếc. Nhằm mục tiêu đẩy mạnh hơn nữa lượng tiêu thụ dòng xe đang bán chạy này, doanh nghiệp dự định giảm giá bán. Bộ phận nghiên cứu thị trường ước tính rằng nếu giảm 1 triệu đồng mỗi chiếc xe thì số lượng xe bán ra trong một năm sẽ tăng thêm 200 chiếc. Hỏi theo đó, giá bán mới là bao nhiêu thì lợi nhuận thu được cao nhất?
+	\choice
+	{$30$ triệu đồng}
+	{\True $30{,}5$ triệu đồng}
+	{$29{,}5$ triệu đồng}
+	{$32$ triệu đồng}
+	\loigiai{
+		Gọi giá bán mới là $x$ (triệu đồng) với $x \in [27;31]$.\\
+		Khi đó số xe bán ra là $600+(31-x) \cdot 200$.\\
+		Lợi nhuận thu được là
+		\[\begin{aligned}
+			f(x) &=  [600+(31-x) \cdot 200](x-27)\\
+			&=  (-200x+6800)(x-27)\\
+			&=  -200x^2+12200x-183600\\
+			&=  -200\left(x-\dfrac{61}{2}\right)^2+2450\\
+			&\leq&2450.
+\end{aligned}\]
+		Vậy giá bán mới là $30{,}5$ triệu đồng thì lợi nhuận thu được là lớn nhất là $2\,450$ (triệu đông).
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T12C1B2-C018-TN
+	Gọi $M, N$ lần lượt là giá trị lớn nhất và nhỏ nhất của hàm số $y = x^2 - 4\ln (1 - x)$ trên đoạn $[-2;0]$. Tính $M - N$.
+	\choice
+	{$M - N = 4\ln 2$}
+	{$M - N = -1$}
+	{\True $M - N = 4\ln 2 -1$}
+	{$M - N = 4\ln 3 -4$}
+	\loigiai{
+		Tập xác định: $\mathscr{D} = (-\infty;1)$.\\
+		Ta có $y' = 2x + \dfrac{4}{1 - x} = \dfrac{-2x^2 + 2x + 4}{1 - x}$.\\
+		Khi đó $y' = 0 \Leftrightarrow -2x^2 + 2x + 4 = 0 \Leftrightarrow \left[\begin{aligned}&x = -1 \quad \text{(nhận)} \\&x = 2 \quad \text{(loại)}. \end{aligned}\right.$\\
+		Khi đó $\left\{\begin{aligned}& y(-2) = 4 - 4\ln 3 \approx -0{,}4 \\& y(-1) = 1 - 4\ln 2  \approx -1{,}7\\& y(0) = 0.\end{aligned}\right. \Rightarrow M = 0, N = 1 -4\ln 2$\\
+		Vậy $M - N = 4\ln 2 -1$.
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T12C1B2-C032-TN
+	Tìm $m$ để giá trị nhỏ nhất của hàm số $f(x)=\dfrac{x-m^2+m}{x+1}$ trên đoạn $[0;1]$ bằng $-2$.
+	\choice
+	{$\left[\begin{aligned}&m=1\\&m=-2\end{aligned}\right.$}
+	{$\left[\begin{aligned}&m=1\\&m=2\end{aligned}\right.$}
+	{$m=\dfrac{1\pm\sqrt{21}}{2}$}
+	{\True $\left[\begin{aligned}&m=-1\\&m=2\end{aligned}\right.$}
+	\loigiai{
+		$\mathscr{D}=\mathbb{R}\setminus\{-1\}$.\\
+		Ta có $f'(x)=\dfrac{m^2-m+1}{(x+1)^2}>0$, $\forall x\in\mathscr{D}$.\\
+		Khi đó $\min\limits_{x\in[0;1]}f(x)=f(0)\Leftrightarrow -2=-m^2+m\Leftrightarrow \left[\begin{aligned}&m=-1\\&m=2\end{aligned}\right.$.
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T12C1B2-C013-TN
+	Giá trị nhỏ nhất của hàm số $y=\dfrac{2x+3}{x+1}$ trên đoạn $[0;4]$ là
+	\choice
+	{$2$}
+	{$\dfrac{7}{5}$}
+	{$3$}
+	{\True $\dfrac{11}{5}$}
+	\loigiai
+	{
+		Ta có $y'=\dfrac{-1}{(x+1)^2}<0$ nên $\min\limits_{[0;4]} y=y(4)=\dfrac{11}{5}$.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T12C1B2-C007-TN
+	Cho hàm số $y=f(x)$ có bảng biến thiên trên đoạn $[-2;3]$ như hình bên dưới.
+	\begin{center}
+		\includegraphics{images/T12C1B2-96cfb72a94.png}
+	\end{center}
+	Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số đã cho trên đoạn $[-1;3]$. Giá trị của biểu thức $M-m$ là
+	\choice
+	{$5$}
+	{\True $7$}
+	{$-1$}
+	{$3$}
+	\loigiai{
+		Dựa vào bảng biến thiên ta thấy giá trị lớn nhất của hàm số là $M=5$ và giá trị nhỏ nhất của hàm số là $m=-2$ nên $M-m=7$.}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T12C1B2-P015-TN
+	% Mức: NB
+	Giá trị lớn nhất của hàm số $f(x)=-x^2-4x+3$ trên đoạn $[0;4]$ bằng
+	\choice
+	{\True $3$}
+	{$-\dfrac{37}{4}$}
+	{$21$}
+	{$-\dfrac{37}{2}$}
+	\loigiai{
+		Ta có $f'(x)=-2x-4<0$ với mọi $x\in[0;4]$ nên hàm số nghịch biến trên $[0;4]$. Vậy $\max\limits_{[0;4]}f(x)=f(0)=3$.
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T12C1B2-C053-TN
+	% ID6: [2D1T3-6]
+	Người ta muốn xây một chiếc bể nước có hình dạng là	một khối hộp chữ nhật không nắp có thể tích bằng $\dfrac {500}{3}$ m$^3$. Biết đáy bể là một hình chữ nhật có chiều dài gấp đôi chiều rộng và giá thuê thợ xây là $700\,000$ đồng/m$^2$. Để chi phí thuê nhân công ít nhất thì chi phí thuê nhân công là
+	\choice
+	{$120$ triệu đồng}
+	{\True $105$ triệu đồng}
+	{$115$ triệu đồng}
+	{$110$ triệu đồng}
+	\loigiai{
+		Gọi $x,y$ lần lượt là chiều rộng và chiều cao của bể cá (điều kiện $x,y>0$ ).
+		\immini{Với giả thiết của bài toán, thể tích bể cá là \[V=2x^2y=\dfrac {500}{3}\Rightarrow y=\dfrac {250}{3x^2}.\]
+			Để chi phí thuê nhân công ít nhất thì tổng diện tích các mặt của bể cá phải nhỏ nhất. Tổng diện tích các mặt của bể cá}
+		{\includegraphics{images/T12C1B2-3d4fed7d0d.png}}
+		$S=2xy+2\cdot 2xy+2x^2=6xy+2x^2=\dfrac {500}{x}+2x^2$.\\
+		Xét hàm số $S(x)=\dfrac {500}{x}+2x^2$ trên khoảng $(0;+\infty)$.\\
+		$\Rightarrow S'(x)=-\dfrac {500}{x^2}+4x$.\\
+		$S'(x)=0\Leftrightarrow -500+4x^3=0\Leftrightarrow x=5$.\\
+		Bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B2-3cd25ee41e.png}
+		\end{center}
+		Do đó $\min S=150$ tại $x=5$. \\
+		Khi đó, chi phí thuê nhân công là $150\cdot 700\,000=105\,000\,000$ đồng $=105$ triệu đồng.\\Vậy chi phí thuê nhân công ít nhất là $105$ triệu đồng.}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+	% ID: T12C1B2-C021-TN
+	% Mức: VD
+	% ID6: [2D1K3-1]
+	\immini{Cho hàm số $y=f(x)$, biết hàm số $y=f'(x)$ có đồ thị như hình vẽ dưới đây. Hàm số $y=f(x)$ đạt giá trị nhỏ nhất trên đoạn $\left[\dfrac{1}{2};\dfrac{3}{2} \right]$ tại điểm nào sau đây?
+
+		\choice
+		{$x=\dfrac{3}{2}$}
+		{$x=\dfrac{1}{2}$}
+		{\True $x=1$}
+		{$x=0$}}{\includegraphics{images/T12C1B2-45298535bf.png}}
+	\loigiai{
+		Dựa vào đồ thị hàm số $y=f'(x)$. Ta có bảng biến thiên
+		\begin{center}\includegraphics{images/T12C1B2-dc1a499304.png}
+		\end{center}
+		Suy ra hàm số đạt giá trị nhỏ nhất trên $\left[\dfrac{1}{2};\dfrac{3}{2} \right]$ tại $x=1$.}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+	% ID: T12C1B2-C010-TN
+	Giá trị lớn nhất của hàm số $f(x)=-x^4+12x^2+1$ trên đoạn $\left[ -1;2\right] $ bằng
+	\choice
+	{\True $33$}
+	{$37$}
+	{$12$}
+	{$1$}
+	\loigiai{
+		Hàm số $f(x)=-x^4+12x^2+1$ liên tục trên đoạn $\left[ -1;2\right] $.\\
+		Ta có $f'(x)=-4x^3+24x=-4x(x^2-6)$.\\
+		$f'(x)=0 \Leftrightarrow \left[\begin{aligned}& x=-\sqrt{6} \notin \left[ -1;2\right] \\ &x=0 \in \left[ -1;2\right] \\&x=\sqrt{6} \notin \left[ -1;2\right]. \end{aligned}\right.$\\
+		Ta có $f(-1)=12; f(0)=1; f(2)=33$.\\
+		Vậy $\max\limits_{\left[ -1;2\right] } f(x)=33$.
+	}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+	% ID: T12C1B2-C039-TN
+	Gọi $S$ là tập tất cả các giá trị của $m$ sao cho giá trị nhỏ nhất của hàm số $y=\left(x^3-3x+m \right)^2 $ trên
+	đoạn $[-1;1]$ bằng $4$. Tính tổng các phần tử của $S$.
+	\choice
+	{\True  $ 0 $}
+	{$ 6 $}
+	{$ -5 $}
+	{$ 3 $}
+	\loigiai{
+		\immini{Ta có  $\min\limits_{[-1;1]}\left(x^3-3x+m \right)^2=4  \Leftrightarrow \min\limits_{[-1;1]}\left|x^3-3x+m \right|=2$.\\Xét hàm số $y=f(x)=x^3-3x+m$ trên $[-1;1]$.\\
+			Ta có $y'=3x^2-3=3(x^2-1)$, $y'=0\Leftrightarrow x=\pm1$.\\
+			Bảng biến thiên hàm số như hình bên.
+		}{\includegraphics{images/T12C1B2-8020f36b93.png}}
+		Từ bảng biến thiên của hàm số $y=f(x)$, ta có $\min\limits_{[-1;1]}\left|x^3-3x+m \right|=2$ khi và chỉ khi
+		\begin{enumerate}[TH1.]
+			\item $\left\{\begin{aligned}&m+2<0\\&m+2=-2\end{aligned}\right.\Leftrightarrow m=-4$.
+			\item $\left\{\begin{aligned}&m-2>0\\&m-2=2\end{aligned}\right.\Leftrightarrow m=4$.
+		\end{enumerate}
+		Vậy $S=\{-4;4\}\Rightarrow $ Tổng các phần tử của $S$ bằng $0$.
+	}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+	% ID: T12C1B2-C033-TN
+	Hàm số $y=\dfrac{x-m}{x+2}$ thỏa mãn $\min \limits_{x\in[0;3]}y+\max \limits_{x\in[0;3]}y=\dfrac{7}{6}$. Hỏi giá trị $m$ thuộc khoảng nào trong các khoảng dưới đây?
+	\choice
+	{$(2;+\infty)$}
+	{$(0;2)$}
+	{$(-\infty;-1)$}
+	{\True $(-1;0)$}
+	\loigiai{
+		Do hàm số $y=\dfrac{x-m}{x+2}$ luôn đơn điệu trên đoạn $[0;3]$.\\
+		Do đó $\min \limits_{x\in[0;3]}y+\max \limits_{x\in[0;3]}y=y(0)+y(3)=\dfrac{-m}{2}+\dfrac{3-m}{5}=\dfrac{7}{6}\Leftrightarrow\dfrac{-7m}{10}=\dfrac{17}{30}\Leftrightarrow m=\dfrac{-17}{21}$.}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+	% ID: T12C1B2-C052-TN
+	% Mức: VD
+	% ID6: [2H1K3-6]
+	Ông Bình dự định sử dụng hết $5{,}5\,\mathrm{m^2}$ kính để làm một bể cá bằng kính có dạng hình hộp chữ nhật không nắp, chiều dài gấp đôi chiều rộng (các mối ghép có kích thước không đáng kể). Bể cá có dung tích lớn nhất bằng bao nhiêu (làm tròn đến hàng phần trăm)?
+	\choice
+	{ $1{,}01\,\mathrm{m^3}$}
+	{\True $1{,}17\,\mathrm{m^3}$}
+	{ $1{,}51\,\mathrm{m^3}$}
+	{ $1{,}40\,\mathrm{m^3}$}
+	\loigiai{
+		\immini{
+			Gọi $x,2x,y$ với $x,y>0$  lần lượt là chiều rộng, chiều dài, chiều cao của bể cá.
+			Theo giả thiết ta có: \[2\cdot 2xy+2\cdot xy+2x^2=5{,}5\Leftrightarrow 6xy+2x^2=5{,}5\Rightarrow y=\dfrac{5{,}5-2x^2}{6x}.\]
+			Do $y>0$ nên $5{,}5 - 2x^2 >0 \Rightarrow 0<x<\dfrac{\sqrt{11}}{2}$.\\
+			Thể tích bể cá là \[V(x)=2x^2y=2x^2\cdot \dfrac{5{,}5-2x^2}{6x}=-\dfrac{2}{3}{x^3}+\dfrac{11}{6}x.\]
+			Khảo sát hàm số $V(x)=-\dfrac{2}{3}{x^3}+\dfrac{11}{6}x$ trên khoảng $\left( 0;\dfrac{\sqrt{11}}{2} \right) $
+			\begin{itemize}
+				\item $V'(x)=-2x^2+\dfrac{11}{6}$; $V'(x)=0\Leftrightarrow x=\sqrt{\dfrac{11}{12}}$.
+				\item Bảng biến thiên:
+				\begin{center}
+					\includegraphics{images/T12C1B2-f1aed2bae8.png}
+				\end{center}
+			\end{itemize}
+			Thể tích lớn nhất của bể cá là $V\left( \sqrt{\dfrac{11}{12}} \right)=1{,}17\,\mathrm{m^3}$.}{
+			\includegraphics{images/T12C1B2-e6708f6314.png}}
+	}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+	% ID: T12C1B2-P048-TN
+	% Mức: TH
+	Người ta giới thiệu một loại thuốc kích thích sự sinh sản của một loại vi khuẩn. Sau $t$ phút, số vi khuẩn được xác định theo công thức $f(t)=1\,000+30t^2-t^3$ với $0\le t\le 30$. Hỏi sau bao nhiêu phút thì số vi khuẩn lớn nhất?
+	\choice
+	{$10$ phút}
+	{\True $20$ phút}
+	{$30$ phút}
+	{$25$ phút}
+	\loigiai{
+		Ta có $f'(t)=60t-3t^2=0\Leftrightarrow t=0$ hoặc $t=20$; $f(0)=1\,000$, $f(20)=5\,000$, $f(30)=1\,000$. Vậy số vi khuẩn lớn nhất sau $20$ phút.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}
+	% ID: T12C1B2-P051-DS
+	% Mức: TH
+	Khi nuôi tôm trong một hồ tự nhiên, một nhà khoa học đã thống kê được rằng: nếu trên mỗi mét vuông mặt hồ thả $x$ con tôm giống thì cuối vụ mỗi con tôm có cân nặng trung bình là $108-x^2$ (gam).
+	\choiceTF
+	{Điều kiện của $x$ chỉ là $x\ge 0$.}
+	{\True Sau một vụ, lượng tôm trung bình trên mỗi mét vuông mặt hồ nặng $x(108-x^2)$ (gam).}
+	{Để cuối vụ thu hoạch được nhiều tôm nhất trên mỗi mét vuông mặt hồ thì cần thả $16$ con tôm giống.}
+	{\True Lượng tôm nhiều nhất cuối vụ có thể thu hoạch được trên mỗi mét vuông mặt hồ là $432$ (gam).}
+	\loigiai{
+		\begin{itemchoice}
+			\item Cân nặng phải dương nên $108-x^2>0$, do đó $0\le x<6\sqrt{3}$.
+			\item Mỗi mét vuông có $x$ con, mỗi con nặng $108-x^2$ gam nên tổng khối lượng là $x(108-x^2)$ gam.
+			\item Xét $f(x)=108x-x^3$, $f'(x)=108-3x^2=0\Leftrightarrow x=6$. Cần thả $6$ con tôm giống.
+			\item Giá trị lớn nhất là $f(6)=6\cdot 72=432$ gam.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+	% ID: T12C1B2-P017-DS
+	% Mức: TH
+	Cho hàm số $y=f(x)=x^4-2x^2-2$.
+	\choiceTF
+	{Giá trị lớn nhất của hàm số trên $\mathbb{R}$ là $-2$.}
+	{\True Giá trị nhỏ nhất của hàm số trên $\mathbb{R}$ là $-3$.}
+	{\True Tập giá trị của hàm số là $[-3;+\infty)$.}
+	{\True Trên đoạn $[0;1]$, $\max y=f(x_A)=y_A$ và $\min y=f(x_B)=y_B$. Độ dài $AB=\sqrt{2}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\item Vì $\lim\limits_{x\to+\infty}y=+\infty$ nên hàm số không có giá trị lớn nhất trên $\mathbb{R}$.
+			\item Ta có $y=(x^2-1)^2-3\ge -3$, dấu bằng xảy ra khi $x=\pm 1$.
+			\item Hàm số liên tục, có giá trị nhỏ nhất bằng $-3$ và tiến tới $+\infty$ nên tập giá trị là $[-3;+\infty)$.
+			\item Trên $[0;1]$ hàm số nghịch biến nên $A(0;-2)$, $B(1;-3)$. Do đó $AB=\sqrt{1^2+(-1)^2}=\sqrt{2}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+	% ID: T12C1B2-C057-DS
+	Người ta bơm xăng vào bình xăng của một xe ô tô. Biết rằng thể tích $V$ (lít) của lượng xăng trong bình xăng tính theo thời gian bơm xăng $t$ (phút) được cho bởi công thức \[V(t)=300(t^2-t^3)+4 \text{ với } 0\le t\le 0{,}5.\]
+Gọi $V'(t)$ là tốc độ tăng thể tích tại thời điểm $t$ với $0\le t\le 0{,}5$.
+\choiceTF
+{Lượng xăng trong bình ban đầu là $1$ lít}
+{\True Lượng xăng lớn nhất bơm vào bình xăng là $41{,}5$ lít}
+{$V'(t)=300(2t-3t^2)+4$, với $0\le t\le 0{,}5$}
+{Xăng chảy vào bình xăng vào thời điểm ở giây thứ $30$ có tốc độ tăng thể tích là lớn nhất}
+	\loigiai{
+		\begin{itemchoice}
+			\item Số xăng trong bình ban đầu là $V(0)=4$ lít.
+			\item Lượng xăng lớn nhất bơm vào bình xăng là $V=V\left(\dfrac{1}{2}\right)=41{,}5$ lít.
+			\item Xét hàm số $V(t)=300(t^2-t^3)+4 \text{ với } 0\le t\le 0{,}5.$\\
+			Đạo hàm $V'(t)=300t(2-3t)$.\\
+			\item $V''(t)=300(2-6t)=0\Leftrightarrow t=\dfrac{1}{3}$; $V'(0)=0$, $V'\left(\dfrac{1}{3}\right)=100$, $V'\left(\dfrac{1}{2}\right)=75$. Tốc độ tăng thể tích lớn nhất ở giây thứ $20$, không phải giây thứ $30$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+	% ID: T12C1B2-C025-DS
+	% Mức: NB
+	Cho hàm số $y=f(x)$ là hàm số liên tục trên $\mathbb{R}$ và có bảng biến thiên như hình vẽ dưới đây.
+		\begin{center}
+			\includegraphics{images/T12C1B2-e6c1d51d63.png}
+		\end{center}
+	Xét tính đúng, sai của các khẳng định sau:
+		\choiceTF
+		{\True Cực đại của hàm số là $4$}
+		{\True Cực tiểu của hàm số là $3$}
+		{\True $\max\limits_{\mathbb{R}}{y}=4$}
+		{$\min\limits_{\mathbb{R}}{y}=3$}
+	\loigiai{
+		Từ bảng biến thiên ta thấy $\lim\limits_{x\to+\infty}f(x)=-\infty$ nên hàm số không có giá trị nhỏ nhất trên $\mathbb{R}.$}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 23 =====
+\begin{ex}
+	% ID: T12C1B2-P006-TLN
+	% Mức: NB
+	Cho hàm số $y=f(x)$ xác định, liên tục trên $[-2;3]$ và có bảng biến thiên như hình vẽ. Gọi $M,m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[-2;3]$. Tính $M+m$.
+	\begin{center}\includegraphics[width=8cm]{images/T12C1B2-pp-1c7d94a6.png}\end{center}
+	\shortans[oly]{1}
+	\loigiai{
+		Ta có $M=f(3)=3$ và $m=f(-2)=-2$. Vậy $M+m=1$.
+	}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+	% ID: T12C1B2-P072-TLN
+	% Mức: VD
+	Từ một miếng tôn dạng nửa hình tròn có bán kính $R=4\ \mathrm{dm}$, người ta muốn cắt ra một hình chữ nhật có một cạnh nằm trên đường kính. Hỏi diện tích lớn nhất của hình chữ nhật có thể cắt được là bao nhiêu đề-xi-mét vuông?
+	\shortans[oly]{16}
+	\loigiai{
+		Gọi $2x$ (dm) là cạnh nằm trên đường kính, $0<x<4$. Cạnh còn lại bằng $\sqrt{16-x^2}$ nên $S=2x\sqrt{16-x^2}\le x^2+(16-x^2)=16$.\\
+		Dấu bằng xảy ra khi $x=2\sqrt{2}$. Vậy diện tích lớn nhất là $16\ \mathrm{dm^2}$.
+	}
+\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+	% ID: T12C1B2-P068-TLN
+	% Mức: VD
+	Cho hình thang cân có độ dài đáy nhỏ và hai cạnh bên đều bằng $1$ mét. Diện tích lớn nhất của hình thang đó bằng bao nhiêu mét vuông (làm tròn kết quả đến hàng phần mười)?
+	\shortans[oly]{1{,}3}
+	\loigiai{
+		Gọi $x$ (m) là hình chiếu của cạnh bên trên đáy lớn, $0<x<1$. Đáy lớn bằng $1+2x$, chiều cao bằng $\sqrt{1-x^2}$ nên $S(x)=(1+x)\sqrt{1-x^2}$.\\
+		$S'(x)=\dfrac{1-x-2x^2}{\sqrt{1-x^2}}=0\Leftrightarrow x=\dfrac{1}{2}$. Vậy $\max S=S\left(\dfrac{1}{2}\right)=\dfrac{3\sqrt{3}}{4}\approx 1{,}3\ \mathrm{m^2}$.
+	}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+	% ID: T12C1B2-P064-TLN
+	% Mức: NB
+	Sau khi phát hiện ra dịch bệnh vi rút Zika, các chuyên gia y tế ước tính số người nhiễm bệnh kể từ khi xuất hiện bệnh nhân đầu tiên đến ngày thứ $t$ là $f(t)=15t^2-t^3$. Ta xem $f'(t)$ là tốc độ truyền bệnh (người/ngày) tại thời điểm $t$. Tốc độ truyền bệnh lớn nhất vào ngày thứ bao nhiêu?
+	\shortans[oly]{5}
+	\loigiai{
+		Ta có $f'(t)=30t-3t^2=-3(t-5)^2+75\le 75$, dấu bằng xảy ra khi $t=5$. Vậy tốc độ truyền bệnh lớn nhất vào ngày thứ $5$.
+	}
+\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+	% ID: T12C1B2-P074-TLN
+	% Mức: VDC
+	Bác nông dân có ba tấm lưới thép B40, mỗi tấm dài $\sqrt{\dfrac{700}{\sqrt{3}}}$ (m) và muốn rào một khu vườn có dạng hình thang cân $ABCD$ như trong hình vẽ. Khu vườn có $3$ mặt rào, mặt còn lại tiếp giáp với bờ sông nên không cần rào. Hỏi diện tích lớn nhất mà bác nông dân có thể rào được là bao nhiêu mét vuông?
+	\begin{center}\includegraphics[width=8cm]{images/T12C1B2-pp-e003cca9.png}\end{center}
+	\shortans[oly]{525}
+	\loigiai{
+		Đặt $a=AB=BC=AD$ và $x$ là độ dài hình chiếu của $AD$ trên $CD$, $0<x<a$. Diện tích hình thang là $S(x)=(a+x)\sqrt{a^2-x^2}$.\\
+		$S'(x)=\dfrac{a^2-ax-2x^2}{\sqrt{a^2-x^2}}=0\Leftrightarrow x=\dfrac{a}{2}$.\\
+		Vậy $\max S=\dfrac{3\sqrt{3}}{4}a^2=\dfrac{3\sqrt{3}}{4}\cdot\dfrac{700}{\sqrt{3}}=525\ \mathrm{m^2}$.
+	}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+	% ID: T12C1B2-P066-TLN
+	% Mức: TH
+	Một người bán gạo muốn đóng một thùng tôn đựng gạo có thể tích không đổi bằng $8\ \mathrm{m^3}$, thùng tôn hình hộp chữ nhật có đáy là hình vuông, không nắp. Giá tôn làm đáy thùng là $100\,000$ đồng/$\mathrm{m^2}$, giá tôn làm thành xung quanh thùng là $50\,000$ đồng/$\mathrm{m^2}$. Hỏi cần đóng thùng với cạnh đáy bằng bao nhiêu mét để chi phí mua nguyên liệu là nhỏ nhất?
+	\shortans[oly]{2}
+	\loigiai{
+		Gọi $x$ (m) là cạnh đáy, chiều cao là $\dfrac{8}{x^2}$. Chi phí (nghìn đồng) là $f(x)=100x^2+50\cdot 4x\cdot\dfrac{8}{x^2}=100x^2+\dfrac{1\,600}{x}$.\\
+		$f'(x)=200x-\dfrac{1\,600}{x^2}=0\Leftrightarrow x^3=8\Leftrightarrow x=2$. Vậy cạnh đáy bằng $2\ \mathrm{m}$.
+	}
+\end{ex}

@@ -1,0 +1,533 @@
+% Môn: Toán
+% Lớp: 11
+% Chương: Chương VII. Quan hệ vuông góc trong không gian
+% Bài: Bài 25. Hai mặt phẳng vuông góc
+% Số câu: 24
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T11C7B25-D2-16-TN
+	% Mức: TH
+	Cho tứ diện $ABCD$ có hai mặt phẳng $(ABC)$ và $(ABD)$ cùng vuông góc với $(DBC)$. Gọi $BE$ và $DF$ là hai đường cao của $\Delta BCD$, $DK$ là đường cao của $\Delta ACD$.
+
+	Khẳng định nào sau đây \textbf{sai}?
+	\choice
+	{$(ABE)\perp(ADC)$}
+	{\True $(ABD)\perp(ADC)$}
+	{$(ABC)\perp(DFK)$}
+	{$(DFK)\perp(ADC)$}
+	\loigiai{
+		Vì hai mặt phẳng $(ABC)$ và $(ABD)$ cùng vuông góc với $(DBC)$ nên $AB\perp(DBC)$.
+
+		Ta có:
+
+		+) $\heva{&CD\perp BE\\&CD\perp AB}\Rightarrow CD\perp(ABE)\Rightarrow(ABE)\perp(ADC)$ nên $A$ đúng.
+
+		+) $\heva{&DF\perp BC\\&DF\perp AB}\Rightarrow DF\perp(ABC)\Rightarrow(ABC)\perp(DFK)$ nên $C$ đúng.
+
+		+) $\heva{&AC\perp DK\\&AC\perp DF}\Rightarrow AC\perp(DFK)\Rightarrow(DFK)\perp(ADC)$ nên $D$ đúng.
+		\begin{center}\includegraphics[width=0.43\textwidth]{images/t11-r3-image63.png}\end{center}
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T11C7B25-D2-20-TN
+	% Mức: VD
+	Một khối lập phương lớn tạo bởi 27 khối lập phương đơn vị. Một mặt phẳng vuông góc với đường chéo của khối lập phương lớn tại trung điểm của nó. Mặt phẳng này cắt ngang (không đi qua đỉnh) bao nhiêu khối lập phương đơn vị?
+	\choice
+	{16}
+	{17}
+	{18}
+	{\True 19}
+	\loigiai{
+		Gọi $ABCD.A'B'C'D'$ là khối lập phương lớn tạo bởi 27 khối lập phương đơn vị và $O$ là tâm hình lập phương đó, khối lập phương $ABCD.A'B'C'D'$ có cạnh bằng 3. Ta xét mặt phẳng $(P)$ đi qua $O$ và vuông góc với $AC'$, cắt $AC$ tại $M$, cắt $A'C'$ tại $M'$.
+
+		Ta có: $\dfrac{AM}{AC'}=\dfrac{AO}{AC}=\dfrac{\dfrac{3\sqrt{3}}{2}}{3\sqrt{2}}$
+
+		$\Rightarrow AM=\dfrac{\sqrt{3}}{2\sqrt{2}}AC'=\dfrac{\sqrt{3}}{2\sqrt{2}}\cdot3\sqrt{3}=\dfrac{9\sqrt{2}}{4}\Rightarrow CM=\dfrac{3\sqrt{2}}{4}$.
+
+		Gọi $A_{1}B_{1}C_{1}D_{1}$ là mặt phẳng chia lớp 9 khối lập phương mặt trên với 9 khối lập phương ở mặt thứ hai, gọi $M_{1}=A_{1}C_{1}\cap MM'$.
+		\begin{center}\includegraphics[width=0.45\textwidth]{images/t11-r3-image67.png}\end{center}
+		Ta có $A_{1}M_{1}=\dfrac{7}{3}CM=\dfrac{7}{3}\cdot\dfrac{3\sqrt{2}}{4}=\dfrac{7\sqrt{2}}{4}\Rightarrow C_{1}M_{1}=A_{1}C_{1}-A_{1}M_{1}=\dfrac{5\sqrt{2}}{4}$.
+
+		Gọi $A_{2}B_{2}C_{2}D_{2}$ là mặt phẳng chia lớp 9 khối lập phương mặt thứ 2 với 9 khối lập phương ở mặt thứ ba, gọi $M_{2}=A_{2}C_{2}\cap MM'$.
+
+		Ta có $A_{2}M_{2}=\dfrac{5}{3}CM=\dfrac{5}{3}\cdot\dfrac{3\sqrt{2}}{4}=\dfrac{5\sqrt{2}}{4}\Rightarrow C_{2}M_{2}=A_{2}C_{2}-A_{2}M_{2}=\dfrac{7\sqrt{2}}{4}$.
+
+		Giao tuyến của mặt phẳng $(P)$ với mặt phẳng $(ABCD)$ cắt các cạnh của 3 hình vuông, giao tuyến của mặt phẳng $(P)$ với mặt phẳng $\left(A_{1}B_{1}C_{1}D_{1}\right)$ cắt các cạnh của 5 hình vuông (hình vẽ bên dưới), trong các hình vuông này có 2 cặp hình vuông cùng chung một hình lập phương đơn vị nên mặt phẳng $(P)$ cắt ngang 6 khối lập phương mặt trên.
+		\begin{center}\includegraphics[width=0.67\textwidth]{images/t11-r3-image68.png}\end{center}
+		Tương tự mặt phẳng $(P)$ cắt ngang 6 khối lập phương mặt dưới cùng.
+
+		Giao tuyến của mặt phẳng $(P)$ với mặt phẳng $\left(A_{1}B_{1}C_{1}D_{1}\right)$ cắt các cạnh của 5 hình vuông, giao tuyến của mặt phẳng $(P)$ với mặt phẳng $\left(A_{2}B_{2}C_{2}D_{2}\right)$ cắt các cạnh của 5 hình vuông (hình vẽ), trong đó có 3 cặp hình vuông cùng chung với một hình lập phương đơn vị, nên suy ra mặt phẳng $(P)$ cắt ngang 7 khối lập phương mặt thứ hai.
+		\begin{center}\includegraphics[width=0.59\textwidth]{images/t11-r3-image69.png}\end{center}
+		Vậy mặt phẳng $(P)$ cắt ngang (không đi qua đỉnh) $6+6+7=19$ khối lập phương đơn vị.
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T11C7B25-D3-13-TN
+	% Mức: VD
+	Cho hình chóp tam giác $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B$ với $SA$ vuông góc với đáy và $AB=a, BC=a\sqrt{2},SA=2a$. Gọi $(P)$ là mặt phẳng đi qua $A$ và vuông góc với $SB$. Diện tích của thiết diện khi cắt hình chóp bởi $(P)$ là
+	\choice
+	{$\dfrac{8a^{2}\sqrt{10}}{25}$}
+	{\True $\dfrac{4a^{2}\sqrt{10}}{25}$}
+	{$\dfrac{4a^{2}\sqrt{3}}{15}$}
+	{$\dfrac{4a^{2}\sqrt{6}}{15}$}
+	\loigiai{
+		Trong $(SAB)$, dựng $AM\perp SB\Rightarrow M\in(P)$.
+
+		Lại có: $BC\perp AB,BC\perp SA\Rightarrow BC\perp SB$.
+
+		Suy ra $BC$ song song với $(P)$.
+
+		Trong $(SBC)$, dựng $MN$ song song với $BC$ $(N\in SC)$, khi đó $N\in(P)$.
+
+		$AM\perp(SBC)$ nên thiết diện của hình chóp khi cắt bởi $(P)$ là tam giác $AMN$ vuông tại $M$.
+
+		Ta có: $AM=\dfrac{2a\sqrt{5}}{5};SM=\dfrac{4a\sqrt{5}}{5};SB=a\sqrt{5}$.
+
+		Mà $\dfrac{MN}{BC}=\dfrac{SM}{SB}\Rightarrow MN=\dfrac{4a\sqrt{2}}{5}$.
+
+		$S_{\Delta AMN}=\dfrac{1}{2}\cdot AM\cdot MN=\dfrac{1}{2}\cdot\dfrac{4a\sqrt{2}}{5}\cdot\dfrac{2a\sqrt{5}}{5}=\dfrac{4a^{2}\sqrt{10}}{25}$ (đơn vị diện tích)
+		\begin{center}\includegraphics[width=0.37\textwidth]{images/t11-r3-image76.png}\end{center}
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T11C7B25-D1-02-TN
+	% Mức: NB
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông và $SA\perp(ABCD)$. Gọi $O$ là tâm hình vuông $ABCD$. Khẳng định nào sau đây sai?
+	\choice
+	{Góc giữa hai mặt phẳng $(SBC)$ và $(ABCD)$ là góc $\widehat{ABS}$}
+	{Góc giữa hai mặt phẳng $(SBD)$ và $(ABCD)$ là góc $\widehat{SOA}$}
+	{\True Góc giữa hai mặt phẳng $(SAD)$ và $(ABCD)$ là góc $\widehat{SDA}$}
+	{$(SAC)\perp(SBD)$}
+	\loigiai{
+		Ta có $\heva{&(SAD)\cap(ABCD)=AD\\&AB\perp AD,AB\subset(ABCD)\\&SA\perp AD,SA\subset(SAD)}$
+		\begin{center}\includegraphics[width=0.33\textwidth]{images/t11-r2-image30.png}\end{center}
+		$\Rightarrow\widehat{((SAD),(ABCD))}=\widehat{(SA,AB)}=\widehat{SAB}$.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T11C7B25-D1-09-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có đáy là tam giác vuông tại $B,SA\perp(ABC),SA=\sqrt{3}\ \mathrm{cm}, AB=1\ \mathrm{cm}$. Mặt bên $(SBC)$ hợp với mặt đáy góc bằng
+	\choice
+	{$90^\circ$}
+	{\True $60^\circ$}
+	{$45^\circ$}
+	{$30^\circ$}
+	\loigiai{
+		$SA\perp(ABC)$ nên $SA\perp BC$, mà $AB\perp BC$. Suy ra $BC\perp(SAB)\Rightarrow SB\perp BC$.
+
+		$(SBC)\cap(ABC)=BC$, $AB\perp BC$, $SB\perp BC$ nên góc giữa hai mặt phẳng là $\widehat{SBA}$.
+
+		$\tan\widehat{SBA}=\dfrac{SA}{AB}=\sqrt3\Rightarrow\widehat{SBA}=60^\circ$.
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T11C7B25-D3-24-TN
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, cạnh $AD=\dfrac{3a}{2}$, tam giác $SAB$ là tam giác đều nằm trong mặt phẳng vuông góc với đáy. Biết góc tạo bởi mặt bên $(SCD)$ với mặt đáy bằng $30^\circ$, gọi $M$, $N$ lần lượt là trung điểm của $BC$ và $AD$, mặt phẳng $(P)$ chứa $MN$ và vuông góc $(SAD)$. Diện tích thiết diện tạo bởi mặt phẳng $(P)$ với hình chóp bằng
+	\choice
+	{$\dfrac{\sqrt{3}a^{2}}{16}$}
+	{\True $\dfrac{3\sqrt{3}a^{2}}{16}$}
+	{$\dfrac{3\sqrt{3}a^{2}}{8}$}
+	{$\dfrac{2\sqrt{3}a^{2}}{16}$}
+	\loigiai{
+		Do $(SAB)\perp(ABCD)$, kẻ $SH\perp AB\Rightarrow SH\perp(ABCD)$.
+
+		Gọi $O$ là tâm hình bình hành $ABCD$, kéo dài $OH$ cắt $CD$ tại $P$.
+
+		Có $HP\perp CD\Rightarrow[\widehat{(SCD);(ABCD)}]=\widehat{SPH}=30^\circ$.
+
+		Xét tam giác vuông $SHP$ có:
+
+		$\tan30^\circ=\dfrac{SH}{HP}\Rightarrow SH=HP\cdot\tan30^\circ=\dfrac{3a}{2}\cdot\dfrac{\sqrt{3}}{3}=\dfrac{a\sqrt{3}}{2}$.
+
+		Do tam giác $SAB$ đều nên $AB=a$.
+
+		Trong mặt phẳng $(SDC)$ qua I kẻ đường thẳng song song với $CD$, cắt $SD$ và $SC$ tại $P$ và $Q$, dễ thấy $IO$ là đường trung bình của $\Delta SHP$ nên $IO\parallel SH\Rightarrow IO\perp(ABCD)$.
+
+		Vậy mặt phẳng $(MNPQ)$ chính là thiết diện cần tìm.
+
+		Dễ thấy $MNPQ$ là hình thang có đường cao là $IO$.
+
+		Có $IO=\dfrac{SH}{2}=\dfrac{a\sqrt{3}}{4},MN=AB=a, QP=\dfrac{CD}{2}=\dfrac{a}{2}$.
+
+		Vậy $S_{MNPQ}=\dfrac{(MN+PQ)\cdot IO}{2}=\dfrac{1}{2}(a+\dfrac{a}{2})\cdot\dfrac{a\sqrt{3}}{4}=\dfrac{3\sqrt{3}a^{2}}{16}$.
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T11C7B25-D1-14-TN
+	% Mức: TH
+	Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Các điểm $M$, $N$, $P$ lần lượt thuộc các đường thẳng $AA'$, $BB'$, $CC'$ thỏa mãn diện tích của tam giác $MNP$ bằng $a^{2}$. Góc giữa hai mặt phẳng $(MNP)$ và $(ABCD)$ là
+	\choice
+	{\True $60^\circ$}
+	{$30^\circ$}
+	{$45^\circ$}
+	{$120^\circ$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.34\textwidth]{images/t11-r2-image43.png}\end{center}
+		Gọi $\alpha$ là số đo góc của hai mặt phẳng $(MNP)$ và $(ABCD)$.
+
+		Ta có hình chiếu vuông góc của tam giác $MNP$ lên $(ABCD)$ là $\Delta ABC$.
+
+		Áp dụng công thức hình chiếu về diện tích ta có
+
+		$S'_{\Delta ABC}=S_{\Delta MNP}\cdot\cos\alpha\Leftrightarrow\dfrac{1}{2}AB\cdot BC=a^{2}\cdot\cos\alpha\Rightarrow\cos\alpha=\dfrac{1}{2}\Rightarrow\alpha=60^\circ$.
+
+		Vậy góc của hai mặt phẳng $(MNP)$ và $(ABCD)$ bằng $60^\circ$.
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T11C7B25-D3-29-TN
+	% Mức: VD
+	Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của các cạnh $BC$, $CD$ và $AA'$. Diện tích thiết diện của hình lập phương cắt bởi mặt phẳng $(MNP)$ bằng
+	\choice
+	{\True $\dfrac{7a^{2}\sqrt{11}}{24}$}
+	{$\dfrac{7a^{2}\sqrt{11}}{12}$}
+	{$\dfrac{5a^{2}\sqrt{11}}{12}$}
+	{$\dfrac{5a^{2}\sqrt{11}}{24}$}
+	\loigiai{
+		Trong mặt phẳng $(ABCD)$, gọi $E=MN\cap AB$ và $F=MN\cap AD$.
+
+		Trong mặt phẳng $(ABB'A')$, gọi $H=PE\cap BB'$.
+
+		Trong mặt phẳng $(ADD'A')$, gọi $K=PF\cap DD'$.
+
+		Suy ra, thiết diện của hình lập phương $ABCD.A'B'C'D'$ cắt bởi $(MNP)$ là ngũ giác $PHMNK$.
+
+		Mặt khác, ngũ giác $ABMND$ là hình chiếu vuông góc của ngũ giác $PHMNK$ lên mặt phẳng $(ABCD)$ nên diện tích ngũ giác $PHMNK$ được tính bởi công thức $S_{ABMND}=S_{PHMNK}\cdot\cos\alpha$.
+
+		Suy ra $S_{PHMNK}=\dfrac{S_{ABMND}}{\cos\alpha}$ với $\alpha$ là góc tạo bởi $(MNP)$ và $(ABCD)$.
+		\begin{center}\includegraphics[width=0.42\textwidth]{images/t11-r3-image93.png}\end{center}
+		Ta có $S_{ABMND}=S_{ABCD}-S_{\Delta CMN}=a^{2}-\dfrac{1}{8}a^{2}=\dfrac{7}{8}a^{2}$.
+
+		Ta có $\heva{&(MNP)\cap(ABCD)=MN\\&MN\perp(ACC'A')\\&(ACC'A')\cap(ABCD)=AI\\&(ACC'A')\cap(MNP)=PI}\Rightarrow(\widehat{(MNP),(ABCD)})=(\widehat{AI,PI})=\widehat{AIP}=\alpha$ trong đó $I=MN\cap AC$.
+
+		Ta có $AI=\dfrac{3}{4}AC=\dfrac{3\sqrt{2}}{4}a;PI=\sqrt{AP^{2}+AI^{2}}=\sqrt{\left(\dfrac{a}{2}\right)^{2}+\left(\dfrac{3\sqrt{2}a}{4}\right)^{2}}=\dfrac{\sqrt{22}}{4}a$.
+
+		Suy ra $\cos\alpha=\dfrac{AI}{PI}=\dfrac{3\sqrt{11}}{11}$. Vậy $S_{PHMNK}=\dfrac{S_{ABMND}}{\cos\alpha}=\dfrac{7\sqrt{11}}{24}a^{2}$.
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T11C7B25-D4-02-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$ có $SA\perp(ABC)$ và đáy $ABC$ vuông ở $A$. Mệnh đề nào sau đây \textbf{sai}?
+	\choice
+	{$(SAB)\perp(ABC)$}
+	{$(SAB)\perp(SAC)$}
+	{Vẽ $AH\perp BC$, $H\in BC\Rightarrow$ góc $\widehat{AHS}$ là góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$}
+	{\True Góc giữa hai mặt phẳng $(SBC)$ và $(SAC)$ là góc $\widehat{SCB}$}
+	\loigiai{
+		$SA\perp(ABC)$ nên $(SAB)\perp(ABC)$; $\widehat{BAC}=90^\circ$ là góc giữa $(SAB)$ và $(SAC)$ nên $(SAB)\perp(SAC)$.
+
+		$BC\perp AH$, $BC\perp SA$ nên $BC\perp SH$, góc giữa $(SBC)$ và $(ABC)$ là $\widehat{AHS}$.
+
+		$CB$ không vuông góc với giao tuyến $SC$ nên $\widehat{SCB}$ không phải là góc giữa $(SBC)$ và $(SAC)$.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T11C7B25-D1-12-TN
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông có độ dài đường chéo bằng $a\sqrt{2}$ và $SA$ vuông góc với mặt phẳng $(ABCD)$. Gọi $\alpha$ là góc giữa hai mặt phẳng $(SBD)$ và $(ABCD)$. Nếu $\tan\alpha=\sqrt{2}$ thì góc giữa $(SAC)$ và $(SBC)$ bằng
+	\choice
+	{$30^\circ$}
+	{$90^\circ$}
+	{\True $60^\circ$}
+	{$45^\circ$}
+	\loigiai{
+		\begin{center}\includegraphics[width=0.37\textwidth]{images/t11-r2-image41.png}\end{center}
+		Gọi $O$ là tâm đáy và $K$ là hình chiếu vuông góc của $O$ trên $SC$.
+
+		Do $\heva{&BD\perp AC\\&BD\perp SA}$ nên $BD\perp(SAC)\Rightarrow BD\perp SO$.
+
+		Suy ra góc giữa hai mặt phẳng $(SBD)$ và $(ABCD)$ là góc $\widehat{SOA}=\alpha$.
+
+		Ta có $\tan\alpha=\dfrac{SA}{OA}=\sqrt{2}\Rightarrow SA=OA\cdot\sqrt{2}=a$.
+
+		Do $\heva{&SC\perp BD\\&SC\perp OK}$ nên $SC\perp BK$.
+
+		Suy ra góc giữa hai mặt phẳng $(SAC)$ và $(SBC)$ là $\widehat{BKO}$.
+
+		Ta có $\tan\widehat{BKO}=\dfrac{BO}{OK}=\dfrac{BO}{\dfrac{1}{2}d(A,SC)}=\dfrac{2BO}{\dfrac{SA.AC}{\sqrt{SA^{2}+AC^{2}}}}=\dfrac{2\cdot\dfrac{\sqrt{2}}{2}\cdot\sqrt{1^{2}+\sqrt{2}^{2}}}{1\cdot\sqrt{2}}=\sqrt{3}$.
+
+		Suy ra $\widehat{BKO}=60^\circ$.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T11C7B25-D3-17-TN
+	% Mức: TH
+	Cho tứ diện đều $ABCD$ cạnh $a=12$, gọi $(P)$ là mặt phẳng qua $B$ và vuông góc với $AD$. Thiết diện của $(P)$ và hình chóp có diện tích bằng
+	\choice
+	{40}
+	{\True $36\sqrt{2}$}
+	{$36\sqrt{3}$}
+	{36}
+	\loigiai{
+		Gọi $E$ là trung điểm của $AD$. Do $ABCD$ là tứ diện đều nên các mặt bên là tam giác đều.
+
+		Do đó $BE\perp AD,CE\perp AD\Rightarrow(BEC)\perp AD\Rightarrow(P)\equiv(BEC)$.
+
+		Gọi $F$ là trung điểm của $BC$.
+
+		Ta có: $BE=CE=\dfrac{12\sqrt{3}}{2}=6\sqrt{3};EF=\sqrt{BE^{2}-BF^{2}}=6\sqrt{2}$.
+
+		Diện tích thiết diện là: $S=\dfrac{1}{2}EF\cdot BC=36\sqrt{2}$ (đơn vị diện tích).
+		\begin{center}\includegraphics[width=0.33\textwidth]{images/t11-r3-image80.png}\end{center}
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T11C7B25-D1-05-TN
+	% Mức: TH
+	Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh bằng $a$, $SA$ vuông góc với mặt phẳng $(ABCD)$ và $SA=a$, góc giữa hai mặt phẳng $(SAD)$ và $(SBC)$ bằng
+	\choice
+	{$30^\circ$}
+	{$90^\circ$}
+	{$0^\circ$}
+	{\True $45^\circ$}
+	\loigiai{
+		Ta có $\heva{&AB\perp AD\\&AB\perp SA}\Rightarrow AB\perp(SAD)$.
+		\begin{center}\includegraphics[width=0.33\textwidth]{images/t11-r2-image33.png}\end{center}
+		Gọi $E$ là hình chiếu của $A$ lên $SB$, dễ thấy $AE\perp(SBC)$.
+
+		Vậy góc giữa $(SAD)$ và $(SBC)$ là góc giữa $AB$ và $AE$.
+
+		Ta có $\Delta SAB$ vuông cân tại $A$ nên $\widehat{SBA}=45^\circ$.
+
+		Suy ra $\widehat{BAE}=45^\circ$ là góc giữa $AB$ và $AE$.
+
+		Vậy góc giữa hai mặt phẳng $(SAD)$ và $(SBC)$ bằng $45^\circ$.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 13 =====
+\begin{ex}
+% Mức: VD
+Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $6$, chiều cao $SO=4$. Gọi $M$ là trung điểm của $BC$.
+\choiceTF
+{\True $SM=5$.}
+{\True $(SAC)\perp(ABCD)$.}
+{\True Côsin của góc giữa mặt bên $(SBC)$ và mặt đáy bằng $0{,}6$.}
+{Cạnh bên của hình chóp bằng $6$.}
+\loigiai{
+\begin{itemchoice}
+\item $OM=3$ và $SO\perp OM$ nên $SM=\sqrt{4^2+3^2}=5$.
+\item $(SAC)$ chứa $SO$ và $SO\perp(ABCD)$.
+\item Góc cần tìm là $\widehat{SMO}$, $\cos\widehat{SMO}=\dfrac35=0{,}6$.
+\item $OB=3\sqrt2$ nên $SB=\sqrt{16+18}=\sqrt{34}$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+% Mức: VD
+Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA\perp(ABCD)$ và $SA=a\sqrt3$.
+\choiceTF
+{\True Góc giữa $(SBC)$ và $(ABCD)$ là góc $\widehat{SBA}$.}
+{\True Góc giữa $(SBC)$ và $(ABCD)$ bằng $60^\circ$.}
+{\True Số đo của góc nhị diện $[B,SA,D]$ bằng $90^\circ$.}
+{Góc giữa $(SBD)$ và $(ABCD)$ bằng $60^\circ$.}
+\loigiai{
+\begin{itemchoice}
+\item Giao tuyến là $BC$, $SB\perp BC$ và $AB\perp BC$.
+\item $\tan\widehat{SBA}=\dfrac{SA}{AB}=\sqrt3$.
+\item $AB\perp SA$, $AD\perp SA$ nên góc phẳng nhị diện là $\widehat{BAD}=90^\circ$.
+\item Góc cần tìm là $\widehat{SOA}$ với $O$ là tâm của đáy. $\tan\widehat{SOA}=a\sqrt3:\dfrac{a\sqrt2}2=\sqrt6$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+% Mức: NB
+Cho ba mặt phẳng phân biệt $(P)$, $(Q)$, $(R)$. Xét các phát biểu sau.
+\choiceTF
+{\True Nếu $(P)$ chứa một đường thẳng vuông góc với $(Q)$ thì $(P)\perp(Q)$.}
+{Nếu $(P)$ và $(Q)$ cùng vuông góc với $(R)$ thì $(P)\parallel(Q)$.}
+{\True Nếu $(P)$ và $(Q)$ cắt nhau và cùng vuông góc với $(R)$ thì giao tuyến của chúng vuông góc với $(R)$.}
+{Nếu $(P)\perp(Q)$ thì mọi đường thẳng nằm trong $(P)$ đều vuông góc với $(Q)$.}
+\loigiai{
+\begin{itemchoice}
+\item Đây là điều kiện để hai mặt phẳng vuông góc.
+\item $(P)$ và $(Q)$ còn có thể cắt nhau, chẳng hạn hai bức tường kề nhau cùng vuông góc với sàn nhà.
+\item Đây là tính chất của hai mặt phẳng vuông góc.
+\item Chỉ những đường thẳng nằm trong $(P)$ và vuông góc với giao tuyến mới vuông góc với $(Q)$.
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+% Mức: TH
+Cho hình chóp $S.ABCD$ có đáy là hình vuông và $SA\perp(ABCD)$.
+\choiceTF
+{\True $(SAB)\perp(ABCD)$.}
+{\True $(SBC)\perp(SAB)$.}
+{\True $(SBD)\perp(SAC)$.}
+{$(SBC)\perp(SCD)$.}
+\loigiai{
+\begin{itemchoice}
+\item $(SAB)$ chứa $SA$ và $SA\perp(ABCD)$.
+\item $BC\perp(SAB)$ và $BC\subset(SBC)$.
+\item $BD\perp(SAC)$ và $BD\subset(SBD)$.
+\item Kẻ $BK\perp SC$ thì $DK\perp SC$ (hai tam giác $SBC$, $SDC$ bằng nhau). $BK=DK\lt BC$ nên $BK^2+DK^2\lt BD^2$, góc $\widehat{BKD}$ khác $90^\circ$.
+\end{itemchoice}
+}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 17 =====
+\begin{ex}
+% Mức: NB
+Hình lập phương $ABCD.A'B'C'D'$ có bao nhiêu mặt vuông góc với mặt $(ABCD)$?
+\shortans{4}
+\loigiai{
+Bốn mặt bên $(ABB'A')$, $(BCC'B')$, $(CDD'C')$, $(DAA'D')$ vuông góc với $(ABCD)$.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+% Mức: NB
+Hình hộp chữ nhật có ba kích thước $2$; $3$; $6$. Tính độ dài đường chéo của hình hộp.
+\shortans{7}
+\loigiai{
+$\sqrt{2^2+3^2+6^2}=\sqrt{49}=7$.
+}
+\end{ex}
+
+% ===== Câu 19 =====
+\begin{ex}
+% Mức: VD
+Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $2$, $SA\perp(ABC)$ và $SA=3$. Tính số đo (độ) của góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$.
+\shortans{60}
+\loigiai{
+Gọi $M$ là trung điểm của $BC$. $AM\perp BC$ và $SM\perp BC$ nên góc cần tìm là $\widehat{SMA}$. $AM=\sqrt3$, $\tan\widehat{SMA}=\dfrac3{\sqrt3}=\sqrt3$ nên góc bằng $60^\circ$.
+}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+% Mức: VD
+Một ngôi nhà có hai mái phẳng gặp nhau ở nóc theo một đường thẳng nằm ngang. Mỗi mái đều tạo với mặt phẳng nằm ngang góc $35^\circ$. Tính số đo (độ) của góc nhị diện tạo bởi hai mái nhà (phần chứa bên trong ngôi nhà).
+\shortans{110}
+\loigiai{
+Cắt hai mái bằng mặt phẳng vuông góc với nóc nhà được tam giác cân có hai góc ở đáy bằng $35^\circ$. Góc ở đỉnh bằng $180^\circ-2\cdot35^\circ=110^\circ$.
+}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+% Mức: TH
+Cho hình lập phương $ABCD.A'B'C'D'$. Tính số đo (độ) của góc giữa hai mặt phẳng $(ABC'D')$ và $(ABCD)$.
+\shortans{45}
+\loigiai{
+Giao tuyến là $AB$, $BC'\perp AB$ và $BC\perp AB$. Góc cần tìm là $\widehat{C'BC}=45^\circ$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+% Mức: TH
+Cho hình lăng trụ đứng có đáy là tam giác vuông với hai cạnh góc vuông $3$ và $4$, cạnh bên bằng $10$. Tính tổng diện tích các mặt bên.
+\shortans{120}
+\loigiai{
+Cạnh huyền của đáy bằng $5$. Các mặt bên là hình chữ nhật nên tổng diện tích là $(3+4+5)\cdot10=120$.
+}
+\end{ex}
+
+\subsection{Phần IV. Tự luận}
+
+% ===== Câu 23 =====
+\begin{bt}
+	% ID: T11C7B25-D4-04-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ đáy là hình vuông cạnh $a$, mặt bên $(SAB)$, $(SAD)$ vuông góc với đáy, các mặt bên $(SBC)$, $(SCD)$ cùng tạo với đáy góc $60^\circ$
+
+	a) Chứng minh rằng $\widehat{SBA}=\widehat{SDA}=60^\circ$
+
+	b) Chứng minh rằng $(SAC)\perp(SBD)$
+
+	c) Gọi $M$, $N$ là trung điểm $BC$, $CD$. Xác định thiết diện của hình chóp đi qua $M$, $N$ và song song với $SC$. Tính diện tích thiết diện.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.45\textwidth]{images/t11-uo3-image1.png}\end{center}
+		Hai mặt phẳng $(SAB)$, $(SAD)$ cùng vuông góc với đáy nên giao tuyến $SA\perp(ABCD)$.
+
+		$BC\perp SA$, $BC\perp AB$ nên $BC\perp(SAB)\Rightarrow BC\perp SB$. Tương tự $CD\perp(SAD)\Rightarrow CD\perp SD$.
+
+		a) $(SBC)\cap(ABCD)=BC$, $SB\perp BC$, $AB\perp BC$ nên góc giữa $(SBC)$ và đáy là $\widehat{SBA}=60^\circ$.
+
+		Tương tự góc giữa $(SCD)$ và đáy là $\widehat{SDA}=60^\circ$.
+
+		b) $BD\perp SA$ và $BD\perp AC$ nên $BD\perp(SAC)$. Mà $BD\subset(SBD)$ nên $(SAC)\perp(SBD)$.
+
+		c) Gọi $(P)$ là mặt phẳng cần dựng, $I=MN\cap AC$. Qua $I$ kẻ đường thẳng song song với $SC$, cắt $SA$ tại $Q$. Gọi $O$ là tâm đáy, $K=SO\cap QI$.
+
+		Qua $K$ kẻ đường thẳng song song với $BD$, cắt $SB$, $SD$ tại $R$, $P$. Thiết diện là ngũ giác $MNPQR$.
+
+		$RM\parallel SC$, $NP\parallel SC$ và $MN\parallel BD$, $BD\perp SC$ nên $MNPR$ là hình chữ nhật.
+
+		$SA=AB\tan60^\circ=a\sqrt3$, $AC=a\sqrt2$, $SC=a\sqrt5$.
+
+		$S_{MNPR}=MN\cdot NP=\dfrac{BD}{2}\cdot\dfrac{SC}{2}=\dfrac{a\sqrt2}{2}\cdot\dfrac{a\sqrt5}{2}=\dfrac{a^2\sqrt{10}}{4}$.
+
+		$\dfrac{AI}{AC}=\dfrac34$ nên $QI=\dfrac34SC=\dfrac{3a\sqrt5}{4}$; $KI=\dfrac{SC}{2}=\dfrac{a\sqrt5}{2}$; $QK=QI-KI=\dfrac{a\sqrt5}{4}$.
+
+		$QK\perp PR$ nên $S_{PQR}=\dfrac12PR\cdot QK=\dfrac12\cdot\dfrac{a\sqrt2}{2}\cdot\dfrac{a\sqrt5}{4}=\dfrac{a^2\sqrt{10}}{16}$.
+
+		Vậy $S_{MNPQR}=\dfrac{a^2\sqrt{10}}{4}+\dfrac{a^2\sqrt{10}}{16}=\dfrac{5a^2\sqrt{10}}{16}$.
+	}
+\end{bt}
+
+% ===== Câu 24 =====
+\begin{bt}
+	% ID: T11C7B25-D3-02-TL
+	% Mức: VD
+	Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, cạnh bên $SA$ vuông góc với mặt phẳng đáy và $SA=2a$. Mặt phẳng $(P)$ qua $A$ và vuông góc với $SC$. Tính diện tích của thiết diện cắt bởi $(P)$ và hình chóp $S.ABCD$.
+	\loigiai{
+		\begin{center}\includegraphics[width=0.46\textwidth]{images/t11-r3-image36.png}\end{center}
+		Gọi $M$, $N$, $P$ lần lượt là giao điểm của $(P)$ với các đường thẳng $SB$, $SC$, $SD$.
+
+		Ta có $SA\perp(ABCD)\Rightarrow SA\perp BC$. Mà $BC\perp AB$.
+
+		$BC\perp(SAB)\Rightarrow BC\perp AM$.
+
+		Mặt khác $SC\perp(P)\Rightarrow SC\perp AM$ nên $AM\perp(SBC)\Rightarrow AM\perp SB$.
+
+		Tương tự $AN\perp SC,AP\perp SD,MP\parallel BD\Rightarrow MP\perp AN$.
+
+		Ta có $\dfrac{SM}{SB}=\dfrac{SP}{SD}=\dfrac{MP}{BD}=\dfrac{4}{5}\Rightarrow MP=\dfrac{4a\sqrt{2}}{5}$.
+
+		$\Delta SAN$ vuông tại $A$ nên $AN=\dfrac{AS.AC}{\sqrt{AS^{2}+AC^{2}}}=\dfrac{2a\sqrt{3}}{3}$.
+
+		Suy ra $S_{AMNP}=\dfrac{AN.MP}{2}=\dfrac{4a^{2}\sqrt{6}}{15}$.
+	}
+\end{bt}
