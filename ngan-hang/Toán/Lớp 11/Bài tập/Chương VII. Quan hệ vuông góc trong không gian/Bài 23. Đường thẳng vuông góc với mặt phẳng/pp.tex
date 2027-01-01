@@ -60,7 +60,18 @@ Khi $SA$ vuông góc với đáy, $SA$ vuông góc với mọi đường thẳng
 Cho hình chóp $S.ABC$ có $SA\perp(ABC)$, $AB=AC$, $M$ là trung điểm của $BC$. Chứng minh $BC\perp SM$.
 \loigiai{
 
-$BC\perp AM$, $BC\perp SA$ nên $BC\perp(SAM)$, suy ra $BC\perp SM$.
+\begin{itemize}
+    \item Tam giác $ABC$ cân tại $A$ ($AB=AC$) có $M$ là trung điểm của $BC$ nên đường trung tuyến $AM$ đồng thời là đường cao, suy ra $BC \perp AM$.
+    \item Theo giả thiết, ta có $SA \perp (ABC)$ mà $BC \subset (ABC)$ nên $SA \perp BC$.
+    \item Ta có:
+    \[
+    \begin{cases}
+    BC \perp AM \\
+    BC \perp SA
+    \end{cases} \implies BC \perp (SAM).
+    \]
+    \item Vì $SM \subset (SAM)$ nên $BC \perp SM$ (điều phải chứng minh).
+\end{itemize}
 \begin{center}
 \begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
 % 3D: {"diem":{"A":[2,4,0],"B":[0,1,0],"C":[4,1,0],"S":[2,4,4],"M":{"tren":["B","C"],"t":0.5}},"mat":[["S","A","B"],["S","B","C"],["S","C","A"],["A","B","C"]],"doan":[["A","M","phu"],["S","M","phu"]]} @210,14
