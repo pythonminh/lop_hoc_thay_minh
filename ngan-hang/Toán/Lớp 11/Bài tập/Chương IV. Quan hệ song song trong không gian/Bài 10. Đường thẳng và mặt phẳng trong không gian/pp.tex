@@ -97,10 +97,33 @@ Tính tỉ số thì dùng trọng tâm, định lí Thalès hoặc Menelaus tro
 \end{phuongphap}
 \begin{vidumau}
 \textbf{Ví dụ.} Cho hình chóp $S.ABCD$, $O$ là giao điểm của $AC$ và $BD$, $M$ thuộc cạnh $SB$. Tìm giao điểm của $DM$ và $(SAC)$.
+\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"A":[0,0,0],"B":[5,0,0],"C":[6,4,0],"D":[1,4,0],"S":[2,2,5],"O":{"cat":["A","C","B","D"]},"M":{"tren":["S","B"],"t":0.4}},"mat":[["S","A","B"],["S","B","C"],["S","C","D"],["S","D","A"],["A","B","C","D"]],"doan":[["A","C","phu"],["B","D","phu"],["D","M","xet"]]} @288,14
+\coordinate (A) at (0,0.35);
+\coordinate (B) at (4.452,0);
+\coordinate (C) at (6.5,0.792);
+\coordinate (D) at (2.048,1.142);
+\coordinate (S) at (2.36,5.183);
+\coordinate (O) at (3.25,0.571);
+\coordinate (M) at (3.197,3.11);
+\draw[dashed,gray] (C)--(D) (S)--(D) (D)--(A) (A)--(C) (B)--(D);
+\draw[dashed,blue!80!black] (D)--(M);
+\draw (A)--(S) (A)--(B) (S)--(B) (B)--(C) (S)--(C);
+\foreach \P in {A,B,C,D,S,O,M} \fill (\P) circle (1.5pt);
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[above] at (S) {$S$};
+\node[below left] at (O) {$O$};
+\node[above right] at (M) {$M$};
+\end{tikzpicture}
+\end{center}
 
-\textit{Lời giải.}
+\loigiai{
 
-$(SBD)$ chứa $DM$ và cắt $(SAC)$ theo $SO$. Giao điểm cần tìm là giao điểm của $DM$ và $SO$.
+$(SBD)$ chứa $DM$ và cắt $(SAC)$ theo $SO$. Giao điểm cần tìm là giao điểm của $DM$ và $SO$.}
 \end{vidumau}
 
 \subsubsection{Dạng 4. Thiết diện, chứng minh ba điểm thẳng hàng}
