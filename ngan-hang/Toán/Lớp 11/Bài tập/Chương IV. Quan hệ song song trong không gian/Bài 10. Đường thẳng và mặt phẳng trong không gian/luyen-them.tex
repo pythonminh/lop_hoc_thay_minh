@@ -233,6 +233,27 @@ Vậy $NK=(BCN)\cap(AKD)$.
 % ID: T11C4B10-LT006-TN
 % Mức: NB
 Cho tứ diện $ABCD$, gọi $M$, $N$ lần lượt là trung điểm của $AD$ và $BC$. $MN$ là giao tuyến của hai mặt phẳng nào?
+	\begin{center}
+	\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+	% 3D: {"diem":{"A":[0,0,0],"B":[5,0,0],"C":[2,4,0],"D":[1,2,4],"M":{"tren":["A","D"],"t":0.5},"N":{"tren":["B","C"],"t":0.5}},"mat":[["A","B","C"],["A","B","D"],["B","C","D"],["C","A","D"]],"doan":[["M","N","xet"]]} @78,14
+	\coordinate (A) at (6.5,1.392);
+	\coordinate (B) at (0,1.057);
+	\coordinate (C) at (5.005,0);
+	\coordinate (D) at (5.753,5.854);
+	\coordinate (M) at (6.126,3.623);
+	\coordinate (N) at (2.503,0.529);
+	\draw[dashed,gray] (A)--(B);
+	\draw[dashed,blue!80!black] (M)--(N);
+	\draw (B)--(C) (C)--(A) (D)--(B) (A)--(D) (D)--(C);
+	\foreach \P in {A,B,C,D,M,N} \fill (\P) circle (1.5pt);
+	\node[right] at (A) {$A$};
+	\node[left] at (B) {$B$};
+	\node[below] at (C) {$C$};
+	\node[above right] at (D) {$D$};
+	\node[above right] at (M) {$M$};
+	\node[below left] at (N) {$N$};
+	\end{tikzpicture}
+	\end{center}
 \choice
 {\True $(BMC)$ và $(AND)$}
 {$(ABD)$ và $(ADN)$}
