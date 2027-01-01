@@ -1105,6 +1105,30 @@ Chỉ trả về đúng MỘT môi trường \\begin{ex}...\\end{ex} hoặc \\be
     }
     return [...out.replace(/```(?:latex|tex)?/gi, "").matchAll(/\\begin\{(ex|bt)\}[\s\S]*?\\end\{\1\}/g)].map(m => m[0]);
   }
+  // soạn câu mới cho loại còn thiếu của một dạng; want: {TN, DS, TLN, TL} số câu cần. Trả mã LaTeX, ADMIN duyệt từng câu mới dùng
+  const LOAI = { TN: "trắc nghiệm (\\choice)", DS: "đúng/sai (\\choiceTF)", TLN: "trả lời ngắn (\\shortans)", TL: "tự luận" };
+  const needAI = () => { if (!gKeys().length && !cKey()) throw Error("Chưa có khóa AI. Bấm 🔑 Khóa AI để nhập."); };
+  const noMark = s => s.replace(/```(?:latex|tex)?/gi, "");
+  async function aiSoan(ctx, want, sample, stems, extra = "") {
+    needAI(); const list = Object.keys(LOAI).filter(k => want[k] > 0).map(k => `- ${want[k]} câu ${LOAI[k]}`).join("\n");
+    const sys = AI_BASE.replace(/- Giữ nguyên các dòng chú thích[\s\S]*$/, "") + `- Sau \\begin{ex} hoặc \\begin{bt} xuống dòng ghi % Mức: NB, TH, VD hoặc VDC.
+- Câu đúng/sai: 4 ý cùng một bối cảnh, có cả ý đúng và ý sai, từ dễ đến khó; mỗi \\item của lời giải bắt đầu bằng "Đúng." hoặc "Sai." khớp với \\True.
+- Câu trả lời ngắn: đề nêu rõ đơn vị của đáp số và cách làm tròn; đáp số là một số, không kèm đơn vị.
+- KHÔNG dùng hình, không nhắc tới hình vẽ, đồ thị. KHÔNG chép lại hoặc chỉ đổi số câu đã có. Chỉ dùng kiến thức của chương trình lớp này.
+- Tự giải lại từng câu trước khi trả lời để đáp án chắc chắn đúng.
+Chỉ trả về các môi trường \\begin{ex}…\\end{ex}, \\begin{bt}…\\end{bt}, không giải thích.`;
+    const r = await askAI(sys, [{ role: "user", parts: [{ text: `${ctx}\n\nSOẠN CÂU MỚI ĐÚNG DẠNG TRÊN:\n${list}${extra ? "\nYÊU CẦU THÊM CỦA GIÁO VIÊN: " + extra : ""}\n\nCÂU MẪU CỦA DẠNG (theo kí hiệu, độ khó, văn phong):\n${sample}\n\nĐỀ CÁC CÂU ĐÃ CÓ (không được trùng):\n${stems}` }] }]);
+    return { codes: [...noMark(r.text).matchAll(/\\begin\{(ex|bt)\}[\s\S]*?\\end\{\1\}/g)].map(m => m[0]), by: r.by };
+  }
+  // giải lại độc lập: chỉ gửi đề, không gửi đáp án và lời giải. Trả mảng chữ: "B", "ĐSĐS", "0,5" (trống nếu AI không trả lời)
+  async function aiGiai(texts) {
+    needAI(); const r = await askAI(`Bạn là giáo viên THPT Việt Nam. Giải cẩn thận từng câu, rồi CUỐI CÙNG ghi kết quả, mỗi câu một dòng, đúng dạng:
+KQ 1: B        (trắc nghiệm: chữ cái phương án đúng)
+KQ 2: ĐSĐS     (đúng/sai: Đ hoặc S cho lần lượt ý a, b, c, d)
+KQ 3: 0,5      (trả lời ngắn: chỉ ghi số, theo đơn vị và cách làm tròn đề yêu cầu)
+Không có phương án đúng hoặc đề sai thì ghi: KQ n: LỖI`, [{ role: "user", parts: [{ text: texts.map((x, i) => `CÂU ${i + 1}:\n${x}`).join("\n\n") }] }]);
+    const o = texts.map(() => ""); for (const m of r.text.matchAll(/KQ\s*(\d+)\s*:[*\s]*([^\n(]*)/g)) if (+m[1] >= 1 && +m[1] <= o.length) o[m[1] - 1] = m[2].replace(/[*\s$.]+$/g, "").trim(); return o;
+  }
   async function aiQuestion(mode, src, extra = "") { // extra: yêu cầu thêm của giáo viên
     const task = AI_TASK[mode] + (extra ? "\nYÊU CẦU THÊM CỦA GIÁO VIÊN: " + extra : "");
     const key = get(K.gm); let out;
@@ -1442,5 +1466,5 @@ Quy tắc:
     }
     throw last;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiQuestions, aiRaw, saveMany, createFile, lessonAI, addAiKey, aiKeyInfo: () => ({ g: gKeys().length, c: !!cKey() }), reportAdd: b => vapi("/api/admin/report-add", b), aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiQuestion, aiQuestions, aiSoan, aiGiai, aiRaw, saveMany, createFile, lessonAI, addAiKey, aiKeyInfo: () => ({ g: gKeys().length, c: !!cKey() }), reportAdd: b => vapi("/api/admin/report-add", b), aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
 })();
