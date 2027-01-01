@@ -216,7 +216,47 @@ Cho tứ diện $ABCD$, gọi $M$, $N$ lần lượt là trung điểm của $AD
 {$(BMC)$ và $(ACD)$}
 {$(BMN)$ và $(ACD)$}
 \loigiai{
-\begin{center}\includegraphics[width=0.51\textwidth]{images/t11-q1-image30.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1, thick, >=Stealth, font=\small]
+	    % Định nghĩa các đỉnh của tứ diện ABCD
+	    \coordinate (A) at (2,5);
+	    \coordinate (B) at (0,2);
+	    \coordinate (D) at (1.2,0);
+	    \coordinate (C) at (4.5,1.5);
+	    
+	    % M là trung điểm AD, N là trung điểm BC
+	    \coordinate (M) at ($(A)!0.5!(D)$);
+	    \coordinate (N) at ($(B)!0.5!(C)$);
+	    
+	    % Vẽ các cạnh của tứ diện
+	    \draw (A) -- (B);
+	    \draw (A) -- (D);
+	    \draw (A) -- (C);
+	    \draw (B) -- (D);
+	    \draw (C) -- (D);
+	    \draw[dashed] (B) -- (C);
+	    
+	    % Vẽ đoạn MN và các đường nối liên quan
+	    \draw (M) -- (N);
+	    \draw (B) -- (M);
+	    \draw (C) -- (M);
+	    \draw[dashed] (A) -- (N);
+	    \draw[dashed] (M) -- ($(N)$); % Nét đứt bên trong
+	    \draw[dashed] (D) -- (N);
+	    
+	    % Ghi nhãn các đỉnh
+	    \node[above] at (A) {$A$};
+	    \node[left] at (B) {$B$};
+	    \node[below] at (D) {$D$};
+	    \node[right] at (C) {$C$};
+	    \node[above left] at (M) {$M$};
+	    \node[below right] at (N) {$N$};
+	    
+	    % Chấm các điểm đỉnh và trung điểm cho sinh động
+	    \foreach \p in {A,B,C,D,M,N}
+	        \fill (\p) circle (1.5pt);
+	\end{tikzpicture}
+	\end{center}
 Ta có điểm $M$, $N$ là hai điểm chung của hai mặt phẳng $(BCM)$ và $(AND)$ nên $MN=(BCM)\cap(AND)$
 }
 \end{ex}
