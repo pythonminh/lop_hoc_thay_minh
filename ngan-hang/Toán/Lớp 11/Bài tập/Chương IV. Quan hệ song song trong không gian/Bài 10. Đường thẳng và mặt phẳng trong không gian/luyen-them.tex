@@ -121,7 +121,48 @@ Cho hình chóp $S.ABC$, gọi $G$ là trọng tâm của tam giác $ABC$; $M$, 
 {$SM$}
 {$Sx\parallel AM\parallel BN$}
 \loigiai{
-\begin{center}\includegraphics[width=0.55\textwidth]{images/t11-q1-image26.png}\end{center}
+\begin{center}
+	\begin{tikzpicture}[scale=1, thick, font=\small]
+	    % Định nghĩa các tọa độ đỉnh
+	    \coordinate (A) at (0, 1.2);
+	    \coordinate (C) at (1.2, 0);
+	    \coordinate (B) at (6, 1.5);
+	    \coordinate (S) at (2.8, 6);
+	
+	    % Trung điểm và trọng tâm
+	    \coordinate (M) at ($(B)!0.5!(C)$);
+	    \coordinate (N) at ($(A)!0.5!(C)$);
+	    \coordinate (G) at ($(A)!2/3!(M)$);
+	
+	    % Các cạnh khuất (nét đứt)
+	    \draw[dashed] (A) -- (B);
+	    \draw[dashed] (A) -- (C);
+	    \draw[dashed] (A) -- (M);
+	    \draw[dashed] (B) -- (N);
+	    \draw[dashed] (S) -- (G);
+	
+	    % Các cạnh thấy (nét liền)
+	    \draw (C) -- (B);
+	    \draw (S) -- (A);
+	    \draw (S) -- (B);
+	    \draw (S) -- (C);
+	    \draw (S) -- (M);
+	    \draw (S) -- (N);
+	
+	    % Nhãn các điểm
+	    \node[above] at (S) {$S$};
+	    \node[left] at (A) {$A$};
+	    \node[below left] at (C) {$C$};
+	    \node[right] at (B) {$B$};
+	    \node[below right] at (M) {$M$};
+	    \node[left] at (N) {$N$};
+	    \node[below] at (G) {$G$};
+	
+	    % Chấm các điểm đặc biệt
+	    \foreach \p in {A,B,C,S,M,N,G}
+	        \fill (\p) circle (1.2pt);
+	\end{tikzpicture}
+	\end{center}
 Ta có điểm $S$, $G$ là hai điểm chung của hai mặt phẳng $(SAM)$ và $(SBN)$ nên $SG=(SAM)\cap(SBN)$
 }
 \end{ex}
