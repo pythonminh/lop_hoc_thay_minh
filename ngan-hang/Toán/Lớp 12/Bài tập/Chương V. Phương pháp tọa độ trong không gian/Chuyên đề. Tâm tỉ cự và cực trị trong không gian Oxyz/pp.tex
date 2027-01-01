@@ -1,0 +1,501 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương V. Phương pháp tọa độ trong không gian
+% Bài: Chuyên đề. Tâm tỉ cự và cực trị trong không gian Oxyz
+% Nguồn: Thầy Lương Văn Huy (Thanh Trì, Hà Nội), chuyên đề "Tâm tỉ cự và các dạng suy biến"; lời giải soạn mới
+
+\subsection{Các dạng bài tập và phương pháp giải}
+
+\subsubsection{Dạng 1. Xác định tâm tỉ cự của hệ điểm}
+\begin{phuongphap}
+\begin{enumerate}
+\item Tính tổng hệ số $s=\alpha_1+\alpha_2+\cdots+\alpha_n$.
+\item $s\ne0$: có đúng một điểm $I$, mỗi tọa độ là trung bình có trọng số, chẳng hạn $x_I=\dfrac{\alpha_1x_1+\cdots+\alpha_nx_n}{s}$.
+\item $s=0$: tính $\vec v=\alpha_1\overrightarrow{OA_1}+\cdots+\alpha_n\overrightarrow{OA_n}$. Nếu $\vec v\ne\vec0$ thì không có điểm $I$; nếu $\vec v=\vec0$ thì mọi điểm đều thỏa mãn.
+\end{enumerate}
+Với $a=BC$, $b=CA$, $c=AB$: chân phân giác trong góc $A$ là $D=\dfrac{bB+cC}{b+c}$, chân phân giác ngoài ($b\ne c$) là $E=\dfrac{bB-cC}{b-c}$, tâm nội tiếp là $I=\dfrac{aA+bB+cC}{a+b+c}$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trong không gian $Oxyz$, cho ba điểm $A(1;2;-1)$, $B(3;0;1)$, $C(-1;4;5)$. Tìm tọa độ điểm $I$ thỏa mãn $\overrightarrow{IA}+2\overrightarrow{IB}-\overrightarrow{IC}=\vec{0}$.
+
+\textit{Lời giải.}
+
+Tổng hệ số $s=1+2-1=2\neq0$ nên $I$ tồn tại và duy nhất.
+
+$x_I=\dfrac{1+2\cdot3-(-1)}{2}=4$, $y_I=\dfrac{2+2\cdot0-4}{2}=-1$, $z_I=\dfrac{-1+2\cdot1-5}{2}=-2$. Vậy $I(4;-1;-2)$.
+
+\textbf{Cách khác (gộp nhóm).} $\overrightarrow{IA}-\overrightarrow{IC}=\overrightarrow{CA}$ nên $2\overrightarrow{IB}=\overrightarrow{AC}=(-2;2;6)$, $\overrightarrow{IB}=(-1;1;3)$, suy ra $I(3+1;0-1;1-3)=(4;-1;-2)$.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Trong không gian $Oxyz$, cho tam giác $ABC$ với $A(1;1;1)$, $B(5;1;1)$, $C(1;4;1)$. Tìm tâm $I$ của đường tròn nội tiếp tam giác.
+
+\textit{Lời giải.}
+
+$a=BC=5$, $b=CA=3$, $c=AB=4$. Tâm nội tiếp thỏa mãn $a\overrightarrow{IA}+b\overrightarrow{IB}+c\overrightarrow{IC}=\vec{0}$.
+
+$x_I=\dfrac{5\cdot1+3\cdot5+4\cdot1}{12}=2$, $y_I=\dfrac{5\cdot1+3\cdot1+4\cdot4}{12}=2$, $z_I=1$. Vậy $I(2;2;1)$.
+
+\textbf{Vì sao có hệ thức này?} Chân phân giác $D$ có $\dfrac{DB}{DC}=\dfrac{c}{b}$ nên $b\overrightarrow{DB}+c\overrightarrow{DC}=\vec{0}$. Lại có $\dfrac{IA}{ID}=\dfrac{b+c}{a}$ nên $a\overrightarrow{IA}+(b+c)\overrightarrow{ID}=\vec{0}$. Gộp hai đẳng thức được hệ thức trên.
+\end{vidumau}
+
+\subsubsection{Dạng 2. Độ dài vectơ tổng nhỏ nhất, M thuộc mặt phẳng hoặc đường thẳng}
+\begin{phuongphap}
+\begin{enumerate}
+\item Tìm tâm tỉ cự $I$, khi đó $\left|\sum\alpha_i\overrightarrow{MA_i}\right|=|s|\cdot MI$.
+\item $MI$ nhỏ nhất khi $M$ là hình chiếu vuông góc của $I$ trên $(P)$ hoặc trên $d$.
+\item Giá trị nhỏ nhất là $|s|\cdot d(I,(P))$ hoặc $|s|\cdot d(I,d)$. Nếu $I\in(P)$ thì giá trị nhỏ nhất bằng $0$.
+\end{enumerate}
+Tính nhanh hình chiếu trên $(P)\colon ax+by+cz+d=0$: đặt $k=\dfrac{ax_I+by_I+cz_I+d}{a^2+b^2+c^2}$ thì $M(x_I-ak;y_I-bk;z_I-ck)$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trong không gian $Oxyz$, cho $A(4;-1;1)$, $B(1;2;1)$ và mặt phẳng $(P)\colon x+2y+2z+3=0$. Tìm $M\in(P)$ để $\left|\overrightarrow{MA}+2\overrightarrow{MB}\right|$ nhỏ nhất.
+
+\textit{Lời giải.}
+
+\textbf{Bước 1.} $s=3$, $I=\left(\dfrac{4+2}{3};\dfrac{-1+4}{3};\dfrac{1+2}{3}\right)=(2;1;1)$, $\left|\overrightarrow{MA}+2\overrightarrow{MB}\right|=3MI$.
+
+\textbf{Bước 2.} $M$ là hình chiếu của $I$ trên $(P)$: $k=\dfrac{2+2+2+3}{1+4+4}=1$, $M=(2-1;1-2;1-2)=(1;-1;-1)$.
+
+\textbf{Bước 3.} Giá trị nhỏ nhất $3\cdot d(I,(P))=3\cdot\dfrac{9}{3}=9$.
+
+\textbf{Cách khác (Cauchy – Schwarz).} Với $M(x;y;z)\in(P)$: $[(x-2)+2(y-1)+2(z-1)]^2\le9MI^2$, mà vế trái bằng $(-9)^2=81$ nên $MI\ge3$.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Trong không gian $Oxyz$, cho $A(4;3;2)$, $B(1;0;2)$, $C(2;1;0)$ và đường thẳng $d\colon \left\{\begin{aligned} &x=1+t \\ &y=2t \\ &z=2-t \end{aligned}\right.$. Tìm $M\in d$ để $\left|\overrightarrow{MA}-2\overrightarrow{MB}+3\overrightarrow{MC}\right|$ nhỏ nhất.
+
+\textit{Lời giải.}
+
+$s=1-2+3=2$, $I=\left(\dfrac{4-2+6}{2};\dfrac{3-0+3}{2};\dfrac{2-4+0}{2}\right)=(4;3;-1)$, biểu thức bằng $2MI$.
+
+$M_0(1;0;2)$, $\overrightarrow{M_0I}=(3;3;-3)$, $\vec{u}=(1;2;-1)$: $t=\dfrac{3+6+3}{6}=2$, $M(3;4;0)$.
+
+$MI=\sqrt{1+1+1}=\sqrt{3}$, giá trị nhỏ nhất $2\sqrt{3}$.
+
+\textbf{Cách khác (tam thức bậc hai).} $MI^2=(t-3)^2+(2t-3)^2+(3-t)^2=6t^2-24t+27=6(t-2)^2+3\ge3$.
+\end{vidumau}
+
+\subsubsection{Dạng 3. Tổng bình phương khoảng cách, M thuộc mặt phẳng hoặc đường thẳng}
+\begin{phuongphap}
+\begin{enumerate}
+\item Tìm tâm tỉ cự $I$ với cùng bộ hệ số, khi đó $T=s\cdot MI^2+\sum\alpha_iIA_i^2$.
+\item $s>0$: $T$ có giá trị nhỏ nhất; $s<0$: $T$ có giá trị lớn nhất. Cả hai đều đạt khi $M$ là hình chiếu của $I$ trên $(P)$ hoặc $d$.
+\end{enumerate}
+Hằng số với hai điểm: $\alpha IA^2+\beta IB^2=\dfrac{\alpha\beta}{\alpha+\beta}AB^2$. Với trọng tâm tam giác: $GA^2+GB^2+GC^2=\dfrac{AB^2+BC^2+CA^2}{3}$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trong không gian $Oxyz$, cho $A(3;2;-2)$, $B(0;2;1)$ và mặt phẳng $(P)\colon 2x+y-2z+5=0$. Tìm giá trị nhỏ nhất của $T=MA^2+2MB^2$ khi $M$ chạy trên $(P)$.
+
+\textit{Lời giải.}
+
+$s=3$, $I=\left(\dfrac{3+0}{3};\dfrac{2+4}{3};\dfrac{-2+2}{3}\right)=(1;2;0)$.
+
+$T=3MI^2+IA^2+2IB^2$, $IA^2=4+0+4=8$, $IB^2=1+0+1=2$, hằng số bằng $12$.
+
+$d(I,(P))=\dfrac{|2+2+5|}{3}=3$. $T_{\mathrm{min}}=3\cdot3^2+12=39$, đạt tại $M=(1-2;2-1;0+2)=(-1;1;2)$.
+
+\textbf{Kiểm tra nhanh hằng số:} $\dfrac{1\cdot2}{1+2}AB^2=\dfrac{2}{3}\cdot18=12$.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Trong không gian $Oxyz$, cho $A(1;0;2)$, $B(0;2;0)$, $C(1;1;1)$ và đường thẳng $d\colon \left\{\begin{aligned} &x=t \\ &y=1+t \\ &z=2 \end{aligned}\right.$. Tìm giá trị lớn nhất của $T=MA^2+MB^2-3MC^2$ khi $M$ chạy trên $d$.
+
+\textit{Lời giải.}
+
+$s=1+1-3=-1<0$ nên $T$ có giá trị lớn nhất. $I=\left(\dfrac{1+0-3}{-1};\dfrac{0+2-3}{-1};\dfrac{2+0-3}{-1}\right)=(2;1;1)$.
+
+$T=-MI^2+IA^2+IB^2-3IC^2=-MI^2+3+6-3=-MI^2+6$.
+
+$M_0(0;1;2)$, $\overrightarrow{M_0I}=(2;0;-1)$, $\vec{u}=(1;1;0)$: $t=\dfrac{2}{2}=1$, $M(1;2;2)$, $MI^2=1+1+1=3$. $T_{\mathrm{max}}=3$.
+
+\textbf{Cách khác (thay tham số).} $MA^2=2t^2+2$, $MB^2=2t^2-2t+5$, $MC^2=2t^2-2t+2$ nên $T=-2t^2+4t+1=-2(t-1)^2+3\le3$.
+\end{vidumau}
+
+\subsubsection{Dạng 4. Cực trị khi M chạy trên mặt cầu}
+\begin{phuongphap}
+Mặt cầu $(S)$ có tâm $K$, bán kính $R$.
+\begin{enumerate}
+\item Tìm tâm tỉ cự $I$, tính $IK$.
+\item Với $M\in(S)$: $|IK-R|\le MI\le IK+R$. Hai vị trí đạt dấu bằng là $M=K\pm\dfrac{R}{IK}\overrightarrow{KI}$ (dấu $+$: gần $I$ nhất, dấu $-$: xa $I$ nhất).
+\item Thay vào $|s|\cdot MI$ hoặc $s\cdot MI^2+\text{hằng số}$. Nếu $s<0$ thì $MI$ lớn nhất cho biểu thức nhỏ nhất.
+\end{enumerate}
+Nếu $I\equiv K$ thì biểu thức không đổi trên $(S)$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trong không gian $Oxyz$, cho $A(6;4;2)$, $B(4;5;3)$, $C(5;3;4)$ và mặt cầu $(S)\colon (x-1)^2+y^2+(z-1)^2=9$. Tìm giá trị nhỏ nhất, giá trị lớn nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|$ khi $M$ chạy trên $(S)$ và các điểm $M$ tương ứng.
+
+\textit{Lời giải.}
+
+$K(1;0;1)$, $R=3$. Trọng tâm $I(5;4;3)$, biểu thức bằng $3MI$. $\overrightarrow{KI}=(4;4;2)$, $IK=6>R$.
+
+$3\le MI\le9$ nên giá trị nhỏ nhất bằng $9$, giá trị lớn nhất bằng $27$.
+
+$\dfrac{R}{IK}\overrightarrow{KI}=\dfrac{1}{2}(4;4;2)=(2;2;1)$: nhỏ nhất tại $M_1(3;2;2)$, lớn nhất tại $M_2(-1;-2;0)$.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Trong không gian $Oxyz$, cho $A(1;1;2)$, $B(2;2;3)$ và mặt cầu $(S)\colon x^2+y^2+z^2=9$. Tìm giá trị nhỏ nhất, giá trị lớn nhất của $T=2MA^2-MB^2$ khi $M$ chạy trên $(S)$.
+
+\textit{Lời giải.}
+
+$s=1$, $I=(2-2;2-2;4-3)=(0;0;1)$. $T=MI^2+2IA^2-IB^2=MI^2+2\cdot3-12=MI^2-6$.
+
+$K\equiv O$, $R=3$, $IK=1<R$: $I$ nằm trong mặt cầu, $2\le MI\le4$.
+
+$T_{\mathrm{min}}=4-6=-2$ tại $M(0;0;3)$; $T_{\mathrm{max}}=16-6=10$ tại $M(0;0;-3)$.
+
+\textbf{Cách khác.} Khai triển: $T=x^2+y^2+z^2-2z-5$. Trên $(S)$: $T=4-2z$ với $-3\le z\le3$, suy ra $-2\le T\le10$.
+\end{vidumau}
+
+\subsubsection{Dạng 5. Suy biến: tổng vectơ có tổng hệ số bằng 0}
+\begin{phuongphap}
+Khi $\alpha_1+\cdots+\alpha_n=0$, vectơ $\alpha_1\overrightarrow{MA_1}+\cdots+\alpha_n\overrightarrow{MA_n}=\alpha_1\overrightarrow{OA_1}+\cdots+\alpha_n\overrightarrow{OA_n}=\vec v$ không phụ thuộc $M$.
+\begin{itemize}
+\item Độ dài luôn bằng $|\vec v|$: mọi điểm $M$ đều cho cùng giá trị.
+\item Nếu đề còn một biểu thức không suy biến thì thay phần suy biến bằng số $|\vec v|$ rồi xử lí phần còn lại.
+\item Đẳng thức $|s'|\cdot MI=|\vec v|$ cho mặt cầu tâm $I$, bán kính $\dfrac{|\vec v|}{|s'|}$.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trong không gian $Oxyz$, cho $A(1;2;3)$, $B(3;0;1)$, $C(0;1;2)$ và mặt phẳng $(P)\colon x+y+z-10=0$. Tìm giá trị nhỏ nhất của $\left|2\overrightarrow{MA}+\overrightarrow{MB}-3\overrightarrow{MC}\right|$ khi $M$ chạy trên $(P)$.
+
+\textit{Lời giải.}
+
+Tổng hệ số $2+1-3=0$: suy biến. Chèn điểm $O$, các vectơ $\overrightarrow{MO}$ triệt tiêu.
+
+$2\overrightarrow{MA}+\overrightarrow{MB}-3\overrightarrow{MC}=2\overrightarrow{OA}+\overrightarrow{OB}-3\overrightarrow{OC}=(2+3-0;4+0-3;6+1-6)=$ $(5;1;1)$.
+
+Biểu thức luôn bằng $\sqrt{25+1+1}=3\sqrt{3}$ với mọi điểm $M\in(P)$, nên giá trị nhỏ nhất cũng là $3\sqrt{3}$. Dữ kiện $(P)$ không ảnh hưởng.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Trong không gian $Oxyz$, cho $A(3;2;2)$, $B(0;1;-1)$, $C(0;0;-1)$. Tìm tập hợp các điểm $M$ thỏa mãn $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|=\left|2\overrightarrow{MA}-\overrightarrow{MB}-\overrightarrow{MC}\right|$.
+
+\textit{Lời giải.}
+
+Vế trái có $s=3$: bằng $3MG$ với $G(1;1;0)$.
+
+Vế phải suy biến: $\vec{v}=2\overrightarrow{OA}-\overrightarrow{OB}-\overrightarrow{OC}=(6;3;6)$, độ dài $\sqrt{36+9+36}=9$.
+
+$3MG=9\Leftrightarrow MG=3$. Tập hợp là mặt cầu $(x-1)^2+(y-1)^2+z^2=9$.
+
+\textbf{Tổng quát.} $2\overrightarrow{MA}-\overrightarrow{MB}-\overrightarrow{MC}=3\overrightarrow{MA}-3\overrightarrow{MG}=3\overrightarrow{GA}$ nên điều kiện là $MG=GA$: với mọi tam giác $ABC$, tập hợp luôn là \textbf{mặt cầu tâm} $G$, \textbf{đi qua} $A$.
+\end{vidumau}
+
+\subsubsection{Dạng 6. Suy biến: tổng bình phương có tổng hệ số bằng 0}
+\begin{phuongphap}
+Khi tổng hệ số bằng $0$, các số hạng $x^2$, $y^2$, $z^2$ triệt tiêu nên $T=-2\overrightarrow{OM}\cdot\vec v+\sum\alpha_iOA_i^2$ là biểu thức bậc nhất, với $\vec v=\sum\alpha_i\overrightarrow{OA_i}$.
+\begin{itemize}
+\item $M$ trên mặt phẳng hoặc đường thẳng: $T$ không đổi nếu $\vec v$ vuông góc với mặt phẳng hoặc đường thẳng đó, ngược lại $T$ không có cực trị.
+\item $M$ trên đoạn thẳng: cực trị ở hai đầu mút.
+\item $M$ trên mặt cầu tâm $K$, bán kính $R$: $T(K)-2R|\vec v|\le T\le T(K)+2R|\vec v|$.
+\item Tập hợp $T=k$ (khi $\vec v\ne\vec0$) là mặt phẳng vuông góc với $\vec v$.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trong không gian $Oxyz$, cho $A(3;1;2)$, $B(1;2;2)$, $C(1;1;1)$ và mặt cầu $(S)\colon (x-1)^2+y^2+(z-1)^2=9$. Tìm giá trị nhỏ nhất, giá trị lớn nhất của $T=MA^2+MB^2-2MC^2$ khi $M$ chạy trên $(S)$.
+
+\textit{Lời giải.}
+
+$1+1-2=0$: suy biến. Khai triển với $M(x;y;z)$, các bình phương triệt tiêu: $T=-4x-2y-4z+17$.
+
+$K(1;0;1)$, $R=3$, $T(K)=-4-4+17=9$.
+
+Với $M\in(S)$: $T-9=-4(x-1)-2y-4(z-1)$, theo Cauchy – Schwarz $|T-9|\le\sqrt{16+4+16}\cdot3=18$.
+
+$T_{\mathrm{min}}=-9$ tại $M(3;1;3)$; $T_{\mathrm{max}}=27$ tại $M(-1;-1;-1)$.
+
+\textbf{Theo công thức:} $\vec{v}=(2;1;2)$, $|\vec{v}|=3$, $M=K\pm\vec{v}$.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Cho hình bình hành $ABCD$ và điểm $M$ tùy ý trong không gian. Chứng minh $MA^2-MB^2+MC^2-MD^2$ không phụ thuộc vào $M$ và tính giá trị đó theo $\overrightarrow{AB}, \overrightarrow{AD}$.
+
+\textit{Lời giải.}
+
+Tổng hệ số $1-1+1-1=0$ và $\vec{v}=\overrightarrow{OA}-\overrightarrow{OB}+\overrightarrow{OC}-\overrightarrow{OD}=\overrightarrow{BA}+\overrightarrow{DC}=\vec{0}$. Vậy biểu thức là hằng số.
+
+Vì là hằng số, chọn $M\equiv A$: giá trị bằng $-AB^2+AC^2-AD^2$.
+
+$\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AD}$ nên $AC^2=AB^2+AD^2+2\overrightarrow{AB}\cdot\overrightarrow{AD}$. Giá trị cần tìm là $2\overrightarrow{AB}\cdot\overrightarrow{AD}$.
+
+\textbf{Hệ quả:} $MA^2+MC^2=MB^2+MD^2$ với mọi $M$ khi và chỉ khi $ABCD$ là \textbf{hình chữ nhật}.
+\end{vidumau}
+
+\subsubsection{Dạng 7. Suy biến trộn: tổng bình phương cộng khoảng cách bậc nhất}
+\begin{phuongphap}
+Xét $P=\alpha MA^2+\beta MB^2+\cdots+k\cdot MC$ với $s>0$, $k>0$.
+\begin{enumerate}
+\item Gộp phần bình phương: $P=s\cdot MI^2+k\cdot MC+c$.
+\item Dùng $MC\ge IC-MI$, xét tam thức $s\cdot MI^2-k\cdot MI$ có đỉnh tại $MI=r=\dfrac{k}{2s}$.
+\item $IC\ge r$: $M$ thuộc đoạn $IC$, $MI=r$, $P_{\min}=c+k\cdot IC-\dfrac{k^2}{4s}$. $IC<r$: $M\equiv C$, $P_{\min}=c+s\cdot IC^2$.
+\end{enumerate}
+Nếu trừ $k\cdot MC$ thì dùng $MC\le MI+IC$. Nếu $s=0$ thì so sánh $k$ với $2|\vec v|$.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trong không gian $Oxyz$, cho ba điểm $A(4;3;1)$, $B(3;1;3)$, $C(1;2;-1)$. Điểm $M(a;b;c)$ sao cho $P=2MA^2-MB^2+4MC$ nhỏ nhất. Tính $T=a+b+c$.
+
+\textit{Lời giải.}
+
+\textbf{Bước 1.} $I=2A-B=(5;5;-1)$, $IA^2=9$, $IB^2=36$. $P=MI^2+4MC+18-36=MI^2+4MC-18$.
+
+\textbf{Bước 2.} $\overrightarrow{IC}=(-4;-3;0)$, $IC=5$, $MC\ge5-MI$. $P\ge MI^2-4MI+2=(MI-2)^2-2\ge-2$.
+
+Dấu bằng khi $M$ thuộc đoạn $IC$ và $MI=2$ ($r=\dfrac{4}{2}=2<5)$.
+
+\textbf{Bước 3.} $\overrightarrow{IM}=\dfrac{2}{5}\overrightarrow{IC}=\left(-\dfrac{8}{5};-\dfrac{6}{5};0\right)$, $M\left(\dfrac{17}{5};\dfrac{19}{5};-1\right)$. Vậy $T=6{,}2$.
+
+\textbf{Thử lại:} $MA^2=5$, $MB^2=24$, $MC=3$ nên $P=10-24+12=-2$.
+
+\textbf{Lưu ý:} đọc nhầm thành $4MC^2$ thì $M$ là tâm tỉ cự của bộ $(2;-1;4)$, ra $T=3{,}4$.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Trong không gian $Oxyz$, cho $A(1;0;1)$, $B(3;2;1)$, $C(3;3;3)$. Tìm giá trị nhỏ nhất và điểm $M$ tương ứng của: a) $P=MA^2+MB^2+16MC$; b) $Q=MA^2+MB^2-12MC$.
+
+\textit{Lời giải.}
+
+$I(2;1;1)$ là trung điểm $AB$, $IA^2+IB^2=4$, $\overrightarrow{IC}=(1;2;2)$, $IC=3$, $s=2$.
+
+\textbf{a)} $P=2MI^2+16MC+4$, $r=\dfrac{16}{4}=4>3$: đỉnh nằm ngoài đoạn $IC$.
+
+$MI\ge3-MC$. Nếu $MC\le3$: $P\ge2(3-MC)^2+16MC+4=2MC^2+4MC+22\ge22$. Nếu $MC>3$: $P>16\cdot3+4=52$.
+
+Vậy $P_{\mathrm{min}}=22$ khi $M\equiv C(3;3;3)$. Áp dụng máy móc công thức của trường hợp $IC\ge r$ sẽ ra $48-32+4=20$, sai.
+
+\textbf{b)} $MC\le MI+3$ nên $Q\ge2MI^2-12MI-36+4=2(MI-3)^2-50\ge-50$.
+
+Dấu bằng khi $MI=3$ và $I$ nằm giữa $M, C$: $\overrightarrow{IM}=-\overrightarrow{IC}$, $M(1;-1;-1)$.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 3.} Trong không gian $Oxyz$, cho $A(2;2;3)$, $B(1;0;1)$, $C(1;1;1)$. Biện luận theo $k>0$ giá trị nhỏ nhất của $P=MA^2-MB^2+k\cdot MC$ khi $M$ thay đổi trong không gian.
+
+\textit{Lời giải.}
+
+Tổng hệ số $1-1=0$: suy biến. $T=MA^2-MB^2=-2x-4y-4z+15$, $T(C)=5$, $\vec{v}=\overrightarrow{BA}=(1;2;2)$, $|\vec{v}|=3$.
+
+$P=5-2\overrightarrow{CM}\cdot\vec{v}+k\cdot CM\ge5+(k-6)CM$, dấu bằng khi $\overrightarrow{CM}$ cùng hướng $\vec{v}$.
+
+$k>6$: $P_{\mathrm{min}}=5$, chỉ tại $M\equiv C$.
+
+$k=6$: $P_{\mathrm{min}}=5$, tại mọi điểm $M$ thuộc tia gốc $C$ cùng hướng $\vec{v}$.
+
+$0<k<6$: cho $M$ chạy ra xa trên tia đó thì $P\to-\infty$, không có giá trị nhỏ nhất.
+\end{vidumau}
+
+\subsubsection{Dạng 8. Tập hợp điểm M và các trường hợp suy biến}
+\begin{phuongphap}
+Đưa mỗi vế về dạng thu gọn rồi đọc tập hợp điểm.
+\begin{itemize}
+\item $|s_1|\cdot MI=k>0$: mặt cầu tâm $I$, bán kính $\dfrac{k}{|s_1|}$.
+\item $MI=MJ$: mặt phẳng trung trực của $IJ$. $MA=kMB$ ($k>0$, $k\ne1$): mặt cầu tâm $\dfrac{A-k^2B}{1-k^2}$, bán kính $\dfrac{k\cdot AB}{|1-k^2|}$.
+\item $\sum\alpha_iMA_i^2=k$ với $s\ne0$: $MI^2=\dfrac{k-c}{s}$; dương là mặt cầu, bằng $0$ là một điểm, âm là tập rỗng. Với $s=0$, $\vec v\ne\vec0$: mặt phẳng.
+\item $\overrightarrow{MI}\cdot\overrightarrow{MJ}=0$: mặt cầu đường kính $IJ$.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trong không gian $Oxyz$, cho $A(1;2;3)$, $B(3;0;5)$. Tìm tập hợp các điểm $M$ thỏa mãn $\left|\overrightarrow{MA}+2\overrightarrow{MB}\right|=\left|2\overrightarrow{MA}+\overrightarrow{MB}\right|$.
+
+\textit{Lời giải.}
+
+Hai vế có tổng hệ số bằng nhau: $3MI=3MJ$ với $I=\dfrac{A+2B}{3}$, $J=\dfrac{2A+B}{3}$.
+
+$I, J$ chia $AB$ thành ba đoạn bằng nhau nên trung điểm của $IJ$ cũng là trung điểm $(2;1;4)$ của $AB$.
+
+Tập hợp là mặt phẳng trung trực của $IJ$, cũng là của $AB$, vectơ pháp tuyến $(1;-1;1)$: $x-y+z-5=0$.
+
+\textbf{Cách khác (bình phương).} $MA^2+4MB^2+4\overrightarrow{MA}\cdot\overrightarrow{MB}=4MA^2+MB^2+4\overrightarrow{MA}\cdot\overrightarrow{MB}\Leftrightarrow MA^2=MB^2$.
+
+\textbf{Tổng quát.} $\left|\alpha\overrightarrow{MA}+\beta\overrightarrow{MB}\right|=\left|\beta\overrightarrow{MA}+\alpha\overrightarrow{MB}\right|$ với $\alpha^2\neq\beta^2$ luôn cho mặt phẳng trung trực của $AB$.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Trong không gian $Oxyz$, cho $A(4;1;1)$, $B(1;1;-2)$. Biện luận theo $k$ tập hợp các điểm $M$ thỏa mãn $MA^2+2MB^2=k$.
+
+\textit{Lời giải.}
+
+$s=3$, $I=\left(\dfrac{4+2}{3};\dfrac{1+2}{3};\dfrac{1-4}{3}\right)=(2;1;-1)$, $c=IA^2+2IB^2=8+4=12$.
+
+Đẳng thức trở thành $MI^2=\dfrac{k-12}{3}$.
+
+$k>12$: mặt cầu tâm $I(2;1;-1)$, bán kính $\sqrt{\dfrac{k-12}{3}}$. Ví dụ $k=39$ cho $R=3$.
+
+$k=12$: suy biến thành một điểm $I$. $k<12$: tập rỗng.
+\end{vidumau}
+
+\subsubsection{Dạng 9. Biểu thức chứa tích vô hướng}
+\begin{phuongphap}
+Đưa biểu thức về một khoảng cách.
+\begin{itemize}
+\item $\overrightarrow{MA}\cdot\overrightarrow{MB}=MI^2-\dfrac{AB^2}{4}$ với $I$ là trung điểm $AB$.
+\item Tích hai tổng: $s_1\overrightarrow{MI}\cdot s_2\overrightarrow{MJ}=s_1s_2\left(MK^2-\dfrac{IJ^2}{4}\right)$ với $K$ là trung điểm $IJ$.
+\item $\overrightarrow{MA}\cdot\overrightarrow{MB}+\overrightarrow{MB}\cdot\overrightarrow{MC}+\overrightarrow{MC}\cdot\overrightarrow{MA}=3MG^2-\dfrac{GA^2+GB^2+GC^2}{2}$.
+\item Suy biến: $\overrightarrow{MA}\cdot\overrightarrow{MB}-\overrightarrow{MA}\cdot\overrightarrow{MC}=\overrightarrow{MA}\cdot\overrightarrow{CB}$ là biểu thức bậc nhất.
+\end{itemize}
+Góc $AMB$ vuông, tù, nhọn ứng với tích vô hướng bằng $0$, âm, dương; khi hỏi góc tù nhớ loại trường hợp góc bẹt.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trong không gian $Oxyz$, cho $A(4;3;2)$, $B(0;1;2)$ và mặt phẳng $(P)\colon x+2y+2z-1=0$. Tìm $M\in(P)$ để $\overrightarrow{MA}\cdot\overrightarrow{MB}$ nhỏ nhất.
+
+\textit{Lời giải.}
+
+Trung điểm $I(2;2;2)$, $AB^2=16+4+0=20$. $\overrightarrow{MA}\cdot\overrightarrow{MB}=\left(\overrightarrow{MI}+\overrightarrow{IA}\right)\cdot\left(\overrightarrow{MI}-\overrightarrow{IA}\right)=MI^2-IA^2=MI^2-5$.
+
+$d(I,(P))=\dfrac{|2+4+4-1|}{3}=3$, giá trị nhỏ nhất $9-5=4$.
+
+$M=(2-1;2-2;2-2)=(1;0;0)$.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Trong không gian $Oxyz$, cho $A(1;1;5)$, $B(3;1;-1)$, $C(3;-2;2)$. Tìm giá trị nhỏ nhất của $T=\overrightarrow{MA}\cdot\overrightarrow{MB}+2\overrightarrow{MA}\cdot\overrightarrow{MC}$ khi $M$ chạy trên mặt phẳng $(Oxy)$.
+
+\textit{Lời giải.}
+
+Đặt nhân tử chung: $T=\overrightarrow{MA}\cdot\left(\overrightarrow{MB}+2\overrightarrow{MC}\right)=3\overrightarrow{MA}\cdot\overrightarrow{MJ}$ với $J=\left(\dfrac{3+6}{3};\dfrac{1-4}{3};\dfrac{-1+4}{3}\right)=(3;-1;1)$.
+
+Trung điểm $AJ$ là $K(2;0;3)$, $AJ^2=4+4+16=24$. $T=3\left(MK^2-6\right)$.
+
+$MK$ nhỏ nhất khi $M(2;0;0)$, $MK=3$. $T_{\mathrm{min}}=3(9-6)=9$.
+
+\textbf{Tổng quát.} Mọi tổng $\sum\alpha_{ij}\overrightarrow{MA_i}\cdot\overrightarrow{MA_j}$ có $s=\sum\alpha_{ij}\neq0$ đều viết được thành $s\cdot MK^2+$ hằng số, nên lại quay về Dạng 3.
+\end{vidumau}
+
+\subsubsection{Dạng 10. Tổng, hiệu hai độ dài: bài toán hai tâm tỉ cự}
+\begin{phuongphap}
+\begin{enumerate}
+\item Thu gọn từng độ dài thành $|s_1|\cdot MI$ và $|s_2|\cdot MJ$.
+\item Nếu $|s_1|=|s_2|=s$: bài toán trở về $s(MI+MJ)$ hoặc $s|MI-MJ|$.
+\end{enumerate}
+\begin{itemize}
+\item $MI+MJ$ nhỏ nhất: $I$, $J$ khác phía thì bằng $IJ$; cùng phía thì lấy $I'$ đối xứng với $I$, bằng $I'J$.
+\item $|MI-MJ|$ lớn nhất: $I$, $J$ cùng phía và $IJ$ cắt $(P)$ thì bằng $IJ$; khác phía thì lấy đối xứng. Nếu $IJ\parallel(P)$ thì không có giá trị lớn nhất.
+\item $I\equiv J$: chỉ còn một khoảng cách.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trong không gian $Oxyz$, cho $A(-2;-3;3)$, $B(7;9;9)$. Điểm $M$ chạy trên $(Oxy)$. Tìm giá trị nhỏ nhất của $Q=\left|\overrightarrow{MA}+2\overrightarrow{MB}\right|+\left|2\overrightarrow{MA}+\overrightarrow{MB}\right|$ và điểm $M$ tương ứng.
+
+\textit{Lời giải.}
+
+$I=\dfrac{A+2B}{3}=(4;5;7)$, $J=\dfrac{2A+B}{3}=(1;1;5)$. $Q=3(MI+MJ)$.
+
+$z_I, z_J$ cùng dương: $I, J$ cùng phía. Lấy $J'(1;1;-5)$ đối xứng với $J$ qua $(Oxy)$.
+
+$MI+MJ=MI+MJ'\ge IJ'=\sqrt{9+16+144}=13$. $Q_{\mathrm{min}}=39$.
+
+$M=IJ'\cap(Oxy)$: $\overrightarrow{J'M}=\dfrac{5}{12}\overrightarrow{J'I}=\dfrac{5}{12}(3;4;12)$, $M\left(\dfrac{9}{4};\dfrac{8}{3};0\right)$.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Trong không gian $Oxyz$, cho $A(0;2;3)$, $B(2;2;5)$, $C(1;4;2)$, $D(3;4;2)$. Điểm $M$ chạy trên $(Oxy)$. Tìm giá trị lớn nhất của $Q=\bigg|\left|\overrightarrow{MA}+\overrightarrow{MB}\right|-\left|\overrightarrow{MC}+\overrightarrow{MD}\right|\bigg|$.
+
+\textit{Lời giải.}
+
+$I(1;2;4)$, $J(2;4;2)$ là trung điểm $AB$, $CD$. $Q=2|MI-MJ|\le2IJ=2\sqrt{1+4+4}=6$.
+
+$I, J$ cùng phía so với $(Oxy)$ và $z_I\neq z_J$ nên $IJ$ cắt $(Oxy)$: $M=J+\overrightarrow{IJ}=(3;6;0)$.
+
+$Q_{\mathrm{max}}=6$ tại $M(3;6;0)$.
+\end{vidumau}
+
+\subsubsection{Dạng 11. Mặt phẳng thay đổi: tổng khoảng cách từ các điểm đến mặt phẳng}
+\begin{phuongphap}
+Mặt phẳng $(P)$ đi qua $C$ cố định, cần $\alpha\,d(A,(P))+\beta\,d(B,(P))$ lớn nhất ($\alpha,\beta>0$).
+\begin{enumerate}
+\item Tính $\alpha\overrightarrow{CA}+\beta\overrightarrow{CB}$ (cùng phía) và $\alpha\overrightarrow{CA}-\beta\overrightarrow{CB}$ (khác phía).
+\item Giá trị lớn nhất là độ dài lớn hơn; vectơ dài hơn là vectơ pháp tuyến của $(P)$.
+\item Nhiều điểm: xét mọi cách chọn dấu. Nếu $(P)$ chứa đường thẳng $\Delta$: chiếu các điểm lên mặt phẳng vuông góc với $\Delta$.
+\end{enumerate}
+Nếu $\alpha\,d(A,(P))=\beta\,d(B,(P))$ thì $(P)$ đi qua điểm cố định $\dfrac{\alpha A+\beta B}{\alpha+\beta}$ (khác phía) hoặc $\dfrac{\alpha A-\beta B}{\alpha-\beta}$ (cùng phía, $\alpha\ne\beta$).
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trong không gian $Oxyz$, cho $A(2;1;4)$, $B(2;4;1)$, $C(1;1;0)$. Viết phương trình mặt phẳng $(P)$ đi qua $C$ sao cho $d(A,(P))+2d(B,(P))$ lớn nhất.
+
+\textit{Lời giải.}
+
+$\overrightarrow{CA}=(1;0;4)$, $\overrightarrow{CB}=(1;3;1)$.
+
+\textbf{Cùng phía:} $\overrightarrow{CA}+2\overrightarrow{CB}=(3;6;6)$, độ dài $9$. \textbf{Khác phía:} $\overrightarrow{CA}-2\overrightarrow{CB}=(-1;-6;2)$, độ dài $\sqrt{41}<9$.
+
+Chọn $\vec{n}=(1;2;2)$: $\overrightarrow{CA}\cdot\vec{n}=9$, $\overrightarrow{CB}\cdot\vec{n}=9$ cùng dấu, đúng là cùng phía.
+
+Giá trị lớn nhất bằng $9$, $(P)\colon x+2y+2z-3=0$.
+
+\textbf{Giải thích bằng tâm tỉ cự.} $I=\dfrac{A+2B}{3}=(2;3;2)$, tổng bằng $3d(I,(P))\le3IC=3\cdot3=9$.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Trong không gian $Oxyz$, cho $A(-2;1;-1)$, $B(4;3;2)$, $C(1;2;0)$. Viết phương trình mặt phẳng $(P)$ đi qua $C$ sao cho $d(A,(P))+d(B,(P))$ lớn nhất.
+
+\textit{Lời giải.}
+
+$\overrightarrow{CA}=(-3;-1;-1)$, $\overrightarrow{CB}=(3;1;2)$.
+
+\textbf{Cùng phía:} $\overrightarrow{CA}+\overrightarrow{CB}=(0;0;1)$, độ dài $1$ (tức là $2IC$ với $I$ là trung điểm $AB)$.
+
+\textbf{Khác phía (suy biến):} tổng khoảng cách không vượt quá $AB=\left|\overrightarrow{CB}-\overrightarrow{CA}\right|=\sqrt{36+4+9}=7$.
+
+$7>1$ nên giá trị lớn nhất bằng $7$, $(P)$ qua $C$ và vuông góc với $AB$: $6(x-1)+2(y-2)+3z=0\Leftrightarrow6x+2y+3z-10=0$.
+
+\textbf{Nhận xét.} Nếu chỉ dùng trung điểm $I$ thì được $2IC=1$, sai.
+\end{vidumau}
+
+\subsubsection{Dạng 12. Ứng dụng: đồng phẳng, tỉ số độ dài, diện tích, thể tích}
+\begin{phuongphap}
+\begin{itemize}
+\item Với $O\notin(ABC)$: $\overrightarrow{OM}=x\overrightarrow{OA}+y\overrightarrow{OB}+z\overrightarrow{OC}$ và $M\in(ABC)$ khi và chỉ khi $x+y+z=1$.
+\item $\alpha\overrightarrow{IA}+\beta\overrightarrow{IB}+\gamma\overrightarrow{IC}=\vec0$ với $\alpha,\beta,\gamma>0$: $S_{IBC}:S_{ICA}:S_{IAB}=\alpha:\beta:\gamma$. Tương tự với thể tích trong tứ diện.
+\item Mặt phẳng cắt $SA$, $SB$, $SC$, $SI$ tại $A'$, $B'$, $C'$, $I'$: $(\alpha+\beta+\gamma)\dfrac{SI}{SI'}=\alpha\dfrac{SA}{SA'}+\beta\dfrac{SB}{SB'}+\gamma\dfrac{SC}{SC'}$.
+\item Đáy là hình bình hành: $\dfrac{SA}{SA'}+\dfrac{SC}{SC'}=\dfrac{SB}{SB'}+\dfrac{SD}{SD'}$.
+\end{itemize}
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Cho tam giác $ABC$ có diện tích $S$ và điểm $I$ thỏa mãn $2\overrightarrow{IA}+3\overrightarrow{IB}+4\overrightarrow{IC}=\vec{0}$. Tính diện tích các tam giác $IBC$, $ICA$, $IAB$ theo $S$.
+
+\textit{Lời giải.}
+
+Gọi $D=AI\cap BC$. Gộp $B, C$: $3\overrightarrow{DB}+4\overrightarrow{DC}=\vec{0}$, do đó $2\overrightarrow{IA}+7\overrightarrow{ID}=\vec{0}$, suy ra $\dfrac{ID}{AD}=\dfrac{2}{9}$.
+
+Hai tam giác $IBC$, $ABC$ chung đáy $BC$ nên $\dfrac{S_{IBC}}{S}=\dfrac{ID}{AD}=\dfrac{2}{9}$.
+
+Tương tự: $S_{ICA}=\dfrac{3}{9}S=\dfrac{1}{3}S$, $S_{IAB}=\dfrac{4}{9}S$. Kiểm tra: tổng bằng $S$.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Mặt phẳng $(P)$ cắt các cạnh $SA, SB, SC$ lần lượt tại $A', B', C'$ với $SA'=\dfrac{1}{2}SA$, $SB'=\dfrac{2}{3}SB$, $SC'=\dfrac{1}{2}SC$. Mặt phẳng $(P)$ cắt cạnh $SD$ tại $D'$. Tính $\dfrac{SD'}{SD}$.
+
+\textit{Lời giải.}
+
+$\overrightarrow{SA}+\overrightarrow{SC}=\overrightarrow{SB}+\overrightarrow{SD}$. Đặt $\dfrac{SD}{SD'}=d$: $2\overrightarrow{SA'}+2\overrightarrow{SC'}=\dfrac{3}{2}\overrightarrow{SB'}+d\overrightarrow{SD'}$.
+
+Bốn điểm $A', B', C', D'$ đồng phẳng nên $2+2=\dfrac{3}{2}+d$, suy ra $d=\dfrac{5}{2}$. Vậy $\dfrac{SD'}{SD}=\dfrac{2}{5}$.
+
+\textbf{Cách khác.} Gọi $O$ là tâm đáy, $I=SO\cap(P)$: $2\dfrac{SO}{SI}=\dfrac{SA}{SA'}+\dfrac{SC}{SC'}=\dfrac{SB}{SB'}+\dfrac{SD}{SD'}$, cho cùng kết quả.
+\end{vidumau}
+
+\subsubsection{Dạng 13. Bài toán thực tế về tâm tỉ cự}
+\begin{phuongphap}
+\begin{enumerate}
+\item Chọn hệ trục và đơn vị, ghi trọng số của từng điểm (khối lượng, số tấn hàng, số dân, hệ số lực).
+\item Viết biểu thức cần tối ưu, tìm tâm tỉ cự $I$ ứng với các trọng số.
+\item Xét ràng buộc của $M$: mặt đất, con đường, đoạn đường, mái vòm. Nếu hình chiếu nằm ngoài đoạn cho phép thì lấy đầu mút gần hơn.
+\end{enumerate}
+Cách này chỉ dùng khi chi phí tỉ lệ với bình phương khoảng cách.
+\end{phuongphap}
+\begin{vidumau}
+\textbf{Ví dụ 1.} Trong mặt phẳng tọa độ $(Oxy)$ (đơn vị: km), ba xưởng đặt tại $A(2;6;0)$, $B(6;2;0)$, $C(6;4;0)$, mỗi ngày chuyển lần lượt $1$; $1$; $2$ tấn hàng về một kho $M$ nằm trên con đường thẳng $d\colon \left\{\begin{aligned} &x=t \\ &y=1+t \\ &z=0 \end{aligned}\right.$. Chi phí vận chuyển từ mỗi xưởng (đơn vị: trăm nghìn đồng) bằng tích của số tấn hàng và bình phương khoảng cách đến kho. Tìm vị trí kho để tổng chi phí thấp nhất.
+
+\textit{Lời giải.}
+
+Tổng chi phí $T=MA^2+MB^2+2MC^2$. $s=4$, $I=\left(\dfrac{2+6+12}{4};\dfrac{6+2+8}{4};0\right)=(5;4;0)$.
+
+$T=4MI^2+IA^2+IB^2+2IC^2=4MI^2+13+5+2=4MI^2+20$.
+
+$M_0(0;1;0)$, $\overrightarrow{M_0I}=(5;3;0)$, $\vec{u}=(1;1;0)$: $t=\dfrac{5+3}{2}=4$, $M(4;5;0)$, $MI^2=1+1=2$.
+
+Đặt kho tại $M(4;5;0)$, chi phí thấp nhất $4\cdot2+20=28$ (trăm nghìn đồng), tức là $2{,}8$ triệu đồng mỗi ngày.
+\end{vidumau}
+\begin{vidumau}
+\textbf{Ví dụ 2.} Một khung kim loại nhẹ hình tam giác $ABC$ vuông tại $A$, $AB=40$ cm, $AC=30$ cm. Người ta gắn vào $A, B, C$ các quả nặng $5$ kg, $3$ kg, $2$ kg (bỏ qua khối lượng khung). Cần buộc dây treo tại điểm $I$ nào để khung nằm ngang?
+
+\textit{Lời giải.}
+
+Khung nằm ngang khi dây treo đi qua trọng tâm của hệ: $5\overrightarrow{IA}+3\overrightarrow{IB}+2\overrightarrow{IC}=\vec{0}$.
+
+Chọn $A(0;0;0)$, $B(40;0;0)$, $C(0;30;0)$: $I=\left(\dfrac{3\cdot40}{10};\dfrac{2\cdot30}{10};0\right)=(12;6;0)$.
+
+Điểm $I$ cách $AC$ $12$ cm, cách $AB$ $6$ cm.
+
+\textbf{Theo vectơ:} $\overrightarrow{AI}=\dfrac{3}{10}\overrightarrow{AB}+\dfrac{2}{10}\overrightarrow{AC}$, không cần tọa độ.
+\end{vidumau}
+
+\textit{Nguồn đề bài và ví dụ: thầy Lương Văn Huy (Thanh Trì, Hà Nội), chuyên đề “Tâm tỉ cự và các dạng suy biến”.}

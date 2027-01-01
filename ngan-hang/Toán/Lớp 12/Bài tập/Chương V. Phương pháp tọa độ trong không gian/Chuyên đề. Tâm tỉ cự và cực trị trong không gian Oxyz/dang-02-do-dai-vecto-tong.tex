@@ -1,0 +1,192 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương V. Phương pháp tọa độ trong không gian
+% Bài: Chuyên đề. Tâm tỉ cự và cực trị trong không gian Oxyz · Độ dài vectơ tổng nhỏ nhất, M thuộc mặt phẳng hoặc đường thẳng
+% Số câu: 12
+% Nguồn: Thầy Lương Văn Huy (Thanh Trì, Hà Nội), chuyên đề "Tâm tỉ cự và các dạng suy biến"; lời giải soạn mới
+
+\dangbt{Độ dài vectơ tổng nhỏ nhất, M thuộc mặt phẳng hoặc đường thẳng}
+
+%=== Câu 1 ===%
+\begin{ex}
+	% ID: T12TTC-D02-C01-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(1;3;2)$, $B(3;-1;4)$. Điểm $M$ thuộc mặt phẳng $(Oxy)$ sao cho $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|$ nhỏ nhất có tọa độ là
+	\choice
+	{$(2;1;3)$}
+	{$(0;0;3)$}
+	{\True $(2;1;0)$}
+	{$(4;2;0)$}
+	\loigiai{
+		Trung điểm của $AB$ là $I(2;1;3)$ và $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|=2MI$.\\
+		$MI$ nhỏ nhất khi $M$ là hình chiếu của $I$ trên $(Oxy)$: $M(2;1;0)$.
+	}
+\end{ex}
+
+%=== Câu 2 ===%
+\begin{ex}
+	% ID: T12TTC-D02-C02-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(2;0;1)$, $B(0;3;-1)$, $C(1;0;3)$ và mặt phẳng $(P)\colon 2x-y+2z+6=0$. Khi $M$ chạy trên $(P)$, giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|$ bằng
+	\choice
+	{$3$}
+	{$1$}
+	{$27$}
+	{\True $9$}
+	\loigiai{
+		Trọng tâm $G(1;1;1)$ và biểu thức bằng $3MG$.\\
+		$d(G,(P))=\dfrac{|2-1+2+6|}{3}=3$ nên giá trị nhỏ nhất là $3\cdot3=9$.
+	}
+\end{ex}
+
+%=== Câu 3 ===%
+\begin{ex}
+	% ID: T12TTC-D02-C03-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(3;1;5)$, $B(0;4;-1)$. Điểm $M$ thuộc trục $Oz$ sao cho $\left|\overrightarrow{MA}+2\overrightarrow{MB}\right|$ nhỏ nhất là
+	\choice
+	{$(1;3;0)$}
+	{\True $(0;0;1)$}
+	{$(0;0;2)$}
+	{$(0;0;3)$}
+	\loigiai{
+		$\overrightarrow{IA}+2\overrightarrow{IB}=\vec0$ cho $I(1;3;1)$, biểu thức bằng $3MI$. Hình chiếu của $I$ trên $Oz$ là $M(0;0;1)$.
+	}
+\end{ex}
+
+%=== Câu 4 ===%
+\begin{ex}
+	% ID: T12TTC-D02-C04-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(2;1;3)$, $B(0;1;-1)$ và mặt phẳng $(P)\colon x+y+z-3=0$. Khi $M$ chạy trên $(P)$, giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|$ bằng
+	\choice
+	{$2\sqrt{3}$}
+	{$\sqrt{3}$}
+	{$2\sqrt{5}$}
+	{\True $0$}
+	\loigiai{
+		Trung điểm $I(1;1;1)$ của $AB$ thỏa mãn $1+1+1-3=0$ nên $I\in(P)$.\\
+		Biểu thức bằng $2MI\ge0$, dấu bằng khi $M\equiv I$.
+	}
+\end{ex}
+
+%=== Câu 5 ===%
+\begin{ex}
+	% ID: T12TTC-D02-C05-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;3)$, $B(-3;2;5)$ và đường thẳng $d\colon \left\{\begin{aligned} &x=1+t \\ &y=2-t \\ &z=2t \end{aligned}\right.$. Khi $M$ chạy trên $d$, giá trị nhỏ nhất của $\left|3\overrightarrow{MA}-\overrightarrow{MB}\right|$ bằng
+	\choice
+	{\True $2\sqrt{2}$}
+	{$4\sqrt{2}$}
+	{$\sqrt{2}$}
+	{$2\sqrt{6}$}
+	\loigiai{
+		$3\overrightarrow{IA}-\overrightarrow{IB}=\vec0$ cho $I=\dfrac{3A-B}{2}=(3;2;2)$, biểu thức bằng $2MI$.\\
+		Với $M(1+t;2-t;2t)$: $MI^2=(t-2)^2+t^2+(2t-2)^2=6t^2-12t+8=6(t-1)^2+2\ge2$.\\
+		Giá trị nhỏ nhất là $2\sqrt2$.
+	}
+\end{ex}
+
+%=== Câu 6 ===%
+\begin{ex}
+	% ID: T12TTC-D02-C06-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;0)$, $B(2;1;3)$, $C(-2;1;1)$. Khi $M$ chạy trên mặt phẳng $(Oyz)$, giá trị nhỏ nhất của $\left|2\overrightarrow{MA}+\overrightarrow{MB}-\overrightarrow{MC}\right|$ bằng
+	\choice
+	{$2$}
+	{\True $6$}
+	{$3$}
+	{$4$}
+	\loigiai{
+		Tổng hệ số bằng $2$, $x_I=\dfrac{2\cdot1+2-(-2)}{2}=3$.\\
+		Giá trị nhỏ nhất là $2\,d(I,(Oyz))=2\cdot3=6$.
+	}
+\end{ex}
+
+%=== Câu 7 ===%
+\begin{ex}
+	% ID: T12TTC-D02-C07-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;0;2)$, $B(2;3;1)$, $C(0;1;1)$ và mặt phẳng $(P)\colon 2x+2y+z-3=0$. Điểm $M$ chạy trên $(P)$.
+	\choiceTF
+	{\True Điểm $I$ thỏa mãn $\overrightarrow{IA}+\overrightarrow{IB}-\overrightarrow{IC}=\vec{0}$ là $I(3;2;2)$}
+	{$\left|\overrightarrow{MA}+\overrightarrow{MB}-\overrightarrow{MC}\right|=3MI$}
+	{\True Giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}-\overrightarrow{MC}\right|$ bằng $3$}
+	{Biểu thức đạt giá trị nhỏ nhất tại $M(5;4;3)$}
+	\loigiai{
+		\begin{itemchoice}
+		\item $I=A+B-C=(3;2;2)$.
+		\item Tổng hệ số $1+1-1=1$ nên biểu thức bằng $MI$.
+		\item $d(I,(P))=\dfrac{|6+4+2-3|}{3}=3$.
+		\item Hình chiếu của $I$ trên $(P)$: $M=(3-2;2-2;2-1)=(1;0;1)$. Điểm $(5;4;3)$ không thuộc $(P)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%=== Câu 8 ===%
+\begin{ex}
+	% ID: T12TTC-D02-C08-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(4;3;-1)$, $B(1;3;2)$ và đường thẳng $\Delta\colon \dfrac{x-2}{1}=\dfrac{y+1}{2}=\dfrac{z}{2}$. Điểm $M$ chạy trên $\Delta$.
+	\choiceTF
+	{\True $2\overrightarrow{MA}+\overrightarrow{MB}=3\overrightarrow{MI}$ với $I(3;3;0)$}
+	{\True $\left|2\overrightarrow{MA}+\overrightarrow{MB}\right|$ nhỏ nhất khi $M(3;1;2)$}
+	{Giá trị nhỏ nhất của $\left|2\overrightarrow{MA}+\overrightarrow{MB}\right|$ bằng $2\sqrt{2}$}
+	{\True Khi $M$ là giao điểm của $\Delta$ và $(Oxy)$ thì $\left|2\overrightarrow{MA}+\overrightarrow{MB}\right|=3\sqrt{17}$}
+	\loigiai{
+		\begin{itemchoice}
+		\item $I=\dfrac{2A+B}{3}=(3;3;0)$.
+		\item $M(2+t;-1+2t;2t)$: $MI^2=(t-1)^2+(2t-4)^2+4t^2=9t^2-18t+17$ nhỏ nhất khi $t=1$, $M(3;1;2)$.
+		\item Khi đó $MI=\sqrt{8}=2\sqrt2$ nên giá trị nhỏ nhất là $3\cdot2\sqrt2=6\sqrt2$.
+		\item Giao điểm với $(Oxy)$ là $M(2;-1;0)$, $MI=\sqrt{1+16}=\sqrt{17}$ nên biểu thức bằng $3\sqrt{17}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%=== Câu 9 ===%
+\begin{ex}
+	% ID: T12TTC-D02-C09-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(2;1;1)$, $B(0;1;0)$, $C(2;1;3)$ và mặt phẳng $(P)\colon x-2y+2z+1=0$. Điểm $M(a;b;c)$ thuộc $(P)$ sao cho $\left|3\overrightarrow{MA}-2\overrightarrow{MB}+\overrightarrow{MC}\right|$ nhỏ nhất. Tính $a+b+c$.
+	\shortans[oly]{7}
+	\loigiai{
+		Tổng hệ số bằng $2$: $I=\left(\dfrac{6-0+2}{2};\dfrac{3-2+1}{2};\dfrac{3-0+3}{2}\right)=(4;1;3)$.\\
+		$M$ là hình chiếu của $I$ trên $(P)$: $\dfrac{4-2+6+1}{9}=1$ nên $M=(4-1;1+2;3-2)=(3;3;1)$. Vậy $a+b+c=7$.
+	}
+\end{ex}
+
+%=== Câu 10 ===%
+\begin{ex}
+	% ID: T12TTC-D02-C10-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho bốn điểm $A(1;2;3)$, $B(3;4;5)$, $C(4;1;6)$, $D(0;5;2)$. Khi $M$ chạy trên trục $Ox$, tính giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}\right|$.
+	\shortans[oly]{20}
+	\loigiai{
+		Trọng tâm của hệ bốn điểm là $I(2;3;4)$, biểu thức bằng $4MI$.\\
+		$d(I,Ox)=\sqrt{3^2+4^2}=5$ nên giá trị nhỏ nhất là $4\cdot5=20$.
+	}
+\end{ex}
+
+%=== Câu 11 ===%
+\begin{ex}
+	% ID: T12TTC-D02-C11-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(3;0;2)$, $B(0;3;2)$ và mặt phẳng $(P)\colon x+y+z=0$. Khi $M$ chạy trên $(P)$, tính giá trị nhỏ nhất của $\left|\overrightarrow{MA}+2\overrightarrow{MB}\right|$ (làm tròn kết quả đến hàng phần trăm).
+	\shortans[oly]{8{,}66}
+	\loigiai{
+		$I=\dfrac{A+2B}{3}=(1;2;2)$, biểu thức bằng $3MI$.\\
+		Giá trị nhỏ nhất: $3\cdot\dfrac{|1+2+2|}{\sqrt3}=5\sqrt3\approx8{,}66$.
+	}
+\end{ex}
+
+%=== Câu 12 ===%
+\begin{ex}
+	% ID: T12TTC-D02-C12-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(2;1;0)$, $B(0;-1;2)$ và mặt phẳng $(P)\colon 2x-y+2z+m=0$ với $m>0$. Biết khi $M$ chạy trên $(P)$, giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|$ bằng $6$. Tìm $m$.
+	\shortans[oly]{5}
+	\loigiai{
+		Trung điểm $I(1;0;1)$, giá trị nhỏ nhất là $2\,d(I,(P))=6$ nên $d(I,(P))=3$.\\
+		$\dfrac{|4+m|}{3}=3\Leftrightarrow m=5$ hoặc $m=-13$. Vì $m>0$ nên $m=5$.
+	}
+\end{ex}

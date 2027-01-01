@@ -1,0 +1,194 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương V. Phương pháp tọa độ trong không gian
+% Bài: Chuyên đề. Tâm tỉ cự và cực trị trong không gian Oxyz · Mặt phẳng thay đổi: tổng khoảng cách từ các điểm đến mặt phẳng
+% Số câu: 12
+% Nguồn: Thầy Lương Văn Huy (Thanh Trì, Hà Nội), chuyên đề "Tâm tỉ cự và các dạng suy biến"; lời giải soạn mới
+
+\dangbt{Mặt phẳng thay đổi: tổng khoảng cách từ các điểm đến mặt phẳng}
+
+%=== Câu 1 ===%
+\begin{ex}
+	% ID: T12TTC-D11-C01-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;1)$, $B(0;1;2)$, $C(1;1;1)$. Mặt phẳng $(P)$ thay đổi nhưng luôn đi qua gốc tọa độ $O$. Giá trị lớn nhất của $d(A,(P))+d(B,(P))+d(C,(P))$ bằng
+	\choice
+	{\True $6$}
+	{$3$}
+	{$\sqrt{6}+\sqrt{5}+\sqrt{3}$}
+	{$2$}
+	\loigiai{
+		Gọi $\vec n$ là vectơ pháp tuyến đơn vị. Tổng bằng $\left|\overrightarrow{OA}\cdot\vec n\right|+\left|\overrightarrow{OB}\cdot\vec n\right|+\left|\overrightarrow{OC}\cdot\vec n\right|=\vec n\cdot\left(\pm\overrightarrow{OA}\pm\overrightarrow{OB}\pm\overrightarrow{OC}\right)$.\\
+		Độ dài $\left|\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}\right|=|(2;4;4)|=6$; các cách chọn dấu khác cho $|(0;2;2)|$, $|(2;2;0)|$, $|(0;0;2)|$ đều nhỏ hơn. Giá trị lớn nhất bằng $6$.
+	}
+\end{ex}
+
+%=== Câu 2 ===%
+\begin{ex}
+	% ID: T12TTC-D11-C02-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(2;-1;3)$, $B(3;0;4)$, $C(1;0;2)$. Mặt phẳng đi qua $C$ sao cho $2d(A,(P))+d(B,(P))$ lớn nhất có phương trình
+	\choice
+	{$x-y+z-3=0$}
+	{$2x-y+2z=0$}
+	{\True $2x-y+2z-6=0$}
+	{$2x+y+2z-6=0$}
+	\loigiai{
+		$\overrightarrow{CA}=(1;-1;1)$, $\overrightarrow{CB}=(2;0;2)$. $2\overrightarrow{CA}+\overrightarrow{CB}=(4;-2;4)$ dài $6$; $2\overrightarrow{CA}-\overrightarrow{CB}=(0;-2;0)$ dài $2$.\\
+		Chọn $\vec n=(2;-1;2)$, mặt phẳng qua $C$: $2(x-1)-y+2(z-2)=0\Leftrightarrow2x-y+2z-6=0$.
+	}
+\end{ex}
+
+%=== Câu 3 ===%
+\begin{ex}
+	% ID: T12TTC-D11-C03-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(4;1;0)$, $B(1;1;3)$. Mặt phẳng $(P)$ thay đổi, luôn cắt đoạn thẳng $AB$ và thỏa mãn $d(A,(P))=2d(B,(P))\neq0$. Khi đó $(P)$ luôn đi qua điểm cố định
+	\choice
+	{$(-2;1;6)$}
+	{$\left(\dfrac{5}{2};1;\dfrac{3}{2}\right)$}
+	{$(3;1;1)$}
+	{\True $(2;1;2)$}
+	\loigiai{
+		$A$, $B$ khác phía nên $(P)$ cắt đoạn $AB$ tại $I$ với $IA=2IB$, tức là $\overrightarrow{IA}+2\overrightarrow{IB}=\vec0$.\\
+		$I=\dfrac{A+2B}{3}=(2;1;2)$.
+	}
+\end{ex}
+
+%=== Câu 4 ===%
+\begin{ex}
+	% ID: T12TTC-D11-C04-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;3)$, $B(3;4;1)$. Mặt phẳng $(P)$ thay đổi, không cắt đoạn thẳng $AB$ và thỏa mãn $d(A,(P))=3d(B,(P))$. Khi đó $(P)$ luôn đi qua điểm cố định
+	\choice
+	{$(2;3;2)$}
+	{$(5;6;-1)$}
+	{\True $(4;5;0)$}
+	{$\left(\dfrac{5}{2};\dfrac{7}{2};\dfrac{3}{2}\right)$}
+	\loigiai{
+		$A$, $B$ cùng phía nên $(P)$ cắt đường thẳng $AB$ tại $J$ ngoài đoạn với $\overrightarrow{JA}=3\overrightarrow{JB}$.\\
+		$J=\dfrac{A-3B}{1-3}=(4;5;0)$.
+	}
+\end{ex}
+
+%=== Câu 5 ===%
+\begin{ex}
+	% ID: T12TTC-D11-C05-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;5)$, $B(2;2;-1)$. Mặt phẳng $(P)$ thay đổi nhưng luôn chứa trục $Oz$. Giá trị lớn nhất của $d(A,(P))+d(B,(P))$ bằng
+	\choice
+	{$\sqrt{37}$}
+	{\True $5$}
+	{$\sqrt{41}$}
+	{$\dfrac{5}{2}$}
+	\loigiai{
+		$(P)$ chứa $Oz$ nên khoảng cách chỉ phụ thuộc hình chiếu trên $(Oxy)$: $A'(1;2;0)$, $B'(2;2;0)$.\\
+		$\left|\overrightarrow{OA'}+\overrightarrow{OB'}\right|=|(3;4;0)|=5$, $\left|\overrightarrow{OA'}-\overrightarrow{OB'}\right|=1$. Giá trị lớn nhất bằng $5$.
+	}
+\end{ex}
+
+%=== Câu 6 ===%
+\begin{ex}
+	% ID: T12TTC-D11-C06-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;5)$, $B(2;2;-1)$. Có bao nhiêu mặt phẳng chứa trục $Oz$ và cách đều hai điểm $A, B$?
+	\choice
+	{\True $2$}
+	{$0$}
+	{$1$}
+	{Vô số}
+	\loigiai{
+		Mặt phẳng cách đều $A$, $B$ thì song song với (hoặc chứa) $AB$, hoặc đi qua trung điểm $I\left(\dfrac32;2;2\right)$ của $AB$.\\
+		Mặt phẳng chứa $Oz$ và song song với $AB$: $y=0$. Mặt phẳng chứa $Oz$ và qua $I$: $4x-3y=0$. Có $2$ mặt phẳng.
+	}
+\end{ex}
+
+%=== Câu 7 ===%
+\begin{ex}
+	% ID: T12TTC-D11-C07-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;2)$, $B(3;0;2)$. Mặt phẳng $(P)$ thay đổi nhưng luôn đi qua gốc tọa độ $O$. Đặt $S=d(A,(P))+d(B,(P))$ và gọi $I$ là trung điểm $AB$.
+	\choiceTF
+	{\True Nếu $A, B$ cùng phía so với $(P)$ thì $S=2d(I,(P))$}
+	{\True Nếu $A, B$ khác phía so với $(P)$ thì $S\le2\sqrt{2}$}
+	{\True Giá trị lớn nhất của $S$ bằng $6$}
+	{$S$ lớn nhất khi $(P)$ có phương trình $x+2y+2z=0$}
+	\loigiai{
+		\begin{itemchoice}
+		\item Cùng phía thì tổng khoảng cách bằng hai lần khoảng cách từ trung điểm.
+		\item Khác phía: $S=\left|\vec n\cdot\overrightarrow{AB}\right|\le AB=\sqrt{4+4}=2\sqrt2$ ($\vec n$ đơn vị).
+		\item $2\,d(I,(P))\le2OI=\left|\overrightarrow{OA}+\overrightarrow{OB}\right|=|(4;2;4)|=6>2\sqrt2$.
+		\item Khi đó $(P)\perp OI$, pháp tuyến $(2;1;2)$: $2x+y+2z=0$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%=== Câu 8 ===%
+\begin{ex}
+	% ID: T12TTC-D11-C08-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(0;0;3)$, $B(3;0;0)$. Mặt phẳng $(P)$ thay đổi và không đi qua $A$, $B$.
+	\choiceTF
+	{\True Nếu $d(A,(P))=2d(B,(P))$ và $A, B$ khác phía so với $(P)$ thì $(P)$ luôn đi qua $I(2;0;1)$}
+	{\True Nếu $d(A,(P))=2d(B,(P))$ và $A, B$ cùng phía so với $(P)$ thì $(P)$ luôn đi qua $J(6;0;-3)$}
+	{Nếu $d(A,(P))=d(B,(P))$ và $A, B$ cùng phía so với $(P)$ thì $(P)$ luôn đi qua một điểm cố định}
+	{\True Nếu $A, B$ khác phía so với $(P)$ thì $d(A,(P))+d(B,(P))\le3\sqrt{2}$}
+	\loigiai{
+		\begin{itemchoice}
+		\item $I=\dfrac{A+2B}{3}=(2;0;1)$.
+		\item $J=\dfrac{A-2B}{1-2}=2B-A=(6;0;-3)$.
+		\item Khi đó $(P)\parallel AB$; các mặt phẳng song song với $AB$ không có điểm chung cố định.
+		\item $d(A,(P))+d(B,(P))\le AB=3\sqrt2$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%=== Câu 9 ===%
+\begin{ex}
+	% ID: T12TTC-D11-C09-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho $A(2;3;2)$, $B(2;1;4)$, $C(2;3;5)$, $D(1;1;1)$. Mặt phẳng $(P)$ thay đổi nhưng luôn đi qua $D$. Tính giá trị lớn nhất của $d(A,(P))+d(B,(P))+2d(C,(P))$.
+	\shortans[oly]{14}
+	\loigiai{
+		$\overrightarrow{DA}=(1;2;1)$, $\overrightarrow{DB}=(1;0;3)$, $\overrightarrow{DC}=(1;2;4)$. $\overrightarrow{DA}+\overrightarrow{DB}+2\overrightarrow{DC}=(4;6;12)$, độ dài $14$.\\
+		Các cách chọn dấu khác cho độ dài nhỏ hơn: $|(2;6;6)|$, $|(0;2;-6)|$, $|(0;2;-4)|$.\\
+		Với $\vec n=(2;3;6)$, ba tích vô hướng cùng dương nên dấu bằng xảy ra. Giá trị lớn nhất bằng $14$.
+	}
+\end{ex}
+
+%=== Câu 10 ===%
+\begin{ex}
+	% ID: T12TTC-D11-C10-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho $A(2;-2;-3)$, $B(-2;2;4)$. Mặt phẳng $(P)$ thay đổi nhưng luôn đi qua gốc tọa độ $O$. Tính giá trị lớn nhất của $d(A,(P))+d(B,(P))$.
+	\shortans[oly]{9}
+	\loigiai{
+		$\overrightarrow{OA}+\overrightarrow{OB}=(0;0;1)$ dài $1$ (cùng phía); $\overrightarrow{OA}-\overrightarrow{OB}=(4;-4;-7)$ dài $9$ (khác phía).\\
+		Giá trị lớn nhất bằng $AB=9$, đạt khi $(P)\perp AB$.
+	}
+\end{ex}
+
+%=== Câu 11 ===%
+\begin{ex}
+	% ID: T12TTC-D11-C11-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho $A(1;4;5)$, $B(2;1;3)$, $C(1;1;2)$. Mặt phẳng $(P)\colon x+by+cz+d=0$ đi qua $C$ sao cho $2d(A,(P))+3d(B,(P))$ lớn nhất. Tính $b+c+d$.
+	\shortans[oly]{-4}
+	\loigiai{
+		$\overrightarrow{CA}=(0;3;3)$, $\overrightarrow{CB}=(1;0;1)$. $2\overrightarrow{CA}+3\overrightarrow{CB}=(3;6;9)$ dài hơn $2\overrightarrow{CA}-3\overrightarrow{CB}=(-3;6;3)$.\\
+		Chọn $\vec n=(1;2;3)$: $(x-1)+2(y-1)+3(z-2)=0\Leftrightarrow x+2y+3z-9=0$.\\
+		$b+c+d=2+3-9=-4$.
+	}
+\end{ex}
+
+%=== Câu 12 ===%
+\begin{ex}
+	% ID: T12TTC-D11-C12-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho $A(0;3;5)$, $B(2;4;4)$, $C(5;4;6)$ và đường thẳng $\Delta\colon \left\{\begin{aligned} &x=1+t \\ &y=2 \\ &z=1 \end{aligned}\right.$. Mặt phẳng $(P)$ thay đổi nhưng luôn chứa $\Delta$. Tính giá trị lớn nhất của $d(A,(P))+d(B,(P))+d(C,(P))$.
+	\shortans[oly]{13}
+	\loigiai{
+		$\Delta$ song song với $Ox$ và qua $N(0;2;1)$. Chiếu lên mặt phẳng $(Oyz)$: $\overrightarrow{NA_1}=(1;4)$, $\overrightarrow{NB_1}=(2;3)$, $\overrightarrow{NC_1}=(2;5)$ (theo $y$, $z$).\\
+		Tổng là $(5;12)$, độ dài $13$; ba vectơ có các tọa độ dương nên mọi cách chọn dấu khác cho độ dài nhỏ hơn. Giá trị lớn nhất bằng $13$.
+	}
+\end{ex}

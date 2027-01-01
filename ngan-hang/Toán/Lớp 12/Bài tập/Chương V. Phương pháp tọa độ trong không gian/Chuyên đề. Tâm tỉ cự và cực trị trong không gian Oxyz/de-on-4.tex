@@ -1,0 +1,449 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương V. Phương pháp tọa độ trong không gian
+% Bài: Chuyên đề. Tâm tỉ cự và cực trị trong không gian Oxyz
+% Số câu: 28
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T12TTC-D08-C05-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(0;2;1)$, $B(2;2;5)$, $C(5;3;7)$, $D(5;5;7)$. Tập hợp các điểm $M$ thỏa mãn $\left(\overrightarrow{MA}+\overrightarrow{MB}\right)\cdot\left(\overrightarrow{MC}+\overrightarrow{MD}\right)=0$ là mặt cầu có bán kính bằng
+	\choice
+	{$\dfrac{3}{2}$}
+	{$9$}
+	{\True $3$}
+	{$6$}
+	\loigiai{
+		Trung điểm của $AB$, $CD$ là $I(1;2;3)$, $J(5;4;7)$. Điều kiện trở thành $\overrightarrow{MI}\cdot\overrightarrow{MJ}=0$: mặt cầu đường kính $IJ$.\\
+		$IJ=\sqrt{16+4+16}=6$ nên bán kính bằng $3$.
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T12TTC-D02-C04-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(2;1;3)$, $B(0;1;-1)$ và mặt phẳng $(P)\colon x+y+z-3=0$. Khi $M$ chạy trên $(P)$, giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|$ bằng
+	\choice
+	{$2\sqrt{3}$}
+	{$\sqrt{3}$}
+	{$2\sqrt{5}$}
+	{\True $0$}
+	\loigiai{
+		Trung điểm $I(1;1;1)$ của $AB$ thỏa mãn $1+1+1-3=0$ nên $I\in(P)$.\\
+		Biểu thức bằng $2MI\ge0$, dấu bằng khi $M\equiv I$.
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T12TTC-D12-C04-TN
+	% Mức: VD
+	Cho tứ diện $ABCD$ và điểm $I$ thỏa mãn $\overrightarrow{IA}+\overrightarrow{IB}+\overrightarrow{IC}+3\overrightarrow{ID}=\vec{0}$. Tỉ số thể tích $\dfrac{V_{I.ABC}}{V_{ABCD}}$ bằng
+	\choice
+	{$\dfrac{3}{4}$}
+	{\True $\dfrac{1}{2}$}
+	{$\dfrac{1}{6}$}
+	{$\dfrac{1}{3}$}
+	\loigiai{
+		$\dfrac{V_{I.ABC}}{V_{ABCD}}$ ứng với hệ số của $D$: $\dfrac{3}{1+1+1+3}=\dfrac12$.
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T12TTC-D09-C03-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(1;2;4)$, $B(3;0;2)$. Khi $M$ chạy trên mặt phẳng $(Oxy)$, giá trị nhỏ nhất của $\overrightarrow{MA}\cdot\overrightarrow{MB}$ bằng
+	\choice
+	{$9$}
+	{\True $6$}
+	{$3$}
+	{$-3$}
+	\loigiai{
+		Trung điểm $I(2;1;3)$, $AB^2=12$. $\overrightarrow{MA}\cdot\overrightarrow{MB}=MI^2-3\ge3^2-3=6$.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T12TTC-D12-C06-TN
+	% Mức: VD
+	Cho tam giác $ABC$ và điểm $I$ thỏa mãn $\overrightarrow{IA}+2\overrightarrow{IB}+3\overrightarrow{IC}=\vec{0}$. Đường thẳng $AI$ cắt $BC$ tại $D$. Tỉ số $\dfrac{AI}{ID}$ bằng
+	\choice
+	{$\dfrac{3}{2}$}
+	{$\dfrac{1}{5}$}
+	{$6$}
+	{\True $5$}
+	\loigiai{
+		$D\in BC$ với $2\overrightarrow{DB}+3\overrightarrow{DC}=\vec0$ nên $2\overrightarrow{IB}+3\overrightarrow{IC}=5\overrightarrow{ID}$, suy ra $\overrightarrow{IA}+5\overrightarrow{ID}=\vec0$.\\
+		$\dfrac{AI}{ID}=5$.
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T12TTC-D05-C03-TN
+	% Mức: TH
+	Cho hình bình hành $ABCD$ và điểm $M$ tùy ý trong không gian. Giá trị của $\left|\overrightarrow{MA}-\overrightarrow{MB}+\overrightarrow{MC}-\overrightarrow{MD}\right|$ bằng
+	\choice
+	{\True $0$}
+	{$2AB$}
+	{$AC$}
+	{$4MO$ với $O$ là tâm hình bình hành}
+	\loigiai{
+		$\overrightarrow{MA}-\overrightarrow{MB}=\overrightarrow{BA}$ và $\overrightarrow{MC}-\overrightarrow{MD}=\overrightarrow{DC}$. Vì $ABCD$ là hình bình hành nên $\overrightarrow{BA}+\overrightarrow{DC}=\vec0$. Giá trị bằng $0$.
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T12TTC-D11-C06-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;5)$, $B(2;2;-1)$. Có bao nhiêu mặt phẳng chứa trục $Oz$ và cách đều hai điểm $A, B$?
+	\choice
+	{\True $2$}
+	{$0$}
+	{$1$}
+	{Vô số}
+	\loigiai{
+		Mặt phẳng cách đều $A$, $B$ thì song song với (hoặc chứa) $AB$, hoặc đi qua trung điểm $I\left(\dfrac32;2;2\right)$ của $AB$.\\
+		Mặt phẳng chứa $Oz$ và song song với $AB$: $y=0$. Mặt phẳng chứa $Oz$ và qua $I$: $4x-3y=0$. Có $2$ mặt phẳng.
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T12TTC-D10-C01-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;1;3)$, $B(-1;1;5)$, $C(2;5;-7)$, $D(4;5;-9)$. Khi $M$ chạy trên $(Oxy)$, giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|+\left|\overrightarrow{MC}+\overrightarrow{MD}\right|$ bằng
+	\choice
+	{\True $26$}
+	{$13$}
+	{$2\sqrt{41}$}
+	{$24$}
+	\loigiai{
+		Trung điểm của $AB$, $CD$ là $I(0;1;4)$, $J(3;5;-8)$; biểu thức bằng $2(MI+MJ)$.\\
+		$z_I>0>z_J$ nên $I$, $J$ khác phía so với $(Oxy)$: giá trị nhỏ nhất là $2IJ=2\sqrt{9+16+144}=26$.
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T12TTC-D03-C06-TN
+	% Mức: VD
+	Cho tam giác $ABC$ có trọng tâm $G$. Với mọi điểm $M$, tổng $MA^2+MB^2+MC^2$ bằng
+	\choice
+	{$3MG^2+AB^2+BC^2+CA^2$}
+	{$3MG^2+\dfrac{AB^2+BC^2+CA^2}{2}$}
+	{$MG^2+\dfrac{AB^2+BC^2+CA^2}{3}$}
+	{\True $3MG^2+\dfrac{AB^2+BC^2+CA^2}{3}$}
+	\loigiai{
+		$MA^2+MB^2+MC^2=3MG^2+GA^2+GB^2+GC^2$.\\
+		Mà $GA^2+GB^2+GC^2=\dfrac{AB^2+BC^2+CA^2}{3}$.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T12TTC-D07-C02-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;1;1)$, $B(2;0;1)$, $C(2;-2;5)$. Điểm $M$ để $2MA^2-MB^2+6MC$ nhỏ nhất là
+	\choice
+	{$(-1;4;-1)$}
+	{$(2;-2;5)$}
+	{\True $(1;0;3)$}
+	{$(0;2;1)$}
+	\loigiai{
+		Gọi $P$ là biểu thức đã cho. Tổng hệ số phần bình phương bằng $1$, $I=2A-B=(0;2;1)$, $IC=\sqrt{4+16+16}=6$.\\
+		$P\ge MI^2+6(6-MI)+c=(MI-3)^2+27+c$. Dấu bằng khi $M$ thuộc đoạn $IC$ và $MI=3$, tức là $M$ là trung điểm $IC$: $M(1;0;3)$.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T12TTC-D05-C01-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(2;1;0)$, $B(0;3;4)$, $C(1;0;1)$. Với mọi điểm $M$, giá trị của $\left|\overrightarrow{MA}+\overrightarrow{MB}-2\overrightarrow{MC}\right|$ bằng
+	\choice
+	{$\sqrt{5}$}
+	{$6$}
+	{\True $2\sqrt{5}$}
+	{$0$}
+	\loigiai{
+		Tổng hệ số bằng $0$ nên vectơ không đổi, bằng $\overrightarrow{OA}+\overrightarrow{OB}-2\overrightarrow{OC}=(0;4;2)$. Độ dài bằng $\sqrt{20}=2\sqrt5$.
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T12TTC-D03-C03-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(1;2;0)$, $B(3;1;4)$. Điểm $M$ thuộc trục $Oy$ sao cho $2MA^2-MB^2$ nhỏ nhất là
+	\choice
+	{$\left(0;\dfrac{5}{3};0\right)$}
+	{$(0;1;0)$}
+	{\True $(0;3;0)$}
+	{$(0;-3;0)$}
+	\loigiai{
+		Tổng hệ số bằng $1>0$, $I=2A-B=(-1;3;-4)$. Biểu thức bằng $MI^2$ cộng hằng số.\\
+		Hình chiếu của $I$ trên $Oy$ là $M(0;3;0)$.
+	}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+	% ID: T12TTC-D02-C01-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(1;3;2)$, $B(3;-1;4)$. Điểm $M$ thuộc mặt phẳng $(Oxy)$ sao cho $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|$ nhỏ nhất có tọa độ là
+	\choice
+	{$(2;1;3)$}
+	{$(0;0;3)$}
+	{\True $(2;1;0)$}
+	{$(4;2;0)$}
+	\loigiai{
+		Trung điểm của $AB$ là $I(2;1;3)$ và $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|=2MI$.\\
+		$MI$ nhỏ nhất khi $M$ là hình chiếu của $I$ trên $(Oxy)$: $M(2;1;0)$.
+	}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+	% ID: T12TTC-D06-C05-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;0;0)$, $B(0;1;0)$ và đường thẳng $d\colon \left\{\begin{aligned} &x=1+2t \\ &y=t \\ &z=3 \end{aligned}\right.$. Khi $M$ chạy trên $d$, khẳng định nào đúng về $T=MA^2-MB^2$?
+	\choice
+	{$T$ có giá trị nhỏ nhất, không có giá trị lớn nhất}
+	{$T$ là hằng số}
+	{$T$ có giá trị lớn nhất, không có giá trị nhỏ nhất}
+	{\True $T$ không có giá trị nhỏ nhất và không có giá trị lớn nhất}
+	\loigiai{
+		$T=-2x+2y$. Với $M(1+2t;t;3)$: $T=-2(1+2t)+2t=-2-2t$.\\
+		$T$ là hàm bậc nhất theo $t$ nên không có giá trị nhỏ nhất, không có giá trị lớn nhất.
+	}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+	% ID: T12TTC-D05-C05-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;3)$, $B(3;3;5)$. Khi $M$ chạy trên mặt phẳng $(Oxy)$, giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|+\left|\overrightarrow{MA}-\overrightarrow{MB}\right|$ bằng
+	\choice
+	{$14$}
+	{$8$}
+	{$7$}
+	{\True $11$}
+	\loigiai{
+		$\left|\overrightarrow{MA}-\overrightarrow{MB}\right|=AB=\sqrt{4+1+4}=3$ không đổi.\\
+		Trung điểm $I$ của $AB$ có cao độ $4$ nên $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|=2MI\ge2\cdot4=8$. Giá trị nhỏ nhất: $8+3=11$.
+	}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+	% ID: T12TTC-D08-C03-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(1;2;0)$, $B(3;0;2)$. Tập hợp các điểm $M$ thỏa mãn $MA^2+MB^2=k$ chỉ gồm đúng một điểm khi
+	\choice
+	{\True $k=6$}
+	{$k=3$}
+	{$k=12$}
+	{$k=0$}
+	\loigiai{
+		$MA^2+MB^2=2MI^2+\dfrac{AB^2}{2}=2MI^2+6$. Tập hợp chỉ gồm một điểm khi $MI=0$, tức là $k=6$.
+	}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+	% ID: T12TTC-D03-C01-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(1;2;3)$, $B(3;0;1)$. Điểm $M$ thuộc mặt phẳng $(Oxy)$ sao cho $MA^2+MB^2$ nhỏ nhất là
+	\choice
+	{$(4;2;0)$}
+	{$(2;1;2)$}
+	{$(1;2;0)$}
+	{\True $(2;1;0)$}
+	\loigiai{
+		$MA^2+MB^2=2MI^2+\dfrac{AB^2}{2}$ với $I(2;1;2)$ là trung điểm $AB$.\\
+		Nhỏ nhất khi $M$ là hình chiếu của $I$ trên $(Oxy)$: $M(2;1;0)$.
+	}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+	% ID: T12TTC-D10-C04-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(4;2;3)$, $B(2;0;5)$, $C(1;2;2)$. Khi $M$ chạy trên $(Oxy)$, giá trị lớn nhất của $\bigg|\left|\overrightarrow{MA}+\overrightarrow{MB}\right|-2MC\bigg|$ bằng
+	\choice
+	{$3$}
+	{\True $6$}
+	{$2\sqrt{41}$}
+	{$12$}
+	\loigiai{
+		Trung điểm $I(3;1;4)$ của $AB$; biểu thức bằng $2|MI-MC|\le2IC=2\sqrt{4+1+4}=6$.\\
+		$I$, $C$ cùng phía và $z_I\ne z_C$ nên đường thẳng $IC$ cắt $(Oxy)$, dấu bằng xảy ra.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}
+	% ID: T12TTC-D11-C07-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;2)$, $B(3;0;2)$. Mặt phẳng $(P)$ thay đổi nhưng luôn đi qua gốc tọa độ $O$. Đặt $S=d(A,(P))+d(B,(P))$ và gọi $I$ là trung điểm $AB$.
+	\choiceTF
+	{\True Nếu $A, B$ cùng phía so với $(P)$ thì $S=2d(I,(P))$}
+	{\True Nếu $A, B$ khác phía so với $(P)$ thì $S\le2\sqrt{2}$}
+	{\True Giá trị lớn nhất của $S$ bằng $6$}
+	{$S$ lớn nhất khi $(P)$ có phương trình $x+2y+2z=0$}
+	\loigiai{
+		\begin{itemchoice}
+		\item Cùng phía thì tổng khoảng cách bằng hai lần khoảng cách từ trung điểm.
+		\item Khác phía: $S=\left|\vec n\cdot\overrightarrow{AB}\right|\le AB=\sqrt{4+4}=2\sqrt2$ ($\vec n$ đơn vị).
+		\item $2\,d(I,(P))\le2OI=\left|\overrightarrow{OA}+\overrightarrow{OB}\right|=|(4;2;4)|=6>2\sqrt2$.
+		\item Khi đó $(P)\perp OI$, pháp tuyến $(2;1;2)$: $2x+y+2z=0$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+	% ID: T12TTC-D13-C07-DS
+	% Mức: VD
+	Trong mặt phẳng tọa độ (đơn vị: km), ba cửa hàng $A(1;3;0)$, $B(5;1;0)$, $C(1;5;0)$ mỗi tuần nhận lần lượt $2$; $1$; $1$ tấn hàng từ kho $M$. Chi phí mỗi tuần (triệu đồng) là $T=2MA^2+MB^2+MC^2$.
+	\choiceTF
+	{\True Nếu được chọn tùy ý, kho nên đặt tại $I(2;3;0)$}
+	{\True Chi phí thấp nhất khi được chọn kho tùy ý là $20$ triệu đồng}
+	{Đặt kho tại trọng tâm tam giác $ABC$ cũng cho chi phí thấp nhất}
+	{\True Nếu kho phải nằm trên con đường $d\colon \left\{\begin{aligned} &x=t \\ &y=1 \\ &z=0 \end{aligned}\right.$ thì chi phí thấp nhất là $36$ triệu đồng}
+	\loigiai{
+		\begin{itemchoice}
+		\item $I=\left(\dfrac{2+5+1}{4};\dfrac{6+1+5}{4};0\right)=(2;3;0)$.
+		\item $2IA^2+IB^2+IC^2=2\cdot1+13+5=20$.
+		\item Trọng tâm $\left(\dfrac73;3;0\right)$ khác $I$ nên chi phí lớn hơn $20$.
+		\item Hình chiếu của $I$ trên $d$ là $(2;1;0)$, $MI^2=4$ nên $T_{\min}=4\cdot4+20=36$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+	% ID: T12TTC-D03-C07-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;0;1)$, $B(1;1;0)$, $C(1;2;1)$ và mặt phẳng $(P)\colon x+2y-2z+8=0$. Xét $T=MA^2-2MB^2+3MC^2$ với $M\in(P)$.
+	\choiceTF
+	{\True Tâm tỉ cự ứng với $T$ là $I(1;2;2)$}
+	{\True $T=2MI^2-2$}
+	{Giá trị nhỏ nhất của $T$ bằng $18$}
+	{\True $T$ đạt giá trị nhỏ nhất tại $M(0;0;4)$}
+	\loigiai{
+		\begin{itemchoice}
+		\item Tổng hệ số bằng $2$: $I=\left(\dfrac{1-2+3}{2};\dfrac{0-2+6}{2};\dfrac{1-0+3}{2}\right)=(1;2;2)$.
+		\item $IA^2-2IB^2+3IC^2=5-2\cdot5+3\cdot1=-2$.
+		\item $d(I,(P))=\dfrac{|1+4-4+8|}{3}=3$ nên giá trị nhỏ nhất là $2\cdot9-2=16$.
+		\item Hình chiếu của $I$ trên $(P)$: $M=(1-1;2-2;2+2)=(0;0;4)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+	% ID: T12TTC-D04-C08-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;2)$, $B(-1;-2;-2)$ và mặt cầu $(S)\colon x^2+y^2+z^2=9$. Điểm $M$ chạy trên $(S)$.
+	\choiceTF
+	{\True $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|$ luôn bằng $6$}
+	{$MA^2+MB^2$ luôn bằng $18$}
+	{\True $\overrightarrow{MA}\cdot\overrightarrow{MB}=0$ với mọi $M\in(S)$}
+	{\True Giá trị lớn nhất của $MA+MB$ bằng $6\sqrt{2}$}
+	\loigiai{
+		\begin{itemchoice}
+		\item Trung điểm của $AB$ là $O$, tâm của $(S)$. Biểu thức bằng $2MO=6$.
+		\item $MA^2+MB^2=2MO^2+\dfrac{AB^2}{2}=18+\dfrac{36}{2}=36$.
+		\item $AB=6=2R$ nên $AB$ là đường kính, $\widehat{AMB}=90^\circ$ (hoặc $M$ trùng $A$, $B$).
+		\item $(MA+MB)^2\le2(MA^2+MB^2)=72$ nên $MA+MB\le6\sqrt2$, dấu bằng khi $MA=MB$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 23 =====
+\begin{ex}
+	% ID: T12TTC-D09-C12-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;-1;5)$, $B(-2;1;-1)$ và điểm $M(0;0;m)$. Có bao nhiêu số nguyên $m$ để góc $AMB$ là góc tù?
+	\shortans[oly]{7}
+	\loigiai{
+		$\overrightarrow{MA}=(1;-1;5-m)$, $\overrightarrow{MB}=(-2;1;-1-m)$. $\overrightarrow{MA}\cdot\overrightarrow{MB}=-3+(m-5)(m+1)=m^2-4m-8$.\\
+		Góc $AMB$ tù khi $m^2-4m-8<0\Leftrightarrow2-2\sqrt3<m<2+2\sqrt3$ (góc bẹt không xảy ra vì $Oz$ không cắt $AB$).\\
+		$m\in\{-1;0;1;2;3;4;5\}$: có $7$ giá trị.
+	}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+	% ID: T12TTC-D07-C09-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho $A(1;2;0)$, $B(0;1;1)$, $C(-1;0;-4)$. Điểm $M(a;b;c)$ sao cho $3MA^2-2MB^2+3MC$ nhỏ nhất. Tính $a+b+c$.
+	\shortans[oly]{2{,}5}
+	\loigiai{
+		$I=3A-2B=(3;4;-2)$, tổng hệ số phần bình phương bằng $1$. $\overrightarrow{IC}=(-4;-4;-2)$, $IC=6$.\\
+		Đỉnh tại $MI=\dfrac32<6$ nên $\overrightarrow{IM}=\dfrac{3/2}{6}\overrightarrow{IC}=\dfrac14\overrightarrow{IC}=(-1;-1;-0{,}5)$.\\
+		$M(2;3;-2{,}5)$, $a+b+c=2{,}5$.
+	}
+\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+	% ID: T12TTC-D08-C10-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;1;2)$, $B(4;5;2)$. Tập hợp các điểm $M$ thỏa mãn $2MA=3MB$ là một mặt cầu. Tính bán kính của mặt cầu đó.
+	\shortans[oly]{6}
+	\loigiai{
+		$MA=\dfrac32MB$, $AB=5$. $R=\dfrac{\frac32\cdot5}{\left|1-\frac94\right|}=\dfrac{7{,}5}{1{,}25}=6$.
+	}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+	% ID: T12TTC-D05-C11-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(3;3;3)$, $B(0;2;1)$, $C(0;1;-1)$ và mặt phẳng $(P)\colon 2x-2y+z+16=0$. Xét các điểm $M$ thỏa mãn $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|=\left|2\overrightarrow{MA}-\overrightarrow{MB}-\overrightarrow{MC}\right|$. Tính khoảng cách nhỏ nhất từ $M$ đến $(P)$.
+	\shortans[oly]{2}
+	\loigiai{
+		Vế phải: $2\overrightarrow{OA}-\overrightarrow{OB}-\overrightarrow{OC}=(6;3;6)$, độ dài $9$. Vế trái bằng $3MG$ với $G(1;2;1)$ nên $MG=3$.\\
+		$M$ thuộc mặt cầu tâm $G$, $R=3$. $d(G,(P))=\dfrac{|2-4+1+16|}{3}=5$.\\
+		Khoảng cách nhỏ nhất: $5-3=2$.
+	}
+\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+	% ID: T12TTC-D08-C09-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;0;1)$, $B(2;2;0)$, $C(0;1;2)$. Tìm số thực $k$ để tập hợp các điểm $M$ thỏa mãn $MA^2+MB^2+MC^2=k$ là mặt cầu có bán kính bằng $2$.
+	\shortans[oly]{18}
+	\loigiai{
+		$G(1;1;1)$, $GA^2+GB^2+GC^2=1+3+2=6$ nên $3MG^2+6=k$.\\
+		$R=2\Rightarrow k=3\cdot4+6=18$.
+	}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+	% ID: T12TTC-D10-C12-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho $A(4;4;1)$, $B(4;6;-1)$, $C(0;8;5)$, $D(2;8;5)$ và đường thẳng $d\colon \left\{\begin{aligned} &x=1 \\ &y=1 \\ &z=t \end{aligned}\right.$. Khi $M$ chạy trên $d$, tính giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|+\left|\overrightarrow{MC}+\overrightarrow{MD}\right|$.
+	\shortans[oly]{26}
+	\loigiai{
+		Trung điểm $I(4;5;0)$, $J(1;8;5)$. Khoảng cách đến $d$: $\sqrt{9+16}=5$ và $7$; hình chiếu trên $d$ có $z=0$ và $z=5$, cách nhau $5$.\\
+		$MI+MJ\ge\sqrt{5^2+(5+7)^2}=13$. Giá trị nhỏ nhất: $26$.
+	}
+\end{ex}

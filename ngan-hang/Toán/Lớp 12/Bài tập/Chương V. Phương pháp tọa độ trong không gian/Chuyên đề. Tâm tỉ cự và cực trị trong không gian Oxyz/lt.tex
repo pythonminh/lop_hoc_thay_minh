@@ -1,0 +1,81 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương V. Phương pháp tọa độ trong không gian
+% Bài: Chuyên đề. Tâm tỉ cự và cực trị trong không gian Oxyz
+% Nguồn: Thầy Lương Văn Huy (Thanh Trì, Hà Nội), chuyên đề "Tâm tỉ cự và các dạng suy biến"; lời giải soạn mới
+
+\subsection{Lý thuyết trọng tâm}
+\subsubsection{1. Tâm tỉ cự của hệ điểm}
+\begin{kienthuc}
+Cho $n$ điểm $A_1$, $A_2$, \ldots, $A_n$ và $n$ số thực $\alpha_1$, $\alpha_2$, \ldots, $\alpha_n$ có tổng $s\ne0$. Có đúng một điểm $I$ thỏa mãn
+\[\alpha_1\overrightarrow{IA_1}+\alpha_2\overrightarrow{IA_2}+\cdots+\alpha_n\overrightarrow{IA_n}=\vec0,\]
+gọi là \textbf{tâm tỉ cự} của hệ điểm. Với mọi điểm $O$: $\overrightarrow{OI}=\dfrac1s\left(\alpha_1\overrightarrow{OA_1}+\cdots+\alpha_n\overrightarrow{OA_n}\right)$, nên
+\[x_I=\dfrac{\alpha_1x_1+\cdots+\alpha_nx_n}{s},\quad y_I=\dfrac{\alpha_1y_1+\cdots+\alpha_ny_n}{s},\quad z_I=\dfrac{\alpha_1z_1+\cdots+\alpha_nz_n}{s}.\]
+\end{kienthuc}
+\begin{chuy}
+Hình dung: coi $\alpha_i$ là khối lượng vật đặt tại $A_i$ thì $I$ là điểm cân bằng. Nhân cả bộ hệ số với một số khác $0$ thì $I$ không đổi. Có thể thay một nhóm điểm bằng tâm tỉ cự của nhóm, với hệ số bằng tổng hệ số của nhóm (tổng này khác $0$).
+\end{chuy}
+
+\subsubsection{2. Hai công thức thu gọn}
+\begin{kienthuc}
+Với mọi điểm $M$ và $s\ne0$:
+\begin{itemize}
+\item $\alpha_1\overrightarrow{MA_1}+\cdots+\alpha_n\overrightarrow{MA_n}=s\,\overrightarrow{MI}$;
+\item $\alpha_1MA_1^2+\cdots+\alpha_nMA_n^2=s\cdot MI^2+\left(\alpha_1IA_1^2+\cdots+\alpha_nIA_n^2\right)$.
+\end{itemize}
+Phần trong ngoặc là hằng số, nên bài toán về $M$ chỉ còn là bài toán về khoảng cách $MI$.
+\end{kienthuc}
+
+\subsubsection{3. Trường hợp suy biến: tổng hệ số bằng 0}
+\begin{kienthuc}
+Khi $s=0$, tâm tỉ cự không xác định. Đặt $\vec v=\alpha_1\overrightarrow{OA_1}+\cdots+\alpha_n\overrightarrow{OA_n}$ (không phụ thuộc cách chọn $O$).
+\begin{itemize}
+\item Tổng vectơ không đổi: $\alpha_1\overrightarrow{MA_1}+\cdots+\alpha_n\overrightarrow{MA_n}=\vec v$ với mọi $M$.
+\item Tổng bình phương là biểu thức bậc nhất: $\alpha_1MA_1^2+\cdots+\alpha_nMA_n^2=-2\overrightarrow{OM}\cdot\vec v+\alpha_1OA_1^2+\cdots+\alpha_nOA_n^2$.
+\item Nếu thêm $\vec v=\vec0$ thì tổng bình phương là hằng số.
+\end{itemize}
+\end{kienthuc}
+\begin{chuy}
+$ABCD$ là hình bình hành thì $\overrightarrow{MA}-\overrightarrow{MB}+\overrightarrow{MC}-\overrightarrow{MD}=\vec0$. Nếu $ABCD$ là hình chữ nhật thì $MA^2+MC^2=MB^2+MD^2$.
+\end{chuy}
+
+\subsubsection{4. Các tâm tỉ cự quen thuộc}
+Kí hiệu $a=BC$, $b=CA$, $c=AB$.
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Điểm} & \textbf{Bộ hệ số} \\
+\hline
+Trung điểm của $AB$ & $(1;1)$ \\
+\hline
+Trọng tâm tam giác $ABC$ & $(1;1;1)$ \\
+\hline
+Trọng tâm tứ diện $ABCD$ & $(1;1;1;1)$ \\
+\hline
+Đỉnh $D$ của hình bình hành $ABCD$ & $(1;-1;1)$ với $A$, $B$, $C$ \\
+\hline
+Chân phân giác trong góc $A$ & $(b;c)$ với $B$, $C$ \\
+\hline
+Tâm đường tròn nội tiếp & $(a;b;c)$ \\
+\hline
+Tâm đường tròn bàng tiếp góc $A$ & $(-a;b;c)$ \\
+\hline
+Trực tâm (tam giác không vuông) & $(\tan A;\tan B;\tan C)$ \\
+\hline
+Tâm đường tròn ngoại tiếp & $(\sin2A;\sin2B;\sin2C)$ \\
+\hline
+Điểm $I$ trong tam giác & $(S_{IBC};S_{ICA};S_{IAB})$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{5. Nhìn đề, chọn cách làm}
+\begin{kienthuc}
+\begin{enumerate}
+\item Cộng các hệ số trước tiên để biết bài thường ($s\ne0$) hay suy biến ($s=0$).
+\item $s\ne0$: tìm $I$ rồi thu gọn. $s=0$: tính $\vec v$ hoặc khai triển thành biểu thức bậc nhất.
+\item Xét miền của $M$ (không gian, mặt phẳng, đường thẳng, đoạn thẳng, mặt cầu) rồi kết luận.
+\end{enumerate}
+\end{kienthuc}
+
+\textit{Nguồn đề bài và ví dụ: thầy Lương Văn Huy (Thanh Trì, Hà Nội), chuyên đề “Tâm tỉ cự và các dạng suy biến”.}

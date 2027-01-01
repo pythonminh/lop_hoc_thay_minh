@@ -421,6 +421,8 @@
     }
   }
   const NEWS = [
+    ["292", "01/01/2027", ["Toán 12 Chương V: thêm chuyên đề Tâm tỉ cự và cực trị trong không gian Oxyz, gồm lý thuyết, phương pháp 13 dạng, 156 câu có lời giải và 4 đề ôn"]],
+    ["291", "01/01/2027", ["Toán 9: thêm 30 đề ôn thi vào lớp 10 có lời giải"]],
     ["290", "01/01/2027", ["Vật lí 12 Bài 11: bỏ 65 câu trùng ở Luyện thêm và dạng Các thông số trạng thái; bài đang làm, câu đánh dấu và link đề cũ vẫn mở đúng câu"]],
     ["289", "01/01/2027", ["ADMIN: hình xoay ghi được số đo lên cạnh (ví dụ SA = 5, AB = 12), số đi theo cạnh khi xoay và có trong mã TikZ; AI chỉ ghi số đề cho. Bấm vào một đoạn để tự ghi, sửa hoặc xóa số đo"]],
     ["287", "01/01/2027", ["ADMIN: đề ngắn không ghi tên khối (ví dụ SA ⊥ (ABC), giao tuyến của hai mặt phẳng) cũng được AI dựng thành hình xoay được; khai báo sai thì AI tự sửa tới 3 lượt. Hình nào còn là hình phẳng thì ghi rõ lý do và có nút 🔄 Dựng hình xoay được"]],

@@ -1,0 +1,189 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương V. Phương pháp tọa độ trong không gian
+% Bài: Chuyên đề. Tâm tỉ cự và cực trị trong không gian Oxyz · Tập hợp điểm M và các trường hợp suy biến
+% Số câu: 12
+% Nguồn: Thầy Lương Văn Huy (Thanh Trì, Hà Nội), chuyên đề "Tâm tỉ cự và các dạng suy biến"; lời giải soạn mới
+
+\dangbt{Tập hợp điểm M và các trường hợp suy biến}
+
+%=== Câu 1 ===%
+\begin{ex}
+	% ID: T12TTC-D08-C01-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(1;0;2)$, $B(3;1;1)$, $C(2;-1;3)$. Tập hợp các điểm $M$ thỏa mãn $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|=12$ là
+	\choice
+	{\True mặt cầu bán kính $4$}
+	{mặt cầu bán kính $36$}
+	{mặt phẳng}
+	{mặt cầu bán kính $12$}
+	\loigiai{
+		$3MG=12\Leftrightarrow MG=4$: mặt cầu tâm $G$, bán kính $4$.
+	}
+\end{ex}
+
+%=== Câu 2 ===%
+\begin{ex}
+	% ID: T12TTC-D08-C02-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(2;0;1)$, $B(2;3;1)$. Tập hợp các điểm $M$ thỏa mãn $MA=2MB$ là mặt cầu có phương trình
+	\choice
+	{$(x-2)^2+(y-2)^2+(z-1)^2=4$}
+	{\True $(x-2)^2+(y-4)^2+(z-1)^2=4$}
+	{$(x-2)^2+(y+1)^2+(z-1)^2=4$}
+	{$(x-2)^2+(y-4)^2+(z-1)^2=2$}
+	\loigiai{
+		$MA^2=4MB^2\Leftrightarrow(x-2)^2+y^2+(z-1)^2=4\left[(x-2)^2+(y-3)^2+(z-1)^2\right]$.\\
+		$\Leftrightarrow(x-2)^2+(z-1)^2+y^2-8y+12=0\Leftrightarrow(x-2)^2+(y-4)^2+(z-1)^2=4$.
+	}
+\end{ex}
+
+%=== Câu 3 ===%
+\begin{ex}
+	% ID: T12TTC-D08-C03-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(1;2;0)$, $B(3;0;2)$. Tập hợp các điểm $M$ thỏa mãn $MA^2+MB^2=k$ chỉ gồm đúng một điểm khi
+	\choice
+	{\True $k=6$}
+	{$k=3$}
+	{$k=12$}
+	{$k=0$}
+	\loigiai{
+		$MA^2+MB^2=2MI^2+\dfrac{AB^2}{2}=2MI^2+6$. Tập hợp chỉ gồm một điểm khi $MI=0$, tức là $k=6$.
+	}
+\end{ex}
+
+%=== Câu 4 ===%
+\begin{ex}
+	% ID: T12TTC-D08-C04-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(2;0;1)$, $B(0;2;1)$, $C(4;1;0)$, $D(2;1;-2)$. Tập hợp các điểm $M$ thỏa mãn $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|=\left|\overrightarrow{MC}+\overrightarrow{MD}\right|$ là mặt phẳng có phương trình
+	\choice
+	{$x-z-4=0$}
+	{\True $x-z-2=0$}
+	{$x-z+2=0$}
+	{$x+z-2=0$}
+	\loigiai{
+		Trung điểm của $AB$, $CD$ là $I(1;1;1)$, $J(3;1;-1)$. Điều kiện trở thành $MI=MJ$.\\
+		Mặt phẳng trung trực của $IJ$ đi qua $(2;1;0)$, vectơ pháp tuyến $(1;0;-1)$: $x-z-2=0$.
+	}
+\end{ex}
+
+%=== Câu 5 ===%
+\begin{ex}
+	% ID: T12TTC-D08-C05-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(0;2;1)$, $B(2;2;5)$, $C(5;3;7)$, $D(5;5;7)$. Tập hợp các điểm $M$ thỏa mãn $\left(\overrightarrow{MA}+\overrightarrow{MB}\right)\cdot\left(\overrightarrow{MC}+\overrightarrow{MD}\right)=0$ là mặt cầu có bán kính bằng
+	\choice
+	{$\dfrac{3}{2}$}
+	{$9$}
+	{\True $3$}
+	{$6$}
+	\loigiai{
+		Trung điểm của $AB$, $CD$ là $I(1;2;3)$, $J(5;4;7)$. Điều kiện trở thành $\overrightarrow{MI}\cdot\overrightarrow{MJ}=0$: mặt cầu đường kính $IJ$.\\
+		$IJ=\sqrt{16+4+16}=6$ nên bán kính bằng $3$.
+	}
+\end{ex}
+
+%=== Câu 6 ===%
+\begin{ex}
+	% ID: T12TTC-D08-C06-TN
+	% Mức: VD
+	Cho ba điểm $A, B, C$ không thẳng hàng. Tập hợp các điểm $M$ thỏa mãn $MA^2+MB^2-2MC^2=k$ ($k$ là số thực cho trước) là
+	\choice
+	{mặt cầu với mọi $k$}
+	{mặt phẳng khi $k=0$, mặt cầu khi $k\neq0$}
+	{mặt cầu khi $k>0$, tập rỗng khi $k<0$}
+	{\True mặt phẳng với mọi $k$}
+	\loigiai{
+		Tổng hệ số bằng $0$ nên vế trái là biểu thức bậc nhất theo $x$, $y$, $z$ với $\vec v=\overrightarrow{CA}+\overrightarrow{CB}\ne\vec0$ (vì $A$, $B$, $C$ không thẳng hàng).\\
+		Tập hợp là mặt phẳng vuông góc với $\vec v$ với mọi $k$.
+	}
+\end{ex}
+
+%=== Câu 7 ===%
+\begin{ex}
+	% ID: T12TTC-D08-C07-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;1;1)$, $B(4;4;1)$.
+	\choiceTF
+	{\True Tập hợp các điểm $M$ thỏa mãn $MA=MB$ là mặt phẳng $x+y-5=0$}
+	{\True Tập hợp các điểm $M$ thỏa mãn $MA=2MB$ là mặt cầu bán kính $2\sqrt{2}$}
+	{Tập hợp các điểm $M$ thỏa mãn $MA^2+MB^2=9$ là một mặt cầu}
+	{\True Không có điểm $M$ nào thỏa mãn $MA^2+MB^2=8$}
+	\loigiai{
+		\begin{itemchoice}
+		\item Mặt phẳng trung trực của $AB$ qua $\left(\dfrac52;\dfrac52;1\right)$, pháp tuyến $(1;1;0)$: $x+y-5=0$.
+		\item $R=\dfrac{2\cdot AB}{|1-4|}=\dfrac{2\cdot3\sqrt2}{3}=2\sqrt2$.
+		\item $MA^2+MB^2=2MI^2+\dfrac{AB^2}{2}=2MI^2+9$; cho bằng $9$ thì $MI=0$, chỉ có một điểm.
+		\item $MA^2+MB^2\ge9>8$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%=== Câu 8 ===%
+\begin{ex}
+	% ID: T12TTC-D08-C08-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;2)$, $B(3;0;1)$, $C(2;1;6)$. Gọi $(S)$ là tập hợp các điểm $M$ thỏa mãn $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|=\left|\overrightarrow{MA}+\overrightarrow{MB}-2\overrightarrow{MC}\right|$.
+	\choiceTF
+	{\True $(S)$ là mặt cầu có tâm $G(2;1;3)$}
+	{Bán kính của $(S)$ bằng $9$}
+	{\True $(S)$ đi qua điểm $C$}
+	{$(S)$ cắt mặt phẳng $(Oxy)$ theo một đường tròn}
+	\loigiai{
+		\begin{itemchoice}
+		\item Vế trái bằng $3MG$ với $G(2;1;3)$.
+		\item Vế phải: $\overrightarrow{OA}+\overrightarrow{OB}-2\overrightarrow{OC}=(0;0;-9)$, độ dài $9$. $3MG=9$ nên $R=3$.
+		\item $GC=|6-3|=3=R$.
+		\item $d(G,(Oxy))=3=R$ nên $(S)$ tiếp xúc với $(Oxy)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%=== Câu 9 ===%
+\begin{ex}
+	% ID: T12TTC-D08-C09-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;0;1)$, $B(2;2;0)$, $C(0;1;2)$. Tìm số thực $k$ để tập hợp các điểm $M$ thỏa mãn $MA^2+MB^2+MC^2=k$ là mặt cầu có bán kính bằng $2$.
+	\shortans[oly]{18}
+	\loigiai{
+		$G(1;1;1)$, $GA^2+GB^2+GC^2=1+3+2=6$ nên $3MG^2+6=k$.\\
+		$R=2\Rightarrow k=3\cdot4+6=18$.
+	}
+\end{ex}
+
+%=== Câu 10 ===%
+\begin{ex}
+	% ID: T12TTC-D08-C10-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;1;2)$, $B(4;5;2)$. Tập hợp các điểm $M$ thỏa mãn $2MA=3MB$ là một mặt cầu. Tính bán kính của mặt cầu đó.
+	\shortans[oly]{6}
+	\loigiai{
+		$MA=\dfrac32MB$, $AB=5$. $R=\dfrac{\frac32\cdot5}{\left|1-\frac94\right|}=\dfrac{7{,}5}{1{,}25}=6$.
+	}
+\end{ex}
+
+%=== Câu 11 ===%
+\begin{ex}
+	% ID: T12TTC-D08-C11-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;1;1)$, $B(3;3;3)$. Có bao nhiêu số nguyên $k$ không vượt quá $20$ để tập hợp các điểm $M$ thỏa mãn $MA^2+3MB^2=k$ là một mặt cầu?
+	\shortans[oly]{11}
+	\loigiai{
+		$I$ thỏa mãn $\overrightarrow{IA}+3\overrightarrow{IB}=\vec0$, $IA^2+3IB^2=\dfrac{1\cdot3}{4}AB^2=\dfrac34\cdot12=9$ nên $4MI^2+9=k$.\\
+		Là mặt cầu khi $k>9$. Các số nguyên $k$ từ $10$ đến $20$: $11$ số.
+	}
+\end{ex}
+
+%=== Câu 12 ===%
+\begin{ex}
+	% ID: T12TTC-D08-C12-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;1;1)$, $B(1;1;0)$, $C(0;-1;0)$. Tập hợp các điểm $M$ thỏa mãn $2MA^2-MB^2-MC^2=-15$ là một mặt phẳng. Tính khoảng cách từ gốc tọa độ $O$ đến mặt phẳng đó.
+	\shortans[oly]{3}
+	\loigiai{
+		$\vec v=2\overrightarrow{OA}-\overrightarrow{OB}-\overrightarrow{OC}=(1;2;2)$, $2OA^2-OB^2-OC^2=6-2-1=3$.\\
+		$-2(x+2y+2z)+3=-15\Leftrightarrow x+2y+2z-9=0$. Khoảng cách từ $O$: $\dfrac93=3$.
+	}
+\end{ex}

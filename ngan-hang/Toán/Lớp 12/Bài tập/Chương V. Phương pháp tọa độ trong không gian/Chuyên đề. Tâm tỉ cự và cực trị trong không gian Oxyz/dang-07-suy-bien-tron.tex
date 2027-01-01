@@ -1,0 +1,199 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương V. Phương pháp tọa độ trong không gian
+% Bài: Chuyên đề. Tâm tỉ cự và cực trị trong không gian Oxyz · Suy biến trộn: tổng bình phương cộng khoảng cách bậc nhất
+% Số câu: 12
+% Nguồn: Thầy Lương Văn Huy (Thanh Trì, Hà Nội), chuyên đề "Tâm tỉ cự và các dạng suy biến"; lời giải soạn mới
+
+\dangbt{Suy biến trộn: tổng bình phương cộng khoảng cách bậc nhất}
+
+%=== Câu 1 ===%
+\begin{ex}
+	% ID: T12TTC-D07-C01-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;3)$, $B(3;0;1)$, $C(4;3;3)$. Giá trị nhỏ nhất của $P=MA^2+MB^2+4MC$ bằng
+	\choice
+	{\True $16$}
+	{$24$}
+	{$10$}
+	{$18$}
+	\loigiai{
+		Trung điểm $I(2;1;2)$ của $AB$, $AB^2=12$ nên $P=2MI^2+4MC+6$; $IC=3$.\\
+		$MC\ge3-MI$ nên $P\ge2MI^2-4MI+18=2(MI-1)^2+16\ge16$.\\
+		Dấu bằng khi $M$ thuộc đoạn $IC$ và $MI=1$.
+	}
+\end{ex}
+
+%=== Câu 2 ===%
+\begin{ex}
+	% ID: T12TTC-D07-C02-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;1;1)$, $B(2;0;1)$, $C(2;-2;5)$. Điểm $M$ để $2MA^2-MB^2+6MC$ nhỏ nhất là
+	\choice
+	{$(-1;4;-1)$}
+	{$(2;-2;5)$}
+	{\True $(1;0;3)$}
+	{$(0;2;1)$}
+	\loigiai{
+		Gọi $P$ là biểu thức đã cho. Tổng hệ số phần bình phương bằng $1$, $I=2A-B=(0;2;1)$, $IC=\sqrt{4+16+16}=6$.\\
+		$P\ge MI^2+6(6-MI)+c=(MI-3)^2+27+c$. Dấu bằng khi $M$ thuộc đoạn $IC$ và $MI=3$, tức là $M$ là trung điểm $IC$: $M(1;0;3)$.
+	}
+\end{ex}
+
+%=== Câu 3 ===%
+\begin{ex}
+	% ID: T12TTC-D07-C03-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(2;1;0)$, $B(0;1;2)$, $C(1;2;1)$. Giá trị nhỏ nhất của $P=MA^2+MB^2+8MC$ bằng
+	\choice
+	{\True $6$}
+	{$12$}
+	{$8$}
+	{$4$}
+	\loigiai{
+		Trung điểm $I(1;1;1)$, $AB^2=8$ nên $P=2MI^2+8MC+4$; $IC=1$.\\
+		Tam thức $2MI^2-8MI$ có đỉnh tại $MI=2>IC$ nên giá trị nhỏ nhất đạt tại $M\equiv C$.\\
+		Cụ thể: nếu $MC\le1$ thì $MI\ge1-MC\ge0$, $P\ge2(1-MC)^2+8MC+4=2MC^2+4MC+6\ge6$; nếu $MC>1$ thì $P>12$.
+	}
+\end{ex}
+
+%=== Câu 4 ===%
+\begin{ex}
+	% ID: T12TTC-D07-C04-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;1;2)$, $B(3;-1;0)$, $C(0;1;3)$. Giá trị nhỏ nhất của $MA^2+MB^2-4MC$ bằng
+	\choice
+	{$-6$}
+	{$0$}
+	{\True $-8$}
+	{$24$}
+	\loigiai{
+		Gọi $P$ là biểu thức đã cho. Trung điểm $I(2;0;1)$, $AB^2=12$ nên $P=2MI^2-4MC+6$; $IC=3$.\\
+		$MC\le MI+3$ nên $P\ge2MI^2-4MI-6=2(MI-1)^2-8\ge-8$.\\
+		Dấu bằng khi $I$ nằm giữa $M$, $C$ và $MI=1$.
+	}
+\end{ex}
+
+%=== Câu 5 ===%
+\begin{ex}
+	% ID: T12TTC-D07-C05-TN
+	% Mức: VD
+	Trong không gian cho $I$ là trung điểm của đoạn thẳng $AB$ và điểm $C$ thỏa mãn $IC=3$. Tìm tất cả các giá trị $k>0$ để $P=MA^2+MB^2+k\cdot MC$ đạt giá trị nhỏ nhất tại $M\equiv C$.
+	\choice
+	{$k\ge3$}
+	{\True $k\ge12$}
+	{$k\ge6$}
+	{$0<k\le12$}
+	\loigiai{
+		$P=2MI^2+k\cdot MC+\dfrac{AB^2}{2}$. Đỉnh của tam thức $2MI^2-k\cdot MI$ tại $MI=\dfrac k4$.\\
+		$P$ nhỏ nhất tại $M\equiv C$ khi và chỉ khi $\dfrac k4\ge IC=3\Leftrightarrow k\ge12$.
+	}
+\end{ex}
+
+%=== Câu 6 ===%
+\begin{ex}
+	% ID: T12TTC-D07-C06-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;0;0)$, $B(2;2;2)$ và điểm $C$ cố định. Tìm tất cả các giá trị $k>0$ để $P=MA^2-MB^2+k\cdot MC$ có giá trị nhỏ nhất khi $M$ thay đổi trong không gian.
+	\choice
+	{$k>0$}
+	{$k>6$}
+	{$k\ge3$}
+	{\True $k\ge6$}
+	\loigiai{
+		$MA^2-MB^2=(CA^2-CB^2)-2\overrightarrow{CM}\cdot\overrightarrow{BA}$, $AB=3$ nên $P\ge CA^2-CB^2+(k-6)MC$, dấu bằng khi $\overrightarrow{CM}$ cùng hướng với $\overrightarrow{BA}$.\\
+		$k\ge6$: $P$ có giá trị nhỏ nhất (đạt tại $M\equiv C$). $0<k<6$: $P$ tiến tới $-\infty$ khi $M$ ra xa theo hướng đó. Vậy $k\ge6$.
+	}
+\end{ex}
+
+%=== Câu 7 ===%
+\begin{ex}
+	% ID: T12TTC-D07-C07-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(4;1;1)$, $B(1;1;-2)$, $C(2;5;2)$. Xét $P=MA^2+2MB^2+12MC$ và điểm $I$ thỏa mãn $\overrightarrow{IA}+2\overrightarrow{IB}=\vec{0}$.
+	\choiceTF
+	{\True $P=3MI^2+12MC+12$}
+	{$P$ đạt giá trị nhỏ nhất tại $M\equiv I$}
+	{\True Giá trị nhỏ nhất của $P$ bằng $60$}
+	{\True Nếu thay $12MC$ bởi $36MC$ thì $P$ đạt giá trị nhỏ nhất tại $M\equiv C$}
+	\loigiai{
+		\begin{itemchoice}
+		\item $I=\dfrac{A+2B}{3}=(2;1;-1)$, $IA^2+2IB^2=8+4=12$.
+		\item $IC=\sqrt{0+16+9}=5$, đỉnh tại $MI=\dfrac{12}{2\cdot3}=2<5$ nên $M$ thuộc đoạn $IC$, cách $I$ một khoảng $2$, khác $I$.
+		\item $P\ge3MI^2+12(5-MI)+12=3(MI-2)^2+60\ge60$.
+		\item Khi đó đỉnh tại $MI=\dfrac{36}{6}=6>5=IC$ nên $P$ nhỏ nhất tại $M\equiv C$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%=== Câu 8 ===%
+\begin{ex}
+	% ID: T12TTC-D07-C08-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;0;1)$, $B(3;1;1)$, $C(1;0;0)$, $D(1;1;1)$. Xét $T=MA^2+MB^2-2MC^2$ với $M(x;y;z)$.
+	\choiceTF
+	{\True $T=-4x-2y-4z+11$}
+	{$T+3MD$ có giá trị nhỏ nhất}
+	{\True Giá trị nhỏ nhất của $T+8MD$ bằng $1$}
+	{$T+6MD$ đạt giá trị nhỏ nhất tại đúng một điểm}
+	\loigiai{
+		\begin{itemchoice}
+		\item $\vec v=\overrightarrow{OA}+\overrightarrow{OB}-2\overrightarrow{OC}=(2;1;2)$; $OA^2+OB^2-2OC^2=2+11-2=11$.
+		\item $|\vec v|=3$ nên $T+k\cdot MD\ge T(D)+(k-6)MD$. Với $k=3<6$, biểu thức tiến tới $-\infty$ khi $M$ ra xa theo hướng $\vec v$.
+		\item $k=8>6$: giá trị nhỏ nhất là $T(D)=-10+11=1$, đạt tại $M\equiv D$.
+		\item $k=6$: giá trị nhỏ nhất đạt tại mọi điểm của tia gốc $D$ cùng hướng $\vec v$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%=== Câu 9 ===%
+\begin{ex}
+	% ID: T12TTC-D07-C09-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho $A(1;2;0)$, $B(0;1;1)$, $C(-1;0;-4)$. Điểm $M(a;b;c)$ sao cho $3MA^2-2MB^2+3MC$ nhỏ nhất. Tính $a+b+c$.
+	\shortans[oly]{2{,}5}
+	\loigiai{
+		$I=3A-2B=(3;4;-2)$, tổng hệ số phần bình phương bằng $1$. $\overrightarrow{IC}=(-4;-4;-2)$, $IC=6$.\\
+		Đỉnh tại $MI=\dfrac32<6$ nên $\overrightarrow{IM}=\dfrac{3/2}{6}\overrightarrow{IC}=\dfrac14\overrightarrow{IC}=(-1;-1;-0{,}5)$.\\
+		$M(2;3;-2{,}5)$, $a+b+c=2{,}5$.
+	}
+\end{ex}
+
+%=== Câu 10 ===%
+\begin{ex}
+	% ID: T12TTC-D07-C10-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho $A(1;0;2)$, $B(1;2;0)$, $C(2;3;5)$, $D(4;5;9)$. Tính giá trị nhỏ nhất của $P=MA^2+MB^2+6\left|\overrightarrow{MC}+\overrightarrow{MD}\right|$.
+	\shortans[oly]{70}
+	\loigiai{
+		Gọi $I(1;1;1)$, $J(3;4;7)$ là trung điểm của $AB$, $CD$. $AB^2=8$ nên $P=2MI^2+4+12MJ$; $IJ=\sqrt{4+9+36}=7$.\\
+		$P\ge2MI^2+12(7-MI)+4=2(MI-3)^2+70\ge70$.\\
+		Dấu bằng khi $M$ thuộc đoạn $IJ$ và $MI=3$.
+	}
+\end{ex}
+
+%=== Câu 11 ===%
+\begin{ex}
+	% ID: T12TTC-D07-C11-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho $A(1;1;3)$, $B(3;3;1)$, $C(5;6;0)$. Khi $M$ chạy trên mặt phẳng $(Oxy)$, tính giá trị nhỏ nhất của $MA^2+MB^2+8MC$.
+	\shortans[oly]{46}
+	\loigiai{
+		Gọi $P$ là biểu thức đã cho. Trung điểm $I(2;2;2)$, hình chiếu trên $(Oxy)$ là $H(2;2;0)$; $AB^2=12$.\\
+		$MA^2+MB^2=2MI^2+6=2(MH^2+4)+6=2MH^2+14$. Điểm $C\in(Oxy)$, $HC=5$.\\
+		$P\ge2MH^2+8(5-MH)+14=2(MH-2)^2+46\ge46$. Dấu bằng khi $M$ thuộc đoạn $HC$ và $MH=2$.
+	}
+\end{ex}
+
+%=== Câu 12 ===%
+\begin{ex}
+	% ID: T12TTC-D07-C12-TLN
+	% Mức: VDC
+	Trong không gian $Oxyz$, cho $A(2;0;1)$, $B(0;2;3)$, $C(3;5;6)$. Tính giá trị lớn nhất của $Q=8MC-MA^2-MB^2$ khi $M$ thay đổi trong không gian.
+	\shortans[oly]{50}
+	\loigiai{
+		Trung điểm $I(1;1;2)$, $AB^2=12$ nên $MA^2+MB^2=2MI^2+6$; $IC=\sqrt{4+16+16}=6$.\\
+		$Q\le8(MI+6)-2MI^2-6=-2(MI-2)^2+50\le50$.\\
+		Dấu bằng khi $I$ nằm giữa $M$, $C$ và $MI=2$.
+	}
+\end{ex}

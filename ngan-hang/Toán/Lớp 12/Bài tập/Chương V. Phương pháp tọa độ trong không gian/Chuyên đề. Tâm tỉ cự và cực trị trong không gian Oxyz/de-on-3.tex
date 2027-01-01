@@ -1,0 +1,449 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương V. Phương pháp tọa độ trong không gian
+% Bài: Chuyên đề. Tâm tỉ cự và cực trị trong không gian Oxyz
+% Số câu: 28
+% Nguồn: tự sinh từ kho bài tập (tools/gen_de_on.py)
+
+\subsection{Phần I. Trắc nghiệm nhiều phương án lựa chọn}
+
+% ===== Câu 1 =====
+\begin{ex}
+	% ID: T12TTC-D01-C05-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho hình bình hành $ABCD$ có $A(1;1;1)$, $B(2;3;0)$, $C(4;0;5)$. Tọa độ đỉnh $D$ là
+	\choice
+	{$\left(\dfrac{7}{3};\dfrac{4}{3};2\right)$}
+	{\True $(3;-2;6)$}
+	{$(5;2;4)$}
+	{$(-1;4;-4)$}
+	\loigiai{
+		$ABCD$ là hình bình hành nên $\overrightarrow{DA}-\overrightarrow{DB}+\overrightarrow{DC}=\vec0$, suy ra $D=(1-2+4;1-3+0;1-0+5)=(3;-2;6)$.
+	}
+\end{ex}
+
+% ===== Câu 2 =====
+\begin{ex}
+	% ID: T12TTC-D10-C03-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(2;3;1)$, $B(0;3;1)$, $C(1;2;4)$, $D(1;0;4)$. Khi $M$ chạy trên mặt phẳng $(Oxz)$, giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|+\left|\overrightarrow{MC}+\overrightarrow{MD}\right|$ bằng
+	\choice
+	{$8$}
+	{$2\sqrt{13}$}
+	{$5$}
+	{\True $10$}
+	\loigiai{
+		Trung điểm $I(1;3;1)$, $J(1;1;4)$ cùng phía so với $(Oxz)$. Lấy $J'(1;-1;4)$ đối xứng với $J$.\\
+		$2(MI+MJ)\ge2IJ'=2\sqrt{0+16+9}=10$.
+	}
+\end{ex}
+
+% ===== Câu 3 =====
+\begin{ex}
+	% ID: T12TTC-D08-C01-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(1;0;2)$, $B(3;1;1)$, $C(2;-1;3)$. Tập hợp các điểm $M$ thỏa mãn $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|=12$ là
+	\choice
+	{\True mặt cầu bán kính $4$}
+	{mặt cầu bán kính $36$}
+	{mặt phẳng}
+	{mặt cầu bán kính $12$}
+	\loigiai{
+		$3MG=12\Leftrightarrow MG=4$: mặt cầu tâm $G$, bán kính $4$.
+	}
+\end{ex}
+
+% ===== Câu 4 =====
+\begin{ex}
+	% ID: T12TTC-D02-C06-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;0)$, $B(2;1;3)$, $C(-2;1;1)$. Khi $M$ chạy trên mặt phẳng $(Oyz)$, giá trị nhỏ nhất của $\left|2\overrightarrow{MA}+\overrightarrow{MB}-\overrightarrow{MC}\right|$ bằng
+	\choice
+	{$2$}
+	{\True $6$}
+	{$3$}
+	{$4$}
+	\loigiai{
+		Tổng hệ số bằng $2$, $x_I=\dfrac{2\cdot1+2-(-2)}{2}=3$.\\
+		Giá trị nhỏ nhất là $2\,d(I,(Oyz))=2\cdot3=6$.
+	}
+\end{ex}
+
+% ===== Câu 5 =====
+\begin{ex}
+	% ID: T12TTC-D05-C06-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(3;3;3)$, $B(1;3;3)$, $C(1;1;1)$ và mặt phẳng $(P)\colon 2x-y+2z-9=0$. Khẳng định nào đúng về giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}-2\overrightarrow{MC}\right|$ khi $M$ chạy trên $(P)$?
+	\choice
+	{\True Bằng $6$, đạt tại mọi $M\in(P)$}
+	{Không tồn tại}
+	{Bằng $6$, đạt tại đúng một điểm $M$}
+	{Bằng $0$, đạt tại đúng một điểm $M$}
+	\loigiai{
+		Tổng hệ số bằng $0$; vectơ bằng $\overrightarrow{OA}+\overrightarrow{OB}-2\overrightarrow{OC}=(2;4;4)$, độ dài $6$ với mọi $M$.
+	}
+\end{ex}
+
+% ===== Câu 6 =====
+\begin{ex}
+	% ID: T12TTC-D05-C04-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;0;2)$, $B(5;4;4)$. Tập hợp các điểm $M$ thỏa mãn $\left|2\overrightarrow{MA}+\overrightarrow{MB}\right|=\left|\overrightarrow{MA}-\overrightarrow{MB}\right|$ là mặt cầu có bán kính bằng
+	\choice
+	{$3$}
+	{\True $2$}
+	{$6$}
+	{$\dfrac{4}{3}$}
+	\loigiai{
+		Vế phải bằng $|\overrightarrow{BA}|=AB=\sqrt{16+16+4}=6$. Vế trái bằng $3MI$ với $2\overrightarrow{IA}+\overrightarrow{IB}=\vec0$.\\
+		$3MI=6\Leftrightarrow MI=2$.
+	}
+\end{ex}
+
+% ===== Câu 7 =====
+\begin{ex}
+	% ID: T12TTC-D13-C02-TN
+	% Mức: TH
+	Chọn hệ trục $Oxyz$ có mặt đất là mặt phẳng $(Oxy)$, trục $Oz$ hướng lên trên. Ba trạm quan trắc trên mặt đất đặt tại $A(0;0;0)$, $B(60;0;0)$, $C(0;90;0)$ (đơn vị: mét). Một drone bay ở độ cao $50$ m, công suất truyền tín hiệu tỉ lệ với tổng bình phương khoảng cách đến ba trạm. Drone phải ở vị trí nào để công suất nhỏ nhất?
+	\choice
+	{$(30;45;50)$}
+	{$(20;30;0)$}
+	{\True $(20;30;50)$}
+	{$(0;0;50)$}
+	\loigiai{
+		Trọng tâm tam giác $ABC$ là $G(20;30;0)$; tổng bình phương khoảng cách bằng $3MG^2$ cộng hằng số.\\
+		$M$ thuộc mặt phẳng $z=50$ nên $MG$ nhỏ nhất khi $M$ ở ngay trên $G$: $M(20;30;50)$.
+	}
+\end{ex}
+
+% ===== Câu 8 =====
+\begin{ex}
+	% ID: T12TTC-D13-C04-TN
+	% Mức: VD
+	Chọn hệ trục $Oxyz$ có mặt đất là mặt phẳng $(Oxy)$, trục $Oz$ hướng lên trên. Một vật nhỏ $M$ chuyển động trên mặt sàn $(Oxy)$, được nối với ba điểm $A(0;0;3)$, $B(4;0;4)$, $C(0;6;5)$ (đơn vị: mét) bằng ba lò xo, lực kéo của các lò xo lần lượt là $\overrightarrow{MA}, \overrightarrow{MB}, \overrightarrow{MC}$ (đơn vị: niutơn). Độ lớn nhỏ nhất của hợp lực ba lò xo bằng
+	\choice
+	{\True $12$ N}
+	{$4$ N}
+	{$0$ N}
+	{$3$ N}
+	\loigiai{
+		Hợp lực bằng $3\overrightarrow{MG}$, trọng tâm $G$ có cao độ $\dfrac{3+4+5}{3}=4$.\\
+		$MG\ge4$ nên độ lớn nhỏ nhất là $3\cdot4=12$ N.
+	}
+\end{ex}
+
+% ===== Câu 9 =====
+\begin{ex}
+	% ID: T12TTC-D10-C05-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;4)$, $B(1;4;4)$, $C(9;0;6)$, $D(11;0;8)$. Khi $M$ chạy trên trục $Ox$, giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|+\left|\overrightarrow{MC}+\overrightarrow{MD}\right|$ bằng
+	\choice
+	{$15$}
+	{$24$}
+	{$6\sqrt{11}$}
+	{\True $30$}
+	\loigiai{
+		Trung điểm $I(1;3;4)$, $J(10;0;7)$. Khoảng cách đến $Ox$: $5$ và $7$; hình chiếu trên $Ox$ cách nhau $9$.\\
+		$MI+MJ\ge\sqrt{9^2+(5+7)^2}=15$. Giá trị nhỏ nhất: $30$.
+	}
+\end{ex}
+
+% ===== Câu 10 =====
+\begin{ex}
+	% ID: T12TTC-D06-C01-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(1;0;2)$, $B(3;2;0)$. Tập hợp các điểm $M$ thỏa mãn $MA^2-MB^2=4$ là mặt phẳng có phương trình
+	\choice
+	{$x+y-z-2=0$}
+	{$x-y+z-3=0$}
+	{\True $x+y-z-3=0$}
+	{$x+y-z+3=0$}
+	\loigiai{
+		$MA^2-MB^2=(-2x-4z+5)-(-6x-4y+13)=4x+4y-4z-8$.\\
+		Cho bằng $4$: $x+y-z-3=0$.
+	}
+\end{ex}
+
+% ===== Câu 11 =====
+\begin{ex}
+	% ID: T12TTC-D03-C02-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(1;0;2)$, $B(0;2;3)$, $C(2;1;1)$ và mặt phẳng $(P)\colon x+2y+2z+2=0$. Khi $M$ chạy trên $(P)$, giá trị nhỏ nhất của $MA^2+MB^2+MC^2$ bằng
+	\choice
+	{\True $33$}
+	{$27$}
+	{$15$}
+	{$9$}
+	\loigiai{
+		Trọng tâm $G(1;1;2)$; $GA^2+GB^2+GC^2=1+3+2=6$ nên tổng bằng $3MG^2+6$.\\
+		$d(G,(P))=\dfrac{|1+2+4+2|}{3}=3$. Giá trị nhỏ nhất: $3\cdot9+6=33$.
+	}
+\end{ex}
+
+% ===== Câu 12 =====
+\begin{ex}
+	% ID: T12TTC-D11-C04-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;2;3)$, $B(3;4;1)$. Mặt phẳng $(P)$ thay đổi, không cắt đoạn thẳng $AB$ và thỏa mãn $d(A,(P))=3d(B,(P))$. Khi đó $(P)$ luôn đi qua điểm cố định
+	\choice
+	{$(2;3;2)$}
+	{$(5;6;-1)$}
+	{\True $(4;5;0)$}
+	{$\left(\dfrac{5}{2};\dfrac{7}{2};\dfrac{3}{2}\right)$}
+	\loigiai{
+		$A$, $B$ cùng phía nên $(P)$ cắt đường thẳng $AB$ tại $J$ ngoài đoạn với $\overrightarrow{JA}=3\overrightarrow{JB}$.\\
+		$J=\dfrac{A-3B}{1-3}=(4;5;0)$.
+	}
+\end{ex}
+
+% ===== Câu 13 =====
+\begin{ex}
+	% ID: T12TTC-D04-C01-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(2;0;-1)$, $B(0;4;-3)$ và mặt cầu $(S)\colon (x-1)^2+(y-2)^2+(z-3)^2=4$. Khi $M$ chạy trên $(S)$, giá trị lớn nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|$ bằng
+	\choice
+	{$7$}
+	{$10$}
+	{\True $14$}
+	{$6$}
+	\loigiai{
+		$(S)$ có tâm $K(1;2;3)$, $R=2$. Trung điểm $I(1;2;-2)$, $IK=5$.\\
+		$\left|\overrightarrow{MA}+\overrightarrow{MB}\right|=2MI\le2(IK+R)=14$.
+	}
+\end{ex}
+
+% ===== Câu 14 =====
+\begin{ex}
+	% ID: T12TTC-D03-C04-TN
+	% Mức: VD
+	Cho mặt phẳng $(P)$ và ba điểm $A, B, C$. Khi $M$ chạy trên $(P)$, biểu thức nào sau đây có giá trị lớn nhất?
+	\choice
+	{\True $MA^2+MB^2-3MC^2$}
+	{$3MA^2-MB^2-MC^2$}
+	{$2MA^2-MB^2+MC^2$}
+	{$MA^2+2MB^2-MC^2$}
+	\loigiai{
+		Biểu thức bằng $s\cdot MI^2$ cộng hằng số, với $s$ là tổng hệ số. Khi $M$ chạy trên $(P)$, biểu thức có giá trị lớn nhất khi $s<0$.\\
+		Tổng hệ số lần lượt là $-1$; $1$; $2$; $2$. Chỉ $MA^2+MB^2-3MC^2$ thỏa mãn.
+	}
+\end{ex}
+
+% ===== Câu 15 =====
+\begin{ex}
+	% ID: T12TTC-D08-C06-TN
+	% Mức: VD
+	Cho ba điểm $A, B, C$ không thẳng hàng. Tập hợp các điểm $M$ thỏa mãn $MA^2+MB^2-2MC^2=k$ ($k$ là số thực cho trước) là
+	\choice
+	{mặt cầu với mọi $k$}
+	{mặt phẳng khi $k=0$, mặt cầu khi $k\neq0$}
+	{mặt cầu khi $k>0$, tập rỗng khi $k<0$}
+	{\True mặt phẳng với mọi $k$}
+	\loigiai{
+		Tổng hệ số bằng $0$ nên vế trái là biểu thức bậc nhất theo $x$, $y$, $z$ với $\vec v=\overrightarrow{CA}+\overrightarrow{CB}\ne\vec0$ (vì $A$, $B$, $C$ không thẳng hàng).\\
+		Tập hợp là mặt phẳng vuông góc với $\vec v$ với mọi $k$.
+	}
+\end{ex}
+
+% ===== Câu 16 =====
+\begin{ex}
+	% ID: T12TTC-D12-C03-TN
+	% Mức: TH
+	Cho hình chóp $S.ABC$, $G$ là trọng tâm tam giác $ABC$. Mặt phẳng $(P)$ cắt $SA, SB, SC, SG$ lần lượt tại $A', B', C', G'$ với $SA'=\dfrac{1}{2}SA$, $SB'=\dfrac{1}{3}SB$, $SC'=\dfrac{1}{4}SC$. Tỉ số $\dfrac{SG'}{SG}$ bằng
+	\choice
+	{$\dfrac{1}{9}$}
+	{$\dfrac{13}{36}$}
+	{\True $\dfrac{1}{3}$}
+	{$3$}
+	\loigiai{
+		$3\cdot\dfrac{SG}{SG'}=\dfrac{SA}{SA'}+\dfrac{SB}{SB'}+\dfrac{SC}{SC'}=2+3+4=9$ nên $\dfrac{SG}{SG'}=3$, $\dfrac{SG'}{SG}=\dfrac13$.
+	}
+\end{ex}
+
+% ===== Câu 17 =====
+\begin{ex}
+	% ID: T12TTC-D10-C02-TN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho hình bình hành $ABCD$ với $A(1;2;3)$, $B(2;0;4)$, $C(3;0;1)$, $D(2;2;0)$ và mặt phẳng $(P)\colon 2x-y+2z+2=0$. Khi $M$ chạy trên $(P)$, giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MC}\right|+\left|\overrightarrow{MB}+\overrightarrow{MD}\right|$ bằng
+	\choice
+	{$6$}
+	{$3$}
+	{\True $12$}
+	{$24$}
+	\loigiai{
+		$AC$ và $BD$ có chung trung điểm $I(2;1;2)$ nên tổng bằng $4MI$.\\
+		$d(I,(P))=\dfrac{|4-1+4+2|}{3}=3$. Giá trị nhỏ nhất: $4\cdot3=12$.
+	}
+\end{ex}
+
+% ===== Câu 18 =====
+\begin{ex}
+	% ID: T12TTC-D02-C03-TN
+	% Mức: TH
+	Trong không gian $Oxyz$, cho $A(3;1;5)$, $B(0;4;-1)$. Điểm $M$ thuộc trục $Oz$ sao cho $\left|\overrightarrow{MA}+2\overrightarrow{MB}\right|$ nhỏ nhất là
+	\choice
+	{$(1;3;0)$}
+	{\True $(0;0;1)$}
+	{$(0;0;2)$}
+	{$(0;0;3)$}
+	\loigiai{
+		$\overrightarrow{IA}+2\overrightarrow{IB}=\vec0$ cho $I(1;3;1)$, biểu thức bằng $3MI$. Hình chiếu của $I$ trên $Oz$ là $M(0;0;1)$.
+	}
+\end{ex}
+
+\subsection{Phần II. Trắc nghiệm đúng sai}
+
+% ===== Câu 19 =====
+\begin{ex}
+	% ID: T12TTC-D09-C08-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;1;1)$, $B(3;2;0)$, $C(1;0;2)$. Với điểm $M(x;y;z)$, xét $T=\overrightarrow{MA}\cdot\overrightarrow{MB}-\overrightarrow{MA}\cdot\overrightarrow{MC}$.
+	\choiceTF
+	{\True $T=-2x-2y+2z+2$}
+	{\True Tập hợp các điểm $M$ để $T=0$ là một mặt phẳng đi qua $A$}
+	{\True Khi $M$ chạy trên mặt cầu $x^2+y^2+z^2=3$, giá trị lớn nhất của $T$ bằng $8$}
+	{Khi $M$ chạy trên đường thẳng $d\colon \left\{\begin{aligned} &x=1+t \\ &y=1+t \\ &z=1+2t \end{aligned}\right.$, $T$ nhận mọi giá trị thực}
+	\loigiai{
+		\begin{itemchoice}
+		\item $T=\overrightarrow{MA}\cdot\overrightarrow{CB}$ với $\overrightarrow{CB}=(2;2;-2)$: $T=2(1-x)+2(1-y)-2(1-z)=-2x-2y+2z+2$.
+		\item $T(A)=-2-2+2+2=0$; $T=0$ là mặt phẳng qua $A$, vuông góc với $BC$.
+		\item $T\le2+\sqrt{4+4+4}\cdot\sqrt3=2+6=8$.
+		\item $T=-2(1+t)-2(1+t)+2(1+2t)+2=0$ với mọi $t$ nên $T$ là hằng số.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 20 =====
+\begin{ex}
+	% ID: T12TTC-D01-C08-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho tam giác $ABC$ với $A(1;0;2)$, $B(3;2;3)$, $C(5;-4;4)$. Gọi $D, E$ lần lượt là chân đường phân giác trong, phân giác ngoài của góc $A$ trên đường thẳng $BC$.
+	\choiceTF
+	{\True $AB=3$ và $AC=6$}
+	{$\overrightarrow{DB}+2\overrightarrow{DC}=\vec{0}$}
+	{\True $D\left(\dfrac{11}{3};0;\dfrac{10}{3}\right)$}
+	{\True $E(1;8;2)$}
+	\loigiai{
+		\begin{itemchoice}
+		\item $AB=\sqrt{4+4+1}=3$, $AC=\sqrt{16+16+4}=6$.
+		\item $\dfrac{DB}{DC}=\dfrac{AB}{AC}=\dfrac12$ và $D$ nằm giữa $B$, $C$ nên $2\overrightarrow{DB}+\overrightarrow{DC}=\vec0$.
+		\item $D=\dfrac{2B+C}{3}=\left(\dfrac{11}{3};0;\dfrac{10}{3}\right)$.
+		\item $E$ nằm ngoài đoạn $BC$: $2\overrightarrow{EB}-\overrightarrow{EC}=\vec0$ nên $E=2B-C=(1;8;2)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 21 =====
+\begin{ex}
+	% ID: T12TTC-D13-C08-DS
+	% Mức: VD
+	Chọn hệ trục $Oxyz$ có mặt đất là mặt phẳng $(Oxy)$, trục $Oz$ hướng lên trên. Hai trạm thu đặt tại $A(0;0;0)$ và $B(4;0;0)$ (đơn vị: km). Một drone $M(x;y;z)$ được theo dõi qua chỉ số $T=MA^2-MB^2$.
+	\choiceTF
+	{\True $T=8x-16$}
+	{\True Nếu $T$ luôn bằng $16$ thì drone bay trong mặt phẳng $x=4$}
+	{Nếu drone bay thẳng đứng thì $T$ thay đổi}
+	{\True Nếu drone luôn cách trạm $A$ đúng $3$ km thì giá trị lớn nhất của $T$ là $8$}
+	\loigiai{
+		\begin{itemchoice}
+		\item $T=x^2-(x-4)^2=8x-16$.
+		\item $8x-16=16\Leftrightarrow x=4$.
+		\item Bay thẳng đứng thì $x$ không đổi nên $T$ không đổi.
+		\item $MA=3$ nên $x\le3$, $T\le8\cdot3-16=8$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+% ===== Câu 22 =====
+\begin{ex}
+	% ID: T12TTC-D04-C07-DS
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(2;1;1)$, $B(3;3;0)$, $C(4;-1;2)$ và mặt cầu $(S)\colon (x-1)^2+(y+1)^2+(z-2)^2=4$. Điểm $M$ chạy trên $(S)$, xét $T=MA^2+MB^2+MC^2$. Gọi $G$ là trọng tâm tam giác $ABC$.
+	\choiceTF
+	{Điểm $G$ nằm trong $(S)$}
+	{\True $T=3MG^2+12$}
+	{\True Giá trị nhỏ nhất của $T$ bằng $15$}
+	{\True Hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất của $T$ bằng $72$}
+	\loigiai{
+		\begin{itemchoice}
+		\item $G(3;1;1)$, tâm $K(1;-1;2)$, $KG=\sqrt{4+4+1}=3>R=2$ nên $G$ nằm ngoài $(S)$.
+		\item $GA^2+GB^2+GC^2=1+5+6=12$.
+		\item $MG_{\min}=3-2=1$ nên $T_{\min}=3+12=15$.
+		\item $MG_{\max}=3+2=5$ nên $T_{\max}=75+12=87$. Hiệu bằng $87-15=72$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\subsection{Phần III. Trắc nghiệm trả lời ngắn}
+
+% ===== Câu 23 =====
+\begin{ex}
+	% ID: T12TTC-D12-C10-TLN
+	% Mức: VDC
+	Cho hình chóp $S.ABC$, $G$ là trọng tâm tam giác $ABC$ và $I$ là trung điểm của $SG$. Mặt phẳng $(P)$ đi qua $I$ và $A$, cắt $SB$ tại trung điểm $B'$ của $SB$, cắt $SC$ tại $C'$. Tính tỉ số $\dfrac{SC}{SC'}$.
+	\shortans[oly]{3}
+	\loigiai{
+		$\dfrac{SA}{SA}+\dfrac{SB}{SB'}+\dfrac{SC}{SC'}=3\cdot\dfrac{SG}{SI}=6$.\\
+		$1+2+\dfrac{SC}{SC'}=6\Rightarrow\dfrac{SC}{SC'}=3$.
+	}
+\end{ex}
+
+% ===== Câu 24 =====
+\begin{ex}
+	% ID: T12TTC-D09-C10-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;0;2)$, $B(0;2;3)$, $C(2;1;1)$ và mặt phẳng $(P)\colon 2x-2y+z+4=0$. Khi $M$ chạy trên $(P)$, tính giá trị nhỏ nhất của $\overrightarrow{MA}\cdot\overrightarrow{MB}+\overrightarrow{MB}\cdot\overrightarrow{MC}+\overrightarrow{MC}\cdot\overrightarrow{MA}$.
+	\shortans[oly]{9}
+	\loigiai{
+		$G(1;1;2)$, $GA^2+GB^2+GC^2=1+3+2=6$ nên biểu thức bằng $3MG^2-3$.\\
+		$d(G,(P))=\dfrac{|2-2+2+4|}{3}=2$. Giá trị nhỏ nhất: $3\cdot4-3=9$.
+	}
+\end{ex}
+
+% ===== Câu 25 =====
+\begin{ex}
+	% ID: T12TTC-D09-C09-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(1;3;4)$, $B(1;1;0)$ và mặt cầu $(S)\colon x^2+y^2+z^2=4$. Khi $M$ chạy trên $(S)$, tính giá trị lớn nhất của $\overrightarrow{MA}\cdot\overrightarrow{MB}$.
+	\shortans[oly]{20}
+	\loigiai{
+		Trung điểm $I(1;2;2)$, $OI=3$, $AB^2=4+16=20$. $\overrightarrow{MA}\cdot\overrightarrow{MB}=MI^2-5\le(3+2)^2-5=20$.
+	}
+\end{ex}
+
+% ===== Câu 26 =====
+\begin{ex}
+	% ID: T12TTC-D03-C11-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(2;1;0)$, $B(1;3;1)$, $C(0;1;0)$ và đường thẳng $d\colon \left\{\begin{aligned} &x=1+t \\ &y=1+t \\ &z=-t \end{aligned}\right.$. Khi $M$ chạy trên $d$, tính giá trị nhỏ nhất của $MA^2+MB^2-MC^2$.
+	\shortans[oly]{2}
+	\loigiai{
+		Tổng hệ số bằng $1$, $I=A+B-C=(3;3;1)$; $IA^2+IB^2-IC^2=6+4-14=-4$.\\
+		$M(1+t;1+t;-t)$: $MI^2=2(t-2)^2+(t+1)^2=3(t-1)^2+6\ge6$.\\
+		Giá trị nhỏ nhất: $6-4=2$.
+	}
+\end{ex}
+
+% ===== Câu 27 =====
+\begin{ex}
+	% ID: T12TTC-D12-C12-TLN
+	% Mức: VDC
+	Cho khối chóp $S.ABCD$ có đáy là hình bình hành và thể tích bằng $24$. Gọi $M$ là trung điểm của $SC$. Mặt phẳng $(P)$ thay đổi, chứa $AM$ và cắt các cạnh $SB, SD$ lần lượt tại $B', D'$. Tính giá trị nhỏ nhất của thể tích khối chóp $S.AB'MD'$.
+	\shortans[oly]{8}
+	\loigiai{
+		Đặt $b=\dfrac{SB}{SB'}$, $d=\dfrac{SD}{SD'}$. $\dfrac{SA}{SA}+\dfrac{SC}{SM}=1+2=3=b+d$.\\
+		$V_{S.AB'MD'}=V_{S.AB'M}+V_{S.AD'M}=12\left(\dfrac{1}{2b}+\dfrac{1}{2d}\right)=\dfrac{6(b+d)}{bd}=\dfrac{18}{bd}$.\\
+		$bd\le\dfrac94$ nên giá trị nhỏ nhất là $8$, đạt khi $b=d=\dfrac32$.
+	}
+\end{ex}
+
+% ===== Câu 28 =====
+\begin{ex}
+	% ID: T12TTC-D05-C12-TLN
+	% Mức: VD
+	Trong không gian $Oxyz$, cho $A(5;3;2)$, $B(3;5;3)$, $C(1;1;1)$ và mặt phẳng $(P)\colon x+2y+2z+2=0$. Khi $M$ chạy trên $(P)$, tính giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|+\left|\overrightarrow{MA}+\overrightarrow{MB}-2\overrightarrow{MC}\right|$.
+	\shortans[oly]{24}
+	\loigiai{
+		Số hạng thứ hai không đổi: $\overrightarrow{OA}+\overrightarrow{OB}-2\overrightarrow{OC}=(6;6;3)$, độ dài $9$.\\
+		Số hạng thứ nhất bằng $3MG$ với $G(3;3;2)$, $d(G,(P))=\dfrac{|3+6+4+2|}{3}=5$.\\
+		Giá trị nhỏ nhất: $3\cdot5+9=24$.
+	}
+\end{ex}
