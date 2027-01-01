@@ -363,7 +363,7 @@
   }
   /* Trang lý thuyết, phương pháp: gom mỗi khung (kiến thức, chú ý...), mỗi ví dụ và lời giải thành một khối riêng để dễ đọc */
   function boxLT(prose) {
-    const VD = /^\s*(Ví dụ|Bài mẫu)(\s*\d+)?\s*[.:]?/i, LG = /^\s*(Hướng dẫn( giải)?|Lời giải|Bài giải|Giải)\s*[.:]?\s*$/i;
+    const VD = /^\s*(Ví dụ|Bài mẫu)(\s*\d+)?\s*[.:]?/i, LG = /^\s*(Hướng dẫn( giải)?|Gợi ý( trả lời)?|Lời giải|Bài giải|Giải)\s*[.:]?\s*$/i;
     const mk = (cls, at) => { const d = document.createElement("div"); d.className = cls; at.append(d); return d; };
     const kids = [...prose.childNodes], out = document.createDocumentFragment(); let box = null, vd = null, lg = null;
     for (const n of kids) {
@@ -379,10 +379,11 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
     for (const g of prose.querySelectorAll(".ltG")) { // lời giải thu gọn, bấm dòng tiêu đề để mở
       const h = [...g.querySelectorAll(".ltGh")].find(x => !x.closest("summary")); if (!h) continue; const p = h.parentElement, d = document.createElement("details"), sm = document.createElement("summary"), body = document.createElement("div");
-      h.textContent = h.textContent.trim().replace(/[.:]$/, ""); sm.append(h); if (p !== g && !p.textContent.trim() && !p.childElementCount) p.remove(); body.append(...g.childNodes); d.className = "lgT"; d.append(sm, body); g.append(d);
+      h.textContent = h.textContent.trim().replace(/\s*[.:]$/, "").replace(/^(bài )?giải$/i, "Lời giải"); sm.append(h); if (p !== g && !p.textContent.trim() && !p.childElementCount) p.remove(); body.append(...g.childNodes); d.className = "lgT"; d.append(sm, body); g.append(d);
     }
   }
   const NEWS = [
+    ["284", "01/01/2027", ["Ví dụ mẫu viết lời giải bằng lệnh loigiai cũng thu gọn trong khung 💡 Lời giải như các ví dụ khác; ADMIN có nút AI viết lại lời giải ở các ví dụ này"]],
     ["283", "01/01/2027", ["Lời giải ở Lý thuyết, Phương pháp, Bài tập thu gọn cùng kiểu khung Gợi ý trả lời: bấm dòng 💡 Lời giải để mở, bấm lần nữa để đóng"]],
     ["282", "01/01/2027", ["Lời giải ở Lý thuyết, Phương pháp, ví dụ mẫu thu gọn sẵn, bấm Hiện lời giải để mở, Ẩn lời giải để thu lại; có nút mở hoặc ẩn tất cả. Câu bài tập cũng có nút Ẩn, Hiện lời giải"]],
     ["281", "01/01/2027", ["ADMIN: Lý thuyết, Phương pháp, Ví dụ có nút 🖼 Hình: AI vẽ hình TikZ mới tại chỗ đặt con trỏ, vẽ lại ảnh hoặc hình TikZ có sẵn, xoay hình không gian; xem trước, đưa vào khung mã rồi mới lưu", "ADMIN: khung xoay hình cho bấm vào từng đoạn để chọn nét liền, nét đứt hoặc tự động; nét chọn tay được giữ khi xoay tiếp và lưu trong mã TikZ"]],
@@ -3686,11 +3687,12 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
   }
   // vị trí từng lời giải của ví dụ trong mã LaTeX: từ sau nhãn "Lời giải" đến ví dụ, lời giải, khung hoặc mục kế tiếp
   function solRanges(src) {
-    const t = src.replace(/(^|[^\\])%[^\n]*/g, (m, c) => c + " ".repeat(m.length - c.length)), out = []; let from = 0, cur = null, m;
-    const re = /\\(?:textbf|textit|emph)\{\s*(?:(Ví dụ|Bài mẫu)[^{}]*|(?:Hướng dẫn(?: giải)?|Lời giải|Bài giải|Giải)\s*[.:]?\s*)\}|\\(?:begin|end)\{(\w+)\}|\\(?:sub)*section\*?\s*\{|\\dangbt\b/gi;
+    const t = src.replace(/(^|[^\\])%[^\n]*/g, (m, c) => c + " ".repeat(m.length - c.length)), out = []; let from = 0, cur = null, m, hd = false;
+    const re = /\\(?:textbf|textit|emph)\{\s*(?:(Ví dụ|Bài mẫu)[^{}]*|(?:Hướng dẫn(?: giải)?|Gợi ý(?: trả lời)?|Lời giải|Bài giải|Giải)\s*[.:]?\s*)\}|\\(?:begin|end)\{(\w+)\}|\\(loigiai)\s*\{|\\(?:sub)*section\*?\s*\{|\\dangbt\b/gi;
     const close = e => { if (cur) { cur.b = e; out.push(cur); cur = null; } };
     while ((m = re.exec(t))) {
-      if (m[2] && !SEC[m[2]]) continue;
+      if (m[2] && !SEC[m[2]]) continue; if (/^(hoatdong|lt)$/.test(m[2] || "")) hd = m[0][1] === "b";
+      if (m[3]) { const e = rwBraceEnd(t, re.lastIndex - 1); if (e < 0) continue; if (!hd) { close(m.index); out.push({ stem: src.slice(from, m.index).trim(), a: re.lastIndex, b: e - 1 }); from = e; } re.lastIndex = e; continue; } // \loigiai{…} trong ví dụ; của hoạt động, luyện tập thì không có nút AI
       const lg = m[0].startsWith("\\text") || m[0].startsWith("\\emph") ? !m[1] : false; close(m.index);
       if (lg) cur = { stem: src.slice(from, m.index).trim(), a: re.lastIndex, b: 0 }; else from = re.lastIndex;
     }
