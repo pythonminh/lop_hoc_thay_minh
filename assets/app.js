@@ -319,20 +319,23 @@
   const seeGroup = f => !f.group || adminSession() || f.group === (vipState.group || leaderGroup()); // nhóm riêng: chỉ ADMIN, trưởng nhóm và học viên nhóm đó
   const ADMIN_SES = "lhm-admin-session";
   const ADMIN_PREVIEW = "lhm-admin-preview";
-  const adminSession = () => { try { return !!(sessionStorage.getItem(ADMIN_SES) || localStorage.getItem(ADMIN_SES)); } catch { return false; } };
+  const rawAdmin = () => { try { return !!(sessionStorage.getItem(ADMIN_SES) || localStorage.getItem(ADMIN_SES)); } catch { return false; } };
+  const pvMode = () => { try { return rawAdmin() ? sessionStorage.getItem(ADMIN_PREVIEW) || "" : ""; } catch { return ""; } }; // "" = ADMIN, "1" = xem như VIP, "2" = xem như khách chưa đăng nhập
+  const adminSession = () => rawAdmin() && pvMode() !== "2";
   // ADMIN có thể "xem như học sinh VIP" để làm bài thử: lời giải như VIP, phải chọn đáp án và Kiểm tra như học sinh, không có nút Sửa.
-  const previewVip = () => { try { return adminSession() && sessionStorage.getItem(ADMIN_PREVIEW) === "1"; } catch { return false; } };
+  const previewVip = () => pvMode() === "1";
+  const previewGuest = () => pvMode() === "2";
   const isAdmin = () => adminSession() && !previewVip();
   const vip = () => adminSession() || !!leaderGroup() || (!!vipState.name && vipState.expires > Date.now()); // trưởng nhóm xem đủ đáp án như ADMIN, không sửa được
-  function setPreview(on) {
-    try { on ? sessionStorage.setItem(ADMIN_PREVIEW, "1") : sessionStorage.removeItem(ADMIN_PREVIEW); } catch {}
-    syncUnlock(); route(); toast(on ? "Đang xem như học sinh VIP. Bấm « Quay lại ADMIN » để trở về." : "Đã quay lại chế độ ADMIN.");
+  function setPreview(on) { // on: false = ADMIN, true hoặc "1" = học sinh VIP, "2" = khách chưa đăng nhập
+    try { on ? sessionStorage.setItem(ADMIN_PREVIEW, on === "2" ? "2" : "1") : sessionStorage.removeItem(ADMIN_PREVIEW); } catch {}
+    syncUnlock(); route(); toast(on === "2" ? "Đang xem như khách chưa đăng nhập. Bấm « ADMIN » để trở về." : on ? "Đang xem như học sinh VIP. Bấm « ADMIN » để trở về." : "Đã quay lại chế độ ADMIN.");
   }
   function adminMenu() {
-    const d = document.createElement("dialog"), pv = previewVip();
-    d.innerHTML = `<form method="dialog"><h3>${pv ? "👀 Đang xem như học sinh VIP" : "👑 Đang là ADMIN"}</h3>
-      <p class="muted">${pv ? "Thầy đang làm bài như một học viên VIP: phải chọn đáp án và bấm Kiểm tra mới xem được lời giải." : "Chuyển sang chế độ học sinh VIP để làm bài thử như học sinh, sau đó quay lại ADMIN bất cứ lúc nào."}</p>
-      <div class="col">${pv ? '<button class="btn primary" value="admin">👑 Quay lại chế độ ADMIN</button>' : '<button class="btn primary" value="preview">👀 Vào chế độ VIP (làm bài thử)</button>'}
+    const d = document.createElement("dialog"), pv = previewVip() || previewGuest();
+    d.innerHTML = `<form method="dialog"><h3>${previewGuest() ? "🙈 Đang xem như khách chưa đăng nhập" : previewVip() ? "👀 Đang xem như học sinh VIP" : "👑 Đang là ADMIN"}</h3>
+      <p class="muted">${previewGuest() ? "Thầy thấy trang đúng như người chưa đăng nhập: khóa đáp án, không lời giải, không nút sửa." : previewVip() ? "Thầy đang làm bài như một học viên VIP: phải chọn đáp án và bấm Kiểm tra mới xem được lời giải." : "Chọn góc nhìn để kiểm tra trang như học sinh, rồi quay lại ADMIN bất cứ lúc nào."}</p>
+      <div class="col">${pv ? '<button class="btn primary" value="admin">👑 Quay lại chế độ ADMIN</button>' : ""}${!previewVip() ? '<button class="btn' + (pv ? "" : " primary") + '" value="preview">👀 Xem như học sinh VIP</button>' : ""}${!previewGuest() ? '<button class="btn" value="guest">🙈 Xem như khách chưa đăng nhập</button>' : ""}
         <a class="btn" href="#/admin">🤖 Trợ lý AI · ⚙ Trang Giáo viên</a>
         <a class="btn" href="#/doi/admin">⚽ Quản lý trận đấu</a>
         <button class="btn" value="logout">Đăng xuất ADMIN</button><button class="btn ghost" value="cancel">Đóng</button></div></form>`;
@@ -341,6 +344,7 @@
     d.addEventListener("close", () => {
       const v = d.returnValue; d.remove();
       if (v === "preview") setPreview(true);
+      if (v === "guest") setPreview("2");
       if (v === "admin") setPreview(false);
       if (v === "logout" && confirm("Đăng xuất ADMIN trên máy này?")) { try { sessionStorage.removeItem(ADMIN_SES); localStorage.removeItem(ADMIN_SES); sessionStorage.removeItem(ADMIN_PREVIEW); } catch {} syncUnlock(); route(); }
     });
@@ -535,7 +539,7 @@
     if (vip()) route(); // vẽ lại trang để mở lời giải (trước đó trang đã vẽ khi chưa kịp kiểm tra phiên)
   }
   function openVip() {
-    if (adminSession()) return adminMenu();
+    if (rawAdmin()) return adminMenu();
     if (vip()) {
       if (leaderGroup() && !adminSession() && !vipState.name) { location.hash = "#/admin"; return; }
       if (leaderGroup() && vipState.name && confirm(`${vipState.name} là trưởng nhóm. Bấm OK để mở trang trưởng nhóm, Hủy để xem tiến trình của mình.`)) { location.hash = "#/admin"; return; }
@@ -562,12 +566,16 @@
     return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("") === UNLOCK_HASH;
   }
   const seeKey = f => !!f?.local || unlocked() || (f ? vipFor(f) : vip()) || !!S.forceKey;
+  matchMedia("(max-width:760px),(max-height:520px)").addEventListener?.("change", () => { try { syncUnlock(); } catch {} });
   function syncUnlock() {
     const b = $("#unlockBtn"); b.textContent = unlocked() ? "✓ Đáp án" : "🔑 Mã đáp án"; b.classList.toggle("on", unlocked());
-    const v = $("#vipBtn"); v.textContent = isAdmin() ? "👑 ADMIN" : previewVip() ? "👀 VIP (thầy)" : vip() ? "⭐ " + vipState.name : "⭐ Đăng nhập"; v.classList.toggle("on", vip());
+    const v = $("#vipBtn"); const sm = matchMedia("(max-width:760px),(max-height:520px)").matches;
+    v.textContent = isAdmin() ? (sm ? "👑" : "👑 ADMIN") : previewVip() ? (sm ? "👀 VIP" : "👀 VIP (thầy)") : previewGuest() ? (sm ? "🙈 Khách" : "🙈 Khách (thầy)") : vip() ? "⭐ " + (sm ? (vipState.name || "").split(" ").pop() : vipState.name) : (sm ? "⭐" : "⭐ Đăng nhập"); v.classList.toggle("on", vip()); v.title = "Góc nhìn: " + (isAdmin() ? "ADMIN" : previewVip() ? "học sinh VIP" : previewGuest() ? "khách chưa đăng nhập" : "học sinh");
     let bar = $("#pvBar");
-    if (previewVip() && !bar) { bar = document.createElement("div"); bar.id = "pvBar"; bar.innerHTML = '👀 Đang xem như học sinh VIP <button type="button" class="btn sm">👑 Quay lại ADMIN</button>'; bar.querySelector("button").onclick = () => setPreview(false); document.body.append(bar); }
-    if (!previewVip() && bar) bar.remove();
+    const pvOn = previewVip() || previewGuest(), pvTxt = previewGuest() ? "🙈 Khách" : "👀 VIP";
+    if (pvOn && !bar) { bar = document.createElement("div"); bar.id = "pvBar"; bar.innerHTML = '<span></span><button type="button" class="btn sm">👑</button>'; bar.querySelector("button").onclick = () => setPreview(false); bar.querySelector("button").title = "Quay lại ADMIN"; document.body.append(bar); }
+    if (pvOn && bar) bar.firstChild.textContent = pvTxt;
+    if (!pvOn && bar) bar.remove();
     document.body.classList.toggle("unlocked", seeKey()); document.body.classList.toggle("admC", isAdmin()); const so = $("#soanNav"); if (so) so.hidden = !vip(); const me = $("#meNav"); if (me) me.hidden = !student(); const wn = $("#watchNav"); if (wn) wn.hidden = !(isAdmin() || leaderGroup());
   }
   function openUnlock() {
