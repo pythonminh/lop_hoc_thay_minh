@@ -1131,7 +1131,51 @@ Vêbe là đơn vị của từ thông $\Phi=BS$. Diện tích khung dây là $S
 \begin{ex}
 \dangbt{Tính suất điện động cảm ứng và dòng điện cảm ứng}
 	Trên hai cạnh $AB$ và $CD$ của một khung dây hình vuông cạnh $0{,}5\ m,$ điện trở $R=4\ \Omega,$ người ta mắc hai nguồn điện $\xi_{1}=10\ V,\xi_{2}=8\ V,r_{1}=r_{2}=0$ như hình vẽ. Mạch điện được đặt trong một từ trường đều có vecto cảm ứng từ $\overrightarrow{B}$ vuông góc với mặt khung dây và hướng ra sau hình vẽ, độ lớn $B$ tăng theo thời gian theo quy luật $B=kt,k=16\ \text{T/s.}$ Cường độ dòng điện chạy trong mạch là
-	\includegraphics[width=3.4cm]{images/cd5-12.png}
+	\begin{center}
+	\begin{tikzpicture}[scale=1.2, thick, transform shape]
+	    % Khung dây hình vuông ABCD
+	    \coordinate (A) at (0,3);
+	    \coordinate (B) at (5,3);
+	    \coordinate (C) at (5,0);
+	    \coordinate (D) at (0,0);
+	
+	    % Cạnh AB (có nguồn xi_1 ở giữa)
+	    \draw[orange] (A) -- (2.3,3);
+	    \draw[orange] (2.7,3) -- (B);
+	    % Ký hiệu nguồn xi_1 (vạch dài bên trái, vạch ngắn bên phải)
+	    \draw[orange, thin] (2.3,2.7) -- (2.3,3.3);
+	    \draw[orange, thick] (2.7,2.85) -- (2.7,3.15);
+	    \node[above] at (2.5,3.1) {$\xi_1$};
+	
+	    % Cạnh BC
+	    \draw[orange] (B) -- (C);
+	
+	    % Cạnh CD (có nguồn xi_2 ở giữa)
+	    \coordinate (CDmid) at (2.5,0);
+	    \draw[orange] (D) -- (2.3,0);
+	    \draw[orange] (2.7,0) -- (C);
+	    % Ký hiệu nguồn xi_2
+	    \draw[orange, thin] (2.3,-0.3) -- (2.3,0.3);
+	    \draw[orange, thick] (2.7,-0.15) -- (2.7,0.15);
+	    \node[below] at (2.5,-0.1) {$\xi_2$};
+	
+	    % Cạnh DA
+	    \draw[orange] (D) -- (A);
+	
+	    % Nhãn các đỉnh
+	    \node[above left] at (A) {$\mathbf{A}$};
+	    \node[above right] at (B) {$\mathbf{B}$};
+	    \node[below right] at (C) {$\mathbf{C}$};
+	    \node[below left] at (D) {$\mathbf{D}$};
+	
+	    % Ký hiệu từ trường B hướng ra (vòng tròn có dấu cộng bên trong)
+	    \begin{scope}[shift={(1,1.8)}]
+	        \draw[teal, thick] (0,0) circle (0.25);
+	        \node[teal, thick] at (0,0) {$+$};
+	        \node[below=0.3cm, left=0.1cm] at (0,0) {$\mathbf{\vec{B}}$};
+	    \end{scope}
+	\end{tikzpicture}
+	\end{center}
 	\choice
 	{\True $0{,}5\ A.$}
 	{$3{,}5\ A.$}
