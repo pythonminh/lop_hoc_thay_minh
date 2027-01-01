@@ -1,0 +1,209 @@
+% Nguồn: tài liệu Ôn thi tuyển sinh 10 của thầy Minh (đề tham khảo TP. Thủ Đức). Lời giải: AI soạn, chờ Thầy duyệt
+\section{Đề tham khảo tuyển sinh 10 TP. Thủ Đức (Đề 04)}
+\setcounter{ex}{0}
+
+\dangbt{Hàm số $y=ax^2$: vẽ đồ thị, tìm điểm thuộc $(P)$}
+\begin{bt}
+(1,5 điểm) Cho parabol $(P)\colon y=2x^2$ và đường thẳng $(d)\colon y=x+1$.
+\begin{enumerate}[a)]
+\item Vẽ $(P)$ và $(d)$ trên cùng một mặt phẳng tọa độ.
+\item Tìm tọa độ các giao điểm của $(P)$ và $(d)$ bằng phép tính.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Bảng giá trị của $(P)$:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\
+\hline
+$y=2x^2$ & $8$ & $2$ & $0$ & $2$ & $8$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Đường thẳng $(d)$ đi qua hai điểm $(0;1)$ và $(1;2)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.55,font=\small,>=stealth]
+\draw[gray!30] (-4,-1) grid (4,9);
+\draw[->] (-4,0)--(4.4,0) node[below] {$x$};
+\draw[->] (0,-1)--(0,9.4) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[thick,blue,smooth,samples=60,domain=-2.074:2.074] plot (\x,{2*\x*\x});
+\draw[thick,red] (-1.697,-0.697)--(3.700,4.700);
+\draw[dashed] (1,0)--(1,2)--(0,2);\fill (1,2) circle (2pt);
+\draw[dashed] (-0.5,0)--(-0.5,0.5)--(0,0.5);\fill (-0.5,0.5) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\item Phương trình hoành độ giao điểm: \[2x^2=x+1\Leftrightarrow2x^2-x-1=0\Leftrightarrow x=1\ \text{hoặc}\ x=-\dfrac12.\] Với $x=1$ thì $y=2$; với $x=-\dfrac12$ thì $y=\dfrac12$. Vậy hai giao điểm là $(1;2)$ và $\left(-\dfrac12;\dfrac12\right)$.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Phương trình bậc hai, định lí Viète}
+\begin{bt}
+(1,0 điểm) Cho phương trình $4x^2-2x-1=0$ có hai nghiệm $x_1$, $x_2$. Không giải phương trình, hãy tính giá trị của biểu thức $A=(x_1-x_2)^2-x_1\left(x_1-\dfrac12\right)$.
+
+\loigiai{
+Theo định lí Viète: $x_1+x_2=\dfrac12$, $x_1x_2=-\dfrac14$. Suy ra $(x_1-x_2)^2=(x_1+x_2)^2-4x_1x_2=\dfrac14+1=\dfrac54$.
+
+Vì $x_1$ là nghiệm nên $4x_1^2-2x_1=1$, hay $x_1\left(x_1-\dfrac12\right)=\dfrac14$.
+
+Vậy $A=\dfrac54-\dfrac14=1$.
+}
+\end{bt}
+
+\dangbt{Viết biểu thức theo $x$, tìm $x$ thỏa điều kiện}
+\begin{bt}
+(0,75 điểm) Bạn An mang theo $x$ (nghìn đồng) và mua lần lượt ba món đồ. Món thứ nhất, An trả một nửa số tiền mang theo và thêm $10\,000$ đồng. Món thứ hai, An trả một nửa số tiền còn lại sau khi mua món thứ nhất và thêm $10\,000$ đồng. Món thứ ba, An trả một nửa số tiền còn lại sau khi mua món thứ hai và thêm $10\,000$ đồng. Gọi $y$ (nghìn đồng) là số tiền còn lại sau khi An mua ba món đồ trên.
+\begin{enumerate}[a)]
+\item Viết công thức tính $y$ theo $x$.
+\item Sau khi mua ba món đồ, An còn lại $22\,500$ đồng. Hỏi An đã mang theo bao nhiêu tiền và giá của mỗi món đồ là bao nhiêu?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Còn lại sau món thứ nhất: $\dfrac x2-10$; sau món thứ hai: $\dfrac12\left(\dfrac x2-10\right)-10=\dfrac x4-15$; sau món thứ ba: $y=\dfrac12\left(\dfrac x4-15\right)-10=\dfrac x8-17{,}5$.
+\item $\dfrac x8-17{,}5=22{,}5\Leftrightarrow x=320$. An mang theo $320\,000$ đồng.
+
+Món thứ nhất giá $160\,000+10\,000=170\,000$ đồng, còn $150\,000$ đồng. Món thứ hai giá $75\,000+10\,000=85\,000$ đồng, còn $65\,000$ đồng. Món thứ ba giá $32\,500+10\,000=42\,500$ đồng.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Giải toán bằng cách lập phương trình, hệ phương trình, bất phương trình}
+\begin{bt}
+(1,0 điểm) Giả sử giá tiền điện hằng tháng được tính theo bậc thang: bậc 1, từ $1$ kWh đến $100$ kWh giá $1\,500$ đồng/kWh; bậc 2, từ $101$ kWh đến $150$ kWh giá $2\,000$ đồng/kWh; bậc 3, từ $151$ kWh trở lên giá $4\,000$ đồng/kWh. Tháng 4, tổng số tiền điện của nhà bạn $A$ và nhà bạn $B$ là $560\,000$ đồng. Tháng 5, tiền điện của nhà bạn $A$ tăng $30\%$, nhà bạn $B$ tăng $20\%$ nên tổng số tiền điện của hai nhà là $701\,000$ đồng. Hỏi tháng 4 nhà bạn $A$ phải trả bao nhiêu tiền điện và dùng hết bao nhiêu kWh (không tính thuế giá trị gia tăng)?
+
+\loigiai{
+Gọi $x$, $y$ (đồng) lần lượt là tiền điện tháng 4 của nhà bạn $A$, nhà bạn $B$ ($x,y>0$). Ta có hệ:
+\[\left\{\begin{aligned}&x+y=560\,000\\&1{,}3x+1{,}2y=701\,000\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=290\,000\\&y=270\,000.\end{aligned}\right.\]
+Tiền điện của $150$ kWh đầu: $100\cdot1\,500+50\cdot2\,000=250\,000$ (đồng). Số điện bậc 3 nhà bạn $A$ dùng: $(290\,000-250\,000):4\,000=10$ (kWh).
+
+Vậy tháng 4 nhà bạn $A$ trả $290\,000$ đồng và dùng $160$ kWh.
+}
+\end{bt}
+
+\dangbt{Toán thực tế: tính toán, tỉ số phần trăm}
+\begin{bt}
+(1,0 điểm) Kết quả xét nghiệm lượng đường trong máu có bệnh viện tính theo đơn vị mg/dl, có bệnh viện tính theo đơn vị mmol/l. Công thức chuyển đổi là $1$ mmol/l $=18$ mg/dl. Hai bạn Quý và Mão nhịn ăn sáng, thử đường huyết tại nhà được chỉ số lần lượt là $70$ mg/dl và $90$ mg/dl. Căn cứ vào bảng sau ($x$ là chỉ số đường huyết lúc đói, đơn vị mmol/l), hãy cho biết tình trạng của hai bạn.
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Chỉ số $x$ (mmol/l) & Kết luận \\
+\hline
+$x<4{,}0$ & Hạ đường huyết \\
+\hline
+$4{,}0\le x\le5{,}6$ & Bình thường \\
+\hline
+$5{,}6<x<7{,}0$ & Giai đoạn tiền tiểu đường \\
+\hline
+$x\ge7{,}0$ & Chẩn đoán bệnh tiểu đường \\
+\hline
+\end{tabular}
+\end{center}
+
+\loigiai{
+Chỉ số của Quý: $70:18\approx3{,}9$ (mmol/l). Vì $3{,}9<4{,}0$ nên Quý bị hạ đường huyết.
+
+Chỉ số của Mão: $90:18=5{,}0$ (mmol/l). Vì $4{,}0\le5{,}0\le5{,}6$ nên đường huyết của Mão bình thường.
+}
+\end{bt}
+
+\dangbt{Toán thực tế: tính toán, tỉ số phần trăm}
+\begin{bt}
+(0,75 điểm) Dịp Tết, bộ quà Bình An I có giá $140\,000$ đồng, bộ quà Bình An II có giá $180\,000$ đồng. Cửa hàng bác $A$ giảm giá $10\%$ cho cả hai loại. Nếu khách mua từ $3$ bộ quà trở lên thì từ bộ thứ $3$ được giảm thêm $5\%$ trên giá đã giảm. Chị Lan mua $3$ bộ quà Bình An II. Hỏi số tiền thực tế chị phải trả là bao nhiêu?
+
+\loigiai{
+Giá một bộ Bình An II sau khi giảm $10\%$: $180\,000\cdot90\%=162\,000$ (đồng).
+
+Giá bộ thứ ba: $162\,000\cdot95\%=153\,900$ (đồng).
+
+Số tiền chị Lan phải trả: $2\cdot162\,000+153\,900=477\,900$ (đồng).
+}
+\end{bt}
+
+\dangbt{Hình học thực tế: hình phẳng, hình khối}
+\begin{bt}
+(1,0 điểm) Trái Đất có dạng hình cầu với bán kính khoảng $6\,370$ km. Biết rằng $29\%$ diện tích bề mặt Trái Đất không bị bao phủ bởi nước. (Lấy $\pi\approx3{,}14$, kết quả làm tròn đến hàng đơn vị.)
+\begin{center}
+\includegraphics[width=6cm]{images/td10-de4b7.png}
+\end{center}
+
+\begin{enumerate}[a)]
+\item Tính thể tích của Trái Đất.
+\item Tính diện tích bề mặt Trái Đất bị bao phủ bởi nước.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item \[V=\dfrac43\pi R^3\approx\dfrac43\cdot3{,}14\cdot6\,370^3\approx1\,082\,148\,051\,227\ (\text{km}^3).\]
+\item Phần bề mặt bị bao phủ bởi nước chiếm $100\%-29\%=71\%$. \[S=4\pi R^2\cdot71\%\approx4\cdot3{,}14\cdot6\,370^2\cdot0{,}71\approx361\,848\,563\ (\text{km}^2).\]
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Hình học phẳng: đường tròn}
+\begin{bt}
+(3,0 điểm) Cho đường tròn $(O;R)$, điểm $A$ nằm ngoài đường tròn với $OA=2R$. Vẽ hai tiếp tuyến $AB$, $AC$ với đường tròn ($B$, $C$ là các tiếp điểm). Điểm $D$ thuộc cung lớn $BC$, $BD<DC$ ($D$, $O$, $C$ không thẳng hàng). Gọi $K$ là giao điểm của $BC$ và $OA$.
+\begin{enumerate}[a)]
+\item Chứng minh tứ giác $ABOC$ nội tiếp và $KB=KC$.
+\item Vẽ $BH$ vuông góc với $CD$ ($H$ thuộc $CD$), gọi $I$ là trung điểm của $BH$; $DI$ cắt $(O)$ tại điểm thứ hai là $N$, $AN$ cắt $(O)$ tại điểm thứ hai là $M$. Chứng minh $AM\cdot AN=3R^2$ và $\widehat{AKN}=\widehat{ONM}$.
+\item Chứng minh $AO$ là tiếp tuyến của đường tròn ngoại tiếp tam giác $ABN$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item \begin{center}
+\begin{tikzpicture}[scale=2.4,line join=round,font=\small]
+\draw (0,0) circle (1.0);
+\coordinate (A) at (0.0000,2.0000);
+\coordinate (B) at (-0.8660,0.5000);
+\coordinate (C) at (0.8660,0.5000);
+\coordinate (D) at (-0.6157,-0.7880);
+\coordinate (K) at (0.0000,0.5000);
+\coordinate (H) at (-0.1205,-0.3576);
+\coordinate (I) at (-0.4933,0.0712);
+\coordinate (N) at (-0.3712,0.9286);
+\coordinate (M) at (-0.8660,-0.5000);
+\coordinate (O) at (0.0000,0.0000);
+\draw (A)--(B)--(O)--(C)--(A);
+\draw (B)--(C);
+\draw (A)--(O);
+\draw (B)--(H);
+\draw (B)--(D)--(C);
+\draw (D)--(N);
+\draw (A)--(M);
+\draw (K)--(N);
+\draw (O)--(N);
+\draw (O)--(M);
+\draw (B)--(N);
+\draw[dashed] (K)--(I);
+\draw[dashed] (N)--(C);
+\fill (A) circle (0.5pt) node[shift={(90:7pt)}] {$A$};
+\fill (B) circle (0.5pt) node[shift={(180:7pt)}] {$B$};
+\fill (C) circle (0.5pt) node[shift={(0:7pt)}] {$C$};
+\fill (D) circle (0.5pt) node[shift={(-120:7pt)}] {$D$};
+\fill (K) circle (0.5pt) node[shift={(-40:7pt)}] {$K$};
+\fill (H) circle (0.5pt) node[shift={(-60:7pt)}] {$H$};
+\fill (I) circle (0.5pt) node[shift={(200:7pt)}] {$I$};
+\fill (N) circle (0.5pt) node[shift={(80:7pt)}] {$N$};
+\fill (M) circle (0.5pt) node[shift={(-90:7pt)}] {$M$};
+\fill (O) circle (0.5pt) node[shift={(-20:7pt)}] {$O$};
+\end{tikzpicture}
+\end{center}
+Vì $AB$, $AC$ là tiếp tuyến nên $\widehat{ABO}=\widehat{ACO}=90^\circ$. Do đó tứ giác $ABOC$ nội tiếp đường tròn đường kính $OA$.
+
+Ta có $AB=AC$ và $OB=OC$ nên $OA$ là đường trung trực của $BC$. Vậy $KB=KC$ và $OA\perp BC$ tại $K$.
+\item Xét $\triangle ABN$ và $\triangle AMB$: góc $A$ chung, $\widehat{ABN}=\widehat{AMB}$ (góc tạo bởi tiếp tuyến và dây cung, góc nội tiếp cùng chắn cung $BN$). Suy ra hai tam giác đồng dạng và $AM\cdot AN=AB^2=OA^2-OB^2=4R^2-R^2=3R^2$.
+
+Tam giác $ABO$ vuông tại $B$ có đường cao $BK$ nên $AK\cdot AO=AB^2=AM\cdot AN$. Suy ra $\dfrac{AK}{AM}=\dfrac{AN}{AO}$, mà góc $A$ chung nên $\triangle AKN\backsim\triangle AMO$ (c.g.c). Do đó $\widehat{AKN}=\widehat{AMO}$.
+
+Tam giác $OMN$ cân tại $O$ nên $\widehat{AMO}=\widehat{NMO}=\widehat{ONM}$. Vậy $\widehat{AKN}=\widehat{ONM}$.
+\item $K$, $I$ lần lượt là trung điểm của $BC$, $BH$ nên $KI$ là đường trung bình của $\triangle BCH$. Suy ra $KI\parallel CD$ và $KI\perp BH$.
+
+Ta có $\widehat{NIK}=\widehat{NDC}$ (đồng vị) và $\widehat{NDC}=\widehat{NBC}$ (cùng chắn cung $NC$) nên $\widehat{NIK}=\widehat{NBK}$. Do đó tứ giác $BIKN$ nội tiếp, suy ra $\widehat{BNK}=180^\circ-\widehat{BIK}=90^\circ$.
+
+Khi đó $\widehat{NKA}=90^\circ-\widehat{NKB}=\widehat{NBK}$. Mặt khác $\widehat{NCA}=\widehat{NBC}$ (góc tạo bởi tiếp tuyến và dây cung). Suy ra $\widehat{NKA}=\widehat{NCA}$, nên bốn điểm $A$, $N$, $K$, $C$ cùng thuộc một đường tròn.
+
+Do đó $\widehat{NAK}=\widehat{NCK}=\widehat{NCB}=\widehat{ABN}$. Góc giữa $AO$ và dây $AN$ bằng góc nội tiếp $\widehat{ABN}$ chắn cung $AN$ của đường tròn ngoại tiếp tam giác $ABN$. Vậy $AO$ là tiếp tuyến của đường tròn này.
+\end{enumerate}
+}
+\end{bt}

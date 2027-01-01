@@ -1,0 +1,205 @@
+% Nguồn: tài liệu Ôn thi tuyển sinh 10 của thầy Minh (đề tham khảo TP. Thủ Đức). Lời giải: AI soạn, chờ Thầy duyệt
+\section{Đề tham khảo tuyển sinh 10 TP. Thủ Đức (Đề 01)}
+\setcounter{ex}{0}
+
+\dangbt{Hàm số $y=ax^2$: vẽ đồ thị, tìm điểm thuộc $(P)$}
+\begin{bt}
+(1,5 điểm) Cho parabol $(P)\colon y=\dfrac{x^2}{2}$ và đường thẳng $(D)\colon y=-x+4$.
+\begin{enumerate}[a)]
+\item Vẽ $(P)$ và $(D)$ trên cùng một mặt phẳng tọa độ.
+\item Tìm tọa độ các giao điểm của $(P)$ và $(D)$ bằng phép tính.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Bảng giá trị của $(P)$:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-4$ & $-2$ & $0$ & $2$ & $4$ \\
+\hline
+$y=\dfrac{x^2}{2}$ & $8$ & $2$ & $0$ & $2$ & $8$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Đường thẳng $(D)$ đi qua hai điểm $(0;4)$ và $(2;2)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.55,font=\small,>=stealth]
+\draw[gray!30] (-5,-1) grid (5,9);
+\draw[->] (-5,0)--(5.4,0) node[below] {$x$};
+\draw[->] (0,-1)--(0,9.4) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[thick,blue,smooth,samples=60,domain=-4.147:4.147] plot (\x,{0.5*\x*\x});
+\draw[thick,red] (-4.676,8.676)--(4.676,-0.676);
+\draw[dashed] (2,0)--(2,2)--(0,2);\fill (2,2) circle (2pt);
+\draw[dashed] (-4,0)--(-4,8)--(0,8);\fill (-4,8) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\item Phương trình hoành độ giao điểm: \[\dfrac{x^2}{2}=-x+4\Leftrightarrow x^2+2x-8=0\Leftrightarrow x=2\ \text{hoặc}\ x=-4.\] Với $x=2$ thì $y=2$; với $x=-4$ thì $y=8$. Vậy hai giao điểm là $(2;2)$ và $(-4;8)$.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Phương trình bậc hai, định lí Viète}
+\begin{bt}
+(1,0 điểm) Cho phương trình $2x^2-5x-1=0$ có hai nghiệm $x_1$, $x_2$. Không giải phương trình, hãy tính giá trị của biểu thức $A=\dfrac{x_1}{x_1-1}+\dfrac{x_2}{x_2-1}-2022$.
+
+\loigiai{
+Ta có $ac=-2<0$ nên phương trình có hai nghiệm phân biệt. Theo định lí Viète: $x_1+x_2=\dfrac52$, $x_1x_2=-\dfrac12$.
+\[\dfrac{x_1}{x_1-1}+\dfrac{x_2}{x_2-1}=\dfrac{2x_1x_2-(x_1+x_2)}{x_1x_2-(x_1+x_2)+1}=\dfrac{-1-\frac52}{-\frac12-\frac52+1}=\dfrac74.\]
+Vậy $A=\dfrac74-2022=-\dfrac{8081}{4}$.
+}
+\end{bt}
+
+\dangbt{Giải toán bằng cách lập phương trình, hệ phương trình, bất phương trình}
+\begin{bt}
+(0,75 điểm) Một công ty $A$ cung cấp dịch vụ Internet với mức phí lắp đặt ban đầu là $300\,000$ đồng. Sau $2$ tháng sử dụng thì số tiền phải trả là $440\,000$ đồng. Số tiền $y$ (đồng) người sử dụng phải trả phụ thuộc vào thời gian sử dụng $x$ (tháng) theo hàm số bậc nhất $y=ax+b$ có đồ thị như hình vẽ.
+\begin{center}
+\includegraphics[width=6.5cm]{images/td10-de1b3.png}
+\end{center}
+
+\begin{enumerate}[a)]
+\item Xác định hệ số $a$ và $b$.
+\item Anh Hùng sử dụng Internet của công ty $A$ nửa năm thì phải trả bao nhiêu tiền?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Đồ thị đi qua $(0;300\,000)$ nên $b=300\,000$. Đồ thị đi qua $(2;440\,000)$ nên $2a+300\,000=440\,000$, suy ra $a=70\,000$.
+\item Nửa năm là $6$ tháng: $y=70\,000\cdot6+300\,000=720\,000$ (đồng).
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Toán thực tế: tính toán, tỉ số phần trăm}
+\begin{bt}
+(1,0 điểm) Một nhóm gồm $18$ bạn lớp 9A tham gia hoạt động thiện nguyện ủng hộ các gia đình khó khăn ở miền Trung. Ngoài $500\,000$ đồng trích từ quỹ của nhóm, mỗi bạn đóng góp $50\,000$ đồng và phụ huynh hỗ trợ thêm $1\,350\,000$ đồng. Mỗi phần quà gồm: một hộp bánh giá $55\,000$ đồng, hai chai nước ngọt giá tổng cộng $34\,000$ đồng, hai gói kẹo giá tổng cộng $27\,000$ đồng, một túi gạo giá $90\,000$ đồng, một hộp socola giá $45\,000$ đồng và một túi rau câu giá $18\,000$ đồng. Siêu thị đang giảm giá $10\%$ cho bánh, nước ngọt, kẹo, rau câu và giảm giá $20\%$ cho gạo, socola.
+\begin{enumerate}[a)]
+\item Các bạn có thể mua được nhiều nhất bao nhiêu phần quà?
+\item Nếu muốn mua đủ $14$ phần quà thì các bạn cần thêm ít nhất bao nhiêu tiền?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Số tiền các bạn có: $500\,000+18\cdot50\,000+1\,350\,000=2\,750\,000$ (đồng).
+
+Giá một phần quà sau khi giảm: $(55\,000+34\,000+27\,000+18\,000)\cdot90\%+(90\,000+45\,000)\cdot80\%=120\,600+108\,000=228\,600$ (đồng).
+
+Vì $2\,750\,000:228\,600\approx12{,}03$ nên các bạn mua được nhiều nhất $12$ phần quà.
+\item Số tiền cần thêm: $14\cdot228\,600-2\,750\,000=3\,200\,400-2\,750\,000=450\,400$ (đồng).
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Toán thực tế: tính toán, tỉ số phần trăm}
+\begin{bt}
+(0,75 điểm) Để chuẩn bị cho kì thi học kì 2 môn Toán lớp 9 vào ngày 26/4/2022, thầy giáo giao một số bài tập cho lớp tự ôn. Bạn Lan lên kế hoạch: bắt đầu từ thứ Sáu ngày 11/02/2022 đến hết tháng 3, những ngày chẵn làm $2$ bài, những ngày lẻ làm $3$ bài. Còn lại $34$ bài Lan sẽ làm trong tháng 4 và hoàn thành trước ngày thi.
+\begin{enumerate}[a)]
+\item Hỏi thầy giáo đã giao bao nhiêu bài tập cho Lan? Biết tháng 2/2022 có $28$ ngày và tháng 3/2022 có $31$ ngày.
+\item Ngày thi cuối kì 2 là thứ mấy? Tại sao?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Từ ngày 11/02 đến ngày 28/02 có $9$ ngày chẵn và $9$ ngày lẻ. Tháng 3 có $15$ ngày chẵn và $16$ ngày lẻ.
+
+Tổng số bài: $(9+15)\cdot2+(9+16)\cdot3+34=48+75+34=157$ (bài).
+\item Từ ngày 11/02 đến ngày 26/4 có $17+31+26=74$ ngày. Vì $74=7\cdot10+4$ nên ngày 26/4/2022 sau thứ Sáu $4$ ngày, tức là thứ Ba.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Hình học thực tế: hình phẳng, hình khối}
+\begin{bt}
+(1,0 điểm) Để ước lượng khối lượng của cây gỗ, người ta đo chiều cao $h$ của cây (mét) và chu vi $C$ của vòng tròn thân cây ngang tầm ngực (mét). Coi thân cây là hình trụ có thể tích $V=S\cdot h$, trong đó $S$ là diện tích hình tròn có chu vi $C$.
+\begin{enumerate}[a)]
+\item Một cây có $C=1{,}28$ m và chiều cao $20{,}4$ m. Tính thể tích của cây (làm tròn đến chữ số thập phân thứ nhất).
+\item Khối lượng của cây tính theo công thức $m=D\cdot V$, với $D=1{,}05\ \text{tấn/m}^3$. Hỏi thân cây nặng bao nhiêu kilôgam (làm tròn đến hàng trăm)?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Bán kính $r=\dfrac{C}{2\pi}$ nên $S=\pi r^2=\dfrac{C^2}{4\pi}$. \[V=\dfrac{1{,}28^2}{4\pi}\cdot20{,}4\approx2{,}7\ (\text{m}^3).\]
+\item $m=1{,}05\cdot\dfrac{1{,}28^2}{4\pi}\cdot20{,}4\approx2{,}79$ (tấn), làm tròn là $2\,800$ kg.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Giải toán bằng cách lập phương trình, hệ phương trình, bất phương trình}
+\begin{bt}
+(1,0 điểm) Khi mới nhận lớp 9A, cô giáo chủ nhiệm dự định chia lớp thành $3$ tổ có số học sinh như nhau. Sau khi khai giảng, lớp nhận thêm $4$ học sinh nên cô chia đều số học sinh của lớp thành $4$ tổ. Hỏi lớp 9A hiện có bao nhiêu học sinh, biết rằng so với dự định ban đầu, mỗi tổ hiện nay có ít hơn $2$ học sinh?
+
+\loigiai{
+Gọi $x$ là số học sinh hiện nay của lớp 9A ($x\in\mathbb{N}$, $x>4$). Theo đề bài:
+\[\dfrac{x-4}{3}-\dfrac{x}{4}=2\Leftrightarrow4(x-4)-3x=24\Leftrightarrow x=40\ (\text{nhận}).\]
+Vậy lớp 9A hiện có $40$ học sinh.
+}
+\end{bt}
+
+\dangbt{Hình học phẳng: đường tròn}
+\begin{bt}
+(3,0 điểm) Cho tam giác nhọn $ABC$ ($AB<AC$) nội tiếp đường tròn $(O)$. Ba đường cao $AD$, $BE$, $CF$ cắt nhau tại $H$, kéo dài $AD$ cắt $(O)$ tại $K$.
+\begin{enumerate}[a)]
+\item Chứng minh tứ giác $BFEC$ nội tiếp và $\widehat{DCH}=\widehat{DCK}$.
+\item Tia $KE$ cắt $(O)$ tại $M$, $BM$ cắt $EF$ tại $I$, kẻ $ES\perp AB$ tại $S$. Chứng minh $BE^2=BI\cdot BM$ và tứ giác $AMIS$ nội tiếp.
+\item Qua điểm $A$ kẻ tiếp tuyến $xy$ của $(O)$, $CF$ và $CI$ cắt $xy$ lần lượt tại $Q$ và $N$. Chứng minh $AQ=2FN$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item \begin{center}
+\begin{tikzpicture}[scale=3,line join=round,font=\small]
+\draw (0,0) circle (1.0);
+\coordinate (A) at (-0.3746,0.9272);
+\coordinate (B) at (-0.9063,-0.4226);
+\coordinate (C) at (0.9063,-0.4226);
+\coordinate (D) at (-0.3746,-0.4226);
+\coordinate (E) at (0.0474,0.4824);
+\coordinate (F) at (-0.6628,0.1955);
+\coordinate (H) at (-0.3746,0.0819);
+\coordinate (K) at (-0.3746,-0.9272);
+\coordinate (M) at (0.1965,0.9805);
+\coordinate (I) at (-0.3077,0.3390);
+\coordinate (S) at (-0.4696,0.6861);
+\coordinate (Q) at (-1.4339,0.4992);
+\coordinate (N) at (-0.9042,0.7132);
+\coordinate (O) at (0.0000,0.0000);
+\draw (A)--(B)--(C)--(A);
+\draw (A)--(K);
+\draw (B)--(E);
+\draw (C)--(Q);
+\draw (K)--(M);
+\draw (B)--(M);
+\draw (E)--(F);
+\draw (E)--(S);
+\draw (C)--(N);
+\draw (Q)--(A);
+\fill (A) circle (0.5pt) node[shift={(80:7pt)}] {$A$};
+\fill (B) circle (0.5pt) node[shift={(190:7pt)}] {$B$};
+\fill (C) circle (0.5pt) node[shift={(-20:7pt)}] {$C$};
+\fill (D) circle (0.5pt) node[shift={(-45:7pt)}] {$D$};
+\fill (E) circle (0.5pt) node[shift={(30:7pt)}] {$E$};
+\fill (F) circle (0.5pt) node[shift={(170:7pt)}] {$F$};
+\fill (H) circle (0.5pt) node[shift={(-25:7pt)}] {$H$};
+\fill (K) circle (0.5pt) node[shift={(-90:7pt)}] {$K$};
+\fill (M) circle (0.5pt) node[shift={(50:7pt)}] {$M$};
+\fill (I) circle (0.5pt) node[shift={(100:7pt)}] {$I$};
+\fill (S) circle (0.5pt) node[shift={(150:7pt)}] {$S$};
+\fill (Q) circle (0.5pt) node[shift={(120:7pt)}] {$Q$};
+\fill (N) circle (0.5pt) node[shift={(100:7pt)}] {$N$};
+\fill (O) circle (0.5pt) node[shift={(-60:7pt)}] {$O$};
+\end{tikzpicture}
+\end{center}
+Vì $\widehat{BFC}=\widehat{BEC}=90^\circ$ nên $F$, $E$ cùng thuộc đường tròn đường kính $BC$. Vậy tứ giác $BFEC$ nội tiếp.
+
+Ta có $\widehat{DCH}=\widehat{BAD}$ (cùng phụ với $\widehat{ABC}$) và $\widehat{BAD}=\widehat{BAK}=\widehat{BCK}$ (hai góc nội tiếp cùng chắn cung $BK$). Vậy $\widehat{DCH}=\widehat{DCK}$.
+\item Ta có $\widehat{BEI}=\widehat{BEF}=\widehat{BCF}$ (tứ giác $BFEC$ nội tiếp), $\widehat{BCF}=\widehat{BCK}$ (câu a), $\widehat{BCK}=\widehat{BMK}$ (cùng chắn cung $BK$). Suy ra $\widehat{BEI}=\widehat{BME}$.
+
+Hai tam giác $BEI$ và $BME$ có góc $B$ chung và $\widehat{BEI}=\widehat{BME}$ nên đồng dạng (g.g). Suy ra $\dfrac{BE}{BM}=\dfrac{BI}{BE}$, hay $BE^2=BI\cdot BM$.
+
+Tam giác $AEB$ vuông tại $E$ có đường cao $ES$ nên $BE^2=BS\cdot BA$. Do đó $BS\cdot BA=BI\cdot BM$, suy ra $\triangle BSI\backsim\triangle BMA$ (c.g.c) và $\widehat{BSI}=\widehat{BMA}$. Vậy tứ giác $AMIS$ nội tiếp.
+\item Ta có $\widehat{BSI}=\widehat{BMA}=\widehat{ACB}$ (cùng chắn cung $AB$) và $\widehat{AFE}=\widehat{ACB}$ (tứ giác $BFEC$ nội tiếp) nên $\widehat{ISF}=\widehat{IFS}$, suy ra $IS=IF$.
+
+Tam giác $ESF$ vuông tại $S$ nên $\widehat{IES}=90^\circ-\widehat{IFS}=90^\circ-\widehat{ISF}=\widehat{ISE}$, suy ra $IE=IS$. Vậy $I$ là trung điểm của $EF$.
+
+Góc tạo bởi tiếp tuyến $AQ$ và dây $AB$ bằng $\widehat{ACB}=\widehat{AFE}$ nên $AQ\parallel EF$. Theo định lí Thalès, $\dfrac{IF}{NQ}=\dfrac{CI}{CN}=\dfrac{IE}{NA}$. Mà $IE=IF$ nên $NA=NQ$.
+
+Tam giác $AFQ$ vuông tại $F$ có $FN$ là đường trung tuyến ứng với cạnh huyền $AQ$. Vậy $AQ=2FN$.
+\end{enumerate}
+}
+\end{bt}

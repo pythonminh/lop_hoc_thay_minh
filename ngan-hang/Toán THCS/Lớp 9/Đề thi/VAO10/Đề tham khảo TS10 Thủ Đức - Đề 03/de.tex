@@ -1,0 +1,189 @@
+% Nguồn: tài liệu Ôn thi tuyển sinh 10 của thầy Minh (đề tham khảo TP. Thủ Đức). Lời giải: AI soạn, chờ Thầy duyệt
+\section{Đề tham khảo tuyển sinh 10 TP. Thủ Đức (Đề 03)}
+\setcounter{ex}{0}
+
+\dangbt{Hàm số $y=ax^2$: vẽ đồ thị, tìm điểm thuộc $(P)$}
+\begin{bt}
+(1,5 điểm) Cho parabol $(P)\colon y=\dfrac12x^2$ và đường thẳng $(d)\colon y=-\dfrac12x+3$.
+\begin{enumerate}[a)]
+\item Vẽ $(P)$ và $(d)$ trên cùng một mặt phẳng tọa độ.
+\item Tìm tọa độ các giao điểm của $(P)$ và $(d)$ bằng phép tính.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Bảng giá trị của $(P)$:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-4$ & $-2$ & $0$ & $2$ & $4$ \\
+\hline
+$y=\dfrac12x^2$ & $8$ & $2$ & $0$ & $2$ & $8$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Đường thẳng $(d)$ đi qua hai điểm $(0;3)$ và $(2;2)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.55,font=\small,>=stealth]
+\draw[gray!30] (-5,-1) grid (5,9);
+\draw[->] (-5,0)--(5.4,0) node[below] {$x$};
+\draw[->] (0,-1)--(0,9.4) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[thick,blue,smooth,samples=60,domain=-4.147:4.147] plot (\x,{0.5*\x*\x});
+\draw[thick,red] (-4.700,5.350)--(4.700,0.650);
+\draw[dashed] (2,0)--(2,2)--(0,2);\fill (2,2) circle (2pt);
+\draw[dashed] (-3,0)--(-3,4.5)--(0,4.5);\fill (-3,4.5) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\item Phương trình hoành độ giao điểm: \[\dfrac12x^2=-\dfrac12x+3\Leftrightarrow x^2+x-6=0\Leftrightarrow x=2\ \text{hoặc}\ x=-3.\] Với $x=2$ thì $y=2$; với $x=-3$ thì $y=\dfrac92$. Vậy hai giao điểm là $(2;2)$ và $\left(-3;\dfrac92\right)$.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Phương trình bậc hai, định lí Viète}
+\begin{bt}
+(1,0 điểm) Cho phương trình $2x^2-7x+6=0\ (1)$ ($x$ là ẩn số).
+\begin{enumerate}[a)]
+\item Chứng minh phương trình $(1)$ có hai nghiệm phân biệt.
+\item Gọi $x_1$, $x_2$ là hai nghiệm của phương trình $(1)$. Không giải phương trình, tính giá trị biểu thức $A=(x_1+2x_2)(x_2+2x_1)-x_1^2x_2^2$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $\Delta=(-7)^2-4\cdot2\cdot6=1>0$ nên phương trình có hai nghiệm phân biệt.
+\item Theo định lí Viète: $x_1+x_2=\dfrac72$, $x_1x_2=3$. \[A=2(x_1^2+x_2^2)+5x_1x_2-(x_1x_2)^2=2(x_1+x_2)^2+x_1x_2-(x_1x_2)^2=\dfrac{49}{2}+3-9=\dfrac{37}{2}.\]
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Giải toán bằng cách lập phương trình, hệ phương trình, bất phương trình}
+\begin{bt}
+(1,0 điểm) Để mua một đôi giày cầu lông mới, bạn An tiết kiệm $x$ đồng vào tháng Giêng và $y$ đồng vào tháng Hai. Kể từ tháng Ba, số tiền tiết kiệm mỗi tháng bằng tổng số tiền tiết kiệm của hai tháng liền trước.
+\begin{enumerate}[a)]
+\item Tính số tiền bạn An tiết kiệm được vào tháng Năm theo $x$ và $y$.
+\item Tháng Sáu bạn An tiết kiệm được $340\,000$ đồng, khi đó tổng số tiền tiết kiệm trong các tháng vừa đủ để mua đôi giày. Hỏi đôi giày có giá bao nhiêu, biết số tiền tiết kiệm tháng Hai nhiều hơn tháng Giêng $20\,000$ đồng?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Tháng Ba: $x+y$; tháng Tư: $x+2y$; tháng Năm: $2x+3y$ (đồng).
+\item Tháng Sáu: $(x+2y)+(2x+3y)=3x+5y$. Ta có hệ \[\left\{\begin{aligned}&3x+5y=340\,000\\&y=x+20\,000\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=30\,000\\&y=50\,000.\end{aligned}\right.\] Giá đôi giày: $x+y+(x+y)+(x+2y)+(2x+3y)+(3x+5y)=8x+12y=840\,000$ (đồng).
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Toán thực tế: tính toán, tỉ số phần trăm}
+\begin{bt}
+(1,0 điểm) Trong đợt khuyến mãi thứ nhất, cửa hàng giảm giá một chiếc ti vi $20\%$ trên giá niêm yết. Đợt thứ hai, cửa hàng giảm tiếp $30\%$ trên giá đã giảm ở đợt một. Đợt thứ ba, cửa hàng tăng giá $25\%$ trên giá đã giảm ở đợt hai và giá hiện tại của chiếc ti vi là $10\,500\,000$ đồng. Hỏi giá niêm yết ban đầu của chiếc ti vi là bao nhiêu?
+
+\loigiai{
+Gọi $x$ (đồng) là giá niêm yết ban đầu ($x>0$). Theo đề bài:
+\[x\cdot80\%\cdot70\%\cdot125\%=10\,500\,000\Leftrightarrow0{,}7x=10\,500\,000\Leftrightarrow x=15\,000\,000.\]
+Vậy giá niêm yết ban đầu là $15\,000\,000$ đồng.
+}
+\end{bt}
+
+\dangbt{Viết biểu thức theo $x$, tìm $x$ thỏa điều kiện}
+\begin{bt}
+(0,75 điểm) Dựa vào số liệu của $85$ nước, người ta xây dựng được hàm số $y=47{,}17+0{,}307x$ nêu mối quan hệ giữa tuổi thọ trung bình $y$ (năm) của phụ nữ và tỉ lệ phần trăm biết chữ $x$ của họ. (Kết quả làm tròn đến chữ số thập phân thứ nhất.)
+\begin{enumerate}[a)]
+\item Năm học 2017 – 2018, tỉ lệ biết chữ của phụ nữ Việt Nam từ $15$ đến $60$ tuổi đạt $96{,}83\%$. Theo công thức trên, tuổi thọ trung bình của nhóm này là bao nhiêu?
+\item Muốn tuổi thọ trung bình của phụ nữ đạt $77$ tuổi thì tỉ lệ biết chữ của họ phải đạt bao nhiêu phần trăm?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $y=47{,}17+0{,}307\cdot96{,}83\approx76{,}9$ (tuổi).
+\item $47{,}17+0{,}307x=77\Leftrightarrow x=\dfrac{77-47{,}17}{0{,}307}\approx97{,}2$. Vậy tỉ lệ biết chữ phải đạt khoảng $97{,}2\%$.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Hình học thực tế: hình phẳng, hình khối}
+\begin{bt}
+(1,0 điểm) Một chiếc cốc có phần phía trên là hình nón chiều cao $6$ cm, đáy là đường tròn bán kính $3$ cm. Mặt thoáng của rượu trong cốc cách miệng cốc $2$ cm. Tính thể tích rượu trong cốc (làm tròn đến chữ số thập phân thứ nhất).
+\begin{center}
+\includegraphics[width=4.5cm]{images/td10-de3b6.png}
+\end{center}
+
+
+\loigiai{
+Phần rượu là hình nón có chiều cao $IE=6-2=4$ (cm). Vì $AE\parallel BO$ nên
+\[\dfrac{AE}{BO}=\dfrac{IE}{IO}\Rightarrow AE=\dfrac{4}{6}\cdot3=2\ (\text{cm}).\]
+Thể tích rượu: $V=\dfrac13\pi\cdot2^2\cdot4=\dfrac{16\pi}{3}\approx16{,}8$ ($\text{cm}^3$).
+}
+\end{bt}
+
+\dangbt{Giải toán bằng cách lập phương trình, hệ phương trình, bất phương trình}
+\begin{bt}
+(0,75 điểm) Một tiệm bánh có khuyến mãi: kể từ cái bánh thứ $17$, mỗi cái được giảm $800$ đồng. Nhóm học sinh mua $25$ cái bánh hết $192\,800$ đồng. Hỏi giá tiền ban đầu của mỗi cái bánh là bao nhiêu?
+
+\loigiai{
+Gọi $x$ (đồng) là giá ban đầu của mỗi cái bánh ($x>800$). Có $16$ cái mua với giá ban đầu và $9$ cái được giảm giá:
+\[16x+9(x-800)=192\,800\Leftrightarrow25x=200\,000\Leftrightarrow x=8\,000\ (\text{nhận}).\]
+Vậy giá ban đầu của mỗi cái bánh là $8\,000$ đồng.
+}
+\end{bt}
+
+\dangbt{Hình học phẳng: đường tròn}
+\begin{bt}
+(3,0 điểm) Cho tam giác $ABC$ nhọn ($AB>AC$) nội tiếp đường tròn $(O;R)$. Các tiếp tuyến tại $B$ và $C$ cắt nhau tại $M$. Gọi $H$ là giao điểm của $OM$ và $BC$. Từ $M$ kẻ đường thẳng song song với $AC$, đường thẳng này cắt $(O)$ tại $E$ và $F$ ($E$ thuộc cung nhỏ $BC$), cắt $BC$ tại $I$, cắt $AB$ tại $K$.
+\begin{enumerate}[a)]
+\item Chứng minh tứ giác $MBOC$ nội tiếp và $ME\cdot MF=MB^2$.
+\item Chứng minh tứ giác $MBKC$ nội tiếp. Từ đó suy ra $OK\perp MF$.
+\item Đường thẳng $OK$ cắt $(O)$ tại $N$ và $P$ ($N$ thuộc cung nhỏ $AC$). Đường thẳng $PI$ cắt $(O)$ tại $Q$ ($Q\ne P$). Chứng minh $IK\cdot IM=IP\cdot IQ$ và ba điểm $M$, $N$, $Q$ thẳng hàng.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item \begin{center}
+\begin{tikzpicture}[scale=2.3,line join=round,font=\small]
+\draw (0,0) circle (1.0);
+\coordinate (A) at (0.4695,0.8829);
+\coordinate (B) at (-0.8192,-0.5736);
+\coordinate (C) at (0.8192,-0.5736);
+\coordinate (M) at (0.0000,-1.7434);
+\coordinate (E) at (-0.1825,-0.9832);
+\coordinate (F) at (-0.6090,0.7932);
+\coordinate (I) at (-0.2809,-0.5736);
+\coordinate (K) at (-0.3958,-0.0950);
+\coordinate (N) at (0.9724,0.2334);
+\coordinate (P) at (-0.9724,-0.2334);
+\coordinate (Q) at (0.4086,-0.9127);
+\coordinate (H) at (0.0000,-0.5736);
+\coordinate (O) at (0.0000,0.0000);
+\draw (A)--(B)--(C)--(A);
+\draw (M)--(B);
+\draw (M)--(C);
+\draw (M)--(F);
+\draw (O)--(M);
+\draw (N)--(P);
+\draw (P)--(Q);
+\draw (M)--(N);
+\draw (O)--(B);
+\draw (O)--(C);
+\fill (A) circle (0.5pt) node[shift={(70:7pt)}] {$A$};
+\fill (B) circle (0.5pt) node[shift={(190:7pt)}] {$B$};
+\fill (C) circle (0.5pt) node[shift={(-10:7pt)}] {$C$};
+\fill (M) circle (0.5pt) node[shift={(-90:7pt)}] {$M$};
+\fill (E) circle (0.5pt) node[shift={(180:7pt)}] {$E$};
+\fill (F) circle (0.5pt) node[shift={(120:7pt)}] {$F$};
+\fill (I) circle (0.5pt) node[shift={(-60:7pt)}] {$I$};
+\fill (K) circle (0.5pt) node[shift={(110:7pt)}] {$K$};
+\fill (N) circle (0.5pt) node[shift={(0:7pt)}] {$N$};
+\fill (P) circle (0.5pt) node[shift={(180:7pt)}] {$P$};
+\fill (Q) circle (0.5pt) node[shift={(-20:7pt)}] {$Q$};
+\fill (H) circle (0.5pt) node[shift={(60:7pt)}] {$H$};
+\fill (O) circle (0.5pt) node[shift={(70:7pt)}] {$O$};
+\end{tikzpicture}
+\end{center}
+Vì $MB$, $MC$ là tiếp tuyến nên $\widehat{OBM}=\widehat{OCM}=90^\circ$. Do đó $B$, $C$ thuộc đường tròn đường kính $OM$, tứ giác $MBOC$ nội tiếp.
+
+Xét $\triangle MBE$ và $\triangle MFB$: góc $M$ chung, $\widehat{MBE}=\widehat{MFB}$ (góc tạo bởi tiếp tuyến và dây cung, góc nội tiếp cùng chắn cung $BE$). Suy ra hai tam giác đồng dạng (g.g), $\dfrac{MB}{MF}=\dfrac{ME}{MB}$, hay $ME\cdot MF=MB^2$.
+\item Vì $KM\parallel AC$ nên $\widehat{BKM}=\widehat{BAC}$ (đồng vị). Lại có $\widehat{BCM}=\widehat{BAC}$ (góc tạo bởi tiếp tuyến và dây cung). Suy ra $\widehat{BKM}=\widehat{BCM}$, nên tứ giác $MBKC$ nội tiếp.
+
+Đường tròn đi qua $M$, $B$, $C$ là đường tròn đường kính $OM$ nên $K$ cũng thuộc đường tròn này. Do đó $\widehat{OKM}=90^\circ$, hay $OK\perp MF$.
+\item Hai dây $KM$ và $BC$ của đường tròn đường kính $OM$ cắt nhau tại $I$ nên $IK\cdot IM=IB\cdot IC$. Hai dây $PQ$ và $BC$ của $(O)$ cắt nhau tại $I$ nên $IP\cdot IQ=IB\cdot IC$. Vậy $IK\cdot IM=IP\cdot IQ$.
+
+Suy ra $\dfrac{IK}{IQ}=\dfrac{IP}{IM}$, mà $\widehat{KIP}=\widehat{QIM}$ (đối đỉnh) nên $\triangle IKP\backsim\triangle IQM$ (c.g.c). Do đó $\widehat{IQM}=\widehat{IKP}=90^\circ$, tức là $MQ\perp PQ$.
+
+Mặt khác $NP$ là đường kính của $(O)$ nên $\widehat{NQP}=90^\circ$, tức là $NQ\perp PQ$. Vậy $M$, $N$, $Q$ thẳng hàng.
+\end{enumerate}
+}
+\end{bt}

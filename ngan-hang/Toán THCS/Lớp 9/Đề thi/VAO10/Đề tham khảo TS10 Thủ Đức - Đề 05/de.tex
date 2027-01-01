@@ -1,0 +1,187 @@
+% Nguồn: tài liệu Ôn thi tuyển sinh 10 của thầy Minh (đề tham khảo TP. Thủ Đức). Lời giải: AI soạn, chờ Thầy duyệt
+\section{Đề tham khảo tuyển sinh 10 TP. Thủ Đức (Đề 05)}
+\setcounter{ex}{0}
+
+\dangbt{Hàm số $y=ax^2$: vẽ đồ thị, tìm điểm thuộc $(P)$}
+\begin{bt}
+(1,5 điểm) Cho parabol $(P)\colon y=-\dfrac{x^2}{4}$ và đường thẳng $(d)\colon y=\dfrac12x-2$.
+\begin{enumerate}[a)]
+\item Vẽ $(P)$ và $(d)$ trên cùng một mặt phẳng tọa độ.
+\item Tìm tọa độ các giao điểm của $(P)$ và $(d)$ bằng phép tính.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Bảng giá trị của $(P)$:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-4$ & $-2$ & $0$ & $2$ & $4$ \\
+\hline
+$y=-\dfrac{x^2}{4}$ & $-4$ & $-1$ & $0$ & $-1$ & $-4$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Đường thẳng $(d)$ đi qua hai điểm $(0;-2)$ và $(2;-1)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.58,font=\small,>=stealth]
+\draw[gray!30] (-6,-7) grid (6,2);
+\draw[->] (-6,0)--(6.4,0) node[below] {$x$};
+\draw[->] (0,-7)--(0,2.4) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[thick,blue,smooth,samples=60,domain=-5.138:5.138] plot (\x,{-0.25*\x*\x});
+\draw[thick,red] (-5.700,-4.850)--(5.700,0.850);
+\draw[dashed] (2,0)--(2,-1)--(0,-1);\fill (2,-1) circle (2pt);
+\draw[dashed] (-4,0)--(-4,-4)--(0,-4);\fill (-4,-4) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\item Phương trình hoành độ giao điểm: \[-\dfrac{x^2}{4}=\dfrac12x-2\Leftrightarrow x^2+2x-8=0\Leftrightarrow x=2\ \text{hoặc}\ x=-4.\] Với $x=2$ thì $y=-1$; với $x=-4$ thì $y=-4$. Vậy hai giao điểm là $(2;-1)$ và $(-4;-4)$.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Phương trình bậc hai, định lí Viète}
+\begin{bt}
+(1,0 điểm) Cho phương trình $4x^2-\dfrac x2=1$ có hai nghiệm $x_1$, $x_2$. Không giải phương trình, hãy tính giá trị của biểu thức $T=(3x_1-2)^3(3x_2-2)^3$.
+
+\loigiai{
+Phương trình viết lại: $8x^2-x-2=0$, có $ac=-16<0$ nên có hai nghiệm phân biệt. Theo định lí Viète: $x_1+x_2=\dfrac18$, $x_1x_2=-\dfrac14$.
+\[(3x_1-2)(3x_2-2)=9x_1x_2-6(x_1+x_2)+4=-\dfrac94-\dfrac34+4=1.\]
+Vậy $T=1^3=1$.
+}
+\end{bt}
+
+\dangbt{Giải toán bằng cách lập phương trình, hệ phương trình, bất phương trình}
+\begin{bt}
+(1,0 điểm) Một xí nghiệp cần bán thanh lí $b$ sản phẩm. Số sản phẩm $y$ còn lại sau $x$ ngày bán được xác định bởi hàm số $y=ax+b$ có đồ thị như hình vẽ.
+\begin{center}
+\includegraphics[width=6cm]{images/td10-de5b3.png}
+\end{center}
+
+\begin{enumerate}[a)]
+\item Dựa vào đồ thị, xác định $a$, $b$ và hàm số $y$.
+\item Xí nghiệp cần bao nhiêu ngày để bán hết số sản phẩm cần thanh lí?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Đồ thị đi qua $(0;1410)$ nên $b=1410$; đi qua $(17;900)$ nên $17a+1410=900$, suy ra $a=-30$. Vậy $y=-30x+1410$.
+\item $y=0\Leftrightarrow-30x+1410=0\Leftrightarrow x=47$. Vậy cần $47$ ngày.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Hình học thực tế: hình phẳng, hình khối}
+\begin{bt}
+(0,75 điểm) Từ đài quan sát cao $15$ m (tính từ mực nước biển), bạn An nhìn thấy hai chiếc thuyền dưới góc hạ $40^\circ$ và $10^\circ$ so với phương ngang. Hãy tính khoảng cách giữa hai chiếc thuyền (làm tròn đến hàng đơn vị). Biết hai chiếc thuyền và chân đài quan sát thẳng hàng, hai thuyền ở cùng một phía.
+\begin{center}
+\includegraphics[width=7cm]{images/td10-de5b4.png}
+\end{center}
+
+
+\loigiai{
+Ta có $\widehat{BDA}=40^\circ$, $\widehat{BCA}=10^\circ$, $AB=15$ m.
+
+$AD=AB\cdot\cot40^\circ$, $AC=AB\cdot\cot10^\circ$.
+\[CD=AC-AD=15(\cot10^\circ-\cot40^\circ)\approx67\ (\text{m}).\]
+}
+\end{bt}
+
+\dangbt{Giải toán bằng cách lập phương trình, hệ phương trình, bất phương trình}
+\begin{bt}
+(1,0 điểm) Năm học 2021 – 2022, hai trường THCS $A$ và $B$ có $210$ học sinh thi đậu vào lớp 10 THPT, đạt tỉ lệ trúng tuyển $84\%$. Tính riêng thì trường $A$ đậu $80\%$, trường $B$ đậu $90\%$. Hỏi mỗi trường có bao nhiêu học sinh dự thi và bao nhiêu học sinh thi đậu?
+
+\loigiai{
+Tổng số học sinh dự thi: $210:84\%=250$ (học sinh). Gọi $x$, $y$ lần lượt là số học sinh dự thi của trường $A$, trường $B$ ($x,y\in\mathbb{N}^*$).
+\[\left\{\begin{aligned}&x+y=250\\&0{,}8x+0{,}9y=210\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=150\\&y=100.\end{aligned}\right.\]
+Trường $A$ có $150$ học sinh dự thi, $120$ học sinh đậu. Trường $B$ có $100$ học sinh dự thi, $90$ học sinh đậu.
+}
+\end{bt}
+
+\dangbt{Giải toán bằng cách lập phương trình, hệ phương trình, bất phương trình}
+\begin{bt}
+(0,75 điểm) Một công ty dự định tổ chức tour du lịch xuyên Việt. Nếu giá tour là $2$ triệu đồng thì có khoảng $150$ người tham gia. Cứ mỗi lần giảm giá tour $100$ nghìn đồng thì có thêm $20$ người tham gia. Hỏi công ty phải giảm giá tour bao nhiêu để doanh thu lớn nhất?
+
+\loigiai{
+Gọi $x$ (trăm nghìn đồng) là số tiền giảm của giá tour ($0\le x<20$). Khi đó giá tour là $20-x$ (trăm nghìn đồng), số người tham gia là $150+20x$. Doanh thu:
+\[(20-x)(150+20x)=-20x^2+250x+3000=-20\left(x-6{,}25\right)^2+3781{,}25\le3781{,}25.\]
+Dấu bằng xảy ra khi $x=6{,}25$. Vậy công ty phải giảm giá tour $625\,000$ đồng.
+}
+\end{bt}
+
+\dangbt{Hình học thực tế: hình phẳng, hình khối}
+\begin{bt}
+(1,0 điểm) Để tạo một mô hình kim tự tháp (hình chóp tứ giác đều) từ tấm bìa, bạn Hạ cắt theo hình bên (ở giữa là hình vuông cạnh $4$ dm, bên ngoài là các tam giác cân có chiều cao $3$ dm) rồi gấp $4$ tam giác lại chung đỉnh. Tính thể tích của mô hình (làm tròn đến chữ số thập phân thứ nhất).
+\begin{center}
+\includegraphics[width=8cm]{images/td10-de5b7.png}
+\end{center}
+
+
+\loigiai{
+Trung đoạn của hình chóp là $3$ dm. Khoảng cách từ tâm đáy đến mỗi cạnh đáy là $4:2=2$ (dm).
+
+Chiều cao của hình chóp: $h=\sqrt{3^2-2^2}=\sqrt5$ (dm).
+
+Thể tích: $V=\dfrac13\cdot4^2\cdot\sqrt5\approx11{,}9$ ($\text{dm}^3$).
+}
+\end{bt}
+
+\dangbt{Hình học phẳng: đường tròn}
+\begin{bt}
+(3,0 điểm) Từ điểm $A$ ở ngoài đường tròn tâm $O$, vẽ hai tiếp tuyến $AB$, $AC$ với $(O)$ ($B$, $C$ là hai tiếp điểm). Gọi $H$ là giao điểm của $OA$ và $BC$.
+\begin{enumerate}[a)]
+\item Chứng minh tứ giác $OBAC$ nội tiếp và $H$ là trung điểm của $BC$.
+\item Trên cung lớn $BC$ của $(O)$ lấy điểm $D$ ($D$ không thuộc đường thẳng $OA$). Qua $H$ vẽ dây cung $DE$ của $(O)$. Chứng minh $BD\cdot BE=CD\cdot CE$.
+\item Tia $AE$ cắt $(O)$ tại điểm thứ hai là $K$. Chứng minh tứ giác $BKDC$ là hình thang cân.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item \begin{center}
+\begin{tikzpicture}[scale=2.3,line join=round,font=\small]
+\draw (0,0) circle (1.0);
+\coordinate (O) at (0.0000,0.0000);
+\coordinate (A) at (0.0000,2.1000);
+\coordinate (B) at (-0.8793,0.4762);
+\coordinate (C) at (0.8793,0.4762);
+\coordinate (H) at (-0.0000,0.4762);
+\coordinate (D) at (0.6428,-0.7660);
+\coordinate (E) at (-0.2541,0.9672);
+\coordinate (K) at (-0.6428,-0.7660);
+\draw (A)--(B)--(O)--(C)--(A);
+\draw (B)--(C);
+\draw (A)--(O);
+\draw (D)--(E);
+\draw (A)--(K);
+\draw (B)--(D);
+\draw (B)--(E);
+\draw (C)--(D);
+\draw (C)--(E);
+\draw (B)--(K)--(D);
+\draw (O)--(K);
+\draw (O)--(D);
+\draw[dashed] (H)--(K);
+\fill (A) circle (0.5pt) node[shift={(90:7pt)}] {$A$};
+\fill (B) circle (0.5pt) node[shift={(180:7pt)}] {$B$};
+\fill (C) circle (0.5pt) node[shift={(0:7pt)}] {$C$};
+\fill (H) circle (0.5pt) node[shift={(50:7pt)}] {$H$};
+\fill (D) circle (0.5pt) node[shift={(-50:7pt)}] {$D$};
+\fill (E) circle (0.5pt) node[shift={(150:7pt)}] {$E$};
+\fill (K) circle (0.5pt) node[shift={(230:7pt)}] {$K$};
+\fill (O) circle (0.5pt) node[shift={(-90:7pt)}] {$O$};
+\end{tikzpicture}
+\end{center}
+Vì $\widehat{OBA}=\widehat{OCA}=90^\circ$ nên tứ giác $OBAC$ nội tiếp đường tròn đường kính $OA$.
+
+Ta có $AB=AC$, $OB=OC$ nên $OA$ là đường trung trực của $BC$. Vậy $H$ là trung điểm của $BC$ và $OA\perp BC$.
+\item $\triangle HBD\backsim\triangle HEC$ (g.g) nên $\dfrac{BD}{CE}=\dfrac{HB}{HE}$. $\triangle HBE\backsim\triangle HDC$ (g.g) nên $\dfrac{BE}{CD}=\dfrac{HE}{HC}$.
+
+Nhân vế theo vế: $\dfrac{BD\cdot BE}{CE\cdot CD}=\dfrac{HB}{HC}=1$. Vậy $BD\cdot BE=CD\cdot CE$.
+\item $\triangle ABE\backsim\triangle AKB$ (g.g) nên $AE\cdot AK=AB^2$. Tam giác $ABO$ vuông tại $B$ có đường cao $BH$ nên $AH\cdot AO=AB^2$. Suy ra $AE\cdot AK=AH\cdot AO$, do đó $\triangle AHE\backsim\triangle AKO$ (c.g.c) và $\widehat{AHE}=\widehat{AKO}$, tứ giác $HEKO$ nội tiếp.
+
+Ta có $\widehat{OHK}=\widehat{OEK}$ (cùng chắn cung $OK$) và $\widehat{OEK}=\widehat{OKE}$ (tam giác $OEK$ cân tại $O$) nên $\widehat{OHK}=\widehat{AHE}$. Mà $\widehat{AHE}=\widehat{OHD}$ (đối đỉnh) nên $\widehat{OHK}=\widehat{OHD}$.
+
+Gọi $D'$ là điểm đối xứng với $K$ qua $OA$. Khi đó $D'$ thuộc $(O)$ và $\widehat{OHD'}=\widehat{OHK}=\widehat{OHD}$ nên $D'$ thuộc tia $HD$. Tia $HD$ có gốc $H$ nằm trong đường tròn nên chỉ cắt $(O)$ tại một điểm. Vậy $D'$ trùng $D$, tức là $K$ và $D$ đối xứng nhau qua $OA$.
+
+Do đó $KD\perp OA$, mà $BC\perp OA$ nên $KD\parallel BC$: tứ giác $BKDC$ là hình thang. Vì $B$, $C$ đối xứng nhau qua $OA$ và $K$, $D$ đối xứng nhau qua $OA$ nên $BD=CK$. Vậy $BKDC$ là hình thang cân.
+\end{enumerate}
+}
+\end{bt}

@@ -1,0 +1,181 @@
+% Nguồn: tài liệu Ôn thi tuyển sinh 10 của thầy Minh (đề tham khảo TP. Thủ Đức). Lời giải: AI soạn, chờ Thầy duyệt
+\section{Đề tham khảo tuyển sinh 10 TP. Thủ Đức (Đề 02)}
+\setcounter{ex}{0}
+
+\dangbt{Hàm số $y=ax^2$: vẽ đồ thị, tìm điểm thuộc $(P)$}
+\begin{bt}
+(1,5 điểm) Cho parabol $(P)\colon y=-\dfrac12x^2$ và đường thẳng $(D)\colon y=\dfrac12x-1$.
+\begin{enumerate}[a)]
+\item Vẽ $(P)$ và $(D)$ trên cùng một mặt phẳng tọa độ.
+\item Tìm tọa độ các giao điểm của $(P)$ và $(D)$ bằng phép tính.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Bảng giá trị của $(P)$:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-4$ & $-2$ & $0$ & $2$ & $4$ \\
+\hline
+$y=-\dfrac12x^2$ & $-8$ & $-2$ & $0$ & $-2$ & $-8$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Đường thẳng $(D)$ đi qua hai điểm $(0;-1)$ và $(1;-0{,}5)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.50,font=\small,>=stealth]
+\draw[gray!30] (-5,-9) grid (5,2);
+\draw[->] (-5,0)--(5.4,0) node[below] {$x$};
+\draw[->] (0,-9)--(0,2.4) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[thick,blue,smooth,samples=60,domain=-4.147:4.147] plot (\x,{-0.5*\x*\x});
+\draw[thick,red] (-4.700,-3.350)--(4.700,1.350);
+\draw[dashed] (1,0)--(1,-0.5)--(0,-0.5);\fill (1,-0.5) circle (2pt);
+\draw[dashed] (-2,0)--(-2,-2)--(0,-2);\fill (-2,-2) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\item Phương trình hoành độ giao điểm: \[-\dfrac12x^2=\dfrac12x-1\Leftrightarrow x^2+x-2=0\Leftrightarrow x=1\ \text{hoặc}\ x=-2.\] Với $x=1$ thì $y=-\dfrac12$; với $x=-2$ thì $y=-2$. Vậy hai giao điểm là $\left(1;-\dfrac12\right)$ và $(-2;-2)$.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Phương trình bậc hai, định lí Viète}
+\begin{bt}
+(1,0 điểm) Cho phương trình $4x^2+3x-1=0$ có hai nghiệm $x_1$, $x_2$. Không giải phương trình, tính giá trị biểu thức $A=-2(x_1-2)(x_2-2)$.
+
+\loigiai{
+Theo định lí Viète: $x_1+x_2=-\dfrac34$, $x_1x_2=-\dfrac14$.
+\[A=-2\left[x_1x_2-2(x_1+x_2)+4\right]=-2\left(-\dfrac14+\dfrac32+4\right)=-\dfrac{21}{2}.\]
+}
+\end{bt}
+
+\dangbt{Toán thực tế: tính toán, tỉ số phần trăm}
+\begin{bt}
+(0,75 điểm) Cách tính năm nhuận âm lịch: lấy số năm chia cho $19$. Nếu số dư là một trong các số $0$; $3$; $6$; $9$; $11$; $14$; $17$ thì năm âm lịch đó có tháng nhuận. Ví dụ, năm 2017 là năm nhuận âm lịch vì $2017$ chia cho $19$ dư $3$; năm 2015 không phải năm nhuận âm lịch vì $2015$ chia cho $19$ dư $1$.
+\begin{enumerate}[a)]
+\item Hãy sử dụng quy tắc trên để xác định năm 2023 và năm 2100 có phải năm nhuận âm lịch hay không.
+\item Năm nhuận dương lịch là năm chia hết cho $4$; riêng những năm chia hết cho $100$ chỉ là năm nhuận nếu chia hết cho $400$. Trong các năm từ 1895 đến 1930, năm nào vừa là năm nhuận âm lịch vừa là năm nhuận dương lịch?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $2023=19\cdot106+9$ nên năm 2023 là năm nhuận âm lịch. $2100=19\cdot110+10$ nên năm 2100 không phải năm nhuận âm lịch.
+\item Các năm nhuận dương lịch từ 1895 đến 1930 là 1896, 1904, 1908, 1912, 1916, 1920, 1924, 1928 (năm 1900 không nhuận). Chia các năm này cho $19$ được số dư lần lượt là $15$; $4$; $8$; $12$; $16$; $1$; $5$; $9$. Vậy chỉ có năm 1928 thoả mãn.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Viết biểu thức theo $x$, tìm $x$ thỏa điều kiện}
+\begin{bt}
+(0,75 điểm) Rừng ngập mặn Cần Giờ là “lá phổi xanh” của Thành phố Hồ Chí Minh, được UNESCO công nhận là khu dự trữ sinh quyển thế giới. Diện tích rừng phủ xanh $S$ (nghìn hecta) được xác định bởi $S=3{,}14+0{,}05t$, với $t$ là số năm kể từ năm 2000.
+\begin{enumerate}[a)]
+\item Tính diện tích rừng được phủ xanh vào năm 2023.
+\item Đến năm nào thì diện tích rừng được phủ xanh đạt $4\,640$ hecta?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $t=23$: $S=3{,}14+0{,}05\cdot23=4{,}29$ (nghìn hecta).
+\item $4\,640$ ha $=4{,}64$ nghìn hecta. $3{,}14+0{,}05t=4{,}64\Leftrightarrow t=30$. Vậy đến năm 2030.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Giải toán bằng cách lập phương trình, hệ phương trình, bất phương trình}
+\begin{bt}
+(1,0 điểm) Hai lớp 9A và 9B có tổng cộng $92$ học sinh. Trong đợt thu nhặt giấy báo cũ, lớp 9A có $5$ học sinh mỗi bạn góp $7$ kg, các bạn còn lại mỗi bạn góp $5$ kg; lớp 9B có $17$ học sinh mỗi bạn góp $6$ kg, các bạn còn lại mỗi bạn góp $4$ kg. Tính số học sinh của mỗi lớp, biết cả hai lớp góp được $457$ kg giấy báo cũ.
+
+\loigiai{
+Gọi $x$, $y$ lần lượt là số học sinh của lớp 9A, 9B ($x,y\in\mathbb{N}^*$, $x>5$, $y>17$). Ta có hệ:
+\[\left\{\begin{aligned}&x+y=92\\&5\cdot7+5(x-5)+17\cdot6+4(y-17)=457\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x+y=92\\&5x+4y=413\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=45\\&y=47.\end{aligned}\right.\]
+Vậy lớp 9A có $45$ học sinh, lớp 9B có $47$ học sinh.
+}
+\end{bt}
+
+\dangbt{Hình học thực tế: hình phẳng, hình khối}
+\begin{bt}
+(1,0 điểm) Chị Linh đặt một chiếc bánh sinh nhật hai tầng dạng hình trụ: tầng trên cao $15$ cm, bán kính $15$ cm; tầng dưới cao $20$ cm, đường kính $40$ cm. Hỏi người thợ có tất cả bao nhiêu diện tích bề mặt để trang trí bánh (mặt đáy của bánh không trang trí)?
+\begin{center}
+\includegraphics[width=5.5cm]{images/td10-de2b6.png}
+\end{center}
+
+
+\loigiai{
+Diện tích xung quanh tầng trên: $2\pi\cdot15\cdot15=450\pi$ ($\text{cm}^2$).
+
+Diện tích xung quanh tầng dưới: $2\pi\cdot20\cdot20=800\pi$ ($\text{cm}^2$).
+
+Mặt trên của tầng trên và phần mặt trên còn lộ ra của tầng dưới ghép lại đúng bằng hình tròn bán kính $20$ cm, có diện tích $\pi\cdot20^2=400\pi$ ($\text{cm}^2$).
+
+Diện tích để trang trí: $450\pi+800\pi+400\pi=1650\pi\approx5\,184$ ($\text{cm}^2$).
+}
+\end{bt}
+
+\dangbt{Giải toán bằng cách lập phương trình, hệ phương trình, bất phương trình}
+\begin{bt}
+(1,0 điểm) Một cửa hàng bán loại bánh $A$ như sau: mua không quá $3$ hộp thì giá $35$ nghìn đồng mỗi hộp; mua nhiều hơn $3$ hộp thì từ hộp thứ tư trở đi mỗi hộp được giảm $20\%$ giá ban đầu.
+\begin{enumerate}[a)]
+\item Bạn Bảo mua $10$ hộp thì phải trả bao nhiêu tiền?
+\item Lan và Hồng đều mua nhiều hơn $3$ hộp. Số hộp bánh Lan mua gấp đôi số hộp Hồng mua và Lan trả nhiều hơn Hồng $140$ nghìn đồng. Hỏi mỗi bạn mua bao nhiêu hộp?
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Giá mỗi hộp từ hộp thứ tư: $35\cdot80\%=28$ (nghìn đồng). Bảo phải trả $3\cdot35+7\cdot28=301$ (nghìn đồng).
+\item Gọi $x$ là số hộp Hồng mua ($x\in\mathbb{N}$, $x>3$), Lan mua $2x$ hộp. Ba hộp đầu hai bạn trả như nhau nên số tiền chênh lệch là $28(2x-x)=140$, suy ra $x=5$ (nhận). Vậy Hồng mua $5$ hộp, Lan mua $10$ hộp.
+\end{enumerate}
+}
+\end{bt}
+
+\dangbt{Hình học phẳng: đường tròn}
+\begin{bt}
+(3,0 điểm) Cho tam giác nhọn $ABC$ ($AB<AC$) nội tiếp đường tròn tâm $O$. Vẽ đường kính $AD$ của $(O)$. Kẻ $BE$ và $CF$ vuông góc với $AD$ ($E$, $F$ thuộc $AD$). Kẻ $AH$ vuông góc với $BC$ ($H$ thuộc $BC$).
+\begin{enumerate}[a)]
+\item Chứng minh bốn điểm $A$, $B$, $H$, $E$ cùng nằm trên một đường tròn và tam giác $ABH$ đồng dạng với tam giác $ADC$.
+\item Chứng minh $HE$ song song với $CD$.
+\item Gọi $M$ là trung điểm của $BC$. Chứng minh $ME=MF$.
+\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item \begin{center}
+\begin{tikzpicture}[scale=3,line join=round,font=\small]
+\draw (0,0) circle (1.0);
+\coordinate (A) at (-0.6157,0.7880);
+\coordinate (B) at (-0.9063,-0.4226);
+\coordinate (C) at (0.9063,-0.4226);
+\coordinate (D) at (0.6157,-0.7880);
+\coordinate (E) at (-0.1385,0.1773);
+\coordinate (F) at (0.5486,-0.7021);
+\coordinate (H) at (-0.6157,-0.4226);
+\coordinate (M) at (-0.0000,-0.4226);
+\coordinate (N) at (0.1385,-1.0225);
+\coordinate (O) at (0.0000,0.0000);
+\draw (A)--(B)--(C)--(A);
+\draw (A)--(D)--(C);
+\draw (B)--(E);
+\draw (C)--(N);
+\draw (A)--(H)--(E);
+\draw[dashed] (E)--(N);
+\draw[dashed] (M)--(F);
+\fill (A) circle (0.5pt) node[shift={(110:7pt)}] {$A$};
+\fill (B) circle (0.5pt) node[shift={(190:7pt)}] {$B$};
+\fill (C) circle (0.5pt) node[shift={(-10:7pt)}] {$C$};
+\fill (D) circle (0.5pt) node[shift={(-60:7pt)}] {$D$};
+\fill (E) circle (0.5pt) node[shift={(50:7pt)}] {$E$};
+\fill (F) circle (0.5pt) node[shift={(190:7pt)}] {$F$};
+\fill (H) circle (0.5pt) node[shift={(-110:7pt)}] {$H$};
+\fill (M) circle (0.5pt) node[shift={(-120:7pt)}] {$M$};
+\fill (N) circle (0.5pt) node[shift={(-20:7pt)}] {$N$};
+\fill (O) circle (0.5pt) node[shift={(40:7pt)}] {$O$};
+\end{tikzpicture}
+\end{center}
+Vì $\widehat{AHB}=\widehat{AEB}=90^\circ$ nên $A$, $B$, $H$, $E$ cùng thuộc đường tròn đường kính $AB$.
+
+Ta có $\widehat{ACD}=90^\circ$ (góc nội tiếp chắn nửa đường tròn) và $\widehat{ABH}=\widehat{ABC}=\widehat{ADC}$ (cùng chắn cung $AC$). Do đó $\triangle ABH\backsim\triangle ADC$ (g.g).
+\item Tứ giác $ABHE$ nội tiếp nên $\widehat{HED}=\widehat{ABH}$ (góc ngoài bằng góc trong của đỉnh đối diện). Mà $\widehat{ABH}=\widehat{ADC}$ nên $\widehat{HED}=\widehat{EDC}$. Hai góc này ở vị trí so le trong nên $HE\parallel CD$.
+\item Gọi $N$ là giao điểm của $EM$ và $CF$. Vì $BE$ và $CF$ cùng vuông góc với $AD$ nên $BE\parallel CN$.
+
+Xét $\triangle MBE$ và $\triangle MCN$: $\widehat{MBE}=\widehat{MCN}$ (so le trong), $MB=MC$, $\widehat{BME}=\widehat{CMN}$ (đối đỉnh). Do đó hai tam giác bằng nhau (g.c.g), suy ra $ME=MN$.
+
+Tam giác $EFN$ vuông tại $F$ có $FM$ là đường trung tuyến ứng với cạnh huyền nên $MF=ME$.
+\end{enumerate}
+}
+\end{bt}
