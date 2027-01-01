@@ -528,3 +528,406 @@ Kim tự tháp có dạng hình chóp tứ giác đều, cạnh đáy $30$ m, ch
 $V=\dfrac13\cdot30^2\cdot20=6\,000\ (\mathrm{m^3})$. Số chuyến là $6\,000:8=750$.
 }
 \end{ex}
+
+\begin{ex}
+% Câu AI soạn, giáo viên đã duyệt
+% Mức: TH
+	Một bể chứa nước hình hộp chữ nhật có chiều dài $4\ \mathrm{m}$, chiều rộng $3\ \mathrm{m}$ và chiều cao $2\ \mathrm{m}$. Người ta bơm nước vào bể sao cho mức nước đạt tới $75\%$ chiều cao của bể. Thể tích nước có trong bể là bao nhiêu?
+	\choice
+	{$12\ \mathrm{m^3}$}
+	{\True $18\ \mathrm{m^3}$}
+	{$24\ \mathrm{m^3}$}
+	{$9\ \mathrm{m^3}$}
+	\loigiai{
+		Chiều cao của mực nước trong bể là
+		\[
+		h = 2\cdot 75\% = 1{,}5\ \mathrm{m}.
+		\]
+
+		Thể tích nước trong bể là
+		\[
+		V = 4\cdot 3\cdot 1{,}5 = 18\ \mathrm{m^3}.
+		\]
+	}
+\end{ex}
+
+\begin{ex}
+% Câu AI soạn, giáo viên đã duyệt
+% Mức: TH
+	Một mái nhà có dạng hình chóp tứ giác đều với độ dài cạnh đáy bằng $6\ \mathrm{m}$ và chiều cao bằng $4\ \mathrm{m}$. Thể tích của phần không gian bên dưới mái nhà là bao nhiêu?
+	\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"A":[0,0,0],"B":[4,0,0],"C":[4,4,0],"D":[0,4,0],"H":{"tam":["A","B","C","D"]},"S":[2,2,3]},"mat":[["S","A","B"],["S","B","C"],["S","C","D"],["S","D","A"],["A","B","C","D"]],"doan":[["S","H","vuong"]],"vuong":[["S","H","A"]],"so":[["A","B","6"],["S","H","4"]]} @0,18
+\coordinate (A) at (0,2.009);
+\coordinate (B) at (0,0);
+\coordinate (C) at (6.5,0);
+\coordinate (D) at (6.5,2.009);
+\coordinate (H) at (3.25,1.004);
+\coordinate (S) at (3.25,5.641);
+\draw[dashed,gray] (D)--(A);
+\draw[dashed,violet] (S)--(H);
+\draw (A)--(S) (A)--(B) (S)--(B) (B)--(C) (S)--(C) (C)--(D) (S)--(D);
+\draw[thin] (3.25,1.441)--(2.925,1.542)--(2.925,1.105);
+\foreach \P in {A,B,C,D,H,S} \fill (\P) circle (1.5pt);
+\node[left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[below] at (H) {$H$};
+\node[above] at (S) {$S$};
+\node at (-0.307,1.004) {$6$};
+\node at (3.557,3.323) {$4$};
+\end{tikzpicture}
+	\end{center}
+	\choice
+	{$144\ \mathrm{m^3}$}
+	{$36\ \mathrm{m^3}$}
+	{\True $48\ \mathrm{m^3}$}
+	{$24\ \mathrm{m^3}$}
+	\loigiai{
+		Diện tích đáy của mái nhà là
+		\[
+		S = 6^2 = 36\ \mathrm{m^2}.
+		\]
+
+		Thể tích của không gian dưới mái nhà là
+		\[
+		V = \dfrac{1}{3}\cdot S\cdot h = \dfrac{1}{3}\cdot 36\cdot 4 = 48\ \mathrm{m^3}.
+		\]
+	}
+\end{ex}
+
+\begin{ex}
+% Câu AI soạn, giáo viên đã duyệt
+% Mức: TH
+	Một thùng đựng dầu hình trụ có bán kính đáy bằng $0{,}5\ \mathrm{m}$ và chiều cao bằng $2\ \mathrm{m}$. Lấy $\pi \approx 3{,}14$. Thể tích của thùng đựng dầu là bao nhiêu?
+	\begin{center}
+\begin{tikzpicture}[scale=1, font=\small, line cap=round, line join=round, thick]
+  \coordinate (O) at (0,0);
+  \coordinate (O') at (0,3);
+  \coordinate (A) at (1.5,0);
+  \coordinate (B) at (-1.5,0);
+  \coordinate (A') at (1.5,3);
+  \coordinate (B') at (-1.5,3);
+
+  % Trục hình trụ
+  \draw[dashed, thin] (O) -- (O');
+  \fill (O) circle (1.2pt) node[below] {$O$};
+  \fill (O') circle (1.2pt) node[above] {$O'$};
+
+  % Đáy trên
+  \draw (O') ellipse (1.5 and 0.4);
+
+  % Đường sinh
+  \draw (B) -- (B');
+  \draw (A) -- (A');
+
+  % Đáy dưới
+  \draw[dashed] (-1.5,0) arc (180:360:1.5 and 0.4);
+  \draw (1.5,0) arc (0:-180:1.5 and 0.4);
+
+  % Bán kính đáy
+  \draw[dashed] (O) -- (A);
+  \node at (0.75,-0.25) {$r = 0{,}5\ \mathrm{m}$};
+
+  % Chiều cao
+  \draw[<->, thin] (1.9,0) -- node[right] {$h = 2\ \mathrm{m}$} (1.9,3);
+\end{tikzpicture}
+	\end{center}
+	\choice
+	{$3{,}14\ \mathrm{m^3}$}
+	{\True $1{,}57\ \mathrm{m^3}$}
+	{$0{,}79\ \mathrm{m^3}$}
+	{$6{,}28\ \mathrm{m^3}$}
+	\loigiai{
+		Thể tích của thùng đựng dầu hình trụ là
+		\[
+		V = \pi r^2 h = 3{,}14\cdot 0{,}5^2\cdot 2 = 1{,}57\ \mathrm{m^3}.
+		\]
+	}
+\end{ex}
+
+\begin{ex}
+% Câu AI soạn, giáo viên đã duyệt
+% Mức: VD
+	Một đống cát có dạng hình nón với bán kính đáy bằng $1{,}5\ \mathrm{m}$ và chiều cao bằng $0{,}8\ \mathrm{m}$. Lấy $\pi \approx 3{,}14$. Thể tích của đống cát đó là bao nhiêu (làm tròn kết quả đến chữ số thập phân thứ hai)?
+	\begin{center}
+\begin{tikzpicture}[scale=1.2, font=\small, line cap=round, line join=round, thick]
+	\coordinate (O) at (0,0);
+	\coordinate (S) at (0,2.5);
+	\coordinate (A) at (2,0);
+	\coordinate (B) at (-2,0);
+	
+	% Base ellipse
+	\draw[dashed, gray] (B) arc (180:360:2 and 0.6);
+	\draw (A) arc (0:180:2 and 0.6);
+	
+	% Cone surface
+	\draw (S) -- (B);
+	\draw (S) -- (A);
+	
+	% Height and radius
+	\draw[dashed] (S) -- (O);
+	\draw (O) -- (A);
+	
+	% Right angle mark
+	\draw (0,0.2) -- (0.2,0.2) -- (0.2,0);
+	
+	% Labels
+	\node[above] at (S) {$S$};
+	\node[below left] at (O) {$O$};
+	\node[right] at (A) {$A$};
+	\node[left] at (B) {$B$};
+	
+	% Dimensions
+	\node[below] at (1,0) {$1{,}5\ \mathrm{m}$};
+	\node[left] at (0,1.25) {$0{,}8\ \mathrm{m}$};
+	
+	% Points
+	\foreach \p in {O,S,A,B}
+		\fill (\p) circle (1.5pt);
+\end{tikzpicture}
+	\end{center}
+	\choice
+	{$5{,}65\ \mathrm{m^3}$}
+	{$0{,}63\ \mathrm{m^3}$}
+	{\True $1{,}88\ \mathrm{m^3}$}
+	{$3{,}77\ \mathrm{m^3}$}
+	\loigiai{
+		Thể tích của đống cát hình nón là
+		\[
+		V = \dfrac{1}{3}\pi r^2 h = \dfrac{1}{3}\cdot 3{,}14\cdot 1{,}5^2\cdot 0{,}8 = 1{,}884\ \mathrm{m^3}.
+		\]
+
+		Làm tròn đến chữ số thập phân thứ hai ta được $1{,}88\ \mathrm{m^3}$.
+	}
+\end{ex}
+
+\begin{ex}
+% Câu AI soạn, giáo viên đã duyệt
+% Mức: TH
+	Một chiếc thùng hình hộp chữ nhật có kích thước trong lòng thùng là chiều dài $50\ \mathrm{cm}$, chiều rộng $40\ \mathrm{cm}$ và chiều cao $30\ \mathrm{cm}$. Người ta xếp các khối lập phương nhỏ có cạnh $10\ \mathrm{cm}$ đầy kín thùng (không có khoảng trống). Số khối lập phương nhỏ được xếp vào thùng là bao nhiêu?
+	\begin{center}
+\begin{tikzpicture}[scale=0.9, font=\small, line cap=round, line join=round, thick]
+	% Tọa độ các đỉnh hình hộp chữ nhật
+	\coordinate (A) at (0,0);
+	\coordinate (B) at (5,0);
+	\coordinate (C) at (6.2,1.5);
+	\coordinate (D) at (1.2,1.5);
+	\coordinate (A') at (0,3);
+	\coordinate (B') at (5,3);
+	\coordinate (C') at (6.2,4.5);
+	\coordinate (D') at (1.2,4.5);
+
+	% Nét khuất
+	\draw[dashed, gray] (A) -- (D);
+	\draw[dashed, gray] (D) -- (C);
+	\draw[dashed, gray] (D) -- (D');
+
+	% Nét thấy
+	\draw (A) -- (B) -- (C) -- (C') -- (B') -- cycle;
+	\draw (B) -- (B');
+	\draw (A) -- (A');
+	\draw (A') -- (B');
+	\draw (A') -- (D') -- (C');
+
+	% Kích thước
+	\node[below] at ($(A)!0.5!(B)$) {$50\ \mathrm{cm}$};
+	\node[above left] at ($(A)!0.5!(D)$) {$40\ \mathrm{cm}$};
+	\node[left] at ($(A)!0.5!(A')$) {$30\ \mathrm{cm}$};
+
+	% Nhãn đỉnh
+	\node[below left] at (A) {$A$};
+	\node[below right] at (B) {$B$};
+	\node[right] at (C) {$C$};
+	\node[above left] at (D) {$D$};
+	\node[above left] at (A') {$A'$};
+	\node[above] at (B') {$B'$};
+	\node[above right] at (C') {$C'$};
+	\node[above left] at (D') {$D'$};
+\end{tikzpicture}
+	\end{center}
+	\choice
+	{$50$}
+	{$40$}
+	{\True $60$}
+	{$120$}
+	\loigiai{
+		Thể tích của thùng hình hộp chữ nhật là
+		\[
+		V_{\text{thùng}} = 50\cdot 40\cdot 30 = 60\,000\ \mathrm{cm^3}.
+		\]
+
+		Thể tích của một khối lập phương nhỏ là
+		\[
+		V_{\text{khối}} = 10^3 = 1\,000\ \mathrm{cm^3}.
+		\]
+
+		Số khối lập phương nhỏ cần dùng là
+		\[
+		N = \dfrac{V_{\text{thùng}}}{V_{\text{khối}}} = \dfrac{60\,000}{1\,000} = 60.
+		\]
+	}
+\end{ex}
+
+\begin{ex}
+% Câu AI soạn, giáo viên đã duyệt
+% Mức: TH
+	Một hồ bơi có dạng hình hộp chữ nhật với chiều dài $25\ \mathrm{m}$, chiều rộng $10\ \mathrm{m}$ và chiều sâu $2\ \mathrm{m}$.
+	\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"A":[0,0,0],"B":[5,0,0],"C":[5,2,0],"D":[0,2,0],"A1":[0,0,1],"B1":[5,0,1],"C1":[5,2,1],"D1":[0,2,1]},"mat":[["A","B","C","D"],["A1","B1","C1","D1"],["A","B","B1","A1"],["B","C","C1","B1"],["C","D","D1","C1"],["D","A","A1","D1"]],"so":[["A","B","25"],["B","C","10"],["A","A1","2"]]} @60,14
+\coordinate (A) at (5.281,1.249);
+\coordinate (B) at (0,0.511);
+\coordinate (C) at (1.219,0);
+\coordinate (D) at (6.5,0.738);
+\coordinate (A1) at (5.281,2.432);
+\coordinate (B1) at (0,1.694);
+\coordinate (C1) at (1.219,1.183);
+\coordinate (D1) at (6.5,1.921);
+\draw[dashed,gray] (A)--(B) (D)--(A) (A)--(A1);
+\draw (B)--(C) (C)--(D) (B1)--(A1) (C1)--(B1) (D1)--(C1) (A1)--(D1) (B1)--(B) (C1)--(C) (D1)--(D);
+\foreach \P in {A,B,C,D,A1,B1,C1,D1} \fill (\P) circle (1.5pt);
+\node[below] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[below left] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above right] at (A1) {$A_{1}$};
+\node[left] at (B1) {$B_{1}$};
+\node[above] at (C1) {$C_{1}$};
+\node[right] at (D1) {$D_{1}$};
+\node at (2.689,0.53) {$25$};
+\node at (0.356,-0.076) {$10$};
+\node at (4.973,2.029) {$2$};
+\end{tikzpicture}
+	\end{center}
+	\choiceTF
+	{\True Diện tích đáy hồ bơi là $250\ \mathrm{m^2}$}
+	{Thể tích tối đa của hồ bơi là $400\ \mathrm{m^3}$}
+	{\True Nếu mực nước trong hồ cao $1{,}5\ \mathrm{m}$ thì thể tích nước là $375\ \mathrm{m^3}$}
+	{Để bơm đầy hồ từ mức nước $1\ \mathrm{m}$ thì cần thêm $300\ \mathrm{m^3}$ nước}
+	\loigiai{
+		\begin{itemchoice}
+			\item Đúng. Diện tích đáy hồ là $S = 25\cdot 10 = 250\ \mathrm{m^2}$.
+			\item Sai. Thể tích tối đa của hồ bơi là $V = 250\cdot 2 = 500\ \mathrm{m^3}$.
+			\item Đúng. Thể tích nước khi mực nước cao $1{,}5\ \mathrm{m}$ là $V = 250\cdot 1{,}5 = 375\ \mathrm{m^3}$.
+			\item Sai. Thể tích nước cần bơm thêm để đầy hồ là $V_{\text{thêm}} = 250\cdot(2 - 1) = 250\ \mathrm{m^3}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+% Câu AI soạn, giáo viên đã duyệt
+% Mức: VD
+	Một kho chứa ngũ cốc có dạng hình trụ với bán kính đáy bằng $3\ \mathrm{m}$ và chiều cao bằng $10\ \mathrm{m}$.
+	\begin{center}
+\begin{tikzpicture}[scale=0.85, font=\small, line cap=round, line join=round, thick]
+	\draw[dashed] (-2,0) arc (180:360:2 and 0.6);
+	\draw (-2,0) arc (180:0:2 and 0.6);
+	\draw (0,4) ellipse (2 and 0.6);
+	\draw (-2,0) -- (-2,4);
+	\draw (2,0) -- (2,4);
+	\draw[dashed] (0,0) -- (0,4);
+	\draw[dashed] (0,0) -- (2,0);
+	\fill (0,0) circle (1.5pt) node[below left] {$O$};
+	\fill (0,4) circle (1.5pt) node[above] {$O'$};
+	\node at (1,0) [below] {$R = 3\ \mathrm{m}$};
+	\draw[<->] (2.4,0) -- (2.4,4) node[midway, right] {$h = 10\ \mathrm{m}$};
+\end{tikzpicture}
+	\end{center}
+	\choiceTF
+	{\True Chu vi đường tròn đáy của kho chứa là $6\pi\ \mathrm{m}$}
+	{\True Diện tích xung quanh của kho chứa là $60\pi\ \mathrm{m^2}$}
+	{\True Thể tích của kho chứa ngũ cốc là $90\pi\ \mathrm{m^3}$}
+	{Nếu tăng bán kính đáy lên gấp đôi và giữ nguyên chiều cao thì thể tích kho chứa tăng lên gấp đôi}
+	\loigiai{
+		\begin{itemchoice}
+			\item Đúng. Chu vi đường tròn đáy là $C = 2\pi r = 2\pi\cdot 3 = 6\pi\ \mathrm{m}$.
+			\item Đúng. Diện tích xung quanh là $S_{xq} = 2\pi r h = 2\pi\cdot 3\cdot 10 = 60\pi\ \mathrm{m^2}$.
+			\item Đúng. Thể tích kho chứa là $V = \pi r^2 h = \pi\cdot 3^2\cdot 10 = 90\pi\ \mathrm{m^3}$.
+			\item Sai. Khi tăng bán kính đáy lên gấp đôi thì thể tích tăng lên gấp $2^2 = 4$ lần.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+% Câu AI soạn, giáo viên đã duyệt
+% Mức: VD
+	Một công trình nghệ thuật có dạng hình chóp tứ giác đều với cạnh đáy bằng $4\ \mathrm{m}$ và chiều cao bằng $6\ \mathrm{m}$.
+	\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"A":[0,0,0],"B":[4,0,0],"C":[4,4,0],"D":[0,4,0],"S":[2,2,6],"H":{"tam":["A","C"],"w":[1,1]}},"mat":[["S","A","B"],["S","B","C"],["S","C","D"],["S","D","A"],["A","B","C","D"]],"doan":[["S","H","vuong"]],"vuong":[["S","H","A"]],"so":[["A","B","4"],["S","H","6"]]} @0,23
+\coordinate (A) at (0,1.487);
+\coordinate (B) at (0,0);
+\coordinate (C) at (3.807,0);
+\coordinate (D) at (3.807,1.487);
+\coordinate (S) at (1.903,6);
+\coordinate (H) at (1.903,0.744);
+\draw[dashed,gray] (D)--(A);
+\draw[dashed,violet] (S)--(H);
+\draw (A)--(S) (A)--(B) (S)--(B) (B)--(C) (S)--(C) (C)--(D) (S)--(D);
+\draw[thin] (1.903,1.034)--(1.68,1.121)--(1.68,0.831);
+\foreach \P in {A,B,C,D,S,H} \fill (\P) circle (1.5pt);
+\node[left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (S) {$S$};
+\node[below] at (H) {$H$};
+\node at (-0.307,0.744) {$4$};
+\node at (2.211,3.372) {$6$};
+\end{tikzpicture}
+	\end{center}
+	\choiceTF
+	{\True Diện tích đáy của công trình là $16\ \mathrm{m^2}$}
+	{Thể tích của công trình là $96\ \mathrm{m^3}$}
+	{\True Nếu thu nhỏ tất cả các kích thước theo tỉ lệ $\frac{1}{2}$ thì thể tích công trình mới là $4\ \mathrm{m^3}$}
+	{Biết khối lượng riêng của vật liệu làm công trình là $2\ \mathrm{tấn/m^3}$, khối lượng của công trình là $80$ tấn}
+	\loigiai{
+		\begin{itemchoice}
+			\item Đúng. Diện tích đáy là $S = 4^2 = 16\ \mathrm{m^2}$.
+			\item Sai. Thể tích của công trình là $V = \dfrac{1}{3}\cdot 16\cdot 6 = 32\ \mathrm{m^3}$.
+			\item Đúng. Khi thu nhỏ tỉ lệ $\dfrac{1}{2}$ thì thể tích giảm đi $2^3 = 8$ lần, thể tích mới là $32:8 = 4\ \mathrm{m^3}$.
+			\item Sai. Khối lượng của công trình là $m = V\cdot D = 32\cdot 2 = 64$ tấn.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+% Câu AI soạn, giáo viên đã duyệt
+% Mức: TH
+	Một chiếc cốc giấy đựng nước có dạng hình nón với bán kính đáy bằng $3\ \mathrm{cm}$ và chiều cao bằng $4\ \mathrm{cm}$.
+	\begin{center}
+\begin{tikzpicture}[scale=0.85,font=\small,line cap=round,line join=round,thick]
+	\coordinate (S) at (0,0);
+	\coordinate (O) at (0,4);
+	\coordinate (B) at (3,4);
+	\coordinate (A) at (-3,4);
+
+	\draw[dashed] (3,4) arc (0:180:3 and 0.9);
+	\draw (-3,4) arc (180:360:3 and 0.9);
+	\draw (A) -- (S) -- (B);
+	\draw[dashed] (S) -- (O) node[midway, left] {$4\ \mathrm{cm}$};
+	\draw[dashed] (O) -- (B) node[midway, above] {$3\ \mathrm{cm}$};
+	\draw (0,3.6) -- (0.4,3.6) -- (0.4,4);
+
+	\fill (S) circle (1.5pt) node[below] {$S$};
+	\fill (O) circle (1.5pt) node[below left] {$O$};
+	\fill (B) circle (1.5pt) node[right] {$B$};
+	\fill (A) circle (1.5pt) node[left] {$A$};
+\end{tikzpicture}
+	\end{center}
+	\choiceTF
+	{\True Độ dài đường sinh của chiếc cốc là $5\ \mathrm{cm}$}
+	{\True Diện tích xung quanh của chiếc cốc là $15\pi\ \mathrm{cm^2}$}
+	{Thể tích nước tối đa mà chiếc cốc chứa được là $36\pi\ \mathrm{cm^3}$}
+	{Nếu đổ đầy nước từ chiếc cốc sang một ống nghiệm hình trụ có cùng bán kính đáy và chiều cao với cốc thì nước chỉ chiếm đúng một nửa thể tích ống nghiệm}
+	\loigiai{
+		\begin{itemchoice}
+			\item Đúng. Độ dài đường sinh là $l = \sqrt{r^2 + h^2} = \sqrt{3^2 + 4^2} = 5\ \mathrm{cm}$.
+			\item Đúng. Diện tích xung quanh là $S_{xq} = \pi r l = \pi\cdot 3\cdot 5 = 15\pi\ \mathrm{cm^2}$.
+			\item Sai. Thể tích nước tối đa chứa trong cốc là $V = \dfrac{1}{3}\pi r^2 h = \dfrac{1}{3}\pi\cdot 3^2\cdot 4 = 12\pi\ \mathrm{cm^3}$.
+			\item Sai. Thể tích hình trụ cùng bán kính và chiều cao là $V_{\text{trụ}} = \pi r^2 h = 36\pi\ \mathrm{cm^3}$, do đó thể tích hình nón bằng $\dfrac{1}{3}$ thể tích hình trụ, tức là nước đầy đúng một phần ba ống nghiệm.
+		\end{itemchoice}
+	}
+\end{ex}
