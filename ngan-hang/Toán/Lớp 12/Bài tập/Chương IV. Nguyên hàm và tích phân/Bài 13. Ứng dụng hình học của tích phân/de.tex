@@ -581,6 +581,33 @@ Tính diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=2x+
 $S=\int_0^2(2x+1)\,dx=\left(x^2+x\right)\Big|_0^2=6$.
 }
 \end{ex}
+\begin{center}
+\begin{tikzpicture}[scale=0.9,font=\small,line cap=round,line join=round,thick]
+    % Vùng diện tích cần tính
+    \fill[cyan!20] (0,0) -- (2,0) -- (2,5) -- (0,1) -- cycle;
+    
+    % Hệ trục toạ độ
+    \draw[-{Stealth}] (-1,0) -- (3,0) node[below] {$x$};
+    \draw[-{Stealth}] (0,-0.8) -- (0,6) node[left] {$y$};
+    \node[below left] at (0,0) {$O$};
+    
+    % Đường dóng nét đứt
+    \draw[dashed,gray] (2,0) -- (2,5) -- (0,5);
+    
+    % Đồ thị hàm số y = 2x + 1
+    \draw[blue!80!black,thick] (-0.8,-0.6) -- (2.3,5.6) node[right] {$y=2x+1$};
+    
+    % Các điểm toạ độ và nhãn
+    \fill (0,1) circle (1.5pt) node[left] {$1$};
+    \fill (2,0) circle (1.5pt) node[below] {$2$};
+    \fill (0,5) circle (1.5pt) node[left] {$5$};
+    \fill (2,5) circle (1.5pt);
+    
+    % Nhãn miền S
+    \node at (1,1.8) {$S$};
+\end{tikzpicture}
+\end{center}
+
 
 %=== Câu 24 ===%
 \dangbt{Diện tích hình phẳng giới hạn bởi hai đồ thị}
