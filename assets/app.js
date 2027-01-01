@@ -433,6 +433,7 @@
     }
   }
   const NEWS = [
+    ["300", "02/01/2027", ["Tài liệu thêm có 4 chuyên đề mới. Vật lí 11: lực điện và điện trường; điện thế và tụ điện; định luật Ohm cho toàn mạch. Vật lí 12: từ trường, lực từ và thanh dẫn chuyển động. Mỗi chuyên đề 40 câu có lời giải và trang phương pháp"]],
     ["299", "02/01/2027", ["Vật lí 11 có mục Tài liệu thêm: 5 chuyên đề (con lắc lò xo, con lắc đơn, dao động tắt dần và cộng hưởng, giao thoa sóng, sóng dừng và sóng âm), mỗi chuyên đề 40 câu có lời giải và trang phương pháp"]],
     ["298", "02/01/2027", ["Vật lí 12, Tài liệu thêm: thêm 6 chuyên đề (máy biến áp và truyền tải điện, máy phát điện, dòng điện xoay chiều, mạch RLC, quang điện, mẫu Bohr), mỗi chuyên đề 40 câu có lời giải và trang phương pháp"]],
     ["297", "02/01/2027", ["Học sinh mới tự tạo tài khoản trải nghiệm miễn phí 3 ngày, xem đủ đáp án và lời giải: bấm ⭐ Đăng nhập › 🎁 Trải nghiệm 3 ngày. Mỗi số điện thoại, mỗi máy một lần"]],
