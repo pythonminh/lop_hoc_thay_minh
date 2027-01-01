@@ -176,6 +176,27 @@
     S.docs.set(f.id, doc); return doc;
   }
 
+  /* ---------- tệp đã xóa câu trùng: số câu bị dồn lại ---------- */
+  // Link đề và câu đánh dấu luôn ghi theo số câu TRƯỚC khi xóa (số bền) nên link, dấu cũ vẫn đúng câu.
+  // n: số câu trước khi xóa; o[i]: số bền của câu i+1 bây giờ; d: câu đã xóa → bản giống hệt còn giữ trong tệp
+  const RENUM = { "03b4871b": { n: 47, o: [1,2,4,5,7,9,11,13,15,17,19,39], d: {3:39,6:1,8:2,10:39,12:4,14:5,16:1,18:2,20:39,21:4,22:7,23:5,24:1,25:9,26:2,27:39,28:4,29:5,30:1,31:2,32:7,33:39,34:4,35:9,36:5,37:1,38:2,40:4,41:5,42:7,43:9,44:7,45:9,46:7,47:9} }, "8ce1bb00": { n: 109, o: [5,9,11,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,36,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,60,61,62,63,64,65,66,67,68,69,70,71,72,75,76,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,95,96,98,103,104,107,109], d: {58:52,59:53,73:50,77:56,105:90} } };
+  const rnOf = f => { const r = f && RENUM[f.id]; return r && countQ(f) !== r.n ? r : null; }; // danh mục còn là bản cũ thì chưa đổi số
+  const noBen = (f, no) => { const r = rnOf(f); return r ? r.o[no - 1] ?? r.n + +no - r.o.length : +no; }; // số trong tệp → số bền
+  const noNay = (f, no) => { const r = rnOf(f); if (!r) return +no; if (no > r.n) return r.o.length + +no - r.n; return r.o.indexOf(r.d[no] || +no) + 1; }; // số bền → số trong tệp, 0 nếu câu không còn
+  const nosNay = (f, a) => [...new Set(a.map(no => noNay(f, no)).filter(Boolean))];
+  // bài làm theo số cũ → số mới; câu đã xóa nhường cho bản còn giữ. bỏ: câu không chuyển được (phương án đã xáo theo bộ câu cũ)
+  const ansNay = (f, a, drop = () => false) => { const out = {}, own = new Set(); for (const [k, v] of Object.entries(a || {})) { const no = noNay(f, k); if (!no || drop(no)) continue; const me = noBen(f, no) === +k; if (me || !own.has(no) && !(no in out)) out[no] = v; if (me) own.add(no); } return out; };
+  // một lần trên mỗi máy: chuyển bài luyện tập và nháp của tệp sang số câu mới
+  async function renumLocal(f, doc) {
+    const F = "lhm-rn-" + f.id; if (!rnOf(f) || store.get(F)) return; store.set(F, 1);
+    const P = "lhm-practice-" + f.id, MIX = "lhm-mix-" + f.id, a = store.get(P);
+    if (a) { const mixed = poGet(f).o && store.get(MIX); store.set(P, ansNay(f, a, no => mixed && doc.qs[no - 1]?.type === "TN")); }
+    store.del(MIX);
+    const pre = "lhm-draft-" + fnv("#/f/" + f.id) + "-", nh = {};
+    for (const k of Object.keys(localStorage).filter(k => k.startsWith(pre) && /^\d+$/.test(k.slice(pre.length)))) { nh[k.slice(pre.length)] = { t: localStorage.getItem(k), img: await idb.get(k) }; localStorage.removeItem(k); await idb.del(k); }
+    for (const [no, v] of Object.entries(ansNay(f, nh))) { try { localStorage.setItem(pre + no, v.t); if (v.img) await idb.set(pre + no, v.img); } catch {} }
+  }
+
   /* ---------- đề chùm & đánh số theo phần ---------- */
   // "Sử dụng (các) thông tin sau cho Câu 1, câu 2 và Câu 3:" / "Dùng thông tin sau để trả lời câu 4 và 5:" / "... từ câu 1 đến câu 3"
   const CL_RE = /(?:Sử dụng|Dùng)\s+(?:các\s+)?(?:thông tin|dữ kiện|dữ liệu)(?:\s+(?:sau|dưới đây))?(?:\s+để\s+trả\s+lời)?\s+(?:cho\s+)?(?:các\s+)?[Cc]âu\s*([0-9][0-9,;\s–\-]*(?:\s*(?:và|đến|tới)\s*(?:[Cc]âu\s*)?[0-9]+|\s*,?\s*[Cc]âu\s*[0-9]+)*)\s*:?/;
@@ -400,6 +421,7 @@
     }
   }
   const NEWS = [
+    ["290", "01/01/2027", ["Vật lí 12 Bài 11: bỏ 65 câu trùng ở Luyện thêm và dạng Các thông số trạng thái; bài đang làm, câu đánh dấu và link đề cũ vẫn mở đúng câu"]],
     ["289", "01/01/2027", ["ADMIN: hình xoay ghi được số đo lên cạnh (ví dụ SA = 5, AB = 12), số đi theo cạnh khi xoay và có trong mã TikZ; AI chỉ ghi số đề cho. Bấm vào một đoạn để tự ghi, sửa hoặc xóa số đo"]],
     ["287", "01/01/2027", ["ADMIN: đề ngắn không ghi tên khối (ví dụ SA ⊥ (ABC), giao tuyến của hai mặt phẳng) cũng được AI dựng thành hình xoay được; khai báo sai thì AI tự sửa tới 3 lượt. Hình nào còn là hình phẳng thì ghi rõ lý do và có nút 🔄 Dựng hình xoay được"]],
     ["286", "01/01/2027", ["Đề có hình: chữ và hình chia hai cột cân đối, chữ bắt đầu từ trên; đề ngắn, hình rộng hoặc xem trên điện thoại thì hình xuống dưới, căn giữa. Ví dụ không ghi nhãn cũng có khung và nhãn Ví dụ", "ADMIN: khung sửa mã và 🖼 Hình báo khi hình trong đề tô màu đoạn chỉ có trong lời giải, tránh lộ đáp án"]],
@@ -1284,7 +1306,7 @@
     } catch {}
   }
   addEventListener("online", () => pushProg());
-  const progOf = f => { const p = PG.all[f.id] || {}, t = autoN(f); return { ...p, t, d: Math.min(p.d || 0, t || p.d || 0), st: p.x ? "xong" : p.d ? "dang" : "chua" }; };
+  const progOf = f => { const p = PG.all[f.id] || {}, t = autoN(f); return { ...p, ...(p.m ? { m: nosNay(f, p.m) } : {}), t, d: Math.min(p.d || 0, t || p.d || 0), st: p.x ? "xong" : p.d ? "dang" : "chua" }; };
   const soVN = x => String(Math.round(x * 100) / 100).replace(".", ",");
   function progBadge(f, short) {
     if (!student()) return "";
@@ -1813,6 +1835,7 @@
     if (location.hash.split("?")[0] !== "#/f/" + id) return;
     if (f.live && f.kind === "exam") view().querySelector("h1.pageT").firstChild.data = f.title; // tên thật đọc từ nội dung đề
     if (f.kind === "kh") { $(".loading").remove(); renderKh(f, doc); return; }
+    if (rnOf(f)) { await renumLocal(f, doc); if (!ld.isConnected) return; }
     if (isAdmin() && !f.local && f.kind !== "exam" && f.kind !== "kh") deOnBar(f).catch(e => console.warn(e)), lessonAIPanel(f);
     // ⚙ Tuỳ chọn luyện tập (học sinh): trộn câu, trộn phương án, ẩn câu đã đúng. Đề mặc định trộn cả hai như trước, bài tập mặc định giữ nguyên thứ tự
     const PKEY = "lhm-practice-" + f.id, po = poGet(f), canPo = !isAdmin() && doc.qs.some(q => q.type !== "TL");
@@ -2559,17 +2582,17 @@
       const rd = $("#poRedo"); if (rd) { const w = wrongNow().length; rd.disabled = !w; rd.textContent = "Làm lại câu chưa đúng" + (w ? ` (${w})` : ""); }
       if (student() && n) { // chỉ ghi khi làm thêm câu: mở đề trên máy khác (chưa có bài làm) không xóa tiến trình cũ
         const a = store.get(KEY, {}), c = doc.qs.filter(q => q.type !== "TL" && verdict(q, a[q.no]) === true).length, p = PG.all[f.id] || {};
-        if (d > (p.d || 0) || (d && d === p.d && p.c !== c)) setProg(f, { d, c, t: n, ...(d >= n && !p.x ? { x: Date.now() } : {}) });
+        if (d > (p.d || 0) || (d && (p.d > n || d === p.d && p.c !== c))) setProg(f, { d, c, t: n, ...(d >= n && !p.x ? { x: Date.now() } : {}) });
         paintState();
       }
     }
     // đánh dấu ôn lại (lưu trên máy)
-    const MK = "lhm-mark-" + f.id, ono = no => doc.qs[+no - 1]?.ono || +no, marks = new Set((student() ? progOf(f).m || [] : store.get(MK, [])).map(Number)); // theo số câu gốc vì đề được xáo mỗi lần mở
+    const MK = "lhm-mark-" + f.id, ono = no => doc.qs[+no - 1]?.ono || +no, marks = new Set((student() ? progOf(f).m || [] : nosNay(f, store.get(MK, []))).map(Number)), ben = () => [...marks].map(no => noBen(f, no)); // theo số câu gốc vì đề được xáo mỗi lần mở
     const syncMarks = () => { const n = $("#markN"); if (n) n.textContent = marks.size; };
     for (const card of root.querySelectorAll(".q")) {
       const b = card.querySelector(".mark"); if (!b) continue; const no = ono(card.dataset.no); card.dataset.ono = no;
       const paint = () => { const on = marks.has(no); card.classList.toggle("marked", on); b.classList.toggle("on", on); b.textContent = on ? "🔖 Đã đánh dấu ôn lại" : "🔖 Đánh dấu ôn lại"; };
-      b.onclick = () => { marks.has(no) ? marks.delete(no) : marks.add(no); student() ? setProg(f, { m: marks.size ? [...marks] : null }) : store.set(MK, [...marks]); paint(); syncMarks(); };
+      b.onclick = () => { marks.has(no) ? marks.delete(no) : marks.add(no); student() ? setProg(f, { m: marks.size ? ben() : null }) : store.set(MK, ben()); paint(); syncMarks(); };
       paint();
     }
     syncMarks();
@@ -4298,7 +4321,7 @@ QUY TẮC:
         startMs = s.getTime();
       }
       const byEl = d.querySelector(".pickBy"), by = byEl && !byEl.hidden && fd.get("by");
-      const token = [f.id, m, by ? fd.get("r").toUpperCase() : fd.get("r"), qs.length === n ? "" : qs.map(no => doc.qs[no - 1].ono || no).sort((a, b) => a - b).map(x => x.toString(36)).join(".")].join("-").replace(/-$/, "")
+      const token = [f.id, m, by ? fd.get("r").toUpperCase() : fd.get("r"), qs.length === n ? "" : qs.map(no => noBen(f, doc.qs[no - 1].ono || no)).sort((a, b) => a - b).map(x => x.toString(36)).join(".")].join("-").replace(/-$/, "")
         + (startMs ? "@" + Math.round(startMs / 60e3).toString(36) : "")
         + (t && t !== defTitle(f) ? "~" + b64.enc(t) : "");
       const title = t || defTitle(f);
@@ -4334,7 +4357,7 @@ QUY TẮC:
       name:vipState.name || watchName(), admin:isAdmin(), get adminKey(){try{return isAdmin()?localStorage.getItem("lhm-admin-vip-secret")||"":"";}catch{return "";}}, banks:isAdmin()?files().filter(f=>f.kind!=="kh"&&!f.local).map(f=>({id:f.id,title:f.title||f.name||f.path,path:f.path,subject:f.subject,grade:f.grade})):[], get vip(){ return student() && vipState.token ? {token:vipState.token,device:vipDevice()} : null; },
       fromId, fromToken:async token => {
         const cfg=parseToken(token), d=await fromId(cfg.f);
-        return {...d,title:cfg.t||defTitle(d.f),qs:(cfg.q?cfg.q.map(no=>d.qs[no-1]):d.qs).filter(Boolean)};
+        return {...d,title:cfg.t||defTitle(d.f),qs:(cfg.q?nosNay(d.f,cfg.q).map(no=>d.qs[no-1]):d.qs).filter(Boolean)};
       },
       render:(q,f,el)=>{
         const ctx={tikz:[]};el.innerHTML=withClusters([q],f,ctx,(x,d)=>questionHTML({...x,dno:d},f,ctx,"exam",String(x.no)));
@@ -4353,14 +4376,16 @@ QUY TẮC:
     if (!cfg.t) cfg.t = defTitle(f);
     view().innerHTML = '<p class="loading">Đang tải đề…</p>'; const ld = view().querySelector(".loading");
     const doc = await loadDoc(f); if (!ld.isConnected) return; // trang đã vẽ lại trong lúc tải
-    const qs = (cfg.q ? cfg.q.map(no => doc.qs[no - 1]) : doc.qs).filter(Boolean);
+    const qs = (cfg.q ? nosNay(f, cfg.q).map(no => doc.qs[no - 1]) : doc.qs).filter(Boolean);
     const KEY = "lhm-exam-" + fnv(token.split("/")[0]), saved = store.get(KEY);
+    if (rnOf(f) && !qs.length) { view().innerHTML = `<p class="muted">Các câu trong link này đã được gộp vào đề ôn vì bị trùng. <a href="#/f/${f.id}">Mở ${esc(defTitle(f))}</a></p>`; return; }
+    if (saved && rnOf(f) && !saved.rn) { saved.a = ansNay(f, saved.a, no => doc.qs[no - 1]?.type === "TN"); if (saved.mk) saved.mk = nosNay(f, saved.mk); saved.rn = 1; store.set(KEY, saved); } // bài thi lưu trước khi xóa câu trùng
     const secs = seed => ["TN", "DS", "TLN", "TL"].map(t => [t, mixList(qs.filter(q => q.type === t), seed)]).filter(([, a]) => a.length);
     const sections = secs(0);
     // đề nhiều dạng: mỗi dạng là một bài con, thời gian chia theo số câu
     const byD = !cfg.by || cfg.s ? [] : [...new Set(qs.map(q => q.dg).filter(Boolean))].map(name => {
       const nos = qs.filter(q => q.dg === name).map(q => q.no).sort((a, b) => a - b), m = Math.max(3, Math.ceil(cfg.m * nos.length / qs.length)), t = `${cfg.t.slice(0, 80)} – ${name}`.slice(0, 160);
-      return { name, nos, m, t, tok: `${f.id}-${m}-${cfg.r}-${nos.map(x => x.toString(36)).join(".")}~${b64.enc(t)}` };
+      return { name, nos, m, t, tok: `${f.id}-${m}-${cfg.r}-${nos.map(x => noBen(f, x).toString(36)).join(".")}~${b64.enc(t)}` };
     }); if (byD.length < 2) byD.length = 0;
     const watched = (sections, s) => ({ on: true, data: () => { const st = store.get(KEY) || s, st0 = st.end - cfg.m * 60e3; return { k: fnv(token.split("/")[0] + st.end), f: f.id, m: "thi", t: cfg.t.slice(0, 160), el: Math.max(0, (st.done || Date.now()) - st0), left: Math.max(0, st.end - Date.now()),
       a: watchCells(f, sections.flatMap(x => x[1]), q => st.a[String(q.no)]), done: st.done ? 1 : 0, sc: st.done ? s.sc : null }; } });
@@ -4375,7 +4400,7 @@ QUY TẮC:
       for (const b of view().querySelectorAll(".byD .dchip")) b.onclick = () => { const g = byD[b.dataset.i]; (S.parExam ||= {})[g.tok] = location.hash; location.hash = `#/thi/${g.tok}/${slugify(g.t)}`; };
       let auto = false; const who = $("#exWho"); if (who) who.oninput = () => { try { localStorage.setItem(WNAME, who.value.trim().slice(0, 40)); } catch {} };
       $("#go").onclick = () => { if (who?.isConnected && !student() && !who.value.trim() && !auto) { toast("Em ghi họ tên và lớp trước khi bắt đầu."); who.focus(); return; }
-        if (isTablet()) goFull(); store.set(KEY, { end: cfg.s ? cfg.s + cfg.m * 60e3 : Date.now() + cfg.m * 60e3, a: {}, seed: newSeed() }); run(); };
+        if (isTablet()) goFull(); store.set(KEY, { end: cfg.s ? cfg.s + cfg.m * 60e3 : Date.now() + cfg.m * 60e3, a: {}, seed: newSeed(), ...(rnOf(f) ? { rn: 1 } : {}) }); run(); };
       if (cfg.s) {
         const go = $("#go"), end = cfg.s + cfg.m * 60e3;
         const wait = () => {
@@ -4534,7 +4559,7 @@ QUY TẮC:
       if ($("#othD")) $("#othD").onclick = () => { if (byD.length) intro(); else location.hash = S.parExam[token.split("/")[0]]; };
       if ($("#redoMk")) $("#redoMk").onclick = () => { // đề con chỉ gồm các câu đã đánh dấu, thời gian chia theo số câu
         const t = cfg.t.replace(/ – câu đánh dấu$/, "") + " – câu đánh dấu", m = Math.max(3, Math.ceil(cfg.m * mkd.length / qs.length));
-        const tok = `${f.id}-${m}-${cfg.r}-${mkd.map(r => r.q.no).sort((a, b) => a - b).map(x => x.toString(36)).join(".")}~${b64.enc(t)}`, h = `#/thi/${tok}/${slugify(t)}`;
+        const tok = `${f.id}-${m}-${cfg.r}-${mkd.map(r => noBen(f, r.q.no)).sort((a, b) => a - b).map(x => x.toString(36)).join(".")}~${b64.enc(t)}`, h = `#/thi/${tok}/${slugify(t)}`;
         store.del("lhm-exam-" + fnv(tok)); if (location.hash === h) route(); else location.hash = h;
       };
       $("#sendRes").onclick = async () => {
