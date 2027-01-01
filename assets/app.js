@@ -370,6 +370,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["281", "01/01/2027", ["ADMIN: Lý thuyết, Phương pháp, Ví dụ có nút 🖼 Hình: AI vẽ hình TikZ mới tại chỗ đặt con trỏ, vẽ lại ảnh hoặc hình TikZ có sẵn, xoay hình không gian; xem trước, đưa vào khung mã rồi mới lưu", "ADMIN: khung xoay hình cho bấm vào từng đoạn để chọn nét liền, nét đứt hoặc tự động; nét chọn tay được giữ khi xoay tiếp và lưu trong mã TikZ"]],
     ["280", "01/01/2027", ["ADMIN: hình chóp, tứ diện, lăng trụ, hộp do AI vẽ giờ xoay được: kéo để đổi góc nhìn, nét khuất tự tính lại, mã TikZ viết lại theo góc đã chọn; câu đã lưu loại hình này có nút 🔄 Xoay hình; ✏️ Vẽ TikZ (AI) dùng chung quy tắc vẽ với 🖼 Vẽ lại TikZ"]],
     ["279", "01/01/2027", ["ADMIN: câu có ảnh có nút 🖼 Vẽ lại TikZ: AI đọc ảnh và đề rồi vẽ lại bằng TikZ, Thầy so hai hình cạnh nhau, sửa mã nếu cần rồi mới lưu; phần còn lại của câu giữ nguyên"]],
     ["278", "01/01/2027", ["ADMIN › ✨ Soạn loại còn thiếu: AI giải xong mới ghi đáp án, giải lại từng câu, câu lệch thì tự sửa hoặc soạn bù; hiện đủ đáp án, kết quả lời giải và kết quả giải lại; lời giải trình bày từng bước; vẽ được hình TikZ kèm câu, vẽ lại hoặc bỏ hình; loại câu không nêu câu hỏi hoặc có nhiều đáp án đúng; nút 📋 chép mã cả loạt câu đang soạn"]],
@@ -509,7 +510,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=74"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=75"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -3603,7 +3604,9 @@ ${items}`;
   }
   function secBtn(at, f, doc, a, b, title, cls = "") {
     const x = document.createElement("button"); x.type = "button"; x.className = "btn sm secBtn " + cls; x.textContent = "✏️ Sửa · </> Mã"; x.title = "Lấy mã LaTeX, mở đúng dòng trên GitHub hoặc sửa ngay (chỉ ADMIN thấy)";
-    x.onclick = e => { e.stopPropagation(); secDialog(f, doc, a, b, title); }; at.append(x); return x;
+    x.onclick = e => { e.stopPropagation(); secDialog(f, doc, a, b, title); }; at.append(x);
+    if (!at.classList.contains("q")) { const h = document.createElement("button"); h.type = "button"; h.className = x.className; h.textContent = "🖼 Hình"; h.title = "AI vẽ hình TikZ mới, vẽ lại ảnh có sẵn hoặc xoay hình không gian trong phần này (chỉ ADMIN thấy)"; h.onclick = e => { e.stopPropagation(); secDialog(f, doc, a, b, title); [...document.querySelectorAll("dialog .secHinh")].pop()?.click(); }; x.after(h); }
+    return x;
   }
   /* ADMIN soạn lại lý thuyết: prompt cho NotebookLM (nguồn là SGK thầy tải lên), đúng các khung web đọc được */
   function ltPrompt(f, cur = "", sec = "") { // ngắn gọn để dán vừa ô chat NotebookLM; hình cũ do nút Gộp giữ lại. sec: chỉ soạn lại một mục
@@ -3713,6 +3716,50 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
   }
   // 🖼 Vẽ lại TikZ: AI đọc ảnh của câu, vẽ lại; Thầy so hai hình, sửa mã, chọn rồi lưu. Chỉ thay đúng lệnh \includegraphics, phần còn lại của câu giữ nguyên
   const GFX_RE = () => /\\includegraphics\s*(?:\[[^\]]*\])?\s*\{([^{}]+)\}/g;
+  const anhPng = async url => { const im = new Image(); im.src = url; await im.decode(); const s = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.max(1, Math.round((im.naturalWidth || 800) * s)), h = Math.max(1, Math.round((im.naturalHeight || 600) * s)), cv = document.createElement("canvas"); cv.width = w; cv.height = h; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h); return { mime: "image/png", b64: cv.toDataURL("image/png").split(",")[1] }; };
+  // chỗ chèn hình mới: cuối dòng đang đặt con trỏ, không rơi vào giữa công thức, bảng, hình; đoạn chỉ gồm các khung (phương pháp, ví dụ…) thì hình luôn nằm trong khung
+  function choHinh(v, p) {
+    const B = secBlocks(v).filter((x, i, l) => !l.some(y => y !== x && y.a < x.a && y.b >= x.b)); let rest = "", o = 0, max = v.length; for (const b of B) { rest += v.slice(o, b.a); o = b.b; } rest += v.slice(o);
+    if (B.length && !LX.stripComments(rest).trim()) { const b = B.filter(x => x.a <= p).pop() || B[0]; max = b.b - `\\end{${b.env}}`.length; const d = v.lastIndexOf("\n", max - 1) + 1; if (d > b.a && !v.slice(d, max).trim()) max = d; p = Math.max(b.a + 1, Math.min(p, max)); }
+    const ho = t => { t = LX.stripComments(t).replace(/\\\\|\\\$/g, "").replace(/\$\$[\s\S]*?\$\$/g, ""); const n = r => (t.match(r) || []).length; if (n(/\\\[/g) !== n(/\\\]/g) || n(/\\\(/g) !== n(/\\\)/g) || n(/\$/g) % 2) return true;
+      const st = []; for (const m of t.matchAll(/\\(begin|end)\{([^{}]+)\}/g)) m[1] === "begin" ? st.push(m[2]) : st.pop(); return st.some(e => !SEC[e] && !/^(itemize|enumerate|ex|bt|dl|itemchoice|document)$/.test(e)); };
+    for (let q = p; q < max; q++) { const n = v.indexOf("\n", q); q = n < 0 ? max : n; if (q < max && !ho(v.slice(0, q))) return q; }
+    return ho(v.slice(0, max)) ? -1 : max;
+  }
+  // 🖼 khung hình dùng chung cho Lý thuyết, Phương pháp, Ví dụ: chỉ đổi khung mã ta, Thầy xem rồi mới lưu
+  function hinhBox(box, f, ta) {
+    box.innerHTML = `<div class="row wrap"><select class="hbSel" aria-label="Hình cần làm"></select><input class="ppAsk" type="text" maxlength="500" placeholder="Mô tả hình (để trống: AI tự đọc nội dung), ví dụ: hình chóp S.ABCD có giao tuyến SO"><button type="button" class="btn sm primary hbGo"></button><button type="button" class="btn sm hbKey">🔑 Khóa AI</button></div><p class="muted sm hbTip"></p>
+      <p class="sm hbSt" role="status"></p><div class="xoay"></div><div class="vlBox hbPrev" hidden></div><details class="vlC" hidden><summary class="sm">Xem, sửa mã TikZ</summary><textarea rows="10" spellcheck="false" aria-label="Mã TikZ của hình"></textarea></details>
+      <div class="row end"><button type="button" class="btn sm hbUndo" hidden>↶ Bỏ hình vừa đưa vào</button><button type="button" class="btn sm primary hbPut" disabled>📥 Đưa hình vào khung mã</button></div>`;
+    const $h = x => box.querySelector(x), sel = $h(".hbSel"), st = $h(".hbSt"), go = $h(".hbGo"), put = $h(".hbPut"), pv = $h(".hbPrev"), tc = $h(".vlC textarea"), un = $h(".hbUndo"), back = []; let L = [], x = null, code = "", busy = false, tm;
+    const T = /\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, scan = () => { const v = ta.value, tk = [...v.matchAll(T)].map(m => ({ i: m.index, s: m[0], tk: true })); let a = 0, b = 0;
+      return [...[...v.matchAll(GFX_RE())].filter(m => !/(^|[^\\])%[^\n]*$/.test(v.slice(0, m.index)) && !tk.some(t => m.index > t.i && m.index < t.i + t.s.length)).map(m => ({ i: m.index, s: m[0], url: resolveImg(f, m[1].trim()), n: `🖼 Vẽ lại ảnh ${++a}: ${m[1].split("/").pop().slice(0, 30)}` })), ...tk.map(t => ({ ...t, n: `${CO3D.test(t.s) ? "🔄 Xoay hoặc vẽ lại" : "✏️ Vẽ lại"} hình TikZ ${++b}` }))]; };
+    const bad = () => !/^\s*\\begin\{tikzpicture\}[\s\S]*\\end\{tikzpicture\}\s*$/.test(code) ? "mã phải là một khối tikzpicture" : secBad(code);
+    const upd = () => { put.disabled = busy || !code || code === x?.s || !!bad(); go.disabled = sel.disabled = busy; tc.readOnly = busy; go.textContent = code && code !== x?.s ? "✨ Vẽ lại lần nữa" : x ? "✨ AI vẽ lại" : "✨ AI vẽ hình"; };
+    const draw = () => { pv.hidden = !code && !x?.url; $h(".vlC").hidden = !code; const c = { tikz: [] }; pv.innerHTML = code ? LX.render(`\\begin{center}${code}\\end{center}`, c) : x?.url ? `<img src="${esc(x.url)}" alt="Ảnh đang có">` : ""; drawFigures(pv, c); };
+    const quay = () => { const y = x; xoay($h(".xoay"), code, t => { if (busy || x !== y) return; code = tc.value = t; draw(); upd(); }); };
+    const pick = () => { x = sel.value === "" ? null : L[+sel.value]; code = tc.value = x?.tk ? x.s : ""; st.textContent = x && !x.tk && !x.url ? "⚠️ Không tìm thấy tệp ảnh này." : ""; $h(".hbTip").textContent = x ? "Hình mới sẽ thay đúng hình đang chọn, phần chữ giữ nguyên." : "Bấm vào khung mã để đặt con trỏ ở chỗ cần hình. Hình được chèn ngay dưới dòng đó; không đặt thì chèn ở cuối phần."; draw(); quay(); upd(); };
+    const list = () => { L = scan(); const p = ta.selectionStart, k = L.findIndex(y => p > y.i && p < y.i + y.s.length); sel.innerHTML = `<option value="">➕ Vẽ hình mới tại con trỏ</option>` + L.map((y, i) => `<option value="${i}">${esc(y.n)}</option>`).join(""); if (k >= 0) sel.value = k; pick(); };
+    sel.onchange = pick; $h(".hbKey").onclick = () => askAiKey(st); $h(".ppAsk").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); if (!busy) go.click(); } };
+    sel.onfocus = () => { if (!busy && scan().map(y => y.s).join() !== L.map(y => y.s).join()) list(); }; // mã đã đổi: lập lại danh sách hình
+    tc.oninput = () => { code = tc.value; clearTimeout(tm); upd(); const b = bad(); st.textContent = b ? "⚠️ Mã có lỗi: " + b + "." : ""; if (!b) tm = setTimeout(draw, 900); };
+    const at = () => { const v = ta.value; return v.slice(x.i, x.i + x.s.length) === x.s ? x.i : v.indexOf(x.s); };
+    go.onclick = async () => {
+      const v = ta.value, i = x ? at() : choHinh(v, ta.selectionStart); if (i < 0) return st.textContent = x ? "⚠️ Hình này không còn trong khung mã. Thầy chọn lại." : "⚠️ Không tìm được chỗ chèn hình. Thầy đặt con trỏ ở dòng khác."; if (x && !x.tk && !x.url) return;
+      const z = i + (x ? x.s.length : 0), src = v.slice(Math.max(0, i - 6000), i) + (x ? "[ẢNH CẦN VẼ LẠI]" : "\n[VỊ TRÍ HÌNH]\n") + v.slice(z, z + 6000); busy = true; upd(); st.textContent = "⏳ AI đang đọc nội dung và vẽ hình, khoảng 20–60 giây…"; let msg;
+      try { await loadAdminJs(); const r = await window.LHMAdmin.aiVeLai(src, x?.url ? await anhPng(x.url) : null, "bai", $h(".ppAsk").value.trim(), code); code = tc.value = fixTikz(r.code).trim(); const b = bad(); msg = b ? "⚠️ Mã AI viết bị lỗi: " + b + ". Thầy bấm vẽ lại." : (r.notes.length ? "⚠️ AI lưu ý: " + r.notes.join(" · ") + ". " : "✅ ") + "Thầy xem hình có đúng nội dung không, rồi bấm 📥 đưa vào khung mã."; }
+      catch (e) { msg = "⚠️ " + (e.message || e); }
+      busy = false; if (!box.isConnected) return; draw(); quay(); upd(); st.textContent = msg;
+    };
+    const doi = (v, a, b) => { ta.value = v; ta.dispatchEvent(new Event("input")); if (a != null) { ta.setSelectionRange(a, a); ta.blur(); ta.focus(); ta.setSelectionRange(a, b); } };
+    put.onclick = () => {
+      const v = ta.value, i = x ? at() : choHinh(v, ta.selectionStart), c = code.trim(); if (ta.readOnly || i < 0) return st.textContent = "⚠️ Chưa đưa vào được, Thầy chọn lại hình hoặc đặt lại con trỏ.";
+      const z = i + (x ? x.s.length : 0), A = v.slice(0, i), Z = v.slice(z), one = x && !x.tk && /(^|\n)[ \t]*$/.test(A) && /^[ \t]*(\n|$)/.test(Z) && !/\\begin\{(center|figure)\}[^\n]*\s*$/.test(A), ct = `\\begin{center}\n${c}\n\\end{center}`, t = x ? (one ? ct : c) : (/(^|\n)$/.test(A) ? "" : "\n") + ct + (/^\s*\n/.test(Z) ? "" : "\n");
+      back.push(v); un.hidden = false; doi(A + t + Z, i, i + t.length); list(); sel.value = ""; pick(); st.textContent = "✅ Đã đưa hình vào khung mã, chưa lưu. Thầy xem bản xem trước rồi bấm 💾 Lưu lên trang.";
+    };
+    un.onclick = () => { if (ta.readOnly) return; doi(back.pop()); un.hidden = !back.length; list(); st.textContent = "Đã bỏ hình vừa đưa vào."; };
+    list();
+  }
   function veLaiDlg(f, doc, q) {
     const old = doc.text.slice(...q.span), lg = rwSol(old), L = [...old.matchAll(GFX_RE())].filter(m => !/(^|[^\\])%[^\n]*$/.test(old.slice(0, m.index))).map(m => ({ i: m.index, s: m[0], url: resolveImg(f, m[1].trim()), giai: !!lg && m.index > lg[0] && m.index < lg[1], code: "", notes: [], use: false }));
     if (!L.length) return toast("Câu này không có ảnh."); const d = document.createElement("dialog"); d.className = "examDlg lvDlg ppDlg"; let k = 0;
@@ -3728,7 +3775,6 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
     const bad = x => !/^\s*\\begin\{tikzpicture\}[\s\S]*\\end\{tikzpicture\}\s*$/.test(x.code) ? "mã phải là một khối tikzpicture" : secBad(x.code);
     const upd = () => { const x = L[k], b = x.code && bad(x); use.disabled = busy || !x.code || !!b; if (b) x.use = false; use.checked = x.use; sv.disabled = busy || !L.some(y => y.use); go.disabled = busy; go.textContent = x.code ? "✨ Vẽ lại lần nữa" : "✨ AI vẽ lại"; ta.readOnly = busy; d.querySelectorAll(".vlTabs button").forEach((t, i) => { t.classList.toggle("primary", i === k); t.disabled = busy; }); return b; };
     const open = i => { k = i; const x = L[k]; $v(".vlOld").innerHTML = x.url ? `<img src="${esc(x.url)}" alt="Ảnh gốc">` : '<p class="err sm">Không tìm thấy tệp ảnh.</p>'; ta.value = x.code; st.textContent = x.notes.length ? "⚠️ AI lưu ý: " + x.notes.join(" · ") : ""; draw(); quay(); upd(); };
-    const pic = async url => { const im = new Image(); im.src = url; await im.decode(); const s = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.max(1, Math.round((im.naturalWidth || 800) * s)), h = Math.max(1, Math.round((im.naturalHeight || 600) * s)), cv = document.createElement("canvas"); cv.width = w; cv.height = h; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h); return { mime: "image/png", b64: cv.toDataURL("image/png").split(",")[1] }; };
     d.querySelectorAll(".vlTabs button").forEach(b => b.onclick = () => open(+b.dataset.k));
     $v(".ppAsk").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (!busy) go.click(); } };
     $v(".vlKey").onclick = () => askAiKey(st);
@@ -3736,7 +3782,7 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
     use.onchange = () => { L[k].use = use.checked; upd(); };
     go.onclick = async () => {
       const x = L[k]; if (!x.url) return st.textContent = "⚠️ Không tìm thấy tệp ảnh của câu này."; busy = true; upd(); st.textContent = "⏳ AI đang đọc ảnh và vẽ lại, khoảng 20–60 giây…"; let msg;
-      try { await loadAdminJs(); const r = await window.LHMAdmin.aiVeLai(old.slice(0, x.i) + "[ẢNH CẦN VẼ LẠI]" + old.slice(x.i + x.s.length), await pic(x.url), x.giai, $v(".ppAsk").value.trim(), x.code); x.code = fixTikz(r.code).trim(); x.notes = r.notes; x.use = false; const b = bad(x);
+      try { await loadAdminJs(); const r = await window.LHMAdmin.aiVeLai(old.slice(0, x.i) + "[ẢNH CẦN VẼ LẠI]" + old.slice(x.i + x.s.length), await anhPng(x.url), x.giai, $v(".ppAsk").value.trim(), x.code); x.code = fixTikz(r.code).trim(); x.notes = r.notes; x.use = false; const b = bad(x);
         msg = b ? "⚠️ Mã AI viết bị lỗi: " + b + ". Thầy bấm vẽ lại." : (x.notes.length ? "⚠️ AI lưu ý: " + x.notes.join(" · ") + ". " : "✅ ") + "Thầy so hai hình: điểm, nét khuất, kí hiệu, số liệu. Đúng thì đánh dấu dùng rồi bấm Lưu."; }
       catch (e) { msg = "⚠️ " + (e.message || e); }
       busy = false; if (!d.isConnected) return; ta.value = x.code; draw(); quay(); upd(); st.textContent = msg;
@@ -3832,7 +3878,7 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
     const lt = f.kind === "lt" && !ai && !/\\begin\{(ex|bt)\}/.test(old), sec = lt ? ([...LX.stripComments(doc.text.slice(0, a)).matchAll(/\\(?:subsubsection|subsection|paragraph)\*?\s*\{([^{}]*)\}/g)].pop() || [])[1] || "" : ""; // mục lý thuyết: tên mục là tiêu đề gần nhất phía trên
     const isQ = !ai && /^\s*\\begin\{(ex|bt)\}/.test(old);
     d.innerHTML = `<form method="dialog"><h3>✏️ ${esc(title)}</h3><p class="muted sm">${esc(f.path)}</p>
-      <div class="row wrap"><button type="button" class="btn sm secCopy">📋 Chép mã LaTeX</button><a class="btn sm" target="_blank" rel="noopener" href="${ghUrl(f, doc, a, b)}">🐙 Mở đúng dòng trên GitHub</a>${isQ ? '<button type="button" class="btn sm primary secNorm" title="Đưa từng câu về đúng mẫu: trắc nghiệm, đúng/sai, trả lời ngắn, tự luận. Không đổi nội dung, đáp án; báo câu thiếu đáp án, lời giải">🧹 Chuẩn hóa</button><button type="button" class="btn sm secNormUndo" hidden>↶ Bản trước</button>' : ""}${isQ && spans ? '<button type="button" class="btn sm secSoan" title="AI soạn câu mới cho loại câu dạng này còn thiếu. Thầy duyệt đáp án từng câu rồi mới đưa vào khung mã">✨ Soạn loại còn thiếu</button>' : ""}</div>${isQ && spans ? '<div class="soanBox" hidden></div>' : ""}${ai ? `
+      <div class="row wrap"><button type="button" class="btn sm secCopy">📋 Chép mã LaTeX</button><a class="btn sm" target="_blank" rel="noopener" href="${ghUrl(f, doc, a, b)}">🐙 Mở đúng dòng trên GitHub</a>${isQ ? "" : '<button type="button" class="btn sm secHinh">🖼 Hình</button>'}${isQ ? '<button type="button" class="btn sm primary secNorm" title="Đưa từng câu về đúng mẫu: trắc nghiệm, đúng/sai, trả lời ngắn, tự luận. Không đổi nội dung, đáp án; báo câu thiếu đáp án, lời giải">🧹 Chuẩn hóa</button><button type="button" class="btn sm secNormUndo" hidden>↶ Bản trước</button>' : ""}${isQ && spans ? '<button type="button" class="btn sm secSoan" title="AI soạn câu mới cho loại câu dạng này còn thiếu. Thầy duyệt đáp án từng câu rồi mới đưa vào khung mã">✨ Soạn loại còn thiếu</button>' : ""}</div>${isQ && spans ? '<div class="soanBox" hidden></div>' : ""}${isQ ? "" : '<div class="soanBox hinhBox" hidden></div>'}${ai ? `
       <div class="row wrap"><input class="ppAsk" type="text" placeholder="Yêu cầu thêm (tuỳ chọn), ví dụ: ngắn hơn, giải từng bước, thêm cách 2"><button type="button" class="btn sm primary ppRun">✨ AI viết lại lời giải</button><button type="button" class="btn sm ppUndo" hidden>↶ Bản trước</button><button type="button" class="btn sm ppKey">🔑 Khóa AI</button></div>` : ""}
 ${lt ? `
       <details class="ltSec"><summary class="btn sm">📒 Viết lại mục « ${esc(sec || title)} » bằng NotebookLM</summary><div class="row wrap" style="margin-top:6px"><button type="button" class="btn sm ltSecP">📒 Prompt cho mục này</button><span class="muted sm">Dán câu trả lời của NotebookLM vào ô dưới, chọn Gộp hoặc Thay mục. Hình của mục được giữ nguyên, kết quả vào khung mã để xem trước, bấm 💾 mới lưu.</span></div>
@@ -3875,6 +3921,7 @@ ${lt ? `
         const q = LX.parseDoc(ta.value).filter(x => x.t === "q")[+b.dataset.i]; if (!q) return; const [x, y] = q.q.span; ta.focus(); ta.setSelectionRange(x, x); ta.blur(); ta.focus(); ta.setSelectionRange(x, y);
         const c = $s(".ppPrev").querySelectorAll(".q")[+b.dataset.i]; if (c) { const p = $s(".ppPrev"); p.scrollTop += c.getBoundingClientRect().top - p.getBoundingClientRect().top - 8; } };
     }
+    if (!isQ) $s(".secHinh").onclick = () => { const b = $s(".hinhBox"); b.hidden = !b.hidden; if (!b.childElementCount) hinhBox(b, f, ta); };
     $s(".secCopy").onclick = () => copyText(ta.value).then(() => { st.textContent = "✅ Đã chép mã LaTeX."; }, () => { ta.focus(); ta.select(); st.textContent = "Máy chặn sao chép. Thầy bấm Ctrl+C để chép phần đang bôi đen."; });
     if (ai) {
       const run = $s(".ppRun"), ask = $s(".ppAsk"), un = $s(".ppUndo"), undo = [];
@@ -3912,16 +3959,17 @@ ${lt ? `
     const d = document.createElement("dialog"); d.className = "examDlg lvDlg ppDlg";
     d.innerHTML = `<form method="dialog"><h3>💡 Phương pháp – ${esc(t.title)}</h3>
       <p class="muted sm">AI đọc ${t.qs.length} câu và lời giải của dạng này rồi viết phương pháp. Ví dụ lấy nguyên đề và lời giải có sẵn trong dạng (AI chỉ chọn câu). Thầy xem, sửa, rồi bấm Lưu; chưa lưu thì học sinh chưa thấy.</p>
-      <div class="row wrap"><input class="ppAsk" type="text" placeholder="Yêu cầu thêm (tuỳ chọn), ví dụ: ngắn hơn, thêm mẹo nhớ, lấy 3 ví dụ"><button type="button" class="btn sm primary ppRun">✨ AI soạn</button><button type="button" class="btn sm ppUndo" hidden>↶ Bản trước</button></div>
+      <div class="row wrap"><input class="ppAsk" type="text" placeholder="Yêu cầu thêm (tuỳ chọn), ví dụ: ngắn hơn, thêm mẹo nhớ, lấy 3 ví dụ"><button type="button" class="btn sm primary ppRun">✨ AI soạn</button><button type="button" class="btn sm ppUndo" hidden>↶ Bản trước</button><button type="button" class="btn sm secHinh">🖼 Hình</button></div><div class="soanBox hinhBox" hidden></div>
       <p class="sm ppSt" role="status"></p>
       <div class="ppTwo"><textarea spellcheck="false" aria-label="Nội dung LaTeX"></textarea><div class="prose ppPrev"></div></div>
       <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary ppSave">💾 Lưu lên trang</button></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
-    const $p = x => d.querySelector(x), ta = $p("textarea"), st = $p(".ppSt"), undo = []; ta.value = old;
+    const $p = x => d.querySelector(x), ta = $p(".ppTwo textarea"), st = $p(".ppSt"), undo = []; ta.value = old;
     d.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".ppAsk")) { e.preventDefault(); $p(".ppRun").click(); } });
     const math = x => window.LHMAsk?.sim?.badMath?.(x) || "";
     const show = () => { const c = { tikz: [] }, b = $p(".ppPrev"); b.innerHTML = ta.value.trim() ? rich(ta.value, f, c) : '<p class="muted">Bản xem trước hiện ở đây.</p>'; lazyTypeset(b); drawFigures(b, c); $p(".ppSave").disabled = !ta.value.trim(); };
     const judge = () => { if (!ta.value.trim()) return st.textContent = ""; const b = ppBad(ta.value, need), m = b ? "" : math(ta.value); st.textContent = b ? "⚠️ Chưa lưu được: " + b + "." : m ? "⚠️ Thầy xem lại phép tính: " + m : "✅ Đã soát cấu trúc và phép tính số. Phương pháp do AI viết, Thầy đọc lại trước khi lưu."; };
+    $p(".secHinh").onclick = () => { const b = $p(".hinhBox"); if (!ta.value.trim()) return st.textContent = "Chưa có nội dung. Thầy bấm ✨ AI soạn trước rồi mới vẽ hình."; b.hidden = !b.hidden; if (!b.childElementCount) hinhBox(b, f, ta); };
     let tm; ta.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { show(); judge(); }, 400); }; show();
     // câu dùng làm ví dụ được: có lời giải rõ, không phải câu chỉ hỏi "phát biểu nào sau đây"
     const noId = x => String(x || "").replace(/\{\\color\{red\}[^{}]*\[[^\]{}]*\]\s*\}\s*(?:\\par\b)?[ \t]*(?:%HienID)?/g, "").replace(/^\s*%.*$/gm, "").trim(), CHON = /(?:Vậy\s+)?[Cc]họn\s+(?:đáp án\s+|phương án\s+)?\$?[A-D]\$?\s*\.?/g;
