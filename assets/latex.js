@@ -248,8 +248,8 @@
       if (name === "textcolor") { const a = group(s, p), b = a && group(s, a[1]); out += !b ? "" : ctx.khung && a[0].trim() === "red" ? `<span class="kvD">${inline(b[0], ctx)}</span>` : inline(b[0], ctx); i = b ? b[1] : p; continue; }
       if (name === "dangbt") { const g = group(s, p); if (g) out += `<div class="dang">${inline(g[0], ctx)}</div>`; i = g ? g[1] : p; continue; }
       if (name === "nguon") { const g = group(s, p); i = g ? g[1] : p; continue; }
-      if (name === "loigiai" && ctx.hd) { // lời giải của hoạt động, luyện tập trong tài liệu lý thuyết: bấm để mở
-        const g = group(s, p); if (g && g[0].trim()) out += `<details class="lgT"><summary>💡 Gợi ý trả lời</summary><div>${paragraphs(inline(g[0], ctx))}</div></details>`; i = g ? g[1] : p; continue; }
+      if (name === "loigiai") { // lời giải trong tài liệu (hoạt động, luyện tập, ví dụ mẫu…): bấm để mở
+        const g = group(s, p); if (g && g[0].trim()) out += `\n\n<details class="lgT"><summary>${ctx.hd ? "💡 Gợi ý trả lời" : '<span class="ltGh">Lời giải</span>'}</summary><div>${paragraphs(inline(g[0], ctx)).replace(/\n[ \t]*\n+/g, "\n")}</div></details>\n\n`; i = g ? g[1] : p; continue; }
       if (name === "chuy" || name === "luuy" || name === "ghichu" || name === "vidu") {
         const g = group(s, p); const lab = { chuy: "", luuy: "Lưu ý. ", ghichu: "Ghi chú. ", vidu: "Ví dụ. " }[name];
         out += `<div class="note">${lab ? "<b>" + lab + "</b>" : ""}${g ? inline(g[0], ctx) : ""}</div>`; i = g ? g[1] : p; continue;
