@@ -152,6 +152,27 @@ $(SBD)$ chứa $DM$ và cắt $(SAC)$ theo $SO$. Giao điểm cần tìm là gia
 
 \begin{center}
 \begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
+% 3D: {"diem":{"A":[0,0,0],"B":[5,0,0],"C":[2,-3,0],"S":[2,-1.5,4],"M":{"tren":["S","A"],"t":0.5},"N":{"tren":["S","B"],"t":0.6}},"mat":[["S","A","B"],["S","B","C"],["S","C","A"],["A","B","C"]],"doan":[]} @6,14
+\coordinate (A) at (4.128,1.555);
+\coordinate (B) at (3.452,0);
+\coordinate (C) at (0,1.031);
+\coordinate (S) at (1.929,6);
+\coordinate (M) at (3.028,3.778);
+\coordinate (N) at (2.843,2.4);
+\draw[dashed,gray] (C)--(A);
+\draw (A)--(S) (A)--(B) (S)--(B) (B)--(C) (S)--(C);
+\foreach \P in {A,B,C,S,M,N} \fill (\P) circle (1.5pt);
+\node[below right] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[below left] at (C) {$C$};
+\node[above] at (S) {$S$};
+\node[above right] at (M) {$M$};
+\node[right] at (N) {$N$};
+\end{tikzpicture}
+\end{center}
+\loigiai{
+\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,thick]
 % 3D: {"diem":{"A":[0,0,0],"B":[5,0,0],"C":[2,-3,0],"S":[2,-1.5,4],"M":{"tren":["S","A"],"t":0.5},"N":{"tren":["S","B"],"t":0.6}},"mat":[["S","A","B"],["S","B","C"],["S","C","A"],["A","B","C"]],"doan":[["M","N","phu"],["N","C","xet"],["M","C","xet"]],"nen":[["M","N","C"]]} @6,14
 \coordinate (A) at (4.128,1.555);
 \coordinate (B) at (3.452,0);
@@ -173,8 +194,6 @@ $(SBD)$ chứa $DM$ và cắt $(SAC)$ theo $SO$. Giao điểm cần tìm là gia
 \node[right] at (N) {$N$};
 \end{tikzpicture}
 \end{center}
-\loigiai{
-
 Trong mặt phẳng $(SAB)$, đường thẳng $MN$ cắt cạnh $AB$ (hoặc phần kéo dài) không xảy ra vì $M, N$ là các điểm trong. Xét các mặt phẳng của hình chóp:
 \begin{itemize}
     \item Mặt phẳng $(MNC)$ cắt mặt phẳng $(SAB)$ theo giao tuyến là đoạn thẳng $MN$.
