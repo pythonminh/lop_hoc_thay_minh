@@ -36,7 +36,7 @@
     for (const k of arr(sc.kt)) { const [t, ...a] = k, n = a.filter(x => typeof x === "string"); if (!KT[t] || !use(n)) continue; const p = n.map(x => P[x]), d = (i, j) => sub(p[j], p[i]); let ok = true;
       if (t === "ss") ok = len(cross(unit(d(0, 1)), unit(d(2, 3)))) < .02; else if (t === "vg") ok = Math.abs(dot(unit(d(0, 1)), unit(d(2, 3)))) < .02; else if (t === "tl") ok = Math.abs(len(d(0, 1)) / len(d(2, 3)) - a[4]) < .02 * Math.max(1, a[4]);
       else if (t === "th") ok = p.slice(2).every(x => len(cross(unit(d(0, 1)), sub(x, p[0]))) < .02 * R); else { const m = unit(cross(d(2, 3), d(2, 4))), c = Math.abs(dot(unit(d(0, 1)), m)); ok = t === "vm" ? c > .999 : c < .02; }
-      if (!ok) er.push(`chưa đúng: ${n.join(", ")} phải ${KT[t]}${t === "tl" ? " " + a[4] : ""}`); }
+      if (!ok) er.push(t === "th" ? `chưa đúng: ${n.join(", ")} phải thẳng hàng` : t === "vm" || t === "sm" ? `chưa đúng: ${n[0] + n[1]} phải ${KT[t]} (${n.slice(2).join("")})` : t === "tl" ? `chưa đúng: ${n[0] + n[1]}/${n[2] + n[3]} phải bằng ${a[4]}` : `chưa đúng: ${n[0] + n[1]} và ${n[2] + n[3]} phải ${KT[t]}`); }
     return [...new Set(er)];
   }
   function normal(q) { let m = [0, 0, 0]; for (let i = 0; i < q.length; i++) m = add(m, cross(sub(q[i], q[0]), sub(q[(i + 1) % q.length], q[0]))); return m; }
@@ -129,5 +129,19 @@
     bang(); draw(); return tikz(sc, az, el);
   }
   const IS = /hình\s+chóp|tứ\s+diện|lăng\s+trụ|hình\s+hộp|lập\s+phương|chóp\s+cụt|khối\s+chóp|S\s*\.\s*ABC/i, CONG = /hình\s+(nón|trụ|cầu)|mặt\s+(nón|trụ|cầu)|khối\s+(nón|trụ|cầu)/i; // mặt cong chưa dựng được
-  global.LHM3D = { points, check, frame, best, tikz, read, mount, is: (s, lt) => IS.test(s) && (lt || !CONG.test(s)) }; // lt: bài lý thuyết thường nhắc cả khối tròn xoay, để AI tự phân loại
+  // đề ngắn không ghi tên khối: "SA ⊥ (ABC)", "giao tuyến của (ABM) và (ACD)", "ABC.A'B'C'", "không đồng phẳng"
+  const DI = "[A-Z](?:_?\\{?\\d\\}?|'{1,2}|\\^?\\{?\\\\prime\\}?)?", MP = `\\(\\s*(?![IVX]+\\s*\\))(?:${DI}){3,}\\s*(?:\\\\right)?\\)`;
+  const IS2 = new RegExp(`(?:\\\\perp|\\\\parallel|\\\\subset|\\\\cap|\\\\in|//|⊥|[Mm]ặt phẳng|[Mm]p|(?:với|đến|tới|của|bởi|và|giữa)(?![\\p{L}]))[\\s$]*(?:\\\\left)?${MP}|(?:${DI}){3,}\\s*\\.\\s*(?:${DI}){3,}|(?:không|chẳng) đồng phẳng`, "u");
+  // mã TikZ phẳng vẽ khối: hai nét liền cắt nhau ở chỗ không có điểm thì một nét phải là nét khuất. Trả cặp đoạn đầu tiên gặp, ví dụ ["AC","SB"]
+  function giao(code) {
+    const C = {}, L = [], so = t => { const m = /^\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*$/.exec(t); return m && [+m[1], +m[2]]; }; code = code.replace(/%[^\n]*/g, "");
+    for (const m of code.matchAll(/\\coordinate\s*(?:\[[^\]]*\])?\s*\(([^()]+)\)\s*at\s*\(([^()]+)\)/g)) { const p = so(m[2]); if (p) C[m[1].trim()] = p; }
+    for (const m of code.matchAll(/\\draw\s*(?:\[([^\]]*)\])?([^;]*);/g)) { if (/dash|dotted|->|<-|thin/.test(m[1] || "")) continue; let truoc = null, dau = null;
+      for (const t of m[2].replace(/node\s*(?:\[[^\]]*\])?\s*\{[^{}]*\}/g, "").matchAll(/(--)?\s*(?:\(([^()]+)\)|cycle)/g)) { const n = t[2] == null ? dau : t[2].trim(), p = n && C[n]; if (t[1] && truoc && p) L.push([truoc, n]); if (!t[1]) dau = n; truoc = p ? n : null; } }
+    for (let i = 0; i < L.length; i++) for (let j = 0; j < i; j++) { const [a, b] = L[i], [c, d] = L[j]; if ([c, d].includes(a) || [c, d].includes(b)) continue;
+      const p = C[a], q = C[c], u = [C[b][0] - p[0], C[b][1] - p[1]], v = [C[d][0] - q[0], C[d][1] - q[1]], k = u[0] * v[1] - u[1] * v[0]; if (Math.abs(k) < 1e-6) continue; const w = [q[0] - p[0], q[1] - p[1]], t = (w[0] * v[1] - w[1] * v[0]) / k, s = (w[0] * u[1] - w[1] * u[0]) / k;
+      if (t > .02 && t < .98 && s > .02 && s < .98 && !Object.values(C).some(o => Math.hypot(o[0] - p[0] - t * u[0], o[1] - p[1] - t * u[1]) < .05)) return [c + d, a + b]; }
+    return null;
+  }
+  global.LHM3D = { points, check, frame, best, tikz, read, mount, giao, is: (s, lt) => (IS.test(s) || IS2.test(s)) && (lt || !CONG.test(s)) }; // lt: bài lý thuyết thường nhắc cả khối tròn xoay, để AI tự phân loại
 })(window);
