@@ -370,6 +370,7 @@
     for (const b of prose.querySelectorAll(".b-vidumau,.b-vd")) { const hs = [...b.querySelectorAll(".ltVh")].filter(h => /^\s*Ví dụ\s*[.:]?\s*$/i.test(h.textContent)); if (hs.length > 1) hs.forEach((h, i) => { h.textContent = `Ví dụ ${i + 1}.`; }); } // nhiều ví dụ chưa đánh số
   }
   const NEWS = [
+    ["279", "01/01/2027", ["ADMIN: câu có ảnh có nút 🖼 Vẽ lại TikZ: AI đọc ảnh và đề rồi vẽ lại bằng TikZ, Thầy so hai hình cạnh nhau, sửa mã nếu cần rồi mới lưu; phần còn lại của câu giữ nguyên"]],
     ["278", "01/01/2027", ["ADMIN › ✨ Soạn loại còn thiếu: AI giải xong mới ghi đáp án, giải lại từng câu, câu lệch thì tự sửa hoặc soạn bù; hiện đủ đáp án, kết quả lời giải và kết quả giải lại; lời giải trình bày từng bước; vẽ được hình TikZ kèm câu, vẽ lại hoặc bỏ hình; loại câu không nêu câu hỏi hoặc có nhiều đáp án đúng; nút 📋 chép mã cả loạt câu đang soạn"]],
     ["277", "01/01/2027", ["ADMIN: khung </> Mã cả dạng có nút ✨ Soạn loại còn thiếu: AI soạn câu mới cho loại dạng đó chưa có, AI giải lại để đối chiếu, Thầy duyệt đáp án từng câu rồi mới đưa vào khung mã"]],
     ["276", "01/01/2027", ["ADMIN: khung </> Mã cả dạng và </> Mã từng câu có nút 🧹 Chuẩn hóa: đưa các câu về đúng mẫu trắc nghiệm, đúng/sai, trả lời ngắn, tự luận, không đổi nội dung và đáp án; dựng lại dòng phân cách, báo câu thiếu đáp án, lời giải hoặc đáp án lệch lời giải; dán thêm câu thì nối vào cuối dạng. Xem trước rồi mới lưu"]],
@@ -507,7 +508,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=72"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=73"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -3642,6 +3643,7 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
       } else { const w = document.createElement("div"); w.className = "secTop"; p.prepend(w); secBtn(w, f, doc, i, i + n.src.length, n.cl ? "Thông tin chung của đề chùm" : "Đoạn này"); }
     }
     for (const c of root.querySelectorAll(".doc .q")) { const q = doc.qs.find(q => String(q.no) === c.dataset.no), ed = c.querySelector(".qedit"); if (!q?.span || !ed) continue; const x = secBtn(c, f, doc, q.span[0], q.span[1], "Câu " + (q.dno || q.no)); x.textContent = "</> Mã"; ed.after(x);
+      if (GFX_RE().test(doc.text.slice(...q.span))) { const v = document.createElement("button"); v.type = "button"; v.className = "btn sm secBtn in veLai"; v.textContent = "🖼 Vẽ lại TikZ"; v.title = "AI đọc ảnh của câu rồi vẽ lại bằng TikZ, Thầy so hai hình rồi mới lưu (chỉ ADMIN thấy)"; v.onclick = e => { e.stopPropagation(); veLaiDlg(f, doc, q); }; x.after(v); }
       c._aiSol = box => { if (!box.querySelector(".aiSol")) aiSolBtn(box.querySelector(".lg>b") || box, () => secDialog(f, doc, q.span[0], q.span[1], "Lời giải câu " + (q.dno || q.no), aiSolQ), !!q.solution); };
       const open = c.querySelector(".solution:not([hidden])"); if (open?.childElementCount) c._aiSol(open); }
     // mã toàn dạng: gom mã của mọi câu trong dạng vào một ô để sửa một lượt
@@ -3695,6 +3697,46 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
     if (d) return "thiếu dấu }"; if ((u.match(/\$/g) || []).length % 2) return "lẻ dấu $"; return "";
   }
   const loadChuan = () => window.LHMChuanHoa ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/chuanhoa.js?v=2"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ chuẩn hóa.")); document.head.append(s); });
+  // 🖼 Vẽ lại TikZ: AI đọc ảnh của câu, vẽ lại; Thầy so hai hình, sửa mã, chọn rồi lưu. Chỉ thay đúng lệnh \includegraphics, phần còn lại của câu giữ nguyên
+  const GFX_RE = () => /\\includegraphics\s*(?:\[[^\]]*\])?\s*\{([^{}]+)\}/g;
+  function veLaiDlg(f, doc, q) {
+    const old = doc.text.slice(...q.span), lg = rwSol(old), L = [...old.matchAll(GFX_RE())].filter(m => !/(^|[^\\])%[^\n]*$/.test(old.slice(0, m.index))).map(m => ({ i: m.index, s: m[0], url: resolveImg(f, m[1].trim()), giai: !!lg && m.index > lg[0] && m.index < lg[1], code: "", notes: [], use: false }));
+    if (!L.length) return toast("Câu này không có ảnh."); const d = document.createElement("dialog"); d.className = "examDlg lvDlg ppDlg"; let k = 0;
+    d.innerHTML = `<form method="dialog"><h3>🖼 Vẽ lại TikZ – Câu ${esc(String(q.dno || q.no))}</h3>${L.length > 1 ? `<div class="row wrap vlTabs">${L.map((x, i) => `<button type="button" class="btn sm" data-k="${i}">Ảnh ${i + 1}${x.giai ? " (lời giải)" : ""}</button>`).join("")}</div>` : ""}
+      <div class="row wrap"><input class="ppAsk" type="text" maxlength="500" placeholder="Yêu cầu thêm (tuỳ chọn), ví dụ: tô mặt (SAB), SB là nét khuất"><button type="button" class="btn sm primary vlGo">✨ AI vẽ lại</button><button type="button" class="btn sm vlKey">🔑 Khóa AI</button></div>
+      <p class="sm ppSt" role="status"></p><div class="vlTwo"><div><b>Ảnh gốc</b><div class="vlBox vlOld"></div></div><div><b>Hình TikZ</b><div class="vlBox vlNew"></div></div></div>
+      <label class="vlUse"><input type="checkbox" disabled> Dùng hình TikZ này thay ảnh gốc</label>
+      <details class="vlC"><summary class="sm">Xem, sửa mã TikZ</summary><textarea rows="12" spellcheck="false" aria-label="Mã TikZ"></textarea></details>
+      <div class="row end"><button value="cancel" formnovalidate class="btn">Đóng</button><button type="button" class="btn primary ppSave" disabled>💾 Lưu lên trang</button></div></form>`;
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+    const $v = s => d.querySelector(s), st = $v(".ppSt"), ta = $v("textarea"), use = $v(".vlUse input"), sv = $v(".ppSave"), go = $v(".vlGo"); let busy = false;
+    const draw = () => { const x = L[k], c = { tikz: [] }, el = $v(".vlNew"); el.innerHTML = x.code ? LX.render(`\\begin{center}${x.code}\\end{center}`, c) : '<p class="muted sm">Chưa vẽ.</p>'; drawFigures(el, c); };
+    const bad = x => !/^\s*\\begin\{tikzpicture\}[\s\S]*\\end\{tikzpicture\}\s*$/.test(x.code) ? "mã phải là một khối tikzpicture" : secBad(x.code);
+    const upd = () => { const x = L[k], b = x.code && bad(x); use.disabled = busy || !x.code || !!b; if (b) x.use = false; use.checked = x.use; sv.disabled = busy || !L.some(y => y.use); go.disabled = busy; go.textContent = x.code ? "✨ Vẽ lại lần nữa" : "✨ AI vẽ lại"; ta.readOnly = busy; d.querySelectorAll(".vlTabs button").forEach((t, i) => { t.classList.toggle("primary", i === k); t.disabled = busy; }); return b; };
+    const open = i => { k = i; const x = L[k]; $v(".vlOld").innerHTML = x.url ? `<img src="${esc(x.url)}" alt="Ảnh gốc">` : '<p class="err sm">Không tìm thấy tệp ảnh.</p>'; ta.value = x.code; st.textContent = x.notes.length ? "⚠️ AI lưu ý: " + x.notes.join(" · ") : ""; draw(); upd(); };
+    const pic = async url => { const im = new Image(); im.src = url; await im.decode(); const s = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.max(1, Math.round((im.naturalWidth || 800) * s)), h = Math.max(1, Math.round((im.naturalHeight || 600) * s)), cv = document.createElement("canvas"); cv.width = w; cv.height = h; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h); return { mime: "image/png", b64: cv.toDataURL("image/png").split(",")[1] }; };
+    d.querySelectorAll(".vlTabs button").forEach(b => b.onclick = () => open(+b.dataset.k));
+    $v(".ppAsk").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (!busy) go.click(); } };
+    $v(".vlKey").onclick = () => askAiKey(st);
+    let tm; ta.oninput = () => { const x = L[k]; x.code = ta.value; x.use = false; clearTimeout(tm); const b = upd(); st.textContent = b ? "⚠️ Mã có lỗi: " + b + "." : ""; if (!b) tm = setTimeout(draw, 900); };
+    use.onchange = () => { L[k].use = use.checked; upd(); };
+    go.onclick = async () => {
+      const x = L[k]; if (!x.url) return st.textContent = "⚠️ Không tìm thấy tệp ảnh của câu này."; busy = true; upd(); st.textContent = "⏳ AI đang đọc ảnh và vẽ lại, khoảng 20–60 giây…"; let msg;
+      try { await loadAdminJs(); const r = await window.LHMAdmin.aiVeLai(old.slice(0, x.i) + "[ẢNH CẦN VẼ LẠI]" + old.slice(x.i + x.s.length), await pic(x.url), x.giai, $v(".ppAsk").value.trim(), x.code); x.code = fixTikz(r.code).trim(); x.notes = r.notes; x.use = false; const b = bad(x);
+        msg = b ? "⚠️ Mã AI viết bị lỗi: " + b + ". Thầy bấm vẽ lại." : (x.notes.length ? "⚠️ AI lưu ý: " + x.notes.join(" · ") + ". " : "✅ ") + "Thầy so hai hình: điểm, nét khuất, kí hiệu, số liệu. Đúng thì đánh dấu dùng rồi bấm Lưu."; }
+      catch (e) { msg = "⚠️ " + (e.message || e); }
+      busy = false; if (!d.isConnected) return; ta.value = x.code; draw(); upd(); st.textContent = msg;
+    };
+    sv.onclick = async () => {
+      let nw = old; for (const x of [...L].reverse()) if (x.use) { const a = nw.slice(0, x.i), z = nw.slice(x.i + x.s.length), one = /(^|\n)[ \t]*$/.test(a) && /^[ \t]*(\r?\n|$)/.test(z) && !/\\begin\{center\}\s*$/.test(a); // ảnh đứng riêng một dòng: canh giữa như ảnh cũ
+        nw = a + (one ? `\\begin{center}\n${x.code.trim()}\n\\end{center}` : x.code.trim()) + z; } // thay từ dưới lên để vị trí không lệch
+      if (secBad(nw) && secBad(nw) !== secBad(old)) return st.textContent = "⚠️ Chưa lưu: " + secBad(nw) + ".";
+      if (old.includes("\r\n")) nw = nw.replace(/\r?\n/g, "\r\n"); busy = true; upd(); st.textContent = "💾 Đang lưu…";
+      try { await loadAdminJs(); await window.LHMAdmin.saveMany(f.path, [{ old, new: nw, at: q.span[0] }], `Vẽ lại hình TikZ câu ${q.dno || q.no} – ${f.path}`); toast("Đã lưu. Học sinh thấy sau 1–2 phút."); S.docs.delete(f.id); setTimeout(() => { d.close(); location.reload(); }, 900); }
+      catch (e) { busy = false; upd(); st.textContent = "⚠️ Chưa lưu được: " + e.message; }
+    };
+    open(0);
+  }
   // ✨ Soạn loại còn thiếu: AI soạn, AI giải lại độc lập để đối chiếu, Thầy duyệt từng câu; put(codes) đưa câu đã duyệt vào khung mã
   function soanPanel(box, f, title, dang, getSrc, put) {
     const CH = window.LHMChuanHoa, T = ["TN", "DS", "TLN", "TL"], qsOf = s => LX.parseDoc(s).filter(x => x.t === "q").map(x => x.q), have = {}; for (const q of qsOf(getSrc())) have[q.type] = (have[q.type] || 0) + 1;
