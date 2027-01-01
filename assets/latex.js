@@ -270,7 +270,9 @@
       }
       if (name === "immini" || name === "haicotchay" || name === "kienthuccot") {
         const o = opt(s, p); if (o) p = o[1]; const a = group(s, p), b = a && group(s, a[1]);
-        if (b) out += `<div class="cols"><div class="col-t">${paragraphs(inline(a[0], ctx))}</div><div class="col-f">${paragraphs(inline(b[0], ctx))}</div></div>`;
+        if (b) { // đề ngắn có hình: hình xuống dưới, căn giữa; còn lại chữ và hình thành hai cột
+          const ngan = /tikzpicture|includegraphics/.test(b[0]) && !/\\(item|begin|\\|par|choice)/.test(a[0]) && !/\n\s*\n/.test(a[0].trim()) && a[0].replace(/\\[a-zA-Z]+|[{}$\s]+/g, " ").trim().length < 120;
+          out += `<div class="cols${ngan ? " ngan" : ""}"><div class="col-t">${paragraphs(inline(a[0], ctx))}</div><div class="col-f">${paragraphs(inline(b[0], ctx))}</div></div>`; }
         i = b ? b[1] : p; continue;
       }
       if (name === "resizebox" || name === "scalebox" || name === "adjustbox") {
