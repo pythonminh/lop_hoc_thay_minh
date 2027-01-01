@@ -882,3 +882,46 @@ Một máy phát điện xoay chiều ba pha đang hoạt động ổn định, 
 	}
 \end{bt}
 
+\begin{bt}%[TH]
+Một máy phát điện xoay chiều có khung dây phẳng gồm $500$ vòng dây, mỗi vòng dây có diện tích $20\ \text{cm}^2$. Khung dây quay trong một từ trường đều có độ lớn cảm ứng từ là $0{,}015\ \text{T}$ và hướng vuông góc với trục quay, tốc độ quay ổn định là $20$ vòng/giây. Suất điện động cảm ứng cực đại là bao nhiêu mili vôn (lấy kết quả sau dấu phẩy một chữ số)?
+\shortans{$1{,}9$ mV (hoặc $1885{,}0$ mV)}
+\loigiai{
+$\omega = 2\pi f = 40\pi\ \text{rad/s}$.
+Suất điện động cực đại $E_0 = NBS\omega = 500 \cdot 0{,}015 \cdot 20 \cdot 10^{-4} \cdot 40\pi \approx 1{,}885\ \text{V} \approx 1885{,}0\ \text{mV}$.
+}
+\end{bt}
+
+\begin{bt}%[VD]
+Rôto của một máy phát điện xoay chiều gồm 8 vòng dây, mỗi vòng có diện tích $0{,}09\ \text{m}^2$, điện trở của rôto là $5{,}0\ \Omega$. Rôto quay trong từ trường của stato có độ lớn cảm ứng từ là $0{,}5\ \text{T}$ với tần số không đổi $50\ \text{Hz}$. Nối đầu ra của máy phát với một điện trở $R = 45\ \Omega$, cường độ dòng điện cực đại chạy qua điện trở là bao nhiêu ampe (kết quả lấy sau dấu phẩy hai chữ số)?
+\shortans{$2{,}26$}
+\loigiai{
+Suất điện động cực đại của máy phát $E_0 = NBS\omega = NBS \cdot 2\pi f = 8 \cdot 0{,}5 \cdot 0{,}09 \cdot 100\pi = 36\pi\ \text{V}$.
+Tổng điện trở $R_t = 5 + 45 = 50\ \Omega$.
+Cường độ dòng điện cực đại qua điện trở $I_0 = \frac{E_0}{R_t} = \frac{36\pi}{50} \approx 2{,}26\ \text{A}$.
+}
+\end{bt}
+
+\begin{bt}%[VD]
+Mô hình máy phát điện từ năng lượng sóng biển được cho như hình. Giả sử stato gồm 500 vòng dây giống nhau, mỗi vòng có diện tích $0{,}126\ \text{m}^2$, nam châm điện tạo ra từ trường có cảm ứng từ $0{,}015\ \text{T}$, hộp tăng tốc đang ở chế độ tăng $40$ lần. Người ta quan sát thấy phao nhấp nhô được $11$ lần trong $20\ \text{s}$. Suất điện động cực đại của máy phát khi đó là bao nhiêu Volt (làm tròn kết quả tới số tự nhiên)?
+\begin{center}
+\includegraphics[width=0.5\linewidth]{images/fmycil5pv-9.png}
+\end{center}
+\shortans{127}
+\loigiai{
+Tần số của phao $f = \frac{11 - 1}{20} = 0{,}5\ \text{Hz}$.
+Tần số quay của rôto $f_0 = 40f = 20\ \text{Hz}$.
+Suất điện động cực đại $E_0 = NBS\omega = NBS \cdot 2\pi f_0 = 500 \cdot 0{,}015 \cdot 0{,}126 \cdot 40\pi \approx 127\ \text{V}$.
+}
+\end{bt}
+
+\begin{bt}%[VDC]
+Hình 12.7a mô tả một chiếc dynamo trên xe đạp có đường kính lốp xe là 650 mm đang chuyển động thẳng đều với tốc độ không đổi $v$ so với mặt đường nhựa. Khi bánh xe quay đều, núm dẫn động và nam châm cũng quay theo (Hình 12.7b). Giả thiết là tốc độ tương đối của điểm trên núm dẫn động và điểm tiếp xúc với núm trên bánh xe là bằng không (không có sự trượt của núm dẫn động trên vành bánh xe). Cuộn dây dẫn có số vòng dây là $N = 1250$ vòng, mỗi vòng có tiết diện $S = 2\ \text{cm}^2$ và từ trường xuất hiện trong lõi sắt non khi nam châm quay có giá trị trung bình là $B = 1{,}0 \cdot 10^{-2}\ \text{T}$. Từ thông qua cuộn dây biến thiên sinh ra dòng điện cảm ứng xuất hiện trong cuộn dây dẫn và thắp sáng bóng đèn với suất điện động cảm ứng trung bình giữa hai đầu cuộn dây dẫn là $1{,}0\ \text{V}$. Cho biết đường kính núm dẫn động là 20 mm. Tốc độ chuyển động $v$ của xe đạp bằng bao nhiêu m/s?
+\begin{center}
+\includegraphics[width=0.5\linewidth]{images/fmycil5pv-10.png}
+\end{center}
+\shortans{4}
+\loigiai{
+Liên hệ giữa tốc độ chuyển động của bánh xe, tốc độ chuyển động của điểm tiếp xúc của núm dẫn động với bánh xe và tốc độ góc của chuyển động quay ổn định của nam châm là $v = v_{\text{xe}} = v_{\text{núm}} = \omega R$.
+Suất điện động cảm ứng trung bình giữa hai đầu cuộn dây dẫn $|e| = NBS\omega = NBS\frac{v}{R} \Rightarrow v = \frac{|e|R}{NBS} = 4\ \text{m/s}$.
+}
+\end{bt}
