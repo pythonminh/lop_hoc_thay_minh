@@ -400,6 +400,7 @@
     }
   }
   const NEWS = [
+    ["289", "01/01/2027", ["ADMIN: hình xoay ghi được số đo lên cạnh (ví dụ SA = 5, AB = 12), số đi theo cạnh khi xoay và có trong mã TikZ; AI chỉ ghi số đề cho. Bấm vào một đoạn để tự ghi, sửa hoặc xóa số đo"]],
     ["287", "01/01/2027", ["ADMIN: đề ngắn không ghi tên khối (ví dụ SA ⊥ (ABC), giao tuyến của hai mặt phẳng) cũng được AI dựng thành hình xoay được; khai báo sai thì AI tự sửa tới 3 lượt. Hình nào còn là hình phẳng thì ghi rõ lý do và có nút 🔄 Dựng hình xoay được"]],
     ["286", "01/01/2027", ["Đề có hình: chữ và hình chia hai cột cân đối, chữ bắt đầu từ trên; đề ngắn, hình rộng hoặc xem trên điện thoại thì hình xuống dưới, căn giữa. Ví dụ không ghi nhãn cũng có khung và nhãn Ví dụ", "ADMIN: khung sửa mã và 🖼 Hình báo khi hình trong đề tô màu đoạn chỉ có trong lời giải, tránh lộ đáp án"]],
     ["285", "01/01/2027", ["Lời giải ở Lý thuyết, Phương pháp, ví dụ mẫu và Gợi ý trả lời chỉ hiện khi đã đăng nhập; khách chưa đăng nhập thấy lời mời đăng nhập"]],
@@ -546,7 +547,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=77"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=78"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -3789,7 +3790,7 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
     const upd = () => { put.disabled = busy || !code || code === x?.s || !!bad(); go.disabled = sel.disabled = busy; tc.readOnly = busy; go.textContent = code && code !== x?.s ? "✨ Vẽ lại lần nữa" : x ? "✨ AI vẽ lại" : "✨ AI vẽ hình"; };
     const draw = () => { pv.hidden = !code && !x?.url; $h(".vlC").hidden = !code; const c = { tikz: [] }; pv.innerHTML = code ? LX.render(`\\begin{center}${code}\\end{center}`, c) : x?.url ? `<img src="${esc(x.url)}" alt="Ảnh đang có">` : ""; drawFigures(pv, c); };
     const quay = () => { const y = x; nut3D($h(".xoay"), code, () => busy || ve(true)); if (CO3D.test(code) || !code) xoay($h(".xoay"), code, t => { if (busy || x !== y) return; code = tc.value = t; draw(); upd(); }); };
-    const pick = () => { x = sel.value === "" ? null : L[+sel.value]; code = tc.value = x?.tk ? x.s : ""; st.textContent = x && !x.tk && !x.url ? "⚠️ Không tìm thấy tệp ảnh này." : ""; $h(".hbTip").textContent = x ? "Hình mới sẽ thay đúng hình đang chọn, phần chữ giữ nguyên." : "Bấm vào khung mã để đặt con trỏ ở chỗ cần hình. Hình được chèn ngay dưới dòng đó; không đặt thì chèn ở cuối phần."; draw(); quay(); upd(); };
+    const pick = () => { x = sel.value === "" ? null : L[+sel.value]; code = tc.value = x?.tk ? x.s : ""; st.textContent = x && !x.tk && !x.url ? "⚠️ Không tìm thấy tệp ảnh này." : ""; $h(".hbTip").textContent = x ? "Hình mới sẽ thay đúng hình đang chọn, phần chữ giữ nguyên." : "Bấm vào khung mã để đặt con trỏ ở chỗ cần hình. Hình được chèn ngay dưới dòng đó; không đặt thì ví dụ chèn ở cuối đề, phần khác chèn ở cuối phần."; draw(); quay(); upd(); };
     const list = () => { L = scan(); const p = ta.selectionStart, k = L.findIndex(y => p > y.i && p < y.i + y.s.length); sel.innerHTML = `<option value="">➕ Vẽ hình mới tại con trỏ</option>` + L.map((y, i) => `<option value="${i}">${esc(y.n)}</option>`).join(""); if (k >= 0) sel.value = k; pick(); };
     sel.onchange = pick; $h(".hbKey").onclick = () => askAiKey(st); $h(".ppAsk").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); if (!busy) go.click(); } };
     sel.onfocus = () => { if (!busy && scan().map(y => y.s).join() !== L.map(y => y.s).join()) list(); }; // mã đã đổi: lập lại danh sách hình
@@ -3810,6 +3811,8 @@ ${sec ? "" : "- Cuối bài: emdahoc, emcothe, emcobiet, mỗi khung dùng itemi
       back.push(v); un.hidden = false; doi(A + t + Z, i, i + t.length); list(); sel.value = ""; pick(); st.textContent = "✅ Đã đưa hình vào khung mã, chưa lưu. Thầy xem bản xem trước rồi bấm 💾 Lưu lên trang.";
     };
     un.onclick = () => { if (ta.readOnly) return; doi(back.pop()); un.hidden = !back.length; list(); st.textContent = "Đã bỏ hình vừa đưa vào."; };
+    { const v = ta.value, p = ta.selectionStart, k = v.search(/\\loigiai(?![a-zA-Z])|\\(?:textbf|textit|emph)\{\s*(?:Lời giải|Bài giải|Giải|Hướng dẫn)/); // ví dụ mà Thầy chưa đặt con trỏ: mặc định vẽ vào cuối đề, không rơi vào lời giải
+      if ((p === 0 || p === v.length) && k > 0 && (v.match(/\\begin\{(vidumau|vd)\}/g) || []).length === 1 && v.lastIndexOf("\\begin{v", k) >= 0) { const e = v.slice(0, k).trimEnd().length; ta.setSelectionRange(e, e); } }
     list();
   }
   function veLaiDlg(f, doc, q) {
