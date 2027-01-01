@@ -354,10 +354,18 @@
   const VER = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="assets/app.js"]')?.src || "") || [])[1] || "";
   // câu bài tập: thanh "💡 Lời giải" mở, đóng khung lời giải ngay dưới, cùng kiểu khung Gợi ý trả lời ở Lý thuyết
   const solSync = card => { const b = card.querySelector(".sol"), x = card.querySelector(".solution"); if (b && x) b.setAttribute("aria-expanded", !x.hidden); };
-  { let dong = []; addEventListener("beforeprint", () => { dong = [...document.querySelectorAll("details.lgT:not([open])")]; dong.forEach(d => { d.open = true; }); }); addEventListener("afterprint", () => { dong.forEach(d => { d.open = false; }); dong = []; }); } // in ra giấy thì có đủ lời giải
+  { let dong = []; addEventListener("beforeprint", () => { dong = [...document.querySelectorAll("details.lgT:not([open]):not(.khoa)")]; dong.forEach(d => { d.open = true; }); }); addEventListener("afterprint", () => { dong.forEach(d => { d.open = false; }); dong = []; }); } // in ra giấy thì có đủ lời giải
+  // khách chưa đăng nhập: lời giải ở Lý thuyết, Phương pháp, ví dụ mẫu thay bằng lời mời đăng nhập; đăng nhập (không cần gói môn) thì xem được
+  function lgKhoa(doc, f) {
+    if (vip() || f.local) return;
+    for (const d of doc.querySelectorAll("details.lgT")) {
+      const sm = d.querySelector("summary"), b = document.createElement("div"); d.classList.add("khoa"); d.open = false;
+      b.innerHTML = '<p class="lock"><span>🔒 Đăng nhập để xem <b>lời giải</b>.</span><button type="button" class="btn sm vipb" data-a="vip">⭐ Đăng nhập</button></p>'; d.replaceChildren(sm, b); bindLocks(b);
+    }
+  }
   // trang có nhiều lời giải: nút mở hoặc thu gọn tất cả một lượt
   function ltTatCa(doc) {
-    const D = () => [...doc.querySelectorAll("details.lgT")]; if (D().length < 2) return;
+    const D = () => [...doc.querySelectorAll("details.lgT:not(.khoa)")]; if (D().length < 2) return;
     const r = document.createElement("div"); r.className = "ltAll"; r.innerHTML = '<button type="button" class="btn sm">👁 Hiện tất cả lời giải</button>'; const b = r.firstChild; let on = false;
     b.onclick = () => { on = !on; D().forEach(d => { d.open = on; }); b.textContent = on ? "🙈 Ẩn tất cả lời giải" : "👁 Hiện tất cả lời giải"; }; doc.prepend(r);
   }
@@ -365,6 +373,11 @@
   function boxLT(prose) {
     const VD = /^\s*(Ví dụ|Bài mẫu)(\s*\d+)?\s*[.:]?/i, LG = /^\s*(Hướng dẫn( giải)?|Gợi ý( trả lời)?|Lời giải|Bài giải|Giải)\s*[.:]?\s*$/i;
     const mk = (cls, at) => { const d = document.createElement("div"); d.className = cls; at.append(d); return d; };
+    for (const br of prose.querySelectorAll(":scope>p>br")) { // "Giải." xuống dòng ngay trong đoạn đề: tách thành đoạn riêng
+      let x = br.nextSibling; while (x && x.nodeType === 3 && !x.data.trim()) x = x.nextSibling;
+      if (!x || !/^[IB]$/.test(x.tagName || "") || !LG.test(x.textContent)) continue;
+      const p = br.parentElement, q = document.createElement("p"); while (br.nextSibling) q.append(br.nextSibling); br.remove(); p.after(q);
+    }
     const kids = [...prose.childNodes], out = document.createDocumentFragment(); let box = null, vd = null, lg = null;
     for (const n of kids) {
       const el = n.nodeType === 1 ? n : null, first = el && (p1 => p1.tagName === "P" ? [...p1.childNodes].find(x => x.nodeType === 1 || x.textContent.trim()) : p1)(el.classList.contains("cols") && el.querySelector(".col-t>p,.col-t>b") || el);
@@ -383,6 +396,7 @@
     }
   }
   const NEWS = [
+    ["285", "01/01/2027", ["Lời giải ở Lý thuyết, Phương pháp, ví dụ mẫu và Gợi ý trả lời chỉ hiện khi đã đăng nhập; khách chưa đăng nhập thấy lời mời đăng nhập"]],
     ["284", "01/01/2027", ["Ví dụ mẫu viết lời giải bằng lệnh loigiai cũng thu gọn trong khung 💡 Lời giải như các ví dụ khác; ADMIN có nút AI viết lại lời giải ở các ví dụ này"]],
     ["283", "01/01/2027", ["Lời giải ở Lý thuyết, Phương pháp, Bài tập thu gọn cùng kiểu khung Gợi ý trả lời: bấm dòng 💡 Lời giải để mở, bấm lần nữa để đóng"]],
     ["282", "01/01/2027", ["Lời giải ở Lý thuyết, Phương pháp, ví dụ mẫu thu gọn sẵn, bấm Hiện lời giải để mở, Ẩn lời giải để thu lại; có nút mở hoặc ẩn tất cả. Câu bài tập cũng có nút Ẩn, Hiện lời giải"]],
@@ -1859,8 +1873,9 @@
     $(".loading").remove();
     view().insertAdjacentHTML("beforeend", tools + (doc.qs.length && !f.local && !adminSession() && !leaderGroup() ? watchNote("Thầy xem được em đang làm bài này, câu nào đúng, câu nào sai.") : "") + (admAct ? fbar.replace('<button class="chip tocBtn"', admAct + '<button class="chip tocBtn"') : fbar) + poH + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
     view().querySelector(".fbar [data-back]")?.addEventListener("click", () => history.back());
-    if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); ltTatCa(view().querySelector(".doc")); }
+    if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); lgKhoa(view().querySelector(".doc"), f); ltTatCa(view().querySelector(".doc")); }
     else view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(p => { if (p.querySelector(".box-h")) boxLT(p); }); // phương pháp, ví dụ mẫu đặt ngay trong trang dạng bài
+    if (f.kind !== "lt" && f.kind !== "pp") lgKhoa(view().querySelector(".doc"), f);
     for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
     drawFigures(view(), ctx);
     bindPractice(view(), doc, f); if (doc.qs.length) { rateBadges(view(), f); errJump(view(), f); }
