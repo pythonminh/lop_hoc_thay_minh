@@ -1,0 +1,374 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương II. Vectơ và hệ trục tọa độ trong không gian
+% Bài: Bài 8. Biểu thức tọa độ của các phép toán vectơ
+% Số câu: 22
+% Nguồn: tài liệu của thầy Huỳnh Công Minh; lời giải có phần AI soạn, chờ Thầy duyệt
+
+\section{Luyện tập: Không gian tọa độ mức khá}
+
+\begin{ex}
+\dangbt{Ứng dụng thực tế}
+% ID: T12-B8B-HM001-TN
+% Mức: TH
+Tính công sinh bởi lực $\overrightarrow{F}=(20;30;-10)$ (đơn vị: N) của một drone giao hàng khi thực hiện độ dịch chuyển $\vec{d}=(150;200;100)$ (đơn vị: m).
+\choice
+{$3200\ \mathrm{J}$}
+{\True $8000\ \mathrm{J}$}
+{$10000\ \mathrm{J}$}
+{$5800\ \mathrm{J}$}
+\loigiai{
+$A=\overrightarrow{F}\cdot\vec{d}=20\cdot150+30\cdot200-10\cdot100=8000\ \mathrm{J}$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tọa độ của điểm, tọa độ của vectơ}
+% ID: T12-B8B-HM002-TN · THPT Hùng Vương Bình Phước 2019
+% Mức: TH
+Trong không gian với hệ trục $Oxyz$ cho ba điểm $A(-1;2;-3), B(1;0;2), C(x;y;-2)$ thẳng hàng. Khi đó $x+y$ bằng
+\choice
+{\True $x+y=1$}
+{$x+y=17$}
+{$x+y=-\dfrac{11}{5}$}
+{$x+y=\dfrac{11}{5}$}
+\loigiai{
+Có $\overrightarrow{AB}=(2;-2;5), \overrightarrow{AC}=(x+1;y-2;1)$.\\
+$A, B, C$ thẳng hàng $\Leftrightarrow \overrightarrow{AB}, \overrightarrow{AC}$ cùng phương $\Leftrightarrow \dfrac{x+1}{2}=\dfrac{y-2}{-2}=\dfrac{1}{5}$ $\Leftrightarrow \left\{\begin{aligned}&x=-\dfrac{3}{5}\\&y=\dfrac{8}{5}\end{aligned}\right.$ $\Rightarrow x+y=1$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tích vô hướng, góc, độ dài}
+% ID: T12-B8B-HM003-TN · Chuyen ĐHSP Hà Nội -2019
+% Mức: TH
+Trong không gian với hệ tọa độ $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ có $A(0;0;0)$, $B(a;0;0)$; $D(0;2a;0)$, $A'(0;0;2a)$ với $a\ne 0$. Độ dài đoạn thẳng $AC'$ là
+\choice
+{$|a|$}
+{$2|a|$}
+{\True $3|a|$}
+{$\dfrac{3}{2}|a|$}
+\loigiai{
+Ta có $\overrightarrow{AB}=(a;0;0)$; $\overrightarrow{AD}=(0;2a;0)$; $\overrightarrow{AA'}=(0;0;2a)$.\\
+Theo quy tắc hình hộp ta có $\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}=\overrightarrow{AC'}$ $\Leftrightarrow \overrightarrow{AC'}=(a;2a;2a)$.\\
+Suy ra $AC'=\left|\overrightarrow{AC'}\right| =\sqrt{a^2+(2a)^2+(2a)^2}=3|a|$.\\
+Vậy độ dài đoạn thẳng $AC'=3|a|$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tọa độ của điểm, tọa độ của vectơ}
+% ID: T12-B8B-HM004-TN · Chuyên Lê Quý Dôn - Dà Nẵng - 2018
+% Mức: TH
+Trong không gian với hệ trục tọa độ $Oxyz$, cho $\vec{a}=(2;3;1)$, $\vec{b}=(-1;5;2)$, $\vec{c}=(4;-1;3)$ và $\vec{x}=(-3;22;5)$. Đẳng thức nào đúng trong các đẳng thức sau?
+\choice
+{$\vec{x}=2\vec{a}-3\vec{b}-\vec{c}$}
+{$\vec{x}=-2\vec{a}+3\vec{b}+\vec{c}$}
+{\True $\vec{x}=2\vec{a}+3\vec{b}-\vec{c}$}
+{$\vec{x}=2\vec{a}-3\vec{b}+\vec{c}$}
+\loigiai{
+Đặt: $\vec{x}=m\cdot \vec{a}+n\cdot \vec{b}+p\cdot \vec{c}$, $m,n,p\in \mathbb{R}$.\\
+$\Rightarrow (-3;22;5)=m\cdot (2;3;1)+n\cdot (-1;5;2)+p\cdot (4;-1;3)$ $\Rightarrow \left\{\begin{aligned}&2m-n+4p=-3\\&3m+5n-p=22\\&m+2n+3p=5\end{aligned}\right.$ $(I)$.\\
+Giải hệ phương trình $(I)$ ta được: $\left\{\begin{aligned}&m=2\\&n=3\\&p=-1\end{aligned}\right.$.\\
+Vậy $\vec{x}=2\vec{a}+3\vec{b}-\vec{c}$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tích vô hướng, góc, độ dài}
+% ID: T12-B8B-HM005-TN · THPT Chu Văn An -Thái Nguyên - 2018
+% Mức: VD
+Trong không gian với hệ tọa độ $Oxyz$, cho hình vuông $ABCD, B(3;0;8), D(-5;-4;0)$. Biết đỉnh $A$ thuộc mặt phẳng $(Oxy)$ và có tọa độ là những số nguyên, khi đó $\left|\overrightarrow{CA}+\overrightarrow{CB}\right|$ bằng:
+\choice
+{$10\sqrt{5}$}
+{\True $6\sqrt{10}$}
+{$10\sqrt{6}$}
+{$5\sqrt{10}$}
+\loigiai{
+$\overrightarrow{BD}=(-8;-4;-8)$ nên $BD=12$, cạnh hình vuông $AB=\dfrac{12}{\sqrt2}=6\sqrt2$.\\ Gọi $M$ là trung điểm của $AB$. Tam giác $MBC$ vuông tại $B$ nên $MC=\sqrt{(6\sqrt2)^2+(3\sqrt2)^2}=3\sqrt{10}$.\\ $\left|\overrightarrow{CA}+\overrightarrow{CB}\right|=2CM=6\sqrt{10}$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tọa độ của điểm, tọa độ của vectơ}
+% ID: T12-B8B-HM006-TN · THPT Nguyễn Khuyến 2019
+% Mức: TH
+Trong không gian với hệ trục tọa độ $Oxyz$, cho ba điểm $A(1;2;-1),B(2;-1;3)$ và $C(-3;5;1)$. Tìm tọa độ điểm $D$ sao cho tứ giác $ABCD$ là hình bình hành.
+\choice
+{$D(-2;8;-3)$}
+{$D(-4;8;-5)$}
+{$D(-2;2;5)$}
+{\True $D(-4;8;-3)$}
+\loigiai{
+Gọi $D(x_D;y_D;z_D)$ cần tìm\\
+Tứ giác $ABCD$ là hình bình hành $\Leftrightarrow \overrightarrow{AB}=\overrightarrow{DC}$\\
+$\Leftrightarrow \left\{\begin{aligned}&x_B-x_A=x_C-x_D\\&y_B-y_A=y_C-y_D\\&z_B-z_A=z_C-z_D\end{aligned}\right.$ $\Leftrightarrow \left\{\begin{aligned}&2-1=-3-x_D\\&-1-2=5-y_D\\&3-(-1)=1-z_D\end{aligned}\right.$ $\Leftrightarrow \left\{\begin{aligned}&x_D=-4\\&y_D=8\\&z_D=-3\end{aligned}\right.$.\\
+Suy ra: $D(-4;8;-3)$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tọa độ của điểm, tọa độ của vectơ}
+% ID: T12-B8B-HM007-TN · KTNL Gia Bình 2019
+% Mức: TH
+Trong không gian với hệ tọa độ $Oxyz$, cho tam giác $ABC$ với $A(1;2;-3)$, $B(2;5;7)$, $C(-3;1;4)$. Điểm $D$ để tứ giác $ABCD$ là hình bình hành là
+\choice
+{$D(6;6;0)$}
+{$D\left(0;\dfrac{8}{3};\dfrac{8}{3}\right)$}
+{$D(0;8;8)$}
+{\True $D(-4;-2;-6)$}
+\loigiai{
+Tứ giác $ABCD$ là hình bình hành $\Leftrightarrow \overrightarrow{AB}=\overrightarrow{DC}$ $\Leftrightarrow \left\{\begin{aligned}&1=-3-x_D\\&3=1-y_D\\&10=4-z_D\end{aligned}\right.$ $\Leftrightarrow \left\{\begin{aligned}&x_D=-4\\&y_D=-2\\&z_D=-6\end{aligned}\right.$\\
+Vậy $D(-4;-2;-6)$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tọa độ của điểm, tọa độ của vectơ}
+% ID: T12-B8B-HM008-TN · THPT Lương Thế Vinh Hà Nội 2019
+% Mức: TH
+Cho tam giác $ABC$ có $A(1;-2;0)$, $B(2;1;-2)$, $C(0;3;4)$. Tìm tọa độ điểm $D$ để tứ giác $ABCD$ là hình bình hành.
+\choice
+{$(1;0;-6)$}
+{$(1;6;2)$}
+{\True $(-1;0;6)$}
+{$(1;6;-2)$}
+\loigiai{
+Ta có: $ABCD$ là hình bình hành $\Leftrightarrow \overrightarrow{OA}+\overrightarrow{OC}=\overrightarrow{OB}+\overrightarrow{OD}$ $\Leftrightarrow \overrightarrow{OD}=\overrightarrow{OA}+\overrightarrow{OC}-\overrightarrow{OB}$\\
+$\Rightarrow \left\{\begin{aligned}&x_D=x_A+x_C-x_B\\&y_D=y_A+y_C-y_B\\&z_D=z_A+z_C-z_B\end{aligned}\right.$ $\Leftrightarrow \left\{\begin{aligned}&x_D=1+0-2\\&y_D=-2+3-1\\&z_D=0+4+2\end{aligned}\right.$ $\Rightarrow D(-1;0;6)$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tọa độ của điểm, tọa độ của vectơ}
+% ID: T12-B8B-HM009-TN · THPT Minh Khai Hà Tĩnh 2019
+% Mức: TH
+Trong không gian với hệ trục tọa độ $Oxyz$, cho hai điểm $A(0;1;-2)$ và $B(3;-1;1)$. Tìm tọa độ điểm $M$ sao cho $\overrightarrow{AM}=3\overrightarrow{AB}$.
+\choice
+{\True $M(9;-5;7)$}
+{$M(9;5;7)$}
+{$M(-9;5;-7)$}
+{$M(9;-5;-5)$}
+\loigiai{
+Gọi $M(x;y;z)$. Ta có: $\overrightarrow{AM}=(x;y-1;z+2);\overrightarrow{AB}=(3;-2;3)$.\\
+$\overrightarrow{AM}=3\overrightarrow{AB}$ $\Leftrightarrow \left\{\begin{aligned}&x=9\\&y-1=-6\\&z+2=9\end{aligned}\right.$ $\Leftrightarrow \left\{\begin{aligned}&x=9\\&y=-5\\&z=7\end{aligned}\right.$. Vậy $M(9;-5;7)$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tọa độ của điểm, tọa độ của vectơ}
+% ID: T12-B8B-HM010-TN · Chuyên Phan Bội Châu 2019
+% Mức: NB
+Trong không gian với hệ trục tọa độ $Oxyz$, cho điểm $A(1;2;-1),\overrightarrow{AB}=(1;3;1)$ thì tọa độ của điểm $B$ là:
+\choice
+{\True $B(2;5;0)$}
+{$B(0;-1;-2)$}
+{$B(0;1;2)$}
+{$B(-2;-5;0)$}
+\loigiai{
+Gọi $B(x;y;z)$\\
+Có $A(1;2;-1) \overrightarrow{AB}=(1;3;1) =(x-1;y-2;z+1)$ $\Rightarrow \left\{\begin{aligned}&x=2\\&y=5\\&z=0\end{aligned}\right.$ $\Rightarrow B(2;5;0)$
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tọa độ của điểm, tọa độ của vectơ}
+% ID: T12-B8B-HM011-TN · Đề Thi Công Bằng Khtn 2019
+% Mức: TH
+Trong không gian $Oxyz$, cho hình bình hành $ABCD$. Biết $A=(1;0;1)$, $B=(2;1;2)$ và $D=(1;-1;1)$. Tọa độ điểm $C$ là
+\choice
+{\True $(2;0;2)$}
+{$(2;2;2)$}
+{$(2;-2;2)$}
+{$(0;-2;0)$}
+\loigiai{
+Gọi tọa độ điểm $C$ là $(x;y;z)$\\
+Vì $ABCD$ là hình bình hành nên $\overrightarrow{DC}=\overrightarrow{AB}$\\
+Ta có $\overrightarrow{DC}=(x-1;y+1;z-1 )$ và $\overrightarrow{AB}=(1;1;1)$\\
+Suy ra $\left\{\begin{aligned}&x-1=1\\&y+1=1\\&z-1=1\end{aligned}\right.$ $\Rightarrow \left\{\begin{aligned}&x=2\\&y=0\\&z=2\end{aligned}\right.$\\
+Vậy tọa độ điểm $C$ là $(2;0;2)$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tọa độ của điểm, tọa độ của vectơ}
+% ID: T12-B8B-HM012-TN
+% Mức: VD
+Trong không gian với hệ tọa độ $Oxyz$, cho hai điểm $A(-2;3;1)$ và $B(5;6;2)$. Đường thẳng $AB$ cắt mặt phẳng $(Oxz)$ tại điểm $M$. Tính tỉ số $\dfrac{AM}{BM}$.
+\choice
+{\True $\dfrac{AM}{BM}=\dfrac{1}{2}$}
+{$\dfrac{AM}{BM}=2$}
+{$\dfrac{AM}{BM}=\dfrac{1}{3}$}
+{$\dfrac{AM}{BM}=3$}
+\loigiai{
+$M\in (Oxz)$ $\Rightarrow M(x;0;z)$; $\overrightarrow{AB}=(7;3;1)$ $\Rightarrow AB=\sqrt{59}$; $\overrightarrow{AM}=(x+2;-3;z-1)$ . $A,B,M$ thẳng hàng $\Rightarrow \overrightarrow{AM}=k\cdot \overrightarrow{AB} (k\in \mathbb{R})$ $\Leftrightarrow \left\{\begin{aligned}&x+2=7k\\&-3=3k\\&z-1=k\end{aligned}\right.$ $\Leftrightarrow \left\{\begin{aligned}&x=-9\\&-1=k\\&z=0\end{aligned}\right.$ $\Rightarrow M(-9;0;0)$.\\
+$\overrightarrow{BM}=(-14;-6;-2);\overrightarrow{AM}=(-7;-3;-1)$ $\Rightarrow BM=2AM$..
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tọa độ của điểm, tọa độ của vectơ}
+% ID: T12-B8B-HM013-TN · Bình Giang-Hải Dương 2019
+% Mức: VD
+Trong không gian với hệ tọa độ $Oxyz$, cho ba điểm $A(-2;3;1)$, $B(2;1;0)$, $C(-3;-1;1)$. Tìm tất cả các điểm $D$ sao cho $ABCD$ là hình thang có đáy $AD$ và diện tích tứ giác $ABCD$ bằng 3 lần diện tích tam giác $ABC$.
+\choice
+{\True $D(-12;-1;3)$}
+{$\left[\begin{aligned}&D(-8;-7;1)\\&D(12;1;-3)\end{aligned}\right.$}
+{$D(8;7;-1)$}
+{$\left[\begin{aligned}&D(8;7;- 1)\\&D(-12;- 1;3)\end{aligned}\right.$}
+\loigiai{
+Ta có: $S_{ABCD}=\dfrac{1}{2}(AD+BC)\cdot d(A,BC)$ $\Leftrightarrow S_{ABCD}=\dfrac{1}{2}(AD+BC)\cdot \dfrac{2S_{\Delta ABC}}{BC}$.\\
+$\Leftrightarrow 3S_{\Delta ABC}=\dfrac{(AD+BC)\cdot S_{\Delta ABC}}{BC}$ $\Leftrightarrow 3BC=AD+BC$ $\Leftrightarrow AD=2BC$.\\
+Mà $ABCD$ là hình thang có đáy $AD$ nên $\overrightarrow{AD}=2\overrightarrow{BC}$ $(1)$.\\
+$\overrightarrow{BC}=(-5;-2;1)$, $\overrightarrow{AD}=(x_D+2;y_D-3;z_D-1)$.\\
+$(1)$ $\Leftrightarrow \left\{\begin{aligned}&x_D+2=-10\\&y_D-3=-4\\&z_D-1=2\end{aligned}\right.$ $\Leftrightarrow \left\{\begin{aligned}&x_D=-12\\&y_D=-1\\&z_D=3\end{aligned}\right.$.\\
+Vậy $D(-12;-1;3)$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tọa độ của điểm, tọa độ của vectơ}
+% ID: T12-B8B-HM014-TN · SGD Thanh Hóa - 2018
+% Mức: TH
+Trong hệ trục tọa độ $Oxyz$, cho hai điểm là $A(1;3;-1)$, $B(3;-1;5)$. Tìm tọa độ của điểm $M$ thỏa mãn hệ thức $\overrightarrow{MA}=3\overrightarrow{MB}$.
+\choice
+{$M\left(\dfrac{5}{3};\dfrac{13}{3};1\right)$}
+{$M\left(\dfrac{7}{3};\dfrac{1}{3};3\right)$}
+{$M\left(\dfrac{7}{3};-\dfrac{1}{3};3\right)$}
+{\True $M(4;-3;8)$}
+\loigiai{
+Ta có $\overrightarrow{MA}=3\overrightarrow{MB}$ $\Rightarrow \left\{\begin{aligned}&x_M=\dfrac{x_A-3x_B}{1-3}=4\\&y_M=\dfrac{y_A-3y_B}{1-3}=-3\\&z_M=\dfrac{z_A-3z_B}{1-3}=8\end{aligned}\right.$ $\Rightarrow M(4;-3;8)$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tọa độ của điểm, tọa độ của vectơ}
+% ID: T12-B8B-HM015-TN · SGD - Đà Nẵng - 2018
+% Mức: TH
+Trong không gian với hệ tọa độ $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$, biết rằng $A(-3;0;0)$, $B(0;2;0)$, $D(0;0;1)$, $A'(1;2;3)$. Tìm tọa độ điểm $C'$.
+\choice
+{$C'(10;4;4)$}
+{$C'(-13;4;4)$}
+{$C'(13;4;4)$}
+{\True $C'(7;4;4)$}
+\loigiai{
+Gọi $C'(x;y;z)$. Ta có $\overrightarrow{AB}=(3;2;0)$; $\overrightarrow{AD}=(3;0;1)$; $\overrightarrow{AA'}=(4;2;3)$.\\
+Mà $\overrightarrow{AC'}=\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}$ $\Rightarrow \overrightarrow{AC'}=(10;4;4)$ $\Rightarrow \left\{\begin{aligned}&x=10-3\\&y=4\\&z=4\end{aligned}\right.$ $\Rightarrow C'(7;4;4)$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tích vô hướng, góc, độ dài}
+% ID: T12-B8B-HM016-TN
+% Mức: VDC
+Trong không gian tọa độ $Oxyz$, cho $A(2;0;0)$, $B(0;2;0)$, $C(0;0;2)$. Có tất cả bao nhiêu điểm $M$ trong không gian thỏa mãn $M$ không trùng với các điểm $A, B, C$ và $\widehat{AMB}=\widehat{BMC}=\widehat{CMA}=90^\circ$
+\choice
+{$0$}
+{$1$}
+{\True $2$}
+{$3$}
+\loigiai{
+Gọi $M(x;y;z)$. Ta có: $\widehat{AMB}=\widehat{BMC}=\widehat{CMA}=90^\circ$ $\Leftrightarrow \left\{\begin{aligned}&\overrightarrow{AM}\cdot \overrightarrow{BM}=0\\&\overrightarrow{BM}\cdot \overrightarrow{CM}=0\\&\overrightarrow{CM}\cdot \overrightarrow{AM}=0\end{aligned}\right.$\\
+$\Leftrightarrow \left\{\begin{aligned}&x(x-2)+y(y-2)+z^2=0\\&x^2+y(y-2)+z(z-2)=0\\&x(x-2)+y^2+z(z-2)=0\end{aligned}\right.$ $\Leftrightarrow \left\{\begin{aligned}&x^2+y^2+z^2-2x-2y=0\\&x^2+y^2+z^2-2y-2z=0\\&x^2+y^2+z^2-2x-2z=0\end{aligned}\right.$ $\Leftrightarrow \left\{\begin{aligned}&x^2+y^2+z^2-2x-2y=0\\&x=z\\&y=z\end{aligned}\right.$\\
+$\Leftrightarrow \left\{\begin{aligned}&3x^2-4x=0\\&x=y=z\end{aligned}\right.$ $\Leftrightarrow \left[\begin{aligned}&M(0;0;0)\\&M\left(\dfrac{4}{3};\dfrac{4}{3};\dfrac{4}{3}\right)\end{aligned}\right.$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tích vô hướng, góc, độ dài}
+% ID: T12-B8B-HM017-TN · Chuyên Lương Văn Chánh - Phú Yên - 2018
+% Mức: TH
+Trong không gian $Oxyz$, cho hai vectơ $\vec{u}$ và $\vec{v}$ tạo với nhau một góc $120^\circ$ và $|\vec{u}|=2$, $|\vec{v}|=5$. Tính $|\vec{u}+\vec{v}|$
+\choice
+{\True $\sqrt{19}$}
+{$-5$}
+{$7$}
+{$\sqrt{39}$}
+\loigiai{
+Ta có: $(|\vec{u}+\vec{v}|)^2 =(\vec{u}+\vec{v})^2 =\vec{u}^2+2\vec{u}\vec{v}+\vec{v}^2 =|\vec{u}|^2+2|\vec{u}|\cdot |\vec{v}|\cos (\vec{u};\vec{v})+|\vec{v}|^2$\\
+$=2^2+2\cdot 2\cdot 5\cdot \left(-\dfrac{1}{2}\right)+5^2=19$.\\
+Suy ra $|\vec{u}+\vec{v}|=\sqrt{19}$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tích có hướng, diện tích, thể tích}
+% ID: T12-B8B-HM018-TN · THPT Hoàng Hoa Thám - Hưng Yên - 2018
+% Mức: VD
+Trong không gian với hệ tọa độ $Oxyz$, cho $A(0;-2;2-a)$; $B(a+3;-1;1)$; $C(-4;-3;0)$; $D(-1;-2;a-1)$. Tập hợp các giá trị của $a$ để bốn điểm $A$, $B$, $C$, $D$ đồng phẳng là tập con của tập nào sau?
+\choice
+{$(-7;-2)$}
+{$(3;6)$}
+{$(5;8)$}
+{\True $(-2;2)$}
+\loigiai{
+Ta có $\overrightarrow{AB}(a+3;1;a-1)$, $\overrightarrow{AC}(-4;-1;a-2)$, $\overrightarrow{AD}(-1;0;2a-3)$.\\
+$\left[\overrightarrow{AB},\overrightarrow{AC}\right]=(2a-3;-a^2-5a+10;-a+1)$.\\
+Để bốn điểm $A$, $B$, $C$, $D$ đồng phẳng:\\
+$\left[\overrightarrow{AB},\overrightarrow{AC}\right]\cdot \overrightarrow{AD}=0$ $\Leftrightarrow -2a+3+(2a-3)\cdot (-a+1)=0$ $\Leftrightarrow \left[\begin{aligned}&a=0\\&a=\dfrac{3}{2}\end{aligned}\right.$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tích có hướng, diện tích, thể tích}
+% ID: T12-B8B-HM019-TN · Việt Đức Hà Nội 2019
+% Mức: VD
+Trong hệ trục tọa độ $Oxyz$, cho tứ diện $ABCD$ biết $A(3;-2;m)$, $B(2;0;0)$, $C(0;4;0)$, $D(0;0;3)$. Tìm giá trị dương của tham số $m$ để thể tích tứ diện bằng 8.
+\choice
+{$m=8$}
+{$m=4$}
+{$m=12$}
+{\True $m=6$}
+\loigiai{
+Ta có: $\overrightarrow{DA}=(3;-2;m-3), \overrightarrow{DB}=(2;0;-3), \overrightarrow{DC}=(0;4;-3)$.\\
+Thể tích tứ diện: $V=\dfrac{1}{6}\left|\left[\overrightarrow{DB}, \overrightarrow{DC}\right]\cdot \overrightarrow{DA}\right|$ $\Leftrightarrow 8=\dfrac{1}{6}|24+8(m-3)|$ $\Leftrightarrow \left[\begin{aligned}&m=-6\\&m=6\end{aligned}\right.$.\\
+Vì $m$ dương nên $m=6$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Tích có hướng, diện tích, thể tích}
+% ID: T12-B8B-HM020-TN · Toán Học Tuổi Trẻ 2019
+% Mức: VD
+Trong không gian với hệ tọa độ $Oxyz$, cho điểm $A(1;-2;0)$, $B(1;0;-1)$, $C(0;-1;2)$, $D(-2;m;n)$. Trong các hệ thức liên hệ giữa $m$ và $n$ dưới đây, hệ thức nào để bốn điểm $A$, $B$, $C$, $D$ đồng phẳng?
+\choice
+{$2m+n=13$}
+{$2m-n=13$}
+{\True $m+2n=13$}
+{$2m-3n=10$}
+\loigiai{
+Ta tính\\
+$\overrightarrow{AB}=(0;2;-1)$; $\overrightarrow{AC}=(-1;1;2)$; $\overrightarrow{AD}=(-3;m+2;n)$; $\left[\overrightarrow{AB},\overrightarrow{AC}\right]=(5;1;2)$\\
+Bốn điểm $A$, $B$, $C$, $D$ đồng phẳng $\Leftrightarrow \left[\overrightarrow{AB},\overrightarrow{AC}\right]\cdot \overrightarrow{AD}=0$ $\Leftrightarrow m+2n=13$
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Ứng dụng thực tế}
+% ID: T12-B8B-HM021-TN
+% Mức: TH
+Để theo dõi hành trình của một máy bay, người ta lập hệ tọa độ $Oxyz$ có gốc $O$ trùng với vị trí của trung tâm kiểm soát không lưu, mặt phẳng $(Oxy)$ trùng với mặt đất (coi là phẳng), trục $Ox$ hướng về phía tây, trục $Oy$ hướng về phía nam, trục $Oz$ hướng thẳng đứng lên trời, đơn vị đo là kilômét. Máy bay bay về phía nam ở độ cao không đổi với tốc độ $890\ \mathrm{km/h}$ trong nửa giờ. Vectơ biểu diễn độ dịch chuyển của máy bay trong nửa giờ đó có tọa độ là
+\choice
+{$(0;435;0)$}
+{$(445;0;0)$}
+{\True $(0;445;0)$}
+{$(435;0;0)$}
+\loigiai{
+Quãng đường máy bay bay được trong nửa giờ là $890\cdot\dfrac12=445\ \mathrm{km}$.\\ Máy bay bay về phía nam, cùng hướng với trục $Oy$ nên độ dịch chuyển có tọa độ $(0;445;0)$.
+}
+\end{ex}
+
+\begin{ex}
+\dangbt{Ứng dụng thực tế}
+% ID: T12-B8B-HM022-TN
+% Mức: TH
+Một phòng học dạng hình hộp chữ nhật có chiều dài $8\ \mathrm{m}$, chiều rộng $6\ \mathrm{m}$ và chiều cao $3\ \mathrm{m}$. Một chiếc đèn được treo tại chính giữa trần nhà. Xét hệ trục tọa độ $Oxyz$ có gốc $O$ trùng với một góc phòng, mặt phẳng $(Oxy)$ trùng với mặt sàn, trục $Ox$ dọc theo chiều dài, trục $Oy$ dọc theo chiều rộng, đơn vị trên mỗi trục là mét. Tọa độ điểm treo đèn là
+\choice
+{$(4;4;4)$}
+{$(4;3;4)$}
+{\True $(4;3;3)$}
+{$(4;5;4)$}
+\loigiai{
+Trần nhà là hình chữ nhật nằm trong mặt phẳng $z=3$, có hai đỉnh đối diện $O'(0;0;3)$ và $B'(8;6;3)$.\\ Đèn treo tại trung điểm $I$ của $O'B'$ nên $I(4;3;3)$.
+}
+\end{ex}

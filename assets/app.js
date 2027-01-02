@@ -433,6 +433,7 @@
     }
   }
   const NEWS = [
+    ["308", "02/01/2027", ["Toán 12: thêm 144 câu trắc nghiệm có lời giải ở nút Bài tập: Bài 8 (không gian tọa độ, 65 câu), Bài 12 (tích phân hàm ẩn, 9 câu), Bài 14 (mặt phẳng, 25 câu), Bài 15 (đường thẳng, 14 câu), Bài 16 (góc và khoảng cách, 11 câu), Bài 17 (mặt cầu, 20 câu)"]],
     ["307", "02/01/2027", ["Toán 12, Đề ôn thi, Ôn thi THPT QG: thêm 27 đề thi tốt nghiệp THPT từ năm 2017 đến năm 2023 (mã đề 102, 103, 104), mỗi đề 50 câu có hướng dẫn giải", "Vật lí 11: Bài 4 (dao động điều hòa) thêm 53 câu, Bài 25 (năng lượng điện và công suất điện) thêm 39 câu trắc nghiệm có lời giải, mở ở nút Bài tập"]],
     ["306", "02/01/2027", ["Toán 12, Đề ôn thi, Ôn thi THPT QG: thêm 9 đề thi tốt nghiệp THPT chính thức từ năm 2017 đến năm 2023 (mã đề 101), mỗi đề 50 câu có hướng dẫn giải", "Toán 9, Ôn thi vào lớp 10: thêm 5 đề tham khảo TP. Thủ Đức, mỗi đề 8 bài có lời giải và hình vẽ"]],
     ["305", "02/01/2027", ["Vật lí 12: Bài 7, Bài 20, Bài 25 (bài tập cuối các chương I, III, IV) có thêm mục Luyện tập mở rộng, tổng 60 câu có lời giải", "Toán 11, Chương VI: Bài 18 đến Bài 21 về luỹ thừa, lôgarit, hàm số mũ và phương trình mũ có thêm mục Luyện tập mở rộng, tổng 80 câu có lời giải"]],
