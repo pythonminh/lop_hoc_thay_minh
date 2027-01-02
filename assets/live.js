@@ -101,6 +101,7 @@
       <p class="lvCnt" role="status"></p>
       <p class="lvH">Học sinh được phép <small class="muted">(đổi được trong lúc chiếu)</small></p><div class="lvT">${FLAGS.slice(0, 3).map(([k, t]) => `<label class="chk"><input type="checkbox" name="${k}" ${k === "k" ? "checked" : ""}> ${t}</label>`).join("")}</div>
       <div class="lvT"><label class="chk"><input type="radio" name="g" value="" checked> 🎯 Bám câu đang chiếu</label><label class="chk"><input type="radio" name="g" value="1"> 🗺 Tự làm trong cả đề</label></div>
+      ${API() && A.liveAuth() ? '<label class="chk"><input type="checkbox" name="ann" checked> 🔔 Báo trên app, học sinh bấm là vào phòng (khỏi quét mã)</label>' : ""}
       ${old && old.f === f.id && old.code && Date.now() - old.at < 8 * 3600e3 ? `<button type="button" class="btn" id="lvBack">↩ Vào lại phòng ${esc(old.code)} đang mở</button>` : ""}
       <div class="row end"><button value="cancel" class="btn">Hủy</button><button type="button" class="btn primary" id="lvGo">Bắt đầu chiếu</button></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
@@ -121,7 +122,7 @@
       if (!qs.length) return A.toast("Chưa có câu nào để chiếu."); if (qs.length > 300) return A.toast("Mỗi lần chiếu tối đa 300 câu.");
       const st = { f: f.id, q: qs.map(q => q.no), t: A.defTitle(f), c: 0, k: fd.get("k") ? 1 : 0, a: fd.get("a") ? 1 : 0, s: fd.get("s") ? 1 : 0, l: 0, g: fd.get("g") ? 1 : 0 }, b = $("#lvGo", d); b.disabled = true; b.textContent = "Đang mở phòng…";
       let room = null; if (API()) try { const r = await fetch(API() + "/new", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(st), signal: AbortSignal.timeout(7000) }); if (r.ok) room = await r.json(); } catch (e) { console.warn(e); }
-      if (room) { room = { ...room, f: f.id, q: st.q, at: Date.now() }; A.store.set(SAVE, room); }
+      if (room) { room = { ...room, f: f.id, q: st.q, at: Date.now(), ann: fd.get("ann") ? 1 : 0 }; A.store.set(SAVE, room); }
       d.close(); host(f, qs, room, st);
     };
   }
@@ -135,7 +136,7 @@
         <button type="button" class="btn lvSet2" data-a="set" aria-expanded="false" title="Học sinh được xem gì, bám câu hay tự làm, tổng kết">⚙ <u>Học sinh</u> <small class="lvNow"></small></button>
         <div class="lvPop" hidden>${room ? '<p>Học sinh làm câu nào</p><span class="lvG" role="group" aria-label="Học sinh làm câu nào"><button type="button" class="chip" data-g="0" title="Đưa cả lớp về câu đang chiếu và chuyển câu theo thầy">🎯 Bám câu chiếu</button><button type="button" class="chip" data-g="1" title="Mỗi em tự chọn câu trong đề, không bị kéo theo">🗺 Tự làm trong đề</button></span>' : ""}
           <p>Học sinh được phép</p><span class="lvG">${FLAGS.filter(([k]) => room || k !== "l").map(([k, t]) => `<button type="button" class="chip" data-f="${k}">${t}</button>`).join("")}</span>
-          ${room ? '<button type="button" class="btn" data-a="sum">🏁 Tổng kết</button>' : ""}</div></footer>`;
+          ${room ? `${A.liveAuth() ? '<button type="button" class="chip" data-a="ann" title="Hiện thanh « Đang chiếu » trên app của học sinh">🔔 Báo trên app</button>' : ""}<button type="button" class="btn" data-a="sum">🏁 Tổng kết</button>` : ""}</div></footer>`;
     document.body.append(o); document.body.classList.add("lvLive"); try { o.requestFullscreen?.().catch(() => {}); } catch {}
     const url = () => room ? home() + room.code : home() + `x-${f.id}-${st.c}-${(st.k ? 1 : 0) + (st.a ? 2 : 0) + (st.s ? 4 : 0)}-${qs.map(q => q.no.toString(36)).join(".")}`;
     const set = p => { Object.assign(st, p); if (room) net.send({ t: "set", p }) || A.toast("Đang mất mạng: sẽ gửi khi nối lại."); paint(); };
@@ -162,6 +163,15 @@
       if (seeWho) h += `<div class="lvWho">${[...P.values()].sort((a, b) => A.coll.compare(a.n, b.n)).map(p => { const n = qs.filter(z => p.a[z.no] !== undefined).length; return `<div class="${p.at === undefined ? "out" : ""}"><b>${esc(p.n)}</b><span>${p.at === undefined ? "đã rời" : p.at < 0 ? "…" : p.at === st.c ? "🎯 câu chiếu" : "câu " + (p.at + 1)}</span><em>${n}/${qs.length}</em></div>`; }).join("") || '<p class="muted sm">Chưa có em nào.</p>'}</div>`;
       $(".lvStat", o).innerHTML = h;
     };
+    const announce = async (on, say) => { // báo lên app của học sinh; thôi chiếu, kết thúc hoặc đóng màn chiếu thì máy chủ tự gỡ
+      const b = $('[data-a="ann"]', o), w = A.liveAuth(); if (!room || !w) return;
+      try {
+        const q = await fetch(API() + "/live/announce", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: room.code, key: room.key, on, g: [f.subject, f.grade].filter(Boolean).join(" · "), ...w }), signal: AbortSignal.timeout(9000) }), d = await q.json().catch(() => ({}));
+        if (!q.ok) throw Error(d.error || "máy chủ chưa nhận"); room.ann = on ? 1 : 0; A.store.set(SAVE, room); if (say) A.toast(on ? "🔔 Đã báo trên app. Học sinh bấm « Vào phòng » là vào." : "Đã gỡ thông báo trên app.");
+      } catch (e) { A.toast("Chưa báo được trên app: " + e.message); }
+      b?.classList.toggle("on", !!room.ann); b?.setAttribute("aria-pressed", !!room.ann);
+    };
+    let told = false;
     const summary = () => {
       const auto = qs.filter(q => mark(q, SKIP, f).m), R = [...P.values()].map(p => ({ ...total(qs, p.a, f), who: p.n, a: p.a })).sort((a, b) => b.p - a.p || b.n - a.n || A.coll.compare(a.who, b.who));
       const w = document.createElement("dialog"); w.className = "examDlg lvSum";
@@ -187,7 +197,7 @@
       const b = e.target.closest("[data-a],[data-f],[data-g]"); if (!b) return; const a = b.dataset.a;
       if (b.dataset.g) { set({ g: +b.dataset.g }); return A.toast(st.g ? "Học sinh được tự chọn câu trong đề." : "Đã đưa cả lớp về câu đang chiếu."); }
       if (b.dataset.f) return set({ [b.dataset.f]: st[b.dataset.f] ? 0 : 1 });
-      if (a === "next") step(1); if (a === "prev") step(-1); if (a === "x") close(); if (a === "sum") { pop(false); summary(); } if (a === "set") pop($(".lvPop", o).hidden);
+      if (a === "next") step(1); if (a === "prev") step(-1); if (a === "x") close(); if (a === "ann") announce(!room.ann, true); if (a === "sum") { pop(false); summary(); } if (a === "set") pop($(".lvPop", o).hidden);
       if (a === "read") { const i = st.c, q = qs[i]; A.readQ({ q, btn: b, no: partNo(qs, i), cl: q.cl && qs[i - 1]?.cl !== q.cl ? q.clSrc : "", next: i < qs.length - 1 ? () => { step(1); $('[data-a="read"]', o).click(); } : null }); }
       if (a === "ans") { seeAns = !seeAns; paint(); } if (a === "stat") { seeStat = !seeStat; paint(); } if (a === "who") { seeWho = !seeWho; if (seeWho) o.classList.remove("noS"); paint(); }
       if (a === "side") o.classList.toggle("noS"); if (a === "big") o.classList.toggle("bigQr");
@@ -201,7 +211,7 @@
       if (d.t === "p") { const p = P.get(d.s); if (p) p.at = d.i; }
       if (d.t === "a") { const p = P.get(d.s); if (p) p.a[d.q] = d.v; }
       paint();
-    }, (s, c) => { $(".lvOn", o).classList.toggle("off", s !== "on"); if (s === "end") A.toast(c === 4404 ? "Phòng này đã hết hạn. Hãy mở phòng mới." : "Không vào được phòng này."); });
+    }, (s, c) => { $(".lvOn", o).classList.toggle("off", s !== "on"); if (s === "on" && !told) { told = true; if (room.ann) announce(true, true); } if (s === "end") A.toast(c === 4404 ? "Phòng này đã hết hạn. Hãy mở phòng mới." : "Không vào được phòng này."); });
     paint();
   }
 
@@ -212,6 +222,7 @@
     const code = token.toUpperCase(); if (!x && !/^[A-Z0-9]{5}$/.test(code)) return fail("Mã phòng không đúng.");
     if (!x && !API()) return fail("Chưa có máy chủ chiếu trực tiếp.");
     const K = "lhm-live-" + (x ? A.fnv(x[1] + x[4]) : code), me = A.store.get(K) || { s: [...crypto.getRandomValues(new Uint8Array(20))].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32), n: "", a: {}, at: Date.now() }, save = () => A.store.set(K, me);
+    if (!x && !me.n && A.myName()) { me.n = A.myName().slice(0, 40); save(); } // đã đăng nhập: vào thẳng bằng tên tài khoản
     if (!x && !me.n) {
       let nm = A.myName(); try { nm ||= localStorage.getItem("lhm-duel-name") || ""; } catch {}
       V.innerHTML = `<section class="examIntro"><p class="eyebrow">Phòng ${esc(code)}</p><h1>📡 Vào lớp đang chiếu</h1><form class="lvIn"><label>Tên của em<input maxlength="40" required autocomplete="name" value="${esc(nm)}" placeholder="VD: Nguyễn Lan 12A1"></label><button class="btn primary big">Vào làm bài</button></form><p class="muted sm">Thầy thấy tên và câu trả lời của em trong buổi này. Dữ liệu trong phòng tự xóa sau 8 giờ.</p></section>`;

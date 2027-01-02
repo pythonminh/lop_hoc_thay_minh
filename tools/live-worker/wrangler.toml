@@ -10,5 +10,10 @@ class_name = "Room"
 tag = "v1"
 new_sqlite_classes = ["Room"]
 
+# hỏi máy chủ VIP xem ai là ADMIN, trưởng nhóm (để báo "đang chiếu" trên app)
+[[services]]
+binding = "VIP"
+service = "lop-hocthayminh-vip"
+
 [vars]
 ALLOWED_ORIGINS = "https://pythonminh.github.io"

@@ -16,6 +16,10 @@
 Chưa cài thì web vẫn chiếu được ở chế độ đơn giản: mã QR mở đúng đề, đúng câu với quyền xem lúc quét, nhưng điện thoại không tự chuyển câu và ADMIN không thấy bảng điểm.
 
 
+## Báo trên app (v311)
+- `POST /live/announce` {code, key, auth, device, on, g}: ADMIN hoặc trưởng nhóm (hỏi máy chủ VIP qua binding `VIP`, không lưu khóa) báo phòng lên app. `GET /live/now`: các phòng đang chiếu.
+- Phòng tự gỡ khỏi danh sách khi đóng màn chiếu, kết thúc hoặc quá 8 giờ. Cần binding dịch vụ `VIP` trong `wrangler.toml`. Triển khai máy chủ trước, đẩy web sau.
+
 ## Đấu trường đồng đội (bản mới)
 - Tạo phòng 1 vs 1 đến 5 vs 5, thời lượng 1–10 phút, QR và link, hai đội đủ người và sẵn sàng.
 - Cả hai đội dùng chung một ngân hàng câu được xáo thứ tự, mỗi câu tối đa một lần trong toàn trận mới. Các phòng cũ đang mở giữ quy tắc cũ để không mất tiến độ; đúng +1, đủ 3 câu sai (cộng dồn, không cần liên tiếp) khóa riêng 180 giây rồi đặt lại bộ đếm lỗi. Không dừng đồng hồ trận.

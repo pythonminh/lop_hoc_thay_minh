@@ -433,6 +433,7 @@
     }
   }
   const NEWS = [
+    ["311", "02/01/2027", ["Khi Thầy chiếu trực tiếp, app của học sinh hiện thanh « Đang chiếu »: bấm « Vào phòng » là vào ngay, khỏi quét mã QR. Học viên đã đăng nhập không phải gõ tên"]],
     ["310", "02/01/2027", ["Chiếu trực tiếp cho cả lớp: chọn được mức độ (nhận biết, thông hiểu, vận dụng, vận dụng cao) và số câu lấy ngẫu nhiên"]],
     ["309", "02/01/2027", ["Toán 10, 11, 12 có mục Tài liệu thêm, nằm ngay sau các chương, gom các bài luyện thêm của từng bài"]],
     ["308", "02/01/2027", ["Toán 12: thêm 144 câu trắc nghiệm có lời giải ở nút Bài tập: Bài 8 (không gian tọa độ, 65 câu), Bài 12 (tích phân hàm ẩn, 9 câu), Bài 14 (mặt phẳng, 25 câu), Bài 15 (đường thẳng, 14 câu), Bài 16 (góc và khoảng cách, 11 câu), Bài 17 (mặt cầu, 20 câu)"]],
@@ -4732,9 +4733,28 @@ QUY TẮC:
   const loadExport = () => window.LHMExport ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=5"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ xuất đề.")); document.head.append(s); });
   const loadSlide = () => window.LHMSlide ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/slide.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ làm slide.")); document.head.append(s); });
   /* chiếu trực tiếp (assets/live.js) */
-  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=8"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
-  const liveApi = () => ({ noOf, byShown, view, esc, toast, store, fnv, coll, loadDoc, defTitle, byId: id => S.byId.get(id), myName: () => student() ? vipState.name : "", TYPE_NAME, SEC_NAME, questionHTML, clusterBox, typeset, drawFigures, tlnOk, tlnPaint, dsScore, qrSvg, loadQr, loadExport, jobAdd, jobDel, readQ,
+  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=9"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
+  const liveAuth = () => { try { const d = { device: vipDevice() }, k = adminSession() ? localStorage.getItem("lhm-admin-vip-secret") : JSON.parse(localStorage.getItem("lhm-leader") || "null")?.key; return k ? { auth: k, ...d } : null; } catch { return null; } };
+  const liveApi = () => ({ liveAuth, noOf, byShown, view, esc, toast, store, fnv, coll, loadDoc, defTitle, byId: id => S.byId.get(id), myName: () => student() ? vipState.name : "", TYPE_NAME, SEC_NAME, questionHTML, clusterBox, typeset, drawFigures, tlnOk, tlnPaint, dsScore, qrSvg, loadQr, loadExport, jobAdd, jobDel, readQ,
     reveal: (c, q, f) => { S.forceKey = S.forceSol = true; try { showSolution(c, q, f); } finally { S.forceKey = S.forceSol = false; } } });
+  /* thanh « Đang chiếu » trên app: học sinh bấm là vào phòng, khỏi quét mã. Hỏi máy chủ khi mở app, khi quay lại app và đều đặn lúc app đang mở */
+  const LN = { at: 0, rooms: [], off: new Set(), busy: false };
+  function livePaint() {
+    const h = location.hash, hide = adminSession() || /^#\/(live|thi|doi|admin)/.test(h); let b = $("#liveNow");
+    const L = hide ? [] : LN.rooms.filter(r => !LN.off.has(r.code) && (!r.grp || r.grp === (vipState.group || leaderGroup()))).slice(0, 3);
+    if (!L.length) { b?.remove(); return; }
+    if (!b) { b = document.createElement("div"); b.id = "liveNow"; b.setAttribute("role", "status"); document.body.append(b); b.onclick = e => { const x = e.target.closest("[data-off]"); if (x) { LN.off.add(x.dataset.off); livePaint(); } }; }
+    const html = L.map(r => `<div class="lnRow"><span><b><i></i>${esc(r.by || "Thầy")} đang chiếu${r.g ? " · " + esc(r.g) : ""}</b><small>${esc(r.t || "")}</small></span><a class="btn sm" href="#/live/${esc(r.code)}">Vào phòng</a><button type="button" data-off="${esc(r.code)}" aria-label="Ẩn thông báo này" title="Ẩn thông báo này">✕</button></div>`).join("");
+    if (b.dataset.h !== html) { b.dataset.h = html; b.innerHTML = html; }
+  }
+  async function liveAsk(now) {
+    const u = (window.LHM_LIVE_API || "").replace(/\/$/, ""); if (!u || document.hidden || LN.busy || adminSession() || /^#\/(live|thi|doi|admin)/.test(location.hash)) return livePaint();
+    if (Date.now() - LN.at < (now ? 3e3 : student() ? 15e3 : 45e3)) return; LN.at = Date.now(); LN.busy = true;
+    try { const r = await fetch(u + "/live/now", { cache: "no-store", signal: AbortSignal.timeout(8000) }); if (r.ok) { const d = await r.json(); LN.rooms = (Array.isArray(d.rooms) ? d.rooms : []).filter(x => /^[A-Z0-9]{5}$/.test(x?.code || "")); } } catch {}
+    LN.busy = false; livePaint();
+  }
+  setTimeout(() => liveAsk(true), 1200); setInterval(() => liveAsk(), 5e3);
+  document.addEventListener("visibilitychange", () => liveAsk(true)); addEventListener("online", () => liveAsk(true)); addEventListener("hashchange", () => { livePaint(); liveAsk(true); });
   async function pageLive(token) { setNav("de"); await loadLive(); await window.LHMLive.student(liveApi(), token.split("/")[0]); }
   const slideApi = () => ({ files: () => files().filter(vipFor), countQ, lessonName, loadDoc, rich, clusterBox, typeset, drawFigures, resolveImg, refUrl, loadH2I, loadExport, slugify, toast, parseTex: t => markClusters(LX.parseDoc(t)).filter(n => n.t === "q").map((n, i) => (n.q.no ??= i + 1, n.q)) });
   // "Trên máy": tải bài về học không cần mạng, thư mục đề cá nhân (assets/may.js)

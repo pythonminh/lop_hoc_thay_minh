@@ -1153,3 +1153,11 @@ details.lgT.khoa>summary::after{content:" 🔒";font-size:.85em}
 /* ví dụ đã có nhãn "Ví dụ 1." riêng: ẩn nhãn khung "Ví dụ mẫu" cho khỏi lặp chữ */
 .ltB:is(.b-vidumau,.b-vd):has(.ltVh)>.box-h{display:none}
 .ltB:is(.b-vidumau,.b-vd):has(.ltVh)>.box-h:has(.secBtn){display:block;font-size:0;background:none;box-shadow:none;padding:0;margin-bottom:8px}
+
+/* thanh « Đang chiếu » trên app */
+#liveNow{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 62px);width:min(94vw,560px);z-index:70;display:flex;flex-direction:column;gap:6px}
+.lnRow{display:flex;align-items:center;gap:8px;background:#b42318;color:#fff;border-radius:12px;padding:8px 8px 8px 12px;box-shadow:0 6px 20px rgba(15,23,42,.3)}
+.lnRow span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}.lnRow b{font-size:14.5px}.lnRow small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnRow i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin-right:7px;animation:lnB 1.2s infinite}@keyframes lnB{50%{opacity:.25}}
+.lnRow .btn{flex:none;background:#fff;color:#b42318;border-color:#fff;font-weight:700;min-height:40px;display:inline-flex;align-items:center}.lnRow button{flex:none;background:none;border:0;color:#fff;font-size:16px;width:36px;height:40px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.lnRow i{animation:none}}@media print{#liveNow{display:none}}
