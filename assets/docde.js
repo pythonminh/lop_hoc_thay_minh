@@ -249,9 +249,13 @@
     const K = "doc-" + (sl ? "" : "bt-") + hash(vo + "|" + lines.join("\n")), old = await api.idb.get(K).catch(() => null); if (old?.pcm) return old;
     const r = await api.tts(lines.join("\n"), vo, sl ? STYLE.cham : STYLE.bt); if (!r) return null;
     const s = atob(r.b64), u = new Uint8Array(s.length & ~1); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); const o = { pcm: new Int16Array(u.buffer), rate: r.rate || 24000 };
-    try { await api.idb.set(K, o); const L = [K, ...idx().filter(x => x !== K)]; for (const x of L.splice(40)) api.idb.del(x); idx(L); } catch {} return o;
+    try { await api.idb.set(K, o); const L = [K, ...idx().filter(x => x !== K)]; for (const x of L.splice(120)) api.idb.del(x); idx(L); } catch {} return o;
   }
-  const packs = lines => { const out = [[]]; let n = 0; for (const l of lines) { if (n + l.length > 900 && out[out.length - 1].length) { out.push([]); n = 0; } out[out.length - 1].push(l); n += l.length + 1; } return out; };
+  // giọng AI tạo lâu gần bằng thời gian đọc: đoạn đầu thật ngắn để phát sớm, các đoạn sau dài dần; câu dài thì ngắt ở dấu câu
+  const ngat = (l, m) => { const r = []; while (l.length > m) { let k = -1; for (const x of l.slice(0, m).matchAll(/[,;:.?!] /g)) if (x.index > m * .35) k = x.index + 1; if (k < 0) k = l.lastIndexOf(" ", m); if (k < 20) break; r.push(l.slice(0, k).trim()); l = l.slice(k).trim(); } return l ? [...r, l] : r; };
+  const CO = [50, 110, 200, 300], packs = (lines, cham) => { if (cham) { const o = [[]]; let n = 0; for (const l of lines) { if (n && n + l.length > 300) { o.push([]); n = 0; } o[o.length - 1].push(l); n += l.length; } return o; } // đọc chép: giữ nguyên từng ý
+    const out = [[]], q = [...lines]; let n = 0; while (q.length) { const m = CO[Math.min(out.length - 1, 3)], l = q.shift(); if (n && n + l.length > m * 1.25) { if (n >= m * .6) { out.push([]); n = 0; q.unshift(l); continue; } const [d, ...e] = ngat(l, Math.max(40, m - n)); out[out.length - 1].push(d); n += d.length; if (e.length) q.unshift(e.join(" ")); if (n >= m * .6 && q.length) { out.push([]); n = 0; } continue; }
+      if (!n && l.length > m * 1.25) { const [d, ...e] = ngat(l, m); out[out.length - 1].push(d); if (e.length) q.unshift(e.join(" ")); n = d.length; continue; } out[out.length - 1].push(l); n += l.length; } return out; };
 
   function stop() { const r = R; R = null; if (!r) return; clearTimeout(r.t); clearInterval(r.keep); try { window.speechSynthesis?.cancel(); } catch {} try { au?.pause(); } catch {} r.urls.forEach(u => URL.revokeObjectURL(u)); r.bar.remove(); r.btn?.classList.remove("on"); r.lock?.release?.().catch(() => {}); }
   const place = r => { const h = document.fullscreenElement || document.body; if (r.bar.parentNode !== h) h.append(r.bar); };
@@ -295,9 +299,11 @@
     const vo = VOICE[c.v]?.[0], byDevice = why => { if (!live()) return; if (!viVoice()) { say(null, ""); say("Máy này chưa có giọng đọc tiếng Việt" + (why ? " và chưa tạo được giọng AI (" + why + ")" : "") + ". Mở trang bằng Chrome hoặc Edge, hoặc thêm khóa Gemini trong trang Giáo viên."); return; } if (why) o.api.toast("Chưa tạo được giọng AI, dùng giọng của máy: " + why); r.items = lines.map(text => ({ text })); r.more = false; go(); };
     if (window.speechSynthesis && !speechSynthesis.getVoices().length) await new Promise(z => { const t = setTimeout(z, 700); speechSynthesis.addEventListener("voiceschanged", () => { clearTimeout(t); z(); }, { once: true }); });
     if (!live()) return; if (!vo) return byDevice("");
-    const P = packs(lines); r.more = true;
+    const P = packs(lines, slow(c.sp)); r.more = true;
+    // xin trước tối đa 3 đoạn cùng lúc, hỏng thì thử lại một lần
+    const X = [], xin = k => X[k] ||= (async () => { try { return await voiceOf(P[k], vo, o.api, slow(c.sp)); } catch (e) { if (!live() || /429|quota|nhiều quá|khóa|key/i.test(e.message || "")) throw e; return await voiceOf(P[k], vo, o.api, slow(c.sp)); } })(), truoc = k => { for (let j = k; j < Math.min(P.length, k + 3); j++) xin(j).catch(() => {}); };
     for (let k = 0; k < P.length; k++) {
-      let w; try { w = await voiceOf(P[k], vo, o.api, slow(c.sp)); } catch (e) { if (!live()) return; const why = String(e.message || e).slice(0, 120); if (!k) return byDevice(why); // phần sau hỏng: đọc tiếp bằng giọng máy
+      let w; truoc(k); try { w = await xin(k); } catch (e) { if (!live()) return; const why = String(e.message || e).slice(0, 120); if (!k) return byDevice(why); // phần sau hỏng: đọc tiếp bằng giọng máy
         r.more = false; if (viVoice()) P.slice(k).flat().forEach(text => r.items.push({ text })); o.api.toast("Phần sau dùng giọng của máy: " + why); if (r.wait && !r.paused) { r.wait = false; go(); } return; }
       if (!live()) return; if (!w) return byDevice("");
       const cs = pieces(w.pcm, w.rate, P[k].length), same = cs.length === P[k].length; cs.forEach((p, j) => { const url = wav(p, w.rate); r.urls.push(url); r.items.push({ url, dur: p.length / w.rate, text: same ? P[k][j] : null }); });
