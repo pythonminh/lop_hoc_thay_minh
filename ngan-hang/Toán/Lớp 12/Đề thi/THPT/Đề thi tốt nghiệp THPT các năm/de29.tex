@@ -1,0 +1,1152 @@
+% Nguồn đề: Bộ Giáo dục và Đào tạo. Hướng dẫn giải: thầy Huỳnh Công Minh sưu tầm, biên soạn.
+\section{Đề thi tốt nghiệp THPT năm 2021 đợt 2 môn Toán – Mã đề 103}
+% 90 phút, chương trình cũ
+
+\begin{ex}
+% ID: 0D2Y1-1 · TN2021 đợt 2-103-C1
+% Mức: NB
+Điểm nào dưới đây thuộc đồ thị của hàm số $y=x^3-x+1$?
+	\choice
+	{Điểm $N(1;0)$}
+	{Điểm $P(1;2)$}
+	{Điểm $Q(1;3)$}
+	{\True Điểm $M(1;1)$}
+	\loigiai{
+		Thay $x=1$ vào hàm số ta được $y=1$.\\
+		Vậy điểm $M(1;1)$ thuộc đồ thị của hàm số $y=x^3-x+1$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 1D2Y2-1 · TN2021 đợt 2-103-C2
+% Mức: NB
+Với $n$ là số nguyên dương bất kì, $n\ge 2$, công thức nào sau đây đúng?
+	\choice
+	{\True $\mathrm{C}^2_n=\dfrac{n!}{2!\left(n-2\right)!}$}
+	{$\mathrm{C}^2_n=\dfrac{\left(n-2\right)!}{n!}$}
+	{$\mathrm{C}^2_n=\dfrac{n!}{\left(n-2\right)!}$}
+	{$\mathrm{C}^2_n=\dfrac{2!\left(n-2\right)!}{n!}$}
+	\loigiai{
+		Công thức đúng là $\mathrm{C}^2_n=\dfrac{n!}{2!\left(n-2\right)!}$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 1D3Y3-2 · TN2021 đợt 2-103-C3
+% Mức: NB
+Cho cấp số cộng $(u_n)$ với $u_1=2$ và $u_2=5$. Công sai của cấp số cộng đã cho bằng
+	\choice
+	{$-3$}
+	{$\dfrac{2}{5}$}
+	{$\dfrac{5}{2}$}
+	{\True $3$}
+	\loigiai{
+		Công sai của cấp số cộng đã cho là $d=u_2-u_1=5-2=3$.		
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D1Y1-2 · TN2021 đợt 2-103-C4
+% Mức: NB
+Cho hàm số $y=f(x)$ có bảng xét dấu của đạo hàm như sau
+	\begin{center}
+		\begin{tikzpicture}
+		\tkzTabInit[nocadre=false,lgt=1.2,espcl=2.2,deltacl=0.6]
+		{$x$ /0.6,$y'$ /0.6}
+		{$-\infty$, $-1$, $0$, $1$, $+\infty$}
+		\tkzTabLine{,-,0,+,0,-,0,+,}
+		\end{tikzpicture}
+	\end{center}
+	Hàm số đã cho nghịch biến trên khoảng nào dưới đây?
+	\choice
+	{$(-1;1)$}
+	{$(0;+\infty)$}
+	{\True $(-\infty;-1)$}
+	{$(-1;0)$}
+	\loigiai{
+		Dựa vào bảng xét dấu, ta có $f'(x)<0$, với mọi $x\in \left(-\infty;-1\right)$ nên hàm số đã cho nghịch biến trên khoảng $\left(-\infty;-1\right)$. 
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D1Y2-2 · TN2021 đợt 2-103-C5
+% Mức: NB
+Cho hàm số $y=f(x)$ có bảng biến thiên như sau
+	\begin{center}
+		\begin{tikzpicture}
+		\tkzTabInit[nocadre=false,lgt=1.2,espcl=2.2,deltacl=0.5]{$x$/.6, $f'(x)$/.6,$f(x)$/2}
+		{$-\infty$, $-2$, $0$, $2$, $+\infty$}
+		\tkzTabLine{,+, $0$,-, $0$,+, $0$,-, }
+		\tkzTabVar{-/$-\infty$,+/$3$,-/$0$,+/$3$,-/$-\infty$}
+		\end{tikzpicture}
+	\end{center}
+	Số điểm cực trị của hàm số đã cho là
+	\choice
+	{$1$}
+	{$4$}
+	{\True $3$}
+	{$2$}
+	\loigiai{
+		Dựa vào bảng biến thiên, số điểm cực trị của hàm số là $3$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D1Y2-2 · TN2021 đợt 2-103-C6
+% Mức: NB
+\immini[thm]{Cho hàm số $y=ax^4+bx^2+c$ ($a$, $b$, $c\in\mathbb{R}$) có đồ thị là đường cong trong hình bên. Điểm cực đại của hàm số đã cho là
+		\choice
+		{$x=1$}
+		{$x=-2$}
+		{\True $x=0$}
+		{$x=-1$}}
+	{\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round, >=stealth]
+		\draw[->] (-2,0)--(2,0) node[below] {$x$};
+		\draw[->] (0,-3.5)--(0,1) node[right] {$y$};
+		\clip (-2,-3.5) rectangle (2,1);
+		\draw [smooth,domain=-1.71:1.71,samples=100]plot(\x,{(\x)^4-2*(\x)^2-2});
+		\draw[dashed](-1,0)--(-1,-3)--(1,-3)--(1,0);
+		\fill (0,0)node[below right]{$O$}circle(1pt) (1,0)node[above]{$1$}circle(1pt) (-1,0)node[above]{$-1$}circle(1pt) (0,-2)node[above left]{$-2$}circle(1pt) (0,-3)node[below left]{$-3$}circle(1pt);
+		\end{tikzpicture}}
+	\loigiai{Dựa vào đồ thị ta nhận thấy hàm số đạt cực đại tại điểm $x=0$.}
+\end{ex}
+
+\begin{ex}
+% ID: 2D1Y4-1 · TN2021 đợt 2-103-C7
+% Mức: NB
+Tiệm cận ngang của đồ thị hàm số $y=\dfrac{2x-1}{x+1}$ là đường thẳng có phương trình
+	\choice
+	{$y=1$}
+	{$y=-1$}
+	{\True $y=2$}
+	{$y=-2$}
+	\loigiai{
+		Ta có $ \lim\limits_{x \to+\infty}y=\lim\limits_{x \to+\infty}\dfrac{2x-1}{x+1}=2$, $ \lim\limits_{x \to-\infty}y=\lim\limits_{x \to-\infty}\dfrac{2x-1}{x+1}=2$.\\
+		Vậy tiệm cận ngang của đồ thị hàm số $y=\dfrac{2x-1}{x+1}$ là đường thẳng có phương trình là $y=2$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D1Y5-1 · TN2021 đợt 2-103-C8
+% Mức: NB
+\immini[thm]{Hàm số nào dưới đây có đồ thị như đường cong trong hình bên?
+		\choice
+		{\True $y=-x^3+3x$}
+		{$y=x^4-x^2$}
+		{$y=\dfrac{2x+1}{x+2}$}
+		{$y=x^2+x$}}
+	{\begin{tikzpicture}[scale=.6, font=\footnotesize, line join=round, line cap=round, >=stealth]
+		\draw[->] (-2.5,0)--(2.5,0) node[below]{$x$};
+		\draw[->] (0,-2)--(0,2) node[left]{$y$};
+		\clip (-2.5,-2) rectangle (2.5,2); 
+		\draw[samples=200,domain=-2:2,smooth] plot (\x, {-(\x)^3+3*(\x)});
+		\fill (0,0) node[shift=(-45:0.25)]{$O$} circle(1pt);
+		\end{tikzpicture}
+	}	
+	\loigiai{
+		Đồ thị đã cho là đồ thị của hàm số $y=ax^3+bx^2+cx+d$ với $a<0$.\\
+		Suy ra đó là đồ thị của hàm số $y=-x^3+3x$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D2Y3-2 · TN2021 đợt 2-103-C9
+% Mức: NB
+Với mọi số thực $a$ dương, $\log_2\left(2a\right)$ bằng
+	\choice
+	{$1-\log_2a$}
+	{\True $1+\log_2a$}
+	{$2\log_2a$}
+	{$\log_2a$}
+	\loigiai{
+		Ta có $\log_2\left(2a\right)=\log_22+\log_2a=1+\log_2a$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D2Y4-1 · TN2021 đợt 2-103-C10
+% Mức: NB
+Tập xác định của hàm số $y=\log_3(x-1)$ là
+	\choice
+	{$(-\infty;1]$}
+	{$[1;+\infty)$}
+	{$(-\infty;1)$}
+	{\True $(1;+\infty)$}
+	\loigiai{Hàm số xác định khi và chỉ khi $x-1>0\Leftrightarrow x>1$.\\
+		Vậy tập xác định của hàm số là $(1;+\infty)$.}
+\end{ex}
+
+\begin{ex}
+% ID: 2D2Y4-2 · TN2021 đợt 2-103-C11
+% Mức: NB
+Đạo hàm của hàm số $y=6^x$ là
+	\choice
+	{\True $y'=6^x \ln6$}
+	{$y'=x 6^{x-1}$}
+	{$y'=6^x$}
+	{$y'=\dfrac{6^x}{\ln6}$}
+	\loigiai{
+		Đạo hàm của hàm số $y=6^x$ là $y'=6^x \ln6$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D2Y5-1 · TN2021 đợt 2-103-C12
+% Mức: NB
+Nghiệm của phương trình $7^x=2$ là
+	\choice
+	{$x=\log_2 7$}
+	{\True $x=\log_7 2$}
+	{$x=\dfrac{2}{7}$}
+	{$x=\sqrt{7}$}
+	\loigiai{
+		Ta có $7^x=2\Leftrightarrow x=\log_7 2$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D2Y6-1 · TN2021 đợt 2-103-C13
+% Mức: NB
+Tập nghiệm của bất phương trình $\log_2 \left(3x\right)>3$ là
+	\choice
+	{$\left(3;+\infty\right)$}
+	{\True $\left(\dfrac{8}{3};+\infty\right)$}
+	{$\left(0;\dfrac{8}{3}\right)$}
+	{$\left(0;3\right)$}
+	\loigiai{
+		Bất phương trình đã cho tương đương \[3x>2^3 \Leftrightarrow x>\frac{8}{3}. \]
+		Vậy tập nghiệm của bất phương trình là $\left(\dfrac{8}{3};+\infty\right)$. 
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D3Y1-1 · TN2021 đợt 2-103-C14
+% Mức: NB
+Cho hàm số $f(x)=1+\cos x$. Khẳng định nào dưới đây đúng?
+	\choice
+	{$\displaystyle\int f(x)\mathrm{d}x=-\sin x+C$}
+	{$\displaystyle\int f(x)\mathrm{d}x=x-\sin x+C$}
+	{$\displaystyle\int f(x)\mathrm{d}x=x+\cos x+C$}
+	{\True $\displaystyle\int f(x)\mathrm{d}x=x+\sin x+C$}
+	\loigiai{Ta có 
+		$$\displaystyle\int f(x)\mathrm{d}x=\displaystyle\int(1+\cos x)\mathrm{d}x=x+\sin x+C.$$}
+\end{ex}
+
+\begin{ex}
+% ID: 2D3Y2-1 · TN2021 đợt 2-103-C15
+% Mức: NB
+Nếu $\displaystyle\int\limits_0^1f\left(x\right)\mathrm{d}x=3$ và $\displaystyle\int\limits_1^3f\left(x\right)\mathrm{d}x=4$ thì $\displaystyle\int\limits_0^3f\left(x\right)\mathrm{d}x$ bằng
+	\choice
+	{$-1$}
+	{$1$}
+	{\True $7$}
+	{$12$}
+	\loigiai{
+		Ta có $\displaystyle\int\limits_1^3f\left(x\right)\mathrm{d}x=\displaystyle\int\limits_0^1f\left(x\right)\mathrm{d}x+\displaystyle\int\limits_1^3f\left(x\right)\mathrm{d}x=7$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D3Y2-1 · TN2021 đợt 2-103-C16
+% Mức: NB
+Cho $f$ là hàm số liên tục trên đoạn $[1;2]$. Biết $F$ là nguyên hàm của $f$ trên $[1;2]$ thỏa mãn $F(1)=-1$ và $F(2)=3$. Khi đó $\displaystyle \int\limits_1^2 f(x) \mathrm{d}x$ bằng
+	\choice
+	{\True $4$}
+	{$-2$}
+	{$2$}
+	{$-4$}
+	\loigiai{
+		Ta có $\displaystyle\int\limits_1^2 f(x) \mathrm{d}x=F(2)-F(1)=3-(-1)=4$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D4Y1-1 · TN2021 đợt 2-103-C17
+% Mức: NB
+Phần ảo của số phức $z=3-2i$ bằng
+	\choice
+	{$2$}
+	{$3$}
+	{\True $-2$}
+	{$-3$}
+	\loigiai{
+		Số phức $z=3-2i$ có phần ảo bằng $-2$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D4Y1-2 · TN2021 đợt 2-103-C18
+% Mức: NB
+\immini[thm]{Điểm nào trong hình bên là điểm biểu diễn của số phức $z=2-i$?
+		\choice
+		{Điểm $P$}
+		{Điểm $Q$}
+		{Điểm $M$}
+		{\True Điểm $N$}}
+	{\begin{tikzpicture}[scale=0.7, font=\footnotesize, line join=round, line cap=round, >=stealth]
+		\draw[->] (-3,0)--(3,0) node[below] {$x$};
+		\draw[->] (0,-1.7)--(0,1.7) node[right] {$y$};
+		\draw[dashed](-2,1)--(2,1)--(2,-1)--(-2,-1)--(-2,1);
+		\fill (0,0)node[above right]{$O$}circle(1pt) (2,0)node[above right]{$2$}circle(1pt) (-2,0)node[above left]{$-2$}circle(1pt) (0,1)node[above left]{$1$}circle(1pt) (0,-1)node[below left]{$-1$}circle(1pt) (-2,1)node[above left]{$P$}circle(1pt) (2,1)node[above right]{$M$}circle(1pt) (-2,-1)node[below left]{$Q$}circle(1pt) (2,-1)node[below right]{$N$}circle(1pt);
+		\end{tikzpicture}}
+	\loigiai{Số phức $z=2-i$ được biểu diễn bởi điểm $N(2;-1)$.}
+\end{ex}
+
+\begin{ex}
+% ID: 2D4Y2-1 · TN2021 đợt 2-103-C19
+% Mức: NB
+Cho hai số phức $z=2+3i$ và $w=1-i$. Số phức $z-w$ bằng
+	\choice
+	{\True $1+4i$}
+	{$-1-4i$}
+	{$3+2i$}
+	{$5+i$}
+	\loigiai{Ta có $z-w=(2+3i)-(1-i)=1+4i$.}
+\end{ex}
+
+\begin{ex}
+% ID: 2H1Y3-2 · TN2021 đợt 2-103-C20
+% Mức: NB
+Cho khối lăng trụ có diện tích đáy $B=2a^2$ và chiều cao $h=a$. Thể tích của khối lăng trụ đã cho bằng
+	\choice
+	{$\dfrac{2}{3}a^3$}
+	{$a^3$}
+	{$\dfrac{1}{3}a^3$}
+	{\True $2a^3$}
+	\loigiai{
+		Thể tích khối lăng trụ là $V=Bh=2a^2\cdot a=2a^3$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2H1Y3-2 · TN2021 đợt 2-103-C21
+% Mức: NB
+Cho khối chóp có diện tích đáy $B$ và chiều cao $h$. Thể tích $V$ của khối chóp đã cho được tính bởi công thức nào dưới đây?	
+	\choice
+	{$V=\dfrac{4}{3}Bh$}
+	{$V=Bh$}
+	{\True $V=\dfrac{1}{3}Bh$}
+	{$V=3Bh$}
+	\loigiai{
+		Thể tích $V$ của khối chóp có diện tích đáy $B$ và chiều cao $h$ được tính bởi công thức $V=\dfrac{1}{3}Bh$.		
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2H2Y1-2 · TN2021 đợt 2-103-C22
+% Mức: NB
+Cho hình nón có bán kính đáy $r$ và độ dài đường sinh $l$. Diện tích xung quanh $S_{xq}$ của hình món đã cho được tính theo công thức nào dưới đây?
+	\choice
+	{$S_{xq}=2\pi rl$}
+	{$S_{xq}=\dfrac{4}{3}\pi rl$}
+	{\True $S_{xq}=\pi rl$}
+	{$S_{xq}=4\pi rl$}
+	\loigiai{
+		Diện tích xung quanh của hình nón được tính theo công thức là $S_{xq}=\pi rl$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2H2Y2-1 · TN2021 đợt 2-103-C23
+% Mức: NB
+Thể tích của khối cầu bán kính $4a$ bằng
+	\choice
+	{$\dfrac{4}{3}\pi a^3$}
+	{\True $\dfrac{256}{3}\pi a^3$}
+	{$64\pi a^3$}
+	{$\dfrac{64}{3}\pi a^3$}
+	\loigiai{
+		Thể tích của khối cầu bán kính $4a$ là $V=\dfrac{4}{3}\pi R^3=\dfrac{4}{3}\pi\cdot (4a)^3=\dfrac{256}{3}\pi a^3$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2H3Y1-1 · TN2021 đợt 2-103-C24
+% Mức: NB
+Trong không gian $Oxyz$, cho hai véc-tơ $\overrightarrow{u}=\left(-1;2;-5\right)$ và $\overrightarrow{v}=\left(0;-2;3\right)$. Tọa độ của véc-tơ $\overrightarrow{u}+\overrightarrow{v}$ là
+	\choice
+	{$\left(1;-4;8\right)$}
+	{\True $\left(-1;0;-2\right)$}
+	{$\left(-1;4;-8\right)$}
+	{$\left(1;0;2\right)$}
+	\loigiai{
+		Ta có $\overrightarrow{u}+\overrightarrow{v}=(-1;0;-2) $.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2H3Y1-3 · TN2021 đợt 2-103-C25
+% Mức: NB
+Trong không gian $Oxyz$, cho mặt cầu $(S)\colon (x-1)^2+y^2+(z+2)^2=4$. Tâm của $(S)$ có tọa độ là
+	\choice
+	{$(-1;0;2)$}
+	{$(1;0;2)$}
+	{\True $(1;0;-2)$}
+	{$(-1;0;-2)$}
+	\loigiai{
+		Mặt cầu $(S)\colon (x-1)^2+y^2+(z+2)^2=4$ có tọa độ tâm là $(1;0;-2)$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2H3Y2-3 · TN2021 đợt 2-103-C26
+% Mức: NB
+Trong không gian $Oxyz$, mặt phẳng đi qua $O$ và nhận véc-tơ $\vec{n}=(1;2;-3)$ làm véc-tơ pháp tuyến có phương trình là 
+	\choice
+	{$x+2y-3z+1=0$}
+	{$x-2y+3z+1=0$}
+	{$x-2y+3z=0$}
+	{\True $x+2y-3z=0$}
+	\loigiai{
+		Mặt phẳng đi qua $O(0;0;0)$ và nhận $\vec{n}=(1;2;-3)$ làm véc-tơ pháp tuyến có phương trình là $x+2y-3z=0$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2H3Y3-2 · TN2021 đợt 2-103-C27
+% Mức: NB
+Trong không gian $Oxyz$, đường thẳng đi qua điểm $M(-2;1;3)$ và nhận véc-tơ $\overrightarrow{u}=(2;3;-5)$ làm véc-tơ chỉ phương có phương trình là
+	\choice
+	{$\dfrac{x-2}{2}=\dfrac{y+1}{3}=\dfrac{z+3}{-5}$}
+	{\True $\dfrac{x+2}{2}=\dfrac{y-1}{3}=\dfrac{z-3}{-5}$}
+	{$\dfrac{x-2}{-2}=\dfrac{y-3}{1}=\dfrac{z+5}{3}$}
+	{$\dfrac{x+2}{2}=\dfrac{y-1}{3}=\dfrac{z-3}{5}$}
+	\loigiai{
+		Đường thẳng đi qua điểm $M(-2;1;3)$ và nhận véc-tơ $\overrightarrow{u}=(2;3;-5)$ làm véc-tơ chỉ phương có phương trình là $\dfrac{x+2}{2}=\dfrac{y-1}{3}=\dfrac{z-3}{-5}$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 1D2B5-2 · TN2021 đợt 2-103-C28
+% Mức: TH
+Chọn ngẫu nhiên đồng thời hai số từ tập hợp gồm $17$ số nguyên dương đầu tiên. Xác suất để chọn được hai số lẻ bằng	
+	\choice
+	{\True $\dfrac{9}{34}$}
+	{$\dfrac{8}{17}$}
+	{$\dfrac{7}{34}$}
+	{$\dfrac{9}{17}$}
+	\loigiai{
+		Gọi $\Omega$ là không gian mẫu, ta có $n\left(\Omega\right)=\mathrm{C}^2_{17}=136$.\\
+		Gọi biến cố $A\colon$“ Chọn được hai sổ lẻ”.\\
+		Trong $17$ số nguyên dương đầu tiên có $9$ số lẻ nên $n(A)=\mathrm{C}^2_9=36$.\\
+		Xác suất của biến cố $A$ là $\mathrm{P}(A)=\dfrac{n(A)}{n(\Omega)}=\dfrac{36}{136}=\dfrac{9}{34}$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 1H3B5-3 · TN2021 đợt 2-103-C29
+% Mức: TH
+Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$ (tham khảo hình bên). Khoảng cách từ $A$ đến mặt phẳng $\left(BDD'B'\right)$ bằng
+	\choice
+	{$\sqrt{2}a$}
+	{\True $\dfrac{\sqrt{2}}{2}a$}
+	{$\sqrt{3}a$}
+	{$\dfrac{\sqrt{3}}{2}a$}
+	\loigiai{
+		\immini
+		{
+			Ta có $ABCD$ là hình vuông cạnh $a$ nên suy ra $AC=a\sqrt{2}$.
+			Gọi $O$ là tâm của hình vuông $ABCD$. Ta có\\
+			$\left\{\begin{aligned}& AO\perp BD \\ & AO\perp BB'\end{aligned}\right.\Rightarrow AO\perp \left(BDD'B'\right)$.\\
+			Vậy khoảng cách từ $A$ đến mặt phẳng $\left(BDD'B'\right)$ là
+			$$AO=\dfrac{1}{2}AC=\dfrac{a\sqrt{2}}{2}.$$
+		}
+		{
+			\begin{tikzpicture}[scale=0.6, font=\footnotesize, line join=round, line cap=round, >=stealth,thick]
+			\def\a{3}\def\k{.3}
+			\path
+			(200:{\a} and {\a*\k}) coordinate(A)
+			(-70:{\a} and {\a*\k}) coordinate (B)
+			(20:{\a} and {\a*\k})coordinate (C)
+			(110:{\a} and {\a*\k})coordinate (D) ($(A)!0.5!(C)$)coordinate(O);
+			\foreach \x in {A,B,C,D}\path(\x)+(90:{\a*sqrt(2)}) coordinate(\x');
+			\draw[dashed] (D')--(D)--(A)--(C)--(D)--(B);
+			\draw(A)--(B)--(C) (A)--(A') (B)--(B')--(D') (C)--(C')
+			(A')--(B')--(C')--(D')--cycle;
+			\draw ($(O)!5pt!(A)$)--($(O)!5pt!(A)+(O)!5pt!(B)-(O)$)--($(O)!5pt!(B)$)--(O)--cycle; 
+			\foreach \x/\y in {A/-90,B/-90,C/0,D/150,A'/180,B'/-45,C'/60,D'/90,O/60} \draw[fill=black] (\x) circle (.03)+(\y:0.3)node{$\x$};
+			\end{tikzpicture}
+		}
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D1B1-1 · TN2021 đợt 2-103-C30
+% Mức: TH
+Hàm số nào dưới đây đồng biến trên $\mathbb{R}$?
+	\choice
+	{$y=x^4-x^2$}
+	{\True $y=x^3+3x$}
+	{$y=\dfrac{x-1}{x+1}$}
+	{$y=x^3-3x$}
+	\loigiai{
+		\begin{itemize}
+			\item Hàm số $y=x^4-x^2$ luôn có ít nhất một khoảng đồng biến và một khoảng nghịch biến nên không thể đồng biến trên $\mathbb{R}$.
+			\item Hàm số $y=\dfrac{x-1}{x+1}$ có tập xác định khác $\mathbb{R}$ nên không thể đồng biến trên $\mathbb{R}$.
+			\item Hàm số $y=x^3-3x$ có $y'=3x^2-3$, $y'=0$ có hai nghiệm $x=\pm 1$ và đổi dấu hai lần nên cũng không thể đồng biến trên $\mathbb{R}$.
+			\item Hàm số $y=x^3+3x$ có $y'=3x^2+3>0$ với $\forall x\in\mathbb{R}$ nên đồng biến trên $\mathbb{R}$.
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D1B3-1 · TN2021 đợt 2-103-C31
+% Mức: TH
+Trên đoạn $[1;4]$, hàm số $y=x^4-8x^2+19$ đạt giá trị nhỏ nhất tại điểm	
+	\choice
+	{\True $x=2$}
+	{$x=1$}
+	{$x=3$}
+	{$x=4$}
+	\loigiai{
+		Hàm số $y=x^4-8x^2+19$ liên tục trên đoạn $[1;4]$.\\
+		Ta có $y'=4x^3-16x$.
+		$$y'=0 \Leftrightarrow 	4x^3-16x=0 \Leftrightarrow \left[\begin{aligned}&x=0 \notin [1;4]\\&x=-2\notin [1;4]\\&x=2 \in [1;4].\end{aligned}\right.$$
+		Ta tính được $y(1)=12$, $y(2)=3$, $y(4)=147$.\\
+		Vậy hàm số đã cho đạt giá trị nhỏ nhất trên đoạn $[1;4]$ là $\min\limits_{x\in[1;4]}y=3$ tại điểm $x=2$.		
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D2B3-2 · TN2021 đợt 2-103-C32
+% Mức: TH
+Với $a>0$, đặt $\log_3 \left(3a\right)=b$, khi đó $\log_3\left(9a^3\right)$ bằng
+	\choice
+	{$3b$}
+	{\True $3b-1$}
+	{$3b+5$}
+	{$3b+2$}
+	\loigiai{
+		Ta có $\log_3 \left(3a\right)=b\Leftrightarrow \log_3 a=b-1$.\\
+		Suy ra $\log_3\left(9a^3\right)=\log_3 9+\log_3 a^3=2+3\log_3a=2+3(b-1)=3b-1$. 
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D3B1-1 · TN2021 đợt 2-103-C33
+% Mức: TH
+Cho hàm số $f(x)=4x^3-1$. Khẳng định nào dưới đây đúng?
+	\choice
+	{\True $\displaystyle\int f(x)\mathrm{d}x=x^4-x+C$}
+	{$\displaystyle\int f(x)\mathrm{d}x=12x^2+C$ }
+	{$\displaystyle\int f(x)\mathrm{d}x=4x^3-x+C$ }
+	{$\displaystyle\int f(x)\mathrm{d}x=x^4+C$ }
+	\loigiai{
+		Ta có
+		$$\displaystyle\int f(x)\mathrm{d}x=\displaystyle\int \left(4x^3-1\right)\mathrm{d}x=x^4-x+C.$$
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D3B2-1 · TN2021 đợt 2-103-C34
+% Mức: TH
+Nếu $\displaystyle\int\limits_0^2 f(x) \mathrm{d}x=3$ thì $\displaystyle\int\limits_0^2 \left[2x-f(x)\right] \mathrm{d}x$ bằng
+	\choice
+	{$7$}
+	{$-2$}
+	{$10$}
+	{\True $1$}
+	\loigiai{
+		Ta có $\displaystyle\int\limits_0^2 \left[2x-f(x)\right] \mathrm{d}x=\displaystyle\int\limits_0^22x \mathrm{d}x-\displaystyle\int\limits_0^2f(x)\mathrm{d}x=x^2\Bigg|_0^2-\displaystyle\int\limits_0^2f(x)\mathrm{d}x=4-3=1$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D4B2-2 · TN2021 đợt 2-103-C35
+% Mức: TH
+Cho số phức $z=2-i$, mô-đun của số phức $(1+i)\overline{z}$ bằng
+	\choice
+	{\True $\sqrt{10}$}
+	{$\sqrt{6}$}
+	{$6$}
+	{$10$}
+	\loigiai{
+		Ta có $(1+i)\overline{z}=(1+i)(2+i)=1+3i$.\\
+		Vậy $|z|=\sqrt{1^2+3^2}=\sqrt{10}$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2H3B2-3 · TN2021 đợt 2-103-C36
+% Mức: TH
+Trong không gian $Oxyz$, cho điểm $A\left(1;-1;2\right)$ và mặt phẳng $(P)\colon x+2y-3z+1=0$. Mặt phẳng đi qua $A$ và song song với $(P)$ có phương trình là
+	\choice
+	{$x+2y+3z-5=0$}
+	{$x+2y+3z+5=0$}
+	{$x+2y-3z-7=0$}
+	{\True $x+2y-3z+7=0$}
+	\loigiai{
+		Mặt phẳng song song với $(P)$ có phương trình dạng $x+2y-3z+C=0$ ($C\neq 1$).\\
+		Vì mặt phẳng này đi qua $A$ nên ta có $1-2\cdot 1-3\cdot 2+C=0\Rightarrow C=7$.\\
+		Vậy phương trình mặt phẳng cần tìm là $x+2y-3z+7=0$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2H3B3-2 · TN2021 đợt 2-103-C37
+% Mức: TH
+Trong không gian $Oxyz$, cho hai điểm $M(1;0;1)$ và $N(4;2;-2)$. Đường thẳng $MN$ có phương trình là
+	\choice
+	{\True $\dfrac{x-1}{3}=\dfrac{y}{2}=\dfrac{z-1}{-3}$}
+	{$\dfrac{x-1}{5}=\dfrac{y}{2}=\dfrac{z-1}{-1}$}
+	{$\dfrac{x+1}{5}=\dfrac{y}{2}=\dfrac{z+1}{-1}$}
+	{$\dfrac{x+1}{3}=\dfrac{y}{2}=\dfrac{z+1}{-3}$}
+	\loigiai{
+		Đường thẳng $MN$ đi qua điểm $M(1;0;1)$ và nhận $\vec{MN}=(3;2;-3)$ làm véc-tơ chỉ phương nên có phương trình là $\dfrac{x-1}{3}=\dfrac{y}{2}=\dfrac{z-1}{-3}$. 			
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 1H3K2-3 · TN2021 đợt 2-103-C38
+% Mức: VD
+\immini[thm]{Cho hình chóp $S.ABCD$ có tất cả các cạnh bằng nhau (tham khảo hình bên). Góc giữa hai đường thẳng $SA$ và $CD$ bằng	
+		\choice
+		{$90^\circ$}
+		{$30^\circ$}
+		{\True $60^\circ$}
+		{$45^\circ$}}
+	{\begin{tikzpicture}[scale=0.8,>=stealth, font=\footnotesize, line join=round, line cap=round]
+		\tkzDefPoints{0/0/D,2.5/0/C,-1.5/-1.7/A}
+		\coordinate(B) at ($(A)+(C)-(D)$);
+		\coordinate (O) at ($(A)!0.5!(C)$);
+		\coordinate(S) at ($(O)+(0,3)$);
+		\tkzDrawSegments(S,A S,B S,C A,B B,C)
+		\tkzDrawSegments[dashed](S,D D,C A,D)
+		\foreach \x/\pos in {A/-150,B/-30,C/-30,D/-50,S/150} \fill (\x) circle(1pt) node[{shift=(\pos:0.25)}]{$\x$}; 
+		\end{tikzpicture}}
+	\loigiai{
+		\immini{Vì $AB\parallel CD$ nên góc giữa $SA$ và $CD$ là góc giữa $SA$ và $AB$. Vì hình chóp $S.ABCD$ có tất cả các cạnh bằng nhau nên $SAB$ là tam giác đều. Vậy góc giữa $SA$ và $AB$ bằng $60^\circ$.}
+		{\begin{tikzpicture}[scale=1,>=stealth, font=\footnotesize, line join=round, line cap=round]
+			\tkzDefPoints{0/0/D,2.5/0/C,-1.5/-2/A}
+			\coordinate(B) at ($(A)+(C)-(D)$);
+			\coordinate (O) at ($(A)!0.5!(C)$);
+			\coordinate(S) at ($(O)+(0,3)$);
+			\tkzDrawSegments(S,A S,B S,C A,B B,C)
+			\tkzDrawSegments[dashed](S,D D,C A,D)
+			\foreach \x/\pos in {A/-150,B/-30,C/-30,D/-50,S/150} \fill (\x) circle(1pt) node[{shift=(\pos:0.25)}]{$\x$}; 
+			\end{tikzpicture}}	
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D1K5-5 · TN2021 đợt 2-103-C39
+% Mức: VD
+\immini[thm]{Cho hàm số $f(x)=ax^4+bx^3+cx^2\ (a,b\in\mathbb{R})$. Hàm số $y=f'(x)$ có đồ thị như trong hình bên. Số nghiệm phân biệt của phương trình $2f(x)-3=0$ là	
+		\choice
+		{\True $2$}
+		{$3$}
+		{$1$}
+		{$4$}}
+	{\begin{tikzpicture}[scale=0.7,>=stealth, font=\footnotesize, line join=round, line cap=round]
+		\def\a{1} \def\b{1} \def\c{-2} \def\d{0} 
+		\def\xmin{-2.5} \def\xmax{1.7}
+		\def\ymin{-1} \def\ymax{2.5} 
+		\draw[->] (\xmin,0)--(\xmax,0) node [below]{$x$};
+		\draw[->] (0,\ymin)--(0,\ymax) node [left]{$y$};
+		\fill (0,0) circle(1pt) node[shift=(-135:0.25)]{$O$};
+		\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+		\draw[smooth,samples=300, domain=\xmin:\xmax] plot(\x,{\a*(\x)^3+\b*(\x)^2+\c*(\x)+\d});
+		\end{tikzpicture}}
+	\loigiai{
+		Đặt $h(x)=2f(x)-3$, ta có $h'(x)=2f'(x)$.\\
+		$h'(x)=0\Leftrightarrow f'(x)=0\Leftrightarrow \left[\begin{aligned}&x=x_0\\&x=0\\&x=x_1\end{aligned}\right. \left(\text{dựa vào đồ thị đã cho với} x_0<0<x_1\right).$\\
+		Ta có bảng biến thiên của hàm số $h(x)$ như sau
+		\begin{center}
+			\begin{tikzpicture}
+			\tkzTabInit[nocadre=false,lgt=1.2,espcl=2.5,deltacl=0.6]
+			{$x$ /0.6,$h'(x)$ /0.6,$h(x)$ /2}
+			{$-\infty$,$x_0$,$0$,$x_1$,$+\infty$}
+			\tkzTabLine{,-,$0$,+,$0$,-,$0$,+,}
+			\tkzTabVar{+/$+\infty$,-/$h_0$,+/$-3$,-/$h_1$,+/$+\infty$}
+			\end{tikzpicture}
+		\end{center}
+		Dựa vào bảng biến thiên ta thấy phương trình $h(x)=0$ có $2$ nghiệm phân biệt. Do đó phương trình $2f(x)-3=0$ có $2$ có hai nghiệm phân biệt.		
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D2K6-2 · TN2021 đợt 2-103-C40
+% Mức: VD
+Có bao nhiêu số nguyên $x$ thỏa mãn $\left[\log_2\left(x^2+1\right)-\log_2(x+21)\right]	\left(16-2^{x-1}\right)\ge 0$?
+	\choice
+	{Vô số}
+	{$17$}
+	{$16$}
+	{\True $18$}
+	\loigiai{
+		Điều kiện $x>-21$.\\
+		\begin{eqnarray*}
+			&&\left[\log_2\left(x^2+1\right)-\log_2(x+21)\right]	\left(16-2^{x-1}\right)\ge 0
+			\Leftrightarrow\left[\begin{aligned}&\log_2\left(x^2+1\right)-\log_2(x+21)=0\\&16-2^{x-1}=0\\&\left\{\begin{aligned}&\log_2\left(x^2+1\right)-\log_2(x+21)>0\\&16-2^{x-1}>0\end{aligned}\right.\\&\left\{\begin{aligned}&\log_2\left(x^2+1\right)-\log_2(x+21)<0\\&16-2^{x-1}<0\end{aligned}\right.\end{aligned}\right.\\
+			&\Leftrightarrow&\left[\begin{aligned}&x^2+1=x+21\\&16=2^{x-1}\\&\left\{\begin{aligned}&x^2+1>x+21\\&4>x-1\end{aligned}\right.\\&\left\{\begin{aligned}&x^2+1<x+21\\&4<x-1\end{aligned}\right.\end{aligned}\right.\Leftrightarrow \left[\begin{aligned}&x^2-x-20=0\\&4=x-1\\&\left\{\begin{aligned}&x^2-x-20>0\\&x<5\end{aligned}\right.\\&\left\{\begin{aligned}&x^2-x-20<0\\&x>5\end{aligned}\right.\end{aligned}\right.\Leftrightarrow \left[\begin{aligned}&x=-4 \text{hoặc} x=5\\&x<-4.\end{aligned}\right.
+		\end{eqnarray*}	
+		So với điều kiện ta được tập nghiệm của bất phương trình là $S=(-21;-4]\cup\{5\}$.\\
+		Vì $x$ là số nguyên thuộc $S$ nên $x\in\{-20;-19;\ldots;-4;5\}$.\\
+		Vậy có $18$ số nguyên thỏa mãn yêu cầu đề bài.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D3K1-1 · TN2021 đợt 2-103-C41
+% Mức: VD
+\immini[thm]{Cho hàm số $y=f(x)$ liên tục trên đoạn $[-1;6]$ và có đồ thị là đường gấp khúc $ABC$ trong hình bên. Biết $F(x)$ là nguyên hàm của $f(x)$ thỏa mãn $F(-1)=-1$. Giá trị của $F(5)+F(6)$ bằng	
+		\choice
+		{$23$}
+		{$21$}
+		{$25$}
+		{\True $19$}
+	}{
+		\begin{tikzpicture}[scale=0.6,>=stealth, font=\footnotesize, line join=round, line cap=round]
+		\def\xmin{-1.5} \def\xmax{6.7}
+		\def\ymin{-2.5} \def\ymax{2.8}
+		\draw[->] (\xmin,0)--(\xmax,0) node [below]{$x$};
+		\draw[->] (0,\ymin)--(0,\ymax) node [left]{$y$};
+		\tkzDefPoints{0/0/O,-1/2/A, 4/2/B, 6/-2/C}
+		\fill (0,0) circle(1pt) node[shift=(-45:0.3)]{$O$};
+		\foreach \x/\pos in {A/180,B/80,C/0} \fill (\x) circle(1pt) node[{shift=(\pos:0.3)}]{$\x$};
+		\tkzDrawSegments(A,B B,C)
+		\foreach \x/\y in {-1/-90, 4/-90, 5/-95,6/90} \fill (\x,0) circle (1pt) node[shift=(\y:0.3)]{$\x$}; 
+		\draw[dashed] (A)--(-1,0) (B)--(4,0)(0,-2)--(C)--(6,0);
+		\foreach \x/\pos in {-2/180,2/-45} \fill (0,\x) circle(1pt) node[{shift=(\pos:0.25)}]{$\x$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Đường thẳng đi qua hai điểm $B(4;2)$ và $C(6;-2)$ có phương trình $y=-2x+10$. Do đó 
+		$$f(x)=\left\{\begin{aligned}&2& \text{khi}&-1 \le x \le 4\\ &-2x+10 & \text{khi}& 4 <x \le 6.\end{aligned}\right.$$
+		Khi đó 
+		$$F(x)=\displaystyle \int f(x) \mathrm{d} x=\left\{\begin{aligned}& 2x+C_1 & \text{khi}&-1 \le x \le 4\\ &-x^2+10x+C_2 & \text{khi}& 4 <x \le 6.\end{aligned}\right.$$
+		Vì $F(-1)=-1$ nên ta có $2 \cdot (-1)+C_1=-1 \Leftrightarrow C_1=1$.\\
+		Do hàm số $F(x)$ liên tục tại điểm $x=4$ nên 
+		\begin{eqnarray*}
+			& & \lim\limits_{x \to 4^{+}} F(x)=\lim\limits_{x \to 4^{-}} F(x)=F(4) 
+			\Leftrightarrow 24+C_2=8+C_1\Leftrightarrow C_2=-15.
+		\end{eqnarray*}
+		Do đó $F(x)=\displaystyle \int f(x) \mathrm{d} x=\left\{\begin{aligned}& 2x+1 & \text{khi}&-1 \le x \le 4\\ &-x^2+10x-15 & \text{khi}& 4 <x \le 6.\end{aligned}\right.$\\
+		Suy ra $F(5)+F(6)=10+9=19$.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D3K3-1 · TN2021 đợt 2-103-C42
+% Mức: VD
+Cho hai hàm số $f(x)=ax^4+bx^3+cx^2+x$ và $g(x)=mx^3+nx^2-2x$; với $a,b,c,m,n \in \mathbb{R}$. Biết hàm số $y=f(x)-g(x)$ có ba điểm cực trị là $-1$, $2$ và $3$. Diện tích hình phẳng giới hạn bởi hai đường $y=f'(x)$ và $y=g'(x)$ bằng
+	\choice
+	{$\dfrac{32}{3}$}
+	{$\dfrac{16}{3}$}
+	{\True $\dfrac{71}{12}$}
+	{$\dfrac{71}{6}$}
+	\loigiai{
+		Xét hàm số $y=f(x)-g(x)$, ta có
+		\begin{itemize}
+			\item $\begin{aligned}[t]
+			y'=f'(x)-g'(x)&=4ax^3+3bx^2+2cx+1-(3mx^2+2nx-2)\\
+			&=4ax^3+3(b-m)x^2+2(c-n)x+3.
+			\end{aligned}$.
+			\item Vì hàm số có ba điểm cực trị là $-1$, $2$ và $3$ nên \vspace{-.4cm}
+			\begin{eqnarray*}
+				& & 4ax^3+3(b-m)x^2+2(c-n)x+3=4a(x+1)(x-2)(x-3)\\
+				& \Leftrightarrow & 4ax^3+3(b-m)x^2+2(c-n)x+3=4ax^3-16ax^2+4ax+24a.
+			\end{eqnarray*}
+			Suy ra $\left\{\begin{aligned}& 3(b-m)=-16a \\& 2(c-n)=4a \\& 3=24a\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}& 3(b-m)=-2 \\& 2(c-n)=\dfrac{1}{2} \\& a=\dfrac{1}{8}.\end{aligned}\right.$\\
+			\item Do đó $f'(x)-g'(x)=\dfrac{1}{2}x^3-2x^2+\dfrac{1}{2}x+3$.
+			\item Diện tích hình phẳng cần tìm\\
+			$S=\displaystyle\int\limits_{-1}^3 \left|f'(x)-g'(x)\right|\mathrm{d}x=\displaystyle\int\limits_{-1}^3 \left|\dfrac{1}{2}x^3-2x^2+\dfrac{1}{2}x+3\right|\mathrm{d}x=\dfrac{71}{12}$.
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2H1K3-2 · TN2021 đợt 2-103-C43
+% Mức: VD
+Cho khối lăng trụ tam giác đều $ABC.A'B'C'$ có cạnh bên bằng $2a$, góc giữa hai mặt phẳng $(A'BC)$ và $(ABC)$ bằng $60^\circ$. Thể tích của khối lăng trụ đã cho bằng
+	\choice
+	{$\dfrac{8\sqrt{3}}{3}a^3$}
+	{\True $\dfrac{8\sqrt{3}}{9}a^3$}
+	{$\dfrac{8\sqrt{3}}{27}a^3$}
+	{$8\sqrt{3}a^3$}
+	\loigiai{
+		\immini
+		{
+			\begin{itemize}
+				\item Gọi $M$ là trung điểm $BC$, góc giữa mặt phẳng $(A'BC)$ và $(ABC)$ là góc $\widehat{A'MA}$.
+				\item Xét tam giác vuông $A'AM$ có\\
+				$AM=\dfrac{AA'}{\tan \widehat{A'MA}}=\dfrac{2a}{\tan 60^\circ}=\dfrac{2a\sqrt{3}}{3}$.
+				\item $\triangle ABC$ đều có trung tuyến $AM=\dfrac{2a\sqrt{3}}{3}$ nên\\
+				$AB=AM:\dfrac{\sqrt{3}}{2}=\dfrac{2a\sqrt{3}}{3}\cdot \dfrac{2}{\sqrt{3}}=\dfrac{4a}{3}$.
+				\item $S_{\triangle ABC}=AB^2\cdot \dfrac{\sqrt{3}}{4}=\left(\dfrac{4a}{3}\right)^2\cdot \dfrac{\sqrt{3}}{4}=\dfrac{4\sqrt{3}a^2}{9}$.
+				\item $V_{ABC.A'B'C'}=AA'\cdot S_{\triangle ABC}=2a\cdot \dfrac{4\sqrt{3}a^2}{9}=\dfrac{8\sqrt{3}}{9}a^3$.
+			\end{itemize}
+		}{
+			\begin{tikzpicture}[scale=.7,>=stealth, font=\footnotesize, line join=round, line cap=round] 
+			\def\x{A} \def\y{B} \def\z{C} 
+			\def\a{A'} \def\b{B'} \def\c{C'} 
+			\path 
+			(0,0) coordinate(\x) 
+			(2.5,-2) coordinate(\y) 
+			(6,0) coordinate(\z) 
+			($(\x)+(0,5)$) coordinate(\a) 
+			($(\a)-(\x)+(\y)$) coordinate(\b) 
+			($(\a)-(\x)+(\z)$) coordinate(\c)
+			($(B)!.5!(C)$) coordinate(M); 
+			\draw (\x)--(\y)--(\z) (\a)--(\b)--(\c)--cycle (\x)--(\a) (\y)--(\b) (\z)--(\c) (A')--(B); 
+			\draw[dashed] (\x)--(\z) (A)--(M)--(A')--(C);
+			\tkzMarkRightAngles[size=0.24](A',A,M A,M,B)
+			\tkzMarkAngles[size=0.7,arc=ll](A',M,A)
+			\tkzLabelAngles[pos=1.2,rotate=0](A',M,A){$60^\circ$} 
+			\foreach \p/\g in {\x/180, \y/-90, \z/0, \a/150, \b/70, \c/30,M/-45} 
+			\draw[fill=black] (\p) circle(1pt)+(\g:.35) node {$\p$}; 
+			\end{tikzpicture}
+		}
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2H2K1-2 · TN2021 đợt 2-103-C44
+% Mức: VD
+Cắt hình trụ $(T)$ bởi mặt phẳng song song với trục và cách trục một khoảng bằng $2 a$, ta được thiết diện là một hình vuông có diện tích bằng $16a^2$. Diện tích xung quanh của $(T)$ bằng
+	\choice 
+	{$8 \sqrt{2} \pi a^2$}
+	{\True $16 \sqrt{2} \pi a^2$}
+	{$\dfrac{16 \sqrt{2}}{3} \pi a^2$}
+	{$\dfrac{32 \sqrt{2}}{3} \pi a^2$}
+	\loigiai{
+		\immini{Gọi thiết diện là hình vuông $ABCD$ và $ O, O'$ lần lượt là tâm của hai đáy và 
+			$I$ là trung điểm $CD$. \\
+			Theo bài ra, ta có \\
+			$\bullet OI=2a$.\\
+			$\bullet S_{ABCD}=CD^2=16a^2 \Leftrightarrow CD=4a \Rightarrow IC=ID=\dfrac{1}{2} CD=2a$.\\
+			$\bullet h=OO'=AD=CD=4a$.\\
+			Khi đó $R=OD=\sqrt{OI^2+IC^2}=\sqrt{4a^2+4a^2}=2 \sqrt{2} a$.\\
+			Vậy $S_{xq}=2 \pi \cdot R \cdot h=2 \pi \cdot 2 \sqrt{2} a \cdot 4 a=16 \sqrt{2} \pi a^2$.}
+		{\begin{tikzpicture}[scale=0.8,font=\footnotesize,line join=round, line cap=round,>=stealth]
+			\def \x{1.8} 
+			\def \y{0.8} 
+			\def \h{3} 
+			\coordinate (E) at (0,0);
+			\coordinate (F) at (2*\x,0);
+			\coordinate (O) at ($(E)!0.5!(F)$);
+			\coordinate (O') at ($(O)+(0,\h)$);
+			\coordinate (E') at ($(E)+(0,\h)$);
+			\coordinate (F') at ($(F)+(0,\h)$);
+			
+			\coordinate (D) at ($(O)+(70:\x cm and \y cm)$);
+			\coordinate (C) at ($(O)+(-40:\x cm and \y cm)$);
+			\coordinate (A) at ($(D)+(0,\h)$);
+			\coordinate (B) at ($(C)+(0,\h)$);
+			\coordinate (I) at ($(C)!0.5!(D)$);
+			\draw[dashed] (F) arc(0:180:\x cm and \y cm);
+			\draw (F) arc(0:-180:\x cm and \y cm);
+			\draw (O') ellipse (\x cm and \y cm);
+			\draw (E)--(E') (F)--(F') (A)--(B)--(C);
+			\draw[dashed](A)--(D)--(C)--(O)--(D) (O')--(O)--(I);
+			\foreach \x/\g in {I/45,O/-135,O'/135,D/45,A/45,B/-45,C/-45} \fill (\x) circle (1pt)+(\g:3mm) node{$\x$};
+			\tkzMarkRightAngle[size=0.15](O,I,C);
+			\end{tikzpicture}}}
+\end{ex}
+
+\begin{ex}
+% ID: 2H3K3-2 · TN2021 đợt 2-103-C45
+% Mức: VD
+Trong không gian $Oxyz$, cho điểm $A(1;1;1)$ và đường thẳng $d\colon \dfrac{x-1}{1}=\dfrac{y}{2}=\dfrac{z+1}{1}$. Đường thẳng qua $A$, cắt trục $Oy$ và vuông góc với $d$ có phương trình là
+	\choice
+	{$\left\{\begin{aligned}&x=1-3t \\& y=1+t \\& z=1+t\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&x=-1+t \\& y=2+t \\& z=3-3t\end{aligned}\right.$}
+	{\True $\left\{\begin{aligned}&x=-1+t \\& y=3-t \\& z=-1+t\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&x=1+t \\& y=1-2t \\& z=1+t\end{aligned}\right.$}
+	\loigiai{
+		Đường thẳng $d$ có một véc-tơ chỉ phương là $\overrightarrow{u}=(1;2;1)$.\\
+		Giả sử đường thẳng cần tìm cắt trục $Oy$ tại điểm $B(0;b;0)$, ta có $\overrightarrow{AB}=(-1;b-1;-1)$.\\
+		Do đường thẳng cần tìm vuông góc với $d$ nên $\overrightarrow{AB}\cdot\overrightarrow{u}=0 \Leftrightarrow-1+2(b-1)-1=0 \Leftrightarrow b=2$. \\
+		Khi đó $\overrightarrow{AB}=(-1;1;-1)$.\\
+		Do đó đường thẳng cần tìm có một véc-tơ chỉ phương là $\overrightarrow{AB}=(1;-1;1)$.\\
+		Vậy phương trình đường thẳng đi qua $A$, cắt trục $Oy$ và vuông góc với $d$ là $\left\{\begin{aligned}&x=1+t \\& y=1-t \\& z=1+t.\end{aligned}\right.$\\
+		Dễ thấy đường thẳng trên đi qua điểm $C(-1;3;-1)$ nên phương trình đường thẳng đi qua $A$, cắt trục $Oy$ và vuông góc với $d$ là $\left\{\begin{aligned}&x=-1+t \\& y=3-t \\& z=-1+t.\end{aligned}\right.$
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D1G2-6 · TN2021 đợt 2-103-C46
+% Mức: VDC
+Cho hàm số $f(x)=x^4-10x^3+24x^2+(4-m)x$ với $m$ là tham số thực. Có bao nhiêu giá trị nguyên của $m$ để hàm số $g(x)=f(|x|)$ có đúng $7$ điểm cực trị?
+	\choice
+	{$25$}
+	{$22$}
+	{$26$}
+	{\True $21$}
+	\loigiai{
+		Ta có $f'(x)=4x^3-30x^2+48x+4-m$.\\
+		$f'(x)=0\Leftrightarrow 4x^3-30x^2+48x+4-m=0\Leftrightarrow m=4x^3-30x^2+48x+4$. \quad\quad $(1)$\\
+		Để hàm số $g(x)=f(|x|)$ có đúng $7$ điểm cực trị thì hàm số $f(x)$ phải có $3$ điểm cực trị dương.\\
+		Khi đó phương trình $f'(x)=0$ phải có $3$ nghiệm dương phân biệt tương đương phương trình $(1)$ có $3$ nghiệm dương phân biệt.\\
+		Xét hàm số $h(x)=4x^3-30x^2+48x+4$ trên khoảng $(0;+\infty)$.\\
+		Ta có $h'(x)=12x^2-60x+48$. Xét $h'(x)=0\Leftrightarrow \left[\begin{aligned}&x=1\\&x=4.\end{aligned}\right.$\\
+		Bảng biến thiên của hàm số $h(x)$
+		\begin{center}
+			\begin{tikzpicture}[>=stealth]
+			\tkzTabInit[nocadre=false,lgt=1,espcl=2,deltacl=0.5]{$x$/.7, $y'$/.7,$y$/2}
+			{$0$, $1$, $4$, $+\infty$}
+			\tkzTabLine{,+, $0$,-, $0$,+, }
+			\tkzTabVar{-/$4$,+/$26$,-/$-28$,+/$+\infty$}
+			\end{tikzpicture}
+		\end{center}
+		Để phương trình $m=4x^3-30x^2+48x+4$ có $3$ nghiệm dương phân biệt thì đường thẳng $y=m$ cắt đồ thị hàm số $y=h(x)$ tại $3$ điểm phân biệt có hoành độ dương.\\
+		Dựa vào bảng biến thiên, ta suy ra $4<m<26$.\\
+		Mà $m \in \mathbb{Z}$ nên $m \in\{5; 6; \ldots; 25\}$.\\
+		Vậy có $21$ giá trị nguyên $m$ thỏa mãn yêu cầu bài toán.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D2G5-5 · TN2021 đợt 2-103-C47
+% Mức: VDC
+Có bao nhiêu số nguyên dương $y$ sao cho tồn tại số thực $x \in (1;6)$ thỏa mãn$4(x-1) \mathrm{e}^x=y\left(\mathrm{e}^x+xy+2x^2-3\right)$?
+	\choice
+	{$15$}
+	{$18$}
+	{$17$}
+	{\True $16$}
+	\loigiai{
+		Ta có $4(x-1)\mathrm{e}^x=y\left(\mathrm{e}^x+xy-2x^2-3\right)\Leftrightarrow 4(x-1) \mathrm{e}^x-y\left(\mathrm{e}^x+xy-2x^2-3\right)=0$.\\
+		Xét $f(x)=4(x-1)\mathrm{e}^x-y\left(\mathrm{e}^x+xy-2x^2-3\right)$ liên tục trên khoảng $(1;6)$.\\
+		Ta có $f'(x)=4\mathrm{e}^x+4(x-1) \mathrm{e}^x-y\left(\mathrm{e}^x+y-4x\right)$
+		$=4x\mathrm{e}^x-y\left(\mathrm{e}^x+y-4x\right)=\left(\mathrm{e}^x+y\right)(4x-y) $.\\
+		\textbf{Trường hợp 1.} Với $x \in (1;6)$ và $0<y \le 4\Rightarrow 4x-y>0$, ta có bảng biến thiên sau
+		\begin{center}
+			\begin{tikzpicture}
+			\tkzTabInit[nocadre=false,lgt=1.2,espcl=5,deltacl=0.6]
+			{$x$ /0.6, $f'(x)$ /0.6, $f(x)$ /2.1}
+			{$1$,$6$}
+			\tkzTabLine{,+,}
+			\tkzTabVar{-/$f(1)$,+/$f(6)$}
+			\end{tikzpicture}
+		\end{center}
+		Với $f(1)=-y(\mathrm{e}+y-5)$ và $f(6)=20\mathrm{e}^6-y\left(\mathrm{e}^6+6y-75\right)=(20-y) \mathrm{e}^6+y(75-6y)>0$.\\
+		Suy ra yêu cầu bài toán được thỏa mãn khi 
+		\[f(1)<0 \Leftrightarrow-y(\mathrm{e}+y-5)<0 \Leftrightarrow \mathrm{e}+y-5>0 \Leftrightarrow y>5-\mathrm{e} (\approx 2{,}28)\]
+		Do $y \in \mathbb{N}^*, y \leq 4$ nên $y \in \{3;4\}$.\\
+		\textbf{Trường hợp 2.} Với $x \in (1;6)$ và $y \ge 24\Rightarrow 4x-y<0$, ta có bảng biến thiên sau
+		\begin{center}
+			\begin{tikzpicture}
+			\tkzTabInit[nocadre=false,lgt=1.2,espcl=5,deltacl=0.6]
+			{$x$ /0.6, $f'(x)$ /0.6, $f(x)$ /2.1}
+			{$1$,$6$}
+			\tkzTabLine{,-,}
+			\tkzTabVar{+/$f(1)$,-/$f(6)$}
+			\end{tikzpicture}
+		\end{center}
+		Ta thấy $f(1)=-y(\mathrm{e}+y-5)<0, y \in \mathbb{N}^*, y \ge 24$.\\
+		Suy ra yêu cầu bài toán không được thỏa mãn.\\
+		\textbf{Trường hợp 3.} Với $x \in (1;6)$ và $4<y<24$, ta có bảng biến thiên sau
+		\begin{center}
+			\begin{tikzpicture}
+			\tkzTabInit[nocadre=false,lgt=1.2,espcl=3.5,deltacl=0.6]
+			{$x$ /0.9, $f'(x)$ /0.9, $f(x)$ /2.5}
+			{$1$,$\dfrac{y}{4}$,$6$}
+			\tkzTabLine{,-,$0$,+,}
+			\tkzTabVar{+/$f(1)$,-/$f\left(\dfrac{y}{4}\right)$,+/$f(6)$}
+			\end{tikzpicture}
+		\end{center}
+		Do $y>4$ thì $f(1)<0$ nên để tồn tại nghiệm $x\in (1;6)$ thì 
+		\begin{eqnarray*}
+			&&f(6)>0 \Leftrightarrow 20\mathrm{e}^6-y\left(\mathrm{e}^6+6y-75\right)>0\\ &\Leftrightarrow& \left\{\begin{aligned}&-6y^2-\left(\mathrm{e}^6-75\right) y+20\mathrm{e}^6>0 \\& y \in \mathbb{N}^{*};y \in (4;24)\end{aligned}\right. \Leftrightarrow y \in \{5;6;\ldots;18\}.
+		\end{eqnarray*}		
+		Từ $3$ trường hợp trên ta có $y \in \{3;4;5;6;\ldots;18\}$.\\
+		Vậy có tất cả $16$ giá trị $y$ nguyên dương thỏa mãn.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D4G4-2 · TN2021 đợt 2-103-C48
+% Mức: VDC
+Trên tập hợp các số phức, xét phương trình $z^2+2az+b^2+2=0(a, b$ là các tham số thực). Có bao nhiêu cặp số thực $(a, b)$ sao cho phương trình đó có hai nghiệm $z_1, z_2$ thoả mãn $z_1+2i z_2=3+3i?$
+	\choice 
+	{$2$}
+	{\True $3$}
+	{$1$}
+	{$4$}
+	\loigiai{
+		Vì phương trình $z^2+2 a z+b^2+2=0$ có các hệ số $a, b$ là các tham số thực nên ta xét các trường hợp sau:
+		\begin{itemize}
+			\item TH1: $z_1, z_2$ là các số thực, nên 
+			$$z_1+2 i z_2=3+3 i \Leftrightarrow\left\{\begin{aligned}&z_1=3 \\ &z_2=\dfrac{3}{2}\end{aligned}\right. \Rightarrow\left\{\begin{aligned}&z_1+z_2=\dfrac{9}{2} \\ &z_1 z_2=\dfrac{9}{2}.\end{aligned}\right.\quad (1)$$
+			Mặt khác $z_1, z_2$ là nghiệm của phương trình $z^2+2 a z+b^2+2=0$ \\
+			nên theo định lý Vi-ét, ta có $\left\{\begin{aligned}&z_1+z_2=-2 a \\ &z_1 z_2=b^2+2.\end{aligned}\right.$ \quad (2)\\
+			Từ (1) và (2) suy ra $\left\{\begin{aligned}&-2 a=\dfrac{9}{2} \\ &b^2+2=\dfrac{9}{2}\end{aligned}\right. \Leftrightarrow\left\{\begin{aligned}&a=-\dfrac{9}{4} \\& b^2=\dfrac{5}{2}\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}&a=-\dfrac{9}{4} \\ &b=\pm \dfrac{\sqrt{10}}{2}.\end{aligned}\right.$ \\
+			Suy ra có $2$ cặp $(a, b)$ thỏa mãn.
+			\item TH2: $z_1, z_2$ là các số phức sao cho $z_1=\overline{z_2}$.\\
+			Đặt $z_1=x+y i, (x, y \in \mathbb{R}) \Rightarrow z_2=x-y i$.\\
+			Do $z_1, z_2$ thỏa mãn 
+			\begin{eqnarray*}
+				&& z_1+2 i z_2=3+3 i \\
+				&\Leftrightarrow&(x+y i)+2 i(x-yi)=3+3i\\
+				&\Leftrightarrow& (x+2y)+i(2x+y)=3+3i\\
+				&\Leftrightarrow& \left\{\begin{aligned}&x+2y=3 \\ & x+y=3\end{aligned}\right.\\
+				& \Leftrightarrow& \left\{\begin{aligned}&x=1 \\ &y=1.\end{aligned}\right.
+			\end{eqnarray*}
+			Khi đó $z_1=1+i, z_2=1-i$. \\
+			Mà $z_1, z_2$ là nghiệm của phương trình $z^2+2az+b^2+2=0$
+			nên theo định lý Vi-ét, ta có 
+			$$\left\{\begin{aligned}&z_1+z_2=-2 a \\ &z_1 z_2=b^2+2\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}&-2 a=2 \\& b^2+2=2\end{aligned}\right. \Leftrightarrow\left\{\begin{aligned}&a=-1 \\ &b=0.\end{aligned}\right.$$
+			Suy ra có $1$ cặp $(a, b)$ thỏa mãn.
+		\end{itemize}
+		Vậy có tất cả 3 cặp $(a, b)$ thỏa mãn yêu cầu bài toán.
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2D4G5-1 · TN2021 đợt 2-103-C49
+% Mức: VDC
+Xét các số phức $z$ và $w$ thay đổi thỏa mãn $|z|=|w|=3$ và $|z-w|=3\sqrt{2}$. Giá trị nhỏ nhất của $P=|z+1+i|+|w-2+5i|$ bằng
+	\choice
+	{$5-3\sqrt{2}$}
+	{\True $\sqrt{17}$}
+	{$\sqrt{29}-\sqrt{2}$}
+	{$5$}
+	\loigiai{
+		\immini{Gọi $M$, $N$ lần lượt là điểm biểu diễn của số phức $z$ và $w$. Theo giả thiết $|z|=|w|=3$ và $|z-w|=3\sqrt{2}$ nên ta có $M$, $N$ thuộc đường tròn $(C)$ có tâm $O$, bán kính $R=3$ và $MN=3\sqrt{2}$.\\
+			Xét tam giác $OMN$ có $OM^2+ON^2=MN^2$, do đó $\triangle OMN$ vuông cân tại $O$, suy ra $\overrightarrow{OM} \cdot \overrightarrow{ON}=0$.\\
+			Đặt $z=a+bi$, ($a,b \in \mathbb{R}$), suy ra $M(a;b) \Rightarrow \overrightarrow{OM}=(a;b) \Rightarrow \overrightarrow{ON}=(b;-a)$ hoặc $\overrightarrow{ON}=(-b;a)$.
+		}{
+			\begin{tikzpicture}[scale=0.7,>=stealth, font=\footnotesize, line join=round, line cap=round]
+			\def\xmin{-3.5} \def\xmax{3.9}
+			\def\ymin{-3.5} \def\ymax{3.9}
+			\draw[->] (\xmin,0)--(\xmax,0) node [below]{$x$};
+			\draw[->] (0,\ymin)--(0,\ymax) node [left]{$y$};
+			\tkzDefPoints{0/0/O}
+			\tkzLabelPoints[below right](O)
+			\draw (O) circle(3cm);
+			\coordinate (M) at ($(O)+(30:3cm)$);
+			\coordinate (N) at ($(O)+(120:3cm)$);
+			\tkzDrawPoints[fill=black,size=1](O,M,N)
+			\tkzLabelPoints[right](M)
+			\tkzLabelPoints[above](N)
+			\tkzDrawSegments(O,M O,N M,N)
+			\tkzMarkRightAngles(M,O,N)
+			\fill (-3,0) circle (1pt) node at (-3.4,-0.3){$-3$};
+			\fill (3,0) circle (1pt) node at (3.3,-0.3){$3$};
+			\fill (0,3) circle (1pt) node at (0.3,3.3){$3$};
+			\fill (0,-3) circle (1pt) node at (0.4,-3.3){$-3$};
+			\end{tikzpicture}
+		}
+		\begin{itemize}
+			\item [\bf TH1.] Với $\overrightarrow{ON}=(b;-a) \Rightarrow w=b-ai=-iz$. Ta có 
+			\begin{eqnarray*}
+				P&=&|z+1+i|+|w-2+5i|=|z+1+i|+|-iz-2+5i|\\
+				&=&|z+1+i|+|-z+5+2i|\\
+				& \ge &|z+1+i-z+5+2i|=|6+3i|=3\sqrt{5}. \quad (1)
+			\end{eqnarray*}
+			\item[\bf TH2.] Với $\overrightarrow{ON}=(-b;a) \Rightarrow w=-b+ai=iz$
+			\begin{eqnarray*}
+				P&=&|z+1+i|+|w-2+5i|=|z+1+i|+|iz-2+5i|\\
+				&=&|z+1+i|+|z+5+2i|\\
+				&=&|z+1+i|+|-z-5-2i|\\
+				& \ge &|z+1+i-z-5-2i|=|-4-i|=\sqrt{17}. \quad (2)
+			\end{eqnarray*}
+		\end{itemize} 
+		Từ $(1)$ và $(2)$, suy ra giá trị nhỏ nhất của $P$ là $\sqrt{17}$.
+		\immini{
+			Gọi $A(-1;-1)$, $B(-5;-2)$. Khi đó ta có 
+			\begin{eqnarray*}
+				P &=&|z+1+i|+|z+5+2i|\\
+				&=& MA+MB \\
+				& \ge & AB
+			\end{eqnarray*}
+			Do đó $P$ đạt giá trị nhỏ nhất bằng $AB=\sqrt{17}$ khi $M$ là giao điểm của $AB$ và đường tròn $(C)$ (với $M$ nằm giữa $A$ và $B$).
+		}{
+			\begin{tikzpicture}[scale=0.7,>=stealth, font=\footnotesize, line join=round, line cap=round]
+			\def\xmin{-5.5} \def\xmax{3.9}
+			\def\ymin{-3.5} \def\ymax{3.9}
+			\draw[->] (\xmin,0)--(\xmax,0) node [below]{$x$};
+			\draw[->] (0,\ymin)--(0,\ymax) node [left]{$y$};
+			\tkzDefPoints{0/0/O,-1/-1/A,-5/-2/B}
+			\tkzLabelPoints[below](A)
+			\tkzLabelPoints[below](B)
+			\tkzLabelPoints[below right](O)
+			\draw (O) circle(3cm);
+			\tkzInterLC[R](A,B)(O,3cm)\tkzGetPoints{N}{M}
+			\tkzDrawSegments(A,B)
+			\tkzDrawPoints[fill=black,size=1](A,B,O,M)
+			\foreach \x/\y in {-1/0.3,-5/0.3} \fill (\x,0) circle (1pt) node at (\x,\y){$\x$}; 
+			\foreach \r/\t in {0.4/-1, 0.4/-2} \fill (0,\t) circle (1pt) node at (\r,\t){$\t$};
+			\fill (-3,0) circle (1pt) node at (-3.4,0.3){$-3$};
+			\draw[dashed] (0,-1)--(A)--(-1,0) (-5,0)--(B)--(0,-2);
+			\tkzLabelPoints[above right](M)
+			\end{tikzpicture}
+		}
+	}
+\end{ex}
+
+\begin{ex}
+% ID: 2H3G2-7 · TN2021 đợt 2-103-C50
+% Mức: VDC
+Trong không gian $Oxyz$, cho mặt cầu $(S)\colon (x-2)^2+(y-3)^2+(z+1)^2=1$. Có bao nhiêu điểm $M$ thuộc $(S)$ sao cho tiếp diện của $(S)$ tại $M$ cắt trục $Ox$, $Oy$ lần lượt tại các điểm $A(a;0;0)$, $B(0;b;0)$ mà $a$, $b$ là các số nguyên dương và $\widehat{AMB}=90^\circ$?
+	\choice
+	{$1$}
+	{\True $2$}
+	{$4$}
+	{$3$}
+	\loigiai{
+		\immini{
+			Mặt cầu $(S)$ có tâm $I(2;3;-1)$ và bán kính $R=1$.\\
+			Ta có 
+			\begin{itemize}
+				\item $IA^2=(a-2)^2+(-3)^2+1^2=a^2-4a+14$.
+				\item $IB^2=(-2)^2+(b-3)^2+1^2=b^2-6b+14$.
+			\end{itemize}
+			Gọi $M$ là điểm thỏa mãn bài toán thì $IM=R=1$.\\
+			Vì tiếp diện của $(S)$ tại $M$ cắt trục $Ox$, $Oy$ lần lượt tại các điểm $A$, $B$ nên $IM\perp (MAB)$, suy ra $IM\perp MA$ và $IM\perp MB$.
+		}
+		{
+			\begin{tikzpicture}[>=stealth,line join=round,line cap=round,font=\footnotesize,scale=.7]
+			\path
+			(0,0)coordinate(O)++(0:7)coordinate(x)
+			(O)++(70:6)coordinate(y)
+			(O)++(70:3)coordinate(B) 
+			(5,3)coordinate(I)++(120:2)coordinate(M)
+			(I)++(220:2)coordinate(N)
+
+			(intersection of M--N and O--x)coordinate(A) 
+			;
+			\draw[dashed]
+			(N)arc(220:120:2)
+			;
+			\draw
+			(N)arc(220:480:2)
+			(I)--(M)--(B)--(A)--(M)
+			;
+			\draw[->](O)--(x)node[above]{$x$};	
+			\draw[->](O)--(y)node[left]{$y$};
+			\foreach \p/\go in{O/180,A/-90,B/180,M/90,I/0}
+			\fill[black] (\p)circle (1pt) ($(\p)+(\go:3mm)$)node{\p}
+			;
+			\end{tikzpicture}
+		}	
+		{
+			\begin{itemize}
+				\item $\triangle IMA$ vuông tại $M$ nên $MA^2=IA^2-IM^2=a^2-4a+13$.
+				\item $\triangle IMB$ vuông tại $M$ nên $MB^2=IB^2-IM^2=b^2-6b+13$.
+				\item $\triangle AMB$ vuông tại $M$ nên 
+				\[AB^2=MA^2+MB^2\Leftrightarrow a^2+b^2=a^2-4a+13+b^2-6b+13\\
+				\Leftrightarrow 2a+3b=13.\]
+			\end{itemize}
+			Mặt khác $a$, $b$ là các số nguyên dương nên ta có các trường hợp sau
+			\begin{itemize}
+				\item \textbf{Trường hợp 1.} $a=5$, $b=1$. Thử lại $A(5;0;0)$, $B(0;1;0)$.\\
+				Nếu mặt phẳng $(P)$ đi qua $A$, $B$ và song song với $Oz$ thì $(P)\colon x+5y-5=0$.\\
+				Khi đó mặt phẳng $P$ không tiếp xúc với mặt cầu $(S)$ có $\mathrm{d}(I,(P))=\dfrac{12}{\sqrt{26}}>1$.\\
+				Gọi $(P)$ là tiếp diện của $(S)$ đi qua $A$, $B$ cắt $Oz$ tại $C(0;0;c)$, $c\neq 0$, có phương trình \[(P)\colon \dfrac{x}{5}+y+\dfrac{z}{c}-1=0.\]
+				$(P)$ tiếp xúc với mặt cầu $(S)$ nên \[\dfrac{\left|\dfrac{2}{5}+3-\dfrac{1}{c}-1\right|}{\sqrt{\dfrac{1}{25}+1+\dfrac{1}{c^2}}}=1 \Rightarrow \dfrac{144}{25}-\dfrac{24}{5 c}+\dfrac{1}{c^2}=\dfrac{1}{25}+1+\dfrac{1}{c^2} \Rightarrow c=\dfrac{60}{59}.\]
+				Chú ý rằng qua $A$, $B$ còn có mặt phẳng $(Oxy)$ cũng tiếp xúc với mặt cầu $(S)$ nhưng tiếp diện này không thỏa mãn bài toán.\\
+				Như vậy, trường hợp này có $1$ điểm $M$ thỏa mãn.
+				\item \textbf{Trường hợp 2.} $a=2$, $b=3$. Thử lại $A(2;0;0)$, $B(0;3;0)$.\\
+				Nếu mặt phẳng $(P)$ đi qua $A$, $B$ và song song với $Oz$ thì $(P)\colon 3x+2y-6=0$.\\
+				Khi đó mặt phẳng $P$ không tiếp xúc với mặt cầu $(S)$ có $\mathrm{d}(I,(P))=\dfrac{6}{\sqrt{13}}>1$.\\
+				Gọi $(P)$ là tiếp diện của $(S)$ đi qua $A$, $B$ cắt $Oz$ tại $C(0;0;c)$, $c\neq 0$, có phương trình \[(P)\colon \dfrac{x}{2}+\dfrac{y}{3}+\dfrac{z}{c}-1=0.\]
+				$(P)$ tiếp xúc với mặt cầu $(S)$ nên \[\dfrac{\left|1+1-\dfrac{1}{c}-1\right|}{\sqrt{\dfrac{1}{4}+\dfrac{1}{9}+\dfrac{1}{c^2}}}=1 \Rightarrow 1-\dfrac{2}{c}+\dfrac{1}{c^2}=\dfrac{13}{36}+1+\dfrac{1}{c^2} \Rightarrow c=\dfrac{72}{23}.\]
+				Chú ý rằng qua $A$, $B$ còn có mặt phẳng $(Oxy)$ cũng tiếp xúc với mặt cầu $(S)$ nhưng tiếp diện này không thỏa mãn bài toán.\\
+				Như vậy, trường hợp này có $1$ điểm $M$ thỏa mãn.
+			\end{itemize}
+			Vậy có $2$ điểm $M$ thỏa mãn yêu cầu bài toán.
+		}
+	}
+\end{ex}
