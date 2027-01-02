@@ -89,23 +89,35 @@
   }
 
   /* ================= ADMIN: chọn câu rồi chiếu ================= */
-  const SAVE = "lhm-live-host";
+  const SAVE = "lhm-live-host", LVN = [["NB", "Nhận biết"], ["TH", "Thông hiểu"], ["VD", "Vận dụng"], ["VDC", "Vận dụng cao"], ["", "Chưa phân mức"]];
   async function start(api, f) {
     A = api; await A.loadQr(); const doc = await A.loadDoc(f), T = ["TN", "DS", "TLN", "TL"].filter(t => doc.qs.some(q => q.type === t)), old = A.store.get(SAVE);
     const d = document.createElement("dialog"); d.className = "examDlg";
     d.innerHTML = `<form method="dialog"><h3>📡 Chiếu trực tiếp cho cả lớp</h3><p class="muted">Học sinh quét mã QR là vào đúng câu đang chiếu, làm bài trên điện thoại.</p>
       <div class="lvT">${T.map(t => `<label class="chk"><input type="checkbox" name="t" value="${t}" checked> ${A.TYPE_NAME[t]} (${doc.qs.filter(q => q.type === t).length})</label>`).join("")}</div>
+      <p class="lvH">Mức độ${doc.qs.some(q => q.level) ? "" : ' <small class="muted">(bài này chưa phân mức độ)</small>'}</p><div class="lvT">${LVN.map(([l, t]) => [l, t, doc.qs.filter(q => (q.level || "") === l).length]).filter(x => x[2]).map(([l, t, n]) => `<label class="chk"><input type="checkbox" name="lv" value="${l}" checked> <span>${t} (<span data-lvn="${l}">${n}</span>)</span></label>`).join("")}</div>
+      <label>Lấy ngẫu nhiên mấy câu (để trống: lấy hết)<input name="sl" type="number" min="1" max="300" inputmode="numeric" placeholder="VD: 10" autocomplete="off"></label>
       <label>Chỉ lấy các câu số (để trống: lấy hết)<input name="n" placeholder="VD: 1-5, 8" inputmode="text" autocomplete="off"></label>
+      <p class="lvCnt" role="status"></p>
       <p class="lvH">Học sinh được phép <small class="muted">(đổi được trong lúc chiếu)</small></p><div class="lvT">${FLAGS.slice(0, 3).map(([k, t]) => `<label class="chk"><input type="checkbox" name="${k}" ${k === "k" ? "checked" : ""}> ${t}</label>`).join("")}</div>
       <div class="lvT"><label class="chk"><input type="radio" name="g" value="" checked> 🎯 Bám câu đang chiếu</label><label class="chk"><input type="radio" name="g" value="1"> 🗺 Tự làm trong cả đề</label></div>
       ${old && old.f === f.id && old.code && Date.now() - old.at < 8 * 3600e3 ? `<button type="button" class="btn" id="lvBack">↩ Vào lại phòng ${esc(old.code)} đang mở</button>` : ""}
       <div class="row end"><button value="cancel" class="btn">Hủy</button><button type="button" class="btn primary" id="lvGo">Bắt đầu chiếu</button></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
     if ($("#lvBack", d)) $("#lvBack", d).onclick = () => { d.close(); host(f, old.q.map(n => doc.qs[n - 1]).filter(Boolean), old, {}); };
-    $("#lvGo", d).onclick = async () => {
-      const fd = new FormData($("form", d)), ts = fd.getAll("t"), want = new Set();
+    const pick = () => { // các câu hợp với lựa chọn hiện tại; số câu và thứ tự như trên trang bài tập
+      const fd = new FormData($("form", d)), ts = fd.getAll("t"), lv = fd.getAll("lv"), want = new Set();
       for (const m of String(fd.get("n")).matchAll(/(\d+)(?:\s*[-–]\s*(\d+))?/g)) for (let i = +m[1]; i <= Math.min(+(m[2] || m[1]), doc.qs.length); i++) want.add(i);
-      const qs = T.filter(t => ts.includes(t)).flatMap(t => A.byShown(f, doc.qs).filter(q => q.type === t)).filter(q => !want.size || want.has(+A.noOf(f, q))); // số câu và thứ tự như trên trang bài tập
+      const fit = T.filter(t => ts.includes(t)).flatMap(t => A.byShown(f, doc.qs).filter(q => q.type === t)).filter(q => !want.size || want.has(+A.noOf(f, q)));
+      return { fd, fit, qs: fit.filter(q => lv.includes(q.level || "")), k: Math.max(0, Math.floor(+fd.get("sl") || 0)) };
+    };
+    const count = () => { const { fit, qs, k } = pick(); d.querySelectorAll("[data-lvn]").forEach(e => { e.textContent = fit.filter(q => (q.level || "") === e.dataset.lvn).length; });
+      $(".lvCnt", d).innerHTML = qs.length ? `Sẽ chiếu <b>${k ? Math.min(k, qs.length) : qs.length}</b> câu${k && k < qs.length ? `, lấy ngẫu nhiên trong ${qs.length} câu phù hợp` : ""}.` : "⚠️ Không có câu nào phù hợp: hãy chọn thêm mức độ hoặc loại câu."; };
+    $("form", d).addEventListener("input", count); count();
+    $("form", d).addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input")) { e.preventDefault(); e.target.blur(); } }); // gõ Enter trong ô số không làm đóng hộp
+    $("#lvGo", d).onclick = async () => {
+      const { fd, qs: all, k } = pick(); let qs = all;
+      if (k && k < all.length) { const r = [...all]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } const on = new Set(r.slice(0, k)); qs = all.filter(q => on.has(q)); }
       if (!qs.length) return A.toast("Chưa có câu nào để chiếu."); if (qs.length > 300) return A.toast("Mỗi lần chiếu tối đa 300 câu.");
       const st = { f: f.id, q: qs.map(q => q.no), t: A.defTitle(f), c: 0, k: fd.get("k") ? 1 : 0, a: fd.get("a") ? 1 : 0, s: fd.get("s") ? 1 : 0, l: 0, g: fd.get("g") ? 1 : 0 }, b = $("#lvGo", d); b.disabled = true; b.textContent = "Đang mở phòng…";
       let room = null; if (API()) try { const r = await fetch(API() + "/new", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(st), signal: AbortSignal.timeout(7000) }); if (r.ok) room = await r.json(); } catch (e) { console.warn(e); }
