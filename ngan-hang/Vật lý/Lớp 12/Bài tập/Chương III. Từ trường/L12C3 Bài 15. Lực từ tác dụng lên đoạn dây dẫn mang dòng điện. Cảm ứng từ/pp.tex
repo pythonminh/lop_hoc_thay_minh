@@ -46,6 +46,64 @@
 \item \textbf{Dây treo cân bằng:} $\vec P+\vec F+\vec T=\vec 0$. Nếu $\vec F$ nằm ngang thì dây treo lệch góc $\theta$ với $\tan\theta=\dfrac{F}{mg}$, $T=\sqrt{P^2+F^2}$. Nếu $\vec F$ thẳng đứng thì $T=|mg\pm F|$.
 \item \textbf{Thanh trên ray:} định luật II Newton $\vec F+\vec P+\vec N+\vec F_{ms}=m\vec a$; thanh bắt đầu trượt khi $F>\mu mg$.
 \end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=1,font=\small,line cap=round,line join=round,thick]
+  % Gia treo
+  \fill[gray!20] (-1.2,3.5) rectangle (1.2,3.7);
+  \draw (-1.2,3.5) -- (1.2,3.5);
+  \foreach \x in {-1.0,-0.7,...,1.1} {
+    \draw[thin] (\x,3.5) -- (\x+0.2,3.7);
+  }
+
+  % Diem treo va vi tri can bang
+  \coordinate (O) at (0,3.5);
+  \coordinate (O0) at (0,0.5);
+  \draw[dashed,gray] (O) -- (O0);
+
+  % Toa do thanh dan (goc lech theta = 30 do, chieu dai L = 3.2)
+  \def\ang{30}
+  \def\len{3.2}
+  \coordinate (M) at ({\len*sin(\ang)},{3.5-\len*cos(\ang)});
+
+  % Day treo
+  \draw[black] (O) -- (M);
+
+  % Cung goc lech theta
+  \draw[thin] (0,2.5) arc (-90:-90+\ang:1);
+  \node at (0.28,2.2) {$\theta$};
+
+  % Tu truong B
+  \foreach \x in {-0.6, 0.8, 2.2} {
+    \draw[-{Stealth[scale=0.8]},teal,thin] (\x,0.4) -- (\x,2.8);
+  }
+  \node[teal,above] at (2.2,2.8) {$\vec{B}$};
+
+  % Thanh dan (tiet dien tron)
+  \filldraw[fill=white,draw=black] (M) circle (0.16);
+  \fill[black] (M) circle (1.5pt);
+  \node[below right=2pt] at (M) {$I$};
+
+  % Cac luc tac dung tai M
+  \def\pLen{1.8}
+  \def\fLen{1.04} % 1.8 * tan(30)
+  \coordinate (P_end) at ($(M)+(0,-\pLen)$);
+  \coordinate (F_end) at ($(M)+(\fLen,0)$);
+  \coordinate (R_end) at ($(M)+(\fLen,-\pLen)$);
+  \coordinate (T_end) at ($(M)!2.08cm!(O)$);
+
+  % Net dut hinh binh hanh tong hop luc
+  \draw[dashed,gray] (P_end) -- (R_end) -- (F_end);
+  \draw[dashed,gray,-{Stealth[scale=0.8]}] (M) -- (R_end) node[below right] {$\vec{P}+\vec{F}$};
+
+  % Cac vecto luc
+  \draw[-{Stealth[scale=0.9]},blue!80!black,very thick] (M) -- (P_end) node[below] {$\vec{P}$};
+  \draw[-{Stealth[scale=0.9]},red!85!black,very thick] (M) -- (F_end) node[right] {$\vec{F}$};
+  \draw[-{Stealth[scale=0.9]},orange!90!black,very thick] (M) -- (T_end) node[above left] {$\vec{T}$};
+
+  % Diem treo O
+  \fill[black] (O) circle (1.5pt) node[above left] {$O$};
+\end{tikzpicture}
+\end{center}
 \end{phuongphap}
 \begin{vidumau}
 \textbf{Bài mẫu.} Đoạn dây dài $5\,\text{cm}$, khối lượng $5\,\text{g}$ treo nằm ngang bằng hai dây mảnh trong từ trường đều $B=0{,}5\,\text{T}$ thẳng đứng. Cho dòng $I=2\,\text{A}$ qua dây, lấy $g=10\,\text{m/s}^2$. Tính góc lệch của dây treo.
