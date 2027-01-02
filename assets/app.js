@@ -388,6 +388,60 @@
       b.innerHTML = '<p class="lock"><span>🔒 Đăng nhập để xem <b>lời giải</b>.</span><button type="button" class="btn sm vipb" data-a="vip">⭐ Đăng nhập</button></p>'; d.replaceChildren(sm, b); bindLocks(b);
     }
   }
+  /* Loa đọc và ghi âm tạm ở từng khung Lý thuyết, Phương pháp. Gọi trước khi dựng công thức: chữ trong trang còn mã \( … \) nên bộ đọc đề đọc đúng công thức.
+     Bản ghi chỉ nằm trong bộ nhớ của trang, không lưu, không gửi đi; rời trang là mất. */
+  const GA = { rec: null, on: null, au: null, urls: new Set() }; // rec: lượt đang ghi; on: nút đang phát lại
+  function gaDung() { if (GA.au) { GA.au.pause(); GA.au = null; } if (GA.on) { GA.on.textContent = "▶ Nghe lại"; GA.on.classList.remove("on"); GA.on = null; } }
+  function gaXoa() { if (GA.rec) { GA.rec.bo = true; GA.rec.dung(); } gaDung(); GA.urls.forEach(u => URL.revokeObjectURL(u)); GA.urls.clear(); }
+  addEventListener("hashchange", () => { gaXoa(); if (document.querySelector(".docB") && !document.querySelector(".loaB.on")) window.LHMDoc?.stop(); }); addEventListener("pagehide", gaXoa);
+  async function gaGhi(btn, play) {
+    if (GA.rec) { const cu = GA.rec; cu.dung(); if (cu.btn === btn) return; }
+    if (!window.MediaRecorder || !navigator.mediaDevices?.getUserMedia) return toast("Trình duyệt này chưa ghi âm được. Hãy dùng Chrome, Edge hoặc Safari bản mới.");
+    window.LHMDoc?.stop(); gaDung(); document.querySelectorAll("audio,video").forEach(m => { if (!m.paused && !m.muted) m.pause(); });
+    const r = GA.rec = { btn, bo: false, dung() { this.huy = true; } }; btn.disabled = true; let mic;
+    try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch (e) { btn.disabled = false; if (GA.rec === r) GA.rec = null; return toast(e.name === "NotAllowedError" ? "Chưa cho phép dùng micro. Bấm vào ổ khóa cạnh địa chỉ web để bật micro." : e.name === "NotFoundError" ? "Máy này không thấy micro." : "Không mở được micro: " + e.message); }
+    btn.disabled = false; const tat = () => mic.getTracks().forEach(t => t.stop()); if (r.huy || !btn.isConnected) { tat(); if (GA.rec === r) GA.rec = null; return; }
+    const mime = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"].find(m => MediaRecorder.isTypeSupported(m)), ch = []; let rec;
+    try { rec = new MediaRecorder(mic, mime ? { mimeType: mime } : {}); } catch (e) { tat(); GA.rec = null; return toast("Không tạo được bộ ghi: " + e.message); }
+    const t0 = Date.now(), ve = () => { const s = Math.floor((Date.now() - t0) / 1000); btn.textContent = `⏹ Dừng ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s >= 600) r.dung(); }; // tối đa 10 phút
+    btn.classList.add("on"); ve(); const tick = setInterval(ve, 500);
+    r.dung = () => { if (rec.state !== "inactive") rec.stop(); }; rec.ondataavailable = e => { if (e.data.size) ch.push(e.data); };
+    rec.onstop = () => {
+      clearInterval(tick); tat(); btn.classList.remove("on"); btn.textContent = "🎤 Ghi lại"; if (GA.rec === r) GA.rec = null; if (r.bo) return; if (!ch.length) { btn.textContent = "🎤 Ghi âm"; return toast("Chưa ghi được tiếng nào."); }
+      if (play._u) { URL.revokeObjectURL(play._u); GA.urls.delete(play._u); } play._u = URL.createObjectURL(new Blob(ch, { type: rec.mimeType || mime || "audio/webm" })); GA.urls.add(play._u); play.hidden = false; if (!GA.rec) gaPhat(play);
+    };
+    rec.start();
+  }
+  function gaPhat(b) {
+    if (GA.on === b) return gaDung(); gaDung(); window.LHMDoc?.stop(); const a = GA.au = new Audio(b._u); GA.on = b; b.classList.add("on"); b.textContent = "⏸ Dừng nghe";
+    a.onended = () => { if (GA.au === a) gaDung(); }; a.play().catch(() => { if (GA.au === a) gaDung(); });
+  }
+  function loaLT(doc) {
+    const HD = "h2,h3,h4,h5,.dangT", KHOI = /^(P|DIV|LI|UL|OL|TR|TABLE|H\d|FIGURE|BLOCKQUOTE|BR|DL|DT|DD|SECTION)$/, sach = s => s.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").replace(/\s+/g, " ").trim();
+    // chữ của một phần: danh sách [chữ, <details> chứa nó]; lời giải chỉ đọc khi đang mở
+    const gom = ns => { const ds = [["", null]]; const them = (t, d) => { const c = ds[ds.length - 1]; if (c[1] === d) c[0] += t; else ds.push([t, d]); };
+      const di = (n, d) => { if (n.nodeType === 3) return them(n.data.replace(/(^|[^\\])%/g, "$1\\%"), d); if (n.nodeType !== 1 || n.matches("button,script,style,.ltAll,.khoa,.box-h")) return;
+        if (n.matches("svg,img,canvas,figure,.fig,.tikz,[data-tikz]")) return them("\n\nCác em xem hình vẽ.\n\n", d);
+        if (n.tagName === "DETAILS") { them("\n\n" + (n.querySelector("summary")?.textContent || "") + ".\n\n", n); [...n.children].filter(x => x.tagName !== "SUMMARY").forEach(x => di(x, n)); return them("\n\n", d); }
+        const k = KHOI.test(n.tagName); if (k) them("\n\n", d); n.childNodes.forEach(x => di(x, d)); if (/^T[DH]$/.test(n.tagName)) them("; ", d); if (k) them("\n\n", d); };
+      ns.forEach(n => di(n, null)); return ds; };
+    let muc = ""; const U = [], mk = (ten, ds, dat) => { if (sach(ds.map(x => x[0]).join("")).length < 12) return; const g = document.createElement("span"); g.className = "loaG";
+      g.innerHTML = '<button type="button" class="btn sm loaB" title="Đọc thành tiếng phần này">🔊 Đọc</button><button type="button" class="btn sm ghiB" title="Ghi âm tạm giọng của em rồi nghe lại ngay. Chỉ nằm trên máy này, rời trang là mất">🎤 Ghi âm</button><button type="button" class="btn sm ngheB" title="Nghe lại bản vừa ghi" hidden>▶ Nghe lại</button>';
+      const [loa, ghi, nghe] = g.children, u = { loa }; U.push(u); g.onclick = e => e.stopPropagation();
+      loa.onclick = () => { if (GA.rec) GA.rec.dung(); gaDung(); setTimeout(gaDung, 300); const k = U.indexOf(u), sau = U.slice(k + 1).find(x => x.loa.offsetParent);
+        readQ({ q: { stem: ds.filter(x => !x[1] || x[1].open).map(x => x[0]).join("\n\n") }, btn: loa, ten: ten || "Phần này", nextTen: "Phần sau", next: sau && (() => { sau.loa.scrollIntoView({ behavior: "smooth", block: "center" }); sau.loa.click(); }) }); };
+      ghi.onclick = () => gaGhi(ghi, nghe); nghe.onclick = () => gaPhat(nghe); dat(g); };
+    for (const p of doc.children) {
+      if (!p.matches(".prose:not(.cluster)")) { const h = p.matches("h1,h2,h3,h4,h5,.dh,.dangH") ? p : p.querySelector("h1,h2,h3,h4"); if (h) muc = sach(h.textContent); continue; }
+      let hd = null, le = []; const viec = []; const xong = () => { const h = hd, ns = le; hd = null; le = []; if (ns.length) viec.push([sach(h?.textContent || "") || muc, gom(ns), g => { g.classList.add("le"); if (h) h.after(g); else ns[0].before(g); }]); };
+      for (const n of p.childNodes) {
+        if (n.nodeType === 1 && n.matches(".ltB")) { xong(); const h = n.querySelector(":scope>.box-h"); viec.push([sach(h?.textContent || ""), gom([...n.childNodes]), g => h ? h.append(g) : n.prepend(g)]); }
+        else if (n.nodeType === 1 && n.matches(HD)) { xong(); hd = n; muc = sach(n.textContent); } else if (n.nodeType === 1 || n.data?.trim()) le.push(n);
+      }
+      xong(); viec.forEach(v => mk(...v));
+    }
+  }
   // trang có nhiều lời giải: nút mở hoặc thu gọn tất cả một lượt
   function ltTatCa(doc) {
     const D = () => [...doc.querySelectorAll("details.lgT:not(.khoa)")]; if (D().length < 2) return;
@@ -442,6 +496,7 @@
   const NAVIC = {"📅": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M4 10h16M8 3v4M16 3v4\"/></svg>", "🔑": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M16 7l3 3\"/></svg>", "✓": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.500l4.500 4.500L19 7.500\"/></svg>", "⭐": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z\"/></svg>", "👑": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 18h16l1-10-5 4-4-7-4 7-5-4z\"/></svg>", "👀": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z\"/><circle cx=\"12\" cy=\"12\" r=\"2.800\"/></svg>", "🙈": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4.500 21c.5-4 3.500-6 7.500-6s7 2 7.500 6\"/></svg>", "🎁": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7S10.500 3 8 3.500 8 7 12 7s6.500-3 4-3.500S12 7 12 7z\"/></svg>"}, NAVUSER = "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4.500 21c.5-4 3.500-6 7.500-6s7 2 7.500 6\"/></svg>";
   function navNhan(b, t, ic) { const e = Object.keys(NAVIC).find(k => t.startsWith(k)); b.innerHTML = e ? (ic || NAVIC[e]) + " " + esc(t.slice(e.length).trim()) : esc(t); }
   const NEWS = [
+    ["319", "02/01/2027", ["Lý thuyết và Phương pháp: mỗi khung có nút 🔊 Đọc thành tiếng, đọc cả công thức", "Mỗi khung có thêm nút 🎤 Ghi âm tạm: bấm để ghi, bấm lại để dừng và nghe lại ngay. Bản ghi chỉ nằm trên máy, rời trang là mất"]],
     ["318", "02/01/2027", ["Sổ ghi chú: nút Hoàn tác và Thước đo độ rõ hơn; nút xóa nét vẽ khác hẳn nút Xóa trang", "Trên điện thoại, máy tính bảng dọc, các nút Trang mới, Đổi tên, Quay phim, Tải ảnh, Xóa trang gom vào nút ⋯ để bảng vẽ rộng hơn"]],
     ["317", "02/01/2027", ["Biểu tượng nét mảnh thay cho emoji ở Đấu trường, bài thi có giờ, Sổ ghi chú, bảng vẽ, trang Lý thuyết và các nút còn lại"]],
     ["316", "02/01/2027", ["Nút 💬 Trợ lý không còn đè lên số câu ở trang danh sách bài, danh sách đề; trên điện thoại nút tự ẩn khi cuộn xuống, hiện lại khi cuộn lên", "Tiêu đề trang và các nút trong bài dùng biểu tượng nét mảnh đồng bộ với đầu trang"]],
@@ -2035,7 +2090,7 @@
       }
     }
     view().querySelector(".fbar [data-back]")?.addEventListener("click", () => history.back());
-    if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); if (f.kind === "pp") soVD(view().querySelector(".doc")); lgKhoa(view().querySelector(".doc"), f); ltTatCa(view().querySelector(".doc")); }
+    if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); if (f.kind === "pp") soVD(view().querySelector(".doc")); lgKhoa(view().querySelector(".doc"), f); ltTatCa(view().querySelector(".doc")); loaLT(view().querySelector(".doc")); }
     else view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(p => { if (p.querySelector(".box-h")) boxLT(p); }); // phương pháp, ví dụ mẫu đặt ngay trong trang dạng bài
     if (f.kind !== "lt" && f.kind !== "pp") lgKhoa(view().querySelector(".doc"), f);
     for (const el of view().querySelectorAll(".prose,.q,.dh")) lazyTypeset(el);
@@ -2382,7 +2437,7 @@
   async function readQ(o) {
     const load = (ok, src) => ok() ? null : new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ đọc đề.")); document.head.append(s); });
     try { let k = false; try { k = !!localStorage.getItem("lhm-admin-gemini-key"); } catch {}
-      if (isAdmin() || k) await loadAdminJs().catch(() => {}); await loadAskJs(); await load(() => window.LHMDoc, "assets/docde.js?v=2");
+      if (isAdmin() || k) await loadAdminJs().catch(() => {}); await loadAskJs(); await load(() => window.LHMDoc, "assets/docde.js?v=3");
       await window.LHMDoc.read({ ...o, api: { idb, toast, tts: window.LHMAsk.ttsDoc } });
     } catch (e) { toast(e.message); }
   }

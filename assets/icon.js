@@ -126,7 +126,7 @@
     "🖨": '<path d="M7 9V3.5h10V9M7 17H4V9h16v8h-3M7 14h10v6.5H7z"/>'
   };
   const DAU = new RegExp("^\\s*(" + Object.keys(V).join("|") + ")(?:\\uFE0F)?(?:\\u200D[\\u{1F000}-\\u{1FAFF}\\u2600-\\u27BF]\\uFE0F?)*", "u");
-  const NHAN = "h1.pageT,h2.h2,.btn,.chip,.fileChip,.lesson h3,.qnF button,.hQuick i,.ic,.pOpt>summary,.sol,.dnBox>b,.dnBox b,.mayGoi b,.watchNote,dialog h3,.vipMove b,#tlFab,button,summary,legend,label,th,.muted,.sm,.box-h,.facts li,.noteBar b,.qno,.noteWrap p,.toast,.msg,.bd-shell h1,.bd-shell h2,.bd-shell h3,.bd-shell h4,.bd-shell dd,.bd-shell p,.bd-shell div,.bd-shell span,.bd-shell small,main h2,main h3,main h4,dialog h2,dialog p,dialog b,.wpPlan,main b,main a,main li,.dCalc";
+  const NHAN = "h1.pageT,h2.h2,.btn,.chip,.fileChip,.lesson h3,.qnF button,.hQuick i,.ic,.pOpt>summary,.sol,.dnBox>b,.dnBox b,.mayGoi b,.watchNote,dialog h3,.vipMove b,#tlFab,button,summary,legend,label,th,.muted,.sm,.box-h,.facts li,.noteBar b,.qno,.noteWrap p,.toast,.msg,.bd-shell h1,.bd-shell h2,.bd-shell h3,.bd-shell h4,.bd-shell dd,.bd-shell p,.bd-shell div,.bd-shell span,.bd-shell small,main h2,main h3,main h4,dialog h2,dialog p,dialog b,.wpPlan,main b,main a,main li,.dCalc,.docB";
   // Nội dung câu hỏi, lời giải, ô soạn thảo: giữ nguyên chữ.
   const BO = ".icE,svg,.stem,.opt,.sb,pre,code,option,textarea,[contenteditable=true],mjx-container";
   const svg = k => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${V[k]}</svg>`;
