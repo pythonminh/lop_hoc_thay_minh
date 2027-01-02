@@ -433,6 +433,7 @@
     }
   }
   const NEWS = [
+    ["312", "02/01/2027", ["Chiếu trực tiếp: ô « Báo trên app » luôn hiện; máy chưa có khóa thì chỉ cần gõ mật khẩu ADMIN một lần ngay lúc chiếu"]],
     ["311", "02/01/2027", ["Khi Thầy chiếu trực tiếp, app của học sinh hiện thanh « Đang chiếu »: bấm « Vào phòng » là vào ngay, khỏi quét mã QR. Học viên đã đăng nhập không phải gõ tên"]],
     ["310", "02/01/2027", ["Chiếu trực tiếp cho cả lớp: chọn được mức độ (nhận biết, thông hiểu, vận dụng, vận dụng cao) và số câu lấy ngẫu nhiên"]],
     ["309", "02/01/2027", ["Toán 10, 11, 12 có mục Tài liệu thêm, nằm ngay sau các chương, gom các bài luyện thêm của từng bài"]],
@@ -602,7 +603,7 @@
     $("#vipMove").hidden = true; $("#vipMsg").textContent = ""; (m === "ad" || m === "ld" ? $("#admPw") : $("#vipPhone")).focus();
   }
   async function loadAdminJs() {
-    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=80"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!window.LHMAdmin) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/admin.js?v=81"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   function vipDevice() {
     let d = localStorage.getItem(VIP_DEVICE);
@@ -4733,9 +4734,10 @@ QUY TẮC:
   const loadExport = () => window.LHMExport ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/export.js?v=5"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ xuất đề.")); document.head.append(s); });
   const loadSlide = () => window.LHMSlide ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/slide.js?v=1"; s.onload = res; s.onerror = () => rej(Error("Không tải được bộ làm slide.")); document.head.append(s); });
   /* chiếu trực tiếp (assets/live.js) */
-  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=9"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
+  const loadLive = () => window.LHMLive ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "assets/live.js?v=10"; s.onload = res; s.onerror = () => rej(Error("không tải được mô-đun chiếu")); document.head.append(s); });
   const liveAuth = () => { try { const d = { device: vipDevice() }, k = adminSession() ? localStorage.getItem("lhm-admin-vip-secret") : JSON.parse(localStorage.getItem("lhm-leader") || "null")?.key; return k ? { auth: k, ...d } : null; } catch { return null; } };
-  const liveApi = () => ({ liveAuth, noOf, byShown, view, esc, toast, store, fnv, coll, loadDoc, defTitle, byId: id => S.byId.get(id), myName: () => student() ? vipState.name : "", TYPE_NAME, SEC_NAME, questionHTML, clusterBox, typeset, drawFigures, tlnOk, tlnPaint, dsScore, qrSvg, loadQr, loadExport, jobAdd, jobDel, readQ,
+  const liveUnlock = async () => { if (!adminSession()) return ""; await loadAdminJs(); return window.LHMAdmin.vipUnlock(); };
+  const liveApi = () => ({ liveAuth, liveUnlock, liveCan: () => isAdmin() || isLeaderUser(), noOf, byShown, view, esc, toast, store, fnv, coll, loadDoc, defTitle, byId: id => S.byId.get(id), myName: () => student() ? vipState.name : "", TYPE_NAME, SEC_NAME, questionHTML, clusterBox, typeset, drawFigures, tlnOk, tlnPaint, dsScore, qrSvg, loadQr, loadExport, jobAdd, jobDel, readQ,
     reveal: (c, q, f) => { S.forceKey = S.forceSol = true; try { showSolution(c, q, f); } finally { S.forceKey = S.forceSol = false; } } });
   /* thanh « Đang chiếu » trên app: học sinh bấm là vào phòng, khỏi quét mã. Hỏi máy chủ khi mở app, khi quay lại app và đều đặn lúc app đang mở */
   const LN = { at: 0, rooms: [], off: new Set(), busy: false };

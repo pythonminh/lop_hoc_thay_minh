@@ -101,7 +101,7 @@
       <p class="lvCnt" role="status"></p>
       <p class="lvH">Học sinh được phép <small class="muted">(đổi được trong lúc chiếu)</small></p><div class="lvT">${FLAGS.slice(0, 3).map(([k, t]) => `<label class="chk"><input type="checkbox" name="${k}" ${k === "k" ? "checked" : ""}> ${t}</label>`).join("")}</div>
       <div class="lvT"><label class="chk"><input type="radio" name="g" value="" checked> 🎯 Bám câu đang chiếu</label><label class="chk"><input type="radio" name="g" value="1"> 🗺 Tự làm trong cả đề</label></div>
-      ${API() && A.liveAuth() ? '<label class="chk"><input type="checkbox" name="ann" checked> 🔔 Báo trên app, học sinh bấm là vào phòng (khỏi quét mã)</label>' : ""}
+      ${API() && A.liveCan() ? `<label class="chk"><input type="checkbox" name="ann" checked> <span>🔔 Báo trên app, học sinh bấm là vào phòng (khỏi quét mã)${A.liveAuth() ? "" : ' <small class="muted">· máy này sẽ hỏi mật khẩu ADMIN một lần</small>'}</span></label>` : ""}
       ${old && old.f === f.id && old.code && Date.now() - old.at < 8 * 3600e3 ? `<button type="button" class="btn" id="lvBack">↩ Vào lại phòng ${esc(old.code)} đang mở</button>` : ""}
       <div class="row end"><button value="cancel" class="btn">Hủy</button><button type="button" class="btn primary" id="lvGo">Bắt đầu chiếu</button></div></form>`;
     document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
@@ -136,7 +136,7 @@
         <button type="button" class="btn lvSet2" data-a="set" aria-expanded="false" title="Học sinh được xem gì, bám câu hay tự làm, tổng kết">⚙ <u>Học sinh</u> <small class="lvNow"></small></button>
         <div class="lvPop" hidden>${room ? '<p>Học sinh làm câu nào</p><span class="lvG" role="group" aria-label="Học sinh làm câu nào"><button type="button" class="chip" data-g="0" title="Đưa cả lớp về câu đang chiếu và chuyển câu theo thầy">🎯 Bám câu chiếu</button><button type="button" class="chip" data-g="1" title="Mỗi em tự chọn câu trong đề, không bị kéo theo">🗺 Tự làm trong đề</button></span>' : ""}
           <p>Học sinh được phép</p><span class="lvG">${FLAGS.filter(([k]) => room || k !== "l").map(([k, t]) => `<button type="button" class="chip" data-f="${k}">${t}</button>`).join("")}</span>
-          ${room ? `${A.liveAuth() ? '<button type="button" class="chip" data-a="ann" title="Hiện thanh « Đang chiếu » trên app của học sinh">🔔 Báo trên app</button>' : ""}<button type="button" class="btn" data-a="sum">🏁 Tổng kết</button>` : ""}</div></footer>`;
+          ${room ? `${A.liveCan() ? '<button type="button" class="chip" data-a="ann" title="Hiện thanh « Đang chiếu » trên app của học sinh">🔔 Báo trên app</button>' : ""}<button type="button" class="btn" data-a="sum">🏁 Tổng kết</button>` : ""}</div></footer>`;
     document.body.append(o); document.body.classList.add("lvLive"); try { o.requestFullscreen?.().catch(() => {}); } catch {}
     const url = () => room ? home() + room.code : home() + `x-${f.id}-${st.c}-${(st.k ? 1 : 0) + (st.a ? 2 : 0) + (st.s ? 4 : 0)}-${qs.map(q => q.no.toString(36)).join(".")}`;
     const set = p => { Object.assign(st, p); if (room) net.send({ t: "set", p }) || A.toast("Đang mất mạng: sẽ gửi khi nối lại."); paint(); };
@@ -164,9 +164,14 @@
       $(".lvStat", o).innerHTML = h;
     };
     const announce = async (on, say) => { // báo lên app của học sinh; thôi chiếu, kết thúc hoặc đóng màn chiếu thì máy chủ tự gỡ
-      const b = $('[data-a="ann"]', o), w = A.liveAuth(); if (!room || !w) return;
+      const b = $('[data-a="ann"]', o), send = w => fetch(API() + "/live/announce", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: room.code, key: room.key, on, g: [f.subject, f.grade].filter(Boolean).join(" · "), ...w }), signal: AbortSignal.timeout(9000) });
+      if (!room) return;
       try {
-        const q = await fetch(API() + "/live/announce", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: room.code, key: room.key, on, g: [f.subject, f.grade].filter(Boolean).join(" · "), ...w }), signal: AbortSignal.timeout(9000) }), d = await q.json().catch(() => ({}));
+        let w = A.liveAuth(); if (!w) { await A.liveUnlock(); w = A.liveAuth(); if (!w) throw Error("chưa nhập mật khẩu ADMIN. Bấm ⚙ Học sinh › 🔔 để thử lại."); }
+        let q = await send(w), d = await q.json().catch(() => ({}));
+        if (q.status === 403 && /^Khóa ADMIN/.test(d.error || "")) { // khóa trên máy này đã cũ: lấy lại khóa đang lưu trên web
+          await A.liveUnlock(); const n = A.liveAuth(); if (n?.auth === w.auth) throw Error("khóa VIP đang lưu không còn đúng. Vào Giáo viên › VIP để nhập lại."); if (n) { q = await send(n); d = await q.json().catch(() => ({})); }
+        }
         if (!q.ok) throw Error(d.error || "máy chủ chưa nhận"); room.ann = on ? 1 : 0; A.store.set(SAVE, room); if (say) A.toast(on ? "🔔 Đã báo trên app. Học sinh bấm « Vào phòng » là vào." : "Đã gỡ thông báo trên app.");
       } catch (e) { A.toast("Chưa báo được trên app: " + e.message); }
       b?.classList.toggle("on", !!room.ann); b?.setAttribute("aria-pressed", !!room.ann);

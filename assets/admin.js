@@ -136,11 +136,11 @@
     if (vk) a.vk = await encTok(pw, vk, iter);
     return a;
   }
-  async function askPw(auth) {
+  async function askPw(auth, why = "Nhập mật khẩu ADMIN để mã hóa và lưu khóa cho mọi máy.") {
     if (PW) return PW;
     const p = await new Promise(res => { // hộp nhập trong trang (prompt() trên máy tính bảng không có ô nhập)
       const d = document.createElement("dialog"); d.className = "examDlg"; let v = null;
-      d.innerHTML = `<form method="dialog"><h3>🔐 Mật khẩu ADMIN</h3><p class="muted sm">Nhập mật khẩu ADMIN để mã hóa và lưu khóa cho mọi máy.</p><input id="pwI" type="password" autocomplete="current-password" style="width:100%"><div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button type="button" class="btn primary" id="pwOk">Xác nhận</button></div></form>`;
+      d.innerHTML = `<form method="dialog"><h3>🔐 Mật khẩu ADMIN</h3><p class="muted sm">${why}</p><input id="pwI" type="password" autocomplete="current-password" style="width:100%"><div class="row end"><button value="cancel" formnovalidate class="btn">Hủy</button><button type="button" class="btn primary" id="pwOk">Xác nhận</button></div></form>`;
       document.body.append(d); d.showModal(); const i = d.querySelector("#pwI"); setTimeout(() => i.focus(), 60);
       d.querySelector("#pwOk").onclick = () => { v = i.value; d.close(); }; i.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); v = i.value; d.close(); } };
       d.addEventListener("close", () => { d.remove(); res(v); });
@@ -151,6 +151,12 @@
   async function saveAuth(auth) {
     let oldSha; try { oldSha = (await readFile(AUTH_FILE)).sha; } catch {}
     await writeFile(AUTH_FILE, JSON.stringify(auth, null, 2) + "\n", oldSha, "Đặt mật khẩu ADMIN");
+  }
+  // nạp khóa máy chủ VIP đã lưu (mã hóa) trên web vào máy này, chỉ cần mật khẩu ADMIN
+  async function vipUnlock() {
+    const auth = await loadAuth(); if (!auth) throw Error("không tải được tệp mật khẩu, kiểm tra mạng."); if (!auth.vk) throw Error("web chưa lưu khóa VIP. Vào Giáo viên › VIP để nhập một lần.");
+    const pw = await askPw(auth, "Máy này chưa có khóa để báo lên app. Nhập mật khẩu ADMIN một lần, lần sau không hỏi nữa."); if (!pw) return "";
+    const k = await decTok(pw, auth, "vk"); if (!k) throw Error("không mở được khóa VIP đã lưu. Vào Giáo viên › VIP để nhập lại."); set(K.vk, k); return k;
   }
   function logout() { PW = ""; set(LK, ""); try { sessionStorage.removeItem(AUTH_SES); localStorage.removeItem(AUTH_SES); } catch {} A.toast("Đã đăng xuất ADMIN."); location.hash = "#/"; }
 
@@ -1564,5 +1570,5 @@ Quy tắc:
     }
     throw last;
   }
-  window.LHMAdmin = { open(api) { A = api; gate(); }, login, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiVeLai, load3D, aiQuestion, aiQuestions, aiSoan, aiGiai, aiRaw, saveMany, createFile, lessonAI, addAiKey, aiKeyInfo: () => ({ g: gKeys().length, c: !!cKey() }), reportAdd: b => vapi("/api/admin/report-add", b), aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
+  window.LHMAdmin = { open(api) { A = api; gate(); }, login, vipUnlock, saveQuestion, aiKh, aiStoryboard, aiTts, uploadImage, aiDiagram, aiPicture, aiPhoto, aiClip, aiTikz, aiVeLai, load3D, aiQuestion, aiQuestions, aiSoan, aiGiai, aiRaw, saveMany, createFile, lessonAI, addAiKey, aiKeyInfo: () => ({ g: gKeys().length, c: !!cKey() }), reportAdd: b => vapi("/api/admin/report-add", b), aiChat, setGeminiKey, hasAI: () => !!get(K.gm), hasGemini: () => gKeys().length > 0, keysText: () => keyList().join("\n"), checkKeys, aiUsed: () => aiUsed };
 })();
