@@ -433,6 +433,7 @@
     }
   }
   const NEWS = [
+    ["309", "02/01/2027", ["Toán 10, 11, 12 có mục Tài liệu thêm, nằm ngay sau các chương, gom các bài luyện thêm của từng bài"]],
     ["308", "02/01/2027", ["Toán 12: thêm 144 câu trắc nghiệm có lời giải ở nút Bài tập: Bài 8 (không gian tọa độ, 65 câu), Bài 12 (tích phân hàm ẩn, 9 câu), Bài 14 (mặt phẳng, 25 câu), Bài 15 (đường thẳng, 14 câu), Bài 16 (góc và khoảng cách, 11 câu), Bài 17 (mặt cầu, 20 câu)"]],
     ["307", "02/01/2027", ["Toán 12, Đề ôn thi, Ôn thi THPT QG: thêm 27 đề thi tốt nghiệp THPT từ năm 2017 đến năm 2023 (mã đề 102, 103, 104), mỗi đề 50 câu có hướng dẫn giải", "Vật lí 11: Bài 4 (dao động điều hòa) thêm 53 câu, Bài 25 (năng lượng điện và công suất điện) thêm 39 câu trắc nghiệm có lời giải, mở ở nút Bài tập"]],
     ["306", "02/01/2027", ["Toán 12, Đề ôn thi, Ôn thi THPT QG: thêm 9 đề thi tốt nghiệp THPT chính thức từ năm 2017 đến năm 2023 (mã đề 101), mỗi đề 50 câu có hướng dẫn giải", "Toán 9, Ôn thi vào lớp 10: thêm 5 đề tham khảo TP. Thủ Đức, mỗi đề 8 bài có lời giải và hình vẽ"]],
@@ -1529,6 +1530,8 @@
       if (!c.extra.has(key)) c.extra.set(key, []); c.extra.get(key).push(f);
     }
     if (other.extra.size) chs.push(other);
+    // Toán: bài luyện thêm vẫn nằm ở từng bài, đồng thời gom lại ở chương "Tài liệu thêm" cuối danh sách cho dễ tìm
+    if (subject === "Toán") { const ls = chs.flatMap(c => [...c.lessons, ...[...c.extra].map(([name, files]) => ({ name, files }))]).map(l => ({ name: l.name, files: l.files.filter(f => /\/luyen-tap-(tai-lieu-thay-minh|mo-rong)[^/]*$/.test(f.path)) })).filter(l => l.files.length); if (ls.length && !dyn.has("Tài liệu thêm")) chs.push({ name: "Tài liệu thêm", lessons: ls, extra: new Map() }); }
     const ds = [...dyn.values()].sort((a, b) => coll.compare(a.name, b.name)); ds.forEach(c => c.lessons.sort((a, b) => coll.compare(a.name, b.name)));
     return [...ds.filter(c => /^Kế hoạch/i.test(c.name)), ...chs, ...ds.filter(c => !/^Kế hoạch/i.test(c.name))];
   }
