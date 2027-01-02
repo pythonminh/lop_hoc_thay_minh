@@ -186,6 +186,9 @@ body:has(.toGrid) #tlFab{bottom:calc(72px + env(safe-area-inset-bottom))}
   function fab() {
     css(); if (document.getElementById("tlFab")) return;
     const b = document.createElement("button"); b.id = "tlFab"; b.type = "button"; b.title = "Trợ lý AI: hỏi bằng giọng nói hoặc gõ"; b.innerHTML = "<b>💬</b>"; b.setAttribute("aria-label", b.title);
+    // điện thoại, máy tính bảng: cuộn xuống đọc thì nút lánh đi, cuộn lên hoặc tới cuối trang thì hiện lại
+    let y0 = scrollY; addEventListener("scroll", () => { const y = scrollY, cuoi = y + innerHeight > document.documentElement.scrollHeight - 30; if (cuoi || y < 40 || y < y0 - 6) b.classList.remove("tlAn"); else if (y > y0 + 6) b.classList.add("tlAn"); else return; y0 = y; }, { passive: true });
+    addEventListener("hashchange", () => b.classList.remove("tlAn"));
     b.onclick = open; document.body.append(b); place();
   }
   function place() { const h = location.hash; document.body.classList.toggle("tlNo", /^#\/(thi|live)\//.test(h)); if (/^#\/(thi|live)\//.test(h) && box) close(); }

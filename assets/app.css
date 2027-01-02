@@ -1250,3 +1250,10 @@ dialog :is(input:not([type=checkbox]),select,textarea):focus{outline:none;border
 @media (min-width:761px) and (max-width:1279px){.nav:has(#meNav:not([hidden])) .vipn{max-width:130px}}
 @media (min-width:761px) and (max-width:1160px){.nav:has(#meNav:not([hidden])) a:is([data-nav=so],[data-nav=may]){font-size:0;gap:0;padding:7px 9px}}
 @media (min-width:761px) and (max-width:1000px){.nav:has(#meNav:not([hidden])) a[data-nav=me]{font-size:0;gap:0;padding:7px 9px}}
+/* nút Trợ lý: máy tính chừa lề hai bên để nút không đè lên danh sách; màn hình nhỏ nút lánh khi cuộn xuống */
+@media (min-width:1000px){body:not(.fsOn,.splitOn,.focusOn,.studioOn,.tlNo):has(#tlFab):not(:has(.qnav)) :is(main,.goBar:not(main *)){padding-left:76px;padding-right:76px}}
+@media (max-width:999.98px){#tlFab{transition:transform .2s,opacity .2s}#tlFab.tlAn{transform:translateY(90px);opacity:0;visibility:hidden;transition:transform .2s,opacity .2s,visibility 0s .2s}body:has(#tlFab):not(:has(.qnav)) main{padding-bottom:84px}}
+/* biểu tượng nét mảnh thay emoji (assets/icon.js) */
+.icT{display:none!important}.icE{display:inline-block;line-height:1;font-style:normal}.icE svg.i{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block}
+.pageT .icE,h2.h2 .icE{color:#2563eb;margin-right:4px}.pageT .icE svg.i,h2.h2 .icE svg.i{width:1.05em;height:1.05em;vertical-align:-.17em}.pageT .ic-1f4dd{color:#cf4708}
+.ic .icE{color:#2563eb}.ic-1f6a9{color:#d8443a}.ic-23fa{color:#d8443a}.btn.on .ic-23fa{color:inherit}#tlFab .icE svg.i{width:24px;height:24px;vertical-align:middle}#tlFab b{line-height:1}
