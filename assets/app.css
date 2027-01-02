@@ -1214,3 +1214,28 @@ dialog :is(input:not([type=checkbox]),select,textarea):focus{outline:none;border
 .stCols{gap:0 28px}
 .big3{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:999.98px){.big3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.big3{grid-template-columns:minmax(0,1fr)}}.bigcard.green{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:16px 20px}.bigcard.green .gT{flex:1 1 280px;display:grid;gap:2px;color:var(--ink)}.bigcard.green .gT span{color:var(--mute);font-size:14.5px}
 @media (max-width:999.98px){body:has(.qnav.sm) #tlFab{bottom:calc(58px + env(safe-area-inset-bottom))}body:has(.qnav.md) #tlFab{bottom:calc(min(40dvh,330px) + 10px)}body:has(.qnav.lg) #tlFab{display:none}}
+/* máy tính: bảng câu hỏi dừng cao hơn, nút Trợ lý nằm ngay dưới bảng nên không che câu hỏi, không bị bảng che */
+@media (min-width:1000px){body:not(.fsOn,.tlNo):has(#tlFab) .qnav:not(.sm){bottom:76px}}
+/* cụm nút đầu trang: một thanh kính mờ, nút đang chọn nổi màu */
+.nav a[data-nav] svg.i{opacity:.75}.nav a[data-nav]:is(.on,:hover) svg.i{opacity:1}
+.top .nav a.on{color:#fff;font-weight:700;background:linear-gradient(135deg,#1d4ed8,#0277b6);border-color:#ffffff47;box-shadow:0 4px 14px #0ea5e961,inset 0 1px 0 #ffffff59}
+.top .nav a.on[data-nav=de]{background:linear-gradient(135deg,#b93a0a,#d4500c);box-shadow:0 4px 14px #f973166b,inset 0 1px 0 #ffffff59}
+.top .nav a:focus-visible,.top .nav button:focus-visible{outline:2px solid #fcd34d;outline-offset:2px}
+@media (min-width:901px),(min-width:761px) and (pointer:fine){
+.top{padding-top:5px;padding-bottom:5px}
+.nav{gap:6px;padding:4px;border:1px solid #ffffff24;border-radius:24px;background:#ffffff14}
+.nav :is(a,button){display:inline-flex;align-items:center;gap:6px;border-color:transparent;transition:transform .18s cubic-bezier(.22,1,.36,1),background .18s,color .18s}
+.nav :is(a,button)[hidden]{display:none}
+.nav .nav-more-btn{display:none}
+.nav>a:not(.on),.nav-more>a:not(.on,.watchB),.nav .utilB{color:#ffffffe0}
+.nav>a:not(.on):hover,.nav-more>a:not(.on,.watchB):hover,.util:not(.open) .utilB:hover{color:#fff;background:#ffffff24}
+.nav>a .nav-quick-icon{display:inline-flex}
+.nav .util .utilPop button{display:flex}.nav .util .utilPop button[hidden]{display:none}
+}
+@media (min-width:1280px){.nav>a,.nav-more>:is(a,button),.nav .utilB{padding:7px 14px;font-size:14.5px}.admC .nav>a,.admC .nav-more>:is(a,button),.admC .nav .utilB{padding:7px 9px;font-size:13.5px}}
+@media (min-width:761px) and (max-width:1279px){.top .nav{gap:3px}}
+@media (min-width:761px) and (max-width:930px){.nav a:is([data-nav=so],[data-nav=may])::first-letter{font-size:0}.nav a:is([data-nav=so],[data-nav=may]){gap:0;padding:6px 8px}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.nav>a:hover,.nav-more>:is(a,button):hover,.nav .utilB:hover{transform:translateY(-1px)}.nav>a:active,.nav-more>:is(a,button):active,.nav .utilB:active{transform:scale(.97)}}
+/* ADMIN có thêm nút: màn hình vừa chỉ giữ biểu tượng ở các nút phụ để cụm nút nằm gọn một hàng */
+@media (min-width:761px) and (max-width:1160px){.admC .nav a:is([data-nav=so],[data-nav=may],[data-nav=soan]){font-size:0;gap:0;padding:7px 9px}}
+@media (min-width:761px) and (max-width:930px){.admC .nav .watchB{font-size:0;gap:0;padding:7px 9px}}
