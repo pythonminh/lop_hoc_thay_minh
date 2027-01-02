@@ -80,3 +80,10 @@ body .q.split>.draft:not(.big) { height: calc(100dvh - 16px - var(--st)); }
 @media (min-width:1000px) { .qnav { top: calc(72px + var(--st)); } body.fsOn .qnav { top: calc(10px + var(--st)); } body.fsOn:has(.examBar) .qnav { top: calc(70px + var(--st)); } }
 .examSpace { height: calc(64px + var(--st)); }
 @media print { #dinhTren { display: none; } .top { border-top: 0; } }
+/* Màn hình nhỏ: các nút Tiện ích nằm thẳng trong menu chức năng. */
+@media (max-width:760px), (max-width:900px) and (pointer:coarse) {
+  .top[data-compact-nav] .nav-more :is(.util,.utilPop) { display: contents; }
+  .top[data-compact-nav] .nav-more .utilB { display: none; }
+  .top[data-compact-nav] .nav-more .utilPop button:not([hidden]) { display: block; border: 1px solid #ffffff40; color: #fff; font-size: 13px !important; }
+  .top[data-compact-nav] .nav-more .utilPop .key:not([hidden]) { background: #ffd76a; color: #4a3300; border-color: #ffd76a; }
+}

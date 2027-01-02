@@ -29,3 +29,12 @@
   if (compact.addEventListener) compact.addEventListener("change", () => setOpen(false));
   else compact.addListener(() => setOpen(false));
 })();
+/* Menu Tiện ích trên máy tính (mã đáp án, cài app, QR, toàn màn hình). Màn hình nhỏ: các nút nằm thẳng trong menu chức năng. */
+(() => {
+  "use strict";
+  const box = document.getElementById("util"), btn = document.getElementById("utilBtn"); if (!box || !btn) return;
+  const set = on => { box.classList.toggle("open", on); btn.setAttribute("aria-expanded", String(on)); };
+  btn.addEventListener("click", e => { e.stopPropagation(); set(!box.classList.contains("open")); });
+  document.addEventListener("click", e => { if (!btn.contains(e.target)) set(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && box.classList.contains("open")) { set(false); btn.focus(); } });
+})();

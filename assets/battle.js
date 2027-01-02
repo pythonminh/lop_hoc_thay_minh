@@ -67,7 +67,7 @@
   async function open(args){
     const root=args.root, marker=location.hash;
     let shell;const alive=()=>location.hash===marker&&root.isConnected&&!!shell&&root.contains(shell);
-    root.innerHTML='<section class="bd-shell"><div class="bd-head"><h1>⚔️ Đấu trường đồng đội</h1><a class="btn" href="#/">Trang chủ</a></div><div class="bd-msg" role="status"></div><div id="bdBody"></div></section>';
+    root.innerHTML='<section class="bd-shell"><div class="bd-head"><h1>⚔️ Đấu trường đồng đội</h1></div><div class="bd-msg" role="status"></div><div id="bdBody"></div></section>';
     shell=$(root,".bd-shell");const box=$(root,"#bdBody"),msg=$(root,".bd-msg");
     const notice=(t,bad=false)=>{if(!alive())return;msg.textContent=t;msg.classList.toggle("err",bad);};
     if(args.code==="admin"){
@@ -105,7 +105,7 @@
         notice("Đang tải đề…");
         const d=await args.fromToken(args.token);if(!alive())return;
         const source=d.qs.filter(cleanQ); if(!source.length)throw Error("Đề không có câu chấm tự động.");
-        box.innerHTML='<h2>'+esc(d.title)+'</h2><form class="bd-form" id="bdCreate">'+
+        box.innerHTML='<h2>'+esc(d.title)+'</h2><form class="bd-form bd-cfg" id="bdCreate"><div class="bd-left">'+
           '<label>Tên trận đấu<input name="matchName" maxlength="100" value="'+esc(d.title)+'" required></label>'+
           '<label>Chế độ thi đấu<select name="mode"><option value="race">⚔️ Cuộc đua về đích</option><option value="penalty">⚽ Sút luân lưu</option></select></label>'+
           '<div class="bd-setting-grid"><label>Số học sinh mỗi đội<select name="size">'+Array.from({length:19},(_,i)=>i+2).map(n=>'<option value="'+n+'" '+(n===Math.min(5,Math.max(2,Math.floor(pool(source).length/2)))?"selected":"")+'>'+n+' vs '+n+'</option>').join("")+'</select></label>'+
@@ -113,21 +113,26 @@
           '<label data-race-field>Mốc về đích (số câu đúng của mỗi đội)<input name="goal" type="number" min="1" max="50" step="1" value="10" required></label>'+
           '<fieldset class="bd-filter"><legend>Loại câu hỏi trong bộ đề</legend><div class="bd-filter-options">'+Object.entries(typeLabels).map(([t,label])=>choice("qtype",t,label)).join("")+'</div></fieldset>'+
           '<fieldset class="bd-filter"><legend>Mức độ có trong ngân hàng</legend><div class="bd-filter-options">'+lv.map(l=>choice("qlevel",l,levelLabels[l])).join("")+'</div></fieldset>'+
-          '<div class="bd-config-summary" id="bdCount" aria-live="polite"></div><button class="btn primary big" type="submit">Tạo phòng đối kháng</button></form><p class="bd-rule" id="bdRule"></p><a class="btn" href="#/thi/'+esc(args.token)+'">Quay lại đề</a>';
+          '</div><aside class="bd-side"><h3>Tóm tắt trận đấu</h3><dl id="bdSum"></dl><div class="bd-config-summary" id="bdCount" aria-live="polite"></div><button class="btn primary big" type="submit">Tạo phòng đối kháng</button><p class="bd-rule" id="bdRule"></p></aside></form><a class="btn" href="#/thi/'+esc(args.token)+'">Quay lại đề</a>';
         const form=$(root,"#bdCreate"),field=n=>form.elements.namedItem(n),selected=n=>[...form.querySelectorAll('input[name="'+n+'"]:checked')].map(e=>e.value);
         if(args.admin){form.insertAdjacentHTML("afterbegin",'<label class="bd-admin-archive"><input name="archive" type="checkbox" '+(args.adminKey?"checked":"")+'> Lưu báo cáo đồng bộ ADMIN</label>');box.insertAdjacentHTML("beforeend",'<p><a class="btn" href="#/doi/admin">📋 Danh sách trận ADMIN</a></p>');if(!args.adminKey)form.insertAdjacentHTML("afterbegin",'<p class="bd-wait">Nhập khóa ADMIN VIP trong trang giáo viên để lưu báo cáo dùng chung. Nếu bỏ chọn lưu đồng bộ, phòng vẫn tạo được nhưng chỉ giữ theo hạn phòng giao lưu.</p>');}
+        const want={qtype:new Set(Object.keys(typeLabels)),qlevel:new Set(lv)};
+        for(const e of form.querySelectorAll("[name=qtype],[name=qlevel]"))e.addEventListener("input",()=>want[e.name][e.checked?"add":"delete"](e.value));
+        // loại, mức không còn câu nào thì tự bỏ chọn và mờ đi; có câu lại thì trả về lựa chọn cũ của Thầy
+        const paint=(name,v,n)=>{const c=form.querySelector('input[name="'+name+'"][value="'+v+'"]');form.querySelector('[data-count="'+name+":"+v+'"]').textContent="("+n+")";c.disabled=!n;c.checked=!!n&&want[name].has(v);};
         const getFilters=()=>({types:selected("qtype"),levels:selected("qlevel")});
         const getPool=()=>{const f=getFilters();return pool(source.filter(q=>f.types.includes(q.type)&&f.levels.includes(levelOf(q))));};
         const count=()=>{
-          const shoot=field("mode").value==="penalty",size=Number(field("size").value),seconds=Number(field("seconds").value),goal=Number(field("goal").value),filters=getFilters(),nq=getPool().length;
+          const shoot=field("mode").value==="penalty",size=Number(field("size").value),seconds=Number(field("seconds").value),goal=Number(field("goal").value),nOf=(t,l)=>pool(source.filter(q=>t(q.type)&&l(levelOf(q)))).length;
+          for(const t of Object.keys(typeLabels))paint("qtype",t,nOf(x=>x===t,x=>want.qlevel.has(x)));
+          for(const l of lv)paint("qlevel",l,nOf(x=>want.qtype.has(x),x=>x===l));
+          const filters=getFilters(),nq=getPool().length;
           form.querySelectorAll("[data-race-field]").forEach(el=>{el.hidden=shoot;el.querySelector("input,select").disabled=shoot;});
-          // Counts reflect the other filter, so an empty option is obvious but never silently substituted.
-          for(const t of Object.keys(typeLabels))form.querySelector('[data-count="qtype:'+t+'"]').textContent="("+pool(source.filter(q=>q.type===t&&filters.levels.includes(levelOf(q)))).length+")";
-          for(const l of lv)form.querySelector('[data-count="qlevel:'+l+'"]').textContent="("+pool(source.filter(q=>levelOf(q)===l&&filters.types.includes(q.type))).length+")";
           const needed=shoot?2*size*size:Math.max(2*size,2*goal);
           const valid=filters.types.length&&filters.levels.length&&(shoot||Number.isInteger(goal)&&goal>=1&&goal<=50)&&nq>=needed;
           const el=$(root,"#bdCount");el.classList.toggle("bd-insufficient",!valid);
           el.innerHTML='<b>'+nq+' câu phù hợp, không trùng</b><span>Cần ít nhất '+needed+' câu'+(shoot?' · '+(2*size)+' lượt · tối đa '+fmt(2*size*seconds*1000+Math.max(0,2*size-1)*3000)+' (gồm chuyển lượt)':' · Kết thúc khi về đích hoặc hết ngân hàng')+'</span>'+(valid?'':'<strong>Chưa đủ câu hoặc thiết lập chưa hợp lệ. Hãy đổi bộ lọc, số người hoặc mốc đích.</strong>');
+          $(root,"#bdSum").innerHTML=[['Chế độ',shoot?'⚽ Sút luân lưu':'⚔️ Cuộc đua về đích'],['Đội hình',size+' vs '+size],['Mỗi câu',seconds+' giây'],shoot?['Số lượt',size+' lượt mỗi đội']:['Về đích',goal+' câu đúng']].map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('');
           $(root,"#bdRule").textContent=shoot?size+' vs '+size+' · '+size+' lượt mỗi đội · mỗi lượt cả '+size+' bạn giải câu riêng trong '+seconds+' giây · bí mật chọn đúng một người tính bàn, mỗi bạn được chọn một lần · chỉ xem đúng/sai cá nhân sau trận · hòa nếu bằng bàn.':'Mỗi câu tối đa '+seconds+' giây, hết giờ tính sai · sai đủ 3 câu tạm dừng 3 phút · không giới hạn thời lượng trận cố định · đội chạm mốc về đích trước thắng; nếu hết câu, đội nhiều câu đúng hơn thắng.';
           form.querySelector("button").disabled=!valid;
         };

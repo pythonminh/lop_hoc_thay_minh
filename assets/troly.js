@@ -144,7 +144,7 @@
   function css() {
     if (document.getElementById("tlCss")) return;
     const st = document.createElement("style"); st.id = "tlCss"; st.textContent = `
-#tlFab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:0 16px 0 12px;height:48px;background:linear-gradient(135deg,#1f63b0,#12355b);color:#fff;font:700 15px/1 inherit;font-family:inherit;box-shadow:0 6px 18px #12355b55;cursor:pointer}
+#tlFab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;padding:0;width:48px;height:48px;background:linear-gradient(135deg,#1f63b0,#12355b);color:#fff;font:700 15px/1 inherit;font-family:inherit;box-shadow:0 6px 18px #12355b55;cursor:pointer}
 #tlFab b{font-size:22px}#tlFab:hover{filter:brightness(1.1)}
 body:has(.toGrid) #tlFab{bottom:calc(72px + env(safe-area-inset-bottom))}
 .fsOn #tlFab,.splitOn #tlFab,.focusOn #tlFab,.studioOn #tlFab,.tlNo #tlFab,.tlOpen #tlFab{display:none}
@@ -175,7 +175,7 @@ body:has(.toGrid) #tlFab{bottom:calc(72px + env(safe-area-inset-bottom))}
 .tlProg b{color:var(--ink);font-weight:600}.tlProg .ok{color:var(--green)}.tlProg .now{color:var(--blue);font-weight:700}
 .tlT{display:block;margin-top:4px;font-size:11.5px;color:var(--mute)}
 @keyframes tlPulse{50%{box-shadow:0 0 0 6px #e11d4833}}
-@media (max-width:600px){.tlBox{right:0;left:0;bottom:0;width:auto;height:88dvh;border-radius:18px 18px 0 0}#tlFab{padding:0 12px;height:46px}#tlFab span{display:none}}
+@media (max-width:600px){.tlBox{right:0;left:0;bottom:0;width:auto;height:88dvh;border-radius:18px 18px 0 0}#tlFab{width:46px;height:46px}}
 @media print{#tlFab,.tlBox{display:none}}`;
     document.head.append(st);
   }
@@ -185,7 +185,7 @@ body:has(.toGrid) #tlFab{bottom:calc(72px + env(safe-area-inset-bottom))}
   const $ = s => box.querySelector(s);
   function fab() {
     css(); if (document.getElementById("tlFab")) return;
-    const b = document.createElement("button"); b.id = "tlFab"; b.type = "button"; b.title = "Trợ lý AI: hỏi bằng giọng nói hoặc gõ"; b.innerHTML = "<b>💬</b><span>Trợ lý</span>";
+    const b = document.createElement("button"); b.id = "tlFab"; b.type = "button"; b.title = "Trợ lý AI: hỏi bằng giọng nói hoặc gõ"; b.innerHTML = "<b>💬</b>"; b.setAttribute("aria-label", b.title);
     b.onclick = open; document.body.append(b); place();
   }
   function place() { const h = location.hash; document.body.classList.toggle("tlNo", /^#\/(thi|live)\//.test(h)); if (/^#\/(thi|live)\//.test(h) && box) close(); }

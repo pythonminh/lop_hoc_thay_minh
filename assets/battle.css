@@ -72,3 +72,16 @@
 .bd-config-summary{display:grid;gap:5px;padding:12px;border:1px solid #7aa6d3;border-radius:10px;background:#e8f4ff;color:#17395f}
 .bd-config-summary.bd-insufficient{border-color:#d3a257;background:#fff1d6;color:#754306}
 @media(max-width:420px){.bd-setting-grid{grid-template-columns:1fr}.bd-form{gap:10px}}
+
+/* Trang tạo trận: trái cấu hình, phải tóm tắt; giữa trang. */
+.bd-shell:has(.bd-cfg){max-width:960px}
+.bd-form.bd-cfg{max-width:none;gap:14px 20px}.bd-cfg>:is(.bd-wait,.bd-admin-archive){grid-column:1/-1;margin:0}
+.bd-left,.bd-side{display:grid;gap:12px;align-content:start;min-width:0}
+.bd-side{padding:16px;border:1px solid #c6d6e8;border-radius:14px;background:var(--card,#fff);box-shadow:0 4px 16px #12355b14}
+.bd-side h3{margin:0;font-size:1.05rem}.bd-side dl{display:grid;gap:0;margin:0}.bd-side dl>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #e3ebf4}.bd-side dt{color:#5f7186}.bd-side dd{margin:0;font-weight:750;text-align:right}
+.bd-side .btn.big{width:100%;justify-content:center;text-align:center;min-height:48px}.bd-side .bd-rule{margin:0;font-size:.88rem;line-height:1.5}
+.bd-setting-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.bd-form .bd-choice:has(input:disabled){opacity:.5;cursor:not-allowed;background:#eef2f6}
+.bd-form :is(input:not([type=checkbox]),select):focus{outline:none;border-color:#60a5fa;box-shadow:0 0 0 3px #bfdbfe}
+@media(min-width:800px){.bd-form.bd-cfg{grid-template-columns:minmax(0,1fr) 320px;align-items:start}.bd-side{position:sticky;top:76px}}
+.bd-shell:has(.bd-cfg) .bd-msg:empty{min-height:0}.bd-shell:has(.bd-cfg) :is(.bd-head h1,#bdBody>h2){margin:4px 0}

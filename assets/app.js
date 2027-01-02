@@ -280,9 +280,13 @@
     mjQueue = mjQueue.then(async () => {
       for (let i = 0; i < 100 && !mjOk(); i++) await new Promise(r => setTimeout(r, 100));
       if (!mjOk()) { mjLo.add(el); return; }
-      if (window.MathJax?.typesetPromise && el.isConnected) { try { await MathJax.typesetPromise([el]); } catch (e) { console.warn(e); } }
+      if (window.MathJax?.typesetPromise && el.isConnected) { try { await MathJax.typesetPromise([el]); } catch (e) { console.warn(e); } optVua(el); }
     });
     return mjQueue;
+  }
+  // lưới 2×2: công thức rộng hơn ô thì câu đó về một cột
+  function optVua(el) {
+    for (const o of el.querySelectorAll(".opts:is(.s2,.s2w)")) if ([...o.children].some(b => { const r = b.getBoundingClientRect().right - 4; return r > 0 && [...b.querySelectorAll("mjx-container,img")].some(x => x.getBoundingClientRect().right > r); })) o.classList.remove("s2", "s2w");
   }
   function lazyTypeset(el) { if (io) io.observe(el); else typeset(el); }
 
@@ -432,7 +436,10 @@
       h.textContent = h.textContent.trim().replace(/\s*[.:]$/, "").replace(/^(bài )?giải$/i, "Lời giải"); sm.append(h); if (p !== g && !p.textContent.trim() && !p.childElementCount) p.remove(); body.append(...g.childNodes); d.className = "lgT"; d.append(sm, body); g.append(d);
     }
   }
+  // biểu tượng vẽ bằng SVG: nhiều máy thiếu phông nên ⛶, ☰ hiện thành ô vuông
+  const IC = (d => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, `<svg class="i" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v}</svg>`])))({ full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', exit: '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>', menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>' });
   const NEWS = [
+    ["313", "02/01/2027", ["Trang bài tập gọn lại: tên bài và nút làm bài một hàng, lọc câu một hàng; học liệu, công cụ, tuỳ chọn nằm trong « Bộ lọc & Tuỳ chọn ». Phương án ngắn xếp lưới 2×2", "Thanh đầu trang có menu Tiện ích (mã đáp án, QR, cài app, toàn màn hình); trang chủ có thẻ Vào nhanh; trang tạo trận Đấu trường chia hai cột", "Nút nổi không còn che số điện thoại và chân trang; biểu tượng không còn hiện thành ô vuông"]],
     ["312", "02/01/2027", ["Chiếu trực tiếp: ô « Báo trên app » luôn hiện; máy chưa có khóa thì chỉ cần gõ mật khẩu ADMIN một lần ngay lúc chiếu"]],
     ["311", "02/01/2027", ["Khi Thầy chiếu trực tiếp, app của học sinh hiện thanh « Đang chiếu »: bấm « Vào phòng » là vào ngay, khỏi quét mã QR. Học viên đã đăng nhập không phải gõ tên"]],
     ["310", "02/01/2027", ["Chiếu trực tiếp cho cả lớp: chọn được mức độ (nhận biết, thông hiểu, vận dụng, vận dụng cao) và số câu lấy ngẫu nhiên"]],
@@ -713,7 +720,7 @@
   matchMedia("(max-width:760px),(max-height:520px)").addEventListener?.("change", () => { try { syncUnlock(); } catch {} });
   function syncUnlock() {
     const b = $("#unlockBtn"); b.textContent = unlocked() ? "✓ Đáp án" : "🔑 Mã đáp án"; b.classList.toggle("on", unlocked());
-    const v = $("#vipBtn"); const sm = matchMedia("(max-width:760px),(max-height:520px)").matches;
+    const v = $("#vipBtn"); const sm = matchMedia("(max-height:520px) and (min-width:901px)").matches; // màn hình nhỏ: nút nằm trong menu chức năng nên đủ chỗ ghi cả chữ
     v.textContent = isAdmin() ? (sm ? "👑" : "👑 ADMIN") : previewVip() ? (sm ? "👀 VIP" : "👀 VIP (thầy)") : previewGuest() ? (sm ? "🙈 Khách" : "🙈 Khách (thầy)") : vip() ? (vipState.trial && !adminSession() ? "🎁 " : "⭐ ") + (sm ? (vipState.name || "").split(" ").pop() : vipState.name) : (sm ? "⭐" : "⭐ Đăng nhập"); v.classList.toggle("on", vip()); v.title = "Góc nhìn: " + (isAdmin() ? "ADMIN" : previewVip() ? "học sinh VIP" : previewGuest() ? "khách chưa đăng nhập" : "học sinh");
     let bar = $("#pvBar");
     const pvOn = previewVip() || previewGuest(), pvTxt = previewGuest() ? "🙈 Khách" : "👀 VIP";
@@ -803,7 +810,7 @@
   { const b = document.getElementById("fsBtn"), de = document.documentElement;
     if (b && (de.requestFullscreen || de.webkitRequestFullscreen)) {
       b.hidden = false;
-      const sync = () => { const on = !!fsEl(); b.textContent = on ? "🗗" : "⛶"; b.title = on ? "Thoát toàn màn hình (Esc)" : "Toàn màn hình (F11)"; b.classList.toggle("on", on); };
+      const sync = () => { const on = !!fsEl(); b.innerHTML = on ? IC.exit : IC.full; b.title = on ? "Thoát toàn màn hình (Esc)" : "Toàn màn hình (F11)"; b.classList.toggle("on", on); };
       b.onclick = () => { fsEl() ? exitFull() : goFull(); };
       ["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, sync)); sync();
     } }
@@ -819,8 +826,8 @@
   // thoát toàn màn hình bằng nút Back / vuốt: trả nháp về cỡ thường
   ["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => {
     if (fsEl()) return;
-    for (const b of document.querySelectorAll(".draft.big")) { b.classList.remove("big"); const w = b.querySelector('[data-a="big"]'); if (w) { w.textContent = "⛶"; w.title = "Toàn màn hình"; } }
-    document.querySelectorAll('.q.split .draft [data-a="big"]').forEach(w => { w.textContent = "⛶"; w.title = "Toàn màn hình"; });
+    for (const b of document.querySelectorAll(".draft.big")) { b.classList.remove("big"); const w = b.querySelector('[data-a="big"]'); if (w) { w.innerHTML = IC.full; w.title = "Toàn màn hình"; } }
+    document.querySelectorAll('.q.split .draft [data-a="big"]').forEach(w => { w.innerHTML = IC.full; w.title = "Toàn màn hình"; });
     document.body.classList.remove("draftBig");
   }));
   function focusDraft(card, box) {
@@ -875,7 +882,7 @@
     box.innerHTML = `<div class="dTabs"><button type="button" class="on" data-t="ve">🖊<span class="dl"> Bảng vẽ</span></button><button type="button" data-t="note">📝<span class="dl"> Ghi chú</span></button>
         <span class="dTools"><i data-c="#1b2a3a" class="on" style="--c:#1b2a3a"></i><i data-c="#1f63b0" style="--c:#1f63b0"></i><i data-c="#c0392b" style="--c:#c0392b"></i><i data-c="#1f9a63" style="--c:#1f9a63"></i><i data-c="hl" class="hlPen" style="--c:#ffe45c" title="Bút tô sáng (dạ quang)"></i>
         <select data-a="w" title="Nét"><option value="2">Mảnh</option><option value="3.5" selected>Vừa</option><option value="7">Đậm</option></select>
-        <button type="button" data-a="erase" title="Tẩy">🧽</button><button type="button" data-a="img" title="Chèn hình vào bảng vẽ (hoặc dán Ctrl+V, kéo thả)">🖼<span class="dl"> Hình</span></button><button type="button" data-a="zout" title="Thu nhỏ">➖</button><button type="button" data-a="zreset" title="Về 100%" class="zPct">100%</button><button type="button" data-a="zin" title="Phóng to">➕</button><button type="button" data-a="pan" title="Di chuyển bản vẽ (kéo bằng 1 ngón/chuột)">✋</button><select data-a="bg" title="Nền giấy"><option value="">▦ Trắng</option><option value="li">Ô li</option><option value="ot">Ô tập (ô lớn)</option><option value="thua">Hàng kẻ thưa</option><option value="day">Hàng kẻ dày</option><option value="cham">Hàng chấm</option><option value="oxy">Trục Oxy + ô</option></select><button type="button" data-a="undo" title="Hoàn tác">↶</button><button type="button" data-a="clear" title="Xóa hết">🗑</button></span><span class="dWin"><button type="button" data-a="qprev" class="qMv" title="Câu trước, vẫn giữ bảng nháp (Alt+←)">◀<span class="dl"> Câu trước</span></button><button type="button" data-a="qnext" class="qMv" title="Câu sau, vẫn giữ bảng nháp (Alt+→)"><span class="dl">Câu sau </span>▶</button><button type="button" data-a="big" title="Phóng to / thu nhỏ">⛶</button><button type="button" data-a="close" title="Đóng">✕</button></span></div>
+        <button type="button" data-a="erase" title="Tẩy">🧽</button><button type="button" data-a="img" title="Chèn hình vào bảng vẽ (hoặc dán Ctrl+V, kéo thả)">🖼<span class="dl"> Hình</span></button><button type="button" data-a="zout" title="Thu nhỏ">➖</button><button type="button" data-a="zreset" title="Về 100%" class="zPct">100%</button><button type="button" data-a="zin" title="Phóng to">➕</button><button type="button" data-a="pan" title="Di chuyển bản vẽ (kéo bằng 1 ngón/chuột)">✋</button><select data-a="bg" title="Nền giấy"><option value="">▦ Trắng</option><option value="li">Ô li</option><option value="ot">Ô tập (ô lớn)</option><option value="thua">Hàng kẻ thưa</option><option value="day">Hàng kẻ dày</option><option value="cham">Hàng chấm</option><option value="oxy">Trục Oxy + ô</option></select><button type="button" data-a="undo" title="Hoàn tác">↶</button><button type="button" data-a="clear" title="Xóa hết">🗑</button></span><span class="dWin"><button type="button" data-a="qprev" class="qMv" title="Câu trước, vẫn giữ bảng nháp (Alt+←)">◀<span class="dl"> Câu trước</span></button><button type="button" data-a="qnext" class="qMv" title="Câu sau, vẫn giữ bảng nháp (Alt+→)"><span class="dl">Câu sau </span>▶</button><button type="button" data-a="big" title="Phóng to / thu nhỏ">${IC.full}</button><button type="button" data-a="close" title="Đóng">✕</button></span></div>
       <div class="dPane" data-p="ve"><canvas></canvas></div>
       <div class="dPane" data-p="note" hidden><textarea placeholder="Ghi chú, tóm tắt, công thức… cho câu này (tự lưu trên máy)"></textarea></div>
       <p class="muted sm dHint">Nháp tự lưu trên máy này, không ảnh hưởng bài làm.</p>`;
@@ -1436,6 +1443,8 @@
   { let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(relabelLinks, 150); }).observe(document.getElementById("view") || document.body, { childList: true, subtree: true }); }
 
   /* ================= trang ================= */
+  document.addEventListener("click", e => { for (const d of document.querySelectorAll(".fOpt[open]")) if (!d.contains(e.target) || e.target.closest(".fPop .tools .btn")) d.open = false; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") for (const d of document.querySelectorAll(".fOpt[open]")) { d.open = false; d.firstElementChild.focus(); } });
   function setNav(k) { for (const a of document.querySelectorAll("[data-nav]")) a.classList.toggle("on", a.dataset.nav === k); }
   function crumbs(items) { return `<nav class="crumbs">${items.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join("<i>›</i>")}</nav>`; }
   const params = () => new URLSearchParams(location.hash.split("?")[1] || "");
@@ -1457,7 +1466,8 @@
       <div class="stBig"><span>TỔNG NGÂN HÀNG CÂU HỎI</span><b>${total.toLocaleString("vi")}</b><small>câu hỏi · ${sol.toLocaleString("vi")} câu có lời giải</small></div>
       <div class="stTri"><div><b>${ex.length.toLocaleString("vi")}</b><span>đề ôn thi, kiểm tra</span></div><div><b>${sum(ex).toLocaleString("vi")}</b><span>câu nằm trong các đề</span></div><div><b>${fs.filter(f => f.kind !== "exam" && n(f) > 0).length.toLocaleString("vi")}</b><span>bộ bài luyện theo bài, dạng</span></div></div>
       <div class="stChips">${types}</div>
-      <div class="stCols"><div><h3>Theo loại tài liệu</h3>${rows(byKind, Math.max(1, ...byKind.map(x => x[1])))}</div><div><h3>Theo môn và lớp</h3>${rows(bySG, Math.max(1, ...bySG.map(x => x[1])))}</div></div>
+      <h3 class="stH">Theo loại tài liệu</h3><div class="stKind">${byKind.map(([k, a, b], i) => `<span style="--c:${COL[i % COL.length]}"><b>${esc(k)}</b><small>${a.toLocaleString("vi")} tệp${b ? ` · ${b.toLocaleString("vi")} câu` : ""}</small></span>`).join("")}</div>
+      <h3 class="stH">Theo môn và lớp</h3><div class="stCols">${rows(bySG, Math.max(1, ...bySG.map(x => x[1])))}</div>
       <p class="muted sm stFoot">${grades}</p></section>`;
   }
 
@@ -1476,22 +1486,26 @@
     setNav("");
     const nQ = files().reduce((a, f) => a + countQ(f), 0), nExam = files().filter(f => f.kind === "exam").length;
     const last = store.get("lhm-recent", []).map(id => S.byId.get(id)).filter(f => f && (f.kind !== "kh" || isAdmin()) && seeGroup(f)).slice(0, 4);
+    const thiDau = last.find(f => !f.local && (f.counts?.TN || 0) + (f.counts?.DS || 0) + (f.counts?.TLN || 0) >= 20);
     view().innerHTML = `
       <section class="hero">
         <div><p class="eyebrow">Toán &amp; Vật lí · Lớp 10–12</p>
         <h1>Học chắc kiến thức.<br>Tự tin làm bài.</h1>
         <p class="lead">Luyện bài tập theo từng chương, làm đề ôn thi giữa kì – cuối kì, xem đáp án và lời giải chi tiết.</p>
         <p class="stats"><b>${nQ.toLocaleString("vi")}</b> câu hỏi · <b>${nExam}</b> đề ôn thi</p></div>
+        <nav class="hQuick" aria-label="Vào nhanh"><h2>Vào nhanh</h2>
+          ${last.length ? last.slice(0, 3).map(f => `<a href="#/f/${f.id}"><i>${f.kind === "exam" ? "📝" : "📘"}</i><span><b>${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}</b><small>${esc([f.kind === "exam" ? "" : f.title, monLop(f)].filter(Boolean).join(" · "))}</small></span></a>`).join("") : `<a href="#/bai"><i>📘</i><span><b>Chọn bài để luyện</b><small>Theo môn, lớp, chương</small></span></a><a href="#/de"><i>📝</i><span><b>Làm đề ôn thi</b><small>Giữa kì, cuối kì, tốt nghiệp</small></span></a>`}
+          <a href="${thiDau ? `#/doi/new/${thiDau.id}-10-e` : "#/bai"}"><i>⚔️</i><span><b>Tạo phòng thi đấu</b><small>${thiDau ? "Từ bài vừa mở: " + esc(thiDau.kind === "exam" ? thiDau.title : lessonName(thiDau.lesson || thiDau.chapter)) : "Mở một bài rồi bấm Đấu đội"}</small></span></a>
+        </nav>
       </section>
       ${statsHtml()}
       <section class="big3">
         <a class="bigcard blue" href="#/bai"><span class="ic">📘</span><b>Bài Học theo chương</b><span>Chọn môn, lớp, chương rồi luyện từng bài, từng dạng.</span></a>
         <a class="bigcard amber" href="#/de"><span class="ic">📝</span><b>Đề ôn thi – kiểm tra</b><span>Đề giữa kì, cuối kì I và II. Làm có tính giờ.</span></a>
         ${[...new Set(files().filter(f => f.term === "THPT").map(mon))].sort(monOrder).map(x => `<a class="bigcard red" href="${esc(hashWith("#/de", { s: x }))}"><span class="ic">🎯</span><b>${esc(x)}</b><span>${files().filter(f => f.term === "THPT" && mon(f) === x).length} đề ôn thi tốt nghiệp theo cấu trúc mới, làm có tính giờ.</span></a>`).join("")}
-        <div class="bigcard green"><span class="ic">🔑</span><b>Đáp án &amp; lời giải</b><span><b>Đáp án:</b> nhập mã thầy gửi qua Zalo.<br><b>Lời giải:</b> dành cho học viên VIP.</span>
+        <div class="bigcard green"><span class="ic">🔑</span><span class="gT"><b>Đáp án &amp; lời giải</b><span><b>Đáp án:</b> nhập mã thầy gửi qua Zalo. <b>Lời giải:</b> dành cho học viên VIP.</span></span>
           <span class="row"><button class="btn sm" type="button" id="homeKey">${unlocked() ? "✓ Đã mở đáp án" : "🔑 Nhập mã"}</button><button class="btn sm vipb" type="button" id="homeVip">${isAdmin() ? "👑 ADMIN" : previewVip() ? "👀 VIP (thầy)" : vip() ? "⭐ " + esc(vipState.name) : "⭐ Đăng nhập HS / ADMIN"}</button><button class="btn sm primary trialBtn" type="button"${trialOn && !vip() ? "" : " hidden"}>🎁 Trải nghiệm 3 ngày</button></span></div>
-      </section>
-      ${last.length ? `<section><h2 class="h2">Mở gần đây</h2><div class="recent">${last.map(f => `<a href="#/f/${f.id}"><b>${esc(f.title)}</b><span>${esc([monLop(f), f.term === "THPT" ? "" : f.kind === "exam" ? TERM_NAME[f.term] : lessonName(f.lesson || f.chapter)].filter(Boolean).join(" · "))}</span></a>`).join("")}</div></section>` : ""}`;
+      </section>`;
     $("#homeKey").onclick = openUnlock; $("#homeVip").onclick = openVip;
   }
 
@@ -1572,7 +1586,8 @@
     document.body.classList.toggle("goHead", ok); fl.style.left = ok ? x + "px" : "";
   }
   function goBar() {
-    let bar = $("#goBar"); if (!bar) { bar = document.createElement("nav"); bar.id = "goBar"; bar.className = "goBar"; bar.setAttribute("aria-label", "Quay lại, lên mục trên"); view().before(bar); }
+    let bar = $("#goBar"); if (!bar) { bar = document.createElement("nav"); bar.id = "goBar"; bar.className = "goBar"; bar.setAttribute("aria-label", "Quay lại, lên mục trên"); view().before(bar); goBar.io?.observe(bar); }
+    if (bar.nextElementSibling !== view()) view().before(bar); // trang bài tập đặt thanh này chung hàng với tên bài
     const h = location.hash.split("?")[0] || "#/", p = params(), cur = location.hash;
     if (HIST.length > 1 && HIST[HIST.length - 2] === cur) { const from = HIST.pop(); S.backFrom = /^#\/f\/([^?]+)/.exec(from)?.[1] || ""; } // vừa quay lại
     else { S.backFrom = ""; if (HIST[HIST.length - 1] !== cur) HIST.push(cur); }
@@ -1908,11 +1923,13 @@
     if (!f) { view().innerHTML = `<p class="muted">Không tìm thấy tệp. <a href="#/">Về trang chủ</a></p>`; return; }
     setNav(f.local ? "may" : f.kind === "exam" ? "de" : "bai"); if (!f.local) remember(id); document.body.classList.toggle("dRieng", !!f.local);
     const back = f.local ? [["Trên máy", "#/may"]] : f.kind === "exam" ? [["Đề ôn thi", hashWith("#/de", { s: mon(f), ...(lop(f) && { g: f.grade }) })]] : [["Bài Học", hashWith("#/bai", { s: f.subject, g: f.grade })]];
+    const bar0 = $("#goBar"), goiGon = !isAdmin() && (f.kind === "de" || f.kind === "dang" || f.kind === "exam"); if (bar0 && view().contains(bar0)) view().before(bar0);
     view().innerHTML = crumbs([...back, [monLop(f), null], ...(f.term === "THPT" || f.local ? [] : [f.kind === "exam" ? [TERM_NAME[f.term], null] : [f.chapter, hashWith("#/bai", { s: f.subject, g: f.grade, b: f.id })]])]) +
-      `<h1 class="pageT">${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}${countQ(f) && !f.local ? starBtn(f) : ""}</h1>${f.kind !== "exam" ? `<p class="sub">${esc(f.title)}</p>` : ""}${sibBar(f)}<p class="loading">Đang tải câu hỏi…</p>`;
+      `<div class="fHead"><div class="fT"><h1 class="pageT">${esc(f.kind === "exam" ? f.title : lessonName(f.lesson || f.chapter))}${countQ(f) && !f.local ? starBtn(f) : ""}</h1><p class="sub">${esc([f.kind !== "exam" && f.title, monLop(f)].filter(Boolean).join(" · "))}</p></div><div class="fAct"></div></div>${sibBar(f)}<p class="loading">Đang tải câu hỏi…</p>`;
+    view().classList.toggle("fGon", goiGon); if (bar0 && !bar0.hidden) view().querySelector(".fHead").prepend(bar0);
     // trang có thể bị vẽ lại trong lúc tải (phiên VIP vừa xác nhận, học sinh bấm sang bài khác): lượt cũ dừng, không đụng trang mới
     const ld = view().querySelector(".loading"), gt = view().querySelector(".sibBar .gTab"), gc = gt?.querySelector(".has,[aria-current]"); if (gc) gt.scrollLeft = gc.offsetLeft - gt.offsetLeft - 40; // điện thoại: kéo tới nhóm đang xem
-    let doc; try { doc = await loadDoc(f); } catch (e) { ld.textContent = e.message; return; }
+    let doc; try { doc = await loadDoc(f); } catch (e) { view().classList.remove("fGon"); ld.textContent = e.message; return; }
     if (!ld.isConnected) return;
     if (location.hash.split("?")[0] !== "#/f/" + id) return;
     if (f.live && f.kind === "exam") view().querySelector("h1.pageT").firstChild.data = f.title; // tên thật đọc từ nội dung đề
@@ -1932,17 +1949,17 @@
       if (pend) { store.del(RM); const a = {}; for (const q of doc.qs) { const v = pend[q.ono || q.no]; if (v !== undefined) a[q.no] = q.type === "TN" && q.oord ? q.oord.indexOf(+v) : v; } store.set(PKEY, a); } }
     const ctx = { tikz: [] };
     const types = [...new Set(doc.qs.map(q => q.type))].sort((a, b) => Object.keys(TYPE_NAME).indexOf(a) - Object.keys(TYPE_NAME).indexOf(b));
-    const fbar = doc.qs.length ? `<div class="fbar"><div class="filters"><button class="chip goC" type="button" data-back title="Quay lại trang vừa xem" aria-label="Quay lại"${HIST.length > 1 ? "" : " disabled"}>← Quay lại</button><a class="chip goC" href="${esc($("#goBar a")?.getAttribute("href") || "#/")}">${esc($("#goBar a")?.textContent || "↑")}</a><button class="chip tocBtn" type="button">☰ Mục lục</button>${canFs() ? '<button class="chip fsChip" type="button" title="Phần câu hỏi chiếm hết màn hình">⛶ Toàn màn hình</button>' : ""}<button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div><div class="pbar"><span id="pbarFill"></span></div></div>` : "";
+    const fbar = doc.qs.length ? `<div class="fbar"><div class="filters"><button class="chip goC" type="button" data-back title="Quay lại trang vừa xem" aria-label="Quay lại"${HIST.length > 1 ? "" : " disabled"}>← Quay lại</button><a class="chip goC" href="${esc($("#goBar a")?.getAttribute("href") || "#/")}">${esc($("#goBar a")?.textContent || "↑")}</a><button class="chip tocBtn" type="button">${IC.menu} Mục lục</button>${canFs() ? '<button class="chip fsChip" type="button" title="Phần câu hỏi chiếm hết màn hình">' + IC.full + ' Toàn màn hình</button>' : ""}<button class="chip on" data-t="">Tất cả <small>${doc.qs.length}</small></button>${types.map(t => `<button class="chip" data-t="${t}">${TYPE_NAME[t]} <small>${doc.qs.filter(q => q.type === t).length}</small></button>`).join("")}<button class="chip markChip" data-t="mark">🔖 Ôn lại <small id="markN">0</small></button></div>${goiGon ? `<details class="fOpt"><summary class="chip">${IC.gear} <span>Bộ lọc &amp; Tuỳ chọn</span> ▾</summary><div class="fPop"></div></details>` : ""}<div class="pbar"><span id="pbarFill"></span></div></div>` : "";
     // ADMIN: công cụ quản lý gom vào menu 🛠 Công cụ (và các nút tệp GitHub, xem secTools) để phần câu hỏi hiện cao hơn; học sinh, trưởng nhóm giữ nguyên
     const keepB = f.local ? "" : `<button class="btn" id="keepBtn" type="button" title="Tải bài này về máy và cất vào thư mục của mình">📁 Cất vào thư mục</button>`, recB = '<button class="btn" data-rec type="button" title="Quay màn hình và/hoặc ghi âm, lưu trên máy">⏺ Ghi hình</button>';
     const liveB = '<button class="btn" id="liveBtn" title="Chiếu từng câu kèm mã QR, học sinh quét để làm đúng câu đang chiếu">📡 Chiếu trực tiếp</button>', rwB = '<button class="btn" id="rwBtn" title="Cho AI viết lại câu trong đề này (xem trước, không xóa câu)">✨ AI viết lại</button>';
     const duelB = '<button class="btn duelBtn" id="duel" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button>', moreB = '<button class="btn moreB" type="button" aria-expanded="false">⋯ Thêm</button>', sumB = '<button class="btn" id="summaryBtn">📊 Tổng kết</button>';
     const admMenu = `<details class="admMenu"><summary class="btn" title="Mức độ, đánh giá, AI viết lại, thêm câu, lọc trùng, sửa tệp… (chỉ ADMIN)">🛠 Công cụ <small>▾</small></summary><div class="admPop"><button class="btn" id="lvBtn" type="button" title="Gán mức độ cho các câu (AI gợi ý, sửa tay được) – ADMIN">🏷 Mức độ</button><button class="btn" id="rtBtn" type="button" title="Học sinh chấm sao từng câu; AI đề xuất đổi mức độ – ADMIN">⭐ Đánh giá</button>${rwB}<a class="btn addW" href="#/admin?p=${encodeURIComponent(f.path)}" title="Gửi Word, .tex, PDF, ảnh hoặc ra lệnh cho Gemini/Claude, rồi đưa thêm câu vào đề này (ADMIN)">🤖 Thêm từ Word, ảnh</a><button class="btn" id="ddBtn" type="button" title="AI/máy tìm câu gần giống nhau trong đề và xóa bớt (ADMIN)">🧹 Lọc câu trùng</button>${keepB}${recB}</div></details>`;
-    const btns = (isLeaderUser() ? liveB + rwB : "") + duelB + keepB + recB + moreB + sumB;
+    const btns = (isLeaderUser() ? liveB + rwB : "") + (goiGon ? "" : duelB) + keepB + recB + (goiGon ? "" : moreB) + sumB, lamB = '<button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button>';
     // ADMIN: nút làm bài đặt chung một hàng với hàng lọc (chip nhỏ), không còn hàng .tools riêng
     const admAct = isAdmin() && doc.qs.length ? `<button class="chip act pri" id="startExam" type="button" title="Làm bài có tính giờ">⏱ Làm bài</button><button class="chip act" id="assign" type="button" title="Giao đề cho học sinh">🔗 Giao đề</button><button class="chip act" id="liveBtn" type="button" title="Chiếu từng câu kèm mã QR, học sinh quét để làm đúng câu đang chiếu">📡 Chiếu</button><button class="chip act duelBtn" id="duel" type="button" title="Chọn số câu, mức độ rồi gửi link thách bạn bè">⚔️ Thách đấu</button><button class="chip act" id="summaryBtn" type="button" title="Tổng kết luyện tập">📊 Tổng kết</button>${admMenu.replace('<summary class="btn"', '<summary class="chip act"')}<button class="chip act" id="resetPractice" type="button" hidden>↺ Làm lại</button>${seeKey(f) ? "" : '<button class="chip act" id="keyHint" type="button">🔑 Mở đáp án</button>'}${vipFor(f) ? "" : '<button class="chip act" id="vipHint" type="button">⭐ VIP</button>'}<span class="muted sm actPg" id="progress"></span><span id="pgState"></span><span class="actSep" aria-hidden="true"></span>` : "";
     const tools = isAdmin() ? "" : doc.qs.length ? `<div class="tools">
-        <div class="row"><button class="btn primary" id="startExam">⏱ Làm bài có tính giờ</button><button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${btns}<button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span><span id="pgState"></span>${seeKey(f) ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vipFor(f) ? "" : `<button class="btn ghost" id="vipHint">${student() ? "🔒 Lời giải ngoài gói" : "⭐ VIP: lời giải"}</button>`}</div></div>` : "";
+        <div class="row">${goiGon ? "" : lamB}<button class="btn" id="assign">🔗 Giao đề cho học sinh</button>${btns}<button class="btn" id="resetPractice" hidden>↺ Làm lại bài</button><span class="muted sm" id="progress"></span><span id="pgState"></span>${seeKey(f) ? "" : '<button class="btn ghost" id="keyHint">🔑 Mở đáp án</button>'}${vipFor(f) ? "" : `<button class="btn ghost" id="vipHint">${student() ? "🔒 Lời giải ngoài gói" : "⭐ VIP: lời giải"}</button>`}</div></div>` : "";
     // ---- chia theo dạng: \dangbt{...} đứng riêng hoặc gắn trong câu ----
     const groups = []; let cur = null;
     const openDang = name => { name = name.trim(); if (!name || (cur && cur.name === name)) return; cur = groups.find(g => g.name === name) || (groups.push({ name, n: 0, no: groups.length + 1 }), groups[groups.length - 1]); };
@@ -1980,10 +1997,20 @@
       else body += questionHTML(multi || isOn(f) ? { ...n.q, dang: "" } : n.q, f, ctx, "practice").replace('<article class="q"', `<article data-d="${multi && it.g ? it.g.no : ""}" class="q"`);
     }
     const listD = groups.filter(g => g.n); // dạng chưa có câu nào thì không đưa vào danh sách chọn
-    const dangNav = multi && listD.length && !isOn(f) ? `<nav class="dangNav" hidden><div class="dnBox"><header><b>📂 Chọn dạng bài</b><button type="button" class="dnX" aria-label="Đóng">✕</button></header><div class="dnL"><button type="button" class="dchip all" data-d=""><span>☰</span><em>Tất cả các dạng</em><small>${doc.qs.length} câu</small></button>${listD.map(g => `<button type="button" class="dchip" data-d="${g.no}"><span>${g.no}</span><em>${esc(g.name)}</em><small>${g.n} câu</small></button>`).join("")}</div></div></nav>` : "";
-    const poH = canPo ? `<details class="pOpt"${sessionStorage.getItem("lhm-popt-open") ? " open" : ""}><summary>⚙ Tuỳ chọn luyện tập</summary><div class="poBody"><label><input type="checkbox" data-po="q"${po.q ? " checked" : ""}> Trộn thứ tự câu hỏi</label>${doc.qs.some(q => q.type === "TN") ? `<label><input type="checkbox" data-po="o"${po.o ? " checked" : ""}> Trộn thứ tự phương án (phần 1)</label>` : ""}<label><input type="checkbox" data-po="h"${po.h ? " checked" : ""}> Ẩn các câu đã làm đúng</label><span class="poBtns"><button type="button" class="btn sm primary" id="poRedo" disabled>Làm lại câu chưa đúng</button><button type="button" class="btn sm poRst" id="poReset">Làm lại từ đầu</button></span></div></details>` : "";
+    const dangNav = multi && listD.length && !isOn(f) ? `<nav class="dangNav" hidden><div class="dnBox"><header><b>📂 Chọn dạng bài</b><button type="button" class="dnX" aria-label="Đóng">✕</button></header><div class="dnL"><button type="button" class="dchip all" data-d=""><span>${IC.menu}</span><em>Tất cả các dạng</em><small>${doc.qs.length} câu</small></button>${listD.map(g => `<button type="button" class="dchip" data-d="${g.no}"><span>${g.no}</span><em>${esc(g.name)}</em><small>${g.n} câu</small></button>`).join("")}</div></div></nav>` : "";
+    const poH = canPo ? `<details class="pOpt"${goiGon || sessionStorage.getItem("lhm-popt-open") ? " open" : ""}><summary>⚙ Tuỳ chọn luyện tập</summary><div class="poBody"><label><input type="checkbox" data-po="q"${po.q ? " checked" : ""}> Trộn thứ tự câu hỏi</label>${doc.qs.some(q => q.type === "TN") ? `<label><input type="checkbox" data-po="o"${po.o ? " checked" : ""}> Trộn thứ tự phương án (phần 1)</label>` : ""}<label><input type="checkbox" data-po="h"${po.h ? " checked" : ""}> Ẩn các câu đã làm đúng</label><span class="poBtns"><button type="button" class="btn sm primary" id="poRedo" disabled>Làm lại câu chưa đúng</button><button type="button" class="btn sm poRst" id="poReset">Làm lại từ đầu</button></span></div></details>` : "";
     $(".loading").remove();
     view().insertAdjacentHTML("beforeend", tools + (doc.qs.length && !f.local && !adminSession() && !leaderGroup() ? watchNote("Thầy xem được em đang làm bài này, câu nào đúng, câu nào sai.") : "") + (admAct ? fbar.replace('<button class="chip tocBtn"', admAct + '<button class="chip tocBtn"') : fbar) + poH + dangNav + `<div class="doc">${body || '<p class="muted">Tệp chưa có nội dung.</p>'}</div>`);
+    if (goiGon) { // hàng 1: tên bài + nút làm bài; hàng 2: lọc câu; mọi thứ khác nằm trong Bộ lọc & Tuỳ chọn
+      const pop = view().querySelector(".fPop"), fo = pop?.parentNode, v = view(); if (!pop) v.classList.remove("fGon");
+      else {
+        v.querySelector(".fAct").innerHTML = lamB + duelB;
+        for (const [t, s] of [["Học liệu của bài", ".sibBar"], ["Luyện tập", ".pOpt"], ["Công cụ", ".tools"], ["", ".watchNote"]]) { const e = v.querySelector(s); if (!e) continue; if (t) pop.insertAdjacentHTML("beforeend", `<h4>${t}</h4>`); pop.append(e); }
+        pop.insertAdjacentHTML("afterbegin", '<h4>Loại câu</h4><div class="row fLoai"></div>'); // bản sao của hàng lọc, dùng khi màn hình hẹp không hiện đủ
+        fo.addEventListener("toggle", () => { if (!fo.open) return; const w = pop.querySelector(".fLoai"); w.textContent = ""; for (const c of v.querySelectorAll(".filters .chip[data-t]")) { const b = document.createElement("button"); b.type = "button"; b.className = "chip" + (c.classList.contains("on") ? " on" : ""); b.innerHTML = c.innerHTML.replace(/ id="[^"]*"/g, ""); b.onclick = () => { fo.open = false; c.click(); }; w.append(b); } });
+        if (sessionStorage.getItem("lhm-fopt")) { sessionStorage.removeItem("lhm-fopt"); fo.open = true; }
+      }
+    }
     view().querySelector(".fbar [data-back]")?.addEventListener("click", () => history.back());
     if (f.kind === "lt" || f.kind === "pp") { view().querySelector(".doc").classList.add("ltDoc"); view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(boxLT); if (f.kind === "pp") soVD(view().querySelector(".doc")); lgKhoa(view().querySelector(".doc"), f); ltTatCa(view().querySelector(".doc")); }
     else view().querySelectorAll(".doc>.prose:not(.cluster)").forEach(p => { if (p.querySelector(".box-h")) boxLT(p); }); // phương pháp, ví dụ mẫu đặt ngay trong trang dạng bài
@@ -2028,7 +2055,7 @@
     const dNav = view().querySelector(".dangNav");
     if (dNav) {
       view().querySelector(".filters .tocBtn").insertAdjacentHTML("afterend", '<button type="button" class="chip dangB" title="Chọn dạng bài">📂 <span></span> ▾</button>');
-      view().querySelector(".doc").insertAdjacentHTML("afterend", '<div class="dangNext row center" hidden><button type="button" class="btn" data-d="">☰ Tất cả các dạng</button><button type="button" class="btn primary"></button></div>');
+      view().querySelector(".doc").insertAdjacentHTML("afterend", '<div class="dangNext row center" hidden><button type="button" class="btn" data-d="">' + IC.menu + ' Tất cả các dạng</button><button type="button" class="btn primary"></button></div>');
       const db = view().querySelector(".dangB"), shut = () => { dNav.hidden = true; db.focus({ preventScroll: true }); };
       const pick = no => {
         fDang = no; applyFilter(); const bar = view().querySelector(".fbar"), first = (no && view().querySelector(`.doc .dangH[data-d="${no}"],.doc .q[data-d="${no}"]`)) || view().querySelector(".doc");
@@ -2051,14 +2078,14 @@
     }
     const pOpt = view().querySelector(".pOpt");
     if (pOpt) {
-      pOpt.addEventListener("toggle", () => pOpt.open ? sessionStorage.setItem("lhm-popt-open", "1") : sessionStorage.removeItem("lhm-popt-open"));
+      if (!goiGon) pOpt.addEventListener("toggle", () => pOpt.open ? sessionStorage.setItem("lhm-popt-open", "1") : sessionStorage.removeItem("lhm-popt-open"));
       for (const c of pOpt.querySelectorAll("input[data-po]")) c.onchange = () => {
         const k = c.dataset.po; poSet(f, k, c.checked);
         if (k === "h") { hideOk = c.checked; applyFilter(); return; }
         const cur = store.get(PKEY, {}), orig = {}; // giữ bài đã làm: ghi lại theo số câu gốc, phương án gốc rồi vẽ lại đề
         for (const q of doc.qs) { const v = cur[q.no]; if (v !== undefined) orig[q.ono || q.no] = q.type === "TN" && q.oord ? q.oord[+v] : v; }
         if (Object.keys(orig).length) store.set("lhm-remap-" + f.id, orig);
-        store.del("lhm-mix-" + f.id); route();
+        store.del("lhm-mix-" + f.id); if (goiGon) sessionStorage.setItem("lhm-fopt", "1"); route();
       };
     }
     if (hideOk) applyFilter();
@@ -2074,7 +2101,7 @@
     });
     if ($("#startExam")) { $("#startExam").onclick = () => examDialog(f, doc, false); $("#assign").onclick = async () => { await loadQr(); examDialog(f, doc, true); }; $("#duel").onclick = async () => { await loadQr(); examDialog(f, doc, "duel"); }; const liv = $("#liveBtn"); if (liv) liv.onclick = async () => { try { await loadLive(); await window.LHMLive.start(liveApi(), f); } catch (e) { toast("Không mở được: " + (e?.message || e)); } }; const lvb = $("#lvBtn"); if (lvb) lvb.onclick = () => levelDialog(f, doc); const rtb = $("#rtBtn"); if (rtb) rtb.onclick = () => rateDialog(f, doc); const rwb = $("#rwBtn"); if (rwb) rwb.onclick = () => rewriteDialog(f, doc); const ddb = $("#ddBtn"); if (ddb) ddb.onclick = () => dedupeDialog(f, doc); }
     if ($("#duel") && !f.local && doc.qs.some(q=>["TN","DS","TLN"].includes(q.type)&&q.answer!=null)) {
-      const link=document.createElement("a");link.className=isAdmin()?"chip act duelBtn":"btn duelBtn";link.href="#/doi/new/"+f.id+"-10-e";link.textContent="⚔️ Đấu đội";$("#duel").after(link);
+      const link=document.createElement("a");link.className=isAdmin()?"chip act duelBtn":"btn duelBtn";link.href="#/doi/new/"+f.id+"-10-e";link.textContent="⚔️ Đấu đội";if(goiGon&&$("#assign"))$("#assign").after(link);else $("#duel").after(link);
     }
     if ($("#keyHint")) $("#keyHint").onclick = openUnlock;
     // mở từ trang tiến trình: tới đúng câu đã đánh dấu, hoặc chỉ hiện các câu đã đánh dấu
@@ -2085,10 +2112,16 @@
 
   /* ---------- câu hỏi ---------- */
   const LETTERS = "ABCD", SUBS = "abcd";
+  // phương án ngắn xếp lưới 2×2: s2 = mọi màn hình, s2w = chỉ khi khung câu đủ rộng
+  function optGon(os) {
+    if (os.length !== 4 || os.some(o => /\\begin|\\includegraphics|\\\\|\n\s*\n|\\heva|\\hoac|\\tikz|!\[/.test(o.text || ""))) return "";
+    const n = Math.max(...os.map(o => String(o.text || "").replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (x, a, b) => a.length > b.length ? a : b).replace(/\\(text|mathrm|mathbb|mathbf|overrightarrow|widehat|vec|sqrt|left|right|displaystyle)\b/g, "").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}$^_\\]/g, "").trim().length));
+    return n <= 11 ? " s2" : n <= 36 ? " s2w" : "";
+  }
   function questionHTML(q, f, ctx, mode, key = "") {
     const head = `<div class="qh"><span class="qno">Câu ${q.dno || q.no}</span>${q.cl ? '<span class="qcl" title="Dùng thông tin chung ở trên">📎 Đề chùm</span>' : ""}<span class="qtype t-${q.type}">${TYPE_NAME[q.type]}</span>${q.level ? `<span class="qlv lv-${q.level}"><i>${"●".repeat(LEVEL_DOTS[q.level] || 1)}${"○".repeat(4 - (LEVEL_DOTS[q.level] || 1))}</i>${LEVEL_NAME[q.level] || q.level}</span>` : ""}${q.dang && mode === "practice" ? `<span class="dangName">${esc(q.dang)}</span>` : ""}<button type="button" class="btn sm draftBtn" title="Bảng vẽ nháp và ghi chú cho câu này">🖊<span class="lg2"> Nháp</span></button><button type="button" class="btn sm recQ" title="Chỉ quay/ghi âm riêng câu này (đề + bảng nháp)">⏺<span class="lg2"> Ghi</span><span class="lg"> câu này</span></button>${mode === "practice" && isAdmin() && q.span ? '<button type="button" class="btn sm qvid" title="Tạo video bài giảng / infographic bằng AI (ADMIN)">🎬<span class="lg"> Video AI</span></button><button type="button" class="btn sm qedit" title="Sửa câu này (ADMIN)">✏️<span class="lg"> Sửa</span></button>' : ""}</div>`;
     let ans = "";
-    if (q.type === "TN") ans = `<div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
+    if (q.type === "TN") ans = `<div class="opts${optGon(q.options)}">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><b>${LETTERS[i]}.</b><span>${rich(o.text, f, ctx)}</span></button>`).join("")}</div>`;
     else if (q.type === "DS") ans = `<div class="tf">${q.options.map((o, i) => `<div class="tfrow" data-i="${i}"><div class="tft"><b>${SUBS[i]})</b> ${rich(o.text, f, ctx)}</div><div class="tfb"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join("")}</div>`;
     else if (q.type === "TLN") ans = `<div class="short"><input class="tlnReal" inputmode="decimal" autocomplete="off" tabindex="-1"><div class="tln4" role="group" aria-label="Điền đáp số, mỗi ô một kí tự (dấu âm và dấu phẩy cũng chiếm một ô)">${Array.from({ length: Math.min(8, Math.max(4, String(q.answer ?? "").replace(/[{}$\\\s]/g, "").length)) }, (_, i) => `<input class="tb" maxlength="1" inputmode="decimal" autocomplete="off" aria-label="Ô ${i + 1}">`).join("")}</div></div>`;
     const actions = mode === "practice" ? `<div class="qa">${q.type !== "TL" ? '<button type="button" class="btn sm primary check" disabled>Kiểm tra</button>' : ""}<button type="button" class="btn sm mark" title="Đánh dấu để ôn lại">🔖 Đánh dấu ôn lại</button><span class="res"></span></div>` : "";
@@ -2831,7 +2864,7 @@
     const dName = k => view().querySelector(`.doc .dangH[data-d="${k}"] .dt`)?.textContent.trim() || "";
     const GR = byDang ? dks.map(k => ({ k, c: "n-ALL", h: `<span>Dạng ${k}</span> ${dName(k).replace(/</g, "&lt;")}`, ok: c => c.dataset.d === k })) : flat ? [{ k: "ALL", c: "n-ALL", h: `<span>Theo thứ tự trang</span>`, ok: () => true }] : types.map(t => ({ k: t, c: "n-" + t, h: `<span>${SEC_NAME[t].split(".")[0]}</span> ${TYPE_NAME[t]}`, ok: c => c.dataset.type === t }));
     const label = c => c.querySelector(".qno")?.textContent.replace(/\D+/g, "") || c.dataset.no;
-    el.innerHTML = `<header><button type="button" class="qnT" data-z="t"><b>☰<span> Câu hỏi</span></b><span class="qnSum"></span></button><button type="button" data-z="-" title="Thu nhỏ bảng" aria-label="Thu nhỏ bảng">−</button><button type="button" data-z="+" title="Mở to bảng" aria-label="Mở to bảng">＋</button></header>
+    el.innerHTML = `<header><button type="button" class="qnT" data-z="t"><b>${IC.menu}<span> Câu hỏi</span></b><span class="qnSum"></span></button><button type="button" data-z="-" title="Thu nhỏ bảng" aria-label="Thu nhỏ bảng">−</button><button type="button" data-z="+" title="Mở to bảng" aria-label="Mở to bảng">＋</button></header>
       <div class="qnF" role="group" aria-label="Lọc câu">${[["", "Tất cả"], ["todo", "Chưa làm"], ["done", "Đã làm"], ["mark", "🔖"]].map(([k, t]) => `<button type="button" data-k="${k}"${k === "mark" ? ' title="Câu đã đánh dấu" aria-label="Câu đã đánh dấu"' : ""}>${t} <small></small></button>`).join("")}</div>
       <div class="qnB">${byDang ? `<p class="qnLeg"><i class="qnKey">${types.map(x => `<u class="t-${x}">${TYPE_NAME[x]}</u>`).join("")}</i></p>` : ""}${GR.map(g => `<section class="qnS ${g.c}"><h4>${g.h}${flat ? `<i class="qnKey">${types.filter(x => cards.some(c => c.dataset.type === x && g.ok(c))).map(x => `<u class="t-${x}">${TYPE_NAME[x]}</u>`).join("")}</i>` : ""}<small></small></h4>${(byDang ? types : [""]).map(ty => { const bs = cards.map((c, i) => g.ok(c) && (!ty || c.dataset.type === ty) ? `<button type="button" data-t="${c.dataset.type}" data-i="${i}"><b>${label(c)}</b><i></i></button>` : "").join(""); return bs ? (ty ? `<p class="qnSub t-${ty}">${TYPE_NAME[ty]}</p>` : "") + `<div class="qnG">${bs}</div>` : ""; }).join("")}</section>`).join("")}<p class="qnE" hidden>Không có câu nào.</p></div>
       <footer><button type="button" class="btn sm" data-go="mark"></button><button type="button" class="btn sm primary" data-go="next">Câu chưa làm ▶</button></footer>`;
@@ -4288,7 +4321,7 @@ QUY TẮC:
   }
   function examDialog(f, doc, assign) {
     const duel = assign === "duel";
-    const d = document.createElement("dialog"); d.className = "examDlg";
+    const d = document.createElement("dialog"); d.className = "examDlg" + (duel ? " dDuel" : "");
     const n = doc.qs.length, def = f.kind === "exam" ? (f.term === "THPT" ? (f.subject === "Toán" ? 90 : 50) : 45) : Math.min(90, Math.max(10, Math.round(n * 1.5 / 5) * 5));
     const TYPES = ["TN", "DS", "TLN", "TL"].filter(t => doc.qs.some(q => q.type === t)), QUOTA = { TN: 18, DS: 4, TLN: 6, TL: 4 };
     const LV = ["NB", "TH", "VD", "VDC", ""].filter(l => doc.qs.some(q => (q.level || "") === l)), hasLv = LV.length >= 2;
@@ -4310,8 +4343,8 @@ QUY TẮC:
         <div class="pdL">${DANGS.map((g, i) => { const a = cntOf(q => q.dg === g); return `<div class="pdR"><label class="chk"><input type="checkbox" class="pkD"> <span>${i + 1}. ${esc(g)}</span></label><input class="pk" type="number" min="0" max="${a}" data-d="${esc(g)}" value="0" aria-label="Số câu lấy ở dạng ${esc(g)}"><small>/${a}</small></div>`; }).join("")}</div></div>` : ""}
       <div class="pickBox" data-m="custom" hidden>
         <label>Số câu<input class="pkN" type="number" min="1" max="${n}" value="${Math.min(10, n)}"></label>
-        <p class="muted sm" style="margin:6px 0 2px">Mức độ${LVA.length < 2 ? " (đề này chưa phân mức độ)" : ""}:</p><div class="chkRow">${LVA.map(l => `<label class="chk"><input type="checkbox" class="pkL" value="${l}" checked> ${l ? LEVEL_NAME[l] : "Chưa phân mức"} <small class="muted">(${cntOf(q => (q.level || "") === l)})</small></label>`).join("")}</div>
-        <p class="muted sm" style="margin:6px 0 2px">Loại câu:</p><div class="chkRow">${TYPES.map(t => `<label class="chk"><input type="checkbox" class="pkT" value="${t}" checked> ${TYPE_NAME[t]} <small class="muted">(${cntOf(q => q.type === t)})</small></label>`).join("")}</div>
+        <div class="pk2"><div><p class="muted sm" style="margin:6px 0 2px">Mức độ${LVA.length < 2 ? " (đề này chưa phân mức độ)" : ""}:</p><div class="chkRow">${LVA.map(l => `<label class="chk"><input type="checkbox" class="pkL" value="${l}" checked> ${l ? LEVEL_NAME[l] : "Chưa phân mức"} <small class="muted">(${cntOf(q => (q.level || "") === l)})</small></label>`).join("")}</div></div>
+        <div><p class="muted sm" style="margin:6px 0 2px">Loại câu:</p><div class="chkRow">${TYPES.map(t => `<label class="chk"><input type="checkbox" class="pkT" value="${t}" checked> ${TYPE_NAME[t]} <small class="muted">(${cntOf(q => q.type === t)})</small></label>`).join("")}</div></div></div>
       </div>
       <p class="muted sm" id="pickTotal"></p>
       <label>Sau khi nộp<select name="r"><option value="e">Chỉ xem điểm và câu đúng/sai</option><option value="p">Xem cả đáp án (lời giải vẫn cần VIP)</option></select></label>
@@ -4428,7 +4461,7 @@ QUY TẮC:
   }
 
   async function pageBattle(path) {
-    setNav("de");
+    setNav("");
     if (!window.LHMBattle) throw Error("Chưa tải được mô-đun đấu trường.");
     const isNew = path.startsWith("new/"), root = view();
     const fromId = async id => {
