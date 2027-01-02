@@ -1218,8 +1218,8 @@ dialog :is(input:not([type=checkbox]),select,textarea):focus{outline:none;border
 @media (min-width:1000px){body:not(.fsOn,.tlNo):has(#tlFab) .qnav:not(.sm){bottom:76px}}
 /* cụm nút đầu trang: một thanh kính mờ, nút đang chọn nổi màu */
 .nav a[data-nav] svg.i{opacity:.75}.nav a[data-nav]:is(.on,:hover) svg.i{opacity:1}
-.top .nav a.on{color:#fff;font-weight:700;background:linear-gradient(135deg,#1d4ed8,#0277b6);border-color:#ffffff47;box-shadow:0 4px 14px #0ea5e961,inset 0 1px 0 #ffffff59}
-.top .nav a.on[data-nav=de]{background:linear-gradient(135deg,#b93a0a,#d4500c);box-shadow:0 4px 14px #f973166b,inset 0 1px 0 #ffffff59}
+.top .nav a.on{color:#fff;font-weight:700;background:linear-gradient(120deg,#0ea5e9,#2563eb 26%,#0b70cf 74%,#22b8f0);border-color:#ffffff47;box-shadow:0 4px 14px #0ea5e961,inset 0 1px 0 #ffffff59}
+.top .nav a.on[data-nav=de]{background:linear-gradient(120deg,#fb923c,#cf4708 26%,#cf4708 74%,#fb923c);box-shadow:0 4px 14px #f973166b,inset 0 1px 0 #ffffff59}
 .top .nav a:focus-visible,.top .nav button:focus-visible{outline:2px solid #fcd34d;outline-offset:2px}
 @media (min-width:901px),(min-width:761px) and (pointer:fine){
 .top{padding-top:5px;padding-bottom:5px}
@@ -1232,10 +1232,21 @@ dialog :is(input:not([type=checkbox]),select,textarea):focus{outline:none;border
 .nav>a .nav-quick-icon{display:inline-flex}
 .nav .util .utilPop button{display:flex}.nav .util .utilPop button[hidden]{display:none}
 }
-@media (min-width:1280px){.nav>a,.nav-more>:is(a,button),.nav .utilB{padding:7px 14px;font-size:14.5px}.admC .nav>a,.admC .nav-more>:is(a,button),.admC .nav .utilB{padding:7px 9px;font-size:13.5px}}
+@media (min-width:1280px){.nav>a,.nav-more>:is(a,button),.nav .utilB{padding:8px 16px;font-size:15px}.top .brand{flex:none}.admC .nav>a,.admC .nav-more>:is(a,button),.admC .nav .utilB{padding:7px 9px;font-size:13.5px}}
 @media (min-width:761px) and (max-width:1279px){.top .nav{gap:3px}}
 @media (min-width:761px) and (max-width:930px){.nav a:is([data-nav=so],[data-nav=may])::first-letter{font-size:0}.nav a:is([data-nav=so],[data-nav=may]){gap:0;padding:6px 8px}}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.nav>a:hover,.nav-more>:is(a,button):hover,.nav .utilB:hover{transform:translateY(-1px)}.nav>a:active,.nav-more>:is(a,button):active,.nav .utilB:active{transform:scale(.97)}}
 /* ADMIN có thêm nút: màn hình vừa chỉ giữ biểu tượng ở các nút phụ để cụm nút nằm gọn một hàng */
 @media (min-width:761px) and (max-width:1160px){.admC .nav a:is([data-nav=so],[data-nav=may],[data-nav=soan]){font-size:0;gap:0;padding:7px 9px}}
 @media (min-width:761px) and (max-width:930px){.admC .nav .watchB{font-size:0;gap:0;padding:7px 9px}}
+/* số đề mới trên nút Đề ôn thi, danh sách đề mới đầu trang Đề ôn thi */
+.nav a[data-nav=de]{position:relative}
+.deMoiN{position:absolute;top:-5px;right:-3px;min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#fde047;color:#4a1d00;font-size:12px;font-weight:800;line-height:19px;text-align:center;letter-spacing:0;box-shadow:0 0 0 2px var(--navy)}
+.deMoiL{margin:0 0 14px;padding:10px 14px 14px;border:1px solid #fdba74;border-radius:14px;background:#fff7ed}
+.deMoiL summary{cursor:pointer;font-weight:700;color:#9a3412}.deMoiL summary small{font-weight:600;margin-left:4px}.deMoiL[open] summary{margin-bottom:10px}
+/* học viên VIP có thêm nút Tiến trình và tên dài: thu nút lại để cụm nút luôn một hàng */
+@media (min-width:901px),(min-width:761px) and (pointer:fine){.nav .vipn{display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis}.nav .vipn svg.i{vertical-align:-3px;margin-right:2px}}
+@media (min-width:1280px) and (max-width:1439px){.nav:has(#meNav:not([hidden])) :is(.nav-quick,.nav-more>a,.nav-more>button,.utilB){padding:8px 10px;font-size:14px}}
+@media (min-width:761px) and (max-width:1279px){.nav:has(#meNav:not([hidden])) .vipn{max-width:130px}}
+@media (min-width:761px) and (max-width:1160px){.nav:has(#meNav:not([hidden])) a:is([data-nav=so],[data-nav=may]){font-size:0;gap:0;padding:7px 9px}}
+@media (min-width:761px) and (max-width:1000px){.nav:has(#meNav:not([hidden])) a[data-nav=me]{font-size:0;gap:0;padding:7px 9px}}

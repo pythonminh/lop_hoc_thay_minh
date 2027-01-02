@@ -442,6 +442,7 @@
   const NAVIC = {"📅": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M4 10h16M8 3v4M16 3v4\"/></svg>", "🔑": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M16 7l3 3\"/></svg>", "✓": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.500l4.500 4.500L19 7.500\"/></svg>", "⭐": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z\"/></svg>", "👑": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 18h16l1-10-5 4-4-7-4 7-5-4z\"/></svg>", "👀": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z\"/><circle cx=\"12\" cy=\"12\" r=\"2.800\"/></svg>", "🙈": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4.500 21c.5-4 3.500-6 7.500-6s7 2 7.500 6\"/></svg>", "🎁": "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7S10.500 3 8 3.500 8 7 12 7s6.500-3 4-3.500S12 7 12 7z\"/></svg>"}, NAVUSER = "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4.500 21c.5-4 3.500-6 7.500-6s7 2 7.500 6\"/></svg>";
   function navNhan(b, t, ic) { const e = Object.keys(NAVIC).find(k => t.startsWith(k)); b.innerHTML = e ? (ic || NAVIC[e]) + " " + esc(t.slice(e.length).trim()) : esc(t); }
   const NEWS = [
+    ["315", "02/01/2027", ["Nút « Đề ôn thi » hiện số đề mới từ lần xem trước; mở trang Đề ôn thi sẽ thấy danh sách đề mới ở đầu trang", "Nút đang chọn ở đầu trang màu tươi hơn, nút to hơn trên màn hình rộng"]],
     ["314", "02/01/2027", ["Trang bài tập trên máy tính: nút 💬 Trợ lý nằm ngay dưới bảng câu hỏi, không còn bị nút « Câu chưa làm » che", "Cụm nút đầu trang gom vào một thanh, biểu tượng nét mảnh đồng bộ; nút đang chọn nổi màu xanh, Đề ôn thi màu cam"]],
     ["313", "02/01/2027", ["Trang bài tập gọn lại: tên bài và nút làm bài một hàng, lọc câu một hàng; học liệu, công cụ, tuỳ chọn nằm trong « Bộ lọc & Tuỳ chọn ». Phương án ngắn xếp lưới 2×2", "Thanh đầu trang có menu Tiện ích (mã đáp án, QR, cài app, toàn màn hình); trang chủ có thẻ Vào nhanh; trang tạo trận Đấu trường chia hai cột", "Nút nổi không còn che số điện thoại và chân trang; biểu tượng không còn hiện thành ô vuông"]],
     ["312", "02/01/2027", ["Chiếu trực tiếp: ô « Báo trên app » luôn hiện; máy chưa có khóa thì chỉ cần gõ mật khẩu ADMIN một lần ngay lúc chiếu"]],
@@ -1449,7 +1450,21 @@
   /* ================= trang ================= */
   document.addEventListener("click", e => { for (const d of document.querySelectorAll(".fOpt[open]")) if (!d.contains(e.target) || e.target.closest(".fPop .tools .btn")) d.open = false; });
   document.addEventListener("keydown", e => { if (e.key === "Escape") for (const d of document.querySelectorAll(".fOpt[open]")) { d.open = false; d.firstElementChild.focus(); } });
-  function setNav(k) { for (const a of document.querySelectorAll("[data-nav]")) a.classList.toggle("on", a.dataset.nav === k); }
+  function setNav(k) { for (const a of document.querySelectorAll("[data-nav]")) a.classList.toggle("on", a.dataset.nav === k); deMoiNut(); }
+
+  /* ---------- đề mới: đề chưa có trong danh sách máy này đã biết; lần đầu vào web coi như đã biết hết ---------- */
+  let deVuaThay = []; // đề mới đang liệt kê ở đầu trang Đề ôn thi, giữ đến khi tải lại trang
+  const laDeThat = f => f.kind === "exam" && !f.live && !f.local;
+  function deMoi() {
+    const biet = store.get("lhm-de-biet"); if (!Array.isArray(biet)) { deDaXem(); return []; }
+    const co = new Set(biet); return files().filter(f => laDeThat(f) && !co.has(f.id));
+  }
+  const deDaXem = ds => store.set("lhm-de-biet", [...new Set([...(store.get("lhm-de-biet") || []), ...(ds || S.manifest.files.filter(laDeThat)).map(f => f.id)])]);
+  function deMoiNut() {
+    const a = document.querySelector('.nav a[data-nav="de"]'); if (!a || !S.manifest) return;
+    const n = deMoi().length, t = "Đề ôn thi" + (n ? `, ${n} đề mới` : ""); a.querySelector(".deMoiN")?.remove(); a.title = t; a.setAttribute("aria-label", t);
+    if (n) a.insertAdjacentHTML("beforeend", `<span class="deMoiN" aria-hidden="true">${n > 99 ? "99+" : n}</span>`);
+  }
   function crumbs(items) { return `<nav class="crumbs">${items.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join("<i>›</i>")}</nav>`; }
   const params = () => new URLSearchParams(location.hash.split("?")[1] || "");
   const hashWith = (base, obj) => base + "?" + new URLSearchParams(obj).toString();
@@ -1677,6 +1692,7 @@
     return `<div class="deItem"><a class="deRow" href="#/f/${f.id}" title="${esc(f.title)}"><span class="deN"><b>${esc(i.name)}</b>${i.note ? `<em>${esc(i.note)}</em>` : ""}${where ? `<em>${esc(where)}</em>` : ""}${student() ? `<span class="pgR">${progBadge(f)}${lockBadge(f)}</span>` : ""}</span>${countQ(f) ? `<span class="deC"><b>${countQ(f)} câu</b><small>${parts}</small></span>` : ""}</a>${starBtn(f)}</div>`;
   }
   function pageDe() {
+    const moi = deMoi(); if (moi.length) { deVuaThay = [...moi, ...deVuaThay]; deDaXem(moi); }
     setNav("de");
     const ex = files().filter(f => f.kind === "exam"), KEY = "lhm-de-sel";
     if (!ex.length) { view().innerHTML = `<h1 class="pageT">📝 Đề ôn thi – kiểm tra</h1><p class="muted">Chưa có đề.</p>`; return; }
@@ -1703,7 +1719,7 @@
     view().innerHTML = `<h1 class="pageT">📝 Đề ôn thi – kiểm tra${isAdmin() ? ` <a class="btn sm primary" style="vertical-align:middle" href="${hashWith("#/admin", { them: 1, s: qg ? (ex.find(f => mon(f) === s) || {}).subject : s, g: qg ? "Lớp 12" : g, k: qg ? "THPT" : k })}" title="Gửi tệp Word, .tex, PDF hoặc ảnh, AI chuẩn hóa thành đề">＋ Thêm đề từ Word, ảnh</a>` : ""}</h1>
       <p class="muted">Chọn môn, lớp, kì rồi mở đề. Trong đề, bấm <b>Làm bài có tính giờ</b> hoặc luyện từng câu.</p>
       <input class="search" type="search" id="deSearch" placeholder="Tìm trong tất cả ${ex.length} đề (tên, trường, lớp, số đề…)" aria-label="Tìm đề" value="${esc(q0)}">
-      <div id="deMain"><div class="dePick">
+      <div id="deMain">${deVuaThay.length ? `<details class="deMoiL" open><summary>Đề mới <small>${deVuaThay.length} đề</small></summary><div class="deList">${deVuaThay.slice(0, 12).map(f => examRow(f, f.term === "THPT" ? mon(f) : `${monLop(f)} · ${TERM_FULL[f.term] || f.term}`)).join("")}</div>${deVuaThay.length > 12 ? `<p class="muted sm">Còn ${deVuaThay.length - 12} đề mới nữa trong các mục bên dưới.</p>` : ""}</details>` : ""}<div class="dePick">
         <div><b>Môn</b><nav class="seg" aria-label="Môn">${ss.map(x => btn({ s: x, ...(x.startsWith("THPTQG ") ? {} : { g: g || old.g || "", k }) }, x === s, esc(x), num(x))).join("")}</nav></div>
         ${qg ? "" : `<div><b>Lớp</b><nav class="seg" aria-label="Lớp">${gs.map(x => btn({ s, g: x, k }, x === g, esc(x), num(s, x))).join("")}</nav></div>
         <div><b>Kì</b><nav class="seg" aria-label="Kì">${btn({ s, g }, !k, "Tất cả", num(s, g))}${TERMS.filter(t => t !== "THPT" && (t !== "VAO10" || num(s, g, t))).map(t => btn({ s, g, k: t }, k === t, TERM_FULL[t], num(s, g, t))).join("")}</nav></div>`}
@@ -1725,7 +1741,7 @@
   }
 
   /* ---------- xem tệp ---------- */
-  function remember(id) { const r = store.get("lhm-recent", []).filter(x => x !== id); r.unshift(id); store.set("lhm-recent", r.slice(0, 8)); }
+  function remember(id) { if (laDeThat(S.byId.get(id) || {}) && Array.isArray(store.get("lhm-de-biet"))) { deDaXem([S.byId.get(id)]); deMoiNut(); } const r = store.get("lhm-recent", []).filter(x => x !== id); r.unshift(id); store.set("lhm-recent", r.slice(0, 8)); }
 
   /* ---------- xáo trộn đề: thứ tự câu trong từng phần + phương án trắc nghiệm ---------- */
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
